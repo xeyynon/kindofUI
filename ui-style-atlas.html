@@ -970,6 +970,11 @@ nav.index button.on .kn{color:inherit}
 .jump-more svg{width:12px;height:12px;transition:transform .15s}
 .jump-more[aria-expanded="true"] svg{transform:rotate(180deg)}
 .cmpside{display:none}
+::view-transition-old(root),::view-transition-new(root){animation:none;mix-blend-mode:normal}
+.vt-soak::view-transition-old(root){z-index:2}
+.vt-soak::view-transition-new(root){z-index:1}
+.vt-run *,.vt-run *::before,.vt-run *::after{transition:none!important}
+.vt-run .stage *,.vt-run .stage *::before,.vt-run .stage *::after,.vt-run .cmpst *{animation-play-state:paused!important}
 .kh-link{display:inline-flex;align-items:center;gap:6px;height:36px;padding:0 6px;border:0;background:none;color:var(--muted);font:600 13px var(--body);white-space:nowrap;flex:none}
 .kh-link:hover{color:var(--fg)}
 .kh-link svg{width:16px;height:16px}
@@ -5292,7 +5297,20 @@ applyFilter();
   const root = document.documentElement, dark = matchMedia('(prefers-color-scheme: dark)'), btn = $('#kh-theme');
   const mode = () => root.getAttribute('data-theme') || (dark.matches ? 'dark' : 'light');
   const sync = () => { const m = mode(); btn.dataset.mode = m; btn.setAttribute('aria-label', m === 'dark' ? 'Switch to light theme' : 'Switch to dark theme'); };
-  btn.addEventListener('click', () => { const next = mode() === 'dark' ? 'light' : 'dark'; root.setAttribute('data-theme', next); try { localStorage.setItem('kui-theme', next); } catch (_) {} sync(); });
+  /* Switching theme: dark spreads out of the icon as a circle; going back to light, the dark shrinks back into the icon.
+     Uses the View Transitions API; without it, or with reduced motion, the theme simply switches. */
+  btn.addEventListener('click', () => {
+    const next = mode() === 'dark' ? 'light' : 'dark';
+    const apply = () => { root.setAttribute('data-theme', next); try { localStorage.setItem('kui-theme', next); } catch (_) {} sync(); };
+    if (!document.startViewTransition || matchMedia('(prefers-reduced-motion: reduce)').matches) return apply();
+    const b = btn.getBoundingClientRect(), x = Math.round(b.left + b.width / 2), y = Math.round(b.top + b.height / 2);
+    const r = Math.ceil(Math.hypot(Math.max(x, innerWidth - x), Math.max(y, innerHeight - y)));
+    const toDark = next === 'dark', small = `circle(0px at ${x}px ${y}px)`, big = `circle(${r}px at ${x}px ${y}px)`;
+    root.classList.toggle('vt-soak', !toDark); root.classList.add('vt-run');   // vt-run: no colour transitions and no demo animations while the circle moves
+    const t = document.startViewTransition(apply);
+    t.ready.then(() => root.animate({ clipPath: toDark ? [small, big] : [big, small] }, { duration: 480, easing: 'cubic-bezier(.22,1,.36,1)', pseudoElement: toDark ? '::view-transition-new(root)' : '::view-transition-old(root)' })).catch(() => {});
+    t.finished.finally(() => root.classList.remove('vt-soak', 'vt-run'));
+  });
   dark.addEventListener('change', sync); sync();
   const mac = /mac|iphone|ipad/i.test((navigator.userAgentData && navigator.userAgentData.platform) || navigator.platform || '');
   $('#kh-kbd').textContent = mac ? '\u2318 K' : 'Ctrl K';
