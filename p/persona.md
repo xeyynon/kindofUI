@@ -1,12 +1,13 @@
 # User persona
 
-Process and methods · kindofui build 1012 · Live demo: https://kindofui.vercel.app/#persona
+Process and methods · kindofui build 1013 · Live demo: https://kindofui.vercel.app/#persona
 
 A short profile of a typical user, built from research, with goals, frustrations and context. It keeps the team designing for real people.
 
 - **Good for:** Keeping the team focused on real needs
 - **Watch out:** Made-up personas not based on research
 - **Seen in:** product teams at most companies
+- **Browser support:** Baseline Widely available: every web feature checked in this code works in all major browsers.
 
 ## Prompt for an AI assistant
 
@@ -16,6 +17,7 @@ What it is: A short profile of a typical user, built from research, with goals, 
 Good for: Keeping the team focused on real needs.
 Watch out: Made-up personas not based on research.
 Seen in: product teams at most companies
+Browser support: Baseline Widely available: every web feature checked in this code works in all major browsers.
 
 Steps:
 1. Ask me the few questions you need about my product and users first.

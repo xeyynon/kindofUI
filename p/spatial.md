@@ -1,12 +1,13 @@
 # Spatial UI
 
-Visual styles · kindofui build 1012 · Live demo: https://kindofui.vercel.app/#spatial
+Visual styles · kindofui build 1013 · Live demo: https://kindofui.vercel.app/#spatial
 
 Floating glass windows placed in a real room, with side "ornaments" for tabs and a grab bar to move the window.
 
 - **Good for:** AR/VR apps and immersive experiences
 - **Watch out:** Flat screens, where depth effects only add blur
 - **Seen in:** Apple visionOS, Meta Quest apps
+- **Browser support:** backdrop-filter (since Sep 2024) is Baseline Newly available: fine in current browsers, older versions may lack it.
 
 ## Prompt for an AI assistant
 
@@ -16,6 +17,7 @@ What it is: Floating glass windows placed in a real room, with side "ornaments" 
 Good for: AR/VR apps and immersive experiences.
 Watch out: Flat screens, where depth effects only add blur.
 Seen in: Apple visionOS, Meta Quest apps
+Browser support: backdrop-filter (since Sep 2024) is Baseline Newly available: fine in current browsers, older versions may lack it.
 
 Requirements:
 1. Match my existing stack, components and design tokens. If I have none, use semantic HTML, CSS and a little vanilla JavaScript.
@@ -24,6 +26,7 @@ Requirements:
 4. Respect prefers-reduced-motion and keep any motion calm and short.
 5. Make it work from 320px wide up to large desktops with no sideways scrolling.
 6. Use realistic content instead of lorem ipsum, and do not add features I did not ask for.
+7. Target browsers: use web features that are Baseline Widely available; if you use newer ones (see Browser support), add a fallback.
 
 Use the kindofui reference code below for the look and behaviour. Adapt it to my project instead of pasting it as is.
 

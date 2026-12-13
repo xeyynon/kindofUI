@@ -1,12 +1,13 @@
 # Von Restorff effect
 
-UX laws · kindofui build 1012 · Live demo: https://kindofui.vercel.app/#vonrestorff
+UX laws · kindofui build 1013 · Live demo: https://kindofui.vercel.app/#vonrestorff
 
 The item that looks different from the rest is the one people remember and notice first. Highlight only what matters most.
 
 - **Good for:** Highlighting the one thing that matters most
 - **Watch out:** Highlighting everything, so nothing stands out
 - **Seen in:** "Most popular" pricing plans, primary buttons
+- **Browser support:** Baseline Widely available: every web feature checked in this code works in all major browsers.
 
 ## Prompt for an AI assistant
 
@@ -16,6 +17,7 @@ What it is: The item that looks different from the rest is the one people rememb
 Good for: Highlighting the one thing that matters most.
 Watch out: Highlighting everything, so nothing stands out.
 Seen in: "Most popular" pricing plans, primary buttons
+Browser support: Baseline Widely available: every web feature checked in this code works in all major browsers.
 
 For each screen or component I share:
 1. Point to the exact places where it breaks this law and say why it matters to the user.

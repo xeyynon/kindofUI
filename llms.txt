@@ -1,12 +1,13 @@
 # kindofui
 
-> 145 live UI and UX patterns. Each one has when to use it, when it hurts, what it is based on or where it is seen, a ready prompt for AI assistants, and copyable HTML, CSS and JavaScript. Build 1012.
+> 145 live UI and UX patterns. Each one has when to use it, when it hurts, what it is based on or where it is seen, a ready prompt for AI assistants, and copyable HTML, CSS and JavaScript. Build 1013.
 
 Read these files instead of scraping the page. Every pattern has its own Markdown page with the full prompt and code.
 
 - [All patterns as JSON](https://kindofui.vercel.app/patterns.json): every pattern with its facts, prompt and code, plus the decision guides, the UX audit and the Compare screens
 - [Which should I use?](https://kindofui.vercel.app/p/decisions.md): 11 decision guides, for example modal vs drawer vs toast, spinner vs skeleton vs last known value, when to show form errors
 - [UX audit checklist](https://kindofui.vercel.app/p/ux-audit.md): 26 checks to review an interface, each linked to its pattern
+- [kindofui skill](https://kindofui.vercel.app/skills/kindofui/SKILL.md): an Agent Skill that tells an agent when and how to use these files; zip for claude.ai upload at https://kindofui.vercel.app/kindofui-skill.zip
 
 ## Visual styles
 

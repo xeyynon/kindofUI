@@ -1,12 +1,13 @@
 # Design systems
 
-Process and methods · kindofui build 1012 · Live demo: https://kindofui.vercel.app/#designsystem
+Process and methods · kindofui build 1013 · Live demo: https://kindofui.vercel.app/#designsystem
 
 A shared library of tokens (colors, type, spacing) and components so every screen looks and behaves the same.
 
 - **Good for:** Teams and products with many screens
 - **Watch out:** Tiny one-off sites where it is overkill
 - **Seen in:** Material (Google), Apple HIG, Carbon (IBM), Ant Design, Atlassian
+- **Browser support:** Baseline Widely available: every web feature checked in this code works in all major browsers.
 
 ## Prompt for an AI assistant
 
@@ -16,6 +17,7 @@ What it is: A shared library of tokens (colors, type, spacing) and components so
 Good for: Teams and products with many screens.
 Watch out: Tiny one-off sites where it is overkill.
 Seen in: Material (Google), Apple HIG, Carbon (IBM), Ant Design, Atlassian
+Browser support: Baseline Widely available: every web feature checked in this code works in all major browsers.
 
 Steps:
 1. Ask me the few questions you need about my product and users first.

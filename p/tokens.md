@@ -1,12 +1,13 @@
 # Design tokens
 
-Process and methods · kindofui build 1012 · Live demo: https://kindofui.vercel.app/#tokens
+Process and methods · kindofui build 1013 · Live demo: https://kindofui.vercel.app/#tokens
 
 Named values for color, radius, type and spacing that components read from.
 
 - **Good for:** Theming, dark mode and multi-brand systems
 - **Watch out:** Hard-coding colors and sizes in components
 - **Seen in:** Material 3, Salesforce Lightning, Figma Variables
+- **Browser support:** Baseline Widely available: every web feature checked in this code works in all major browsers.
 
 ## Prompt for an AI assistant
 
@@ -16,6 +17,7 @@ What it is: Named values for color, radius, type and spacing that components rea
 Good for: Theming, dark mode and multi-brand systems.
 Watch out: Hard-coding colors and sizes in components.
 Seen in: Material 3, Salesforce Lightning, Figma Variables
+Browser support: Baseline Widely available: every web feature checked in this code works in all major browsers.
 
 Steps:
 1. Ask me the few questions you need about my product and users first.

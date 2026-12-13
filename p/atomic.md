@@ -1,12 +1,13 @@
 # Atomic design
 
-Process and methods · kindofui build 1012 · Live demo: https://kindofui.vercel.app/#atomic
+Process and methods · kindofui build 1013 · Live demo: https://kindofui.vercel.app/#atomic
 
 Build UIs from the smallest parts upward: atoms (a button) make molecules (a search field), which make organisms (a header), then templates and real pages.
 
 - **Good for:** Building and naming component libraries
 - **Watch out:** Over-splitting simple components
 - **Seen in:** Brad Frost's method, used by most component libraries and Figma kits
+- **Browser support:** Baseline Widely available: every web feature checked in this code works in all major browsers.
 
 ## Prompt for an AI assistant
 
@@ -16,6 +17,7 @@ What it is: Build UIs from the smallest parts upward: atoms (a button) make mole
 Good for: Building and naming component libraries.
 Watch out: Over-splitting simple components.
 Seen in: Brad Frost's method, used by most component libraries and Figma kits
+Browser support: Baseline Widely available: every web feature checked in this code works in all major browsers.
 
 Steps:
 1. Ask me the few questions you need about my product and users first.

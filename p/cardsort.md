@@ -1,12 +1,13 @@
 # Card sorting
 
-Process and methods · kindofui build 1012 · Live demo: https://kindofui.vercel.app/#cardsort
+Process and methods · kindofui build 1013 · Live demo: https://kindofui.vercel.app/#cardsort
 
 Users sort topics into groups that make sense to them, which shows how to structure menus and categories.
 
 - **Good for:** Planning menus and categories with users
 - **Watch out:** Deciding navigation alone in a meeting
 - **Seen in:** Optimal Workshop studies, navigation redesigns
+- **Browser support:** Baseline Widely available: every web feature checked in this code works in all major browsers.
 
 ## Prompt for an AI assistant
 
@@ -16,6 +17,7 @@ What it is: Users sort topics into groups that make sense to them, which shows h
 Good for: Planning menus and categories with users.
 Watch out: Deciding navigation alone in a meeting.
 Seen in: Optimal Workshop studies, navigation redesigns
+Browser support: Baseline Widely available: every web feature checked in this code works in all major browsers.
 
 Steps:
 1. Ask me the few questions you need about my product and users first.

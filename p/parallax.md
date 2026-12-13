@@ -1,12 +1,13 @@
 # Parallax scrolling
 
-Layouts · kindofui build 1012 · Live demo: https://kindofui.vercel.app/#parallax
+Layouts · kindofui build 1013 · Live demo: https://kindofui.vercel.app/#parallax
 
 Background layers move slower than the foreground, which creates a feeling of depth.
 
 - **Good for:** Storytelling and brand moments
 - **Watch out:** Every page; it can cause motion sickness and lag
 - **Seen in:** travel and brand stories, Apple product pages, game sites
+- **Browser support:** Baseline Widely available: every web feature checked in this code works in all major browsers.
 
 ## Prompt for an AI assistant
 
@@ -16,6 +17,7 @@ What it is: Background layers move slower than the foreground, which creates a f
 Good for: Storytelling and brand moments.
 Watch out: Every page; it can cause motion sickness and lag.
 Seen in: travel and brand stories, Apple product pages, game sites
+Browser support: Baseline Widely available: every web feature checked in this code works in all major browsers.
 
 Requirements:
 1. Match my existing stack, components and design tokens. If I have none, use semantic HTML, CSS and a little vanilla JavaScript.
@@ -24,6 +26,7 @@ Requirements:
 4. Respect prefers-reduced-motion and keep any motion calm and short.
 5. Make it work from 320px wide up to large desktops with no sideways scrolling.
 6. Use realistic content instead of lorem ipsum, and do not add features I did not ask for.
+7. Target browsers: use web features that are Baseline Widely available; if you use newer ones (see Browser support), add a fallback.
 
 Use the kindofui reference code below for the look and behaviour. Adapt it to my project instead of pasting it as is.
 

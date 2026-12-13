@@ -1,12 +1,13 @@
 # Nielsen's 10 heuristics
 
-UX laws · kindofui build 1012 · Live demo: https://kindofui.vercel.app/#nielsen
+UX laws · kindofui build 1013 · Live demo: https://kindofui.vercel.app/#nielsen
 
 Jakob Nielsen's ten rules of thumb for usable interfaces. Teams use them as a checklist for quick design reviews.
 
 - **Good for:** Quick heuristic reviews of any interface
 - **Watch out:** Replacing testing with real users
 - **Seen in:** UX audits and design reviews everywhere
+- **Browser support:** Baseline Widely available: every web feature checked in this code works in all major browsers.
 
 ## Prompt for an AI assistant
 
@@ -16,6 +17,7 @@ What it is: Jakob Nielsen's ten rules of thumb for usable interfaces. Teams use 
 Good for: Quick heuristic reviews of any interface.
 Watch out: Replacing testing with real users.
 Seen in: UX audits and design reviews everywhere
+Browser support: Baseline Widely available: every web feature checked in this code works in all major browsers.
 
 For each screen or component I share:
 1. Point to the exact places where it breaks this law and say why it matters to the user.

@@ -1,12 +1,13 @@
 # Dark UI
 
-Visual styles · kindofui build 1012 · Live demo: https://kindofui.vercel.app/#darkui
+Visual styles · kindofui build 1013 · Live demo: https://kindofui.vercel.app/#darkui
 
 Light text on near-black surfaces. Depth comes from slightly lighter layers instead of shadows, and color is saved for accents and artwork.
 
 - **Good for:** Media, coding tools, long sessions at night
 - **Watch out:** Pure black with pure white text; it causes glare
 - **Seen in:** Spotify, Discord, Netflix, VS Code
+- **Browser support:** Baseline Widely available: every web feature checked in this code works in all major browsers.
 
 ## Prompt for an AI assistant
 
@@ -16,6 +17,7 @@ What it is: Light text on near-black surfaces. Depth comes from slightly lighter
 Good for: Media, coding tools, long sessions at night.
 Watch out: Pure black with pure white text; it causes glare.
 Seen in: Spotify, Discord, Netflix, VS Code
+Browser support: Baseline Widely available: every web feature checked in this code works in all major browsers.
 
 Requirements:
 1. Match my existing stack, components and design tokens. If I have none, use semantic HTML, CSS and a little vanilla JavaScript.
@@ -24,6 +26,7 @@ Requirements:
 4. Respect prefers-reduced-motion and keep any motion calm and short.
 5. Make it work from 320px wide up to large desktops with no sideways scrolling.
 6. Use realistic content instead of lorem ipsum, and do not add features I did not ask for.
+7. Target browsers: use web features that are Baseline Widely available; if you use newer ones (see Browser support), add a fallback.
 
 Use the kindofui reference code below for the look and behaviour. Adapt it to my project instead of pasting it as is.
 

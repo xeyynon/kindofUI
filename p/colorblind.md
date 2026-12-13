@@ -1,12 +1,13 @@
 # Color-blind safe design
 
-Accessibility and motion · kindofui build 1012 · Live demo: https://kindofui.vercel.app/#colorblind
+Accessibility and motion · kindofui build 1013 · Live demo: https://kindofui.vercel.app/#colorblind
 
 About 1 in 12 men has some color blindness. Never use color alone; add labels, patterns or icons. Turn on the simulation to see the difference.
 
 - **Good for:** Charts, status colors, maps
 - **Watch out:** Red vs green as the only signal
 - **Seen in:** GitHub color-blind themes, Tableau palettes, transit maps
+- **Browser support:** Baseline Widely available: every web feature checked in this code works in all major browsers.
 
 ## Prompt for an AI assistant
 
@@ -16,6 +17,7 @@ What it is: About 1 in 12 men has some color blindness. Never use color alone; a
 Good for: Charts, status colors, maps.
 Watch out: Red vs green as the only signal.
 Seen in: GitHub color-blind themes, Tableau palettes, transit maps
+Browser support: Baseline Widely available: every web feature checked in this code works in all major browsers.
 
 Steps:
 1. Audit every page and component I share against this practice and list each problem with its element.

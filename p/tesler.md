@@ -1,12 +1,13 @@
 # Tesler's law
 
-UX laws · kindofui build 1012 · Live demo: https://kindofui.vercel.app/#tesler
+UX laws · kindofui build 1013 · Live demo: https://kindofui.vercel.app/#tesler
 
 Every task has some complexity that can't be removed. The question is who handles it, and it should be the system rather than the user.
 
 - **Good for:** Moving complexity into defaults and automation
 - **Watch out:** Taking control away from experts
 - **Seen in:** address autocomplete, smart defaults, auto-filled PIN codes
+- **Browser support:** Baseline Widely available: every web feature checked in this code works in all major browsers.
 
 ## Prompt for an AI assistant
 
@@ -16,6 +17,7 @@ What it is: Every task has some complexity that can't be removed. The question i
 Good for: Moving complexity into defaults and automation.
 Watch out: Taking control away from experts.
 Seen in: address autocomplete, smart defaults, auto-filled PIN codes
+Browser support: Baseline Widely available: every web feature checked in this code works in all major browsers.
 
 For each screen or component I share:
 1. Point to the exact places where it breaks this law and say why it matters to the user.

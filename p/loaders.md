@@ -1,12 +1,13 @@
 # Loaders & progress
 
-Components and UX patterns · kindofui build 1012 · Live demo: https://kindofui.vercel.app/#loaders
+Components and UX patterns · kindofui build 1013 · Live demo: https://kindofui.vercel.app/#loaders
 
 Spinners for short unknown waits, progress bars and rings when you know how far along it is, and buttons that show they're working.
 
 - **Good for:** Showing that work is happening
 - **Watch out:** Spinners for long tasks; show real progress
 - **Seen in:** Google Drive uploads, YouTube, every form submit
+- **Browser support:** Baseline Widely available: every web feature checked in this code works in all major browsers.
 
 ## Prompt for an AI assistant
 
@@ -16,6 +17,7 @@ What it is: Spinners for short unknown waits, progress bars and rings when you k
 Good for: Showing that work is happening.
 Watch out: Spinners for long tasks; show real progress.
 Seen in: Google Drive uploads, YouTube, every form submit
+Browser support: Baseline Widely available: every web feature checked in this code works in all major browsers.
 
 Requirements:
 1. Match my existing stack, components and design tokens. If I have none, use semantic HTML, CSS and a little vanilla JavaScript.
@@ -24,6 +26,7 @@ Requirements:
 4. Respect prefers-reduced-motion and keep any motion calm and short.
 5. Make it work from 320px wide up to large desktops with no sideways scrolling.
 6. Use realistic content instead of lorem ipsum, and do not add features I did not ask for.
+7. Target browsers: use web features that are Baseline Widely available; if you use newer ones (see Browser support), add a fallback.
 
 Use the kindofui reference code below for the look and behaviour. Adapt it to my project instead of pasting it as is.
 

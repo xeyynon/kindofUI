@@ -1,12 +1,13 @@
 # Accordion
 
-Navigation · kindofui build 1012 · Live demo: https://kindofui.vercel.app/#accordion
+Navigation · kindofui build 1013 · Live demo: https://kindofui.vercel.app/#accordion
 
 Stacked headers that expand to show their content. Opening one closes the others here.
 
 - **Good for:** FAQs and optional details
 - **Watch out:** Content most people need; it hides it
 - **Seen in:** FAQ pages, product specs, mobile settings
+- **Browser support:** Mutually exclusive <details> elements (since Sep 2024) is Baseline Newly available: fine in current browsers, older versions may lack it.
 
 ## Prompt for an AI assistant
 
@@ -16,6 +17,7 @@ What it is: Stacked headers that expand to show their content. Opening one close
 Good for: FAQs and optional details.
 Watch out: Content most people need; it hides it.
 Seen in: FAQ pages, product specs, mobile settings
+Browser support: Mutually exclusive <details> elements (since Sep 2024) is Baseline Newly available: fine in current browsers, older versions may lack it.
 
 Requirements:
 1. Match my existing stack, components and design tokens. If I have none, use semantic HTML, CSS and a little vanilla JavaScript.
@@ -24,6 +26,7 @@ Requirements:
 4. Respect prefers-reduced-motion and keep any motion calm and short.
 5. Make it work from 320px wide up to large desktops with no sideways scrolling.
 6. Use realistic content instead of lorem ipsum, and do not add features I did not ask for.
+7. Target browsers: use web features that are Baseline Widely available; if you use newer ones (see Browser support), add a fallback.
 
 Use the kindofui reference code below for the look and behaviour. Adapt it to my project instead of pasting it as is.
 

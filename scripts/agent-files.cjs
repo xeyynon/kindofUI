@@ -1,4 +1,5 @@
-// Writes the files AI agents read: llms.txt, patterns.json and p/<id>.md (plus p/decisions.md and p/ux-audit.md).
+// Also writes the browser-support block (#kui-baseline) into ui-style-atlas.html from web-features (pinned below).
+// Writes the files AI agents read: llms.txt, patterns.json and p/<id>.md (plus p/decisions.md, p/ux-audit.md and kindofui-skill.zip from skills/kindofui/).
 // Everything comes from window.kindofui.export() in ui-style-atlas.html, so the files say exactly what the page says.
 //
 //   node scripts/agent-files.cjs           write the files
@@ -15,7 +16,7 @@ const block = (lang, code) => { const f = fence(code); return `${f}${lang}\n${co
 const first = t => ((t || '').match(/^.*?[.!?](\s|$)/) || [t || ''])[0].trim();
 
 function patternMd(p, build) {
-  const facts = [p.goodFor && `- **Good for:** ${p.goodFor}`, p.watchOut && `- **Watch out:** ${p.watchOut}`, p.seenIn && `- **Seen in:** ${p.seenIn}`, p.basedOn && `- **Based on:** ${p.basedOn}`].filter(Boolean).join('\n');
+  const facts = [p.goodFor && `- **Good for:** ${p.goodFor}`, p.watchOut && `- **Watch out:** ${p.watchOut}`, p.seenIn && `- **Seen in:** ${p.seenIn}`, p.basedOn && `- **Based on:** ${p.basedOn}`, p.browserSupport && `- **Browser support:** ${p.browserSupport}`].filter(Boolean).join('\n');
   return `# ${p.title}\n\n${p.sectionName} · kindofui build ${build} · Live demo: ${SITE}/#${p.id}\n\n${p.description}\n\n${facts}\n\n## Prompt for an AI assistant\n\n${p.prompt}\n\n## Code\n\nCopy and adapt. The HTML and CSS are scoped to this demo, so they will not touch the page they are pasted into.\n\n### HTML\n\n${block('html', p.code.html)}\n### CSS\n\n${block('css', p.code.css)}` + (p.code.js ? `\n### JavaScript\n\n${block('js', p.code.js)}` : '\nNo JavaScript needed.\n');
 }
 
@@ -33,13 +34,58 @@ function auditMd(groups, byId, build) {
     groups.map(g => `## ${g.group}\n\n` + g.checks.map(c => `- [ ] ${c.check} ([${byId[c.pattern] ? byId[c.pattern].title : c.pattern}](${c.pattern}.md))`).join('\n') + '\n').join('\n');
 }
 
+// The skill folder as a zip for claude.ai upload. Stored entries and a fixed date, so the bytes are identical every run.
+function zip(entries) {
+  const crc32 = require('zlib').crc32, T = 0, D = (2020 - 1980) << 9 | 1 << 5 | 1;   // 2020-01-01 00:00, fixed
+  const parts = [], central = []; let off = 0;
+  for (const [name, text] of entries) {
+    const n = Buffer.from(name), d = Buffer.from(text.replace(/\r\n/g, '\n')), c = crc32(d) >>> 0;
+    const h = Buffer.alloc(30); h.writeUInt32LE(0x04034b50, 0); h.writeUInt16LE(20, 4); h.writeUInt16LE(0x0800, 6); h.writeUInt16LE(0, 8); h.writeUInt16LE(T, 10); h.writeUInt16LE(D, 12); h.writeUInt32LE(c, 14); h.writeUInt32LE(d.length, 18); h.writeUInt32LE(d.length, 22); h.writeUInt16LE(n.length, 26); h.writeUInt16LE(0, 28);
+    const ce = Buffer.alloc(46); ce.writeUInt32LE(0x02014b50, 0); ce.writeUInt16LE(20, 4); ce.writeUInt16LE(20, 6); ce.writeUInt16LE(0x0800, 8); ce.writeUInt16LE(0, 10); ce.writeUInt16LE(T, 12); ce.writeUInt16LE(D, 14); ce.writeUInt32LE(c, 16); ce.writeUInt32LE(d.length, 20); ce.writeUInt32LE(d.length, 24); ce.writeUInt16LE(n.length, 28); ce.writeUInt32LE(off, 42);
+    parts.push(h, n, d); central.push(ce, n); off += h.length + n.length + d.length;
+  }
+  const cd = Buffer.concat(central), e = Buffer.alloc(22); e.writeUInt32LE(0x06054b50, 0); e.writeUInt16LE(entries.length, 8); e.writeUInt16LE(entries.length, 10); e.writeUInt32LE(cd.length, 12); e.writeUInt32LE(off, 16);
+  return Buffer.concat([...parts, cd, e]);
+}
+
+// Baseline data: web-features (Apache-2.0), pinned. Bump both values together when updating.
+const WF_VERSION = '3.50.0', WF_RELEASED = '2026-12-10';
+// Web features detected in a card's copied code. Only these are checked; the card text says "every web feature checked".
+const DETECT = {
+  has: /:has\(/, 'container-queries': /@container|container-type/, 'color-mix': /color-mix\(/, 'backdrop-filter': /backdrop-filter/,
+  'details-name': /<details[^>]*\sname=/, popover: /<[a-z][^>]*\s(popover|popovertarget)(=|\s|>)/, 'starting-style': /@starting-style/, dialog: /<dialog[\s>]/,
+  'scroll-snap': /scroll-snap-/, 'sticky-positioning': /position:\s*sticky/, 'text-wrap-balance': /text-wrap:\s*balance/, 'accent-color': /accent-color/,
+  masks: /(^|[;{\s])(-webkit-)?mask(-image)?\s*:/, 'conic-gradients': /conic-gradient/, 'focus-visible': /:focus-visible/, 'prefers-reduced-motion': /prefers-reduced-motion/,
+  subgrid: /subgrid/, 'clip-path': /clip-path/, 'mix-blend-mode': /mix-blend-mode/, 'scroll-behavior': /scroll-behavior/, 'overscroll-behavior': /overscroll-behavior/,
+  'field-sizing': /field-sizing/, 'scroll-driven-animations': /animation-timeline/, inert: /\sinert(\s|=|>)|\.inert\s*=/, 'aspect-ratio': /aspect-ratio/,
+  'view-transitions': /startViewTransition|view-transition-name|@view-transition/, 'anchor-positioning': /anchor-name|position-anchor|anchor\(/, 'invoker-commands': /commandfor/,
+  'light-dark': /light-dark\(/, 'cascade-layers': /@layer/, scope: /@scope/, backdrop: /::backdrop/, 'viewport-unit-variants': /\d(dvh|svh|lvh|dvw|svw|lvw)\b/
+};
+function getJSON(url, n = 0) { const https = require('https'); return new Promise((ok, no) => https.get(url, { headers: { 'User-Agent': 'kindofui-build' } }, r => {
+  if (r.statusCode >= 300 && r.statusCode < 400 && r.headers.location && n < 5) { r.resume(); return getJSON(r.headers.location, n + 1).then(ok, no); }
+  if (r.statusCode !== 200) { r.resume(); return no(new Error('HTTP ' + r.statusCode + ' for ' + url)); }
+  let b = ''; r.setEncoding('utf8'); r.on('data', c => b += c); r.on('end', () => { try { ok(JSON.parse(b)); } catch (e) { no(e); } }); }).on('error', no)); }
+async function webFeatures() {
+  const cache = path.join(require('os').tmpdir(), `web-features-${WF_VERSION}.json`);
+  if (fs.existsSync(cache)) return JSON.parse(fs.readFileSync(cache, 'utf8'));
+  const d = await getJSON(`https://github.com/web-platform-dx/web-features/releases/download/v${WF_VERSION}/data.json`);
+  fs.writeFileSync(cache, JSON.stringify(d)); return d;
+}
+function baselineBlock(patterns, wf) {
+  const cards = {}, used = new Set();
+  for (const p of patterns) { const code = p.code.html + '\n' + p.code.css + '\n' + p.code.js; const ids = Object.keys(DETECT).filter(k => wf.features[k] && DETECT[k].test(code)); if (ids.length) cards[p.id] = ids; ids.forEach(i => used.add(i)); }
+  const features = {}; [...used].sort().forEach(k => { const f = wf.features[k], st = f.status || {}; features[k] = { name: f.name, b: st.baseline, lo: st.baseline_low_date || null, hi: st.baseline_high_date || null }; });
+  return JSON.stringify({ version: WF_VERSION, released: WF_RELEASED, checked: Object.keys(DETECT).length, features, cards });
+}
+
 function llmsTxt(data) {
   const secs = []; data.patterns.forEach(p => { let s = secs.find(x => x.id === p.section); if (!s) secs.push(s = { id: p.section, name: p.sectionName, items: [] }); s.items.push(p); });
   return `# kindofui\n\n> ${data.patterns.length} live UI and UX patterns. Each one has when to use it, when it hurts, what it is based on or where it is seen, a ready prompt for AI assistants, and copyable HTML, CSS and JavaScript. Build ${data.build}.\n\n` +
     `Read these files instead of scraping the page. Every pattern has its own Markdown page with the full prompt and code.\n\n` +
     `- [All patterns as JSON](${SITE}/patterns.json): every pattern with its facts, prompt and code, plus the decision guides, the UX audit and the Compare screens\n` +
     `- [Which should I use?](${SITE}/p/decisions.md): ${data.decisions.length} decision guides, for example modal vs drawer vs toast, spinner vs skeleton vs last known value, when to show form errors\n` +
-    `- [UX audit checklist](${SITE}/p/ux-audit.md): ${data.uxAudit.reduce((n, g) => n + g.checks.length, 0)} checks to review an interface, each linked to its pattern\n\n` +
+    `- [UX audit checklist](${SITE}/p/ux-audit.md): ${data.uxAudit.reduce((n, g) => n + g.checks.length, 0)} checks to review an interface, each linked to its pattern\n` +
+    `- [kindofui skill](${SITE}/skills/kindofui/SKILL.md): an Agent Skill that tells an agent when and how to use these files; zip for claude.ai upload at ${SITE}/kindofui-skill.zip\n\n` +
     secs.map(s => `## ${s.name}\n\n` + s.items.map(p => `- [${p.title}](${SITE}/p/${p.id}.md): ${first(p.description)}`).join('\n') + '\n').join('\n') +
     `\n## Optional\n\n- [Live site](${SITE}/): every pattern as an interactive demo, the Compare tool (${data.compare.screens.length} screens in ${data.compare.styles.length} visual styles) and the tools\n- [Source](https://github.com/xeyynon/kindofUI)\n`;
 }
@@ -48,18 +94,25 @@ function llmsTxt(data) {
   const check = process.argv.includes('--check');
   const browser = await pw.chromium.launch(process.env.CHROMIUM_PATH ? { executablePath: process.env.CHROMIUM_PATH } : {});
   const page = await browser.newPage(); const errs = []; page.on('pageerror', e => errs.push(e.message));
-  await page.goto('file:///' + path.join(ROOT, 'ui-style-atlas.html').replace(/\\/g, '/')); await page.waitForTimeout(500);
-  const data = await page.evaluate(() => window.kindofui.export()); await browser.close();
+  const HTML = path.join(ROOT, 'ui-style-atlas.html'), load = async () => { await page.goto('file:///' + HTML.replace(/\\/g, '/')); await page.waitForTimeout(500); return page.evaluate(() => window.kindofui.export()); };
+  let data = await load();
+  // 1. browser support block in the page, from the cards' own code
+  const wf = await webFeatures(), block = baselineBlock(data.patterns, wf), html = fs.readFileSync(HTML, 'utf8');
+  const BL_RE = /(<script type="application\/json" id="kui-baseline">)([\s\S]*?)(<\/script>)/, blStale = (html.match(BL_RE) || [])[2] !== block;
+  if (blStale && !check) { fs.writeFileSync(HTML, html.replace(BL_RE, (m, a, b, c) => a + block + c)); data = await load(); console.log('Updated the browser support block in ui-style-atlas.html (web-features ' + WF_VERSION + ').'); }
+  await browser.close();
   if (errs.length) { console.error('Page errors:', errs); process.exit(1); }
   const byId = Object.fromEntries(data.patterns.map(p => [p.id, p]));
   const files = { 'llms.txt': llmsTxt(data), 'patterns.json': JSON.stringify(data, null, 1) + '\n', 'p/decisions.md': decisionsMd(data.decisions, byId, data.build), 'p/ux-audit.md': auditMd(data.uxAudit, byId, data.build) };
   data.patterns.forEach(p => { files[`p/${p.id}.md`] = patternMd(p, data.build); });
+  files['kindofui-skill.zip'] = zip([['kindofui/SKILL.md', fs.readFileSync(path.join(ROOT, 'skills/kindofui/SKILL.md'), 'utf8')]]);
   const norm = t => t.replace(/\r\n/g, '\n');
-  const stale = Object.entries(files).filter(([f, t]) => { const fp = path.join(ROOT, f); return !fs.existsSync(fp) || norm(fs.readFileSync(fp, 'utf8')) !== t; }).map(([f]) => f);
+  const stale = Object.entries(files).filter(([f, t]) => { const fp = path.join(ROOT, f); return !fs.existsSync(fp) || (Buffer.isBuffer(t) ? !fs.readFileSync(fp).equals(t) : norm(fs.readFileSync(fp, 'utf8')) !== t); }).map(([f]) => f);
   const pdir = path.join(ROOT, 'p'), extra = fs.existsSync(pdir) ? fs.readdirSync(pdir).map(f => 'p/' + f).filter(f => !(f in files)) : [];
+  if (check && blStale) stale.unshift('ui-style-atlas.html (#kui-baseline block)');
   if (check) { if (stale.length || extra.length) { console.error(`Agent files are out of date: ${stale.length} differ, ${extra.length} no longer made by the page.\n` + [...stale, ...extra].slice(0, 20).join('\n')); process.exit(1); } console.log(`Agent files match the page: ${Object.keys(files).length} files, build ${data.build}.`); return; }
   fs.mkdirSync(pdir, { recursive: true });
   for (const [f, t] of Object.entries(files)) fs.writeFileSync(path.join(ROOT, f), t);
   extra.forEach(f => console.log('No longer made by the page (left in place, review and remove by hand):', f));
-  console.log(`Wrote ${Object.keys(files).length} files for build ${data.build}: llms.txt, patterns.json, p/decisions.md, p/ux-audit.md and ${data.patterns.length} pattern pages.`);
+  console.log(`Wrote ${Object.keys(files).length} files for build ${data.build}: llms.txt, patterns.json, kindofui-skill.zip, p/decisions.md, p/ux-audit.md and ${data.patterns.length} pattern pages.`);
 })().catch(e => { console.error(e); process.exit(1); });

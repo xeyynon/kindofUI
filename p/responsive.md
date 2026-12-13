@@ -1,12 +1,13 @@
 # Mobile-first & responsive
 
-Process and methods · kindofui build 1012 · Live demo: https://kindofui.vercel.app/#responsive
+Process and methods · kindofui build 1013 · Live demo: https://kindofui.vercel.app/#responsive
 
 Design for the smallest screen first, then let the same content reflow into more columns as space grows.
 
 - **Good for:** Every website and web app
 - **Watch out:** Designing desktop first and squeezing it later
 - **Seen in:** every modern website; this page reflows the same way
+- **Browser support:** Baseline Widely available: every web feature checked in this code works in all major browsers.
 
 ## Prompt for an AI assistant
 
@@ -16,6 +17,7 @@ What it is: Design for the smallest screen first, then let the same content refl
 Good for: Every website and web app.
 Watch out: Designing desktop first and squeezing it later.
 Seen in: every modern website; this page reflows the same way
+Browser support: Baseline Widely available: every web feature checked in this code works in all major browsers.
 
 Steps:
 1. Ask me the few questions you need about my product and users first.

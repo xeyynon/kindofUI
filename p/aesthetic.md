@@ -1,12 +1,13 @@
 # Aesthetic-usability effect
 
-UX laws · kindofui build 1012 · Live demo: https://kindofui.vercel.app/#aesthetic
+UX laws · kindofui build 1013 · Live demo: https://kindofui.vercel.app/#aesthetic
 
 People think good-looking designs are easier to use, and forgive small problems in them. Both forms do the same job.
 
 - **Good for:** Building trust and patience through polish
 - **Watch out:** Using polish to hide real usability problems
 - **Seen in:** Stripe, Linear, Apple
+- **Browser support:** Baseline Widely available: every web feature checked in this code works in all major browsers.
 
 ## Prompt for an AI assistant
 
@@ -16,6 +17,7 @@ What it is: People think good-looking designs are easier to use, and forgive sma
 Good for: Building trust and patience through polish.
 Watch out: Using polish to hide real usability problems.
 Seen in: Stripe, Linear, Apple
+Browser support: Baseline Widely available: every web feature checked in this code works in all major browsers.
 
 For each screen or component I share:
 1. Point to the exact places where it breaks this law and say why it matters to the user.

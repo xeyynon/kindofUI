@@ -1,12 +1,13 @@
 # Hick's law
 
-UX laws · kindofui build 1012 · Live demo: https://kindofui.vercel.app/#hick
+UX laws · kindofui build 1013 · Live demo: https://kindofui.vercel.app/#hick
 
 The more choices people see at once, the longer they take to decide. Group and reduce options.
 
 - **Good for:** Menus, settings, choice-heavy screens
 - **Watch out:** Burying common choices too deep while grouping
 - **Seen in:** grouped settings menus, short restaurant menus, Google's homepage
+- **Browser support:** Baseline Widely available: every web feature checked in this code works in all major browsers.
 
 ## Prompt for an AI assistant
 
@@ -16,6 +17,7 @@ What it is: The more choices people see at once, the longer they take to decide.
 Good for: Menus, settings, choice-heavy screens.
 Watch out: Burying common choices too deep while grouping.
 Seen in: grouped settings menus, short restaurant menus, Google's homepage
+Browser support: Baseline Widely available: every web feature checked in this code works in all major browsers.
 
 For each screen or component I share:
 1. Point to the exact places where it breaks this law and say why it matters to the user.

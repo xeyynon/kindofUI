@@ -1,12 +1,13 @@
 # Wireframe vs mockup vs prototype
 
-Process and methods · kindofui build 1012 · Live demo: https://kindofui.vercel.app/#fidelity
+Process and methods · kindofui build 1013 · Live demo: https://kindofui.vercel.app/#fidelity
 
 Three levels of detail. Wireframes test structure, mockups show the final look, and prototypes let people click through before anything is built.
 
 - **Good for:** Choosing the right detail for each stage
 - **Watch out:** Polishing visuals before the flow works
 - **Seen in:** Figma, Balsamiq, design handoffs
+- **Browser support:** Baseline Widely available: every web feature checked in this code works in all major browsers.
 
 ## Prompt for an AI assistant
 
@@ -16,6 +17,7 @@ What it is: Three levels of detail. Wireframes test structure, mockups show the 
 Good for: Choosing the right detail for each stage.
 Watch out: Polishing visuals before the flow works.
 Seen in: Figma, Balsamiq, design handoffs
+Browser support: Baseline Widely available: every web feature checked in this code works in all major browsers.
 
 Steps:
 1. Ask me the few questions you need about my product and users first.

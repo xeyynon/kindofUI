@@ -1,12 +1,13 @@
 # Fluent (Windows style)
 
-Visual styles · kindofui build 1012 · Live demo: https://kindofui.vercel.app/#fluent
+Visual styles · kindofui build 1013 · Live demo: https://kindofui.vercel.app/#fluent
 
 Microsoft's design system: soft tinted backgrounds, light cards, a blue accent bar on the selected item and rounded toggles.
 
 - **Good for:** Windows apps and Microsoft-ecosystem tools
 - **Watch out:** Brands that need their own identity
 - **Seen in:** Windows 11 Settings, Microsoft 365, Teams
+- **Browser support:** accent-color is not in every major browser yet (web-features), so keep a fallback.
 
 ## Prompt for an AI assistant
 
@@ -16,6 +17,7 @@ What it is: Microsoft's design system: soft tinted backgrounds, light cards, a b
 Good for: Windows apps and Microsoft-ecosystem tools.
 Watch out: Brands that need their own identity.
 Seen in: Windows 11 Settings, Microsoft 365, Teams
+Browser support: accent-color is not in every major browser yet (web-features), so keep a fallback.
 
 Requirements:
 1. Match my existing stack, components and design tokens. If I have none, use semantic HTML, CSS and a little vanilla JavaScript.
@@ -24,6 +26,7 @@ Requirements:
 4. Respect prefers-reduced-motion and keep any motion calm and short.
 5. Make it work from 320px wide up to large desktops with no sideways scrolling.
 6. Use realistic content instead of lorem ipsum, and do not add features I did not ask for.
+7. Target browsers: use web features that are Baseline Widely available; if you use newer ones (see Browser support), add a fallback.
 
 Use the kindofui reference code below for the look and behaviour. Adapt it to my project instead of pasting it as is.
 

@@ -1,12 +1,13 @@
 # Semantic HTML & ARIA
 
-Accessibility and motion · kindofui build 1012 · Live demo: https://kindofui.vercel.app/#aria
+Accessibility and motion · kindofui build 1013 · Live demo: https://kindofui.vercel.app/#aria
 
 Use real buttons, labels and alt text so screen readers can announce what things are. Add ARIA only when native HTML can't do it.
 
 - **Good for:** Custom controls and icon-only buttons
 - **Watch out:** Adding ARIA where a native element would do
 - **Seen in:** every accessible website and app
+- **Browser support:** Baseline Widely available: every web feature checked in this code works in all major browsers.
 
 ## Prompt for an AI assistant
 
@@ -16,6 +17,7 @@ What it is: Use real buttons, labels and alt text so screen readers can announce
 Good for: Custom controls and icon-only buttons.
 Watch out: Adding ARIA where a native element would do.
 Seen in: every accessible website and app
+Browser support: Baseline Widely available: every web feature checked in this code works in all major browsers.
 
 Steps:
 1. Audit every page and component I share against this practice and list each problem with its element.

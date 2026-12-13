@@ -1,12 +1,13 @@
 # Mega menu
 
-Navigation · kindofui build 1012 · Live demo: https://kindofui.vercel.app/#mega
+Navigation · kindofui build 1013 · Live demo: https://kindofui.vercel.app/#mega
 
 A wide dropdown that shows many grouped links at once, often with a promo tile. Used when a site has lots of sections.
 
 - **Good for:** Large sites with many categories
 - **Watch out:** Small sites; a simple menu is faster
 - **Seen in:** Amazon, Adobe, Microsoft, big retail sites
+- **Browser support:** Baseline Widely available: every web feature checked in this code works in all major browsers.
 
 ## Prompt for an AI assistant
 
@@ -16,6 +17,7 @@ What it is: A wide dropdown that shows many grouped links at once, often with a 
 Good for: Large sites with many categories.
 Watch out: Small sites; a simple menu is faster.
 Seen in: Amazon, Adobe, Microsoft, big retail sites
+Browser support: Baseline Widely available: every web feature checked in this code works in all major browsers.
 
 Requirements:
 1. Match my existing stack, components and design tokens. If I have none, use semantic HTML, CSS and a little vanilla JavaScript.
@@ -24,6 +26,7 @@ Requirements:
 4. Respect prefers-reduced-motion and keep any motion calm and short.
 5. Make it work from 320px wide up to large desktops with no sideways scrolling.
 6. Use realistic content instead of lorem ipsum, and do not add features I did not ask for.
+7. Target browsers: use web features that are Baseline Widely available; if you use newer ones (see Browser support), add a fallback.
 
 Use the kindofui reference code below for the look and behaviour. Adapt it to my project instead of pasting it as is.
 

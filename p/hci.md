@@ -1,12 +1,13 @@
 # HCI: Human-Computer Interaction
 
-Process and methods · kindofui build 1012 · Live demo: https://kindofui.vercel.app/#hci
+Process and methods · kindofui build 1013 · Live demo: https://kindofui.vercel.app/#hci
 
 HCI studies how people perceive, think and act when they use computers. It turns "make it nicer" into specific fixes: clear feedback, visible signifiers, helpful constraints and natural mapping.
 
 - **Good for:** Explaining why users get stuck and fixing it with evidence
 - **Watch out:** Treating principles as rules without testing with real users
 - **Seen in:** Don Norman's "The Design of Everyday Things", Apple HIG and Material guidelines, usability labs and ACM SIGCHI research
+- **Browser support:** Baseline Widely available: every web feature checked in this code works in all major browsers.
 
 ## Prompt for an AI assistant
 
@@ -16,6 +17,7 @@ What it is: HCI studies how people perceive, think and act when they use compute
 Good for: Explaining why users get stuck and fixing it with evidence.
 Watch out: Treating principles as rules without testing with real users.
 Seen in: Don Norman's "The Design of Everyday Things", Apple HIG and Material guidelines, usability labs and ACM SIGCHI research
+Browser support: Baseline Widely available: every web feature checked in this code works in all major browsers.
 
 Steps:
 1. Ask me the few questions you need about my product and users first.

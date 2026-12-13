@@ -1,12 +1,13 @@
 # Glassmorphism
 
-Visual styles · kindofui build 1012 · Live demo: https://kindofui.vercel.app/#glass
+Visual styles · kindofui build 1013 · Live demo: https://kindofui.vercel.app/#glass
 
 Frosted, semi-transparent panels that blur what sits behind them, with a thin light border. Needs a colorful background to work.
 
 - **Good for:** Overlays and controls over rich photos or gradients
 - **Watch out:** Plain backgrounds and text-heavy screens; check contrast
 - **Seen in:** visionOS, iOS Control Center, Windows 11 Acrylic
+- **Browser support:** backdrop-filter (since Sep 2024) is Baseline Newly available: fine in current browsers, older versions may lack it.
 
 ## Prompt for an AI assistant
 
@@ -16,6 +17,7 @@ What it is: Frosted, semi-transparent panels that blur what sits behind them, wi
 Good for: Overlays and controls over rich photos or gradients.
 Watch out: Plain backgrounds and text-heavy screens; check contrast.
 Seen in: visionOS, iOS Control Center, Windows 11 Acrylic
+Browser support: backdrop-filter (since Sep 2024) is Baseline Newly available: fine in current browsers, older versions may lack it.
 
 Requirements:
 1. Match my existing stack, components and design tokens. If I have none, use semantic HTML, CSS and a little vanilla JavaScript.
@@ -24,6 +26,7 @@ Requirements:
 4. Respect prefers-reduced-motion and keep any motion calm and short.
 5. Make it work from 320px wide up to large desktops with no sideways scrolling.
 6. Use realistic content instead of lorem ipsum, and do not add features I did not ask for.
+7. Target browsers: use web features that are Baseline Widely available; if you use newer ones (see Browser support), add a fallback.
 
 Use the kindofui reference code below for the look and behaviour. Adapt it to my project instead of pasting it as is.
 

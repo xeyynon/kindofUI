@@ -1,12 +1,13 @@
 # Back button closes overlays
 
-Navigation · kindofui build 1012 · Live demo: https://kindofui.vercel.app/#backbutton
+Navigation · kindofui build 1013 · Live demo: https://kindofui.vercel.app/#backbutton
 
 People expect Back to undo what looks like a new page: a photo opened full screen, a filter, a step. Add a history entry for those views, so Back closes the photo instead of leaving the whole page and losing their place.
 
 - **Good for:** Photo viewers, filters, multi-step flows, single-page apps
 - **Watch out:** Adding history for tiny toggles; Back then feels stuck
 - **Based on:** Baymard on Back button expectations (2020): 59% of e-commerce sites break at least one; 37% get overlays wrong
+- **Browser support:** Baseline Widely available: every web feature checked in this code works in all major browsers.
 
 ## Prompt for an AI assistant
 
@@ -16,6 +17,7 @@ What it is: People expect Back to undo what looks like a new page: a photo opene
 Good for: Photo viewers, filters, multi-step flows, single-page apps.
 Watch out: Adding history for tiny toggles; Back then feels stuck.
 Based on: Baymard on Back button expectations (2020): 59% of e-commerce sites break at least one; 37% get overlays wrong
+Browser support: Baseline Widely available: every web feature checked in this code works in all major browsers.
 
 Requirements:
 1. Match my existing stack, components and design tokens. If I have none, use semantic HTML, CSS and a little vanilla JavaScript.
@@ -24,6 +26,7 @@ Requirements:
 4. Respect prefers-reduced-motion and keep any motion calm and short.
 5. Make it work from 320px wide up to large desktops with no sideways scrolling.
 6. Use realistic content instead of lorem ipsum, and do not add features I did not ask for.
+7. Target browsers: use web features that are Baseline Widely available; if you use newer ones (see Browser support), add a fallback.
 
 Use the kindofui reference code below for the look and behaviour. Adapt it to my project instead of pasting it as is.
 

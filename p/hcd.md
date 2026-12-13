@@ -1,12 +1,13 @@
 # Human-centered design process
 
-Process and methods · kindofui build 1012 · Live demo: https://kindofui.vercel.app/#hcd
+Process and methods · kindofui build 1013 · Live demo: https://kindofui.vercel.app/#hcd
 
 Start from real users, not assumptions. Research, define the problem, explore ideas, prototype, test with people, and loop back with what you learn.
 
 - **Good for:** New products and big redesigns
 - **Watch out:** Skipping research and guessing
 - **Seen in:** IDEO, Google Design Sprint, Stanford d.school "design thinking"
+- **Browser support:** Baseline Widely available: every web feature checked in this code works in all major browsers.
 
 ## Prompt for an AI assistant
 
@@ -16,6 +17,7 @@ What it is: Start from real users, not assumptions. Research, define the problem
 Good for: New products and big redesigns.
 Watch out: Skipping research and guessing.
 Seen in: IDEO, Google Design Sprint, Stanford d.school "design thinking"
+Browser support: Baseline Widely available: every web feature checked in this code works in all major browsers.
 
 Steps:
 1. Ask me the few questions you need about my product and users first.

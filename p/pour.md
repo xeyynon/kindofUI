@@ -1,12 +1,13 @@
 # WCAG POUR principles
 
-Accessibility and motion · kindofui build 1012 · Live demo: https://kindofui.vercel.app/#pour
+Accessibility and motion · kindofui build 1013 · Live demo: https://kindofui.vercel.app/#pour
 
 The four principles the Web Content Accessibility Guidelines are built on. Every WCAG rule fits under one of them.
 
 - **Good for:** Structuring accessibility reviews
 - **Watch out:** Relying only on automated checkers
 - **Seen in:** WCAG 2.2, accessibility audits and laws worldwide
+- **Browser support:** Baseline Widely available: every web feature checked in this code works in all major browsers.
 
 ## Prompt for an AI assistant
 
@@ -16,6 +17,7 @@ What it is: The four principles the Web Content Accessibility Guidelines are bui
 Good for: Structuring accessibility reviews.
 Watch out: Relying only on automated checkers.
 Seen in: WCAG 2.2, accessibility audits and laws worldwide
+Browser support: Baseline Widely available: every web feature checked in this code works in all major browsers.
 
 Steps:
 1. Audit every page and component I share against this practice and list each problem with its element.

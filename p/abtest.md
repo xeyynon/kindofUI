@@ -1,12 +1,13 @@
 # A/B testing
 
-Process and methods · kindofui build 1012 · Live demo: https://kindofui.vercel.app/#abtest
+Process and methods · kindofui build 1013 · Live demo: https://kindofui.vercel.app/#abtest
 
 Show two versions to similar groups of real users and keep the one that performs better, only once the result is statistically reliable.
 
 - **Good for:** Choosing between two options with real data
 - **Watch out:** Small samples or stopping tests early
 - **Seen in:** Booking.com, Amazon, Optimizely, GrowthBook
+- **Browser support:** Baseline Widely available: every web feature checked in this code works in all major browsers.
 
 ## Prompt for an AI assistant
 
@@ -16,6 +17,7 @@ What it is: Show two versions to similar groups of real users and keep the one t
 Good for: Choosing between two options with real data.
 Watch out: Small samples or stopping tests early.
 Seen in: Booking.com, Amazon, Optimizely, GrowthBook
+Browser support: Baseline Widely available: every web feature checked in this code works in all major browsers.
 
 Steps:
 1. Ask me the few questions you need about my product and users first.

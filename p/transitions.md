@@ -1,12 +1,13 @@
 # Page transitions
 
-Accessibility and motion · kindofui build 1012 · Live demo: https://kindofui.vercel.app/#transitions
+Accessibility and motion · kindofui build 1013 · Live demo: https://kindofui.vercel.app/#transitions
 
 Motion between screens shows where you came from and where you went.
 
 - **Good for:** Showing where content came from and went
 - **Watch out:** Slow transitions that delay every tap
 - **Seen in:** iOS navigation, Material container transform
+- **Browser support:** Baseline Widely available: every web feature checked in this code works in all major browsers.
 
 ## Prompt for an AI assistant
 
@@ -16,6 +17,7 @@ What it is: Motion between screens shows where you came from and where you went.
 Good for: Showing where content came from and went.
 Watch out: Slow transitions that delay every tap.
 Seen in: iOS navigation, Material container transform
+Browser support: Baseline Widely available: every web feature checked in this code works in all major browsers.
 
 Steps:
 1. Audit every page and component I share against this practice and list each problem with its element.

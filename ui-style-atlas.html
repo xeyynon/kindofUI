@@ -158,6 +158,8 @@ html{scroll-padding-top:130px}
 .meta p{margin:0;font-size:14px}
 .seen{font:13px/1.5 var(--body);color:var(--muted)}
 .seen b{font-weight:600;color:var(--fg)}
+.kx-support{font:13px/1.5 var(--body);color:var(--muted)}
+.kx-support b{font-weight:600;color:var(--fg)}
 .pill{font:600 10px var(--mono);letter-spacing:.06em;text-transform:uppercase;padding:2px 7px;border-radius:4px;border:1px solid var(--line);color:var(--muted)}
 .pill.bad{color:var(--warn);border-color:var(--warn)}
 button{font:inherit;cursor:pointer}
@@ -944,6 +946,17 @@ nav.index button.on .kn{color:inherit}
 .tl-seg label:first-child span{border-left:0}
 .tl-seg input:checked+span{background:var(--fg);color:var(--bg)}
 @media (pointer:coarse){.tl-seg span{min-height:44px}}
+.tl-lookform{grid-template-columns:1fr}
+.tl-lookform textarea{font:13px/1.5 var(--mono);min-height:160px}
+.tl-lookout{margin-top:16px}
+.tl-looklist{list-style:none;margin:0;padding:0;display:grid;gap:10px}
+.tl-item p.tl-lookh{color:var(--fg);margin-bottom:4px}
+.tl-lookh .tl-kind{display:inline;margin:0 0 0 6px}
+.tl-lines{list-style:none;margin:8px 0 0;padding:0;display:grid;gap:3px;font-size:13px}
+.tl-lines li{display:flex;gap:10px;min-width:0}
+.tl-lines span{color:var(--muted);flex:none;min-width:56px}
+.tl-lines code{font:12.5px var(--mono);overflow:hidden;text-overflow:ellipsis;white-space:nowrap;min-width:0}
+.tl-lookfoot{margin-top:12px}
 
 /* ---------- build 1011: finding things, phones, polish ---------- */
 .codebtn{display:inline-flex;align-items:center;gap:6px}
@@ -1009,12 +1022,18 @@ nav.index button.on .kn{color:inherit}
 .agd .ag-ex code{font:12.5px/1.5 var(--mono);white-space:pre-wrap;overflow-wrap:anywhere}
 .agd .ag-ex button,.agd .ag-foot button{border:1px solid var(--line);background:var(--surface);color:var(--fg);border-radius:8px;padding:6px 12px;font:600 13px var(--body);white-space:nowrap}
 .agd ul{list-style:none;margin:0;padding:0;border:1px solid var(--line);border-radius:8px}
-.agd li{display:grid;gap:1px;padding:8px 12px;border-top:1px solid var(--line)}
-.agd li:first-child{border-top:0}
-.agd li a{color:var(--fg);font:600 13px var(--mono);text-decoration:none}
-.agd li a:hover{text-decoration:underline}
-.agd li span{color:var(--muted);font-size:13px}
+.agd ul li{display:grid;gap:1px;padding:8px 12px;border-top:1px solid var(--line)}
+.agd ul li:first-child{border-top:0}
+.agd ul li a{color:var(--fg);font:600 13px var(--mono);text-decoration:none}
+.agd ul li a:hover{text-decoration:underline}
+.agd ul li span{color:var(--muted);font-size:13px}
 .agd .ag-foot{display:flex;justify-content:flex-end;margin-top:16px}
+.agd .ag-steps{margin:0;padding-left:20px;display:grid;gap:6px;color:var(--muted);font-size:14px}
+.agd .ag-steps li{padding-left:2px}
+.agd .ag-steps b{color:var(--fg)}
+.agd .ag-steps a{color:var(--fg)}
+.agd .ag-steps code{font:12px var(--mono);overflow-wrap:anywhere}
+.agd{max-height:min(88vh,760px);overflow:auto}
 .kh-clear[hidden],.kh-count[hidden],.noresult[hidden],.saved-note[hidden],.kh-new[hidden],nav.index button[hidden]{display:none!important}
 nav.index button{border-radius:0}
 .wrap.searching{display:flex;flex-direction:column}
@@ -2138,7 +2157,7 @@ nav.index button{border-radius:0}
 <header class="top" id="top">
   <div class="kh-bar">
     <a class="kh-brand" href="#top" aria-label="kindofui, back to the top"><span class="kh-mark" aria-hidden="true"></span>kindofui</a>
-    <div class="kh-end"><span class="kh-ag"><button type="button" class="kh-link" id="kh-agents" aria-expanded="false" aria-controls="kh-agmenu">For AI agents<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m4 6 4 4 4-4"/></svg></button><div class="kh-agtree" id="kh-agmenu"><div class="kh-agin"><div class="kh-agkids"><button type="button" data-ag="copy"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="5" width="8.5" height="8.5" rx="1.5"/><path d="M3 10.5V3.5A1 1 0 0 1 4 2.5h6.5"/></svg><span><b>Copy</b><small>Ready to paste into any AI chat</small></span></button><button type="button" data-ag="show"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M1.5 8S4 3.5 8 3.5 14.5 8 14.5 8 12 12.5 8 12.5 1.5 8 1.5 8Z"/><circle cx="8" cy="8" r="2"/></svg><span><b>Show</b><small>How agents use it, the files and a ready prompt</small></span></button><button type="button" data-ag="download"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 2.5v8M4.5 7 8 10.5 11.5 7M3 13.5h10"/></svg><span><b>Download</b><small>Save it as kindofui.md</small></span></button></div></div></div></span><button type="button" class="kh-link" id="kh-keys" aria-haspopup="dialog"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="1.5" y="4" width="13" height="8.5" rx="1.5"/><path d="M4 6.8h.01M6.3 6.8h.01M8.6 6.8h.01M10.9 6.8h.01M5 9.8h6"/></svg>Shortcuts</button><button type="button" class="kh-saved" id="kh-saved" aria-pressed="false" aria-label="Saved cards, 0"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" aria-hidden="true"><path d="M4 2.5h8v11l-4-3-4 3z"/></svg><span class="kh-sv">Saved</span><span class="kh-svn" id="saved-n">0</span></button><div class="kh-gh"><a href="https://github.com/xeyynon/kindofUI" target="_blank" rel="noopener noreferrer" aria-label="kindofui on GitHub (opens in a new tab)"><svg viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0 0 16 8c0-4.42-3.58-8-8-8Z"/></svg><span class="kh-repo">kindofui</span></a><button type="button" class="kh-build" id="kh-build" aria-haspopup="dialog" aria-label="What's new in build 1012"><span class="kh-new" hidden></span><span class="kh-bw">Build </span><span class="kh-v">v</span>1012</button></div><button type="button" class="kh-theme" id="kh-theme" data-mode="dark" aria-label="Switch to light theme"><svg class="moon" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M6.2 1.6a6.5 6.5 0 1 0 8.2 8.2A5.5 5.5 0 0 1 6.2 1.6Z"/></svg><svg class="sun" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true"><circle cx="8" cy="8" r="3"/><path d="M8 1v1.5M8 13.5V15M1 8h1.5M13.5 8H15M3.05 3.05l1.06 1.06M11.89 11.89l1.06 1.06M3.05 12.95l1.06-1.06M11.89 4.11l1.06-1.06"/></svg></button></div>
+    <div class="kh-end"><span class="kh-ag"><button type="button" class="kh-link" id="kh-agents" aria-expanded="false" aria-controls="kh-agmenu">For AI agents<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m4 6 4 4 4-4"/></svg></button><div class="kh-agtree" id="kh-agmenu"><div class="kh-agin"><div class="kh-agkids"><button type="button" data-ag="copy"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="5" width="8.5" height="8.5" rx="1.5"/><path d="M3 10.5V3.5A1 1 0 0 1 4 2.5h6.5"/></svg><span><b>Copy</b><small>Ready to paste into any AI chat</small></span></button><button type="button" data-ag="show"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M1.5 8S4 3.5 8 3.5 14.5 8 14.5 8 12 12.5 8 12.5 1.5 8 1.5 8Z"/><circle cx="8" cy="8" r="2"/></svg><span><b>Show</b><small>How agents use it, the files and a ready prompt</small></span></button><button type="button" data-ag="download"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 2.5v8M4.5 7 8 10.5 11.5 7M3 13.5h10"/></svg><span><b>Download</b><small>Save it as kindofui.md</small></span></button><button type="button" data-ag="skill"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.5 5 8 2.5 13.5 5v6L8 13.5 2.5 11z"/><path d="M2.5 5 8 7.5 13.5 5M8 7.5v6"/></svg><span><b>Get the skill</b><small>For Claude Code, claude.ai and other agents</small></span></button></div></div></div></span><button type="button" class="kh-link" id="kh-keys" aria-haspopup="dialog"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="1.5" y="4" width="13" height="8.5" rx="1.5"/><path d="M4 6.8h.01M6.3 6.8h.01M8.6 6.8h.01M10.9 6.8h.01M5 9.8h6"/></svg>Shortcuts</button><button type="button" class="kh-saved" id="kh-saved" aria-pressed="false" aria-label="Saved cards, 0"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" aria-hidden="true"><path d="M4 2.5h8v11l-4-3-4 3z"/></svg><span class="kh-sv">Saved</span><span class="kh-svn" id="saved-n">0</span></button><div class="kh-gh"><a href="https://github.com/xeyynon/kindofUI" target="_blank" rel="noopener noreferrer" aria-label="kindofui on GitHub (opens in a new tab)"><svg viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0 0 16 8c0-4.42-3.58-8-8-8Z"/></svg><span class="kh-repo">kindofui</span></a><button type="button" class="kh-build" id="kh-build" aria-haspopup="dialog" aria-label="What's new in build 1013"><span class="kh-new" hidden></span><span class="kh-bw">Build </span><span class="kh-v">v</span>1013</button></div><button type="button" class="kh-theme" id="kh-theme" data-mode="dark" aria-label="Switch to light theme"><svg class="moon" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M6.2 1.6a6.5 6.5 0 1 0 8.2 8.2A5.5 5.5 0 0 1 6.2 1.6Z"/></svg><svg class="sun" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true"><circle cx="8" cy="8" r="3"/><path d="M8 1v1.5M8 13.5V15M1 8h1.5M13.5 8H15M3.05 3.05l1.06 1.06M11.89 11.89l1.06 1.06M3.05 12.95l1.06-1.06M11.89 4.11l1.06-1.06"/></svg></button></div>
   </div>
   <div class="kh-intro">
     <p class="kh-eyebrow">The interactive UI/UX library</p>
@@ -2166,19 +2185,20 @@ nav.index button{border-radius:0}
 <div class="cmptabs" id="cmp-tabs" role="group" aria-label="Screen to compare"></div>
 <div class="cmpside" id="cmp-side" role="group" aria-label="Side to show"><button type="button" data-side="a" aria-pressed="true">Left<b>Neumorphism</b></button><button type="button" data-side="b" aria-pressed="false">Right<b>Neo-brutalism</b></button></div>
 <div class="cmpwrap" data-side="a">
-  <div class="cmpp"><div class="cmphead"><label for="cmp-a">Left<select id="cmp-a"></select></label><label for="cmp-ta" class="cmpstl">State<select id="cmp-ta" class="cmpstate"></select></label></div><div class="cmpst" id="cmp-sa"></div><details class="cmpmix"><summary>Mix styles</summary><div class="mixgrid"><label>Colors<select data-g="C"></select></label><label>Shape<select data-g="S"></select></label><label>Depth<select data-g="D"></select></label><label>Type<select data-g="T"></select></label></div></details><div class="cmpfoot"><span class="cmpread"></span><span class="cmpbtns"><button type="button" class="cmpprompt">Copy prompt</button><button type="button" class="cmpcopy">Copy tokens</button></span><p class="cmphint" hidden></p></div></div>
-  <div class="cmpp"><div class="cmphead"><label for="cmp-b">Right<select id="cmp-b"></select></label><label for="cmp-tb" class="cmpstl">State<select id="cmp-tb" class="cmpstate"></select></label></div><div class="cmpst" id="cmp-sb"></div><details class="cmpmix"><summary>Mix styles</summary><div class="mixgrid"><label>Colors<select data-g="C"></select></label><label>Shape<select data-g="S"></select></label><label>Depth<select data-g="D"></select></label><label>Type<select data-g="T"></select></label></div></details><div class="cmpfoot"><span class="cmpread"></span><span class="cmpbtns"><button type="button" class="cmpprompt">Copy prompt</button><button type="button" class="cmpcopy">Copy tokens</button></span><p class="cmphint" hidden></p></div></div>
+  <div class="cmpp"><div class="cmphead"><label for="cmp-a">Left<select id="cmp-a"></select></label><label for="cmp-ta" class="cmpstl">State<select id="cmp-ta" class="cmpstate"></select></label></div><div class="cmpst" id="cmp-sa"></div><details class="cmpmix"><summary>Mix styles</summary><div class="mixgrid"><label>Colors<select data-g="C"></select></label><label>Shape<select data-g="S"></select></label><label>Depth<select data-g="D"></select></label><label>Type<select data-g="T"></select></label></div></details><div class="cmpfoot"><span class="cmpread"></span><span class="cmpbtns"><button type="button" class="cmpprompt">Copy prompt</button><button type="button" class="cmpcopy">Copy tokens</button><button type="button" class="cmpdmd">DESIGN.md</button></span><p class="cmphint" hidden></p></div></div>
+  <div class="cmpp"><div class="cmphead"><label for="cmp-b">Right<select id="cmp-b"></select></label><label for="cmp-tb" class="cmpstl">State<select id="cmp-tb" class="cmpstate"></select></label></div><div class="cmpst" id="cmp-sb"></div><details class="cmpmix"><summary>Mix styles</summary><div class="mixgrid"><label>Colors<select data-g="C"></select></label><label>Shape<select data-g="S"></select></label><label>Depth<select data-g="D"></select></label><label>Type<select data-g="T"></select></label></div></details><div class="cmpfoot"><span class="cmpread"></span><span class="cmpbtns"><button type="button" class="cmpprompt">Copy prompt</button><button type="button" class="cmpcopy">Copy tokens</button><button type="button" class="cmpdmd">DESIGN.md</button></span><p class="cmphint" hidden></p></div></div>
 </div>
 </section>
 
 <section class="group" id="tools">
 <h2>Tools</h2>
-<p>Turn the library into decisions: find the styles that fit your project, settle a "which one should I use" question, build one brief for Claude from your Saved cards, and audit your own product.</p>
+<p>Turn the library into decisions: find the styles that fit your project, settle a "which one should I use" question, build one brief for Claude from your Saved cards, audit your own product, and check your code for the AI look.</p>
 <div class="cmptabs" id="tools-tabs" role="group" aria-label="Tool"></div>
 <div class="tl-panel tl-finder" data-tool="finder"></div>
 <div class="tl-panel tl-which" data-tool="which" hidden></div>
 <div class="tl-panel tl-brief" data-tool="brief" hidden></div>
 <div class="tl-panel tl-audit" data-tool="audit" hidden></div>
+<div class="tl-panel tl-look" data-tool="look" hidden></div>
 </section>
 
 <!-- ================= VISUAL STYLES ================= -->
@@ -3762,7 +3782,8 @@ nav.index button{border-radius:0}
 </div>
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/Sortable/1.15.2/Sortable.min.js"></script>
-<script type="application/json" id="kui-builds">[{"n": 1012, "d": "2026-11-17", "t": "Add files for AI agents", "c": ["AI agents can now use kindofui directly: kindofui.vercel.app/llms.txt lists every pattern, patterns.json has the whole library as data, and each pattern has its own Markdown page with the prompt and the code.", "The decision helpers and the UX audit are included, so an agent can answer \"which should I use?\" and review a UI the same way the site does.", "A \"For AI agents\" menu in the header: copy the index for any chat, see how agents use it, or download it as kindofui.md. Keyboard shortcuts are in the header too.", "The header fits on small phones again for returning visitors, when the \"new\" dot is showing."]}, {"n": 1011, "d": "2026-11-17", "t": "Add What's new, 10 new patterns and a clearer, faster site", "c": ["What's new: click the build number in the header to see what changed in every build. A small dot tells you when something is new since your last visit.", "10 new patterns, each with a live demo of the wrong way and the right way: delayed spinner, reserve space, error summary, label placement, password field, double-submit protection, search as you type, inline message vs toast, focus after actions, and a Back button that closes overlays.", "Each new pattern names what it is based on (NN/g, Baymard, GOV.UK, NIST, WCAG, web.dev), and says so when the evidence is mixed.", "5 new \"Which should I use?\" helpers: when to show form errors; switch, checkbox or radio; radios, dropdown or autocomplete; live filters or Apply; toast, inline message, banner or dialog.", "Search ranks the best match first, ignores words inside demos, knows other names (snackbar finds toasts) and forgives small typos. It shows how many results it found.", "Saved moves to the header with its count, and the Saved view links straight to the Brief builder. The section bar shows which section you are in.", "On phones the library starts about half as far down: Compare shows one side at a time with a switch, Tools open from a short list, and long lists of links fold away.", "Opening Code and prompt no longer stretches the whole row; three columns on 1280 px laptops, two on tablets; reduced motion now stops every animation; keyboard focus never hides under the sticky bar."]}, {"n": 1010, "d": "2026-11-16", "t": "Add last known value pattern", "c": ["New entry: Last known value. One data tile refreshed with a spinner, a skeleton and the last known value side by side, each timing how long you are left with nothing to read.", "Which should I use? now starts the loading question with \"Is there already data on screen?\"", "The UX audit has a check for screens that refresh data, and the Style finder suggests the pattern for SaaS."]}, {"n": 1009, "d": "2026-11-16", "t": "Add Vercel Web Analytics", "c": ["Page view counts through Vercel Web Analytics, so we can see which parts are used. No package added; the page is still one file."]}, {"n": 1008, "d": "2026-11-15", "t": "Add 14 screens, states and prompts to Compare", "c": ["Compare grows to 21 screens in three groups: Marketing, Web app and Mobile app, including inbox, editor, chat, data table, checkout, onboarding, feed, search and profile.", "A State switch on each side: hover, focus, disabled, error and loading.", "Copy prompt writes a prompt to build the current screen in the chosen style or mix.", "The contrast readout now explains what the numbers mean."]}, {"n": 1007, "d": "2026-11-15", "t": "Add tools, saved cards, share links and keyboard shortcuts", "c": ["A Tools section: Style finder, Which should I use?, Brief builder and UX audit.", "Save cards to a Saved tab, kept in your browser with no account.", "Copy link on every card; search, section and Compare settings stay in the address bar.", "Keyboard shortcuts: j and k to move, s to save, l to copy a link, ? for the list."]}, {"n": 1006, "d": "2026-11-15", "t": "Rebuild Compare with more screens and style mixing, add prompts and repo link", "c": ["Compare rebuilt: the 12 styles on 7 screens, with Mix styles, a contrast check and Copy tokens.", "A prompt for Claude or any AI assistant on every card, next to the code.", "The GitHub link and build number in the header."]}, {"n": 1005, "d": "2026-11-08", "t": "Fix edge cases, add skip link and sharing tags, improve copied code", "c": ["A Skip to content link, link previews when the site is shared, and copied code that brings its fonts and colour tokens with it."]}, {"n": 1004, "d": "2026-11-08", "t": "Improve performance and fix mobile layout", "c": ["Cards that are off screen cost nothing until you scroll near them, so the page stays smooth; mobile layout fixes."]}, {"n": 1003, "d": "2026-11-08", "t": "Redesign header and footer", "c": ["A new header with the rotating headline word and theme switch, and a new footer."]}, {"n": 1002, "d": "2026-11-08", "t": "Add footer and fix drag demo snippets", "c": ["A footer with the credit, and copied code for the drag demos now loads SortableJS by itself."]}, {"n": 1001, "d": "2026-11-08", "t": "Include JavaScript in copied code snippets", "c": ["View code now includes each demo's JavaScript, not only HTML and CSS."]}, {"n": 1000, "d": "2026-11-08", "t": "Update project name", "c": ["The library gets its name: kindofui."]}]</script>
+<script type="application/json" id="kui-baseline">{"version":"3.50.0","released":"2026-12-10","checked":33,"features":{"accent-color":{"name":"accent-color","b":false,"lo":null,"hi":null},"aspect-ratio":{"name":"aspect-ratio","b":"high","lo":"2021-09-20","hi":"2024-03-20"},"backdrop-filter":{"name":"backdrop-filter","b":"low","lo":"2024-09-16","hi":null},"clip-path":{"name":"clip-path","b":"high","lo":"2021-01-21","hi":"2023-07-21"},"conic-gradients":{"name":"Conic gradients","b":"high","lo":"2020-11-17","hi":"2023-05-17"},"container-queries":{"name":"Container queries (size)","b":"high","lo":"2023-02-14","hi":"2025-08-14"},"details-name":{"name":"Mutually exclusive <details> elements","b":"low","lo":"2024-09-03","hi":null},"focus-visible":{"name":":focus-visible","b":"high","lo":"2022-03-14","hi":"2024-09-14"},"has":{"name":":has()","b":"high","lo":"2023-12-19","hi":"2026-06-19"},"masks":{"name":"Masks","b":"high","lo":"2023-12-07","hi":"2026-06-07"},"mix-blend-mode":{"name":"mix-blend-mode","b":"high","lo":"2020-01-15","hi":"2022-07-15"},"prefers-reduced-motion":{"name":"prefers-reduced-motion media query","b":"high","lo":"2020-01-15","hi":"2022-07-15"},"scroll-snap":{"name":"Scroll snap","b":"high","lo":"2020-01-15","hi":"2022-07-15"},"sticky-positioning":{"name":"Sticky positioning","b":"high","lo":"2019-09-19","hi":"2022-03-19"}},"cards":{"bento":["container-queries"],"glass":["backdrop-filter"],"darkui":["conic-gradients","aspect-ratio"],"clay":["container-queries"],"swiss":["aspect-ratio"],"neon":["masks"],"liquidglass":["backdrop-filter","conic-gradients"],"vaporwave":["masks","conic-gradients"],"retrofuture":["clip-path"],"hud":["conic-gradients"],"spatial":["backdrop-filter","aspect-ratio"],"genz":["container-queries","clip-path"],"ascii":["conic-gradients"],"bauhaus":["clip-path","aspect-ratio"],"artdeco":["masks","conic-gradients"],"duotone":["mix-blend-mode"],"grain":["mix-blend-mode"],"holographic":["mix-blend-mode"],"fluent":["accent-color"],"cards":["aspect-ratio"],"listdetail":["focus-visible"],"carousel":["scroll-snap"],"shelf":["scroll-snap","aspect-ratio"],"parallax":["sticky-positioning"],"fullscreen":["scroll-snap"],"stickynav":["backdrop-filter","sticky-positioning"],"tabbar":["aspect-ratio"],"crumbs":["clip-path"],"fatfooter":["container-queries"],"dock":["has","backdrop-filter"],"accordion":["details-name"],"backtotop":["aspect-ratio"],"backbutton":["aspect-ratio"],"lastknown":["prefers-reduced-motion"],"delayspin":["accent-color","prefers-reduced-motion"],"errsummary":["focus-visible"],"datatable":["sticky-positioning","focus-visible"],"lazyload":["aspect-ratio"],"loaders":["conic-gradients"],"jakob":["aspect-ratio"],"doherty":["aspect-ratio"],"nielsen":["container-queries"],"focus":["focus-visible"],"focusafter":["focus-visible"],"responsive":["container-queries"]}}</script>
+<script type="application/json" id="kui-builds">[{"n": 1013, "d": "2026-12-14", "t": "Add AI-look check, kindofui skill, DESIGN.md export and browser support", "c": ["AI-look check, a new tool: paste the HTML, CSS or JSX of a page and see the design habits that make it read as AI-made, such as side stripes, gradients, glows and buzzword copy. Each one links to the card that explains it, and Copy fix prompt turns the list into a prompt. Your code never leaves the browser.", "The kindofui skill: one download that teaches Claude Code, claude.ai and other agents when and how to use kindofui. Find it under For AI agents.", "DESIGN.md in Compare: download any style or mix as a DESIGN.md file, the open format for describing a design system to AI tools.", "Browser support on every card, from the web-features data: whether the web features in its code work in all major browsers, or are still new.", "The Brief builder asks which browsers you target, and the brief tells the AI to add a fallback for anything newer."]}, {"n": 1012, "d": "2026-11-17", "t": "Add files for AI agents", "c": ["AI agents can now use kindofui directly: kindofui.vercel.app/llms.txt lists every pattern, patterns.json has the whole library as data, and each pattern has its own Markdown page with the prompt and the code.", "The decision helpers and the UX audit are included, so an agent can answer \"which should I use?\" and review a UI the same way the site does.", "A \"For AI agents\" menu in the header: copy the index for any chat, see how agents use it, or download it as kindofui.md. Keyboard shortcuts are in the header too.", "The header fits on small phones again for returning visitors, when the \"new\" dot is showing."]}, {"n": 1011, "d": "2026-11-17", "t": "Add What's new, 10 new patterns and a clearer, faster site", "c": ["What's new: click the build number in the header to see what changed in every build. A small dot tells you when something is new since your last visit.", "10 new patterns, each with a live demo of the wrong way and the right way: delayed spinner, reserve space, error summary, label placement, password field, double-submit protection, search as you type, inline message vs toast, focus after actions, and a Back button that closes overlays.", "Each new pattern names what it is based on (NN/g, Baymard, GOV.UK, NIST, WCAG, web.dev), and says so when the evidence is mixed.", "5 new \"Which should I use?\" helpers: when to show form errors; switch, checkbox or radio; radios, dropdown or autocomplete; live filters or Apply; toast, inline message, banner or dialog.", "Search ranks the best match first, ignores words inside demos, knows other names (snackbar finds toasts) and forgives small typos. It shows how many results it found.", "Saved moves to the header with its count, and the Saved view links straight to the Brief builder. The section bar shows which section you are in.", "On phones the library starts about half as far down: Compare shows one side at a time with a switch, Tools open from a short list, and long lists of links fold away.", "Opening Code and prompt no longer stretches the whole row; three columns on 1280 px laptops, two on tablets; reduced motion now stops every animation; keyboard focus never hides under the sticky bar."]}, {"n": 1010, "d": "2026-11-16", "t": "Add last known value pattern", "c": ["New entry: Last known value. One data tile refreshed with a spinner, a skeleton and the last known value side by side, each timing how long you are left with nothing to read.", "Which should I use? now starts the loading question with \"Is there already data on screen?\"", "The UX audit has a check for screens that refresh data, and the Style finder suggests the pattern for SaaS."]}, {"n": 1009, "d": "2026-11-16", "t": "Add Vercel Web Analytics", "c": ["Page view counts through Vercel Web Analytics, so we can see which parts are used. No package added; the page is still one file."]}, {"n": 1008, "d": "2026-11-15", "t": "Add 14 screens, states and prompts to Compare", "c": ["Compare grows to 21 screens in three groups: Marketing, Web app and Mobile app, including inbox, editor, chat, data table, checkout, onboarding, feed, search and profile.", "A State switch on each side: hover, focus, disabled, error and loading.", "Copy prompt writes a prompt to build the current screen in the chosen style or mix.", "The contrast readout now explains what the numbers mean."]}, {"n": 1007, "d": "2026-11-15", "t": "Add tools, saved cards, share links and keyboard shortcuts", "c": ["A Tools section: Style finder, Which should I use?, Brief builder and UX audit.", "Save cards to a Saved tab, kept in your browser with no account.", "Copy link on every card; search, section and Compare settings stay in the address bar.", "Keyboard shortcuts: j and k to move, s to save, l to copy a link, ? for the list."]}, {"n": 1006, "d": "2026-11-15", "t": "Rebuild Compare with more screens and style mixing, add prompts and repo link", "c": ["Compare rebuilt: the 12 styles on 7 screens, with Mix styles, a contrast check and Copy tokens.", "A prompt for Claude or any AI assistant on every card, next to the code.", "The GitHub link and build number in the header."]}, {"n": 1005, "d": "2026-11-08", "t": "Fix edge cases, add skip link and sharing tags, improve copied code", "c": ["A Skip to content link, link previews when the site is shared, and copied code that brings its fonts and colour tokens with it."]}, {"n": 1004, "d": "2026-11-08", "t": "Improve performance and fix mobile layout", "c": ["Cards that are off screen cost nothing until you scroll near them, so the page stays smooth; mobile layout fixes."]}, {"n": 1003, "d": "2026-11-08", "t": "Redesign header and footer", "c": ["A new header with the rotating headline word and theme switch, and a new footer."]}, {"n": 1002, "d": "2026-11-08", "t": "Add footer and fix drag demo snippets", "c": ["A footer with the credit, and copied code for the drag demos now loads SortableJS by itself."]}, {"n": 1001, "d": "2026-11-08", "t": "Include JavaScript in copied code snippets", "c": ["View code now includes each demo's JavaScript, not only HTML and CSS."]}, {"n": 1000, "d": "2026-11-08", "t": "Update project name", "c": ["The library gets its name: kindofui."]}]</script>
 <script id="app-js">
 (function(){
   const $=(s,r=document)=>r.querySelector(s), $$=(s,r=document)=>[...r.querySelectorAll(s)];
@@ -4519,7 +4540,51 @@ on('#fid-x', 'click', () => { $('#fid-p .v2').hidden = true; $('#fid-p .v1').hid
       hint.textContent = h.join(' ');
       hint.hidden = !h.length;
     };
+    /* DESIGN.md (Google Labs open format, version alpha): tokens from this panel's style or mix, prose from the style cards.
+       Only values the spec accepts are written; gradients, spacing and motion are listed under "omitted" with a reason. */
+    const designMd = () => {
+      const t = tokens(), base = sel.value, used = [...new Set(Object.keys(G).map(src))];
+      const col = v => (v && isFlat(v) && !/var\(/.test(v) && rgb(v)) ? v : null;
+      const q = v => '"' + String(v).replace(/"/g, '\\"') + '"';
+      const fam = String(t.font).split(',')[0].replace(/["']/g, '').trim();
+      const sc = parseFloat(t.scale) || 1, rem = x => +(x * sc).toFixed(3) + 'rem';
+      const C = [['primary', col(t.accent) || col(t['accent-ink'])], ['on-primary', col(t['on-accent'])], ['secondary', col(t['accent-ink'])], ['neutral', col(t.stage) || col(t['surface-solid'])],
+        ['surface', col(t.surface) || col(t['surface-solid'])], ['on-surface', col(t.fg)], ['muted', col(t.muted)], ['outline', col(t.line)], ['field', col(t.field)], ['on-field', col(t['field-ink'])], ['error', col(t.danger)]].filter(x => x[1]);
+      const R = [['sm', t['radius-field']], ['md', t['radius-btn']], ['lg', t.radius]].filter(x => /^\d+(\.\d+)?(px|em|rem)$/.test(x[1]));
+      const has = k => C.some(x => x[0] === k), rr = k => R.some(x => x[0] === k);
+      const notes = [];
+      if (!col(t.stage)) notes.push(`The page background is not a single color (\`${t.stage}\`), so it is described here and the neutral token uses the solid surface color.`);
+      if (!col(t.accent)) notes.push(`The primary action fill is not a single color (\`${t.accent}\`), so \`primary\` uses the accent ink color.`);
+      const body = ratio(t.fg, t.surface), btn = ratio(t['on-accent'], t.accent), err = ratio(t.danger, t.surface);
+      const card = k => document.getElementById(CARD[k]), facts = k => { const a = card(k); return a ? factsFor(a) : ''; };
+      const line = (k, re) => ((facts(k).match(re) || [])[1] || '').trim();
+      const y = ['---', 'version: alpha', `name: ${q(label())}`, `description: ${q('Exported from kindofui Compare (' + location.origin + location.pathname + ')')}`,
+        'omitted:', '  - section: spacing', '    reason: "kindofui Compare does not set spacing per style"', '  - section: motion', '    reason: "kindofui Compare does not set motion per style"',
+        'colors:', ...C.map(([k, v]) => `  ${k}: ${q(v)}`),
+        'typography:',
+        ...[['headline-md', 1.25, t['head-weight'], 1.2], ['body-md', 1, 400, 1.5], ['label-md', 0.9, t['btn-weight'], 1.2], ['label-sm', 0.85, 400, 1.4]].map(([k, sz, w, lh]) => `  ${k}:\n    fontFamily: ${q(fam)}\n    fontSize: ${rem(sz)}\n    fontWeight: ${parseInt(w, 10) || 400}\n    lineHeight: ${lh}` + (t.track && t.track !== 'normal' ? `\n    letterSpacing: ${String(t.track).replace(/^(-?)\./, '$10.')}` : '')),
+        ...(R.length ? ['rounded:', ...R.map(([k, v]) => `  ${k}: ${v}`)] : []),
+        'components:',
+        '  button-primary:', has('primary') ? '    backgroundColor: "{colors.primary}"' : '', has('on-primary') ? '    textColor: "{colors.on-primary}"' : '', '    typography: "{typography.label-md}"', rr('md') ? '    rounded: "{rounded.md}"' : '',
+        '  input-field:', has('field') ? '    backgroundColor: "{colors.field}"' : '', has('on-field') ? '    textColor: "{colors.on-field}"' : '', '    typography: "{typography.body-md}"', rr('sm') ? '    rounded: "{rounded.sm}"' : '',
+        '  card:', has('surface') ? '    backgroundColor: "{colors.surface}"' : '', has('on-surface') ? '    textColor: "{colors.on-surface}"' : '', rr('lg') ? '    rounded: "{rounded.lg}"' : '',
+        '---'].filter(Boolean).join('\n');
+      const grade2 = r => r === null ? 'not measurable (see-through or gradient), check by eye' : r.toFixed(1) + ':1, ' + (r >= 7 ? 'passes AAA' : r >= 4.5 ? 'passes AA' : r >= 3 ? 'large text only' : 'fails');
+      const md = [y, '', `# ${label()}`, '',
+        '## Overview', '', ...used.map(k => `**${NAMES[k]}.** ${line(k, /^What it is: (.*)$/m)}`), '', `Good for: ${line(base, /^Good for: (.*)$/m)}`, '',
+        '## Colors', '', ...C.map(([k, v]) => `- **${k}** \`${v}\``), ...(notes.length ? ['', ...notes] : []), '',
+        '## Typography', '', `One family, **${fam}**${/,/.test(t.font) ? ` (full stack: \`${t.font}\`)` : ''}. Headlines use weight ${parseInt(t['head-weight'], 10) || 400}, buttons ${parseInt(t['btn-weight'], 10) || 400}. Sizes are relative (rem) so they follow the root size.`, '',
+        '## Elevation & Depth', '', t.shadow === 'none' ? 'No shadows. Hierarchy comes from color and borders.' : `Cards use \`box-shadow: ${t.shadow}\`.`, t.blur && t.blur !== 'none' ? `Surfaces blur what is behind them: \`backdrop-filter: ${t.blur}\`.` : '', '',
+        '## Shapes', '', R.length ? R.map(([k, v]) => `${k === 'sm' ? 'Inputs' : k === 'md' ? 'Buttons' : 'Cards'} use a ${v} corner radius.`).join(' ') : 'Corners are square.', `Borders: cards ${t.bw}, buttons ${t['btn-bw']}, inputs ${t['field-bw']}.`, '',
+        '## Components', '', 'Button, input and card tokens are in the front matter. Every interactive control needs hover, keyboard focus, disabled, error and loading states.', '',
+        "## Do's and Don'ts", '', `- Do use it for: ${line(base, /^Good for: (.*)$/m).replace(/\.$/, '')}.`, `- Don't use it where it hurts: ${line(base, /^Watch out: (.*)$/m).replace(/\.$/, '')}.`,
+        `- Text on surface contrast is ${grade2(body)}; button text is ${grade2(btn)}; error text is ${grade2(err)}. Keep body text at 4.5:1 or more.`,
+        ...(hint.textContent ? hint.textContent.split(/(?<=\.)\s+/).filter(Boolean).map(h => `- Note: ${h}`) : []), ''].join('\n');
+      return md.replace(/\n{3,}/g, '\n\n');
+    };
     copy.addEventListener('click', () => copyOut(copy, tokenCss(), 'Copy tokens'));
+    $('.cmpdmd', p).addEventListener('click', e => { const b = e.currentTarget, u = URL.createObjectURL(new Blob([designMd()], { type: 'text/markdown' })), a = document.createElement('a'); a.href = u; a.download = 'DESIGN.md'; document.body.appendChild(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(u), 1000); b.textContent = 'Downloaded'; setTimeout(() => { b.textContent = 'DESIGN.md'; }, 1400); });
+    p._designMd = designMd;
     cprompt.addEventListener('click', () => {
       const S = SCR.find(s => s.id === scr), used = [...new Set(Object.keys(G).map(src))];
       const styleNotes = used.map(k => { const a = document.getElementById(CARD[k]); return a ? `### ${NAMES[k]}\n${factsFor(a)}` : ''; }).filter(Boolean).join('\n\n');
@@ -4816,11 +4881,26 @@ function codeFor(st) {
 
 /* A prompt per card, written only from what the card itself says: its name, description, good for / watch out, and where it is seen. */
 const KIND = { styles: 'Design this interface in the {t} visual style.', layouts: 'Build this layout for my page: {t}.', navigation: 'Build this navigation pattern for my app: {t}.', interaction: 'Build this UI pattern for my app: {t}.', ai: 'Build this AI interface pattern for my app: {t}.' };
-const BASE_RULES = ['Match my existing stack, components and design tokens. If I have none, use semantic HTML, CSS and a little vanilla JavaScript.', 'Every control must work with the keyboard and show a visible focus ring.', 'Keep text contrast at WCAG AA or better (4.5:1 for body text, 3:1 for large text and icons).', 'Respect prefers-reduced-motion and keep any motion calm and short.', 'Make it work from 320px wide up to large desktops with no sideways scrolling.', 'Use realistic content instead of lorem ipsum, and do not add features I did not ask for.'];
+/* Browser support, from web-features (Baseline). Which features each card uses is found by scanning the card's own copied code
+   (scripts/agent-files.cjs writes the result into #kui-baseline); the status and dates are web-features' own. */
+const BL = (() => { try { return JSON.parse(document.getElementById('kui-baseline').textContent); } catch (_) { return {}; } })();
+const MON = d => { const [y, m] = String(d).split('-'); return ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'][+m - 1] + ' ' + y; };
+function baselineText(id) {
+  if (!BL.cards || !BL.features) return '';
+  const used = (BL.cards[id] || []).map(k => ({ k, ...BL.features[k] })).filter(f => f.name);
+  const newly = used.filter(f => f.b === 'low'), limited = used.filter(f => f.b === false);
+  if (!newly.length && !limited.length) return 'Baseline Widely available: every web feature checked in this code works in all major browsers.';
+  const out = [];
+  if (newly.length) out.push(newly.map(f => `${f.name} (since ${MON(f.lo)})`).join(', ') + (newly.length > 1 ? ' are' : ' is') + ' Baseline Newly available: fine in current browsers, older versions may lack it.');
+  if (limited.length) out.push(limited.map(f => f.name).join(', ') + ' is not in every major browser yet (web-features), so keep a fallback.');
+  return out.join(' ');
+}
+const BASE_RULES = ['Match my existing stack, components and design tokens. If I have none, use semantic HTML, CSS and a little vanilla JavaScript.', 'Every control must work with the keyboard and show a visible focus ring.', 'Keep text contrast at WCAG AA or better (4.5:1 for body text, 3:1 for large text and icons).', 'Respect prefers-reduced-motion and keep any motion calm and short.', 'Make it work from 320px wide up to large desktops with no sideways scrolling.', 'Use realistic content instead of lorem ipsum, and do not add features I did not ask for.', 'Target browsers: use web features that are Baseline Widely available; if you use newer ones (see Browser support), add a fallback.'];
 function factsFor(a) {
   const m = $('.meta', a), desc = ($('p:not(.seen):not(.ua)', m) || {}).textContent || '', sl = (($('.seen', m) || {}).textContent || '').trim(), lab = /^Based on:/.test(sl) ? 'Based on' : 'Seen in', seen = sl.replace(/^(Seen in|Based on):\s*/, ''), u = UA[a.id];
   const about = (desc.trim().match(/[^.!?]+[.!?]+(\s|$)/g) || [desc]).filter((x, i) => !i || !/^\s*(Try|Click|Tap|Scroll|Hover|Press|Drag|Type|Open|Toggle|Switch|Resize|Pick|Change|Move|Fix both|Add a task|Rate it|Swipe|Look away)\b|to try it/i.test(x)).join('').trim();
-  return [about && 'What it is: ' + about, u && 'Good for: ' + u[0] + '.', u && 'Watch out: ' + u[1] + '.', seen && lab + ': ' + seen.trim()].filter(Boolean).join('\n');
+  const bl = baselineText(a.id);
+  return [about && 'What it is: ' + about, u && 'Good for: ' + u[0] + '.', u && 'Watch out: ' + u[1] + '.', seen && lab + ': ' + seen.trim(), bl && 'Browser support: ' + bl].filter(Boolean).join('\n');
 }
 function promptFor(a) {
   const sec = a.closest('section').id, m = $('.meta', a), t = $('h3', m).firstChild.textContent.trim();
@@ -4836,6 +4916,7 @@ function promptFor(a) {
 
 $$('article.demo').forEach(a => {
   const m = $('.meta', a), u = UA[a.id];
+  { const t = baselineText(a.id); if (t) { const b = document.createElement('p'); b.className = 'kx-support'; b.title = `Status from web-features ${BL.version}. Features found by scanning this card's code.`; b.innerHTML = '<b>Browser support:</b> ' + t; $('.seen', m).after(b); } }
   if (u) { const p = document.createElement('p'); p.className = 'ua'; p.innerHTML = `<span><b>Good for:</b> ${u[0]}</span><span><b>Watch out:</b> ${u[1]}</span>`; $('.seen', m).before(p); }
   const b = document.createElement('button'); b.type = 'button'; b.className = 'codebtn'; b.innerHTML = '<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5.5 4.5 2 8l3.5 3.5M10.5 4.5 14 8l-3.5 3.5"/></svg>Code and prompt<svg class="chev" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m4 6 4 4 4-4"/></svg>'; b.setAttribute('aria-expanded', 'false'); m.appendChild(b);
   let box = null;
@@ -4910,7 +4991,7 @@ applyFilter();
   const row = (id, extra) => `<li class="tl-item"><a href="#${id}">${esc(title(id))}</a><span class="tl-kind">${kind(id)}</span>${extra || (UA[id] ? `<p><b>Good for:</b> ${esc(UA[id][0])}</p><p><b>Watch out:</b> ${esc(UA[id][1])}</p>` : '')}</li>`;
 
   /* Tabs */
-  const TOOLS = [['finder', 'Style finder', 'Four questions, then the styles and patterns that fit'], ['which', 'Which should I use?', 'Settle a this or that choice in a few questions'], ['brief', 'Brief builder', 'Turn your saved cards into one brief for AI'], ['audit', 'UX audit', 'Check your own product against core UX rules']];
+  const TOOLS = [['finder', 'Style finder', 'Four questions, then the styles and patterns that fit'], ['which', 'Which should I use?', 'Settle a this or that choice in a few questions'], ['brief', 'Brief builder', 'Turn your saved cards into one brief for AI'], ['audit', 'UX audit', 'Check your own product against core UX rules'], ['look', 'AI-look check', 'Paste your code and see what reads as AI-made']];
   const tabs = $('#tools-tabs');
   tabs.innerHTML = TOOLS.map((t, i) => `<button type="button" data-tool="${t[0]}" aria-pressed="${!i}">${t[1]}<span class="tl-tabd">${t[2]}</span></button>`).join('');
   const show = id => { $$('button', tabs).forEach(b => b.setAttribute('aria-pressed', b.dataset.tool === id)); $$('.tl-panel', root).forEach(p => { p.hidden = p.dataset.tool !== id; }); if (id === 'brief') drawBrief(); };
@@ -5053,11 +5134,13 @@ applyFilter();
 
   /* ===== 3. Brief builder: Saved cards become one brief for Claude ===== */
   const br = $('.tl-brief', root);
+  const TARGETS = ['Baseline Widely available (safest)', 'Baseline Newly available is fine', 'Latest Chromium only'];
   const STACKS = ['Match my existing stack', 'React + Tailwind CSS', 'Next.js', 'Vue', 'Svelte', 'Plain HTML, CSS and JavaScript', 'Flutter', 'SwiftUI'];
   br.innerHTML = '<div class="tl-form"><label>Project name<input id="tb-name" maxlength="80" placeholder="Northwind shop"></label>'
     + '<label>What it is<textarea id="tb-what" rows="1" maxlength="400" placeholder="An online shop for handmade lamps"></textarea></label>'
     + '<label>Who it is for<input id="tb-who" maxlength="160" placeholder="Shoppers on phones, 25 to 45"></label>'
     + '<label>Stack<select id="tb-stack">' + STACKS.map(s => `<option>${s}</option>`).join('') + '</select></label>'
+    + '<label>Browsers<select id="tb-target">' + TARGETS.map(t => `<option>${t}</option>`).join('') + '</select></label>'
     + '<label class="tl-check"><input type="checkbox" id="tb-code" checked> Include each card\'s reference code</label></div>'
     + '<div class="tl-picked"></div><div class="tl-actions"><button type="button" class="tl-btn tl-primary" id="tb-copy">Copy brief</button><button type="button" class="tl-btn" id="tb-dl">Download .md</button><span class="tl-note" id="tb-size"></span></div>'
     + '<details class="tl-preview"><summary>Preview the brief</summary><pre id="tb-out" tabindex="0"></pre></details>';
@@ -5068,10 +5151,10 @@ applyFilter();
     const ids = saved(), by = s => ids.filter(id => card(id).closest('section').id === s), name = f('tb-name').value.trim() || 'my project';
     let t = `# Build brief: ${name}\n\n`;
     const what = f('tb-what').value.trim(), who = f('tb-who').value.trim();
-    t += (what ? `What it is: ${what}\n` : '') + (who ? `Who it is for: ${who}\n` : '') + `Stack: ${f('tb-stack').value}.\n\n`;
+    t += (what ? `What it is: ${what}\n` : '') + (who ? `Who it is for: ${who}\n` : '') + `Stack: ${f('tb-stack').value}.\nTarget browsers: ${f('tb-target').value}. If a pattern uses web features newer than that (see its Browser support line), use a fallback.\n\n`;
     t += 'Build this interface using the choices below. Where two choices pull in different directions, follow the visual style and the UX rules first, and tell me what you changed.\n';
     ORDER.forEach(([s, h]) => { const list = by(s); if (!list.length) return; t += `\n## ${h}\n`; list.forEach(id => { t += `\n### ${title(id)}\n${factsFor(card(id))}\n`; }); });
-    t += '\n## Quality bar\n' + BASE_RULES.map((r, i) => `${i + 1}. ${r}`).join('\n') + '\n';
+    t += '\n## Quality bar\n' + BASE_RULES.slice(0, -1).map((r, i) => `${i + 1}. ${r}`).join('\n') + '\n';
     if (f('tb-code').checked) { t += '\n## Reference code from kindofui\nAdapt these to my project instead of pasting them as they are.\n'; ids.forEach(id => { t += `\n### ${title(id)}\n\`\`\`html\n${codeFor($('.stage', card(id)))}\n\`\`\`\n`; }); }
     return t;
   };
@@ -5081,10 +5164,10 @@ applyFilter();
       : '<p class="tl-empty">No cards saved yet. Press Save on the cards you want, or <button type="button" class="tl-link" data-go="finder">answer four questions in the Style finder</button> and save what fits.</p>';
     f('tb-copy').disabled = f('tb-dl').disabled = !ids.length;
     const t = ids.length ? brief() : ''; f('tb-out').textContent = t; f('tb-size').textContent = ids.length ? Math.round(t.length / 1000) + 'k characters' : '';
-    store('kui-brief', { n: f('tb-name').value, w: f('tb-what').value, u: f('tb-who').value, s: f('tb-stack').value, c: f('tb-code').checked });
+    store('kui-brief', { n: f('tb-name').value, w: f('tb-what').value, u: f('tb-who').value, s: f('tb-stack').value, b: f('tb-target').value, c: f('tb-code').checked });
   }
   const prev = store('kui-brief');
-  if (prev) { f('tb-name').value = prev.n || ''; f('tb-what').value = prev.w || ''; f('tb-who').value = prev.u || ''; if (STACKS.includes(prev.s)) f('tb-stack').value = prev.s; f('tb-code').checked = prev.c !== false; }
+  if (prev) { f('tb-name').value = prev.n || ''; f('tb-what').value = prev.w || ''; f('tb-who').value = prev.u || ''; if (STACKS.includes(prev.s)) f('tb-stack').value = prev.s; if (TARGETS.includes(prev.b)) f('tb-target').value = prev.b; f('tb-code').checked = prev.c !== false; }
   br.addEventListener('input', drawBrief); br.addEventListener('change', drawBrief);
   br.addEventListener('click', e => { const g = e.target.closest('[data-go]'); if (g) show(g.dataset.go); });
   document.addEventListener('click', e => { if (e.target.closest('.savebtn') && !br.closest('.tl-panel').hidden) setTimeout(drawBrief, 0); });
@@ -5126,6 +5209,53 @@ applyFilter();
   $('#au-reset').addEventListener('click', () => { ans = {}; store('kui-audit', ans); $$('input[type=radio]', au).forEach(r => { r.checked = false; }); score(); });
   const linkOf = id => location.origin + location.pathname + '#' + id;
   score();
+
+  /* ===== 5. AI-look check =====
+     Rules ported from the kindofui author's own lint script (check-ai-look.sh). A hit is a prompt to look, not proof.
+     Runs in this browser only: the pasted code is never sent or stored. */
+  const LOOK = [
+    ['stripe', 'Accent side stripes', /border-left[^:;{}]*:[^;{}]*(solid|\dpx)|borderLeft|border-inline-start/, 'fix', null, 'A thick coloured bar down one side of a card or callout is one of the most common marks of generated UI. Use spacing, a heading or a plain border.'],
+    ['gradient', 'Gradients and gradient text', /linear-gradient|radial-gradient|conic-gradient|background-clip:\s*text/, 'fix', 'aurora', 'Gradient backgrounds and gradient text are the default look of generated landing pages. Use one flat brand colour unless the gradient is the idea.'],
+    ['glass', 'Glass and blur panels', /backdrop-filter|backdropFilter|blur\(/, 'fix', 'glass', 'Frosted panels only make sense over a busy photo or video. On a plain page they read as decoration.'],
+    ['glow', 'Glows', /text-shadow|drop-shadow|box-shadow:[^;]*rgba\([^)]*,\s*0?\.[3-9]/, 'fix', 'neon', 'Coloured glows around buttons and text add noise, not depth. Use a small neutral shadow or none.'],
+    ['loop', 'Animation that never stops', /animation[^;]*infinite|repeat:\s*Infinity/, 'fix', 'reducedmotion', 'Anything that moves forever pulls the eye from the task and can make some people feel sick. Animate once, on a change.'],
+    ['easein', 'Ease-in on UI motion', /ease-in[^-]|easeIn[^O]/, 'fix', 'easing', 'Ease-in starts slowly, so the interface feels late. Use ease-out for things that appear.'],
+    ['bounce', 'Bounce or elastic easing', /bounce|elastic/i, 'fix', 'easing', 'Bouncy motion feels playful once and tiring by the tenth time. Keep UI motion short and calm.'],
+    ['offset', 'Hard offset shadows', /box-shadow:\s*-?[4-9]\d*px\s+-?[4-9]\d*px\s+0(\s|;)/, 'fix', 'neobrutal', 'Hard offset shadows are the neo-brutalist look. Fine when that style is chosen on purpose; otherwise they look templated.'],
+    ['justify', 'Justified text', /text-align:\s*justify/, 'fix', null, 'Justified text leaves uneven gaps between words, worst on narrow screens. Align text to the left.'],
+    ['clip', 'Complex clip-path shapes', /clip-path:\s*(path\(|polygon\(([^,]*,){7,})/, 'fix', null, 'Cut corners and blob shapes are a common generated flourish, and they clip focus rings and shadows.'],
+    ['track', 'Tight negative letter-spacing', /letter-spacing:\s*-0?\.(0[6-9]|[1-9])/, 'fix', null, 'Squeezed headings are a trend that hurts reading. Keep letter-spacing close to zero.'],
+    ['marquee', 'Marquee', /<marquee/i, 'fix', null, 'Scrolling text cannot be read at your own pace and is not a standard element any more.'],
+    ['words', 'Buzzword copy', /\b(streamline|empower|supercharge|cutting-edge|unleash|revolutioni[sz]e)/i, 'fix', null, 'Generated copy leans on these words. Say plainly what the product does for the person.'],
+    ['bidi', 'Invisible or direction-changing characters', /[​-‏‪-‮⁦-⁩﻿]/, 'fix', null, 'Hidden Unicode characters can make code do something other than what it shows (Trojan Source). Remove them.'],
+    ['colours', 'Literal colours outside tokens', /#[0-9a-fA-F]{3,8}\b|rgba?\(/, 'check', 'tokens', 'Fine inside your tokens file. Scattered through components, colours drift apart and break dark mode.'],
+    ['hover', 'Hover without a hover media query', /:hover/, 'check', null, 'Touch screens have no hover. Wrap hover-only effects in @media (hover: hover) so taps do not leave things stuck.'],
+    ['fonts', 'Overused fonts', /(font-family|fontFamily)[^;]*(Inter|Roboto|Fraunces|Geist|Space Grotesk)/, 'check', null, 'Good fonts, but the default of most generated UI. Pick one with a reason.']
+  ].filter(r => !r[4] || card(r[4]));
+  const SAMPLE = '<section class="hero">\n  <h1 class="title">Supercharge your workflow</h1>\n  <p>Empower your team with cutting-edge AI.</p>\n  <a class="cta" href="#">Get started</a>\n</section>\n<div class="callout">Unleash your productivity.</div>\n<style>\n.hero { background: linear-gradient(135deg, #6366f1, #a855f7); font-family: Inter, sans-serif; }\n.title { letter-spacing: -0.06em; background-clip: text; }\n.cta { box-shadow: 0 0 24px rgba(168, 85, 247, 0.6); animation: pulse 2s infinite; }\n.cta:hover { transform: scale(1.05); transition: transform .3s ease-in; }\n.callout { border-left: 4px solid #6366f1; background: rgba(255, 255, 255, 0.1); backdrop-filter: blur(12px); }\n</style>';
+  const lk = $('.tl-look', root);
+  lk.innerHTML = '<p class="tl-src">Paste the HTML, CSS or JSX of a page or component. kindofui looks for the design habits that make an interface read as AI-made, and links each one to the card that explains it. Your code stays in this browser; nothing is sent or saved.</p>'
+    + '<div class="tl-form tl-lookform"><label>Your code<textarea id="lk-in" rows="8" spellcheck="false" autocomplete="off" placeholder="Paste HTML, CSS or JSX here"></textarea></label></div>'
+    + '<div class="tl-actions"><button type="button" class="tl-btn tl-primary" id="lk-run">Check</button><button type="button" class="tl-btn" id="lk-ex">Load an example</button><button type="button" class="tl-btn" id="lk-ai" disabled>Copy fix prompt</button></div>'
+    + '<div class="tl-lookout" aria-live="polite"></div>';
+  const lin = $('#lk-in', lk), lout = $('.tl-lookout', lk);
+  let found = [];
+  const runLook = () => {
+    const src = lin.value.slice(0, 500000), lines = src.split(/\r?\n/), hoverOk = /@media[^{]*\(\s*hover\s*:\s*hover\s*\)/.test(src);
+    found = LOOK.filter(r => !(r[0] === 'hover' && hoverOk)).map(r => ({ r, hits: lines.map((t, i) => r[2].test(t) ? [i + 1, t.trim()] : null).filter(Boolean) })).filter(x => x.hits.length);
+    $('#lk-ai', lk).disabled = !found.length;
+    if (!src.trim()) { lout.innerHTML = '<p class="tl-empty">Paste some code first, or load the example.</p>'; return; }
+    const fix = found.filter(x => x.r[3] === 'fix').length, chk = found.length - fix;
+    const clip = t => esc(t.length > 90 ? t.slice(0, 90) + '…' : t);
+    lout.innerHTML = `<div class="tl-score"><b>${found.length ? fix + ' to fix' : 'Nothing found'}</b> <span>${found.length ? chk + ' to check · ' : ''}${lines.length} line${lines.length > 1 ? 's' : ''} read · ${LOOK.length} rules</span></div>`
+      + (found.length ? '<ul class="tl-looklist">' + found.map(({ r, hits }) => `<li class="tl-item"><p class="tl-lookh"><b>${esc(r[1])}</b> <span class="tl-kind">${r[3] === 'fix' ? 'Fix' : 'Check'} · ${hits.length} line${hits.length > 1 ? 's' : ''}</span></p><p>${esc(r[5])}${r[4] ? ` <a href="#${r[4]}">See ${esc(title(r[4]))}</a>` : ''}</p>`
+        + `<ol class="tl-lines">${hits.slice(0, 5).map(([n, t]) => `<li><span>Line ${n}</span> <code>${clip(t)}</code></li>`).join('')}</ol>${hits.length > 5 ? `<p>And ${hits.length - 5} more.</p>` : ''}</li>`).join('') + '</ul>' : '')
+      + `<p class="tl-src tl-lookfoot">${found.length ? 'A hit is a prompt to look, not proof: glass over a photo or a gradient chosen on purpose can be right.' : 'None of these patterns appear in the code. That does not prove the design looks right: the checker reads code, not the rendered page.'}</p>`;
+  };
+  $('#lk-run', lk).addEventListener('click', runLook);
+  $('#lk-ex', lk).addEventListener('click', () => { lin.value = SAMPLE; runLook(); });
+  $('#lk-ai', lk).addEventListener('click', e => copy(e.currentTarget, 'My UI has design habits that make it look AI-made. Fix each one below in my code. Keep the layout, content and behaviour; change only the styling or copy named, and tell me what you changed.\n\n'
+    + found.map((x, i) => `${i + 1}. ${x.r[1]} (lines ${x.hits.map(h => h[0]).slice(0, 12).join(', ')}${x.hits.length > 12 ? ', and more' : ''}): ${x.r[5]}${x.r[4] ? ' ' + linkOf(x.r[4]) : ''}`).join('\n') + '\n', 'Copy fix prompt'));
 })();
 
 /* ---------- Share links, Saved list, URL state and keyboard shortcuts ---------- */
@@ -5367,6 +5497,10 @@ applyFilter();
   const dlg = document.createElement('dialog'); dlg.className = 'agd'; dlg.setAttribute('aria-labelledby', 'ag-t');
   dlg.innerHTML = `<h2 id="ag-t">Use kindofui from an AI agent</h2><p>Point Claude, Cursor or any AI agent at these files. It can look up patterns, follow the decision guides and review an interface against the audit, using the same facts, prompts and code you see on this page.</p>`
     + `<h3>Try this prompt</h3><div class="ag-ex"><code>${EX}</code><button type="button" class="ag-copy">Copy</button></div>`
+    + '<h3>Install the kindofui skill</h3><ol class="ag-steps"><li><a href="/kindofui-skill.zip" download>Download kindofui-skill.zip</a> (one SKILL.md file that tells an agent when and how to use these files).</li>'
+    + '<li><b>Claude Code:</b> unzip it into your skills folder so the file sits at <code>~/.claude/skills/kindofui/SKILL.md</code>, then start a new session.</li>'
+    + '<li><b>claude.ai:</b> upload the zip in your Skills settings. Code execution must be turned on.</li>'
+    + '<li><b>Any other agent:</b> give it <a href="/skills/kindofui/SKILL.md" target="_blank" rel="noopener">SKILL.md</a> as instructions, or point it at /llms.txt.</li></ol>'
     + `<h3>The files</h3><ul>${FILES.map(([f, d]) => `<li><a href="${f}" target="_blank" rel="noopener">${f}</a><span>${d}</span></li>`).join('')}</ul>`
     + '<form method="dialog" class="ag-foot"><button>Close</button></form>';
   document.body.appendChild(dlg);
@@ -5399,6 +5533,7 @@ applyFilter();
     if (k === 'show') { close(false); open(); return; }
     load().then(t => {
       if (k === 'copy') { try { navigator.clipboard.writeText(t).then(() => { flash(it, 'Copied'); setTimeout(() => close(), 1100); }, () => flash(it, 'Copy failed, use Download')); } catch (_) { flash(it, 'Copy failed, use Download'); } }
+      if (k === 'skill') { const a = document.createElement('a'); a.href = '/kindofui-skill.zip'; a.download = 'kindofui-skill.zip'; document.body.appendChild(a); a.click(); a.remove(); flash(it, 'Downloaded'); setTimeout(() => close(), 1100); return; }
       if (k === 'download') { const u = URL.createObjectURL(new Blob([t], { type: 'text/markdown' })), a = document.createElement('a'); a.href = u; a.download = 'kindofui.md'; document.body.appendChild(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(u), 1000); flash(it, 'Downloaded'); setTimeout(() => close(), 1100); }
     });
   });
@@ -5444,12 +5579,13 @@ window.kindofui = {
       const m = $('.meta', a), sl = (($('.seen', m) || {}).textContent || '').trim(), u = UA[a.id] || [];
       const o = { id: a.id, title: $('h3', m).firstChild.textContent.trim(), section: a.closest('section').id, sectionName: SEC[a.closest('section').id], description: ((factsFor(a).match(/^What it is: (.*)$/m) || [])[1] || (($('p:not(.seen):not(.ua)', m) || {}).textContent || '')).trim(), goodFor: u[0] || null, watchOut: u[1] || null };
       o[/^Based on:/.test(sl) ? 'basedOn' : 'seenIn'] = sl.replace(/^(Seen in|Based on):\s*/, '');
+      o.browserSupport = baselineText(a.id) || null; o.webFeatures = (BL.cards || {})[a.id] || [];
       o.prompt = promptFor(a); o.code = split(codeFor($('.stage', a))); return o;
     });
     const tools = ($('#tools') || {})._agent || {}, cmp = ($('#compare') || {})._agent || {};
     const tree = n => n.q ? { question: n.q, answers: n.a.map(([label, next]) => ({ label, then: tree(next) })) } : { use: n.pick, why: n.why, pattern: n.id || null };
     return {
-      name: 'kindofui', url: 'https://kindofui.vercel.app/', build: this.build, patterns,
+      name: 'kindofui', url: 'https://kindofui.vercel.app/', build: this.build, baseline: { source: 'web-features', version: BL.version || null, released: BL.released || null }, patterns,
       decisions: (tools.topics || []).map(([id, title, node]) => ({ id, title, start: tree(node) })),
       uxAudit: (tools.audit || []).map(([group, items]) => ({ group, checks: items.map(([id, check]) => ({ check, pattern: id })) })),
       compare: { styles: Object.values(cmp.styles || {}), screens: cmp.screens || [] }
