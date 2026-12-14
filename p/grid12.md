@@ -1,6 +1,6 @@
 # 12-column grid
 
-Layouts · kindofui build 1013 · Live demo: https://kindofui.vercel.app/#grid12
+Layouts · kindofui build 1014 · Live demo: https://kindofui.vercel.app/#grid12
 
 The page is split into 12 equal columns with gutters. Blocks span 12, 8, 6, 4 or 3 columns, so everything lines up. The red stripes are the columns.
 

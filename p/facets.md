@@ -1,6 +1,6 @@
 # Faceted search & filters
 
-Components and UX patterns · kindofui build 1013 · Live demo: https://kindofui.vercel.app/#facets
+Components and UX patterns · kindofui build 1014 · Live demo: https://kindofui.vercel.app/#facets
 
 Checkboxes narrow a list by several attributes at once, with a live result count and removable filter chips. Tick some filters.
 

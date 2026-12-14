@@ -1,6 +1,6 @@
 # Aurora / mesh gradient
 
-Visual styles · kindofui build 1013 · Live demo: https://kindofui.vercel.app/#aurora
+Visual styles · kindofui build 1014 · Live demo: https://kindofui.vercel.app/#aurora
 
 Large, heavily blurred color blobs that slowly drift behind the content, like northern lights.
 

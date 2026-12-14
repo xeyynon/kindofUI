@@ -1,6 +1,6 @@
 # Aesthetic-usability effect
 
-UX laws · kindofui build 1013 · Live demo: https://kindofui.vercel.app/#aesthetic
+UX laws · kindofui build 1014 · Live demo: https://kindofui.vercel.app/#aesthetic
 
 People think good-looking designs are easier to use, and forgive small problems in them. Both forms do the same job.
 

@@ -1,6 +1,6 @@
 # Grain / noise texture
 
-Visual styles · kindofui build 1013 · Live demo: https://kindofui.vercel.app/#grain
+Visual styles · kindofui build 1014 · Live demo: https://kindofui.vercel.app/#grain
 
 A fine film-like noise over gradients and flat colors. It removes the "too digital" look and hides color banding.
 

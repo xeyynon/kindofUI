@@ -1,6 +1,6 @@
 # Swiss / International style
 
-Visual styles · kindofui build 1013 · Live demo: https://kindofui.vercel.app/#swiss
+Visual styles · kindofui build 1014 · Live demo: https://kindofui.vercel.app/#swiss
 
 A strict grid, sans-serif type, flush-left text, and bold geometric shapes in red, black and white.
 

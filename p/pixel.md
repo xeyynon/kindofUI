@@ -1,6 +1,6 @@
 # Pixel art
 
-Visual styles · kindofui build 1013 · Live demo: https://kindofui.vercel.app/#pixel
+Visual styles · kindofui build 1014 · Live demo: https://kindofui.vercel.app/#pixel
 
 Chunky square pixels, limited palettes, pixel fonts and stepped button edges, like 8-bit and 16-bit games.
 

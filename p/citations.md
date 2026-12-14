@@ -1,6 +1,6 @@
 # Inline citations
 
-AI patterns · kindofui build 1013 · Live demo: https://kindofui.vercel.app/#citations
+AI patterns · kindofui build 1014 · Live demo: https://kindofui.vercel.app/#citations
 
 Numbered markers link each claim to its source, with a preview card so people can check the answer.
 

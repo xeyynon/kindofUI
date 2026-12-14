@@ -1,6 +1,6 @@
 # Neumorphism
 
-Visual styles · kindofui build 1013 · Live demo: https://kindofui.vercel.app/#neu
+Visual styles · kindofui build 1014 · Live demo: https://kindofui.vercel.app/#neu
 
 Elements look pushed out of, or pressed into, the same-colored surface using one light and one dark shadow. Low contrast makes it hard to use for real products.
 

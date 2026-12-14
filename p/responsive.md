@@ -1,6 +1,6 @@
 # Mobile-first & responsive
 
-Process and methods · kindofui build 1013 · Live demo: https://kindofui.vercel.app/#responsive
+Process and methods · kindofui build 1014 · Live demo: https://kindofui.vercel.app/#responsive
 
 Design for the smallest screen first, then let the same content reflow into more columns as space grows.
 

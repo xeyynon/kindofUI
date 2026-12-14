@@ -1,6 +1,6 @@
 # Horizontal scroll rows (shelves)
 
-Layouts · kindofui build 1013 · Live demo: https://kindofui.vercel.app/#shelf
+Layouts · kindofui build 1014 · Live demo: https://kindofui.vercel.app/#shelf
 
 Rows of items that scroll sideways, one row per category. Lets people browse a lot without long pages.
 

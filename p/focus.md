@@ -1,6 +1,6 @@
 # Visible focus states
 
-Accessibility and motion · kindofui build 1013 · Live demo: https://kindofui.vercel.app/#focus
+Accessibility and motion · kindofui build 1014 · Live demo: https://kindofui.vercel.app/#focus
 
 Keyboard users need to see where they are. Removing the focus outline without a replacement makes a site unusable for them.
 

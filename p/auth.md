@@ -1,6 +1,6 @@
 # Login & OTP verification
 
-Components and UX patterns · kindofui build 1013 · Live demo: https://kindofui.vercel.app/#auth
+Components and UX patterns · kindofui build 1014 · Live demo: https://kindofui.vercel.app/#auth
 
 One-time code boxes that jump to the next box as you type and accept a pasted code, plus passwordless options.
 

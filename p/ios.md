@@ -1,6 +1,6 @@
 # Apple HIG (iOS style)
 
-Visual styles · kindofui build 1013 · Live demo: https://kindofui.vercel.app/#ios
+Visual styles · kindofui build 1014 · Live demo: https://kindofui.vercel.app/#ios
 
 Apple's Human Interface Guidelines: large titles, grouped rounded lists, colored icon squares, chevrons and green switches.
 

@@ -1,6 +1,6 @@
 # Editorial / typography-led
 
-Visual styles · kindofui build 1013 · Live demo: https://kindofui.vercel.app/#editorial
+Visual styles · kindofui build 1014 · Live demo: https://kindofui.vercel.app/#editorial
 
 Big expressive type carries the design, laid out like a magazine with kickers, bylines, columns and drop caps.
 

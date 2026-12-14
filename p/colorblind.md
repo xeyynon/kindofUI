@@ -1,6 +1,6 @@
 # Color-blind safe design
 
-Accessibility and motion · kindofui build 1013 · Live demo: https://kindofui.vercel.app/#colorblind
+Accessibility and motion · kindofui build 1014 · Live demo: https://kindofui.vercel.app/#colorblind
 
 About 1 in 12 men has some color blindness. Never use color alone; add labels, patterns or icons. Turn on the simulation to see the difference.
 

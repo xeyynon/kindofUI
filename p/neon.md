@@ -1,6 +1,6 @@
 # Cyberpunk / synthwave neon
 
-Visual styles · kindofui build 1013 · Live demo: https://kindofui.vercel.app/#neon
+Visual styles · kindofui build 1014 · Live demo: https://kindofui.vercel.app/#neon
 
 Glowing cyan and magenta text on black, neon outlines and a retro perspective grid.
 

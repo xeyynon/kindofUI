@@ -1,6 +1,6 @@
 # Monochrome
 
-Visual styles · kindofui build 1013 · Live demo: https://kindofui.vercel.app/#monochrome
+Visual styles · kindofui build 1014 · Live demo: https://kindofui.vercel.app/#monochrome
 
 Only black, white and greys. Contrast, size and space do all the work, which makes the product the hero.
 

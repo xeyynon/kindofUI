@@ -1,6 +1,6 @@
 # Ratings & reviews
 
-Components and UX patterns · kindofui build 1013 · Live demo: https://kindofui.vercel.app/#ratings
+Components and UX patterns · kindofui build 1014 · Live demo: https://kindofui.vercel.app/#ratings
 
 An average score, a breakdown bar for each star level, and a star input that previews on hover.
 

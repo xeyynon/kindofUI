@@ -1,6 +1,6 @@
 # Neo-brutalism
 
-Visual styles · kindofui build 1013 · Live demo: https://kindofui.vercel.app/#neobrutal
+Visual styles · kindofui build 1014 · Live demo: https://kindofui.vercel.app/#neobrutal
 
 Thick black borders, hard offset shadows with no blur, loud flat colors and chunky type.
 

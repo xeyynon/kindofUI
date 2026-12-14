@@ -1,6 +1,6 @@
 # Scrollytelling
 
-Layouts · kindofui build 1013 · Live demo: https://kindofui.vercel.app/#scrolly
+Layouts · kindofui build 1014 · Live demo: https://kindofui.vercel.app/#scrolly
 
 A visual stays pinned while text scrolls past it, and the visual changes with each step of the story.
 

@@ -1,6 +1,6 @@
 # Card layout
 
-Layouts · kindofui build 1013 · Live demo: https://kindofui.vercel.app/#cards
+Layouts · kindofui build 1014 · Live demo: https://kindofui.vercel.app/#cards
 
 Equal cards in a grid, each a self-contained preview with image, title and key facts. Easy to scan and compare.
 

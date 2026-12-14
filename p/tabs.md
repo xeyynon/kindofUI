@@ -1,6 +1,6 @@
 # Tabs & segmented control
 
-Navigation · kindofui build 1013 · Live demo: https://kindofui.vercel.app/#tabs
+Navigation · kindofui build 1014 · Live demo: https://kindofui.vercel.app/#tabs
 
 Switch between views of the same thing without leaving the page.
 

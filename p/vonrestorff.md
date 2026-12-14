@@ -1,6 +1,6 @@
 # Von Restorff effect
 
-UX laws · kindofui build 1013 · Live demo: https://kindofui.vercel.app/#vonrestorff
+UX laws · kindofui build 1014 · Live demo: https://kindofui.vercel.app/#vonrestorff
 
 The item that looks different from the rest is the one people remember and notice first. Highlight only what matters most.
 

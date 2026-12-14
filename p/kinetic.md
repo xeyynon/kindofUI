@@ -1,6 +1,6 @@
 # Kinetic typography
 
-Visual styles · kindofui build 1013 · Live demo: https://kindofui.vercel.app/#kinetic
+Visual styles · kindofui build 1014 · Live demo: https://kindofui.vercel.app/#kinetic
 
 Type that moves: letters stretch, squash and scroll so the words themselves become the animation.
 

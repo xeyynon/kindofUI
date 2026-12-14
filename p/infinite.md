@@ -1,6 +1,6 @@
 # Infinite scroll vs pagination
 
-Components and UX patterns · kindofui build 1013 · Live demo: https://kindofui.vercel.app/#infinite
+Components and UX patterns · kindofui build 1014 · Live demo: https://kindofui.vercel.app/#infinite
 
 Infinite scroll keeps loading as you reach the bottom, good for browsing. Pagination splits results into numbered pages, good for finding and returning to things.
 

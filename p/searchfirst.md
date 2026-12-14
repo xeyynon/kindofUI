@@ -1,6 +1,6 @@
 # Search-first navigation
 
-Navigation · kindofui build 1013 · Live demo: https://kindofui.vercel.app/#searchfirst
+Navigation · kindofui build 1014 · Live demo: https://kindofui.vercel.app/#searchfirst
 
 A big search box is the main way to get around, with recent searches and live suggestions.
 

@@ -1,6 +1,6 @@
 # Loaders & progress
 
-Components and UX patterns · kindofui build 1013 · Live demo: https://kindofui.vercel.app/#loaders
+Components and UX patterns · kindofui build 1014 · Live demo: https://kindofui.vercel.app/#loaders
 
 Spinners for short unknown waits, progress bars and rings when you know how far along it is, and buttons that show they're working.
 

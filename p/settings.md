@@ -1,6 +1,6 @@
 # Settings page
 
-Components and UX patterns · kindofui build 1013 · Live demo: https://kindofui.vercel.app/#settings
+Components and UX patterns · kindofui build 1014 · Live demo: https://kindofui.vercel.app/#settings
 
 Preferences grouped under clear headings, with switches that act right away and risky actions set apart in a danger zone.
 

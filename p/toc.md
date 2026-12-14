@@ -1,6 +1,6 @@
 # Table of contents (scroll spy)
 
-Navigation · kindofui build 1013 · Live demo: https://kindofui.vercel.app/#toc
+Navigation · kindofui build 1014 · Live demo: https://kindofui.vercel.app/#toc
 
 A list of the page's sections that highlights where you are as you scroll, and jumps to a section when clicked.
 

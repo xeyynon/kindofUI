@@ -1,6 +1,6 @@
 # Top navbar (sticky header)
 
-Navigation · kindofui build 1013 · Live demo: https://kindofui.vercel.app/#stickynav
+Navigation · kindofui build 1014 · Live demo: https://kindofui.vercel.app/#stickynav
 
 A horizontal menu at the top that stays pinned while the page scrolls under it.
 

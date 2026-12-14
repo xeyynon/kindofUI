@@ -1,6 +1,6 @@
 # Flat design
 
-Visual styles · kindofui build 1013 · Live demo: https://kindofui.vercel.app/#flat
+Visual styles · kindofui build 1014 · Live demo: https://kindofui.vercel.app/#flat
 
 Solid colors, no shadows, no gradients, no textures. Simple icons and crisp shapes.
 

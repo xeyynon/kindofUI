@@ -1,6 +1,6 @@
 # Brutalism
 
-Visual styles · kindofui build 1013 · Live demo: https://kindofui.vercel.app/#brutal
+Visual styles · kindofui build 1014 · Live demo: https://kindofui.vercel.app/#brutal
 
 Raw, default-browser look: system serif fonts, blue underlined links, plain tables, no polish on purpose.
 

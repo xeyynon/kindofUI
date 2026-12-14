@@ -1,6 +1,6 @@
 # List-detail (master-detail)
 
-Layouts · kindofui build 1013 · Live demo: https://kindofui.vercel.app/#listdetail
+Layouts · kindofui build 1014 · Live demo: https://kindofui.vercel.app/#listdetail
 
 A list on one side and the selected item's full content on the other.
 

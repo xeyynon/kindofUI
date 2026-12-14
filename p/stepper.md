@@ -1,6 +1,6 @@
 # Stepper / wizard
 
-Navigation · kindofui build 1013 · Live demo: https://kindofui.vercel.app/#stepper
+Navigation · kindofui build 1014 · Live demo: https://kindofui.vercel.app/#stepper
 
 Breaks a long task into ordered steps and shows progress.
 

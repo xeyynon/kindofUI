@@ -1,6 +1,6 @@
 # Optimistic UI
 
-Components and UX patterns · kindofui build 1013 · Live demo: https://kindofui.vercel.app/#optimistic
+Components and UX patterns · kindofui build 1014 · Live demo: https://kindofui.vercel.app/#optimistic
 
 The change shows up instantly while it saves in the background, and only asks you to retry if saving fails.
 

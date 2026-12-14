@@ -1,6 +1,6 @@
 # Gen Z maximalism / anti-design
 
-Visual styles · kindofui build 1013 · Live demo: https://kindofui.vercel.app/#genz
+Visual styles · kindofui build 1014 · Live demo: https://kindofui.vercel.app/#genz
 
 Deliberate chaos: clashing fonts, rotated stickers, starbursts, scrolling strips and loud neon. Breaks the rules on purpose.
 

@@ -1,6 +1,6 @@
 # Miller's law (chunking)
 
-UX laws · kindofui build 1013 · Live demo: https://kindofui.vercel.app/#miller
+UX laws · kindofui build 1014 · Live demo: https://kindofui.vercel.app/#miller
 
 Short-term memory holds only a handful of items, often given as 7 ± 2. Break long numbers and lists into small groups.
 

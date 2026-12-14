@@ -1,6 +1,6 @@
 # Hick's law
 
-UX laws · kindofui build 1013 · Live demo: https://kindofui.vercel.app/#hick
+UX laws · kindofui build 1014 · Live demo: https://kindofui.vercel.app/#hick
 
 The more choices people see at once, the longer they take to decide. Group and reduce options.
 

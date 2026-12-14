@@ -1,6 +1,6 @@
 # E-ink / paper
 
-Visual styles · kindofui build 1013 · Live demo: https://kindofui.vercel.app/#eink
+Visual styles · kindofui build 1014 · Live demo: https://kindofui.vercel.app/#eink
 
 Grey paper, black serif text, no color and no animation. Calm, readable and easy on the eyes.
 

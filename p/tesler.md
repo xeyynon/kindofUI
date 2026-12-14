@@ -1,6 +1,6 @@
 # Tesler's law
 
-UX laws · kindofui build 1013 · Live demo: https://kindofui.vercel.app/#tesler
+UX laws · kindofui build 1014 · Live demo: https://kindofui.vercel.app/#tesler
 
 Every task has some complexity that can't be removed. The question is who handles it, and it should be the system rather than the user.
 

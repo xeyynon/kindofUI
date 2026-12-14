@@ -1,6 +1,6 @@
 # Command palette
 
-Navigation · kindofui build 1013 · Live demo: https://kindofui.vercel.app/#cmdk
+Navigation · kindofui build 1014 · Live demo: https://kindofui.vercel.app/#cmdk
 
 A search box that runs any action by typing. Fast for power users.
 

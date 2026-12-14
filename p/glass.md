@@ -1,6 +1,6 @@
 # Glassmorphism
 
-Visual styles · kindofui build 1013 · Live demo: https://kindofui.vercel.app/#glass
+Visual styles · kindofui build 1014 · Live demo: https://kindofui.vercel.app/#glass
 
 Frosted, semi-transparent panels that blur what sits behind them, with a thin light border. Needs a colorful background to work.
 

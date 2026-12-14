@@ -1,6 +1,6 @@
 # Fitts's law
 
-UX laws · kindofui build 1013 · Live demo: https://kindofui.vercel.app/#fitts
+UX laws · kindofui build 1014 · Live demo: https://kindofui.vercel.app/#fitts
 
 The bigger and closer a target is, the faster people can hit it.
 

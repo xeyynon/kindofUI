@@ -1,6 +1,6 @@
 # Skeuomorphism
 
-Visual styles · kindofui build 1013 · Live demo: https://kindofui.vercel.app/#skeuo
+Visual styles · kindofui build 1014 · Live demo: https://kindofui.vercel.app/#skeuo
 
 Digital objects copy real materials: leather, wood, paper, brushed metal. The switch flips like a physical one.
 

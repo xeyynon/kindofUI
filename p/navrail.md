@@ -1,6 +1,6 @@
 # Navigation rail
 
-Navigation · kindofui build 1013 · Live demo: https://kindofui.vercel.app/#navrail
+Navigation · kindofui build 1014 · Live demo: https://kindofui.vercel.app/#navrail
 
 A slim vertical bar of icons with labels, made for tablets and desktop. The selected item gets a pill.
 

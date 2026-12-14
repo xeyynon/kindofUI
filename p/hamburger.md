@@ -1,6 +1,6 @@
 # Hamburger menu
 
-Navigation · kindofui build 1013 · Live demo: https://kindofui.vercel.app/#hamburger
+Navigation · kindofui build 1014 · Live demo: https://kindofui.vercel.app/#hamburger
 
 Three lines that open a hidden menu, saving space on small screens.
 

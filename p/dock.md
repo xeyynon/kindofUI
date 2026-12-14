@@ -1,6 +1,6 @@
 # Dock
 
-Navigation · kindofui build 1013 · Live demo: https://kindofui.vercel.app/#dock
+Navigation · kindofui build 1014 · Live demo: https://kindofui.vercel.app/#dock
 
 A row of app icons that grow under the pointer, with dots under running apps.
 

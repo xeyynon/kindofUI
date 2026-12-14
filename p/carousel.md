@@ -1,6 +1,6 @@
 # Carousel / slider
 
-Layouts · kindofui build 1013 · Live demo: https://kindofui.vercel.app/#carousel
+Layouts · kindofui build 1014 · Live demo: https://kindofui.vercel.app/#carousel
 
 One slide at a time with arrows and dots.
 

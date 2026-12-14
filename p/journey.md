@@ -1,6 +1,6 @@
 # Customer journey map
 
-Process and methods · kindofui build 1013 · Live demo: https://kindofui.vercel.app/#journey
+Process and methods · kindofui build 1014 · Live demo: https://kindofui.vercel.app/#journey
 
 The stages a person goes through, what they do and feel at each one, where it hurts, and ideas to fix it.
 

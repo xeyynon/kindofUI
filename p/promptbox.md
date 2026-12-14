@@ -1,6 +1,6 @@
 # Prompt box
 
-AI patterns · kindofui build 1013 · Live demo: https://kindofui.vercel.app/#promptbox
+AI patterns · kindofui build 1014 · Live demo: https://kindofui.vercel.app/#promptbox
 
 A roomy input that grows with your text, holds attachments, shows the model or mode, and only enables Send when there's something to send. Enter sends, Shift+Enter adds a line.
 

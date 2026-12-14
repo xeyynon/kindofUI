@@ -1,6 +1,6 @@
 # Skeleton loading
 
-Components and UX patterns · kindofui build 1013 · Live demo: https://kindofui.vercel.app/#skeleton
+Components and UX patterns · kindofui build 1014 · Live demo: https://kindofui.vercel.app/#skeleton
 
 Grey shimmering shapes stand in for content while it loads, so the page feels faster and doesn't jump.
 

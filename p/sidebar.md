@@ -1,6 +1,6 @@
 # Sidebar / drawer
 
-Navigation · kindofui build 1013 · Live demo: https://kindofui.vercel.app/#sidebar
+Navigation · kindofui build 1014 · Live demo: https://kindofui.vercel.app/#sidebar
 
 A vertical panel on the left listing sections or channels. Good when there are many destinations and a wide screen.
 

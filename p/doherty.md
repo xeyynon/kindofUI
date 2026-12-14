@@ -1,6 +1,6 @@
 # Doherty threshold
 
-UX laws · kindofui build 1013 · Live demo: https://kindofui.vercel.app/#doherty
+UX laws · kindofui build 1014 · Live demo: https://kindofui.vercel.app/#doherty
 
 People stay engaged when the system responds in under about 400 ms. If it can't, show feedback right away.
 

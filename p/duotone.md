@@ -1,6 +1,6 @@
 # Duotone
 
-Visual styles · kindofui build 1013 · Live demo: https://kindofui.vercel.app/#duotone
+Visual styles · kindofui build 1014 · Live demo: https://kindofui.vercel.app/#duotone
 
 A photo turned into just two colors, one for shadows and one for highlights, often with bold type on top.
 

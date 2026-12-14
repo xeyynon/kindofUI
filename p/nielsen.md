@@ -1,6 +1,6 @@
 # Nielsen's 10 heuristics
 
-UX laws · kindofui build 1013 · Live demo: https://kindofui.vercel.app/#nielsen
+UX laws · kindofui build 1014 · Live demo: https://kindofui.vercel.app/#nielsen
 
 Jakob Nielsen's ten rules of thumb for usable interfaces. Teams use them as a checklist for quick design reviews.
 

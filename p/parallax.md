@@ -1,6 +1,6 @@
 # Parallax scrolling
 
-Layouts · kindofui build 1013 · Live demo: https://kindofui.vercel.app/#parallax
+Layouts · kindofui build 1014 · Live demo: https://kindofui.vercel.app/#parallax
 
 Background layers move slower than the foreground, which creates a feeling of depth.
 

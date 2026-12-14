@@ -1,6 +1,6 @@
 # F-pattern & Z-pattern
 
-Layouts · kindofui build 1013 · Live demo: https://kindofui.vercel.app/#fz
+Layouts · kindofui build 1014 · Live demo: https://kindofui.vercel.app/#fz
 
 How eyes scan a screen. On text-heavy pages people read the top lines, then skim down the left (F). On simple pages the eye zig-zags from logo to menu to call to action (Z).
 

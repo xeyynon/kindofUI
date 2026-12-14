@@ -1,6 +1,6 @@
 # Lazy loading (blur-up)
 
-Components and UX patterns · kindofui build 1013 · Live demo: https://kindofui.vercel.app/#lazyload
+Components and UX patterns · kindofui build 1014 · Live demo: https://kindofui.vercel.app/#lazyload
 
 Images load only when they scroll into view, starting as a blurry preview and sharpening when ready.
 

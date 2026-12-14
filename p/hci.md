@@ -1,6 +1,6 @@
 # HCI: Human-Computer Interaction
 
-Process and methods · kindofui build 1013 · Live demo: https://kindofui.vercel.app/#hci
+Process and methods · kindofui build 1014 · Live demo: https://kindofui.vercel.app/#hci
 
 HCI studies how people perceive, think and act when they use computers. It turns "make it nicer" into specific fixes: clear feedback, visible signifiers, helpful constraints and natural mapping.
 

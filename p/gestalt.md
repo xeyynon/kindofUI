@@ -1,6 +1,6 @@
 # Gestalt principles
 
-UX laws · kindofui build 1013 · Live demo: https://kindofui.vercel.app/#gestalt
+UX laws · kindofui build 1014 · Live demo: https://kindofui.vercel.app/#gestalt
 
 How the eye groups things: by closeness, by similar looks, by filling gaps, and by shared containers. Use them to group content without extra lines.
 

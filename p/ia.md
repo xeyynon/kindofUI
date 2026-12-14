@@ -1,6 +1,6 @@
 # Information architecture (sitemap)
 
-Process and methods · kindofui build 1013 · Live demo: https://kindofui.vercel.app/#ia
+Process and methods · kindofui build 1014 · Live demo: https://kindofui.vercel.app/#ia
 
 A map of every page and how it's grouped, planned before any visual design so people can find things.
 

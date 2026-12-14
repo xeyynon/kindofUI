@@ -1,6 +1,6 @@
 # Reduced motion
 
-Accessibility and motion · kindofui build 1013 · Live demo: https://kindofui.vercel.app/#reducedmotion
+Accessibility and motion · kindofui build 1014 · Live demo: https://kindofui.vercel.app/#reducedmotion
 
 Some people get dizzy or sick from movement. Respect the system "reduce motion" setting (the prefers-reduced-motion media query) by stopping or softening animation.
 

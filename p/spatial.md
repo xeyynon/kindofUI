@@ -1,6 +1,6 @@
 # Spatial UI
 
-Visual styles · kindofui build 1013 · Live demo: https://kindofui.vercel.app/#spatial
+Visual styles · kindofui build 1014 · Live demo: https://kindofui.vercel.app/#spatial
 
 Floating glass windows placed in a real room, with side "ornaments" for tabs and a grab bar to move the window.
 

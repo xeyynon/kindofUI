@@ -1,6 +1,6 @@
 # Drag and drop reorder
 
-Components and UX patterns · kindofui build 1013 · Live demo: https://kindofui.vercel.app/#dragdrop
+Components and UX patterns · kindofui build 1014 · Live demo: https://kindofui.vercel.app/#dragdrop
 
 Grab a handle and drag items into a new order. Numbers update as you drop.
 

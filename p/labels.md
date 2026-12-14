@@ -1,6 +1,6 @@
 # Label placement
 
-Components and UX patterns · kindofui build 1013 · Live demo: https://kindofui.vercel.app/#labels
+Components and UX patterns · kindofui build 1014 · Live demo: https://kindofui.vercel.app/#labels
 
 Where a field's name lives. A placeholder disappears as soon as there is text, so filled and autofilled forms can't be checked. A floating label stays but is tiny. A label above the field is always readable.
 

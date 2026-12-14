@@ -1,6 +1,6 @@
 # Jakob's law
 
-UX laws · kindofui build 1013 · Live demo: https://kindofui.vercel.app/#jakob
+UX laws · kindofui build 1014 · Live demo: https://kindofui.vercel.app/#jakob
 
 People spend most of their time on other sites, so they expect yours to work the same way. Use familiar patterns.
 

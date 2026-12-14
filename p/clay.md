@@ -1,6 +1,6 @@
 # Claymorphism
 
-Visual styles · kindofui build 1013 · Live demo: https://kindofui.vercel.app/#clay
+Visual styles · kindofui build 1014 · Live demo: https://kindofui.vercel.app/#clay
 
 Puffy, inflated shapes with big rounded corners, soft outer shadows and inner highlights so they look like soft clay. Friendly and playful.
 

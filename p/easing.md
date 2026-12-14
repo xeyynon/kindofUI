@@ -1,6 +1,6 @@
 # Easing curves
 
-Accessibility and motion · kindofui build 1013 · Live demo: https://kindofui.vercel.app/#easing
+Accessibility and motion · kindofui build 1014 · Live demo: https://kindofui.vercel.app/#easing
 
 Easing controls how motion speeds up and slows down. Ease-out feels natural for things entering, and a little overshoot feels springy.
 

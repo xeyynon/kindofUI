@@ -1,6 +1,6 @@
 # Hero + sections
 
-Layouts · kindofui build 1013 · Live demo: https://kindofui.vercel.app/#hero
+Layouts · kindofui build 1014 · Live demo: https://kindofui.vercel.app/#hero
 
 The classic landing page: navigation, a big headline with one call to action, then feature blocks as you scroll.
 

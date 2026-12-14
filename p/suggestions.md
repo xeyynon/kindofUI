@@ -1,6 +1,6 @@
 # Suggested prompts
 
-AI patterns · kindofui build 1013 · Live demo: https://kindofui.vercel.app/#suggestions
+AI patterns · kindofui build 1014 · Live demo: https://kindofui.vercel.app/#suggestions
 
 Starter cards on an empty screen show what the AI can do and fill the input in one tap.
 

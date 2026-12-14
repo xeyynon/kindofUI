@@ -1,6 +1,6 @@
 # Inline message vs toast
 
-Components and UX patterns · kindofui build 1013 · Live demo: https://kindofui.vercel.app/#inlinestatus
+Components and UX patterns · kindofui build 1014 · Live demo: https://kindofui.vercel.app/#inlinestatus
 
 Put errors and results next to where the person acted, and keep them until they are fixed. A toast that slides in at the edge and disappears is easy to miss and impossible to reread. Keep toasts for small, undoable confirmations.
 

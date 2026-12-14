@@ -1,6 +1,6 @@
 # Progressive disclosure
 
-Components and UX patterns · kindofui build 1013 · Live demo: https://kindofui.vercel.app/#disclosure
+Components and UX patterns · kindofui build 1014 · Live demo: https://kindofui.vercel.app/#disclosure
 
 Show the few options most people need, and hide the rest behind "Advanced" or "Show more" until someone asks.
 

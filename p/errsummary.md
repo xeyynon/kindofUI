@@ -1,6 +1,6 @@
 # Error summary on submit
 
-Components and UX patterns · kindofui build 1013 · Live demo: https://kindofui.vercel.app/#errsummary
+Components and UX patterns · kindofui build 1014 · Live demo: https://kindofui.vercel.app/#errsummary
 
 When a form fails, a box at the top lists every problem, each one a link to its field, and keyboard focus moves to it. Errors further down a long form are no longer missed, and screen reader users learn that submitting failed.
 

@@ -1,6 +1,6 @@
 # Fluent (Windows style)
 
-Visual styles · kindofui build 1013 · Live demo: https://kindofui.vercel.app/#fluent
+Visual styles · kindofui build 1014 · Live demo: https://kindofui.vercel.app/#fluent
 
 Microsoft's design system: soft tinted backgrounds, light cards, a blue accent bar on the selected item and rounded toggles.
 

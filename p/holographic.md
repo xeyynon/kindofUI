@@ -1,6 +1,6 @@
 # Holographic / iridescent
 
-Visual styles · kindofui build 1013 · Live demo: https://kindofui.vercel.app/#holographic
+Visual styles · kindofui build 1014 · Live demo: https://kindofui.vercel.app/#holographic
 
 Shifting rainbow pastels with shiny streaks, like a hologram sticker or foil card.
 

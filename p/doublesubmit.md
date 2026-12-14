@@ -1,6 +1,6 @@
 # Double-submit protection
 
-Components and UX patterns · kindofui build 1013 · Live demo: https://kindofui.vercel.app/#doublesubmit
+Components and UX patterns · kindofui build 1014 · Live demo: https://kindofui.vercel.app/#doublesubmit
 
 Make Pay and Submit safe to click twice: show the pressed state at once, ignore repeat clicks while the request runs, and let the server drop duplicates with an idempotency key. Slow networks and double-click habits otherwise create two orders and two charges.
 

@@ -1,6 +1,6 @@
 # User persona
 
-Process and methods · kindofui build 1013 · Live demo: https://kindofui.vercel.app/#persona
+Process and methods · kindofui build 1014 · Live demo: https://kindofui.vercel.app/#persona
 
 A short profile of a typical user, built from research, with goals, frustrations and context. It keeps the team designing for real people.
 

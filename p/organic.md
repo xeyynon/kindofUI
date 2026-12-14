@@ -1,6 +1,6 @@
 # Organic / biophilic
 
-Visual styles · kindofui build 1013 · Live demo: https://kindofui.vercel.app/#organic
+Visual styles · kindofui build 1014 · Live demo: https://kindofui.vercel.app/#organic
 
 Soft blob shapes, earthy greens and clay tones, gentle serifs and slow natural movement inspired by plants and nature.
 

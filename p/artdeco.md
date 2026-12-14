@@ -1,6 +1,6 @@
 # Art Deco
 
-Visual styles · kindofui build 1013 · Live demo: https://kindofui.vercel.app/#artdeco
+Visual styles · kindofui build 1014 · Live demo: https://kindofui.vercel.app/#artdeco
 
 Gold on deep navy or black, fan and sunburst patterns, double borders, symmetry and tall, elegant capitals.
 

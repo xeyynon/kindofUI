@@ -1,6 +1,6 @@
 # Inline form validation
 
-Components and UX patterns · kindofui build 1013 · Live demo: https://kindofui.vercel.app/#validation
+Components and UX patterns · kindofui build 1014 · Live demo: https://kindofui.vercel.app/#validation
 
 Fields check themselves as you type and say exactly how to fix the problem, with a live password strength meter.
 

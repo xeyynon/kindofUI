@@ -1,6 +1,6 @@
 # Liquid Glass
 
-Visual styles · kindofui build 1013 · Live demo: https://kindofui.vercel.app/#liquidglass
+Visual styles · kindofui build 1014 · Live demo: https://kindofui.vercel.app/#liquidglass
 
 Apple's newer take on glass: clear, lens-like controls with bright edge highlights that bend the colors behind them. Controls float above the content instead of sitting in solid bars.
 

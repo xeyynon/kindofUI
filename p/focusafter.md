@@ -1,6 +1,6 @@
 # Focus after actions
 
-Accessibility and motion · kindofui build 1013 · Live demo: https://kindofui.vercel.app/#focusafter
+Accessibility and motion · kindofui build 1014 · Live demo: https://kindofui.vercel.app/#focusafter
 
 After a delete, a closed dialog or a new view, put keyboard focus somewhere sensible: the next item, or the button that opened the dialog. When focus drops back to the page, keyboard and screen reader users are sent back to the top.
 

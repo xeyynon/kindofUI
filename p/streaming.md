@@ -1,6 +1,6 @@
 # Streaming response
 
-AI patterns · kindofui build 1013 · Live demo: https://kindofui.vercel.app/#streaming
+AI patterns · kindofui build 1014 · Live demo: https://kindofui.vercel.app/#streaming
 
 The answer appears word by word so people can start reading at once, with a Stop button while it writes.
 

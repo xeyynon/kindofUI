@@ -1,6 +1,6 @@
 # Minimalism
 
-Visual styles · kindofui build 1013 · Live demo: https://kindofui.vercel.app/#minimal
+Visual styles · kindofui build 1014 · Live demo: https://kindofui.vercel.app/#minimal
 
 Lots of white space, one or two colors and only the elements the task needs. Hierarchy comes from size and spacing instead of decoration.
 

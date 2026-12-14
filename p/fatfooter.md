@@ -1,6 +1,6 @@
 # Fat footer
 
-Navigation · kindofui build 1013 · Live demo: https://kindofui.vercel.app/#fatfooter
+Navigation · kindofui build 1014 · Live demo: https://kindofui.vercel.app/#fatfooter
 
 A large footer with grouped links, a newsletter box and legal info. It acts as a sitemap for people who reach the bottom.
 

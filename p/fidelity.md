@@ -1,6 +1,6 @@
 # Wireframe vs mockup vs prototype
 
-Process and methods · kindofui build 1013 · Live demo: https://kindofui.vercel.app/#fidelity
+Process and methods · kindofui build 1014 · Live demo: https://kindofui.vercel.app/#fidelity
 
 Three levels of detail. Wireframes test structure, mockups show the final look, and prototypes let people click through before anything is built.
 

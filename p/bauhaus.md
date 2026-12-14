@@ -1,6 +1,6 @@
 # Bauhaus
 
-Visual styles · kindofui build 1013 · Live demo: https://kindofui.vercel.app/#bauhaus
+Visual styles · kindofui build 1014 · Live demo: https://kindofui.vercel.app/#bauhaus
 
 Primary colors, pure circles, squares and triangles, bold sans-serif type and strong asymmetric balance.
 

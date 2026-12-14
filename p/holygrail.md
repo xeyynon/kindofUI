@@ -1,6 +1,6 @@
 # Holy grail layout
 
-Layouts · kindofui build 1013 · Live demo: https://kindofui.vercel.app/#holygrail
+Layouts · kindofui build 1014 · Live demo: https://kindofui.vercel.app/#holygrail
 
 Header on top, footer at the bottom, and three columns between them: navigation, main content and a side panel.
 

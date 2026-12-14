@@ -1,6 +1,6 @@
 # Modals & toasts
 
-Components and UX patterns · kindofui build 1013 · Live demo: https://kindofui.vercel.app/#modal
+Components and UX patterns · kindofui build 1014 · Live demo: https://kindofui.vercel.app/#modal
 
 A modal blocks the page to ask for a decision. A toast is a short message at the bottom that confirms what happened and disappears.
 

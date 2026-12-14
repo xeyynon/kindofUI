@@ -1,6 +1,6 @@
 # Back button closes overlays
 
-Navigation · kindofui build 1013 · Live demo: https://kindofui.vercel.app/#backbutton
+Navigation · kindofui build 1014 · Live demo: https://kindofui.vercel.app/#backbutton
 
 People expect Back to undo what looks like a new page: a photo opened full screen, a filter, a step. Add a history entry for those views, so Back closes the photo instead of leaving the whole page and losing their place.
 

@@ -1,6 +1,6 @@
 # Error states
 
-Components and UX patterns · kindofui build 1013 · Live demo: https://kindofui.vercel.app/#errors
+Components and UX patterns · kindofui build 1014 · Live demo: https://kindofui.vercel.app/#errors
 
 Good errors say what happened and how to fix it: a plain 404, an offline notice, an inline field error and a failed-payment message with a way to retry.
 

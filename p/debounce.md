@@ -1,6 +1,6 @@
 # Search as you type, done right
 
-Components and UX patterns · kindofui build 1013 · Live demo: https://kindofui.vercel.app/#debounce
+Components and UX patterns · kindofui build 1014 · Live demo: https://kindofui.vercel.app/#debounce
 
 Wait for a short pause in typing before searching, and cancel or ignore older requests. Otherwise every key sends a request, and a slow reply for "la" can arrive after the one for "lamp" and replace the right results.
 

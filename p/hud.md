@@ -1,6 +1,6 @@
 # HUD / sci-fi interface
 
-Visual styles · kindofui build 1013 · Live demo: https://kindofui.vercel.app/#hud
+Visual styles · kindofui build 1014 · Live demo: https://kindofui.vercel.app/#hud
 
 Thin glowing lines, corner brackets, radar sweeps and monospaced readouts, like a cockpit or a film's computer screen.
 

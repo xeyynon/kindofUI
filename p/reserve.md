@@ -1,6 +1,6 @@
 # Reserve space (no layout shift)
 
-Components and UX patterns · kindofui build 1013 · Live demo: https://kindofui.vercel.app/#reserve
+Components and UX patterns · kindofui build 1014 · Live demo: https://kindofui.vercel.app/#reserve
 
 Give images, ads, banners and anything that loads late a fixed slot, so the page never jumps. A jump right before a tap sends the finger to the wrong button.
 

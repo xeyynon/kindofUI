@@ -1,6 +1,6 @@
 # A/B testing
 
-Process and methods · kindofui build 1013 · Live demo: https://kindofui.vercel.app/#abtest
+Process and methods · kindofui build 1014 · Live demo: https://kindofui.vercel.app/#abtest
 
 Show two versions to similar groups of real users and keep the one that performs better, only once the result is statistically reliable.
 

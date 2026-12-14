@@ -1,6 +1,6 @@
 # Retro / Y2K / pixel
 
-Visual styles · kindofui build 1013 · Live demo: https://kindofui.vercel.app/#retro
+Visual styles · kindofui build 1014 · Live demo: https://kindofui.vercel.app/#retro
 
 Nostalgic computer looks: beveled grey windows, pixel fonts, blue title bars, chrome and early-2000s colors.
 

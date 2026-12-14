@@ -1,6 +1,6 @@
 # Voice & multimodal input
 
-AI patterns · kindofui build 1013 · Live demo: https://kindofui.vercel.app/#voice
+AI patterns · kindofui build 1014 · Live demo: https://kindofui.vercel.app/#voice
 
 A mic button with a live waveform and transcript, so people can see they're being heard. This demo simulates speech; it doesn't use your microphone.
 

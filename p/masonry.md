@@ -1,6 +1,6 @@
 # Masonry grid
 
-Layouts · kindofui build 1013 · Live demo: https://kindofui.vercel.app/#masonry
+Layouts · kindofui build 1014 · Live demo: https://kindofui.vercel.app/#masonry
 
 Columns of items with different heights that stack tightly with no gaps, like a brick wall.
 

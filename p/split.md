@@ -1,6 +1,6 @@
 # Split screen
 
-Layouts · kindofui build 1013 · Live demo: https://kindofui.vercel.app/#split
+Layouts · kindofui build 1014 · Live demo: https://kindofui.vercel.app/#split
 
 Two halves with different jobs: one sells or shows a picture, the other holds the action, often a form.
 

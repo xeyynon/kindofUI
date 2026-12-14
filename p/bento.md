@@ -1,6 +1,6 @@
 # Bento grid
 
-Visual styles · kindofui build 1013 · Live demo: https://kindofui.vercel.app/#bento
+Visual styles · kindofui build 1014 · Live demo: https://kindofui.vercel.app/#bento
 
 Rounded tiles of different sizes packed into one grid. The biggest tile holds the headline feature and small tiles hold single facts.
 

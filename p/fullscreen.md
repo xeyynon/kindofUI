@@ -1,6 +1,6 @@
 # Full-screen sections (scroll snap)
 
-Layouts · kindofui build 1013 · Live demo: https://kindofui.vercel.app/#fullscreen
+Layouts · kindofui build 1014 · Live demo: https://kindofui.vercel.app/#fullscreen
 
 Each section fills the screen and scrolling snaps from one to the next, like slides.
 

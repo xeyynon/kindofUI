@@ -1,6 +1,6 @@
 # Last known value (stale-while-revalidate)
 
-Components and UX patterns · kindofui build 1013 · Live demo: https://kindofui.vercel.app/#lastknown
+Components and UX patterns · kindofui build 1014 · Live demo: https://kindofui.vercel.app/#lastknown
 
 While fresh data loads, keep showing the data from last time with a small "Updating" note and when it was last updated, then change the numbers in place. People keep reading instead of waiting, and nothing jumps.
 

@@ -1,6 +1,6 @@
 # Accordion
 
-Navigation · kindofui build 1013 · Live demo: https://kindofui.vercel.app/#accordion
+Navigation · kindofui build 1014 · Live demo: https://kindofui.vercel.app/#accordion
 
 Stacked headers that expand to show their content. Opening one closes the others here.
 

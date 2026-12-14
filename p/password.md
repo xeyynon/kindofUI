@@ -1,6 +1,6 @@
 # Password field done right
 
-Components and UX patterns · kindofui build 1013 · Live demo: https://kindofui.vercel.app/#password
+Components and UX patterns · kindofui build 1014 · Live demo: https://kindofui.vercel.app/#password
 
 Show the rules before people type and tick them off live, offer a show password button, and let paste and password managers work. Skip rules like "one capital and one symbol".
 

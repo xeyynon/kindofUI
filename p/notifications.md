@@ -1,6 +1,6 @@
 # Notification center
 
-Components and UX patterns · kindofui build 1013 · Live demo: https://kindofui.vercel.app/#notifications
+Components and UX patterns · kindofui build 1014 · Live demo: https://kindofui.vercel.app/#notifications
 
 A bell with an unread count opens a panel of recent activity. Unread items are tinted and dotted.
 

@@ -1,6 +1,6 @@
 # Pricing table
 
-Layouts · kindofui build 1013 · Live demo: https://kindofui.vercel.app/#pricing
+Layouts · kindofui build 1014 · Live demo: https://kindofui.vercel.app/#pricing
 
 Plans side by side with the recommended one raised and highlighted.
 

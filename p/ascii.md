@@ -1,6 +1,6 @@
 # ASCII / dithering
 
-Visual styles · kindofui build 1013 · Live demo: https://kindofui.vercel.app/#ascii
+Visual styles · kindofui build 1014 · Live demo: https://kindofui.vercel.app/#ascii
 
 Pictures made of text characters and dot patterns, monospaced type and terminal colors. Dithering fakes shades with patterns of dots.
 

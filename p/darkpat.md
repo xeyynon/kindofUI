@@ -1,6 +1,6 @@
 # Dark patterns
 
-Components and UX patterns · kindofui build 1013 · Live demo: https://kindofui.vercel.app/#darkpat
+Components and UX patterns · kindofui build 1014 · Live demo: https://kindofui.vercel.app/#darkpat
 
 Tricks that push people into choices they didn't intend: fake timers, pre-ticked add-ons, fees revealed late, and guilt-trip opt-out links. Know them so you never ship them.
 

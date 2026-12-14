@@ -1,6 +1,6 @@
 # Tooltips & popovers
 
-Components and UX patterns · kindofui build 1013 · Live demo: https://kindofui.vercel.app/#tooltip
+Components and UX patterns · kindofui build 1014 · Live demo: https://kindofui.vercel.app/#tooltip
 
 A tooltip is a short label that appears on hover or focus. A popover is a small panel you open on click and can interact with.
 
