@@ -1,0 +1,15 @@
+
+<article class="demo" id="disclosure">
+  <div class="stage s-prog">
+    <label for="pd-name">Project name<input id="pd-name" value="Q4 launch site"></label>
+    <label for="pd-vis">Visibility<select id="pd-vis"><option>Private</option><option>Team</option><option>Public</option></select></label>
+    <details>
+      <summary>Advanced settings</summary>
+      <div style="display:grid;gap:8px">
+        <div class="two"><label for="pd-region">Region<select id="pd-region"><option>Mumbai</option><option>Singapore</option></select></label><label for="pd-node">Node version<select id="pd-node"><option>22</option><option>20</option></select></label></div>
+        <label class="chk" for="pd-cache"><input type="checkbox" id="pd-cache" checked> Enable build cache</label>
+      </div>
+    </details>
+  </div>
+  <div class="meta"><h3>Progressive disclosure</h3><p>Show the few options most people need, and hide the rest behind "Advanced" or "Show more" until someone asks.</p><p class="seen"><b>Seen in:</b> Vercel and Netlify setup, print dialogs, FAQ accordions</p></div>
+</article>

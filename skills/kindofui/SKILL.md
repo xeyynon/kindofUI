@@ -22,7 +22,7 @@ Use the live files below. Do not rely on memory of kindofui: the files are the s
 | One pattern in full (facts, prompt, code) | https://kindofui.vercel.app/p/<id>.md, where <id> comes from the index link |
 | Decide between look-alikes | https://kindofui.vercel.app/p/decisions.md |
 | Review an interface | https://kindofui.vercel.app/p/ux-audit.md |
-| Everything as data (large, about 650 KB) | https://kindofui.vercel.app/patterns.json (only when you need many patterns at once) |
+| Everything as data (large, about 700 KB) | https://kindofui.vercel.app/patterns.json (only when you need many patterns at once) |
 
 ## How to use it
 

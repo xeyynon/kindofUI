@@ -1,0 +1,53 @@
+/* ---------- Layouts ---------- */
+on('#g12-btn', 'click', e => { const c = $('#g12-cols'); c.hidden = !c.hidden; e.currentTarget.textContent = c.hidden ? 'Show columns' : 'Hide columns'; });
+
+// list-detail
+(() => { const m = [
+    ['Ananya Kapoor', 'Design review moved', 'Hi team, the design review is now at 4 PM in Room 3. Please bring the latest pricing page mockups.', '10:42 AM'],
+    ['Rohan Shah', 'Final icons', 'Attached are the final icon exports in SVG and PNG at 1x, 2x and 3x.', '9:15 AM'],
+    ['Billing', 'Your invoice for October', 'Your invoice of ₹4,720 is ready. It will be charged to the card ending 0926 on 10 Nov.', 'Yesterday'],
+    ['Kavya', 'Lunch on Friday?', 'Thinking of the new South Indian place near the office. Does 1 PM work for you?', 'Mon']];
+  const ul = $('#ld-list'), dt = $('#ld-dt'); if (!ul) return;
+  ul.innerHTML = m.map(x => `<li><button><b>${x[0]}</b><span>${x[1]}</span></button></li>`).join('');
+  const show = i => { [...ul.children].forEach((li, j) => li.classList.toggle('on', i === j)); const x = m[i];
+    dt.innerHTML = `<small>${x[3]}</small><h5 role="none">${x[1]}</h5><b>${x[0]}</b><p>${x[2]}</p>`; };
+  [...ul.children].forEach((li, i) => li.firstChild.addEventListener('click', () => show(i))); show(0);
+})();
+
+// kanban
+if (Srt) $$('.s-kb .cards').forEach(el => new Srt(el, { group: 'kb', animation: 150, onSort: kbCount }));
+
+// carousel
+(() => { const tr = $('#car-tr'), d = $('#car-d'); if (!tr) return; const n = tr.children.length;
+  d.innerHTML = Array.from({ length: n }, (_, i) => `<button aria-label="Slide ${i + 1}"></button>`).join(''); const dots = [...d.children];
+  const cur = () => Math.round(tr.scrollLeft / (tr.clientWidth + 10));
+  const go = i => tr.scrollTo({ left: Math.max(0, Math.min(n - 1, i)) * (tr.clientWidth + 10), behavior: 'smooth' });
+  const upd = () => { const i = cur(); dots.forEach((b, j) => b.classList.toggle('on', i === j)); };
+  tr.addEventListener('scroll', upd, { passive: true }); dots.forEach((b, i) => b.addEventListener('click', () => go(i)));
+  on('#car-p', 'click', () => go(cur() - 1)); on('#car-n', 'click', () => go(cur() + 1)); upd();
+})();
+
+// shelves
+(() => { const r = $$('.s-shelf .tk'); if (r.length < 2) return;
+  const a = [['Monsoon Diaries', 62, '#7c3aed,#db2777'], ['The Last Over', 30, '#0ea5e9,#1e3a8a'], ['Spice Route', 85, '#f59e0b,#b91c1c'], ['Night Shift', 12, '#10b981,#064e3b'], ['Hill Station', 50, '#64748b,#0f172a'], ['Old City', 70, '#f97316,#7c2d12']];
+  r[0].innerHTML = a.map(x => `<div class="t" style="background:linear-gradient(135deg,${x[2]})">${x[0]}<i style="width:${x[1]}%"></i></div>`).join('');
+  r[1].innerHTML = a.slice().reverse().map(x => `<div class="t" style="background:linear-gradient(160deg,${x[2]})">${x[0]}</div>`).join('');
+})();
+
+// pricing monthly/yearly
+(() => { const b = $$('.s-price .bill button');
+  b.forEach(x => x.addEventListener('click', () => { b.forEach(y => y.classList.toggle('on', y === x)); $$('.s-price strong').forEach(s => s.textContent = s.dataset[x.dataset.b]); }));
+})();
+
+// parallax
+(() => { const s = $('#plx'); if (!s) return; const ly = $$('#plx [data-f]');
+  s.addEventListener('scroll', () => { const t = s.scrollTop; ly.forEach(l => l.style.transform = `translateY(${t * l.dataset.f}px)`); }, { passive: true });
+})();
+
+// full-screen snap sections
+(() => { const s = $('#fs'), d = $('#fs-d'); if (!s) return; const n = s.children.length;
+  d.innerHTML = Array.from({ length: n }, (_, i) => `<button aria-label="Section ${i + 1}"></button>`).join(''); const b = [...d.children];
+  const upd = () => { const i = Math.round(s.scrollTop / s.clientHeight); b.forEach((x, j) => x.classList.toggle('on', i === j)); };
+  s.addEventListener('scroll', upd, { passive: true }); b.forEach((x, i) => x.addEventListener('click', () => s.scrollTo({ top: i * s.clientHeight, behavior: 'smooth' }))); upd();
+})();
+

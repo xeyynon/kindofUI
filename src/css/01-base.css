@@ -1,0 +1,14 @@
+/* Layout: a catalogue. Sticky section index, each section a grid of specimen cards: live stage on top, label below. */
+:root{
+  --bg:#eceff3; --surface:#ffffff; --fg:#151821; --muted:#596273; --line:#d5dae2; --field-line:#6f7888; --accent:#3557e0; --warn:#c2352b;
+  --display:"Bricolage Grotesque",ui-sans-serif,system-ui,sans-serif;
+  --body:"Figtree",ui-sans-serif,system-ui,sans-serif;
+  --mono:"JetBrains Mono",ui-monospace,Menlo,monospace;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){--bg:#0e1015;--surface:#171a21;--fg:#e7e9ee;--muted:#9aa3b2;--line:#2a2f3a;--field-line:#68717f;--accent:#8aa2ff;--warn:#ff8a7f;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#0e1015;--surface:#171a21;--fg:#e7e9ee;--muted:#9aa3b2;--line:#2a2f3a;--field-line:#68717f;--accent:#8aa2ff;--warn:#ff8a7f;color-scheme:dark}
+
+*{box-sizing:border-box}
+body{background:var(--bg);color:var(--fg);font:15px/1.55 var(--body);padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));padding-block:0 64px}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:10;background:var(--bg)}
+.wrap{max-width:1240px;margin:0 auto}

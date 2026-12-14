@@ -1,0 +1,188 @@
+/* ---------- Copy-code generator ---------- */
+const RULES = []; [...document.styleSheets].forEach(sh => { try { [...sh.cssRules].forEach(r => RULES.push(r)); } catch (_) { /* cross-origin font sheet */ } });
+const HELP = ['phone', 'wf', 'bx', 'ln', 'center', 'sk', 'vs2'];
+/* values the page provides through custom properties; a copied demo gets the ones it actually uses, with the light theme values */
+const TOKENS = { display: '"Bricolage Grotesque",system-ui,sans-serif', body: '"Figtree",system-ui,sans-serif', mono: '"JetBrains Mono",ui-monospace,monospace', bg: '#eceff3', surface: '#ffffff', fg: '#151821', muted: '#596273', line: '#d5dae2', accent: '#3557e0', warn: '#c2352b' };
+/* The copied CSS is read from the page's own stylesheet text, not from the browser's rebuilt version of it: the rebuilt version loses
+   shorthands that contain var() (for example font: 9px var(--mono)) when another property in the same rule overrides part of them,
+   and writes colours as rgb(). Reading the source keeps every declaration and reads as written. */
+let CSS_TREE = null;
+function parseCss(s) {
+  let i = 0; const n = s.length;
+  const skip = () => { for (;;) { while (i < n && /\s/.test(s[i])) i++; if (s[i] === '/' && s[i + 1] === '*') { const e = s.indexOf('*/', i + 2); i = e < 0 ? n : e + 2; } else break; } };
+  const readTo = stops => { const st = i; let depth = 0, q = null; while (i < n) { const c = s[i]; if (q) { if (c === '\\') i++; else if (c === q) q = null; } else if (c === '"' || c === "'") q = c; else if (c === '(') depth++; else if (c === ')') depth--; else if (depth <= 0 && stops.includes(c)) break; i++; } return s.slice(st, i); };
+  const braces = () => { const st = i; let d = 1, q = null; while (i < n && d) { const c = s[i]; if (q) { if (c === '\\') i++; else if (c === q) q = null; } else if (c === '"' || c === "'") q = c; else if (c === '{') d++; else if (c === '}') d--; i++; } return s.slice(st, i - 1); };
+  function block() {
+    const rules = [];
+    for (;;) {
+      skip(); if (i >= n) return rules; if (s[i] === '}') { i++; return rules; }
+      const head = readTo('{;}').trim(); if (s[i] === ';') { i++; continue; } if (s[i] !== '{') continue; i++;
+      if (/^@(keyframes|-webkit-keyframes|font-face|page|property)/.test(head)) rules.push({ head, raw: braces().replace(/\/\*[\s\S]*?\*\//g, '').trim() });
+      else if (head[0] === '@') rules.push({ head, rules: block() });
+      else rules.push({ head, body: braces() });
+    }
+  }
+  return block();
+}
+/* "a:b;c:d" into ["a: b", "c: d"], ignoring semicolons inside brackets and strings */
+function declsOf(body) {
+  const out = []; let cur = '', depth = 0, q = null; body = body.replace(/\/\*[\s\S]*?\*\//g, '');
+  for (const c of body) { if (q) { cur += c; if (c === q) q = null; continue; } if (c === '"' || c === "'") { q = c; cur += c; continue; } if (c === '(') depth++; if (c === ')') depth--; if (c === ';' && depth <= 0) { out.push(cur); cur = ''; } else cur += c; }
+  out.push(cur);
+  return out.map(d => d.trim().replace(/\s+/g, ' ').replace(/^([\w-]+)\s*:\s*/, '$1: ')).filter(Boolean);
+}
+const FONTS = ['Bricolage Grotesque', 'Figtree', 'JetBrains Mono', 'VT323', 'DM Serif Display', 'Caveat', 'Press Start 2P', 'Poiret One'];
+
+/* The demo JavaScript shown in View code is read from this page's own script, so it can never drift from what runs here.
+   The script is cut into independent chunks: at every top-level comment, and at every top-level statement that starts in column 0. */
+const APP_SRC = (() => { const el = document.getElementById('app-js'), t = el ? el.textContent : '', a = t.indexOf('(function(){'), z = t.lastIndexOf('})();'); return a < 0 || z < 0 ? '' : t.slice(a + 12, z); })();
+function splitChunks(src) {
+  const cuts = [0], n = src.length; let depth = 0, i = 0, prev = '', hasCode = false;
+  const bol = k => src.lastIndexOf('\n', k - 1) + 1, atBol = k => /^[ \t]*$/.test(src.slice(bol(k), k)), cut = k => { cuts.push(bol(k)); hasCode = false; };
+  const skipStr = q => { i++; while (i < n && src[i] !== q) { if (src[i] === '\\') i++; i++; } i++; prev = q; };
+  const skipTpl = () => { i++; while (i < n && src[i] !== '`') { if (src[i] === '\\') { i += 2; continue; } if (src[i] === '$' && src[i + 1] === '{') { i += 2; scan(true); continue; } i++; } i++; prev = '`'; };
+  const skipRe = () => { i++; let cls = false; while (i < n) { const c = src[i]; if (c === '\\') { i += 2; continue; } if (c === '[') cls = true; else if (c === ']') cls = false; else if (c === '/' && !cls) break; i++; } i++; while (/[a-z]/i.test(src[i] || '')) i++; prev = ')'; };
+  function scan(inTpl) {
+    let local = 0;
+    while (i < n) {
+      const c = src[i], d = src[i + 1];
+      if (!inTpl && depth === 0 && hasCode && src[i - 1] === '\n' && /[;}]/.test(prev) && !/[\s\/})\]]/.test(c)) cut(i);
+      if (c === '/' && d === '/') { if (!inTpl && depth === 0 && atBol(i)) cut(i); while (i < n && src[i] !== '\n') i++; continue; }
+      if (c === '/' && d === '*') { if (!inTpl && depth === 0 && atBol(i)) cut(i); i = src.indexOf('*/', i + 2) + 2; continue; }
+      if (!/\s/.test(c)) hasCode = true;
+      if (c === '"' || c === "'") { skipStr(c); continue; }
+      if (c === '`') { skipTpl(); continue; }
+      if (c === '/' && !/[\w$)\]]/.test(prev)) { skipRe(); continue; }
+      if (inTpl) { if (c === '{') local++; if (c === '}') { if (local === 0) { i++; return; } local--; } }
+      else if ('({['.includes(c)) depth++; else if (')}]'.includes(c)) depth--;
+      if (!/\s/.test(c)) prev = c;
+      i++;
+    }
+  }
+  scan(false);
+  return cuts.map((s, k) => src.slice(s, cuts[k + 1] === undefined ? n : cuts[k + 1])).filter(s => s.trim());
+}
+const NOT_DEMO = /\b(parseCss|declsOf|CSS_TREE|TOKENS|FONTS|dedent|TOK|HELPERS|NOT_DEMO|APP_SRC|splitChunks|CHUNKS|CHUNK_CACHE|PRISTINE|tokensOf|stageHits|jsFor|codeFor|applyFilter|RULES|HELP|LBL|secs|qi|TXT)\b|const UA\s*=/;
+let CHUNK_CACHE = null;   // the script is only cut into chunks the first time someone opens a code panel, not on every page load
+const CHUNKS = () => CHUNK_CACHE || (CHUNK_CACHE = splitChunks(APP_SRC).filter(c => !NOT_DEMO.test(c)));
+const HELPERS = [[/\bon\(/, /^\s*(?:\/\*[\s\S]*?\*\/\s*)?const on\b/], [/\bSrt\b/, /^\s*(?:\/\*[\s\S]*?\*\/\s*)?const Srt\b/], [/\bkbCount\b/, /^\s*(?:\/\*[\s\S]*?\*\/\s*)?function kbCount\b/]];
+const TOK = new Map();
+function tokensOf(c) {
+  let t = TOK.get(c); if (t) return t;
+  t = { ids: [], pre: [], cls: new Set(), attrs: new Set() };
+  for (const m of c.matchAll(/#([A-Za-z][\w-]*)(\$\{)?/g)) (m[2] ? t.pre : t.ids).push(m[1]);
+  for (const m of c.matchAll(/getElementById\(\s*['"`]([\w-]+)/g)) t.ids.push(m[1]);
+  for (const m of c.matchAll(/\.(s-[\w-]+)/g)) t.cls.add(m[1]);
+  for (const m of c.matchAll(/\[(data-[\w-]+)\]/g)) t.attrs.add(m[1]);
+  TOK.set(c, t); return t;
+}
+function stageHits(c, st, ids) {
+  const t = tokensOf(c);
+  return t.ids.some(i => ids.has(i)) || t.pre.some(p => [...ids].some(i => i.startsWith(p))) ||
+    [...t.cls].some(k => st.classList.contains(k) || st.querySelector('.' + k)) ||
+    [...t.attrs].some(a => st.hasAttribute(a) || st.querySelector('[' + a + ']'));
+}
+const dedent = s => { const L = s.replace(/\r/g, '').replace(/^\s*\n/, '').trimEnd().split('\n'), ind = Math.min(...L.filter(l => l.trim()).map(l => l.match(/^ */)[0].length)); return L.map(l => l.slice(ind)).join('\n'); };
+function jsFor(st) {
+  const ids = new Set([...st.querySelectorAll('[id]')].map(e => e.id)); if (st.id) ids.add(st.id);
+  const hit = CHUNKS().filter(c => stageHits(c, st, ids)); if (!hit.length) return '';
+  const body = hit.join('\n');
+  const helpers = HELPERS.filter(([use]) => use.test(body)).map(([, decl]) => CHUNKS().find(c => decl.test(c))).filter(c => c && !hit.includes(c)).map(c => c.replace(/^\s*\/\*[\s\S]*?\*\/\s*/, ''));
+  const code = [...helpers, ...hit].map(dedent).join('\n\n');
+  /* drag and drop demos need SortableJS: the copied code loads it from a CDN first, so it works when pasted on its own */
+  const needsSortable = /\bSrt\b/.test(code);
+  const loader = "// loads SortableJS (drag and drop) from a CDN, then runs the demo\nconst whenSortable = fn => { if (window.Sortable) return fn(); const s = document.createElement('script'); s.src = 'https://cdnjs.cloudflare.com/ajax/libs/Sortable/1.15.2/Sortable.min.js'; s.integrity = 'sha512-TelkP3PCMJv+viMWynjKcvLsQzx6dJHvIGhfqzFtZKgAjKM1YPqcwzzDEoTc/BHjf43PcPzTQOjuTr4YdE8lNQ=='; s.crossOrigin = 'anonymous'; s.onload = fn; document.head.append(s); };\n\n";
+  const run = needsSortable ? loader + 'whenSortable(() => {\n' + code.split('\n').map(l => l ? '  ' + l : l).join('\n') + '\n});' : code;
+  /* wrapped in a function so it cannot clash with browser globals such as window.top */
+  const inner = 'const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];\n\n' + run;
+  return '(() => {\n' + inner.split('\n').map(l => l ? '  ' + l : l).join('\n') + '\n})();';
+}
+function codeFor(st) {
+  const html = (PRISTINE.get(st.closest('article').id) || st.outerHTML).replace(/ data-toggle=""/g, ' data-toggle');
+  const cls = [...st.classList].filter(c => /^s-/.test(c)).map(c => new RegExp('\\.' + c + '(?![\\w-])'));
+  const hs = HELP.filter(h => new RegExp('class="([^"]* )?' + h + '( [^"]*)?"').test(html)).map(h => new RegExp('^\\.' + h + '(?![\\w-])'));
+  const mine = sel => sel.split(',').some(p => cls.some(x => x.test(p)) || hs.some(x => x.test(p.trim())));
+  const anims = new Set();
+  const tree = CSS_TREE || (CSS_TREE = parseCss($('style').textContent));
+  /* keep a rule if its selector is ours; for @media, @supports and @container keep only the inner rules that are ours */
+  const take = r => {
+    if (r.raw !== undefined) return '';
+    if (r.rules) { const inner = r.rules.map(take).filter(Boolean); return inner.length ? r.head + ' {\n  ' + inner.join('\n  ') + '\n}' : ''; }
+    if (!mine(r.head)) return '';
+    (r.body.match(/(?:^|;)\s*animation(?:-name)?\s*:[^;]*/g) || []).forEach(m => m.replace(/^[;\s]*animation(?:-name)?\s*:/, '').split(/[\s,]+/).forEach(x => x && anims.add(x)));
+    const d = declsOf(r.body); return d.length ? r.head + ' { ' + d.join('; ') + '; }' : '';
+  };
+  const css = tree.map(take).filter(Boolean);
+  tree.forEach(r => { const m = r.raw !== undefined && /^@keyframes\s+([\w-]+)/.exec(r.head); if (m && anims.has(m[1])) css.push(r.head + ' {\n  ' + r.raw + '\n}'); });
+  if (/\shidden(?=[\s>=])/.test(html)) css.unshift('[hidden] { display: none !important; }'); let out = css.join('\n');
+  /* what the page gives every demo for free, scoped to this demo so it cannot touch the page it is pasted into */
+  const S = [...st.classList].find(c => /^s-/.test(c));
+  const base = S ? `/* base styles the site gives every demo (scoped to this demo) */\n.${S}, .${S} *, .${S} *::before, .${S} *::after { box-sizing: border-box; }\n.${S} { position: relative; height: 290px; border-bottom: 1px solid transparent; overflow: hidden; font: 15px/1.55 system-ui, sans-serif; color: #1f2430; color-scheme: light; }\n.${S} button { font: inherit; cursor: pointer; }\n` : '';
+  const used = Object.keys(TOKENS).filter(k => new RegExp('var\\(--' + k + '\\b').test(out + html));
+  const tokenLine = used.length ? ':root { ' + used.map(k => '--' + k + ': ' + TOKENS[k] + ';').join(' ') + ' }\n' : '';
+  const fonts = FONTS.filter(f => (tokenLine + out).includes(f));   /* includes the fonts that arrive through tokens such as --display */
+  out = tokenLine + (fonts.length ? '/* fonts used (all on Google Fonts): ' + fonts.join(', ') + ' */\n' : '') + base + out;
+  const js = jsFor(st);
+  return '<!-- HTML -->\n' + html + '\n\n/* CSS */\n' + out + (js ? '\n\n/* JS */\n' + js : '');
+}
+
+/* A prompt per card, written only from what the card itself says: its name, description, good for / watch out, and where it is seen. */
+const KIND = { styles: 'Design this interface in the {t} visual style.', layouts: 'Build this layout for my page: {t}.', navigation: 'Build this navigation pattern for my app: {t}.', interaction: 'Build this UI pattern for my app: {t}.', ai: 'Build this AI interface pattern for my app: {t}.' };
+/* Browser support, from web-features (Baseline). Which features each card uses is found by scanning the card's own copied code
+   (scripts/agent-files.cjs writes the result into #kui-baseline); the status and dates are web-features' own. */
+const BL = (() => { try { return JSON.parse(document.getElementById('kui-baseline').textContent); } catch (_) { return {}; } })();
+const MON = d => { const [y, m] = String(d).split('-'); return ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'][+m - 1] + ' ' + y; };
+function baselineText(id) {
+  if (!BL.cards || !BL.features) return '';
+  const used = (BL.cards[id] || []).map(k => ({ k, ...BL.features[k] })).filter(f => f.name);
+  const newly = used.filter(f => f.b === 'low'), limited = used.filter(f => f.b === false);
+  if (!newly.length && !limited.length) return 'Works in all major browsers (Baseline Widely available): every web feature checked in this code is supported.';
+  const out = [];
+  if (newly.length) out.push(newly.map(f => `${f.name} (since ${MON(f.lo)})`).join(', ') + (newly.length > 1 ? ' are' : ' is') + ' fine in current major browsers but not older ones (Baseline Newly available).');
+  if (limited.length) out.push(limited.map(f => f.name).join(', ') + ' is not in every major browser yet (web-features), so keep a fallback.');
+  return out.join(' ');
+}
+const BASE_RULES = ['Match my existing stack, components and design tokens. If I have none, use semantic HTML, CSS and a little vanilla JavaScript.', 'Every control must work with the keyboard and show a visible focus ring.', 'Keep text contrast at WCAG AA or better (4.5:1 for body text, 3:1 for large text and icons).', 'Respect prefers-reduced-motion and keep any motion calm and short.', 'Make it work from 320px wide up to large desktops with no sideways scrolling.', 'Use realistic content instead of lorem ipsum, and do not add features I did not ask for.', 'Target browsers: use web features that are Baseline Widely available; if you use newer ones (see Browser support), add a fallback.'];
+function factsFor(a) {
+  const m = $('.meta', a), desc = ($('p:not(.seen):not(.ua)', m) || {}).textContent || '', sl = (($('.seen', m) || {}).textContent || '').trim(), lab = /^Based on:/.test(sl) ? 'Based on' : 'Seen in', seen = sl.replace(/^(Seen in|Based on):\s*/, ''), u = UA[a.id];
+  const about = (desc.trim().match(/[^.!?]+[.!?]+(\s|$)/g) || [desc]).filter((x, i) => !i || !/^\s*(Try|Click|Tap|Scroll|Hover|Press|Drag|Type|Open|Toggle|Switch|Resize|Pick|Change|Move|Fix both|Add a task|Rate it|Swipe|Look away)\b|to try it/i.test(x)).join('').trim();
+  const bl = baselineText(a.id);
+  return [about && 'What it is: ' + about, u && 'Good for: ' + u[0] + '.', u && 'Watch out: ' + u[1] + '.', seen && lab + ': ' + seen.trim(), bl && 'Browser support: ' + bl].filter(Boolean).join('\n');
+}
+function promptFor(a) {
+  const sec = a.closest('section').id, m = $('.meta', a), t = $('h3', m).firstChild.textContent.trim();
+  const desc = ($('p:not(.seen):not(.ua)', m) || {}).textContent || '', sl = (($('.seen', m) || {}).textContent || '').trim(), lab = /^Based on:/.test(sl) ? 'Based on' : 'Seen in', seen = sl.replace(/^(Seen in|Based on):\s*/, ''), u = UA[a.id];
+  const about = (desc.trim().match(/[^.!?]+[.!?]+(\s|$)/g) || [desc]).filter((x, i) => !i || !/^\s*(Try|Click|Tap|Scroll|Hover|Press|Drag|Type|Open|Toggle|Switch|Resize|Pick|Change|Move|Fix both|Add a task|Rate it|Swipe|Look away)\b|to try it/i.test(x)).join('').trim();
+  const facts = factsFor(a);
+  const list = r => r.map((x, i) => (i + 1) + '. ' + x).join('\n');
+  if (KIND[sec]) return KIND[sec].replace('{t}', t) + '\n\n' + facts + '\n\nRequirements:\n' + list(BASE_RULES) + '\n\nUse the kindofui reference code below for the look and behaviour. Adapt it to my project instead of pasting it as is.';
+  if (sec === 'laws') return 'Review my UI against ' + t + '.\n\n' + facts + '\n\nFor each screen or component I share:\n' + list(['Point to the exact places where it breaks this law and say why it matters to the user.', 'Suggest a concrete fix for each one, smallest change first.', 'Apply the fixes in code when I say so, keeping my existing styles.', 'Tell me how to check the result, for example with a quick user test or a measurement.']) + '\n\nThe kindofui example below shows the law in a small working demo.';
+  if (sec === 'access') return 'Make my UI follow this accessibility and motion practice: ' + t + '.\n\n' + facts + '\n\nSteps:\n' + list(['Audit every page and component I share against this practice and list each problem with its element.', 'Fix the problems in code without changing the visual design more than needed.', 'Follow WCAG 2.2 AA and say which success criterion each fix covers.', 'Tell me how to test it myself: keyboard only, a screen reader, 200% zoom and reduced motion.']) + '\n\nThe kindofui example below shows the practice in a small working demo.';
+  return 'Help me use ' + t + ' on my project.\n\n' + facts + '\n\nSteps:\n' + list(['Ask me the few questions you need about my product and users first.', 'Walk me through the method step by step for my case, not in general.', 'Produce the outputs the method needs (for example notes, a table or a checklist) in plain text I can share.', 'Tell me what to do next and how to know it worked.']) + '\n\nThe kindofui example below shows the method in a small working demo.';
+}
+
+$$('article.demo').forEach(a => {
+  const m = $('.meta', a), u = UA[a.id];
+  { const t = baselineText(a.id); if (t) { const b = document.createElement('p'); b.className = 'kx-support'; b.title = `Status from web-features ${BL.version}. Features found by scanning this card's code.`; b.innerHTML = '<b>Browser support:</b> ' + t; $('.seen', m).after(b); } }
+  if (u) { const p = document.createElement('p'); p.className = 'ua'; p.innerHTML = `<span><b>Good for:</b> ${u[0]}</span><span><b>Watch out:</b> ${u[1]}</span>`; $('.seen', m).before(p); }
+  const b = document.createElement('button'); b.type = 'button'; b.className = 'codebtn'; b.innerHTML = '<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5.5 4.5 2 8l3.5 3.5M10.5 4.5 14 8l-3.5 3.5"/></svg>Code and prompt<svg class="chev" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m4 6 4 4 4-4"/></svg>'; b.setAttribute('aria-expanded', 'false'); { const h = $('h3', m); if (h) { h.id = h.id || 'h-' + a.id; a.setAttribute('aria-labelledby', h.id); b.setAttribute('aria-label', 'Code and prompt for ' + h.firstChild.textContent.trim()); } } m.appendChild(b);
+  let box = null;
+  b.addEventListener('click', () => {
+    if (box) box.hidden = !box.hidden;
+    else { box = document.createElement('div'); box.className = 'code';
+      box.innerHTML = '<div class="pr-bar"><span>Prompt for AI</span><button type="button">Copy prompt</button></div><div class="ptxt" tabindex="0" role="region" aria-label="Prompt text"></div><div class="code-bar"><span></span><button type="button">Copy</button></div><pre><code></code></pre>';
+      const src = codeFor($('.stage', a)); $('code', box).textContent = src;
+      const pr = promptFor(a); $('.ptxt', box).textContent = pr + '\n\n(Copy prompt adds the code below as the reference.)';
+      $('.pr-bar button', box).addEventListener('click', ev => { const t = ev.currentTarget, txt = pr + '\n\n' + src;
+        const done = () => { t.textContent = 'Copied'; announce('Prompt copied'); setTimeout(() => t.textContent = 'Copy prompt', 1500); };
+        const sel = () => { const r = document.createRange(); r.selectNodeContents($('.ptxt', box)); const g = getSelection(); g.removeAllRanges(); g.addRange(r); t.textContent = 'Selected, press Ctrl+C'; announce('Prompt selected. Press Ctrl+C to copy it.'); };
+        try { navigator.clipboard.writeText(txt).then(done, sel); } catch (_) { sel(); } });
+        $('.code-bar span', box).textContent = /\n\/\* JS \*\/\n/.test(src) ? 'HTML + CSS + JS' : 'HTML + CSS · no JavaScript needed'; m.appendChild(box);
+      $('.code-bar button', box).addEventListener('click', ev => { const t = ev.currentTarget, c = $('code', box);
+        const done = () => { t.textContent = 'Copied'; setTimeout(() => t.textContent = 'Copy', 1500); };
+        const sel = () => { const r = document.createRange(); r.selectNodeContents(c); const s = getSelection(); s.removeAllRanges(); s.addRange(r); t.textContent = 'Selected, press Ctrl+C'; };
+        try { navigator.clipboard.writeText(c.textContent).then(done, sel); } catch (_) { sel(); } }); }
+    b.setAttribute('aria-expanded', !box.hidden);
+  });
+});
+

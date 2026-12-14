@@ -1,0 +1,134 @@
+/* ---------- Components ---------- */
+// inline validation
+(() => { const e = $('#v-email'), p = $('#v-pw'), em = $('#v-em'), pm = $('#v-pm'), bar = $('#v-bar'), btn = $('#val button'); if (!e) return;
+  const set = (inp, msg, ok, t) => { inp.classList.toggle('bad', !ok); inp.classList.toggle('ok', ok); msg.className = 'msg ' + (ok ? 'ok' : 'bad'); msg.textContent = t; };
+  const ve = () => { const v = e.value.trim();
+    if (!v) { set(e, em, false, 'Enter your email address.'); return false; }
+    if (!/^[^@\s]+@[^@\s]+$/.test(v)) { set(e, em, false, 'An email needs an @, like name@example.com.'); return false; }
+    if (!/^[^@\s]+@[^@\s]+\.[a-z]{2,}$/i.test(v)) { set(e, em, false, 'Add a domain ending, like .com or .in.'); return false; }
+    set(e, em, true, 'Looks good.'); return true; };
+  const vp = () => { const v = p.value; let s = 0; if (v.length >= 8) s++; if (/\d/.test(v)) s++; if (/[A-Z]/.test(v)) s++; if (/[^A-Za-z0-9]/.test(v)) s++;
+    bar.style.width = (s * 25 || 6) + '%'; bar.style.background = ['#dc2626', '#f97316', '#eab308', '#22c55e', '#16a34a'][s];
+    const miss = []; if (v.length < 8) miss.push(`${8 - v.length} more character${8 - v.length > 1 ? 's' : ''}`); if (!/\d/.test(v)) miss.push('a number');
+    const ok = !miss.length; set(p, pm, ok, ok ? (s >= 4 ? 'Strong password.' : 'Good. A symbol or capital letter makes it stronger.') : 'Add ' + miss.join(' and ') + '.'); return ok; };
+  const all = () => { const a = ve(), b = vp(); btn.disabled = !(a && b); };
+  e.addEventListener('input', all); p.addEventListener('input', all);
+  $('#val').addEventListener('submit', ev => { ev.preventDefault(); btn.textContent = 'Account created ✓'; }); all();
+})();
+
+// faceted filters
+(() => { const P = [['Aero Run 2', 'Aero', 2799, 4.5], ['Aero Glide', 'Aero', 4499, 4.2], ['Stride Lite', 'Stride', 1999, 3.9], ['Stride Pro', 'Stride', 3599, 4.6], ['Kora Trail', 'Kora', 3299, 4.1], ['Kora Flex', 'Kora', 2499, 3.8]];
+  const cb = $$('.s-fac input'), ul = $('#fac-list'), n = $('#fac-n'), ch = $('#fac-chips'); if (!ul) return;
+  const fmt = x => '₹' + x.toLocaleString('en-IN');
+  const r = () => { const br = cb.filter(c => c.dataset.k === 'brand' && c.checked).map(c => c.value), cheap = $('#fac-p').checked, top = $('#fac-r').checked;
+    const f = P.filter(p => (!br.length || br.includes(p[1])) && (!cheap || p[2] < 3000) && (!top || p[3] >= 4));
+    n.textContent = f.length; ch.innerHTML = cb.filter(c => c.checked).map(c => `<span>${c.parentNode.textContent.trim()}</span>`).join('');
+    ul.innerHTML = f.map(p => `<li><b>${p[0]}</b><span>${fmt(p[2])} · ★${p[3]}</span></li>`).join('') || '<li>No shoes match. Remove a filter.</li>'; };
+  cb.forEach(c => c.addEventListener('change', r)); on('#fac-clr', 'click', () => { cb.forEach(c => c.checked = false); r(); }); r();
+})();
+
+// autocomplete
+(() => { const C = [['Bengaluru', 'Karnataka'], ['Bhopal', 'Madhya Pradesh'], ['Bhubaneswar', 'Odisha'], ['Bareilly', 'Uttar Pradesh'], ['Bathinda', 'Punjab'], ['Chennai', 'Tamil Nadu'], ['Coimbatore', 'Tamil Nadu'], ['Dehradun', 'Uttarakhand'], ['Delhi', 'Delhi'], ['Hyderabad', 'Telangana'], ['Indore', 'Madhya Pradesh'], ['Jaipur', 'Rajasthan'], ['Kochi', 'Kerala'], ['Kolkata', 'West Bengal'], ['Lucknow', 'Uttar Pradesh'], ['Mumbai', 'Maharashtra'], ['Mysuru', 'Karnataka'], ['Nagpur', 'Maharashtra'], ['Patna', 'Bihar'], ['Pune', 'Maharashtra'], ['Surat', 'Gujarat'], ['Vadodara', 'Gujarat'], ['Varanasi', 'Uttar Pradesh'], ['Visakhapatnam', 'Andhra Pradesh']];
+  const i = $('#ac-in'), ul = $('#ac-list'); if (!i) return; let k = 0, f = [];
+  const esc = s => s.replace(/[&<>]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;' }[c]));
+  const r = () => { const q = i.value.trim().toLowerCase();
+    f = q ? C.filter(c => c[0].toLowerCase().includes(q)).sort((a, b) => a[0].toLowerCase().indexOf(q) - b[0].toLowerCase().indexOf(q)) : []; k = 0;
+    ul.hidden = !q; i.setAttribute('aria-expanded', f.length > 0);
+    ul.innerHTML = f.length ? f.map((c, j) => { const s = c[0].toLowerCase().indexOf(q);
+      return `<li role="option" class="${j === k ? 'on' : ''}"><b>${esc(c[0].slice(0, s))}<mark>${esc(c[0].slice(s, s + q.length))}</mark>${esc(c[0].slice(s + q.length))}</b><span>${c[1]}</span></li>`; }).join('') : (q ? '<li>No city found. Check the spelling.</li>' : ''); };
+  const pick = j => { if (!f[j]) return; i.value = f[j][0]; ul.hidden = true; i.setAttribute('aria-expanded', 'false'); };
+  ul.addEventListener('click', e => { const li = e.target.closest('li'); if (li) pick([...ul.children].indexOf(li)); });
+  i.addEventListener('keydown', e => {
+    if (e.key === 'ArrowDown' || e.key === 'ArrowUp') { e.preventDefault(); if (!f.length) return; k = (k + (e.key === 'ArrowDown' ? 1 : -1) + f.length) % f.length; [...ul.children].forEach((l, j) => l.classList.toggle('on', j === k)); }
+    else if (e.key === 'Enter') { e.preventDefault(); pick(k); } else if (e.key === 'Escape') ul.hidden = true; });
+  i.addEventListener('input', r); r();
+})();
+
+// sortable table
+(() => { const D = [['Aditi Rao', 'Design', 42, 96], ['Kabir Sen', 'Engineering', 57, 88], ['Meera Iyer', 'Engineering', 38, 92], ['Rohan Shah', 'Product', 21, 99], ['Zoya Khan', 'Design', 33, 85], ['Vikram Das', 'Support', 64, 90]];
+  const tb = $('#tbl tbody'), th = $$('#tbl th'); if (!tb) return; let sk = 2, dir = -1;
+  const r = () => { const d = D.slice().sort((a, b) => (typeof a[sk] === 'number' ? a[sk] - b[sk] : a[sk].localeCompare(b[sk])) * dir);
+    tb.innerHTML = d.map(x => `<tr><td>${x[0]}</td><td>${x[1]}</td><td class="n">${x[2]}</td><td class="n">${x[3]}%</td></tr>`).join('');
+    th.forEach((h, i) => h.setAttribute('aria-sort', i === sk ? (dir > 0 ? 'ascending' : 'descending') : 'none')); };
+  th.forEach((h, i) => h.querySelector('button').addEventListener('click', () => { dir = i === sk ? -dir : (typeof D[0][i] === 'number' ? -1 : 1); sk = i; r(); })); r();
+})();
+
+// drag & drop reorder
+if (Srt && $('#dnd')) new Srt($('#dnd'), { handle: '.h', animation: 150 });
+if ($('#dnd')) { const dl = $('#dnd'), name = li => li.querySelector('.ti').firstChild.textContent.trim();
+  dl.querySelectorAll('.h').forEach(h => h.setAttribute('aria-label', 'Move ' + name(h.closest('li')) + ', use the arrow keys'));
+  dl.addEventListener('keydown', e => { const h = e.target.closest('.h'); if (!h || (e.key !== 'ArrowUp' && e.key !== 'ArrowDown')) return; e.preventDefault();
+    const li = h.closest('li'), to = e.key === 'ArrowUp' ? li.previousElementSibling : li.nextElementSibling; if (!to) return; e.key === 'ArrowUp' ? to.before(li) : to.after(li); h.focus();
+    $('#dnd-say').textContent = name(li) + ' moved to position ' + ([...dl.children].indexOf(li) + 1) + ' of ' + dl.children.length; }); }
+
+// optimistic UI
+(() => { const f = $('#opt-f'), i = $('#opt-in'), l = $('#opt-l'), fail = $('#opt-fail'); if (!f) return;
+  const save = li => { li.className = 'pend'; $('em', li).textContent = 'Saving…';
+    setTimeout(() => { if (fail.checked) { li.className = 'err'; $('em', li).innerHTML = 'Not saved<button type="button">Retry</button>'; $('em button', li).addEventListener('click', () => save(li)); }
+      else { li.className = ''; $('em', li).textContent = 'Saved ✓'; } }, 900); };
+  f.addEventListener('submit', e => { e.preventDefault(); const t = i.value.trim(); if (!t) return; const li = document.createElement('li'); li.innerHTML = '<span></span><em></em>'; li.firstChild.textContent = t; l.prepend(li); save(li); i.value = ''; });
+})();
+
+// notifications
+on('#ntf-b', 'click', e => { const p = $('#ntf-p'); p.hidden = !p.hidden; e.currentTarget.setAttribute('aria-expanded', !p.hidden); });
+on('#ntf-r', 'click', () => { $$('.s-ntf .nt.un').forEach(n => n.classList.remove('un')); $('#ntf-c').hidden = true; $('#ntf-b').setAttribute('aria-label', 'Notifications, none unread'); });
+
+// popover + copy
+on('#pop-b', 'click', e => { const p = $('#pop'); p.hidden = !p.hidden; e.currentTarget.setAttribute('aria-expanded', !p.hidden); });
+on('.s-tip .cp2', 'click', e => { const t = e.currentTarget; try { navigator.clipboard && navigator.clipboard.writeText('https://docs.example.com/q4').catch(() => {}); } catch (_) {} t.textContent = 'Link copied ✓'; setTimeout(() => t.textContent = 'Copy link', 1500); });
+
+// pull to refresh
+(() => { const l = $('#ptr-l'), ind = $('#ptr-i'); if (!l) return; let y0 = null, dy = 0, busy = false, k = 0;
+  const nm = [['Arjun', 'Tickets are booked'], ['Mom', 'Call when free'], ['HR', 'Holiday list for 2027'], ['Ishita', 'Sent the photos']];
+  const begin = y => { if (busy) return; y0 = y; dy = 0; l.style.transition = ind.style.transition = 'none'; };
+  const pull = y => { dy = Math.max(0, Math.min(90, (y - y0) * .6)); l.style.transform = `translateY(${dy}px)`; ind.style.transform = `translateY(${dy - 40}px) rotate(${dy * 4}deg)`; };
+  const end = () => { if (y0 === null) return; y0 = null; l.style.transition = ind.style.transition = 'transform .25s';
+    if (dy > 55) { busy = true; l.style.transform = 'translateY(48px)'; ind.style.transform = 'translateY(8px)'; ind.classList.add('go');
+      setTimeout(() => { const x = nm[k++ % nm.length]; const d = document.createElement('div'); d.className = 'it4 new'; d.innerHTML = `<b>${x[0]}</b><span>${x[1]}</span>`; $('.hd2', l).after(d);
+        ind.classList.remove('go'); l.style.transform = ''; ind.style.transform = ''; busy = false; }, 1000); }
+    else { l.style.transform = ''; ind.style.transform = ''; } dy = 0; };
+  // mouse and pen: pointer events
+  l.addEventListener('pointerdown', e => { if (e.pointerType === 'touch') return; begin(e.clientY); if (y0 !== null) l.setPointerCapture(e.pointerId); });
+  l.addEventListener('pointermove', e => { if (e.pointerType !== 'touch' && y0 !== null) pull(e.clientY); });
+  l.addEventListener('pointerup', e => { if (e.pointerType !== 'touch') end(); }); l.addEventListener('pointercancel', e => { if (e.pointerType !== 'touch') end(); });
+  // touch: take over only a downward pull; an upward drag or a scroll already under way stays with the page
+  l.addEventListener('touchstart', e => begin(e.touches[0].clientY), { passive: true });
+  l.addEventListener('touchmove', e => { if (y0 === null) return; const y = e.touches[0].clientY;
+    if (y > y0 && e.cancelable) { e.preventDefault(); pull(y); } else { dy = 0; end(); } }, { passive: false });
+  l.addEventListener('touchend', end); l.addEventListener('touchcancel', end);
+})();
+
+// lazy loading (blur-up)
+(() => { const s = $('#lz'); if (!s) return; let io;
+  const g = ['#f6d365,#fda085', '#84fab0,#8fd3f4', '#a18cd1,#fbc2eb', '#fccb90,#d57eeb', '#e0c3fc,#8ec5fc', '#f093fb,#f5576c', '#4facfe,#00f2fe', '#43e97b,#38f9d7', '#fa709a,#fee140', '#30cfd0,#330867', '#ff9a9e,#fecfef', '#667eea,#764ba2'];
+  const build = () => { s.innerHTML = g.map((c, i) => `<div class="im" style="--bg2:linear-gradient(135deg,${c})"><span>photo_${String(i + 1).padStart(2, '0')}.jpg</span></div>`).join(''); s.scrollTop = 0;
+    if ('IntersectionObserver' in window) { io && io.disconnect(); io = new IntersectionObserver(es => es.forEach(en => { if (en.isIntersecting) { const t = en.target; io.unobserve(t); setTimeout(() => t.classList.add('ld'), 500 + Math.random() * 500); } }), { root: s }); $$('.im', s).forEach(x => io.observe(x)); }
+    else $$('.im', s).forEach(x => x.classList.add('ld')); };
+  build(); on('#lz-r', 'click', build);
+})();
+
+// loaders
+(() => { const ring = $('#ld-ring'), pct = $('#ld-pct'), bar = $('#ld-bar'), txt = $('#ld-txt'); if (!ring) return; let p = 0;
+  setInterval(() => { p = p >= 100 ? 0 : p + 2; ring.style.setProperty('--p', p); pct.textContent = p + '%'; bar.style.width = p + '%'; txt.textContent = p >= 100 ? 'Upload complete ✓' : `Uploading report.pdf · ${(p * 4.2 / 100).toFixed(1)} of 4.2 MB`; }, 120);
+  on('#ld-btn', 'click', e => { const b = e.currentTarget; if (b.classList.contains('busy')) return; b.classList.add('busy'); b.textContent = 'Saving…';
+    setTimeout(() => { b.classList.remove('busy'); b.textContent = 'Saved ✓'; setTimeout(() => b.textContent = 'Save changes', 1500); }, 1600); });
+})();
+
+// OTP
+(() => { const ins = $$('#otp input'), s = $('#otp-s'), w = $('#otp'); if (!w) return;
+  const chk = () => { const v = ins.map(i => i.value).join(''); const ok = v.length === 6; w.classList.toggle('ok', ok); s.classList.toggle('ok', ok); s.textContent = ok ? 'Code verified ✓' : 'Resend code in 0:24'; };
+  ins.forEach((i, k) => {
+    i.addEventListener('input', () => { i.value = i.value.replace(/\D/g, '').slice(-1); if (i.value && ins[k + 1]) ins[k + 1].focus(); chk(); });
+    i.addEventListener('keydown', e => { if (e.key === 'Backspace' && !i.value && ins[k - 1]) ins[k - 1].focus(); });
+    i.addEventListener('paste', e => { e.preventDefault(); const d = (e.clipboardData.getData('text') || '').replace(/\D/g, '').slice(0, 6); d.split('').forEach((c, j) => { if (ins[k + j]) ins[k + j].value = c; }); ins[Math.min(5, k + d.length)].focus(); chk(); });
+  });
+})();
+
+// ratings
+(() => { const bs = $$('#stars button'), t = $('#star-t'); if (!bs.length) return; let v = 0; const L = ['', 'Poor', 'Fair', 'Good', 'Very good', 'Excellent'];
+  const paint = n => bs.forEach((b, i) => b.classList.toggle('on', i < n));
+  bs.forEach((b, i) => { b.addEventListener('mouseenter', () => paint(i + 1)); b.addEventListener('focus', () => paint(i + 1));
+    b.addEventListener('click', () => { v = i + 1; paint(v); bs.forEach((x, j) => x.setAttribute('aria-pressed', j < v)); t.textContent = `You rated ${v} of 5 · ${L[v]}. Thanks!`; }); });
+  $('#stars').addEventListener('mouseleave', () => paint(v));
+})();
+

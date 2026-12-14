@@ -1,0 +1,287 @@
+<script id="app-js">
+(function(){
+  const $=(s,r=document)=>r.querySelector(s), $$=(s,r=document)=>[...r.querySelectorAll(s)];
+
+  // pristine markup of every demo, kept for View code (taken before any behaviour changes the DOM)
+  const PRISTINE = new Map($$('article.demo').map(a => [a.id, $('.stage', a).outerHTML]));
+
+  // generic toggles
+  $$('[data-toggle]').forEach(b=>b.addEventListener('click',()=>b.setAttribute('aria-pressed',b.getAttribute('aria-pressed')!=='true')));
+
+  // generic tabs
+  $$('[data-tabs]').forEach(g=>{
+    const tabs=$$('[data-tab]',g);
+    tabs.forEach(b=>b.addEventListener('click',()=>{
+      tabs.forEach(x=>x.classList.toggle('on',x===b));
+      $$('[data-panel]',g).forEach(p=>p.hidden=p.dataset.panel!==b.dataset.tab);
+    }));
+  });
+
+  // hamburger
+  const ham=$('#ham'),hb=$('.hb',ham);
+  hb.addEventListener('click',()=>{const o=ham.classList.toggle('open');hb.setAttribute('aria-expanded',o)});
+
+  // scrollytelling
+  const steps=$$('#sc-steps .step'),dot=$('#sc-dot'),box=$('#sc-steps');
+  function upd(){
+    const mid=box.getBoundingClientRect().top+box.clientHeight/2;let best=steps[0],d=1e9;
+    steps.forEach(s=>{const r=s.getBoundingClientRect();const dd=Math.abs(r.top+r.height/2-mid);if(dd<d){d=dd;best=s}});
+    steps.forEach(s=>s.classList.toggle('on',s===best));
+    dot.style.background=best.dataset.c;dot.style.width=dot.style.height=best.dataset.s+'px';dot.textContent=best.dataset.l;
+  }
+  box.addEventListener('scroll',upd,{passive:true});
+
+  // command palette
+  const cmds=[['Create issue','C'],['Go to inbox','G I'],['Search projects','/'],['Assign to me','I'],['Change theme','⌘ T'],['Invite teammates',''],['Open settings','⌘ ,'],['Log out','']];
+  const ci=$('#cmd-input'),cl=$('#cmd-list');
+  function renderCmd(){
+    const q=ci.value.trim().toLowerCase();const f=cmds.filter(c=>c[0].toLowerCase().includes(q));
+    cl.innerHTML=f.length?f.map((c,i)=>`<li class="${i===0?'on':''}"><span>${c[0]}</span>${c[1]?`<kbd>${c[1]}</kbd>`:''}</li>`).join(''):'<li class="empty">No commands match</li>';
+  }
+  ci.addEventListener('input',renderCmd);renderCmd();
+
+  // stepper
+  const sp=['Cart: 2 items · ₹1,840','Deliver to: 14 MG Road, Pune 411001','Pay with: UPI · name@okbank','Order placed. Arriving Thursday.'];
+  let si=1;const sli=$$('#stp li'),pane=$('#stp-pane'),bk=$('#stp-back'),nx=$('#stp-next');
+  function rs(){sli.forEach((l,i)=>{l.className=i<si?'done':i===si?'cur':'';l.querySelector('i').textContent=i<si?'✓':i+1});pane.textContent=sp[si];bk.disabled=si===0;nx.textContent=si===3?'Start over':si===2?'Place order':'Next'}
+  nx.addEventListener('click',()=>{si=si===3?0:si+1;rs()});bk.addEventListener('click',()=>{if(si>0){si--;rs()}});rs();
+
+  // like / copy
+  const like=$('#like'),ln=$('#like-n');
+  like.addEventListener('click',()=>{const on=!like.classList.contains('on');like.classList.toggle('on',on);like.setAttribute('aria-pressed',on);ln.textContent=128+(on?1:0)});
+  const cp=$('#copy');
+  cp.addEventListener('click',()=>{try{navigator.clipboard&&navigator.clipboard.writeText('https://suryapratik.vercel.app/').catch(()=>{})}catch(e){}cp.textContent='Copied ✓';cp.classList.add('ok');setTimeout(()=>{cp.textContent='Copy link';cp.classList.remove('ok')},1500)});
+
+  // skeleton
+  const sr=$('#skel-r');
+  const loaded=`<span class="lbl">Loaded</span>
+    <div class="post"><div class="row"><span class="av" style="background:#f59e0b;border-radius:50%;width:24px;height:24px"></span><b>Aditi Rao</b></div><span class="ph" style="background:linear-gradient(135deg,#60a5fa,#a78bfa)"></span><span>Sunset at Marine Drive</span></div>
+    <div class="post"><div class="row"><span class="av" style="background:#10b981;border-radius:50%;width:24px;height:24px"></span><b>Kabir Sen</b></div><span class="ph" style="background:linear-gradient(135deg,#fbbf24,#f87171)"></span></div>`;
+  const skel=$('.s-skel .col').innerHTML.replace('Loading','Loading…');
+  sr.innerHTML=loaded;
+  $('#skel-btn').addEventListener('click',()=>{sr.innerHTML=skel;setTimeout(()=>sr.innerHTML=loaded,1500)});
+  // last known value vs spinner vs skeleton: same data, same slow network, measured time with nothing to read
+  (() => {
+    const st = $('.s-lkv'); if (!st) return;
+    const btn = $('.lk-btn', st), rows = $$('.lk-row', st), DELAY = 1600;
+    const calm = matchMedia('(prefers-reduced-motion: reduce)');
+    let orders = 1284, rev = 4.21, busy = false;
+    const fmt = n => n.toLocaleString('en-IN');
+    const tile = (r, o, v, when) => { $('.lk-tile', r).innerHTML = `<div class="lk-top"><span>Orders today</span><span class="lk-when">${when}</span></div><div class="lk-num">${fmt(o)}</div><div class="lk-sub">₹${v.toFixed(2)}L revenue</div>`; };
+    const blank = (r, ms) => { $('.lk-lbl small b', r).textContent = ms ? (ms / 1000).toFixed(1) + ' s' : '0 s'; };
+    btn.addEventListener('click', () => {
+      if (busy) return; busy = true; btn.disabled = true; btn.textContent = 'Refreshing';
+      const t0 = performance.now(), next = [orders + 13 + Math.floor(Math.random() * 9), rev + 0.04 + Math.random() * 0.04];
+      rows.forEach(r => {
+        const k = r.dataset.lk, t = $('.lk-tile', r);
+        if (k === 'spin') t.innerHTML = '<div class="lk-mid"><span class="lk-ring" role="img" aria-label="Loading"></span></div>';
+        if (k === 'skel') t.innerHTML = '<span class="lk-sk" style="width:40%"></span><span class="lk-sk" style="width:55%;height:14px"></span><span class="lk-sk" style="width:35%"></span>';
+        if (k === 'last') $('.lk-when', r).innerHTML = '<span class="lk-ring" aria-hidden="true"></span>Updating';
+      });
+      setTimeout(() => {
+        const ms = performance.now() - t0; [orders, rev] = next;
+        rows.forEach(r => {
+          const k = r.dataset.lk;
+          if (k === 'last') {
+            const n = $('.lk-num', r); n.textContent = fmt(orders); $('.lk-sub', r).textContent = '₹' + rev.toFixed(2) + 'L revenue'; $('.lk-when', r).textContent = 'Just updated';
+            if (!calm.matches) { n.classList.add('chg'); requestAnimationFrame(() => requestAnimationFrame(() => n.classList.remove('chg'))); }
+            blank(r, 0);
+          } else { tile(r, orders, rev, ''); blank(r, ms); }
+        });
+        busy = false; btn.disabled = false; btn.textContent = 'Refresh';
+      }, DELAY);
+    });
+  })();
+
+  // delayed spinner: same response time, two loading policies, real flash count
+  (() => {
+    const st = $('.s-dly'); if (!st) return;
+    const range = $('input', st), out = $('output', st), go = $('.act', st), boxes = $$('.box', st), cnt = $$('.cnt b', st), flashes = [0, 0];
+    range.addEventListener('input', () => { out.textContent = range.value + ' ms'; });
+    go.addEventListener('click', () => {
+      const d = +range.value; go.disabled = true;
+      boxes.forEach((box, i) => { const ov = $('.ov', box), t0 = performance.now();
+        if (i === 0) { ov.hidden = false; setTimeout(() => { ov.hidden = true; if (performance.now() - t0 < 300) cnt[0].textContent = ++flashes[0]; }, d); }
+        else if (d > 300) { setTimeout(() => { ov.hidden = false; const shownAt = performance.now(); setTimeout(() => { ov.hidden = true; if (performance.now() - shownAt < 300) cnt[1].textContent = ++flashes[1]; }, Math.max(d - 300, 500)); }, 300); } });
+      setTimeout(() => { go.disabled = false; }, Math.max(d, d > 300 ? 800 : 0) + 50);
+    });
+  })();
+
+  // reserve space: a banner arrives late; a tap aimed at Cancel lands wherever the page has moved to
+  (() => {
+    const st = $('.s-rsv'); if (!st) return;
+    const go = $('.act', st), phones = $$('.ph', st);
+    const target = ph => $$('.opt', ph)[1];
+    const reset = ph => { const sl = $('.slot', ph); sl.innerHTML = ''; sl.style.height = ''; $('.tap', ph).style.top = (target(ph).offsetTop + 17) + 'px'; $('.tap', ph).hidden = true; ph.nextElementSibling.textContent = ''; };
+    phones.forEach(reset);
+    go.addEventListener('click', () => {
+      go.disabled = true; phones.forEach(reset);
+      phones.forEach(ph => { const y0 = target(ph).offsetTop, tap = $('.tap', ph); tap.style.top = (y0 + 17) + 'px';
+        setTimeout(() => { const sl = $('.slot', ph); sl.innerHTML = '<div class="ban">Free delivery this week</div>'; if (!sl.classList.contains('keep')) sl.style.height = '34px'; }, 900);
+        setTimeout(() => { tap.hidden = false; const r = tap.getBoundingClientRect(), hit = document.elementFromPoint(r.left + r.width / 2, r.top + r.height / 2), b = hit && hit.closest('.opt'), moved = target(ph).offsetTop - y0;
+          ph.nextElementSibling.innerHTML = `Aimed at Cancel order, tapped: <b>${b ? b.textContent : 'the banner'}</b>. Page moved ${moved} px.`; go.disabled = false; }, 980); });
+    });
+  })();
+
+  // error summary: the same mistakes, with and without a summary that takes focus
+  (() => {
+    const st = $('.s-esum'); if (!st) return;
+    const sc = $('.sc', st), form = $('form', st), stEl = $('.st', st); let mode = 'no';
+    const RULES = { name: v => v.trim() ? '' : 'Enter your full name', email: v => /^[^@\s]+@[^@\s]+\.[a-z]{2,}$/i.test(v) ? '' : 'Enter an email address like name@example.com', phone: v => /^\d{10}$/.test(v.replace(/\s/g, '')) ? '' : 'Enter a 10 digit phone number', pin: v => /^\d{6}$/.test(v) ? '' : 'Enter a 6 digit PIN code' };
+    const clear = () => { $$('.sum', sc).forEach(x => x.remove()); $$('label', form).forEach(l => { l.classList.remove('bad'); const m = $('.msg', l); if (m) m.remove(); $('input', l).removeAttribute('aria-invalid'); }); };
+    $$('.seg button', st).forEach(b => b.addEventListener('click', () => { mode = b.dataset.m; $$('.seg button', st).forEach(x => x.setAttribute('aria-pressed', x === b)); clear(); stEl.textContent = 'Press Continue with the mistakes left in'; }));
+    $('.act', st).addEventListener('click', () => {
+      clear(); const errs = $$('label', form).map(l => [l, RULES[l.dataset.f]($('input', l).value)]).filter(x => x[1]);
+      errs.forEach(([l, msg]) => { l.classList.add('bad'); const i = $('input', l); i.setAttribute('aria-invalid', 'true'); const m = document.createElement('span'); m.className = 'msg'; m.textContent = msg; i.before(m); });
+      if (!errs.length) { stEl.textContent = 'All good, sent.'; return; }
+      if (mode === 'yes') { const box = document.createElement('div'); box.className = 'sum'; box.tabIndex = -1; box.setAttribute('role', 'alert');
+        box.innerHTML = `<b>There ${errs.length > 1 ? 'are ' + errs.length + ' problems' : 'is a problem'}</b>` + errs.map(([l, msg]) => `<a href="#" data-f="${l.dataset.f}">${msg}</a>`).join('');
+        sc.prepend(box); sc.scrollTop = 0; box.focus(); stEl.textContent = 'Focus moved to the summary'; }
+      else { sc.scrollTop = sc.scrollHeight; stEl.textContent = `${errs.length} errors, all above where you are`; }
+    });
+    sc.addEventListener('click', e => { const a = e.target.closest('.sum a'); if (!a) return; e.preventDefault(); const i = $(`label[data-f="${a.dataset.f}"] input`, form); i.scrollIntoView({ block: 'nearest' }); i.focus(); });
+  })();
+
+  // label placement: the same filled form three ways, then a check
+  (() => {
+    const st = $('.s-lbl'); if (!st) return;
+    const frm = $('.frm', st), F = [['Email', 'asha@studio', 'email'], ['Phone', '', 'tel']];
+    const draw = m => { frm.innerHTML = F.map(([l, v, t]) => m === 'ph' ? `<div class="f"><input type="${t}" aria-label="${l}" placeholder="${l}" value="${v}"></div>` : `<label class="f${m === 'fl' ? ' float' : ''}"><span>${l}</span><input type="${t}" ${m === 'fl' ? '' : ''}value="${v}"></label>`).join('')
+      + '<div><button class="act" type="button">Check</button></div><p class="note"></p>'; };
+    frm.addEventListener('click', e => { if (!e.target.closest('.act')) return; const box = $('.f', frm), ok = /\S+@\S+\.\S+/.test($('input', box).value); $$('.err', frm).forEach(x => x.remove());
+      if (!ok) { const er = document.createElement('span'); er.className = 'err'; er.textContent = 'Enter a valid email address'; box.append(er); }
+      const m = $('.seg [aria-pressed="true"]', st).dataset.m; $('.note', frm).textContent = m === 'ph' ? 'Which field is wrong? The label vanished when the text went in.' : m === 'fl' ? 'The label is there, but small and faint.' : 'Label, value and error all readable.'; });
+    $$('.seg button', st).forEach(b => b.addEventListener('click', () => { $$('.seg button', st).forEach(x => x.setAttribute('aria-pressed', x === b)); draw(b.dataset.m); }));
+    draw('ph');
+  })();
+
+  // password: hidden rules one at a time vs rules up front, live ticks, show password, paste allowed
+  (() => {
+    const st = $('.s-pwd'); if (!st) return;
+    const frm = $('.frm', st), HIDDEN = [[v => v.length >= 8, 'Must be at least 8 characters'], [v => /[A-Z]/.test(v), 'Must contain a capital letter'], [v => /\d/.test(v), 'Must contain a number'], [v => /[^A-Za-z0-9]/.test(v), 'Must contain a symbol']];
+    const COMMON = ['password', 'password123', '123456789012345', 'qwertyuiopasdfg'], GOOD = [[v => v.length >= 15, '15 or more characters (spaces are fine)'], [v => v && !COMMON.includes(v.toLowerCase()), 'Not a common password']];
+    let tries = 0;
+    const draw = m => { tries = 0;
+      frm.innerHTML = m === 'bad'
+        ? '<label style="font:600 11.5px var(--body)">New password</label><div class="row"><input type="password" aria-label="New password" autocomplete="new-password"></div><p class="err" role="alert"></p><div class="foot"><span>Attempts: <b class="t">0</b></span><button class="act" type="button">Create account</button></div>'
+        : '<label style="font:600 11.5px var(--body)">New password</label><ul>' + GOOD.map(g => `<li>${g[1]}</li>`).join('') + '</ul><div class="row"><input type="password" aria-label="New password" autocomplete="new-password"><button class="eye" type="button" aria-label="Show password" aria-pressed="false">' + EYE + '</button></div><p class="err" role="alert"></p><div class="foot"><span>Attempts: <b class="t">0</b></span><button class="act" type="button">Create account</button></div>';
+      const inp = $('input', frm);
+      if (m === 'bad') inp.addEventListener('paste', e => { e.preventDefault(); $('.err', frm).textContent = 'Pasting is not allowed'; });
+      else inp.addEventListener('input', () => $$('li', frm).forEach((li, i) => li.classList.toggle('ok', GOOD[i][0](inp.value))));
+      const eye = $('.eye', frm); if (eye) eye.addEventListener('click', () => { const on = inp.type === 'password'; inp.type = on ? 'text' : 'password'; eye.setAttribute('aria-pressed', on); eye.setAttribute('aria-label', on ? 'Hide password' : 'Show password'); });
+      $('.act', frm).addEventListener('click', () => { $('.t', frm).textContent = ++tries; const v = inp.value, rules = m === 'bad' ? HIDDEN : GOOD, miss = rules.find(r => !r[0](v)); $('.err', frm).textContent = miss ? (m === 'bad' ? miss[1] : 'Check the rules above') : 'Account created'; $('.err', frm).style.color = miss ? '' : '#1e7f4f'; }); };
+    const EYE = '<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M1.5 8S4 3.5 8 3.5 14.5 8 14.5 8 12 12.5 8 12.5 1.5 8 1.5 8Z"/><circle cx="8" cy="8" r="2"/></svg>';
+    $$('.seg button', st).forEach(b => b.addEventListener('click', () => { $$('.seg button', st).forEach(x => x.setAttribute('aria-pressed', x === b)); draw(b.dataset.m); }));
+    draw('bad');
+  })();
+
+  // double submit: three quick clicks on each side, a ledger of orders
+  (() => {
+    const st = $('.s-dbl'); if (!st) return;
+    $$('.act', st).forEach(btn => { const ol = btn.nextElementSibling, safe = btn.dataset.k === 'yes'; let n = 0, busy = false;
+      btn.addEventListener('click', () => {
+        if (safe) { if (busy) return; busy = true; btn.disabled = true; btn.textContent = 'Paying…'; }
+        setTimeout(() => { n++; const li = document.createElement('li'); li.textContent = `Order ${1040 + n}, ₹499 charged`; ol.append(li); ol.setAttribute('aria-label', `${n} orders created`);
+          if (safe) { busy = false; btn.disabled = false; btn.textContent = 'Pay ₹499'; } }, 1500); }); });
+  })();
+
+  // search as you type: slow replies for short queries arrive last; a pause plus cancelling keeps the right results
+  (() => {
+    const st = $('.s-deb'); if (!st) return;
+    const inp = $('input', st), panes = $$('.pane', st); let timer = 0, latest = 0, seq = 0;
+    const fake = q => new Promise(res => setTimeout(() => res(q), Math.max(120, 900 - q.length * 170)));   // shorter queries are slower here, like a busy index
+    const log = (pane, txt, cls) => { const li = document.createElement('li'); li.textContent = txt; if (cls) li.className = cls; $('.log', pane).append(li); $('.log', pane).scrollTop = 1e6; return li; };
+    const show = (pane, q) => { const s = $('.shown', pane), b = document.createElement('b'); b.textContent = q || 'nothing'; s.replaceChildren('Showing: ', b); s.classList.toggle('stale', q !== inp.value.trim()); };
+    inp.addEventListener('input', () => {
+      const q = inp.value.trim(); if (!q) return;
+      const li = log(panes[0], 'GET ?q=' + q); fake(q).then(r => { li.textContent += '  done'; show(panes[0], r); });
+      clearTimeout(timer); timer = setTimeout(() => { const id = ++seq; latest = id; $$('.log li', panes[1]).forEach(x => { if (/pending/.test(x.textContent)) { x.textContent = x.textContent.replace('pending', 'cancelled'); x.className = 'x'; } });
+        const l2 = log(panes[1], 'GET ?q=' + q + '  pending'); fake(q).then(r => { if (id !== latest) return; l2.textContent = 'GET ?q=' + q + '  done'; show(panes[1], r); }); }, 300);
+    });
+    inp.addEventListener('input', () => panes.forEach(p => { const s = $('.shown', p); s.classList.toggle('stale', !!$('b', s) && $('b', s).textContent !== 'nothing yet' && $('b', s).textContent !== inp.value.trim()); }));
+  })();
+
+  // inline message vs toast: both saves fail; one message waits for you, the other does not
+  (() => {
+    const st = $('.s-inl'); if (!st) return;
+    $$('.pane', st).forEach(p => { const btn = $('.act', p), toast = p.dataset.k === 'toast';
+      btn.addEventListener('click', () => { btn.textContent = 'Saving…'; btn.disabled = true;
+        setTimeout(() => { btn.textContent = 'Save changes'; btn.disabled = false;
+          if (toast) { const t = $('.toast', p); t.textContent = "Couldn't save. Try again."; t.hidden = false; clearTimeout(t._t); t._t = setTimeout(() => { t.hidden = true; }, 3000); }
+          else { const m = $('.im', p); m.hidden = false; m.innerHTML = 'Couldn\u2019t save your name. <button type="button">Try again</button>'; } }, 700); });
+      p.addEventListener('click', e => { if (e.target.closest('.im button')) { $('.im', p).hidden = true; btn.click(); } }); });
+  })();
+
+  // focus after actions: delete with the keyboard and see where focus goes
+  (() => {
+    const st = $('.s-fcs'); if (!st) return;
+    const ul = $('ul', st), now = $('.now b', st); let mode = 'lost';
+    const reset = () => { ul.innerHTML = ['Invoice 1042', 'Invoice 1041', 'Invoice 1040', 'Invoice 1039'].map(n => `<li><span>${n}</span><button class="ghost" type="button" aria-label="Delete ${n}">Delete</button></li>`).join(''); now.textContent = 'nothing yet'; now.className = ''; };
+    const where = () => { const a = document.activeElement; if (a && st.contains(a)) { now.textContent = a.getAttribute('aria-label') || a.textContent; now.className = ''; } else { now.textContent = 'the page (lost)'; now.className = 'lost'; } };
+    ul.addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; const li = b.closest('li'), next = li.nextElementSibling || li.previousElementSibling; li.remove();
+      if (mode === 'kept' && next) $('button', next).focus(); else b.blur(); setTimeout(where, 30); });
+    st.addEventListener('focusin', where);
+    $$('.seg button', st).forEach(b => b.addEventListener('click', () => { mode = b.dataset.m; $$('.seg button', st).forEach(x => x.setAttribute('aria-pressed', x === b)); reset(); }));
+    $('.now .ghost', st).addEventListener('click', reset); reset();
+  })();
+
+  // back button: a mini browser with its own history
+  (() => {
+    const st = $('.s-back'); if (!st) return;
+    const page = $('.page', st), url = $('.url', st), res = $('.res', st); let mode = 'no', stack = [];
+    const shop = () => { page.innerHTML = '<h5>Desk lamps</h5>' + [1, 2, 3, 4, 5, 6].map(i => `<button class="th" type="button" aria-label="Open photo ${i}"></button>`).join('') + '<div class="lb" hidden><div></div></div>'; url.textContent = 'shop.example/lamps'; };
+    const away = () => { page.innerHTML = '<div class="away"><b style="color:#1f2430">Search results</b><i style="width:90%"></i><i style="width:70%"></i><i style="width:80%"></i></div>'; url.textContent = 'shop.example/search?q=lamp'; };
+    const reset = () => { stack = ['search']; shop(); res.textContent = 'Open a photo, then press the Back arrow.'; };
+    page.addEventListener('click', e => { const t = e.target.closest('.th'); if (!t) return; $('.lb', page).hidden = false; if (mode === 'yes') { stack.push('photo'); url.textContent = 'shop.example/lamps#photo'; } res.textContent = 'Photo open. Now press the Back arrow.'; });
+    $('.bk', st).addEventListener('click', () => { const lb = $('.lb', page);
+      if (mode === 'yes' && stack[stack.length - 1] === 'photo') { stack.pop(); lb.hidden = true; url.textContent = 'shop.example/lamps'; res.innerHTML = 'Back <b>closed the photo</b>. You are still on the lamps page.'; }
+      else if (page.querySelector('.th')) { away(); res.innerHTML = 'Back <b>left the page</b>. The lamps and your place are gone.'; setTimeout(reset, 2600); } });
+    $$('.seg button', st).forEach(b => b.addEventListener('click', () => { mode = b.dataset.m; $$('.seg button', st).forEach(x => x.setAttribute('aria-pressed', x === b)); reset(); }));
+    reset();
+  })();
+
+  // infinite + pagination
+  const titles=['Morning standup notes','Hiring plan for Q1','Logo feedback round','Pricing page draft','Customer interview #12','Sprint retro','Bug: login timeout','Launch checklist','Holiday calendar','API rate limits','Design crit recap','Onboarding emails'];
+  const feed=$('#inf-feed');let n=0;
+  function more(k){for(let i=0;i<k&&n<60;i++,n++){const d=document.createElement('div');d.className='it';d.textContent=`#${n+1} ${titles[n%titles.length]}`;feed.appendChild(d)}}
+  more(8);feed.addEventListener('scroll',()=>{if(feed.scrollTop+feed.clientHeight>feed.scrollHeight-20)more(5)},{passive:true});
+  const pf=$('#pg-feed'),pb=$('#pg-btns');let pgi=0;
+  function rp(){pf.innerHTML=Array.from({length:5},(_,i)=>{const k=pgi*5+i;return `<div class="it">#${k+1} ${titles[k%titles.length]}</div>`}).join('');
+    pb.innerHTML=['‹',1,2,3,'›'].map(x=>`<button class="${x===pgi+1?'on':''}" data-p="${x}">${x}</button>`).join('')}
+  pb.addEventListener('click',e=>{const p=e.target.dataset.p;if(!p)return;pgi=p==='‹'?Math.max(0,pgi-1):p==='›'?Math.min(2,pgi+1):p-1;rp()});rp();
+
+  // swipe deck
+  const people=[['Ishita, 26','Loves trekking',"#f472b6,#be185d"],['Aarav, 28','Coffee and code',"#60a5fa,#1d4ed8"],['Zoya, 25','Painter',"#fbbf24,#ea580c"],['Vikram, 29','Plays the tabla',"#34d399,#047857"]];
+  const deck=$('#deck');
+  function fill(){deck.innerHTML='';people.slice().reverse().forEach(p=>{const c=document.createElement('div');c.className='sc';c.style.background=`linear-gradient(160deg,${p[2]})`;c.innerHTML=`${p[0]}<small>${p[1]}</small>`;deck.appendChild(c);drag(c)})}
+  function top(){return deck.lastElementChild}
+  function fly(c,dir){c.style.transform=`translateX(${dir*260}px) rotate(${dir*25}deg)`;c.style.opacity='0';setTimeout(()=>{c.remove();if(!deck.children.length)setTimeout(fill,400)},300)}
+  function drag(c){let x0=null,dx=0;
+    c.addEventListener('pointerdown',e=>{if(c!==top())return;x0=e.clientX;c.classList.add('drag');c.setPointerCapture(e.pointerId)});
+    c.addEventListener('pointermove',e=>{if(x0===null)return;dx=e.clientX-x0;c.style.transform=`translateX(${dx}px) rotate(${dx/12}deg)`});
+    const end=()=>{if(x0===null)return;c.classList.remove('drag');x0=null;if(Math.abs(dx)>70)fly(c,Math.sign(dx));else c.style.transform='';dx=0};
+    c.addEventListener('pointerup',end);c.addEventListener('pointercancel',end)}
+  $('#sw-no').addEventListener('click',()=>top()&&fly(top(),-1));$('#sw-yes').addEventListener('click',()=>top()&&fly(top(),1));fill();
+
+  // chat
+  const log=$('#chat-log'),cf=$('#chat-form'),cin=$('#chat-in');
+  function say(t,who){const d=document.createElement('div');d.className='m '+who;d.textContent=t;log.appendChild(d);log.scrollTop=log.scrollHeight}
+  const replies=['Thanks! I have passed that to the delivery team.','Sure. Your package is in Nagpur and on schedule.','Done. You will get an SMS with the new address.'];let ri=0;
+  cf.addEventListener('submit',e=>{e.preventDefault();const t=cin.value.trim();if(!t)return;say(t,'u');cin.value='';setTimeout(()=>say(replies[ri++%3],'b'),600)});
+  $$('#chat-log .qr button').forEach(b=>b.addEventListener('click',()=>{say(b.textContent,'u');setTimeout(()=>say(replies[ri++%3],'b'),600)}));
+
+  // modal + toast
+  const ov=$('#mo-ov'),toast=$('#mo-toast');let tt;
+  const moOpen=$('#mo-open'),moDlg=ov.querySelector('[role=dialog]');
+  const moClose=()=>{ov.hidden=true;moDlg.removeAttribute('aria-modal');moOpen.focus()};
+  moOpen.addEventListener('click',()=>{ov.hidden=false;moDlg.setAttribute('aria-modal','true');toast.hidden=true;$('#mo-cancel').focus()});
+  $('#mo-cancel').addEventListener('click',moClose);
+  ov.addEventListener('keydown',e=>{if(e.key==='Escape'){e.stopPropagation();moClose();return}
+    if(e.key==='Tab'){const f=[...moDlg.querySelectorAll('button')],i=f.indexOf(document.activeElement);if(e.shiftKey&&i<=0){e.preventDefault();f[f.length-1].focus()}else if(!e.shiftKey&&i===f.length-1){e.preventDefault();f[0].focus()}}});
+  $('#mo-del').addEventListener('click',()=>{ov.hidden=true;moDlg.removeAttribute('aria-modal');toast.hidden=false;$('#mo-undo').focus();clearTimeout(tt);tt=setTimeout(()=>{toast.hidden=true},4000)});
+  $('#mo-undo').addEventListener('click',()=>{toast.hidden=true});
+
+  // fake countdown
+  let s=299;const dt=$('#dp-t');setInterval(()=>{s=s<=0?299:s-1;dt.textContent=String(Math.floor(s/60)).padStart(2,'0')+':'+String(s%60).padStart(2,'0')},1000);
+
+  /* ===== v2 ===== */

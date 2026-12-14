@@ -63,18 +63,19 @@ Plus **Compare**: the same screen in two styles, side by side. Pick from 21 ever
 - **Mix styles** takes the colors, shape, depth and type from different styles, and warns about mixes that are known to fail, like blur on a plain background.
 - A **State** switch shows each screen at hover, focus, disabled, error and loading.
 - A contrast readout gives the real WCAG ratio for the chosen colors, and says "check by eye" for see-through or gradient colors instead of guessing.
-- **Copy tokens** gives you a `:root` block, and **Copy prompt** writes a prompt to build that screen in that style or mix.
+- **Copy tokens** gives you a `:root` block, **Copy prompt** writes a prompt to build that screen in that style or mix, and **DESIGN.md** downloads the style as a [DESIGN.md](https://github.com/google-labs-code/design.md) file for AI tools.
 
 <picture>
   <img alt="The compare tool showing the same pricing card in glassmorphism and neo-brutalism" src="docs/compare.png" width="100%">
 </picture>
 
-And four **Tools** that turn the library into decisions:
+And five **Tools** that turn the library into decisions:
 
 - **Style finder.** Four questions about your project, then the styles and patterns that fit.
 - **Which should I use?** 11 decision guides that settle a "this or that" in a few questions: modal, drawer, popover, tooltip or toast; spinner, skeleton or last known value; when a form should show errors; switch, checkbox or radio; and more. Each answer gives the reason and links to the card.
 - **Brief builder.** Turns your Saved cards and a few lines about your project into one brief for an AI assistant, with or without the code. Copy it or download it as Markdown.
 - **UX audit.** 26 checks to run on your own product, answered Yes, No or N/A, with a score. Copy the result as a to-do list or as a review prompt for an AI.
+- **AI-look check.** Paste the HTML, CSS or JSX of a page and see the design habits that make it read as AI-made, each linked to the card that explains it, with a prompt to fix them. Your code stays in the browser.
 
 Getting around:
 
@@ -100,7 +101,7 @@ Every one of the 145 follows the same five-part shape:
 1. **A live demo.** Not a screenshot. Click it, scroll it, drag it.
 2. **A plain-English description.** One or two sentences, no jargon wall.
 3. **Good for / Watch out.** When to use it and when it will hurt you.
-4. **Seen in or Based on.** Real products that use it, named in text only. Where no product could be checked, the evidence instead: NN/g, Baymard, GOV.UK, NIST, WCAG or web.dev, and a note when that evidence is mixed.
+4. **Seen in or Based on.** Real products that use it, named in text only, or the source it rests on: the original research for UX laws, or NN/g, Baymard, GOV.UK, W3C, the FTC, NIST or web.dev, with a note when that evidence is mixed.
 5. **Code and prompt.** Copyable HTML and CSS, the JavaScript when the demo has any, and a ready prompt.
 
 </td>
@@ -134,6 +135,7 @@ An agent doesn't need to scrape the page. The site publishes plain files made fo
 | `/p/<id>.md` | One Markdown page per pattern, for example [`/p/delayspin.md`](https://kindofui.vercel.app/p/delayspin.md): description, Good for, Watch out, Seen in or Based on, the prompt, and the HTML, CSS and JavaScript |
 | [`/p/decisions.md`](https://kindofui.vercel.app/p/decisions.md) | The 11 "Which should I use?" guides as question trees |
 | [`/p/ux-audit.md`](https://kindofui.vercel.app/p/ux-audit.md) | The 26 audit checks as a checklist, each linked to its pattern |
+| [`/skills/kindofui/SKILL.md`](https://kindofui.vercel.app/skills/kindofui/SKILL.md) | An Agent Skill that tells an agent when and how to use these files ([zip for claude.ai](https://kindofui.vercel.app/kindofui-skill.zip)) |
 
 Paste something like this into Claude Code or any agent that can read the web:
 
@@ -151,11 +153,11 @@ The files are generated from the page, so they say exactly what the site says. A
   <img alt="Three phone screens: the home page, a bento card and the before-and-after HCI card" src="docs/phones.jpg" width="100%">
 </picture>
 
-- **One file.** The whole site is a single HTML file with inline CSS and JavaScript. No framework, no build step, no bundler. Outside the page there are only web fonts, SortableJS for the drag demos, and Vercel Web Analytics for page view counts (one script tag, no package).
-- **Smooth because it is quiet.** Cards that are off screen cost nothing: they are not laid out, painted or animated until you scroll near them. Measured in Chromium at 134 cards: **0.1% CPU while idle**, **steady 60 fps scrolling** across all of them, and on a phone with its CPU throttled to 4× slower it loads in about a second at 0.3% idle CPU. (An earlier build idled at 58% on desktop and 99% on that throttled phone, which is why this matters.)
+- **One file.** The site is served as a single HTML file with inline CSS and JavaScript. No framework and no bundler: the source lives in `src/` in small parts (one file per card), and `node scripts/build.cjs` joins them into that one file with plain Node. Outside the page there are only web fonts, SortableJS for the drag demos, and Vercel Web Analytics for page view counts (one script tag, no package).
+- **Smooth because it is quiet.** Cards that are off screen cost nothing: they are not laid out, painted or animated until you scroll near them. Measured in Chromium when the library had 134 cards (not re-measured at 145): **0.1% CPU while idle**, **steady 60 fps scrolling** across all of them, and on a phone with its CPU throttled to 4× slower it loads in about a second at 0.3% idle CPU. (An earlier build idled at 58% on desktop and 99% on that throttled phone, which is why this matters.)
 - **Calm motion.** The hero word moves once, softly, then stops. It gives way the moment you scroll, type or click, and it never moves at all if your system asks for reduced motion. Reduced motion stops every animation on the page.
 - **Works on a 320px phone.** Demos size to their card, not the screen. On a phone, Compare shows one side at a time with a switch, and Tools open from a short list. Dark and light themes, remembered between visits.
-- **Accessible where it matters.** Keyboard-friendly (`Ctrl`/`⌘` + `K` jumps to search, every scrolling panel can be focused), visible focus that never hides under the sticky bar, screen-reader labels. The header, toolbar and footer have zero axe-core violations. Some demos *deliberately* show bad examples, so those are not counted.
+- **Accessible where it matters.** Keyboard-friendly (`Ctrl`/`⌘` + `K` jumps to search, every scrolling panel can be focused), visible focus that never hides under the sticky bar, screen-reader labels. The header, toolbar and footer have zero axe-core violations (axe-core 4.10.0, WCAG 2.2 AA rules, light and dark, 1280 and 390 px, build 1015, 2026-12-14). Some demos *deliberately* show bad examples, so those are not counted.
 
 <br>
 

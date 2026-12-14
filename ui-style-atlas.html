@@ -33,13 +33,13 @@
 <style>
 /* Layout: a catalogue. Sticky section index, each section a grid of specimen cards: live stage on top, label below. */
 :root{
-  --bg:#eceff3; --surface:#ffffff; --fg:#151821; --muted:#596273; --line:#d5dae2; --accent:#3557e0; --warn:#c2352b;
+  --bg:#eceff3; --surface:#ffffff; --fg:#151821; --muted:#596273; --line:#d5dae2; --field-line:#6f7888; --accent:#3557e0; --warn:#c2352b;
   --display:"Bricolage Grotesque",ui-sans-serif,system-ui,sans-serif;
   --body:"Figtree",ui-sans-serif,system-ui,sans-serif;
   --mono:"JetBrains Mono",ui-monospace,Menlo,monospace;
 }
-@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){--bg:#0e1015;--surface:#171a21;--fg:#e7e9ee;--muted:#9aa3b2;--line:#2a2f3a;--accent:#8aa2ff;--warn:#ff8a7f;color-scheme:dark}}
-:root[data-theme="dark"]{--bg:#0e1015;--surface:#171a21;--fg:#e7e9ee;--muted:#9aa3b2;--line:#2a2f3a;--accent:#8aa2ff;--warn:#ff8a7f;color-scheme:dark}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){--bg:#0e1015;--surface:#171a21;--fg:#e7e9ee;--muted:#9aa3b2;--line:#2a2f3a;--field-line:#68717f;--accent:#8aa2ff;--warn:#ff8a7f;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#0e1015;--surface:#171a21;--fg:#e7e9ee;--muted:#9aa3b2;--line:#2a2f3a;--field-line:#68717f;--accent:#8aa2ff;--warn:#ff8a7f;color-scheme:dark}
 
 *{box-sizing:border-box}
 body{background:var(--bg);color:var(--fg);font:15px/1.55 var(--body);padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));padding-block:0 64px}
@@ -93,8 +93,8 @@ header.top{display:block}
 .kh-theme[data-mode="light"] .sun{display:block}
 .kh-theme[data-mode="light"] .moon{display:none}
 .kh-intro{padding:28px 0 22px;display:grid;gap:12px}
-.kh-eyebrow{margin:0;font:600 12px/1 var(--mono);letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}
-.kh-intro h1{margin:0;font:700 clamp(28px,4.2vw,36px)/1.15 var(--display);letter-spacing:-.02em}
+.kh-eyebrow{margin:0;font:500 14px/1.3 var(--body);color:var(--muted)}
+.kh-intro h1{margin:0;font:700 clamp(30px,5vw,48px)/1.12 var(--display);letter-spacing:-.02em}
 .kh-intro h1 em{font-style:normal;color:var(--accent)}
 /* rotating word: each word slides up into place while the old one slides out; the slot follows the word's width so the full stop stays attached */
 .kh-rot{--kh-slide:.56s}
@@ -445,6 +445,7 @@ button{font:inherit;cursor:pointer}
 .s-cmd .bgui .ln{background:#4a5266}
 .s-cmd .pal{position:relative;width:min(100%,330px);background:#fff;border-radius:12px;box-shadow:0 20px 50px rgba(0,0,0,.5);overflow:hidden;color:#1b1d22;font-size:13px}
 .s-cmd input{width:100%;border:0;border-bottom:1px solid #eee;padding:12px 14px;font:inherit;outline:none}
+.s-cmd input:focus-visible{box-shadow:inset 0 -2px 0 #3557e0}
 .s-cmd ul{list-style:none;margin:0;padding:6px;max-height:170px;overflow:auto}
 .s-cmd li{display:flex;justify-content:space-between;padding:7px 8px;border-radius:6px}
 .s-cmd li.on{background:#eef1ff}
@@ -760,7 +761,8 @@ button{font:inherit;cursor:pointer}
 .s-ds .btns button{border-radius:6px;padding:6px 12px;font-size:12px;font-weight:600;border:1px solid #3557e0}
 .s-ds .p{background:#3557e0;color:#fff}.s-ds .s{background:#fff;color:#3557e0}.s-ds .gh{background:none;border-color:transparent!important;color:#3557e0}.s-ds .dn{background:#dc2626;border-color:#dc2626!important;color:#fff}
 
-.s-atom{background:#f3f4f7;display:flex;gap:6px;align-items:center;justify-content:center;padding:12px;color:#2b3040;overflow-x:auto}
+.s-atom{background:#f3f4f7;display:flex;gap:6px;align-items:center;padding:12px;color:#2b3040;overflow-x:auto}
+.s-atom>:first-child{margin-left:auto}.s-atom>:last-child{margin-right:auto}
 .s-atom figure{margin:0;display:grid;gap:8px;justify-items:center;flex:none}
 .s-atom figcaption{font:10px var(--mono);color:#6b7280;text-align:center}
 .s-atom .arr{color:#9ca3af;font-size:14px;flex:none}
@@ -818,11 +820,11 @@ section.group{scroll-margin-top:0}
 @keyframes blink{50%{opacity:.25}}
 @keyframes mq{to{transform:translateX(-50%)}}
 .topbar{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;background:var(--bg);border-bottom:1px solid var(--line);display:grid;gap:8px;padding-block:8px 4px}
-@media (hover:hover) and (pointer:fine){@supports ((backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px))) and (background:color-mix(in srgb,red,blue)){.topbar{background:color-mix(in srgb,var(--bg) 93%,transparent);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px)}}}
+
 .kh-search{display:flex;align-items:center;gap:14px}
 .kh-field{position:relative;flex:1;min-width:0}
 .kh-field .mag{position:absolute;left:15px;top:50%;translate:0 -50%;width:18px;height:18px;color:var(--muted);pointer-events:none}
-.kh-field input{width:100%;height:48px;padding:0 88px 0 44px;border-radius:12px;border:1px solid var(--line);background:var(--surface);color:var(--fg);font:15px var(--body);-webkit-appearance:none;appearance:none}
+.kh-field input{width:100%;height:48px;padding:0 88px 0 44px;border-radius:12px;border:1px solid var(--field-line);background:var(--surface);color:var(--fg);font:15px var(--body);-webkit-appearance:none;appearance:none}
 .kh-field input::placeholder{color:var(--muted)}
 .kh-field input::-webkit-search-cancel-button{-webkit-appearance:none;display:none}
 .kh-field input:hover{border-color:var(--muted)}
@@ -923,7 +925,7 @@ nav.index button.on .kn{color:inherit}
 .tl-form textarea{min-height:38px}
 .tl-form{align-items:start;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:12px}
 .tl-form label{display:grid;gap:5px;font:600 13px var(--body)}
-.tl-form input:not([type=checkbox]),.tl-form textarea,.tl-form select{font:15px var(--body);padding:8px 10px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--fg);min-width:0;width:100%;resize:vertical}
+.tl-form input:not([type=checkbox]),.tl-form textarea,.tl-form select{font:15px var(--body);padding:8px 10px;border:1px solid var(--field-line);border-radius:8px;background:var(--bg);color:var(--fg);min-width:0;width:100%;resize:vertical}
 .tl-form .tl-check{display:flex;align-items:center;gap:8px;font-weight:500;align-self:end;min-height:38px}
 .tl-picked{margin-top:16px}
 .tl-chips{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:6px 16px;font-size:14px}
@@ -933,6 +935,7 @@ nav.index button.on .kn{color:inherit}
 .tl-preview{margin-top:14px}
 .tl-preview summary{cursor:pointer;font-weight:600}
 .tl-preview pre{margin:8px 0 0;max-height:320px;overflow:auto;padding:12px;border:1px solid var(--line);border-radius:8px;background:var(--bg);font:12px/1.5 var(--mono);white-space:pre-wrap;word-break:break-word}
+.tl-lookout>[tabindex="-1"]:focus{outline:none}
 .tl-score{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 12px;margin:4px 0 14px}
 .tl-score b{font:800 26px var(--display)}
 .tl-score span{color:var(--muted);font-size:14px}
@@ -1038,6 +1041,7 @@ nav.index button.on .kn{color:inherit}
 nav.index button{border-radius:0}
 .wrap.searching{display:flex;flex-direction:column}
 .wrap.searching>.kf{order:999999}
+.wrap.searching>main{display:flex;flex-direction:column}
 .tl-tabd{display:none}
 .stage.is-off,.stage.is-off *,.stage.is-off *::before,.stage.is-off *::after{animation-play-state:paused!important}
 @media (max-width:480px){.kh-gh .kh-bw{display:none}.kh-gh .kh-v{display:inline}.kh-end{gap:6px}.kh-gh>a,.kh-gh>button{padding:0 9px}.kh-gh>a{width:34px}.kh-gh .kh-build{gap:5px}.kh-brand{gap:8px}}
@@ -1060,6 +1064,18 @@ nav.index button{border-radius:0}
 }
 @media (pointer:coarse){.cmpgroups button,.cmpfoot button,.cmphead select,.tl-topic,.tl-btn{min-height:44px}.kh-theme{width:44px;height:44px}.kh-saved,.kh-gh{height:44px}}
 
+/* ---------- build 1015: accessibility fixes from the 2026-12-14 audit ---------- */
+.tl-form input::placeholder,.tl-form textarea::placeholder{color:var(--muted);opacity:1}
+.tl-seg input:focus-visible+span{outline-offset:-3px}
+.cmpside button:focus-visible{outline-offset:-3px}
+.cmpgroups button[aria-pressed="true"]:focus-visible{outline-color:var(--bg)}
+@media (pointer:coarse){.codebtn,.actbtn,nav.index button,.tl-opts span,.pr-bar button,.code-bar button{min-height:44px}.kh-clear{width:44px;height:44px}}
+@media (forced-colors:active){nav.index button.on,.cmptabs button[aria-pressed="true"]{border-bottom:2px solid Highlight}
+  .cmpgroups button[aria-pressed="true"],.tl-opts input:checked+span,.tl-seg input:checked+span,.tl-topic[aria-pressed="true"],.kh-saved[aria-pressed="true"],.cmpside button[aria-pressed="true"]{forced-color-adjust:none;background:Highlight;color:HighlightText;outline:2px solid Highlight}}
+button.cmplab{border:0;background:none;padding:0;font:inherit;cursor:pointer}
+.cmpwhy{flex-basis:100%;color:var(--muted)}
+.kf-privacy{display:block;margin-top:6px;max-width:62ch;color:var(--muted);font-size:12.5px;line-height:1.5}
+.tl-looklist p,.tl-answer p{max-width:75ch}
 /* compare */
 /* ---------- compare tool: every style is a set of tokens in four groups (colours, shape, depth, type); every screen reads only the tokens ---------- */
 .cmptabs{display:flex;gap:4px;overflow-x:auto;scrollbar-width:none;margin:0 0 16px;border-bottom:1px solid var(--line)}
@@ -1069,13 +1085,13 @@ nav.index button{border-radius:0}
 .cmptabs button[aria-pressed="true"]{color:var(--fg);box-shadow:inset 0 -2px 0 var(--fg)}
 .cmpwrap{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:18px}
 .cmpp{background:var(--surface);border:1px solid var(--line);border-radius:14px;overflow:hidden;min-width:0;display:flex;flex-direction:column}
-.cmpp select{flex:1;min-width:0;font:14px var(--body);padding:6px 8px;border-radius:8px;border:1px solid var(--line);background:var(--bg);color:var(--fg)}
+.cmpp select{flex:1;min-width:0;font:14px var(--body);padding:6px 8px;border-radius:8px;border:1px solid var(--field-line);background:var(--bg);color:var(--fg)}
 .cmpmix{border-top:1px solid var(--line);font:13px var(--body)}
 .cmpmix summary{cursor:pointer;padding:10px 14px;font-weight:600;color:var(--fg);list-style-position:inside}
 .cmpmix .mixgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px 12px;padding:0 14px 12px}
 .cmpmix .mixgrid label{display:grid;gap:4px;color:var(--muted);font-size:12px}
 .cmpfoot{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:6px 12px;padding:10px 14px;border-top:1px solid var(--line);font:12px/1.4 var(--body);color:var(--muted)}
-.cmpread{flex:1;min-width:0;display:flex;flex-wrap:wrap;gap:2px 14px}
+.cmpread{flex:1 1 240px;min-width:0;display:flex;flex-wrap:wrap;gap:2px 14px}
 .cmpfoot b{color:var(--fg);font-weight:600}
 .cmpfoot .fail{color:var(--warn)}
 .cmpfoot button{border:1px solid var(--line);background:var(--bg);color:var(--fg);border-radius:8px;padding:5px 10px;font:600 12px var(--body)}
@@ -1133,6 +1149,7 @@ nav.index button{border-radius:0}
 .cmpgroups button:hover{color:var(--fg)}
 .cmpgroups button[aria-pressed="true"]{background:var(--fg);color:var(--bg)}
 .cmpgroups .kn{font:500 11px var(--mono);opacity:.75}
+.cmpgroups button[aria-pressed="true"] .kn{color:inherit;opacity:.85}
 .cmphead{display:flex;flex-wrap:wrap;gap:8px 14px;padding:10px 14px;border-bottom:1px solid var(--line)}
 .cmphead label{display:flex;gap:8px;align-items:center;font:600 13px var(--body);flex:1 1 170px;min-width:0}
 .cmphead .cmpstl{flex:0 1 150px}
@@ -1661,7 +1678,9 @@ nav.index button{border-radius:0}
 .s-dnd ol{list-style:none;margin:0;padding:0;display:grid;gap:4px;counter-reset:n}
 .s-dnd li{background:#fff;border-radius:8px;padding:4px 10px;display:flex;gap:10px;align-items:center;box-shadow:0 1px 2px rgba(0,0,0,.06)}
 .s-dnd li::before{counter-increment:n;content:counter(n);width:14px;color:#999;font:11px var(--mono)}
-.s-dnd .h{cursor:grab;color:#9aa0aa;letter-spacing:-2px;touch-action:none;padding:4px}
+.s-dnd .h{cursor:grab;color:#9aa0aa;letter-spacing:-2px;touch-action:none;padding:4px;border:0;background:none;font:inherit;border-radius:4px}
+.s-dnd .h:focus-visible{outline:2px solid #3557e0;outline-offset:1px}
+.s-dnd .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
 .s-dnd li i{width:26px;height:26px;border-radius:5px;flex:none}
 .s-dnd .ti{display:grid;flex:1}
 .s-dnd small{color:#888}
@@ -1859,6 +1878,7 @@ nav.index button{border-radius:0}
 .s-sugg .gr2 i{font-style:normal;color:#3557e0}
 .s-sugg .inp{display:flex;align-items:center;border:1px solid #d6dae1;border-radius:999px;padding:4px 4px 4px 14px}
 .s-sugg .inp input{flex:1;min-width:0;border:0;outline:none;font:13px var(--body);color:#1f2430;background:none}
+.s-sugg .inp:focus-within{box-shadow:0 0 0 2px #3557e0}
 .s-sugg .inp span{width:28px;height:28px;border-radius:50%;background:#1f2430;color:#fff;display:grid;place-items:center;flex:none}
 .s-sugg .inp.fl{border-color:#3557e0;box-shadow:0 0 0 3px rgba(53,87,224,.15)}
 
@@ -2149,6 +2169,153 @@ nav.index button{border-radius:0}
   .s-dock .mb{background:rgba(255,255,255,.6)}
   .s-dock .dk{background:rgba(255,255,255,.5)}
 }
+/* ---------- build 1016: new look, direction B (softer and roomier), owner pick 2026-12-14. One button system, one type scale.
+   The header GitHub and build pill and the round theme button keep their earlier look (owner). ---------- */
+/* Direction B: softer and roomier (closer to Stripe or Notion docs).
+   Mockup override, injected last over ui-style-atlas.html. Redefines tokens and the site chrome only; demo stages keep their own sizes.
+   Type scale: 7 sizes. Six are a 1.25 ratio (major third) from a 16 px body, rounded to whole pixels:
+   16/1.25=12.8->13 · 16 · 20 · 25 · 31.25->31 · 39.06->39.
+   The seventh, 14, is a control step off the ratio: 13 is too small for a 40 px button and 16 makes the three card buttons wrap at 390.
+   Headings in Bricolage Grotesque 700 (already loaded), everything else Figtree 400 / 500 / 600. JetBrains Mono only in code. */
+:root{
+  --fs-1:13px; --fs-2:14px; --fs-3:16px; --fs-4:20px; --fs-5:25px; --fs-6:31px; --fs-7:39px;
+  --w-body:400; --w-ui:500; --w-head:700;
+  /* named text styles */
+  --t-caption:var(--fs-1); --t-ui:var(--fs-2); --t-body:var(--fs-3); --t-lead:var(--fs-4);
+  --t-h3:var(--fs-4); --t-h2:var(--fs-6); --t-h1:var(--fs-7); --t-brand:var(--fs-5);
+  --t-meta:var(--fs-2);
+  --lh-body:1.6; --lh-head:1.15;
+  /* one button system: two sizes, one radius, one font */
+  --btn-r:10px; --btn-h-sm:36px; --btn-h-md:40px; --btn-px-sm:10px; --btn-px-md:16px;
+  --btn-fs:var(--fs-2); --btn-fw:var(--w-ui); --btn-gap:8px;
+  --btn-bg:var(--surface); --btn-bg-hover:var(--bg); --btn-bd:var(--line); --btn-bd-hover:var(--field-line);
+  --field-h:48px; --field-r:10px; --hit:44px;
+}
+@media (max-width:640px){:root{--t-h1:var(--fs-6); --t-h2:var(--fs-5); --t-lead:var(--fs-3)}}
+
+/* base text: chrome on the scale; card demo stages pinned to their original 15 px / 1.55; .cmpst keeps its own 13 px rule */
+body{font:var(--w-body) var(--t-body)/var(--lh-body) var(--body)}
+.stage{font-size:15px;line-height:1.55}
+
+/* ---------- headings and card text ---------- */
+.kh-intro h1{font:var(--w-head) var(--t-h1)/1.12 var(--display);letter-spacing:-.02em}
+section.group > h2{font:var(--w-head) var(--t-h2)/var(--lh-head) var(--display);letter-spacing:-.01em;margin:0 0 10px}
+section.group > p{font-size:var(--t-body);line-height:var(--lh-body)}
+.kh-eyebrow{font:var(--w-ui) var(--t-ui)/1.4 var(--body)}
+.kh-lead{font-size:var(--t-lead);line-height:1.5}
+.meta h3{font:var(--w-head) var(--t-h3)/1.25 var(--display)}
+.meta{padding:16px 16px 18px;gap:8px}
+.cardact{gap:8px;margin-top:8px}
+.meta p{font-size:var(--t-body);line-height:var(--lh-body)}
+.meta .seen,.meta .kx-support{font:var(--t-meta)/1.5 var(--body)}
+.ua{font-size:var(--t-meta)!important}
+.pill{font:var(--w-ui) var(--t-caption)/1.3 var(--body);letter-spacing:0;text-transform:none;padding:1px 6px}
+
+/* ---------- the button: one shape, two heights ---------- */
+.kh-saved,.codebtn,.actbtn,.cmpfoot button,.tl-btn,.noresult button,.jump-more{
+  display:inline-flex;align-items:center;justify-content:center;gap:var(--btn-gap);
+  height:auto;min-height:var(--btn-h-md);padding:0 var(--btn-px-md);
+  border:1px solid var(--btn-bd);border-radius:var(--btn-r);background:var(--btn-bg);color:var(--fg);
+  font:var(--btn-fw) var(--btn-fs)/1.2 var(--body);letter-spacing:0;text-decoration:none;white-space:nowrap}
+@media (min-width:701px){.jump-more{display:none}}
+/* small: inside cards and the Compare footer */
+.codebtn,.actbtn,.cmpfoot button,.jump-more{min-height:var(--btn-h-sm);padding:0 var(--btn-px-sm)}
+.codebtn,.actbtn{gap:6px}
+@media (hover:hover){.kh-saved:hover,.codebtn:hover,.actbtn:hover,.cmpfoot button:hover,.tl-btn:hover,.noresult button:hover,.jump-more:hover{background:var(--btn-bg-hover);border-color:var(--btn-bd-hover);color:var(--fg)}}
+.codebtn svg,.actbtn svg,.kh-saved svg{width:14px;height:14px}
+.savebtn[aria-pressed="true"]{border-color:var(--fg)}
+/* primary: the one filled button per panel */
+.tl-btn.tl-primary,.kh-saved[aria-pressed="true"]{background:var(--fg);color:var(--bg);border-color:var(--fg)}
+@media (hover:hover){.tl-btn.tl-primary:hover{background:var(--fg);color:var(--bg);opacity:.9}}
+.tl-btn:disabled{opacity:.5}
+.kh-svn{font:var(--w-ui) var(--t-caption) var(--body);font-variant-numeric:tabular-nums}
+button.cmplab{min-height:0;padding:0;border:0;background:none;font:inherit;color:var(--fg)}
+.cmpfoot button.cmplab{min-height:24px;padding:0;border:0;background:none;font-weight:var(--w-ui);color:var(--fg);text-decoration:underline dotted;text-underline-offset:3px}
+
+/* header: GitHub and build share one rectangle, same radius as every button */
+.kh-link{height:var(--btn-h-md);font:var(--btn-fw) var(--btn-fs) var(--body);border-radius:var(--btn-r)}
+.kh-brand{font-size:var(--t-brand)}
+.kh-bar{min-height:68px}
+
+/* search field and keys */
+.kh-field input{height:var(--field-h);border-radius:var(--field-r);font:var(--w-body) var(--t-body) var(--body);padding-left:44px}
+.kh-kbd{font:var(--w-ui) var(--t-caption)/1.3 var(--body);border-radius:6px;padding:3px 8px}
+.kh-count{font:var(--w-body) var(--t-caption) var(--body)}
+.kh-clear{border-radius:var(--btn-r)}
+
+/* section bar and tabs: text tabs, underline marks the current one */
+.topbar{gap:8px;padding-block:10px 0}
+nav.index button,.cmptabs button{height:var(--btn-h-md);padding:0 12px;font:var(--w-ui) var(--t-ui) var(--body);border-radius:0}
+.kn,.cmpgroups .kn{font:var(--w-body) var(--t-caption)/1.4 var(--body);font-variant-numeric:tabular-nums;opacity:1}
+.cmpgroups{border-radius:var(--btn-r)}
+.cmpgroups button{min-height:var(--btn-h-sm);padding:0 var(--btn-px-sm);font:var(--w-ui) var(--t-ui) var(--body)}
+.cmpgroups button[aria-pressed="true"] .kn{color:inherit}
+.cmpside{border-radius:var(--btn-r)}
+.cmpside button{font:var(--w-ui) var(--t-ui)/1.25 var(--body)}
+
+/* jump links: plain text links in one line of small text, not boxed mono chips */
+.jump{gap:4px 16px}
+.jump a{display:inline-flex;align-items:center;min-height:24px;font:var(--w-body) var(--t-ui)/1.6 var(--body);color:var(--accent);border:0;padding:0;background:none;border-radius:2px}
+@media (hover:hover){.jump a:hover{text-decoration:underline;text-underline-offset:3px}}
+
+/* Compare panel chrome */
+.cmphead label{font:var(--w-ui) var(--t-ui) var(--body)}
+.cmpp select,.tl-form input:not([type=checkbox]),.tl-form textarea,.tl-form select{min-height:var(--btn-h-md);border-radius:var(--field-r);font:var(--w-body) var(--t-body) var(--body)}
+.cmpmix{font:var(--t-ui) var(--body)}
+.cmpmix summary{font-weight:var(--w-ui)}
+.cmpmix .mixgrid label{font-size:var(--t-caption)}
+.cmpfoot{font:var(--t-caption)/1.5 var(--body);gap:10px 12px;padding:14px 16px}
+.cmpfoot b{font-weight:var(--w-ui)}
+.cmpread{align-items:center}
+
+/* Tools */
+.tl-panel{font:var(--t-body)/var(--lh-body) var(--body);padding:24px}
+.tl-panel h3,.tl-q{font:var(--w-head) var(--t-h3)/1.25 var(--display)}
+.tl-quiz legend,.tl-group legend{font:600 var(--t-body) var(--body)}
+.tl-form label{font:var(--w-ui) var(--t-ui) var(--body)}
+.tl-opts span,.tl-topic{min-height:var(--btn-h-md);padding:0 var(--btn-px-md);border-radius:var(--btn-r);font:var(--w-body) var(--t-ui) var(--body);background:var(--btn-bg);border-color:var(--btn-bd)}
+.tl-opts input:checked+span,.tl-topic[aria-pressed="true"]{font-weight:var(--w-ui)}
+.tl-seg{border-radius:var(--btn-r)}
+.tl-seg span{min-height:var(--btn-h-sm);padding:0 var(--btn-px-sm);font:var(--w-ui) var(--t-ui) var(--body)}
+.tl-src,.tl-trail,.tl-chips,.tl-note,.tl-score span{font-size:var(--t-ui)}
+.tl-item p,.tl-lines,.tl-check-row p{font-size:var(--t-ui)}
+.tl-check-row p a{font-size:var(--t-caption)}
+.tl-kind{font:var(--t-caption) var(--body)}
+.tl-pick{font-size:var(--t-lead)}
+.tl-score b{font:var(--w-head) var(--t-h2) var(--display)}
+.tl-lines code,.tl-preview pre{font-size:var(--t-caption)}
+.tl-item{border-radius:12px}
+
+/* agents menu (header) */
+.kh-agkids b{font:var(--w-ui) var(--t-ui) var(--body)}
+.kh-agkids small{font:var(--t-caption)/1.4 var(--body)}
+
+/* footer */
+.kf-brand strong{font:800 var(--fs-4)/1 var(--display)}
+.kf-brand span,.kf-end{font-size:var(--t-ui)}
+.kf-user,.kf-folio{font-weight:var(--w-ui)}
+.kf-privacy{font-size:var(--t-caption)}
+
+/* Compare footer: three buttons stay on one row at phone width */
+@media (max-width:420px){.cmpfoot button{padding:0 8px}}
+
+/* narrow header, restated because the rules above are injected after the page's own */
+@media (max-width:480px){.kh-brand{font-size:var(--fs-4)}}
+@media (max-width:420px){.kh-saved{padding:0 10px}}
+@media (max-width:360px){.kh-saved{padding:0 7px}.kh-brand{font-size:var(--fs-4)}}
+
+/* touch: every control 44 px tall; fields 16 px so iOS does not zoom */
+@media (pointer:coarse){
+  .kh-saved,.codebtn,.actbtn,.cmpfoot button,.tl-btn,.noresult button,.jump-more,
+  nav.index button,.cmptabs button,.cmpgroups button,.cmpside button,.tl-opts span,.tl-topic,.tl-seg span,.kh-link,
+  .cmpp select,.tl-form input:not([type=checkbox]),.tl-form textarea,.tl-form select{min-height:var(--hit)}
+  nav.index button,.cmptabs button{height:var(--hit)}
+  .kh-field input{height:var(--hit)}
+  .kh-field input,.cmpp select,.tl-form input:not([type=checkbox]),.tl-form textarea,.tl-form select{font-size:var(--fs-3)}
+  .cmpfoot button.cmplab{min-height:var(--hit)}
+  .jump a{display:inline-flex;align-items:center;min-height:var(--hit)}
+}
+:is(.kh-saved,.codebtn,.actbtn,.cmpfoot button,.tl-btn,.noresult button,.jump-more)[hidden]{display:none}
 </style>
 
 <a class="kh-skip" href="#content">Skip to content</a>
@@ -2157,7 +2324,7 @@ nav.index button{border-radius:0}
 <header class="top" id="top">
   <div class="kh-bar">
     <a class="kh-brand" href="#top" aria-label="kindofui, back to the top"><span class="kh-mark" aria-hidden="true"></span>kindofui</a>
-    <div class="kh-end"><span class="kh-ag"><button type="button" class="kh-link" id="kh-agents" aria-expanded="false" aria-controls="kh-agmenu">For AI agents<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m4 6 4 4 4-4"/></svg></button><div class="kh-agtree" id="kh-agmenu"><div class="kh-agin"><div class="kh-agkids"><button type="button" data-ag="copy"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="5" width="8.5" height="8.5" rx="1.5"/><path d="M3 10.5V3.5A1 1 0 0 1 4 2.5h6.5"/></svg><span><b>Copy</b><small>Ready to paste into any AI chat</small></span></button><button type="button" data-ag="show"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M1.5 8S4 3.5 8 3.5 14.5 8 14.5 8 12 12.5 8 12.5 1.5 8 1.5 8Z"/><circle cx="8" cy="8" r="2"/></svg><span><b>Show</b><small>How agents use it, the files and a ready prompt</small></span></button><button type="button" data-ag="download"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 2.5v8M4.5 7 8 10.5 11.5 7M3 13.5h10"/></svg><span><b>Download</b><small>Save it as kindofui.md</small></span></button><button type="button" data-ag="skill"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.5 5 8 2.5 13.5 5v6L8 13.5 2.5 11z"/><path d="M2.5 5 8 7.5 13.5 5M8 7.5v6"/></svg><span><b>Get the skill</b><small>For Claude Code, claude.ai and other agents</small></span></button></div></div></div></span><button type="button" class="kh-link" id="kh-keys" aria-haspopup="dialog"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="1.5" y="4" width="13" height="8.5" rx="1.5"/><path d="M4 6.8h.01M6.3 6.8h.01M8.6 6.8h.01M10.9 6.8h.01M5 9.8h6"/></svg>Shortcuts</button><button type="button" class="kh-saved" id="kh-saved" aria-pressed="false" aria-label="Saved cards, 0"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" aria-hidden="true"><path d="M4 2.5h8v11l-4-3-4 3z"/></svg><span class="kh-sv">Saved</span><span class="kh-svn" id="saved-n">0</span></button><div class="kh-gh"><a href="https://github.com/xeyynon/kindofUI" target="_blank" rel="noopener noreferrer" aria-label="kindofui on GitHub (opens in a new tab)"><svg viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0 0 16 8c0-4.42-3.58-8-8-8Z"/></svg><span class="kh-repo">kindofui</span></a><button type="button" class="kh-build" id="kh-build" aria-haspopup="dialog" aria-label="What's new in build 1014"><span class="kh-new" hidden></span><span class="kh-bw">Build </span><span class="kh-v">v</span>1014</button></div><button type="button" class="kh-theme" id="kh-theme" data-mode="dark" aria-label="Switch to light theme"><svg class="moon" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M6.2 1.6a6.5 6.5 0 1 0 8.2 8.2A5.5 5.5 0 0 1 6.2 1.6Z"/></svg><svg class="sun" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true"><circle cx="8" cy="8" r="3"/><path d="M8 1v1.5M8 13.5V15M1 8h1.5M13.5 8H15M3.05 3.05l1.06 1.06M11.89 11.89l1.06 1.06M3.05 12.95l1.06-1.06M11.89 4.11l1.06-1.06"/></svg></button></div>
+    <div class="kh-end"><span class="kh-ag"><button type="button" class="kh-link" id="kh-agents" aria-expanded="false" aria-controls="kh-agmenu">For AI agents<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m4 6 4 4 4-4"/></svg></button><div class="kh-agtree" id="kh-agmenu"><div class="kh-agin"><div class="kh-agkids"><button type="button" data-ag="copy"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="5" width="8.5" height="8.5" rx="1.5"/><path d="M3 10.5V3.5A1 1 0 0 1 4 2.5h6.5"/></svg><span><b>Copy</b><small>Ready to paste into any AI chat</small></span></button><button type="button" data-ag="show"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M1.5 8S4 3.5 8 3.5 14.5 8 14.5 8 12 12.5 8 12.5 1.5 8 1.5 8Z"/><circle cx="8" cy="8" r="2"/></svg><span><b>Show</b><small>How agents use it, the files and a ready prompt</small></span></button><button type="button" data-ag="download"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 2.5v8M4.5 7 8 10.5 11.5 7M3 13.5h10"/></svg><span><b>Download</b><small>Save it as kindofui.md</small></span></button><button type="button" data-ag="skill"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.5 5 8 2.5 13.5 5v6L8 13.5 2.5 11z"/><path d="M2.5 5 8 7.5 13.5 5M8 7.5v6"/></svg><span><b>Get the skill</b><small>For Claude Code, claude.ai and other agents</small></span></button></div></div></div></span><button type="button" class="kh-link" id="kh-keys" aria-haspopup="dialog"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="1.5" y="4" width="13" height="8.5" rx="1.5"/><path d="M4 6.8h.01M6.3 6.8h.01M8.6 6.8h.01M10.9 6.8h.01M5 9.8h6"/></svg>Shortcuts</button><button type="button" class="kh-saved" id="kh-saved" aria-pressed="false" aria-label="Saved cards, 0"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" aria-hidden="true"><path d="M4 2.5h8v11l-4-3-4 3z"/></svg><span class="kh-sv">Saved</span><span class="kh-svn" id="saved-n">0</span></button><div class="kh-gh"><a href="https://github.com/xeyynon/kindofUI" target="_blank" rel="noopener noreferrer" aria-label="kindofui on GitHub (opens in a new tab)"><svg viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0 0 16 8c0-4.42-3.58-8-8-8Z"/></svg><span class="kh-repo">kindofui</span></a><button type="button" class="kh-build" id="kh-build" aria-haspopup="dialog" aria-label="What's new in build 1015"><span class="kh-new" hidden></span><span class="kh-bw">Build </span><span class="kh-v">v</span>1015</button></div><button type="button" class="kh-theme" id="kh-theme" data-mode="dark" aria-label="Switch to light theme"><svg class="moon" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M6.2 1.6a6.5 6.5 0 1 0 8.2 8.2A5.5 5.5 0 0 1 6.2 1.6Z"/></svg><svg class="sun" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true"><circle cx="8" cy="8" r="3"/><path d="M8 1v1.5M8 13.5V15M1 8h1.5M13.5 8H15M3.05 3.05l1.06 1.06M11.89 11.89l1.06 1.06M3.05 12.95l1.06-1.06M11.89 4.11l1.06-1.06"/></svg></button></div>
   </div>
   <div class="kh-intro">
     <p class="kh-eyebrow">The interactive UI/UX library</p>
@@ -2174,8 +2341,9 @@ nav.index button{border-radius:0}
   </div>
   <nav class="index" aria-label="Filter by section"><button class="on" data-f="all" aria-pressed="true">All</button><button data-f="compare" aria-pressed="false">Compare</button><button data-f="tools" aria-pressed="false">Tools</button><button data-f="styles" aria-pressed="false">Visual styles</button><button data-f="layouts" aria-pressed="false">Layouts</button><button data-f="navigation" aria-pressed="false">Navigation</button><button data-f="interaction" aria-pressed="false">Components</button><button data-f="ai" aria-pressed="false">AI patterns</button><button data-f="laws" aria-pressed="false">UX laws</button><button data-f="access" aria-pressed="false">Accessibility</button><button data-f="approaches" aria-pressed="false">Process &amp; methods</button><button data-f="saved" aria-pressed="false" hidden>Saved</button></nav>
 </div>
+<main id="main">
 <span id="content" tabindex="-1"></span>
-<div class="noresult" id="nores" hidden><p id="nores-t">No matches. Try another word, like "card", "dark", "form" or "mobile".</p><button type="button" id="nores-clear">Clear search</button></div>
+<div class="noresult" id="nores" hidden><p id="nores-t">No matches. Try another word, like "card", "dark", "form" or "mobile".</p><button type="button" id="nores-all" hidden>Search all sections</button> <button type="button" id="nores-clear">Clear search</button></div>
 <p class="saved-note" id="saved-note" hidden></p>
 
 <section class="group" id="compare">
@@ -2185,8 +2353,8 @@ nav.index button{border-radius:0}
 <div class="cmptabs" id="cmp-tabs" role="group" aria-label="Screen to compare"></div>
 <div class="cmpside" id="cmp-side" role="group" aria-label="Side to show"><button type="button" data-side="a" aria-pressed="true">Left<b>Neumorphism</b></button><button type="button" data-side="b" aria-pressed="false">Right<b>Neo-brutalism</b></button></div>
 <div class="cmpwrap" data-side="a">
-  <div class="cmpp"><div class="cmphead"><label for="cmp-a">Left<select id="cmp-a"></select></label><label for="cmp-ta" class="cmpstl">State<select id="cmp-ta" class="cmpstate"></select></label></div><div class="cmpst" id="cmp-sa"></div><details class="cmpmix"><summary>Mix styles</summary><div class="mixgrid"><label>Colors<select data-g="C"></select></label><label>Shape<select data-g="S"></select></label><label>Depth<select data-g="D"></select></label><label>Type<select data-g="T"></select></label></div></details><div class="cmpfoot"><span class="cmpread"></span><span class="cmpbtns"><button type="button" class="cmpprompt">Copy prompt</button><button type="button" class="cmpcopy">Copy tokens</button><button type="button" class="cmpdmd">DESIGN.md</button></span><p class="cmphint" hidden></p></div></div>
-  <div class="cmpp"><div class="cmphead"><label for="cmp-b">Right<select id="cmp-b"></select></label><label for="cmp-tb" class="cmpstl">State<select id="cmp-tb" class="cmpstate"></select></label></div><div class="cmpst" id="cmp-sb"></div><details class="cmpmix"><summary>Mix styles</summary><div class="mixgrid"><label>Colors<select data-g="C"></select></label><label>Shape<select data-g="S"></select></label><label>Depth<select data-g="D"></select></label><label>Type<select data-g="T"></select></label></div></details><div class="cmpfoot"><span class="cmpread"></span><span class="cmpbtns"><button type="button" class="cmpprompt">Copy prompt</button><button type="button" class="cmpcopy">Copy tokens</button><button type="button" class="cmpdmd">DESIGN.md</button></span><p class="cmphint" hidden></p></div></div>
+  <div class="cmpp" role="group" aria-label="Left style"><div class="cmphead"><label for="cmp-a">Left<select id="cmp-a"></select></label><label for="cmp-ta" class="cmpstl">State<select id="cmp-ta" class="cmpstate"></select></label></div><div class="cmpst" id="cmp-sa"></div><details class="cmpmix"><summary>Mix styles</summary><div class="mixgrid"><label>Colors<select data-g="C"></select></label><label>Shape<select data-g="S"></select></label><label>Depth<select data-g="D"></select></label><label>Type<select data-g="T"></select></label></div></details><div class="cmpfoot"><span class="cmpread"></span><span class="cmpbtns"><button type="button" class="cmpprompt">Copy prompt</button><button type="button" class="cmpcopy">Copy tokens</button><button type="button" class="cmpdmd">DESIGN.md</button></span><p class="cmphint" hidden></p></div></div>
+  <div class="cmpp" role="group" aria-label="Right style"><div class="cmphead"><label for="cmp-b">Right<select id="cmp-b"></select></label><label for="cmp-tb" class="cmpstl">State<select id="cmp-tb" class="cmpstate"></select></label></div><div class="cmpst" id="cmp-sb"></div><details class="cmpmix"><summary>Mix styles</summary><div class="mixgrid"><label>Colors<select data-g="C"></select></label><label>Shape<select data-g="S"></select></label><label>Depth<select data-g="D"></select></label><label>Type<select data-g="T"></select></label></div></details><div class="cmpfoot"><span class="cmpread"></span><span class="cmpbtns"><button type="button" class="cmpprompt">Copy prompt</button><button type="button" class="cmpcopy">Copy tokens</button><button type="button" class="cmpdmd">DESIGN.md</button></span><p class="cmphint" hidden></p></div></div>
 </div>
 </section>
 
@@ -2296,7 +2464,7 @@ nav.index button{border-radius:0}
     </div>
     <div class="row"><button>Start selling</button><button class="alt">See pricing</button></div>
   </div>
-  <div class="meta"><h3>Neo-brutalism</h3><p>Thick black borders, hard offset shadows with no blur, loud flat colors and chunky type. Press a button to see it shift into its shadow.</p><p class="seen"><b>Seen in:</b> Gumroad, Figma community pages, many indie SaaS sites</p></div>
+  <div class="meta"><h3>Neo-brutalism</h3><p>Thick black borders, hard offset shadows with no blur, loud flat colors and chunky type. Press a button to see it shift into its shadow.</p><p class="seen"><b>Based on:</b> NN/g, Neobrutalism (2025)</p></div>
 </article>
 
 <article class="demo" id="brutal">
@@ -2338,7 +2506,7 @@ nav.index button{border-radius:0}
     <div class="c"><span class="ic" style="background:#9fe0c8"></span>Streak<small>7 days</small></div>
     <div class="c"><span class="ic" style="background:#ffd98a"></span>Badges<small>5 earned</small></div>
   </div>
-  <div class="meta"><h3>Claymorphism</h3><p>Puffy, inflated shapes with big rounded corners, soft outer shadows and inner highlights so they look like soft clay. Friendly and playful.</p><p class="seen"><b>Seen in:</b> kids' learning apps, onboarding screens, 3D icon packs</p></div>
+  <div class="meta"><h3>Claymorphism</h3><p>Puffy, inflated shapes with big rounded corners, soft outer shadows and inner highlights so they look like soft clay. Friendly and playful.</p><p class="seen"><b>Seen in:</b> Pitch key visuals, Icons8 illustrations, Meta Horizon Worlds</p></div>
 </article>
 
 <article class="demo" id="retro">
@@ -2391,7 +2559,7 @@ nav.index button{border-radius:0}
 
 <article class="demo" id="swiss">
   <div class="stage s-swiss">
-    <span class="no">Nº 47 — Zürich</span>
+    <span class="no">Nº 47 · Zürich</span>
     <div class="red"></div>
     <h4 role="none">Form<br>folgt<br>Funktion.</h4>
     <span class="circ"></span>
@@ -2412,7 +2580,7 @@ nav.index button{border-radius:0}
     </svg>
     <div class="box"><h4 role="none">Party Mode</h4><p>Fri 14 Nov · Doors 8 PM</p></div>
   </div>
-  <div class="meta"><h3>Memphis</h3><p>1980s-inspired chaos: squiggles, triangles, dot patterns and clashing bright colors. Fun and attention-grabbing.</p><p class="seen"><b>Seen in:</b> event posters, music festival sites, youth brands</p></div>
+  <div class="meta"><h3>Memphis</h3><p>1980s-inspired chaos: squiggles, triangles, dot patterns and clashing bright colors. Fun and attention-grabbing.</p><p class="seen"><b>Based on:</b> Memphis Group, Milan 1981: Ettore Sottsass, Carlton bookcase and Casablanca sideboard</p></div>
 </article>
 
 <article class="demo" id="neon">
@@ -2435,7 +2603,7 @@ nav.index button{border-radius:0}
 
 <article class="demo" id="vaporwave">
   <div class="stage s-vap"><span class="sky"></span><span class="sun"></span><span class="fl"></span><h4 role="none">ＶＡＰＯＲＷＡＶＥ</h4><span class="sub">ｍａｌｌ ｓｏｆｔ ９５</span></div>
-  <div class="meta"><h3>Vaporwave</h3><p>Pink and teal sunsets, striped suns, checkerboard floors, wide-spaced letters and 90s computer nostalgia.</p><p class="seen"><b>Seen in:</b> album art, music visualizers, art and fashion campaigns</p></div>
+  <div class="meta"><h3>Vaporwave</h3><p>Pink and teal sunsets, striped suns, checkerboard floors, wide-spaced letters and 90s computer nostalgia.</p><p class="seen"><b>Seen in:</b> Macintosh Plus's Floral Shoppe, Eccojams Vol. 1, MTV's 2015 on-air look</p></div>
 </article>
 
 <article class="demo" id="pixel">
@@ -2444,7 +2612,7 @@ nav.index button{border-radius:0}
     <b class="ttl">WORLD 1-2</b>
     <div class="menu"><button class="pb on">▶ CONTINUE</button><button class="pb">NEW GAME</button><button class="pb">OPTIONS</button></div>
   </div>
-  <div class="meta"><h3>Pixel art</h3><p>Chunky square pixels, limited palettes, pixel fonts and stepped button edges, like 8-bit and 16-bit games.</p><p class="seen"><b>Seen in:</b> indie games, retro game sites, gamified learning apps</p></div>
+  <div class="meta"><h3>Pixel art</h3><p>Chunky square pixels, limited palettes, pixel fonts and stepped button edges, like 8-bit and 16-bit games.</p><p class="seen"><b>Seen in:</b> Stardew Valley, Undertale, Shovel Knight, Dead Cells</p></div>
 </article>
 
 <article class="demo" id="retrofuture">
@@ -2453,7 +2621,7 @@ nav.index button{border-radius:0}
     <div><small>WORLD'S FAIR · 1962</small><h4 role="none">The Home of Tomorrow</h4><p>Push-button kitchens. Rocket-speed travel. Living, made modern.</p><button>Book a tour</button></div>
     <span class="star"></span>
   </div>
-  <div class="meta"><h3>Retro-futurism</h3><p>The future as imagined in the 1950s and 60s: atoms, starbursts, boomerang shapes, cream, orange and teal.</p><p class="seen"><b>Seen in:</b> travel posters, theme parks, brand campaigns</p></div>
+  <div class="meta"><h3>Retro-futurism</h3><p>The future as imagined in the 1950s and 60s: atoms, starbursts, boomerang shapes, cream, orange and teal.</p><p class="seen"><b>Seen in:</b> NASA JPL Visions of the Future posters, Fallout, Disneyland Tomorrowland</p></div>
 </article>
 
 <article class="demo" id="threed">
@@ -2466,7 +2634,7 @@ nav.index button{border-radius:0}
     <div class="rad"><i class="bl" style="left:30%;top:28%"></i><i class="bl" style="left:68%;top:60%"></i></div>
     <div class="pan"><span class="t">TARGET LOCK · SECTOR 7G</span><span>ALT <b>12,400 m</b></span><span>SPD <b>842 km/h</b></span><span>HDG <b>274°</b></span><span class="mt"><i></i></span><span class="warn">⚠ FUEL 28%</span></div>
   </div>
-  <div class="meta"><h3>HUD / sci-fi interface</h3><p>Thin glowing lines, corner brackets, radar sweeps and monospaced readouts, like a cockpit or a film's computer screen.</p><p class="seen"><b>Seen in:</b> game interfaces, sci-fi films, monitoring tools</p></div>
+  <div class="meta"><h3>HUD / sci-fi interface</h3><p>Thin glowing lines, corner brackets, radar sweeps and monospaced readouts, like a cockpit or a film's computer screen.</p><p class="seen"><b>Seen in:</b> Oblivion, the Iron Man films, Avengers: Age of Ultron</p></div>
 </article>
 
 <article class="demo" id="spatial">
@@ -2480,7 +2648,7 @@ nav.index button{border-radius:0}
     <div class="w"><span style="--d:0s">M</span><span style="--d:.1s">O</span><span style="--d:.2s">V</span><span style="--d:.3s">E</span></div>
     <div class="mq r"><span>LIVE 14 NOV · TICKETS OUT NOW · LIVE 14 NOV · TICKETS OUT NOW ·&nbsp;</span><span>LIVE 14 NOV · TICKETS OUT NOW · LIVE 14 NOV · TICKETS OUT NOW ·&nbsp;</span></div>
   </div>
-  <div class="meta"><h3>Kinetic typography</h3><p>Type that moves: letters stretch, squash and scroll so the words themselves become the animation.</p><p class="seen"><b>Seen in:</b> music festival sites, film title sequences, brand launches</p></div>
+  <div class="meta"><h3>Kinetic typography</h3><p>Type that moves: letters stretch, squash and scroll so the words themselves become the animation.</p><p class="seen"><b>Seen in:</b> Saul Bass titles for Psycho and North by Northwest, the Se7en titles</p></div>
 </article>
 
 <article class="demo" id="organic">
@@ -2488,7 +2656,7 @@ nav.index button{border-radius:0}
     <div class="blob"><svg viewBox="0 0 100 100" aria-hidden="true"><path d="M50 92 C50 62 50 40 50 14" stroke="#2f5d3a" stroke-width="3" fill="none"/><path d="M50 56 C30 51 20 36 22 22 C38 24 48 38 50 56Z" fill="#3e7c4f"/><path d="M50 42 C68 38 78 24 76 12 C60 14 52 26 50 42Z" fill="#4f9461"/><path d="M50 72 C70 70 82 58 82 46 C66 46 54 56 50 72Z" fill="#3e7c4f"/></svg></div>
     <div><small>Indoor plants</small><h4 role="none">Monstera Deliciosa</h4><p>Loves bright, indirect light. Water once a week.</p><span class="row"><b>₹1,249</b><button>Add to basket</button></span></div>
   </div>
-  <div class="meta"><h3>Organic / biophilic</h3><p>Soft blob shapes, earthy greens and clay tones, gentle serifs and slow natural movement inspired by plants and nature.</p><p class="seen"><b>Seen in:</b> plant shops, wellness, food and sustainability brands</p></div>
+  <div class="meta"><h3>Organic / biophilic</h3><p>Soft blob shapes, earthy greens and clay tones, gentle serifs and slow natural movement inspired by plants and nature.</p><p class="seen"><b>Seen in:</b> Sproutl and Good Flower Farm brand identities</p></div>
 </article>
 
 <article class="demo" id="genz">
@@ -2496,7 +2664,7 @@ nav.index button{border-radius:0}
     <div class="strip"><span>✦ FREE SHIPPING ✦ NO CAP ✦ FREE SHIPPING ✦ NO CAP ✦ FREE SHIPPING ✦ NO CAP ✦ FREE SHIPPING ✦ NO CAP ✦</span></div>
     <b class="t1">no thoughts,</b><i class="t2">just fits</i><span class="burst">NEW<br>DROP</span><span class="stk s1">★ 4.9 from 2k+</span><span class="stk s2">limited!!</span><span class="note">trust me lol</span><button class="cta">SHOP THE DROP</button>
   </div>
-  <div class="meta"><h3>Gen Z maximalism / anti-design</h3><p>Deliberate chaos: clashing fonts, rotated stickers, starbursts, scrolling strips and loud neon. Breaks the rules on purpose.</p><p class="seen"><b>Seen in:</b> streetwear drops, youth brands, social campaigns</p></div>
+  <div class="meta"><h3>Gen Z maximalism / anti-design</h3><p>Deliberate chaos: clashing fonts, rotated stickers, starbursts, scrolling strips and loud neon. Breaks the rules on purpose.</p><p class="seen"><b>Seen in:</b> Charli XCX's Brat, Youthforia, Adidas Yung-1 site</p></div>
 </article>
 
 <article class="demo" id="ascii">
@@ -2515,17 +2683,17 @@ nav.index button{border-radius:0}
     <div class="dth" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div>
     <span class="bar3">LOADING [######----] 62%</span>
   </div>
-  <div class="meta"><h3>ASCII / dithering</h3><p>Pictures made of text characters and dot patterns, monospaced type and terminal colors. Dithering fakes shades with patterns of dots.</p><p class="seen"><b>Seen in:</b> developer tools, terminal-style portfolios, retro tech brands</p></div>
+  <div class="meta"><h3>ASCII / dithering</h3><p>Pictures made of text characters and dot patterns, monospaced type and terminal colors. Dithering fakes shades with patterns of dots.</p><p class="seen"><b>Seen in:</b> Return of the Obra Dinn, Playdate, Dwarf Fortress</p></div>
 </article>
 
 <article class="demo" id="bauhaus">
-  <div class="stage s-bau"><span class="sq"></span><span class="ci"></span><span class="tr"></span><span class="bk"></span><div class="tx">bauhaus<br>ausstellung<small>weimar · juli–sept 1923</small></div></div>
-  <div class="meta"><h3>Bauhaus</h3><p>Primary colors, pure circles, squares and triangles, bold sans-serif type and strong asymmetric balance.</p><p class="seen"><b>Seen in:</b> posters, design schools, art exhibitions</p></div>
+  <div class="stage s-bau"><span class="sq"></span><span class="ci"></span><span class="tr"></span><span class="bk"></span><div class="tx">bauhaus<br>ausstellung<small>weimar · juli bis sept 1923</small></div></div>
+  <div class="meta"><h3>Bauhaus</h3><p>Primary colors, pure circles, squares and triangles, bold sans-serif type and strong asymmetric balance.</p><p class="seen"><b>Seen in:</b> Joost Schmidt's 1923 Bauhaus exhibition poster, Herbert Bayer's Universal type</p></div>
 </article>
 
 <article class="demo" id="artdeco">
   <div class="stage s-deco"><span class="fan"></span><div class="box"><small>EST. 1928</small><h4 role="none">THE GRAND</h4><span>BALLROOM · BAR · SUPPER CLUB</span><button>RESERVE A TABLE</button></div></div>
-  <div class="meta"><h3>Art Deco</h3><p>Gold on deep navy or black, fan and sunburst patterns, double borders, symmetry and tall, elegant capitals.</p><p class="seen"><b>Seen in:</b> hotels, cocktail bars, luxury brands, wedding invitations</p></div>
+  <div class="meta"><h3>Art Deco</h3><p>Gold on deep navy or black, fan and sunburst patterns, double borders, symmetry and tall, elegant capitals.</p><p class="seen"><b>Seen in:</b> Chrysler Building, The Great Gatsby (2013), BioShock</p></div>
 </article>
 
 <article class="demo" id="monochrome">
@@ -2533,22 +2701,22 @@ nav.index button{border-radius:0}
     <div class="l"><svg viewBox="0 0 120 70" aria-hidden="true"><path d="M8 52 C20 50 34 40 44 26 L58 30 C64 40 80 44 104 46 C112 47 114 56 108 60 L14 62 C8 62 6 56 8 52Z" fill="#fff"/><path d="M14 62 L108 60" stroke="#000" stroke-width="3"/><path d="M50 34 l6 2 M54 38 l6 2 M58 42 l6 2" stroke="#000" stroke-width="2"/></svg></div>
     <div class="r"><small>MODEL 01</small><h4 role="none">Everyday Runner</h4><p>One colour. Zero noise.</p><b>₹6,999</b><button>Add to bag</button></div>
   </div>
-  <div class="meta"><h3>Monochrome</h3><p>Only black, white and greys. Contrast, size and space do all the work, which makes the product the hero.</p><p class="seen"><b>Seen in:</b> fashion labels, photography portfolios, premium tech</p></div>
+  <div class="meta"><h3>Monochrome</h3><p>Only black, white and greys. Contrast, size and space do all the work, which makes the product the hero.</p><p class="seen"><b>Seen in:</b> Rick Owens, Vercel</p></div>
 </article>
 
 <article class="demo" id="duotone">
   <div class="stage s-duo"><span class="ph"></span><span class="o1"></span><span class="o2"></span><div class="tx"><small>YOUR 2026</small><h4 role="none">412 hours<br>of music</h4></div></div>
-  <div class="meta"><h3>Duotone</h3><p>A photo turned into just two colors, one for shadows and one for highlights, often with bold type on top.</p><p class="seen"><b>Seen in:</b> year-in-review campaigns, editorial heroes, posters</p></div>
+  <div class="meta"><h3>Duotone</h3><p>A photo turned into just two colors, one for shadows and one for highlights, often with bold type on top.</p><p class="seen"><b>Seen in:</b> Spotify's brand photography (2015 identity)</p></div>
 </article>
 
 <article class="demo" id="grain">
   <div class="stage s-grain"><div class="tx"><h4 role="none">Golden hour</h4><p>Left half: flat gradient. Right half: the same gradient with grain.</p></div><span class="lb a">no grain</span><span class="lb b">grain</span></div>
-  <div class="meta"><h3>Grain / noise texture</h3><p>A fine film-like noise over gradients and flat colors. It removes the "too digital" look and hides color banding.</p><p class="seen"><b>Seen in:</b> modern landing pages, album covers, brand illustrations</p></div>
+  <div class="meta"><h3>Grain / noise texture</h3><p>A fine film-like noise over gradients and flat colors. It removes the "too digital" look and hides color banding.</p><p class="seen"><b>Based on:</b> Jimmy Chion, Grainy Gradients, CSS-Tricks (2021)</p></div>
 </article>
 
 <article class="demo" id="holographic">
   <div class="stage s-holo"><div class="cd"><span>MEMBER · 2026</span><b>GOLD PASS</b><span class="nm">ADITI RAO <em>Nº 004821</em></span></div></div>
-  <div class="meta"><h3>Holographic / iridescent</h3><p>Shifting rainbow pastels with shiny streaks, like a hologram sticker or foil card.</p><p class="seen"><b>Seen in:</b> membership cards, collectibles, packaging, event passes</p></div>
+  <div class="meta"><h3>Holographic / iridescent</h3><p>Shifting rainbow pastels with shiny streaks, like a hologram sticker or foil card.</p><p class="seen"><b>Seen in:</b> Hologram Sciences by Pentagram, Obé, Scandy packaging</p></div>
 </article>
 
 <article class="demo" id="eink">
@@ -2636,7 +2804,7 @@ nav.index button{border-radius:0}
       <span style="color:#666;text-align:center">New here? <u>Create an account</u></span>
     </form>
   </div>
-  <div class="meta"><h3>Split screen</h3><p>Two halves with different jobs: one sells or shows a picture, the other holds the action, often a form.</p><p class="seen"><b>Seen in:</b> login and sign-up pages, product comparison pages</p></div>
+  <div class="meta"><h3>Split screen</h3><p>Two halves with different jobs: one sells or shows a picture, the other holds the action, often a form.</p><p class="seen"><b>Seen in:</b> Airtable and Webflow sign-in pages</p></div>
 </article>
 
 <article class="demo" id="hero">
@@ -2645,7 +2813,7 @@ nav.index button{border-radius:0}
     <div class="h"><b>Plan your week in five minutes</b><span style="font-size:11px;color:#666">Tasks, calendar and notes in one place.</span><button>Start free</button></div>
     <div class="feat"><div class="bx"><b>Smart lists</b><div class="ln"></div><div class="ln" style="width:70%"></div></div><div class="bx"><b>Calendar sync</b><div class="ln"></div><div class="ln" style="width:60%"></div></div><div class="bx"><b>Reminders</b><div class="ln"></div><div class="ln" style="width:80%"></div></div></div>
   </div>
-  <div class="meta"><h3>Hero + sections</h3><p>The classic landing page: navigation, a big headline with one call to action, then feature blocks as you scroll.</p><p class="seen"><b>Seen in:</b> almost every SaaS and startup site</p></div>
+  <div class="meta"><h3>Hero + sections</h3><p>The classic landing page: navigation, a big headline with one call to action, then feature blocks as you scroll.</p><p class="seen"><b>Seen in:</b> Stripe, Linear</p></div>
 </article>
 
 <article class="demo" id="scrolly">
@@ -2668,7 +2836,7 @@ nav.index button{border-radius:0}
     <div class="txt"><b>Autumn<br>Collection</b><span>Raw linen, earth tones and loose cuts.</span></div>
     <span class="strip"></span>
   </div>
-  <div class="meta"><h3>Asymmetric / broken grid</h3><p>Elements overlap, rotate and break out of a regular grid on purpose to feel editorial and dynamic.</p><p class="seen"><b>Seen in:</b> fashion brands, creative agencies, portfolio sites</p></div>
+  <div class="meta"><h3>Asymmetric / broken grid</h3><p>Elements overlap, rotate and break out of a regular grid on purpose to feel editorial and dynamic.</p><p class="seen"><b>Seen in:</b> Ray Gun magazine by David Carson, Pinguinweb</p></div>
 </article>
 
 <article class="demo" id="fz">
@@ -2686,7 +2854,7 @@ nav.index button{border-radius:0}
       <svg viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><polyline points="12,24 88,24 12,82 88,82" fill="none" stroke="#e5484d" stroke-width="2" vector-effect="non-scaling-stroke" stroke-dasharray="4 3"/></svg>
     </div>
   </div>
-  <div class="meta"><h3>F-pattern &amp; Z-pattern</h3><p>How eyes scan a screen. On text-heavy pages people read the top lines, then skim down the left (F). On simple pages the eye zig-zags from logo to menu to call to action (Z).</p><p class="seen"><b>Seen in:</b> search results and blogs (F), landing pages and ads (Z)</p></div>
+  <div class="meta"><h3>F-pattern &amp; Z-pattern</h3><p>How eyes scan a screen. On text-heavy pages people read the top lines, then skim down the left (F). On simple pages the eye zig-zags from logo to menu to call to action (Z).</p><p class="seen"><b>Based on:</b> NN/g, F-shaped pattern of reading on the web (2017)</p></div>
 </article>
 
 <article class="demo" id="holygrail">
@@ -2723,7 +2891,7 @@ nav.index button{border-radius:0}
     <button class="ar l" id="car-p" aria-label="Previous slide">‹</button><button class="ar r" id="car-n" aria-label="Next slide">›</button>
     <div class="dots" id="car-d"></div>
   </div>
-  <div class="meta"><h3>Carousel / slider</h3><p>One slide at a time with arrows and dots. Swipe, scroll sideways or use the arrows.</p><p class="seen"><b>Seen in:</b> e-commerce homepages, app stores, news sites</p></div>
+  <div class="meta"><h3>Carousel / slider</h3><p>One slide at a time with arrows and dots. Swipe, scroll sideways or use the arrows.</p><p class="seen"><b>Seen in:</b> Amazon and eBay homepages</p></div>
 </article>
 
 <article class="demo" id="shelf">
@@ -2736,7 +2904,7 @@ nav.index button{border-radius:0}
 
 <article class="demo" id="timeline">
   <div class="stage s-tl"><ol><li class="done"><b>Order placed</b><span>Mon 3 Nov, 10:14 AM</span></li><li class="done"><b>Packed at warehouse</b><span>Mon 3 Nov, 6:40 PM</span></li><li class="done"><b>Shipped</b><span>Tue 4 Nov, 9:05 AM · Tracking 7731 0042</span></li><li class="cur"><b>Out for delivery</b><span>Today, 8:12 AM</span></li><li><b>Delivered</b><span>Expected by 7 PM</span></li></ol></div>
-  <div class="meta"><h3>Timeline</h3><p>Events in order along a line, with done, current and upcoming steps clearly marked.</p><p class="seen"><b>Seen in:</b> order tracking, changelogs, history pages, Git logs</p></div>
+  <div class="meta"><h3>Timeline</h3><p>Events in order along a line, with done, current and upcoming steps clearly marked.</p><p class="seen"><b>Seen in:</b> GitHub commit history, Linear changelog</p></div>
 </article>
 
 <article class="demo" id="pricing">
@@ -2748,7 +2916,7 @@ nav.index button{border-radius:0}
       <div class="tr"><b>Team</b><strong data-m="₹1,299" data-y="₹1,039">₹1,299</strong><small>/ month</small><span>10 seats, SSO</span><button>Contact</button></div>
     </div>
   </div>
-  <div class="meta"><h3>Pricing table</h3><p>Plans side by side with the recommended one raised and highlighted. Switch between monthly and yearly billing.</p><p class="seen"><b>Seen in:</b> almost every SaaS pricing page</p></div>
+  <div class="meta"><h3>Pricing table</h3><p>Plans side by side with the recommended one raised and highlighted. Switch between monthly and yearly billing.</p><p class="seen"><b>Seen in:</b> Notion, Slack, Linear</p></div>
 </article>
 
 <article class="demo" id="parallax">
@@ -2769,7 +2937,7 @@ nav.index button{border-radius:0}
     <div class="scr" id="fs" tabindex="0" role="region" aria-label="Full-screen sections"><div style="background:#0f172a"><b>Fast</b><span>Loads in under a second</span></div><div style="background:#3557e0"><b>Private</b><span>Your data stays on your phone</span></div><div style="background:#15803d"><b>Free</b><span>No ads, no trials</span></div><div style="background:#b45309"><b>Get the app</b><span>iOS and Android</span></div></div>
     <div class="dots" id="fs-d"></div>
   </div>
-  <div class="meta"><h3>Full-screen sections (scroll snap)</h3><p>Each section fills the screen and scrolling snaps from one to the next, like slides. Scroll or use the dots.</p><p class="seen"><b>Seen in:</b> app launch pages, product reveals, presentations</p></div>
+  <div class="meta"><h3>Full-screen sections (scroll snap)</h3><p>Each section fills the screen and scrolling snaps from one to the next, like slides. Scroll or use the dots.</p><p class="seen"><b>Seen in:</b> Shaker bottle site, Craig David music page</p></div>
 </article>
 
 </div>
@@ -2877,7 +3045,7 @@ nav.index button{border-radius:0}
     <div class="pane" id="stp-pane"></div>
     <div class="acts"><button id="stp-back">Back</button><button class="pri" id="stp-next">Next</button></div>
   </div>
-  <div class="meta"><h3>Stepper / wizard</h3><p>Breaks a long task into ordered steps and shows progress. Click Next and Back.</p><p class="seen"><b>Seen in:</b> checkout flows, account sign-up, insurance and loan forms</p></div>
+  <div class="meta"><h3>Stepper / wizard</h3><p>Breaks a long task into ordered steps and shows progress. Click Next and Back.</p><p class="seen"><b>Based on:</b> Baymard, progress indicators in checkout; NN/g on wizards</p></div>
 </article>
 
 <article class="demo" id="tabs">
@@ -2941,7 +3109,7 @@ nav.index button{border-radius:0}
     <div class="mb"><b>Files</b><span>File</span><span>Edit</span><span>View</span></div>
     <div class="dk"><i class="run" data-n="Home" style="background:linear-gradient(#5ac8fa,#007aff)">⌂</i><i class="run" data-n="Mail" style="background:linear-gradient(#64d2ff,#0a84ff)">✉</i><i data-n="Music" style="background:linear-gradient(#ff6b8b,#ff2d55)">♫</i><i class="run" data-n="Photos" style="background:linear-gradient(#ffd60a,#ff9f0a)">✿</i><i data-n="Notes" style="background:linear-gradient(#ffe082,#ffc107)">✎</i><i data-n="Settings" style="background:linear-gradient(#a1a1aa,#52525b)">⚙</i></div>
   </div>
-  <div class="meta"><h3>Dock</h3><p>A row of app icons that grow under the pointer, with dots under running apps. Hover across the icons.</p><p class="seen"><b>Seen in:</b> macOS Dock, iPadOS dock, Windows taskbar</p></div>
+  <div class="meta"><h3>Dock</h3><p>A row of app icons with a mark under running apps; on macOS they can grow under the pointer. Hover across the icons.</p><p class="seen"><b>Seen in:</b> macOS Dock, Windows taskbar</p></div>
 </article>
 
 <article class="demo" id="fab">
@@ -2976,7 +3144,7 @@ nav.index button{border-radius:0}
     <details name="faq"><summary>Do you ship outside India?</summary><p>Not yet. We'll email you when we do.</p></details>
     <details name="faq"><summary>How do I cancel my subscription?</summary><p>Go to Account › Subscriptions and choose Cancel. No calls needed.</p></details>
   </div>
-  <div class="meta"><h3>Accordion</h3><p>Stacked headers that expand to show their content. Opening one closes the others here. Click a question.</p><p class="seen"><b>Seen in:</b> FAQ pages, product specs, mobile settings</p></div>
+  <div class="meta"><h3>Accordion</h3><p>Stacked headers that expand to show their content. Opening one closes the others here. Click a question.</p><p class="seen"><b>Seen in:</b> Notion and Slack pricing FAQs</p></div>
 </article>
 
 <article class="demo" id="backtotop">
@@ -2984,7 +3152,7 @@ nav.index button{border-radius:0}
     <div class="scr" id="btt-s" tabindex="0" role="region" aria-label="Product list"><h5 role="none">All products</h5><div class="gr" id="btt-l"></div></div>
     <button class="up" id="btt" hidden aria-label="Back to top">↑</button><span class="hint">scroll down ↓</span>
   </div>
-  <div class="meta"><h3>Back-to-top button</h3><p>A small button that appears after you scroll down and takes you back to the top. Scroll inside the box.</p><p class="seen"><b>Seen in:</b> long blogs, shopping listings, news sites</p></div>
+  <div class="meta"><h3>Back-to-top button</h3><p>A small button that appears after you scroll down and takes you back to the top. Scroll inside the box.</p><p class="seen"><b>Based on:</b> NN/g, Back-to-Top button guidelines (2017): use it on pages longer than 4 screens</p></div>
 </article>
 <article class="demo" id="backbutton">
   <div class="stage s-back">
@@ -3189,7 +3357,7 @@ nav.index button{border-radius:0}
     <div class="ov" id="mo-ov">
       <div class="dlg" role="dialog" aria-labelledby="mo-t"><b id="mo-t">Delete "Q4 launch site"?</b><span style="color:#555">This removes all 24 files. You can undo for 10 seconds.</span><div class="acts"><button id="mo-cancel">Cancel</button><button class="del" id="mo-del">Delete</button></div></div>
     </div>
-    <div class="toast" id="mo-toast" hidden>Project deleted<button id="mo-undo">Undo</button></div>
+    <div class="toast" id="mo-toast" role="status" hidden>Project deleted<button id="mo-undo">Undo</button></div>
   </div>
   <div class="meta"><h3>Modals &amp; toasts</h3><p>A modal blocks the page to ask for a decision. A toast is a short message at the bottom that confirms what happened and disappears. Try Delete, then Undo.</p><p class="seen"><b>Seen in:</b> GitHub delete dialogs, Gmail "Message sent · Undo"</p></div>
 </article>
@@ -3203,7 +3371,7 @@ nav.index button{border-radius:0}
     <button class="pay">Pay ₹6,328</button>
     <span class="shame">No thanks, I don't care about my safety<span class="flag">CONFIRMSHAMING</span></span>
   </div>
-  <div class="meta"><h3>Dark patterns <span class="pill bad">avoid</span></h3><p>Tricks that push people into choices they didn't intend: fake timers, pre-ticked add-ons, fees revealed late, and guilt-trip opt-out links. Know them so you never ship them.</p><p class="seen"><b>Seen in:</b> some travel and ticketing checkouts, hard-to-cancel subscriptions</p></div>
+  <div class="meta"><h3>Dark patterns <span class="pill bad">avoid</span></h3><p>Tricks that push people into choices they didn't intend: fake timers, pre-ticked add-ons, fees revealed late, and guilt-trip opt-out links. Know them so you never ship them.</p><p class="seen"><b>Based on:</b> FTC, Bringing Dark Patterns to Light (2022)</p></div>
 </article>
 
 <article class="demo" id="validation">
@@ -3238,8 +3406,8 @@ nav.index button{border-radius:0}
 <article class="demo" id="dragdrop">
   <div class="stage s-dnd">
     <b>Your playlist order</b>
-    <ol id="dnd"><li><span class="h">⋮⋮</span><i style="background:#f472b6"></i><span class="ti">Monsoon Letters<small>3:42</small></span></li><li><span class="h">⋮⋮</span><i style="background:#60a5fa"></i><span class="ti">Old City Lights<small>4:05</small></span></li><li><span class="h">⋮⋮</span><i style="background:#fbbf24"></i><span class="ti">Slow Train to Goa<small>3:18</small></span></li><li><span class="h">⋮⋮</span><i style="background:#34d399"></i><span class="ti">Neon Chai<small>2:57</small></span></li><li><span class="h">⋮⋮</span><i style="background:#a78bfa"></i><span class="ti">Hill Station<small>4:21</small></span></li></ol>
-    <small>Drag the ⋮⋮ handle to reorder</small>
+    <ol id="dnd"><li><button type="button" class="h" aria-label="Move">⋮⋮</button><i style="background:#f472b6"></i><span class="ti">Monsoon Letters<small>3:42</small></span></li><li><button type="button" class="h" aria-label="Move">⋮⋮</button><i style="background:#60a5fa"></i><span class="ti">Old City Lights<small>4:05</small></span></li><li><button type="button" class="h" aria-label="Move">⋮⋮</button><i style="background:#fbbf24"></i><span class="ti">Slow Train to Goa<small>3:18</small></span></li><li><button type="button" class="h" aria-label="Move">⋮⋮</button><i style="background:#34d399"></i><span class="ti">Neon Chai<small>2:57</small></span></li><li><button type="button" class="h" aria-label="Move">⋮⋮</button><i style="background:#a78bfa"></i><span class="ti">Hill Station<small>4:21</small></span></li></ol>
+    <small>Drag the ⋮⋮ handle, or focus it and use the arrow keys</small><span class="sr" id="dnd-say" role="status"></span>
   </div>
   <div class="meta"><h3>Drag and drop reorder</h3><p>Grab a handle and drag items into a new order. Numbers update as you drop.</p><p class="seen"><b>Seen in:</b> Spotify playlists, Trello, Notion blocks</p></div>
 </article>
@@ -3433,7 +3601,7 @@ nav.index button{border-radius:0}
     <div><span class="lb2 b">Small &amp; far</span><button class="go" data-p="a">Start</button><button class="tg3 sm" data-p="a">OK</button><span class="rs" id="ft-a">Click Start, then OK</span></div>
     <div><span class="lb2 g">Big &amp; near</span><button class="go" data-p="b">Start</button><button class="tg3 bg" data-p="b">OK</button><span class="rs" id="ft-b">Click Start, then OK</span></div>
   </div></div>
-  <div class="meta"><h3>Fitts's law</h3><p>The bigger and closer a target is, the faster people can hit it. Try both sides and compare your times.</p><p class="seen"><b>Seen in:</b> big checkout buttons, bottom-of-screen mobile actions</p></div>
+  <div class="meta"><h3>Fitts's law</h3><p>The bigger and closer a target is, the faster people can hit it. Try both sides and compare your times.</p><p class="seen"><b>Based on:</b> Paul Fitts, 1954, The information capacity of the human motor system</p></div>
 </article>
 
 <article class="demo" id="hick">
@@ -3441,7 +3609,7 @@ nav.index button{border-radius:0}
     <div><span class="lb2 b">16 choices at once</span><div class="m16"><span>Overview</span><span>Invoices</span><span>Payments</span><span>Taxes</span><span>Members</span><span>Roles</span><span>Invites</span><span>Audit log</span><span>Sales</span><span>Traffic</span><span>Exports</span><span>Profile</span><span>Security</span><span>Plan</span><span>API keys</span><span>Integrations</span></div></div>
     <div><span class="lb2 g">Grouped into 4</span><div class="m4"><details open><summary>Billing</summary><span>Invoices</span><span>Payments</span><span>Taxes</span></details><details><summary>Team</summary><span>Members</span><span>Roles</span><span>Invites</span></details><details><summary>Reports</summary><span>Sales</span><span>Traffic</span><span>Exports</span></details><details><summary>Settings</summary><span>Profile</span><span>Security</span><span>API keys</span></details></div></div>
   </div></div>
-  <div class="meta"><h3>Hick's law</h3><p>The more choices people see at once, the longer they take to decide. Group and reduce options.</p><p class="seen"><b>Seen in:</b> grouped settings menus, short restaurant menus, Google's homepage</p></div>
+  <div class="meta"><h3>Hick's law</h3><p>The more choices people see at once, the longer they take to decide. Group and reduce options.</p><p class="seen"><b>Based on:</b> W. E. Hick, 1952, On the rate of gain of information; Ray Hyman, 1953</p></div>
 </article>
 
 <article class="demo" id="jakob">
@@ -3449,7 +3617,7 @@ nav.index button{border-radius:0}
     <div><span class="lb2 b">Reinvented</span><div class="sh2 w"><span class="cart">Bag (2)</span><span class="srch">?</span><b>Shopr</b></div><div class="pg3"><i></i><i></i><i></i><i></i></div><small>Logo on the right, cart on the left, search hidden behind "?"</small></div>
     <div><span class="lb2 g">Familiar</span><div class="sh2"><b>Shopr</b><span class="srch">⌕ Search products</span><span class="cart">Cart (2)</span></div><div class="pg3"><i></i><i></i><i></i><i></i></div><small>Logo left, search in the middle, cart top right, like the stores people already use</small></div>
   </div></div>
-  <div class="meta"><h3>Jakob's law</h3><p>People spend most of their time on other sites, so they expect yours to work the same way. Use familiar patterns.</p><p class="seen"><b>Seen in:</b> almost every online store header</p></div>
+  <div class="meta"><h3>Jakob's law</h3><p>People spend most of their time on other sites, so they expect yours to work the same way. Use familiar patterns.</p><p class="seen"><b>Based on:</b> Jakob Nielsen, 2000, The End of Web Design (NN/g)</p></div>
 </article>
 
 <article class="demo" id="miller">
@@ -3457,7 +3625,7 @@ nav.index button{border-radius:0}
     <div><span class="lb2 b">One long string</span><code>9876543210</code><code>4821000012345678</code><code>ABCD0001234</code><small>Hard to read back or check</small></div>
     <div><span class="lb2 g">Chunked</span><code>98765 43210</code><code>4821 0000 1234 5678</code><code>ABCD 0001 234</code><small>Small groups are easy to hold in memory</small></div>
   </div></div>
-  <div class="meta"><h3>Miller's law (chunking)</h3><p>Short-term memory holds only a handful of items, often given as 7 ± 2. Break long numbers and lists into small groups.</p><p class="seen"><b>Seen in:</b> phone and card number fields, OTP boxes, IFSC and PIN codes</p></div>
+  <div class="meta"><h3>Miller's law (chunking)</h3><p>Short-term memory holds only a handful of items: Miller said about 7, later work says about 4. Break long numbers and lists into small groups.</p><p class="seen"><b>Based on:</b> George Miller, 1956, The magical number seven; Nelson Cowan, 2001, The magical number 4</p></div>
 </article>
 
 <article class="demo" id="gestalt">
@@ -3467,7 +3635,7 @@ nav.index button{border-radius:0}
     <figure><div class="cl"></div><figcaption><b>Closure</b>We see a full circle</figcaption></figure>
     <figure><div class="cr"><i></i><i></i><i></i><i></i></div><figcaption><b>Common region</b>A shared box groups items</figcaption></figure>
   </div>
-  <div class="meta"><h3>Gestalt principles</h3><p>How the eye groups things: by closeness, by similar looks, by filling gaps, and by shared containers. Use them to group content without extra lines.</p><p class="seen"><b>Seen in:</b> every well-spaced form, card and dashboard</p></div>
+  <div class="meta"><h3>Gestalt principles</h3><p>How the eye groups things: by closeness, by similar looks, by filling gaps, and by shared containers. Use them to group content without extra lines.</p><p class="seen"><b>Based on:</b> Max Wertheimer, 1923, laws of perceptual grouping; Stephen Palmer, 1992, Common region</p></div>
 </article>
 
 <article class="demo" id="vonrestorff">
@@ -3475,7 +3643,7 @@ nav.index button{border-radius:0}
     <div><span class="lb2 b">All the same</span><div class="pl"><span>Basic <b>₹199</b></span><span>Plus <b>₹499</b></span><span>Pro <b>₹999</b></span></div></div>
     <div><span class="lb2 g">One stands out</span><div class="pl"><span>Basic <b>₹199</b></span><span class="hl">Plus <em>Best value</em><b>₹499</b></span><span>Pro <b>₹999</b></span></div></div>
   </div></div>
-  <div class="meta"><h3>Von Restorff effect</h3><p>The item that looks different from the rest is the one people remember and notice first. Highlight only what matters most.</p><p class="seen"><b>Seen in:</b> "Most popular" pricing plans, primary buttons</p></div>
+  <div class="meta"><h3>Von Restorff effect</h3><p>The item that looks different from the rest is the one people remember and notice first. Highlight only what matters most.</p><p class="seen"><b>Based on:</b> Hedwig von Restorff, 1933, the isolation effect on memory</p></div>
 </article>
 
 <article class="demo" id="tesler">
@@ -3483,7 +3651,7 @@ nav.index button{border-radius:0}
     <div><span class="lb2 b">User does the work</span><span class="f">Flat / house no.</span><span class="f">Street</span><span class="f">Area</span><span class="f">City</span><span class="f">State ▾</span><span class="f">PIN code</span></div>
     <div><span class="lb2 g">System does the work</span><span class="f on">14 MG Road, Pu|</span><div class="sgl"><span class="sg"><svg viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M8 1.5a4.5 4.5 0 0 0-4.5 4.5c0 3.2 4.5 8.5 4.5 8.5s4.5-5.3 4.5-8.5A4.5 4.5 0 0 0 8 1.5Zm0 6.2a1.7 1.7 0 1 1 0-3.4 1.7 1.7 0 0 1 0 3.4Z"/></svg><span><b>14 MG Road</b>, Camp, Pune 411001</span></span><span class="sg"><svg viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M8 1.5a4.5 4.5 0 0 0-4.5 4.5c0 3.2 4.5 8.5 4.5 8.5s4.5-5.3 4.5-8.5A4.5 4.5 0 0 0 8 1.5Zm0 6.2a1.7 1.7 0 1 1 0-3.4 1.7 1.7 0 0 1 0 3.4Z"/></svg><span><b>14 MG Road</b>, Bengaluru 560001</span></span></div><small>Pick one and city, state and PIN fill in for you.</small></div>
   </div></div>
-  <div class="meta"><h3>Tesler's law</h3><p>Every task has some complexity that can't be removed. The question is who handles it, and it should be the system rather than the user.</p><p class="seen"><b>Seen in:</b> address autocomplete, smart defaults, auto-filled PIN codes</p></div>
+  <div class="meta"><h3>Tesler's law</h3><p>Every task has some complexity that can't be removed. The question is who handles it, and it should be the system rather than the user.</p><p class="seen"><b>Based on:</b> Larry Tesler, about 1984, Law of Conservation of Complexity</p></div>
 </article>
 
 <article class="demo" id="doherty">
@@ -3491,7 +3659,7 @@ nav.index button{border-radius:0}
     <div><span class="lb2 b">1.5 s response</span><button class="ld2" data-ms="1500">Load photos</button><div class="out"><span>Click to feel the wait</span></div></div>
     <div><span class="lb2 g">Under 400 ms</span><button class="ld2" data-ms="120">Load photos</button><div class="out"><span>Click to compare</span></div></div>
   </div></div>
-  <div class="meta"><h3>Doherty threshold</h3><p>People stay engaged when the system responds in under about 400 ms. If it can't, show feedback right away.</p><p class="seen"><b>Seen in:</b> instant search, optimistic UI, skeleton screens</p></div>
+  <div class="meta"><h3>Doherty threshold</h3><p>People stay engaged when the system answers well under a second; about 400 ms is the usual rule of thumb. If it can't, show feedback right away.</p><p class="seen"><b>Based on:</b> Walter Doherty and Arvind Thadhani, 1982, IBM, The Economic Value of Rapid Response Time</p></div>
 </article>
 
 <article class="demo" id="aesthetic">
@@ -3499,7 +3667,7 @@ nav.index button{border-radius:0}
     <div><span class="lb2 b">Unpolished</span><div class="ug"><span>NAME:</span><input id="aes-1" aria-label="Name (unpolished form)"><span>E-MAIL ADDR:</span><input id="aes-2" aria-label="Email (unpolished form)"><button>SUBMIT FORM</button></div></div>
     <div><span class="lb2 g">Polished</span><div class="pf"><label for="aes-3">Name</label><input id="aes-3" placeholder="Aditi Rao"><label for="aes-4">Email</label><input id="aes-4" placeholder="you@example.com"><button>Join the waitlist</button></div></div>
   </div></div>
-  <div class="meta"><h3>Aesthetic-usability effect</h3><p>People think good-looking designs are easier to use, and forgive small problems in them. Both forms do the same job.</p><p class="seen"><b>Seen in:</b> Stripe, Linear, Apple</p></div>
+  <div class="meta"><h3>Aesthetic-usability effect</h3><p>People think good-looking designs are easier to use. Both forms do the same job.</p><p class="seen"><b>Based on:</b> Kurosu and Kashimura, 1995, Apparent usability vs. inherent usability (CHI 95)</p></div>
 </article>
 
 <article class="demo" id="nielsen">
@@ -3510,7 +3678,7 @@ nav.index button{border-radius:0}
     <li><b>Flexibility and efficiency</b>Shortcuts for experts</li><li><b>Minimalist design</b>Only what's needed</li>
     <li><b>Help users recover from errors</b>Plain-language fixes</li><li><b>Help and documentation</b>Easy to search</li>
   </ol></div>
-  <div class="meta"><h3>Nielsen's 10 heuristics</h3><p>Jakob Nielsen's ten rules of thumb for usable interfaces. Teams use them as a checklist for quick design reviews.</p><p class="seen"><b>Seen in:</b> UX audits and design reviews everywhere</p></div>
+  <div class="meta"><h3>Nielsen's 10 heuristics</h3><p>Jakob Nielsen's ten rules of thumb for usable interfaces. Teams use them as a checklist for quick design reviews.</p><p class="seen"><b>Based on:</b> Nielsen and Molich, 1990, Heuristic evaluation of user interfaces; Nielsen, 1994</p></div>
 </article>
 
 </div>
@@ -3551,7 +3719,7 @@ nav.index button{border-radius:0}
     <div><span class="lb2 b">Red vs green only</span><div class="ch rg"><i style="height:70%"></i><i style="height:45%"></i><i style="height:85%"></i><i style="height:55%"></i></div><small>Profit / loss by color only</small></div>
     <div><span class="lb2 g">Blue vs orange + labels</span><div class="ch bo"><i style="height:70%"><em>+70</em></i><i style="height:45%"><em>−45</em></i><i style="height:85%"><em>+85</em></i><i style="height:55%"><em>−55</em></i></div><small>Color, pattern and labels</small></div>
   </div><button class="sim" id="cb-b" aria-pressed="false">Simulate deuteranopia</button></div>
-  <div class="meta"><h3>Color-blind safe design</h3><p>About 1 in 12 men has some color blindness. Never use color alone; add labels, patterns or icons. Turn on the simulation to see the difference.</p><p class="seen"><b>Seen in:</b> GitHub color-blind themes, Tableau palettes, transit maps</p></div>
+  <div class="meta"><h3>Color-blind safe design</h3><p>About 1 in 12 men of Northern European descent has red-green color blindness. Never use color alone; add labels, patterns or icons. Turn on the simulation to see the difference.</p><p class="seen"><b>Seen in:</b> GitHub color-blind themes, Tableau palettes, transit maps</p></div>
 </article>
 
 <article class="demo" id="focus">
@@ -3576,7 +3744,7 @@ nav.index button{border-radius:0}
     <div><span class="lb2 b">No meaning</span><code>&lt;div class="icon"&gt;⌕&lt;/div&gt;</code><div class="sr"><small>Screen reader says</small><b>Nothing useful, and it can't be reached with Tab</b></div><code>&lt;img src="shoe.jpg"&gt;</code><div class="sr"><small>Screen reader says</small><b>"shoe dot jpg, image"</b></div></div>
     <div><span class="lb2 g">Real meaning</span><code>&lt;button aria-label="Search"&gt;⌕&lt;/button&gt;</code><div class="sr"><small>Screen reader says</small><b>"Search, button"</b></div><code>&lt;img alt="Red running shoe, side view"&gt;</code><div class="sr"><small>Screen reader says</small><b>"Red running shoe, side view, image"</b></div></div>
   </div></div>
-  <div class="meta"><h3>Semantic HTML &amp; ARIA</h3><p>Use real buttons, labels and alt text so screen readers can announce what things are. Add ARIA only when native HTML can't do it.</p><p class="seen"><b>Seen in:</b> every accessible website and app</p></div>
+  <div class="meta"><h3>Semantic HTML &amp; ARIA</h3><p>Use real buttons, labels and alt text so screen readers can announce what things are. Add ARIA only when native HTML can't do it.</p><p class="seen"><b>Based on:</b> W3C WAI ARIA Authoring Practices Guide: no ARIA is better than bad ARIA</p></div>
 </article>
 
 <article class="demo" id="reducedmotion">
@@ -3624,7 +3792,7 @@ nav.index button{border-radius:0}
     <figure><div class="dv tb"><div class="ln" style="background:#2b3040;width:50%"></div><div class="g"><div class="c"></div><div class="c"></div><div class="c"></div><div class="c"></div></div></div><figcaption>Tablet · 2 col</figcaption></figure>
     <figure><div class="dv ds"><div class="ln" style="background:#2b3040;width:35%"></div><div class="g"><div class="c"></div><div class="c"></div><div class="c"></div><div class="c"></div><div class="c"></div><div class="c"></div></div></div><figcaption>Desktop · 3 col</figcaption></figure>
   </div>
-  <div class="meta"><h3>Mobile-first &amp; responsive</h3><p>Design for the smallest screen first, then let the same content reflow into more columns as space grows.</p><p class="seen"><b>Seen in:</b> every modern website; this page reflows the same way</p></div>
+  <div class="meta"><h3>Mobile-first &amp; responsive</h3><p>Design for the smallest screen first, then let the same content reflow into more columns as space grows.</p><p class="seen"><b>Based on:</b> Luke Wroblewski, Mobile First (2009); Ethan Marcotte, Responsive Web Design (A List Apart, 2010)</p></div>
 </article>
 
 <article class="demo" id="designsystem">
@@ -3709,7 +3877,7 @@ nav.index button{border-radius:0}
       <div><b>Tech comfort</b><span class="mt2"><i></i></span></div>
     </div>
   </div>
-  <div class="meta"><h3>User persona</h3><p>A short profile of a typical user, built from research, with goals, frustrations and context. It keeps the team designing for real people.</p><p class="seen"><b>Seen in:</b> product teams at most companies</p></div>
+  <div class="meta"><h3>User persona</h3><p>A short profile of a typical user, built from research, with goals, frustrations and context. It keeps the team designing for real people.</p><p class="seen"><b>Based on:</b> NN/g on personas: they must be based on user research</p></div>
 </article>
 
 <article class="demo" id="journey">
@@ -3737,14 +3905,14 @@ nav.index button{border-radius:0}
     <div class="br"><span class="nd">Help</span><span class="lf">Orders</span><span class="lf">Returns</span><span class="lf">Contact</span></div>
     <div class="br"><span class="nd">Account</span><span class="lf">Profile</span><span class="lf">Addresses</span><span class="lf">Wishlist</span></div>
   </div></div></div>
-  <div class="meta"><h3>Information architecture (sitemap)</h3><p>A map of every page and how it's grouped, planned before any visual design so people can find things.</p><p class="seen"><b>Seen in:</b> planning for every large website and app</p></div>
+  <div class="meta"><h3>Information architecture (sitemap)</h3><p>A map of every page and how it's grouped, planned before any visual design so people can find things.</p><p class="seen"><b>Based on:</b> Lou Rosenfeld on information architecture that follows users, not the org chart (2003)</p></div>
 </article>
 
 <article class="demo" id="fidelity">
   <div class="stage s-fid">
     <figure><div class="fr wfm"><i class="b1"></i><i class="l1"></i><i class="l2"></i><i class="bt"></i></div><figcaption><b>Wireframe</b>Structure only</figcaption></figure>
     <figure><div class="fr mk"><i class="b2"></i><b>Goa villa</b><span>₹8,400 / night</span><i class="bt">Book</i></div><figcaption><b>Mockup</b>Final look, static</figcaption></figure>
-    <figure><div class="fr pt2" id="fid-p"><div class="v1"><i class="b2"></i><b>Goa villa</b><span>₹8,400 / night</span><button id="fid-b">Book</button></div><div class="v2" hidden><b>Booked ✓</b><span>Fri 14 – Sun 16 Nov</span><button id="fid-x">Back</button></div></div><figcaption><b>Prototype</b>Clickable: try Book</figcaption></figure>
+    <figure><div class="fr pt2" id="fid-p"><div class="v1"><i class="b2"></i><b>Goa villa</b><span>₹8,400 / night</span><button id="fid-b">Book</button></div><div class="v2" hidden><b>Booked ✓</b><span>Fri 14 to Sun 16 Nov</span><button id="fid-x">Back</button></div></div><figcaption><b>Prototype</b>Clickable: try Book</figcaption></figure>
   </div>
   <div class="meta"><h3>Wireframe vs mockup vs prototype</h3><p>Three levels of detail. Wireframes test structure, mockups show the final look, and prototypes let people click through before anything is built.</p><p class="seen"><b>Seen in:</b> Figma, Balsamiq, design handoffs</p></div>
 </article>
@@ -3769,8 +3937,10 @@ nav.index button{border-radius:0}
 </div>
 </section>
 
+</main>
+
 <footer class="kf">
-  <div class="kf-brand"><strong><span class="kf-mark" aria-hidden="true"></span>kindofui</strong><span>The interactive UI/UX reference library.</span></div>
+  <div class="kf-brand"><strong><span class="kf-mark" aria-hidden="true"></span>kindofui</strong><span>The interactive UI/UX reference library.</span><span class="kf-privacy">Page views are counted by Vercel Web Analytics. Fonts load from Google Fonts and the drag demos from cdnjs. Saved cards and tool answers stay in this browser, and code you paste into the AI-look check is never sent.</span></div>
   <div class="kf-end">
     <span>Made by</span>
     <a class="kf-user" href="https://github.com/xeyynon" target="_blank" rel="noopener noreferrer" aria-label="xeyynon on GitHub (opens in a new tab)"><svg viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0 0 16 8c0-4.42-3.58-8-8-8Z"/></svg>@xeyynon</a>
@@ -3781,9 +3951,9 @@ nav.index button{border-radius:0}
 </footer>
 </div>
 
-<script src="https://cdnjs.cloudflare.com/ajax/libs/Sortable/1.15.2/Sortable.min.js"></script>
-<script type="application/json" id="kui-baseline">{"version":"3.50.0","released":"2026-12-10","checked":33,"features":{"accent-color":{"name":"accent-color","b":false,"lo":null,"hi":null},"aspect-ratio":{"name":"aspect-ratio","b":"high","lo":"2021-09-20","hi":"2024-03-20"},"backdrop-filter":{"name":"backdrop-filter","b":"low","lo":"2024-09-16","hi":null},"clip-path":{"name":"clip-path","b":"high","lo":"2021-01-21","hi":"2023-07-21"},"conic-gradients":{"name":"Conic gradients","b":"high","lo":"2020-11-17","hi":"2023-05-17"},"container-queries":{"name":"Container queries (size)","b":"high","lo":"2023-02-14","hi":"2025-08-14"},"details-name":{"name":"Mutually exclusive <details> elements","b":"low","lo":"2024-09-03","hi":null},"focus-visible":{"name":":focus-visible","b":"high","lo":"2022-03-14","hi":"2024-09-14"},"has":{"name":":has()","b":"high","lo":"2023-12-19","hi":"2026-06-19"},"masks":{"name":"Masks","b":"high","lo":"2023-12-07","hi":"2026-06-07"},"mix-blend-mode":{"name":"mix-blend-mode","b":"high","lo":"2020-01-15","hi":"2022-07-15"},"prefers-reduced-motion":{"name":"prefers-reduced-motion media query","b":"high","lo":"2020-01-15","hi":"2022-07-15"},"scroll-snap":{"name":"Scroll snap","b":"high","lo":"2020-01-15","hi":"2022-07-15"},"sticky-positioning":{"name":"Sticky positioning","b":"high","lo":"2019-09-19","hi":"2022-03-19"}},"cards":{"bento":["container-queries"],"glass":["backdrop-filter"],"darkui":["conic-gradients","aspect-ratio"],"clay":["container-queries"],"swiss":["aspect-ratio"],"neon":["masks"],"liquidglass":["backdrop-filter","conic-gradients"],"vaporwave":["masks","conic-gradients"],"retrofuture":["clip-path"],"hud":["conic-gradients"],"spatial":["backdrop-filter","aspect-ratio"],"genz":["container-queries","clip-path"],"ascii":["conic-gradients"],"bauhaus":["clip-path","aspect-ratio"],"artdeco":["masks","conic-gradients"],"duotone":["mix-blend-mode"],"grain":["mix-blend-mode"],"holographic":["mix-blend-mode"],"fluent":["accent-color"],"cards":["aspect-ratio"],"listdetail":["focus-visible"],"carousel":["scroll-snap"],"shelf":["scroll-snap","aspect-ratio"],"parallax":["sticky-positioning"],"fullscreen":["scroll-snap"],"stickynav":["backdrop-filter","sticky-positioning"],"tabbar":["aspect-ratio"],"crumbs":["clip-path"],"fatfooter":["container-queries"],"dock":["has","backdrop-filter"],"accordion":["details-name"],"backtotop":["aspect-ratio"],"backbutton":["aspect-ratio"],"lastknown":["prefers-reduced-motion"],"delayspin":["accent-color","prefers-reduced-motion"],"errsummary":["focus-visible"],"datatable":["sticky-positioning","focus-visible"],"lazyload":["aspect-ratio"],"loaders":["conic-gradients"],"jakob":["aspect-ratio"],"doherty":["aspect-ratio"],"nielsen":["container-queries"],"focus":["focus-visible"],"focusafter":["focus-visible"],"responsive":["container-queries"]}}</script>
-<script type="application/json" id="kui-builds">[{"n": 1014, "d": "2026-12-14", "t": "Add a page-level check for repeated card sections", "c": ["The AI-look check now reads the whole page, not only single lines: it flags pages where several sections are each a row of the same icon, title and paragraph card, one of the most common shapes of generated pages. Thanks to a reader on LinkedIn for the idea."]}, {"n": 1013, "d": "2026-12-14", "t": "Add AI-look check, kindofui skill, DESIGN.md export and browser support", "c": ["AI-look check, a new tool: paste the HTML, CSS or JSX of a page and see the design habits that make it read as AI-made, such as side stripes, gradients, glows and buzzword copy. Each one links to the card that explains it, and Copy fix prompt turns the list into a prompt. Your code never leaves the browser.", "The kindofui skill: one download that teaches Claude Code, claude.ai and other agents when and how to use kindofui. Find it under For AI agents.", "DESIGN.md in Compare: download any style or mix as a DESIGN.md file, the open format for describing a design system to AI tools.", "Browser support on every card, from the web-features data: whether the web features in its code work in all major browsers, or are still new.", "The Brief builder asks which browsers you target, and the brief tells the AI to add a fallback for anything newer."]}, {"n": 1012, "d": "2026-11-17", "t": "Add files for AI agents", "c": ["AI agents can now use kindofui directly: kindofui.vercel.app/llms.txt lists every pattern, patterns.json has the whole library as data, and each pattern has its own Markdown page with the prompt and the code.", "The decision helpers and the UX audit are included, so an agent can answer \"which should I use?\" and review a UI the same way the site does.", "A \"For AI agents\" menu in the header: copy the index for any chat, see how agents use it, or download it as kindofui.md. Keyboard shortcuts are in the header too.", "The header fits on small phones again for returning visitors, when the \"new\" dot is showing."]}, {"n": 1011, "d": "2026-11-17", "t": "Add What's new, 10 new patterns and a clearer, faster site", "c": ["What's new: click the build number in the header to see what changed in every build. A small dot tells you when something is new since your last visit.", "10 new patterns, each with a live demo of the wrong way and the right way: delayed spinner, reserve space, error summary, label placement, password field, double-submit protection, search as you type, inline message vs toast, focus after actions, and a Back button that closes overlays.", "Each new pattern names what it is based on (NN/g, Baymard, GOV.UK, NIST, WCAG, web.dev), and says so when the evidence is mixed.", "5 new \"Which should I use?\" helpers: when to show form errors; switch, checkbox or radio; radios, dropdown or autocomplete; live filters or Apply; toast, inline message, banner or dialog.", "Search ranks the best match first, ignores words inside demos, knows other names (snackbar finds toasts) and forgives small typos. It shows how many results it found.", "Saved moves to the header with its count, and the Saved view links straight to the Brief builder. The section bar shows which section you are in.", "On phones the library starts about half as far down: Compare shows one side at a time with a switch, Tools open from a short list, and long lists of links fold away.", "Opening Code and prompt no longer stretches the whole row; three columns on 1280 px laptops, two on tablets; reduced motion now stops every animation; keyboard focus never hides under the sticky bar."]}, {"n": 1010, "d": "2026-11-16", "t": "Add last known value pattern", "c": ["New entry: Last known value. One data tile refreshed with a spinner, a skeleton and the last known value side by side, each timing how long you are left with nothing to read.", "Which should I use? now starts the loading question with \"Is there already data on screen?\"", "The UX audit has a check for screens that refresh data, and the Style finder suggests the pattern for SaaS."]}, {"n": 1009, "d": "2026-11-16", "t": "Add Vercel Web Analytics", "c": ["Page view counts through Vercel Web Analytics, so we can see which parts are used. No package added; the page is still one file."]}, {"n": 1008, "d": "2026-11-15", "t": "Add 14 screens, states and prompts to Compare", "c": ["Compare grows to 21 screens in three groups: Marketing, Web app and Mobile app, including inbox, editor, chat, data table, checkout, onboarding, feed, search and profile.", "A State switch on each side: hover, focus, disabled, error and loading.", "Copy prompt writes a prompt to build the current screen in the chosen style or mix.", "The contrast readout now explains what the numbers mean."]}, {"n": 1007, "d": "2026-11-15", "t": "Add tools, saved cards, share links and keyboard shortcuts", "c": ["A Tools section: Style finder, Which should I use?, Brief builder and UX audit.", "Save cards to a Saved tab, kept in your browser with no account.", "Copy link on every card; search, section and Compare settings stay in the address bar.", "Keyboard shortcuts: j and k to move, s to save, l to copy a link, ? for the list."]}, {"n": 1006, "d": "2026-11-15", "t": "Rebuild Compare with more screens and style mixing, add prompts and repo link", "c": ["Compare rebuilt: the 12 styles on 7 screens, with Mix styles, a contrast check and Copy tokens.", "A prompt for Claude or any AI assistant on every card, next to the code.", "The GitHub link and build number in the header."]}, {"n": 1005, "d": "2026-11-08", "t": "Fix edge cases, add skip link and sharing tags, improve copied code", "c": ["A Skip to content link, link previews when the site is shared, and copied code that brings its fonts and colour tokens with it."]}, {"n": 1004, "d": "2026-11-08", "t": "Improve performance and fix mobile layout", "c": ["Cards that are off screen cost nothing until you scroll near them, so the page stays smooth; mobile layout fixes."]}, {"n": 1003, "d": "2026-11-08", "t": "Redesign header and footer", "c": ["A new header with the rotating headline word and theme switch, and a new footer."]}, {"n": 1002, "d": "2026-11-08", "t": "Add footer and fix drag demo snippets", "c": ["A footer with the credit, and copied code for the drag demos now loads SortableJS by itself."]}, {"n": 1001, "d": "2026-11-08", "t": "Include JavaScript in copied code snippets", "c": ["View code now includes each demo's JavaScript, not only HTML and CSS."]}, {"n": 1000, "d": "2026-11-08", "t": "Update project name", "c": ["The library gets its name: kindofui."]}]</script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/Sortable/1.15.2/Sortable.min.js" integrity="sha512-TelkP3PCMJv+viMWynjKcvLsQzx6dJHvIGhfqzFtZKgAjKM1YPqcwzzDEoTc/BHjf43PcPzTQOjuTr4YdE8lNQ==" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
+<script type="application/json" id="kui-baseline">{"version":"3.50.0","released":"2026-12-10","checked":33,"features":{"accent-color":{"name":"accent-color","b":false,"lo":null,"hi":null},"aspect-ratio":{"name":"aspect-ratio","b":"high","lo":"2021-09-20","hi":"2024-03-20"},"backdrop-filter":{"name":"backdrop-filter","b":"low","lo":"2024-09-16","hi":null},"clip-path":{"name":"clip-path","b":"high","lo":"2021-01-21","hi":"2023-07-21"},"conic-gradients":{"name":"Conic gradients","b":"high","lo":"2020-11-17","hi":"2023-05-17"},"container-queries":{"name":"Container queries (size)","b":"high","lo":"2023-02-14","hi":"2025-08-14"},"details-name":{"name":"Mutually exclusive <details> elements","b":"low","lo":"2024-09-03","hi":null},"focus-visible":{"name":":focus-visible","b":"high","lo":"2022-03-14","hi":"2024-09-14"},"has":{"name":":has()","b":"high","lo":"2023-12-19","hi":"2026-06-19"},"masks":{"name":"Masks","b":"high","lo":"2023-12-07","hi":"2026-06-07"},"mix-blend-mode":{"name":"mix-blend-mode","b":"high","lo":"2020-01-15","hi":"2022-07-15"},"prefers-reduced-motion":{"name":"prefers-reduced-motion media query","b":"high","lo":"2020-01-15","hi":"2022-07-15"},"scroll-snap":{"name":"Scroll snap","b":"high","lo":"2020-01-15","hi":"2022-07-15"},"sticky-positioning":{"name":"Sticky positioning","b":"high","lo":"2019-09-19","hi":"2022-03-19"}},"cards":{"bento":["container-queries"],"glass":["backdrop-filter"],"darkui":["conic-gradients","aspect-ratio"],"clay":["container-queries"],"swiss":["aspect-ratio"],"neon":["masks"],"liquidglass":["backdrop-filter","conic-gradients"],"vaporwave":["masks","conic-gradients"],"retrofuture":["clip-path"],"hud":["conic-gradients"],"spatial":["backdrop-filter","aspect-ratio"],"genz":["container-queries","clip-path"],"ascii":["conic-gradients"],"bauhaus":["clip-path","aspect-ratio"],"artdeco":["masks","conic-gradients"],"duotone":["mix-blend-mode"],"grain":["mix-blend-mode"],"holographic":["mix-blend-mode"],"fluent":["accent-color"],"cards":["aspect-ratio"],"listdetail":["focus-visible"],"carousel":["scroll-snap"],"shelf":["scroll-snap","aspect-ratio"],"parallax":["sticky-positioning"],"fullscreen":["scroll-snap"],"stickynav":["backdrop-filter","sticky-positioning"],"tabbar":["aspect-ratio"],"cmdk":["focus-visible"],"crumbs":["clip-path"],"fatfooter":["container-queries"],"dock":["has","backdrop-filter"],"accordion":["details-name"],"backtotop":["aspect-ratio"],"backbutton":["aspect-ratio"],"lastknown":["prefers-reduced-motion"],"delayspin":["accent-color","prefers-reduced-motion"],"errsummary":["focus-visible"],"datatable":["sticky-positioning","focus-visible"],"dragdrop":["focus-visible"],"lazyload":["aspect-ratio"],"loaders":["conic-gradients"],"jakob":["aspect-ratio"],"doherty":["aspect-ratio"],"nielsen":["container-queries"],"focus":["focus-visible"],"focusafter":["focus-visible"],"responsive":["container-queries"]}}</script>
+<script type="application/json" id="kui-builds">[{"n": 1015, "d": "2026-12-14", "t": "Fix the audit findings and add a section spacing check", "c": ["The AI-look check reads section spacing: it flags spacing that changes a little from one section to the next, like 64, 72 and 80 px, instead of coming from one scale. Your pasted code is drawn in a hidden frame that cannot run scripts or load anything.", "Fewer false alarms in the AI-look check: thin dividers, loading spinners and ordinary shadows are no longer called AI habits. Each hit shows the part of the line that matched, and the results say when your code has changed since the last check.", "Better for keyboards and screen readers: the Modals demo and its code close with Escape and keep focus inside, the drag demo reorders with the arrow keys, copy and download results are announced, focus never drops to the page after a tool switch, and Windows high contrast shows what is selected.", "Search tells you when other sections have matches and offers to search them all, and it forgives two swapped letters.", "The footer says what loads from where, the Brief builder says your answers stay in this browser and can clear them, and SortableJS is checked against a known hash before it runs.", "A calmer, more even look: a solid search bar, every button sharing one size, corner and font, one type scale with seven sizes, and plain links under each section heading.", "Check a live site: drag Copy page for kindofui from the AI-look check to your bookmarks bar. On any page it copies the HTML and readable CSS and opens the check for you to paste. Nothing is sent anywhere.", "The UX laws cite the original research, from Fitts (1954) to Kurosu and Kashimura (1995), and four claims were corrected: the Doherty threshold, Miller's law, the color blindness figure and the Dock.", "Every card now names a real product it can be seen in, or the source it is based on."]}, {"n": 1014, "d": "2026-12-14", "t": "Add a page-level check for repeated card sections", "c": ["The AI-look check now reads the whole page, not only single lines: it flags pages where several sections are each a row of the same icon, title and paragraph card, one of the most common shapes of generated pages. Thanks to a reader on LinkedIn for the idea."]}, {"n": 1013, "d": "2026-12-14", "t": "Add AI-look check, kindofui skill, DESIGN.md export and browser support", "c": ["AI-look check, a new tool: paste the HTML, CSS or JSX of a page and see the design habits that make it read as AI-made, such as side stripes, gradients, glows and buzzword copy. Each one links to the card that explains it, and Copy fix prompt turns the list into a prompt. Your code never leaves the browser.", "The kindofui skill: one download that teaches Claude Code, claude.ai and other agents when and how to use kindofui. Find it under For AI agents.", "DESIGN.md in Compare: download any style or mix as a DESIGN.md file, the open format for describing a design system to AI tools.", "Browser support on every card, from the web-features data: whether the web features in its code work in all major browsers, or are still new.", "The Brief builder asks which browsers you target, and the brief tells the AI to add a fallback for anything newer."]}, {"n": 1012, "d": "2026-11-17", "t": "Add files for AI agents", "c": ["AI agents can now use kindofui directly: kindofui.vercel.app/llms.txt lists every pattern, patterns.json has the whole library as data, and each pattern has its own Markdown page with the prompt and the code.", "The decision helpers and the UX audit are included, so an agent can answer \"which should I use?\" and review a UI the same way the site does.", "A \"For AI agents\" menu in the header: copy the index for any chat, see how agents use it, or download it as kindofui.md. Keyboard shortcuts are in the header too.", "The header fits on small phones again for returning visitors, when the \"new\" dot is showing."]}, {"n": 1011, "d": "2026-11-17", "t": "Add What's new, 10 new patterns and a clearer, faster site", "c": ["What's new: click the build number in the header to see what changed in every build. A small dot tells you when something is new since your last visit.", "10 new patterns, each with a live demo of the wrong way and the right way: delayed spinner, reserve space, error summary, label placement, password field, double-submit protection, search as you type, inline message vs toast, focus after actions, and a Back button that closes overlays.", "Each new pattern names what it is based on (NN/g, Baymard, GOV.UK, NIST, WCAG, web.dev), and says so when the evidence is mixed.", "5 new \"Which should I use?\" helpers: when to show form errors; switch, checkbox or radio; radios, dropdown or autocomplete; live filters or Apply; toast, inline message, banner or dialog.", "Search ranks the best match first, ignores words inside demos, knows other names (snackbar finds toasts) and forgives small typos. It shows how many results it found.", "Saved moves to the header with its count, and the Saved view links straight to the Brief builder. The section bar shows which section you are in.", "On phones the library starts about half as far down: Compare shows one side at a time with a switch, Tools open from a short list, and long lists of links fold away.", "Opening Code and prompt no longer stretches the whole row; three columns on 1280 px laptops, two on tablets; reduced motion now stops every animation; keyboard focus never hides under the sticky bar."]}, {"n": 1010, "d": "2026-11-16", "t": "Add last known value pattern", "c": ["New entry: Last known value. One data tile refreshed with a spinner, a skeleton and the last known value side by side, each timing how long you are left with nothing to read.", "Which should I use? now starts the loading question with \"Is there already data on screen?\"", "The UX audit has a check for screens that refresh data, and the Style finder suggests the pattern for SaaS."]}, {"n": 1009, "d": "2026-11-16", "t": "Add Vercel Web Analytics", "c": ["Page view counts through Vercel Web Analytics, so we can see which parts are used. No package added; the page is still one file."]}, {"n": 1008, "d": "2026-11-15", "t": "Add 14 screens, states and prompts to Compare", "c": ["Compare grows to 21 screens in three groups: Marketing, Web app and Mobile app, including inbox, editor, chat, data table, checkout, onboarding, feed, search and profile.", "A State switch on each side: hover, focus, disabled, error and loading.", "Copy prompt writes a prompt to build the current screen in the chosen style or mix.", "The contrast readout now explains what the numbers mean."]}, {"n": 1007, "d": "2026-11-15", "t": "Add tools, saved cards, share links and keyboard shortcuts", "c": ["A Tools section: Style finder, Which should I use?, Brief builder and UX audit.", "Save cards to a Saved tab, kept in your browser with no account.", "Copy link on every card; search, section and Compare settings stay in the address bar.", "Keyboard shortcuts: j and k to move, s to save, l to copy a link, ? for the list."]}, {"n": 1006, "d": "2026-11-15", "t": "Rebuild Compare with more screens and style mixing, add prompts and repo link", "c": ["Compare rebuilt: the 12 styles on 7 screens, with Mix styles, a contrast check and Copy tokens.", "A prompt for Claude or any AI assistant on every card, next to the code.", "The GitHub link and build number in the header."]}, {"n": 1005, "d": "2026-11-08", "t": "Fix edge cases, add skip link and sharing tags, improve copied code", "c": ["A Skip to content link, link previews when the site is shared, and copied code that brings its fonts and colour tokens with it."]}, {"n": 1004, "d": "2026-11-08", "t": "Improve performance and fix mobile layout", "c": ["Cards that are off screen cost nothing until you scroll near them, so the page stays smooth; mobile layout fixes."]}, {"n": 1003, "d": "2026-11-08", "t": "Redesign header and footer", "c": ["A new header with the rotating headline word and theme switch, and a new footer."]}, {"n": 1002, "d": "2026-11-08", "t": "Add footer and fix drag demo snippets", "c": ["A footer with the credit, and copied code for the drag demos now loads SortableJS by itself."]}, {"n": 1001, "d": "2026-11-08", "t": "Include JavaScript in copied code snippets", "c": ["View code now includes each demo's JavaScript, not only HTML and CSS."]}, {"n": 1000, "d": "2026-11-08", "t": "Update project name", "c": ["The library gets its name: kindofui."]}]</script>
 <script id="app-js">
 (function(){
   const $=(s,r=document)=>r.querySelector(s), $$=(s,r=document)=>[...r.querySelectorAll(s)];
@@ -3977,7 +4147,7 @@ nav.index button{border-radius:0}
     const inp = $('input', st), panes = $$('.pane', st); let timer = 0, latest = 0, seq = 0;
     const fake = q => new Promise(res => setTimeout(() => res(q), Math.max(120, 900 - q.length * 170)));   // shorter queries are slower here, like a busy index
     const log = (pane, txt, cls) => { const li = document.createElement('li'); li.textContent = txt; if (cls) li.className = cls; $('.log', pane).append(li); $('.log', pane).scrollTop = 1e6; return li; };
-    const show = (pane, q) => { const s = $('.shown', pane); s.innerHTML = `Showing: <b>${q || 'nothing'}</b>`; s.classList.toggle('stale', q !== inp.value.trim()); };
+    const show = (pane, q) => { const s = $('.shown', pane), b = document.createElement('b'); b.textContent = q || 'nothing'; s.replaceChildren('Showing: ', b); s.classList.toggle('stale', q !== inp.value.trim()); };
     inp.addEventListener('input', () => {
       const q = inp.value.trim(); if (!q) return;
       const li = log(panes[0], 'GET ?q=' + q); fake(q).then(r => { li.textContent += '  done'; show(panes[0], r); });
@@ -4058,27 +4228,26 @@ nav.index button{border-radius:0}
 
   // modal + toast
   const ov=$('#mo-ov'),toast=$('#mo-toast');let tt;
-  $('#mo-open').addEventListener('click',()=>{ov.hidden=false;toast.hidden=true});
-  $('#mo-cancel').addEventListener('click',()=>ov.hidden=true);
-  $('#mo-del').addEventListener('click',()=>{ov.hidden=true;toast.hidden=false;clearTimeout(tt);tt=setTimeout(()=>toast.hidden=true,4000)});
+  const moOpen=$('#mo-open'),moDlg=ov.querySelector('[role=dialog]');
+  const moClose=()=>{ov.hidden=true;moDlg.removeAttribute('aria-modal');moOpen.focus()};
+  moOpen.addEventListener('click',()=>{ov.hidden=false;moDlg.setAttribute('aria-modal','true');toast.hidden=true;$('#mo-cancel').focus()});
+  $('#mo-cancel').addEventListener('click',moClose);
+  ov.addEventListener('keydown',e=>{if(e.key==='Escape'){e.stopPropagation();moClose();return}
+    if(e.key==='Tab'){const f=[...moDlg.querySelectorAll('button')],i=f.indexOf(document.activeElement);if(e.shiftKey&&i<=0){e.preventDefault();f[f.length-1].focus()}else if(!e.shiftKey&&i===f.length-1){e.preventDefault();f[0].focus()}}});
+  $('#mo-del').addEventListener('click',()=>{ov.hidden=true;moDlg.removeAttribute('aria-modal');toast.hidden=false;$('#mo-undo').focus();clearTimeout(tt);tt=setTimeout(()=>{toast.hidden=true},4000)});
   $('#mo-undo').addEventListener('click',()=>{toast.hidden=true});
 
   // fake countdown
   let s=299;const dt=$('#dp-t');setInterval(()=>{s=s<=0?299:s-1;dt.textContent=String(Math.floor(s/60)).padStart(2,'0')+':'+String(s%60).padStart(2,'0')},1000);
 
   /* ===== v2 ===== */
-/* =====================================================================
-   kindofui — v2 JavaScript
-   Paste this block inside the main IIFE in ui-style-atlas.html,
-   immediately BEFORE the final line `})();` of the inline <script>.
-   It relies on helpers already defined at the top of that IIFE:
-     const $=(s,r=document)=>r.querySelector(s), $$=(s,r=document)=>[...r.querySelectorAll(s)];
-   and on SortableJS loaded from:
-     https://cdnjs.cloudflare.com/ajax/libs/Sortable/1.15.2/Sortable.min.js
-   ===================================================================== */
+/* v2 demo scripts. They use the $ and $$ helpers defined at the top of this script,
+   and the drag demos use SortableJS, loaded with SRI from cdnjs before this script runs. */
 
 /* ---------- small helpers ---------- */
 const Srt = window.Sortable;
+/* one polite status for copy and download results (screen readers hear the outcome, not only sighted users) */
+const announce = t => { let r = document.getElementById('kui-say'); if (!r) { r = document.createElement('p'); r.id = 'kui-say'; r.className = 'kh-sr'; r.setAttribute('role', 'status'); document.body.appendChild(r); } r.textContent = ''; setTimeout(() => { r.textContent = t; }, 40); };
 const on = (sel, ev, fn) => { const el = $(sel); if (el) el.addEventListener(ev, fn); return el; };
 function kbCount(){ $$('.s-kb .col').forEach(c => { $('h5 em', c).textContent = $$('.kc', c).length; }); }
 
@@ -4226,6 +4395,11 @@ on('#fabph .main', 'click', e => { const o = $('#fabph').classList.toggle('open'
 
 // drag & drop reorder
 if (Srt && $('#dnd')) new Srt($('#dnd'), { handle: '.h', animation: 150 });
+if ($('#dnd')) { const dl = $('#dnd'), name = li => li.querySelector('.ti').firstChild.textContent.trim();
+  dl.querySelectorAll('.h').forEach(h => h.setAttribute('aria-label', 'Move ' + name(h.closest('li')) + ', use the arrow keys'));
+  dl.addEventListener('keydown', e => { const h = e.target.closest('.h'); if (!h || (e.key !== 'ArrowUp' && e.key !== 'ArrowDown')) return; e.preventDefault();
+    const li = h.closest('li'), to = e.key === 'ArrowUp' ? li.previousElementSibling : li.nextElementSibling; if (!to) return; e.key === 'ArrowUp' ? to.before(li) : to.after(li); h.focus();
+    $('#dnd-say').textContent = name(li) + ' moved to position ' + ([...dl.children].indexOf(li) + 1) + ' of ' + dl.children.length; }); }
 
 // optimistic UI
 (() => { const f = $('#opt-f'), i = $('#opt-in'), l = $('#opt-l'), fail = $('#opt-fail'); if (!f) return;
@@ -4491,7 +4665,7 @@ on('#fid-x', 'click', () => { $('#fid-p .v2').hidden = true; $('#fid-p .v1').hid
   const ratio = (fg, bg) => { const a = rgb(fg), b = rgb(bg); if (!a || !b || (b[3] !== undefined && b[3] < 1) || (a[3] !== undefined && a[3] < 1)) return null; const x = lum(a), y = lum(b); return (Math.max(x, y) + 0.05) / (Math.min(x, y) + 0.05); };
   const grade = r => r === null ? 'see-through, check by eye' : r.toFixed(1) + ':1 ' + (r >= 7 ? 'passes AAA' : r >= 4.5 ? 'passes AA' : r >= 3 ? 'large text only' : 'fails');
   const isFlat = v => !/gradient/.test(v);
-  const copyOut = (b, text, back) => { const done = () => { b.textContent = 'Copied'; setTimeout(() => { b.textContent = back; }, 1400); }; try { navigator.clipboard.writeText(text).then(done, done); } catch (_) { done(); } };
+  const copyOut = (b, text, back) => { const show = t => { b.textContent = t; announce(t); setTimeout(() => { b.textContent = back; }, 1400); }, done = () => show('Copied'), fail = () => show('Copy failed'); try { navigator.clipboard.writeText(text).then(done, fail); } catch (_) { fail(); } };
 
   panels.forEach((p, n) => {
     const side = n ? 'Right' : 'Left', sel = $('select', p), st = $('.cmpst', p), mix = $$('.cmpmix select', p), read = $('.cmpread', p), hint = $('.cmphint', p), copy = $('.cmpcopy', p), cprompt = $('.cmpprompt', p), stSel = $('.cmpstate', p);
@@ -4529,7 +4703,7 @@ on('#fid-x', 'click', () => { $('#fid-p .v2').hidden = true; $('#fid-p .v1').hid
       if (t.blur !== 'none') st.dataset.blur = ''; else delete st.dataset.blur;
       st.innerHTML = S.html; applyState(S); fit();
       const body = ratio(t.fg, t.surface), btn = ratio(t['on-accent'], t.accent);
-      read.innerHTML = `<span class="cmplab" title="How readable the colours are (WCAG). 4.5:1 is the minimum for normal text (AA), 7:1 is the stricter level (AAA).">Contrast</span><span data-r="0"><b>Text on card</b> ${grade(body)}</span><span data-r="1"><b>Button text</b> ${grade(btn)}</span>`;
+      read.innerHTML = `<button type="button" class="cmplab" aria-expanded="false">Contrast</button><span class="cmpwhy" hidden>How readable the colors are (WCAG). 4.5:1 is the minimum for normal text (AA), 7:1 is the stricter level (AAA).</span><span data-r="0"><b>Text on card</b> ${grade(body)}</span><span data-r="1"><b>Button text</b> ${grade(btn)}</span>`;
       $$('span[data-r]', read).forEach(s => { const r = s.dataset.r === '1' ? btn : body; s.classList.toggle('fail', r !== null && r < 4.5); });
       const h = [];
       if (/blur/.test(t.blur) && isFlat(t.stage)) h.push('Blur only shows over a busy background. On a plain one this card just looks faded.');
@@ -4583,7 +4757,8 @@ on('#fid-x', 'click', () => { $('#fid-p .v2').hidden = true; $('#fid-p .v1').hid
       return md.replace(/\n{3,}/g, '\n\n');
     };
     copy.addEventListener('click', () => copyOut(copy, tokenCss(), 'Copy tokens'));
-    $('.cmpdmd', p).addEventListener('click', e => { const b = e.currentTarget, u = URL.createObjectURL(new Blob([designMd()], { type: 'text/markdown' })), a = document.createElement('a'); a.href = u; a.download = 'DESIGN.md'; document.body.appendChild(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(u), 1000); b.textContent = 'Downloaded'; setTimeout(() => { b.textContent = 'DESIGN.md'; }, 1400); });
+    read.setAttribute('role', 'status'); read.addEventListener('click', e => { const b = e.target.closest('.cmplab'); if (!b) return; const w = $('.cmpwhy', read), on = b.getAttribute('aria-expanded') !== 'true'; b.setAttribute('aria-expanded', on); w.hidden = !on; });
+    $('.cmpdmd', p).addEventListener('click', e => { const b = e.currentTarget, u = URL.createObjectURL(new Blob([designMd()], { type: 'text/markdown' })), a = document.createElement('a'); a.href = u; a.download = 'DESIGN.md'; document.body.appendChild(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(u), 1000); b.textContent = 'Downloaded'; announce('DESIGN.md downloaded'); setTimeout(() => { b.textContent = 'DESIGN.md'; }, 1400); });
     p._designMd = designMd;
     cprompt.addEventListener('click', () => {
       const S = SCR.find(s => s.id === scr), used = [...new Set(Object.keys(G).map(src))];
@@ -4654,7 +4829,7 @@ const UA = {
   grid12: ['Almost any responsive page layout', 'Forcing tiny components onto it'],
   listdetail: ['Email, chat, files, settings on wide screens', 'Phones; show list and detail as separate screens'],
   kanban: ['Tasks moving through stages', 'Data with no clear stages, or hundreds of items'],
-  carousel: ['A few equally important visual items', 'Hiding key content; most people never see slide 3'],
+  carousel: ['A few equally important visual items', 'Hiding key content; most people never see every slide'],
   shelf: ['Browsing many items by category: media, shops', 'Content that needs side-by-side comparison'],
   timeline: ['Order tracking, history, changelogs, processes', 'Non-chronological content'],
   pricing: ['Comparing 2 to 4 plans quickly', 'More than four plans, or hidden fees'],
@@ -4844,7 +5019,7 @@ function jsFor(st) {
   const code = [...helpers, ...hit].map(dedent).join('\n\n');
   /* drag and drop demos need SortableJS: the copied code loads it from a CDN first, so it works when pasted on its own */
   const needsSortable = /\bSrt\b/.test(code);
-  const loader = "// loads SortableJS (drag and drop) from a CDN, then runs the demo\nconst whenSortable = fn => { if (window.Sortable) return fn(); const s = document.createElement('script'); s.src = 'https://cdnjs.cloudflare.com/ajax/libs/Sortable/1.15.2/Sortable.min.js'; s.onload = fn; document.head.append(s); };\n\n";
+  const loader = "// loads SortableJS (drag and drop) from a CDN, then runs the demo\nconst whenSortable = fn => { if (window.Sortable) return fn(); const s = document.createElement('script'); s.src = 'https://cdnjs.cloudflare.com/ajax/libs/Sortable/1.15.2/Sortable.min.js'; s.integrity = 'sha512-TelkP3PCMJv+viMWynjKcvLsQzx6dJHvIGhfqzFtZKgAjKM1YPqcwzzDEoTc/BHjf43PcPzTQOjuTr4YdE8lNQ=='; s.crossOrigin = 'anonymous'; s.onload = fn; document.head.append(s); };\n\n";
   const run = needsSortable ? loader + 'whenSortable(() => {\n' + code.split('\n').map(l => l ? '  ' + l : l).join('\n') + '\n});' : code;
   /* wrapped in a function so it cannot clash with browser globals such as window.top */
   const inner = 'const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];\n\n' + run;
@@ -4889,9 +5064,9 @@ function baselineText(id) {
   if (!BL.cards || !BL.features) return '';
   const used = (BL.cards[id] || []).map(k => ({ k, ...BL.features[k] })).filter(f => f.name);
   const newly = used.filter(f => f.b === 'low'), limited = used.filter(f => f.b === false);
-  if (!newly.length && !limited.length) return 'Baseline Widely available: every web feature checked in this code works in all major browsers.';
+  if (!newly.length && !limited.length) return 'Works in all major browsers (Baseline Widely available): every web feature checked in this code is supported.';
   const out = [];
-  if (newly.length) out.push(newly.map(f => `${f.name} (since ${MON(f.lo)})`).join(', ') + (newly.length > 1 ? ' are' : ' is') + ' Baseline Newly available: fine in current browsers, older versions may lack it.');
+  if (newly.length) out.push(newly.map(f => `${f.name} (since ${MON(f.lo)})`).join(', ') + (newly.length > 1 ? ' are' : ' is') + ' fine in current major browsers but not older ones (Baseline Newly available).');
   if (limited.length) out.push(limited.map(f => f.name).join(', ') + ' is not in every major browser yet (web-features), so keep a fallback.');
   return out.join(' ');
 }
@@ -4918,7 +5093,7 @@ $$('article.demo').forEach(a => {
   const m = $('.meta', a), u = UA[a.id];
   { const t = baselineText(a.id); if (t) { const b = document.createElement('p'); b.className = 'kx-support'; b.title = `Status from web-features ${BL.version}. Features found by scanning this card's code.`; b.innerHTML = '<b>Browser support:</b> ' + t; $('.seen', m).after(b); } }
   if (u) { const p = document.createElement('p'); p.className = 'ua'; p.innerHTML = `<span><b>Good for:</b> ${u[0]}</span><span><b>Watch out:</b> ${u[1]}</span>`; $('.seen', m).before(p); }
-  const b = document.createElement('button'); b.type = 'button'; b.className = 'codebtn'; b.innerHTML = '<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5.5 4.5 2 8l3.5 3.5M10.5 4.5 14 8l-3.5 3.5"/></svg>Code and prompt<svg class="chev" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m4 6 4 4 4-4"/></svg>'; b.setAttribute('aria-expanded', 'false'); m.appendChild(b);
+  const b = document.createElement('button'); b.type = 'button'; b.className = 'codebtn'; b.innerHTML = '<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5.5 4.5 2 8l3.5 3.5M10.5 4.5 14 8l-3.5 3.5"/></svg>Code and prompt<svg class="chev" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m4 6 4 4 4-4"/></svg>'; b.setAttribute('aria-expanded', 'false'); { const h = $('h3', m); if (h) { h.id = h.id || 'h-' + a.id; a.setAttribute('aria-labelledby', h.id); b.setAttribute('aria-label', 'Code and prompt for ' + h.firstChild.textContent.trim()); } } m.appendChild(b);
   let box = null;
   b.addEventListener('click', () => {
     if (box) box.hidden = !box.hidden;
@@ -4927,8 +5102,8 @@ $$('article.demo').forEach(a => {
       const src = codeFor($('.stage', a)); $('code', box).textContent = src;
       const pr = promptFor(a); $('.ptxt', box).textContent = pr + '\n\n(Copy prompt adds the code below as the reference.)';
       $('.pr-bar button', box).addEventListener('click', ev => { const t = ev.currentTarget, txt = pr + '\n\n' + src;
-        const done = () => { t.textContent = 'Copied'; setTimeout(() => t.textContent = 'Copy prompt', 1500); };
-        const sel = () => { const r = document.createRange(); r.selectNodeContents($('.ptxt', box)); const g = getSelection(); g.removeAllRanges(); g.addRange(r); t.textContent = 'Selected, press Ctrl+C'; };
+        const done = () => { t.textContent = 'Copied'; announce('Prompt copied'); setTimeout(() => t.textContent = 'Copy prompt', 1500); };
+        const sel = () => { const r = document.createRange(); r.selectNodeContents($('.ptxt', box)); const g = getSelection(); g.removeAllRanges(); g.addRange(r); t.textContent = 'Selected, press Ctrl+C'; announce('Prompt selected. Press Ctrl+C to copy it.'); };
         try { navigator.clipboard.writeText(txt).then(done, sel); } catch (_) { sel(); } });
         $('.code-bar span', box).textContent = /\n\/\* JS \*\/\n/.test(src) ? 'HTML + CSS + JS' : 'HTML + CSS · no JavaScript needed'; m.appendChild(box);
       $('.code-bar button', box).addEventListener('click', ev => { const t = ev.currentTarget, c = $('code', box);
@@ -4952,7 +5127,7 @@ const SYN = { snackbar: ['toast'], popup: ['modal'], 'pop up': ['modal'], dialog
 const norm = t => String(t).toLowerCase().normalize('NFKD').replace(/[\u0300-\u036f]/g, '').replace(/&amp;|&/g, ' and ');
 const IDX = new Map($$('article.demo').map(a => { const m = $('.meta', a), u = UA[a.id] || [];
   return [a, [[$('h3', m).textContent, 10], [($('p:not(.seen):not(.ua)', m) || {}).textContent || '', 3], [u.join(' '), 2], [($('.seen', m) || {}).textContent || '', 1]].map(([t, w]) => { t = norm(t); return { t, w, words: t.split(/[^a-z0-9]+/).filter(Boolean) }; })]; }));
-const near = (w, q) => { if (Math.abs(w.length - q.length) > 1) return false; let i = 0, j = 0, e = 0; while (i < w.length && j < q.length) { if (w[i] === q[j]) { i++; j++; continue; } if (++e > 1) return false; if (w.length > q.length) i++; else if (q.length > w.length) j++; else { i++; j++; } } return e + (w.length - i) + (q.length - j) <= 1; };
+const near = (w, q) => { if (Math.abs(w.length - q.length) > 1) return false; let i = 0, j = 0, e = 0; while (i < w.length && j < q.length) { if (w[i] === q[j]) { i++; j++; continue; } if (w.length === q.length && w[i] === q[j + 1] && w[i + 1] === q[j]) { if (++e > 1) return false; i += 2; j += 2; continue; } if (++e > 1) return false; if (w.length > q.length) i++; else if (q.length > w.length) j++; else { i++; j++; } } return e + (w.length - i) + (q.length - j) <= 1; };
 const scoreOne = (F, q) => { let total = 0; for (const tk of q.split(/\s+/).filter(Boolean)) { let best = 0; for (const o of [tk, ...(SYN[tk] || [])]) for (const f of F) {
     if (o.includes(' ') ? f.t.includes(o) : f.words.some(w => w.startsWith(o))) best = Math.max(best, f.w);
     else if (o.length >= 6 && f.words.some(w => near(w, o) || (w.length > o.length && near(w.slice(0, o.length), o)))) best = Math.max(best, f.w / 2); }
@@ -4967,12 +5142,12 @@ function applyFilter() { const v = qi.value.trim(); let shown = 0;
   secs.forEach(s => { const inF = filt === 'all' || filt === s.id;
     if (s.id === 'compare' || s.id === 'tools') { s.hidden = !inF || !!v; return; }
     let n = 0; $$('article.demo', s).forEach(a => { const sc = v ? score(a, v) : 1, ok = inF && sc > 0; a.hidden = !ok; a.style.order = v && ok ? String(-Math.round(sc * 10)) : ''; if (ok) n++; }); s.hidden = n === 0; shown += n; });
-  res.textContent = (v || filt !== 'all') ? `${shown} of ${total}` : `${total} entries`; nores.hidden = shown > 0 || !$('#compare').hidden || !$('#tools').hidden; syncSearchUi(v, shown); }
+  res.textContent = !v && (filt === 'compare' || filt === 'tools') ? '' : (v || filt !== 'all') ? `${shown} of ${total}` : `${total} entries`; nores.hidden = shown > 0 || !$('#compare').hidden || !$('#tools').hidden; syncSearchUi(v, shown); }
 function rankSections(v) { const w = $('.wrap'); w.classList.toggle('searching', !!v);
   secs.forEach(s => { const best = v ? Math.max(0, ...$$('article.demo', s).filter(a => !a.hidden).map(a => -(+a.style.order || 0))) : 0; s.style.order = v && best ? String(100000 - best) : v ? '100000' : ''; }); }
 qi.addEventListener('input', applyFilter);
 $$('nav.index button').forEach(b => b.addEventListener('click', () => { filt = b.dataset.f; $$('nav.index button').forEach(x => { x.classList.toggle('on', x === b); x.setAttribute('aria-pressed', x === b); }); applyFilter();
-  const t = filt === 'all' ? $('header.top') : document.getElementById(filt); if (t) t.scrollIntoView({ behavior: 'smooth', block: 'start' }); }));
+  const t = filt === 'all' ? $('header.top') : document.getElementById(filt); if (t) t.scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth', block: 'start' }); }));
 applyFilter();
 
 /* ---------- Tools: style finder, which should I use, brief builder, UX audit ---------- */
@@ -4983,8 +5158,8 @@ applyFilter();
   const esc = t => String(t).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
   const SECN = { styles: 'Visual style', layouts: 'Layout', navigation: 'Navigation', interaction: 'Component', ai: 'AI pattern', laws: 'UX law', access: 'Accessibility', approaches: 'Process' };
   const kind = id => SECN[card(id).closest('section').id];
-  const copy = (b, text, label) => { const done = () => { b.textContent = 'Copied'; setTimeout(() => { b.textContent = label; }, 1500); };
-    try { navigator.clipboard.writeText(text).then(done, () => { b.textContent = 'Copy failed'; setTimeout(() => { b.textContent = label; }, 1500); }); } catch (_) { b.textContent = 'Copy failed'; } };
+  const copy = (b, text, label) => { const done = () => { b.textContent = 'Copied'; announce('Copied'); setTimeout(() => { b.textContent = label; }, 1500); };
+    try { navigator.clipboard.writeText(text).then(done, () => { b.textContent = 'Copy failed'; announce('Copy failed'); setTimeout(() => { b.textContent = label; }, 1500); }); } catch (_) { b.textContent = 'Copy failed'; } };
   const store = (k, v) => { try { if (v === undefined) return JSON.parse(localStorage.getItem(k) || 'null'); localStorage.setItem(k, JSON.stringify(v)); } catch (_) { return null; } };
   const isSaved = id => { const b = $('.savebtn', card(id)); return b && b.getAttribute('aria-pressed') === 'true'; };
   const saveIds = ids => ids.forEach(id => { if (!isSaved(id)) $('.savebtn', card(id)).click(); });
@@ -5033,7 +5208,7 @@ applyFilter();
     e.preventDefault(); const val = k => (quiz.querySelector(`input[name="tf-${k}"]:checked`) || {}).value;
     const a = { build: val('build'), users: val('users'), mood: val('mood'), theme: val('theme') || 'any' };
     const miss = Q.filter(q => !a[q[0]]).map(q => q[1].toLowerCase().replace('?', ''));
-    if (miss.length) { $('.tl-note', quiz).textContent = 'Answer ' + miss.join(', ') + ' first.'; fout.hidden = true; return; }
+    if (miss.length) { $('.tl-note', quiz).textContent = 'Answer these first: ' + miss.map(m => m[0].toUpperCase() + m.slice(1)).join('; ') + '.'; fout.hidden = true; return; }
     $('.tl-note', quiz).textContent = '';
     const scored = Object.entries(ST).filter(([, t]) => !(a.theme === 'dark' && t[3] === 'l') && !(a.theme === 'light' && t[3] === 'd'))
       .map(([id, t], i) => [id, (t[0].split(' ').includes(a.build) ? 3 : 0) + (t[2].split(' ').includes(a.mood) ? 3 : 0) + (t[1].split(' ').includes(a.users) ? 2 : 0), i])
@@ -5048,7 +5223,7 @@ applyFilter();
     fout.hidden = false; fout.querySelector('h3').setAttribute('tabindex', '-1'); fout.querySelector('h3').focus();
   });
   fout.addEventListener('click', e => { const b = e.target.closest('button[data-act]'); if (!b) return;
-    if (b.dataset.act === 'save') { saveIds(lastPicks); show('brief'); $('#tools').scrollIntoView({ block: 'start' }); }
+    if (b.dataset.act === 'save') { saveIds(lastPicks); show('brief'); $('#tools').scrollIntoView({ block: 'start' }); $('#tools-tabs button[data-tool="brief"]').focus({ preventScroll: true }); }
     else { quiz.reset(); fout.hidden = true; quiz.querySelector('input').focus(); } });
 
   /* ===== 2. Which should I use? ===== */
@@ -5134,15 +5309,15 @@ applyFilter();
 
   /* ===== 3. Brief builder: Saved cards become one brief for Claude ===== */
   const br = $('.tl-brief', root);
-  const TARGETS = ['Baseline Widely available (safest)', 'Baseline Newly available is fine', 'Latest Chromium only'];
+  const TARGETS = ['All major browsers (safest)', 'Current major browsers only', 'Newest Chrome only'], TARGET_TERM = ['Baseline Widely available', 'Baseline Newly available', ''];
   const STACKS = ['Match my existing stack', 'React + Tailwind CSS', 'Next.js', 'Vue', 'Svelte', 'Plain HTML, CSS and JavaScript', 'Flutter', 'SwiftUI'];
-  br.innerHTML = '<div class="tl-form"><label>Project name<input id="tb-name" maxlength="80" placeholder="Northwind shop"></label>'
+  br.innerHTML = '<p class="tl-src">Your answers are kept in this browser so you can come back to them. Clear the form removes them.</p><div class="tl-form"><label>Project name<input id="tb-name" maxlength="80" placeholder="Northwind shop"></label>'
     + '<label>What it is<textarea id="tb-what" rows="1" maxlength="400" placeholder="An online shop for handmade lamps"></textarea></label>'
     + '<label>Who it is for<input id="tb-who" maxlength="160" placeholder="Shoppers on phones, 25 to 45"></label>'
     + '<label>Stack<select id="tb-stack">' + STACKS.map(s => `<option>${s}</option>`).join('') + '</select></label>'
     + '<label>Browsers<select id="tb-target">' + TARGETS.map(t => `<option>${t}</option>`).join('') + '</select></label>'
     + '<label class="tl-check"><input type="checkbox" id="tb-code" checked> Include each card\'s reference code</label></div>'
-    + '<div class="tl-picked"></div><div class="tl-actions"><button type="button" class="tl-btn tl-primary" id="tb-copy">Copy brief</button><button type="button" class="tl-btn" id="tb-dl">Download .md</button><span class="tl-note" id="tb-size"></span></div>'
+    + '<div class="tl-picked"></div><div class="tl-actions"><button type="button" class="tl-btn tl-primary" id="tb-copy">Copy brief</button><button type="button" class="tl-btn" id="tb-reset">Clear the form</button><button type="button" class="tl-btn" id="tb-dl">Download .md</button><span class="tl-note" id="tb-size"></span></div>'
     + '<details class="tl-preview"><summary>Preview the brief</summary><pre id="tb-out" tabindex="0"></pre></details>';
   const f = id => $('#' + id, br);
   const saved = () => $$('article.demo').filter(a => isSaved(a.id)).map(a => a.id);
@@ -5151,7 +5326,7 @@ applyFilter();
     const ids = saved(), by = s => ids.filter(id => card(id).closest('section').id === s), name = f('tb-name').value.trim() || 'my project';
     let t = `# Build brief: ${name}\n\n`;
     const what = f('tb-what').value.trim(), who = f('tb-who').value.trim();
-    t += (what ? `What it is: ${what}\n` : '') + (who ? `Who it is for: ${who}\n` : '') + `Stack: ${f('tb-stack').value}.\nTarget browsers: ${f('tb-target').value}. If a pattern uses web features newer than that (see its Browser support line), use a fallback.\n\n`;
+    t += (what ? `What it is: ${what}\n` : '') + (who ? `Who it is for: ${who}\n` : '') + `Stack: ${f('tb-stack').value}.\nTarget browsers: ${f('tb-target').value}${TARGET_TERM[f('tb-target').selectedIndex] ? ' (' + TARGET_TERM[f('tb-target').selectedIndex] + ')' : ''}. If a pattern uses web features newer than that (see its Browser support line), use a fallback.\n\n`;
     t += 'Build this interface using the choices below. Where two choices pull in different directions, follow the visual style and the UX rules first, and tell me what you changed.\n';
     ORDER.forEach(([s, h]) => { const list = by(s); if (!list.length) return; t += `\n## ${h}\n`; list.forEach(id => { t += `\n### ${title(id)}\n${factsFor(card(id))}\n`; }); });
     t += '\n## Quality bar\n' + BASE_RULES.slice(0, -1).map((r, i) => `${i + 1}. ${r}`).join('\n') + '\n';
@@ -5169,9 +5344,10 @@ applyFilter();
   const prev = store('kui-brief');
   if (prev) { f('tb-name').value = prev.n || ''; f('tb-what').value = prev.w || ''; f('tb-who').value = prev.u || ''; if (STACKS.includes(prev.s)) f('tb-stack').value = prev.s; if (TARGETS.includes(prev.b)) f('tb-target').value = prev.b; f('tb-code').checked = prev.c !== false; }
   br.addEventListener('input', drawBrief); br.addEventListener('change', drawBrief);
-  br.addEventListener('click', e => { const g = e.target.closest('[data-go]'); if (g) show(g.dataset.go); });
+  br.addEventListener('click', e => { const g = e.target.closest('[data-go]'); if (g) { show(g.dataset.go); $(`#tools-tabs button[data-tool="${g.dataset.go}"]`).focus(); } });
   document.addEventListener('click', e => { if (e.target.closest('.savebtn') && !br.closest('.tl-panel').hidden) setTimeout(drawBrief, 0); });
   f('tb-copy').addEventListener('click', e => copy(e.currentTarget, brief(), 'Copy brief'));
+  f('tb-reset').addEventListener('click', () => { try { localStorage.removeItem('kui-brief'); } catch (_) {} ['tb-name', 'tb-what', 'tb-who'].forEach(id => { f(id).value = ''; }); f('tb-stack').selectedIndex = 0; f('tb-target').selectedIndex = 0; f('tb-code').checked = true; drawBrief(); try { localStorage.removeItem('kui-brief'); } catch (_) {} announce('Form cleared'); });
   f('tb-dl').addEventListener('click', () => { const name = (f('tb-name').value.trim() || 'project').toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '') || 'project';
     const u = URL.createObjectURL(new Blob([brief()], { type: 'text/markdown' })), a = document.createElement('a'); a.href = u; a.download = name + '-brief.md'; document.body.appendChild(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(u), 1000); });
   drawBrief();
@@ -5194,7 +5370,7 @@ applyFilter();
   root._agent = { topics: TOPICS, audit: AUD };
   const au = $('.tl-audit', root); let ans = store('kui-audit') || {};
   au.innerHTML = '<p class="tl-src">Answer for your own product. Each check links to the card that explains it. Answers stay in this browser.</p><div class="tl-score" aria-live="polite"></div>'
-    + AUD.map(([g, items]) => `<fieldset class="tl-group"><legend>${g}</legend>` + items.map(([id, q]) => `<div class="tl-check-row" data-id="${id}"><p>${esc(q)} <a href="#${id}">${esc(title(id))}</a></p><div class="tl-seg" role="radiogroup" aria-label="${esc(title(id))}">`
+    + AUD.map(([g, items]) => `<fieldset class="tl-group"><legend>${g}</legend>` + items.map(([id, q]) => `<div class="tl-check-row" data-id="${id}"><p>${esc(q)} <a href="#${id}">${esc(title(id))}</a></p><div class="tl-seg" role="radiogroup" aria-label="${esc(q)}">`
       + [['y', 'Yes'], ['n', 'No'], ['x', 'N/A']].map(([v, l]) => `<label><input type="radio" name="au-${id}" value="${v}"${ans[id] === v ? ' checked' : ''}><span>${l}</span></label>`).join('') + '</div></div>').join('') + '</fieldset>').join('')
     + '<div class="tl-actions"><button type="button" class="tl-btn tl-primary" id="au-todo">Copy to-do list</button><button type="button" class="tl-btn" id="au-ai">Copy AI review prompt</button><button type="button" class="tl-btn" id="au-reset">Reset answers</button></div>';
   const ALL = AUD.flatMap(([g, items]) => items.map(x => [g, ...x]));
@@ -5214,11 +5390,11 @@ applyFilter();
      Rules ported from the kindofui author's own lint script (check-ai-look.sh). A hit is a prompt to look, not proof.
      Runs in this browser only: the pasted code is never sent or stored. */
   const LOOK = [
-    ['stripe', 'Accent side stripes', /border-left[^:;{}]*:[^;{}]*(solid|\dpx)|borderLeft|border-inline-start/, 'fix', null, 'A thick coloured bar down one side of a card or callout is one of the most common marks of generated UI. Use spacing, a heading or a plain border.'],
-    ['gradient', 'Gradients and gradient text', /linear-gradient|radial-gradient|conic-gradient|background-clip:\s*text/, 'fix', 'aurora', 'Gradient backgrounds and gradient text are the default look of generated landing pages. Use one flat brand colour unless the gradient is the idea.'],
+    ['stripe', 'Accent side stripes', /border-(left|inline-start)(-width)?\s*:\s*([3-9]|\d{2,})px|borderLeft\s*:\s*['"]([3-9]|\d{2,})px/, 'fix', null, 'A thick colored bar down one side of a card or callout is one of the most common marks of generated UI. Use spacing, a heading or a plain border.'],
+    ['gradient', 'Gradients and gradient text', /linear-gradient|radial-gradient|conic-gradient|background-clip:\s*text/, 'fix', 'aurora', 'Gradient backgrounds and gradient text are the default look of generated landing pages. Use one flat brand color unless the gradient is the idea.'],
     ['glass', 'Glass and blur panels', /backdrop-filter|backdropFilter|blur\(/, 'fix', 'glass', 'Frosted panels only make sense over a busy photo or video. On a plain page they read as decoration.'],
-    ['glow', 'Glows', /text-shadow|drop-shadow|box-shadow:[^;]*rgba\([^)]*,\s*0?\.[3-9]/, 'fix', 'neon', 'Coloured glows around buttons and text add noise, not depth. Use a small neutral shadow or none.'],
-    ['loop', 'Animation that never stops', /animation[^;]*infinite|repeat:\s*Infinity/, 'fix', 'reducedmotion', 'Anything that moves forever pulls the eye from the task and can make some people feel sick. Animate once, on a change.'],
+    ['glow', 'Glows', /(text-shadow|box-shadow)\s*:[^;]*\b0(px)?\s+0(px)?\s+([1-9]\d+)px|drop-shadow\(\s*0(px)?\s+0(px)?\s+([1-9]\d+)px/, 'fix', 'neon', 'Colored glows around buttons and text add noise, not depth. Use a small neutral shadow or none.'],
+    ['loop', 'Animation that never stops', /^(?![^]*(spin|load|rotat|progress|skeleton|shimmer))[^]*(animation[^;]*infinite|repeat:\s*Infinity)/i, 'fix', 'reducedmotion', 'Anything that moves forever pulls the eye from the task and can make some people feel sick. Animate once, on a change.'],
     ['easein', 'Ease-in on UI motion', /ease-in[^-]|easeIn[^O]/, 'fix', 'easing', 'Ease-in starts slowly, so the interface feels late. Use ease-out for things that appear.'],
     ['bounce', 'Bounce or elastic easing', /bounce|elastic/i, 'fix', 'easing', 'Bouncy motion feels playful once and tiring by the tenth time. Keep UI motion short and calm.'],
     ['offset', 'Hard offset shadows', /box-shadow:\s*-?[4-9]\d*px\s+-?[4-9]\d*px\s+0(\s|;)/, 'fix', 'neobrutal', 'Hard offset shadows are the neo-brutalist look. Fine when that style is chosen on purpose; otherwise they look templated.'],
@@ -5227,13 +5403,13 @@ applyFilter();
     ['track', 'Tight negative letter-spacing', /letter-spacing:\s*-0?\.(0[6-9]|[1-9])/, 'fix', null, 'Squeezed headings are a trend that hurts reading. Keep letter-spacing close to zero.'],
     ['marquee', 'Marquee', /<marquee/i, 'fix', null, 'Scrolling text cannot be read at your own pace and is not a standard element any more.'],
     ['words', 'Buzzword copy', /\b(streamline|empower|supercharge|cutting-edge|unleash|revolutioni[sz]e)/i, 'fix', null, 'Generated copy leans on these words. Say plainly what the product does for the person.'],
-    ['bidi', 'Invisible or direction-changing characters', /[​-‏‪-‮⁦-⁩﻿]/, 'fix', null, 'Hidden Unicode characters can make code do something other than what it shows (Trojan Source). Remove them.'],
-    ['colours', 'Literal colours outside tokens', /#[0-9a-fA-F]{3,8}\b|rgba?\(/, 'check', 'tokens', 'Fine inside your tokens file. Scattered through components, colours drift apart and break dark mode.'],
+    ['bidi', 'Invisible or direction-changing characters', /[​-‏‪-‮⁦-⁩﻿]/, 'fix', null, 'Hidden Unicode characters can make code do something other than what it shows (an attack known as Trojan Source). Remove them.'],
+    ['colours', 'Literal colors outside tokens', /#[0-9a-fA-F]{3,8}\b|rgba?\(/, 'check', 'tokens', 'Fine inside your tokens file (one shared list of colors and sizes). Scattered through components, colors drift apart and break dark mode.'],
     ['hover', 'Hover without a hover media query', /:hover/, 'check', null, 'Touch screens have no hover. Wrap hover-only effects in @media (hover: hover) so taps do not leave things stuck.'],
     ['fonts', 'Overused fonts', /(font-family|fontFamily)[^;]*(Inter|Roboto|Fraunces|Geist|Space Grotesk)/, 'check', null, 'Good fonts, but the default of most generated UI. Pick one with a reason.']
   ].filter(r => !r[4] || card(r[4]));
   /* Page-level rule: several sections built from the same icon, title and paragraph card. Reads the structure with DOMParser, which runs no scripts and loads nothing. */
-  const PAGE = [['samecards', 'Same card in every section', 'check', 'bento', 'Several sections are each a row of the same icon, title and paragraph card, one of the most common shapes of generated pages. Let each section take the shape its content needs: a list, a table, a split with an image, or one strong example.']].filter(r => !r[3] || card(r[3]));
+  const PAGE = [['samecards', 'Same card in every section', 'check', 'bento', 'Several sections are each a row of the same icon, title and paragraph card, one of the most common shapes of generated pages. Let each section take the shape its content needs: a list, a table, a split with an image, or one strong example.'], ['spacing', 'Section spacing without a scale', 'check', 'tokens', '']].filter(r => !r[3] || card(r[3]));
   const cardGroups = (src, lines) => {
     let doc; try { doc = new DOMParser().parseFromString(src, 'text/html'); } catch (_) { return []; }
     const tok = el => { const t = el.tagName.toLowerCase(), c = String(el.getAttribute('class') || el.getAttribute('classname') || '');
@@ -5251,20 +5427,74 @@ applyFilter();
     if (groups.length < 2) return [];
     return groups.map(g => { const h = g.kid.querySelector('h1,h2,h3,h4,h5,h6,strong,b'), txt = h ? h.textContent.trim() : '', i = txt ? lines.findIndex(l => l.includes(txt)) : -1;
       return [i + 1, `${g.count} cards with an icon, a title and a paragraph${txt ? ', starting with "' + txt + '"' : ''}`]; });
-  };  const SAMPLE = '<section class="hero">\n  <h1 class="title">Supercharge your workflow</h1>\n  <p>Empower your team with cutting-edge AI.</p>\n  <a class="cta" href="#">Get started</a>\n</section>\n<div class="callout">Unleash your productivity.</div>\n<section class="features">\n  <div class="card"><span class="icon">⚡</span><h3>Fast</h3><p>Built for speed.</p></div>\n  <div class="card"><span class="icon">✦</span><h3>Smart</h3><p>AI that understands you.</p></div>\n  <div class="card"><span class="icon">◆</span><h3>Simple</h3><p>Set up in minutes.</p></div>\n</section>\n<section class="why">\n  <div class="card"><svg class="icon"></svg><h3>Secure</h3><p>Your data stays yours.</p></div>\n  <div class="card"><svg class="icon"></svg><h3>Reliable</h3><p>Always on.</p></div>\n  <div class="card"><svg class="icon"></svg><h3>Loved</h3><p>Teams around the world use it.</p></div>\n</section>\n<style>\n.hero { background: linear-gradient(135deg, #6366f1, #a855f7); font-family: Inter, sans-serif; }\n.title { letter-spacing: -0.06em; background-clip: text; }\n.cta { box-shadow: 0 0 24px rgba(168, 85, 247, 0.6); animation: pulse 2s infinite; }\n.cta:hover { transform: scale(1.05); transition: transform .3s ease-in; }\n.callout { border-left: 4px solid #6366f1; background: rgba(255, 255, 255, 0.1); backdrop-filter: blur(12px); }\n</style>';
+  };
+  /* Page-level rule: section spacing that drifts (64, 72, 80 px) instead of coming from one scale. The code is rendered in a hidden
+     sandboxed frame (no scripts) behind a Content Security Policy that blocks every request, so nothing runs and nothing loads.
+     Tailwind spacing classes are read from the default scale (n x 4 px), since the Tailwind CSS is not in the paste. */
+  const twTop = cls => { const BP = { '': 0, sm: 1, md: 2, lg: 3, xl: 4 }, best = { p: [-1, 0], m: [-1, 0] };
+    String(cls).split(/\s+/).forEach(c => { const m = c.match(/^(?:(sm|md|lg|xl):)?([pm])([yt]?)-(\[\d+(?:\.\d+)?px\]|\d+(?:\.5)?|px)$/); if (!m) return;
+      const key = BP[m[1] || ''] * 3 + (m[3] === 't' ? 2 : m[3] === 'y' ? 1 : 0), v = m[4] === 'px' ? 1 : m[4][0] === '[' ? parseFloat(m[4].slice(1)) : parseFloat(m[4]) * 4;
+      if (key >= best[m[2]][0]) best[m[2]] = [key, v]; });
+    return best.p[1] + best.m[1]; };
+  const sectionSpacing = src => new Promise(res => {
+    const f = document.createElement('iframe'); f.setAttribute('sandbox', 'allow-same-origin'); f.setAttribute('aria-hidden', 'true'); f.tabIndex = -1;
+    f.style.cssText = 'position:fixed;left:-20000px;top:0;width:1280px;height:900px;border:0;visibility:hidden';
+    const done = v => { clearTimeout(t); f.remove(); res(v); }, t = setTimeout(() => done([]), 3000);
+    f.onload = () => { try {
+      const d = f.contentDocument, W = d.defaultView, body = d.body; if (!body) return done([]);
+      let secs = [...body.querySelectorAll('section,header,footer')].filter(e => !e.parentElement.closest('section,header,footer'));
+      if (secs.length < 3) secs = [...(body.querySelector('main') || body).children].filter(e => !/^(script|style|link|meta|template|noscript)$/i.test(e.tagName));
+      done(secs.map(e => { const c = W.getComputedStyle(e), css = parseFloat(c.paddingTop) + Math.max(0, parseFloat(c.marginTop)), cls = e.getAttribute('class') || e.getAttribute('classname') || '', tw = twTop(cls);
+        return { v: Math.round(css || tw), tw: !css && !!tw, tag: e.tagName.toLowerCase(), cls: cls.split(/\s+/)[0] || '', id: e.id }; }).filter(x => x.v > 0));
+    } catch (_) { done([]); } };
+    f.srcdoc = '<!doctype html><meta http-equiv="Content-Security-Policy" content="default-src \'none\'; style-src \'unsafe-inline\'; img-src data:; font-src data:">' + src.replace(/<meta[^>]*http-equiv\s*=\s*["']?refresh[^>]*>/gi, '');
+    document.body.appendChild(f);
+  });
+  const spacingDrift = (secs, lines) => {
+    if (secs.length < 3) return null;
+    let d = [...new Set(secs.map(x => x.v))].sort((a, b) => a - b);
+    if (d.length >= 2 && secs.filter(x => x.v === d[d.length - 1]).length === 1 && d[d.length - 1] >= 1.5 * d[d.length - 2]) d = d.slice(0, -1); // one deliberate jump, like a tall hero
+    const close = d.some((v, i) => i && v - d[i - 1] < 16), off = d.filter(v => v % 4); /* 64/80/96 are steps of one scale; 64/72 is drift */
+    if (!((d.length >= 3 && close) || off.length)) return null;
+    const and = a => a.length > 1 ? a.slice(0, -1).join(', ') + ' and ' + a[a.length - 1] : String(a[0]);
+    const why = `Sections start with ${and(d)} px of space${close && d.length >= 3 ? ', several of them close but not equal' : ''}${off.length ? `; ${and(off)} px ${off.length > 1 ? 'are' : 'is'} off a 4 px grid` : ''}. That reads as spacing picked one section at a time. Choose a few steps from one scale, for example 32, 64 and 128 px, and reuse them.`;
+    const hits = secs.map(x => { const i = lines.findIndex(l => (x.id && l.includes('id="' + x.id + '"')) || (x.cls && l.includes(x.cls)));
+      return [i + 1, `${x.tag}${x.cls ? '.' + x.cls : ''}: ${x.v} px at the top${x.tw ? ' (from its class names)' : ''}`]; });
+    return { why, hits };
+  };
+  const SAMPLE = '<section class="hero">\n  <h1 class="title">Supercharge your workflow</h1>\n  <p>Empower your team with cutting-edge AI.</p>\n  <a class="cta" href="#">Get started</a>\n</section>\n<div class="callout">Unleash your productivity.</div>\n<section class="features">\n  <div class="card"><span class="icon">⚡</span><h3>Fast</h3><p>Built for speed.</p></div>\n  <div class="card"><span class="icon">✦</span><h3>Smart</h3><p>AI that understands you.</p></div>\n  <div class="card"><span class="icon">◆</span><h3>Simple</h3><p>Set up in minutes.</p></div>\n</section>\n<section class="why">\n  <div class="card"><svg class="icon"></svg><h3>Secure</h3><p>Your data stays yours.</p></div>\n  <div class="card"><svg class="icon"></svg><h3>Reliable</h3><p>Always on.</p></div>\n  <div class="card"><svg class="icon"></svg><h3>Loved</h3><p>Teams around the world use it.</p></div>\n</section>\n<style>\n.hero { padding: 96px 24px; background: linear-gradient(135deg, #6366f1, #a855f7); font-family: Inter, sans-serif; }\n.features { padding: 72px 24px; }\n.why { padding: 80px 24px; }\n.title { letter-spacing: -0.06em; background-clip: text; }\n.cta { box-shadow: 0 0 24px rgba(168, 85, 247, 0.6); animation: pulse 2s infinite; }\n.cta:hover { transform: scale(1.05); transition: transform .3s ease-in; }\n.callout { border-left: 4px solid #6366f1; background: rgba(255, 255, 255, 0.1); backdrop-filter: blur(12px); }\n</style>';
   const lk = $('.tl-look', root);
-  lk.innerHTML = '<p class="tl-src">Paste the HTML, CSS or JSX of a page or component. kindofui looks for the design habits that make an interface read as AI-made, and links each one to the card that explains it. Your code stays in this browser; nothing is sent or saved.</p>'
+  lk.innerHTML = '<p class="tl-src">Paste the HTML, CSS or JSX of a page or component. kindofui looks for the design habits that make an interface read as AI-made, and links each one to the card that explains it. The rules are kindofui\'s own list of habits common in generated interfaces, not the result of a study. Your code stays in this browser; nothing is sent or saved.</p>'
     + '<div class="tl-form tl-lookform"><label>Your code<textarea id="lk-in" rows="8" spellcheck="false" autocomplete="off" placeholder="Paste HTML, CSS or JSX here"></textarea></label></div>'
     + '<div class="tl-actions"><button type="button" class="tl-btn tl-primary" id="lk-run">Check</button><button type="button" class="tl-btn" id="lk-ex">Load an example</button><button type="button" class="tl-btn" id="lk-ai" disabled>Copy fix prompt</button></div>'
-    + '<div class="tl-lookout" aria-live="polite"></div>';
+    + '<p class="tl-src tl-bm">Checking a live site? Drag <a class="tl-bmlink" href="#">Copy page for kindofui</a> to your bookmarks bar. On any page, click that bookmark: it copies the page\'s HTML and readable CSS to your clipboard and opens this check, where you paste it. Nothing is sent anywhere. Sites with strict security settings may block it.</p>'
+    + '<div class="tl-lookout"></div>';
   const lin = $('#lk-in', lk), lout = $('.tl-lookout', lk);
+  /* Bookmarklet: runs on the page the person is visiting, copies its HTML plus the CSS rules the browser lets it read
+     (cross-origin sheets are skipped), and opens this check. The copy stays on the clipboard; nothing is uploaded. */
+  function kuiCopyPage() {
+    const css = [...document.styleSheets].map(sh => { try { return [...sh.cssRules].map(r => r.cssText).join('\n'); } catch (e) { return ''; } }).filter(Boolean).join('\n');
+    const t = '<!-- copied from ' + location.hostname + ' for the kindofui AI-look check -->\n' + document.documentElement.outerHTML + '\n<style>\n' + css + '\n</style>';
+    const done = () => { alert('Page copied (' + Math.round(t.length / 1000) + 'k characters). Paste it into the AI-look check that just opened.'); window.open('https://kindofui.vercel.app/?tool=look', '_blank'); };
+    const fallback = () => { const a = document.createElement('textarea'); a.value = t; document.body.appendChild(a); a.select(); document.execCommand('copy'); a.remove(); done(); };
+    if (navigator.clipboard && window.isSecureContext) navigator.clipboard.writeText(t).then(done, fallback); else fallback();
+  }
+  const bm = $('.tl-bmlink', lk); bm.href = 'javascript:' + encodeURIComponent('(' + kuiCopyPage.toString() + ')()');
+  bm.addEventListener('click', e => { e.preventDefault(); announce('Drag this link to your bookmarks bar, then click the bookmark on the page you want to check.'); bm.textContent = 'Drag me to your bookmarks bar'; setTimeout(() => { bm.textContent = 'Copy page for kindofui'; }, 2500); });
   let found = [];
-  const runLook = () => {
+  /* show the part of a long line that matched, not only its start */
+  const snip = (t, re) => { t = t.trim(); const m = t.match(re), k = /^\^/.test(re.source) ? t.search(/animation|repeat/i) : m ? m.index : 0; return k > 40 ? '…' + t.slice(k - 24) : t; };
+  let runId = 0;
+  const runLook = async () => {
+    const me = ++runId; delete lout.dataset.stale;
     const src = lin.value.slice(0, 500000), lines = src.split(/\r?\n/), hoverOk = /@media[^{]*\(\s*hover\s*:\s*hover\s*\)/.test(src);
-    found = LOOK.filter(r => !(r[0] === 'hover' && hoverOk)).map(r => ({ r, hits: lines.map((t, i) => r[2].test(t) ? [i + 1, t.trim()] : null).filter(Boolean) })).filter(x => x.hits.length)
+    found = LOOK.filter(r => !(r[0] === 'hover' && hoverOk)).map(r => ({ r, hits: lines.map((t, i) => r[2].test(t) ? [i + 1, snip(t, r[2])] : null).filter(Boolean) })).filter(x => x.hits.length)
       .concat(PAGE.map(r => ({ r: [r[0], r[1], null, r[2], r[3], r[4]], hits: r[0] === 'samecards' ? cardGroups(src, lines) : [] })).filter(x => x.hits.length));
     $('#lk-ai', lk).disabled = !found.length;
     if (!src.trim()) { lout.innerHTML = '<p class="tl-empty">Paste some code first, or load the example.</p>'; return; }
+    const sp = PAGE.some(r => r[0] === 'spacing') ? spacingDrift(await sectionSpacing(src), lines) : null; if (me !== runId) return;
+    if (sp) { const r = PAGE.find(r => r[0] === 'spacing'); found.push({ r: [r[0], r[1], null, r[2], r[3], sp.why], hits: sp.hits }); }
+    $('#lk-ai', lk).disabled = !found.length;
     const fix = found.filter(x => x.r[3] === 'fix').length, chk = found.length - fix;
     const clip = t => esc(t.length > 90 ? t.slice(0, 90) + '…' : t);
     lout.innerHTML = `<div class="tl-score"><b>${found.length ? fix + ' to fix' : 'Nothing found'}</b> <span>${found.length ? chk + ' to check · ' : ''}${lines.length} line${lines.length > 1 ? 's' : ''} read · ${LOOK.length + PAGE.length} rules</span></div>`
@@ -5272,8 +5502,12 @@ applyFilter();
         + `<ol class="tl-lines">${hits.slice(0, 5).map(([n, t]) => `<li><span>${n ? 'Line ' + n : 'Page'}</span> <code>${clip(t)}</code></li>`).join('')}</ol>${hits.length > 5 ? `<p>And ${hits.length - 5} more.</p>` : ''}</li>`).join('') + '</ul>' : '')
       + `<p class="tl-src tl-lookfoot">${found.length ? 'A hit is a prompt to look, not proof: glass over a photo or a gradient chosen on purpose can be right.' : 'None of these patterns appear in the code. That does not prove the design looks right: the checker reads code, not the rendered page.'}</p>`;
   };
-  $('#lk-run', lk).addEventListener('click', runLook);
-  $('#lk-ex', lk).addEventListener('click', () => { lin.value = SAMPLE; runLook(); });
+  const runAndFocus = () => runLook().then(() => { const s = lout.firstElementChild; if (s) { s.tabIndex = -1; s.focus({ preventScroll: true }); s.scrollIntoView({ block: 'nearest' }); } });
+  $('#lk-run', lk).addEventListener('click', runAndFocus);
+  $('#lk-ex', lk).addEventListener('click', () => { lin.value = SAMPLE; runAndFocus(); });
+  /* F4: results go stale when the code changes; say so instead of showing old hits */
+  lin.addEventListener('input', () => { if (!lout.firstElementChild || lout.dataset.stale) return; lout.dataset.stale = '1'; $('#lk-ai', lk).disabled = true;
+    lout.insertAdjacentHTML('afterbegin', '<p class="tl-note tl-stale">The code changed. Press Check to update these results.</p>'); });
   $('#lk-ai', lk).addEventListener('click', e => copy(e.currentTarget, 'My UI has design habits that make it look AI-made. Fix each one below in my code. Keep the layout, content and behaviour; change only the styling or copy named, and tell me what you changed.\n\n'
     + found.map((x, i) => `${i + 1}. ${x.r[1]} (lines ${x.hits.map(h => h[0]).slice(0, 12).join(', ')}${x.hits.length > 12 ? ', and more' : ''}): ${x.r[5]}${x.r[4] ? ' ' + linkOf(x.r[4]) : ''}`).join('\n') + '\n', 'Copy fix prompt'));
 })();
@@ -5305,7 +5539,7 @@ applyFilter();
     const name = $('h3', a).firstChild.textContent.trim();
     const sv = document.createElement('button'); sv.type = 'button'; sv.className = 'actbtn savebtn'; sv.innerHTML = ICON_SAVE + '<span></span>';
     const syncSave = () => { const on = saved.has(a.id); sv.setAttribute('aria-pressed', on); sv.lastChild.textContent = on ? 'Saved' : 'Save'; sv.setAttribute('aria-label', (on ? 'Saved: ' : 'Save ') + name); };
-    sv.addEventListener('click', () => { if (saved.has(a.id)) saved.delete(a.id); else saved.add(a.id); store(); syncSave(); syncCount(); say(saved.has(a.id) ? name + ' saved' : name + ' removed from Saved'); if (filt === 'saved') applyFilter(); });
+    sv.addEventListener('click', () => { if (saved.has(a.id)) saved.delete(a.id); else saved.add(a.id); store(); syncSave(); syncCount(); say(saved.has(a.id) ? name + ' saved' : name + ' removed from Saved'); if (filt === 'saved') { const vis = cards.filter(c => !c.hidden), i = vis.indexOf(a); applyFilter(); const nx = vis.slice(i + 1).concat(vis.slice(0, i).reverse()).find(c => !c.hidden); (nx ? $('.savebtn', nx) : qi).focus(); } });
     const lk = document.createElement('button'); lk.type = 'button'; lk.className = 'actbtn linkbtn'; lk.innerHTML = ICON_LINK + '<span>Copy link</span>'; lk.setAttribute('aria-label', 'Copy link to ' + name);
     lk.addEventListener('click', () => copyText(linkFor(a.id), () => { flash(lk, 'Link copied', () => 'Copy link'); say('Link copied'); }, () => { flash(lk, 'Copy failed', () => 'Copy link'); history.replaceState(null, '', '#' + a.id); say('Could not copy. The link is now in the address bar.'); }));
     row.append(sv, lk); a._sync = syncSave; syncSave();
@@ -5315,7 +5549,7 @@ applyFilter();
   /* Land on a card from a #id link. content-visibility guesses heights for cards far away, so settle the scroll a second time once they render. */
   const land = (a, smooth) => {
     if (!a) return;
-    if (a.hidden) { filt = 'all'; qi.value = ''; $$('nav.index button').forEach(x => { x.classList.toggle('on', x.dataset.f === 'all'); x.setAttribute('aria-pressed', x.dataset.f === 'all'); }); applyFilter(); }
+    if (a.hidden) { filt = 'all'; qi.value = ''; $$('nav.index button').forEach(x => { x.classList.toggle('on', x.dataset.f === 'all'); x.setAttribute('aria-pressed', x.dataset.f === 'all'); }); applyFilter(); writeURL(true); }
     if (!a.hasAttribute('tabindex')) a.setAttribute('tabindex', '-1');
     const go = b => a.scrollIntoView({ block: 'start', behavior: b && !calm.matches ? 'smooth' : 'auto' });
     go(smooth); a.focus({ preventScroll: true });
@@ -5346,7 +5580,7 @@ applyFilter();
     ['sa', 'sb'].forEach((k, i) => { const v = p.get(k); if (v) setSel($('#cmp-t' + 'ab'[i]), v); });
     if (c.length === 3) { const t = $(`#cmp-tabs button[data-scr="${CSS.escape(c[0])}"]`); if (t) t.click(); setSel($('#cmp-a'), c[1]); setSel($('#cmp-b'), c[2]); }
     ['ma', 'mb'].forEach((k, i) => (p.get(k) || '').split('.').forEach(x => { const g = x.charAt(0), sel = $$('.cmpp')[i] && $$('.cmpp')[i].querySelector(`.cmpmix select[data-g="${CSS.escape(g)}"]`); if (sel && x.length > 1) { setSel(sel, x.slice(1)); sel.closest('details').open = true; } }));
-    const tool = p.get('tool'); if (tool && $(`#tools-tabs button[data-tool="${CSS.escape(tool)}"]`)) $('#tools')._show(tool);
+    const tool = p.get('tool'); if (tool && $(`#tools-tabs button[data-tool="${CSS.escape(tool)}"]`)) { $('#tools')._show(tool); if (!location.hash) [0, 120, 450].forEach(t => setTimeout(() => $('#tools').scrollIntoView({ block: 'start' }), t)); }
     applyFilter();
   };
   readURL();
@@ -5388,14 +5622,21 @@ applyFilter();
   });
 
   /* Saved tab: only saved cards (search still narrows them), with an honest empty state */
-  const noresT = $('#nores-t'), NORES = noresT.textContent;
+  const noresT = $('#nores-t'), NORES = noresT.textContent, allB = $('#nores-all');
+  allB.addEventListener('click', () => { filt = 'all'; $$('nav.index button').forEach(x => { x.classList.toggle('on', x.dataset.f === 'all'); x.setAttribute('aria-pressed', x.dataset.f === 'all'); }); applyFilter(); writeURL(); qi.focus(); });
   const base = applyFilter;
   applyFilter = function () {
-    base(); if (filt !== 'saved') { noresT.textContent = NORES; return; }
+    base(); allB.hidden = true; $('#nores-clear').hidden = false;
+    if (filt !== 'saved') { noresT.textContent = NORES; const v = qi.value.trim();
+      if (v && filt !== 'all' && !nores.hidden) { const n = cards.filter(a => score(a, v) > 0).length;
+        if (n) { const b = $(`nav.index button[data-f="${filt}"]`), name = b ? b.firstChild.textContent.trim() : 'this section';
+          noresT.textContent = `Nothing in ${name} matches "${v}". ${n} card${n > 1 ? 's' : ''} in other sections ${n > 1 ? 'do' : 'does'}.`; allB.hidden = false; } }
+      return; }
     const v = qi.value.trim(); let n = 0;
     secs.forEach(s => { if (s.id === 'compare' || s.id === 'tools') { s.hidden = true; return; } let m = 0;
       $$('article.demo', s).forEach(a => { const sc = v ? score(a, v) : 1, ok = saved.has(a.id) && sc > 0; a.hidden = !ok; a.style.order = v && ok ? String(-Math.round(sc * 10)) : ''; if (ok) m++; }); s.hidden = m === 0; n += m; });
     res.textContent = n + ' saved'; nores.hidden = n > 0; syncSearchUi(v, n);
+    $('#nores-clear').hidden = !v;
     noresT.textContent = saved.size ? 'No saved cards match that search.' : 'Nothing saved yet. Press Save on any card to keep it here. Saves stay in this browser.';
   };
   qi.addEventListener('input', () => applyFilter());
@@ -5443,6 +5684,8 @@ applyFilter();
 })();
 
 /* ---------- Header and footer ---------- */
+/* 'Skip to the library' goes to the first section that is showing (a search or section filter can hide Visual styles) */
+document.querySelectorAll('.kh-skip[href="#styles"]').forEach(l => l.addEventListener('click', e => { const t = [...document.querySelectorAll('section.group')].find(s => !s.hidden && s.querySelector('article.demo:not([hidden])')); if (!t || t.id === 'styles') return; e.preventDefault(); t.setAttribute('tabindex', '-1'); t.scrollIntoView(); t.focus({ preventScroll: true }); }));
 (() => {
   const root = document.documentElement, dark = matchMedia('(prefers-color-scheme: dark)'), btn = $('#kh-theme');
   const mode = () => root.getAttribute('data-theme') || (dark.matches ? 'dark' : 'light');
@@ -5477,7 +5720,7 @@ applyFilter();
   savedBtn.addEventListener('click', () => { (navSaved.getAttribute('aria-pressed') === 'true' ? $('nav.index button[data-f="all"]') : navSaved).click(); syncSaved(); if (navSaved.getAttribute('aria-pressed') === 'true') $('#content').scrollIntoView({ block: 'start' }); });
   new MutationObserver(syncSaved).observe($('#saved-n'), { childList: true, characterData: true, subtree: true });
   $$('nav.index button').forEach(b => b.addEventListener('click', () => setTimeout(syncSaved)));
-  note.addEventListener('click', e => { if (!e.target.closest('[data-brief]')) return; $('nav.index button[data-f="tools"]').click(); const t = $('#tools'); t.removeAttribute('data-pick'); t._show('brief'); setTimeout(() => t.scrollIntoView({ block: 'start' })); });
+  note.addEventListener('click', e => { if (!e.target.closest('[data-brief]')) return; $('nav.index button[data-f="tools"]').click(); const t = $('#tools'); t.removeAttribute('data-pick'); t._show('brief'); setTimeout(() => { t.scrollIntoView({ block: 'start' }); const tb = $('#tools-tabs button[data-tool="brief"]'); if (tb) tb.focus({ preventScroll: true }); }); });
   syncSaved();
   // search: clear buttons
   const clear = () => { qi.value = ''; qi.dispatchEvent(new Event('input', { bubbles: true })); qi.focus(); };
@@ -5547,10 +5790,11 @@ applyFilter();
     else if (e.key === 'ArrowUp') { e.preventDefault(); i <= 0 ? btn.focus() : items[i - 1].focus(); } });
   document.addEventListener('keydown', e => { if (e.key === 'Escape' && isOpen()) { e.preventDefault(); close(); } });
   document.addEventListener('click', e => { if (isOpen() && !e.target.closest('.kh-ag')) close(false); });
-  const flash = (it, text) => { const b = $('b', it), was = b.dataset.t || (b.dataset.t = b.textContent); b.textContent = text; setTimeout(() => { b.textContent = was; }, 1400); };
+  btn.parentElement.addEventListener('focusout', e => { if (isOpen() && e.relatedTarget && !btn.parentElement.contains(e.relatedTarget)) close(false); });
+  const flash = (it, text) => { const b = $('b', it), was = b.dataset.t || (b.dataset.t = b.textContent); b.textContent = text; announce(text); setTimeout(() => { b.textContent = was; }, 1400); };
   menu.addEventListener('click', e => { const it = e.target.closest('[data-ag]'); if (!it) return;
     const k = it.dataset.ag;
-    if (k === 'show') { close(false); open(); return; }
+    if (k === 'show') { close(true); open(); return; }
     load().then(t => {
       if (k === 'copy') { try { navigator.clipboard.writeText(t).then(() => { flash(it, 'Copied'); setTimeout(() => close(), 1100); }, () => flash(it, 'Copy failed, use Download')); } catch (_) { flash(it, 'Copy failed, use Download'); } }
       if (k === 'skill') { const a = document.createElement('a'); a.href = '/kindofui-skill.zip'; a.download = 'kindofui-skill.zip'; document.body.appendChild(a); a.click(); a.remove(); flash(it, 'Downloaded'); setTimeout(() => close(), 1100); return; }
