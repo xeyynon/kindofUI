@@ -9,7 +9,7 @@ Every task has some complexity that nobody can remove. The question is who handl
 - **Good for:** Complexity moved into defaults and automation
 - **Watch out:** Too little control for experts
 - **Based on:** Larry Tesler, about 1984, Law of Conservation of Complexity
-- **Browser support:** Works in all major browsers (Baseline Widely available): they support every web feature checked in this code.
+- **Browser support:** Works in all major browsers (Baseline Widely available). Browsers support every web feature that the site found in this code.
 
 ## Prompt for an AI assistant
 
@@ -19,7 +19,7 @@ What it is: Every task has some complexity that nobody can remove. The question 
 Good for: Complexity moved into defaults and automation.
 Watch out: Too little control for experts.
 Based on: Larry Tesler, about 1984, Law of Conservation of Complexity
-Browser support: Works in all major browsers (Baseline Widely available): they support every web feature checked in this code.
+Browser support: Works in all major browsers (Baseline Widely available). Browsers support every web feature that the site found in this code.
 
 For each screen or component I share:
 1. Point to each exact place where it breaks this law. Say why it matters to the user.
@@ -27,7 +27,7 @@ For each screen or component I share:
 3. When I tell you, apply the fixes in code. Keep my existing styles.
 4. Tell me how to check the result, for example with a quick user test or a measurement.
 
-The kindofui example below shows the law in a small working demo.
+The kindofui code below is a small working demo of the law.
 
 ## Code
 

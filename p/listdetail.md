@@ -9,7 +9,7 @@ A list on one side and the selected item's full content on the other.
 - **Good for:** Email, chat, files, settings on wide screens
 - **Watch out:** Phones, unless list and detail become separate screens
 - **Seen in:** Gmail, Outlook, Apple Mail, Finder
-- **Browser support:** Works in all major browsers (Baseline Widely available): they support every web feature checked in this code.
+- **Browser support:** Works in all major browsers (Baseline Widely available). Browsers support every web feature that the site found in this code.
 
 ## Prompt for an AI assistant
 
@@ -19,7 +19,7 @@ What it is: A list on one side and the selected item's full content on the other
 Good for: Email, chat, files, settings on wide screens.
 Watch out: Phones, unless list and detail become separate screens.
 Seen in: Gmail, Outlook, Apple Mail, Finder
-Browser support: Works in all major browsers (Baseline Widely available): they support every web feature checked in this code.
+Browser support: Works in all major browsers (Baseline Widely available). Browsers support every web feature that the site found in this code.
 
 Requirements:
 1. Match my existing stack, components and design tokens. If I have none, use semantic HTML, CSS and a little vanilla JavaScript.

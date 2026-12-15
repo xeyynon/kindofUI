@@ -9,7 +9,7 @@ These are Jakob Nielsen's ten rules of thumb for usable interfaces. Teams use th
 - **Good for:** Quick heuristic reviews of any interface
 - **Watch out:** Heuristic reviews instead of tests with real users
 - **Based on:** Nielsen and Molich, 1990, Heuristic evaluation of user interfaces; Nielsen, 1994
-- **Browser support:** Works in all major browsers (Baseline Widely available): they support every web feature checked in this code.
+- **Browser support:** Works in all major browsers (Baseline Widely available). Browsers support every web feature that the site found in this code.
 
 ## Prompt for an AI assistant
 
@@ -19,7 +19,7 @@ What it is: These are Jakob Nielsen's ten rules of thumb for usable interfaces. 
 Good for: Quick heuristic reviews of any interface.
 Watch out: Heuristic reviews instead of tests with real users.
 Based on: Nielsen and Molich, 1990, Heuristic evaluation of user interfaces; Nielsen, 1994
-Browser support: Works in all major browsers (Baseline Widely available): they support every web feature checked in this code.
+Browser support: Works in all major browsers (Baseline Widely available). Browsers support every web feature that the site found in this code.
 
 For each screen or component I share:
 1. Point to each exact place where it breaks this law. Say why it matters to the user.
@@ -27,7 +27,7 @@ For each screen or component I share:
 3. When I tell you, apply the fixes in code. Keep my existing styles.
 4. Tell me how to check the result, for example with a quick user test or a measurement.
 
-The kindofui example below shows the law in a small working demo.
+The kindofui code below is a small working demo of the law.
 
 ## Code
 

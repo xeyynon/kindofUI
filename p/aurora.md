@@ -7,9 +7,9 @@ Visual styles · kindofui build 1016 · Live demo: https://kindofui.vercel.app/#
 Large, heavily blurred color blobs that slowly drift behind the content, like northern lights.
 
 - **Good for:** Landing page heroes and launch moments
-- **Watch out:** Behind dense text. Also respect reduced motion
+- **Watch out:** Dense text on top of it, and motion that ignores the reduced motion setting
 - **Seen in:** Stripe, Vercel, Linear, Arc browser
-- **Browser support:** Works in all major browsers (Baseline Widely available): they support every web feature checked in this code.
+- **Browser support:** Works in all major browsers (Baseline Widely available). Browsers support every web feature that the site found in this code.
 
 ## Prompt for an AI assistant
 
@@ -17,9 +17,9 @@ Design this interface in the Aurora / mesh gradient visual style.
 
 What it is: Large, heavily blurred color blobs that slowly drift behind the content, like northern lights.
 Good for: Landing page heroes and launch moments.
-Watch out: Behind dense text. Also respect reduced motion.
+Watch out: Dense text on top of it, and motion that ignores the reduced motion setting.
 Seen in: Stripe, Vercel, Linear, Arc browser
-Browser support: Works in all major browsers (Baseline Widely available): they support every web feature checked in this code.
+Browser support: Works in all major browsers (Baseline Widely available). Browsers support every web feature that the site found in this code.
 
 Requirements:
 1. Match my existing stack, components and design tokens. If I have none, use semantic HTML, CSS and a little vanilla JavaScript.

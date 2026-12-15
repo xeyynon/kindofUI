@@ -10,7 +10,7 @@ Suggestions appear as you type, with the matching letters highlighted and keyboa
 - **Good for:** Cities, addresses, products, people
 - **Watch out:** Fields with few options, where a select is better
 - **Seen in:** Google Maps, food delivery address fields, Uber
-- **Browser support:** Works in all major browsers (Baseline Widely available): they support every web feature checked in this code.
+- **Browser support:** Works in all major browsers (Baseline Widely available). Browsers support every web feature that the site found in this code.
 
 ## Prompt for an AI assistant
 
@@ -21,7 +21,7 @@ Also called: typeahead, combobox
 Good for: Cities, addresses, products, people.
 Watch out: Fields with few options, where a select is better.
 Seen in: Google Maps, food delivery address fields, Uber
-Browser support: Works in all major browsers (Baseline Widely available): they support every web feature checked in this code.
+Browser support: Works in all major browsers (Baseline Widely available). Browsers support every web feature that the site found in this code.
 
 Requirements:
 1. Match my existing stack, components and design tokens. If I have none, use semantic HTML, CSS and a little vanilla JavaScript.

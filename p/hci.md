@@ -9,7 +9,7 @@ HCI studies how people perceive, think and act when they use computers. It turns
 - **Good for:** Reasons why users get stuck, and fixes based on evidence
 - **Watch out:** Principles used as rules without tests with real users
 - **Seen in:** Don Norman's "The Design of Everyday Things", Apple HIG and Material guidelines, usability labs and ACM SIGCHI research
-- **Browser support:** Works in all major browsers (Baseline Widely available): they support every web feature checked in this code.
+- **Browser support:** Works in all major browsers (Baseline Widely available). Browsers support every web feature that the site found in this code.
 
 ## Prompt for an AI assistant
 
@@ -19,7 +19,7 @@ What it is: HCI studies how people perceive, think and act when they use compute
 Good for: Reasons why users get stuck, and fixes based on evidence.
 Watch out: Principles used as rules without tests with real users.
 Seen in: Don Norman's "The Design of Everyday Things", Apple HIG and Material guidelines, usability labs and ACM SIGCHI research
-Browser support: Works in all major browsers (Baseline Widely available): they support every web feature checked in this code.
+Browser support: Works in all major browsers (Baseline Widely available). Browsers support every web feature that the site found in this code.
 
 Steps:
 1. Ask me the few questions you need about my product and users first.
@@ -27,7 +27,7 @@ Steps:
 3. Make the outputs of the method (for example notes, a table or a checklist) in plain text I can share.
 4. Tell me what to do next and how I can know that it worked.
 
-The kindofui example below shows the method in a small working demo.
+The kindofui code below is a small working demo of the method.
 
 ## Code
 

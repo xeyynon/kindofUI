@@ -10,7 +10,7 @@ People drag a list down past the top and release it to load new items. A spinner
 - **Good for:** Feeds and inboxes on mobile
 - **Watch out:** Desktop, or content that updates by itself
 - **Seen in:** Instagram, Gmail mobile, X, most feeds
-- **Browser support:** Works in all major browsers (Baseline Widely available): they support every web feature checked in this code.
+- **Browser support:** Works in all major browsers (Baseline Widely available). Browsers support every web feature that the site found in this code.
 
 ## Prompt for an AI assistant
 
@@ -21,7 +21,7 @@ Also called: swipe to refresh
 Good for: Feeds and inboxes on mobile.
 Watch out: Desktop, or content that updates by itself.
 Seen in: Instagram, Gmail mobile, X, most feeds
-Browser support: Works in all major browsers (Baseline Widely available): they support every web feature checked in this code.
+Browser support: Works in all major browsers (Baseline Widely available). Browsers support every web feature that the site found in this code.
 
 Requirements:
 1. Match my existing stack, components and design tokens. If I have none, use semantic HTML, CSS and a little vanilla JavaScript.

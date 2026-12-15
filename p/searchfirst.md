@@ -7,9 +7,9 @@ Navigation · kindofui build 1016 · Live demo: https://kindofui.vercel.app/#sea
 A big search box is the main way to navigate, with recent searches and live suggestions.
 
 - **Good for:** Large catalogs: recipes, products, help centers
-- **Watch out:** Small sites where people find things faster if they browse
+- **Watch out:** Small sites, where people browse faster than they search
 - **Seen in:** Google, Airbnb, Spotlight, recipe and help sites
-- **Browser support:** Works in all major browsers (Baseline Widely available): they support every web feature checked in this code.
+- **Browser support:** Works in all major browsers (Baseline Widely available). Browsers support every web feature that the site found in this code.
 
 ## Prompt for an AI assistant
 
@@ -17,9 +17,9 @@ Build this navigation pattern for my app: Search-first navigation.
 
 What it is: A big search box is the main way to navigate, with recent searches and live suggestions.
 Good for: Large catalogs: recipes, products, help centers.
-Watch out: Small sites where people find things faster if they browse.
+Watch out: Small sites, where people browse faster than they search.
 Seen in: Google, Airbnb, Spotlight, recipe and help sites
-Browser support: Works in all major browsers (Baseline Widely available): they support every web feature checked in this code.
+Browser support: Works in all major browsers (Baseline Widely available). Browsers support every web feature that the site found in this code.
 
 Requirements:
 1. Match my existing stack, components and design tokens. If I have none, use semantic HTML, CSS and a little vanilla JavaScript.

@@ -7,7 +7,7 @@ Visual styles · kindofui build 1016 · Live demo: https://kindofui.vercel.app/#
 Frosted, semi-transparent panels that blur what sits behind them, with a thin light border. It needs a colorful background to work.
 
 - **Good for:** Overlays and controls over rich photos or gradients
-- **Watch out:** Plain backgrounds and text-heavy screens. Check contrast
+- **Watch out:** Plain backgrounds, text-heavy screens and text with too little contrast
 - **Seen in:** visionOS, iOS Control Center, Windows 11 Acrylic
 - **Browser support:** backdrop-filter (since Sep 2024) is fine in current major browsers but not older ones (Baseline Newly available).
 
@@ -17,7 +17,7 @@ Design this interface in the Glassmorphism visual style.
 
 What it is: Frosted, semi-transparent panels that blur what sits behind them, with a thin light border. It needs a colorful background to work.
 Good for: Overlays and controls over rich photos or gradients.
-Watch out: Plain backgrounds and text-heavy screens. Check contrast.
+Watch out: Plain backgrounds, text-heavy screens and text with too little contrast.
 Seen in: visionOS, iOS Control Center, Windows 11 Acrylic
 Browser support: backdrop-filter (since Sep 2024) is fine in current major browsers but not older ones (Baseline Newly available).
 

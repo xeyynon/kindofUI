@@ -7,9 +7,9 @@ Visual styles · kindofui build 1016 · Live demo: https://kindofui.vercel.app/#
 Elements look pushed out of, or pressed into, the same-colored surface. One light and one dark shadow make the effect. Low contrast makes it hard to use for real products.
 
 - **Good for:** Concepts, small widgets, a few toggles
-- **Watch out:** Real products: low contrast fails accessibility
+- **Watch out:** Real products, where low contrast fails accessibility
 - **Seen in:** Dribbble concepts, smart-home and calculator apps
-- **Browser support:** Works in all major browsers (Baseline Widely available): they support every web feature checked in this code.
+- **Browser support:** Works in all major browsers (Baseline Widely available). Browsers support every web feature that the site found in this code.
 
 ## Prompt for an AI assistant
 
@@ -17,9 +17,9 @@ Design this interface in the Neumorphism visual style.
 
 What it is: Elements look pushed out of, or pressed into, the same-colored surface. One light and one dark shadow make the effect. Low contrast makes it hard to use for real products.
 Good for: Concepts, small widgets, a few toggles.
-Watch out: Real products: low contrast fails accessibility.
+Watch out: Real products, where low contrast fails accessibility.
 Seen in: Dribbble concepts, smart-home and calculator apps
-Browser support: Works in all major browsers (Baseline Widely available): they support every web feature checked in this code.
+Browser support: Works in all major browsers (Baseline Widely available). Browsers support every web feature that the site found in this code.
 
 Requirements:
 1. Match my existing stack, components and design tokens. If I have none, use semantic HTML, CSS and a little vanilla JavaScript.

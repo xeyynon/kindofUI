@@ -9,7 +9,7 @@ A photo reduced to just two colors, one for shadows and one for highlights, ofte
 - **Good for:** Hero images, campaigns, year-in-review stories
 - **Watch out:** Product photos where true color matters
 - **Seen in:** Spotify's brand photography (2015 identity)
-- **Browser support:** Works in all major browsers (Baseline Widely available): they support every web feature checked in this code.
+- **Browser support:** Works in all major browsers (Baseline Widely available). Browsers support every web feature that the site found in this code.
 
 ## Prompt for an AI assistant
 
@@ -19,7 +19,7 @@ What it is: A photo reduced to just two colors, one for shadows and one for high
 Good for: Hero images, campaigns, year-in-review stories.
 Watch out: Product photos where true color matters.
 Seen in: Spotify's brand photography (2015 identity)
-Browser support: Works in all major browsers (Baseline Widely available): they support every web feature checked in this code.
+Browser support: Works in all major browsers (Baseline Widely available). Browsers support every web feature that the site found in this code.
 
 Requirements:
 1. Match my existing stack, components and design tokens. If I have none, use semantic HTML, CSS and a little vanilla JavaScript.

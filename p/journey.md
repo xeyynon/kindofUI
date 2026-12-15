@@ -7,9 +7,9 @@ Process and methods · kindofui build 1016 · Live demo: https://kindofui.vercel
 A journey map shows the stages a person goes through. For each stage, it shows what they do and feel, where it hurts, and ideas to fix it.
 
 - **Good for:** Pain points across the whole experience
-- **Watch out:** A map made without interviews with users
+- **Watch out:** A map made without conversations with users
 - **Seen in:** service design at banks, airlines and SaaS teams
-- **Browser support:** Works in all major browsers (Baseline Widely available): they support every web feature checked in this code.
+- **Browser support:** Works in all major browsers (Baseline Widely available). Browsers support every web feature that the site found in this code.
 
 ## Prompt for an AI assistant
 
@@ -17,9 +17,9 @@ Help me use Customer journey map on my project.
 
 What it is: A journey map shows the stages a person goes through. For each stage, it shows what they do and feel, where it hurts, and ideas to fix it.
 Good for: Pain points across the whole experience.
-Watch out: A map made without interviews with users.
+Watch out: A map made without conversations with users.
 Seen in: service design at banks, airlines and SaaS teams
-Browser support: Works in all major browsers (Baseline Widely available): they support every web feature checked in this code.
+Browser support: Works in all major browsers (Baseline Widely available). Browsers support every web feature that the site found in this code.
 
 Steps:
 1. Ask me the few questions you need about my product and users first.
@@ -27,7 +27,7 @@ Steps:
 3. Make the outputs of the method (for example notes, a table or a checklist) in plain text I can share.
 4. Tell me what to do next and how I can know that it worked.
 
-The kindofui example below shows the method in a small working demo.
+The kindofui code below is a small working demo of the method.
 
 ## Code
 

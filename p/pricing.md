@@ -9,7 +9,7 @@ Plans side by side with the recommended one raised and highlighted.
 - **Good for:** A quick comparison of 2 to 4 plans
 - **Watch out:** More than four plans, or hidden fees
 - **Seen in:** Notion, Slack, Linear
-- **Browser support:** Works in all major browsers (Baseline Widely available): they support every web feature checked in this code.
+- **Browser support:** Works in all major browsers (Baseline Widely available). Browsers support every web feature that the site found in this code.
 
 ## Prompt for an AI assistant
 
@@ -19,7 +19,7 @@ What it is: Plans side by side with the recommended one raised and highlighted.
 Good for: A quick comparison of 2 to 4 plans.
 Watch out: More than four plans, or hidden fees.
 Seen in: Notion, Slack, Linear
-Browser support: Works in all major browsers (Baseline Widely available): they support every web feature checked in this code.
+Browser support: Works in all major browsers (Baseline Widely available). Browsers support every web feature that the site found in this code.
 
 Requirements:
 1. Match my existing stack, components and design tokens. If I have none, use semantic HTML, CSS and a little vanilla JavaScript.

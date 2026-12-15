@@ -9,7 +9,7 @@ Checkboxes narrow a list by several attributes at once, with a live result count
 - **Good for:** Large catalogs and search results
 - **Watch out:** Small lists that fit on one screen
 - **Seen in:** Amazon, Flipkart, Myntra, Airbnb
-- **Browser support:** Works in all major browsers (Baseline Widely available): they support every web feature checked in this code.
+- **Browser support:** Works in all major browsers (Baseline Widely available). Browsers support every web feature that the site found in this code.
 
 ## Prompt for an AI assistant
 
@@ -19,7 +19,7 @@ What it is: Checkboxes narrow a list by several attributes at once, with a live 
 Good for: Large catalogs and search results.
 Watch out: Small lists that fit on one screen.
 Seen in: Amazon, Flipkart, Myntra, Airbnb
-Browser support: Works in all major browsers (Baseline Widely available): they support every web feature checked in this code.
+Browser support: Works in all major browsers (Baseline Widely available). Browsers support every web feature that the site found in this code.
 
 Requirements:
 1. Match my existing stack, components and design tokens. If I have none, use semantic HTML, CSS and a little vanilla JavaScript.

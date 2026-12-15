@@ -6,20 +6,20 @@ Components and UX patterns · kindofui build 1016 · Live demo: https://kindofui
 
 Make Pay and Submit safe to click twice. Show the pressed state at once. Ignore repeat clicks while the request runs. Let the server drop duplicates with an idempotency key. Without these steps, slow networks and double-click habits create two orders and two charges.
 
-- **Good for:** Payments, orders, sent messages, new records
-- **Watch out:** Click blocks in the browser alone, with no dedupe on the server
+- **Good for:** Payments, orders, messages that people send, new records
+- **Watch out:** A click block in the browser alone, with no check for duplicates on the server
 - **Seen in:** Stripe API (idempotency keys), GOV.UK Design System (prevent double click)
-- **Browser support:** Works in all major browsers (Baseline Widely available): they support every web feature checked in this code.
+- **Browser support:** Works in all major browsers (Baseline Widely available). Browsers support every web feature that the site found in this code.
 
 ## Prompt for an AI assistant
 
 Build this UI pattern for my app: Double-submit protection.
 
 What it is: Make Pay and Submit safe to click twice. Show the pressed state at once. Ignore repeat clicks while the request runs. Let the server drop duplicates with an idempotency key. Without these steps, slow networks and double-click habits create two orders and two charges.
-Good for: Payments, orders, sent messages, new records.
-Watch out: Click blocks in the browser alone, with no dedupe on the server.
+Good for: Payments, orders, messages that people send, new records.
+Watch out: A click block in the browser alone, with no check for duplicates on the server.
 Seen in: Stripe API (idempotency keys), GOV.UK Design System (prevent double click)
-Browser support: Works in all major browsers (Baseline Widely available): they support every web feature checked in this code.
+Browser support: Works in all major browsers (Baseline Widely available). Browsers support every web feature that the site found in this code.
 
 Requirements:
 1. Match my existing stack, components and design tokens. If I have none, use semantic HTML, CSS and a little vanilla JavaScript.

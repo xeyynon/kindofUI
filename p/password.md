@@ -7,9 +7,9 @@ Components and UX patterns · kindofui build 1016 · Live demo: https://kindofui
 Show the rules before people type. Tick each rule live when the password meets it. Offer a show password button. Let paste and password managers work. Skip rules like "one capital and one symbol".
 
 - **Good for:** Sign up, password change, any new credential
-- **Watch out:** Blocked paste or forced symbol rules
+- **Watch out:** Paste that the site blocks, or forced symbol rules
 - **Based on:** NIST SP 800-63B (no composition rules, allow paste, offer show password); NN/g on password creation (2015); Baymard on password rules (2022)
-- **Browser support:** Works in all major browsers (Baseline Widely available): they support every web feature checked in this code.
+- **Browser support:** Works in all major browsers (Baseline Widely available). Browsers support every web feature that the site found in this code.
 
 ## Prompt for an AI assistant
 
@@ -17,9 +17,9 @@ Build this UI pattern for my app: Password field done right.
 
 What it is: Show the rules before people type. Tick each rule live when the password meets it. Offer a show password button. Let paste and password managers work. Skip rules like "one capital and one symbol".
 Good for: Sign up, password change, any new credential.
-Watch out: Blocked paste or forced symbol rules.
+Watch out: Paste that the site blocks, or forced symbol rules.
 Based on: NIST SP 800-63B (no composition rules, allow paste, offer show password); NN/g on password creation (2015); Baymard on password rules (2022)
-Browser support: Works in all major browsers (Baseline Widely available): they support every web feature checked in this code.
+Browser support: Works in all major browsers (Baseline Widely available). Browsers support every web feature that the site found in this code.
 
 Requirements:
 1. Match my existing stack, components and design tokens. If I have none, use semantic HTML, CSS and a little vanilla JavaScript.

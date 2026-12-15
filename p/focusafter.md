@@ -7,9 +7,9 @@ Accessibility and motion · kindofui build 1016 · Live demo: https://kindofui.v
 After a delete, a closed dialog or a new view, put keyboard focus in a sensible place. Good places are the next item or the button that opened the dialog. When focus goes to the page itself, keyboard and screen reader users land at the top again.
 
 - **Good for:** Deletes, dialogs, inline edits and single-page apps
-- **Watch out:** Focus that moves on every update. Move it only after the person acts
+- **Watch out:** Focus that moves on every update, instead of only after the person acts
 - **Based on:** WAI-ARIA Authoring Practices, modal dialog pattern; Gatsby and Fable user testing of client-side routing (2019)
-- **Browser support:** Works in all major browsers (Baseline Widely available): they support every web feature checked in this code.
+- **Browser support:** Works in all major browsers (Baseline Widely available). Browsers support every web feature that the site found in this code.
 
 ## Prompt for an AI assistant
 
@@ -17,9 +17,9 @@ Make my UI follow this accessibility and motion practice: Focus after actions.
 
 What it is: After a delete, a closed dialog or a new view, put keyboard focus in a sensible place. Good places are the next item or the button that opened the dialog. When focus goes to the page itself, keyboard and screen reader users land at the top again.
 Good for: Deletes, dialogs, inline edits and single-page apps.
-Watch out: Focus that moves on every update. Move it only after the person acts.
+Watch out: Focus that moves on every update, instead of only after the person acts.
 Based on: WAI-ARIA Authoring Practices, modal dialog pattern; Gatsby and Fable user testing of client-side routing (2019)
-Browser support: Works in all major browsers (Baseline Widely available): they support every web feature checked in this code.
+Browser support: Works in all major browsers (Baseline Widely available). Browsers support every web feature that the site found in this code.
 
 Steps:
 1. Audit every page and component that I share against this practice. List each problem with its element.
@@ -27,7 +27,7 @@ Steps:
 3. Follow WCAG 2.2 AA. For each fix, say which success criterion it covers.
 4. Tell me how to test it myself: keyboard only, a screen reader, 200% zoom and reduced motion.
 
-The kindofui example below shows the practice in a small working demo.
+The kindofui code below is a small working demo of the practice.
 
 ## Code
 

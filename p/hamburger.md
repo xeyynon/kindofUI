@@ -10,7 +10,7 @@ Three lines that open a hidden menu. This saves space on small screens.
 - **Good for:** Secondary links on small screens
 - **Watch out:** Main sections hidden on desktop
 - **Seen in:** mobile websites, Gmail mobile, many apps
-- **Browser support:** Works in all major browsers (Baseline Widely available): they support every web feature checked in this code.
+- **Browser support:** Works in all major browsers (Baseline Widely available). Browsers support every web feature that the site found in this code.
 
 ## Prompt for an AI assistant
 
@@ -21,7 +21,7 @@ Also called: burger menu
 Good for: Secondary links on small screens.
 Watch out: Main sections hidden on desktop.
 Seen in: mobile websites, Gmail mobile, many apps
-Browser support: Works in all major browsers (Baseline Widely available): they support every web feature checked in this code.
+Browser support: Works in all major browsers (Baseline Widely available). Browsers support every web feature that the site found in this code.
 
 Requirements:
 1. Match my existing stack, components and design tokens. If I have none, use semantic HTML, CSS and a little vanilla JavaScript.

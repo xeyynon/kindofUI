@@ -9,7 +9,7 @@ Put errors and results next to where the person acted. Keep them on screen until
 - **Good for:** Save results, form errors, anything people must act on
 - **Watch out:** Toasts for errors or anything that cannot be undone
 - **Based on:** NN/g on indicators, validations and notifications (2024); WCAG 2.2 Status Messages (4.1.3) and Timing Adjustable (2.2.1); GitHub Primer's saving pattern
-- **Browser support:** Works in all major browsers (Baseline Widely available): they support every web feature checked in this code.
+- **Browser support:** Works in all major browsers (Baseline Widely available). Browsers support every web feature that the site found in this code.
 
 ## Prompt for an AI assistant
 
@@ -19,7 +19,7 @@ What it is: Put errors and results next to where the person acted. Keep them on 
 Good for: Save results, form errors, anything people must act on.
 Watch out: Toasts for errors or anything that cannot be undone.
 Based on: NN/g on indicators, validations and notifications (2024); WCAG 2.2 Status Messages (4.1.3) and Timing Adjustable (2.2.1); GitHub Primer's saving pattern
-Browser support: Works in all major browsers (Baseline Widely available): they support every web feature checked in this code.
+Browser support: Works in all major browsers (Baseline Widely available). Browsers support every web feature that the site found in this code.
 
 Requirements:
 1. Match my existing stack, components and design tokens. If I have none, use semantic HTML, CSS and a little vanilla JavaScript.

@@ -7,9 +7,9 @@ UX laws · kindofui build 1016 · Live demo: https://kindofui.vercel.app/#miller
 Short-term memory holds only a handful of items. Miller said about 7, and later work says about 4. Break long numbers and lists into small groups.
 
 - **Good for:** Phone and card numbers, codes, long lists
-- **Watch out:** The number 7 as a hard rule. Just chunk and group
+- **Watch out:** The number 7 as a hard rule, instead of simple chunks and groups
 - **Based on:** George Miller, 1956, The magical number seven; Nelson Cowan, 2001, The magical number 4
-- **Browser support:** Works in all major browsers (Baseline Widely available): they support every web feature checked in this code.
+- **Browser support:** Works in all major browsers (Baseline Widely available). Browsers support every web feature that the site found in this code.
 
 ## Prompt for an AI assistant
 
@@ -17,9 +17,9 @@ Review my UI against Miller's law (chunking).
 
 What it is: Short-term memory holds only a handful of items. Miller said about 7, and later work says about 4. Break long numbers and lists into small groups.
 Good for: Phone and card numbers, codes, long lists.
-Watch out: The number 7 as a hard rule. Just chunk and group.
+Watch out: The number 7 as a hard rule, instead of simple chunks and groups.
 Based on: George Miller, 1956, The magical number seven; Nelson Cowan, 2001, The magical number 4
-Browser support: Works in all major browsers (Baseline Widely available): they support every web feature checked in this code.
+Browser support: Works in all major browsers (Baseline Widely available). Browsers support every web feature that the site found in this code.
 
 For each screen or component I share:
 1. Point to each exact place where it breaks this law. Say why it matters to the user.
@@ -27,7 +27,7 @@ For each screen or component I share:
 3. When I tell you, apply the fixes in code. Keep my existing styles.
 4. Tell me how to check the result, for example with a quick user test or a measurement.
 
-The kindofui example below shows the law in a small working demo.
+The kindofui code below is a small working demo of the law.
 
 ## Code
 

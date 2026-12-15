@@ -7,9 +7,9 @@ Components and UX patterns · kindofui build 1016 · Live demo: https://kindofui
 Give images, ads, banners and anything that loads late a fixed slot, so the page never jumps. A jump right before a tap sends the finger to the wrong button.
 
 - **Good for:** Feeds, product pages, anything with images, ads or banners
-- **Watch out:** A slot of the wrong size still makes the page move
+- **Watch out:** A slot of the wrong size, which still makes the page move
 - **Based on:** web.dev Cumulative Layout Shift (good is 0.1 or less, poor above 0.25)
-- **Browser support:** Works in all major browsers (Baseline Widely available): they support every web feature checked in this code.
+- **Browser support:** Works in all major browsers (Baseline Widely available). Browsers support every web feature that the site found in this code.
 
 ## Prompt for an AI assistant
 
@@ -17,9 +17,9 @@ Build this UI pattern for my app: Reserve space (no layout shift).
 
 What it is: Give images, ads, banners and anything that loads late a fixed slot, so the page never jumps. A jump right before a tap sends the finger to the wrong button.
 Good for: Feeds, product pages, anything with images, ads or banners.
-Watch out: A slot of the wrong size still makes the page move.
+Watch out: A slot of the wrong size, which still makes the page move.
 Based on: web.dev Cumulative Layout Shift (good is 0.1 or less, poor above 0.25)
-Browser support: Works in all major browsers (Baseline Widely available): they support every web feature checked in this code.
+Browser support: Works in all major browsers (Baseline Widely available). Browsers support every web feature that the site found in this code.
 
 Requirements:
 1. Match my existing stack, components and design tokens. If I have none, use semantic HTML, CSS and a little vanilla JavaScript.

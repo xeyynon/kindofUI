@@ -9,7 +9,7 @@ Pink and teal sunsets, striped suns, checkerboard floors, wide-spaced letters an
 - **Good for:** Music, art projects, nostalgia campaigns
 - **Watch out:** Anything that must feel trustworthy
 - **Seen in:** Macintosh Plus's Floral Shoppe, Eccojams Vol. 1, MTV's 2015 on-air look
-- **Browser support:** Works in all major browsers (Baseline Widely available): they support every web feature checked in this code.
+- **Browser support:** Works in all major browsers (Baseline Widely available). Browsers support every web feature that the site found in this code.
 
 ## Prompt for an AI assistant
 
@@ -19,7 +19,7 @@ What it is: Pink and teal sunsets, striped suns, checkerboard floors, wide-space
 Good for: Music, art projects, nostalgia campaigns.
 Watch out: Anything that must feel trustworthy.
 Seen in: Macintosh Plus's Floral Shoppe, Eccojams Vol. 1, MTV's 2015 on-air look
-Browser support: Works in all major browsers (Baseline Widely available): they support every web feature checked in this code.
+Browser support: Works in all major browsers (Baseline Widely available). Browsers support every web feature that the site found in this code.
 
 Requirements:
 1. Match my existing stack, components and design tokens. If I have none, use semantic HTML, CSS and a little vanilla JavaScript.

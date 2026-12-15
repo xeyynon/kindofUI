@@ -9,7 +9,7 @@ People expect Back to undo what looks like a new page: a photo opened full scree
 - **Good for:** Photo viewers, filters, multi-step flows, single-page apps
 - **Watch out:** History entries for tiny toggles, which make Back feel stuck
 - **Based on:** Baymard on Back button expectations (2020): 59% of e-commerce sites break at least one; 37% get overlays wrong
-- **Browser support:** Works in all major browsers (Baseline Widely available): they support every web feature checked in this code.
+- **Browser support:** Works in all major browsers (Baseline Widely available). Browsers support every web feature that the site found in this code.
 
 ## Prompt for an AI assistant
 
@@ -19,7 +19,7 @@ What it is: People expect Back to undo what looks like a new page: a photo opene
 Good for: Photo viewers, filters, multi-step flows, single-page apps.
 Watch out: History entries for tiny toggles, which make Back feel stuck.
 Based on: Baymard on Back button expectations (2020): 59% of e-commerce sites break at least one; 37% get overlays wrong
-Browser support: Works in all major browsers (Baseline Widely available): they support every web feature checked in this code.
+Browser support: Works in all major browsers (Baseline Widely available). Browsers support every web feature that the site found in this code.
 
 Requirements:
 1. Match my existing stack, components and design tokens. If I have none, use semantic HTML, CSS and a little vanilla JavaScript.

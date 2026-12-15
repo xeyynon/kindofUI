@@ -10,7 +10,7 @@ A vertical panel on the left that lists sections or channels. It is good when th
 - **Good for:** Apps with many sections or channels
 - **Watch out:** Simple sites with only a few pages
 - **Seen in:** Slack, Discord, Notion, Gmail desktop
-- **Browser support:** Works in all major browsers (Baseline Widely available): they support every web feature checked in this code.
+- **Browser support:** Works in all major browsers (Baseline Widely available). Browsers support every web feature that the site found in this code.
 
 ## Prompt for an AI assistant
 
@@ -21,7 +21,7 @@ Also called: side navigation, navigation drawer
 Good for: Apps with many sections or channels.
 Watch out: Simple sites with only a few pages.
 Seen in: Slack, Discord, Notion, Gmail desktop
-Browser support: Works in all major browsers (Baseline Widely available): they support every web feature checked in this code.
+Browser support: Works in all major browsers (Baseline Widely available). Browsers support every web feature that the site found in this code.
 
 Requirements:
 1. Match my existing stack, components and design tokens. If I have none, use semantic HTML, CSS and a little vanilla JavaScript.

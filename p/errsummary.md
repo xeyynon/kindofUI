@@ -7,9 +7,9 @@ Components and UX patterns · kindofui build 1016 · Live demo: https://kindofui
 When a form fails, a box at the top lists every problem. Each problem links to its field, and keyboard focus moves to the box. People no longer miss errors further down a long form. Screen reader users also learn that the submission failed.
 
 - **Good for:** Long forms, checkout, government and business forms
-- **Watch out:** Summary wording must match the messages at the fields
+- **Watch out:** Summary wording that does not match the messages at the fields
 - **Seen in:** GOV.UK services (GOV.UK Design System)
-- **Browser support:** Works in all major browsers (Baseline Widely available): they support every web feature checked in this code.
+- **Browser support:** Works in all major browsers (Baseline Widely available). Browsers support every web feature that the site found in this code.
 
 ## Prompt for an AI assistant
 
@@ -17,9 +17,9 @@ Build this UI pattern for my app: Error summary on submit.
 
 What it is: When a form fails, a box at the top lists every problem. Each problem links to its field, and keyboard focus moves to the box. People no longer miss errors further down a long form. Screen reader users also learn that the submission failed.
 Good for: Long forms, checkout, government and business forms.
-Watch out: Summary wording must match the messages at the fields.
+Watch out: Summary wording that does not match the messages at the fields.
 Seen in: GOV.UK services (GOV.UK Design System)
-Browser support: Works in all major browsers (Baseline Widely available): they support every web feature checked in this code.
+Browser support: Works in all major browsers (Baseline Widely available). Browsers support every web feature that the site found in this code.
 
 Requirements:
 1. Match my existing stack, components and design tokens. If I have none, use semantic HTML, CSS and a little vanilla JavaScript.

@@ -6,20 +6,20 @@ Visual styles · kindofui build 1016 · Live demo: https://kindofui.vercel.app/#
 
 Grey paper, black serif text, no color and no animation. Calm, readable and easy on the eyes.
 
-- **Good for:** E-reader apps, focus modes, low-power devices
+- **Good for:** Reading apps, focus modes, low-power devices
 - **Watch out:** Animated or color-coded interfaces
 - **Seen in:** Kindle, Kobo, reading and focus modes
-- **Browser support:** Works in all major browsers (Baseline Widely available): they support every web feature checked in this code.
+- **Browser support:** Works in all major browsers (Baseline Widely available). Browsers support every web feature that the site found in this code.
 
 ## Prompt for an AI assistant
 
 Design this interface in the E-ink / paper visual style.
 
 What it is: Grey paper, black serif text, no color and no animation. Calm, readable and easy on the eyes.
-Good for: E-reader apps, focus modes, low-power devices.
+Good for: Reading apps, focus modes, low-power devices.
 Watch out: Animated or color-coded interfaces.
 Seen in: Kindle, Kobo, reading and focus modes
-Browser support: Works in all major browsers (Baseline Widely available): they support every web feature checked in this code.
+Browser support: Works in all major browsers (Baseline Widely available). Browsers support every web feature that the site found in this code.
 
 Requirements:
 1. Match my existing stack, components and design tokens. If I have none, use semantic HTML, CSS and a little vanilla JavaScript.

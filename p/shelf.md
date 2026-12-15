@@ -9,7 +9,7 @@ Rows of items that scroll sideways, one row per category. They let people browse
 - **Good for:** Many items to browse by category: media, shops
 - **Watch out:** Content that needs side-by-side comparison
 - **Seen in:** Netflix, Prime Video, App Store, Spotify
-- **Browser support:** Works in all major browsers (Baseline Widely available): they support every web feature checked in this code.
+- **Browser support:** Works in all major browsers (Baseline Widely available). Browsers support every web feature that the site found in this code.
 
 ## Prompt for an AI assistant
 
@@ -19,7 +19,7 @@ What it is: Rows of items that scroll sideways, one row per category. They let p
 Good for: Many items to browse by category: media, shops.
 Watch out: Content that needs side-by-side comparison.
 Seen in: Netflix, Prime Video, App Store, Spotify
-Browser support: Works in all major browsers (Baseline Widely available): they support every web feature checked in this code.
+Browser support: Works in all major browsers (Baseline Widely available). Browsers support every web feature that the site found in this code.
 
 Requirements:
 1. Match my existing stack, components and design tokens. If I have none, use semantic HTML, CSS and a little vanilla JavaScript.

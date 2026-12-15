@@ -9,7 +9,7 @@ Digital objects copy real materials: leather, wood, paper, brushed metal. The sw
 - **Good for:** Music tools, games, kids apps, familiar metaphors
 - **Watch out:** General apps, because it dates quickly and adds noise
 - **Seen in:** iOS 1 to 6, old Notes and Calendar apps, audio plugins
-- **Browser support:** Works in all major browsers (Baseline Widely available): they support every web feature checked in this code.
+- **Browser support:** Works in all major browsers (Baseline Widely available). Browsers support every web feature that the site found in this code.
 
 ## Prompt for an AI assistant
 
@@ -19,7 +19,7 @@ What it is: Digital objects copy real materials: leather, wood, paper, brushed m
 Good for: Music tools, games, kids apps, familiar metaphors.
 Watch out: General apps, because it dates quickly and adds noise.
 Seen in: iOS 1 to 6, old Notes and Calendar apps, audio plugins
-Browser support: Works in all major browsers (Baseline Widely available): they support every web feature checked in this code.
+Browser support: Works in all major browsers (Baseline Widely available). Browsers support every web feature that the site found in this code.
 
 Requirements:
 1. Match my existing stack, components and design tokens. If I have none, use semantic HTML, CSS and a little vanilla JavaScript.

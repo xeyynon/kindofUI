@@ -7,7 +7,7 @@ kindofui build 1016. Check your own product. Most lines link to the pattern that
 ## Usability
 
 - [ ] Main buttons are big (at least 44 by 44 px on touch) and close to where the hand or pointer already is. ([Fitts's law](fitts.md))
-- [ ] Choices are grouped into clear categories, and the common ones are easy to find. ([Hick's law](hick.md))
+- [ ] Clear categories group the choices, and the common ones are easy to find. ([Hick's law](hick.md))
 - [ ] Navigation, search, cart and forms work the way people know from other sites. ([Jakob's law](jakob.md))
 - [ ] Long numbers, codes and lists appear in small groups. ([Miller's law (chunking)](miller.md))
 - [ ] Related things sit close together or in a shared box, and unrelated things sit apart. ([Gestalt principles](gestalt.md))
@@ -46,7 +46,7 @@ kindofui build 1016. Check your own product. Most lines link to the pattern that
 
 - [ ] With only the keyboard (Tab, Shift+Tab, Enter, Space, arrow keys, Esc), you can finish every task on the screen. Tab goes to every control in order, and you can always move focus out of each part.
 - [ ] At 320 px wide (the same as 400% zoom on a 1280 px screen), everything fits with no sideways scroll. Only parts that need two directions, like a data table or a map, can scroll sideways.
-- [ ] Each button, link and image name says what it is or does, also when a screen reader reads it alone. No name is only "Click here", "Read more" or "image". ([Semantic HTML & ARIA](aria.md))
+- [ ] Each button, link and image name says what it is or does, even when a screen reader reads it alone. No name is only "Click here", "Read more" or "image". ([Semantic HTML & ARIA](aria.md))
 - [ ] Every image that carries meaning has alt text that says what it shows. Decorative images have an empty alt. ([Semantic HTML & ARIA](aria.md))
 - [ ] With a very long name (for example 60 characters, no spaces) in a field, list or card, nothing overlaps or spills. With an empty value, nothing collapses.
 - [ ] Drag the window slowly from 320 to 1280 px wide. At every width, not only at your breakpoints, no part overlaps another, goes outside its box or scrolls sideways.

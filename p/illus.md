@@ -9,7 +9,7 @@ Custom drawings give the brand its personality and explain the product before th
 - **Good for:** Onboarding, empty states, explanations of abstract products
 - **Watch out:** Every screen, because it slows production and page loads
 - **Seen in:** Mailchimp, Slack (older site), Notion, Headspace
-- **Browser support:** Works in all major browsers (Baseline Widely available): they support every web feature checked in this code.
+- **Browser support:** Works in all major browsers (Baseline Widely available). Browsers support every web feature that the site found in this code.
 
 ## Prompt for an AI assistant
 
@@ -19,7 +19,7 @@ What it is: Custom drawings give the brand its personality and explain the produ
 Good for: Onboarding, empty states, explanations of abstract products.
 Watch out: Every screen, because it slows production and page loads.
 Seen in: Mailchimp, Slack (older site), Notion, Headspace
-Browser support: Works in all major browsers (Baseline Widely available): they support every web feature checked in this code.
+Browser support: Works in all major browsers (Baseline Widely available). Browsers support every web feature that the site found in this code.
 
 Requirements:
 1. Match my existing stack, components and design tokens. If I have none, use semantic HTML, CSS and a little vanilla JavaScript.

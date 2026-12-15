@@ -9,7 +9,7 @@ The item that looks different from the rest is the one people remember and notic
 - **Good for:** A highlight on the one thing that matters most
 - **Watch out:** Highlights on everything, so nothing looks different
 - **Based on:** Hedwig von Restorff, 1933, the isolation effect on memory
-- **Browser support:** Works in all major browsers (Baseline Widely available): they support every web feature checked in this code.
+- **Browser support:** Works in all major browsers (Baseline Widely available). Browsers support every web feature that the site found in this code.
 
 ## Prompt for an AI assistant
 
@@ -19,7 +19,7 @@ What it is: The item that looks different from the rest is the one people rememb
 Good for: A highlight on the one thing that matters most.
 Watch out: Highlights on everything, so nothing looks different.
 Based on: Hedwig von Restorff, 1933, the isolation effect on memory
-Browser support: Works in all major browsers (Baseline Widely available): they support every web feature checked in this code.
+Browser support: Works in all major browsers (Baseline Widely available). Browsers support every web feature that the site found in this code.
 
 For each screen or component I share:
 1. Point to each exact place where it breaks this law. Say why it matters to the user.
@@ -27,7 +27,7 @@ For each screen or component I share:
 3. When I tell you, apply the fixes in code. Keep my existing styles.
 4. Tell me how to check the result, for example with a quick user test or a measurement.
 
-The kindofui example below shows the law in a small working demo.
+The kindofui code below is a small working demo of the law.
 
 ## Code
 

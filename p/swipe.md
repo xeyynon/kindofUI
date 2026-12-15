@@ -7,9 +7,9 @@ Components and UX patterns · kindofui build 1016 · Live demo: https://kindofui
 Gestures such as swipe, drag, pinch, long-press and pull-to-refresh replace buttons.
 
 - **Good for:** Fast yes/no choices and list actions on touch
-- **Watch out:** Swipe as the only way to act. Add buttons too
+- **Watch out:** Swipe as the only way to act, with no buttons
 - **Seen in:** Tinder, Bumble, iOS mail swipe actions, Google Photos pinch zoom
-- **Browser support:** Works in all major browsers (Baseline Widely available): they support every web feature checked in this code.
+- **Browser support:** Works in all major browsers (Baseline Widely available). Browsers support every web feature that the site found in this code.
 
 ## Prompt for an AI assistant
 
@@ -17,9 +17,9 @@ Build this UI pattern for my app: Gesture-based UI.
 
 What it is: Gestures such as swipe, drag, pinch, long-press and pull-to-refresh replace buttons.
 Good for: Fast yes/no choices and list actions on touch.
-Watch out: Swipe as the only way to act. Add buttons too.
+Watch out: Swipe as the only way to act, with no buttons.
 Seen in: Tinder, Bumble, iOS mail swipe actions, Google Photos pinch zoom
-Browser support: Works in all major browsers (Baseline Widely available): they support every web feature checked in this code.
+Browser support: Works in all major browsers (Baseline Widely available). Browsers support every web feature that the site found in this code.
 
 Requirements:
 1. Match my existing stack, components and design tokens. If I have none, use semantic HTML, CSS and a little vanilla JavaScript.

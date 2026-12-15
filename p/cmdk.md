@@ -7,9 +7,9 @@ Navigation · kindofui build 1016 · Live demo: https://kindofui.vercel.app/#cmd
 A search box where you type to run any action. It is fast for power users.
 
 - **Good for:** Power users and apps with many actions
-- **Watch out:** The only way to reach a feature
+- **Watch out:** A feature that people can reach only with the palette
 - **Seen in:** Linear, Notion, VS Code, Raycast, GitHub
-- **Browser support:** Works in all major browsers (Baseline Widely available): they support every web feature checked in this code.
+- **Browser support:** Works in all major browsers (Baseline Widely available). Browsers support every web feature that the site found in this code.
 
 ## Prompt for an AI assistant
 
@@ -17,9 +17,9 @@ Build this navigation pattern for my app: Command palette.
 
 What it is: A search box where you type to run any action. It is fast for power users.
 Good for: Power users and apps with many actions.
-Watch out: The only way to reach a feature.
+Watch out: A feature that people can reach only with the palette.
 Seen in: Linear, Notion, VS Code, Raycast, GitHub
-Browser support: Works in all major browsers (Baseline Widely available): they support every web feature checked in this code.
+Browser support: Works in all major browsers (Baseline Widely available). Browsers support every web feature that the site found in this code.
 
 Requirements:
 1. Match my existing stack, components and design tokens. If I have none, use semantic HTML, CSS and a little vanilla JavaScript.

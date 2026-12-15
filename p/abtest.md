@@ -6,20 +6,22 @@ Process and methods · kindofui build 1016 · Live demo: https://kindofui.vercel
 
 Show two versions to similar groups of real users. Keep the version that performs better, but only once the result is statistically reliable.
 
+- **Also called:** split testing
 - **Good for:** A choice between two options, with real data
 - **Watch out:** Small samples or tests stopped early
 - **Seen in:** Booking.com, Amazon, Optimizely, GrowthBook
-- **Browser support:** Works in all major browsers (Baseline Widely available): they support every web feature checked in this code.
+- **Browser support:** Works in all major browsers (Baseline Widely available). Browsers support every web feature that the site found in this code.
 
 ## Prompt for an AI assistant
 
 Help me use A/B testing on my project.
 
 What it is: Show two versions to similar groups of real users. Keep the version that performs better, but only once the result is statistically reliable.
+Also called: split testing
 Good for: A choice between two options, with real data.
 Watch out: Small samples or tests stopped early.
 Seen in: Booking.com, Amazon, Optimizely, GrowthBook
-Browser support: Works in all major browsers (Baseline Widely available): they support every web feature checked in this code.
+Browser support: Works in all major browsers (Baseline Widely available). Browsers support every web feature that the site found in this code.
 
 Steps:
 1. Ask me the few questions you need about my product and users first.
@@ -27,7 +29,7 @@ Steps:
 3. Make the outputs of the method (for example notes, a table or a checklist) in plain text I can share.
 4. Tell me what to do next and how I can know that it worked.
 
-The kindofui example below shows the method in a small working demo.
+The kindofui code below is a small working demo of the method.
 
 ## Code
 

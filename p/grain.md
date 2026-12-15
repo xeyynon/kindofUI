@@ -7,9 +7,9 @@ Visual styles · kindofui build 1016 · Live demo: https://kindofui.vercel.app/#
 A fine film-like noise over gradients and flat colors. It removes the "too digital" look and hides color banding.
 
 - **Good for:** Warmth on gradients and flat colors
-- **Watch out:** Small text and controls. Keep the grain subtle
+- **Watch out:** Small text and controls, and grain that is not subtle
 - **Based on:** Jimmy Chion, Grainy Gradients, CSS-Tricks (2021)
-- **Browser support:** Works in all major browsers (Baseline Widely available): they support every web feature checked in this code.
+- **Browser support:** Works in all major browsers (Baseline Widely available). Browsers support every web feature that the site found in this code.
 
 ## Prompt for an AI assistant
 
@@ -17,9 +17,9 @@ Design this interface in the Grain / noise texture visual style.
 
 What it is: A fine film-like noise over gradients and flat colors. It removes the "too digital" look and hides color banding.
 Good for: Warmth on gradients and flat colors.
-Watch out: Small text and controls. Keep the grain subtle.
+Watch out: Small text and controls, and grain that is not subtle.
 Based on: Jimmy Chion, Grainy Gradients, CSS-Tricks (2021)
-Browser support: Works in all major browsers (Baseline Widely available): they support every web feature checked in this code.
+Browser support: Works in all major browsers (Baseline Widely available). Browsers support every web feature that the site found in this code.
 
 Requirements:
 1. Match my existing stack, components and design tokens. If I have none, use semantic HTML, CSS and a little vanilla JavaScript.

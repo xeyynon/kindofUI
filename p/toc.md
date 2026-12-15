@@ -9,7 +9,7 @@ A list of the page's sections that highlights where you are as you scroll, and j
 - **Good for:** Long docs and articles
 - **Watch out:** Short pages with two or three sections
 - **Seen in:** MDN, Stripe Docs, Wikipedia, long blog posts
-- **Browser support:** Works in all major browsers (Baseline Widely available): they support every web feature checked in this code.
+- **Browser support:** Works in all major browsers (Baseline Widely available). Browsers support every web feature that the site found in this code.
 
 ## Prompt for an AI assistant
 
@@ -19,7 +19,7 @@ What it is: A list of the page's sections that highlights where you are as you s
 Good for: Long docs and articles.
 Watch out: Short pages with two or three sections.
 Seen in: MDN, Stripe Docs, Wikipedia, long blog posts
-Browser support: Works in all major browsers (Baseline Widely available): they support every web feature checked in this code.
+Browser support: Works in all major browsers (Baseline Widely available). Browsers support every web feature that the site found in this code.
 
 Requirements:
 1. Match my existing stack, components and design tokens. If I have none, use semantic HTML, CSS and a little vanilla JavaScript.

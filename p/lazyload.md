@@ -7,9 +7,9 @@ Components and UX patterns · kindofui build 1016 · Live demo: https://kindofui
 Images load only when they scroll into view. Each image starts as a blurry preview and becomes sharp when it is ready.
 
 - **Good for:** Long image galleries and feeds
-- **Watch out:** Images in the first screen. Load those at once
+- **Watch out:** Images in the first screen, which must load at once
 - **Seen in:** Pinterest, Medium, Unsplash
-- **Browser support:** Works in all major browsers (Baseline Widely available): they support every web feature checked in this code.
+- **Browser support:** Works in all major browsers (Baseline Widely available). Browsers support every web feature that the site found in this code.
 
 ## Prompt for an AI assistant
 
@@ -17,9 +17,9 @@ Build this UI pattern for my app: Lazy loading (blur-up).
 
 What it is: Images load only when they scroll into view. Each image starts as a blurry preview and becomes sharp when it is ready.
 Good for: Long image galleries and feeds.
-Watch out: Images in the first screen. Load those at once.
+Watch out: Images in the first screen, which must load at once.
 Seen in: Pinterest, Medium, Unsplash
-Browser support: Works in all major browsers (Baseline Widely available): they support every web feature checked in this code.
+Browser support: Works in all major browsers (Baseline Widely available). Browsers support every web feature that the site found in this code.
 
 Requirements:
 1. Match my existing stack, components and design tokens. If I have none, use semantic HTML, CSS and a little vanilla JavaScript.

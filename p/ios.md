@@ -9,7 +9,7 @@ Apple's Human Interface Guidelines: large titles, grouped rounded lists, colored
 - **Good for:** Native iPhone and iPad apps
 - **Watch out:** Android apps, where Material feels more at home
 - **Seen in:** iPhone Settings, Apple's own apps, most native iOS apps
-- **Browser support:** Works in all major browsers (Baseline Widely available): they support every web feature checked in this code.
+- **Browser support:** Works in all major browsers (Baseline Widely available). Browsers support every web feature that the site found in this code.
 
 ## Prompt for an AI assistant
 
@@ -19,7 +19,7 @@ What it is: Apple's Human Interface Guidelines: large titles, grouped rounded li
 Good for: Native iPhone and iPad apps.
 Watch out: Android apps, where Material feels more at home.
 Seen in: iPhone Settings, Apple's own apps, most native iOS apps
-Browser support: Works in all major browsers (Baseline Widely available): they support every web feature checked in this code.
+Browser support: Works in all major browsers (Baseline Widely available). Browsers support every web feature that the site found in this code.
 
 Requirements:
 1. Match my existing stack, components and design tokens. If I have none, use semantic HTML, CSS and a little vanilla JavaScript.

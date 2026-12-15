@@ -9,7 +9,7 @@ Primary colors, pure circles, squares and triangles, bold sans-serif type and st
 - **Good for:** Posters, art and design brands, education
 - **Watch out:** Dense dashboards and long forms
 - **Seen in:** Joost Schmidt's 1923 Bauhaus exhibition poster, Herbert Bayer's Universal type
-- **Browser support:** Works in all major browsers (Baseline Widely available): they support every web feature checked in this code.
+- **Browser support:** Works in all major browsers (Baseline Widely available). Browsers support every web feature that the site found in this code.
 
 ## Prompt for an AI assistant
 
@@ -19,7 +19,7 @@ What it is: Primary colors, pure circles, squares and triangles, bold sans-serif
 Good for: Posters, art and design brands, education.
 Watch out: Dense dashboards and long forms.
 Seen in: Joost Schmidt's 1923 Bauhaus exhibition poster, Herbert Bayer's Universal type
-Browser support: Works in all major browsers (Baseline Widely available): they support every web feature checked in this code.
+Browser support: Works in all major browsers (Baseline Widely available). Browsers support every web feature that the site found in this code.
 
 Requirements:
 1. Match my existing stack, components and design tokens. If I have none, use semantic HTML, CSS and a little vanilla JavaScript.

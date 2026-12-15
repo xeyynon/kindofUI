@@ -9,7 +9,7 @@ Puffy, inflated shapes with big rounded corners, soft outer shadows and inner hi
 - **Good for:** Kids, education, onboarding, friendly consumer apps
 - **Watch out:** Serious B2B tools and data-heavy screens
 - **Seen in:** Pitch key visuals, Icons8 illustrations, Meta Horizon Worlds
-- **Browser support:** Works in all major browsers (Baseline Widely available): they support every web feature checked in this code.
+- **Browser support:** Works in all major browsers (Baseline Widely available). Browsers support every web feature that the site found in this code.
 
 ## Prompt for an AI assistant
 
@@ -19,7 +19,7 @@ What it is: Puffy, inflated shapes with big rounded corners, soft outer shadows 
 Good for: Kids, education, onboarding, friendly consumer apps.
 Watch out: Serious B2B tools and data-heavy screens.
 Seen in: Pitch key visuals, Icons8 illustrations, Meta Horizon Worlds
-Browser support: Works in all major browsers (Baseline Widely available): they support every web feature checked in this code.
+Browser support: Works in all major browsers (Baseline Widely available). Browsers support every web feature that the site found in this code.
 
 Requirements:
 1. Match my existing stack, components and design tokens. If I have none, use semantic HTML, CSS and a little vanilla JavaScript.

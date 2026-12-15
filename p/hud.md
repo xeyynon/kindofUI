@@ -9,7 +9,7 @@ Thin glowing lines, corner brackets, radar sweeps and monospaced readouts, like 
 - **Good for:** Games, monitoring, sci-fi themed dashboards
 - **Watch out:** Everyday apps, because thin glowing text strains the eyes
 - **Seen in:** Oblivion, the Iron Man films, Avengers: Age of Ultron
-- **Browser support:** Works in all major browsers (Baseline Widely available): they support every web feature checked in this code.
+- **Browser support:** Works in all major browsers (Baseline Widely available). Browsers support every web feature that the site found in this code.
 
 ## Prompt for an AI assistant
 
@@ -19,7 +19,7 @@ What it is: Thin glowing lines, corner brackets, radar sweeps and monospaced rea
 Good for: Games, monitoring, sci-fi themed dashboards.
 Watch out: Everyday apps, because thin glowing text strains the eyes.
 Seen in: Oblivion, the Iron Man films, Avengers: Age of Ultron
-Browser support: Works in all major browsers (Baseline Widely available): they support every web feature checked in this code.
+Browser support: Works in all major browsers (Baseline Widely available). Browsers support every web feature that the site found in this code.
 
 Requirements:
 1. Match my existing stack, components and design tokens. If I have none, use semantic HTML, CSS and a little vanilla JavaScript.

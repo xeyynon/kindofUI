@@ -91,7 +91,7 @@ Read these files. Do not scrape the page. Every pattern has its own Markdown pag
 - [Floating action button (speed dial)](https://kindofui.vercel.app/p/fab.md): One round button floats above the content for the main action.
 - [Table of contents (scroll spy)](https://kindofui.vercel.app/p/toc.md): A list of the page's sections that highlights where you are as you scroll, and jumps to a section when you click it.
 - [Accordion](https://kindofui.vercel.app/p/accordion.md): Stacked headers that expand to show their content.
-- [Back-to-top button](https://kindofui.vercel.app/p/backtotop.md): A small button that appears after you scroll down and returns you to the top.
+- [Back-to-top button](https://kindofui.vercel.app/p/backtotop.md): A small button that appears once you leave the top of the page and returns you there.
 - [Back button closes overlays](https://kindofui.vercel.app/p/backbutton.md): People expect Back to undo what looks like a new page: a photo opened full screen, a filter, a step.
 - [Search-first navigation](https://kindofui.vercel.app/p/searchfirst.md): A big search box is the main way to navigate, with recent searches and live suggestions.
 
@@ -103,7 +103,7 @@ Read these files. Do not scrape the page. Every pattern has its own Markdown pag
 - [Delayed spinner (no flash of loading)](https://kindofui.vercel.app/p/delayspin.md): Fast requests show no loader at all.
 - [Reserve space (no layout shift)](https://kindofui.vercel.app/p/reserve.md): Give images, ads, banners and anything that loads late a fixed slot, so the page never jumps.
 - [Error summary on submit](https://kindofui.vercel.app/p/errsummary.md): When a form fails, a box at the top lists every problem.
-- [Label placement](https://kindofui.vercel.app/p/labels.md): This card compares three places for a field's name.
+- [Label placement](https://kindofui.vercel.app/p/labels.md): Three common places for a field's name are a placeholder, a floating label and a label above the field.
 - [Password field done right](https://kindofui.vercel.app/p/password.md): Show the rules before people type.
 - [Double-submit protection](https://kindofui.vercel.app/p/doublesubmit.md): Make Pay and Submit safe to click twice.
 - [Search as you type, done right](https://kindofui.vercel.app/p/debounce.md): Wait for a short pause after each key before you search.
@@ -119,8 +119,8 @@ Read these files. Do not scrape the page. Every pattern has its own Markdown pag
 - [Faceted search & filters](https://kindofui.vercel.app/p/facets.md): Checkboxes narrow a list by several attributes at once, with a live result count and removable filter chips.
 - [Autocomplete](https://kindofui.vercel.app/p/autocomplete.md): Suggestions appear as you type, with the matching letters highlighted and keyboard support.
 - [Sortable data table](https://kindofui.vercel.app/p/datatable.md): Rows of records with a sticky header.
-- [Drag and drop reorder](https://kindofui.vercel.app/p/dragdrop.md): You grab a handle and drag items into a new order.
-- [Optimistic UI](https://kindofui.vercel.app/p/optimistic.md): The change appears instantly while it saves in the background.
+- [Drag and drop reorder](https://kindofui.vercel.app/p/dragdrop.md): People grab a handle and drag items into a new order.
+- [Optimistic UI](https://kindofui.vercel.app/p/optimistic.md): The change appears at once while it saves in the background.
 - [Notification center](https://kindofui.vercel.app/p/notifications.md): A bell with an unread count opens a panel of recent activity.
 - [Tooltips & popovers](https://kindofui.vercel.app/p/tooltip.md): A tooltip is a short label that appears on hover or focus.
 - [Pull to refresh](https://kindofui.vercel.app/p/pulltorefresh.md): People drag a list down past the top and release it to load new items.
@@ -162,7 +162,7 @@ Read these files. Do not scrape the page. Every pattern has its own Markdown pag
 - [Focus after actions](https://kindofui.vercel.app/p/focusafter.md): After a delete, a closed dialog or a new view, put keyboard focus in a sensible place.
 - [Semantic HTML & ARIA](https://kindofui.vercel.app/p/aria.md): Use real buttons, labels and alt text so screen readers can announce what things are.
 - [Reduced motion](https://kindofui.vercel.app/p/reducedmotion.md): Some people get dizzy or sick from movement.
-- [Easing curves](https://kindofui.vercel.app/p/easing.md): Easing controls how motion speeds up and slows down.
+- [Easing curves](https://kindofui.vercel.app/p/easing.md): Easing controls how motion gets faster and slower.
 - [Page transitions](https://kindofui.vercel.app/p/transitions.md): Motion between screens shows where you came from and where you went.
 
 ## Process and methods
@@ -178,7 +178,7 @@ Read these files. Do not scrape the page. Every pattern has its own Markdown pag
 - [Information architecture (sitemap)](https://kindofui.vercel.app/p/ia.md): A sitemap shows every page and the group it belongs to.
 - [Wireframe vs mockup vs prototype](https://kindofui.vercel.app/p/fidelity.md): These are three levels of detail.
 - [A/B testing](https://kindofui.vercel.app/p/abtest.md): Show two versions to similar groups of real users.
-- [Design tokens](https://kindofui.vercel.app/p/tokens.md): Design tokens are named values for color, radius, type and spacing.
+- [Design tokens](https://kindofui.vercel.app/p/tokens.md): Design tokens are values with names, for color, radius, type and spacing.
 
 ## Optional
 

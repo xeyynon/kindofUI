@@ -9,7 +9,7 @@ Nostalgic computer looks: beveled grey windows, pixel fonts, blue title bars, ch
 - **Good for:** Games, music, nostalgia campaigns
 - **Watch out:** Core workflows where speed and clarity matter
 - **Seen in:** Poolsuite FM, retro game sites, Gen Z fashion brands
-- **Browser support:** Works in all major browsers (Baseline Widely available): they support every web feature checked in this code.
+- **Browser support:** Works in all major browsers (Baseline Widely available). Browsers support every web feature that the site found in this code.
 
 ## Prompt for an AI assistant
 
@@ -19,7 +19,7 @@ What it is: Nostalgic computer looks: beveled grey windows, pixel fonts, blue ti
 Good for: Games, music, nostalgia campaigns.
 Watch out: Core workflows where speed and clarity matter.
 Seen in: Poolsuite FM, retro game sites, Gen Z fashion brands
-Browser support: Works in all major browsers (Baseline Widely available): they support every web feature checked in this code.
+Browser support: Works in all major browsers (Baseline Widely available). Browsers support every web feature that the site found in this code.
 
 Requirements:
 1. Match my existing stack, components and design tokens. If I have none, use semantic HTML, CSS and a little vanilla JavaScript.

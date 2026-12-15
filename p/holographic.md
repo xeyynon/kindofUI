@@ -9,7 +9,7 @@ Shifting rainbow pastels with shiny streaks, like a hologram sticker or foil car
 - **Good for:** Membership cards, rewards, premium highlights
 - **Watch out:** Large areas, where it gets tacky and hard to read
 - **Seen in:** Hologram Sciences by Pentagram, Obé, Scandy packaging
-- **Browser support:** Works in all major browsers (Baseline Widely available): they support every web feature checked in this code.
+- **Browser support:** Works in all major browsers (Baseline Widely available). Browsers support every web feature that the site found in this code.
 
 ## Prompt for an AI assistant
 
@@ -19,7 +19,7 @@ What it is: Shifting rainbow pastels with shiny streaks, like a hologram sticker
 Good for: Membership cards, rewards, premium highlights.
 Watch out: Large areas, where it gets tacky and hard to read.
 Seen in: Hologram Sciences by Pentagram, Obé, Scandy packaging
-Browser support: Works in all major browsers (Baseline Widely available): they support every web feature checked in this code.
+Browser support: Works in all major browsers (Baseline Widely available). Browsers support every web feature that the site found in this code.
 
 Requirements:
 1. Match my existing stack, components and design tokens. If I have none, use semantic HTML, CSS and a little vanilla JavaScript.

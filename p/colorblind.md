@@ -9,7 +9,7 @@ About 1 in 12 men of Northern European descent has red-green color blindness. Ne
 - **Good for:** Charts, status colors, maps
 - **Watch out:** Red vs green as the only signal
 - **Seen in:** GitHub color-blind themes, Tableau palettes, transit maps
-- **Browser support:** Works in all major browsers (Baseline Widely available): they support every web feature checked in this code.
+- **Browser support:** Works in all major browsers (Baseline Widely available). Browsers support every web feature that the site found in this code.
 
 ## Prompt for an AI assistant
 
@@ -19,7 +19,7 @@ What it is: About 1 in 12 men of Northern European descent has red-green color b
 Good for: Charts, status colors, maps.
 Watch out: Red vs green as the only signal.
 Seen in: GitHub color-blind themes, Tableau palettes, transit maps
-Browser support: Works in all major browsers (Baseline Widely available): they support every web feature checked in this code.
+Browser support: Works in all major browsers (Baseline Widely available). Browsers support every web feature that the site found in this code.
 
 Steps:
 1. Audit every page and component that I share against this practice. List each problem with its element.
@@ -27,7 +27,7 @@ Steps:
 3. Follow WCAG 2.2 AA. For each fix, say which success criterion it covers.
 4. Tell me how to test it myself: keyboard only, a screen reader, 200% zoom and reduced motion.
 
-The kindofui example below shows the practice in a small working demo.
+The kindofui code below is a small working demo of the practice.
 
 ## Code
 

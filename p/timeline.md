@@ -9,7 +9,7 @@ Events in order along a line, with done, current and upcoming steps clearly mark
 - **Good for:** Order tracking, history, changelogs, processes
 - **Watch out:** Non-chronological content
 - **Seen in:** GitHub commit history, Linear changelog
-- **Browser support:** Works in all major browsers (Baseline Widely available): they support every web feature checked in this code.
+- **Browser support:** Works in all major browsers (Baseline Widely available). Browsers support every web feature that the site found in this code.
 
 ## Prompt for an AI assistant
 
@@ -19,7 +19,7 @@ What it is: Events in order along a line, with done, current and upcoming steps 
 Good for: Order tracking, history, changelogs, processes.
 Watch out: Non-chronological content.
 Seen in: GitHub commit history, Linear changelog
-Browser support: Works in all major browsers (Baseline Widely available): they support every web feature checked in this code.
+Browser support: Works in all major browsers (Baseline Widely available). Browsers support every web feature that the site found in this code.
 
 Requirements:
 1. Match my existing stack, components and design tokens. If I have none, use semantic HTML, CSS and a little vanilla JavaScript.

@@ -7,7 +7,7 @@ Components and UX patterns · kindofui build 1016 · Live demo: https://kindofui
 Fast requests show no loader at all. A spinner appears only if the wait passes a short delay. After it appears, it stays for a minimum time, so quick loads never flash.
 
 - **Good for:** Buttons, refreshes and requests that are usually fast
-- **Watch out:** Delay plus minimum adds time. Tune both together
+- **Watch out:** Extra wait from a delay plus a minimum display time, and the two set apart instead of together
 - **Based on:** NN/g on progress indicators (no looped animation under 1 second); the spin-delay library's defaults. The exact numbers are common practice, not research.
 - **Browser support:** accent-color is not in every major browser yet (web-features). Keep a fallback.
 
@@ -17,7 +17,7 @@ Build this UI pattern for my app: Delayed spinner (no flash of loading).
 
 What it is: Fast requests show no loader at all. A spinner appears only if the wait passes a short delay. After it appears, it stays for a minimum time, so quick loads never flash.
 Good for: Buttons, refreshes and requests that are usually fast.
-Watch out: Delay plus minimum adds time. Tune both together.
+Watch out: Extra wait from a delay plus a minimum display time, and the two set apart instead of together.
 Based on: NN/g on progress indicators (no looped animation under 1 second); the spin-delay library's defaults. The exact numbers are common practice, not research.
 Browser support: accent-color is not in every major browser yet (web-features). Keep a fallback.
 

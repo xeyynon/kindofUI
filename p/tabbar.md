@@ -10,7 +10,7 @@ Three to five main sections pinned to the bottom of a phone screen, within easy 
 - **Good for:** 3 to 5 top-level sections on mobile
 - **Watch out:** More than five items or rarely used pages
 - **Seen in:** Instagram, YouTube, WhatsApp, most iOS apps
-- **Browser support:** Works in all major browsers (Baseline Widely available): they support every web feature checked in this code.
+- **Browser support:** Works in all major browsers (Baseline Widely available). Browsers support every web feature that the site found in this code.
 
 ## Prompt for an AI assistant
 
@@ -21,7 +21,7 @@ Also called: bottom navigation
 Good for: 3 to 5 top-level sections on mobile.
 Watch out: More than five items or rarely used pages.
 Seen in: Instagram, YouTube, WhatsApp, most iOS apps
-Browser support: Works in all major browsers (Baseline Widely available): they support every web feature checked in this code.
+Browser support: Works in all major browsers (Baseline Widely available). Browsers support every web feature that the site found in this code.
 
 Requirements:
 1. Match my existing stack, components and design tokens. If I have none, use semantic HTML, CSS and a little vanilla JavaScript.

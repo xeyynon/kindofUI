@@ -9,7 +9,7 @@ The classic landing page: navigation, a big headline with one call to action, th
 - **Good for:** Marketing and landing pages
 - **Watch out:** Logged-in apps where people come to work
 - **Seen in:** Stripe, Linear
-- **Browser support:** Works in all major browsers (Baseline Widely available): they support every web feature checked in this code.
+- **Browser support:** Works in all major browsers (Baseline Widely available). Browsers support every web feature that the site found in this code.
 
 ## Prompt for an AI assistant
 
@@ -19,7 +19,7 @@ What it is: The classic landing page: navigation, a big headline with one call t
 Good for: Marketing and landing pages.
 Watch out: Logged-in apps where people come to work.
 Seen in: Stripe, Linear
-Browser support: Works in all major browsers (Baseline Widely available): they support every web feature checked in this code.
+Browser support: Works in all major browsers (Baseline Widely available). Browsers support every web feature that the site found in this code.
 
 Requirements:
 1. Match my existing stack, components and design tokens. If I have none, use semantic HTML, CSS and a little vanilla JavaScript.

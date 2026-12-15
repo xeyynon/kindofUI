@@ -7,9 +7,9 @@ Layouts · kindofui build 1016 · Live demo: https://kindofui.vercel.app/#dashbo
 Sidebar navigation, a top bar with filters, summary numbers first and charts below them.
 
 - **Good for:** Numbers that people monitor and act on
-- **Watch out:** Every metric on one screen. Pick the few that matter
+- **Watch out:** Every metric on one screen, instead of the few that matter
 - **Seen in:** Stripe Dashboard, Google Analytics, Shopify admin
-- **Browser support:** Works in all major browsers (Baseline Widely available): they support every web feature checked in this code.
+- **Browser support:** Works in all major browsers (Baseline Widely available). Browsers support every web feature that the site found in this code.
 
 ## Prompt for an AI assistant
 
@@ -17,9 +17,9 @@ Build this layout for my page: Dashboard.
 
 What it is: Sidebar navigation, a top bar with filters, summary numbers first and charts below them.
 Good for: Numbers that people monitor and act on.
-Watch out: Every metric on one screen. Pick the few that matter.
+Watch out: Every metric on one screen, instead of the few that matter.
 Seen in: Stripe Dashboard, Google Analytics, Shopify admin
-Browser support: Works in all major browsers (Baseline Widely available): they support every web feature checked in this code.
+Browser support: Works in all major browsers (Baseline Widely available). Browsers support every web feature that the site found in this code.
 
 Requirements:
 1. Match my existing stack, components and design tokens. If I have none, use semantic HTML, CSS and a little vanilla JavaScript.

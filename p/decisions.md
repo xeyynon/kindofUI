@@ -15,13 +15,13 @@ Must the person respond to it before anything else?
    - **No:** Is it attached to one button or item on the page?
       - **Yes:** Will they click things inside it?
          - **Yes:** **Use: Popover.** Opens on click, can hold links and controls, and closes with Esc or a click outside. See [Tooltips & popovers](tooltip.md).
-         - **No:** **Use: Tooltip.** A short label on hover and keyboard focus. Touch screens have no hover, so never put information people need to finish the task only in a tooltip. See [Tooltips & popovers](tooltip.md).
+         - **No:** **Use: Tooltip.** A short label on hover and keyboard focus. Touch screens have no hover. If people need the information to finish the task, never put it only in a tooltip. See [Tooltips & popovers](tooltip.md).
       - **No:** **Use: Inline message or banner.** Show the message in the page, at the place where it applies. It stays until someone solves the problem, and it blocks nothing. See [Error states](errors.md).
 
 ## Tabs, segmented control, accordion or stepper?
 
 Must people complete the parts in a fixed order?
-- **Yes:** **Use: Stepper / wizard.** Shows where they are and what is left. Use it for checkout and sign-up. Let people return to a step without loss of what they typed. See [Stepper / wizard](stepper.md).
+- **Yes:** **Use: Stepper / wizard.** Shows where they are and what is left. Use it for checkout and sign-up. Let people return to a step. Keep what they typed. See [Stepper / wizard](stepper.md).
 - **No:** Do people need to see more than one part at once, or is the screen narrow with long content?
    - **Yes:** **Use: Accordion.** Sections stack and open in place, which suits phones and FAQs. Write headings people can scan while everything is closed. See [Accordion](accordion.md).
    - **No:** Are the options different views of the same data, like List and Grid or Day, Week and Month?
@@ -49,7 +49,7 @@ Will people use it mostly on phones?
       - **Yes:** **Use: Mega menu.** Shows many categories at once in a grouped panel. Make it work with the keyboard and on click, not only on hover. See [Mega menu](mega.md).
       - **No:** **Use: Top navbar (sticky header).** The standard most sites use, so people know it already. Keep it short so it does not eat small screens. See [Top navbar (sticky header)](stickynav.md).
    - **App:** More than 7 places to go, or nested sections?
-      - **Yes:** **Use: Sidebar.** Room for many sections and nested sections. Let it collapse on smaller screens. Add a command palette for power users. See [Sidebar / drawer](sidebar.md).
+      - **Yes:** **Use: Sidebar.** Room for many sections, including sections inside sections. Let it collapse on smaller screens. Add a command palette for power users. See [Sidebar / drawer](sidebar.md).
       - **No:** **Use: Navigation rail.** A slim bar for 3 to 7 destinations that leaves room for the work. Always show labels. See [Navigation rail](navrail.md).
 
 ## Spinner, skeleton, progress bar or last known value?
@@ -57,7 +57,7 @@ Will people use it mostly on phones?
 Is there already data on screen from before, like numbers on a dashboard or an inbox list?
 - **Yes:** **Use: Keep the last known value.** Leave the old data on screen. Add a small "Updating" note and the time of the last update. Then change the values in place, with no movement on the screen. People can read all the time, and a wait that keeps you busy feels shorter than an empty one. Only the very first load, when there is nothing to show yet, needs a skeleton. See [Last known value (stale-while-revalidate)](lastknown.md).
 - **No:** Does it usually finish in under about one second?
-   - **Yes:** **Use: No loader, just instant feedback.** Under a second, a loader only flashes and distracts. Respond to the click at once, for example with a pressed state or an optimistic update. See [Doherty threshold](doherty.md).
+   - **Yes:** **Use: No loader, just feedback at once.** Under a second, a loader only flashes and distracts. Respond to the click at once, for example with a pressed state or an optimistic update. See [Doherty threshold](doherty.md).
    - **No:** Can you tell how far along it is, like a percentage, steps or file size?
       - **Yes:** **Use: Progress bar.** Real progress makes a wait easier and tells people whether to wait. For long jobs, show the steps or the time left. Let people cancel. See [Loaders & progress](loaders.md).
       - **No:** Do you load a page or list whose layout you already know?
@@ -83,7 +83,7 @@ Is the field hard to get right the first time, like a new password or a username
 ## Switch, checkbox or radio buttons?
 
 Does the change apply at once, with no Save button?
-- **Yes:** **Use: Switch.** A switch is an instant on or off, like a light switch. Never put switches in a form that waits for Save. Source: NN/g on toggle switches (2018). See [Settings page](settings.md).
+- **Yes:** **Use: Switch.** A switch takes effect at once, like a light switch. Never put switches in a form that waits for Save. Source: NN/g on toggle switches (2018). See [Settings page](settings.md).
 - **No:** Is it a single yes or no inside a form that people submit?
    - **Yes:** **Use: One checkbox.** Use it for one yes or no that applies when people send the form, like "Email me the receipt". Write the label so that a tick means yes. Source: NN/g on checkboxes and radio buttons (2004).
    - **No:** Can people pick more than one option?
@@ -104,9 +104,9 @@ Could you ask a simpler question that needs fewer options?
 
 Is this a filter sheet on a phone?
 - **Yes:** **Use: Apply button.** On phones, let people set several filters in the sheet before one Apply. Then the page does not reload under their thumb. Source: NN/g on applying filters (2016). See [Faceted search & filters](facets.md).
-- **No:** Do results update almost instantly, well under a second?
+- **No:** Do results update almost at once, well under a second?
    - **Yes:** Do people explore, rather than know exactly what they want?
-      - **They explore:** **Use: Update live.** Instant results let people see what each filter does and explore. Dim the results briefly while they update. Source: NN/g (2016). See [Faceted search & filters](facets.md).
+      - **They explore:** **Use: Update live.** Results that update at once let people see what each filter does and explore. Dim the results briefly while they update. Source: NN/g (2016). See [Faceted search & filters](facets.md).
       - **They know what they want:** **Use: Apply button.** When people know several criteria at the start, one Apply means that they do not watch the page reload after every tick. Source: NN/g (2016). See [Faceted search & filters](facets.md).
    - **No:** **Use: Apply button.** When results take a while, live filters freeze the page between every tick. Let people set all of them before one Apply. Source: NN/g (2016). See [Faceted search & filters](facets.md).
 
@@ -123,7 +123,7 @@ Is it an error the person has to fix?
 ## Date fields or a calendar picker?
 
 Do people choose from dates that you offer, like an appointment or a delivery slot?
-- **Yes:** **Use: Calendar picker, with a text field too.** A calendar helps when people need a date in the near future or recent past. It also helps when they need the day of the week, or need to see dates next to each other. Never make it the only way in: people must be able to type the date, also when JavaScript fails. Source: GOV.UK Design System, Dates pattern. In GOV.UK Discussion #2375 (2022), service teams reported that weeks that start on Monday or on Sunday confused a user. They also reported a calendar that did not fit small phones.
+- **Yes:** **Use: Calendar picker, with a text field too.** A calendar helps when people need a date in the near future or recent past. It also helps when they need the day of the week, or need to see dates next to each other. Never make it the only way in: people must be able to type the date, even when JavaScript fails. Source: GOV.UK Design System, Dates pattern. In GOV.UK Discussion #2375 (2022), service teams reported that weeks that start on Monday or on Sunday confused a user. They also reported a calendar that did not fit small phones.
 - **No:** Do people know the exact date, or can they find it easily, like a date of birth?
    - **Yes:** Do they copy it from a document or card, like a passport or a bank card?
       - **Yes, from a document:** **Use: Fields that match the document.** Use the same order and format for the fields as the date on the document. Then people can copy it accurately. Source: GOV.UK Design System, Dates pattern.

@@ -9,7 +9,7 @@ Elements overlap, rotate and break the regular grid on purpose, so the page feel
 - **Good for:** Fashion, agencies, portfolios, editorial
 - **Watch out:** Forms, docs and anything scanned quickly
 - **Seen in:** Ray Gun magazine by David Carson, Pinguinweb
-- **Browser support:** Works in all major browsers (Baseline Widely available): they support every web feature checked in this code.
+- **Browser support:** Works in all major browsers (Baseline Widely available). Browsers support every web feature that the site found in this code.
 
 ## Prompt for an AI assistant
 
@@ -19,7 +19,7 @@ What it is: Elements overlap, rotate and break the regular grid on purpose, so t
 Good for: Fashion, agencies, portfolios, editorial.
 Watch out: Forms, docs and anything scanned quickly.
 Seen in: Ray Gun magazine by David Carson, Pinguinweb
-Browser support: Works in all major browsers (Baseline Widely available): they support every web feature checked in this code.
+Browser support: Works in all major browsers (Baseline Widely available). Browsers support every web feature that the site found in this code.
 
 Requirements:
 1. Match my existing stack, components and design tokens. If I have none, use semantic HTML, CSS and a little vanilla JavaScript.

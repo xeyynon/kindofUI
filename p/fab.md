@@ -9,7 +9,7 @@ One round button floats above the content for the main action. It can expand int
 - **Good for:** One primary action on a mobile screen
 - **Watch out:** Several equal actions, or a button that covers content
 - **Seen in:** Gmail compose, Google Keep, Google Maps
-- **Browser support:** Works in all major browsers (Baseline Widely available): they support every web feature checked in this code.
+- **Browser support:** Works in all major browsers (Baseline Widely available). Browsers support every web feature that the site found in this code.
 
 ## Prompt for an AI assistant
 
@@ -19,7 +19,7 @@ What it is: One round button floats above the content for the main action. It ca
 Good for: One primary action on a mobile screen.
 Watch out: Several equal actions, or a button that covers content.
 Seen in: Gmail compose, Google Keep, Google Maps
-Browser support: Works in all major browsers (Baseline Widely available): they support every web feature checked in this code.
+Browser support: Works in all major browsers (Baseline Widely available). Browsers support every web feature that the site found in this code.
 
 Requirements:
 1. Match my existing stack, components and design tokens. If I have none, use semantic HTML, CSS and a little vanilla JavaScript.

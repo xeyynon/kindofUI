@@ -7,9 +7,9 @@ Components and UX patterns · kindofui build 1016 · Live demo: https://kindofui
 Wait for a short pause after each key before you search. Cancel or ignore older requests. Otherwise every key sends a request, and a slow reply for "la" can arrive after the one for "lamp" and replace the right results.
 
 - **Good for:** Search boxes, autocomplete and live filters
-- **Watch out:** Enter must still search. Announce result counts
+- **Watch out:** An Enter key that does not search, and result counts with no announcement
 - **Based on:** MDN on debouncing and AbortController; NN/g on search suggestions (2018). The pause length is convention, not research.
-- **Browser support:** Works in all major browsers (Baseline Widely available): they support every web feature checked in this code.
+- **Browser support:** Works in all major browsers (Baseline Widely available). Browsers support every web feature that the site found in this code.
 
 ## Prompt for an AI assistant
 
@@ -17,9 +17,9 @@ Build this UI pattern for my app: Search as you type, done right.
 
 What it is: Wait for a short pause after each key before you search. Cancel or ignore older requests. Otherwise every key sends a request, and a slow reply for "la" can arrive after the one for "lamp" and replace the right results.
 Good for: Search boxes, autocomplete and live filters.
-Watch out: Enter must still search. Announce result counts.
+Watch out: An Enter key that does not search, and result counts with no announcement.
 Based on: MDN on debouncing and AbortController; NN/g on search suggestions (2018). The pause length is convention, not research.
-Browser support: Works in all major browsers (Baseline Widely available): they support every web feature checked in this code.
+Browser support: Works in all major browsers (Baseline Widely available). Browsers support every web feature that the site found in this code.
 
 Requirements:
 1. Match my existing stack, components and design tokens. If I have none, use semantic HTML, CSS and a little vanilla JavaScript.

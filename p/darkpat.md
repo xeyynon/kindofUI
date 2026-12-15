@@ -6,20 +6,20 @@ Components and UX patterns · kindofui build 1016 · Live demo: https://kindofui
 
 Tricks that push people into choices they didn't intend: fake timers, pre-ticked add-ons, fees that appear late, and guilt-trip opt-out links. Know them so you never ship them.
 
-- **Good for:** Design reviews that find them for removal
-- **Watch out:** Any release that contains them. They break trust and often the law
+- **Good for:** Design reviews, where the team finds and removes them
+- **Watch out:** Any release that contains them, because they break trust and often the law
 - **Based on:** FTC, Bringing Dark Patterns to Light (2022)
-- **Browser support:** Works in all major browsers (Baseline Widely available): they support every web feature checked in this code.
+- **Browser support:** Works in all major browsers (Baseline Widely available). Browsers support every web feature that the site found in this code.
 
 ## Prompt for an AI assistant
 
 Build this UI pattern for my app: Dark patterns.
 
 What it is: Tricks that push people into choices they didn't intend: fake timers, pre-ticked add-ons, fees that appear late, and guilt-trip opt-out links. Know them so you never ship them.
-Good for: Design reviews that find them for removal.
-Watch out: Any release that contains them. They break trust and often the law.
+Good for: Design reviews, where the team finds and removes them.
+Watch out: Any release that contains them, because they break trust and often the law.
 Based on: FTC, Bringing Dark Patterns to Light (2022)
-Browser support: Works in all major browsers (Baseline Widely available): they support every web feature checked in this code.
+Browser support: Works in all major browsers (Baseline Widely available). Browsers support every web feature that the site found in this code.
 
 Requirements:
 1. Match my existing stack, components and design tokens. If I have none, use semantic HTML, CSS and a little vanilla JavaScript.

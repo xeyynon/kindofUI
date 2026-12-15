@@ -7,9 +7,9 @@ Components and UX patterns · kindofui build 1016 · Live demo: https://kindofui
 An average score, a breakdown bar for each star level, and a star input that previews on hover.
 
 - **Good for:** Product reviews and quick feedback
-- **Watch out:** Requests for a rating before people have used it
+- **Watch out:** Requests to rate it before people have used it
 - **Seen in:** Amazon, Google Play, Flipkart, App Store
-- **Browser support:** Works in all major browsers (Baseline Widely available): they support every web feature checked in this code.
+- **Browser support:** Works in all major browsers (Baseline Widely available). Browsers support every web feature that the site found in this code.
 
 ## Prompt for an AI assistant
 
@@ -17,9 +17,9 @@ Build this UI pattern for my app: Ratings & reviews.
 
 What it is: An average score, a breakdown bar for each star level, and a star input that previews on hover.
 Good for: Product reviews and quick feedback.
-Watch out: Requests for a rating before people have used it.
+Watch out: Requests to rate it before people have used it.
 Seen in: Amazon, Google Play, Flipkart, App Store
-Browser support: Works in all major browsers (Baseline Widely available): they support every web feature checked in this code.
+Browser support: Works in all major browsers (Baseline Widely available). Browsers support every web feature that the site found in this code.
 
 Requirements:
 1. Match my existing stack, components and design tokens. If I have none, use semantic HTML, CSS and a little vanilla JavaScript.

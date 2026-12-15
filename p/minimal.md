@@ -9,7 +9,7 @@ Lots of white space, one or two colors and only the elements the task needs. Hie
 - **Good for:** Content-first products, tools to write and read
 - **Watch out:** Feature-dense apps that need visible options
 - **Seen in:** Google Search, Notion, Apple, Muji
-- **Browser support:** Works in all major browsers (Baseline Widely available): they support every web feature checked in this code.
+- **Browser support:** Works in all major browsers (Baseline Widely available). Browsers support every web feature that the site found in this code.
 
 ## Prompt for an AI assistant
 
@@ -19,7 +19,7 @@ What it is: Lots of white space, one or two colors and only the elements the tas
 Good for: Content-first products, tools to write and read.
 Watch out: Feature-dense apps that need visible options.
 Seen in: Google Search, Notion, Apple, Muji
-Browser support: Works in all major browsers (Baseline Widely available): they support every web feature checked in this code.
+Browser support: Works in all major browsers (Baseline Widely available). Browsers support every web feature that the site found in this code.
 
 Requirements:
 1. Match my existing stack, components and design tokens. If I have none, use semantic HTML, CSS and a little vanilla JavaScript.

@@ -10,7 +10,7 @@ A modal blocks the page to ask for a decision. A toast is a short message at the
 - **Good for:** Confirmation of destructive actions
 - **Watch out:** Interruptions for things that can wait
 - **Seen in:** GitHub delete dialogs, Gmail "Message sent · Undo"
-- **Browser support:** Works in all major browsers (Baseline Widely available): they support every web feature checked in this code.
+- **Browser support:** Works in all major browsers (Baseline Widely available). Browsers support every web feature that the site found in this code.
 
 ## Prompt for an AI assistant
 
@@ -21,7 +21,7 @@ Also called: dialog, pop-up, lightbox (modal); snackbar (toast)
 Good for: Confirmation of destructive actions.
 Watch out: Interruptions for things that can wait.
 Seen in: GitHub delete dialogs, Gmail "Message sent · Undo"
-Browser support: Works in all major browsers (Baseline Widely available): they support every web feature checked in this code.
+Browser support: Works in all major browsers (Baseline Widely available). Browsers support every web feature that the site found in this code.
 
 Requirements:
 1. Match my existing stack, components and design tokens. If I have none, use semantic HTML, CSS and a little vanilla JavaScript.

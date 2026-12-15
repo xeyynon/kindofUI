@@ -9,7 +9,7 @@ The form checks a field when you leave it. After a field shows an error, the for
 - **Good for:** Sign-up, checkout, any important form
 - **Watch out:** Errors that show while someone still types
 - **Seen in:** Stripe checkout, Google account sign-up
-- **Browser support:** Works in all major browsers (Baseline Widely available): they support every web feature checked in this code.
+- **Browser support:** Works in all major browsers (Baseline Widely available). Browsers support every web feature that the site found in this code.
 
 ## Prompt for an AI assistant
 
@@ -19,7 +19,7 @@ What it is: The form checks a field when you leave it. After a field shows an er
 Good for: Sign-up, checkout, any important form.
 Watch out: Errors that show while someone still types.
 Seen in: Stripe checkout, Google account sign-up
-Browser support: Works in all major browsers (Baseline Widely available): they support every web feature checked in this code.
+Browser support: Works in all major browsers (Baseline Widely available). Browsers support every web feature that the site found in this code.
 
 Requirements:
 1. Match my existing stack, components and design tokens. If I have none, use semantic HTML, CSS and a little vanilla JavaScript.

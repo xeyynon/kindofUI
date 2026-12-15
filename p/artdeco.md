@@ -9,7 +9,7 @@ Gold on deep navy or black, fan and sunburst patterns, double borders, symmetry 
 - **Good for:** Hotels, restaurants, luxury, events, invitations
 - **Watch out:** Fast utility apps and casual brands
 - **Seen in:** Chrysler Building, The Great Gatsby (2013), BioShock
-- **Browser support:** Works in all major browsers (Baseline Widely available): they support every web feature checked in this code.
+- **Browser support:** Works in all major browsers (Baseline Widely available). Browsers support every web feature that the site found in this code.
 
 ## Prompt for an AI assistant
 
@@ -19,7 +19,7 @@ What it is: Gold on deep navy or black, fan and sunburst patterns, double border
 Good for: Hotels, restaurants, luxury, events, invitations.
 Watch out: Fast utility apps and casual brands.
 Seen in: Chrysler Building, The Great Gatsby (2013), BioShock
-Browser support: Works in all major browsers (Baseline Widely available): they support every web feature checked in this code.
+Browser support: Works in all major browsers (Baseline Widely available). Browsers support every web feature that the site found in this code.
 
 Requirements:
 1. Match my existing stack, components and design tokens. If I have none, use semantic HTML, CSS and a little vanilla JavaScript.

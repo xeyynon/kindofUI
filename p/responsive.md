@@ -9,7 +9,7 @@ Design for the smallest screen first. As space grows, let the same content reflo
 - **Good for:** Every website and web app
 - **Watch out:** A desktop-first design that you squeeze later
 - **Based on:** Luke Wroblewski, Mobile First (2009); Ethan Marcotte, Responsive Web Design (A List Apart, 2010)
-- **Browser support:** Works in all major browsers (Baseline Widely available): they support every web feature checked in this code.
+- **Browser support:** Works in all major browsers (Baseline Widely available). Browsers support every web feature that the site found in this code.
 
 ## Prompt for an AI assistant
 
@@ -19,7 +19,7 @@ What it is: Design for the smallest screen first. As space grows, let the same c
 Good for: Every website and web app.
 Watch out: A desktop-first design that you squeeze later.
 Based on: Luke Wroblewski, Mobile First (2009); Ethan Marcotte, Responsive Web Design (A List Apart, 2010)
-Browser support: Works in all major browsers (Baseline Widely available): they support every web feature checked in this code.
+Browser support: Works in all major browsers (Baseline Widely available). Browsers support every web feature that the site found in this code.
 
 Steps:
 1. Ask me the few questions you need about my product and users first.
@@ -27,7 +27,7 @@ Steps:
 3. Make the outputs of the method (for example notes, a table or a checklist) in plain text I can share.
 4. Tell me what to do next and how I can know that it worked.
 
-The kindofui example below shows the method in a small working demo.
+The kindofui code below is a small working demo of the method.
 
 ## Code
 

@@ -7,9 +7,9 @@ Components and UX patterns · kindofui build 1016 · Live demo: https://kindofui
 Left: an empty screen that explains what will appear and how to start. Right: a coach mark that highlights one button during a first-time tour.
 
 - **Good for:** First-time screens and zero-results states
-- **Watch out:** Long forced tours. Let people skip them
+- **Watch out:** Long forced tours that people cannot skip
 - **Seen in:** Gmail empty inbox, Duolingo, Notion, Asana onboarding
-- **Browser support:** Works in all major browsers (Baseline Widely available): they support every web feature checked in this code.
+- **Browser support:** Works in all major browsers (Baseline Widely available). Browsers support every web feature that the site found in this code.
 
 ## Prompt for an AI assistant
 
@@ -17,9 +17,9 @@ Build this UI pattern for my app: Empty states & onboarding.
 
 What it is: Left: an empty screen that explains what will appear and how to start. Right: a coach mark that highlights one button during a first-time tour.
 Good for: First-time screens and zero-results states.
-Watch out: Long forced tours. Let people skip them.
+Watch out: Long forced tours that people cannot skip.
 Seen in: Gmail empty inbox, Duolingo, Notion, Asana onboarding
-Browser support: Works in all major browsers (Baseline Widely available): they support every web feature checked in this code.
+Browser support: Works in all major browsers (Baseline Widely available). Browsers support every web feature that the site found in this code.
 
 Requirements:
 1. Match my existing stack, components and design tokens. If I have none, use semantic HTML, CSS and a little vanilla JavaScript.

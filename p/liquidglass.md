@@ -7,7 +7,7 @@ Visual styles · kindofui build 1016 · Live demo: https://kindofui.vercel.app/#
 Apple's newer take on glass: clear, lens-like controls with bright edge highlights that bend the colors behind them. Controls float above the content. They do not sit in solid bars.
 
 - **Good for:** Floating toolbars and controls over rich content
-- **Watch out:** Busy or low-contrast backgrounds. Test legibility
+- **Watch out:** Busy or low-contrast backgrounds, and text legibility that nobody tests
 - **Seen in:** iOS 26, macOS Tahoe, Apple Music
 - **Browser support:** backdrop-filter (since Sep 2024) is fine in current major browsers but not older ones (Baseline Newly available).
 
@@ -17,7 +17,7 @@ Design this interface in the Liquid Glass visual style.
 
 What it is: Apple's newer take on glass: clear, lens-like controls with bright edge highlights that bend the colors behind them. Controls float above the content. They do not sit in solid bars.
 Good for: Floating toolbars and controls over rich content.
-Watch out: Busy or low-contrast backgrounds. Test legibility.
+Watch out: Busy or low-contrast backgrounds, and text legibility that nobody tests.
 Seen in: iOS 26, macOS Tahoe, Apple Music
 Browser support: backdrop-filter (since Sep 2024) is fine in current major browsers but not older ones (Baseline Newly available).
 

@@ -9,7 +9,7 @@ Background layers move slower than the foreground, which gives a sense of depth.
 - **Good for:** Stories and brand moments
 - **Watch out:** Every page, because it can cause motion sickness and lag
 - **Seen in:** travel and brand stories, Apple product pages, game sites
-- **Browser support:** Works in all major browsers (Baseline Widely available): they support every web feature checked in this code.
+- **Browser support:** Works in all major browsers (Baseline Widely available). Browsers support every web feature that the site found in this code.
 
 ## Prompt for an AI assistant
 
@@ -19,7 +19,7 @@ What it is: Background layers move slower than the foreground, which gives a sen
 Good for: Stories and brand moments.
 Watch out: Every page, because it can cause motion sickness and lag.
 Seen in: travel and brand stories, Apple product pages, game sites
-Browser support: Works in all major browsers (Baseline Widely available): they support every web feature checked in this code.
+Browser support: Works in all major browsers (Baseline Widely available). Browsers support every web feature that the site found in this code.
 
 Requirements:
 1. Match my existing stack, components and design tokens. If I have none, use semantic HTML, CSS and a little vanilla JavaScript.

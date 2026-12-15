@@ -7,9 +7,9 @@ Components and UX patterns · kindofui build 1016 · Live demo: https://kindofui
 Grey shimmering shapes show where content will be while it loads, so the page feels faster and doesn't jump.
 
 - **Good for:** Content that loads within a few seconds
-- **Watch out:** Very short loads, and screens that already show data (keep the last known value)
+- **Watch out:** Very short loads, and screens that already show data, where the last known value is better
 - **Seen in:** YouTube, Facebook, LinkedIn, Swiggy
-- **Browser support:** Works in all major browsers (Baseline Widely available): they support every web feature checked in this code.
+- **Browser support:** Works in all major browsers (Baseline Widely available). Browsers support every web feature that the site found in this code.
 
 ## Prompt for an AI assistant
 
@@ -17,9 +17,9 @@ Build this UI pattern for my app: Skeleton loading.
 
 What it is: Grey shimmering shapes show where content will be while it loads, so the page feels faster and doesn't jump.
 Good for: Content that loads within a few seconds.
-Watch out: Very short loads, and screens that already show data (keep the last known value).
+Watch out: Very short loads, and screens that already show data, where the last known value is better.
 Seen in: YouTube, Facebook, LinkedIn, Swiggy
-Browser support: Works in all major browsers (Baseline Widely available): they support every web feature checked in this code.
+Browser support: Works in all major browsers (Baseline Widely available). Browsers support every web feature that the site found in this code.
 
 Requirements:
 1. Match my existing stack, components and design tokens. If I have none, use semantic HTML, CSS and a little vanilla JavaScript.

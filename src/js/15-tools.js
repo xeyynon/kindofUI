@@ -56,7 +56,7 @@
     e.preventDefault(); const val = k => (quiz.querySelector(`input[name="tf-${k}"]:checked`) || {}).value;
     const a = { build: val('build'), users: val('users'), mood: val('mood'), theme: val('theme') || 'any' };
     const miss = Q.filter(q => !a[q[0]]).map(q => q[1].toLowerCase().replace('?', ''));
-    if (miss.length) { $('.tl-note', quiz).textContent = 'Answer these first: ' + miss.map(m => m[0].toUpperCase() + m.slice(1)).join('; ') + '.'; fout.hidden = true; return; }
+    if (miss.length) { $('.tl-note', quiz).textContent = 'Answer these first: ' + miss.map(m => m[0].toUpperCase() + m.slice(1) + '?').join(' '); fout.hidden = true; return; }
     $('.tl-note', quiz).textContent = '';
     const scored = Object.entries(ST).filter(([, t]) => !(a.theme === 'dark' && t[3] === 'l') && !(a.theme === 'light' && t[3] === 'd'))
       .map(([id, t], i) => [id, (t[0].split(' ').includes(a.build) ? 3 : 0) + (t[2].split(' ').includes(a.mood) ? 3 : 0) + (t[1].split(' ').includes(a.users) ? 2 : 0), i])
@@ -65,7 +65,7 @@
     const lay = LAY[a.build], pat = [...new Set([...PAT[a.build], ...(USERX[a.users] || [])])].slice(0, 5), laws = [...LAWS[a.build], 'a11y', 'focus'];
     lastPicks = [...styles, ...lay, ...pat, ...laws].filter(card);
     const group = (h, ids) => `<h3>${h}</h3><ul class="tl-list">${ids.filter(card).map(id => row(id)).join('')}</ul>`;
-    fout.innerHTML = `<p class="tl-src">Matched from kindofui's notes on each card (what it is good for and where to watch out), not from user research data. Open any card to try it.</p>`
+    fout.innerHTML = `<p class="tl-src">kindofui matches these from its notes on each card (what it is good for and where to watch out). It does not use user research data. Open any card to try it.</p>`
       + group('Visual styles', styles) + group('Layout and navigation', lay) + group('Patterns to use', pat) + group('Rules to keep', laws)
       + '<div class="tl-actions"><button type="button" class="tl-btn tl-primary" data-act="save">Save all ' + lastPicks.length + ' and open Brief builder</button><button type="button" class="tl-btn" data-act="restart">Start over</button></div>';
     fout.hidden = false; fout.querySelector('h3').setAttribute('tabindex', '-1'); fout.querySelector('h3').focus();
@@ -83,10 +83,10 @@
         R('Drawer (side sheet)', 'sidebar', 'Longer forms and details fit in a panel that slides in, keeps the page visible behind it, and closes back to where they were.')),
       N('Does it only tell them that something already happened?', R('Toast', 'modal', 'A short message at the edge that disappears by itself. Add Undo for anything destructive. Never let a toast be the only place where important information appears.'),
         N('Is it attached to one button or item on the page?', N('Will they click things inside it?', R('Popover', 'tooltip', 'Opens on click, can hold links and controls, and closes with Esc or a click outside.'),
-          R('Tooltip', 'tooltip', 'A short label on hover and keyboard focus. Touch screens have no hover, so never put information people need to finish the task only in a tooltip.')),
+          R('Tooltip', 'tooltip', 'A short label on hover and keyboard focus. Touch screens have no hover. If people need the information to finish the task, never put it only in a tooltip.')),
           R('Inline message or banner', 'errors', 'Show the message in the page, at the place where it applies. It stays until someone solves the problem, and it blocks nothing.'))))],
     ['views', 'Tabs, segmented control, accordion or stepper?', N('Must people complete the parts in a fixed order?',
-      R('Stepper / wizard', 'stepper', 'Shows where they are and what is left. Use it for checkout and sign-up. Let people return to a step without loss of what they typed.'),
+      R('Stepper / wizard', 'stepper', 'Shows where they are and what is left. Use it for checkout and sign-up. Let people return to a step. Keep what they typed.'),
       N('Do people need to see more than one part at once, or is the screen narrow with long content?', R('Accordion', 'accordion', 'Sections stack and open in place, which suits phones and FAQs. Write headings people can scan while everything is closed.'),
         N('Are the options different views of the same data, like List and Grid or Day, Week and Month?', R('Segmented control', 'tabs', 'A compact switch between 2 to 5 views of the same thing. The content stays the same. Only its presentation changes.'),
           R('Tabs', 'tabs', 'Separate panels of related content on one page. Keep labels short. Use only as many tabs as fit on one line.'))))],
@@ -100,12 +100,12 @@
           R('Hamburger menu', 'hamburger', 'Fine for secondary links. But people use hidden menus less, so keep the most used sections visible on screen.'))),
       N('Is it a website people read, or an app people work in?', N('Hundreds of categories, like a big shop or news site?', R('Mega menu', 'mega', 'Shows many categories at once in a grouped panel. Make it work with the keyboard and on click, not only on hover.'),
           R('Top navbar (sticky header)', 'stickynav', 'The standard most sites use, so people know it already. Keep it short so it does not eat small screens.'), 'Yes', 'No'),
-        N('More than 7 places to go, or nested sections?', R('Sidebar', 'sidebar', 'Room for many sections and nested sections. Let it collapse on smaller screens. Add a command palette for power users.'),
+        N('More than 7 places to go, or nested sections?', R('Sidebar', 'sidebar', 'Room for many sections, including sections inside sections. Let it collapse on smaller screens. Add a command palette for power users.'),
           R('Navigation rail', 'navrail', 'A slim bar for 3 to 7 destinations that leaves room for the work. Always show labels.')), 'Website', 'App'))],
     ['loading', 'Spinner, skeleton, progress bar or last known value?', N('Is there already data on screen from before, like numbers on a dashboard or an inbox list?',
       R('Keep the last known value', 'lastknown', 'Leave the old data on screen. Add a small "Updating" note and the time of the last update. Then change the values in place, with no movement on the screen. People can read all the time, and a wait that keeps you busy feels shorter than an empty one. Only the very first load, when there is nothing to show yet, needs a skeleton.'),
       N('Does it usually finish in under about one second?',
-      R('No loader, just instant feedback', 'doherty', 'Under a second, a loader only flashes and distracts. Respond to the click at once, for example with a pressed state or an optimistic update.'),
+      R('No loader, just feedback at once', 'doherty', 'Under a second, a loader only flashes and distracts. Respond to the click at once, for example with a pressed state or an optimistic update.'),
       N('Can you tell how far along it is, like a percentage, steps or file size?', R('Progress bar', 'loaders', 'Real progress makes a wait easier and tells people whether to wait. For long jobs, show the steps or the time left. Let people cancel.'),
         N('Do you load a page or list whose layout you already know?', R('Skeleton screen', 'skeleton', 'Grey shapes in the final layout make the page feel faster and stop jumps when content arrives. A common rule of thumb: wait about 300 ms before you show it. After it appears, keep it about 500 ms, so fast loads never flash.'),
           R('Spinner', 'loaders', 'Fine for short, unknown waits on one action. Wait about 300 ms before you show it, so fast actions never flash (a rule of thumb). If it can take more than about 10 seconds, show a progress message instead. Let people cancel.')))))],
@@ -117,7 +117,7 @@
       N('Did the person just submit the whole form?', R('Error summary on top plus a message at each field', 'errsummary', 'List every problem at the top. Link each one to its field. Move focus to the list. Keep the message next to each field too. Source: GOV.UK Design System.'),
         R('Check each field when they leave it', 'validation', 'After the person leaves the field, say what is wrong. Remove the message on the keystroke that fixes the problem. The research is mixed. A 2009 test (Wroblewski) favoured a check after each field. A 2007 study (Bargas-Avila et al.) favoured a check at the end of the form. Test with your own users.'), 'Yes, they pressed Submit', 'No, they are still on the form'))],
     ['choice', 'Switch, checkbox or radio buttons?', N('Does the change apply at once, with no Save button?',
-      R('Switch', 'settings', 'A switch is an instant on or off, like a light switch. Never put switches in a form that waits for Save. Source: NN/g on toggle switches (2018).'),
+      R('Switch', 'settings', 'A switch takes effect at once, like a light switch. Never put switches in a form that waits for Save. Source: NN/g on toggle switches (2018).'),
       N('Is it a single yes or no inside a form that people submit?', R('One checkbox', null, 'Use it for one yes or no that applies when people send the form, like "Email me the receipt". Write the label so that a tick means yes. Source: NN/g on checkboxes and radio buttons (2004).'),
         N('Can people pick more than one option?', R('Checkboxes', 'facets', 'Each option is independent, like filters. Show all of them. People can tick any number. Source: NN/g (2004).'),
           R('Radio buttons', null, 'Exactly one choice from a short list. Show every option. Preselect one, or offer an explicit "None". Source: NN/g (2004).'), 'Yes, any number', 'No, exactly one')))],
@@ -128,8 +128,8 @@
           R('Dropdown, as a last resort', null, 'Only for a medium list people browse when space is tight. In GOV.UK tests, people struggled to close dropdowns, tried to type in them and missed that they scroll. No study gives a reliable option count to switch at.'))))],
     ['filters', 'Filters: update live or use an Apply button?', N('Is this a filter sheet on a phone?',
       R('Apply button', 'facets', 'On phones, let people set several filters in the sheet before one Apply. Then the page does not reload under their thumb. Source: NN/g on applying filters (2016).'),
-      N('Do results update almost instantly, well under a second?', N('Do people explore, rather than know exactly what they want?',
-          R('Update live', 'facets', 'Instant results let people see what each filter does and explore. Dim the results briefly while they update. Source: NN/g (2016).'),
+      N('Do results update almost at once, well under a second?', N('Do people explore, rather than know exactly what they want?',
+          R('Update live', 'facets', 'Results that update at once let people see what each filter does and explore. Dim the results briefly while they update. Source: NN/g (2016).'),
           R('Apply button', 'facets', 'When people know several criteria at the start, one Apply means that they do not watch the page reload after every tick. Source: NN/g (2016).'), 'They explore', 'They know what they want'),
         R('Apply button', 'facets', 'When results take a while, live filters freeze the page between every tick. Let people set all of them before one Apply. Source: NN/g (2016).')))],
     ['message', 'Toast, inline message, banner or dialog?', N('Is it an error the person has to fix?',
@@ -140,7 +140,7 @@
     /* R10-2. Wording checked on 2026-12-15 against the GOV.UK Design System Dates pattern and Date input component, the GDS blog post on
        input type number (2020) and Discussion #2375 (2022). No date card exists, so no answer links a card (R-03: the labels card does not cover date fields). */
     ['date', 'Date fields or a calendar picker?', N('Do people choose from dates that you offer, like an appointment or a delivery slot?',
-      R('Calendar picker, with a text field too', null, 'A calendar helps when people need a date in the near future or recent past. It also helps when they need the day of the week, or need to see dates next to each other. Never make it the only way in: people must be able to type the date, also when JavaScript fails. Source: GOV.UK Design System, Dates pattern. In GOV.UK Discussion #2375 (2022), service teams reported that weeks that start on Monday or on Sunday confused a user. They also reported a calendar that did not fit small phones.'),
+      R('Calendar picker, with a text field too', null, 'A calendar helps when people need a date in the near future or recent past. It also helps when they need the day of the week, or need to see dates next to each other. Never make it the only way in: people must be able to type the date, even when JavaScript fails. Source: GOV.UK Design System, Dates pattern. In GOV.UK Discussion #2375 (2022), service teams reported that weeks that start on Monday or on Sunday confused a user. They also reported a calendar that did not fit small phones.'),
       N('Do people know the exact date, or can they find it easily, like a date of birth?',
         N('Do they copy it from a document or card, like a passport or a bank card?',
           R('Fields that match the document', null, 'Use the same order and format for the fields as the date on the document. Then people can copy it accurately. Source: GOV.UK Design System, Dates pattern.'),
@@ -171,7 +171,7 @@
   const br = $('.tl-brief', root);
   const TARGETS = ['All major browsers (safest)', 'Current major browsers only', 'Newest Chrome only'], TARGET_TERM = ['Baseline Widely available', 'Baseline Newly available', ''];
   const STACKS = ['Match my existing stack', 'React + Tailwind CSS', 'Next.js', 'Vue', 'Svelte', 'Plain HTML, CSS and JavaScript', 'Flutter', 'SwiftUI'];
-  br.innerHTML = '<p class="tl-src">Your answers stay in this browser, so you can return to them. Clear the form removes them. The brief uses the four levels that Park et al. (CHI 2026) found in UI generation guides. Which cards go in which level is kindofui\'s own choice. The brief asks for the states of the components it lists under Components.</p><div class="tl-form"><label>Project name<input id="tb-name" maxlength="80" placeholder="Northwind shop"></label>'
+  br.innerHTML = '<p class="tl-src">Your answers stay in this browser, so you can return to them. The Clear the form button removes them. The brief uses the four levels that Park et al. (CHI 2026) found in UI generation guides. Which cards go in which level is kindofui\'s own choice. The brief asks for the states of the components it lists under Components.</p><div class="tl-form"><label>Project name<input id="tb-name" maxlength="80" placeholder="Northwind shop"></label>'
     + '<label>What it is<textarea id="tb-what" rows="1" maxlength="400" placeholder="An online shop for handmade lamps"></textarea></label>'
     + '<label>Who it is for<input id="tb-who" maxlength="160" placeholder="Shoppers on phones, 25 to 45"></label>'
     + '<label>Stack<select id="tb-stack">' + STACKS.map(s => `<option>${s}</option>`).join('') + '</select></label>'
@@ -228,7 +228,7 @@
 
   /* ===== 4. UX audit ===== */
   const AUD = [
-    ['Usability', [['fitts', 'Main buttons are big (at least 44 by 44 px on touch) and close to where the hand or pointer already is.'], ['hick', 'Choices are grouped into clear categories, and the common ones are easy to find.'],
+    ['Usability', [['fitts', 'Main buttons are big (at least 44 by 44 px on touch) and close to where the hand or pointer already is.'], ['hick', 'Clear categories group the choices, and the common ones are easy to find.'],
       ['jakob', 'Navigation, search, cart and forms work the way people know from other sites.'], ['miller', 'Long numbers, codes and lists appear in small groups.'],
       ['gestalt', 'Related things sit close together or in a shared box, and unrelated things sit apart.'], ['vonrestorff', 'Only one thing on each screen looks different from the rest: the main action.'],
       ['tesler', 'Smart defaults handle the hard parts, so the user does not have to.'], ['nielsen', 'People can always see what the system does, undo mistakes, and read words they use themselves.']]],
@@ -245,21 +245,21 @@
        R-03: keyboard, reflow and between-widths were unlinked because their cards (focusafter, responsive) do not explain the check. */
     ['Check by hand', [[null, 'With only the keyboard (Tab, Shift+Tab, Enter, Space, arrow keys, Esc), you can finish every task on the screen. Tab goes to every control in order, and you can always move focus out of each part.', 'hand-keyboard'],
       [null, 'At 320 px wide (the same as 400% zoom on a 1280 px screen), everything fits with no sideways scroll. Only parts that need two directions, like a data table or a map, can scroll sideways.', 'hand-reflow'],
-      ['aria', 'Each button, link and image name says what it is or does, also when a screen reader reads it alone. No name is only "Click here", "Read more" or "image".', 'hand-names'],
+      ['aria', 'Each button, link and image name says what it is or does, even when a screen reader reads it alone. No name is only "Click here", "Read more" or "image".', 'hand-names'],
       ['aria', 'Every image that carries meaning has alt text that says what it shows. Decorative images have an empty alt.', 'hand-alt'],
       [null, 'With a very long name (for example 60 characters, no spaces) in a field, list or card, nothing overlaps or spills. With an empty value, nothing collapses.', 'hand-content'],
       [null, 'Drag the window slowly from 320 to 1280 px wide. At every width, not only at your breakpoints, no part overlaps another, goes outside its box or scrolls sideways.', 'hand-between'],
       [null, 'Side by side with the design, the build matches on position, size, colour, font and text, and no part is missing.', 'hand-design']]]
   ].map(([g, items]) => [g, items.filter(x => !x[0] || card(x[0]))]);
   root._agent = { topics: TOPICS, audit: AUD };
-  const HAND_SRC = 'Automated checkers find only part of what goes wrong, so these need a person. Based on: UK GDS accessibility monitoring 2022 to 2024 found contrast, focus and keyboard failures on most of the sites it tested. WCAG 2.2 Reflow (320 px) is the source of the 320 px width. Walsh et al. 2017 found layouts that failed in narrow width ranges. Calò et al. 2026 found that alt="image" passed automated checks in one study of generated UIs. Liu et al. 2020 (Owl Eyes) found that real content broke screens. Moran et al. 2018 found design and build differences in one small Android study.';
+  const HAND_SRC = 'Automated checkers find only part of what goes wrong, so these need a person. Based on: UK GDS accessibility monitoring 2022 to 2024 found contrast, focus and keyboard failures on most of the sites it tested. WCAG 2.2 Reflow (320 px) sets the 320 px check, and Walsh et al. 2017 found layouts that failed in narrow width ranges. Calò et al. 2026 found that alt="image" passed automated checks in one study of generated UIs. Liu et al. 2020 (Owl Eyes) found that real content broke screens. Moran et al. 2018 found design and build differences in one small Android study.';
   const au = $('.tl-audit', root); let ans = store('kui-audit') || {};
   const key = x => x[2] || x[0];
   au.innerHTML = '<p class="tl-src">Answer for your own product. Some checks link to the card that explains them. Answers stay in this browser. Do you review a screen with another person? Use the <button type="button" class="tl-link" id="au-gocrit">critique template</button> below the checks.</p><div class="tl-score" aria-live="polite"></div>'
     + AUD.map(([g, items]) => `<fieldset class="tl-group"><legend>${g}</legend>` + (g === 'Check by hand' ? `<p class="tl-src tl-groupsrc">${esc(HAND_SRC)}</p>` : '') + items.map(x => { const id = x[0], k = key(x), q = x[1]; return `<div class="tl-check-row" data-id="${k}"><p>${esc(q)}${id ? ` <a href="#${id}">${esc(title(id))}</a>` : ''}</p><div class="tl-seg" role="radiogroup" aria-label="${esc(q)}">`
       + [['y', 'Yes'], ['n', 'No'], ['x', 'N/A']].map(([v, l]) => `<label><input type="radio" name="au-${k}" value="${v}"${ans[k] === v ? ' checked' : ''}><span>${l}</span></label>`).join('') + '</div></div>'; }).join('') + '</fieldset>').join('')
     + '<div class="tl-actions"><button type="button" class="tl-btn tl-primary" id="au-todo">Copy to-do list</button><button type="button" class="tl-btn" id="au-ai">Copy AI review prompt</button><button type="button" class="tl-btn" id="au-reset">Reset answers</button></div>'
-    + '<div class="tl-crit"><h3 id="au-crit" tabindex="-1">Critique template</h3><p class="tl-src">Use it to review your own screen, or a classmate\'s or a colleague\'s. In Yuan et al. 2016, students with a list of principles gave feedback that the people who received it rated about as helpful as experts\'. In Ngoon et al. 2018, CritiqueKit, good comments were specific, actionable and justified. A fixed list of tips on its own did not improve feedback. The template stays fixed because it asks for the reason. Yuan et al. found a reason more often in top expert notes than in student notes.</p>'
+    + '<div class="tl-crit"><h3 id="au-crit" tabindex="-1">Critique template</h3><p class="tl-src">Use it to review your own screen, or a classmate\'s or a colleague\'s. Based on Yuan et al. 2016 and Ngoon et al. 2018 (CritiqueKit). In Yuan et al., students with a list of principles gave feedback that its receivers rated about as helpful as feedback from experts. In Ngoon et al., good comments were specific, actionable and justified, but a fixed list of tips on its own did not improve feedback. The template stays fixed because it asks for the reason. Yuan et al. found a reason more often in top expert notes than in student notes.</p>'
     + '<pre class="tl-critpre" id="au-critout" tabindex="0"></pre><div class="tl-actions"><button type="button" class="tl-btn" id="au-critcopy">Copy critique template</button></div></div>';
   /* rows: [group, answer key, text, cardId or null] */
   const ALL = AUD.flatMap(([g, items]) => items.map(x => [g, key(x), x[1], x[0]]));

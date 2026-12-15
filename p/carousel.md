@@ -9,7 +9,7 @@ One slide at a time with arrows and dots.
 - **Good for:** A few equally important visual items
 - **Watch out:** Key content in later slides, because most people never see every slide
 - **Seen in:** Amazon and eBay homepages
-- **Browser support:** Works in all major browsers (Baseline Widely available): they support every web feature checked in this code.
+- **Browser support:** Works in all major browsers (Baseline Widely available). Browsers support every web feature that the site found in this code.
 
 ## Prompt for an AI assistant
 
@@ -19,7 +19,7 @@ What it is: One slide at a time with arrows and dots.
 Good for: A few equally important visual items.
 Watch out: Key content in later slides, because most people never see every slide.
 Seen in: Amazon and eBay homepages
-Browser support: Works in all major browsers (Baseline Widely available): they support every web feature checked in this code.
+Browser support: Works in all major browsers (Baseline Widely available). Browsers support every web feature that the site found in this code.
 
 Requirements:
 1. Match my existing stack, components and design tokens. If I have none, use semantic HTML, CSS and a little vanilla JavaScript.

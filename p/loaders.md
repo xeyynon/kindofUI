@@ -7,9 +7,9 @@ Components and UX patterns · kindofui build 1016 · Live demo: https://kindofui
 Spinners for short unknown waits, progress bars and rings when you know how far along it is, and buttons that show they're working.
 
 - **Good for:** A sign that work is in progress
-- **Watch out:** Spinners for long tasks. Show real progress
+- **Watch out:** Spinners for long tasks, instead of real progress
 - **Seen in:** Google Drive uploads, YouTube, every form submit
-- **Browser support:** Works in all major browsers (Baseline Widely available): they support every web feature checked in this code.
+- **Browser support:** Works in all major browsers (Baseline Widely available). Browsers support every web feature that the site found in this code.
 
 ## Prompt for an AI assistant
 
@@ -17,9 +17,9 @@ Build this UI pattern for my app: Loaders & progress.
 
 What it is: Spinners for short unknown waits, progress bars and rings when you know how far along it is, and buttons that show they're working.
 Good for: A sign that work is in progress.
-Watch out: Spinners for long tasks. Show real progress.
+Watch out: Spinners for long tasks, instead of real progress.
 Seen in: Google Drive uploads, YouTube, every form submit
-Browser support: Works in all major browsers (Baseline Widely available): they support every web feature checked in this code.
+Browser support: Works in all major browsers (Baseline Widely available). Browsers support every web feature that the site found in this code.
 
 Requirements:
 1. Match my existing stack, components and design tokens. If I have none, use semantic HTML, CSS and a little vanilla JavaScript.

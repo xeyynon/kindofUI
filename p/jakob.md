@@ -10,7 +10,7 @@ People spend most of their time on other sites, so they expect yours to work the
 - **Watch out:** Reinvented versions of patterns people already know
 - **Limits and misuse:** It says people expect familiar patterns, not that every new idea fails. One opinion piece (Moss 2022) names a misuse: the law used as a reason to stop all experiments.
 - **Based on:** Jakob Nielsen, 2000, The End of Web Design (NN/g)
-- **Browser support:** Works in all major browsers (Baseline Widely available): they support every web feature checked in this code.
+- **Browser support:** Works in all major browsers (Baseline Widely available). Browsers support every web feature that the site found in this code.
 
 ## Prompt for an AI assistant
 
@@ -21,7 +21,7 @@ Good for: Navigation, carts, search, forms.
 Watch out: Reinvented versions of patterns people already know.
 Limits and misuse: It says people expect familiar patterns, not that every new idea fails. One opinion piece (Moss 2022) names a misuse: the law used as a reason to stop all experiments.
 Based on: Jakob Nielsen, 2000, The End of Web Design (NN/g)
-Browser support: Works in all major browsers (Baseline Widely available): they support every web feature checked in this code.
+Browser support: Works in all major browsers (Baseline Widely available). Browsers support every web feature that the site found in this code.
 
 For each screen or component I share:
 1. Point to each exact place where it breaks this law. Say why it matters to the user.
@@ -29,7 +29,7 @@ For each screen or component I share:
 3. When I tell you, apply the fixes in code. Keep my existing styles.
 4. Tell me how to check the result, for example with a quick user test or a measurement.
 
-The kindofui example below shows the law in a small working demo.
+The kindofui code below is a small working demo of the law.
 
 ## Code
 

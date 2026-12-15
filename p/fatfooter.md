@@ -9,7 +9,7 @@ A large footer with grouped links, a newsletter box and legal info. It acts as a
 - **Good for:** Large sites: sitemap, help, legal, newsletter
 - **Watch out:** Apps where nobody reaches the footer
 - **Seen in:** Apple, Amazon, large retail and news sites
-- **Browser support:** Works in all major browsers (Baseline Widely available): they support every web feature checked in this code.
+- **Browser support:** Works in all major browsers (Baseline Widely available). Browsers support every web feature that the site found in this code.
 
 ## Prompt for an AI assistant
 
@@ -19,7 +19,7 @@ What it is: A large footer with grouped links, a newsletter box and legal info. 
 Good for: Large sites: sitemap, help, legal, newsletter.
 Watch out: Apps where nobody reaches the footer.
 Seen in: Apple, Amazon, large retail and news sites
-Browser support: Works in all major browsers (Baseline Widely available): they support every web feature checked in this code.
+Browser support: Works in all major browsers (Baseline Widely available). Browsers support every web feature that the site found in this code.
 
 Requirements:
 1. Match my existing stack, components and design tokens. If I have none, use semantic HTML, CSS and a little vanilla JavaScript.

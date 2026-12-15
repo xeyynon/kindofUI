@@ -9,7 +9,7 @@ Columns for each stage of work, with cards that move left to right.
 - **Good for:** Tasks that move through stages
 - **Watch out:** Data with no clear stages, or hundreds of items
 - **Seen in:** Trello, Jira, Linear, GitHub Projects
-- **Browser support:** Works in all major browsers (Baseline Widely available): they support every web feature checked in this code.
+- **Browser support:** Works in all major browsers (Baseline Widely available). Browsers support every web feature that the site found in this code.
 
 ## Prompt for an AI assistant
 
@@ -19,7 +19,7 @@ What it is: Columns for each stage of work, with cards that move left to right.
 Good for: Tasks that move through stages.
 Watch out: Data with no clear stages, or hundreds of items.
 Seen in: Trello, Jira, Linear, GitHub Projects
-Browser support: Works in all major browsers (Baseline Widely available): they support every web feature checked in this code.
+Browser support: Works in all major browsers (Baseline Widely available). Browsers support every web feature that the site found in this code.
 
 Requirements:
 1. Match my existing stack, components and design tokens. If I have none, use semantic HTML, CSS and a little vanilla JavaScript.

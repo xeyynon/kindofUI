@@ -9,7 +9,7 @@ Visual styles · kindofui build 1016 · Live demo: https://kindofui.vercel.app/#
 - **Good for:** Events, festivals, youth campaigns
 - **Watch out:** Long-term product UI, because it tires the eye
 - **Based on:** Memphis Group, Milan 1981: Ettore Sottsass, Carlton bookcase and Casablanca sideboard
-- **Browser support:** Works in all major browsers (Baseline Widely available): they support every web feature checked in this code.
+- **Browser support:** Works in all major browsers (Baseline Widely available). Browsers support every web feature that the site found in this code.
 
 ## Prompt for an AI assistant
 
@@ -19,7 +19,7 @@ What it is: 1980s-inspired chaos: squiggles, triangles, dot patterns and clashin
 Good for: Events, festivals, youth campaigns.
 Watch out: Long-term product UI, because it tires the eye.
 Based on: Memphis Group, Milan 1981: Ettore Sottsass, Carlton bookcase and Casablanca sideboard
-Browser support: Works in all major browsers (Baseline Widely available): they support every web feature checked in this code.
+Browser support: Works in all major browsers (Baseline Widely available). Browsers support every web feature that the site found in this code.
 
 Requirements:
 1. Match my existing stack, components and design tokens. If I have none, use semantic HTML, CSS and a little vanilla JavaScript.

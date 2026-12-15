@@ -7,9 +7,9 @@ Visual styles · kindofui build 1016 · Live demo: https://kindofui.vercel.app/#
 Solid colors, no shadows, no gradients, no textures. Simple icons and crisp shapes.
 
 - **Good for:** Icons, dashboards, simple informative UIs
-- **Watch out:** Controls that do not look clickable. Add hover and focus cues
+- **Watch out:** Controls that do not look clickable, with no hover or focus cues
 - **Seen in:** Windows 8 Metro, early iOS 7, Microsoft Office icons
-- **Browser support:** Works in all major browsers (Baseline Widely available): they support every web feature checked in this code.
+- **Browser support:** Works in all major browsers (Baseline Widely available). Browsers support every web feature that the site found in this code.
 
 ## Prompt for an AI assistant
 
@@ -17,9 +17,9 @@ Design this interface in the Flat design visual style.
 
 What it is: Solid colors, no shadows, no gradients, no textures. Simple icons and crisp shapes.
 Good for: Icons, dashboards, simple informative UIs.
-Watch out: Controls that do not look clickable. Add hover and focus cues.
+Watch out: Controls that do not look clickable, with no hover or focus cues.
 Seen in: Windows 8 Metro, early iOS 7, Microsoft Office icons
-Browser support: Works in all major browsers (Baseline Widely available): they support every web feature checked in this code.
+Browser support: Works in all major browsers (Baseline Widely available). Browsers support every web feature that the site found in this code.
 
 Requirements:
 1. Match my existing stack, components and design tokens. If I have none, use semantic HTML, CSS and a little vanilla JavaScript.

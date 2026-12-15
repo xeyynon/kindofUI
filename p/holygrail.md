@@ -9,7 +9,7 @@ Header on top, footer at the bottom, and three columns between them: navigation,
 - **Good for:** Docs, news, admin panels, wikis
 - **Watch out:** Phones, unless the side columns collapse
 - **Seen in:** MDN docs, Wikipedia, news sites, admin panels
-- **Browser support:** Works in all major browsers (Baseline Widely available): they support every web feature checked in this code.
+- **Browser support:** Works in all major browsers (Baseline Widely available). Browsers support every web feature that the site found in this code.
 
 ## Prompt for an AI assistant
 
@@ -19,7 +19,7 @@ What it is: Header on top, footer at the bottom, and three columns between them:
 Good for: Docs, news, admin panels, wikis.
 Watch out: Phones, unless the side columns collapse.
 Seen in: MDN docs, Wikipedia, news sites, admin panels
-Browser support: Works in all major browsers (Baseline Widely available): they support every web feature checked in this code.
+Browser support: Works in all major browsers (Baseline Widely available). Browsers support every web feature that the site found in this code.
 
 Requirements:
 1. Match my existing stack, components and design tokens. If I have none, use semantic HTML, CSS and a little vanilla JavaScript.

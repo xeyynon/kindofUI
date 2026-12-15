@@ -9,7 +9,7 @@ A persona is a short profile of a typical user, with goals, frustrations and con
 - **Good for:** A team that stays focused on real needs
 - **Watch out:** Invented personas not based on research
 - **Based on:** NN/g on personas: they must be based on user research
-- **Browser support:** Works in all major browsers (Baseline Widely available): they support every web feature checked in this code.
+- **Browser support:** Works in all major browsers (Baseline Widely available). Browsers support every web feature that the site found in this code.
 
 ## Prompt for an AI assistant
 
@@ -19,7 +19,7 @@ What it is: A persona is a short profile of a typical user, with goals, frustrat
 Good for: A team that stays focused on real needs.
 Watch out: Invented personas not based on research.
 Based on: NN/g on personas: they must be based on user research
-Browser support: Works in all major browsers (Baseline Widely available): they support every web feature checked in this code.
+Browser support: Works in all major browsers (Baseline Widely available). Browsers support every web feature that the site found in this code.
 
 Steps:
 1. Ask me the few questions you need about my product and users first.
@@ -27,7 +27,7 @@ Steps:
 3. Make the outputs of the method (for example notes, a table or a checklist) in plain text I can share.
 4. Tell me what to do next and how I can know that it worked.
 
-The kindofui example below shows the method in a small working demo.
+The kindofui code below is a small working demo of the method.
 
 ## Code
 

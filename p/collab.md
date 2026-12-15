@@ -9,7 +9,7 @@ See who else is here: avatar stack, named cursors, other people's selections and
 - **Good for:** Docs, design tools, whiteboards
 - **Watch out:** Single-user tools where presence is noise
 - **Seen in:** Figma, Google Docs, Miro, Notion
-- **Browser support:** Works in all major browsers (Baseline Widely available): they support every web feature checked in this code.
+- **Browser support:** Works in all major browsers (Baseline Widely available). Browsers support every web feature that the site found in this code.
 
 ## Prompt for an AI assistant
 
@@ -19,7 +19,7 @@ What it is: See who else is here: avatar stack, named cursors, other people's se
 Good for: Docs, design tools, whiteboards.
 Watch out: Single-user tools where presence is noise.
 Seen in: Figma, Google Docs, Miro, Notion
-Browser support: Works in all major browsers (Baseline Widely available): they support every web feature checked in this code.
+Browser support: Works in all major browsers (Baseline Widely available). Browsers support every web feature that the site found in this code.
 
 Requirements:
 1. Match my existing stack, components and design tokens. If I have none, use semantic HTML, CSS and a little vanilla JavaScript.

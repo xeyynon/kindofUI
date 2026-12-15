@@ -9,7 +9,7 @@ One-time code boxes that jump to the next box as you type and accept a pasted co
 - **Good for:** Sign-in and two-step verification
 - **Watch out:** Code fields that block paste
 - **Seen in:** banking apps, WhatsApp, Google 2-step verification
-- **Browser support:** Works in all major browsers (Baseline Widely available): they support every web feature checked in this code.
+- **Browser support:** Works in all major browsers (Baseline Widely available). Browsers support every web feature that the site found in this code.
 
 ## Prompt for an AI assistant
 
@@ -19,7 +19,7 @@ What it is: One-time code boxes that jump to the next box as you type and accept
 Good for: Sign-in and two-step verification.
 Watch out: Code fields that block paste.
 Seen in: banking apps, WhatsApp, Google 2-step verification
-Browser support: Works in all major browsers (Baseline Widely available): they support every web feature checked in this code.
+Browser support: Works in all major browsers (Baseline Widely available). Browsers support every web feature that the site found in this code.
 
 Requirements:
 1. Match my existing stack, components and design tokens. If I have none, use semantic HTML, CSS and a little vanilla JavaScript.

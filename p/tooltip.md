@@ -9,7 +9,7 @@ A tooltip is a short label that appears on hover or focus. A popover is a small 
 - **Good for:** Labels for icon buttons and short hints
 - **Watch out:** Essential info, or touch-only screens
 - **Seen in:** Figma toolbar, Google Docs, Notion share menu
-- **Browser support:** Works in all major browsers (Baseline Widely available): they support every web feature checked in this code.
+- **Browser support:** Works in all major browsers (Baseline Widely available). Browsers support every web feature that the site found in this code.
 
 ## Prompt for an AI assistant
 
@@ -19,7 +19,7 @@ What it is: A tooltip is a short label that appears on hover or focus. A popover
 Good for: Labels for icon buttons and short hints.
 Watch out: Essential info, or touch-only screens.
 Seen in: Figma toolbar, Google Docs, Notion share menu
-Browser support: Works in all major browsers (Baseline Widely available): they support every web feature checked in this code.
+Browser support: Works in all major browsers (Baseline Widely available). Browsers support every web feature that the site found in this code.
 
 Requirements:
 1. Match my existing stack, components and design tokens. If I have none, use semantic HTML, CSS and a little vanilla JavaScript.

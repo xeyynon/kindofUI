@@ -7,9 +7,9 @@ Components and UX patterns · kindofui build 1016 · Live demo: https://kindofui
 While fresh data loads, keep the data from last time on screen. Add a small "Updating" note and the time of the last update. When the new data arrives, change the numbers in place. People can read the old data while the new data loads, and nothing jumps.
 
 - **Good for:** Dashboards, inboxes and lists that refresh data people already see
-- **Watch out:** First load, when there is nothing to show yet. Use a skeleton
+- **Watch out:** First load, when there is nothing to show yet and a skeleton is better
 - **Seen in:** email inboxes, analytics dashboards, apps built with SWR or TanStack Query
-- **Browser support:** Works in all major browsers (Baseline Widely available): they support every web feature checked in this code.
+- **Browser support:** Works in all major browsers (Baseline Widely available). Browsers support every web feature that the site found in this code.
 
 ## Prompt for an AI assistant
 
@@ -17,9 +17,9 @@ Build this UI pattern for my app: Last known value (stale-while-revalidate).
 
 What it is: While fresh data loads, keep the data from last time on screen. Add a small "Updating" note and the time of the last update. When the new data arrives, change the numbers in place. People can read the old data while the new data loads, and nothing jumps.
 Good for: Dashboards, inboxes and lists that refresh data people already see.
-Watch out: First load, when there is nothing to show yet. Use a skeleton.
+Watch out: First load, when there is nothing to show yet and a skeleton is better.
 Seen in: email inboxes, analytics dashboards, apps built with SWR or TanStack Query
-Browser support: Works in all major browsers (Baseline Widely available): they support every web feature checked in this code.
+Browser support: Works in all major browsers (Baseline Widely available). Browsers support every web feature that the site found in this code.
 
 Requirements:
 1. Match my existing stack, components and design tokens. If I have none, use semantic HTML, CSS and a little vanilla JavaScript.

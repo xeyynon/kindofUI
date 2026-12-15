@@ -9,7 +9,7 @@ Two halves with different jobs: one sells or shows a picture, the other holds th
 - **Good for:** Login, sign-up, before/after, two-option choices
 - **Watch out:** Content that needs full width, especially on phones
 - **Seen in:** Airtable and Webflow sign-in pages
-- **Browser support:** Works in all major browsers (Baseline Widely available): they support every web feature checked in this code.
+- **Browser support:** Works in all major browsers (Baseline Widely available). Browsers support every web feature that the site found in this code.
 
 ## Prompt for an AI assistant
 
@@ -19,7 +19,7 @@ What it is: Two halves with different jobs: one sells or shows a picture, the ot
 Good for: Login, sign-up, before/after, two-option choices.
 Watch out: Content that needs full width, especially on phones.
 Seen in: Airtable and Webflow sign-in pages
-Browser support: Works in all major browsers (Baseline Widely available): they support every web feature checked in this code.
+Browser support: Works in all major browsers (Baseline Widely available). Browsers support every web feature that the site found in this code.
 
 Requirements:
 1. Match my existing stack, components and design tokens. If I have none, use semantic HTML, CSS and a little vanilla JavaScript.

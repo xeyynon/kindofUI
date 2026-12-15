@@ -7,9 +7,9 @@ Components and UX patterns · kindofui build 1016 · Live demo: https://kindofui
 A bell with an unread count opens a panel of recent activity. Unread items have a tint and a dot.
 
 - **Good for:** Updates people need to act on
-- **Watch out:** Marketing noise. Respect quiet hours
+- **Watch out:** Marketing noise, and alerts during quiet hours
 - **Seen in:** GitHub, LinkedIn, Slack, Figma
-- **Browser support:** Works in all major browsers (Baseline Widely available): they support every web feature checked in this code.
+- **Browser support:** Works in all major browsers (Baseline Widely available). Browsers support every web feature that the site found in this code.
 
 ## Prompt for an AI assistant
 
@@ -17,9 +17,9 @@ Build this UI pattern for my app: Notification center.
 
 What it is: A bell with an unread count opens a panel of recent activity. Unread items have a tint and a dot.
 Good for: Updates people need to act on.
-Watch out: Marketing noise. Respect quiet hours.
+Watch out: Marketing noise, and alerts during quiet hours.
 Seen in: GitHub, LinkedIn, Slack, Figma
-Browser support: Works in all major browsers (Baseline Widely available): they support every web feature checked in this code.
+Browser support: Works in all major browsers (Baseline Widely available). Browsers support every web feature that the site found in this code.
 
 Requirements:
 1. Match my existing stack, components and design tokens. If I have none, use semantic HTML, CSS and a little vanilla JavaScript.
