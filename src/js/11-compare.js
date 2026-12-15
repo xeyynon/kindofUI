@@ -200,16 +200,20 @@
         '  input-field:', has('field') ? '    backgroundColor: "{colors.field}"' : '', has('on-field') ? '    textColor: "{colors.on-field}"' : '', '    typography: "{typography.body-md}"', rr('sm') ? '    rounded: "{rounded.sm}"' : '',
         '  card:', has('surface') ? '    backgroundColor: "{colors.surface}"' : '', has('on-surface') ? '    textColor: "{colors.on-surface}"' : '', rr('lg') ? '    rounded: "{rounded.lg}"' : '',
         '---'].filter(Boolean).join('\n');
-      const grade2 = r => r === null ? 'not measurable (see-through or gradient), check by eye' : r.toFixed(1) + ':1, ' + (r >= 7 ? 'passes AAA' : r >= 4.5 ? 'passes AA' : r >= 3 ? 'large text only' : 'fails');
+      const grade2 = r => r.toFixed(1) + ':1 (' + (r >= 7 ? 'passes AAA' : r >= 4.5 ? 'passes AA' : r >= 3 ? 'large text only' : 'fails') + ')';
+      const and = l => l.length > 1 ? l.slice(0, -1).join(', ') + ' and ' + l[l.length - 1] : l[0];
+      const cx = [['text on the surface', body], ['button text', btn], ['error text', err]], cOk = cx.filter(x => x[1] !== null), cNo = cx.filter(x => x[1] === null).map(x => x[0]);
+      const contrast = '- ' + (cOk.length ? `Contrast: ${and(cOk.map(([n, r]) => n + ' ' + grade2(r)))}. ` : '')
+        + (cNo.length ? `The background is see-through or a gradient, so the site cannot measure the contrast of ${and(cNo)}. Check ${cNo.length > 1 ? 'them' : 'it'} by eye. ` : '') + 'Keep body text at 4.5:1 or more.';
       const md = [y, '', `# ${label()}`, '',
         '## Overview', '', ...used.map(k => `**${NAMES[k]}.** ${line(k, /^What it is: (.*)$/m)}`), '', `Good for: ${line(base, /^Good for: (.*)$/m)}`, '',
         '## Colors', '', ...C.map(([k, v]) => `- **${k}** \`${v}\``), ...(notes.length ? ['', ...notes] : []), '',
         '## Typography', '', `One family, **${fam}**${/,/.test(t.font) ? ` (full stack: \`${t.font}\`)` : ''}. Headlines use weight ${parseInt(t['head-weight'], 10) || 400}, buttons ${parseInt(t['btn-weight'], 10) || 400}. Sizes are relative (rem), so they follow the root size.`, '',
         '## Elevation & Depth', '', t.shadow === 'none' ? 'No shadows. Hierarchy comes from color and borders.' : `Cards use \`box-shadow: ${t.shadow}\`.`, t.blur && t.blur !== 'none' ? `Surfaces blur what is behind them: \`backdrop-filter: ${t.blur}\`.` : '', '',
-        '## Shapes', '', R.length ? R.map(([k, v]) => `${k === 'sm' ? 'Inputs' : k === 'md' ? 'Buttons' : 'Cards'} use a ${v} corner radius.`).join(' ') : 'Corners are square.', `Borders: cards ${t.bw}, buttons ${t['btn-bw']}, inputs ${t['field-bw']}.`, '',
+        '## Shapes', '', R.length ? R.map(([k, v]) => `${k === 'sm' ? 'Inputs' : k === 'md' ? 'Buttons' : 'Cards'} use a corner radius of ${v}.`).join(' ') : 'Corners are square.', `Borders: cards ${t.bw}, buttons ${t['btn-bw']}, inputs ${t['field-bw']}.`, '',
         '## Components', '', 'Button, input and card tokens are in the front matter. Every interactive control needs hover, keyboard focus, disabled, error and loading states.', '',
         "## Do's and Don'ts", '', `- Do use it for: ${line(base, /^Good for: (.*)$/m).replace(/\.$/, '')}.`, `- Don't use it where it hurts: ${line(base, /^Watch out: (.*)$/m).replace(/\.$/, '')}.`,
-        `- Text on surface contrast is ${grade2(body)}. Button text contrast is ${grade2(btn)}. Error text contrast is ${grade2(err)}. Keep body text at 4.5:1 or more.`,
+        contrast,
         ...(hint.textContent ? hint.textContent.split(/(?<=\.)\s+/).filter(Boolean).map(h => `- Note: ${h}`) : []), ''].join('\n');
       return md.replace(/\n{3,}/g, '\n\n');
     };
