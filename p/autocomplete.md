@@ -8,9 +8,9 @@ Suggestions appear as you type, with the matching letters highlighted and keyboa
 
 - **Also called:** typeahead, combobox
 - **Good for:** Cities, addresses, products, people
-- **Watch out:** Fields with few options; use a select
+- **Watch out:** Fields with few options, where a select is better
 - **Seen in:** Google Maps, food delivery address fields, Uber
-- **Browser support:** Works in all major browsers (Baseline Widely available): every web feature checked in this code is supported.
+- **Browser support:** Works in all major browsers (Baseline Widely available): they support every web feature checked in this code.
 
 ## Prompt for an AI assistant
 
@@ -19,24 +19,24 @@ Build this UI pattern for my app: Autocomplete.
 What it is: Suggestions appear as you type, with the matching letters highlighted and keyboard support.
 Also called: typeahead, combobox
 Good for: Cities, addresses, products, people.
-Watch out: Fields with few options; use a select.
+Watch out: Fields with few options, where a select is better.
 Seen in: Google Maps, food delivery address fields, Uber
-Browser support: Works in all major browsers (Baseline Widely available): every web feature checked in this code is supported.
+Browser support: Works in all major browsers (Baseline Widely available): they support every web feature checked in this code.
 
 Requirements:
 1. Match my existing stack, components and design tokens. If I have none, use semantic HTML, CSS and a little vanilla JavaScript.
 2. Every control must work with the keyboard and show a visible focus ring.
 3. Keep text contrast at WCAG AA or better (4.5:1 for body text, 3:1 for large text and icons).
-4. Respect prefers-reduced-motion and keep any motion calm and short.
-5. Make it work from 320px wide up to large desktops with no sideways scrolling.
-6. Use realistic content instead of lorem ipsum, and do not add features I did not ask for.
-7. Target browsers: use web features that are Baseline Widely available; if you use newer ones (see Browser support), add a fallback.
+4. Respect prefers-reduced-motion. Keep any motion calm and short.
+5. Make it work from 320px wide to large desktops, with no sideways scroll.
+6. Use realistic content instead of lorem ipsum. Do not add features that I did not ask for.
+7. Target browsers: use web features that are Baseline Widely available. If you use newer ones (see Browser support), add a fallback.
 
-Use the kindofui reference code below for the look and behaviour. Adapt it to my project instead of pasting it as is.
+Use the kindofui reference code below for the look and behaviour. Adapt it to my project. Do not paste it as is.
 
 ## Code
 
-Copy and adapt. The HTML and CSS are scoped to this demo, so they will not touch the page they are pasted into.
+Copy and adapt the code. The HTML and CSS apply only to this demo. They do not change the page that you paste them into.
 
 ### HTML
 
@@ -55,7 +55,7 @@ Copy and adapt. The HTML and CSS are scoped to this demo, so they will not touch
 .s-ac button { font: inherit; cursor: pointer; }
 .s-ac { background: #fff; color: #1f2430; padding: 20px; display: grid; gap: 6px; align-content: start; font-size: 12px; }
 .s-ac label { font-weight: 600; }
-.s-ac input { width: 100%; border: 1.5px solid #3557e0; border-radius: 8px; padding: 9px 11px; font: 13px var(--body); box-shadow: 0 0 0 3px rgba(53,87,224,.15); outline: none; color: #1f2430; }
+.s-ac input { width: 100%; border: 1.5px solid #3557e0; border-radius: 8px; padding: 9px 11px; font: 13px var(--body); box-shadow: 0 0 0 3px rgba(53,87,224,.15); color: #1f2430; }
 .s-ac ul { list-style: none; margin: 4px 0 0; padding: 4px; border: 1px solid #e3e6ec; border-radius: 8px; box-shadow: 0 10px 24px rgba(0,0,0,.1); max-height: 150px; overflow: auto; background: #fff; }
 .s-ac li { padding: 6px 8px; border-radius: 5px; cursor: pointer; display: flex; justify-content: space-between; gap: 8px; }
 .s-ac li b { font-weight: 400; }

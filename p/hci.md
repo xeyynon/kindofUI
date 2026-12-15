@@ -6,32 +6,32 @@ Process and methods · kindofui build 1015 · Live demo: https://kindofui.vercel
 
 HCI studies how people perceive, think and act when they use computers. It turns "make it nicer" into specific fixes: clear feedback, visible signifiers, helpful constraints and natural mapping.
 
-- **Good for:** Explaining why users get stuck and fixing it with evidence
-- **Watch out:** Treating principles as rules without testing with real users
+- **Good for:** Reasons why users get stuck, and fixes based on evidence
+- **Watch out:** Principles used as rules without tests with real users
 - **Seen in:** Don Norman's "The Design of Everyday Things", Apple HIG and Material guidelines, usability labs and ACM SIGCHI research
-- **Browser support:** Works in all major browsers (Baseline Widely available): every web feature checked in this code is supported.
+- **Browser support:** Works in all major browsers (Baseline Widely available): they support every web feature checked in this code.
 
 ## Prompt for an AI assistant
 
 Help me use HCI: Human-Computer Interaction on my project.
 
 What it is: HCI studies how people perceive, think and act when they use computers. It turns "make it nicer" into specific fixes: clear feedback, visible signifiers, helpful constraints and natural mapping.
-Good for: Explaining why users get stuck and fixing it with evidence.
-Watch out: Treating principles as rules without testing with real users.
+Good for: Reasons why users get stuck, and fixes based on evidence.
+Watch out: Principles used as rules without tests with real users.
 Seen in: Don Norman's "The Design of Everyday Things", Apple HIG and Material guidelines, usability labs and ACM SIGCHI research
-Browser support: Works in all major browsers (Baseline Widely available): every web feature checked in this code is supported.
+Browser support: Works in all major browsers (Baseline Widely available): they support every web feature checked in this code.
 
 Steps:
 1. Ask me the few questions you need about my product and users first.
-2. Walk me through the method step by step for my case, not in general.
-3. Produce the outputs the method needs (for example notes, a table or a checklist) in plain text I can share.
-4. Tell me what to do next and how to know it worked.
+2. Explain the method to me step by step for my case, not in general.
+3. Make the outputs of the method (for example notes, a table or a checklist) in plain text I can share.
+4. Tell me what to do next and how I can know that it worked.
 
 The kindofui example below shows the method in a small working demo.
 
 ## Code
 
-Copy and adapt. The HTML and CSS are scoped to this demo, so they will not touch the page they are pasted into.
+Copy and adapt the code. The HTML and CSS apply only to this demo. They do not change the page that you paste them into.
 
 ### HTML
 

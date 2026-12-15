@@ -82,7 +82,7 @@
   const dlg = document.createElement('dialog'); dlg.className = 'kbdhelp'; dlg.setAttribute('aria-labelledby', 'kbd-t');
   const KEYS = [['j', 'Next card'], ['k', 'Previous card'], ['s', 'Save or unsave the card'], ['l', 'Copy link to the card'], ['o', 'Open or close code and prompt'], ['/', 'Search'], ['?', 'Show this list']];
   dlg.innerHTML = '<h2 id="kbd-t">Keyboard shortcuts</h2><table><tbody>' + KEYS.map(k => `<tr><td><kbd>${k[0]}</kbd></td><td>${k[1]}</td></tr>`).join('') + '<tr><td><kbd>' + (/mac|iphone|ipad/i.test((navigator.userAgentData && navigator.userAgentData.platform) || navigator.platform || '') ? '⌘ K' : 'Ctrl K') + '</kbd></td><td>Search (always on)</td></tr></tbody></table>'
-    + '<div class="kbdrow"><span id="kbd-sw-l">Single-key shortcuts</span><button type="button" class="kbdsw" role="switch" aria-labelledby="kbd-sw-l"></button></div><p class="kbdnote">Turn these off if they clash with a screen reader or voice control. The choice is kept in this browser.</p><form method="dialog"><button class="kbdclose">Close</button></form>';
+    + '<div class="kbdrow"><span id="kbd-sw-l">Single-key shortcuts</span><button type="button" class="kbdsw" role="switch" aria-labelledby="kbd-sw-l"></button></div><p class="kbdnote">Disable these shortcuts if they conflict with a screen reader or voice control. This browser keeps your choice.</p><form method="dialog"><button class="kbdclose">Close</button></form>';
   document.body.appendChild(dlg);
   const sw = $('.kbdsw', dlg); const syncSw = () => sw.setAttribute('aria-checked', keysOn);
   sw.addEventListener('click', () => { keysOn = !keysOn; try { localStorage.setItem(KK, keysOn ? 'on' : 'off'); } catch (_) {} syncSw(); say(keysOn ? 'Single-key shortcuts on' : 'Single-key shortcuts off'); }); syncSw();
@@ -123,7 +123,7 @@
       $$('article.demo', s).forEach(a => { const sc = v ? score(a, v) : 1, ok = saved.has(a.id) && sc > 0; a.hidden = !ok; a.style.order = v && ok ? String(-Math.round(sc * 10)) : ''; if (ok) m++; }); s.hidden = m === 0; n += m; });
     res.textContent = n + ' saved'; nores.hidden = n > 0; syncSearchUi(v, n);
     $('#nores-clear').hidden = !v;
-    noresT.textContent = saved.size ? 'No saved cards match that search.' : 'Nothing saved yet. Press Save on any card to keep it here. Saves stay in this browser.';
+    noresT.textContent = saved.size ? 'No saved cards match that search.' : 'Nothing saved yet. Press Save on any card to keep it here. Saved cards stay in this browser.';
   };
   qi.addEventListener('input', () => applyFilter());
   applyFilter();

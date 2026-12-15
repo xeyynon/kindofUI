@@ -38,7 +38,11 @@ const AKA_KEYS = new Map($$('article.demo').map(a => [a, akaNames(a.id).map(akaK
 const IDX = new Map($$('article.demo').map(a => { const m = $('.meta', a), u = UA[a.id] || [];
   return [a, [[$('h3', m).textContent, 10], [($('p:not(.seen):not(.ua)', m) || {}).textContent || '', 3], [u.join(' '), 2], [($('.seen', m) || {}).textContent || '', 1], [akaNames(a.id).join(', '), 10]].map(([t, w]) => { t = norm(t); return { t, w, words: t.split(/[^a-z0-9]+/).filter(Boolean) }; })]; }));
 const near = (w, q) => { if (Math.abs(w.length - q.length) > 1) return false; let i = 0, j = 0, e = 0; while (i < w.length && j < q.length) { if (w[i] === q[j]) { i++; j++; continue; } if (w.length === q.length && w[i] === q[j + 1] && w[i + 1] === q[j]) { if (++e > 1) return false; i += 2; j += 2; continue; } if (++e > 1) return false; if (w.length > q.length) i++; else if (q.length > w.length) j++; else { i++; j++; } } return e + (w.length - i) + (q.length - j) <= 1; };
-const scoreOne = (F, q) => { let total = 0; for (const tk of q.split(/\s+/).filter(Boolean)) { let best = 0; for (const o of [tk, ...(SYN[tk] || [])]) for (const f of F) {
+/* A query word in the -ing form also tries its stem ("browsing" finds "browse", "browses" or "browsed", whole words only, so "theming" does not match "them"), and hyphens split words like spaces ("12-column"). Round 10: the STE rewrite turned many -ing notes into plain verbs. */
+const ING_STOP = ['them', 'thing', 'bring', 'king', 'ring', 'sing', 'wing', 'spr', 'str'];
+const ingStems = t => { if (t.length < 6 || !/ing$/.test(t)) return []; const s = t.slice(0, -3); return (/([b-df-hj-np-tv-z])\1$/.test(s) ? [s, s.slice(0, -1)] : [s]); };
+const scoreOne = (F, q) => { let total = 0; for (const tk of q.split(/[\s\-\/]+/).filter(Boolean)) { let best = 0; for (const st of ingStems(tk)) { const ok = w => [...(ING_STOP.includes(st) ? [] : [st]), st + 'e', st + 's', st + 'es', st + 'ed', st + 'er', st + 'ers'].includes(w); for (const f of F) if (f.words.some(ok)) best = Math.max(best, f.w); }
+    for (const o of [tk, ...(SYN[tk] || [])]) for (const f of F) {
     if (o.includes(' ') ? f.t.includes(o) : f.words.some(w => w.startsWith(o))) best = Math.max(best, f.w);
     else if (o.length >= 6 && f.words.some(w => near(w, o) || (w.length > o.length && near(w.slice(0, o.length), o)))) best = Math.max(best, f.w / 2); }
   if (!best) return 0; total += best; } if (F[0].t.includes(q)) total += 20; return total; };

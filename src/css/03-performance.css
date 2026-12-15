@@ -25,7 +25,7 @@ button{font:inherit;cursor:pointer}
 .stage.s-skeu,.stage.s-fs,.stage.s-swipe,.stage.s-voice,.stage.s-cb{--ring:var(--accent)}
 .stage :focus-visible{outline-color:var(--ring)}
 /* fields whose own styles remove the outline show the ring on their box */
-.s-sf .sb:focus-within,.s-pb .box:focus-within{outline:2px solid var(--ring);outline-offset:2px}
+.s-sf .sb:focus-within,.s-pb .box:focus-within{outline:2px solid var(--ring,#3557e0);outline-offset:2px}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 
 /* shared helpers inside stages */

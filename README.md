@@ -5,7 +5,7 @@
   <img alt="kindofui, the interactive UI/UX reference library" src="docs/banner-light.png" width="100%">
 </picture>
 
-**Stop looking at screenshots of interfaces. Touch them.**
+**Do not only look at screenshots of interfaces. Touch them.**
 
 145 live, clickable, copyable examples of how interfaces are designed, on one page, each with a ready prompt for your AI assistant.
 

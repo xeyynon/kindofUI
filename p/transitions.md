@@ -6,32 +6,32 @@ Accessibility and motion · kindofui build 1015 · Live demo: https://kindofui.v
 
 Motion between screens shows where you came from and where you went.
 
-- **Good for:** Showing where content came from and went
+- **Good for:** Motion that shows where content came from and went
 - **Watch out:** Slow transitions that delay every tap
 - **Seen in:** iOS navigation, Material container transform
-- **Browser support:** Works in all major browsers (Baseline Widely available): every web feature checked in this code is supported.
+- **Browser support:** Works in all major browsers (Baseline Widely available): they support every web feature checked in this code.
 
 ## Prompt for an AI assistant
 
 Make my UI follow this accessibility and motion practice: Page transitions.
 
 What it is: Motion between screens shows where you came from and where you went.
-Good for: Showing where content came from and went.
+Good for: Motion that shows where content came from and went.
 Watch out: Slow transitions that delay every tap.
 Seen in: iOS navigation, Material container transform
-Browser support: Works in all major browsers (Baseline Widely available): every web feature checked in this code is supported.
+Browser support: Works in all major browsers (Baseline Widely available): they support every web feature checked in this code.
 
 Steps:
-1. Audit every page and component I share against this practice and list each problem with its element.
-2. Fix the problems in code without changing the visual design more than needed.
-3. Follow WCAG 2.2 AA and say which success criterion each fix covers.
+1. Audit every page and component that I share against this practice. List each problem with its element.
+2. Fix the problems in code. Change the visual design only as much as necessary.
+3. Follow WCAG 2.2 AA. For each fix, say which success criterion it covers.
 4. Tell me how to test it myself: keyboard only, a screen reader, 200% zoom and reduced motion.
 
 The kindofui example below shows the practice in a small working demo.
 
 ## Code
 
-Copy and adapt. The HTML and CSS are scoped to this demo, so they will not touch the page they are pasted into.
+Copy and adapt the code. The HTML and CSS apply only to this demo. They do not change the page that you paste them into.
 
 ### HTML
 

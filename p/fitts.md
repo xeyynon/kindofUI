@@ -6,32 +6,32 @@ UX laws · kindofui build 1015 · Live demo: https://kindofui.vercel.app/#fitts
 
 The bigger and closer a target is, the faster people can hit it.
 
-- **Good for:** Sizing and placing primary buttons and touch targets
+- **Good for:** Size and position of primary buttons and touch targets
 - **Watch out:** Tiny targets far from where the hand already is
 - **Based on:** Paul Fitts, 1954, The information capacity of the human motor system
-- **Browser support:** Works in all major browsers (Baseline Widely available): every web feature checked in this code is supported.
+- **Browser support:** Works in all major browsers (Baseline Widely available): they support every web feature checked in this code.
 
 ## Prompt for an AI assistant
 
 Review my UI against Fitts's law.
 
 What it is: The bigger and closer a target is, the faster people can hit it.
-Good for: Sizing and placing primary buttons and touch targets.
+Good for: Size and position of primary buttons and touch targets.
 Watch out: Tiny targets far from where the hand already is.
 Based on: Paul Fitts, 1954, The information capacity of the human motor system
-Browser support: Works in all major browsers (Baseline Widely available): every web feature checked in this code is supported.
+Browser support: Works in all major browsers (Baseline Widely available): they support every web feature checked in this code.
 
 For each screen or component I share:
-1. Point to the exact places where it breaks this law and say why it matters to the user.
+1. Point to each exact place where it breaks this law. Say why it matters to the user.
 2. Suggest a concrete fix for each one, smallest change first.
-3. Apply the fixes in code when I say so, keeping my existing styles.
+3. When I tell you, apply the fixes in code. Keep my existing styles.
 4. Tell me how to check the result, for example with a quick user test or a measurement.
 
 The kindofui example below shows the law in a small working demo.
 
 ## Code
 
-Copy and adapt. The HTML and CSS are scoped to this demo, so they will not touch the page they are pasted into.
+Copy and adapt the code. The HTML and CSS apply only to this demo. They do not change the page that you paste them into.
 
 ### HTML
 

@@ -18,7 +18,7 @@ const first = t => ((t || '').match(/^.*?[.!?](\s|$)/) || [t || ''])[0].trim();
 
 function patternMd(p, build) {
   const facts = [p.alsoCalled && `- **Also called:** ${p.alsoCalled}`, p.goodFor && `- **Good for:** ${p.goodFor}`, p.watchOut && `- **Watch out:** ${p.watchOut}`, p.limits && `- **Limits and misuse:** ${p.limits}.`, p.seenIn && `- **Seen in:** ${p.seenIn}`, p.basedOn && `- **Based on:** ${p.basedOn}`, p.browserSupport && `- **Browser support:** ${p.browserSupport}`].filter(Boolean).join('\n');
-  return `# ${p.title}\n\n${p.sectionName} · kindofui build ${build} · Live demo: ${SITE}/#${p.id}\n\n> ${NOTE}\n\n${p.description}\n\n${facts}\n\n## Prompt for an AI assistant\n\n${p.prompt}\n\n## Code\n\nCopy and adapt. The HTML and CSS are scoped to this demo, so they will not touch the page they are pasted into.\n\n### HTML\n\n${block('html', p.code.html)}\n### CSS\n\n${block('css', p.code.css)}` + (p.code.js ? `\n### JavaScript\n\n${block('js', p.code.js)}` : '\nNo JavaScript needed.\n');
+  return `# ${p.title}\n\n${p.sectionName} · kindofui build ${build} · Live demo: ${SITE}/#${p.id}\n\n> ${NOTE}\n\n${p.description}\n\n${facts}\n\n## Prompt for an AI assistant\n\n${p.prompt}\n\n## Code\n\nCopy and adapt the code. The HTML and CSS apply only to this demo. They do not change the page that you paste them into.\n\n### HTML\n\n${block('html', p.code.html)}\n### CSS\n\n${block('css', p.code.css)}` + (p.code.js ? `\n### JavaScript\n\n${block('js', p.code.js)}` : '\nNo JavaScript needed.\n');
 }
 
 function decisionsMd(d, byId, build) {
@@ -26,12 +26,12 @@ function decisionsMd(d, byId, build) {
   const walk = (n, depth) => { const pad = '   '.repeat(depth);
     if (!n.question) return `${pad}**Use: ${n.use}.** ${n.why}${link(n.pattern)}\n`;
     return `${pad}${n.question}\n` + n.answers.map(a => `${pad}- **${a.label}:** ` + walk(a.then, depth + 1).replace(/^\s+/, '')).join(''); };
-  return `# Which should I use?\n\n> ${NOTE}\n\nkindofui build ${build}. Answer the questions in order; each answer leads to the next question or to a recommendation with the reason. Interactive version: ${SITE}/?tool=which\n\n` +
+  return `# Which should I use?\n\n> ${NOTE}\n\nkindofui build ${build}. Answer the questions in order. Each answer leads to the next question or to a recommendation with the reason. Interactive version: ${SITE}/?tool=which\n\n` +
     d.map(t => `## ${t.title}\n\n${walk(t.start, 0)}`).join('\n');
 }
 
 function auditMd(groups, byId, build) {
-  return `# UX audit checklist\n\n> ${NOTE}\n\nkindofui build ${build}. Check your own product. Most lines link to the pattern that explains it; checks done by hand may have no pattern. Interactive version with a score: ${SITE}/?tool=audit\n\n` +
+  return `# UX audit checklist\n\n> ${NOTE}\n\nkindofui build ${build}. Check your own product. Most lines link to the pattern that explains the check. A check that you do by hand can have no pattern. Interactive version with a score: ${SITE}/?tool=audit\n\n` +
     groups.map(g => `## ${g.group}\n\n` + g.checks.map(c => `- [ ] ${c.check}` + (c.pattern ? ` ([${byId[c.pattern] ? byId[c.pattern].title : c.pattern}](${c.pattern}.md))` : '')).join('\n') + '\n').join('\n');
 }
 
@@ -81,13 +81,13 @@ function baselineBlock(patterns, wf) {
 
 function llmsTxt(data) {
   const secs = []; data.patterns.forEach(p => { let s = secs.find(x => x.id === p.section); if (!s) secs.push(s = { id: p.section, name: p.sectionName, items: [] }); s.items.push(p); });
-  return `# kindofui\n\n> ${data.patterns.length} live UI and UX patterns. Each one has when to use it, when it hurts, what it is based on or where it is seen, a ready prompt for AI assistants, and copyable HTML, CSS and JavaScript. Build ${data.build}.\n\n` +
+  return `# kindofui\n\n> ${data.patterns.length} live UI and UX patterns. Each pattern has when to use it (Good for), when it hurts (Watch out), and its sources (Based on) or products (Seen in). It also has a ready prompt for AI assistants and copyable HTML, CSS and JavaScript. Build ${data.build}.\n\n` +
     `${NOTE}\n\n` +
-    `Read these files instead of scraping the page. Every pattern has its own Markdown page with the full prompt and code.\n\n` +
+    `Read these files. Do not scrape the page. Every pattern has its own Markdown page with the full prompt and code.\n\n` +
     `- [All patterns as JSON](${SITE}/patterns.json): every pattern with its facts, prompt and code, plus the decision guides, the UX audit and the Compare screens\n` +
     `- [Which should I use?](${SITE}/p/decisions.md): ${data.decisions.length} decision guides, for example modal vs drawer vs toast, spinner vs skeleton vs last known value, when to show form errors\n` +
     `- [UX audit checklist](${SITE}/p/ux-audit.md): ${data.uxAudit.reduce((n, g) => n + g.checks.length, 0)} checks to review an interface, most linked to a pattern\n` +
-    `- [kindofui skill](${SITE}/skills/kindofui/SKILL.md): an Agent Skill that tells an agent when and how to use these files; zip for claude.ai upload at ${SITE}/kindofui-skill.zip\n\n` +
+    `- [kindofui skill](${SITE}/skills/kindofui/SKILL.md): an Agent Skill that tells an agent when and how to use these files. For claude.ai, upload the zip from ${SITE}/kindofui-skill.zip\n\n` +
     secs.map(s => `## ${s.name}\n\n` + s.items.map(p => `- [${p.title}](${SITE}/p/${p.id}.md): ${first(p.description)}`).join('\n') + '\n').join('\n') +
     `\n## Optional\n\n- [Live site](${SITE}/): every pattern as an interactive demo, the Compare tool (${data.compare.screens.length} screens in ${data.compare.styles.length} visual styles) and the tools\n- [Source](https://github.com/xeyynon/kindofUI)\n`;
 }
