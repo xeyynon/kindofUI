@@ -1,19 +1,33 @@
 /* ---------- Components ---------- */
-// inline validation
-(() => { const e = $('#v-email'), p = $('#v-pw'), em = $('#v-em'), pm = $('#v-pm'), bar = $('#v-bar'), btn = $('#val button'); if (!e) return;
-  const set = (inp, msg, ok, t) => { inp.classList.toggle('bad', !ok); inp.classList.toggle('ok', ok); msg.className = 'msg ' + (ok ? 'ok' : 'bad'); msg.textContent = t; };
+// inline validation: no errors on load; a field is checked when it loses focus, re-checked as you type once it shows an error; Submit stays enabled, checks both and moves focus to a summary
+(() => { const e = $('#v-email'), p = $('#v-pw'), em = $('#v-em'), pm = $('#v-pm'), bar = $('#v-bar'), sum = $('#v-sum'), done = $('#v-done'); if (!e) return;
+  const set = (inp, msg, err, ok) => { inp.classList.toggle('bad', !!err); inp.classList.toggle('ok', !err);
+    if (err) inp.setAttribute('aria-invalid', 'true'); else inp.removeAttribute('aria-invalid');
+    msg.className = 'msg ' + (err ? 'bad' : 'ok'); msg.textContent = err || ok; if (err) msg.insertAdjacentHTML('afterbegin', '<span class="vh">Error: </span>'); };
   const ve = () => { const v = e.value.trim();
-    if (!v) { set(e, em, false, 'Enter your email address.'); return false; }
-    if (!/^[^@\s]+@[^@\s]+$/.test(v)) { set(e, em, false, 'An email needs an @, like name@example.com.'); return false; }
-    if (!/^[^@\s]+@[^@\s]+\.[a-z]{2,}$/i.test(v)) { set(e, em, false, 'Add a domain ending, like .com or .in.'); return false; }
-    set(e, em, true, 'Looks good.'); return true; };
-  const vp = () => { const v = p.value; let s = 0; if (v.length >= 8) s++; if (/\d/.test(v)) s++; if (/[A-Z]/.test(v)) s++; if (/[^A-Za-z0-9]/.test(v)) s++;
-    bar.style.width = (s * 25 || 6) + '%'; bar.style.background = ['#dc2626', '#f97316', '#eab308', '#22c55e', '#16a34a'][s];
-    const miss = []; if (v.length < 8) miss.push(`${8 - v.length} more character${8 - v.length > 1 ? 's' : ''}`); if (!/\d/.test(v)) miss.push('a number');
-    const ok = !miss.length; set(p, pm, ok, ok ? (s >= 4 ? 'Strong password.' : 'Good. A symbol or capital letter makes it stronger.') : 'Add ' + miss.join(' and ') + '.'); return ok; };
-  const all = () => { const a = ve(), b = vp(); btn.disabled = !(a && b); };
-  e.addEventListener('input', all); p.addEventListener('input', all);
-  $('#val').addEventListener('submit', ev => { ev.preventDefault(); btn.textContent = 'Account created ✓'; }); all();
+    const err = !v ? 'Enter your email address.' : !/^[^@\s]+@[^@\s]+$/.test(v) ? 'Email needs an @, like name@example.com.'
+      : !/^[^@\s]+@[^@\s]+\.[a-z]{2,}$/i.test(v) ? 'Email needs an ending, like .com or .in.' : '';
+    set(e, em, err, 'Looks good.'); return err; };
+  const meter = () => { const v = p.value; let s = 0; if (v.length >= 8) s++; if (/\d/.test(v)) s++; if (/[A-Z]/.test(v)) s++; if (/[^A-Za-z0-9]/.test(v)) s++;
+    bar.style.width = (s * 25 || 6) + '%'; bar.style.background = ['#dc2626', '#f97316', '#eab308', '#22c55e', '#16a34a'][s]; return s; };
+  const vp = () => { const v = p.value, s = meter(), miss = [];
+    if (v.length < 8) miss.push(`${8 - v.length} more character${8 - v.length > 1 ? 's' : ''}`); if (!/\d/.test(v)) miss.push('a number');
+    const err = miss.length ? 'Password needs ' + miss.join(' and ') + '.' : '';
+    set(p, pm, err, s >= 4 ? 'Strong password.' : 'Good. A symbol or capital letter makes it stronger.'); return err; };
+  const fields = [[e, ve, em], [p, vp, pm]];
+  const fixed = i => { const li = $(`li[data-f="${i.id}"]`, sum); if (li && !i.getAttribute('aria-invalid')) li.remove(); if (!$('li', sum)) sum.hidden = true; };
+  fields.forEach(([i, check]) => {
+    i.addEventListener('blur', () => { check(); fixed(i); });
+    i.addEventListener('input', () => { done.textContent = ''; if (i === p) meter(); if (!i.getAttribute('aria-invalid')) return; check(); fixed(i); });
+  });
+  $('#val').addEventListener('submit', ev => { ev.preventDefault(); fields.forEach(([, check]) => check());
+    const bad = fields.filter(([i]) => i.getAttribute('aria-invalid'));
+    if (!bad.length) { sum.hidden = true; done.textContent = 'Account created.'; return; }
+    /* R-01: the summary names each field to fix (one line, so the 290 px stage never overflows); the full message stays at the field */
+    $('ul', sum).innerHTML = bad.map(([i]) => `<li data-f="${i.id}"><a href="#${i.id}">${$(`label[for="${i.id}"]`).textContent}</a></li>`).join('');
+    done.textContent = ''; sum.hidden = false; sum.focus(); });
+  sum.addEventListener('click', ev => { const a = ev.target.closest('a'); if (!a) return; ev.preventDefault(); $(a.getAttribute('href')).focus(); });
+  meter();
 })();
 
 // faceted filters

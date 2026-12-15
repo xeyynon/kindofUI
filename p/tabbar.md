@@ -6,35 +6,37 @@ Navigation · kindofui build 1015 · Live demo: https://kindofui.vercel.app/#tab
 
 Three to five main sections pinned to the bottom of a phone screen, within easy reach of the thumb.
 
+- **Also called:** bottom navigation
 - **Good for:** 3 to 5 top-level sections on mobile
 - **Watch out:** More than five items or rarely used pages
 - **Seen in:** Instagram, YouTube, WhatsApp, most iOS apps
-- **Browser support:** Works in all major browsers (Baseline Widely available): every web feature checked in this code is supported.
+- **Browser support:** Works in all major browsers (Baseline Widely available): they support every web feature checked in this code.
 
 ## Prompt for an AI assistant
 
 Build this navigation pattern for my app: Bottom tab bar.
 
 What it is: Three to five main sections pinned to the bottom of a phone screen, within easy reach of the thumb.
+Also called: bottom navigation
 Good for: 3 to 5 top-level sections on mobile.
 Watch out: More than five items or rarely used pages.
 Seen in: Instagram, YouTube, WhatsApp, most iOS apps
-Browser support: Works in all major browsers (Baseline Widely available): every web feature checked in this code is supported.
+Browser support: Works in all major browsers (Baseline Widely available): they support every web feature checked in this code.
 
 Requirements:
 1. Match my existing stack, components and design tokens. If I have none, use semantic HTML, CSS and a little vanilla JavaScript.
 2. Every control must work with the keyboard and show a visible focus ring.
 3. Keep text contrast at WCAG AA or better (4.5:1 for body text, 3:1 for large text and icons).
-4. Respect prefers-reduced-motion and keep any motion calm and short.
-5. Make it work from 320px wide up to large desktops with no sideways scrolling.
-6. Use realistic content instead of lorem ipsum, and do not add features I did not ask for.
-7. Target browsers: use web features that are Baseline Widely available; if you use newer ones (see Browser support), add a fallback.
+4. Respect prefers-reduced-motion. Keep any motion calm and short.
+5. Make it work from 320px wide to large desktops, with no sideways scroll.
+6. Use realistic content instead of lorem ipsum. Do not add features that I did not ask for.
+7. Target browsers: use web features that are Baseline Widely available. If you use newer ones (see Browser support), add a fallback.
 
-Use the kindofui reference code below for the look and behaviour. Adapt it to my project instead of pasting it as is.
+Use the kindofui reference code below for the look and behaviour. Adapt it to my project. Do not paste it as is.
 
 ## Code
 
-Copy and adapt. The HTML and CSS are scoped to this demo, so they will not touch the page they are pasted into.
+Copy and adapt the code. The HTML and CSS apply only to this demo. They do not change the page that you paste them into.
 
 ### HTML
 
@@ -81,13 +83,21 @@ Copy and adapt. The HTML and CSS are scoped to this demo, so they will not touch
 (() => {
   const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
 
-  // generic tabs
+  /* generic tabs: a click shows the panel. A group whose markup has role="tablist" also gets the W3C APG keyboard:
+     one Tab stop on the selected tab, Left and Right Arrow wrap, Home and End, and a tab opens its panel as soon as it gets focus */
   $$('[data-tabs]').forEach(g=>{
-    const tabs=$$('[data-tab]',g);
-    tabs.forEach(b=>b.addEventListener('click',()=>{
-      tabs.forEach(x=>x.classList.toggle('on',x===b));
+    const tabs=$$('[data-tab]',g),aria=!!$('[role=tablist]',g);
+    const pick=(b,focus)=>{
+      tabs.forEach(x=>{const on=x===b;x.classList.toggle('on',on);if(aria){x.setAttribute('aria-selected',on);x.tabIndex=on?0:-1}});
       $$('[data-panel]',g).forEach(p=>p.hidden=p.dataset.panel!==b.dataset.tab);
-    }));
+      if(focus)b.focus();
+    };
+    tabs.forEach(b=>b.addEventListener('click',()=>pick(b)));
+    if(aria)g.addEventListener('keydown',e=>{
+      const i=tabs.indexOf(e.target),n=tabs.length;if(i<0)return;
+      const j={ArrowRight:(i+1)%n,ArrowLeft:(i+n-1)%n,Home:0,End:n-1}[e.key];
+      if(j===undefined)return;e.preventDefault();pick(tabs[j],true);
+    });
   });
 })();
 ```

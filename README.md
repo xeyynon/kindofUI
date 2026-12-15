@@ -5,7 +5,7 @@
   <img alt="kindofui, the interactive UI/UX reference library" src="docs/banner-light.png" width="100%">
 </picture>
 
-**Stop looking at screenshots of interfaces. Touch them.**
+**Do not only look at screenshots of interfaces. Touch them.**
 
 145 live, clickable, copyable examples of how interfaces are designed, on one page, each with a ready prompt for your AI assistant.
 
@@ -72,9 +72,9 @@ Plus **Compare**: the same screen in two styles, side by side. Pick from 21 ever
 And five **Tools** that turn the library into decisions:
 
 - **Style finder.** Four questions about your project, then the styles and patterns that fit.
-- **Which should I use?** 11 decision guides that settle a "this or that" in a few questions: modal, drawer, popover, tooltip or toast; spinner, skeleton or last known value; when a form should show errors; switch, checkbox or radio; and more. Each answer gives the reason and links to the card.
+- **Which should I use?** 12 decision guides that settle a "this or that" in a few questions: modal, drawer, popover, tooltip or toast; spinner, skeleton or last known value; when a form should show errors; switch, checkbox or radio; date fields or a calendar picker; and more. Each answer gives the reason and links to the card.
 - **Brief builder.** Turns your Saved cards and a few lines about your project into one brief for an AI assistant, with or without the code. Copy it or download it as Markdown.
-- **UX audit.** 26 checks to run on your own product, answered Yes, No or N/A, with a score. Copy the result as a to-do list or as a review prompt for an AI.
+- **UX audit.** 33 checks to run on your own product, 7 of them done by hand because automated tools miss them, answered Yes, No or N/A, with a score. Copy the result as a to-do list or as a review prompt for an AI. A short critique template sits below the checks.
 - **AI-look check.** Paste the HTML, CSS or JSX of a page and see the design habits that make it read as AI-made, each linked to the card that explains it, with a prompt to fix them. Your code stays in the browser.
 
 Getting around:
@@ -133,8 +133,8 @@ An agent doesn't need to scrape the page. The site publishes plain files made fo
 | [`/llms.txt`](https://kindofui.vercel.app/llms.txt) | The index: every pattern with a one-line summary and a link to its page |
 | [`/patterns.json`](https://kindofui.vercel.app/patterns.json) | The whole library as data: every pattern with its facts, prompt and code, plus the decision guides, the UX audit and the Compare screens |
 | `/p/<id>.md` | One Markdown page per pattern, for example [`/p/delayspin.md`](https://kindofui.vercel.app/p/delayspin.md): description, Good for, Watch out, Seen in or Based on, the prompt, and the HTML, CSS and JavaScript |
-| [`/p/decisions.md`](https://kindofui.vercel.app/p/decisions.md) | The 11 "Which should I use?" guides as question trees |
-| [`/p/ux-audit.md`](https://kindofui.vercel.app/p/ux-audit.md) | The 26 audit checks as a checklist, each linked to its pattern |
+| [`/p/decisions.md`](https://kindofui.vercel.app/p/decisions.md) | The 12 "Which should I use?" guides as question trees |
+| [`/p/ux-audit.md`](https://kindofui.vercel.app/p/ux-audit.md) | The 33 audit checks as a checklist, most linked to a pattern |
 | [`/skills/kindofui/SKILL.md`](https://kindofui.vercel.app/skills/kindofui/SKILL.md) | An Agent Skill that tells an agent when and how to use these files ([zip for claude.ai](https://kindofui.vercel.app/kindofui-skill.zip)) |
 
 Paste something like this into Claude Code or any agent that can read the web:

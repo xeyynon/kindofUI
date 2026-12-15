@@ -10,10 +10,22 @@
 .seen b{font-weight:600;color:var(--fg)}
 .kx-support{font:13px/1.5 var(--body);color:var(--muted)}
 .kx-support b{font-weight:600;color:var(--fg)}
+/* "Also called" line under the description, as quiet as the Seen in line (two classes so it beats .meta p in 21-look-b.css) */
+.meta .kx-aka{font:var(--t-meta)/1.5 var(--body);color:var(--muted)}
+.kx-aka b{font-weight:600;color:var(--fg)}
 .pill{font:600 10px var(--mono);letter-spacing:.06em;text-transform:uppercase;padding:2px 7px;border-radius:4px;border:1px solid var(--line);color:var(--muted)}
 .pill.bad{color:var(--warn);border-color:var(--warn)}
 button{font:inherit;cursor:pointer}
 :focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+/* R10-B5: a focus ring inside a demo stage takes the stage's colours, not the page theme's (the page's dark-theme ring is too pale on white).
+   Most stages stay light in both themes: stage blue. Stages that stay dark: the light ring. Stages that show the page behind them: the page accent.
+   Checked in both themes with MD/round10/fix/ring-sweep.cjs (3:1 or better against the colour under the ring). */
+.stage{--ring:#3557e0}
+.stage.s-dark,.stage.s-aur,.stage.s-neon,.stage.s-pix,.stage.s-deco,.stage.s-scrolly,.stage.s-ff{--ring:#8aa2ff}
+.stage.s-skeu,.stage.s-fs,.stage.s-swipe,.stage.s-voice,.stage.s-cb{--ring:var(--accent)}
+.stage :focus-visible{outline-color:var(--ring)}
+/* fields whose own styles remove the outline show the ring on their box */
+.s-sf .sb:focus-within,.s-pb .box:focus-within{outline:2px solid var(--ring,#3557e0);outline-offset:2px}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 
 /* shared helpers inside stages */

@@ -6,35 +6,37 @@ Components and UX patterns · kindofui build 1015 · Live demo: https://kindofui
 
 Rows of records with a sticky header.
 
-- **Good for:** Comparing many records across columns
-- **Watch out:** Phones; switch to cards or a list
+- **Also called:** data grid
+- **Good for:** Many records to compare across columns
+- **Watch out:** Phones, unless it switches to cards or a list
 - **Seen in:** Google Sheets, Airtable, admin panels, analytics tools
-- **Browser support:** Works in all major browsers (Baseline Widely available): every web feature checked in this code is supported.
+- **Browser support:** Works in all major browsers (Baseline Widely available): they support every web feature checked in this code.
 
 ## Prompt for an AI assistant
 
 Build this UI pattern for my app: Sortable data table.
 
 What it is: Rows of records with a sticky header.
-Good for: Comparing many records across columns.
-Watch out: Phones; switch to cards or a list.
+Also called: data grid
+Good for: Many records to compare across columns.
+Watch out: Phones, unless it switches to cards or a list.
 Seen in: Google Sheets, Airtable, admin panels, analytics tools
-Browser support: Works in all major browsers (Baseline Widely available): every web feature checked in this code is supported.
+Browser support: Works in all major browsers (Baseline Widely available): they support every web feature checked in this code.
 
 Requirements:
 1. Match my existing stack, components and design tokens. If I have none, use semantic HTML, CSS and a little vanilla JavaScript.
 2. Every control must work with the keyboard and show a visible focus ring.
 3. Keep text contrast at WCAG AA or better (4.5:1 for body text, 3:1 for large text and icons).
-4. Respect prefers-reduced-motion and keep any motion calm and short.
-5. Make it work from 320px wide up to large desktops with no sideways scrolling.
-6. Use realistic content instead of lorem ipsum, and do not add features I did not ask for.
-7. Target browsers: use web features that are Baseline Widely available; if you use newer ones (see Browser support), add a fallback.
+4. Respect prefers-reduced-motion. Keep any motion calm and short.
+5. Make it work from 320px wide to large desktops, with no sideways scroll.
+6. Use realistic content instead of lorem ipsum. Do not add features that I did not ask for.
+7. Target browsers: use web features that are Baseline Widely available. If you use newer ones (see Browser support), add a fallback.
 
-Use the kindofui reference code below for the look and behaviour. Adapt it to my project instead of pasting it as is.
+Use the kindofui reference code below for the look and behaviour. Adapt it to my project. Do not paste it as is.
 
 ## Code
 
-Copy and adapt. The HTML and CSS are scoped to this demo, so they will not touch the page they are pasted into.
+Copy and adapt the code. The HTML and CSS apply only to this demo. They do not change the page that you paste them into.
 
 ### HTML
 

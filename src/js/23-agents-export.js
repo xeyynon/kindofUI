@@ -7,7 +7,7 @@ window.kindofui = {
     const split = c => { const i = c.indexOf('\n/* CSS */\n'), j = c.indexOf('\n/* JS */\n'); return { html: c.slice(c.indexOf('\n') + 1, i), css: c.slice(i + 11, j < 0 ? undefined : j), js: j < 0 ? '' : c.slice(j + 10) }; };
     const patterns = $$('article.demo').map(a => {
       const m = $('.meta', a), sl = (($('.seen', m) || {}).textContent || '').trim(), u = UA[a.id] || [];
-      const o = { id: a.id, title: $('h3', m).firstChild.textContent.trim(), section: a.closest('section').id, sectionName: SEC[a.closest('section').id], description: ((factsFor(a).match(/^What it is: (.*)$/m) || [])[1] || (($('p:not(.seen):not(.ua)', m) || {}).textContent || '')).trim(), goodFor: u[0] || null, watchOut: u[1] || null };
+      const o = { id: a.id, title: $('h3', m).firstChild.textContent.trim(), section: a.closest('section').id, sectionName: SEC[a.closest('section').id], description: ((factsFor(a).match(/^What it is: (.*)$/m) || [])[1] || (($('p:not(.seen):not(.ua)', m) || {}).textContent || '')).trim(), goodFor: u[0] || null, watchOut: u[1] || null, limits: u[2] || null, alsoCalled: (($('.kx-aka', m) || {}).textContent || '').replace(/^Also called:\s*/, '').trim() || null };
       o[/^Based on:/.test(sl) ? 'basedOn' : 'seenIn'] = sl.replace(/^(Seen in|Based on):\s*/, '');
       o.browserSupport = baselineText(a.id) || null; o.webFeatures = (BL.cards || {})[a.id] || [];
       o.prompt = promptFor(a); o.code = split(codeFor($('.stage', a))); return o;

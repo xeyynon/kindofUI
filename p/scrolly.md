@@ -9,7 +9,7 @@ A visual stays pinned while text scrolls past it, and the visual changes with ea
 - **Good for:** Data stories, product launches, explainers
 - **Watch out:** Reference content people scan or revisit
 - **Seen in:** NYT and Guardian data stories, Apple AirPods pages
-- **Browser support:** Works in all major browsers (Baseline Widely available): every web feature checked in this code is supported.
+- **Browser support:** Works in all major browsers (Baseline Widely available): they support every web feature checked in this code.
 
 ## Prompt for an AI assistant
 
@@ -19,22 +19,22 @@ What it is: A visual stays pinned while text scrolls past it, and the visual cha
 Good for: Data stories, product launches, explainers.
 Watch out: Reference content people scan or revisit.
 Seen in: NYT and Guardian data stories, Apple AirPods pages
-Browser support: Works in all major browsers (Baseline Widely available): every web feature checked in this code is supported.
+Browser support: Works in all major browsers (Baseline Widely available): they support every web feature checked in this code.
 
 Requirements:
 1. Match my existing stack, components and design tokens. If I have none, use semantic HTML, CSS and a little vanilla JavaScript.
 2. Every control must work with the keyboard and show a visible focus ring.
 3. Keep text contrast at WCAG AA or better (4.5:1 for body text, 3:1 for large text and icons).
-4. Respect prefers-reduced-motion and keep any motion calm and short.
-5. Make it work from 320px wide up to large desktops with no sideways scrolling.
-6. Use realistic content instead of lorem ipsum, and do not add features I did not ask for.
-7. Target browsers: use web features that are Baseline Widely available; if you use newer ones (see Browser support), add a fallback.
+4. Respect prefers-reduced-motion. Keep any motion calm and short.
+5. Make it work from 320px wide to large desktops, with no sideways scroll.
+6. Use realistic content instead of lorem ipsum. Do not add features that I did not ask for.
+7. Target browsers: use web features that are Baseline Widely available. If you use newer ones (see Browser support), add a fallback.
 
-Use the kindofui reference code below for the look and behaviour. Adapt it to my project instead of pasting it as is.
+Use the kindofui reference code below for the look and behaviour. Adapt it to my project. Do not paste it as is.
 
 ## Code
 
-Copy and adapt. The HTML and CSS are scoped to this demo, so they will not touch the page they are pasted into.
+Copy and adapt the code. The HTML and CSS apply only to this demo. They do not change the page that you paste them into.
 
 ### HTML
 
@@ -59,6 +59,7 @@ Copy and adapt. The HTML and CSS are scoped to this demo, so they will not touch
 .s-scrolly, .s-scrolly *, .s-scrolly *::before, .s-scrolly *::after { box-sizing: border-box; }
 .s-scrolly { position: relative; height: 290px; border-bottom: 1px solid transparent; overflow: hidden; font: 15px/1.55 system-ui, sans-serif; color: #1f2430; color-scheme: light; }
 .s-scrolly button { font: inherit; cursor: pointer; }
+.stage.s-dark,.stage.s-aur,.stage.s-neon,.stage.s-pix,.stage.s-deco,.stage.s-scrolly,.stage.s-ff { --ring: #8aa2ff; }
 .s-scrolly { display: grid; grid-template-columns: 1fr 1fr; background: #0f172a; color: #e2e8f0; }
 .s-scrolly .vis { display: grid; place-items: center; border-right: 1px solid #1e293b; }
 .s-scrolly .dot { width: 70px; height: 70px; border-radius: 50%; background: #38bdf8; transition: all .5s; display: grid; place-items: center; font: 700 12px var(--mono); color: #0f172a; }

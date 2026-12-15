@@ -72,4 +72,10 @@
 .tl-lines span{color:var(--muted);flex:none;min-width:56px}
 .tl-lines code{font:12.5px var(--mono);overflow:hidden;text-overflow:ellipsis;white-space:nowrap;min-width:0}
 .tl-lookfoot{margin-top:12px}
+.tl-groupsrc{margin:0 0 4px;max-width:80ch}
+.tl-crit{margin-top:24px;padding-top:4px;border-top:1px solid var(--line)}
+.tl-crit h3:focus{outline:none}
+.tl-answer .tl-pick:focus{outline:none}
+.tl-crit .tl-src{max-width:80ch}
+.tl-critpre{margin:8px 0 0;padding:12px;border:1px solid var(--line);border-radius:8px;background:var(--bg);font:12px/1.5 var(--mono);white-space:pre-wrap;word-break:break-word}
 
