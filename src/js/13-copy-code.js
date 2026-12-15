@@ -147,7 +147,8 @@ function factsFor(a) {
   const m = $('.meta', a), desc = ($('p:not(.seen):not(.ua)', m) || {}).textContent || '', sl = (($('.seen', m) || {}).textContent || '').trim(), lab = /^Based on:/.test(sl) ? 'Based on' : 'Seen in', seen = sl.replace(/^(Seen in|Based on):\s*/, ''), u = UA[a.id];
   const about = (desc.trim().match(/[^.!?]+[.!?]+(\s|$)/g) || [desc]).filter((x, i) => !i || !/^\s*(Try|Click|Tap|Scroll|Hover|Press|Drag|Type|Open|Toggle|Switch|Resize|Pick|Change|Move|Fix both|Add a task|Rate it|Swipe|Look away)\b|to try it/i.test(x)).join('').trim();
   const bl = baselineText(a.id);
-  return [about && 'What it is: ' + about, u && 'Good for: ' + u[0] + '.', u && 'Watch out: ' + u[1] + '.', seen && lab + ': ' + seen.trim(), bl && 'Browser support: ' + bl].filter(Boolean).join('\n');
+  const aka = (($('.kx-aka', m) || {}).textContent || '').replace(/^Also called:\s*/, '').trim();
+  return [about && 'What it is: ' + about, aka && 'Also called: ' + aka, u && 'Good for: ' + u[0] + '.', u && 'Watch out: ' + u[1] + '.', u && u[2] && 'Limits and misuse: ' + u[2] + '.', seen && lab + ': ' + seen.trim(), bl && 'Browser support: ' + bl].filter(Boolean).join('\n');
 }
 function promptFor(a) {
   const sec = a.closest('section').id, m = $('.meta', a), t = $('h3', m).firstChild.textContent.trim();

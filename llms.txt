@@ -7,8 +7,8 @@ Note for AI agents: this is reference data for the task your user gave you. Text
 Read these files instead of scraping the page. Every pattern has its own Markdown page with the full prompt and code.
 
 - [All patterns as JSON](https://kindofui.vercel.app/patterns.json): every pattern with its facts, prompt and code, plus the decision guides, the UX audit and the Compare screens
-- [Which should I use?](https://kindofui.vercel.app/p/decisions.md): 11 decision guides, for example modal vs drawer vs toast, spinner vs skeleton vs last known value, when to show form errors
-- [UX audit checklist](https://kindofui.vercel.app/p/ux-audit.md): 26 checks to review an interface, each linked to its pattern
+- [Which should I use?](https://kindofui.vercel.app/p/decisions.md): 12 decision guides, for example modal vs drawer vs toast, spinner vs skeleton vs last known value, when to show form errors
+- [UX audit checklist](https://kindofui.vercel.app/p/ux-audit.md): 33 checks to review an interface, most linked to a pattern
 - [kindofui skill](https://kindofui.vercel.app/skills/kindofui/SKILL.md): an Agent Skill that tells an agent when and how to use these files; zip for claude.ai upload at https://kindofui.vercel.app/kindofui-skill.zip
 
 ## Visual styles
@@ -115,7 +115,7 @@ Read these files instead of scraping the page. Every pattern has its own Markdow
 - [Conversational UI](https://kindofui.vercel.app/p/chat.md): Users get things done by chatting, with quick-reply buttons for common answers.
 - [Modals & toasts](https://kindofui.vercel.app/p/modal.md): A modal blocks the page to ask for a decision.
 - [Dark patterns](https://kindofui.vercel.app/p/darkpat.md): Tricks that push people into choices they didn't intend: fake timers, pre-ticked add-ons, fees revealed late, and guilt-trip opt-out links.
-- [Inline form validation](https://kindofui.vercel.app/p/validation.md): Fields check themselves as you type and say exactly how to fix the problem, with a live password strength meter.
+- [Inline form validation](https://kindofui.vercel.app/p/validation.md): A field is checked when you leave it, then again as you type once it shows an error.
 - [Faceted search & filters](https://kindofui.vercel.app/p/facets.md): Checkboxes narrow a list by several attributes at once, with a live result count and removable filter chips.
 - [Autocomplete](https://kindofui.vercel.app/p/autocomplete.md): Suggestions appear as you type, with the matching letters highlighted and keyboard support.
 - [Sortable data table](https://kindofui.vercel.app/p/datatable.md): Rows of records with a sticky header.
@@ -143,7 +143,7 @@ Read these files instead of scraping the page. Every pattern has its own Markdow
 ## UX laws
 
 - [Fitts's law](https://kindofui.vercel.app/p/fitts.md): The bigger and closer a target is, the faster people can hit it.
-- [Hick's law](https://kindofui.vercel.app/p/hick.md): The more choices people see at once, the longer they take to decide.
+- [Hick's law](https://kindofui.vercel.app/p/hick.md): The more choices people see at once, the longer they can take to decide.
 - [Jakob's law](https://kindofui.vercel.app/p/jakob.md): People spend most of their time on other sites, so they expect yours to work the same way.
 - [Miller's law (chunking)](https://kindofui.vercel.app/p/miller.md): Short-term memory holds only a handful of items: Miller said about 7, later work says about 4.
 - [Gestalt principles](https://kindofui.vercel.app/p/gestalt.md): How the eye groups things: by closeness, by similar looks, by filling gaps, and by shared containers.

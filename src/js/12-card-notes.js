@@ -1,4 +1,6 @@
-/* ---------- "Good for / Watch out" notes (injected under every card) ---------- */
+/* ---------- "Good for / Watch out" notes (injected under every card) ----------
+   An optional third note is "Limits and misuse" (UX law cards only): what the law does not say and one misuse, with its source.
+   14-search-filter.js adds it to the card's note line. */
 const UA = {
   bento: ['Feature overviews, portfolios, product pages', 'Long reading or strict step-by-step flows'],
   glass: ['Overlays and controls over rich photos or gradients', 'Plain backgrounds and text-heavy screens; check contrast'],
@@ -116,8 +118,8 @@ const UA = {
   citations: ['AI answers, research, fact-based content', 'Links that do not actually back the claim'],
   voice: ['Hands-busy moments: driving, cooking, accessibility', 'Noisy places or private information'],
   fitts: ['Sizing and placing primary buttons and touch targets', 'Tiny targets far from where the hand already is'],
-  hick: ['Menus, settings, choice-heavy screens', 'Burying common choices too deep while grouping'],
-  jakob: ['Navigation, carts, search, forms', 'Reinventing patterns people already know'],
+  hick: ['Menus, settings, choice-heavy screens', 'Burying common choices too deep while grouping', 'It comes from simple lab reaction tests and is rarely relevant to most HCI tasks; it does not show that fewer options are better. Grouping still helps when items have real categories (Liu et al. 2020, CHI review)'],
+  jakob: ['Navigation, carts, search, forms', 'Reinventing patterns people already know', 'It says people expect familiar patterns, not that every new idea fails. Using it to shut down all experiments is a misuse named in one opinion piece (Moss 2022)'],
   miller: ['Phone and card numbers, codes, long lists', 'Treating 7 as a hard rule; just chunk and group'],
   gestalt: ['Grouping with space, color and shared boxes', 'Random spacing that groups the wrong things'],
   vonrestorff: ['Highlighting the one thing that matters most', 'Highlighting everything, so nothing stands out'],

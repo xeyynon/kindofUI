@@ -6,6 +6,7 @@ Navigation · kindofui build 1015 · Live demo: https://kindofui.vercel.app/#ham
 
 Three lines that open a hidden menu, saving space on small screens.
 
+- **Also called:** burger menu
 - **Good for:** Secondary links on small screens
 - **Watch out:** Hiding main sections on desktop
 - **Seen in:** mobile websites, Gmail mobile, many apps
@@ -16,6 +17,7 @@ Three lines that open a hidden menu, saving space on small screens.
 Build this navigation pattern for my app: Hamburger menu.
 
 What it is: Three lines that open a hidden menu, saving space on small screens.
+Also called: burger menu
 Good for: Secondary links on small screens.
 Watch out: Hiding main sections on desktop.
 Seen in: mobile websites, Gmail mobile, many apps

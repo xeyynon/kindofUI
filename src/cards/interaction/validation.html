@@ -2,10 +2,11 @@
 <article class="demo" id="validation">
   <div class="stage s-val">
     <form id="val" novalidate>
-      <label for="v-email">Email</label><input id="v-email" type="email" value="neha@brewly" autocomplete="off"><span class="msg" id="v-em"></span>
-      <label for="v-pw">Password</label><input id="v-pw" type="password" value="Coffee1" autocomplete="off"><div class="mt"><i id="v-bar"></i></div><span class="msg" id="v-pm"></span>
-      <button type="submit">Create account</button>
+      <div class="sum" id="v-sum" role="alert" tabindex="-1" hidden><b>There is a problem:</b><ul></ul></div>
+      <label for="v-email">Email</label><input id="v-email" type="email" value="neha@brewly" autocomplete="off" aria-describedby="v-em"><span class="msg" id="v-em"></span>
+      <label for="v-pw">Password</label><input id="v-pw" type="password" value="Coffee1" autocomplete="off" aria-describedby="v-pm"><div class="mt" aria-hidden="true"><i id="v-bar"></i></div><span class="msg" id="v-pm"></span>
+      <button type="submit">Create account</button><span class="msg ok" id="v-done" role="status"></span>
     </form>
   </div>
-  <div class="meta"><h3>Inline form validation</h3><p>Fields check themselves as you type and say exactly how to fix the problem, with a live password strength meter. Fix both fields to enable the button.</p><p class="seen"><b>Seen in:</b> Stripe checkout, Google account sign-up</p></div>
+  <div class="meta"><h3>Inline form validation</h3><p>A field is checked when you leave it, then again as you type once it shows an error. Each message says how to fix the problem. Create account stays enabled: it checks both fields, names the ones to fix in a box at the top and moves focus there. The Error summary on submit card shows the full pattern.</p><p class="seen"><b>Seen in:</b> Stripe checkout, Google account sign-up</p></div>
 </article>

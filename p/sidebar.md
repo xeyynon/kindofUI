@@ -6,6 +6,7 @@ Navigation · kindofui build 1015 · Live demo: https://kindofui.vercel.app/#sid
 
 A vertical panel on the left listing sections or channels. Good when there are many destinations and a wide screen.
 
+- **Also called:** side navigation, navigation drawer
 - **Good for:** Apps with many sections or channels
 - **Watch out:** Simple sites with only a few pages
 - **Seen in:** Slack, Discord, Notion, Gmail desktop
@@ -16,6 +17,7 @@ A vertical panel on the left listing sections or channels. Good when there are m
 Build this navigation pattern for my app: Sidebar / drawer.
 
 What it is: A vertical panel on the left listing sections or channels. Good when there are many destinations and a wide screen.
+Also called: side navigation, navigation drawer
 Good for: Apps with many sections or channels.
 Watch out: Simple sites with only a few pages.
 Seen in: Slack, Discord, Notion, Gmail desktop

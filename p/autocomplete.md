@@ -6,6 +6,7 @@ Components and UX patterns · kindofui build 1015 · Live demo: https://kindofui
 
 Suggestions appear as you type, with the matching letters highlighted and keyboard support.
 
+- **Also called:** typeahead, combobox
 - **Good for:** Cities, addresses, products, people
 - **Watch out:** Fields with few options; use a select
 - **Seen in:** Google Maps, food delivery address fields, Uber
@@ -16,6 +17,7 @@ Suggestions appear as you type, with the matching letters highlighted and keyboa
 Build this UI pattern for my app: Autocomplete.
 
 What it is: Suggestions appear as you type, with the matching letters highlighted and keyboard support.
+Also called: typeahead, combobox
 Good for: Cities, addresses, products, people.
 Watch out: Fields with few options; use a select.
 Seen in: Google Maps, food delivery address fields, Uber

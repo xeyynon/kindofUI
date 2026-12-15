@@ -136,7 +136,18 @@
       R('Inline message', 'inlinestatus', 'Put it next to the field or button it is about and keep it until it is fixed. Never a toast for errors. Sources: NN/g (2024); WCAG 2.2 Status Messages.'),
       N('Does it block progress or need a decision?', R('Dialog', 'modal', 'Stop the page on purpose for a decision, with buttons named after the action. Return focus to where the person was when it closes.'),
         N('Is it about the whole page or app, like being offline or a trial ending?', R('Banner', 'errors', 'A bar at the top that stays until the situation changes, with what to do next.'),
-          R('Toast, with care', 'modal', 'Fine for a small confirmation of something the person just did, ideally with Undo. Keep it on screen long enough to read, announce it as a status, and make the result findable elsewhere. Source: Adrian Roselli on toast messages.'))))]
+          R('Toast, with care', 'modal', 'Fine for a small confirmation of something the person just did, ideally with Undo. Keep it on screen long enough to read, announce it as a status, and make the result findable elsewhere. Source: Adrian Roselli on toast messages.'))))],
+    /* R10-2. Wording checked on 2026-12-15 against the GOV.UK Design System Dates pattern and Date input component, the GDS blog post on
+       input type number (2020) and Discussion #2375 (2022). No date card exists, so no answer links a card (R-03: the labels card does not cover date fields). */
+    ['date', 'Date fields or a calendar picker?', N('Are people choosing from dates you offer, like booking an appointment or a delivery slot?',
+      R('Calendar picker, with a text field too', null, 'A calendar helps when people need a date in the near future or recent past, need the day of the week, or need to see dates next to each other. Never make it the only way in: people must be able to type the date, including when JavaScript fails. Source: GOV.UK Design System, Dates pattern. In GOV.UK Discussion #2375 (2022), service teams reported a user confused by weeks starting on Monday or Sunday, and a calendar that did not scale down to small phones.'),
+      N('Do people know the exact date, or can they look it up, like a date of birth?',
+        N('Are they copying it from a document or card, like a passport or a bank card?',
+          R('Fields that match the document', null, 'Lay out the fields in the same format as the date on the document, so people can copy it across accurately. Source: GOV.UK Design System, Dates pattern.'),
+          R('Three text fields: day, month and year', null, 'Group them in a fieldset whose legend asks the question, with a visible label on each field. Use type="text" with inputmode="numeric" for the number keypad: GOV.UK moved away from type="number" after finding problems with Dragon, NVDA and browsers changing the value. Never move focus to the next field by itself, accept month names like "jan", and for a date of birth add autocomplete="bday-day", "bday-month" and "bday-year". Sources: GOV.UK Design System, Date input; GDS blog on input type number (2020).'), 'Yes, from a document', 'No, they remember it'),
+        N('Is it relative to today or another date, like a reminder?',
+          R('Relative choices', null, 'Let people enter or pick dates like "tomorrow" or "1 day before", and show the day of the week if it matters. Source: GOV.UK Design System, Dates pattern.'),
+          R('Allow an approximate date', null, 'When people may not know or remember, accept something like "December 2017" instead of an exact day. In GOV.UK Discussion #2375 (2022), one service asked only for a year and added a "This date is approximate" checkbox, which reassured people in testing. Sources: GOV.UK Design System, Dates pattern; Discussion #2375.'))))]
   ];
   const wh = $('.tl-which', root);
   wh.innerHTML = '<div class="tl-topics" role="group" aria-label="Pick a question">' + TOPICS.map((t, i) => `<button type="button" class="tl-topic" data-i="${i}" aria-pressed="${!i}">${t[1]}</button>`).join('') + '</div><div class="tl-flow" aria-live="polite"></div>';
@@ -146,11 +157,12 @@
     const done = trail.map(([q, a], i) => `<li><span>${esc(q)}</span> <b>${esc(a)}</b> <button type="button" class="tl-link" data-back="${i}">Change</button></li>`).join('');
     flow.innerHTML = (done ? `<ol class="tl-trail">${done}</ol>` : '') + (node.q
       ? `<p class="tl-q">${esc(node.q)}</p><div class="tl-actions">${node.a.map((x, i) => `<button type="button" class="tl-btn" data-ans="${i}">${esc(x[0])}</button>`).join('')}</div>`
-      : `<div class="tl-answer"><p class="tl-pick">Use: <b>${esc(node.pick)}</b></p><p>${esc(node.why)}</p><div class="tl-actions">${node.id ? `<a class="tl-btn tl-primary" href="#${node.id}">See ${esc(title(node.id))}</a>` : ''}<button type="button" class="tl-btn" data-back="0">Start over</button></div></div>`);
+      : `<div class="tl-answer"><p class="tl-pick"${node.id ? '' : ' tabindex="-1"'}>Use: <b>${esc(node.pick)}</b></p><p>${esc(node.why)}</p><div class="tl-actions">${node.id ? `<a class="tl-btn tl-primary" href="#${node.id}">See ${esc(title(node.id))}</a>` : ''}<button type="button" class="tl-btn" data-back="0">Start over</button></div></div>`);
   };
   wh.addEventListener('click', e => {
     const t = e.target.closest('.tl-topic'); if (t) { topic = +t.dataset.i; path = []; $$('.tl-topic', wh).forEach(b => b.setAttribute('aria-pressed', b === t)); drawWhich(); return; }
-    const a = e.target.closest('[data-ans]'); if (a) { path.push(+a.dataset.ans); drawWhich(); const f = $('.tl-flow [data-ans], .tl-answer a', wh); if (f) f.focus(); return; }
+    /* R-05: focus goes to the next question, the answer's card link, or (no card) the answer line, so it never drops to the page */
+    const a = e.target.closest('[data-ans]'); if (a) { path.push(+a.dataset.ans); drawWhich(); const f = $('.tl-flow [data-ans], .tl-answer a, .tl-answer .tl-pick[tabindex]', wh); if (f) f.focus(); return; }
     const b = e.target.closest('[data-back]'); if (b) { path = path.slice(0, +b.dataset.back); drawWhich(); const f = $('.tl-flow [data-ans]', wh); if (f) f.focus(); }
   });
   drawWhich();
@@ -159,7 +171,7 @@
   const br = $('.tl-brief', root);
   const TARGETS = ['All major browsers (safest)', 'Current major browsers only', 'Newest Chrome only'], TARGET_TERM = ['Baseline Widely available', 'Baseline Newly available', ''];
   const STACKS = ['Match my existing stack', 'React + Tailwind CSS', 'Next.js', 'Vue', 'Svelte', 'Plain HTML, CSS and JavaScript', 'Flutter', 'SwiftUI'];
-  br.innerHTML = '<p class="tl-src">Your answers are kept in this browser so you can come back to them. Clear the form removes them.</p><div class="tl-form"><label>Project name<input id="tb-name" maxlength="80" placeholder="Northwind shop"></label>'
+  br.innerHTML = '<p class="tl-src">Your answers are kept in this browser so you can come back to them. Clear the form removes them. The brief uses the four levels that Park et al. (CHI 2026) found in UI generation guides. Which cards go in which level is kindofui\'s own choice. It asks for the states of the components it lists under Components.</p><div class="tl-form"><label>Project name<input id="tb-name" maxlength="80" placeholder="Northwind shop"></label>'
     + '<label>What it is<textarea id="tb-what" rows="1" maxlength="400" placeholder="An online shop for handmade lamps"></textarea></label>'
     + '<label>Who it is for<input id="tb-who" maxlength="160" placeholder="Shoppers on phones, 25 to 45"></label>'
     + '<label>Stack<select id="tb-stack">' + STACKS.map(s => `<option>${s}</option>`).join('') + '</select></label>'
@@ -169,14 +181,28 @@
     + '<details class="tl-preview"><summary>Preview the brief</summary><pre id="tb-out" tabindex="0"></pre></details>';
   const f = id => $('#' + id, br);
   const saved = () => $$('article.demo').filter(a => isSaved(a.id)).map(a => a.id);
-  const ORDER = [['styles', 'Visual style'], ['layouts', 'Layout'], ['navigation', 'Navigation'], ['interaction', 'Components and patterns'], ['ai', 'AI patterns'], ['laws', 'UX laws to respect'], ['access', 'Accessibility and motion'], ['approaches', 'Process']];
+  /* R10-3: the brief is laid out in the four levels Park et al. 2026 (CHI '26) found in UI generation guides: Product, Design system,
+     Feature, Component. Which card section goes in which level is kindofui's own mapping. Laws, accessibility and process are not in
+     their four levels, so they follow as rules for every level. */
+  const LEVELS = [['1. Product', 'What it is for and who uses it.', []], ['2. Design system', 'The look every screen shares.', [['styles', 'Visual style']]],
+    ['3. Features', 'How screens are laid out and how people move between them.', [['layouts', 'Layout'], ['navigation', 'Navigation']]],
+    ['4. Components', 'Each part: what it does when used, its states and its content.', [['interaction', 'Components and patterns'], ['ai', 'AI patterns']]]];
+  const RULES = [['laws', 'UX laws to respect'], ['access', 'Accessibility and motion'], ['approaches', 'Process']];
+  const STATES = 'States to specify: normal, hover, focus, disabled, loading, empty, error. Build the ones that apply to this component, and tell me which ones you left out and why.';
   const brief = () => {
     const ids = saved(), by = s => ids.filter(id => card(id).closest('section').id === s), name = f('tb-name').value.trim() || 'my project';
-    let t = `# Build brief: ${name}\n\n`;
+    let t = `# Build brief: ${name}\n\nThis brief is set out in four levels: product, design system, features and components. They are the levels Park et al. (CHI 2026) found in the guides of six UI generation services.\n\n`;
     const what = f('tb-what').value.trim(), who = f('tb-who').value.trim();
-    t += (what ? `What it is: ${what}\n` : '') + (who ? `Who it is for: ${who}\n` : '') + `Stack: ${f('tb-stack').value}.\nTarget browsers: ${f('tb-target').value}${TARGET_TERM[f('tb-target').selectedIndex] ? ' (' + TARGET_TERM[f('tb-target').selectedIndex] + ')' : ''}. If a pattern uses web features newer than that (see its Browser support line), use a fallback.\n\n`;
     t += 'Build this interface using the choices below. Where two choices pull in different directions, follow the visual style and the UX rules first, and tell me what you changed.\n';
-    ORDER.forEach(([s, h]) => { const list = by(s); if (!list.length) return; t += `\n## ${h}\n`; list.forEach(id => { t += `\n### ${title(id)}\n${factsFor(card(id))}\n`; }); });
+    const cards = (s, h, states) => { const list = by(s); if (!list.length) return ''; return `\n### ${h}\n` + list.map(id => `\n#### ${title(id)}\n${factsFor(card(id))}\n${states ? STATES + '\n' : ''}`).join(''); };
+    LEVELS.forEach(([h, about, secs], li) => {
+      t += `\n## ${h}\n${about}\n`;
+      if (!li) t += '\n' + (what ? `What it is: ${what}\n` : '') + (who ? `Who it is for: ${who}\n` : '') + `Stack: ${f('tb-stack').value}.\nTarget browsers: ${f('tb-target').value}${TARGET_TERM[f('tb-target').selectedIndex] ? ' (' + TARGET_TERM[f('tb-target').selectedIndex] + ')' : ''}. If a pattern uses web features newer than that (see its Browser support line), use a fallback.\n`;
+      const body = secs.map(([s, sh]) => cards(s, sh, li === 3)).join('');
+      t += li ? (body || '\nNo saved cards at this level. Keep to my existing ones, or ask me.\n') : body;
+    });
+    const rules = RULES.map(([s, h]) => cards(s, h, false)).join('');
+    if (rules) t += '\n## Rules for every level\n' + rules;
     t += '\n## Quality bar\n' + BASE_RULES.slice(0, -1).map((r, i) => `${i + 1}. ${r}`).join('\n') + '\n';
     if (f('tb-code').checked) { t += '\n## Reference code from kindofui\nAdapt these to my project instead of pasting them as they are.\n'; ids.forEach(id => { t += `\n### ${title(id)}\n\`\`\`html\n${codeFor($('.stage', card(id)))}\n\`\`\`\n`; }); }
     return t;
@@ -202,7 +228,7 @@
 
   /* ===== 4. UX audit ===== */
   const AUD = [
-    ['Usability', [['fitts', 'Main buttons are big (at least 44 by 44 px on touch) and close to where the hand or pointer already is.'], ['hick', 'Each screen offers a few clear choices; rare options are tucked away.'],
+    ['Usability', [['fitts', 'Main buttons are big (at least 44 by 44 px on touch) and close to where the hand or pointer already is.'], ['hick', 'Choices are grouped into clear categories, and the common ones are easy to find.'],
       ['jakob', 'Navigation, search, cart and forms work the way people know from other sites.'], ['miller', 'Long numbers, codes and lists are broken into small groups.'],
       ['gestalt', 'Related things are grouped by space or a shared box, and unrelated things sit apart.'], ['vonrestorff', 'Only one thing per screen stands out: the main action.'],
       ['tesler', 'Hard parts are handled by smart defaults instead of being pushed onto the user.'], ['nielsen', 'People can always see what is happening, undo mistakes, and read words they use themselves.']]],
@@ -213,25 +239,46 @@
       ['doublesubmit', 'Clicking Pay or Submit twice cannot create two orders.'], ['reserve', 'Nothing on the page jumps as images, ads or banners load.']]],
     ['Accessibility', [['a11y', 'Body text contrast is at least 4.5:1, and the page still works at 200% zoom.'], ['aria', 'Real buttons, links and labels are used, and icon-only buttons have a name.'],
       ['focus', 'Every control shows a clear focus ring when using the keyboard.'], ['colorblind', 'Color is never the only signal; status also has text or an icon.']]],
-    ['Motion', [['reducedmotion', 'Animation calms down or stops when the system asks for reduced motion.'], ['easing', 'Motion is short and eases out when things enter.'], ['transitions', 'Transitions show where content came from and went.']]]
-  ].map(([g, items]) => [g, items.filter(x => card(x[0]))]);
+    ['Motion', [['reducedmotion', 'Animation calms down or stops when the system asks for reduced motion.'], ['easing', 'Motion is short and eases out when things enter.'], ['transitions', 'Transitions show where content came from and went.']]],
+    /* R10-1: checks automated tools miss. Item shape stays [cardId, text] for the agent export; a third element is the answer key,
+       because two of these link to a card another check already uses (aria), and five have no card that explains them (cardId null).
+       R-03: keyboard, reflow and between-widths were unlinked because their cards (focusafter, responsive) do not explain the check. */
+    ['Check by hand', [[null, 'With only the keyboard (Tab, Shift+Tab, Enter, Space, arrow keys, Esc), you can finish every task on the screen. Tab never stops at one place and never skips a part of the screen.', 'hand-keyboard'],
+      [null, 'At 320 px wide (the same as 400% zoom on a 1280 px screen), everything fits with no sideways scrolling, except parts that need two directions, like a data table or a map.', 'hand-reflow'],
+      ['aria', 'Read aloud on its own, each button, link and image name says what it is or does (no lone "Click here", "Read more" or "image").', 'hand-names'],
+      ['aria', 'Every image that carries meaning has alt text that says what it shows; decorative images have an empty alt.', 'hand-alt'],
+      [null, 'With a very long name (for example 60 characters with no spaces) and an empty value in a field, list or card, nothing overlaps, spills out or collapses.', 'hand-content'],
+      [null, 'Drag the window slowly from 320 to 1280 px wide. At every width, not only at your breakpoints, no part overlaps another, goes outside its box or scrolls sideways.', 'hand-between'],
+      [null, 'Side by side with the design, the build matches on position, size, colour, font and text, and no part is missing.', 'hand-design']]]
+  ].map(([g, items]) => [g, items.filter(x => !x[0] || card(x[0]))]);
   root._agent = { topics: TOPICS, audit: AUD };
+  const HAND_SRC = 'Automated checkers find only part of what goes wrong, so these need a person. Based on: UK GDS accessibility monitoring 2022 to 2024 (contrast, focus and keyboard failures on most sites tested); WCAG 2.2 Reflow (320 px); Calò et al. 2026 (alt="image" passed automated checks in one study of generated UIs); Liu et al. 2020 (Owl Eyes: real content broke screens); Walsh et al. 2017 (layouts fail in narrow width ranges); Moran et al. 2018 (design and build differed in one small Android study).';
   const au = $('.tl-audit', root); let ans = store('kui-audit') || {};
-  au.innerHTML = '<p class="tl-src">Answer for your own product. Each check links to the card that explains it. Answers stay in this browser.</p><div class="tl-score" aria-live="polite"></div>'
-    + AUD.map(([g, items]) => `<fieldset class="tl-group"><legend>${g}</legend>` + items.map(([id, q]) => `<div class="tl-check-row" data-id="${id}"><p>${esc(q)} <a href="#${id}">${esc(title(id))}</a></p><div class="tl-seg" role="radiogroup" aria-label="${esc(q)}">`
-      + [['y', 'Yes'], ['n', 'No'], ['x', 'N/A']].map(([v, l]) => `<label><input type="radio" name="au-${id}" value="${v}"${ans[id] === v ? ' checked' : ''}><span>${l}</span></label>`).join('') + '</div></div>').join('') + '</fieldset>').join('')
-    + '<div class="tl-actions"><button type="button" class="tl-btn tl-primary" id="au-todo">Copy to-do list</button><button type="button" class="tl-btn" id="au-ai">Copy AI review prompt</button><button type="button" class="tl-btn" id="au-reset">Reset answers</button></div>';
-  const ALL = AUD.flatMap(([g, items]) => items.map(x => [g, ...x]));
+  const key = x => x[2] || x[0];
+  au.innerHTML = '<p class="tl-src">Answer for your own product. Some checks link to the card that explains them. Answers stay in this browser. Reviewing a screen with someone? Use the <button type="button" class="tl-link" id="au-gocrit">critique template</button> below the checks.</p><div class="tl-score" aria-live="polite"></div>'
+    + AUD.map(([g, items]) => `<fieldset class="tl-group"><legend>${g}</legend>` + (g === 'Check by hand' ? `<p class="tl-src tl-groupsrc">${esc(HAND_SRC)}</p>` : '') + items.map(x => { const id = x[0], k = key(x), q = x[1]; return `<div class="tl-check-row" data-id="${k}"><p>${esc(q)}${id ? ` <a href="#${id}">${esc(title(id))}</a>` : ''}</p><div class="tl-seg" role="radiogroup" aria-label="${esc(q)}">`
+      + [['y', 'Yes'], ['n', 'No'], ['x', 'N/A']].map(([v, l]) => `<label><input type="radio" name="au-${k}" value="${v}"${ans[k] === v ? ' checked' : ''}><span>${l}</span></label>`).join('') + '</div></div>'; }).join('') + '</fieldset>').join('')
+    + '<div class="tl-actions"><button type="button" class="tl-btn tl-primary" id="au-todo">Copy to-do list</button><button type="button" class="tl-btn" id="au-ai">Copy AI review prompt</button><button type="button" class="tl-btn" id="au-reset">Reset answers</button></div>'
+    + '<div class="tl-crit"><h3 id="au-crit" tabindex="-1">Critique template</h3><p class="tl-src">Use it to review your own screen, or a classmate\'s or a colleague\'s. Write one note for each problem. Based on: Yuan et al. 2016 (with a list of principles, students gave feedback that the people who received it rated about as helpful as experts\' feedback); Ngoon et al. 2018, CritiqueKit (good comments were specific, actionable and justified; a fixed list of tips on its own did not improve feedback). The template stays fixed because it asks for the reason. Yuan et al. found a reason more often in top expert notes than in student notes.</p>'
+    + '<pre class="tl-critpre" id="au-critout" tabindex="0"></pre><div class="tl-actions"><button type="button" class="tl-btn" id="au-critcopy">Copy critique template</button></div></div>';
+  /* rows: [group, answer key, text, cardId or null] */
+  const ALL = AUD.flatMap(([g, items]) => items.map(x => [g, key(x), x[1], x[0]]));
   const score = () => { const y = ALL.filter(x => ans[x[1]] === 'y').length, n = ALL.filter(x => ans[x[1]] === 'n').length, open = ALL.filter(x => !ans[x[1]]).length, rel = y + n;
     $('.tl-score', au).innerHTML = `<b>${rel ? Math.round(y / rel * 100) + '%' : 'Not started'}</b> <span>${y} pass · ${n} to fix · ${open} not answered · ${ALL.length - rel - open} not relevant</span>`;
     $('#au-todo').disabled = $('#au-ai').disabled = !(n + open); };
   au.addEventListener('change', e => { const r = e.target.closest('input[type=radio]'); if (!r) return; ans[r.name.slice(3)] = r.value; store('kui-audit', ans); score(); });
   const todo = () => ALL.filter(x => ans[x[1]] !== 'y' && ans[x[1]] !== 'x');
-  $('#au-todo').addEventListener('click', e => copy(e.currentTarget, '# UX to-do\n\n' + todo().map(x => `- [ ] ${x[2]} (${x[0]}; ${ans[x[1]] === 'n' ? 'fails' : 'not checked yet'}) ${linkOf(x[1])}`).join('\n') + '\n', 'Copy to-do list'));
+  $('#au-todo').addEventListener('click', e => copy(e.currentTarget, '# UX to-do\n\n' + todo().map(x => `- [ ] ${x[2]} (${x[0]}; ${ans[x[1]] === 'n' ? 'fails' : 'not checked yet'})${x[3] ? ' ' + linkOf(x[3]) : ''}`).join('\n') + '\n', 'Copy to-do list'));
   $('#au-ai').addEventListener('click', e => copy(e.currentTarget, 'Review my UI against these checks. For each one, show me where it fails with the exact element, explain why it matters to the user, and suggest the smallest fix. Apply the fixes in code when I say so, keeping my existing styles.\n\n'
-    + todo().map((x, i) => `${i + 1}. ${x[2]} (${title(x[1])})`).join('\n') + '\n\nI will share screenshots or code next.', 'Copy AI review prompt'));
+    + todo().map((x, i) => `${i + 1}. ${x[2]}${x[3] ? ` (${title(x[3])})` : ''}`).join('\n') + '\n\nI will share screenshots or code next.', 'Copy AI review prompt'));
   $('#au-reset').addEventListener('click', () => { ans = {}; store('kui-audit', ans); $$('input[type=radio]', au).forEach(r => { r.checked = false; }); score(); });
   const linkOf = id => location.origin + location.pathname + '#' + id;
+  /* R10-4: critique template. Static and short on purpose (see the source line above). */
+  const critText = () => '# Critique: [screen name]\n\nWrite one note for each problem. Write all five lines. The reason matters most.\n\n'
+    + `What: [the element, for example "the Pay button"]\nWhere: [the screen and the place on it, for example "Checkout, under the order summary"]\nPrinciple: [the rule it breaks, with a link, for example Fitts\'s law ${linkOf('fitts')}]\nBecause: [why it matters to the person using it] (required)\nTry instead: [one concrete change to test]\n`;
+  $('#au-critout').textContent = critText();
+  $('#au-critcopy').addEventListener('click', e => copy(e.currentTarget, critText(), 'Copy critique template'));
+  $('#au-gocrit').addEventListener('click', () => { const h = $('#au-crit'); h.scrollIntoView({ block: 'start', behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' }); h.focus({ preventScroll: true }); });
   score();
 
   /* ===== 5. AI-look check =====

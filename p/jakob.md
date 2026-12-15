@@ -8,6 +8,7 @@ People spend most of their time on other sites, so they expect yours to work the
 
 - **Good for:** Navigation, carts, search, forms
 - **Watch out:** Reinventing patterns people already know
+- **Limits and misuse:** It says people expect familiar patterns, not that every new idea fails. Using it to shut down all experiments is a misuse named in one opinion piece (Moss 2022).
 - **Based on:** Jakob Nielsen, 2000, The End of Web Design (NN/g)
 - **Browser support:** Works in all major browsers (Baseline Widely available): every web feature checked in this code is supported.
 
@@ -18,6 +19,7 @@ Review my UI against Jakob's law.
 What it is: People spend most of their time on other sites, so they expect yours to work the same way. Use familiar patterns.
 Good for: Navigation, carts, search, forms.
 Watch out: Reinventing patterns people already know.
+Limits and misuse: It says people expect familiar patterns, not that every new idea fails. Using it to shut down all experiments is a misuse named in one opinion piece (Moss 2022).
 Based on: Jakob Nielsen, 2000, The End of Web Design (NN/g)
 Browser support: Works in all major browsers (Baseline Widely available): every web feature checked in this code is supported.
 

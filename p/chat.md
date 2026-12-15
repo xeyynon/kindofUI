@@ -58,7 +58,7 @@ Copy and adapt. The HTML and CSS are scoped to this demo, so they will not touch
 .s-chat, .s-chat *, .s-chat *::before, .s-chat *::after { box-sizing: border-box; }
 .s-chat { position: relative; height: 290px; border-bottom: 1px solid transparent; overflow: hidden; font: 15px/1.55 system-ui, sans-serif; color: #1f2430; color-scheme: light; }
 .s-chat button { font: inherit; cursor: pointer; }
-.s-chat { background: #fff; display: grid; grid-template-rows: auto 1fr auto; font-size: 12px; color: #1f2430; }
+.s-chat { background: #fff; display: grid; grid-template-rows: auto 1fr auto; grid-template-columns: minmax(0,1fr); font-size: 12px; color: #1f2430; }
 .s-chat .hd { padding: 9px 12px; border-bottom: 1px solid #eef0f3; display: flex; gap: 8px; align-items: center; font-weight: 600; }
 .s-chat .hd i { width: 22px; height: 22px; border-radius: 50%; background: linear-gradient(135deg,#3557e0,#22c1c3); }
 .s-chat .log { overflow-y: auto; padding: 10px 12px; display: flex; flex-direction: column; gap: 7px; }

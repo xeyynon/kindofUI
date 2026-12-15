@@ -17,6 +17,8 @@
    "description": "Rounded tiles of different sizes packed into one grid. The biggest tile holds the headline feature and small tiles hold single facts.",
    "goodFor": "Feature overviews, portfolios, product pages",
    "watchOut": "Long reading or strict step-by-step flows",
+   "limits": null,
+   "alsoCalled": null,
    "seenIn": "Apple product pages, Linear, Vercel, portfolio sites",
    "browserSupport": "Works in all major browsers (Baseline Widely available): every web feature checked in this code is supported.",
    "webFeatures": [
@@ -37,6 +39,8 @@
    "description": "Frosted, semi-transparent panels that blur what sits behind them, with a thin light border. Needs a colorful background to work.",
    "goodFor": "Overlays and controls over rich photos or gradients",
    "watchOut": "Plain backgrounds and text-heavy screens; check contrast",
+   "limits": null,
+   "alsoCalled": null,
    "seenIn": "visionOS, iOS Control Center, Windows 11 Acrylic",
    "browserSupport": "backdrop-filter (since Sep 2024) is fine in current major browsers but not older ones (Baseline Newly available).",
    "webFeatures": [
@@ -57,6 +61,8 @@
    "description": "Elements look pushed out of, or pressed into, the same-colored surface using one light and one dark shadow. Low contrast makes it hard to use for real products.",
    "goodFor": "Concepts, small widgets, a few toggles",
    "watchOut": "Real products: low contrast fails accessibility",
+   "limits": null,
+   "alsoCalled": null,
    "seenIn": "Dribbble concepts, smart-home and calculator apps",
    "browserSupport": "Works in all major browsers (Baseline Widely available): every web feature checked in this code is supported.",
    "webFeatures": [],
@@ -75,6 +81,8 @@
    "description": "Lots of white space, one or two colors and only the elements the task needs. Hierarchy comes from size and spacing instead of decoration.",
    "goodFor": "Content-first products, writing and reading tools",
    "watchOut": "Feature-dense apps that need visible options",
+   "limits": null,
+   "alsoCalled": null,
    "seenIn": "Google Search, Notion, Apple, Muji",
    "browserSupport": "Works in all major browsers (Baseline Widely available): every web feature checked in this code is supported.",
    "webFeatures": [],
@@ -93,6 +101,8 @@
    "description": "Google's system: layered surfaces with elevation shadows, a top app bar, chips, and a floating action button for the main action.",
    "goodFor": "Android apps, admin tools, teams wanting a ready system",
    "watchOut": "Brands that need a very distinctive look",
+   "limits": null,
+   "alsoCalled": null,
    "seenIn": "Android, Gmail, Google Drive, Google Calendar",
    "browserSupport": "Works in all major browsers (Baseline Widely available): every web feature checked in this code is supported.",
    "webFeatures": [],
@@ -111,6 +121,8 @@
    "description": "Solid colors, no shadows, no gradients, no textures. Simple icons and crisp shapes.",
    "goodFor": "Icons, dashboards, simple informative UIs",
    "watchOut": "Hiding what is clickable; add hover and focus cues",
+   "limits": null,
+   "alsoCalled": null,
    "seenIn": "Windows 8 Metro, early iOS 7, Microsoft Office icons",
    "browserSupport": "Works in all major browsers (Baseline Widely available): every web feature checked in this code is supported.",
    "webFeatures": [],
@@ -129,6 +141,8 @@
    "description": "Digital objects copy real materials: leather, wood, paper, brushed metal. The switch flips like a physical one.",
    "goodFor": "Music tools, games, kids apps, familiar metaphors",
    "watchOut": "General apps; it dates quickly and adds noise",
+   "limits": null,
+   "alsoCalled": null,
    "seenIn": "iOS 1 to 6, old Notes and Calendar apps, audio plugins",
    "browserSupport": "Works in all major browsers (Baseline Widely available): every web feature checked in this code is supported.",
    "webFeatures": [],
@@ -147,6 +161,8 @@
    "description": "Thick black borders, hard offset shadows with no blur, loud flat colors and chunky type.",
    "goodFor": "Indie SaaS, creator tools, playful brands",
    "watchOut": "Banking, healthcare, anything that must feel calm",
+   "limits": null,
+   "alsoCalled": null,
    "basedOn": "NN/g, Neobrutalism (2025)",
    "browserSupport": "Works in all major browsers (Baseline Widely available): every web feature checked in this code is supported.",
    "webFeatures": [],
@@ -165,6 +181,8 @@
    "description": "Raw, default-browser look: system serif fonts, blue underlined links, plain tables, no polish on purpose.",
    "goodFor": "Art, portfolios, statements, raw data sites",
    "watchOut": "Mainstream shopping or non-technical users",
+   "limits": null,
+   "alsoCalled": null,
    "seenIn": "Craigslist, Hacker News, Berkshire Hathaway, art portfolios",
    "browserSupport": "Works in all major browsers (Baseline Widely available): every web feature checked in this code is supported.",
    "webFeatures": [],
@@ -183,6 +201,8 @@
    "description": "Light text on near-black surfaces. Depth comes from slightly lighter layers instead of shadows, and color is saved for accents and artwork.",
    "goodFor": "Media, coding tools, long sessions at night",
    "watchOut": "Pure black with pure white text; it causes glare",
+   "limits": null,
+   "alsoCalled": null,
    "seenIn": "Spotify, Discord, Netflix, VS Code",
    "browserSupport": "Works in all major browsers (Baseline Widely available): every web feature checked in this code is supported.",
    "webFeatures": [
@@ -204,6 +224,8 @@
    "description": "Large, heavily blurred color blobs that slowly drift behind the content, like northern lights.",
    "goodFor": "Landing page heroes and launch moments",
    "watchOut": "Behind dense text; also respect reduced motion",
+   "limits": null,
+   "alsoCalled": null,
    "seenIn": "Stripe, Vercel, Linear, Arc browser",
    "browserSupport": "Works in all major browsers (Baseline Widely available): every web feature checked in this code is supported.",
    "webFeatures": [],
@@ -222,6 +244,8 @@
    "description": "Puffy, inflated shapes with big rounded corners, soft outer shadows and inner highlights so they look like soft clay. Friendly and playful.",
    "goodFor": "Kids, education, onboarding, friendly consumer apps",
    "watchOut": "Serious B2B tools and data-heavy screens",
+   "limits": null,
+   "alsoCalled": null,
    "seenIn": "Pitch key visuals, Icons8 illustrations, Meta Horizon Worlds",
    "browserSupport": "Works in all major browsers (Baseline Widely available): every web feature checked in this code is supported.",
    "webFeatures": [
@@ -242,6 +266,8 @@
    "description": "Nostalgic computer looks: beveled grey windows, pixel fonts, blue title bars, chrome and early-2000s colors.",
    "goodFor": "Games, music, nostalgia campaigns",
    "watchOut": "Core workflows where speed and clarity matter",
+   "limits": null,
+   "alsoCalled": null,
    "seenIn": "Poolsuite FM, retro game sites, Gen Z fashion brands",
    "browserSupport": "Works in all major browsers (Baseline Widely available): every web feature checked in this code is supported.",
    "webFeatures": [],
@@ -260,6 +286,8 @@
    "description": "Big expressive type carries the design, laid out like a magazine with kickers, bylines, columns and drop caps.",
    "goodFor": "Blogs, magazines, case studies, brand stories",
    "watchOut": "Dense app screens and forms",
+   "limits": null,
+   "alsoCalled": null,
    "seenIn": "The New York Times features, Medium, The Verge, Awwwards portfolios",
    "browserSupport": "Works in all major browsers (Baseline Widely available): every web feature checked in this code is supported.",
    "webFeatures": [],
@@ -278,6 +306,8 @@
    "description": "Custom drawings give the brand its personality and explain the product before the copy does.",
    "goodFor": "Onboarding, empty states, explaining abstract products",
    "watchOut": "Every screen; it slows production and loading",
+   "limits": null,
+   "alsoCalled": null,
    "seenIn": "Mailchimp, Slack (older site), Notion, Headspace",
    "browserSupport": "Works in all major browsers (Baseline Widely available): every web feature checked in this code is supported.",
    "webFeatures": [],
@@ -296,6 +326,8 @@
    "description": "A strict grid, sans-serif type, flush-left text, and bold geometric shapes in red, black and white.",
    "goodFor": "Posters, museums, agencies, information-heavy sites",
    "watchOut": "Playful consumer brands that need warmth",
+   "limits": null,
+   "alsoCalled": null,
    "seenIn": "museum posters, Swiss railway signage, many design agency sites",
    "browserSupport": "Works in all major browsers (Baseline Widely available): every web feature checked in this code is supported.",
    "webFeatures": [
@@ -316,6 +348,8 @@
    "description": "1980s-inspired chaos: squiggles, triangles, dot patterns and clashing bright colors. Fun and attention-grabbing.",
    "goodFor": "Events, festivals, youth campaigns",
    "watchOut": "Long-term product UI; it tires the eye",
+   "limits": null,
+   "alsoCalled": null,
    "basedOn": "Memphis Group, Milan 1981: Ettore Sottsass, Carlton bookcase and Casablanca sideboard",
    "browserSupport": "Works in all major browsers (Baseline Widely available): every web feature checked in this code is supported.",
    "webFeatures": [],
@@ -334,6 +368,8 @@
    "description": "Glowing cyan and magenta text on black, neon outlines and a retro perspective grid.",
    "goodFor": "Games, music, night-life, launches",
    "watchOut": "Long text and readability-critical screens",
+   "limits": null,
+   "alsoCalled": null,
    "seenIn": "game launchers, crypto and Web3 sites, music visualizers",
    "browserSupport": "Works in all major browsers (Baseline Widely available): every web feature checked in this code is supported.",
    "webFeatures": [
@@ -354,6 +390,8 @@
    "description": "Apple's newer take on glass: clear, lens-like controls with bright edge highlights that bend the colors behind them. Controls float above the content instead of sitting in solid bars.",
    "goodFor": "Floating toolbars and controls over rich content",
    "watchOut": "Busy or low-contrast backgrounds; test legibility",
+   "limits": null,
+   "alsoCalled": null,
    "seenIn": "iOS 26, macOS Tahoe, Apple Music",
    "browserSupport": "backdrop-filter (since Sep 2024) is fine in current major browsers but not older ones (Baseline Newly available).",
    "webFeatures": [
@@ -375,6 +413,8 @@
    "description": "Pink and teal sunsets, striped suns, checkerboard floors, wide-spaced letters and 90s computer nostalgia.",
    "goodFor": "Music, art projects, nostalgia campaigns",
    "watchOut": "Anything that must feel trustworthy",
+   "limits": null,
+   "alsoCalled": null,
    "seenIn": "Macintosh Plus's Floral Shoppe, Eccojams Vol. 1, MTV's 2015 on-air look",
    "browserSupport": "Works in all major browsers (Baseline Widely available): every web feature checked in this code is supported.",
    "webFeatures": [
@@ -396,6 +436,8 @@
    "description": "Chunky square pixels, limited palettes, pixel fonts and stepped button edges, like 8-bit and 16-bit games.",
    "goodFor": "Games, gamified apps, playful landing pages",
    "watchOut": "Body text; pixel fonts are hard to read at length",
+   "limits": null,
+   "alsoCalled": null,
    "seenIn": "Stardew Valley, Undertale, Shovel Knight, Dead Cells",
    "browserSupport": "Works in all major browsers (Baseline Widely available): every web feature checked in this code is supported.",
    "webFeatures": [],
@@ -414,6 +456,8 @@
    "description": "The future as imagined in the 1950s and 60s: atoms, starbursts, boomerang shapes, cream, orange and teal.",
    "goodFor": "Travel, events, brand campaigns with a story",
    "watchOut": "Utility apps where the theme gets in the way",
+   "limits": null,
+   "alsoCalled": null,
    "seenIn": "NASA JPL Visions of the Future posters, Fallout, Disneyland Tomorrowland",
    "browserSupport": "Works in all major browsers (Baseline Widely available): every web feature checked in this code is supported.",
    "webFeatures": [
@@ -434,6 +478,8 @@
    "description": "Objects with real depth, lighting and reflections that tilt as you move.",
    "goodFor": "Product showcases, cards, hero moments",
    "watchOut": "Every element; heavy 3D hurts speed and focus",
+   "limits": null,
+   "alsoCalled": null,
    "seenIn": "credit card sites, Apple product pages, Spline scenes",
    "browserSupport": "Works in all major browsers (Baseline Widely available): every web feature checked in this code is supported.",
    "webFeatures": [],
@@ -452,6 +498,8 @@
    "description": "Thin glowing lines, corner brackets, radar sweeps and monospaced readouts, like a cockpit or a film's computer screen.",
    "goodFor": "Games, monitoring, sci-fi themed dashboards",
    "watchOut": "Everyday apps; thin glowing text strains the eyes",
+   "limits": null,
+   "alsoCalled": null,
    "seenIn": "Oblivion, the Iron Man films, Avengers: Age of Ultron",
    "browserSupport": "Works in all major browsers (Baseline Widely available): every web feature checked in this code is supported.",
    "webFeatures": [
@@ -472,6 +520,8 @@
    "description": "Floating glass windows placed in a real room, with side \"ornaments\" for tabs and a grab bar to move the window.",
    "goodFor": "AR/VR apps and immersive experiences",
    "watchOut": "Flat screens, where depth effects only add blur",
+   "limits": null,
+   "alsoCalled": null,
    "seenIn": "Apple visionOS, Meta Quest apps",
    "browserSupport": "backdrop-filter (since Sep 2024) is fine in current major browsers but not older ones (Baseline Newly available).",
    "webFeatures": [
@@ -493,6 +543,8 @@
    "description": "Type that moves: letters stretch, squash and scroll so the words themselves become the animation.",
    "goodFor": "Hero headlines, intros, music and event sites",
    "watchOut": "Body text and anything people must read fast",
+   "limits": null,
+   "alsoCalled": null,
    "seenIn": "Saul Bass titles for Psycho and North by Northwest, the Se7en titles",
    "browserSupport": "Works in all major browsers (Baseline Widely available): every web feature checked in this code is supported.",
    "webFeatures": [],
@@ -511,6 +563,8 @@
    "description": "Soft blob shapes, earthy greens and clay tones, gentle serifs and slow natural movement inspired by plants and nature.",
    "goodFor": "Wellness, food, plants, sustainability brands",
    "watchOut": "Technical tools that need precise grids",
+   "limits": null,
+   "alsoCalled": null,
    "seenIn": "Sproutl and Good Flower Farm brand identities",
    "browserSupport": "Works in all major browsers (Baseline Widely available): every web feature checked in this code is supported.",
    "webFeatures": [],
@@ -529,6 +583,8 @@
    "description": "Deliberate chaos: clashing fonts, rotated stickers, starbursts, scrolling strips and loud neon. Breaks the rules on purpose.",
    "goodFor": "Fashion drops, youth brands, social campaigns",
    "watchOut": "Checkout, forms and accessibility-critical flows",
+   "limits": null,
+   "alsoCalled": null,
    "seenIn": "Charli XCX's Brat, Youthforia, Adidas Yung-1 site",
    "browserSupport": "Works in all major browsers (Baseline Widely available): every web feature checked in this code is supported.",
    "webFeatures": [
@@ -550,6 +606,8 @@
    "description": "Pictures made of text characters and dot patterns, monospaced type and terminal colors. Dithering fakes shades with patterns of dots.",
    "goodFor": "Developer tools, terminals, retro tech brands",
    "watchOut": "Mass-market consumer apps",
+   "limits": null,
+   "alsoCalled": null,
    "seenIn": "Return of the Obra Dinn, Playdate, Dwarf Fortress",
    "browserSupport": "Works in all major browsers (Baseline Widely available): every web feature checked in this code is supported.",
    "webFeatures": [
@@ -570,6 +628,8 @@
    "description": "Primary colors, pure circles, squares and triangles, bold sans-serif type and strong asymmetric balance.",
    "goodFor": "Posters, art and design brands, education",
    "watchOut": "Dense dashboards and long forms",
+   "limits": null,
+   "alsoCalled": null,
    "seenIn": "Joost Schmidt's 1923 Bauhaus exhibition poster, Herbert Bayer's Universal type",
    "browserSupport": "Works in all major browsers (Baseline Widely available): every web feature checked in this code is supported.",
    "webFeatures": [
@@ -591,6 +651,8 @@
    "description": "Gold on deep navy or black, fan and sunburst patterns, double borders, symmetry and tall, elegant capitals.",
    "goodFor": "Hotels, restaurants, luxury, events, invitations",
    "watchOut": "Fast utility apps and casual brands",
+   "limits": null,
+   "alsoCalled": null,
    "seenIn": "Chrysler Building, The Great Gatsby (2013), BioShock",
    "browserSupport": "Works in all major browsers (Baseline Widely available): every web feature checked in this code is supported.",
    "webFeatures": [
@@ -612,6 +674,8 @@
    "description": "Only black, white and greys. Contrast, size and space do all the work, which makes the product the hero.",
    "goodFor": "Fashion, photography, premium minimal products",
    "watchOut": "Status-heavy UIs that need color for errors",
+   "limits": null,
+   "alsoCalled": null,
    "seenIn": "Rick Owens, Vercel",
    "browserSupport": "Works in all major browsers (Baseline Widely available): every web feature checked in this code is supported.",
    "webFeatures": [],
@@ -630,6 +694,8 @@
    "description": "A photo turned into just two colors, one for shadows and one for highlights, often with bold type on top.",
    "goodFor": "Hero images, campaigns, year-in-review stories",
    "watchOut": "Product photos where true color matters",
+   "limits": null,
+   "alsoCalled": null,
    "seenIn": "Spotify's brand photography (2015 identity)",
    "browserSupport": "Works in all major browsers (Baseline Widely available): every web feature checked in this code is supported.",
    "webFeatures": [
@@ -650,6 +716,8 @@
    "description": "A fine film-like noise over gradients and flat colors. It removes the \"too digital\" look and hides color banding.",
    "goodFor": "Adding warmth to gradients and flat colors",
    "watchOut": "Small text and controls; keep it subtle",
+   "limits": null,
+   "alsoCalled": null,
    "basedOn": "Jimmy Chion, Grainy Gradients, CSS-Tricks (2021)",
    "browserSupport": "Works in all major browsers (Baseline Widely available): every web feature checked in this code is supported.",
    "webFeatures": [
@@ -670,6 +738,8 @@
    "description": "Shifting rainbow pastels with shiny streaks, like a hologram sticker or foil card.",
    "goodFor": "Membership cards, rewards, premium highlights",
    "watchOut": "Large areas; it gets tacky and hard to read",
+   "limits": null,
+   "alsoCalled": null,
    "seenIn": "Hologram Sciences by Pentagram, Obé, Scandy packaging",
    "browserSupport": "Works in all major browsers (Baseline Widely available): every web feature checked in this code is supported.",
    "webFeatures": [
@@ -690,6 +760,8 @@
    "description": "Grey paper, black serif text, no color and no animation. Calm, readable and easy on the eyes.",
    "goodFor": "Reading apps, focus modes, low-power devices",
    "watchOut": "Animated or color-coded interfaces",
+   "limits": null,
+   "alsoCalled": null,
    "seenIn": "Kindle, Kobo, reading and focus modes",
    "browserSupport": "Works in all major browsers (Baseline Widely available): every web feature checked in this code is supported.",
    "webFeatures": [],
@@ -708,6 +780,8 @@
    "description": "Apple's Human Interface Guidelines: large titles, grouped rounded lists, colored icon squares, chevrons and green switches.",
    "goodFor": "Native iPhone and iPad apps",
    "watchOut": "Android apps, where Material feels more at home",
+   "limits": null,
+   "alsoCalled": null,
    "seenIn": "iPhone Settings, Apple's own apps, most native iOS apps",
    "browserSupport": "Works in all major browsers (Baseline Widely available): every web feature checked in this code is supported.",
    "webFeatures": [],
@@ -726,6 +800,8 @@
    "description": "Microsoft's design system: soft tinted backgrounds, light cards, a blue accent bar on the selected item and rounded toggles.",
    "goodFor": "Windows apps and Microsoft-ecosystem tools",
    "watchOut": "Brands that need their own identity",
+   "limits": null,
+   "alsoCalled": null,
    "seenIn": "Windows 11 Settings, Microsoft 365, Teams",
    "browserSupport": "accent-color is not in every major browser yet (web-features), so keep a fallback.",
    "webFeatures": [
@@ -746,6 +822,8 @@
    "description": "Equal cards in a grid, each a self-contained preview with image, title and key facts. Easy to scan and compare.",
    "goodFor": "Browsing and comparing similar items",
    "watchOut": "Items with very different amounts of content",
+   "limits": null,
+   "alsoCalled": null,
    "seenIn": "Airbnb, Netflix, Trello, Dribbble",
    "browserSupport": "Works in all major browsers (Baseline Widely available): every web feature checked in this code is supported.",
    "webFeatures": [
@@ -766,6 +844,8 @@
    "description": "Columns of items with different heights that stack tightly with no gaps, like a brick wall.",
    "goodFor": "Image-led browsing: photos, recipes, inspiration",
    "watchOut": "Content where order matters",
+   "limits": null,
+   "alsoCalled": null,
    "seenIn": "Pinterest, Unsplash, Behance",
    "browserSupport": "Works in all major browsers (Baseline Widely available): every web feature checked in this code is supported.",
    "webFeatures": [],
@@ -784,6 +864,8 @@
    "description": "Sidebar navigation, a top bar with filters, summary numbers first and charts below them.",
    "goodFor": "Monitoring numbers and acting on them",
    "watchOut": "Showing every metric; pick the few that matter",
+   "limits": null,
+   "alsoCalled": null,
    "seenIn": "Stripe Dashboard, Google Analytics, Shopify admin",
    "browserSupport": "Works in all major browsers (Baseline Widely available): every web feature checked in this code is supported.",
    "webFeatures": [],
@@ -802,6 +884,8 @@
    "description": "Two halves with different jobs: one sells or shows a picture, the other holds the action, often a form.",
    "goodFor": "Login, sign-up, before/after, two-option choices",
    "watchOut": "Content that needs full width, especially on phones",
+   "limits": null,
+   "alsoCalled": null,
    "seenIn": "Airtable and Webflow sign-in pages",
    "browserSupport": "Works in all major browsers (Baseline Widely available): every web feature checked in this code is supported.",
    "webFeatures": [],
@@ -820,6 +904,8 @@
    "description": "The classic landing page: navigation, a big headline with one call to action, then feature blocks as you scroll.",
    "goodFor": "Marketing and landing pages",
    "watchOut": "Logged-in apps where people come to work",
+   "limits": null,
+   "alsoCalled": null,
    "seenIn": "Stripe, Linear",
    "browserSupport": "Works in all major browsers (Baseline Widely available): every web feature checked in this code is supported.",
    "webFeatures": [],
@@ -838,6 +924,8 @@
    "description": "A visual stays pinned while text scrolls past it, and the visual changes with each step of the story.",
    "goodFor": "Data stories, product launches, explainers",
    "watchOut": "Reference content people scan or revisit",
+   "limits": null,
+   "alsoCalled": null,
    "seenIn": "NYT and Guardian data stories, Apple AirPods pages",
    "browserSupport": "Works in all major browsers (Baseline Widely available): every web feature checked in this code is supported.",
    "webFeatures": [],
@@ -856,6 +944,8 @@
    "description": "Elements overlap, rotate and break out of a regular grid on purpose to feel editorial and dynamic.",
    "goodFor": "Fashion, agencies, portfolios, editorial",
    "watchOut": "Forms, docs and anything scanned quickly",
+   "limits": null,
+   "alsoCalled": null,
    "seenIn": "Ray Gun magazine by David Carson, Pinguinweb",
    "browserSupport": "Works in all major browsers (Baseline Widely available): every web feature checked in this code is supported.",
    "webFeatures": [],
@@ -874,6 +964,8 @@
    "description": "How eyes scan a screen. On text-heavy pages people read the top lines, then skim down the left (F). On simple pages the eye zig-zags from logo to menu to call to action (Z).",
    "goodFor": "Placing headlines, key info and calls to action",
    "watchOut": "Assuming everyone scans the same way; test it",
+   "limits": null,
+   "alsoCalled": null,
    "basedOn": "NN/g, F-shaped pattern of reading on the web (2017)",
    "browserSupport": "Works in all major browsers (Baseline Widely available): every web feature checked in this code is supported.",
    "webFeatures": [],
@@ -892,6 +984,8 @@
    "description": "Header on top, footer at the bottom, and three columns between them: navigation, main content and a side panel.",
    "goodFor": "Docs, news, admin panels, wikis",
    "watchOut": "Phones; collapse the side columns",
+   "limits": null,
+   "alsoCalled": null,
    "seenIn": "MDN docs, Wikipedia, news sites, admin panels",
    "browserSupport": "Works in all major browsers (Baseline Widely available): every web feature checked in this code is supported.",
    "webFeatures": [],
@@ -910,6 +1004,8 @@
    "description": "The page is split into 12 equal columns with gutters. Blocks span 12, 8, 6, 4 or 3 columns, so everything lines up. The red stripes are the columns.",
    "goodFor": "Almost any responsive page layout",
    "watchOut": "Forcing tiny components onto it",
+   "limits": null,
+   "alsoCalled": null,
    "seenIn": "Bootstrap, most marketing sites, Figma layout grids",
    "browserSupport": "Works in all major browsers (Baseline Widely available): every web feature checked in this code is supported.",
    "webFeatures": [],
@@ -928,6 +1024,8 @@
    "description": "A list on one side and the selected item's full content on the other.",
    "goodFor": "Email, chat, files, settings on wide screens",
    "watchOut": "Phones; show list and detail as separate screens",
+   "limits": null,
+   "alsoCalled": null,
    "seenIn": "Gmail, Outlook, Apple Mail, Finder",
    "browserSupport": "Works in all major browsers (Baseline Widely available): every web feature checked in this code is supported.",
    "webFeatures": [
@@ -948,6 +1046,8 @@
    "description": "Columns for each stage of work, with cards that move left to right.",
    "goodFor": "Tasks moving through stages",
    "watchOut": "Data with no clear stages, or hundreds of items",
+   "limits": null,
+   "alsoCalled": null,
    "seenIn": "Trello, Jira, Linear, GitHub Projects",
    "browserSupport": "Works in all major browsers (Baseline Widely available): every web feature checked in this code is supported.",
    "webFeatures": [],
@@ -966,6 +1066,8 @@
    "description": "One slide at a time with arrows and dots.",
    "goodFor": "A few equally important visual items",
    "watchOut": "Hiding key content; most people never see every slide",
+   "limits": null,
+   "alsoCalled": null,
    "seenIn": "Amazon and eBay homepages",
    "browserSupport": "Works in all major browsers (Baseline Widely available): every web feature checked in this code is supported.",
    "webFeatures": [
@@ -986,6 +1088,8 @@
    "description": "Rows of items that scroll sideways, one row per category. Lets people browse a lot without long pages.",
    "goodFor": "Browsing many items by category: media, shops",
    "watchOut": "Content that needs side-by-side comparison",
+   "limits": null,
+   "alsoCalled": null,
    "seenIn": "Netflix, Prime Video, App Store, Spotify",
    "browserSupport": "Works in all major browsers (Baseline Widely available): every web feature checked in this code is supported.",
    "webFeatures": [
@@ -1007,6 +1111,8 @@
    "description": "Events in order along a line, with done, current and upcoming steps clearly marked.",
    "goodFor": "Order tracking, history, changelogs, processes",
    "watchOut": "Non-chronological content",
+   "limits": null,
+   "alsoCalled": null,
    "seenIn": "GitHub commit history, Linear changelog",
    "browserSupport": "Works in all major browsers (Baseline Widely available): every web feature checked in this code is supported.",
    "webFeatures": [],
@@ -1025,6 +1131,8 @@
    "description": "Plans side by side with the recommended one raised and highlighted.",
    "goodFor": "Comparing 2 to 4 plans quickly",
    "watchOut": "More than four plans, or hidden fees",
+   "limits": null,
+   "alsoCalled": null,
    "seenIn": "Notion, Slack, Linear",
    "browserSupport": "Works in all major browsers (Baseline Widely available): every web feature checked in this code is supported.",
    "webFeatures": [],
@@ -1043,6 +1151,8 @@
    "description": "Background layers move slower than the foreground, which creates a feeling of depth.",
    "goodFor": "Storytelling and brand moments",
    "watchOut": "Every page; it can cause motion sickness and lag",
+   "limits": null,
+   "alsoCalled": null,
    "seenIn": "travel and brand stories, Apple product pages, game sites",
    "browserSupport": "Works in all major browsers (Baseline Widely available): every web feature checked in this code is supported.",
    "webFeatures": [
@@ -1063,6 +1173,8 @@
    "description": "Each section fills the screen and scrolling snaps from one to the next, like slides.",
    "goodFor": "Short product pages, presentations, app intros",
    "watchOut": "Long content; snapping fights free scrolling",
+   "limits": null,
+   "alsoCalled": null,
    "seenIn": "Shaker bottle site, Craig David music page",
    "browserSupport": "Works in all major browsers (Baseline Widely available): every web feature checked in this code is supported.",
    "webFeatures": [
@@ -1083,6 +1195,8 @@
    "description": "A horizontal menu at the top that stays pinned while the page scrolls under it.",
    "goodFor": "Most websites and long pages",
    "watchOut": "Tall headers that eat small screens",
+   "limits": null,
+   "alsoCalled": null,
    "seenIn": "nearly every website, GitHub, Shopify stores",
    "browserSupport": "backdrop-filter (since Sep 2024) is fine in current major browsers but not older ones (Baseline Newly available).",
    "webFeatures": [
@@ -1104,6 +1218,8 @@
    "description": "A wide dropdown that shows many grouped links at once, often with a promo tile. Used when a site has lots of sections.",
    "goodFor": "Large sites with many categories",
    "watchOut": "Small sites; a simple menu is faster",
+   "limits": null,
+   "alsoCalled": null,
    "seenIn": "Amazon, Adobe, Microsoft, big retail sites",
    "browserSupport": "Works in all major browsers (Baseline Widely available): every web feature checked in this code is supported.",
    "webFeatures": [],
@@ -1122,10 +1238,12 @@
    "description": "Three lines that open a hidden menu, saving space on small screens.",
    "goodFor": "Secondary links on small screens",
    "watchOut": "Hiding main sections on desktop",
+   "limits": null,
+   "alsoCalled": "burger menu",
    "seenIn": "mobile websites, Gmail mobile, many apps",
    "browserSupport": "Works in all major browsers (Baseline Widely available): every web feature checked in this code is supported.",
    "webFeatures": [],
-   "prompt": "Build this navigation pattern for my app: Hamburger menu.\n\nWhat it is: Three lines that open a hidden menu, saving space on small screens.\nGood for: Secondary links on small screens.\nWatch out: Hiding main sections on desktop.\nSeen in: mobile websites, Gmail mobile, many apps\nBrowser support: Works in all major browsers (Baseline Widely available): every web feature checked in this code is supported.\n\nRequirements:\n1. Match my existing stack, components and design tokens. If I have none, use semantic HTML, CSS and a little vanilla JavaScript.\n2. Every control must work with the keyboard and show a visible focus ring.\n3. Keep text contrast at WCAG AA or better (4.5:1 for body text, 3:1 for large text and icons).\n4. Respect prefers-reduced-motion and keep any motion calm and short.\n5. Make it work from 320px wide up to large desktops with no sideways scrolling.\n6. Use realistic content instead of lorem ipsum, and do not add features I did not ask for.\n7. Target browsers: use web features that are Baseline Widely available; if you use newer ones (see Browser support), add a fallback.\n\nUse the kindofui reference code below for the look and behaviour. Adapt it to my project instead of pasting it as is.",
+   "prompt": "Build this navigation pattern for my app: Hamburger menu.\n\nWhat it is: Three lines that open a hidden menu, saving space on small screens.\nAlso called: burger menu\nGood for: Secondary links on small screens.\nWatch out: Hiding main sections on desktop.\nSeen in: mobile websites, Gmail mobile, many apps\nBrowser support: Works in all major browsers (Baseline Widely available): every web feature checked in this code is supported.\n\nRequirements:\n1. Match my existing stack, components and design tokens. If I have none, use semantic HTML, CSS and a little vanilla JavaScript.\n2. Every control must work with the keyboard and show a visible focus ring.\n3. Keep text contrast at WCAG AA or better (4.5:1 for body text, 3:1 for large text and icons).\n4. Respect prefers-reduced-motion and keep any motion calm and short.\n5. Make it work from 320px wide up to large desktops with no sideways scrolling.\n6. Use realistic content instead of lorem ipsum, and do not add features I did not ask for.\n7. Target browsers: use web features that are Baseline Widely available; if you use newer ones (see Browser support), add a fallback.\n\nUse the kindofui reference code below for the look and behaviour. Adapt it to my project instead of pasting it as is.",
    "code": {
     "html": "<div class=\"stage s-ham center\">\n    <div class=\"phone open\" id=\"ham\">\n      <div class=\"top\"><button class=\"hb\" aria-label=\"Menu\" aria-expanded=\"true\"><i></i><i></i><i></i></button><b>Readr</b><span style=\"width:28px\"></span></div>\n      <div class=\"cnt wf\" style=\"background:#fff\"><div class=\"ln\"></div><div class=\"ln\" style=\"width:80%\"></div><div style=\"height:60px;background:#e5e7eb;border-radius:6px\"></div><div class=\"ln\"></div><div class=\"ln\" style=\"width:60%\"></div></div>\n      <div class=\"drawer\"><span>Home</span><span>Saved</span><span>Topics</span><span>Settings</span><span style=\"opacity:.6\">Sign out</span></div>\n    </div>\n  </div>\n",
     "css": "/* base styles the site gives every demo (scoped to this demo) */\n.s-ham, .s-ham *, .s-ham *::before, .s-ham *::after { box-sizing: border-box; }\n.s-ham { position: relative; height: 290px; border-bottom: 1px solid transparent; overflow: hidden; font: 15px/1.55 system-ui, sans-serif; color: #1f2430; color-scheme: light; }\n.s-ham button { font: inherit; cursor: pointer; }\n.center { display: grid; place-items: center; }\n.phone { width: 172px; height: 262px; border-radius: 26px; border: 6px solid #1b1d22; background: #fff; position: relative; overflow: hidden; color: #1b1d22; font-size: 11px; }\n.wf { background: #f3f4f7; color: #2b3040; }\n.ln { height: 6px; border-radius: 3px; background: #d6dbe4; }\n.s-ham { background: #e9ecf1; }\n.s-ham .top { display: flex; align-items: center; justify-content: space-between; padding: 10px; border-bottom: 1px solid #eee; }\n.s-ham .hb { width: 28px; height: 28px; border: 0; background: none; display: grid; gap: 4px; align-content: center; padding: 4px; }\n.s-ham .hb i { display: block; height: 2px; background: #1b1d22; border-radius: 2px; transition: .25s; }\n.s-ham .phone.open .hb i:nth-child(1) { transform: translateY(6px) rotate(45deg); }\n.s-ham .phone.open .hb i:nth-child(2) { opacity: 0; }\n.s-ham .phone.open .hb i:nth-child(3) { transform: translateY(-6px) rotate(-45deg); }\n.s-ham .drawer { position: absolute; top: 49px; left: 0; bottom: 0; width: 78%; background: #1b1d22; color: #fff; padding: 14px; display: grid; align-content: start; gap: 12px; font-size: 13px; transform: translateX(-100%); transition: transform .3s; }\n.s-ham .phone.open .drawer { transform: none; }\n.s-ham .cnt { padding: 10px; display: grid; gap: 7px; }\n",
@@ -1140,16 +1258,18 @@
    "description": "Three to five main sections pinned to the bottom of a phone screen, within easy reach of the thumb.",
    "goodFor": "3 to 5 top-level sections on mobile",
    "watchOut": "More than five items or rarely used pages",
+   "limits": null,
+   "alsoCalled": "bottom navigation",
    "seenIn": "Instagram, YouTube, WhatsApp, most iOS apps",
    "browserSupport": "Works in all major browsers (Baseline Widely available): every web feature checked in this code is supported.",
    "webFeatures": [
     "aspect-ratio"
    ],
-   "prompt": "Build this navigation pattern for my app: Bottom tab bar.\n\nWhat it is: Three to five main sections pinned to the bottom of a phone screen, within easy reach of the thumb.\nGood for: 3 to 5 top-level sections on mobile.\nWatch out: More than five items or rarely used pages.\nSeen in: Instagram, YouTube, WhatsApp, most iOS apps\nBrowser support: Works in all major browsers (Baseline Widely available): every web feature checked in this code is supported.\n\nRequirements:\n1. Match my existing stack, components and design tokens. If I have none, use semantic HTML, CSS and a little vanilla JavaScript.\n2. Every control must work with the keyboard and show a visible focus ring.\n3. Keep text contrast at WCAG AA or better (4.5:1 for body text, 3:1 for large text and icons).\n4. Respect prefers-reduced-motion and keep any motion calm and short.\n5. Make it work from 320px wide up to large desktops with no sideways scrolling.\n6. Use realistic content instead of lorem ipsum, and do not add features I did not ask for.\n7. Target browsers: use web features that are Baseline Widely available; if you use newer ones (see Browser support), add a fallback.\n\nUse the kindofui reference code below for the look and behaviour. Adapt it to my project instead of pasting it as is.",
+   "prompt": "Build this navigation pattern for my app: Bottom tab bar.\n\nWhat it is: Three to five main sections pinned to the bottom of a phone screen, within easy reach of the thumb.\nAlso called: bottom navigation\nGood for: 3 to 5 top-level sections on mobile.\nWatch out: More than five items or rarely used pages.\nSeen in: Instagram, YouTube, WhatsApp, most iOS apps\nBrowser support: Works in all major browsers (Baseline Widely available): every web feature checked in this code is supported.\n\nRequirements:\n1. Match my existing stack, components and design tokens. If I have none, use semantic HTML, CSS and a little vanilla JavaScript.\n2. Every control must work with the keyboard and show a visible focus ring.\n3. Keep text contrast at WCAG AA or better (4.5:1 for body text, 3:1 for large text and icons).\n4. Respect prefers-reduced-motion and keep any motion calm and short.\n5. Make it work from 320px wide up to large desktops with no sideways scrolling.\n6. Use realistic content instead of lorem ipsum, and do not add features I did not ask for.\n7. Target browsers: use web features that are Baseline Widely available; if you use newer ones (see Browser support), add a fallback.\n\nUse the kindofui reference code below for the look and behaviour. Adapt it to my project instead of pasting it as is.",
    "code": {
     "html": "<div class=\"stage s-tabbar center\">\n    <div class=\"phone\" data-tabs=\"\">\n      <div class=\"scr\" data-panel=\"home\"><h5 role=\"none\">Home</h5><div style=\"height:90px;border-radius:8px;background:linear-gradient(135deg,#f58529,#dd2a7b,#8134af)\"></div><div class=\"ln\" style=\"width:70%\"></div></div>\n      <div class=\"scr\" data-panel=\"search\" hidden=\"\"><h5 role=\"none\">Search</h5><div style=\"border:1px solid #ddd;border-radius:8px;padding:6px;color:#999\">Search</div><div style=\"display:grid;grid-template-columns:1fr 1fr 1fr;gap:3px\"><div style=\"aspect-ratio:1;background:#fbcfe8\"></div><div style=\"aspect-ratio:1;background:#bfdbfe\"></div><div style=\"aspect-ratio:1;background:#bbf7d0\"></div><div style=\"aspect-ratio:1;background:#fde68a\"></div><div style=\"aspect-ratio:1;background:#ddd6fe\"></div><div style=\"aspect-ratio:1;background:#fecaca\"></div></div></div>\n      <div class=\"scr\" data-panel=\"add\" hidden=\"\"><h5 role=\"none\">New post</h5><div style=\"height:110px;border:2px dashed #ccc;border-radius:8px;display:grid;place-items:center;color:#999\">Add photo</div></div>\n      <div class=\"scr\" data-panel=\"likes\" hidden=\"\"><h5 role=\"none\">Activity</h5><span>Priya liked your photo</span><span>Arjun followed you</span></div>\n      <div class=\"scr\" data-panel=\"me\" hidden=\"\"><h5 role=\"none\">Profile</h5><div style=\"width:50px;height:50px;border-radius:50%;background:#ddd\"></div><span>128 posts · 2.4k followers</span></div>\n      <div class=\"tb\">\n        <button class=\"on\" data-tab=\"home\"><span>⌂</span>Home</button><button data-tab=\"search\"><span>⌕</span>Search</button><button data-tab=\"add\"><span>＋</span>Post</button><button data-tab=\"likes\"><span>♡</span>Activity</button><button data-tab=\"me\"><span>◯</span>Profile</button>\n      </div>\n    </div>\n  </div>\n",
     "css": ":root { --display: \"Bricolage Grotesque\",system-ui,sans-serif; }\n/* fonts used (all on Google Fonts): Bricolage Grotesque */\n/* base styles the site gives every demo (scoped to this demo) */\n.s-tabbar, .s-tabbar *, .s-tabbar *::before, .s-tabbar *::after { box-sizing: border-box; }\n.s-tabbar { position: relative; height: 290px; border-bottom: 1px solid transparent; overflow: hidden; font: 15px/1.55 system-ui, sans-serif; color: #1f2430; color-scheme: light; }\n.s-tabbar button { font: inherit; cursor: pointer; }\n[hidden] { display: none !important; }\n.center { display: grid; place-items: center; }\n.phone { width: 172px; height: 262px; border-radius: 26px; border: 6px solid #1b1d22; background: #fff; position: relative; overflow: hidden; color: #1b1d22; font-size: 11px; }\n.ln { height: 6px; border-radius: 3px; background: #d6dbe4; }\n.s-tabbar { background: #e9ecf1; }\n.s-tabbar .scr { padding: 10px; display: grid; gap: 8px; }\n.s-tabbar .scr h5 { margin: 0; font: 700 15px var(--display); }\n.s-tabbar .tb { position: absolute; bottom: 0; left: 0; right: 0; display: flex; border-top: 1px solid #e5e7eb; background: #fff; padding: 5px 0 7px; }\n.s-tabbar .tb button { flex: 1; min-width: 0; padding: 0 1px; border: 0; background: none; display: grid; justify-items: center; gap: 1px; font-size: 9px; color: #9aa0aa; }\n.s-tabbar .tb button span { font-size: 16px; line-height: 1; }\n.s-tabbar .tb button.on { color: #e1306c; }\n",
-    "js": "(() => {\n  const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];\n\n  // generic tabs\n  $$('[data-tabs]').forEach(g=>{\n    const tabs=$$('[data-tab]',g);\n    tabs.forEach(b=>b.addEventListener('click',()=>{\n      tabs.forEach(x=>x.classList.toggle('on',x===b));\n      $$('[data-panel]',g).forEach(p=>p.hidden=p.dataset.panel!==b.dataset.tab);\n    }));\n  });\n})();"
+    "js": "(() => {\n  const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];\n\n  /* generic tabs: a click shows the panel. A group whose markup has role=\"tablist\" also gets the W3C APG keyboard:\n     one Tab stop on the selected tab, Left and Right Arrow wrap, Home and End, and a tab opens its panel as soon as it gets focus */\n  $$('[data-tabs]').forEach(g=>{\n    const tabs=$$('[data-tab]',g),aria=!!$('[role=tablist]',g);\n    const pick=(b,focus)=>{\n      tabs.forEach(x=>{const on=x===b;x.classList.toggle('on',on);if(aria){x.setAttribute('aria-selected',on);x.tabIndex=on?0:-1}});\n      $$('[data-panel]',g).forEach(p=>p.hidden=p.dataset.panel!==b.dataset.tab);\n      if(focus)b.focus();\n    };\n    tabs.forEach(b=>b.addEventListener('click',()=>pick(b)));\n    if(aria)g.addEventListener('keydown',e=>{\n      const i=tabs.indexOf(e.target),n=tabs.length;if(i<0)return;\n      const j={ArrowRight:(i+1)%n,ArrowLeft:(i+n-1)%n,Home:0,End:n-1}[e.key];\n      if(j===undefined)return;e.preventDefault();pick(tabs[j],true);\n    });\n  });\n})();"
    }
   },
   {
@@ -1160,10 +1280,12 @@
    "description": "A vertical panel on the left listing sections or channels. Good when there are many destinations and a wide screen.",
    "goodFor": "Apps with many sections or channels",
    "watchOut": "Simple sites with only a few pages",
+   "limits": null,
+   "alsoCalled": "side navigation, navigation drawer",
    "seenIn": "Slack, Discord, Notion, Gmail desktop",
    "browserSupport": "Works in all major browsers (Baseline Widely available): every web feature checked in this code is supported.",
    "webFeatures": [],
-   "prompt": "Build this navigation pattern for my app: Sidebar / drawer.\n\nWhat it is: A vertical panel on the left listing sections or channels. Good when there are many destinations and a wide screen.\nGood for: Apps with many sections or channels.\nWatch out: Simple sites with only a few pages.\nSeen in: Slack, Discord, Notion, Gmail desktop\nBrowser support: Works in all major browsers (Baseline Widely available): every web feature checked in this code is supported.\n\nRequirements:\n1. Match my existing stack, components and design tokens. If I have none, use semantic HTML, CSS and a little vanilla JavaScript.\n2. Every control must work with the keyboard and show a visible focus ring.\n3. Keep text contrast at WCAG AA or better (4.5:1 for body text, 3:1 for large text and icons).\n4. Respect prefers-reduced-motion and keep any motion calm and short.\n5. Make it work from 320px wide up to large desktops with no sideways scrolling.\n6. Use realistic content instead of lorem ipsum, and do not add features I did not ask for.\n7. Target browsers: use web features that are Baseline Widely available; if you use newer ones (see Browser support), add a fallback.\n\nUse the kindofui reference code below for the look and behaviour. Adapt it to my project instead of pasting it as is.",
+   "prompt": "Build this navigation pattern for my app: Sidebar / drawer.\n\nWhat it is: A vertical panel on the left listing sections or channels. Good when there are many destinations and a wide screen.\nAlso called: side navigation, navigation drawer\nGood for: Apps with many sections or channels.\nWatch out: Simple sites with only a few pages.\nSeen in: Slack, Discord, Notion, Gmail desktop\nBrowser support: Works in all major browsers (Baseline Widely available): every web feature checked in this code is supported.\n\nRequirements:\n1. Match my existing stack, components and design tokens. If I have none, use semantic HTML, CSS and a little vanilla JavaScript.\n2. Every control must work with the keyboard and show a visible focus ring.\n3. Keep text contrast at WCAG AA or better (4.5:1 for body text, 3:1 for large text and icons).\n4. Respect prefers-reduced-motion and keep any motion calm and short.\n5. Make it work from 320px wide up to large desktops with no sideways scrolling.\n6. Use realistic content instead of lorem ipsum, and do not add features I did not ask for.\n7. Target browsers: use web features that are Baseline Widely available; if you use newer ones (see Browser support), add a fallback.\n\nUse the kindofui reference code below for the look and behaviour. Adapt it to my project instead of pasting it as is.",
    "code": {
     "html": "<div class=\"stage s-side\">\n    <div class=\"sb\"><b>Acme team ▾</b><span>Threads</span><span>Mentions</span><small>Channels</small><span># general</span><span class=\"on\"># design</span><span># launch</span><small>Direct</small><span>Kavya</span><span>Dev</span></div>\n    <div class=\"mn\"><b># design</b>\n      <div class=\"msg\"><i style=\"background:#f59e0b\"></i><div><b>Kavya</b> <span style=\"color:#999;font-size:10px\">10:42</span><br>New icons are in Figma</div></div>\n      <div class=\"msg\"><i style=\"background:#10b981\"></i><div><b>Dev</b> <span style=\"color:#999;font-size:10px\">10:45</span><br>Looks great, shipping today</div></div>\n    </div>\n  </div>\n",
     "css": "/* base styles the site gives every demo (scoped to this demo) */\n.s-side, .s-side *, .s-side *::before, .s-side *::after { box-sizing: border-box; }\n.s-side { position: relative; height: 290px; border-bottom: 1px solid transparent; overflow: hidden; font: 15px/1.55 system-ui, sans-serif; color: #1f2430; color-scheme: light; }\n.s-side button { font: inherit; cursor: pointer; }\n.s-side { display: grid; grid-template-columns: 130px 1fr; font-size: 12px; }\n.s-side .sb { background: #3f0e40; color: #d7c6d8; padding: 12px 10px; display: grid; align-content: start; gap: 3px; }\n.s-side .sb b { color: #fff; font-size: 13px; margin-bottom: 8px; }\n.s-side .sb small { font-size: 10px; text-transform: uppercase; letter-spacing: .08em; opacity: .7; margin-top: 8px; }\n.s-side .sb span { padding: 3px 6px; border-radius: 4px; }\n.s-side .sb span.on { background: #1164a3; color: #fff; }\n.s-side .mn { background: #fff; color: #1d1c1d; padding: 12px; display: grid; align-content: start; gap: 12px; min-width: 0; }\n.s-side .msg { display: flex; gap: 8px; }\n.s-side .msg i { width: 26px; height: 26px; border-radius: 5px; flex: none; }",
@@ -1178,6 +1300,8 @@
    "description": "A search box that runs any action by typing. Fast for power users.",
    "goodFor": "Power users and apps with many actions",
    "watchOut": "Being the only way to reach a feature",
+   "limits": null,
+   "alsoCalled": null,
    "seenIn": "Linear, Notion, VS Code, Raycast, GitHub",
    "browserSupport": "Works in all major browsers (Baseline Widely available): every web feature checked in this code is supported.",
    "webFeatures": [
@@ -1198,6 +1322,8 @@
    "description": "A trail that shows where you are in a hierarchy and lets you jump back up a level. Two styles shown: slash and chevron.",
    "goodFor": "Deep hierarchies: shops, docs, file systems",
    "watchOut": "Flat sites with one or two levels",
+   "limits": null,
+   "alsoCalled": null,
    "seenIn": "Amazon, Flipkart, file managers, documentation",
    "browserSupport": "Works in all major browsers (Baseline Widely available): every web feature checked in this code is supported.",
    "webFeatures": [
@@ -1218,6 +1344,8 @@
    "description": "Breaks a long task into ordered steps and shows progress.",
    "goodFor": "Long tasks split into steps: checkout, sign-up",
    "watchOut": "Short forms that fit on one screen",
+   "limits": null,
+   "alsoCalled": null,
    "basedOn": "Baymard, progress indicators in checkout; NN/g on wizards",
    "browserSupport": "Works in all major browsers (Baseline Widely available): every web feature checked in this code is supported.",
    "webFeatures": [],
@@ -1233,17 +1361,21 @@
    "title": "Tabs & segmented control",
    "section": "navigation",
    "sectionName": "Navigation",
-   "description": "Switch between views of the same thing without leaving the page.",
+   "description": "Switch between views of the same thing without leaving the page. In the tabs, Tab lands on the selected tab, then Left and Right Arrow, Home and End switch tabs.",
    "goodFor": "Switching views of the same item",
    "watchOut": "Steps in a sequence; use a stepper",
+   "limits": null,
+   "alsoCalled": null,
    "seenIn": "product pages, browser tabs, iOS Settings, fitness apps",
    "browserSupport": "Works in all major browsers (Baseline Widely available): every web feature checked in this code is supported.",
-   "webFeatures": [],
-   "prompt": "Build this navigation pattern for my app: Tabs & segmented control.\n\nWhat it is: Switch between views of the same thing without leaving the page.\nGood for: Switching views of the same item.\nWatch out: Steps in a sequence; use a stepper.\nSeen in: product pages, browser tabs, iOS Settings, fitness apps\nBrowser support: Works in all major browsers (Baseline Widely available): every web feature checked in this code is supported.\n\nRequirements:\n1. Match my existing stack, components and design tokens. If I have none, use semantic HTML, CSS and a little vanilla JavaScript.\n2. Every control must work with the keyboard and show a visible focus ring.\n3. Keep text contrast at WCAG AA or better (4.5:1 for body text, 3:1 for large text and icons).\n4. Respect prefers-reduced-motion and keep any motion calm and short.\n5. Make it work from 320px wide up to large desktops with no sideways scrolling.\n6. Use realistic content instead of lorem ipsum, and do not add features I did not ask for.\n7. Target browsers: use web features that are Baseline Widely available; if you use newer ones (see Browser support), add a fallback.\n\nUse the kindofui reference code below for the look and behaviour. Adapt it to my project instead of pasting it as is.",
+   "webFeatures": [
+    "focus-visible"
+   ],
+   "prompt": "Build this navigation pattern for my app: Tabs & segmented control.\n\nWhat it is: Switch between views of the same thing without leaving the page. In the tabs, Tab lands on the selected tab, then Left and Right Arrow, Home and End switch tabs.\nGood for: Switching views of the same item.\nWatch out: Steps in a sequence; use a stepper.\nSeen in: product pages, browser tabs, iOS Settings, fitness apps\nBrowser support: Works in all major browsers (Baseline Widely available): every web feature checked in this code is supported.\n\nRequirements:\n1. Match my existing stack, components and design tokens. If I have none, use semantic HTML, CSS and a little vanilla JavaScript.\n2. Every control must work with the keyboard and show a visible focus ring.\n3. Keep text contrast at WCAG AA or better (4.5:1 for body text, 3:1 for large text and icons).\n4. Respect prefers-reduced-motion and keep any motion calm and short.\n5. Make it work from 320px wide up to large desktops with no sideways scrolling.\n6. Use realistic content instead of lorem ipsum, and do not add features I did not ask for.\n7. Target browsers: use web features that are Baseline Widely available; if you use newer ones (see Browser support), add a fallback.\n\nUse the kindofui reference code below for the look and behaviour. Adapt it to my project instead of pasting it as is.",
    "code": {
-    "html": "<div class=\"stage s-tabs\">\n    <span class=\"lbl\">Underline tabs</span>\n    <div data-tabs=\"\">\n      <div class=\"ul\"><button class=\"on\" data-tab=\"o\">Overview</button><button data-tab=\"s\">Specs</button><button data-tab=\"r\">Reviews (214)</button></div>\n      <p data-panel=\"o\" style=\"margin:10px 0 0\">Noise-cancelling headphones with 40 hours of battery.</p>\n      <p data-panel=\"s\" hidden=\"\" style=\"margin:10px 0 0\">Bluetooth 5.3 · 250 g · USB‑C fast charge</p>\n      <p data-panel=\"r\" hidden=\"\" style=\"margin:10px 0 0\">★★★★½ \"Best I've owned for the price.\"</p>\n    </div>\n    <span class=\"lbl\">Segmented control</span>\n    <div data-tabs=\"\" style=\"display:grid;gap:8px\">\n      <div class=\"seg\"><button data-tab=\"d\">Day</button><button class=\"on\" data-tab=\"w\">Week</button><button data-tab=\"m\">Month</button></div>\n      <span data-panel=\"d\" hidden=\"\">6,240 steps today</span><span data-panel=\"w\">41,880 steps this week</span><span data-panel=\"m\" hidden=\"\">182,400 steps this month</span>\n    </div>\n  </div>\n",
-    "css": ":root { --mono: \"JetBrains Mono\",ui-monospace,monospace; }\n/* fonts used (all on Google Fonts): JetBrains Mono */\n/* base styles the site gives every demo (scoped to this demo) */\n.s-tabs, .s-tabs *, .s-tabs *::before, .s-tabs *::after { box-sizing: border-box; }\n.s-tabs { position: relative; height: 290px; border-bottom: 1px solid transparent; overflow: hidden; font: 15px/1.55 system-ui, sans-serif; color: #1f2430; color-scheme: light; }\n.s-tabs button { font: inherit; cursor: pointer; }\n[hidden] { display: none !important; }\n.s-tabs { background: #fff; color: #1f2430; padding: 18px; display: grid; gap: 18px; align-content: start; font-size: 13px; }\n.s-tabs .ul { display: flex; gap: 18px; border-bottom: 1px solid #e3e6ec; }\n.s-tabs .ul button { border: 0; background: none; padding: 8px 0; color: #777; border-bottom: 2px solid transparent; margin-bottom: -1px; }\n.s-tabs .ul button.on { color: #3557e0; border-color: #3557e0; font-weight: 600; }\n.s-tabs .seg { display: inline-flex; background: #eef0f4; border-radius: 9px; padding: 3px; gap: 2px; justify-self: start; }\n.s-tabs .seg button { border: 0; background: none; padding: 5px 14px; border-radius: 7px; font-size: 12px; color: #555; }\n.s-tabs .seg button.on { background: #fff; box-shadow: 0 1px 3px rgba(0,0,0,.15); color: #111; font-weight: 600; }\n.s-tabs .lbl { font: 10px var(--mono); color: #999; text-transform: uppercase; letter-spacing: .08em; }\n",
-    "js": "(() => {\n  const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];\n\n  // generic tabs\n  $$('[data-tabs]').forEach(g=>{\n    const tabs=$$('[data-tab]',g);\n    tabs.forEach(b=>b.addEventListener('click',()=>{\n      tabs.forEach(x=>x.classList.toggle('on',x===b));\n      $$('[data-panel]',g).forEach(p=>p.hidden=p.dataset.panel!==b.dataset.tab);\n    }));\n  });\n})();"
+    "html": "<div class=\"stage s-tabs\">\n    <span class=\"lbl\">Underline tabs</span>\n    <div data-tabs=\"\">\n      <div class=\"ul\" role=\"tablist\" aria-label=\"Product details\"><button type=\"button\" class=\"on\" role=\"tab\" id=\"tb-o\" aria-selected=\"true\" aria-controls=\"tb-po\" data-tab=\"o\">Overview</button><button type=\"button\" role=\"tab\" id=\"tb-s\" aria-selected=\"false\" aria-controls=\"tb-ps\" tabindex=\"-1\" data-tab=\"s\">Specs</button><button type=\"button\" role=\"tab\" id=\"tb-r\" aria-selected=\"false\" aria-controls=\"tb-pr\" tabindex=\"-1\" data-tab=\"r\">Reviews (214)</button></div>\n      <p role=\"tabpanel\" id=\"tb-po\" aria-labelledby=\"tb-o\" tabindex=\"0\" data-panel=\"o\" style=\"margin:10px 0 0\">Noise-cancelling headphones with 40 hours of battery.</p>\n      <p role=\"tabpanel\" id=\"tb-ps\" aria-labelledby=\"tb-s\" tabindex=\"0\" data-panel=\"s\" hidden=\"\" style=\"margin:10px 0 0\">Bluetooth 5.3 · 250 g · USB‑C fast charge</p>\n      <p role=\"tabpanel\" id=\"tb-pr\" aria-labelledby=\"tb-r\" tabindex=\"0\" data-panel=\"r\" hidden=\"\" style=\"margin:10px 0 0\">★★★★½ \"Best I've owned for the price.\"</p>\n    </div>\n    <span class=\"lbl\">Segmented control</span>\n    <div data-tabs=\"\" style=\"display:grid;gap:8px\">\n      <div class=\"seg\"><button data-tab=\"d\">Day</button><button class=\"on\" data-tab=\"w\">Week</button><button data-tab=\"m\">Month</button></div>\n      <span data-panel=\"d\" hidden=\"\">6,240 steps today</span><span data-panel=\"w\">41,880 steps this week</span><span data-panel=\"m\" hidden=\"\">182,400 steps this month</span>\n    </div>\n  </div>\n",
+    "css": ":root { --mono: \"JetBrains Mono\",ui-monospace,monospace; }\n/* fonts used (all on Google Fonts): JetBrains Mono */\n/* base styles the site gives every demo (scoped to this demo) */\n.s-tabs, .s-tabs *, .s-tabs *::before, .s-tabs *::after { box-sizing: border-box; }\n.s-tabs { position: relative; height: 290px; border-bottom: 1px solid transparent; overflow: hidden; font: 15px/1.55 system-ui, sans-serif; color: #1f2430; color-scheme: light; }\n.s-tabs button { font: inherit; cursor: pointer; }\n[hidden] { display: none !important; }\n.s-tabs { background: #fff; color: #1f2430; padding: 18px; display: grid; gap: 18px; align-content: start; font-size: 13px; }\n.s-tabs .ul { display: flex; gap: 18px; border-bottom: 1px solid #e3e6ec; }\n.s-tabs .ul button { border: 0; background: none; padding: 8px 0; color: #5f6672; border-bottom: 2px solid transparent; margin-bottom: -1px; }\n.s-tabs .ul button.on { color: #3557e0; border-color: #3557e0; font-weight: 600; }\n.s-tabs .seg { display: inline-flex; background: #eef0f4; border-radius: 9px; padding: 3px; gap: 2px; justify-self: start; }\n.s-tabs .seg button { border: 0; background: none; padding: 5px 14px; border-radius: 7px; font-size: 12px; color: #555; }\n.s-tabs .seg button.on { background: #fff; box-shadow: 0 1px 3px rgba(0,0,0,.15); color: #111; font-weight: 600; }\n.s-tabs :focus-visible { outline-color: #3557e0; }\n.s-tabs .lbl { font: 10px var(--mono); color: #6b7280; text-transform: uppercase; letter-spacing: .08em; }\n",
+    "js": "(() => {\n  const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];\n\n  /* generic tabs: a click shows the panel. A group whose markup has role=\"tablist\" also gets the W3C APG keyboard:\n     one Tab stop on the selected tab, Left and Right Arrow wrap, Home and End, and a tab opens its panel as soon as it gets focus */\n  $$('[data-tabs]').forEach(g=>{\n    const tabs=$$('[data-tab]',g),aria=!!$('[role=tablist]',g);\n    const pick=(b,focus)=>{\n      tabs.forEach(x=>{const on=x===b;x.classList.toggle('on',on);if(aria){x.setAttribute('aria-selected',on);x.tabIndex=on?0:-1}});\n      $$('[data-panel]',g).forEach(p=>p.hidden=p.dataset.panel!==b.dataset.tab);\n      if(focus)b.focus();\n    };\n    tabs.forEach(b=>b.addEventListener('click',()=>pick(b)));\n    if(aria)g.addEventListener('keydown',e=>{\n      const i=tabs.indexOf(e.target),n=tabs.length;if(i<0)return;\n      const j={ArrowRight:(i+1)%n,ArrowLeft:(i+n-1)%n,Home:0,End:n-1}[e.key];\n      if(j===undefined)return;e.preventDefault();pick(tabs[j],true);\n    });\n  });\n})();"
    }
   },
   {
@@ -1254,6 +1386,8 @@
    "description": "A button that opens a short list of actions or links, then closes.",
    "goodFor": "Account menus and short action lists",
    "watchOut": "Main navigation with only a few items",
+   "limits": null,
+   "alsoCalled": null,
    "seenIn": "account menus on GitHub, Google and most web apps",
    "browserSupport": "Works in all major browsers (Baseline Widely available): every web feature checked in this code is supported.",
    "webFeatures": [],
@@ -1272,6 +1406,8 @@
    "description": "A large footer with grouped links, a newsletter box and legal info. It acts as a sitemap for people who reach the bottom.",
    "goodFor": "Large sites: sitemap, help, legal, newsletter",
    "watchOut": "Apps where nobody reaches the footer",
+   "limits": null,
+   "alsoCalled": null,
    "seenIn": "Apple, Amazon, large retail and news sites",
    "browserSupport": "Works in all major browsers (Baseline Widely available): every web feature checked in this code is supported.",
    "webFeatures": [
@@ -1292,6 +1428,8 @@
    "description": "A slim vertical bar of icons with labels, made for tablets and desktop. The selected item gets a pill.",
    "goodFor": "Tablets and desktop apps with 3 to 7 destinations",
    "watchOut": "Phones; use a bottom tab bar",
+   "limits": null,
+   "alsoCalled": null,
    "seenIn": "Gmail on tablets, Google Drive, Android tablet apps",
    "browserSupport": "Works in all major browsers (Baseline Widely available): every web feature checked in this code is supported.",
    "webFeatures": [],
@@ -1299,7 +1437,7 @@
    "code": {
     "html": "<div class=\"stage s-rail\" data-tabs=\"\">\n    <div class=\"rl\"><button class=\"fb\" aria-label=\"Compose\">✎</button><button class=\"on\" data-tab=\"m\"><i>✉</i>Mail</button><button data-tab=\"c\"><i>☷</i>Chat</button><button data-tab=\"s\"><i>◫</i>Spaces</button><button data-tab=\"v\"><i>◉</i>Meet</button></div>\n    <div class=\"pn\">\n      <div data-panel=\"m\"><h5 role=\"none\">Inbox</h5><div class=\"it3\"><b>Ravi Menon</b><span>Invoice for October</span></div><div class=\"it3\"><b>Design team</b><span>Crit notes from Thursday</span></div><div class=\"it3\"><b>Neha</b><span>Coffee on Friday?</span></div></div>\n      <div data-panel=\"c\" hidden=\"\"><h5 role=\"none\">Chat</h5><div class=\"it3\"><b>Arjun</b><span>Pushed the fix 👍</span></div><div class=\"it3\"><b>Zoya</b><span>Can you review my PR?</span></div></div>\n      <div data-panel=\"s\" hidden=\"\"><h5 role=\"none\">Spaces</h5><div class=\"it3\"><b># launch</b><span>12 new messages</span></div><div class=\"it3\"><b># research</b><span>3 new messages</span></div></div>\n      <div data-panel=\"v\" hidden=\"\"><h5 role=\"none\">Meet</h5><div class=\"it3\"><b>Start a meeting</b><span>Get a link to share</span></div><div class=\"it3\"><b>Join with a code</b><span>abc-defg-hij</span></div></div>\n    </div>\n  </div>\n",
     "css": "/* base styles the site gives every demo (scoped to this demo) */\n.s-rail, .s-rail *, .s-rail *::before, .s-rail *::after { box-sizing: border-box; }\n.s-rail { position: relative; height: 290px; border-bottom: 1px solid transparent; overflow: hidden; font: 15px/1.55 system-ui, sans-serif; color: #1f2430; color-scheme: light; }\n.s-rail button { font: inherit; cursor: pointer; }\n[hidden] { display: none !important; }\n.s-rail { background: #fef7ff; color: #1d1b20; display: grid; grid-template-columns: 76px 1fr; font: 11px Roboto,system-ui,sans-serif; }\n.s-rail .rl { display: grid; align-content: start; justify-items: center; gap: 6px; padding: 8px 0; border-right: 1px solid #ece6f0; }\n.s-rail .fb { width: 44px; height: 44px; border-radius: 14px; border: 0; background: #ffd8e4; font-size: 18px; margin-bottom: 4px; color: #31111d; }\n.s-rail .rl button[data-tab] { border: 0; background: none; display: grid; justify-items: center; gap: 3px; font-size: 11px; color: #49454f; }\n.s-rail .rl button i { font-style: normal; width: 52px; height: 30px; border-radius: 15px; display: grid; place-items: center; font-size: 15px; }\n.s-rail .rl button.on i { background: #e8def8; color: #1d192b; }\n.s-rail .rl button.on { font-weight: 700; color: #1d1b20; }\n.s-rail .pn { padding: 14px; min-width: 0; }\n.s-rail .pn > div { display: grid; gap: 8px; }\n.s-rail h5 { margin: 0; font-size: 18px; font-weight: 500; }\n.s-rail .it3 { background: #fff; border-radius: 12px; padding: 8px 10px; display: grid; gap: 2px; }\n.s-rail .it3 span { color: #666; }\n",
-    "js": "(() => {\n  const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];\n\n  // generic tabs\n  $$('[data-tabs]').forEach(g=>{\n    const tabs=$$('[data-tab]',g);\n    tabs.forEach(b=>b.addEventListener('click',()=>{\n      tabs.forEach(x=>x.classList.toggle('on',x===b));\n      $$('[data-panel]',g).forEach(p=>p.hidden=p.dataset.panel!==b.dataset.tab);\n    }));\n  });\n})();"
+    "js": "(() => {\n  const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];\n\n  /* generic tabs: a click shows the panel. A group whose markup has role=\"tablist\" also gets the W3C APG keyboard:\n     one Tab stop on the selected tab, Left and Right Arrow wrap, Home and End, and a tab opens its panel as soon as it gets focus */\n  $$('[data-tabs]').forEach(g=>{\n    const tabs=$$('[data-tab]',g),aria=!!$('[role=tablist]',g);\n    const pick=(b,focus)=>{\n      tabs.forEach(x=>{const on=x===b;x.classList.toggle('on',on);if(aria){x.setAttribute('aria-selected',on);x.tabIndex=on?0:-1}});\n      $$('[data-panel]',g).forEach(p=>p.hidden=p.dataset.panel!==b.dataset.tab);\n      if(focus)b.focus();\n    };\n    tabs.forEach(b=>b.addEventListener('click',()=>pick(b)));\n    if(aria)g.addEventListener('keydown',e=>{\n      const i=tabs.indexOf(e.target),n=tabs.length;if(i<0)return;\n      const j={ArrowRight:(i+1)%n,ArrowLeft:(i+n-1)%n,Home:0,End:n-1}[e.key];\n      if(j===undefined)return;e.preventDefault();pick(tabs[j],true);\n    });\n  });\n})();"
    }
   },
   {
@@ -1310,6 +1448,8 @@
    "description": "A row of app icons with a mark under running apps; on macOS they can grow under the pointer.",
    "goodFor": "Launching favorite apps or tools",
    "watchOut": "Deep navigation with many levels",
+   "limits": null,
+   "alsoCalled": null,
    "seenIn": "macOS Dock, Windows taskbar",
    "browserSupport": "backdrop-filter (since Sep 2024) is fine in current major browsers but not older ones (Baseline Newly available).",
    "webFeatures": [
@@ -1331,6 +1471,8 @@
    "description": "One round button for the main action, floating above the content. It can expand into a few related actions.",
    "goodFor": "One primary action on a mobile screen",
    "watchOut": "Several equal actions, or covering content",
+   "limits": null,
+   "alsoCalled": null,
    "seenIn": "Gmail compose, Google Keep, Google Maps",
    "browserSupport": "Works in all major browsers (Baseline Widely available): every web feature checked in this code is supported.",
    "webFeatures": [],
@@ -1349,6 +1491,8 @@
    "description": "A list of the page's sections that highlights where you are as you scroll, and jumps to a section when clicked.",
    "goodFor": "Long docs and articles",
    "watchOut": "Short pages with two or three sections",
+   "limits": null,
+   "alsoCalled": null,
    "seenIn": "MDN, Stripe Docs, Wikipedia, long blog posts",
    "browserSupport": "Works in all major browsers (Baseline Widely available): every web feature checked in this code is supported.",
    "webFeatures": [],
@@ -1367,6 +1511,8 @@
    "description": "Stacked headers that expand to show their content. Opening one closes the others here.",
    "goodFor": "FAQs and optional details",
    "watchOut": "Content most people need; it hides it",
+   "limits": null,
+   "alsoCalled": null,
    "seenIn": "Notion and Slack pricing FAQs",
    "browserSupport": "Mutually exclusive <details> elements (since Sep 2024) is fine in current major browsers but not older ones (Baseline Newly available).",
    "webFeatures": [
@@ -1387,6 +1533,8 @@
    "description": "A small button that appears after you scroll down and takes you back to the top.",
    "goodFor": "Very long pages and feeds",
    "watchOut": "Short pages, where it only adds clutter",
+   "limits": null,
+   "alsoCalled": null,
    "basedOn": "NN/g, Back-to-Top button guidelines (2017): use it on pages longer than 4 screens",
    "browserSupport": "Works in all major browsers (Baseline Widely available): every web feature checked in this code is supported.",
    "webFeatures": [
@@ -1407,6 +1555,8 @@
    "description": "People expect Back to undo what looks like a new page: a photo opened full screen, a filter, a step. Add a history entry for those views, so Back closes the photo instead of leaving the whole page and losing their place.",
    "goodFor": "Photo viewers, filters, multi-step flows, single-page apps",
    "watchOut": "Adding history for tiny toggles; Back then feels stuck",
+   "limits": null,
+   "alsoCalled": null,
    "basedOn": "Baymard on Back button expectations (2020): 59% of e-commerce sites break at least one; 37% get overlays wrong",
    "browserSupport": "Works in all major browsers (Baseline Widely available): every web feature checked in this code is supported.",
    "webFeatures": [
@@ -1427,6 +1577,8 @@
    "description": "A big search box is the main way to get around, with recent searches and live suggestions.",
    "goodFor": "Large catalogs: recipes, products, help centers",
    "watchOut": "Small sites where browsing is faster",
+   "limits": null,
+   "alsoCalled": null,
    "seenIn": "Google, Airbnb, Spotlight, recipe and help sites",
    "browserSupport": "Works in all major browsers (Baseline Widely available): every web feature checked in this code is supported.",
    "webFeatures": [],
@@ -1445,6 +1597,8 @@
    "description": "Small animations that confirm an action happened: a heart that pops, a switch that slides, a button that says \"Copied\".",
    "goodFor": "Confirming actions and adding delight",
    "watchOut": "Slow or flashy effects that delay the task",
+   "limits": null,
+   "alsoCalled": null,
    "seenIn": "Twitter/X like, iOS switches, Stripe copy buttons",
    "browserSupport": "Works in all major browsers (Baseline Widely available): every web feature checked in this code is supported.",
    "webFeatures": [],
@@ -1463,6 +1617,8 @@
    "description": "Grey shimmering shapes stand in for content while it loads, so the page feels faster and doesn't jump.",
    "goodFor": "Content that loads within a few seconds",
    "watchOut": "Very short loads, and screens that already show data (keep the last known value)",
+   "limits": null,
+   "alsoCalled": null,
    "seenIn": "YouTube, Facebook, LinkedIn, Swiggy",
    "browserSupport": "Works in all major browsers (Baseline Widely available): every web feature checked in this code is supported.",
    "webFeatures": [],
@@ -1481,6 +1637,8 @@
    "description": "While fresh data loads, keep showing the data from last time with a small \"Updating\" note and when it was last updated, then change the numbers in place. People keep reading instead of waiting, and nothing jumps.",
    "goodFor": "Dashboards, inboxes and lists that refresh data people already see",
    "watchOut": "First load, when there is nothing to show yet; use a skeleton",
+   "limits": null,
+   "alsoCalled": null,
    "seenIn": "email inboxes, analytics dashboards, apps built with SWR or TanStack Query",
    "browserSupport": "Works in all major browsers (Baseline Widely available): every web feature checked in this code is supported.",
    "webFeatures": [
@@ -1501,6 +1659,8 @@
    "description": "Fast requests show no loader at all. A spinner appears only if the wait passes a short delay, and once shown it stays a minimum time, so quick loads never flash.",
    "goodFor": "Buttons, refreshes and requests that are usually fast",
    "watchOut": "Delay plus minimum adds time; tune both together",
+   "limits": null,
+   "alsoCalled": null,
    "basedOn": "NN/g on progress indicators (no looped animation under 1 second); the spin-delay library's defaults. The exact numbers are common practice, not research.",
    "browserSupport": "accent-color is not in every major browser yet (web-features), so keep a fallback.",
    "webFeatures": [
@@ -1522,6 +1682,8 @@
    "description": "Give images, ads, banners and anything that loads late a fixed slot, so the page never jumps. A jump right before a tap sends the finger to the wrong button.",
    "goodFor": "Feeds, product pages, anything with images, ads or banners",
    "watchOut": "A slot of the wrong size still makes the page move",
+   "limits": null,
+   "alsoCalled": null,
    "basedOn": "web.dev Cumulative Layout Shift (good is 0.1 or less, poor above 0.25)",
    "browserSupport": "Works in all major browsers (Baseline Widely available): every web feature checked in this code is supported.",
    "webFeatures": [],
@@ -1540,6 +1702,8 @@
    "description": "When a form fails, a box at the top lists every problem, each one a link to its field, and keyboard focus moves to it. Errors further down a long form are no longer missed, and screen reader users learn that submitting failed.",
    "goodFor": "Long forms, checkout, government and business forms",
    "watchOut": "Summary wording must match the messages at the fields",
+   "limits": null,
+   "alsoCalled": null,
    "seenIn": "GOV.UK services (GOV.UK Design System)",
    "browserSupport": "Works in all major browsers (Baseline Widely available): every web feature checked in this code is supported.",
    "webFeatures": [
@@ -1560,6 +1724,8 @@
    "description": "Where a field's name lives. A placeholder disappears as soon as there is text, so filled and autofilled forms can't be checked. A floating label stays but is tiny. A label above the field is always readable.",
    "goodFor": "Every form; labels above fields work best on phones",
    "watchOut": "Floating labels: check error states, contrast and autofill",
+   "limits": null,
+   "alsoCalled": null,
    "basedOn": "NN/g on placeholders (2014); Baymard on inline labels (2013); Google research on form guidelines (Seckler et al., CHI 2014)",
    "browserSupport": "Works in all major browsers (Baseline Widely available): every web feature checked in this code is supported.",
    "webFeatures": [],
@@ -1578,6 +1744,8 @@
    "description": "Show the rules before people type and tick them off live, offer a show password button, and let paste and password managers work. Skip rules like \"one capital and one symbol\".",
    "goodFor": "Sign up, password change, any new credential",
    "watchOut": "Blocking paste or adding symbol rules",
+   "limits": null,
+   "alsoCalled": null,
    "basedOn": "NIST SP 800-63B (no composition rules, allow paste, offer show password); NN/g on password creation (2015); Baymard on password rules (2022)",
    "browserSupport": "Works in all major browsers (Baseline Widely available): every web feature checked in this code is supported.",
    "webFeatures": [],
@@ -1596,6 +1764,8 @@
    "description": "Make Pay and Submit safe to click twice: show the pressed state at once, ignore repeat clicks while the request runs, and let the server drop duplicates with an idempotency key. Slow networks and double-click habits otherwise create two orders and two charges.",
    "goodFor": "Payments, orders, sending messages, creating records",
    "watchOut": "Blocking clicks in the browser alone; dedupe on the server too",
+   "limits": null,
+   "alsoCalled": null,
    "seenIn": "Stripe API (idempotency keys), GOV.UK Design System (prevent double click)",
    "browserSupport": "Works in all major browsers (Baseline Widely available): every web feature checked in this code is supported.",
    "webFeatures": [],
@@ -1614,6 +1784,8 @@
    "description": "Wait for a short pause in typing before searching, and cancel or ignore older requests. Otherwise every key sends a request, and a slow reply for \"la\" can arrive after the one for \"lamp\" and replace the right results.",
    "goodFor": "Search boxes, autocomplete and live filters",
    "watchOut": "Enter must still search; announce result counts",
+   "limits": null,
+   "alsoCalled": null,
    "basedOn": "MDN on debouncing and AbortController; NN/g on search suggestions (2018). The pause length is convention, not research.",
    "browserSupport": "Works in all major browsers (Baseline Widely available): every web feature checked in this code is supported.",
    "webFeatures": [],
@@ -1632,6 +1804,8 @@
    "description": "Put errors and results next to where the person acted, and keep them until they are fixed. A toast that slides in at the edge and disappears is easy to miss and impossible to reread. Keep toasts for small, undoable confirmations.",
    "goodFor": "Save results, form errors, anything people must act on",
    "watchOut": "Toasts for errors or anything that cannot be undone",
+   "limits": null,
+   "alsoCalled": null,
    "basedOn": "NN/g on indicators, validations and notifications (2024); WCAG 2.2 Status Messages (4.1.3) and Timing Adjustable (2.2.1); GitHub Primer's saving pattern",
    "browserSupport": "Works in all major browsers (Baseline Widely available): every web feature checked in this code is supported.",
    "webFeatures": [],
@@ -1650,10 +1824,12 @@
    "description": "Infinite scroll keeps loading as you reach the bottom, good for browsing. Pagination splits results into numbered pages, good for finding and returning to things.",
    "goodFor": "Casual browsing feeds",
    "watchOut": "Search results or anything people return to",
+   "limits": null,
+   "alsoCalled": "endless scroll",
    "seenIn": "Instagram and X feeds (infinite), Google results and Amazon (pages)",
    "browserSupport": "Works in all major browsers (Baseline Widely available): every web feature checked in this code is supported.",
    "webFeatures": [],
-   "prompt": "Build this UI pattern for my app: Infinite scroll vs pagination.\n\nWhat it is: Infinite scroll keeps loading as you reach the bottom, good for browsing. Pagination splits results into numbered pages, good for finding and returning to things.\nGood for: Casual browsing feeds.\nWatch out: Search results or anything people return to.\nSeen in: Instagram and X feeds (infinite), Google results and Amazon (pages)\nBrowser support: Works in all major browsers (Baseline Widely available): every web feature checked in this code is supported.\n\nRequirements:\n1. Match my existing stack, components and design tokens. If I have none, use semantic HTML, CSS and a little vanilla JavaScript.\n2. Every control must work with the keyboard and show a visible focus ring.\n3. Keep text contrast at WCAG AA or better (4.5:1 for body text, 3:1 for large text and icons).\n4. Respect prefers-reduced-motion and keep any motion calm and short.\n5. Make it work from 320px wide up to large desktops with no sideways scrolling.\n6. Use realistic content instead of lorem ipsum, and do not add features I did not ask for.\n7. Target browsers: use web features that are Baseline Widely available; if you use newer ones (see Browser support), add a fallback.\n\nUse the kindofui reference code below for the look and behaviour. Adapt it to my project instead of pasting it as is.",
+   "prompt": "Build this UI pattern for my app: Infinite scroll vs pagination.\n\nWhat it is: Infinite scroll keeps loading as you reach the bottom, good for browsing. Pagination splits results into numbered pages, good for finding and returning to things.\nAlso called: endless scroll\nGood for: Casual browsing feeds.\nWatch out: Search results or anything people return to.\nSeen in: Instagram and X feeds (infinite), Google results and Amazon (pages)\nBrowser support: Works in all major browsers (Baseline Widely available): every web feature checked in this code is supported.\n\nRequirements:\n1. Match my existing stack, components and design tokens. If I have none, use semantic HTML, CSS and a little vanilla JavaScript.\n2. Every control must work with the keyboard and show a visible focus ring.\n3. Keep text contrast at WCAG AA or better (4.5:1 for body text, 3:1 for large text and icons).\n4. Respect prefers-reduced-motion and keep any motion calm and short.\n5. Make it work from 320px wide up to large desktops with no sideways scrolling.\n6. Use realistic content instead of lorem ipsum, and do not add features I did not ask for.\n7. Target browsers: use web features that are Baseline Widely available; if you use newer ones (see Browser support), add a fallback.\n\nUse the kindofui reference code below for the look and behaviour. Adapt it to my project instead of pasting it as is.",
    "code": {
     "html": "<div class=\"stage s-inf\">\n    <div class=\"col\"><span class=\"lbl\">Infinite scroll</span><div class=\"feed\" id=\"inf-feed\" tabindex=\"0\" role=\"region\" aria-label=\"Feed\"></div><span class=\"ld\">↓ scroll for more</span></div>\n    <div class=\"col\"><span class=\"lbl\">Pagination</span><div class=\"feed\" id=\"pg-feed\"></div><div class=\"pg\" id=\"pg-btns\"></div></div>\n  </div>\n",
     "css": ":root { --mono: \"JetBrains Mono\",ui-monospace,monospace; }\n/* fonts used (all on Google Fonts): JetBrains Mono */\n/* base styles the site gives every demo (scoped to this demo) */\n.s-inf, .s-inf *, .s-inf *::before, .s-inf *::after { box-sizing: border-box; }\n.s-inf { position: relative; height: 290px; border-bottom: 1px solid transparent; overflow: hidden; font: 15px/1.55 system-ui, sans-serif; color: #1f2430; color-scheme: light; }\n.s-inf button { font: inherit; cursor: pointer; }\n.s-inf { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; padding: 12px; background: #f3f4f7; font-size: 11px; color: #2b3040; }\n.s-inf .col { display: grid; grid-template-rows: auto 1fr auto; gap: 6px; min-height: 0; }\n.s-inf .lbl { font: 10px var(--mono); color: #888; text-transform: uppercase; }\n.s-inf .feed { overflow-y: auto; display: grid; gap: 5px; align-content: start; padding-right: 2px; }\n.s-inf .it { background: #fff; border: 1px solid #e3e6ec; border-radius: 6px; padding: 7px 8px; }\n.s-inf .ld { text-align: center; color: #888; padding: 4px; }\n.s-inf .pg { display: flex; gap: 4px; justify-content: center; }\n.s-inf .pg button { border: 1px solid #d6dae1; background: #fff; border-radius: 5px; min-width: 24px; height: 24px; font-size: 11px; }\n.s-inf .pg button.on { background: #3557e0; color: #fff; border-color: #3557e0; }\n",
@@ -1668,6 +1844,8 @@
    "description": "Show the few options most people need, and hide the rest behind \"Advanced\" or \"Show more\" until someone asks.",
    "goodFor": "Advanced settings and long forms",
    "watchOut": "Hiding options most people need",
+   "limits": null,
+   "alsoCalled": null,
    "seenIn": "Vercel and Netlify setup, print dialogs, FAQ accordions",
    "browserSupport": "Works in all major browsers (Baseline Widely available): every web feature checked in this code is supported.",
    "webFeatures": [],
@@ -1686,6 +1864,8 @@
    "description": "Left: an empty screen that explains what will appear and how to start. Right: a coach mark that highlights one button during a first-time tour.",
    "goodFor": "First-time screens and zero-results states",
    "watchOut": "Long forced tours; let people skip",
+   "limits": null,
+   "alsoCalled": null,
    "seenIn": "Gmail empty inbox, Duolingo, Notion, Asana onboarding",
    "browserSupport": "Works in all major browsers (Baseline Widely available): every web feature checked in this code is supported.",
    "webFeatures": [],
@@ -1704,6 +1884,8 @@
    "description": "Swipe, drag, pinch, long-press and pull-to-refresh instead of buttons.",
    "goodFor": "Fast yes/no choices and list actions on touch",
    "watchOut": "Being the only way to act; add buttons too",
+   "limits": null,
+   "alsoCalled": null,
    "seenIn": "Tinder, Bumble, iOS mail swipe actions, Google Photos pinch zoom",
    "browserSupport": "Works in all major browsers (Baseline Widely available): every web feature checked in this code is supported.",
    "webFeatures": [],
@@ -1722,13 +1904,15 @@
    "description": "Users get things done by chatting, with quick-reply buttons for common answers.",
    "goodFor": "Support, open questions, AI assistants",
    "watchOut": "Tasks a simple form does faster",
+   "limits": null,
+   "alsoCalled": null,
    "seenIn": "ChatGPT, Claude, Siri, bank and airline support bots",
    "browserSupport": "Works in all major browsers (Baseline Widely available): every web feature checked in this code is supported.",
    "webFeatures": [],
    "prompt": "Build this UI pattern for my app: Conversational UI.\n\nWhat it is: Users get things done by chatting, with quick-reply buttons for common answers.\nGood for: Support, open questions, AI assistants.\nWatch out: Tasks a simple form does faster.\nSeen in: ChatGPT, Claude, Siri, bank and airline support bots\nBrowser support: Works in all major browsers (Baseline Widely available): every web feature checked in this code is supported.\n\nRequirements:\n1. Match my existing stack, components and design tokens. If I have none, use semantic HTML, CSS and a little vanilla JavaScript.\n2. Every control must work with the keyboard and show a visible focus ring.\n3. Keep text contrast at WCAG AA or better (4.5:1 for body text, 3:1 for large text and icons).\n4. Respect prefers-reduced-motion and keep any motion calm and short.\n5. Make it work from 320px wide up to large desktops with no sideways scrolling.\n6. Use realistic content instead of lorem ipsum, and do not add features I did not ask for.\n7. Target browsers: use web features that are Baseline Widely available; if you use newer ones (see Browser support), add a fallback.\n\nUse the kindofui reference code below for the look and behaviour. Adapt it to my project instead of pasting it as is.",
    "code": {
     "html": "<div class=\"stage s-chat\">\n    <div class=\"hd\"><i></i>Support assistant</div>\n    <div class=\"log\" id=\"chat-log\">\n      <div class=\"m b\">Hi! What can I help you with today?</div>\n      <div class=\"m u\">Where is my order?</div>\n      <div class=\"m b\">Order #48213 left the warehouse today and should arrive Monday.</div>\n      <div class=\"qr\"><button>Track package</button><button>Change address</button></div>\n    </div>\n    <form id=\"chat-form\"><input id=\"chat-in\" placeholder=\"Type a message\" aria-label=\"Message\"><button type=\"submit\">Send</button></form>\n  </div>\n",
-    "css": "/* base styles the site gives every demo (scoped to this demo) */\n.s-chat, .s-chat *, .s-chat *::before, .s-chat *::after { box-sizing: border-box; }\n.s-chat { position: relative; height: 290px; border-bottom: 1px solid transparent; overflow: hidden; font: 15px/1.55 system-ui, sans-serif; color: #1f2430; color-scheme: light; }\n.s-chat button { font: inherit; cursor: pointer; }\n.s-chat { background: #fff; display: grid; grid-template-rows: auto 1fr auto; font-size: 12px; color: #1f2430; }\n.s-chat .hd { padding: 9px 12px; border-bottom: 1px solid #eef0f3; display: flex; gap: 8px; align-items: center; font-weight: 600; }\n.s-chat .hd i { width: 22px; height: 22px; border-radius: 50%; background: linear-gradient(135deg,#3557e0,#22c1c3); }\n.s-chat .log { overflow-y: auto; padding: 10px 12px; display: flex; flex-direction: column; gap: 7px; }\n.s-chat .m { max-width: 78%; padding: 7px 10px; border-radius: 14px; line-height: 1.35; }\n.s-chat .m.u { align-self: flex-end; background: #3557e0; color: #fff; border-bottom-right-radius: 4px; }\n.s-chat .m.b { align-self: flex-start; background: #eef0f4; border-bottom-left-radius: 4px; }\n.s-chat .qr { display: flex; gap: 5px; flex-wrap: wrap; }\n.s-chat .qr button { border: 1px solid #3557e0; color: #3557e0; background: #fff; border-radius: 999px; padding: 3px 9px; font-size: 11px; }\n.s-chat form { display: flex; gap: 6px; padding: 8px; border-top: 1px solid #eef0f3; }\n.s-chat input { flex: 1; min-width: 0; border: 1px solid #d6dae1; border-radius: 999px; padding: 6px 12px; font: inherit; }\n.s-chat form button { border: 0; background: #3557e0; color: #fff; border-radius: 999px; padding: 0 14px; }\n",
+    "css": "/* base styles the site gives every demo (scoped to this demo) */\n.s-chat, .s-chat *, .s-chat *::before, .s-chat *::after { box-sizing: border-box; }\n.s-chat { position: relative; height: 290px; border-bottom: 1px solid transparent; overflow: hidden; font: 15px/1.55 system-ui, sans-serif; color: #1f2430; color-scheme: light; }\n.s-chat button { font: inherit; cursor: pointer; }\n.s-chat { background: #fff; display: grid; grid-template-rows: auto 1fr auto; grid-template-columns: minmax(0,1fr); font-size: 12px; color: #1f2430; }\n.s-chat .hd { padding: 9px 12px; border-bottom: 1px solid #eef0f3; display: flex; gap: 8px; align-items: center; font-weight: 600; }\n.s-chat .hd i { width: 22px; height: 22px; border-radius: 50%; background: linear-gradient(135deg,#3557e0,#22c1c3); }\n.s-chat .log { overflow-y: auto; padding: 10px 12px; display: flex; flex-direction: column; gap: 7px; }\n.s-chat .m { max-width: 78%; padding: 7px 10px; border-radius: 14px; line-height: 1.35; }\n.s-chat .m.u { align-self: flex-end; background: #3557e0; color: #fff; border-bottom-right-radius: 4px; }\n.s-chat .m.b { align-self: flex-start; background: #eef0f4; border-bottom-left-radius: 4px; }\n.s-chat .qr { display: flex; gap: 5px; flex-wrap: wrap; }\n.s-chat .qr button { border: 1px solid #3557e0; color: #3557e0; background: #fff; border-radius: 999px; padding: 3px 9px; font-size: 11px; }\n.s-chat form { display: flex; gap: 6px; padding: 8px; border-top: 1px solid #eef0f3; }\n.s-chat input { flex: 1; min-width: 0; border: 1px solid #d6dae1; border-radius: 999px; padding: 6px 12px; font: inherit; }\n.s-chat form button { border: 0; background: #3557e0; color: #fff; border-radius: 999px; padding: 0 14px; }\n",
     "js": "(() => {\n  const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];\n\n  // chat\n  const log=$('#chat-log'),cf=$('#chat-form'),cin=$('#chat-in');\n  function say(t,who){const d=document.createElement('div');d.className='m '+who;d.textContent=t;log.appendChild(d);log.scrollTop=log.scrollHeight}\n  const replies=['Thanks! I have passed that to the delivery team.','Sure. Your package is in Nagpur and on schedule.','Done. You will get an SMS with the new address.'];let ri=0;\n  cf.addEventListener('submit',e=>{e.preventDefault();const t=cin.value.trim();if(!t)return;say(t,'u');cin.value='';setTimeout(()=>say(replies[ri++%3],'b'),600)});\n  $$('#chat-log .qr button').forEach(b=>b.addEventListener('click',()=>{say(b.textContent,'u');setTimeout(()=>say(replies[ri++%3],'b'),600)}));\n})();"
    }
   },
@@ -1740,14 +1924,18 @@
    "description": "A modal blocks the page to ask for a decision. A toast is a short message at the bottom that confirms what happened and disappears.",
    "goodFor": "Confirming destructive actions",
    "watchOut": "Interrupting for things that can wait",
+   "limits": null,
+   "alsoCalled": "dialog, pop-up, lightbox (modal); snackbar (toast)",
    "seenIn": "GitHub delete dialogs, Gmail \"Message sent · Undo\"",
    "browserSupport": "Works in all major browsers (Baseline Widely available): every web feature checked in this code is supported.",
-   "webFeatures": [],
-   "prompt": "Build this UI pattern for my app: Modals & toasts.\n\nWhat it is: A modal blocks the page to ask for a decision. A toast is a short message at the bottom that confirms what happened and disappears.\nGood for: Confirming destructive actions.\nWatch out: Interrupting for things that can wait.\nSeen in: GitHub delete dialogs, Gmail \"Message sent · Undo\"\nBrowser support: Works in all major browsers (Baseline Widely available): every web feature checked in this code is supported.\n\nRequirements:\n1. Match my existing stack, components and design tokens. If I have none, use semantic HTML, CSS and a little vanilla JavaScript.\n2. Every control must work with the keyboard and show a visible focus ring.\n3. Keep text contrast at WCAG AA or better (4.5:1 for body text, 3:1 for large text and icons).\n4. Respect prefers-reduced-motion and keep any motion calm and short.\n5. Make it work from 320px wide up to large desktops with no sideways scrolling.\n6. Use realistic content instead of lorem ipsum, and do not add features I did not ask for.\n7. Target browsers: use web features that are Baseline Widely available; if you use newer ones (see Browser support), add a fallback.\n\nUse the kindofui reference code below for the look and behaviour. Adapt it to my project instead of pasting it as is.",
+   "webFeatures": [
+    "focus-visible"
+   ],
+   "prompt": "Build this UI pattern for my app: Modals & toasts.\n\nWhat it is: A modal blocks the page to ask for a decision. A toast is a short message at the bottom that confirms what happened and disappears.\nAlso called: dialog, pop-up, lightbox (modal); snackbar (toast)\nGood for: Confirming destructive actions.\nWatch out: Interrupting for things that can wait.\nSeen in: GitHub delete dialogs, Gmail \"Message sent · Undo\"\nBrowser support: Works in all major browsers (Baseline Widely available): every web feature checked in this code is supported.\n\nRequirements:\n1. Match my existing stack, components and design tokens. If I have none, use semantic HTML, CSS and a little vanilla JavaScript.\n2. Every control must work with the keyboard and show a visible focus ring.\n3. Keep text contrast at WCAG AA or better (4.5:1 for body text, 3:1 for large text and icons).\n4. Respect prefers-reduced-motion and keep any motion calm and short.\n5. Make it work from 320px wide up to large desktops with no sideways scrolling.\n6. Use realistic content instead of lorem ipsum, and do not add features I did not ask for.\n7. Target browsers: use web features that are Baseline Widely available; if you use newer ones (see Browser support), add a fallback.\n\nUse the kindofui reference code below for the look and behaviour. Adapt it to my project instead of pasting it as is.",
    "code": {
     "html": "<div class=\"stage s-modal\">\n    <div class=\"pgc\"><b style=\"font-size:14px\">Project settings</b><div class=\"ln\" style=\"width:80%;background:#d6dbe4\"></div><div class=\"ln\" style=\"width:60%;background:#d6dbe4\"></div><button id=\"mo-open\">Delete project</button></div>\n    <div class=\"ov\" id=\"mo-ov\">\n      <div class=\"dlg\" role=\"dialog\" aria-labelledby=\"mo-t\"><b id=\"mo-t\">Delete \"Q4 launch site\"?</b><span style=\"color:#555\">This removes all 24 files. You can undo for 10 seconds.</span><div class=\"acts\"><button id=\"mo-cancel\">Cancel</button><button class=\"del\" id=\"mo-del\">Delete</button></div></div>\n    </div>\n    <div class=\"toast\" id=\"mo-toast\" role=\"status\" hidden=\"\">Project deleted<button id=\"mo-undo\">Undo</button></div>\n  </div>\n",
-    "css": "/* base styles the site gives every demo (scoped to this demo) */\n.s-modal, .s-modal *, .s-modal *::before, .s-modal *::after { box-sizing: border-box; }\n.s-modal { position: relative; height: 290px; border-bottom: 1px solid transparent; overflow: hidden; font: 15px/1.55 system-ui, sans-serif; color: #1f2430; color-scheme: light; }\n.s-modal button { font: inherit; cursor: pointer; }\n[hidden] { display: none !important; }\n.ln { height: 6px; border-radius: 3px; background: #d6dbe4; }\n.s-modal { background: #f3f4f7; font-size: 12px; color: #1f2430; }\n.s-modal .pgc { padding: 14px; display: grid; gap: 8px; }\n.s-modal .pgc button { justify-self: start; border: 1px solid #dc2626; color: #dc2626; background: #fff; border-radius: 6px; padding: 6px 12px; }\n.s-modal .ov { position: absolute; inset: 0; background: rgba(15,23,42,.45); display: grid; place-items: center; padding: 14px; }\n.s-modal .dlg { background: #fff; border-radius: 12px; padding: 16px; width: min(100%,260px); display: grid; gap: 8px; box-shadow: 0 20px 40px rgba(0,0,0,.3); }\n.s-modal .dlg b { font-size: 14px; }\n.s-modal .dlg .acts { display: flex; justify-content: flex-end; gap: 8px; margin-top: 4px; }\n.s-modal .dlg button { border: 1px solid #d6dae1; background: #fff; border-radius: 6px; padding: 6px 12px; }\n.s-modal .dlg button.del { background: #dc2626; border-color: #dc2626; color: #fff; }\n.s-modal .toast { position: absolute; left: 50%; bottom: 14px; transform: translateX(-50%); background: #111827; color: #fff; border-radius: 8px; padding: 8px 14px; display: flex; gap: 12px; align-items: center; white-space: nowrap; box-shadow: 0 8px 20px rgba(0,0,0,.25); }\n.s-modal .toast button { background: none; border: 0; color: #93c5fd; font-weight: 600; padding: 0; }\n",
-    "js": "(() => {\n  const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];\n\n  // modal + toast\n  const ov=$('#mo-ov'),toast=$('#mo-toast');let tt;\n  const moOpen=$('#mo-open'),moDlg=ov.querySelector('[role=dialog]');\n  const moClose=()=>{ov.hidden=true;moDlg.removeAttribute('aria-modal');moOpen.focus()};\n  moOpen.addEventListener('click',()=>{ov.hidden=false;moDlg.setAttribute('aria-modal','true');toast.hidden=true;$('#mo-cancel').focus()});\n  $('#mo-cancel').addEventListener('click',moClose);\n  ov.addEventListener('keydown',e=>{if(e.key==='Escape'){e.stopPropagation();moClose();return}\n    if(e.key==='Tab'){const f=[...moDlg.querySelectorAll('button')],i=f.indexOf(document.activeElement);if(e.shiftKey&&i<=0){e.preventDefault();f[f.length-1].focus()}else if(!e.shiftKey&&i===f.length-1){e.preventDefault();f[0].focus()}}});\n  $('#mo-del').addEventListener('click',()=>{ov.hidden=true;moDlg.removeAttribute('aria-modal');toast.hidden=false;$('#mo-undo').focus();clearTimeout(tt);tt=setTimeout(()=>{toast.hidden=true},4000)});\n  $('#mo-undo').addEventListener('click',()=>{toast.hidden=true});\n})();"
+    "css": "/* base styles the site gives every demo (scoped to this demo) */\n.s-modal, .s-modal *, .s-modal *::before, .s-modal *::after { box-sizing: border-box; }\n.s-modal { position: relative; height: 290px; border-bottom: 1px solid transparent; overflow: hidden; font: 15px/1.55 system-ui, sans-serif; color: #1f2430; color-scheme: light; }\n.s-modal button { font: inherit; cursor: pointer; }\n[hidden] { display: none !important; }\n.ln { height: 6px; border-radius: 3px; background: #d6dbe4; }\n.s-modal { background: #f3f4f7; font-size: 12px; color: #1f2430; }\n.s-modal .pgc { padding: 14px; display: grid; gap: 8px; }\n.s-modal .pgc button { justify-self: start; border: 1px solid #dc2626; color: #dc2626; background: #fff; border-radius: 6px; padding: 6px 12px; }\n.s-modal .ov { position: absolute; inset: 0; background: rgba(15,23,42,.45); display: grid; place-items: center; padding: 14px; }\n.s-modal .dlg { background: #fff; border-radius: 12px; padding: 16px; width: min(100%,260px); display: grid; gap: 8px; box-shadow: 0 20px 40px rgba(0,0,0,.3); }\n.s-modal .dlg b { font-size: 14px; }\n.s-modal .dlg .acts { display: flex; justify-content: flex-end; gap: 8px; margin-top: 4px; }\n.s-modal .dlg button { border: 1px solid #d6dae1; background: #fff; border-radius: 6px; padding: 6px 12px; }\n.s-modal .dlg button.del { background: #dc2626; border-color: #dc2626; color: #fff; }\n.s-modal .pgc :focus-visible,.s-modal .dlg :focus-visible { outline-color: #3557e0; }\n.s-modal .toast :focus-visible { outline-color: #93c5fd; }\n.s-modal .toast { position: absolute; left: 50%; bottom: 14px; transform: translateX(-50%); background: #111827; color: #fff; border-radius: 8px; padding: 8px 14px; display: flex; gap: 12px; align-items: center; white-space: nowrap; box-shadow: 0 8px 20px rgba(0,0,0,.25); }\n.s-modal .toast button { background: none; border: 0; color: #93c5fd; font-weight: 600; padding: 0; }\n",
+    "js": "(() => {\n  const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];\n\n  // modal + toast\n  const ov=$('#mo-ov'),toast=$('#mo-toast');let tt;\n  const moOpen=$('#mo-open'),moDlg=ov.querySelector('[role=dialog]');\n  const moClose=()=>{ov.hidden=true;moDlg.removeAttribute('aria-modal');moOpen.focus()};\n  moOpen.addEventListener('click',()=>{ov.hidden=false;moDlg.setAttribute('aria-modal','true');clearTimeout(tt);toast.hidden=true;$('#mo-cancel').focus()});\n  $('#mo-cancel').addEventListener('click',moClose);\n  ov.addEventListener('keydown',e=>{if(e.key==='Escape'){e.stopPropagation();moClose();return}\n    if(e.key==='Tab'){const f=[...moDlg.querySelectorAll('button')],i=f.indexOf(document.activeElement);if(e.shiftKey&&i<=0){e.preventDefault();f[f.length-1].focus()}else if(!e.shiftKey&&i===f.length-1){e.preventDefault();f[0].focus()}}});\n  const moHide=()=>{clearTimeout(tt);const had=toast.contains(document.activeElement);toast.hidden=true;if(had)moOpen.focus()};\n  $('#mo-del').addEventListener('click',()=>{ov.hidden=true;moDlg.removeAttribute('aria-modal');toast.hidden=false;$('#mo-undo').focus();clearTimeout(tt);tt=setTimeout(moHide,10000)});\n  $('#mo-undo').addEventListener('click',moHide);\n})();"
    }
   },
   {
@@ -1758,6 +1946,8 @@
    "description": "Tricks that push people into choices they didn't intend: fake timers, pre-ticked add-ons, fees revealed late, and guilt-trip opt-out links. Know them so you never ship them.",
    "goodFor": "Spotting and removing them in design reviews",
    "watchOut": "Ever shipping them; they break trust and often the law",
+   "limits": null,
+   "alsoCalled": null,
    "basedOn": "FTC, Bringing Dark Patterns to Light (2022)",
    "browserSupport": "Works in all major browsers (Baseline Widely available): every web feature checked in this code is supported.",
    "webFeatures": [],
@@ -1773,17 +1963,21 @@
    "title": "Inline form validation",
    "section": "interaction",
    "sectionName": "Components and UX patterns",
-   "description": "Fields check themselves as you type and say exactly how to fix the problem, with a live password strength meter.",
+   "description": "A field is checked when you leave it, then again as you type once it shows an error. Each message says how to fix the problem. Create account stays enabled: it checks both fields, lists the problems at the top and moves focus there, as in the Error summary on submit card.",
    "goodFor": "Sign-up, checkout, any important form",
    "watchOut": "Showing errors before someone finishes typing",
+   "limits": null,
+   "alsoCalled": null,
    "seenIn": "Stripe checkout, Google account sign-up",
    "browserSupport": "Works in all major browsers (Baseline Widely available): every web feature checked in this code is supported.",
-   "webFeatures": [],
-   "prompt": "Build this UI pattern for my app: Inline form validation.\n\nWhat it is: Fields check themselves as you type and say exactly how to fix the problem, with a live password strength meter.\nGood for: Sign-up, checkout, any important form.\nWatch out: Showing errors before someone finishes typing.\nSeen in: Stripe checkout, Google account sign-up\nBrowser support: Works in all major browsers (Baseline Widely available): every web feature checked in this code is supported.\n\nRequirements:\n1. Match my existing stack, components and design tokens. If I have none, use semantic HTML, CSS and a little vanilla JavaScript.\n2. Every control must work with the keyboard and show a visible focus ring.\n3. Keep text contrast at WCAG AA or better (4.5:1 for body text, 3:1 for large text and icons).\n4. Respect prefers-reduced-motion and keep any motion calm and short.\n5. Make it work from 320px wide up to large desktops with no sideways scrolling.\n6. Use realistic content instead of lorem ipsum, and do not add features I did not ask for.\n7. Target browsers: use web features that are Baseline Widely available; if you use newer ones (see Browser support), add a fallback.\n\nUse the kindofui reference code below for the look and behaviour. Adapt it to my project instead of pasting it as is.",
+   "webFeatures": [
+    "focus-visible"
+   ],
+   "prompt": "Build this UI pattern for my app: Inline form validation.\n\nWhat it is: A field is checked when you leave it, then again as you type once it shows an error. Each message says how to fix the problem. Create account stays enabled: it checks both fields, lists the problems at the top and moves focus there, as in the Error summary on submit card.\nGood for: Sign-up, checkout, any important form.\nWatch out: Showing errors before someone finishes typing.\nSeen in: Stripe checkout, Google account sign-up\nBrowser support: Works in all major browsers (Baseline Widely available): every web feature checked in this code is supported.\n\nRequirements:\n1. Match my existing stack, components and design tokens. If I have none, use semantic HTML, CSS and a little vanilla JavaScript.\n2. Every control must work with the keyboard and show a visible focus ring.\n3. Keep text contrast at WCAG AA or better (4.5:1 for body text, 3:1 for large text and icons).\n4. Respect prefers-reduced-motion and keep any motion calm and short.\n5. Make it work from 320px wide up to large desktops with no sideways scrolling.\n6. Use realistic content instead of lorem ipsum, and do not add features I did not ask for.\n7. Target browsers: use web features that are Baseline Widely available; if you use newer ones (see Browser support), add a fallback.\n\nUse the kindofui reference code below for the look and behaviour. Adapt it to my project instead of pasting it as is.",
    "code": {
-    "html": "<div class=\"stage s-val\">\n    <form id=\"val\" novalidate=\"\">\n      <label for=\"v-email\">Email</label><input id=\"v-email\" type=\"email\" value=\"neha@brewly\" autocomplete=\"off\"><span class=\"msg\" id=\"v-em\"></span>\n      <label for=\"v-pw\">Password</label><input id=\"v-pw\" type=\"password\" value=\"Coffee1\" autocomplete=\"off\"><div class=\"mt\"><i id=\"v-bar\"></i></div><span class=\"msg\" id=\"v-pm\"></span>\n      <button type=\"submit\">Create account</button>\n    </form>\n  </div>\n",
-    "css": ":root { --body: \"Figtree\",system-ui,sans-serif; }\n/* fonts used (all on Google Fonts): Figtree */\n/* base styles the site gives every demo (scoped to this demo) */\n.s-val, .s-val *, .s-val *::before, .s-val *::after { box-sizing: border-box; }\n.s-val { position: relative; height: 290px; border-bottom: 1px solid transparent; overflow: hidden; font: 15px/1.55 system-ui, sans-serif; color: #1f2430; color-scheme: light; }\n.s-val button { font: inherit; cursor: pointer; }\n.s-val { background: #fff; color: #1f2430; padding: 14px 20px; font-size: 12px; overflow: auto; }\n.s-val form { display: grid; gap: 4px; }\n.s-val label { font-weight: 600; margin-top: 4px; }\n.s-val input { border: 1.5px solid #cfd5dd; border-radius: 7px; padding: 8px 10px; font: 13px var(--body); color: #1f2430; }\n.s-val input.bad { border-color: #dc2626; background: #fef2f2; }\n.s-val input.ok { border-color: #16a34a; }\n.s-val .msg { font-size: 11px; min-height: 15px; }\n.s-val .msg.bad { color: #dc2626; }\n.s-val .msg.ok { color: #16a34a; }\n.s-val .mt { height: 5px; background: #eceef2; border-radius: 3px; overflow: hidden; }\n.s-val .mt i { display: block; height: 100%; width: 0; transition: width .2s,background .2s; }\n.s-val button { margin-top: 6px; border: 0; background: #3557e0; color: #fff; border-radius: 7px; padding: 9px; font-weight: 600; }\n.s-val button:disabled { background: #a9b6ec; cursor: not-allowed; }\n",
-    "js": "(() => {\n  const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];\n\n  // inline validation\n  (() => { const e = $('#v-email'), p = $('#v-pw'), em = $('#v-em'), pm = $('#v-pm'), bar = $('#v-bar'), btn = $('#val button'); if (!e) return;\n    const set = (inp, msg, ok, t) => { inp.classList.toggle('bad', !ok); inp.classList.toggle('ok', ok); msg.className = 'msg ' + (ok ? 'ok' : 'bad'); msg.textContent = t; };\n    const ve = () => { const v = e.value.trim();\n      if (!v) { set(e, em, false, 'Enter your email address.'); return false; }\n      if (!/^[^@\\s]+@[^@\\s]+$/.test(v)) { set(e, em, false, 'An email needs an @, like name@example.com.'); return false; }\n      if (!/^[^@\\s]+@[^@\\s]+\\.[a-z]{2,}$/i.test(v)) { set(e, em, false, 'Add a domain ending, like .com or .in.'); return false; }\n      set(e, em, true, 'Looks good.'); return true; };\n    const vp = () => { const v = p.value; let s = 0; if (v.length >= 8) s++; if (/\\d/.test(v)) s++; if (/[A-Z]/.test(v)) s++; if (/[^A-Za-z0-9]/.test(v)) s++;\n      bar.style.width = (s * 25 || 6) + '%'; bar.style.background = ['#dc2626', '#f97316', '#eab308', '#22c55e', '#16a34a'][s];\n      const miss = []; if (v.length < 8) miss.push(`${8 - v.length} more character${8 - v.length > 1 ? 's' : ''}`); if (!/\\d/.test(v)) miss.push('a number');\n      const ok = !miss.length; set(p, pm, ok, ok ? (s >= 4 ? 'Strong password.' : 'Good. A symbol or capital letter makes it stronger.') : 'Add ' + miss.join(' and ') + '.'); return ok; };\n    const all = () => { const a = ve(), b = vp(); btn.disabled = !(a && b); };\n    e.addEventListener('input', all); p.addEventListener('input', all);\n    $('#val').addEventListener('submit', ev => { ev.preventDefault(); btn.textContent = 'Account created ✓'; }); all();\n  })();\n})();"
+    "html": "<div class=\"stage s-val\">\n    <form id=\"val\" novalidate=\"\">\n      <div class=\"sum\" id=\"v-sum\" role=\"alert\" tabindex=\"-1\" hidden=\"\"><b>There is a problem</b><ul></ul></div>\n      <label for=\"v-email\">Email</label><input id=\"v-email\" type=\"email\" value=\"neha@brewly\" autocomplete=\"off\" aria-describedby=\"v-em\"><span class=\"msg\" id=\"v-em\"></span>\n      <label for=\"v-pw\">Password</label><input id=\"v-pw\" type=\"password\" value=\"Coffee1\" autocomplete=\"off\" aria-describedby=\"v-pm\"><div class=\"mt\" aria-hidden=\"true\"><i id=\"v-bar\"></i></div><span class=\"msg\" id=\"v-pm\"></span>\n      <button type=\"submit\">Create account</button><span class=\"msg ok\" id=\"v-done\" role=\"status\"></span>\n    </form>\n  </div>\n",
+    "css": ":root { --body: \"Figtree\",system-ui,sans-serif; }\n/* fonts used (all on Google Fonts): Figtree */\n/* base styles the site gives every demo (scoped to this demo) */\n.s-val, .s-val *, .s-val *::before, .s-val *::after { box-sizing: border-box; }\n.s-val { position: relative; height: 290px; border-bottom: 1px solid transparent; overflow: hidden; font: 15px/1.55 system-ui, sans-serif; color: #1f2430; color-scheme: light; }\n.s-val button { font: inherit; cursor: pointer; }\n[hidden] { display: none !important; }\n.s-val { background: #fff; color: #1f2430; padding: 14px 20px; font-size: 12px; overflow: auto; }\n.s-val form { display: grid; gap: 4px; }\n.s-val label { font-weight: 600; margin-top: 4px; }\n.s-val input { border: 1.5px solid #cfd5dd; border-radius: 7px; padding: 8px 10px; font: 13px var(--body); color: #1f2430; }\n.s-val input.bad { border-color: #c2352b; border-width: 2px; }\n.s-val input.ok { border-color: #16a34a; }\n.s-val .msg { font-size: 11px; min-height: 15px; }\n.s-val .msg.bad { color: #b3261e; }\n.s-val .msg.ok { color: #15803d; }\n.s-val :focus-visible { outline-color: #3557e0; }\n.s-val .vh { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }\n.s-val .sum { border: 2px solid #c2352b; border-radius: 6px; padding: 6px 9px; margin-bottom: 2px; outline: none; }\n.s-val .sum:focus { box-shadow: 0 0 0 3px #f2c94c; }\n.s-val .sum b { display: block; font-size: 12px; }\n.s-val .sum ul { margin: 2px 0 0; padding: 0; list-style: none; }\n.s-val .sum a { color: #b3261e; font-size: 11.5px; }\n.s-val .mt { height: 5px; background: #eceef2; border-radius: 3px; overflow: hidden; }\n.s-val .mt i { display: block; height: 100%; width: 0; transition: width .2s,background .2s; }\n.s-val button { margin-top: 6px; border: 0; background: #3557e0; color: #fff; border-radius: 7px; padding: 9px; font-weight: 600; }\n",
+    "js": "(() => {\n  const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];\n\n  // inline validation: no errors on load; a field is checked when it loses focus, re-checked as you type once it shows an error; Submit stays enabled, checks both and moves focus to a summary\n  (() => { const e = $('#v-email'), p = $('#v-pw'), em = $('#v-em'), pm = $('#v-pm'), bar = $('#v-bar'), sum = $('#v-sum'), done = $('#v-done'); if (!e) return;\n    const set = (inp, msg, err, ok) => { inp.classList.toggle('bad', !!err); inp.classList.toggle('ok', !err);\n      if (err) inp.setAttribute('aria-invalid', 'true'); else inp.removeAttribute('aria-invalid');\n      msg.className = 'msg ' + (err ? 'bad' : 'ok'); msg.textContent = err || ok; if (err) msg.insertAdjacentHTML('afterbegin', '<span class=\"vh\">Error: </span>'); };\n    const ve = () => { const v = e.value.trim();\n      const err = !v ? 'Enter your email address.' : !/^[^@\\s]+@[^@\\s]+$/.test(v) ? 'Email needs an @, like name@example.com.'\n        : !/^[^@\\s]+@[^@\\s]+\\.[a-z]{2,}$/i.test(v) ? 'Email needs an ending, like .com or .in.' : '';\n      set(e, em, err, 'Looks good.'); return err; };\n    const meter = () => { const v = p.value; let s = 0; if (v.length >= 8) s++; if (/\\d/.test(v)) s++; if (/[A-Z]/.test(v)) s++; if (/[^A-Za-z0-9]/.test(v)) s++;\n      bar.style.width = (s * 25 || 6) + '%'; bar.style.background = ['#dc2626', '#f97316', '#eab308', '#22c55e', '#16a34a'][s]; return s; };\n    const vp = () => { const v = p.value, s = meter(), miss = [];\n      if (v.length < 8) miss.push(`${8 - v.length} more character${8 - v.length > 1 ? 's' : ''}`); if (!/\\d/.test(v)) miss.push('a number');\n      const err = miss.length ? 'Password needs ' + miss.join(' and ') + '.' : '';\n      set(p, pm, err, s >= 4 ? 'Strong password.' : 'Good. A symbol or capital letter makes it stronger.'); return err; };\n    const fields = [[e, ve, em], [p, vp, pm]];\n    const fixed = i => { const li = $(`li[data-f=\"${i.id}\"]`, sum); if (li && !i.getAttribute('aria-invalid')) li.remove(); if (!$('li', sum)) sum.hidden = true; };\n    fields.forEach(([i, check]) => {\n      i.addEventListener('blur', () => { check(); fixed(i); });\n      i.addEventListener('input', () => { done.textContent = ''; if (i === p) meter(); if (!i.getAttribute('aria-invalid')) return; check(); fixed(i); });\n    });\n    $('#val').addEventListener('submit', ev => { ev.preventDefault(); fields.forEach(([, check]) => check());\n      const bad = fields.filter(([i]) => i.getAttribute('aria-invalid'));\n      if (!bad.length) { sum.hidden = true; done.textContent = 'Account created.'; return; }\n      $('ul', sum).innerHTML = bad.map(([i, , m]) => `<li data-f=\"${i.id}\"><a href=\"#${i.id}\">${m.textContent.replace(/^Error: /, '')}</a></li>`).join('');\n      done.textContent = ''; sum.hidden = false; sum.focus(); });\n    sum.addEventListener('click', ev => { const a = ev.target.closest('a'); if (!a) return; ev.preventDefault(); $(a.getAttribute('href')).focus(); });\n    meter();\n  })();\n})();"
    }
   },
   {
@@ -1794,6 +1988,8 @@
    "description": "Checkboxes narrow a list by several attributes at once, with a live result count and removable filter chips. Tick some filters.",
    "goodFor": "Large catalogs and search results",
    "watchOut": "Small lists that fit on one screen",
+   "limits": null,
+   "alsoCalled": null,
    "seenIn": "Amazon, Flipkart, Myntra, Airbnb",
    "browserSupport": "Works in all major browsers (Baseline Widely available): every web feature checked in this code is supported.",
    "webFeatures": [],
@@ -1812,10 +2008,12 @@
    "description": "Suggestions appear as you type, with the matching letters highlighted and keyboard support.",
    "goodFor": "Cities, addresses, products, people",
    "watchOut": "Fields with few options; use a select",
+   "limits": null,
+   "alsoCalled": "typeahead, combobox",
    "seenIn": "Google Maps, food delivery address fields, Uber",
    "browserSupport": "Works in all major browsers (Baseline Widely available): every web feature checked in this code is supported.",
    "webFeatures": [],
-   "prompt": "Build this UI pattern for my app: Autocomplete.\n\nWhat it is: Suggestions appear as you type, with the matching letters highlighted and keyboard support.\nGood for: Cities, addresses, products, people.\nWatch out: Fields with few options; use a select.\nSeen in: Google Maps, food delivery address fields, Uber\nBrowser support: Works in all major browsers (Baseline Widely available): every web feature checked in this code is supported.\n\nRequirements:\n1. Match my existing stack, components and design tokens. If I have none, use semantic HTML, CSS and a little vanilla JavaScript.\n2. Every control must work with the keyboard and show a visible focus ring.\n3. Keep text contrast at WCAG AA or better (4.5:1 for body text, 3:1 for large text and icons).\n4. Respect prefers-reduced-motion and keep any motion calm and short.\n5. Make it work from 320px wide up to large desktops with no sideways scrolling.\n6. Use realistic content instead of lorem ipsum, and do not add features I did not ask for.\n7. Target browsers: use web features that are Baseline Widely available; if you use newer ones (see Browser support), add a fallback.\n\nUse the kindofui reference code below for the look and behaviour. Adapt it to my project instead of pasting it as is.",
+   "prompt": "Build this UI pattern for my app: Autocomplete.\n\nWhat it is: Suggestions appear as you type, with the matching letters highlighted and keyboard support.\nAlso called: typeahead, combobox\nGood for: Cities, addresses, products, people.\nWatch out: Fields with few options; use a select.\nSeen in: Google Maps, food delivery address fields, Uber\nBrowser support: Works in all major browsers (Baseline Widely available): every web feature checked in this code is supported.\n\nRequirements:\n1. Match my existing stack, components and design tokens. If I have none, use semantic HTML, CSS and a little vanilla JavaScript.\n2. Every control must work with the keyboard and show a visible focus ring.\n3. Keep text contrast at WCAG AA or better (4.5:1 for body text, 3:1 for large text and icons).\n4. Respect prefers-reduced-motion and keep any motion calm and short.\n5. Make it work from 320px wide up to large desktops with no sideways scrolling.\n6. Use realistic content instead of lorem ipsum, and do not add features I did not ask for.\n7. Target browsers: use web features that are Baseline Widely available; if you use newer ones (see Browser support), add a fallback.\n\nUse the kindofui reference code below for the look and behaviour. Adapt it to my project instead of pasting it as is.",
    "code": {
     "html": "<div class=\"stage s-ac\"><label for=\"ac-in\">Deliver to city</label><div><input id=\"ac-in\" value=\"Ba\" autocomplete=\"off\" role=\"combobox\" aria-expanded=\"true\" aria-controls=\"ac-list\" aria-autocomplete=\"list\"><ul id=\"ac-list\" role=\"listbox\" aria-label=\"City suggestions\"></ul></div><small>Type to search · ↑ ↓ to move · Enter to pick</small></div>\n",
     "css": ":root { --body: \"Figtree\",system-ui,sans-serif; }\n/* fonts used (all on Google Fonts): Figtree */\n/* base styles the site gives every demo (scoped to this demo) */\n.s-ac, .s-ac *, .s-ac *::before, .s-ac *::after { box-sizing: border-box; }\n.s-ac { position: relative; height: 290px; border-bottom: 1px solid transparent; overflow: hidden; font: 15px/1.55 system-ui, sans-serif; color: #1f2430; color-scheme: light; }\n.s-ac button { font: inherit; cursor: pointer; }\n.s-ac { background: #fff; color: #1f2430; padding: 20px; display: grid; gap: 6px; align-content: start; font-size: 12px; }\n.s-ac label { font-weight: 600; }\n.s-ac input { width: 100%; border: 1.5px solid #3557e0; border-radius: 8px; padding: 9px 11px; font: 13px var(--body); box-shadow: 0 0 0 3px rgba(53,87,224,.15); outline: none; color: #1f2430; }\n.s-ac ul { list-style: none; margin: 4px 0 0; padding: 4px; border: 1px solid #e3e6ec; border-radius: 8px; box-shadow: 0 10px 24px rgba(0,0,0,.1); max-height: 150px; overflow: auto; background: #fff; }\n.s-ac li { padding: 6px 8px; border-radius: 5px; cursor: pointer; display: flex; justify-content: space-between; gap: 8px; }\n.s-ac li b { font-weight: 400; }\n.s-ac li span { color: #999; font-size: 10px; }\n.s-ac li.on,.s-ac li:hover { background: #eef1ff; }\n.s-ac mark { background: none; color: #3557e0; font-weight: 700; }\n.s-ac small { color: #888; }\n",
@@ -1830,13 +2028,15 @@
    "description": "Rows of records with a sticky header.",
    "goodFor": "Comparing many records across columns",
    "watchOut": "Phones; switch to cards or a list",
+   "limits": null,
+   "alsoCalled": "data grid",
    "seenIn": "Google Sheets, Airtable, admin panels, analytics tools",
    "browserSupport": "Works in all major browsers (Baseline Widely available): every web feature checked in this code is supported.",
    "webFeatures": [
     "sticky-positioning",
     "focus-visible"
    ],
-   "prompt": "Build this UI pattern for my app: Sortable data table.\n\nWhat it is: Rows of records with a sticky header.\nGood for: Comparing many records across columns.\nWatch out: Phones; switch to cards or a list.\nSeen in: Google Sheets, Airtable, admin panels, analytics tools\nBrowser support: Works in all major browsers (Baseline Widely available): every web feature checked in this code is supported.\n\nRequirements:\n1. Match my existing stack, components and design tokens. If I have none, use semantic HTML, CSS and a little vanilla JavaScript.\n2. Every control must work with the keyboard and show a visible focus ring.\n3. Keep text contrast at WCAG AA or better (4.5:1 for body text, 3:1 for large text and icons).\n4. Respect prefers-reduced-motion and keep any motion calm and short.\n5. Make it work from 320px wide up to large desktops with no sideways scrolling.\n6. Use realistic content instead of lorem ipsum, and do not add features I did not ask for.\n7. Target browsers: use web features that are Baseline Widely available; if you use newer ones (see Browser support), add a fallback.\n\nUse the kindofui reference code below for the look and behaviour. Adapt it to my project instead of pasting it as is.",
+   "prompt": "Build this UI pattern for my app: Sortable data table.\n\nWhat it is: Rows of records with a sticky header.\nAlso called: data grid\nGood for: Comparing many records across columns.\nWatch out: Phones; switch to cards or a list.\nSeen in: Google Sheets, Airtable, admin panels, analytics tools\nBrowser support: Works in all major browsers (Baseline Widely available): every web feature checked in this code is supported.\n\nRequirements:\n1. Match my existing stack, components and design tokens. If I have none, use semantic HTML, CSS and a little vanilla JavaScript.\n2. Every control must work with the keyboard and show a visible focus ring.\n3. Keep text contrast at WCAG AA or better (4.5:1 for body text, 3:1 for large text and icons).\n4. Respect prefers-reduced-motion and keep any motion calm and short.\n5. Make it work from 320px wide up to large desktops with no sideways scrolling.\n6. Use realistic content instead of lorem ipsum, and do not add features I did not ask for.\n7. Target browsers: use web features that are Baseline Widely available; if you use newer ones (see Browser support), add a fallback.\n\nUse the kindofui reference code below for the look and behaviour. Adapt it to my project instead of pasting it as is.",
    "code": {
     "html": "<div class=\"stage s-tbl\"><div class=\"wrap2\"><table id=\"tbl\"><thead><tr><th><button>Name</button></th><th><button>Team</button></th><th class=\"n\"><button>Tasks</button></th><th class=\"n\"><button>On time</button></th></tr></thead><tbody></tbody></table></div></div>\n",
     "css": "/* base styles the site gives every demo (scoped to this demo) */\n.s-tbl, .s-tbl *, .s-tbl *::before, .s-tbl *::after { box-sizing: border-box; }\n.s-tbl { position: relative; height: 290px; border-bottom: 1px solid transparent; overflow: hidden; font: 15px/1.55 system-ui, sans-serif; color: #1f2430; color-scheme: light; }\n.s-tbl button { font: inherit; cursor: pointer; }\n.s-tbl { background: #fff; color: #1f2430; padding: 12px; font-size: 12px; }\n.s-tbl .wrap2 { overflow: auto; height: 100%; border: 1px solid #e9ebf0; border-radius: 8px; }\n.s-tbl table { border-collapse: collapse; width: 100%; font-variant-numeric: tabular-nums; }\n.s-tbl th { position: sticky; top: 0; background: #f7f8fa; text-align: left; border-bottom: 1px solid #e9ebf0; padding: 0; }\n.s-tbl th button { all: unset; cursor: pointer; display: block; padding: 8px 10px; font-weight: 600; font-size: 11px; width: 100%; box-sizing: border-box; }\n.s-tbl th button:focus-visible { outline: 2px solid #3557e0; outline-offset: -2px; }\n.s-tbl th.n,.s-tbl td.n { text-align: right; }\n.s-tbl th[aria-sort=\"ascending\"] button::after { content: \" ▲\"; color: #3557e0; }\n.s-tbl th[aria-sort=\"descending\"] button::after { content: \" ▼\"; color: #3557e0; }\n.s-tbl td { padding: 7px 10px; border-bottom: 1px solid #f1f2f5; white-space: nowrap; }\n.s-tbl tr:hover td { background: #fafbff; }\n",
@@ -1851,6 +2051,8 @@
    "description": "Grab a handle and drag items into a new order. Numbers update as you drop.",
    "goodFor": "Reordering, kanban, file upload",
    "watchOut": "Being the only way to reorder; add keyboard options",
+   "limits": null,
+   "alsoCalled": null,
    "seenIn": "Spotify playlists, Trello, Notion blocks",
    "browserSupport": "Works in all major browsers (Baseline Widely available): every web feature checked in this code is supported.",
    "webFeatures": [
@@ -1871,6 +2073,8 @@
    "description": "The change shows up instantly while it saves in the background, and only asks you to retry if saving fails.",
    "goodFor": "Likes, messages, small edits that rarely fail",
    "watchOut": "Payments and actions that must be confirmed",
+   "limits": null,
+   "alsoCalled": null,
    "seenIn": "WhatsApp messages, Instagram likes, Linear, Todoist",
    "browserSupport": "Works in all major browsers (Baseline Widely available): every web feature checked in this code is supported.",
    "webFeatures": [],
@@ -1889,6 +2093,8 @@
    "description": "A bell with an unread count opens a panel of recent activity. Unread items are tinted and dotted.",
    "goodFor": "Updates people need to act on",
    "watchOut": "Marketing noise; respect quiet hours",
+   "limits": null,
+   "alsoCalled": null,
    "seenIn": "GitHub, LinkedIn, Slack, Figma",
    "browserSupport": "Works in all major browsers (Baseline Widely available): every web feature checked in this code is supported.",
    "webFeatures": [],
@@ -1907,6 +2113,8 @@
    "description": "A tooltip is a short label that appears on hover or focus. A popover is a small panel you open on click and can interact with.",
    "goodFor": "Labels for icon buttons and short hints",
    "watchOut": "Essential info, or touch-only screens",
+   "limits": null,
+   "alsoCalled": null,
    "seenIn": "Figma toolbar, Google Docs, Notion share menu",
    "browserSupport": "Works in all major browsers (Baseline Widely available): every web feature checked in this code is supported.",
    "webFeatures": [],
@@ -1925,10 +2133,12 @@
    "description": "Drag a list down past the top and let go to load new items, with a spinner while it works.",
    "goodFor": "Feeds and inboxes on mobile",
    "watchOut": "Desktop, or content that updates by itself",
+   "limits": null,
+   "alsoCalled": "swipe to refresh",
    "seenIn": "Instagram, Gmail mobile, X, most feeds",
    "browserSupport": "Works in all major browsers (Baseline Widely available): every web feature checked in this code is supported.",
    "webFeatures": [],
-   "prompt": "Build this UI pattern for my app: Pull to refresh.\n\nWhat it is: Drag a list down past the top and let go to load new items, with a spinner while it works.\nGood for: Feeds and inboxes on mobile.\nWatch out: Desktop, or content that updates by itself.\nSeen in: Instagram, Gmail mobile, X, most feeds\nBrowser support: Works in all major browsers (Baseline Widely available): every web feature checked in this code is supported.\n\nRequirements:\n1. Match my existing stack, components and design tokens. If I have none, use semantic HTML, CSS and a little vanilla JavaScript.\n2. Every control must work with the keyboard and show a visible focus ring.\n3. Keep text contrast at WCAG AA or better (4.5:1 for body text, 3:1 for large text and icons).\n4. Respect prefers-reduced-motion and keep any motion calm and short.\n5. Make it work from 320px wide up to large desktops with no sideways scrolling.\n6. Use realistic content instead of lorem ipsum, and do not add features I did not ask for.\n7. Target browsers: use web features that are Baseline Widely available; if you use newer ones (see Browser support), add a fallback.\n\nUse the kindofui reference code below for the look and behaviour. Adapt it to my project instead of pasting it as is.",
+   "prompt": "Build this UI pattern for my app: Pull to refresh.\n\nWhat it is: Drag a list down past the top and let go to load new items, with a spinner while it works.\nAlso called: swipe to refresh\nGood for: Feeds and inboxes on mobile.\nWatch out: Desktop, or content that updates by itself.\nSeen in: Instagram, Gmail mobile, X, most feeds\nBrowser support: Works in all major browsers (Baseline Widely available): every web feature checked in this code is supported.\n\nRequirements:\n1. Match my existing stack, components and design tokens. If I have none, use semantic HTML, CSS and a little vanilla JavaScript.\n2. Every control must work with the keyboard and show a visible focus ring.\n3. Keep text contrast at WCAG AA or better (4.5:1 for body text, 3:1 for large text and icons).\n4. Respect prefers-reduced-motion and keep any motion calm and short.\n5. Make it work from 320px wide up to large desktops with no sideways scrolling.\n6. Use realistic content instead of lorem ipsum, and do not add features I did not ask for.\n7. Target browsers: use web features that are Baseline Widely available; if you use newer ones (see Browser support), add a fallback.\n\nUse the kindofui reference code below for the look and behaviour. Adapt it to my project instead of pasting it as is.",
    "code": {
     "html": "<div class=\"stage s-ptr center\">\n    <div class=\"phone\"><div class=\"ind\" id=\"ptr-i\"><span class=\"spin\"></span></div>\n      <div class=\"lst\" id=\"ptr-l\"><div class=\"hd2\">Inbox</div><div class=\"it4\"><b>Priya</b><span>Lunch tomorrow?</span></div><div class=\"it4\"><b>Bank</b><span>Statement for October</span></div><div class=\"it4\"><b>Kabir</b><span>Slides attached</span></div><div class=\"it4\"><b>Delivery</b><span>Arriving today</span></div></div>\n    </div>\n    <small class=\"hint\">drag the list down</small>\n  </div>\n",
     "css": ":root { --display: \"Bricolage Grotesque\",system-ui,sans-serif; --mono: \"JetBrains Mono\",ui-monospace,monospace; }\n/* fonts used (all on Google Fonts): Bricolage Grotesque, JetBrains Mono */\n/* base styles the site gives every demo (scoped to this demo) */\n.s-ptr, .s-ptr *, .s-ptr *::before, .s-ptr *::after { box-sizing: border-box; }\n.s-ptr { position: relative; height: 290px; border-bottom: 1px solid transparent; overflow: hidden; font: 15px/1.55 system-ui, sans-serif; color: #1f2430; color-scheme: light; }\n.s-ptr button { font: inherit; cursor: pointer; }\n.center { display: grid; place-items: center; }\n.phone { width: 172px; height: 262px; border-radius: 26px; border: 6px solid #1b1d22; background: #fff; position: relative; overflow: hidden; color: #1b1d22; font-size: 11px; }\n.s-ptr { background: #e9ecf1; }\n.s-ptr .ind { position: absolute; top: 8px; left: 50%; margin-left: -14px; width: 28px; height: 28px; border-radius: 50%; background: #fff; box-shadow: 0 2px 6px rgba(0,0,0,.2); display: grid; place-items: center; transform: translateY(-50px); z-index: 2; }\n.s-ptr .spin { width: 14px; height: 14px; border-radius: 50%; border: 2px solid #3557e0; border-right-color: transparent; }\n.s-ptr .ind.go .spin { animation: spin .7s linear infinite; }\n.s-ptr .lst { touch-action: pan-y; cursor: grab; background: #fff; position: absolute; inset: 0; user-select: none; -webkit-user-select: none; }\n.s-ptr .hd2 { padding: 10px 12px; font: 700 15px var(--display); }\n.s-ptr .it4 { padding: 7px 12px; border-bottom: 1px solid #f1f2f5; display: grid; }\n.s-ptr .it4 span { color: #777; font-size: 10px; }\n.s-ptr .it4.new { background: #eef1ff; }\n.s-ptr .hint { position: absolute; right: 10px; bottom: 10px; max-width: 72px; font: 10px/1.3 var(--mono); color: #555; text-align: right; }\n@keyframes spin {\n  to{transform:rotate(1turn)}\n}\n",
@@ -1943,6 +2153,8 @@
    "description": "Images load only when they scroll into view, starting as a blurry preview and sharpening when ready.",
    "goodFor": "Long image galleries and feeds",
    "watchOut": "Images in the first screen; load those at once",
+   "limits": null,
+   "alsoCalled": null,
    "seenIn": "Pinterest, Medium, Unsplash",
    "browserSupport": "Works in all major browsers (Baseline Widely available): every web feature checked in this code is supported.",
    "webFeatures": [
@@ -1963,6 +2175,8 @@
    "description": "Good errors say what happened and how to fix it: a plain 404, an offline notice, an inline field error and a failed-payment message with a way to retry.",
    "goodFor": "Explaining what went wrong and how to fix it",
    "watchOut": "Blaming the user, or \"Something went wrong\"",
+   "limits": null,
+   "alsoCalled": null,
    "seenIn": "GitHub 404, Stripe form errors, Gmail offline banner",
    "browserSupport": "Works in all major browsers (Baseline Widely available): every web feature checked in this code is supported.",
    "webFeatures": [],
@@ -1981,6 +2195,8 @@
    "description": "Spinners for short unknown waits, progress bars and rings when you know how far along it is, and buttons that show they're working.",
    "goodFor": "Showing that work is happening",
    "watchOut": "Spinners for long tasks; show real progress",
+   "limits": null,
+   "alsoCalled": null,
    "seenIn": "Google Drive uploads, YouTube, every form submit",
    "browserSupport": "Works in all major browsers (Baseline Widely available): every web feature checked in this code is supported.",
    "webFeatures": [
@@ -2001,6 +2217,8 @@
    "description": "One-time code boxes that jump to the next box as you type and accept a pasted code, plus passwordless options.",
    "goodFor": "Sign-in and two-step verification",
    "watchOut": "Blocking paste in code fields",
+   "limits": null,
+   "alsoCalled": null,
    "seenIn": "banking apps, WhatsApp, Google 2-step verification",
    "browserSupport": "Works in all major browsers (Baseline Widely available): every web feature checked in this code is supported.",
    "webFeatures": [],
@@ -2019,6 +2237,8 @@
    "description": "Preferences grouped under clear headings, with switches that act right away and risky actions set apart in a danger zone.",
    "goodFor": "Preferences people change rarely",
    "watchOut": "Hiding core features in settings",
+   "limits": null,
+   "alsoCalled": null,
    "seenIn": "GitHub, Slack, iOS Settings",
    "browserSupport": "Works in all major browsers (Baseline Widely available): every web feature checked in this code is supported.",
    "webFeatures": [],
@@ -2037,6 +2257,8 @@
    "description": "An average score, a breakdown bar for each star level, and a star input that previews on hover.",
    "goodFor": "Product reviews and quick feedback",
    "watchOut": "Asking before people have used it",
+   "limits": null,
+   "alsoCalled": null,
    "seenIn": "Amazon, Google Play, Flipkart, App Store",
    "browserSupport": "Works in all major browsers (Baseline Widely available): every web feature checked in this code is supported.",
    "webFeatures": [],
@@ -2055,6 +2277,8 @@
    "description": "See who else is here: avatar stack, named cursors, other people's selections and typing carets, all updating live.",
    "goodFor": "Docs, design tools, whiteboards",
    "watchOut": "Single-user tools where presence is noise",
+   "limits": null,
+   "alsoCalled": null,
    "seenIn": "Figma, Google Docs, Miro, Notion",
    "browserSupport": "Works in all major browsers (Baseline Widely available): every web feature checked in this code is supported.",
    "webFeatures": [],
@@ -2073,6 +2297,8 @@
    "description": "A roomy input that grows with your text, holds attachments, shows the model or mode, and only enables Send when there's something to send. Enter sends, Shift+Enter adds a line.",
    "goodFor": "Any AI chat or generation feature",
    "watchOut": "Hiding attachments or options people need",
+   "limits": null,
+   "alsoCalled": null,
    "seenIn": "Claude, ChatGPT, Gemini",
    "browserSupport": "Works in all major browsers (Baseline Widely available): every web feature checked in this code is supported.",
    "webFeatures": [],
@@ -2091,6 +2317,8 @@
    "description": "The answer appears word by word so people can start reading at once, with a Stop button while it writes.",
    "goodFor": "Long AI answers, so reading starts at once",
    "watchOut": "Very short answers",
+   "limits": null,
+   "alsoCalled": null,
    "seenIn": "Claude, ChatGPT, Perplexity",
    "browserSupport": "Works in all major browsers (Baseline Widely available): every web feature checked in this code is supported.",
    "webFeatures": [],
@@ -2109,6 +2337,8 @@
    "description": "Starter cards on an empty screen show what the AI can do and fill the input in one tap.",
    "goodFor": "Empty AI screens and first-time users",
    "watchOut": "Generic prompts unrelated to the user",
+   "limits": null,
+   "alsoCalled": null,
    "seenIn": "Claude, ChatGPT, Microsoft Copilot",
    "browserSupport": "Works in all major browsers (Baseline Widely available): every web feature checked in this code is supported.",
    "webFeatures": [],
@@ -2127,6 +2357,8 @@
    "description": "Numbered markers link each claim to its source, with a preview card so people can check the answer.",
    "goodFor": "AI answers, research, fact-based content",
    "watchOut": "Links that do not actually back the claim",
+   "limits": null,
+   "alsoCalled": null,
    "seenIn": "Perplexity, Claude with web search, Google AI Overviews",
    "browserSupport": "Works in all major browsers (Baseline Widely available): every web feature checked in this code is supported.",
    "webFeatures": [],
@@ -2145,6 +2377,8 @@
    "description": "A mic button with a live waveform and transcript, so people can see they're being heard. This demo simulates speech; it doesn't use your microphone.",
    "goodFor": "Hands-busy moments: driving, cooking, accessibility",
    "watchOut": "Noisy places or private information",
+   "limits": null,
+   "alsoCalled": null,
    "seenIn": "Siri, Google Assistant, ChatGPT voice",
    "browserSupport": "Works in all major browsers (Baseline Widely available): every web feature checked in this code is supported.",
    "webFeatures": [],
@@ -2163,6 +2397,8 @@
    "description": "The bigger and closer a target is, the faster people can hit it.",
    "goodFor": "Sizing and placing primary buttons and touch targets",
    "watchOut": "Tiny targets far from where the hand already is",
+   "limits": null,
+   "alsoCalled": null,
    "basedOn": "Paul Fitts, 1954, The information capacity of the human motor system",
    "browserSupport": "Works in all major browsers (Baseline Widely available): every web feature checked in this code is supported.",
    "webFeatures": [],
@@ -2178,13 +2414,15 @@
    "title": "Hick's law",
    "section": "laws",
    "sectionName": "UX laws",
-   "description": "The more choices people see at once, the longer they take to decide. Group and reduce options.",
+   "description": "The more choices people see at once, the longer they can take to decide. Group options into clear categories.",
    "goodFor": "Menus, settings, choice-heavy screens",
    "watchOut": "Burying common choices too deep while grouping",
+   "limits": "It comes from simple lab reaction tests and has little bearing on most screens; it does not show that fewer options are better. Grouping still helps when items have real categories (Liu et al. 2020, CHI review)",
+   "alsoCalled": null,
    "basedOn": "W. E. Hick, 1952, On the rate of gain of information; Ray Hyman, 1953",
    "browserSupport": "Works in all major browsers (Baseline Widely available): every web feature checked in this code is supported.",
    "webFeatures": [],
-   "prompt": "Review my UI against Hick's law.\n\nWhat it is: The more choices people see at once, the longer they take to decide. Group and reduce options.\nGood for: Menus, settings, choice-heavy screens.\nWatch out: Burying common choices too deep while grouping.\nBased on: W. E. Hick, 1952, On the rate of gain of information; Ray Hyman, 1953\nBrowser support: Works in all major browsers (Baseline Widely available): every web feature checked in this code is supported.\n\nFor each screen or component I share:\n1. Point to the exact places where it breaks this law and say why it matters to the user.\n2. Suggest a concrete fix for each one, smallest change first.\n3. Apply the fixes in code when I say so, keeping my existing styles.\n4. Tell me how to check the result, for example with a quick user test or a measurement.\n\nThe kindofui example below shows the law in a small working demo.",
+   "prompt": "Review my UI against Hick's law.\n\nWhat it is: The more choices people see at once, the longer they can take to decide. Group options into clear categories.\nGood for: Menus, settings, choice-heavy screens.\nWatch out: Burying common choices too deep while grouping.\nLimits and misuse: It comes from simple lab reaction tests and has little bearing on most screens; it does not show that fewer options are better. Grouping still helps when items have real categories (Liu et al. 2020, CHI review).\nBased on: W. E. Hick, 1952, On the rate of gain of information; Ray Hyman, 1953\nBrowser support: Works in all major browsers (Baseline Widely available): every web feature checked in this code is supported.\n\nFor each screen or component I share:\n1. Point to the exact places where it breaks this law and say why it matters to the user.\n2. Suggest a concrete fix for each one, smallest change first.\n3. Apply the fixes in code when I say so, keeping my existing styles.\n4. Tell me how to check the result, for example with a quick user test or a measurement.\n\nThe kindofui example below shows the law in a small working demo.",
    "code": {
     "html": "<div class=\"stage s-hick\"><div class=\"vs2\">\n    <div><span class=\"lb2 b\">16 choices at once</span><div class=\"m16\"><span>Overview</span><span>Invoices</span><span>Payments</span><span>Taxes</span><span>Members</span><span>Roles</span><span>Invites</span><span>Audit log</span><span>Sales</span><span>Traffic</span><span>Exports</span><span>Profile</span><span>Security</span><span>Plan</span><span>API keys</span><span>Integrations</span></div></div>\n    <div><span class=\"lb2 g\">Grouped into 4</span><div class=\"m4\"><details open=\"\"><summary>Billing</summary><span>Invoices</span><span>Payments</span><span>Taxes</span></details><details><summary>Team</summary><span>Members</span><span>Roles</span><span>Invites</span></details><details><summary>Reports</summary><span>Sales</span><span>Traffic</span><span>Exports</span></details><details><summary>Settings</summary><span>Profile</span><span>Security</span><span>API keys</span></details></div></div>\n  </div></div>\n",
     "css": ":root { --mono: \"JetBrains Mono\",ui-monospace,monospace; }\n/* fonts used (all on Google Fonts): JetBrains Mono */\n/* base styles the site gives every demo (scoped to this demo) */\n.s-hick, .s-hick *, .s-hick *::before, .s-hick *::after { box-sizing: border-box; }\n.s-hick { position: relative; height: 290px; border-bottom: 1px solid transparent; overflow: hidden; font: 15px/1.55 system-ui, sans-serif; color: #1f2430; color-scheme: light; }\n.s-hick button { font: inherit; cursor: pointer; }\n.vs2 { display: grid; grid-template-columns: 1fr 1fr; height: 100%; font-size: 11px; color: #1f2430; }\n.vs2 > div { padding: 10px 12px; display: grid; gap: 8px; align-content: start; position: relative; min-width: 0; }\n.vs2 > div:first-child { background: #fff; border-right: 1px solid #e5e7eb; }\n.vs2 > div:last-child { background: #fafafa; }\n.vs2 .lb2 { font: 700 10px var(--mono); letter-spacing: .06em; text-transform: uppercase; }\n.vs2 .lb2.b { color: #b42318; }\n.vs2 .lb2.g { color: #067647; }\n.s-hick .m16 { display: grid; grid-template-columns: 1fr 1fr; gap: 3px; }\n.s-hick .m16 span { background: #fff; border: 1px solid #eee; border-radius: 4px; padding: 3px 5px; font-size: 10px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }\n.s-hick .m4 { display: grid; gap: 4px; }\n.s-hick .m4 details { background: #fff; border: 1px solid #e3efe6; border-radius: 6px; padding: 5px 8px; }\n.s-hick .m4 summary { font-weight: 600; cursor: pointer; }\n.s-hick .m4 span { display: block; padding: 2px 0 0 12px; color: #555; }",
@@ -2199,12 +2437,14 @@
    "description": "People spend most of their time on other sites, so they expect yours to work the same way. Use familiar patterns.",
    "goodFor": "Navigation, carts, search, forms",
    "watchOut": "Reinventing patterns people already know",
+   "limits": "It says people expect familiar patterns, not that every new idea fails. Using it to shut down all experiments is a misuse named in one opinion piece (Moss 2022)",
+   "alsoCalled": null,
    "basedOn": "Jakob Nielsen, 2000, The End of Web Design (NN/g)",
    "browserSupport": "Works in all major browsers (Baseline Widely available): every web feature checked in this code is supported.",
    "webFeatures": [
     "aspect-ratio"
    ],
-   "prompt": "Review my UI against Jakob's law.\n\nWhat it is: People spend most of their time on other sites, so they expect yours to work the same way. Use familiar patterns.\nGood for: Navigation, carts, search, forms.\nWatch out: Reinventing patterns people already know.\nBased on: Jakob Nielsen, 2000, The End of Web Design (NN/g)\nBrowser support: Works in all major browsers (Baseline Widely available): every web feature checked in this code is supported.\n\nFor each screen or component I share:\n1. Point to the exact places where it breaks this law and say why it matters to the user.\n2. Suggest a concrete fix for each one, smallest change first.\n3. Apply the fixes in code when I say so, keeping my existing styles.\n4. Tell me how to check the result, for example with a quick user test or a measurement.\n\nThe kindofui example below shows the law in a small working demo.",
+   "prompt": "Review my UI against Jakob's law.\n\nWhat it is: People spend most of their time on other sites, so they expect yours to work the same way. Use familiar patterns.\nGood for: Navigation, carts, search, forms.\nWatch out: Reinventing patterns people already know.\nLimits and misuse: It says people expect familiar patterns, not that every new idea fails. Using it to shut down all experiments is a misuse named in one opinion piece (Moss 2022).\nBased on: Jakob Nielsen, 2000, The End of Web Design (NN/g)\nBrowser support: Works in all major browsers (Baseline Widely available): every web feature checked in this code is supported.\n\nFor each screen or component I share:\n1. Point to the exact places where it breaks this law and say why it matters to the user.\n2. Suggest a concrete fix for each one, smallest change first.\n3. Apply the fixes in code when I say so, keeping my existing styles.\n4. Tell me how to check the result, for example with a quick user test or a measurement.\n\nThe kindofui example below shows the law in a small working demo.",
    "code": {
     "html": "<div class=\"stage s-jakob\"><div class=\"vs2\">\n    <div><span class=\"lb2 b\">Reinvented</span><div class=\"sh2 w\"><span class=\"cart\">Bag (2)</span><span class=\"srch\">?</span><b>Shopr</b></div><div class=\"pg3\"><i></i><i></i><i></i><i></i></div><small>Logo on the right, cart on the left, search hidden behind \"?\"</small></div>\n    <div><span class=\"lb2 g\">Familiar</span><div class=\"sh2\"><b>Shopr</b><span class=\"srch\">⌕ Search products</span><span class=\"cart\">Cart (2)</span></div><div class=\"pg3\"><i></i><i></i><i></i><i></i></div><small>Logo left, search in the middle, cart top right, like the stores people already use</small></div>\n  </div></div>\n",
     "css": ":root { --display: \"Bricolage Grotesque\",system-ui,sans-serif; --mono: \"JetBrains Mono\",ui-monospace,monospace; }\n/* fonts used (all on Google Fonts): Bricolage Grotesque, JetBrains Mono */\n/* base styles the site gives every demo (scoped to this demo) */\n.s-jakob, .s-jakob *, .s-jakob *::before, .s-jakob *::after { box-sizing: border-box; }\n.s-jakob { position: relative; height: 290px; border-bottom: 1px solid transparent; overflow: hidden; font: 15px/1.55 system-ui, sans-serif; color: #1f2430; color-scheme: light; }\n.s-jakob button { font: inherit; cursor: pointer; }\n[hidden] { display: none !important; }\n.vs2 { display: grid; grid-template-columns: 1fr 1fr; height: 100%; font-size: 11px; color: #1f2430; }\n.vs2 > div { padding: 10px 12px; display: grid; gap: 8px; align-content: start; position: relative; min-width: 0; }\n.vs2 > div:first-child { background: #fff; border-right: 1px solid #e5e7eb; }\n.vs2 > div:last-child { background: #fafafa; }\n.vs2 .lb2 { font: 700 10px var(--mono); letter-spacing: .06em; text-transform: uppercase; }\n.vs2 .lb2.b { color: #b42318; }\n.vs2 .lb2.g { color: #067647; }\n.s-jakob .sh2 { display: flex; gap: 6px; align-items: center; background: #fff; border: 1px solid #e5e7eb; border-radius: 6px; padding: 6px; font-size: 10px; }\n.s-jakob .sh2 b { font-family: var(--display); font-size: 12px; }\n.s-jakob .vs2>div { min-width: 0; grid-template-columns: minmax(0,1fr); }\n.s-jakob .sh2 b,.s-jakob .sh2 .cart { flex: none; }\n.s-jakob .sh2 .srch { flex: 1; min-width: 0; border: 1px solid #e3e6ec; border-radius: 4px; padding: 3px 5px; color: #999; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }\n.s-jakob .sh2.w .srch { flex: none; }\n.s-jakob .sh2.w b { margin-left: auto; }\n.s-jakob .sh2 .cart { background: #111827; color: #fff; border-radius: 4px; padding: 3px 5px; white-space: nowrap; }\n.s-jakob .pg3 { display: grid; grid-template-columns: 1fr 1fr; gap: 4px; }\n.s-jakob .pg3 i { aspect-ratio: 8/5; background: #e5e7eb; border-radius: 4px; max-width: 100%; }\n.s-jakob small { color: #666; font-size: 10.5px; line-height: 1.4; }",
@@ -2219,6 +2459,8 @@
    "description": "Short-term memory holds only a handful of items: Miller said about 7, later work says about 4. Break long numbers and lists into small groups.",
    "goodFor": "Phone and card numbers, codes, long lists",
    "watchOut": "Treating 7 as a hard rule; just chunk and group",
+   "limits": null,
+   "alsoCalled": null,
    "basedOn": "George Miller, 1956, The magical number seven; Nelson Cowan, 2001, The magical number 4",
    "browserSupport": "Works in all major browsers (Baseline Widely available): every web feature checked in this code is supported.",
    "webFeatures": [],
@@ -2237,6 +2479,8 @@
    "description": "How the eye groups things: by closeness, by similar looks, by filling gaps, and by shared containers. Use them to group content without extra lines.",
    "goodFor": "Grouping with space, color and shared boxes",
    "watchOut": "Random spacing that groups the wrong things",
+   "limits": null,
+   "alsoCalled": null,
    "basedOn": "Max Wertheimer, 1923, laws of perceptual grouping; Stephen Palmer, 1992, Common region",
    "browserSupport": "Works in all major browsers (Baseline Widely available): every web feature checked in this code is supported.",
    "webFeatures": [],
@@ -2255,6 +2499,8 @@
    "description": "The item that looks different from the rest is the one people remember and notice first. Highlight only what matters most.",
    "goodFor": "Highlighting the one thing that matters most",
    "watchOut": "Highlighting everything, so nothing stands out",
+   "limits": null,
+   "alsoCalled": null,
    "basedOn": "Hedwig von Restorff, 1933, the isolation effect on memory",
    "browserSupport": "Works in all major browsers (Baseline Widely available): every web feature checked in this code is supported.",
    "webFeatures": [],
@@ -2273,6 +2519,8 @@
    "description": "Every task has some complexity that can't be removed. The question is who handles it, and it should be the system rather than the user.",
    "goodFor": "Moving complexity into defaults and automation",
    "watchOut": "Taking control away from experts",
+   "limits": null,
+   "alsoCalled": null,
    "basedOn": "Larry Tesler, about 1984, Law of Conservation of Complexity",
    "browserSupport": "Works in all major browsers (Baseline Widely available): every web feature checked in this code is supported.",
    "webFeatures": [],
@@ -2291,6 +2539,8 @@
    "description": "People stay engaged when the system answers well under a second; about 400 ms is the usual rule of thumb. If it can't, show feedback right away.",
    "goodFor": "Responding in under 400 ms, or giving instant feedback",
    "watchOut": "Long silent waits with no feedback",
+   "limits": null,
+   "alsoCalled": null,
    "basedOn": "Walter Doherty and Arvind Thadhani, 1982, IBM, The Economic Value of Rapid Response Time",
    "browserSupport": "Works in all major browsers (Baseline Widely available): every web feature checked in this code is supported.",
    "webFeatures": [
@@ -2311,6 +2561,8 @@
    "description": "People think good-looking designs are easier to use. Both forms do the same job.",
    "goodFor": "Building trust and patience through polish",
    "watchOut": "Using polish to hide real usability problems",
+   "limits": null,
+   "alsoCalled": null,
    "basedOn": "Kurosu and Kashimura, 1995, Apparent usability vs. inherent usability (CHI 95)",
    "browserSupport": "Works in all major browsers (Baseline Widely available): every web feature checked in this code is supported.",
    "webFeatures": [],
@@ -2329,6 +2581,8 @@
    "description": "Jakob Nielsen's ten rules of thumb for usable interfaces. Teams use them as a checklist for quick design reviews.",
    "goodFor": "Quick heuristic reviews of any interface",
    "watchOut": "Replacing testing with real users",
+   "limits": null,
+   "alsoCalled": null,
    "basedOn": "Nielsen and Molich, 1990, Heuristic evaluation of user interfaces; Nielsen, 1994",
    "browserSupport": "Works in all major browsers (Baseline Widely available): every web feature checked in this code is supported.",
    "webFeatures": [
@@ -2349,6 +2603,8 @@
    "description": "Design so everyone can use it, including people with low vision, motor issues or screen readers: enough contrast, big targets, real labels and keyboard focus.",
    "goodFor": "Every product, from the first sketch",
    "watchOut": "Treating it as a final checklist item",
+   "limits": null,
+   "alsoCalled": null,
    "seenIn": "GOV.UK, Apple, Microsoft Inclusive Design, legally required for many public sites",
    "browserSupport": "Works in all major browsers (Baseline Widely available): every web feature checked in this code is supported.",
    "webFeatures": [],
@@ -2367,6 +2623,8 @@
    "description": "The four principles the Web Content Accessibility Guidelines are built on. Every WCAG rule fits under one of them.",
    "goodFor": "Structuring accessibility reviews",
    "watchOut": "Relying only on automated checkers",
+   "limits": null,
+   "alsoCalled": null,
    "seenIn": "WCAG 2.2, accessibility audits and laws worldwide",
    "browserSupport": "Works in all major browsers (Baseline Widely available): every web feature checked in this code is supported.",
    "webFeatures": [],
@@ -2385,6 +2643,8 @@
    "description": "About 1 in 12 men of Northern European descent has red-green color blindness. Never use color alone; add labels, patterns or icons. Turn on the simulation to see the difference.",
    "goodFor": "Charts, status colors, maps",
    "watchOut": "Red vs green as the only signal",
+   "limits": null,
+   "alsoCalled": null,
    "seenIn": "GitHub color-blind themes, Tableau palettes, transit maps",
    "browserSupport": "Works in all major browsers (Baseline Widely available): every web feature checked in this code is supported.",
    "webFeatures": [],
@@ -2403,6 +2663,8 @@
    "description": "Keyboard users need to see where they are. Removing the focus outline without a replacement makes a site unusable for them.",
    "goodFor": "Every interactive element",
    "watchOut": "Removing outlines without a visible replacement",
+   "limits": null,
+   "alsoCalled": null,
    "seenIn": "GOV.UK, GitHub, Apple",
    "browserSupport": "Works in all major browsers (Baseline Widely available): every web feature checked in this code is supported.",
    "webFeatures": [
@@ -2423,6 +2685,8 @@
    "description": "After a delete, a closed dialog or a new view, put keyboard focus somewhere sensible: the next item, or the button that opened the dialog. When focus drops back to the page, keyboard and screen reader users are sent back to the top.",
    "goodFor": "Deletes, dialogs, inline edits and single-page apps",
    "watchOut": "Moving focus on every update; only after the person acts",
+   "limits": null,
+   "alsoCalled": null,
    "basedOn": "WAI-ARIA Authoring Practices, modal dialog pattern; Gatsby and Fable user testing of client-side routing (2019)",
    "browserSupport": "Works in all major browsers (Baseline Widely available): every web feature checked in this code is supported.",
    "webFeatures": [
@@ -2443,6 +2707,8 @@
    "description": "Use real buttons, labels and alt text so screen readers can announce what things are. Add ARIA only when native HTML can't do it.",
    "goodFor": "Custom controls and icon-only buttons",
    "watchOut": "Adding ARIA where a native element would do",
+   "limits": null,
+   "alsoCalled": null,
    "basedOn": "W3C WAI ARIA Authoring Practices Guide: no ARIA is better than bad ARIA",
    "browserSupport": "Works in all major browsers (Baseline Widely available): every web feature checked in this code is supported.",
    "webFeatures": [],
@@ -2461,6 +2727,8 @@
    "description": "Some people get dizzy or sick from movement. Respect the system \"reduce motion\" setting (the prefers-reduced-motion media query) by stopping or softening animation.",
    "goodFor": "Honouring the system reduce-motion setting",
    "watchOut": "Autoplay, parallax and big motion with no off switch",
+   "limits": null,
+   "alsoCalled": null,
    "seenIn": "iOS Reduce Motion, macOS, Android \"Remove animations\"",
    "browserSupport": "Works in all major browsers (Baseline Widely available): every web feature checked in this code is supported.",
    "webFeatures": [],
@@ -2479,6 +2747,8 @@
    "description": "Easing controls how motion speeds up and slows down. Ease-out feels natural for things entering, and a little overshoot feels springy.",
    "goodFor": "Natural motion: ease-out entering, ease-in leaving",
    "watchOut": "Linear motion for UI; it feels mechanical",
+   "limits": null,
+   "alsoCalled": null,
    "seenIn": "Material motion, Apple spring animations",
    "browserSupport": "Works in all major browsers (Baseline Widely available): every web feature checked in this code is supported.",
    "webFeatures": [],
@@ -2497,6 +2767,8 @@
    "description": "Motion between screens shows where you came from and where you went.",
    "goodFor": "Showing where content came from and went",
    "watchOut": "Slow transitions that delay every tap",
+   "limits": null,
+   "alsoCalled": null,
    "seenIn": "iOS navigation, Material container transform",
    "browserSupport": "Works in all major browsers (Baseline Widely available): every web feature checked in this code is supported.",
    "webFeatures": [],
@@ -2515,6 +2787,8 @@
    "description": "Design for the smallest screen first, then let the same content reflow into more columns as space grows.",
    "goodFor": "Every website and web app",
    "watchOut": "Designing desktop first and squeezing it later",
+   "limits": null,
+   "alsoCalled": null,
    "basedOn": "Luke Wroblewski, Mobile First (2009); Ethan Marcotte, Responsive Web Design (A List Apart, 2010)",
    "browserSupport": "Works in all major browsers (Baseline Widely available): every web feature checked in this code is supported.",
    "webFeatures": [
@@ -2535,6 +2809,8 @@
    "description": "A shared library of tokens (colors, type, spacing) and components so every screen looks and behaves the same.",
    "goodFor": "Teams and products with many screens",
    "watchOut": "Tiny one-off sites where it is overkill",
+   "limits": null,
+   "alsoCalled": null,
    "seenIn": "Material (Google), Apple HIG, Carbon (IBM), Ant Design, Atlassian",
    "browserSupport": "Works in all major browsers (Baseline Widely available): every web feature checked in this code is supported.",
    "webFeatures": [],
@@ -2553,6 +2829,8 @@
    "description": "Build UIs from the smallest parts upward: atoms (a button) make molecules (a search field), which make organisms (a header), then templates and real pages.",
    "goodFor": "Building and naming component libraries",
    "watchOut": "Over-splitting simple components",
+   "limits": null,
+   "alsoCalled": null,
    "seenIn": "Brad Frost's method, used by most component libraries and Figma kits",
    "browserSupport": "Works in all major browsers (Baseline Widely available): every web feature checked in this code is supported.",
    "webFeatures": [],
@@ -2571,6 +2849,8 @@
    "description": "Start from real users, not assumptions. Research, define the problem, explore ideas, prototype, test with people, and loop back with what you learn.",
    "goodFor": "New products and big redesigns",
    "watchOut": "Skipping research and guessing",
+   "limits": null,
+   "alsoCalled": null,
    "seenIn": "IDEO, Google Design Sprint, Stanford d.school \"design thinking\"",
    "browserSupport": "Works in all major browsers (Baseline Widely available): every web feature checked in this code is supported.",
    "webFeatures": [],
@@ -2589,14 +2869,16 @@
    "description": "HCI studies how people perceive, think and act when they use computers. It turns \"make it nicer\" into specific fixes: clear feedback, visible signifiers, helpful constraints and natural mapping.",
    "goodFor": "Explaining why users get stuck and fixing it with evidence",
    "watchOut": "Treating principles as rules without testing with real users",
+   "limits": null,
+   "alsoCalled": null,
    "seenIn": "Don Norman's \"The Design of Everyday Things\", Apple HIG and Material guidelines, usability labs and ACM SIGCHI research",
    "browserSupport": "Works in all major browsers (Baseline Widely available): every web feature checked in this code is supported.",
    "webFeatures": [],
    "prompt": "Help me use HCI: Human-Computer Interaction on my project.\n\nWhat it is: HCI studies how people perceive, think and act when they use computers. It turns \"make it nicer\" into specific fixes: clear feedback, visible signifiers, helpful constraints and natural mapping.\nGood for: Explaining why users get stuck and fixing it with evidence.\nWatch out: Treating principles as rules without testing with real users.\nSeen in: Don Norman's \"The Design of Everyday Things\", Apple HIG and Material guidelines, usability labs and ACM SIGCHI research\nBrowser support: Works in all major browsers (Baseline Widely available): every web feature checked in this code is supported.\n\nSteps:\n1. Ask me the few questions you need about my product and users first.\n2. Walk me through the method step by step for my case, not in general.\n3. Produce the outputs the method needs (for example notes, a table or a checklist) in plain text I can share.\n4. Tell me what to do next and how to know it worked.\n\nThe kindofui example below shows the method in a small working demo.",
    "code": {
-    "html": "<div class=\"stage s-hci\" data-tabs=\"\">\n    <div class=\"tb\">\n      <button type=\"button\" class=\"on\" data-tab=\"fb\">Feedback</button>\n      <button type=\"button\" data-tab=\"sg\">Signifiers</button>\n      <button type=\"button\" data-tab=\"cn\">Constraints</button>\n      <button type=\"button\" data-tab=\"mp\">Mapping</button>\n    </div>\n    <div class=\"pn\" data-panel=\"fb\"><div class=\"vs2\">\n      <div><span class=\"lb2 b\">Before</span><button type=\"button\" class=\"pay\" data-hci=\"silent\">Pay ₹499</button><small>Tap it. Nothing changes, so you wonder if it worked and tap again. Double payment.</small></div>\n      <div><span class=\"lb2 g\">After</span><button type=\"button\" class=\"pay\" data-hci=\"pay\">Pay ₹499</button><small>Tap it. It shows progress, then a clear result. People always know the system's state.</small></div>\n    </div></div>\n    <div class=\"pn\" data-panel=\"sg\" hidden=\"\"><div class=\"vs2\">\n      <div><span class=\"lb2 b\">Before</span><span class=\"flat\">Download report</span><small>Plain text. Is it a label or a link? Nothing says \"tap me\".</small></div>\n      <div><span class=\"lb2 g\">After</span><button type=\"button\" class=\"dl\" data-hci=\"dl\">⬇ Download report</button><small>Shape, colour, icon and a pointer cursor signal that it is clickable.</small></div>\n    </div></div>\n    <div class=\"pn\" data-panel=\"cn\" hidden=\"\"><div class=\"vs2\">\n      <div><span class=\"lb2 b\">Before</span><input class=\"in\" value=\"31/02/2025\" aria-label=\"Appointment date\"><button type=\"button\" class=\"pay\" data-hci=\"book\">Book</button><small class=\"err\" hidden=\"\">Invalid date. Start again.</small><small>Free typing lets people make mistakes, then scolds them afterwards.</small></div>\n      <div><span class=\"lb2 g\">After</span><div class=\"chips\"><button type=\"button\" aria-pressed=\"false\">Tue 11 Nov</button><button type=\"button\" aria-pressed=\"false\">Wed 12 Nov</button><button type=\"button\" disabled=\"\">Thu 13 Nov · full</button></div><small>Only valid options are offered, so the error cannot happen.</small></div>\n    </div></div>\n    <div class=\"pn\" data-panel=\"mp\" hidden=\"\"><div class=\"vs2\">\n      <div><span class=\"lb2 b\">Before</span><div class=\"bg\"><i></i><i></i><i></i><i></i></div><div class=\"kr\"><button type=\"button\" data-k=\"1\" aria-label=\"Knob 1\"></button><button type=\"button\" data-k=\"3\" aria-label=\"Knob 2\"></button><button type=\"button\" data-k=\"0\" aria-label=\"Knob 3\"></button><button type=\"button\" data-k=\"2\" aria-label=\"Knob 4\"></button></div><small>Four knobs in a row, four burners in a square. Trial and error.</small></div>\n      <div><span class=\"lb2 g\">After</span><div class=\"bg\"><div><i></i><button type=\"button\" aria-label=\"Knob front left\"></button></div><div><i></i><button type=\"button\" aria-label=\"Knob front right\"></button></div><div><i></i><button type=\"button\" aria-label=\"Knob back left\"></button></div><div><i></i><button type=\"button\" aria-label=\"Knob back right\"></button></div></div><small>Each control sits next to what it controls. No manual needed.</small></div>\n    </div></div>\n  </div>\n",
+    "html": "<div class=\"stage s-hci\" data-tabs=\"\">\n    <div class=\"tb\" role=\"tablist\" aria-label=\"HCI principles\">\n      <button type=\"button\" class=\"on\" data-tab=\"fb\" role=\"tab\" id=\"hci-t-fb\" aria-controls=\"hci-p-fb\" aria-selected=\"true\">Feedback</button>\n      <button type=\"button\" data-tab=\"sg\" role=\"tab\" id=\"hci-t-sg\" aria-controls=\"hci-p-sg\" aria-selected=\"false\" tabindex=\"-1\">Signifiers</button>\n      <button type=\"button\" data-tab=\"cn\" role=\"tab\" id=\"hci-t-cn\" aria-controls=\"hci-p-cn\" aria-selected=\"false\" tabindex=\"-1\">Constraints</button>\n      <button type=\"button\" data-tab=\"mp\" role=\"tab\" id=\"hci-t-mp\" aria-controls=\"hci-p-mp\" aria-selected=\"false\" tabindex=\"-1\">Mapping</button>\n    </div>\n    <div class=\"pn\" data-panel=\"fb\" role=\"tabpanel\" id=\"hci-p-fb\" aria-labelledby=\"hci-t-fb\" tabindex=\"0\"><div class=\"vs2\">\n      <div><span class=\"lb2 b\">Before</span><button type=\"button\" class=\"pay\" data-hci=\"silent\">Pay ₹499</button><small>Tap it. Nothing changes, so you wonder if it worked and tap again. Double payment.</small></div>\n      <div><span class=\"lb2 g\">After</span><button type=\"button\" class=\"pay\" data-hci=\"pay\">Pay ₹499</button><small>Tap it. It shows progress, then a clear result. People always know the system's state.</small></div>\n    </div></div>\n    <div class=\"pn\" data-panel=\"sg\" role=\"tabpanel\" id=\"hci-p-sg\" aria-labelledby=\"hci-t-sg\" tabindex=\"0\" hidden=\"\"><div class=\"vs2\">\n      <div><span class=\"lb2 b\">Before</span><span class=\"flat\">Download report</span><small>Plain text. Is it a label or a link? Nothing says \"tap me\".</small></div>\n      <div><span class=\"lb2 g\">After</span><button type=\"button\" class=\"dl\" data-hci=\"dl\">⬇ Download report</button><small>Shape, colour, icon and a pointer cursor signal that it is clickable.</small></div>\n    </div></div>\n    <div class=\"pn\" data-panel=\"cn\" role=\"tabpanel\" id=\"hci-p-cn\" aria-labelledby=\"hci-t-cn\" tabindex=\"0\" hidden=\"\"><div class=\"vs2\">\n      <div><span class=\"lb2 b\">Before</span><input class=\"in\" value=\"31/02/2025\" aria-label=\"Appointment date\"><button type=\"button\" class=\"pay\" data-hci=\"book\">Book</button><small class=\"err\" hidden=\"\">Invalid date. Start again.</small><small>Free typing lets people make mistakes, then scolds them afterwards.</small></div>\n      <div><span class=\"lb2 g\">After</span><div class=\"chips\"><button type=\"button\" aria-pressed=\"false\">Tue 11 Nov</button><button type=\"button\" aria-pressed=\"false\">Wed 12 Nov</button><button type=\"button\" disabled=\"\">Thu 13 Nov · full</button></div><small>Only valid options are offered, so the error cannot happen.</small></div>\n    </div></div>\n    <div class=\"pn\" data-panel=\"mp\" role=\"tabpanel\" id=\"hci-p-mp\" aria-labelledby=\"hci-t-mp\" tabindex=\"0\" hidden=\"\"><div class=\"vs2\">\n      <div><span class=\"lb2 b\">Before</span><div class=\"bg\"><i></i><i></i><i></i><i></i></div><div class=\"kr\"><button type=\"button\" data-k=\"1\" aria-label=\"Knob 1\"></button><button type=\"button\" data-k=\"3\" aria-label=\"Knob 2\"></button><button type=\"button\" data-k=\"0\" aria-label=\"Knob 3\"></button><button type=\"button\" data-k=\"2\" aria-label=\"Knob 4\"></button></div><small>Four knobs in a row, four burners in a square. Trial and error.</small></div>\n      <div><span class=\"lb2 g\">After</span><div class=\"bg\"><div><i></i><button type=\"button\" aria-label=\"Knob front left\"></button></div><div><i></i><button type=\"button\" aria-label=\"Knob front right\"></button></div><div><i></i><button type=\"button\" aria-label=\"Knob back left\"></button></div><div><i></i><button type=\"button\" aria-label=\"Knob back right\"></button></div></div><small>Each control sits next to what it controls. No manual needed.</small></div>\n    </div></div>\n  </div>\n",
     "css": ":root { --body: \"Figtree\",system-ui,sans-serif; --mono: \"JetBrains Mono\",ui-monospace,monospace; }\n/* fonts used (all on Google Fonts): Figtree, JetBrains Mono */\n/* base styles the site gives every demo (scoped to this demo) */\n.s-hci, .s-hci *, .s-hci *::before, .s-hci *::after { box-sizing: border-box; }\n.s-hci { position: relative; height: 290px; border-bottom: 1px solid transparent; overflow: hidden; font: 15px/1.55 system-ui, sans-serif; color: #1f2430; color-scheme: light; }\n.s-hci button { font: inherit; cursor: pointer; }\n[hidden] { display: none !important; }\n.s-hci { background: #fff; color: #1f2430; display: flex; flex-direction: column; font-size: 11px; }\n.s-hci .tb { display: flex; gap: 2px; padding: 6px 6px 0; border-bottom: 1px solid #e5e7eb; flex: none; overflow-x: auto; }\n.s-hci .tb button { border: 0; background: none; padding: 6px 8px; font: 600 11px var(--body); color: #6b7280; border-bottom: 2px solid transparent; white-space: nowrap; cursor: pointer; }\n.s-hci .tb button.on { color: #1f2430; border-bottom-color: #3557e0; }\n.s-hci .pn { flex: 1; min-height: 0; }\n.s-hci .pn:not([hidden]) { display: grid; }\n.s-hci .vs2 { height: auto; }\n.s-hci small { color: #666; line-height: 1.35; font-size: 10.5px; }\n.s-hci .pay { justify-self: start; border: 0; border-radius: 8px; background: #3557e0; color: #fff; padding: 8px 12px; font: 600 12px var(--body); cursor: pointer; }\n.s-hci .pay:disabled { opacity: .85; cursor: default; }\n.s-hci .sp { display: inline-block; width: 10px; height: 10px; border: 2px solid #fff; border-top-color: transparent; border-radius: 50%; animation: spin .7s linear infinite; vertical-align: -1px; margin-right: 6px; }\n.s-hci .flat { color: #444; font-size: 12px; }\n.s-hci .dl { justify-self: start; border: 1px solid #c7d0f5; background: #eef1ff; color: #2a45c7; border-radius: 8px; padding: 7px 10px; font: 600 12px var(--body); cursor: pointer; }\n.s-hci .dl:hover { background: #dfe5ff; }\n.s-hci .in { width: 100%; border: 1px solid #cfd4dc; border-radius: 6px; padding: 6px 8px; font: 12px var(--mono); color: #1f2430; background: #fff; }\n.s-hci .err { color: #dc2626; }\n.s-hci .chips { display: grid; gap: 5px; }\n.s-hci .chips button { border: 1px solid #cfd4dc; background: #fff; border-radius: 6px; padding: 6px 8px; font: 600 11px var(--body); color: #1f2430; text-align: left; cursor: pointer; }\n.s-hci .chips button[aria-pressed=\"true\"] { border-color: #16a34a; background: #e8f7ec; color: #166534; }\n.s-hci .chips button:disabled { color: #9aa0aa; background: #f3f4f7; cursor: not-allowed; }\n.s-hci .bg { display: grid; grid-template-columns: repeat(2,28px); gap: 8px; justify-content: center; }\n.s-hci .bg > div { display: grid; gap: 5px; justify-items: center; }\n.s-hci .bg i { width: 28px; height: 28px; border-radius: 50%; background: #d6dae1; transition: background .2s,box-shadow .2s; }\n.s-hci .bg i.hot { background: #ef4444; box-shadow: 0 0 8px #f87171; }\n.s-hci .kr { display: flex; gap: 4px; justify-content: center; }\n.s-hci .kr button,.s-hci .bg button { width: 20px; height: 20px; border-radius: 50%; border: 2px solid #6b7280; background: #fff; cursor: pointer; padding: 0; }\n.s-hci .kr button.hot,.s-hci .bg button.hot { background: #6b7280; }\n.vs2 { display: grid; grid-template-columns: 1fr 1fr; height: 100%; font-size: 11px; color: #1f2430; }\n.vs2 > div { padding: 10px 12px; display: grid; gap: 8px; align-content: start; position: relative; min-width: 0; }\n.vs2 > div:first-child { background: #fff; border-right: 1px solid #e5e7eb; }\n.vs2 > div:last-child { background: #fafafa; }\n.vs2 .lb2 { font: 700 10px var(--mono); letter-spacing: .06em; text-transform: uppercase; }\n.vs2 .lb2.b { color: #b42318; }\n.vs2 .lb2.g { color: #067647; }\n@keyframes spin {\n  to{transform:rotate(1turn)}\n}\n",
-    "js": "(() => {\n  const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];\n\n  // generic tabs\n  $$('[data-tabs]').forEach(g=>{\n    const tabs=$$('[data-tab]',g);\n    tabs.forEach(b=>b.addEventListener('click',()=>{\n      tabs.forEach(x=>x.classList.toggle('on',x===b));\n      $$('[data-panel]',g).forEach(p=>p.hidden=p.dataset.panel!==b.dataset.tab);\n    }));\n  });\n\n  /* ---------- HCI: before / after ---------- */\n  (() => { const st = $('.s-hci'); if (!st) return; const busy = new WeakSet();\n    st.addEventListener('click', e => { const t = e.target.closest('button'); if (!t || t.disabled) return;\n      const k = t.dataset.hci;\n      if (k === 'pay' && !busy.has(t)) { busy.add(t); const o = t.textContent; t.disabled = true; t.innerHTML = '<span class=\"sp\"></span>Paying…';\n        setTimeout(() => { t.textContent = '✓ Paid ₹499'; }, 900); setTimeout(() => { t.textContent = o; t.disabled = false; busy.delete(t); }, 2400); }\n      else if (k === 'dl' && !busy.has(t)) { busy.add(t); const o = t.textContent; t.textContent = '✓ Saved to Downloads'; setTimeout(() => { t.textContent = o; busy.delete(t); }, 1500); }\n      else if (k === 'book') { const er = t.parentElement.querySelector('.err'); er.hidden = false; setTimeout(() => { er.hidden = true; }, 2200); }\n      else if (t.closest('.chips')) { const on = t.getAttribute('aria-pressed') !== 'true'; $$('.chips button', t.parentElement).forEach(b => b.setAttribute('aria-pressed', 'false')); t.setAttribute('aria-pressed', on); }\n      else if (t.closest('.kr')) { const bg = t.parentElement.previousElementSibling; const b = bg.children[+t.dataset.k]; if (b) { b.classList.toggle('hot'); t.classList.toggle('hot'); } }\n      else if (t.closest('.bg')) { t.parentElement.querySelector('i').classList.toggle('hot'); t.classList.toggle('hot'); } });\n  })();\n})();"
+    "js": "(() => {\n  const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];\n\n  /* generic tabs: a click shows the panel. A group whose markup has role=\"tablist\" also gets the W3C APG keyboard:\n     one Tab stop on the selected tab, Left and Right Arrow wrap, Home and End, and a tab opens its panel as soon as it gets focus */\n  $$('[data-tabs]').forEach(g=>{\n    const tabs=$$('[data-tab]',g),aria=!!$('[role=tablist]',g);\n    const pick=(b,focus)=>{\n      tabs.forEach(x=>{const on=x===b;x.classList.toggle('on',on);if(aria){x.setAttribute('aria-selected',on);x.tabIndex=on?0:-1}});\n      $$('[data-panel]',g).forEach(p=>p.hidden=p.dataset.panel!==b.dataset.tab);\n      if(focus)b.focus();\n    };\n    tabs.forEach(b=>b.addEventListener('click',()=>pick(b)));\n    if(aria)g.addEventListener('keydown',e=>{\n      const i=tabs.indexOf(e.target),n=tabs.length;if(i<0)return;\n      const j={ArrowRight:(i+1)%n,ArrowLeft:(i+n-1)%n,Home:0,End:n-1}[e.key];\n      if(j===undefined)return;e.preventDefault();pick(tabs[j],true);\n    });\n  });\n\n  /* ---------- HCI: before / after ---------- */\n  (() => { const st = $('.s-hci'); if (!st) return; const busy = new WeakSet();\n    st.addEventListener('click', e => { const t = e.target.closest('button'); if (!t || t.disabled) return;\n      const k = t.dataset.hci;\n      if (k === 'pay' && !busy.has(t)) { busy.add(t); const o = t.textContent; t.disabled = true; t.innerHTML = '<span class=\"sp\"></span>Paying…';\n        setTimeout(() => { t.textContent = '✓ Paid ₹499'; }, 900); setTimeout(() => { t.textContent = o; t.disabled = false; busy.delete(t); }, 2400); }\n      else if (k === 'dl' && !busy.has(t)) { busy.add(t); const o = t.textContent; t.textContent = '✓ Saved to Downloads'; setTimeout(() => { t.textContent = o; busy.delete(t); }, 1500); }\n      else if (k === 'book') { const er = t.parentElement.querySelector('.err'); er.hidden = false; setTimeout(() => { er.hidden = true; }, 2200); }\n      else if (t.closest('.chips')) { const on = t.getAttribute('aria-pressed') !== 'true'; $$('.chips button', t.parentElement).forEach(b => b.setAttribute('aria-pressed', 'false')); t.setAttribute('aria-pressed', on); }\n      else if (t.closest('.kr')) { const bg = t.parentElement.previousElementSibling; const b = bg.children[+t.dataset.k]; if (b) { b.classList.toggle('hot'); t.classList.toggle('hot'); } }\n      else if (t.closest('.bg')) { t.parentElement.querySelector('i').classList.toggle('hot'); t.classList.toggle('hot'); } });\n  })();\n})();"
    }
   },
   {
@@ -2607,6 +2889,8 @@
    "description": "A short profile of a typical user, built from research, with goals, frustrations and context. It keeps the team designing for real people.",
    "goodFor": "Keeping the team focused on real needs",
    "watchOut": "Made-up personas not based on research",
+   "limits": null,
+   "alsoCalled": null,
    "basedOn": "NN/g on personas: they must be based on user research",
    "browserSupport": "Works in all major browsers (Baseline Widely available): every web feature checked in this code is supported.",
    "webFeatures": [],
@@ -2625,6 +2909,8 @@
    "description": "The stages a person goes through, what they do and feel at each one, where it hurts, and ideas to fix it.",
    "goodFor": "Finding pain points across the whole experience",
    "watchOut": "Mapping without talking to users",
+   "limits": null,
+   "alsoCalled": null,
    "seenIn": "service design at banks, airlines and SaaS teams",
    "browserSupport": "Works in all major browsers (Baseline Widely available): every web feature checked in this code is supported.",
    "webFeatures": [],
@@ -2643,6 +2929,8 @@
    "description": "Users sort topics into groups that make sense to them, which shows how to structure menus and categories.",
    "goodFor": "Planning menus and categories with users",
    "watchOut": "Deciding navigation alone in a meeting",
+   "limits": null,
+   "alsoCalled": null,
    "seenIn": "Optimal Workshop studies, navigation redesigns",
    "browserSupport": "Works in all major browsers (Baseline Widely available): every web feature checked in this code is supported.",
    "webFeatures": [],
@@ -2661,6 +2949,8 @@
    "description": "A map of every page and how it's grouped, planned before any visual design so people can find things.",
    "goodFor": "Planning site structure before visual design",
    "watchOut": "Structures that mirror the org chart",
+   "limits": null,
+   "alsoCalled": null,
    "basedOn": "Lou Rosenfeld on information architecture that follows users, not the org chart (2003)",
    "browserSupport": "Works in all major browsers (Baseline Widely available): every web feature checked in this code is supported.",
    "webFeatures": [],
@@ -2679,6 +2969,8 @@
    "description": "Three levels of detail. Wireframes test structure, mockups show the final look, and prototypes let people click through before anything is built.",
    "goodFor": "Choosing the right detail for each stage",
    "watchOut": "Polishing visuals before the flow works",
+   "limits": null,
+   "alsoCalled": null,
    "seenIn": "Figma, Balsamiq, design handoffs",
    "browserSupport": "Works in all major browsers (Baseline Widely available): every web feature checked in this code is supported.",
    "webFeatures": [],
@@ -2697,6 +2989,8 @@
    "description": "Show two versions to similar groups of real users and keep the one that performs better, only once the result is statistically reliable.",
    "goodFor": "Choosing between two options with real data",
    "watchOut": "Small samples or stopping tests early",
+   "limits": null,
+   "alsoCalled": null,
    "seenIn": "Booking.com, Amazon, Optimizely, GrowthBook",
    "browserSupport": "Works in all major browsers (Baseline Widely available): every web feature checked in this code is supported.",
    "webFeatures": [],
@@ -2715,6 +3009,8 @@
    "description": "Named values for color, radius, type and spacing that components read from.",
    "goodFor": "Theming, dark mode and multi-brand systems",
    "watchOut": "Hard-coding colors and sizes in components",
+   "limits": null,
+   "alsoCalled": null,
    "seenIn": "Material 3, Salesforce Lightning, Figma Variables",
    "browserSupport": "Works in all major browsers (Baseline Widely available): every web feature checked in this code is supported.",
    "webFeatures": [],
@@ -3401,6 +3697,79 @@
      }
     ]
    }
+  },
+  {
+   "id": "date",
+   "title": "Date fields or a calendar picker?",
+   "start": {
+    "question": "Are people choosing from dates you offer, like booking an appointment or a delivery slot?",
+    "answers": [
+     {
+      "label": "Yes",
+      "then": {
+       "use": "Calendar picker, with a text field too",
+       "why": "A calendar helps when people need a date in the near future or recent past, need the day of the week, or need to see dates next to each other. Never make it the only way in: people must be able to type the date, including when JavaScript fails. Source: GOV.UK Design System, Dates pattern. In GOV.UK Discussion #2375 (2022), service teams reported a user confused by weeks starting on Monday or Sunday, and a calendar that did not scale down to small phones.",
+       "pattern": null
+      }
+     },
+     {
+      "label": "No",
+      "then": {
+       "question": "Do people know the exact date, or can they look it up, like a date of birth?",
+       "answers": [
+        {
+         "label": "Yes",
+         "then": {
+          "question": "Are they copying it from a document or card, like a passport or a bank card?",
+          "answers": [
+           {
+            "label": "Yes, from a document",
+            "then": {
+             "use": "Fields that match the document",
+             "why": "Lay out the fields in the same format as the date on the document, so people can copy it across accurately. Source: GOV.UK Design System, Dates pattern.",
+             "pattern": null
+            }
+           },
+           {
+            "label": "No, they remember it",
+            "then": {
+             "use": "Three text fields: day, month and year",
+             "why": "Group them in a fieldset whose legend asks the question, with a visible label on each field. Use type=\"text\" with inputmode=\"numeric\" for the number keypad: GOV.UK moved away from type=\"number\" after finding problems with Dragon, NVDA and browsers changing the value. Never move focus to the next field by itself, accept month names like \"jan\", and for a date of birth add autocomplete=\"bday-day\", \"bday-month\" and \"bday-year\". Sources: GOV.UK Design System, Date input; GDS blog on input type number (2020).",
+             "pattern": "labels"
+            }
+           }
+          ]
+         }
+        },
+        {
+         "label": "No",
+         "then": {
+          "question": "Is it relative to today or another date, like a reminder?",
+          "answers": [
+           {
+            "label": "Yes",
+            "then": {
+             "use": "Relative choices",
+             "why": "Let people enter or pick dates like \"tomorrow\" or \"1 day before\", and show the day of the week if it matters. Source: GOV.UK Design System, Dates pattern.",
+             "pattern": null
+            }
+           },
+           {
+            "label": "No",
+            "then": {
+             "use": "Allow an approximate date",
+             "why": "When people may not know or remember, accept something like \"December 2017\" instead of an exact day. In GOV.UK Discussion #2375 (2022), one service asked only for a year and added a \"This date is approximate\" checkbox, which reassured people in testing. Sources: GOV.UK Design System, Dates pattern; Discussion #2375.",
+             "pattern": null
+            }
+           }
+          ]
+         }
+        }
+       ]
+      }
+     }
+    ]
+   }
   }
  ],
  "uxAudit": [
@@ -3412,7 +3781,7 @@
      "pattern": "fitts"
     },
     {
-     "check": "Each screen offers a few clear choices; rare options are tucked away.",
+     "check": "Choices are grouped into clear categories, and the common ones are easy to find.",
      "pattern": "hick"
     },
     {
@@ -3525,6 +3894,39 @@
     {
      "check": "Transitions show where content came from and went.",
      "pattern": "transitions"
+    }
+   ]
+  },
+  {
+   "group": "Check by hand",
+   "checks": [
+    {
+     "check": "Using only the keyboard (Tab, Shift+Tab, Enter, Space, arrow keys, Esc), you can reach and use every control, and focus never gets stuck or lost.",
+     "pattern": "focusafter"
+    },
+    {
+     "check": "At 320 px wide (the same as 400% zoom on a 1280 px screen), everything fits with no sideways scrolling, except parts that need two directions, like a data table or a map.",
+     "pattern": "responsive"
+    },
+    {
+     "check": "Read aloud on its own, each button, link and image name says what it is or does (no lone \"Click here\", \"Read more\" or \"image\").",
+     "pattern": "aria"
+    },
+    {
+     "check": "Every image that carries meaning has alt text that says what it shows; decorative images have an empty alt.",
+     "pattern": "aria"
+    },
+    {
+     "check": "With a very long name (for example 60 characters with no spaces) and an empty value in a field, list or card, nothing overlaps, spills out or collapses.",
+     "pattern": null
+    },
+    {
+     "check": "Dragging the window slowly from narrow to wide, the layout holds at every width, not only at the breakpoints you designed.",
+     "pattern": "responsive"
+    },
+    {
+     "check": "Side by side with the design, the build matches on position, size, colour, font and text, and no part is missing.",
+     "pattern": null
     }
    ]
   }

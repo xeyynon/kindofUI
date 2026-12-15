@@ -6,6 +6,7 @@ Components and UX patterns · kindofui build 1015 · Live demo: https://kindofui
 
 Drag a list down past the top and let go to load new items, with a spinner while it works.
 
+- **Also called:** swipe to refresh
 - **Good for:** Feeds and inboxes on mobile
 - **Watch out:** Desktop, or content that updates by itself
 - **Seen in:** Instagram, Gmail mobile, X, most feeds
@@ -16,6 +17,7 @@ Drag a list down past the top and let go to load new items, with a spinner while
 Build this UI pattern for my app: Pull to refresh.
 
 What it is: Drag a list down past the top and let go to load new items, with a spinner while it works.
+Also called: swipe to refresh
 Good for: Feeds and inboxes on mobile.
 Watch out: Desktop, or content that updates by itself.
 Seen in: Instagram, Gmail mobile, X, most feeds

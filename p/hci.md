@@ -37,25 +37,25 @@ Copy and adapt. The HTML and CSS are scoped to this demo, so they will not touch
 
 ```html
 <div class="stage s-hci" data-tabs="">
-    <div class="tb">
-      <button type="button" class="on" data-tab="fb">Feedback</button>
-      <button type="button" data-tab="sg">Signifiers</button>
-      <button type="button" data-tab="cn">Constraints</button>
-      <button type="button" data-tab="mp">Mapping</button>
+    <div class="tb" role="tablist" aria-label="HCI principles">
+      <button type="button" class="on" data-tab="fb" role="tab" id="hci-t-fb" aria-controls="hci-p-fb" aria-selected="true">Feedback</button>
+      <button type="button" data-tab="sg" role="tab" id="hci-t-sg" aria-controls="hci-p-sg" aria-selected="false" tabindex="-1">Signifiers</button>
+      <button type="button" data-tab="cn" role="tab" id="hci-t-cn" aria-controls="hci-p-cn" aria-selected="false" tabindex="-1">Constraints</button>
+      <button type="button" data-tab="mp" role="tab" id="hci-t-mp" aria-controls="hci-p-mp" aria-selected="false" tabindex="-1">Mapping</button>
     </div>
-    <div class="pn" data-panel="fb"><div class="vs2">
+    <div class="pn" data-panel="fb" role="tabpanel" id="hci-p-fb" aria-labelledby="hci-t-fb" tabindex="0"><div class="vs2">
       <div><span class="lb2 b">Before</span><button type="button" class="pay" data-hci="silent">Pay ₹499</button><small>Tap it. Nothing changes, so you wonder if it worked and tap again. Double payment.</small></div>
       <div><span class="lb2 g">After</span><button type="button" class="pay" data-hci="pay">Pay ₹499</button><small>Tap it. It shows progress, then a clear result. People always know the system's state.</small></div>
     </div></div>
-    <div class="pn" data-panel="sg" hidden=""><div class="vs2">
+    <div class="pn" data-panel="sg" role="tabpanel" id="hci-p-sg" aria-labelledby="hci-t-sg" tabindex="0" hidden=""><div class="vs2">
       <div><span class="lb2 b">Before</span><span class="flat">Download report</span><small>Plain text. Is it a label or a link? Nothing says "tap me".</small></div>
       <div><span class="lb2 g">After</span><button type="button" class="dl" data-hci="dl">⬇ Download report</button><small>Shape, colour, icon and a pointer cursor signal that it is clickable.</small></div>
     </div></div>
-    <div class="pn" data-panel="cn" hidden=""><div class="vs2">
+    <div class="pn" data-panel="cn" role="tabpanel" id="hci-p-cn" aria-labelledby="hci-t-cn" tabindex="0" hidden=""><div class="vs2">
       <div><span class="lb2 b">Before</span><input class="in" value="31/02/2025" aria-label="Appointment date"><button type="button" class="pay" data-hci="book">Book</button><small class="err" hidden="">Invalid date. Start again.</small><small>Free typing lets people make mistakes, then scolds them afterwards.</small></div>
       <div><span class="lb2 g">After</span><div class="chips"><button type="button" aria-pressed="false">Tue 11 Nov</button><button type="button" aria-pressed="false">Wed 12 Nov</button><button type="button" disabled="">Thu 13 Nov · full</button></div><small>Only valid options are offered, so the error cannot happen.</small></div>
     </div></div>
-    <div class="pn" data-panel="mp" hidden=""><div class="vs2">
+    <div class="pn" data-panel="mp" role="tabpanel" id="hci-p-mp" aria-labelledby="hci-t-mp" tabindex="0" hidden=""><div class="vs2">
       <div><span class="lb2 b">Before</span><div class="bg"><i></i><i></i><i></i><i></i></div><div class="kr"><button type="button" data-k="1" aria-label="Knob 1"></button><button type="button" data-k="3" aria-label="Knob 2"></button><button type="button" data-k="0" aria-label="Knob 3"></button><button type="button" data-k="2" aria-label="Knob 4"></button></div><small>Four knobs in a row, four burners in a square. Trial and error.</small></div>
       <div><span class="lb2 g">After</span><div class="bg"><div><i></i><button type="button" aria-label="Knob front left"></button></div><div><i></i><button type="button" aria-label="Knob front right"></button></div><div><i></i><button type="button" aria-label="Knob back left"></button></div><div><i></i><button type="button" aria-label="Knob back right"></button></div></div><small>Each control sits next to what it controls. No manual needed.</small></div>
     </div></div>
@@ -117,13 +117,21 @@ Copy and adapt. The HTML and CSS are scoped to this demo, so they will not touch
 (() => {
   const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
 
-  // generic tabs
+  /* generic tabs: a click shows the panel. A group whose markup has role="tablist" also gets the W3C APG keyboard:
+     one Tab stop on the selected tab, Left and Right Arrow wrap, Home and End, and a tab opens its panel as soon as it gets focus */
   $$('[data-tabs]').forEach(g=>{
-    const tabs=$$('[data-tab]',g);
-    tabs.forEach(b=>b.addEventListener('click',()=>{
-      tabs.forEach(x=>x.classList.toggle('on',x===b));
+    const tabs=$$('[data-tab]',g),aria=!!$('[role=tablist]',g);
+    const pick=(b,focus)=>{
+      tabs.forEach(x=>{const on=x===b;x.classList.toggle('on',on);if(aria){x.setAttribute('aria-selected',on);x.tabIndex=on?0:-1}});
       $$('[data-panel]',g).forEach(p=>p.hidden=p.dataset.panel!==b.dataset.tab);
-    }));
+      if(focus)b.focus();
+    };
+    tabs.forEach(b=>b.addEventListener('click',()=>pick(b)));
+    if(aria)g.addEventListener('keydown',e=>{
+      const i=tabs.indexOf(e.target),n=tabs.length;if(i<0)return;
+      const j={ArrowRight:(i+1)%n,ArrowLeft:(i+n-1)%n,Home:0,End:n-1}[e.key];
+      if(j===undefined)return;e.preventDefault();pick(tabs[j],true);
+    });
   });
 
   /* ---------- HCI: before / after ---------- */

@@ -6,6 +6,7 @@ Components and UX patterns · kindofui build 1015 · Live demo: https://kindofui
 
 Rows of records with a sticky header.
 
+- **Also called:** data grid
 - **Good for:** Comparing many records across columns
 - **Watch out:** Phones; switch to cards or a list
 - **Seen in:** Google Sheets, Airtable, admin panels, analytics tools
@@ -16,6 +17,7 @@ Rows of records with a sticky header.
 Build this UI pattern for my app: Sortable data table.
 
 What it is: Rows of records with a sticky header.
+Also called: data grid
 Good for: Comparing many records across columns.
 Watch out: Phones; switch to cards or a list.
 Seen in: Google Sheets, Airtable, admin panels, analytics tools

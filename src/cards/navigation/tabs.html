@@ -3,10 +3,10 @@
   <div class="stage s-tabs">
     <span class="lbl">Underline tabs</span>
     <div data-tabs>
-      <div class="ul"><button class="on" data-tab="o">Overview</button><button data-tab="s">Specs</button><button data-tab="r">Reviews (214)</button></div>
-      <p data-panel="o" style="margin:10px 0 0">Noise-cancelling headphones with 40 hours of battery.</p>
-      <p data-panel="s" hidden style="margin:10px 0 0">Bluetooth 5.3 · 250 g · USB‑C fast charge</p>
-      <p data-panel="r" hidden style="margin:10px 0 0">★★★★½ "Best I've owned for the price."</p>
+      <div class="ul" role="tablist" aria-label="Product details"><button type="button" class="on" role="tab" id="tb-o" aria-selected="true" aria-controls="tb-po" data-tab="o">Overview</button><button type="button" role="tab" id="tb-s" aria-selected="false" aria-controls="tb-ps" tabindex="-1" data-tab="s">Specs</button><button type="button" role="tab" id="tb-r" aria-selected="false" aria-controls="tb-pr" tabindex="-1" data-tab="r">Reviews (214)</button></div>
+      <p role="tabpanel" id="tb-po" aria-labelledby="tb-o" tabindex="0" data-panel="o" style="margin:10px 0 0">Noise-cancelling headphones with 40 hours of battery.</p>
+      <p role="tabpanel" id="tb-ps" aria-labelledby="tb-s" tabindex="0" data-panel="s" hidden style="margin:10px 0 0">Bluetooth 5.3 · 250 g · USB‑C fast charge</p>
+      <p role="tabpanel" id="tb-pr" aria-labelledby="tb-r" tabindex="0" data-panel="r" hidden style="margin:10px 0 0">★★★★½ "Best I've owned for the price."</p>
     </div>
     <span class="lbl">Segmented control</span>
     <div data-tabs style="display:grid;gap:8px">
@@ -14,5 +14,5 @@
       <span data-panel="d" hidden>6,240 steps today</span><span data-panel="w">41,880 steps this week</span><span data-panel="m" hidden>182,400 steps this month</span>
     </div>
   </div>
-  <div class="meta"><h3>Tabs &amp; segmented control</h3><p>Switch between views of the same thing without leaving the page. Click either control.</p><p class="seen"><b>Seen in:</b> product pages, browser tabs, iOS Settings, fitness apps</p></div>
+  <div class="meta"><h3>Tabs &amp; segmented control</h3><p>Switch between views of the same thing without leaving the page. Click either control. Press Tab to reach the selected tab. Then use Left and Right Arrow, Home and End to switch tabs. The segmented control uses Tab for each button.</p><p class="seen"><b>Seen in:</b> product pages, browser tabs, iOS Settings, fitness apps</p></div>
 </article>

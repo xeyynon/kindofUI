@@ -54,7 +54,7 @@
 .s-esum{display:grid;grid-template-rows:auto 1fr auto;gap:0}
 .s-esum .sc{overflow:auto;border:1px solid #e3e6ec;border-radius:8px;padding:8px 10px;display:grid;gap:7px;align-content:start}
 .s-esum .sum{border:2px solid #c2352b;border-radius:6px;padding:7px 9px;outline:none}
-.s-esum .sum:focus-visible{box-shadow:0 0 0 3px #f2c94c}
+.s-esum .sum:focus{outline:2px solid var(--ring);outline-offset:2px}
 .s-esum .sum b{display:block;font-size:12px;margin-bottom:3px}
 .s-esum .sum a{display:block;color:#b3261e;font-size:11.5px}
 .s-esum label{display:grid;gap:3px;font:600 11.5px var(--body)}
@@ -217,11 +217,11 @@
 .s-swipe .acts button{width:38px;height:38px;border-radius:50%;border:0;background:#fff;box-shadow:0 3px 8px rgba(0,0,0,.15);font-size:16px}
 .s-swipe .hint{position:absolute;top:8px;left:0;right:0;text-align:center;font:10px var(--mono);color:#9f1239}
 
-.s-chat{background:#fff;display:grid;grid-template-rows:auto 1fr auto;font-size:12px;color:#1f2430}
+.s-chat{background:#fff;display:grid;grid-template-rows:auto 1fr auto;grid-template-columns:minmax(0,1fr);font-size:12px;color:#1f2430}
 .s-chat .hd{padding:9px 12px;border-bottom:1px solid #eef0f3;display:flex;gap:8px;align-items:center;font-weight:600}
 .s-chat .hd i{width:22px;height:22px;border-radius:50%;background:linear-gradient(135deg,#3557e0,#22c1c3)}
 .s-chat .log{overflow-y:auto;padding:10px 12px;display:flex;flex-direction:column;gap:7px}
-.s-chat .m{max-width:78%;padding:7px 10px;border-radius:14px;line-height:1.35}
+.s-chat .m{max-width:78%;padding:7px 10px;border-radius:14px;line-height:1.35;overflow-wrap:anywhere}
 .s-chat .m.u{align-self:flex-end;background:#3557e0;color:#fff;border-bottom-right-radius:4px}
 .s-chat .m.b{align-self:flex-start;background:#eef0f4;border-bottom-left-radius:4px}
 .s-chat .qr{display:flex;gap:5px;flex-wrap:wrap}
@@ -239,6 +239,8 @@
 .s-modal .dlg .acts{display:flex;justify-content:flex-end;gap:8px;margin-top:4px}
 .s-modal .dlg button{border:1px solid #d6dae1;background:#fff;border-radius:6px;padding:6px 12px}
 .s-modal .dlg button.del{background:#dc2626;border-color:#dc2626;color:#fff}
+.s-modal .pgc :focus-visible,.s-modal .dlg :focus-visible{outline-color:#3557e0}
+.s-modal .toast :focus-visible{outline-color:#93c5fd}
 .s-modal .toast{position:absolute;left:50%;bottom:14px;transform:translateX(-50%);background:#111827;color:#fff;border-radius:8px;padding:8px 14px;display:flex;gap:12px;align-items:center;white-space:nowrap;box-shadow:0 8px 20px rgba(0,0,0,.25)}
 .s-modal .toast button{background:none;border:0;color:#93c5fd;font-weight:600;padding:0}
 

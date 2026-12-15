@@ -6,6 +6,7 @@ Components and UX patterns · kindofui build 1015 · Live demo: https://kindofui
 
 A modal blocks the page to ask for a decision. A toast is a short message at the bottom that confirms what happened and disappears.
 
+- **Also called:** dialog, pop-up, lightbox (modal); snackbar (toast)
 - **Good for:** Confirming destructive actions
 - **Watch out:** Interrupting for things that can wait
 - **Seen in:** GitHub delete dialogs, Gmail "Message sent · Undo"
@@ -16,6 +17,7 @@ A modal blocks the page to ask for a decision. A toast is a short message at the
 Build this UI pattern for my app: Modals & toasts.
 
 What it is: A modal blocks the page to ask for a decision. A toast is a short message at the bottom that confirms what happened and disappears.
+Also called: dialog, pop-up, lightbox (modal); snackbar (toast)
 Good for: Confirming destructive actions.
 Watch out: Interrupting for things that can wait.
 Seen in: GitHub delete dialogs, Gmail "Message sent · Undo"
@@ -66,6 +68,8 @@ Copy and adapt. The HTML and CSS are scoped to this demo, so they will not touch
 .s-modal .dlg .acts { display: flex; justify-content: flex-end; gap: 8px; margin-top: 4px; }
 .s-modal .dlg button { border: 1px solid #d6dae1; background: #fff; border-radius: 6px; padding: 6px 12px; }
 .s-modal .dlg button.del { background: #dc2626; border-color: #dc2626; color: #fff; }
+.s-modal .pgc :focus-visible,.s-modal .dlg :focus-visible { outline-color: #3557e0; }
+.s-modal .toast :focus-visible { outline-color: #93c5fd; }
 .s-modal .toast { position: absolute; left: 50%; bottom: 14px; transform: translateX(-50%); background: #111827; color: #fff; border-radius: 8px; padding: 8px 14px; display: flex; gap: 12px; align-items: center; white-space: nowrap; box-shadow: 0 8px 20px rgba(0,0,0,.25); }
 .s-modal .toast button { background: none; border: 0; color: #93c5fd; font-weight: 600; padding: 0; }
 ```
@@ -80,11 +84,12 @@ Copy and adapt. The HTML and CSS are scoped to this demo, so they will not touch
   const ov=$('#mo-ov'),toast=$('#mo-toast');let tt;
   const moOpen=$('#mo-open'),moDlg=ov.querySelector('[role=dialog]');
   const moClose=()=>{ov.hidden=true;moDlg.removeAttribute('aria-modal');moOpen.focus()};
-  moOpen.addEventListener('click',()=>{ov.hidden=false;moDlg.setAttribute('aria-modal','true');toast.hidden=true;$('#mo-cancel').focus()});
+  moOpen.addEventListener('click',()=>{ov.hidden=false;moDlg.setAttribute('aria-modal','true');clearTimeout(tt);toast.hidden=true;$('#mo-cancel').focus()});
   $('#mo-cancel').addEventListener('click',moClose);
   ov.addEventListener('keydown',e=>{if(e.key==='Escape'){e.stopPropagation();moClose();return}
     if(e.key==='Tab'){const f=[...moDlg.querySelectorAll('button')],i=f.indexOf(document.activeElement);if(e.shiftKey&&i<=0){e.preventDefault();f[f.length-1].focus()}else if(!e.shiftKey&&i===f.length-1){e.preventDefault();f[0].focus()}}});
-  $('#mo-del').addEventListener('click',()=>{ov.hidden=true;moDlg.removeAttribute('aria-modal');toast.hidden=false;$('#mo-undo').focus();clearTimeout(tt);tt=setTimeout(()=>{toast.hidden=true},4000)});
-  $('#mo-undo').addEventListener('click',()=>{toast.hidden=true});
+  const moHide=()=>{clearTimeout(tt);const had=toast.contains(document.activeElement);toast.hidden=true;if(had)moOpen.focus()};
+  $('#mo-del').addEventListener('click',()=>{ov.hidden=true;moDlg.removeAttribute('aria-modal');toast.hidden=false;$('#mo-undo').focus();clearTimeout(tt);tt=setTimeout(moHide,10000)});
+  $('#mo-undo').addEventListener('click',moHide);
 })();
 ```

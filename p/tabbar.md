@@ -6,6 +6,7 @@ Navigation · kindofui build 1015 · Live demo: https://kindofui.vercel.app/#tab
 
 Three to five main sections pinned to the bottom of a phone screen, within easy reach of the thumb.
 
+- **Also called:** bottom navigation
 - **Good for:** 3 to 5 top-level sections on mobile
 - **Watch out:** More than five items or rarely used pages
 - **Seen in:** Instagram, YouTube, WhatsApp, most iOS apps
@@ -16,6 +17,7 @@ Three to five main sections pinned to the bottom of a phone screen, within easy 
 Build this navigation pattern for my app: Bottom tab bar.
 
 What it is: Three to five main sections pinned to the bottom of a phone screen, within easy reach of the thumb.
+Also called: bottom navigation
 Good for: 3 to 5 top-level sections on mobile.
 Watch out: More than five items or rarely used pages.
 Seen in: Instagram, YouTube, WhatsApp, most iOS apps
@@ -81,13 +83,21 @@ Copy and adapt. The HTML and CSS are scoped to this demo, so they will not touch
 (() => {
   const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
 
-  // generic tabs
+  /* generic tabs: a click shows the panel. A group whose markup has role="tablist" also gets the W3C APG keyboard:
+     one Tab stop on the selected tab, Left and Right Arrow wrap, Home and End, and a tab opens its panel as soon as it gets focus */
   $$('[data-tabs]').forEach(g=>{
-    const tabs=$$('[data-tab]',g);
-    tabs.forEach(b=>b.addEventListener('click',()=>{
-      tabs.forEach(x=>x.classList.toggle('on',x===b));
+    const tabs=$$('[data-tab]',g),aria=!!$('[role=tablist]',g);
+    const pick=(b,focus)=>{
+      tabs.forEach(x=>{const on=x===b;x.classList.toggle('on',on);if(aria){x.setAttribute('aria-selected',on);x.tabIndex=on?0:-1}});
       $$('[data-panel]',g).forEach(p=>p.hidden=p.dataset.panel!==b.dataset.tab);
-    }));
+      if(focus)b.focus();
+    };
+    tabs.forEach(b=>b.addEventListener('click',()=>pick(b)));
+    if(aria)g.addEventListener('keydown',e=>{
+      const i=tabs.indexOf(e.target),n=tabs.length;if(i<0)return;
+      const j={ArrowRight:(i+1)%n,ArrowLeft:(i+n-1)%n,Home:0,End:n-1}[e.key];
+      if(j===undefined)return;e.preventDefault();pick(tabs[j],true);
+    });
   });
 })();
 ```

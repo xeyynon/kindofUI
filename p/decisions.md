@@ -119,3 +119,15 @@ Is it an error the person has to fix?
    - **No:** Is it about the whole page or app, like being offline or a trial ending?
       - **Yes:** **Use: Banner.** A bar at the top that stays until the situation changes, with what to do next. See [Error states](errors.md).
       - **No:** **Use: Toast, with care.** Fine for a small confirmation of something the person just did, ideally with Undo. Keep it on screen long enough to read, announce it as a status, and make the result findable elsewhere. Source: Adrian Roselli on toast messages. See [Modals & toasts](modal.md).
+
+## Date fields or a calendar picker?
+
+Are people choosing from dates you offer, like booking an appointment or a delivery slot?
+- **Yes:** **Use: Calendar picker, with a text field too.** A calendar helps when people need a date in the near future or recent past, need the day of the week, or need to see dates next to each other. Never make it the only way in: people must be able to type the date, including when JavaScript fails. Source: GOV.UK Design System, Dates pattern. In GOV.UK Discussion #2375 (2022), service teams reported a user confused by weeks starting on Monday or Sunday, and a calendar that did not scale down to small phones.
+- **No:** Do people know the exact date, or can they look it up, like a date of birth?
+   - **Yes:** Are they copying it from a document or card, like a passport or a bank card?
+      - **Yes, from a document:** **Use: Fields that match the document.** Lay out the fields in the same format as the date on the document, so people can copy it across accurately. Source: GOV.UK Design System, Dates pattern.
+      - **No, they remember it:** **Use: Three text fields: day, month and year.** Group them in a fieldset whose legend asks the question, with a visible label on each field. Use type="text" with inputmode="numeric" for the number keypad: GOV.UK moved away from type="number" after finding problems with Dragon, NVDA and browsers changing the value. Never move focus to the next field by itself, accept month names like "jan", and for a date of birth add autocomplete="bday-day", "bday-month" and "bday-year". Sources: GOV.UK Design System, Date input; GDS blog on input type number (2020). See [Label placement](labels.md).
+   - **No:** Is it relative to today or another date, like a reminder?
+      - **Yes:** **Use: Relative choices.** Let people enter or pick dates like "tomorrow" or "1 day before", and show the day of the week if it matters. Source: GOV.UK Design System, Dates pattern.
+      - **No:** **Use: Allow an approximate date.** When people may not know or remember, accept something like "December 2017" instead of an exact day. In GOV.UK Discussion #2375 (2022), one service asked only for a year and added a "This date is approximate" checkbox, which reassured people in testing. Sources: GOV.UK Design System, Dates pattern; Discussion #2375.

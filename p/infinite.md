@@ -6,6 +6,7 @@ Components and UX patterns · kindofui build 1015 · Live demo: https://kindofui
 
 Infinite scroll keeps loading as you reach the bottom, good for browsing. Pagination splits results into numbered pages, good for finding and returning to things.
 
+- **Also called:** endless scroll
 - **Good for:** Casual browsing feeds
 - **Watch out:** Search results or anything people return to
 - **Seen in:** Instagram and X feeds (infinite), Google results and Amazon (pages)
@@ -16,6 +17,7 @@ Infinite scroll keeps loading as you reach the bottom, good for browsing. Pagina
 Build this UI pattern for my app: Infinite scroll vs pagination.
 
 What it is: Infinite scroll keeps loading as you reach the bottom, good for browsing. Pagination splits results into numbered pages, good for finding and returning to things.
+Also called: endless scroll
 Good for: Casual browsing feeds.
 Watch out: Search results or anything people return to.
 Seen in: Instagram and X feeds (infinite), Google results and Amazon (pages)

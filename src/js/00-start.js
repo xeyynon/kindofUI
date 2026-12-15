@@ -8,13 +8,21 @@
   // generic toggles
   $$('[data-toggle]').forEach(b=>b.addEventListener('click',()=>b.setAttribute('aria-pressed',b.getAttribute('aria-pressed')!=='true')));
 
-  // generic tabs
+  /* generic tabs: a click shows the panel. A group whose markup has role="tablist" also gets the W3C APG keyboard:
+     one Tab stop on the selected tab, Left and Right Arrow wrap, Home and End, and a tab opens its panel as soon as it gets focus */
   $$('[data-tabs]').forEach(g=>{
-    const tabs=$$('[data-tab]',g);
-    tabs.forEach(b=>b.addEventListener('click',()=>{
-      tabs.forEach(x=>x.classList.toggle('on',x===b));
+    const tabs=$$('[data-tab]',g),aria=!!$('[role=tablist]',g);
+    const pick=(b,focus)=>{
+      tabs.forEach(x=>{const on=x===b;x.classList.toggle('on',on);if(aria){x.setAttribute('aria-selected',on);x.tabIndex=on?0:-1}});
       $$('[data-panel]',g).forEach(p=>p.hidden=p.dataset.panel!==b.dataset.tab);
-    }));
+      if(focus)b.focus();
+    };
+    tabs.forEach(b=>b.addEventListener('click',()=>pick(b)));
+    if(aria)g.addEventListener('keydown',e=>{
+      const i=tabs.indexOf(e.target),n=tabs.length;if(i<0)return;
+      const j={ArrowRight:(i+1)%n,ArrowLeft:(i+n-1)%n,Home:0,End:n-1}[e.key];
+      if(j===undefined)return;e.preventDefault();pick(tabs[j],true);
+    });
   });
 
   // hamburger
@@ -274,12 +282,15 @@
   const ov=$('#mo-ov'),toast=$('#mo-toast');let tt;
   const moOpen=$('#mo-open'),moDlg=ov.querySelector('[role=dialog]');
   const moClose=()=>{ov.hidden=true;moDlg.removeAttribute('aria-modal');moOpen.focus()};
-  moOpen.addEventListener('click',()=>{ov.hidden=false;moDlg.setAttribute('aria-modal','true');toast.hidden=true;$('#mo-cancel').focus()});
+  moOpen.addEventListener('click',()=>{ov.hidden=false;moDlg.setAttribute('aria-modal','true');clearTimeout(tt);toast.hidden=true;$('#mo-cancel').focus()});
   $('#mo-cancel').addEventListener('click',moClose);
   ov.addEventListener('keydown',e=>{if(e.key==='Escape'){e.stopPropagation();moClose();return}
     if(e.key==='Tab'){const f=[...moDlg.querySelectorAll('button')],i=f.indexOf(document.activeElement);if(e.shiftKey&&i<=0){e.preventDefault();f[f.length-1].focus()}else if(!e.shiftKey&&i===f.length-1){e.preventDefault();f[0].focus()}}});
-  $('#mo-del').addEventListener('click',()=>{ov.hidden=true;moDlg.removeAttribute('aria-modal');toast.hidden=false;$('#mo-undo').focus();clearTimeout(tt);tt=setTimeout(()=>{toast.hidden=true},4000)});
-  $('#mo-undo').addEventListener('click',()=>{toast.hidden=true});
+  const moHide=()=>{clearTimeout(tt);const had=toast.contains(document.activeElement);toast.hidden=true;if(had)moOpen.focus()};
+  const moUndo=$('#mo-undo'),moMsg=toast.firstChild;
+  $('#mo-del').addEventListener('click',()=>{ov.hidden=true;moDlg.removeAttribute('aria-modal');moMsg.nodeValue='Project deleted';moUndo.hidden=false;toast.hidden=false;moUndo.focus();clearTimeout(tt);tt=setTimeout(moHide,10000)});
+  // R-12: Undo says what happened in the same status toast, then focus returns to the button that started it
+  moUndo.addEventListener('click',()=>{clearTimeout(tt);moMsg.nodeValue='Project restored';moOpen.focus();moUndo.hidden=true;tt=setTimeout(()=>{toast.hidden=true},4000)});
 
   // fake countdown
   let s=299;const dt=$('#dp-t');setInterval(()=>{s=s<=0?299:s-1;dt.textContent=String(Math.floor(s/60)).padStart(2,'0')+':'+String(s%60).padStart(2,'0')},1000);

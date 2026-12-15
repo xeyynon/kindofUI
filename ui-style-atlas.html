@@ -160,10 +160,22 @@ html{scroll-padding-top:130px}
 .seen b{font-weight:600;color:var(--fg)}
 .kx-support{font:13px/1.5 var(--body);color:var(--muted)}
 .kx-support b{font-weight:600;color:var(--fg)}
+/* "Also called" line under the description, as quiet as the Seen in line (two classes so it beats .meta p in 21-look-b.css) */
+.meta .kx-aka{font:var(--t-meta)/1.5 var(--body);color:var(--muted)}
+.kx-aka b{font-weight:600;color:var(--fg)}
 .pill{font:600 10px var(--mono);letter-spacing:.06em;text-transform:uppercase;padding:2px 7px;border-radius:4px;border:1px solid var(--line);color:var(--muted)}
 .pill.bad{color:var(--warn);border-color:var(--warn)}
 button{font:inherit;cursor:pointer}
 :focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+/* R10-B5: a focus ring inside a demo stage takes the stage's colours, not the page theme's (the page's dark-theme ring is too pale on white).
+   Most stages stay light in both themes: stage blue. Stages that stay dark: the light ring. Stages that show the page behind them: the page accent.
+   Checked in both themes with MD/round10/fix/ring-sweep.cjs (3:1 or better against the colour under the ring). */
+.stage{--ring:#3557e0}
+.stage.s-dark,.stage.s-aur,.stage.s-neon,.stage.s-pix,.stage.s-deco,.stage.s-scrolly,.stage.s-ff{--ring:#8aa2ff}
+.stage.s-skeu,.stage.s-fs,.stage.s-swipe,.stage.s-voice,.stage.s-cb{--ring:var(--accent)}
+.stage :focus-visible{outline-color:var(--ring)}
+/* fields whose own styles remove the outline show the ring on their box */
+.s-sf .sb:focus-within,.s-pb .box:focus-within{outline:2px solid var(--ring);outline-offset:2px}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 
 /* shared helpers inside stages */
@@ -478,12 +490,13 @@ button{font:inherit;cursor:pointer}
 
 .s-tabs{background:#fff;color:#1f2430;padding:18px;display:grid;gap:18px;align-content:start;font-size:13px}
 .s-tabs .ul{display:flex;gap:18px;border-bottom:1px solid #e3e6ec}
-.s-tabs .ul button{border:0;background:none;padding:8px 0;color:#777;border-bottom:2px solid transparent;margin-bottom:-1px}
+.s-tabs .ul button{border:0;background:none;padding:8px 0;color:#5f6672;border-bottom:2px solid transparent;margin-bottom:-1px}
 .s-tabs .ul button.on{color:#3557e0;border-color:#3557e0;font-weight:600}
 .s-tabs .seg{display:inline-flex;background:#eef0f4;border-radius:9px;padding:3px;gap:2px;justify-self:start}
 .s-tabs .seg button{border:0;background:none;padding:5px 14px;border-radius:7px;font-size:12px;color:#555}
 .s-tabs .seg button.on{background:#fff;box-shadow:0 1px 3px rgba(0,0,0,.15);color:#111;font-weight:600}
-.s-tabs .lbl{font:10px var(--mono);color:#999;text-transform:uppercase;letter-spacing:.08em}
+.s-tabs :focus-visible{outline-color:#3557e0}
+.s-tabs .lbl{font:10px var(--mono);color:#6b7280;text-transform:uppercase;letter-spacing:.08em}
 
 /* ===== INTERACTION ===== */
 .s-micro{background:#fff;color:#1f2430;display:flex;align-items:center;justify-content:center;gap:26px;flex-wrap:wrap;padding:14px}
@@ -541,7 +554,7 @@ button{font:inherit;cursor:pointer}
 .s-esum{display:grid;grid-template-rows:auto 1fr auto;gap:0}
 .s-esum .sc{overflow:auto;border:1px solid #e3e6ec;border-radius:8px;padding:8px 10px;display:grid;gap:7px;align-content:start}
 .s-esum .sum{border:2px solid #c2352b;border-radius:6px;padding:7px 9px;outline:none}
-.s-esum .sum:focus-visible{box-shadow:0 0 0 3px #f2c94c}
+.s-esum .sum:focus{outline:2px solid var(--ring);outline-offset:2px}
 .s-esum .sum b{display:block;font-size:12px;margin-bottom:3px}
 .s-esum .sum a{display:block;color:#b3261e;font-size:11.5px}
 .s-esum label{display:grid;gap:3px;font:600 11.5px var(--body)}
@@ -704,11 +717,11 @@ button{font:inherit;cursor:pointer}
 .s-swipe .acts button{width:38px;height:38px;border-radius:50%;border:0;background:#fff;box-shadow:0 3px 8px rgba(0,0,0,.15);font-size:16px}
 .s-swipe .hint{position:absolute;top:8px;left:0;right:0;text-align:center;font:10px var(--mono);color:#9f1239}
 
-.s-chat{background:#fff;display:grid;grid-template-rows:auto 1fr auto;font-size:12px;color:#1f2430}
+.s-chat{background:#fff;display:grid;grid-template-rows:auto 1fr auto;grid-template-columns:minmax(0,1fr);font-size:12px;color:#1f2430}
 .s-chat .hd{padding:9px 12px;border-bottom:1px solid #eef0f3;display:flex;gap:8px;align-items:center;font-weight:600}
 .s-chat .hd i{width:22px;height:22px;border-radius:50%;background:linear-gradient(135deg,#3557e0,#22c1c3)}
 .s-chat .log{overflow-y:auto;padding:10px 12px;display:flex;flex-direction:column;gap:7px}
-.s-chat .m{max-width:78%;padding:7px 10px;border-radius:14px;line-height:1.35}
+.s-chat .m{max-width:78%;padding:7px 10px;border-radius:14px;line-height:1.35;overflow-wrap:anywhere}
 .s-chat .m.u{align-self:flex-end;background:#3557e0;color:#fff;border-bottom-right-radius:4px}
 .s-chat .m.b{align-self:flex-start;background:#eef0f4;border-bottom-left-radius:4px}
 .s-chat .qr{display:flex;gap:5px;flex-wrap:wrap}
@@ -726,6 +739,8 @@ button{font:inherit;cursor:pointer}
 .s-modal .dlg .acts{display:flex;justify-content:flex-end;gap:8px;margin-top:4px}
 .s-modal .dlg button{border:1px solid #d6dae1;background:#fff;border-radius:6px;padding:6px 12px}
 .s-modal .dlg button.del{background:#dc2626;border-color:#dc2626;color:#fff}
+.s-modal .pgc :focus-visible,.s-modal .dlg :focus-visible{outline-color:#3557e0}
+.s-modal .toast :focus-visible{outline-color:#93c5fd}
 .s-modal .toast{position:absolute;left:50%;bottom:14px;transform:translateX(-50%);background:#111827;color:#fff;border-radius:8px;padding:8px 14px;display:flex;gap:12px;align-items:center;white-space:nowrap;box-shadow:0 8px 20px rgba(0,0,0,.25)}
 .s-modal .toast button{background:none;border:0;color:#93c5fd;font-weight:600;padding:0}
 
@@ -960,6 +975,12 @@ nav.index button.on .kn{color:inherit}
 .tl-lines span{color:var(--muted);flex:none;min-width:56px}
 .tl-lines code{font:12.5px var(--mono);overflow:hidden;text-overflow:ellipsis;white-space:nowrap;min-width:0}
 .tl-lookfoot{margin-top:12px}
+.tl-groupsrc{margin:0 0 4px;max-width:80ch}
+.tl-crit{margin-top:24px;padding-top:4px;border-top:1px solid var(--line)}
+.tl-crit h3:focus{outline:none}
+.tl-answer .tl-pick:focus{outline:none}
+.tl-crit .tl-src{max-width:80ch}
+.tl-critpre{margin:8px 0 0;padding:12px;border:1px solid var(--line);border-radius:8px;background:var(--bg);font:12px/1.5 var(--mono);white-space:pre-wrap;word-break:break-word}
 
 /* ---------- build 1011: finding things, phones, polish ---------- */
 .codebtn{display:inline-flex;align-items:center;gap:6px}
@@ -1625,18 +1646,27 @@ button.cmplab{border:0;background:none;padding:0;font:inherit;cursor:pointer}
 .s-sf li:hover{background:#f3f4f7}
 
 /* ================= v2: components ================= */
-.s-val{background:#fff;color:#1f2430;padding:14px 20px;font-size:12px;overflow:auto}
-.s-val form{display:grid;gap:4px}
-.s-val label{font-weight:600;margin-top:4px}
-.s-val input{border:1.5px solid #cfd5dd;border-radius:7px;padding:8px 10px;font:13px var(--body);color:#1f2430}
-.s-val input.bad{border-color:#dc2626;background:#fef2f2}
+.s-val{background:#fff;color:#1f2430;padding:8px 16px;font-size:12px;overflow:auto}
+.s-val form{display:grid;gap:3px}
+.s-val label{font-weight:600;margin-top:2px}
+.s-val input{border:1.5px solid #cfd5dd;border-radius:7px;padding:6px 10px;font:13px var(--body);color:#1f2430}
+.s-val input.bad{border-color:#c2352b;border-width:2px}
 .s-val input.ok{border-color:#16a34a}
-.s-val .msg{font-size:11px;min-height:15px}
-.s-val .msg.bad{color:#dc2626}.s-val .msg.ok{color:#16a34a}
+.s-val .msg{font-size:11px;line-height:1.3;min-height:14px}
+.s-val button+.msg:empty{min-height:0}
+.s-val .msg.bad{color:#b3261e}.s-val .msg.ok{color:#15803d}
+.s-val :focus-visible{outline-color:#3557e0}
+.s-val .vh{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+/* R-01: one line (heading and a link per field) so the stage never overflows; the full messages stay at the fields */
+.s-val .sum{border:2px solid #c2352b;border-radius:6px;padding:4px 8px;margin-bottom:2px;outline:none}
+.s-val .sum:focus{outline:2px solid var(--ring);outline-offset:2px}
+.s-val .sum b{font-size:12px}
+.s-val .sum ul{display:inline;margin:0;padding:0;list-style:none}
+.s-val .sum li{display:inline;margin-left:8px}
+.s-val .sum a{color:#b3261e;font-size:12px}
 .s-val .mt{height:5px;background:#eceef2;border-radius:3px;overflow:hidden}
 .s-val .mt i{display:block;height:100%;width:0;transition:width .2s,background .2s}
-.s-val button{margin-top:6px;border:0;background:#3557e0;color:#fff;border-radius:7px;padding:9px;font-weight:600}
-.s-val button:disabled{background:#a9b6ec;cursor:not-allowed}
+.s-val button{margin-top:4px;border:0;background:#3557e0;color:#fff;border-radius:7px;padding:8px;font-weight:600}
 
 .s-fac{background:#fff;color:#1f2430;display:grid;grid-template-columns:120px 1fr;font-size:12px}
 .s-fac .fl{padding:12px;border-right:1px solid #eef0f3;display:grid;gap:4px;align-content:start}
@@ -1653,7 +1683,7 @@ button.cmplab{border:0;background:none;padding:0;font:inherit;cursor:pointer}
 
 .s-ac{background:#fff;color:#1f2430;padding:20px;display:grid;gap:6px;align-content:start;font-size:12px}
 .s-ac label{font-weight:600}
-.s-ac input{width:100%;border:1.5px solid #3557e0;border-radius:8px;padding:9px 11px;font:13px var(--body);box-shadow:0 0 0 3px rgba(53,87,224,.15);outline:none;color:#1f2430}
+.s-ac input{width:100%;border:1.5px solid #3557e0;border-radius:8px;padding:9px 11px;font:13px var(--body);box-shadow:0 0 0 3px rgba(53,87,224,.15);color:#1f2430}
 .s-ac ul{list-style:none;margin:4px 0 0;padding:4px;border:1px solid #e3e6ec;border-radius:8px;box-shadow:0 10px 24px rgba(0,0,0,.1);max-height:150px;overflow:auto;background:#fff}
 .s-ac li{padding:6px 8px;border-radius:5px;cursor:pointer;display:flex;justify-content:space-between;gap:8px}
 .s-ac li b{font-weight:400}
@@ -1789,7 +1819,7 @@ button.cmplab{border:0;background:none;padding:0;font:inherit;cursor:pointer}
 .s-auth .sub{color:#666}
 .s-auth .otp{display:flex;gap:6px;margin:2px 0}
 .s-auth .otp input{width:36px;height:42px;text-align:center;font:600 18px var(--mono);border:1.5px solid #cfd5dd;border-radius:8px;color:#1f2430;padding:0}
-.s-auth .otp input:focus{border-color:#3557e0;outline:none;box-shadow:0 0 0 3px rgba(53,87,224,.18)}
+.s-auth .otp input:focus{border-color:#3557e0}
 .s-auth .otp.ok input{border-color:#16a34a;background:#f0fdf4}
 .s-auth .st{color:#888;font-size:11px}
 .s-auth .st.ok{color:#16a34a;font-weight:600}
@@ -3052,10 +3082,10 @@ nav.index button,.cmptabs button{height:var(--btn-h-md);padding:0 12px;font:var(
   <div class="stage s-tabs">
     <span class="lbl">Underline tabs</span>
     <div data-tabs>
-      <div class="ul"><button class="on" data-tab="o">Overview</button><button data-tab="s">Specs</button><button data-tab="r">Reviews (214)</button></div>
-      <p data-panel="o" style="margin:10px 0 0">Noise-cancelling headphones with 40 hours of battery.</p>
-      <p data-panel="s" hidden style="margin:10px 0 0">Bluetooth 5.3 · 250 g · USB‑C fast charge</p>
-      <p data-panel="r" hidden style="margin:10px 0 0">★★★★½ "Best I've owned for the price."</p>
+      <div class="ul" role="tablist" aria-label="Product details"><button type="button" class="on" role="tab" id="tb-o" aria-selected="true" aria-controls="tb-po" data-tab="o">Overview</button><button type="button" role="tab" id="tb-s" aria-selected="false" aria-controls="tb-ps" tabindex="-1" data-tab="s">Specs</button><button type="button" role="tab" id="tb-r" aria-selected="false" aria-controls="tb-pr" tabindex="-1" data-tab="r">Reviews (214)</button></div>
+      <p role="tabpanel" id="tb-po" aria-labelledby="tb-o" tabindex="0" data-panel="o" style="margin:10px 0 0">Noise-cancelling headphones with 40 hours of battery.</p>
+      <p role="tabpanel" id="tb-ps" aria-labelledby="tb-s" tabindex="0" data-panel="s" hidden style="margin:10px 0 0">Bluetooth 5.3 · 250 g · USB‑C fast charge</p>
+      <p role="tabpanel" id="tb-pr" aria-labelledby="tb-r" tabindex="0" data-panel="r" hidden style="margin:10px 0 0">★★★★½ "Best I've owned for the price."</p>
     </div>
     <span class="lbl">Segmented control</span>
     <div data-tabs style="display:grid;gap:8px">
@@ -3063,7 +3093,7 @@ nav.index button,.cmptabs button{height:var(--btn-h-md);padding:0 12px;font:var(
       <span data-panel="d" hidden>6,240 steps today</span><span data-panel="w">41,880 steps this week</span><span data-panel="m" hidden>182,400 steps this month</span>
     </div>
   </div>
-  <div class="meta"><h3>Tabs &amp; segmented control</h3><p>Switch between views of the same thing without leaving the page. Click either control.</p><p class="seen"><b>Seen in:</b> product pages, browser tabs, iOS Settings, fitness apps</p></div>
+  <div class="meta"><h3>Tabs &amp; segmented control</h3><p>Switch between views of the same thing without leaving the page. Click either control. Press Tab to reach the selected tab. Then use Left and Right Arrow, Home and End to switch tabs. The segmented control uses Tab for each button.</p><p class="seen"><b>Seen in:</b> product pages, browser tabs, iOS Settings, fitness apps</p></div>
 </article>
 
 <article class="demo" id="dropdown">
@@ -3377,12 +3407,13 @@ nav.index button,.cmptabs button{height:var(--btn-h-md);padding:0 12px;font:var(
 <article class="demo" id="validation">
   <div class="stage s-val">
     <form id="val" novalidate>
-      <label for="v-email">Email</label><input id="v-email" type="email" value="neha@brewly" autocomplete="off"><span class="msg" id="v-em"></span>
-      <label for="v-pw">Password</label><input id="v-pw" type="password" value="Coffee1" autocomplete="off"><div class="mt"><i id="v-bar"></i></div><span class="msg" id="v-pm"></span>
-      <button type="submit">Create account</button>
+      <div class="sum" id="v-sum" role="alert" tabindex="-1" hidden><b>There is a problem:</b><ul></ul></div>
+      <label for="v-email">Email</label><input id="v-email" type="email" value="neha@brewly" autocomplete="off" aria-describedby="v-em"><span class="msg" id="v-em"></span>
+      <label for="v-pw">Password</label><input id="v-pw" type="password" value="Coffee1" autocomplete="off" aria-describedby="v-pm"><div class="mt" aria-hidden="true"><i id="v-bar"></i></div><span class="msg" id="v-pm"></span>
+      <button type="submit">Create account</button><span class="msg ok" id="v-done" role="status"></span>
     </form>
   </div>
-  <div class="meta"><h3>Inline form validation</h3><p>Fields check themselves as you type and say exactly how to fix the problem, with a live password strength meter. Fix both fields to enable the button.</p><p class="seen"><b>Seen in:</b> Stripe checkout, Google account sign-up</p></div>
+  <div class="meta"><h3>Inline form validation</h3><p>A field is checked when you leave it, then again as you type once it shows an error. Each message says how to fix the problem. Create account stays enabled: it checks both fields, names the ones to fix in a box at the top and moves focus there. The Error summary on submit card shows the full pattern.</p><p class="seen"><b>Seen in:</b> Stripe checkout, Google account sign-up</p></div>
 </article>
 
 <article class="demo" id="facets">
@@ -3609,7 +3640,7 @@ nav.index button,.cmptabs button{height:var(--btn-h-md);padding:0 12px;font:var(
     <div><span class="lb2 b">16 choices at once</span><div class="m16"><span>Overview</span><span>Invoices</span><span>Payments</span><span>Taxes</span><span>Members</span><span>Roles</span><span>Invites</span><span>Audit log</span><span>Sales</span><span>Traffic</span><span>Exports</span><span>Profile</span><span>Security</span><span>Plan</span><span>API keys</span><span>Integrations</span></div></div>
     <div><span class="lb2 g">Grouped into 4</span><div class="m4"><details open><summary>Billing</summary><span>Invoices</span><span>Payments</span><span>Taxes</span></details><details><summary>Team</summary><span>Members</span><span>Roles</span><span>Invites</span></details><details><summary>Reports</summary><span>Sales</span><span>Traffic</span><span>Exports</span></details><details><summary>Settings</summary><span>Profile</span><span>Security</span><span>API keys</span></details></div></div>
   </div></div>
-  <div class="meta"><h3>Hick's law</h3><p>The more choices people see at once, the longer they take to decide. Group and reduce options.</p><p class="seen"><b>Based on:</b> W. E. Hick, 1952, On the rate of gain of information; Ray Hyman, 1953</p></div>
+  <div class="meta"><h3>Hick's law</h3><p>The more choices people see at once, the longer they can take to decide. Group options into clear categories.</p><p class="seen"><b>Based on:</b> W. E. Hick, 1952, On the rate of gain of information; Ray Hyman, 1953</p></div>
 </article>
 
 <article class="demo" id="jakob">
@@ -3841,25 +3872,25 @@ nav.index button,.cmptabs button{height:var(--btn-h-md);padding:0 12px;font:var(
 
 <article class="demo" id="hci">
   <div class="stage s-hci" data-tabs>
-    <div class="tb">
-      <button type="button" class="on" data-tab="fb">Feedback</button>
-      <button type="button" data-tab="sg">Signifiers</button>
-      <button type="button" data-tab="cn">Constraints</button>
-      <button type="button" data-tab="mp">Mapping</button>
+    <div class="tb" role="tablist" aria-label="HCI principles">
+      <button type="button" class="on" data-tab="fb" role="tab" id="hci-t-fb" aria-controls="hci-p-fb" aria-selected="true">Feedback</button>
+      <button type="button" data-tab="sg" role="tab" id="hci-t-sg" aria-controls="hci-p-sg" aria-selected="false" tabindex="-1">Signifiers</button>
+      <button type="button" data-tab="cn" role="tab" id="hci-t-cn" aria-controls="hci-p-cn" aria-selected="false" tabindex="-1">Constraints</button>
+      <button type="button" data-tab="mp" role="tab" id="hci-t-mp" aria-controls="hci-p-mp" aria-selected="false" tabindex="-1">Mapping</button>
     </div>
-    <div class="pn" data-panel="fb"><div class="vs2">
+    <div class="pn" data-panel="fb" role="tabpanel" id="hci-p-fb" aria-labelledby="hci-t-fb" tabindex="0"><div class="vs2">
       <div><span class="lb2 b">Before</span><button type="button" class="pay" data-hci="silent">Pay ₹499</button><small>Tap it. Nothing changes, so you wonder if it worked and tap again. Double payment.</small></div>
       <div><span class="lb2 g">After</span><button type="button" class="pay" data-hci="pay">Pay ₹499</button><small>Tap it. It shows progress, then a clear result. People always know the system's state.</small></div>
     </div></div>
-    <div class="pn" data-panel="sg" hidden><div class="vs2">
+    <div class="pn" data-panel="sg" role="tabpanel" id="hci-p-sg" aria-labelledby="hci-t-sg" tabindex="0" hidden><div class="vs2">
       <div><span class="lb2 b">Before</span><span class="flat">Download report</span><small>Plain text. Is it a label or a link? Nothing says "tap me".</small></div>
       <div><span class="lb2 g">After</span><button type="button" class="dl" data-hci="dl">⬇ Download report</button><small>Shape, colour, icon and a pointer cursor signal that it is clickable.</small></div>
     </div></div>
-    <div class="pn" data-panel="cn" hidden><div class="vs2">
+    <div class="pn" data-panel="cn" role="tabpanel" id="hci-p-cn" aria-labelledby="hci-t-cn" tabindex="0" hidden><div class="vs2">
       <div><span class="lb2 b">Before</span><input class="in" value="31/02/2025" aria-label="Appointment date"><button type="button" class="pay" data-hci="book">Book</button><small class="err" hidden>Invalid date. Start again.</small><small>Free typing lets people make mistakes, then scolds them afterwards.</small></div>
       <div><span class="lb2 g">After</span><div class="chips"><button type="button" aria-pressed="false">Tue 11 Nov</button><button type="button" aria-pressed="false">Wed 12 Nov</button><button type="button" disabled>Thu 13 Nov · full</button></div><small>Only valid options are offered, so the error cannot happen.</small></div>
     </div></div>
-    <div class="pn" data-panel="mp" hidden><div class="vs2">
+    <div class="pn" data-panel="mp" role="tabpanel" id="hci-p-mp" aria-labelledby="hci-t-mp" tabindex="0" hidden><div class="vs2">
       <div><span class="lb2 b">Before</span><div class="bg"><i></i><i></i><i></i><i></i></div><div class="kr"><button type="button" data-k="1" aria-label="Knob 1"></button><button type="button" data-k="3" aria-label="Knob 2"></button><button type="button" data-k="0" aria-label="Knob 3"></button><button type="button" data-k="2" aria-label="Knob 4"></button></div><small>Four knobs in a row, four burners in a square. Trial and error.</small></div>
       <div><span class="lb2 g">After</span><div class="bg"><div><i></i><button type="button" aria-label="Knob front left"></button></div><div><i></i><button type="button" aria-label="Knob front right"></button></div><div><i></i><button type="button" aria-label="Knob back left"></button></div><div><i></i><button type="button" aria-label="Knob back right"></button></div></div><small>Each control sits next to what it controls. No manual needed.</small></div>
     </div></div>
@@ -3952,7 +3983,7 @@ nav.index button,.cmptabs button{height:var(--btn-h-md);padding:0 12px;font:var(
 </div>
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/Sortable/1.15.2/Sortable.min.js" integrity="sha512-TelkP3PCMJv+viMWynjKcvLsQzx6dJHvIGhfqzFtZKgAjKM1YPqcwzzDEoTc/BHjf43PcPzTQOjuTr4YdE8lNQ==" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
-<script type="application/json" id="kui-baseline">{"version":"3.50.0","released":"2026-12-10","checked":33,"features":{"accent-color":{"name":"accent-color","b":false,"lo":null,"hi":null},"aspect-ratio":{"name":"aspect-ratio","b":"high","lo":"2021-09-20","hi":"2024-03-20"},"backdrop-filter":{"name":"backdrop-filter","b":"low","lo":"2024-09-16","hi":null},"clip-path":{"name":"clip-path","b":"high","lo":"2021-01-21","hi":"2023-07-21"},"conic-gradients":{"name":"Conic gradients","b":"high","lo":"2020-11-17","hi":"2023-05-17"},"container-queries":{"name":"Container queries (size)","b":"high","lo":"2023-02-14","hi":"2025-08-14"},"details-name":{"name":"Mutually exclusive <details> elements","b":"low","lo":"2024-09-03","hi":null},"focus-visible":{"name":":focus-visible","b":"high","lo":"2022-03-14","hi":"2024-09-14"},"has":{"name":":has()","b":"high","lo":"2023-12-19","hi":"2026-06-19"},"masks":{"name":"Masks","b":"high","lo":"2023-12-07","hi":"2026-06-07"},"mix-blend-mode":{"name":"mix-blend-mode","b":"high","lo":"2020-01-15","hi":"2022-07-15"},"prefers-reduced-motion":{"name":"prefers-reduced-motion media query","b":"high","lo":"2020-01-15","hi":"2022-07-15"},"scroll-snap":{"name":"Scroll snap","b":"high","lo":"2020-01-15","hi":"2022-07-15"},"sticky-positioning":{"name":"Sticky positioning","b":"high","lo":"2019-09-19","hi":"2022-03-19"}},"cards":{"bento":["container-queries"],"glass":["backdrop-filter"],"darkui":["conic-gradients","aspect-ratio"],"clay":["container-queries"],"swiss":["aspect-ratio"],"neon":["masks"],"liquidglass":["backdrop-filter","conic-gradients"],"vaporwave":["masks","conic-gradients"],"retrofuture":["clip-path"],"hud":["conic-gradients"],"spatial":["backdrop-filter","aspect-ratio"],"genz":["container-queries","clip-path"],"ascii":["conic-gradients"],"bauhaus":["clip-path","aspect-ratio"],"artdeco":["masks","conic-gradients"],"duotone":["mix-blend-mode"],"grain":["mix-blend-mode"],"holographic":["mix-blend-mode"],"fluent":["accent-color"],"cards":["aspect-ratio"],"listdetail":["focus-visible"],"carousel":["scroll-snap"],"shelf":["scroll-snap","aspect-ratio"],"parallax":["sticky-positioning"],"fullscreen":["scroll-snap"],"stickynav":["backdrop-filter","sticky-positioning"],"tabbar":["aspect-ratio"],"cmdk":["focus-visible"],"crumbs":["clip-path"],"fatfooter":["container-queries"],"dock":["has","backdrop-filter"],"accordion":["details-name"],"backtotop":["aspect-ratio"],"backbutton":["aspect-ratio"],"lastknown":["prefers-reduced-motion"],"delayspin":["accent-color","prefers-reduced-motion"],"errsummary":["focus-visible"],"datatable":["sticky-positioning","focus-visible"],"dragdrop":["focus-visible"],"lazyload":["aspect-ratio"],"loaders":["conic-gradients"],"jakob":["aspect-ratio"],"doherty":["aspect-ratio"],"nielsen":["container-queries"],"focus":["focus-visible"],"focusafter":["focus-visible"],"responsive":["container-queries"]}}</script>
+<script type="application/json" id="kui-baseline">{"version":"3.50.0","released":"2026-12-10","checked":33,"features":{"accent-color":{"name":"accent-color","b":false,"lo":null,"hi":null},"aspect-ratio":{"name":"aspect-ratio","b":"high","lo":"2021-09-20","hi":"2024-03-20"},"backdrop-filter":{"name":"backdrop-filter","b":"low","lo":"2024-09-16","hi":null},"clip-path":{"name":"clip-path","b":"high","lo":"2021-01-21","hi":"2023-07-21"},"conic-gradients":{"name":"Conic gradients","b":"high","lo":"2020-11-17","hi":"2023-05-17"},"container-queries":{"name":"Container queries (size)","b":"high","lo":"2023-02-14","hi":"2025-08-14"},"details-name":{"name":"Mutually exclusive <details> elements","b":"low","lo":"2024-09-03","hi":null},"focus-visible":{"name":":focus-visible","b":"high","lo":"2022-03-14","hi":"2024-09-14"},"has":{"name":":has()","b":"high","lo":"2023-12-19","hi":"2026-06-19"},"masks":{"name":"Masks","b":"high","lo":"2023-12-07","hi":"2026-06-07"},"mix-blend-mode":{"name":"mix-blend-mode","b":"high","lo":"2020-01-15","hi":"2022-07-15"},"prefers-reduced-motion":{"name":"prefers-reduced-motion media query","b":"high","lo":"2020-01-15","hi":"2022-07-15"},"scroll-snap":{"name":"Scroll snap","b":"high","lo":"2020-01-15","hi":"2022-07-15"},"sticky-positioning":{"name":"Sticky positioning","b":"high","lo":"2019-09-19","hi":"2022-03-19"}},"cards":{"bento":["container-queries"],"glass":["backdrop-filter"],"darkui":["conic-gradients","aspect-ratio"],"clay":["container-queries"],"swiss":["aspect-ratio"],"neon":["masks"],"liquidglass":["backdrop-filter","conic-gradients"],"vaporwave":["masks","conic-gradients"],"retrofuture":["clip-path"],"hud":["conic-gradients"],"spatial":["backdrop-filter","aspect-ratio"],"genz":["container-queries","clip-path"],"ascii":["conic-gradients"],"bauhaus":["clip-path","aspect-ratio"],"artdeco":["masks","conic-gradients"],"duotone":["mix-blend-mode"],"grain":["mix-blend-mode"],"holographic":["mix-blend-mode"],"fluent":["accent-color"],"cards":["aspect-ratio"],"listdetail":["focus-visible"],"carousel":["scroll-snap"],"shelf":["scroll-snap","aspect-ratio"],"parallax":["sticky-positioning"],"fullscreen":["scroll-snap"],"stickynav":["backdrop-filter","sticky-positioning"],"tabbar":["aspect-ratio"],"cmdk":["focus-visible"],"crumbs":["clip-path"],"tabs":["focus-visible"],"fatfooter":["container-queries"],"dock":["has","backdrop-filter"],"accordion":["details-name"],"backtotop":["aspect-ratio"],"backbutton":["aspect-ratio"],"lastknown":["prefers-reduced-motion"],"delayspin":["accent-color","prefers-reduced-motion"],"errsummary":["focus-visible"],"modal":["focus-visible"],"validation":["focus-visible"],"datatable":["sticky-positioning","focus-visible"],"dragdrop":["focus-visible"],"lazyload":["aspect-ratio"],"loaders":["conic-gradients"],"jakob":["aspect-ratio"],"doherty":["aspect-ratio"],"nielsen":["container-queries"],"focus":["focus-visible"],"focusafter":["focus-visible"],"responsive":["container-queries"]}}</script>
 <script type="application/json" id="kui-builds">[{"n": 1015, "d": "2026-12-14", "t": "Fix the audit findings and add a section spacing check", "c": ["The AI-look check reads section spacing: it flags spacing that changes a little from one section to the next, like 64, 72 and 80 px, instead of coming from one scale. Your pasted code is drawn in a hidden frame that cannot run scripts or load anything.", "Fewer false alarms in the AI-look check: thin dividers, loading spinners and ordinary shadows are no longer called AI habits. Each hit shows the part of the line that matched, and the results say when your code has changed since the last check.", "Better for keyboards and screen readers: the Modals demo and its code close with Escape and keep focus inside, the drag demo reorders with the arrow keys, copy and download results are announced, focus never drops to the page after a tool switch, and Windows high contrast shows what is selected.", "Search tells you when other sections have matches and offers to search them all, and it forgives two swapped letters.", "The footer says what loads from where, the Brief builder says your answers stay in this browser and can clear them, and SortableJS is checked against a known hash before it runs.", "A calmer, more even look: a solid search bar, every button sharing one size, corner and font, one type scale with seven sizes, and plain links under each section heading.", "Check a live site: drag Copy page for kindofui from the AI-look check to your bookmarks bar. On any page it copies the HTML and readable CSS and opens the check for you to paste. Nothing is sent anywhere.", "The UX laws cite the original research, from Fitts (1954) to Kurosu and Kashimura (1995), and four claims were corrected: the Doherty threshold, Miller's law, the color blindness figure and the Dock.", "Every card now names a real product it can be seen in, or the source it is based on."]}, {"n": 1014, "d": "2026-12-14", "t": "Add a page-level check for repeated card sections", "c": ["The AI-look check now reads the whole page, not only single lines: it flags pages where several sections are each a row of the same icon, title and paragraph card, one of the most common shapes of generated pages. Thanks to a reader on LinkedIn for the idea."]}, {"n": 1013, "d": "2026-12-14", "t": "Add AI-look check, kindofui skill, DESIGN.md export and browser support", "c": ["AI-look check, a new tool: paste the HTML, CSS or JSX of a page and see the design habits that make it read as AI-made, such as side stripes, gradients, glows and buzzword copy. Each one links to the card that explains it, and Copy fix prompt turns the list into a prompt. Your code never leaves the browser.", "The kindofui skill: one download that teaches Claude Code, claude.ai and other agents when and how to use kindofui. Find it under For AI agents.", "DESIGN.md in Compare: download any style or mix as a DESIGN.md file, the open format for describing a design system to AI tools.", "Browser support on every card, from the web-features data: whether the web features in its code work in all major browsers, or are still new.", "The Brief builder asks which browsers you target, and the brief tells the AI to add a fallback for anything newer."]}, {"n": 1012, "d": "2026-11-17", "t": "Add files for AI agents", "c": ["AI agents can now use kindofui directly: kindofui.vercel.app/llms.txt lists every pattern, patterns.json has the whole library as data, and each pattern has its own Markdown page with the prompt and the code.", "The decision helpers and the UX audit are included, so an agent can answer \"which should I use?\" and review a UI the same way the site does.", "A \"For AI agents\" menu in the header: copy the index for any chat, see how agents use it, or download it as kindofui.md. Keyboard shortcuts are in the header too.", "The header fits on small phones again for returning visitors, when the \"new\" dot is showing."]}, {"n": 1011, "d": "2026-11-17", "t": "Add What's new, 10 new patterns and a clearer, faster site", "c": ["What's new: click the build number in the header to see what changed in every build. A small dot tells you when something is new since your last visit.", "10 new patterns, each with a live demo of the wrong way and the right way: delayed spinner, reserve space, error summary, label placement, password field, double-submit protection, search as you type, inline message vs toast, focus after actions, and a Back button that closes overlays.", "Each new pattern names what it is based on (NN/g, Baymard, GOV.UK, NIST, WCAG, web.dev), and says so when the evidence is mixed.", "5 new \"Which should I use?\" helpers: when to show form errors; switch, checkbox or radio; radios, dropdown or autocomplete; live filters or Apply; toast, inline message, banner or dialog.", "Search ranks the best match first, ignores words inside demos, knows other names (snackbar finds toasts) and forgives small typos. It shows how many results it found.", "Saved moves to the header with its count, and the Saved view links straight to the Brief builder. The section bar shows which section you are in.", "On phones the library starts about half as far down: Compare shows one side at a time with a switch, Tools open from a short list, and long lists of links fold away.", "Opening Code and prompt no longer stretches the whole row; three columns on 1280 px laptops, two on tablets; reduced motion now stops every animation; keyboard focus never hides under the sticky bar."]}, {"n": 1010, "d": "2026-11-16", "t": "Add last known value pattern", "c": ["New entry: Last known value. One data tile refreshed with a spinner, a skeleton and the last known value side by side, each timing how long you are left with nothing to read.", "Which should I use? now starts the loading question with \"Is there already data on screen?\"", "The UX audit has a check for screens that refresh data, and the Style finder suggests the pattern for SaaS."]}, {"n": 1009, "d": "2026-11-16", "t": "Add Vercel Web Analytics", "c": ["Page view counts through Vercel Web Analytics, so we can see which parts are used. No package added; the page is still one file."]}, {"n": 1008, "d": "2026-11-15", "t": "Add 14 screens, states and prompts to Compare", "c": ["Compare grows to 21 screens in three groups: Marketing, Web app and Mobile app, including inbox, editor, chat, data table, checkout, onboarding, feed, search and profile.", "A State switch on each side: hover, focus, disabled, error and loading.", "Copy prompt writes a prompt to build the current screen in the chosen style or mix.", "The contrast readout now explains what the numbers mean."]}, {"n": 1007, "d": "2026-11-15", "t": "Add tools, saved cards, share links and keyboard shortcuts", "c": ["A Tools section: Style finder, Which should I use?, Brief builder and UX audit.", "Save cards to a Saved tab, kept in your browser with no account.", "Copy link on every card; search, section and Compare settings stay in the address bar.", "Keyboard shortcuts: j and k to move, s to save, l to copy a link, ? for the list."]}, {"n": 1006, "d": "2026-11-15", "t": "Rebuild Compare with more screens and style mixing, add prompts and repo link", "c": ["Compare rebuilt: the 12 styles on 7 screens, with Mix styles, a contrast check and Copy tokens.", "A prompt for Claude or any AI assistant on every card, next to the code.", "The GitHub link and build number in the header."]}, {"n": 1005, "d": "2026-11-08", "t": "Fix edge cases, add skip link and sharing tags, improve copied code", "c": ["A Skip to content link, link previews when the site is shared, and copied code that brings its fonts and colour tokens with it."]}, {"n": 1004, "d": "2026-11-08", "t": "Improve performance and fix mobile layout", "c": ["Cards that are off screen cost nothing until you scroll near them, so the page stays smooth; mobile layout fixes."]}, {"n": 1003, "d": "2026-11-08", "t": "Redesign header and footer", "c": ["A new header with the rotating headline word and theme switch, and a new footer."]}, {"n": 1002, "d": "2026-11-08", "t": "Add footer and fix drag demo snippets", "c": ["A footer with the credit, and copied code for the drag demos now loads SortableJS by itself."]}, {"n": 1001, "d": "2026-11-08", "t": "Include JavaScript in copied code snippets", "c": ["View code now includes each demo's JavaScript, not only HTML and CSS."]}, {"n": 1000, "d": "2026-11-08", "t": "Update project name", "c": ["The library gets its name: kindofui."]}]</script>
 <script id="app-js">
 (function(){
@@ -3964,13 +3995,21 @@ nav.index button,.cmptabs button{height:var(--btn-h-md);padding:0 12px;font:var(
   // generic toggles
   $$('[data-toggle]').forEach(b=>b.addEventListener('click',()=>b.setAttribute('aria-pressed',b.getAttribute('aria-pressed')!=='true')));
 
-  // generic tabs
+  /* generic tabs: a click shows the panel. A group whose markup has role="tablist" also gets the W3C APG keyboard:
+     one Tab stop on the selected tab, Left and Right Arrow wrap, Home and End, and a tab opens its panel as soon as it gets focus */
   $$('[data-tabs]').forEach(g=>{
-    const tabs=$$('[data-tab]',g);
-    tabs.forEach(b=>b.addEventListener('click',()=>{
-      tabs.forEach(x=>x.classList.toggle('on',x===b));
+    const tabs=$$('[data-tab]',g),aria=!!$('[role=tablist]',g);
+    const pick=(b,focus)=>{
+      tabs.forEach(x=>{const on=x===b;x.classList.toggle('on',on);if(aria){x.setAttribute('aria-selected',on);x.tabIndex=on?0:-1}});
       $$('[data-panel]',g).forEach(p=>p.hidden=p.dataset.panel!==b.dataset.tab);
-    }));
+      if(focus)b.focus();
+    };
+    tabs.forEach(b=>b.addEventListener('click',()=>pick(b)));
+    if(aria)g.addEventListener('keydown',e=>{
+      const i=tabs.indexOf(e.target),n=tabs.length;if(i<0)return;
+      const j={ArrowRight:(i+1)%n,ArrowLeft:(i+n-1)%n,Home:0,End:n-1}[e.key];
+      if(j===undefined)return;e.preventDefault();pick(tabs[j],true);
+    });
   });
 
   // hamburger
@@ -4230,12 +4269,15 @@ nav.index button,.cmptabs button{height:var(--btn-h-md);padding:0 12px;font:var(
   const ov=$('#mo-ov'),toast=$('#mo-toast');let tt;
   const moOpen=$('#mo-open'),moDlg=ov.querySelector('[role=dialog]');
   const moClose=()=>{ov.hidden=true;moDlg.removeAttribute('aria-modal');moOpen.focus()};
-  moOpen.addEventListener('click',()=>{ov.hidden=false;moDlg.setAttribute('aria-modal','true');toast.hidden=true;$('#mo-cancel').focus()});
+  moOpen.addEventListener('click',()=>{ov.hidden=false;moDlg.setAttribute('aria-modal','true');clearTimeout(tt);toast.hidden=true;$('#mo-cancel').focus()});
   $('#mo-cancel').addEventListener('click',moClose);
   ov.addEventListener('keydown',e=>{if(e.key==='Escape'){e.stopPropagation();moClose();return}
     if(e.key==='Tab'){const f=[...moDlg.querySelectorAll('button')],i=f.indexOf(document.activeElement);if(e.shiftKey&&i<=0){e.preventDefault();f[f.length-1].focus()}else if(!e.shiftKey&&i===f.length-1){e.preventDefault();f[0].focus()}}});
-  $('#mo-del').addEventListener('click',()=>{ov.hidden=true;moDlg.removeAttribute('aria-modal');toast.hidden=false;$('#mo-undo').focus();clearTimeout(tt);tt=setTimeout(()=>{toast.hidden=true},4000)});
-  $('#mo-undo').addEventListener('click',()=>{toast.hidden=true});
+  const moHide=()=>{clearTimeout(tt);const had=toast.contains(document.activeElement);toast.hidden=true;if(had)moOpen.focus()};
+  const moUndo=$('#mo-undo'),moMsg=toast.firstChild;
+  $('#mo-del').addEventListener('click',()=>{ov.hidden=true;moDlg.removeAttribute('aria-modal');moMsg.nodeValue='Project deleted';moUndo.hidden=false;toast.hidden=false;moUndo.focus();clearTimeout(tt);tt=setTimeout(moHide,10000)});
+  // R-12: Undo says what happened in the same status toast, then focus returns to the button that started it
+  moUndo.addEventListener('click',()=>{clearTimeout(tt);moMsg.nodeValue='Project restored';moOpen.focus();moUndo.hidden=true;tt=setTimeout(()=>{toast.hidden=true},4000)});
 
   // fake countdown
   let s=299;const dt=$('#dp-t');setInterval(()=>{s=s<=0?299:s-1;dt.textContent=String(Math.floor(s/60)).padStart(2,'0')+':'+String(s%60).padStart(2,'0')},1000);
@@ -4339,21 +4381,35 @@ on('#fabph .main', 'click', e => { const o = $('#fabph').classList.toggle('open'
 })();
 
 /* ---------- Components ---------- */
-// inline validation
-(() => { const e = $('#v-email'), p = $('#v-pw'), em = $('#v-em'), pm = $('#v-pm'), bar = $('#v-bar'), btn = $('#val button'); if (!e) return;
-  const set = (inp, msg, ok, t) => { inp.classList.toggle('bad', !ok); inp.classList.toggle('ok', ok); msg.className = 'msg ' + (ok ? 'ok' : 'bad'); msg.textContent = t; };
+// inline validation: no errors on load; a field is checked when it loses focus, re-checked as you type once it shows an error; Submit stays enabled, checks both and moves focus to a summary
+(() => { const e = $('#v-email'), p = $('#v-pw'), em = $('#v-em'), pm = $('#v-pm'), bar = $('#v-bar'), sum = $('#v-sum'), done = $('#v-done'); if (!e) return;
+  const set = (inp, msg, err, ok) => { inp.classList.toggle('bad', !!err); inp.classList.toggle('ok', !err);
+    if (err) inp.setAttribute('aria-invalid', 'true'); else inp.removeAttribute('aria-invalid');
+    msg.className = 'msg ' + (err ? 'bad' : 'ok'); msg.textContent = err || ok; if (err) msg.insertAdjacentHTML('afterbegin', '<span class="vh">Error: </span>'); };
   const ve = () => { const v = e.value.trim();
-    if (!v) { set(e, em, false, 'Enter your email address.'); return false; }
-    if (!/^[^@\s]+@[^@\s]+$/.test(v)) { set(e, em, false, 'An email needs an @, like name@example.com.'); return false; }
-    if (!/^[^@\s]+@[^@\s]+\.[a-z]{2,}$/i.test(v)) { set(e, em, false, 'Add a domain ending, like .com or .in.'); return false; }
-    set(e, em, true, 'Looks good.'); return true; };
-  const vp = () => { const v = p.value; let s = 0; if (v.length >= 8) s++; if (/\d/.test(v)) s++; if (/[A-Z]/.test(v)) s++; if (/[^A-Za-z0-9]/.test(v)) s++;
-    bar.style.width = (s * 25 || 6) + '%'; bar.style.background = ['#dc2626', '#f97316', '#eab308', '#22c55e', '#16a34a'][s];
-    const miss = []; if (v.length < 8) miss.push(`${8 - v.length} more character${8 - v.length > 1 ? 's' : ''}`); if (!/\d/.test(v)) miss.push('a number');
-    const ok = !miss.length; set(p, pm, ok, ok ? (s >= 4 ? 'Strong password.' : 'Good. A symbol or capital letter makes it stronger.') : 'Add ' + miss.join(' and ') + '.'); return ok; };
-  const all = () => { const a = ve(), b = vp(); btn.disabled = !(a && b); };
-  e.addEventListener('input', all); p.addEventListener('input', all);
-  $('#val').addEventListener('submit', ev => { ev.preventDefault(); btn.textContent = 'Account created ✓'; }); all();
+    const err = !v ? 'Enter your email address.' : !/^[^@\s]+@[^@\s]+$/.test(v) ? 'Email needs an @, like name@example.com.'
+      : !/^[^@\s]+@[^@\s]+\.[a-z]{2,}$/i.test(v) ? 'Email needs an ending, like .com or .in.' : '';
+    set(e, em, err, 'Looks good.'); return err; };
+  const meter = () => { const v = p.value; let s = 0; if (v.length >= 8) s++; if (/\d/.test(v)) s++; if (/[A-Z]/.test(v)) s++; if (/[^A-Za-z0-9]/.test(v)) s++;
+    bar.style.width = (s * 25 || 6) + '%'; bar.style.background = ['#dc2626', '#f97316', '#eab308', '#22c55e', '#16a34a'][s]; return s; };
+  const vp = () => { const v = p.value, s = meter(), miss = [];
+    if (v.length < 8) miss.push(`${8 - v.length} more character${8 - v.length > 1 ? 's' : ''}`); if (!/\d/.test(v)) miss.push('a number');
+    const err = miss.length ? 'Password needs ' + miss.join(' and ') + '.' : '';
+    set(p, pm, err, s >= 4 ? 'Strong password.' : 'Good. A symbol or capital letter makes it stronger.'); return err; };
+  const fields = [[e, ve, em], [p, vp, pm]];
+  const fixed = i => { const li = $(`li[data-f="${i.id}"]`, sum); if (li && !i.getAttribute('aria-invalid')) li.remove(); if (!$('li', sum)) sum.hidden = true; };
+  fields.forEach(([i, check]) => {
+    i.addEventListener('blur', () => { check(); fixed(i); });
+    i.addEventListener('input', () => { done.textContent = ''; if (i === p) meter(); if (!i.getAttribute('aria-invalid')) return; check(); fixed(i); });
+  });
+  $('#val').addEventListener('submit', ev => { ev.preventDefault(); fields.forEach(([, check]) => check());
+    const bad = fields.filter(([i]) => i.getAttribute('aria-invalid'));
+    if (!bad.length) { sum.hidden = true; done.textContent = 'Account created.'; return; }
+    /* R-01: the summary names each field to fix (one line, so the 290 px stage never overflows); the full message stays at the field */
+    $('ul', sum).innerHTML = bad.map(([i]) => `<li data-f="${i.id}"><a href="#${i.id}">${$(`label[for="${i.id}"]`).textContent}</a></li>`).join('');
+    done.textContent = ''; sum.hidden = false; sum.focus(); });
+  sum.addEventListener('click', ev => { const a = ev.target.closest('a'); if (!a) return; ev.preventDefault(); $(a.getAttribute('href')).focus(); });
+  meter();
 })();
 
 // faceted filters
@@ -4777,7 +4833,9 @@ on('#fid-x', 'click', () => { $('#fid-p .v2').hidden = true; $('#fid-p .v1').hid
   });
 })();
 
-/* ---------- "Good for / Watch out" notes (injected under every card) ---------- */
+/* ---------- "Good for / Watch out" notes (injected under every card) ----------
+   An optional third note is "Limits and misuse" (UX law cards only): what the law does not say and one misuse, with its source.
+   14-search-filter.js adds it to the card's note line. */
 const UA = {
   bento: ['Feature overviews, portfolios, product pages', 'Long reading or strict step-by-step flows'],
   glass: ['Overlays and controls over rich photos or gradients', 'Plain backgrounds and text-heavy screens; check contrast'],
@@ -4895,8 +4953,8 @@ const UA = {
   citations: ['AI answers, research, fact-based content', 'Links that do not actually back the claim'],
   voice: ['Hands-busy moments: driving, cooking, accessibility', 'Noisy places or private information'],
   fitts: ['Sizing and placing primary buttons and touch targets', 'Tiny targets far from where the hand already is'],
-  hick: ['Menus, settings, choice-heavy screens', 'Burying common choices too deep while grouping'],
-  jakob: ['Navigation, carts, search, forms', 'Reinventing patterns people already know'],
+  hick: ['Menus, settings, choice-heavy screens', 'Burying common choices too deep while grouping', 'It comes from simple lab reaction tests and is rarely relevant to most HCI tasks; it does not show that fewer options are better. Grouping still helps when items have real categories (Liu et al. 2020, CHI review)'],
+  jakob: ['Navigation, carts, search, forms', 'Reinventing patterns people already know', 'It says people expect familiar patterns, not that every new idea fails. Using it to shut down all experiments is a misuse named in one opinion piece (Moss 2022)'],
   miller: ['Phone and card numbers, codes, long lists', 'Treating 7 as a hard rule; just chunk and group'],
   gestalt: ['Grouping with space, color and shared boxes', 'Random spacing that groups the wrong things'],
   vonrestorff: ['Highlighting the one thing that matters most', 'Highlighting everything, so nothing stands out'],
@@ -5075,7 +5133,8 @@ function factsFor(a) {
   const m = $('.meta', a), desc = ($('p:not(.seen):not(.ua)', m) || {}).textContent || '', sl = (($('.seen', m) || {}).textContent || '').trim(), lab = /^Based on:/.test(sl) ? 'Based on' : 'Seen in', seen = sl.replace(/^(Seen in|Based on):\s*/, ''), u = UA[a.id];
   const about = (desc.trim().match(/[^.!?]+[.!?]+(\s|$)/g) || [desc]).filter((x, i) => !i || !/^\s*(Try|Click|Tap|Scroll|Hover|Press|Drag|Type|Open|Toggle|Switch|Resize|Pick|Change|Move|Fix both|Add a task|Rate it|Swipe|Look away)\b|to try it/i.test(x)).join('').trim();
   const bl = baselineText(a.id);
-  return [about && 'What it is: ' + about, u && 'Good for: ' + u[0] + '.', u && 'Watch out: ' + u[1] + '.', seen && lab + ': ' + seen.trim(), bl && 'Browser support: ' + bl].filter(Boolean).join('\n');
+  const aka = (($('.kx-aka', m) || {}).textContent || '').replace(/^Also called:\s*/, '').trim();
+  return [about && 'What it is: ' + about, aka && 'Also called: ' + aka, u && 'Good for: ' + u[0] + '.', u && 'Watch out: ' + u[1] + '.', u && u[2] && 'Limits and misuse: ' + u[2] + '.', seen && lab + ': ' + seen.trim(), bl && 'Browser support: ' + bl].filter(Boolean).join('\n');
 }
 function promptFor(a) {
   const sec = a.closest('section').id, m = $('.meta', a), t = $('h3', m).firstChild.textContent.trim();
@@ -5122,17 +5181,43 @@ $$('nav.index button[data-f]').forEach(b => { const s = collections.find(x => x.
 secs.forEach(s => { const j = $('.jump', s); if (j) j.innerHTML = $$('article.demo', s).map(a => `<a href="#${a.id}">${$('h3', a).firstChild.textContent.trim()}</a>`).join(''); });
 const qi = $('#q'), res = $('#res'), nores = $('#nores'); let filt = 'all';
 /* Search reads each card's own words (title, description, good for, watch out, seen in), not the text inside its demo.
-   Title matches rank above description matches; words match from their start; one typo is forgiven in longer words; a few other names are known. */
-const SYN = { snackbar: ['toast'], popup: ['modal'], 'pop up': ['modal'], dialog: ['modal'], lightbox: ['modal'], 'bottom sheet': ['drawer'], 'side sheet': ['drawer'], sheet: ['drawer'], burger: ['hamburger'], spinner: ['loader', 'spinner'], loading: ['loading', 'loader', 'skeleton'], 'dark mode': ['dark'], typeahead: ['autocomplete'], combobox: ['autocomplete'], select: ['dropdown', 'select'], toggle: ['switch', 'toggle'], wizard: ['stepper'], slider: ['carousel', 'slider'], 'command palette': ['command'], otp: ['otp'], '2fa': ['verification'], login: ['login', 'sign'], signin: ['login', 'sign'], 'sign in': ['login', 'sign in'], a11y: ['accessibility'], swr: ['last known'], 'stale while revalidate': ['last known'], cls: ['layout shift'], 'layout shift': ['reserve space', 'layout shift'] };
+   Title matches rank above description matches; words match from their start; one typo is forgiven in longer words; a few other names are known.
+   SYN widens a search word to related words (search only). Other names for a pattern live in AKA below; SYN gets those names from it too. */
+const SYN = { 'bottom sheet': ['drawer'], 'side sheet': ['drawer'], sheet: ['drawer'], spinner: ['loader', 'spinner'], loading: ['loading', 'loader', 'skeleton'], 'dark mode': ['dark'], select: ['dropdown', 'select'], toggle: ['switch', 'toggle'], wizard: ['stepper'], slider: ['carousel', 'slider'], 'command palette': ['command'], otp: ['otp'], '2fa': ['verification'], login: ['login', 'sign'], signin: ['login', 'sign'], 'sign in': ['login', 'sign in'], a11y: ['accessibility'], swr: ['last known'], 'stale while revalidate': ['last known'], cls: ['layout shift'], 'layout shift': ['reserve space', 'layout shift'] };
 const norm = t => String(t).toLowerCase().normalize('NFKD').replace(/[\u0300-\u036f]/g, '').replace(/&amp;|&/g, ' and ');
+/* "Also called": other names in common use for a card's pattern (research T4: people know the look, not the name). Card id: { pattern: [its other names] }.
+   One list for the visible line and for search, so they cannot disagree: a name here is searched as strongly as the card's title, "pop-up", "popup" and "pop up"
+   count as the same name, and searching a name also finds cards that mention the pattern (as SYN did before). A card that shows two patterns says which one
+   each name belongs to. Names already in the card's title are not repeated. */
+const AKA = {
+  modal: { modal: ['dialog', 'pop-up', 'lightbox'], toast: ['snackbar'] },
+  autocomplete: { autocomplete: ['typeahead', 'combobox'] },
+  hamburger: { hamburger: ['burger menu'] },
+  sidebar: { sidebar: ['side navigation', 'navigation drawer'] },
+  tabbar: { 'tab bar': ['bottom navigation'] },
+  datatable: { 'data table': ['data grid'] },
+  pulltorefresh: { 'pull to refresh': ['swipe to refresh'] },
+  infinite: { 'infinite scroll': ['endless scroll'] }
+};
+const akaNames = id => Object.values(AKA[id] || {}).flat();
+const akaKey = t => norm(t).replace(/[^a-z0-9]+/g, '');
+Object.values(AKA).forEach(g => Object.entries(g).forEach(([p, names]) => names.forEach(n => { n = norm(n);
+  new Set([n, n.replace(/-/g, ' '), n.replace(/[\s-]+/g, '')]).forEach(k => { SYN[k] = [...new Set([...(SYN[k] || []), p])]; }); })));
+$$('article.demo').forEach(a => { const m = $('.meta', a), u = UA[a.id] || [], v = AKA[a.id];
+  /* "Limits and misuse", the optional third note in UA, joins the card's Good for / Watch out line */
+  const ua = $('.ua', m); if (u[2] && ua && !$('.ua-lim', ua)) ua.insertAdjacentHTML('beforeend', `<span class="ua-lim"><b>Limits and misuse:</b> ${u[2]}.</span>`);
+  if (v && !$('.kx-aka', m)) { const p = document.createElement('p'), g = Object.entries(v); p.className = 'kx-aka';
+    p.innerHTML = '<b>Also called:</b> ' + (g.length === 1 ? g[0][1].join(', ') : g.map(([k, n]) => n.join(', ') + ' (' + k + ')').join('; '));
+    $('p:not(.seen):not(.ua)', m).after(p); } });   /* after the description, which stays the first plain paragraph that search, prompts and export read */
+const AKA_KEYS = new Map($$('article.demo').map(a => [a, akaNames(a.id).map(akaKey)]));
 const IDX = new Map($$('article.demo').map(a => { const m = $('.meta', a), u = UA[a.id] || [];
-  return [a, [[$('h3', m).textContent, 10], [($('p:not(.seen):not(.ua)', m) || {}).textContent || '', 3], [u.join(' '), 2], [($('.seen', m) || {}).textContent || '', 1]].map(([t, w]) => { t = norm(t); return { t, w, words: t.split(/[^a-z0-9]+/).filter(Boolean) }; })]; }));
+  return [a, [[$('h3', m).textContent, 10], [($('p:not(.seen):not(.ua)', m) || {}).textContent || '', 3], [u.join(' '), 2], [($('.seen', m) || {}).textContent || '', 1], [akaNames(a.id).join(', '), 10]].map(([t, w]) => { t = norm(t); return { t, w, words: t.split(/[^a-z0-9]+/).filter(Boolean) }; })]; }));
 const near = (w, q) => { if (Math.abs(w.length - q.length) > 1) return false; let i = 0, j = 0, e = 0; while (i < w.length && j < q.length) { if (w[i] === q[j]) { i++; j++; continue; } if (w.length === q.length && w[i] === q[j + 1] && w[i + 1] === q[j]) { if (++e > 1) return false; i += 2; j += 2; continue; } if (++e > 1) return false; if (w.length > q.length) i++; else if (q.length > w.length) j++; else { i++; j++; } } return e + (w.length - i) + (q.length - j) <= 1; };
 const scoreOne = (F, q) => { let total = 0; for (const tk of q.split(/\s+/).filter(Boolean)) { let best = 0; for (const o of [tk, ...(SYN[tk] || [])]) for (const f of F) {
     if (o.includes(' ') ? f.t.includes(o) : f.words.some(w => w.startsWith(o))) best = Math.max(best, f.w);
     else if (o.length >= 6 && f.words.some(w => near(w, o) || (w.length > o.length && near(w.slice(0, o.length), o)))) best = Math.max(best, f.w / 2); }
   if (!best) return 0; total += best; } if (F[0].t.includes(q)) total += 20; return total; };
-function score(a, q) { q = norm(q).trim(); if (!q) return 1; const F = IDX.get(a); return Math.max(scoreOne(F, q), ...(SYN[q] || []).map(x => scoreOne(F, x))); }
+function score(a, q) { q = norm(q).trim(); if (!q) return 1; const F = IDX.get(a), k = akaKey(q); return Math.max(scoreOne(F, q), ...(SYN[q] || []).map(x => scoreOne(F, x))) + (k && AKA_KEYS.get(a).includes(k) ? 20 : 0); }
 const kField = qi.closest('.kh-field'), kCount = $('#kh-count'), kClear = $('#kh-clear');
 function syncSearchUi(v, shown) {
   rankSections(v); kField.classList.toggle('has-q', !!v); kClear.hidden = !v; kCount.hidden = !v; kCount.textContent = shown === 1 ? '1 result' : shown + ' results';
@@ -5288,7 +5373,18 @@ applyFilter();
       R('Inline message', 'inlinestatus', 'Put it next to the field or button it is about and keep it until it is fixed. Never a toast for errors. Sources: NN/g (2024); WCAG 2.2 Status Messages.'),
       N('Does it block progress or need a decision?', R('Dialog', 'modal', 'Stop the page on purpose for a decision, with buttons named after the action. Return focus to where the person was when it closes.'),
         N('Is it about the whole page or app, like being offline or a trial ending?', R('Banner', 'errors', 'A bar at the top that stays until the situation changes, with what to do next.'),
-          R('Toast, with care', 'modal', 'Fine for a small confirmation of something the person just did, ideally with Undo. Keep it on screen long enough to read, announce it as a status, and make the result findable elsewhere. Source: Adrian Roselli on toast messages.'))))]
+          R('Toast, with care', 'modal', 'Fine for a small confirmation of something the person just did, ideally with Undo. Keep it on screen long enough to read, announce it as a status, and make the result findable elsewhere. Source: Adrian Roselli on toast messages.'))))],
+    /* R10-2. Wording checked on 2026-12-15 against the GOV.UK Design System Dates pattern and Date input component, the GDS blog post on
+       input type number (2020) and Discussion #2375 (2022). No date card exists, so no answer links a card (R-03: the labels card does not cover date fields). */
+    ['date', 'Date fields or a calendar picker?', N('Are people choosing from dates you offer, like booking an appointment or a delivery slot?',
+      R('Calendar picker, with a text field too', null, 'A calendar helps when people need a date in the near future or recent past, need the day of the week, or need to see dates next to each other. Never make it the only way in: people must be able to type the date, including when JavaScript fails. Source: GOV.UK Design System, Dates pattern. In GOV.UK Discussion #2375 (2022), service teams reported a user confused by weeks starting on Monday or Sunday, and a calendar that did not scale down to small phones.'),
+      N('Do people know the exact date, or can they look it up, like a date of birth?',
+        N('Are they copying it from a document or card, like a passport or a bank card?',
+          R('Fields that match the document', null, 'Lay out the fields in the same format as the date on the document, so people can copy it across accurately. Source: GOV.UK Design System, Dates pattern.'),
+          R('Three text fields: day, month and year', null, 'Group them in a fieldset whose legend asks the question, with a visible label on each field. Use type="text" with inputmode="numeric" for the number keypad: GOV.UK moved away from type="number" after finding problems with Dragon, NVDA and browsers changing the value. Never move focus to the next field by itself, accept month names like "jan", and for a date of birth add autocomplete="bday-day", "bday-month" and "bday-year". Sources: GOV.UK Design System, Date input; GDS blog on input type number (2020).'), 'Yes, from a document', 'No, they remember it'),
+        N('Is it relative to today or another date, like a reminder?',
+          R('Relative choices', null, 'Let people enter or pick dates like "tomorrow" or "1 day before", and show the day of the week if it matters. Source: GOV.UK Design System, Dates pattern.'),
+          R('Allow an approximate date', null, 'When people may not know or remember, accept something like "December 2017" instead of an exact day. In GOV.UK Discussion #2375 (2022), one service asked only for a year and added a "This date is approximate" checkbox, which reassured people in testing. Sources: GOV.UK Design System, Dates pattern; Discussion #2375.'))))]
   ];
   const wh = $('.tl-which', root);
   wh.innerHTML = '<div class="tl-topics" role="group" aria-label="Pick a question">' + TOPICS.map((t, i) => `<button type="button" class="tl-topic" data-i="${i}" aria-pressed="${!i}">${t[1]}</button>`).join('') + '</div><div class="tl-flow" aria-live="polite"></div>';
@@ -5298,11 +5394,12 @@ applyFilter();
     const done = trail.map(([q, a], i) => `<li><span>${esc(q)}</span> <b>${esc(a)}</b> <button type="button" class="tl-link" data-back="${i}">Change</button></li>`).join('');
     flow.innerHTML = (done ? `<ol class="tl-trail">${done}</ol>` : '') + (node.q
       ? `<p class="tl-q">${esc(node.q)}</p><div class="tl-actions">${node.a.map((x, i) => `<button type="button" class="tl-btn" data-ans="${i}">${esc(x[0])}</button>`).join('')}</div>`
-      : `<div class="tl-answer"><p class="tl-pick">Use: <b>${esc(node.pick)}</b></p><p>${esc(node.why)}</p><div class="tl-actions">${node.id ? `<a class="tl-btn tl-primary" href="#${node.id}">See ${esc(title(node.id))}</a>` : ''}<button type="button" class="tl-btn" data-back="0">Start over</button></div></div>`);
+      : `<div class="tl-answer"><p class="tl-pick"${node.id ? '' : ' tabindex="-1"'}>Use: <b>${esc(node.pick)}</b></p><p>${esc(node.why)}</p><div class="tl-actions">${node.id ? `<a class="tl-btn tl-primary" href="#${node.id}">See ${esc(title(node.id))}</a>` : ''}<button type="button" class="tl-btn" data-back="0">Start over</button></div></div>`);
   };
   wh.addEventListener('click', e => {
     const t = e.target.closest('.tl-topic'); if (t) { topic = +t.dataset.i; path = []; $$('.tl-topic', wh).forEach(b => b.setAttribute('aria-pressed', b === t)); drawWhich(); return; }
-    const a = e.target.closest('[data-ans]'); if (a) { path.push(+a.dataset.ans); drawWhich(); const f = $('.tl-flow [data-ans], .tl-answer a', wh); if (f) f.focus(); return; }
+    /* R-05: focus goes to the next question, the answer's card link, or (no card) the answer line, so it never drops to the page */
+    const a = e.target.closest('[data-ans]'); if (a) { path.push(+a.dataset.ans); drawWhich(); const f = $('.tl-flow [data-ans], .tl-answer a, .tl-answer .tl-pick[tabindex]', wh); if (f) f.focus(); return; }
     const b = e.target.closest('[data-back]'); if (b) { path = path.slice(0, +b.dataset.back); drawWhich(); const f = $('.tl-flow [data-ans]', wh); if (f) f.focus(); }
   });
   drawWhich();
@@ -5311,7 +5408,7 @@ applyFilter();
   const br = $('.tl-brief', root);
   const TARGETS = ['All major browsers (safest)', 'Current major browsers only', 'Newest Chrome only'], TARGET_TERM = ['Baseline Widely available', 'Baseline Newly available', ''];
   const STACKS = ['Match my existing stack', 'React + Tailwind CSS', 'Next.js', 'Vue', 'Svelte', 'Plain HTML, CSS and JavaScript', 'Flutter', 'SwiftUI'];
-  br.innerHTML = '<p class="tl-src">Your answers are kept in this browser so you can come back to them. Clear the form removes them.</p><div class="tl-form"><label>Project name<input id="tb-name" maxlength="80" placeholder="Northwind shop"></label>'
+  br.innerHTML = '<p class="tl-src">Your answers are kept in this browser so you can come back to them. Clear the form removes them. The brief uses the four levels that Park et al. (CHI 2026) found in UI generation guides. Which cards go in which level is kindofui\'s own choice. It asks for the states of the components it lists under Components.</p><div class="tl-form"><label>Project name<input id="tb-name" maxlength="80" placeholder="Northwind shop"></label>'
     + '<label>What it is<textarea id="tb-what" rows="1" maxlength="400" placeholder="An online shop for handmade lamps"></textarea></label>'
     + '<label>Who it is for<input id="tb-who" maxlength="160" placeholder="Shoppers on phones, 25 to 45"></label>'
     + '<label>Stack<select id="tb-stack">' + STACKS.map(s => `<option>${s}</option>`).join('') + '</select></label>'
@@ -5321,14 +5418,28 @@ applyFilter();
     + '<details class="tl-preview"><summary>Preview the brief</summary><pre id="tb-out" tabindex="0"></pre></details>';
   const f = id => $('#' + id, br);
   const saved = () => $$('article.demo').filter(a => isSaved(a.id)).map(a => a.id);
-  const ORDER = [['styles', 'Visual style'], ['layouts', 'Layout'], ['navigation', 'Navigation'], ['interaction', 'Components and patterns'], ['ai', 'AI patterns'], ['laws', 'UX laws to respect'], ['access', 'Accessibility and motion'], ['approaches', 'Process']];
+  /* R10-3: the brief is laid out in the four levels Park et al. 2026 (CHI '26) found in UI generation guides: Product, Design system,
+     Feature, Component. Which card section goes in which level is kindofui's own mapping. Laws, accessibility and process are not in
+     their four levels, so they follow as rules for every level. */
+  const LEVELS = [['1. Product', 'What it is for and who uses it.', []], ['2. Design system', 'The look every screen shares.', [['styles', 'Visual style']]],
+    ['3. Features', 'How screens are laid out and how people move between them.', [['layouts', 'Layout'], ['navigation', 'Navigation']]],
+    ['4. Components', 'Each part: what it does when used, its states and its content.', [['interaction', 'Components and patterns'], ['ai', 'AI patterns']]]];
+  const RULES = [['laws', 'UX laws to respect'], ['access', 'Accessibility and motion'], ['approaches', 'Process']];
+  const STATES = 'States to specify: normal, hover, focus, disabled, loading, empty, error. Build the ones that apply to this component, and tell me which ones you left out and why.';
   const brief = () => {
     const ids = saved(), by = s => ids.filter(id => card(id).closest('section').id === s), name = f('tb-name').value.trim() || 'my project';
-    let t = `# Build brief: ${name}\n\n`;
+    let t = `# Build brief: ${name}\n\nThis brief is set out in four levels: product, design system, features and components. They are the levels Park et al. (CHI 2026) found in the guides of six UI generation services.\n\n`;
     const what = f('tb-what').value.trim(), who = f('tb-who').value.trim();
-    t += (what ? `What it is: ${what}\n` : '') + (who ? `Who it is for: ${who}\n` : '') + `Stack: ${f('tb-stack').value}.\nTarget browsers: ${f('tb-target').value}${TARGET_TERM[f('tb-target').selectedIndex] ? ' (' + TARGET_TERM[f('tb-target').selectedIndex] + ')' : ''}. If a pattern uses web features newer than that (see its Browser support line), use a fallback.\n\n`;
     t += 'Build this interface using the choices below. Where two choices pull in different directions, follow the visual style and the UX rules first, and tell me what you changed.\n';
-    ORDER.forEach(([s, h]) => { const list = by(s); if (!list.length) return; t += `\n## ${h}\n`; list.forEach(id => { t += `\n### ${title(id)}\n${factsFor(card(id))}\n`; }); });
+    const cards = (s, h, states) => { const list = by(s); if (!list.length) return ''; return `\n### ${h}\n` + list.map(id => `\n#### ${title(id)}\n${factsFor(card(id))}\n${states ? STATES + '\n' : ''}`).join(''); };
+    LEVELS.forEach(([h, about, secs], li) => {
+      t += `\n## ${h}\n${about}\n`;
+      if (!li) t += '\n' + (what ? `What it is: ${what}\n` : '') + (who ? `Who it is for: ${who}\n` : '') + `Stack: ${f('tb-stack').value}.\nTarget browsers: ${f('tb-target').value}${TARGET_TERM[f('tb-target').selectedIndex] ? ' (' + TARGET_TERM[f('tb-target').selectedIndex] + ')' : ''}. If a pattern uses web features newer than that (see its Browser support line), use a fallback.\n`;
+      const body = secs.map(([s, sh]) => cards(s, sh, li === 3)).join('');
+      t += li ? (body || '\nNo saved cards at this level. Keep to my existing ones, or ask me.\n') : body;
+    });
+    const rules = RULES.map(([s, h]) => cards(s, h, false)).join('');
+    if (rules) t += '\n## Rules for every level\n' + rules;
     t += '\n## Quality bar\n' + BASE_RULES.slice(0, -1).map((r, i) => `${i + 1}. ${r}`).join('\n') + '\n';
     if (f('tb-code').checked) { t += '\n## Reference code from kindofui\nAdapt these to my project instead of pasting them as they are.\n'; ids.forEach(id => { t += `\n### ${title(id)}\n\`\`\`html\n${codeFor($('.stage', card(id)))}\n\`\`\`\n`; }); }
     return t;
@@ -5354,7 +5465,7 @@ applyFilter();
 
   /* ===== 4. UX audit ===== */
   const AUD = [
-    ['Usability', [['fitts', 'Main buttons are big (at least 44 by 44 px on touch) and close to where the hand or pointer already is.'], ['hick', 'Each screen offers a few clear choices; rare options are tucked away.'],
+    ['Usability', [['fitts', 'Main buttons are big (at least 44 by 44 px on touch) and close to where the hand or pointer already is.'], ['hick', 'Choices are grouped into clear categories, and the common ones are easy to find.'],
       ['jakob', 'Navigation, search, cart and forms work the way people know from other sites.'], ['miller', 'Long numbers, codes and lists are broken into small groups.'],
       ['gestalt', 'Related things are grouped by space or a shared box, and unrelated things sit apart.'], ['vonrestorff', 'Only one thing per screen stands out: the main action.'],
       ['tesler', 'Hard parts are handled by smart defaults instead of being pushed onto the user.'], ['nielsen', 'People can always see what is happening, undo mistakes, and read words they use themselves.']]],
@@ -5365,25 +5476,46 @@ applyFilter();
       ['doublesubmit', 'Clicking Pay or Submit twice cannot create two orders.'], ['reserve', 'Nothing on the page jumps as images, ads or banners load.']]],
     ['Accessibility', [['a11y', 'Body text contrast is at least 4.5:1, and the page still works at 200% zoom.'], ['aria', 'Real buttons, links and labels are used, and icon-only buttons have a name.'],
       ['focus', 'Every control shows a clear focus ring when using the keyboard.'], ['colorblind', 'Color is never the only signal; status also has text or an icon.']]],
-    ['Motion', [['reducedmotion', 'Animation calms down or stops when the system asks for reduced motion.'], ['easing', 'Motion is short and eases out when things enter.'], ['transitions', 'Transitions show where content came from and went.']]]
-  ].map(([g, items]) => [g, items.filter(x => card(x[0]))]);
+    ['Motion', [['reducedmotion', 'Animation calms down or stops when the system asks for reduced motion.'], ['easing', 'Motion is short and eases out when things enter.'], ['transitions', 'Transitions show where content came from and went.']]],
+    /* R10-1: checks automated tools miss. Item shape stays [cardId, text] for the agent export; a third element is the answer key,
+       because two of these link to a card another check already uses (aria), and five have no card that explains them (cardId null).
+       R-03: keyboard, reflow and between-widths were unlinked because their cards (focusafter, responsive) do not explain the check. */
+    ['Check by hand', [[null, 'With only the keyboard (Tab, Shift+Tab, Enter, Space, arrow keys, Esc), you can finish every task on the screen. Tab never stops at one place and never skips a part of the screen.', 'hand-keyboard'],
+      [null, 'At 320 px wide (the same as 400% zoom on a 1280 px screen), everything fits with no sideways scrolling, except parts that need two directions, like a data table or a map.', 'hand-reflow'],
+      ['aria', 'Read aloud on its own, each button, link and image name says what it is or does (no lone "Click here", "Read more" or "image").', 'hand-names'],
+      ['aria', 'Every image that carries meaning has alt text that says what it shows; decorative images have an empty alt.', 'hand-alt'],
+      [null, 'With a very long name (for example 60 characters with no spaces) and an empty value in a field, list or card, nothing overlaps, spills out or collapses.', 'hand-content'],
+      [null, 'Drag the window slowly from 320 to 1280 px wide. At every width, not only at your breakpoints, no part overlaps another, goes outside its box or scrolls sideways.', 'hand-between'],
+      [null, 'Side by side with the design, the build matches on position, size, colour, font and text, and no part is missing.', 'hand-design']]]
+  ].map(([g, items]) => [g, items.filter(x => !x[0] || card(x[0]))]);
   root._agent = { topics: TOPICS, audit: AUD };
+  const HAND_SRC = 'Automated checkers find only part of what goes wrong, so these need a person. Based on: UK GDS accessibility monitoring 2022 to 2024 (contrast, focus and keyboard failures on most sites tested); WCAG 2.2 Reflow (320 px); Calò et al. 2026 (alt="image" passed automated checks in one study of generated UIs); Liu et al. 2020 (Owl Eyes: real content broke screens); Walsh et al. 2017 (layouts fail in narrow width ranges); Moran et al. 2018 (design and build differed in one small Android study).';
   const au = $('.tl-audit', root); let ans = store('kui-audit') || {};
-  au.innerHTML = '<p class="tl-src">Answer for your own product. Each check links to the card that explains it. Answers stay in this browser.</p><div class="tl-score" aria-live="polite"></div>'
-    + AUD.map(([g, items]) => `<fieldset class="tl-group"><legend>${g}</legend>` + items.map(([id, q]) => `<div class="tl-check-row" data-id="${id}"><p>${esc(q)} <a href="#${id}">${esc(title(id))}</a></p><div class="tl-seg" role="radiogroup" aria-label="${esc(q)}">`
-      + [['y', 'Yes'], ['n', 'No'], ['x', 'N/A']].map(([v, l]) => `<label><input type="radio" name="au-${id}" value="${v}"${ans[id] === v ? ' checked' : ''}><span>${l}</span></label>`).join('') + '</div></div>').join('') + '</fieldset>').join('')
-    + '<div class="tl-actions"><button type="button" class="tl-btn tl-primary" id="au-todo">Copy to-do list</button><button type="button" class="tl-btn" id="au-ai">Copy AI review prompt</button><button type="button" class="tl-btn" id="au-reset">Reset answers</button></div>';
-  const ALL = AUD.flatMap(([g, items]) => items.map(x => [g, ...x]));
+  const key = x => x[2] || x[0];
+  au.innerHTML = '<p class="tl-src">Answer for your own product. Some checks link to the card that explains them. Answers stay in this browser. Reviewing a screen with someone? Use the <button type="button" class="tl-link" id="au-gocrit">critique template</button> below the checks.</p><div class="tl-score" aria-live="polite"></div>'
+    + AUD.map(([g, items]) => `<fieldset class="tl-group"><legend>${g}</legend>` + (g === 'Check by hand' ? `<p class="tl-src tl-groupsrc">${esc(HAND_SRC)}</p>` : '') + items.map(x => { const id = x[0], k = key(x), q = x[1]; return `<div class="tl-check-row" data-id="${k}"><p>${esc(q)}${id ? ` <a href="#${id}">${esc(title(id))}</a>` : ''}</p><div class="tl-seg" role="radiogroup" aria-label="${esc(q)}">`
+      + [['y', 'Yes'], ['n', 'No'], ['x', 'N/A']].map(([v, l]) => `<label><input type="radio" name="au-${k}" value="${v}"${ans[k] === v ? ' checked' : ''}><span>${l}</span></label>`).join('') + '</div></div>'; }).join('') + '</fieldset>').join('')
+    + '<div class="tl-actions"><button type="button" class="tl-btn tl-primary" id="au-todo">Copy to-do list</button><button type="button" class="tl-btn" id="au-ai">Copy AI review prompt</button><button type="button" class="tl-btn" id="au-reset">Reset answers</button></div>'
+    + '<div class="tl-crit"><h3 id="au-crit" tabindex="-1">Critique template</h3><p class="tl-src">Use it to review your own screen, or a classmate\'s or a colleague\'s. Write one note for each problem. Based on: Yuan et al. 2016 (with a list of principles, students gave feedback that the people who received it rated about as helpful as experts\' feedback); Ngoon et al. 2018, CritiqueKit (good comments were specific, actionable and justified; a fixed list of tips on its own did not improve feedback). The template stays fixed because it asks for the reason. Yuan et al. found a reason more often in top expert notes than in student notes.</p>'
+    + '<pre class="tl-critpre" id="au-critout" tabindex="0"></pre><div class="tl-actions"><button type="button" class="tl-btn" id="au-critcopy">Copy critique template</button></div></div>';
+  /* rows: [group, answer key, text, cardId or null] */
+  const ALL = AUD.flatMap(([g, items]) => items.map(x => [g, key(x), x[1], x[0]]));
   const score = () => { const y = ALL.filter(x => ans[x[1]] === 'y').length, n = ALL.filter(x => ans[x[1]] === 'n').length, open = ALL.filter(x => !ans[x[1]]).length, rel = y + n;
     $('.tl-score', au).innerHTML = `<b>${rel ? Math.round(y / rel * 100) + '%' : 'Not started'}</b> <span>${y} pass · ${n} to fix · ${open} not answered · ${ALL.length - rel - open} not relevant</span>`;
     $('#au-todo').disabled = $('#au-ai').disabled = !(n + open); };
   au.addEventListener('change', e => { const r = e.target.closest('input[type=radio]'); if (!r) return; ans[r.name.slice(3)] = r.value; store('kui-audit', ans); score(); });
   const todo = () => ALL.filter(x => ans[x[1]] !== 'y' && ans[x[1]] !== 'x');
-  $('#au-todo').addEventListener('click', e => copy(e.currentTarget, '# UX to-do\n\n' + todo().map(x => `- [ ] ${x[2]} (${x[0]}; ${ans[x[1]] === 'n' ? 'fails' : 'not checked yet'}) ${linkOf(x[1])}`).join('\n') + '\n', 'Copy to-do list'));
+  $('#au-todo').addEventListener('click', e => copy(e.currentTarget, '# UX to-do\n\n' + todo().map(x => `- [ ] ${x[2]} (${x[0]}; ${ans[x[1]] === 'n' ? 'fails' : 'not checked yet'})${x[3] ? ' ' + linkOf(x[3]) : ''}`).join('\n') + '\n', 'Copy to-do list'));
   $('#au-ai').addEventListener('click', e => copy(e.currentTarget, 'Review my UI against these checks. For each one, show me where it fails with the exact element, explain why it matters to the user, and suggest the smallest fix. Apply the fixes in code when I say so, keeping my existing styles.\n\n'
-    + todo().map((x, i) => `${i + 1}. ${x[2]} (${title(x[1])})`).join('\n') + '\n\nI will share screenshots or code next.', 'Copy AI review prompt'));
+    + todo().map((x, i) => `${i + 1}. ${x[2]}${x[3] ? ` (${title(x[3])})` : ''}`).join('\n') + '\n\nI will share screenshots or code next.', 'Copy AI review prompt'));
   $('#au-reset').addEventListener('click', () => { ans = {}; store('kui-audit', ans); $$('input[type=radio]', au).forEach(r => { r.checked = false; }); score(); });
   const linkOf = id => location.origin + location.pathname + '#' + id;
+  /* R10-4: critique template. Static and short on purpose (see the source line above). */
+  const critText = () => '# Critique: [screen name]\n\nWrite one note for each problem. Write all five lines. The reason matters most.\n\n'
+    + `What: [the element, for example "the Pay button"]\nWhere: [the screen and the place on it, for example "Checkout, under the order summary"]\nPrinciple: [the rule it breaks, with a link, for example Fitts\'s law ${linkOf('fitts')}]\nBecause: [why it matters to the person using it] (required)\nTry instead: [one concrete change to test]\n`;
+  $('#au-critout').textContent = critText();
+  $('#au-critcopy').addEventListener('click', e => copy(e.currentTarget, critText(), 'Copy critique template'));
+  $('#au-gocrit').addEventListener('click', () => { const h = $('#au-crit'); h.scrollIntoView({ block: 'start', behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' }); h.focus({ preventScroll: true }); });
   score();
 
   /* ===== 5. AI-look check =====
@@ -5841,7 +5973,7 @@ window.kindofui = {
     const split = c => { const i = c.indexOf('\n/* CSS */\n'), j = c.indexOf('\n/* JS */\n'); return { html: c.slice(c.indexOf('\n') + 1, i), css: c.slice(i + 11, j < 0 ? undefined : j), js: j < 0 ? '' : c.slice(j + 10) }; };
     const patterns = $$('article.demo').map(a => {
       const m = $('.meta', a), sl = (($('.seen', m) || {}).textContent || '').trim(), u = UA[a.id] || [];
-      const o = { id: a.id, title: $('h3', m).firstChild.textContent.trim(), section: a.closest('section').id, sectionName: SEC[a.closest('section').id], description: ((factsFor(a).match(/^What it is: (.*)$/m) || [])[1] || (($('p:not(.seen):not(.ua)', m) || {}).textContent || '')).trim(), goodFor: u[0] || null, watchOut: u[1] || null };
+      const o = { id: a.id, title: $('h3', m).firstChild.textContent.trim(), section: a.closest('section').id, sectionName: SEC[a.closest('section').id], description: ((factsFor(a).match(/^What it is: (.*)$/m) || [])[1] || (($('p:not(.seen):not(.ua)', m) || {}).textContent || '')).trim(), goodFor: u[0] || null, watchOut: u[1] || null, limits: u[2] || null, alsoCalled: (($('.kx-aka', m) || {}).textContent || '').replace(/^Also called:\s*/, '').trim() || null };
       o[/^Based on:/.test(sl) ? 'basedOn' : 'seenIn'] = sl.replace(/^(Seen in|Based on):\s*/, '');
       o.browserSupport = baselineText(a.id) || null; o.webFeatures = (BL.cards || {})[a.id] || [];
       o.prompt = promptFor(a); o.code = split(codeFor($('.stage', a))); return o;
