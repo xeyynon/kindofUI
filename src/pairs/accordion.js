@@ -4,7 +4,7 @@ const PAIR = { flip: true,
   count: 'The page counts how far the question moves when you press it.', unit: ['pixel moved', 'pixels moved'],
   bad: 'closes the open answer when you open another one.', good: 'leaves the open answer as it is.',
   why: 'The question jumps away from your finger or pointer. You also cannot compare two answers.',
-  fine: 'Each answer is one or two lines, as in the demo above, so the jump is small.',
+  fine: 'The answers are short, as in the demo above, so the jump is small.',
   same: 'Start again, and leave the first answer open before you press the question.',
   run(st, bad, report) {
     const faq = [['How do I return an order?', 'You have 30 days to return an order. Open the order page and choose the items. Print the label, or show the code at the post office. We send your money back within 5 days after the parcel arrives. If an item is damaged, add a photo, and you do not have to send it back.'],
