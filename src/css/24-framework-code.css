@@ -1,0 +1,16 @@
+/* React and Vue in "Code and prompt" */
+.fw-pick{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin:0;padding:8px 10px;border:0;border-bottom:1px solid var(--line);min-width:0;background:var(--surface);color:var(--fg)}
+.fw-pick legend{float:left;padding:0;margin-right:4px;font:500 13px/1.4 var(--body);color:var(--muted)}
+.fw-pick label{position:relative}
+.fw-pick input{position:absolute;opacity:0;width:1px;height:1px}
+.fw-pick span{display:inline-flex;align-items:center;min-height:32px;padding:0 12px;border:1px solid var(--line);border-radius:6px;background:var(--surface);color:var(--fg);font:500 13px/1.2 var(--body);cursor:pointer}
+.fw-pick input:checked+span{background:var(--fg);border-color:var(--fg);color:var(--bg)}
+.fw-pick input:focus-visible+span{outline:2px solid var(--accent);outline-offset:2px}
+.fw-body{background:var(--surface)}
+.fw-body p{margin:0;padding:10px 12px;font:13px/1.55 var(--body);color:var(--fg);overflow-wrap:anywhere}
+.fw-body p code{font:12px/1.5 var(--mono)}
+.fw-body p a{color:var(--fg);text-underline-offset:3px}
+.code .fw-body pre{white-space:pre-wrap;overflow-wrap:anywhere}
+.code-bar[hidden],.code pre[hidden]{display:none}
+@media (pointer:coarse){.fw-pick span{min-height:44px}}
+@media (forced-colors:active){.fw-pick input:checked+span{forced-color-adjust:none;background:Highlight;color:HighlightText}}
