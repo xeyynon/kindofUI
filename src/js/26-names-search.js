@@ -7,9 +7,12 @@
   /* one key for a name: small letters, no punctuation, singular, without "a" and "the", "colour" as "color" */
   const keyOf = t => norm(String(t).replace(/['\u2019]/g, '')).replace(/colour/g, 'color').split(/[^a-z0-9]+/).filter(w => w && w !== 'the' && w !== 'a').map(w => w.length < 4 ? w : w.replace(/(ss|x|ch|sh)es$/, '$1').replace(/ies$/, 'y').replace(/([^su])s$/, '$1').replace(/^menus$/, 'menu')).join('');
   const cards = $$('article.demo'), byId = new Map(cards.map(a => [a.id, a])), title = a => $('h3', a).firstChild.textContent.trim();
-  /* a name that has a card of its own is not a "name with no demo" */
-  const carded = new Set(cards.flatMap(a => [title(a), ...akaNames(a.id)]).map(keyOf)), list = every.filter(e => ![e.name, ...e.aka].some(n => carded.has(keyOf(n))));
+  /* a name that has a card of its own is not a "name with no demo": the entry is left out, and the card gets all its names */
+  const own = new Map(); cards.forEach(a => own.set(keyOf(title(a)), a)); cards.forEach(a => akaNames(a.id).forEach(n => own.has(keyOf(n)) || own.set(keyOf(n), a)));
+  const cardOf = e => { if (e.name === 'Task list') return; /* a form's list of tasks, not the card for an AI plan */ const n = [e.name, ...e.aka].find(n => own.has(keyOf(n))); return n && own.get(keyOf(n)); };
+  const list = every.filter(e => !cardOf(e)), carded = every.filter(cardOf);
   const extra = new Map(CARD_NAMES.trim().split(/\r?\n/).map(l => { const [id, n] = l.split('|'); return [id, n.split(', ')]; }));
+  carded.forEach(e => { const id = cardOf(e).id; extra.set(id, [...new Set([...(extra.get(id) || []), e.name, ...e.aka])]); });
   /* the names of a card: its whole title, each part of the title, "Also called", and the other names in CARD_NAMES */
   const parts = t => [t, t.replace(/\s*\(.*/, ''), ...t.replace(/[()]/g, '/').split(/\s*\/\s*|\s+(?:&|vs)\s+/)];
   const exact = new Map(), put = (n, x) => { const k = keyOf(n); if (!k) return; const s = exact.get(k) || exact.set(k, new Set()).get(k); s.add(x); };

@@ -13,7 +13,7 @@ module.exports = function names(patterns) {
     if (line[0] === '#') { groups.push({ name: line.slice(2), items: [] }); continue; }
     const f = line.split('|'); if (f.length !== 6) throw new Error('Six fields expected: ' + line);
     const [name, aka, to, def, , src] = f, closest = byId.get(to), id = slug(name);
-    if ([name, ...(aka ? aka.split(', ') : [])].some(n => carded.has(keyOf(n)))) { skipped.push(name); continue; }
+    if (name !== 'Task list' && [name, ...(aka ? aka.split(', ') : [])].some(n => carded.has(keyOf(n)))) { skipped.push(name); continue; }
     if (!closest) throw new Error(`${name}: no card with the id ${to}`); if (ids.has(id)) throw new Error('Two names with the same address: ' + id); ids.add(id);
     if (!src || [...src].some(c => !SOURCES[c])) throw new Error(name + ': no source');
     groups[groups.length - 1].items.push({ id, name, aka, def, closest, sources: [...src].map(c => SOURCES[c]).join(', ') });
