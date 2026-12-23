@@ -10,5 +10,6 @@
 @media (hover:hover){.kx-to button:hover,.kx-more button:hover{text-decoration-color:currentColor}}
 .kx-sub{margin:16px 0 0;font:var(--w-ui) var(--t-ui)/1.4 var(--body);color:var(--muted)}
 .kx-ask{display:flex;flex-wrap:wrap;align-items:center;gap:6px 12px;margin-top:12px}
+.noresult a{color:var(--fg);text-underline-offset:3px}
 .noresult .kx-ask{justify-content:center;margin-top:0}
-@media (pointer:coarse){.kx-to button,.kx-more button{min-height:var(--hit)}}
+@media (pointer:coarse){.kx-to button,.kx-more button{padding-block:12px;margin-block:-10px}}

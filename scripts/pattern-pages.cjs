@@ -1,6 +1,7 @@
 #!/usr/bin/env node
 // Writes one HTML page per pattern, so each pattern has its own address, title and description:
 //   patterns/<id>/index.html, patterns/index.html (the list), patterns/icon.png, sitemap.xml, robots.txt,
+//   names/index.html (names without a demo, from src/js/25-names-list.js),
 //   and the pattern list in README.md between the two pattern-list comments.
 // Everything comes from patterns.json (made by scripts/agent-files.cjs), and each page runs the same code that visitors copy.
 // The home page stays one file. Plain Node, no packages.
@@ -147,11 +148,29 @@ ${secs.map(s => `<h2 class="k-h" id="${s.id}">${esc(s.name)}</h2>\n<ul class="k-
 `;
 }
 
+/* One page for the names that have no demo; each name has its own anchor */
+const N = require('./names.cjs')(P);
+function namesPage() {
+  return head(`Names of ${N.count} more interface parts | kindofui`, `${N.count} names of interface parts, each with one sentence and a link to the closest live demo.`, `${SITE}/names/`, '') + `<style>.k-names{margin:0}.k-names dt{margin-top:20px;font-weight:600;scroll-margin-top:16px}.k-names dt:target{text-decoration:underline;text-underline-offset:4px}.k-names dd{margin:0}.k-names .k-by{font-size:14px;color:var(--k-muted)}</style>\n</head>\n<body>\n` + top() +
+    `<main>
+<h1>More names</h1>
+<p class="k-lead">We have no demo of these ${N.count} parts. Each one has a sentence and a link to our closest demo. The names come from public standards, platform guides, government design systems and Wikipedia.</p>
+<nav aria-label="Groups"><ul class="k-links">
+${N.groups.map((g, i) => `<li><a href="#group-${i + 1}">${esc(g.name)}</a></li>`).join('\n')}
+</ul></nav>
+${N.groups.map((g, i) => `<h2 class="k-h" id="group-${i + 1}">${esc(g.name)}</h2>\n<dl class="k-names">\n${g.items.map(e => `<dt id="${e.id}">${esc(e.name)}</dt><dd>${esc(e.def)}</dd>${e.aka ? `<dd class="k-by">Also called: ${esc(e.aka)}</dd>` : ''}<dd class="k-by">Closest demo: <a href="/patterns/${e.closest.id}">${esc(e.closest.title)}</a>. Source: ${esc(e.sources)}.</dd>`).join('\n')}\n</dl>`).join('\n')}
+</main>
+</div>
+</body>
+</html>
+`;
+}
+
 const md = s => String(s).replace(/([|<>*_[\]])/g, '\\$1');
 const readmeList = () => secs.map(s => `<details>\n<summary><b>${esc(s.name)}</b> (${s.items.length})</summary>\n\n| Pattern | Good for |\n|---|---|\n${s.items.map(p => `| [${md(p.title)}](${SITE}/patterns/${p.id}) | ${md(p.goodFor || summary(p.description))} |`).join('\n')}\n\n</details>`).join('\n\n');
 
-const files = { 'patterns/index.html': indexPage(), 'robots.txt': `User-agent: *\nAllow: /\n\nSitemap: ${SITE}/sitemap.xml\n`,
-  'sitemap.xml': `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${[`${SITE}/`, `${SITE}/patterns/`, ...P.map(p => `${SITE}/patterns/${p.id}`)].map(u => `  <url><loc>${u}</loc></url>`).join('\n')}\n</urlset>\n` };
+const files = { 'patterns/index.html': indexPage(), 'names/index.html': namesPage(), 'robots.txt': `User-agent: *\nAllow: /\n\nSitemap: ${SITE}/sitemap.xml\n`,
+  'sitemap.xml': `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${[`${SITE}/`, `${SITE}/patterns/`, `${SITE}/names/`, ...P.map(p => `${SITE}/patterns/${p.id}`)].map(u => `  <url><loc>${u}</loc></url>`).join('\n')}\n</urlset>\n` };
 P.forEach(p => { if (!/^[\w-]+$/.test(p.id)) throw new Error('Unsafe id: ' + p.id); files[`patterns/${p.id}/index.html`] = page(p); });
 const icon = /rel="icon"[^>]*href="data:image\/png;base64,([^"]+)"/.exec(fs.readFileSync(path.join(ROOT, 'src', 'head.html'), 'utf8'));
 if (!icon) throw new Error('No icon found in src/head.html');
@@ -169,5 +188,6 @@ if (process.argv.includes('--check')) {
 } else {
   for (const f of stale) { fs.mkdirSync(path.dirname(path.join(ROOT, f)), { recursive: true }); fs.writeFileSync(path.join(ROOT, f), f === 'README.md' && /\r\n/.test(fs.readFileSync(RM, 'utf8')) ? files[f].replace(/\n/g, '\r\n') : files[f]); }
   extra.forEach(e => console.log('No longer in patterns.json (left in place, review and remove by hand): patterns/' + e));
+  console.log(`${N.count} names in names/index.html.`);
   console.log(`${P.length} pattern pages: wrote ${stale.length} changed files.`);
 }

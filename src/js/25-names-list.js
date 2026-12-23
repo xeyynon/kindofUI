@@ -254,7 +254,7 @@ Progress countdown||loaders|A display that shows how much time or work is left.|
 Gauge|meter|loaders|A bar or a dial that shows a value in a known range, such as the space on a disk.|dial like in a car; bar that shows how full the disk is|awm
 Activity rings||loaders|Rings that show how close people are to their daily goals for movement.|three coloured circles on a watch; circles that close when I exercise|a
 Mouse pointer|pointer, cursor|caret|The small arrow on the screen that moves with the mouse.|arrow I move with the mouse; white arrow on the computer screen|wmp
-Shape||organic|A simple form, such as a circle or a rectangle, that a page or an app draws.|circle or square drawn by the app; basic drawing forms|c
+Shape||organic|A circle, a rectangle or another simple outline that a page or an app draws.|circle or square drawn by the app; draw a triangle with code|c
 # Charts and diagrams
 Chart|data visualization|dashboard|A picture of data, such as bars, lines or parts of a circle.|show numbers as a picture; graph on a report page|acsp
 Bar chart|bar graph|dashboard|Bars that show values. The length of a bar shows the size of the value.|sideways bars to compare things; longest bar is the biggest|ucp

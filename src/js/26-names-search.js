@@ -37,8 +37,8 @@
   let last = null;
   function look(v, f) { if (last && last.v === v && last.f === f) return last;
     const hits = [...(exact.get(keyOf(v)) || [])], same = hits.filter(x => !x.nodeType), own = hits.filter(x => x.nodeType), r = rank(v), top = r[0];
-    const names = same.length ? [] : r.filter(x => !x.it.nodeType && x.s >= top.s * .6 && x.cov >= .4).slice(0, 3);
-    return last = { v, f, same, own, names: names.map(x => x.it), lead: !own.length && !!names.length && !top.it.nodeType, weak: !hits.length && !f.sure && !(top && top.cov >= .6) }; }
+    const names = same.length ? [] : r.filter(x => !x.it.nodeType && x.s >= top.s * .5 && x.cov >= .3).slice(0, 3);
+    return last = { v, f, same, own, names: names.map(x => x.it), lead: !own.length && !!names.length && !top.it.nodeType && top.cov >= .4, weak: !hits.length && !f.sure && !(top && top.cov >= .6) }; }
   /* the card with that exact name comes first; so does the closest card of a name with no demo, which also makes sure that there is something to see */
   const plain = findCards;
   findCards = function (v, pool) { const f = plain(v, pool); if (f.named) return f; f.named = true; if (pool) return f;
@@ -59,11 +59,11 @@
     if (!shown && !all) { if (nores.hidden) return; const n = k.same.length + k.names.length; if (n && $('#nores-all').hidden) { norT.textContent = 'Nothing in this section matches. The names list has a match.'; $('#nores-all').hidden = false; } return; }
     const names = all ? [...k.same, ...(k.lead ? k.names : [])] : [], hit = [...names.filter(e => k.same.includes(e)), ...k.own.filter(a => !a.hidden)];
     if (shown) fHead.textContent = hit.length === 1 ? 'This is it' + (hit[0].nodeType ? ': ' + title(hit[0]) : '') : hit.length ? 'More than one thing has this name: ' + both(hit.map(x => x.nodeType ? title(x) : x.name)) : k.weak ? 'We may not have this. These are the closest.' : 'Closest matches';
-    if (!shown) norT.textContent = 'We may not have this. Try other words, or ask your AI.';
+    if (!shown) norT.innerHTML = 'We may not have this. Try other words, ask your AI, or read <a href="/names/">the list of names</a>.';
     box.replaceChildren(...names.map(row));
-    if (names.length && shown) box.append(el('h2', 'kx-sub', k.same.length && !k.own.length ? 'Closest cards' : 'Cards with a demo'));
     if (all && !k.lead && k.names.length && shown) { const p = el('p', 'kx-more', 'Names with no demo: '); k.names.forEach((e, i) => { const b = el('button', '', e.name); b.type = 'button'; b.dataset.q = e.name; p.append(i ? ', ' : '', b); }); box.append(p); }
     if (!hit.length) { if (shown) box.append(ask); else nores.append(ask); }
+    if (names.length && shown) box.append(el('h2', 'kx-sub', k.same.length && !k.own.length ? 'Closest cards' : 'Cards with a demo'));
     box.hidden = !box.childNodes.length;
     const says = shown ? fHead.textContent + (names.length ? '. Name with no demo: ' + both(names.map(e => e.name)) : '') : norT.textContent;
     res.textContent = res.textContent.replace(/\. (Best|Not sure\. Closest): /, '. Cards: ').replace(/^([^.]*)/, '$1. ' + says.replace(/\.$/, '')); }
@@ -76,5 +76,7 @@
   const askText = v => `I am looking for the name of a part of a user interface.\nMy words: "${v}"\n\nRead this list first: ${SITE}/p/names.md\nThen answer with these rules:\n1. Give the one name from the list that fits my words best. Say why in one sentence.\n2. Give up to two other names if they could also fit.\n3. For each name, give the link from the list to the demo, or to the closest demo.\n4. If no name in the list fits, say so. Then give the usual name if you know it, and say that it is not from the list.\n5. If my words fit many things, ask me one short question.`;
   askB.addEventListener('click', () => { const t = askText(qi.value.trim()), done = x => { askB.textContent = x; announce(x); setTimeout(() => { askB.textContent = 'Ask your AI'; }, 2500); };
     const ok = 'Copied. Paste it in your AI chat', no = 'Copy failed'; try { navigator.clipboard.writeText(t).then(() => done(ok), () => done(no)); } catch (_) { done(no); } });
+  /* the word index is made when a person goes to the search field, so the first letters are not slow */
+  qi.addEventListener('focus', () => setTimeout(() => { index(); finderIndex(); }), { once: true });
   if (qi.value.trim()) applyFilter();
 })();
