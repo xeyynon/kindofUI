@@ -97,7 +97,7 @@
     ['nav', 'Which main navigation?', N('Will people use it mostly on phones?',
       N('Are there 3 to 5 main sections people switch between often?', R('Bottom tab bar', 'tabbar', 'The main sections stay one thumb tap away and always visible. Use icons with text labels.'),
         N('Is there one main action, like Compose or Add?', R('Floating action button', 'fab', 'One clear button for the most common action, in easy reach. Keep it to one action, not a menu of everything.'),
-          R('Hamburger menu', 'hamburger', 'Fine for secondary links. But people use hidden menus less, so keep the most used sections visible on screen.'))),
+          R('Hamburger menu', 'hamburger', 'Fine for secondary links. But people use hidden menus less, so keep the most used sections visible on screen. Source: NN/g on hidden navigation (2016).'))),
       N('Is it a website people read, or an app people work in?', N('Hundreds of categories, like a big shop or news site?', R('Mega menu', 'mega', 'Shows many categories at once in a grouped panel. Make it work with the keyboard and on click, not only on hover.'),
           R('Top navbar (sticky header)', 'stickynav', 'The standard most sites use, so people know it already. Keep it short so it does not eat small screens.'), 'Yes', 'No'),
         N('More than 7 places to go, or nested sections?', R('Sidebar', 'sidebar', 'Room for many sections, including sections inside sections. Let it collapse on smaller screens. Add a command palette for power users.'),
@@ -105,10 +105,10 @@
     ['loading', 'Spinner, skeleton, progress bar or last known value?', N('Is there already data on screen from before, like numbers on a dashboard or an inbox list?',
       R('Keep the last known value', 'lastknown', 'Leave the old data on screen. Add a small "Updating" note and the time of the last update. Then change the values in place, with no movement on the screen. People can read all the time, and a wait that keeps you busy feels shorter than an empty one. Only the very first load, when there is nothing to show yet, needs a skeleton.'),
       N('Does it usually finish in under about one second?',
-      R('No loader, just feedback at once', 'doherty', 'Under a second, a loader only flashes and distracts. Respond to the click at once, for example with a pressed state or an optimistic update.'),
+      R('No loader, just feedback at once', 'doherty', 'Under a second, a loader only flashes and distracts. Respond to the click at once, for example with a pressed state or an optimistic update. Source: NN/g on progress indicators (2014).'),
       N('Can you tell how far along it is, like a percentage, steps or file size?', R('Progress bar', 'loaders', 'Real progress makes a wait easier and tells people whether to wait. For long jobs, show the steps or the time left. Let people cancel.'),
         N('Do you load a page or list whose layout you already know?', R('Skeleton screen', 'skeleton', 'Grey shapes in the final layout show what will come and stop jumps when content arrives. They may make the wait feel shorter, but tests do not agree on this. A common rule of thumb: wait about 300 ms before you show it. After it appears, keep it about 500 ms, so fast loads never flash.'),
-          R('Spinner', 'loaders', 'Fine for short, unknown waits on one action. Wait about 300 ms before you show it, so fast actions never flash (a rule of thumb). If it can take more than about 10 seconds, show a progress message instead. Let people cancel.')))))],
+          R('Spinner', 'loaders', 'Fine for short, unknown waits on one action. Wait about 300 ms before you show it, so fast actions never flash (a rule of thumb). If it can take more than about 10 seconds, show a progress message instead. Let people cancel. Source for the 10 seconds: NN/g on progress indicators (2014).')))))],
     ['confirm', 'Confirm dialog or Undo?', N('Can people undo the action?',
       R('Do it, then offer Undo', 'modal', 'If you ask "Are you sure?" for every action, people learn to click Yes and not read the question. Act at once and show a toast with Undo.'),
       N('Is the loss big, like the deletion of an account, a payment, or a message to many people?', R('Confirm dialog that names the thing', 'modal', 'Say exactly what will happen ("Delete Northwind and its 24 files?"). Label the button with the action, not OK. For the biggest losses, ask them to type the name.'),
@@ -136,7 +136,7 @@
       R('Inline message', 'inlinestatus', 'Put it next to the field or button that it is about. Keep it until the person fixes the problem. Never use a toast for errors. Sources: NN/g (2024); WCAG 2.2 Status Messages.'),
       N('Does it block progress or need a decision?', R('Dialog', 'modal', 'Stop the page on purpose for a decision, with buttons named after the action. Return focus to where the person was when it closes.'),
         N('Is it about the whole page or app, like a lost connection or the end of a trial?', R('Banner', 'errors', 'A bar at the top that stays until the situation changes, with what to do next.'),
-          R('Toast, with care', 'modal', 'Fine for a small confirmation of something the person just did, ideally with Undo. Keep it on screen long enough to read. Announce it as a status. Make the result easy to find in another place too. Source: Adrian Roselli on toast messages.'))))],
+          R('Toast, with care', 'modal', 'Fine for a small confirmation of something the person just did, ideally with Undo. Keep it on screen long enough to read. Announce it as a status. Some people miss a toast however long it stays, so show the result in another place too. Adrian Roselli advises against toasts with a timer. Source: Adrian Roselli on toast messages (2020).'))))],
     /* R10-2. Wording checked on 2026-12-15 against the GOV.UK Design System Dates pattern and Date input component, the GDS blog post on
        input type number (2020) and Discussion #2375 (2022). No date card exists, so no answer links a card (R-03: the labels card does not cover date fields). */
     ['date', 'Date fields or a calendar picker?', N('Do people choose from dates that you offer, like an appointment or a delivery slot?',
@@ -149,21 +149,34 @@
           R('Relative choices', null, 'Let people enter or pick dates like "tomorrow" or "1 day before". Show the day of the week if it matters. Source: GOV.UK Design System, Dates pattern.'),
           R('Allow an approximate date', null, 'When people may not know or remember, accept something like "December 2017" instead of an exact day. In GOV.UK Discussion #2375 (2022), one service asked only for a year and added a "This date is approximate" checkbox, which reassured people in tests. Sources: GOV.UK Design System, Dates pattern; Discussion #2375.'))))]
   ];
-  const wh = $('.tl-which', root);
-  wh.innerHTML = '<div class="tl-topics" role="group" aria-label="Pick a question">' + TOPICS.map((t, i) => `<button type="button" class="tl-topic" data-i="${i}" aria-pressed="${!i}">${t[1]}</button>`).join('') + '</div><div class="tl-flow" aria-live="polite"></div>';
-  const flow = $('.tl-flow', wh); let path = [], topic = 0;
+  /* More guides, and for every answer what the other choice costs: src/js/15-guides.js */
+  root._guides(TOPICS, R, N);
+  const wh = $('.tl-which', root), wide = matchMedia('(min-width: 901px)');
+  wh.innerHTML = `<details class="tl-guides"><summary><b></b><span>Choose from ${TOPICS.length} guides</span></summary><div class="tl-topics" role="group" aria-label="Pick a question">` + TOPICS.map((t, i) => `<button type="button" class="tl-topic" data-i="${i}" aria-pressed="${!i}">${t[1]}</button>`).join('') + '</div></details><div class="tl-side"><div class="tl-flow" aria-live="polite"></div><p class="tl-src tl-rule">Some answers name their sources. A line with no source is our advice.</p></div>';
+  const flow = $('.tl-flow', wh), pickList = $('.tl-guides', wh), pickName = $('summary b', wh);
+  const fold = () => { pickList.open = wide.matches; }; wide.addEventListener('change', fold); fold();
+  /* past: the last answer and the replies that led to it, so a changed reply can show what it changed */
+  let path = [], topic = 0, past = null;
+  const walk = () => { let node = TOPICS[topic][2]; const trail = []; path.forEach(i => { trail.push([node.q, node.a[i][0]]); node = node.a[i][1]; }); return { node, trail }; };
+  const before = q => past && past.trail.find(x => x[0] === q);
+  const changes = trail => trail.map(([q, a]) => { const p = before(q); return p && p[1] !== a ? `You changed "${esc(q)}" from ${esc(p[1])} to ${esc(a)}.` : ''; }).filter(Boolean).join(' ');
   const drawWhich = () => {
-    let node = TOPICS[topic][2]; const trail = []; path.forEach(i => { trail.push([node.q, node.a[i][0]]); node = node.a[i][1]; });
-    const done = trail.map(([q, a], i) => `<li><span>${esc(q)}</span> <b>${esc(a)}</b> <button type="button" class="tl-link" data-back="${i}">Change</button></li>`).join('');
+    const { node, trail } = walk(), diff = past && !node.q ? changes(trail) : '', was = node.q && before(node.q); pickName.textContent = TOPICS[topic][1];
+    const done = trail.map(([q, a], i) => `<li><span>${esc(q)}</span> <b>${esc(a)}</b> <button type="button" class="tl-link" data-back="${i}" aria-label="Change your answer: ${esc(q)}">Change</button></li>`).join('');
     flow.innerHTML = (done ? `<ol class="tl-trail">${done}</ol>` : '') + (node.q
-      ? `<p class="tl-q">${esc(node.q)}</p><div class="tl-actions">${node.a.map((x, i) => `<button type="button" class="tl-btn" data-ans="${i}">${esc(x[0])}</button>`).join('')}</div>`
-      : `<div class="tl-answer"><p class="tl-pick"${node.id ? '' : ' tabindex="-1"'}>Use: <b>${esc(node.pick)}</b></p><p>${esc(node.why)}</p><div class="tl-actions">${node.id ? `<a class="tl-btn tl-primary" href="#${node.id}">See ${esc(title(node.id))}</a>` : ''}<button type="button" class="tl-btn" data-back="0">Start over</button></div></div>`);
+      ? `<p class="tl-q">${esc(node.q)}</p>${was ? `<p class="tl-src">Before, you said <b>${esc(was[1])}</b>.</p>` : ''}<div class="tl-actions">${node.a.map((x, i) => `<button type="button" class="tl-btn" data-ans="${i}">${esc(x[0])}</button>`).join('')}</div>`
+      : `<div class="tl-answer"><p class="tl-pick"${node.id ? '' : ' tabindex="-1"'}>Use: <b>${esc(node.pick)}</b></p>${diff ? `<p class="tl-diff">${past.pick === node.pick ? 'The answer is the same as before.' : `Before, the answer was <b>${esc(past.pick)}</b>.`} ${diff}</p>` : ''}<p>${esc(node.why)}</p>${node.alt ? `<p class="tl-loss"><b>If you pick ${esc(node.alt)} instead:</b> ${esc(node.loss)}</p><p class="tl-flip"><b>Pick ${esc(node.alt)} if</b> ${esc(node.when)}</p>` : ''}<div class="tl-actions">${node.id ? `<a class="tl-btn tl-primary" href="#${node.id}">See ${esc(title(node.id))}</a>` : ''}<button type="button" class="tl-btn" data-back="0" data-fresh>Start over</button></div></div>`);
   };
   wh.addEventListener('click', e => {
-    const t = e.target.closest('.tl-topic'); if (t) { topic = +t.dataset.i; path = []; $$('.tl-topic', wh).forEach(b => b.setAttribute('aria-pressed', b === t)); drawWhich(); return; }
+    const t = e.target.closest('.tl-topic'); if (t) { topic = +t.dataset.i; path = []; past = null; $$('.tl-topic', wh).forEach(b => b.setAttribute('aria-pressed', b === t)); drawWhich(); fold(); $('.tl-flow [data-ans]', wh).focus({ preventScroll: true }); if (!wide.matches) wh.scrollIntoView({ block: 'start' }); return; }
     /* R-05: focus goes to the next question, the answer's card link, or (no card) the answer line, so it never drops to the page */
-    const a = e.target.closest('[data-ans]'); if (a) { path.push(+a.dataset.ans); drawWhich(); const f = $('.tl-flow [data-ans], .tl-answer a, .tl-answer .tl-pick[tabindex]', wh); if (f) f.focus(); return; }
-    const b = e.target.closest('[data-back]'); if (b) { path = path.slice(0, +b.dataset.back); drawWhich(); const f = $('.tl-flow [data-ans]', wh); if (f) f.focus(); }
+    const a = e.target.closest('[data-ans]'); if (a) {
+      path.push(+a.dataset.ans);
+      /* A reply is kept when its question comes up again */
+      for (let w = walk(); w.node.q; w = walk()) { const p = before(w.node.q), i = p ? w.node.a.findIndex(x => x[0] === p[1]) : -1; if (i < 0) break; path.push(i); }
+      drawWhich(); const f = $('.tl-flow [data-ans], .tl-answer a, .tl-answer .tl-pick[tabindex]', wh); if (f) f.focus(); return; }
+    const b = e.target.closest('[data-back]'); if (b) { const w = walk(); if (!w.node.q) past = { pick: w.node.pick, trail: w.trail }; if ('fresh' in b.dataset) past = null;
+      path = path.slice(0, +b.dataset.back); drawWhich(); const f = $('.tl-flow [data-ans]', wh); if (f) f.focus(); }
   });
   drawWhich();
 
