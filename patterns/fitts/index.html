@@ -91,6 +91,7 @@ body{margin:0;background:var(--k-bg);color:var(--k-fg);font:400 16px/1.6 Figtree
 <h1>Fitts's law</h1>
 <p class="k-lead">The bigger and closer a target is, the faster people can hit it.</p>
 <div class="k-demo" role="group" aria-label="Live demo: Fitts's law">
+<!-- This code shows different versions to compare. Build "Big & near". "Small & far" shows the mistake: do not copy it. -->
 <div class="stage s-fitts"><div class="vs2">
     <div><span class="lb2 b">Small &amp; far</span><button class="go" data-p="a">Start</button><button class="tg3 sm" data-p="a">OK</button><span class="rs" id="ft-a">Click Start, then OK</span></div>
     <div><span class="lb2 g">Big &amp; near</span><button class="go" data-p="b">Start</button><button class="tg3 bg" data-p="b">OK</button><span class="rs" id="ft-b">Click Start, then OK</span></div>
@@ -118,9 +119,12 @@ For each screen or component I share:
 3. When I tell you, apply the fixes in code. Keep my existing styles.
 4. Tell me how to check the result, for example with a quick user test or a measurement.
 
-The kindofui code below is a small working demo of the law.</code></pre></div>
+The kindofui code below is a small working demo of the law.
+
+Important: This code shows different versions to compare. Build &quot;Big &amp; near&quot;. &quot;Small &amp; far&quot; shows the mistake: do not copy it.</code></pre></div>
 <h2 class="k-h">Code</h2>
-<div class="k-code"><div class="k-ch"><h3>HTML</h3><button type="button" class="k-btn" data-k-copy aria-label="Copy HTML">Copy</button></div><pre tabindex="0" role="region" aria-label="HTML"><code>&lt;div class=&quot;stage s-fitts&quot;&gt;&lt;div class=&quot;vs2&quot;&gt;
+<div class="k-code"><div class="k-ch"><h3>HTML</h3><button type="button" class="k-btn" data-k-copy aria-label="Copy HTML">Copy</button></div><pre tabindex="0" role="region" aria-label="HTML"><code>&lt;!-- This code shows different versions to compare. Build &quot;Big &amp; near&quot;. &quot;Small &amp; far&quot; shows the mistake: do not copy it. --&gt;
+&lt;div class=&quot;stage s-fitts&quot;&gt;&lt;div class=&quot;vs2&quot;&gt;
     &lt;div&gt;&lt;span class=&quot;lb2 b&quot;&gt;Small &amp;amp; far&lt;/span&gt;&lt;button class=&quot;go&quot; data-p=&quot;a&quot;&gt;Start&lt;/button&gt;&lt;button class=&quot;tg3 sm&quot; data-p=&quot;a&quot;&gt;OK&lt;/button&gt;&lt;span class=&quot;rs&quot; id=&quot;ft-a&quot;&gt;Click Start, then OK&lt;/span&gt;&lt;/div&gt;
     &lt;div&gt;&lt;span class=&quot;lb2 g&quot;&gt;Big &amp;amp; near&lt;/span&gt;&lt;button class=&quot;go&quot; data-p=&quot;b&quot;&gt;Start&lt;/button&gt;&lt;button class=&quot;tg3 bg&quot; data-p=&quot;b&quot;&gt;OK&lt;/button&gt;&lt;span class=&quot;rs&quot; id=&quot;ft-b&quot;&gt;Click Start, then OK&lt;/span&gt;&lt;/div&gt;
   &lt;/div&gt;&lt;/div&gt;</code></pre></div>

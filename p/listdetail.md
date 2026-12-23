@@ -34,7 +34,7 @@ Use the kindofui reference code below for the look and behaviour. Adapt it to my
 
 ## Code
 
-Copy and adapt the code. The HTML and CSS apply only to this demo. They do not change the page that you paste them into.
+Copy and adapt the code. Most of the CSS applies only to this demo. Your page shares these names: `:root`. Before you paste the code, make sure that your page does not use them for something else.
 
 ### HTML
 
@@ -56,11 +56,11 @@ Copy and adapt the code. The HTML and CSS apply only to this demo. They do not c
 .s-ld li { border-bottom: 1px solid #f2f3f6; }
 .s-ld li button { all: unset; display: grid; gap: 1px; padding: 9px 12px; width: 100%; box-sizing: border-box; cursor: pointer; }
 .s-ld li button:focus-visible { outline: 2px solid #3557e0; outline-offset: -2px; }
-.s-ld li span { color: #777; font-size: 11px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.s-ld li span { color: #6e6e6e; font-size: 11px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .s-ld li.on { background: #eef1ff; box-shadow: inset 3px 0 #3557e0; }
 .s-ld .dt { padding: 14px; display: grid; gap: 6px; align-content: start; min-width: 0; }
 .s-ld .dt h5 { margin: 0; font: 700 15px var(--display); }
-.s-ld .dt small { color: #888; }
+.s-ld .dt small { color: #6e6e6e; }
 .s-ld .dt p { margin: 0; color: #555; line-height: 1.5; }
 ```
 

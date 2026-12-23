@@ -34,19 +34,19 @@ Use the kindofui reference code below for the look and behaviour. Adapt it to my
 
 ## Code
 
-Copy and adapt the code. The HTML and CSS apply only to this demo. They do not change the page that you paste them into.
+Copy and adapt the code. Most of the CSS applies only to this demo. Your page shares these names: `:root`, `@keyframes blink`, `@keyframes mv1`, `@keyframes mv2`. Before you paste the code, make sure that your page does not use them for something else.
 
 ### HTML
 
 ```html
 <div class="stage s-collab">
-    <div class="tb"><b>Q4 launch plan</b><span class="avs"><i style="background:#f59e0b">AK</i><i style="background:#10b981">RS</i><i style="background:#8b5cf6">ZK</i><em>+2</em></span></div>
+    <div class="tb"><b>Q4 launch plan</b><span class="avs"><i style="background:#f59e0b;color:#151821">AK</i><i style="background:#047857">RS</i><i style="background:#7c3aed">ZK</i><em>+2</em></span></div>
     <div class="doc">
       <h5 role="none">Goals</h5>
       <p>Grow paid sign-ups by <mark class="sel">25% in the first quarter</mark> after launch, while keeping support tickets flat.</p>
-      <p>Launch in three cities first: Pune, Kochi and Indore.<span class="caret" style="--c:#10b981"></span></p>
-      <span class="cur c1" style="--c:#f59e0b"><svg viewBox="0 0 14 14" aria-hidden="true"><path d="M1 1 L13 6 L7 7.5 L5 13 Z"></path></svg><em>Ananya</em></span>
-      <span class="cur c2" style="--c:#8b5cf6"><svg viewBox="0 0 14 14" aria-hidden="true"><path d="M1 1 L13 6 L7 7.5 L5 13 Z"></path></svg><em>Zoya</em></span>
+      <p>Launch in three cities first: Pune, Kochi and Indore.<span class="caret" style="--c:#047857"></span></p>
+      <span class="cur c1" style="--c:#f59e0b"><svg viewBox="0 0 14 14" aria-hidden="true"><path d="M1 1 L13 6 L7 7.5 L5 13 Z"></path></svg><em style="color:#151821">Ananya</em></span>
+      <span class="cur c2" style="--c:#7c3aed"><svg viewBox="0 0 14 14" aria-hidden="true"><path d="M1 1 L13 6 L7 7.5 L5 13 Z"></path></svg><em>Zoya</em></span>
     </div>
   </div>
 ```

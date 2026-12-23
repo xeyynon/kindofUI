@@ -98,7 +98,7 @@ body{margin:0;background:var(--k-bg);color:var(--k-fg);font:400 16px/1.6 Figtree
     </div>
     <span class="lbl">Segmented control</span>
     <div data-tabs="" style="display:grid;gap:8px">
-      <div class="seg"><button data-tab="d">Day</button><button class="on" data-tab="w">Week</button><button data-tab="m">Month</button></div>
+      <div class="seg" role="group" aria-label="Period"><button type="button" aria-pressed="false" data-tab="d">Day</button><button type="button" class="on" aria-pressed="true" data-tab="w">Week</button><button type="button" aria-pressed="false" data-tab="m">Month</button></div>
       <span data-panel="d" hidden="">6,240 steps today</span><span data-panel="w">41,880 steps this week</span><span data-panel="m" hidden="">182,400 steps this month</span>
     </div>
   </div>
@@ -140,7 +140,7 @@ Use the kindofui reference code below for the look and behaviour. Adapt it to my
     &lt;/div&gt;
     &lt;span class=&quot;lbl&quot;&gt;Segmented control&lt;/span&gt;
     &lt;div data-tabs=&quot;&quot; style=&quot;display:grid;gap:8px&quot;&gt;
-      &lt;div class=&quot;seg&quot;&gt;&lt;button data-tab=&quot;d&quot;&gt;Day&lt;/button&gt;&lt;button class=&quot;on&quot; data-tab=&quot;w&quot;&gt;Week&lt;/button&gt;&lt;button data-tab=&quot;m&quot;&gt;Month&lt;/button&gt;&lt;/div&gt;
+      &lt;div class=&quot;seg&quot; role=&quot;group&quot; aria-label=&quot;Period&quot;&gt;&lt;button type=&quot;button&quot; aria-pressed=&quot;false&quot; data-tab=&quot;d&quot;&gt;Day&lt;/button&gt;&lt;button type=&quot;button&quot; class=&quot;on&quot; aria-pressed=&quot;true&quot; data-tab=&quot;w&quot;&gt;Week&lt;/button&gt;&lt;button type=&quot;button&quot; aria-pressed=&quot;false&quot; data-tab=&quot;m&quot;&gt;Month&lt;/button&gt;&lt;/div&gt;
       &lt;span data-panel=&quot;d&quot; hidden=&quot;&quot;&gt;6,240 steps today&lt;/span&gt;&lt;span data-panel=&quot;w&quot;&gt;41,880 steps this week&lt;/span&gt;&lt;span data-panel=&quot;m&quot; hidden=&quot;&quot;&gt;182,400 steps this month&lt;/span&gt;
     &lt;/div&gt;
   &lt;/div&gt;</code></pre></div>
@@ -168,7 +168,7 @@ Use the kindofui reference code below for the look and behaviour. Adapt it to my
   $$('[data-tabs]').forEach(g=&gt;{
     const tabs=$$('[data-tab]',g),aria=!!$('[role=tablist]',g);
     const pick=(b,focus)=&gt;{
-      tabs.forEach(x=&gt;{const on=x===b;x.classList.toggle('on',on);if(aria){x.setAttribute('aria-selected',on);x.tabIndex=on?0:-1}});
+      tabs.forEach(x=&gt;{const on=x===b;x.classList.toggle('on',on);if(aria){x.setAttribute('aria-selected',on);x.tabIndex=on?0:-1}else if(x.hasAttribute('aria-pressed'))x.setAttribute('aria-pressed',on)});
       $$('[data-panel]',g).forEach(p=&gt;p.hidden=p.dataset.panel!==b.dataset.tab);
       if(focus)b.focus();
     };
@@ -182,7 +182,7 @@ Use the kindofui reference code below for the look and behaviour. Adapt it to my
 })();</code></pre></div>
 <h2 class="k-h">More in Navigation</h2>
 <ul class="k-links">
-<li><a href="/patterns/dropdown">Dropdown menu</a><span>A button that opens a short list of actions or links, then closes.</span></li>
+<li><a href="/patterns/dropdown">Dropdown menu</a><span>A button that opens a short list of actions or links, then closes. Arrow keys move through the list, and Escape closes it.</span></li>
 <li><a href="/patterns/fatfooter">Fat footer</a><span>A large footer with grouped links, a newsletter box and legal info. It acts as a sitemap for people who reach the bottom.</span></li>
 <li><a href="/patterns/navrail">Navigation rail</a><span>A slim vertical bar of icons with labels. It suits tablets and desktop. The selected item gets a pill.</span></li>
 <li><a href="/patterns/dock">Dock</a><span>A row of app icons with a mark under running apps. On macOS, the icons can grow under the pointer.</span></li>
@@ -201,7 +201,7 @@ Use the kindofui reference code below for the look and behaviour. Adapt it to my
   $$('[data-tabs]').forEach(g=>{
     const tabs=$$('[data-tab]',g),aria=!!$('[role=tablist]',g);
     const pick=(b,focus)=>{
-      tabs.forEach(x=>{const on=x===b;x.classList.toggle('on',on);if(aria){x.setAttribute('aria-selected',on);x.tabIndex=on?0:-1}});
+      tabs.forEach(x=>{const on=x===b;x.classList.toggle('on',on);if(aria){x.setAttribute('aria-selected',on);x.tabIndex=on?0:-1}else if(x.hasAttribute('aria-pressed'))x.setAttribute('aria-pressed',on)});
       $$('[data-panel]',g).forEach(p=>p.hidden=p.dataset.panel!==b.dataset.tab);
       if(focus)b.focus();
     };

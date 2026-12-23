@@ -34,7 +34,7 @@ Use the kindofui reference code below for the look and behaviour. Adapt it to my
 
 ## Code
 
-Copy and adapt the code. The HTML and CSS apply only to this demo. They do not change the page that you paste them into.
+Copy and adapt the code. Most of the CSS applies only to this demo. Your page shares these names: `:root`, `[hidden]`, `.wf`, `.bx`. Before you paste the code, make sure that your page does not use them for something else.
 
 ### HTML
 
@@ -55,6 +55,7 @@ Copy and adapt the code. The HTML and CSS apply only to this demo. They do not c
 .s-g12, .s-g12 *, .s-g12 *::before, .s-g12 *::after { box-sizing: border-box; }
 .s-g12 { position: relative; height: 290px; border-bottom: 1px solid transparent; overflow: hidden; font: 15px/1.55 system-ui, sans-serif; color: #1f2430; color-scheme: light; }
 .s-g12 button { font: inherit; cursor: pointer; }
+[hidden] { display: none !important; }
 .wf { background: #f3f4f7; color: #2b3040; }
 .bx { background: #fff; border: 1px solid #dfe3ea; border-radius: 6px; }
 .s-g12 { padding: 14px; }

@@ -34,7 +34,7 @@ Use the kindofui reference code below for the look and behaviour. Adapt it to my
 
 ## Code
 
-Copy and adapt the code. The HTML and CSS apply only to this demo. They do not change the page that you paste them into.
+Copy and adapt the code. Most of the CSS applies only to this demo. Your page shares these names: `:root`. Before you paste the code, make sure that your page does not use them for something else.
 
 ### HTML
 
@@ -63,11 +63,11 @@ Copy and adapt the code. The HTML and CSS apply only to this demo. They do not c
 .s-sf .sb input { flex: 1; min-width: 0; border: 0; outline: none; font: 13px var(--body); background: none; color: #1f2430; }
 .s-sf .sb:focus-within { border-color: #e8590c; box-shadow: 0 0 0 3px rgba(232,89,12,.15); }
 .s-sf .rc { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; justify-content: center; }
-.s-sf .rc small { color: #888; }
+.s-sf .rc small { color: #6e6e6e; }
 .s-sf .rc button { border: 1px solid #e3e6ec; background: #f7f8fa; border-radius: 999px; padding: 3px 10px; font-size: 11px; color: #1f2430; }
 .s-sf ul { list-style: none; margin: 0; padding: 0; width: 100%; display: grid; gap: 2px; }
 .s-sf li { padding: 5px 10px; border-radius: 6px; display: flex; justify-content: space-between; }
-.s-sf li span { color: #999; font-size: 10px; }
+.s-sf li span { color: #6e6e6e; font-size: 10px; }
 .s-sf li:hover { background: #f3f4f7; }
 ```
 
@@ -81,7 +81,7 @@ Copy and adapt the code. The HTML and CSS apply only to this demo. They do not c
   (() => { const d = [['Paneer butter masala', 'Recipe'], ['Palak paneer', 'Recipe'], ['Paneer', 'Ingredient'], ['Pav bhaji', 'Recipe'], ['Poha', 'Recipe'], ['Masala chai', 'Recipe'], ['Chef Anita Rao', 'Chef'], ['Dal makhani', 'Recipe'], ['Dosa batter', 'Recipe'], ['Chef Rohan Iyer', 'Chef'], ['Peas', 'Ingredient'], ['Quick breakfast ideas', 'Collection']];
     const i = $('#sf-in'), ul = $('#sf-list'); if (!i) return;
     const r = () => { const q = i.value.trim().toLowerCase(); const f = q ? d.filter(x => x[0].toLowerCase().includes(q)).slice(0, 5) : d.slice(0, 4);
-      ul.innerHTML = (q ? '' : '<li style="color:#999;font-size:10px">Trending</li>') + (f.length ? f.map(x => `<li><b style="font-weight:500">${x[0]}</b><span>${x[1]}</span></li>`).join('') : '<li style="color:#999">No results. Try "paneer" or "chai".</li>'); };
+      ul.innerHTML = (q ? '' : '<li style="color:#6e6e6e;font-size:10px">Trending</li>') + (f.length ? f.map(x => `<li><b style="font-weight:500">${x[0]}</b><span>${x[1]}</span></li>`).join('') : '<li style="color:#999">No results. Try "paneer" or "chai".</li>'); };
     i.addEventListener('input', r); $$('.s-sf .rc button').forEach(b => b.addEventListener('click', () => { i.value = b.textContent; r(); i.focus(); })); r();
   })();
 })();

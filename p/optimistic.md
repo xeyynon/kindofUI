@@ -34,7 +34,7 @@ Use the kindofui reference code below for the look and behaviour. Adapt it to my
 
 ## Code
 
-Copy and adapt the code. The HTML and CSS apply only to this demo. They do not change the page that you paste them into.
+Copy and adapt the code. Most of the CSS applies only to this demo. Your page shares these names: `:root`, `@keyframes fadeIn`. Before you paste the code, make sure that your page does not use them for something else.
 
 ### HTML
 
@@ -62,9 +62,9 @@ Copy and adapt the code. The HTML and CSS apply only to this demo. They do not c
 .s-opt .fail { display: flex; gap: 6px; align-items: center; color: #666; font-size: 11px; }
 .s-opt ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 5px; }
 .s-opt li { display: flex; justify-content: space-between; align-items: center; gap: 8px; border: 1px solid #eef0f3; border-radius: 7px; padding: 7px 10px; animation: fadeIn .25s; }
-.s-opt li em { font-style: normal; font-size: 10px; color: #16a34a; white-space: nowrap; }
-.s-opt li.pend { color: #888; }
-.s-opt li.pend em { color: #888; }
+.s-opt li em { font-style: normal; font-size: 10px; color: #15803d; white-space: nowrap; }
+.s-opt li.pend { color: #6e6e6e; }
+.s-opt li.pend em { color: #6e6e6e; }
 .s-opt li.err { border-color: #fecaca; background: #fef2f2; }
 .s-opt li.err em { color: #dc2626; }
 .s-opt li em button { border: 0; background: none; color: #3557e0; font-weight: 600; font-size: 11px; padding: 0; margin-left: 6px; }

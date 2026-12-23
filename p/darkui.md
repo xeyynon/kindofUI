@@ -6,7 +6,7 @@ Visual styles · kindofui build 1017 · Live demo: https://kindofui.vercel.app/#
 
 Light text on near-black surfaces. Depth comes from slightly lighter layers instead of shadows. The design uses color only for accents and artwork.
 
-- **Good for:** Media, coding tools, long sessions at night
+- **Good for:** Media, coding tools, and people who prefer a dark screen
 - **Watch out:** Pure white text on pure black, which causes glare
 - **Seen in:** Spotify, Discord, Netflix, VS Code
 - **Browser support:** Works in all major browsers (Baseline Widely available). Browsers support every web feature that the site found in this code.
@@ -16,7 +16,7 @@ Light text on near-black surfaces. Depth comes from slightly lighter layers inst
 Design this interface in the Dark UI visual style.
 
 What it is: Light text on near-black surfaces. Depth comes from slightly lighter layers instead of shadows. The design uses color only for accents and artwork.
-Good for: Media, coding tools, long sessions at night.
+Good for: Media, coding tools, and people who prefer a dark screen.
 Watch out: Pure white text on pure black, which causes glare.
 Seen in: Spotify, Discord, Netflix, VS Code
 Browser support: Works in all major browsers (Baseline Widely available). Browsers support every web feature that the site found in this code.
@@ -34,7 +34,7 @@ Use the kindofui reference code below for the look and behaviour. Adapt it to my
 
 ## Code
 
-Copy and adapt the code. The HTML and CSS apply only to this demo. They do not change the page that you paste them into.
+Copy and adapt the code. Most of the CSS applies only to this demo. Your page shares these names: `:root`. Before you paste the code, make sure that your page does not use them for something else.
 
 ### HTML
 

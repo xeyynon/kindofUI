@@ -34,7 +34,7 @@ Use the kindofui reference code below for the look and behaviour. Adapt it to my
 
 ## Code
 
-Copy and adapt the code. The HTML and CSS apply only to this demo. They do not change the page that you paste them into.
+Copy and adapt the code. Most of the CSS applies only to this demo. Your page shares these names: `:root`. Before you paste the code, make sure that your page does not use them for something else.
 
 ### HTML
 
@@ -62,11 +62,11 @@ Copy and adapt the code. The HTML and CSS apply only to this demo. They do not c
 .s-price .bill { justify-self: center; display: inline-flex; background: #e7e9f0; border-radius: 999px; padding: 3px; }
 .s-price .bill button { border: 0; background: none; border-radius: 999px; padding: 5px 12px; font-size: 11px; color: #555; }
 .s-price .bill button.on { background: #fff; color: #111; font-weight: 600; box-shadow: 0 1px 3px rgba(0,0,0,.12); }
-.s-price .bill em { font-style: normal; color: #16a34a; }
+.s-price .bill em { font-style: normal; color: #166534; }
 .s-price .tiers { display: grid; grid-template-columns: repeat(3,1fr); gap: 8px; align-items: center; }
 .s-price .tr { background: #fff; border: 1px solid #e3e6ec; border-radius: 10px; padding: 12px 6px; display: grid; gap: 6px; justify-items: center; text-align: center; position: relative; min-width: 0; }
 .s-price .tr strong { font: 800 19px var(--display); font-variant-numeric: tabular-nums; }
-.s-price .tr small { color: #888; }
+.s-price .tr small { color: #6e6e6e; }
 .s-price .tr button { border: 1px solid #3557e0; color: #3557e0; background: #fff; border-radius: 6px; padding: 5px 10px; font-size: 11px; font-weight: 600; }
 .s-price .pop { border: 2px solid #3557e0; padding: 20px 6px; box-shadow: 0 10px 24px rgba(53,87,224,.18); }
 .s-price .pop button { background: #3557e0; color: #fff; }

@@ -9,6 +9,7 @@ After a delete, a closed dialog or a new view, put keyboard focus in a sensible 
 - **Good for:** Deletes, dialogs, inline edits and single-page apps
 - **Watch out:** Focus that moves on every update, instead of only after the person acts
 - **Based on:** WAI-ARIA Authoring Practices, modal dialog pattern; Gatsby and Fable user testing of client-side routing (2019)
+- **Before you copy:** This code shows different versions to compare. Build "Focus moves on". "Focus is lost" shows the mistake: do not copy it.
 - **Browser support:** Works in all major browsers (Baseline Widely available). Browsers support every web feature that the site found in this code.
 
 ## Prompt for an AI assistant
@@ -29,13 +30,16 @@ Steps:
 
 The kindofui code below is a small working demo of the practice.
 
+Important: This code shows different versions to compare. Build "Focus moves on". "Focus is lost" shows the mistake: do not copy it.
+
 ## Code
 
-Copy and adapt the code. The HTML and CSS apply only to this demo. They do not change the page that you paste them into.
+Copy and adapt the code. Most of the CSS applies only to this demo. Your page shares these names: `:root`. Before you paste the code, make sure that your page does not use them for something else.
 
 ### HTML
 
 ```html
+<!-- This code shows different versions to compare. Build "Focus moves on". "Focus is lost" shows the mistake: do not copy it. -->
 <div class="stage s-fcs">
     <div class="seg" role="group" aria-label="Version"><button type="button" aria-pressed="true" data-m="lost">Focus is lost</button><button type="button" aria-pressed="false" data-m="kept">Focus moves on</button></div>
     <p class="tip">Use Tab to reach a Delete button and press Enter.</p>

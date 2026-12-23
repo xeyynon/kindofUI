@@ -31,7 +31,7 @@ The kindofui code below is a small working demo of the method.
 
 ## Code
 
-Copy and adapt the code. The HTML and CSS apply only to this demo. They do not change the page that you paste them into.
+Copy and adapt the code. The CSS applies only to this demo. It does not change the page that you paste it into.
 
 ### HTML
 

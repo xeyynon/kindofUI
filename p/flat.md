@@ -34,18 +34,18 @@ Use the kindofui reference code below for the look and behaviour. Adapt it to my
 
 ## Code
 
-Copy and adapt the code. The HTML and CSS apply only to this demo. They do not change the page that you paste them into.
+Copy and adapt the code. The CSS applies only to this demo. It does not change the page that you paste it into.
 
 ### HTML
 
 ```html
 <div class="stage s-flat">
-    <div class="w2 h2" style="background:#1e88e5"><i>✉</i><span>Mail · 3 new</span></div>
-    <div style="background:#fb8c00"><i>☀</i><span>31°</span></div>
-    <div style="background:#43a047"><i>♫</i><span>Music</span></div>
+    <div class="w2 h2" style="background:#1976d2"><i>✉</i><span>Mail · 3 new</span></div>
+    <div style="background:#fb8c00;color:#151821"><i>☀</i><span>31°</span></div>
+    <div style="background:#2e7d32"><i>♫</i><span>Music</span></div>
     <div class="w2" style="background:#8e24aa"><i>◷</i><span>Meeting at 10:30</span></div>
-    <div style="background:#e53935"><i>⌂</i><span>Home</span></div>
-    <div style="background:#00897b"><i>✎</i><span>Notes</span></div>
+    <div style="background:#d32f2f"><i>⌂</i><span>Home</span></div>
+    <div style="background:#00796b"><i>✎</i><span>Notes</span></div>
     <div class="w2" style="background:#3949ab"><i>☷</i><span>Calendar</span></div>
   </div>
 ```

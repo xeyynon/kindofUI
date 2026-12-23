@@ -10,6 +10,7 @@ People spend most of their time on other sites, so they expect yours to work the
 - **Watch out:** Reinvented versions of patterns people already know
 - **Limits and misuse:** It says people expect familiar patterns, not that every new idea fails. One opinion piece (Moss 2022) names a misuse: the law used as a reason to stop all experiments.
 - **Based on:** Jakob Nielsen, 2000, The End of Web Design (NN/g)
+- **Before you copy:** This code shows different versions to compare. Build "Familiar". "Reinvented" shows the mistake: do not copy it.
 - **Browser support:** Works in all major browsers (Baseline Widely available). Browsers support every web feature that the site found in this code.
 
 ## Prompt for an AI assistant
@@ -31,13 +32,16 @@ For each screen or component I share:
 
 The kindofui code below is a small working demo of the law.
 
+Important: This code shows different versions to compare. Build "Familiar". "Reinvented" shows the mistake: do not copy it.
+
 ## Code
 
-Copy and adapt the code. The HTML and CSS apply only to this demo. They do not change the page that you paste them into.
+Copy and adapt the code. Most of the CSS applies only to this demo. Your page shares these names: `:root`, `[hidden]`, `.vs2`. Before you paste the code, make sure that your page does not use them for something else.
 
 ### HTML
 
 ```html
+<!-- This code shows different versions to compare. Build "Familiar". "Reinvented" shows the mistake: do not copy it. -->
 <div class="stage s-jakob"><div class="vs2">
     <div><span class="lb2 b">Reinvented</span><div class="sh2 w"><span class="cart">Bag (2)</span><span class="srch">?</span><b>Shopr</b></div><div class="pg3"><i></i><i></i><i></i><i></i></div><small>Logo on the right, cart on the left, search hidden behind "?"</small></div>
     <div><span class="lb2 g">Familiar</span><div class="sh2"><b>Shopr</b><span class="srch">⌕ Search products</span><span class="cart">Cart (2)</span></div><div class="pg3"><i></i><i></i><i></i><i></i></div><small>Logo left, search in the middle, cart top right, like the stores people already use</small></div>
@@ -65,7 +69,7 @@ Copy and adapt the code. The HTML and CSS apply only to this demo. They do not c
 .s-jakob .sh2 b { font-family: var(--display); font-size: 12px; }
 .s-jakob .vs2>div { min-width: 0; grid-template-columns: minmax(0,1fr); }
 .s-jakob .sh2 b,.s-jakob .sh2 .cart { flex: none; }
-.s-jakob .sh2 .srch { flex: 1; min-width: 0; border: 1px solid #e3e6ec; border-radius: 4px; padding: 3px 5px; color: #999; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.s-jakob .sh2 .srch { flex: 1; min-width: 0; border: 1px solid #e3e6ec; border-radius: 4px; padding: 3px 5px; color: #6e6e6e; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .s-jakob .sh2.w .srch { flex: none; }
 .s-jakob .sh2.w b { margin-left: auto; }
 .s-jakob .sh2 .cart { background: #111827; color: #fff; border-radius: 4px; padding: 3px 5px; white-space: nowrap; }

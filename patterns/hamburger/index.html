@@ -7,12 +7,12 @@
 <script>window.va=window.va||function(){(window.vaq=window.vaq||[]).push(arguments)};</script>
 <script defer src="/_vercel/insights/script.js"></script>
 <title>Hamburger menu: live demo, when to use it and code | kindofui</title>
-<meta name="description" content="Three lines that open a hidden menu. This saves space on small screens.">
+<meta name="description" content="Three lines that open a hidden menu. This saves space on small screens. Tab reaches each link, and Escape closes the menu.">
 <link rel="canonical" href="https://kindofui.vercel.app/patterns/hamburger">
 <meta property="og:type" content="article">
 <meta property="og:site_name" content="kindofui">
 <meta property="og:title" content="Hamburger menu: live demo, when to use it and code | kindofui">
-<meta property="og:description" content="Three lines that open a hidden menu. This saves space on small screens.">
+<meta property="og:description" content="Three lines that open a hidden menu. This saves space on small screens. Tab reaches each link, and Escape closes the menu.">
 <meta property="og:url" content="https://kindofui.vercel.app/patterns/hamburger">
 <meta property="og:image" content="https://kindofui.vercel.app/docs/og.png">
 <meta name="twitter:card" content="summary_large_image">
@@ -76,8 +76,12 @@ body{margin:0;background:var(--k-bg);color:var(--k-fg);font:400 16px/1.6 Figtree
 .s-ham .phone.open .hb i:nth-child(1) { transform: translateY(6px) rotate(45deg); }
 .s-ham .phone.open .hb i:nth-child(2) { opacity: 0; }
 .s-ham .phone.open .hb i:nth-child(3) { transform: translateY(-6px) rotate(-45deg); }
-.s-ham .drawer { position: absolute; top: 49px; left: 0; bottom: 0; width: 78%; background: #1b1d22; color: #fff; padding: 14px; display: grid; align-content: start; gap: 12px; font-size: 13px; transform: translateX(-100%); transition: transform .3s; }
-.s-ham .phone.open .drawer { transform: none; }
+.s-ham .drawer { position: absolute; top: 49px; left: 0; bottom: 0; width: 78%; background: #1b1d22; color: #fff; padding: 14px; display: grid; align-content: start; gap: 12px; font-size: 13px; transform: translateX(-100%); visibility: hidden; transition: transform .3s,visibility .3s; }
+.s-ham .phone.open .drawer { transform: none; visibility: visible; }
+.s-ham .drawer a { color: inherit; text-decoration: none; }
+.s-ham .drawer { --ring: #fff; }
+.s-ham .drawer a[aria-current] { font-weight: 700; }
+.s-ham .drawer a:hover { text-decoration: underline; }
 .s-ham .cnt { padding: 10px; display: grid; gap: 7px; }
 
 </style>
@@ -88,13 +92,13 @@ body{margin:0;background:var(--k-bg);color:var(--k-fg);font:400 16px/1.6 Figtree
 <main>
 <p class="k-sec">Navigation</p>
 <h1>Hamburger menu</h1>
-<p class="k-lead">Three lines that open a hidden menu. This saves space on small screens.</p>
+<p class="k-lead">Three lines that open a hidden menu. This saves space on small screens. Tab reaches each link, and Escape closes the menu.</p>
 <div class="k-demo" role="group" aria-label="Live demo: Hamburger menu">
 <div class="stage s-ham center">
     <div class="phone open" id="ham">
-      <div class="top"><button class="hb" aria-label="Menu" aria-expanded="true"><i></i><i></i><i></i></button><b>Readr</b><span style="width:28px"></span></div>
+      <div class="top"><button type="button" class="hb" aria-label="Menu" aria-expanded="true" aria-controls="ham-nav"><i></i><i></i><i></i></button><b>Readr</b><span style="width:28px"></span></div>
       <div class="cnt wf" style="background:#fff"><div class="ln"></div><div class="ln" style="width:80%"></div><div style="height:60px;background:#e5e7eb;border-radius:6px"></div><div class="ln"></div><div class="ln" style="width:60%"></div></div>
-      <div class="drawer"><span>Home</span><span>Saved</span><span>Topics</span><span>Settings</span><span style="opacity:.6">Sign out</span></div>
+      <nav class="drawer" id="ham-nav" aria-label="Main"><a href="#hamburger" aria-current="page">Home</a><a href="#hamburger">Saved</a><a href="#hamburger">Topics</a><a href="#hamburger">Settings</a><a href="#hamburger" style="opacity:.75">Sign out</a></nav>
     </div>
   </div>
 
@@ -102,17 +106,17 @@ body{margin:0;background:var(--k-bg);color:var(--k-fg);font:400 16px/1.6 Figtree
 <dl class="k-facts">
 <div><dt>Also called</dt><dd>burger menu.</dd></div>
 <div><dt>Good for</dt><dd>Secondary links on small screens.</dd></div>
-<div><dt>Watch out</dt><dd>Main sections hidden on desktop.</dd></div>
+<div><dt>Watch out</dt><dd>Main sections in the hidden menu, on phones and on desktop.</dd></div>
 <div><dt>Seen in</dt><dd>mobile websites, Gmail mobile, many apps.</dd></div>
 <div><dt>Browser support</dt><dd>Works in all major browsers (Baseline Widely available). Browsers support every web feature that the site found in this code.</dd></div>
 </dl>
 <h2 class="k-h">Prompt for an AI assistant</h2>
 <div class="k-code"><div class="k-ch"><h3>Prompt</h3><button type="button" class="k-btn" data-k-copy aria-label="Copy Prompt">Copy</button></div><pre tabindex="0" role="region" aria-label="Prompt" class="k-wrap"><code>Build this navigation pattern for my app: Hamburger menu.
 
-What it is: Three lines that open a hidden menu. This saves space on small screens.
+What it is: Three lines that open a hidden menu. This saves space on small screens. Tab reaches each link, and Escape closes the menu.
 Also called: burger menu
 Good for: Secondary links on small screens.
-Watch out: Main sections hidden on desktop.
+Watch out: Main sections in the hidden menu, on phones and on desktop.
 Seen in: mobile websites, Gmail mobile, many apps
 Browser support: Works in all major browsers (Baseline Widely available). Browsers support every web feature that the site found in this code.
 
@@ -129,9 +133,9 @@ Use the kindofui reference code below for the look and behaviour. Adapt it to my
 <h2 class="k-h">Code</h2>
 <div class="k-code"><div class="k-ch"><h3>HTML</h3><button type="button" class="k-btn" data-k-copy aria-label="Copy HTML">Copy</button></div><pre tabindex="0" role="region" aria-label="HTML"><code>&lt;div class=&quot;stage s-ham center&quot;&gt;
     &lt;div class=&quot;phone open&quot; id=&quot;ham&quot;&gt;
-      &lt;div class=&quot;top&quot;&gt;&lt;button class=&quot;hb&quot; aria-label=&quot;Menu&quot; aria-expanded=&quot;true&quot;&gt;&lt;i&gt;&lt;/i&gt;&lt;i&gt;&lt;/i&gt;&lt;i&gt;&lt;/i&gt;&lt;/button&gt;&lt;b&gt;Readr&lt;/b&gt;&lt;span style=&quot;width:28px&quot;&gt;&lt;/span&gt;&lt;/div&gt;
+      &lt;div class=&quot;top&quot;&gt;&lt;button type=&quot;button&quot; class=&quot;hb&quot; aria-label=&quot;Menu&quot; aria-expanded=&quot;true&quot; aria-controls=&quot;ham-nav&quot;&gt;&lt;i&gt;&lt;/i&gt;&lt;i&gt;&lt;/i&gt;&lt;i&gt;&lt;/i&gt;&lt;/button&gt;&lt;b&gt;Readr&lt;/b&gt;&lt;span style=&quot;width:28px&quot;&gt;&lt;/span&gt;&lt;/div&gt;
       &lt;div class=&quot;cnt wf&quot; style=&quot;background:#fff&quot;&gt;&lt;div class=&quot;ln&quot;&gt;&lt;/div&gt;&lt;div class=&quot;ln&quot; style=&quot;width:80%&quot;&gt;&lt;/div&gt;&lt;div style=&quot;height:60px;background:#e5e7eb;border-radius:6px&quot;&gt;&lt;/div&gt;&lt;div class=&quot;ln&quot;&gt;&lt;/div&gt;&lt;div class=&quot;ln&quot; style=&quot;width:60%&quot;&gt;&lt;/div&gt;&lt;/div&gt;
-      &lt;div class=&quot;drawer&quot;&gt;&lt;span&gt;Home&lt;/span&gt;&lt;span&gt;Saved&lt;/span&gt;&lt;span&gt;Topics&lt;/span&gt;&lt;span&gt;Settings&lt;/span&gt;&lt;span style=&quot;opacity:.6&quot;&gt;Sign out&lt;/span&gt;&lt;/div&gt;
+      &lt;nav class=&quot;drawer&quot; id=&quot;ham-nav&quot; aria-label=&quot;Main&quot;&gt;&lt;a href=&quot;#hamburger&quot; aria-current=&quot;page&quot;&gt;Home&lt;/a&gt;&lt;a href=&quot;#hamburger&quot;&gt;Saved&lt;/a&gt;&lt;a href=&quot;#hamburger&quot;&gt;Topics&lt;/a&gt;&lt;a href=&quot;#hamburger&quot;&gt;Settings&lt;/a&gt;&lt;a href=&quot;#hamburger&quot; style=&quot;opacity:.75&quot;&gt;Sign out&lt;/a&gt;&lt;/nav&gt;
     &lt;/div&gt;
   &lt;/div&gt;</code></pre></div>
 <div class="k-code"><div class="k-ch"><h3>CSS</h3><button type="button" class="k-btn" data-k-copy aria-label="Copy CSS">Copy</button></div><pre tabindex="0" role="region" aria-label="CSS"><code>/* base styles the site gives every demo (scoped to this demo) */
@@ -149,21 +153,28 @@ Use the kindofui reference code below for the look and behaviour. Adapt it to my
 .s-ham .phone.open .hb i:nth-child(1) { transform: translateY(6px) rotate(45deg); }
 .s-ham .phone.open .hb i:nth-child(2) { opacity: 0; }
 .s-ham .phone.open .hb i:nth-child(3) { transform: translateY(-6px) rotate(-45deg); }
-.s-ham .drawer { position: absolute; top: 49px; left: 0; bottom: 0; width: 78%; background: #1b1d22; color: #fff; padding: 14px; display: grid; align-content: start; gap: 12px; font-size: 13px; transform: translateX(-100%); transition: transform .3s; }
-.s-ham .phone.open .drawer { transform: none; }
+.s-ham .drawer { position: absolute; top: 49px; left: 0; bottom: 0; width: 78%; background: #1b1d22; color: #fff; padding: 14px; display: grid; align-content: start; gap: 12px; font-size: 13px; transform: translateX(-100%); visibility: hidden; transition: transform .3s,visibility .3s; }
+.s-ham .phone.open .drawer { transform: none; visibility: visible; }
+.s-ham .drawer a { color: inherit; text-decoration: none; }
+.s-ham .drawer { --ring: #fff; }
+.s-ham .drawer a[aria-current] { font-weight: 700; }
+.s-ham .drawer a:hover { text-decoration: underline; }
 .s-ham .cnt { padding: 10px; display: grid; gap: 7px; }</code></pre></div>
 <div class="k-code"><div class="k-ch"><h3>JavaScript</h3><button type="button" class="k-btn" data-k-copy aria-label="Copy JavaScript">Copy</button></div><pre tabindex="0" role="region" aria-label="JavaScript"><code>(() =&gt; {
   const $ = (s, r = document) =&gt; r.querySelector(s), $$ = (s, r = document) =&gt; [...r.querySelectorAll(s)];
 
   // hamburger
   const ham=$('#ham'),hb=$('.hb',ham);
-  hb.addEventListener('click',()=&gt;{const o=ham.classList.toggle('open');hb.setAttribute('aria-expanded',o)});
+  const hamOpen=(o,back)=&gt;{ham.classList.toggle('open',o);hb.setAttribute('aria-expanded',o);if(back)hb.focus()};
+  hb.addEventListener('click',()=&gt;hamOpen(!ham.classList.contains('open')));
+  ham.addEventListener('keydown',e=&gt;{if(e.key==='Escape'&amp;&amp;ham.classList.contains('open')){e.preventDefault();e.stopPropagation();hamOpen(false,true)}});
+  $$('.drawer a',ham).forEach((a,i,all)=&gt;a.addEventListener('click',e=&gt;{e.preventDefault();all.forEach(x=&gt;x.removeAttribute('aria-current'));a.setAttribute('aria-current','page');hamOpen(false,true)}));
 })();</code></pre></div>
 <h2 class="k-h">More in Navigation</h2>
 <ul class="k-links">
 <li><a href="/patterns/tabbar">Bottom tab bar</a><span>Three to five main sections pinned to the bottom of a phone screen, within easy reach of the thumb.</span></li>
 <li><a href="/patterns/sidebar">Sidebar / drawer</a><span>A vertical panel on the left that lists sections or channels. It is good when there are many destinations and a wide screen.</span></li>
-<li><a href="/patterns/cmdk">Command palette</a><span>A search box where you type to run any action. It is fast for power users.</span></li>
+<li><a href="/patterns/cmdk">Command palette</a><span>A search box where you type to run any action. It is fast for power users. The arrow keys choose a command, and Enter runs it.</span></li>
 <li><a href="/patterns/crumbs">Breadcrumbs</a><span>A trail that shows where you are in a hierarchy and lets you return to a higher level. Two common styles are slash and chevron.</span></li>
 <li><a href="/patterns/stepper">Stepper / wizard</a><span>A stepper breaks a long task into ordered steps and shows progress.</span></li>
 </ul>
@@ -177,7 +188,10 @@ Use the kindofui reference code below for the look and behaviour. Adapt it to my
 
   // hamburger
   const ham=$('#ham'),hb=$('.hb',ham);
-  hb.addEventListener('click',()=>{const o=ham.classList.toggle('open');hb.setAttribute('aria-expanded',o)});
+  const hamOpen=(o,back)=>{ham.classList.toggle('open',o);hb.setAttribute('aria-expanded',o);if(back)hb.focus()};
+  hb.addEventListener('click',()=>hamOpen(!ham.classList.contains('open')));
+  ham.addEventListener('keydown',e=>{if(e.key==='Escape'&&ham.classList.contains('open')){e.preventDefault();e.stopPropagation();hamOpen(false,true)}});
+  $$('.drawer a',ham).forEach((a,i,all)=>a.addEventListener('click',e=>{e.preventDefault();all.forEach(x=>x.removeAttribute('aria-current'));a.setAttribute('aria-current','page');hamOpen(false,true)}));
 })();
 </script>
 <script>

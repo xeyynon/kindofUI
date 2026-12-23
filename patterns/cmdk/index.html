@@ -7,12 +7,12 @@
 <script>window.va=window.va||function(){(window.vaq=window.vaq||[]).push(arguments)};</script>
 <script defer src="/_vercel/insights/script.js"></script>
 <title>Command palette: live demo, when to use it and code | kindofui</title>
-<meta name="description" content="A search box where you type to run any action. It is fast for power users.">
+<meta name="description" content="A search box where you type to run any action. It is fast for power users. The arrow keys choose a command, and Enter runs it.">
 <link rel="canonical" href="https://kindofui.vercel.app/patterns/cmdk">
 <meta property="og:type" content="article">
 <meta property="og:site_name" content="kindofui">
 <meta property="og:title" content="Command palette: live demo, when to use it and code | kindofui">
-<meta property="og:description" content="A search box where you type to run any action. It is fast for power users.">
+<meta property="og:description" content="A search box where you type to run any action. It is fast for power users. The arrow keys choose a command, and Enter runs it.">
 <meta property="og:url" content="https://kindofui.vercel.app/patterns/cmdk">
 <meta property="og:image" content="https://kindofui.vercel.app/docs/og.png">
 <meta name="twitter:card" content="summary_large_image">
@@ -74,11 +74,13 @@ body{margin:0;background:var(--k-bg);color:var(--k-fg);font:400 16px/1.6 Figtree
 .s-cmd .pal { position: relative; width: min(100%,330px); background: #fff; border-radius: 12px; box-shadow: 0 20px 50px rgba(0,0,0,.5); overflow: hidden; color: #1b1d22; font-size: 13px; }
 .s-cmd input { width: 100%; border: 0; border-bottom: 1px solid #eee; padding: 12px 14px; font: inherit; outline: none; }
 .s-cmd input:focus-visible { box-shadow: inset 0 -2px 0 #3557e0; }
-.s-cmd ul { list-style: none; margin: 0; padding: 6px; max-height: 170px; overflow: auto; }
+.s-cmd ul { position: relative; list-style: none; margin: 0; padding: 6px; max-height: 170px; overflow: auto; }
 .s-cmd li { display: flex; justify-content: space-between; padding: 7px 8px; border-radius: 6px; }
 .s-cmd li.on { background: #eef1ff; }
-.s-cmd kbd { font: 11px var(--mono); color: #777; background: #f2f3f5; border-radius: 4px; padding: 1px 5px; }
-.s-cmd .empty { padding: 10px 14px; color: #888; }
+.s-cmd kbd { font: 11px var(--mono); color: #666; background: #f2f3f5; border-radius: 4px; padding: 1px 5px; }
+.s-cmd li { cursor: pointer; }
+.s-cmd .ran { margin: 0; min-height: 30px; padding: 6px 14px; border-top: 1px solid #eee; font-size: 12px; color: #5b6475; }
+.s-cmd .empty { cursor: default; padding: 10px 14px; color: #6e6e6e; }
 
 </style>
 </head>
@@ -88,13 +90,14 @@ body{margin:0;background:var(--k-bg);color:var(--k-fg);font:400 16px/1.6 Figtree
 <main>
 <p class="k-sec">Navigation</p>
 <h1>Command palette</h1>
-<p class="k-lead">A search box where you type to run any action. It is fast for power users.</p>
+<p class="k-lead">A search box where you type to run any action. It is fast for power users. The arrow keys choose a command, and Enter runs it.</p>
 <div class="k-demo" role="group" aria-label="Live demo: Command palette">
 <div class="stage s-cmd">
     <div class="bgui"><div class="ln"></div><div class="ln" style="width:70%"></div><div class="ln" style="width:85%"></div><div class="ln" style="width:50%"></div></div>
     <div class="pal">
-      <input id="cmd-input" placeholder="Type a command or search…" aria-label="Command search" autocomplete="off">
-      <ul id="cmd-list" tabindex="0" aria-label="Commands"></ul>
+      <input id="cmd-input" placeholder="Type a command or search…" aria-label="Command search" autocomplete="off" role="combobox" aria-expanded="true" aria-controls="cmd-list" aria-autocomplete="list">
+      <ul id="cmd-list" role="listbox" aria-label="Commands"></ul>
+      <p class="ran" id="cmd-ran" role="status">Use ↑ and ↓, then press Enter.</p>
     </div>
   </div>
 
@@ -108,7 +111,7 @@ body{margin:0;background:var(--k-bg);color:var(--k-fg);font:400 16px/1.6 Figtree
 <h2 class="k-h">Prompt for an AI assistant</h2>
 <div class="k-code"><div class="k-ch"><h3>Prompt</h3><button type="button" class="k-btn" data-k-copy aria-label="Copy Prompt">Copy</button></div><pre tabindex="0" role="region" aria-label="Prompt" class="k-wrap"><code>Build this navigation pattern for my app: Command palette.
 
-What it is: A search box where you type to run any action. It is fast for power users.
+What it is: A search box where you type to run any action. It is fast for power users. The arrow keys choose a command, and Enter runs it.
 Good for: Power users and apps with many actions.
 Watch out: A feature that people can reach only with the palette.
 Seen in: Linear, Notion, VS Code, Raycast, GitHub
@@ -128,8 +131,9 @@ Use the kindofui reference code below for the look and behaviour. Adapt it to my
 <div class="k-code"><div class="k-ch"><h3>HTML</h3><button type="button" class="k-btn" data-k-copy aria-label="Copy HTML">Copy</button></div><pre tabindex="0" role="region" aria-label="HTML"><code>&lt;div class=&quot;stage s-cmd&quot;&gt;
     &lt;div class=&quot;bgui&quot;&gt;&lt;div class=&quot;ln&quot;&gt;&lt;/div&gt;&lt;div class=&quot;ln&quot; style=&quot;width:70%&quot;&gt;&lt;/div&gt;&lt;div class=&quot;ln&quot; style=&quot;width:85%&quot;&gt;&lt;/div&gt;&lt;div class=&quot;ln&quot; style=&quot;width:50%&quot;&gt;&lt;/div&gt;&lt;/div&gt;
     &lt;div class=&quot;pal&quot;&gt;
-      &lt;input id=&quot;cmd-input&quot; placeholder=&quot;Type a command or search…&quot; aria-label=&quot;Command search&quot; autocomplete=&quot;off&quot;&gt;
-      &lt;ul id=&quot;cmd-list&quot; tabindex=&quot;0&quot; aria-label=&quot;Commands&quot;&gt;&lt;/ul&gt;
+      &lt;input id=&quot;cmd-input&quot; placeholder=&quot;Type a command or search…&quot; aria-label=&quot;Command search&quot; autocomplete=&quot;off&quot; role=&quot;combobox&quot; aria-expanded=&quot;true&quot; aria-controls=&quot;cmd-list&quot; aria-autocomplete=&quot;list&quot;&gt;
+      &lt;ul id=&quot;cmd-list&quot; role=&quot;listbox&quot; aria-label=&quot;Commands&quot;&gt;&lt;/ul&gt;
+      &lt;p class=&quot;ran&quot; id=&quot;cmd-ran&quot; role=&quot;status&quot;&gt;Use ↑ and ↓, then press Enter.&lt;/p&gt;
     &lt;/div&gt;
   &lt;/div&gt;</code></pre></div>
 <div class="k-code"><div class="k-ch"><h3>CSS</h3><button type="button" class="k-btn" data-k-copy aria-label="Copy CSS">Copy</button></div><pre tabindex="0" role="region" aria-label="CSS"><code>:root { --mono: &quot;JetBrains Mono&quot;,ui-monospace,monospace; }
@@ -145,29 +149,44 @@ Use the kindofui reference code below for the look and behaviour. Adapt it to my
 .s-cmd .pal { position: relative; width: min(100%,330px); background: #fff; border-radius: 12px; box-shadow: 0 20px 50px rgba(0,0,0,.5); overflow: hidden; color: #1b1d22; font-size: 13px; }
 .s-cmd input { width: 100%; border: 0; border-bottom: 1px solid #eee; padding: 12px 14px; font: inherit; outline: none; }
 .s-cmd input:focus-visible { box-shadow: inset 0 -2px 0 #3557e0; }
-.s-cmd ul { list-style: none; margin: 0; padding: 6px; max-height: 170px; overflow: auto; }
+.s-cmd ul { position: relative; list-style: none; margin: 0; padding: 6px; max-height: 170px; overflow: auto; }
 .s-cmd li { display: flex; justify-content: space-between; padding: 7px 8px; border-radius: 6px; }
 .s-cmd li.on { background: #eef1ff; }
-.s-cmd kbd { font: 11px var(--mono); color: #777; background: #f2f3f5; border-radius: 4px; padding: 1px 5px; }
-.s-cmd .empty { padding: 10px 14px; color: #888; }</code></pre></div>
+.s-cmd kbd { font: 11px var(--mono); color: #666; background: #f2f3f5; border-radius: 4px; padding: 1px 5px; }
+.s-cmd li { cursor: pointer; }
+.s-cmd .ran { margin: 0; min-height: 30px; padding: 6px 14px; border-top: 1px solid #eee; font-size: 12px; color: #5b6475; }
+.s-cmd .empty { cursor: default; padding: 10px 14px; color: #6e6e6e; }</code></pre></div>
 <div class="k-code"><div class="k-ch"><h3>JavaScript</h3><button type="button" class="k-btn" data-k-copy aria-label="Copy JavaScript">Copy</button></div><pre tabindex="0" role="region" aria-label="JavaScript"><code>(() =&gt; {
   const $ = (s, r = document) =&gt; r.querySelector(s), $$ = (s, r = document) =&gt; [...r.querySelectorAll(s)];
 
   // command palette
   const cmds=[['Create issue','C'],['Go to inbox','G I'],['Search projects','/'],['Assign to me','I'],['Change theme','⌘ T'],['Invite teammates',''],['Open settings','⌘ ,'],['Log out','']];
   const ci=$('#cmd-input'),cl=$('#cmd-list');
-  function renderCmd(){
-    const q=ci.value.trim().toLowerCase();const f=cmds.filter(c=&gt;c[0].toLowerCase().includes(q));
-    cl.innerHTML=f.length?f.map((c,i)=&gt;`&lt;li class=&quot;${i===0?'on':''}&quot;&gt;&lt;span&gt;${c[0]}&lt;/span&gt;${c[1]?`&lt;kbd&gt;${c[1]}&lt;/kbd&gt;`:''}&lt;/li&gt;`).join(''):'&lt;li class=&quot;empty&quot;&gt;No commands match&lt;/li&gt;';
+  let ck=0,cmdHits=[];   // the marked row, and the commands that match
+  function markCmd(){   // focus stays in the box; aria-activedescendant tells a screen reader which row is marked
+    [...cl.children].forEach((l,i)=&gt;{if(!cmdHits.length)return;l.classList.toggle('on',i===ck);l.setAttribute('aria-selected',i===ck)});
+    const l=cmdHits.length&amp;&amp;cl.children[ck];
+    if(l){ci.setAttribute('aria-activedescendant',l.id);cl.scrollTop=Math.min(l.offsetTop-6,Math.max(cl.scrollTop,l.offsetTop+l.offsetHeight+6-cl.clientHeight))}else ci.removeAttribute('aria-activedescendant');
   }
-  ci.addEventListener('input',renderCmd);renderCmd();
+  function renderCmd(){
+    const q=ci.value.trim().toLowerCase();cmdHits=cmds.filter(c=&gt;c[0].toLowerCase().includes(q));ck=0;
+    cl.innerHTML=cmdHits.length?cmdHits.map((c,i)=&gt;`&lt;li role=&quot;option&quot; id=&quot;cmd-o${i}&quot;&gt;&lt;span&gt;${c[0]}&lt;/span&gt;${c[1]?`&lt;kbd&gt;${c[1]}&lt;/kbd&gt;`:''}&lt;/li&gt;`).join(''):'&lt;li class=&quot;empty&quot; role=&quot;option&quot; aria-disabled=&quot;true&quot;&gt;No commands match&lt;/li&gt;';
+    markCmd();
+  }
+  function runCmd(){if(cmdHits[ck])$('#cmd-ran').textContent='You ran: '+cmdHits[ck][0]}
+  ci.addEventListener('input',renderCmd);
+  ci.addEventListener('keydown',e=&gt;{const n=cmdHits.length;
+    if((e.key==='ArrowDown'||e.key==='ArrowUp')&amp;&amp;n){e.preventDefault();ck=(ck+(e.key==='ArrowDown'?1:n-1))%n;markCmd()}
+    else if(e.key==='Enter'){e.preventDefault();runCmd()}
+    else if(e.key==='Escape'&amp;&amp;ci.value){e.preventDefault();e.stopPropagation();ci.value='';renderCmd()}});
+  cl.addEventListener('click',e=&gt;{const i=[...cl.children].indexOf(e.target.closest('li'));if(i&gt;=0&amp;&amp;cmdHits[i]){ck=i;markCmd();runCmd()}});renderCmd();
 })();</code></pre></div>
 <h2 class="k-h">More in Navigation</h2>
 <ul class="k-links">
 <li><a href="/patterns/crumbs">Breadcrumbs</a><span>A trail that shows where you are in a hierarchy and lets you return to a higher level. Two common styles are slash and chevron.</span></li>
 <li><a href="/patterns/stepper">Stepper / wizard</a><span>A stepper breaks a long task into ordered steps and shows progress.</span></li>
 <li><a href="/patterns/tabs">Tabs &amp; segmented control</a><span>Switch between views of the same thing without leaving the page. In the tab control, Tab reaches the selected tab.</span></li>
-<li><a href="/patterns/dropdown">Dropdown menu</a><span>A button that opens a short list of actions or links, then closes.</span></li>
+<li><a href="/patterns/dropdown">Dropdown menu</a><span>A button that opens a short list of actions or links, then closes. Arrow keys move through the list, and Escape closes it.</span></li>
 <li><a href="/patterns/fatfooter">Fat footer</a><span>A large footer with grouped links, a newsletter box and legal info. It acts as a sitemap for people who reach the bottom.</span></li>
 </ul>
 </main>
@@ -181,11 +200,24 @@ Use the kindofui reference code below for the look and behaviour. Adapt it to my
   // command palette
   const cmds=[['Create issue','C'],['Go to inbox','G I'],['Search projects','/'],['Assign to me','I'],['Change theme','⌘ T'],['Invite teammates',''],['Open settings','⌘ ,'],['Log out','']];
   const ci=$('#cmd-input'),cl=$('#cmd-list');
-  function renderCmd(){
-    const q=ci.value.trim().toLowerCase();const f=cmds.filter(c=>c[0].toLowerCase().includes(q));
-    cl.innerHTML=f.length?f.map((c,i)=>`<li class="${i===0?'on':''}"><span>${c[0]}</span>${c[1]?`<kbd>${c[1]}</kbd>`:''}</li>`).join(''):'<li class="empty">No commands match</li>';
+  let ck=0,cmdHits=[];   // the marked row, and the commands that match
+  function markCmd(){   // focus stays in the box; aria-activedescendant tells a screen reader which row is marked
+    [...cl.children].forEach((l,i)=>{if(!cmdHits.length)return;l.classList.toggle('on',i===ck);l.setAttribute('aria-selected',i===ck)});
+    const l=cmdHits.length&&cl.children[ck];
+    if(l){ci.setAttribute('aria-activedescendant',l.id);cl.scrollTop=Math.min(l.offsetTop-6,Math.max(cl.scrollTop,l.offsetTop+l.offsetHeight+6-cl.clientHeight))}else ci.removeAttribute('aria-activedescendant');
   }
-  ci.addEventListener('input',renderCmd);renderCmd();
+  function renderCmd(){
+    const q=ci.value.trim().toLowerCase();cmdHits=cmds.filter(c=>c[0].toLowerCase().includes(q));ck=0;
+    cl.innerHTML=cmdHits.length?cmdHits.map((c,i)=>`<li role="option" id="cmd-o${i}"><span>${c[0]}</span>${c[1]?`<kbd>${c[1]}</kbd>`:''}</li>`).join(''):'<li class="empty" role="option" aria-disabled="true">No commands match</li>';
+    markCmd();
+  }
+  function runCmd(){if(cmdHits[ck])$('#cmd-ran').textContent='You ran: '+cmdHits[ck][0]}
+  ci.addEventListener('input',renderCmd);
+  ci.addEventListener('keydown',e=>{const n=cmdHits.length;
+    if((e.key==='ArrowDown'||e.key==='ArrowUp')&&n){e.preventDefault();ck=(ck+(e.key==='ArrowDown'?1:n-1))%n;markCmd()}
+    else if(e.key==='Enter'){e.preventDefault();runCmd()}
+    else if(e.key==='Escape'&&ci.value){e.preventDefault();e.stopPropagation();ci.value='';renderCmd()}});
+  cl.addEventListener('click',e=>{const i=[...cl.children].indexOf(e.target.closest('li'));if(i>=0&&cmdHits[i]){ck=i;markCmd();runCmd()}});renderCmd();
 })();
 </script>
 <script>

@@ -90,6 +90,7 @@ body{margin:0;background:var(--k-bg);color:var(--k-fg);font:400 16px/1.6 Figtree
 <h1>Search as you type, done right</h1>
 <p class="k-lead">Wait for a short pause after each key before you search. Cancel or ignore older requests. Otherwise every key sends a request, and a slow reply for &quot;la&quot; can arrive after the one for &quot;lamp&quot; and replace the right results.</p>
 <div class="k-demo" role="group" aria-label="Live demo: Search as you type, done right">
+<!-- This code shows different versions to compare. Build "Wait for a pause". "A request per key" shows the mistake: do not copy it. -->
 <div class="stage s-deb">
     <input type="search" aria-label="Search products" placeholder="Type lamp quickly">
     <div class="two">
@@ -123,9 +124,12 @@ Requirements:
 6. Use realistic content instead of lorem ipsum. Do not add features that I did not ask for.
 7. Target browsers: use web features that are Baseline Widely available. If you use newer ones (see Browser support), add a fallback.
 
-Use the kindofui reference code below for the look and behaviour. Adapt it to my project. Do not paste it as is.</code></pre></div>
+Use the kindofui reference code below for the look and behaviour. Adapt it to my project. Do not paste it as is.
+
+Important: This code shows different versions to compare. Build &quot;Wait for a pause&quot;. &quot;A request per key&quot; shows the mistake: do not copy it.</code></pre></div>
 <h2 class="k-h">Code</h2>
-<div class="k-code"><div class="k-ch"><h3>HTML</h3><button type="button" class="k-btn" data-k-copy aria-label="Copy HTML">Copy</button></div><pre tabindex="0" role="region" aria-label="HTML"><code>&lt;div class=&quot;stage s-deb&quot;&gt;
+<div class="k-code"><div class="k-ch"><h3>HTML</h3><button type="button" class="k-btn" data-k-copy aria-label="Copy HTML">Copy</button></div><pre tabindex="0" role="region" aria-label="HTML"><code>&lt;!-- This code shows different versions to compare. Build &quot;Wait for a pause&quot;. &quot;A request per key&quot; shows the mistake: do not copy it. --&gt;
+&lt;div class=&quot;stage s-deb&quot;&gt;
     &lt;input type=&quot;search&quot; aria-label=&quot;Search products&quot; placeholder=&quot;Type lamp quickly&quot;&gt;
     &lt;div class=&quot;two&quot;&gt;
       &lt;div class=&quot;pane&quot;&gt;&lt;span class=&quot;cap&quot;&gt;A request per key&lt;small&gt;slow replies can arrive last&lt;/small&gt;&lt;/span&gt;&lt;span class=&quot;shown&quot;&gt;Showing: &lt;b&gt;nothing yet&lt;/b&gt;&lt;/span&gt;&lt;ul class=&quot;log&quot; aria-label=&quot;Requests, every key&quot;&gt;&lt;/ul&gt;&lt;/div&gt;

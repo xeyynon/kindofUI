@@ -10,7 +10,7 @@ People drag a list down past the top and release it to load new items. A spinner
 - **Good for:** Feeds and inboxes on mobile
 - **Watch out:** Desktop, or content that updates by itself
 - **Seen in:** Instagram, Gmail mobile, X, most feeds
-- **Browser support:** Works in all major browsers (Baseline Widely available). Browsers support every web feature that the site found in this code.
+- **Browser support:** user-select is not in every major browser yet (web-features). Keep a fallback.
 
 ## Prompt for an AI assistant
 
@@ -21,7 +21,7 @@ Also called: swipe to refresh
 Good for: Feeds and inboxes on mobile.
 Watch out: Desktop, or content that updates by itself.
 Seen in: Instagram, Gmail mobile, X, most feeds
-Browser support: Works in all major browsers (Baseline Widely available). Browsers support every web feature that the site found in this code.
+Browser support: user-select is not in every major browser yet (web-features). Keep a fallback.
 
 Requirements:
 1. Match my existing stack, components and design tokens. If I have none, use semantic HTML, CSS and a little vanilla JavaScript.
@@ -36,7 +36,7 @@ Use the kindofui reference code below for the look and behaviour. Adapt it to my
 
 ## Code
 
-Copy and adapt the code. The HTML and CSS apply only to this demo. They do not change the page that you paste them into.
+Copy and adapt the code. Most of the CSS applies only to this demo. Your page shares these names: `:root`, `.center`, `.phone`, `@keyframes spin`. Before you paste the code, make sure that your page does not use them for something else.
 
 ### HTML
 
@@ -67,7 +67,7 @@ Copy and adapt the code. The HTML and CSS apply only to this demo. They do not c
 .s-ptr .lst { touch-action: pan-y; cursor: grab; background: #fff; position: absolute; inset: 0; user-select: none; -webkit-user-select: none; }
 .s-ptr .hd2 { padding: 10px 12px; font: 700 15px var(--display); }
 .s-ptr .it4 { padding: 7px 12px; border-bottom: 1px solid #f1f2f5; display: grid; }
-.s-ptr .it4 span { color: #777; font-size: 10px; }
+.s-ptr .it4 span { color: #6e6e6e; font-size: 10px; }
 .s-ptr .it4.new { background: #eef1ff; }
 .s-ptr .hint { position: absolute; right: 10px; bottom: 10px; max-width: 72px; font: 10px/1.3 var(--mono); color: #555; text-align: right; }
 @keyframes spin {

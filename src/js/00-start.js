@@ -13,7 +13,7 @@
   $$('[data-tabs]').forEach(g=>{
     const tabs=$$('[data-tab]',g),aria=!!$('[role=tablist]',g);
     const pick=(b,focus)=>{
-      tabs.forEach(x=>{const on=x===b;x.classList.toggle('on',on);if(aria){x.setAttribute('aria-selected',on);x.tabIndex=on?0:-1}});
+      tabs.forEach(x=>{const on=x===b;x.classList.toggle('on',on);if(aria){x.setAttribute('aria-selected',on);x.tabIndex=on?0:-1}else if(x.hasAttribute('aria-pressed'))x.setAttribute('aria-pressed',on)});
       $$('[data-panel]',g).forEach(p=>p.hidden=p.dataset.panel!==b.dataset.tab);
       if(focus)b.focus();
     };
@@ -27,7 +27,10 @@
 
   // hamburger
   const ham=$('#ham'),hb=$('.hb',ham);
-  hb.addEventListener('click',()=>{const o=ham.classList.toggle('open');hb.setAttribute('aria-expanded',o)});
+  const hamOpen=(o,back)=>{ham.classList.toggle('open',o);hb.setAttribute('aria-expanded',o);if(back)hb.focus()};
+  hb.addEventListener('click',()=>hamOpen(!ham.classList.contains('open')));
+  ham.addEventListener('keydown',e=>{if(e.key==='Escape'&&ham.classList.contains('open')){e.preventDefault();e.stopPropagation();hamOpen(false,true)}});
+  $$('.drawer a',ham).forEach((a,i,all)=>a.addEventListener('click',e=>{e.preventDefault();all.forEach(x=>x.removeAttribute('aria-current'));a.setAttribute('aria-current','page');hamOpen(false,true)}));
 
   // scrollytelling
   const steps=$$('#sc-steps .step'),dot=$('#sc-dot'),box=$('#sc-steps');
@@ -42,11 +45,24 @@
   // command palette
   const cmds=[['Create issue','C'],['Go to inbox','G I'],['Search projects','/'],['Assign to me','I'],['Change theme','⌘ T'],['Invite teammates',''],['Open settings','⌘ ,'],['Log out','']];
   const ci=$('#cmd-input'),cl=$('#cmd-list');
-  function renderCmd(){
-    const q=ci.value.trim().toLowerCase();const f=cmds.filter(c=>c[0].toLowerCase().includes(q));
-    cl.innerHTML=f.length?f.map((c,i)=>`<li class="${i===0?'on':''}"><span>${c[0]}</span>${c[1]?`<kbd>${c[1]}</kbd>`:''}</li>`).join(''):'<li class="empty">No commands match</li>';
+  let ck=0,cmdHits=[];   // the marked row, and the commands that match
+  function markCmd(){   // focus stays in the box; aria-activedescendant tells a screen reader which row is marked
+    [...cl.children].forEach((l,i)=>{if(!cmdHits.length)return;l.classList.toggle('on',i===ck);l.setAttribute('aria-selected',i===ck)});
+    const l=cmdHits.length&&cl.children[ck];
+    if(l){ci.setAttribute('aria-activedescendant',l.id);cl.scrollTop=Math.min(l.offsetTop-6,Math.max(cl.scrollTop,l.offsetTop+l.offsetHeight+6-cl.clientHeight))}else ci.removeAttribute('aria-activedescendant');
   }
-  ci.addEventListener('input',renderCmd);renderCmd();
+  function renderCmd(){
+    const q=ci.value.trim().toLowerCase();cmdHits=cmds.filter(c=>c[0].toLowerCase().includes(q));ck=0;
+    cl.innerHTML=cmdHits.length?cmdHits.map((c,i)=>`<li role="option" id="cmd-o${i}"><span>${c[0]}</span>${c[1]?`<kbd>${c[1]}</kbd>`:''}</li>`).join(''):'<li class="empty" role="option" aria-disabled="true">No commands match</li>';
+    markCmd();
+  }
+  function runCmd(){if(cmdHits[ck])$('#cmd-ran').textContent='You ran: '+cmdHits[ck][0]}
+  ci.addEventListener('input',renderCmd);
+  ci.addEventListener('keydown',e=>{const n=cmdHits.length;
+    if((e.key==='ArrowDown'||e.key==='ArrowUp')&&n){e.preventDefault();ck=(ck+(e.key==='ArrowDown'?1:n-1))%n;markCmd()}
+    else if(e.key==='Enter'){e.preventDefault();runCmd()}
+    else if(e.key==='Escape'&&ci.value){e.preventDefault();e.stopPropagation();ci.value='';renderCmd()}});
+  cl.addEventListener('click',e=>{const i=[...cl.children].indexOf(e.target.closest('li'));if(i>=0&&cmdHits[i]){ck=i;markCmd();runCmd()}});renderCmd();
 
   // stepper
   const sp=['Cart: 2 items · ₹1,840','Deliver to: 14 MG Road, Pune 411001','Pay with: UPI · name@okbank','Order placed. Arriving Thursday.'];

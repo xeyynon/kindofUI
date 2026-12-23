@@ -92,7 +92,7 @@ Each link opens one page: the live demo, when to use it, when it hurts, the sour
 | [Skeuomorphism](https://kindofui.vercel.app/patterns/skeuo) | Music tools, games, kids apps, familiar metaphors |
 | [Neo-brutalism](https://kindofui.vercel.app/patterns/neobrutal) | Indie SaaS, creator tools, playful brands |
 | [Brutalism](https://kindofui.vercel.app/patterns/brutal) | Art, portfolios, statements, raw data sites |
-| [Dark UI](https://kindofui.vercel.app/patterns/darkui) | Media, coding tools, long sessions at night |
+| [Dark UI](https://kindofui.vercel.app/patterns/darkui) | Media, coding tools, and people who prefer a dark screen |
 | [Aurora / mesh gradient](https://kindofui.vercel.app/patterns/aurora) | Landing page heroes and launch moments |
 | [Claymorphism](https://kindofui.vercel.app/patterns/clay) | Kids, education, onboarding, friendly consumer apps |
 | [Retro / Y2K / pixel](https://kindofui.vercel.app/patterns/retro) | Games, music, nostalgia campaigns |
@@ -129,7 +129,7 @@ Each link opens one page: the live demo, when to use it, when it hurts, the sour
 
 | Pattern | Good for |
 |---|---|
-| [Card layout](https://kindofui.vercel.app/patterns/cards) | Similar items that people browse and compare |
+| [Card layout](https://kindofui.vercel.app/patterns/cards) | Items that people browse, each with a picture and a few facts |
 | [Masonry grid](https://kindofui.vercel.app/patterns/masonry) | Image-led pages to browse: photos, recipes, inspiration |
 | [Dashboard](https://kindofui.vercel.app/patterns/dashboard) | Numbers that people monitor and act on |
 | [Split screen](https://kindofui.vercel.app/patterns/split) | Login, sign-up, before/after, two-option choices |

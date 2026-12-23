@@ -34,7 +34,7 @@ Use the kindofui reference code below for the look and behaviour. Adapt it to my
 
 ## Code
 
-Copy and adapt the code. The HTML and CSS apply only to this demo. They do not change the page that you paste them into.
+Copy and adapt the code. Most of the CSS applies only to this demo. Your page shares these names: `:root`, `@keyframes pop`. Before you paste the code, make sure that your page does not use them for something else.
 
 ### HTML
 
@@ -65,7 +65,7 @@ Copy and adapt the code. The HTML and CSS apply only to this demo. They do not c
 .s-micro .tg[aria-pressed="true"]::after { left: 25px; }
 .s-micro .cp { border: 0; background: #111827; color: #fff; border-radius: 8px; padding: 9px 16px; min-width: 110px; transition: background .2s; }
 .s-micro .cp.ok { background: #16a34a; }
-.s-micro figure { margin: 0; display: grid; gap: 8px; justify-items: center; font: 11px var(--mono); color: #777; }
+.s-micro figure { margin: 0; display: grid; gap: 8px; justify-items: center; font: 11px var(--mono); color: #6e6e6e; }
 @keyframes pop {
   40%{transform:scale(1.45)}
 }

@@ -9,6 +9,7 @@ Give images, ads, banners and anything that loads late a fixed slot, so the page
 - **Good for:** Feeds, product pages, anything with images, ads or banners
 - **Watch out:** A slot of the wrong size, which still makes the page move
 - **Based on:** web.dev Cumulative Layout Shift (good is 0.1 or less, poor above 0.25)
+- **Before you copy:** This code shows different versions to compare. Build "Space reserved". "Nothing reserved" shows the mistake: do not copy it.
 - **Browser support:** Works in all major browsers (Baseline Widely available). Browsers support every web feature that the site found in this code.
 
 ## Prompt for an AI assistant
@@ -32,13 +33,16 @@ Requirements:
 
 Use the kindofui reference code below for the look and behaviour. Adapt it to my project. Do not paste it as is.
 
+Important: This code shows different versions to compare. Build "Space reserved". "Nothing reserved" shows the mistake: do not copy it.
+
 ## Code
 
-Copy and adapt the code. The HTML and CSS apply only to this demo. They do not change the page that you paste them into.
+Copy and adapt the code. Most of the CSS applies only to this demo. Your page shares these names: `:root`, `[hidden]`. Before you paste the code, make sure that your page does not use them for something else.
 
 ### HTML
 
 ```html
+<!-- This code shows different versions to compare. Build "Space reserved". "Nothing reserved" shows the mistake: do not copy it. -->
 <div class="stage s-rsv">
     <div class="two">
       <div><span class="cap">Nothing reserved<small>the banner pushes the page</small></span><div class="ph" data-k="no"><div class="slot"></div><button class="opt buy" type="button">Buy again</button><button class="opt" type="button">Cancel order</button><span class="tap" aria-hidden="true"></span></div><p class="res"></p></div>
@@ -57,6 +61,7 @@ Copy and adapt the code. The HTML and CSS apply only to this demo. They do not c
 .s-rsv, .s-rsv *, .s-rsv *::before, .s-rsv *::after { box-sizing: border-box; }
 .s-rsv { position: relative; height: 290px; border-bottom: 1px solid transparent; overflow: hidden; font: 15px/1.55 system-ui, sans-serif; color: #1f2430; color-scheme: light; }
 .s-rsv button { font: inherit; cursor: pointer; }
+[hidden] { display: none !important; }
 .s-dly,.s-rsv,.s-esum,.s-lbl,.s-pwd,.s-dbl,.s-deb,.s-inl,.s-fcs,.s-back { background: #fff; color: #1f2430; font-size: 12px; padding: 12px 14px; }
 .s-dly .two,.s-rsv .two,.s-dbl .two,.s-deb .two,.s-inl .two { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; min-height: 0; }
 .s-dly .cap,.s-rsv .cap,.s-dbl .cap,.s-deb .cap,.s-inl .cap { font: 600 11px/1.3 var(--body); color: #1f2430; }

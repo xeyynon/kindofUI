@@ -36,7 +36,7 @@ Use the kindofui reference code below for the look and behaviour. Adapt it to my
 
 ## Code
 
-Copy and adapt the code. The HTML and CSS apply only to this demo. They do not change the page that you paste them into.
+Copy and adapt the code. Most of the CSS applies only to this demo. Your page shares these names: `[hidden]`, `.ln`. Before you paste the code, make sure that your page does not use them for something else.
 
 ### HTML
 

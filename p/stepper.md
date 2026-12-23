@@ -34,7 +34,7 @@ Use the kindofui reference code below for the look and behaviour. Adapt it to my
 
 ## Code
 
-Copy and adapt the code. The HTML and CSS apply only to this demo. They do not change the page that you paste them into.
+Copy and adapt the code. The CSS applies only to this demo. It does not change the page that you paste it into.
 
 ### HTML
 
@@ -56,7 +56,7 @@ Copy and adapt the code. The HTML and CSS apply only to this demo. They do not c
 .s-step { background: #fff; color: #1f2430; padding: 22px 18px; display: grid; gap: 22px; align-content: center; font-size: 12px; }
 .s-step ol { list-style: none; margin: 0; padding: 0; display: flex; justify-content: space-between; position: relative; }
 .s-step ol::before { content: ""; position: absolute; top: 13px; left: 12%; right: 12%; height: 2px; background: #e3e6ec; }
-.s-step li { position: relative; display: grid; justify-items: center; gap: 5px; flex: 1; color: #888; }
+.s-step li { position: relative; display: grid; justify-items: center; gap: 5px; flex: 1; color: #6e6e6e; }
 .s-step li i { width: 28px; height: 28px; border-radius: 50%; background: #fff; border: 2px solid #d0d5de; display: grid; place-items: center; font-style: normal; font-weight: 700; font-size: 12px; }
 .s-step li.done i { background: #16a34a; border-color: #16a34a; color: #fff; }
 .s-step li.cur { color: #1f2430; font-weight: 600; }

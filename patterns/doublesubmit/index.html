@@ -90,6 +90,7 @@ body{margin:0;background:var(--k-bg);color:var(--k-fg);font:400 16px/1.6 Figtree
 <h1>Double-submit protection</h1>
 <p class="k-lead">Make Pay and Submit safe to click twice. Show the pressed state at once. Ignore repeat clicks while the request runs. Let the server drop duplicates with an idempotency key. Without these steps, slow networks and double-click habits create two orders and two charges.</p>
 <div class="k-demo" role="group" aria-label="Live demo: Double-submit protection">
+<!-- This code shows different versions to compare. Build "Protected". "Unprotected" shows the mistake: do not copy it. -->
 <div class="stage s-dbl">
     <p class="tip" style="margin:0">Click Pay three times quickly on each side.</p>
     <div class="two">
@@ -123,9 +124,12 @@ Requirements:
 6. Use realistic content instead of lorem ipsum. Do not add features that I did not ask for.
 7. Target browsers: use web features that are Baseline Widely available. If you use newer ones (see Browser support), add a fallback.
 
-Use the kindofui reference code below for the look and behaviour. Adapt it to my project. Do not paste it as is.</code></pre></div>
+Use the kindofui reference code below for the look and behaviour. Adapt it to my project. Do not paste it as is.
+
+Important: This code shows different versions to compare. Build &quot;Protected&quot;. &quot;Unprotected&quot; shows the mistake: do not copy it.</code></pre></div>
 <h2 class="k-h">Code</h2>
-<div class="k-code"><div class="k-ch"><h3>HTML</h3><button type="button" class="k-btn" data-k-copy aria-label="Copy HTML">Copy</button></div><pre tabindex="0" role="region" aria-label="HTML"><code>&lt;div class=&quot;stage s-dbl&quot;&gt;
+<div class="k-code"><div class="k-ch"><h3>HTML</h3><button type="button" class="k-btn" data-k-copy aria-label="Copy HTML">Copy</button></div><pre tabindex="0" role="region" aria-label="HTML"><code>&lt;!-- This code shows different versions to compare. Build &quot;Protected&quot;. &quot;Unprotected&quot; shows the mistake: do not copy it. --&gt;
+&lt;div class=&quot;stage s-dbl&quot;&gt;
     &lt;p class=&quot;tip&quot; style=&quot;margin:0&quot;&gt;Click Pay three times quickly on each side.&lt;/p&gt;
     &lt;div class=&quot;two&quot;&gt;
       &lt;div class=&quot;pane&quot;&gt;&lt;span class=&quot;cap&quot;&gt;Unprotected&lt;small&gt;every click sends an order&lt;/small&gt;&lt;/span&gt;&lt;button class=&quot;act&quot; type=&quot;button&quot; data-k=&quot;no&quot;&gt;Pay ₹499&lt;/button&gt;&lt;ol aria-label=&quot;Orders created, unprotected&quot;&gt;&lt;/ol&gt;&lt;/div&gt;

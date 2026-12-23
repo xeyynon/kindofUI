@@ -9,6 +9,7 @@ Make Pay and Submit safe to click twice. Show the pressed state at once. Ignore 
 - **Good for:** Payments, orders, messages that people send, new records
 - **Watch out:** A click block in the browser alone, with no check for duplicates on the server
 - **Seen in:** Stripe API (idempotency keys), GOV.UK Design System (prevent double click)
+- **Before you copy:** This code shows different versions to compare. Build "Protected". "Unprotected" shows the mistake: do not copy it.
 - **Browser support:** Works in all major browsers (Baseline Widely available). Browsers support every web feature that the site found in this code.
 
 ## Prompt for an AI assistant
@@ -32,13 +33,16 @@ Requirements:
 
 Use the kindofui reference code below for the look and behaviour. Adapt it to my project. Do not paste it as is.
 
+Important: This code shows different versions to compare. Build "Protected". "Unprotected" shows the mistake: do not copy it.
+
 ## Code
 
-Copy and adapt the code. The HTML and CSS apply only to this demo. They do not change the page that you paste them into.
+Copy and adapt the code. Most of the CSS applies only to this demo. Your page shares these names: `:root`. Before you paste the code, make sure that your page does not use them for something else.
 
 ### HTML
 
 ```html
+<!-- This code shows different versions to compare. Build "Protected". "Unprotected" shows the mistake: do not copy it. -->
 <div class="stage s-dbl">
     <p class="tip" style="margin:0">Click Pay three times quickly on each side.</p>
     <div class="two">

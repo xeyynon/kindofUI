@@ -34,7 +34,7 @@ Use the kindofui reference code below for the look and behaviour. Adapt it to my
 
 ## Code
 
-Copy and adapt the code. The HTML and CSS apply only to this demo. They do not change the page that you paste them into.
+Copy and adapt the code. Most of the CSS applies only to this demo. Your page shares these names: `:root`, `@keyframes spin`, `@keyframes mq`. Before you paste the code, make sure that your page does not use them for something else.
 
 ### HTML
 
@@ -58,8 +58,8 @@ Copy and adapt the code. The HTML and CSS apply only to this demo. They do not c
 .s-genz .strip { background: #111; color: #c6ff00; font: 700 11px var(--mono); padding: 5px 0; white-space: nowrap; overflow: hidden; }
 .s-genz .strip span { display: inline-block; animation: mq 12s linear infinite; }
 .s-genz .t1 { position: absolute; left: 18px; top: 46px; font: 800 34px/1 var(--display); transform: rotate(-4deg); }
-.s-genz .t2 { position: absolute; left: 56px; top: 92px; font: 400 36px/1 "DM Serif Display",serif; font-style: italic; color: #ff3ea5; transform: rotate(3deg); }
-.s-genz .burst { position: absolute; right: 18px; top: 40px; width: 80px; height: 80px; display: grid; place-items: center; text-align: center; background: #ff3ea5; color: #fff; font: 800 13px/1 var(--display); clip-path: polygon(50% 0,61% 15%,79% 8%,80% 27%,98% 32%,88% 50%,98% 68%,80% 73%,79% 92%,61% 85%,50% 100%,39% 85%,21% 92%,20% 73%,2% 68%,12% 50%,2% 32%,20% 27%,21% 8%,39% 15%); animation: spin 10s linear infinite; }
+.s-genz .t2 { position: absolute; left: 56px; top: 92px; font: 400 36px/1 "DM Serif Display",serif; font-style: italic; color: #f6339d; transform: rotate(3deg); }
+.s-genz .burst { position: absolute; right: 18px; top: 40px; width: 80px; height: 80px; display: grid; place-items: center; text-align: center; background: #e1118c; color: #fff; font: 800 13px/1 var(--display); clip-path: polygon(50% 0,61% 15%,79% 8%,80% 27%,98% 32%,88% 50%,98% 68%,80% 73%,79% 92%,61% 85%,50% 100%,39% 85%,21% 92%,20% 73%,2% 68%,12% 50%,2% 32%,20% 27%,21% 8%,39% 15%); animation: spin 10s linear infinite; }
 .s-genz .stk { position: absolute; padding: 5px 10px; border: 2px solid #111; font: 700 12px var(--body); border-radius: 999px; }
 .s-genz .s1 { left: 20px; bottom: 60px; background: #7cc7ff; transform: rotate(-6deg); }
 .s-genz .s2 { right: 28px; bottom: 96px; background: #fff; transform: rotate(8deg); font: 400 18px "VT323",monospace; }

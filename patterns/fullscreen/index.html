@@ -98,7 +98,7 @@ body{margin:0;background:var(--k-bg);color:var(--k-fg);font:400 16px/1.6 Figtree
 <div><dt>Good for</dt><dd>Short product pages, presentations, app intros.</dd></div>
 <div><dt>Watch out</dt><dd>Long content, where scroll snap fights free scroll.</dd></div>
 <div><dt>Seen in</dt><dd>Shaker bottle site, Craig David music page.</dd></div>
-<div><dt>Browser support</dt><dd>Works in all major browsers (Baseline Widely available). Browsers support every web feature that the site found in this code.</dd></div>
+<div><dt>Browser support</dt><dd>scrollbar-width (since Dec 2024) is fine in current major browsers but not older ones (Baseline Newly available).</dd></div>
 </dl>
 <h2 class="k-h">Prompt for an AI assistant</h2>
 <div class="k-code"><div class="k-ch"><h3>Prompt</h3><button type="button" class="k-btn" data-k-copy aria-label="Copy Prompt">Copy</button></div><pre tabindex="0" role="region" aria-label="Prompt" class="k-wrap"><code>Build this layout for my page: Full-screen sections (scroll snap).
@@ -107,7 +107,7 @@ What it is: Each section fills the screen. When you scroll, the view snaps from 
 Good for: Short product pages, presentations, app intros.
 Watch out: Long content, where scroll snap fights free scroll.
 Seen in: Shaker bottle site, Craig David music page
-Browser support: Works in all major browsers (Baseline Widely available). Browsers support every web feature that the site found in this code.
+Browser support: scrollbar-width (since Dec 2024) is fine in current major browsers but not older ones (Baseline Newly available).
 
 Requirements:
 1. Match my existing stack, components and design tokens. If I have none, use semantic HTML, CSS and a little vanilla JavaScript.
@@ -152,7 +152,7 @@ Use the kindofui reference code below for the look and behaviour. Adapt it to my
 })();</code></pre></div>
 <h2 class="k-h">More in Layouts</h2>
 <ul class="k-links">
-<li><a href="/patterns/cards">Card layout</a><span>Equal cards in a grid, each a self-contained preview with image, title and key facts. Easy to scan and compare.</span></li>
+<li><a href="/patterns/cards">Card layout</a><span>Equal cards in a grid, each a self-contained preview with image, title and key facts. Good for browsing.</span></li>
 <li><a href="/patterns/masonry">Masonry grid</a><span>Columns of items with different heights that stack tightly with no gaps, like a brick wall.</span></li>
 <li><a href="/patterns/dashboard">Dashboard</a><span>Sidebar navigation, a top bar with filters, summary numbers first and charts below them.</span></li>
 <li><a href="/patterns/split">Split screen</a><span>Two halves with different jobs: one sells or shows a picture, the other holds the action, often a form.</span></li>

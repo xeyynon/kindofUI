@@ -22,7 +22,7 @@ if (Srt) $$('.s-kb .cards').forEach(el => new Srt(el, { group: 'kb', animation: 
   d.innerHTML = Array.from({ length: n }, (_, i) => `<button aria-label="Slide ${i + 1}"></button>`).join(''); const dots = [...d.children];
   const cur = () => Math.round(tr.scrollLeft / (tr.clientWidth + 10));
   const go = i => tr.scrollTo({ left: Math.max(0, Math.min(n - 1, i)) * (tr.clientWidth + 10), behavior: 'smooth' });
-  const upd = () => { const i = cur(); dots.forEach((b, j) => b.classList.toggle('on', i === j)); };
+  const upd = () => { const i = cur(); dots.forEach((b, j) => { b.classList.toggle('on', i === j); if (i === j) b.setAttribute('aria-current', 'true'); else b.removeAttribute('aria-current'); }); };
   tr.addEventListener('scroll', upd, { passive: true }); dots.forEach((b, i) => b.addEventListener('click', () => go(i)));
   on('#car-p', 'click', () => go(cur() - 1)); on('#car-n', 'click', () => go(cur() + 1)); upd();
 })();

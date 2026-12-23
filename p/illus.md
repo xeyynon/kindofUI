@@ -34,7 +34,7 @@ Use the kindofui reference code below for the look and behaviour. Adapt it to my
 
 ## Code
 
-Copy and adapt the code. The HTML and CSS apply only to this demo. They do not change the page that you paste them into.
+Copy and adapt the code. Most of the CSS applies only to this demo. Your page shares these names: `:root`. Before you paste the code, make sure that your page does not use them for something else.
 
 ### HTML
 
@@ -72,7 +72,7 @@ Copy and adapt the code. The HTML and CSS apply only to this demo. They do not c
 .s-illus { background: #e6f2ff; color: #16324f; display: grid; grid-template-columns: 1fr 1fr; align-items: center; padding: 0 18px; gap: 10px; }
 .s-illus h4 { font: 800 22px/1.1 var(--display); margin: 0 0 8px; }
 .s-illus p { margin: 0 0 12px; font-size: 12px; color: #3d5a7a; }
-.s-illus button { border: 0; background: #ff7a45; color: #fff; font-weight: 700; padding: 8px 14px; border-radius: 8px; }
+.s-illus button { border: 0; background: #ff7a45; color: #16324f; font-weight: 700; padding: 8px 14px; border-radius: 8px; }
 .s-illus svg { width: 100%; height: auto; }
 ```
 

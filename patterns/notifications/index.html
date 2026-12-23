@@ -67,6 +67,7 @@ body{margin:0;background:var(--k-bg);color:var(--k-fg);font:400 16px/1.6 Figtree
 .s-ntf, .s-ntf *, .s-ntf *::before, .s-ntf *::after { box-sizing: border-box; }
 .s-ntf { position: relative; height: 290px; border-bottom: 1px solid transparent; overflow: hidden; font: 15px/1.55 system-ui, sans-serif; color: #1f2430; color-scheme: light; }
 .s-ntf button { font: inherit; cursor: pointer; }
+[hidden] { display: none !important; }
 .s-ntf { background: #f3f4f7; color: #1f2430; font-size: 12px; }
 .s-ntf .tb { background: #fff; display: flex; justify-content: space-between; align-items: center; padding: 8px 14px; border-bottom: 1px solid #e5e7eb; }
 .s-ntf .bell { position: relative; border: 0; background: none; padding: 4px; color: #1f2430; display: grid; }
@@ -79,7 +80,7 @@ body{margin:0;background:var(--k-bg);color:var(--k-fg);font:400 16px/1.6 Figtree
 .s-ntf .nt.un::after { content: ""; position: absolute; right: 12px; top: 14px; width: 7px; height: 7px; border-radius: 50%; background: #3557e0; }
 .s-ntf .nt i { width: 26px; height: 26px; border-radius: 50%; flex: none; color: #fff; font: 700 9px var(--body); font-style: normal; display: grid; place-items: center; }
 .s-ntf .nt span { display: grid; padding-right: 14px; }
-.s-ntf small { color: #888; font-size: 10px; }
+.s-ntf small { color: #6e6e6e; font-size: 10px; }
 
 </style>
 </head>
@@ -95,9 +96,9 @@ body{margin:0;background:var(--k-bg);color:var(--k-fg);font:400 16px/1.6 Figtree
     <div class="tb"><b>Workspace</b><button class="bell" id="ntf-b" aria-expanded="true" aria-label="Notifications, 3 unread"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M6 16V11a6 6 0 0 1 12 0v5l2 2H4z"></path><path d="M10 20a2 2 0 0 0 4 0"></path></svg><span class="bdg" id="ntf-c">3</span></button></div>
     <div class="pnl" id="ntf-p">
       <div class="ph"><b>Notifications</b><button id="ntf-r">Mark all as read</button></div>
-      <div class="nt un"><i style="background:#f59e0b">AK</i><span><span><b>Ananya</b> commented on <b>Pricing page</b></span><small>2 min ago</small></span></div>
-      <div class="nt un"><i style="background:#10b981">RS</i><span><span><b>Rohan</b> assigned you <b>Fix login timeout</b></span><small>18 min ago</small></span></div>
-      <div class="nt un"><i style="background:#8b5cf6">ZK</i><span><span><b>Zoya</b> mentioned you in <b># design</b></span><small>1 hr ago</small></span></div>
+      <div class="nt un"><i style="background:#f59e0b;color:#151821">AK</i><span><span><b>Ananya</b> commented on <b>Pricing page</b></span><small>2 min ago</small></span></div>
+      <div class="nt un"><i style="background:#047857">RS</i><span><span><b>Rohan</b> assigned you <b>Fix login timeout</b></span><small>18 min ago</small></span></div>
+      <div class="nt un"><i style="background:#7c3aed">ZK</i><span><span><b>Zoya</b> mentioned you in <b># design</b></span><small>1 hr ago</small></span></div>
       <div class="nt"><i style="background:#64748b">KS</i><span><span><b>Kabir</b> shared <b>Q4 plan</b></span><small>Yesterday</small></span></div>
     </div>
   </div>
@@ -133,9 +134,9 @@ Use the kindofui reference code below for the look and behaviour. Adapt it to my
     &lt;div class=&quot;tb&quot;&gt;&lt;b&gt;Workspace&lt;/b&gt;&lt;button class=&quot;bell&quot; id=&quot;ntf-b&quot; aria-expanded=&quot;true&quot; aria-label=&quot;Notifications, 3 unread&quot;&gt;&lt;svg viewBox=&quot;0 0 24 24&quot; width=&quot;20&quot; height=&quot;20&quot; fill=&quot;none&quot; stroke=&quot;currentColor&quot; stroke-width=&quot;2&quot; aria-hidden=&quot;true&quot;&gt;&lt;path d=&quot;M6 16V11a6 6 0 0 1 12 0v5l2 2H4z&quot;&gt;&lt;/path&gt;&lt;path d=&quot;M10 20a2 2 0 0 0 4 0&quot;&gt;&lt;/path&gt;&lt;/svg&gt;&lt;span class=&quot;bdg&quot; id=&quot;ntf-c&quot;&gt;3&lt;/span&gt;&lt;/button&gt;&lt;/div&gt;
     &lt;div class=&quot;pnl&quot; id=&quot;ntf-p&quot;&gt;
       &lt;div class=&quot;ph&quot;&gt;&lt;b&gt;Notifications&lt;/b&gt;&lt;button id=&quot;ntf-r&quot;&gt;Mark all as read&lt;/button&gt;&lt;/div&gt;
-      &lt;div class=&quot;nt un&quot;&gt;&lt;i style=&quot;background:#f59e0b&quot;&gt;AK&lt;/i&gt;&lt;span&gt;&lt;span&gt;&lt;b&gt;Ananya&lt;/b&gt; commented on &lt;b&gt;Pricing page&lt;/b&gt;&lt;/span&gt;&lt;small&gt;2 min ago&lt;/small&gt;&lt;/span&gt;&lt;/div&gt;
-      &lt;div class=&quot;nt un&quot;&gt;&lt;i style=&quot;background:#10b981&quot;&gt;RS&lt;/i&gt;&lt;span&gt;&lt;span&gt;&lt;b&gt;Rohan&lt;/b&gt; assigned you &lt;b&gt;Fix login timeout&lt;/b&gt;&lt;/span&gt;&lt;small&gt;18 min ago&lt;/small&gt;&lt;/span&gt;&lt;/div&gt;
-      &lt;div class=&quot;nt un&quot;&gt;&lt;i style=&quot;background:#8b5cf6&quot;&gt;ZK&lt;/i&gt;&lt;span&gt;&lt;span&gt;&lt;b&gt;Zoya&lt;/b&gt; mentioned you in &lt;b&gt;# design&lt;/b&gt;&lt;/span&gt;&lt;small&gt;1 hr ago&lt;/small&gt;&lt;/span&gt;&lt;/div&gt;
+      &lt;div class=&quot;nt un&quot;&gt;&lt;i style=&quot;background:#f59e0b;color:#151821&quot;&gt;AK&lt;/i&gt;&lt;span&gt;&lt;span&gt;&lt;b&gt;Ananya&lt;/b&gt; commented on &lt;b&gt;Pricing page&lt;/b&gt;&lt;/span&gt;&lt;small&gt;2 min ago&lt;/small&gt;&lt;/span&gt;&lt;/div&gt;
+      &lt;div class=&quot;nt un&quot;&gt;&lt;i style=&quot;background:#047857&quot;&gt;RS&lt;/i&gt;&lt;span&gt;&lt;span&gt;&lt;b&gt;Rohan&lt;/b&gt; assigned you &lt;b&gt;Fix login timeout&lt;/b&gt;&lt;/span&gt;&lt;small&gt;18 min ago&lt;/small&gt;&lt;/span&gt;&lt;/div&gt;
+      &lt;div class=&quot;nt un&quot;&gt;&lt;i style=&quot;background:#7c3aed&quot;&gt;ZK&lt;/i&gt;&lt;span&gt;&lt;span&gt;&lt;b&gt;Zoya&lt;/b&gt; mentioned you in &lt;b&gt;# design&lt;/b&gt;&lt;/span&gt;&lt;small&gt;1 hr ago&lt;/small&gt;&lt;/span&gt;&lt;/div&gt;
       &lt;div class=&quot;nt&quot;&gt;&lt;i style=&quot;background:#64748b&quot;&gt;KS&lt;/i&gt;&lt;span&gt;&lt;span&gt;&lt;b&gt;Kabir&lt;/b&gt; shared &lt;b&gt;Q4 plan&lt;/b&gt;&lt;/span&gt;&lt;small&gt;Yesterday&lt;/small&gt;&lt;/span&gt;&lt;/div&gt;
     &lt;/div&gt;
   &lt;/div&gt;</code></pre></div>
@@ -145,6 +146,7 @@ Use the kindofui reference code below for the look and behaviour. Adapt it to my
 .s-ntf, .s-ntf *, .s-ntf *::before, .s-ntf *::after { box-sizing: border-box; }
 .s-ntf { position: relative; height: 290px; border-bottom: 1px solid transparent; overflow: hidden; font: 15px/1.55 system-ui, sans-serif; color: #1f2430; color-scheme: light; }
 .s-ntf button { font: inherit; cursor: pointer; }
+[hidden] { display: none !important; }
 .s-ntf { background: #f3f4f7; color: #1f2430; font-size: 12px; }
 .s-ntf .tb { background: #fff; display: flex; justify-content: space-between; align-items: center; padding: 8px 14px; border-bottom: 1px solid #e5e7eb; }
 .s-ntf .bell { position: relative; border: 0; background: none; padding: 4px; color: #1f2430; display: grid; }
@@ -157,7 +159,7 @@ Use the kindofui reference code below for the look and behaviour. Adapt it to my
 .s-ntf .nt.un::after { content: &quot;&quot;; position: absolute; right: 12px; top: 14px; width: 7px; height: 7px; border-radius: 50%; background: #3557e0; }
 .s-ntf .nt i { width: 26px; height: 26px; border-radius: 50%; flex: none; color: #fff; font: 700 9px var(--body); font-style: normal; display: grid; place-items: center; }
 .s-ntf .nt span { display: grid; padding-right: 14px; }
-.s-ntf small { color: #888; font-size: 10px; }</code></pre></div>
+.s-ntf small { color: #6e6e6e; font-size: 10px; }</code></pre></div>
 <div class="k-code"><div class="k-ch"><h3>JavaScript</h3><button type="button" class="k-btn" data-k-copy aria-label="Copy JavaScript">Copy</button></div><pre tabindex="0" role="region" aria-label="JavaScript"><code>(() =&gt; {
   const $ = (s, r = document) =&gt; r.querySelector(s), $$ = (s, r = document) =&gt; [...r.querySelectorAll(s)];
 

@@ -142,7 +142,7 @@ Use the kindofui reference code below for the look and behaviour. Adapt it to my
   // back to top
   (() =&gt; { const s = $('#btt-s'), l = $('#btt-l'), b = $('#btt'), h = $('.s-btt .hint'); if (!s) return;
     const n = ['Kurta', 'Sneakers', 'Tote', 'Watch', 'Scarf', 'Jeans', 'Shirt', 'Cap', 'Wallet', 'Sandals', 'Jacket', 'Saree', 'Belt', 'Mug', 'Lamp', 'Rug', 'Vase', 'Pillow', 'Bottle', 'Backpack', 'Hoodie', 'Socks', 'Earrings', 'Planter'];
-    l.innerHTML = n.map((x, i) =&gt; `&lt;div style=&quot;background:hsl(${i * 37 % 360} 50% 45%)&quot;&gt;${x}&lt;/div&gt;`).join('');
+    l.innerHTML = n.map((x, i) =&gt; `&lt;div style=&quot;background:hsl(${i * 37 % 360} 50% 33%)&quot;&gt;${x}&lt;/div&gt;`).join('');
     s.addEventListener('scroll', () =&gt; { b.hidden = s.scrollTop &lt; 120; h.hidden = s.scrollTop &gt;= 120; }, { passive: true });
     b.addEventListener('click', () =&gt; s.scrollTo({ top: 0, behavior: 'smooth' }));
   })();
@@ -153,7 +153,7 @@ Use the kindofui reference code below for the look and behaviour. Adapt it to my
 <li><a href="/patterns/searchfirst">Search-first navigation</a><span>A big search box is the main way to navigate, with recent searches and live suggestions.</span></li>
 <li><a href="/patterns/stickynav">Top navbar (sticky header)</a><span>A horizontal menu at the top that stays pinned while the page scrolls under it.</span></li>
 <li><a href="/patterns/mega">Mega menu</a><span>A wide dropdown that shows many grouped links at once, often with a promo tile. Sites with lots of sections use it.</span></li>
-<li><a href="/patterns/hamburger">Hamburger menu</a><span>Three lines that open a hidden menu. This saves space on small screens.</span></li>
+<li><a href="/patterns/hamburger">Hamburger menu</a><span>Three lines that open a hidden menu. This saves space on small screens. Tab reaches each link, and Escape closes the menu.</span></li>
 </ul>
 </main>
 <footer class="k-foot"><a href="/#backtotop">See this pattern in the full library</a></footer>
@@ -166,7 +166,7 @@ Use the kindofui reference code below for the look and behaviour. Adapt it to my
   // back to top
   (() => { const s = $('#btt-s'), l = $('#btt-l'), b = $('#btt'), h = $('.s-btt .hint'); if (!s) return;
     const n = ['Kurta', 'Sneakers', 'Tote', 'Watch', 'Scarf', 'Jeans', 'Shirt', 'Cap', 'Wallet', 'Sandals', 'Jacket', 'Saree', 'Belt', 'Mug', 'Lamp', 'Rug', 'Vase', 'Pillow', 'Bottle', 'Backpack', 'Hoodie', 'Socks', 'Earrings', 'Planter'];
-    l.innerHTML = n.map((x, i) => `<div style="background:hsl(${i * 37 % 360} 50% 45%)">${x}</div>`).join('');
+    l.innerHTML = n.map((x, i) => `<div style="background:hsl(${i * 37 % 360} 50% 33%)">${x}</div>`).join('');
     s.addEventListener('scroll', () => { b.hidden = s.scrollTop < 120; h.hidden = s.scrollTop >= 120; }, { passive: true });
     b.addEventListener('click', () => s.scrollTo({ top: 0, behavior: 'smooth' }));
   })();

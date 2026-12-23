@@ -9,6 +9,7 @@ Tricks that push people into choices they didn't intend: fake timers, pre-ticked
 - **Good for:** Design reviews, where the team finds and removes them
 - **Watch out:** Any release that contains them, because they break trust and often the law
 - **Based on:** FTC, Bringing Dark Patterns to Light (2022)
+- **Before you copy:** This code shows tricks to avoid, each with a label. Do not build them.
 - **Browser support:** Works in all major browsers (Baseline Widely available). Browsers support every web feature that the site found in this code.
 
 ## Prompt for an AI assistant
@@ -32,13 +33,16 @@ Requirements:
 
 Use the kindofui reference code below for the look and behaviour. Adapt it to my project. Do not paste it as is.
 
+Important: This code shows tricks to avoid, each with a label. Do not build them.
+
 ## Code
 
-Copy and adapt the code. The HTML and CSS apply only to this demo. They do not change the page that you paste them into.
+Copy and adapt the code. Most of the CSS applies only to this demo. Your page shares these names: `:root`. Before you paste the code, make sure that your page does not use them for something else.
 
 ### HTML
 
 ```html
+<!-- This code shows tricks to avoid, each with a label. Do not build them. -->
 <div class="stage s-dark-p">
     <div class="timer"><span>Offer ends in<span class="flag">FAKE URGENCY</span></span><span id="dp-t">04:59</span></div>
     <div class="row"><span>Flight DEL → BOM</span><b>₹5,480</b></div>
@@ -62,7 +66,7 @@ Copy and adapt the code. The HTML and CSS apply only to this demo. They do not c
 .s-dark-p .timer { background: #fef2f2; color: #b91c1c; border-radius: 6px; padding: 6px 10px; font-weight: 700; display: flex; justify-content: space-between; font-variant-numeric: tabular-nums; }
 .s-dark-p .row { display: flex; justify-content: space-between; border-bottom: 1px solid #f0f1f4; padding: 5px 0; }
 .s-dark-p .chk { display: flex; gap: 6px; align-items: center; }
-.s-dark-p .pay { background: #16a34a; color: #fff; border: 0; border-radius: 8px; padding: 9px; font-weight: 700; font-size: 13px; }
+.s-dark-p .pay { background: #15803d; color: #fff; border: 0; border-radius: 8px; padding: 9px; font-weight: 700; font-size: 13px; }
 .s-dark-p .shame { text-align: center; font-size: 10px; color: #9ca3af; text-decoration: underline; }
 .s-dark-p .flag { font: 700 9px var(--mono); color: #fff; background: #dc2626; border-radius: 3px; padding: 1px 5px; margin-left: 6px; vertical-align: middle; letter-spacing: .04em; }
 ```

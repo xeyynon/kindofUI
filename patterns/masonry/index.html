@@ -66,8 +66,9 @@ body{margin:0;background:var(--k-bg);color:var(--k-fg);font:400 16px/1.6 Figtree
 .s-mason { position: relative; height: 290px; border-bottom: 1px solid transparent; overflow: hidden; font: 15px/1.55 system-ui, sans-serif; color: #1f2430; color-scheme: light; }
 .s-mason button { font: inherit; cursor: pointer; }
 .wf { background: #f3f4f7; color: #2b3040; }
-.s-mason { padding: 12px; columns: 4; column-gap: 8px; overflow: hidden; }
-.s-mason div { break-inside: avoid; margin-bottom: 8px; border-radius: 8px; }
+.s-mason { padding: 12px; overflow: hidden; }
+.s-mason .w { columns: 4 56px; column-gap: 8px; }
+.s-mason .w div { break-inside: avoid; margin-bottom: 8px; border-radius: 8px; }
 </style>
 </head>
 <body>
@@ -78,12 +79,12 @@ body{margin:0;background:var(--k-bg);color:var(--k-fg);font:400 16px/1.6 Figtree
 <h1>Masonry grid</h1>
 <p class="k-lead">Columns of items with different heights that stack tightly with no gaps, like a brick wall.</p>
 <div class="k-demo" role="group" aria-label="Live demo: Masonry grid">
-<div class="stage wf s-mason">
+<div class="stage wf s-mason"><div class="w">
     <div style="height:90px;background:#fca5a5"></div><div style="height:140px;background:#fdba74"></div><div style="height:70px;background:#fde047"></div>
     <div style="height:120px;background:#86efac"></div><div style="height:80px;background:#67e8f9"></div><div style="height:150px;background:#93c5fd"></div>
     <div style="height:100px;background:#c4b5fd"></div><div style="height:65px;background:#f9a8d4"></div><div style="height:130px;background:#a7f3d0"></div>
     <div style="height:85px;background:#fcd34d"></div><div style="height:110px;background:#bfdbfe"></div><div style="height:95px;background:#fecaca"></div>
-  </div>
+  </div></div>
 
 </div>
 <dl class="k-facts">
@@ -112,19 +113,20 @@ Requirements:
 
 Use the kindofui reference code below for the look and behaviour. Adapt it to my project. Do not paste it as is.</code></pre></div>
 <h2 class="k-h">Code</h2>
-<div class="k-code"><div class="k-ch"><h3>HTML</h3><button type="button" class="k-btn" data-k-copy aria-label="Copy HTML">Copy</button></div><pre tabindex="0" role="region" aria-label="HTML"><code>&lt;div class=&quot;stage wf s-mason&quot;&gt;
+<div class="k-code"><div class="k-ch"><h3>HTML</h3><button type="button" class="k-btn" data-k-copy aria-label="Copy HTML">Copy</button></div><pre tabindex="0" role="region" aria-label="HTML"><code>&lt;div class=&quot;stage wf s-mason&quot;&gt;&lt;div class=&quot;w&quot;&gt;
     &lt;div style=&quot;height:90px;background:#fca5a5&quot;&gt;&lt;/div&gt;&lt;div style=&quot;height:140px;background:#fdba74&quot;&gt;&lt;/div&gt;&lt;div style=&quot;height:70px;background:#fde047&quot;&gt;&lt;/div&gt;
     &lt;div style=&quot;height:120px;background:#86efac&quot;&gt;&lt;/div&gt;&lt;div style=&quot;height:80px;background:#67e8f9&quot;&gt;&lt;/div&gt;&lt;div style=&quot;height:150px;background:#93c5fd&quot;&gt;&lt;/div&gt;
     &lt;div style=&quot;height:100px;background:#c4b5fd&quot;&gt;&lt;/div&gt;&lt;div style=&quot;height:65px;background:#f9a8d4&quot;&gt;&lt;/div&gt;&lt;div style=&quot;height:130px;background:#a7f3d0&quot;&gt;&lt;/div&gt;
     &lt;div style=&quot;height:85px;background:#fcd34d&quot;&gt;&lt;/div&gt;&lt;div style=&quot;height:110px;background:#bfdbfe&quot;&gt;&lt;/div&gt;&lt;div style=&quot;height:95px;background:#fecaca&quot;&gt;&lt;/div&gt;
-  &lt;/div&gt;</code></pre></div>
+  &lt;/div&gt;&lt;/div&gt;</code></pre></div>
 <div class="k-code"><div class="k-ch"><h3>CSS</h3><button type="button" class="k-btn" data-k-copy aria-label="Copy CSS">Copy</button></div><pre tabindex="0" role="region" aria-label="CSS"><code>/* base styles the site gives every demo (scoped to this demo) */
 .s-mason, .s-mason *, .s-mason *::before, .s-mason *::after { box-sizing: border-box; }
 .s-mason { position: relative; height: 290px; border-bottom: 1px solid transparent; overflow: hidden; font: 15px/1.55 system-ui, sans-serif; color: #1f2430; color-scheme: light; }
 .s-mason button { font: inherit; cursor: pointer; }
 .wf { background: #f3f4f7; color: #2b3040; }
-.s-mason { padding: 12px; columns: 4; column-gap: 8px; overflow: hidden; }
-.s-mason div { break-inside: avoid; margin-bottom: 8px; border-radius: 8px; }</code></pre></div>
+.s-mason { padding: 12px; overflow: hidden; }
+.s-mason .w { columns: 4 56px; column-gap: 8px; }
+.s-mason .w div { break-inside: avoid; margin-bottom: 8px; border-radius: 8px; }</code></pre></div>
 <h2 class="k-h">More in Layouts</h2>
 <ul class="k-links">
 <li><a href="/patterns/dashboard">Dashboard</a><span>Sidebar navigation, a top bar with filters, summary numbers first and charts below them.</span></li>

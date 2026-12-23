@@ -75,9 +75,9 @@ body{margin:0;background:var(--k-bg);color:var(--k-fg);font:400 16px/1.6 Figtree
 .s-tabbar .scr { padding: 10px; display: grid; gap: 8px; }
 .s-tabbar .scr h5 { margin: 0; font: 700 15px var(--display); }
 .s-tabbar .tb { position: absolute; bottom: 0; left: 0; right: 0; display: flex; border-top: 1px solid #e5e7eb; background: #fff; padding: 5px 0 7px; }
-.s-tabbar .tb button { flex: 1; min-width: 0; padding: 0 1px; border: 0; background: none; display: grid; justify-items: center; gap: 1px; font-size: 9px; color: #9aa0aa; }
+.s-tabbar .tb button { flex: 1; min-width: 0; padding: 0 1px; border: 0; background: none; display: grid; justify-items: center; gap: 1px; font-size: 9px; color: #6b7280; }
 .s-tabbar .tb button span { font-size: 16px; line-height: 1; }
-.s-tabbar .tb button.on { color: #e1306c; }
+.s-tabbar .tb button.on { color: #dd2c69; }
 
 </style>
 </head>
@@ -157,9 +157,9 @@ Use the kindofui reference code below for the look and behaviour. Adapt it to my
 .s-tabbar .scr { padding: 10px; display: grid; gap: 8px; }
 .s-tabbar .scr h5 { margin: 0; font: 700 15px var(--display); }
 .s-tabbar .tb { position: absolute; bottom: 0; left: 0; right: 0; display: flex; border-top: 1px solid #e5e7eb; background: #fff; padding: 5px 0 7px; }
-.s-tabbar .tb button { flex: 1; min-width: 0; padding: 0 1px; border: 0; background: none; display: grid; justify-items: center; gap: 1px; font-size: 9px; color: #9aa0aa; }
+.s-tabbar .tb button { flex: 1; min-width: 0; padding: 0 1px; border: 0; background: none; display: grid; justify-items: center; gap: 1px; font-size: 9px; color: #6b7280; }
 .s-tabbar .tb button span { font-size: 16px; line-height: 1; }
-.s-tabbar .tb button.on { color: #e1306c; }</code></pre></div>
+.s-tabbar .tb button.on { color: #dd2c69; }</code></pre></div>
 <div class="k-code"><div class="k-ch"><h3>JavaScript</h3><button type="button" class="k-btn" data-k-copy aria-label="Copy JavaScript">Copy</button></div><pre tabindex="0" role="region" aria-label="JavaScript"><code>(() =&gt; {
   const $ = (s, r = document) =&gt; r.querySelector(s), $$ = (s, r = document) =&gt; [...r.querySelectorAll(s)];
 
@@ -168,7 +168,7 @@ Use the kindofui reference code below for the look and behaviour. Adapt it to my
   $$('[data-tabs]').forEach(g=&gt;{
     const tabs=$$('[data-tab]',g),aria=!!$('[role=tablist]',g);
     const pick=(b,focus)=&gt;{
-      tabs.forEach(x=&gt;{const on=x===b;x.classList.toggle('on',on);if(aria){x.setAttribute('aria-selected',on);x.tabIndex=on?0:-1}});
+      tabs.forEach(x=&gt;{const on=x===b;x.classList.toggle('on',on);if(aria){x.setAttribute('aria-selected',on);x.tabIndex=on?0:-1}else if(x.hasAttribute('aria-pressed'))x.setAttribute('aria-pressed',on)});
       $$('[data-panel]',g).forEach(p=&gt;p.hidden=p.dataset.panel!==b.dataset.tab);
       if(focus)b.focus();
     };
@@ -183,7 +183,7 @@ Use the kindofui reference code below for the look and behaviour. Adapt it to my
 <h2 class="k-h">More in Navigation</h2>
 <ul class="k-links">
 <li><a href="/patterns/sidebar">Sidebar / drawer</a><span>A vertical panel on the left that lists sections or channels. It is good when there are many destinations and a wide screen.</span></li>
-<li><a href="/patterns/cmdk">Command palette</a><span>A search box where you type to run any action. It is fast for power users.</span></li>
+<li><a href="/patterns/cmdk">Command palette</a><span>A search box where you type to run any action. It is fast for power users. The arrow keys choose a command, and Enter runs it.</span></li>
 <li><a href="/patterns/crumbs">Breadcrumbs</a><span>A trail that shows where you are in a hierarchy and lets you return to a higher level. Two common styles are slash and chevron.</span></li>
 <li><a href="/patterns/stepper">Stepper / wizard</a><span>A stepper breaks a long task into ordered steps and shows progress.</span></li>
 <li><a href="/patterns/tabs">Tabs &amp; segmented control</a><span>Switch between views of the same thing without leaving the page. In the tab control, Tab reaches the selected tab.</span></li>
@@ -201,7 +201,7 @@ Use the kindofui reference code below for the look and behaviour. Adapt it to my
   $$('[data-tabs]').forEach(g=>{
     const tabs=$$('[data-tab]',g),aria=!!$('[role=tablist]',g);
     const pick=(b,focus)=>{
-      tabs.forEach(x=>{const on=x===b;x.classList.toggle('on',on);if(aria){x.setAttribute('aria-selected',on);x.tabIndex=on?0:-1}});
+      tabs.forEach(x=>{const on=x===b;x.classList.toggle('on',on);if(aria){x.setAttribute('aria-selected',on);x.tabIndex=on?0:-1}else if(x.hasAttribute('aria-pressed'))x.setAttribute('aria-pressed',on)});
       $$('[data-panel]',g).forEach(p=>p.hidden=p.dataset.panel!==b.dataset.tab);
       if(focus)b.focus();
     };

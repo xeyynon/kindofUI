@@ -100,7 +100,7 @@ body{margin:0;background:var(--k-bg);color:var(--k-fg);font:400 16px/1.6 Figtree
 <div><dt>Good for</dt><dd>Lists in a known order, by touch: hours, minutes, dates.</dd></div>
 <div><dt>Watch out</dt><dd>Two or three choices, very long lists such as a birth year, and pages with a mouse as the main tool.</dd></div>
 <div><dt>Seen in</dt><dd>iOS alarm and date pickers. Based on: Apple Human Interface Guidelines on pickers; WAI-ARIA spinbutton pattern.</dd></div>
-<div><dt>Browser support</dt><dd>overscroll-behavior is not in every major browser yet (web-features). Keep a fallback.</dd></div>
+<div><dt>Browser support</dt><dd>scrollbar-width (since Dec 2024) is fine in current major browsers but not older ones (Baseline Newly available). overscroll-behavior is not in every major browser yet (web-features). Keep a fallback.</dd></div>
 </dl>
 <h2 class="k-h">Prompt for an AI assistant</h2>
 <div class="k-code"><div class="k-ch"><h3>Prompt</h3><button type="button" class="k-btn" data-k-copy aria-label="Copy Prompt">Copy</button></div><pre tabindex="0" role="region" aria-label="Prompt" class="k-wrap"><code>Build this UI pattern for my app: Wheel picker.
@@ -109,7 +109,7 @@ What it is: Columns of values turn like wheels. The value in the middle is the c
 Good for: Lists in a known order, by touch: hours, minutes, dates.
 Watch out: Two or three choices, very long lists such as a birth year, and pages with a mouse as the main tool.
 Seen in: iOS alarm and date pickers. Based on: Apple Human Interface Guidelines on pickers; WAI-ARIA spinbutton pattern
-Browser support: overscroll-behavior is not in every major browser yet (web-features). Keep a fallback.
+Browser support: scrollbar-width (since Dec 2024) is fine in current major browsers but not older ones (Baseline Newly available). overscroll-behavior is not in every major browser yet (web-features). Keep a fallback.
 
 Requirements:
 1. Match my existing stack, components and design tokens. If I have none, use semantic HTML, CSS and a little vanilla JavaScript.
@@ -155,7 +155,7 @@ Use the kindofui reference code below for the look and behaviour. Adapt it to my
       const go = i =&gt; { c.scrollTop = mark(i) * H; say(); };
       c.addEventListener('scroll', () =&gt; { mark(Math.round(c.scrollTop / H)); say(); }, { passive: true });
       c.addEventListener('click', e =&gt; { const i = [...c.children].indexOf(e.target); if (i &gt;= 0) go(i); });
-      c.addEventListener('keydown', e =&gt; { const i = c._v / by, k = { ArrowDown: i + 1, ArrowUp: i - 1, Home: 0, End: n - 1 }[e.key]; if (k === undefined) return; e.preventDefault(); go(k); });
+      c.addEventListener('keydown', e =&gt; { const i = c._v / by, k = { ArrowUp: i + 1, ArrowDown: i - 1, Home: 0, End: n - 1 }[e.key]; if (k === undefined) return; e.preventDefault(); go(k); });
       mark(+c.dataset.v / by); const start = () =&gt; { if (c.offsetHeight) c.scrollTop = c._v / by * H; };
       start(); new ResizeObserver(start).observe(c); }); say();
   })();
@@ -184,7 +184,7 @@ Use the kindofui reference code below for the look and behaviour. Adapt it to my
       const go = i => { c.scrollTop = mark(i) * H; say(); };
       c.addEventListener('scroll', () => { mark(Math.round(c.scrollTop / H)); say(); }, { passive: true });
       c.addEventListener('click', e => { const i = [...c.children].indexOf(e.target); if (i >= 0) go(i); });
-      c.addEventListener('keydown', e => { const i = c._v / by, k = { ArrowDown: i + 1, ArrowUp: i - 1, Home: 0, End: n - 1 }[e.key]; if (k === undefined) return; e.preventDefault(); go(k); });
+      c.addEventListener('keydown', e => { const i = c._v / by, k = { ArrowUp: i + 1, ArrowDown: i - 1, Home: 0, End: n - 1 }[e.key]; if (k === undefined) return; e.preventDefault(); go(k); });
       mark(+c.dataset.v / by); const start = () => { if (c.offsetHeight) c.scrollTop = c._v / by * H; };
       start(); new ResizeObserver(start).observe(c); }); say();
   })();

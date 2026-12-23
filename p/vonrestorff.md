@@ -9,6 +9,7 @@ The item that looks different from the rest is the one people remember and notic
 - **Good for:** A highlight on the one thing that matters most
 - **Watch out:** Highlights on everything, so nothing looks different
 - **Based on:** Hedwig von Restorff, 1933, the isolation effect on memory
+- **Before you copy:** This code shows different versions to compare. Build "One stands out". "All the same" shows the mistake: do not copy it.
 - **Browser support:** Works in all major browsers (Baseline Widely available). Browsers support every web feature that the site found in this code.
 
 ## Prompt for an AI assistant
@@ -29,13 +30,16 @@ For each screen or component I share:
 
 The kindofui code below is a small working demo of the law.
 
+Important: This code shows different versions to compare. Build "One stands out". "All the same" shows the mistake: do not copy it.
+
 ## Code
 
-Copy and adapt the code. The HTML and CSS apply only to this demo. They do not change the page that you paste them into.
+Copy and adapt the code. Most of the CSS applies only to this demo. Your page shares these names: `:root`, `.vs2`. Before you paste the code, make sure that your page does not use them for something else.
 
 ### HTML
 
 ```html
+<!-- This code shows different versions to compare. Build "One stands out". "All the same" shows the mistake: do not copy it. -->
 <div class="stage s-vr"><div class="vs2">
     <div><span class="lb2 b">All the same</span><div class="pl"><span>Basic <b>₹199</b></span><span>Plus <b>₹499</b></span><span>Pro <b>₹999</b></span></div></div>
     <div><span class="lb2 g">One stands out</span><div class="pl"><span>Basic <b>₹199</b></span><span class="hl">Plus <em>Best value</em><b>₹499</b></span><span>Pro <b>₹999</b></span></div></div>

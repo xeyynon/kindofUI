@@ -36,7 +36,7 @@ Use the kindofui reference code below for the look and behaviour. Adapt it to my
 
 ## Code
 
-Copy and adapt the code. The HTML and CSS apply only to this demo. They do not change the page that you paste them into.
+Copy and adapt the code. Most of the CSS applies only to this demo. Your page shares these names: `:root`, `[hidden]`, `.center`, `.phone`, `.ln`. Before you paste the code, make sure that your page does not use them for something else.
 
 ### HTML
 
@@ -72,9 +72,9 @@ Copy and adapt the code. The HTML and CSS apply only to this demo. They do not c
 .s-tabbar .scr { padding: 10px; display: grid; gap: 8px; }
 .s-tabbar .scr h5 { margin: 0; font: 700 15px var(--display); }
 .s-tabbar .tb { position: absolute; bottom: 0; left: 0; right: 0; display: flex; border-top: 1px solid #e5e7eb; background: #fff; padding: 5px 0 7px; }
-.s-tabbar .tb button { flex: 1; min-width: 0; padding: 0 1px; border: 0; background: none; display: grid; justify-items: center; gap: 1px; font-size: 9px; color: #9aa0aa; }
+.s-tabbar .tb button { flex: 1; min-width: 0; padding: 0 1px; border: 0; background: none; display: grid; justify-items: center; gap: 1px; font-size: 9px; color: #6b7280; }
 .s-tabbar .tb button span { font-size: 16px; line-height: 1; }
-.s-tabbar .tb button.on { color: #e1306c; }
+.s-tabbar .tb button.on { color: #dd2c69; }
 ```
 
 ### JavaScript
@@ -88,7 +88,7 @@ Copy and adapt the code. The HTML and CSS apply only to this demo. They do not c
   $$('[data-tabs]').forEach(g=>{
     const tabs=$$('[data-tab]',g),aria=!!$('[role=tablist]',g);
     const pick=(b,focus)=>{
-      tabs.forEach(x=>{const on=x===b;x.classList.toggle('on',on);if(aria){x.setAttribute('aria-selected',on);x.tabIndex=on?0:-1}});
+      tabs.forEach(x=>{const on=x===b;x.classList.toggle('on',on);if(aria){x.setAttribute('aria-selected',on);x.tabIndex=on?0:-1}else if(x.hasAttribute('aria-pressed'))x.setAttribute('aria-pressed',on)});
       $$('[data-panel]',g).forEach(p=>p.hidden=p.dataset.panel!==b.dataset.tab);
       if(focus)b.focus();
     };

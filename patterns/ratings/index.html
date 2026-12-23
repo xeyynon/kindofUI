@@ -71,11 +71,11 @@ body{margin:0;background:var(--k-bg);color:var(--k-fg);font:400 16px/1.6 Figtree
 .s-rate .sum { display: grid; justify-items: center; gap: 2px; }
 .s-rate .sum b { font: 800 36px/1 var(--display); }
 .s-rate .st5 { color: #f59e0b; font-size: 14px; letter-spacing: 1px; }
-.s-rate small { color: #888; }
+.s-rate small { color: #6e6e6e; }
 .s-rate .hist { display: grid; grid-template-columns: auto 1fr auto; gap: 5px 8px; align-items: center; font-variant-numeric: tabular-nums; }
 .s-rate .hist i { height: 7px; background: #f1f2f5; border-radius: 4px; overflow: hidden; display: block; }
 .s-rate .hist i b { display: block; height: 100%; background: #f59e0b; }
-.s-rate .hist em { font-style: normal; color: #888; text-align: right; }
+.s-rate .hist em { font-style: normal; color: #6e6e6e; text-align: right; }
 .s-rate .you { grid-column: 1/-1; border-top: 1px solid #eef0f3; padding-top: 12px; display: grid; justify-items: center; gap: 4px; }
 .s-rate .stars { display: flex; gap: 2px; }
 .s-rate .stars button { border: 0; background: none; font-size: 28px; line-height: 1; color: #d1d5db; padding: 0 2px; transition: transform .1s; }
@@ -95,7 +95,7 @@ body{margin:0;background:var(--k-bg);color:var(--k-fg);font:400 16px/1.6 Figtree
 <div class="stage s-rate">
     <div class="sum"><b>4.3</b><span class="st5" aria-hidden="true">★★★★☆</span><small>1,284 ratings</small></div>
     <div class="hist"><span>5★</span><i><b style="width:62%"></b></i><em>62%</em><span>4★</span><i><b style="width:20%"></b></i><em>20%</em><span>3★</span><i><b style="width:9%"></b></i><em>9%</em><span>2★</span><i><b style="width:4%"></b></i><em>4%</em><span>1★</span><i><b style="width:5%"></b></i><em>5%</em></div>
-    <div class="you"><span>Rate this product</span><div class="stars" id="stars" role="group" aria-label="Your rating"><button aria-label="1 star">★</button><button aria-label="2 stars">★</button><button aria-label="3 stars">★</button><button aria-label="4 stars">★</button><button aria-label="5 stars">★</button></div><small id="star-t">Tap a star</small></div>
+    <div class="you"><span>Rate this product</span><div class="stars" id="stars" role="group" aria-label="Your rating"><button aria-label="1 star">★</button><button aria-label="2 stars">★</button><button aria-label="3 stars">★</button><button aria-label="4 stars">★</button><button aria-label="5 stars">★</button></div><small id="star-t" role="status">Tap a star</small></div>
   </div>
 
 </div>
@@ -128,7 +128,7 @@ Use the kindofui reference code below for the look and behaviour. Adapt it to my
 <div class="k-code"><div class="k-ch"><h3>HTML</h3><button type="button" class="k-btn" data-k-copy aria-label="Copy HTML">Copy</button></div><pre tabindex="0" role="region" aria-label="HTML"><code>&lt;div class=&quot;stage s-rate&quot;&gt;
     &lt;div class=&quot;sum&quot;&gt;&lt;b&gt;4.3&lt;/b&gt;&lt;span class=&quot;st5&quot; aria-hidden=&quot;true&quot;&gt;★★★★☆&lt;/span&gt;&lt;small&gt;1,284 ratings&lt;/small&gt;&lt;/div&gt;
     &lt;div class=&quot;hist&quot;&gt;&lt;span&gt;5★&lt;/span&gt;&lt;i&gt;&lt;b style=&quot;width:62%&quot;&gt;&lt;/b&gt;&lt;/i&gt;&lt;em&gt;62%&lt;/em&gt;&lt;span&gt;4★&lt;/span&gt;&lt;i&gt;&lt;b style=&quot;width:20%&quot;&gt;&lt;/b&gt;&lt;/i&gt;&lt;em&gt;20%&lt;/em&gt;&lt;span&gt;3★&lt;/span&gt;&lt;i&gt;&lt;b style=&quot;width:9%&quot;&gt;&lt;/b&gt;&lt;/i&gt;&lt;em&gt;9%&lt;/em&gt;&lt;span&gt;2★&lt;/span&gt;&lt;i&gt;&lt;b style=&quot;width:4%&quot;&gt;&lt;/b&gt;&lt;/i&gt;&lt;em&gt;4%&lt;/em&gt;&lt;span&gt;1★&lt;/span&gt;&lt;i&gt;&lt;b style=&quot;width:5%&quot;&gt;&lt;/b&gt;&lt;/i&gt;&lt;em&gt;5%&lt;/em&gt;&lt;/div&gt;
-    &lt;div class=&quot;you&quot;&gt;&lt;span&gt;Rate this product&lt;/span&gt;&lt;div class=&quot;stars&quot; id=&quot;stars&quot; role=&quot;group&quot; aria-label=&quot;Your rating&quot;&gt;&lt;button aria-label=&quot;1 star&quot;&gt;★&lt;/button&gt;&lt;button aria-label=&quot;2 stars&quot;&gt;★&lt;/button&gt;&lt;button aria-label=&quot;3 stars&quot;&gt;★&lt;/button&gt;&lt;button aria-label=&quot;4 stars&quot;&gt;★&lt;/button&gt;&lt;button aria-label=&quot;5 stars&quot;&gt;★&lt;/button&gt;&lt;/div&gt;&lt;small id=&quot;star-t&quot;&gt;Tap a star&lt;/small&gt;&lt;/div&gt;
+    &lt;div class=&quot;you&quot;&gt;&lt;span&gt;Rate this product&lt;/span&gt;&lt;div class=&quot;stars&quot; id=&quot;stars&quot; role=&quot;group&quot; aria-label=&quot;Your rating&quot;&gt;&lt;button aria-label=&quot;1 star&quot;&gt;★&lt;/button&gt;&lt;button aria-label=&quot;2 stars&quot;&gt;★&lt;/button&gt;&lt;button aria-label=&quot;3 stars&quot;&gt;★&lt;/button&gt;&lt;button aria-label=&quot;4 stars&quot;&gt;★&lt;/button&gt;&lt;button aria-label=&quot;5 stars&quot;&gt;★&lt;/button&gt;&lt;/div&gt;&lt;small id=&quot;star-t&quot; role=&quot;status&quot;&gt;Tap a star&lt;/small&gt;&lt;/div&gt;
   &lt;/div&gt;</code></pre></div>
 <div class="k-code"><div class="k-ch"><h3>CSS</h3><button type="button" class="k-btn" data-k-copy aria-label="Copy CSS">Copy</button></div><pre tabindex="0" role="region" aria-label="CSS"><code>:root { --display: &quot;Bricolage Grotesque&quot;,system-ui,sans-serif; }
 /* fonts used (all on Google Fonts): Bricolage Grotesque */
@@ -140,11 +140,11 @@ Use the kindofui reference code below for the look and behaviour. Adapt it to my
 .s-rate .sum { display: grid; justify-items: center; gap: 2px; }
 .s-rate .sum b { font: 800 36px/1 var(--display); }
 .s-rate .st5 { color: #f59e0b; font-size: 14px; letter-spacing: 1px; }
-.s-rate small { color: #888; }
+.s-rate small { color: #6e6e6e; }
 .s-rate .hist { display: grid; grid-template-columns: auto 1fr auto; gap: 5px 8px; align-items: center; font-variant-numeric: tabular-nums; }
 .s-rate .hist i { height: 7px; background: #f1f2f5; border-radius: 4px; overflow: hidden; display: block; }
 .s-rate .hist i b { display: block; height: 100%; background: #f59e0b; }
-.s-rate .hist em { font-style: normal; color: #888; text-align: right; }
+.s-rate .hist em { font-style: normal; color: #6e6e6e; text-align: right; }
 .s-rate .you { grid-column: 1/-1; border-top: 1px solid #eef0f3; padding-top: 12px; display: grid; justify-items: center; gap: 4px; }
 .s-rate .stars { display: flex; gap: 2px; }
 .s-rate .stars button { border: 0; background: none; font-size: 28px; line-height: 1; color: #d1d5db; padding: 0 2px; transition: transform .1s; }
@@ -157,7 +157,7 @@ Use the kindofui reference code below for the look and behaviour. Adapt it to my
   (() =&gt; { const bs = $$('#stars button'), t = $('#star-t'); if (!bs.length) return; let v = 0; const L = ['', 'Poor', 'Fair', 'Good', 'Very good', 'Excellent'];
     const paint = n =&gt; bs.forEach((b, i) =&gt; b.classList.toggle('on', i &lt; n));
     bs.forEach((b, i) =&gt; { b.addEventListener('mouseenter', () =&gt; paint(i + 1)); b.addEventListener('focus', () =&gt; paint(i + 1));
-      b.addEventListener('click', () =&gt; { v = i + 1; paint(v); bs.forEach((x, j) =&gt; x.setAttribute('aria-pressed', j &lt; v)); t.textContent = `You rated ${v} of 5 · ${L[v]}. Thanks!`; }); });
+      b.addEventListener('click', () =&gt; { v = i + 1; paint(v); bs.forEach((x, j) =&gt; x.setAttribute('aria-pressed', j === v - 1)); t.textContent = `You rated ${v} of 5 · ${L[v]}. Thanks!`; }); });
     $('#stars').addEventListener('mouseleave', () =&gt; paint(v));
   })();
 })();</code></pre></div>
@@ -181,7 +181,7 @@ Use the kindofui reference code below for the look and behaviour. Adapt it to my
   (() => { const bs = $$('#stars button'), t = $('#star-t'); if (!bs.length) return; let v = 0; const L = ['', 'Poor', 'Fair', 'Good', 'Very good', 'Excellent'];
     const paint = n => bs.forEach((b, i) => b.classList.toggle('on', i < n));
     bs.forEach((b, i) => { b.addEventListener('mouseenter', () => paint(i + 1)); b.addEventListener('focus', () => paint(i + 1));
-      b.addEventListener('click', () => { v = i + 1; paint(v); bs.forEach((x, j) => x.setAttribute('aria-pressed', j < v)); t.textContent = `You rated ${v} of 5 · ${L[v]}. Thanks!`; }); });
+      b.addEventListener('click', () => { v = i + 1; paint(v); bs.forEach((x, j) => x.setAttribute('aria-pressed', j === v - 1)); t.textContent = `You rated ${v} of 5 · ${L[v]}. Thanks!`; }); });
     $('#stars').addEventListener('mouseleave', () => paint(v));
   })();
 })();

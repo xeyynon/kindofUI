@@ -33,7 +33,7 @@ The kindofui code below is a small working demo of the method.
 
 ## Code
 
-Copy and adapt the code. The HTML and CSS apply only to this demo. They do not change the page that you paste them into.
+Copy and adapt the code. Most of the CSS applies only to this demo. Your page shares these names: `:root`. Before you paste the code, make sure that your page does not use them for something else.
 
 ### HTML
 
@@ -58,11 +58,11 @@ Copy and adapt the code. The HTML and CSS apply only to this demo. They do not c
 .s-ab .vr { border: 1px solid #e3e6ec; border-radius: 10px; padding: 10px; display: grid; gap: 8px; align-content: start; min-width: 0; }
 .s-ab .vr.win { border: 2px solid #16a34a; }
 .s-ab .hd3 { display: flex; justify-content: space-between; align-items: center; gap: 4px; }
-.s-ab .hd3 span { color: #888; }
-.s-ab em { font-style: normal; background: #16a34a; color: #fff; border-radius: 999px; padding: 1px 7px; font-size: 9px; font-weight: 700; }
+.s-ab .hd3 span { color: #6e6e6e; }
+.s-ab em { font-style: normal; background: #15803d; color: #fff; border-radius: 999px; padding: 1px 7px; font-size: 9px; font-weight: 700; }
 .s-ab .ba,.s-ab .bb { border: 0; border-radius: 6px; padding: 8px; font-weight: 600; font-size: 11px; color: #fff; }
-.s-ab .ba { background: #9ca3af; }
-.s-ab .bb { background: #16a34a; }
+.s-ab .ba { background: #6b7280; }
+.s-ab .bb { background: #15803d; }
 .s-ab .mt3 { display: grid; color: #666; font-variant-numeric: tabular-nums; }
 .s-ab .cr2 { display: flex; align-items: center; gap: 6px; }
 .s-ab .cr2 i { height: 8px; background: #3557e0; border-radius: 4px; }

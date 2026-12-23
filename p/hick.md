@@ -10,6 +10,7 @@ The more choices people see at once, the longer they can take to decide. Group o
 - **Watch out:** Groups that bury common choices too deep
 - **Limits and misuse:** It comes from simple lab reaction tests and is rarely relevant to most HCI tasks. It does not show that fewer options are better. Groups still help when items have real categories (Liu et al. 2020, CHI review).
 - **Based on:** W. E. Hick, 1952, On the rate of gain of information; Ray Hyman, 1953
+- **Before you copy:** This code shows different versions to compare. Build "Grouped into 4". "16 choices at once" shows the mistake: do not copy it.
 - **Browser support:** Works in all major browsers (Baseline Widely available). Browsers support every web feature that the site found in this code.
 
 ## Prompt for an AI assistant
@@ -31,13 +32,16 @@ For each screen or component I share:
 
 The kindofui code below is a small working demo of the law.
 
+Important: This code shows different versions to compare. Build "Grouped into 4". "16 choices at once" shows the mistake: do not copy it.
+
 ## Code
 
-Copy and adapt the code. The HTML and CSS apply only to this demo. They do not change the page that you paste them into.
+Copy and adapt the code. Most of the CSS applies only to this demo. Your page shares these names: `:root`, `.vs2`. Before you paste the code, make sure that your page does not use them for something else.
 
 ### HTML
 
 ```html
+<!-- This code shows different versions to compare. Build "Grouped into 4". "16 choices at once" shows the mistake: do not copy it. -->
 <div class="stage s-hick"><div class="vs2">
     <div><span class="lb2 b">16 choices at once</span><div class="m16"><span>Overview</span><span>Invoices</span><span>Payments</span><span>Taxes</span><span>Members</span><span>Roles</span><span>Invites</span><span>Audit log</span><span>Sales</span><span>Traffic</span><span>Exports</span><span>Profile</span><span>Security</span><span>Plan</span><span>API keys</span><span>Integrations</span></div></div>
     <div><span class="lb2 g">Grouped into 4</span><div class="m4"><details open=""><summary>Billing</summary><span>Invoices</span><span>Payments</span><span>Taxes</span></details><details><summary>Team</summary><span>Members</span><span>Roles</span><span>Invites</span></details><details><summary>Reports</summary><span>Sales</span><span>Traffic</span><span>Exports</span></details><details><summary>Settings</summary><span>Profile</span><span>Security</span><span>API keys</span></details></div></div>

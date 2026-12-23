@@ -47,14 +47,18 @@
   const esc = s => s.replace(/[&<>]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;' }[c]));
   const r = () => { const q = i.value.trim().toLowerCase();
     f = q ? C.filter(c => c[0].toLowerCase().includes(q)).sort((a, b) => a[0].toLowerCase().indexOf(q) - b[0].toLowerCase().indexOf(q)) : []; k = 0;
-    ul.hidden = !q; i.setAttribute('aria-expanded', f.length > 0);
+    ul.hidden = !q;
     ul.innerHTML = f.length ? f.map((c, j) => { const s = c[0].toLowerCase().indexOf(q);
-      return `<li role="option" class="${j === k ? 'on' : ''}"><b>${esc(c[0].slice(0, s))}<mark>${esc(c[0].slice(s, s + q.length))}</mark>${esc(c[0].slice(s + q.length))}</b><span>${c[1]}</span></li>`; }).join('') : (q ? '<li>No city found. Check the spelling.</li>' : ''); };
-  const pick = j => { if (!f[j]) return; i.value = f[j][0]; ul.hidden = true; i.setAttribute('aria-expanded', 'false'); };
+      return `<li role="option" id="ac-o${j}"><b>${esc(c[0].slice(0, s))}<mark>${esc(c[0].slice(s, s + q.length))}</mark>${esc(c[0].slice(s + q.length))}</b><span>${c[1]}</span></li>`; }).join('') : (q ? '<li role="option" aria-disabled="true">No city found. Check the spelling.</li>' : ''); mark(); };
+  // focus stays in the field; aria-activedescendant tells a screen reader which option is marked
+  const mark = () => { const o = !ul.hidden, l = o && f.length && ul.children[k]; i.setAttribute('aria-expanded', o);
+    if (f.length) [...ul.children].forEach((x, j) => { x.classList.toggle('on', j === k); x.setAttribute('aria-selected', j === k); });
+    if (l) { i.setAttribute('aria-activedescendant', l.id); ul.scrollTop = Math.min(l.offsetTop - 4, Math.max(ul.scrollTop, l.offsetTop + l.offsetHeight + 4 - ul.clientHeight)); } else i.removeAttribute('aria-activedescendant'); };
+  const pick = j => { if (!f[j]) return; i.value = f[j][0]; ul.hidden = true; mark(); };
   ul.addEventListener('click', e => { const li = e.target.closest('li'); if (li) pick([...ul.children].indexOf(li)); });
   i.addEventListener('keydown', e => {
-    if (e.key === 'ArrowDown' || e.key === 'ArrowUp') { e.preventDefault(); if (!f.length) return; k = (k + (e.key === 'ArrowDown' ? 1 : -1) + f.length) % f.length; [...ul.children].forEach((l, j) => l.classList.toggle('on', j === k)); }
-    else if (e.key === 'Enter') { e.preventDefault(); pick(k); } else if (e.key === 'Escape') ul.hidden = true; });
+    if (e.key === 'ArrowDown' || e.key === 'ArrowUp') { e.preventDefault(); if (!f.length) return; if (ul.hidden) ul.hidden = false; else k = (k + (e.key === 'ArrowDown' ? 1 : -1) + f.length) % f.length; mark(); }
+    else if (e.key === 'Enter') { e.preventDefault(); if (!ul.hidden) pick(k); } else if (e.key === 'Escape' && !ul.hidden) { e.preventDefault(); e.stopPropagation(); ul.hidden = true; mark(); } });
   i.addEventListener('input', r); r();
 })();
 
@@ -72,8 +76,14 @@ if (Srt && $('#dnd')) new Srt($('#dnd'), { handle: '.h', animation: 150 });
 if ($('#dnd')) { const dl = $('#dnd'), name = li => li.querySelector('.ti').firstChild.textContent.trim();
   dl.querySelectorAll('.h').forEach(h => h.setAttribute('aria-label', 'Move ' + name(h.closest('li')) + ', use the arrow keys'));
   dl.addEventListener('keydown', e => { const h = e.target.closest('.h'); if (!h || (e.key !== 'ArrowUp' && e.key !== 'ArrowDown')) return; e.preventDefault();
-    const li = h.closest('li'), to = e.key === 'ArrowUp' ? li.previousElementSibling : li.nextElementSibling; if (!to) return; e.key === 'ArrowUp' ? to.before(li) : to.after(li); h.focus();
-    $('#dnd-say').textContent = name(li) + ' moved to position ' + ([...dl.children].indexOf(li) + 1) + ' of ' + dl.children.length; }); }
+    const li = h.closest('li'), to = e.key === 'ArrowUp' ? li.previousElementSibling : li.nextElementSibling; if (!to) return; e.key === 'ArrowUp' ? to.before(li) : to.after(li); h.focus(); say(li); });
+  // the same move without a drag: click a handle to pick the row up, then click the row where it must go (WCAG 2.5.7)
+  const say = li => { $('#dnd-say').textContent = name(li) + ' moved to position ' + ([...dl.children].indexOf(li) + 1) + ' of ' + dl.children.length; };
+  let up = null; const pick = li => { if (up) { up.classList.remove('up'); up.querySelector('.h').setAttribute('aria-pressed', 'false'); } up = li; if (li) { li.classList.add('up'); li.querySelector('.h').setAttribute('aria-pressed', 'true'); $('#dnd-say').textContent = name(li) + ' picked up. Choose the new place.'; } };
+  dl.addEventListener('click', e => { const li = e.target.closest('li'), h = e.target.closest('.h'); if (!li) return; if (!up) { if (h) pick(li); return; } if (li === up) return pick(null);
+    const m = up, L = [...dl.children]; pick(null); L.indexOf(m) < L.indexOf(li) ? li.after(m) : li.before(m); m.querySelector('.h').focus(); say(m); });
+  dl.addEventListener('keydown', e => { if (e.key === 'Escape' && up) { e.preventDefault(); e.stopPropagation(); pick(null); } });
+  dl.addEventListener('dragstart', () => pick(null)); }
 
 // optimistic UI
 (() => { const f = $('#opt-f'), i = $('#opt-in'), l = $('#opt-l'), fail = $('#opt-fail'); if (!f) return;
@@ -89,6 +99,13 @@ on('#ntf-r', 'click', () => { $$('.s-ntf .nt.un').forEach(n => n.classList.remov
 
 // popover + copy
 on('#pop-b', 'click', e => { const p = $('#pop'); p.hidden = !p.hidden; e.currentTarget.setAttribute('aria-expanded', !p.hidden); });
+// Escape hides an open tooltip (focus stays) and closes the popover (focus goes back to its button)
+(() => { const s = $('.s-tip'); if (!s) return; const tips = $$('.tw', s), pop = $('#pop'), b = $('#pop-b');
+  document.addEventListener('keydown', e => { if (e.key !== 'Escape') return; const t = tips.filter(x => x.matches(':hover,:focus-within') && !x.classList.contains('esc'));
+    if (t.length) t.forEach(x => x.classList.add('esc')); else if (!pop.hidden && pop.parentNode.contains(document.activeElement)) { pop.hidden = true; b.setAttribute('aria-expanded', 'false'); b.focus(); } else return;
+    e.preventDefault(); e.stopPropagation(); }, true);
+  tips.forEach(x => ['mouseleave', 'focusout'].forEach(n => x.addEventListener(n, () => x.classList.remove('esc'))));
+})();
 on('.s-tip .cp2', 'click', e => { const t = e.currentTarget; try { navigator.clipboard && navigator.clipboard.writeText('https://docs.example.com/q4').catch(() => {}); } catch (_) {} t.textContent = 'Link copied ✓'; setTimeout(() => t.textContent = 'Copy link', 1500); });
 
 // pull to refresh
@@ -142,7 +159,7 @@ on('.s-tip .cp2', 'click', e => { const t = e.currentTarget; try { navigator.cli
 (() => { const bs = $$('#stars button'), t = $('#star-t'); if (!bs.length) return; let v = 0; const L = ['', 'Poor', 'Fair', 'Good', 'Very good', 'Excellent'];
   const paint = n => bs.forEach((b, i) => b.classList.toggle('on', i < n));
   bs.forEach((b, i) => { b.addEventListener('mouseenter', () => paint(i + 1)); b.addEventListener('focus', () => paint(i + 1));
-    b.addEventListener('click', () => { v = i + 1; paint(v); bs.forEach((x, j) => x.setAttribute('aria-pressed', j < v)); t.textContent = `You rated ${v} of 5 · ${L[v]}. Thanks!`; }); });
+    b.addEventListener('click', () => { v = i + 1; paint(v); bs.forEach((x, j) => x.setAttribute('aria-pressed', j === v - 1)); t.textContent = `You rated ${v} of 5 · ${L[v]}. Thanks!`; }); });
   $('#stars').addEventListener('mouseleave', () => paint(v));
 })();
 

@@ -9,7 +9,7 @@ Rows of items that scroll sideways, one row per category. They let people browse
 - **Good for:** Many items to browse by category: media, shops
 - **Watch out:** Content that needs side-by-side comparison
 - **Seen in:** Netflix, Prime Video, App Store, Spotify
-- **Browser support:** Works in all major browsers (Baseline Widely available). Browsers support every web feature that the site found in this code.
+- **Browser support:** scrollbar-width (since Dec 2024) is fine in current major browsers but not older ones (Baseline Newly available).
 
 ## Prompt for an AI assistant
 
@@ -19,7 +19,7 @@ What it is: Rows of items that scroll sideways, one row per category. They let p
 Good for: Many items to browse by category: media, shops.
 Watch out: Content that needs side-by-side comparison.
 Seen in: Netflix, Prime Video, App Store, Spotify
-Browser support: Works in all major browsers (Baseline Widely available). Browsers support every web feature that the site found in this code.
+Browser support: scrollbar-width (since Dec 2024) is fine in current major browsers but not older ones (Baseline Newly available).
 
 Requirements:
 1. Match my existing stack, components and design tokens. If I have none, use semantic HTML, CSS and a little vanilla JavaScript.
@@ -34,7 +34,7 @@ Use the kindofui reference code below for the look and behaviour. Adapt it to my
 
 ## Code
 
-Copy and adapt the code. The HTML and CSS apply only to this demo. They do not change the page that you paste them into.
+Copy and adapt the code. The CSS applies only to this demo. It does not change the page that you paste it into.
 
 ### HTML
 

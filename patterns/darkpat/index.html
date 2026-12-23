@@ -71,7 +71,7 @@ body{margin:0;background:var(--k-bg);color:var(--k-fg);font:400 16px/1.6 Figtree
 .s-dark-p .timer { background: #fef2f2; color: #b91c1c; border-radius: 6px; padding: 6px 10px; font-weight: 700; display: flex; justify-content: space-between; font-variant-numeric: tabular-nums; }
 .s-dark-p .row { display: flex; justify-content: space-between; border-bottom: 1px solid #f0f1f4; padding: 5px 0; }
 .s-dark-p .chk { display: flex; gap: 6px; align-items: center; }
-.s-dark-p .pay { background: #16a34a; color: #fff; border: 0; border-radius: 8px; padding: 9px; font-weight: 700; font-size: 13px; }
+.s-dark-p .pay { background: #15803d; color: #fff; border: 0; border-radius: 8px; padding: 9px; font-weight: 700; font-size: 13px; }
 .s-dark-p .shame { text-align: center; font-size: 10px; color: #9ca3af; text-decoration: underline; }
 .s-dark-p .flag { font: 700 9px var(--mono); color: #fff; background: #dc2626; border-radius: 3px; padding: 1px 5px; margin-left: 6px; vertical-align: middle; letter-spacing: .04em; }
 
@@ -85,6 +85,7 @@ body{margin:0;background:var(--k-bg);color:var(--k-fg);font:400 16px/1.6 Figtree
 <h1>Dark patterns</h1>
 <p class="k-lead">Tricks that push people into choices they didn't intend: fake timers, pre-ticked add-ons, fees that appear late, and guilt-trip opt-out links. Know them so you never ship them.</p>
 <div class="k-demo" role="group" aria-label="Live demo: Dark patterns">
+<!-- This code shows tricks to avoid, each with a label. Do not build them. -->
 <div class="stage s-dark-p">
     <div class="timer"><span>Offer ends in<span class="flag">FAKE URGENCY</span></span><span id="dp-t">04:59</span></div>
     <div class="row"><span>Flight DEL → BOM</span><b>₹5,480</b></div>
@@ -119,9 +120,12 @@ Requirements:
 6. Use realistic content instead of lorem ipsum. Do not add features that I did not ask for.
 7. Target browsers: use web features that are Baseline Widely available. If you use newer ones (see Browser support), add a fallback.
 
-Use the kindofui reference code below for the look and behaviour. Adapt it to my project. Do not paste it as is.</code></pre></div>
+Use the kindofui reference code below for the look and behaviour. Adapt it to my project. Do not paste it as is.
+
+Important: This code shows tricks to avoid, each with a label. Do not build them.</code></pre></div>
 <h2 class="k-h">Code</h2>
-<div class="k-code"><div class="k-ch"><h3>HTML</h3><button type="button" class="k-btn" data-k-copy aria-label="Copy HTML">Copy</button></div><pre tabindex="0" role="region" aria-label="HTML"><code>&lt;div class=&quot;stage s-dark-p&quot;&gt;
+<div class="k-code"><div class="k-ch"><h3>HTML</h3><button type="button" class="k-btn" data-k-copy aria-label="Copy HTML">Copy</button></div><pre tabindex="0" role="region" aria-label="HTML"><code>&lt;!-- This code shows tricks to avoid, each with a label. Do not build them. --&gt;
+&lt;div class=&quot;stage s-dark-p&quot;&gt;
     &lt;div class=&quot;timer&quot;&gt;&lt;span&gt;Offer ends in&lt;span class=&quot;flag&quot;&gt;FAKE URGENCY&lt;/span&gt;&lt;/span&gt;&lt;span id=&quot;dp-t&quot;&gt;04:59&lt;/span&gt;&lt;/div&gt;
     &lt;div class=&quot;row&quot;&gt;&lt;span&gt;Flight DEL → BOM&lt;/span&gt;&lt;b&gt;₹5,480&lt;/b&gt;&lt;/div&gt;
     &lt;label class=&quot;chk&quot; for=&quot;dp-ins&quot;&gt;&lt;input type=&quot;checkbox&quot; id=&quot;dp-ins&quot; checked=&quot;&quot;&gt; Add travel insurance ₹499&lt;span class=&quot;flag&quot;&gt;PRE-CHECKED&lt;/span&gt;&lt;/label&gt;
@@ -139,7 +143,7 @@ Use the kindofui reference code below for the look and behaviour. Adapt it to my
 .s-dark-p .timer { background: #fef2f2; color: #b91c1c; border-radius: 6px; padding: 6px 10px; font-weight: 700; display: flex; justify-content: space-between; font-variant-numeric: tabular-nums; }
 .s-dark-p .row { display: flex; justify-content: space-between; border-bottom: 1px solid #f0f1f4; padding: 5px 0; }
 .s-dark-p .chk { display: flex; gap: 6px; align-items: center; }
-.s-dark-p .pay { background: #16a34a; color: #fff; border: 0; border-radius: 8px; padding: 9px; font-weight: 700; font-size: 13px; }
+.s-dark-p .pay { background: #15803d; color: #fff; border: 0; border-radius: 8px; padding: 9px; font-weight: 700; font-size: 13px; }
 .s-dark-p .shame { text-align: center; font-size: 10px; color: #9ca3af; text-decoration: underline; }
 .s-dark-p .flag { font: 700 9px var(--mono); color: #fff; background: #dc2626; border-radius: 3px; padding: 1px 5px; margin-left: 6px; vertical-align: middle; letter-spacing: .04em; }</code></pre></div>
 <div class="k-code"><div class="k-ch"><h3>JavaScript</h3><button type="button" class="k-btn" data-k-copy aria-label="Copy JavaScript">Copy</button></div><pre tabindex="0" role="region" aria-label="JavaScript"><code>(() =&gt; {

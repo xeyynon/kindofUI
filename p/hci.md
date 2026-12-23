@@ -9,6 +9,7 @@ HCI studies how people perceive, think and act when they use computers. It turns
 - **Good for:** Reasons why users get stuck, and fixes based on evidence
 - **Watch out:** Principles used as rules without tests with real users
 - **Seen in:** Don Norman's "The Design of Everyday Things", Apple HIG and Material guidelines, usability labs and ACM SIGCHI research
+- **Before you copy:** This code shows different versions to compare. Build "After". "Before" shows the mistake: do not copy it.
 - **Browser support:** Works in all major browsers (Baseline Widely available). Browsers support every web feature that the site found in this code.
 
 ## Prompt for an AI assistant
@@ -29,13 +30,16 @@ Steps:
 
 The kindofui code below is a small working demo of the method.
 
+Important: This code shows different versions to compare. Build "After". "Before" shows the mistake: do not copy it.
+
 ## Code
 
-Copy and adapt the code. The HTML and CSS apply only to this demo. They do not change the page that you paste them into.
+Copy and adapt the code. Most of the CSS applies only to this demo. Your page shares these names: `:root`, `[hidden]`, `.vs2`, `@keyframes spin`. Before you paste the code, make sure that your page does not use them for something else.
 
 ### HTML
 
 ```html
+<!-- This code shows different versions to compare. Build "After". "Before" shows the mistake: do not copy it. -->
 <div class="stage s-hci" data-tabs="">
     <div class="tb" role="tablist" aria-label="HCI principles">
       <button type="button" class="on" data-tab="fb" role="tab" id="hci-t-fb" aria-controls="hci-p-fb" aria-selected="true">Feedback</button>
@@ -122,7 +126,7 @@ Copy and adapt the code. The HTML and CSS apply only to this demo. They do not c
   $$('[data-tabs]').forEach(g=>{
     const tabs=$$('[data-tab]',g),aria=!!$('[role=tablist]',g);
     const pick=(b,focus)=>{
-      tabs.forEach(x=>{const on=x===b;x.classList.toggle('on',on);if(aria){x.setAttribute('aria-selected',on);x.tabIndex=on?0:-1}});
+      tabs.forEach(x=>{const on=x===b;x.classList.toggle('on',on);if(aria){x.setAttribute('aria-selected',on);x.tabIndex=on?0:-1}else if(x.hasAttribute('aria-pressed'))x.setAttribute('aria-pressed',on)});
       $$('[data-panel]',g).forEach(p=>p.hidden=p.dataset.panel!==b.dataset.tab);
       if(focus)b.focus();
     };

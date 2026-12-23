@@ -74,11 +74,11 @@ body{margin:0;background:var(--k-bg);color:var(--k-fg);font:400 16px/1.6 Figtree
 .s-sf .sb input { flex: 1; min-width: 0; border: 0; outline: none; font: 13px var(--body); background: none; color: #1f2430; }
 .s-sf .sb:focus-within { border-color: #e8590c; box-shadow: 0 0 0 3px rgba(232,89,12,.15); }
 .s-sf .rc { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; justify-content: center; }
-.s-sf .rc small { color: #888; }
+.s-sf .rc small { color: #6e6e6e; }
 .s-sf .rc button { border: 1px solid #e3e6ec; background: #f7f8fa; border-radius: 999px; padding: 3px 10px; font-size: 11px; color: #1f2430; }
 .s-sf ul { list-style: none; margin: 0; padding: 0; width: 100%; display: grid; gap: 2px; }
 .s-sf li { padding: 5px 10px; border-radius: 6px; display: flex; justify-content: space-between; }
-.s-sf li span { color: #999; font-size: 10px; }
+.s-sf li span { color: #6e6e6e; font-size: 10px; }
 .s-sf li:hover { background: #f3f4f7; }
 
 </style>
@@ -144,11 +144,11 @@ Use the kindofui reference code below for the look and behaviour. Adapt it to my
 .s-sf .sb input { flex: 1; min-width: 0; border: 0; outline: none; font: 13px var(--body); background: none; color: #1f2430; }
 .s-sf .sb:focus-within { border-color: #e8590c; box-shadow: 0 0 0 3px rgba(232,89,12,.15); }
 .s-sf .rc { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; justify-content: center; }
-.s-sf .rc small { color: #888; }
+.s-sf .rc small { color: #6e6e6e; }
 .s-sf .rc button { border: 1px solid #e3e6ec; background: #f7f8fa; border-radius: 999px; padding: 3px 10px; font-size: 11px; color: #1f2430; }
 .s-sf ul { list-style: none; margin: 0; padding: 0; width: 100%; display: grid; gap: 2px; }
 .s-sf li { padding: 5px 10px; border-radius: 6px; display: flex; justify-content: space-between; }
-.s-sf li span { color: #999; font-size: 10px; }
+.s-sf li span { color: #6e6e6e; font-size: 10px; }
 .s-sf li:hover { background: #f3f4f7; }</code></pre></div>
 <div class="k-code"><div class="k-ch"><h3>JavaScript</h3><button type="button" class="k-btn" data-k-copy aria-label="Copy JavaScript">Copy</button></div><pre tabindex="0" role="region" aria-label="JavaScript"><code>(() =&gt; {
   const $ = (s, r = document) =&gt; r.querySelector(s), $$ = (s, r = document) =&gt; [...r.querySelectorAll(s)];
@@ -157,7 +157,7 @@ Use the kindofui reference code below for the look and behaviour. Adapt it to my
   (() =&gt; { const d = [['Paneer butter masala', 'Recipe'], ['Palak paneer', 'Recipe'], ['Paneer', 'Ingredient'], ['Pav bhaji', 'Recipe'], ['Poha', 'Recipe'], ['Masala chai', 'Recipe'], ['Chef Anita Rao', 'Chef'], ['Dal makhani', 'Recipe'], ['Dosa batter', 'Recipe'], ['Chef Rohan Iyer', 'Chef'], ['Peas', 'Ingredient'], ['Quick breakfast ideas', 'Collection']];
     const i = $('#sf-in'), ul = $('#sf-list'); if (!i) return;
     const r = () =&gt; { const q = i.value.trim().toLowerCase(); const f = q ? d.filter(x =&gt; x[0].toLowerCase().includes(q)).slice(0, 5) : d.slice(0, 4);
-      ul.innerHTML = (q ? '' : '&lt;li style=&quot;color:#999;font-size:10px&quot;&gt;Trending&lt;/li&gt;') + (f.length ? f.map(x =&gt; `&lt;li&gt;&lt;b style=&quot;font-weight:500&quot;&gt;${x[0]}&lt;/b&gt;&lt;span&gt;${x[1]}&lt;/span&gt;&lt;/li&gt;`).join('') : '&lt;li style=&quot;color:#999&quot;&gt;No results. Try &quot;paneer&quot; or &quot;chai&quot;.&lt;/li&gt;'); };
+      ul.innerHTML = (q ? '' : '&lt;li style=&quot;color:#6e6e6e;font-size:10px&quot;&gt;Trending&lt;/li&gt;') + (f.length ? f.map(x =&gt; `&lt;li&gt;&lt;b style=&quot;font-weight:500&quot;&gt;${x[0]}&lt;/b&gt;&lt;span&gt;${x[1]}&lt;/span&gt;&lt;/li&gt;`).join('') : '&lt;li style=&quot;color:#999&quot;&gt;No results. Try &quot;paneer&quot; or &quot;chai&quot;.&lt;/li&gt;'); };
     i.addEventListener('input', r); $$('.s-sf .rc button').forEach(b =&gt; b.addEventListener('click', () =&gt; { i.value = b.textContent; r(); i.focus(); })); r();
   })();
 })();</code></pre></div>
@@ -165,7 +165,7 @@ Use the kindofui reference code below for the look and behaviour. Adapt it to my
 <ul class="k-links">
 <li><a href="/patterns/stickynav">Top navbar (sticky header)</a><span>A horizontal menu at the top that stays pinned while the page scrolls under it.</span></li>
 <li><a href="/patterns/mega">Mega menu</a><span>A wide dropdown that shows many grouped links at once, often with a promo tile. Sites with lots of sections use it.</span></li>
-<li><a href="/patterns/hamburger">Hamburger menu</a><span>Three lines that open a hidden menu. This saves space on small screens.</span></li>
+<li><a href="/patterns/hamburger">Hamburger menu</a><span>Three lines that open a hidden menu. This saves space on small screens. Tab reaches each link, and Escape closes the menu.</span></li>
 <li><a href="/patterns/tabbar">Bottom tab bar</a><span>Three to five main sections pinned to the bottom of a phone screen, within easy reach of the thumb.</span></li>
 <li><a href="/patterns/sidebar">Sidebar / drawer</a><span>A vertical panel on the left that lists sections or channels. It is good when there are many destinations and a wide screen.</span></li>
 </ul>
@@ -181,7 +181,7 @@ Use the kindofui reference code below for the look and behaviour. Adapt it to my
   (() => { const d = [['Paneer butter masala', 'Recipe'], ['Palak paneer', 'Recipe'], ['Paneer', 'Ingredient'], ['Pav bhaji', 'Recipe'], ['Poha', 'Recipe'], ['Masala chai', 'Recipe'], ['Chef Anita Rao', 'Chef'], ['Dal makhani', 'Recipe'], ['Dosa batter', 'Recipe'], ['Chef Rohan Iyer', 'Chef'], ['Peas', 'Ingredient'], ['Quick breakfast ideas', 'Collection']];
     const i = $('#sf-in'), ul = $('#sf-list'); if (!i) return;
     const r = () => { const q = i.value.trim().toLowerCase(); const f = q ? d.filter(x => x[0].toLowerCase().includes(q)).slice(0, 5) : d.slice(0, 4);
-      ul.innerHTML = (q ? '' : '<li style="color:#999;font-size:10px">Trending</li>') + (f.length ? f.map(x => `<li><b style="font-weight:500">${x[0]}</b><span>${x[1]}</span></li>`).join('') : '<li style="color:#999">No results. Try "paneer" or "chai".</li>'); };
+      ul.innerHTML = (q ? '' : '<li style="color:#6e6e6e;font-size:10px">Trending</li>') + (f.length ? f.map(x => `<li><b style="font-weight:500">${x[0]}</b><span>${x[1]}</span></li>`).join('') : '<li style="color:#999">No results. Try "paneer" or "chai".</li>'); };
     i.addEventListener('input', r); $$('.s-sf .rc button').forEach(b => b.addEventListener('click', () => { i.value = b.textContent; r(); i.focus(); })); r();
   })();
 })();

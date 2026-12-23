@@ -9,7 +9,7 @@ Gestures such as swipe, drag, pinch, long-press and pull-to-refresh replace butt
 - **Good for:** Fast yes/no choices and list actions on touch
 - **Watch out:** Swipe as the only way to act, with no buttons
 - **Seen in:** Tinder, Bumble, iOS mail swipe actions, Google Photos pinch zoom
-- **Browser support:** Works in all major browsers (Baseline Widely available). Browsers support every web feature that the site found in this code.
+- **Browser support:** user-select is not in every major browser yet (web-features). Keep a fallback.
 
 ## Prompt for an AI assistant
 
@@ -19,7 +19,7 @@ What it is: Gestures such as swipe, drag, pinch, long-press and pull-to-refresh 
 Good for: Fast yes/no choices and list actions on touch.
 Watch out: Swipe as the only way to act, with no buttons.
 Seen in: Tinder, Bumble, iOS mail swipe actions, Google Photos pinch zoom
-Browser support: Works in all major browsers (Baseline Widely available). Browsers support every web feature that the site found in this code.
+Browser support: user-select is not in every major browser yet (web-features). Keep a fallback.
 
 Requirements:
 1. Match my existing stack, components and design tokens. If I have none, use semantic HTML, CSS and a little vanilla JavaScript.
@@ -34,7 +34,7 @@ Use the kindofui reference code below for the look and behaviour. Adapt it to my
 
 ## Code
 
-Copy and adapt the code. The HTML and CSS apply only to this demo. They do not change the page that you paste them into.
+Copy and adapt the code. Most of the CSS applies only to this demo. Your page shares these names: `:root`. Before you paste the code, make sure that your page does not use them for something else.
 
 ### HTML
 
@@ -58,7 +58,7 @@ Copy and adapt the code. The HTML and CSS apply only to this demo. They do not c
 .stage.s-skeu,.stage.s-fs,.stage.s-swipe,.stage.s-voice,.stage.s-cb { --ring: var(--accent); }
 .s-swipe { background: linear-gradient(#fff1f2,#ffe4e6); display: grid; place-items: center; }
 .s-swipe .deck { position: relative; width: 170px; height: 210px; }
-.s-swipe .sc { position: absolute; inset: 0; border-radius: 16px; box-shadow: 0 8px 20px rgba(0,0,0,.18); display: flex; flex-direction: column; justify-content: flex-end; padding: 12px; color: #fff; font: 700 16px var(--body); touch-action: pan-y; user-select: none; cursor: grab; transition: transform .3s; }
+.s-swipe .sc { position: absolute; inset: 0; border-radius: 16px; box-shadow: 0 8px 20px rgba(0,0,0,.18); display: flex; flex-direction: column; justify-content: flex-end; padding: 12px; color: #fff; font: 700 16px var(--body); touch-action: pan-y; -webkit-user-select: none; user-select: none; cursor: grab; transition: transform .3s; }
 .s-swipe .sc small { font-weight: 500; font-size: 11px; opacity: .9; }
 .s-swipe .sc.drag { transition: none; cursor: grabbing; }
 .s-swipe .acts { position: absolute; bottom: 10px; left: 0; right: 0; display: flex; justify-content: center; gap: 14px; }

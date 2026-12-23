@@ -34,7 +34,7 @@ Use the kindofui reference code below for the look and behaviour. Adapt it to my
 
 ## Code
 
-Copy and adapt the code. The HTML and CSS apply only to this demo. They do not change the page that you paste them into.
+Copy and adapt the code. The CSS applies only to this demo. It does not change the page that you paste it into.
 
 ### HTML
 
@@ -62,7 +62,7 @@ Copy and adapt the code. The HTML and CSS apply only to this demo. They do not c
 .s-empty .e { display: grid; justify-items: center; align-content: center; text-align: center; gap: 8px; padding: 14px; border-right: 1px solid #eef0f3; }
 .s-empty .e svg { width: 90px; height: 70px; }
 .s-empty .e b { font-size: 14px; }
-.s-empty .e span { color: #777; font-size: 11px; }
+.s-empty .e span { color: #6e6e6e; font-size: 11px; }
 .s-empty .e button { border: 0; background: #3557e0; color: #fff; border-radius: 6px; padding: 6px 12px; font-weight: 600; }
 .s-empty .o { position: relative; background: #f3f4f7; padding: 12px; }
 .s-empty .o .tgt { position: absolute; left: 18px; top: 24px; border: 0; background: #3557e0; color: #fff; border-radius: 6px; padding: 6px 10px; font-size: 11px; box-shadow: 0 0 0 4px rgba(53,87,224,.25),0 0 0 9999px rgba(15,23,42,.35); }

@@ -9,6 +9,7 @@ People think good-looking designs are easier to use. Both forms do the same job.
 - **Good for:** More trust and patience through polish
 - **Watch out:** Polish that hides real usability problems
 - **Based on:** Kurosu and Kashimura, 1995, Apparent usability vs. inherent usability (CHI 95)
+- **Before you copy:** This code shows different versions to compare. Build "Polished". "Unpolished" shows the mistake: do not copy it.
 - **Browser support:** Works in all major browsers (Baseline Widely available). Browsers support every web feature that the site found in this code.
 
 ## Prompt for an AI assistant
@@ -29,13 +30,16 @@ For each screen or component I share:
 
 The kindofui code below is a small working demo of the law.
 
+Important: This code shows different versions to compare. Build "Polished". "Unpolished" shows the mistake: do not copy it.
+
 ## Code
 
-Copy and adapt the code. The HTML and CSS apply only to this demo. They do not change the page that you paste them into.
+Copy and adapt the code. Most of the CSS applies only to this demo. Your page shares these names: `:root`, `.vs2`. Before you paste the code, make sure that your page does not use them for something else.
 
 ### HTML
 
 ```html
+<!-- This code shows different versions to compare. Build "Polished". "Unpolished" shows the mistake: do not copy it. -->
 <div class="stage s-aes"><div class="vs2">
     <div><span class="lb2 b">Unpolished</span><div class="ug"><span>NAME:</span><input id="aes-1" aria-label="Name (unpolished form)"><span>E-MAIL ADDR:</span><input id="aes-2" aria-label="Email (unpolished form)"><button>SUBMIT FORM</button></div></div>
     <div><span class="lb2 g">Polished</span><div class="pf"><label for="aes-3">Name</label><input id="aes-3" placeholder="Aditi Rao"><label for="aes-4">Email</label><input id="aes-4" placeholder="you@example.com"><button>Join the waitlist</button></div></div>
@@ -64,7 +68,7 @@ Copy and adapt the code. The HTML and CSS apply only to this demo. They do not c
 .s-aes .pf { display: grid; gap: 4px; background: #fff; border-radius: 10px; padding: 10px; box-shadow: 0 4px 14px rgba(0,0,0,.06); }
 .s-aes .pf label { font-weight: 600; font-size: 10.5px; }
 .s-aes .pf input { border: 1px solid #d6dae1; border-radius: 6px; padding: 5px 7px; font: 11px var(--body); min-width: 0; color: #1f2430; }
-.s-aes .pf button { margin-top: 4px; border: 0; background: #16a34a; color: #fff; border-radius: 6px; padding: 7px; font-weight: 600; }
+.s-aes .pf button { margin-top: 4px; border: 0; background: #15803d; color: #fff; border-radius: 6px; padding: 7px; font-weight: 600; }
 ```
 
 No JavaScript needed.

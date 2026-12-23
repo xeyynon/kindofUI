@@ -14,7 +14,7 @@ Read these files. Do not scrape the page. Every pattern has its own Markdown pag
 ## Components and UX patterns
 
 - [Microinteractions](https://kindofui.vercel.app/p/micro.md): Small animations that confirm an action happened: a heart that pops, a switch that slides, a button that says "Copied".
-- [Skeleton loading](https://kindofui.vercel.app/p/skeleton.md): Grey shimmering shapes show where content will be while it loads, so the page feels faster and doesn't jump.
+- [Skeleton loading](https://kindofui.vercel.app/p/skeleton.md): Grey shimmering shapes show where content will be while it loads, so people see the layout early and the page doesn't jump.
 - [Last known value (stale-while-revalidate)](https://kindofui.vercel.app/p/lastknown.md): While fresh data loads, keep the data from last time on screen.
 - [Delayed spinner (no flash of loading)](https://kindofui.vercel.app/p/delayspin.md): Fast requests show no loader at all.
 - [Reserve space (no layout shift)](https://kindofui.vercel.app/p/reserve.md): Give images, ads, banners and anything that loads late a fixed slot, so the page never jumps.

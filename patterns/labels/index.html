@@ -94,6 +94,7 @@ body{margin:0;background:var(--k-bg);color:var(--k-fg);font:400 16px/1.6 Figtree
 <h1>Label placement</h1>
 <p class="k-lead">Three common places for a field's name are a placeholder, a floating label and a label above the field. A placeholder disappears as soon as there is text, so people can't check filled and autofilled forms. A floating label stays but is tiny. A label above the field is always readable.</p>
 <div class="k-demo" role="group" aria-label="Live demo: Label placement">
+<!-- This code shows different versions to compare. Build "Above the field". "Placeholder only" shows the mistake: do not copy it. -->
 <div class="stage s-lbl">
     <div class="seg" role="group" aria-label="Label style"><button type="button" aria-pressed="true" data-m="ph">Placeholder only</button><button type="button" aria-pressed="false" data-m="fl">Floating</button><button type="button" aria-pressed="false" data-m="top">Above the field</button></div>
     <div class="frm"></div>
@@ -124,9 +125,12 @@ Requirements:
 6. Use realistic content instead of lorem ipsum. Do not add features that I did not ask for.
 7. Target browsers: use web features that are Baseline Widely available. If you use newer ones (see Browser support), add a fallback.
 
-Use the kindofui reference code below for the look and behaviour. Adapt it to my project. Do not paste it as is.</code></pre></div>
+Use the kindofui reference code below for the look and behaviour. Adapt it to my project. Do not paste it as is.
+
+Important: This code shows different versions to compare. Build &quot;Above the field&quot;. &quot;Placeholder only&quot; shows the mistake: do not copy it.</code></pre></div>
 <h2 class="k-h">Code</h2>
-<div class="k-code"><div class="k-ch"><h3>HTML</h3><button type="button" class="k-btn" data-k-copy aria-label="Copy HTML">Copy</button></div><pre tabindex="0" role="region" aria-label="HTML"><code>&lt;div class=&quot;stage s-lbl&quot;&gt;
+<div class="k-code"><div class="k-ch"><h3>HTML</h3><button type="button" class="k-btn" data-k-copy aria-label="Copy HTML">Copy</button></div><pre tabindex="0" role="region" aria-label="HTML"><code>&lt;!-- This code shows different versions to compare. Build &quot;Above the field&quot;. &quot;Placeholder only&quot; shows the mistake: do not copy it. --&gt;
+&lt;div class=&quot;stage s-lbl&quot;&gt;
     &lt;div class=&quot;seg&quot; role=&quot;group&quot; aria-label=&quot;Label style&quot;&gt;&lt;button type=&quot;button&quot; aria-pressed=&quot;true&quot; data-m=&quot;ph&quot;&gt;Placeholder only&lt;/button&gt;&lt;button type=&quot;button&quot; aria-pressed=&quot;false&quot; data-m=&quot;fl&quot;&gt;Floating&lt;/button&gt;&lt;button type=&quot;button&quot; aria-pressed=&quot;false&quot; data-m=&quot;top&quot;&gt;Above the field&lt;/button&gt;&lt;/div&gt;
     &lt;div class=&quot;frm&quot;&gt;&lt;/div&gt;
   &lt;/div&gt;</code></pre></div>

@@ -36,7 +36,7 @@ Use the kindofui reference code below for the look and behaviour. Adapt it to my
 
 ## Code
 
-Copy and adapt the code. The HTML and CSS apply only to this demo. They do not change the page that you paste them into.
+Copy and adapt the code. Most of the CSS applies only to this demo. Your page shares these names: `:root`, `[hidden]`. Before you paste the code, make sure that your page does not use them for something else.
 
 ### HTML
 
@@ -57,6 +57,7 @@ Copy and adapt the code. The HTML and CSS apply only to this demo. They do not c
 .s-bub, .s-bub *, .s-bub *::before, .s-bub *::after { box-sizing: border-box; }
 .s-bub { position: relative; height: 290px; border-bottom: 1px solid transparent; overflow: hidden; font: 15px/1.55 system-ui, sans-serif; color: #1f2430; color-scheme: light; }
 .s-bub button { font: inherit; cursor: pointer; }
+[hidden] { display: none !important; }
 .s-bub { background: #fff; color: #1f2430; padding: 78px 22px 0; font-size: 16px; line-height: 1.7; }
 .s-bub .doc { outline-offset: 6px; border-radius: 4px; }
 .s-bub .sel { background: #bcd3fb; }

@@ -67,14 +67,19 @@ body{margin:0;background:var(--k-bg);color:var(--k-fg);font:400 16px/1.6 Figtree
 .s-mega, .s-mega *, .s-mega *::before, .s-mega *::after { box-sizing: border-box; }
 .s-mega { position: relative; height: 290px; border-bottom: 1px solid transparent; overflow: hidden; font: 15px/1.55 system-ui, sans-serif; color: #1f2430; color-scheme: light; }
 .s-mega button { font: inherit; cursor: pointer; }
+[hidden] { display: none !important; }
 .s-mega { background: #f6f7f9; font-size: 12px; color: #1f2430; }
 .s-mega .nv { background: #fff; display: flex; gap: 16px; align-items: center; padding: 10px 14px; border-bottom: 1px solid #e5e7eb; }
 .s-mega .nv b { font-family: var(--display); margin-right: 6px; }
-.s-mega .nv span.on { color: #3557e0; font-weight: 600; }
+.s-mega .nv button { border: 0; background: none; padding: 0; color: #3557e0; font-weight: 600; }
+.s-mega a { color: inherit; text-decoration: none; }
+.s-mega a:hover { text-decoration: underline; }
+.s-mega .promo a { font-size: 11px; }
 .s-mega .panel { margin: 0 10px; background: #fff; border: 1px solid #e5e7eb; border-top: 0; border-radius: 0 0 10px 10px; box-shadow: 0 14px 30px rgba(0,0,0,.08); display: grid; grid-template-columns: repeat(3,1fr); gap: 12px; padding: 14px; }
-.s-mega .panel h5 { margin: 0 0 6px; font: 700 10px var(--body); letter-spacing: .1em; text-transform: uppercase; color: #888; }
+.s-mega .panel h5 { margin: 0 0 6px; font: 700 10px var(--body); letter-spacing: .1em; text-transform: uppercase; color: #6e6e6e; }
 .s-mega .panel ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 5px; }
 .s-mega .promo { background: linear-gradient(150deg,#3557e0,#7c3aed); color: #fff; border-radius: 8px; padding: 10px; display: flex; flex-direction: column; justify-content: space-between; }
+
 </style>
 </head>
 <body>
@@ -83,14 +88,14 @@ body{margin:0;background:var(--k-bg);color:var(--k-fg);font:400 16px/1.6 Figtree
 <main>
 <p class="k-sec">Navigation</p>
 <h1>Mega menu</h1>
-<p class="k-lead">A wide dropdown that shows many grouped links at once, often with a promo tile. Sites with lots of sections use it.</p>
+<p class="k-lead">A wide dropdown that shows many grouped links at once, often with a promo tile. Sites with lots of sections use it. Tab reaches each link, and Escape closes the panel.</p>
 <div class="k-demo" role="group" aria-label="Live demo: Mega menu">
 <div class="stage s-mega">
-    <div class="nv"><b>Studio</b><span class="on">Products ▾</span><span>Solutions</span><span>Pricing</span></div>
-    <div class="panel">
-      <div><h5 role="none">Create</h5><ul><li>Photo editor</li><li>Video editor</li><li>Illustration</li><li>3D</li></ul></div>
-      <div><h5 role="none">Share</h5><ul><li>Portfolio</li><li>Stock</li><li>Fonts</li><li>Libraries</li></ul></div>
-      <div class="promo"><b>New: AI fill</b><span style="font-size:11px">Remove objects in one click →</span></div>
+    <div class="nv"><b>Studio</b><button type="button" class="on" id="mg-btn" aria-expanded="true" aria-controls="mg-p">Products ▾</button><a href="#mega">Solutions</a><a href="#mega">Pricing</a></div>
+    <div class="panel" id="mg-p">
+      <div><h5 role="none">Create</h5><ul><li><a href="#mega">Photo editor</a></li><li><a href="#mega">Video editor</a></li><li><a href="#mega">Illustration</a></li><li><a href="#mega">3D</a></li></ul></div>
+      <div><h5 role="none">Share</h5><ul><li><a href="#mega">Portfolio</a></li><li><a href="#mega">Stock</a></li><li><a href="#mega">Fonts</a></li><li><a href="#mega">Libraries</a></li></ul></div>
+      <div class="promo"><b>New: AI fill</b><a href="#mega">Remove objects in one click →</a></div>
     </div>
   </div>
 
@@ -104,7 +109,7 @@ body{margin:0;background:var(--k-bg);color:var(--k-fg);font:400 16px/1.6 Figtree
 <h2 class="k-h">Prompt for an AI assistant</h2>
 <div class="k-code"><div class="k-ch"><h3>Prompt</h3><button type="button" class="k-btn" data-k-copy aria-label="Copy Prompt">Copy</button></div><pre tabindex="0" role="region" aria-label="Prompt" class="k-wrap"><code>Build this navigation pattern for my app: Mega menu.
 
-What it is: A wide dropdown that shows many grouped links at once, often with a promo tile. Sites with lots of sections use it.
+What it is: A wide dropdown that shows many grouped links at once, often with a promo tile. Sites with lots of sections use it. Tab reaches each link, and Escape closes the panel.
 Good for: Large sites with many categories.
 Watch out: Small sites, where a simple menu is faster.
 Seen in: Amazon, Adobe, Microsoft, big retail sites
@@ -122,11 +127,11 @@ Requirements:
 Use the kindofui reference code below for the look and behaviour. Adapt it to my project. Do not paste it as is.</code></pre></div>
 <h2 class="k-h">Code</h2>
 <div class="k-code"><div class="k-ch"><h3>HTML</h3><button type="button" class="k-btn" data-k-copy aria-label="Copy HTML">Copy</button></div><pre tabindex="0" role="region" aria-label="HTML"><code>&lt;div class=&quot;stage s-mega&quot;&gt;
-    &lt;div class=&quot;nv&quot;&gt;&lt;b&gt;Studio&lt;/b&gt;&lt;span class=&quot;on&quot;&gt;Products ▾&lt;/span&gt;&lt;span&gt;Solutions&lt;/span&gt;&lt;span&gt;Pricing&lt;/span&gt;&lt;/div&gt;
-    &lt;div class=&quot;panel&quot;&gt;
-      &lt;div&gt;&lt;h5 role=&quot;none&quot;&gt;Create&lt;/h5&gt;&lt;ul&gt;&lt;li&gt;Photo editor&lt;/li&gt;&lt;li&gt;Video editor&lt;/li&gt;&lt;li&gt;Illustration&lt;/li&gt;&lt;li&gt;3D&lt;/li&gt;&lt;/ul&gt;&lt;/div&gt;
-      &lt;div&gt;&lt;h5 role=&quot;none&quot;&gt;Share&lt;/h5&gt;&lt;ul&gt;&lt;li&gt;Portfolio&lt;/li&gt;&lt;li&gt;Stock&lt;/li&gt;&lt;li&gt;Fonts&lt;/li&gt;&lt;li&gt;Libraries&lt;/li&gt;&lt;/ul&gt;&lt;/div&gt;
-      &lt;div class=&quot;promo&quot;&gt;&lt;b&gt;New: AI fill&lt;/b&gt;&lt;span style=&quot;font-size:11px&quot;&gt;Remove objects in one click →&lt;/span&gt;&lt;/div&gt;
+    &lt;div class=&quot;nv&quot;&gt;&lt;b&gt;Studio&lt;/b&gt;&lt;button type=&quot;button&quot; class=&quot;on&quot; id=&quot;mg-btn&quot; aria-expanded=&quot;true&quot; aria-controls=&quot;mg-p&quot;&gt;Products ▾&lt;/button&gt;&lt;a href=&quot;#mega&quot;&gt;Solutions&lt;/a&gt;&lt;a href=&quot;#mega&quot;&gt;Pricing&lt;/a&gt;&lt;/div&gt;
+    &lt;div class=&quot;panel&quot; id=&quot;mg-p&quot;&gt;
+      &lt;div&gt;&lt;h5 role=&quot;none&quot;&gt;Create&lt;/h5&gt;&lt;ul&gt;&lt;li&gt;&lt;a href=&quot;#mega&quot;&gt;Photo editor&lt;/a&gt;&lt;/li&gt;&lt;li&gt;&lt;a href=&quot;#mega&quot;&gt;Video editor&lt;/a&gt;&lt;/li&gt;&lt;li&gt;&lt;a href=&quot;#mega&quot;&gt;Illustration&lt;/a&gt;&lt;/li&gt;&lt;li&gt;&lt;a href=&quot;#mega&quot;&gt;3D&lt;/a&gt;&lt;/li&gt;&lt;/ul&gt;&lt;/div&gt;
+      &lt;div&gt;&lt;h5 role=&quot;none&quot;&gt;Share&lt;/h5&gt;&lt;ul&gt;&lt;li&gt;&lt;a href=&quot;#mega&quot;&gt;Portfolio&lt;/a&gt;&lt;/li&gt;&lt;li&gt;&lt;a href=&quot;#mega&quot;&gt;Stock&lt;/a&gt;&lt;/li&gt;&lt;li&gt;&lt;a href=&quot;#mega&quot;&gt;Fonts&lt;/a&gt;&lt;/li&gt;&lt;li&gt;&lt;a href=&quot;#mega&quot;&gt;Libraries&lt;/a&gt;&lt;/li&gt;&lt;/ul&gt;&lt;/div&gt;
+      &lt;div class=&quot;promo&quot;&gt;&lt;b&gt;New: AI fill&lt;/b&gt;&lt;a href=&quot;#mega&quot;&gt;Remove objects in one click →&lt;/a&gt;&lt;/div&gt;
     &lt;/div&gt;
   &lt;/div&gt;</code></pre></div>
 <div class="k-code"><div class="k-ch"><h3>CSS</h3><button type="button" class="k-btn" data-k-copy aria-label="Copy CSS">Copy</button></div><pre tabindex="0" role="region" aria-label="CSS"><code>:root { --display: &quot;Bricolage Grotesque&quot;,system-ui,sans-serif; --body: &quot;Figtree&quot;,system-ui,sans-serif; }
@@ -135,26 +140,54 @@ Use the kindofui reference code below for the look and behaviour. Adapt it to my
 .s-mega, .s-mega *, .s-mega *::before, .s-mega *::after { box-sizing: border-box; }
 .s-mega { position: relative; height: 290px; border-bottom: 1px solid transparent; overflow: hidden; font: 15px/1.55 system-ui, sans-serif; color: #1f2430; color-scheme: light; }
 .s-mega button { font: inherit; cursor: pointer; }
+[hidden] { display: none !important; }
 .s-mega { background: #f6f7f9; font-size: 12px; color: #1f2430; }
 .s-mega .nv { background: #fff; display: flex; gap: 16px; align-items: center; padding: 10px 14px; border-bottom: 1px solid #e5e7eb; }
 .s-mega .nv b { font-family: var(--display); margin-right: 6px; }
-.s-mega .nv span.on { color: #3557e0; font-weight: 600; }
+.s-mega .nv button { border: 0; background: none; padding: 0; color: #3557e0; font-weight: 600; }
+.s-mega a { color: inherit; text-decoration: none; }
+.s-mega a:hover { text-decoration: underline; }
+.s-mega .promo a { font-size: 11px; }
 .s-mega .panel { margin: 0 10px; background: #fff; border: 1px solid #e5e7eb; border-top: 0; border-radius: 0 0 10px 10px; box-shadow: 0 14px 30px rgba(0,0,0,.08); display: grid; grid-template-columns: repeat(3,1fr); gap: 12px; padding: 14px; }
-.s-mega .panel h5 { margin: 0 0 6px; font: 700 10px var(--body); letter-spacing: .1em; text-transform: uppercase; color: #888; }
+.s-mega .panel h5 { margin: 0 0 6px; font: 700 10px var(--body); letter-spacing: .1em; text-transform: uppercase; color: #6e6e6e; }
 .s-mega .panel ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 5px; }
 .s-mega .promo { background: linear-gradient(150deg,#3557e0,#7c3aed); color: #fff; border-radius: 8px; padding: 10px; display: flex; flex-direction: column; justify-content: space-between; }</code></pre></div>
+<div class="k-code"><div class="k-ch"><h3>JavaScript</h3><button type="button" class="k-btn" data-k-copy aria-label="Copy JavaScript">Copy</button></div><pre tabindex="0" role="region" aria-label="JavaScript"><code>(() =&gt; {
+  const $ = (s, r = document) =&gt; r.querySelector(s), $$ = (s, r = document) =&gt; [...r.querySelectorAll(s)];
+
+  // mega menu: a button shows and hides the panel; the entries are links, so Tab reaches each one; Escape closes it
+  (() =&gt; { const b = $('#mg-btn'), p = $('#mg-p'); if (!b) return;
+    const open = (v, back) =&gt; { p.hidden = !v; b.setAttribute('aria-expanded', v); if (back) b.focus(); };
+    b.addEventListener('click', () =&gt; open(p.hidden));
+    $('.s-mega').addEventListener('keydown', e =&gt; { if (e.key === 'Escape' &amp;&amp; !p.hidden) { e.preventDefault(); e.stopPropagation(); open(false, true); } });
+    $$('.s-mega a').forEach(a =&gt; a.addEventListener('click', e =&gt; { e.preventDefault(); if (p.contains(a)) open(false, true); }));   // demo links go nowhere
+  })();
+})();</code></pre></div>
 <h2 class="k-h">More in Navigation</h2>
 <ul class="k-links">
-<li><a href="/patterns/hamburger">Hamburger menu</a><span>Three lines that open a hidden menu. This saves space on small screens.</span></li>
+<li><a href="/patterns/hamburger">Hamburger menu</a><span>Three lines that open a hidden menu. This saves space on small screens. Tab reaches each link, and Escape closes the menu.</span></li>
 <li><a href="/patterns/tabbar">Bottom tab bar</a><span>Three to five main sections pinned to the bottom of a phone screen, within easy reach of the thumb.</span></li>
 <li><a href="/patterns/sidebar">Sidebar / drawer</a><span>A vertical panel on the left that lists sections or channels. It is good when there are many destinations and a wide screen.</span></li>
-<li><a href="/patterns/cmdk">Command palette</a><span>A search box where you type to run any action. It is fast for power users.</span></li>
+<li><a href="/patterns/cmdk">Command palette</a><span>A search box where you type to run any action. It is fast for power users. The arrow keys choose a command, and Enter runs it.</span></li>
 <li><a href="/patterns/crumbs">Breadcrumbs</a><span>A trail that shows where you are in a hierarchy and lets you return to a higher level. Two common styles are slash and chevron.</span></li>
 </ul>
 </main>
 <footer class="k-foot"><a href="/#mega">See this pattern in the full library</a></footer>
 <div id="k-say" role="status" style="position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)"></div>
 </div>
+<script>
+(() => {
+  const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
+
+  // mega menu: a button shows and hides the panel; the entries are links, so Tab reaches each one; Escape closes it
+  (() => { const b = $('#mg-btn'), p = $('#mg-p'); if (!b) return;
+    const open = (v, back) => { p.hidden = !v; b.setAttribute('aria-expanded', v); if (back) b.focus(); };
+    b.addEventListener('click', () => open(p.hidden));
+    $('.s-mega').addEventListener('keydown', e => { if (e.key === 'Escape' && !p.hidden) { e.preventDefault(); e.stopPropagation(); open(false, true); } });
+    $$('.s-mega a').forEach(a => a.addEventListener('click', e => { e.preventDefault(); if (p.contains(a)) open(false, true); }));   // demo links go nowhere
+  })();
+})();
+</script>
 <script>
 (() => {
   const say = document.getElementById('k-say');

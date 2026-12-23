@@ -90,6 +90,7 @@ body{margin:0;background:var(--k-bg);color:var(--k-fg);font:400 16px/1.6 Figtree
 <h1>Hick's law</h1>
 <p class="k-lead">The more choices people see at once, the longer they can take to decide. Group options into clear categories.</p>
 <div class="k-demo" role="group" aria-label="Live demo: Hick's law">
+<!-- This code shows different versions to compare. Build "Grouped into 4". "16 choices at once" shows the mistake: do not copy it. -->
 <div class="stage s-hick"><div class="vs2">
     <div><span class="lb2 b">16 choices at once</span><div class="m16"><span>Overview</span><span>Invoices</span><span>Payments</span><span>Taxes</span><span>Members</span><span>Roles</span><span>Invites</span><span>Audit log</span><span>Sales</span><span>Traffic</span><span>Exports</span><span>Profile</span><span>Security</span><span>Plan</span><span>API keys</span><span>Integrations</span></div></div>
     <div><span class="lb2 g">Grouped into 4</span><div class="m4"><details open=""><summary>Billing</summary><span>Invoices</span><span>Payments</span><span>Taxes</span></details><details><summary>Team</summary><span>Members</span><span>Roles</span><span>Invites</span></details><details><summary>Reports</summary><span>Sales</span><span>Traffic</span><span>Exports</span></details><details><summary>Settings</summary><span>Profile</span><span>Security</span><span>API keys</span></details></div></div>
@@ -119,9 +120,12 @@ For each screen or component I share:
 3. When I tell you, apply the fixes in code. Keep my existing styles.
 4. Tell me how to check the result, for example with a quick user test or a measurement.
 
-The kindofui code below is a small working demo of the law.</code></pre></div>
+The kindofui code below is a small working demo of the law.
+
+Important: This code shows different versions to compare. Build &quot;Grouped into 4&quot;. &quot;16 choices at once&quot; shows the mistake: do not copy it.</code></pre></div>
 <h2 class="k-h">Code</h2>
-<div class="k-code"><div class="k-ch"><h3>HTML</h3><button type="button" class="k-btn" data-k-copy aria-label="Copy HTML">Copy</button></div><pre tabindex="0" role="region" aria-label="HTML"><code>&lt;div class=&quot;stage s-hick&quot;&gt;&lt;div class=&quot;vs2&quot;&gt;
+<div class="k-code"><div class="k-ch"><h3>HTML</h3><button type="button" class="k-btn" data-k-copy aria-label="Copy HTML">Copy</button></div><pre tabindex="0" role="region" aria-label="HTML"><code>&lt;!-- This code shows different versions to compare. Build &quot;Grouped into 4&quot;. &quot;16 choices at once&quot; shows the mistake: do not copy it. --&gt;
+&lt;div class=&quot;stage s-hick&quot;&gt;&lt;div class=&quot;vs2&quot;&gt;
     &lt;div&gt;&lt;span class=&quot;lb2 b&quot;&gt;16 choices at once&lt;/span&gt;&lt;div class=&quot;m16&quot;&gt;&lt;span&gt;Overview&lt;/span&gt;&lt;span&gt;Invoices&lt;/span&gt;&lt;span&gt;Payments&lt;/span&gt;&lt;span&gt;Taxes&lt;/span&gt;&lt;span&gt;Members&lt;/span&gt;&lt;span&gt;Roles&lt;/span&gt;&lt;span&gt;Invites&lt;/span&gt;&lt;span&gt;Audit log&lt;/span&gt;&lt;span&gt;Sales&lt;/span&gt;&lt;span&gt;Traffic&lt;/span&gt;&lt;span&gt;Exports&lt;/span&gt;&lt;span&gt;Profile&lt;/span&gt;&lt;span&gt;Security&lt;/span&gt;&lt;span&gt;Plan&lt;/span&gt;&lt;span&gt;API keys&lt;/span&gt;&lt;span&gt;Integrations&lt;/span&gt;&lt;/div&gt;&lt;/div&gt;
     &lt;div&gt;&lt;span class=&quot;lb2 g&quot;&gt;Grouped into 4&lt;/span&gt;&lt;div class=&quot;m4&quot;&gt;&lt;details open=&quot;&quot;&gt;&lt;summary&gt;Billing&lt;/summary&gt;&lt;span&gt;Invoices&lt;/span&gt;&lt;span&gt;Payments&lt;/span&gt;&lt;span&gt;Taxes&lt;/span&gt;&lt;/details&gt;&lt;details&gt;&lt;summary&gt;Team&lt;/summary&gt;&lt;span&gt;Members&lt;/span&gt;&lt;span&gt;Roles&lt;/span&gt;&lt;span&gt;Invites&lt;/span&gt;&lt;/details&gt;&lt;details&gt;&lt;summary&gt;Reports&lt;/summary&gt;&lt;span&gt;Sales&lt;/span&gt;&lt;span&gt;Traffic&lt;/span&gt;&lt;span&gt;Exports&lt;/span&gt;&lt;/details&gt;&lt;details&gt;&lt;summary&gt;Settings&lt;/summary&gt;&lt;span&gt;Profile&lt;/span&gt;&lt;span&gt;Security&lt;/span&gt;&lt;span&gt;API keys&lt;/span&gt;&lt;/details&gt;&lt;/div&gt;&lt;/div&gt;
   &lt;/div&gt;&lt;/div&gt;</code></pre></div>

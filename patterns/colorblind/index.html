@@ -98,6 +98,7 @@ body{margin:0;background:var(--k-bg);color:var(--k-fg);font:400 16px/1.6 Figtree
 <h1>Color-blind safe design</h1>
 <p class="k-lead">About 1 in 12 men of Northern European descent has red-green color blindness. Never use color alone. Add labels, patterns or icons.</p>
 <div class="k-demo" role="group" aria-label="Live demo: Color-blind safe design">
+<!-- This code shows different versions to compare. Build "Blue vs orange + labels". "Red vs green only" shows the mistake: do not copy it. -->
 <div class="stage s-cb"><div class="vs2">
     <div><span class="lb2 b">Red vs green only</span><div class="ch rg"><i style="height:70%"></i><i style="height:45%"></i><i style="height:85%"></i><i style="height:55%"></i></div><small>Profit / loss by color only</small></div>
     <div><span class="lb2 g">Blue vs orange + labels</span><div class="ch bo"><i style="height:70%"><em>+70</em></i><i style="height:45%"><em>−45</em></i><i style="height:85%"><em>+85</em></i><i style="height:55%"><em>−55</em></i></div><small>Color, pattern and labels</small></div>
@@ -125,9 +126,12 @@ Steps:
 3. Follow WCAG 2.2 AA. For each fix, say which success criterion it covers.
 4. Tell me how to test it myself: keyboard only, a screen reader, 200% zoom and reduced motion.
 
-The kindofui code below is a small working demo of the practice.</code></pre></div>
+The kindofui code below is a small working demo of the practice.
+
+Important: This code shows different versions to compare. Build &quot;Blue vs orange + labels&quot;. &quot;Red vs green only&quot; shows the mistake: do not copy it.</code></pre></div>
 <h2 class="k-h">Code</h2>
-<div class="k-code"><div class="k-ch"><h3>HTML</h3><button type="button" class="k-btn" data-k-copy aria-label="Copy HTML">Copy</button></div><pre tabindex="0" role="region" aria-label="HTML"><code>&lt;div class=&quot;stage s-cb&quot;&gt;&lt;div class=&quot;vs2&quot;&gt;
+<div class="k-code"><div class="k-ch"><h3>HTML</h3><button type="button" class="k-btn" data-k-copy aria-label="Copy HTML">Copy</button></div><pre tabindex="0" role="region" aria-label="HTML"><code>&lt;!-- This code shows different versions to compare. Build &quot;Blue vs orange + labels&quot;. &quot;Red vs green only&quot; shows the mistake: do not copy it. --&gt;
+&lt;div class=&quot;stage s-cb&quot;&gt;&lt;div class=&quot;vs2&quot;&gt;
     &lt;div&gt;&lt;span class=&quot;lb2 b&quot;&gt;Red vs green only&lt;/span&gt;&lt;div class=&quot;ch rg&quot;&gt;&lt;i style=&quot;height:70%&quot;&gt;&lt;/i&gt;&lt;i style=&quot;height:45%&quot;&gt;&lt;/i&gt;&lt;i style=&quot;height:85%&quot;&gt;&lt;/i&gt;&lt;i style=&quot;height:55%&quot;&gt;&lt;/i&gt;&lt;/div&gt;&lt;small&gt;Profit / loss by color only&lt;/small&gt;&lt;/div&gt;
     &lt;div&gt;&lt;span class=&quot;lb2 g&quot;&gt;Blue vs orange + labels&lt;/span&gt;&lt;div class=&quot;ch bo&quot;&gt;&lt;i style=&quot;height:70%&quot;&gt;&lt;em&gt;+70&lt;/em&gt;&lt;/i&gt;&lt;i style=&quot;height:45%&quot;&gt;&lt;em&gt;−45&lt;/em&gt;&lt;/i&gt;&lt;i style=&quot;height:85%&quot;&gt;&lt;em&gt;+85&lt;/em&gt;&lt;/i&gt;&lt;i style=&quot;height:55%&quot;&gt;&lt;em&gt;−55&lt;/em&gt;&lt;/i&gt;&lt;/div&gt;&lt;small&gt;Color, pattern and labels&lt;/small&gt;&lt;/div&gt;
   &lt;/div&gt;&lt;button class=&quot;sim&quot; id=&quot;cb-b&quot; aria-pressed=&quot;false&quot;&gt;Simulate deuteranopia&lt;/button&gt;&lt;/div&gt;</code></pre></div>

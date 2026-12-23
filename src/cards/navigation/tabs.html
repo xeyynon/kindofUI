@@ -10,7 +10,7 @@
     </div>
     <span class="lbl">Segmented control</span>
     <div data-tabs style="display:grid;gap:8px">
-      <div class="seg"><button data-tab="d">Day</button><button class="on" data-tab="w">Week</button><button data-tab="m">Month</button></div>
+      <div class="seg" role="group" aria-label="Period"><button type="button" aria-pressed="false" data-tab="d">Day</button><button type="button" class="on" aria-pressed="true" data-tab="w">Week</button><button type="button" aria-pressed="false" data-tab="m">Month</button></div>
       <span data-panel="d" hidden>6,240 steps today</span><span data-panel="w">41,880 steps this week</span><span data-panel="m" hidden>182,400 steps this month</span>
     </div>
   </div>

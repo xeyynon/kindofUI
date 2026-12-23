@@ -9,6 +9,7 @@ Every task has some complexity that nobody can remove. The question is who handl
 - **Good for:** Complexity moved into defaults and automation
 - **Watch out:** Too little control for experts
 - **Based on:** Larry Tesler, about 1984, Law of Conservation of Complexity
+- **Before you copy:** This code shows different versions to compare. Build "System does the work". "User does the work" shows the mistake: do not copy it.
 - **Browser support:** Works in all major browsers (Baseline Widely available). Browsers support every web feature that the site found in this code.
 
 ## Prompt for an AI assistant
@@ -29,13 +30,16 @@ For each screen or component I share:
 
 The kindofui code below is a small working demo of the law.
 
+Important: This code shows different versions to compare. Build "System does the work". "User does the work" shows the mistake: do not copy it.
+
 ## Code
 
-Copy and adapt the code. The HTML and CSS apply only to this demo. They do not change the page that you paste them into.
+Copy and adapt the code. Most of the CSS applies only to this demo. Your page shares these names: `:root`, `.vs2`. Before you paste the code, make sure that your page does not use them for something else.
 
 ### HTML
 
 ```html
+<!-- This code shows different versions to compare. Build "System does the work". "User does the work" shows the mistake: do not copy it. -->
 <div class="stage s-tesler"><div class="vs2">
     <div><span class="lb2 b">User does the work</span><span class="f">Flat / house no.</span><span class="f">Street</span><span class="f">Area</span><span class="f">City</span><span class="f">State ▾</span><span class="f">PIN code</span></div>
     <div><span class="lb2 g">System does the work</span><span class="f on">14 MG Road, Pu|</span><div class="sgl"><span class="sg"><svg viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M8 1.5a4.5 4.5 0 0 0-4.5 4.5c0 3.2 4.5 8.5 4.5 8.5s4.5-5.3 4.5-8.5A4.5 4.5 0 0 0 8 1.5Zm0 6.2a1.7 1.7 0 1 1 0-3.4 1.7 1.7 0 0 1 0 3.4Z"></path></svg><span><b>14 MG Road</b>, Camp, Pune 411001</span></span><span class="sg"><svg viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M8 1.5a4.5 4.5 0 0 0-4.5 4.5c0 3.2 4.5 8.5 4.5 8.5s4.5-5.3 4.5-8.5A4.5 4.5 0 0 0 8 1.5Zm0 6.2a1.7 1.7 0 1 1 0-3.4 1.7 1.7 0 0 1 0 3.4Z"></path></svg><span><b>14 MG Road</b>, Bengaluru 560001</span></span></div><small>Pick one and city, state and PIN fill in for you.</small></div>
@@ -58,7 +62,7 @@ Copy and adapt the code. The HTML and CSS apply only to this demo. They do not c
 .vs2 .lb2 { font: 700 10px var(--mono); letter-spacing: .06em; text-transform: uppercase; }
 .vs2 .lb2.b { color: #b42318; }
 .vs2 .lb2.g { color: #067647; }
-.s-tesler .f { background: #fff; border: 1px solid #e3e6ec; border-radius: 5px; padding: 5px 7px; color: #999; }
+.s-tesler .f { background: #fff; border: 1px solid #e3e6ec; border-radius: 5px; padding: 5px 7px; color: #6e6e6e; }
 .s-tesler .f.on { border-color: #1a73e8; box-shadow: 0 0 0 3px rgba(26,115,232,.15); color: #1f2430; }
 .s-tesler .sgl { background: #fff; border: 1px solid #dfe1e5; border-radius: 6px; box-shadow: 0 2px 6px rgba(60,64,67,.15); overflow: hidden; }
 .s-tesler .sg { display: flex; gap: 7px; align-items: flex-start; padding: 7px 8px; color: #3c4043; line-height: 1.3; }

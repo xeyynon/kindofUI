@@ -52,7 +52,7 @@
     const go = i => { c.scrollTop = mark(i) * H; say(); };
     c.addEventListener('scroll', () => { mark(Math.round(c.scrollTop / H)); say(); }, { passive: true });
     c.addEventListener('click', e => { const i = [...c.children].indexOf(e.target); if (i >= 0) go(i); });
-    c.addEventListener('keydown', e => { const i = c._v / by, k = { ArrowDown: i + 1, ArrowUp: i - 1, Home: 0, End: n - 1 }[e.key]; if (k === undefined) return; e.preventDefault(); go(k); });
+    c.addEventListener('keydown', e => { const i = c._v / by, k = { ArrowUp: i + 1, ArrowDown: i - 1, Home: 0, End: n - 1 }[e.key]; if (k === undefined) return; e.preventDefault(); go(k); });
     mark(+c.dataset.v / by); const start = () => { if (c.offsetHeight) c.scrollTop = c._v / by * H; };
     start(); new ResizeObserver(start).observe(c); }); say();
 })();
@@ -72,10 +72,12 @@
 
 // backdrop: the same sheet with no backdrop, a dark one or a blurred one; a click on it closes the sheet
 (() => { const s = $('.s-scrim'); if (!s) return; const v = $('.vw', s), bk = $('.bk', s), sh = $('.sh', s), op = $('.op', s), pg = $('.pg', s);
-  const open = (o, focus) => { bk.hidden = sh.hidden = !o; pg.inert = o; if (focus) (o ? $('button', sh) : op).focus(); };
+  const open = (o, focus) => { bk.hidden = sh.hidden = !o; pg.inert = o; if (o && focus) sh.setAttribute('aria-modal', 'true'); else sh.removeAttribute('aria-modal'); if (focus) (o ? $('button', sh) : op).focus(); };
   $$('.seg button', s).forEach(b => b.addEventListener('click', () => { v.dataset.m = b.dataset.m; $$('.seg button', s).forEach(x => x.setAttribute('aria-pressed', x === b)); open(true); }));
   bk.addEventListener('click', () => open(false, true)); op.addEventListener('click', () => open(true, true)); $$('button', sh).forEach(b => b.addEventListener('click', () => open(false, true)));
-  sh.addEventListener('keydown', e => { if (e.key === 'Escape') { e.preventDefault(); e.stopPropagation(); open(false, true); } }); open(true);
+  sh.addEventListener('keydown', e => { const b = $$('button', sh), z = b.length - 1;   // Tab stays in the sheet; Escape is the way out
+      if (e.key === 'Escape') { e.preventDefault(); e.stopPropagation(); open(false, true); }
+      else if (e.key === 'Tab' && document.activeElement === b[e.shiftKey ? 0 : z]) { e.preventDefault(); b[e.shiftKey ? z : 0].focus(); } }); open(true);
 })();
 
 // selection toolbar: follows the selected words; the selection is kept as a span, so the buttons know what to change

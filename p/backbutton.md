@@ -9,6 +9,7 @@ People expect Back to undo what looks like a new page: a photo opened full scree
 - **Good for:** Photo viewers, filters, multi-step flows, single-page apps
 - **Watch out:** History entries for tiny toggles, which make Back feel stuck
 - **Based on:** Baymard on Back button expectations (2020): 59% of e-commerce sites break at least one; 37% get overlays wrong
+- **Before you copy:** This code shows different versions to compare. Build "Back closes the photo". "Back leaves the page" shows the mistake: do not copy it.
 - **Browser support:** Works in all major browsers (Baseline Widely available). Browsers support every web feature that the site found in this code.
 
 ## Prompt for an AI assistant
@@ -32,13 +33,16 @@ Requirements:
 
 Use the kindofui reference code below for the look and behaviour. Adapt it to my project. Do not paste it as is.
 
+Important: This code shows different versions to compare. Build "Back closes the photo". "Back leaves the page" shows the mistake: do not copy it.
+
 ## Code
 
-Copy and adapt the code. The HTML and CSS apply only to this demo. They do not change the page that you paste them into.
+Copy and adapt the code. Most of the CSS applies only to this demo. Your page shares these names: `:root`, `[hidden]`. Before you paste the code, make sure that your page does not use them for something else.
 
 ### HTML
 
 ```html
+<!-- This code shows different versions to compare. Build "Back closes the photo". "Back leaves the page" shows the mistake: do not copy it. -->
 <div class="stage s-back">
     <div class="seg" role="group" aria-label="Version"><button type="button" aria-pressed="true" data-m="no">Back leaves the page</button><button type="button" aria-pressed="false" data-m="yes">Back closes the photo</button></div>
     <div class="win"><div class="chrome"><button type="button" class="bk" aria-label="Back"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 3 5 8l5 5"></path></svg></button><span class="url">shop.example/lamps</span></div><div class="page"></div></div>
@@ -55,6 +59,7 @@ Copy and adapt the code. The HTML and CSS apply only to this demo. They do not c
 .s-back, .s-back *, .s-back *::before, .s-back *::after { box-sizing: border-box; }
 .s-back { position: relative; height: 290px; border-bottom: 1px solid transparent; overflow: hidden; font: 15px/1.55 system-ui, sans-serif; color: #1f2430; color-scheme: light; }
 .s-back button { font: inherit; cursor: pointer; }
+[hidden] { display: none !important; }
 .s-dly,.s-rsv,.s-esum,.s-lbl,.s-pwd,.s-dbl,.s-deb,.s-inl,.s-fcs,.s-back { background: #fff; color: #1f2430; font-size: 12px; padding: 12px 14px; }
 .s-esum .seg,.s-lbl .seg,.s-pwd .seg,.s-fcs .seg,.s-back .seg { display: flex; border: 1px solid #c9ced8; border-radius: 7px; overflow: hidden; margin-bottom: 9px; }
 .s-esum .seg button,.s-lbl .seg button,.s-pwd .seg button,.s-fcs .seg button,.s-back .seg button { flex: 1; border: 0; border-left: 1px solid #c9ced8; background: #fff; color: #4a5160; padding: 5px 6px; font: 600 11px var(--body); }

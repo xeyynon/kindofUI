@@ -3,9 +3,10 @@
   <div class="stage s-cmd">
     <div class="bgui"><div class="ln"></div><div class="ln" style="width:70%"></div><div class="ln" style="width:85%"></div><div class="ln" style="width:50%"></div></div>
     <div class="pal">
-      <input id="cmd-input" placeholder="Type a command or search…" aria-label="Command search" autocomplete="off">
-      <ul id="cmd-list" tabindex="0" aria-label="Commands"></ul>
+      <input id="cmd-input" placeholder="Type a command or search…" aria-label="Command search" autocomplete="off" role="combobox" aria-expanded="true" aria-controls="cmd-list" aria-autocomplete="list">
+      <ul id="cmd-list" role="listbox" aria-label="Commands"></ul>
+      <p class="ran" id="cmd-ran" role="status">Use ↑ and ↓, then press Enter.</p>
     </div>
   </div>
-  <div class="meta"><h3>Command palette <span class="pill">Ctrl/⌘ + K</span></h3><p>A search box where you type to run any action. It is fast for power users. Type in the box to filter commands.</p><p class="seen"><b>Seen in:</b> Linear, Notion, VS Code, Raycast, GitHub</p></div>
+  <div class="meta"><h3>Command palette <span class="pill">Ctrl/⌘ + K</span></h3><p>A search box where you type to run any action. It is fast for power users. Type in the box to filter commands. The arrow keys choose a command, and Enter runs it.</p><p class="seen"><b>Seen in:</b> Linear, Notion, VS Code, Raycast, GitHub</p></div>
 </article>

@@ -34,7 +34,7 @@ Use the kindofui reference code below for the look and behaviour. Adapt it to my
 
 ## Code
 
-Copy and adapt the code. The HTML and CSS apply only to this demo. They do not change the page that you paste them into.
+Copy and adapt the code. Most of the CSS applies only to this demo. Your page shares these names: `:root`. Before you paste the code, make sure that your page does not use them for something else.
 
 ### HTML
 
@@ -57,9 +57,9 @@ Copy and adapt the code. The HTML and CSS apply only to this demo. They do not c
 .s-min { position: relative; height: 290px; border-bottom: 1px solid transparent; overflow: hidden; font: 15px/1.55 system-ui, sans-serif; color: #1f2430; color-scheme: light; }
 .s-min button { font: inherit; cursor: pointer; }
 .s-min { background: #fff; color: #111; padding: 36px 34px; display: flex; flex-direction: column; justify-content: center; gap: 12px; }
-.s-min small { font: 500 11px var(--body); letter-spacing: .14em; text-transform: uppercase; color: #888; }
+.s-min small { font: 500 11px var(--body); letter-spacing: .14em; text-transform: uppercase; color: #6e6e6e; }
 .s-min h4 { font: 500 30px/1.1 var(--body); margin: 0; letter-spacing: -.02em; }
-.s-min p { margin: 0; color: #777; font-size: 13px; max-width: 30ch; }
+.s-min p { margin: 0; color: #6e6e6e; font-size: 13px; max-width: 30ch; }
 .s-min a { color: #111; font-size: 13px; }
 ```
 

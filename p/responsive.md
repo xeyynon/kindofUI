@@ -31,7 +31,7 @@ The kindofui code below is a small working demo of the method.
 
 ## Code
 
-Copy and adapt the code. The HTML and CSS apply only to this demo. They do not change the page that you paste them into.
+Copy and adapt the code. Most of the CSS applies only to this demo. Your page shares these names: `:root`, `.ln`. Before you paste the code, make sure that your page does not use them for something else.
 
 ### HTML
 
@@ -63,7 +63,7 @@ Copy and adapt the code. The HTML and CSS apply only to this demo. They do not c
 .s-resp .ds .g { grid-template-columns: repeat(3,1fr); }
 .s-resp .c { height: 26px; background: #c7d2fe; border-radius: 3px; }
 .s-resp .ds .c { height: 30px; }
-.s-resp figure { margin: 0; display: grid; justify-items: center; gap: 6px; font: 10px var(--mono); color: #6b7280; }
+.s-resp figure { margin: 0; display: grid; justify-items: center; gap: 6px; font: 10px var(--mono); color: #5f6674; }
 @container (max-width:380px) {
   .s-resp { gap: 8px; padding: 10px; }
   .s-resp .dv { padding: 5px; gap: 4px; border-width: 2px; }

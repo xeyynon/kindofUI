@@ -9,6 +9,7 @@ Short-term memory holds only a handful of items. Miller said about 7, and later 
 - **Good for:** Phone and card numbers, codes, long lists
 - **Watch out:** The number 7 as a hard rule, instead of simple chunks and groups
 - **Based on:** George Miller, 1956, The magical number seven; Nelson Cowan, 2001, The magical number 4
+- **Before you copy:** This code shows different versions to compare. Build "Chunked". "One long string" shows the mistake: do not copy it.
 - **Browser support:** Works in all major browsers (Baseline Widely available). Browsers support every web feature that the site found in this code.
 
 ## Prompt for an AI assistant
@@ -29,13 +30,16 @@ For each screen or component I share:
 
 The kindofui code below is a small working demo of the law.
 
+Important: This code shows different versions to compare. Build "Chunked". "One long string" shows the mistake: do not copy it.
+
 ## Code
 
-Copy and adapt the code. The HTML and CSS apply only to this demo. They do not change the page that you paste them into.
+Copy and adapt the code. Most of the CSS applies only to this demo. Your page shares these names: `:root`, `.vs2`. Before you paste the code, make sure that your page does not use them for something else.
 
 ### HTML
 
 ```html
+<!-- This code shows different versions to compare. Build "Chunked". "One long string" shows the mistake: do not copy it. -->
 <div class="stage s-miller"><div class="vs2">
     <div><span class="lb2 b">One long string</span><code>9876543210</code><code>4821000012345678</code><code>ABCD0001234</code><small>Hard to read back or check</small></div>
     <div><span class="lb2 g">Chunked</span><code>98765 43210</code><code>4821 0000 1234 5678</code><code>ABCD 0001 234</code><small>Small groups are easy to hold in memory</small></div>

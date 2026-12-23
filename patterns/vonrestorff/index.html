@@ -89,6 +89,7 @@ body{margin:0;background:var(--k-bg);color:var(--k-fg);font:400 16px/1.6 Figtree
 <h1>Von Restorff effect</h1>
 <p class="k-lead">The item that looks different from the rest is the one people remember and notice first. Highlight only what matters most.</p>
 <div class="k-demo" role="group" aria-label="Live demo: Von Restorff effect">
+<!-- This code shows different versions to compare. Build "One stands out". "All the same" shows the mistake: do not copy it. -->
 <div class="stage s-vr"><div class="vs2">
     <div><span class="lb2 b">All the same</span><div class="pl"><span>Basic <b>₹199</b></span><span>Plus <b>₹499</b></span><span>Pro <b>₹999</b></span></div></div>
     <div><span class="lb2 g">One stands out</span><div class="pl"><span>Basic <b>₹199</b></span><span class="hl">Plus <em>Best value</em><b>₹499</b></span><span>Pro <b>₹999</b></span></div></div>
@@ -116,9 +117,12 @@ For each screen or component I share:
 3. When I tell you, apply the fixes in code. Keep my existing styles.
 4. Tell me how to check the result, for example with a quick user test or a measurement.
 
-The kindofui code below is a small working demo of the law.</code></pre></div>
+The kindofui code below is a small working demo of the law.
+
+Important: This code shows different versions to compare. Build &quot;One stands out&quot;. &quot;All the same&quot; shows the mistake: do not copy it.</code></pre></div>
 <h2 class="k-h">Code</h2>
-<div class="k-code"><div class="k-ch"><h3>HTML</h3><button type="button" class="k-btn" data-k-copy aria-label="Copy HTML">Copy</button></div><pre tabindex="0" role="region" aria-label="HTML"><code>&lt;div class=&quot;stage s-vr&quot;&gt;&lt;div class=&quot;vs2&quot;&gt;
+<div class="k-code"><div class="k-ch"><h3>HTML</h3><button type="button" class="k-btn" data-k-copy aria-label="Copy HTML">Copy</button></div><pre tabindex="0" role="region" aria-label="HTML"><code>&lt;!-- This code shows different versions to compare. Build &quot;One stands out&quot;. &quot;All the same&quot; shows the mistake: do not copy it. --&gt;
+&lt;div class=&quot;stage s-vr&quot;&gt;&lt;div class=&quot;vs2&quot;&gt;
     &lt;div&gt;&lt;span class=&quot;lb2 b&quot;&gt;All the same&lt;/span&gt;&lt;div class=&quot;pl&quot;&gt;&lt;span&gt;Basic &lt;b&gt;₹199&lt;/b&gt;&lt;/span&gt;&lt;span&gt;Plus &lt;b&gt;₹499&lt;/b&gt;&lt;/span&gt;&lt;span&gt;Pro &lt;b&gt;₹999&lt;/b&gt;&lt;/span&gt;&lt;/div&gt;&lt;/div&gt;
     &lt;div&gt;&lt;span class=&quot;lb2 g&quot;&gt;One stands out&lt;/span&gt;&lt;div class=&quot;pl&quot;&gt;&lt;span&gt;Basic &lt;b&gt;₹199&lt;/b&gt;&lt;/span&gt;&lt;span class=&quot;hl&quot;&gt;Plus &lt;em&gt;Best value&lt;/em&gt;&lt;b&gt;₹499&lt;/b&gt;&lt;/span&gt;&lt;span&gt;Pro &lt;b&gt;₹999&lt;/b&gt;&lt;/span&gt;&lt;/div&gt;&lt;/div&gt;
   &lt;/div&gt;&lt;/div&gt;</code></pre></div>

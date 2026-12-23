@@ -68,7 +68,7 @@ body{margin:0;background:var(--k-bg);color:var(--k-fg);font:400 16px/1.6 Figtree
 .s-ds { position: relative; height: 290px; border-bottom: 1px solid transparent; overflow: hidden; font: 15px/1.55 system-ui, sans-serif; color: #1f2430; color-scheme: light; }
 .s-ds button { font: inherit; cursor: pointer; }
 .s-ds { background: #fff; color: #1f2430; padding: 14px 16px; display: grid; gap: 12px; align-content: start; font-size: 12px; }
-.s-ds .lbl { font: 10px var(--mono); color: #888; text-transform: uppercase; letter-spacing: .08em; margin-bottom: 4px; }
+.s-ds .lbl { font: 10px var(--mono); color: #6e6e6e; text-transform: uppercase; letter-spacing: .08em; margin-bottom: 4px; }
 .s-ds .sw { display: flex; gap: 6px; }
 .s-ds .sw div { flex: 1; height: 34px; border-radius: 6px; display: flex; align-items: flex-end; padding: 3px 5px; font: 9px var(--mono); color: #fff; }
 .s-ds .type { display: flex; align-items: baseline; gap: 12px; flex-wrap: wrap; }
@@ -89,8 +89,8 @@ body{margin:0;background:var(--k-bg);color:var(--k-fg);font:400 16px/1.6 Figtree
 <p class="k-lead">A design system is a shared library of tokens (colors, type, spacing) and components. It makes every screen look and behave the same.</p>
 <div class="k-demo" role="group" aria-label="Live demo: Design systems">
 <div class="stage s-ds">
-    <div><div class="lbl">Color tokens</div><div class="sw"><div style="background:#3557e0">primary</div><div style="background:#1f2430">ink</div><div style="background:#16a34a">success</div><div style="background:#f59e0b">warning</div><div style="background:#dc2626">danger</div></div></div>
-    <div><div class="lbl">Type scale</div><div class="type"><span style="font:800 26px var(--display)">H1</span><span style="font:700 20px var(--display)">H2</span><span style="font:600 16px var(--body)">H3</span><span>Body 14</span><span style="font-size:11px;color:#777">Caption 11</span></div></div>
+    <div><div class="lbl">Color tokens</div><div class="sw"><div style="background:#3557e0">primary</div><div style="background:#1f2430">ink</div><div style="background:#15803d">success</div><div style="background:#f59e0b;color:#151821">warning</div><div style="background:#dc2626">danger</div></div></div>
+    <div><div class="lbl">Type scale</div><div class="type"><span style="font:800 26px var(--display)">H1</span><span style="font:700 20px var(--display)">H2</span><span style="font:600 16px var(--body)">H3</span><span>Body 14</span><span style="font-size:11px;color:#6e6e6e">Caption 11</span></div></div>
     <div><div class="lbl">Buttons</div><div class="btns"><button class="p">Primary</button><button class="s">Secondary</button><button class="gh">Ghost</button><button class="dn">Danger</button></div></div>
   </div>
 
@@ -119,8 +119,8 @@ Steps:
 The kindofui code below is a small working demo of the method.</code></pre></div>
 <h2 class="k-h">Code</h2>
 <div class="k-code"><div class="k-ch"><h3>HTML</h3><button type="button" class="k-btn" data-k-copy aria-label="Copy HTML">Copy</button></div><pre tabindex="0" role="region" aria-label="HTML"><code>&lt;div class=&quot;stage s-ds&quot;&gt;
-    &lt;div&gt;&lt;div class=&quot;lbl&quot;&gt;Color tokens&lt;/div&gt;&lt;div class=&quot;sw&quot;&gt;&lt;div style=&quot;background:#3557e0&quot;&gt;primary&lt;/div&gt;&lt;div style=&quot;background:#1f2430&quot;&gt;ink&lt;/div&gt;&lt;div style=&quot;background:#16a34a&quot;&gt;success&lt;/div&gt;&lt;div style=&quot;background:#f59e0b&quot;&gt;warning&lt;/div&gt;&lt;div style=&quot;background:#dc2626&quot;&gt;danger&lt;/div&gt;&lt;/div&gt;&lt;/div&gt;
-    &lt;div&gt;&lt;div class=&quot;lbl&quot;&gt;Type scale&lt;/div&gt;&lt;div class=&quot;type&quot;&gt;&lt;span style=&quot;font:800 26px var(--display)&quot;&gt;H1&lt;/span&gt;&lt;span style=&quot;font:700 20px var(--display)&quot;&gt;H2&lt;/span&gt;&lt;span style=&quot;font:600 16px var(--body)&quot;&gt;H3&lt;/span&gt;&lt;span&gt;Body 14&lt;/span&gt;&lt;span style=&quot;font-size:11px;color:#777&quot;&gt;Caption 11&lt;/span&gt;&lt;/div&gt;&lt;/div&gt;
+    &lt;div&gt;&lt;div class=&quot;lbl&quot;&gt;Color tokens&lt;/div&gt;&lt;div class=&quot;sw&quot;&gt;&lt;div style=&quot;background:#3557e0&quot;&gt;primary&lt;/div&gt;&lt;div style=&quot;background:#1f2430&quot;&gt;ink&lt;/div&gt;&lt;div style=&quot;background:#15803d&quot;&gt;success&lt;/div&gt;&lt;div style=&quot;background:#f59e0b;color:#151821&quot;&gt;warning&lt;/div&gt;&lt;div style=&quot;background:#dc2626&quot;&gt;danger&lt;/div&gt;&lt;/div&gt;&lt;/div&gt;
+    &lt;div&gt;&lt;div class=&quot;lbl&quot;&gt;Type scale&lt;/div&gt;&lt;div class=&quot;type&quot;&gt;&lt;span style=&quot;font:800 26px var(--display)&quot;&gt;H1&lt;/span&gt;&lt;span style=&quot;font:700 20px var(--display)&quot;&gt;H2&lt;/span&gt;&lt;span style=&quot;font:600 16px var(--body)&quot;&gt;H3&lt;/span&gt;&lt;span&gt;Body 14&lt;/span&gt;&lt;span style=&quot;font-size:11px;color:#6e6e6e&quot;&gt;Caption 11&lt;/span&gt;&lt;/div&gt;&lt;/div&gt;
     &lt;div&gt;&lt;div class=&quot;lbl&quot;&gt;Buttons&lt;/div&gt;&lt;div class=&quot;btns&quot;&gt;&lt;button class=&quot;p&quot;&gt;Primary&lt;/button&gt;&lt;button class=&quot;s&quot;&gt;Secondary&lt;/button&gt;&lt;button class=&quot;gh&quot;&gt;Ghost&lt;/button&gt;&lt;button class=&quot;dn&quot;&gt;Danger&lt;/button&gt;&lt;/div&gt;&lt;/div&gt;
   &lt;/div&gt;</code></pre></div>
 <div class="k-code"><div class="k-ch"><h3>CSS</h3><button type="button" class="k-btn" data-k-copy aria-label="Copy CSS">Copy</button></div><pre tabindex="0" role="region" aria-label="CSS"><code>:root { --display: &quot;Bricolage Grotesque&quot;,system-ui,sans-serif; --body: &quot;Figtree&quot;,system-ui,sans-serif; --mono: &quot;JetBrains Mono&quot;,ui-monospace,monospace; }
@@ -130,7 +130,7 @@ The kindofui code below is a small working demo of the method.</code></pre></div
 .s-ds { position: relative; height: 290px; border-bottom: 1px solid transparent; overflow: hidden; font: 15px/1.55 system-ui, sans-serif; color: #1f2430; color-scheme: light; }
 .s-ds button { font: inherit; cursor: pointer; }
 .s-ds { background: #fff; color: #1f2430; padding: 14px 16px; display: grid; gap: 12px; align-content: start; font-size: 12px; }
-.s-ds .lbl { font: 10px var(--mono); color: #888; text-transform: uppercase; letter-spacing: .08em; margin-bottom: 4px; }
+.s-ds .lbl { font: 10px var(--mono); color: #6e6e6e; text-transform: uppercase; letter-spacing: .08em; margin-bottom: 4px; }
 .s-ds .sw { display: flex; gap: 6px; }
 .s-ds .sw div { flex: 1; height: 34px; border-radius: 6px; display: flex; align-items: flex-end; padding: 3px 5px; font: 9px var(--mono); color: #fff; }
 .s-ds .type { display: flex; align-items: baseline; gap: 12px; flex-wrap: wrap; }

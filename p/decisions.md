@@ -61,7 +61,7 @@ Is there already data on screen from before, like numbers on a dashboard or an i
    - **No:** Can you tell how far along it is, like a percentage, steps or file size?
       - **Yes:** **Use: Progress bar.** Real progress makes a wait easier and tells people whether to wait. For long jobs, show the steps or the time left. Let people cancel. See [Loaders & progress](loaders.md).
       - **No:** Do you load a page or list whose layout you already know?
-         - **Yes:** **Use: Skeleton screen.** Grey shapes in the final layout make the page feel faster and stop jumps when content arrives. A common rule of thumb: wait about 300 ms before you show it. After it appears, keep it about 500 ms, so fast loads never flash. See [Skeleton loading](skeleton.md).
+         - **Yes:** **Use: Skeleton screen.** Grey shapes in the final layout show what will come and stop jumps when content arrives. They may make the wait feel shorter, but tests do not agree on this. A common rule of thumb: wait about 300 ms before you show it. After it appears, keep it about 500 ms, so fast loads never flash. See [Skeleton loading](skeleton.md).
          - **No:** **Use: Spinner.** Fine for short, unknown waits on one action. Wait about 300 ms before you show it, so fast actions never flash (a rule of thumb). If it can take more than about 10 seconds, show a progress message instead. Let people cancel. See [Loaders & progress](loaders.md).
 
 ## Confirm dialog or Undo?
@@ -70,7 +70,7 @@ Can people undo the action?
 - **Yes:** **Use: Do it, then offer Undo.** If you ask "Are you sure?" for every action, people learn to click Yes and not read the question. Act at once and show a toast with Undo. See [Modals & toasts](modal.md).
 - **No:** Is the loss big, like the deletion of an account, a payment, or a message to many people?
    - **Yes:** **Use: Confirm dialog that names the thing.** Say exactly what will happen ("Delete Northwind and its 24 files?"). Label the button with the action, not OK. For the biggest losses, ask them to type the name. See [Modals & toasts](modal.md).
-   - **No:** **Use: Do it, then offer Undo.** For small losses, a confirm step only makes people slower. Act at once and let them undo. See [Modals & toasts](modal.md).
+   - **No:** **Use: Do it, then say what happened.** For a small loss, a question only makes people slower. Do it at once. Show a short message near the button that says what changed. If you can add an Undo later, that is better still. See [Inline message vs toast](inlinestatus.md).
 
 ## When should a form show errors?
 

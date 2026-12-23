@@ -34,7 +34,7 @@ Use the kindofui reference code below for the look and behaviour. Adapt it to my
 
 ## Code
 
-Copy and adapt the code. The HTML and CSS apply only to this demo. They do not change the page that you paste them into.
+Copy and adapt the code. The CSS applies only to this demo. It does not change the page that you paste it into.
 
 ### HTML
 
@@ -63,8 +63,8 @@ Copy and adapt the code. The HTML and CSS apply only to this demo. They do not c
 .s-pix .ttl { font-size: 18px; color: #73eff7; align-self: center; text-shadow: 3px 3px 0 #29366f; }
 .s-pix .menu { display: grid; gap: 12px; justify-items: center; }
 .s-pix .pb { font: inherit; color: #f4f4f4; background: #3b5dc9; border: 0; padding: 8px 12px; min-width: 150px; box-shadow: 0 3px #000,0 -3px #000,3px 0 #000,-3px 0 #000,inset -3px -3px 0 #29366f; }
-.s-pix .pb.on { background: #38b764; box-shadow: 0 3px #000,0 -3px #000,3px 0 #000,-3px 0 #000,inset -3px -3px 0 #257179; }
-.s-pix .pb:hover { background: #41a6f6; }
+.s-pix .pb.on { background: #38b764; color: #1a1c2c; box-shadow: 0 3px #000,0 -3px #000,3px 0 #000,-3px 0 #000,inset -3px -3px 0 #257179; }
+.s-pix .pb:hover { background: #41a6f6; color: #1a1c2c; }
 ```
 
 No JavaScript needed.

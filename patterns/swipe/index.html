@@ -70,7 +70,7 @@ body{margin:0;background:var(--k-bg);color:var(--k-fg);font:400 16px/1.6 Figtree
 .stage.s-skeu,.stage.s-fs,.stage.s-swipe,.stage.s-voice,.stage.s-cb { --ring: var(--accent); }
 .s-swipe { background: linear-gradient(#fff1f2,#ffe4e6); display: grid; place-items: center; }
 .s-swipe .deck { position: relative; width: 170px; height: 210px; }
-.s-swipe .sc { position: absolute; inset: 0; border-radius: 16px; box-shadow: 0 8px 20px rgba(0,0,0,.18); display: flex; flex-direction: column; justify-content: flex-end; padding: 12px; color: #fff; font: 700 16px var(--body); touch-action: pan-y; user-select: none; cursor: grab; transition: transform .3s; }
+.s-swipe .sc { position: absolute; inset: 0; border-radius: 16px; box-shadow: 0 8px 20px rgba(0,0,0,.18); display: flex; flex-direction: column; justify-content: flex-end; padding: 12px; color: #fff; font: 700 16px var(--body); touch-action: pan-y; -webkit-user-select: none; user-select: none; cursor: grab; transition: transform .3s; }
 .s-swipe .sc small { font-weight: 500; font-size: 11px; opacity: .9; }
 .s-swipe .sc.drag { transition: none; cursor: grabbing; }
 .s-swipe .acts { position: absolute; bottom: 10px; left: 0; right: 0; display: flex; justify-content: center; gap: 14px; }
@@ -98,7 +98,7 @@ body{margin:0;background:var(--k-bg);color:var(--k-fg);font:400 16px/1.6 Figtree
 <div><dt>Good for</dt><dd>Fast yes/no choices and list actions on touch.</dd></div>
 <div><dt>Watch out</dt><dd>Swipe as the only way to act, with no buttons.</dd></div>
 <div><dt>Seen in</dt><dd>Tinder, Bumble, iOS mail swipe actions, Google Photos pinch zoom.</dd></div>
-<div><dt>Browser support</dt><dd>Works in all major browsers (Baseline Widely available). Browsers support every web feature that the site found in this code.</dd></div>
+<div><dt>Browser support</dt><dd>user-select is not in every major browser yet (web-features). Keep a fallback.</dd></div>
 </dl>
 <h2 class="k-h">Prompt for an AI assistant</h2>
 <div class="k-code"><div class="k-ch"><h3>Prompt</h3><button type="button" class="k-btn" data-k-copy aria-label="Copy Prompt">Copy</button></div><pre tabindex="0" role="region" aria-label="Prompt" class="k-wrap"><code>Build this UI pattern for my app: Gesture-based UI.
@@ -107,7 +107,7 @@ What it is: Gestures such as swipe, drag, pinch, long-press and pull-to-refresh 
 Good for: Fast yes/no choices and list actions on touch.
 Watch out: Swipe as the only way to act, with no buttons.
 Seen in: Tinder, Bumble, iOS mail swipe actions, Google Photos pinch zoom
-Browser support: Works in all major browsers (Baseline Widely available). Browsers support every web feature that the site found in this code.
+Browser support: user-select is not in every major browser yet (web-features). Keep a fallback.
 
 Requirements:
 1. Match my existing stack, components and design tokens. If I have none, use semantic HTML, CSS and a little vanilla JavaScript.
@@ -134,7 +134,7 @@ Use the kindofui reference code below for the look and behaviour. Adapt it to my
 .stage.s-skeu,.stage.s-fs,.stage.s-swipe,.stage.s-voice,.stage.s-cb { --ring: var(--accent); }
 .s-swipe { background: linear-gradient(#fff1f2,#ffe4e6); display: grid; place-items: center; }
 .s-swipe .deck { position: relative; width: 170px; height: 210px; }
-.s-swipe .sc { position: absolute; inset: 0; border-radius: 16px; box-shadow: 0 8px 20px rgba(0,0,0,.18); display: flex; flex-direction: column; justify-content: flex-end; padding: 12px; color: #fff; font: 700 16px var(--body); touch-action: pan-y; user-select: none; cursor: grab; transition: transform .3s; }
+.s-swipe .sc { position: absolute; inset: 0; border-radius: 16px; box-shadow: 0 8px 20px rgba(0,0,0,.18); display: flex; flex-direction: column; justify-content: flex-end; padding: 12px; color: #fff; font: 700 16px var(--body); touch-action: pan-y; -webkit-user-select: none; user-select: none; cursor: grab; transition: transform .3s; }
 .s-swipe .sc small { font-weight: 500; font-size: 11px; opacity: .9; }
 .s-swipe .sc.drag { transition: none; cursor: grabbing; }
 .s-swipe .acts { position: absolute; bottom: 10px; left: 0; right: 0; display: flex; justify-content: center; gap: 14px; }

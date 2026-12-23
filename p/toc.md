@@ -34,7 +34,7 @@ Use the kindofui reference code below for the look and behaviour. Adapt it to my
 
 ## Code
 
-Copy and adapt the code. The HTML and CSS apply only to this demo. They do not change the page that you paste them into.
+Copy and adapt the code. Most of the CSS applies only to this demo. Your page shares these names: `:root`. Before you paste the code, make sure that your page does not use them for something else.
 
 ### HTML
 
@@ -61,7 +61,7 @@ Copy and adapt the code. The HTML and CSS apply only to this demo. They do not c
 .s-toc button { font: inherit; cursor: pointer; }
 .s-toc { display: grid; grid-template-columns: 118px 1fr; background: #fff; color: #1f2430; font-size: 12px; }
 .s-toc .tc { padding: 14px 10px; display: grid; align-content: start; gap: 2px; border-right: 1px solid #eef0f3; }
-.s-toc .tc b { font-size: 10px; text-transform: uppercase; letter-spacing: .08em; color: #888; margin-bottom: 6px; }
+.s-toc .tc b { font-size: 10px; text-transform: uppercase; letter-spacing: .08em; color: #6e6e6e; margin-bottom: 6px; }
 .s-toc .tc button { border: 0; background: none; text-align: left; padding: 4px 8px; border-left: 2px solid #e3e6ec; color: #666; font-size: 12px; }
 .s-toc .tc button.on { border-color: #3557e0; color: #3557e0; font-weight: 600; }
 .s-toc .ct { overflow-y: auto; padding: 14px 14px 160px; position: relative; min-width: 0; }

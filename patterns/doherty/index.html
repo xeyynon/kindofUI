@@ -93,6 +93,7 @@ body{margin:0;background:var(--k-bg);color:var(--k-fg);font:400 16px/1.6 Figtree
 <h1>Doherty threshold</h1>
 <p class="k-lead">People stay engaged when the system answers in well under a second. The usual rule of thumb is about 400 ms. If the system cannot answer that fast, show feedback at once.</p>
 <div class="k-demo" role="group" aria-label="Live demo: Doherty threshold">
+<!-- This code shows different versions to compare. Build "Under 400 ms". "1.5 s response" shows the mistake: do not copy it. -->
 <div class="stage s-doh"><div class="vs2">
     <div><span class="lb2 b">1.5 s response</span><button class="ld2" data-ms="1500">Load photos</button><div class="out"><span>Click to feel the wait</span></div></div>
     <div><span class="lb2 g">Under 400 ms</span><button class="ld2" data-ms="120">Load photos</button><div class="out"><span>Click to compare</span></div></div>
@@ -120,9 +121,12 @@ For each screen or component I share:
 3. When I tell you, apply the fixes in code. Keep my existing styles.
 4. Tell me how to check the result, for example with a quick user test or a measurement.
 
-The kindofui code below is a small working demo of the law.</code></pre></div>
+The kindofui code below is a small working demo of the law.
+
+Important: This code shows different versions to compare. Build &quot;Under 400 ms&quot;. &quot;1.5 s response&quot; shows the mistake: do not copy it.</code></pre></div>
 <h2 class="k-h">Code</h2>
-<div class="k-code"><div class="k-ch"><h3>HTML</h3><button type="button" class="k-btn" data-k-copy aria-label="Copy HTML">Copy</button></div><pre tabindex="0" role="region" aria-label="HTML"><code>&lt;div class=&quot;stage s-doh&quot;&gt;&lt;div class=&quot;vs2&quot;&gt;
+<div class="k-code"><div class="k-ch"><h3>HTML</h3><button type="button" class="k-btn" data-k-copy aria-label="Copy HTML">Copy</button></div><pre tabindex="0" role="region" aria-label="HTML"><code>&lt;!-- This code shows different versions to compare. Build &quot;Under 400 ms&quot;. &quot;1.5 s response&quot; shows the mistake: do not copy it. --&gt;
+&lt;div class=&quot;stage s-doh&quot;&gt;&lt;div class=&quot;vs2&quot;&gt;
     &lt;div&gt;&lt;span class=&quot;lb2 b&quot;&gt;1.5 s response&lt;/span&gt;&lt;button class=&quot;ld2&quot; data-ms=&quot;1500&quot;&gt;Load photos&lt;/button&gt;&lt;div class=&quot;out&quot;&gt;&lt;span&gt;Click to feel the wait&lt;/span&gt;&lt;/div&gt;&lt;/div&gt;
     &lt;div&gt;&lt;span class=&quot;lb2 g&quot;&gt;Under 400 ms&lt;/span&gt;&lt;button class=&quot;ld2&quot; data-ms=&quot;120&quot;&gt;Load photos&lt;/button&gt;&lt;div class=&quot;out&quot;&gt;&lt;span&gt;Click to compare&lt;/span&gt;&lt;/div&gt;&lt;/div&gt;
   &lt;/div&gt;&lt;/div&gt;</code></pre></div>

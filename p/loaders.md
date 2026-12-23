@@ -34,7 +34,7 @@ Use the kindofui reference code below for the look and behaviour. Adapt it to my
 
 ## Code
 
-Copy and adapt the code. The HTML and CSS apply only to this demo. They do not change the page that you paste them into.
+Copy and adapt the code. Most of the CSS applies only to this demo. Your page shares these names: `:root`, `@keyframes spin`, `@keyframes bnc`. Before you paste the code, make sure that your page does not use them for something else.
 
 ### HTML
 
@@ -58,7 +58,7 @@ Copy and adapt the code. The HTML and CSS apply only to this demo. They do not c
 .s-load { position: relative; height: 290px; border-bottom: 1px solid transparent; overflow: hidden; font: 15px/1.55 system-ui, sans-serif; color: #1f2430; color-scheme: light; }
 .s-load button { font: inherit; cursor: pointer; }
 .s-load { background: #fff; color: #1f2430; display: grid; grid-template-columns: repeat(3,1fr); gap: 14px; padding: 18px; align-content: center; font-size: 11px; }
-.s-load figure { margin: 0; display: grid; justify-items: center; gap: 8px; color: #777; }
+.s-load figure { margin: 0; display: grid; justify-items: center; gap: 8px; color: #6e6e6e; }
 .s-load .wide { grid-column: 1/-1; justify-items: stretch; text-align: center; }
 .s-load .sp1 { width: 28px; height: 28px; border-radius: 50%; border: 3px solid #e3e6ec; border-top-color: #3557e0; animation: spin .8s linear infinite; }
 .s-load .dts { display: flex; gap: 4px; height: 28px; align-items: center; }

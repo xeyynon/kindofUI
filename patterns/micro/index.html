@@ -77,7 +77,7 @@ body{margin:0;background:var(--k-bg);color:var(--k-fg);font:400 16px/1.6 Figtree
 .s-micro .tg[aria-pressed="true"]::after { left: 25px; }
 .s-micro .cp { border: 0; background: #111827; color: #fff; border-radius: 8px; padding: 9px 16px; min-width: 110px; transition: background .2s; }
 .s-micro .cp.ok { background: #16a34a; }
-.s-micro figure { margin: 0; display: grid; gap: 8px; justify-items: center; font: 11px var(--mono); color: #777; }
+.s-micro figure { margin: 0; display: grid; gap: 8px; justify-items: center; font: 11px var(--mono); color: #6e6e6e; }
 @keyframes pop {
   40%{transform:scale(1.45)}
 }
@@ -146,7 +146,7 @@ Use the kindofui reference code below for the look and behaviour. Adapt it to my
 .s-micro .tg[aria-pressed=&quot;true&quot;]::after { left: 25px; }
 .s-micro .cp { border: 0; background: #111827; color: #fff; border-radius: 8px; padding: 9px 16px; min-width: 110px; transition: background .2s; }
 .s-micro .cp.ok { background: #16a34a; }
-.s-micro figure { margin: 0; display: grid; gap: 8px; justify-items: center; font: 11px var(--mono); color: #777; }
+.s-micro figure { margin: 0; display: grid; gap: 8px; justify-items: center; font: 11px var(--mono); color: #6e6e6e; }
 @keyframes pop {
   40%{transform:scale(1.45)}
 }</code></pre></div>
@@ -164,7 +164,7 @@ Use the kindofui reference code below for the look and behaviour. Adapt it to my
 })();</code></pre></div>
 <h2 class="k-h">More in Components and UX patterns</h2>
 <ul class="k-links">
-<li><a href="/patterns/skeleton">Skeleton loading</a><span>Grey shimmering shapes show where content will be while it loads, so the page feels faster and doesn't jump.</span></li>
+<li><a href="/patterns/skeleton">Skeleton loading</a><span>Grey shimmering shapes show where content will be while it loads, so people see the layout early and the page doesn't jump.</span></li>
 <li><a href="/patterns/lastknown">Last known value (stale-while-revalidate)</a><span>While fresh data loads, keep the data from last time on screen. Add a small &quot;Updating&quot; note and the time of the last update.</span></li>
 <li><a href="/patterns/delayspin">Delayed spinner (no flash of loading)</a><span>Fast requests show no loader at all. A spinner appears only if the wait passes a short delay.</span></li>
 <li><a href="/patterns/reserve">Reserve space (no layout shift)</a><span>Give images, ads, banners and anything that loads late a fixed slot, so the page never jumps.</span></li>

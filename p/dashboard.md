@@ -34,7 +34,7 @@ Use the kindofui reference code below for the look and behaviour. Adapt it to my
 
 ## Code
 
-Copy and adapt the code. The HTML and CSS apply only to this demo. They do not change the page that you paste them into.
+Copy and adapt the code. Most of the CSS applies only to this demo. Your page shares these names: `:root`, `.wf`, `.bx`. Before you paste the code, make sure that your page does not use them for something else.
 
 ### HTML
 
@@ -42,11 +42,11 @@ Copy and adapt the code. The HTML and CSS apply only to this demo. They do not c
 <div class="stage wf s-dash">
     <div class="side"><i class="on"></i><i></i><i></i><i></i><i></i></div>
     <div class="main">
-      <div class="tbar"><b>Overview</b><span style="color:#888">Last 30 days ▾</span></div>
+      <div class="tbar"><b>Overview</b><span style="color:#6e6e6e">Last 30 days ▾</span></div>
       <div class="kpis">
-        <div class="kpi bx"><span style="color:#777">Revenue</span><strong>₹4.2L</strong><span class="up">▲ 12%</span></div>
-        <div class="kpi bx"><span style="color:#777">Orders</span><strong>1,284</strong><span class="up">▲ 4%</span></div>
-        <div class="kpi bx"><span style="color:#777">Refunds</span><strong>0.8%</strong><span class="dn">▲ 0.2%</span></div>
+        <div class="kpi bx"><span style="color:#6e6e6e">Revenue</span><strong>₹4.2L</strong><span class="up">▲ 12%</span></div>
+        <div class="kpi bx"><span style="color:#6e6e6e">Orders</span><strong>1,284</strong><span class="up">▲ 4%</span></div>
+        <div class="kpi bx"><span style="color:#6e6e6e">Refunds</span><strong>0.8%</strong><span class="dn">▲ 0.2%</span></div>
       </div>
       <div class="chart bx"><i style="height:35%"></i><i style="height:50%"></i><i style="height:42%"></i><i style="height:60%"></i><i style="height:55%"></i><i style="height:72%"></i><i style="height:66%"></i><i style="height:80%"></i><i style="height:74%"></i><i style="height:92%"></i></div>
     </div>
@@ -74,7 +74,7 @@ Copy and adapt the code. The HTML and CSS apply only to this demo. They do not c
 .s-dash .kpis { display: grid; grid-template-columns: repeat(3,1fr); gap: 8px; }
 .s-dash .kpi { padding: 8px; display: grid; gap: 2px; min-width: 0; }
 .s-dash .kpi strong { font: 700 16px var(--body); font-variant-numeric: tabular-nums; }
-.s-dash .up { color: #16a34a; }
+.s-dash .up { color: #15803d; }
 .s-dash .dn { color: #dc2626; }
 .s-dash .chart { padding: 10px; display: flex; align-items: end; gap: 6px; min-height: 0; }
 .s-dash .chart i { flex: 1; background: #6c8cff; border-radius: 3px 3px 0 0; }

@@ -34,7 +34,7 @@ Use the kindofui reference code below for the look and behaviour. Adapt it to my
 
 ## Code
 
-Copy and adapt the code. The HTML and CSS apply only to this demo. They do not change the page that you paste them into.
+Copy and adapt the code. Most of the CSS applies only to this demo. Your page shares these names: `:root`, `@keyframes morph`. Before you paste the code, make sure that your page does not use them for something else.
 
 ### HTML
 
@@ -57,11 +57,11 @@ Copy and adapt the code. The HTML and CSS apply only to this demo. They do not c
 .s-org { background: #f1efe4; color: #2f3e2c; display: grid; grid-template-columns: auto 1fr; align-items: center; gap: 16px; padding: 0 20px; }
 .s-org .blob { width: 130px; height: 150px; background: #c9d8b6; border-radius: 63% 37% 54% 46%/55% 48% 52% 45%; display: grid; place-items: center; animation: morph 8s ease-in-out infinite; max-width: 100%; }
 .s-org .blob svg { width: 90px; height: 90px; }
-.s-org small { font: 600 10px var(--body); letter-spacing: .14em; text-transform: uppercase; color: #7a8a63; }
+.s-org small { font: 600 10px var(--body); letter-spacing: .14em; text-transform: uppercase; color: #62724c; }
 .s-org h4 { font: 400 24px/1.05 "DM Serif Display",Georgia,serif; margin: 4px 0 6px; }
 .s-org p { margin: 0 0 12px; font-size: 12px; color: #5b6650; }
 .s-org .row { display: flex; gap: 10px; align-items: center; flex-wrap: wrap; }
-.s-org button { border: 0; background: #c46d3b; color: #fff; border-radius: 999px; padding: 8px 14px; font-weight: 600; }
+.s-org button { border: 0; background: #b55f2d; color: #fff; border-radius: 999px; padding: 8px 14px; font-weight: 600; }
 @keyframes morph {
   50%{border-radius:40% 60% 38% 62%/60% 40% 58% 42%}
 }

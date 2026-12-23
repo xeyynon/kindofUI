@@ -34,17 +34,17 @@ Use the kindofui reference code below for the look and behaviour. Adapt it to my
 
 ## Code
 
-Copy and adapt the code. The HTML and CSS apply only to this demo. They do not change the page that you paste them into.
+Copy and adapt the code. Most of the CSS applies only to this demo. Your page shares these names: `.wf`. Before you paste the code, make sure that your page does not use them for something else.
 
 ### HTML
 
 ```html
-<div class="stage wf s-mason">
+<div class="stage wf s-mason"><div class="w">
     <div style="height:90px;background:#fca5a5"></div><div style="height:140px;background:#fdba74"></div><div style="height:70px;background:#fde047"></div>
     <div style="height:120px;background:#86efac"></div><div style="height:80px;background:#67e8f9"></div><div style="height:150px;background:#93c5fd"></div>
     <div style="height:100px;background:#c4b5fd"></div><div style="height:65px;background:#f9a8d4"></div><div style="height:130px;background:#a7f3d0"></div>
     <div style="height:85px;background:#fcd34d"></div><div style="height:110px;background:#bfdbfe"></div><div style="height:95px;background:#fecaca"></div>
-  </div>
+  </div></div>
 ```
 
 ### CSS
@@ -55,8 +55,9 @@ Copy and adapt the code. The HTML and CSS apply only to this demo. They do not c
 .s-mason { position: relative; height: 290px; border-bottom: 1px solid transparent; overflow: hidden; font: 15px/1.55 system-ui, sans-serif; color: #1f2430; color-scheme: light; }
 .s-mason button { font: inherit; cursor: pointer; }
 .wf { background: #f3f4f7; color: #2b3040; }
-.s-mason { padding: 12px; columns: 4; column-gap: 8px; overflow: hidden; }
-.s-mason div { break-inside: avoid; margin-bottom: 8px; border-radius: 8px; }
+.s-mason { padding: 12px; overflow: hidden; }
+.s-mason .w { columns: 4 56px; column-gap: 8px; }
+.s-mason .w div { break-inside: avoid; margin-bottom: 8px; border-radius: 8px; }
 ```
 
 No JavaScript needed.

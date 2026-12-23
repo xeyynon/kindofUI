@@ -34,7 +34,7 @@ Use the kindofui reference code below for the look and behaviour. Adapt it to my
 
 ## Code
 
-Copy and adapt the code. The HTML and CSS apply only to this demo. They do not change the page that you paste them into.
+Copy and adapt the code. The CSS applies only to this demo. It does not change the page that you paste it into.
 
 ### HTML
 
@@ -54,7 +54,7 @@ Copy and adapt the code. The HTML and CSS apply only to this demo. They do not c
 .s-fac button { font: inherit; cursor: pointer; }
 .s-fac { background: #fff; color: #1f2430; display: grid; grid-template-columns: 120px 1fr; font-size: 12px; }
 .s-fac .fl { padding: 12px; border-right: 1px solid #eef0f3; display: grid; gap: 4px; align-content: start; }
-.s-fac .fl b { font-size: 10px; text-transform: uppercase; letter-spacing: .08em; color: #888; margin-top: 6px; }
+.s-fac .fl b { font-size: 10px; text-transform: uppercase; letter-spacing: .08em; color: #6e6e6e; margin-top: 6px; }
 .s-fac label { display: flex; gap: 6px; align-items: center; }
 .s-fac .rs { padding: 12px; display: grid; gap: 8px; align-content: start; min-width: 0; }
 .s-fac .ct { display: flex; gap: 4px; align-items: center; }
@@ -63,7 +63,7 @@ Copy and adapt the code. The HTML and CSS apply only to this demo. They do not c
 .s-fac .chips span { background: #eef1ff; color: #3557e0; border-radius: 999px; padding: 2px 8px; font-size: 10px; }
 .s-fac ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 5px; }
 .s-fac li { display: flex; justify-content: space-between; gap: 6px; border: 1px solid #eef0f3; border-radius: 6px; padding: 6px 8px; }
-.s-fac li span { color: #777; white-space: nowrap; }
+.s-fac li span { color: #6e6e6e; white-space: nowrap; }
 ```
 
 ### JavaScript

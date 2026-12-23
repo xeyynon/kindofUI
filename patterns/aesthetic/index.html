@@ -80,7 +80,7 @@ body{margin:0;background:var(--k-bg);color:var(--k-fg);font:400 16px/1.6 Figtree
 .s-aes .pf { display: grid; gap: 4px; background: #fff; border-radius: 10px; padding: 10px; box-shadow: 0 4px 14px rgba(0,0,0,.06); }
 .s-aes .pf label { font-weight: 600; font-size: 10.5px; }
 .s-aes .pf input { border: 1px solid #d6dae1; border-radius: 6px; padding: 5px 7px; font: 11px var(--body); min-width: 0; color: #1f2430; }
-.s-aes .pf button { margin-top: 4px; border: 0; background: #16a34a; color: #fff; border-radius: 6px; padding: 7px; font-weight: 600; }
+.s-aes .pf button { margin-top: 4px; border: 0; background: #15803d; color: #fff; border-radius: 6px; padding: 7px; font-weight: 600; }
 </style>
 </head>
 <body>
@@ -91,6 +91,7 @@ body{margin:0;background:var(--k-bg);color:var(--k-fg);font:400 16px/1.6 Figtree
 <h1>Aesthetic-usability effect</h1>
 <p class="k-lead">People think good-looking designs are easier to use. Both forms do the same job.</p>
 <div class="k-demo" role="group" aria-label="Live demo: Aesthetic-usability effect">
+<!-- This code shows different versions to compare. Build "Polished". "Unpolished" shows the mistake: do not copy it. -->
 <div class="stage s-aes"><div class="vs2">
     <div><span class="lb2 b">Unpolished</span><div class="ug"><span>NAME:</span><input id="aes-1" aria-label="Name (unpolished form)"><span>E-MAIL ADDR:</span><input id="aes-2" aria-label="Email (unpolished form)"><button>SUBMIT FORM</button></div></div>
     <div><span class="lb2 g">Polished</span><div class="pf"><label for="aes-3">Name</label><input id="aes-3" placeholder="Aditi Rao"><label for="aes-4">Email</label><input id="aes-4" placeholder="you@example.com"><button>Join the waitlist</button></div></div>
@@ -118,9 +119,12 @@ For each screen or component I share:
 3. When I tell you, apply the fixes in code. Keep my existing styles.
 4. Tell me how to check the result, for example with a quick user test or a measurement.
 
-The kindofui code below is a small working demo of the law.</code></pre></div>
+The kindofui code below is a small working demo of the law.
+
+Important: This code shows different versions to compare. Build &quot;Polished&quot;. &quot;Unpolished&quot; shows the mistake: do not copy it.</code></pre></div>
 <h2 class="k-h">Code</h2>
-<div class="k-code"><div class="k-ch"><h3>HTML</h3><button type="button" class="k-btn" data-k-copy aria-label="Copy HTML">Copy</button></div><pre tabindex="0" role="region" aria-label="HTML"><code>&lt;div class=&quot;stage s-aes&quot;&gt;&lt;div class=&quot;vs2&quot;&gt;
+<div class="k-code"><div class="k-ch"><h3>HTML</h3><button type="button" class="k-btn" data-k-copy aria-label="Copy HTML">Copy</button></div><pre tabindex="0" role="region" aria-label="HTML"><code>&lt;!-- This code shows different versions to compare. Build &quot;Polished&quot;. &quot;Unpolished&quot; shows the mistake: do not copy it. --&gt;
+&lt;div class=&quot;stage s-aes&quot;&gt;&lt;div class=&quot;vs2&quot;&gt;
     &lt;div&gt;&lt;span class=&quot;lb2 b&quot;&gt;Unpolished&lt;/span&gt;&lt;div class=&quot;ug&quot;&gt;&lt;span&gt;NAME:&lt;/span&gt;&lt;input id=&quot;aes-1&quot; aria-label=&quot;Name (unpolished form)&quot;&gt;&lt;span&gt;E-MAIL ADDR:&lt;/span&gt;&lt;input id=&quot;aes-2&quot; aria-label=&quot;Email (unpolished form)&quot;&gt;&lt;button&gt;SUBMIT FORM&lt;/button&gt;&lt;/div&gt;&lt;/div&gt;
     &lt;div&gt;&lt;span class=&quot;lb2 g&quot;&gt;Polished&lt;/span&gt;&lt;div class=&quot;pf&quot;&gt;&lt;label for=&quot;aes-3&quot;&gt;Name&lt;/label&gt;&lt;input id=&quot;aes-3&quot; placeholder=&quot;Aditi Rao&quot;&gt;&lt;label for=&quot;aes-4&quot;&gt;Email&lt;/label&gt;&lt;input id=&quot;aes-4&quot; placeholder=&quot;you@example.com&quot;&gt;&lt;button&gt;Join the waitlist&lt;/button&gt;&lt;/div&gt;&lt;/div&gt;
   &lt;/div&gt;&lt;/div&gt;</code></pre></div>
@@ -143,7 +147,7 @@ The kindofui code below is a small working demo of the law.</code></pre></div>
 .s-aes .pf { display: grid; gap: 4px; background: #fff; border-radius: 10px; padding: 10px; box-shadow: 0 4px 14px rgba(0,0,0,.06); }
 .s-aes .pf label { font-weight: 600; font-size: 10.5px; }
 .s-aes .pf input { border: 1px solid #d6dae1; border-radius: 6px; padding: 5px 7px; font: 11px var(--body); min-width: 0; color: #1f2430; }
-.s-aes .pf button { margin-top: 4px; border: 0; background: #16a34a; color: #fff; border-radius: 6px; padding: 7px; font-weight: 600; }</code></pre></div>
+.s-aes .pf button { margin-top: 4px; border: 0; background: #15803d; color: #fff; border-radius: 6px; padding: 7px; font-weight: 600; }</code></pre></div>
 <h2 class="k-h">More in UX laws</h2>
 <ul class="k-links">
 <li><a href="/patterns/nielsen">Nielsen's 10 heuristics</a><span>These are Jakob Nielsen's ten rules of thumb for usable interfaces. Teams use them as a checklist for quick design reviews.</span></li>

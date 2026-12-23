@@ -31,7 +31,7 @@ The kindofui code below is a small working demo of the method.
 
 ## Code
 
-Copy and adapt the code. The HTML and CSS apply only to this demo. They do not change the page that you paste them into.
+Copy and adapt the code. Most of the CSS applies only to this demo. Your page shares these names: `:root`, `.ln`. Before you paste the code, make sure that your page does not use them for something else.
 
 ### HTML
 
@@ -59,7 +59,7 @@ Copy and adapt the code. The HTML and CSS apply only to this demo. They do not c
 .s-atom>:first-child { margin-left: auto; }
 .s-atom>:last-child { margin-right: auto; }
 .s-atom figure { margin: 0; display: grid; gap: 8px; justify-items: center; flex: none; }
-.s-atom figcaption { font: 10px var(--mono); color: #6b7280; text-align: center; }
+.s-atom figcaption { font: 10px var(--mono); color: #5f6674; text-align: center; }
 .s-atom .arr { color: #9ca3af; font-size: 14px; flex: none; }
 .s-atom .fr { background: #fff; border: 1px solid #dfe3ea; border-radius: 6px; padding: 6px; display: grid; gap: 4px; }
 .s-atom .btn { background: #3557e0; color: #fff; border-radius: 4px; font-size: 9px; padding: 3px 7px; }

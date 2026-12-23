@@ -9,6 +9,7 @@ About 1 in 12 men of Northern European descent has red-green color blindness. Ne
 - **Good for:** Charts, status colors, maps
 - **Watch out:** Red vs green as the only signal
 - **Seen in:** GitHub color-blind themes, Tableau palettes, transit maps
+- **Before you copy:** This code shows different versions to compare. Build "Blue vs orange + labels". "Red vs green only" shows the mistake: do not copy it.
 - **Browser support:** Works in all major browsers (Baseline Widely available). Browsers support every web feature that the site found in this code.
 
 ## Prompt for an AI assistant
@@ -29,13 +30,16 @@ Steps:
 
 The kindofui code below is a small working demo of the practice.
 
+Important: This code shows different versions to compare. Build "Blue vs orange + labels". "Red vs green only" shows the mistake: do not copy it.
+
 ## Code
 
-Copy and adapt the code. The HTML and CSS apply only to this demo. They do not change the page that you paste them into.
+Copy and adapt the code. Most of the CSS applies only to this demo. Your page shares these names: `:root`, `.vs2`. Before you paste the code, make sure that your page does not use them for something else.
 
 ### HTML
 
 ```html
+<!-- This code shows different versions to compare. Build "Blue vs orange + labels". "Red vs green only" shows the mistake: do not copy it. -->
 <div class="stage s-cb"><div class="vs2">
     <div><span class="lb2 b">Red vs green only</span><div class="ch rg"><i style="height:70%"></i><i style="height:45%"></i><i style="height:85%"></i><i style="height:55%"></i></div><small>Profit / loss by color only</small></div>
     <div><span class="lb2 g">Blue vs orange + labels</span><div class="ch bo"><i style="height:70%"><em>+70</em></i><i style="height:45%"><em>−45</em></i><i style="height:85%"><em>+85</em></i><i style="height:55%"><em>−55</em></i></div><small>Color, pattern and labels</small></div>

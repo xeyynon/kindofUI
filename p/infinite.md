@@ -36,7 +36,7 @@ Use the kindofui reference code below for the look and behaviour. Adapt it to my
 
 ## Code
 
-Copy and adapt the code. The HTML and CSS apply only to this demo. They do not change the page that you paste them into.
+Copy and adapt the code. Most of the CSS applies only to this demo. Your page shares these names: `:root`. Before you paste the code, make sure that your page does not use them for something else.
 
 ### HTML
 
@@ -58,10 +58,10 @@ Copy and adapt the code. The HTML and CSS apply only to this demo. They do not c
 .s-inf button { font: inherit; cursor: pointer; }
 .s-inf { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; padding: 12px; background: #f3f4f7; font-size: 11px; color: #2b3040; }
 .s-inf .col { display: grid; grid-template-rows: auto 1fr auto; gap: 6px; min-height: 0; }
-.s-inf .lbl { font: 10px var(--mono); color: #888; text-transform: uppercase; }
+.s-inf .lbl { font: 10px var(--mono); color: #6e6e6e; text-transform: uppercase; }
 .s-inf .feed { overflow-y: auto; display: grid; gap: 5px; align-content: start; padding-right: 2px; }
 .s-inf .it { background: #fff; border: 1px solid #e3e6ec; border-radius: 6px; padding: 7px 8px; }
-.s-inf .ld { text-align: center; color: #888; padding: 4px; }
+.s-inf .ld { text-align: center; color: #6e6e6e; padding: 4px; }
 .s-inf .pg { display: flex; gap: 4px; justify-content: center; }
 .s-inf .pg button { border: 1px solid #d6dae1; background: #fff; border-radius: 5px; min-width: 24px; height: 24px; font-size: 11px; }
 .s-inf .pg button.on { background: #3557e0; color: #fff; border-color: #3557e0; }

@@ -76,7 +76,7 @@ body{margin:0;background:var(--k-bg);color:var(--k-fg);font:400 16px/1.6 Figtree
 .vs2 .lb2.g { color: #067647; }
 .s-aria code { font: 10px/1.4 var(--mono); background: #1f2430; color: #e5e7eb; border-radius: 6px; padding: 6px 8px; overflow-wrap: anywhere; display: block; }
 .s-aria .sr { display: grid; gap: 2px; background: #fff; border: 1px dashed #cfd5dd; border-radius: 6px; padding: 5px 7px; }
-.s-aria .sr small { color: #888; font-size: 9px; text-transform: uppercase; letter-spacing: .06em; }
+.s-aria .sr small { color: #6e6e6e; font-size: 9px; text-transform: uppercase; letter-spacing: .06em; }
 .s-aria .sr b { font-weight: 600; font-size: 10.5px; }
 </style>
 </head>
@@ -88,6 +88,7 @@ body{margin:0;background:var(--k-bg);color:var(--k-fg);font:400 16px/1.6 Figtree
 <h1>Semantic HTML &amp; ARIA</h1>
 <p class="k-lead">Use real buttons, labels and alt text so screen readers can announce what things are. Add ARIA only when native HTML cannot do it.</p>
 <div class="k-demo" role="group" aria-label="Live demo: Semantic HTML &amp; ARIA">
+<!-- This code shows different versions to compare. Build "Real meaning". "No meaning" shows the mistake: do not copy it. -->
 <div class="stage s-aria"><div class="vs2">
     <div><span class="lb2 b">No meaning</span><code>&lt;div class="icon"&gt;⌕&lt;/div&gt;</code><div class="sr"><small>Screen reader says</small><b>Nothing useful, and it can't be reached with Tab</b></div><code>&lt;img src="shoe.jpg"&gt;</code><div class="sr"><small>Screen reader says</small><b>"shoe dot jpg, image"</b></div></div>
     <div><span class="lb2 g">Real meaning</span><code>&lt;button aria-label="Search"&gt;⌕&lt;/button&gt;</code><div class="sr"><small>Screen reader says</small><b>"Search, button"</b></div><code>&lt;img alt="Red running shoe, side view"&gt;</code><div class="sr"><small>Screen reader says</small><b>"Red running shoe, side view, image"</b></div></div>
@@ -115,9 +116,12 @@ Steps:
 3. Follow WCAG 2.2 AA. For each fix, say which success criterion it covers.
 4. Tell me how to test it myself: keyboard only, a screen reader, 200% zoom and reduced motion.
 
-The kindofui code below is a small working demo of the practice.</code></pre></div>
+The kindofui code below is a small working demo of the practice.
+
+Important: This code shows different versions to compare. Build &quot;Real meaning&quot;. &quot;No meaning&quot; shows the mistake: do not copy it.</code></pre></div>
 <h2 class="k-h">Code</h2>
-<div class="k-code"><div class="k-ch"><h3>HTML</h3><button type="button" class="k-btn" data-k-copy aria-label="Copy HTML">Copy</button></div><pre tabindex="0" role="region" aria-label="HTML"><code>&lt;div class=&quot;stage s-aria&quot;&gt;&lt;div class=&quot;vs2&quot;&gt;
+<div class="k-code"><div class="k-ch"><h3>HTML</h3><button type="button" class="k-btn" data-k-copy aria-label="Copy HTML">Copy</button></div><pre tabindex="0" role="region" aria-label="HTML"><code>&lt;!-- This code shows different versions to compare. Build &quot;Real meaning&quot;. &quot;No meaning&quot; shows the mistake: do not copy it. --&gt;
+&lt;div class=&quot;stage s-aria&quot;&gt;&lt;div class=&quot;vs2&quot;&gt;
     &lt;div&gt;&lt;span class=&quot;lb2 b&quot;&gt;No meaning&lt;/span&gt;&lt;code&gt;&amp;lt;div class=&quot;icon&quot;&amp;gt;⌕&amp;lt;/div&amp;gt;&lt;/code&gt;&lt;div class=&quot;sr&quot;&gt;&lt;small&gt;Screen reader says&lt;/small&gt;&lt;b&gt;Nothing useful, and it can't be reached with Tab&lt;/b&gt;&lt;/div&gt;&lt;code&gt;&amp;lt;img src=&quot;shoe.jpg&quot;&amp;gt;&lt;/code&gt;&lt;div class=&quot;sr&quot;&gt;&lt;small&gt;Screen reader says&lt;/small&gt;&lt;b&gt;&quot;shoe dot jpg, image&quot;&lt;/b&gt;&lt;/div&gt;&lt;/div&gt;
     &lt;div&gt;&lt;span class=&quot;lb2 g&quot;&gt;Real meaning&lt;/span&gt;&lt;code&gt;&amp;lt;button aria-label=&quot;Search&quot;&amp;gt;⌕&amp;lt;/button&amp;gt;&lt;/code&gt;&lt;div class=&quot;sr&quot;&gt;&lt;small&gt;Screen reader says&lt;/small&gt;&lt;b&gt;&quot;Search, button&quot;&lt;/b&gt;&lt;/div&gt;&lt;code&gt;&amp;lt;img alt=&quot;Red running shoe, side view&quot;&amp;gt;&lt;/code&gt;&lt;div class=&quot;sr&quot;&gt;&lt;small&gt;Screen reader says&lt;/small&gt;&lt;b&gt;&quot;Red running shoe, side view, image&quot;&lt;/b&gt;&lt;/div&gt;&lt;/div&gt;
   &lt;/div&gt;&lt;/div&gt;</code></pre></div>
@@ -136,7 +140,7 @@ The kindofui code below is a small working demo of the practice.</code></pre></d
 .vs2 .lb2.g { color: #067647; }
 .s-aria code { font: 10px/1.4 var(--mono); background: #1f2430; color: #e5e7eb; border-radius: 6px; padding: 6px 8px; overflow-wrap: anywhere; display: block; }
 .s-aria .sr { display: grid; gap: 2px; background: #fff; border: 1px dashed #cfd5dd; border-radius: 6px; padding: 5px 7px; }
-.s-aria .sr small { color: #888; font-size: 9px; text-transform: uppercase; letter-spacing: .06em; }
+.s-aria .sr small { color: #6e6e6e; font-size: 9px; text-transform: uppercase; letter-spacing: .06em; }
 .s-aria .sr b { font-weight: 600; font-size: 10.5px; }</code></pre></div>
 <h2 class="k-h">More in Accessibility and motion</h2>
 <ul class="k-links">

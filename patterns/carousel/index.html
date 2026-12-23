@@ -89,8 +89,8 @@ body{margin:0;background:var(--k-bg);color:var(--k-fg);font:400 16px/1.6 Figtree
 <h1>Carousel / slider</h1>
 <p class="k-lead">One slide at a time with arrows and dots.</p>
 <div class="k-demo" role="group" aria-label="Live demo: Carousel / slider">
-<div class="stage s-car">
-    <div class="tr" id="car-tr" tabindex="0" role="region" aria-label="Carousel slides"><div class="sl" style="background:linear-gradient(135deg,#f6d365,#fda085)"><b>Summer sale</b><span>Up to 40% off sandals</span></div><div class="sl" style="background:linear-gradient(135deg,#43cea2,#185a9d)"><b>New: Trail series</b><span>Built for monsoon hikes</span></div><div class="sl" style="background:linear-gradient(135deg,#a18cd1,#7b4397)"><b>Members get more</b><span>Free delivery, always</span></div><div class="sl" style="background:linear-gradient(135deg,#30cfd0,#330867)"><b>Gift cards</b><span>From ₹500</span></div></div>
+<div class="stage s-car" role="region" aria-roledescription="carousel" aria-label="Offers">
+    <div class="tr" id="car-tr" tabindex="0" role="group" aria-label="Slides"><div class="sl" role="group" aria-roledescription="slide" aria-label="1 of 4" style="background:linear-gradient(135deg,#f6d365,#fda085)"><b>Summer sale</b><span>Up to 40% off sandals</span></div><div class="sl" role="group" aria-roledescription="slide" aria-label="2 of 4" style="background:linear-gradient(135deg,#43cea2,#185a9d)"><b>New: Trail series</b><span>Built for monsoon hikes</span></div><div class="sl" role="group" aria-roledescription="slide" aria-label="3 of 4" style="background:linear-gradient(135deg,#a18cd1,#7b4397)"><b>Members get more</b><span>Free delivery, always</span></div><div class="sl" role="group" aria-roledescription="slide" aria-label="4 of 4" style="background:linear-gradient(135deg,#30cfd0,#330867)"><b>Gift cards</b><span>From ₹500</span></div></div>
     <button class="ar l" id="car-p" aria-label="Previous slide">‹</button><button class="ar r" id="car-n" aria-label="Next slide">›</button>
     <div class="dots" id="car-d"></div>
   </div>
@@ -98,18 +98,18 @@ body{margin:0;background:var(--k-bg);color:var(--k-fg);font:400 16px/1.6 Figtree
 </div>
 <dl class="k-facts">
 <div><dt>Good for</dt><dd>A few equally important visual items.</dd></div>
-<div><dt>Watch out</dt><dd>Key content in later slides, because most people never see every slide.</dd></div>
+<div><dt>Watch out</dt><dd>Key content in later slides, because some people never see every slide.</dd></div>
 <div><dt>Seen in</dt><dd>Amazon and eBay homepages.</dd></div>
-<div><dt>Browser support</dt><dd>Works in all major browsers (Baseline Widely available). Browsers support every web feature that the site found in this code.</dd></div>
+<div><dt>Browser support</dt><dd>scrollbar-width (since Dec 2024) is fine in current major browsers but not older ones (Baseline Newly available).</dd></div>
 </dl>
 <h2 class="k-h">Prompt for an AI assistant</h2>
 <div class="k-code"><div class="k-ch"><h3>Prompt</h3><button type="button" class="k-btn" data-k-copy aria-label="Copy Prompt">Copy</button></div><pre tabindex="0" role="region" aria-label="Prompt" class="k-wrap"><code>Build this layout for my page: Carousel / slider.
 
 What it is: One slide at a time with arrows and dots.
 Good for: A few equally important visual items.
-Watch out: Key content in later slides, because most people never see every slide.
+Watch out: Key content in later slides, because some people never see every slide.
 Seen in: Amazon and eBay homepages
-Browser support: Works in all major browsers (Baseline Widely available). Browsers support every web feature that the site found in this code.
+Browser support: scrollbar-width (since Dec 2024) is fine in current major browsers but not older ones (Baseline Newly available).
 
 Requirements:
 1. Match my existing stack, components and design tokens. If I have none, use semantic HTML, CSS and a little vanilla JavaScript.
@@ -122,8 +122,8 @@ Requirements:
 
 Use the kindofui reference code below for the look and behaviour. Adapt it to my project. Do not paste it as is.</code></pre></div>
 <h2 class="k-h">Code</h2>
-<div class="k-code"><div class="k-ch"><h3>HTML</h3><button type="button" class="k-btn" data-k-copy aria-label="Copy HTML">Copy</button></div><pre tabindex="0" role="region" aria-label="HTML"><code>&lt;div class=&quot;stage s-car&quot;&gt;
-    &lt;div class=&quot;tr&quot; id=&quot;car-tr&quot; tabindex=&quot;0&quot; role=&quot;region&quot; aria-label=&quot;Carousel slides&quot;&gt;&lt;div class=&quot;sl&quot; style=&quot;background:linear-gradient(135deg,#f6d365,#fda085)&quot;&gt;&lt;b&gt;Summer sale&lt;/b&gt;&lt;span&gt;Up to 40% off sandals&lt;/span&gt;&lt;/div&gt;&lt;div class=&quot;sl&quot; style=&quot;background:linear-gradient(135deg,#43cea2,#185a9d)&quot;&gt;&lt;b&gt;New: Trail series&lt;/b&gt;&lt;span&gt;Built for monsoon hikes&lt;/span&gt;&lt;/div&gt;&lt;div class=&quot;sl&quot; style=&quot;background:linear-gradient(135deg,#a18cd1,#7b4397)&quot;&gt;&lt;b&gt;Members get more&lt;/b&gt;&lt;span&gt;Free delivery, always&lt;/span&gt;&lt;/div&gt;&lt;div class=&quot;sl&quot; style=&quot;background:linear-gradient(135deg,#30cfd0,#330867)&quot;&gt;&lt;b&gt;Gift cards&lt;/b&gt;&lt;span&gt;From ₹500&lt;/span&gt;&lt;/div&gt;&lt;/div&gt;
+<div class="k-code"><div class="k-ch"><h3>HTML</h3><button type="button" class="k-btn" data-k-copy aria-label="Copy HTML">Copy</button></div><pre tabindex="0" role="region" aria-label="HTML"><code>&lt;div class=&quot;stage s-car&quot; role=&quot;region&quot; aria-roledescription=&quot;carousel&quot; aria-label=&quot;Offers&quot;&gt;
+    &lt;div class=&quot;tr&quot; id=&quot;car-tr&quot; tabindex=&quot;0&quot; role=&quot;group&quot; aria-label=&quot;Slides&quot;&gt;&lt;div class=&quot;sl&quot; role=&quot;group&quot; aria-roledescription=&quot;slide&quot; aria-label=&quot;1 of 4&quot; style=&quot;background:linear-gradient(135deg,#f6d365,#fda085)&quot;&gt;&lt;b&gt;Summer sale&lt;/b&gt;&lt;span&gt;Up to 40% off sandals&lt;/span&gt;&lt;/div&gt;&lt;div class=&quot;sl&quot; role=&quot;group&quot; aria-roledescription=&quot;slide&quot; aria-label=&quot;2 of 4&quot; style=&quot;background:linear-gradient(135deg,#43cea2,#185a9d)&quot;&gt;&lt;b&gt;New: Trail series&lt;/b&gt;&lt;span&gt;Built for monsoon hikes&lt;/span&gt;&lt;/div&gt;&lt;div class=&quot;sl&quot; role=&quot;group&quot; aria-roledescription=&quot;slide&quot; aria-label=&quot;3 of 4&quot; style=&quot;background:linear-gradient(135deg,#a18cd1,#7b4397)&quot;&gt;&lt;b&gt;Members get more&lt;/b&gt;&lt;span&gt;Free delivery, always&lt;/span&gt;&lt;/div&gt;&lt;div class=&quot;sl&quot; role=&quot;group&quot; aria-roledescription=&quot;slide&quot; aria-label=&quot;4 of 4&quot; style=&quot;background:linear-gradient(135deg,#30cfd0,#330867)&quot;&gt;&lt;b&gt;Gift cards&lt;/b&gt;&lt;span&gt;From ₹500&lt;/span&gt;&lt;/div&gt;&lt;/div&gt;
     &lt;button class=&quot;ar l&quot; id=&quot;car-p&quot; aria-label=&quot;Previous slide&quot;&gt;‹&lt;/button&gt;&lt;button class=&quot;ar r&quot; id=&quot;car-n&quot; aria-label=&quot;Next slide&quot;&gt;›&lt;/button&gt;
     &lt;div class=&quot;dots&quot; id=&quot;car-d&quot;&gt;&lt;/div&gt;
   &lt;/div&gt;</code></pre></div>
@@ -154,7 +154,7 @@ Use the kindofui reference code below for the look and behaviour. Adapt it to my
     d.innerHTML = Array.from({ length: n }, (_, i) =&gt; `&lt;button aria-label=&quot;Slide ${i + 1}&quot;&gt;&lt;/button&gt;`).join(''); const dots = [...d.children];
     const cur = () =&gt; Math.round(tr.scrollLeft / (tr.clientWidth + 10));
     const go = i =&gt; tr.scrollTo({ left: Math.max(0, Math.min(n - 1, i)) * (tr.clientWidth + 10), behavior: 'smooth' });
-    const upd = () =&gt; { const i = cur(); dots.forEach((b, j) =&gt; b.classList.toggle('on', i === j)); };
+    const upd = () =&gt; { const i = cur(); dots.forEach((b, j) =&gt; { b.classList.toggle('on', i === j); if (i === j) b.setAttribute('aria-current', 'true'); else b.removeAttribute('aria-current'); }); };
     tr.addEventListener('scroll', upd, { passive: true }); dots.forEach((b, i) =&gt; b.addEventListener('click', () =&gt; go(i)));
     on('#car-p', 'click', () =&gt; go(cur() - 1)); on('#car-n', 'click', () =&gt; go(cur() + 1)); upd();
   })();
@@ -182,7 +182,7 @@ Use the kindofui reference code below for the look and behaviour. Adapt it to my
     d.innerHTML = Array.from({ length: n }, (_, i) => `<button aria-label="Slide ${i + 1}"></button>`).join(''); const dots = [...d.children];
     const cur = () => Math.round(tr.scrollLeft / (tr.clientWidth + 10));
     const go = i => tr.scrollTo({ left: Math.max(0, Math.min(n - 1, i)) * (tr.clientWidth + 10), behavior: 'smooth' });
-    const upd = () => { const i = cur(); dots.forEach((b, j) => b.classList.toggle('on', i === j)); };
+    const upd = () => { const i = cur(); dots.forEach((b, j) => { b.classList.toggle('on', i === j); if (i === j) b.setAttribute('aria-current', 'true'); else b.removeAttribute('aria-current'); }); };
     tr.addEventListener('scroll', upd, { passive: true }); dots.forEach((b, i) => b.addEventListener('click', () => go(i)));
     on('#car-p', 'click', () => go(cur() - 1)); on('#car-n', 'click', () => go(cur() + 1)); upd();
   })();

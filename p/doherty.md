@@ -9,6 +9,7 @@ People stay engaged when the system answers in well under a second. The usual ru
 - **Good for:** Responses in under 400 ms, or feedback at once
 - **Watch out:** Long silent waits with no feedback
 - **Based on:** Walter Doherty and Arvind Thadhani, 1982, IBM, The Economic Value of Rapid Response Time
+- **Before you copy:** This code shows different versions to compare. Build "Under 400 ms". "1.5 s response" shows the mistake: do not copy it.
 - **Browser support:** Works in all major browsers (Baseline Widely available). Browsers support every web feature that the site found in this code.
 
 ## Prompt for an AI assistant
@@ -29,13 +30,16 @@ For each screen or component I share:
 
 The kindofui code below is a small working demo of the law.
 
+Important: This code shows different versions to compare. Build "Under 400 ms". "1.5 s response" shows the mistake: do not copy it.
+
 ## Code
 
-Copy and adapt the code. The HTML and CSS apply only to this demo. They do not change the page that you paste them into.
+Copy and adapt the code. Most of the CSS applies only to this demo. Your page shares these names: `:root`, `.vs2`, `@keyframes spin`. Before you paste the code, make sure that your page does not use them for something else.
 
 ### HTML
 
 ```html
+<!-- This code shows different versions to compare. Build "Under 400 ms". "1.5 s response" shows the mistake: do not copy it. -->
 <div class="stage s-doh"><div class="vs2">
     <div><span class="lb2 b">1.5 s response</span><button class="ld2" data-ms="1500">Load photos</button><div class="out"><span>Click to feel the wait</span></div></div>
     <div><span class="lb2 g">Under 400 ms</span><button class="ld2" data-ms="120">Load photos</button><div class="out"><span>Click to compare</span></div></div>

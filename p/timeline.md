@@ -34,7 +34,7 @@ Use the kindofui reference code below for the look and behaviour. Adapt it to my
 
 ## Code
 
-Copy and adapt the code. The HTML and CSS apply only to this demo. They do not change the page that you paste them into.
+Copy and adapt the code. The CSS applies only to this demo. It does not change the page that you paste it into.
 
 ### HTML
 
@@ -52,12 +52,12 @@ Copy and adapt the code. The HTML and CSS apply only to this demo. They do not c
 .s-tl { background: #fff; color: #1f2430; padding: 18px 20px; font-size: 12px; }
 .s-tl ol { list-style: none; margin: 0; padding: 0; display: grid; gap: 14px; position: relative; }
 .s-tl ol::before { content: ""; position: absolute; left: 7px; top: 6px; bottom: 6px; width: 2px; background: #e3e6ec; }
-.s-tl li { position: relative; padding-left: 28px; display: grid; gap: 1px; color: #9aa0aa; }
+.s-tl li { position: relative; padding-left: 28px; display: grid; gap: 1px; color: #6b7280; }
 .s-tl li::before { content: ""; position: absolute; left: 0; top: 2px; width: 16px; height: 16px; border-radius: 50%; background: #fff; border: 2px solid #d0d5de; box-sizing: border-box; }
 .s-tl li.done,.s-tl li.cur { color: #1f2430; }
 .s-tl li.done::before { background: #16a34a; border-color: #16a34a; }
 .s-tl li.cur::before { border-color: #3557e0; box-shadow: 0 0 0 4px rgba(53,87,224,.2); }
-.s-tl li span { font-size: 11px; color: #888; }
+.s-tl li span { font-size: 11px; color: #6e6e6e; }
 ```
 
 No JavaScript needed.

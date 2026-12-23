@@ -9,6 +9,7 @@ Fast requests show no loader at all. A spinner appears only if the wait passes a
 - **Good for:** Buttons, refreshes and requests that are usually fast
 - **Watch out:** Extra wait from a delay plus a minimum display time, and the two set apart instead of together
 - **Based on:** NN/g on progress indicators (no looped animation under 1 second); the spin-delay library's defaults. The exact numbers are common practice, not research.
+- **Before you copy:** This code shows different versions to compare. Build "Delayed spinner". "Spinner at once" shows the mistake: do not copy it.
 - **Browser support:** accent-color is not in every major browser yet (web-features). Keep a fallback.
 
 ## Prompt for an AI assistant
@@ -32,13 +33,16 @@ Requirements:
 
 Use the kindofui reference code below for the look and behaviour. Adapt it to my project. Do not paste it as is.
 
+Important: This code shows different versions to compare. Build "Delayed spinner". "Spinner at once" shows the mistake: do not copy it.
+
 ## Code
 
-Copy and adapt the code. The HTML and CSS apply only to this demo. They do not change the page that you paste them into.
+Copy and adapt the code. Most of the CSS applies only to this demo. Your page shares these names: `:root`, `[hidden]`, `@keyframes s2spin`. Before you paste the code, make sure that your page does not use them for something else.
 
 ### HTML
 
 ```html
+<!-- This code shows different versions to compare. Build "Delayed spinner". "Spinner at once" shows the mistake: do not copy it. -->
 <div class="stage s-dly">
     <label class="ctl">Response time <input type="range" min="100" max="3000" step="50" value="150" aria-label="Response time in milliseconds"><output>150 ms</output></label>
     <div class="two">

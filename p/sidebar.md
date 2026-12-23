@@ -36,7 +36,7 @@ Use the kindofui reference code below for the look and behaviour. Adapt it to my
 
 ## Code
 
-Copy and adapt the code. The HTML and CSS apply only to this demo. They do not change the page that you paste them into.
+Copy and adapt the code. The CSS applies only to this demo. It does not change the page that you paste it into.
 
 ### HTML
 
@@ -44,8 +44,8 @@ Copy and adapt the code. The HTML and CSS apply only to this demo. They do not c
 <div class="stage s-side">
     <div class="sb"><b>Acme team ▾</b><span>Threads</span><span>Mentions</span><small>Channels</small><span># general</span><span class="on"># design</span><span># launch</span><small>Direct</small><span>Kavya</span><span>Dev</span></div>
     <div class="mn"><b># design</b>
-      <div class="msg"><i style="background:#f59e0b"></i><div><b>Kavya</b> <span style="color:#999;font-size:10px">10:42</span><br>New icons are in Figma</div></div>
-      <div class="msg"><i style="background:#10b981"></i><div><b>Dev</b> <span style="color:#999;font-size:10px">10:45</span><br>Looks great, shipping today</div></div>
+      <div class="msg"><i style="background:#f59e0b"></i><div><b>Kavya</b> <span style="color:#6e6e6e;font-size:10px">10:42</span><br>New icons are in Figma</div></div>
+      <div class="msg"><i style="background:#10b981"></i><div><b>Dev</b> <span style="color:#6e6e6e;font-size:10px">10:45</span><br>Looks great, shipping today</div></div>
     </div>
   </div>
 ```

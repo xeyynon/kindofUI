@@ -9,6 +9,7 @@ Show the rules before people type. Tick each rule live when the password meets i
 - **Good for:** Sign up, password change, any new credential
 - **Watch out:** Paste that the site blocks, or forced symbol rules
 - **Based on:** NIST SP 800-63B (no composition rules, allow paste, offer show password); NN/g on password creation (2015); Baymard on password rules (2022)
+- **Before you copy:** This code shows different versions to compare. Build "Rules up front". "Hidden rules" shows the mistake: do not copy it.
 - **Browser support:** Works in all major browsers (Baseline Widely available). Browsers support every web feature that the site found in this code.
 
 ## Prompt for an AI assistant
@@ -32,13 +33,16 @@ Requirements:
 
 Use the kindofui reference code below for the look and behaviour. Adapt it to my project. Do not paste it as is.
 
+Important: This code shows different versions to compare. Build "Rules up front". "Hidden rules" shows the mistake: do not copy it.
+
 ## Code
 
-Copy and adapt the code. The HTML and CSS apply only to this demo. They do not change the page that you paste them into.
+Copy and adapt the code. Most of the CSS applies only to this demo. Your page shares these names: `:root`. Before you paste the code, make sure that your page does not use them for something else.
 
 ### HTML
 
 ```html
+<!-- This code shows different versions to compare. Build "Rules up front". "Hidden rules" shows the mistake: do not copy it. -->
 <div class="stage s-pwd">
     <div class="seg" role="group" aria-label="Version"><button type="button" aria-pressed="true" data-m="bad">Hidden rules</button><button type="button" aria-pressed="false" data-m="good">Rules up front</button></div>
     <div class="frm"></div>

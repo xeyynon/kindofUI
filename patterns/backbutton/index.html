@@ -67,6 +67,7 @@ body{margin:0;background:var(--k-bg);color:var(--k-fg);font:400 16px/1.6 Figtree
 .s-back, .s-back *, .s-back *::before, .s-back *::after { box-sizing: border-box; }
 .s-back { position: relative; height: 290px; border-bottom: 1px solid transparent; overflow: hidden; font: 15px/1.55 system-ui, sans-serif; color: #1f2430; color-scheme: light; }
 .s-back button { font: inherit; cursor: pointer; }
+[hidden] { display: none !important; }
 .s-dly,.s-rsv,.s-esum,.s-lbl,.s-pwd,.s-dbl,.s-deb,.s-inl,.s-fcs,.s-back { background: #fff; color: #1f2430; font-size: 12px; padding: 12px 14px; }
 .s-esum .seg,.s-lbl .seg,.s-pwd .seg,.s-fcs .seg,.s-back .seg { display: flex; border: 1px solid #c9ced8; border-radius: 7px; overflow: hidden; margin-bottom: 9px; }
 .s-esum .seg button,.s-lbl .seg button,.s-pwd .seg button,.s-fcs .seg button,.s-back .seg button { flex: 1; border: 0; border-left: 1px solid #c9ced8; background: #fff; color: #4a5160; padding: 5px 6px; font: 600 11px var(--body); }
@@ -102,6 +103,7 @@ body{margin:0;background:var(--k-bg);color:var(--k-fg);font:400 16px/1.6 Figtree
 <h1>Back button closes overlays</h1>
 <p class="k-lead">People expect Back to undo what looks like a new page: a photo opened full screen, a filter, a step. Add a history entry for those views. Then Back closes the photo and does not leave the whole page, so people keep their place.</p>
 <div class="k-demo" role="group" aria-label="Live demo: Back button closes overlays">
+<!-- This code shows different versions to compare. Build "Back closes the photo". "Back leaves the page" shows the mistake: do not copy it. -->
 <div class="stage s-back">
     <div class="seg" role="group" aria-label="Version"><button type="button" aria-pressed="true" data-m="no">Back leaves the page</button><button type="button" aria-pressed="false" data-m="yes">Back closes the photo</button></div>
     <div class="win"><div class="chrome"><button type="button" class="bk" aria-label="Back"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 3 5 8l5 5"></path></svg></button><span class="url">shop.example/lamps</span></div><div class="page"></div></div>
@@ -133,9 +135,12 @@ Requirements:
 6. Use realistic content instead of lorem ipsum. Do not add features that I did not ask for.
 7. Target browsers: use web features that are Baseline Widely available. If you use newer ones (see Browser support), add a fallback.
 
-Use the kindofui reference code below for the look and behaviour. Adapt it to my project. Do not paste it as is.</code></pre></div>
+Use the kindofui reference code below for the look and behaviour. Adapt it to my project. Do not paste it as is.
+
+Important: This code shows different versions to compare. Build &quot;Back closes the photo&quot;. &quot;Back leaves the page&quot; shows the mistake: do not copy it.</code></pre></div>
 <h2 class="k-h">Code</h2>
-<div class="k-code"><div class="k-ch"><h3>HTML</h3><button type="button" class="k-btn" data-k-copy aria-label="Copy HTML">Copy</button></div><pre tabindex="0" role="region" aria-label="HTML"><code>&lt;div class=&quot;stage s-back&quot;&gt;
+<div class="k-code"><div class="k-ch"><h3>HTML</h3><button type="button" class="k-btn" data-k-copy aria-label="Copy HTML">Copy</button></div><pre tabindex="0" role="region" aria-label="HTML"><code>&lt;!-- This code shows different versions to compare. Build &quot;Back closes the photo&quot;. &quot;Back leaves the page&quot; shows the mistake: do not copy it. --&gt;
+&lt;div class=&quot;stage s-back&quot;&gt;
     &lt;div class=&quot;seg&quot; role=&quot;group&quot; aria-label=&quot;Version&quot;&gt;&lt;button type=&quot;button&quot; aria-pressed=&quot;true&quot; data-m=&quot;no&quot;&gt;Back leaves the page&lt;/button&gt;&lt;button type=&quot;button&quot; aria-pressed=&quot;false&quot; data-m=&quot;yes&quot;&gt;Back closes the photo&lt;/button&gt;&lt;/div&gt;
     &lt;div class=&quot;win&quot;&gt;&lt;div class=&quot;chrome&quot;&gt;&lt;button type=&quot;button&quot; class=&quot;bk&quot; aria-label=&quot;Back&quot;&gt;&lt;svg viewBox=&quot;0 0 16 16&quot; fill=&quot;none&quot; stroke=&quot;currentColor&quot; stroke-width=&quot;1.8&quot; stroke-linecap=&quot;round&quot; stroke-linejoin=&quot;round&quot; aria-hidden=&quot;true&quot;&gt;&lt;path d=&quot;M10 3 5 8l5 5&quot;&gt;&lt;/path&gt;&lt;/svg&gt;&lt;/button&gt;&lt;span class=&quot;url&quot;&gt;shop.example/lamps&lt;/span&gt;&lt;/div&gt;&lt;div class=&quot;page&quot;&gt;&lt;/div&gt;&lt;/div&gt;
     &lt;p class=&quot;res&quot;&gt;Open a photo, then press the Back arrow.&lt;/p&gt;
@@ -146,6 +151,7 @@ Use the kindofui reference code below for the look and behaviour. Adapt it to my
 .s-back, .s-back *, .s-back *::before, .s-back *::after { box-sizing: border-box; }
 .s-back { position: relative; height: 290px; border-bottom: 1px solid transparent; overflow: hidden; font: 15px/1.55 system-ui, sans-serif; color: #1f2430; color-scheme: light; }
 .s-back button { font: inherit; cursor: pointer; }
+[hidden] { display: none !important; }
 .s-dly,.s-rsv,.s-esum,.s-lbl,.s-pwd,.s-dbl,.s-deb,.s-inl,.s-fcs,.s-back { background: #fff; color: #1f2430; font-size: 12px; padding: 12px 14px; }
 .s-esum .seg,.s-lbl .seg,.s-pwd .seg,.s-fcs .seg,.s-back .seg { display: flex; border: 1px solid #c9ced8; border-radius: 7px; overflow: hidden; margin-bottom: 9px; }
 .s-esum .seg button,.s-lbl .seg button,.s-pwd .seg button,.s-fcs .seg button,.s-back .seg button { flex: 1; border: 0; border-left: 1px solid #c9ced8; background: #fff; color: #4a5160; padding: 5px 6px; font: 600 11px var(--body); }
@@ -193,7 +199,7 @@ Use the kindofui reference code below for the look and behaviour. Adapt it to my
 <li><a href="/patterns/searchfirst">Search-first navigation</a><span>A big search box is the main way to navigate, with recent searches and live suggestions.</span></li>
 <li><a href="/patterns/stickynav">Top navbar (sticky header)</a><span>A horizontal menu at the top that stays pinned while the page scrolls under it.</span></li>
 <li><a href="/patterns/mega">Mega menu</a><span>A wide dropdown that shows many grouped links at once, often with a promo tile. Sites with lots of sections use it.</span></li>
-<li><a href="/patterns/hamburger">Hamburger menu</a><span>Three lines that open a hidden menu. This saves space on small screens.</span></li>
+<li><a href="/patterns/hamburger">Hamburger menu</a><span>Three lines that open a hidden menu. This saves space on small screens. Tab reaches each link, and Escape closes the menu.</span></li>
 <li><a href="/patterns/tabbar">Bottom tab bar</a><span>Three to five main sections pinned to the bottom of a phone screen, within easy reach of the thumb.</span></li>
 </ul>
 </main>

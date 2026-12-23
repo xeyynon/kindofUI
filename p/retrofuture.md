@@ -34,7 +34,7 @@ Use the kindofui reference code below for the look and behaviour. Adapt it to my
 
 ## Code
 
-Copy and adapt the code. The HTML and CSS apply only to this demo. They do not change the page that you paste them into.
+Copy and adapt the code. Most of the CSS applies only to this demo. Your page shares these names: `:root`, `@keyframes spin`. Before you paste the code, make sure that your page does not use them for something else.
 
 ### HTML
 
@@ -57,10 +57,10 @@ Copy and adapt the code. The HTML and CSS apply only to this demo. They do not c
 .s-rf button { font: inherit; cursor: pointer; }
 .s-rf { background: #f3e9d2; color: #1d3c45; display: grid; grid-template-columns: 110px 1fr; align-items: center; gap: 16px; padding: 0 20px; }
 .s-rf .atom { width: 110px; height: 110px; animation: spin 14s linear infinite; }
-.s-rf small { font: 700 10px var(--mono); letter-spacing: .15em; color: #e8743b; }
+.s-rf small { font: 700 10px var(--mono); letter-spacing: .15em; color: #b34802; }
 .s-rf h4 { font: 800 26px/1 var(--display); font-style: italic; margin: 4px 0 6px; }
 .s-rf p { margin: 0 0 10px; font-size: 12px; }
-.s-rf button { border: 0; background: #2a9d8f; color: #fff; font-weight: 700; padding: 8px 16px; border-radius: 999px 999px 999px 4px; }
+.s-rf button { border: 0; background: #1f766b; color: #fff; font-weight: 700; padding: 8px 16px; border-radius: 999px 999px 999px 4px; }
 .s-rf .star { position: absolute; right: 18px; top: 18px; width: 40px; height: 40px; background: #e8743b; clip-path: polygon(50% 0,58% 40%,100% 50%,58% 60%,50% 100%,42% 60%,0 50%,42% 40%); }
 @keyframes spin {
   to{transform:rotate(1turn)}

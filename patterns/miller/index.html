@@ -87,6 +87,7 @@ body{margin:0;background:var(--k-bg);color:var(--k-fg);font:400 16px/1.6 Figtree
 <h1>Miller's law (chunking)</h1>
 <p class="k-lead">Short-term memory holds only a handful of items. Miller said about 7, and later work says about 4. Break long numbers and lists into small groups.</p>
 <div class="k-demo" role="group" aria-label="Live demo: Miller's law (chunking)">
+<!-- This code shows different versions to compare. Build "Chunked". "One long string" shows the mistake: do not copy it. -->
 <div class="stage s-miller"><div class="vs2">
     <div><span class="lb2 b">One long string</span><code>9876543210</code><code>4821000012345678</code><code>ABCD0001234</code><small>Hard to read back or check</small></div>
     <div><span class="lb2 g">Chunked</span><code>98765 43210</code><code>4821 0000 1234 5678</code><code>ABCD 0001 234</code><small>Small groups are easy to hold in memory</small></div>
@@ -114,9 +115,12 @@ For each screen or component I share:
 3. When I tell you, apply the fixes in code. Keep my existing styles.
 4. Tell me how to check the result, for example with a quick user test or a measurement.
 
-The kindofui code below is a small working demo of the law.</code></pre></div>
+The kindofui code below is a small working demo of the law.
+
+Important: This code shows different versions to compare. Build &quot;Chunked&quot;. &quot;One long string&quot; shows the mistake: do not copy it.</code></pre></div>
 <h2 class="k-h">Code</h2>
-<div class="k-code"><div class="k-ch"><h3>HTML</h3><button type="button" class="k-btn" data-k-copy aria-label="Copy HTML">Copy</button></div><pre tabindex="0" role="region" aria-label="HTML"><code>&lt;div class=&quot;stage s-miller&quot;&gt;&lt;div class=&quot;vs2&quot;&gt;
+<div class="k-code"><div class="k-ch"><h3>HTML</h3><button type="button" class="k-btn" data-k-copy aria-label="Copy HTML">Copy</button></div><pre tabindex="0" role="region" aria-label="HTML"><code>&lt;!-- This code shows different versions to compare. Build &quot;Chunked&quot;. &quot;One long string&quot; shows the mistake: do not copy it. --&gt;
+&lt;div class=&quot;stage s-miller&quot;&gt;&lt;div class=&quot;vs2&quot;&gt;
     &lt;div&gt;&lt;span class=&quot;lb2 b&quot;&gt;One long string&lt;/span&gt;&lt;code&gt;9876543210&lt;/code&gt;&lt;code&gt;4821000012345678&lt;/code&gt;&lt;code&gt;ABCD0001234&lt;/code&gt;&lt;small&gt;Hard to read back or check&lt;/small&gt;&lt;/div&gt;
     &lt;div&gt;&lt;span class=&quot;lb2 g&quot;&gt;Chunked&lt;/span&gt;&lt;code&gt;98765 43210&lt;/code&gt;&lt;code&gt;4821 0000 1234 5678&lt;/code&gt;&lt;code&gt;ABCD 0001 234&lt;/code&gt;&lt;small&gt;Small groups are easy to hold in memory&lt;/small&gt;&lt;/div&gt;
   &lt;/div&gt;&lt;/div&gt;</code></pre></div>

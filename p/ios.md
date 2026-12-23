@@ -34,7 +34,7 @@ Use the kindofui reference code below for the look and behaviour. Adapt it to my
 
 ## Code
 
-Copy and adapt the code. The HTML and CSS apply only to this demo. They do not change the page that you paste them into.
+Copy and adapt the code. The CSS applies only to this demo. It does not change the page that you paste it into.
 
 ### HTML
 
@@ -55,13 +55,13 @@ Copy and adapt the code. The HTML and CSS apply only to this demo. They do not c
 .s-ios button { font: inherit; cursor: pointer; }
 .s-ios { background: #f2f2f7; color: #000; font: 13px -apple-system,"SF Pro Text",system-ui,sans-serif; padding: 14px 16px; display: grid; gap: 8px; align-content: start; }
 .s-ios h4 { margin: 0; font-size: 26px; font-weight: 700; }
-.s-ios .sr { background: #e3e3e8; border-radius: 10px; padding: 6px 10px; color: #8e8e93; }
+.s-ios .sr { background: #e3e3e8; border-radius: 10px; padding: 6px 10px; color: #65656a; }
 .s-ios .grp { background: #fff; border-radius: 10px; overflow: hidden; }
 .s-ios .row { display: flex; align-items: center; gap: 10px; padding: 6px 12px; border-bottom: .5px solid #d1d1d6; min-height: 38px; }
 .s-ios .row:last-child { border: 0; }
 .s-ios .row i { width: 26px; height: 26px; border-radius: 7px; color: #fff; font-style: normal; display: grid; place-items: center; font-size: 13px; flex: none; }
 .s-ios .row span { flex: 1; }
-.s-ios em { font-style: normal; color: #8e8e93; }
+.s-ios em { font-style: normal; color: #76767b; }
 .s-ios .row b { color: #c4c4c7; font-size: 18px; font-weight: 400; line-height: 1; }
 .s-ios .isw { width: 46px; height: 28px; border-radius: 14px; border: 0; background: #e9e9ea; position: relative; padding: 0; transition: background .2s; flex: none; }
 .s-ios .isw::after { content: ""; position: absolute; top: 2px; left: 2px; width: 24px; height: 24px; border-radius: 50%; background: #fff; box-shadow: 0 2px 4px rgba(0,0,0,.2); transition: left .2s; }

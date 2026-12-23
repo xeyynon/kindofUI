@@ -31,7 +31,7 @@ The kindofui code below is a small working demo of the method.
 
 ## Code
 
-Copy and adapt the code. The HTML and CSS apply only to this demo. They do not change the page that you paste them into.
+Copy and adapt the code. Most of the CSS applies only to this demo. Your page shares these names: `:root`. Before you paste the code, make sure that your page does not use them for something else.
 
 ### HTML
 
@@ -61,11 +61,11 @@ Copy and adapt the code. The HTML and CSS apply only to this demo. They do not c
 .s-pers .hd i { width: 42px; height: 42px; border-radius: 50%; background: linear-gradient(135deg,#f59e0b,#ef4444); color: #fff; font: 700 13px var(--body); font-style: normal; display: grid; place-items: center; }
 .s-pers .hd span { display: grid; }
 .s-pers .hd b { font-size: 14px; }
-.s-pers small { color: #777; }
+.s-pers small { color: #6e6e6e; }
 .s-pers em { grid-column: 1/-1; font-style: italic; color: #444; font-size: 12px; line-height: 1.45; }
 .s-pers .gr3 { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
 .s-pers .gr3 > div { display: grid; gap: 3px; align-content: start; }
-.s-pers .gr3 b { font-size: 10px; text-transform: uppercase; letter-spacing: .08em; color: #888; }
+.s-pers .gr3 b { font-size: 10px; text-transform: uppercase; letter-spacing: .08em; color: #6e6e6e; }
 .s-pers ul { margin: 0; padding-left: 14px; display: grid; gap: 2px; }
 .s-pers .mt2 { height: 6px; background: #eef0f3; border-radius: 3px; display: block; }
 .s-pers .mt2 i { display: block; height: 100%; width: 80%; background: #3557e0; border-radius: 3px; }

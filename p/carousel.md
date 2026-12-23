@@ -7,9 +7,9 @@ Layouts · kindofui build 1017 · Live demo: https://kindofui.vercel.app/#carous
 One slide at a time with arrows and dots.
 
 - **Good for:** A few equally important visual items
-- **Watch out:** Key content in later slides, because most people never see every slide
+- **Watch out:** Key content in later slides, because some people never see every slide
 - **Seen in:** Amazon and eBay homepages
-- **Browser support:** Works in all major browsers (Baseline Widely available). Browsers support every web feature that the site found in this code.
+- **Browser support:** scrollbar-width (since Dec 2024) is fine in current major browsers but not older ones (Baseline Newly available).
 
 ## Prompt for an AI assistant
 
@@ -17,9 +17,9 @@ Build this layout for my page: Carousel / slider.
 
 What it is: One slide at a time with arrows and dots.
 Good for: A few equally important visual items.
-Watch out: Key content in later slides, because most people never see every slide.
+Watch out: Key content in later slides, because some people never see every slide.
 Seen in: Amazon and eBay homepages
-Browser support: Works in all major browsers (Baseline Widely available). Browsers support every web feature that the site found in this code.
+Browser support: scrollbar-width (since Dec 2024) is fine in current major browsers but not older ones (Baseline Newly available).
 
 Requirements:
 1. Match my existing stack, components and design tokens. If I have none, use semantic HTML, CSS and a little vanilla JavaScript.
@@ -34,13 +34,13 @@ Use the kindofui reference code below for the look and behaviour. Adapt it to my
 
 ## Code
 
-Copy and adapt the code. The HTML and CSS apply only to this demo. They do not change the page that you paste them into.
+Copy and adapt the code. Most of the CSS applies only to this demo. Your page shares these names: `:root`. Before you paste the code, make sure that your page does not use them for something else.
 
 ### HTML
 
 ```html
-<div class="stage s-car">
-    <div class="tr" id="car-tr" tabindex="0" role="region" aria-label="Carousel slides"><div class="sl" style="background:linear-gradient(135deg,#f6d365,#fda085)"><b>Summer sale</b><span>Up to 40% off sandals</span></div><div class="sl" style="background:linear-gradient(135deg,#43cea2,#185a9d)"><b>New: Trail series</b><span>Built for monsoon hikes</span></div><div class="sl" style="background:linear-gradient(135deg,#a18cd1,#7b4397)"><b>Members get more</b><span>Free delivery, always</span></div><div class="sl" style="background:linear-gradient(135deg,#30cfd0,#330867)"><b>Gift cards</b><span>From ₹500</span></div></div>
+<div class="stage s-car" role="region" aria-roledescription="carousel" aria-label="Offers">
+    <div class="tr" id="car-tr" tabindex="0" role="group" aria-label="Slides"><div class="sl" role="group" aria-roledescription="slide" aria-label="1 of 4" style="background:linear-gradient(135deg,#f6d365,#fda085)"><b>Summer sale</b><span>Up to 40% off sandals</span></div><div class="sl" role="group" aria-roledescription="slide" aria-label="2 of 4" style="background:linear-gradient(135deg,#43cea2,#185a9d)"><b>New: Trail series</b><span>Built for monsoon hikes</span></div><div class="sl" role="group" aria-roledescription="slide" aria-label="3 of 4" style="background:linear-gradient(135deg,#a18cd1,#7b4397)"><b>Members get more</b><span>Free delivery, always</span></div><div class="sl" role="group" aria-roledescription="slide" aria-label="4 of 4" style="background:linear-gradient(135deg,#30cfd0,#330867)"><b>Gift cards</b><span>From ₹500</span></div></div>
     <button class="ar l" id="car-p" aria-label="Previous slide">‹</button><button class="ar r" id="car-n" aria-label="Next slide">›</button>
     <div class="dots" id="car-d"></div>
   </div>
@@ -81,7 +81,7 @@ Copy and adapt the code. The HTML and CSS apply only to this demo. They do not c
     d.innerHTML = Array.from({ length: n }, (_, i) => `<button aria-label="Slide ${i + 1}"></button>`).join(''); const dots = [...d.children];
     const cur = () => Math.round(tr.scrollLeft / (tr.clientWidth + 10));
     const go = i => tr.scrollTo({ left: Math.max(0, Math.min(n - 1, i)) * (tr.clientWidth + 10), behavior: 'smooth' });
-    const upd = () => { const i = cur(); dots.forEach((b, j) => b.classList.toggle('on', i === j)); };
+    const upd = () => { const i = cur(); dots.forEach((b, j) => { b.classList.toggle('on', i === j); if (i === j) b.setAttribute('aria-current', 'true'); else b.removeAttribute('aria-current'); }); };
     tr.addEventListener('scroll', upd, { passive: true }); dots.forEach((b, i) => b.addEventListener('click', () => go(i)));
     on('#car-p', 'click', () => go(cur() - 1)); on('#car-n', 'click', () => go(cur() + 1)); upd();
   })();

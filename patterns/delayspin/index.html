@@ -104,6 +104,7 @@ body{margin:0;background:var(--k-bg);color:var(--k-fg);font:400 16px/1.6 Figtree
 <h1>Delayed spinner (no flash of loading)</h1>
 <p class="k-lead">Fast requests show no loader at all. A spinner appears only if the wait passes a short delay. After it appears, it stays for a minimum time, so quick loads never flash.</p>
 <div class="k-demo" role="group" aria-label="Live demo: Delayed spinner (no flash of loading)">
+<!-- This code shows different versions to compare. Build "Delayed spinner". "Spinner at once" shows the mistake: do not copy it. -->
 <div class="stage s-dly">
     <label class="ctl">Response time <input type="range" min="100" max="3000" step="50" value="150" aria-label="Response time in milliseconds"><output>150 ms</output></label>
     <div class="two">
@@ -138,9 +139,12 @@ Requirements:
 6. Use realistic content instead of lorem ipsum. Do not add features that I did not ask for.
 7. Target browsers: use web features that are Baseline Widely available. If you use newer ones (see Browser support), add a fallback.
 
-Use the kindofui reference code below for the look and behaviour. Adapt it to my project. Do not paste it as is.</code></pre></div>
+Use the kindofui reference code below for the look and behaviour. Adapt it to my project. Do not paste it as is.
+
+Important: This code shows different versions to compare. Build &quot;Delayed spinner&quot;. &quot;Spinner at once&quot; shows the mistake: do not copy it.</code></pre></div>
 <h2 class="k-h">Code</h2>
-<div class="k-code"><div class="k-ch"><h3>HTML</h3><button type="button" class="k-btn" data-k-copy aria-label="Copy HTML">Copy</button></div><pre tabindex="0" role="region" aria-label="HTML"><code>&lt;div class=&quot;stage s-dly&quot;&gt;
+<div class="k-code"><div class="k-ch"><h3>HTML</h3><button type="button" class="k-btn" data-k-copy aria-label="Copy HTML">Copy</button></div><pre tabindex="0" role="region" aria-label="HTML"><code>&lt;!-- This code shows different versions to compare. Build &quot;Delayed spinner&quot;. &quot;Spinner at once&quot; shows the mistake: do not copy it. --&gt;
+&lt;div class=&quot;stage s-dly&quot;&gt;
     &lt;label class=&quot;ctl&quot;&gt;Response time &lt;input type=&quot;range&quot; min=&quot;100&quot; max=&quot;3000&quot; step=&quot;50&quot; value=&quot;150&quot; aria-label=&quot;Response time in milliseconds&quot;&gt;&lt;output&gt;150 ms&lt;/output&gt;&lt;/label&gt;
     &lt;div class=&quot;two&quot;&gt;
       &lt;div class=&quot;pane&quot;&gt;&lt;span class=&quot;cap&quot;&gt;Spinner at once&lt;small&gt;shown for every request&lt;/small&gt;&lt;/span&gt;&lt;div class=&quot;box&quot; data-k=&quot;now&quot;&gt;&lt;b&gt;Orders&lt;/b&gt;&lt;i style=&quot;width:80%&quot;&gt;&lt;/i&gt;&lt;i style=&quot;width:60%&quot;&gt;&lt;/i&gt;&lt;i style=&quot;width:70%&quot;&gt;&lt;/i&gt;&lt;div class=&quot;ov&quot; hidden=&quot;&quot;&gt;&lt;span class=&quot;ring&quot;&gt;&lt;/span&gt;&lt;/div&gt;&lt;/div&gt;&lt;span class=&quot;cnt&quot;&gt;flashes: &lt;b&gt;0&lt;/b&gt;&lt;/span&gt;&lt;/div&gt;

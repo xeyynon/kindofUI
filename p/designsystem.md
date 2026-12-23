@@ -31,14 +31,14 @@ The kindofui code below is a small working demo of the method.
 
 ## Code
 
-Copy and adapt the code. The HTML and CSS apply only to this demo. They do not change the page that you paste them into.
+Copy and adapt the code. Most of the CSS applies only to this demo. Your page shares these names: `:root`. Before you paste the code, make sure that your page does not use them for something else.
 
 ### HTML
 
 ```html
 <div class="stage s-ds">
-    <div><div class="lbl">Color tokens</div><div class="sw"><div style="background:#3557e0">primary</div><div style="background:#1f2430">ink</div><div style="background:#16a34a">success</div><div style="background:#f59e0b">warning</div><div style="background:#dc2626">danger</div></div></div>
-    <div><div class="lbl">Type scale</div><div class="type"><span style="font:800 26px var(--display)">H1</span><span style="font:700 20px var(--display)">H2</span><span style="font:600 16px var(--body)">H3</span><span>Body 14</span><span style="font-size:11px;color:#777">Caption 11</span></div></div>
+    <div><div class="lbl">Color tokens</div><div class="sw"><div style="background:#3557e0">primary</div><div style="background:#1f2430">ink</div><div style="background:#15803d">success</div><div style="background:#f59e0b;color:#151821">warning</div><div style="background:#dc2626">danger</div></div></div>
+    <div><div class="lbl">Type scale</div><div class="type"><span style="font:800 26px var(--display)">H1</span><span style="font:700 20px var(--display)">H2</span><span style="font:600 16px var(--body)">H3</span><span>Body 14</span><span style="font-size:11px;color:#6e6e6e">Caption 11</span></div></div>
     <div><div class="lbl">Buttons</div><div class="btns"><button class="p">Primary</button><button class="s">Secondary</button><button class="gh">Ghost</button><button class="dn">Danger</button></div></div>
   </div>
 ```
@@ -53,7 +53,7 @@ Copy and adapt the code. The HTML and CSS apply only to this demo. They do not c
 .s-ds { position: relative; height: 290px; border-bottom: 1px solid transparent; overflow: hidden; font: 15px/1.55 system-ui, sans-serif; color: #1f2430; color-scheme: light; }
 .s-ds button { font: inherit; cursor: pointer; }
 .s-ds { background: #fff; color: #1f2430; padding: 14px 16px; display: grid; gap: 12px; align-content: start; font-size: 12px; }
-.s-ds .lbl { font: 10px var(--mono); color: #888; text-transform: uppercase; letter-spacing: .08em; margin-bottom: 4px; }
+.s-ds .lbl { font: 10px var(--mono); color: #6e6e6e; text-transform: uppercase; letter-spacing: .08em; margin-bottom: 4px; }
 .s-ds .sw { display: flex; gap: 6px; }
 .s-ds .sw div { flex: 1; height: 34px; border-radius: 6px; display: flex; align-items: flex-end; padding: 3px 5px; font: 9px var(--mono); color: #fff; }
 .s-ds .type { display: flex; align-items: baseline; gap: 12px; flex-wrap: wrap; }

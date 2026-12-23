@@ -87,8 +87,8 @@ body{margin:0;background:var(--k-bg);color:var(--k-fg);font:400 16px/1.6 Figtree
 <div class="stage s-side">
     <div class="sb"><b>Acme team ▾</b><span>Threads</span><span>Mentions</span><small>Channels</small><span># general</span><span class="on"># design</span><span># launch</span><small>Direct</small><span>Kavya</span><span>Dev</span></div>
     <div class="mn"><b># design</b>
-      <div class="msg"><i style="background:#f59e0b"></i><div><b>Kavya</b> <span style="color:#999;font-size:10px">10:42</span><br>New icons are in Figma</div></div>
-      <div class="msg"><i style="background:#10b981"></i><div><b>Dev</b> <span style="color:#999;font-size:10px">10:45</span><br>Looks great, shipping today</div></div>
+      <div class="msg"><i style="background:#f59e0b"></i><div><b>Kavya</b> <span style="color:#6e6e6e;font-size:10px">10:42</span><br>New icons are in Figma</div></div>
+      <div class="msg"><i style="background:#10b981"></i><div><b>Dev</b> <span style="color:#6e6e6e;font-size:10px">10:45</span><br>Looks great, shipping today</div></div>
     </div>
   </div>
 
@@ -124,8 +124,8 @@ Use the kindofui reference code below for the look and behaviour. Adapt it to my
 <div class="k-code"><div class="k-ch"><h3>HTML</h3><button type="button" class="k-btn" data-k-copy aria-label="Copy HTML">Copy</button></div><pre tabindex="0" role="region" aria-label="HTML"><code>&lt;div class=&quot;stage s-side&quot;&gt;
     &lt;div class=&quot;sb&quot;&gt;&lt;b&gt;Acme team ▾&lt;/b&gt;&lt;span&gt;Threads&lt;/span&gt;&lt;span&gt;Mentions&lt;/span&gt;&lt;small&gt;Channels&lt;/small&gt;&lt;span&gt;# general&lt;/span&gt;&lt;span class=&quot;on&quot;&gt;# design&lt;/span&gt;&lt;span&gt;# launch&lt;/span&gt;&lt;small&gt;Direct&lt;/small&gt;&lt;span&gt;Kavya&lt;/span&gt;&lt;span&gt;Dev&lt;/span&gt;&lt;/div&gt;
     &lt;div class=&quot;mn&quot;&gt;&lt;b&gt;# design&lt;/b&gt;
-      &lt;div class=&quot;msg&quot;&gt;&lt;i style=&quot;background:#f59e0b&quot;&gt;&lt;/i&gt;&lt;div&gt;&lt;b&gt;Kavya&lt;/b&gt; &lt;span style=&quot;color:#999;font-size:10px&quot;&gt;10:42&lt;/span&gt;&lt;br&gt;New icons are in Figma&lt;/div&gt;&lt;/div&gt;
-      &lt;div class=&quot;msg&quot;&gt;&lt;i style=&quot;background:#10b981&quot;&gt;&lt;/i&gt;&lt;div&gt;&lt;b&gt;Dev&lt;/b&gt; &lt;span style=&quot;color:#999;font-size:10px&quot;&gt;10:45&lt;/span&gt;&lt;br&gt;Looks great, shipping today&lt;/div&gt;&lt;/div&gt;
+      &lt;div class=&quot;msg&quot;&gt;&lt;i style=&quot;background:#f59e0b&quot;&gt;&lt;/i&gt;&lt;div&gt;&lt;b&gt;Kavya&lt;/b&gt; &lt;span style=&quot;color:#6e6e6e;font-size:10px&quot;&gt;10:42&lt;/span&gt;&lt;br&gt;New icons are in Figma&lt;/div&gt;&lt;/div&gt;
+      &lt;div class=&quot;msg&quot;&gt;&lt;i style=&quot;background:#10b981&quot;&gt;&lt;/i&gt;&lt;div&gt;&lt;b&gt;Dev&lt;/b&gt; &lt;span style=&quot;color:#6e6e6e;font-size:10px&quot;&gt;10:45&lt;/span&gt;&lt;br&gt;Looks great, shipping today&lt;/div&gt;&lt;/div&gt;
     &lt;/div&gt;
   &lt;/div&gt;</code></pre></div>
 <div class="k-code"><div class="k-ch"><h3>CSS</h3><button type="button" class="k-btn" data-k-copy aria-label="Copy CSS">Copy</button></div><pre tabindex="0" role="region" aria-label="CSS"><code>/* base styles the site gives every demo (scoped to this demo) */
@@ -143,11 +143,11 @@ Use the kindofui reference code below for the look and behaviour. Adapt it to my
 .s-side .msg i { width: 26px; height: 26px; border-radius: 5px; flex: none; }</code></pre></div>
 <h2 class="k-h">More in Navigation</h2>
 <ul class="k-links">
-<li><a href="/patterns/cmdk">Command palette</a><span>A search box where you type to run any action. It is fast for power users.</span></li>
+<li><a href="/patterns/cmdk">Command palette</a><span>A search box where you type to run any action. It is fast for power users. The arrow keys choose a command, and Enter runs it.</span></li>
 <li><a href="/patterns/crumbs">Breadcrumbs</a><span>A trail that shows where you are in a hierarchy and lets you return to a higher level. Two common styles are slash and chevron.</span></li>
 <li><a href="/patterns/stepper">Stepper / wizard</a><span>A stepper breaks a long task into ordered steps and shows progress.</span></li>
 <li><a href="/patterns/tabs">Tabs &amp; segmented control</a><span>Switch between views of the same thing without leaving the page. In the tab control, Tab reaches the selected tab.</span></li>
-<li><a href="/patterns/dropdown">Dropdown menu</a><span>A button that opens a short list of actions or links, then closes.</span></li>
+<li><a href="/patterns/dropdown">Dropdown menu</a><span>A button that opens a short list of actions or links, then closes. Arrow keys move through the list, and Escape closes it.</span></li>
 </ul>
 </main>
 <footer class="k-foot"><a href="/#sidebar">See this pattern in the full library</a></footer>

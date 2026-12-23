@@ -94,6 +94,7 @@ body{margin:0;background:var(--k-bg);color:var(--k-fg);font:400 16px/1.6 Figtree
 <h1>Focus after actions</h1>
 <p class="k-lead">After a delete, a closed dialog or a new view, put keyboard focus in a sensible place. Good places are the next item or the button that opened the dialog. When focus goes to the page itself, keyboard and screen reader users land at the top again.</p>
 <div class="k-demo" role="group" aria-label="Live demo: Focus after actions">
+<!-- This code shows different versions to compare. Build "Focus moves on". "Focus is lost" shows the mistake: do not copy it. -->
 <div class="stage s-fcs">
     <div class="seg" role="group" aria-label="Version"><button type="button" aria-pressed="true" data-m="lost">Focus is lost</button><button type="button" aria-pressed="false" data-m="kept">Focus moves on</button></div>
     <p class="tip">Use Tab to reach a Delete button and press Enter.</p>
@@ -123,9 +124,12 @@ Steps:
 3. Follow WCAG 2.2 AA. For each fix, say which success criterion it covers.
 4. Tell me how to test it myself: keyboard only, a screen reader, 200% zoom and reduced motion.
 
-The kindofui code below is a small working demo of the practice.</code></pre></div>
+The kindofui code below is a small working demo of the practice.
+
+Important: This code shows different versions to compare. Build &quot;Focus moves on&quot;. &quot;Focus is lost&quot; shows the mistake: do not copy it.</code></pre></div>
 <h2 class="k-h">Code</h2>
-<div class="k-code"><div class="k-ch"><h3>HTML</h3><button type="button" class="k-btn" data-k-copy aria-label="Copy HTML">Copy</button></div><pre tabindex="0" role="region" aria-label="HTML"><code>&lt;div class=&quot;stage s-fcs&quot;&gt;
+<div class="k-code"><div class="k-ch"><h3>HTML</h3><button type="button" class="k-btn" data-k-copy aria-label="Copy HTML">Copy</button></div><pre tabindex="0" role="region" aria-label="HTML"><code>&lt;!-- This code shows different versions to compare. Build &quot;Focus moves on&quot;. &quot;Focus is lost&quot; shows the mistake: do not copy it. --&gt;
+&lt;div class=&quot;stage s-fcs&quot;&gt;
     &lt;div class=&quot;seg&quot; role=&quot;group&quot; aria-label=&quot;Version&quot;&gt;&lt;button type=&quot;button&quot; aria-pressed=&quot;true&quot; data-m=&quot;lost&quot;&gt;Focus is lost&lt;/button&gt;&lt;button type=&quot;button&quot; aria-pressed=&quot;false&quot; data-m=&quot;kept&quot;&gt;Focus moves on&lt;/button&gt;&lt;/div&gt;
     &lt;p class=&quot;tip&quot;&gt;Use Tab to reach a Delete button and press Enter.&lt;/p&gt;
     &lt;ul&gt;&lt;/ul&gt;

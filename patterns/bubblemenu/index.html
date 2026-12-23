@@ -67,6 +67,7 @@ body{margin:0;background:var(--k-bg);color:var(--k-fg);font:400 16px/1.6 Figtree
 .s-bub, .s-bub *, .s-bub *::before, .s-bub *::after { box-sizing: border-box; }
 .s-bub { position: relative; height: 290px; border-bottom: 1px solid transparent; overflow: hidden; font: 15px/1.55 system-ui, sans-serif; color: #1f2430; color-scheme: light; }
 .s-bub button { font: inherit; cursor: pointer; }
+[hidden] { display: none !important; }
 .s-bub { background: #fff; color: #1f2430; padding: 78px 22px 0; font-size: 16px; line-height: 1.7; }
 .s-bub .doc { outline-offset: 6px; border-radius: 4px; }
 .s-bub .sel { background: #bcd3fb; }
@@ -138,6 +139,7 @@ Use the kindofui reference code below for the look and behaviour. Adapt it to my
 .s-bub, .s-bub *, .s-bub *::before, .s-bub *::after { box-sizing: border-box; }
 .s-bub { position: relative; height: 290px; border-bottom: 1px solid transparent; overflow: hidden; font: 15px/1.55 system-ui, sans-serif; color: #1f2430; color-scheme: light; }
 .s-bub button { font: inherit; cursor: pointer; }
+[hidden] { display: none !important; }
 .s-bub { background: #fff; color: #1f2430; padding: 78px 22px 0; font-size: 16px; line-height: 1.7; }
 .s-bub .doc { outline-offset: 6px; border-radius: 4px; }
 .s-bub .sel { background: #bcd3fb; }
@@ -171,7 +173,7 @@ Use the kindofui reference code below for the look and behaviour. Adapt it to my
 <ul class="k-links">
 <li><a href="/patterns/caret">Text cursor (caret)</a><span>The thin line that blinks in a text field. It shows where the next letter goes. It is different from the mouse pointer.</span></li>
 <li><a href="/patterns/micro">Microinteractions</a><span>Small animations that confirm an action happened: a heart that pops, a switch that slides, a button that says &quot;Copied&quot;.</span></li>
-<li><a href="/patterns/skeleton">Skeleton loading</a><span>Grey shimmering shapes show where content will be while it loads, so the page feels faster and doesn't jump.</span></li>
+<li><a href="/patterns/skeleton">Skeleton loading</a><span>Grey shimmering shapes show where content will be while it loads, so people see the layout early and the page doesn't jump.</span></li>
 <li><a href="/patterns/lastknown">Last known value (stale-while-revalidate)</a><span>While fresh data loads, keep the data from last time on screen. Add a small &quot;Updating&quot; note and the time of the last update.</span></li>
 <li><a href="/patterns/delayspin">Delayed spinner (no flash of loading)</a><span>Fast requests show no loader at all. A spinner appears only if the wait passes a short delay.</span></li>
 </ul>

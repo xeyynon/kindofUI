@@ -34,7 +34,7 @@ Use the kindofui reference code below for the look and behaviour. Adapt it to my
 
 ## Code
 
-Copy and adapt the code. The HTML and CSS apply only to this demo. They do not change the page that you paste them into.
+Copy and adapt the code. Most of the CSS applies only to this demo. Your page shares these names: `:root`. Before you paste the code, make sure that your page does not use them for something else.
 
 ### HTML
 
@@ -64,9 +64,9 @@ Copy and adapt the code. The HTML and CSS apply only to this demo. They do not c
 .s-auth .otp input { width: 36px; height: 42px; text-align: center; font: 600 18px var(--mono); border: 1.5px solid #cfd5dd; border-radius: 8px; color: #1f2430; padding: 0; }
 .s-auth .otp input:focus { border-color: #3557e0; }
 .s-auth .otp.ok input { border-color: #16a34a; background: #f0fdf4; }
-.s-auth .st { color: #888; font-size: 11px; }
-.s-auth .st.ok { color: #16a34a; font-weight: 600; }
-.s-auth .or { width: 100%; max-width: 260px; display: flex; align-items: center; gap: 8px; color: #aaa; font-size: 10px; }
+.s-auth .st { color: #6e6e6e; font-size: 11px; }
+.s-auth .st.ok { color: #15803d; font-weight: 600; }
+.s-auth .or { width: 100%; max-width: 260px; display: flex; align-items: center; gap: 8px; color: #6e6e6e; font-size: 10px; }
 .s-auth .or::before,.s-auth .or::after { content: ""; flex: 1; height: 1px; background: #eee; }
 .s-auth .alt { width: 100%; max-width: 260px; border: 1px solid #d6dae1; background: #fff; border-radius: 8px; padding: 8px; font-weight: 600; color: #1f2430; }
 ```

@@ -9,6 +9,7 @@ The bigger and closer a target is, the faster people can hit it.
 - **Good for:** Size and position of primary buttons and touch targets
 - **Watch out:** Tiny targets far from where the hand already is
 - **Based on:** Paul Fitts, 1954, The information capacity of the human motor system
+- **Before you copy:** This code shows different versions to compare. Build "Big & near". "Small & far" shows the mistake: do not copy it.
 - **Browser support:** Works in all major browsers (Baseline Widely available). Browsers support every web feature that the site found in this code.
 
 ## Prompt for an AI assistant
@@ -29,13 +30,16 @@ For each screen or component I share:
 
 The kindofui code below is a small working demo of the law.
 
+Important: This code shows different versions to compare. Build "Big & near". "Small & far" shows the mistake: do not copy it.
+
 ## Code
 
-Copy and adapt the code. The HTML and CSS apply only to this demo. They do not change the page that you paste them into.
+Copy and adapt the code. Most of the CSS applies only to this demo. Your page shares these names: `:root`, `.vs2`. Before you paste the code, make sure that your page does not use them for something else.
 
 ### HTML
 
 ```html
+<!-- This code shows different versions to compare. Build "Big & near". "Small & far" shows the mistake: do not copy it. -->
 <div class="stage s-fitts"><div class="vs2">
     <div><span class="lb2 b">Small &amp; far</span><button class="go" data-p="a">Start</button><button class="tg3 sm" data-p="a">OK</button><span class="rs" id="ft-a">Click Start, then OK</span></div>
     <div><span class="lb2 g">Big &amp; near</span><button class="go" data-p="b">Start</button><button class="tg3 bg" data-p="b">OK</button><span class="rs" id="ft-b">Click Start, then OK</span></div>

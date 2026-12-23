@@ -31,7 +31,7 @@ The kindofui code below is a small working demo of the method.
 
 ## Code
 
-Copy and adapt the code. The HTML and CSS apply only to this demo. They do not change the page that you paste them into.
+Copy and adapt the code. Most of the CSS applies only to this demo. Your page shares these names: `:root`. Before you paste the code, make sure that your page does not use them for something else.
 
 ### HTML
 
@@ -57,7 +57,7 @@ Copy and adapt the code. The HTML and CSS apply only to this demo. They do not c
 .s-jm { background: #fff; color: #1f2430; padding: 12px; font-size: 10px; overflow: auto; }
 .s-jm .g5 { display: grid; grid-template-columns: 46px repeat(5,minmax(54px,1fr)); gap: 5px; align-items: center; min-width: 330px; }
 .s-jm .g5 > b { background: #1f2430; color: #fff; border-radius: 5px; padding: 5px 2px; text-align: center; font-size: 10px; }
-.s-jm .rl { font: 700 9px var(--mono); text-transform: uppercase; color: #888; }
+.s-jm .rl { font: 700 9px var(--mono); text-transform: uppercase; color: #6e6e6e; }
 .s-jm .g5 > span:not(.rl) { text-align: center; line-height: 1.3; }
 .s-jm .cvw { grid-column: 2/-1; position: relative; height: 70px; background: linear-gradient(#f0fdf4,#fff 50%,#fef2f2); border-radius: 6px; }
 .s-jm .cvw svg { position: absolute; inset: 0; width: 100%; height: 100%; }

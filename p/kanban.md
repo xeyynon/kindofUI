@@ -34,7 +34,7 @@ Use the kindofui reference code below for the look and behaviour. Adapt it to my
 
 ## Code
 
-Copy and adapt the code. The HTML and CSS apply only to this demo. They do not change the page that you paste them into.
+Copy and adapt the code. Most of the CSS applies only to this demo. Your page shares these names: `:root`. Before you paste the code, make sure that your page does not use them for something else.
 
 ### HTML
 
@@ -58,7 +58,7 @@ Copy and adapt the code. The HTML and CSS apply only to this demo. They do not c
 .s-kb { background: #f3f4f7; color: #1f2430; display: grid; grid-template-columns: repeat(3,1fr); gap: 8px; padding: 12px; font-size: 11px; }
 .s-kb .col { background: #e7e9ee; border-radius: 8px; padding: 6px; display: grid; grid-template-rows: auto 1fr; gap: 6px; min-width: 0; }
 .s-kb h5 { margin: 2px 4px; font: 700 11px var(--body); display: flex; justify-content: space-between; }
-.s-kb h5 em { font-style: normal; color: #888; }
+.s-kb h5 em { font-style: normal; color: #666; }
 .s-kb .cards { display: grid; gap: 6px; align-content: start; min-height: 40px; }
 .s-kb .kc { background: #fff; border-radius: 6px; padding: 7px; box-shadow: 0 1px 2px rgba(0,0,0,.08); display: grid; gap: 5px; cursor: grab; }
 .s-kb .tg2 { justify-self: start; font-size: 9px; font-weight: 600; padding: 1px 6px; border-radius: 4px; }

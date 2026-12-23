@@ -34,7 +34,7 @@ Use the kindofui reference code below for the look and behaviour. Adapt it to my
 
 ## Code
 
-Copy and adapt the code. The HTML and CSS apply only to this demo. They do not change the page that you paste them into.
+Copy and adapt the code. Most of the CSS applies only to this demo. Your page shares these names: `:root`. Before you paste the code, make sure that your page does not use them for something else.
 
 ### HTML
 
@@ -64,11 +64,11 @@ Copy and adapt the code. The HTML and CSS apply only to this demo. They do not c
 .s-scrolly .vis { display: grid; place-items: center; border-right: 1px solid #1e293b; }
 .s-scrolly .dot { width: 70px; height: 70px; border-radius: 50%; background: #38bdf8; transition: all .5s; display: grid; place-items: center; font: 700 12px var(--mono); color: #0f172a; }
 .s-scrolly .steps { overflow-y: auto; padding: 0 14px; }
-.s-scrolly .step { min-height: 200px; display: flex; align-items: center; font-size: 13px; color: #64748b; transition: color .3s; }
+.s-scrolly .step { min-height: 200px; display: flex; align-items: center; font-size: 13px; color: #718199; transition: color .3s; }
 .s-scrolly .step.on { color: #fff; }
 .s-scrolly .step:first-child { min-height: 150px; }
 .s-scrolly .step:last-child { min-height: 240px; }
-.s-scrolly .hint { position: absolute; bottom: 8px; left: 0; width: 50%; text-align: center; white-space: nowrap; font: 9.5px var(--mono); color: #64748b; }
+.s-scrolly .hint { position: absolute; bottom: 8px; left: 0; width: 50%; text-align: center; white-space: nowrap; font: 9.5px var(--mono); color: #718199; }
 ```
 
 ### JavaScript

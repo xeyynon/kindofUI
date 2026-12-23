@@ -95,6 +95,7 @@ body{margin:0;background:var(--k-bg);color:var(--k-fg);font:400 16px/1.6 Figtree
 <h1>Error summary on submit</h1>
 <p class="k-lead">When a form fails, a box at the top lists every problem. Each problem links to its field, and keyboard focus moves to the box. People no longer miss errors further down a long form. Screen reader users also learn that the submission failed.</p>
 <div class="k-demo" role="group" aria-label="Live demo: Error summary on submit">
+<!-- This code shows different versions to compare. Build "Error summary on top". "Errors at the fields only" shows the mistake: do not copy it. -->
 <div class="stage s-esum">
     <div class="seg" role="group" aria-label="Version"><button type="button" aria-pressed="true" data-m="no">Errors at the fields only</button><button type="button" aria-pressed="false" data-m="yes">Error summary on top</button></div>
     <div class="sc" tabindex="-1"><form novalidate="">
@@ -131,9 +132,12 @@ Requirements:
 6. Use realistic content instead of lorem ipsum. Do not add features that I did not ask for.
 7. Target browsers: use web features that are Baseline Widely available. If you use newer ones (see Browser support), add a fallback.
 
-Use the kindofui reference code below for the look and behaviour. Adapt it to my project. Do not paste it as is.</code></pre></div>
+Use the kindofui reference code below for the look and behaviour. Adapt it to my project. Do not paste it as is.
+
+Important: This code shows different versions to compare. Build &quot;Error summary on top&quot;. &quot;Errors at the fields only&quot; shows the mistake: do not copy it.</code></pre></div>
 <h2 class="k-h">Code</h2>
-<div class="k-code"><div class="k-ch"><h3>HTML</h3><button type="button" class="k-btn" data-k-copy aria-label="Copy HTML">Copy</button></div><pre tabindex="0" role="region" aria-label="HTML"><code>&lt;div class=&quot;stage s-esum&quot;&gt;
+<div class="k-code"><div class="k-ch"><h3>HTML</h3><button type="button" class="k-btn" data-k-copy aria-label="Copy HTML">Copy</button></div><pre tabindex="0" role="region" aria-label="HTML"><code>&lt;!-- This code shows different versions to compare. Build &quot;Error summary on top&quot;. &quot;Errors at the fields only&quot; shows the mistake: do not copy it. --&gt;
+&lt;div class=&quot;stage s-esum&quot;&gt;
     &lt;div class=&quot;seg&quot; role=&quot;group&quot; aria-label=&quot;Version&quot;&gt;&lt;button type=&quot;button&quot; aria-pressed=&quot;true&quot; data-m=&quot;no&quot;&gt;Errors at the fields only&lt;/button&gt;&lt;button type=&quot;button&quot; aria-pressed=&quot;false&quot; data-m=&quot;yes&quot;&gt;Error summary on top&lt;/button&gt;&lt;/div&gt;
     &lt;div class=&quot;sc&quot; tabindex=&quot;-1&quot;&gt;&lt;form novalidate=&quot;&quot;&gt;
       &lt;label data-f=&quot;name&quot;&gt;Full name&lt;input autocomplete=&quot;off&quot; value=&quot;&quot;&gt;&lt;/label&gt;

@@ -7,12 +7,12 @@
 <script>window.va=window.va||function(){(window.vaq=window.vaq||[]).push(arguments)};</script>
 <script defer src="/_vercel/insights/script.js"></script>
 <title>Skeleton loading: live demo, when to use it and code | kindofui</title>
-<meta name="description" content="Grey shimmering shapes show where content will be while it loads, so the page feels faster and doesn't jump.">
+<meta name="description" content="Grey shimmering shapes show where content will be while it loads, so people see the layout early and the page doesn't jump.">
 <link rel="canonical" href="https://kindofui.vercel.app/patterns/skeleton">
 <meta property="og:type" content="article">
 <meta property="og:site_name" content="kindofui">
 <meta property="og:title" content="Skeleton loading: live demo, when to use it and code | kindofui">
-<meta property="og:description" content="Grey shimmering shapes show where content will be while it loads, so the page feels faster and doesn't jump.">
+<meta property="og:description" content="Grey shimmering shapes show where content will be while it loads, so people see the layout early and the page doesn't jump.">
 <meta property="og:url" content="https://kindofui.vercel.app/patterns/skeleton">
 <meta property="og:image" content="https://kindofui.vercel.app/docs/og.png">
 <meta name="twitter:card" content="summary_large_image">
@@ -69,7 +69,7 @@ body{margin:0;background:var(--k-bg);color:var(--k-fg);font:400 16px/1.6 Figtree
 .s-skel button { font: inherit; cursor: pointer; }
 .s-skel { background: #fff; display: grid; grid-template-columns: 1fr 1fr; gap: 12px; padding: 14px; font-size: 11px; color: #1f2430; }
 .s-skel .col { display: grid; gap: 8px; align-content: start; }
-.s-skel .lbl { font: 10px var(--mono); color: #999; text-transform: uppercase; }
+.s-skel .lbl { font: 10px var(--mono); color: #6e6e6e; text-transform: uppercase; }
 .s-skel .post { border: 1px solid #eef0f3; border-radius: 8px; padding: 8px; display: grid; gap: 6px; }
 .s-skel .row { display: flex; gap: 6px; align-items: center; }
 .sk { position: relative; overflow: hidden; background: #eceef2; border-radius: 4px; }
@@ -89,7 +89,7 @@ body{margin:0;background:var(--k-bg);color:var(--k-fg);font:400 16px/1.6 Figtree
 <main>
 <p class="k-sec">Components and UX patterns</p>
 <h1>Skeleton loading</h1>
-<p class="k-lead">Grey shimmering shapes show where content will be while it loads, so the page feels faster and doesn't jump.</p>
+<p class="k-lead">Grey shimmering shapes show where content will be while it loads, so people see the layout early and the page doesn't jump.</p>
 <div class="k-demo" role="group" aria-label="Live demo: Skeleton loading">
 <div class="stage s-skel">
     <div class="col"><span class="lbl">Loading</span>
@@ -110,7 +110,7 @@ body{margin:0;background:var(--k-bg);color:var(--k-fg);font:400 16px/1.6 Figtree
 <h2 class="k-h">Prompt for an AI assistant</h2>
 <div class="k-code"><div class="k-ch"><h3>Prompt</h3><button type="button" class="k-btn" data-k-copy aria-label="Copy Prompt">Copy</button></div><pre tabindex="0" role="region" aria-label="Prompt" class="k-wrap"><code>Build this UI pattern for my app: Skeleton loading.
 
-What it is: Grey shimmering shapes show where content will be while it loads, so the page feels faster and doesn't jump.
+What it is: Grey shimmering shapes show where content will be while it loads, so people see the layout early and the page doesn't jump.
 Good for: Content that loads within a few seconds.
 Watch out: Very short loads, and screens that already show data, where the last known value is better.
 Seen in: YouTube, Facebook, LinkedIn, Swiggy
@@ -143,7 +143,7 @@ Use the kindofui reference code below for the look and behaviour. Adapt it to my
 .s-skel button { font: inherit; cursor: pointer; }
 .s-skel { background: #fff; display: grid; grid-template-columns: 1fr 1fr; gap: 12px; padding: 14px; font-size: 11px; color: #1f2430; }
 .s-skel .col { display: grid; gap: 8px; align-content: start; }
-.s-skel .lbl { font: 10px var(--mono); color: #999; text-transform: uppercase; }
+.s-skel .lbl { font: 10px var(--mono); color: #6e6e6e; text-transform: uppercase; }
 .s-skel .post { border: 1px solid #eef0f3; border-radius: 8px; padding: 8px; display: grid; gap: 6px; }
 .s-skel .row { display: flex; gap: 6px; align-items: center; }
 .sk { position: relative; overflow: hidden; background: #eceef2; border-radius: 4px; }

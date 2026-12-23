@@ -34,7 +34,7 @@ Use the kindofui reference code below for the look and behaviour. Adapt it to my
 
 ## Code
 
-Copy and adapt the code. The HTML and CSS apply only to this demo. They do not change the page that you paste them into.
+Copy and adapt the code. Most of the CSS applies only to this demo. Your page shares these names: `:root`. Before you paste the code, make sure that your page does not use them for something else.
 
 ### HTML
 
@@ -56,7 +56,7 @@ Copy and adapt the code. The HTML and CSS apply only to this demo. They do not c
 .s-cite { position: relative; height: 290px; border-bottom: 1px solid transparent; overflow: hidden; font: 15px/1.55 system-ui, sans-serif; color: #1f2430; color-scheme: light; }
 .s-cite button { font: inherit; cursor: pointer; }
 .s-cite { background: #fff; color: #1f2430; padding: 18px; display: grid; gap: 10px; align-content: start; font-size: 13px; }
-.s-cite small { color: #888; font-size: 10px; text-transform: uppercase; letter-spacing: .08em; }
+.s-cite small { color: #6e6e6e; font-size: 10px; text-transform: uppercase; letter-spacing: .08em; }
 .s-cite p { margin: 0; line-height: 1.7; }
 .s-cite .cn { border: 0; background: #eef1ff; color: #3557e0; font: 600 10px var(--mono); border-radius: 4px; padding: 1px 5px; margin-left: 3px; vertical-align: 2px; cursor: pointer; }
 .s-cite .cn.on { background: #3557e0; color: #fff; }

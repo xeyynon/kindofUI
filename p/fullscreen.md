@@ -9,7 +9,7 @@ Each section fills the screen. When you scroll, the view snaps from one section 
 - **Good for:** Short product pages, presentations, app intros
 - **Watch out:** Long content, where scroll snap fights free scroll
 - **Seen in:** Shaker bottle site, Craig David music page
-- **Browser support:** Works in all major browsers (Baseline Widely available). Browsers support every web feature that the site found in this code.
+- **Browser support:** scrollbar-width (since Dec 2024) is fine in current major browsers but not older ones (Baseline Newly available).
 
 ## Prompt for an AI assistant
 
@@ -19,7 +19,7 @@ What it is: Each section fills the screen. When you scroll, the view snaps from 
 Good for: Short product pages, presentations, app intros.
 Watch out: Long content, where scroll snap fights free scroll.
 Seen in: Shaker bottle site, Craig David music page
-Browser support: Works in all major browsers (Baseline Widely available). Browsers support every web feature that the site found in this code.
+Browser support: scrollbar-width (since Dec 2024) is fine in current major browsers but not older ones (Baseline Newly available).
 
 Requirements:
 1. Match my existing stack, components and design tokens. If I have none, use semantic HTML, CSS and a little vanilla JavaScript.
@@ -34,7 +34,7 @@ Use the kindofui reference code below for the look and behaviour. Adapt it to my
 
 ## Code
 
-Copy and adapt the code. The HTML and CSS apply only to this demo. They do not change the page that you paste them into.
+Copy and adapt the code. Most of the CSS applies only to this demo. Your page shares these names: `:root`. Before you paste the code, make sure that your page does not use them for something else.
 
 ### HTML
 

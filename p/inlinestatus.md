@@ -9,6 +9,7 @@ Put errors and results next to where the person acted. Keep them on screen until
 - **Good for:** Save results, form errors, anything people must act on
 - **Watch out:** Toasts for errors or anything that cannot be undone
 - **Based on:** NN/g on indicators, validations and notifications (2024); WCAG 2.2 Status Messages (4.1.3) and Timing Adjustable (2.2.1); GitHub Primer's saving pattern
+- **Before you copy:** This code shows different versions to compare. Build "Inline message". "Toast" shows the mistake: do not copy it.
 - **Browser support:** Works in all major browsers (Baseline Widely available). Browsers support every web feature that the site found in this code.
 
 ## Prompt for an AI assistant
@@ -32,13 +33,16 @@ Requirements:
 
 Use the kindofui reference code below for the look and behaviour. Adapt it to my project. Do not paste it as is.
 
+Important: This code shows different versions to compare. Build "Inline message". "Toast" shows the mistake: do not copy it.
+
 ## Code
 
-Copy and adapt the code. The HTML and CSS apply only to this demo. They do not change the page that you paste them into.
+Copy and adapt the code. Most of the CSS applies only to this demo. Your page shares these names: `:root`, `[hidden]`. Before you paste the code, make sure that your page does not use them for something else.
 
 ### HTML
 
 ```html
+<!-- This code shows different versions to compare. Build "Inline message". "Toast" shows the mistake: do not copy it. -->
 <div class="stage s-inl">
     <div class="two">
       <div class="pane" data-k="toast"><span class="cap">Toast<small>gone after 3 seconds</small></span><div class="fld">Display name<span>Asha Kumar</span></div><button class="act" type="button">Save changes</button><div class="toast" role="status" hidden=""></div></div>
