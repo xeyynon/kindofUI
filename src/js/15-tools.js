@@ -165,7 +165,7 @@
     const done = trail.map(([q, a], i) => `<li><span>${esc(q)}</span> <b>${esc(a)}</b> <button type="button" class="tl-link" data-back="${i}" aria-label="Change your answer: ${esc(q)}">Change</button></li>`).join('');
     flow.innerHTML = (done ? `<ol class="tl-trail">${done}</ol>` : '') + (node.q
       ? `<p class="tl-q">${esc(node.q)}</p>${was ? `<p class="tl-src">Before, you said <b>${esc(was[1])}</b>.</p>` : ''}<div class="tl-actions">${node.a.map((x, i) => `<button type="button" class="tl-btn" data-ans="${i}">${esc(x[0])}</button>`).join('')}</div>`
-      : `<div class="tl-answer"><p class="tl-pick"${node.id ? '' : ' tabindex="-1"'}>Use: <b>${esc(node.pick)}</b></p>${diff ? `<p class="tl-diff">${past.pick === node.pick ? 'The answer is the same as before.' : `Before, the answer was <b>${esc(past.pick)}</b>.`} ${diff}</p>` : ''}<p>${esc(node.why)}</p>${node.alt ? `<p class="tl-loss"><b>If you pick ${esc(node.alt)} instead:</b> ${esc(node.loss)}</p><p class="tl-flip"><b>Pick ${esc(node.alt)} if</b> ${esc(node.when)}</p>` : ''}<div class="tl-actions">${node.id ? `<a class="tl-btn tl-primary" href="#${node.id}">See ${esc(title(node.id))}</a>` : ''}<button type="button" class="tl-btn" data-back="0" data-fresh>Start over</button></div></div>`);
+      : `<div class="tl-answer"><p class="tl-pick" tabindex="-1">Use: <b>${esc(node.pick)}</b></p>${diff ? `<p class="tl-diff">${past.pick === node.pick ? 'The answer is the same as before.' : `Before, the answer was <b>${esc(past.pick)}</b>.`} ${diff}</p>` : ''}<p>${esc(node.why)}</p>${node.alt ? `<p class="tl-loss"><b>If you pick ${esc(node.alt)} instead:</b> ${esc(node.loss)}</p><p class="tl-flip"><b>Pick ${esc(node.alt)} if</b> ${esc(node.when)}</p>` : ''}<div class="tl-actions">${node.id ? `<a class="tl-btn tl-primary" href="#${node.id}">See ${esc(title(node.id))}</a>` : ''}<button type="button" class="tl-btn" data-back="0" data-fresh>Start over</button></div></div>`);
   };
   wh.addEventListener('click', e => {
     const t = e.target.closest('.tl-topic'); if (t) { topic = +t.dataset.i; path = []; past = null; $$('.tl-topic', wh).forEach(b => b.setAttribute('aria-pressed', b === t)); drawWhich(); fold(); $('.tl-flow [data-ans]', wh).focus({ preventScroll: true }); if (!wide.matches) wh.scrollIntoView({ block: 'start' }); return; }
@@ -174,7 +174,7 @@
       path.push(+a.dataset.ans);
       /* A reply is kept when its question comes up again */
       for (let w = walk(); w.node.q; w = walk()) { const p = before(w.node.q), i = p ? w.node.a.findIndex(x => x[0] === p[1]) : -1; if (i < 0) break; path.push(i); }
-      drawWhich(); const f = $('.tl-flow [data-ans], .tl-answer a, .tl-answer .tl-pick[tabindex]', wh); if (f) f.focus(); return; }
+      drawWhich(); const f = $('.tl-flow [data-ans], .tl-answer .tl-pick', wh); if (f) f.focus(); return; }
     const b = e.target.closest('[data-back]'); if (b) { const w = walk(); if (!w.node.q) past = { pick: w.node.pick, trail: w.trail }; if ('fresh' in b.dataset) past = null;
       path = path.slice(0, +b.dataset.back); drawWhich(); const f = $('.tl-flow [data-ans]', wh); if (f) f.focus(); }
   });
