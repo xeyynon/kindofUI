@@ -33,15 +33,16 @@
       best.forEach((f, i) => { score.set(i, (score.get(i) || 0) + k * idf * f * 2.2 / (f + 1.2 * (.25 + .75 * docs[i].n / avg))); cov.set(i, (cov.get(i) || 0) + k * idf); }); });
     return [...score].sort((a, b) => b[1] - a[1] || a[0] - b[0]).map(([i, s]) => ({ it: docs[i].it, s, cov: cov.get(i) / mass })); }
 
-  /* what the search knows about the words v: { same: exact names, cards: exact cards, names: other names worth a look, lead: a name fits better than every card, weak } */
+  /* what the search knows about the words v: { same: exact names, own: exact cards, names: other names worth a look, weak,
+     lead: a name has most of the words and twice the score of every card, or no card fits. Only then does it stand above the cards; if not, one short line gives the names } */
   let last = null;
   function look(v, f) { if (last && last.v === v && last.f === f) return last;
     const hits = [...(exact.get(keyOf(v)) || [])], same = hits.filter(x => !x.nodeType), own = hits.filter(x => x.nodeType), r = rank(v), top = r[0];
-    const names = same.length ? [] : r.filter(x => !x.it.nodeType && x.s >= top.s * .5 && x.cov >= .3).slice(0, 3);
-    return last = { v, f, same, own, names: names.map(x => x.it), lead: !own.length && !!names.length && !top.it.nodeType && top.cov >= .4, weak: !hits.length && !f.sure && !(top && top.cov >= .6) }; }
+    const card = r.find(x => x.it.nodeType), names = same.length ? [] : r.filter(x => !x.it.nodeType && x.s >= top.s * .5 && x.cov >= .3).slice(0, 3);
+    return last = { v, f, same, own, names: names.map(x => x.it), lead: !own.length && !!names.length && !top.it.nodeType && (!f.found || top.cov >= .75 && (!card || top.s > card.s * 2)), weak: !hits.length && !f.sure && !(top && top.cov >= .6) }; }
   /* the card with that exact name comes first; so does the closest card of a name with no demo, which also makes sure that there is something to see */
   const plain = findCards;
-  findCards = function (v, pool) { const f = plain(v, pool); if (f.named) return f; f.named = true; if (pool) return f;
+  findCards = function (v, pool) { const f = plain(v, pool); if (f.named) return f; f.named = true; f.found = f.rank.size; if (pool) return f;
     const k = look(v, f), first = [...(k.own.length ? k.own : k.same.map(e => byId.get(e.to)))], order = [...f.rank.keys()];
     if (!first.length && !order.length) k.names.forEach(e => first.push(byId.get(e.to)));
     if (first.length) { const all = [...new Set([...first, ...order])]; f.rank = new Map(all.map((a, i) => [a, i + 1])); }
@@ -54,7 +55,9 @@
     d.append(el('h3', '', e.name), el('p', '', e.def)); if (e.aka.length) d.append(el('p', 'kx-aka2', 'Also called: ' + e.aka.join(', '))); d.append(p); return d; };
   const both = a => a.length < 3 ? a.join(' and ') : a.slice(0, -1).join(', ') + ' and ' + a[a.length - 1];
   const norT = $('#nores-t');
-  function paint() { const v = qi.value.trim(); box.hidden = true; ask.remove(); if (!v || filt === 'saved') return;
+  function paint() { const v = qi.value.trim(); box.hidden = true; ask.remove(); if (!v) return;
+    if (filt === 'saved') { /* only the saved cards: no names, and no claim that is too strong */
+      if (!fHead.hidden) { fHead.textContent = 'Closest matches in your saved cards'; res.textContent = res.textContent.replace(/\. (Best|Not sure\. Closest): /, '. Closest: '); } return; }
     const f = findCards(v), k = look(v, f), shown = !fHead.hidden, all = filt === 'all';
     if (!shown && !all) { if (nores.hidden) return; const n = k.same.length + k.names.length; if (n && $('#nores-all').hidden) { norT.textContent = 'Nothing in this section matches. The names list has a match.'; $('#nores-all').hidden = false; } return; }
     const names = all ? [...k.same, ...(k.lead ? k.names : [])] : [], hit = [...names.filter(e => k.same.includes(e)), ...k.own.filter(a => !a.hidden)];

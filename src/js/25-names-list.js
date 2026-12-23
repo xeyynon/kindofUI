@@ -11,7 +11,7 @@ Cycle button||tabs|A button that moves to the next value in a short list each ti
 Submit button||doublesubmit|The button that sends a form.|button at the end of a form; send my answers button|m
 Copy button||micro|A button that puts a text or a code on the clipboard.|click to copy the code; two small squares icon that copies text|u
 Close button||scrim|A button that closes a window, a panel or a message.|x in the corner; cross to dismiss a box|n
-Share icon|share page|dropdown|A button that sends the page or the item to another person or app.|send this to a friend button; box with an arrow going up|pu
+Share icon||dropdown|A button that sends the page or the item to another person or app.|send this to a friend button; box with an arrow going up; share page|p
 Like button||micro|A button that shows that people like a post, often with a count.|heart or thumbs up under a post; tap to show you enjoyed it|p
 Call to action|CTA|hero|The button or the link that a page most wants people to use.|big main button on a landing page; get started button at the top|np
 Command link||micro|A large button with a main label and a line that explains it.|big button with a title and a small description; choice button in an old installer|c
@@ -94,7 +94,7 @@ Side sheet||sidebar|A panel at the side edge that holds extra content or control
 Sheet||scrim|A panel over the page for one short task.|page that slides over the page I was on; card that covers most of the screen|a
 Panel||modal|A box that holds one group of content or controls, in a page or above a window.|boxed area with its own title; floating box with options|aup
 Hover card|hoverbox|tooltip|A small card with a preview that opens when the pointer stays on a link or a name.|preview when I put my mouse on a username; small profile card on hover|p
-Interstitial page|interstitial, interstitial webpage, splash page|fullscreen|A page that shows before the page that people want.|full page ad before the article; page in between that I must skip|pe
+Interstitial page|interstitial, interstitial webpage|fullscreen|A page that shows before the page that people want.|full page ad before the article; page in between that I must skip; splash page|p
 Interruption page|interruption card|modal|A page that stops people in a task to show important information.|wait and read this before you continue; warning page in the middle of a form|u
 Pop-up ad||darkpat|An advertisement that opens in its own window or over the page.|advert that jumps out; ad that covers what I read|p
 Paywall||pricing|A block that asks for money before people can read or see the rest.|article cut off until I subscribe; pay to keep reading|p
@@ -139,7 +139,7 @@ Tag cloud|word cloud|taginput|A group of words in which the more common words ar
 Start page||hero|The first page of an online service. It says what people can do and what they need.|page with a green start now button; page before the first question|u
 Hub page||cards|A page that sends people to the pages about one subject.|page with links to everything about one topic; index for one subject|u
 Home page||hero|The main page of a site, where most visits start.|front page of a website; first page of the site|p
-Virtual desktop|workspace|tabs|One of some screens of open windows between which people can switch.|swipe to another set of windows; second desktop on the same computer|p
+Virtual desktop||tabs|One of some screens of open windows between which people can switch.|swipe to another set of windows; second desktop on the same computer; workspace|p
 Tag||taginput|A small label that shows the type or the status of an item.|little word in a coloured box; label that says paid or overdue|usnem
 Status tag|status label|taginput|A small label that shows the state of a thing, such as Open or Done.|coloured word that says pending; shows if my request is finished|un
 Taskbar||dock|A bar at the edge of the screen that shows open programs and starts new ones.|strip at the bottom of windows with open programs; bar with the start button|p
@@ -174,11 +174,11 @@ Pull quote||editorial|A line from the article that is repeated in large type to 
 Initial|drop cap|editorial|A large first letter at the start of a text.|huge first letter like in old books; first letter that is three lines tall|p
 Byline||editorial|A line that gives the name of the writer of an article.|by and the author name; who wrote this line|p
 Caption||cards|A short text that explains a picture, a table or a video.|words under a photo; small text that says what the image shows|mwp
-Footnote|note|citations|A short text at the end that gives a source or a detail for a point in the main text.|tiny number that leads to text at the bottom; small star with extra details below|pw
+Footnote||citations|A short text at the end that gives a source or a detail for a point in the main text.|tiny number that leads to text at the bottom; small star with extra details below; note|p
 Code||streaming|Text that shows computer code in a fixed-width font.|code block; grey box with program text; code sample in a help page|mw
 Syntax highlighting||streaming|Different colors for the different parts of computer code.|code with coloured words; keywords in blue and text in green|p
 Keyboard input|kbd|cmdk|A small box with the name of a key on the keyboard.|picture of a key like ctrl; small square with a letter for a shortcut|wgm
-Text highlight|mark|citations|Text with a color behind it to show that it matters now.|yellow marker behind words; found words in colour on the page|umw
+Text highlight||citations|Text with a color behind it to show that it matters now.|yellow marker behind words; found words in colour on the page; mark|u
 Page number|page numbering|infinite|A number that shows the place of a page in a document.|page three of ten; number at the bottom of a paper page|cp
 Related content||shelf|Links to other pages about the same subject.|you may also like list; more articles like this one|u
 FAQ|frequently asked questions|accordion|A list of common questions with their answers.|answers to things people always ask; help page with questions that open|p
@@ -211,7 +211,7 @@ Cover Flow||carousel|A row of covers in 3D that people move through to choose on
 Header|page header, site header, masthead, generic header|stickynav|The top part of a page, with the logo, the name and the main links.|top strip of every page; part with the logo and menu|musnd
 Section||hero|A part of a page about one subject, often with its own heading.|block of a page with a title; one part of a long page|mwn
 Container||grid12|A box that holds content and limits its width.|keeps the text in the middle on wide screens; wrapper around the page content|d
-Group box|box, frame|cards|A border around controls that belong together.|line around some options with a title in the border; frame in an old settings window|camp
+Group box|box|cards|A border around controls that belong together.|line around some options with a title in the border; frame in an old settings window; frame|ca
 Aspect box|aspect ratio|reserve|A box that keeps the same relation between its width and its height.|video frame that never gets too tall; box that stays wide screen|ugm
 Disclosure widget|disclosure, expander, details, collapsible panel|accordion|A control that shows or hides one block of content.|small arrow that opens hidden text; click to see more about this|pwcum
 Split view|two-pane view|listdetail|A window with two or more panes side by side.|two parts of an app next to each other; screen cut in two|ac
@@ -233,12 +233,12 @@ White space||minimal|The empty area around and between items.|empty room between
 Column||grid12|A vertical block of content next to other blocks.|text in two strips like a newspaper; vertical part of a page|p
 Gutter||grid12|The space between columns.|gap between two columns; empty strip in a grid|mp
 Margin||grid12|The empty space at the edge of a page or around an item.|space at the sides of a paper page; empty edge around the text|p
-Breakpoint|media query|responsive|A screen width at which the layout of a page changes.|width where the menu turns into an icon; layout changes when I make the window small|sm
+Breakpoint||responsive|A screen width at which the layout of a page changes.|width where the menu turns into an icon; layout changes when I make the window small; media query|s
 Flexbox||grid12|A CSS layout that puts items in a row or a column and shares the space.|css to center things in a row; items that stretch to fill a line|mp
 CSS grid|CSS grid layout, layout grid|grid12|A CSS layout that puts items in rows and columns.|css for rows and columns together; place boxes on a page with code|mp
 Above the fold||hero|The part of a page that people see before they scroll.|what shows first without scrolling; top part of the page on opening|p
 Visual hierarchy||gestalt|The order in which the eye sees the parts of a page, from size, color and place.|make the main thing look most important; what people notice first|p
-Z-index|stacking context|scrim|A CSS value that sets which item is in front when items overlap.|my menu hides behind the picture; which layer is on top|nm
+Z-index||scrim|A CSS value that sets which item is in front when items overlap.|my menu hides behind the picture; which layer is on top; stacking context|n
 # Media
 Image|image view, picture|cards|A picture on a page or in an app.|photo on a website; show a picture in my app|wcuam
 Figure||cards|A picture, a chart or a code sample together with its caption.|photo with words under it as one block; picture number one in a report|mwue
@@ -297,7 +297,7 @@ Swimlane|swimlane diagram|kanban|A flowchart with one lane for each person or te
 Decision tree||journey|A drawing that splits at each question until it gets to a result.|answer yes or no and follow the branch; tree of choices|p
 Mind map||ia|Ideas around one subject, with lines from the center.|bubbles around one word; branches of thoughts on a page|p
 Organizational chart||ia|Boxes that show who is in a group and who reports to whom.|org chart; organisation chart; who is the boss of whom drawing; company tree with names|p
-Network diagram|graph drawing|ia|Points with lines between them that show how things are connected.|dots joined with lines; map of friends and links|p
+Network diagram||ia|Points with lines between them that show how things are connected.|dots joined with lines; map of friends and links; graph drawing|p
 Seating plan|seating chart, seat map|grid12|A map of the seats in a room, a plane or a theatre.|choose my seat on a plane; plan of chairs in a cinema|p
 # Watch, phone and TV
 Widget||bento|A small view on the home screen with facts or controls from an app.|weather box on my phone home page; small app window without opening it|wa
@@ -326,7 +326,7 @@ Page zooming||responsive|A function that makes the whole page larger or smaller.
 Selection||dragdrop|The items or the text that people chose for the next action.|blue area over the words I marked; files I have picked|ap
 Copy and paste||bubblemenu|Commands that put content on the clipboard and place it in another position.|take text from here and put it there; ctrl c and ctrl v|g
 Trash|recycle bin|modal|A place that keeps deleted items until people remove them for good.|bin where deleted files go; get back a file I threw away|p
-Command-line interface|command line, CLI, terminal|ascii|A screen in which people type commands and read the results as text.|black window with green text; type orders to the computer|p
+Command-line interface|command line, CLI|ascii|A screen in which people type commands and read the results as text.|black window with green text; type orders to the computer; terminal|p
 Voice user interface|VUI|voice|An interface that people use with speech.|talk to a speaker in the kitchen; ask the phone out loud|p
 Zooming user interface|zoomable user interface, ZUI|spatial|A large area that people move and zoom to find content.|endless board I can move around; zoom in and out of a huge page|p
 Zebra striping||datatable|A light color on every second row of a table.|rows in white and grey by turns; striped lines so I do not lose my place|p
@@ -342,7 +342,7 @@ const CARD_NAMES = `
 crumbs|breadcrumb, breadcrumb navigation, breadcrumb bar
 carousel|slide show, image rotator, flip view, card carousel
 modal|modal dialog, modal window, dialog box, pop-up window, popup, pop-up notification
-rangeslider|slider, range, track bar, multi-thumb slider
+rangeslider|slider, track bar, multi-thumb slider
 numstep|stepper, number box, spin control, numeric updown, spinner
 stepper|step indicator, progress tracker, steps, wizard
 tabs|segmented control, tab, tab view, pivot, selector bar, segmented button
@@ -354,7 +354,7 @@ taginput|token field
 ratings|rating control, rating indicator, rating field, star rating, ratings and reviews
 loaders|progress indicator, progress, progress bar, loading indicator, throbber, loading spinner, loader, spinner
 wheelpick|picker, scroll field
-dropdown|button menu, menu, menu button, pull-down button, drop-down menu, menu flyout, dropdown menu
+dropdown|button menu, menu button, pull-down button, drop-down menu, menu flyout, dropdown menu
 bubblemenu|floating toolbar, command bar flyout
 fab|floating action button, extended FAB, FAB menu
 autocomplete|combo box, auto-suggest box, autosuggest, typeahead, search suggest drop-down list
