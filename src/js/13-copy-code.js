@@ -155,7 +155,7 @@ function factsFor(a) {
   const aka = (($('.kx-aka', m) || {}).textContent || '').replace(/^Also called:\s*/, '').trim();
   return [about && 'What it is: ' + about, aka && 'Also called: ' + aka, u && 'Good for: ' + u[0] + '.', u && 'Watch out: ' + u[1] + '.', u && u[2] && 'Limits and misuse: ' + u[2] + '.', holdsText(a.id) && 'Does it hold? ' + holdsText(a.id), seen && lab + ': ' + seen.trim(), bl && 'Browser support: ' + bl].filter(Boolean).join('\n');
 }
-const promptFor = a => { const n = pairNote(a.id); return promptBody(a) + (n ? '\n\nImportant: ' + n : ''); };
+const promptFor = a => { const n = pairNote(a.id); return promptBody(a) + keysPrompt(a.id) + (n ? '\n\nImportant: ' + n : ''); };
 function promptBody(a) {
   const sec = secOf(a).id, m = $('.meta', a), t = $('h3', m).firstChild.textContent.trim();
   const desc = ($('p:not(.seen):not(.ua)', m) || {}).textContent || '', sl = (($('.seen', m) || {}).textContent || '').trim(), lab = /^Based on:/.test(sl) ? 'Based on' : 'Seen in', seen = sl.replace(/^(Seen in|Based on):\s*/, ''), u = UA[a.id];

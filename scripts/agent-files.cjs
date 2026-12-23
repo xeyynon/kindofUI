@@ -29,9 +29,12 @@ function scopeNote(css) {
   return `Most of the CSS applies only to this demo. Your page shares these names: ${names.map(n => '`' + n + '`').join(', ')}. Before you paste the code, make sure that your page does not use them for something else.`;
 }
 
+/* "Keys, tested": the same lines as on the card (src/js/14-tested-keys.js) */
+const keysMd = k => k ? `## Keys, tested\n\n${k.lines.map(l => `- **${l.part ? l.part + ', ' : ''}${l.keys.join(` ${l.join} `)}${l.when ? ' ' + l.when : ''}:** ${l.result}`).join('\n')}\n\n${k.tested} ${k.notTested}${k.guides.length ? ' W3C guide: ' + k.guides.map(g => `[${g.name}](${g.url})`).join(', ') + '.' : ''}\n\n` : '';
+
 function patternMd(p, build) {
   const facts = [p.alsoCalled && `- **Also called:** ${p.alsoCalled}`, p.goodFor && `- **Good for:** ${p.goodFor}`, p.watchOut && `- **Watch out:** ${p.watchOut}`, p.limits && `- **Limits and misuse:** ${p.limits}.`, p.holds && `- **Does it hold?** ${p.holds.verdict}. ${p.holds.study}${p.limits ? '' : ' Limit: ' + p.holds.limit} Source: <${p.holds.doi}>`, p.seenIn && `- **Seen in:** ${p.seenIn}`, p.basedOn && `- **Based on:** ${p.basedOn}`, p.compareNote && `- **Before you copy:** ${p.compareNote}`, p.browserSupport && `- **Browser support:** ${p.browserSupport}`].filter(Boolean).join('\n');
-  return `# ${p.title}\n\n${p.sectionName} · kindofui build ${build} · Live demo: ${SITE}/#${p.id}\n\n> ${NOTE}\n\n${p.description}\n\n${facts}\n\n## Prompt for an AI assistant\n\n${p.prompt}\n\n## Code\n\nCopy and adapt the code. ${scopeNote(p.code.css)}\n\n### HTML\n\n${block('html', p.code.html)}\n### CSS\n\n${block('css', p.code.css)}` + (p.code.js ? `\n### JavaScript\n\n${block('js', p.code.js)}` : '\nNo JavaScript needed.\n');
+  return `# ${p.title}\n\n${p.sectionName} · kindofui build ${build} · Live demo: ${SITE}/#${p.id}\n\n> ${NOTE}\n\n${p.description}\n\n${facts}\n\n${keysMd(p.keys)}## Prompt for an AI assistant\n\n${p.prompt}\n\n## Code\n\nCopy and adapt the code. ${scopeNote(p.code.css)}\n\n### HTML\n\n${block('html', p.code.html)}\n### CSS\n\n${block('css', p.code.css)}` + (p.code.js ? `\n### JavaScript\n\n${block('js', p.code.js)}` : '\nNo JavaScript needed.\n');
 }
 
 function decisionsMd(d, byId, build) {

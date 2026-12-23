@@ -11,6 +11,7 @@ window.kindofui = {
       o[/^Based on:/.test(sl) ? 'basedOn' : 'seenIn'] = sl.replace(/^(Seen in|Based on):\s*/, '');
       o.browserSupport = baselineText(a.id) || null; o.webFeatures = (BL.cards || {})[a.id] || [];
       if (holdsFor(a.id)) o.holds = holdsFor(a.id);
+      if (keysFor(a.id)) o.keys = keysFor(a.id);
       if (pairNote(a.id)) o.compareNote = pairNote(a.id); o.prompt = promptFor(a); o.code = split(codeFor($('.stage', a))); return o;
     });
     const tools = ($('#tools') || {})._agent || {}, cmp = ($('#compare') || {})._agent || {};

@@ -52,16 +52,17 @@
     if(l){ci.setAttribute('aria-activedescendant',l.id);cl.scrollTop=Math.min(l.offsetTop-6,Math.max(cl.scrollTop,l.offsetTop+l.offsetHeight+6-cl.clientHeight))}else ci.removeAttribute('aria-activedescendant');
   }
   function renderCmd(){
-    const q=ci.value.trim().toLowerCase();cmdHits=cmds.filter(c=>c[0].toLowerCase().includes(q));ck=0;
+    const q=ci.value.trim().toLowerCase();cmdHits=cmds.filter(c=>c[0].toLowerCase().includes(q));ck=0;cl.hidden=false;ci.setAttribute('aria-expanded','true');
     cl.innerHTML=cmdHits.length?cmdHits.map((c,i)=>`<li role="option" id="cmd-o${i}"><span>${c[0]}</span>${c[1]?`<kbd>${c[1]}</kbd>`:''}</li>`).join(''):'<li class="empty" role="option" aria-disabled="true">No commands match</li>';
     markCmd();
   }
   function runCmd(){if(cmdHits[ck])$('#cmd-ran').textContent='You ran: '+cmdHits[ck][0]}
   ci.addEventListener('input',renderCmd);
   ci.addEventListener('keydown',e=>{const n=cmdHits.length;
-    if((e.key==='ArrowDown'||e.key==='ArrowUp')&&n){e.preventDefault();ck=(ck+(e.key==='ArrowDown'?1:n-1))%n;markCmd()}
-    else if(e.key==='Enter'){e.preventDefault();runCmd()}
-    else if(e.key==='Escape'&&ci.value){e.preventDefault();e.stopPropagation();ci.value='';renderCmd()}});
+    if((e.key==='ArrowDown'||e.key==='ArrowUp')&&n){e.preventDefault();if(cl.hidden)return renderCmd();ck=(ck+(e.key==='ArrowDown'?1:n-1))%n;markCmd()}
+    else if(e.key==='Enter'){e.preventDefault();if(!cl.hidden)runCmd()}
+    else if(e.key==='Escape'&&!cl.hidden){e.preventDefault();e.stopPropagation();ci.value='';renderCmd();cl.hidden=true;ci.setAttribute('aria-expanded','false');ci.removeAttribute('aria-activedescendant')}});   // Escape clears the box and closes the list; a letter, an arrow key or a click opens it again
+  ci.addEventListener('click',()=>{if(cl.hidden)renderCmd()});
   cl.addEventListener('click',e=>{const i=[...cl.children].indexOf(e.target.closest('li'));if(i>=0&&cmdHits[i]){ck=i;markCmd();runCmd()}});renderCmd();
 
   // stepper

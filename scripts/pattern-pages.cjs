@@ -71,8 +71,15 @@ body{margin:0;background:var(--k-bg);color:var(--k-fg);font:400 16px/1.6 Figtree
 .k-links li{border-bottom:1px solid var(--k-line);padding:4px 0 10px}
 .k-links span{display:block;font-size:14px;color:var(--k-muted)}
 .k-wide .k-links{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,340px),1fr));gap:0 32px}
+.k-keys dl{margin:0}
+.k-keys dl>div{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,8fr);gap:0 20px;padding:8px 0;border-bottom:1px solid var(--k-line)}
+.k-keys dd{margin:0;color:var(--k-muted)}
+.k-keys h3{margin:20px 0 4px;font:600 16px/1.4 Figtree,system-ui,sans-serif}
+.k-keys kbd{display:inline-block;padding:0 7px;border:1px solid var(--k-line);border-radius:6px;background:var(--k-surface);font:500 14px/1.6 Figtree,system-ui,sans-serif;white-space:nowrap}
+.k-keys p{margin:12px 0 0;font-size:14px;color:var(--k-muted)}
 .k-foot{margin-top:48px;font-size:14px;color:var(--k-muted)}
 @media (max-width:640px){.k-page h1{font-size:31px}.k-lead{font-size:16px}}
+@media (max-width:430px){.k-keys dl>div{grid-template-columns:minmax(0,1fr)}}
 @media (pointer:coarse){.k-btn{min-height:44px}}
 @media (prefers-reduced-motion:reduce){.k-demo *,.k-demo *::before,.k-demo *::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}}`;
 
@@ -117,6 +124,11 @@ const COPY = `(() => {
   }));
 })();`;
 
+/* "Keys, tested": only the lines that passed in scripts/keys/run.cjs */
+const keyRow = l => `<div><dt>${l.keys.map(c => c.split('+').map(w => `<kbd>${esc(w)}</kbd>`).join('+')).join(` ${l.join} `)}${l.when ? ' ' + esc(l.when) : ''}</dt><dd>${esc(l.result)}</dd></div>`;
+const keysHtml = k => { if (!k) return ''; const parts = [...new Set(k.lines.map(l => l.part))];
+  return `<section class="k-keys" aria-labelledby="k-keys">\n<h2 class="k-h" id="k-keys">Keys, tested</h2>\n${parts.map(t => `${t ? `<h3>${esc(t)}</h3>\n` : ''}<dl>\n${k.lines.filter(l => l.part === t).map(keyRow).join('\n')}\n</dl>`).join('\n')}\n<p>${esc(k.tested)} ${esc(k.notTested)}${k.guides.length ? ' W3C guide: ' + k.guides.map(g => `<a href="${esc(g.url)}">${esc(g.name)}</a>`).join(', ') + '.' : ''}</p>\n</section>\n`; };
+
 function page(p) {
   const pair = PAIRS[p.id];
   const url = `${SITE}/patterns/${p.id}`, sec = secs.find(s => s.id === p.section), i = sec.items.indexOf(p);
@@ -134,7 +146,7 @@ ${p.code.html}
 ${pair ? pairHtml(pair) : ''}<dl class="k-facts">
 ${facts.map(([k, v, link]) => `<div><dt>${k}</dt><dd>${esc(stop(v))}${link ? ` <a href="${esc(link)}">${esc(link.replace('https://', ''))}</a>` : ''}</dd></div>`).join('\n')}
 </dl>
-<h2 class="k-h">Prompt for an AI assistant</h2>
+${keysHtml(p.keys)}<h2 class="k-h">Prompt for an AI assistant</h2>
 ${codeBox('Prompt', p.prompt, true)}<h2 class="k-h">Code</h2>
 ${codeBox('HTML', p.code.html)}${codeBox('CSS', p.code.css)}${p.code.js ? codeBox('JavaScript', p.code.js) : ''}<h2 class="k-h">More in ${esc(p.sectionName)}</h2>
 <ul class="k-links">
@@ -199,6 +211,10 @@ files['README.md'] = rm.replace(RE, (m, a, b) => a + readmeList() + b);
 const same = (f, t) => { const fp = path.join(ROOT, f); return fs.existsSync(fp) && (Buffer.isBuffer(t) ? fs.readFileSync(fp).equals(t) : fs.readFileSync(fp, 'utf8').replace(/\r\n/g, '\n') === t.replace(/\r\n/g, '\n')); };
 const stale = Object.keys(files).filter(f => !same(f, files[f]));
 const dir = path.join(ROOT, 'patterns'), extra = fs.existsSync(dir) ? fs.readdirSync(dir).filter(d => !['index.html', 'icon.png'].includes(d) && !P.some(p => p.id === d)) : [];
+/* The tested lines belong to one version of the code. When a demo changes, press its keys again. */
+const KD = JSON.parse(/id="kui-keys">([\s\S]*?)<\/script>/.exec(fs.readFileSync(path.join(ROOT, 'src/data/kui-keys.html'), 'utf8'))[1]), hash = p => require('crypto').createHash('sha256').update(p.code.html + '\n' + p.code.css + '\n' + p.code.js).digest('hex').slice(0, 10);
+const untested = Object.keys(KD.patterns).filter(id => { const p = P.find(x => x.id === id); return !p || hash(p) !== KD.patterns[id].code; });
+if (untested.length) { console.error('The code changed after the key test: ' + untested.join(', ') + '. Run node scripts/keys/run.cjs, then build again.'); if (process.argv.includes('--check')) process.exitCode = 1; }
 if (process.argv.includes('--check')) {
   if (stale.length || extra.length) { console.error(`Pattern pages are out of date: ${stale.length} differ, ${extra.length} no longer in patterns.json.\n` + [...stale, ...extra.map(e => 'patterns/' + e)].slice(0, 20).join('\n')); process.exit(1); }
   console.log(`Pattern pages match patterns.json: ${P.length} pages.`);
