@@ -13,6 +13,10 @@
 /* "Also called" line under the description, as quiet as the Seen in line (two classes so it beats .meta p in 21-look-b.css) */
 .meta .kx-aka{font:var(--t-meta)/1.5 var(--body);color:var(--muted)}
 .kx-aka b{font-weight:600;color:var(--fg)}
+/* "Use it in a real product" line after Seen in, equally quiet; the link stays underlined */
+.meta .kx-real{position:relative;font:var(--t-meta)/1.5 var(--body);color:var(--muted)}
+.kx-real b{font-weight:600;color:var(--fg)}
+.kx-real a{color:var(--fg);text-decoration:underline;text-underline-offset:3px}
 .pill{font:600 10px var(--mono);letter-spacing:.06em;text-transform:uppercase;padding:2px 7px;border-radius:4px;border:1px solid var(--line);color:var(--muted)}
 .pill.bad{color:var(--warn);border-color:var(--warn)}
 button{font:inherit;cursor:pointer}

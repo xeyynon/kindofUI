@@ -28,7 +28,7 @@ function scopeNote(css) {
 }
 
 function patternMd(p, build) {
-  const facts = [p.alsoCalled && `- **Also called:** ${p.alsoCalled}`, p.goodFor && `- **Good for:** ${p.goodFor}`, p.watchOut && `- **Watch out:** ${p.watchOut}`, p.limits && `- **Limits and misuse:** ${p.limits}.`, p.seenIn && `- **Seen in:** ${p.seenIn}`, p.basedOn && `- **Based on:** ${p.basedOn}`, p.compareNote && `- **Before you copy:** ${p.compareNote}`, p.browserSupport && `- **Browser support:** ${p.browserSupport}`].filter(Boolean).join('\n');
+  const facts = [p.alsoCalled && `- **Also called:** ${p.alsoCalled}`, p.goodFor && `- **Good for:** ${p.goodFor}`, p.watchOut && `- **Watch out:** ${p.watchOut}`, p.limits && `- **Limits and misuse:** ${p.limits}.`, p.seenIn && `- **Seen in:** ${p.seenIn}`, p.basedOn && `- **Based on:** ${p.basedOn}`, p.realProduct && `- **Use it in a real product:** [${p.realProduct.product}](${p.realProduct.url}). ${p.realProduct.look} Checked on ${p.realProduct.checked}.`, p.compareNote && `- **Before you copy:** ${p.compareNote}`, p.browserSupport && `- **Browser support:** ${p.browserSupport}`].filter(Boolean).join('\n');
   return `# ${p.title}\n\n${p.sectionName} · kindofui build ${build} · Live demo: ${SITE}/#${p.id}\n\n> ${NOTE}\n\n${p.description}\n\n${facts}\n\n## Prompt for an AI assistant\n\n${p.prompt}\n\n## Code\n\nCopy and adapt the code. ${scopeNote(p.code.css)}\n\n### HTML\n\n${block('html', p.code.html)}\n### CSS\n\n${block('css', p.code.css)}` + (p.code.js ? `\n### JavaScript\n\n${block('js', p.code.js)}` : '\nNo JavaScript needed.\n');
 }
 
