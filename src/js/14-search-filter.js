@@ -60,7 +60,14 @@ const AKA = {
   agentplan: { 'agent plan and progress': ['agent to-do list', 'task list'] },
   approve: { 'approve before the ai acts': ['human in the loop', 'permission prompt'] },
   ailimits: { 'limits and ai errors': ['rate limit', 'usage limit', 'quota'] },
-  caret: { 'text cursor': ['insertion point'] }
+  caret: { 'text cursor': ['insertion point'] },
+  cogload: { 'cognitive load': ['cognitive load theory'] },
+  choiceoverload: { 'choice overload': ['overchoice'] },
+  peakend: { 'peak-end rule': ['peak-end effect'] },
+  serialpos: { 'serial position effect': ['primacy and recency effects'] },
+  goalgradient: { 'goal-gradient effect': ['goal-gradient hypothesis'] },
+  postel: { "postel's law": ['robustness principle'] },
+  parkinson: { "parkinson's law": ["Parkinson's first law"] }
 };
 const akaNames = id => Object.values(AKA[id] || {}).flat();
 const akaKey = t => norm(t).replace(/[^a-z0-9]+/g, '');

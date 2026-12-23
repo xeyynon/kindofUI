@@ -120,7 +120,7 @@ function page(p) {
   const pair = PAIRS[p.id];
   const url = `${SITE}/patterns/${p.id}`, sec = secs.find(s => s.id === p.section), i = sec.items.indexOf(p);
   const near = Array.from({ length: Math.min(5, sec.items.length - 1) }, (_, k) => sec.items[(i + 1 + k) % sec.items.length]);
-  const facts = [['Also called', p.alsoCalled], ['Good for', p.goodFor], ['Watch out', p.watchOut], ['Limits and misuse', p.limits], ['Seen in', p.seenIn], ['Based on', p.basedOn], ['Browser support', p.browserSupport]].filter(f => f[1]);
+  const facts = [['Also called', p.alsoCalled], ['Good for', p.goodFor], ['Watch out', p.watchOut], ['Limits and misuse', p.limits], ['Does it hold?', p.holds && `${p.holds.verdict}. ${p.holds.study}${p.limits ? '' : ' Limit: ' + p.holds.limit}`, p.holds && p.holds.doi], ['Seen in', p.seenIn], ['Based on', p.basedOn], ['Browser support', p.browserSupport]].filter(f => f[1]);
   return head(`${p.title}: live demo, when to use it and code | kindofui`, summary(p.description), url, p.code.css) +
     `<style>\n${p.code.css}\n</style>\n${pair ? `<style>\n${src('runner.css')}\n${pair.css}\n</style>\n` : ''}</head>\n<body>\n` + top() +
     `<main>
@@ -131,7 +131,7 @@ function page(p) {
 ${p.code.html}
 </div>
 ${pair ? pairHtml(pair) : ''}<dl class="k-facts">
-${facts.map(([k, v]) => `<div><dt>${k}</dt><dd>${esc(stop(v))}</dd></div>`).join('\n')}
+${facts.map(([k, v, link]) => `<div><dt>${k}</dt><dd>${esc(stop(v))}${link ? ` <a href="${esc(link)}">${esc(link.replace('https://', ''))}</a>` : ''}</dd></div>`).join('\n')}
 </dl>
 <h2 class="k-h">Prompt for an AI assistant</h2>
 ${codeBox('Prompt', p.prompt, true)}<h2 class="k-h">Code</h2>
