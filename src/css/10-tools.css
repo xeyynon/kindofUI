@@ -90,6 +90,7 @@
 .tl-guides .tl-topic:first-child{border-top:0}
 .tl-guides .tl-topic:focus-visible{outline-offset:-3px}
 .tl-guides .tl-topic[aria-pressed="true"]{background:var(--fg);color:var(--bg)}
+.tl-answer .tl-btn{height:auto;max-width:100%;padding-block:6px;white-space:normal;text-align:left}
 .tl-rule{margin:18px 0 0}
 .tl-answer .tl-diff{margin:0 0 10px}
 .tl-answer .tl-loss{margin-top:12px}
@@ -98,5 +99,5 @@
   .tl-which .tl-guides>summary{display:none}
   .tl-guides .tl-topics{margin:0}
   .tl-guides .tl-topic{min-height:0}
-  .tl-side{position:sticky;top:88px}
+  .tl-side{position:sticky;top:130px}
 }

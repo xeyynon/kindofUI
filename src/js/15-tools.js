@@ -152,7 +152,7 @@
   /* More guides, and for every answer what the other choice costs: src/js/15-guides.js */
   root._guides(TOPICS, R, N);
   const wh = $('.tl-which', root), wide = matchMedia('(min-width: 901px)');
-  wh.innerHTML = `<details class="tl-guides"><summary><b></b><span>Choose from ${TOPICS.length} guides</span></summary><div class="tl-topics" role="group" aria-label="Pick a question">` + TOPICS.map((t, i) => `<button type="button" class="tl-topic" data-i="${i}" aria-pressed="${!i}">${t[1]}</button>`).join('') + '</div></details><div class="tl-side"><div class="tl-flow" aria-live="polite"></div><p class="tl-src tl-rule">Each answer names its sources. A line with no source is our advice.</p></div>';
+  wh.innerHTML = `<details class="tl-guides"><summary><b></b><span>Choose from ${TOPICS.length} guides</span></summary><div class="tl-topics" role="group" aria-label="Pick a question">` + TOPICS.map((t, i) => `<button type="button" class="tl-topic" data-i="${i}" aria-pressed="${!i}">${t[1]}</button>`).join('') + '</div></details><div class="tl-side"><div class="tl-flow" aria-live="polite"></div><p class="tl-src tl-rule">Some answers name their sources. A line with no source is our advice.</p></div>';
   const flow = $('.tl-flow', wh), pickList = $('.tl-guides', wh), pickName = $('summary b', wh);
   const fold = () => { pickList.open = wide.matches; }; wide.addEventListener('change', fold); fold();
   /* past: the last answer and the replies that led to it, so a changed reply can show what it changed */
@@ -168,7 +168,7 @@
       : `<div class="tl-answer"><p class="tl-pick"${node.id ? '' : ' tabindex="-1"'}>Use: <b>${esc(node.pick)}</b></p>${diff ? `<p class="tl-diff">${past.pick === node.pick ? 'The answer is the same as before.' : `Before, the answer was <b>${esc(past.pick)}</b>.`} ${diff}</p>` : ''}<p>${esc(node.why)}</p>${node.alt ? `<p class="tl-loss"><b>If you pick ${esc(node.alt)} instead:</b> ${esc(node.loss)}</p><p class="tl-flip"><b>Pick ${esc(node.alt)} if</b> ${esc(node.when)}</p>` : ''}<div class="tl-actions">${node.id ? `<a class="tl-btn tl-primary" href="#${node.id}">See ${esc(title(node.id))}</a>` : ''}<button type="button" class="tl-btn" data-back="0" data-fresh>Start over</button></div></div>`);
   };
   wh.addEventListener('click', e => {
-    const t = e.target.closest('.tl-topic'); if (t) { topic = +t.dataset.i; path = []; past = null; $$('.tl-topic', wh).forEach(b => b.setAttribute('aria-pressed', b === t)); drawWhich(); if (!wide.matches && pickList.open) { pickList.open = false; $('summary', pickList).focus(); } return; }
+    const t = e.target.closest('.tl-topic'); if (t) { topic = +t.dataset.i; path = []; past = null; $$('.tl-topic', wh).forEach(b => b.setAttribute('aria-pressed', b === t)); drawWhich(); fold(); $('.tl-flow [data-ans]', wh).focus({ preventScroll: true }); if (!wide.matches) wh.scrollIntoView({ block: 'start' }); return; }
     /* R-05: focus goes to the next question, the answer's card link, or (no card) the answer line, so it never drops to the page */
     const a = e.target.closest('[data-ans]'); if (a) {
       path.push(+a.dataset.ans);
