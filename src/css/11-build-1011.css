@@ -78,7 +78,14 @@
 nav.index button{border-radius:0}
 .wrap.searching{display:flex;flex-direction:column}
 .wrap.searching>.kf{order:999999}
-.wrap.searching>main{display:flex;flex-direction:column}
+.wrap.searching>main{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,max(300px,calc((100% - 36px) / 3))),1fr));gap:18px;align-items:start;padding-block:16px 48px}
+.wrap.searching>main>:not(section){grid-column:1/-1}
+.wrap.searching>main>#content{margin-bottom:-18px}
+.wrap.searching section.group,.wrap.searching section.group>.grid{display:contents}
+.wrap.searching section.group>:not(.grid){display:none}
+.kx-found{margin:0;font:var(--w-ui) var(--t-ui)/1.4 var(--body);color:var(--muted)}
+.kx-found[hidden],.kx-hit{display:none}
+.kx-why{font:var(--t-meta)/1.5 var(--body);color:var(--muted);overflow-wrap:anywhere}
 .tl-tabd{display:none}
 .stage.is-off,.stage.is-off *,.stage.is-off *::before,.stage.is-off *::after{animation-play-state:paused!important}
 @media (max-width:480px){.kh-gh .kh-bw{display:none}.kh-gh .kh-v{display:inline}.kh-end{gap:6px}.kh-gh>a,.kh-gh>button{padding:0 9px}.kh-gh>a{width:34px}.kh-gh .kh-build{gap:5px}.kh-brand{gap:8px}}

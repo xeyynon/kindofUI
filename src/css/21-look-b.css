@@ -149,3 +149,15 @@ nav.index button,.cmptabs button{height:var(--btn-h-md);padding:0 12px;font:var(
   .jump a{display:inline-flex;align-items:center;min-height:var(--hit)}
 }
 :is(.kh-saved,.codebtn,.actbtn,.cmpfoot button,.tl-btn,.noresult button,.jump-more)[hidden]{display:none}
+/* phones: a search result is a short row with a small live demo; a tap opens the full card */
+@media (max-width:700px){
+  .wrap.searching>main{gap:10px}
+  .wrap.searching>main>#content{margin-bottom:-10px}
+  .demo.kx-slim{position:relative;display:grid;grid-template-columns:112px minmax(0,1fr);height:112px;contain-intrinsic-size:auto 112px}
+  .demo.kx-slim>.stage{zoom:.35;width:320px;height:320px;min-height:0;overflow:hidden;border-radius:0}
+  .demo.kx-slim>.meta{display:block;padding:10px 12px;overflow:hidden}
+  .demo.kx-slim>.meta>:not(h3,.kx-why,.kx-hit){display:none}
+  .demo.kx-slim>.meta>h3{font-size:var(--fs-3);margin:0 0 4px}
+  .demo.kx-slim .kx-why{font-size:var(--t-caption);display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden}
+  .demo.kx-slim>:not(.stage,.meta){display:none}
+}

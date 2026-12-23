@@ -1,0 +1,69 @@
+/* ---------- Catalogue (direction A, owner pick 2026-12-24): sections at the left, short cards with a working demo, the name opens the full card ---------- */
+.kx-views,.kx-try{display:none}
+.cat .kx-try{display:flex;flex-wrap:wrap;align-items:baseline;gap:2px 14px;margin:10px 0 0;font:var(--t-ui)/1.5 var(--body);color:var(--muted)}
+.kx-try button{padding:2px 0;border:0;background:none;color:var(--fg);font:inherit;text-decoration:underline;text-decoration-color:var(--field-line);text-underline-offset:3px}
+@media (hover:hover){.kx-try button:hover{text-decoration-color:currentColor}}
+.cat .kh-intro{padding-block:24px 12px}
+.cat .kh-intro h1{font-size:var(--fs-6)}
+.cat section.group:not(#compare,#tools){padding-block:20px 8px}
+.cat section.group:not(#compare,#tools)>h2{font-size:var(--fs-4);margin-bottom:12px}
+.cat section.group:not(#compare,#tools)>:not(h2,.grid){display:none}
+.cat .grid{gap:20px}
+.cat .grid .demo{position:relative;contain-intrinsic-size:auto 450px}
+.cat .grid .demo>:not(.stage,.meta),.cat .grid .meta>:not(h3,h3+p,.kx-why,.kx-why+p,.cardact,.kx-hit),.cat .grid h3 .pill,.cat .grid .linkbtn{display:none}
+.cat .grid .meta{position:relative;padding:14px 16px 16px;gap:4px}
+.cat .grid .meta h3{font-size:var(--fs-3)}
+.cat .grid .meta p{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden;color:var(--muted);font-size:var(--fs-2);line-height:1.5}
+/* the name and text open the full card; the demo and the buttons keep their own clicks */
+.cat .grid .kx-hit{display:block;position:absolute;inset:0;z-index:1;padding:0;border:0;background:none;cursor:pointer}
+.cat .grid .kx-hit:focus-visible{outline:2px solid var(--accent);outline-offset:-3px}
+.cat .grid .cardact{position:relative;z-index:2;justify-self:start}
+@media (hover:hover){.cat .grid .meta:has(.kx-hit:hover) h3{text-decoration:underline;text-underline-offset:3px}}
+
+/* the open card */
+.kx-detail{width:min(720px,calc(100vw - 32px));max-width:none;max-height:calc(100dvh - 48px);padding:0;border:1px solid var(--line);border-radius:14px;background:var(--surface);color:var(--fg);overflow:auto;overscroll-behavior:contain}
+.kx-detail::backdrop{background:rgba(10,12,20,.55)}
+.kx-dbar{position:sticky;top:0;z-index:3;display:flex;align-items:center;gap:4px;padding:8px;background:var(--surface);border-bottom:1px solid var(--line)}
+.kx-dbar button,.kx-dbar a{display:inline-flex;align-items:center;min-height:var(--btn-h-sm);padding:0 var(--btn-px-sm);border:0;border-radius:var(--btn-r);background:none;color:var(--fg);font:var(--btn-fw) var(--btn-fs)/1.2 var(--body);text-decoration:none}
+.kx-dbar a{margin-left:auto;color:var(--muted)}
+.kx-dbar button:disabled{color:var(--muted);opacity:.55}
+.kx-dbar [hidden]{display:none}
+@media (hover:hover){.kx-dbar button:not(:disabled):hover,.kx-dbar a:hover{background:var(--bg);color:var(--fg)}}
+@media (pointer:coarse){.kx-dbar button,.kx-dbar a,.kx-try button,.kx-views button{min-height:var(--hit)}}
+.kx-detail .demo{border:0;border-radius:0;content-visibility:visible}
+.kx-detail .kx-hit,.kx-detail .kx-why{display:none}
+.kx-detail .meta{padding:20px 20px 24px}
+.kx-detail .meta h3{font-size:var(--fs-5)}
+@media (max-width:700px){
+  .cat .kx-try{flex-wrap:nowrap;overflow-x:auto;white-space:nowrap;scrollbar-width:none;margin-top:4px}
+  .kx-try button{flex:none}
+  .cat.searching .kx-try{display:none}
+  .kx-detail{width:100vw;height:100dvh;max-height:none;border:0;border-radius:0;margin:0}
+  .cat .kh-intro{padding-block:16px 10px}
+  .cat .kh-intro h1{font-size:var(--fs-5)}
+  .cat .grid .demo.kx-slim>.meta{position:static;padding:10px 12px}
+  .cat .grid .demo.kx-slim>.meta>:not(h3,.kx-why,.kx-hit){display:none}
+}
+@media (min-width:960px){
+  .cat .kx-views{display:flex;gap:2px;margin:0 auto 0 12px}
+  .kx-views button{min-height:var(--btn-h-md);padding:0 12px;border:0;border-radius:var(--btn-r);background:none;color:var(--muted);font:var(--btn-fw) var(--btn-fs) var(--body)}
+  .kx-views button:hover,.kx-views button[aria-current]{color:var(--fg)}
+  .kx-views button[aria-current]{text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:8px}
+  .wrap.cat,.wrap.cat.searching{display:grid;grid-template-columns:190px minmax(0,1fr);grid-template-rows:auto 64px auto auto auto;column-gap:32px}
+  .cat>.top{grid-area:1/1/2/-1}
+  .cat>.topbar{display:contents}
+  /* the field spans every row, so it can stay at the top while the whole page scrolls */
+  .cat .kh-search{grid-area:2/1/6/-1;align-self:start;position:sticky;top:0;z-index:5;padding-block:8px;background:var(--bg)}
+  .cat>.kx-try{grid-area:3/1/4/-1;margin-top:2px}
+  .cat nav.index{grid-area:4/1/5/2;align-self:start;position:sticky;top:76px;flex-direction:column;overflow:visible;margin:20px 0 0;padding:0}
+  .cat nav.index button{justify-content:space-between;width:100%;height:36px;border-radius:var(--btn-r)}
+  .cat nav.index button.on,.cat nav.index button.cur{background:var(--surface);box-shadow:none}
+  .cat nav.index[data-mode="all"]:has(.cur) button.on{background:none}
+  .cat nav.index button[data-f="compare"],.cat nav.index button[data-f="tools"]{display:none}
+  .cat>main{grid-area:4/2/5/3;min-width:0}
+  .cat .grid,.wrap.cat.searching>main{grid-template-columns:repeat(3,minmax(0,1fr))}
+  .cat:is([data-view="compare"],[data-view="tools"])>main{grid-column:1/-1}
+  .cat:is([data-view="compare"],[data-view="tools"]) nav.index{display:none}
+  .cat>.kf{grid-area:5/1/6/-1}
+}
+@media (min-width:960px) and (max-width:1180px){#kh-keys{display:none}}

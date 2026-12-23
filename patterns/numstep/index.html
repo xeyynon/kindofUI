@@ -1,0 +1,213 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script>try{var kt=localStorage.getItem("kui-theme");if(kt==="light"||kt==="dark")document.documentElement.setAttribute("data-theme",kt)}catch(e){}</script>
+<script>window.va=window.va||function(){(window.vaq=window.vaq||[]).push(arguments)};</script>
+<script defer src="/_vercel/insights/script.js"></script>
+<title>Number stepper: live demo, when to use it and code | kindofui</title>
+<meta name="description" content="A number field with a minus and a plus button. It is good for small changes to a small number. People can also type the number.">
+<link rel="canonical" href="https://kindofui.vercel.app/patterns/numstep">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="kindofui">
+<meta property="og:title" content="Number stepper: live demo, when to use it and code | kindofui">
+<meta property="og:description" content="A number field with a minus and a plus button. It is good for small changes to a small number. People can also type the number.">
+<meta property="og:url" content="https://kindofui.vercel.app/patterns/numstep">
+<meta property="og:image" content="https://kindofui.vercel.app/docs/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" type="image/png" href="/patterns/icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&amp;family=Figtree:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@400;600&amp;display=swap">
+<style>
+:root{--k-bg:#eceff3;--k-surface:#fff;--k-fg:#151821;--k-muted:#596273;--k-line:#d5dae2;--k-field:#6f7888;--k-accent:#3557e0}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--k-bg:#0e1015;--k-surface:#171a21;--k-fg:#e7e9ee;--k-muted:#9aa3b2;--k-line:#2a2f3a;--k-field:#68717f;--k-accent:#8aa2ff;color-scheme:dark}}
+:root[data-theme="dark"]{--k-bg:#0e1015;--k-surface:#171a21;--k-fg:#e7e9ee;--k-muted:#9aa3b2;--k-line:#2a2f3a;--k-field:#68717f;--k-accent:#8aa2ff;color-scheme:dark}
+body{margin:0;background:var(--k-bg);color:var(--k-fg);font:400 16px/1.6 Figtree,system-ui,sans-serif}
+.k-page{max-width:760px;margin:0 auto;padding:0 max(16px,env(safe-area-inset-right,0px)) 64px max(16px,env(safe-area-inset-left,0px))}
+.k-page.k-wide{max-width:1240px}
+.k-top{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:4px 20px;min-height:68px;border-bottom:1px solid var(--k-line);margin-bottom:32px}
+.k-brand{font:700 25px/1.2 "Bricolage Grotesque",system-ui,sans-serif;color:var(--k-fg);text-decoration:none}
+.k-top nav{display:flex;gap:20px}
+.k-top a,.k-links a{display:inline-flex;align-items:center;min-height:44px}
+.k-page a{color:var(--k-fg);text-underline-offset:3px}
+.k-top nav a{font-size:14px;font-weight:500;text-decoration:none}
+.k-page a:hover{text-decoration:underline}
+.k-page a:focus-visible,.k-btn:focus-visible,.k-code pre:focus-visible{outline:2px solid var(--k-accent);outline-offset:2px}
+.k-sec{margin:0 0 4px;font-size:14px;color:var(--k-muted)}
+.k-page h1{margin:0 0 12px;font:700 39px/1.12 "Bricolage Grotesque",system-ui,sans-serif;letter-spacing:-.02em;overflow-wrap:anywhere}
+.k-page h2.k-h{margin:40px 0 12px;font:700 25px/1.15 "Bricolage Grotesque",system-ui,sans-serif;letter-spacing:-.01em}
+.k-lead{margin:0 0 24px;font-size:20px;line-height:1.5}
+.k-demo{border:1px solid var(--k-line);border-radius:14px;overflow:hidden;background:var(--k-surface)}
+.k-facts{margin:24px 0 0}
+.k-facts div{padding:12px 0;border-bottom:1px solid var(--k-line)}
+.k-facts dt{font-weight:600}
+.k-facts dd{margin:0;color:var(--k-muted)}
+.k-code{margin:0 0 20px}
+.k-ch{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:8px}
+.k-ch h3{margin:0;font:600 16px/1.4 Figtree,system-ui,sans-serif}
+.k-code pre{margin:0;max-height:360px;overflow:auto;padding:14px;border:1px solid var(--k-line);border-radius:10px;background:var(--k-surface);color:var(--k-fg);font:13px/1.55 "JetBrains Mono",ui-monospace,monospace;tab-size:2}
+.k-code pre.k-wrap{white-space:pre-wrap;overflow-wrap:anywhere}
+.k-btn{min-height:36px;padding:0 12px;border:1px solid var(--k-line);border-radius:10px;background:var(--k-surface);color:var(--k-fg);font:500 14px/1.2 Figtree,system-ui,sans-serif;cursor:pointer}
+.k-btn:hover{border-color:var(--k-field)}
+.k-links{list-style:none;margin:0;padding:0}
+.k-links li{border-bottom:1px solid var(--k-line);padding:4px 0 10px}
+.k-links span{display:block;font-size:14px;color:var(--k-muted)}
+.k-wide .k-links{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,340px),1fr));gap:0 32px}
+.k-foot{margin-top:48px;font-size:14px;color:var(--k-muted)}
+@media (max-width:640px){.k-page h1{font-size:31px}.k-lead{font-size:16px}}
+@media (pointer:coarse){.k-btn{min-height:44px}}
+@media (prefers-reduced-motion:reduce){.k-demo *,.k-demo *::before,.k-demo *::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}}
+</style>
+<style>
+:root { --body: "Figtree",system-ui,sans-serif; }
+/* fonts used (all on Google Fonts): Figtree */
+/* base styles the site gives every demo (scoped to this demo) */
+.s-num, .s-num *, .s-num *::before, .s-num *::after { box-sizing: border-box; }
+.s-num { position: relative; height: 290px; border-bottom: 1px solid transparent; overflow: hidden; font: 15px/1.55 system-ui, sans-serif; color: #1f2430; color-scheme: light; }
+.s-num button { font: inherit; cursor: pointer; }
+.s-num { background: #fff; color: #1f2430; padding: 22px 20px; display: grid; gap: 14px; align-content: start; font-size: 13px; }
+.s-num .it { display: flex; gap: 12px; align-items: center; }
+.s-num .it i { width: 46px; height: 52px; border-radius: 6px; background: #6b4423; flex: none; }
+.s-num .it div { display: grid; }
+.s-num .it span { color: #5b6475; }
+.s-num .ln2,.s-num .tot { display: flex; justify-content: space-between; align-items: center; }
+.s-num .ln2 label { font-weight: 600; }
+.s-num .ns { display: flex; border: 1px solid #868e9c; border-radius: 8px; overflow: hidden; }
+.s-num .ns button { width: 38px; height: 38px; border: 0; background: #f3f5f8; color: #1f2430; font: 500 18px/1 var(--body); cursor: pointer; touch-action: manipulation; }
+.s-num .ns button:hover { background: #e6e9ef; }
+.s-num .ns button:disabled { color: #a3aab8; background: #f8f9fb; cursor: default; }
+.s-num .ns input { width: 46px; border: 0; border-inline: 1px solid #d6dae1; text-align: center; font: 600 15px var(--body); color: #1f2430; background: #fff; font-variant-numeric: tabular-nums; }
+.s-num .ns input:focus { outline: 2px solid #3557e0; outline-offset: -2px; }
+.s-num .msg { margin: -6px 0 0; min-height: 18px; font-size: 12px; color: #5b6475; text-align: right; }
+.s-num .tot { border-top: 1px solid #e3e6ec; padding-top: 12px; }
+.s-num .tot b { font-size: 17px; font-variant-numeric: tabular-nums; }
+
+</style>
+</head>
+<body>
+<div class="k-page">
+<header class="k-top"><a class="k-brand" href="/">kindofui</a><nav aria-label="Site"><a href="/patterns/">All patterns</a><a href="https://github.com/xeyynon/kindofUI">GitHub</a></nav></header>
+<main>
+<p class="k-sec">Components and UX patterns</p>
+<h1>Number stepper</h1>
+<p class="k-lead">A number field with a minus and a plus button. It is good for small changes to a small number. People can also type the number.</p>
+<div class="k-demo" role="group" aria-label="Live demo: Number stepper">
+<div class="stage s-num">
+    <div class="it"><i aria-hidden="true"></i><div><b>Filter coffee, 250 g</b><span>₹320 each</span></div></div>
+    <div class="ln2"><label for="ns-q">Quantity</label><div class="ns"><button type="button" data-d="-1" aria-label="One less" tabindex="-1">−</button><input id="ns-q" value="2" inputmode="numeric" autocomplete="off" role="spinbutton" aria-valuemin="1" aria-valuemax="10" aria-valuenow="2"><button type="button" data-d="1" aria-label="One more" tabindex="-1">+</button></div></div>
+    <p class="msg" role="status"></p>
+    <div class="tot"><span>Total</span><b></b></div>
+  </div>
+
+</div>
+<dl class="k-facts">
+<div><dt>Also called</dt><dd>number input, spinbutton, quantity selector.</dd></div>
+<div><dt>Good for</dt><dd>Small amounts, such as cart items, guests or copies.</dd></div>
+<div><dt>Watch out</dt><dd>Large numbers, phone numbers and years, where people type faster.</dd></div>
+<div><dt>Seen in</dt><dd>shopping carts, print dialogs, iOS Stepper. Based on: WAI-ARIA spinbutton pattern.</dd></div>
+<div><dt>Browser support</dt><dd>Works in all major browsers (Baseline Widely available). Browsers support every web feature that the site found in this code.</dd></div>
+</dl>
+<h2 class="k-h">Prompt for an AI assistant</h2>
+<div class="k-code"><div class="k-ch"><h3>Prompt</h3><button type="button" class="k-btn" data-k-copy aria-label="Copy Prompt">Copy</button></div><pre tabindex="0" role="region" aria-label="Prompt" class="k-wrap"><code>Build this UI pattern for my app: Number stepper.
+
+What it is: A number field with a minus and a plus button. It is good for small changes to a small number. People can also type the number.
+Also called: number input, spinbutton, quantity selector
+Good for: Small amounts, such as cart items, guests or copies.
+Watch out: Large numbers, phone numbers and years, where people type faster.
+Seen in: shopping carts, print dialogs, iOS Stepper. Based on: WAI-ARIA spinbutton pattern
+Browser support: Works in all major browsers (Baseline Widely available). Browsers support every web feature that the site found in this code.
+
+Requirements:
+1. Match my existing stack, components and design tokens. If I have none, use semantic HTML, CSS and a little vanilla JavaScript.
+2. Every control must work with the keyboard and show a visible focus ring.
+3. Keep text contrast at WCAG AA or better (4.5:1 for body text, 3:1 for large text and icons).
+4. Respect prefers-reduced-motion. Keep any motion calm and short.
+5. Make it work from 320px wide to large desktops, with no sideways scroll.
+6. Use realistic content instead of lorem ipsum. Do not add features that I did not ask for.
+7. Target browsers: use web features that are Baseline Widely available. If you use newer ones (see Browser support), add a fallback.
+
+Use the kindofui reference code below for the look and behaviour. Adapt it to my project. Do not paste it as is.</code></pre></div>
+<h2 class="k-h">Code</h2>
+<div class="k-code"><div class="k-ch"><h3>HTML</h3><button type="button" class="k-btn" data-k-copy aria-label="Copy HTML">Copy</button></div><pre tabindex="0" role="region" aria-label="HTML"><code>&lt;div class=&quot;stage s-num&quot;&gt;
+    &lt;div class=&quot;it&quot;&gt;&lt;i aria-hidden=&quot;true&quot;&gt;&lt;/i&gt;&lt;div&gt;&lt;b&gt;Filter coffee, 250 g&lt;/b&gt;&lt;span&gt;₹320 each&lt;/span&gt;&lt;/div&gt;&lt;/div&gt;
+    &lt;div class=&quot;ln2&quot;&gt;&lt;label for=&quot;ns-q&quot;&gt;Quantity&lt;/label&gt;&lt;div class=&quot;ns&quot;&gt;&lt;button type=&quot;button&quot; data-d=&quot;-1&quot; aria-label=&quot;One less&quot; tabindex=&quot;-1&quot;&gt;−&lt;/button&gt;&lt;input id=&quot;ns-q&quot; value=&quot;2&quot; inputmode=&quot;numeric&quot; autocomplete=&quot;off&quot; role=&quot;spinbutton&quot; aria-valuemin=&quot;1&quot; aria-valuemax=&quot;10&quot; aria-valuenow=&quot;2&quot;&gt;&lt;button type=&quot;button&quot; data-d=&quot;1&quot; aria-label=&quot;One more&quot; tabindex=&quot;-1&quot;&gt;+&lt;/button&gt;&lt;/div&gt;&lt;/div&gt;
+    &lt;p class=&quot;msg&quot; role=&quot;status&quot;&gt;&lt;/p&gt;
+    &lt;div class=&quot;tot&quot;&gt;&lt;span&gt;Total&lt;/span&gt;&lt;b&gt;&lt;/b&gt;&lt;/div&gt;
+  &lt;/div&gt;</code></pre></div>
+<div class="k-code"><div class="k-ch"><h3>CSS</h3><button type="button" class="k-btn" data-k-copy aria-label="Copy CSS">Copy</button></div><pre tabindex="0" role="region" aria-label="CSS"><code>:root { --body: &quot;Figtree&quot;,system-ui,sans-serif; }
+/* fonts used (all on Google Fonts): Figtree */
+/* base styles the site gives every demo (scoped to this demo) */
+.s-num, .s-num *, .s-num *::before, .s-num *::after { box-sizing: border-box; }
+.s-num { position: relative; height: 290px; border-bottom: 1px solid transparent; overflow: hidden; font: 15px/1.55 system-ui, sans-serif; color: #1f2430; color-scheme: light; }
+.s-num button { font: inherit; cursor: pointer; }
+.s-num { background: #fff; color: #1f2430; padding: 22px 20px; display: grid; gap: 14px; align-content: start; font-size: 13px; }
+.s-num .it { display: flex; gap: 12px; align-items: center; }
+.s-num .it i { width: 46px; height: 52px; border-radius: 6px; background: #6b4423; flex: none; }
+.s-num .it div { display: grid; }
+.s-num .it span { color: #5b6475; }
+.s-num .ln2,.s-num .tot { display: flex; justify-content: space-between; align-items: center; }
+.s-num .ln2 label { font-weight: 600; }
+.s-num .ns { display: flex; border: 1px solid #868e9c; border-radius: 8px; overflow: hidden; }
+.s-num .ns button { width: 38px; height: 38px; border: 0; background: #f3f5f8; color: #1f2430; font: 500 18px/1 var(--body); cursor: pointer; touch-action: manipulation; }
+.s-num .ns button:hover { background: #e6e9ef; }
+.s-num .ns button:disabled { color: #a3aab8; background: #f8f9fb; cursor: default; }
+.s-num .ns input { width: 46px; border: 0; border-inline: 1px solid #d6dae1; text-align: center; font: 600 15px var(--body); color: #1f2430; background: #fff; font-variant-numeric: tabular-nums; }
+.s-num .ns input:focus { outline: 2px solid #3557e0; outline-offset: -2px; }
+.s-num .msg { margin: -6px 0 0; min-height: 18px; font-size: 12px; color: #5b6475; text-align: right; }
+.s-num .tot { border-top: 1px solid #e3e6ec; padding-top: 12px; }
+.s-num .tot b { font-size: 17px; font-variant-numeric: tabular-nums; }</code></pre></div>
+<div class="k-code"><div class="k-ch"><h3>JavaScript</h3><button type="button" class="k-btn" data-k-copy aria-label="Copy JavaScript">Copy</button></div><pre tabindex="0" role="region" aria-label="JavaScript"><code>(() =&gt; {
+  const $ = (s, r = document) =&gt; r.querySelector(s), $$ = (s, r = document) =&gt; [...r.querySelectorAll(s)];
+
+  // number stepper: buttons, typing and arrow keys share one check; a number outside the limits is corrected with a reason
+  (() =&gt; { const s = $('.s-num'); if (!s) return; const q = $('input', s), msg = $('.msg', s), b = $$('.ns button', s), MIN = 1, MAX = 10; let v = 2;
+    const show = why =&gt; { q.value = v; q.setAttribute('aria-valuenow', v); b[0].disabled = v &lt;= MIN; b[1].disabled = v &gt;= MAX; msg.textContent = why || (v &gt;= MAX ? 'The limit is 10 per order.' : ''); $('.tot b', s).textContent = '₹' + (v * 320).toLocaleString('en-IN'); };
+    const set = n =&gt; { const c = Math.max(MIN, Math.min(MAX, n)); v = c; show(c &lt; n ? 'The limit is 10 per order.' : c &gt; n ? 'The smallest order is 1.' : ''); };
+    b.forEach(x =&gt; x.addEventListener('click', () =&gt; set(v + +x.dataset.d)));
+    q.addEventListener('keydown', e =&gt; { const n = { ArrowUp: v + 1, ArrowDown: v - 1, Home: MIN, End: MAX }[e.key]; if (n === undefined) return; e.preventDefault(); set(n); });
+    q.addEventListener('change', () =&gt; { const n = parseInt(q.value, 10); if (Number.isNaN(n)) show('Type a number from 1 to 10.'); else set(n); });
+    show();
+  })();
+})();</code></pre></div>
+<h2 class="k-h">More in Components and UX patterns</h2>
+<ul class="k-links">
+<li><a href="/patterns/rangeslider">Range slider</a><span>People drag a handle along a line to choose a value. Two handles choose a range. It is quick for a rough choice and slow for an exact number.</span></li>
+<li><a href="/patterns/taginput">Tag input</a><span>A text field that turns each entry into a small tag. People can see, check and remove each entry.</span></li>
+<li><a href="/patterns/wheelpick">Wheel picker</a><span>Columns of values turn like wheels. The value in the middle is the choice. It works well by touch for lists in a known order, such as hours.</span></li>
+<li><a href="/patterns/tour">Product tour</a><span>A short set of tips points at real parts of the screen, one after the other. Each tip shows how many are left. People can always skip.</span></li>
+<li><a href="/patterns/scrim">Backdrop (scrim)</a><span>A layer between the page and an open dialog. It makes the page darker or blurs it, so the eye goes to the dialog. A click on it usually closes the dialog.</span></li>
+</ul>
+</main>
+<footer class="k-foot"><a href="/#numstep">See this pattern in the full library</a></footer>
+<div id="k-say" role="status" style="position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)"></div>
+</div>
+<script>
+(() => {
+  const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
+
+  // number stepper: buttons, typing and arrow keys share one check; a number outside the limits is corrected with a reason
+  (() => { const s = $('.s-num'); if (!s) return; const q = $('input', s), msg = $('.msg', s), b = $$('.ns button', s), MIN = 1, MAX = 10; let v = 2;
+    const show = why => { q.value = v; q.setAttribute('aria-valuenow', v); b[0].disabled = v <= MIN; b[1].disabled = v >= MAX; msg.textContent = why || (v >= MAX ? 'The limit is 10 per order.' : ''); $('.tot b', s).textContent = '₹' + (v * 320).toLocaleString('en-IN'); };
+    const set = n => { const c = Math.max(MIN, Math.min(MAX, n)); v = c; show(c < n ? 'The limit is 10 per order.' : c > n ? 'The smallest order is 1.' : ''); };
+    b.forEach(x => x.addEventListener('click', () => set(v + +x.dataset.d)));
+    q.addEventListener('keydown', e => { const n = { ArrowUp: v + 1, ArrowDown: v - 1, Home: MIN, End: MAX }[e.key]; if (n === undefined) return; e.preventDefault(); set(n); });
+    q.addEventListener('change', () => { const n = parseInt(q.value, 10); if (Number.isNaN(n)) show('Type a number from 1 to 10.'); else set(n); });
+    show();
+  })();
+})();
+</script>
+<script>
+(() => {
+  const say = document.getElementById('k-say');
+  document.querySelectorAll('[data-k-copy]').forEach(b => b.addEventListener('click', async () => {
+    const pre = b.closest('.k-code').querySelector('pre'); let ok = true;
+    try { await navigator.clipboard.writeText(pre.textContent); } catch (_) { ok = false; const r = document.createRange(); r.selectNodeContents(pre); const s = getSelection(); s.removeAllRanges(); s.addRange(r); }
+    b.textContent = ok ? 'Copied' : 'Press Ctrl+C'; say.textContent = ok ? 'Copied' : 'The text is selected. Press Ctrl+C to copy it.';
+    setTimeout(() => { b.textContent = 'Copy'; say.textContent = ''; }, 2000);
+  }));
+})();
+</script>
+</body>
+</html>

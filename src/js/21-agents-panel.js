@@ -19,7 +19,7 @@
   // the header menu: Copy for AI, Show, Download .md. The Markdown is the same index agents read (llms.txt); if that file
   // cannot be reached (offline, opened from disk) the same kind of index is built from the cards on the page.
   const btn = $('#kh-agents'), menu = $('#kh-agmenu'), items = $$('[data-ag]', menu); let md = null;
-  const fromPage = () => { const secs = {}; $$('article.demo').forEach(a => { const s = a.closest('section'), h = $('h2', s).textContent; (secs[h] = secs[h] || []).push(`- [${$('h3', a).firstChild.textContent.trim()}](${SITE}/p/${a.id}.md)`); });
+  const fromPage = () => { const secs = {}; $$('article.demo').forEach(a => { const s = secOf(a), h = $('h2', s).textContent; (secs[h] = secs[h] || []).push(`- [${$('h3', a).firstChild.textContent.trim()}](${SITE}/p/${a.id}.md)`); });
     return `# kindofui\n\n> ${$$('article.demo').length} live UI and UX patterns. Each pattern has when to use it, when it hurts, a ready AI prompt and copyable code.\n\n` + Object.entries(secs).map(([h, l]) => `## ${h}\n\n${l.join('\n')}\n`).join('\n'); };
   const load = () => md ? Promise.resolve(md) : fetch('/llms.txt').then(r => r.ok ? r.text() : Promise.reject()).catch(fromPage).then(t => (md = t));
   const isOpen = () => menu.classList.contains('open');

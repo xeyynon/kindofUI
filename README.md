@@ -7,9 +7,9 @@
 
 **Do not just look at screenshots of interfaces. Touch them.**
 
-145 live, clickable, copyable examples of how interfaces are designed, on one page, each with a ready prompt for your AI assistant.
+154 live, clickable, copyable examples of how interfaces are designed, on one page, each with a ready prompt for your AI assistant.
 
-[**Open the live site**](https://kindofui.vercel.app) &nbsp;·&nbsp; [All 145 patterns](#all-145-patterns) &nbsp;·&nbsp; [Why it exists](#why-this-exists) &nbsp;·&nbsp; [What is inside](#what-is-inside) &nbsp;·&nbsp; [Use it from an AI agent](#use-it-from-an-ai-agent) &nbsp;·&nbsp; [Run it](#run-it) &nbsp;·&nbsp; [Add an entry](#add-an-entry)
+[**Open the live site**](https://kindofui.vercel.app) &nbsp;·&nbsp; [All 154 patterns](#all-154-patterns) &nbsp;·&nbsp; [Why it exists](#why-this-exists) &nbsp;·&nbsp; [What is inside](#what-is-inside) &nbsp;·&nbsp; [Use it from an AI agent](#use-it-from-an-ai-agent) &nbsp;·&nbsp; [Run it](#run-it) &nbsp;·&nbsp; [Add an entry](#add-an-entry)
 
 </div>
 
@@ -22,11 +22,62 @@
 
 <br>
 
-## All 145 patterns
+## All 154 patterns
 
 Each link opens one page: the live demo, when to use it, when it hurts, the source, a ready prompt and the code.
 
 <!-- pattern-list:start (made by scripts/pattern-pages.cjs, do not edit by hand) -->
+<details>
+<summary><b>Components and UX patterns</b> (43)</summary>
+
+| Pattern | Good for |
+|---|---|
+| [Microinteractions](https://kindofui.vercel.app/patterns/micro) | Confirmation of actions, and a little delight |
+| [Skeleton loading](https://kindofui.vercel.app/patterns/skeleton) | Content that loads within a few seconds |
+| [Last known value (stale-while-revalidate)](https://kindofui.vercel.app/patterns/lastknown) | Dashboards, inboxes and lists that refresh data people already see |
+| [Delayed spinner (no flash of loading)](https://kindofui.vercel.app/patterns/delayspin) | Buttons, refreshes and requests that are usually fast |
+| [Reserve space (no layout shift)](https://kindofui.vercel.app/patterns/reserve) | Feeds, product pages, anything with images, ads or banners |
+| [Error summary on submit](https://kindofui.vercel.app/patterns/errsummary) | Long forms, checkout, government and business forms |
+| [Label placement](https://kindofui.vercel.app/patterns/labels) | Every form, and labels above fields on phones, where they work best |
+| [Password field done right](https://kindofui.vercel.app/patterns/password) | Sign up, password change, any new credential |
+| [Double-submit protection](https://kindofui.vercel.app/patterns/doublesubmit) | Payments, orders, messages that people send, new records |
+| [Search as you type, done right](https://kindofui.vercel.app/patterns/debounce) | Search boxes, autocomplete and live filters |
+| [Inline message vs toast](https://kindofui.vercel.app/patterns/inlinestatus) | Save results, form errors, anything people must act on |
+| [Infinite scroll vs pagination](https://kindofui.vercel.app/patterns/infinite) | Casual feeds that people browse |
+| [Progressive disclosure](https://kindofui.vercel.app/patterns/disclosure) | Advanced settings and long forms |
+| [Empty states & onboarding](https://kindofui.vercel.app/patterns/empty) | First-time screens and zero-results states |
+| [Gesture-based UI](https://kindofui.vercel.app/patterns/swipe) | Fast yes/no choices and list actions on touch |
+| [Conversational UI](https://kindofui.vercel.app/patterns/chat) | Support, open questions, AI assistants |
+| [Modals & toasts](https://kindofui.vercel.app/patterns/modal) | Confirmation of destructive actions |
+| [Dark patterns](https://kindofui.vercel.app/patterns/darkpat) | Design reviews, where the team finds and removes them |
+| [Inline form validation](https://kindofui.vercel.app/patterns/validation) | Sign-up, checkout, any important form |
+| [Faceted search & filters](https://kindofui.vercel.app/patterns/facets) | Large catalogs and search results |
+| [Autocomplete](https://kindofui.vercel.app/patterns/autocomplete) | Cities, addresses, products, people |
+| [Sortable data table](https://kindofui.vercel.app/patterns/datatable) | Many records to compare across columns |
+| [Drag and drop reorder](https://kindofui.vercel.app/patterns/dragdrop) | Lists to reorder, kanban, file upload |
+| [Optimistic UI](https://kindofui.vercel.app/patterns/optimistic) | Likes, messages, small edits that rarely fail |
+| [Notification center](https://kindofui.vercel.app/patterns/notifications) | Updates people need to act on |
+| [Tooltips & popovers](https://kindofui.vercel.app/patterns/tooltip) | Labels for icon buttons and short hints |
+| [Pull to refresh](https://kindofui.vercel.app/patterns/pulltorefresh) | Feeds and inboxes on mobile |
+| [Lazy loading (blur-up)](https://kindofui.vercel.app/patterns/lazyload) | Long image galleries and feeds |
+| [Error states](https://kindofui.vercel.app/patterns/errors) | Messages that say what went wrong and how to fix it |
+| [Loaders & progress](https://kindofui.vercel.app/patterns/loaders) | A sign that work is in progress |
+| [Login & OTP verification](https://kindofui.vercel.app/patterns/auth) | Sign-in and two-step verification |
+| [Settings page](https://kindofui.vercel.app/patterns/settings) | Preferences people change rarely |
+| [Ratings & reviews](https://kindofui.vercel.app/patterns/ratings) | Product reviews and quick feedback |
+| [Live collaboration](https://kindofui.vercel.app/patterns/collab) | Docs, design tools, whiteboards |
+| [Split button](https://kindofui.vercel.app/patterns/splitbtn) | One main action with a few less common versions of it |
+| [Number stepper](https://kindofui.vercel.app/patterns/numstep) | Small amounts, such as cart items, guests or copies |
+| [Range slider](https://kindofui.vercel.app/patterns/rangeslider) | Rough choices with instant results: price, volume, brightness |
+| [Tag input](https://kindofui.vercel.app/patterns/taginput) | Many short values: skills, recipients, labels |
+| [Wheel picker](https://kindofui.vercel.app/patterns/wheelpick) | Lists in a known order, by touch: hours, minutes, dates |
+| [Product tour](https://kindofui.vercel.app/patterns/tour) | One or two new things that the screen cannot explain by itself |
+| [Backdrop (scrim)](https://kindofui.vercel.app/patterns/scrim) | Dialogs and sheets that need an answer first |
+| [Selection toolbar](https://kindofui.vercel.app/patterns/bubblemenu) | Editors where people format or comment on short parts of text |
+| [Text cursor (caret)](https://kindofui.vercel.app/patterns/caret) | Text fields, code editors, a clear sign of where people type |
+
+</details>
+
 <details>
 <summary><b>Visual styles</b> (38)</summary>
 
@@ -123,48 +174,6 @@ Each link opens one page: the live demo, when to use it, when it hurts, the sour
 | [Back-to-top button](https://kindofui.vercel.app/patterns/backtotop) | Very long pages and feeds |
 | [Back button closes overlays](https://kindofui.vercel.app/patterns/backbutton) | Photo viewers, filters, multi-step flows, single-page apps |
 | [Search-first navigation](https://kindofui.vercel.app/patterns/searchfirst) | Large catalogs: recipes, products, help centers |
-
-</details>
-
-<details>
-<summary><b>Components and UX patterns</b> (34)</summary>
-
-| Pattern | Good for |
-|---|---|
-| [Microinteractions](https://kindofui.vercel.app/patterns/micro) | Confirmation of actions, and a little delight |
-| [Skeleton loading](https://kindofui.vercel.app/patterns/skeleton) | Content that loads within a few seconds |
-| [Last known value (stale-while-revalidate)](https://kindofui.vercel.app/patterns/lastknown) | Dashboards, inboxes and lists that refresh data people already see |
-| [Delayed spinner (no flash of loading)](https://kindofui.vercel.app/patterns/delayspin) | Buttons, refreshes and requests that are usually fast |
-| [Reserve space (no layout shift)](https://kindofui.vercel.app/patterns/reserve) | Feeds, product pages, anything with images, ads or banners |
-| [Error summary on submit](https://kindofui.vercel.app/patterns/errsummary) | Long forms, checkout, government and business forms |
-| [Label placement](https://kindofui.vercel.app/patterns/labels) | Every form, and labels above fields on phones, where they work best |
-| [Password field done right](https://kindofui.vercel.app/patterns/password) | Sign up, password change, any new credential |
-| [Double-submit protection](https://kindofui.vercel.app/patterns/doublesubmit) | Payments, orders, messages that people send, new records |
-| [Search as you type, done right](https://kindofui.vercel.app/patterns/debounce) | Search boxes, autocomplete and live filters |
-| [Inline message vs toast](https://kindofui.vercel.app/patterns/inlinestatus) | Save results, form errors, anything people must act on |
-| [Infinite scroll vs pagination](https://kindofui.vercel.app/patterns/infinite) | Casual feeds that people browse |
-| [Progressive disclosure](https://kindofui.vercel.app/patterns/disclosure) | Advanced settings and long forms |
-| [Empty states & onboarding](https://kindofui.vercel.app/patterns/empty) | First-time screens and zero-results states |
-| [Gesture-based UI](https://kindofui.vercel.app/patterns/swipe) | Fast yes/no choices and list actions on touch |
-| [Conversational UI](https://kindofui.vercel.app/patterns/chat) | Support, open questions, AI assistants |
-| [Modals & toasts](https://kindofui.vercel.app/patterns/modal) | Confirmation of destructive actions |
-| [Dark patterns](https://kindofui.vercel.app/patterns/darkpat) | Design reviews, where the team finds and removes them |
-| [Inline form validation](https://kindofui.vercel.app/patterns/validation) | Sign-up, checkout, any important form |
-| [Faceted search & filters](https://kindofui.vercel.app/patterns/facets) | Large catalogs and search results |
-| [Autocomplete](https://kindofui.vercel.app/patterns/autocomplete) | Cities, addresses, products, people |
-| [Sortable data table](https://kindofui.vercel.app/patterns/datatable) | Many records to compare across columns |
-| [Drag and drop reorder](https://kindofui.vercel.app/patterns/dragdrop) | Lists to reorder, kanban, file upload |
-| [Optimistic UI](https://kindofui.vercel.app/patterns/optimistic) | Likes, messages, small edits that rarely fail |
-| [Notification center](https://kindofui.vercel.app/patterns/notifications) | Updates people need to act on |
-| [Tooltips & popovers](https://kindofui.vercel.app/patterns/tooltip) | Labels for icon buttons and short hints |
-| [Pull to refresh](https://kindofui.vercel.app/patterns/pulltorefresh) | Feeds and inboxes on mobile |
-| [Lazy loading (blur-up)](https://kindofui.vercel.app/patterns/lazyload) | Long image galleries and feeds |
-| [Error states](https://kindofui.vercel.app/patterns/errors) | Messages that say what went wrong and how to fix it |
-| [Loaders & progress](https://kindofui.vercel.app/patterns/loaders) | A sign that work is in progress |
-| [Login & OTP verification](https://kindofui.vercel.app/patterns/auth) | Sign-in and two-step verification |
-| [Settings page](https://kindofui.vercel.app/patterns/settings) | Preferences people change rarely |
-| [Ratings & reviews](https://kindofui.vercel.app/patterns/ratings) | Product reviews and quick feedback |
-| [Live collaboration](https://kindofui.vercel.app/patterns/collab) | Docs, design tools, whiteboards |
 
 </details>
 
@@ -306,7 +315,7 @@ Getting around:
 
 ## The anatomy of an entry
 
-Every one of the 145 follows the same five-part shape:
+Every one of the 154 follows the same five-part shape:
 
 <table>
 <tr>

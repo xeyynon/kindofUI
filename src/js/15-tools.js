@@ -5,7 +5,7 @@
   const title = id => { const a = card(id); return a ? $('h3', a).firstChild.textContent.trim() : id; };
   const esc = t => String(t).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
   const SECN = { styles: 'Visual style', layouts: 'Layout', navigation: 'Navigation', interaction: 'Component', ai: 'AI pattern', laws: 'UX law', access: 'Accessibility', approaches: 'Process' };
-  const kind = id => SECN[card(id).closest('section').id];
+  const kind = id => SECN[secOf(card(id)).id];
   const copy = (b, text, label) => { const done = () => { b.textContent = 'Copied'; announce('Copied'); setTimeout(() => { b.textContent = label; }, 1500); };
     try { navigator.clipboard.writeText(text).then(done, () => { b.textContent = 'Copy failed'; announce('Copy failed'); setTimeout(() => { b.textContent = label; }, 1500); }); } catch (_) { b.textContent = 'Copy failed'; } };
   const store = (k, v) => { try { if (v === undefined) return JSON.parse(localStorage.getItem(k) || 'null'); localStorage.setItem(k, JSON.stringify(v)); } catch (_) { return null; } };
@@ -190,7 +190,7 @@
   const RULES = [['laws', 'UX laws to respect'], ['access', 'Accessibility and motion'], ['approaches', 'Process']];
   const STATES = 'States to specify: normal, hover, focus, disabled, loading, empty, error. Build the ones that apply to this component. Tell me which ones you did not build, and why.';
   const brief = () => {
-    const ids = saved(), by = s => ids.filter(id => card(id).closest('section').id === s), name = f('tb-name').value.trim() || 'my project';
+    const ids = saved(), by = s => ids.filter(id => secOf(card(id)).id === s), name = f('tb-name').value.trim() || 'my project';
     let t = `# Build brief: ${name}\n\nThis brief has four levels: product, design system, features and components. Park et al. (CHI 2026) found these levels in the guides of six UI generation services.\n\n`;
     const what = f('tb-what').value.trim(), who = f('tb-who').value.trim();
     t += 'Build this interface with the choices below. If two choices conflict, follow the visual style and the UX rules first. Tell me what you changed.\n';

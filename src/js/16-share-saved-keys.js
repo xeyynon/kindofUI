@@ -35,13 +35,14 @@
   /* Land on a card from a #id link. content-visibility guesses heights for cards far away, so settle the scroll a second time once they render. */
   const land = (a, smooth) => {
     if (!a) return;
+    if (CAT) { if (smooth) { const b = $('.kx-hit', a); b.scrollIntoView({ block: 'nearest' }); b.focus({ preventScroll: true }); } else openCard(a); return; }
     if (a.hidden) { filt = 'all'; qi.value = ''; $$('nav.index button').forEach(x => { x.classList.toggle('on', x.dataset.f === 'all'); x.setAttribute('aria-pressed', x.dataset.f === 'all'); }); applyFilter(); writeURL(true); }
     if (!a.hasAttribute('tabindex')) a.setAttribute('tabindex', '-1');
     const go = b => a.scrollIntoView({ block: 'start', behavior: b && !calm.matches ? 'smooth' : 'auto' });
     go(smooth); a.focus({ preventScroll: true });
     if (!smooth) [120, 450].forEach(t => setTimeout(() => go(false), t));
   };
-  addEventListener('hashchange', () => land(byId(location.hash.slice(1)), false));
+  if (!CAT) addEventListener('hashchange', () => land(byId(location.hash.slice(1)), false));
 
   /* Search, section and Compare in the URL, so a view can be shared or reloaded. replaceState keeps the Back button clean. */
   const CMP_DEF = 'pricing~neu~nb';
@@ -59,9 +60,10 @@
   const setSel = (el, v) => { if (el && [...el.options].some(o => o.value === v) && el.value !== v) { el.value = v; el.dispatchEvent(new Event('change')); } };
   const readURL = () => {
     const p = new URLSearchParams(location.search);
-    const s = p.get('s'); const btn = s && $(`nav.index button[data-f="${CSS.escape(s)}"]`);
+    const view = location.hash === '#compare' || ['cmp', 'ma', 'mb', 'sa', 'sb'].some(k => p.has(k)) ? 'compare' : location.hash === '#tools' || p.has('tool') ? 'tools' : null;
+    const s = p.get('s') || (CAT ? view : null); const btn = s && $(`nav.index button[data-f="${CSS.escape(s)}"]`);
     if (btn) { filt = s; $$('nav.index button').forEach(x => { x.classList.toggle('on', x === btn); x.setAttribute('aria-pressed', x === btn); }); }
-    const q = p.get('q'); if (q) qi.value = q.slice(0, 80);
+    const q = p.get('q'); if (q) qi.value = q.slice(0, 200);
     const c = (p.get('cmp') || '').split('~');
     ['sa', 'sb'].forEach((k, i) => { const v = p.get(k); if (v) setSel($('#cmp-t' + 'ab'[i]), v); });
     if (c.length === 3) { const t = $(`#cmp-tabs button[data-scr="${CSS.escape(c[0])}"]`); if (t) t.click(); setSel($('#cmp-a'), c[1]); setSel($('#cmp-b'), c[2]); }
@@ -80,7 +82,7 @@
   const KK = 'kui-keys';
   let keysOn = true; try { keysOn = localStorage.getItem(KK) !== 'off'; } catch (_) {}
   const dlg = document.createElement('dialog'); dlg.className = 'kbdhelp'; dlg.setAttribute('aria-labelledby', 'kbd-t');
-  const KEYS = [['j', 'Next card'], ['k', 'Previous card'], ['s', 'Save or unsave the card'], ['l', 'Copy link to the card'], ['o', 'Open or close code and prompt'], ['/', 'Search'], ['?', 'Show this list']];
+  const KEYS = [['j', 'Next card'], ['k', 'Previous card'], ['s', 'Save or unsave the card'], ['l', 'Copy link to the card'], ['o', CAT ? 'Open the pattern, then its code and prompt' : 'Open or close code and prompt'], ['/', 'Search'], ['?', 'Show this list']];
   dlg.innerHTML = '<h2 id="kbd-t">Keyboard shortcuts</h2><table><tbody>' + KEYS.map(k => `<tr><td><kbd>${k[0]}</kbd></td><td>${k[1]}</td></tr>`).join('') + '<tr><td><kbd>' + (/mac|iphone|ipad/i.test((navigator.userAgentData && navigator.userAgentData.platform) || navigator.platform || '') ? '⌘ K' : 'Ctrl K') + '</kbd></td><td>Search (always on)</td></tr></tbody></table>'
     + '<div class="kbdrow"><span id="kbd-sw-l">Single-key shortcuts</span><button type="button" class="kbdsw" role="switch" aria-labelledby="kbd-sw-l"></button></div><p class="kbdnote">Disable these shortcuts if they conflict with a screen reader or voice control. This browser keeps your choice.</p><form method="dialog"><button class="kbdclose">Close</button></form>';
   document.body.appendChild(dlg);
@@ -92,18 +94,20 @@
   const current = () => { const f = document.activeElement && document.activeElement.closest && document.activeElement.closest('article.demo'); if (f && !f.hidden) return f;
     const v = visible(); let best = null, bd = Infinity; v.forEach(a => { const d = Math.abs(a.getBoundingClientRect().top - 130); if (d < bd) { bd = d; best = a; } }); return best; };
   addEventListener('keydown', e => {
-    if (e.defaultPrevented || e.ctrlKey || e.metaKey || e.altKey || dlg.open || !keysOn) return;
-    const t = e.target; if (t.closest && (t.closest('input,textarea,select,[contenteditable="true"],.stage,.cmpst,.cmpmix,dialog,#tools,.kh-agtree'))) return;
+    if (e.defaultPrevented || e.ctrlKey || e.metaKey || e.altKey || dlg.open || !keysOn) return; const inCard = CAT && e.target.closest && e.target.closest('dialog.kx-detail');
+    const t = e.target; if (t.closest && (t.closest('input,textarea,select,[contenteditable="true"],.stage,.cmpst,.cmpmix,dialog:not(.kx-detail),#tools,.kh-agtree'))) return;
     const k = e.key; if (!['j', 'k', 's', 'l', 'o', '/', '?'].includes(k)) return;
     e.preventDefault();
     if (k === '?') return help();
-    if (k === '/') { qi.focus(); qi.select(); return; }
-    const c = current(); if (!c) return;
+    if (inCard && (k === 'j' || k === 'k')) return stepCard(k === 'j' ? 1 : -1);
+    if (k === '/') { if (inCard) closeCard(); qi.focus(); qi.select(); return; }
+    const c = inCard ? $('article.demo', inCard) : current(); if (!c) return;
     if (k === 'j' || k === 'k') { const v = visible(), i = v.indexOf(c), top = c.getBoundingClientRect().top; let n;
       if (k === 'j') n = top > 140 && document.activeElement !== c ? c : v[i + 1]; else n = top < 120 && document.activeElement !== c ? c : v[i - 1];
       if (n) { land(n, true); say($('h3', n).firstChild.textContent.trim()); } return; }
     if (k === 's') return $('.savebtn', c).click();
     if (k === 'l') return $('.linkbtn', c).click();
+    if (k === 'o' && CAT && !inCard) return openCard(c);
     if (k === 'o') { const b = $('.codebtn', c); b.click(); return; }
   });
 
@@ -114,14 +118,14 @@
   applyFilter = function () {
     base(); allB.hidden = true; $('#nores-clear').hidden = false;
     if (filt !== 'saved') { noresT.textContent = NORES; const v = qi.value.trim();
-      if (v && filt !== 'all' && !nores.hidden) { const n = cards.filter(a => score(a, v) > 0).length;
+      if (v && filt !== 'all' && !nores.hidden) { const n = findCards(v).rank.size;
         if (n) { const b = $(`nav.index button[data-f="${filt}"]`), name = b ? b.firstChild.textContent.trim() : 'this section';
           noresT.textContent = `Nothing in ${name} matches "${v}". ${n} card${n > 1 ? 's' : ''} in other sections ${n > 1 ? 'do' : 'does'}.`; allB.hidden = false; } }
       return; }
-    const v = qi.value.trim(); let n = 0;
+    const v = qi.value.trim(), f = v ? findCards(v, a => saved.has(a.id)) : null; let n = 0;
     secs.forEach(s => { if (s.id === 'compare' || s.id === 'tools') { s.hidden = true; return; } let m = 0;
-      $$('article.demo', s).forEach(a => { const sc = v ? score(a, v) : 1, ok = saved.has(a.id) && sc > 0; a.hidden = !ok; a.style.order = v && ok ? String(-Math.round(sc * 10)) : ''; if (ok) m++; }); s.hidden = m === 0; n += m; });
-    res.textContent = n + ' saved'; nores.hidden = n > 0; syncSearchUi(v, n);
+      $$('article.demo', s).forEach(a => { const ok = saved.has(a.id) && (!f || f.rank.has(a)); a.hidden = !ok; a.style.order = f && ok ? String(f.rank.get(a)) : ''; if (ok) m++; }); s.hidden = m === 0; n += m; });
+    res.textContent = n + ' saved'; nores.hidden = n > 0; syncSearchUi(v, n); sayFound(f, paintFound(v, f));
     $('#nores-clear').hidden = !v;
     noresT.textContent = saved.size ? 'No saved cards match that search.' : 'Nothing saved yet. Press Save on any card to keep it here. Saved cards stay in this browser.';
   };

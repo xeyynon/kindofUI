@@ -1,5 +1,6 @@
 /* ---------- Finding things and phones: header Saved, current section, chip lists, Compare side switch, Tools list, quiet off-screen demos ---------- */
 (() => {
+  const barBottom = () => Math.max($('.topbar').getBoundingClientRect().bottom, $('.kh-search').getBoundingClientRect().bottom);   /* on wide screens only the search field sticks */
   const nav = $('nav.index'), savedBtn = $('#kh-saved'), navSaved = $('nav.index button[data-f="saved"]'), note = $('#saved-note');
   // Saved lives in the header: its count is the confirmation that saving worked
   const syncSaved = () => { const n = +$('#saved-n').textContent || 0, on = navSaved.getAttribute('aria-pressed') === 'true'; savedBtn.setAttribute('aria-pressed', on); savedBtn.setAttribute('aria-label', `Saved cards, ${n}`);
@@ -12,11 +13,13 @@
   // search: clear buttons
   const clear = () => { qi.value = ''; qi.dispatchEvent(new Event('input', { bubbles: true })); qi.focus(); };
   $('#kh-clear').addEventListener('click', clear); $('#nores-clear').addEventListener('click', clear);
+  // a new search from further down the page starts at its best match
+  qi.addEventListener('input', () => { const c = $('#content'), top = barBottom(); if (qi.value.trim() && c.getBoundingClientRect().top < top) c.scrollIntoView({ block: 'start' }); spy(); });
   // the section bar marks where you are in "All", and keeps that label in view
   const groups = $$('section.group'); let cur = null;
   const mark = id => { if (id === cur) return; cur = id; $$('button', nav).forEach(b => b.classList.toggle('cur', nav.dataset.mode === 'all' && b.dataset.f === id));
     const b = $(`button[data-f="${id}"]`, nav); if (b && nav.dataset.mode === 'all') { const l = b.offsetLeft - nav.offsetLeft, r = l + b.offsetWidth; if (l < nav.scrollLeft || r > nav.scrollLeft + nav.clientWidth) nav.scrollTo({ left: Math.max(0, l - 24), behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' }); } };
-  let tick = 0; const spy = () => { tick = 0; const line = Math.max(($('.topbar') || document.body).getBoundingClientRect().bottom + 40, innerHeight * 0.35); let id = null; for (const g of groups) { if (g.hidden) continue; if (g.getBoundingClientRect().top <= line) id = g.id; } mark(id); };
+  let tick = 0; const spy = () => { tick = 0; if (qi.value.trim()) return mark(null); const line = Math.max(barBottom() + 40, innerHeight * 0.35); let id = null; for (const g of groups) { if (g.hidden) continue; if (g.getBoundingClientRect().top <= line) id = g.id; } mark(id); };
   addEventListener('scroll', () => { if (!tick) tick = requestAnimationFrame(spy); }, { passive: true }); spy();
   // phones: each chip list folds behind one button
   $$('section.group .jump').forEach(j => { const sec = j.closest('section'), n = $$('article.demo', sec).length, name = ({ styles: 'visual styles', layouts: 'layouts', navigation: 'navigation patterns', interaction: 'components', ai: 'AI patterns', laws: 'UX laws', access: 'accessibility topics', approaches: 'methods' })[sec.id] || 'entries';
