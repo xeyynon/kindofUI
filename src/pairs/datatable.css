@@ -1,0 +1,7 @@
+.kp-tb{width:100%;margin-top:8px;border-collapse:collapse;font-variant-numeric:tabular-nums}
+.kp-tb th{padding:0;border-bottom:1px solid var(--k-field);text-align:left;font-size:14px;font-weight:600}
+.kp-tb td{padding:7px 0;border-bottom:1px solid var(--k-line)}
+.kp-tb th:last-child,.kp-tb td:last-child{text-align:right}
+.kp-tb button{display:inline-flex;align-items:center;gap:6px;padding:0 0 0 12px;border:0;background:none;font-weight:600}
+.kp-tb svg{visibility:hidden}
+.kp-tb [aria-sort] svg{visibility:visible}

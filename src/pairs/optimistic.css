@@ -1,0 +1,4 @@
+.kp-ls li{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px 0;border-bottom:1px solid var(--k-line)}
+.kp-ls b{font-weight:500}
+.kp-ls button{min-width:84px;border:1px solid var(--k-field);border-radius:8px;background:var(--k-surface);font-weight:500}
+.kp-ls button[aria-pressed="true"]{border-color:var(--k-line);color:var(--k-muted)}

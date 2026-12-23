@@ -1,0 +1,6 @@
+.kp-st .kp-sub{margin-bottom:20px}
+.kp-lab{margin-bottom:6px;font-weight:500}
+.kp-num{display:flex;gap:8px}
+.kp-num button{width:48px;border:1px solid var(--k-field);border-radius:8px;background:var(--k-surface);font-size:20px}
+.kp-st .kp-num .kp-y{display:flex;align-items:center;justify-content:center;width:112px;min-height:46px;border:1px solid var(--k-field);border-radius:8px;font-size:18px;text-align:center;font-variant-numeric:tabular-nums}
+.kp-st{min-height:190px}
