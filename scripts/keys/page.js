@@ -31,12 +31,12 @@ function makeReader(rootSelector) {
       now: range ? +el.value : num(a('aria-valuenow')) === null && r === 'spinbutton' && 'value' in el ? num(el.value) : num(a('aria-valuenow')), min: range ? num(el.min || '0') : num(a('aria-valuemin') || a('min')), max: range ? num(el.max || '100') : num(a('aria-valuemax') || a('max')),
       focusable: see && !el.matches(':disabled') && el.matches(FOCUS), tabStop: see && !el.matches(':disabled') && el.tabIndex >= 0 && el.matches(FOCUS) };
   }
-  /* what: { role, name, sel, within, where, hidden }. role and name can be lists; "within" is a ref; "where" compares state fields */
+  /* what: { role, name, sel, within, where, hidden }. role and name can be lists, and a name that ends with * fits all names that start with it; "within" is a ref; "where" compares state fields */
   function find(what) {
     const base = what.within === undefined ? top() : refs[what.within]; if (!base) return [];
     const any = (v, list) => (Array.isArray(list) ? list : [list]).includes(v);
     return [...base.querySelectorAll(what.sel || '*')].filter(el => !what.role || any(role(el), what.role)).map(el => state(refOf(el)))
-      .filter(s => (what.hidden || s.visible) && (!what.name || any(s.name, what.name)) && Object.entries(what.where || {}).every(([k, v]) => any(s[k], v)));
+      .filter(s => (what.hidden || s.visible) && (!what.name || [].concat(what.name).some(n => n.endsWith('*') ? s.name.startsWith(n.slice(0, -1)) : s.name === n)) && Object.entries(what.where || {}).every(([k, v]) => any(s[k], v)));
   }
   /* the part that has the focus; when the focused part points to an active descendant, that descendant */
   function active() {
@@ -44,7 +44,7 @@ function makeReader(rootSelector) {
     const id = el.getAttribute('aria-activedescendant'), d = id && document.getElementById(id);
     return d && visible(d) ? { ...state(refOf(d)), host: refOf(el) } : { ...state(refOf(el)), host: refOf(el) };
   }
-  return { find, active, state, contains: (a, b) => !!refs[a] && !!refs[b] && refs[a].contains(refs[b]), focus: ref => { refs[ref].focus(); return document.activeElement === refs[ref]; },
+  return { find, active, state, contains: (a, b) => !!refs[a] && !!refs[b] && refs[a].contains(refs[b]), focus: ref => { const el = refs[ref]; el.focus(); if (document.activeElement !== el) { const up = el.closest('[aria-activedescendant]'); if (up) up.focus(); } return document.activeElement === el; },
     text: ref => clean(ref === undefined ? top().innerText : refs[ref] ? refs[ref].innerText : ''), url: () => location.href,
     describedBy: ref => { const i = refs[ref].getAttribute('aria-describedby'), e = i && document.getElementById(i.split(' ')[0]); return e ? refOf(e) : null; } };
 }

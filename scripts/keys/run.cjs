@@ -30,7 +30,7 @@ async function runLine(d, x, hold) {
   for (const k of x.l.letters ? [x.l.keys[0]] : x.l.keys) { try { if (hold) await hold(x.l.letters ? 'letters' : k); const r = await x.l.run(d, k, x.o); if (r === NA) return NA; } catch (e) { return `${k}: ${e.message.split('\n')[0]}`; } finally { if (hold) await hold(null); } }
   return '';
 }
-async function serve(base) { const TYPE = { '.html': 'text/html; charset=utf-8', '.png': 'image/png' };
+async function serve(base) { const TYPE = { '.html': 'text/html; charset=utf-8', '.png': 'image/png', '.css': 'text/css', '.js': 'text/javascript', '.svg': 'image/svg+xml' };
   const s = http.createServer((q, r) => { let f = path.join(base, decodeURIComponent(q.url.split('?')[0])); if (fs.existsSync(f) && fs.statSync(f).isDirectory()) f = path.join(f, 'index.html'); if (!path.resolve(f).startsWith(path.resolve(base)) || !fs.existsSync(f)) { r.writeHead(404); return r.end(); } r.writeHead(200, { 'Content-Type': TYPE[path.extname(f)] || 'application/octet-stream' }); r.end(fs.readFileSync(f)); });
   await new Promise(ok => s.listen(0, '127.0.0.1', ok)); return s; }
 /* fonts and statistics are not part of the test; the drag and drop demo loads its library from cdnjs, as the copied code does */
