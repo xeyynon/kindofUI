@@ -29,8 +29,8 @@
   const mean = a => a.reduce((x, y) => x + y, 0) / a.length;
   s.addEventListener('change', () => { const v = sets.map(f => { const r = $('input:checked', f); return r ? +r.value : 0; }), steps = v.slice(0, 4), all = v[4], left = v.filter(x => !x).length;
     if (left) { st.textContent = left === 1 ? '1 score to go.' : left + ' scores to go.'; return; }
-    /* the peak is the step furthest from the middle score 3; two equal peaks count as their average */
-    const far = Math.max(...steps.map(x => Math.abs(x - 3))), peak = mean(steps.filter(x => Math.abs(x - 3) === far)), pe = (peak + steps[3]) / 2, av = mean(steps), d = Math.abs(all - pe) - Math.abs(all - av);
+    /* the peak is the step furthest from the middle score 3; a 1 and a 5 are equally strong, so the peak is then their average, however often each one appears */
+    const far = Math.max(...steps.map(x => Math.abs(x - 3))), peak = mean([...new Set(steps.filter(x => Math.abs(x - 3) === far))]), pe = (peak + steps[3]) / 2, av = mean(steps), d = Math.abs(all - pe) - Math.abs(all - av);
     $('.r-pe', s).textContent = say(pe); $('.r-av', s).textContent = say(av); $('.r-all', s).textContent = all;
     st.textContent = (Math.abs(d) < .01 ? 'Both sums are equally close to your score.' : d < 0 ? 'The peak and the end come closer to your score.' : 'The plain average comes closer to your score.') + ' In studies, both predict about equally well.'; });
 })();
