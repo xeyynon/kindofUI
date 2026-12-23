@@ -145,7 +145,7 @@ const UA = {
   goalgradient: ['Reward cards, profile setup, multi-step tasks with a real reward', 'Fake progress that misleads people'],
   zeigarnik: ['Drafts, saved carts and clear ways back to an open task', 'Open tasks used as a memory trick, or badges that nag people'],
   postel: ['Phone, date, card and code fields', 'Silent guesses when the input is not clear'],
-  parkinson: ['Short, clear limits on small tasks, with an easy way to get more time', 'Countdowns that put pressure on people or cut them off'],
+  parkinson: ['Short, clear limits on small tasks, with an easy way to get more time', 'Countdowns that add pressure or stop people early'],
   nielsen: ['Quick heuristic reviews of any interface', 'Heuristic reviews instead of tests with real users'],
   a11y: ['Every product, from the first sketch', 'Accessibility as a final checklist item'],
   pour: ['Structure for accessibility reviews', 'Automated checkers as the only check'],
