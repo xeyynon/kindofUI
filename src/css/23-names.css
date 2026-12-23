@@ -1,0 +1,15 @@
+/* ---------- Names with no demo, above the search results (26-names-search.js) ---------- */
+.kx-names{display:grid;gap:0}
+.kx-names[hidden]{display:none}
+.kx-name{padding:14px 0 16px;border-bottom:1px solid var(--line);max-width:72ch}
+.kx-name h3{margin:0 0 4px;font:700 var(--fs-4)/1.25 var(--display,var(--body))}
+.kx-name p,.kx-more,.kx-ask span{margin:0;font:var(--t-ui)/1.55 var(--body);color:var(--fg)}
+.kx-name .kx-aka2,.kx-more,.kx-ask span{color:var(--muted)}
+.kx-name .kx-to{margin-top:6px}
+.kx-to button,.kx-more button{padding:2px 0;border:0;background:none;color:var(--fg);font:inherit;text-align:left;text-decoration:underline;text-decoration-color:var(--field-line);text-underline-offset:3px}
+@media (hover:hover){.kx-to button:hover,.kx-more button:hover{text-decoration-color:currentColor}}
+.kx-sub{margin:16px 0 0;font:var(--w-ui) var(--t-ui)/1.4 var(--body);color:var(--muted)}
+.kx-ask{display:flex;flex-wrap:wrap;align-items:center;gap:6px 12px;margin-top:12px}
+.noresult a{color:var(--fg);text-underline-offset:3px}
+.noresult .kx-ask{justify-content:center;margin-top:0}
+@media (pointer:coarse){.kx-to button,.kx-more button{padding-block:12px;margin-block:-10px}}
