@@ -34,7 +34,14 @@ const AKA = {
   tour: { 'product tour': ['walkthrough', 'guided tour'] },
   scrim: { backdrop: ['overlay'] },
   bubblemenu: { 'selection toolbar': ['bubble menu', 'floating toolbar', 'mini toolbar'] },
-  caret: { 'text cursor': ['insertion point'] }
+  caret: { 'text cursor': ['insertion point'] },
+  cogload: { 'cognitive load': ['mental load'] },
+  choiceoverload: { 'choice overload': ['overchoice', 'paradox of choice'] },
+  peakend: { 'peak-end rule': ['peak-end effect'] },
+  serialpos: { 'serial position effect': ['primacy and recency effects'] },
+  goalgradient: { 'goal-gradient effect': ['goal-gradient hypothesis'] },
+  postel: { "postel's law": ['robustness principle'] },
+  parkinson: { "parkinson's law": ["Parkinson's first law"] }
 };
 const akaNames = id => Object.values(AKA[id] || {}).flat();
 const akaKey = t => norm(t).replace(/[^a-z0-9]+/g, '');

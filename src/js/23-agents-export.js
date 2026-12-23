@@ -10,6 +10,7 @@ window.kindofui = {
       const o = { id: a.id, title: $('h3', m).firstChild.textContent.trim(), section: secOf(a).id, sectionName: SEC[secOf(a).id], description: ((factsFor(a).match(/^What it is: (.*)$/m) || [])[1] || (($('p:not(.seen):not(.ua)', m) || {}).textContent || '')).trim(), goodFor: u[0] || null, watchOut: u[1] || null, limits: u[2] || null, alsoCalled: (($('.kx-aka', m) || {}).textContent || '').replace(/^Also called:\s*/, '').trim() || null };
       o[/^Based on:/.test(sl) ? 'basedOn' : 'seenIn'] = sl.replace(/^(Seen in|Based on):\s*/, '');
       o.browserSupport = baselineText(a.id) || null; o.webFeatures = (BL.cards || {})[a.id] || [];
+      if (holdsFor(a.id)) o.holds = holdsFor(a.id);
       if (pairNote(a.id)) o.compareNote = pairNote(a.id); o.prompt = promptFor(a); o.code = split(codeFor($('.stage', a))); return o;
     });
     const tools = ($('#tools') || {})._agent || {}, cmp = ($('#compare') || {})._agent || {};
