@@ -27,8 +27,12 @@ function scopeNote(css) {
   return `Most of the CSS applies only to this demo. Your page shares these names: ${names.map(n => '`' + n + '`').join(', ')}. Before you paste the code, make sure that your page does not use them for something else.`;
 }
 
+// Where the advice comes from: one line for each source, with the exact quote and the sentence that it backs.
+const SOURCE_KIND = { standard: 'standard', guide: 'platform guide', study: 'study', expert: 'expert advice', origin: 'origin' };
+const sourcesMd = p => [...(p.sources || []).filter(s => s.quote).map(s => `- **Source (${SOURCE_KIND[s.kind]}):** [${s.publisher}, ${s.title}](${s.link.replace(/\(/g, '%28').replace(/\)/g, '%29')}): "${s.quote}" ${s.backs ? `${s.disagrees ? 'It disagrees with' : 'It backs'}: "${s.backs}"` : ''}${s.note ? ' ' + s.note : ''} ${s.checkedByHand ? 'Read by a person' : 'Quote found'} on ${s.found}.`), p.sourceNote && `- **${p.sources.some(s => s.quote) ? 'About the source' : 'Source'}:** ${p.sourceNote}`];
+
 function patternMd(p, build) {
-  const facts = [p.alsoCalled && `- **Also called:** ${p.alsoCalled}`, p.goodFor && `- **Good for:** ${p.goodFor}`, p.watchOut && `- **Watch out:** ${p.watchOut}`, p.limits && `- **Limits and misuse:** ${p.limits}.`, p.seenIn && `- **Seen in:** ${p.seenIn}`, p.basedOn && `- **Based on:** ${p.basedOn}`, p.compareNote && `- **Before you copy:** ${p.compareNote}`, p.browserSupport && `- **Browser support:** ${p.browserSupport}`].filter(Boolean).join('\n');
+  const facts = [p.alsoCalled && `- **Also called:** ${p.alsoCalled}`, p.goodFor && `- **Good for:** ${p.goodFor}`, p.watchOut && `- **Watch out:** ${p.watchOut}`, p.limits && `- **Limits and misuse:** ${p.limits}.`, p.seenIn && `- **Seen in:** ${p.seenIn}`, p.basedOn && `- **Based on:** ${p.basedOn}`, ...sourcesMd(p), p.compareNote && `- **Before you copy:** ${p.compareNote}`, p.browserSupport && `- **Browser support:** ${p.browserSupport}`].filter(Boolean).join('\n');
   return `# ${p.title}\n\n${p.sectionName} · kindofui build ${build} · Live demo: ${SITE}/#${p.id}\n\n> ${NOTE}\n\n${p.description}\n\n${facts}\n\n## Prompt for an AI assistant\n\n${p.prompt}\n\n## Code\n\nCopy and adapt the code. ${scopeNote(p.code.css)}\n\n### HTML\n\n${block('html', p.code.html)}\n### CSS\n\n${block('css', p.code.css)}` + (p.code.js ? `\n### JavaScript\n\n${block('js', p.code.js)}` : '\nNo JavaScript needed.\n');
 }
 
@@ -92,7 +96,7 @@ function baselineBlock(patterns, wf) {
 
 function llmsTxt(data) {
   const secs = []; data.patterns.forEach(p => { let s = secs.find(x => x.id === p.section); if (!s) secs.push(s = { id: p.section, name: p.sectionName, items: [] }); s.items.push(p); });
-  return `# kindofui\n\n> ${data.patterns.length} live UI and UX patterns. Each pattern has when to use it (Good for), when it hurts (Watch out), and its sources (Based on) or products (Seen in). It also has a ready prompt for AI assistants and copyable HTML, CSS and JavaScript. Build ${data.build}.\n\n` +
+  return `# kindofui\n\n> ${data.patterns.length} live UI and UX patterns. Each pattern has when to use it (Good for), when it hurts (Watch out), and products that use it (Seen in). It also names its source, with an exact quote that a script checks, or says that the advice is our opinion. It has a ready prompt for AI assistants and copyable HTML, CSS and JavaScript. Build ${data.build}.\n\n` +
     `${NOTE}\n\n` +
     `Read these files. Do not scrape the page. Every pattern has its own Markdown page with the full prompt and code.\n\n` +
     `- [All patterns as JSON](${SITE}/patterns.json): every pattern with its facts, prompt and code, plus the decision guides, the UX audit and the Compare screens\n` +

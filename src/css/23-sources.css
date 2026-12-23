@@ -1,0 +1,11 @@
+/* ---------- Sources: one quiet line on the card, the quotes under it ---------- */
+.kx-src{font:var(--t-meta)/1.5 var(--body);color:var(--muted);min-width:0;overflow-wrap:anywhere}
+.meta .kx-src p{margin:0;font:inherit;color:inherit}
+.kx-src b{font-weight:600;color:var(--fg)}
+.kx-src a{color:inherit;text-decoration:underline;text-decoration-color:var(--field-line);text-underline-offset:3px}
+@media (hover:hover){.kx-src a:hover,.kx-src summary:hover{color:var(--fg)}}
+.kx-src summary{width:fit-content;padding:4px 0;cursor:pointer}
+.kx-src blockquote{margin:4px 0 2px;color:var(--fg)}
+.kx-src blockquote~blockquote{margin-top:12px}
+@media (pointer:coarse){.kx-src summary{display:list-item;min-height:var(--hit);padding:12px 0}}
+

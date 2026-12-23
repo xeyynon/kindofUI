@@ -153,7 +153,7 @@ function factsFor(a) {
   const about = (desc.trim().match(/[^.!?]+[.!?]+(\s|$)/g) || [desc]).filter((x, i) => !i || !/^\s*(Try|Click|Tap|Scroll|Hover|Press|Drag|Type|Open|Toggle|Switch|Resize|Pick|Change|Move|Fix both|Add a task|Rate it|Swipe|Look away)\b|to try it/i.test(x)).join('').trim();
   const bl = baselineText(a.id);
   const aka = (($('.kx-aka', m) || {}).textContent || '').replace(/^Also called:\s*/, '').trim();
-  return [about && 'What it is: ' + about, aka && 'Also called: ' + aka, u && 'Good for: ' + u[0] + '.', u && 'Watch out: ' + u[1] + '.', u && u[2] && 'Limits and misuse: ' + u[2] + '.', seen && lab + ': ' + seen.trim(), bl && 'Browser support: ' + bl].filter(Boolean).join('\n');
+  return [about && 'What it is: ' + about, aka && 'Also called: ' + aka, u && 'Good for: ' + u[0] + '.', u && 'Watch out: ' + u[1] + '.', u && u[2] && 'Limits and misuse: ' + u[2] + '.', seen && lab + ': ' + seen.trim(), sourceText(a.id) && 'Source: ' + sourceText(a.id), bl && 'Browser support: ' + bl].filter(Boolean).join('\n');
 }
 const promptFor = a => { const n = pairNote(a.id); return promptBody(a) + (n ? '\n\nImportant: ' + n : ''); };
 function promptBody(a) {
@@ -171,6 +171,7 @@ function promptBody(a) {
 $$('article.demo').forEach(a => {
   const m = $('.meta', a), u = UA[a.id];
   { const t = baselineText(a.id); if (t) { const b = document.createElement('p'); b.className = 'kx-support'; b.title = `Status from web-features ${BL.version}. The site found the features with a scan of this card's code.`; b.innerHTML = '<b>Browser support:</b> '; b.append(t); $('.seen', m).after(b);   /* as text: a feature name can hold markup, such as "Mutually exclusive <details> elements" */ } }
+  { const s = sourceBox(a.id); if (s) $('.seen', m).after(s); }
   if (u) { const p = document.createElement('p'); p.className = 'ua'; p.innerHTML = `<span><b>Good for:</b> ${u[0]}</span><span><b>Watch out:</b> ${u[1]}</span>`; $('.seen', m).before(p); }
   const b = document.createElement('button'); b.type = 'button'; b.className = 'codebtn'; b.innerHTML = '<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5.5 4.5 2 8l3.5 3.5M10.5 4.5 14 8l-3.5 3.5"/></svg>Code and prompt<svg class="chev" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m4 6 4 4 4-4"/></svg>'; b.setAttribute('aria-expanded', 'false'); { const h = $('h3', m); if (h) { h.id = h.id || 'h-' + a.id; a.setAttribute('aria-labelledby', h.id); b.setAttribute('aria-label', 'Code and prompt for ' + h.firstChild.textContent.trim()); } } m.appendChild(b);
   let box = null;
