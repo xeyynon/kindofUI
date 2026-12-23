@@ -15,10 +15,11 @@ const srcRows = id => (SRC[id] || []).filter(s => s.kind !== 'opinion');
 /* what holds for the whole card: one plain sentence, or nothing */
 const srcNote = id => { const r = srcRows(id); return !SRC[id] ? '' : !r.length ? SRC_NONE : r.every(s => s.kind === 'origin') ? SRC_ORIGIN : r.some(s => s.disagrees) ? (r.some(s => !s.disagrees) ? 'The sources do not agree.' : 'This source does not agree with us.') : ''; };
 const srcFound = (s, many) => (s.byHand ? 'Read by a person on ' : many ? 'Quotes found on ' : 'Quote found on ') + srcDate(s.found);
-const srcBacks = (s, open, shut) => s.backs ? (s.disagrees ? 'It disagrees with: ' : 'It backs: ') + open + s.backs.replace(/\.$/, '') + shut + '. ' : '';   /* an origin can stand without a sentence of ours */
+const SRC_BACKS = { watchOut: 'It backs this warning: ', goodFor: 'It backs this use: ' };
+const srcBacks = (s, open, shut) => s.backs ? (s.disagrees ? 'It disagrees with: ' : SRC_BACKS[s.field] || 'It backs: ') + open + s.backs.replace(/\.$/, '') + shut + '. ' : '';   /* an origin can stand without a sentence of ours */
 /* for prompts */
-const sourceText = id => [...srcRows(id).map(s => `${SRC_KIND[s.kind]}, ${s.by}, "${s.title}": "${s.quote}" ${srcBacks(s, '"', '"')}${s.note ? s.note + ' ' : ''}${s.url} (${srcFound(s).replace(/^./, c => c.toLowerCase())})`), srcNote(id)].filter(Boolean).join(' ');
-const sourceData = id => srcRows(id).length ? srcRows(id).map(s => ({ kind: s.kind, publisher: s.by, title: s.title, quote: s.quote, backs: s.backs || null, disagrees: !!s.disagrees, note: s.note || null, url: s.url, link: srcLink(s), found: s.found, checkedByHand: s.byHand || null })) : SRC[id] ? [{ kind: 'opinion' }] : [];
+const sourceText = id => [...srcRows(id).map(s => `${SRC_KIND[s.kind]}, ${s.by}, "${s.title}": "${s.quote}"${/[.!?]$/.test(s.quote) ? '' : '.'} ${srcBacks(s, '"', '"')}${s.note ? s.note + ' ' : ''}${s.url} (${srcFound(s).replace(/^./, c => c.toLowerCase())})`), srcNote(id)].filter(Boolean).join(' ');
+const sourceData = id => srcRows(id).length ? srcRows(id).map(s => ({ kind: s.kind, publisher: s.by, title: s.title, quote: s.quote, field: s.field || null, backs: s.backs || null, disagrees: !!s.disagrees, note: s.note || null, url: s.url, link: srcLink(s), found: s.found, checkedByHand: s.byHand || null })) : SRC[id] ? [{ kind: 'opinion' }] : [];
 /* the quiet line on the card; the quotes open under it */
 function sourceBox(id) {
   if (!SRC[id]) return null;
