@@ -19,6 +19,7 @@ css/16-v2-components.css
 css/16-v2-controls.css
 css/16-v2-core.css
 css/17-v2-ai.css
+css/17-ai-more.css
 css/18-v2-laws.css
 css/19-v2-access.css
 css/20-v2-methods.css
@@ -174,9 +175,17 @@ cards/navigation/searchfirst.html
 sections/navigation-close.html
 sections/ai-open.html
 cards/ai/promptbox.html
+cards/ai/modelpicker.html
+cards/ai/aicontext.html
 cards/ai/streaming.html
+cards/ai/aisteps.html
+cards/ai/regenerate.html
 cards/ai/suggestions.html
 cards/ai/citations.html
+cards/ai/aifeedback.html
+cards/ai/agentplan.html
+cards/ai/approve.html
+cards/ai/ailimits.html
 cards/ai/voice.html
 sections/ai-close.html
 sections/laws-open.html
@@ -229,6 +238,7 @@ js/06-components.js
 js/06-controls.js
 js/06-core-controls.js
 js/07-ai-patterns.js
+js/07-ai-more.js
 js/08-ux-laws.js
 js/09-access-motion.js
 js/10-methods.js

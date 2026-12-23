@@ -1,0 +1,14 @@
+
+<article class="demo" id="aifeedback">
+  <div class="stage s-aifb s-ai">
+    <div class="q">When is the library open on Sunday?</div>
+    <p class="tx">The library is open from 10 AM to 4 PM on Sunday.</p>
+    <p class="sr">Source: library hours page, "Sunday 10 AM to 4 PM"</p>
+    <div class="th"><button type="button" class="up" aria-pressed="false" aria-label="Good answer"><svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true"><path d="M7 11v9H3v-9zM7 11l4-8a2.5 2.5 0 0 1 2.5 2.5V9H19a2 2 0 0 1 2 2.3l-1.2 7A2 2 0 0 1 17.8 20H7"/></svg></button><button type="button" class="dn" aria-pressed="false" aria-label="Bad answer"><svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true"><path d="M7 13V4H3v9zM7 13l4 8a2.5 2.5 0 0 0 2.5-2.5V15H19a2 2 0 0 0 2-2.3l-1.2-7A2 2 0 0 0 17.8 4H7"/></svg></button></div>
+    <div class="why" role="group" aria-label="What was wrong? You can skip this" hidden><p>What was wrong? You can skip this.</p><div class="row"><button type="button" class="b">Wrong fact</button><button type="button" class="b">Not my question</button><button type="button" class="b sk">Skip</button></div></div>
+    <p class="st" role="status"></p>
+    <div class="row er" hidden><button type="button" class="b p fix">Check the answer again</button></div>
+    <div class="bad"><button type="button" class="fail">Make it fail: a wrong answer</button><span>Scripted demo</span></div>
+  </div>
+  <div class="meta"><h3>Feedback on an answer</h3><p>Two small buttons under an answer say good or bad. After a bad vote, people can add a reason or skip it. The message says what the report does and does not do. A second click takes the vote back. Click a thumb, or click Make it fail to get a wrong answer and report it.</p><p class="seen"><b>Seen in:</b> Gemini. <b>Based on:</b> <a href="https://developer.apple.com/design/human-interface-guidelines/generative-ai" target="_blank" rel="noopener">Apple on generative AI</a>: "Always make providing feedback voluntary"; <a href="https://www.microsoft.com/en-us/haxtoolkit/guideline/encourage-granular-feedback/" target="_blank" rel="noopener">Microsoft guideline 15, Encourage granular feedback</a>. They do not say that a report must correct the answer.</p></div>
+</article>

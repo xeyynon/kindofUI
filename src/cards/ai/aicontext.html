@@ -1,0 +1,12 @@
+
+<article class="demo" id="aicontext">
+  <div class="stage s-aiat s-ai">
+    <div class="hd"><b>Used for this answer</b><button type="button" class="b add">Add a file</button></div>
+    <ul></ul>
+    <div class="sp"><progress max="100" aria-label="Space used"></progress><span></span></div>
+    <p class="st" role="status"></p>
+    <div class="row er" hidden><button type="button" class="b p read">Read it as a picture</button><button type="button" class="b drop">Remove it</button></div>
+    <div class="bad"><button type="button" class="fail">Make it fail: a file it cannot read</button><span>Scripted demo</span></div>
+  </div>
+  <div class="meta"><h3>Attachments and context</h3><p>A list shows every file and message that the AI can use for its answer. A bar shows how much space they take. People can switch off or remove each one. If the AI cannot read a file, the list says so and the answer does not hide it. Click a checkbox to clear it, or click Make it fail to add an unreadable scan.</p><p class="seen"><b>Seen in:</b> file uploads in Claude. <b>Based on:</b> <a href="https://pair.withgoogle.com/chapter/explainability-trust/" target="_blank" rel="noopener">Google People + AI Guidebook, Explainability + Trust</a>: "explain to users where their data is coming from". It does not cover files that the system cannot read.</p></div>
+</article>

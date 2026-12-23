@@ -1,10 +1,13 @@
 
 <article class="demo" id="voice">
-  <div class="stage s-voice">
+  <div class="stage s-voice s-ai">
     <div class="tr2" id="vc-t">"Remind me to call the bank tomorrow at 10."</div>
-    <div class="wave" id="vc-w"></div>
-    <button class="mic" id="vc-b" aria-pressed="false" aria-label="Start listening"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg></button>
-    <small id="vc-s">Tap the mic to see a simulated voice request</small>
+    <form class="fx" id="vc-f" hidden><input id="vc-i" aria-label="What you said" autocomplete="off"><button type="submit" class="b">Save</button></form>
+    <div class="wave" id="vc-w" aria-hidden="true"></div>
+    <button type="button" class="mic" id="vc-b" aria-pressed="false" aria-label="Start listening"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg></button>
+    <small id="vc-s" role="status">Tap the mic to see a simulated voice request</small>
+    <div class="row" id="vc-r" hidden><button type="button" class="b" id="vc-x">Fix the text</button><button type="button" class="b" id="vc-g">Say it again</button></div>
+    <div class="bad"><button type="button" class="fail">Make it fail: hear a wrong word</button><span>Scripted demo</span></div>
   </div>
-  <div class="meta"><h3>Voice &amp; multimodal input</h3><p>A mic button shows a live waveform and transcript, so people can see that the app hears them. Click the mic to try a simulated voice input that does not use your microphone.</p><p class="seen"><b>Seen in:</b> Siri, Google Assistant, ChatGPT voice</p></div>
+  <div class="meta"><h3>Voice &amp; multimodal input</h3><p>A mic button shows a live waveform and transcript, so people can see that the app hears them. If the app hears a wrong word, people can fix the text or say it again. Click the mic to try a simulated voice input that does not use your microphone. Click Make it fail to hear a wrong word.</p><p class="seen"><b>Seen in:</b> Siri, Google Assistant, ChatGPT voice. <b>Based on:</b> <a href="https://www.microsoft.com/en-us/haxtoolkit/guideline/support-efficient-correction/" target="_blank" rel="noopener">Microsoft guideline 9, Support efficient correction</a>. It does not say how to correct speech.</p></div>
 </article>

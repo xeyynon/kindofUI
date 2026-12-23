@@ -52,6 +52,14 @@ const AKA = {
   tour: { 'product tour': ['walkthrough', 'guided tour'] },
   scrim: { backdrop: ['overlay'] },
   bubblemenu: { 'selection toolbar': ['bubble menu', 'floating toolbar', 'mini toolbar'] },
+  modelpicker: { 'model picker': ['model selector', 'model switcher'] },
+  aicontext: { context: ['context window'] },
+  aisteps: { 'thinking and steps shown': ['chain of thought', 'reasoning trace'] },
+  regenerate: { 'regenerate and refine': ['retry with variations', 'response versions'] },
+  aifeedback: { 'feedback on an answer': ['response rating', 'thumbs up and thumbs down'] },
+  agentplan: { 'agent plan and progress': ['agent to-do list', 'task list'] },
+  approve: { 'approve before the ai acts': ['human in the loop', 'permission prompt'] },
+  ailimits: { 'limits and ai errors': ['rate limit', 'usage limit', 'quota'] },
   caret: { 'text cursor': ['insertion point'] }
 };
 const akaNames = id => Object.values(AKA[id] || {}).flat();

@@ -1,9 +1,12 @@
 
 <article class="demo" id="suggestions">
-  <div class="stage s-sugg">
+  <div class="stage s-sugg s-ai">
     <b>What can I help with?</b>
-    <div class="gr2"><button><i>✎</i>Write a polite reminder to a client</button><button><i>⌗</i>Explain a SQL join with an example</button><button><i>✈</i>Plan 3 days in Udaipur</button><button><i>▤</i>Summarise a long PDF</button></div>
-    <div class="inp"><input id="sg-in" placeholder="Message" aria-label="Message"><span aria-hidden="true">↑</span></div>
+    <div class="gr2"><button type="button">Write a polite reminder to a client</button><button type="button">Explain a SQL join with an example</button><button type="button">Plan 3 days in Udaipur</button><button type="button">Summarise a long PDF</button></div>
+    <div class="no" hidden><p>I cannot book a table. I have no access to the restaurant.</p><p>I can write the message for you to send.</p><div class="row"><button type="button" class="b p">Write the message</button><button type="button" class="b">Show all ideas</button></div></div>
+    <form class="inp"><input id="sg-in" placeholder="Message" aria-label="Message" autocomplete="off"><button type="submit" aria-label="Send"><svg viewBox="0 0 16 16" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 13V3M4 7l4-4 4 4"/></svg></button></form>
+    <p class="st" role="status"></p>
+    <div class="bad"><button type="button" class="fail">Make it fail: ask for too much</button><span>Scripted demo</span></div>
   </div>
-  <div class="meta"><h3>Suggested prompts</h3><p>Starter cards on an empty screen show what the AI can do. When you tap a card, it fills the input. Click a card.</p><p class="seen"><b>Seen in:</b> Claude, ChatGPT, Microsoft Copilot</p></div>
+  <div class="meta"><h3>Suggested prompts</h3><p>Starter cards on an empty screen show what the AI can do. When you tap a card, it fills the input. If the AI must refuse a request, it offers the nearest thing that it can do. Click a card. Click Make it fail, then choose the other request.</p><p class="seen"><b>Seen in:</b> Claude, ChatGPT, Microsoft Copilot. <b>Based on:</b> <a href="https://developer.apple.com/design/human-interface-guidelines/generative-ai" target="_blank" rel="noopener">Apple on generative AI</a>: "consider offering example requests that might lead to better results". It says this about blocked results, not about the first screen.</p></div>
 </article>
