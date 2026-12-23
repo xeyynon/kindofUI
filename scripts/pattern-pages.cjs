@@ -60,6 +60,7 @@ body{margin:0;background:var(--k-bg);color:var(--k-fg);font:400 16px/1.6 Figtree
 .k-facts div{padding:12px 0;border-bottom:1px solid var(--k-line)}
 .k-facts dt{font-weight:600}
 .k-facts dd{margin:0;color:var(--k-muted);overflow-wrap:anywhere}
+.k-sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
 .k-code{margin:0 0 20px}
 .k-ch{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:8px}
 .k-ch h3{margin:0;font:600 16px/1.4 Figtree,system-ui,sans-serif}
@@ -127,11 +128,14 @@ function sourceHtml(p) {
   return out.length ? { html: out.join('<br>') } : null;
 }
 
+/* the link to a real product opens a new tab, and says so to screen readers */
+const realLink = r => `<a href="${esc(r.url)}" target="_blank" rel="noopener noreferrer">${esc(r.product)}<span class="k-sr"> (opens in a new tab)</span></a>. ${esc(r.look)} Checked on ${esc(r.checked)}.`;
+
 function page(p) {
   const pair = PAIRS[p.id];
   const url = `${SITE}/patterns/${p.id}`, sec = secs.find(s => s.id === p.section), i = sec.items.indexOf(p);
   const near = Array.from({ length: Math.min(5, sec.items.length - 1) }, (_, k) => sec.items[(i + 1 + k) % sec.items.length]);
-  const facts = [['Also called', p.alsoCalled], ['Good for', p.goodFor], ['Watch out', p.watchOut], ['Limits and misuse', p.limits], ['Does it hold?', p.holds && `${p.holds.verdict}. ${p.holds.study}${p.limits ? '' : ' Limit: ' + p.holds.limit}`, p.holds && p.holds.doi], ['Seen in', p.seenIn], ['Based on', p.basedOn], ['Source', sourceHtml(p)], ['Browser support', p.browserSupport]].filter(f => f[1]);
+  const facts = [['Also called', p.alsoCalled], ['Good for', p.goodFor], ['Watch out', p.watchOut], ['Limits and misuse', p.limits], ['Does it hold?', p.holds && `${p.holds.verdict}. ${p.holds.study}${p.limits ? '' : ' Limit: ' + p.holds.limit}`, p.holds && p.holds.doi], ['Seen in', p.seenIn], ['Based on', p.basedOn], ['Use it in a real product', p.realProduct], ['Source', sourceHtml(p)], ['Browser support', p.browserSupport]].filter(f => f[1]);
   return head(`${p.title}: live demo, when to use it and code | kindofui`, summary(p.description), url, p.code.css) +
     `<style>\n${p.code.css}\n</style>\n${pair ? `<style>\n${src('runner.css')}\n${pair.css}\n</style>\n` : ''}</head>\n<body>\n` + top() +
     `<main>
@@ -142,7 +146,7 @@ function page(p) {
 ${p.code.html}
 </div>
 ${pair ? pairHtml(pair) : ''}<dl class="k-facts">
-${facts.map(([k, v, link]) => `<div><dt>${k}</dt><dd>${v.html || esc(stop(v))}${link ? ` <a href="${esc(link)}">${esc(link.replace('https://', ''))}</a>` : ''}</dd></div>`).join('\n')}
+${facts.map(([k, v, link]) => `<div><dt>${k}</dt><dd>${v.html || (v.url ? realLink(v) : esc(stop(v)))}${link ? ` <a href="${esc(link)}">${esc(link.replace('https://', ''))}</a>` : ''}</dd></div>`).join('\n')}
 </dl>
 <h2 class="k-h">Prompt for an AI assistant</h2>
 ${codeBox('Prompt', p.prompt, true)}<h2 class="k-h">Code</h2>
