@@ -1,6 +1,7 @@
 #!/usr/bin/env node
 // Checks that the "Use it in a real product" links (src/data/kui-products.html) still answer.
-// It asks for each address once, one at a time, with a pause, and leaves out an address that robots.txt closes to all robots.
+// It asks for each address once, one at a time. It waits before each one (1.5 s, or longer if robots.txt asks for it),
+// and it leaves out an address that robots.txt closes to all robots.
 //   node scripts/check-products.cjs            check every address
 //   node scripts/check-products.cjs tabs toc   check only these cards
 // Prints one line per address:
@@ -21,20 +22,21 @@ const get = u => fetch(u, { headers: UA, redirect: 'follow', signal: AbortSignal
 const drop = r => r.body ? r.body.cancel().catch(() => {}) : null;   // the status is enough, so the page itself is not downloaded
 const plain = u => { const x = new URL(u); return x.host + x.pathname.replace(/\/$/, '') + x.search; };
 
-/* the rules of robots.txt for "*": the longest rule that fits the path wins */
-function allowed(txt, p) {
-  let here = false, last = '', best = [true, 0];
+/* the rules of robots.txt for "*": is the path open (the longest rule that fits it wins), and how many seconds to wait before a request */
+function robotsFor(txt, p) {
+  let here = false, last = '', best = [true, 0], delay = 0;
   for (const line of txt.split(/\r?\n/)) {
     const m = /^\s*([\w-]+)\s*:\s*([^#]*)/.exec(line); if (!m) continue;
     const k = m[1].toLowerCase(), v = m[2].trim();
     if (k === 'user-agent') { if (last !== k) here = false; if (v === '*') here = true; }
+    else if (here && k === 'crawl-delay') delay = Number(v) || 0;
     else if (here && v && (k === 'allow' || k === 'disallow')) {
       const end = v.endsWith('$'), re = new RegExp('^' + (end ? v.slice(0, -1) : v).replace(/[.+?^${}()|[\]\\]/g, '\\$&').replace(/\*/g, '.*') + (end ? '$' : ''));
       if (re.test(p) && (v.length > best[1] || (v.length === best[1] && k === 'allow'))) best = [k === 'allow', v.length];
     }
     last = k;
   }
-  return best[0];
+  return { open: best[0], delay };
 }
 
 (async () => {
@@ -45,13 +47,14 @@ function allowed(txt, p) {
     if (!seen[key]) {
       try {
         if (!(u.origin in robots)) { const r = await get(u.origin + '/robots.txt').catch(() => null), t = r && r.ok ? await r.text() : ''; robots[u.origin] = /^\s*</.test(t) ? '' : t; }
-        if (!allowed(robots[u.origin], u.pathname + u.search)) seen[key] = ['?', 'robots.txt closes this page to robots'];
+        const rule = robotsFor(robots[u.origin], u.pathname + u.search);
+        if (!rule.open) seen[key] = ['?', 'robots.txt closes this page to robots'];
         else {
+          await pause(Math.max(WAIT, rule.delay * 1000));
           const r = await get(key); drop(r);
           seen[key] = r.status === 404 || r.status === 410 ? ['gone', 'HTTP ' + r.status] : !r.ok ? ['?', 'HTTP ' + r.status] : plain(r.url) !== plain(key) ? ['moved', 'now ' + r.url] : ['ok', ''];
         }
       } catch (e) { const c = (e.cause && e.cause.code) || e.name; seen[key] = [c === 'ENOTFOUND' ? 'gone' : '?', c === 'ENOTFOUND' ? 'the site name does not exist, or there is no network' : c]; }
-      await pause(WAIT);
     }
     const [s, note] = seen[key]; count[s]++;
     console.log([s.padEnd(5), id.padEnd(14), product, url, note].filter(Boolean).join('  '));
