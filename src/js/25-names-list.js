@@ -221,7 +221,7 @@ Scrollbar||toc|A bar at the edge that shows the place in the content and moves i
 Annotated scrollbar||toc|A scrollbar with labels, such as dates, that help people jump to a place.|scroll bar with years beside it; jump to a month in my photos|c
 Semantic zoom||ia|A view that changes from single items to groups when people zoom out.|zoom out and see only the letters; pinch to go from photos to months|c
 Window||modal|An area with a border that shows one app or one document.|frame of a program on a computer; box I can move and resize|wap
-Title bar||stickynav|The strip at the top of a window with its name and the close button.|top line of a window that I drag; bar with the name of the program|cp
+Title bar||retro|The strip at the top of a window with its name and the close button.|top line of a window that I drag; bar with the name of the program|cp
 Status bar||inlinestatus|A thin strip with small facts, such as the time, or the number of words in a document.|line at the top of the phone with battery and time; strip at the bottom with word count|acp
 Web view|iframe|cards|An area in an app or a page that shows another web page.|website inside an app; page within a page|am
 Canvas||threed|An area on which a script draws pictures, such as a graph or a game.|blank area for a drawing made with code; space where a game is drawn|mp
