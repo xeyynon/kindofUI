@@ -1,0 +1,19 @@
+
+<article class="demo" id="formlayout">
+  <div class="stage s-fml">
+    <form novalidate>
+      <div class="sc" tabindex="0" role="region" aria-label="Address form">
+        <fieldset><legend>Where to deliver</legend>
+          <div class="f"><label for="fl-a">Street and house number</label><input id="fl-a" value="14 Lake View Road" autocomplete="off"><p id="fl-ae"></p></div>
+          <div class="two"><div class="f"><label for="fl-p">PIN code</label><input id="fl-p" inputmode="numeric" value="5600" size="6" autocomplete="off"><p id="fl-pe"></p></div><div class="f"><label for="fl-t">Town or city</label><input id="fl-t" value="Bengaluru" autocomplete="off"><p id="fl-te"></p></div></div>
+        </fieldset>
+        <fieldset><legend>Who receives it</legend>
+          <div class="f"><label for="fl-n">Full name</label><input id="fl-n" autocomplete="off"><p id="fl-ne"></p></div>
+          <div class="f"><label for="fl-o">Note for the driver (optional)</label><input id="fl-o" autocomplete="off"></div>
+        </fieldset>
+      </div>
+      <div class="ft"><button>Save address</button><span class="st" role="status"></span></div>
+    </form>
+  </div>
+  <div class="meta"><h3>Form layout</h3><p>One column, from top to bottom, in the order in which people think of the answers. Labels are above the fields, and related questions stand together under a heading. The width of a field shows how long the answer is. Two short fields share a row only when they are one answer, such as a PIN code and its town. The main button starts at the left edge of the fields. Press Save address with the mistakes left in.</p><p class="seen"><b>Based on:</b> GOV.UK Design System on fieldset, text input and buttons</p></div>
+</article>
