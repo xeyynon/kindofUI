@@ -133,7 +133,7 @@ const UA = {
   aisteps: ['Answers that take more than a few seconds, or that people must check', 'Steps that do not match what the system really did, and long logs open by default'],
   regenerate: ['Drafts, titles, pictures and other results that have more than one good version', 'A new version that replaces the text that people edited by hand'],
   aifeedback: ['Answers that a team reads and improves later', 'A thank-you message that promises a change that will not happen'],
-  agentplan: ['Work with several steps in other apps, such as calendars and orders', 'Undo for things that cannot come back, such as messages that people already read'],
+  agentplan: ['Work with several steps in other apps, such as calendars and orders', 'A promise to undo everything, when some things stay done, such as messages that people read'],
   approve: ['Emails, payments, deletions and anything that other people see', 'An approval for every small step, because people stop reading and click yes'],
   ailimits: ['Tools with a message limit, and AI services that can fail', 'A limit that appears only after people type a long message, and errors that blame the user'],
   voice: ['Accessibility, and moments when hands are busy, such as when people drive or cook', 'Noisy places or private information'],
