@@ -35,7 +35,7 @@ function patternMd(p, build) {
 function decisionsMd(d, byId, build) {
   const link = id => id && byId[id] ? ` See [${byId[id].title}](${id}.md).` : '';
   const walk = (n, depth) => { const pad = '   '.repeat(depth);
-    if (!n.question) return `${pad}**Use: ${n.use}.** ${n.why}${link(n.pattern)}\n`;
+    if (!n.question) return `${pad}**Use: ${n.use}.** ${n.why}${link(n.pattern)}${n.other ? ` If you pick ${n.other} instead: ${n.ifYouPickTheOther} Pick ${n.other} if ${n.pickTheOtherIf}` : ''}\n`;
     return `${pad}${n.question}\n` + n.answers.map(a => `${pad}- **${a.label}:** ` + walk(a.then, depth + 1).replace(/^\s+/, '')).join(''); };
   return `# Which should I use?\n\n> ${NOTE}\n\nkindofui build ${build}. Answer the questions in order. Each answer leads to the next question or to a recommendation with the reason. Interactive version: ${SITE}/?tool=which\n\n` +
     d.map(t => `## ${t.title}\n\n${walk(t.start, 0)}`).join('\n');

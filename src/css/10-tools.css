@@ -78,4 +78,25 @@
 .tl-answer .tl-pick:focus{outline:none}
 .tl-crit .tl-src{max-width:80ch}
 .tl-critpre{margin:8px 0 0;padding:12px;border:1px solid var(--line);border-radius:8px;background:var(--bg);font:12px/1.5 var(--mono);white-space:pre-wrap;word-break:break-word}
-
+/* Which should I use?: the guides are a list at the side on wide screens, and a closed list on small ones */
+.tl-which .tl-guides>summary{cursor:pointer;display:grid;gap:2px;list-style:none;padding:10px 40px 10px 12px;border:1px solid var(--line);border-radius:8px;position:relative;margin-bottom:16px}
+.tl-guides>summary::-webkit-details-marker{display:none}
+.tl-guides>summary::after{content:"";position:absolute;right:16px;top:50%;width:7px;height:7px;margin-top:-6px;border:solid var(--muted);border-width:0 1.5px 1.5px 0;transform:rotate(45deg)}
+.tl-guides[open]>summary::after{margin-top:-2px;transform:rotate(225deg)}
+.tl-guides>summary b{font-weight:600}
+.tl-guides>summary span{color:var(--muted);font-size:14px}
+.tl-guides .tl-topics{display:grid;gap:0;margin:0 0 16px;border:1px solid var(--line);border-radius:8px;overflow:hidden}
+.tl-guides .tl-topic{height:auto;padding:8px 12px;border:0;border-top:1px solid var(--line);border-radius:0;background:none;line-height:1.35;white-space:normal}
+.tl-guides .tl-topic:first-child{border-top:0}
+.tl-guides .tl-topic:focus-visible{outline-offset:-3px}
+.tl-guides .tl-topic[aria-pressed="true"]{background:var(--fg);color:var(--bg)}
+.tl-rule{margin:18px 0 0}
+.tl-answer .tl-diff{margin:0 0 10px}
+.tl-answer .tl-loss{margin-top:12px}
+@media (min-width:901px){
+  .tl-which:not([hidden]){display:grid;grid-template-columns:minmax(260px,320px) minmax(0,1fr);gap:0 32px;align-items:start}
+  .tl-which .tl-guides>summary{display:none}
+  .tl-guides .tl-topics{margin:0}
+  .tl-guides .tl-topic{min-height:0}
+  .tl-side{position:sticky;top:88px}
+}

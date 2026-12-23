@@ -149,21 +149,34 @@
           R('Relative choices', null, 'Let people enter or pick dates like "tomorrow" or "1 day before". Show the day of the week if it matters. Source: GOV.UK Design System, Dates pattern.'),
           R('Allow an approximate date', null, 'When people may not know or remember, accept something like "December 2017" instead of an exact day. In GOV.UK Discussion #2375 (2022), one service asked only for a year and added a "This date is approximate" checkbox, which reassured people in tests. Sources: GOV.UK Design System, Dates pattern; Discussion #2375.'))))]
   ];
-  const wh = $('.tl-which', root);
-  wh.innerHTML = '<div class="tl-topics" role="group" aria-label="Pick a question">' + TOPICS.map((t, i) => `<button type="button" class="tl-topic" data-i="${i}" aria-pressed="${!i}">${t[1]}</button>`).join('') + '</div><div class="tl-flow" aria-live="polite"></div>';
-  const flow = $('.tl-flow', wh); let path = [], topic = 0;
+  /* More guides, and for every answer what the other choice costs: src/js/15-guides.js */
+  root._guides(TOPICS, R, N);
+  const wh = $('.tl-which', root), wide = matchMedia('(min-width: 901px)');
+  wh.innerHTML = `<details class="tl-guides"><summary><b></b><span>Choose from ${TOPICS.length} guides</span></summary><div class="tl-topics" role="group" aria-label="Pick a question">` + TOPICS.map((t, i) => `<button type="button" class="tl-topic" data-i="${i}" aria-pressed="${!i}">${t[1]}</button>`).join('') + '</div></details><div class="tl-side"><div class="tl-flow" aria-live="polite"></div><p class="tl-src tl-rule">Each answer names its sources. A line with no source is our advice.</p></div>';
+  const flow = $('.tl-flow', wh), pickList = $('.tl-guides', wh), pickName = $('summary b', wh);
+  const fold = () => { pickList.open = wide.matches; }; wide.addEventListener('change', fold); fold();
+  /* past: the last answer and the replies that led to it, so a changed reply can show what it changed */
+  let path = [], topic = 0, past = null;
+  const walk = () => { let node = TOPICS[topic][2]; const trail = []; path.forEach(i => { trail.push([node.q, node.a[i][0]]); node = node.a[i][1]; }); return { node, trail }; };
+  const before = q => past && past.trail.find(x => x[0] === q);
+  const changes = trail => trail.map(([q, a]) => { const p = before(q); return p && p[1] !== a ? `You changed "${esc(q)}" from ${esc(p[1])} to ${esc(a)}.` : ''; }).filter(Boolean).join(' ');
   const drawWhich = () => {
-    let node = TOPICS[topic][2]; const trail = []; path.forEach(i => { trail.push([node.q, node.a[i][0]]); node = node.a[i][1]; });
-    const done = trail.map(([q, a], i) => `<li><span>${esc(q)}</span> <b>${esc(a)}</b> <button type="button" class="tl-link" data-back="${i}">Change</button></li>`).join('');
+    const { node, trail } = walk(), diff = past && !node.q ? changes(trail) : '', was = node.q && before(node.q); pickName.textContent = TOPICS[topic][1];
+    const done = trail.map(([q, a], i) => `<li><span>${esc(q)}</span> <b>${esc(a)}</b> <button type="button" class="tl-link" data-back="${i}" aria-label="Change your answer: ${esc(q)}">Change</button></li>`).join('');
     flow.innerHTML = (done ? `<ol class="tl-trail">${done}</ol>` : '') + (node.q
-      ? `<p class="tl-q">${esc(node.q)}</p><div class="tl-actions">${node.a.map((x, i) => `<button type="button" class="tl-btn" data-ans="${i}">${esc(x[0])}</button>`).join('')}</div>`
-      : `<div class="tl-answer"><p class="tl-pick"${node.id ? '' : ' tabindex="-1"'}>Use: <b>${esc(node.pick)}</b></p><p>${esc(node.why)}</p><div class="tl-actions">${node.id ? `<a class="tl-btn tl-primary" href="#${node.id}">See ${esc(title(node.id))}</a>` : ''}<button type="button" class="tl-btn" data-back="0">Start over</button></div></div>`);
+      ? `<p class="tl-q">${esc(node.q)}</p>${was ? `<p class="tl-src">Before, you said <b>${esc(was[1])}</b>.</p>` : ''}<div class="tl-actions">${node.a.map((x, i) => `<button type="button" class="tl-btn" data-ans="${i}">${esc(x[0])}</button>`).join('')}</div>`
+      : `<div class="tl-answer"><p class="tl-pick"${node.id ? '' : ' tabindex="-1"'}>Use: <b>${esc(node.pick)}</b></p>${diff ? `<p class="tl-diff">${past.pick === node.pick ? 'The answer is the same as before.' : `Before, the answer was <b>${esc(past.pick)}</b>.`} ${diff}</p>` : ''}<p>${esc(node.why)}</p>${node.alt ? `<p class="tl-loss"><b>If you pick ${esc(node.alt)} instead:</b> ${esc(node.loss)}</p><p class="tl-flip"><b>Pick ${esc(node.alt)} if</b> ${esc(node.when)}</p>` : ''}<div class="tl-actions">${node.id ? `<a class="tl-btn tl-primary" href="#${node.id}">See ${esc(title(node.id))}</a>` : ''}<button type="button" class="tl-btn" data-back="0" data-fresh>Start over</button></div></div>`);
   };
   wh.addEventListener('click', e => {
-    const t = e.target.closest('.tl-topic'); if (t) { topic = +t.dataset.i; path = []; $$('.tl-topic', wh).forEach(b => b.setAttribute('aria-pressed', b === t)); drawWhich(); return; }
+    const t = e.target.closest('.tl-topic'); if (t) { topic = +t.dataset.i; path = []; past = null; $$('.tl-topic', wh).forEach(b => b.setAttribute('aria-pressed', b === t)); drawWhich(); if (!wide.matches && pickList.open) { pickList.open = false; $('summary', pickList).focus(); } return; }
     /* R-05: focus goes to the next question, the answer's card link, or (no card) the answer line, so it never drops to the page */
-    const a = e.target.closest('[data-ans]'); if (a) { path.push(+a.dataset.ans); drawWhich(); const f = $('.tl-flow [data-ans], .tl-answer a, .tl-answer .tl-pick[tabindex]', wh); if (f) f.focus(); return; }
-    const b = e.target.closest('[data-back]'); if (b) { path = path.slice(0, +b.dataset.back); drawWhich(); const f = $('.tl-flow [data-ans]', wh); if (f) f.focus(); }
+    const a = e.target.closest('[data-ans]'); if (a) {
+      path.push(+a.dataset.ans);
+      /* A reply is kept when its question comes up again */
+      for (let w = walk(); w.node.q; w = walk()) { const p = before(w.node.q), i = p ? w.node.a.findIndex(x => x[0] === p[1]) : -1; if (i < 0) break; path.push(i); }
+      drawWhich(); const f = $('.tl-flow [data-ans], .tl-answer a, .tl-answer .tl-pick[tabindex]', wh); if (f) f.focus(); return; }
+    const b = e.target.closest('[data-back]'); if (b) { const w = walk(); if (!w.node.q) past = { pick: w.node.pick, trail: w.trail }; if ('fresh' in b.dataset) past = null;
+      path = path.slice(0, +b.dataset.back); drawWhich(); const f = $('.tl-flow [data-ans]', wh); if (f) f.focus(); }
   });
   drawWhich();
 
