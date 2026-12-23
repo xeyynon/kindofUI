@@ -7,9 +7,9 @@
 
 **Do not just look at screenshots of interfaces. Touch them.**
 
-154 live, clickable, copyable examples of how interfaces are designed, on one page, each with a ready prompt for your AI assistant.
+188 live, clickable, copyable examples of how interfaces are designed, on one page, each with a ready prompt for your AI assistant.
 
-[**Open the live site**](https://kindofui.vercel.app) &nbsp;·&nbsp; [All 154 patterns](#all-154-patterns) &nbsp;·&nbsp; [Why it exists](#why-this-exists) &nbsp;·&nbsp; [What is inside](#what-is-inside) &nbsp;·&nbsp; [Use it from an AI agent](#use-it-from-an-ai-agent) &nbsp;·&nbsp; [Run it](#run-it) &nbsp;·&nbsp; [Add an entry](#add-an-entry)
+[**Open the live site**](https://kindofui.vercel.app) &nbsp;·&nbsp; [All 188 patterns](#all-188-patterns) &nbsp;·&nbsp; [Why it exists](#why-this-exists) &nbsp;·&nbsp; [What is inside](#what-is-inside) &nbsp;·&nbsp; [Use it from an AI agent](#use-it-from-an-ai-agent) &nbsp;·&nbsp; [Run it](#run-it) &nbsp;·&nbsp; [Add an entry](#add-an-entry)
 
 </div>
 
@@ -22,13 +22,13 @@
 
 <br>
 
-## All 154 patterns
+## All 188 patterns
 
 Each link opens one page: the live demo, when to use it, when it hurts, the source, a ready prompt and the code.
 
 <!-- pattern-list:start (made by scripts/pattern-pages.cjs, do not edit by hand) -->
 <details>
-<summary><b>Components and UX patterns</b> (43)</summary>
+<summary><b>Components and UX patterns</b> (61)</summary>
 
 | Pattern | Good for |
 |---|---|
@@ -66,11 +66,29 @@ Each link opens one page: the live demo, when to use it, when it hurts, the sour
 | [Settings page](https://kindofui.vercel.app/patterns/settings) | Preferences people change rarely |
 | [Ratings & reviews](https://kindofui.vercel.app/patterns/ratings) | Product reviews and quick feedback |
 | [Live collaboration](https://kindofui.vercel.app/patterns/collab) | Docs, design tools, whiteboards |
+| [Button](https://kindofui.vercel.app/patterns/button) | One clear action: save, send, pay, delete |
 | [Split button](https://kindofui.vercel.app/patterns/splitbtn) | One main action with a few less common versions of it |
+| [Toolbar](https://kindofui.vercel.app/patterns/toolbar) | Three or more controls that change the same thing |
+| [Link](https://kindofui.vercel.app/patterns/link) | Any move to another page, a file or a part of the page |
+| [Text input](https://kindofui.vercel.app/patterns/textinput) | One short answer: a name, an address, a code |
+| [Textarea](https://kindofui.vercel.app/patterns/textarea) | Messages, reasons and notes of a few sentences |
 | [Number stepper](https://kindofui.vercel.app/patterns/numstep) | Small amounts, such as cart items, guests or copies |
+| [Checkbox](https://kindofui.vercel.app/patterns/checkbox) | Lists where people can choose none, one or many items, and one yes or no in a form |
+| [Radio buttons](https://kindofui.vercel.app/patterns/radio) | One choice from a short list, with all the choices in view |
+| [Switch](https://kindofui.vercel.app/patterns/switch) | Settings that act at once: light, sound, alerts |
+| [Select](https://kindofui.vercel.app/patterns/select) | Settings with a list of medium length and little space |
 | [Range slider](https://kindofui.vercel.app/patterns/rangeslider) | Rough choices with instant results: price, volume, brightness |
-| [Tag input](https://kindofui.vercel.app/patterns/taginput) | Many short values: skills, recipients, labels |
+| [Date picker](https://kindofui.vercel.app/patterns/datepicker) | Appointments, bookings and other days close to today |
 | [Wheel picker](https://kindofui.vercel.app/patterns/wheelpick) | Lists in a known order, by touch: hours, minutes, dates |
+| [File upload](https://kindofui.vercel.app/patterns/fileupload) | Documents and photos that the task cannot do without |
+| [Form layout](https://kindofui.vercel.app/patterns/formlayout) | Any form with more than two or three questions |
+| [Tag and chip](https://kindofui.vercel.app/patterns/tagchip) | Short filters, topics and labels |
+| [Tag input](https://kindofui.vercel.app/patterns/taginput) | Many short values: skills, recipients, labels |
+| [Badge](https://kindofui.vercel.app/patterns/badge) | A status or a count next to the thing that it is about |
+| [Avatar](https://kindofui.vercel.app/patterns/avatar) | Comments, teams and shared documents, where people look for a person |
+| [List and divider](https://kindofui.vercel.app/patterns/list) | Items of one kind that people scan from top to bottom |
+| [Image](https://kindofui.vercel.app/patterns/image) | Pictures that show something that words cannot |
+| [Tree view](https://kindofui.vercel.app/patterns/treeview) | Files, folders and other levels inside levels, for people who use them often |
 | [Product tour](https://kindofui.vercel.app/patterns/tour) | One or two new things that the screen cannot explain by itself |
 | [Backdrop (scrim)](https://kindofui.vercel.app/patterns/scrim) | Dialogs and sheets that need an answer first |
 | [Selection toolbar](https://kindofui.vercel.app/patterns/bubblemenu) | Editors where people format or comment on short parts of text |
@@ -178,31 +196,47 @@ Each link opens one page: the live demo, when to use it, when it hurts, the sour
 </details>
 
 <details>
-<summary><b>AI patterns</b> (5)</summary>
+<summary><b>AI patterns</b> (13)</summary>
 
 | Pattern | Good for |
 |---|---|
 | [Prompt box](https://kindofui.vercel.app/patterns/promptbox) | Any AI chat or generation feature |
+| [Model picker](https://kindofui.vercel.app/patterns/modelpicker) | Tools where speed, detail or privacy change the best choice |
+| [Attachments and context](https://kindofui.vercel.app/patterns/aicontext) | Answers that depend on files, notes or a long chat |
 | [Streaming response](https://kindofui.vercel.app/patterns/streaming) | Long AI answers, so people can start to read at once |
+| [Thinking and steps shown](https://kindofui.vercel.app/patterns/aisteps) | Answers that take more than a few seconds, or that people must check |
+| [Regenerate and refine](https://kindofui.vercel.app/patterns/regenerate) | Drafts, titles, pictures and other results that have more than one good version |
 | [Suggested prompts](https://kindofui.vercel.app/patterns/suggestions) | Empty AI screens and first-time users |
 | [Inline citations](https://kindofui.vercel.app/patterns/citations) | AI answers, research, fact-based content |
+| [Feedback on an answer](https://kindofui.vercel.app/patterns/aifeedback) | Answers that a team reads and improves later |
+| [Agent plan and progress](https://kindofui.vercel.app/patterns/agentplan) | Work with several steps in other apps, such as calendars and orders |
+| [Approve before the AI acts](https://kindofui.vercel.app/patterns/approve) | Emails, payments, deletions and anything that other people see |
+| [Limits and AI errors](https://kindofui.vercel.app/patterns/ailimits) | Tools with a message limit, and AI services that can fail |
 | [Voice & multimodal input](https://kindofui.vercel.app/patterns/voice) | Accessibility, and moments when hands are busy, such as when people drive or cook |
 
 </details>
 
 <details>
-<summary><b>UX laws</b> (10)</summary>
+<summary><b>UX laws</b> (18)</summary>
 
 | Pattern | Good for |
 |---|---|
 | [Fitts's law](https://kindofui.vercel.app/patterns/fitts) | Size and position of primary buttons and touch targets |
 | [Hick's law](https://kindofui.vercel.app/patterns/hick) | Menus, settings, choice-heavy screens |
+| [Choice overload](https://kindofui.vercel.app/patterns/choiceoverload) | Large catalogs with filters, defaults and short lists |
 | [Jakob's law](https://kindofui.vercel.app/patterns/jakob) | Navigation, carts, search, forms |
 | [Miller's law (chunking)](https://kindofui.vercel.app/patterns/miller) | Phone and card numbers, codes, long lists |
+| [Cognitive load](https://kindofui.vercel.app/patterns/cogload) | Checkout, forms and any screen with one clear task |
+| [Serial position effect](https://kindofui.vercel.app/patterns/serialpos) | Order of menu items, lists and steps |
 | [Gestalt principles](https://kindofui.vercel.app/patterns/gestalt) | Groups made with space, color and shared boxes |
 | [Von Restorff effect](https://kindofui.vercel.app/patterns/vonrestorff) | A highlight on the one thing that matters most |
 | [Tesler's law](https://kindofui.vercel.app/patterns/tesler) | Complexity moved into defaults and automation |
+| [Postel's law](https://kindofui.vercel.app/patterns/postel) | Phone, date, card and code fields |
 | [Doherty threshold](https://kindofui.vercel.app/patterns/doherty) | Responses in under 400 ms, or feedback at once |
+| [Goal-gradient effect](https://kindofui.vercel.app/patterns/goalgradient) | Reward cards, profile setup, multi-step tasks with a real reward |
+| [Zeigarnik effect](https://kindofui.vercel.app/patterns/zeigarnik) | Drafts, saved carts and clear ways back to an open task |
+| [Peak-end rule](https://kindofui.vercel.app/patterns/peakend) | The last screen of a task, and the worst step on the way to it |
+| [Parkinson's law](https://kindofui.vercel.app/patterns/parkinson) | Short, clear limits on small tasks, with an easy way to get more time |
 | [Aesthetic-usability effect](https://kindofui.vercel.app/patterns/aesthetic) | More trust and patience through polish |
 | [Nielsen's 10 heuristics](https://kindofui.vercel.app/patterns/nielsen) | Quick heuristic reviews of any interface |
 
@@ -315,7 +349,7 @@ Getting around:
 
 ## The anatomy of an entry
 
-Every one of the 154 follows the same five-part shape:
+Every one of the 188 follows the same five-part shape:
 
 <table>
 <tr>
