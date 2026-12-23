@@ -427,6 +427,12 @@ The rules that keep it working:
 
 <br>
 
+## Licence
+
+[MIT No Attribution (MIT-0)](LICENSE). You can copy, change and sell the code. You do not have to give credit.
+
+The page loads its fonts from Google Fonts and SortableJS from a CDN. They are not in this repository and have their own licences. Product names on the page belong to their owners.
+
 ## Known issues
 
 - Not yet verified in Apple's Safari: `backdrop-filter` on the glass demos. It is declared with the `-webkit-` prefix, and browsers without support get a firmer surface through an `@supports` fallback. The only WebKit available for testing, Playwright on Windows, has no `backdrop-filter`, so the real blur could not be checked there. Everything else renders the same in that WebKit as in Chrome.
