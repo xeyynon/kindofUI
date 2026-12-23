@@ -19,6 +19,22 @@ function summary(t) { let out = ''; for (const s of t.match(/[^.!?]+[.!?]+(\s|$)
 const GOOGLE = { 'Bricolage Grotesque': 'Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800', Figtree: 'Figtree:wght@400;500;600;700', 'JetBrains Mono': 'JetBrains+Mono:wght@400;600', VT323: 'VT323', 'DM Serif Display': 'DM+Serif+Display', Caveat: 'Caveat:wght@500', 'Press Start 2P': 'Press+Start+2P', 'Poiret One': 'Poiret+One' };
 const fontsUrl = css => 'https://fonts.googleapis.com/css2?' + Object.keys(GOOGLE).filter(f => ['Bricolage Grotesque', 'Figtree', 'JetBrains Mono'].includes(f) || css.includes(f)).map(f => 'family=' + GOOGLE[f]).join('&') + '&display=swap';
 
+/* "Try both versions": src/pairs/<id>.js (and .css) holds the A and B versions of one pattern. A page gets the shared runner and its own pair, and only if it has one.
+   A pair is written after the demo, outside .k-demo and the code boxes, so its bad version is never part of the code that people copy. */
+const PD = path.join(ROOT, 'src', 'pairs'), src = f => fs.readFileSync(path.join(PD, f), 'utf8').replace(/\r\n/g, '\n').trimEnd();
+const PAIRS = {}; fs.readdirSync(PD).filter(f => f.endsWith('.js') && f !== 'runner.js').forEach(f => { const id = f.slice(0, -3), js = src(f), css = fs.existsSync(path.join(PD, id + '.css')) ? src(id + '.css') : '';
+  if (!P.some(p => p.id === id)) throw new Error('src/pairs/' + f + ' has no pattern');
+  PAIRS[id] = { js, css, info: new Function(js + '\nreturn PAIR;')() }; });
+const linked = [...(/PAIR_IDS = '([^']*)'/.exec(fs.readFileSync(path.join(ROOT, 'src/js/25-pair-links.js'), 'utf8')) || ['', ''])[1].split(' ')].sort().join(' ');
+if (linked !== Object.keys(PAIRS).sort().join(' ')) throw new Error('PAIR_IDS in src/js/25-pair-links.js does not match the files in src/pairs/');
+const pairHtml = x => `<section class="kp" data-pair aria-labelledby="k-try">
+<h2 class="k-h" id="k-try">Try both versions</h2>
+<p class="kp-task">${esc(x.info.task)}</p>
+<p class="kp-note">Do the task in version A and in version B. ${esc(x.info.count)}</p>
+<div id="kp-box"></div>
+</section>
+`;
+
 /* Page styles. Every name starts with k- so a demo's own classes and custom properties cannot clash with them. */
 const CSS = `:root{--k-bg:#eceff3;--k-surface:#fff;--k-fg:#151821;--k-muted:#596273;--k-line:#d5dae2;--k-field:#6f7888;--k-accent:#3557e0}
 @media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--k-bg:#0e1015;--k-surface:#171a21;--k-fg:#e7e9ee;--k-muted:#9aa3b2;--k-line:#2a2f3a;--k-field:#68717f;--k-accent:#8aa2ff;color-scheme:dark}}
@@ -101,11 +117,12 @@ const COPY = `(() => {
 })();`;
 
 function page(p) {
+  const pair = PAIRS[p.id];
   const url = `${SITE}/patterns/${p.id}`, sec = secs.find(s => s.id === p.section), i = sec.items.indexOf(p);
   const near = Array.from({ length: Math.min(5, sec.items.length - 1) }, (_, k) => sec.items[(i + 1 + k) % sec.items.length]);
   const facts = [['Also called', p.alsoCalled], ['Good for', p.goodFor], ['Watch out', p.watchOut], ['Limits and misuse', p.limits], ['Seen in', p.seenIn], ['Based on', p.basedOn], ['Browser support', p.browserSupport]].filter(f => f[1]);
   return head(`${p.title}: live demo, when to use it and code | kindofui`, summary(p.description), url, p.code.css) +
-    `<style>\n${p.code.css}\n</style>\n</head>\n<body>\n` + top() +
+    `<style>\n${p.code.css}\n</style>\n${pair ? `<style>\n${src('runner.css')}\n${pair.css}\n</style>\n` : ''}</head>\n<body>\n` + top() +
     `<main>
 <p class="k-sec">${esc(p.sectionName)}</p>
 <h1>${esc(p.title)}</h1>
@@ -113,7 +130,7 @@ function page(p) {
 <div class="k-demo" role="group" aria-label="Live demo: ${esc(p.title)}">
 ${p.code.html}
 </div>
-<dl class="k-facts">
+${pair ? pairHtml(pair) : ''}<dl class="k-facts">
 ${facts.map(([k, v]) => `<div><dt>${k}</dt><dd>${esc(stop(v))}</dd></div>`).join('\n')}
 </dl>
 <h2 class="k-h">Prompt for an AI assistant</h2>
@@ -126,7 +143,7 @@ ${near.map(n => `<li><a href="/patterns/${n.id}">${esc(n.title)}</a><span>${esc(
 <footer class="k-foot"><a href="/#${p.id}">See this pattern in the full library</a></footer>
 <div id="k-say" role="status" style="position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)"></div>
 </div>
-${p.code.js ? `<script>\n${p.code.js}\n</script>\n` : ''}<script>
+${p.code.js ? `<script>\n${p.code.js}\n</script>\n` : ''}${pair ? `<script>\n(() => {\n${pair.js}\n${src('runner.js')}\n})();\n</script>\n` : ''}<script>
 ${COPY}
 </script>
 </body>

@@ -1,0 +1,8 @@
+.kp-hd{display:flex;align-items:center;justify-content:space-between;min-height:44px}
+.kp-menu{padding:0 14px;border:1px solid var(--k-field);border-radius:8px;background:var(--k-surface);font-weight:500}
+.kp-app nav{display:flex;margin:8px 0 0;border-bottom:1px solid var(--k-line)}
+.kp-app nav[hidden]{display:none}
+.kp-app nav button{flex:1;padding:0 4px;border:0;border-bottom:2px solid transparent;background:none}
+.kp-app nav [aria-current]{border-color:var(--k-fg);font-weight:600}
+.kp-st .kp-pg{margin-top:20px}
+.kp-st{min-height:230px}

@@ -1,0 +1,7 @@
+.kp-st{min-height:430px}
+.kp-q{border-bottom:1px solid var(--k-line)}
+.kp-q button{display:flex;align-items:center;justify-content:space-between;gap:12px;width:100%;padding:8px 0;border:0;background:none;text-align:left;font-weight:500}
+.kp-q svg{flex:none}
+.kp-q [aria-expanded="true"] svg{transform:rotate(180deg)}
+.kp-st .kp-q p{padding:0 0 14px;color:var(--k-muted)}
+.kp-st .kp-q p[hidden]{display:none}

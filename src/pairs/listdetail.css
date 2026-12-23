@@ -1,0 +1,11 @@
+.kp-st{height:352px;padding:0;overflow:hidden}
+.kp-hd{display:flex;align-items:center;height:50px;padding:0 16px;border-bottom:1px solid var(--k-line)}
+.kp-hd button{margin-left:-8px;padding:0 8px;border:0;background:none;font-weight:500}
+.kp-ml{height:300px;overflow:auto}
+.kp-ml button{display:block;width:100%;height:60px;padding:6px 16px;border:0;border-bottom:1px solid var(--k-line);background:none;text-align:left}
+.kp-ml b,.kp-ml span{display:block;overflow:hidden;white-space:nowrap;text-overflow:ellipsis;line-height:1.5}
+.kp-ml b{font-weight:600}
+.kp-ml span{color:var(--k-muted);font-size:14px}
+.kp-st .kp-ml button:focus-visible{outline-offset:-2px}
+.kp-dt{padding:16px}
+.kp-st .kp-dt .kp-sub{margin:2px 0 14px}

@@ -36,7 +36,7 @@ if (Srt) $$('.s-kb .cards').forEach(el => new Srt(el, { group: 'kb', animation: 
 
 // pricing monthly/yearly
 (() => { const b = $$('.s-price .bill button');
-  b.forEach(x => x.addEventListener('click', () => { b.forEach(y => y.classList.toggle('on', y === x)); $$('.s-price strong').forEach(s => s.textContent = s.dataset[x.dataset.b]); }));
+  b.forEach(x => x.addEventListener('click', () => { b.forEach(y => y.classList.toggle('on', y === x)); $$('.s-price [data-m]').forEach(s => s.textContent = s.dataset[x.dataset.b]); }));
 })();
 
 // parallax
