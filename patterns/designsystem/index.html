@@ -1,0 +1,167 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script>try{var kt=localStorage.getItem("kui-theme");if(kt==="light"||kt==="dark")document.documentElement.setAttribute("data-theme",kt)}catch(e){}</script>
+<script>window.va=window.va||function(){(window.vaq=window.vaq||[]).push(arguments)};</script>
+<script defer src="/_vercel/insights/script.js"></script>
+<title>Design systems: live demo, when to use it and code | kindofui</title>
+<meta name="description" content="A design system is a shared library of tokens (colors, type, spacing) and components. It makes every screen look and behave the same.">
+<link rel="canonical" href="https://kindofui.vercel.app/patterns/designsystem">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="kindofui">
+<meta property="og:title" content="Design systems: live demo, when to use it and code | kindofui">
+<meta property="og:description" content="A design system is a shared library of tokens (colors, type, spacing) and components. It makes every screen look and behave the same.">
+<meta property="og:url" content="https://kindofui.vercel.app/patterns/designsystem">
+<meta property="og:image" content="https://kindofui.vercel.app/docs/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" type="image/png" href="/patterns/icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&amp;family=Figtree:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@400;600&amp;display=swap">
+<style>
+:root{--k-bg:#eceff3;--k-surface:#fff;--k-fg:#151821;--k-muted:#596273;--k-line:#d5dae2;--k-field:#6f7888;--k-accent:#3557e0}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--k-bg:#0e1015;--k-surface:#171a21;--k-fg:#e7e9ee;--k-muted:#9aa3b2;--k-line:#2a2f3a;--k-field:#68717f;--k-accent:#8aa2ff;color-scheme:dark}}
+:root[data-theme="dark"]{--k-bg:#0e1015;--k-surface:#171a21;--k-fg:#e7e9ee;--k-muted:#9aa3b2;--k-line:#2a2f3a;--k-field:#68717f;--k-accent:#8aa2ff;color-scheme:dark}
+body{margin:0;background:var(--k-bg);color:var(--k-fg);font:400 16px/1.6 Figtree,system-ui,sans-serif}
+.k-page{max-width:760px;margin:0 auto;padding:0 max(16px,env(safe-area-inset-right,0px)) 64px max(16px,env(safe-area-inset-left,0px))}
+.k-page.k-wide{max-width:1240px}
+.k-top{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:4px 20px;min-height:68px;border-bottom:1px solid var(--k-line);margin-bottom:32px}
+.k-brand{font:700 25px/1.2 "Bricolage Grotesque",system-ui,sans-serif;color:var(--k-fg);text-decoration:none}
+.k-top nav{display:flex;gap:20px}
+.k-top a,.k-links a{display:inline-flex;align-items:center;min-height:44px}
+.k-page a{color:var(--k-fg);text-underline-offset:3px}
+.k-top nav a{font-size:14px;font-weight:500;text-decoration:none}
+.k-page a:hover{text-decoration:underline}
+.k-page a:focus-visible,.k-btn:focus-visible,.k-code pre:focus-visible{outline:2px solid var(--k-accent);outline-offset:2px}
+.k-sec{margin:0 0 4px;font-size:14px;color:var(--k-muted)}
+.k-page h1{margin:0 0 12px;font:700 39px/1.12 "Bricolage Grotesque",system-ui,sans-serif;letter-spacing:-.02em;overflow-wrap:anywhere}
+.k-page h2.k-h{margin:40px 0 12px;font:700 25px/1.15 "Bricolage Grotesque",system-ui,sans-serif;letter-spacing:-.01em}
+.k-lead{margin:0 0 24px;font-size:20px;line-height:1.5}
+.k-demo{border:1px solid var(--k-line);border-radius:14px;overflow:hidden;background:var(--k-surface)}
+.k-facts{margin:24px 0 0}
+.k-facts div{padding:12px 0;border-bottom:1px solid var(--k-line)}
+.k-facts dt{font-weight:600}
+.k-facts dd{margin:0;color:var(--k-muted)}
+.k-code{margin:0 0 20px}
+.k-ch{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:8px}
+.k-ch h3{margin:0;font:600 16px/1.4 Figtree,system-ui,sans-serif}
+.k-code pre{margin:0;max-height:360px;overflow:auto;padding:14px;border:1px solid var(--k-line);border-radius:10px;background:var(--k-surface);color:var(--k-fg);font:13px/1.55 "JetBrains Mono",ui-monospace,monospace;tab-size:2}
+.k-code pre.k-wrap{white-space:pre-wrap;overflow-wrap:anywhere}
+.k-btn{min-height:36px;padding:0 12px;border:1px solid var(--k-line);border-radius:10px;background:var(--k-surface);color:var(--k-fg);font:500 14px/1.2 Figtree,system-ui,sans-serif;cursor:pointer}
+.k-btn:hover{border-color:var(--k-field)}
+.k-links{list-style:none;margin:0;padding:0}
+.k-links li{border-bottom:1px solid var(--k-line);padding:4px 0 10px}
+.k-links span{display:block;font-size:14px;color:var(--k-muted)}
+.k-wide .k-links{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,340px),1fr));gap:0 32px}
+.k-foot{margin-top:48px;font-size:14px;color:var(--k-muted)}
+@media (max-width:640px){.k-page h1{font-size:31px}.k-lead{font-size:16px}}
+@media (pointer:coarse){.k-btn{min-height:44px}}
+@media (prefers-reduced-motion:reduce){.k-demo *,.k-demo *::before,.k-demo *::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}}
+</style>
+<style>
+:root { --display: "Bricolage Grotesque",system-ui,sans-serif; --body: "Figtree",system-ui,sans-serif; --mono: "JetBrains Mono",ui-monospace,monospace; }
+/* fonts used (all on Google Fonts): Bricolage Grotesque, Figtree, JetBrains Mono */
+/* base styles the site gives every demo (scoped to this demo) */
+.s-ds, .s-ds *, .s-ds *::before, .s-ds *::after { box-sizing: border-box; }
+.s-ds { position: relative; height: 290px; border-bottom: 1px solid transparent; overflow: hidden; font: 15px/1.55 system-ui, sans-serif; color: #1f2430; color-scheme: light; }
+.s-ds button { font: inherit; cursor: pointer; }
+.s-ds { background: #fff; color: #1f2430; padding: 14px 16px; display: grid; gap: 12px; align-content: start; font-size: 12px; }
+.s-ds .lbl { font: 10px var(--mono); color: #888; text-transform: uppercase; letter-spacing: .08em; margin-bottom: 4px; }
+.s-ds .sw { display: flex; gap: 6px; }
+.s-ds .sw div { flex: 1; height: 34px; border-radius: 6px; display: flex; align-items: flex-end; padding: 3px 5px; font: 9px var(--mono); color: #fff; }
+.s-ds .type { display: flex; align-items: baseline; gap: 12px; flex-wrap: wrap; }
+.s-ds .btns { display: flex; gap: 6px; flex-wrap: wrap; }
+.s-ds .btns button { border-radius: 6px; padding: 6px 12px; font-size: 12px; font-weight: 600; border: 1px solid #3557e0; }
+.s-ds .p { background: #3557e0; color: #fff; }
+.s-ds .s { background: #fff; color: #3557e0; }
+.s-ds .gh { background: none; border-color: transparent!important; color: #3557e0; }
+.s-ds .dn { background: #dc2626; border-color: #dc2626!important; color: #fff; }
+</style>
+</head>
+<body>
+<div class="k-page">
+<header class="k-top"><a class="k-brand" href="/">kindofui</a><nav aria-label="Site"><a href="/patterns/">All patterns</a><a href="https://github.com/xeyynon/kindofUI">GitHub</a></nav></header>
+<main>
+<p class="k-sec">Process and methods</p>
+<h1>Design systems</h1>
+<p class="k-lead">A design system is a shared library of tokens (colors, type, spacing) and components. It makes every screen look and behave the same.</p>
+<div class="k-demo" role="group" aria-label="Live demo: Design systems">
+<div class="stage s-ds">
+    <div><div class="lbl">Color tokens</div><div class="sw"><div style="background:#3557e0">primary</div><div style="background:#1f2430">ink</div><div style="background:#16a34a">success</div><div style="background:#f59e0b">warning</div><div style="background:#dc2626">danger</div></div></div>
+    <div><div class="lbl">Type scale</div><div class="type"><span style="font:800 26px var(--display)">H1</span><span style="font:700 20px var(--display)">H2</span><span style="font:600 16px var(--body)">H3</span><span>Body 14</span><span style="font-size:11px;color:#777">Caption 11</span></div></div>
+    <div><div class="lbl">Buttons</div><div class="btns"><button class="p">Primary</button><button class="s">Secondary</button><button class="gh">Ghost</button><button class="dn">Danger</button></div></div>
+  </div>
+
+</div>
+<dl class="k-facts">
+<div><dt>Good for</dt><dd>Teams and products with many screens.</dd></div>
+<div><dt>Watch out</dt><dd>Tiny one-off sites where it is overkill.</dd></div>
+<div><dt>Seen in</dt><dd>Material (Google), Apple HIG, Carbon (IBM), Ant Design, Atlassian.</dd></div>
+<div><dt>Browser support</dt><dd>Works in all major browsers (Baseline Widely available). Browsers support every web feature that the site found in this code.</dd></div>
+</dl>
+<h2 class="k-h">Prompt for an AI assistant</h2>
+<div class="k-code"><div class="k-ch"><h3>Prompt</h3><button type="button" class="k-btn" data-k-copy aria-label="Copy Prompt">Copy</button></div><pre tabindex="0" role="region" aria-label="Prompt" class="k-wrap"><code>Help me use Design systems on my project.
+
+What it is: A design system is a shared library of tokens (colors, type, spacing) and components. It makes every screen look and behave the same.
+Good for: Teams and products with many screens.
+Watch out: Tiny one-off sites where it is overkill.
+Seen in: Material (Google), Apple HIG, Carbon (IBM), Ant Design, Atlassian
+Browser support: Works in all major browsers (Baseline Widely available). Browsers support every web feature that the site found in this code.
+
+Steps:
+1. Ask me the few questions you need about my product and users first.
+2. Explain the method to me step by step for my case, not in general.
+3. Make the outputs of the method (for example notes, a table or a checklist) in plain text I can share.
+4. Tell me what to do next and how I can know that it worked.
+
+The kindofui code below is a small working demo of the method.</code></pre></div>
+<h2 class="k-h">Code</h2>
+<div class="k-code"><div class="k-ch"><h3>HTML</h3><button type="button" class="k-btn" data-k-copy aria-label="Copy HTML">Copy</button></div><pre tabindex="0" role="region" aria-label="HTML"><code>&lt;div class=&quot;stage s-ds&quot;&gt;
+    &lt;div&gt;&lt;div class=&quot;lbl&quot;&gt;Color tokens&lt;/div&gt;&lt;div class=&quot;sw&quot;&gt;&lt;div style=&quot;background:#3557e0&quot;&gt;primary&lt;/div&gt;&lt;div style=&quot;background:#1f2430&quot;&gt;ink&lt;/div&gt;&lt;div style=&quot;background:#16a34a&quot;&gt;success&lt;/div&gt;&lt;div style=&quot;background:#f59e0b&quot;&gt;warning&lt;/div&gt;&lt;div style=&quot;background:#dc2626&quot;&gt;danger&lt;/div&gt;&lt;/div&gt;&lt;/div&gt;
+    &lt;div&gt;&lt;div class=&quot;lbl&quot;&gt;Type scale&lt;/div&gt;&lt;div class=&quot;type&quot;&gt;&lt;span style=&quot;font:800 26px var(--display)&quot;&gt;H1&lt;/span&gt;&lt;span style=&quot;font:700 20px var(--display)&quot;&gt;H2&lt;/span&gt;&lt;span style=&quot;font:600 16px var(--body)&quot;&gt;H3&lt;/span&gt;&lt;span&gt;Body 14&lt;/span&gt;&lt;span style=&quot;font-size:11px;color:#777&quot;&gt;Caption 11&lt;/span&gt;&lt;/div&gt;&lt;/div&gt;
+    &lt;div&gt;&lt;div class=&quot;lbl&quot;&gt;Buttons&lt;/div&gt;&lt;div class=&quot;btns&quot;&gt;&lt;button class=&quot;p&quot;&gt;Primary&lt;/button&gt;&lt;button class=&quot;s&quot;&gt;Secondary&lt;/button&gt;&lt;button class=&quot;gh&quot;&gt;Ghost&lt;/button&gt;&lt;button class=&quot;dn&quot;&gt;Danger&lt;/button&gt;&lt;/div&gt;&lt;/div&gt;
+  &lt;/div&gt;</code></pre></div>
+<div class="k-code"><div class="k-ch"><h3>CSS</h3><button type="button" class="k-btn" data-k-copy aria-label="Copy CSS">Copy</button></div><pre tabindex="0" role="region" aria-label="CSS"><code>:root { --display: &quot;Bricolage Grotesque&quot;,system-ui,sans-serif; --body: &quot;Figtree&quot;,system-ui,sans-serif; --mono: &quot;JetBrains Mono&quot;,ui-monospace,monospace; }
+/* fonts used (all on Google Fonts): Bricolage Grotesque, Figtree, JetBrains Mono */
+/* base styles the site gives every demo (scoped to this demo) */
+.s-ds, .s-ds *, .s-ds *::before, .s-ds *::after { box-sizing: border-box; }
+.s-ds { position: relative; height: 290px; border-bottom: 1px solid transparent; overflow: hidden; font: 15px/1.55 system-ui, sans-serif; color: #1f2430; color-scheme: light; }
+.s-ds button { font: inherit; cursor: pointer; }
+.s-ds { background: #fff; color: #1f2430; padding: 14px 16px; display: grid; gap: 12px; align-content: start; font-size: 12px; }
+.s-ds .lbl { font: 10px var(--mono); color: #888; text-transform: uppercase; letter-spacing: .08em; margin-bottom: 4px; }
+.s-ds .sw { display: flex; gap: 6px; }
+.s-ds .sw div { flex: 1; height: 34px; border-radius: 6px; display: flex; align-items: flex-end; padding: 3px 5px; font: 9px var(--mono); color: #fff; }
+.s-ds .type { display: flex; align-items: baseline; gap: 12px; flex-wrap: wrap; }
+.s-ds .btns { display: flex; gap: 6px; flex-wrap: wrap; }
+.s-ds .btns button { border-radius: 6px; padding: 6px 12px; font-size: 12px; font-weight: 600; border: 1px solid #3557e0; }
+.s-ds .p { background: #3557e0; color: #fff; }
+.s-ds .s { background: #fff; color: #3557e0; }
+.s-ds .gh { background: none; border-color: transparent!important; color: #3557e0; }
+.s-ds .dn { background: #dc2626; border-color: #dc2626!important; color: #fff; }</code></pre></div>
+<h2 class="k-h">More in Process and methods</h2>
+<ul class="k-links">
+<li><a href="/patterns/atomic">Atomic design</a><span>Build UIs from the smallest parts upward. Atoms (a button) make molecules (a search field), and molecules make organisms (a header).</span></li>
+<li><a href="/patterns/hcd">Human-centered design process</a><span>Start from real users, not assumptions. Research the users, define the problem, explore ideas, prototype and test with people.</span></li>
+<li><a href="/patterns/hci">HCI: Human-Computer Interaction</a><span>HCI studies how people perceive, think and act when they use computers.</span></li>
+<li><a href="/patterns/persona">User persona</a><span>A persona is a short profile of a typical user, with goals, frustrations and context. The team builds it from research.</span></li>
+<li><a href="/patterns/journey">Customer journey map</a><span>A journey map shows the stages a person goes through. For each stage, it shows what they do and feel, where it hurts, and ideas to fix it.</span></li>
+</ul>
+</main>
+<footer class="k-foot"><a href="/#designsystem">See this pattern in the full library</a></footer>
+<div id="k-say" role="status" style="position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)"></div>
+</div>
+<script>
+(() => {
+  const say = document.getElementById('k-say');
+  document.querySelectorAll('[data-k-copy]').forEach(b => b.addEventListener('click', async () => {
+    const pre = b.closest('.k-code').querySelector('pre'); let ok = true;
+    try { await navigator.clipboard.writeText(pre.textContent); } catch (_) { ok = false; const r = document.createRange(); r.selectNodeContents(pre); const s = getSelection(); s.removeAllRanges(); s.addRange(r); }
+    b.textContent = ok ? 'Copied' : 'Press Ctrl+C'; say.textContent = ok ? 'Copied' : 'The text is selected. Press Ctrl+C to copy it.';
+    setTimeout(() => { b.textContent = 'Copy'; say.textContent = ''; }, 2000);
+  }));
+})();
+</script>
+</body>
+</html>

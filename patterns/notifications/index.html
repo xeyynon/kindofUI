@@ -1,0 +1,207 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script>try{var kt=localStorage.getItem("kui-theme");if(kt==="light"||kt==="dark")document.documentElement.setAttribute("data-theme",kt)}catch(e){}</script>
+<script>window.va=window.va||function(){(window.vaq=window.vaq||[]).push(arguments)};</script>
+<script defer src="/_vercel/insights/script.js"></script>
+<title>Notification center: live demo, when to use it and code | kindofui</title>
+<meta name="description" content="A bell with an unread count opens a panel of recent activity. Unread items have a tint and a dot.">
+<link rel="canonical" href="https://kindofui.vercel.app/patterns/notifications">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="kindofui">
+<meta property="og:title" content="Notification center: live demo, when to use it and code | kindofui">
+<meta property="og:description" content="A bell with an unread count opens a panel of recent activity. Unread items have a tint and a dot.">
+<meta property="og:url" content="https://kindofui.vercel.app/patterns/notifications">
+<meta property="og:image" content="https://kindofui.vercel.app/docs/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" type="image/png" href="/patterns/icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&amp;family=Figtree:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@400;600&amp;display=swap">
+<style>
+:root{--k-bg:#eceff3;--k-surface:#fff;--k-fg:#151821;--k-muted:#596273;--k-line:#d5dae2;--k-field:#6f7888;--k-accent:#3557e0}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--k-bg:#0e1015;--k-surface:#171a21;--k-fg:#e7e9ee;--k-muted:#9aa3b2;--k-line:#2a2f3a;--k-field:#68717f;--k-accent:#8aa2ff;color-scheme:dark}}
+:root[data-theme="dark"]{--k-bg:#0e1015;--k-surface:#171a21;--k-fg:#e7e9ee;--k-muted:#9aa3b2;--k-line:#2a2f3a;--k-field:#68717f;--k-accent:#8aa2ff;color-scheme:dark}
+body{margin:0;background:var(--k-bg);color:var(--k-fg);font:400 16px/1.6 Figtree,system-ui,sans-serif}
+.k-page{max-width:760px;margin:0 auto;padding:0 max(16px,env(safe-area-inset-right,0px)) 64px max(16px,env(safe-area-inset-left,0px))}
+.k-page.k-wide{max-width:1240px}
+.k-top{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:4px 20px;min-height:68px;border-bottom:1px solid var(--k-line);margin-bottom:32px}
+.k-brand{font:700 25px/1.2 "Bricolage Grotesque",system-ui,sans-serif;color:var(--k-fg);text-decoration:none}
+.k-top nav{display:flex;gap:20px}
+.k-top a,.k-links a{display:inline-flex;align-items:center;min-height:44px}
+.k-page a{color:var(--k-fg);text-underline-offset:3px}
+.k-top nav a{font-size:14px;font-weight:500;text-decoration:none}
+.k-page a:hover{text-decoration:underline}
+.k-page a:focus-visible,.k-btn:focus-visible,.k-code pre:focus-visible{outline:2px solid var(--k-accent);outline-offset:2px}
+.k-sec{margin:0 0 4px;font-size:14px;color:var(--k-muted)}
+.k-page h1{margin:0 0 12px;font:700 39px/1.12 "Bricolage Grotesque",system-ui,sans-serif;letter-spacing:-.02em;overflow-wrap:anywhere}
+.k-page h2.k-h{margin:40px 0 12px;font:700 25px/1.15 "Bricolage Grotesque",system-ui,sans-serif;letter-spacing:-.01em}
+.k-lead{margin:0 0 24px;font-size:20px;line-height:1.5}
+.k-demo{border:1px solid var(--k-line);border-radius:14px;overflow:hidden;background:var(--k-surface)}
+.k-facts{margin:24px 0 0}
+.k-facts div{padding:12px 0;border-bottom:1px solid var(--k-line)}
+.k-facts dt{font-weight:600}
+.k-facts dd{margin:0;color:var(--k-muted)}
+.k-code{margin:0 0 20px}
+.k-ch{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:8px}
+.k-ch h3{margin:0;font:600 16px/1.4 Figtree,system-ui,sans-serif}
+.k-code pre{margin:0;max-height:360px;overflow:auto;padding:14px;border:1px solid var(--k-line);border-radius:10px;background:var(--k-surface);color:var(--k-fg);font:13px/1.55 "JetBrains Mono",ui-monospace,monospace;tab-size:2}
+.k-code pre.k-wrap{white-space:pre-wrap;overflow-wrap:anywhere}
+.k-btn{min-height:36px;padding:0 12px;border:1px solid var(--k-line);border-radius:10px;background:var(--k-surface);color:var(--k-fg);font:500 14px/1.2 Figtree,system-ui,sans-serif;cursor:pointer}
+.k-btn:hover{border-color:var(--k-field)}
+.k-links{list-style:none;margin:0;padding:0}
+.k-links li{border-bottom:1px solid var(--k-line);padding:4px 0 10px}
+.k-links span{display:block;font-size:14px;color:var(--k-muted)}
+.k-wide .k-links{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,340px),1fr));gap:0 32px}
+.k-foot{margin-top:48px;font-size:14px;color:var(--k-muted)}
+@media (max-width:640px){.k-page h1{font-size:31px}.k-lead{font-size:16px}}
+@media (pointer:coarse){.k-btn{min-height:44px}}
+@media (prefers-reduced-motion:reduce){.k-demo *,.k-demo *::before,.k-demo *::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}}
+</style>
+<style>
+:root { --body: "Figtree",system-ui,sans-serif; }
+/* fonts used (all on Google Fonts): Figtree */
+/* base styles the site gives every demo (scoped to this demo) */
+.s-ntf, .s-ntf *, .s-ntf *::before, .s-ntf *::after { box-sizing: border-box; }
+.s-ntf { position: relative; height: 290px; border-bottom: 1px solid transparent; overflow: hidden; font: 15px/1.55 system-ui, sans-serif; color: #1f2430; color-scheme: light; }
+.s-ntf button { font: inherit; cursor: pointer; }
+.s-ntf { background: #f3f4f7; color: #1f2430; font-size: 12px; }
+.s-ntf .tb { background: #fff; display: flex; justify-content: space-between; align-items: center; padding: 8px 14px; border-bottom: 1px solid #e5e7eb; }
+.s-ntf .bell { position: relative; border: 0; background: none; padding: 4px; color: #1f2430; display: grid; }
+.s-ntf .bdg { position: absolute; top: -2px; right: -4px; background: #dc2626; color: #fff; font: 700 9px var(--body); min-width: 16px; height: 16px; border-radius: 8px; display: grid; place-items: center; padding: 0 3px; }
+.s-ntf .pnl { position: absolute; right: 10px; top: 46px; width: min(280px,calc(100% - 20px)); background: #fff; border: 1px solid #e5e7eb; border-radius: 10px; box-shadow: 0 14px 30px rgba(0,0,0,.12); overflow: hidden; }
+.s-ntf .ph { display: flex; justify-content: space-between; align-items: center; padding: 9px 12px; border-bottom: 1px solid #eee; }
+.s-ntf .ph button { border: 0; background: none; color: #3557e0; font-size: 11px; font-weight: 600; }
+.s-ntf .nt { display: flex; gap: 8px; padding: 8px 12px; position: relative; border-bottom: 1px solid #f4f5f7; }
+.s-ntf .nt.un { background: #f5f7ff; }
+.s-ntf .nt.un::after { content: ""; position: absolute; right: 12px; top: 14px; width: 7px; height: 7px; border-radius: 50%; background: #3557e0; }
+.s-ntf .nt i { width: 26px; height: 26px; border-radius: 50%; flex: none; color: #fff; font: 700 9px var(--body); font-style: normal; display: grid; place-items: center; }
+.s-ntf .nt span { display: grid; padding-right: 14px; }
+.s-ntf small { color: #888; font-size: 10px; }
+
+</style>
+</head>
+<body>
+<div class="k-page">
+<header class="k-top"><a class="k-brand" href="/">kindofui</a><nav aria-label="Site"><a href="/patterns/">All patterns</a><a href="https://github.com/xeyynon/kindofUI">GitHub</a></nav></header>
+<main>
+<p class="k-sec">Components and UX patterns</p>
+<h1>Notification center</h1>
+<p class="k-lead">A bell with an unread count opens a panel of recent activity. Unread items have a tint and a dot.</p>
+<div class="k-demo" role="group" aria-label="Live demo: Notification center">
+<div class="stage s-ntf">
+    <div class="tb"><b>Workspace</b><button class="bell" id="ntf-b" aria-expanded="true" aria-label="Notifications, 3 unread"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M6 16V11a6 6 0 0 1 12 0v5l2 2H4z"></path><path d="M10 20a2 2 0 0 0 4 0"></path></svg><span class="bdg" id="ntf-c">3</span></button></div>
+    <div class="pnl" id="ntf-p">
+      <div class="ph"><b>Notifications</b><button id="ntf-r">Mark all as read</button></div>
+      <div class="nt un"><i style="background:#f59e0b">AK</i><span><span><b>Ananya</b> commented on <b>Pricing page</b></span><small>2 min ago</small></span></div>
+      <div class="nt un"><i style="background:#10b981">RS</i><span><span><b>Rohan</b> assigned you <b>Fix login timeout</b></span><small>18 min ago</small></span></div>
+      <div class="nt un"><i style="background:#8b5cf6">ZK</i><span><span><b>Zoya</b> mentioned you in <b># design</b></span><small>1 hr ago</small></span></div>
+      <div class="nt"><i style="background:#64748b">KS</i><span><span><b>Kabir</b> shared <b>Q4 plan</b></span><small>Yesterday</small></span></div>
+    </div>
+  </div>
+
+</div>
+<dl class="k-facts">
+<div><dt>Good for</dt><dd>Updates people need to act on.</dd></div>
+<div><dt>Watch out</dt><dd>Marketing noise, and alerts during quiet hours.</dd></div>
+<div><dt>Seen in</dt><dd>GitHub, LinkedIn, Slack, Figma.</dd></div>
+<div><dt>Browser support</dt><dd>Works in all major browsers (Baseline Widely available). Browsers support every web feature that the site found in this code.</dd></div>
+</dl>
+<h2 class="k-h">Prompt for an AI assistant</h2>
+<div class="k-code"><div class="k-ch"><h3>Prompt</h3><button type="button" class="k-btn" data-k-copy aria-label="Copy Prompt">Copy</button></div><pre tabindex="0" role="region" aria-label="Prompt" class="k-wrap"><code>Build this UI pattern for my app: Notification center.
+
+What it is: A bell with an unread count opens a panel of recent activity. Unread items have a tint and a dot.
+Good for: Updates people need to act on.
+Watch out: Marketing noise, and alerts during quiet hours.
+Seen in: GitHub, LinkedIn, Slack, Figma
+Browser support: Works in all major browsers (Baseline Widely available). Browsers support every web feature that the site found in this code.
+
+Requirements:
+1. Match my existing stack, components and design tokens. If I have none, use semantic HTML, CSS and a little vanilla JavaScript.
+2. Every control must work with the keyboard and show a visible focus ring.
+3. Keep text contrast at WCAG AA or better (4.5:1 for body text, 3:1 for large text and icons).
+4. Respect prefers-reduced-motion. Keep any motion calm and short.
+5. Make it work from 320px wide to large desktops, with no sideways scroll.
+6. Use realistic content instead of lorem ipsum. Do not add features that I did not ask for.
+7. Target browsers: use web features that are Baseline Widely available. If you use newer ones (see Browser support), add a fallback.
+
+Use the kindofui reference code below for the look and behaviour. Adapt it to my project. Do not paste it as is.</code></pre></div>
+<h2 class="k-h">Code</h2>
+<div class="k-code"><div class="k-ch"><h3>HTML</h3><button type="button" class="k-btn" data-k-copy aria-label="Copy HTML">Copy</button></div><pre tabindex="0" role="region" aria-label="HTML"><code>&lt;div class=&quot;stage s-ntf&quot;&gt;
+    &lt;div class=&quot;tb&quot;&gt;&lt;b&gt;Workspace&lt;/b&gt;&lt;button class=&quot;bell&quot; id=&quot;ntf-b&quot; aria-expanded=&quot;true&quot; aria-label=&quot;Notifications, 3 unread&quot;&gt;&lt;svg viewBox=&quot;0 0 24 24&quot; width=&quot;20&quot; height=&quot;20&quot; fill=&quot;none&quot; stroke=&quot;currentColor&quot; stroke-width=&quot;2&quot; aria-hidden=&quot;true&quot;&gt;&lt;path d=&quot;M6 16V11a6 6 0 0 1 12 0v5l2 2H4z&quot;&gt;&lt;/path&gt;&lt;path d=&quot;M10 20a2 2 0 0 0 4 0&quot;&gt;&lt;/path&gt;&lt;/svg&gt;&lt;span class=&quot;bdg&quot; id=&quot;ntf-c&quot;&gt;3&lt;/span&gt;&lt;/button&gt;&lt;/div&gt;
+    &lt;div class=&quot;pnl&quot; id=&quot;ntf-p&quot;&gt;
+      &lt;div class=&quot;ph&quot;&gt;&lt;b&gt;Notifications&lt;/b&gt;&lt;button id=&quot;ntf-r&quot;&gt;Mark all as read&lt;/button&gt;&lt;/div&gt;
+      &lt;div class=&quot;nt un&quot;&gt;&lt;i style=&quot;background:#f59e0b&quot;&gt;AK&lt;/i&gt;&lt;span&gt;&lt;span&gt;&lt;b&gt;Ananya&lt;/b&gt; commented on &lt;b&gt;Pricing page&lt;/b&gt;&lt;/span&gt;&lt;small&gt;2 min ago&lt;/small&gt;&lt;/span&gt;&lt;/div&gt;
+      &lt;div class=&quot;nt un&quot;&gt;&lt;i style=&quot;background:#10b981&quot;&gt;RS&lt;/i&gt;&lt;span&gt;&lt;span&gt;&lt;b&gt;Rohan&lt;/b&gt; assigned you &lt;b&gt;Fix login timeout&lt;/b&gt;&lt;/span&gt;&lt;small&gt;18 min ago&lt;/small&gt;&lt;/span&gt;&lt;/div&gt;
+      &lt;div class=&quot;nt un&quot;&gt;&lt;i style=&quot;background:#8b5cf6&quot;&gt;ZK&lt;/i&gt;&lt;span&gt;&lt;span&gt;&lt;b&gt;Zoya&lt;/b&gt; mentioned you in &lt;b&gt;# design&lt;/b&gt;&lt;/span&gt;&lt;small&gt;1 hr ago&lt;/small&gt;&lt;/span&gt;&lt;/div&gt;
+      &lt;div class=&quot;nt&quot;&gt;&lt;i style=&quot;background:#64748b&quot;&gt;KS&lt;/i&gt;&lt;span&gt;&lt;span&gt;&lt;b&gt;Kabir&lt;/b&gt; shared &lt;b&gt;Q4 plan&lt;/b&gt;&lt;/span&gt;&lt;small&gt;Yesterday&lt;/small&gt;&lt;/span&gt;&lt;/div&gt;
+    &lt;/div&gt;
+  &lt;/div&gt;</code></pre></div>
+<div class="k-code"><div class="k-ch"><h3>CSS</h3><button type="button" class="k-btn" data-k-copy aria-label="Copy CSS">Copy</button></div><pre tabindex="0" role="region" aria-label="CSS"><code>:root { --body: &quot;Figtree&quot;,system-ui,sans-serif; }
+/* fonts used (all on Google Fonts): Figtree */
+/* base styles the site gives every demo (scoped to this demo) */
+.s-ntf, .s-ntf *, .s-ntf *::before, .s-ntf *::after { box-sizing: border-box; }
+.s-ntf { position: relative; height: 290px; border-bottom: 1px solid transparent; overflow: hidden; font: 15px/1.55 system-ui, sans-serif; color: #1f2430; color-scheme: light; }
+.s-ntf button { font: inherit; cursor: pointer; }
+.s-ntf { background: #f3f4f7; color: #1f2430; font-size: 12px; }
+.s-ntf .tb { background: #fff; display: flex; justify-content: space-between; align-items: center; padding: 8px 14px; border-bottom: 1px solid #e5e7eb; }
+.s-ntf .bell { position: relative; border: 0; background: none; padding: 4px; color: #1f2430; display: grid; }
+.s-ntf .bdg { position: absolute; top: -2px; right: -4px; background: #dc2626; color: #fff; font: 700 9px var(--body); min-width: 16px; height: 16px; border-radius: 8px; display: grid; place-items: center; padding: 0 3px; }
+.s-ntf .pnl { position: absolute; right: 10px; top: 46px; width: min(280px,calc(100% - 20px)); background: #fff; border: 1px solid #e5e7eb; border-radius: 10px; box-shadow: 0 14px 30px rgba(0,0,0,.12); overflow: hidden; }
+.s-ntf .ph { display: flex; justify-content: space-between; align-items: center; padding: 9px 12px; border-bottom: 1px solid #eee; }
+.s-ntf .ph button { border: 0; background: none; color: #3557e0; font-size: 11px; font-weight: 600; }
+.s-ntf .nt { display: flex; gap: 8px; padding: 8px 12px; position: relative; border-bottom: 1px solid #f4f5f7; }
+.s-ntf .nt.un { background: #f5f7ff; }
+.s-ntf .nt.un::after { content: &quot;&quot;; position: absolute; right: 12px; top: 14px; width: 7px; height: 7px; border-radius: 50%; background: #3557e0; }
+.s-ntf .nt i { width: 26px; height: 26px; border-radius: 50%; flex: none; color: #fff; font: 700 9px var(--body); font-style: normal; display: grid; place-items: center; }
+.s-ntf .nt span { display: grid; padding-right: 14px; }
+.s-ntf small { color: #888; font-size: 10px; }</code></pre></div>
+<div class="k-code"><div class="k-ch"><h3>JavaScript</h3><button type="button" class="k-btn" data-k-copy aria-label="Copy JavaScript">Copy</button></div><pre tabindex="0" role="region" aria-label="JavaScript"><code>(() =&gt; {
+  const $ = (s, r = document) =&gt; r.querySelector(s), $$ = (s, r = document) =&gt; [...r.querySelectorAll(s)];
+
+  const on = (sel, ev, fn) =&gt; { const el = $(sel); if (el) el.addEventListener(ev, fn); return el; };
+
+  // notifications
+  on('#ntf-b', 'click', e =&gt; { const p = $('#ntf-p'); p.hidden = !p.hidden; e.currentTarget.setAttribute('aria-expanded', !p.hidden); });
+
+  on('#ntf-r', 'click', () =&gt; { $$('.s-ntf .nt.un').forEach(n =&gt; n.classList.remove('un')); $('#ntf-c').hidden = true; $('#ntf-b').setAttribute('aria-label', 'Notifications, none unread'); });
+})();</code></pre></div>
+<h2 class="k-h">More in Components and UX patterns</h2>
+<ul class="k-links">
+<li><a href="/patterns/tooltip">Tooltips &amp; popovers</a><span>A tooltip is a short label that appears on hover or focus. A popover is a small panel you open on click and can interact with.</span></li>
+<li><a href="/patterns/pulltorefresh">Pull to refresh</a><span>People drag a list down past the top and release it to load new items. A spinner appears while the list loads.</span></li>
+<li><a href="/patterns/lazyload">Lazy loading (blur-up)</a><span>Images load only when they scroll into view. Each image starts as a blurry preview and becomes sharp when it is ready.</span></li>
+<li><a href="/patterns/errors">Error states</a><span>Good errors say what happened and how to fix it.</span></li>
+<li><a href="/patterns/loaders">Loaders &amp; progress</a><span>Spinners for short unknown waits, progress bars and rings when you know how far along it is, and buttons that show they're working.</span></li>
+</ul>
+</main>
+<footer class="k-foot"><a href="/#notifications">See this pattern in the full library</a></footer>
+<div id="k-say" role="status" style="position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)"></div>
+</div>
+<script>
+(() => {
+  const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
+
+  const on = (sel, ev, fn) => { const el = $(sel); if (el) el.addEventListener(ev, fn); return el; };
+
+  // notifications
+  on('#ntf-b', 'click', e => { const p = $('#ntf-p'); p.hidden = !p.hidden; e.currentTarget.setAttribute('aria-expanded', !p.hidden); });
+
+  on('#ntf-r', 'click', () => { $$('.s-ntf .nt.un').forEach(n => n.classList.remove('un')); $('#ntf-c').hidden = true; $('#ntf-b').setAttribute('aria-label', 'Notifications, none unread'); });
+})();
+</script>
+<script>
+(() => {
+  const say = document.getElementById('k-say');
+  document.querySelectorAll('[data-k-copy]').forEach(b => b.addEventListener('click', async () => {
+    const pre = b.closest('.k-code').querySelector('pre'); let ok = true;
+    try { await navigator.clipboard.writeText(pre.textContent); } catch (_) { ok = false; const r = document.createRange(); r.selectNodeContents(pre); const s = getSelection(); s.removeAllRanges(); s.addRange(r); }
+    b.textContent = ok ? 'Copied' : 'Press Ctrl+C'; say.textContent = ok ? 'Copied' : 'The text is selected. Press Ctrl+C to copy it.';
+    setTimeout(() => { b.textContent = 'Copy'; say.textContent = ''; }, 2000);
+  }));
+})();
+</script>
+</body>
+</html>

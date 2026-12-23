@@ -1,0 +1,186 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script>try{var kt=localStorage.getItem("kui-theme");if(kt==="light"||kt==="dark")document.documentElement.setAttribute("data-theme",kt)}catch(e){}</script>
+<script>window.va=window.va||function(){(window.vaq=window.vaq||[]).push(arguments)};</script>
+<script defer src="/_vercel/insights/script.js"></script>
+<title>Card sorting: live demo, when to use it and code | kindofui</title>
+<meta name="description" content="Users sort topics into groups that make sense to them. The result shows how to structure menus and categories.">
+<link rel="canonical" href="https://kindofui.vercel.app/patterns/cardsort">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="kindofui">
+<meta property="og:title" content="Card sorting: live demo, when to use it and code | kindofui">
+<meta property="og:description" content="Users sort topics into groups that make sense to them. The result shows how to structure menus and categories.">
+<meta property="og:url" content="https://kindofui.vercel.app/patterns/cardsort">
+<meta property="og:image" content="https://kindofui.vercel.app/docs/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" type="image/png" href="/patterns/icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&amp;family=Figtree:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@400;600&amp;display=swap">
+<style>
+:root{--k-bg:#eceff3;--k-surface:#fff;--k-fg:#151821;--k-muted:#596273;--k-line:#d5dae2;--k-field:#6f7888;--k-accent:#3557e0}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--k-bg:#0e1015;--k-surface:#171a21;--k-fg:#e7e9ee;--k-muted:#9aa3b2;--k-line:#2a2f3a;--k-field:#68717f;--k-accent:#8aa2ff;color-scheme:dark}}
+:root[data-theme="dark"]{--k-bg:#0e1015;--k-surface:#171a21;--k-fg:#e7e9ee;--k-muted:#9aa3b2;--k-line:#2a2f3a;--k-field:#68717f;--k-accent:#8aa2ff;color-scheme:dark}
+body{margin:0;background:var(--k-bg);color:var(--k-fg);font:400 16px/1.6 Figtree,system-ui,sans-serif}
+.k-page{max-width:760px;margin:0 auto;padding:0 max(16px,env(safe-area-inset-right,0px)) 64px max(16px,env(safe-area-inset-left,0px))}
+.k-page.k-wide{max-width:1240px}
+.k-top{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:4px 20px;min-height:68px;border-bottom:1px solid var(--k-line);margin-bottom:32px}
+.k-brand{font:700 25px/1.2 "Bricolage Grotesque",system-ui,sans-serif;color:var(--k-fg);text-decoration:none}
+.k-top nav{display:flex;gap:20px}
+.k-top a,.k-links a{display:inline-flex;align-items:center;min-height:44px}
+.k-page a{color:var(--k-fg);text-underline-offset:3px}
+.k-top nav a{font-size:14px;font-weight:500;text-decoration:none}
+.k-page a:hover{text-decoration:underline}
+.k-page a:focus-visible,.k-btn:focus-visible,.k-code pre:focus-visible{outline:2px solid var(--k-accent);outline-offset:2px}
+.k-sec{margin:0 0 4px;font-size:14px;color:var(--k-muted)}
+.k-page h1{margin:0 0 12px;font:700 39px/1.12 "Bricolage Grotesque",system-ui,sans-serif;letter-spacing:-.02em;overflow-wrap:anywhere}
+.k-page h2.k-h{margin:40px 0 12px;font:700 25px/1.15 "Bricolage Grotesque",system-ui,sans-serif;letter-spacing:-.01em}
+.k-lead{margin:0 0 24px;font-size:20px;line-height:1.5}
+.k-demo{border:1px solid var(--k-line);border-radius:14px;overflow:hidden;background:var(--k-surface)}
+.k-facts{margin:24px 0 0}
+.k-facts div{padding:12px 0;border-bottom:1px solid var(--k-line)}
+.k-facts dt{font-weight:600}
+.k-facts dd{margin:0;color:var(--k-muted)}
+.k-code{margin:0 0 20px}
+.k-ch{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:8px}
+.k-ch h3{margin:0;font:600 16px/1.4 Figtree,system-ui,sans-serif}
+.k-code pre{margin:0;max-height:360px;overflow:auto;padding:14px;border:1px solid var(--k-line);border-radius:10px;background:var(--k-surface);color:var(--k-fg);font:13px/1.55 "JetBrains Mono",ui-monospace,monospace;tab-size:2}
+.k-code pre.k-wrap{white-space:pre-wrap;overflow-wrap:anywhere}
+.k-btn{min-height:36px;padding:0 12px;border:1px solid var(--k-line);border-radius:10px;background:var(--k-surface);color:var(--k-fg);font:500 14px/1.2 Figtree,system-ui,sans-serif;cursor:pointer}
+.k-btn:hover{border-color:var(--k-field)}
+.k-links{list-style:none;margin:0;padding:0}
+.k-links li{border-bottom:1px solid var(--k-line);padding:4px 0 10px}
+.k-links span{display:block;font-size:14px;color:var(--k-muted)}
+.k-wide .k-links{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,340px),1fr));gap:0 32px}
+.k-foot{margin-top:48px;font-size:14px;color:var(--k-muted)}
+@media (max-width:640px){.k-page h1{font-size:31px}.k-lead{font-size:16px}}
+@media (pointer:coarse){.k-btn{min-height:44px}}
+@media (prefers-reduced-motion:reduce){.k-demo *,.k-demo *::before,.k-demo *::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}}
+</style>
+<style>
+/* base styles the site gives every demo (scoped to this demo) */
+.s-cs, .s-cs *, .s-cs *::before, .s-cs *::after { box-sizing: border-box; }
+.s-cs { position: relative; height: 290px; border-bottom: 1px solid transparent; overflow: hidden; font: 15px/1.55 system-ui, sans-serif; color: #1f2430; color-scheme: light; }
+.s-cs button { font: inherit; cursor: pointer; }
+.s-cs { background: #f3f4f7; color: #1f2430; padding: 12px; display: grid; grid-template-rows: auto 1fr; gap: 10px; font-size: 11px; }
+.s-cs b { font-size: 10px; text-transform: uppercase; letter-spacing: .08em; color: #666; }
+.s-cs .pile .cl2 { display: flex; flex-wrap: wrap; gap: 5px; min-height: 28px; margin-top: 5px; }
+.s-cs .grps { display: grid; grid-template-columns: repeat(3,1fr); gap: 6px; }
+.s-cs .grps > div { background: #fff; border: 1.5px dashed #cfd5dd; border-radius: 8px; padding: 6px; display: grid; grid-template-rows: auto 1fr; gap: 5px; min-width: 0; }
+.s-cs .grps .cl2 { display: grid; gap: 4px; align-content: start; min-height: 60px; }
+.s-cs .cl2 span { background: #fff; border: 1px solid #d6dae1; border-radius: 5px; padding: 4px 7px; cursor: grab; box-shadow: 0 1px 2px rgba(0,0,0,.06); }
+.s-cs .pile .cl2 span { background: #fffbeb; border-color: #fde68a; }
+.s-cs .sortable-ghost { opacity: .4; }
+
+</style>
+</head>
+<body>
+<div class="k-page">
+<header class="k-top"><a class="k-brand" href="/">kindofui</a><nav aria-label="Site"><a href="/patterns/">All patterns</a><a href="https://github.com/xeyynon/kindofUI">GitHub</a></nav></header>
+<main>
+<p class="k-sec">Process and methods</p>
+<h1>Card sorting</h1>
+<p class="k-lead">Users sort topics into groups that make sense to them. The result shows how to structure menus and categories.</p>
+<div class="k-demo" role="group" aria-label="Live demo: Card sorting">
+<div class="stage s-cs">
+    <div class="pile"><b>Cards to sort</b><div class="cl2"><span>Invoices</span><span>Change password</span><span>Team members</span><span>Export data</span><span>Dark mode</span><span>Refunds</span></div></div>
+    <div class="grps"><div><b>Billing</b><div class="cl2"><span>Payment methods</span></div></div><div><b>Account</b><div class="cl2"><span>Profile photo</span></div></div><div><b>Data</b><div class="cl2"></div></div></div>
+  </div>
+
+</div>
+<dl class="k-facts">
+<div><dt>Good for</dt><dd>Menus and categories planned with users.</dd></div>
+<div><dt>Watch out</dt><dd>Navigation decided by the team alone in a meeting.</dd></div>
+<div><dt>Seen in</dt><dd>Optimal Workshop studies, navigation redesigns.</dd></div>
+<div><dt>Browser support</dt><dd>Works in all major browsers (Baseline Widely available). Browsers support every web feature that the site found in this code.</dd></div>
+</dl>
+<h2 class="k-h">Prompt for an AI assistant</h2>
+<div class="k-code"><div class="k-ch"><h3>Prompt</h3><button type="button" class="k-btn" data-k-copy aria-label="Copy Prompt">Copy</button></div><pre tabindex="0" role="region" aria-label="Prompt" class="k-wrap"><code>Help me use Card sorting on my project.
+
+What it is: Users sort topics into groups that make sense to them. The result shows how to structure menus and categories.
+Good for: Menus and categories planned with users.
+Watch out: Navigation decided by the team alone in a meeting.
+Seen in: Optimal Workshop studies, navigation redesigns
+Browser support: Works in all major browsers (Baseline Widely available). Browsers support every web feature that the site found in this code.
+
+Steps:
+1. Ask me the few questions you need about my product and users first.
+2. Explain the method to me step by step for my case, not in general.
+3. Make the outputs of the method (for example notes, a table or a checklist) in plain text I can share.
+4. Tell me what to do next and how I can know that it worked.
+
+The kindofui code below is a small working demo of the method.</code></pre></div>
+<h2 class="k-h">Code</h2>
+<div class="k-code"><div class="k-ch"><h3>HTML</h3><button type="button" class="k-btn" data-k-copy aria-label="Copy HTML">Copy</button></div><pre tabindex="0" role="region" aria-label="HTML"><code>&lt;div class=&quot;stage s-cs&quot;&gt;
+    &lt;div class=&quot;pile&quot;&gt;&lt;b&gt;Cards to sort&lt;/b&gt;&lt;div class=&quot;cl2&quot;&gt;&lt;span&gt;Invoices&lt;/span&gt;&lt;span&gt;Change password&lt;/span&gt;&lt;span&gt;Team members&lt;/span&gt;&lt;span&gt;Export data&lt;/span&gt;&lt;span&gt;Dark mode&lt;/span&gt;&lt;span&gt;Refunds&lt;/span&gt;&lt;/div&gt;&lt;/div&gt;
+    &lt;div class=&quot;grps&quot;&gt;&lt;div&gt;&lt;b&gt;Billing&lt;/b&gt;&lt;div class=&quot;cl2&quot;&gt;&lt;span&gt;Payment methods&lt;/span&gt;&lt;/div&gt;&lt;/div&gt;&lt;div&gt;&lt;b&gt;Account&lt;/b&gt;&lt;div class=&quot;cl2&quot;&gt;&lt;span&gt;Profile photo&lt;/span&gt;&lt;/div&gt;&lt;/div&gt;&lt;div&gt;&lt;b&gt;Data&lt;/b&gt;&lt;div class=&quot;cl2&quot;&gt;&lt;/div&gt;&lt;/div&gt;&lt;/div&gt;
+  &lt;/div&gt;</code></pre></div>
+<div class="k-code"><div class="k-ch"><h3>CSS</h3><button type="button" class="k-btn" data-k-copy aria-label="Copy CSS">Copy</button></div><pre tabindex="0" role="region" aria-label="CSS"><code>/* base styles the site gives every demo (scoped to this demo) */
+.s-cs, .s-cs *, .s-cs *::before, .s-cs *::after { box-sizing: border-box; }
+.s-cs { position: relative; height: 290px; border-bottom: 1px solid transparent; overflow: hidden; font: 15px/1.55 system-ui, sans-serif; color: #1f2430; color-scheme: light; }
+.s-cs button { font: inherit; cursor: pointer; }
+.s-cs { background: #f3f4f7; color: #1f2430; padding: 12px; display: grid; grid-template-rows: auto 1fr; gap: 10px; font-size: 11px; }
+.s-cs b { font-size: 10px; text-transform: uppercase; letter-spacing: .08em; color: #666; }
+.s-cs .pile .cl2 { display: flex; flex-wrap: wrap; gap: 5px; min-height: 28px; margin-top: 5px; }
+.s-cs .grps { display: grid; grid-template-columns: repeat(3,1fr); gap: 6px; }
+.s-cs .grps &gt; div { background: #fff; border: 1.5px dashed #cfd5dd; border-radius: 8px; padding: 6px; display: grid; grid-template-rows: auto 1fr; gap: 5px; min-width: 0; }
+.s-cs .grps .cl2 { display: grid; gap: 4px; align-content: start; min-height: 60px; }
+.s-cs .cl2 span { background: #fff; border: 1px solid #d6dae1; border-radius: 5px; padding: 4px 7px; cursor: grab; box-shadow: 0 1px 2px rgba(0,0,0,.06); }
+.s-cs .pile .cl2 span { background: #fffbeb; border-color: #fde68a; }
+.s-cs .sortable-ghost { opacity: .4; }</code></pre></div>
+<div class="k-code"><div class="k-ch"><h3>JavaScript</h3><button type="button" class="k-btn" data-k-copy aria-label="Copy JavaScript">Copy</button></div><pre tabindex="0" role="region" aria-label="JavaScript"><code>(() =&gt; {
+  const $ = (s, r = document) =&gt; r.querySelector(s), $$ = (s, r = document) =&gt; [...r.querySelectorAll(s)];
+
+  // loads SortableJS (drag and drop) from a CDN, then runs the demo
+  const whenSortable = fn =&gt; { if (window.Sortable) return fn(); const s = document.createElement('script'); s.src = 'https://cdnjs.cloudflare.com/ajax/libs/Sortable/1.15.2/Sortable.min.js'; s.integrity = 'sha512-TelkP3PCMJv+viMWynjKcvLsQzx6dJHvIGhfqzFtZKgAjKM1YPqcwzzDEoTc/BHjf43PcPzTQOjuTr4YdE8lNQ=='; s.crossOrigin = 'anonymous'; s.onload = fn; document.head.append(s); };
+
+  whenSortable(() =&gt; {
+    const Srt = window.Sortable;
+
+    /* ---------- Methods ---------- */
+    if (Srt) $$('.s-cs .cl2').forEach(el =&gt; new Srt(el, { group: 'cs', animation: 150 }));
+  });
+})();</code></pre></div>
+<h2 class="k-h">More in Process and methods</h2>
+<ul class="k-links">
+<li><a href="/patterns/ia">Information architecture (sitemap)</a><span>A sitemap shows every page and the group it belongs to. Teams plan it before any visual design, so that people can find things.</span></li>
+<li><a href="/patterns/fidelity">Wireframe vs mockup vs prototype</a><span>These are three levels of detail. Wireframes test structure. Mockups show the final look.</span></li>
+<li><a href="/patterns/abtest">A/B testing</a><span>Show two versions to similar groups of real users. Keep the version that performs better, but only once the result is statistically reliable.</span></li>
+<li><a href="/patterns/tokens">Design tokens</a><span>Design tokens are values with names, for color, radius, type and spacing. Components read their values from the tokens.</span></li>
+<li><a href="/patterns/responsive">Mobile-first &amp; responsive</a><span>Design for the smallest screen first. As space grows, let the same content reflow into more columns.</span></li>
+</ul>
+</main>
+<footer class="k-foot"><a href="/#cardsort">See this pattern in the full library</a></footer>
+<div id="k-say" role="status" style="position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)"></div>
+</div>
+<script>
+(() => {
+  const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
+
+  // loads SortableJS (drag and drop) from a CDN, then runs the demo
+  const whenSortable = fn => { if (window.Sortable) return fn(); const s = document.createElement('script'); s.src = 'https://cdnjs.cloudflare.com/ajax/libs/Sortable/1.15.2/Sortable.min.js'; s.integrity = 'sha512-TelkP3PCMJv+viMWynjKcvLsQzx6dJHvIGhfqzFtZKgAjKM1YPqcwzzDEoTc/BHjf43PcPzTQOjuTr4YdE8lNQ=='; s.crossOrigin = 'anonymous'; s.onload = fn; document.head.append(s); };
+
+  whenSortable(() => {
+    const Srt = window.Sortable;
+
+    /* ---------- Methods ---------- */
+    if (Srt) $$('.s-cs .cl2').forEach(el => new Srt(el, { group: 'cs', animation: 150 }));
+  });
+})();
+</script>
+<script>
+(() => {
+  const say = document.getElementById('k-say');
+  document.querySelectorAll('[data-k-copy]').forEach(b => b.addEventListener('click', async () => {
+    const pre = b.closest('.k-code').querySelector('pre'); let ok = true;
+    try { await navigator.clipboard.writeText(pre.textContent); } catch (_) { ok = false; const r = document.createRange(); r.selectNodeContents(pre); const s = getSelection(); s.removeAllRanges(); s.addRange(r); }
+    b.textContent = ok ? 'Copied' : 'Press Ctrl+C'; say.textContent = ok ? 'Copied' : 'The text is selected. Press Ctrl+C to copy it.';
+    setTimeout(() => { b.textContent = 'Copy'; say.textContent = ''; }, 2000);
+  }));
+})();
+</script>
+</body>
+</html>

@@ -24,7 +24,8 @@
 
 /* base text: chrome on the scale; card demo stages pinned to their original 15 px / 1.55; .cmpst keeps its own 13 px rule */
 body{font:var(--w-body) var(--t-body)/var(--lh-body) var(--body)}
-.stage{font-size:15px;line-height:1.55}
+/* :where() keeps this below each demo's own font size (.s-xxx) */
+:where(.stage){font-size:15px;line-height:1.55}
 
 /* ---------- headings and card text ---------- */
 .kh-intro h1{font:var(--w-head) var(--t-h1)/1.12 var(--display);letter-spacing:-.02em}
@@ -122,7 +123,10 @@ nav.index button,.cmptabs button{height:var(--btn-h-md);padding:0 12px;font:var(
 /* footer */
 .kf-brand strong{font:800 var(--fs-4)/1 var(--display)}
 .kf-brand span,.kf-end{font-size:var(--t-ui)}
-.kf-user,.kf-folio{font-weight:var(--w-ui)}
+.kf-user,.kf-folio,.kf-all{font-weight:var(--w-ui)}
+.kf-all{display:inline-flex;align-items:center;padding:6px 4px;color:var(--fg);text-decoration:none}
+@media (hover:hover){.kf-all:hover{text-decoration:underline;text-underline-offset:3px}}
+@media (pointer:coarse){.kf-all{min-height:44px}}
 .kf-privacy{font-size:var(--t-caption)}
 
 /* Compare footer: three buttons stay on one row at phone width */

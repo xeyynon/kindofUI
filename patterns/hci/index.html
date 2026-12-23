@@ -1,0 +1,328 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script>try{var kt=localStorage.getItem("kui-theme");if(kt==="light"||kt==="dark")document.documentElement.setAttribute("data-theme",kt)}catch(e){}</script>
+<script>window.va=window.va||function(){(window.vaq=window.vaq||[]).push(arguments)};</script>
+<script defer src="/_vercel/insights/script.js"></script>
+<title>HCI: Human-Computer Interaction: live demo, when to use it and code | kindofui</title>
+<meta name="description" content="HCI studies how people perceive, think and act when they use computers.">
+<link rel="canonical" href="https://kindofui.vercel.app/patterns/hci">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="kindofui">
+<meta property="og:title" content="HCI: Human-Computer Interaction: live demo, when to use it and code | kindofui">
+<meta property="og:description" content="HCI studies how people perceive, think and act when they use computers.">
+<meta property="og:url" content="https://kindofui.vercel.app/patterns/hci">
+<meta property="og:image" content="https://kindofui.vercel.app/docs/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" type="image/png" href="/patterns/icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&amp;family=Figtree:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@400;600&amp;display=swap">
+<style>
+:root{--k-bg:#eceff3;--k-surface:#fff;--k-fg:#151821;--k-muted:#596273;--k-line:#d5dae2;--k-field:#6f7888;--k-accent:#3557e0}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--k-bg:#0e1015;--k-surface:#171a21;--k-fg:#e7e9ee;--k-muted:#9aa3b2;--k-line:#2a2f3a;--k-field:#68717f;--k-accent:#8aa2ff;color-scheme:dark}}
+:root[data-theme="dark"]{--k-bg:#0e1015;--k-surface:#171a21;--k-fg:#e7e9ee;--k-muted:#9aa3b2;--k-line:#2a2f3a;--k-field:#68717f;--k-accent:#8aa2ff;color-scheme:dark}
+body{margin:0;background:var(--k-bg);color:var(--k-fg);font:400 16px/1.6 Figtree,system-ui,sans-serif}
+.k-page{max-width:760px;margin:0 auto;padding:0 max(16px,env(safe-area-inset-right,0px)) 64px max(16px,env(safe-area-inset-left,0px))}
+.k-page.k-wide{max-width:1240px}
+.k-top{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:4px 20px;min-height:68px;border-bottom:1px solid var(--k-line);margin-bottom:32px}
+.k-brand{font:700 25px/1.2 "Bricolage Grotesque",system-ui,sans-serif;color:var(--k-fg);text-decoration:none}
+.k-top nav{display:flex;gap:20px}
+.k-top a,.k-links a{display:inline-flex;align-items:center;min-height:44px}
+.k-page a{color:var(--k-fg);text-underline-offset:3px}
+.k-top nav a{font-size:14px;font-weight:500;text-decoration:none}
+.k-page a:hover{text-decoration:underline}
+.k-page a:focus-visible,.k-btn:focus-visible,.k-code pre:focus-visible{outline:2px solid var(--k-accent);outline-offset:2px}
+.k-sec{margin:0 0 4px;font-size:14px;color:var(--k-muted)}
+.k-page h1{margin:0 0 12px;font:700 39px/1.12 "Bricolage Grotesque",system-ui,sans-serif;letter-spacing:-.02em;overflow-wrap:anywhere}
+.k-page h2.k-h{margin:40px 0 12px;font:700 25px/1.15 "Bricolage Grotesque",system-ui,sans-serif;letter-spacing:-.01em}
+.k-lead{margin:0 0 24px;font-size:20px;line-height:1.5}
+.k-demo{border:1px solid var(--k-line);border-radius:14px;overflow:hidden;background:var(--k-surface)}
+.k-facts{margin:24px 0 0}
+.k-facts div{padding:12px 0;border-bottom:1px solid var(--k-line)}
+.k-facts dt{font-weight:600}
+.k-facts dd{margin:0;color:var(--k-muted)}
+.k-code{margin:0 0 20px}
+.k-ch{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:8px}
+.k-ch h3{margin:0;font:600 16px/1.4 Figtree,system-ui,sans-serif}
+.k-code pre{margin:0;max-height:360px;overflow:auto;padding:14px;border:1px solid var(--k-line);border-radius:10px;background:var(--k-surface);color:var(--k-fg);font:13px/1.55 "JetBrains Mono",ui-monospace,monospace;tab-size:2}
+.k-code pre.k-wrap{white-space:pre-wrap;overflow-wrap:anywhere}
+.k-btn{min-height:36px;padding:0 12px;border:1px solid var(--k-line);border-radius:10px;background:var(--k-surface);color:var(--k-fg);font:500 14px/1.2 Figtree,system-ui,sans-serif;cursor:pointer}
+.k-btn:hover{border-color:var(--k-field)}
+.k-links{list-style:none;margin:0;padding:0}
+.k-links li{border-bottom:1px solid var(--k-line);padding:4px 0 10px}
+.k-links span{display:block;font-size:14px;color:var(--k-muted)}
+.k-wide .k-links{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,340px),1fr));gap:0 32px}
+.k-foot{margin-top:48px;font-size:14px;color:var(--k-muted)}
+@media (max-width:640px){.k-page h1{font-size:31px}.k-lead{font-size:16px}}
+@media (pointer:coarse){.k-btn{min-height:44px}}
+@media (prefers-reduced-motion:reduce){.k-demo *,.k-demo *::before,.k-demo *::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}}
+</style>
+<style>
+:root { --body: "Figtree",system-ui,sans-serif; --mono: "JetBrains Mono",ui-monospace,monospace; }
+/* fonts used (all on Google Fonts): Figtree, JetBrains Mono */
+/* base styles the site gives every demo (scoped to this demo) */
+.s-hci, .s-hci *, .s-hci *::before, .s-hci *::after { box-sizing: border-box; }
+.s-hci { position: relative; height: 290px; border-bottom: 1px solid transparent; overflow: hidden; font: 15px/1.55 system-ui, sans-serif; color: #1f2430; color-scheme: light; }
+.s-hci button { font: inherit; cursor: pointer; }
+[hidden] { display: none !important; }
+.s-hci { background: #fff; color: #1f2430; display: flex; flex-direction: column; font-size: 11px; }
+.s-hci .tb { display: flex; gap: 2px; padding: 6px 6px 0; border-bottom: 1px solid #e5e7eb; flex: none; overflow-x: auto; }
+.s-hci .tb button { border: 0; background: none; padding: 6px 8px; font: 600 11px var(--body); color: #6b7280; border-bottom: 2px solid transparent; white-space: nowrap; cursor: pointer; }
+.s-hci .tb button.on { color: #1f2430; border-bottom-color: #3557e0; }
+.s-hci .pn { flex: 1; min-height: 0; }
+.s-hci .pn:not([hidden]) { display: grid; }
+.s-hci .vs2 { height: auto; }
+.s-hci small { color: #666; line-height: 1.35; font-size: 10.5px; }
+.s-hci .pay { justify-self: start; border: 0; border-radius: 8px; background: #3557e0; color: #fff; padding: 8px 12px; font: 600 12px var(--body); cursor: pointer; }
+.s-hci .pay:disabled { opacity: .85; cursor: default; }
+.s-hci .sp { display: inline-block; width: 10px; height: 10px; border: 2px solid #fff; border-top-color: transparent; border-radius: 50%; animation: spin .7s linear infinite; vertical-align: -1px; margin-right: 6px; }
+.s-hci .flat { color: #444; font-size: 12px; }
+.s-hci .dl { justify-self: start; border: 1px solid #c7d0f5; background: #eef1ff; color: #2a45c7; border-radius: 8px; padding: 7px 10px; font: 600 12px var(--body); cursor: pointer; }
+.s-hci .dl:hover { background: #dfe5ff; }
+.s-hci .in { width: 100%; border: 1px solid #cfd4dc; border-radius: 6px; padding: 6px 8px; font: 12px var(--mono); color: #1f2430; background: #fff; }
+.s-hci .err { color: #dc2626; }
+.s-hci .chips { display: grid; gap: 5px; }
+.s-hci .chips button { border: 1px solid #cfd4dc; background: #fff; border-radius: 6px; padding: 6px 8px; font: 600 11px var(--body); color: #1f2430; text-align: left; cursor: pointer; }
+.s-hci .chips button[aria-pressed="true"] { border-color: #16a34a; background: #e8f7ec; color: #166534; }
+.s-hci .chips button:disabled { color: #9aa0aa; background: #f3f4f7; cursor: not-allowed; }
+.s-hci .bg { display: grid; grid-template-columns: repeat(2,28px); gap: 8px; justify-content: center; }
+.s-hci .bg > div { display: grid; gap: 5px; justify-items: center; }
+.s-hci .bg i { width: 28px; height: 28px; border-radius: 50%; background: #d6dae1; transition: background .2s,box-shadow .2s; }
+.s-hci .bg i.hot { background: #ef4444; box-shadow: 0 0 8px #f87171; }
+.s-hci .kr { display: flex; gap: 4px; justify-content: center; }
+.s-hci .kr button,.s-hci .bg button { width: 20px; height: 20px; border-radius: 50%; border: 2px solid #6b7280; background: #fff; cursor: pointer; padding: 0; }
+.s-hci .kr button.hot,.s-hci .bg button.hot { background: #6b7280; }
+.vs2 { display: grid; grid-template-columns: 1fr 1fr; height: 100%; font-size: 11px; color: #1f2430; }
+.vs2 > div { padding: 10px 12px; display: grid; gap: 8px; align-content: start; position: relative; min-width: 0; }
+.vs2 > div:first-child { background: #fff; border-right: 1px solid #e5e7eb; }
+.vs2 > div:last-child { background: #fafafa; }
+.vs2 .lb2 { font: 700 10px var(--mono); letter-spacing: .06em; text-transform: uppercase; }
+.vs2 .lb2.b { color: #b42318; }
+.vs2 .lb2.g { color: #067647; }
+@keyframes spin {
+  to{transform:rotate(1turn)}
+}
+
+</style>
+</head>
+<body>
+<div class="k-page">
+<header class="k-top"><a class="k-brand" href="/">kindofui</a><nav aria-label="Site"><a href="/patterns/">All patterns</a><a href="https://github.com/xeyynon/kindofUI">GitHub</a></nav></header>
+<main>
+<p class="k-sec">Process and methods</p>
+<h1>HCI: Human-Computer Interaction</h1>
+<p class="k-lead">HCI studies how people perceive, think and act when they use computers. It turns &quot;make it nicer&quot; into specific fixes: clear feedback, visible signifiers, helpful constraints and natural mapping.</p>
+<div class="k-demo" role="group" aria-label="Live demo: HCI: Human-Computer Interaction">
+<div class="stage s-hci" data-tabs="">
+    <div class="tb" role="tablist" aria-label="HCI principles">
+      <button type="button" class="on" data-tab="fb" role="tab" id="hci-t-fb" aria-controls="hci-p-fb" aria-selected="true">Feedback</button>
+      <button type="button" data-tab="sg" role="tab" id="hci-t-sg" aria-controls="hci-p-sg" aria-selected="false" tabindex="-1">Signifiers</button>
+      <button type="button" data-tab="cn" role="tab" id="hci-t-cn" aria-controls="hci-p-cn" aria-selected="false" tabindex="-1">Constraints</button>
+      <button type="button" data-tab="mp" role="tab" id="hci-t-mp" aria-controls="hci-p-mp" aria-selected="false" tabindex="-1">Mapping</button>
+    </div>
+    <div class="pn" data-panel="fb" role="tabpanel" id="hci-p-fb" aria-labelledby="hci-t-fb" tabindex="0"><div class="vs2">
+      <div><span class="lb2 b">Before</span><button type="button" class="pay" data-hci="silent">Pay ₹499</button><small>Tap it. Nothing changes, so you wonder if it worked and tap again. Double payment.</small></div>
+      <div><span class="lb2 g">After</span><button type="button" class="pay" data-hci="pay">Pay ₹499</button><small>Tap it. It shows progress, then a clear result. People always know the system's state.</small></div>
+    </div></div>
+    <div class="pn" data-panel="sg" role="tabpanel" id="hci-p-sg" aria-labelledby="hci-t-sg" tabindex="0" hidden=""><div class="vs2">
+      <div><span class="lb2 b">Before</span><span class="flat">Download report</span><small>Plain text. Is it a label or a link? Nothing says "tap me".</small></div>
+      <div><span class="lb2 g">After</span><button type="button" class="dl" data-hci="dl">⬇ Download report</button><small>Shape, colour, icon and a pointer cursor signal that it is clickable.</small></div>
+    </div></div>
+    <div class="pn" data-panel="cn" role="tabpanel" id="hci-p-cn" aria-labelledby="hci-t-cn" tabindex="0" hidden=""><div class="vs2">
+      <div><span class="lb2 b">Before</span><input class="in" value="31/02/2025" aria-label="Appointment date"><button type="button" class="pay" data-hci="book">Book</button><small class="err" hidden="">Invalid date. Start again.</small><small>Free typing lets people make mistakes, then scolds them afterwards.</small></div>
+      <div><span class="lb2 g">After</span><div class="chips"><button type="button" aria-pressed="false">Tue 11 Nov</button><button type="button" aria-pressed="false">Wed 12 Nov</button><button type="button" disabled="">Thu 13 Nov · full</button></div><small>Only valid options are offered, so the error cannot happen.</small></div>
+    </div></div>
+    <div class="pn" data-panel="mp" role="tabpanel" id="hci-p-mp" aria-labelledby="hci-t-mp" tabindex="0" hidden=""><div class="vs2">
+      <div><span class="lb2 b">Before</span><div class="bg"><i></i><i></i><i></i><i></i></div><div class="kr"><button type="button" data-k="1" aria-label="Knob 1"></button><button type="button" data-k="3" aria-label="Knob 2"></button><button type="button" data-k="0" aria-label="Knob 3"></button><button type="button" data-k="2" aria-label="Knob 4"></button></div><small>Four knobs in a row, four burners in a square. Trial and error.</small></div>
+      <div><span class="lb2 g">After</span><div class="bg"><div><i></i><button type="button" aria-label="Knob front left"></button></div><div><i></i><button type="button" aria-label="Knob front right"></button></div><div><i></i><button type="button" aria-label="Knob back left"></button></div><div><i></i><button type="button" aria-label="Knob back right"></button></div></div><small>Each control sits next to what it controls. No manual needed.</small></div>
+    </div></div>
+  </div>
+
+</div>
+<dl class="k-facts">
+<div><dt>Good for</dt><dd>Reasons why users get stuck, and fixes based on evidence.</dd></div>
+<div><dt>Watch out</dt><dd>Principles used as rules without tests with real users.</dd></div>
+<div><dt>Seen in</dt><dd>Don Norman's &quot;The Design of Everyday Things&quot;, Apple HIG and Material guidelines, usability labs and ACM SIGCHI research.</dd></div>
+<div><dt>Browser support</dt><dd>Works in all major browsers (Baseline Widely available). Browsers support every web feature that the site found in this code.</dd></div>
+</dl>
+<h2 class="k-h">Prompt for an AI assistant</h2>
+<div class="k-code"><div class="k-ch"><h3>Prompt</h3><button type="button" class="k-btn" data-k-copy aria-label="Copy Prompt">Copy</button></div><pre tabindex="0" role="region" aria-label="Prompt" class="k-wrap"><code>Help me use HCI: Human-Computer Interaction on my project.
+
+What it is: HCI studies how people perceive, think and act when they use computers. It turns &quot;make it nicer&quot; into specific fixes: clear feedback, visible signifiers, helpful constraints and natural mapping.
+Good for: Reasons why users get stuck, and fixes based on evidence.
+Watch out: Principles used as rules without tests with real users.
+Seen in: Don Norman's &quot;The Design of Everyday Things&quot;, Apple HIG and Material guidelines, usability labs and ACM SIGCHI research
+Browser support: Works in all major browsers (Baseline Widely available). Browsers support every web feature that the site found in this code.
+
+Steps:
+1. Ask me the few questions you need about my product and users first.
+2. Explain the method to me step by step for my case, not in general.
+3. Make the outputs of the method (for example notes, a table or a checklist) in plain text I can share.
+4. Tell me what to do next and how I can know that it worked.
+
+The kindofui code below is a small working demo of the method.</code></pre></div>
+<h2 class="k-h">Code</h2>
+<div class="k-code"><div class="k-ch"><h3>HTML</h3><button type="button" class="k-btn" data-k-copy aria-label="Copy HTML">Copy</button></div><pre tabindex="0" role="region" aria-label="HTML"><code>&lt;div class=&quot;stage s-hci&quot; data-tabs=&quot;&quot;&gt;
+    &lt;div class=&quot;tb&quot; role=&quot;tablist&quot; aria-label=&quot;HCI principles&quot;&gt;
+      &lt;button type=&quot;button&quot; class=&quot;on&quot; data-tab=&quot;fb&quot; role=&quot;tab&quot; id=&quot;hci-t-fb&quot; aria-controls=&quot;hci-p-fb&quot; aria-selected=&quot;true&quot;&gt;Feedback&lt;/button&gt;
+      &lt;button type=&quot;button&quot; data-tab=&quot;sg&quot; role=&quot;tab&quot; id=&quot;hci-t-sg&quot; aria-controls=&quot;hci-p-sg&quot; aria-selected=&quot;false&quot; tabindex=&quot;-1&quot;&gt;Signifiers&lt;/button&gt;
+      &lt;button type=&quot;button&quot; data-tab=&quot;cn&quot; role=&quot;tab&quot; id=&quot;hci-t-cn&quot; aria-controls=&quot;hci-p-cn&quot; aria-selected=&quot;false&quot; tabindex=&quot;-1&quot;&gt;Constraints&lt;/button&gt;
+      &lt;button type=&quot;button&quot; data-tab=&quot;mp&quot; role=&quot;tab&quot; id=&quot;hci-t-mp&quot; aria-controls=&quot;hci-p-mp&quot; aria-selected=&quot;false&quot; tabindex=&quot;-1&quot;&gt;Mapping&lt;/button&gt;
+    &lt;/div&gt;
+    &lt;div class=&quot;pn&quot; data-panel=&quot;fb&quot; role=&quot;tabpanel&quot; id=&quot;hci-p-fb&quot; aria-labelledby=&quot;hci-t-fb&quot; tabindex=&quot;0&quot;&gt;&lt;div class=&quot;vs2&quot;&gt;
+      &lt;div&gt;&lt;span class=&quot;lb2 b&quot;&gt;Before&lt;/span&gt;&lt;button type=&quot;button&quot; class=&quot;pay&quot; data-hci=&quot;silent&quot;&gt;Pay ₹499&lt;/button&gt;&lt;small&gt;Tap it. Nothing changes, so you wonder if it worked and tap again. Double payment.&lt;/small&gt;&lt;/div&gt;
+      &lt;div&gt;&lt;span class=&quot;lb2 g&quot;&gt;After&lt;/span&gt;&lt;button type=&quot;button&quot; class=&quot;pay&quot; data-hci=&quot;pay&quot;&gt;Pay ₹499&lt;/button&gt;&lt;small&gt;Tap it. It shows progress, then a clear result. People always know the system's state.&lt;/small&gt;&lt;/div&gt;
+    &lt;/div&gt;&lt;/div&gt;
+    &lt;div class=&quot;pn&quot; data-panel=&quot;sg&quot; role=&quot;tabpanel&quot; id=&quot;hci-p-sg&quot; aria-labelledby=&quot;hci-t-sg&quot; tabindex=&quot;0&quot; hidden=&quot;&quot;&gt;&lt;div class=&quot;vs2&quot;&gt;
+      &lt;div&gt;&lt;span class=&quot;lb2 b&quot;&gt;Before&lt;/span&gt;&lt;span class=&quot;flat&quot;&gt;Download report&lt;/span&gt;&lt;small&gt;Plain text. Is it a label or a link? Nothing says &quot;tap me&quot;.&lt;/small&gt;&lt;/div&gt;
+      &lt;div&gt;&lt;span class=&quot;lb2 g&quot;&gt;After&lt;/span&gt;&lt;button type=&quot;button&quot; class=&quot;dl&quot; data-hci=&quot;dl&quot;&gt;⬇ Download report&lt;/button&gt;&lt;small&gt;Shape, colour, icon and a pointer cursor signal that it is clickable.&lt;/small&gt;&lt;/div&gt;
+    &lt;/div&gt;&lt;/div&gt;
+    &lt;div class=&quot;pn&quot; data-panel=&quot;cn&quot; role=&quot;tabpanel&quot; id=&quot;hci-p-cn&quot; aria-labelledby=&quot;hci-t-cn&quot; tabindex=&quot;0&quot; hidden=&quot;&quot;&gt;&lt;div class=&quot;vs2&quot;&gt;
+      &lt;div&gt;&lt;span class=&quot;lb2 b&quot;&gt;Before&lt;/span&gt;&lt;input class=&quot;in&quot; value=&quot;31/02/2025&quot; aria-label=&quot;Appointment date&quot;&gt;&lt;button type=&quot;button&quot; class=&quot;pay&quot; data-hci=&quot;book&quot;&gt;Book&lt;/button&gt;&lt;small class=&quot;err&quot; hidden=&quot;&quot;&gt;Invalid date. Start again.&lt;/small&gt;&lt;small&gt;Free typing lets people make mistakes, then scolds them afterwards.&lt;/small&gt;&lt;/div&gt;
+      &lt;div&gt;&lt;span class=&quot;lb2 g&quot;&gt;After&lt;/span&gt;&lt;div class=&quot;chips&quot;&gt;&lt;button type=&quot;button&quot; aria-pressed=&quot;false&quot;&gt;Tue 11 Nov&lt;/button&gt;&lt;button type=&quot;button&quot; aria-pressed=&quot;false&quot;&gt;Wed 12 Nov&lt;/button&gt;&lt;button type=&quot;button&quot; disabled=&quot;&quot;&gt;Thu 13 Nov · full&lt;/button&gt;&lt;/div&gt;&lt;small&gt;Only valid options are offered, so the error cannot happen.&lt;/small&gt;&lt;/div&gt;
+    &lt;/div&gt;&lt;/div&gt;
+    &lt;div class=&quot;pn&quot; data-panel=&quot;mp&quot; role=&quot;tabpanel&quot; id=&quot;hci-p-mp&quot; aria-labelledby=&quot;hci-t-mp&quot; tabindex=&quot;0&quot; hidden=&quot;&quot;&gt;&lt;div class=&quot;vs2&quot;&gt;
+      &lt;div&gt;&lt;span class=&quot;lb2 b&quot;&gt;Before&lt;/span&gt;&lt;div class=&quot;bg&quot;&gt;&lt;i&gt;&lt;/i&gt;&lt;i&gt;&lt;/i&gt;&lt;i&gt;&lt;/i&gt;&lt;i&gt;&lt;/i&gt;&lt;/div&gt;&lt;div class=&quot;kr&quot;&gt;&lt;button type=&quot;button&quot; data-k=&quot;1&quot; aria-label=&quot;Knob 1&quot;&gt;&lt;/button&gt;&lt;button type=&quot;button&quot; data-k=&quot;3&quot; aria-label=&quot;Knob 2&quot;&gt;&lt;/button&gt;&lt;button type=&quot;button&quot; data-k=&quot;0&quot; aria-label=&quot;Knob 3&quot;&gt;&lt;/button&gt;&lt;button type=&quot;button&quot; data-k=&quot;2&quot; aria-label=&quot;Knob 4&quot;&gt;&lt;/button&gt;&lt;/div&gt;&lt;small&gt;Four knobs in a row, four burners in a square. Trial and error.&lt;/small&gt;&lt;/div&gt;
+      &lt;div&gt;&lt;span class=&quot;lb2 g&quot;&gt;After&lt;/span&gt;&lt;div class=&quot;bg&quot;&gt;&lt;div&gt;&lt;i&gt;&lt;/i&gt;&lt;button type=&quot;button&quot; aria-label=&quot;Knob front left&quot;&gt;&lt;/button&gt;&lt;/div&gt;&lt;div&gt;&lt;i&gt;&lt;/i&gt;&lt;button type=&quot;button&quot; aria-label=&quot;Knob front right&quot;&gt;&lt;/button&gt;&lt;/div&gt;&lt;div&gt;&lt;i&gt;&lt;/i&gt;&lt;button type=&quot;button&quot; aria-label=&quot;Knob back left&quot;&gt;&lt;/button&gt;&lt;/div&gt;&lt;div&gt;&lt;i&gt;&lt;/i&gt;&lt;button type=&quot;button&quot; aria-label=&quot;Knob back right&quot;&gt;&lt;/button&gt;&lt;/div&gt;&lt;/div&gt;&lt;small&gt;Each control sits next to what it controls. No manual needed.&lt;/small&gt;&lt;/div&gt;
+    &lt;/div&gt;&lt;/div&gt;
+  &lt;/div&gt;</code></pre></div>
+<div class="k-code"><div class="k-ch"><h3>CSS</h3><button type="button" class="k-btn" data-k-copy aria-label="Copy CSS">Copy</button></div><pre tabindex="0" role="region" aria-label="CSS"><code>:root { --body: &quot;Figtree&quot;,system-ui,sans-serif; --mono: &quot;JetBrains Mono&quot;,ui-monospace,monospace; }
+/* fonts used (all on Google Fonts): Figtree, JetBrains Mono */
+/* base styles the site gives every demo (scoped to this demo) */
+.s-hci, .s-hci *, .s-hci *::before, .s-hci *::after { box-sizing: border-box; }
+.s-hci { position: relative; height: 290px; border-bottom: 1px solid transparent; overflow: hidden; font: 15px/1.55 system-ui, sans-serif; color: #1f2430; color-scheme: light; }
+.s-hci button { font: inherit; cursor: pointer; }
+[hidden] { display: none !important; }
+.s-hci { background: #fff; color: #1f2430; display: flex; flex-direction: column; font-size: 11px; }
+.s-hci .tb { display: flex; gap: 2px; padding: 6px 6px 0; border-bottom: 1px solid #e5e7eb; flex: none; overflow-x: auto; }
+.s-hci .tb button { border: 0; background: none; padding: 6px 8px; font: 600 11px var(--body); color: #6b7280; border-bottom: 2px solid transparent; white-space: nowrap; cursor: pointer; }
+.s-hci .tb button.on { color: #1f2430; border-bottom-color: #3557e0; }
+.s-hci .pn { flex: 1; min-height: 0; }
+.s-hci .pn:not([hidden]) { display: grid; }
+.s-hci .vs2 { height: auto; }
+.s-hci small { color: #666; line-height: 1.35; font-size: 10.5px; }
+.s-hci .pay { justify-self: start; border: 0; border-radius: 8px; background: #3557e0; color: #fff; padding: 8px 12px; font: 600 12px var(--body); cursor: pointer; }
+.s-hci .pay:disabled { opacity: .85; cursor: default; }
+.s-hci .sp { display: inline-block; width: 10px; height: 10px; border: 2px solid #fff; border-top-color: transparent; border-radius: 50%; animation: spin .7s linear infinite; vertical-align: -1px; margin-right: 6px; }
+.s-hci .flat { color: #444; font-size: 12px; }
+.s-hci .dl { justify-self: start; border: 1px solid #c7d0f5; background: #eef1ff; color: #2a45c7; border-radius: 8px; padding: 7px 10px; font: 600 12px var(--body); cursor: pointer; }
+.s-hci .dl:hover { background: #dfe5ff; }
+.s-hci .in { width: 100%; border: 1px solid #cfd4dc; border-radius: 6px; padding: 6px 8px; font: 12px var(--mono); color: #1f2430; background: #fff; }
+.s-hci .err { color: #dc2626; }
+.s-hci .chips { display: grid; gap: 5px; }
+.s-hci .chips button { border: 1px solid #cfd4dc; background: #fff; border-radius: 6px; padding: 6px 8px; font: 600 11px var(--body); color: #1f2430; text-align: left; cursor: pointer; }
+.s-hci .chips button[aria-pressed=&quot;true&quot;] { border-color: #16a34a; background: #e8f7ec; color: #166534; }
+.s-hci .chips button:disabled { color: #9aa0aa; background: #f3f4f7; cursor: not-allowed; }
+.s-hci .bg { display: grid; grid-template-columns: repeat(2,28px); gap: 8px; justify-content: center; }
+.s-hci .bg &gt; div { display: grid; gap: 5px; justify-items: center; }
+.s-hci .bg i { width: 28px; height: 28px; border-radius: 50%; background: #d6dae1; transition: background .2s,box-shadow .2s; }
+.s-hci .bg i.hot { background: #ef4444; box-shadow: 0 0 8px #f87171; }
+.s-hci .kr { display: flex; gap: 4px; justify-content: center; }
+.s-hci .kr button,.s-hci .bg button { width: 20px; height: 20px; border-radius: 50%; border: 2px solid #6b7280; background: #fff; cursor: pointer; padding: 0; }
+.s-hci .kr button.hot,.s-hci .bg button.hot { background: #6b7280; }
+.vs2 { display: grid; grid-template-columns: 1fr 1fr; height: 100%; font-size: 11px; color: #1f2430; }
+.vs2 &gt; div { padding: 10px 12px; display: grid; gap: 8px; align-content: start; position: relative; min-width: 0; }
+.vs2 &gt; div:first-child { background: #fff; border-right: 1px solid #e5e7eb; }
+.vs2 &gt; div:last-child { background: #fafafa; }
+.vs2 .lb2 { font: 700 10px var(--mono); letter-spacing: .06em; text-transform: uppercase; }
+.vs2 .lb2.b { color: #b42318; }
+.vs2 .lb2.g { color: #067647; }
+@keyframes spin {
+  to{transform:rotate(1turn)}
+}</code></pre></div>
+<div class="k-code"><div class="k-ch"><h3>JavaScript</h3><button type="button" class="k-btn" data-k-copy aria-label="Copy JavaScript">Copy</button></div><pre tabindex="0" role="region" aria-label="JavaScript"><code>(() =&gt; {
+  const $ = (s, r = document) =&gt; r.querySelector(s), $$ = (s, r = document) =&gt; [...r.querySelectorAll(s)];
+
+  /* generic tabs: a click shows the panel. A group whose markup has role=&quot;tablist&quot; also gets the W3C APG keyboard:
+     one Tab stop on the selected tab, Left and Right Arrow wrap, Home and End, and a tab opens its panel as soon as it gets focus */
+  $$('[data-tabs]').forEach(g=&gt;{
+    const tabs=$$('[data-tab]',g),aria=!!$('[role=tablist]',g);
+    const pick=(b,focus)=&gt;{
+      tabs.forEach(x=&gt;{const on=x===b;x.classList.toggle('on',on);if(aria){x.setAttribute('aria-selected',on);x.tabIndex=on?0:-1}});
+      $$('[data-panel]',g).forEach(p=&gt;p.hidden=p.dataset.panel!==b.dataset.tab);
+      if(focus)b.focus();
+    };
+    tabs.forEach(b=&gt;b.addEventListener('click',()=&gt;pick(b)));
+    if(aria)g.addEventListener('keydown',e=&gt;{
+      const i=tabs.indexOf(e.target),n=tabs.length;if(i&lt;0)return;
+      const j={ArrowRight:(i+1)%n,ArrowLeft:(i+n-1)%n,Home:0,End:n-1}[e.key];
+      if(j===undefined)return;e.preventDefault();pick(tabs[j],true);
+    });
+  });
+
+  /* ---------- HCI: before / after ---------- */
+  (() =&gt; { const st = $('.s-hci'); if (!st) return; const busy = new WeakSet();
+    st.addEventListener('click', e =&gt; { const t = e.target.closest('button'); if (!t || t.disabled) return;
+      const k = t.dataset.hci;
+      if (k === 'pay' &amp;&amp; !busy.has(t)) { busy.add(t); const o = t.textContent; t.disabled = true; t.innerHTML = '&lt;span class=&quot;sp&quot;&gt;&lt;/span&gt;Paying…';
+        setTimeout(() =&gt; { t.textContent = '✓ Paid ₹499'; }, 900); setTimeout(() =&gt; { t.textContent = o; t.disabled = false; busy.delete(t); }, 2400); }
+      else if (k === 'dl' &amp;&amp; !busy.has(t)) { busy.add(t); const o = t.textContent; t.textContent = '✓ Saved to Downloads'; setTimeout(() =&gt; { t.textContent = o; busy.delete(t); }, 1500); }
+      else if (k === 'book') { const er = t.parentElement.querySelector('.err'); er.hidden = false; setTimeout(() =&gt; { er.hidden = true; }, 2200); }
+      else if (t.closest('.chips')) { const on = t.getAttribute('aria-pressed') !== 'true'; $$('.chips button', t.parentElement).forEach(b =&gt; b.setAttribute('aria-pressed', 'false')); t.setAttribute('aria-pressed', on); }
+      else if (t.closest('.kr')) { const bg = t.parentElement.previousElementSibling; const b = bg.children[+t.dataset.k]; if (b) { b.classList.toggle('hot'); t.classList.toggle('hot'); } }
+      else if (t.closest('.bg')) { t.parentElement.querySelector('i').classList.toggle('hot'); t.classList.toggle('hot'); } });
+  })();
+})();</code></pre></div>
+<h2 class="k-h">More in Process and methods</h2>
+<ul class="k-links">
+<li><a href="/patterns/persona">User persona</a><span>A persona is a short profile of a typical user, with goals, frustrations and context. The team builds it from research.</span></li>
+<li><a href="/patterns/journey">Customer journey map</a><span>A journey map shows the stages a person goes through. For each stage, it shows what they do and feel, where it hurts, and ideas to fix it.</span></li>
+<li><a href="/patterns/cardsort">Card sorting</a><span>Users sort topics into groups that make sense to them. The result shows how to structure menus and categories.</span></li>
+<li><a href="/patterns/ia">Information architecture (sitemap)</a><span>A sitemap shows every page and the group it belongs to. Teams plan it before any visual design, so that people can find things.</span></li>
+<li><a href="/patterns/fidelity">Wireframe vs mockup vs prototype</a><span>These are three levels of detail. Wireframes test structure. Mockups show the final look.</span></li>
+</ul>
+</main>
+<footer class="k-foot"><a href="/#hci">See this pattern in the full library</a></footer>
+<div id="k-say" role="status" style="position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)"></div>
+</div>
+<script>
+(() => {
+  const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
+
+  /* generic tabs: a click shows the panel. A group whose markup has role="tablist" also gets the W3C APG keyboard:
+     one Tab stop on the selected tab, Left and Right Arrow wrap, Home and End, and a tab opens its panel as soon as it gets focus */
+  $$('[data-tabs]').forEach(g=>{
+    const tabs=$$('[data-tab]',g),aria=!!$('[role=tablist]',g);
+    const pick=(b,focus)=>{
+      tabs.forEach(x=>{const on=x===b;x.classList.toggle('on',on);if(aria){x.setAttribute('aria-selected',on);x.tabIndex=on?0:-1}});
+      $$('[data-panel]',g).forEach(p=>p.hidden=p.dataset.panel!==b.dataset.tab);
+      if(focus)b.focus();
+    };
+    tabs.forEach(b=>b.addEventListener('click',()=>pick(b)));
+    if(aria)g.addEventListener('keydown',e=>{
+      const i=tabs.indexOf(e.target),n=tabs.length;if(i<0)return;
+      const j={ArrowRight:(i+1)%n,ArrowLeft:(i+n-1)%n,Home:0,End:n-1}[e.key];
+      if(j===undefined)return;e.preventDefault();pick(tabs[j],true);
+    });
+  });
+
+  /* ---------- HCI: before / after ---------- */
+  (() => { const st = $('.s-hci'); if (!st) return; const busy = new WeakSet();
+    st.addEventListener('click', e => { const t = e.target.closest('button'); if (!t || t.disabled) return;
+      const k = t.dataset.hci;
+      if (k === 'pay' && !busy.has(t)) { busy.add(t); const o = t.textContent; t.disabled = true; t.innerHTML = '<span class="sp"></span>Paying…';
+        setTimeout(() => { t.textContent = '✓ Paid ₹499'; }, 900); setTimeout(() => { t.textContent = o; t.disabled = false; busy.delete(t); }, 2400); }
+      else if (k === 'dl' && !busy.has(t)) { busy.add(t); const o = t.textContent; t.textContent = '✓ Saved to Downloads'; setTimeout(() => { t.textContent = o; busy.delete(t); }, 1500); }
+      else if (k === 'book') { const er = t.parentElement.querySelector('.err'); er.hidden = false; setTimeout(() => { er.hidden = true; }, 2200); }
+      else if (t.closest('.chips')) { const on = t.getAttribute('aria-pressed') !== 'true'; $$('.chips button', t.parentElement).forEach(b => b.setAttribute('aria-pressed', 'false')); t.setAttribute('aria-pressed', on); }
+      else if (t.closest('.kr')) { const bg = t.parentElement.previousElementSibling; const b = bg.children[+t.dataset.k]; if (b) { b.classList.toggle('hot'); t.classList.toggle('hot'); } }
+      else if (t.closest('.bg')) { t.parentElement.querySelector('i').classList.toggle('hot'); t.classList.toggle('hot'); } });
+  })();
+})();
+</script>
+<script>
+(() => {
+  const say = document.getElementById('k-say');
+  document.querySelectorAll('[data-k-copy]').forEach(b => b.addEventListener('click', async () => {
+    const pre = b.closest('.k-code').querySelector('pre'); let ok = true;
+    try { await navigator.clipboard.writeText(pre.textContent); } catch (_) { ok = false; const r = document.createRange(); r.selectNodeContents(pre); const s = getSelection(); s.removeAllRanges(); s.addRange(r); }
+    b.textContent = ok ? 'Copied' : 'Press Ctrl+C'; say.textContent = ok ? 'Copied' : 'The text is selected. Press Ctrl+C to copy it.';
+    setTimeout(() => { b.textContent = 'Copy'; say.textContent = ''; }, 2000);
+  }));
+})();
+</script>
+</body>
+</html>

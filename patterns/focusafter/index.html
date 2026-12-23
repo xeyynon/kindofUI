@@ -1,0 +1,214 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script>try{var kt=localStorage.getItem("kui-theme");if(kt==="light"||kt==="dark")document.documentElement.setAttribute("data-theme",kt)}catch(e){}</script>
+<script>window.va=window.va||function(){(window.vaq=window.vaq||[]).push(arguments)};</script>
+<script defer src="/_vercel/insights/script.js"></script>
+<title>Focus after actions: live demo, when to use it and code | kindofui</title>
+<meta name="description" content="After a delete, a closed dialog or a new view, put keyboard focus in a sensible place. Good places are the next item or the button that opened the dialog.">
+<link rel="canonical" href="https://kindofui.vercel.app/patterns/focusafter">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="kindofui">
+<meta property="og:title" content="Focus after actions: live demo, when to use it and code | kindofui">
+<meta property="og:description" content="After a delete, a closed dialog or a new view, put keyboard focus in a sensible place. Good places are the next item or the button that opened the dialog.">
+<meta property="og:url" content="https://kindofui.vercel.app/patterns/focusafter">
+<meta property="og:image" content="https://kindofui.vercel.app/docs/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" type="image/png" href="/patterns/icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&amp;family=Figtree:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@400;600&amp;display=swap">
+<style>
+:root{--k-bg:#eceff3;--k-surface:#fff;--k-fg:#151821;--k-muted:#596273;--k-line:#d5dae2;--k-field:#6f7888;--k-accent:#3557e0}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--k-bg:#0e1015;--k-surface:#171a21;--k-fg:#e7e9ee;--k-muted:#9aa3b2;--k-line:#2a2f3a;--k-field:#68717f;--k-accent:#8aa2ff;color-scheme:dark}}
+:root[data-theme="dark"]{--k-bg:#0e1015;--k-surface:#171a21;--k-fg:#e7e9ee;--k-muted:#9aa3b2;--k-line:#2a2f3a;--k-field:#68717f;--k-accent:#8aa2ff;color-scheme:dark}
+body{margin:0;background:var(--k-bg);color:var(--k-fg);font:400 16px/1.6 Figtree,system-ui,sans-serif}
+.k-page{max-width:760px;margin:0 auto;padding:0 max(16px,env(safe-area-inset-right,0px)) 64px max(16px,env(safe-area-inset-left,0px))}
+.k-page.k-wide{max-width:1240px}
+.k-top{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:4px 20px;min-height:68px;border-bottom:1px solid var(--k-line);margin-bottom:32px}
+.k-brand{font:700 25px/1.2 "Bricolage Grotesque",system-ui,sans-serif;color:var(--k-fg);text-decoration:none}
+.k-top nav{display:flex;gap:20px}
+.k-top a,.k-links a{display:inline-flex;align-items:center;min-height:44px}
+.k-page a{color:var(--k-fg);text-underline-offset:3px}
+.k-top nav a{font-size:14px;font-weight:500;text-decoration:none}
+.k-page a:hover{text-decoration:underline}
+.k-page a:focus-visible,.k-btn:focus-visible,.k-code pre:focus-visible{outline:2px solid var(--k-accent);outline-offset:2px}
+.k-sec{margin:0 0 4px;font-size:14px;color:var(--k-muted)}
+.k-page h1{margin:0 0 12px;font:700 39px/1.12 "Bricolage Grotesque",system-ui,sans-serif;letter-spacing:-.02em;overflow-wrap:anywhere}
+.k-page h2.k-h{margin:40px 0 12px;font:700 25px/1.15 "Bricolage Grotesque",system-ui,sans-serif;letter-spacing:-.01em}
+.k-lead{margin:0 0 24px;font-size:20px;line-height:1.5}
+.k-demo{border:1px solid var(--k-line);border-radius:14px;overflow:hidden;background:var(--k-surface)}
+.k-facts{margin:24px 0 0}
+.k-facts div{padding:12px 0;border-bottom:1px solid var(--k-line)}
+.k-facts dt{font-weight:600}
+.k-facts dd{margin:0;color:var(--k-muted)}
+.k-code{margin:0 0 20px}
+.k-ch{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:8px}
+.k-ch h3{margin:0;font:600 16px/1.4 Figtree,system-ui,sans-serif}
+.k-code pre{margin:0;max-height:360px;overflow:auto;padding:14px;border:1px solid var(--k-line);border-radius:10px;background:var(--k-surface);color:var(--k-fg);font:13px/1.55 "JetBrains Mono",ui-monospace,monospace;tab-size:2}
+.k-code pre.k-wrap{white-space:pre-wrap;overflow-wrap:anywhere}
+.k-btn{min-height:36px;padding:0 12px;border:1px solid var(--k-line);border-radius:10px;background:var(--k-surface);color:var(--k-fg);font:500 14px/1.2 Figtree,system-ui,sans-serif;cursor:pointer}
+.k-btn:hover{border-color:var(--k-field)}
+.k-links{list-style:none;margin:0;padding:0}
+.k-links li{border-bottom:1px solid var(--k-line);padding:4px 0 10px}
+.k-links span{display:block;font-size:14px;color:var(--k-muted)}
+.k-wide .k-links{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,340px),1fr));gap:0 32px}
+.k-foot{margin-top:48px;font-size:14px;color:var(--k-muted)}
+@media (max-width:640px){.k-page h1{font-size:31px}.k-lead{font-size:16px}}
+@media (pointer:coarse){.k-btn{min-height:44px}}
+@media (prefers-reduced-motion:reduce){.k-demo *,.k-demo *::before,.k-demo *::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}}
+</style>
+<style>
+:root { --body: "Figtree",system-ui,sans-serif; }
+/* fonts used (all on Google Fonts): Figtree */
+/* base styles the site gives every demo (scoped to this demo) */
+.s-fcs, .s-fcs *, .s-fcs *::before, .s-fcs *::after { box-sizing: border-box; }
+.s-fcs { position: relative; height: 290px; border-bottom: 1px solid transparent; overflow: hidden; font: 15px/1.55 system-ui, sans-serif; color: #1f2430; color-scheme: light; }
+.s-fcs button { font: inherit; cursor: pointer; }
+.s-dly,.s-rsv,.s-esum,.s-lbl,.s-pwd,.s-dbl,.s-deb,.s-inl,.s-fcs,.s-back { background: #fff; color: #1f2430; font-size: 12px; padding: 12px 14px; }
+.s-esum .seg,.s-lbl .seg,.s-pwd .seg,.s-fcs .seg,.s-back .seg { display: flex; border: 1px solid #c9ced8; border-radius: 7px; overflow: hidden; margin-bottom: 9px; }
+.s-esum .seg button,.s-lbl .seg button,.s-pwd .seg button,.s-fcs .seg button,.s-back .seg button { flex: 1; border: 0; border-left: 1px solid #c9ced8; background: #fff; color: #4a5160; padding: 5px 6px; font: 600 11px var(--body); }
+.s-esum .seg button:first-child,.s-lbl .seg button:first-child,.s-pwd .seg button:first-child,.s-fcs .seg button:first-child,.s-back .seg button:first-child { border-left: 0; }
+.s-esum .seg [aria-pressed="true"],.s-lbl .seg [aria-pressed="true"],.s-pwd .seg [aria-pressed="true"],.s-fcs .seg [aria-pressed="true"],.s-back .seg [aria-pressed="true"] { background: #1f2430; color: #fff; }
+.s-dly .act,.s-rsv .act,.s-esum .act,.s-lbl .act,.s-pwd .act,.s-dbl .act,.s-inl .act,.s-fcs .act,.s-back .act { border: 1px solid #1f2430; background: #1f2430; color: #fff; border-radius: 6px; padding: 6px 12px; font: 600 12px var(--body); }
+.s-dly .ghost,.s-rsv .ghost,.s-fcs .ghost,.s-back .ghost { border: 1px solid #c9ced8; background: #fff; color: #1f2430; border-radius: 6px; padding: 5px 10px; font: 600 11px var(--body); }
+.s-fcs { display: grid; grid-template-rows: auto auto 1fr auto; gap: 0; }
+.s-fcs .tip { font-size: 11px; color: #5f6672; margin-bottom: 7px; }
+.s-fcs ul { margin: 0; padding: 0; list-style: none; border: 1px solid #e3e6ec; border-radius: 8px; overflow: hidden; }
+.s-fcs li { display: flex; justify-content: space-between; align-items: center; padding: 6px 9px; border-top: 1px solid #eef0f3; font-size: 12px; }
+.s-fcs li:first-child { border-top: 0; }
+.s-fcs .ghost:focus-visible,.s-fcs .act:focus-visible { outline: 3px solid #3557e0; outline-offset: 2px; }
+.s-fcs .now { display: flex; justify-content: space-between; align-items: center; gap: 8px; padding-top: 8px; font-size: 11px; color: #5f6672; }
+.s-fcs .now b { color: #1f2430; }
+.s-fcs .now b.lost { color: #b3261e; }
+
+</style>
+</head>
+<body>
+<div class="k-page">
+<header class="k-top"><a class="k-brand" href="/">kindofui</a><nav aria-label="Site"><a href="/patterns/">All patterns</a><a href="https://github.com/xeyynon/kindofUI">GitHub</a></nav></header>
+<main>
+<p class="k-sec">Accessibility and motion</p>
+<h1>Focus after actions</h1>
+<p class="k-lead">After a delete, a closed dialog or a new view, put keyboard focus in a sensible place. Good places are the next item or the button that opened the dialog. When focus goes to the page itself, keyboard and screen reader users land at the top again.</p>
+<div class="k-demo" role="group" aria-label="Live demo: Focus after actions">
+<div class="stage s-fcs">
+    <div class="seg" role="group" aria-label="Version"><button type="button" aria-pressed="true" data-m="lost">Focus is lost</button><button type="button" aria-pressed="false" data-m="kept">Focus moves on</button></div>
+    <p class="tip">Use Tab to reach a Delete button and press Enter.</p>
+    <ul></ul>
+    <div class="now"><span>Focus is on: <b>nothing yet</b></span><button class="ghost" type="button">Reset</button></div>
+  </div>
+
+</div>
+<dl class="k-facts">
+<div><dt>Good for</dt><dd>Deletes, dialogs, inline edits and single-page apps.</dd></div>
+<div><dt>Watch out</dt><dd>Focus that moves on every update, instead of only after the person acts.</dd></div>
+<div><dt>Based on</dt><dd>WAI-ARIA Authoring Practices, modal dialog pattern; Gatsby and Fable user testing of client-side routing (2019).</dd></div>
+<div><dt>Browser support</dt><dd>Works in all major browsers (Baseline Widely available). Browsers support every web feature that the site found in this code.</dd></div>
+</dl>
+<h2 class="k-h">Prompt for an AI assistant</h2>
+<div class="k-code"><div class="k-ch"><h3>Prompt</h3><button type="button" class="k-btn" data-k-copy aria-label="Copy Prompt">Copy</button></div><pre tabindex="0" role="region" aria-label="Prompt" class="k-wrap"><code>Make my UI follow this accessibility and motion practice: Focus after actions.
+
+What it is: After a delete, a closed dialog or a new view, put keyboard focus in a sensible place. Good places are the next item or the button that opened the dialog. When focus goes to the page itself, keyboard and screen reader users land at the top again.
+Good for: Deletes, dialogs, inline edits and single-page apps.
+Watch out: Focus that moves on every update, instead of only after the person acts.
+Based on: WAI-ARIA Authoring Practices, modal dialog pattern; Gatsby and Fable user testing of client-side routing (2019)
+Browser support: Works in all major browsers (Baseline Widely available). Browsers support every web feature that the site found in this code.
+
+Steps:
+1. Audit every page and component that I share against this practice. List each problem with its element.
+2. Fix the problems in code. Change the visual design only as much as necessary.
+3. Follow WCAG 2.2 AA. For each fix, say which success criterion it covers.
+4. Tell me how to test it myself: keyboard only, a screen reader, 200% zoom and reduced motion.
+
+The kindofui code below is a small working demo of the practice.</code></pre></div>
+<h2 class="k-h">Code</h2>
+<div class="k-code"><div class="k-ch"><h3>HTML</h3><button type="button" class="k-btn" data-k-copy aria-label="Copy HTML">Copy</button></div><pre tabindex="0" role="region" aria-label="HTML"><code>&lt;div class=&quot;stage s-fcs&quot;&gt;
+    &lt;div class=&quot;seg&quot; role=&quot;group&quot; aria-label=&quot;Version&quot;&gt;&lt;button type=&quot;button&quot; aria-pressed=&quot;true&quot; data-m=&quot;lost&quot;&gt;Focus is lost&lt;/button&gt;&lt;button type=&quot;button&quot; aria-pressed=&quot;false&quot; data-m=&quot;kept&quot;&gt;Focus moves on&lt;/button&gt;&lt;/div&gt;
+    &lt;p class=&quot;tip&quot;&gt;Use Tab to reach a Delete button and press Enter.&lt;/p&gt;
+    &lt;ul&gt;&lt;/ul&gt;
+    &lt;div class=&quot;now&quot;&gt;&lt;span&gt;Focus is on: &lt;b&gt;nothing yet&lt;/b&gt;&lt;/span&gt;&lt;button class=&quot;ghost&quot; type=&quot;button&quot;&gt;Reset&lt;/button&gt;&lt;/div&gt;
+  &lt;/div&gt;</code></pre></div>
+<div class="k-code"><div class="k-ch"><h3>CSS</h3><button type="button" class="k-btn" data-k-copy aria-label="Copy CSS">Copy</button></div><pre tabindex="0" role="region" aria-label="CSS"><code>:root { --body: &quot;Figtree&quot;,system-ui,sans-serif; }
+/* fonts used (all on Google Fonts): Figtree */
+/* base styles the site gives every demo (scoped to this demo) */
+.s-fcs, .s-fcs *, .s-fcs *::before, .s-fcs *::after { box-sizing: border-box; }
+.s-fcs { position: relative; height: 290px; border-bottom: 1px solid transparent; overflow: hidden; font: 15px/1.55 system-ui, sans-serif; color: #1f2430; color-scheme: light; }
+.s-fcs button { font: inherit; cursor: pointer; }
+.s-dly,.s-rsv,.s-esum,.s-lbl,.s-pwd,.s-dbl,.s-deb,.s-inl,.s-fcs,.s-back { background: #fff; color: #1f2430; font-size: 12px; padding: 12px 14px; }
+.s-esum .seg,.s-lbl .seg,.s-pwd .seg,.s-fcs .seg,.s-back .seg { display: flex; border: 1px solid #c9ced8; border-radius: 7px; overflow: hidden; margin-bottom: 9px; }
+.s-esum .seg button,.s-lbl .seg button,.s-pwd .seg button,.s-fcs .seg button,.s-back .seg button { flex: 1; border: 0; border-left: 1px solid #c9ced8; background: #fff; color: #4a5160; padding: 5px 6px; font: 600 11px var(--body); }
+.s-esum .seg button:first-child,.s-lbl .seg button:first-child,.s-pwd .seg button:first-child,.s-fcs .seg button:first-child,.s-back .seg button:first-child { border-left: 0; }
+.s-esum .seg [aria-pressed=&quot;true&quot;],.s-lbl .seg [aria-pressed=&quot;true&quot;],.s-pwd .seg [aria-pressed=&quot;true&quot;],.s-fcs .seg [aria-pressed=&quot;true&quot;],.s-back .seg [aria-pressed=&quot;true&quot;] { background: #1f2430; color: #fff; }
+.s-dly .act,.s-rsv .act,.s-esum .act,.s-lbl .act,.s-pwd .act,.s-dbl .act,.s-inl .act,.s-fcs .act,.s-back .act { border: 1px solid #1f2430; background: #1f2430; color: #fff; border-radius: 6px; padding: 6px 12px; font: 600 12px var(--body); }
+.s-dly .ghost,.s-rsv .ghost,.s-fcs .ghost,.s-back .ghost { border: 1px solid #c9ced8; background: #fff; color: #1f2430; border-radius: 6px; padding: 5px 10px; font: 600 11px var(--body); }
+.s-fcs { display: grid; grid-template-rows: auto auto 1fr auto; gap: 0; }
+.s-fcs .tip { font-size: 11px; color: #5f6672; margin-bottom: 7px; }
+.s-fcs ul { margin: 0; padding: 0; list-style: none; border: 1px solid #e3e6ec; border-radius: 8px; overflow: hidden; }
+.s-fcs li { display: flex; justify-content: space-between; align-items: center; padding: 6px 9px; border-top: 1px solid #eef0f3; font-size: 12px; }
+.s-fcs li:first-child { border-top: 0; }
+.s-fcs .ghost:focus-visible,.s-fcs .act:focus-visible { outline: 3px solid #3557e0; outline-offset: 2px; }
+.s-fcs .now { display: flex; justify-content: space-between; align-items: center; gap: 8px; padding-top: 8px; font-size: 11px; color: #5f6672; }
+.s-fcs .now b { color: #1f2430; }
+.s-fcs .now b.lost { color: #b3261e; }</code></pre></div>
+<div class="k-code"><div class="k-ch"><h3>JavaScript</h3><button type="button" class="k-btn" data-k-copy aria-label="Copy JavaScript">Copy</button></div><pre tabindex="0" role="region" aria-label="JavaScript"><code>(() =&gt; {
+  const $ = (s, r = document) =&gt; r.querySelector(s), $$ = (s, r = document) =&gt; [...r.querySelectorAll(s)];
+
+  // focus after actions: delete with the keyboard and see where focus goes
+  (() =&gt; {
+    const st = $('.s-fcs'); if (!st) return;
+    const ul = $('ul', st), now = $('.now b', st); let mode = 'lost';
+    const reset = () =&gt; { ul.innerHTML = ['Invoice 1042', 'Invoice 1041', 'Invoice 1040', 'Invoice 1039'].map(n =&gt; `&lt;li&gt;&lt;span&gt;${n}&lt;/span&gt;&lt;button class=&quot;ghost&quot; type=&quot;button&quot; aria-label=&quot;Delete ${n}&quot;&gt;Delete&lt;/button&gt;&lt;/li&gt;`).join(''); now.textContent = 'nothing yet'; now.className = ''; };
+    const where = () =&gt; { const a = document.activeElement; if (a &amp;&amp; st.contains(a)) { now.textContent = a.getAttribute('aria-label') || a.textContent; now.className = ''; } else { now.textContent = 'the page (lost)'; now.className = 'lost'; } };
+    ul.addEventListener('click', e =&gt; { const b = e.target.closest('button'); if (!b) return; const li = b.closest('li'), next = li.nextElementSibling || li.previousElementSibling; li.remove();
+      if (mode === 'kept' &amp;&amp; next) $('button', next).focus(); else b.blur(); setTimeout(where, 30); });
+    st.addEventListener('focusin', where);
+    $$('.seg button', st).forEach(b =&gt; b.addEventListener('click', () =&gt; { mode = b.dataset.m; $$('.seg button', st).forEach(x =&gt; x.setAttribute('aria-pressed', x === b)); reset(); }));
+    $('.now .ghost', st).addEventListener('click', reset); reset();
+  })();
+})();</code></pre></div>
+<h2 class="k-h">More in Accessibility and motion</h2>
+<ul class="k-links">
+<li><a href="/patterns/aria">Semantic HTML &amp; ARIA</a><span>Use real buttons, labels and alt text so screen readers can announce what things are. Add ARIA only when native HTML cannot do it.</span></li>
+<li><a href="/patterns/reducedmotion">Reduced motion</a><span>Some people get dizzy or sick from movement. Respect the system &quot;reduce motion&quot; setting (the prefers-reduced-motion media query).</span></li>
+<li><a href="/patterns/easing">Easing curves</a><span>Easing controls how motion gets faster and slower. Ease-out feels natural for things that enter the screen. A little overshoot feels springy.</span></li>
+<li><a href="/patterns/transitions">Page transitions</a><span>Motion between screens shows where you came from and where you went.</span></li>
+<li><a href="/patterns/a11y">Accessibility-first (WCAG)</a><span>Design so that everyone can use it, including people with low vision, motor issues or screen readers.</span></li>
+</ul>
+</main>
+<footer class="k-foot"><a href="/#focusafter">See this pattern in the full library</a></footer>
+<div id="k-say" role="status" style="position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)"></div>
+</div>
+<script>
+(() => {
+  const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
+
+  // focus after actions: delete with the keyboard and see where focus goes
+  (() => {
+    const st = $('.s-fcs'); if (!st) return;
+    const ul = $('ul', st), now = $('.now b', st); let mode = 'lost';
+    const reset = () => { ul.innerHTML = ['Invoice 1042', 'Invoice 1041', 'Invoice 1040', 'Invoice 1039'].map(n => `<li><span>${n}</span><button class="ghost" type="button" aria-label="Delete ${n}">Delete</button></li>`).join(''); now.textContent = 'nothing yet'; now.className = ''; };
+    const where = () => { const a = document.activeElement; if (a && st.contains(a)) { now.textContent = a.getAttribute('aria-label') || a.textContent; now.className = ''; } else { now.textContent = 'the page (lost)'; now.className = 'lost'; } };
+    ul.addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; const li = b.closest('li'), next = li.nextElementSibling || li.previousElementSibling; li.remove();
+      if (mode === 'kept' && next) $('button', next).focus(); else b.blur(); setTimeout(where, 30); });
+    st.addEventListener('focusin', where);
+    $$('.seg button', st).forEach(b => b.addEventListener('click', () => { mode = b.dataset.m; $$('.seg button', st).forEach(x => x.setAttribute('aria-pressed', x === b)); reset(); }));
+    $('.now .ghost', st).addEventListener('click', reset); reset();
+  })();
+})();
+</script>
+<script>
+(() => {
+  const say = document.getElementById('k-say');
+  document.querySelectorAll('[data-k-copy]').forEach(b => b.addEventListener('click', async () => {
+    const pre = b.closest('.k-code').querySelector('pre'); let ok = true;
+    try { await navigator.clipboard.writeText(pre.textContent); } catch (_) { ok = false; const r = document.createRange(); r.selectNodeContents(pre); const s = getSelection(); s.removeAllRanges(); s.addRange(r); }
+    b.textContent = ok ? 'Copied' : 'Press Ctrl+C'; say.textContent = ok ? 'Copied' : 'The text is selected. Press Ctrl+C to copy it.';
+    setTimeout(() => { b.textContent = 'Copy'; say.textContent = ''; }, 2000);
+  }));
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,173 @@
+#!/usr/bin/env node
+// Writes one HTML page per pattern, so each pattern has its own address, title and description:
+//   patterns/<id>/index.html, patterns/index.html (the list), patterns/icon.png, sitemap.xml, robots.txt,
+//   and the pattern list in README.md between the two pattern-list comments.
+// Everything comes from patterns.json (made by scripts/agent-files.cjs), and each page runs the same code that visitors copy.
+// The home page stays one file. Plain Node, no packages.
+//   node scripts/pattern-pages.cjs          write the files
+//   node scripts/pattern-pages.cjs --check  exit 1 if any file differs from what patterns.json would produce
+const fs = require('fs'), path = require('path');
+const ROOT = path.join(__dirname, '..'), SITE = 'https://kindofui.vercel.app', REPO = 'https://github.com/xeyynon/kindofUI';
+const data = JSON.parse(fs.readFileSync(path.join(ROOT, 'patterns.json'), 'utf8')), P = data.patterns;
+const esc = s => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+const stop = s => /[.!?]$/.test(s) ? s : s + '.';
+const secs = []; P.forEach(p => { let s = secs.find(x => x.id === p.section); if (!s) secs.push(s = { id: p.section, name: p.sectionName, items: [] }); s.items.push(p); });
+
+/* whole sentences only, up to about 155 characters */
+function summary(t) { let out = ''; for (const s of t.match(/[^.!?]+[.!?]+(\s|$)/g) || [t]) { if (out && (out + s).trim().length > 155) break; out += s; } return out.trim(); }
+
+const GOOGLE = { 'Bricolage Grotesque': 'Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800', Figtree: 'Figtree:wght@400;500;600;700', 'JetBrains Mono': 'JetBrains+Mono:wght@400;600', VT323: 'VT323', 'DM Serif Display': 'DM+Serif+Display', Caveat: 'Caveat:wght@500', 'Press Start 2P': 'Press+Start+2P', 'Poiret One': 'Poiret+One' };
+const fontsUrl = css => 'https://fonts.googleapis.com/css2?' + Object.keys(GOOGLE).filter(f => ['Bricolage Grotesque', 'Figtree', 'JetBrains Mono'].includes(f) || css.includes(f)).map(f => 'family=' + GOOGLE[f]).join('&') + '&display=swap';
+
+/* Page styles. Every name starts with k- so a demo's own classes and custom properties cannot clash with them. */
+const CSS = `:root{--k-bg:#eceff3;--k-surface:#fff;--k-fg:#151821;--k-muted:#596273;--k-line:#d5dae2;--k-field:#6f7888;--k-accent:#3557e0}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--k-bg:#0e1015;--k-surface:#171a21;--k-fg:#e7e9ee;--k-muted:#9aa3b2;--k-line:#2a2f3a;--k-field:#68717f;--k-accent:#8aa2ff;color-scheme:dark}}
+:root[data-theme="dark"]{--k-bg:#0e1015;--k-surface:#171a21;--k-fg:#e7e9ee;--k-muted:#9aa3b2;--k-line:#2a2f3a;--k-field:#68717f;--k-accent:#8aa2ff;color-scheme:dark}
+body{margin:0;background:var(--k-bg);color:var(--k-fg);font:400 16px/1.6 Figtree,system-ui,sans-serif}
+.k-page{max-width:760px;margin:0 auto;padding:0 max(16px,env(safe-area-inset-right,0px)) 64px max(16px,env(safe-area-inset-left,0px))}
+.k-page.k-wide{max-width:1240px}
+.k-top{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:4px 20px;min-height:68px;border-bottom:1px solid var(--k-line);margin-bottom:32px}
+.k-brand{font:700 25px/1.2 "Bricolage Grotesque",system-ui,sans-serif;color:var(--k-fg);text-decoration:none}
+.k-top nav{display:flex;gap:20px}
+.k-top a,.k-links a{display:inline-flex;align-items:center;min-height:44px}
+.k-page a{color:var(--k-fg);text-underline-offset:3px}
+.k-top nav a{font-size:14px;font-weight:500;text-decoration:none}
+.k-page a:hover{text-decoration:underline}
+.k-page a:focus-visible,.k-btn:focus-visible,.k-code pre:focus-visible{outline:2px solid var(--k-accent);outline-offset:2px}
+.k-sec{margin:0 0 4px;font-size:14px;color:var(--k-muted)}
+.k-page h1{margin:0 0 12px;font:700 39px/1.12 "Bricolage Grotesque",system-ui,sans-serif;letter-spacing:-.02em;overflow-wrap:anywhere}
+.k-page h2.k-h{margin:40px 0 12px;font:700 25px/1.15 "Bricolage Grotesque",system-ui,sans-serif;letter-spacing:-.01em}
+.k-lead{margin:0 0 24px;font-size:20px;line-height:1.5}
+.k-demo{border:1px solid var(--k-line);border-radius:14px;overflow:hidden;background:var(--k-surface)}
+.k-facts{margin:24px 0 0}
+.k-facts div{padding:12px 0;border-bottom:1px solid var(--k-line)}
+.k-facts dt{font-weight:600}
+.k-facts dd{margin:0;color:var(--k-muted)}
+.k-code{margin:0 0 20px}
+.k-ch{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:8px}
+.k-ch h3{margin:0;font:600 16px/1.4 Figtree,system-ui,sans-serif}
+.k-code pre{margin:0;max-height:360px;overflow:auto;padding:14px;border:1px solid var(--k-line);border-radius:10px;background:var(--k-surface);color:var(--k-fg);font:13px/1.55 "JetBrains Mono",ui-monospace,monospace;tab-size:2}
+.k-code pre.k-wrap{white-space:pre-wrap;overflow-wrap:anywhere}
+.k-btn{min-height:36px;padding:0 12px;border:1px solid var(--k-line);border-radius:10px;background:var(--k-surface);color:var(--k-fg);font:500 14px/1.2 Figtree,system-ui,sans-serif;cursor:pointer}
+.k-btn:hover{border-color:var(--k-field)}
+.k-links{list-style:none;margin:0;padding:0}
+.k-links li{border-bottom:1px solid var(--k-line);padding:4px 0 10px}
+.k-links span{display:block;font-size:14px;color:var(--k-muted)}
+.k-wide .k-links{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,340px),1fr));gap:0 32px}
+.k-foot{margin-top:48px;font-size:14px;color:var(--k-muted)}
+@media (max-width:640px){.k-page h1{font-size:31px}.k-lead{font-size:16px}}
+@media (pointer:coarse){.k-btn{min-height:44px}}
+@media (prefers-reduced-motion:reduce){.k-demo *,.k-demo *::before,.k-demo *::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}}`;
+
+const head = (title, desc, url, css) => `<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script>try{var kt=localStorage.getItem("kui-theme");if(kt==="light"||kt==="dark")document.documentElement.setAttribute("data-theme",kt)}catch(e){}</script>
+<script>window.va=window.va||function(){(window.vaq=window.vaq||[]).push(arguments)};</script>
+<script defer src="/_vercel/insights/script.js"></script>
+<title>${esc(title)}</title>
+<meta name="description" content="${esc(desc)}">
+<link rel="canonical" href="${url}">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="kindofui">
+<meta property="og:title" content="${esc(title)}">
+<meta property="og:description" content="${esc(desc)}">
+<meta property="og:url" content="${url}">
+<meta property="og:image" content="${SITE}/docs/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" type="image/png" href="/patterns/icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="${esc(fontsUrl(css))}">
+<style>
+${CSS}
+</style>
+`;
+const top = wide => `<div class="k-page${wide ? ' k-wide' : ''}">
+<header class="k-top"><a class="k-brand" href="/">kindofui</a><nav aria-label="Site"><a href="/patterns/">All patterns</a><a href="${REPO}">GitHub</a></nav></header>
+`;
+const codeBox = (name, code, wrap) => `<div class="k-code"><div class="k-ch"><h3>${name}</h3><button type="button" class="k-btn" data-k-copy aria-label="Copy ${name}">Copy</button></div><pre tabindex="0" role="region" aria-label="${name}"${wrap ? ' class="k-wrap"' : ''}><code>${esc(code.replace(/\s+$/, ''))}</code></pre></div>
+`;
+const COPY = `(() => {
+  const say = document.getElementById('k-say');
+  document.querySelectorAll('[data-k-copy]').forEach(b => b.addEventListener('click', async () => {
+    const pre = b.closest('.k-code').querySelector('pre'); let ok = true;
+    try { await navigator.clipboard.writeText(pre.textContent); } catch (_) { ok = false; const r = document.createRange(); r.selectNodeContents(pre); const s = getSelection(); s.removeAllRanges(); s.addRange(r); }
+    b.textContent = ok ? 'Copied' : 'Press Ctrl+C'; say.textContent = ok ? 'Copied' : 'The text is selected. Press Ctrl+C to copy it.';
+    setTimeout(() => { b.textContent = 'Copy'; say.textContent = ''; }, 2000);
+  }));
+})();`;
+
+function page(p) {
+  const url = `${SITE}/patterns/${p.id}`, sec = secs.find(s => s.id === p.section), i = sec.items.indexOf(p);
+  const near = Array.from({ length: Math.min(5, sec.items.length - 1) }, (_, k) => sec.items[(i + 1 + k) % sec.items.length]);
+  const facts = [['Also called', p.alsoCalled], ['Good for', p.goodFor], ['Watch out', p.watchOut], ['Limits and misuse', p.limits], ['Seen in', p.seenIn], ['Based on', p.basedOn], ['Browser support', p.browserSupport]].filter(f => f[1]);
+  return head(`${p.title}: live demo, when to use it and code | kindofui`, summary(p.description), url, p.code.css) +
+    `<style>\n${p.code.css}\n</style>\n</head>\n<body>\n` + top() +
+    `<main>
+<p class="k-sec">${esc(p.sectionName)}</p>
+<h1>${esc(p.title)}</h1>
+<p class="k-lead">${esc(p.description)}</p>
+<div class="k-demo" role="group" aria-label="Live demo: ${esc(p.title)}">
+${p.code.html}
+</div>
+<dl class="k-facts">
+${facts.map(([k, v]) => `<div><dt>${k}</dt><dd>${esc(stop(v))}</dd></div>`).join('\n')}
+</dl>
+<h2 class="k-h">Prompt for an AI assistant</h2>
+${codeBox('Prompt', p.prompt, true)}<h2 class="k-h">Code</h2>
+${codeBox('HTML', p.code.html)}${codeBox('CSS', p.code.css)}${p.code.js ? codeBox('JavaScript', p.code.js) : ''}<h2 class="k-h">More in ${esc(p.sectionName)}</h2>
+<ul class="k-links">
+${near.map(n => `<li><a href="/patterns/${n.id}">${esc(n.title)}</a><span>${esc(summary(n.description))}</span></li>`).join('\n')}
+</ul>
+</main>
+<footer class="k-foot"><a href="/#${p.id}">See this pattern in the full library</a></footer>
+<div id="k-say" role="status" style="position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)"></div>
+</div>
+${p.code.js ? `<script>\n${p.code.js}\n</script>\n` : ''}<script>
+${COPY}
+</script>
+</body>
+</html>
+`;
+}
+
+function indexPage() {
+  return head(`All ${P.length} UI and UX patterns | kindofui`, `${P.length} UI and UX patterns. Each pattern has its own page with a live demo, when to use it, and code that you can copy.`, `${SITE}/patterns/`, '') + `</head>\n<body>\n` + top(true) +
+    `<main>
+<h1>All patterns</h1>
+<p class="k-lead">${P.length} patterns. Each page has a live demo, when to use the pattern, and code that you can copy.</p>
+${secs.map(s => `<h2 class="k-h" id="${s.id}">${esc(s.name)}</h2>\n<ul class="k-links">\n${s.items.map(p => `<li><a href="/patterns/${p.id}">${esc(p.title)}</a><span>${esc(p.goodFor ? 'Good for: ' + p.goodFor : summary(p.description))}</span></li>`).join('\n')}\n</ul>`).join('\n')}
+</main>
+</div>
+</body>
+</html>
+`;
+}
+
+const md = s => String(s).replace(/([|<>*_[\]])/g, '\\$1');
+const readmeList = () => secs.map(s => `<details>\n<summary><b>${esc(s.name)}</b> (${s.items.length})</summary>\n\n| Pattern | Good for |\n|---|---|\n${s.items.map(p => `| [${md(p.title)}](${SITE}/patterns/${p.id}) | ${md(p.goodFor || summary(p.description))} |`).join('\n')}\n\n</details>`).join('\n\n');
+
+const files = { 'patterns/index.html': indexPage(), 'robots.txt': `User-agent: *\nAllow: /\n\nSitemap: ${SITE}/sitemap.xml\n`,
+  'sitemap.xml': `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${[`${SITE}/`, `${SITE}/patterns/`, ...P.map(p => `${SITE}/patterns/${p.id}`)].map(u => `  <url><loc>${u}</loc></url>`).join('\n')}\n</urlset>\n` };
+P.forEach(p => { if (!/^[\w-]+$/.test(p.id)) throw new Error('Unsafe id: ' + p.id); files[`patterns/${p.id}/index.html`] = page(p); });
+const icon = /rel="icon"[^>]*href="data:image\/png;base64,([^"]+)"/.exec(fs.readFileSync(path.join(ROOT, 'src', 'head.html'), 'utf8'));
+if (!icon) throw new Error('No icon found in src/head.html');
+files['patterns/icon.png'] = Buffer.from(icon[1], 'base64');
+const RM = path.join(ROOT, 'README.md'), rm = fs.readFileSync(RM, 'utf8').replace(/\r\n/g, '\n'), RE = /(<!-- pattern-list:start[^>]*-->\n)[\s\S]*?(\n<!-- pattern-list:end -->)/;
+if (!RE.test(rm)) throw new Error('README.md has no pattern-list comments');
+files['README.md'] = rm.replace(RE, (m, a, b) => a + readmeList() + b);
+
+const same = (f, t) => { const fp = path.join(ROOT, f); return fs.existsSync(fp) && (Buffer.isBuffer(t) ? fs.readFileSync(fp).equals(t) : fs.readFileSync(fp, 'utf8').replace(/\r\n/g, '\n') === t.replace(/\r\n/g, '\n')); };
+const stale = Object.keys(files).filter(f => !same(f, files[f]));
+const dir = path.join(ROOT, 'patterns'), extra = fs.existsSync(dir) ? fs.readdirSync(dir).filter(d => !['index.html', 'icon.png'].includes(d) && !P.some(p => p.id === d)) : [];
+if (process.argv.includes('--check')) {
+  if (stale.length || extra.length) { console.error(`Pattern pages are out of date: ${stale.length} differ, ${extra.length} no longer in patterns.json.\n` + [...stale, ...extra.map(e => 'patterns/' + e)].slice(0, 20).join('\n')); process.exit(1); }
+  console.log(`Pattern pages match patterns.json: ${P.length} pages.`);
+} else {
+  for (const f of stale) { fs.mkdirSync(path.dirname(path.join(ROOT, f)), { recursive: true }); fs.writeFileSync(path.join(ROOT, f), f === 'README.md' && /\r\n/.test(fs.readFileSync(RM, 'utf8')) ? files[f].replace(/\n/g, '\r\n') : files[f]); }
+  extra.forEach(e => console.log('No longer in patterns.json (left in place, review and remove by hand): patterns/' + e));
+  console.log(`${P.length} pattern pages: wrote ${stale.length} changed files.`);
+}

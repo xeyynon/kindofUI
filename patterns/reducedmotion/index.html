@@ -1,0 +1,200 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script>try{var kt=localStorage.getItem("kui-theme");if(kt==="light"||kt==="dark")document.documentElement.setAttribute("data-theme",kt)}catch(e){}</script>
+<script>window.va=window.va||function(){(window.vaq=window.vaq||[]).push(arguments)};</script>
+<script defer src="/_vercel/insights/script.js"></script>
+<title>Reduced motion: live demo, when to use it and code | kindofui</title>
+<meta name="description" content="Some people get dizzy or sick from movement. Respect the system &quot;reduce motion&quot; setting (the prefers-reduced-motion media query).">
+<link rel="canonical" href="https://kindofui.vercel.app/patterns/reducedmotion">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="kindofui">
+<meta property="og:title" content="Reduced motion: live demo, when to use it and code | kindofui">
+<meta property="og:description" content="Some people get dizzy or sick from movement. Respect the system &quot;reduce motion&quot; setting (the prefers-reduced-motion media query).">
+<meta property="og:url" content="https://kindofui.vercel.app/patterns/reducedmotion">
+<meta property="og:image" content="https://kindofui.vercel.app/docs/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" type="image/png" href="/patterns/icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&amp;family=Figtree:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@400;600&amp;display=swap">
+<style>
+:root{--k-bg:#eceff3;--k-surface:#fff;--k-fg:#151821;--k-muted:#596273;--k-line:#d5dae2;--k-field:#6f7888;--k-accent:#3557e0}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--k-bg:#0e1015;--k-surface:#171a21;--k-fg:#e7e9ee;--k-muted:#9aa3b2;--k-line:#2a2f3a;--k-field:#68717f;--k-accent:#8aa2ff;color-scheme:dark}}
+:root[data-theme="dark"]{--k-bg:#0e1015;--k-surface:#171a21;--k-fg:#e7e9ee;--k-muted:#9aa3b2;--k-line:#2a2f3a;--k-field:#68717f;--k-accent:#8aa2ff;color-scheme:dark}
+body{margin:0;background:var(--k-bg);color:var(--k-fg);font:400 16px/1.6 Figtree,system-ui,sans-serif}
+.k-page{max-width:760px;margin:0 auto;padding:0 max(16px,env(safe-area-inset-right,0px)) 64px max(16px,env(safe-area-inset-left,0px))}
+.k-page.k-wide{max-width:1240px}
+.k-top{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:4px 20px;min-height:68px;border-bottom:1px solid var(--k-line);margin-bottom:32px}
+.k-brand{font:700 25px/1.2 "Bricolage Grotesque",system-ui,sans-serif;color:var(--k-fg);text-decoration:none}
+.k-top nav{display:flex;gap:20px}
+.k-top a,.k-links a{display:inline-flex;align-items:center;min-height:44px}
+.k-page a{color:var(--k-fg);text-underline-offset:3px}
+.k-top nav a{font-size:14px;font-weight:500;text-decoration:none}
+.k-page a:hover{text-decoration:underline}
+.k-page a:focus-visible,.k-btn:focus-visible,.k-code pre:focus-visible{outline:2px solid var(--k-accent);outline-offset:2px}
+.k-sec{margin:0 0 4px;font-size:14px;color:var(--k-muted)}
+.k-page h1{margin:0 0 12px;font:700 39px/1.12 "Bricolage Grotesque",system-ui,sans-serif;letter-spacing:-.02em;overflow-wrap:anywhere}
+.k-page h2.k-h{margin:40px 0 12px;font:700 25px/1.15 "Bricolage Grotesque",system-ui,sans-serif;letter-spacing:-.01em}
+.k-lead{margin:0 0 24px;font-size:20px;line-height:1.5}
+.k-demo{border:1px solid var(--k-line);border-radius:14px;overflow:hidden;background:var(--k-surface)}
+.k-facts{margin:24px 0 0}
+.k-facts div{padding:12px 0;border-bottom:1px solid var(--k-line)}
+.k-facts dt{font-weight:600}
+.k-facts dd{margin:0;color:var(--k-muted)}
+.k-code{margin:0 0 20px}
+.k-ch{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:8px}
+.k-ch h3{margin:0;font:600 16px/1.4 Figtree,system-ui,sans-serif}
+.k-code pre{margin:0;max-height:360px;overflow:auto;padding:14px;border:1px solid var(--k-line);border-radius:10px;background:var(--k-surface);color:var(--k-fg);font:13px/1.55 "JetBrains Mono",ui-monospace,monospace;tab-size:2}
+.k-code pre.k-wrap{white-space:pre-wrap;overflow-wrap:anywhere}
+.k-btn{min-height:36px;padding:0 12px;border:1px solid var(--k-line);border-radius:10px;background:var(--k-surface);color:var(--k-fg);font:500 14px/1.2 Figtree,system-ui,sans-serif;cursor:pointer}
+.k-btn:hover{border-color:var(--k-field)}
+.k-links{list-style:none;margin:0;padding:0}
+.k-links li{border-bottom:1px solid var(--k-line);padding:4px 0 10px}
+.k-links span{display:block;font-size:14px;color:var(--k-muted)}
+.k-wide .k-links{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,340px),1fr));gap:0 32px}
+.k-foot{margin-top:48px;font-size:14px;color:var(--k-muted)}
+@media (max-width:640px){.k-page h1{font-size:31px}.k-lead{font-size:16px}}
+@media (pointer:coarse){.k-btn{min-height:44px}}
+@media (prefers-reduced-motion:reduce){.k-demo *,.k-demo *::before,.k-demo *::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}}
+</style>
+<style>
+:root { --display: "Bricolage Grotesque",system-ui,sans-serif; --mono: "JetBrains Mono",ui-monospace,monospace; }
+/* fonts used (all on Google Fonts): Bricolage Grotesque, JetBrains Mono */
+/* base styles the site gives every demo (scoped to this demo) */
+.s-rm, .s-rm *, .s-rm *::before, .s-rm *::after { box-sizing: border-box; }
+.s-rm { position: relative; height: 290px; border-bottom: 1px solid transparent; overflow: hidden; font: 15px/1.55 system-ui, sans-serif; color: #1f2430; color-scheme: light; }
+.s-rm button { font: inherit; cursor: pointer; }
+.s-rm { background: #fff; color: #1f2430; display: grid; grid-template-rows: 1fr auto auto auto; font-size: 12px; }
+.s-rm .hero2 { position: relative; overflow: hidden; background: #eef1ff; display: grid; place-items: center; }
+.s-rm .hero2 b { font: 700 20px var(--display); position: relative; }
+.s-rm .bl1,.s-rm .bl2 { position: absolute; width: 70px; height: 70px; border-radius: 50%; background: #c7d2fe; animation: float 3s ease-in-out infinite; }
+.s-rm .bl1 { left: 18%; top: 16%; }
+.s-rm .bl2 { right: 16%; bottom: 10%; background: #fbcfe8; animation-delay: -1.5s; }
+.s-rm .tk2 { overflow: hidden; white-space: nowrap; background: #1f2430; color: #fff; padding: 6px 0; font: 11px var(--mono); }
+.s-rm .tk2 span { display: inline-block; animation: mq 10s linear infinite; }
+.s-rm.red .bl1,.s-rm.red .bl2,.s-rm.red .tk2 span { animation: none; }
+.s-rm.red .tk2 { text-align: center; }
+.s-rm .tg4 { display: flex; gap: 6px; align-items: center; padding: 10px 14px 2px; font-weight: 600; }
+.s-rm .cap { padding: 0 14px 12px; color: #666; }
+@keyframes mq {
+  to{transform:translateX(-50%)}
+}
+@keyframes float {
+  50%{transform:translate(20px,-18px) scale(1.15)}
+}
+
+</style>
+</head>
+<body>
+<div class="k-page">
+<header class="k-top"><a class="k-brand" href="/">kindofui</a><nav aria-label="Site"><a href="/patterns/">All patterns</a><a href="https://github.com/xeyynon/kindofUI">GitHub</a></nav></header>
+<main>
+<p class="k-sec">Accessibility and motion</p>
+<h1>Reduced motion</h1>
+<p class="k-lead">Some people get dizzy or sick from movement. Respect the system &quot;reduce motion&quot; setting (the prefers-reduced-motion media query). When the setting is on, stop or soften animation.</p>
+<div class="k-demo" role="group" aria-label="Live demo: Reduced motion">
+<div class="stage s-rm" id="rm">
+    <div class="hero2"><span class="bl1"></span><span class="bl2"></span><b>Welcome back</b></div>
+    <div class="tk2"><span>Sale ends Sunday · Free delivery over ₹999 · Sale ends Sunday · Free delivery over ₹999 ·&nbsp;</span></div>
+    <label class="tg4" for="rm-c"><input type="checkbox" id="rm-c"> Reduce motion</label>
+    <small class="cap" id="rm-cap">Full motion: floating shapes and a scrolling ticker.</small>
+  </div>
+
+</div>
+<dl class="k-facts">
+<div><dt>Good for</dt><dd>Respect for the system reduce-motion setting.</dd></div>
+<div><dt>Watch out</dt><dd>Autoplay, parallax and big motion with no off switch.</dd></div>
+<div><dt>Seen in</dt><dd>iOS Reduce Motion, macOS, Android &quot;Remove animations&quot;.</dd></div>
+<div><dt>Browser support</dt><dd>Works in all major browsers (Baseline Widely available). Browsers support every web feature that the site found in this code.</dd></div>
+</dl>
+<h2 class="k-h">Prompt for an AI assistant</h2>
+<div class="k-code"><div class="k-ch"><h3>Prompt</h3><button type="button" class="k-btn" data-k-copy aria-label="Copy Prompt">Copy</button></div><pre tabindex="0" role="region" aria-label="Prompt" class="k-wrap"><code>Make my UI follow this accessibility and motion practice: Reduced motion.
+
+What it is: Some people get dizzy or sick from movement. Respect the system &quot;reduce motion&quot; setting (the prefers-reduced-motion media query). When the setting is on, stop or soften animation.
+Good for: Respect for the system reduce-motion setting.
+Watch out: Autoplay, parallax and big motion with no off switch.
+Seen in: iOS Reduce Motion, macOS, Android &quot;Remove animations&quot;
+Browser support: Works in all major browsers (Baseline Widely available). Browsers support every web feature that the site found in this code.
+
+Steps:
+1. Audit every page and component that I share against this practice. List each problem with its element.
+2. Fix the problems in code. Change the visual design only as much as necessary.
+3. Follow WCAG 2.2 AA. For each fix, say which success criterion it covers.
+4. Tell me how to test it myself: keyboard only, a screen reader, 200% zoom and reduced motion.
+
+The kindofui code below is a small working demo of the practice.</code></pre></div>
+<h2 class="k-h">Code</h2>
+<div class="k-code"><div class="k-ch"><h3>HTML</h3><button type="button" class="k-btn" data-k-copy aria-label="Copy HTML">Copy</button></div><pre tabindex="0" role="region" aria-label="HTML"><code>&lt;div class=&quot;stage s-rm&quot; id=&quot;rm&quot;&gt;
+    &lt;div class=&quot;hero2&quot;&gt;&lt;span class=&quot;bl1&quot;&gt;&lt;/span&gt;&lt;span class=&quot;bl2&quot;&gt;&lt;/span&gt;&lt;b&gt;Welcome back&lt;/b&gt;&lt;/div&gt;
+    &lt;div class=&quot;tk2&quot;&gt;&lt;span&gt;Sale ends Sunday · Free delivery over ₹999 · Sale ends Sunday · Free delivery over ₹999 ·&amp;nbsp;&lt;/span&gt;&lt;/div&gt;
+    &lt;label class=&quot;tg4&quot; for=&quot;rm-c&quot;&gt;&lt;input type=&quot;checkbox&quot; id=&quot;rm-c&quot;&gt; Reduce motion&lt;/label&gt;
+    &lt;small class=&quot;cap&quot; id=&quot;rm-cap&quot;&gt;Full motion: floating shapes and a scrolling ticker.&lt;/small&gt;
+  &lt;/div&gt;</code></pre></div>
+<div class="k-code"><div class="k-ch"><h3>CSS</h3><button type="button" class="k-btn" data-k-copy aria-label="Copy CSS">Copy</button></div><pre tabindex="0" role="region" aria-label="CSS"><code>:root { --display: &quot;Bricolage Grotesque&quot;,system-ui,sans-serif; --mono: &quot;JetBrains Mono&quot;,ui-monospace,monospace; }
+/* fonts used (all on Google Fonts): Bricolage Grotesque, JetBrains Mono */
+/* base styles the site gives every demo (scoped to this demo) */
+.s-rm, .s-rm *, .s-rm *::before, .s-rm *::after { box-sizing: border-box; }
+.s-rm { position: relative; height: 290px; border-bottom: 1px solid transparent; overflow: hidden; font: 15px/1.55 system-ui, sans-serif; color: #1f2430; color-scheme: light; }
+.s-rm button { font: inherit; cursor: pointer; }
+.s-rm { background: #fff; color: #1f2430; display: grid; grid-template-rows: 1fr auto auto auto; font-size: 12px; }
+.s-rm .hero2 { position: relative; overflow: hidden; background: #eef1ff; display: grid; place-items: center; }
+.s-rm .hero2 b { font: 700 20px var(--display); position: relative; }
+.s-rm .bl1,.s-rm .bl2 { position: absolute; width: 70px; height: 70px; border-radius: 50%; background: #c7d2fe; animation: float 3s ease-in-out infinite; }
+.s-rm .bl1 { left: 18%; top: 16%; }
+.s-rm .bl2 { right: 16%; bottom: 10%; background: #fbcfe8; animation-delay: -1.5s; }
+.s-rm .tk2 { overflow: hidden; white-space: nowrap; background: #1f2430; color: #fff; padding: 6px 0; font: 11px var(--mono); }
+.s-rm .tk2 span { display: inline-block; animation: mq 10s linear infinite; }
+.s-rm.red .bl1,.s-rm.red .bl2,.s-rm.red .tk2 span { animation: none; }
+.s-rm.red .tk2 { text-align: center; }
+.s-rm .tg4 { display: flex; gap: 6px; align-items: center; padding: 10px 14px 2px; font-weight: 600; }
+.s-rm .cap { padding: 0 14px 12px; color: #666; }
+@keyframes mq {
+  to{transform:translateX(-50%)}
+}
+@keyframes float {
+  50%{transform:translate(20px,-18px) scale(1.15)}
+}</code></pre></div>
+<div class="k-code"><div class="k-ch"><h3>JavaScript</h3><button type="button" class="k-btn" data-k-copy aria-label="Copy JavaScript">Copy</button></div><pre tabindex="0" role="region" aria-label="JavaScript"><code>(() =&gt; {
+  const $ = (s, r = document) =&gt; r.querySelector(s), $$ = (s, r = document) =&gt; [...r.querySelectorAll(s)];
+
+  const on = (sel, ev, fn) =&gt; { const el = $(sel); if (el) el.addEventListener(ev, fn); return el; };
+
+  on('#rm-c', 'change', e =&gt; { $('#rm').classList.toggle('red', e.target.checked); $('#rm-cap').textContent = e.target.checked ? 'Reduced: shapes stay still and the ticker stops.' : 'Full motion: floating shapes and a scrolling ticker.'; });
+})();</code></pre></div>
+<h2 class="k-h">More in Accessibility and motion</h2>
+<ul class="k-links">
+<li><a href="/patterns/easing">Easing curves</a><span>Easing controls how motion gets faster and slower. Ease-out feels natural for things that enter the screen. A little overshoot feels springy.</span></li>
+<li><a href="/patterns/transitions">Page transitions</a><span>Motion between screens shows where you came from and where you went.</span></li>
+<li><a href="/patterns/a11y">Accessibility-first (WCAG)</a><span>Design so that everyone can use it, including people with low vision, motor issues or screen readers.</span></li>
+<li><a href="/patterns/pour">WCAG POUR principles</a><span>The Web Content Accessibility Guidelines (WCAG) rest on four principles. Every WCAG rule fits under one of them.</span></li>
+<li><a href="/patterns/colorblind">Color-blind safe design</a><span>About 1 in 12 men of Northern European descent has red-green color blindness. Never use color alone. Add labels, patterns or icons.</span></li>
+</ul>
+</main>
+<footer class="k-foot"><a href="/#reducedmotion">See this pattern in the full library</a></footer>
+<div id="k-say" role="status" style="position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)"></div>
+</div>
+<script>
+(() => {
+  const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
+
+  const on = (sel, ev, fn) => { const el = $(sel); if (el) el.addEventListener(ev, fn); return el; };
+
+  on('#rm-c', 'change', e => { $('#rm').classList.toggle('red', e.target.checked); $('#rm-cap').textContent = e.target.checked ? 'Reduced: shapes stay still and the ticker stops.' : 'Full motion: floating shapes and a scrolling ticker.'; });
+})();
+</script>
+<script>
+(() => {
+  const say = document.getElementById('k-say');
+  document.querySelectorAll('[data-k-copy]').forEach(b => b.addEventListener('click', async () => {
+    const pre = b.closest('.k-code').querySelector('pre'); let ok = true;
+    try { await navigator.clipboard.writeText(pre.textContent); } catch (_) { ok = false; const r = document.createRange(); r.selectNodeContents(pre); const s = getSelection(); s.removeAllRanges(); s.addRange(r); }
+    b.textContent = ok ? 'Copied' : 'Press Ctrl+C'; say.textContent = ok ? 'Copied' : 'The text is selected. Press Ctrl+C to copy it.';
+    setTimeout(() => { b.textContent = 'Copy'; say.textContent = ''; }, 2000);
+  }));
+})();
+</script>
+</body>
+</html>

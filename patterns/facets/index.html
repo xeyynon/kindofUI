@@ -1,0 +1,201 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script>try{var kt=localStorage.getItem("kui-theme");if(kt==="light"||kt==="dark")document.documentElement.setAttribute("data-theme",kt)}catch(e){}</script>
+<script>window.va=window.va||function(){(window.vaq=window.vaq||[]).push(arguments)};</script>
+<script defer src="/_vercel/insights/script.js"></script>
+<title>Faceted search &amp; filters: live demo, when to use it and code | kindofui</title>
+<meta name="description" content="Checkboxes narrow a list by several attributes at once, with a live result count and removable filter chips.">
+<link rel="canonical" href="https://kindofui.vercel.app/patterns/facets">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="kindofui">
+<meta property="og:title" content="Faceted search &amp; filters: live demo, when to use it and code | kindofui">
+<meta property="og:description" content="Checkboxes narrow a list by several attributes at once, with a live result count and removable filter chips.">
+<meta property="og:url" content="https://kindofui.vercel.app/patterns/facets">
+<meta property="og:image" content="https://kindofui.vercel.app/docs/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" type="image/png" href="/patterns/icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&amp;family=Figtree:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@400;600&amp;display=swap">
+<style>
+:root{--k-bg:#eceff3;--k-surface:#fff;--k-fg:#151821;--k-muted:#596273;--k-line:#d5dae2;--k-field:#6f7888;--k-accent:#3557e0}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--k-bg:#0e1015;--k-surface:#171a21;--k-fg:#e7e9ee;--k-muted:#9aa3b2;--k-line:#2a2f3a;--k-field:#68717f;--k-accent:#8aa2ff;color-scheme:dark}}
+:root[data-theme="dark"]{--k-bg:#0e1015;--k-surface:#171a21;--k-fg:#e7e9ee;--k-muted:#9aa3b2;--k-line:#2a2f3a;--k-field:#68717f;--k-accent:#8aa2ff;color-scheme:dark}
+body{margin:0;background:var(--k-bg);color:var(--k-fg);font:400 16px/1.6 Figtree,system-ui,sans-serif}
+.k-page{max-width:760px;margin:0 auto;padding:0 max(16px,env(safe-area-inset-right,0px)) 64px max(16px,env(safe-area-inset-left,0px))}
+.k-page.k-wide{max-width:1240px}
+.k-top{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:4px 20px;min-height:68px;border-bottom:1px solid var(--k-line);margin-bottom:32px}
+.k-brand{font:700 25px/1.2 "Bricolage Grotesque",system-ui,sans-serif;color:var(--k-fg);text-decoration:none}
+.k-top nav{display:flex;gap:20px}
+.k-top a,.k-links a{display:inline-flex;align-items:center;min-height:44px}
+.k-page a{color:var(--k-fg);text-underline-offset:3px}
+.k-top nav a{font-size:14px;font-weight:500;text-decoration:none}
+.k-page a:hover{text-decoration:underline}
+.k-page a:focus-visible,.k-btn:focus-visible,.k-code pre:focus-visible{outline:2px solid var(--k-accent);outline-offset:2px}
+.k-sec{margin:0 0 4px;font-size:14px;color:var(--k-muted)}
+.k-page h1{margin:0 0 12px;font:700 39px/1.12 "Bricolage Grotesque",system-ui,sans-serif;letter-spacing:-.02em;overflow-wrap:anywhere}
+.k-page h2.k-h{margin:40px 0 12px;font:700 25px/1.15 "Bricolage Grotesque",system-ui,sans-serif;letter-spacing:-.01em}
+.k-lead{margin:0 0 24px;font-size:20px;line-height:1.5}
+.k-demo{border:1px solid var(--k-line);border-radius:14px;overflow:hidden;background:var(--k-surface)}
+.k-facts{margin:24px 0 0}
+.k-facts div{padding:12px 0;border-bottom:1px solid var(--k-line)}
+.k-facts dt{font-weight:600}
+.k-facts dd{margin:0;color:var(--k-muted)}
+.k-code{margin:0 0 20px}
+.k-ch{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:8px}
+.k-ch h3{margin:0;font:600 16px/1.4 Figtree,system-ui,sans-serif}
+.k-code pre{margin:0;max-height:360px;overflow:auto;padding:14px;border:1px solid var(--k-line);border-radius:10px;background:var(--k-surface);color:var(--k-fg);font:13px/1.55 "JetBrains Mono",ui-monospace,monospace;tab-size:2}
+.k-code pre.k-wrap{white-space:pre-wrap;overflow-wrap:anywhere}
+.k-btn{min-height:36px;padding:0 12px;border:1px solid var(--k-line);border-radius:10px;background:var(--k-surface);color:var(--k-fg);font:500 14px/1.2 Figtree,system-ui,sans-serif;cursor:pointer}
+.k-btn:hover{border-color:var(--k-field)}
+.k-links{list-style:none;margin:0;padding:0}
+.k-links li{border-bottom:1px solid var(--k-line);padding:4px 0 10px}
+.k-links span{display:block;font-size:14px;color:var(--k-muted)}
+.k-wide .k-links{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,340px),1fr));gap:0 32px}
+.k-foot{margin-top:48px;font-size:14px;color:var(--k-muted)}
+@media (max-width:640px){.k-page h1{font-size:31px}.k-lead{font-size:16px}}
+@media (pointer:coarse){.k-btn{min-height:44px}}
+@media (prefers-reduced-motion:reduce){.k-demo *,.k-demo *::before,.k-demo *::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}}
+</style>
+<style>
+/* base styles the site gives every demo (scoped to this demo) */
+.s-fac, .s-fac *, .s-fac *::before, .s-fac *::after { box-sizing: border-box; }
+.s-fac { position: relative; height: 290px; border-bottom: 1px solid transparent; overflow: hidden; font: 15px/1.55 system-ui, sans-serif; color: #1f2430; color-scheme: light; }
+.s-fac button { font: inherit; cursor: pointer; }
+.s-fac { background: #fff; color: #1f2430; display: grid; grid-template-columns: 120px 1fr; font-size: 12px; }
+.s-fac .fl { padding: 12px; border-right: 1px solid #eef0f3; display: grid; gap: 4px; align-content: start; }
+.s-fac .fl b { font-size: 10px; text-transform: uppercase; letter-spacing: .08em; color: #888; margin-top: 6px; }
+.s-fac label { display: flex; gap: 6px; align-items: center; }
+.s-fac .rs { padding: 12px; display: grid; gap: 8px; align-content: start; min-width: 0; }
+.s-fac .ct { display: flex; gap: 4px; align-items: center; }
+.s-fac .ct button { margin-left: auto; border: 0; background: none; color: #3557e0; font-size: 11px; font-weight: 600; }
+.s-fac .chips { display: flex; flex-wrap: wrap; gap: 4px; }
+.s-fac .chips span { background: #eef1ff; color: #3557e0; border-radius: 999px; padding: 2px 8px; font-size: 10px; }
+.s-fac ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 5px; }
+.s-fac li { display: flex; justify-content: space-between; gap: 6px; border: 1px solid #eef0f3; border-radius: 6px; padding: 6px 8px; }
+.s-fac li span { color: #777; white-space: nowrap; }
+
+</style>
+</head>
+<body>
+<div class="k-page">
+<header class="k-top"><a class="k-brand" href="/">kindofui</a><nav aria-label="Site"><a href="/patterns/">All patterns</a><a href="https://github.com/xeyynon/kindofUI">GitHub</a></nav></header>
+<main>
+<p class="k-sec">Components and UX patterns</p>
+<h1>Faceted search &amp; filters</h1>
+<p class="k-lead">Checkboxes narrow a list by several attributes at once, with a live result count and removable filter chips.</p>
+<div class="k-demo" role="group" aria-label="Live demo: Faceted search &amp; filters">
+<div class="stage s-fac">
+    <div class="fl"><b>Brand</b><label for="fac-b1"><input type="checkbox" id="fac-b1" value="Aero" data-k="brand">Aero</label><label for="fac-b2"><input type="checkbox" id="fac-b2" value="Stride" data-k="brand">Stride</label><label for="fac-b3"><input type="checkbox" id="fac-b3" value="Kora" data-k="brand">Kora</label><b>Price</b><label for="fac-p"><input type="checkbox" id="fac-p">Under ₹3,000</label><b>Rating</b><label for="fac-r"><input type="checkbox" id="fac-r" checked="">4★ &amp; up</label></div>
+    <div class="rs"><div class="ct"><b id="fac-n">4</b> results <button id="fac-clr">Clear all</button></div><div class="chips" id="fac-chips"></div><ul id="fac-list"></ul></div>
+  </div>
+
+</div>
+<dl class="k-facts">
+<div><dt>Good for</dt><dd>Large catalogs and search results.</dd></div>
+<div><dt>Watch out</dt><dd>Small lists that fit on one screen.</dd></div>
+<div><dt>Seen in</dt><dd>Amazon, Flipkart, Myntra, Airbnb.</dd></div>
+<div><dt>Browser support</dt><dd>Works in all major browsers (Baseline Widely available). Browsers support every web feature that the site found in this code.</dd></div>
+</dl>
+<h2 class="k-h">Prompt for an AI assistant</h2>
+<div class="k-code"><div class="k-ch"><h3>Prompt</h3><button type="button" class="k-btn" data-k-copy aria-label="Copy Prompt">Copy</button></div><pre tabindex="0" role="region" aria-label="Prompt" class="k-wrap"><code>Build this UI pattern for my app: Faceted search &amp; filters.
+
+What it is: Checkboxes narrow a list by several attributes at once, with a live result count and removable filter chips.
+Good for: Large catalogs and search results.
+Watch out: Small lists that fit on one screen.
+Seen in: Amazon, Flipkart, Myntra, Airbnb
+Browser support: Works in all major browsers (Baseline Widely available). Browsers support every web feature that the site found in this code.
+
+Requirements:
+1. Match my existing stack, components and design tokens. If I have none, use semantic HTML, CSS and a little vanilla JavaScript.
+2. Every control must work with the keyboard and show a visible focus ring.
+3. Keep text contrast at WCAG AA or better (4.5:1 for body text, 3:1 for large text and icons).
+4. Respect prefers-reduced-motion. Keep any motion calm and short.
+5. Make it work from 320px wide to large desktops, with no sideways scroll.
+6. Use realistic content instead of lorem ipsum. Do not add features that I did not ask for.
+7. Target browsers: use web features that are Baseline Widely available. If you use newer ones (see Browser support), add a fallback.
+
+Use the kindofui reference code below for the look and behaviour. Adapt it to my project. Do not paste it as is.</code></pre></div>
+<h2 class="k-h">Code</h2>
+<div class="k-code"><div class="k-ch"><h3>HTML</h3><button type="button" class="k-btn" data-k-copy aria-label="Copy HTML">Copy</button></div><pre tabindex="0" role="region" aria-label="HTML"><code>&lt;div class=&quot;stage s-fac&quot;&gt;
+    &lt;div class=&quot;fl&quot;&gt;&lt;b&gt;Brand&lt;/b&gt;&lt;label for=&quot;fac-b1&quot;&gt;&lt;input type=&quot;checkbox&quot; id=&quot;fac-b1&quot; value=&quot;Aero&quot; data-k=&quot;brand&quot;&gt;Aero&lt;/label&gt;&lt;label for=&quot;fac-b2&quot;&gt;&lt;input type=&quot;checkbox&quot; id=&quot;fac-b2&quot; value=&quot;Stride&quot; data-k=&quot;brand&quot;&gt;Stride&lt;/label&gt;&lt;label for=&quot;fac-b3&quot;&gt;&lt;input type=&quot;checkbox&quot; id=&quot;fac-b3&quot; value=&quot;Kora&quot; data-k=&quot;brand&quot;&gt;Kora&lt;/label&gt;&lt;b&gt;Price&lt;/b&gt;&lt;label for=&quot;fac-p&quot;&gt;&lt;input type=&quot;checkbox&quot; id=&quot;fac-p&quot;&gt;Under ₹3,000&lt;/label&gt;&lt;b&gt;Rating&lt;/b&gt;&lt;label for=&quot;fac-r&quot;&gt;&lt;input type=&quot;checkbox&quot; id=&quot;fac-r&quot; checked=&quot;&quot;&gt;4★ &amp;amp; up&lt;/label&gt;&lt;/div&gt;
+    &lt;div class=&quot;rs&quot;&gt;&lt;div class=&quot;ct&quot;&gt;&lt;b id=&quot;fac-n&quot;&gt;4&lt;/b&gt; results &lt;button id=&quot;fac-clr&quot;&gt;Clear all&lt;/button&gt;&lt;/div&gt;&lt;div class=&quot;chips&quot; id=&quot;fac-chips&quot;&gt;&lt;/div&gt;&lt;ul id=&quot;fac-list&quot;&gt;&lt;/ul&gt;&lt;/div&gt;
+  &lt;/div&gt;</code></pre></div>
+<div class="k-code"><div class="k-ch"><h3>CSS</h3><button type="button" class="k-btn" data-k-copy aria-label="Copy CSS">Copy</button></div><pre tabindex="0" role="region" aria-label="CSS"><code>/* base styles the site gives every demo (scoped to this demo) */
+.s-fac, .s-fac *, .s-fac *::before, .s-fac *::after { box-sizing: border-box; }
+.s-fac { position: relative; height: 290px; border-bottom: 1px solid transparent; overflow: hidden; font: 15px/1.55 system-ui, sans-serif; color: #1f2430; color-scheme: light; }
+.s-fac button { font: inherit; cursor: pointer; }
+.s-fac { background: #fff; color: #1f2430; display: grid; grid-template-columns: 120px 1fr; font-size: 12px; }
+.s-fac .fl { padding: 12px; border-right: 1px solid #eef0f3; display: grid; gap: 4px; align-content: start; }
+.s-fac .fl b { font-size: 10px; text-transform: uppercase; letter-spacing: .08em; color: #888; margin-top: 6px; }
+.s-fac label { display: flex; gap: 6px; align-items: center; }
+.s-fac .rs { padding: 12px; display: grid; gap: 8px; align-content: start; min-width: 0; }
+.s-fac .ct { display: flex; gap: 4px; align-items: center; }
+.s-fac .ct button { margin-left: auto; border: 0; background: none; color: #3557e0; font-size: 11px; font-weight: 600; }
+.s-fac .chips { display: flex; flex-wrap: wrap; gap: 4px; }
+.s-fac .chips span { background: #eef1ff; color: #3557e0; border-radius: 999px; padding: 2px 8px; font-size: 10px; }
+.s-fac ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 5px; }
+.s-fac li { display: flex; justify-content: space-between; gap: 6px; border: 1px solid #eef0f3; border-radius: 6px; padding: 6px 8px; }
+.s-fac li span { color: #777; white-space: nowrap; }</code></pre></div>
+<div class="k-code"><div class="k-ch"><h3>JavaScript</h3><button type="button" class="k-btn" data-k-copy aria-label="Copy JavaScript">Copy</button></div><pre tabindex="0" role="region" aria-label="JavaScript"><code>(() =&gt; {
+  const $ = (s, r = document) =&gt; r.querySelector(s), $$ = (s, r = document) =&gt; [...r.querySelectorAll(s)];
+
+  const on = (sel, ev, fn) =&gt; { const el = $(sel); if (el) el.addEventListener(ev, fn); return el; };
+
+  // faceted filters
+  (() =&gt; { const P = [['Aero Run 2', 'Aero', 2799, 4.5], ['Aero Glide', 'Aero', 4499, 4.2], ['Stride Lite', 'Stride', 1999, 3.9], ['Stride Pro', 'Stride', 3599, 4.6], ['Kora Trail', 'Kora', 3299, 4.1], ['Kora Flex', 'Kora', 2499, 3.8]];
+    const cb = $$('.s-fac input'), ul = $('#fac-list'), n = $('#fac-n'), ch = $('#fac-chips'); if (!ul) return;
+    const fmt = x =&gt; '₹' + x.toLocaleString('en-IN');
+    const r = () =&gt; { const br = cb.filter(c =&gt; c.dataset.k === 'brand' &amp;&amp; c.checked).map(c =&gt; c.value), cheap = $('#fac-p').checked, top = $('#fac-r').checked;
+      const f = P.filter(p =&gt; (!br.length || br.includes(p[1])) &amp;&amp; (!cheap || p[2] &lt; 3000) &amp;&amp; (!top || p[3] &gt;= 4));
+      n.textContent = f.length; ch.innerHTML = cb.filter(c =&gt; c.checked).map(c =&gt; `&lt;span&gt;${c.parentNode.textContent.trim()}&lt;/span&gt;`).join('');
+      ul.innerHTML = f.map(p =&gt; `&lt;li&gt;&lt;b&gt;${p[0]}&lt;/b&gt;&lt;span&gt;${fmt(p[2])} · ★${p[3]}&lt;/span&gt;&lt;/li&gt;`).join('') || '&lt;li&gt;No shoes match. Remove a filter.&lt;/li&gt;'; };
+    cb.forEach(c =&gt; c.addEventListener('change', r)); on('#fac-clr', 'click', () =&gt; { cb.forEach(c =&gt; c.checked = false); r(); }); r();
+  })();
+})();</code></pre></div>
+<h2 class="k-h">More in Components and UX patterns</h2>
+<ul class="k-links">
+<li><a href="/patterns/autocomplete">Autocomplete</a><span>Suggestions appear as you type, with the matching letters highlighted and keyboard support.</span></li>
+<li><a href="/patterns/datatable">Sortable data table</a><span>Rows of records with a sticky header. Each column header sorts the rows when you click it. A second click reverses the order.</span></li>
+<li><a href="/patterns/dragdrop">Drag and drop reorder</a><span>People grab a handle and drag items into a new order. The numbers update after each drop.</span></li>
+<li><a href="/patterns/optimistic">Optimistic UI</a><span>The change appears at once while it saves in the background. The app asks you to retry only if the save fails.</span></li>
+<li><a href="/patterns/notifications">Notification center</a><span>A bell with an unread count opens a panel of recent activity. Unread items have a tint and a dot.</span></li>
+</ul>
+</main>
+<footer class="k-foot"><a href="/#facets">See this pattern in the full library</a></footer>
+<div id="k-say" role="status" style="position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)"></div>
+</div>
+<script>
+(() => {
+  const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
+
+  const on = (sel, ev, fn) => { const el = $(sel); if (el) el.addEventListener(ev, fn); return el; };
+
+  // faceted filters
+  (() => { const P = [['Aero Run 2', 'Aero', 2799, 4.5], ['Aero Glide', 'Aero', 4499, 4.2], ['Stride Lite', 'Stride', 1999, 3.9], ['Stride Pro', 'Stride', 3599, 4.6], ['Kora Trail', 'Kora', 3299, 4.1], ['Kora Flex', 'Kora', 2499, 3.8]];
+    const cb = $$('.s-fac input'), ul = $('#fac-list'), n = $('#fac-n'), ch = $('#fac-chips'); if (!ul) return;
+    const fmt = x => '₹' + x.toLocaleString('en-IN');
+    const r = () => { const br = cb.filter(c => c.dataset.k === 'brand' && c.checked).map(c => c.value), cheap = $('#fac-p').checked, top = $('#fac-r').checked;
+      const f = P.filter(p => (!br.length || br.includes(p[1])) && (!cheap || p[2] < 3000) && (!top || p[3] >= 4));
+      n.textContent = f.length; ch.innerHTML = cb.filter(c => c.checked).map(c => `<span>${c.parentNode.textContent.trim()}</span>`).join('');
+      ul.innerHTML = f.map(p => `<li><b>${p[0]}</b><span>${fmt(p[2])} · ★${p[3]}</span></li>`).join('') || '<li>No shoes match. Remove a filter.</li>'; };
+    cb.forEach(c => c.addEventListener('change', r)); on('#fac-clr', 'click', () => { cb.forEach(c => c.checked = false); r(); }); r();
+  })();
+})();
+</script>
+<script>
+(() => {
+  const say = document.getElementById('k-say');
+  document.querySelectorAll('[data-k-copy]').forEach(b => b.addEventListener('click', async () => {
+    const pre = b.closest('.k-code').querySelector('pre'); let ok = true;
+    try { await navigator.clipboard.writeText(pre.textContent); } catch (_) { ok = false; const r = document.createRange(); r.selectNodeContents(pre); const s = getSelection(); s.removeAllRanges(); s.addRange(r); }
+    b.textContent = ok ? 'Copied' : 'Press Ctrl+C'; say.textContent = ok ? 'Copied' : 'The text is selected. Press Ctrl+C to copy it.';
+    setTimeout(() => { b.textContent = 'Copy'; say.textContent = ''; }, 2000);
+  }));
+})();
+</script>
+</body>
+</html>

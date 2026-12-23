@@ -1,0 +1,215 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script>try{var kt=localStorage.getItem("kui-theme");if(kt==="light"||kt==="dark")document.documentElement.setAttribute("data-theme",kt)}catch(e){}</script>
+<script>window.va=window.va||function(){(window.vaq=window.vaq||[]).push(arguments)};</script>
+<script defer src="/_vercel/insights/script.js"></script>
+<title>Error summary on submit: live demo, when to use it and code | kindofui</title>
+<meta name="description" content="When a form fails, a box at the top lists every problem. Each problem links to its field, and keyboard focus moves to the box.">
+<link rel="canonical" href="https://kindofui.vercel.app/patterns/errsummary">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="kindofui">
+<meta property="og:title" content="Error summary on submit: live demo, when to use it and code | kindofui">
+<meta property="og:description" content="When a form fails, a box at the top lists every problem. Each problem links to its field, and keyboard focus moves to the box.">
+<meta property="og:url" content="https://kindofui.vercel.app/patterns/errsummary">
+<meta property="og:image" content="https://kindofui.vercel.app/docs/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" type="image/png" href="/patterns/icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&amp;family=Figtree:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@400;600&amp;display=swap">
+<style>
+:root{--k-bg:#eceff3;--k-surface:#fff;--k-fg:#151821;--k-muted:#596273;--k-line:#d5dae2;--k-field:#6f7888;--k-accent:#3557e0}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--k-bg:#0e1015;--k-surface:#171a21;--k-fg:#e7e9ee;--k-muted:#9aa3b2;--k-line:#2a2f3a;--k-field:#68717f;--k-accent:#8aa2ff;color-scheme:dark}}
+:root[data-theme="dark"]{--k-bg:#0e1015;--k-surface:#171a21;--k-fg:#e7e9ee;--k-muted:#9aa3b2;--k-line:#2a2f3a;--k-field:#68717f;--k-accent:#8aa2ff;color-scheme:dark}
+body{margin:0;background:var(--k-bg);color:var(--k-fg);font:400 16px/1.6 Figtree,system-ui,sans-serif}
+.k-page{max-width:760px;margin:0 auto;padding:0 max(16px,env(safe-area-inset-right,0px)) 64px max(16px,env(safe-area-inset-left,0px))}
+.k-page.k-wide{max-width:1240px}
+.k-top{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:4px 20px;min-height:68px;border-bottom:1px solid var(--k-line);margin-bottom:32px}
+.k-brand{font:700 25px/1.2 "Bricolage Grotesque",system-ui,sans-serif;color:var(--k-fg);text-decoration:none}
+.k-top nav{display:flex;gap:20px}
+.k-top a,.k-links a{display:inline-flex;align-items:center;min-height:44px}
+.k-page a{color:var(--k-fg);text-underline-offset:3px}
+.k-top nav a{font-size:14px;font-weight:500;text-decoration:none}
+.k-page a:hover{text-decoration:underline}
+.k-page a:focus-visible,.k-btn:focus-visible,.k-code pre:focus-visible{outline:2px solid var(--k-accent);outline-offset:2px}
+.k-sec{margin:0 0 4px;font-size:14px;color:var(--k-muted)}
+.k-page h1{margin:0 0 12px;font:700 39px/1.12 "Bricolage Grotesque",system-ui,sans-serif;letter-spacing:-.02em;overflow-wrap:anywhere}
+.k-page h2.k-h{margin:40px 0 12px;font:700 25px/1.15 "Bricolage Grotesque",system-ui,sans-serif;letter-spacing:-.01em}
+.k-lead{margin:0 0 24px;font-size:20px;line-height:1.5}
+.k-demo{border:1px solid var(--k-line);border-radius:14px;overflow:hidden;background:var(--k-surface)}
+.k-facts{margin:24px 0 0}
+.k-facts div{padding:12px 0;border-bottom:1px solid var(--k-line)}
+.k-facts dt{font-weight:600}
+.k-facts dd{margin:0;color:var(--k-muted)}
+.k-code{margin:0 0 20px}
+.k-ch{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:8px}
+.k-ch h3{margin:0;font:600 16px/1.4 Figtree,system-ui,sans-serif}
+.k-code pre{margin:0;max-height:360px;overflow:auto;padding:14px;border:1px solid var(--k-line);border-radius:10px;background:var(--k-surface);color:var(--k-fg);font:13px/1.55 "JetBrains Mono",ui-monospace,monospace;tab-size:2}
+.k-code pre.k-wrap{white-space:pre-wrap;overflow-wrap:anywhere}
+.k-btn{min-height:36px;padding:0 12px;border:1px solid var(--k-line);border-radius:10px;background:var(--k-surface);color:var(--k-fg);font:500 14px/1.2 Figtree,system-ui,sans-serif;cursor:pointer}
+.k-btn:hover{border-color:var(--k-field)}
+.k-links{list-style:none;margin:0;padding:0}
+.k-links li{border-bottom:1px solid var(--k-line);padding:4px 0 10px}
+.k-links span{display:block;font-size:14px;color:var(--k-muted)}
+.k-wide .k-links{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,340px),1fr));gap:0 32px}
+.k-foot{margin-top:48px;font-size:14px;color:var(--k-muted)}
+@media (max-width:640px){.k-page h1{font-size:31px}.k-lead{font-size:16px}}
+@media (pointer:coarse){.k-btn{min-height:44px}}
+@media (prefers-reduced-motion:reduce){.k-demo *,.k-demo *::before,.k-demo *::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}}
+</style>
+<style>
+:root { --body: "Figtree",system-ui,sans-serif; }
+/* fonts used (all on Google Fonts): Figtree */
+/* base styles the site gives every demo (scoped to this demo) */
+.s-esum, .s-esum *, .s-esum *::before, .s-esum *::after { box-sizing: border-box; }
+.s-esum { position: relative; height: 290px; border-bottom: 1px solid transparent; overflow: hidden; font: 15px/1.55 system-ui, sans-serif; color: #1f2430; color-scheme: light; }
+.s-esum button { font: inherit; cursor: pointer; }
+.s-dly,.s-rsv,.s-esum,.s-lbl,.s-pwd,.s-dbl,.s-deb,.s-inl,.s-fcs,.s-back { background: #fff; color: #1f2430; font-size: 12px; padding: 12px 14px; }
+.s-esum .seg,.s-lbl .seg,.s-pwd .seg,.s-fcs .seg,.s-back .seg { display: flex; border: 1px solid #c9ced8; border-radius: 7px; overflow: hidden; margin-bottom: 9px; }
+.s-esum .seg button,.s-lbl .seg button,.s-pwd .seg button,.s-fcs .seg button,.s-back .seg button { flex: 1; border: 0; border-left: 1px solid #c9ced8; background: #fff; color: #4a5160; padding: 5px 6px; font: 600 11px var(--body); }
+.s-esum .seg button:first-child,.s-lbl .seg button:first-child,.s-pwd .seg button:first-child,.s-fcs .seg button:first-child,.s-back .seg button:first-child { border-left: 0; }
+.s-esum .seg [aria-pressed="true"],.s-lbl .seg [aria-pressed="true"],.s-pwd .seg [aria-pressed="true"],.s-fcs .seg [aria-pressed="true"],.s-back .seg [aria-pressed="true"] { background: #1f2430; color: #fff; }
+.s-dly .act,.s-rsv .act,.s-esum .act,.s-lbl .act,.s-pwd .act,.s-dbl .act,.s-inl .act,.s-fcs .act,.s-back .act { border: 1px solid #1f2430; background: #1f2430; color: #fff; border-radius: 6px; padding: 6px 12px; font: 600 12px var(--body); }
+.s-esum { display: grid; grid-template-rows: auto 1fr auto; gap: 0; }
+.s-esum .sc { overflow: auto; border: 1px solid #e3e6ec; border-radius: 8px; padding: 8px 10px; display: grid; gap: 7px; align-content: start; }
+.s-esum .sum { border: 2px solid #c2352b; border-radius: 6px; padding: 7px 9px; outline: none; }
+.s-esum .sum:focus { outline: 2px solid var(--ring,#3557e0); outline-offset: 2px; }
+.s-esum .sum b { display: block; font-size: 12px; margin-bottom: 3px; }
+.s-esum .sum a { display: block; color: #b3261e; font-size: 11.5px; }
+.s-esum label { display: grid; gap: 3px; font: 600 11.5px var(--body); }
+.s-esum input { border: 1px solid #8a919e; border-radius: 5px; padding: 5px 7px; font: 12px var(--body); }
+.s-esum .bad input { border: 2px solid #c2352b; }
+.s-esum .msg { color: #b3261e; font-weight: 600; font-size: 11px; }
+.s-esum .foot { display: flex; justify-content: space-between; align-items: center; gap: 8px; padding-top: 8px; font-size: 11px; color: #5f6672; }
+
+</style>
+</head>
+<body>
+<div class="k-page">
+<header class="k-top"><a class="k-brand" href="/">kindofui</a><nav aria-label="Site"><a href="/patterns/">All patterns</a><a href="https://github.com/xeyynon/kindofUI">GitHub</a></nav></header>
+<main>
+<p class="k-sec">Components and UX patterns</p>
+<h1>Error summary on submit</h1>
+<p class="k-lead">When a form fails, a box at the top lists every problem. Each problem links to its field, and keyboard focus moves to the box. People no longer miss errors further down a long form. Screen reader users also learn that the submission failed.</p>
+<div class="k-demo" role="group" aria-label="Live demo: Error summary on submit">
+<div class="stage s-esum">
+    <div class="seg" role="group" aria-label="Version"><button type="button" aria-pressed="true" data-m="no">Errors at the fields only</button><button type="button" aria-pressed="false" data-m="yes">Error summary on top</button></div>
+    <div class="sc" tabindex="-1"><form novalidate="">
+      <label data-f="name">Full name<input autocomplete="off" value=""></label>
+      <label data-f="email">Email<input autocomplete="off" value="asha@studio"></label>
+      <label data-f="phone">Phone<input autocomplete="off" value="98765"></label>
+      <label data-f="pin">PIN code<input autocomplete="off" value="560001"></label>
+    </form></div>
+    <div class="foot"><span class="st">Press Continue with the mistakes left in</span><button class="act" type="button">Continue</button></div>
+  </div>
+
+</div>
+<dl class="k-facts">
+<div><dt>Good for</dt><dd>Long forms, checkout, government and business forms.</dd></div>
+<div><dt>Watch out</dt><dd>Summary wording that does not match the messages at the fields.</dd></div>
+<div><dt>Seen in</dt><dd>GOV.UK services (GOV.UK Design System).</dd></div>
+<div><dt>Browser support</dt><dd>Works in all major browsers (Baseline Widely available). Browsers support every web feature that the site found in this code.</dd></div>
+</dl>
+<h2 class="k-h">Prompt for an AI assistant</h2>
+<div class="k-code"><div class="k-ch"><h3>Prompt</h3><button type="button" class="k-btn" data-k-copy aria-label="Copy Prompt">Copy</button></div><pre tabindex="0" role="region" aria-label="Prompt" class="k-wrap"><code>Build this UI pattern for my app: Error summary on submit.
+
+What it is: When a form fails, a box at the top lists every problem. Each problem links to its field, and keyboard focus moves to the box. People no longer miss errors further down a long form. Screen reader users also learn that the submission failed.
+Good for: Long forms, checkout, government and business forms.
+Watch out: Summary wording that does not match the messages at the fields.
+Seen in: GOV.UK services (GOV.UK Design System)
+Browser support: Works in all major browsers (Baseline Widely available). Browsers support every web feature that the site found in this code.
+
+Requirements:
+1. Match my existing stack, components and design tokens. If I have none, use semantic HTML, CSS and a little vanilla JavaScript.
+2. Every control must work with the keyboard and show a visible focus ring.
+3. Keep text contrast at WCAG AA or better (4.5:1 for body text, 3:1 for large text and icons).
+4. Respect prefers-reduced-motion. Keep any motion calm and short.
+5. Make it work from 320px wide to large desktops, with no sideways scroll.
+6. Use realistic content instead of lorem ipsum. Do not add features that I did not ask for.
+7. Target browsers: use web features that are Baseline Widely available. If you use newer ones (see Browser support), add a fallback.
+
+Use the kindofui reference code below for the look and behaviour. Adapt it to my project. Do not paste it as is.</code></pre></div>
+<h2 class="k-h">Code</h2>
+<div class="k-code"><div class="k-ch"><h3>HTML</h3><button type="button" class="k-btn" data-k-copy aria-label="Copy HTML">Copy</button></div><pre tabindex="0" role="region" aria-label="HTML"><code>&lt;div class=&quot;stage s-esum&quot;&gt;
+    &lt;div class=&quot;seg&quot; role=&quot;group&quot; aria-label=&quot;Version&quot;&gt;&lt;button type=&quot;button&quot; aria-pressed=&quot;true&quot; data-m=&quot;no&quot;&gt;Errors at the fields only&lt;/button&gt;&lt;button type=&quot;button&quot; aria-pressed=&quot;false&quot; data-m=&quot;yes&quot;&gt;Error summary on top&lt;/button&gt;&lt;/div&gt;
+    &lt;div class=&quot;sc&quot; tabindex=&quot;-1&quot;&gt;&lt;form novalidate=&quot;&quot;&gt;
+      &lt;label data-f=&quot;name&quot;&gt;Full name&lt;input autocomplete=&quot;off&quot; value=&quot;&quot;&gt;&lt;/label&gt;
+      &lt;label data-f=&quot;email&quot;&gt;Email&lt;input autocomplete=&quot;off&quot; value=&quot;asha@studio&quot;&gt;&lt;/label&gt;
+      &lt;label data-f=&quot;phone&quot;&gt;Phone&lt;input autocomplete=&quot;off&quot; value=&quot;98765&quot;&gt;&lt;/label&gt;
+      &lt;label data-f=&quot;pin&quot;&gt;PIN code&lt;input autocomplete=&quot;off&quot; value=&quot;560001&quot;&gt;&lt;/label&gt;
+    &lt;/form&gt;&lt;/div&gt;
+    &lt;div class=&quot;foot&quot;&gt;&lt;span class=&quot;st&quot;&gt;Press Continue with the mistakes left in&lt;/span&gt;&lt;button class=&quot;act&quot; type=&quot;button&quot;&gt;Continue&lt;/button&gt;&lt;/div&gt;
+  &lt;/div&gt;</code></pre></div>
+<div class="k-code"><div class="k-ch"><h3>CSS</h3><button type="button" class="k-btn" data-k-copy aria-label="Copy CSS">Copy</button></div><pre tabindex="0" role="region" aria-label="CSS"><code>:root { --body: &quot;Figtree&quot;,system-ui,sans-serif; }
+/* fonts used (all on Google Fonts): Figtree */
+/* base styles the site gives every demo (scoped to this demo) */
+.s-esum, .s-esum *, .s-esum *::before, .s-esum *::after { box-sizing: border-box; }
+.s-esum { position: relative; height: 290px; border-bottom: 1px solid transparent; overflow: hidden; font: 15px/1.55 system-ui, sans-serif; color: #1f2430; color-scheme: light; }
+.s-esum button { font: inherit; cursor: pointer; }
+.s-dly,.s-rsv,.s-esum,.s-lbl,.s-pwd,.s-dbl,.s-deb,.s-inl,.s-fcs,.s-back { background: #fff; color: #1f2430; font-size: 12px; padding: 12px 14px; }
+.s-esum .seg,.s-lbl .seg,.s-pwd .seg,.s-fcs .seg,.s-back .seg { display: flex; border: 1px solid #c9ced8; border-radius: 7px; overflow: hidden; margin-bottom: 9px; }
+.s-esum .seg button,.s-lbl .seg button,.s-pwd .seg button,.s-fcs .seg button,.s-back .seg button { flex: 1; border: 0; border-left: 1px solid #c9ced8; background: #fff; color: #4a5160; padding: 5px 6px; font: 600 11px var(--body); }
+.s-esum .seg button:first-child,.s-lbl .seg button:first-child,.s-pwd .seg button:first-child,.s-fcs .seg button:first-child,.s-back .seg button:first-child { border-left: 0; }
+.s-esum .seg [aria-pressed=&quot;true&quot;],.s-lbl .seg [aria-pressed=&quot;true&quot;],.s-pwd .seg [aria-pressed=&quot;true&quot;],.s-fcs .seg [aria-pressed=&quot;true&quot;],.s-back .seg [aria-pressed=&quot;true&quot;] { background: #1f2430; color: #fff; }
+.s-dly .act,.s-rsv .act,.s-esum .act,.s-lbl .act,.s-pwd .act,.s-dbl .act,.s-inl .act,.s-fcs .act,.s-back .act { border: 1px solid #1f2430; background: #1f2430; color: #fff; border-radius: 6px; padding: 6px 12px; font: 600 12px var(--body); }
+.s-esum { display: grid; grid-template-rows: auto 1fr auto; gap: 0; }
+.s-esum .sc { overflow: auto; border: 1px solid #e3e6ec; border-radius: 8px; padding: 8px 10px; display: grid; gap: 7px; align-content: start; }
+.s-esum .sum { border: 2px solid #c2352b; border-radius: 6px; padding: 7px 9px; outline: none; }
+.s-esum .sum:focus { outline: 2px solid var(--ring,#3557e0); outline-offset: 2px; }
+.s-esum .sum b { display: block; font-size: 12px; margin-bottom: 3px; }
+.s-esum .sum a { display: block; color: #b3261e; font-size: 11.5px; }
+.s-esum label { display: grid; gap: 3px; font: 600 11.5px var(--body); }
+.s-esum input { border: 1px solid #8a919e; border-radius: 5px; padding: 5px 7px; font: 12px var(--body); }
+.s-esum .bad input { border: 2px solid #c2352b; }
+.s-esum .msg { color: #b3261e; font-weight: 600; font-size: 11px; }
+.s-esum .foot { display: flex; justify-content: space-between; align-items: center; gap: 8px; padding-top: 8px; font-size: 11px; color: #5f6672; }</code></pre></div>
+<div class="k-code"><div class="k-ch"><h3>JavaScript</h3><button type="button" class="k-btn" data-k-copy aria-label="Copy JavaScript">Copy</button></div><pre tabindex="0" role="region" aria-label="JavaScript"><code>(() =&gt; {
+  const $ = (s, r = document) =&gt; r.querySelector(s), $$ = (s, r = document) =&gt; [...r.querySelectorAll(s)];
+
+  // parallax
+  (() =&gt; { const s = $('#plx'); if (!s) return; const ly = $$('#plx [data-f]');
+    s.addEventListener('scroll', () =&gt; { const t = s.scrollTop; ly.forEach(l =&gt; l.style.transform = `translateY(${t * l.dataset.f}px)`); }, { passive: true });
+  })();
+
+  $$('nav.index button[data-f]').forEach(b =&gt; { const s = collections.find(x =&gt; x.id === b.dataset.f); if (s) b.insertAdjacentHTML('beforeend', `&lt;span class=&quot;kn&quot;&gt;${$$('article.demo', s).length}&lt;/span&gt;`); });
+})();</code></pre></div>
+<h2 class="k-h">More in Components and UX patterns</h2>
+<ul class="k-links">
+<li><a href="/patterns/labels">Label placement</a><span>Three common places for a field's name are a placeholder, a floating label and a label above the field.</span></li>
+<li><a href="/patterns/password">Password field done right</a><span>Show the rules before people type. Tick each rule live when the password meets it. Offer a show password button. Let paste and password managers work.</span></li>
+<li><a href="/patterns/doublesubmit">Double-submit protection</a><span>Make Pay and Submit safe to click twice. Show the pressed state at once. Ignore repeat clicks while the request runs.</span></li>
+<li><a href="/patterns/debounce">Search as you type, done right</a><span>Wait for a short pause after each key before you search. Cancel or ignore older requests.</span></li>
+<li><a href="/patterns/inlinestatus">Inline message vs toast</a><span>Put errors and results next to where the person acted. Keep them on screen until the person fixes the problem.</span></li>
+</ul>
+</main>
+<footer class="k-foot"><a href="/#errsummary">See this pattern in the full library</a></footer>
+<div id="k-say" role="status" style="position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)"></div>
+</div>
+<script>
+(() => {
+  const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
+
+  // parallax
+  (() => { const s = $('#plx'); if (!s) return; const ly = $$('#plx [data-f]');
+    s.addEventListener('scroll', () => { const t = s.scrollTop; ly.forEach(l => l.style.transform = `translateY(${t * l.dataset.f}px)`); }, { passive: true });
+  })();
+
+  $$('nav.index button[data-f]').forEach(b => { const s = collections.find(x => x.id === b.dataset.f); if (s) b.insertAdjacentHTML('beforeend', `<span class="kn">${$$('article.demo', s).length}</span>`); });
+})();
+</script>
+<script>
+(() => {
+  const say = document.getElementById('k-say');
+  document.querySelectorAll('[data-k-copy]').forEach(b => b.addEventListener('click', async () => {
+    const pre = b.closest('.k-code').querySelector('pre'); let ok = true;
+    try { await navigator.clipboard.writeText(pre.textContent); } catch (_) { ok = false; const r = document.createRange(); r.selectNodeContents(pre); const s = getSelection(); s.removeAllRanges(); s.addRange(r); }
+    b.textContent = ok ? 'Copied' : 'Press Ctrl+C'; say.textContent = ok ? 'Copied' : 'The text is selected. Press Ctrl+C to copy it.';
+    setTimeout(() => { b.textContent = 'Copy'; say.textContent = ''; }, 2000);
+  }));
+})();
+</script>
+</body>
+</html>

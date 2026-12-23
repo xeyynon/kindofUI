@@ -1,0 +1,169 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script>try{var kt=localStorage.getItem("kui-theme");if(kt==="light"||kt==="dark")document.documentElement.setAttribute("data-theme",kt)}catch(e){}</script>
+<script>window.va=window.va||function(){(window.vaq=window.vaq||[]).push(arguments)};</script>
+<script defer src="/_vercel/insights/script.js"></script>
+<title>Visible focus states: live demo, when to use it and code | kindofui</title>
+<meta name="description" content="Keyboard users need to see where they are. If you remove the focus outline and add no replacement, they cannot use the site.">
+<link rel="canonical" href="https://kindofui.vercel.app/patterns/focus">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="kindofui">
+<meta property="og:title" content="Visible focus states: live demo, when to use it and code | kindofui">
+<meta property="og:description" content="Keyboard users need to see where they are. If you remove the focus outline and add no replacement, they cannot use the site.">
+<meta property="og:url" content="https://kindofui.vercel.app/patterns/focus">
+<meta property="og:image" content="https://kindofui.vercel.app/docs/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" type="image/png" href="/patterns/icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&amp;family=Figtree:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@400;600&amp;display=swap">
+<style>
+:root{--k-bg:#eceff3;--k-surface:#fff;--k-fg:#151821;--k-muted:#596273;--k-line:#d5dae2;--k-field:#6f7888;--k-accent:#3557e0}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--k-bg:#0e1015;--k-surface:#171a21;--k-fg:#e7e9ee;--k-muted:#9aa3b2;--k-line:#2a2f3a;--k-field:#68717f;--k-accent:#8aa2ff;color-scheme:dark}}
+:root[data-theme="dark"]{--k-bg:#0e1015;--k-surface:#171a21;--k-fg:#e7e9ee;--k-muted:#9aa3b2;--k-line:#2a2f3a;--k-field:#68717f;--k-accent:#8aa2ff;color-scheme:dark}
+body{margin:0;background:var(--k-bg);color:var(--k-fg);font:400 16px/1.6 Figtree,system-ui,sans-serif}
+.k-page{max-width:760px;margin:0 auto;padding:0 max(16px,env(safe-area-inset-right,0px)) 64px max(16px,env(safe-area-inset-left,0px))}
+.k-page.k-wide{max-width:1240px}
+.k-top{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:4px 20px;min-height:68px;border-bottom:1px solid var(--k-line);margin-bottom:32px}
+.k-brand{font:700 25px/1.2 "Bricolage Grotesque",system-ui,sans-serif;color:var(--k-fg);text-decoration:none}
+.k-top nav{display:flex;gap:20px}
+.k-top a,.k-links a{display:inline-flex;align-items:center;min-height:44px}
+.k-page a{color:var(--k-fg);text-underline-offset:3px}
+.k-top nav a{font-size:14px;font-weight:500;text-decoration:none}
+.k-page a:hover{text-decoration:underline}
+.k-page a:focus-visible,.k-btn:focus-visible,.k-code pre:focus-visible{outline:2px solid var(--k-accent);outline-offset:2px}
+.k-sec{margin:0 0 4px;font-size:14px;color:var(--k-muted)}
+.k-page h1{margin:0 0 12px;font:700 39px/1.12 "Bricolage Grotesque",system-ui,sans-serif;letter-spacing:-.02em;overflow-wrap:anywhere}
+.k-page h2.k-h{margin:40px 0 12px;font:700 25px/1.15 "Bricolage Grotesque",system-ui,sans-serif;letter-spacing:-.01em}
+.k-lead{margin:0 0 24px;font-size:20px;line-height:1.5}
+.k-demo{border:1px solid var(--k-line);border-radius:14px;overflow:hidden;background:var(--k-surface)}
+.k-facts{margin:24px 0 0}
+.k-facts div{padding:12px 0;border-bottom:1px solid var(--k-line)}
+.k-facts dt{font-weight:600}
+.k-facts dd{margin:0;color:var(--k-muted)}
+.k-code{margin:0 0 20px}
+.k-ch{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:8px}
+.k-ch h3{margin:0;font:600 16px/1.4 Figtree,system-ui,sans-serif}
+.k-code pre{margin:0;max-height:360px;overflow:auto;padding:14px;border:1px solid var(--k-line);border-radius:10px;background:var(--k-surface);color:var(--k-fg);font:13px/1.55 "JetBrains Mono",ui-monospace,monospace;tab-size:2}
+.k-code pre.k-wrap{white-space:pre-wrap;overflow-wrap:anywhere}
+.k-btn{min-height:36px;padding:0 12px;border:1px solid var(--k-line);border-radius:10px;background:var(--k-surface);color:var(--k-fg);font:500 14px/1.2 Figtree,system-ui,sans-serif;cursor:pointer}
+.k-btn:hover{border-color:var(--k-field)}
+.k-links{list-style:none;margin:0;padding:0}
+.k-links li{border-bottom:1px solid var(--k-line);padding:4px 0 10px}
+.k-links span{display:block;font-size:14px;color:var(--k-muted)}
+.k-wide .k-links{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,340px),1fr));gap:0 32px}
+.k-foot{margin-top:48px;font-size:14px;color:var(--k-muted)}
+@media (max-width:640px){.k-page h1{font-size:31px}.k-lead{font-size:16px}}
+@media (pointer:coarse){.k-btn{min-height:44px}}
+@media (prefers-reduced-motion:reduce){.k-demo *,.k-demo *::before,.k-demo *::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}}
+</style>
+<style>
+:root { --mono: "JetBrains Mono",ui-monospace,monospace; }
+/* fonts used (all on Google Fonts): JetBrains Mono */
+/* base styles the site gives every demo (scoped to this demo) */
+.s-foc, .s-foc *, .s-foc *::before, .s-foc *::after { box-sizing: border-box; }
+.s-foc { position: relative; height: 290px; border-bottom: 1px solid transparent; overflow: hidden; font: 15px/1.55 system-ui, sans-serif; color: #1f2430; color-scheme: light; }
+.s-foc button { font: inherit; cursor: pointer; }
+.vs2 { display: grid; grid-template-columns: 1fr 1fr; height: 100%; font-size: 11px; color: #1f2430; }
+.vs2 > div { padding: 10px 12px; display: grid; gap: 8px; align-content: start; position: relative; min-width: 0; }
+.vs2 > div:first-child { background: #fff; border-right: 1px solid #e5e7eb; }
+.vs2 > div:last-child { background: #fafafa; }
+.vs2 .lb2 { font: 700 10px var(--mono); letter-spacing: .06em; text-transform: uppercase; }
+.vs2 .lb2.b { color: #b42318; }
+.vs2 .lb2.g { color: #067647; }
+.s-foc .vs2 > div { padding-bottom: 36px; }
+.s-foc button,.s-foc a { border: 1px solid #cfd5dd; background: #fff; border-radius: 6px; padding: 7px; font-size: 12px; color: #1f2430; text-align: center; text-decoration: none; }
+.s-foc .nofocus :focus,.s-foc .nofocus :focus-visible { outline: none; }
+.s-foc .okfocus :focus-visible { outline: 3px solid #3557e0; outline-offset: 2px; }
+.s-foc .hint { position: absolute; left: 0; right: 0; bottom: 10px; margin: 0; text-align: center; font-size: 11px; color: #555; z-index: 1; }
+.s-foc kbd { font: 10px var(--mono); border: 1px solid #ccc; border-radius: 3px; padding: 0 4px; background: #fff; }
+</style>
+</head>
+<body>
+<div class="k-page">
+<header class="k-top"><a class="k-brand" href="/">kindofui</a><nav aria-label="Site"><a href="/patterns/">All patterns</a><a href="https://github.com/xeyynon/kindofUI">GitHub</a></nav></header>
+<main>
+<p class="k-sec">Accessibility and motion</p>
+<h1>Visible focus states</h1>
+<p class="k-lead">Keyboard users need to see where they are. If you remove the focus outline and add no replacement, they cannot use the site.</p>
+<div class="k-demo" role="group" aria-label="Live demo: Visible focus states">
+<div class="stage s-foc"><div class="vs2">
+    <div class="nofocus"><span class="lb2 b">outline: none</span><button>Save</button><button>Cancel</button><button>Learn more</button></div>
+    <div class="okfocus"><span class="lb2 g">Visible focus ring</span><button>Save</button><button>Cancel</button><button>Learn more</button></div>
+  </div><p class="hint">Click a button, then press <kbd>Tab</kbd> to move</p></div>
+
+</div>
+<dl class="k-facts">
+<div><dt>Good for</dt><dd>Every interactive element.</dd></div>
+<div><dt>Watch out</dt><dd>Outlines removed with no visible replacement.</dd></div>
+<div><dt>Seen in</dt><dd>GOV.UK, GitHub, Apple.</dd></div>
+<div><dt>Browser support</dt><dd>Works in all major browsers (Baseline Widely available). Browsers support every web feature that the site found in this code.</dd></div>
+</dl>
+<h2 class="k-h">Prompt for an AI assistant</h2>
+<div class="k-code"><div class="k-ch"><h3>Prompt</h3><button type="button" class="k-btn" data-k-copy aria-label="Copy Prompt">Copy</button></div><pre tabindex="0" role="region" aria-label="Prompt" class="k-wrap"><code>Make my UI follow this accessibility and motion practice: Visible focus states.
+
+What it is: Keyboard users need to see where they are. If you remove the focus outline and add no replacement, they cannot use the site.
+Good for: Every interactive element.
+Watch out: Outlines removed with no visible replacement.
+Seen in: GOV.UK, GitHub, Apple
+Browser support: Works in all major browsers (Baseline Widely available). Browsers support every web feature that the site found in this code.
+
+Steps:
+1. Audit every page and component that I share against this practice. List each problem with its element.
+2. Fix the problems in code. Change the visual design only as much as necessary.
+3. Follow WCAG 2.2 AA. For each fix, say which success criterion it covers.
+4. Tell me how to test it myself: keyboard only, a screen reader, 200% zoom and reduced motion.
+
+The kindofui code below is a small working demo of the practice.</code></pre></div>
+<h2 class="k-h">Code</h2>
+<div class="k-code"><div class="k-ch"><h3>HTML</h3><button type="button" class="k-btn" data-k-copy aria-label="Copy HTML">Copy</button></div><pre tabindex="0" role="region" aria-label="HTML"><code>&lt;div class=&quot;stage s-foc&quot;&gt;&lt;div class=&quot;vs2&quot;&gt;
+    &lt;div class=&quot;nofocus&quot;&gt;&lt;span class=&quot;lb2 b&quot;&gt;outline: none&lt;/span&gt;&lt;button&gt;Save&lt;/button&gt;&lt;button&gt;Cancel&lt;/button&gt;&lt;button&gt;Learn more&lt;/button&gt;&lt;/div&gt;
+    &lt;div class=&quot;okfocus&quot;&gt;&lt;span class=&quot;lb2 g&quot;&gt;Visible focus ring&lt;/span&gt;&lt;button&gt;Save&lt;/button&gt;&lt;button&gt;Cancel&lt;/button&gt;&lt;button&gt;Learn more&lt;/button&gt;&lt;/div&gt;
+  &lt;/div&gt;&lt;p class=&quot;hint&quot;&gt;Click a button, then press &lt;kbd&gt;Tab&lt;/kbd&gt; to move&lt;/p&gt;&lt;/div&gt;</code></pre></div>
+<div class="k-code"><div class="k-ch"><h3>CSS</h3><button type="button" class="k-btn" data-k-copy aria-label="Copy CSS">Copy</button></div><pre tabindex="0" role="region" aria-label="CSS"><code>:root { --mono: &quot;JetBrains Mono&quot;,ui-monospace,monospace; }
+/* fonts used (all on Google Fonts): JetBrains Mono */
+/* base styles the site gives every demo (scoped to this demo) */
+.s-foc, .s-foc *, .s-foc *::before, .s-foc *::after { box-sizing: border-box; }
+.s-foc { position: relative; height: 290px; border-bottom: 1px solid transparent; overflow: hidden; font: 15px/1.55 system-ui, sans-serif; color: #1f2430; color-scheme: light; }
+.s-foc button { font: inherit; cursor: pointer; }
+.vs2 { display: grid; grid-template-columns: 1fr 1fr; height: 100%; font-size: 11px; color: #1f2430; }
+.vs2 &gt; div { padding: 10px 12px; display: grid; gap: 8px; align-content: start; position: relative; min-width: 0; }
+.vs2 &gt; div:first-child { background: #fff; border-right: 1px solid #e5e7eb; }
+.vs2 &gt; div:last-child { background: #fafafa; }
+.vs2 .lb2 { font: 700 10px var(--mono); letter-spacing: .06em; text-transform: uppercase; }
+.vs2 .lb2.b { color: #b42318; }
+.vs2 .lb2.g { color: #067647; }
+.s-foc .vs2 &gt; div { padding-bottom: 36px; }
+.s-foc button,.s-foc a { border: 1px solid #cfd5dd; background: #fff; border-radius: 6px; padding: 7px; font-size: 12px; color: #1f2430; text-align: center; text-decoration: none; }
+.s-foc .nofocus :focus,.s-foc .nofocus :focus-visible { outline: none; }
+.s-foc .okfocus :focus-visible { outline: 3px solid #3557e0; outline-offset: 2px; }
+.s-foc .hint { position: absolute; left: 0; right: 0; bottom: 10px; margin: 0; text-align: center; font-size: 11px; color: #555; z-index: 1; }
+.s-foc kbd { font: 10px var(--mono); border: 1px solid #ccc; border-radius: 3px; padding: 0 4px; background: #fff; }</code></pre></div>
+<h2 class="k-h">More in Accessibility and motion</h2>
+<ul class="k-links">
+<li><a href="/patterns/focusafter">Focus after actions</a><span>After a delete, a closed dialog or a new view, put keyboard focus in a sensible place. Good places are the next item or the button that opened the dialog.</span></li>
+<li><a href="/patterns/aria">Semantic HTML &amp; ARIA</a><span>Use real buttons, labels and alt text so screen readers can announce what things are. Add ARIA only when native HTML cannot do it.</span></li>
+<li><a href="/patterns/reducedmotion">Reduced motion</a><span>Some people get dizzy or sick from movement. Respect the system &quot;reduce motion&quot; setting (the prefers-reduced-motion media query).</span></li>
+<li><a href="/patterns/easing">Easing curves</a><span>Easing controls how motion gets faster and slower. Ease-out feels natural for things that enter the screen. A little overshoot feels springy.</span></li>
+<li><a href="/patterns/transitions">Page transitions</a><span>Motion between screens shows where you came from and where you went.</span></li>
+</ul>
+</main>
+<footer class="k-foot"><a href="/#focus">See this pattern in the full library</a></footer>
+<div id="k-say" role="status" style="position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)"></div>
+</div>
+<script>
+(() => {
+  const say = document.getElementById('k-say');
+  document.querySelectorAll('[data-k-copy]').forEach(b => b.addEventListener('click', async () => {
+    const pre = b.closest('.k-code').querySelector('pre'); let ok = true;
+    try { await navigator.clipboard.writeText(pre.textContent); } catch (_) { ok = false; const r = document.createRange(); r.selectNodeContents(pre); const s = getSelection(); s.removeAllRanges(); s.addRange(r); }
+    b.textContent = ok ? 'Copied' : 'Press Ctrl+C'; say.textContent = ok ? 'Copied' : 'The text is selected. Press Ctrl+C to copy it.';
+    setTimeout(() => { b.textContent = 'Copy'; say.textContent = ''; }, 2000);
+  }));
+})();
+</script>
+</body>
+</html>

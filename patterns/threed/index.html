@@ -1,0 +1,179 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script>try{var kt=localStorage.getItem("kui-theme");if(kt==="light"||kt==="dark")document.documentElement.setAttribute("data-theme",kt)}catch(e){}</script>
+<script>window.va=window.va||function(){(window.vaq=window.vaq||[]).push(arguments)};</script>
+<script defer src="/_vercel/insights/script.js"></script>
+<title>3D / hyperrealism: live demo, when to use it and code | kindofui</title>
+<meta name="description" content="Objects with real depth, lighting and reflections that tilt as you move.">
+<link rel="canonical" href="https://kindofui.vercel.app/patterns/threed">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="kindofui">
+<meta property="og:title" content="3D / hyperrealism: live demo, when to use it and code | kindofui">
+<meta property="og:description" content="Objects with real depth, lighting and reflections that tilt as you move.">
+<meta property="og:url" content="https://kindofui.vercel.app/patterns/threed">
+<meta property="og:image" content="https://kindofui.vercel.app/docs/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" type="image/png" href="/patterns/icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&amp;family=Figtree:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@400;600&amp;display=swap">
+<style>
+:root{--k-bg:#eceff3;--k-surface:#fff;--k-fg:#151821;--k-muted:#596273;--k-line:#d5dae2;--k-field:#6f7888;--k-accent:#3557e0}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--k-bg:#0e1015;--k-surface:#171a21;--k-fg:#e7e9ee;--k-muted:#9aa3b2;--k-line:#2a2f3a;--k-field:#68717f;--k-accent:#8aa2ff;color-scheme:dark}}
+:root[data-theme="dark"]{--k-bg:#0e1015;--k-surface:#171a21;--k-fg:#e7e9ee;--k-muted:#9aa3b2;--k-line:#2a2f3a;--k-field:#68717f;--k-accent:#8aa2ff;color-scheme:dark}
+body{margin:0;background:var(--k-bg);color:var(--k-fg);font:400 16px/1.6 Figtree,system-ui,sans-serif}
+.k-page{max-width:760px;margin:0 auto;padding:0 max(16px,env(safe-area-inset-right,0px)) 64px max(16px,env(safe-area-inset-left,0px))}
+.k-page.k-wide{max-width:1240px}
+.k-top{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:4px 20px;min-height:68px;border-bottom:1px solid var(--k-line);margin-bottom:32px}
+.k-brand{font:700 25px/1.2 "Bricolage Grotesque",system-ui,sans-serif;color:var(--k-fg);text-decoration:none}
+.k-top nav{display:flex;gap:20px}
+.k-top a,.k-links a{display:inline-flex;align-items:center;min-height:44px}
+.k-page a{color:var(--k-fg);text-underline-offset:3px}
+.k-top nav a{font-size:14px;font-weight:500;text-decoration:none}
+.k-page a:hover{text-decoration:underline}
+.k-page a:focus-visible,.k-btn:focus-visible,.k-code pre:focus-visible{outline:2px solid var(--k-accent);outline-offset:2px}
+.k-sec{margin:0 0 4px;font-size:14px;color:var(--k-muted)}
+.k-page h1{margin:0 0 12px;font:700 39px/1.12 "Bricolage Grotesque",system-ui,sans-serif;letter-spacing:-.02em;overflow-wrap:anywhere}
+.k-page h2.k-h{margin:40px 0 12px;font:700 25px/1.15 "Bricolage Grotesque",system-ui,sans-serif;letter-spacing:-.01em}
+.k-lead{margin:0 0 24px;font-size:20px;line-height:1.5}
+.k-demo{border:1px solid var(--k-line);border-radius:14px;overflow:hidden;background:var(--k-surface)}
+.k-facts{margin:24px 0 0}
+.k-facts div{padding:12px 0;border-bottom:1px solid var(--k-line)}
+.k-facts dt{font-weight:600}
+.k-facts dd{margin:0;color:var(--k-muted)}
+.k-code{margin:0 0 20px}
+.k-ch{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:8px}
+.k-ch h3{margin:0;font:600 16px/1.4 Figtree,system-ui,sans-serif}
+.k-code pre{margin:0;max-height:360px;overflow:auto;padding:14px;border:1px solid var(--k-line);border-radius:10px;background:var(--k-surface);color:var(--k-fg);font:13px/1.55 "JetBrains Mono",ui-monospace,monospace;tab-size:2}
+.k-code pre.k-wrap{white-space:pre-wrap;overflow-wrap:anywhere}
+.k-btn{min-height:36px;padding:0 12px;border:1px solid var(--k-line);border-radius:10px;background:var(--k-surface);color:var(--k-fg);font:500 14px/1.2 Figtree,system-ui,sans-serif;cursor:pointer}
+.k-btn:hover{border-color:var(--k-field)}
+.k-links{list-style:none;margin:0;padding:0}
+.k-links li{border-bottom:1px solid var(--k-line);padding:4px 0 10px}
+.k-links span{display:block;font-size:14px;color:var(--k-muted)}
+.k-wide .k-links{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,340px),1fr));gap:0 32px}
+.k-foot{margin-top:48px;font-size:14px;color:var(--k-muted)}
+@media (max-width:640px){.k-page h1{font-size:31px}.k-lead{font-size:16px}}
+@media (pointer:coarse){.k-btn{min-height:44px}}
+@media (prefers-reduced-motion:reduce){.k-demo *,.k-demo *::before,.k-demo *::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}}
+</style>
+<style>
+:root { --mono: "JetBrains Mono",ui-monospace,monospace; }
+/* fonts used (all on Google Fonts): JetBrains Mono */
+/* base styles the site gives every demo (scoped to this demo) */
+.s-3d, .s-3d *, .s-3d *::before, .s-3d *::after { box-sizing: border-box; }
+.s-3d { position: relative; height: 290px; border-bottom: 1px solid transparent; overflow: hidden; font: 15px/1.55 system-ui, sans-serif; color: #1f2430; color-scheme: light; }
+.s-3d button { font: inherit; cursor: pointer; }
+.s-3d { background: radial-gradient(circle at 50% 30%,#2b2f45,#0d0f18); display: grid; place-items: center; perspective: 700px; color: #fff; }
+.s-3d .cd { width: 220px; height: 138px; border-radius: 16px; padding: 16px; display: flex; flex-direction: column; justify-content: space-between; background: linear-gradient(135deg,#ffd194,#d1913c 55%,#8a5a19); color: #3b2508; font: 600 12px var(--mono); transform: rotateX(14deg) rotateY(-20deg); transform-style: preserve-3d; transition: transform .15s; box-shadow: 0 30px 40px rgba(0,0,0,.5); position: relative; }
+.s-3d .cd::after { content: ""; position: absolute; inset: 0; border-radius: 16px; background: linear-gradient(115deg,transparent 35%,rgba(255,255,255,.5) 48%,transparent 62%); background-size: 250% 100%; background-position: var(--gx,40%) 0; pointer-events: none; }
+.s-3d .chip { width: 36px; height: 27px; border-radius: 5px; background: linear-gradient(135deg,#fef3c7,#b8860b); transform: translateZ(30px); }
+.s-3d .num { transform: translateZ(24px); font-size: 13px; letter-spacing: .06em; }
+.s-3d .nm { display: flex; justify-content: space-between; transform: translateZ(18px); font-size: 10px; }
+.s-3d em { font-style: normal; }
+.s-3d .hint3 { position: absolute; bottom: 12px; font: 10px var(--mono); color: #8b93a5; }
+
+</style>
+</head>
+<body>
+<div class="k-page">
+<header class="k-top"><a class="k-brand" href="/">kindofui</a><nav aria-label="Site"><a href="/patterns/">All patterns</a><a href="https://github.com/xeyynon/kindofUI">GitHub</a></nav></header>
+<main>
+<p class="k-sec">Visual styles</p>
+<h1>3D / hyperrealism</h1>
+<p class="k-lead">Objects with real depth, lighting and reflections that tilt as you move.</p>
+<div class="k-demo" role="group" aria-label="Live demo: 3D / hyperrealism">
+<div class="stage s-3d"><div class="cd"><span class="chip"></span><span class="num">4821 •••• •••• 0926</span><span class="nm">PRIYA MENON <em>09/29</em></span></div><span class="hint3">move your pointer over the card</span></div>
+
+</div>
+<dl class="k-facts">
+<div><dt>Good for</dt><dd>Product showcases, cards, hero moments.</dd></div>
+<div><dt>Watch out</dt><dd>Every element, because heavy 3D hurts speed and focus.</dd></div>
+<div><dt>Seen in</dt><dd>credit card sites, Apple product pages, Spline scenes.</dd></div>
+<div><dt>Browser support</dt><dd>Works in all major browsers (Baseline Widely available). Browsers support every web feature that the site found in this code.</dd></div>
+</dl>
+<h2 class="k-h">Prompt for an AI assistant</h2>
+<div class="k-code"><div class="k-ch"><h3>Prompt</h3><button type="button" class="k-btn" data-k-copy aria-label="Copy Prompt">Copy</button></div><pre tabindex="0" role="region" aria-label="Prompt" class="k-wrap"><code>Design this interface in the 3D / hyperrealism visual style.
+
+What it is: Objects with real depth, lighting and reflections that tilt as you move.
+Good for: Product showcases, cards, hero moments.
+Watch out: Every element, because heavy 3D hurts speed and focus.
+Seen in: credit card sites, Apple product pages, Spline scenes
+Browser support: Works in all major browsers (Baseline Widely available). Browsers support every web feature that the site found in this code.
+
+Requirements:
+1. Match my existing stack, components and design tokens. If I have none, use semantic HTML, CSS and a little vanilla JavaScript.
+2. Every control must work with the keyboard and show a visible focus ring.
+3. Keep text contrast at WCAG AA or better (4.5:1 for body text, 3:1 for large text and icons).
+4. Respect prefers-reduced-motion. Keep any motion calm and short.
+5. Make it work from 320px wide to large desktops, with no sideways scroll.
+6. Use realistic content instead of lorem ipsum. Do not add features that I did not ask for.
+7. Target browsers: use web features that are Baseline Widely available. If you use newer ones (see Browser support), add a fallback.
+
+Use the kindofui reference code below for the look and behaviour. Adapt it to my project. Do not paste it as is.</code></pre></div>
+<h2 class="k-h">Code</h2>
+<div class="k-code"><div class="k-ch"><h3>HTML</h3><button type="button" class="k-btn" data-k-copy aria-label="Copy HTML">Copy</button></div><pre tabindex="0" role="region" aria-label="HTML"><code>&lt;div class=&quot;stage s-3d&quot;&gt;&lt;div class=&quot;cd&quot;&gt;&lt;span class=&quot;chip&quot;&gt;&lt;/span&gt;&lt;span class=&quot;num&quot;&gt;4821 •••• •••• 0926&lt;/span&gt;&lt;span class=&quot;nm&quot;&gt;PRIYA MENON &lt;em&gt;09/29&lt;/em&gt;&lt;/span&gt;&lt;/div&gt;&lt;span class=&quot;hint3&quot;&gt;move your pointer over the card&lt;/span&gt;&lt;/div&gt;</code></pre></div>
+<div class="k-code"><div class="k-ch"><h3>CSS</h3><button type="button" class="k-btn" data-k-copy aria-label="Copy CSS">Copy</button></div><pre tabindex="0" role="region" aria-label="CSS"><code>:root { --mono: &quot;JetBrains Mono&quot;,ui-monospace,monospace; }
+/* fonts used (all on Google Fonts): JetBrains Mono */
+/* base styles the site gives every demo (scoped to this demo) */
+.s-3d, .s-3d *, .s-3d *::before, .s-3d *::after { box-sizing: border-box; }
+.s-3d { position: relative; height: 290px; border-bottom: 1px solid transparent; overflow: hidden; font: 15px/1.55 system-ui, sans-serif; color: #1f2430; color-scheme: light; }
+.s-3d button { font: inherit; cursor: pointer; }
+.s-3d { background: radial-gradient(circle at 50% 30%,#2b2f45,#0d0f18); display: grid; place-items: center; perspective: 700px; color: #fff; }
+.s-3d .cd { width: 220px; height: 138px; border-radius: 16px; padding: 16px; display: flex; flex-direction: column; justify-content: space-between; background: linear-gradient(135deg,#ffd194,#d1913c 55%,#8a5a19); color: #3b2508; font: 600 12px var(--mono); transform: rotateX(14deg) rotateY(-20deg); transform-style: preserve-3d; transition: transform .15s; box-shadow: 0 30px 40px rgba(0,0,0,.5); position: relative; }
+.s-3d .cd::after { content: &quot;&quot;; position: absolute; inset: 0; border-radius: 16px; background: linear-gradient(115deg,transparent 35%,rgba(255,255,255,.5) 48%,transparent 62%); background-size: 250% 100%; background-position: var(--gx,40%) 0; pointer-events: none; }
+.s-3d .chip { width: 36px; height: 27px; border-radius: 5px; background: linear-gradient(135deg,#fef3c7,#b8860b); transform: translateZ(30px); }
+.s-3d .num { transform: translateZ(24px); font-size: 13px; letter-spacing: .06em; }
+.s-3d .nm { display: flex; justify-content: space-between; transform: translateZ(18px); font-size: 10px; }
+.s-3d em { font-style: normal; }
+.s-3d .hint3 { position: absolute; bottom: 12px; font: 10px var(--mono); color: #8b93a5; }</code></pre></div>
+<div class="k-code"><div class="k-ch"><h3>JavaScript</h3><button type="button" class="k-btn" data-k-copy aria-label="Copy JavaScript">Copy</button></div><pre tabindex="0" role="region" aria-label="JavaScript"><code>(() =&gt; {
+  const $ = (s, r = document) =&gt; r.querySelector(s), $$ = (s, r = document) =&gt; [...r.querySelectorAll(s)];
+
+  // 3D card tilt
+  (() =&gt; { const st = $('.s-3d'), cd = $('.s-3d .cd'); if (!st) return;
+    st.addEventListener('pointermove', e =&gt; { const r = st.getBoundingClientRect(), x = (e.clientX - r.left) / r.width - .5, y = (e.clientY - r.top) / r.height - .5;
+      cd.style.transform = `rotateX(${(-y * 34).toFixed(1)}deg) rotateY(${(x * 40).toFixed(1)}deg)`; cd.style.setProperty('--gx', ((x + .5) * 100).toFixed(0) + '%'); });
+    st.addEventListener('pointerleave', () =&gt; { cd.style.transform = ''; cd.style.removeProperty('--gx'); });
+  })();
+})();</code></pre></div>
+<h2 class="k-h">More in Visual styles</h2>
+<ul class="k-links">
+<li><a href="/patterns/hud">HUD / sci-fi interface</a><span>Thin glowing lines, corner brackets, radar sweeps and monospaced readouts, like a cockpit or a film's computer screen.</span></li>
+<li><a href="/patterns/spatial">Spatial UI</a><span>Floating glass windows placed in a real room, with side &quot;ornaments&quot; for tabs and a grab bar to move the window.</span></li>
+<li><a href="/patterns/kinetic">Kinetic typography</a><span>Type that moves: letters stretch, squash and scroll so the words themselves become the animation.</span></li>
+<li><a href="/patterns/organic">Organic / biophilic</a><span>Soft blob shapes, earthy greens and clay tones, gentle serifs and slow natural movement inspired by plants and nature.</span></li>
+<li><a href="/patterns/genz">Gen Z maximalism / anti-design</a><span>Deliberate chaos: clashing fonts, rotated stickers, starbursts, scrolling strips and loud neon. It breaks the rules on purpose.</span></li>
+</ul>
+</main>
+<footer class="k-foot"><a href="/#threed">See this pattern in the full library</a></footer>
+<div id="k-say" role="status" style="position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)"></div>
+</div>
+<script>
+(() => {
+  const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
+
+  // 3D card tilt
+  (() => { const st = $('.s-3d'), cd = $('.s-3d .cd'); if (!st) return;
+    st.addEventListener('pointermove', e => { const r = st.getBoundingClientRect(), x = (e.clientX - r.left) / r.width - .5, y = (e.clientY - r.top) / r.height - .5;
+      cd.style.transform = `rotateX(${(-y * 34).toFixed(1)}deg) rotateY(${(x * 40).toFixed(1)}deg)`; cd.style.setProperty('--gx', ((x + .5) * 100).toFixed(0) + '%'); });
+    st.addEventListener('pointerleave', () => { cd.style.transform = ''; cd.style.removeProperty('--gx'); });
+  })();
+})();
+</script>
+<script>
+(() => {
+  const say = document.getElementById('k-say');
+  document.querySelectorAll('[data-k-copy]').forEach(b => b.addEventListener('click', async () => {
+    const pre = b.closest('.k-code').querySelector('pre'); let ok = true;
+    try { await navigator.clipboard.writeText(pre.textContent); } catch (_) { ok = false; const r = document.createRange(); r.selectNodeContents(pre); const s = getSelection(); s.removeAllRanges(); s.addRange(r); }
+    b.textContent = ok ? 'Copied' : 'Press Ctrl+C'; say.textContent = ok ? 'Copied' : 'The text is selected. Press Ctrl+C to copy it.';
+    setTimeout(() => { b.textContent = 'Copy'; say.textContent = ''; }, 2000);
+  }));
+})();
+</script>
+</body>
+</html>

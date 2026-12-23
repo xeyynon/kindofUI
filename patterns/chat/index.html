@@ -1,0 +1,201 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script>try{var kt=localStorage.getItem("kui-theme");if(kt==="light"||kt==="dark")document.documentElement.setAttribute("data-theme",kt)}catch(e){}</script>
+<script>window.va=window.va||function(){(window.vaq=window.vaq||[]).push(arguments)};</script>
+<script defer src="/_vercel/insights/script.js"></script>
+<title>Conversational UI: live demo, when to use it and code | kindofui</title>
+<meta name="description" content="Users chat to complete tasks, with quick-reply buttons for common answers.">
+<link rel="canonical" href="https://kindofui.vercel.app/patterns/chat">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="kindofui">
+<meta property="og:title" content="Conversational UI: live demo, when to use it and code | kindofui">
+<meta property="og:description" content="Users chat to complete tasks, with quick-reply buttons for common answers.">
+<meta property="og:url" content="https://kindofui.vercel.app/patterns/chat">
+<meta property="og:image" content="https://kindofui.vercel.app/docs/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" type="image/png" href="/patterns/icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&amp;family=Figtree:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@400;600&amp;display=swap">
+<style>
+:root{--k-bg:#eceff3;--k-surface:#fff;--k-fg:#151821;--k-muted:#596273;--k-line:#d5dae2;--k-field:#6f7888;--k-accent:#3557e0}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--k-bg:#0e1015;--k-surface:#171a21;--k-fg:#e7e9ee;--k-muted:#9aa3b2;--k-line:#2a2f3a;--k-field:#68717f;--k-accent:#8aa2ff;color-scheme:dark}}
+:root[data-theme="dark"]{--k-bg:#0e1015;--k-surface:#171a21;--k-fg:#e7e9ee;--k-muted:#9aa3b2;--k-line:#2a2f3a;--k-field:#68717f;--k-accent:#8aa2ff;color-scheme:dark}
+body{margin:0;background:var(--k-bg);color:var(--k-fg);font:400 16px/1.6 Figtree,system-ui,sans-serif}
+.k-page{max-width:760px;margin:0 auto;padding:0 max(16px,env(safe-area-inset-right,0px)) 64px max(16px,env(safe-area-inset-left,0px))}
+.k-page.k-wide{max-width:1240px}
+.k-top{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:4px 20px;min-height:68px;border-bottom:1px solid var(--k-line);margin-bottom:32px}
+.k-brand{font:700 25px/1.2 "Bricolage Grotesque",system-ui,sans-serif;color:var(--k-fg);text-decoration:none}
+.k-top nav{display:flex;gap:20px}
+.k-top a,.k-links a{display:inline-flex;align-items:center;min-height:44px}
+.k-page a{color:var(--k-fg);text-underline-offset:3px}
+.k-top nav a{font-size:14px;font-weight:500;text-decoration:none}
+.k-page a:hover{text-decoration:underline}
+.k-page a:focus-visible,.k-btn:focus-visible,.k-code pre:focus-visible{outline:2px solid var(--k-accent);outline-offset:2px}
+.k-sec{margin:0 0 4px;font-size:14px;color:var(--k-muted)}
+.k-page h1{margin:0 0 12px;font:700 39px/1.12 "Bricolage Grotesque",system-ui,sans-serif;letter-spacing:-.02em;overflow-wrap:anywhere}
+.k-page h2.k-h{margin:40px 0 12px;font:700 25px/1.15 "Bricolage Grotesque",system-ui,sans-serif;letter-spacing:-.01em}
+.k-lead{margin:0 0 24px;font-size:20px;line-height:1.5}
+.k-demo{border:1px solid var(--k-line);border-radius:14px;overflow:hidden;background:var(--k-surface)}
+.k-facts{margin:24px 0 0}
+.k-facts div{padding:12px 0;border-bottom:1px solid var(--k-line)}
+.k-facts dt{font-weight:600}
+.k-facts dd{margin:0;color:var(--k-muted)}
+.k-code{margin:0 0 20px}
+.k-ch{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:8px}
+.k-ch h3{margin:0;font:600 16px/1.4 Figtree,system-ui,sans-serif}
+.k-code pre{margin:0;max-height:360px;overflow:auto;padding:14px;border:1px solid var(--k-line);border-radius:10px;background:var(--k-surface);color:var(--k-fg);font:13px/1.55 "JetBrains Mono",ui-monospace,monospace;tab-size:2}
+.k-code pre.k-wrap{white-space:pre-wrap;overflow-wrap:anywhere}
+.k-btn{min-height:36px;padding:0 12px;border:1px solid var(--k-line);border-radius:10px;background:var(--k-surface);color:var(--k-fg);font:500 14px/1.2 Figtree,system-ui,sans-serif;cursor:pointer}
+.k-btn:hover{border-color:var(--k-field)}
+.k-links{list-style:none;margin:0;padding:0}
+.k-links li{border-bottom:1px solid var(--k-line);padding:4px 0 10px}
+.k-links span{display:block;font-size:14px;color:var(--k-muted)}
+.k-wide .k-links{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,340px),1fr));gap:0 32px}
+.k-foot{margin-top:48px;font-size:14px;color:var(--k-muted)}
+@media (max-width:640px){.k-page h1{font-size:31px}.k-lead{font-size:16px}}
+@media (pointer:coarse){.k-btn{min-height:44px}}
+@media (prefers-reduced-motion:reduce){.k-demo *,.k-demo *::before,.k-demo *::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}}
+</style>
+<style>
+/* base styles the site gives every demo (scoped to this demo) */
+.s-chat, .s-chat *, .s-chat *::before, .s-chat *::after { box-sizing: border-box; }
+.s-chat { position: relative; height: 290px; border-bottom: 1px solid transparent; overflow: hidden; font: 15px/1.55 system-ui, sans-serif; color: #1f2430; color-scheme: light; }
+.s-chat button { font: inherit; cursor: pointer; }
+.s-chat { background: #fff; display: grid; grid-template-rows: auto 1fr auto; grid-template-columns: minmax(0,1fr); font-size: 12px; color: #1f2430; }
+.s-chat .hd { padding: 9px 12px; border-bottom: 1px solid #eef0f3; display: flex; gap: 8px; align-items: center; font-weight: 600; }
+.s-chat .hd i { width: 22px; height: 22px; border-radius: 50%; background: linear-gradient(135deg,#3557e0,#22c1c3); }
+.s-chat .log { overflow-y: auto; padding: 10px 12px; display: flex; flex-direction: column; gap: 7px; }
+.s-chat .m { max-width: 78%; padding: 7px 10px; border-radius: 14px; line-height: 1.35; overflow-wrap: anywhere; }
+.s-chat .m.u { align-self: flex-end; background: #3557e0; color: #fff; border-bottom-right-radius: 4px; }
+.s-chat .m.b { align-self: flex-start; background: #eef0f4; border-bottom-left-radius: 4px; }
+.s-chat .qr { display: flex; gap: 5px; flex-wrap: wrap; }
+.s-chat .qr button { border: 1px solid #3557e0; color: #3557e0; background: #fff; border-radius: 999px; padding: 3px 9px; font-size: 11px; }
+.s-chat form { display: flex; gap: 6px; padding: 8px; border-top: 1px solid #eef0f3; }
+.s-chat input { flex: 1; min-width: 0; border: 1px solid #d6dae1; border-radius: 999px; padding: 6px 12px; font: inherit; }
+.s-chat form button { border: 0; background: #3557e0; color: #fff; border-radius: 999px; padding: 0 14px; }
+
+</style>
+</head>
+<body>
+<div class="k-page">
+<header class="k-top"><a class="k-brand" href="/">kindofui</a><nav aria-label="Site"><a href="/patterns/">All patterns</a><a href="https://github.com/xeyynon/kindofUI">GitHub</a></nav></header>
+<main>
+<p class="k-sec">Components and UX patterns</p>
+<h1>Conversational UI</h1>
+<p class="k-lead">Users chat to complete tasks, with quick-reply buttons for common answers.</p>
+<div class="k-demo" role="group" aria-label="Live demo: Conversational UI">
+<div class="stage s-chat">
+    <div class="hd"><i></i>Support assistant</div>
+    <div class="log" id="chat-log">
+      <div class="m b">Hi! What can I help you with today?</div>
+      <div class="m u">Where is my order?</div>
+      <div class="m b">Order #48213 left the warehouse today and should arrive Monday.</div>
+      <div class="qr"><button>Track package</button><button>Change address</button></div>
+    </div>
+    <form id="chat-form"><input id="chat-in" placeholder="Type a message" aria-label="Message"><button type="submit">Send</button></form>
+  </div>
+
+</div>
+<dl class="k-facts">
+<div><dt>Good for</dt><dd>Support, open questions, AI assistants.</dd></div>
+<div><dt>Watch out</dt><dd>Tasks a simple form does faster.</dd></div>
+<div><dt>Seen in</dt><dd>ChatGPT, Claude, Siri, bank and airline support bots.</dd></div>
+<div><dt>Browser support</dt><dd>Works in all major browsers (Baseline Widely available). Browsers support every web feature that the site found in this code.</dd></div>
+</dl>
+<h2 class="k-h">Prompt for an AI assistant</h2>
+<div class="k-code"><div class="k-ch"><h3>Prompt</h3><button type="button" class="k-btn" data-k-copy aria-label="Copy Prompt">Copy</button></div><pre tabindex="0" role="region" aria-label="Prompt" class="k-wrap"><code>Build this UI pattern for my app: Conversational UI.
+
+What it is: Users chat to complete tasks, with quick-reply buttons for common answers.
+Good for: Support, open questions, AI assistants.
+Watch out: Tasks a simple form does faster.
+Seen in: ChatGPT, Claude, Siri, bank and airline support bots
+Browser support: Works in all major browsers (Baseline Widely available). Browsers support every web feature that the site found in this code.
+
+Requirements:
+1. Match my existing stack, components and design tokens. If I have none, use semantic HTML, CSS and a little vanilla JavaScript.
+2. Every control must work with the keyboard and show a visible focus ring.
+3. Keep text contrast at WCAG AA or better (4.5:1 for body text, 3:1 for large text and icons).
+4. Respect prefers-reduced-motion. Keep any motion calm and short.
+5. Make it work from 320px wide to large desktops, with no sideways scroll.
+6. Use realistic content instead of lorem ipsum. Do not add features that I did not ask for.
+7. Target browsers: use web features that are Baseline Widely available. If you use newer ones (see Browser support), add a fallback.
+
+Use the kindofui reference code below for the look and behaviour. Adapt it to my project. Do not paste it as is.</code></pre></div>
+<h2 class="k-h">Code</h2>
+<div class="k-code"><div class="k-ch"><h3>HTML</h3><button type="button" class="k-btn" data-k-copy aria-label="Copy HTML">Copy</button></div><pre tabindex="0" role="region" aria-label="HTML"><code>&lt;div class=&quot;stage s-chat&quot;&gt;
+    &lt;div class=&quot;hd&quot;&gt;&lt;i&gt;&lt;/i&gt;Support assistant&lt;/div&gt;
+    &lt;div class=&quot;log&quot; id=&quot;chat-log&quot;&gt;
+      &lt;div class=&quot;m b&quot;&gt;Hi! What can I help you with today?&lt;/div&gt;
+      &lt;div class=&quot;m u&quot;&gt;Where is my order?&lt;/div&gt;
+      &lt;div class=&quot;m b&quot;&gt;Order #48213 left the warehouse today and should arrive Monday.&lt;/div&gt;
+      &lt;div class=&quot;qr&quot;&gt;&lt;button&gt;Track package&lt;/button&gt;&lt;button&gt;Change address&lt;/button&gt;&lt;/div&gt;
+    &lt;/div&gt;
+    &lt;form id=&quot;chat-form&quot;&gt;&lt;input id=&quot;chat-in&quot; placeholder=&quot;Type a message&quot; aria-label=&quot;Message&quot;&gt;&lt;button type=&quot;submit&quot;&gt;Send&lt;/button&gt;&lt;/form&gt;
+  &lt;/div&gt;</code></pre></div>
+<div class="k-code"><div class="k-ch"><h3>CSS</h3><button type="button" class="k-btn" data-k-copy aria-label="Copy CSS">Copy</button></div><pre tabindex="0" role="region" aria-label="CSS"><code>/* base styles the site gives every demo (scoped to this demo) */
+.s-chat, .s-chat *, .s-chat *::before, .s-chat *::after { box-sizing: border-box; }
+.s-chat { position: relative; height: 290px; border-bottom: 1px solid transparent; overflow: hidden; font: 15px/1.55 system-ui, sans-serif; color: #1f2430; color-scheme: light; }
+.s-chat button { font: inherit; cursor: pointer; }
+.s-chat { background: #fff; display: grid; grid-template-rows: auto 1fr auto; grid-template-columns: minmax(0,1fr); font-size: 12px; color: #1f2430; }
+.s-chat .hd { padding: 9px 12px; border-bottom: 1px solid #eef0f3; display: flex; gap: 8px; align-items: center; font-weight: 600; }
+.s-chat .hd i { width: 22px; height: 22px; border-radius: 50%; background: linear-gradient(135deg,#3557e0,#22c1c3); }
+.s-chat .log { overflow-y: auto; padding: 10px 12px; display: flex; flex-direction: column; gap: 7px; }
+.s-chat .m { max-width: 78%; padding: 7px 10px; border-radius: 14px; line-height: 1.35; overflow-wrap: anywhere; }
+.s-chat .m.u { align-self: flex-end; background: #3557e0; color: #fff; border-bottom-right-radius: 4px; }
+.s-chat .m.b { align-self: flex-start; background: #eef0f4; border-bottom-left-radius: 4px; }
+.s-chat .qr { display: flex; gap: 5px; flex-wrap: wrap; }
+.s-chat .qr button { border: 1px solid #3557e0; color: #3557e0; background: #fff; border-radius: 999px; padding: 3px 9px; font-size: 11px; }
+.s-chat form { display: flex; gap: 6px; padding: 8px; border-top: 1px solid #eef0f3; }
+.s-chat input { flex: 1; min-width: 0; border: 1px solid #d6dae1; border-radius: 999px; padding: 6px 12px; font: inherit; }
+.s-chat form button { border: 0; background: #3557e0; color: #fff; border-radius: 999px; padding: 0 14px; }</code></pre></div>
+<div class="k-code"><div class="k-ch"><h3>JavaScript</h3><button type="button" class="k-btn" data-k-copy aria-label="Copy JavaScript">Copy</button></div><pre tabindex="0" role="region" aria-label="JavaScript"><code>(() =&gt; {
+  const $ = (s, r = document) =&gt; r.querySelector(s), $$ = (s, r = document) =&gt; [...r.querySelectorAll(s)];
+
+  // chat
+  const log=$('#chat-log'),cf=$('#chat-form'),cin=$('#chat-in');
+  function say(t,who){const d=document.createElement('div');d.className='m '+who;d.textContent=t;log.appendChild(d);log.scrollTop=log.scrollHeight}
+  const replies=['Thanks! I have passed that to the delivery team.','Sure. Your package is in Nagpur and on schedule.','Done. You will get an SMS with the new address.'];let ri=0;
+  cf.addEventListener('submit',e=&gt;{e.preventDefault();const t=cin.value.trim();if(!t)return;say(t,'u');cin.value='';setTimeout(()=&gt;say(replies[ri++%3],'b'),600)});
+  $$('#chat-log .qr button').forEach(b=&gt;b.addEventListener('click',()=&gt;{say(b.textContent,'u');setTimeout(()=&gt;say(replies[ri++%3],'b'),600)}));
+})();</code></pre></div>
+<h2 class="k-h">More in Components and UX patterns</h2>
+<ul class="k-links">
+<li><a href="/patterns/modal">Modals &amp; toasts</a><span>A modal blocks the page to ask for a decision. A toast is a short message at the bottom that confirms what happened and disappears.</span></li>
+<li><a href="/patterns/darkpat">Dark patterns</a><span>Tricks that push people into choices they didn't intend: fake timers, pre-ticked add-ons, fees that appear late, and guilt-trip opt-out links.</span></li>
+<li><a href="/patterns/validation">Inline form validation</a><span>The form checks a field when you leave it. After a field shows an error, the form checks it again as you type. Each message says how to fix the problem.</span></li>
+<li><a href="/patterns/facets">Faceted search &amp; filters</a><span>Checkboxes narrow a list by several attributes at once, with a live result count and removable filter chips.</span></li>
+<li><a href="/patterns/autocomplete">Autocomplete</a><span>Suggestions appear as you type, with the matching letters highlighted and keyboard support.</span></li>
+</ul>
+</main>
+<footer class="k-foot"><a href="/#chat">See this pattern in the full library</a></footer>
+<div id="k-say" role="status" style="position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)"></div>
+</div>
+<script>
+(() => {
+  const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
+
+  // chat
+  const log=$('#chat-log'),cf=$('#chat-form'),cin=$('#chat-in');
+  function say(t,who){const d=document.createElement('div');d.className='m '+who;d.textContent=t;log.appendChild(d);log.scrollTop=log.scrollHeight}
+  const replies=['Thanks! I have passed that to the delivery team.','Sure. Your package is in Nagpur and on schedule.','Done. You will get an SMS with the new address.'];let ri=0;
+  cf.addEventListener('submit',e=>{e.preventDefault();const t=cin.value.trim();if(!t)return;say(t,'u');cin.value='';setTimeout(()=>say(replies[ri++%3],'b'),600)});
+  $$('#chat-log .qr button').forEach(b=>b.addEventListener('click',()=>{say(b.textContent,'u');setTimeout(()=>say(replies[ri++%3],'b'),600)}));
+})();
+</script>
+<script>
+(() => {
+  const say = document.getElementById('k-say');
+  document.querySelectorAll('[data-k-copy]').forEach(b => b.addEventListener('click', async () => {
+    const pre = b.closest('.k-code').querySelector('pre'); let ok = true;
+    try { await navigator.clipboard.writeText(pre.textContent); } catch (_) { ok = false; const r = document.createRange(); r.selectNodeContents(pre); const s = getSelection(); s.removeAllRanges(); s.addRange(r); }
+    b.textContent = ok ? 'Copied' : 'Press Ctrl+C'; say.textContent = ok ? 'Copied' : 'The text is selected. Press Ctrl+C to copy it.';
+    setTimeout(() => { b.textContent = 'Copy'; say.textContent = ''; }, 2000);
+  }));
+})();
+</script>
+</body>
+</html>

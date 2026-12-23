@@ -1,0 +1,216 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script>try{var kt=localStorage.getItem("kui-theme");if(kt==="light"||kt==="dark")document.documentElement.setAttribute("data-theme",kt)}catch(e){}</script>
+<script>window.va=window.va||function(){(window.vaq=window.vaq||[]).push(arguments)};</script>
+<script defer src="/_vercel/insights/script.js"></script>
+<title>Prompt box: live demo, when to use it and code | kindofui</title>
+<meta name="description" content="A roomy input grows with your text and holds attachments. It shows the model or mode. It enables Send only when there is something to send.">
+<link rel="canonical" href="https://kindofui.vercel.app/patterns/promptbox">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="kindofui">
+<meta property="og:title" content="Prompt box: live demo, when to use it and code | kindofui">
+<meta property="og:description" content="A roomy input grows with your text and holds attachments. It shows the model or mode. It enables Send only when there is something to send.">
+<meta property="og:url" content="https://kindofui.vercel.app/patterns/promptbox">
+<meta property="og:image" content="https://kindofui.vercel.app/docs/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" type="image/png" href="/patterns/icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&amp;family=Figtree:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@400;600&amp;display=swap">
+<style>
+:root{--k-bg:#eceff3;--k-surface:#fff;--k-fg:#151821;--k-muted:#596273;--k-line:#d5dae2;--k-field:#6f7888;--k-accent:#3557e0}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--k-bg:#0e1015;--k-surface:#171a21;--k-fg:#e7e9ee;--k-muted:#9aa3b2;--k-line:#2a2f3a;--k-field:#68717f;--k-accent:#8aa2ff;color-scheme:dark}}
+:root[data-theme="dark"]{--k-bg:#0e1015;--k-surface:#171a21;--k-fg:#e7e9ee;--k-muted:#9aa3b2;--k-line:#2a2f3a;--k-field:#68717f;--k-accent:#8aa2ff;color-scheme:dark}
+body{margin:0;background:var(--k-bg);color:var(--k-fg);font:400 16px/1.6 Figtree,system-ui,sans-serif}
+.k-page{max-width:760px;margin:0 auto;padding:0 max(16px,env(safe-area-inset-right,0px)) 64px max(16px,env(safe-area-inset-left,0px))}
+.k-page.k-wide{max-width:1240px}
+.k-top{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:4px 20px;min-height:68px;border-bottom:1px solid var(--k-line);margin-bottom:32px}
+.k-brand{font:700 25px/1.2 "Bricolage Grotesque",system-ui,sans-serif;color:var(--k-fg);text-decoration:none}
+.k-top nav{display:flex;gap:20px}
+.k-top a,.k-links a{display:inline-flex;align-items:center;min-height:44px}
+.k-page a{color:var(--k-fg);text-underline-offset:3px}
+.k-top nav a{font-size:14px;font-weight:500;text-decoration:none}
+.k-page a:hover{text-decoration:underline}
+.k-page a:focus-visible,.k-btn:focus-visible,.k-code pre:focus-visible{outline:2px solid var(--k-accent);outline-offset:2px}
+.k-sec{margin:0 0 4px;font-size:14px;color:var(--k-muted)}
+.k-page h1{margin:0 0 12px;font:700 39px/1.12 "Bricolage Grotesque",system-ui,sans-serif;letter-spacing:-.02em;overflow-wrap:anywhere}
+.k-page h2.k-h{margin:40px 0 12px;font:700 25px/1.15 "Bricolage Grotesque",system-ui,sans-serif;letter-spacing:-.01em}
+.k-lead{margin:0 0 24px;font-size:20px;line-height:1.5}
+.k-demo{border:1px solid var(--k-line);border-radius:14px;overflow:hidden;background:var(--k-surface)}
+.k-facts{margin:24px 0 0}
+.k-facts div{padding:12px 0;border-bottom:1px solid var(--k-line)}
+.k-facts dt{font-weight:600}
+.k-facts dd{margin:0;color:var(--k-muted)}
+.k-code{margin:0 0 20px}
+.k-ch{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:8px}
+.k-ch h3{margin:0;font:600 16px/1.4 Figtree,system-ui,sans-serif}
+.k-code pre{margin:0;max-height:360px;overflow:auto;padding:14px;border:1px solid var(--k-line);border-radius:10px;background:var(--k-surface);color:var(--k-fg);font:13px/1.55 "JetBrains Mono",ui-monospace,monospace;tab-size:2}
+.k-code pre.k-wrap{white-space:pre-wrap;overflow-wrap:anywhere}
+.k-btn{min-height:36px;padding:0 12px;border:1px solid var(--k-line);border-radius:10px;background:var(--k-surface);color:var(--k-fg);font:500 14px/1.2 Figtree,system-ui,sans-serif;cursor:pointer}
+.k-btn:hover{border-color:var(--k-field)}
+.k-links{list-style:none;margin:0;padding:0}
+.k-links li{border-bottom:1px solid var(--k-line);padding:4px 0 10px}
+.k-links span{display:block;font-size:14px;color:var(--k-muted)}
+.k-wide .k-links{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,340px),1fr));gap:0 32px}
+.k-foot{margin-top:48px;font-size:14px;color:var(--k-muted)}
+@media (max-width:640px){.k-page h1{font-size:31px}.k-lead{font-size:16px}}
+@media (pointer:coarse){.k-btn{min-height:44px}}
+@media (prefers-reduced-motion:reduce){.k-demo *,.k-demo *::before,.k-demo *::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}}
+</style>
+<style>
+:root { --display: "Bricolage Grotesque",system-ui,sans-serif; --body: "Figtree",system-ui,sans-serif; }
+/* fonts used (all on Google Fonts): Bricolage Grotesque, Figtree */
+/* base styles the site gives every demo (scoped to this demo) */
+.s-pb, .s-pb *, .s-pb *::before, .s-pb *::after { box-sizing: border-box; }
+.s-pb { position: relative; height: 290px; border-bottom: 1px solid transparent; overflow: hidden; font: 15px/1.55 system-ui, sans-serif; color: #1f2430; color-scheme: light; }
+.s-pb button { font: inherit; cursor: pointer; }
+.s-sf .sb:focus-within,.s-pb .box:focus-within { outline: 2px solid var(--ring,#3557e0); outline-offset: 2px; }
+.s-pb { background: #faf9f7; color: #1f2430; padding: 20px; display: grid; align-content: center; gap: 10px; font-size: 13px; }
+.s-pb .greet { font: 600 20px var(--display); text-align: center; }
+.s-pb .box { background: #fff; border: 1px solid #e2e0dc; border-radius: 16px; padding: 10px 12px; box-shadow: 0 4px 14px rgba(0,0,0,.05); display: grid; gap: 6px; }
+.s-pb .box:focus-within { border-color: #b9b4ab; }
+.s-pb .att { display: flex; gap: 6px; flex-wrap: wrap; }
+.s-pb .fchip { display: inline-flex; gap: 6px; align-items: center; background: #f3f1ee; border-radius: 8px; padding: 4px 8px; font-size: 11px; }
+.s-pb .fchip button { border: 0; background: none; padding: 0; color: #888; }
+.s-pb textarea { border: 0; resize: none; font: 13px/1.45 var(--body); outline: none; background: none; color: #1f2430; }
+.s-pb .tools { display: flex; align-items: center; gap: 8px; }
+.s-pb .ic { width: 28px; height: 28px; border-radius: 8px; border: 1px solid #e2e0dc; background: #fff; color: #1f2430; }
+.s-pb .model { font-size: 11px; color: #777; margin-left: auto; }
+.s-pb .send { width: 30px; height: 30px; border-radius: 9px; border: 0; background: #1f2430; color: #fff; font-weight: 700; }
+.s-pb .send:disabled { background: #d6d3ce; cursor: default; }
+.s-pb .st { text-align: center; color: #16a34a; min-height: 16px; }
+
+</style>
+</head>
+<body>
+<div class="k-page">
+<header class="k-top"><a class="k-brand" href="/">kindofui</a><nav aria-label="Site"><a href="/patterns/">All patterns</a><a href="https://github.com/xeyynon/kindofUI">GitHub</a></nav></header>
+<main>
+<p class="k-sec">AI patterns</p>
+<h1>Prompt box</h1>
+<p class="k-lead">A roomy input grows with your text and holds attachments. It shows the model or mode. It enables Send only when there is something to send. Enter sends, and Shift+Enter adds a line.</p>
+<div class="k-demo" role="group" aria-label="Live demo: Prompt box">
+<div class="stage s-pb">
+    <div class="greet">Good evening, Surya</div>
+    <form class="box" id="pb-f">
+      <div class="att" id="pb-att"><span class="fchip">brief.pdf <button type="button" aria-label="Remove file">×</button></span></div>
+      <textarea id="pb-t" rows="2" placeholder="Ask anything…" aria-label="Message">Summarise this brief in 5 bullet points</textarea>
+      <div class="tools"><button type="button" class="ic" id="pb-a" aria-label="Attach file">＋</button><span class="model">Fast ▾</span><button class="send" id="pb-s" aria-label="Send">↑</button></div>
+    </form>
+    <small class="st" id="pb-st"></small>
+  </div>
+
+</div>
+<dl class="k-facts">
+<div><dt>Good for</dt><dd>Any AI chat or generation feature.</dd></div>
+<div><dt>Watch out</dt><dd>Hidden attachments or options that people need.</dd></div>
+<div><dt>Seen in</dt><dd>Claude, ChatGPT, Gemini.</dd></div>
+<div><dt>Browser support</dt><dd>Works in all major browsers (Baseline Widely available). Browsers support every web feature that the site found in this code.</dd></div>
+</dl>
+<h2 class="k-h">Prompt for an AI assistant</h2>
+<div class="k-code"><div class="k-ch"><h3>Prompt</h3><button type="button" class="k-btn" data-k-copy aria-label="Copy Prompt">Copy</button></div><pre tabindex="0" role="region" aria-label="Prompt" class="k-wrap"><code>Build this AI interface pattern for my app: Prompt box.
+
+What it is: A roomy input grows with your text and holds attachments. It shows the model or mode. It enables Send only when there is something to send. Enter sends, and Shift+Enter adds a line.
+Good for: Any AI chat or generation feature.
+Watch out: Hidden attachments or options that people need.
+Seen in: Claude, ChatGPT, Gemini
+Browser support: Works in all major browsers (Baseline Widely available). Browsers support every web feature that the site found in this code.
+
+Requirements:
+1. Match my existing stack, components and design tokens. If I have none, use semantic HTML, CSS and a little vanilla JavaScript.
+2. Every control must work with the keyboard and show a visible focus ring.
+3. Keep text contrast at WCAG AA or better (4.5:1 for body text, 3:1 for large text and icons).
+4. Respect prefers-reduced-motion. Keep any motion calm and short.
+5. Make it work from 320px wide to large desktops, with no sideways scroll.
+6. Use realistic content instead of lorem ipsum. Do not add features that I did not ask for.
+7. Target browsers: use web features that are Baseline Widely available. If you use newer ones (see Browser support), add a fallback.
+
+Use the kindofui reference code below for the look and behaviour. Adapt it to my project. Do not paste it as is.</code></pre></div>
+<h2 class="k-h">Code</h2>
+<div class="k-code"><div class="k-ch"><h3>HTML</h3><button type="button" class="k-btn" data-k-copy aria-label="Copy HTML">Copy</button></div><pre tabindex="0" role="region" aria-label="HTML"><code>&lt;div class=&quot;stage s-pb&quot;&gt;
+    &lt;div class=&quot;greet&quot;&gt;Good evening, Surya&lt;/div&gt;
+    &lt;form class=&quot;box&quot; id=&quot;pb-f&quot;&gt;
+      &lt;div class=&quot;att&quot; id=&quot;pb-att&quot;&gt;&lt;span class=&quot;fchip&quot;&gt;brief.pdf &lt;button type=&quot;button&quot; aria-label=&quot;Remove file&quot;&gt;×&lt;/button&gt;&lt;/span&gt;&lt;/div&gt;
+      &lt;textarea id=&quot;pb-t&quot; rows=&quot;2&quot; placeholder=&quot;Ask anything…&quot; aria-label=&quot;Message&quot;&gt;Summarise this brief in 5 bullet points&lt;/textarea&gt;
+      &lt;div class=&quot;tools&quot;&gt;&lt;button type=&quot;button&quot; class=&quot;ic&quot; id=&quot;pb-a&quot; aria-label=&quot;Attach file&quot;&gt;＋&lt;/button&gt;&lt;span class=&quot;model&quot;&gt;Fast ▾&lt;/span&gt;&lt;button class=&quot;send&quot; id=&quot;pb-s&quot; aria-label=&quot;Send&quot;&gt;↑&lt;/button&gt;&lt;/div&gt;
+    &lt;/form&gt;
+    &lt;small class=&quot;st&quot; id=&quot;pb-st&quot;&gt;&lt;/small&gt;
+  &lt;/div&gt;</code></pre></div>
+<div class="k-code"><div class="k-ch"><h3>CSS</h3><button type="button" class="k-btn" data-k-copy aria-label="Copy CSS">Copy</button></div><pre tabindex="0" role="region" aria-label="CSS"><code>:root { --display: &quot;Bricolage Grotesque&quot;,system-ui,sans-serif; --body: &quot;Figtree&quot;,system-ui,sans-serif; }
+/* fonts used (all on Google Fonts): Bricolage Grotesque, Figtree */
+/* base styles the site gives every demo (scoped to this demo) */
+.s-pb, .s-pb *, .s-pb *::before, .s-pb *::after { box-sizing: border-box; }
+.s-pb { position: relative; height: 290px; border-bottom: 1px solid transparent; overflow: hidden; font: 15px/1.55 system-ui, sans-serif; color: #1f2430; color-scheme: light; }
+.s-pb button { font: inherit; cursor: pointer; }
+.s-sf .sb:focus-within,.s-pb .box:focus-within { outline: 2px solid var(--ring,#3557e0); outline-offset: 2px; }
+.s-pb { background: #faf9f7; color: #1f2430; padding: 20px; display: grid; align-content: center; gap: 10px; font-size: 13px; }
+.s-pb .greet { font: 600 20px var(--display); text-align: center; }
+.s-pb .box { background: #fff; border: 1px solid #e2e0dc; border-radius: 16px; padding: 10px 12px; box-shadow: 0 4px 14px rgba(0,0,0,.05); display: grid; gap: 6px; }
+.s-pb .box:focus-within { border-color: #b9b4ab; }
+.s-pb .att { display: flex; gap: 6px; flex-wrap: wrap; }
+.s-pb .fchip { display: inline-flex; gap: 6px; align-items: center; background: #f3f1ee; border-radius: 8px; padding: 4px 8px; font-size: 11px; }
+.s-pb .fchip button { border: 0; background: none; padding: 0; color: #888; }
+.s-pb textarea { border: 0; resize: none; font: 13px/1.45 var(--body); outline: none; background: none; color: #1f2430; }
+.s-pb .tools { display: flex; align-items: center; gap: 8px; }
+.s-pb .ic { width: 28px; height: 28px; border-radius: 8px; border: 1px solid #e2e0dc; background: #fff; color: #1f2430; }
+.s-pb .model { font-size: 11px; color: #777; margin-left: auto; }
+.s-pb .send { width: 30px; height: 30px; border-radius: 9px; border: 0; background: #1f2430; color: #fff; font-weight: 700; }
+.s-pb .send:disabled { background: #d6d3ce; cursor: default; }
+.s-pb .st { text-align: center; color: #16a34a; min-height: 16px; }</code></pre></div>
+<div class="k-code"><div class="k-ch"><h3>JavaScript</h3><button type="button" class="k-btn" data-k-copy aria-label="Copy JavaScript">Copy</button></div><pre tabindex="0" role="region" aria-label="JavaScript"><code>(() =&gt; {
+  const $ = (s, r = document) =&gt; r.querySelector(s), $$ = (s, r = document) =&gt; [...r.querySelectorAll(s)];
+
+  const on = (sel, ev, fn) =&gt; { const el = $(sel); if (el) el.addEventListener(ev, fn); return el; };
+
+  /* ---------- AI patterns ---------- */
+  (() =&gt; { const t = $('#pb-t'), s = $('#pb-s'), st = $('#pb-st'), att = $('#pb-att'), f = $('#pb-f'); if (!f) return;
+    const u = () =&gt; s.disabled = !t.value.trim(); t.addEventListener('input', u); u();
+    att.addEventListener('click', e =&gt; { const b = e.target.closest('button'); if (b) b.closest('.fchip').remove(); });
+    on('#pb-a', 'click', () =&gt; { const c = document.createElement('span'); c.className = 'fchip'; c.innerHTML = 'notes.txt &lt;button type=&quot;button&quot; aria-label=&quot;Remove file&quot;&gt;×&lt;/button&gt;'; att.appendChild(c); });
+    f.addEventListener('submit', e =&gt; { e.preventDefault(); if (!t.value.trim()) return; st.textContent = 'Sent: &quot;' + t.value.trim().slice(0, 40) + '&quot;'; t.value = ''; att.innerHTML = ''; u(); });
+    t.addEventListener('keydown', e =&gt; { if (e.key === 'Enter' &amp;&amp; !e.shiftKey) { e.preventDefault(); f.requestSubmit(); } });
+  })();
+})();</code></pre></div>
+<h2 class="k-h">More in AI patterns</h2>
+<ul class="k-links">
+<li><a href="/patterns/streaming">Streaming response</a><span>The answer appears word by word, so people can start to read at once. A Stop button shows while the AI writes.</span></li>
+<li><a href="/patterns/suggestions">Suggested prompts</a><span>Starter cards on an empty screen show what the AI can do. When you tap a card, it fills the input.</span></li>
+<li><a href="/patterns/citations">Inline citations</a><span>Numbered markers link each claim to its source. A preview card lets people check the answer.</span></li>
+<li><a href="/patterns/voice">Voice &amp; multimodal input</a><span>A mic button shows a live waveform and transcript, so people can see that the app hears them.</span></li>
+</ul>
+</main>
+<footer class="k-foot"><a href="/#promptbox">See this pattern in the full library</a></footer>
+<div id="k-say" role="status" style="position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)"></div>
+</div>
+<script>
+(() => {
+  const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
+
+  const on = (sel, ev, fn) => { const el = $(sel); if (el) el.addEventListener(ev, fn); return el; };
+
+  /* ---------- AI patterns ---------- */
+  (() => { const t = $('#pb-t'), s = $('#pb-s'), st = $('#pb-st'), att = $('#pb-att'), f = $('#pb-f'); if (!f) return;
+    const u = () => s.disabled = !t.value.trim(); t.addEventListener('input', u); u();
+    att.addEventListener('click', e => { const b = e.target.closest('button'); if (b) b.closest('.fchip').remove(); });
+    on('#pb-a', 'click', () => { const c = document.createElement('span'); c.className = 'fchip'; c.innerHTML = 'notes.txt <button type="button" aria-label="Remove file">×</button>'; att.appendChild(c); });
+    f.addEventListener('submit', e => { e.preventDefault(); if (!t.value.trim()) return; st.textContent = 'Sent: "' + t.value.trim().slice(0, 40) + '"'; t.value = ''; att.innerHTML = ''; u(); });
+    t.addEventListener('keydown', e => { if (e.key === 'Enter' && !e.shiftKey) { e.preventDefault(); f.requestSubmit(); } });
+  })();
+})();
+</script>
+<script>
+(() => {
+  const say = document.getElementById('k-say');
+  document.querySelectorAll('[data-k-copy]').forEach(b => b.addEventListener('click', async () => {
+    const pre = b.closest('.k-code').querySelector('pre'); let ok = true;
+    try { await navigator.clipboard.writeText(pre.textContent); } catch (_) { ok = false; const r = document.createRange(); r.selectNodeContents(pre); const s = getSelection(); s.removeAllRanges(); s.addRange(r); }
+    b.textContent = ok ? 'Copied' : 'Press Ctrl+C'; say.textContent = ok ? 'Copied' : 'The text is selected. Press Ctrl+C to copy it.';
+    setTimeout(() => { b.textContent = 'Copy'; say.textContent = ''; }, 2000);
+  }));
+})();
+</script>
+</body>
+</html>

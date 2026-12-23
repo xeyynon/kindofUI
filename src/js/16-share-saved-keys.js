@@ -4,7 +4,7 @@
   const live = document.createElement('span'); live.className = 'kh-sr'; live.setAttribute('aria-live', 'polite'); document.body.appendChild(live);
   const say = t => { live.textContent = ''; setTimeout(() => { live.textContent = t; }, 30); };
   const calm = matchMedia('(prefers-reduced-motion: reduce)');
-  const linkFor = id => location.origin + location.pathname + '#' + id;
+  const linkFor = id => /^http/.test(location.protocol) ? location.origin + '/patterns/' + id : location.href.split('#')[0] + '#' + id;   // each pattern has its own page (scripts/pattern-pages.cjs)
   const copyText = (t, ok, fail) => { try { navigator.clipboard.writeText(t).then(ok, fail); } catch (_) { fail(); } };
   const flash = (b, text, back) => { b.lastChild.textContent = text; clearTimeout(b._t); b._t = setTimeout(() => { b.lastChild.textContent = back(); }, 1500); };
   const ICON_LINK = '<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6.5 9.5a3 3 0 0 0 4.2 0l2.3-2.3a3 3 0 0 0-4.2-4.2l-.9.9"/><path d="M9.5 6.5a3 3 0 0 0-4.2 0L3 8.8a3 3 0 0 0 4.2 4.2l.9-.9"/></svg>';

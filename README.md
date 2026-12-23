@@ -9,7 +9,7 @@
 
 145 live, clickable, copyable examples of how interfaces are designed, on one page, each with a ready prompt for your AI assistant.
 
-[**Open the live site**](https://kindofui.vercel.app) &nbsp;·&nbsp; [Why it exists](#why-this-exists) &nbsp;·&nbsp; [What is inside](#what-is-inside) &nbsp;·&nbsp; [Use it from an AI agent](#use-it-from-an-ai-agent) &nbsp;·&nbsp; [Run it](#run-it) &nbsp;·&nbsp; [Add an entry](#add-an-entry)
+[**Open the live site**](https://kindofui.vercel.app) &nbsp;·&nbsp; [All 145 patterns](#all-145-patterns) &nbsp;·&nbsp; [Why it exists](#why-this-exists) &nbsp;·&nbsp; [What is inside](#what-is-inside) &nbsp;·&nbsp; [Use it from an AI agent](#use-it-from-an-ai-agent) &nbsp;·&nbsp; [Run it](#run-it) &nbsp;·&nbsp; [Add an entry](#add-an-entry)
 
 </div>
 
@@ -22,6 +22,223 @@
 
 <br>
 
+## All 145 patterns
+
+Each link opens one page: the live demo, when to use it, when it hurts, the source, a ready prompt and the code.
+
+<!-- pattern-list:start (made by scripts/pattern-pages.cjs, do not edit by hand) -->
+<details>
+<summary><b>Visual styles</b> (38)</summary>
+
+| Pattern | Good for |
+|---|---|
+| [Bento grid](https://kindofui.vercel.app/patterns/bento) | Feature overviews, portfolios, product pages |
+| [Glassmorphism](https://kindofui.vercel.app/patterns/glass) | Overlays and controls over rich photos or gradients |
+| [Neumorphism](https://kindofui.vercel.app/patterns/neu) | Concepts, small widgets, a few toggles |
+| [Minimalism](https://kindofui.vercel.app/patterns/minimal) | Content-first products, tools to write and read |
+| [Material Design](https://kindofui.vercel.app/patterns/material) | Android apps, admin tools, teams that want a ready system |
+| [Flat design](https://kindofui.vercel.app/patterns/flat) | Icons, dashboards, simple informative UIs |
+| [Skeuomorphism](https://kindofui.vercel.app/patterns/skeuo) | Music tools, games, kids apps, familiar metaphors |
+| [Neo-brutalism](https://kindofui.vercel.app/patterns/neobrutal) | Indie SaaS, creator tools, playful brands |
+| [Brutalism](https://kindofui.vercel.app/patterns/brutal) | Art, portfolios, statements, raw data sites |
+| [Dark UI](https://kindofui.vercel.app/patterns/darkui) | Media, coding tools, long sessions at night |
+| [Aurora / mesh gradient](https://kindofui.vercel.app/patterns/aurora) | Landing page heroes and launch moments |
+| [Claymorphism](https://kindofui.vercel.app/patterns/clay) | Kids, education, onboarding, friendly consumer apps |
+| [Retro / Y2K / pixel](https://kindofui.vercel.app/patterns/retro) | Games, music, nostalgia campaigns |
+| [Editorial / typography-led](https://kindofui.vercel.app/patterns/editorial) | Blogs, magazines, case studies, brand stories |
+| [Illustration-led](https://kindofui.vercel.app/patterns/illus) | Onboarding, empty states, explanations of abstract products |
+| [Swiss / International style](https://kindofui.vercel.app/patterns/swiss) | Posters, museums, agencies, information-heavy sites |
+| [Memphis](https://kindofui.vercel.app/patterns/memphis) | Events, festivals, youth campaigns |
+| [Cyberpunk / synthwave neon](https://kindofui.vercel.app/patterns/neon) | Games, music, night-life, launches |
+| [Liquid Glass](https://kindofui.vercel.app/patterns/liquidglass) | Floating toolbars and controls over rich content |
+| [Vaporwave](https://kindofui.vercel.app/patterns/vaporwave) | Music, art projects, nostalgia campaigns |
+| [Pixel art](https://kindofui.vercel.app/patterns/pixel) | Games, gamified apps, playful landing pages |
+| [Retro-futurism](https://kindofui.vercel.app/patterns/retrofuture) | Travel, events, brand campaigns with a story |
+| [3D / hyperrealism](https://kindofui.vercel.app/patterns/threed) | Product showcases, cards, hero moments |
+| [HUD / sci-fi interface](https://kindofui.vercel.app/patterns/hud) | Games, monitoring, sci-fi themed dashboards |
+| [Spatial UI](https://kindofui.vercel.app/patterns/spatial) | AR/VR apps and immersive experiences |
+| [Kinetic typography](https://kindofui.vercel.app/patterns/kinetic) | Hero headlines, intros, music and event sites |
+| [Organic / biophilic](https://kindofui.vercel.app/patterns/organic) | Wellness, food, plants, sustainability brands |
+| [Gen Z maximalism / anti-design](https://kindofui.vercel.app/patterns/genz) | Fashion drops, youth brands, social campaigns |
+| [ASCII / dithering](https://kindofui.vercel.app/patterns/ascii) | Developer tools, terminals, retro tech brands |
+| [Bauhaus](https://kindofui.vercel.app/patterns/bauhaus) | Posters, art and design brands, education |
+| [Art Deco](https://kindofui.vercel.app/patterns/artdeco) | Hotels, restaurants, luxury, events, invitations |
+| [Monochrome](https://kindofui.vercel.app/patterns/monochrome) | Fashion, photography, premium minimal products |
+| [Duotone](https://kindofui.vercel.app/patterns/duotone) | Hero images, campaigns, year-in-review stories |
+| [Grain / noise texture](https://kindofui.vercel.app/patterns/grain) | Warmth on gradients and flat colors |
+| [Holographic / iridescent](https://kindofui.vercel.app/patterns/holographic) | Membership cards, rewards, premium highlights |
+| [E-ink / paper](https://kindofui.vercel.app/patterns/eink) | Reading apps, focus modes, low-power devices |
+| [Apple HIG (iOS style)](https://kindofui.vercel.app/patterns/ios) | Native iPhone and iPad apps |
+| [Fluent (Windows style)](https://kindofui.vercel.app/patterns/fluent) | Windows apps and Microsoft-ecosystem tools |
+
+</details>
+
+<details>
+<summary><b>Layouts</b> (18)</summary>
+
+| Pattern | Good for |
+|---|---|
+| [Card layout](https://kindofui.vercel.app/patterns/cards) | Similar items that people browse and compare |
+| [Masonry grid](https://kindofui.vercel.app/patterns/masonry) | Image-led pages to browse: photos, recipes, inspiration |
+| [Dashboard](https://kindofui.vercel.app/patterns/dashboard) | Numbers that people monitor and act on |
+| [Split screen](https://kindofui.vercel.app/patterns/split) | Login, sign-up, before/after, two-option choices |
+| [Hero + sections](https://kindofui.vercel.app/patterns/hero) | Marketing and landing pages |
+| [Scrollytelling](https://kindofui.vercel.app/patterns/scrolly) | Data stories, product launches, explainers |
+| [Asymmetric / broken grid](https://kindofui.vercel.app/patterns/asym) | Fashion, agencies, portfolios, editorial |
+| [F-pattern & Z-pattern](https://kindofui.vercel.app/patterns/fz) | Placement of headlines, key info and calls to action |
+| [Holy grail layout](https://kindofui.vercel.app/patterns/holygrail) | Docs, news, admin panels, wikis |
+| [12-column grid](https://kindofui.vercel.app/patterns/grid12) | Almost any responsive page layout |
+| [List-detail (master-detail)](https://kindofui.vercel.app/patterns/listdetail) | Email, chat, files, settings on wide screens |
+| [Kanban board](https://kindofui.vercel.app/patterns/kanban) | Tasks that move through stages |
+| [Carousel / slider](https://kindofui.vercel.app/patterns/carousel) | A few equally important visual items |
+| [Horizontal scroll rows (shelves)](https://kindofui.vercel.app/patterns/shelf) | Many items to browse by category: media, shops |
+| [Timeline](https://kindofui.vercel.app/patterns/timeline) | Order tracking, history, changelogs, processes |
+| [Pricing table](https://kindofui.vercel.app/patterns/pricing) | A quick comparison of 2 to 4 plans |
+| [Parallax scrolling](https://kindofui.vercel.app/patterns/parallax) | Stories and brand moments |
+| [Full-screen sections (scroll snap)](https://kindofui.vercel.app/patterns/fullscreen) | Short product pages, presentations, app intros |
+
+</details>
+
+<details>
+<summary><b>Navigation</b> (19)</summary>
+
+| Pattern | Good for |
+|---|---|
+| [Top navbar (sticky header)](https://kindofui.vercel.app/patterns/stickynav) | Most websites and long pages |
+| [Mega menu](https://kindofui.vercel.app/patterns/mega) | Large sites with many categories |
+| [Hamburger menu](https://kindofui.vercel.app/patterns/hamburger) | Secondary links on small screens |
+| [Bottom tab bar](https://kindofui.vercel.app/patterns/tabbar) | 3 to 5 top-level sections on mobile |
+| [Sidebar / drawer](https://kindofui.vercel.app/patterns/sidebar) | Apps with many sections or channels |
+| [Command palette](https://kindofui.vercel.app/patterns/cmdk) | Power users and apps with many actions |
+| [Breadcrumbs](https://kindofui.vercel.app/patterns/crumbs) | Deep hierarchies: shops, docs, file systems |
+| [Stepper / wizard](https://kindofui.vercel.app/patterns/stepper) | Long tasks split into steps: checkout, sign-up |
+| [Tabs & segmented control](https://kindofui.vercel.app/patterns/tabs) | Different views of the same item |
+| [Dropdown menu](https://kindofui.vercel.app/patterns/dropdown) | Account menus and short action lists |
+| [Fat footer](https://kindofui.vercel.app/patterns/fatfooter) | Large sites: sitemap, help, legal, newsletter |
+| [Navigation rail](https://kindofui.vercel.app/patterns/navrail) | Tablets and desktop apps with 3 to 7 destinations |
+| [Dock](https://kindofui.vercel.app/patterns/dock) | Quick launch of favorite apps or tools |
+| [Floating action button (speed dial)](https://kindofui.vercel.app/patterns/fab) | One primary action on a mobile screen |
+| [Table of contents (scroll spy)](https://kindofui.vercel.app/patterns/toc) | Long docs and articles |
+| [Accordion](https://kindofui.vercel.app/patterns/accordion) | FAQs and optional details |
+| [Back-to-top button](https://kindofui.vercel.app/patterns/backtotop) | Very long pages and feeds |
+| [Back button closes overlays](https://kindofui.vercel.app/patterns/backbutton) | Photo viewers, filters, multi-step flows, single-page apps |
+| [Search-first navigation](https://kindofui.vercel.app/patterns/searchfirst) | Large catalogs: recipes, products, help centers |
+
+</details>
+
+<details>
+<summary><b>Components and UX patterns</b> (34)</summary>
+
+| Pattern | Good for |
+|---|---|
+| [Microinteractions](https://kindofui.vercel.app/patterns/micro) | Confirmation of actions, and a little delight |
+| [Skeleton loading](https://kindofui.vercel.app/patterns/skeleton) | Content that loads within a few seconds |
+| [Last known value (stale-while-revalidate)](https://kindofui.vercel.app/patterns/lastknown) | Dashboards, inboxes and lists that refresh data people already see |
+| [Delayed spinner (no flash of loading)](https://kindofui.vercel.app/patterns/delayspin) | Buttons, refreshes and requests that are usually fast |
+| [Reserve space (no layout shift)](https://kindofui.vercel.app/patterns/reserve) | Feeds, product pages, anything with images, ads or banners |
+| [Error summary on submit](https://kindofui.vercel.app/patterns/errsummary) | Long forms, checkout, government and business forms |
+| [Label placement](https://kindofui.vercel.app/patterns/labels) | Every form, and labels above fields on phones, where they work best |
+| [Password field done right](https://kindofui.vercel.app/patterns/password) | Sign up, password change, any new credential |
+| [Double-submit protection](https://kindofui.vercel.app/patterns/doublesubmit) | Payments, orders, messages that people send, new records |
+| [Search as you type, done right](https://kindofui.vercel.app/patterns/debounce) | Search boxes, autocomplete and live filters |
+| [Inline message vs toast](https://kindofui.vercel.app/patterns/inlinestatus) | Save results, form errors, anything people must act on |
+| [Infinite scroll vs pagination](https://kindofui.vercel.app/patterns/infinite) | Casual feeds that people browse |
+| [Progressive disclosure](https://kindofui.vercel.app/patterns/disclosure) | Advanced settings and long forms |
+| [Empty states & onboarding](https://kindofui.vercel.app/patterns/empty) | First-time screens and zero-results states |
+| [Gesture-based UI](https://kindofui.vercel.app/patterns/swipe) | Fast yes/no choices and list actions on touch |
+| [Conversational UI](https://kindofui.vercel.app/patterns/chat) | Support, open questions, AI assistants |
+| [Modals & toasts](https://kindofui.vercel.app/patterns/modal) | Confirmation of destructive actions |
+| [Dark patterns](https://kindofui.vercel.app/patterns/darkpat) | Design reviews, where the team finds and removes them |
+| [Inline form validation](https://kindofui.vercel.app/patterns/validation) | Sign-up, checkout, any important form |
+| [Faceted search & filters](https://kindofui.vercel.app/patterns/facets) | Large catalogs and search results |
+| [Autocomplete](https://kindofui.vercel.app/patterns/autocomplete) | Cities, addresses, products, people |
+| [Sortable data table](https://kindofui.vercel.app/patterns/datatable) | Many records to compare across columns |
+| [Drag and drop reorder](https://kindofui.vercel.app/patterns/dragdrop) | Lists to reorder, kanban, file upload |
+| [Optimistic UI](https://kindofui.vercel.app/patterns/optimistic) | Likes, messages, small edits that rarely fail |
+| [Notification center](https://kindofui.vercel.app/patterns/notifications) | Updates people need to act on |
+| [Tooltips & popovers](https://kindofui.vercel.app/patterns/tooltip) | Labels for icon buttons and short hints |
+| [Pull to refresh](https://kindofui.vercel.app/patterns/pulltorefresh) | Feeds and inboxes on mobile |
+| [Lazy loading (blur-up)](https://kindofui.vercel.app/patterns/lazyload) | Long image galleries and feeds |
+| [Error states](https://kindofui.vercel.app/patterns/errors) | Messages that say what went wrong and how to fix it |
+| [Loaders & progress](https://kindofui.vercel.app/patterns/loaders) | A sign that work is in progress |
+| [Login & OTP verification](https://kindofui.vercel.app/patterns/auth) | Sign-in and two-step verification |
+| [Settings page](https://kindofui.vercel.app/patterns/settings) | Preferences people change rarely |
+| [Ratings & reviews](https://kindofui.vercel.app/patterns/ratings) | Product reviews and quick feedback |
+| [Live collaboration](https://kindofui.vercel.app/patterns/collab) | Docs, design tools, whiteboards |
+
+</details>
+
+<details>
+<summary><b>AI patterns</b> (5)</summary>
+
+| Pattern | Good for |
+|---|---|
+| [Prompt box](https://kindofui.vercel.app/patterns/promptbox) | Any AI chat or generation feature |
+| [Streaming response](https://kindofui.vercel.app/patterns/streaming) | Long AI answers, so people can start to read at once |
+| [Suggested prompts](https://kindofui.vercel.app/patterns/suggestions) | Empty AI screens and first-time users |
+| [Inline citations](https://kindofui.vercel.app/patterns/citations) | AI answers, research, fact-based content |
+| [Voice & multimodal input](https://kindofui.vercel.app/patterns/voice) | Accessibility, and moments when hands are busy, such as when people drive or cook |
+
+</details>
+
+<details>
+<summary><b>UX laws</b> (10)</summary>
+
+| Pattern | Good for |
+|---|---|
+| [Fitts's law](https://kindofui.vercel.app/patterns/fitts) | Size and position of primary buttons and touch targets |
+| [Hick's law](https://kindofui.vercel.app/patterns/hick) | Menus, settings, choice-heavy screens |
+| [Jakob's law](https://kindofui.vercel.app/patterns/jakob) | Navigation, carts, search, forms |
+| [Miller's law (chunking)](https://kindofui.vercel.app/patterns/miller) | Phone and card numbers, codes, long lists |
+| [Gestalt principles](https://kindofui.vercel.app/patterns/gestalt) | Groups made with space, color and shared boxes |
+| [Von Restorff effect](https://kindofui.vercel.app/patterns/vonrestorff) | A highlight on the one thing that matters most |
+| [Tesler's law](https://kindofui.vercel.app/patterns/tesler) | Complexity moved into defaults and automation |
+| [Doherty threshold](https://kindofui.vercel.app/patterns/doherty) | Responses in under 400 ms, or feedback at once |
+| [Aesthetic-usability effect](https://kindofui.vercel.app/patterns/aesthetic) | More trust and patience through polish |
+| [Nielsen's 10 heuristics](https://kindofui.vercel.app/patterns/nielsen) | Quick heuristic reviews of any interface |
+
+</details>
+
+<details>
+<summary><b>Accessibility and motion</b> (9)</summary>
+
+| Pattern | Good for |
+|---|---|
+| [Accessibility-first (WCAG)](https://kindofui.vercel.app/patterns/a11y) | Every product, from the first sketch |
+| [WCAG POUR principles](https://kindofui.vercel.app/patterns/pour) | Structure for accessibility reviews |
+| [Color-blind safe design](https://kindofui.vercel.app/patterns/colorblind) | Charts, status colors, maps |
+| [Visible focus states](https://kindofui.vercel.app/patterns/focus) | Every interactive element |
+| [Focus after actions](https://kindofui.vercel.app/patterns/focusafter) | Deletes, dialogs, inline edits and single-page apps |
+| [Semantic HTML & ARIA](https://kindofui.vercel.app/patterns/aria) | Custom controls and icon-only buttons |
+| [Reduced motion](https://kindofui.vercel.app/patterns/reducedmotion) | Respect for the system reduce-motion setting |
+| [Easing curves](https://kindofui.vercel.app/patterns/easing) | Natural motion: ease-out to enter, ease-in to leave |
+| [Page transitions](https://kindofui.vercel.app/patterns/transitions) | Motion that shows where content came from and went |
+
+</details>
+
+<details>
+<summary><b>Process and methods</b> (12)</summary>
+
+| Pattern | Good for |
+|---|---|
+| [Mobile-first & responsive](https://kindofui.vercel.app/patterns/responsive) | Every website and web app |
+| [Design systems](https://kindofui.vercel.app/patterns/designsystem) | Teams and products with many screens |
+| [Atomic design](https://kindofui.vercel.app/patterns/atomic) | How to build and name component libraries |
+| [Human-centered design process](https://kindofui.vercel.app/patterns/hcd) | New products and big redesigns |
+| [HCI: Human-Computer Interaction](https://kindofui.vercel.app/patterns/hci) | Reasons why users get stuck, and fixes based on evidence |
+| [User persona](https://kindofui.vercel.app/patterns/persona) | A team that stays focused on real needs |
+| [Customer journey map](https://kindofui.vercel.app/patterns/journey) | Pain points across the whole experience |
+| [Card sorting](https://kindofui.vercel.app/patterns/cardsort) | Menus and categories planned with users |
+| [Information architecture (sitemap)](https://kindofui.vercel.app/patterns/ia) | Site structure planned before visual design |
+| [Wireframe vs mockup vs prototype](https://kindofui.vercel.app/patterns/fidelity) | The right detail for each stage |
+| [A/B testing](https://kindofui.vercel.app/patterns/abtest) | A choice between two options, with real data |
+| [Design tokens](https://kindofui.vercel.app/patterns/tokens) | Themes, dark mode and multi-brand systems |
+
+</details>
+<!-- pattern-list:end -->
+
+<br>
+
 ## Why this exists
 
 You want to know what glassmorphism is. Or how a command palette should behave. Or why a bigger button is faster to hit.
@@ -30,7 +247,7 @@ What you usually get is a **picture** of it, or an article about it, or one styl
 
 kindofui is the page that did not exist yet:
 
-- **Everything in one scroll.** No page per style, no menus to dig through. Search it, filter it, or just keep going.
+- **Everything in one scroll.** No menus to dig through. Search it, filter it, or just keep going. Each pattern also has its own page, so you can share one.
 - **Every entry is alive.** Hover it, click it, drag it, type into it. Where a lesson is a *comparison* (a UX law, a bad form versus a good one), both sides are on screen and both work.
 - **Every entry is the same shape**, so you always know where to look, and you can compare ten styles in the time it takes to read one article.
 - **Nothing is locked.** Each demo has a **Code and prompt** button: plain HTML, CSS and the little JavaScript it needs, ready to paste into your own project, plus a prompt you can hand to Claude or any AI assistant.
@@ -143,7 +360,7 @@ Paste something like this into Claude Code or any agent that can read the web:
 Read https://kindofui.vercel.app/llms.txt and build my checkout using the error summary and double-submit patterns.
 ```
 
-The files are generated from the page, so they say exactly what the site says. After changing the page, run `node scripts/agent-files.cjs` to write them again. `node scripts/agent-files.cjs --check` fails if any of them has drifted from the page. The script needs Playwright with Chromium.
+The files are generated from the page, so they say exactly what the site says. After changing the page, run `node scripts/agent-files.cjs` to write them again. `node scripts/agent-files.cjs --check` fails if any of them has drifted from the page. The script needs Playwright with Chromium. Then run `node scripts/pattern-pages.cjs`: it writes the page for each pattern, the list in this README, `sitemap.xml` and `robots.txt` with plain Node.
 
 <br>
 
@@ -153,7 +370,7 @@ The files are generated from the page, so they say exactly what the site says. A
   <img alt="Three phone screens: the home page, a bento card and the before-and-after HCI card" src="docs/phones.jpg" width="100%">
 </picture>
 
-- **One file.** The site is served as a single HTML file with inline CSS and JavaScript. No framework and no bundler: the source lives in `src/` in small parts (one file per card), and `node scripts/build.cjs` joins them into that one file with plain Node. Outside the page there are only web fonts, SortableJS for the drag demos, and Vercel Web Analytics for page view counts (one script tag, no package).
+- **One file.** The library is served as a single HTML file with inline CSS and JavaScript, plus one small generated page per pattern. No framework and no bundler: the source lives in `src/` in small parts (one file per card), and `node scripts/build.cjs` joins them into that one file with plain Node. Outside the page there are only web fonts, SortableJS for the drag demos, and Vercel Web Analytics for page view counts (one script tag, no package).
 - **Smooth because it is quiet.** Cards that are off screen cost nothing: they are not laid out, painted or animated until you scroll near them. Measured in Chromium when the library had 134 cards (not re-measured at 145): **0.1% CPU while idle**, **steady 60 fps scrolling** across all of them, and on a phone with its CPU throttled to 4× slower it loads in about a second at 0.3% idle CPU. (An earlier build idled at 58% on desktop and 99% on that throttled phone, which is why this matters.)
 - **Calm motion.** The hero word moves once, softly, then stops. It gives way the moment you scroll, type or click, and it never moves at all if your system asks for reduced motion. Reduced motion stops every animation on the page.
 - **Works on a 320px phone.** Demos size to their card, not the screen. On a phone, Compare shows one side at a time with a switch, and Tools open from a short list. Dark and light themes, remembered between visits.
@@ -187,7 +404,7 @@ Every entry is an `<article>` with the same shape. Drop it into a section, then 
 </article>
 ```
 
-Then add `'unique-id': ['Good for ...', 'Watch out ...']` to the notes map, and run `node scripts/agent-files.cjs` so the agent files include it.
+Then add `'unique-id': ['Good for ...', 'Watch out ...']` to the notes map, and run `node scripts/agent-files.cjs`, then `node scripts/pattern-pages.cjs`, so the agent files and the pattern pages include it.
 
 The rules that keep it working:
 

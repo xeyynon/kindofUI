@@ -1,0 +1,206 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script>try{var kt=localStorage.getItem("kui-theme");if(kt==="light"||kt==="dark")document.documentElement.setAttribute("data-theme",kt)}catch(e){}</script>
+<script>window.va=window.va||function(){(window.vaq=window.vaq||[]).push(arguments)};</script>
+<script defer src="/_vercel/insights/script.js"></script>
+<title>Live collaboration: live demo, when to use it and code | kindofui</title>
+<meta name="description" content="See who else is here: avatar stack, named cursors, other people's selections and typing carets. They all update live.">
+<link rel="canonical" href="https://kindofui.vercel.app/patterns/collab">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="kindofui">
+<meta property="og:title" content="Live collaboration: live demo, when to use it and code | kindofui">
+<meta property="og:description" content="See who else is here: avatar stack, named cursors, other people's selections and typing carets. They all update live.">
+<meta property="og:url" content="https://kindofui.vercel.app/patterns/collab">
+<meta property="og:image" content="https://kindofui.vercel.app/docs/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" type="image/png" href="/patterns/icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&amp;family=Figtree:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@400;600&amp;display=swap">
+<style>
+:root{--k-bg:#eceff3;--k-surface:#fff;--k-fg:#151821;--k-muted:#596273;--k-line:#d5dae2;--k-field:#6f7888;--k-accent:#3557e0}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--k-bg:#0e1015;--k-surface:#171a21;--k-fg:#e7e9ee;--k-muted:#9aa3b2;--k-line:#2a2f3a;--k-field:#68717f;--k-accent:#8aa2ff;color-scheme:dark}}
+:root[data-theme="dark"]{--k-bg:#0e1015;--k-surface:#171a21;--k-fg:#e7e9ee;--k-muted:#9aa3b2;--k-line:#2a2f3a;--k-field:#68717f;--k-accent:#8aa2ff;color-scheme:dark}
+body{margin:0;background:var(--k-bg);color:var(--k-fg);font:400 16px/1.6 Figtree,system-ui,sans-serif}
+.k-page{max-width:760px;margin:0 auto;padding:0 max(16px,env(safe-area-inset-right,0px)) 64px max(16px,env(safe-area-inset-left,0px))}
+.k-page.k-wide{max-width:1240px}
+.k-top{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:4px 20px;min-height:68px;border-bottom:1px solid var(--k-line);margin-bottom:32px}
+.k-brand{font:700 25px/1.2 "Bricolage Grotesque",system-ui,sans-serif;color:var(--k-fg);text-decoration:none}
+.k-top nav{display:flex;gap:20px}
+.k-top a,.k-links a{display:inline-flex;align-items:center;min-height:44px}
+.k-page a{color:var(--k-fg);text-underline-offset:3px}
+.k-top nav a{font-size:14px;font-weight:500;text-decoration:none}
+.k-page a:hover{text-decoration:underline}
+.k-page a:focus-visible,.k-btn:focus-visible,.k-code pre:focus-visible{outline:2px solid var(--k-accent);outline-offset:2px}
+.k-sec{margin:0 0 4px;font-size:14px;color:var(--k-muted)}
+.k-page h1{margin:0 0 12px;font:700 39px/1.12 "Bricolage Grotesque",system-ui,sans-serif;letter-spacing:-.02em;overflow-wrap:anywhere}
+.k-page h2.k-h{margin:40px 0 12px;font:700 25px/1.15 "Bricolage Grotesque",system-ui,sans-serif;letter-spacing:-.01em}
+.k-lead{margin:0 0 24px;font-size:20px;line-height:1.5}
+.k-demo{border:1px solid var(--k-line);border-radius:14px;overflow:hidden;background:var(--k-surface)}
+.k-facts{margin:24px 0 0}
+.k-facts div{padding:12px 0;border-bottom:1px solid var(--k-line)}
+.k-facts dt{font-weight:600}
+.k-facts dd{margin:0;color:var(--k-muted)}
+.k-code{margin:0 0 20px}
+.k-ch{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:8px}
+.k-ch h3{margin:0;font:600 16px/1.4 Figtree,system-ui,sans-serif}
+.k-code pre{margin:0;max-height:360px;overflow:auto;padding:14px;border:1px solid var(--k-line);border-radius:10px;background:var(--k-surface);color:var(--k-fg);font:13px/1.55 "JetBrains Mono",ui-monospace,monospace;tab-size:2}
+.k-code pre.k-wrap{white-space:pre-wrap;overflow-wrap:anywhere}
+.k-btn{min-height:36px;padding:0 12px;border:1px solid var(--k-line);border-radius:10px;background:var(--k-surface);color:var(--k-fg);font:500 14px/1.2 Figtree,system-ui,sans-serif;cursor:pointer}
+.k-btn:hover{border-color:var(--k-field)}
+.k-links{list-style:none;margin:0;padding:0}
+.k-links li{border-bottom:1px solid var(--k-line);padding:4px 0 10px}
+.k-links span{display:block;font-size:14px;color:var(--k-muted)}
+.k-wide .k-links{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,340px),1fr));gap:0 32px}
+.k-foot{margin-top:48px;font-size:14px;color:var(--k-muted)}
+@media (max-width:640px){.k-page h1{font-size:31px}.k-lead{font-size:16px}}
+@media (pointer:coarse){.k-btn{min-height:44px}}
+@media (prefers-reduced-motion:reduce){.k-demo *,.k-demo *::before,.k-demo *::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}}
+</style>
+<style>
+:root { --display: "Bricolage Grotesque",system-ui,sans-serif; --body: "Figtree",system-ui,sans-serif; }
+/* fonts used (all on Google Fonts): Bricolage Grotesque, Figtree */
+/* base styles the site gives every demo (scoped to this demo) */
+.s-collab, .s-collab *, .s-collab *::before, .s-collab *::after { box-sizing: border-box; }
+.s-collab { position: relative; height: 290px; border-bottom: 1px solid transparent; overflow: hidden; font: 15px/1.55 system-ui, sans-serif; color: #1f2430; color-scheme: light; }
+.s-collab button { font: inherit; cursor: pointer; }
+.s-collab { background: #f3f4f7; color: #1f2430; font-size: 12px; }
+.s-collab .tb { background: #fff; display: flex; justify-content: space-between; align-items: center; padding: 9px 14px; border-bottom: 1px solid #e5e7eb; }
+.s-collab .avs { display: flex; align-items: center; }
+.s-collab .avs i { width: 24px; height: 24px; border-radius: 50%; border: 2px solid #fff; margin-left: -6px; color: #fff; font: 700 8px var(--body); font-style: normal; display: grid; place-items: center; }
+.s-collab .avs em { font-style: normal; margin-left: 6px; color: #666; font-size: 11px; }
+.s-collab .doc { margin: 12px; background: #fff; border-radius: 8px; padding: 14px 16px; position: relative; height: calc(100% - 72px); box-shadow: 0 1px 3px rgba(0,0,0,.06); overflow: hidden; }
+.s-collab h5 { margin: 0 0 6px; font: 700 15px var(--display); }
+.s-collab p { margin: 0 0 8px; line-height: 1.6; color: #374151; }
+.s-collab .sel { background: rgba(245,158,11,.25); color: inherit; border-radius: 2px; }
+.s-collab .caret { display: inline-block; width: 2px; height: 15px; background: var(--c); vertical-align: -3px; margin-left: 1px; animation: blink 1s steps(2) infinite; }
+.s-collab .cur { position: absolute; display: flex; align-items: flex-start; pointer-events: none; }
+.s-collab .cur svg { width: 14px; height: 14px; fill: var(--c); }
+.s-collab .cur em { font-style: normal; background: var(--c); color: #fff; font: 600 10px var(--body); padding: 1px 6px; border-radius: 0 6px 6px 6px; margin: 10px 0 0 -2px; }
+.s-collab .c1 { left: 58%; top: 28%; animation: mv1 6s ease-in-out infinite; }
+.s-collab .c2 { left: 18%; top: 66%; animation: mv2 7s ease-in-out infinite; }
+@keyframes blink {
+  50%{opacity:.25}
+}
+@keyframes mv1 {
+  50%{transform:translate(-90px,40px)}
+}
+@keyframes mv2 {
+  50%{transform:translate(110px,-30px)}
+}
+</style>
+</head>
+<body>
+<div class="k-page">
+<header class="k-top"><a class="k-brand" href="/">kindofui</a><nav aria-label="Site"><a href="/patterns/">All patterns</a><a href="https://github.com/xeyynon/kindofUI">GitHub</a></nav></header>
+<main>
+<p class="k-sec">Components and UX patterns</p>
+<h1>Live collaboration</h1>
+<p class="k-lead">See who else is here: avatar stack, named cursors, other people's selections and typing carets. They all update live.</p>
+<div class="k-demo" role="group" aria-label="Live demo: Live collaboration">
+<div class="stage s-collab">
+    <div class="tb"><b>Q4 launch plan</b><span class="avs"><i style="background:#f59e0b">AK</i><i style="background:#10b981">RS</i><i style="background:#8b5cf6">ZK</i><em>+2</em></span></div>
+    <div class="doc">
+      <h5 role="none">Goals</h5>
+      <p>Grow paid sign-ups by <mark class="sel">25% in the first quarter</mark> after launch, while keeping support tickets flat.</p>
+      <p>Launch in three cities first: Pune, Kochi and Indore.<span class="caret" style="--c:#10b981"></span></p>
+      <span class="cur c1" style="--c:#f59e0b"><svg viewBox="0 0 14 14" aria-hidden="true"><path d="M1 1 L13 6 L7 7.5 L5 13 Z"></path></svg><em>Ananya</em></span>
+      <span class="cur c2" style="--c:#8b5cf6"><svg viewBox="0 0 14 14" aria-hidden="true"><path d="M1 1 L13 6 L7 7.5 L5 13 Z"></path></svg><em>Zoya</em></span>
+    </div>
+  </div>
+
+</div>
+<dl class="k-facts">
+<div><dt>Good for</dt><dd>Docs, design tools, whiteboards.</dd></div>
+<div><dt>Watch out</dt><dd>Single-user tools where presence is noise.</dd></div>
+<div><dt>Seen in</dt><dd>Figma, Google Docs, Miro, Notion.</dd></div>
+<div><dt>Browser support</dt><dd>Works in all major browsers (Baseline Widely available). Browsers support every web feature that the site found in this code.</dd></div>
+</dl>
+<h2 class="k-h">Prompt for an AI assistant</h2>
+<div class="k-code"><div class="k-ch"><h3>Prompt</h3><button type="button" class="k-btn" data-k-copy aria-label="Copy Prompt">Copy</button></div><pre tabindex="0" role="region" aria-label="Prompt" class="k-wrap"><code>Build this UI pattern for my app: Live collaboration.
+
+What it is: See who else is here: avatar stack, named cursors, other people's selections and typing carets. They all update live.
+Good for: Docs, design tools, whiteboards.
+Watch out: Single-user tools where presence is noise.
+Seen in: Figma, Google Docs, Miro, Notion
+Browser support: Works in all major browsers (Baseline Widely available). Browsers support every web feature that the site found in this code.
+
+Requirements:
+1. Match my existing stack, components and design tokens. If I have none, use semantic HTML, CSS and a little vanilla JavaScript.
+2. Every control must work with the keyboard and show a visible focus ring.
+3. Keep text contrast at WCAG AA or better (4.5:1 for body text, 3:1 for large text and icons).
+4. Respect prefers-reduced-motion. Keep any motion calm and short.
+5. Make it work from 320px wide to large desktops, with no sideways scroll.
+6. Use realistic content instead of lorem ipsum. Do not add features that I did not ask for.
+7. Target browsers: use web features that are Baseline Widely available. If you use newer ones (see Browser support), add a fallback.
+
+Use the kindofui reference code below for the look and behaviour. Adapt it to my project. Do not paste it as is.</code></pre></div>
+<h2 class="k-h">Code</h2>
+<div class="k-code"><div class="k-ch"><h3>HTML</h3><button type="button" class="k-btn" data-k-copy aria-label="Copy HTML">Copy</button></div><pre tabindex="0" role="region" aria-label="HTML"><code>&lt;div class=&quot;stage s-collab&quot;&gt;
+    &lt;div class=&quot;tb&quot;&gt;&lt;b&gt;Q4 launch plan&lt;/b&gt;&lt;span class=&quot;avs&quot;&gt;&lt;i style=&quot;background:#f59e0b&quot;&gt;AK&lt;/i&gt;&lt;i style=&quot;background:#10b981&quot;&gt;RS&lt;/i&gt;&lt;i style=&quot;background:#8b5cf6&quot;&gt;ZK&lt;/i&gt;&lt;em&gt;+2&lt;/em&gt;&lt;/span&gt;&lt;/div&gt;
+    &lt;div class=&quot;doc&quot;&gt;
+      &lt;h5 role=&quot;none&quot;&gt;Goals&lt;/h5&gt;
+      &lt;p&gt;Grow paid sign-ups by &lt;mark class=&quot;sel&quot;&gt;25% in the first quarter&lt;/mark&gt; after launch, while keeping support tickets flat.&lt;/p&gt;
+      &lt;p&gt;Launch in three cities first: Pune, Kochi and Indore.&lt;span class=&quot;caret&quot; style=&quot;--c:#10b981&quot;&gt;&lt;/span&gt;&lt;/p&gt;
+      &lt;span class=&quot;cur c1&quot; style=&quot;--c:#f59e0b&quot;&gt;&lt;svg viewBox=&quot;0 0 14 14&quot; aria-hidden=&quot;true&quot;&gt;&lt;path d=&quot;M1 1 L13 6 L7 7.5 L5 13 Z&quot;&gt;&lt;/path&gt;&lt;/svg&gt;&lt;em&gt;Ananya&lt;/em&gt;&lt;/span&gt;
+      &lt;span class=&quot;cur c2&quot; style=&quot;--c:#8b5cf6&quot;&gt;&lt;svg viewBox=&quot;0 0 14 14&quot; aria-hidden=&quot;true&quot;&gt;&lt;path d=&quot;M1 1 L13 6 L7 7.5 L5 13 Z&quot;&gt;&lt;/path&gt;&lt;/svg&gt;&lt;em&gt;Zoya&lt;/em&gt;&lt;/span&gt;
+    &lt;/div&gt;
+  &lt;/div&gt;</code></pre></div>
+<div class="k-code"><div class="k-ch"><h3>CSS</h3><button type="button" class="k-btn" data-k-copy aria-label="Copy CSS">Copy</button></div><pre tabindex="0" role="region" aria-label="CSS"><code>:root { --display: &quot;Bricolage Grotesque&quot;,system-ui,sans-serif; --body: &quot;Figtree&quot;,system-ui,sans-serif; }
+/* fonts used (all on Google Fonts): Bricolage Grotesque, Figtree */
+/* base styles the site gives every demo (scoped to this demo) */
+.s-collab, .s-collab *, .s-collab *::before, .s-collab *::after { box-sizing: border-box; }
+.s-collab { position: relative; height: 290px; border-bottom: 1px solid transparent; overflow: hidden; font: 15px/1.55 system-ui, sans-serif; color: #1f2430; color-scheme: light; }
+.s-collab button { font: inherit; cursor: pointer; }
+.s-collab { background: #f3f4f7; color: #1f2430; font-size: 12px; }
+.s-collab .tb { background: #fff; display: flex; justify-content: space-between; align-items: center; padding: 9px 14px; border-bottom: 1px solid #e5e7eb; }
+.s-collab .avs { display: flex; align-items: center; }
+.s-collab .avs i { width: 24px; height: 24px; border-radius: 50%; border: 2px solid #fff; margin-left: -6px; color: #fff; font: 700 8px var(--body); font-style: normal; display: grid; place-items: center; }
+.s-collab .avs em { font-style: normal; margin-left: 6px; color: #666; font-size: 11px; }
+.s-collab .doc { margin: 12px; background: #fff; border-radius: 8px; padding: 14px 16px; position: relative; height: calc(100% - 72px); box-shadow: 0 1px 3px rgba(0,0,0,.06); overflow: hidden; }
+.s-collab h5 { margin: 0 0 6px; font: 700 15px var(--display); }
+.s-collab p { margin: 0 0 8px; line-height: 1.6; color: #374151; }
+.s-collab .sel { background: rgba(245,158,11,.25); color: inherit; border-radius: 2px; }
+.s-collab .caret { display: inline-block; width: 2px; height: 15px; background: var(--c); vertical-align: -3px; margin-left: 1px; animation: blink 1s steps(2) infinite; }
+.s-collab .cur { position: absolute; display: flex; align-items: flex-start; pointer-events: none; }
+.s-collab .cur svg { width: 14px; height: 14px; fill: var(--c); }
+.s-collab .cur em { font-style: normal; background: var(--c); color: #fff; font: 600 10px var(--body); padding: 1px 6px; border-radius: 0 6px 6px 6px; margin: 10px 0 0 -2px; }
+.s-collab .c1 { left: 58%; top: 28%; animation: mv1 6s ease-in-out infinite; }
+.s-collab .c2 { left: 18%; top: 66%; animation: mv2 7s ease-in-out infinite; }
+@keyframes blink {
+  50%{opacity:.25}
+}
+@keyframes mv1 {
+  50%{transform:translate(-90px,40px)}
+}
+@keyframes mv2 {
+  50%{transform:translate(110px,-30px)}
+}</code></pre></div>
+<h2 class="k-h">More in Components and UX patterns</h2>
+<ul class="k-links">
+<li><a href="/patterns/micro">Microinteractions</a><span>Small animations that confirm an action happened: a heart that pops, a switch that slides, a button that says &quot;Copied&quot;.</span></li>
+<li><a href="/patterns/skeleton">Skeleton loading</a><span>Grey shimmering shapes show where content will be while it loads, so the page feels faster and doesn't jump.</span></li>
+<li><a href="/patterns/lastknown">Last known value (stale-while-revalidate)</a><span>While fresh data loads, keep the data from last time on screen. Add a small &quot;Updating&quot; note and the time of the last update.</span></li>
+<li><a href="/patterns/delayspin">Delayed spinner (no flash of loading)</a><span>Fast requests show no loader at all. A spinner appears only if the wait passes a short delay.</span></li>
+<li><a href="/patterns/reserve">Reserve space (no layout shift)</a><span>Give images, ads, banners and anything that loads late a fixed slot, so the page never jumps.</span></li>
+</ul>
+</main>
+<footer class="k-foot"><a href="/#collab">See this pattern in the full library</a></footer>
+<div id="k-say" role="status" style="position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)"></div>
+</div>
+<script>
+(() => {
+  const say = document.getElementById('k-say');
+  document.querySelectorAll('[data-k-copy]').forEach(b => b.addEventListener('click', async () => {
+    const pre = b.closest('.k-code').querySelector('pre'); let ok = true;
+    try { await navigator.clipboard.writeText(pre.textContent); } catch (_) { ok = false; const r = document.createRange(); r.selectNodeContents(pre); const s = getSelection(); s.removeAllRanges(); s.addRange(r); }
+    b.textContent = ok ? 'Copied' : 'Press Ctrl+C'; say.textContent = ok ? 'Copied' : 'The text is selected. Press Ctrl+C to copy it.';
+    setTimeout(() => { b.textContent = 'Copy'; say.textContent = ''; }, 2000);
+  }));
+})();
+</script>
+</body>
+</html>
