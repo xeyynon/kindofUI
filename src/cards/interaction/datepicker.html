@@ -1,0 +1,14 @@
+
+<article class="demo" id="datepicker">
+  <div class="stage s-date">
+    <label for="dte-i">Date of the boiler visit</label>
+    <div class="f"><input id="dte-i" autocomplete="off" aria-describedby="dte-m"><button type="button" class="op" aria-haspopup="dialog" aria-expanded="false" aria-label="Choose a date"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3.5 5h13v11.5h-13zM3.5 8.5h13M7 3v3.5M13 3v3.5" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></button></div>
+    <p class="m" id="dte-m" role="status"></p>
+    <div class="nat"><label for="dte-n">The same date in the browser's own field</label><input type="date" id="dte-n"></div>
+    <div class="dlg" role="dialog" aria-modal="true" aria-label="Choose a date" hidden>
+      <div class="hd"><button type="button" class="pv" aria-label="Previous month"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M10 3 5 8l5 5" fill="none" stroke="currentColor" stroke-width="1.8"/></svg></button><b id="dte-t" aria-live="polite"></b><button type="button" class="nx" aria-label="Next month"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="m6 3 5 5-5 5" fill="none" stroke="currentColor" stroke-width="1.8"/></svg></button><button type="button" class="cl">Close</button></div>
+      <table role="grid" aria-labelledby="dte-t"><thead><tr><th abbr="Monday">Mo</th><th abbr="Tuesday">Tu</th><th abbr="Wednesday">We</th><th abbr="Thursday">Th</th><th abbr="Friday">Fr</th><th abbr="Saturday">Sa</th><th abbr="Sunday">Su</th></tr></thead><tbody></tbody></table>
+    </div>
+  </div>
+  <div class="meta"><h3>Date picker</h3><p>A date field with a calendar next to it. The calendar helps people who need the day of the week or a day close to today. People can always type the date too. For a birthday, a typed date is faster. In the calendar, the arrow keys move by day and week. Home and End go to the ends of the week. Page Up and Page Down change the month, and with Shift the year. Start with the browser's own date field, because it needs no script.</p><p class="seen"><b>Based on:</b> WAI-ARIA date picker dialog example; GOV.UK Design System on dates</p></div>
+</article>

@@ -1,0 +1,17 @@
+
+<article class="demo" id="checkbox">
+  <div class="stage s-chk">
+    <form novalidate>
+      <fieldset aria-describedby="ck-h ck-e"><legend>Download your data</legend>
+        <p class="h" id="ck-h">Select everything that you want in the file.</p><p class="er" id="ck-e" role="alert"></p>
+        <label class="all"><input type="checkbox" id="ck-all"><span>Everything</span></label>
+        <label><input type="checkbox" checked value="42"><span>Messages</span><em>42 MB</em></label>
+        <label><input type="checkbox" value="1840"><span>Photos and videos</span><em>1.8 GB</em></label>
+        <label><input type="checkbox" value="6"><span>Posts, comments and reactions that you shared in groups</span><em>6 MB</em></label>
+        <label><input type="checkbox" disabled><span>Call history<small>Not available. We delete it after 30 days.</small></span></label>
+      </fieldset>
+      <div class="ft"><button>Request file</button><span class="st" role="status"></span></div>
+    </form>
+  </div>
+  <div class="meta"><h3>Checkbox</h3><p>A box that people tick to say yes. In a group, people can tick any number of boxes. The top box ticks the whole group. It shows a line when only some of the boxes are ticked. Nothing changes until people send the form. Press Request file with no box ticked.</p><p class="seen"><b>Based on:</b> WAI-ARIA checkbox pattern, two-state and three-state; GOV.UK Design System on checkboxes</p></div>
+</article>

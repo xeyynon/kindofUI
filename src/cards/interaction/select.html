@@ -1,0 +1,16 @@
+
+<article class="demo" id="select">
+  <div class="stage s-slct">
+    <form novalidate>
+      <b>Find a repair centre</b>
+      <label for="sl-s">State</label>
+      <select id="sl-s" aria-describedby="sl-e"><option value="">Select a state</option><optgroup label="States"><option>Goa</option><option>Karnataka</option><option>Maharashtra</option><option>Tamil Nadu</option></optgroup><optgroup label="Union territories"><option>Dadra and Nagar Haveli and Daman and Diu</option><option>Delhi</option></optgroup></select>
+      <p class="m" id="sl-e" role="alert"></p>
+      <label for="sl-c">City</label>
+      <select id="sl-c" aria-describedby="sl-m" disabled><option value="">Select a city</option></select>
+      <p class="m" id="sl-m" role="status">Select a state first.</p>
+      <div class="ft"><button class="go">Show centres</button><button type="button" class="re" hidden>Load cities again</button></div>
+    </form>
+  </div>
+  <div class="meta"><h3>Select</h3><p>A closed field that opens a list. People choose one item from it. It saves space, but it hides the choices. The browser draws the list, so it works with a keyboard, and phones show their own large picker. The second list waits for the first one and says so. Pick Maharashtra, Karnataka and Goa to see a list that loads, one that fails and one that is empty.</p><p class="seen"><b>Based on:</b> the HTML select element; GOV.UK Design System on select, which calls it a last resort for public services</p></div>
+</article>
