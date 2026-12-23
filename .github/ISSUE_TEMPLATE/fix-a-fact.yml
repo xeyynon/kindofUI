@@ -1,0 +1,31 @@
+name: Fix a fact
+description: Tell us about a text that is wrong or old
+title: "Fix: "
+body:
+  - type: input
+    id: page
+    attributes:
+      label: Which pattern?
+      description: Paste the address of the page.
+    validations:
+      required: true
+  - type: textarea
+    id: wrong
+    attributes:
+      label: What is wrong?
+      description: Copy the sentence here.
+    validations:
+      required: true
+  - type: textarea
+    id: right
+    attributes:
+      label: What is correct?
+    validations:
+      required: true
+  - type: input
+    id: source
+    attributes:
+      label: Source
+      description: Add a link to a standard, a guide or a study. Write "my opinion" if you have no source.
+    validations:
+      required: true

@@ -400,6 +400,8 @@ python -m http.server 8791
 
 ## Add an entry
 
+New here? Start with [CONTRIBUTING.md](CONTRIBUTING.md). It also has forms to suggest a pattern or fix a fact, with no code.
+
 Every entry is an `<article>` with the same shape. Drop it into a section, then add its two notes to the map in the script.
 
 ```html

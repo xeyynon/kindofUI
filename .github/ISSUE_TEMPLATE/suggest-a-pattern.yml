@@ -1,0 +1,26 @@
+name: Suggest a pattern
+description: Tell us about a pattern that is missing
+title: "Pattern: "
+body:
+  - type: input
+    id: name
+    attributes:
+      label: What is it called?
+      description: Add other names too, if you know them. If you do not know the name, describe it.
+    validations:
+      required: true
+  - type: textarea
+    id: job
+    attributes:
+      label: What does it help people do?
+    validations:
+      required: true
+  - type: textarea
+    id: seen
+    attributes:
+      label: Where did you see it?
+      description: Add links to real products or to a design guide.
+  - type: textarea
+    id: avoid
+    attributes:
+      label: When is it a bad idea?
