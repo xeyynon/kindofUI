@@ -95,6 +95,8 @@
 .tl-pick,.tl-flow [data-ans]{scroll-margin-block:130px 24px}
 .tl-answer .tl-diff{margin:0 0 10px}
 .tl-answer .tl-loss{margin-top:12px}
+.tl-answer .tl-near{margin-top:12px}
+.tl-near a{color:inherit;text-underline-offset:3px}
 @media (min-width:901px){
   .tl-which:not([hidden]){display:grid;grid-template-columns:minmax(260px,320px) minmax(0,1fr);gap:0 32px;align-items:start}
   .tl-which .tl-guides>summary{display:none}

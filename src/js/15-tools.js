@@ -75,7 +75,8 @@
     else { quiz.reset(); fout.hidden = true; quiz.querySelector('input').focus(); } });
 
   /* ===== 2. Which should I use? ===== */
-  const R = (pick, id, why) => ({ pick, id, why });
+  /* id: the card whose demo shows this advice. With ~ in front, no demo shows it, and this card is only the closest one. */
+  const R = (pick, id, why) => id && id[0] === '~' ? { pick, id: null, near: id.slice(1), why } : { pick, id, near: null, why };
   const N = (q, yes, no, yl, nl) => ({ q, a: [[yl || 'Yes', yes], [nl || 'No', no]] });
   const TOPICS = [
     ['overlay', 'Modal, drawer, popover, tooltip or toast?', N('Must the person respond to it before anything else?',
@@ -93,7 +94,7 @@
     ['paging', 'Pagination, infinite scroll or Load more?', N('Do people need to find an item again, share their place, or reach the footer?',
       R('Pagination', 'infinite', 'Numbered pages give a sense of place and size, work with the Back button, and keep the footer reachable. Best for search results and catalogs.'),
       N('Is it a casual feed people scroll without a goal?', R('Infinite scroll', 'infinite', 'Loads more as they reach the bottom, which suits social and media feeds. Keep their place when they return. Do not hide important links in a footer that they can never reach.'),
-        R('Load more button', 'infinite', 'A middle ground: the list grows only when they ask, so they stay in control and the footer stays reachable.')))],
+        R('Load more button', '~infinite', 'A middle ground: the list grows only when they ask, so they stay in control and the footer stays reachable.')))],
     ['nav', 'Which main navigation?', N('Will people use it mostly on phones?',
       N('Are there 3 to 5 main sections people switch between often?', R('Bottom tab bar', 'tabbar', 'The main sections stay one thumb tap away and always visible. Use icons with text labels.'),
         N('Is there one main action, like Compose or Add?', R('Floating action button', 'fab', 'One clear button for the most common action, in easy reach. Keep it to one action, not a menu of everything.'),
@@ -117,21 +118,21 @@
       N('Did the person just submit the whole form?', R('Error summary on top plus a message at each field', 'errsummary', 'List every problem at the top. Link each one to its field. Move focus to the list. Keep the message next to each field too. Source: GOV.UK Design System.'),
         R('Check each field when they leave it', 'validation', 'After the person leaves the field, say what is wrong. Remove the message on the keystroke that fixes the problem. The research is mixed. A 2009 test (Wroblewski) favoured a check after each field. A 2007 study (Bargas-Avila et al.) favoured a check at the end of the form. Test with your own users.'), 'Yes, they pressed Submit', 'No, they are still on the form'))],
     ['choice', 'Switch, checkbox or radio buttons?', N('Does the change apply at once, with no Save button?',
-      R('Switch', 'settings', 'A switch takes effect at once, like a light switch. Never put switches in a form that waits for Save. Source: NN/g on toggle switches (2018).'),
+      R('Switch', 'switch', 'A switch takes effect at once, like a light switch. Never put switches in a form that waits for Save. Source: NN/g on toggle switches (2018).'),
       N('Is it a single yes or no inside a form that people submit?', R('One checkbox', 'checkbox', 'Use it for one yes or no that applies when people send the form, like "Email me the receipt". Write the label so that a tick means yes. Source: NN/g on checkboxes and radio buttons (2004).'),
-        N('Can people pick more than one option?', R('Checkboxes', 'facets', 'Each option is independent, like filters. Show all of them. People can tick any number. Source: NN/g (2004).'),
+        N('Can people pick more than one option?', R('Checkboxes', 'checkbox', 'Each option is independent, like filters. Show all of them. People can tick any number. Source: NN/g (2004).'),
           R('Radio buttons', 'radio', 'Exactly one choice from a short list. Show every option. Preselect one, or offer an explicit "None". Source: NN/g (2004).'), 'Yes, any number', 'No, exactly one')))],
     ['pick', 'Radio buttons, dropdown or autocomplete?', N('Could you ask a simpler question that needs fewer options?',
       R('Ask the simpler question first', null, 'Fewer options beat any control. Rewrite the question, split it, or use what you already know about the person.'),
       N('Do people already know their answer, like their country, city or company?', R('Autocomplete', 'autocomplete', 'People type and then pick from the matches. It handles long lists that a dropdown makes painful.'),
         N('Do all the options fit on screen?', R('Radio buttons', 'radio', 'Every choice is visible at once, easy to compare and easy to tap. Source: NN/g (2004).'),
-          R('Dropdown, as a last resort', null, 'Only for a medium list people browse when space is tight. In GOV.UK tests, people struggled to close dropdowns, tried to type in them and missed that they scroll. No study gives a reliable option count to switch at.'))))],
+          R('Dropdown, as a last resort', 'select', 'Only for a medium list people browse when space is tight. In GOV.UK tests, people struggled to close dropdowns, tried to type in them and missed that they scroll. No study gives a reliable option count to switch at.'))))],
     ['filters', 'Filters: update live or use an Apply button?', N('Is this a filter sheet on a phone?',
-      R('Apply button', 'facets', 'On phones, let people set several filters in the sheet before one Apply. Then the page does not reload under their thumb. Source: NN/g on applying filters (2016).'),
+      R('Apply button', '~facets', 'On phones, let people set several filters in the sheet before one Apply. Then the page does not reload under their thumb. Source: NN/g on applying filters (2016).'),
       N('Do results update almost at once, well under a second?', N('Do people explore, rather than know exactly what they want?',
           R('Update live', 'facets', 'Results that update at once let people see what each filter does and explore. Dim the results briefly while they update. Source: NN/g (2016).'),
-          R('Apply button', 'facets', 'When people know several criteria at the start, one Apply means that they do not watch the page reload after every tick. Source: NN/g (2016).'), 'They explore', 'They know what they want'),
-        R('Apply button', 'facets', 'When results take a while, live filters freeze the page between every tick. Let people set all of them before one Apply. Source: NN/g (2016).')))],
+          R('Apply button', '~facets', 'When people know several criteria at the start, one Apply means that they do not watch the page reload after every tick. Source: NN/g (2016).'), 'They explore', 'They know what they want'),
+        R('Apply button', '~facets', 'When results take a while, live filters freeze the page between every tick. Let people set all of them before one Apply. Source: NN/g (2016).')))],
     ['message', 'Toast, inline message, banner or dialog?', N('Is it an error the person has to fix?',
       R('Inline message', 'inlinestatus', 'Put it next to the field or button that it is about. Keep it until the person fixes the problem. Never use a toast for errors. Sources: NN/g (2024); WCAG 2.2 Status Messages.'),
       N('Does it block progress or need a decision?', R('Dialog', 'modal', 'Stop the page on purpose for a decision, with buttons named after the action. Return focus to where the person was when it closes.'),
@@ -140,14 +141,14 @@
     /* R10-2. Wording checked on 2026-12-15 against the GOV.UK Design System Dates pattern and Date input component, the GDS blog post on
        input type number (2020) and Discussion #2375 (2022). No date card exists, so no answer links a card (R-03: the labels card does not cover date fields). */
     ['date', 'Date fields or a calendar picker?', N('Do people choose from dates that you offer, like an appointment or a delivery slot?',
-      R('Calendar picker, with a text field too', null, 'A calendar helps when people need a date in the near future or recent past. It also helps when they need the day of the week, or need to see dates next to each other. Never make it the only way in: people must be able to type the date, even when JavaScript fails. Source: GOV.UK Design System, Dates pattern. In GOV.UK Discussion #2375 (2022), service teams reported that weeks that start on Monday or on Sunday confused a user. They also reported a calendar that did not fit small phones.'),
+      R('Calendar picker, with a text field too', 'datepicker', 'A calendar helps when people need a date in the near future or recent past. It also helps when they need the day of the week, or need to see dates next to each other. Never make it the only way in: people must be able to type the date, even when JavaScript fails. Source: GOV.UK Design System, Dates pattern. In GOV.UK Discussion #2375 (2022), service teams reported that weeks that start on Monday or on Sunday confused a user. They also reported a calendar that did not fit small phones.'),
       N('Do people know the exact date, or can they find it easily, like a date of birth?',
         N('Do they copy it from a document or card, like a passport or a bank card?',
-          R('Fields that match the document', null, 'Use the same order and format for the fields as the date on the document. Then people can copy it accurately. Source: GOV.UK Design System, Dates pattern.'),
-          R('Three text fields: day, month and year', null, 'Group them in a fieldset whose legend asks the question, with a visible label on each field. Use type="text" with inputmode="numeric" for the number keypad. GOV.UK stopped the use of type="number" after it found problems with Dragon, NVDA and browsers that changed the value. The fields must accept month names like "jan" and must never move focus by themselves. For a date of birth, add autocomplete="bday-day", "bday-month" and "bday-year". Sources: GOV.UK Design System, Date input; GDS blog on input type number (2020).'), 'Yes, from a document', 'No, they remember it'),
+          R('Fields that match the document', '~datepicker', 'Use the same order and format for the fields as the date on the document. Then people can copy it accurately. Source: GOV.UK Design System, Dates pattern.'),
+          R('Three text fields: day, month and year', '~datepicker', 'Group them in a fieldset whose legend asks the question, with a visible label on each field. Use type="text" with inputmode="numeric" for the number keypad. GOV.UK stopped the use of type="number" after it found problems with Dragon, NVDA and browsers that changed the value. The fields must accept month names like "jan" and must never move focus by themselves. For a date of birth, add autocomplete="bday-day", "bday-month" and "bday-year". Sources: GOV.UK Design System, Date input; GDS blog on input type number (2020).'), 'Yes, from a document', 'No, they remember it'),
         N('Is it relative to today or another date, like a reminder?',
-          R('Relative choices', null, 'Let people enter or pick dates like "tomorrow" or "1 day before". Show the day of the week if it matters. Source: GOV.UK Design System, Dates pattern.'),
-          R('Allow an approximate date', null, 'When people may not know or remember, accept something like "December 2017" instead of an exact day. In GOV.UK Discussion #2375 (2022), one service asked only for a year and added a "This date is approximate" checkbox, which reassured people in tests. Sources: GOV.UK Design System, Dates pattern; Discussion #2375.'))))]
+          R('Relative choices', '~datepicker', 'Let people enter or pick dates like "tomorrow" or "1 day before". Show the day of the week if it matters. Source: GOV.UK Design System, Dates pattern.'),
+          R('Allow an approximate date', '~datepicker', 'When people may not know or remember, accept something like "December 2017" instead of an exact day. In GOV.UK Discussion #2375 (2022), one service asked only for a year and added a "This date is approximate" checkbox, which reassured people in tests. Sources: GOV.UK Design System, Dates pattern; Discussion #2375.'))))]
   ];
   /* More guides, and for every answer what the other choice costs: src/js/15-guides.js */
   root._guides(TOPICS, R, N);
@@ -165,7 +166,7 @@
     const done = trail.map(([q, a], i) => `<li><span>${esc(q)}</span> <b>${esc(a)}</b> <button type="button" class="tl-link" data-back="${i}" aria-label="Change your answer: ${esc(q)}">Change</button></li>`).join('');
     flow.innerHTML = (done ? `<ol class="tl-trail">${done}</ol>` : '') + (node.q
       ? `<p class="tl-q">${esc(node.q)}</p>${was ? `<p class="tl-src">Before, you said <b>${esc(was[1])}</b>.</p>` : ''}<div class="tl-actions">${node.a.map((x, i) => `<button type="button" class="tl-btn" data-ans="${i}">${esc(x[0])}</button>`).join('')}</div>`
-      : `<div class="tl-answer"><p class="tl-pick" tabindex="-1">Use: <b>${esc(node.pick)}</b></p>${diff ? `<p class="tl-diff">${past.pick === node.pick ? 'The answer is the same as before.' : `Before, the answer was <b>${esc(past.pick)}</b>.`} ${diff}</p>` : ''}<p>${esc(node.why)}</p>${node.alt ? `<p class="tl-loss"><b>If you pick ${esc(node.alt)} instead:</b> ${esc(node.loss)}</p><p class="tl-flip"><b>Pick ${esc(node.alt)} if</b> ${esc(node.when)}</p>` : ''}<div class="tl-actions">${node.id ? `<a class="tl-btn tl-primary" href="#${node.id}">See ${esc(title(node.id))}</a>` : ''}<button type="button" class="tl-btn" data-back="0" data-fresh>Start over</button></div></div>`);
+      : `<div class="tl-answer"><p class="tl-pick" tabindex="-1">Use: <b>${esc(node.pick)}</b></p>${diff ? `<p class="tl-diff">${past.pick === node.pick ? 'The answer is the same as before.' : `Before, the answer was <b>${esc(past.pick)}</b>.`} ${diff}</p>` : ''}<p>${esc(node.why)}</p>${node.alt ? `<p class="tl-loss"><b>If you pick ${esc(node.alt)} instead:</b> ${esc(node.loss)}</p><p class="tl-flip"><b>Pick ${esc(node.alt)} if</b> ${esc(node.when)}</p>` : ''}${node.near ? `<p class="tl-near">We have no demo of this. Closest: <a href="#${node.near}">${esc(title(node.near))}</a></p>` : ''}<div class="tl-actions">${node.id ? `<a class="tl-btn tl-primary" href="#${node.id}">See ${esc(title(node.id))}</a>` : ''}<button type="button" class="tl-btn" data-back="0" data-fresh>Start over</button></div></div>`);
   };
   wh.addEventListener('click', e => {
     const t = e.target.closest('.tl-topic'); if (t) { topic = +t.dataset.i; path = []; past = null; $$('.tl-topic', wh).forEach(b => b.setAttribute('aria-pressed', b === t)); drawWhich(); fold(); $('.tl-flow [data-ans]', wh).focus({ preventScroll: true }); if (!wide.matches) wh.scrollIntoView({ block: 'start' }); return; }
