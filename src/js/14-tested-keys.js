@@ -13,5 +13,5 @@ Object.keys(KEYS.patterns).forEach(id => { const a = document.getElementById(id)
   const el = (tag, cls, ...kids) => { const e = document.createElement(tag); if (cls) e.className = cls; e.append(...kids); return e; }, box = el('div', 'kx-keys', el('h4', '', 'Keys, tested')); let part = null, dl;
   k.lines.forEach(l => { if (!dl || l.part !== part) { part = l.part; if (part) box.append(el('h5', '', part)); box.append(dl = el('dl')); }
     const dt = el('dt'); l.keys.forEach((c, i) => { if (i) dt.append(` ${l.join} `); c.split('+').forEach((w, j) => dt.append(...(j ? ['+'] : []), el('kbd', '', w))); }); if (l.when) dt.append(' ' + l.when); dl.append(el('div', '', dt, el('dd', '', l.result))); });
-  const p = el('p', '', k.tested + ' ' + k.notTested); if (k.guides.length) { p.append(' W3C guide: '); k.guides.forEach((g, i) => { const n = el('a', '', g.name); n.href = g.url; n.rel = 'noopener'; p.append(i ? ', ' : '', n); }); p.append('.'); }
+  const p = el('div', 'kx-kn', k.tested + ' ' + k.notTested); if (k.guides.length) { p.append(' W3C guide: '); k.guides.forEach((g, i) => { const n = el('a', '', g.name); n.href = g.url; n.rel = 'noopener'; p.append(i ? ', ' : '', n); }); p.append('.'); }
   box.append(p); after.after(box); });

@@ -72,7 +72,7 @@ body{margin:0;background:var(--k-bg);color:var(--k-fg);font:400 16px/1.6 Figtree
 .k-links span{display:block;font-size:14px;color:var(--k-muted)}
 .k-wide .k-links{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,340px),1fr));gap:0 32px}
 .k-keys dl{margin:0}
-.k-keys dl>div{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,8fr);gap:0 20px;padding:8px 0;border-bottom:1px solid var(--k-line)}
+.k-keys dl>div{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2fr);gap:0 20px;padding:8px 0;border-bottom:1px solid var(--k-line)}
 .k-keys dd{margin:0;color:var(--k-muted)}
 .k-keys h3{margin:20px 0 4px;font:600 16px/1.4 Figtree,system-ui,sans-serif}
 .k-keys kbd{display:inline-block;padding:0 7px;border:1px solid var(--k-line);border-radius:6px;background:var(--k-surface);font:500 14px/1.6 Figtree,system-ui,sans-serif;white-space:nowrap}
