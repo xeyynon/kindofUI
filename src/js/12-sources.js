@@ -14,10 +14,10 @@ const srcLink = s => { if (!srcJumps(s)) return s.url; const part = s.quote.spli
 const srcRows = id => (SRC[id] || []).filter(s => s.kind !== 'opinion');
 /* what holds for the whole card: one plain sentence, or nothing */
 const srcNote = id => { const r = srcRows(id); return !SRC[id] ? '' : !r.length ? SRC_NONE : r.every(s => s.kind === 'origin') ? SRC_ORIGIN : r.some(s => s.disagrees) ? (r.some(s => !s.disagrees) ? 'The sources do not agree.' : 'This source does not agree with us.') : ''; };
-const srcFound = s => (s.byHand ? 'Read by a person on ' : 'Quote found on ') + srcDate(s.found);
-const srcBacks = (s, open, shut) => s.backs ? (s.disagrees ? 'It disagrees with: ' : 'It backs: ') + open + s.backs + shut + ' ' : '';   /* an origin can stand without a sentence of ours */
+const srcFound = (s, many) => (s.byHand ? 'Read by a person on ' : many ? 'Quotes found on ' : 'Quote found on ') + srcDate(s.found);
+const srcBacks = (s, open, shut) => s.backs ? (s.disagrees ? 'It disagrees with: ' : 'It backs: ') + open + s.backs.replace(/\.$/, '') + shut + '. ' : '';   /* an origin can stand without a sentence of ours */
 /* for prompts */
-const sourceText = id => [...srcRows(id).map(s => `${SRC_KIND[s.kind]}, ${s.by}, "${s.title}": "${s.quote}" ${srcBacks(s, '"', '"')}${s.note ? s.note + ' ' : ''}${s.url} (${srcFound(s).toLowerCase()})`), srcNote(id)].filter(Boolean).join(' ');
+const sourceText = id => [...srcRows(id).map(s => `${SRC_KIND[s.kind]}, ${s.by}, "${s.title}": "${s.quote}" ${srcBacks(s, '"', '"')}${s.note ? s.note + ' ' : ''}${s.url} (${srcFound(s).replace(/^./, c => c.toLowerCase())})`), srcNote(id)].filter(Boolean).join(' ');
 const sourceData = id => srcRows(id).length ? srcRows(id).map(s => ({ kind: s.kind, publisher: s.by, title: s.title, quote: s.quote, backs: s.backs || null, disagrees: !!s.disagrees, note: s.note || null, url: s.url, link: srcLink(s), found: s.found, checkedByHand: s.byHand || null })) : SRC[id] ? [{ kind: 'opinion' }] : [];
 /* the quiet line on the card; the quotes open under it */
 function sourceBox(id) {
@@ -26,7 +26,7 @@ function sourceBox(id) {
   b.textContent = rows.length > 1 ? 'Sources:' : 'Source:'; p.append(b, ' ');
   const link = (s, text) => { const a = document.createElement('a'); a.href = srcLink(s); a.target = '_blank'; a.rel = 'noopener'; a.textContent = text; return a; };
   rows.forEach((s, i) => p.append(i ? '; ' + SRC_KIND[s.kind].toLowerCase() : SRC_KIND[s.kind], ', ', link(s, s.by)));
-  if (rows.length) p.append('. ' + srcFound(rows.reduce((x, s) => s.found < x.found ? s : x)) + '. ');
+  if (rows.length) p.append('. ' + srcFound(rows.reduce((x, s) => s.found < x.found ? s : x), rows.length > 1) + '. ');
   p.append(note); box.append(p);
   if (rows.length) { const d = document.createElement('details'), m = document.createElement('summary'); m.textContent = rows.length > 1 ? 'Read the quotes' : 'Read the quote'; d.append(m);
     rows.forEach(s => { const q = document.createElement('blockquote'), t = document.createElement('p'); q.textContent = '\u201c' + s.quote + '\u201d'; t.append(link(s, s.title), '. ' + (srcBacks(s, '\u201c', '\u201d') + (s.note || '')).trim()); d.append(q, t); }); box.append(d); }

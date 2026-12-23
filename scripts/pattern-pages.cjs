@@ -104,7 +104,7 @@ const COPY = `(() => {
 const SOURCE_KIND = { standard: 'Standard', guide: 'Platform guide', study: 'Study', expert: 'Expert advice', origin: 'Origin' };
 const day = d => `${+d.slice(8)} ${['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'][+d.slice(5, 7) - 1]} ${d.slice(0, 4)}`;
 function sourceHtml(p) {
-  const out = (p.sources || []).filter(s => s.quote).map(s => `${SOURCE_KIND[s.kind]}, <a href="${esc(s.link)}">${esc(s.publisher)}, ${esc(s.title)}</a>: “${esc(s.quote)}” ${s.backs ? `${s.disagrees ? 'It disagrees with' : 'It backs'}: “${esc(s.backs)}”` : ''}${s.note ? ' ' + esc(s.note) : ''} ${s.checkedByHand ? 'Read by a person' : 'Quote found'} on ${day(s.found)}.`);
+  const out = (p.sources || []).filter(s => s.quote).map(s => `${SOURCE_KIND[s.kind]}, <a href="${esc(s.link)}">${esc(s.publisher)}, ${esc(s.title)}</a>: “${esc(s.quote)}” ${s.backs ? `${s.disagrees ? 'It disagrees with' : 'It backs'}: “${esc(s.backs.replace(/\.$/, ''))}”.` : ''}${s.note ? ' ' + esc(s.note) : ''} ${s.checkedByHand ? 'Read by a person' : 'Quote found'} on ${day(s.found)}.`);
   if (p.sourceNote) out.push(esc(p.sourceNote));
   return out.length ? { html: out.join('<br>') } : null;
 }
