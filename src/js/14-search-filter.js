@@ -107,10 +107,13 @@ function score(a, q) { q = norm(q).trim(); if (!q) return 1; const F = IDX.get(a
 const FILL = new Set(('a an the this that these those it its is are was were be been being am i im ive me my we our you your he she they them their there here what whats which who whom whose how when where why do does did doing done can could would should will shall may might must have has had having ' +
   'of in on at to for from by with into onto as and or but if so than then not no nor just like kind sort type some any all each every one ones thing things stuff something someone somewhere name names named call called calls term word ui ux element elements component components control widget pattern patterns interface website websites site web app apps page pages design ' +
   'want need looking look looks find know mean means get gets got give use used using uses user users make makes made see seen show shows called sometimes usually often very really also about etc eg ie vs please help trying try s t re ve ll d').split(' '));
-const stem = w => { if (w.length < 4) return w; let s = w.replace(/(ies)$/, 'y').replace(/(sses|shes|ches|xes)$/, m => m.slice(0, -2)); if (s === w) s = w.replace(/([^s])s$/, '$1');
-  const b = s.replace(/(ing|ed)$/, ''); if (b !== s && b.length >= 3 && /[aeiouy]/.test(b)) s = b.replace(/([b-df-hj-km-np-rtv-z])\1$/, '$1'); return s.length > 4 ? s.replace(/e$/, '') : s; };
+/* each word is worked out once: the search indexes meet the same words thousands of times */
+const once = f => { const m = new Map(); return w => { let r = m.get(w); if (r === undefined) m.set(w, r = f(w)); return r; }; };
+const stem = once(w => { if (w.length < 4) return w; let s = w.replace(/(ies)$/, 'y').replace(/(sses|shes|ches|xes)$/, m => m.slice(0, -2)); if (s === w) s = w.replace(/([^s])s$/, '$1');
+  const b = s.replace(/(ing|ed)$/, ''); if (b !== s && b.length >= 3 && /[aeiouy]/.test(b)) s = b.replace(/([b-df-hj-km-np-rtv-z])\1$/, '$1'); return s.length > 4 ? s.replace(/e$/, '') : s; });
 /* British and American spelling count as one word */
-const toks = t => norm(t).replace(/['\u2019]/g, '').split(/[^a-z0-9]+/).filter(Boolean).map(w => w.replace(/^grey/, 'gray').replace(/^colour/, 'color').replace(/^behaviour/, 'behavior').replace(/^centre/, 'center').replace(/(.{4})is(e|es|ed|ing|ation)$/, (m, a, b) => /^(prom|prec|surpr|exerc|adv|rev|comprom|superv|no|ra)/.test(w) ? m : a + 'iz' + b));
+const spell = once(w => w.replace(/^grey/, 'gray').replace(/^colour/, 'color').replace(/^behaviour/, 'behavior').replace(/^centre/, 'center').replace(/(.{4})is(e|es|ed|ing|ation)$/, (m, a, b) => /^(prom|prec|surpr|exerc|adv|rev|comprom|superv|no|ra)/.test(w) ? m : a + 'iz' + b));
+const toks = t => norm(t).replace(/['\u2019]/g, '').split(/[^a-z0-9]+/).filter(Boolean).map(spell);
 let FX = null;
 function finderIndex() { if (FX) return FX; const post = new Map(), cards = [...IDX.keys()];
   const add = (a, w, wt, p) => { if (!w) return; let m = post.get(w); if (!m) post.set(w, m = new Map()); let e = m.get(a); if (!e) m.set(a, e = { wt: 0, ph: new Set() }); e.wt = Math.max(e.wt, wt); if (p !== undefined) e.ph.add(p); };
