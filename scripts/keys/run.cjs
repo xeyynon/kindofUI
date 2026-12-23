@@ -15,9 +15,11 @@ const codeHash = p => crypto.createHash('sha256').update(p.code.html + '\n' + p.
 
 /* The Playwright driver: real key presses, and page.js in the page for everything else. "block" swallows one key, to prove that a line can fail. */
 function driver(page, root) {
-  const call = (name, ...args) => page.evaluate(([src, r, n, a]) => { if (!window.__keysReader) window.__keysReader = new Function('return ' + src)()(r); return window.__keysReader[n](...a); }, [makeReader.toString(), root, name, args]);
+  const ask = (name, ...args) => page.evaluate(([src, r, n, a]) => { if (!window.__keysReader) window.__keysReader = new Function('return ' + src)()(r); return window.__keysReader[n](...a); }, [makeReader.toString(), root, name, args]);
+  /* a key can open another page; then the question goes to the new page */
+  const call = async (...a) => { try { return await ask(...a); } catch (e) { if (!/context was destroyed|navigation/i.test(e.message)) throw e; await page.waitForLoadState(); return ask(...a); } };
   const d = { wait: ms => page.waitForTimeout(ms), press: key => page.keyboard.press(key === '*' ? 'Shift+*' : key), type: text => page.keyboard.type(text, { delay: 5 }) };
-  ['find', 'active', 'state', 'contains', 'focus', 'text', 'url', 'describedBy'].forEach(n => { d[n] = (...a) => call(n, ...a); });
+  ['find', 'active', 'state', 'contains', 'focus', 'text', 'url', 'describedBy', 'clicks'].forEach(n => { d[n] = (...a) => call(n, ...a); });
   return d;
 }
 /* all lines of one pattern that must be shown: [kind, line, options] */
@@ -53,7 +55,7 @@ async function main() {
   const browser = `Chromium ${b.version().split('.')[0]} on ${{ win32: 'Windows', darwin: 'macOS', linux: 'Linux' }[process.platform] || process.platform}`; await b.close(); srv.close();
   const bad = [], left = []; let n = 0;
   for (const id of ids) for (const x of got[id]) { const w = `${id} | ${x.kind} ${x.l.id} (${x.l.rule})`;
-    if (x.out) { if (x.why === '') bad.push(`${w}: it is left out ("${x.out}"), but it passes. Show it.`); else if (x.l.rule === 'guide' && x.why !== NA && !(MAP[id].find(m => m[0] === x.kind)[3] || []).length) bad.push(`${w}: the W3C guide asks for this line, so it cannot be left out. ${x.why}`); else left.push(`${w}: ${x.out}`); }
+    if (x.out) { if (x.why === '') bad.push(`${w}: it is left out ("${x.out}"), but it passes. Show it.`); else if (x.l.rule === 'guide' && x.why !== NA && !got[id].some(y => y.kind === x.kind && y.l.instead === x.l.id && y.why === '')) bad.push(`${w}: the W3C guide asks for this line, so it cannot be left out. ${x.why}`); else left.push(`${w}: ${x.out}`); }
     else if (x.why) bad.push(`${w}: ${x.why}`); else n++; }
   left.forEach(t => console.log('Not shown: ' + t)); bad.forEach(t => console.error('FAIL ' + t));
   console.log(`${ids.length} patterns, ${n} lines passed, ${bad.length} failed. ${browser}.`);

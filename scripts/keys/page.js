@@ -1,6 +1,6 @@
 /* Reads the state of a page for the key contracts. It runs inside the page and needs nothing but the DOM,
    so each driver can use it: scripts/keys/run.cjs today, a tool on a visitor's own page later.
-   makeReader(root) returns { find, active, state, focus, text, url }. A part of the page is known by its number, "ref". */
+   makeReader(root) returns { find, active, state, focus, contains, describedBy, text, url, clicks }. A part of the page is known by its number, "ref". */
 function makeReader(rootSelector) {
   const top = () => (rootSelector && document.querySelector(rootSelector)) || document.body;
   const refs = [], byEl = new WeakMap();
@@ -27,7 +27,7 @@ function makeReader(rootSelector) {
     return { ref, role: r, name: name(el), visible: see, disabled: off, focused: document.activeElement === el, busy: a('aria-busy') === 'true',
       expanded: el.tagName === 'SUMMARY' ? el.parentElement.open : flag(a('aria-expanded')), selected: flag(a('aria-selected')), pressed: flag(a('aria-pressed')),
       checked: el.type === 'checkbox' || el.type === 'radio' ? (el.indeterminate ? 'mixed' : el.checked) : flag(a('aria-checked')), popup: a('aria-haspopup'), modal: a('aria-modal') === 'true' || (el.tagName === 'DIALOG' && el.matches(':modal')), sort: a('aria-sort'), current: a('aria-current'),
-      controls: a('aria-controls') || a('aria-owns'), value: 'value' in el && el.tagName !== 'BUTTON' && el.tagName !== 'LI' ? String(el.value) : null, tag: el.tagName, column: kids.indexOf(el),
+      controls: a('aria-controls') || a('aria-owns'), goesTo: el.tagName === 'A' && el.hash && el.href.split('#')[0] === location.href.split('#')[0] && document.getElementById(decodeURIComponent(el.hash.slice(1))) ? refOf(document.getElementById(decodeURIComponent(el.hash.slice(1)))) : null, value: 'value' in el && el.tagName !== 'BUTTON' && el.tagName !== 'LI' ? String(el.value) : null, tag: el.tagName, column: kids.indexOf(el),
       now: range ? +el.value : num(a('aria-valuenow')) === null && r === 'spinbutton' && 'value' in el ? num(el.value) : num(a('aria-valuenow')), min: range ? num(el.min || '0') : num(a('aria-valuemin') || a('min')), max: range ? num(el.max || '100') : num(a('aria-valuemax') || a('max')),
       focusable: see && !el.matches(':disabled') && el.matches(FOCUS), tabStop: see && !el.matches(':disabled') && el.tabIndex >= 0 && el.matches(FOCUS) };
   }
@@ -45,7 +45,9 @@ function makeReader(rootSelector) {
     return d && visible(d) ? { ...state(refOf(d)), host: refOf(el) } : { ...state(refOf(el)), host: refOf(el) };
   }
   return { find, active, state, contains: (a, b) => !!refs[a] && !!refs[b] && refs[a].contains(refs[b]), focus: ref => { const el = refs[ref]; el.focus(); if (document.activeElement !== el) { const up = el.closest('[aria-activedescendant]'); if (up) up.focus(); } return document.activeElement === el; },
-    text: ref => clean(ref === undefined ? top().innerText : refs[ref] ? refs[ref].innerText : ''), url: () => location.href,
+    text: ref => { const el = ref === undefined ? top() : refs[ref]; return el ? clean(el.innerText + ' ' + [...el.querySelectorAll('input,textarea,select')].map(f => f.value).join(' ')) : ''; }, url: () => location.href,
+    /* how many click events the part got since the first question; a browser also sends one when Enter or Space presses a real button */
+    clicks: ref => { const el = refs[ref]; if (el.__keysClicks === undefined) { el.__keysClicks = 0; el.addEventListener('click', () => { el.__keysClicks++; }, true); } return el.__keysClicks; },
     describedBy: ref => { const i = refs[ref].getAttribute('aria-describedby'), e = i && document.getElementById(i.split(' ')[0]); return e ? refOf(e) : null; } };
 }
 if (typeof module !== 'undefined') module.exports = makeReader;

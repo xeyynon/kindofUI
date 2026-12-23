@@ -1,6 +1,6 @@
 /* Which key contracts belong to which pattern. Selectors here are options for our own demos; the contracts look for role and name.
    Each entry: [kind, options, left out, extra lines, name of the part when a demo has two]. "left out" names a line that this demo does not have, with the reason. It is allowed only for
-   a line that the W3C guide does not ask for, or for a line that cannot apply. scripts/keys/run.cjs stops when that is not so.
+   a line that the W3C guide does not ask for, for a line that cannot apply, or when an extra line proves the other way that the guide allows. scripts/keys/run.cjs stops when that is not so.
    Patterns that are not here: demos to look at, demos where every control is a plain button or field, and kanban (it has no keys yet). */
 const NO_AUTO = { press: 'The tab opens as soon as it gets the focus.' }, btn = (name, x) => ({ role: 'button', name, ...x }), seg = name => ({ role: 'group', name });
 module.exports = {
@@ -28,16 +28,16 @@ module.exports = {
   wheelpick: [['spinbutton', {}]],
   rangeslider: [['slider', {}]],
   radio: [['radio', {}]],
-  checkbox: [['checkbox', { part: { sel: 'input[value="6"]' }, all: { role: 'checkbox', name: 'Everything' } }, {}, ['all']]],
+  checkbox: [['checkbox', { all: { role: 'checkbox', name: 'Everything' } }, {}, ['all']]],
   facets: [['checkbox', {}]],
-  switch: [['switch', {}, { enter: 'The browser gives a checkbox switch only the Space key.' }]],
+  switch: [['switch', { part: { role: 'switch', name: 'Hall light' } }, { enter: 'The browser gives a checkbox switch only the Space key.' }]]   /* the other switches show a slow and a failed device on purpose */,
   settings: [['toggle', {}]],
   aifeedback: [['toggle', {}]],
   tagchip: [['toggle', {}]],
   ratings: [['choice', { group: { role: 'group' } }]],
   treeview: [['tree', {}]],
   toolbar: [['toolbar', {}]],
-  bubblemenu: [['toolbar', {}, {}, [], 'Toolbar'], ['toggle', { part: btn('Bold') }, {}, [], 'Format buttons']],
+  bubblemenu: [['toolbar', {}, {}, [], 'Toolbar'], ['toggle', {}, {}, [], 'Format buttons']],
   button: [['button', { part: btn('Save draft') }]],
   link: [['link', {}]],
   carousel: [['carousel', { next: btn('Next slide'), previous: btn('Previous slide'), now: { role: 'button', where: { current: 'true' } } }]],
