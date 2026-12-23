@@ -1,0 +1,15 @@
+
+<article class="demo" id="approve">
+  <div class="stage s-aiok s-ai">
+    <p class="rq">You asked: tell the customers with late orders.</p>
+    <div class="pn" role="group" aria-labelledby="ok-h">
+      <p class="t" id="ok-h" tabindex="-1">Send this email?</p>
+      <dl><dt>Email</dt><dd>Your order is 2 days late</dd><dt><label for="ok-l">To</label></dt><dd><select id="ok-l"><option value="214">Late orders, 214 customers</option><option value="3,920">All customers, 3,920 people</option></select></dd><dt>Undo</dt><dd>Not possible. You cannot call back an email after it goes out.</dd></dl>
+      <div class="row"><button type="button" class="b no">Do not send</button><button type="button" class="b p yes">Send to 214 customers</button></div>
+    </div>
+    <p class="st" role="status"></p>
+    <button type="button" class="b rs" hidden>Start again</button>
+    <div class="bad"><button type="button" class="fail">Make it fail: the wrong list</button><span>Scripted demo</span></div>
+  </div>
+  <div class="meta"><h3>Approve before the AI acts</h3><p>The AI stops and asks before it does something that matters. The panel names the exact action, who it affects and what cannot be undone. The button repeats the action and the number. The focus goes to the panel, never to the button that acts. Click Make it fail to see the AI choose the wrong list, then change it.</p><p class="seen"><b>Seen in:</b> Claude Code. <b>Based on:</b> <a href="https://developer.apple.com/design/human-interface-guidelines/generative-ai" target="_blank" rel="noopener">Apple on generative AI</a>: "Generally, ask for confirmation before performing a significant action on someone’s behalf". It does not say where the focus must go.</p></div>
+</article>

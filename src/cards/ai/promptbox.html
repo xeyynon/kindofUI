@@ -1,13 +1,14 @@
 
 <article class="demo" id="promptbox">
-  <div class="stage s-pb">
+  <div class="stage s-pb s-ai">
     <div class="greet">Good evening, Surya</div>
     <form class="box" id="pb-f">
-      <div class="att" id="pb-att"><span class="fchip">brief.pdf <button type="button" aria-label="Remove file">×</button></span></div>
+      <div class="att" id="pb-att"><span class="fchip">brief.pdf <button type="button" aria-label="Remove brief.pdf"><svg viewBox="0 0 16 16" width="12" height="12" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="m4 4 8 8M12 4l-8 8"/></svg></button></span></div>
       <textarea id="pb-t" rows="2" placeholder="Ask anything…" aria-label="Message">Summarise this brief in 5 bullet points</textarea>
-      <div class="tools"><button type="button" class="ic" id="pb-a" aria-label="Attach file">＋</button><span class="model">Fast ▾</span><button class="send" id="pb-s" aria-label="Send">↑</button></div>
+      <div class="tools"><button type="button" class="ic" id="pb-a" aria-label="Attach file"><svg viewBox="0 0 16 16" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><path d="M8 3v10M3 8h10"/></svg></button><span class="model">Fast</span><button class="send" id="pb-s" aria-label="Send"><svg viewBox="0 0 16 16" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 13V3M4 7l4-4 4 4"/></svg></button></div>
     </form>
-    <small class="st" id="pb-st"></small>
+    <div class="after"><small class="st" id="pb-st" role="status"></small><button type="button" class="b" id="pb-r" hidden>Try again</button></div>
+    <div class="bad"><button type="button" class="fail">Make it fail: lose the connection</button><span>Scripted demo</span></div>
   </div>
-  <div class="meta"><h3>Prompt box</h3><p>A roomy input grows with your text and holds attachments. It shows the model or mode. It enables Send only when there is something to send. Enter sends, and Shift+Enter adds a line.</p><p class="seen"><b>Seen in:</b> Claude, ChatGPT, Gemini</p></div>
+  <div class="meta"><h3>Prompt box</h3><p>A roomy input grows with your text and holds attachments. It shows the model or mode. It enables Send only when there is something to send. Enter sends, and Shift+Enter adds a line. If the connection drops, the text and the files stay in the box. Click Make it fail, then Try again.</p><p class="seen"><b>Seen in:</b> Claude, ChatGPT, Gemini. <b>Based on:</b> <a href="https://developer.apple.com/design/human-interface-guidelines/generative-ai" target="_blank" rel="noopener">Apple on generative AI</a>: "If something goes wrong, describe what happened in plain language and offer a clear next step". It does not say that the text must stay in the box.</p></div>
 </article>
