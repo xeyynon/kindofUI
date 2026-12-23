@@ -59,7 +59,7 @@ body{margin:0;background:var(--k-bg);color:var(--k-fg);font:400 16px/1.6 Figtree
 .k-facts{margin:24px 0 0}
 .k-facts div{padding:12px 0;border-bottom:1px solid var(--k-line)}
 .k-facts dt{font-weight:600}
-.k-facts dd{margin:0;color:var(--k-muted)}
+.k-facts dd{margin:0;color:var(--k-muted);overflow-wrap:anywhere}
 .k-code{margin:0 0 20px}
 .k-ch{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:8px}
 .k-ch h3{margin:0;font:600 16px/1.4 Figtree,system-ui,sans-serif}
@@ -117,11 +117,21 @@ const COPY = `(() => {
   }));
 })();`;
 
+/* the source with its exact quote, the sentence that it backs, and a link that jumps to the quote */
+const BACKS = { watchOut: 'It backs this warning', goodFor: 'It backs this use' };
+const SOURCE_KIND = { standard: 'Standard', guide: 'Platform guide', study: 'Study', expert: 'Expert advice', origin: 'Origin' };
+const day = d => `${+d.slice(8)} ${['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'][+d.slice(5, 7) - 1]} ${d.slice(0, 4)}`;
+function sourceHtml(p) {
+  const out = (p.sources || []).filter(s => s.quote).map(s => `${SOURCE_KIND[s.kind]}, <a href="${esc(s.link)}">${esc(s.publisher)}, ${esc(s.title)}</a>: “${esc(s.quote)}”${/[.!?]$/.test(s.quote) ? '' : '.'} ${s.backs ? `${s.disagrees ? 'It disagrees with' : BACKS[s.field] || 'It backs'}: “${esc(s.backs.replace(/\.$/, ''))}”.` : ''}${s.note ? ' ' + esc(s.note) : ''} ${s.checkedByHand ? 'Read by a person' : 'Quote found'} on ${day(s.found)}.`);
+  if (p.sourceNote) out.push(esc(p.sourceNote));
+  return out.length ? { html: out.join('<br>') } : null;
+}
+
 function page(p) {
   const pair = PAIRS[p.id];
   const url = `${SITE}/patterns/${p.id}`, sec = secs.find(s => s.id === p.section), i = sec.items.indexOf(p);
   const near = Array.from({ length: Math.min(5, sec.items.length - 1) }, (_, k) => sec.items[(i + 1 + k) % sec.items.length]);
-  const facts = [['Also called', p.alsoCalled], ['Good for', p.goodFor], ['Watch out', p.watchOut], ['Limits and misuse', p.limits], ['Does it hold?', p.holds && `${p.holds.verdict}. ${p.holds.study}${p.limits ? '' : ' Limit: ' + p.holds.limit}`, p.holds && p.holds.doi], ['Seen in', p.seenIn], ['Based on', p.basedOn], ['Browser support', p.browserSupport]].filter(f => f[1]);
+  const facts = [['Also called', p.alsoCalled], ['Good for', p.goodFor], ['Watch out', p.watchOut], ['Limits and misuse', p.limits], ['Does it hold?', p.holds && `${p.holds.verdict}. ${p.holds.study}${p.limits ? '' : ' Limit: ' + p.holds.limit}`, p.holds && p.holds.doi], ['Seen in', p.seenIn], ['Based on', p.basedOn], ['Source', sourceHtml(p)], ['Browser support', p.browserSupport]].filter(f => f[1]);
   return head(`${p.title}: live demo, when to use it and code | kindofui`, summary(p.description), url, p.code.css) +
     `<style>\n${p.code.css}\n</style>\n${pair ? `<style>\n${src('runner.css')}\n${pair.css}\n</style>\n` : ''}</head>\n<body>\n` + top() +
     `<main>
@@ -132,7 +142,7 @@ function page(p) {
 ${p.code.html}
 </div>
 ${pair ? pairHtml(pair) : ''}<dl class="k-facts">
-${facts.map(([k, v, link]) => `<div><dt>${k}</dt><dd>${esc(stop(v))}${link ? ` <a href="${esc(link)}">${esc(link.replace('https://', ''))}</a>` : ''}</dd></div>`).join('\n')}
+${facts.map(([k, v, link]) => `<div><dt>${k}</dt><dd>${v.html || esc(stop(v))}${link ? ` <a href="${esc(link)}">${esc(link.replace('https://', ''))}</a>` : ''}</dd></div>`).join('\n')}
 </dl>
 <h2 class="k-h">Prompt for an AI assistant</h2>
 ${codeBox('Prompt', p.prompt, true)}<h2 class="k-h">Code</h2>
