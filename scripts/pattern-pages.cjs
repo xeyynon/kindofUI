@@ -70,6 +70,16 @@ body{margin:0;background:var(--k-bg);color:var(--k-fg);font:400 16px/1.6 Figtree
 .k-code pre.k-wrap{white-space:pre-wrap;overflow-wrap:anywhere}
 .k-btn{min-height:36px;padding:0 12px;border:1px solid var(--k-line);border-radius:10px;background:var(--k-surface);color:var(--k-fg);font:500 14px/1.2 Figtree,system-ui,sans-serif;cursor:pointer}
 .k-btn:hover{border-color:var(--k-field)}
+.k-pick{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin:0 0 20px;padding:0;border:0;min-width:0}
+.k-pick[hidden],[data-k-fw][hidden]{display:none}
+.k-pick legend{float:left;margin-right:4px;padding:0;color:var(--k-muted)}
+.k-pick label{position:relative}
+.k-pick input{position:absolute;opacity:0;width:1px;height:1px}
+.k-pick span{display:inline-flex;align-items:center;min-height:36px;padding:0 14px;border:1px solid var(--k-line);border-radius:10px;background:var(--k-surface);font:500 14px/1.2 Figtree,system-ui,sans-serif;cursor:pointer}
+.k-pick input:checked+span{background:var(--k-fg);border-color:var(--k-fg);color:var(--k-bg)}
+.k-pick input:focus-visible+span{outline:2px solid var(--k-accent);outline-offset:2px}
+[data-k-fw]>p{margin:0 0 20px}
+[data-k-fw]>p code{font:14px/1.5 "JetBrains Mono",ui-monospace,monospace;overflow-wrap:anywhere}
 .k-links{list-style:none;margin:0;padding:0}
 .k-links li{border-bottom:1px solid var(--k-line);padding:4px 0 10px}
 .k-links span{display:block;font-size:14px;color:var(--k-muted)}
@@ -83,7 +93,8 @@ body{margin:0;background:var(--k-bg);color:var(--k-fg);font:400 16px/1.6 Figtree
 .k-foot{margin-top:48px;font-size:14px;color:var(--k-muted)}
 @media (max-width:640px){.k-page h1{font-size:31px}.k-lead{font-size:16px}}
 @media (max-width:430px){.k-keys dl>div{grid-template-columns:minmax(0,1fr)}}
-@media (pointer:coarse){.k-btn{min-height:44px}}
+@media (pointer:coarse){.k-btn,.k-pick span{min-height:44px}}
+@media (forced-colors:active){.k-pick input:checked+span{forced-color-adjust:none;background:Highlight;color:HighlightText}}
 @media (prefers-reduced-motion:reduce){.k-demo *,.k-demo *::before,.k-demo *::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}}`;
 
 const head = (title, desc, url, css) => `<!doctype html>
@@ -117,6 +128,23 @@ const top = wide => `<div class="k-page${wide ? ' k-wide' : ''}">
 `;
 const codeBox = (name, code, wrap) => `<div class="k-code"><div class="k-ch"><h3>${name}</h3><button type="button" class="k-btn" data-k-copy aria-label="Copy ${name}">Copy</button></div><pre tabindex="0" role="region" aria-label="${name}"${wrap ? ' class="k-wrap"' : ''}><code>${esc(code.replace(/\s+$/, ''))}</code></pre></div>
 `;
+/* HTML, React or Vue: the same words and code as on the home page. Without JavaScript only the HTML choice shows. */
+const FW = require('./framework-text.cjs');
+const frameworks = p => { const why = FW.why(p.id, p.section, p.section !== 'ai' && !!p.compareNote);
+  return FW.names.slice(1).map(n => `<div data-k-fw="${n}" hidden>
+` + (why ? `<p>${esc(why)}</p>
+` : codeBox('Install', FW.command(p.id), true) + `<p>${esc(FW.where)}<code>${esc(FW.target(p.id))}</code>. <a href="/parts/${p.id}.js" download>Or download the file.</a></p>
+` + codeBox('Use in ' + n, FW.use[n](p.id), true) + `<p>${esc(FW.note)}</p>
+`) + '</div>\n').join(''); };
+const fwPick = `<fieldset class="k-pick" id="k-pick" hidden><legend>Code for</legend>${FW.names.map((n, i) => `<label><input type="radio" name="k-fw" value="${n}"${i ? '' : ' checked'}><span>${n}</span></label>`).join('')}</fieldset>
+`;
+const PICK = `(() => {
+  const pick = document.getElementById('k-pick'), show = v => document.querySelectorAll('[data-k-fw]').forEach(e => { e.hidden = e.dataset.kFw !== v; });
+  pick.hidden = false; let v = null; try { v = localStorage.getItem('kui-code'); } catch (_) {}
+  const old = [...pick.querySelectorAll('input')].find(i => i.value === v); if (old) old.checked = true;
+  show(pick.querySelector('input:checked').value);
+  pick.addEventListener('change', e => { show(e.target.value); try { localStorage.setItem('kui-code', e.target.value); } catch (_) {} });
+})();`;
 const COPY = `(() => {
   const say = document.getElementById('k-say');
   document.querySelectorAll('[data-k-copy]').forEach(b => b.addEventListener('click', async () => {
@@ -166,7 +194,9 @@ ${facts.map(([k, v, link]) => `<div><dt>${k}</dt><dd>${v.html || (v.url ? realLi
 </dl>
 ${keysHtml(p.keys)}<h2 class="k-h">Prompt for an AI assistant</h2>
 ${codeBox('Prompt', p.prompt, true)}<h2 class="k-h">Code</h2>
-${codeBox('HTML', p.code.html)}${codeBox('CSS', p.code.css)}${p.code.js ? codeBox('JavaScript', p.code.js) : ''}<h2 class="k-h">More in ${esc(p.sectionName)}</h2>
+${fwPick}<div data-k-fw="HTML">
+${codeBox('HTML', p.code.html)}${codeBox('CSS', p.code.css)}${p.code.js ? codeBox('JavaScript', p.code.js) : ''}</div>
+${frameworks(p)}<h2 class="k-h">More in ${esc(p.sectionName)}</h2>
 <ul class="k-links">
 ${near.map(n => `<li><a href="/patterns/${n.id}">${esc(n.title)}</a><span>${esc(summary(n.description))}</span></li>`).join('\n')}
 </ul>
@@ -176,6 +206,7 @@ ${near.map(n => `<li><a href="/patterns/${n.id}">${esc(n.title)}</a><span>${esc(
 </div>
 ${p.code.js ? `<script>\n${p.code.js}\n</script>\n` : ''}${pair ? `<script>\n(() => {\n${pair.js}\n${src('runner.js')}\n})();\n</script>\n` : ''}<script>
 ${COPY}
+${PICK}
 </script>
 </body>
 </html>
