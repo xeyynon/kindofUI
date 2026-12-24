@@ -110,15 +110,23 @@ ratings|.you>span
 auth|.sub
 dashboard|.kpi>span:first-child
 timeline|li>b
-cmdk|#cmd-list li>span`;
+cmdk|#cmd-list li>span
+listbuilder|li
+bottomsheet|.sh li b,.pg p
+actionsheet|.tx,.to
+banner|.bn b
+pullquote|h4,.ar p:not(.pq)
+splitter|.a li,.z p
+columnview|li,.inf b
+onepage|section p`;
   /* the main action: the number of its button. once = a second quick click must change nothing. twice = a switch, or a step that a person can want two times */
-  const ONCE = `agentplan agentundo aicontext:1 aimemory:2 ailimits:2 aisteps:1 aisure:1 approve:1 badge:2 chat compareanswers darkpat delayspin doublesubmit:1 facets focusafter:2 formlayout goalgradient handover inlinestatus:1 labels:3 lastknown optimistic password:2 promptbox:1 pulltorefresh radio regenerate:2 reserve:4 select splitbtn stepper:1 streaming:1 suggestedit suggestions swipe:1 taginput textarea toolcall:1 validation cutlist=.more`, TWICE = `aifeedback avatar bubblemenu colorblind datatable datepicker dragdrop dropdown fab:3 fluent grid12 hamburger image infinite:4 ios mega micro neu notifications numstep:1 scrim:3 sidedoc:1 skeuo tagchip toolbar:1 tooltip voice:1 zeigarnik parkinson:2 button:2`;
+  const ONCE = `agentplan agentundo aicontext:1 aimemory:2 ailimits:2 aisteps:1 aisure:1 approve:1 badge:2 chat compareanswers darkpat delayspin doublesubmit:1 facets focusafter:2 formlayout goalgradient handover inlinestatus:1 labels:3 lastknown optimistic password:2 promptbox:1 pulltorefresh radio regenerate:2 reserve:4 select splitbtn stepper:1 streaming:1 suggestedit suggestions swipe:1 taginput textarea toolcall:1 validation cutlist=.more listbuilder=.add bottomsheet=li:nth-child(2)>button actionsheet=.sv banner=.x splitter columnview=li splash=.go anchorpick=input`, TWICE = `aifeedback avatar bubblemenu colorblind datatable datepicker dragdrop dropdown fab:3 fluent grid12 hamburger image infinite:4 ios mega micro neu notifications numstep:1 scrim:3 sidedoc:1 skeuo tagchip toolbar:1 tooltip voice:1 zeigarnik parkinson:2 button:2`;
   /* not offered: the demo is a fixed poster or a moving band, or the action changes nothing that this script can see */
   const NOT = { threed: 'long', focusafter: 'double', swiss: 'text', vaporwave: 'text' };
   /* first: what brings the words, or the action, on the screen. wait: ms until the action is done. count: what one action adds */
   const FIRST = { modal: "$('#mo-open').click()", fileupload: "const t=new DataTransfer();['receipt.pdf','taxi.pdf'].forEach(n=>t.items.add(new File(['x'],n,{type:'application/pdf'})));$('#fu-i').files=t.files;$('#fu-i').dispatchEvent(new Event('change',{bubbles:true}))" };
   const READY = { cutlist: "$('.stage [value=honest]').click()" };
-  const WAIT = { doublesubmit: 2500, optimistic: 2500, reserve: 3000, zeigarnik: 300, parkinson: 300, handover: 2600, agentplan: 2600, chat: 1600, lastknown: 2200, delayspin: 1200, skeleton: 1900, streaming: 3500, regenerate: 2500, toolcall: 3000, aisteps: 3000, approve: 1500 };
+  const WAIT = { splash: 1700, doublesubmit: 2500, optimistic: 2500, reserve: 3000, zeigarnik: 300, parkinson: 300, handover: 2600, agentplan: 2600, chat: 1600, lastknown: 2200, delayspin: 1200, skeleton: 1900, streaming: 3500, regenerate: 2500, toolcall: 3000, aisteps: 3000, approve: 1500 };
   const COUNT = { chat: ['.m.u', 'message sent', 'messages sent'], doublesubmit: ['[data-k=yes]+ol li', 'order sent', 'orders sent'], promptbox: ['.fchip', 'file added', 'files added'], optimistic: ['#opt-l li', 'task added', 'tasks added'] };
   /* the same demo with one usual fault: [the stress that shows it, extra CSS, [a piece of the code, what stands there instead], the fault, the fix] */
   const WEAK = {

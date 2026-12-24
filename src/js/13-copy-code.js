@@ -65,7 +65,7 @@ function splitChunks(src) {
 const NOT_DEMO = /\b(CARD_STATES|breakBar|breakOn|breakCode|rollKeys|stateMenu|st[A-Z]\w*|parseCss|declsOf|CSS_TREE|TOKENS|FONTS|dedent|TOK|HELPERS|NOT_DEMO|APP_SRC|splitChunks|CHUNKS|CHUNK_CACHE|PRISTINE|tokensOf|stageHits|jsFor|codeFor|applyFilter|RULES|HELP|LBL|secs|qi|TXT)\b|const UA\s*=/;
 let CHUNK_CACHE = null;   // the script is only cut into chunks the first time someone opens a code panel, not on every page load
 const CHUNKS = () => CHUNK_CACHE || (CHUNK_CACHE = splitChunks(APP_SRC).filter(c => !NOT_DEMO.test(c)));
-const HELPERS = [[/\bon\(/, /^\s*(?:\/\*[\s\S]*?\*\/\s*)?const on\b/], [/\bSrt\b/, /^\s*(?:\/\*[\s\S]*?\*\/\s*)?const Srt\b/], [/\bkbCount\b/, /^\s*(?:\/\*[\s\S]*?\*\/\s*)?function kbCount\b/]];
+const HELPERS = [[/\bholdKeys\(/, /^\s*(?:(?:\/\*[\s\S]*?\*\/|\/\/[^\n]*)\s*)*const holdKeys\b/], [/\bon\(/, /^\s*(?:\/\*[\s\S]*?\*\/\s*)?const on\b/], [/\bSrt\b/, /^\s*(?:\/\*[\s\S]*?\*\/\s*)?const Srt\b/], [/\bkbCount\b/, /^\s*(?:\/\*[\s\S]*?\*\/\s*)?function kbCount\b/]];
 const TOK = new Map();
 function tokensOf(c) {
   let t = TOK.get(c); if (t) return t;

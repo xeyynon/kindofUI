@@ -4,7 +4,7 @@
          yes, part and no are about the code that people copy: y = yes, p = part, n = not yet, s = only this site does it, '' = the demo cannot show it.
          The last part holds WCAG 2.2 numbers, or the name of one pattern in the ARIA Authoring Practices Guide (APG).
    The names of the criteria are copied from the W3C text of 12 December 2024. scripts/check-deeper.cjs stops the build on an unknown card, a link to itself or a double line. */
-const WCAG_NAME = { '1.1.1': 'Non-text Content', '1.3.1': 'Info and Relationships', '1.3.2': 'Meaningful Sequence', '1.3.4': 'Orientation', '1.3.5': 'Identify Input Purpose', '1.4.1': 'Use of Color', '1.4.3': 'Contrast (Minimum)', '1.4.4': 'Resize Text', '1.4.5': 'Images of Text', '1.4.10': 'Reflow', '1.4.11': 'Non-text Contrast', '1.4.13': 'Content on Hover or Focus', '2.1.1': 'Keyboard', '2.1.4': 'Character Key Shortcuts', '2.2.1': 'Timing Adjustable', '2.2.2': 'Pause, Stop, Hide', '2.2.6': 'Timeouts|AAA', '2.3.1': 'Three Flashes or Below Threshold', '2.3.3': 'Animation from Interactions|AAA', '2.4.1': 'Bypass Blocks', '2.4.2': 'Page Titled', '2.4.3': 'Focus Order', '2.4.4': 'Link Purpose (In Context)', '2.4.5': 'Multiple Ways', '2.4.6': 'Headings and Labels', '2.4.7': 'Focus Visible', '2.4.11': 'Focus Not Obscured (Minimum)', '2.5.1': 'Pointer Gestures', '2.5.3': 'Label in Name', '2.5.7': 'Dragging Movements', '2.5.8': 'Target Size (Minimum)', '3.1.2': 'Language of Parts', '3.2.2': 'On Input', '3.2.3': 'Consistent Navigation', '3.2.4': 'Consistent Identification', '3.2.6': 'Consistent Help', '3.3.1': 'Error Identification', '3.3.2': 'Labels or Instructions', '3.3.3': 'Error Suggestion', '3.3.7': 'Redundant Entry', '3.3.8': 'Accessible Authentication (Minimum)', '4.1.2': 'Name, Role, Value', '4.1.3': 'Status Messages' };
+const WCAG_NAME = { '1.1.1': 'Non-text Content', '1.3.1': 'Info and Relationships', '1.3.2': 'Meaningful Sequence', '1.3.4': 'Orientation', '1.3.5': 'Identify Input Purpose', '1.4.1': 'Use of Color', '1.4.3': 'Contrast (Minimum)', '1.4.4': 'Resize Text', '1.4.5': 'Images of Text', '1.4.10': 'Reflow', '1.4.11': 'Non-text Contrast', '1.4.13': 'Content on Hover or Focus', '2.1.1': 'Keyboard', '2.1.4': 'Character Key Shortcuts', '2.2.1': 'Timing Adjustable', '2.2.2': 'Pause, Stop, Hide', '2.2.6': 'Timeouts|AAA', '2.3.1': 'Three Flashes or Below Threshold', '2.3.3': 'Animation from Interactions|AAA', '2.4.1': 'Bypass Blocks', '2.4.2': 'Page Titled', '2.4.3': 'Focus Order', '2.4.4': 'Link Purpose (In Context)', '2.4.5': 'Multiple Ways', '2.4.6': 'Headings and Labels', '2.4.7': 'Focus Visible', '2.4.8': 'Location|AAA', '2.4.11': 'Focus Not Obscured (Minimum)', '2.5.1': 'Pointer Gestures', '2.5.3': 'Label in Name', '2.5.7': 'Dragging Movements', '2.5.8': 'Target Size (Minimum)', '3.1.2': 'Language of Parts', '3.2.2': 'On Input', '3.2.3': 'Consistent Navigation', '3.2.4': 'Consistent Identification', '3.2.6': 'Consistent Help', '3.3.1': 'Error Identification', '3.3.2': 'Labels or Instructions', '3.3.3': 'Error Suggestion', '3.3.7': 'Redundant Entry', '3.3.8': 'Accessible Authentication (Minimum)', '4.1.2': 'Name, Role, Value', '4.1.3': 'Status Messages' };
 const DEMO_SAYS = { y: 'The demo does this.', p: 'The demo does only part of this.', n: 'The demo does not do this yet.', s: 'This site does it for the demo, but the copied code does not.' };
 const DEEPER = {
   /* Components and UX patterns */
@@ -451,6 +451,40 @@ const DEEPER = {
   voice: { else: [['People are in a noisy place or near other people', 'promptbox'], ['The answer is one short word or a number', 'textinput']],
     all: [['Always offer a text field too. Not everyone can speak, and not everyone wants to.'],
       ['Write "Listening" in words. A wave that moves is not enough.', 'y', '4.1.3']] },
+
+  /* Parts that people asked for */
+  listbuilder: { else: [['There are only a few options, and their order does not matter', 'checkbox'], ['People only change the order of one list', 'dragdrop'], ['People add words that are not in a list', 'taginput']],
+    all: [['Let one press choose an item. Do not ask people to hold the Ctrl key for a second one.', 'y', 'Listbox'],
+      ['Give both lists a visible name, so people know which one holds their choice.', 'y', '1.3.1'],
+      ['After each move, say how many items moved and how many are in the list now.', 'y', '4.1.3']] },
+  bottomsheet: { else: [['People must choose what happens to one action', 'actionsheet'], ['It is a question that stops the work, on a large screen', 'modal'], ['You want to compare how dark the page behind is', 'scrim']],
+    all: [['Give the sheet a Close button. Some people cannot swipe.', 'y', '2.5.1'],
+      ['Make the short line at the top a real button, so it also works without a drag.', 'y', '2.5.7'],
+      ['When the sheet closes, put the focus back on the button that opened it.', 'y', '2.4.3']] },
+  actionsheet: { else: [['People read or fill in something', 'bottomsheet'], ['The action needs only yes or no', 'modal'], ['People open a list of commands when they want it', 'dropdown']],
+    all: [['Put the focus on the choice that changes nothing.', 'y', 'Dialog (Modal)'],
+      ['Say in words what a dangerous choice does. The color red alone is not enough.', 'y', '1.4.1']] },
+  banner: { else: [['The message is about one task on this page', 'inlinestatus'], ['The messages are for one person and there are many', 'notifications'], ['The service itself is down', 'errors']],
+    all: [['Give the strip a name, such as "Library notice", so people can find it and skip it.', 'y', '1.3.1'],
+      ['After people close it, put the focus on something near. Do not let it get lost.', 'y', '2.4.3']] },
+  pullquote: { else: [['The words of a person stand only once in the text', 'editorial'], ['You quote a source and link to it', 'citations']],
+    all: [['Hide the large copy from screen readers. They read the sentence in the article already.', 'y']] },
+  splitter: { else: [['People choose an item and read it, and the sizes can stay fixed', 'listdetail'], ['The list only has to open and close', 'sidebar'], ['Two offers need the same weight', 'split']],
+    all: [['Let people move the bar with the arrow keys, and name it after the part that it changes.', 'y', 'Window Splitter'],
+      ['Offer the most common widths as buttons, for people who cannot drag.', 'y', '2.5.7'],
+      ['When the list is closed, keep the bar on the screen, so people can open it again.', 'y']] },
+  splash: { else: [['You know the layout of the first screen', 'skeleton'], ['A part of the app loads later', 'loaders'], ['New people need an explanation', 'tour']],
+    all: [['Say in text that the app starts. A logo alone tells a screen reader nothing.', 'y', '4.1.3'],
+      ['Keep the logo still for people who ask for less motion.', 'y', '2.3.3']] },
+  anchorpick: { else: [['People need any position between two values', 'rangeslider'], ['The options are words and have no shape', 'radio']],
+    all: [['Let the arrow keys move the way that the grid looks. Down goes one row down.', 'y', '2.1.1'],
+      ['Give each point a name, such as "Bottom right". People who cannot see the grid need it.', 'y', '4.1.2']] },
+  columnview: { else: [['People want to see many branches at the same time', 'treeview'], ['There is only one level and its details', 'listdetail'], ['People only need to know where they are', 'crumbs']],
+    all: [['Write the whole way in words below the columns.', 'y', '2.4.8'],
+      ['Let people reach each level with the keyboard. Left goes back, and right goes in.', 'y', '2.1.1']] },
+  onepage: { else: [['One long article needs a list of its parts', 'toc'], ['Each part fills the whole screen', 'fullscreen'], ['The subjects are different and have many pages', 'stickynav']],
+    all: [['When a link jumps down the page, move the focus there too.', 'y', '2.4.3'],
+      ['Leave room for the fixed bar, so it does not cover the title of the part.', 'y', '2.4.11']] },
 
   /* Honest data */
   missingvalue: { else: [['Each empty cell can have a different reason', 'emptyreason'], ['An older value is there, but no new one comes', 'staledata'], ['There is no data at all yet', 'empty']],

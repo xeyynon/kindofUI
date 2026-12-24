@@ -79,7 +79,7 @@ Inspector window||settings|A panel that shows the properties of the selected ite
 Home Screen quick actions||dropdown|A short menu that opens when people hold an app icon.|hold the app icon to see shortcuts; menu from an icon on the phone home page|a
 App Shortcut||cmdk|A key function of an app that people can start from search, by voice or from a button.|start one task without opening the app; ask the phone to run part of an app|a
 Dock menu||dock|A menu that opens from an app icon in the dock.|right click the icon at the bottom of a mac; list of open windows from the dock icon|a
-Share sheet|activity view|dropdown|A panel with the apps and the actions to which people can send an item.|panel with apps to send a photo to; choose who to share with on a phone|a
+Share sheet|activity view|bottomsheet|A panel with the apps and the actions to which people can send an item.|panel with apps to send a photo to; choose who to share with on a phone|a
 Keyboard shortcut||cmdk|A set of keys that starts a command without the mouse.|ctrl and a letter to save; press keys to do it faster|wp
 Keyboard mnemonic|access key|cmdk|A letter in a label that people press on the keyboard to use that control.|underlined letter in a menu; press alt and the letter|p
 # Messages and windows
@@ -91,7 +91,7 @@ Speech bubble|speech balloon|chat|A rounded shape with a tail that shows what a 
 Action sheet||modal|A panel with choices about the action that people just started, often at the bottom of a phone.|delete or cancel choices sliding up on an iphone; list of buttons at the bottom after a tap|a
 Bottom sheet|partial bottom sheet|scrim|A panel that slides up from the bottom edge and holds extra content.|panel that comes up from the bottom; pull up card over a map|g
 Side sheet||sidebar|A panel at the side edge that holds extra content or controls.|panel that slides in from the right; details open at the side of the page|g
-Sheet||scrim|A panel over the page for one short task.|page that slides over the page I was on; card that covers most of the screen|a
+Sheet||bottomsheet|A panel over the page for one short task.|page that slides over the page I was on; card that covers most of the screen|a
 Panel||modal|A box that holds one group of content or controls, in a page or above a window.|boxed area with its own title; floating box with options|aup
 Hover card|hoverbox|tooltip|A small card with a preview that opens when the pointer stays on a link or a name.|preview when I put my mouse on a username; small profile card on hover|p
 Interstitial page|interstitial, interstitial webpage|fullscreen|A page that shows before the page that people want.|full page ad before the article; page in between that I must skip; splash page|p
@@ -100,10 +100,10 @@ Pop-up ad||darkpat|An advertisement that opens in its own window or over the pag
 Paywall||pricing|A block that asks for money before people can read or see the rest.|article cut off until I subscribe; pay to keep reading|p
 Cookie banner|cookie consent|darkpat|A message that asks if the site can store cookies.|accept all or reject; box about cookies at the bottom of every site|un
 Banner||notifications|A message in a strip across the top of the page.|strip at the top with news; bar over the header that says something|wsne
-Notification banner|notification message|notifications|A box at the top of a page that tells people about something outside their task.|important notice above the page title; message box that says your account changed|u
+Notification banner|notification message|banner|A box at the top of a page that tells people about something outside their task.|important notice above the page title; message box that says your account changed|u
 Site alert|global alert, announcement banner|notifications|A strip on every page of a site for urgent news.|storm warning on top of every page; whole site notice about an outage|snu
-Phase banner||notifications|A strip that says that a service is new and still in test.|beta label at the top; this is a new service strip|u
-Outage banner|maintenance banner|errors|A strip that says that a service is down, or when it will be down.|sorry we are down tonight; planned work on the site message|u
+Phase banner||banner|A strip that says that a service is new and still in test.|beta label at the top; this is a new service strip|u
+Outage banner|maintenance banner|banner|A strip that says that a service is down, or when it will be down.|sorry we are down tonight; planned work on the site message|u
 Info bar||inlinestatus|A bar inside a window with a message and sometimes a button. It does not stop the work.|thin bar under the browser tabs that asks something; yellow bar inside the app|cp
 Callout|summary box, highlight box|inlinestatus|A box in the text that makes an important point easy to see.|boxed note inside an article; tip box between paragraphs|npse
 Inset text||editorial|Text that is set apart from the other text by a line or an indent.|paragraph with a line on the left; indented part of the page|u
@@ -115,7 +115,7 @@ Timeout warning|timeout modal|modal|A message that says that the session will en
 Live region||inlinestatus|A part of the page that a screen reader announces when it changes.|make the screen reader say new text; tell blind users that something changed|w
 Status message||inlinestatus|A message about a result or progress that people get without a move of focus.|says five results found after a search; item added text|w
 Splash screen||loaders|A screen with a logo that shows while an app starts.|logo when I open the app; first picture before the program is ready|p
-Loading screen||loaders|A full screen that shows while content loads.|wait screen in a game; whole page with a spinner|p
+Loading screen||splash|A full screen that shows while content loads.|wait screen in a game; whole page with a spinner|p
 Lock screen||fullscreen|The screen that a device shows before people unlock it.|clock and photo before I enter my code; screen when the phone is locked|p
 Snippet||cards|A small view with the result of a voice request or a shortcut.|little answer card from the voice assistant; result box after I ask the phone|ap
 # Navigation
@@ -169,7 +169,7 @@ Badge|info badge, notification badge|badge|A small mark on an icon that shows a 
 Chip||tagchip|A small, rounded item for a choice, a filter or a contact.|small rounded buttons under a search box; rounded label with an x|gp
 Divider|separator, horizontal rule|cards|A thin line between two groups of content.|line across the page; thin grey line between rows|gsewn
 Heading||aria|A title for a part of a page.|big words above a section; title of a paragraph|wd
-Block quote|block quotation|editorial|A long quote that is set apart from the other text.|words of someone else moved to the right; long quote in an article|mwnep
+Block quote|block quotation|pullquote|A long quote that is set apart from the other text.|words of someone else moved to the right; long quote in an article|mwnep
 Pull quote||editorial|A line from the article that is repeated in large type to catch the eye.|big sentence from the text in the middle of a magazine page; large quote between columns|p
 Initial|drop cap|editorial|A large first letter at the start of a text.|huge first letter like in old books; first letter that is three lines tall|p
 Byline||editorial|A line that gives the name of the writer of an article.|by and the author name; who wrote this line|p
@@ -226,7 +226,7 @@ Status bar||inlinestatus|A thin strip with small facts, such as the time, or the
 Web view|iframe|cards|An area in an app or a page that shows another web page.|website inside an app; page within a page|am
 Canvas||threed|An area on which a script draws pictures, such as a graph or a game.|blank area for a drawing made with code; space where a game is drawn|mp
 Notification area|system tray|notifications|The part of the taskbar that shows small status icons and the clock.|small icons near the clock; corner with wifi and sound|p
-Adjustment handle||dragdrop|A small box on the edge of a selected item that people drag to change its size.|resize handle; little squares around a picture; pull the corner to make it bigger|p
+Adjustment handle||splitter|A small box on the edge of a selected item that people drag to change its size.|resize handle; little squares around a picture; pull the corner to make it bigger|p
 Marching ants||dragdrop|A moving dashed line around a selected area.|dotted line that moves around my selection; dashes that crawl around a cut out part|p
 Drop shadow||neu|A dark, soft shape below an item that makes it look raised.|shadow under a card; makes a box look like it floats|p
 White space||minimal|The empty area around and between items.|empty room between things; air around the text|m
@@ -379,7 +379,7 @@ cmdk|command palette
 chat|online chat
 hamburger|hamburger button
 mega|mega menu
-dragdrop|drag and drop
+dragdrop|drag and drop, drag handle, grip
 navrail|navigation rail
 splitbtn|split button
 disclosure|progressive disclosure
