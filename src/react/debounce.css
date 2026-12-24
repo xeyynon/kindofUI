@@ -1,0 +1,4 @@
+.kui-debounce { background: drop; padding: drop; grid-template-rows: drop; }
+.kui-debounce .shown { min-height: 17px; }
+.kui-debounce .log { font: 12px/1.6 var(--body); }
+.kui-debounce .log[aria-busy="true"] { opacity: .6; }

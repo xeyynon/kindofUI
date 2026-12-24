@@ -1,0 +1,5 @@
+.kui-errsummary { background: drop; padding: drop; display: block; grid-template-rows: drop; gap: drop; }
+/* room for a finger */
+.kui-errsummary .sum a { padding: 4px 0; }
+.kui-errsummary.field { display: grid; gap: 3px; }
+.kui-errsummary.bad input { border: 2px solid #c2352b; }
