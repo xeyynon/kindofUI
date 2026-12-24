@@ -1,0 +1,4 @@
+.kui-asym { min-height: 290px; overflow: hidden; }
+.kui-asym .img { background: drop; overflow: hidden; }
+.kui-asym .img > * { display: block; width: 100%; height: 100%; object-fit: cover; }
+.kui-asym .txt b { overflow-wrap: anywhere; }

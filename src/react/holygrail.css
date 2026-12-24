@@ -1,0 +1,7 @@
+.kui-holygrail { padding: drop; min-height: 290px; font: drop; color: drop; grid-template: "h h h" auto "n m a" 1fr "f f f" auto/var(--nav) minmax(0,1fr) var(--aside); }
+.kui-holygrail .h, .kui-holygrail .n, .kui-holygrail .a, .kui-holygrail .f, .kui-holygrail .m { min-width: 0; }
+.kui-holygrail .h { background: drop; }
+.kui-holygrail .n { background: drop; }
+.kui-holygrail .m { background: drop; border: drop; }
+.kui-holygrail .a { background: drop; }
+.kui-holygrail .f { background: drop; }

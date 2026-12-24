@@ -1,0 +1,4 @@
+@root { .w: same; }
+.kui-masonry { padding: drop; overflow: drop; }
+.kui-masonry.w > * { break-inside: avoid; margin-bottom: var(--gap, 8px); border-radius: 8px; }
+.kui-masonry.w div { break-inside: drop; margin-bottom: drop; border-radius: drop; }
