@@ -20,11 +20,11 @@
 @media (hover:hover){.s-chk button:hover{background:#1e40af}.s-chk label:hover input:enabled{outline:1px solid #1d4ed8;outline-offset:1px}}
 
 .s-tree{background:#fbfaf8;color:#29261f;font-size:13px;display:grid;grid-template-rows:auto 1fr auto}
-.s-tree .hd{padding:11px 16px 7px;font-size:14px}
-.s-tree .tv{min-height:0;overflow-y:auto;padding:2px 8px}
+.s-tree .hd{padding:8px 16px 5px;font-size:14px}
+.s-tree .tv{min-height:0;overflow-y:auto;padding:1px 8px}
 .s-tree ul{list-style:none;margin:0;padding:0}
 .s-tree li{margin:0;outline:0}
-.s-tree .r{position:relative;display:block;min-height:26px;line-height:1.38462em;padding:4px 8px 4px 24px;border-radius:5px;overflow-wrap:anywhere;cursor:pointer}
+.s-tree .r{position:relative;display:block;min-height:26px;line-height:1.23077em;padding:4px 8px 4px 24px;border-radius:5px;overflow-wrap:anywhere;cursor:pointer}
 .s-tree li li .r{padding-left:44px}
 .s-tree li li li .r{padding-left:64px}
 .s-tree li[aria-expanded]>.r{font-weight:600}
@@ -35,7 +35,7 @@
 .s-tree li[aria-selected="true"]>.r{background:#e6e0d2}
 .s-tree li[aria-disabled]>.r{color:#6b6454;font-style:italic;cursor:default}
 .s-tree li:focus-visible>.r{outline:2px solid #1f4fbf;outline-offset:-2px}
-.s-tree .st{margin:0;padding:7px 16px 9px;border-top:1px solid #e4dfd3;font-size:12px;color:#5f584a}
+.s-tree .st{margin:0;padding:5px 16px 6px;border-top:1px solid #e4dfd3;font-size:12px;color:#5f584a}
 @media (hover:hover){.s-tree li:not([aria-selected="true"],[aria-disabled])>.r:hover{background:#f0ece3}}
 
 .s-btns{background:#f7f8f7;color:#1c2723;padding:14px 18px;font-size:13px}
