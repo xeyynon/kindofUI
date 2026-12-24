@@ -14,10 +14,10 @@ const FW = {
   /* where an element makes no sense: the reason, else an empty string */
   parts: ['kanban', 'carousel', 'shelf', 'timeline', 'pricing', 'listdetail'],
   why(id, section, compares) {
-    if (section === 'styles') return 'There is no element for a visual style. A style is for all of your app, and an element keeps its CSS to itself. Copy the CSS from the HTML choice.';
-    if (section === 'layouts' && !this.parts.includes(id)) return 'There is no element for a page layout. A layout holds your own parts, and an element has fixed content. Copy the HTML and CSS from the HTML choice.';
-    if (section === 'laws' || section === 'access' || section === 'approaches') return 'There is no element for this card. The demo explains an idea and is not a part for your app. Use the prompt, or read the code in the HTML choice.';
-    if (compares) return 'There is no element for this card. The demo shows a mistake next to the good version. Copy only the good version from the HTML choice.';
+    if (section === 'styles') return 'An element makes no sense for a visual style. A style is for all of your app, and an element keeps its CSS to itself. Copy the CSS from the HTML choice.';
+    if (section === 'layouts' && !this.parts.includes(id)) return 'An element makes no sense for a page layout. A layout holds your own parts, and an element has fixed content. Copy the HTML and CSS from the HTML choice.';
+    if (section === 'laws' || section === 'access' || section === 'approaches') return 'An element makes no sense for this card. The demo explains an idea and is not a part for your app. Use the prompt, or read the code in the HTML choice.';
+    if (compares) return 'An element makes no sense for this card. The demo shows a mistake next to the good version. Copy only the good version from the HTML choice.';
     return '';
   }
 };
