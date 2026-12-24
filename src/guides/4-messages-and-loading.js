@@ -14,7 +14,7 @@ module.exports = { name: 'Messages and loading', items: [
       ['When', 'Once, often before the first task', 'Each time that people need it'],
       ['What it covers', 'The page, until people finish or skip', 'Only the space next to the control'],
       ['How much people remember', 'Little, because they have not used it yet', 'Enough for the click that they make now']],
-    A: ['a new part of the screen is easy to miss.', 'the tour has at most three steps.', 'people can skip it and see it again later.'],
+    A: ['a new part of the screen is easy to miss.', 'the tour is short.', 'people can skip it and see it again later.'],
     B: ['an icon needs its name.', 'the hint is a few words.', 'the task works without the hint.'],
     or: [['The screen is empty, and people need a first step', 'empty'], ['People need the text to complete the task', 'labels']], src: ['tour:0', 'tooltip:0'] },
   { a: 'notifications', b: 'badge', t: 'Notification center or badge?', u: ['a notification center', 'a badge'],

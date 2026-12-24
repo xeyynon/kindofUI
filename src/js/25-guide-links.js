@@ -51,7 +51,7 @@ hick choiceoverload Hick's law or choice overload?
 `;
   if (!/^http/.test(location.protocol)) return;
   const all = GUIDE_PAGES.trim().split(/\r?\n/).map(l => { const [a, b, ...t] = l.split(' '); return { a, b, t: t.join(' ') }; });
-  const link = x => { const l = document.createElement('a'); l.href = '/guides/' + x.t.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/-$/, ''); l.textContent = x.t; return l; };
+  const link = x => { const l = document.createElement('a'); l.href = '/guides/' + x.t.toLowerCase().replace(/'/g, '').replace(/[^a-z0-9]+/g, '-').replace(/-$/, ''); l.textContent = x.t; return l; };
   const line = (c, words, xs) => { const p = document.createElement('p'), b = document.createElement('b'); p.className = c; b.textContent = words; p.append(b, ...xs.flatMap((x, i) => [i ? ', ' : ' ', link(x)])); return p; };
   /* the open card; the grid hides the line */
   $$('article.demo').forEach(a => { const xs = all.filter(x => x.a === a.id || x.b === a.id), after = $('.kx-deep', a) || $('.ua', a); if (xs.length && after) after.after(line('kx-vs', 'Compared side by side:', xs)); });

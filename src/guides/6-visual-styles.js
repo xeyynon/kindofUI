@@ -48,7 +48,7 @@ module.exports = { name: 'Visual styles', items: [
     say: 'Use synthwave for a dark city that glows, and vaporwave for a soft pink sunset with old computers.',
     rows: [['Background', 'Black', 'Pink, teal and purple'],
       ['Light', 'Neon lines and text that glow', 'Soft color with no glow'],
-      ['The time that it remembers', 'The 1980s: arcades and night drives', 'The 1990s: first computers and shopping malls'],
+      ['What it looks back to', 'Arcades and night drives', 'Computers and shopping malls of the 90s'],
       ['The mood', 'Fast and tense', 'Slow, dreamy and a little ironic']],
     A: ['it is a game, a club or a launch.', 'the words are few and large.', 'the page is dark in any case.'],
     B: ['it is music, art or a campaign that looks back.', 'the joke is part of the message.', 'the page has almost no text to read.'],

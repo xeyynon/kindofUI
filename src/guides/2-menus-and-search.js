@@ -49,7 +49,7 @@ module.exports = { name: 'Menus and search', items: [
     rows: [['What changes', 'One part of the page', 'The whole screen'],
       ['Where it stands', 'Above the content that it changes', 'At the bottom of the phone, on every screen'],
       ['What the words name', 'Views of one thing, such as Specs and Reviews', 'Sections of the app, such as Home and Search'],
-      ['How many', 'Two to about six', 'Three to five']],
+      ['How many', 'A few, so that all of them fit in one row', 'Three to five']],
     A: ['all the views are about the same item.', 'people stay on the page.', 'the control is needed on this page only.'],
     B: ['the sections have nothing to do with each other.', 'people need them from every screen.', 'most people hold the phone in one hand.'],
     or: [['The screen is wide, and the app has 3 to 7 sections', 'navrail'], ['People need more than one part open', 'accordion']], src: ['tabbar:0'] },
