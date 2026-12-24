@@ -44,6 +44,7 @@ module.exports = {
   datatable: [['sort', {}]],
   select: [['select', { letter: 'k' }]],
   kanban: [['board', { columns: { sel: '.cards' } }]],
+  cardsort: [['groups', { columns: { sel: '.cl2' } }]],
   dragdrop: [['reorder', { handles: { sel: '.h' } }]],
   taginput: [['tags', {}]],
   promptbox: [['send', {}]],
