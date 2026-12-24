@@ -47,6 +47,7 @@
 .s-shelf .rh span{color:#aaa;font-size:11px}
 .s-shelf .tk{display:flex;gap:8px;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;padding-right:14px}
 .s-shelf .tk::-webkit-scrollbar{display:none}
+.s-shelf .tk:focus-visible{outline:2px solid #fff;outline-offset:-2px}
 .s-shelf .t{flex:0 0 132px;aspect-ratio:16/9;border-radius:6px;scroll-snap-align:start;position:relative;display:flex;align-items:flex-end;padding:6px;font-weight:700;font-size:11px;max-width:100%;overflow:clip;overflow-wrap:anywhere}
 .s-shelf .t i{position:absolute;left:0;bottom:0;height:3px;background:#e50914}
 .s-shelf .tk.p .t{flex-basis:92px;aspect-ratio:2/3}
