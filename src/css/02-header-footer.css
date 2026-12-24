@@ -88,6 +88,12 @@ header.top{display:block}
 .kf-top:hover{color:var(--fg)}
 #kf-keys,#kf-agents{margin-right:16px}
 #kf-agents{text-decoration:none}
+#kf-offline{margin-left:16px}
+.of-run:not([hidden]){display:flex;gap:12px;align-items:center;margin:0 0 12px}
+.of-run progress{flex:1;height:8px;accent-color:var(--accent)}
+.of-run span{font-variant-numeric:tabular-nums}
+.ofd .ag-foot{flex-wrap:wrap;gap:8px}
+.ofd #of-say:empty{display:none}
 @media (hover:none) and (pointer:coarse){#kf-keys{display:none}}
 .kf-top svg{width:14px;height:14px}
 @media (max-width:520px){.kf-sep{display:none}.kf-end{gap:2px 22px}.kf-user{margin-left:6px}.kf-folio{margin-left:0}}

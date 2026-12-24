@@ -1,0 +1,96 @@
+/* ---------- State menu (outside the demo, in the colours of the page) and the parts that a state puts in a demo ---------- */
+.state-menu{display:flex;flex-wrap:wrap;gap:6px 16px;align-items:center;padding:10px 20px;border-bottom:1px solid var(--k-line,var(--line,#d5dae2));background:var(--k-surface,var(--surface,#fff));color:var(--k-muted,var(--muted,#596273));font:400 14px/1.5 system-ui,sans-serif;font-family:var(--body,Figtree,system-ui,sans-serif)}
+.state-menu[hidden]{display:none}
+.state-menu label{display:flex;gap:8px;align-items:center;font-weight:500;color:var(--k-fg,var(--fg,#151821))}
+.state-menu select{min-height:36px;padding:0 8px;border:1px solid var(--k-field,var(--field-line,#6f7888));border-radius:8px;background:var(--k-surface,var(--surface,#fff));color:inherit;font:inherit}
+.state-menu p{flex:1 1 300px;min-width:0;min-height:42px;margin:0;font:inherit}
+.state-menu b{font-weight:600;color:var(--k-fg,var(--fg,#151821))}
+.state-menu select:focus-visible{outline:2px solid var(--k-accent,var(--accent,#3557e0));outline-offset:2px}
+.state-off,.stage[data-state] :is(.bad,.fail){display:none!important}
+.state-box,.state-line{font:500 12.5px/1.45 system-ui,sans-serif;color:#1f2430;text-align:left}
+.state-box p,.state-line p{margin:0;outline-offset:2px}
+.state-box:not(tbody){display:grid;gap:8px;align-content:start;justify-items:start;width:100%;padding:10px}
+tbody.state-box p{padding-top:8px;white-space:normal}
+.state-line{position:sticky;bottom:0;left:0;flex:none;display:flex;flex-wrap:wrap;gap:4px 12px;align-items:center;justify-content:space-between;width:100%;padding:6px 10px;background:#fff}
+.state-line p{flex:1 1 120px}
+:is(.state-box,.state-line) button{flex:none;min-height:32px;padding:4px 11px;border:1px solid #868e9c;border-radius:7px;background:#fff;color:#1f2430;font:inherit;cursor:pointer}
+tbody.state-box button{margin:8px 0}
+:is(.state-box,.state-line) button[aria-disabled="true"]{color:#5b6475;border-color:#d5dae2;cursor:default}
+.state-bones{height:auto}
+div.state-bones{display:flex;gap:12px;justify-content:space-between;width:100%;padding:5px 0}
+.state-bones i{display:block;height:10px;border-radius:4px;background:#e3e7ee;animation:state-wait 1.6s ease-in-out infinite}
+div.state-bones i:first-child{width:52%}div.state-bones i{width:18%}
+@keyframes state-wait{50%{opacity:.5}}
+@media (hover:hover){:is(.state-box,.state-line) button:not([aria-disabled]):hover{background:#f3f5f8}}
+@media (pointer:coarse){.state-menu select{min-height:44px;font-size:16px}:is(.state-box,.state-line) button{min-height:36px}}
+@media (prefers-reduced-motion:reduce){.state-bones i{animation:none}}
+.s-tbl[data-state="Partial"] tbody tr:nth-child(n+5){display:none}
+.s-tbl[data-state="Long text"] td:not(.n){white-space:normal}
+.s-tbl .state-box td:not([colspan]){padding-block:10.5px}
+.s-sf[data-state] li b{min-width:0}
+.s-sf .state-line{position:static;padding-block:0}
+.s-ntf .state-line{border-top:1px solid #e5e8ee}
+.s-ntf[data-state="Partial"] .nt:nth-of-type(n+4){display:none}
+.s-pb[data-state]:not([data-state="Normal"],[data-state="Long text"]) .after{display:none}
+.s-pb[data-state]{padding-bottom:20px}
+.s-pb .state-line{background:none;padding:0 4px;min-height:34px}
+.s-pb .state-lost{text-decoration:line-through;color:#5b6475}
+.s-fac:is([data-state="Loading"],[data-state="Slow"],[data-state="Error"]) .ct{visibility:hidden}
+.s-fac[data-state]{grid-template-rows:100%}
+.s-fac[data-state] .rs{overflow:auto}
+.s-fac .state-line{bottom:-12px}
+.s-fac[data-state="Long text"] li{flex-wrap:wrap}
+.s-deb .state-line{padding-inline:0}
+.s-inf .state-line{border:1px solid #d5dae2;border-radius:6px}
+.s-inf[data-state]:not([data-state="Normal"],[data-state="Long text"]) .ld{visibility:hidden}
+.s-lazy[data-state]:not([data-state="Normal"]) .rp{display:none}
+.s-lazy .state-line{grid-column:1/-1;bottom:-12px;margin:0 -12px -12px;width:auto;border-top:1px solid #e5e8ee}
+.s-lazy:is([data-state="Loading"],[data-state="Slow"]) .im::before{filter:blur(12px);opacity:.45}
+.s-lazy[data-state="Error"] .im::before,.s-lazy[data-state="Partial"] .im:nth-child(2)::before,.s-lazy[data-state="Offline"] .im:nth-child(n+3)::before{display:none}
+.s-collab .state-line{padding-inline:16px}
+.s-collab[data-state]:not([data-state="Normal"],[data-state="Long text"]) .doc{height:calc(100% - 122px);overflow:auto}
+.s-collab:is([data-state="Empty"],[data-state="Loading"],[data-state="Error"],[data-state="Offline"]) :is(.cur,.caret,.avs){display:none}
+.s-chat .state-line{bottom:-10px}
+.s-dnd .state-line,.s-set .state-line,.s-dash .state-line,.s-tagin>.state-line{padding:0;background:none}
+.s-dnd[data-state]:not([data-state="Normal"])>small{display:none}
+.s-dnd[data-state]:not([data-state="Normal"],[data-state="Long text"]) ol{gap:2px}
+.s-dnd[data-state]:not([data-state="Normal"],[data-state="Long text"]) li{padding-block:0}
+.s-dnd[data-state="No permission"] .h{visibility:hidden}
+.s-set[data-state]:not([data-state="Normal"]) .dz{display:none}
+.s-set[data-state="Loading"] :is(.sw3,select){visibility:hidden}
+.s-set[data-state] .sw3:disabled{opacity:.5}
+.s-rate :is(.state-line,.state-box){grid-column:1/-1}
+.s-rate[data-state="Partial"] .state-box{grid-column:auto}
+.s-rate[data-state="Empty"] .state-box{justify-items:center}
+.s-auth[data-state]:not([data-state="Normal"],[data-state="Long text"]) :is(.st,.or,.alt){display:none}
+.s-auth .state-line{flex-direction:column;gap:8px;text-align:center;padding:0}
+.s-auth .state-line p{flex:none}
+.s-tagin:is([data-state="Error"],[data-state="Offline"],[data-state="No permission"]) .h{display:none}
+.s-tagin .state-wait{padding-right:9px;background:none;outline:1px dashed #868e9c;outline-offset:-1px}
+.s-tagin[data-state="Long text"] li{height:auto;min-height:28px}
+.s-tagin[data-state="Long text"] li span{white-space:normal}
+.s-dash[data-state="Long text"] .kpis{grid-template-columns:repeat(auto-fit,minmax(110px,1fr))}
+.s-dash[data-state="No permission"] .kpi:first-child :not(:first-child){visibility:hidden}
+.s-kb .state-line,.s-tl .state-line,.s-strm .state-line,.s-cite .state-line{padding:0;background:none}
+.s-kb .state-line{grid-column:1/-1}
+.s-kb[data-state="Loading"] .kc{visibility:hidden;position:relative}
+.s-kb[data-state="Loading"] .kc::after{content:"";visibility:visible;position:absolute;inset:0;border-radius:6px;background:#f6f7f9}
+.s-kb[data-state="Loading"] em,.s-kb[data-state="Partial"] .col:nth-child(3) em{visibility:hidden}
+.s-kb[data-state]:not([data-state="Normal"],[data-state="Long text"],[data-state="Loading"]){grid-template-rows:1fr auto}
+.s-kb[data-state="No permission"] .kc{cursor:default}
+@media (max-width:360px){.s-kb[data-state]:not([data-state="Normal"],[data-state="Long text"],[data-state="Loading"]) .tg2{display:none}}
+.s-ld[data-state="Empty"] .state-box{grid-column:1/-1}
+.s-ld .state-line{padding:0}
+.s-tl[data-state]:not([data-state="Normal"],[data-state="Long text"]){padding-block:10px}
+.s-tl[data-state]:not([data-state="Normal"],[data-state="Long text"]) ol{gap:6px}
+.s-tl .state-line{margin-top:8px}
+.s-tl[data-state="Partial"] li:last-child span{display:none}
+.s-cmd[data-state]:not([data-state="Normal"],[data-state="Long text"]) ul{max-height:124px}
+.s-cmd[data-state="Long text"] li{align-items:center;gap:10px}
+.s-cmd .state-line{border-top:1px solid #eee;padding-inline:14px}
+.s-strm[data-state],.s-cite[data-state]{padding-bottom:16px}
+.s-strm:is([data-state="Loading"],[data-state="Slow"],[data-state="Error"]) .ft{visibility:hidden}
+.s-strm:is([data-state="Offline"],[data-state="No permission"]) :is(#st-go,#st-co){display:none}
+.s-cite[data-state]:not([data-state="Normal"],[data-state="Long text"]) .chk{display:none}
+.s-cite[data-state="Empty"] .cn{display:none}
+.s-cite[data-state="Partial"] .cn:nth-of-type(3){text-decoration:line-through}

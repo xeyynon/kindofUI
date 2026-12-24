@@ -24,7 +24,7 @@
 .s-fac{background:#fff;color:#1f2430;display:grid;grid-template-columns:120px 1fr;font-size:12px}
 .s-fac .fl{padding:12px;border-right:1px solid #eef0f3;display:grid;gap:4px;align-content:start}
 .s-fac .fl b{font-size:10px;text-transform:uppercase;letter-spacing:.08em;color:#6e6e6e;margin-top:6px}
-.s-fac label{display:flex;gap:6px;align-items:center}
+.s-fac label{display:flex;gap:6px;align-items:center;min-height:20px}
 .s-fac .rs{padding:12px;display:grid;gap:8px;align-content:start;min-width:0}
 .s-fac .ct{display:flex;gap:4px;align-items:center}
 .s-fac .ct button{margin-left:auto;border:0;background:none;color:#3557e0;font-size:11px;font-weight:600}
@@ -79,7 +79,7 @@
 .s-opt li{display:flex;justify-content:space-between;align-items:center;gap:8px;border:1px solid #eef0f3;border-radius:7px;padding:7px 10px;animation:fadeIn .25s}
 .s-opt li em{font-style:normal;font-size:10px;color:#15803d;white-space:nowrap}
 .s-opt li.pend{color:#6e6e6e}.s-opt li.pend em{color:#6e6e6e}
-.s-opt li.err{border-color:#fecaca;background:#fef2f2}.s-opt li.err em{color:#dc2626}
+.s-opt li.err{border-color:#fecaca;background:#fef2f2}.s-opt li.err em{color:#b91c1c}
 .s-opt li em button{border:0;background:none;color:#3557e0;font-weight:600;font-size:11px;padding:0;margin-left:6px}
 @keyframes fadeIn{from{opacity:0;transform:translateY(-4px)}}
 
@@ -87,14 +87,14 @@
 .s-ntf .tb{background:#fff;display:flex;justify-content:space-between;align-items:center;padding:8px 14px;border-bottom:1px solid #e5e7eb}
 .s-ntf .bell{position:relative;border:0;background:none;padding:4px;color:#1f2430;display:grid}
 .s-ntf .bdg{position:absolute;top:-2px;right:-4px;background:#dc2626;color:#fff;font:700 9px var(--body);min-width:16px;height:16px;border-radius:8px;display:grid;place-items:center;padding:0 3px}
-.s-ntf .pnl{position:absolute;right:10px;top:46px;width:min(280px,calc(100% - 20px));background:#fff;border:1px solid #e5e7eb;border-radius:10px;box-shadow:0 14px 30px rgba(0,0,0,.12);overflow:hidden}
+.s-ntf .pnl{position:absolute;right:10px;top:46px;width:min(280px,calc(100% - 20px));background:#fff;border:1px solid #e5e7eb;border-radius:10px;box-shadow:0 14px 30px rgba(0,0,0,.12);max-height:calc(100% - 54px);overflow:auto}
 .s-ntf .ph{display:flex;justify-content:space-between;align-items:center;padding:9px 12px;border-bottom:1px solid #eee}
 .s-ntf .ph button{border:0;background:none;color:#3557e0;font-size:11px;font-weight:600}
 .s-ntf .nt{display:flex;gap:8px;padding:8px 12px;position:relative;border-bottom:1px solid #f4f5f7}
 .s-ntf .nt.un{background:#f5f7ff}
 .s-ntf .nt.un::after{content:"";position:absolute;right:12px;top:14px;width:7px;height:7px;border-radius:50%;background:#3557e0}
 .s-ntf .nt i{width:26px;height:26px;border-radius:50%;flex:none;color:#fff;font:700 9px var(--body);font-style:normal;display:grid;place-items:center}
-.s-ntf .nt span{display:grid;padding-right:14px}
+.s-ntf .nt>span{display:grid;padding-right:14px;min-width:0}
 .s-ntf small{color:#6e6e6e;font-size:10px}
 
 .s-tip{background:#fff;color:#1f2430;padding:16px;font-size:12px}
@@ -126,11 +126,11 @@
 .s-ptr .hint{position:absolute;right:10px;bottom:10px;max-width:72px;font:10px/1.3 var(--mono);color:#555;text-align:right}
 
 .s-lazy{background:#fff;color:#1f2430;font-size:11px}
-.s-lazy .scr{position:absolute;inset:0;overflow-y:auto;padding:12px;display:grid;grid-template-columns:1fr 1fr;gap:8px;align-content:start}
+.s-lazy .scr{position:absolute;inset:0;overflow-y:auto;padding:12px;display:grid;grid-template-columns:1fr 1fr;grid-auto-rows:max-content;gap:8px;align-content:start}
 .s-lazy .im{aspect-ratio:4/3;border-radius:8px;background:#e5e7eb;position:relative;overflow:hidden;max-width:100%}
 .s-lazy .im::before{content:"";position:absolute;inset:-12px;background:var(--bg2);filter:blur(12px);opacity:.45;transition:filter .6s,opacity .6s}
 .s-lazy .im.ld::before{filter:blur(0);opacity:1}
-.s-lazy .im span{position:absolute;left:6px;bottom:5px;font:10px var(--mono);color:#fff;background:rgba(0,0,0,.45);padding:1px 5px;border-radius:3px}
+.s-lazy .im span{position:absolute;left:6px;bottom:5px;font:10px var(--mono);color:#fff;background:rgba(0,0,0,.65);padding:1px 5px;border-radius:3px}
 .s-lazy .rp{position:absolute;right:12px;bottom:10px;border:1px solid #d6dae1;background:#fff;border-radius:6px;padding:4px 10px;font-size:11px;color:#1f2430}
 
 .s-err{background:#fff;color:#1a1f36;display:grid;grid-template-columns:.8fr 1.7fr;font-size:11px}

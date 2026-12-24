@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 // Writes one HTML page per pattern, so each pattern has its own address, title and description:
-//   patterns/<id>/index.html, patterns/index.html (the list), patterns/icon.png, sitemap.xml, robots.txt,
+//   patterns/<id>/index.html, patterns/index.html (the list), patterns/icon.png, patterns/offline.json, sitemap.xml, robots.txt,
 //   names/index.html (names without a demo, from src/js/25-names-list.js),
 //   and the pattern list in README.md between the two pattern-list comments.
 // Everything comes from patterns.json (made by scripts/agent-files.cjs), and each page runs the same code that visitors copy.
@@ -50,7 +50,7 @@ body{margin:0;background:var(--k-bg);color:var(--k-fg);font:400 16px/1.6 Figtree
 .k-page a{color:var(--k-fg);text-underline-offset:3px}
 .k-top nav a{font-size:14px;font-weight:500;text-decoration:none}
 .k-page a:hover{text-decoration:underline}
-.k-page a:focus-visible,.k-btn:focus-visible,.k-code pre:focus-visible{outline:2px solid var(--k-accent);outline-offset:2px}
+.k-page a:focus-visible,.k-btn:focus-visible,.k-code pre:focus-visible,.k-add pre:focus-visible{outline:2px solid var(--k-accent);outline-offset:2px}
 .k-sec{margin:0 0 4px;font-size:14px;color:var(--k-muted)}
 .k-page h1{margin:0 0 12px;font:700 39px/1.12 "Bricolage Grotesque",system-ui,sans-serif;letter-spacing:-.02em;overflow-wrap:anywhere}
 .k-page h2.k-h{margin:40px 0 12px;font:700 25px/1.15 "Bricolage Grotesque",system-ui,sans-serif;letter-spacing:-.01em}
@@ -63,11 +63,13 @@ body{margin:0;background:var(--k-bg);color:var(--k-fg);font:400 16px/1.6 Figtree
 .k-facts ul{margin:0;padding:0 0 0 20px}
 .k-facts li{margin:2px 0}
 .k-sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
-.k-code{margin:0 0 20px}
+.k-code,.k-add{margin:0 0 20px}
 .k-ch{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:8px}
 .k-ch h3{margin:0;font:600 16px/1.4 Figtree,system-ui,sans-serif}
-.k-code pre{margin:0;max-height:360px;overflow:auto;padding:14px;border:1px solid var(--k-line);border-radius:10px;background:var(--k-surface);color:var(--k-fg);font:13px/1.55 "JetBrains Mono",ui-monospace,monospace;tab-size:2}
+.k-code pre,.k-add pre{margin:0;max-height:360px;overflow:auto;padding:14px;border:1px solid var(--k-line);border-radius:10px;background:var(--k-surface);color:var(--k-fg);font:13px/1.55 "JetBrains Mono",ui-monospace,monospace;tab-size:2}
 .k-code pre.k-wrap{white-space:pre-wrap;overflow-wrap:anywhere}
+.k-more summary{display:list-item;padding:10px 0;font-weight:600;cursor:pointer}
+.k-more p{margin:0 0 12px;color:var(--k-muted)}
 .k-btn{min-height:36px;padding:0 12px;border:1px solid var(--k-line);border-radius:10px;background:var(--k-surface);color:var(--k-fg);font:500 14px/1.2 Figtree,system-ui,sans-serif;cursor:pointer}
 .k-btn:hover{border-color:var(--k-field)}
 .k-pick{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin:0 0 20px;padding:0;border:0;min-width:0}
@@ -105,6 +107,7 @@ const head = (title, desc, url, css) => `<!doctype html>
 <script>try{var kt=localStorage.getItem("kui-theme");if(kt==="light"||kt==="dark")document.documentElement.setAttribute("data-theme",kt)}catch(e){}</script>
 <script>window.va=window.va||function(){(window.vaq=window.vaq||[]).push(arguments)};</script>
 <script defer src="/_vercel/insights/script.js"></script>
+<script>addEventListener("load",function(){try{navigator.serviceWorker.register("/sw.js").catch(function(){})}catch(e){}})</script>
 <title>${esc(title)}</title>
 <meta name="description" content="${esc(desc)}">
 <link rel="canonical" href="${url}">
@@ -126,7 +129,7 @@ ${CSS}
 const top = wide => `<div class="k-page${wide ? ' k-wide' : ''}">
 <header class="k-top"><a class="k-brand" href="/">kindofui</a><nav aria-label="Site"><a href="/patterns/">All patterns</a><a href="${REPO}">GitHub</a></nav></header>
 `;
-const codeBox = (name, code, wrap) => `<div class="k-code"><div class="k-ch"><h3>${name}</h3><button type="button" class="k-btn" data-k-copy aria-label="Copy ${name}">Copy</button></div><pre tabindex="0" role="region" aria-label="${name}"${wrap ? ' class="k-wrap"' : ''}><code>${esc(code.replace(/\s+$/, ''))}</code></pre></div>
+const codeBox = (name, code, wrap, box = 'k-code') => `<div class="${box}"><div class="k-ch"><h3>${name}</h3><button type="button" class="k-btn" data-k-copy aria-label="Copy ${name}">Copy</button></div><pre tabindex="0" role="region" aria-label="${name}"${wrap ? ' class="k-wrap"' : ''}><code>${esc(code.replace(/\s+$/, ''))}</code></pre></div>
 `;
 /* HTML, React or Vue: the same words and code as on the home page. Without JavaScript only the HTML choice shows. */
 const FW = require('./framework-text.cjs');
@@ -148,7 +151,7 @@ const PICK = `(() => {
 const COPY = `(() => {
   const say = document.getElementById('k-say');
   document.querySelectorAll('[data-k-copy]').forEach(b => b.addEventListener('click', async () => {
-    const pre = b.closest('.k-code').querySelector('pre'); let ok = true;
+    const pre = b.closest('.k-code,.k-add').querySelector('pre'); let ok = true;
     try { await navigator.clipboard.writeText(pre.textContent); } catch (_) { ok = false; const r = document.createRange(); r.selectNodeContents(pre); const s = getSelection(); s.removeAllRanges(); s.addRange(r); }
     b.textContent = ok ? 'Copied' : 'Press Ctrl+C'; say.textContent = ok ? 'Copied' : 'The text is selected. Press Ctrl+C to copy it.';
     setTimeout(() => { b.textContent = 'Copy'; say.textContent = ''; }, 2000);
@@ -175,13 +178,24 @@ const realLink = r => `<a href="${esc(r.url)}" target="_blank" rel="noopener nor
 const keyRow = l => `<div><dt>${l.keys.map(c => c.split('+').map(w => `<kbd>${esc(w)}</kbd>`).join('+')).join(` ${l.join} `)}${l.when ? ' ' + esc(l.when) : ''}</dt><dd>${esc(l.result)}</dd></div>`;
 const keysHtml = k => { if (!k) return ''; const parts = [...new Set(k.lines.map(l => l.part))];
   return `<section class="k-keys" aria-labelledby="k-keys">\n<h2 class="k-h" id="k-keys">Keys, tested</h2>\n${parts.map(t => `${t ? `<h3>${esc(t)}</h3>\n` : ''}<dl>\n${k.lines.filter(l => l.part === t).map(keyRow).join('\n')}\n</dl>`).join('\n')}\n<p>${esc(k.tested)} ${esc(k.notTested)}${k.guides.length ? ' W3C guide: ' + k.guides.map(g => `<a href="${esc(g.url)}">${esc(g.name)}</a>`).join(', ') + '.' : ''}</p>\n</section>\n`; };
+/* the State menu: the same script, rows and styles that the open card uses. They stay out of the normal code and have boxes of their own */
+const cut = f => fs.readFileSync(path.join(ROOT, 'src', f), 'utf8').replace(/\r\n/g, '\n').trimEnd();
+const MENU = cut('js/06-states.js').replace(/^[\s\S]*?const CARD_STATES = \{\};\n/, ''), ROWS = cut('js/06-states-cards.js').split(/\n(?=(?:\/\*.*\*\/\n)?(?:const st[A-Z]|CARD_STATES\.))/), SCSS = cut('css/24-states.css').split('\n');
+function statesOf(p) {
+  if (!p.states) return null;
+  const own = ROWS.find(r => r.startsWith(`CARD_STATES.${p.id} = `)), cls = (/class="stage[^"]*?(s-[\w-]+)/.exec(p.code.html) || [])[1], mine = [...p.code.html.slice(0, 200).matchAll(/\bs-[\w-]+/g)].map(m => m[0]);
+  if (!own || !cls) throw new Error('No state rows for ' + p.id);
+  const help = ROWS.filter(r => { const m = /const (st[A-Z]\w*) = /.exec(r); return m && !r.startsWith('CARD_STATES') && own.includes(m[1] + '('); });
+  return { css: SCSS.filter(l => !/\.s-/.test(l) || mine.some(c => new RegExp('\\.' + c + '(?![\\w-])').test(l))).join('\n'), js: `(() => {\n${[MENU, ...help, own.replace(/^CARD_STATES\.\w+ = /, 'const states = ')].join('\n')}\nstateMenu(document.querySelector('.${cls}'), states);\n})();` };
+}
+
 function page(p) {
-  const pair = PAIRS[p.id];
+  const pair = PAIRS[p.id], states = statesOf(p);
   const url = `${SITE}/patterns/${p.id}`, sec = secs.find(s => s.id === p.section), i = sec.items.indexOf(p);
   const near = Array.from({ length: Math.min(5, sec.items.length - 1) }, (_, k) => sec.items[(i + 1 + k) % sec.items.length]);
   const facts = [['Also called', p.alsoCalled], ['Good for', p.goodFor], ['Watch out', p.watchOut], ['Limits and misuse', p.limits], ['Does it hold?', p.holds && `${p.holds.verdict}. ${p.holds.study}${p.limits ? '' : ' Limit: ' + p.holds.limit}`, p.holds && p.holds.doi], ['Use something else when', listHtml(p.useInstead.map(x => `${esc(x.when)}: <a href="/patterns/${x.pattern}">${esc(x.title)}</a>`))], ['Make it work for everyone', listHtml(p.forEveryone.map(esc))], ['Seen in', p.seenIn], ['Based on', p.basedOn], ['Use it in a real product', p.realProduct], ['Source', sourceHtml(p)], ['Browser support', p.browserSupport]].filter(f => f[1]);
   return head(`${p.title}: live demo, when to use it and code | kindofui`, summary(p.description), url, p.code.css) +
-    `<style>\n${p.code.css}\n</style>\n${pair ? `<style>\n${src('runner.css')}\n${pair.css}\n</style>\n` : ''}</head>\n<body>\n` + top() +
+    `<style>\n${p.code.css}\n</style>\n${pair ? `<style>\n${src('runner.css')}\n${pair.css}\n</style>\n` : ''}${states ? `<style>\n${states.css}\n</style>\n` : ''}</head>\n<body>\n` + top() +
     `<main>
 <p class="k-sec">${esc(p.sectionName)}</p>
 <h1>${esc(p.title)}</h1>
@@ -195,7 +209,7 @@ ${facts.map(([k, v, link]) => `<div><dt>${k}</dt><dd>${v.html || (v.url ? realLi
 ${keysHtml(p.keys)}<h2 class="k-h">Prompt for an AI assistant</h2>
 ${codeBox('Prompt', p.prompt, true)}<h2 class="k-h">Code</h2>
 ${fwPick}<div data-k-fw="HTML">
-${codeBox('HTML', p.code.html)}${codeBox('CSS', p.code.css)}${p.code.js ? codeBox('JavaScript', p.code.js) : ''}</div>
+${codeBox('HTML', p.code.html)}${codeBox('CSS', p.code.css)}${p.code.js ? codeBox('JavaScript', p.code.js) : ''}${states ? `<details class="k-more"><summary>Add the states</summary>\n<p>The code above is the normal version. Put this code after it to get the State menu and all its states.</p>\n${codeBox('CSS for the states', states.css, false, 'k-add')}${codeBox('JavaScript for the states', states.js, false, 'k-add')}</details>\n` : ''}</div>
 ${frameworks(p)}<h2 class="k-h">More in ${esc(p.sectionName)}</h2>
 <ul class="k-links">
 ${near.map(n => `<li><a href="/patterns/${n.id}">${esc(n.title)}</a><span>${esc(summary(n.description))}</span></li>`).join('\n')}
@@ -204,7 +218,7 @@ ${near.map(n => `<li><a href="/patterns/${n.id}">${esc(n.title)}</a><span>${esc(
 <footer class="k-foot"><a href="/#${p.id}">See this pattern in the full library</a></footer>
 <div id="k-say" role="status" style="position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)"></div>
 </div>
-${p.code.js ? `<script>\n${p.code.js}\n</script>\n` : ''}${pair ? `<script>\n(() => {\n${pair.js}\n${src('runner.js')}\n})();\n</script>\n` : ''}<script>
+${p.code.js ? `<script>\n${p.code.js}\n</script>\n` : ''}${states ? `<script>\n${states.js}\n</script>\n` : ''}${pair ? `<script>\n(() => {\n${pair.js}\n${src('runner.js')}\n})();\n</script>\n` : ''}<script>
 ${COPY}
 ${PICK}
 </script>
@@ -253,13 +267,17 @@ P.forEach(p => { if (!/^[\w-]+$/.test(p.id)) throw new Error('Unsafe id: ' + p.i
 const icon = /rel="icon"[^>]*href="data:image\/png;base64,([^"]+)"/.exec(fs.readFileSync(path.join(ROOT, 'src', 'head.html'), 'utf8'));
 if (!icon) throw new Error('No icon found in src/head.html');
 files['patterns/icon.png'] = Buffer.from(icon[1], 'base64');
+/* what "Keep offline" saves (src/js/28-offline.js): the pages, and their size in MB */
+const zlib = require('zlib'), saved = { '': fs.readFileSync(path.join(ROOT, 'ui-style-atlas.html'), 'utf8').replace(/\r\n/g, '\n'), 'patterns/': files['patterns/index.html'], 'names/': files['names/index.html'] }, mb = n => +(n / 1e6).toFixed(1);
+P.forEach(p => { saved[`patterns/${p.id}/`] = files[`patterns/${p.id}/index.html`]; });
+files['patterns/offline.json'] = JSON.stringify({ version: require('crypto').createHash('sha256').update(JSON.stringify(saved)).digest('hex').slice(0, 12), download: mb(Object.values(saved).reduce((n, t) => n + zlib.gzipSync(t).length, 0)), disk: mb(Object.values(saved).reduce((n, t) => n + Buffer.byteLength(t), 0)), pages: Object.keys(saved) });
 const RM = path.join(ROOT, 'README.md'), rm = fs.readFileSync(RM, 'utf8').replace(/\r\n/g, '\n'), RE = /(<!-- pattern-list:start[^>]*-->\n)[\s\S]*?(\n<!-- pattern-list:end -->)/;
 if (!RE.test(rm)) throw new Error('README.md has no pattern-list comments');
 files['README.md'] = rm.replace(RE, (m, a, b) => a + readmeList() + b);
 
 const same = (f, t) => { const fp = path.join(ROOT, f); return fs.existsSync(fp) && (Buffer.isBuffer(t) ? fs.readFileSync(fp).equals(t) : fs.readFileSync(fp, 'utf8').replace(/\r\n/g, '\n') === t.replace(/\r\n/g, '\n')); };
 const stale = Object.keys(files).filter(f => !same(f, files[f]));
-const dir = path.join(ROOT, 'patterns'), extra = fs.existsSync(dir) ? fs.readdirSync(dir).filter(d => !['index.html', 'icon.png'].includes(d) && !P.some(p => p.id === d)) : [];
+const dir = path.join(ROOT, 'patterns'), extra = fs.existsSync(dir) ? fs.readdirSync(dir).filter(d => !['index.html', 'icon.png', 'offline.json'].includes(d) && !P.some(p => p.id === d)) : [];
 /* The tested lines belong to one version of the code. When a demo changes, press its keys again. */
 const KD = JSON.parse(/id="kui-keys">([\s\S]*?)<\/script>/.exec(fs.readFileSync(path.join(ROOT, 'src/data/kui-keys.html'), 'utf8'))[1]), hash = p => require('crypto').createHash('sha256').update(p.code.html + '\n' + p.code.css + '\n' + p.code.js).digest('hex').slice(0, 10);
 const untested = Object.keys(KD.patterns).filter(id => { const p = P.find(x => x.id === id); return !p || hash(p) !== KD.patterns[id].code; });

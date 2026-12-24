@@ -62,7 +62,7 @@ function splitChunks(src) {
   scan(false);
   return cuts.map((s, k) => src.slice(s, cuts[k + 1] === undefined ? n : cuts[k + 1])).filter(s => s.trim());
 }
-const NOT_DEMO = /\b(parseCss|declsOf|CSS_TREE|TOKENS|FONTS|dedent|TOK|HELPERS|NOT_DEMO|APP_SRC|splitChunks|CHUNKS|CHUNK_CACHE|PRISTINE|tokensOf|stageHits|jsFor|codeFor|applyFilter|RULES|HELP|LBL|secs|qi|TXT)\b|const UA\s*=/;
+const NOT_DEMO = /\b(CARD_STATES|stateMenu|st[A-Z]\w*|parseCss|declsOf|CSS_TREE|TOKENS|FONTS|dedent|TOK|HELPERS|NOT_DEMO|APP_SRC|splitChunks|CHUNKS|CHUNK_CACHE|PRISTINE|tokensOf|stageHits|jsFor|codeFor|applyFilter|RULES|HELP|LBL|secs|qi|TXT)\b|const UA\s*=/;
 let CHUNK_CACHE = null;   // the script is only cut into chunks the first time someone opens a code panel, not on every page load
 const CHUNKS = () => CHUNK_CACHE || (CHUNK_CACHE = splitChunks(APP_SRC).filter(c => !NOT_DEMO.test(c)));
 const HELPERS = [[/\bon\(/, /^\s*(?:\/\*[\s\S]*?\*\/\s*)?const on\b/], [/\bSrt\b/, /^\s*(?:\/\*[\s\S]*?\*\/\s*)?const Srt\b/], [/\bkbCount\b/, /^\s*(?:\/\*[\s\S]*?\*\/\s*)?function kbCount\b/]];
@@ -97,7 +97,13 @@ function jsFor(st) {
   const inner = 'const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];\n\n' + run;
   return '(() => {\n' + inner.split('\n').map(l => l ? '  ' + l : l).join('\n') + '\n})();';
 }
-function codeFor(st) {
+const isState = sel => /\.state-|\[data-state/.test(sel);   /* rules and scripts of the State menu join the copied code only when a person asks for them */
+function statesJs(st) {
+  const id = st.closest('article').id, bare = c => c.replace(/^\s*(\/\*[\s\S]*?\*\/\s*)*/, '').trim(), all = splitChunks(APP_SRC), own = all.filter(c => new RegExp('^CARD_STATES\\.' + id + ' = ').test(bare(c))).map(bare)[0], body = all.find(c => /^\s*(\/\*[\s\S]*?\*\/\s*)*function stateMenu\b/.test(c));
+  const helpers = all.filter(c => { const m = /^\s*(?:\/\*[\s\S]*?\*\/\s*)?const (st[A-Z]\w*) = /.exec(c); return m && new RegExp('\\b' + m[1] + '\\(').test(own); });
+  return '/* The State menu under the demo. Use it to look at each state, then show the same states in your product when the data is late or missing. */\n(() => {\n' + [body, ...helpers, own.replace(/^CARD_STATES\.\w+ = /, 'const states = '), `stateMenu(document.querySelector('.${[...st.classList].find(c => /^s-/.test(c))}'), states);`].map(dedent).join('\n\n') + '\n})();';
+}
+function codeFor(st, states) {
   const html = (PRISTINE.get(st.closest('article').id) || st.outerHTML).replace(/ data-toggle=""/g, ' data-toggle');
   const cls = [...st.classList].filter(c => /^s-/.test(c)).map(c => new RegExp('\\.' + c + '(?![\\w-])'));
   const hs = HELP.filter(h => new RegExp('class="([^"]* )?' + h + '( [^"]*)?"').test(html)).map(h => new RegExp('^\\.' + h + '(?![\\w-])'));
@@ -108,13 +114,13 @@ function codeFor(st) {
   const take = r => {
     if (r.raw !== undefined) return '';
     if (r.rules) { const inner = r.rules.map(take).filter(Boolean); return inner.length ? r.head + ' {\n  ' + inner.join('\n  ') + '\n}' : ''; }
-    if (!mine(r.head)) return '';
+    if (isState(r.head) ? !states || (/\.s-/.test(r.head) && !mine(r.head)) : !mine(r.head)) return '';
     (r.body.match(/(?:^|;)\s*animation(?:-name)?\s*:[^;]*/g) || []).forEach(m => m.replace(/^[;\s]*animation(?:-name)?\s*:/, '').split(/[\s,]+/).forEach(x => x && anims.add(x)));
     const d = declsOf(r.body); return d.length ? r.head + ' { ' + d.join('; ') + '; }' : '';
   };
   const css = tree.map(take).filter(Boolean);
   tree.forEach(r => { const m = r.raw !== undefined && /^@keyframes\s+([\w-]+)/.exec(r.head); if (m && anims.has(m[1])) css.push(r.head + ' {\n  ' + r.raw + '\n}'); });
-  const js = jsFor(st);   /* a script that sets .hidden needs the rule too: a display value in the demo's CSS would keep the part on screen */
+  const js = [jsFor(st), states && statesJs(st)].filter(Boolean).join('\n\n');   /* a script that sets .hidden needs the rule too: a display value in the demo's CSS would keep the part on screen */
   if (/\shidden(?=[\s>=])/.test(html) || /\.hidden\s*=[^=]|\.toggleAttribute\('hidden'/.test(js)) css.unshift('[hidden] { display: none !important; }'); let out = css.join('\n');
   /* what the page gives every demo for free, scoped to this demo so it cannot touch the page it is pasted into */
   const S = [...st.classList].find(c => /^s-/.test(c));
@@ -155,7 +161,7 @@ function factsFor(a) {
   const aka = (($('.kx-aka', m) || {}).textContent || '').replace(/^Also called:\s*/, '').trim();
   return [about && 'What it is: ' + about, aka && 'Also called: ' + aka, u && 'Good for: ' + u[0] + '.', u && 'Watch out: ' + u[1] + '.', u && u[2] && 'Limits and misuse: ' + u[2] + '.', holdsText(a.id) && 'Does it hold? ' + holdsText(a.id), deeperText(a.id), seen && lab + ': ' + seen.trim(), sourceText(a.id) && 'Source: ' + sourceText(a.id), bl && 'Browser support: ' + bl].filter(Boolean).join('\n');
 }
-const promptFor = a => { const n = pairNote(a.id); return promptBody(a) + keysPrompt(a.id) + (n ? '\n\nImportant: ' + n : ''); };
+const promptFor = a => { const n = pairNote(a.id); return promptBody(a) + keysPrompt(a.id) + stateText(a.id) + (n ? '\n\nImportant: ' + n : ''); };
 function promptBody(a) {
   const sec = secOf(a).id, m = $('.meta', a), t = $('h3', m).firstChild.textContent.trim();
   const desc = ($('p:not(.seen):not(.ua)', m) || {}).textContent || '', sl = (($('.seen', m) || {}).textContent || '').trim(), lab = /^Based on:/.test(sl) ? 'Based on' : 'Seen in', seen = sl.replace(/^(Seen in|Based on):\s*/, ''), u = UA[a.id];
@@ -179,13 +185,15 @@ $$('article.demo').forEach(a => {
     if (box) box.hidden = !box.hidden;
     else { box = document.createElement('div'); box.className = 'code';
       box.innerHTML = '<div class="pr-bar"><span>Prompt for AI</span><button type="button">Copy prompt</button></div><div class="ptxt" tabindex="0" role="region" aria-label="Prompt text"></div><div class="code-bar"><span></span><button type="button">Copy</button></div><pre><code></code></pre>';
-      const src = codeFor($('.stage', a)); $('code', box).textContent = src;
+      let src = codeFor($('.stage', a)); $('code', box).textContent = src;
       const pr = promptFor(a); $('.ptxt', box).textContent = pr + '\n\n(Copy prompt adds the code below as the reference.)';
       $('.pr-bar button', box).addEventListener('click', ev => { const t = ev.currentTarget, txt = pr + '\n\n' + src;
         const done = () => { t.textContent = 'Copied'; announce('Prompt copied'); setTimeout(() => t.textContent = 'Copy prompt', 1500); };
         const sel = () => { const r = document.createRange(); r.selectNodeContents($('.ptxt', box)); const g = getSelection(); g.removeAllRanges(); g.addRange(r); t.textContent = 'Selected, press Ctrl+C'; announce('Prompt selected. Press Ctrl+C to copy it.'); };
         try { navigator.clipboard.writeText(txt).then(done, sel); } catch (_) { sel(); } });
         frameworkChoice(box, a); $('.code-bar span', box).textContent = /\n\/\* JS \*\/\n/.test(src) ? 'HTML + CSS + JS' : 'HTML + CSS · no JavaScript needed'; m.appendChild(box);
+      if (CARD_STATES[a.id]) { const l = document.createElement('label'), c = document.createElement('input'); l.className = 'kx-states'; c.type = 'checkbox'; l.append(c, 'Add the states'); $('.code-bar span', box).after(l);
+        c.addEventListener('change', () => { src = codeFor($('.stage', a), c.checked); $('code', box).textContent = src; announce(c.checked ? 'The code has the states' : 'The code has the normal version only'); }); }
       $('.code-bar button', box).addEventListener('click', ev => { const t = ev.currentTarget, c = $('code', box);
         const done = () => { t.textContent = 'Copied'; setTimeout(() => t.textContent = 'Copy', 1500); };
         const sel = () => { const r = document.createRange(); r.selectNodeContents(c); const s = getSelection(); s.removeAllRanges(); s.addRange(r); t.textContent = 'Selected, press Ctrl+C'; };
