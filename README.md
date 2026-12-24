@@ -7,9 +7,9 @@
 
 **Do not just look at screenshots of interfaces. Touch them.**
 
-198 live, clickable, copyable examples of how interfaces are designed, on one page, each with a ready prompt for your AI assistant.
+206 live, clickable, copyable examples of how interfaces are designed, on one page, each with a ready prompt for your AI assistant.
 
-[**Open the live site**](https://kindofui.vercel.app) &nbsp;·&nbsp; [All 198 patterns](#all-198-patterns) &nbsp;·&nbsp; [Why it exists](#why-this-exists) &nbsp;·&nbsp; [What is inside](#what-is-inside) &nbsp;·&nbsp; [Use it from an AI agent](#use-it-from-an-ai-agent) &nbsp;·&nbsp; [Run it](#run-it) &nbsp;·&nbsp; [Add an entry](#add-an-entry)
+[**Open the live site**](https://kindofui.vercel.app) &nbsp;·&nbsp; [All 206 patterns](#all-206-patterns) &nbsp;·&nbsp; [Why it exists](#why-this-exists) &nbsp;·&nbsp; [What is inside](#what-is-inside) &nbsp;·&nbsp; [Use it from an AI agent](#use-it-from-an-ai-agent) &nbsp;·&nbsp; [Run it](#run-it) &nbsp;·&nbsp; [Add an entry](#add-an-entry)
 
 </div>
 
@@ -22,7 +22,7 @@
 
 <br>
 
-## All 198 patterns
+## All 206 patterns
 
 Each link opens one page: the live demo, when to use it, when it hurts, the source, a ready prompt and the code.
 
@@ -314,6 +314,7 @@ It is for people who design or build interfaces and learn by seeing and trying: 
 | **Navigation** | 19 | Command palette, mega menu, magnifying dock, speed-dial button, scroll-spy contents, bottom tab bar, a Back button that closes overlays |
 | **Components & UX patterns** | 34 | Skeleton loaders, last known value, delayed spinner, error summary, double-submit protection, password field, drag-to-reorder, OTP input, pull to refresh, optimistic updates, faceted search |
 | **AI patterns** | 5 | Prompt box, streaming answer with a stop button, suggestions, citations, voice input |
+| **Honest data** | 8 | Missing value, results count for a cut list, table total, percentage with its base, stale data mark, a bar chart from zero |
 | **UX laws** | 10 | Fitts's law as a timing game, Hick's law, the Doherty threshold, felt as a 1.5 s response next to one under 400 ms |
 | **Accessibility & motion** | 9 | A colour-blindness simulator, focus rings, focus after actions, ARIA, reduced motion, easing curves |
 | **Process & methods** | 12 | Personas, journey maps, card sorting, A/B test statistics, design tokens you can switch live |
@@ -349,7 +350,7 @@ Getting around:
 
 ## The anatomy of an entry
 
-Every one of the 198 follows the same five-part shape:
+Every one of the 206 follows the same five-part shape:
 
 <table>
 <tr>

@@ -13,9 +13,12 @@ function stateMenu(st, card) {
   const put = (f, v) => { f.value = v; f.dispatchEvent(new Event('input', { bubbles: true })); };
   /* longer words in place of the short ones, also after the demo draws its rows again */
   const swap = map => { const w = document.createTreeWalker(st, NodeFilter.SHOW_TEXT); let n; while ((n = w.nextNode())) { const t = n.nodeValue.trim(); if (Object.hasOwn(map, t)) n.nodeValue = n.nodeValue.replace(t, () => map[t]); } };
+  /* a state can make the demo longer than its frame: with nothing to focus in it, the frame itself takes the focus, so the arrow keys scroll it */
+  let own = false; const reach = () => { const need = st.scrollHeight > st.clientHeight + 1 && ![...st.querySelectorAll('a[href],button,input,select,textarea,[tabindex="0"]')].some(x => x.checkVisibility()); if (need === own) return; own = need;
+    if (need) { st.tabIndex = 0; st.setAttribute('role', 'group'); st.setAttribute('aria-label', 'Demo'); } else ['tabindex', 'role', 'aria-label'].forEach(a => st.removeAttribute(a)); };
   /* done is true when the person or the load ended the state, and false when the menu did */
   function show(name, done) {
-    const kept = st.contains(document.activeElement); clearTimeout(timer); btn = null; undo.splice(0).reverse().forEach(f => f(done)); st.dataset.state = sel.value = name;
+    const kept = st.contains(document.activeElement); clearTimeout(timer); btn = null; undo.splice(0).reverse().forEach(f => f(done)); st.dataset.state = sel.value = name; queueMicrotask(reach);
     if (name === 'Normal') { line.textContent = (card.note || '') + (done ? 'Done. The demo is back to Normal.' : 'Pick a state to see what the demo does then.'); if (done && kept && !st.contains(document.activeElement)) { st.tabIndex = -1; st.focus({ preventScroll: true }); } return; }
     const [stay, next, text = '', act, more] = card[name], o = { ...card, ...more }, keep = /^(Partial|Long|Offline)/.test(name) && !(more && more.area), wait = /^(Loading|Slow)/.test(name);
     line.innerHTML = `<b>Must stay:</b> ${stay}. <b>The person can:</b> ${next}.`;

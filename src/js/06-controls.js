@@ -49,15 +49,15 @@
 })();
 
 // wheel picker: scroll snap does the turning, the row in the middle is the value
-(() => { const s = $('.s-whl'); if (!s) return; const cols = $$('.col', s), two = n => String(n).padStart(2, '0'), H = 36;
+(() => { const s = $('.s-whl'); if (!s) return; const cols = $$('.col', s), two = n => String(n).padStart(2, '0');
   const say = () => { $('.t span', s).textContent = cols.map(c => two(c._v)).join(':'); };
   cols.forEach(c => { const by = +c.dataset.s || 1, n = +c.dataset.n / by; c.innerHTML = Array.from({ length: n }, (_, i) => `<div>${two(i * by)}</div>`).join('');
     const mark = i => { i = Math.max(0, Math.min(n - 1, i)); c._v = i * by; [...c.children].forEach((d, j) => d.classList.toggle('on', j === i)); c.setAttribute('aria-valuenow', c._v); c.setAttribute('aria-valuetext', two(c._v)); return i; };
-    const go = i => { c.scrollTop = mark(i) * H; say(); };
-    c.addEventListener('scroll', () => { mark(Math.round(c.scrollTop / H)); say(); }, { passive: true });
+    const H = () => c.children[0].offsetHeight || 36, go = i => { c.scrollTop = mark(i) * H(); say(); };
+    c.addEventListener('scroll', () => { mark(Math.round(c.scrollTop / H())); say(); }, { passive: true });
     c.addEventListener('click', e => { const i = [...c.children].indexOf(e.target); if (i >= 0) go(i); });
     c.addEventListener('keydown', e => { const i = c._v / by, k = { ArrowUp: i + 1, ArrowDown: i - 1, Home: 0, End: n - 1 }[e.key]; if (k === undefined) return; e.preventDefault(); go(k); });
-    mark(+c.dataset.v / by); const start = () => { if (c.offsetHeight) c.scrollTop = c._v / by * H; };
+    mark(+c.dataset.v / by); const start = () => { if (c.offsetHeight) c.scrollTop = c._v / by * H(); };
     start(); new ResizeObserver(start).observe(c); }); say();
 })();
 

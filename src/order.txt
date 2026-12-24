@@ -21,6 +21,7 @@ css/16-v2-core.css
 css/17-v2-ai.css
 css/17-ai-more.css
 css/17-ai-chats.css
+css/17-honest-data.css
 css/18-v2-laws.css
 css/18-law-demos.css
 css/19-v2-access.css
@@ -36,6 +37,7 @@ css/24-tested-keys.css
 css/23-check-page.css
 css/24-framework-code.css
 css/24-states.css
+css/25-break-it.css
 page-top.html
 sections/compare.html
 sections/tools.html
@@ -208,6 +210,16 @@ cards/ai/ailimits.html
 cards/ai/handover.html
 cards/ai/voice.html
 sections/ai-close.html
+sections/honest-open.html
+cards/honest/missingvalue.html
+cards/honest/cutlist.html
+cards/honest/tabletotal.html
+cards/honest/emptyreason.html
+cards/honest/smallbase.html
+cards/honest/estimate.html
+cards/honest/staledata.html
+cards/honest/zerobase.html
+sections/honest-close.html
 sections/laws-open.html
 cards/laws/fitts.html
 cards/laws/hick.html
@@ -273,6 +285,7 @@ js/06-states-cards.js
 js/07-ai-patterns.js
 js/07-ai-more.js
 js/07-ai-chats.js
+js/07-honest-data.js
 js/08-ux-laws.js
 js/08-law-demos.js
 js/09-access-motion.js
@@ -288,6 +301,7 @@ js/13-copy-code.js
 js/14-search-filter.js
 js/14-law-line.js
 js/27-state-menu.js
+js/30-break-it-bar.js
 js/25-real-products.js
 js/14-tested-keys.js
 js/24-catalogue.js

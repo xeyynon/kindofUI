@@ -34,7 +34,7 @@
       li.innerHTML = '<span><span class="tx"></span><span class="sm"></span></span><button type="button" class="b ed">Edit</button><button type="button" class="b de">Delete</button>'; $('.tx', li).textContent = x[0]; $('.sm', li).textContent = x[1];
       $('.ed', li).setAttribute('aria-label', 'Edit: ' + x[0]); $('.de', li).setAttribute('aria-label', 'Delete: ' + x[0]);
       $('.ed', li).addEventListener('click', () => { now = i; draw(); $('form input', s).focus({ preventScroll: true }); });
-      $('.de', li).addEventListener('click', () => { gone = [i, x]; F.splice(i, 1); now = -1; draw(); un.hidden = false; say('Deleted. New answers do not use it.'); un.focus({ preventScroll: true }); }); }); };
+      $('.de', li).addEventListener('click', e => { if (e.detail > 1) return; gone = [i, x]; F.splice(i, 1); now = -1; draw(); un.hidden = false; say('Deleted. New answers do not use it.'); un.focus({ preventScroll: true }); }); }); };
   un.addEventListener('click', () => { F.splice(gone[0], 0, gone[1]); un.hidden = true; draw(); say('The fact is back.'); $$('.de', s)[gone[0]].focus({ preventScroll: true }); });
   use.addEventListener('change', () => say(use.checked ? 'On. New answers use this list.' : 'Off. New answers do not use this list. Nothing was deleted.'));
   $('.fail', s).addEventListener('click', () => { un.hidden = true; now = -1; use.checked = true; F.splice(0, 9, F[0] || good, ['You are allergic to eggs', 'Cake for my son, 4 Dec']); draw(); say('The last answer left out eggs because of this fact. But the allergy is your son\'s.', true); });
@@ -85,7 +85,7 @@
   const li = $$('li', ul), b = $$('li .b', s), pick = $$('.er .b', s); let both = false;
   const set = (i, un) => { li[i].classList.toggle('un', un); b[i].textContent = un ? 'Redo' : 'Undo'; b[i].setAttribute('aria-label', (un ? 'Redo: ' : 'Undo: ') + L[i][0]); };
   const ask = () => { er.hidden = false; st.textContent = ''; pick[0].focus({ preventScroll: true }); };
-  b.forEach((x, i) => { set(i, false); x.addEventListener('click', () => { if (i && both) return ask(); const un = !li[i].classList.contains('un'); set(i, un); st.textContent = un ? ['Undone. The 14 newsletters are in the inbox again.', 'Undone. The review is at 2 PM again.'][i] : ['Done again. The 14 newsletters are in Archive.', 'Done again. The review is at 3 PM.'][i]; }); });
+  b.forEach((x, i) => { set(i, false); x.addEventListener('click', e => { if (e.detail > 1) return; if (i && both) return ask(); const un = !li[i].classList.contains('un'); set(i, un); st.textContent = un ? ['Undone. The 14 newsletters are in the inbox again.', 'Undone. The review is at 2 PM again.'][i] : ['Done again. The 14 newsletters are in Archive.', 'Done again. The review is at 3 PM.'][i]; }); });
   const end = (un, t) => { both = false; er.hidden = true; set(1, un); $('.sm', li[1]).textContent = un ? '9:20' : '9:20, then Asha: 4 PM'; st.textContent = t; b[1].focus({ preventScroll: true }); };
   pick[0].addEventListener('click', () => { end(false, 'Kept. The review stays at 4 PM.'); both = true; }); pick[1].addEventListener('click', () => end(true, 'Undone. The review is at 2 PM. Asha gets a message.'));
   $('.fail', s).addEventListener('click', () => { both = true; set(1, false); $('.sm', li[1]).textContent = '9:20, then Asha: 4 PM'; ask(); });
@@ -129,7 +129,7 @@
   const reset = m => { clearTimeout(tm); an.textContent = T; pn.hidden = false; show('Talk to a person'); say(m || ''); };
   const wait = () => { show('', false, true); say('You are number 2 in the line. About 3 minutes.'); tm = setTimeout(() => { say('You are next.'); tm = setTimeout(() => { pn.hidden = true; show('Start again'); an.textContent = 'Meera, support team: Hello, I have your chat and the order. I send the second ₹899 back today.'; say('Meera joined. The assistant does not write now.'); }, 1100); }, 1100); };
   go.addEventListener('click', () => go.textContent === 'Talk to a person' ? wait() : reset());
-  no.addEventListener('click', () => reset('You left the line. The chat is still here.'));
+  no.addEventListener('click', e => e.detail > 1 || reset('You left the line. The chat is still here.'));
   ml.addEventListener('click', () => { pn.hidden = true; show('Start again'); an.textContent = 'The support team answers by email before 10 AM tomorrow. It has your chat and the order.'; say('Your request is saved.'); });
   $('.fail', s).addEventListener('click', () => { reset(); show('', true, false); say('Nobody is free now. The team is back tomorrow at 9 AM.', true); });
 })();
@@ -145,7 +145,8 @@
     now.textContent = c ? 'Change ' + (i + 1) + ' of ' + all.length + ': ' + c[2] + '. Replace "' + c[0] + '" with "' + c[1] + '".' : 'All changes are done: ' + kept + ' accepted, ' + (all.length - kept) + ' rejected.';
     const a = document.activeElement; ye.hidden = no.hidden = !c; al.hidden = o.filter(x => x[2] !== FACT[2]).length < 2; un.hidden = !H.length; if ([ye, no, al, un].includes(a) && a.hidden) (c ? ye : un).focus({ preventScroll: true }); };
   const set = (L, v) => { H.push(L); L.forEach(x => { x[3] = v; }); draw(); }, start = f => { P = T(f).map(x => Array.isArray(x) ? x.slice() : x); H = []; draw(); };
-  ye.addEventListener('click', () => set(open().slice(0, 1), 1)); no.addEventListener('click', () => set(open().slice(0, 1), 0)); al.addEventListener('click', () => set(open().filter(x => x[2] !== FACT[2]), 1));
+  /* e.detail is 2 on the second press of a double click: it must not answer the next change too */
+  ye.addEventListener('click', e => e.detail > 1 || set(open().slice(0, 1), 1)); no.addEventListener('click', e => e.detail > 1 || set(open().slice(0, 1), 0)); al.addEventListener('click', () => set(open().filter(x => x[2] !== FACT[2]), 1));
   un.addEventListener('click', () => { H.pop().forEach(x => { x.length = 3; }); draw(); });
   $('.fail', s).addEventListener('click', () => start(true)); start(false);
 })();

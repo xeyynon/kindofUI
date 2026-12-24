@@ -1,0 +1,18 @@
+
+<article class="demo" id="staledata">
+  <div class="stage s-hdold s-hon">
+    <div class="sw" role="radiogroup" aria-label="Version of this screen"><label><input type="radio" name="old-v" value="misleading" checked><span>Misleading</span></label><label><input type="radio" name="old-v" value="honest"><span>Honest</span></label></div>
+    <table>
+      <caption>Stock, Lake View store<span class="now">Time now: 14:10</span></caption>
+      <thead><tr><th scope="col">Item</th><th scope="col"><span class="mis">In stock now</span><span class="hon">In stock at 09:05</span></th></tr></thead>
+      <tbody>
+        <tr><th scope="row">Rice, 5 kg</th><td>14</td></tr>
+        <tr><th scope="row">Lentils, 1 kg</th><td>32</td></tr>
+        <tr><th scope="row">Cooking oil, 1 l</th><td>9</td></tr>
+      </tbody>
+    </table>
+    <p class="nt hon"><b>Too old.</b> Last update 09:05, 5 hours ago. A new one should come every 10 minutes.</p>
+    <p class="say" role="status"><span class="mis"><b>Wrong decision:</b> The clerk promises 14 bags of rice. That number is from 09:05.</span><span class="hon"><b>Clear now:</b> Nobody knows the stock at 14:10. Call the store before you promise a bag.</span></p>
+  </div>
+  <div class="meta"><h3>Stale data mark</h3><p>When a source stops, its last numbers stay on the screen and look new. Write the time of the last update and how often a new one should come. When the data is too old to use, say so in words. Switch between the two versions of the same stock list.</p><p class="seen" hidden></p></div>
+</article>

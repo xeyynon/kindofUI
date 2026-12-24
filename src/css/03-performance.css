@@ -2,7 +2,8 @@
    The second size line uses "auto" so the browser remembers each card's real height; older browsers ignore it and use the first. */
 .demo{content-visibility:auto;contain-intrinsic-size:560px;contain-intrinsic-size:auto 560px}
 .demo{background:var(--surface);border:1px solid var(--line);border-radius:14px;overflow:hidden;display:flex;flex-direction:column;scroll-margin-top:70px;min-width:0}
-.stage{height:290px;position:relative;overflow:hidden;font-family:system-ui,sans-serif;border-bottom:1px solid var(--line)}
+/* A stage scrolls down when its content grows (larger text, longer names), so nothing is cut and the card keeps its height */
+.stage{height:290px;position:relative;overflow:hidden auto;scrollbar-width:thin;overflow-wrap:break-word;font-family:system-ui,sans-serif;border-bottom:1px solid var(--line)}
 .meta{padding:14px 16px 16px;display:grid;gap:6px;min-width:0}
 .meta h3{font:700 1.08rem/1.2 var(--display);margin:0;display:flex;gap:8px;align-items:center;flex-wrap:wrap}
 .meta p{margin:0;font-size:14px}
@@ -31,6 +32,9 @@ button{font:inherit;cursor:pointer}
 /* fields whose own styles remove the outline show the ring on their box */
 .s-sf .sb:focus-within,.s-pb .box:focus-within{outline:2px solid var(--ring,#3557e0);outline-offset:2px}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+
+/* only decoration leaves these stages: they do not scroll */
+.s-aur,.s-deco,.s-neon,.s-vap,.s-kin{overflow:hidden}
 
 /* shared helpers inside stages */
 .center{display:grid;place-items:center}

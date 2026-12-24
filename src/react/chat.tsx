@@ -9,7 +9,7 @@ export type ChatProps = Omit<ComponentProps<'div'>, 'title' | 'children'> & {
   title: ReactNode;
   messages: readonly ChatMessage[];
   onSend: (text: string) => void;
-  /** Buttons under the last message. A press sends the text of the button. */
+  /** Buttons under the last message. A press sends the text of the button. A double click sends it once. */
   quickReplies?: readonly string[];
   placeholder?: string;
 };
@@ -26,7 +26,7 @@ export function Chat({ title, messages, onSend, quickReplies = [], placeholder =
       <div className="hd"><i aria-hidden="true" />{title}</div>
       <div ref={log} className="log" role="log" aria-label="Messages" tabIndex={0}>
         {messages.map(m => <div key={m.id} className={m.from === 'me' ? 'm u' : 'm b'}>{m.text}</div>)}
-        {quickReplies.length > 0 && <div className="qr">{quickReplies.map(q => <button key={q} type="button" onClick={() => onSend(q)}>{q}</button>)}</div>}
+        {quickReplies.length > 0 && <div className="qr">{quickReplies.map(q => <button key={q} type="button" onClick={e => { if (e.detail < 2) onSend(q); }}>{q}</button>)}</div>}
       </div>
       <form onSubmit={e => { e.preventDefault(); if (text.trim()) { onSend(text.trim()); setText(''); } }}>
         <input value={text} onChange={e => setText(e.target.value)} placeholder={placeholder} aria-label="Message" autoComplete="off" />

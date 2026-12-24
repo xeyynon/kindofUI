@@ -2,8 +2,8 @@
 (() => { const st = $('.s-hci'); if (!st) return; const busy = new WeakSet();
   st.addEventListener('click', e => { const t = e.target.closest('button'); if (!t || t.disabled) return;
     const k = t.dataset.hci;
-    if (k === 'pay' && !busy.has(t)) { busy.add(t); const o = t.textContent; t.disabled = true; t.innerHTML = '<span class="sp"></span>Paying…';
-      setTimeout(() => { t.textContent = '✓ Paid ₹499'; }, 900); setTimeout(() => { t.textContent = o; t.disabled = false; busy.delete(t); }, 2400); }
+    if (k === 'pay' && !busy.has(t)) { busy.add(t); const o = t.textContent; t.setAttribute('aria-disabled', 'true'); t.innerHTML = '<span class="sp"></span>Paying…';
+      setTimeout(() => { t.textContent = '✓ Paid ₹499'; }, 900); setTimeout(() => { t.textContent = o; t.removeAttribute('aria-disabled'); busy.delete(t); }, 2400); }
     else if (k === 'dl' && !busy.has(t)) { busy.add(t); const o = t.textContent; t.textContent = '✓ Saved to Downloads'; setTimeout(() => { t.textContent = o; busy.delete(t); }, 1500); }
     else if (k === 'book') { const er = t.parentElement.querySelector('.err'); er.hidden = false; setTimeout(() => { er.hidden = true; }, 2200); }
     else if (t.closest('.chips')) { const on = t.getAttribute('aria-pressed') !== 'true'; $$('.chips button', t.parentElement).forEach(b => b.setAttribute('aria-pressed', 'false')); t.setAttribute('aria-pressed', on); }

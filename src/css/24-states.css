@@ -32,7 +32,8 @@ div.state-bones i:first-child{width:52%}div.state-bones i{width:18%}
 .s-ntf .state-line{border-top:1px solid #e5e8ee}
 .s-ntf[data-state="Partial"] .nt:nth-of-type(n+4){display:none}
 .s-pb[data-state]:not([data-state="Normal"],[data-state="Long text"]) .after{display:none}
-.s-pb[data-state]{padding-bottom:20px}
+.s-pb[data-state]{justify-content:safe center;padding-block:20px}
+.s-pb[data-state]>*{margin-block:0}
 .s-pb .state-line{background:none;padding:0 4px;min-height:34px}
 .s-pb .state-lost{text-decoration:line-through;color:#5b6475}
 .s-fac:is([data-state="Loading"],[data-state="Slow"],[data-state="Error"]) .ct{visibility:hidden}
@@ -48,7 +49,7 @@ div.state-bones i:first-child{width:52%}div.state-bones i{width:18%}
 .s-lazy:is([data-state="Loading"],[data-state="Slow"]) .im::before{filter:blur(12px);opacity:.45}
 .s-lazy[data-state="Error"] .im::before,.s-lazy[data-state="Partial"] .im:nth-child(2)::before,.s-lazy[data-state="Offline"] .im:nth-child(n+3)::before{display:none}
 .s-collab .state-line{padding-inline:16px}
-.s-collab[data-state]:not([data-state="Normal"],[data-state="Long text"]) .doc{height:calc(100% - 122px);overflow:auto}
+.s-collab[data-state]:not([data-state="Normal"],[data-state="Long text"]) .doc{height:calc(100% - 122px);min-height:0;overflow:auto}
 .s-collab:is([data-state="Empty"],[data-state="Loading"],[data-state="Error"],[data-state="Offline"]) :is(.cur,.caret,.avs){display:none}
 .s-chat .state-line{bottom:-10px}
 .s-dnd .state-line,.s-set .state-line,.s-dash .state-line,.s-tagin>.state-line{padding:0;background:none}
