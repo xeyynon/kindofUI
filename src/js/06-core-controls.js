@@ -46,7 +46,7 @@
   name.addEventListener('input', () => { if (pub.ariaBusy !== 'true') pub.textContent = 'Publish'; del.textContent = 'Delete'; ready(); });
   pub.addEventListener('click', () => { if (pub.getAttribute('aria-disabled') === 'true') return name.focus(); run(pub, 'Publishing', 'Publish again', 'The event is public.'); });
   save.addEventListener('click', () => run(save, 'Saving', '', 'Draft saved. Only you can see it.'));
-  del.addEventListener('click', e => { if (e.detail > 1) return; if (del.textContent === 'Delete') { kept = name.value; name.value = ''; ready(); del.textContent = 'Undo delete'; why.textContent = 'Draft deleted.'; } else { name.value = kept; del.textContent = 'Delete'; ready(); why.textContent = 'The draft is back.'; } });
+  del.addEventListener('click', () => { if (del.textContent === 'Delete') { kept = name.value; name.value = ''; ready(); del.textContent = 'Undo delete'; why.textContent = 'Draft deleted.'; } else { name.value = kept; del.textContent = 'Delete'; ready(); why.textContent = 'The draft is back.'; } });
 })();
 
 // link: a jump inside the page moves the focus too, so the next Tab starts from there

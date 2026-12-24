@@ -117,7 +117,7 @@
 .s-inl .bar{display:flex;justify-content:space-between;align-items:center;gap:8px;font-size:11px;color:#5f6672}
 /* focus after actions */
 .s-fcs{display:grid;grid-template-rows:auto auto 1fr auto;gap:0}
-.s-fcs .tip{font-size:11px;color:#5f6672;margin-bottom:7px}
+.s-fcs .tip{font-size:11px;color:#5f6672;margin-bottom:4px}
 .s-fcs ul{margin:0;padding:0;list-style:none;border:1px solid #e3e6ec;border-radius:8px;overflow:clip;overflow-wrap:anywhere}
 .s-fcs li button{flex:none}
 .s-fcs li{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:6px 9px;border-top:1px solid #eef0f3;font-size:12px}

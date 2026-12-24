@@ -49,7 +49,7 @@ div.state-bones i:first-child{width:52%}div.state-bones i{width:18%}
 .s-lazy:is([data-state="Loading"],[data-state="Slow"]) .im::before{filter:blur(12px);opacity:.45}
 .s-lazy[data-state="Error"] .im::before,.s-lazy[data-state="Partial"] .im:nth-child(2)::before,.s-lazy[data-state="Offline"] .im:nth-child(n+3)::before{display:none}
 .s-collab .state-line{padding-inline:16px}
-.s-collab[data-state]:not([data-state="Normal"],[data-state="Long text"]) .doc{height:calc(100% - 122px);overflow:auto}
+.s-collab[data-state]:not([data-state="Normal"],[data-state="Long text"]) .doc{height:calc(100% - 122px);min-height:0;overflow:auto}
 .s-collab:is([data-state="Empty"],[data-state="Loading"],[data-state="Error"],[data-state="Offline"]) :is(.cur,.caret,.avs){display:none}
 .s-chat .state-line{bottom:-10px}
 .s-dnd .state-line,.s-set .state-line,.s-dash .state-line,.s-tagin>.state-line{padding:0;background:none}
