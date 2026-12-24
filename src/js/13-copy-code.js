@@ -91,7 +91,7 @@ function jsFor(st) {
   const code = [...helpers, ...hit].map(dedent).join('\n\n');
   /* drag and drop demos need SortableJS: the copied code loads it from a CDN first, so it works when pasted on its own */
   const needsSortable = /\bSrt\b/.test(code);
-  const loader = "// loads SortableJS (drag and drop) from a CDN, then runs the demo\nconst whenSortable = fn => { if (window.Sortable) return fn(); const s = document.createElement('script'); s.src = 'https://cdnjs.cloudflare.com/ajax/libs/Sortable/1.15.2/Sortable.min.js'; s.integrity = 'sha512-TelkP3PCMJv+viMWynjKcvLsQzx6dJHvIGhfqzFtZKgAjKM1YPqcwzzDEoTc/BHjf43PcPzTQOjuTr4YdE8lNQ=='; s.crossOrigin = 'anonymous'; s.onload = fn; document.head.append(s); };\n\n";
+  const loader = "// loads SortableJS (drag and drop) from a CDN, then runs the demo; without it the keys and buttons still work\nconst whenSortable = fn => { if (window.Sortable) return fn(); const s = document.createElement('script'); s.src = 'https://cdnjs.cloudflare.com/ajax/libs/Sortable/1.15.2/Sortable.min.js'; s.integrity = 'sha512-TelkP3PCMJv+viMWynjKcvLsQzx6dJHvIGhfqzFtZKgAjKM1YPqcwzzDEoTc/BHjf43PcPzTQOjuTr4YdE8lNQ=='; s.crossOrigin = 'anonymous'; s.onload = s.onerror = fn; document.head.append(s); };\n\n";
   const run = needsSortable ? loader + 'whenSortable(() => {\n' + code.split('\n').map(l => l ? '  ' + l : l).join('\n') + '\n});' : code;
   /* wrapped in a function so it cannot clash with browser globals such as window.top */
   const inner = 'const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];\n\n' + run;
