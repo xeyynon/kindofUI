@@ -133,7 +133,7 @@
 .s-back .chrome button{border:1px solid #c9ced8;background:#fff;border-radius:5px;width:26px;height:22px;display:grid;place-items:center;padding:0;color:#1f2430}
 .s-back .chrome svg{width:13px;height:13px}
 .s-back .page{position:relative;padding:8px;display:grid;grid-template-columns:repeat(3,1fr);gap:6px;align-content:start;overflow:clip}
-.s-back .page h5{grid-column:1/-1;margin:0;font:700 12px var(--body)}
+.s-back .page .hd{grid-column:1/-1;margin:0;font:700 12px var(--body)}
 .s-back .th{height:46px;border:0;border-radius:6px;padding:0;background:linear-gradient(135deg,#c9d4f2,#eef0f3)}
 .s-back .th:nth-child(3){background:linear-gradient(135deg,#f2d9c9,#eef0f3)}.s-back .th:nth-child(4){background:linear-gradient(135deg,#cfe8d8,#eef0f3)}
 .s-back .lb{position:absolute;inset:0;background:rgba(20,22,30,.82);display:grid;place-items:center;color:#fff;font:600 12px var(--body)}

@@ -16,6 +16,7 @@
 .s-glass .orb{position:absolute;border-radius:50%}
 .s-glass .o1{width:90px;height:90px;background:#ff9a62;left:22%;top:20%}
 .s-glass .o2{width:70px;height:70px;background:#5ee0c8;right:20%;bottom:16%}
+@media (max-width:360px){.s-glass .o2{right:3%;bottom:-24px}}   /* a small phone: the light circle must not sit under the white hours */
 .s-glass .card{position:relative;width:min(78%,280px);padding:18px;border-radius:20px;background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.4);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);color:#fff;box-shadow:0 10px 30px rgba(0,0,0,.25)}
 .s-glass .temp{font:300 46px/1 var(--body)}
 .s-glass .hrs{display:flex;justify-content:space-between;margin-top:12px;font-size:11px;opacity:.9}

@@ -254,7 +254,7 @@
   (() => {
     const st = $('.s-back'); if (!st) return;
     const page = $('.page', st), url = $('.url', st), res = $('.res', st); let mode = 'no', stack = [];
-    const shop = () => { page.innerHTML = '<h5>Desk lamps</h5>' + [1, 2, 3, 4, 5, 6].map(i => `<button class="th" type="button" aria-label="Open photo ${i}"></button>`).join('') + '<div class="lb" hidden><div></div></div>'; url.textContent = 'shop.example/lamps'; };
+    const shop = () => { page.innerHTML = '<p class="hd">Desk lamps</p>' + [1, 2, 3, 4, 5, 6].map(i => `<button class="th" type="button" aria-label="Open photo ${i}"></button>`).join('') + '<div class="lb" hidden><div></div></div>'; url.textContent = 'shop.example/lamps'; };
     const away = () => { page.innerHTML = '<div class="away"><b style="color:#1f2430">Search results</b><i style="width:90%"></i><i style="width:70%"></i><i style="width:80%"></i></div>'; url.textContent = 'shop.example/search?q=lamp'; };
     const reset = () => { stack = ['search']; shop(); res.textContent = 'Open a photo, then press the Back arrow.'; };
     page.addEventListener('click', e => { const t = e.target.closest('.th'); if (!t) return; $('.lb', page).hidden = false; if (mode === 'yes') { stack.push('photo'); url.textContent = 'shop.example/lamps#photo'; } res.textContent = 'Photo open. Now press the Back arrow.'; });
