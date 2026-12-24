@@ -1,6 +1,6 @@
 /* ---------- AI cards about other apps, time, sharing, rules and pictures. The shared parts are in s-aic (17-ai-chats.css). ---------- */
 .s-aiac select,.s-aisc select{height:30px;border:1px solid #868e9c;border-radius:6px;padding:0 6px;font:13px var(--body);color:#1f2430;background:#fff}
-.s-aiac select:disabled{color:#5b6475;background:#f3f5f8;border-color:#c9ced8}
+.s-aiac select:disabled{opacity:1;color:#5b6475;background:#f3f5f8;border-color:#c9ced8}
 
 .s-aiac .t{font-size:15px}
 .s-aiac .wy{color:#475063}
