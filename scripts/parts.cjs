@@ -18,11 +18,11 @@ const DOC = {
   querySelectorAll: 'querySelectorAll: s => root.querySelectorAll(s)',
   getElementById: 'getElementById: id => root.getElementById(id)',
   elementFromPoint: 'elementFromPoint: (x, y) => root.elementFromPoint(x, y)',
-  activeElement: 'get activeElement() { return root.activeElement || document.body; }',
+  activeElement: 'get activeElement() { return root.activeElement || document.activeElement; }',
   createElement: 'createElement: tag => document.createElement(tag)',
   body: 'body: document.body',
   head: 'head: document.head',
-  addEventListener: 'addEventListener: (type, run, options) => document.addEventListener(type, run, { ...options, signal })'
+  addEventListener: 'addEventListener: (type, run, options) => document.addEventListener(type, run, { ...(typeof options === 'object' ? options : { capture: !!options }), signal })'
 };
 const stopAll = (name, clear) => `  const ${name} = new Set(); signal.addEventListener('abort', () => ${name}.forEach(${clear}));`;
 const timer = (set, clear) => ({ use: stopAll(set, clear), made: n => `(...a) => { const id = signal.aborted ? 0 : ${n}(...a); ${set}.add(id); return id; }` });
