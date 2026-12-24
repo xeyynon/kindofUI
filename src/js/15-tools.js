@@ -14,7 +14,7 @@
   const row = (id, extra) => `<li class="tl-item"><a href="#${id}">${esc(title(id))}</a><span class="tl-kind">${kind(id)}</span>${extra || (UA[id] ? `<p><b>Good for:</b> ${esc(UA[id][0])}</p><p><b>Watch out:</b> ${esc(UA[id][1])}</p>` : '')}</li>`;
 
   /* Tabs */
-  const TOOLS = [['finder', 'Style finder', 'Four questions, then the styles and patterns that fit'], ['which', 'Which should I use?', 'Settle a this or that choice in a few questions'], ['brief', 'Brief builder', 'Turn your saved cards into one brief for AI'], ['audit', 'UX audit', 'Check your own product against core UX rules'], ['look', 'AI-look check', 'Paste your code to see what reads as AI-made']];
+  const TOOLS = [['finder', 'Style finder', 'Four questions, then the styles and patterns that fit'], ['which', 'Which should I use?', 'Settle a this or that choice in a few questions'], ['brief', 'Brief builder', 'Turn your saved cards into one brief for AI'], ['audit', 'UX audit', 'Check your own product against core UX rules'], ['look', 'Check my page', 'Paste a page to find access faults and the AI look']];
   const tabs = $('#tools-tabs');
   tabs.innerHTML = TOOLS.map((t, i) => `<button type="button" data-tool="${t[0]}" aria-pressed="${!i}">${t[1]}<span class="tl-tabd">${t[2]}</span></button>`).join('');
   const show = id => { $$('button', tabs).forEach(b => b.setAttribute('aria-pressed', b.dataset.tool === id)); $$('.tl-panel', root).forEach(p => { p.hidden = p.dataset.tool !== id; }); if (id === 'brief') drawBrief(); };
@@ -295,7 +295,8 @@
   $('#au-gocrit').addEventListener('click', () => { const h = $('#au-crit'); h.scrollIntoView({ block: 'start', behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' }); h.focus({ preventScroll: true }); });
   score();
 
-  /* ===== 5. AI-look check =====
+  /* ===== 5. Check my page =====
+     Two groups: Access (15-check-page.js) and AI look (below).
      Rules ported from the kindofui author's own lint script (check-ai-look.sh). A hit is a prompt to look, not proof.
      Runs in this browser only: the pasted code is never sent or stored. */
   const LOOK = [
@@ -373,8 +374,8 @@
   };
   const SAMPLE = '<section class="hero">\n  <h1 class="title">Supercharge your workflow</h1>\n  <p>Empower your team with cutting-edge AI.</p>\n  <a class="cta" href="#">Get started</a>\n</section>\n<div class="callout">Unleash your productivity.</div>\n<section class="features">\n  <div class="card"><span class="icon">⚡</span><h3>Fast</h3><p>Built for speed.</p></div>\n  <div class="card"><span class="icon">✦</span><h3>Smart</h3><p>AI that understands you.</p></div>\n  <div class="card"><span class="icon">◆</span><h3>Simple</h3><p>Set up in minutes.</p></div>\n</section>\n<section class="why">\n  <div class="card"><svg class="icon"></svg><h3>Secure</h3><p>Your data stays yours.</p></div>\n  <div class="card"><svg class="icon"></svg><h3>Reliable</h3><p>Always on.</p></div>\n  <div class="card"><svg class="icon"></svg><h3>Loved</h3><p>Teams around the world use it.</p></div>\n</section>\n<style>\n.hero { padding: 96px 24px; background: linear-gradient(135deg, #6366f1, #a855f7); font-family: Inter, sans-serif; }\n.features { padding: 72px 24px; }\n.why { padding: 80px 24px; }\n.title { letter-spacing: -0.06em; background-clip: text; }\n.cta { box-shadow: 0 0 24px rgba(168, 85, 247, 0.6); animation: pulse 2s infinite; }\n.cta:hover { transform: scale(1.05); transition: transform .3s ease-in; }\n.callout { border-left: 4px solid #6366f1; background: rgba(255, 255, 255, 0.1); backdrop-filter: blur(12px); }\n</style>';
   const lk = $('.tl-look', root);
-  lk.innerHTML = '<p class="tl-src">Paste the HTML, CSS or JSX of a page or component. The check finds the design habits that make an interface read as AI-made. It links each habit to the card that explains it. The rules are kindofui\'s own list of habits common in generated interfaces, not the result of a study. Your code stays in this browser. The site does not send or save it.</p>'
-    + '<div class="tl-form tl-lookform"><label>Your code<textarea id="lk-in" rows="8" spellcheck="false" autocomplete="off" placeholder="Paste HTML, CSS or JSX here"></textarea></label></div>'
+  lk.innerHTML = '<p class="tl-src">Paste the HTML and CSS of a page or component. You get two lists. Access shows the faults that the open-source checker axe finds, such as text with low contrast or a field without a label. AI look shows the design habits that make an interface read as AI-made. It also reads JSX. The AI look rules are kindofui\'s own list of habits common in generated interfaces, not the result of a study. Your code stays in this browser. The site does not send or save it.</p>'
+    + '<div class="tl-form tl-lookform"><label>Your code<textarea id="lk-in" rows="8" spellcheck="false" autocomplete="off" placeholder="Paste HTML and CSS here"></textarea></label></div>'
     + '<div class="tl-actions"><button type="button" class="tl-btn tl-primary" id="lk-run">Check</button><button type="button" class="tl-btn" id="lk-ex">Load an example</button><button type="button" class="tl-btn" id="lk-ai" disabled>Copy fix prompt</button></div>'
     + '<p class="tl-src tl-bm">Do you want to check a live site? Drag <a class="tl-bmlink" href="#">Copy page for kindofui</a> to your bookmarks bar. On any page, click that bookmark. It copies the HTML and readable CSS of the page to your clipboard and opens this check, where you paste it. The bookmark sends nothing anywhere. Sites with strict security settings may block it.</p>'
     + '<div class="tl-lookout"></div>';
@@ -382,21 +383,22 @@
   /* Bookmarklet: runs on the page the person is visiting, copies its HTML plus the CSS rules the browser lets it read
      (cross-origin sheets are skipped), and opens this check. The copy stays on the clipboard; nothing is uploaded. */
   function kuiCopyPage() {
-    const css = [...document.styleSheets].map(sh => { try { return [...sh.cssRules].map(r => r.cssText).join('\n'); } catch (e) { return ''; } }).filter(Boolean).join('\n');
-    const t = '<!-- copied from ' + location.hostname + ' for the kindofui AI-look check -->\n' + document.documentElement.outerHTML + '\n<style>\n' + css + '\n</style>';
-    const done = () => { alert('Page copied (' + Math.round(t.length / 1000) + 'k characters). Paste it into the AI-look check that just opened.'); window.open('https://kindofui.vercel.app/?tool=look', '_blank'); };
+    let no = 0;
+    const css = [...document.styleSheets].map(sh => { try { return [...sh.cssRules].map(r => r.cssText).join('\n'); } catch (e) { if (!/font/i.test(sh.href)) no++; return ''; } }).filter(Boolean).join('\n');
+    const t = '<!-- copied from ' + location.hostname + ' for the kindofui page check' + (no ? ', ' + no + ' style sheets not readable' : '') + ' -->\n' + document.documentElement.outerHTML + '\n<style>\n' + css + '\n</style>';
+    const done = () => { alert('Page copied (' + Math.round(t.length / 1000) + 'k characters). Paste it into Check my page, which opens now.'); window.open('https://kindofui.vercel.app/?tool=look', '_blank'); };
     const fallback = () => { const a = document.createElement('textarea'); a.value = t; document.body.appendChild(a); a.select(); document.execCommand('copy'); a.remove(); done(); };
     if (navigator.clipboard && window.isSecureContext) navigator.clipboard.writeText(t).then(done, fallback); else fallback();
   }
   const bm = $('.tl-bmlink', lk); bm.href = 'javascript:' + encodeURIComponent('(' + kuiCopyPage.toString() + ')()');
   bm.addEventListener('click', e => { e.preventDefault(); announce('Drag this link to your bookmarks bar. Then click the bookmark on the page that you want to check.'); bm.textContent = 'Drag me to your bookmarks bar'; setTimeout(() => { bm.textContent = 'Copy page for kindofui'; }, 2500); });
-  let found = [];
+  let found = [], acc = { found: [], fix: 0, check: 0, state: '' };
   /* show the part of a long line that matched, not only its start */
   const snip = (t, re) => { t = t.trim(); const m = t.match(re), k = /^\^/.test(re.source) ? t.search(/animation|repeat/i) : m ? m.index : 0; return k > 40 ? '…' + t.slice(k - 24) : t; };
   let runId = 0;
   const runLook = async () => {
-    const me = ++runId; delete lout.dataset.stale;
-    const src = lin.value.slice(0, 500000), lines = src.split(/\r?\n/), hoverOk = /@media[^{]*\(\s*hover\s*:\s*hover\s*\)/.test(src);
+    const me = ++runId; PageCheck.stop('new'); acc = { found: [], fix: 0, check: 0, state: '' }; delete lout.dataset.stale;
+    const full = lin.value.length, src = lin.value.slice(0, PageCheck.LIMIT), lines = src.split(/\r?\n/), hoverOk = /@media[^{]*\(\s*hover\s*:\s*hover\s*\)/.test(src);
     found = LOOK.filter(r => !(r[0] === 'hover' && hoverOk)).map(r => ({ r, hits: lines.map((t, i) => r[2].test(t) ? [i + 1, snip(t, r[2])] : null).filter(Boolean) })).filter(x => x.hits.length)
       .concat(PAGE.map(r => ({ r: [r[0], r[1], null, r[2], r[3], r[4]], hits: r[0] === 'samecards' ? cardGroups(src, lines) : [] })).filter(x => x.hits.length));
     $('#lk-ai', lk).disabled = !found.length;
@@ -406,18 +408,27 @@
     $('#lk-ai', lk).disabled = !found.length;
     const fix = found.filter(x => x.r[3] === 'fix').length, chk = found.length - fix;
     const clip = t => esc(t.length > 90 ? t.slice(0, 90) + '…' : t);
-    lout.innerHTML = `<div class="tl-score"><b>${found.length ? fix + ' to fix' : 'Nothing found'}</b> <span>${found.length ? chk + ' to check · ' : ''}${lines.length} line${lines.length > 1 ? 's' : ''} read · ${LOOK.length + PAGE.length} rules</span></div>`
+    lout.innerHTML = '<div class="tl-score"><b></b> <span></span></div>'
+      + (full > src.length ? `<p class="tl-note cp-line">This code has ${full.toLocaleString('en')} characters. The check read only the first ${src.length.toLocaleString('en')}.</p>` : '')
+      + `<h3>Access</h3><div class="cp-access"></div><h3>AI look</h3><p class="cp-line">${found.length ? fix + ' to fix, ' + chk + ' to check' : 'Nothing found'}. ${LOOK.length + PAGE.length} rules.</p>`
       + (found.length ? '<ul class="tl-looklist">' + found.map(({ r, hits }) => `<li class="tl-item"><p class="tl-lookh"><b>${esc(r[1])}</b> <span class="tl-kind">${r[3] === 'fix' ? 'Fix' : 'Check'} · ${hits.length} ${r[2] ? 'line' : 'section'}${hits.length > 1 ? 's' : ''}</span></p><p>${esc(r[5])}${r[4] ? ` <a href="#${r[4]}">See ${esc(title(r[4]))}</a>` : ''}</p>`
         + `<ol class="tl-lines">${hits.slice(0, 5).map(([n, t]) => `<li><span>${n ? 'Line ' + n : 'Page'}</span> <code>${clip(t)}</code></li>`).join('')}</ol>${hits.length > 5 ? `<p>And ${hits.length - 5} more.</p>` : ''}</li>`).join('') + '</ul>' : '')
       + `<p class="tl-src tl-lookfoot">${found.length ? 'A hit is a prompt to look, not proof: glass over a photo or a gradient chosen on purpose can be right.' : 'None of these patterns appear in the code. That does not prove the design looks right: the checker reads code, not the rendered page.'}</p>`;
+    const top = $('.tl-score', lout), box = $('.cp-access', lout), read = `${lines.length.toLocaleString('en')} line${lines.length > 1 ? 's' : ''} read`;
+    const total = busy => { const f = fix + acc.fix, c = chk + acc.check; $('b', top).textContent = f + c ? f + ' to fix' : busy ? 'Checking' : 'Nothing found';
+      $('span', top).textContent = (f + c ? c + ' to check · ' : '') + read + (busy ? ' · access check runs now' : acc.state === 'none' || acc.state === 'fail' ? ' · AI look only' : acc.state === 'part' ? ' · access check not complete' : ''); };
+    total(true); box.addEventListener('cp-lost', () => { top.tabIndex = -1; top.focus({ preventScroll: true }); });
+    PageCheck.run(src, full === src.length, box, r => { if (me !== runId) return; acc = r; total(false); $('#lk-ai', lk).disabled = !!lout.dataset.stale || !(found.length + acc.found.length);
+      announce(`Check done. ${$('b', top).textContent}, ${$('span', top).textContent}. Access: ${acc.fix + acc.check}. AI look: ${found.length}.`); });
   };
   const runAndFocus = () => runLook().then(() => { const s = lout.firstElementChild; if (s) { s.tabIndex = -1; s.focus({ preventScroll: true }); s.scrollIntoView({ block: 'nearest' }); } });
   $('#lk-run', lk).addEventListener('click', runAndFocus);
   $('#lk-ex', lk).addEventListener('click', () => { lin.value = SAMPLE; runAndFocus(); });
   /* F4: results go stale when the code changes; say so instead of showing old hits */
-  lin.addEventListener('input', () => { if (!lout.firstElementChild || lout.dataset.stale) return; lout.dataset.stale = '1'; $('#lk-ai', lk).disabled = true;
+  lin.addEventListener('input', () => { if (!lout.firstElementChild || lout.dataset.stale) return; PageCheck.stop(); lout.dataset.stale = '1'; $('#lk-ai', lk).disabled = true;
     lout.insertAdjacentHTML('afterbegin', '<p class="tl-note tl-stale">The code changed. Press Check to update these results.</p>'); });
-  $('#lk-ai', lk).addEventListener('click', e => copy(e.currentTarget, 'My UI has design habits that make it look AI-made. Fix each one below in my code. Keep the layout, content and behaviour. Change only the styles or the copy that each item names. Tell me what you changed.\n\n'
+  $('#lk-ai', lk).addEventListener('click', e => copy(e.currentTarget, (acc.found.length ? 'My page has access faults that axe-core found. Fix each one below in my code. Keep the look, content and behaviour. Use native HTML before ARIA. Tell me what you changed.\n\n' + PageCheck.prompt(acc.found) + '\n\n' : '')
+    + (found.length ? 'My UI has design habits that make it look AI-made. Fix each one below in my code. Keep the layout, content and behaviour. Change only the styles or the copy that each item names. Tell me what you changed.\n\n' : '')
     + found.map((x, i) => `${i + 1}. ${x.r[1]} (lines ${x.hits.map(h => h[0]).slice(0, 12).join(', ')}${x.hits.length > 12 ? ', and more' : ''}): ${x.r[5]}${x.r[4] ? ' ' + linkOf(x.r[4]) : ''}`).join('\n') + '\n', 'Copy fix prompt'));
 })();
 
