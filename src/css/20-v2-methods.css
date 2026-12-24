@@ -31,9 +31,9 @@
 .s-cs .grps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}
 .s-cs .grps > div{background:#fff;border:1.5px dashed #cfd5dd;border-radius:8px;padding:6px;display:grid;grid-template-rows:auto 1fr;gap:5px;min-width:0}
 .s-cs .grps .cl2{display:grid;gap:4px;align-content:start;min-height:60px}
-.s-cs .cl2 span{background:#fff;border:1px solid #d6dae1;border-radius:5px;padding:4px 7px;cursor:grab;box-shadow:0 1px 2px rgba(0,0,0,.06)}
+.s-cs .cl2 span{background:#fff;border:1px solid #d6dae1;border-radius:5px;padding:4px 7px;cursor:grab;touch-action:none;box-shadow:0 1px 2px rgba(0,0,0,.06)}
 .s-cs .pile .cl2 span{background:#fffbeb;border-color:#fde68a}
-.s-cs .sortable-ghost{opacity:.4}
+.s-cs .drag{position:relative;z-index:1;opacity:.85;cursor:grabbing}
 .s-cs .cl2 span:focus-visible,.s-cs .cl2 span.up{outline:2px solid #3557e0}
 .s-cs .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
 

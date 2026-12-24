@@ -53,7 +53,7 @@
   }
   function renderCmd(){
     const q=ci.value.trim().toLowerCase();cmdHits=cmds.filter(c=>c[0].toLowerCase().includes(q));ck=0;cl.hidden=false;ci.setAttribute('aria-expanded','true');
-    cl.innerHTML=cmdHits.length?cmdHits.map((c,i)=>`<li role="option" id="cmd-o${i}"><span>${c[0]}</span>${c[1]?`<kbd>${c[1]}</kbd>`:''}</li>`).join(''):'<li class="empty" role="option" aria-disabled="true">No commands match</li>';
+    cl.innerHTML=cmdHits.length?cmdHits.map((c,i)=>`<li role="option" id="${cl.id}-${i}"><span>${c[0]}</span>${c[1]?`<kbd>${c[1]}</kbd>`:''}</li>`).join(''):'<li class="empty" role="option" aria-disabled="true">No commands match</li>';
     markCmd();
   }
   function runCmd(){if(cmdHits[ck])$('#cmd-ran').textContent='You ran: '+cmdHits[ck][0]}

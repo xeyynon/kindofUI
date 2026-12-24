@@ -65,7 +65,7 @@ function splitChunks(src) {
 const NOT_DEMO = /\b(CARD_STATES|breakBar|breakOn|breakCode|rollKeys|stateMenu|st[A-Z]\w*|parseCss|declsOf|CSS_TREE|TOKENS|FONTS|dedent|TOK|HELPERS|NOT_DEMO|APP_SRC|splitChunks|CHUNKS|CHUNK_CACHE|PRISTINE|tokensOf|stageHits|jsFor|codeFor|applyFilter|RULES|HELP|LBL|secs|qi|TXT)\b|const UA\s*=|nav\.index/;
 let CHUNK_CACHE = null;   // the script is only cut into chunks the first time someone opens a code panel, not on every page load
 const CHUNKS = () => CHUNK_CACHE || (CHUNK_CACHE = splitChunks(APP_SRC).filter(c => !NOT_DEMO.test(c)));
-const HELPERS = [[/\bon\(/, /^\s*(?:\/\*[\s\S]*?\*\/\s*)?const on\b/], [/\bSrt\b/, /^\s*(?:\/\*[\s\S]*?\*\/\s*)?const Srt\b/], [/\bkbCount\b/, /^\s*(?:\/\*[\s\S]*?\*\/\s*)?function kbCount\b/]];
+const HELPERS = [[/\bon\(/, /^\s*(?:\/\*[\s\S]*?\*\/\s*)?const on\b/], [/\bdragItems\(/, /^\s*(?:\/\*[\s\S]*?\*\/\s*)?function dragItems\b/], [/\bkbCount\b/, /^\s*(?:\/\*[\s\S]*?\*\/\s*)?function kbCount\b/]];
 const TOK = new Map();
 function tokensOf(c) {
   let t = TOK.get(c); if (t) return t;
@@ -88,20 +88,40 @@ function jsFor(st) {
   const hit = CHUNKS().filter(c => stageHits(c, st, ids)); if (!hit.length) return '';
   const body = hit.join('\n');
   const helpers = HELPERS.filter(([use]) => use.test(body)).map(([, decl]) => CHUNKS().find(c => decl.test(c))).filter(c => c && !hit.includes(c)).map(c => c.replace(/^\s*\/\*[\s\S]*?\*\/\s*/, ''));
-  const code = [...helpers, ...hit].map(dedent).join('\n\n');
-  /* drag and drop demos need SortableJS: the copied code loads it from a CDN first, so it works when pasted on its own */
-  const needsSortable = /\bSrt\b/.test(code);
-  const loader = "// loads SortableJS (drag and drop) from a CDN, then runs the demo; without it the keys and buttons still work\nconst whenSortable = fn => { if (window.Sortable) return fn(); const s = document.createElement('script'); s.src = 'https://cdnjs.cloudflare.com/ajax/libs/Sortable/1.15.2/Sortable.min.js'; s.integrity = 'sha512-TelkP3PCMJv+viMWynjKcvLsQzx6dJHvIGhfqzFtZKgAjKM1YPqcwzzDEoTc/BHjf43PcPzTQOjuTr4YdE8lNQ=='; s.crossOrigin = 'anonymous'; s.onload = s.onerror = fn; document.head.append(s); };\n\n";
-  const run = needsSortable ? loader + 'whenSortable(() => {\n' + code.split('\n').map(l => l ? '  ' + l : l).join('\n') + '\n});' : code;
-  /* wrapped in a function so it cannot clash with browser globals such as window.top */
-  const inner = 'const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];\n\n' + run;
-  return '(() => {\n' + inner.split('\n').map(l => l ? '  ' + l : l).join('\n') + '\n})();';
+  const S = stageClass(st), html = PRISTINE.get(st.closest('article').id) || st.outerHTML;
+  /* the site finds a demo with $('.s-name') or with its id; in the copied code that is the copy itself, so the check that it exists is not needed.
+     $$('[data-x]') looks inside a copy only, so a demo that has the attribute itself is added */
+  const self = st.id ? `(?:\\.${S}|#${st.id})` : '\\.' + S, onSelf = [...new Set([...html.matchAll(/^\s*<div class="stage[^>]*>/g)].flatMap(m => [...m[0].matchAll(/\s(data-[\w-]+)/g)].map(x => x[1])))].join('|') || '-';
+  const code = [...helpers, ...hit].map(dedent).join('\n\n').replace(new RegExp(`\\$\\('${self}'\\)`, 'g'), 'demo').replace(new RegExp(`\\$\\$\\('\\[(?:${onSelf})\\]'\\)`, 'g'), '[demo, ...$&]').replace(/const (\w+) = demo([^;\n]*); if \(!\1\) return;/g, 'const $1 = demo$2;');
+  return eachCopy(S, 'started', idsOf(html, S) + '\n\n' + code);
 }
+const stageClass = st => [...st.classList].find(c => /^s-/.test(c));
+/* The copied script runs once for each copy of the demo, so a page can hold the same demo more than once. */
+const eachCopy = (S, mark, body) => `document.querySelectorAll('.${S}:not([data-${mark}])').forEach(demo => {\n${body.includes(`demo.dataset.${mark} = `) ? '' : `  demo.dataset.${mark} = '';\n`}` + body.split('\n').map(l => l ? '  ' + l : l).join('\n') + '\n});';
+/* $ and $$ look only inside the copy. A demo with ids also gives each further copy its own ids, and moves the attributes that point to them. */
+function idsOf(html, S) {
+  if (!/\sid="/.test(html)) return 'const $ = (s, r = demo) => r.querySelector(s), $$ = (s, r = demo) => [...r.querySelectorAll(s)];';
+  const ids = new Set([...html.matchAll(/\sid="([^"]+)"/g)].map(m => m[1])), names = new Set(['id']);
+  for (const m of html.matchAll(/\s(for|list|aria-(?:labelledby|describedby|controls|owns|details|errormessage|activedescendant))="([^"]+)"/g)) if (m[2].split(' ').some(i => ids.has(i))) names.add(m[1]);
+  const sel = [...names].map(n => `[${n}]`), links = [...html.matchAll(/\shref="#([^"]+)"/g)].some(m => ids.has(m[1])); if (links) { names.add('href'); sel.push('[href^="#"]'); }
+  const all = /^\s*<div class="stage[^>]*\sid="/.test(html) ? q => `[demo, ...demo.querySelectorAll('${q}')]` : q => `demo.querySelectorAll('${q}')`;
+  return `// An id can be on a page only one time. The second copy gets "-copy2" after each id, the third "-copy3".
+let copy = 1; while (document.querySelector(\`.${S}[data-started="\${copy}"]\`)) copy++;
+demo.dataset.started = copy;
+const end = copy > 1 ? '-copy' + copy : '';
+const own = id => id.endsWith(end) ? id : id + end;
+${names.size === 1 ? `${all('[id]')}.forEach(el => { el.id = own(el.id); });` : `${all(sel.join(', '))}.forEach(el => {
+  for (const name of [${[...names].map(n => `'${n}'`).join(', ')}]) if (el.hasAttribute(name)) el.setAttribute(name, el.getAttribute(name).split(' ').map(own).join(' '));
+});`}
+const $ = (s, r = demo) => r.querySelector(s.replace(/#[\\w-]+/g, own)), $$ = (s, r = demo) => [...r.querySelectorAll(s.replace(/#[\\w-]+/g, own))];`;
+}
+const RESET = 'a button input select textarea label fieldset legend form h1 h2 h3 h4 h5 h6 p ul ol li dl dt dd table caption thead tbody tfoot tr th td blockquote q code pre kbd b strong i em small u s mark cite figure figcaption nav aside section header footer main article details summary hr output progress meter'.split(' ');
 const isState = sel => /\.state-|\[data-state/.test(sel);   /* rules and scripts of the State menu join the copied code only when a person asks for them */
 function statesJs(st) {
+  const ids = new Set([...st.querySelectorAll('[id]')].map(e => e.id));   /* a further copy has "-copy2" after each id */
   const id = st.closest('article').id, bare = c => c.replace(/^\s*(\/\*[\s\S]*?\*\/\s*)*/, '').trim(), all = splitChunks(APP_SRC), own = all.filter(c => new RegExp('^CARD_STATES\\.' + id + ' = ').test(bare(c))).map(bare)[0], body = all.find(c => /^\s*(\/\*[\s\S]*?\*\/\s*)*function stateMenu\b/.test(c));
   const helpers = all.filter(c => { const m = /^\s*(?:\/\*[\s\S]*?\*\/\s*)?const (st[A-Z]\w*) = /.exec(c); return m && new RegExp('\\b' + m[1] + '\\(').test(own); });
-  return '/* The State menu under the demo. Use it to look at each state, then show the same states in your product when the data is late or missing. */\n(() => {\n' + [body, ...helpers, own.replace(/^CARD_STATES\.\w+ = /, 'const states = '), `stateMenu(document.querySelector('.${[...st.classList].find(c => /^s-/.test(c))}'), states);`].map(dedent).join('\n\n') + '\n})();';
+  return '/* The State menu under the demo. Use it to look at each state, then show the same states in your product when the data is late or missing. */\n' + eachCopy(stageClass(st), 'menu', [body, ...helpers, own.replace(/^CARD_STATES\.\w+ = /, 'const states = ').replace(/#([a-z][\w-]*)/g, (m, i) => ids.has(i) ? `[id^="${i}"]` : m), 'stateMenu(demo, states);'].map(dedent).join('\n\n'));
 }
 function codeFor(st, states) {
   const html = (PRISTINE.get(st.closest('article').id) || st.outerHTML).replace(/ data-toggle=""/g, ' data-toggle');
@@ -123,8 +143,10 @@ function codeFor(st, states) {
   const js = [jsFor(st), states && statesJs(st)].filter(Boolean).join('\n\n');   /* a script that sets .hidden needs the rule too: a display value in the demo's CSS would keep the part on screen */
   if (/\shidden(?=[\s>=])/.test(html) || /\.hidden\s*=[^=]|\.toggleAttribute\('hidden'/.test(js)) css.unshift('[hidden] { display: none !important; }'); let out = css.join('\n');
   /* what the page gives every demo for free, scoped to this demo so it cannot touch the page it is pasted into */
-  const S = [...st.classList].find(c => /^s-/.test(c));
-  const base = S ? `/* base styles the site gives every demo (scoped to this demo) */\n.${S}, .${S} *, .${S} *::before, .${S} *::after { box-sizing: border-box; }\n.${S} { position: relative; height: 290px; border-bottom: 1px solid transparent; overflow: hidden auto; overflow-wrap: break-word; font: 15px/1.55 system-ui, sans-serif; color: #1f2430; color-scheme: light; }\n.${S} button { font: inherit; cursor: pointer; }\n` : '';
+  const S = stageClass(st);
+  /* the styles that a page gives to plain tags must not change the demo: put them back to what the browser gives. :where keeps this weaker than the demo's own rules */
+  const tags = RESET.filter(t => new RegExp('<' + t + '[\\s>]').test(html + js));
+  const base = S ? `${tags.length ? `/* the tag styles of your page do not change this demo */\n.${S} :where(${tags.join(', ')}) { all: revert; }\n` : ''}/* base styles the site gives every demo (scoped to this demo) */\n.${S}, .${S} *, .${S} *::before, .${S} *::after { box-sizing: border-box; }\n.${S} { position: relative; height: 290px; border-bottom: 1px solid transparent; overflow: hidden auto; overflow-wrap: break-word; font: 15px/1.55 system-ui, sans-serif; color: #1f2430; color-scheme: light; }\n.${S} button { font: inherit; cursor: pointer; }\n` : '';
   const used = Object.keys(TOKENS).filter(k => new RegExp('var\\(--' + k + '\\b').test(out + html));
   const tokenLine = used.length ? ':root { ' + used.map(k => '--' + k + ': ' + TOKENS[k] + ';').join(' ') + ' }\n' : '';
   const fonts = FONTS.filter(f => (tokenLine + out).includes(f));   /* includes the fonts that arrive through tokens such as --display */

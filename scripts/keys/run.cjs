@@ -35,13 +35,13 @@ async function runLine(d, x, hold) {
 async function serve(base) { const TYPE = { '.html': 'text/html; charset=utf-8', '.png': 'image/png', '.css': 'text/css', '.js': 'text/javascript', '.svg': 'image/svg+xml' };
   const s = http.createServer((q, r) => { let f = path.join(base, decodeURIComponent(q.url.split('?')[0])); if (fs.existsSync(f) && fs.statSync(f).isDirectory()) f = path.join(f, 'index.html'); if (!path.resolve(f).startsWith(path.resolve(base)) || !fs.existsSync(f)) { r.writeHead(404); return r.end(); } r.writeHead(200, { 'Content-Type': TYPE[path.extname(f)] || 'application/octet-stream' }); r.end(fs.readFileSync(f)); });
   await new Promise(ok => s.listen(0, '127.0.0.1', ok)); return s; }
-/* fonts and statistics are not part of the test; the drag and drop demo loads its library from cdnjs, as the copied code does */
-const quiet = ctx => ctx.route(u => !/^(127\.0\.0\.1|cdnjs\.cloudflare\.com)$/.test(u.hostname) || u.pathname.startsWith('/_vercel'), r => r.abort());
+/* fonts and statistics are not part of the test */
+const quiet = ctx => ctx.route(u => u.hostname !== '127.0.0.1' || u.pathname.startsWith('/_vercel'), r => r.abort());
 async function launch() { const b = await pw().chromium.launch(process.env.CHROMIUM_PATH ? { executablePath: process.env.CHROMIUM_PATH } : {}); return b; }
 
 async function runPattern(ctx, origin, id) {
   const page = await ctx.newPage(), errs = []; page.on('pageerror', e => errs.push(e.message)); const out = [];
-  try { await page.goto(`${origin}/patterns/${id}/`); await page.waitForTimeout(300); if (id === 'dragdrop' || id === 'kanban') await page.waitForFunction(() => window.Sortable, null, { timeout: 15000 }); const d = driver(page, '.k-demo');
+  try { await page.goto(`${origin}/patterns/${id}/`); await page.waitForTimeout(300); const d = driver(page, '.k-demo');
     for (const x of linesOf(id)) out.push({ ...x, why: await runLine(d, x) }); } finally { await page.close(); }
   errs.forEach(e => out.push({ kind: 'page', l: { id: 'script error', keys: [], rule: 'guide' }, why: e })); return out;
 }

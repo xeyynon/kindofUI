@@ -15,19 +15,20 @@ on('#g12-btn', 'click', e => { const c = $('#g12-cols'); c.hidden = !c.hidden; e
 })();
 
 // kanban
-if (Srt) $$('.s-kb .cards').forEach(el => new Srt(el, { group: 'kb', animation: 150, onSort: kbCount }));
 // the same moves without a drag: Up and Down move a card in its column, Left and Right move it to the column beside it; or press a card, then press the new place (WCAG 2.5.7)
-if ($('.s-kb')) { const kb = $('.s-kb'), say = $('#kb-say'), cols = $$('.cards', kb), name = c => c.firstChild.textContent.trim(); let up = null;
+(() => { const kb = $('.s-kb'); if (!kb) return; const say = $('#kb-say'), cols = $$('.cards', kb), name = c => c.firstChild.textContent.trim(); let up = null;
   const pick = c => { if (up) { up.classList.remove('up'); up.setAttribute('aria-pressed', 'false'); } up = c; if (c) { c.classList.add('up'); c.setAttribute('aria-pressed', 'true'); say.textContent = name(c) + ' picked up. Choose the new place.'; } };
-  /* put card c in a list, before another card or at the end */
-  const put = (c, list, next) => { list.insertBefore(c, next); kbCount(); c.focus(); say.textContent = `${name(c)} moved to ${list.previousElementSibling.firstChild.textContent.trim()}, position ${[...list.children].indexOf(c) + 1} of ${list.children.length}`; };
+  /* put a card in a list, before another card or at the end, and say its new place */
+  const tell = c => { const list = c.parentNode; kbCount(); say.textContent = `${name(c)} moved to ${list.previousElementSibling.firstChild.textContent.trim()}, position ${[...list.children].indexOf(c) + 1} of ${list.children.length}`; };
+  const put = (c, list, next) => { list.insertBefore(c, next); c.focus(); tell(c); };
+  dragItems(kb, { item: '.kc', list: '.cards', began: () => pick(null), ended: tell });
   kb.addEventListener('click', e => { const c = e.target.closest('.kc'), col = e.target.closest('.col'); if (!up) { if (c) pick(c); return; } if (!col) return; const m = up; pick(null); if (c === m) return;
     const list = $('.cards', col), L = [...list.children]; put(m, list, !c ? null : L.includes(m) && L.indexOf(m) < L.indexOf(c) ? c.nextElementSibling : c); });
   kb.addEventListener('keydown', e => { const c = e.target.closest('.kc'); if (!c) return; const list = c.parentNode, i = [...list.children].indexOf(c), k = cols.indexOf(list), side = { ArrowLeft: cols[k - 1], ArrowRight: cols[k + 1] }[e.key];
     if (e.key === 'Escape') { if (!up) return; e.stopPropagation(); pick(null); say.textContent = 'Nothing moved.'; } else if (e.key === 'Enter' || e.key === ' ') { if (!e.repeat) c.click(); } else if (!/^Arrow/.test(e.key)) return;
     else if (side) put(c, side, side.children[i] || null); else if (e.key === 'ArrowUp' && i) put(c, list, list.children[i - 1]); else if (e.key === 'ArrowDown' && c.nextElementSibling) put(c, list, list.children[i + 2] || null);
     e.preventDefault(); });
-  kb.addEventListener('start', () => pick(null)); }   // SortableJS sends "start" when a drag starts
+})();
 
 // carousel
 (() => { const tr = $('#car-tr'), d = $('#car-d'); if (!tr) return; const n = tr.children.length;
