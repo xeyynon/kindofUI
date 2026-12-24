@@ -1,0 +1,5 @@
+@root { .s-ai: gone; }
+.kui-streaming { background: drop; padding: drop; }
+@media (prefers-reduced-motion:reduce) {
+  .kui-streaming .crt { animation: none; }
+}

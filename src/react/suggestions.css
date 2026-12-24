@@ -1,0 +1,7 @@
+@root { .s-ai: gone; }
+.kui-suggestions { background: drop; padding: drop; }
+.kui-suggestions >:first-child { margin-top: 0; }
+.kui-suggestions .inp button { cursor: pointer; }
+@media (prefers-reduced-motion:reduce) {
+  .kui-suggestions .gr2 button { transition: none; }
+}

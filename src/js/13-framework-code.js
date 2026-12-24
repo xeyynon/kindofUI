@@ -3,7 +3,7 @@
 const FW = {
   names: ['HTML', 'React', 'Vue'],
   /* the cards with a real React component: the files in src/react/ */
-  native: 'accordion aifeedback aisteps auth autocomplete avatar backbutton backtotop badge button carousel chat checkbox cmdk collab crumbs datatable datepicker debounce delayspin disclosure dock doublesubmit dropdown empty errors errsummary fab facets fatfooter fileupload formlayout hamburger image infinite inlinestatus lastknown lazyload link list loaders mega micro modal modelpicker navrail notifications numstep optimistic password promptbox pulltorefresh radio rangeslider ratings scrim searchfirst select settings sidebar skeleton splitbtn stepper stickynav swipe switch tabbar tabs tagchip taginput textarea textinput toc toolbar tooltip tour treeview validation wheelpick'.split(' '),
+  native: 'accordion aicontext aifeedback aimemory aisteps auth autocomplete avatar backbutton backtotop badge button carousel chat chathistory checkbox cmdk collab compareanswers crumbs datatable datepicker debounce delayspin disclosure dock doublesubmit dropdown editbranch empty errors errsummary fab facets fatfooter fileupload formlayout hamburger image infinite inlinestatus lastknown lazyload link list loaders mega micro modal modelpicker navrail notifications numstep optimistic password promptbox pulltorefresh radio rangeslider ratings regenerate scrim searchfirst select settings sidebar sidedoc skeleton splitbtn stepper stickynav streaming suggestions swipe switch tabbar tabs tagchip taginput textarea textinput toc toolbar toolcall tooltip tour treeview validation wheelpick'.split(' '),
   tag: id => 'kui-' + id,
   target: id => 'src/kindofui/' + id + '.js',
   command: id => 'npx shadcn add https://kindofui.vercel.app/r/' + id + '.json',

@@ -1,7 +1,7 @@
 .kui-crumbs { background: drop; padding: drop; display: block; grid-template-columns: drop; gap: drop; align-content: drop; color: #666; }
 .kui-crumbs nav { display: drop; flex-wrap: drop; gap: drop; align-items: drop; color: drop; }
-.kui-crumbs nav a { color: drop; text-decoration: drop; min-width: drop; overflow-wrap: drop; }
-.kui-crumbs nav span { min-width: drop; overflow-wrap: drop; }
+.kui-crumbs nav a, .kui-crumbs nav span { min-width: drop; overflow-wrap: drop; }
+.kui-crumbs nav a { color: drop; text-decoration: drop; }
 .kui-crumbs nav a:hover { text-decoration: drop; }
 .kui-crumbs ol { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; margin: 0; padding: 0; list-style: none; }
 .kui-crumbs li { min-width: 0; overflow-wrap: anywhere; }
