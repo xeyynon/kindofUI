@@ -20,6 +20,14 @@ tabs stickynav Tabs or a navigation bar?
 treeview accordion Tree view or accordion?
 disclosure accordion Show more or accordion?
 fab button Floating action button or normal button?
+carousel cards Carousel or grid of cards?
+carousel shelf Carousel or horizontal scroll row?
+masonry cards Masonry or card grid?
+bento cards Bento grid or card grid?
+listdetail datatable List and detail, or table?
+kanban datatable Kanban board or table?
+pricing datatable Pricing cards or comparison table?
+parallax scrolly Parallax or scrollytelling?
 `;
   if (!/^http/.test(location.protocol)) return;
   const all = GUIDE_PAGES.trim().split(/\r?\n/).map(l => { const [a, b, ...t] = l.split(' '); return { a, b, t: t.join(' ') }; });
