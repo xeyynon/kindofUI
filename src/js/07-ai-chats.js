@@ -54,3 +54,98 @@
   draw();
 })();
 
+// how sure: a word and a next step for each value; Save goes to the value that nobody checked
+(() => { const s = $('.s-aisu'); if (!s) return; const n = $('#su-t', s), w = $('#su-t1', s), wy = $('.wy', s), yes = $('.yes', s), st = $('.st', s); let ok = false;
+  const say = (t, bad) => { st.textContent = t; st.classList.toggle('err', !!bad); };
+  const mark = (t, c, why) => { w.textContent = t; w.className = n.className = c; wy.textContent = why; yes.hidden = c !== 'ck'; ok = !c; };
+  const seen = () => mark('Checked by you', '', '');
+  const ask = () => { n.value = '₹1,640'; mark('Check this', 'ck', 'The 6 is faint. It can be an 8. Compare it with the paper.'); };
+  n.addEventListener('input', () => { if (/\d/.test(n.value)) seen(); else mark('Cannot read', 'err', 'Type the total from the paper.'); });
+  yes.addEventListener('click', () => { seen(); say('Thank you. You can save now.'); $('.p', s).focus({ preventScroll: true }); });
+  $('form', s).addEventListener('submit', e => { e.preventDefault(); if (ok) say('Saved. The total is ' + n.value.trim() + '.'); else { say(n.value ? 'Not saved. Check the total first.' : 'Not saved. Type the total first.', true); n.focus({ preventScroll: true }); } });
+  $('.fail', s).addEventListener('click', () => { n.value = ''; mark('Cannot read', 'err', 'The paper is folded over the total. Type it from the paper.'); say('One value is missing. The AI did not guess it.', true); });
+  ask();
+})();
+
+// tool call: one line in the chat; it opens to what was sent and what came back; no answer means no guess
+(() => { const s = $('.s-aitc'); if (!s) return; const tg = $('.tg', s), dl = $('dl', s), bk = $('.bk', s), tx = $('.tx', s), go = $('.go', s), st = $('.vh', s); let tm;
+  const line = (t, bad) => { $('span', tg).textContent = t; tg.classList.toggle('err', !!bad); };
+  const end = bad => { line(bad ? 'Parcel tracker: no answer in 10 seconds' : 'Looked up parcel KB-2071', bad); bk.textContent = bad ? 'nothing' : '{ "place": "Nagpur", "due": "Friday" }';
+    tx.textContent = bad ? 'I cannot see your parcel now, so I do not know the day. The tracker did not answer.' : 'It is in Nagpur now. It comes on Friday.'; go.textContent = bad ? 'Try again' : 'Ask again'; };
+  const run = bad => { clearTimeout(tm); line('Looking up parcel KB-2071'); bk.textContent = 'waiting'; tx.textContent = ''; st.textContent = 'Looking up the parcel'; tm = setTimeout(() => { end(bad); st.textContent = tx.textContent; }, 900); };
+  tg.addEventListener('click', () => { dl.hidden = !dl.hidden; tg.setAttribute('aria-expanded', !dl.hidden); });
+  go.addEventListener('click', () => run(false)); $('.fail', s).addEventListener('click', () => run(true)); end(false);
+})();
+
+// activity log: Undo for each line; it stops when a person changed the same thing later
+(() => { const s = $('.s-aiun'); if (!s) return; const ul = $('ul', s), er = $('.er', s), st = $('.st', s);
+  const L = [['Moved 14 newsletters to Archive', '9:12', 1], ['Moved the review from 2 PM to 3 PM', '9:20', 1], ['Sent the agenda to 5 people', '9:40', 0]];
+  L.forEach(([t, at, can]) => { const li = document.createElement('li'); li.innerHTML = '<span><span class="tx"></span><span class="sm"></span></span>' + (can ? '<button type="button" class="b"></button>' : '<em>Cannot undo</em>'); $('.tx', li).textContent = t; $('.sm', li).textContent = at; ul.append(li); });
+  const li = $$('li', ul), b = $$('li .b', s), pick = $$('.er .b', s); let both = false;
+  const set = (i, un) => { li[i].classList.toggle('un', un); b[i].textContent = un ? 'Redo' : 'Undo'; b[i].setAttribute('aria-label', (un ? 'Redo: ' : 'Undo: ') + L[i][0]); };
+  const ask = () => { er.hidden = false; st.textContent = ''; pick[0].focus({ preventScroll: true }); };
+  b.forEach((x, i) => { set(i, false); x.addEventListener('click', () => { if (i && both) return ask(); const un = !li[i].classList.contains('un'); set(i, un); st.textContent = un ? ['Undone. The 14 newsletters are in the inbox again.', 'Undone. The review is at 2 PM again.'][i] : ['Done again. The 14 newsletters are in Archive.', 'Done again. The review is at 3 PM.'][i]; }); });
+  const end = (un, t) => { both = false; er.hidden = true; set(1, un); $('.sm', li[1]).textContent = un ? '9:20' : '9:20, then Asha: 4 PM'; st.textContent = t; b[1].focus({ preventScroll: true }); };
+  pick[0].addEventListener('click', () => { end(false, 'Kept. The review stays at 4 PM.'); both = true; }); pick[1].addEventListener('click', () => end(true, 'Undone. The review is at 2 PM. Asha gets a message.'));
+  $('.fail', s).addEventListener('click', () => { both = true; set(1, false); $('.sm', li[1]).textContent = '9:20, then Asha: 4 PM'; ask(); });
+})();
+
+// document beside the chat: both can write; a change that touches a person's words is shown and can go back
+(() => { const s = $('.s-aidc'); if (!s) return; const t = $('textarea', s), me = $('.me', s), un = $('.un', s), er = $('.er', s), pick = $$('.er .b', s), sh = $('.sh', s), wh = $('.wh', s), V = [];
+  const T = 'There is no water on Saturday from 10 AM to 2 PM. We clean the tank. Please store water on Friday.', CUT = ' We clean the tank.', ASK = '\n\nQuestions? Ask at the office in block A.';
+  const ask = v => { er.hidden = !v; sh.hidden = wh.hidden = v; s.classList.toggle('ask', v); }, put = (v, m) => { V.push(t.value); t.value = v; un.disabled = false; me.textContent = m; ask(false); };
+  sh.addEventListener('click', () => { if (t.value.includes(CUT)) put(t.value.replace(CUT, ''), 'I removed one sentence. Your words did not change.'); else me.textContent = 'I found nothing to cut. The document did not change.'; });
+  wh.addEventListener('click', () => { if (t.value.includes(ASK)) me.textContent = 'The last line says it already.'; else put(t.value + ASK, 'I added one line at the end.'); });
+  un.addEventListener('click', () => { t.value = V.pop(); ask(false); me.textContent = 'My last change is gone.'; un.disabled = !V.length; if (un.disabled) t.focus({ preventScroll: true }); });
+  $('.fail', s).addEventListener('click', () => { t.value = T.replace('10 AM', '11 AM'); V.length = 0; put(T.replace(CUT, ''), 'I made it shorter, and I changed 11 AM to 10 AM.'); ask(true); });
+  pick[0].addEventListener('click', () => { put(t.value.replace('10 AM', '11 AM'), 'Your 11 AM is back. The rest stays shorter.'); t.focus({ preventScroll: true }); });
+  pick[1].addEventListener('click', () => { ask(false); me.textContent = 'The notice says 10 AM.'; t.focus({ preventScroll: true }); });
+  t.value = T;
+})();
+
+// edit an earlier message: each version keeps its own replies
+(() => { const s = $('.s-aieb'); if (!s) return; const q = $('.q', s), f = $('form', s), t = $('textarea', s), tl = $('.tl', s), ed = $('.ed', s), vs = $('.vs', s), pv = $('.pv', s), nx = $('.nx', s), lg = $('.lg', s), er = $('.er', s), pick = $$('.er .b', s), st = $('.st', s);
+  const V = [['Plan a day in Mysuru', 'The palace at 10 AM, then the market. See the sunset from Chamundi Hill.', 'And lunch?', 'Eat a dosa near the market at 1 PM.']]; let k = 0, lost = false;
+  const answer = x => /child|kid|son|daughter/i.test(x) ? 'The zoo at 9 AM, when it is cool. Then lunch, and the palace garden at 4 PM.' : 'The market at 9 AM, then the palace. Keep the afternoon free.';
+  const draw = m => { const v = V[k]; q.textContent = v[0]; lg.textContent = ''; v.slice(1).forEach((x, i) => { const p = document.createElement('p'); if (i % 2) p.className = 'q'; p.textContent = x; lg.append(p); });
+    vs.hidden = V.length < 2; $('.n', s).textContent = k + 1 + ' of ' + V.length; pv.disabled = !k; nx.disabled = k === V.length - 1; er.hidden = !!v[1]; f.hidden = true; q.hidden = tl.hidden = false; st.classList.toggle('err', !v[1]); st.textContent = m || (v[1] ? 'Version ' + (k + 1) + ' of ' + V.length : 'The new question got no answer. Version 1 and its replies are still here.'); };
+  const send = x => { V.push([x].concat(lost ? [] : answer(x))); k = V.length - 1; lost = false; draw(V[k][1] ? 'This is version ' + (k + 1) + '. The version before keeps its replies.' : ''); };
+  ed.addEventListener('click', () => { t.value = V[k][0]; f.hidden = false; q.hidden = tl.hidden = true; st.textContent = ''; t.focus({ preventScroll: true }); });
+  const shut = () => { draw('Nothing changed.'); ed.focus({ preventScroll: true }); };
+  $('.no', s).addEventListener('click', shut); t.addEventListener('keydown', e => { if (e.key === 'Escape') { e.preventDefault(); e.stopPropagation(); shut(); } else if (e.key === 'Enter' && !e.shiftKey) { e.preventDefault(); f.requestSubmit(); } });
+  f.addEventListener('submit', e => { e.preventDefault(); const x = t.value.trim(); if (!x || x === V[k][0]) return shut(); send(x); ed.focus({ preventScroll: true }); });
+  const go = d => { k += d; draw(); const b = d < 0 ? pv : nx; if (b.disabled) (d < 0 ? nx : pv).focus({ preventScroll: true }); };
+  pv.addEventListener('click', () => go(-1)); nx.addEventListener('click', () => go(1));
+  pick[0].addEventListener('click', () => { V[k][1] = answer(V[k][0]); draw('The answer is here now.'); ed.focus({ preventScroll: true }); }); pick[1].addEventListener('click', () => { k = 0; draw(); ed.focus({ preventScroll: true }); });
+  $('.fail', s).addEventListener('click', () => { V.length = 1; lost = true; send('Plan a day in Mysuru with two children'); });
+  draw(' ');
+})();
+
+// hand over: what the person gets, the place in the line, and a way on when nobody is free
+(() => { const s = $('.s-aiho'); if (!s) return; const pn = $('.pn', s), an = $('.an', s), st = $('.st', s), go = $('.go', s), ml = $('.ml', s), no = $('.no', s), T = an.textContent; let tm;
+  const say = (t, bad) => { st.textContent = t; st.classList.toggle('err', !!bad); };
+  const show = (a, b, c) => { const h = [go, ml, no].includes(document.activeElement); go.hidden = !a; go.textContent = a || ''; ml.hidden = !b; no.hidden = !c; if (h && document.activeElement !== document.body && !document.activeElement.checkVisibility()) [go, ml, no].find(x => !x.hidden).focus({ preventScroll: true }); };
+  const reset = m => { clearTimeout(tm); an.textContent = T; pn.hidden = false; show('Talk to a person'); say(m || ''); };
+  const wait = () => { show('', false, true); say('You are number 2 in the line. About 3 minutes.'); tm = setTimeout(() => { say('You are next.'); tm = setTimeout(() => { pn.hidden = true; show('Start again'); an.textContent = 'Meera, support team: Hello, I have your chat and the order. I send the second ₹899 back today.'; say('Meera joined. The assistant does not write now.'); }, 1100); }, 1100); };
+  go.addEventListener('click', () => go.textContent === 'Talk to a person' ? wait() : reset());
+  no.addEventListener('click', () => reset('You left the line. The chat is still here.'));
+  ml.addEventListener('click', () => { pn.hidden = true; show('Start again'); an.textContent = 'The support team answers by email before 10 AM tomorrow. It has your chat and the order.'; say('Your request is saved.'); });
+  $('.fail', s).addEventListener('click', () => { reset(); show('', true, false); say('Nobody is free now. The team is back tomorrow at 9 AM.', true); });
+})();
+
+// suggested changes: one choice at a time; a changed fact gets a warning and stays out of Accept all
+(() => { const s = $('.s-aise'); if (!s) return; const tx = $('.tx', s), now = $('.now', s), ye = $('.ye', s), no = $('.no', s), al = $('.al', s), un = $('.un', s); let P, H;
+  const W = [['Children are required to bring', 'Please bring', 'Simpler words'], ['a lunch and also some water', 'lunch and water', 'Shorter'], ['in the event that', 'if', 'Simpler words']], FACT = ['8:30', '9:30', 'This changes a fact'];
+  const T = f => ['The bus leaves at ', f ? FACT : '8:30', ' on Friday. ', W[0], ' ', W[1], '. Call the office ', W[2], ' your child is ill.'];
+  const open = () => P.filter(x => Array.isArray(x) && x[3] === undefined);
+  const draw = () => { const o = open(), all = P.filter(Array.isArray), c = o[0], i = all.indexOf(c); tx.textContent = '';
+    P.forEach(x => { if (!Array.isArray(x)) return tx.append(x); if (x[3] !== undefined) return tx.append(x[x[3]]); const d = document.createElement('del'), n = document.createElement('ins'); d.textContent = x[0]; n.textContent = x[1]; d.className = n.className = x === c ? 'cur' : ''; tx.append(d, ' ', n); });
+    now.classList.toggle('err', !!c && c[2] === FACT[2]); const kept = all.filter(x => x[3] === 1).length;
+    now.textContent = c ? 'Change ' + (i + 1) + ' of ' + all.length + ': ' + c[2] + '. Replace "' + c[0] + '" with "' + c[1] + '".' : 'All changes are done: ' + kept + ' accepted, ' + (all.length - kept) + ' rejected.';
+    const a = document.activeElement; ye.hidden = no.hidden = !c; al.hidden = o.filter(x => x[2] !== FACT[2]).length < 2; un.hidden = !H.length; if ([ye, no, al, un].includes(a) && a.hidden) (c ? ye : un).focus({ preventScroll: true }); };
+  const set = (L, v) => { H.push(L); L.forEach(x => { x[3] = v; }); draw(); }, start = f => { P = T(f).map(x => Array.isArray(x) ? x.slice() : x); H = []; draw(); };
+  ye.addEventListener('click', () => set(open().slice(0, 1), 1)); no.addEventListener('click', () => set(open().slice(0, 1), 0)); al.addEventListener('click', () => set(open().filter(x => x[2] !== FACT[2]), 1));
+  un.addEventListener('click', () => { H.pop().forEach(x => { x.length = 3; }); draw(); });
+  $('.fail', s).addEventListener('click', () => start(true)); start(false);
+})();
+

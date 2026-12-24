@@ -12,6 +12,7 @@ module.exports = {
   notifications: [['disclosure', {}]],
   avatar: [['disclosure', {}]],
   aisteps: [['disclosure', {}]],
+  toolcall: [['disclosure', {}]],
   fab: [['disclosure', {}]],
   mega: [['disclosure-menu', {}]],
   hamburger: [['disclosure-menu', {}]],

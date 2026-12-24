@@ -1,0 +1,13 @@
+
+<article class="demo" id="toolcall">
+  <div class="stage s-aitc s-aic s-ai">
+    <p class="q">Where is my parcel?</p>
+    <button type="button" class="tg" aria-expanded="false" aria-controls="tc-d"><span></span><svg viewBox="0 0 16 16" width="12" height="12" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m4 6 4 4 4-4"/></svg></button>
+    <dl id="tc-d" hidden><dt>Tool</dt><dd>Parcel tracker, reads only</dd><dt>Sent</dt><dd><code>{ "parcel": "KB-2071" }</code></dd><dt>Came back</dt><dd><code class="bk"></code></dd></dl>
+    <p class="tx"></p>
+    <button type="button" class="b go">Ask again</button>
+    <p class="vh" role="status"></p>
+    <div class="bad"><button type="button" class="fail">Make it fail: the tool does not answer</button><span>Scripted demo</span></div>
+  </div>
+  <div class="meta"><h3>Tool call with input and result</h3><p>When the AI uses a tool, one line in the chat names the tool and its state. The line opens to show what the AI sent and what came back. If the tool does not answer, the AI says so and does not guess. Click the line to open it. Click Make it fail, then try again.</p><p class="seen"><b>Seen in:</b> Claude Code.</p></div>
+</article>

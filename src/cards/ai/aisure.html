@@ -1,0 +1,16 @@
+
+<article class="demo" id="aisure">
+  <div class="stage s-aisu s-aic s-ai">
+    <b>From the photo of your receipt</b>
+    <form>
+      <label for="su-s">Shop</label><input id="su-s" value="Anand Stores" autocomplete="off" aria-describedby="su-s1"><span id="su-s1">Sure</span>
+      <label for="su-d">Date</label><input id="su-d" value="14 Nov" autocomplete="off" aria-describedby="su-d1"><span id="su-d1">Sure</span>
+      <label for="su-t">Total</label><input id="su-t" autocomplete="off" aria-describedby="su-t1 su-w"><span id="su-t1"></span>
+      <p class="wy" id="su-w"></p>
+      <div class="row"><button type="button" class="b yes">The total is right</button><button class="b p">Save</button></div>
+    </form>
+    <p class="st" role="status"></p>
+    <div class="bad"><button type="button" class="fail">Make it fail: a value it cannot read</button><span>Scripted demo</span></div>
+  </div>
+  <div class="meta"><h3>How sure the AI is</h3><p>The AI read a receipt and filled in a form. A word next to each value says how sure it is: Sure, Check this or Cannot read. A short line says why, and what to do next. People can save only after they look at the value that is not sure. Click Save to see it. Click Make it fail to hide the total, then type 1,840.</p><p class="seen"><b>Based on:</b> <a href="https://pair.withgoogle.com/chapter/explainability-trust/" target="_blank" rel="noopener">People + AI Guidebook</a>. It also warns that people can misread such a display, so test yours.</p></div>
+</article>

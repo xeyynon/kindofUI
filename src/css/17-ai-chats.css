@@ -34,3 +34,59 @@
 .s-aicm .two .b{justify-self:start}
 .s-aicm .st{min-height:0}
 
+.s-aisu form{display:grid;grid-template-columns:40px minmax(0,1fr) auto;gap:7px 9px;align-items:center}
+.s-aisu form span{font-size:12px;color:#23663b}
+.s-aisu form span.ck{color:#8a4b00;font-weight:600}
+.s-aisu form span.err{font-weight:600;color:#b42318}
+.s-aisu input.ck{border-color:#8a4b00}
+.s-aisu input.err{border-color:#b42318;color:#1f2430}
+.s-aisu .wy{grid-column:2/-1;min-height:38px;font-size:12px;color:#475063}
+.s-aisu .row{grid-column:1/-1}
+
+.s-aitc .tg{justify-self:start;display:flex;align-items:center;gap:6px;min-height:28px;padding:0;border:0;background:none;color:#475063;font:500 13px var(--body);text-align:left}
+.s-aitc .tg[aria-expanded="true"] svg{transform:rotate(180deg)}
+.s-aitc .tg.err{color:#b42318}
+.s-aitc dl{margin:0;padding:9px 11px;border:1px solid #d6dae1;border-radius:8px;display:grid;grid-template-columns:68px minmax(0,1fr);gap:4px 8px;font-size:12px}
+.s-aitc dt{color:#5b6475}
+.s-aitc dd{margin:0}
+.s-aitc code{font:11.5px/1.5 var(--mono);overflow-wrap:anywhere}
+.s-aitc .tx{font-size:14px}
+.s-aitc .go{justify-self:start}
+
+.s-aiun li{display:flex;align-items:center;gap:8px;min-height:44px;border-top:1px solid #e9ecf1}
+.s-aiun li>span{flex:1;min-width:0;line-height:1.35}
+.s-aiun li .sm{display:block}
+.s-aiun li.un .tx{color:#5b6475;text-decoration:line-through}
+.s-aiun li>em{font-style:normal;font-size:12px;color:#5b6475}
+.s-aiun .er p{margin-bottom:6px;color:#b42318}
+
+.s-aidc{grid-template-columns:minmax(0,2fr) minmax(0,3fr);gap:8px 12px}
+.s-aidc .ch{display:grid;gap:8px;align-content:start;justify-items:start}
+.s-aidc .b{white-space:normal;text-align:left}
+.s-aidc .hd{min-height:30px;margin-bottom:6px;font-weight:600}
+.s-aidc textarea{height:176px;padding:8px 10px;resize:none;font:12.5px/1.5 var(--body)}
+.s-aidc.ask textarea{height:102px}
+.s-aidc .er{grid-column:1/-1}
+.s-aidc .er p{margin-bottom:6px;color:#b42318}
+
+.s-aieb .u{display:grid;gap:4px;justify-items:end}
+.s-aieb form{width:100%;display:grid;gap:6px;justify-items:end}
+.s-aieb textarea{height:58px;padding:7px 10px;resize:none;line-height:1.45}
+.s-aieb .tl,.s-aieb .vs{display:flex;align-items:center;gap:2px;color:#475063}
+.s-aieb .tl .ed{border-color:transparent;text-decoration:underline;text-underline-offset:3px;text-decoration-color:#a3aab8}
+.s-aieb .vs button{width:28px;height:28px;display:grid;place-items:center;border:0;border-radius:6px;background:none;color:#1f2430}
+.s-aieb .vs button:disabled{color:#a3aab8;cursor:default}
+.s-aieb .lg{display:grid;gap:8px;font-size:14px}
+.s-aieb .lg .q{font-size:13px}
+
+.s-aiho .an{font-size:14px}
+.s-aiho .pn{padding:9px 12px;border:1px solid #d6dae1;border-radius:9px}
+.s-aiho .pn li{color:#3c4454}
+
+.s-aise .tx{font-size:14px;line-height:1.75}
+.s-aise del{color:#5b6475}
+.s-aise ins{text-underline-offset:3px;font-weight:600}
+.s-aise .cur{background:#e6e9f0}
+.s-aise .now{min-height:40px;color:#3c4454}
+.s-aise .now.err{color:#b42318}
+
