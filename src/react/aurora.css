@@ -1,0 +1,6 @@
+@root { h4: as .ti; }
+.kui-aurora { min-height: 290px; }
+.kui-aurora .in { padding: 32px 20px; }
+.kui-aurora button { cursor: pointer; }
+.kui-aurora button:focus-visible { outline: 3px solid #8aa2ff; outline-offset: 2px; }
+@media (prefers-reduced-motion: reduce) { .kui-aurora .blob { animation: none; } }

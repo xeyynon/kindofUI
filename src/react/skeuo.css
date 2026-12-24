@@ -1,0 +1,4 @@
+@root { .pad: same; label: same; }
+.kui-skeuo { background: drop; padding: drop; display: block; gap: drop; }
+.kui-skeuo .sw:focus-visible { outline: 3px solid #fff; outline-offset: 2px; }
+@media (prefers-reduced-motion: reduce) { .kui-skeuo .sw::after { transition: none; } }

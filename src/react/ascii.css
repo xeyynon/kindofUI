@@ -1,0 +1,4 @@
+@root { pre: same; .bar3: same; }
+.kui-ascii { display: block; grid-template-columns: drop; grid-template-rows: drop; gap: drop; align-items: drop; }
+.kui-ascii.bar3 { padding: 8px 16px; white-space: pre-wrap; }
+pre.kui-ascii { padding: 16px; font: 11px/1.15 var(--mono); }

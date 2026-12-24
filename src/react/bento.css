@@ -1,0 +1,9 @@
+.kui-bento { grid-template-rows: drop; grid-auto-rows: minmax(84px,auto); }
+.kui-bento .wide { grid-column: span 2; }
+.kui-bento .tall { grid-row: span 2; }
+.kui-bento .dark { background: linear-gradient(155deg,#1d1d20,#43444b); color: #fff; }
+.kui-bento .green { background: #d9f99d; }
+.kui-bento .blue { background: #dbe7ff; }
+.kui-bento .tall big { font-size: 24px; }
+@container (max-width: 380px) { .kui-bento .tall big { font-size: 21px; } }
+@container (max-width: 300px) { .kui-bento .tall big { font-size: 18px; } }

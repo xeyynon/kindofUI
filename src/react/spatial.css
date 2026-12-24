@@ -1,0 +1,7 @@
+@root { .win: same; }
+.kui-spatial { background: drop; place-items: drop; }
+.kui-spatial::before { content: none; }
+.kui-spatial.win { width: drop; margin-left: 0; }
+.kui-spatial.win.tools { margin-left: 46px; }
+.kui-spatial .orn button { padding: 0; border: 0; border-radius: 50%; background: none; color: inherit; }
+.kui-spatial .orn button:focus-visible { outline: 2px solid #fff; outline-offset: 1px; }

@@ -1,0 +1,6 @@
+.kui-threed { background: drop; color: drop; display: block; padding: drop; width: 220px; max-width: 100%; }
+.kui-threed .cd { width: 100%; transform: rotateX(var(--rx, 14deg)) rotateY(var(--ry, -20deg)); }
+@media (prefers-reduced-motion: reduce) {
+  .kui-threed .cd { transform: rotateX(14deg) rotateY(-20deg); transition: none; }
+  .kui-threed .cd::after { background-position: 40% 0; }
+}

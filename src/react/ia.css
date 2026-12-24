@@ -1,0 +1,8 @@
+.kui-ia { padding: drop; background: drop; }
+.kui-ia ul { list-style: none; margin: 0; padding: 0; }
+.kui-ia .lv::before { left: var(--end); right: var(--end); }
+.kui-ia .br { align-content: start; min-width: 0; }
+.kui-ia .br ul { display: grid; gap: 6px; width: 100%; max-width: 90px; }
+.kui-ia .lf { display: block; box-sizing: border-box; color: inherit; text-decoration: none; overflow-wrap: anywhere; }
+.kui-ia .nd { color: #fff; text-decoration: none; }
+.kui-ia a:hover { text-decoration: underline; }

@@ -1,0 +1,6 @@
+.kui-fullscreen { height: 290px; overflow: hidden; }
+.kui-fullscreen .scr:focus-visible { outline: 2px solid #fff; outline-offset: -4px; }
+.kui-fullscreen .dots button:focus-visible { outline: 2px solid #fff; outline-offset: 3px; }
+@media (prefers-reduced-motion: reduce) {
+  .kui-fullscreen .dots button { transition: none; }
+}

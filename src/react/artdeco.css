@@ -1,0 +1,4 @@
+@root { h4: as .ti; }
+.kui-artdeco { min-height: 290px; padding: 30px 20px; }
+.kui-artdeco .box button { cursor: pointer; }
+.kui-artdeco button:focus-visible { outline: 3px solid #8aa2ff; outline-offset: 2px; }

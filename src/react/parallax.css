@@ -1,0 +1,8 @@
+.kui-parallax { height: 290px; overflow: hidden; }
+.kui-parallax .pin { height: 100%; }
+.kui-parallax .ly { top: 0; height: 100%; transform: translateY(calc(var(--y, 0px) * var(--speed))); }
+.kui-parallax .ly > svg { position: absolute; left: 0; bottom: 0; width: 100%; height: 200px; }
+.kui-parallax .tx { height: auto; }
+@media (prefers-reduced-motion: reduce) {
+  .kui-parallax .ly { transform: none; }
+}

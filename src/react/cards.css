@@ -1,0 +1,3 @@
+.kui-cards { list-style: none; margin: 0; padding: 0; }
+.kui-cards .im { max-height: drop; }
+.kui-cards .im > * { display: block; width: 100%; height: 100%; object-fit: cover; }

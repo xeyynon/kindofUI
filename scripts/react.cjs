@@ -5,13 +5,15 @@
 //                               changes only the properties that it names; "padding: drop" takes a property away.
 //                               "@root { .row: gone; .b1: same; }" is for a component that is one element: a leading .row goes from the selectors, and .b1 stands on
 //                               the component itself (".kui-button.b1" and not ".kui-button .b1").
+//                               A tag works too: with "button: same;" the rule is for "button.kui-neobrutal".
+//                               "h4: as .ti;" gives the look of the card's h4 to the class .ti, so a title can have the right heading level.
 // The rest of the CSS comes from the card itself, so a colour or a size that changes on the card also changes here.
 // src/react/checked.json holds a hash of the card's HTML and JavaScript for each component. When a card changes, the build stops
 // until the component was compared with the card and its keys were pressed again:  node scripts/react.cjs --checked <id>
 const fs = require('fs'), path = require('path'), crypto = require('crypto');
 const ROOT = path.join(__dirname, '..'), DIR = path.join(ROOT, 'src/react'), SITE = 'https://kindofui.vercel.app', LIST = path.join(DIR, 'checked.json');
 const read = f => fs.readFileSync(path.join(DIR, f), 'utf8').replace(/\r\n/g, '\n').trimEnd() + '\n';
-const ids = () => fs.readdirSync(DIR).filter(f => /^[a-z]+\.tsx$/.test(f)).map(f => f.slice(0, -4)).sort();
+const ids = () => fs.readdirSync(DIR).filter(f => /^[a-z0-9]+\.tsx$/.test(f)).map(f => f.slice(0, -4)).sort();
 const hash = p => crypto.createHash('sha256').update(p.code.html + '\n' + p.code.js).digest('hex').slice(0, 10);
 const checked = () => fs.existsSync(LIST) ? JSON.parse(fs.readFileSync(LIST, 'utf8')) : {};
 
@@ -32,14 +34,14 @@ const decls = b => { const out = []; let d = 0, c = ''; for (const x of b) { if 
 
 function styles(p, tsx, use) {
   const root = '.kui-' + p.id, own = (p.code.html.match(/class="stage ([^"]*)"/) || [])[1].split(' ').find(c => /^s-/.test(c));
-  const extra = fs.existsSync(path.join(DIR, p.id + '.css')) ? rules(read(p.id + '.css')) : [], at0 = extra.findIndex(x => x.head === '@root'), place = at0 < 0 ? [] : decls(extra.splice(at0, 1)[0].body).map(d => [d.slice(0, d.lastIndexOf(':')).trim(), /gone$/.test(d)]);
-  const lift = s => { for (let i = 0; i < 5; i++) { if (!s.startsWith(root + ' ')) return s; const rest = s.slice(root.length + 1), k = place.find(([n]) => rest.startsWith(n) && !/^[\w-]/.test(rest.slice(n.length))); if (!k) return s; s = root + (k[1] ? rest.slice(k[0].length) : rest); } return s; };
+  const extra = fs.existsSync(path.join(DIR, p.id + '.css')) ? rules(read(p.id + '.css')) : [], at0 = extra.findIndex(x => x.head === '@root'), roots = at0 < 0 ? [] : decls(extra.splice(at0, 1)[0].body), swap = roots.map(d => /^([a-z]\w*):\s*as (\.[\w-]+)$/.exec(d)).filter(Boolean), place = roots.filter(d => !/:\s*as /.test(d)).map(d => [d.slice(0, d.lastIndexOf(':')).trim(), /gone$/.test(d)]);
+  const lift = s => { for (let i = 0; i < 5; i++) { if (!s.startsWith(root + ' ')) return s; const rest = s.slice(root.length + 1), k = place.find(([n]) => rest.startsWith(n) && !/^[\w-]/.test(rest.slice(n.length))); if (!k) return s; if (!k[1] && /^[a-z]/.test(k[0])) return k[0] + root + rest.slice(k[0].length); s = root + (k[1] ? rest.slice(k[0].length) : rest); } return s; };
   /* a rule stays when the component or its example has every class and tag that its selector names */
   const code = (tsx + use).replace(/\/\*[\s\S]*?\*\//g, ''), has = n => new RegExp(`(?<![\\w-])${n}(?![\\w-])`).test(code.replace(/\/\/.*$/gm, ''));
   const used = sel => { const s = sel.replace(/:not\([^)]*\)/g, ''), base = s.replace(/\[[^\]]*\]/g, ''); return [...base.matchAll(/\.([\w-]+)/g)].every(m => '.' + m[1] === root || has(m[1])) && [...base.replace(/::?[\w-]+/g, '').replace(/\.[\w-]+/g, '').matchAll(/(?<![\w-])([a-z][a-z0-9]*)/g)].every(m => new RegExp(`<${m[1]}[\\s>/]`).test(code)); };
   const names = [...p.code.css.matchAll(/@keyframes\s+([\w-]+)/g)].map(m => m[1]);
   const anim = b => names.reduce((t, n) => t.replace(new RegExp(`(animation(?:-name)?:[^;]*?)(?<![\\w-])${n}(?![\\w-])`, 'g'), `$1kui-${p.id}-${n}`), b);
-  const inside = s => { s = s.replace(new RegExp('\\.' + own + '(?![\\w-])', 'g'), root); return s === ':root' ? root : s.startsWith(root) ? lift(s) : lift(`${root} ${s}`); };
+  const inside = s => { s = s.replace(new RegExp('\\.' + own + '(?![\\w-])', 'g'), root); for (const [, tag, name] of swap) s = s.replace(new RegExp(`(?<![\\w.-])${tag}(?![\\w-])`, 'g'), name); return s === ':root' ? root : s.startsWith(root) ? lift(s) : lift(`${root} ${s}`); };
   const map = list => list.map(r => {
     if (r.note) return r; if (r.rules) { const l = map(r.rules); return l.length ? { head: r.head, rules: l } : null; }
     const k = /^@keyframes\s+([\w-]+)/.exec(r.head); if (k) return { head: `@keyframes kui-${p.id}-${k[1]}`, body: r.body, frames: true };

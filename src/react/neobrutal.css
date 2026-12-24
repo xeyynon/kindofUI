@@ -1,0 +1,5 @@
+@root { .card: same; .tag: same; button: same; h4: as .ti; }
+.kui-neobrutal { background: drop; padding: drop; display: drop; flex-direction: drop; justify-content: drop; gap: drop; }
+button.kui-neobrutal { font: 800 15px/1.55 var(--body); }
+button.kui-neobrutal:focus-visible { outline: 3px solid #1d4ed8; outline-offset: 3px; }
+@media (prefers-reduced-motion: reduce) { button.kui-neobrutal { transition: none; } }

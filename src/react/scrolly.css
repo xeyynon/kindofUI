@@ -1,0 +1,6 @@
+.kui-scrolly { height: 290px; }
+.kui-scrolly .vis { min-width: 0; }
+.kui-scrolly .step { overflow-wrap: anywhere; }
+@media (prefers-reduced-motion: reduce) {
+  .kui-scrolly .dot, .kui-scrolly .step { transition: none; }
+}

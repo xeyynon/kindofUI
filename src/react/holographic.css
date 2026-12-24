@@ -1,0 +1,4 @@
+@root { .cd: same; }
+.kui-holographic { background: drop; place-items: drop; }
+.kui-holographic.cd { width: drop; gap: 8px; }
+@media (prefers-reduced-motion: reduce) { .kui-holographic.cd { animation: none; } }
