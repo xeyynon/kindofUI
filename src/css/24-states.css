@@ -73,6 +73,7 @@ div.state-bones i:first-child{width:52%}div.state-bones i{width:18%}
 .s-dash[data-state="No permission"] .kpi:first-child :not(:first-child){visibility:hidden}
 .s-kb .state-line,.s-tl .state-line,.s-strm .state-line,.s-cite .state-line{padding:0;background:none}
 .s-kb .state-line{grid-column:1/-1}
+.s-kb:has(>.state-line){grid-template-rows:minmax(0,1fr) auto}.s-kb:has(>.state-line) .col{grid-template-rows:auto minmax(0,1fr);min-height:0}.s-kb:has(>.state-line) .cards{overflow-y:auto;min-height:0;margin:-3px;padding:3px}
 .s-kb[data-state="Loading"] .kc{visibility:hidden;position:relative}
 .s-kb[data-state="Loading"] .kc::after{content:"";visibility:visible;position:absolute;inset:0;border-radius:6px;background:#f6f7f9}
 .s-kb[data-state="Loading"] em,.s-kb[data-state="Partial"] .col:nth-child(3) em{visibility:hidden}
