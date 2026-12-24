@@ -29,6 +29,7 @@ module.exports = {
   wheelpick: [['spinbutton', {}]],
   rangeslider: [['slider', {}]],
   radio: [['radio', {}]],
+  missingvalue: [['radio', {}]], cutlist: [['radio', {}]], tabletotal: [['radio', {}]], emptyreason: [['radio', {}]], smallbase: [['radio', {}]], estimate: [['radio', {}]], staledata: [['radio', {}]], zerobase: [['radio', {}]],
   checkbox: [['checkbox', { all: { role: 'checkbox', name: 'Everything' } }, {}, ['all']]],
   facets: [['checkbox', {}]],
   switch: [['switch', { part: { role: 'switch', name: 'Hall light' } }, { enter: 'The browser gives a checkbox switch only the Space key.' }]]   /* the other switches show a slow and a failed device on purpose */,

@@ -452,6 +452,26 @@ const DEEPER = {
     all: [['Always offer a text field too. Not everyone can speak, and not everyone wants to.'],
       ['Write "Listening" in words. A wave that moves is not enough.', 'y', '4.1.3']] },
 
+  /* Honest data */
+  missingvalue: { else: [['Each empty cell can have a different reason', 'emptyreason'], ['An older value is there, but no new one comes', 'staledata'], ['There is no data at all yet', 'empty']],
+    all: [['Write the reason as text in the cell. A screen reader can skip a dash.', 'y', '1.3.1']] },
+  cutlist: { else: [['People look through all results, page by page', 'infinite'], ['People want only some of the rows', 'facets']],
+    all: [['After "Show all", say the new count in text that screen readers hear.', 'y', '4.1.3'],
+      ['Put the number in the name of the button, such as "Show all 12".', 'y', '2.4.6']] },
+  tabletotal: { else: [['The list is cut, and people need to know how long it is', 'cutlist'], ['People compare the rows and need no total', 'datatable']],
+    all: [['Make the name of each total a row header, so screen readers read it with the number.', 'y', '1.3.1']] },
+  emptyreason: { else: [['There is only one possible reason', 'missingvalue'], ['The whole list is empty', 'empty'], ['People must fill in the field now', 'validation']],
+    all: [['Use words for the three cases, not three colors or three kinds of dash.', 'y', '1.4.1']] },
+  smallbase: { else: [['You want to know which of two versions works better', 'abtest'], ['People give stars to a product', 'ratings']],
+    all: [['Write the percentage and the count as text. The bar alone has no number.', 'y', '1.1.1']] },
+  estimate: { else: [['An AI read the value and is not sure', 'aisure'], ['There is no number to show, not even a guess', 'missingvalue'], ['The number was measured, but some time ago', 'staledata']],
+    all: [['Write the word "Estimate". A lighter color or a dashed line alone does not tell everyone.', 'y', '1.4.1']] },
+  staledata: { else: [['New data is on its way, and the wait is short', 'lastknown'], ['There is no old value to show', 'missingvalue'], ['The page did not load', 'errors']],
+    all: [['Write in words that the data is too old. Red numbers alone are not enough.', 'y', '1.4.1'],
+      ['When data gets too old while the page is open, tell screen readers once.', 'n', '4.1.3']] },
+  zerobase: { else: [['People need the exact numbers', 'datatable'], ['The screen shows several numbers and charts', 'dashboard']],
+    all: [['Write the value on each bar, so nobody has to read it from the axis.', 'y', '1.1.1']] },
+
   /* UX laws */
   fitts: { else: [['The problem is the number of choices, not the size', 'hick'], ['People do not notice the button at all', 'vonrestorff']],
     all: [['Make each target at least 24 by 24 pixels, or leave that much room around it.', '', '2.5.8']] },
