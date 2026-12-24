@@ -121,7 +121,7 @@ function statesJs(st) {
   const ids = new Set([...st.querySelectorAll('[id]')].map(e => e.id));   /* a further copy has "-copy2" after each id */
   const id = st.closest('article').id, bare = c => c.replace(/^\s*(\/\*[\s\S]*?\*\/\s*)*/, '').trim(), all = splitChunks(APP_SRC), own = all.filter(c => new RegExp('^CARD_STATES\\.' + id + ' = ').test(bare(c))).map(bare)[0], body = all.find(c => /^\s*(\/\*[\s\S]*?\*\/\s*)*function stateMenu\b/.test(c));
   const helpers = all.filter(c => { const m = /^\s*(?:\/\*[\s\S]*?\*\/\s*)?const (st[A-Z]\w*) = /.exec(c); return m && new RegExp('\\b' + m[1] + '\\(').test(own); });
-  return '/* The State menu under the demo. Use it to look at each state, then show the same states in your product when the data is late or missing. */\n' + eachCopy(stageClass(st), 'menu', [body, ...helpers, own.replace(/^CARD_STATES\.\w+ = /, 'const states = ').replace(/#([a-z][\w-]*)/g, (m, i) => ids.has(i) ? `[id^="${i}"]` : m), 'stateMenu(demo, states);'].map(dedent).join('\n\n'));
+  return '/* The State menu under the demo. Use it to look at each state, then show the same states in your product when the data is late or missing. */\n' + eachCopy(stageClass(st), 'menu', [body, ...helpers, own.replace(/^CARD_STATES\.\w+ = /, 'const states = '), 'stateMenu(demo, states);'].map(dedent).join('\n\n').replace(/#([a-z][\w-]*)/g, (m, i) => ids.has(i) ? `:is(#${i}, [id^="${i}-copy"])` : m));
 }
 function codeFor(st, states) {
   const html = (PRISTINE.get(st.closest('article').id) || st.outerHTML).replace(/ data-toggle=""/g, ' data-toggle');
