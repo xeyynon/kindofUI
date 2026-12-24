@@ -96,7 +96,7 @@
 .s-dbl .n{font:600 11.5px var(--body)}
 .s-dbl .n.bad{color:#b3261e}
 /* search as you type */
-.s-deb{display:grid;grid-template-rows:auto 1fr;gap:8px}
+.s-deb{overflow-wrap:anywhere;display:grid;grid-template-rows:auto 1fr;gap:8px}
 .s-deb .two,.s-deb .pane{min-height:0}
 .s-deb input{width:100%;border:1px solid #8a919e;border-radius:6px;padding:7px 9px;font:13px var(--body)}
 .s-deb .pane{display:grid;grid-template-rows:auto auto 1fr;gap:5px}
@@ -165,7 +165,7 @@
 @keyframes lkspin{to{transform:rotate(360deg)}}
 @keyframes lkshine{to{background-position:-200% 0}}
 @media (prefers-reduced-motion:reduce){.s-lkv .lk-ring,.s-lkv .lk-sk{animation:none}.s-lkv .lk-num{transition:none}}
-.s-skel{background:#fff;display:grid;grid-template-columns:1fr 1fr;gap:12px;padding:14px;font-size:11px;color:#1f2430}
+.s-skel{overflow-wrap:anywhere;background:#fff;display:grid;grid-template-columns:1fr 1fr;gap:12px;padding:14px;font-size:11px;color:#1f2430}
 .s-skel .col{display:grid;gap:8px;align-content:start}
 .s-skel .lbl{font:10px var(--mono);color:#6e6e6e;text-transform:uppercase}
 .s-skel .post{border:1px solid #eef0f3;border-radius:8px;padding:8px;display:grid;gap:6px}
@@ -211,9 +211,9 @@
 .s-empty .dots{display:flex;gap:4px}.s-empty .dots i{width:6px;height:6px;border-radius:50%;background:#cfd5de}.s-empty .dots i.on{background:#3557e0}
 .s-empty .tip button{border:0;background:#3557e0;color:#fff;border-radius:5px;padding:4px 10px;font-size:11px}
 
-.s-swipe{background:linear-gradient(#fff1f2,#ffe4e6);display:grid;place-items:center}
+.s-swipe{overflow-wrap:anywhere;background:linear-gradient(#fff1f2,#ffe4e6);display:grid;place-items:center}
 .s-swipe .deck{position:relative;width:170px;height:210px}
-.s-swipe .sc{position:absolute;inset:0;border-radius:16px;box-shadow:0 8px 20px rgba(0,0,0,.18);display:flex;flex-direction:column;justify-content:flex-end;padding:12px;color:#fff;font:700 16px var(--body);touch-action:pan-y;-webkit-user-select:none;user-select:none;cursor:grab;transition:transform .3s}
+.s-swipe .sc{position:absolute;inset:0;border-radius:16px;box-shadow:0 8px 20px rgba(0,0,0,.18);display:flex;flex-direction:column;justify-content:safe flex-end;overflow:hidden auto;scrollbar-width:none;padding:12px;color:#fff;font:700 16px var(--body);touch-action:pan-y;-webkit-user-select:none;user-select:none;cursor:grab;transition:transform .3s}
 .s-swipe .sc small{font-weight:500;font-size:11px;opacity:.9}
 .s-swipe .sc.drag{transition:none;cursor:grabbing}
 .s-swipe .acts{position:absolute;bottom:10px;left:0;right:0;display:flex;justify-content:center;gap:14px}

@@ -14,7 +14,7 @@
 .s-sbtn .mn button:hover,.s-sbtn .mn button:focus{background:#eef1f6}
 .s-sbtn .st{color:#475063}
 
-.s-num{background:#fff;color:#1f2430;padding:22px 20px;display:grid;gap:14px;align-content:start;font-size:13px}
+.s-num{overflow-wrap:anywhere;background:#fff;color:#1f2430;padding:22px 20px;display:grid;gap:14px;align-content:start;font-size:13px}
 .s-num .it{display:flex;gap:12px;align-items:center}
 .s-num .it i{width:46px;height:52px;border-radius:6px;background:#6b4423;flex:none}
 .s-num .it div{display:grid}
@@ -101,7 +101,7 @@
 .s-tour .again{position:absolute;right:14px;bottom:12px}
 @media (prefers-reduced-motion:reduce){.s-tour .hole{transition:none}}
 
-.s-scrim{background:#f2f3f7;color:#1f2430;padding:12px 16px;font-size:13px}
+.s-scrim{overflow-wrap:anywhere;background:#f2f3f7;color:#1f2430;padding:12px 16px;font-size:13px}
 .s-scrim .seg{display:flex;width:max-content;margin:0 auto 10px;border:1px solid #868e9c;border-radius:8px;overflow:hidden}
 .s-scrim .seg button{min-height:30px;border:0;border-left:1px solid #c3c9d5;padding:0 14px;background:#fff;color:#1f2430;font:600 12px var(--body);cursor:pointer}
 .s-scrim .seg button:first-child{border-left:0}
@@ -130,7 +130,7 @@
 .s-bub .bar button:focus-visible{outline:2px solid #9db4ff;outline-offset:1px}
 .s-bub p.h{flex:none;margin:auto 0 12px;padding-top:8px;font-size:12px;color:#5b6475}
 
-.s-caret{background:#fff;color:#1f2430;padding:18px;display:grid;grid-template-columns:1fr 1fr;gap:12px;align-content:center;font-size:12px}
+.s-caret{background:#fff;color:#1f2430;padding:18px;display:grid;grid-template-columns:repeat(auto-fit,minmax(max(7.5em,(100% - 12px)/2),1fr));gap:12px;align-content:safe center;font-size:12px}
 .s-caret .k{display:grid;gap:8px;justify-items:center;padding:20px 6px;border:1px solid #d6dae1;border-radius:8px}
 .s-caret .w{font:500 30px/1.2 var(--body);white-space:nowrap}
 .s-caret .w.m{font:500 27px/1.33334em var(--mono)}

@@ -18,8 +18,8 @@
 .s-dash .main{padding:12px;display:grid;gap:10px;grid-template-rows:auto auto 1fr;min-width:0}
 .s-dash .tbar{display:flex;justify-content:space-between;align-items:center}
 .s-dash .tbar b{font-size:14px}
-.s-dash .kpis{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
-.s-dash .kpi{padding:8px;display:grid;gap:2px;min-width:0}
+.s-dash .kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,6em),1fr));gap:8px}
+.s-dash .kpi{padding:8px;display:grid;gap:2px;min-width:0;overflow-wrap:anywhere}
 .s-dash .kpi strong{font:700 16px var(--body);font-variant-numeric:tabular-nums}
 .s-dash .up{color:#15803d}.s-dash .dn{color:#dc2626}
 .s-dash .chart{padding:10px;display:flex;align-items:end;gap:6px;min-height:0}

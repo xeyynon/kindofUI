@@ -51,7 +51,7 @@
 .s-btns .b2:active{background:#dfe4e1}
 .s-btns [aria-busy="true"]::before,.s-btns .bsy::before{content:"";display:inline-block;width:12px;height:12px;margin:0 6px 0 0;border:2px solid;border-right-color:transparent;border-radius:50%;vertical-align:-2px;animation:btn-spin .8s linear infinite}
 .s-btns .why{margin:6px 0 0;min-height:19px;color:#4b5853;font-size:12px}
-.s-btns .spec{list-style:none;margin:8px 0 0;padding:10px 0 0;border-top:1px solid #d5dbd8;display:grid;grid-template-columns:repeat(3,1fr);gap:7px 8px}
+.s-btns .spec{list-style:none;margin:8px 0 0;padding:10px 0 0;border-top:1px solid #d5dbd8;display:grid;grid-template-columns:repeat(auto-fit,minmax(max(4.6em,(100% - 16px)/3),1fr));gap:7px 8px}
 .s-btns .spec li{margin:0;font-size:11px;line-height:1.36364em;color:#4b5853;text-align:center}
 .s-btns .x{display:block;min-height:26px;margin-bottom:2px;padding:3px 4px;font-style:normal;font-size:12px;line-height:1.5em;white-space:nowrap}
 .s-btns .x.hov{background:#0f4438}
@@ -86,7 +86,7 @@
 .s-txt .bad .m{color:#b3261e;font-weight:600}
 .s-txt .good .m{color:#1d6b43}
 
-.s-txa{background:#f6f3ee;color:#2b261d;padding:14px 18px;font-size:13px}
+.s-txa{overflow-wrap:anywhere;background:#f6f3ee;color:#2b261d;padding:14px 18px;font-size:13px}
 .s-txa .it{display:flex;align-items:center;gap:10px;padding-bottom:10px;margin-bottom:10px;border-bottom:1px solid #ded7ca}
 .s-txa .it svg{width:36px;height:36px;border-radius:5px;background:#fff}
 .s-txa .it small{display:block;color:#675d4b;font-size:12px}
@@ -140,7 +140,7 @@
 .s-rad .st{margin-left:12px;font-size:12px}
 @media (hover:hover){.s-rad button:hover{background:#6c2c0b}.s-rad label:hover input:enabled{border-color:#8a3b12}}
 
-.s-swt{background:#e9ecea;color:#1e2622;padding:14px 16px;font-size:14px}
+.s-swt{overflow-wrap:anywhere;background:#e9ecea;color:#1e2622;padding:14px 16px;font-size:14px}
 .s-swt .hd{display:flex;justify-content:space-between;align-items:baseline;padding:0 2px 8px}
 .s-swt .hd b{font-size:16px}
 .s-swt .n{font-size:12px;color:#4c5852}
@@ -308,7 +308,7 @@
 .s-lst hr{height:0;border:0;border-top:1px solid #cfc8b8;margin:8px 0}
 .s-lst .sc p{margin:2px 0;color:#5f5a4f}
 
-.s-imge{background:#fff;color:#21262b;padding:12px 16px;font-size:13px}
+.s-imge{overflow-wrap:anywhere;background:#fff;color:#21262b;padding:12px 16px;font-size:13px}
 .s-imge figure{margin:0}
 .s-imge .pic{position:relative;height:150px;background:#e4e8ea;overflow:hidden}
 .s-imge img{display:block;width:100%;height:100%;object-fit:cover}

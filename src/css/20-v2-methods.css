@@ -68,12 +68,12 @@
 .s-fid .pt2 .v1,.s-fid .pt2 .v2{display:grid;gap:5px}
 .s-fid .pt2 button{border:0;background:#3557e0;color:#fff;border-radius:5px;padding:5px;margin-top:4px;font-size:10px;font-weight:600}
 
-.s-ab{background:#fff;color:#1f2430;padding:14px;display:grid;grid-template-columns:1fr 1fr;grid-template-rows:1fr auto;gap:10px;font-size:11px}
+.s-ab{overflow-wrap:anywhere;background:#fff;color:#1f2430;padding:14px;display:grid;grid-template-columns:1fr 1fr;grid-template-rows:1fr auto;gap:10px;font-size:11px}
 .s-ab .vr{border:1px solid #e3e6ec;border-radius:10px;padding:10px;display:grid;gap:8px;align-content:start;min-width:0}
 .s-ab .vr.win{border:2px solid #16a34a}
-.s-ab .hd3{display:flex;justify-content:space-between;align-items:center;gap:4px}
+.s-ab .hd3{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:4px}
 .s-ab .hd3 span{color:#6e6e6e}
-.s-ab em{font-style:normal;background:#15803d;color:#fff;border-radius:999px;padding:1px 7px;font-size:9px;font-weight:700}
+.s-ab em{overflow-wrap:break-word;font-style:normal;background:#15803d;color:#fff;border-radius:999px;padding:1px 7px;font-size:9px;font-weight:700}
 .s-ab .ba,.s-ab .bb{border:0;border-radius:6px;padding:8px;font-weight:600;font-size:11px;color:#fff}
 .s-ab .ba{background:#6b7280}.s-ab .bb{background:#15803d}
 .s-ab .mt3{display:grid;color:#666;font-variant-numeric:tabular-nums}

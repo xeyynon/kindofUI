@@ -11,7 +11,7 @@
 .s-fitts .tg3{position:absolute;border:0;background:#3557e0;color:#fff;border-radius:5px;font-weight:700}
 .s-fitts .sm{right:10px;top:34px;width:26px;height:18px;font-size:8px;padding:0}
 .s-fitts .bg{left:12px;right:12px;bottom:50px;height:44px;font-size:13px}
-.s-fitts .rs{position:absolute;left:12px;top:36px;right:44px;font:11px var(--mono);color:#444}
+.s-fitts .rs{position:absolute;left:12px;top:3.27em;right:44px;font:11px var(--mono);color:#444}
 
 .s-hick .m16{display:grid;grid-template-columns:1fr 1fr;gap:3px}
 .s-hick .m16 span{background:#fff;border:1px solid #eee;border-radius:4px;padding:3px 5px;font-size:10px;min-width:0;overflow-wrap:anywhere}
@@ -80,7 +80,7 @@
 .s-aes .pf input{border:1px solid #d6dae1;border-radius:6px;padding:5px 7px;font:11px var(--body);min-width:0;color:#1f2430}
 .s-aes .pf button{margin-top:4px;border:0;background:#15803d;color:#fff;border-radius:6px;padding:7px;font-weight:600}
 
-.s-nh{background:#fff;color:#1f2430;padding:9px;font-size:10px;container-type:inline-size}
+.s-nh{overflow-wrap:anywhere;background:#fff;color:#1f2430;padding:9px;font-size:10px;container-type:inline-size}
 .s-nh ol{margin:0;padding:0;list-style:none;display:grid;grid-template-columns:1fr 1fr;gap:4px;counter-reset:h}
 .s-nh li{counter-increment:h;background:#f7f8fa;border-radius:6px;padding:3px 6px 3px 21px;position:relative;display:grid;align-content:center;color:#666;line-height:1.2}
 .s-nh li::before{content:counter(h);position:absolute;left:6px;top:3px;font:700 11px var(--mono);color:#3557e0}

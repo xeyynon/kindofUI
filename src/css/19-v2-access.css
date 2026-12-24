@@ -40,7 +40,7 @@
 .s-rm .tg4{display:flex;gap:6px;align-items:center;padding:10px 14px 2px;font-weight:600}
 .s-rm .cap{padding:0 14px 12px;color:#666}
 
-.s-ease{background:#fff;color:#1f2430;padding:16px 18px;display:grid;gap:12px;align-content:center;font-size:11px}
+.s-ease{background:#fff;color:#1f2430;padding:16px 18px;display:grid;gap:12px;align-content:safe center;font-size:11px}
 .s-ease .tk3{display:grid;grid-template-columns:76px 1fr;align-items:center;gap:10px}
 .s-ease .tk3 span{font:11px var(--mono);color:#555}
 .s-ease .tk3 i{display:block;height:26px;background:#f3f4f7;border-radius:13px;position:relative}

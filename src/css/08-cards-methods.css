@@ -31,7 +31,7 @@
 .s-atom .btn{background:#3557e0;color:#fff;border-radius:4px;font-size:9px;padding:3px 7px}
 .s-atom .inp{border:1px solid #cfd5dd;border-radius:4px;height:16px;width:46px;background:#fff}
 
-.s-a11y{background:#fff;color:#1f2430;padding:12px 14px;display:grid;grid-template-columns:1fr 1fr;gap:8px 12px;align-content:start;font-size:11px}
+.s-a11y{overflow-wrap:anywhere;background:#fff;color:#1f2430;padding:12px 14px;display:grid;grid-template-columns:1fr 1fr;gap:8px 12px;align-content:start;font-size:11px}
 .s-a11y .hd{font:700 10px var(--mono);letter-spacing:.08em;text-transform:uppercase}
 .s-a11y .hd.b{color:#dc2626}.s-a11y .hd.g{color:#15803d}
 .s-a11y .cell{border:1px dashed #e3e6ec;border-radius:6px;padding:7px;display:grid;gap:4px;align-content:start;min-width:0}

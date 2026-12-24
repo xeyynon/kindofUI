@@ -70,6 +70,7 @@
 .s-aidc .er{grid-column:1/-1}
 .s-aidc .er p{margin-bottom:6px;color:#b42318}
 
+.s-aieb{overflow-wrap:anywhere}
 .s-aieb .u{display:grid;gap:4px;justify-items:end}
 .s-aieb form{width:100%;display:grid;gap:6px;justify-items:end}
 .s-aieb textarea{height:58px;padding:7px 10px;resize:none;line-height:1.45}
