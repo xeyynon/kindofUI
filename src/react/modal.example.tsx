@@ -8,7 +8,7 @@ export default function App() {
 
   return (
     <>
-      <button type="button" onClick={() => { setAsking(true); setDeleted(false); }}>Delete project</button>
+      <button type="button" aria-haspopup="dialog" onClick={() => { setAsking(true); setDeleted(false); }}>Delete project</button>
 
       <Modal open={asking} onClose={cancel} title={'Delete "Q4 launch site"?'} actions={<>
         <button type="button" onClick={cancel}>Cancel</button>
