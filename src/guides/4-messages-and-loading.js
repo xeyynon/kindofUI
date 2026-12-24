@@ -71,7 +71,7 @@ module.exports = { name: 'Messages and loading', items: [
       ['a list or a card waits for data from the server.', 'guide', 'Carbon Design System', 'Loading', 'https://www.carbondesignsystem.com/building-blocks/core/patterns/loading', 'Only use skeleton states on container-based components like tiles and structured lists or data-based components like data tables and cards.', '2026-12-25']],
     or: [['The picture is the first thing on the page', 'image'], ['The wait is shorter than a second', 'delayspin']], src: ['lazyload:0', 'skeleton:0'] },
   { a: 'disclosure', b: 'stepper', t: 'Show more settings or a step-by-step wizard?', u: ['a "show more" part', 'a wizard'],
-    say: 'Use a "show more" part when most people need only the first few fields, and a wizard when everybody goes through all the parts in order.',
+    say: 'Use a "show more" part when most people need only the first few fields, and a wizard when everybody goes through all the parts.',
     rows: [['Who sees the hidden part', 'Only people who need it', 'Everybody, one part at a time'],
       ['Order', 'Free', 'Fixed'],
       ['When can people finish?', 'Right away', 'At the last step'],

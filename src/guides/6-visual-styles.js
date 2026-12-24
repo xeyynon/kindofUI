@@ -54,7 +54,7 @@ module.exports = { name: 'Visual styles', items: [
     B: ['it is music, art or a campaign that looks back.', 'the joke is part of the message.', 'the page has almost no text to read.'],
     or: [['People read or work on the dark screen for a long time', 'darkui'], ['You want a game look with square pixels', 'pixel']], src: ['neon:0', 'vaporwave:0'] },
   { a: 'ios', b: 'material', t: 'iOS style or Material Design?', u: ['the iOS style', 'Material Design'],
-    say: 'Use the iOS style for an app that runs only on iPhone and iPad, and Material Design for Android or for one design on all devices.',
+    say: 'Use the iOS style for an app only for iPhone and iPad, and Material Design for Android or for all devices.',
     rows: [['Who makes it', 'Apple', 'Google'],
       ['Main action', 'A word or an icon in the top bar', 'Often a floating button at the bottom'],
       ['A row in a list', 'Rows in a group, with a thin line between them', 'Cards or rows with more space'],

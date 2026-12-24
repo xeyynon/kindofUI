@@ -14,7 +14,7 @@ module.exports = { name: 'Numbers and tables', items: [
       ['An axis that does not start at zero', 'guide', 'Government Analysis Function', 'Data visualisation: charts', 'https://analysisfunction.civilservice.gov.uk/policy-store/data-visualisation-charts/', 'the numerical axis should never be broken on a bar chart', '2026-12-25']],
     or: [['People watch a few numbers each day', 'dashboard'], ['Each row is a task that moves on', 'kanban']], src: ['datatable:0', 'zerobase:1'] },
   { a: 'missingvalue', b: 'emptyreason', t: 'No data or not applicable?', u: ['"No data"', '"Not applicable"'], h: ['Write "No data" when', 'Write "Not applicable" when'],
-    say: 'Write "No data" when there is a value but you do not have it, and "Not applicable" when there can be no value for this row.',
+    say: 'Write "No data" when there is a value but you do not have it, and "Not applicable" when there can be no value.',
     rows: [['Is there a value in the world?', 'Yes, but it did not reach you', 'No'],
       ['An example', 'The sensor in the fish room sends nothing', 'The driver eats no class meal'],
       ['Can it change later?', 'Yes, when the sensor works again', 'No'],
