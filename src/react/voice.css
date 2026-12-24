@@ -1,0 +1,7 @@
+@root { .stage: gone; .s-ai: gone; }
+.kui-voice { padding: 18px; background: #161a22; }
+.kui-voice .mic { cursor: pointer; }
+.kui-voice .mic:focus-visible { outline: 2px solid #fff; outline-offset: 3px; }
+@media (prefers-reduced-motion:reduce) {
+  .kui-voice .wave.on i, .kui-voice .mic[aria-pressed="true"]::before { animation: none; }
+}
