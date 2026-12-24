@@ -22,7 +22,7 @@ const DOC = {
   createElement: 'createElement: tag => document.createElement(tag)',
   body: 'body: document.body',
   head: 'head: document.head',
-  addEventListener: 'addEventListener: (type, run, options) => document.addEventListener(type, run, { ...(typeof options === 'object' ? options : { capture: !!options }), signal })'
+  addEventListener: 'addEventListener: (type, run, options) => document.addEventListener(type, run, { ...(options === true ? { capture: true } : options), signal })'
 };
 const stopAll = (name, clear) => `  const ${name} = new Set(); signal.addEventListener('abort', () => ${name}.forEach(${clear}));`;
 const timer = (set, clear) => ({ use: stopAll(set, clear), made: n => `(...a) => { const id = signal.aborted ? 0 : ${n}(...a); ${set}.add(id); return id; }` });
