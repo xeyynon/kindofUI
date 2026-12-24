@@ -1,0 +1,4 @@
+@root { [data-m="dim"]: same; [data-m="blur"]: same; }
+.kui-scrim { position: fixed; width: 100%; height: 100%; max-width: none; max-height: none; margin: 0; padding: 0; border: 0; background: none; overflow: hidden; }
+.kui-scrim::backdrop { background: none; }
+.kui-scrim .sh { max-width: 480px; margin: 0 auto; }

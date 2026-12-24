@@ -1,0 +1,5 @@
+.kui-modal { background: drop; position: drop; }
+.kui-modal .ov { position: fixed; display: drop; width: 100%; height: 100%; max-width: none; max-height: none; margin: 0; border: 0; color: inherit; }
+.kui-modal .ov[open] { display: grid; }
+.kui-modal .ov::backdrop { background: none; }
+.kui-modal .toast { position: fixed; z-index: 10; }

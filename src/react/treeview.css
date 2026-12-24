@@ -1,0 +1,2 @@
+.kui-treeview { max-height: 290px; border-radius: 8px; }
+.kui-treeview li[aria-disabled]:focus-visible > .r { outline-offset: -2px; }

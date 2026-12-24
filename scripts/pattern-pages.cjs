@@ -141,10 +141,15 @@ const codeBox = (name, code, wrap, box = 'k-code') => `<div class="${box}"><div 
 `;
 /* HTML, React or Vue: the same words and code as on the home page. Without JavaScript only the HTML choice shows. */
 const FW = require('./framework-text.cjs');
+const REACT = require('./react.cjs'); let reactFiles;
+const component = id => { const f = reactFiles = reactFiles || REACT.build(P).files; return codeBox('Install', FW.react.command(id), true) + `<p>${esc(FW.react.where(id))}</p>
+` + codeBox('Example', f[`react/${id}.example.tsx`]) + FW.react.files(id).map(x => codeBox(x.name, f[x.at.slice(1)])).join('') + `<p>${esc(FW.react.note)}</p>
+`; };
 const frameworks = p => { const why = FW.why(p.id, p.section, p.section !== 'ai' && !!p.compareNote);
   return FW.names.slice(1).map(n => `<div data-k-fw="${n}" hidden>
-` + (why ? `<p>${esc(why)}</p>
-` : codeBox('Install', FW.command(p.id), true) + `<p>${esc(FW.where)}<code>${esc(FW.target(p.id))}</code>. <a href="/parts/${p.id}.js" download>Or download the file.</a></p>
+` + (n === 'React' && FW.native.includes(p.id) ? component(p.id) : why ? `<p>${esc(why)}</p>
+` : (n === 'React' ? `<p>${esc(FW.react.none(p.id))}</p>
+` : '') + codeBox('Install', FW.command(p.id), true) + `<p>${esc(FW.where)}<code>${esc(FW.target(p.id))}</code>. <a href="/parts/${p.id}.js" download>Or download the file.</a></p>
 ` + codeBox('Use in ' + n, FW.use[n](p.id), true) + `<p>${esc(FW.note)}</p>
 `) + '</div>\n').join(''); };
 const fwPick = `<fieldset class="k-pick" id="k-pick" hidden><legend>Code for</legend>${FW.names.map((n, i) => `<label><input type="radio" name="k-fw" value="${n}"${i ? '' : ' checked'}><span>${n}</span></label>`).join('')}</fieldset>
