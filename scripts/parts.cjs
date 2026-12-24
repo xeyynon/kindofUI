@@ -2,6 +2,7 @@
 // Writes each pattern as one custom element, for React, Vue or any page:
 //   parts/<id>.js       the element <kui-<id>>, one file with its HTML, CSS and JavaScript
 //   r/<id>.json         the install file for the same element, in the registry-item format
+//   react/<id>.tsx, .css, .example.tsx and r/react-<id>.json: the React component of a card that has one (scripts/react.cjs)
 //   r/registry.json     the list of all install files
 // Everything comes from patterns.json (made by scripts/agent-files.cjs), so an element runs the same code that visitors copy.
 //   node scripts/parts.cjs          write the files
@@ -9,7 +10,7 @@
 // Plain Node, no packages.
 const fs = require('fs'), path = require('path');
 const ROOT = path.join(__dirname, '..'), SITE = 'https://kindofui.vercel.app', FORMAT = 'https://ui.shadcn.com/schema/';
-const TEXT = require('./framework-text.cjs');
+const TEXT = require('./framework-text.cjs'), react = require('./react.cjs');
 
 /* The copied script stays as it is. It gets its own "document" and its own timers as parameters, so it sees only its copy and stops with it.
    Only the names that a script uses go into its file. */
@@ -117,21 +118,25 @@ function build() {
     const js = files[`parts/${p.id}.js`] = element(p);
     files[`r/${p.id}.json`] = json({ $schema: FORMAT + 'registry-item.json', ...about(p), categories: [p.section], files: [{ ...file(p), content: js }], docs: `Import ${TEXT.target(p.id)}, then use <${TEXT.tag(p.id)}>. Help: ${SITE}/patterns/${p.id}` });
   }
-  files['r/registry.json'] = json({ $schema: FORMAT + 'registry.json', name: 'kindofui', homepage: SITE, items: P.map(p => ({ ...about(p), categories: [p.section], files: [file(p)] })) });
-  return { files, count: P.length };
+  const own = react.build(P); Object.assign(files, own.files);
+  for (const i of own.items) files[`r/${i.name}.json`] = json({ $schema: FORMAT + 'registry-item.json', ...i });
+  if (TEXT.native.join() !== react.ids().join()) throw new Error(`"native" in src/js/13-framework-code.js does not match the files in src/react/: ${react.ids().join(' ')}`);
+  files['r/registry.json'] = json({ $schema: FORMAT + 'registry.json', name: 'kindofui', homepage: SITE, items: P.map(p => ({ ...about(p), categories: [p.section], files: [file(p)] })).concat(own.items.map(({ docs, ...i }) => ({ ...i, files: i.files.map(({ content, ...f }) => f) }))) });
+  return { files, count: P.length, components: own.items.length, unchecked: own.stale };
 }
 module.exports = { build, element };
 
 if (require.main === module) {
-  const { files, count } = build(), at = f => path.join(ROOT, f), bytes = d => Object.keys(files).filter(f => f.startsWith(d)).reduce((n, f) => n + Buffer.byteLength(files[f]), 0);
+  const { files, count, components, unchecked } = build(), at = f => path.join(ROOT, f), bytes = d => Object.keys(files).filter(f => f.startsWith(d)).reduce((n, f) => n + Buffer.byteLength(files[f]), 0);
   const stale = Object.keys(files).filter(f => !fs.existsSync(at(f)) || fs.readFileSync(at(f), 'utf8').replace(/\r\n/g, '\n') !== files[f]);
-  const extra = ['parts', 'r'].flatMap(d => fs.existsSync(at(d)) ? fs.readdirSync(at(d)).map(f => d + '/' + f).filter(f => !(f in files)) : []);
+  const extra = ['parts', 'r', 'react'].flatMap(d => fs.existsSync(at(d)) ? fs.readdirSync(at(d)).map(f => d + '/' + f).filter(f => !(f in files)) : []);
+  if (unchecked.length) { console.error('The card changed after its React component was checked: ' + unchecked.join(', ') + '. Compare them, press the keys, then run node scripts/react.cjs --checked <id>.'); if (process.argv.includes('--check')) process.exit(1); }
   if (process.argv.includes('--check')) {
     if (stale.length || extra.length) { console.error(`Elements are out of date: ${stale.length} differ, ${extra.length} no longer in patterns.json.\n` + [...stale, ...extra].slice(0, 20).join('\n')); process.exit(1); }
-    console.log(`Elements match patterns.json: ${count} elements.`);
+    console.log(`Elements match patterns.json: ${count} elements, ${components} React components.`);
   } else {
     for (const f of stale) { fs.mkdirSync(path.dirname(at(f)), { recursive: true }); fs.writeFileSync(at(f), files[f]); }
     extra.forEach(f => console.log('No longer in patterns.json (left in place, review and remove by hand): ' + f));
-    console.log(`${count} elements: wrote ${stale.length} changed files. parts/ ${bytes('parts/')} bytes, r/ ${bytes('r/')} bytes.`);
+    console.log(`${count} elements and ${components} React components: wrote ${stale.length} changed files. parts/ ${bytes('parts/')} bytes, r/ ${bytes('r/')} bytes, react/ ${bytes('react/')} bytes.`);
   }
 }
