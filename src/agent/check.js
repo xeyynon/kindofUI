@@ -102,5 +102,6 @@ function report(res) {
   out.push(''); if (res.unfinished) out.push(`The check stopped. This line did not finish: ${keysText(res.unfinished)} (${kindName(res.unfinished.kind)}).`);
   out.push(`${res.pressed} ${res.pressed === 1 ? 'line' : 'lines'} pressed in ${res.browser}. ` + (res.faults ? `${res.faults} ${res.faults === 1 ? 'line' : 'lines'} that the W3C guide asks for failed.` : res.exit === 0 ? 'No fault found by this check.' : res.pressed ? 'No fault found in those lines, but the check is not complete.' : 'The check could not run.')); if (res.notTested) out.push(`${res.notTested} ${res.notTested === 1 ? 'line that the guide asks for was' : 'lines that the guide asks for were'} not tested.`);
   if (res.scriptErrors) out.push(`The page had ${res.scriptErrors} script ${res.scriptErrors === 1 ? 'error' : 'errors'}.`); if (res.blocked.length) out.push(`The page asked for files from ${res.blocked.join(', ')}. This check did not load them. A person can allow that with --allow-remote.`);
+  if (/Edge/.test(res.browser)) out.push('Microsoft Edge connects to Microsoft by itself when it starts. This tool cannot turn that off. Use Chrome or Chromium with --browser if you do not want that.');
   out.push(res.notCovered); return out.join('\n');
 }

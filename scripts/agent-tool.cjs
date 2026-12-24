@@ -32,6 +32,7 @@ function make(data) {
      mcp     gives the same three things to an AI agent as an MCP server on stdin and stdout
    What it does not do
      It sends nothing about you or your page. Its only request goes to kindofui.vercel.app/p/<id>.md, and only for "get".
+     Microsoft Edge connects to Microsoft by itself when it starts, and this tool cannot turn that off. It uses Edge only when it finds no Chrome or Chromium.
      It does not use your browser profile. It makes an empty one in the temp folder and removes it at the end.
      It opens only files and addresses on this computer, unless you type --allow-remote.
      A key check is not a full accessibility test. It does not cover screen readers, touch, contrast or other browsers.

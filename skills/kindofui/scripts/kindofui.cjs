@@ -8,6 +8,7 @@
      mcp     gives the same three things to an AI agent as an MCP server on stdin and stdout
    What it does not do
      It sends nothing about you or your page. Its only request goes to kindofui.vercel.app/p/<id>.md, and only for "get".
+     Microsoft Edge connects to Microsoft by itself when it starts, and this tool cannot turn that off. It uses Edge only when it finds no Chrome or Chromium.
      It does not use your browser profile. It makes an empty one in the temp folder and removes it at the end.
      It opens only files and addresses on this computer, unless you type --allow-remote.
      A key check is not a full accessibility test. It does not cover screen readers, touch, contrast or other browsers.
@@ -1415,11 +1416,12 @@ const nap = ms => new Promise(ok => setTimeout(ok, ms));
 /* wait for a promise, but not longer than ms */
 function within(p, ms, what) { let t; p.catch(() => { }); return Promise.race([p, new Promise((_, no) => { t = setTimeout(() => no(new Stop(what)), Math.max(0, ms)); })]).finally(() => clearTimeout(t)); }
 
+/* Edge comes last: when it starts, it connects to Microsoft by itself, and no setting that we found stops that */
 function installed() {
   const e = process.env, has = f => { try { return fs.statSync(f).isFile(); } catch (_) { return false; } };
-  if (process.platform === 'win32') return ['Google/Chrome/Application/chrome.exe', 'Microsoft/Edge/Application/msedge.exe', 'Chromium/Application/chrome.exe'].flatMap(p => [e.ProgramFiles, e['ProgramFiles(x86)'], e.LOCALAPPDATA].filter(Boolean).map(d => path.join(d, p))).filter(has);
-  if (process.platform === 'darwin') return ['Google Chrome', 'Microsoft Edge', 'Chromium'].flatMap(n => ['/Applications', path.join(os.homedir(), 'Applications')].map(d => `${d}/${n}.app/Contents/MacOS/${n}`)).filter(has);
-  return ['google-chrome-stable', 'google-chrome', 'microsoft-edge-stable', 'microsoft-edge', 'chromium', 'chromium-browser'].flatMap(n => [...new Set([...(e.PATH || '').split(':').filter(d => d.startsWith('/')), '/usr/bin', '/usr/local/bin', '/snap/bin'])].map(d => path.join(d, n))).filter(has);
+  if (process.platform === 'win32') return ['Google/Chrome/Application/chrome.exe', 'Chromium/Application/chrome.exe', 'Microsoft/Edge/Application/msedge.exe'].flatMap(p => [e.ProgramFiles, e['ProgramFiles(x86)'], e.LOCALAPPDATA].filter(Boolean).map(d => path.join(d, p))).filter(has);
+  if (process.platform === 'darwin') return ['Google Chrome', 'Chromium', 'Microsoft Edge'].flatMap(n => ['/Applications', path.join(os.homedir(), 'Applications')].map(d => `${d}/${n}.app/Contents/MacOS/${n}`)).filter(has);
+  return ['google-chrome-stable', 'google-chrome', 'chromium', 'chromium-browser', 'microsoft-edge-stable', 'microsoft-edge'].flatMap(n => [...new Set([...(e.PATH || '').split(':').filter(d => d.startsWith('/')), '/usr/bin', '/usr/local/bin', '/snap/bin'])].map(d => path.join(d, n))).filter(has);
 }
 
 /* Removes the folder of one check. It takes only a folder that this tool made: directly in the temp folder, with our name. */
@@ -1608,6 +1610,7 @@ function report(res) {
   out.push(''); if (res.unfinished) out.push(`The check stopped. This line did not finish: ${keysText(res.unfinished)} (${kindName(res.unfinished.kind)}).`);
   out.push(`${res.pressed} ${res.pressed === 1 ? 'line' : 'lines'} pressed in ${res.browser}. ` + (res.faults ? `${res.faults} ${res.faults === 1 ? 'line' : 'lines'} that the W3C guide asks for failed.` : res.exit === 0 ? 'No fault found by this check.' : res.pressed ? 'No fault found in those lines, but the check is not complete.' : 'The check could not run.')); if (res.notTested) out.push(`${res.notTested} ${res.notTested === 1 ? 'line that the guide asks for was' : 'lines that the guide asks for were'} not tested.`);
   if (res.scriptErrors) out.push(`The page had ${res.scriptErrors} script ${res.scriptErrors === 1 ? 'error' : 'errors'}.`); if (res.blocked.length) out.push(`The page asked for files from ${res.blocked.join(', ')}. This check did not load them. A person can allow that with --allow-remote.`);
+  if (/Edge/.test(res.browser)) out.push('Microsoft Edge connects to Microsoft by itself when it starts. This tool cannot turn that off. Use Chrome or Chromium with --browser if you do not want that.');
   out.push(res.notCovered); return out.join('\n');
 }
 

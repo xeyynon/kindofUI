@@ -7,11 +7,12 @@ const nap = ms => new Promise(ok => setTimeout(ok, ms));
 /* wait for a promise, but not longer than ms */
 function within(p, ms, what) { let t; p.catch(() => { }); return Promise.race([p, new Promise((_, no) => { t = setTimeout(() => no(new Stop(what)), Math.max(0, ms)); })]).finally(() => clearTimeout(t)); }
 
+/* Edge comes last: when it starts, it connects to Microsoft by itself, and no setting that we found stops that */
 function installed() {
   const e = process.env, has = f => { try { return fs.statSync(f).isFile(); } catch (_) { return false; } };
-  if (process.platform === 'win32') return ['Google/Chrome/Application/chrome.exe', 'Microsoft/Edge/Application/msedge.exe', 'Chromium/Application/chrome.exe'].flatMap(p => [e.ProgramFiles, e['ProgramFiles(x86)'], e.LOCALAPPDATA].filter(Boolean).map(d => path.join(d, p))).filter(has);
-  if (process.platform === 'darwin') return ['Google Chrome', 'Microsoft Edge', 'Chromium'].flatMap(n => ['/Applications', path.join(os.homedir(), 'Applications')].map(d => `${d}/${n}.app/Contents/MacOS/${n}`)).filter(has);
-  return ['google-chrome-stable', 'google-chrome', 'microsoft-edge-stable', 'microsoft-edge', 'chromium', 'chromium-browser'].flatMap(n => [...new Set([...(e.PATH || '').split(':').filter(d => d.startsWith('/')), '/usr/bin', '/usr/local/bin', '/snap/bin'])].map(d => path.join(d, n))).filter(has);
+  if (process.platform === 'win32') return ['Google/Chrome/Application/chrome.exe', 'Chromium/Application/chrome.exe', 'Microsoft/Edge/Application/msedge.exe'].flatMap(p => [e.ProgramFiles, e['ProgramFiles(x86)'], e.LOCALAPPDATA].filter(Boolean).map(d => path.join(d, p))).filter(has);
+  if (process.platform === 'darwin') return ['Google Chrome', 'Chromium', 'Microsoft Edge'].flatMap(n => ['/Applications', path.join(os.homedir(), 'Applications')].map(d => `${d}/${n}.app/Contents/MacOS/${n}`)).filter(has);
+  return ['google-chrome-stable', 'google-chrome', 'chromium', 'chromium-browser', 'microsoft-edge-stable', 'microsoft-edge'].flatMap(n => [...new Set([...(e.PATH || '').split(':').filter(d => d.startsWith('/')), '/usr/bin', '/usr/local/bin', '/snap/bin'])].map(d => path.join(d, n))).filter(has);
 }
 
 /* Removes the folder of one check. It takes only a folder that this tool made: directly in the temp folder, with our name. */

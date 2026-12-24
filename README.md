@@ -406,7 +406,7 @@ Read https://kindofui.vercel.app/llms.txt and build my checkout using the error 
 
 ### Check the keys of your own page
 
-`kindofui.cjs` opens your page in Chrome or Edge, presses the keys of its controls, and compares the result with the W3C guide. It needs Node 20 or newer and no packages. It sends nothing about your page. It opens only files and addresses on your computer. The skill has the same file.
+`kindofui.cjs` opens your page in Chrome or Edge, presses the keys of its controls, and compares the result with the W3C guide. It needs Node 20 or newer and no packages. It sends nothing about your page. It opens only files and addresses on your computer. It uses Edge only when it finds no Chrome or Chromium, because Edge connects to Microsoft by itself when it starts. The skill has the same file.
 
 ```text
 node skills/kindofui/scripts/kindofui.cjs check page.html
@@ -418,7 +418,7 @@ The same file is an MCP server, for agents that use one. Give the agent this com
 node skills/kindofui/scripts/kindofui.cjs mcp
 ```
 
-The check covers keys only. It does not cover screen readers, touch, contrast or other browsers. We tested the file on Windows.
+The check covers keys only. It does not cover screen readers, touch, contrast or other browsers.
 
 The files are generated from the page, so they say exactly what the site says. After changing the page, run `node scripts/agent-files.cjs` to write them again. `node scripts/agent-files.cjs --check` fails if any of them has drifted from the page. The script needs Playwright with Chromium. Then run `node scripts/pattern-pages.cjs`: it writes the page for each pattern, the list in this README, `sitemap.xml` and `robots.txt` with plain Node.
 
