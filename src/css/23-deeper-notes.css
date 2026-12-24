@@ -1,0 +1,8 @@
+/* ---------- "Use something else when" and "Make it work for everyone" in the open card ---------- */
+.meta .kx-deep{font:var(--t-meta)/1.5 var(--body);color:var(--muted)}
+.kx-deep b{display:block;color:var(--fg);font-weight:600}
+.kx-deep ul{margin:0 0 10px;padding:0 0 0 18px;list-style:disc}
+.kx-deep ul:last-child{margin-bottom:0}
+.kx-deep li{margin:2px 0;overflow-wrap:anywhere}
+.kx-deep a{color:inherit;text-decoration:underline;text-underline-offset:3px}
+@media (pointer:coarse){.kx-deep a{display:inline-block;padding-block:4px}}
