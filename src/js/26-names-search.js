@@ -1,5 +1,5 @@
 /* ---------- Names with no demo, in the search. The cards keep the order of findCards (14-search-filter.js). This part adds the names list (25-names-list.js),
-   ranks cards and names together by their words (BM25), and says honestly how good the answer is:
+   ranks cards and names together by their words (BM25 and the best single phrase), puts that order on the page, and says honestly how good the answer is:
    "This is it" only for an exact name or other name, "Closest matches" for all else, "We may not have this" when little or nothing fits. ---------- */
 (() => {
   const SITE = 'https://kindofui.vercel.app', el = (t, c, x) => { const n = document.createElement(t); if (c) n.className = c; if (x) n.textContent = x; return n; };
@@ -23,37 +23,53 @@
   extra.forEach((ns, id) => ns.forEach(n => byId.has(id) && put(n, byId.get(id))));
   cards.forEach(a => [...parts(title(a)), ...akaNames(a.id)].forEach(n => put(n, a)));
 
-  /* BM25 over cards and names. A name counts three times, a sentence and the everyday phrases once. */
+  /* One ranking for cards and names. A title or other name counts twice, a sentence and the everyday phrases once, the notes of a card a little (BM25).
+     Next to that, one phrase that holds many of the words beats words spread over the entry. "pop up" and "popup" are one word, and a word of the same meaning
+     (SAME_WORDS) counts as half a match. */
   let ix = null;
-  const words = t => toks(t).filter(w => !FILL.has(w)).map(stem);
+  const JOIN = /\b(pop|drop|pull|roll|mouse|scroll|tool|side|check|text|tick|slide|place|key|short|pick)[\s-]+(ups?|downs?|over|bars?|tips?|box|boxes|shows?|holders?|boards?|cuts?|lists?)\b/g;
+  const words = t => toks(norm(t).replace(JOIN, '$& $1$2')).filter(w => !FILL.has(w)).map(stem);
+  const same = new Map(); SAME_WORDS.trim().split(/\r?\n/).forEach(l => { const g = l.split(' ').map(stem); g.forEach(w => same.set(w, new Set([...(same.get(w) || []), ...g.filter(x => x !== w)]))); });
   function index() { if (ix) return ix; const docs = [], post = new Map(); let sum = 0;
-    const add = (it, strong, plain) => { const tf = new Map(); let n = 0; const put = (t, k) => words(t).forEach(w => { tf.set(w, (tf.get(w) || 0) + k); n += k; }); put(strong, 3); put(plain, 1); const i = docs.push({ it, n }) - 1; sum += n; tf.forEach((f, w) => (post.get(w) || post.set(w, []).get(w)).push([i, f])); };
-    cards.forEach(a => add(a, [title(a), ...akaNames(a.id), ...(extra.get(a.id) || [])].join(' '), IDX.get(a)[1].t + ' ' + (SAY[a.id] || '').replace(/\|/g, ' ')));
-    list.forEach(e => add(e, [e.name, ...e.aka].join(' '), e.def + ' ' + e.say));
+    const add = (it, strong, plain, note, say) => { const tf = new Map(), ph = new Map(); let n = 0; const put = (t, k) => words(t).forEach(w => { tf.set(w, (tf.get(w) || 0) + k); n += k; });
+      strong.forEach(t => put(t, 2)); put(plain, 1); put(note, .2); say.forEach(t => put(t, 1));
+      [...strong, ...say.filter(t => t[0] !== '+')].forEach((t, p) => words(t).forEach(w => (ph.get(w) || ph.set(w, new Set()).get(w)).add(p)));
+      const i = docs.push({ it, n, ph }) - 1; sum += n; tf.forEach((f, w) => (post.get(w) || post.set(w, []).get(w)).push([i, f])); };
+    cards.forEach(a => add(a, [title(a), ...akaNames(a.id), ...(extra.get(a.id) || [])], IDX.get(a)[1].t, IDX.get(a)[2].t, (SAY[a.id] || '').split('|')));
+    list.forEach(e => add(e, [e.name, ...e.aka], e.def, '', e.say.split('; ')));
     return ix = { docs, post, avg: sum / docs.length, vocab: [...post.keys()] }; }
-  function rank(v) { const { docs, post, avg, vocab } = index(), q = [...new Set(words(v))].filter(w => w.length > 1 || /\d/.test(w)), score = new Map(), cov = new Map(); let mass = 0;
-    q.forEach(w => { /* the same word; if we do not know it, a longer word that it starts, or one wrong letter */
-      let hit = post.has(w) ? [w] : [], k = 1;
-      if (!hit.length && w.length >= 3) { hit = vocab.filter(x => x.startsWith(w)); k = .7; }
-      if (!hit.length && w.length >= 5) { hit = vocab.filter(x => x.length >= 4 && near(x, w)); k = .6; }
-      const best = new Map(); hit.forEach(x => post.get(x).forEach(([i, f]) => best.set(i, Math.max(best.get(i) || 0, f))));
-      const idf = Math.log(1 + (docs.length - best.size + .5) / (best.size + .5)); mass += idf;
-      best.forEach((f, i) => { score.set(i, (score.get(i) || 0) + k * idf * f * 2.2 / (f + 1.2 * (.25 + .75 * docs[i].n / avg))); cov.set(i, (cov.get(i) || 0) + k * idf); }); });
-    return [...score].sort((a, b) => b[1] - a[1] || a[0] - b[0]).map(([i, s]) => ({ it: docs[i].it, s, cov: cov.get(i) / mass })); }
+  /* the index words that a query word can stand for: the same word, a longer word that it starts, one wrong letter if we do not know it, a word of the same meaning */
+  const stands = once(w => { const { post, vocab } = index(), hit = new Map(), put = (x, k) => hit.has(x) || hit.set(x, k); if (post.has(w)) put(w, 1);
+    if (w.length >= 4) vocab.forEach(x => { if (x.startsWith(w) && x.length - w.length <= 4) put(x, .5); }); else if (!hit.size && w.length === 3) vocab.forEach(x => { if (x.startsWith(w)) put(x, .5); });
+    if (!hit.size && w.length >= 5) vocab.forEach(x => { if (x.length >= 4 && near(x, w)) put(x, x.length === w.length ? .45 : .6); });
+    const has = new Set([...hit.keys()].flatMap(x => post.get(x).map(y => y[0]))).size; (same.get(w) || []).forEach(x => { if (post.has(x)) put(x, .5); }); return { hit, has }; });
+  function rank(v) { const { docs, post, avg } = index(), q = [...new Set(words(v))].filter(w => w.length > 1 || /\d/.test(w)), score = new Map(), cov = new Map(), phr = new Map(), num = new Map(); let mass = 0;
+    q.forEach(w => { const { hit, has } = stands(w), best = new Map(); if (!hit.size) return;
+      hit.forEach((k, x) => post.get(x).forEach(([i, f]) => { const s = k * f * 2.2 / (f + 1.2 * (.3 + .7 * docs[i].n / avg)), b = best.get(i); if (!b || s > b[0]) best.set(i, [s, k]); }));
+      const m = has || best.size, idf = Math.log(1 + (docs.length - m + .5) / (m + .5)); mass += idf;
+      best.forEach(([s, k], i) => { score.set(i, (score.get(i) || 0) + idf * s); cov.set(i, (cov.get(i) || 0) + k * idf); num.set(i, (num.get(i) || 0) + 1);
+        const p = phr.get(i) || phr.set(i, new Map()).get(i), one = new Map(); hit.forEach((k, x) => (docs[i].ph.get(x) || []).forEach(j => one.set(j, Math.max(one.get(j) || 0, k)))); one.forEach((k, j) => p.set(j, (p.get(j) || 0) + k * idf)); }); });
+    const all = [...score].map(([i, s]) => { const one = Math.max(0, ...phr.get(i).values()); return { i, it: docs[i].it, s: (s + .8 * one) * (docs[i].it.nodeType ? 1 : .9), cov: cov.get(i) / mass, one: one / mass, two: num.get(i) > 1 }; }).sort((a, b) => b.s - a.s || a.i - b.i); all.words = q.length; return all; }
 
-  /* what the search knows about the words v: { same: exact names, own: exact cards, names: other names worth a look, weak,
-     lead: a name has most of the words and twice the score of every card, or no card fits. Only then does it stand above the cards; if not, one short line gives the names } */
+  /* what the search knows about the words v: { same: exact names, own: exact cards, names: other names worth a look, lead: those of them that belong to the best three
+     answers and are not far below the best card. They stand above the cards. weak: we are not sure }. The other names stay in one short line */
   let last = null;
   function look(v, f) { if (last && last.v === v && last.f === f) return last;
     const hits = [...(exact.get(keyOf(v)) || [])], same = hits.filter(x => !x.nodeType), own = hits.filter(x => x.nodeType), r = rank(v), top = r[0];
-    const card = r.find(x => x.it.nodeType), names = same.length ? [] : r.filter(x => !x.it.nodeType && x.s >= top.s * .5 && x.cov >= .3).slice(0, 3);
-    return last = { v, f, same, own, names: names.map(x => x.it), lead: !own.length && !!names.length && !top.it.nodeType && (!f.found || top.cov >= .75 && (!card || top.s > card.s * 2)), weak: !hits.length && !f.sure && !(top && top.cov >= .6) }; }
-  /* the card with that exact name comes first; so does the closest card of a name with no demo, which also makes sure that there is something to see */
+    const names = same.length ? [] : r.filter((x, i) => !x.it.nodeType && (i < 3 || x.s >= top.s * .5 && x.cov >= .3)).slice(0, 3), three = r.slice(0, 3).map(x => x.it), titled = r.words < 3 && f.titled, card = (r.find(x => x.it.nodeType) || { s: 0 }).s;
+    /* how good the best answer is: the share of the words that it holds, the share that one of its phrases holds, and how far it stands above the next answer.
+       One word out of three or more is never enough. The limit comes from old searches: under 1, the right thing was among the best three in 2 of 10, above it in 6 of 10 */
+    const fit = top ? top.cov + top.one + Math.min(1, r[1] ? top.s / r[1].s - 1 : 1) : 0;
+    return last = { v, f, r, same, own, names: names.map(x => x.it), lead: own.length || titled ? [] : names.filter(x => three.includes(x.it) && x.s >= card * .75).map(x => x.it), weak: !hits.length && !(top && fit >= 1 && (r.words < 3 || top.two)) }; }
+  /* the card with that exact name comes first; so does the closest card of a name with no demo, which also makes sure that there is something to see.
+     Then the cards stand in the order of the one ranking. A card among its best three is always there. Only one or two words that a card has in its name keep the order of findCards */
   const plain = findCards;
-  findCards = function (v, pool) { const f = plain(v, pool); if (f.named) return f; f.named = true; f.found = f.rank.size; if (pool) return f;
-    const k = look(v, f), first = [...(k.own.length ? k.own : k.same.map(e => byId.get(e.to)))], order = [...f.rank.keys()];
+  findCards = function (v, pool) { const f = plain(v, pool); if (f.named) return f; f.named = true; f.found = f.rank.size; const q = words(v); f.titled = q.length > 0 && [...f.rank.keys()].slice(0, 3).some(a => { const t = words([title(a), ...akaNames(a.id)].join(' ')); return q.every(w => t.includes(w)); }); if (pool) return f;
+    const k = look(v, f), first = [...(k.own.length ? k.own : k.same.map(e => byId.get(e.to)))], place = new Map(k.r.map((x, i) => [x.it, i]));
+    const old = k.r.words < 3 && f.titled, best = old ? [] : k.r.filter(x => x.it.nodeType).slice(0, 3).map(x => x.it), at = a => old ? 0 : place.has(a) ? place.get(a) : 9999;
+    const order = [...new Set([...best, ...[...f.rank.keys()].map((a, i) => [a, at(a), i]).sort((x, y) => x[1] - y[1] || x[2] - y[2]).map(x => x[0])])];
     if (!first.length && !order.length) k.names.forEach(e => first.push(byId.get(e.to)));
-    if (first.length) { const all = [...new Set([...first, ...order])]; f.rank = new Map(all.map((a, i) => [a, i + 1])); }
+    if (first.length || order.length) f.rank = new Map([...new Set([...first, ...order])].map((a, i) => [a, i + 1]));
     return f; };
   /* the line above the results; hit: the cards and names that have exactly these words as a name */
   const both = a => a.length < 3 ? a.join(' and ') : a.slice(0, -1).join(', ') + ' and ' + a[a.length - 1];
@@ -71,11 +87,11 @@
       if (!fHead.hidden) { fHead.textContent = 'Closest matches in your saved cards'; res.textContent = res.textContent.replace(/\. (Best|Not sure\. Closest): /, '. Closest: '); } return; }
     const f = findCards(v), k = look(v, f), shown = !fHead.hidden, all = filt === 'all';
     if (!shown && !all) { if (nores.hidden) return; const n = k.same.length + k.names.length; if (n && $('#nores-all').hidden) { norT.textContent = 'Nothing in this section matches. The names list has a match.'; $('#nores-all').hidden = false; } return; }
-    const names = all ? [...k.same, ...(k.lead ? k.names : [])] : [], hit = [...names.filter(e => k.same.includes(e)), ...k.own.filter(a => !a.hidden)];
+    const names = all ? [...k.same, ...k.lead] : [], hit = [...names.filter(e => k.same.includes(e)), ...k.own.filter(a => !a.hidden)];
     if (shown) fHead.textContent = headOf(hit, k.weak);
     if (!shown) norT.innerHTML = 'We may not have this. Try other words, ask your AI, or read <a href="/names/">the list of names</a>.';
     box.replaceChildren(...names.map(row));
-    if (all && !k.lead && k.names.length && shown) { const p = el('p', 'kx-more', 'Names with no demo: '); k.names.forEach((e, i) => { const b = el('button', '', e.name); b.type = 'button'; b.dataset.q = e.name; p.append(i ? ', ' : '', b); }); box.append(p); }
+    const rest = k.names.filter(e => !names.includes(e)); if (all && rest.length && shown) { const p = el('p', 'kx-more', (names.length ? 'More names' : 'Names') + ' with no demo: '); rest.forEach((e, i) => { const b = el('button', '', e.name); b.type = 'button'; b.dataset.q = e.name; p.append(i ? ', ' : '', b); }); box.append(p); }
     if (!hit.length) { if (shown) box.append(ask); else nores.append(ask); }
     if (names.length && shown) box.append(el('h2', 'kx-sub', k.same.length && !k.own.length ? 'Closest cards' : 'Cards with a demo'));
     box.hidden = !box.childNodes.length;
