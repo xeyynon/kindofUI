@@ -12,6 +12,7 @@ window.kindofui = {
       o.sources = sourceData(a.id); o.sourceNote = srcNote(a.id) || null;
       o.realProduct = REAL[a.id] || null;
       o.browserSupport = baselineText(a.id) || null; o.webFeatures = (BL.cards || {})[a.id] || [];
+      if (CARD_STATES[a.id]) o.states = stateRows(a.id);
       if (holdsFor(a.id)) o.holds = holdsFor(a.id);
       if (pairNote(a.id)) o.compareNote = pairNote(a.id); o.prompt = promptFor(a); o.code = split(codeFor($('.stage', a))); return o;
     });

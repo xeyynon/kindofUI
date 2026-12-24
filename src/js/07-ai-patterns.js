@@ -2,7 +2,7 @@
 /* Every AI card has one quiet "Make it fail" button. It breaks the demo in one way, and the demo offers a way back. Nothing here calls an AI: all answers are fixed text. */
 (() => { const t = $('#pb-t'), s = $('#pb-s'), st = $('#pb-st'), att = $('#pb-att'), f = $('#pb-f'), r = $('#pb-r'); if (!f) return; let lost = false;
   const x = att.innerHTML, chip = n => x.replaceAll('brief.pdf', n);
-  const u = () => s.disabled = !t.value.trim(); t.addEventListener('input', u); u();
+  const u = () => s.disabled = !t.value.trim(); t.addEventListener('input', () => { u(); t.style.height = 'auto'; t.style.height = Math.min(t.scrollHeight, 114) + 'px'; }); u();
   const say = (m, bad) => { st.textContent = m; st.classList.toggle('err', !!bad); r.hidden = !bad; };
   att.addEventListener('click', e => { const b = e.target.closest('button'); if (b) { b.closest('.fchip').remove(); $('#pb-a').focus(); } });
   on('#pb-a', 'click', () => att.insertAdjacentHTML('beforeend', chip('notes.txt')));
