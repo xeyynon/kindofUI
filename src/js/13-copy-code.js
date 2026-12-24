@@ -191,7 +191,7 @@ $$('article.demo').forEach(a => {
         const done = () => { t.textContent = 'Copied'; announce('Prompt copied'); setTimeout(() => t.textContent = 'Copy prompt', 1500); };
         const sel = () => { const r = document.createRange(); r.selectNodeContents($('.ptxt', box)); const g = getSelection(); g.removeAllRanges(); g.addRange(r); t.textContent = 'Selected, press Ctrl+C'; announce('Prompt selected. Press Ctrl+C to copy it.'); };
         try { navigator.clipboard.writeText(txt).then(done, sel); } catch (_) { sel(); } });
-        frameworkChoice(box, a); $('.code-bar span', box).textContent = /\n\/\* JS \*\/\n/.test(src) ? 'HTML + CSS + JS' : 'HTML + CSS · no JavaScript needed'; m.appendChild(box);
+        frameworkChoice(box, a); $('.code-bar span', box).textContent = /\n\/\* JS \*\/\n/.test(src) ? 'HTML + CSS + JS' : 'HTML + CSS · no JavaScript needed'; $('.cardact', m).after(box);
       if (CARD_STATES[a.id]) { const l = document.createElement('label'), c = document.createElement('input'); l.className = 'kx-states'; c.type = 'checkbox'; l.append(c, 'Add the states'); $('.code-bar span', box).after(l);
         c.addEventListener('change', () => { src = codeFor($('.stage', a), c.checked); $('code', box).textContent = src; announce(c.checked ? 'The code has the states' : 'The code has the normal version only'); }); }
       $('.code-bar button', box).addEventListener('click', ev => { const t = ev.currentTarget, c = $('code', box);
