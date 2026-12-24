@@ -37,6 +37,17 @@ chat formlayout Chat or form?
 aisteps agentplan Show the AI steps or show a plan?
 approve modal AI approval or confirm dialog?
 ratings aifeedback Stars or thumbs up and down?
+glass liquidglass Glassmorphism or Liquid Glass?
+neu clay Neumorphism or claymorphism?
+flat material Flat design or Material Design?
+flat minimal Flat design or minimalism?
+neobrutal brutal Neo-brutalism or brutalism?
+neon vaporwave Synthwave or vaporwave?
+designsystem tokens Design system or design tokens?
+atomic designsystem Atomic design or a design system?
+persona journey Persona or journey map?
+cardsort ia Card sorting or sitemap?
+hick choiceoverload Hick's law or choice overload?
 `;
   if (!/^http/.test(location.protocol)) return;
   const all = GUIDE_PAGES.trim().split(/\r?\n/).map(l => { const [a, b, ...t] = l.split(' '); return { a, b, t: t.join(' ') }; });
