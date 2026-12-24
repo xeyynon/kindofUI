@@ -129,7 +129,7 @@ const UA = {
   validation: ['Sign-up, checkout, any important form', 'Errors that show while someone still types'],
   facets: ['Large catalogs and search results', 'Small lists that fit on one screen'],
   autocomplete: ['Cities, addresses, products, people', 'Fields with few options, where radio buttons or a select work better'],
-  datatable: ['Many records to compare across columns', 'Phones, unless the table scrolls sideways or stacks its rows, and numbers that it sorts as text'],
+  datatable: ['Many records to compare across columns', 'Phones, unless the table scrolls sideways, and numbers that it sorts as text'],
   dragdrop: ['Lists to reorder, kanban, file upload', 'Drag as the only way to reorder, with no way by click, tap or keyboard'],
   optimistic: ['Likes, messages, small edits that rarely fail', 'Payments, actions that need a confirmation, and failures without a message'],
   notifications: ['Updates people need to act on', 'Marketing noise, and alerts during quiet hours'],

@@ -62,7 +62,7 @@
   /* in the field, a problem is a quiet note; outside it, an error */
   const report = note => { if (!wrong) return; if (document.activeElement === addr) tell(addr, note); else tell(addr, wrong, 'bad'); };
   const answer = () => { const v = addr.value; if (used.includes(v)) { wrong = `${v} is taken. ${v}-studio is free.`; report('This address is not free yet.'); } else tell(addr, 'This address is free.', 'good'); };
-  addr.addEventListener('input', () => { clearTimeout(timer); wrong = ''; tell(addr, ''); timer = setTimeout(() => { wrong = rule(addr.value); if (wrong) return report(''); tell(addr, 'Checking…'); timer = setTimeout(answer, 700); }, 500); });
+  addr.addEventListener('input', () => { clearTimeout(timer); wrong = ''; tell(addr, ''); timer = setTimeout(() => { wrong = rule(addr.value); if (wrong) return report(wrong); tell(addr, 'Checking…'); timer = setTimeout(answer, 700); }, 500); });
   addr.addEventListener('blur', () => { wrong = wrong || rule(addr.value); if (!wrong) return; clearTimeout(timer); report(''); });
   shop.addEventListener('change', () => tell(shop, shop.value.trim() ? '' : 'Enter a shop name.', shop.value.trim() ? '' : 'bad'));
   shop.addEventListener('input', () => { if (shop.value.trim()) tell(shop, ''); }); answer();
