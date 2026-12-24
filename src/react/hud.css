@@ -1,0 +1,5 @@
+@root { .rad: same; .pan: same; }
+.kui-hud { display: block; padding: drop; grid-template-columns: drop; gap: drop; align-items: drop; }
+.kui-hud.rad { background: linear-gradient(rgba(95,245,255,.3),rgba(95,245,255,.3)) center/1px 100% no-repeat,linear-gradient(rgba(95,245,255,.3),rgba(95,245,255,.3)) center/100% 1px no-repeat,repeating-radial-gradient(circle,transparent 0 21px,rgba(95,245,255,.25) 21px 22px) #03121a; }
+.kui-hud.pan { background-color: #081d25; }
+@media (prefers-reduced-motion: reduce) { .kui-hud.rad::before, .kui-hud .warn { animation: none; } }
