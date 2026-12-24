@@ -141,7 +141,7 @@ let FX = null;
 function finderIndex() { if (FX) return FX; const post = new Map(), cards = [...IDX.keys()];
   const add = (a, w, wt, p) => { if (!w) return; let m = post.get(w); if (!m) post.set(w, m = new Map()); let e = m.get(a); if (!e) m.set(a, e = { wt: 0, ph: new Set() }); e.wt = Math.max(e.wt, wt); if (p !== undefined) e.ph.add(p); };
   const len = new Map();
-  cards.forEach(a => { const [title, desc, note, seen, aka] = IDX.get(a), say = [title.t, ...akaNames(a.id), ...(SAY[a.id] || '').split('|')].filter(Boolean);
+  cards.forEach(a => { const [title, desc, note, seen, aka] = IDX.get(a), say = [title.t, ...akaNames(a.id), ...(SAY[a.id] || '').split('|')].filter(x => x && x[0] !== '+');
     len.set(a, say.map((s, p) => { const ws = new Set(toks(s).filter(w => !FILL.has(w)).map(stem)); ws.forEach(w => add(a, w, p ? 1 : 1.3, p)); return ws.size; }));
     toks(aka.t).forEach(w => add(a, FILL.has(w) ? '' : stem(w), 1.3)); toks(desc.t).forEach(w => add(a, FILL.has(w) ? '' : stem(w), .6)); toks(note.t).forEach(w => add(a, FILL.has(w) ? '' : stem(w), .35)); toks(seen.t).forEach(w => add(a, FILL.has(w) ? '' : stem(w), .2)); });
   return FX = { post, len, n: cards.length, vocab: [...post.keys()] }; }
