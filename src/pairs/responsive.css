@@ -1,0 +1,10 @@
+.kp-st{padding:0;overflow:hidden}
+.kp-scr{height:330px;padding:16px;overflow:auto}
+.kp-scr:focus-visible{outline-offset:-2px!important}
+.kp-hd{display:flex;flex-wrap:wrap;justify-content:space-between;gap:0 12px;margin-bottom:14px;padding-bottom:12px;border-bottom:1px solid var(--k-line)}
+.kp-cols{display:grid;gap:16px}
+.kp-wide .kp-in{width:860px}
+.kp-wide .kp-cols{grid-template-columns:repeat(3,1fr);gap:32px}
+.kp-st .kp-sum{margin:2px 0 10px;font:700 25px/1.3 "Bricolage Grotesque",system-ui,sans-serif}
+.kp-cols .kp-go{min-width:110px}
+.kp-st>[role="status"]{margin:0;padding:8px 16px 12px;border-top:1px solid var(--k-line)}

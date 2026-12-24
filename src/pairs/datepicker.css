@@ -1,0 +1,7 @@
+.kp-cal{width:100%;margin-top:12px;border-collapse:collapse;table-layout:fixed;text-align:center;font-variant-numeric:tabular-nums}
+.kp-cal th{padding:4px 0;font-size:14px;font-weight:500;color:var(--k-muted)}
+.kp-cal td{padding:1px}
+.kp-cal button{width:100%;padding:0;border:1px solid transparent;border-radius:8px;background:none}
+.kp-cal button:hover{border-color:var(--k-field)}
+.kp-cal [aria-disabled]{color:var(--k-muted);text-decoration:line-through}
+.kp-cal [aria-pressed]{background:var(--k-fg);color:var(--k-surface);font-weight:600}

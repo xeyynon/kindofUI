@@ -1,0 +1,9 @@
+.kp-ad{margin:2px 0 18px!important}
+.kp-fs{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:10px}
+.k-page .kp-fs[hidden]{display:none}
+.kp-fs label{margin:0}
+.kp-fs label:first-child{grid-column:1/-1}
+.kp-fs input{display:block;width:100%;margin-top:4px}
+.kp-st .kp-tick{display:flex;align-items:center;gap:12px;min-height:44px;margin:4px 0 0;font-weight:400}
+.kp-tick input{flex:none;width:20px;height:20px;margin:0;accent-color:var(--k-accent)}
+.kp-st .kp-go{margin-top:16px}

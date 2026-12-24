@@ -1,0 +1,5 @@
+.kp-tl{display:grid;grid-template-columns:repeat(6,1fr);gap:2px;margin:-4px -8px 16px;padding-bottom:10px;border-bottom:1px solid var(--k-line)}
+.kp-tl button{display:grid;justify-items:center;align-content:center;gap:3px;min-width:0;padding:6px 0;border:0;border-radius:8px;background:none;font-size:12px;line-height:1.2}
+.kp-tl button:hover{background:var(--k-bg)}
+.kp-st h3+.kp-sub{margin-bottom:10px}
+@media (max-width:419px){.kp-tl{grid-template-columns:repeat(3,1fr)}}

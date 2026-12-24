@@ -1,0 +1,4 @@
+.kp-line{display:flex;justify-content:space-between;gap:12px;margin:8px 0 12px!important;padding-bottom:14px!important;border-bottom:1px solid var(--k-line)}
+.kp-st .kp-tick{display:flex;align-items:center;gap:12px;min-height:44px;margin:0;font-weight:400}
+.kp-tick input{flex:none;width:20px;height:20px;margin:0;accent-color:var(--k-accent)}
+.kp-st .kp-go{width:100%;margin-top:14px}

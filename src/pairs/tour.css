@@ -1,0 +1,9 @@
+.kp-st{position:relative}
+.kp-hd{display:flex;align-items:center;justify-content:space-between;margin-bottom:8px}
+.kp-app li{padding:12px 0;border-bottom:1px solid var(--k-line)}
+.kp-ask{position:absolute;inset:0;display:grid;place-items:end center;padding:16px;border-radius:13px;background:rgb(0 0 0/.45)}
+.kp-ask>div{width:100%;padding:18px;border:1px solid var(--k-line);border-radius:12px;background:var(--k-surface)}
+.kp-tx{min-height:46px;margin-top:4px!important;font-weight:500}
+.kp-two{display:flex;justify-content:flex-end;gap:8px;margin-top:10px}
+.kp-sk{padding:0 14px;border:1px solid var(--k-field);border-radius:8px;background:var(--k-surface);font-weight:500}
+.kp-st textarea{display:block;width:100%;margin-top:6px}

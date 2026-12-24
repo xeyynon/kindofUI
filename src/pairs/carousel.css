@@ -1,0 +1,7 @@
+.kp-st .kp-sub{margin-bottom:12px}
+.kp-sl{min-height:150px;padding:14px 16px;border:1px solid var(--k-line);border-radius:10px}
+.kp-sl h4{font:600 17px/1.4 Figtree,system-ui,sans-serif}
+.kp-sl .kp-sub{margin-bottom:4px}
+.kp-nv{display:flex;gap:8px;margin:12px 0}
+.kp-nv button{flex:1;border:1px solid var(--k-field);border-radius:8px;background:var(--k-surface);font-weight:500}
+.kp-nv+.kp-go{width:100%}

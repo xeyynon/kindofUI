@@ -1,0 +1,7 @@
+.kp-ls li{padding:10px 0;border-bottom:1px solid var(--k-line)}
+.kp-row{display:flex;align-items:center;gap:4px}
+.kp-row>div{flex:1;min-width:0}
+.kp-inf{display:grid;place-items:center;width:44px;padding:0;border:0;background:none}
+.kp-ch{padding:0 12px;border:1px solid var(--k-field);border-radius:8px;background:var(--k-surface);font-weight:500}
+.kp-tip{margin-top:8px!important;padding:8px 12px!important;border:1px solid var(--k-field);border-radius:8px;font-size:14px}
+.k-page .kp-tip[hidden]{display:none}
