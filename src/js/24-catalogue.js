@@ -9,12 +9,12 @@ const cardName = a => $('h3', a).firstChild.textContent.trim();
 const places = new WeakMap();
 document.addEventListener('scroll', e => { const x = e.target; if (x.closest && x.closest('.stage') && x.offsetHeight) places.set(x, [x.scrollLeft, x.scrollTop]); }, { capture: true, passive: true });
 const keepPlaces = a => $$('.stage, .stage *', a).forEach(x => { const p = places.get(x); if (p) x.scrollTo({ left: p[0], top: p[1], behavior: 'instant' }); });
-function putBack() { if (!shownCard) return null; const a = shownCard; shownCard = null; stateOn(a, false); a.hidden = wasHidden; gap.replaceWith(a); gap = null; keepPlaces(a); return a; }
+function putBack() { if (!shownCard) return null; const a = shownCard; shownCard = null; breakOn(a, false); stateOn(a, false); a.hidden = wasHidden; gap.replaceWith(a); gap = null; keepPlaces(a); return a; }
 function openCard(a, how) { if (!a || a === shownCard) return;
   if (!shownCard) walk = $$('article.demo').filter(x => !x.hidden && !x.closest('section').hidden).sort((x, y) => (+x.style.order || 0) - (+y.style.order || 0));
   const first = !shownCard; putBack();
   wasHidden = a.hidden; gap = document.createElement('div'); gap.className = 'kx-gap'; gap.style.height = a.offsetHeight + 'px'; gap.style.order = a.style.order; gap.hidden = a.hidden;
-  a.before(gap); a.hidden = false; a.classList.remove('kx-slim'); detail.append(a); shownCard = a; $('.stage', a).inert = false; stateOn(a, true);
+  a.before(gap); a.hidden = false; a.classList.remove('kx-slim'); detail.append(a); shownCard = a; $('.stage', a).inert = false; stateOn(a, true); breakOn(a, true);
   $('#kx-detail-t').textContent = cardName(a); $('a', detail).href = /^http/.test(location.protocol) ? '/patterns/' + a.id : '#' + a.id;
   const i = walk.indexOf(a); $$('[data-step]', detail).forEach(b => { b.hidden = i < 0; b.disabled = !walk[i + +b.dataset.step]; });
   if (how === 'push' && first) { history.pushState(null, '', '#' + a.id); pushed = true; } else history.replaceState(null, '', '#' + a.id);

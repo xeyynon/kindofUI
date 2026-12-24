@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 // Writes one HTML page per pattern, so each pattern has its own address, title and description:
-//   patterns/<id>/index.html, patterns/index.html (the list), patterns/icon.png, patterns/offline.json, sitemap.xml, robots.txt,
+//   patterns/<id>/index.html, patterns/index.html (the list), patterns/icon.png, patterns/break-it.js, patterns/offline.json, sitemap.xml, robots.txt,
 //   names/index.html (names without a demo, from src/js/25-names-list.js),
 //   guides/ (the comparison pages, made by scripts/guide-pages.cjs from src/guides/),
 //   and the pattern list in README.md between the two pattern-list comments.
@@ -214,6 +214,13 @@ function statesOf(p) {
   return { css: SCSS.filter(l => !/\.s-/.test(l) || mine.some(c => new RegExp('\\.' + c + '(?![\\w-])').test(l))).join('\n'), js: `(() => {\n${[MENU, ...help, own.replace(/^CARD_STATES\.\w+ = /, 'const states = ')].join('\n')}\nstateMenu(document.querySelector('.${cls}'), states);\n})();` };
 }
 
+/* the "Break it" button, from the same source as on the home page. It reads the code from the code boxes below the demo */
+const BRK_CSS = cut('css/25-break-it.css'), BRK_JS = `(() => {
+${cut('js/30-break-it-bar.js').split('\nconst breakCode')[0]}
+const st = document.querySelector('.k-demo .stage'), c = n => { const p = document.querySelector('[data-k-fw="HTML"] pre[aria-label="' + n + '"]'); return p ? p.textContent : ''; };
+breakBar(st, '@id', () => ({ html: c('HTML'), css: c('CSS'), js: c('JavaScript') }))(true);
+})();`;
+
 /* the comparison pages, and the links to them from the page of each pattern */
 const { files: GUIDES, guides } = require('./guide-pages.cjs').pages(data, { head, top, esc, sourceHtml });
 
@@ -223,7 +230,7 @@ function page(p) {
   const near = Array.from({ length: Math.min(5, sec.items.length - 1) }, (_, k) => sec.items[(i + 1 + k) % sec.items.length]);
   const facts = [['Also called', p.alsoCalled], ['Good for', p.goodFor], ['Watch out', p.watchOut], ['Limits and misuse', p.limits], ['Does it hold?', p.holds && `${p.holds.verdict}. ${p.holds.study}${p.limits ? '' : ' Limit: ' + p.holds.limit}`, p.holds && p.holds.doi], ['Use something else when', listHtml(p.useInstead.map(x => `${esc(x.when)}: <a href="/patterns/${x.pattern}">${esc(x.title)}</a>`))], ['Compared side by side', guides.of(p.id).length && { html: guides.of(p.id).map(x => `<a href="/guides/${x.id}">${esc(x.t)}</a>`).join(', ') }], ['Make it work for everyone', listHtml(p.forEveryone.map(esc))], ['Seen in', p.seenIn], ['Based on', p.basedOn], ['Use it in a real product', p.realProduct], ['A picture from a real product', shotHtml(SHOTS.pictures[p.id])], ['Source', sourceHtml(p)], ['Browser support', p.browserSupport]].filter(f => f[1]);
   return head(`${p.title}: live demo, when to use it and code | kindofui`, summary(p.description), url, p.code.css) +
-    `<style>\n${p.code.css}\n</style>\n${pair ? `<style>\n${src('runner.css')}\n${pair.css}\n</style>\n` : ''}${states ? `<style>\n${states.css}\n</style>\n` : ''}</head>\n<body>\n` + top() +
+    `<style>\n${p.code.css}\n</style>\n${pair ? `<style>\n${src('runner.css')}\n${pair.css}\n</style>\n` : ''}${states ? `<style>\n${states.css}\n</style>\n` : ''}<style>\n${BRK_CSS}\n</style>\n</head>\n<body>\n` + top() +
     `<main>
 <p class="k-sec">${esc(p.sectionName)}</p>
 <h1>${esc(p.title)}</h1>
@@ -246,7 +253,7 @@ ${near.map(n => `<li><a href="/patterns/${n.id}">${esc(n.title)}</a><span>${esc(
 <footer class="k-foot"><a href="/#${p.id}">See this pattern in the full library</a></footer>
 <div id="k-say" role="status" style="position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)"></div>
 </div>
-${p.code.js ? `<script>\n${p.code.js}\n</script>\n` : ''}${states ? `<script>\n${states.js}\n</script>\n` : ''}${pair ? `<script>\n(() => {\n${pair.js}\n${src('runner.js')}\n})();\n</script>\n` : ''}<script>
+${p.code.js ? `<script>\n${p.code.js}\n</script>\n` : ''}${states ? `<script>\n${states.js}\n</script>\n` : ''}<script>\n${BRK_JS.replace('@id', p.id)}\n</script>\n${pair ? `<script>\n(() => {\n${pair.js}\n${src('runner.js')}\n})();\n</script>\n` : ''}<script>
 ${COPY}
 ${PICK}${SHOTS.pictures[p.id] ? '\n' + LOST : ''}
 </script>
@@ -295,6 +302,7 @@ P.forEach(p => { if (!/^[\w-]+$/.test(p.id)) throw new Error('Unsafe id: ' + p.i
 const icon = /rel="icon"[^>]*href="data:image\/png;base64,([^"]+)"/.exec(fs.readFileSync(path.join(ROOT, 'src', 'head.html'), 'utf8'));
 if (!icon) throw new Error('No icon found in src/head.html');
 files['patterns/icon.png'] = Buffer.from(icon[1], 'base64');
+files['patterns/break-it.js'] = cut('break/break-it.js') + '\n';
 /* what "Keep offline" saves (src/js/28-offline.js): the pages, and their size in MB */
 const zlib = require('zlib'), saved = { '': fs.readFileSync(path.join(ROOT, 'ui-style-atlas.html'), 'utf8').replace(/\r\n/g, '\n'), 'patterns/': files['patterns/index.html'], 'names/': files['names/index.html'] }, mb = n => +(n / 1e6).toFixed(1);
 Object.keys(GUIDES).forEach(f => { saved[f.replace('index.html', '')] = GUIDES[f]; });
@@ -306,7 +314,7 @@ files['README.md'] = rm.replace(RE, (m, a, b) => a + readmeList() + b);
 
 const same = (f, t) => { const fp = path.join(ROOT, f); return fs.existsSync(fp) && (Buffer.isBuffer(t) ? fs.readFileSync(fp).equals(t) : fs.readFileSync(fp, 'utf8').replace(/\r\n/g, '\n') === t.replace(/\r\n/g, '\n')); };
 const stale = Object.keys(files).filter(f => !same(f, files[f]));
-const dir = path.join(ROOT, 'patterns'), extra = fs.existsSync(dir) ? fs.readdirSync(dir).filter(d => !['index.html', 'icon.png', 'offline.json'].includes(d) && !P.some(p => p.id === d)) : [];
+const dir = path.join(ROOT, 'patterns'), extra = fs.existsSync(dir) ? fs.readdirSync(dir).filter(d => !['index.html', 'icon.png', 'offline.json', 'break-it.js'].includes(d) && !P.some(p => p.id === d)) : [];
 const gdir = path.join(ROOT, 'guides'), goneGuides = fs.existsSync(gdir) ? fs.readdirSync(gdir).filter(d => d !== 'index.html' && !guides.all.some(x => x.id === d)) : [];
 /* The tested lines belong to one version of the code. When a demo changes, press its keys again. */
 const KD = JSON.parse(/id="kui-keys">([\s\S]*?)<\/script>/.exec(fs.readFileSync(path.join(ROOT, 'src/data/kui-keys.html'), 'utf8'))[1]), hash = p => require('crypto').createHash('sha256').update(p.code.html + '\n' + p.code.css + '\n' + p.code.js).digest('hex').slice(0, 10);

@@ -33,7 +33,7 @@
   }
   btn.addEventListener('click', () => { if (!dlg.isConnected) document.body.appendChild(dlg); if (!dlg.open) dlg.showModal(); if (!busy) { say.textContent = ''; look(); } });
   save.addEventListener('click', async () => { if (busy) { stop = true; return; } busy = true; remove.hidden = true; const end = await fill(); busy = false; run.hidden = true; await look(); say.textContent = end; if (dlg.open) { if (save.hidden) $('#of-close', dlg).focus(); } else announce(end); });
-  remove.addEventListener('click', async () => { try { const c = await open(); for (const r of await c.keys()) if (r.url !== HOME) await c.delete(r); say.textContent = 'The copy is removed. This page still opens without a network.'; } catch (_) { say.textContent = 'The browser did not remove the copy. Try again.'; } const t = say.textContent; await look(); say.textContent = t; if (remove.hidden) (save.hidden ? $('#of-close', dlg) : save).focus(); });
+  remove.addEventListener('click', async () => { try { const c = await open(); for (const r of await c.keys()) if (r.url !== HOME && !r.url.endsWith('break-it.js')) await c.delete(r); say.textContent = 'The copy is removed. This page still opens without a network.'; } catch (_) { say.textContent = 'The browser did not remove the copy. Try again.'; } const t = say.textContent; await look(); say.textContent = t; if (remove.hidden) (save.hidden ? $('#of-close', dlg) : save).focus(); });
   $('#of-close', dlg).addEventListener('click', () => dlg.close());
   dlg.addEventListener('click', e => { if (e.target === dlg) dlg.close(); });
 })();
