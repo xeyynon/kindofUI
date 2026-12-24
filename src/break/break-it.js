@@ -183,7 +183,7 @@ cmdk|#cmd-list li>span`;
     const was = t.data.trim(); for (const x of [e, ...(e.closest('li,tr') || e).querySelectorAll('[title],[aria-label]')]) for (const k of ['title', 'aria-label']) if ((x.getAttribute(k) || '').includes(was)) x.setAttribute(k, x.getAttribute(k).replace(was, () => longer(was))); t.data = longer(was); } };
   const sig = S => S.innerText.replace(/\s+/g, ' ').replace(/[\d.,]+ (ms|s|MB)\b/g, '# $1') + [...S.querySelectorAll('input,textarea,select,[aria-pressed],[aria-expanded],[aria-selected],[aria-checked],details,dialog')].map(e => (e.value || '').slice(0, 40) + (e.checked ? 'c' : '') + (e.open ? 'o' : '') + ['pressed', 'expanded', 'selected', 'checked'].map(a => e.getAttribute('aria-' + a) || '').join('')).join();
   /* one click where the main action was, on the thing that lies there now. detail counts the clicks, as in a real double click */
-  const press = (d, p, detail) => { const t = d.elementFromPoint(...p); if (t) for (const k of ['mousedown', 'mouseup', 'click']) t.dispatchEvent(new d.defaultView.MouseEvent(k, { bubbles: true, cancelable: true, composed: true, view: d.defaultView, detail, clientX: p[0], clientY: p[1] })); };
+  const press = (d, p, detail) => { const t = d.elementFromPoint(...p); if (t) for (const k of ['mousedown', 'mouseup', 'click']) t.dispatchEvent(new d.defaultView.MouseEvent(k, { bubbles: true, cancelable: true, composed: true, view: d.defaultView, detail, clientX: p[0], clientY: p[1] })); return t; };
   const spot = d => { const S = d.querySelector('.stage'), e = S.querySelectorAll(main[0])[main[1]]; if (!e) return null; for (let x = e.parentElement; S.contains(x); x = x.parentElement) { const r = e.getBoundingClientRect(), b = x.getBoundingClientRect(); if (x.scrollHeight > x.clientHeight && /auto|scroll/.test(cs(x).overflowY)) x.scrollTop += r.top < b.top ? r.top - b.top : max(0, r.bottom - b.bottom); }
     const r = e.getBoundingClientRect(); return [r.left + r.width / 2, r.top + r.height / 2]; };
 
@@ -249,10 +249,11 @@ cmdk|#cmd-list li>span`;
   const tell = r => r.F.length ? `Broken: ${r.F[0].say}${r.F.length > 1 ? `, and ${r.F.length - 1} more ${r.F.length > 2 ? 'faults' : 'fault'}` : ''}.` : `Nothing is cut. No sideways scroll. Measured: ${r.texts} ${r.texts === 1 ? 'text' : 'texts'} and ${r.controls} ${r.controls === 1 ? 'control' : 'controls'}.${r.more ? ' Scroll in the demo to see all of it.' : ''}`;
   /* the copy on the screen gets two quick clicks, an unseen copy gets one click, or two slow ones for a step that counts each time. Both must end the same */
   async function twice(c, a) { const ms = WAIT[id] || 900, n = COUNT[id], num = x => n ? x.d.querySelectorAll(n[0]).length : 0, was = num(c), start = sig(a.S), p = spot(c.d), q = spot(a.d); if (!p || !q) return 'The main action is not on the screen now.';
-    press(a.d, q, 1); press(c.d, p, 1); await wait(60); press(c.d, p, 2); await wait(ms); const one = sig(a.S); if (!once) { press(a.d, spot(a.d) || q, 1); await wait(ms); }
+    press(a.d, q, 1); press(c.d, p, 1); await wait(60); const hit = press(c.d, p, 2); await wait(ms); const one = sig(a.S); if (!once) { press(a.d, spot(a.d) || q, 1); await wait(ms); }
     const same = sig(c.S) === sig(a.S), add = num(c) - was, what = n ? `${add} ${add === 1 ? n[1] : n[2]}` : '';
     if (one === start) return 'The click changed nothing that this check can see.';
     if (once) return same ? `2 quick clicks, ${what || '1 action'}. The second click changed nothing.` : `Broken: 2 quick clicks, ${what || '2 actions'}. The second click acted again.`;
+    if (!same && hit && !hit.closest(FOC) && sig(c.S) === one) return '2 quick clicks, 1 step. The button had moved, so the second click hit nothing.';
     return same ? '2 quick clicks, 2 steps. Each click counted, as in a slow pair.' : 'Broken: 2 quick clicks do not end like 2 slow clicks.'; }
 
   const openIt = v => { open.setAttribute('aria-expanded', v); set.hidden = more.hidden = !v; root.classList.toggle('brk-in', v); const s = v && root.querySelector('.state-menu select'); if (s) { if (s.value !== 'Normal') { s.value = 'Normal'; s.dispatchEvent(new Event('change')); } } on.clear(); clear(); paint(); if (v) fit(); say(v ? CALM : REST); };
