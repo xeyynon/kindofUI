@@ -6,6 +6,7 @@
 .s-cards .tx{padding:6px 8px;display:grid;gap:1px}
 .s-cards .tx b,.s-cards .tx span{min-width:0;overflow-wrap:anywhere}
 .s-cards .pr{color:#555}
+@container (max-width:240px){.s-cards .im{aspect-ratio:4}.s-cards .tx{padding:4px 5px}}
 
 .s-mason{padding:12px;overflow:hidden}
 .s-mason .w{columns:4 56px;column-gap:8px}

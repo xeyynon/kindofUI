@@ -40,7 +40,7 @@
 .s-tabbar .tb button span{font-size:16px;line-height:1}
 .s-tabbar .tb button.on{color:#dd2c69}
 
-.s-side{overflow-wrap:anywhere;display:grid;grid-template-columns:130px minmax(0,1fr);font-size:12px}
+.s-side{overflow-wrap:anywhere;display:grid;grid-template-columns:min(130px,48%) minmax(0,1fr);font-size:12px}
 .s-side .sb{background:#3f0e40;color:#d7c6d8;padding:12px 10px 3px;display:grid;align-content:start;gap:3px}
 .s-side .sb b{color:#fff;font-size:13px;margin-bottom:8px}
 .s-side .sb small{font-size:10px;text-transform:uppercase;letter-spacing:.08em;opacity:.7;margin-top:8px}
