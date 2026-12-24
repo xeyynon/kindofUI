@@ -55,12 +55,15 @@
   const b = $('button', s), st = $('.act span', s); b.addEventListener('click', () => { const off = b.textContent === 'Cancel my ticket'; b.textContent = off ? 'Undo' : 'Cancel my ticket'; st.textContent = off ? 'Ticket cancelled.' : ''; });
 })();
 
-// text input: the address is checked after a pause; a slow answer for older text is dropped
-(() => { const s = $('.s-txt'); if (!s) return; const shop = $('#ti-n', s), addr = $('#ti-a', s), used = ['meera', 'pottery', 'shop', 'meera-pottery']; let timer;
+// text input: the address is checked after a pause, and an error shows only after people leave the field; a slow answer for older text is dropped
+(() => { const s = $('.s-txt'); if (!s) return; const shop = $('#ti-n', s), addr = $('#ti-a', s), used = ['meera', 'pottery', 'shop', 'meera-pottery']; let timer, wrong = '';
   const tell = (i, t, kind) => { const f = i.closest('.f'); f.classList.toggle('bad', kind === 'bad'); f.classList.toggle('good', kind === 'good'); $('.m', f).textContent = t; if (kind === 'bad') i.setAttribute('aria-invalid', 'true'); else i.removeAttribute('aria-invalid'); };
-  const answer = () => { const v = addr.value; if (used.includes(v)) tell(addr, `${v} is taken. ${v}-studio is free.`, 'bad'); else tell(addr, 'This address is free.', 'good'); };
-  addr.addEventListener('input', () => { clearTimeout(timer); tell(addr, ''); timer = setTimeout(() => { const v = addr.value; if (!v) return tell(addr, 'Enter an address for your page.', 'bad');
-    if (!/^[a-z0-9-]+$/.test(v)) return tell(addr, 'Use only small letters, numbers and hyphens.', 'bad'); tell(addr, 'Checking…'); timer = setTimeout(answer, 700); }, 500); });
+  const rule = v => !v ? 'Enter an address for your page.' : !/^[a-z0-9-]+$/.test(v) ? 'Use only small letters, numbers and hyphens.' : '';
+  /* in the field, a problem is a quiet note; outside it, an error */
+  const report = note => { if (!wrong) return; if (document.activeElement === addr) tell(addr, note); else tell(addr, wrong, 'bad'); };
+  const answer = () => { const v = addr.value; if (used.includes(v)) { wrong = `${v} is taken. ${v}-studio is free.`; report('This address is not free yet.'); } else tell(addr, 'This address is free.', 'good'); };
+  addr.addEventListener('input', () => { clearTimeout(timer); wrong = ''; tell(addr, ''); timer = setTimeout(() => { wrong = rule(addr.value); if (wrong) return report(wrong); tell(addr, 'Checking…'); timer = setTimeout(answer, 700); }, 500); });
+  addr.addEventListener('blur', () => { wrong = wrong || rule(addr.value); if (!wrong) return; clearTimeout(timer); report(''); });
   shop.addEventListener('change', () => tell(shop, shop.value.trim() ? '' : 'Enter a shop name.', shop.value.trim() ? '' : 'bad'));
   shop.addEventListener('input', () => { if (shop.value.trim()) tell(shop, ''); }); answer();
 })();

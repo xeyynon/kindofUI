@@ -33,7 +33,7 @@
     'loading:1110': ['a spinner', 'The page jumps when the content arrives. People can tap the wrong thing.', 'you do not know the layout of the result.'],
     'loading:1111': ['a skeleton', 'Grey shapes promise a layout that does not come. The real result then moves everything.', 'you know the layout of the page or list that comes.'],
     'confirm:0': ['a confirm dialog', 'People must answer a question after every action. When a question is important, they click Yes from habit. Source: NN/g on confirmation dialogs (2018).', 'people cannot undo the action and the loss is big.'],
-    'confirm:10': ['an undo message', 'The message offers something that you cannot do. The account or the money is gone.', 'you can truly reverse the action for some time.'],
+    'confirm:10': ['only an undo message', 'People can miss the message. Then the account or the money is gone.', 'the action is common and people can undo it.'],
     'confirm:11': ['a confirm dialog', 'People stop and read a question about a loss that does not matter to them.', 'the loss costs people money, work or data.'],
     'errtime:0': ['a check on Submit only', 'People complete the form, learn that the password is too short, and must invent a new one.', 'the field has no rules that people must guess.'],
     'errtime:10': ['messages at the fields only', 'An error outside the screen stays out of sight. People press Submit again, and nothing seems to happen.', 'the form is short and always in view.'],

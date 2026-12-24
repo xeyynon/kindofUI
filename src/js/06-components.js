@@ -8,12 +8,11 @@
     const err = !v ? 'Enter your email address.' : !/^[^@\s]+@[^@\s]+$/.test(v) ? 'Email needs an @, like name@example.com.'
       : !/^[^@\s]+@[^@\s]+\.[a-z]{2,}$/i.test(v) ? 'Email needs an ending, like .com or .in.' : '';
     set(e, em, err, 'Looks good.'); return err; };
-  const meter = () => { const v = p.value; let s = 0; if (v.length >= 8) s++; if (/\d/.test(v)) s++; if (/[A-Z]/.test(v)) s++; if (/[^A-Za-z0-9]/.test(v)) s++;
+  const meter = () => { const v = p.value, s = [4, 7, 11, 15].filter(n => v.length >= n).length;   /* only the length counts: NIST says not to ask for mixed characters */
     bar.style.width = (s * 25 || 6) + '%'; bar.style.background = ['#dc2626', '#f97316', '#eab308', '#22c55e', '#16a34a'][s]; return s; };
-  const vp = () => { const v = p.value, s = meter(), miss = [];
-    if (v.length < 8) miss.push(`${8 - v.length} more character${8 - v.length > 1 ? 's' : ''}`); if (!/\d/.test(v)) miss.push('a number');
-    const err = miss.length ? 'Password needs ' + miss.join(' and ') + '.' : '';
-    set(p, pm, err, s >= 4 ? 'Strong password.' : 'Good. A symbol or capital letter makes it stronger.'); return err; };
+  const vp = () => { const v = p.value, s = meter(), more = 8 - v.length;
+    const err = more > 0 ? `Password needs ${more} more character${more > 1 ? 's' : ''}.` : '';
+    set(p, pm, err, s >= 4 ? 'Good. This is a long password.' : 'Good. A longer password is stronger.'); return err; };
   const fields = [[e, ve, em], [p, vp, pm]];
   const fixed = i => { const li = $(`li[data-f="${i.id}"]`, sum); if (li && !i.getAttribute('aria-invalid')) li.remove(); if (!$('li', sum)) sum.hidden = true; };
   fields.forEach(([i, check]) => {
@@ -36,8 +35,10 @@
   const fmt = x => '₹' + x.toLocaleString('en-IN');
   const r = () => { const br = cb.filter(c => c.dataset.k === 'brand' && c.checked).map(c => c.value), cheap = $('#fac-p').checked, top = $('#fac-r').checked;
     const f = P.filter(p => (!br.length || br.includes(p[1])) && (!cheap || p[2] < 3000) && (!top || p[3] >= 4));
-    n.textContent = f.length; ch.innerHTML = cb.filter(c => c.checked).map(c => `<span>${c.parentNode.textContent.trim()}</span>`).join('');
+    n.textContent = f.length; ch.innerHTML = cb.map((c, i) => { const t = c.parentNode.textContent.trim(); return c.checked ? `<button type="button" data-i="${i}" aria-label="Remove ${t}">${t} <span aria-hidden="true">×</span></button>` : ''; }).join('');
     ul.innerHTML = f.map(p => `<li><b>${p[0]}</b><span>${fmt(p[2])} · ★${p[3]}</span></li>`).join('') || '<li>No shoes match. Remove a filter.</li>'; };
+  /* a press on a chip clears that filter; the focus goes to the next chip */
+  ch.addEventListener('click', e => { const x = e.target.closest('button'); if (!x) return; const at = [...ch.children].indexOf(x); cb[x.dataset.i].checked = false; r(); (ch.children[at] || ch.lastElementChild || $('#fac-clr')).focus(); });
   cb.forEach(c => c.addEventListener('change', r)); on('#fac-clr', 'click', () => { cb.forEach(c => c.checked = false); r(); }); r();
 })();
 
@@ -113,13 +114,15 @@ on('.s-tip .cp2', 'click', e => { const t = e.currentTarget; try { navigator.cli
   const nm = [['Arjun', 'Tickets are booked'], ['Mom', 'Call when free'], ['HR', 'Holiday list for 2027'], ['Ishita', 'Sent the photos']];
   const begin = y => { if (busy) return; y0 = y; dy = 0; l.style.transition = ind.style.transition = 'none'; };
   const pull = y => { dy = Math.max(0, Math.min(90, (y - y0) * .6)); l.style.transform = `translateY(${dy}px)`; ind.style.transform = `translateY(${dy - 40}px) rotate(${dy * 4}deg)`; };
+  /* the pull and the Refresh button load in the same way */
+  const load = () => { if (busy) return; busy = true; $('#ptr-s').textContent = 'Checking for new messages'; l.style.transition = ind.style.transition = 'transform .25s'; l.style.transform = 'translateY(48px)'; ind.style.transform = 'translateY(8px)'; ind.classList.add('go');
+      setTimeout(() => { const x = nm[k++ % nm.length]; const d = document.createElement('div'); d.className = 'it4 new'; d.innerHTML = `<b>${x[0]}</b><span>${x[1]}</span>`; $('.hd2', l).after(d); $('#ptr-s').textContent = `1 new message from ${x[0]}`;
+        ind.classList.remove('go'); l.style.transform = ''; ind.style.transform = ''; busy = false; }, 1000); };
   const end = () => { if (y0 === null) return; y0 = null; l.style.transition = ind.style.transition = 'transform .25s';
-    if (dy > 55) { busy = true; l.style.transform = 'translateY(48px)'; ind.style.transform = 'translateY(8px)'; ind.classList.add('go');
-      setTimeout(() => { const x = nm[k++ % nm.length]; const d = document.createElement('div'); d.className = 'it4 new'; d.innerHTML = `<b>${x[0]}</b><span>${x[1]}</span>`; $('.hd2', l).after(d);
-        ind.classList.remove('go'); l.style.transform = ''; ind.style.transform = ''; busy = false; }, 1000); }
-    else { l.style.transform = ''; ind.style.transform = ''; } dy = 0; };
+    if (dy > 55) load(); else { l.style.transform = ''; ind.style.transform = ''; } dy = 0; };
+  $('#ptr-b').addEventListener('click', load);
   // mouse and pen: pointer events
-  l.addEventListener('pointerdown', e => { if (e.pointerType === 'touch') return; begin(e.clientY); if (y0 !== null) l.setPointerCapture(e.pointerId); });
+  l.addEventListener('pointerdown', e => { if (e.pointerType === 'touch' || e.target.closest('button')) return; begin(e.clientY); if (y0 !== null) l.setPointerCapture(e.pointerId); });
   l.addEventListener('pointermove', e => { if (e.pointerType !== 'touch' && y0 !== null) pull(e.clientY); });
   l.addEventListener('pointerup', e => { if (e.pointerType !== 'touch') end(); }); l.addEventListener('pointercancel', e => { if (e.pointerType !== 'touch') end(); });
   // touch: take over only a downward pull; an upward drag or a scroll already under way stays with the page

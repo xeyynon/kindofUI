@@ -29,6 +29,10 @@
   const draw = () => { const lo = +a.value, hi = +z.value; $('output', s).textContent = money(lo) + ' to ' + money(hi); a.setAttribute('aria-valuetext', money(lo)); z.setAttribute('aria-valuetext', money(hi));
     const f = $('.tr>i', s); f.style.left = `calc(12px + (100% - 24px) * ${lo / M})`; f.style.right = `calc(12px + (100% - 24px) * ${1 - hi / M})`; let n = 0; [...bars.children].forEach((b, i) => { const on = i * 500 >= lo && i * 500 < hi; b.classList.toggle('on', on); if (on) n += H[i]; }); $('.n', s).textContent = n + ' stays'; a.style.zIndex = lo > M / 2 ? 2 : 1; z.style.zIndex = lo > M / 2 ? 1 : 2; };
   a.addEventListener('input', () => { a.value = Math.min(+a.value, +z.value - 500); draw(); }); z.addEventListener('input', () => { z.value = Math.max(+z.value, +a.value + 500); draw(); }); draw();
+  /* a press on the line moves the handle that is nearer, so nobody has to drag (WCAG 2.5.7) */
+  const tr = $('.tr', s); let onLine = false; tr.addEventListener('pointerdown', e => { onLine = e.target === tr; });
+  tr.addEventListener('click', e => { if (!onLine) return; onLine = false; const b = tr.getBoundingClientRect(), v = Math.round((e.clientX - b.left - 12) / (b.width - 24) * M / 500) * 500, i = Math.abs(v - a.value) < Math.abs(v - z.value) || v < +a.value ? a : z;
+    i.focus(); i.value = v; i.dispatchEvent(new Event('input', { bubbles: true })); });
 })();
 
 // tag input: Enter or comma adds, Backspace in an empty field removes the last one, a repeat is shown and not added

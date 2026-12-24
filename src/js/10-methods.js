@@ -1,5 +1,17 @@
 /* ---------- Methods ---------- */
 if (Srt) $$('.s-cs .cl2').forEach(el => new Srt(el, { group: 'cs', animation: 150 }));
+// the same moves without a drag: Up and Down move a card in its group, Left and Right move it to the group beside it; or press a card, then press the new place (WCAG 2.5.7)
+if ($('.s-cs')) { const cs = $('.s-cs'), say = $('#cs-say'), piles = $$('.cl2', cs); let up = null;
+  const pick = c => { if (up) { up.classList.remove('up'); up.setAttribute('aria-pressed', 'false'); } up = c; if (c) { c.classList.add('up'); c.setAttribute('aria-pressed', 'true'); say.textContent = c.textContent + ' picked up. Choose the group.'; } };
+  /* put card c in a list, before another card or at the end */
+  const put = (c, list, next) => { list.insertBefore(c, next); c.focus(); say.textContent = `${c.textContent} moved to ${list.previousElementSibling.textContent}, position ${[...list.children].indexOf(c) + 1} of ${list.children.length}`; };
+  cs.addEventListener('click', e => { const c = e.target.closest('.cl2 span'), box = e.target.closest('.pile, .grps > div'); if (!up) { if (c) pick(c); return; } if (!box) return; const m = up; pick(null); if (c === m) return;
+    const list = $('.cl2', box), L = [...list.children]; put(m, list, !c ? null : L.includes(m) && L.indexOf(m) < L.indexOf(c) ? c.nextElementSibling : c); });
+  cs.addEventListener('keydown', e => { const c = e.target.closest('.cl2 span'); if (!c) return; const list = c.parentNode, i = [...list.children].indexOf(c), k = piles.indexOf(list), side = { ArrowLeft: piles[k - 1], ArrowRight: piles[k + 1] }[e.key];
+    if (e.key === 'Escape') { if (!up) return; e.stopPropagation(); pick(null); say.textContent = 'Nothing moved.'; } else if (e.key === 'Enter' || e.key === ' ') { if (!e.repeat) c.click(); } else if (!/^Arrow/.test(e.key)) return;
+    else if (side) put(c, side, side.children[i] || null); else if (e.key === 'ArrowUp' && i) put(c, list, list.children[i - 1]); else if (e.key === 'ArrowDown' && c.nextElementSibling) put(c, list, list.children[i + 2] || null);
+    e.preventDefault(); });
+  cs.addEventListener('start', () => pick(null)); }   // SortableJS sends "start" when a drag starts
 on('#fid-b', 'click', () => { $('#fid-p .v1').hidden = true; $('#fid-p .v2').hidden = false; });
 on('#fid-x', 'click', () => { $('#fid-p .v2').hidden = true; $('#fid-p .v1').hidden = false; });
 (() => { const T = { a: { 'color.primary': '#3557e0', 'color.surface': '#ffffff', 'color.text': '#1f2430', 'radius.md': '8px', 'font.heading': 'Bricolage Grotesque' }, b: { 'color.primary': '#e8590c', 'color.surface': '#fff8f1', 'color.text': '#3b1d0c', 'radius.md': '20px', 'font.heading': 'DM Serif Display' } };

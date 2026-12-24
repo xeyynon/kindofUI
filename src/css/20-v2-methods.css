@@ -33,6 +33,8 @@
 .s-cs .cl2 span{background:#fff;border:1px solid #d6dae1;border-radius:5px;padding:4px 7px;cursor:grab;box-shadow:0 1px 2px rgba(0,0,0,.06)}
 .s-cs .pile .cl2 span{background:#fffbeb;border-color:#fde68a}
 .s-cs .sortable-ghost{opacity:.4}
+.s-cs .cl2 span:focus-visible,.s-cs .cl2 span.up{outline:2px solid #3557e0}
+.s-cs .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
 
 .s-ia{background:#fff;color:#1f2430;padding:16px;font-size:11px;display:grid;place-items:center}
 .s-ia .tree{display:grid;justify-items:center;gap:20px;width:100%}
