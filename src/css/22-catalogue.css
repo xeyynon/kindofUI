@@ -66,5 +66,10 @@
   .cat:is([data-view="compare"],[data-view="tools"]) nav.index{display:none}
   .cat>.kf{grid-area:5/1/6/-1}
 }
+/* a wide window: a fourth card in the row, at almost the same card width */
+@media (min-width:1640px){
+  .wrap.cat{max-width:1640px}
+  .cat .grid,.wrap.cat.searching>main{grid-template-columns:repeat(4,minmax(0,1fr))}
+}
 @media (min-width:960px) and (max-width:1180px){#kh-keys{display:none}}
 .kx-detail .cardact{margin-bottom:12px}
