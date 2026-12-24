@@ -1,0 +1,25 @@
+{
+ "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+ "name": "react-crumbs",
+ "type": "registry:item",
+ "title": "Breadcrumbs for React",
+ "description": "A trail that shows where you are in a hierarchy and lets you return to a higher level. Two common styles are slash and chevron.",
+ "categories": [
+  "navigation"
+ ],
+ "files": [
+  {
+   "path": "react/crumbs.tsx",
+   "type": "registry:file",
+   "target": "~/src/kindofui/react/crumbs.tsx",
+   "content": "// Breadcrumbs, from kindofui: https://kindofui.vercel.app/patterns/crumbs\n// SPDX-License-Identifier: MIT-0\nimport { Fragment } from 'react';\nimport type { ComponentProps, MouseEvent, ReactNode } from 'react';\nimport './crumbs.css';\n\nexport type BreadcrumbsProps = Omit<ComponentProps<'nav'>, 'children'> & {\n  /** The name of the trail, for a screen reader. */\n  label?: string;\n  /** From the top of the site to the page that is open. The last one needs no address. */\n  items: readonly { label: ReactNode; href?: string }[];\n  look?: 'slash' | 'chevron';\n  /** Runs before a link opens. With a router: call e.preventDefault() and go to the address yourself. */\n  onLink?: (href: string, e: MouseEvent<HTMLAnchorElement>) => void;\n};\n\nexport function Breadcrumbs({ label = 'Breadcrumb', items, look = 'slash', onLink, className = '', ...rest }: BreadcrumbsProps) {\n  const last = items.length - 1;\n  return (\n    <nav aria-label={label} {...rest} className={`kui-crumbs ${look === 'chevron' ? 'chev' : ''} ${className}`.trim()}>\n      <ol>\n        {items.map((x, i) => {\n          const href = x.href;\n          return (\n            <Fragment key={i}>\n              {i > 0 && look === 'slash' && <li aria-hidden=\"true\">/</li>}\n              <li className={i === last ? 'on' : undefined}>\n                {href !== undefined && i < last ? <a href={href} onClick={e => onLink?.(href, e)}>{x.label}</a> : <span aria-current={i === last ? 'page' : undefined}>{x.label}</span>}\n              </li>\n            </Fragment>\n          );\n        })}\n      </ol>\n    </nav>\n  );\n}\n"
+  },
+  {
+   "path": "react/crumbs.css",
+   "type": "registry:file",
+   "target": "~/src/kindofui/react/crumbs.css",
+   "content": "/* Breadcrumbs, from kindofui: https://kindofui.vercel.app/patterns/crumbs\n   SPDX-License-Identifier: MIT-0 */\n.kui-crumbs { --display: \"Bricolage Grotesque\",system-ui,sans-serif; position: relative; overflow-wrap: break-word; font: 15px/1.55 system-ui, sans-serif; color-scheme: light; font-size: 13px; display: block; color: #666; }\n/* fonts used (all on Google Fonts): Bricolage Grotesque */\n.kui-crumbs, .kui-crumbs *, .kui-crumbs *::before, .kui-crumbs *::after { box-sizing: border-box; }\n.kui-crumbs .chev { display: flex; flex-wrap: wrap; }\n.kui-crumbs .chev span { background: #e8ecf4; padding: 6px 14px 6px 18px; clip-path: polygon(0 0,calc(100% - 10px) 0,100% 50%,calc(100% - 10px) 100%,0 100%,10px 50%); margin-right: -6px; font-size: 12px; }\n.kui-crumbs .chev span:first-child { clip-path: polygon(0 0,calc(100% - 10px) 0,100% 50%,calc(100% - 10px) 100%,0 100%); padding-left: 12px; }\n.kui-crumbs .chev span.on { background: #3557e0; color: #fff; }\n.kui-crumbs ol { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; margin: 0; padding: 0; list-style: none; }\n.kui-crumbs li { min-width: 0; overflow-wrap: anywhere; }\n.kui-crumbs a { color: #3557e0; text-decoration: none; }\n.kui-crumbs a:hover { text-decoration: underline; }\n.kui-crumbs.chev { display: block; color: #1f2430; }\n.kui-crumbs.chev ol { gap: 4px 0; }\n.kui-crumbs.chev li { background: #e8ecf4; padding: 6px 14px 6px 18px; clip-path: polygon(0 0,calc(100% - 10px) 0,100% 50%,calc(100% - 10px) 100%,0 100%,10px 50%); margin-right: -6px; font-size: 12px; }\n.kui-crumbs.chev li:first-child { clip-path: polygon(0 0,calc(100% - 10px) 0,100% 50%,calc(100% - 10px) 100%,0 100%); padding-left: 12px; }\n.kui-crumbs.chev li.on { background: #3557e0; color: #fff; }\n.kui-crumbs.chev a { color: inherit; }\n.kui-crumbs.chev a:focus-visible { outline-offset: -1px; }\n"
+  }
+ ],
+ "docs": "React 19 and TypeScript. Import from ./kindofui/react/crumbs. Help: https://kindofui.vercel.app/patterns/crumbs"
+}

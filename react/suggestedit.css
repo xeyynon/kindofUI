@@ -1,0 +1,25 @@
+/* Suggested changes in the text, from kindofui: https://kindofui.vercel.app/patterns/suggestedit
+   SPDX-License-Identifier: MIT-0 */
+.kui-suggestedit { --body: "Figtree",system-ui,sans-serif; position: relative; overflow-wrap: break-word; color-scheme: light; display: flex; flex-direction: column; padding-bottom: 0; color: #1f2430; font: 13px/1.5 var(--body); gap: 8px; }
+/* fonts used (all on Google Fonts): Figtree */
+.kui-suggestedit, .kui-suggestedit *, .kui-suggestedit *::before, .kui-suggestedit *::after { box-sizing: border-box; }
+.kui-suggestedit button { font: inherit; cursor: pointer; }
+.kui-suggestedit [hidden] { display: none !important; }
+.kui-suggestedit>* { flex: none; }
+.kui-suggestedit .b { min-height: 30px; padding: 4px 11px; border: 1px solid #b9c0cc; border-radius: 7px; background: #fff; color: #1f2430; font: 500 12.5px/1.3 var(--body); white-space: nowrap; }
+.kui-suggestedit .b:hover { background: #f3f5f8; }
+.kui-suggestedit .b.p { background: #1f2430; border-color: #1f2430; color: #fff; }
+.kui-suggestedit .b.p:hover { background: #343b4b; }
+.kui-suggestedit .b:disabled { color: #6b7280; background: #f3f5f8; cursor: default; }
+.kui-suggestedit .row { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
+.kui-suggestedit p { margin: 0; }
+.kui-suggestedit .err { color: #b42318; }
+@media (pointer:coarse) {
+  .kui-suggestedit .b { min-height: 34px; }
+}
+.kui-suggestedit .tx { font-size: 14px; line-height: 1.75; }
+.kui-suggestedit del { color: #5b6475; }
+.kui-suggestedit ins { text-underline-offset: 3px; font-weight: 600; }
+.kui-suggestedit .cur { background: #e6e9f0; }
+.kui-suggestedit .now { min-height: 40px; color: #3c4454; }
+.kui-suggestedit .now.err { color: #b42318; }

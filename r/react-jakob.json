@@ -1,0 +1,25 @@
+{
+ "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+ "name": "react-jakob",
+ "type": "registry:item",
+ "title": "Jakob's law for React",
+ "description": "People spend most of their time on other sites, so they expect yours to work the same way. Use familiar patterns.",
+ "categories": [
+  "laws"
+ ],
+ "files": [
+  {
+   "path": "react/jakob.tsx",
+   "type": "registry:file",
+   "target": "~/src/kindofui/react/jakob.tsx",
+   "content": "// Jakob's law, from kindofui: https://kindofui.vercel.app/patterns/jakob\n// SPDX-License-Identifier: MIT-0\n'use client';\nimport type { ComponentProps, ReactNode } from 'react';\nimport './jakob.css';\n\nexport type StoreHeaderProps = Omit<ComponentProps<'header'>, 'children'> & {\n  /** The name or the logo of the store. */\n  brand: ReactNode;\n  homeHref?: string;\n  /** Runs when a person presses Enter in the search field. */\n  onSearch: (text: string) => void;\n  searchLabel?: string;\n  cartHref: string;\n  /** How many things are in the cart. */\n  cartCount: number;\n  cartLabel?: string;\n};\n\n/** The header that people know from other stores: the logo on the left, search in the middle, the cart on the right. */\nexport function StoreHeader({ brand, homeHref = '/', onSearch, searchLabel = 'Search products', cartHref, cartCount, cartLabel = 'Cart', className = '', ...rest }: StoreHeaderProps) {\n  return (\n    <header {...rest} className={`kui-jakob sh2 ${className}`.trim()}>\n      <b><a href={homeHref}>{brand}</a></b>\n      <form role=\"search\" onSubmit={e => { e.preventDefault(); onSearch(String(new FormData(e.currentTarget).get('q') ?? '').trim()); }}>\n        <input className=\"srch\" type=\"search\" name=\"q\" aria-label={searchLabel} placeholder={searchLabel} />\n      </form>\n      <a className=\"cart\" href={cartHref}>{cartLabel} ({cartCount})</a>\n    </header>\n  );\n}\n"
+  },
+  {
+   "path": "react/jakob.css",
+   "type": "registry:file",
+   "target": "~/src/kindofui/react/jakob.css",
+   "content": "/* Jakob's law, from kindofui: https://kindofui.vercel.app/patterns/jakob\n   SPDX-License-Identifier: MIT-0 */\n.kui-jakob { --display: \"Bricolage Grotesque\",system-ui,sans-serif; --mono: \"JetBrains Mono\",ui-monospace,monospace; position: relative; overflow-wrap: break-word; font: 15px/1.55 system-ui, sans-serif; color: #1f2430; color-scheme: light; }\n/* fonts used (all on Google Fonts): Bricolage Grotesque, JetBrains Mono */\n.kui-jakob, .kui-jakob *, .kui-jakob *::before, .kui-jakob *::after { box-sizing: border-box; }\n.kui-jakob [hidden] { display: none !important; }\n.kui-jakob.sh2 { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; background: #fff; border: 1px solid #e5e7eb; border-radius: 6px; padding: 6px; font-size: 10px; }\n.kui-jakob.sh2 b { font-family: var(--display); font-size: 12px; }\n.kui-jakob.sh2 b, .kui-jakob.sh2 .cart { flex: none; }\n.kui-jakob.sh2 .srch { flex: 1; min-width: 0; border: 1px solid #e3e6ec; border-radius: 4px; padding: 3px 5px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; width: 100%; font: inherit; color: #1f2430; background: #fff; }\n.kui-jakob.sh2 .cart { background: #111827; color: #fff; border-radius: 4px; padding: 3px 5px; white-space: nowrap; text-decoration: none; }\n.kui-jakob b a { color: inherit; text-decoration: none; }\n.kui-jakob form { flex: 1; min-width: 0; display: flex; }\n.kui-jakob.sh2 .srch::placeholder { color: #6e6e6e; opacity: 1; }\n"
+  }
+ ],
+ "docs": "React 19 and TypeScript. Import from ./kindofui/react/jakob. Help: https://kindofui.vercel.app/patterns/jakob"
+}

@@ -1,0 +1,21 @@
+/* Pull to refresh, from kindofui: https://kindofui.vercel.app/patterns/pulltorefresh
+   SPDX-License-Identifier: MIT-0 */
+.kui-pulltorefresh { --display: "Bricolage Grotesque",system-ui,sans-serif; --body: "Figtree",system-ui,sans-serif; --mono: "JetBrains Mono",ui-monospace,monospace; position: relative; overflow-wrap: break-word; font: 15px/1.55 system-ui, sans-serif; color-scheme: light; display: block; overflow: hidden; background: #fff; color: #1b1d22; font-size: 11px; }
+/* fonts used (all on Google Fonts): Bricolage Grotesque, Figtree, JetBrains Mono */
+.kui-pulltorefresh, .kui-pulltorefresh *, .kui-pulltorefresh *::before, .kui-pulltorefresh *::after { box-sizing: border-box; }
+.kui-pulltorefresh button { font: inherit; cursor: pointer; }
+.kui-pulltorefresh .ind { position: absolute; top: 8px; left: 50%; margin-left: -14px; width: 28px; height: 28px; border-radius: 50%; background: #fff; box-shadow: 0 2px 6px rgba(0,0,0,.2); display: grid; place-items: center; transform: translateY(-50px); z-index: 2; transition: transform .25s; }
+.kui-pulltorefresh .spin { width: 14px; height: 14px; border-radius: 50%; border: 2px solid #3557e0; border-right-color: transparent; }
+.kui-pulltorefresh .ind.go .spin { animation: kui-pulltorefresh-spin .7s linear infinite; }
+.kui-pulltorefresh .lst { touch-action: pan-y; cursor: grab; background: #fff; position: absolute; inset: 0; overflow-y: auto; overflow-wrap: anywhere; user-select: none; -webkit-user-select: none; transition: transform .25s; }
+.kui-pulltorefresh .hd2 { padding: 10px 12px; font: 700 15px var(--display); display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; }
+.kui-pulltorefresh .hd2 button { min-height: 24px; margin: -3px -6px -3px 0; padding: 0 6px; border: 0; border-radius: 4px; background: none; color: #3557e0; font: 600 11px var(--body); cursor: pointer; }
+.kui-pulltorefresh .hd2 button:focus-visible { outline: 2px solid #3557e0; }
+.kui-pulltorefresh .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+.kui-pulltorefresh .it4 { padding: 7px 12px; border-bottom: 1px solid #f1f2f5; display: grid; }
+.kui-pulltorefresh .it4 span { color: #6e6e6e; font-size: 10px; }
+.kui-pulltorefresh .it4.new { background: #eef1ff; }
+@keyframes kui-pulltorefresh-spin { to{transform:rotate(1turn)} }
+@media (prefers-reduced-motion:reduce) {
+  .kui-pulltorefresh .ind.go .spin { animation: none; }
+}

@@ -1,0 +1,25 @@
+{
+ "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+ "name": "react-cutlist",
+ "type": "registry:item",
+ "title": "Results count for a cut list for React",
+ "description": "A screen often loads only the first part of a list. Say how much is on the screen and how much there is, such as \"Showing 50 of 331\". Put a way to see the rest next to it.",
+ "categories": [
+  "honest"
+ ],
+ "files": [
+  {
+   "path": "react/cutlist.tsx",
+   "type": "registry:file",
+   "target": "~/src/kindofui/react/cutlist.tsx",
+   "content": "// Results count for a cut list, from kindofui: https://kindofui.vercel.app/patterns/cutlist\n// SPDX-License-Identifier: MIT-0\n'use client';\nimport { useState } from 'react';\nimport type { ComponentProps, ReactNode } from 'react';\nimport './cutlist.css';\n\nconst TEXTS = { count: (shown: number, all: number) => `Showing ${shown} of ${all}`, more: (all: number) => `Show all ${all}`, less: (first: number) => `Show only ${first}` };\n\nexport type CutTableProps = Omit<ComponentProps<'div'>, 'children'> & {\n  caption: ReactNode;\n  columns: readonly string[];\n  /** The rows that you have. The first cell names the row. */\n  rows: readonly (readonly ReactNode[])[];\n  /** How many rows there are in all. Leave it out when \"rows\" has all of them. */\n  total?: number;\n  /** How many rows show at the start. */\n  first?: number;\n  /** Loads the rows that are missing. It runs when \"rows\" is shorter than \"total\". */\n  onLoadRest?: () => void;\n  /** Your own words, for example (n, all) => `Showing ${n} of ${all} orders`. */\n  texts?: Partial<typeof TEXTS>;\n};\n\n/** A table that says how much of the list is on the screen, with a way to see the rest. */\nexport function CutTable({ caption, columns, rows, total = rows.length, first = 4, onLoadRest, texts, className = '', ...rest }: CutTableProps) {\n  const t = { ...TEXTS, ...texts };\n  const [all, setAll] = useState(false);\n  const shown = all ? rows : rows.slice(0, first);\n  const press = () => { if (!all && rows.length < total) onLoadRest?.(); setAll(!all); };\n\n  return (\n    <div {...rest} className={`kui-cutlist ${className}`.trim()}>\n      <table>\n        <caption>{caption}</caption>\n        <thead><tr>{columns.map(c => <th key={c} scope=\"col\">{c}</th>)}</tr></thead>\n        <tbody>{shown.map((r, i) => <tr key={i}>{r.map((c, k) => k ? <td key={k}>{c}</td> : <th key={k} scope=\"row\">{c}</th>)}</tr>)}</tbody>\n      </table>\n      <div className=\"ft\">\n        <span role=\"status\">{t.count(shown.length, total)}</span>\n        {total > first && (rows.length > first || onLoadRest) && <button type=\"button\" className=\"more\" aria-expanded={all} onClick={press}>{all ? t.less(first) : t.more(total)}</button>}\n      </div>\n    </div>\n  );\n}\n"
+  },
+  {
+   "path": "react/cutlist.css",
+   "type": "registry:file",
+   "target": "~/src/kindofui/react/cutlist.css",
+   "content": "/* Results count for a cut list, from kindofui: https://kindofui.vercel.app/patterns/cutlist\n   SPDX-License-Identifier: MIT-0 */\n.kui-cutlist { --body: \"Figtree\",system-ui,sans-serif; position: relative; overflow-wrap: break-word; color-scheme: light; height: auto; color: #1f2430; font: 13px/1.4 var(--body); display: flex; flex-direction: column; gap: 7px; }\n/* fonts used (all on Google Fonts): Figtree */\n.kui-cutlist, .kui-cutlist *, .kui-cutlist *::before, .kui-cutlist *::after { box-sizing: border-box; }\n.kui-cutlist button { font: inherit; cursor: pointer; }\n.kui-cutlist [hidden] { display: none !important; }\n.kui-cutlist table { width: 100%; border-collapse: collapse; font-size: 13px; }\n.kui-cutlist caption { text-align: left; font-weight: 600; font-size: 14px; padding-bottom: 3px; }\n.kui-cutlist th, .kui-cutlist td { padding: 4px 0; border-top: 1px solid #e3e6ec; font-weight: 400; text-align: left; vertical-align: top; }\n.kui-cutlist td, .kui-cutlist th:last-child { text-align: right; padding-left: 12px; font-variant-numeric: tabular-nums; }\n.kui-cutlist thead th { border: 0; font-size: 12px; color: #5b6475; }\n.kui-cutlist :is(caption,tbody th) { overflow-wrap: anywhere; }\n.kui-cutlist .ft { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 4px 10px; font-weight: 600; }\n.kui-cutlist .more { min-height: 28px; padding: 0 10px; border: 1px solid #868e9c; border-radius: 7px; background: #fff; color: #1f2430; font-weight: 500; }\n"
+  }
+ ],
+ "docs": "React 19 and TypeScript. Import from ./kindofui/react/cutlist. Help: https://kindofui.vercel.app/patterns/cutlist"
+}

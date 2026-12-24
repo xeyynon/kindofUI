@@ -1,0 +1,18 @@
+/* Hamburger menu, from kindofui: https://kindofui.vercel.app/patterns/hamburger
+   SPDX-License-Identifier: MIT-0 */
+.kui-hamburger, .kui-hamburger *, .kui-hamburger *::before, .kui-hamburger *::after { box-sizing: border-box; }
+.kui-hamburger { overflow-wrap: break-word; font: 15px/1.55 system-ui, sans-serif; color-scheme: light; position: relative; overflow: hidden; color: #1b1d22; min-height: 230px; border: 1px solid #e5e7eb; background: #fff; font-size: 14px; }
+.kui-hamburger button { font: inherit; cursor: pointer; }
+.kui-hamburger .top { display: flex; align-items: center; justify-content: space-between; padding: 10px; border-bottom: 1px solid #eee; }
+.kui-hamburger .hb { width: 28px; height: 28px; border: 0; background: none; display: grid; gap: 4px; align-content: center; padding: 4px; }
+.kui-hamburger .hb i { display: block; height: 2px; background: #1b1d22; border-radius: 2px; transition: .25s; }
+.kui-hamburger.open .hb i:nth-child(1) { transform: translateY(6px) rotate(45deg); }
+.kui-hamburger.open .hb i:nth-child(2) { opacity: 0; }
+.kui-hamburger.open .hb i:nth-child(3) { transform: translateY(-6px) rotate(-45deg); }
+.kui-hamburger .drawer { position: absolute; top: 49px; left: 0; bottom: 0; overflow-y: auto; width: 78%; background: #1b1d22; color: #fff; padding: 14px; display: grid; align-content: start; gap: 12px; font-size: 13px; transform: translateX(-100%); visibility: hidden; transition: transform .3s,visibility .3s; }
+.kui-hamburger.open .drawer { transform: none; visibility: visible; }
+.kui-hamburger .drawer a { color: inherit; text-decoration: none; }
+.kui-hamburger .drawer { --ring: #fff; }
+.kui-hamburger .drawer a[aria-current] { font-weight: 700; }
+.kui-hamburger .drawer a:hover { text-decoration: underline; }
+.kui-hamburger .end { width: 28px; }

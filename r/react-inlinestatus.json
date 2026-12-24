@@ -1,0 +1,25 @@
+{
+ "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+ "name": "react-inlinestatus",
+ "type": "registry:item",
+ "title": "Inline message vs toast for React",
+ "description": "Put errors and results next to where the person acted. Keep them on screen until the person fixes the problem. A toast that appears at the edge and then disappears is easy to miss and impossible to reread. Keep toasts for small, undoable confirmations.",
+ "categories": [
+  "interaction"
+ ],
+ "files": [
+  {
+   "path": "react/inlinestatus.tsx",
+   "type": "registry:file",
+   "target": "~/src/kindofui/react/inlinestatus.tsx",
+   "content": "// Inline message vs toast, from kindofui: https://kindofui.vercel.app/patterns/inlinestatus\n// SPDX-License-Identifier: MIT-0\n'use client';\nimport { useEffect, useRef, useState } from 'react';\nimport type { ComponentProps, ReactNode } from 'react';\nimport './inlinestatus.css';\n\nexport type SaveButtonProps = Omit<ComponentProps<'button'>, 'onClick' | 'disabled'> & {\n  /** Saves. When the promise fails, the message shows under the button and stays. */\n  onSave: () => Promise<void>;\n  /** Shows on the button while it saves. */\n  saving: ReactNode;\n  /** What went wrong, for example \"Couldn’t save your name.\" */\n  failed: ReactNode;\n  /** The button inside the message. It saves again. */\n  again: ReactNode;\n  /** Shows after a save that worked, until the next one. */\n  saved?: ReactNode;\n};\n\n/** The result stands next to the button and stays there. A message at the edge of the screen is easy to miss. */\nexport function SaveButton({ onSave, saving, failed, again, saved, children, className = '', ...rest }: SaveButtonProps) {\n  const [state, setState] = useState<'ready' | 'saving' | 'saved' | 'failed'>('ready');\n  const running = useRef(false);\n  const button = useRef<HTMLButtonElement>(null);\n  const latest = useRef(onSave);\n  useEffect(() => { latest.current = onSave; });\n\n  const save = async () => {\n    if (running.current) return;\n    running.current = true;\n    setState('saving');\n    button.current?.focus();\n    try { await latest.current(); setState('saved'); } catch { setState('failed'); }\n    running.current = false;\n  };\n\n  return (\n    <div className=\"kui-inlinestatus\">\n      <button type=\"button\" {...rest} ref={button} className={`act ${className}`.trim()} aria-disabled={state === 'saving' || undefined} onClick={() => void save()}>{state === 'saving' ? saving : children}</button>\n      <div role=\"alert\">{state === 'failed' && <p className=\"im\">{failed} <button type=\"button\" onClick={() => void save()}>{again}</button></p>}</div>\n      <div role=\"status\">{state === 'saved' && saved && <p className=\"im ok\">{saved}</p>}</div>\n    </div>\n  );\n}\n"
+  },
+  {
+   "path": "react/inlinestatus.css",
+   "type": "registry:file",
+   "target": "~/src/kindofui/react/inlinestatus.css",
+   "content": "/* Inline message vs toast, from kindofui: https://kindofui.vercel.app/patterns/inlinestatus\n   SPDX-License-Identifier: MIT-0 */\n.kui-inlinestatus { --body: \"Figtree\",system-ui,sans-serif; position: relative; overflow-wrap: break-word; font: 15px/1.55 system-ui, sans-serif; color-scheme: light; color: #1f2430; font-size: 12px; display: block; }\n/* fonts used (all on Google Fonts): Figtree */\n.kui-inlinestatus, .kui-inlinestatus *, .kui-inlinestatus *::before, .kui-inlinestatus *::after { box-sizing: border-box; }\n.kui-inlinestatus button { font: inherit; cursor: pointer; }\n.kui-inlinestatus [hidden] { display: none !important; }\n.kui-inlinestatus .act { border: 1px solid #1f2430; background: #1f2430; color: #fff; border-radius: 6px; padding: 6px 12px; font: 600 12px var(--body); }\n.kui-inlinestatus .im { color: #b3261e; font-size: 11px; font-weight: 600; margin: 8px 0 0; }\n.kui-inlinestatus .im button { border: 0; background: none; padding: 0; color: #3557e0; font: 600 11px var(--body); text-decoration: underline; }\n.kui-inlinestatus .im.ok { color: #1e6b45; }\n"
+  }
+ ],
+ "docs": "React 19 and TypeScript. Import from ./kindofui/react/inlinestatus. Help: https://kindofui.vercel.app/patterns/inlinestatus"
+}

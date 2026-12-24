@@ -1,0 +1,34 @@
+/* File upload, from kindofui: https://kindofui.vercel.app/patterns/fileupload
+   SPDX-License-Identifier: MIT-0 */
+.kui-fileupload { --body: "Figtree",system-ui,sans-serif; position: relative; overflow-wrap: break-word; font: 15px/1.55 system-ui, sans-serif; color-scheme: light; display: flex; flex-direction: column; color: #1f2a30; font-size: 13px; }
+/* fonts used (all on Google Fonts): Figtree */
+.kui-fileupload, .kui-fileupload *, .kui-fileupload *::before, .kui-fileupload *::after { box-sizing: border-box; }
+.kui-fileupload button { font: inherit; cursor: pointer; }
+.kui-fileupload [hidden] { display: none !important; }
+.kui-fileupload .sr { position: absolute; width: 1px; height: 1px; padding: 0; overflow: hidden; clip-path: inset(50%); white-space: nowrap; margin: 0; }
+.kui-fileupload>b { font-size: 15px; }
+.kui-fileupload .dz { flex: none; display: flex; align-items: center; gap: 12px; margin-top: 8px; padding: 10px 12px; border: 1px dashed #6b7a82; border-radius: 8px; color: #4d5a61; }
+.kui-fileupload .dz.over { border-style: solid; border-color: #0b5c74; background: #e8f2f5; }
+.kui-fileupload .dz label { flex: none; padding: 7px 14px; border-radius: 6px; background: #0b5c74; color: #fff; font-weight: 600; line-height: 1.53847em; cursor: pointer; }
+.kui-fileupload input:focus-visible+label { outline: 2px solid #1f4fbf; outline-offset: 2px; }
+.kui-fileupload p { flex: none; margin: 6px 0 0; font-size: 12px; line-height: 1.41667em; color: #4d5a61; }
+.kui-fileupload .er { color: #ad2419; font-weight: 600; }
+.kui-fileupload .er:empty { display: none; }
+.kui-fileupload .no { margin-top: 16px; font-size: 13px; line-height: 1.46154em; }
+.kui-fileupload ul { list-style: none; margin: 6px 0 0; padding: 0; min-height: 0; overflow-y: auto; }
+.kui-fileupload li { margin: 0; display: grid; grid-template-columns: 1fr auto; align-items: center; column-gap: 10px; padding: 5px 2px; border-top: 1px solid #e1e6e9; }
+.kui-fileupload li b { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-weight: 600; }
+.kui-fileupload li small { grid-row: 2; font-size: 12px; line-height: 1.33334em; color: #4d5a61; }
+.kui-fileupload li.fail small { color: #ad2419; font-weight: 600; }
+.kui-fileupload li div { grid-area: 1/2/3/3; display: flex; gap: 4px; }
+.kui-fileupload li button { min-height: 28px; padding: 3px 9px; border: 1px solid #9aa6ac; border-radius: 5px; background: #fff; color: #1f2a30; font: 600 12px/1.66667em var(--body); }
+.kui-fileupload progress { grid-column: 1/-1; width: 100%; height: 4px; margin-top: 3px; border: 0; -webkit-appearance: none; appearance: none; background: #dbe2e5; color: #0b5c74; }
+.kui-fileupload progress::-webkit-progress-bar { background: #dbe2e5; }
+.kui-fileupload progress::-webkit-progress-value { background: #0b5c74; }
+.kui-fileupload progress::-moz-progress-bar { background: #0b5c74; }
+.kui-fileupload .fail progress::-webkit-progress-value { background: #ad2419; }
+.kui-fileupload .fail progress::-moz-progress-bar { background: #ad2419; }
+@media (hover:hover) {
+  .kui-fileupload .dz label:hover { background: #074354; }
+  .kui-fileupload li button:hover { background: #eef2f4; }
+}

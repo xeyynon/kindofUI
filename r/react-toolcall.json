@@ -1,0 +1,25 @@
+{
+ "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+ "name": "react-toolcall",
+ "type": "registry:item",
+ "title": "Tool call with input and result for React",
+ "description": "When the AI uses a tool, one line in the chat names the tool and its state. The line opens to show what the AI sent and what came back. If the tool does not answer, the AI says so and does not guess.",
+ "categories": [
+  "ai"
+ ],
+ "files": [
+  {
+   "path": "react/toolcall.tsx",
+   "type": "registry:file",
+   "target": "~/src/kindofui/react/toolcall.tsx",
+   "content": "// Tool call with input and result, from kindofui: https://kindofui.vercel.app/patterns/toolcall\n// SPDX-License-Identifier: MIT-0\n'use client';\nimport { useId, useState } from 'react';\nimport type { ComponentProps, ReactNode } from 'react';\nimport './toolcall.css';\n\nexport type ToolCallProps = Omit<ComponentProps<'div'>, 'children'> & {\n  /** The tool and its state, for example \"Looking up parcel KB-2071\" and then \"Looked up parcel KB-2071\". */\n  line: string;\n  /** What the line opens to: which tool, what was sent, what came back. */\n  details: readonly { label: string; value: ReactNode; /** The value is code. */ code?: boolean }[];\n  /** The tool did not answer. Then the answer must not guess. */\n  failed?: boolean;\n  /** Leave it out, and the component opens and closes itself. */\n  open?: boolean;\n  defaultOpen?: boolean;\n  onOpenChange?: (open: boolean) => void;\n  /** What a screen reader says when it changes, for example the answer. Leave it out, and it says the line. */\n  announce?: string;\n  /** The answer that the assistant made from the result. */\n  children?: ReactNode;\n};\n\n/** One line in the chat for a tool that the assistant used. */\nexport function ToolCall({ line, details, failed = false, open, defaultOpen = false, onOpenChange, announce, children, className = '', ...rest }: ToolCallProps) {\n  const id = useId();\n  const [own, setOwn] = useState(defaultOpen);\n  const now = open ?? own;\n\n  return (\n    <div {...rest} className={`kui-toolcall ${className}`.trim()}>\n      <button type=\"button\" className={failed ? 'tg err' : 'tg'} aria-expanded={now} aria-controls={id} onClick={() => { if (open === undefined) setOwn(!now); onOpenChange?.(!now); }}>\n        <span>{line}</span>\n        <svg viewBox=\"0 0 16 16\" width=\"12\" height=\"12\" fill=\"none\" stroke=\"currentColor\" strokeWidth=\"1.8\" strokeLinecap=\"round\" strokeLinejoin=\"round\" aria-hidden=\"true\"><path d=\"m4 6 4 4 4-4\" /></svg>\n      </button>\n      <dl id={id} hidden={!now}>{details.map(d => [<dt key={d.label}>{d.label}</dt>, <dd key={`${d.label}-v`}>{d.code ? <code>{d.value}</code> : d.value}</dd>])}</dl>\n      {children && <p className=\"tx\">{children}</p>}\n      <p className=\"vh\" role=\"status\">{announce ?? line}</p>\n    </div>\n  );\n}\n"
+  },
+  {
+   "path": "react/toolcall.css",
+   "type": "registry:file",
+   "target": "~/src/kindofui/react/toolcall.css",
+   "content": "/* Tool call with input and result, from kindofui: https://kindofui.vercel.app/patterns/toolcall\n   SPDX-License-Identifier: MIT-0 */\n.kui-toolcall { --body: \"Figtree\",system-ui,sans-serif; --mono: \"JetBrains Mono\",ui-monospace,monospace; position: relative; overflow-wrap: break-word; color-scheme: light; display: flex; flex-direction: column; padding-bottom: 0; color: #1f2430; font: 13px/1.5 var(--body); gap: 8px; }\n/* fonts used (all on Google Fonts): Figtree, JetBrains Mono */\n.kui-toolcall, .kui-toolcall *, .kui-toolcall *::before, .kui-toolcall *::after { box-sizing: border-box; }\n.kui-toolcall button { font: inherit; cursor: pointer; }\n.kui-toolcall [hidden] { display: none !important; }\n.kui-toolcall>* { flex: none; }\n.kui-toolcall p { margin: 0; }\n.kui-toolcall .err { color: #b42318; }\n.kui-toolcall svg { flex: none; }\n.kui-toolcall .vh { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }\n.kui-toolcall .tg { align-self: start; display: flex; align-items: center; gap: 6px; min-height: 28px; padding: 0; border: 0; background: none; color: #475063; font: 500 13px var(--body); text-align: left; }\n.kui-toolcall .tg[aria-expanded=\"true\"] svg { transform: rotate(180deg); }\n.kui-toolcall .tg.err { color: #b42318; }\n.kui-toolcall dl { margin: 0; padding: 9px 11px; border: 1px solid #d6dae1; border-radius: 8px; display: grid; grid-template-columns: 68px minmax(0,1fr); gap: 4px 8px; font-size: 12px; }\n.kui-toolcall dt { color: #5b6475; }\n.kui-toolcall dd { margin: 0; }\n.kui-toolcall code { font: 11.5px/1.5 var(--mono); overflow-wrap: anywhere; }\n.kui-toolcall .tx { font-size: 14px; }\n"
+  }
+ ],
+ "docs": "React 19 and TypeScript. Import from ./kindofui/react/toolcall. Help: https://kindofui.vercel.app/patterns/toolcall"
+}

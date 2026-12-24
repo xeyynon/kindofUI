@@ -1,0 +1,19 @@
+{
+ "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+ "name": "eink",
+ "type": "registry:item",
+ "title": "E-ink / paper",
+ "description": "Grey paper, black serif text, no color and no animation. It looks calm. Real e-ink screens tire the eyes less than an ordinary screen. The same look on an ordinary screen may not.",
+ "categories": [
+  "styles"
+ ],
+ "files": [
+  {
+   "path": "parts/eink.js",
+   "type": "registry:file",
+   "target": "~/src/kindofui/eink.js",
+   "content": "// E-ink / paper, from kindofui: https://kindofui.vercel.app/patterns/eink\n// SPDX-License-Identifier: MIT-0\n// Use it as <kui-eink></kui-eink>. To change the text or the look, edit \"html\" and \"css\" below, then reload the page.\n{\nconst html = `\n<div class=\"stage s-eink\">\n    <div class=\"tp\"><span>Chapter 4 · The Harbour</span><span class=\"bat\" role=\"img\" aria-label=\"Battery 60%\"></span></div>\n    <p>The boats came in before dawn, their lamps still lit, and the whole town seemed to lean toward the water. Meena stood at the end of the pier with her father's old coat around her shoulders and counted the hulls the way he had taught her: by their sound against the posts, not by sight.</p>\n    <div class=\"ft\"><span>Page 87 of 312</span><span>12 min left in chapter</span></div>\n  </div>\n`;\n\nconst css = `\n:host { display: block; }\n:host([hidden]) { display: none; }\n/* the tag styles of your page do not change this demo */\n.s-eink :where(p) { all: revert; }\n/* base styles the site gives every demo (scoped to this demo) */\n.s-eink, .s-eink *, .s-eink *::before, .s-eink *::after { box-sizing: border-box; }\n.s-eink { position: relative; height: 290px; border-bottom: 1px solid transparent; overflow: hidden auto; overflow-wrap: break-word; font: 15px/1.55 system-ui, sans-serif; color: #1f2430; color-scheme: light; }\n.s-eink button { font: inherit; cursor: pointer; }\n.s-eink { background: #e8e6df; color: #1a1a1a; font-family: Georgia,\"Times New Roman\",serif; padding: 16px 22px; display: grid; grid-template-rows: auto 1fr auto; gap: 10px; }\n.s-eink .tp,.s-eink .ft { display: flex; justify-content: space-between; align-items: center; font: 11px Georgia,serif; color: #555; }\n.s-eink p { margin: 0; font-size: 14px; line-height: 1.6; text-align: justify; hyphens: auto; overflow: clip; }\n.s-eink .bat { width: 22px; height: 10px; border: 1.5px solid #333; border-radius: 2px; background: linear-gradient(90deg,#333 60%,transparent 60%) 1px 1px/calc(100% - 2px) calc(100% - 2px) no-repeat; }\n`;\n\nclass KuiEink extends (globalThis.HTMLElement || class {}) {\n  #life = null;\n  connectedCallback() {\n    if (this.#life) return;   // it was only moved\n    const root = this.shadowRoot || this.attachShadow({ mode: 'open' }), { signal } = this.#life = new AbortController();\n    root.innerHTML = '<style>' + css + '</style>' + html;\n  }\n  disconnectedCallback() {\n    queueMicrotask(() => { if (!this.isConnected && this.#life) { this.#life.abort(); this.#life = null; } });\n  }\n}\nif (globalThis.customElements && !customElements.get('kui-eink')) customElements.define('kui-eink', KuiEink);\n}\n"
+  }
+ ],
+ "docs": "Import src/kindofui/eink.js, then use <kui-eink>. Help: https://kindofui.vercel.app/patterns/eink"
+}

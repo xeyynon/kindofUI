@@ -1,0 +1,21 @@
+/* Optimistic UI, from kindofui: https://kindofui.vercel.app/patterns/optimistic
+   SPDX-License-Identifier: MIT-0 */
+.kui-optimistic { --body: "Figtree",system-ui,sans-serif; position: relative; font: 15px/1.55 system-ui, sans-serif; color-scheme: light; overflow-wrap: anywhere; color: #1f2430; display: grid; grid-template-columns: minmax(0,1fr); gap: 8px; align-content: start; font-size: 12px; }
+/* fonts used (all on Google Fonts): Figtree */
+.kui-optimistic, .kui-optimistic *, .kui-optimistic *::before, .kui-optimistic *::after { box-sizing: border-box; }
+.kui-optimistic button { font: inherit; cursor: pointer; }
+.kui-optimistic form { display: flex; gap: 6px; }
+.kui-optimistic form input { flex: 1; min-width: 0; border: 1px solid #cfd5dd; border-radius: 7px; padding: 8px 10px; font: 13px var(--body); color: #1f2430; }
+.kui-optimistic form button { border: 0; background: #3557e0; color: #fff; border-radius: 7px; padding: 0 14px; font-weight: 600; }
+.kui-optimistic ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 5px; }
+.kui-optimistic li { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 8px; border: 1px solid #eef0f3; border-radius: 7px; padding: 7px 10px; animation: kui-optimistic-fadeIn .25s; }
+.kui-optimistic li em { font-style: normal; font-size: 10px; color: #15803d; white-space: nowrap; }
+.kui-optimistic li.pend { color: #6e6e6e; }
+.kui-optimistic li.pend em { color: #6e6e6e; }
+.kui-optimistic li.err { border-color: #fecaca; background: #fef2f2; }
+.kui-optimistic li.err em { color: #b91c1c; }
+.kui-optimistic li em button { border: 0; background: none; color: #3557e0; font-weight: 600; font-size: 11px; margin-left: 6px; min-height: 24px; padding: 0 4px; }
+@keyframes kui-optimistic-fadeIn { from{opacity:0;transform:translateY(-4px)} }
+@media (prefers-reduced-motion:reduce) {
+  .kui-optimistic li { animation: none; }
+}

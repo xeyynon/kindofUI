@@ -1,0 +1,25 @@
+{
+ "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+ "name": "react-neu",
+ "type": "registry:item",
+ "title": "Neumorphism for React",
+ "description": "Elements look pushed out of, or pressed into, the same-colored surface. One light and one dark shadow make the effect. Low contrast makes it hard to use for real products.",
+ "categories": [
+  "styles"
+ ],
+ "files": [
+  {
+   "path": "react/neu.tsx",
+   "type": "registry:file",
+   "target": "~/src/kindofui/react/neu.tsx",
+   "content": "// Neumorphism, from kindofui: https://kindofui.vercel.app/patterns/neu\n// SPDX-License-Identifier: MIT-0\n'use client';\nimport { useState } from 'react';\nimport type { ComponentProps } from 'react';\nimport './neu.css';\n\n/** The surface. The shadows only work on this colour, so the other parts must stand in it. */\nexport function SoftPanel({ className = '', ...rest }: ComponentProps<'div'>) {\n  return <div {...rest} className={`kui-neu ${className}`.trim()} />;\n}\n\nexport type SoftToggleProps = Omit<ComponentProps<'button'>, 'aria-pressed'> & {\n  /** Leave it out, and the button keeps its own state. */\n  pressed?: boolean;\n  defaultPressed?: boolean;\n  onPressedChange?: (pressed: boolean) => void;\n};\n\n/** A button that stays in: it is on, and the next press takes it out again. */\nexport function SoftToggle({ pressed, defaultPressed = false, onPressedChange, onClick, className = '', ...rest }: SoftToggleProps) {\n  const [own, setOwn] = useState(defaultPressed);\n  const now = pressed ?? own;\n\n  return (\n    <button type=\"button\" {...rest} aria-pressed={now} className={`nb ${className}`.trim()}\n      onClick={e => { onClick?.(e); if (e.defaultPrevented) return; if (pressed === undefined) setOwn(!now); onPressedChange?.(!now); }} />\n  );\n}\n\n/** A round field that shows one value, from 0 to 100. */\nexport function SoftDial({ value, label }: { value: number; label: string }) {\n  return <div className=\"knob\" role=\"meter\" aria-label={label} aria-valuenow={value} aria-valuemin={0} aria-valuemax={100}><div>{value}%</div></div>;\n}\n"
+  },
+  {
+   "path": "react/neu.css",
+   "type": "registry:file",
+   "target": "~/src/kindofui/react/neu.css",
+   "content": "/* Neumorphism, from kindofui: https://kindofui.vercel.app/patterns/neu\n   SPDX-License-Identifier: MIT-0 */\n.kui-neu { --body: \"Figtree\",system-ui,sans-serif; position: relative; overflow-wrap: break-word; font: 15px/1.55 system-ui, sans-serif; color-scheme: light; background: #e2e7ee; display: flex; align-items: center; justify-content: center; gap: 28px; flex-wrap: wrap; color: #5e6878; padding: 24px; }\n/* fonts used (all on Google Fonts): Figtree */\n.kui-neu, .kui-neu *, .kui-neu *::before, .kui-neu *::after { box-sizing: border-box; }\n.kui-neu button { font: inherit; cursor: pointer; }\n.kui-neu .knob { width: 110px; height: 110px; border-radius: 50%; box-shadow: 9px 9px 18px #bec4ce,-9px -9px 18px #fff; display: grid; place-items: center; }\n.kui-neu .knob div { width: 76px; height: 76px; border-radius: 50%; box-shadow: inset 6px 6px 12px #c3c9d3,inset -6px -6px 12px #fff; display: grid; place-items: center; font: 700 18px var(--body); }\n.kui-neu .col { display: grid; gap: 14px; }\n.kui-neu .nb { border: 0; background: #e2e7ee; color: #5e6878; min-width: 110px; min-height: 40px; border-radius: 12px; box-shadow: 6px 6px 12px #c3c9d3,-6px -6px 12px #fff; font-weight: 600; }\n.kui-neu .nb[aria-pressed=\"true\"] { box-shadow: inset 5px 5px 10px #c3c9d3,inset -5px -5px 10px #fff; color: #1a62d3; }\n.kui-neu .nb:focus-visible { outline: 2px solid #1a62d3; outline-offset: 3px; }\n"
+  }
+ ],
+ "docs": "React 19 and TypeScript. Import from ./kindofui/react/neu. Help: https://kindofui.vercel.app/patterns/neu"
+}

@@ -1,0 +1,19 @@
+{
+ "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+ "name": "material",
+ "type": "registry:item",
+ "title": "Material Design",
+ "description": "Google's system: layered surfaces with elevation shadows, a top app bar, chips, and a floating action button for the main action.",
+ "categories": [
+  "styles"
+ ],
+ "files": [
+  {
+   "path": "parts/material.js",
+   "type": "registry:file",
+   "target": "~/src/kindofui/material.js",
+   "content": "// Material Design, from kindofui: https://kindofui.vercel.app/patterns/material\n// SPDX-License-Identifier: MIT-0\n// Use it as <kui-material></kui-material>. To change the text or the look, edit \"html\" and \"css\" below, then reload the page.\n{\nconst html = `\n<div class=\"stage s-mat\">\n    <div class=\"bar\">☰ <span>Inbox</span></div>\n    <div class=\"chips\"><span class=\"on\">Primary</span><span>Updates</span><span>Promotions</span></div>\n    <div class=\"item\"><span class=\"av\">AK</span><div><b>Ananya Kapoor</b><br><span style=\"color:#666\">Design review moved to 4 PM</span></div></div>\n    <div class=\"item\"><span class=\"av\" style=\"background:#386a20\">RS</span><div><b>Rohan Shah</b><br><span style=\"color:#666\">Here are the final icons</span></div></div>\n    <button class=\"fab\" aria-label=\"Compose\">+</button>\n  </div>\n`;\n\nconst css = `\n:host { display: block; }\n:host([hidden]) { display: none; }\n/* the tag styles of your page do not change this demo */\n.s-mat :where(button, b) { all: revert; }\n/* base styles the site gives every demo (scoped to this demo) */\n.s-mat, .s-mat *, .s-mat *::before, .s-mat *::after { box-sizing: border-box; }\n.s-mat { position: relative; height: 290px; border-bottom: 1px solid transparent; overflow: hidden auto; overflow-wrap: break-word; font: 15px/1.55 system-ui, sans-serif; color: #1f2430; color-scheme: light; }\n.s-mat button { font: inherit; cursor: pointer; }\n.s-mat { overflow-wrap: anywhere; background: #fdf7ff; color: #1d1b20; font-family: Roboto,system-ui,sans-serif; }\n.s-mat .bar { background: #6750a4; color: #fff; min-height: 52px; display: flex; align-items: center; gap: 14px; padding: 0 16px; font-size: 17px; box-shadow: 0 2px 4px rgba(0,0,0,.2); }\n.s-mat .chips { display: flex; gap: 6px; padding: 12px 14px 4px; }\n.s-mat .chips span { border: 1px solid #79747e; border-radius: 8px; padding: 4px 10px; font-size: 11px; }\n.s-mat .chips span.on { background: #e8def8; border-color: #e8def8; }\n.s-mat .item { margin: 8px 14px; background: #fff; border-radius: 12px; padding: 10px 12px; display: flex; gap: 10px; align-items: center; box-shadow: 0 1px 3px rgba(0,0,0,.18),0 1px 2px rgba(0,0,0,.1); font-size: 12px; }\n.s-mat .av { width: 32px; height: 32px; border-radius: 50%; background: #7d5260; color: #fff; display: grid; place-items: center; font-weight: 600; flex: none; }\n.s-mat .fab { position: absolute; right: 16px; bottom: 16px; width: 54px; height: 54px; border-radius: 16px; background: #eaddff; color: #21005d; border: 0; font-size: 26px; line-height: 1; box-shadow: 0 3px 6px rgba(0,0,0,.25); }\n`;\n\nclass KuiMaterial extends (globalThis.HTMLElement || class {}) {\n  #life = null;\n  connectedCallback() {\n    if (this.#life) return;   // it was only moved\n    const root = this.shadowRoot || this.attachShadow({ mode: 'open' }), { signal } = this.#life = new AbortController();\n    root.innerHTML = '<style>' + css + '</style>' + html;\n  }\n  disconnectedCallback() {\n    queueMicrotask(() => { if (!this.isConnected && this.#life) { this.#life.abort(); this.#life = null; } });\n  }\n}\nif (globalThis.customElements && !customElements.get('kui-material')) customElements.define('kui-material', KuiMaterial);\n}\n"
+  }
+ ],
+ "docs": "Import src/kindofui/material.js, then use <kui-material>. Help: https://kindofui.vercel.app/patterns/material"
+}

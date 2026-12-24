@@ -1,0 +1,19 @@
+{
+ "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+ "name": "flat",
+ "type": "registry:item",
+ "title": "Flat design",
+ "description": "Solid colors, no shadows, no gradients, no textures. Simple icons and crisp shapes.",
+ "categories": [
+  "styles"
+ ],
+ "files": [
+  {
+   "path": "parts/flat.js",
+   "type": "registry:file",
+   "target": "~/src/kindofui/flat.js",
+   "content": "// Flat design, from kindofui: https://kindofui.vercel.app/patterns/flat\n// SPDX-License-Identifier: MIT-0\n// Use it as <kui-flat></kui-flat>. To change the text or the look, edit \"html\" and \"css\" below, then reload the page.\n{\nconst html = `\n<div class=\"stage s-flat\">\n    <div class=\"w2 h2\" style=\"background:#1976d2\"><i>✉</i><span>Mail · 3 new</span></div>\n    <div style=\"background:#fb8c00;color:#151821\"><i>☀</i><span>31°</span></div>\n    <div style=\"background:#2e7d32\"><i>♫</i><span>Music</span></div>\n    <div class=\"w2\" style=\"background:#8e24aa\"><i>◷</i><span>Meeting at 10:30</span></div>\n    <div style=\"background:#d32f2f\"><i>⌂</i><span>Home</span></div>\n    <div style=\"background:#00796b\"><i>✎</i><span>Notes</span></div>\n    <div class=\"w2\" style=\"background:#3949ab\"><i>☷</i><span>Calendar</span></div>\n  </div>\n`;\n\nconst css = `\n:host { display: block; }\n:host([hidden]) { display: none; }\n/* the tag styles of your page do not change this demo */\n.s-flat :where(i) { all: revert; }\n/* base styles the site gives every demo (scoped to this demo) */\n.s-flat, .s-flat *, .s-flat *::before, .s-flat *::after { box-sizing: border-box; }\n.s-flat { position: relative; height: 290px; border-bottom: 1px solid transparent; overflow: hidden auto; overflow-wrap: break-word; font: 15px/1.55 system-ui, sans-serif; color: #1f2430; color-scheme: light; }\n.s-flat button { font: inherit; cursor: pointer; }\n.s-flat { background: #263238; padding: 12px; display: grid; grid-template-columns: repeat(4,1fr); grid-template-rows: repeat(3,1fr); gap: 6px; color: #fff; font-family: \"Segoe UI\",system-ui,sans-serif; }\n.s-flat div { padding: 8px; display: flex; flex-direction: column; justify-content: space-between; font-size: 11px; }\n.s-flat i { font-style: normal; font-size: 22px; line-height: 1; }\n.s-flat .w2 { grid-column: span 2; }\n.s-flat .h2 { grid-row: span 2; }\n`;\n\nclass KuiFlat extends (globalThis.HTMLElement || class {}) {\n  #life = null;\n  connectedCallback() {\n    if (this.#life) return;   // it was only moved\n    const root = this.shadowRoot || this.attachShadow({ mode: 'open' }), { signal } = this.#life = new AbortController();\n    root.innerHTML = '<style>' + css + '</style>' + html;\n  }\n  disconnectedCallback() {\n    queueMicrotask(() => { if (!this.isConnected && this.#life) { this.#life.abort(); this.#life = null; } });\n  }\n}\nif (globalThis.customElements && !customElements.get('kui-flat')) customElements.define('kui-flat', KuiFlat);\n}\n"
+  }
+ ],
+ "docs": "Import src/kindofui/flat.js, then use <kui-flat>. Help: https://kindofui.vercel.app/patterns/flat"
+}

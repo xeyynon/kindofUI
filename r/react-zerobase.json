@@ -1,0 +1,25 @@
+{
+ "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+ "name": "react-zerobase",
+ "type": "registry:item",
+ "title": "Bar chart from zero for React",
+ "description": "People compare the lengths of the bars, so the axis of a bar chart starts at zero. When it starts higher, a small difference looks large.",
+ "categories": [
+  "honest"
+ ],
+ "files": [
+  {
+   "path": "react/zerobase.tsx",
+   "type": "registry:file",
+   "target": "~/src/kindofui/react/zerobase.tsx",
+   "content": "// Bar chart from zero, from kindofui: https://kindofui.vercel.app/patterns/zerobase\n// SPDX-License-Identifier: MIT-0\nimport type { ComponentProps, CSSProperties, ReactNode } from 'react';\nimport './zerobase.css';\n\nexport type BarsFromZeroProps = Omit<ComponentProps<'div'>, 'title' | 'children'> & {\n  title: ReactNode;\n  /** The change in words, for example \"Up 7% since September\". */\n  note?: ReactNode;\n  /** Values of 0 or more. */\n  bars: readonly { label: string; value: number }[];\n  /** The top of the axis. Leave it out, and the chart takes the next round number. The bottom is always 0. */\n  max?: number;\n  /** Writes a number. */\n  format?: (value: number) => string;\n  /** What a screen reader says about the axis. */\n  axisText?: (max: string) => string;\n};\n\nconst round = (n: number) => { const step = 10 ** Math.floor(Math.log10(n)); return Math.ceil(n / step) * step; };\n\n/** People compare the lengths of the bars, so the axis starts at zero. */\nexport function BarsFromZero({ title, note, bars, max, format = String, axisText = m => `The axis goes from 0 to ${m}.`, style, className = '', ...rest }: BarsFromZeroProps) {\n  const most = Math.max(...bars.map(b => b.value), 0), top = Math.max(max ?? 0, most > 0 && (max ?? 0) < most ? round(most) : 0) || 1;\n  return (\n    <div {...rest} className={`kui-zerobase ${className}`.trim()} style={{ '--a': 0, '--b': top, ...style } as CSSProperties}>\n      <p className=\"cp\">{title}{note && <span>{note}</span>}</p>\n      <div className=\"ch\">\n        <p className=\"vh\">{axisText(format(top))}</p>\n        <div className=\"ax\" aria-hidden=\"true\"><span>{format(top)}</span><span>{format(0)}</span></div>\n        <ol>{bars.map(b => <li key={b.label} style={{ '--v': b.value } as CSSProperties}><b>{format(b.value)}</b><i /><span>{b.label}</span></li>)}</ol>\n      </div>\n    </div>\n  );\n}\n"
+  },
+  {
+   "path": "react/zerobase.css",
+   "type": "registry:file",
+   "target": "~/src/kindofui/react/zerobase.css",
+   "content": "/* Bar chart from zero, from kindofui: https://kindofui.vercel.app/patterns/zerobase\n   SPDX-License-Identifier: MIT-0 */\n.kui-zerobase { --body: \"Figtree\",system-ui,sans-serif; position: relative; overflow-wrap: break-word; color-scheme: light; height: auto; color: #1f2430; font: 13px/1.4 var(--body); display: flex; flex-direction: column; gap: 7px; --a: 470; --b: 520; }\n/* fonts used (all on Google Fonts): Figtree */\n.kui-zerobase, .kui-zerobase *, .kui-zerobase *::before, .kui-zerobase *::after { box-sizing: border-box; }\n.kui-zerobase p { margin: 0; }\n.kui-zerobase .cp { text-align: left; font-weight: 600; font-size: 14px; padding-bottom: 3px; }\n.kui-zerobase .vh { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }\n.kui-zerobase:has([value=\"honest\"]:checked) { --a: 0; --b: 600; }\n.kui-zerobase .cp { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 0 10px; }\n.kui-zerobase .cp span { font-weight: 400; font-size: 13px; }\n.kui-zerobase .ch { display: flex; gap: 6px; }\n.kui-zerobase .ax { display: flex; flex-direction: column; justify-content: space-between; align-self: flex-end; height: 112px; margin-bottom: calc(1.4em - 6px); font-size: 12px; line-height: 1; color: #5b6475; text-align: right; }\n.kui-zerobase ol { flex: 1; display: flex; justify-content: space-between; margin: 0; padding: 0; list-style: none; gap: 3px; font-size: 12px; text-align: center; }\n.kui-zerobase li { flex: 0 1 21%; display: flex; flex-direction: column; justify-content: flex-end; min-height: 136px; }\n.kui-zerobase li b { font-weight: 600; font-variant-numeric: tabular-nums; }\n.kui-zerobase li i { height: calc((var(--v) - var(--a)) / (var(--b) - var(--a)) * 100px); background: #5b74c4; border-bottom: 1px solid #5b6475; }\n"
+  }
+ ],
+ "docs": "React 19 and TypeScript. Import from ./kindofui/react/zerobase. Help: https://kindofui.vercel.app/patterns/zerobase"
+}

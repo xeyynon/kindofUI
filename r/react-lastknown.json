@@ -1,0 +1,25 @@
+{
+ "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+ "name": "react-lastknown",
+ "type": "registry:item",
+ "title": "Last known value (stale-while-revalidate) for React",
+ "description": "While fresh data loads, keep the data from last time on screen. Add a small \"Updating\" note and the time of the last update. When the new data arrives, change the numbers in place. People can read the old data while the new data loads, and nothing jumps.",
+ "categories": [
+  "interaction"
+ ],
+ "files": [
+  {
+   "path": "react/lastknown.tsx",
+   "type": "registry:file",
+   "target": "~/src/kindofui/react/lastknown.tsx",
+   "content": "// Last known value (stale-while-revalidate), from kindofui: https://kindofui.vercel.app/patterns/lastknown\n// SPDX-License-Identifier: MIT-0\n'use client';\nimport { useEffect, useState } from 'react';\nimport type { ComponentProps, ReactNode } from 'react';\nimport './lastknown.css';\n\nexport type LastKnownValueProps = Omit<ComponentProps<'div'>, 'children'> & {\n  label: ReactNode;\n  /** The last value that you have. Do not empty it while new data loads. */\n  value: string;\n  /** A second line, for example \"₹4.21L revenue\". */\n  detail?: ReactNode;\n  /** How old the value is, for example \"2 min ago\". When an update fails, say so here: \"Not updated. From 2 min ago\". */\n  when: ReactNode;\n  updating?: boolean;\n  /** Shows in the place of the time while new data loads. */\n  updatingText?: string;\n};\n\n/** Keeps the last value on the screen while new data loads. A new value lights up for a moment, and nothing moves. */\nexport function LastKnownValue({ label, value, detail, when, updating = false, updatingText = 'Updating', className = '', ...rest }: LastKnownValueProps) {\n  const [seen, setSeen] = useState(value);\n\n  useEffect(() => {\n    if (seen === value) return;\n    const timer = setTimeout(() => setSeen(value), 50);\n    return () => clearTimeout(timer);\n  }, [seen, value]);\n\n  return (\n    <div {...rest} className={`kui-lastknown lk-tile ${className}`.trim()} aria-busy={updating}>\n      <div className=\"lk-top\">\n        <span>{label}</span>\n        <span className=\"lk-when\" role=\"status\">{updating ? <><span className=\"lk-ring\" aria-hidden=\"true\" />{updatingText}</> : when}</span>\n      </div>\n      <div className={seen === value ? 'lk-num' : 'lk-num chg'}>{value}</div>\n      {detail && <div className=\"lk-sub\">{detail}</div>}\n    </div>\n  );\n}\n"
+  },
+  {
+   "path": "react/lastknown.css",
+   "type": "registry:file",
+   "target": "~/src/kindofui/react/lastknown.css",
+   "content": "/* Last known value (stale-while-revalidate), from kindofui: https://kindofui.vercel.app/patterns/lastknown\n   SPDX-License-Identifier: MIT-0 */\n.kui-lastknown { --display: \"Bricolage Grotesque\",system-ui,sans-serif; --body: \"Figtree\",system-ui,sans-serif; --mono: \"JetBrains Mono\",ui-monospace,monospace; position: relative; overflow-wrap: break-word; font: 15px/1.55 system-ui, sans-serif; color-scheme: light; background: #fff; color: #1f2430; font-size: 12px; }\n/* fonts used (all on Google Fonts): Bricolage Grotesque, Figtree, JetBrains Mono */\n.kui-lastknown, .kui-lastknown *, .kui-lastknown *::before, .kui-lastknown *::after { box-sizing: border-box; }\n.kui-lastknown button { font: inherit; cursor: pointer; }\n@media (max-width:420px) {\n  .kui-lastknown.lk-tile { padding: 1px 8px; }\n  .kui-lastknown .lk-top { font-size: 10px; }\n}\n.kui-lastknown.lk-tile { border: 1px solid #e3e6ec; border-radius: 8px; padding: 1px 10px; min-height: 60px; display: grid; align-content: center; gap: 1px; }\n.kui-lastknown .lk-top { display: flex; justify-content: space-between; align-items: center; gap: 0 8px; flex-wrap: wrap; color: #5f6672; font-size: 10.5px; }\n.kui-lastknown .lk-num { font: 700 18px/1.15 var(--display); font-variant-numeric: tabular-nums; transition: color 1.2s; }\n.kui-lastknown .lk-num.chg { color: #3557e0; transition: none; }\n.kui-lastknown .lk-sub { color: #5f6672; font-size: 10.5px; font-variant-numeric: tabular-nums; }\n.kui-lastknown .lk-ring { display: inline-block; width: 16px; height: 16px; border: 2px solid #d3d7df; border-top-color: #3557e0; border-radius: 50%; animation: kui-lastknown-lkspin .8s linear infinite; }\n.kui-lastknown .lk-top .lk-ring { width: 10px; height: 10px; border-width: 1.5px; margin-right: 4px; vertical-align: -1px; }\n@media (prefers-reduced-motion:reduce) {\n  .kui-lastknown .lk-ring { animation: none; }\n  .kui-lastknown .lk-num { transition: none; }\n}\n@keyframes kui-lastknown-lkspin { to{transform:rotate(360deg)} }\n"
+  }
+ ],
+ "docs": "React 19 and TypeScript. Import from ./kindofui/react/lastknown. Help: https://kindofui.vercel.app/patterns/lastknown"
+}

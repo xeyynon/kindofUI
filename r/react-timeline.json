@@ -1,0 +1,25 @@
+{
+ "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+ "name": "react-timeline",
+ "type": "registry:item",
+ "title": "Timeline for React",
+ "description": "Events in order along a line. Here it is the history of one parcel. The filled dots are events that happened, and the last event is still to come. The design system of the UK Ministry of Justice says not to use a timeline as a progress indicator.",
+ "categories": [
+  "layouts"
+ ],
+ "files": [
+  {
+   "path": "react/timeline.tsx",
+   "type": "registry:file",
+   "target": "~/src/kindofui/react/timeline.tsx",
+   "content": "// Timeline, from kindofui: https://kindofui.vercel.app/patterns/timeline\n// SPDX-License-Identifier: MIT-0\n'use client';\nimport type { ComponentProps, ReactNode } from 'react';\nimport './timeline.css';\n\nexport type TimelineStep = { title: ReactNode; detail?: ReactNode };\n\nexport type TimelineProps = Omit<ComponentProps<'div'>, 'children'> & {\n  steps: readonly TimelineStep[];\n  /** The number of the step that runs now, counted from 0. The steps before it are done. */\n  current: number;\n  /** What a screen reader says for a step that is done. The eye sees a green dot. */\n  doneLabel?: string;\n};\n\n/** The steps of one thing in time, from top to bottom. */\nexport function Timeline({ steps, current, doneLabel = 'Done', className = '', ...rest }: TimelineProps) {\n  return (\n    <div {...rest} className={`kui-timeline ${className}`.trim()}>\n      <ol>\n        {steps.map((s, i) => (\n          <li key={i} className={i < current ? 'done' : i === current ? 'cur' : undefined} aria-current={i === current ? 'step' : undefined}>\n            <b>{s.title}{i < current && <em className=\"sr\">, {doneLabel}</em>}</b>\n            {s.detail && <span>{s.detail}</span>}\n          </li>\n        ))}\n      </ol>\n    </div>\n  );\n}\n"
+  },
+  {
+   "path": "react/timeline.css",
+   "type": "registry:file",
+   "target": "~/src/kindofui/react/timeline.css",
+   "content": "/* Timeline, from kindofui: https://kindofui.vercel.app/patterns/timeline\n   SPDX-License-Identifier: MIT-0 */\n.kui-timeline, .kui-timeline *, .kui-timeline *::before, .kui-timeline *::after { box-sizing: border-box; }\n.kui-timeline { position: relative; font: 15px/1.55 system-ui, sans-serif; color-scheme: light; overflow-wrap: anywhere; color: #1f2430; font-size: 12px; }\n.kui-timeline ol { list-style: none; margin: 0; padding: 0; display: grid; gap: 14px; position: relative; }\n.kui-timeline ol::before { content: \"\"; position: absolute; left: 7px; top: 6px; bottom: 6px; width: 2px; background: #e3e6ec; }\n.kui-timeline li { position: relative; padding-left: 28px; display: grid; gap: 1px; color: #6b7280; }\n.kui-timeline li::before { content: \"\"; position: absolute; left: 0; top: 2px; width: 16px; height: 16px; border-radius: 50%; background: #fff; border: 2px solid #d0d5de; box-sizing: border-box; }\n.kui-timeline li.done, .kui-timeline li.cur { color: #1f2430; }\n.kui-timeline li.done::before { background: #16a34a; border-color: #16a34a; }\n.kui-timeline li.cur::before { border-color: #3557e0; box-shadow: 0 0 0 4px rgba(53,87,224,.2); }\n.kui-timeline li span { font-size: 11px; color: #6e6e6e; }\n.kui-timeline .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }\n"
+  }
+ ],
+ "docs": "React 19 and TypeScript. Import from ./kindofui/react/timeline. Help: https://kindofui.vercel.app/patterns/timeline"
+}

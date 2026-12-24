@@ -1,0 +1,11 @@
+/* Inline message vs toast, from kindofui: https://kindofui.vercel.app/patterns/inlinestatus
+   SPDX-License-Identifier: MIT-0 */
+.kui-inlinestatus { --body: "Figtree",system-ui,sans-serif; position: relative; overflow-wrap: break-word; font: 15px/1.55 system-ui, sans-serif; color-scheme: light; color: #1f2430; font-size: 12px; display: block; }
+/* fonts used (all on Google Fonts): Figtree */
+.kui-inlinestatus, .kui-inlinestatus *, .kui-inlinestatus *::before, .kui-inlinestatus *::after { box-sizing: border-box; }
+.kui-inlinestatus button { font: inherit; cursor: pointer; }
+.kui-inlinestatus [hidden] { display: none !important; }
+.kui-inlinestatus .act { border: 1px solid #1f2430; background: #1f2430; color: #fff; border-radius: 6px; padding: 6px 12px; font: 600 12px var(--body); }
+.kui-inlinestatus .im { color: #b3261e; font-size: 11px; font-weight: 600; margin: 8px 0 0; }
+.kui-inlinestatus .im button { border: 0; background: none; padding: 0; color: #3557e0; font: 600 11px var(--body); text-decoration: underline; }
+.kui-inlinestatus .im.ok { color: #1e6b45; }

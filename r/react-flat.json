@@ -1,0 +1,25 @@
+{
+ "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+ "name": "react-flat",
+ "type": "registry:item",
+ "title": "Flat design for React",
+ "description": "Solid colors, no shadows, no gradients, no textures. Simple icons and crisp shapes.",
+ "categories": [
+  "styles"
+ ],
+ "files": [
+  {
+   "path": "react/flat.tsx",
+   "type": "registry:file",
+   "target": "~/src/kindofui/react/flat.tsx",
+   "content": "// Flat design, from kindofui: https://kindofui.vercel.app/patterns/flat\n// SPDX-License-Identifier: MIT-0\n'use client';\nimport type { ComponentProps, ReactNode } from 'react';\nimport './flat.css';\n\nexport type FlatTilesProps = ComponentProps<'div'> & { columns?: number };\n\n/** Plain coloured tiles without shadows. Put <FlatTile> in it. */\nexport function FlatTiles({ columns = 4, className = '', style, ...rest }: FlatTilesProps) {\n  return <div {...rest} className={`kui-flat ${className}`.trim()} style={{ gridTemplateColumns: `repeat(${columns}, minmax(0, 1fr))`, ...style }} />;\n}\n\nexport type FlatTileProps = Omit<ComponentProps<'div'>, 'color' | 'children'> & {\n  label: ReactNode;\n  icon?: ReactNode;\n  /** The background. White text needs a dark colour: check that the contrast is 4.5 or more. */\n  color: string;\n  /** Dark text for a light colour. */\n  darkText?: boolean;\n  /** With an address, the whole tile is a link. */\n  href?: string;\n  wide?: boolean;\n  tall?: boolean;\n};\n\nexport function FlatTile({ label, icon, color, darkText, href, wide, tall, className = '', style, ...rest }: FlatTileProps) {\n  return (\n    <div {...rest} className={[wide && 'w2', tall && 'h2', className].filter(Boolean).join(' ') || undefined} style={{ background: color, color: darkText ? '#151821' : undefined, ...style }}>\n      <i aria-hidden=\"true\">{icon}</i><span>{href === undefined ? label : <a href={href}>{label}</a>}</span>\n    </div>\n  );\n}\n"
+  },
+  {
+   "path": "react/flat.css",
+   "type": "registry:file",
+   "target": "~/src/kindofui/react/flat.css",
+   "content": "/* Flat design, from kindofui: https://kindofui.vercel.app/patterns/flat\n   SPDX-License-Identifier: MIT-0 */\n.kui-flat, .kui-flat *, .kui-flat *::before, .kui-flat *::after { box-sizing: border-box; }\n.kui-flat { position: relative; overflow-wrap: break-word; font: 15px/1.55 system-ui, sans-serif; color-scheme: light; background: #263238; padding: 12px; display: grid; grid-template-columns: repeat(4,1fr); gap: 6px; color: #fff; font-family: \"Segoe UI\",system-ui,sans-serif; grid-auto-rows: minmax(82px,auto); }\n.kui-flat div { padding: 8px; display: flex; flex-direction: column; justify-content: space-between; font-size: 11px; position: relative; min-width: 0; }\n.kui-flat i { font-style: normal; font-size: 22px; line-height: 1; }\n.kui-flat .w2 { grid-column: span 2; }\n.kui-flat .h2 { grid-row: span 2; }\n.kui-flat a { color: inherit; text-decoration: none; }\n.kui-flat a::after { content: \"\"; position: absolute; inset: 0; }\n.kui-flat a:focus-visible { outline: none; }\n.kui-flat a:focus-visible::after { outline: 3px solid #fff; outline-offset: -4px; }\n"
+  }
+ ],
+ "docs": "React 19 and TypeScript. Import from ./kindofui/react/flat. Help: https://kindofui.vercel.app/patterns/flat"
+}

@@ -1,0 +1,25 @@
+{
+ "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+ "name": "react-persona",
+ "type": "registry:item",
+ "title": "User persona for React",
+ "description": "A persona is a short profile of a typical user, with goals, frustrations and context. The team builds it from research. It helps the team design for real people.",
+ "categories": [
+  "approaches"
+ ],
+ "files": [
+  {
+   "path": "react/persona.tsx",
+   "type": "registry:file",
+   "target": "~/src/kindofui/react/persona.tsx",
+   "content": "// User persona, from kindofui: https://kindofui.vercel.app/patterns/persona\n// SPDX-License-Identifier: MIT-0\n'use client';\nimport type { ComponentProps, ReactNode } from 'react';\nimport './persona.css';\n\nexport type PersonaProps = ComponentProps<'div'> & {\n  name: ReactNode;\n  /** The work and the place of this person. */\n  about: ReactNode;\n  /** Initials, or an <img>. */\n  picture: ReactNode;\n  /** One sentence from your interviews. Do not make it up. */\n  quote?: ReactNode;\n};\n\n/** One person that stands for a group of users. The children are the <PersonaPart>s. */\nexport function Persona({ name, about, picture, quote, className = '', children, ...rest }: PersonaProps) {\n  return (\n    <div {...rest} className={`kui-persona ${className}`.trim()}>\n      <div className=\"hd\"><i aria-hidden=\"true\">{picture}</i><span><b>{name}</b><small>{about}</small></span>{quote && <em>{quote}</em>}</div>\n      <div className=\"gr3\">{children}</div>\n    </div>\n  );\n}\n\nexport type PersonaPartProps = Omit<ComponentProps<'div'>, 'title'> & { title: ReactNode };\n\nexport function PersonaPart({ title, children, ...rest }: PersonaPartProps) {\n  return <div {...rest}><b>{title}</b>{children}</div>;\n}\n\n/** A bar for a level, for example how well this person knows computers. */\nexport function PersonaLevel({ label, value }: { label: string; /** From 0 to 100. */ value: number }) {\n  return <span className=\"mt2\" role=\"meter\" aria-label={label} aria-valuenow={value} aria-valuemin={0} aria-valuemax={100}><i style={{ width: `${value}%` }} /></span>;\n}\n"
+  },
+  {
+   "path": "react/persona.css",
+   "type": "registry:file",
+   "target": "~/src/kindofui/react/persona.css",
+   "content": "/* User persona, from kindofui: https://kindofui.vercel.app/patterns/persona\n   SPDX-License-Identifier: MIT-0 */\n.kui-persona { --body: \"Figtree\",system-ui,sans-serif; position: relative; font: 15px/1.55 system-ui, sans-serif; color-scheme: light; color: #1f2430; display: grid; gap: 10px; align-content: start; font-size: 11px; overflow-wrap: anywhere; }\n/* fonts used (all on Google Fonts): Figtree */\n.kui-persona, .kui-persona *, .kui-persona *::before, .kui-persona *::after { box-sizing: border-box; }\n.kui-persona .hd { display: grid; grid-template-columns: auto minmax(0,1fr); gap: 6px 10px; align-items: center; }\n.kui-persona .hd i { width: 42px; height: 42px; border-radius: 50%; background: linear-gradient(135deg,#f59e0b,#ef4444); color: #fff; font: 700 13px var(--body); font-style: normal; display: grid; place-items: center; overflow: hidden; }\n.kui-persona .hd span { display: grid; }\n.kui-persona .hd b { font-size: 14px; }\n.kui-persona small { color: #6e6e6e; }\n.kui-persona em { grid-column: 1/-1; font-style: italic; color: #444; font-size: 12px; line-height: 1.45; }\n.kui-persona .gr3 { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 8px; }\n.kui-persona .gr3 > div { display: grid; gap: 3px; align-content: start; }\n.kui-persona .gr3 b { font-size: 10px; text-transform: uppercase; letter-spacing: .08em; color: #6e6e6e; }\n.kui-persona ul { margin: 0; padding-left: 14px; display: grid; gap: 2px; }\n.kui-persona .mt2 { height: 6px; background: #eef0f3; border-radius: 3px; display: block; }\n.kui-persona .mt2 i { display: block; height: 100%; width: 80%; background: #3557e0; border-radius: 3px; }\n.kui-persona .hd img { width: 100%; height: 100%; object-fit: cover; }\n"
+  }
+ ],
+ "docs": "React 19 and TypeScript. Import from ./kindofui/react/persona. Help: https://kindofui.vercel.app/patterns/persona"
+}

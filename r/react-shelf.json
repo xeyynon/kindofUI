@@ -1,0 +1,25 @@
+{
+ "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+ "name": "react-shelf",
+ "type": "registry:item",
+ "title": "Horizontal scroll rows (shelves) for React",
+ "description": "Rows of items that scroll sideways, one row per category. They let people browse many items without long pages.",
+ "categories": [
+  "layouts"
+ ],
+ "files": [
+  {
+   "path": "react/shelf.tsx",
+   "type": "registry:file",
+   "target": "~/src/kindofui/react/shelf.tsx",
+   "content": "// Horizontal scroll rows (shelves), from kindofui: https://kindofui.vercel.app/patterns/shelf\n// SPDX-License-Identifier: MIT-0\n'use client';\nimport { useId } from 'react';\nimport type { ComponentProps, ReactNode } from 'react';\nimport './shelf.css';\n\nexport type ShelfProps = Omit<ComponentProps<'section'>, 'title'> & {\n  title: ReactNode;\n  /** On the right of the title, for example a link to all items. */\n  action?: ReactNode;\n  /** High posters in place of wide pictures. */\n  poster?: boolean;\n};\n\n/** One row that scrolls to the side. Put <ShelfItem> in it, and one Shelf under the other for a page. */\nexport function Shelf({ title, action, poster = false, className = '', children, ...rest }: ShelfProps) {\n  const id = useId();\n\n  return (\n    <section {...rest} aria-labelledby={id} className={`kui-shelf ${className}`.trim()}>\n      <div className=\"rh\"><b id={id}>{title}</b>{action && <span>{action}</span>}</div>\n      {/* With tabIndex, the arrow keys scroll the row. */}\n      <div className={poster ? 'tk p' : 'tk'} role=\"group\" aria-labelledby={id} tabIndex={0}>{children}</div>\n    </section>\n  );\n}\n\nexport type ShelfItemProps = {\n  title: ReactNode;\n  /** With an address, the item is a link. */\n  href?: string;\n  /** The picture, as a CSS background. */\n  background?: string;\n  /** How much is watched or done, from 0 to 100. */\n  progress?: number;\n  progressLabel?: string;\n};\n\nexport function ShelfItem({ title, href, background, progress, progressLabel = 'Watched' }: ShelfItemProps) {\n  const inside = <>{title}{progress !== undefined && <i role=\"progressbar\" aria-label={progressLabel} aria-valuenow={progress} aria-valuemin={0} aria-valuemax={100} style={{ width: `${progress}%` }} />}</>;\n\n  return href === undefined ? <div className=\"t\" style={{ background }}>{inside}</div> : <a className=\"t\" href={href} style={{ background }}>{inside}</a>;\n}\n"
+  },
+  {
+   "path": "react/shelf.css",
+   "type": "registry:file",
+   "target": "~/src/kindofui/react/shelf.css",
+   "content": "/* Horizontal scroll rows (shelves), from kindofui: https://kindofui.vercel.app/patterns/shelf\n   SPDX-License-Identifier: MIT-0 */\n.kui-shelf, .kui-shelf *, .kui-shelf *::before, .kui-shelf *::after { box-sizing: border-box; }\n.kui-shelf { position: relative; overflow-wrap: break-word; font: 15px/1.55 system-ui, sans-serif; color-scheme: light; background: #141414; color: #fff; padding: 12px 0 4px 14px; display: grid; grid-template-columns: minmax(0,1fr); align-content: start; font-size: 12px; gap: 0; }\n.kui-shelf .rh { display: flex; justify-content: space-between; padding-right: 14px; margin-bottom: 6px; }\n.kui-shelf .rh span { color: #aaa; font-size: 11px; }\n.kui-shelf .tk { display: flex; gap: 8px; overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none; padding-right: 14px; list-style: none; margin: 0; padding: 0 14px 8px 0; }\n.kui-shelf .tk::-webkit-scrollbar { display: none; }\n.kui-shelf .tk:focus-visible { outline: 2px solid #8aa2ff; outline-offset: -2px; }\n.kui-shelf .t { flex: 0 0 132px; aspect-ratio: 16/9; border-radius: 6px; scroll-snap-align: start; position: relative; display: flex; align-items: flex-end; padding: 6px; font-weight: 700; font-size: 11px; max-width: 100%; overflow: clip; overflow-wrap: anywhere; color: #fff; text-decoration: none; }\n.kui-shelf .t i { position: absolute; left: 0; bottom: 0; height: 3px; background: #e50914; }\n.kui-shelf .tk.p .t { flex-basis: 92px; aspect-ratio: 2/3; }\n.kui-shelf .rh a { color: inherit; text-decoration: none; }\n.kui-shelf .rh a:hover { text-decoration: underline; }\n.kui-shelf a.t:focus-visible { outline: 2px solid #fff; outline-offset: -3px; }\n"
+  }
+ ],
+ "docs": "React 19 and TypeScript. Import from ./kindofui/react/shelf. Help: https://kindofui.vercel.app/patterns/shelf"
+}

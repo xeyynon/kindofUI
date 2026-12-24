@@ -1,0 +1,19 @@
+{
+ "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+ "name": "holygrail",
+ "type": "registry:item",
+ "title": "Holy grail layout",
+ "description": "Header on top, footer at the bottom, and three columns between them: navigation, main content and a side panel.",
+ "categories": [
+  "layouts"
+ ],
+ "files": [
+  {
+   "path": "parts/holygrail.js",
+   "type": "registry:file",
+   "target": "~/src/kindofui/holygrail.js",
+   "content": "// Holy grail layout, from kindofui: https://kindofui.vercel.app/patterns/holygrail\n// SPDX-License-Identifier: MIT-0\n// Use it as <kui-holygrail></kui-holygrail>. To change the text or the look, edit \"html\" and \"css\" below, then reload the page.\n{\nconst html = `\n<div class=\"stage wf s-hg\"><div class=\"h\">Header</div><div class=\"n\">Nav</div><div class=\"m\">Main content</div><div class=\"a\">Aside</div><div class=\"f\">Footer</div></div>\n`;\n\nconst css = `\n:host { display: block; }\n:host([hidden]) { display: none; }\n:host { --mono: \"JetBrains Mono\",ui-monospace,monospace; }\n/* fonts used (all on Google Fonts): JetBrains Mono */\n/* base styles the site gives every demo (scoped to this demo) */\n.s-hg, .s-hg *, .s-hg *::before, .s-hg *::after { box-sizing: border-box; }\n.s-hg { position: relative; height: 290px; border-bottom: 1px solid transparent; overflow: hidden auto; overflow-wrap: break-word; font: 15px/1.55 system-ui, sans-serif; color: #1f2430; color-scheme: light; }\n.s-hg button { font: inherit; cursor: pointer; }\n.wf { background: #f3f4f7; color: #2b3040; }\n.s-hg { padding: 12px; display: grid; gap: 6px; grid-template: \"h h h\" 34px \"n m a\" 1fr \"f f f\" 28px/60px 1fr 70px; font: 600 11px var(--mono); color: #4b5568; }\n.s-hg > div { display: grid; place-items: center; border-radius: 6px; }\n.s-hg .h { grid-area: h; background: #c7d2fe; }\n.s-hg .n { grid-area: n; background: #ddd6fe; }\n.s-hg .m { grid-area: m; background: #fff; border: 1px solid #dfe3ea; }\n.s-hg .a { grid-area: a; background: #fde68a; }\n.s-hg .f { grid-area: f; background: #cbd5e1; }\n`;\n\nclass KuiHolygrail extends (globalThis.HTMLElement || class {}) {\n  #life = null;\n  connectedCallback() {\n    if (this.#life) return;   // it was only moved\n    const root = this.shadowRoot || this.attachShadow({ mode: 'open' }), { signal } = this.#life = new AbortController();\n    root.innerHTML = '<style>' + css + '</style>' + html;\n  }\n  disconnectedCallback() {\n    queueMicrotask(() => { if (!this.isConnected && this.#life) { this.#life.abort(); this.#life = null; } });\n  }\n}\nif (globalThis.customElements && !customElements.get('kui-holygrail')) customElements.define('kui-holygrail', KuiHolygrail);\n}\n"
+  }
+ ],
+ "docs": "Import src/kindofui/holygrail.js, then use <kui-holygrail>. Help: https://kindofui.vercel.app/patterns/holygrail"
+}

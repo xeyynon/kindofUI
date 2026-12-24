@@ -1,0 +1,19 @@
+/* Ratings & reviews, from kindofui: https://kindofui.vercel.app/patterns/ratings
+   SPDX-License-Identifier: MIT-0 */
+.kui-ratings { --display: "Bricolage Grotesque",system-ui,sans-serif; position: relative; font: 15px/1.55 system-ui, sans-serif; color-scheme: light; overflow-wrap: anywhere; color: #1f2430; display: grid; grid-template-columns: auto 1fr; gap: 10px 18px; align-content: safe center; font-size: 11px; }
+/* fonts used (all on Google Fonts): Bricolage Grotesque */
+.kui-ratings, .kui-ratings *, .kui-ratings *::before, .kui-ratings *::after { box-sizing: border-box; }
+.kui-ratings button { font: inherit; cursor: pointer; }
+.kui-ratings .sum { display: grid; justify-items: center; gap: 2px; }
+.kui-ratings .sum b { font: 800 36px/1 var(--display); }
+.kui-ratings .st5 { color: #f59e0b; font-size: 14px; letter-spacing: 1px; }
+.kui-ratings small { color: #6e6e6e; }
+.kui-ratings .hist { display: grid; grid-template-columns: auto 1fr auto; gap: 5px 8px; align-items: center; font-variant-numeric: tabular-nums; }
+.kui-ratings .hist i { height: 7px; background: #f1f2f5; border-radius: 4px; overflow: hidden; display: block; }
+.kui-ratings .hist i b { display: block; height: 100%; background: #f59e0b; }
+.kui-ratings .hist em { font-style: normal; color: #6e6e6e; text-align: right; }
+.kui-ratings .you { grid-column: 1/-1; display: grid; justify-items: center; gap: 4px; }
+.kui-ratings .stars { display: flex; gap: 2px; }
+.kui-ratings .stars button { border: 0; background: none; font-size: 28px; line-height: 1; color: #d1d5db; padding: 0 2px; transition: transform .1s; }
+.kui-ratings .stars button.on { color: #f59e0b; }
+.kui-ratings .stars button:hover { transform: scale(1.15); }

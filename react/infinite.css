@@ -1,0 +1,14 @@
+/* Infinite scroll vs pagination, from kindofui: https://kindofui.vercel.app/patterns/infinite
+   SPDX-License-Identifier: MIT-0 */
+.kui-infinite { --mono: "JetBrains Mono",ui-monospace,monospace; position: relative; overflow-wrap: break-word; font: 15px/1.55 system-ui, sans-serif; color-scheme: light; font-size: 11px; color: #2b3040; }
+/* fonts used (all on Google Fonts): JetBrains Mono */
+.kui-infinite, .kui-infinite *, .kui-infinite *::before, .kui-infinite *::after { box-sizing: border-box; }
+.kui-infinite button { font: inherit; cursor: pointer; }
+.kui-infinite.col { display: grid; gap: 6px; min-height: 0; grid-template-rows: 1fr auto; }
+.kui-infinite .feed { overflow-y: auto; display: grid; gap: 5px; align-content: start; padding-right: 2px; }
+.kui-infinite .it { border: 1px solid #e3e6ec; border-radius: 6px; padding: 7px 8px; background: #fff; }
+.kui-infinite .ld { text-align: center; color: #6e6e6e; padding: 4px; }
+.kui-infinite.pg { display: flex; gap: 4px; justify-content: center; flex-wrap: wrap; align-items: center; margin-top: 8px; }
+.kui-infinite.pg button { border: 1px solid #d6dae1; background: #fff; border-radius: 5px; min-width: 24px; height: 24px; font-size: 11px; padding: 1px 6px; color: inherit; }
+.kui-infinite.pg button.on { background: #3557e0; color: #fff; border-color: #3557e0; }
+.kui-infinite.pg button[aria-disabled="true"] { color: #6e6e6e; cursor: default; }

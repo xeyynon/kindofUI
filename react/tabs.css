@@ -1,0 +1,15 @@
+/* Tabs & segmented control, from kindofui: https://kindofui.vercel.app/patterns/tabs
+   SPDX-License-Identifier: MIT-0 */
+.kui-tabs { --mono: "JetBrains Mono",ui-monospace,monospace; position: relative; overflow-wrap: break-word; font: 15px/1.55 system-ui, sans-serif; color-scheme: light; color: #1f2430; font-size: 13px; }
+/* fonts used (all on Google Fonts): JetBrains Mono */
+.kui-tabs, .kui-tabs *, .kui-tabs *::before, .kui-tabs *::after { box-sizing: border-box; }
+.kui-tabs button { font: inherit; cursor: pointer; }
+.kui-tabs [hidden] { display: none !important; }
+.kui-tabs .ul { display: flex; gap: 18px; border-bottom: 1px solid #e3e6ec; }
+.kui-tabs .ul button { border: 0; background: none; padding: 8px 0; color: #5f6672; border-bottom: 2px solid transparent; margin-bottom: -1px; }
+.kui-tabs .ul button.on { color: #3557e0; border-color: #3557e0; font-weight: 600; }
+.kui-tabs .seg { display: inline-flex; background: #eef0f4; border-radius: 9px; padding: 3px; gap: 2px; justify-self: start; }
+.kui-tabs .seg button { border: 0; background: none; padding: 5px 14px; border-radius: 7px; font-size: 12px; color: #555; }
+.kui-tabs .seg button.on { background: #fff; box-shadow: 0 1px 3px rgba(0,0,0,.15); color: #111; font-weight: 600; }
+.kui-tabs :focus-visible { outline-color: #3557e0; }
+.kui-tabs .panel { margin: 10px 0 0; }

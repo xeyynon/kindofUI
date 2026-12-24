@@ -1,0 +1,13 @@
+/* Material Design, from kindofui: https://kindofui.vercel.app/patterns/material
+   SPDX-License-Identifier: MIT-0 */
+.kui-material, .kui-material *, .kui-material *::before, .kui-material *::after { box-sizing: border-box; }
+.kui-material { position: relative; font: 15px/1.55 system-ui, sans-serif; color-scheme: light; overflow-wrap: anywhere; color: #1d1b20; font-family: Roboto,system-ui,sans-serif; }
+.kui-material button { font: inherit; cursor: pointer; }
+.kui-material.bar { background: #6750a4; color: #fff; min-height: 52px; display: flex; align-items: center; gap: 14px; padding: 0 16px; font-size: 17px; box-shadow: 0 2px 4px rgba(0,0,0,.2); }
+.kui-material.item { background: #fff; border-radius: 12px; padding: 10px 12px; display: flex; gap: 10px; align-items: center; box-shadow: 0 1px 3px rgba(0,0,0,.18),0 1px 2px rgba(0,0,0,.1); font-size: 12px; margin: 0; }
+.kui-material .av { width: 32px; height: 32px; border-radius: 50%; background: #7d5260; color: #fff; display: grid; place-items: center; font-weight: 600; flex: none; }
+.kui-material.bar button { min-width: 40px; min-height: 40px; margin: 0 -12px; border: 0; border-radius: 50%; padding: 0; background: none; color: inherit; }
+.kui-material.bar button:hover { background: rgba(255,255,255,.12); }
+.kui-material.bar button:focus-visible { outline: 2px solid #fff; outline-offset: -3px; }
+.kui-material.item p { margin: 0; color: #666; }
+.kui-material.item > div { min-width: 0; }

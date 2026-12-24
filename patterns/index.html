@@ -6,13 +6,14 @@
 <script>try{var kt=localStorage.getItem("kui-theme");if(kt==="light"||kt==="dark")document.documentElement.setAttribute("data-theme",kt)}catch(e){}</script>
 <script>window.va=window.va||function(){(window.vaq=window.vaq||[]).push(arguments)};</script>
 <script defer src="/_vercel/insights/script.js"></script>
-<title>All 154 UI and UX patterns | kindofui</title>
-<meta name="description" content="154 UI and UX patterns. Each pattern has its own page with a live demo, when to use it, and code that you can copy.">
+<script>addEventListener("load",function(){try{navigator.serviceWorker.register("/sw.js").catch(function(){})}catch(e){}})</script>
+<title>All 232 UI and UX patterns | kindofui</title>
+<meta name="description" content="232 UI and UX patterns. Each pattern has its own page with a live demo, when to use it, and code that you can copy.">
 <link rel="canonical" href="https://kindofui.vercel.app/patterns/">
 <meta property="og:type" content="article">
 <meta property="og:site_name" content="kindofui">
-<meta property="og:title" content="All 154 UI and UX patterns | kindofui">
-<meta property="og:description" content="154 UI and UX patterns. Each pattern has its own page with a live demo, when to use it, and code that you can copy.">
+<meta property="og:title" content="All 232 UI and UX patterns | kindofui">
+<meta property="og:description" content="232 UI and UX patterns. Each pattern has its own page with a live demo, when to use it, and code that you can copy.">
 <meta property="og:url" content="https://kindofui.vercel.app/patterns/">
 <meta property="og:image" content="https://kindofui.vercel.app/docs/og.png">
 <meta name="twitter:card" content="summary_large_image">
@@ -34,7 +35,7 @@ body{margin:0;background:var(--k-bg);color:var(--k-fg);font:400 16px/1.6 Figtree
 .k-page a{color:var(--k-fg);text-underline-offset:3px}
 .k-top nav a{font-size:14px;font-weight:500;text-decoration:none}
 .k-page a:hover{text-decoration:underline}
-.k-page a:focus-visible,.k-btn:focus-visible,.k-code pre:focus-visible{outline:2px solid var(--k-accent);outline-offset:2px}
+.k-page a:focus-visible,.k-btn:focus-visible,.k-code pre:focus-visible,.k-add pre:focus-visible{outline:2px solid var(--k-accent);outline-offset:2px}
 .k-sec{margin:0 0 4px;font-size:14px;color:var(--k-muted)}
 .k-page h1{margin:0 0 12px;font:700 39px/1.12 "Bricolage Grotesque",system-ui,sans-serif;letter-spacing:-.02em;overflow-wrap:anywhere}
 .k-page h2.k-h{margin:40px 0 12px;font:700 25px/1.15 "Bricolage Grotesque",system-ui,sans-serif;letter-spacing:-.01em}
@@ -43,30 +44,61 @@ body{margin:0;background:var(--k-bg);color:var(--k-fg);font:400 16px/1.6 Figtree
 .k-facts{margin:24px 0 0}
 .k-facts div{padding:12px 0;border-bottom:1px solid var(--k-line)}
 .k-facts dt{font-weight:600}
-.k-facts dd{margin:0;color:var(--k-muted)}
-.k-code{margin:0 0 20px}
+.k-facts dd{margin:0;color:var(--k-muted);overflow-wrap:anywhere}
+.k-facts ul{margin:0;padding:0 0 0 20px}
+.k-facts li{margin:2px 0}
+.k-sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.k-code,.k-add{margin:0 0 20px}
 .k-ch{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:8px}
 .k-ch h3{margin:0;font:600 16px/1.4 Figtree,system-ui,sans-serif}
-.k-code pre{margin:0;max-height:360px;overflow:auto;padding:14px;border:1px solid var(--k-line);border-radius:10px;background:var(--k-surface);color:var(--k-fg);font:13px/1.55 "JetBrains Mono",ui-monospace,monospace;tab-size:2}
+.k-code pre,.k-add pre{margin:0;max-height:360px;overflow:auto;padding:14px;border:1px solid var(--k-line);border-radius:10px;background:var(--k-surface);color:var(--k-fg);font:13px/1.55 "JetBrains Mono",ui-monospace,monospace;tab-size:2}
 .k-code pre.k-wrap{white-space:pre-wrap;overflow-wrap:anywhere}
+.k-more summary{display:list-item;padding:10px 0;font-weight:600;cursor:pointer}
+.k-more p{margin:0 0 12px;color:var(--k-muted)}
 .k-btn{min-height:36px;padding:0 12px;border:1px solid var(--k-line);border-radius:10px;background:var(--k-surface);color:var(--k-fg);font:500 14px/1.2 Figtree,system-ui,sans-serif;cursor:pointer}
 .k-btn:hover{border-color:var(--k-field)}
+.k-pick{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin:0 0 20px;padding:0;border:0;min-width:0}
+.k-pick[hidden],[data-k-fw][hidden]{display:none}
+.k-pick legend{float:left;margin-right:4px;padding:0;color:var(--k-muted)}
+.k-pick label{position:relative}
+.k-pick input{position:absolute;opacity:0;width:1px;height:1px}
+.k-pick span{display:inline-flex;align-items:center;min-height:36px;padding:0 14px;border:1px solid var(--k-line);border-radius:10px;background:var(--k-surface);font:500 14px/1.2 Figtree,system-ui,sans-serif;cursor:pointer}
+.k-pick input:checked+span{background:var(--k-fg);border-color:var(--k-fg);color:var(--k-bg)}
+.k-pick input:focus-visible+span{outline:2px solid var(--k-accent);outline-offset:2px}
+[data-k-fw]>p{margin:0 0 20px}
+[data-k-fw]>p code{font:14px/1.5 "JetBrains Mono",ui-monospace,monospace;overflow-wrap:anywhere}
+.k-shot{margin:6px 0 4px}
+.k-shot>a{display:block;width:fit-content;max-width:100%}
+.k-shot>a[hidden]{display:none}
+.k-shot img{display:block;max-width:100%;height:auto;border:1px solid var(--k-line);border-radius:8px;box-sizing:border-box}
+.k-shot figcaption{margin-top:10px}
+.k-shot figcaption p{margin:0 0 4px}
+.k-shot .k-small{font-size:14px}
+.k-shot b{font-weight:600;color:var(--k-fg)}
 .k-links{list-style:none;margin:0;padding:0}
 .k-links li{border-bottom:1px solid var(--k-line);padding:4px 0 10px}
 .k-links span{display:block;font-size:14px;color:var(--k-muted)}
 .k-wide .k-links{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,340px),1fr));gap:0 32px}
+.k-keys dl{margin:0}
+.k-keys dl>div{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2fr);gap:0 20px;padding:8px 0;border-bottom:1px solid var(--k-line)}
+.k-keys dd{margin:0;color:var(--k-muted)}
+.k-keys h3{margin:20px 0 4px;font:600 16px/1.4 Figtree,system-ui,sans-serif}
+.k-keys kbd{display:inline-block;padding:0 7px;border:1px solid var(--k-line);border-radius:6px;background:var(--k-surface);font:500 14px/1.6 Figtree,system-ui,sans-serif;white-space:nowrap}
+.k-keys p{margin:12px 0 0;font-size:14px;color:var(--k-muted)}
 .k-foot{margin-top:48px;font-size:14px;color:var(--k-muted)}
 @media (max-width:640px){.k-page h1{font-size:31px}.k-lead{font-size:16px}}
-@media (pointer:coarse){.k-btn{min-height:44px}}
+@media (max-width:430px){.k-keys dl>div{grid-template-columns:minmax(0,1fr)}}
+@media (pointer:coarse){.k-btn,.k-pick span{min-height:44px}}
+@media (forced-colors:active){.k-pick input:checked+span{forced-color-adjust:none;background:Highlight;color:HighlightText}}
 @media (prefers-reduced-motion:reduce){.k-demo *,.k-demo *::before,.k-demo *::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}}
 </style>
 </head>
 <body>
 <div class="k-page k-wide">
-<header class="k-top"><a class="k-brand" href="/">kindofui</a><nav aria-label="Site"><a href="/patterns/">All patterns</a><a href="https://github.com/xeyynon/kindofUI">GitHub</a></nav></header>
+<header class="k-top"><a class="k-brand" href="/">kindofui</a><nav aria-label="Site"><a href="/patterns/">All patterns</a><a href="/guides/">Guides</a><a href="https://github.com/xeyynon/kindofUI">GitHub</a></nav></header>
 <main>
 <h1>All patterns</h1>
-<p class="k-lead">154 patterns. Each page has a live demo, when to use the pattern, and code that you can copy.</p>
+<p class="k-lead">232 patterns. Each page has a live demo, when to use the pattern, and code that you can copy.</p>
 <h2 class="k-h" id="interaction">Components and UX patterns</h2>
 <ul class="k-links">
 <li><a href="/patterns/micro">Microinteractions</a><span>Good for: Confirmation of actions, and a little delight</span></li>
@@ -103,15 +135,51 @@ body{margin:0;background:var(--k-bg);color:var(--k-fg);font:400 16px/1.6 Figtree
 <li><a href="/patterns/settings">Settings page</a><span>Good for: Preferences people change rarely</span></li>
 <li><a href="/patterns/ratings">Ratings &amp; reviews</a><span>Good for: Product reviews and quick feedback</span></li>
 <li><a href="/patterns/collab">Live collaboration</a><span>Good for: Docs, design tools, whiteboards</span></li>
+<li><a href="/patterns/button">Button</a><span>Good for: One clear action: save, send, pay, delete</span></li>
 <li><a href="/patterns/splitbtn">Split button</a><span>Good for: One main action with a few less common versions of it</span></li>
+<li><a href="/patterns/toolbar">Toolbar</a><span>Good for: Three or more controls that change the same thing</span></li>
+<li><a href="/patterns/link">Link</a><span>Good for: Any move to another page, a file or a part of the page</span></li>
+<li><a href="/patterns/textinput">Text input</a><span>Good for: One short answer: a name, an address, a code</span></li>
+<li><a href="/patterns/textarea">Textarea</a><span>Good for: Messages, reasons and notes of a few sentences</span></li>
 <li><a href="/patterns/numstep">Number stepper</a><span>Good for: Small amounts, such as cart items, guests or copies</span></li>
+<li><a href="/patterns/checkbox">Checkbox</a><span>Good for: Lists where people can choose none, one or many items, and one yes or no in a form</span></li>
+<li><a href="/patterns/radio">Radio buttons</a><span>Good for: One choice from a short list, with all the choices in view</span></li>
+<li><a href="/patterns/switch">Switch</a><span>Good for: Settings that act at once: light, sound, alerts</span></li>
+<li><a href="/patterns/select">Select</a><span>Good for: Settings with a list of medium length and little space</span></li>
 <li><a href="/patterns/rangeslider">Range slider</a><span>Good for: Rough choices with instant results: price, volume, brightness</span></li>
-<li><a href="/patterns/taginput">Tag input</a><span>Good for: Many short values: skills, recipients, labels</span></li>
+<li><a href="/patterns/datepicker">Date picker</a><span>Good for: Appointments, bookings and other days close to today</span></li>
 <li><a href="/patterns/wheelpick">Wheel picker</a><span>Good for: Lists in a known order, by touch: hours, minutes, dates</span></li>
+<li><a href="/patterns/fileupload">File upload</a><span>Good for: Documents and photos that the task cannot do without</span></li>
+<li><a href="/patterns/formlayout">Form layout</a><span>Good for: Any form with more than two or three questions</span></li>
+<li><a href="/patterns/tagchip">Tag and chip</a><span>Good for: Short filters, topics and labels</span></li>
+<li><a href="/patterns/taginput">Tag input</a><span>Good for: Many short values: skills, recipients, labels</span></li>
+<li><a href="/patterns/badge">Badge</a><span>Good for: A status or a count next to the thing that it is about</span></li>
+<li><a href="/patterns/avatar">Avatar</a><span>Good for: Comments, teams and shared documents, where people look for a person</span></li>
+<li><a href="/patterns/list">List and divider</a><span>Good for: Items of one kind that people scan from top to bottom</span></li>
+<li><a href="/patterns/image">Image</a><span>Good for: Pictures that show something that words cannot</span></li>
+<li><a href="/patterns/treeview">Tree view</a><span>Good for: Files, folders and other levels inside levels, for people who use them often</span></li>
 <li><a href="/patterns/tour">Product tour</a><span>Good for: One or two new things that the screen cannot explain by itself</span></li>
 <li><a href="/patterns/scrim">Backdrop (scrim)</a><span>Good for: Dialogs and sheets that need an answer first</span></li>
 <li><a href="/patterns/bubblemenu">Selection toolbar</a><span>Good for: Editors where people format or comment on short parts of text</span></li>
 <li><a href="/patterns/caret">Text cursor (caret)</a><span>Good for: Text fields, code editors, a clear sign of where people type</span></li>
+<li><a href="/patterns/listbuilder">List builder</a><span>Good for: Columns of a report, members of a team, and other choices whose order matters</span></li>
+<li><a href="/patterns/bottomsheet">Bottom sheet</a><span>Good for: Extra details or a short choice on a phone, while people still see the page</span></li>
+<li><a href="/patterns/actionsheet">Action sheet</a><span>Good for: Two or three choices about the thing that people just started on a phone</span></li>
+<li><a href="/patterns/banner">Banner</a><span>Good for: One urgent message for the whole site, such as a closed day or a delay</span></li>
+<li><a href="/patterns/pullquote">Pull quote</a><span>Good for: Long articles, interviews and reports with few pictures</span></li>
+<li><a href="/patterns/splitter">Window splitter</a><span>Good for: Mail, code and file programs that people use for hours on a large screen</span></li>
+<li><a href="/patterns/splash">Splash screen</a><span>Good for: Apps that need a second or two before they can show anything</span></li>
+<li><a href="/patterns/anchorpick">Anchor selector</a><span>Good for: Logos, watermarks, images and labels that stick to one side</span></li>
+<li><a href="/patterns/contextmenu">Context menu</a><span>Good for: File lists, tables and drawings that people work in for hours</span></li>
+<li><a href="/patterns/hovercard">Hover card</a><span>Good for: Names, places and links that people see many times in a text</span></li>
+<li><a href="/patterns/timepicker">Time picker</a><span>Good for: Appointments and meetings that start each half hour</span></li>
+<li><a href="/patterns/calendar">Calendar view</a><span>Good for: Bookings, classes, shifts and other plans that people look at by day</span></li>
+<li><a href="/patterns/gallery">Image gallery</a><span>Good for: Products, places and works that people want to see in detail</span></li>
+<li><a href="/patterns/comments">Comments thread</a><span>Good for: Articles, documents and pages where readers ask and others answer</span></li>
+<li><a href="/patterns/inlineedit">Inline edit</a><span>Good for: Names, notes and single values that people change now and then</span></li>
+<li><a href="/patterns/cookies">Cookie banner</a><span>Good for: Sites that count visits or show ads with cookies</span></li>
+<li><a href="/patterns/mediaplayer">Media player</a><span>Good for: Interviews, lessons and music that people start themselves</span></li>
+<li><a href="/patterns/timelimit">Time limit warning</a><span>Good for: Reserved seats, bank sessions and other limits that must exist</span></li>
 </ul>
 <h2 class="k-h" id="styles">Visual styles</h2>
 <ul class="k-links">
@@ -170,10 +238,11 @@ body{margin:0;background:var(--k-bg);color:var(--k-fg);font:400 16px/1.6 Figtree
 <li><a href="/patterns/kanban">Kanban board</a><span>Good for: Tasks that move through stages</span></li>
 <li><a href="/patterns/carousel">Carousel / slider</a><span>Good for: A few equally important visual items</span></li>
 <li><a href="/patterns/shelf">Horizontal scroll rows (shelves)</a><span>Good for: Many items to browse by category: media, shops</span></li>
-<li><a href="/patterns/timeline">Timeline</a><span>Good for: Order tracking, history, changelogs, processes</span></li>
-<li><a href="/patterns/pricing">Pricing table</a><span>Good for: A quick comparison of 2 to 4 plans</span></li>
+<li><a href="/patterns/timeline">Timeline</a><span>Good for: The history of an order or a case, changelogs, events in date order</span></li>
+<li><a href="/patterns/pricing">Pricing table</a><span>Good for: A quick comparison of 2 to 5 plans</span></li>
 <li><a href="/patterns/parallax">Parallax scrolling</a><span>Good for: Stories and brand moments</span></li>
 <li><a href="/patterns/fullscreen">Full-screen sections (scroll snap)</a><span>Good for: Short product pages, presentations, app intros</span></li>
+<li><a href="/patterns/onepage">One-page site</a><span>Good for: Events, small shops, portfolios and one product</span></li>
 </ul>
 <h2 class="k-h" id="navigation">Navigation</h2>
 <ul class="k-links">
@@ -196,25 +265,69 @@ body{margin:0;background:var(--k-bg);color:var(--k-fg);font:400 16px/1.6 Figtree
 <li><a href="/patterns/backtotop">Back-to-top button</a><span>Good for: Very long pages and feeds</span></li>
 <li><a href="/patterns/backbutton">Back button closes overlays</a><span>Good for: Photo viewers, filters, multi-step flows, single-page apps</span></li>
 <li><a href="/patterns/searchfirst">Search-first navigation</a><span>Good for: Large catalogs: recipes, products, help centers</span></li>
+<li><a href="/patterns/columnview">Column view</a><span>Good for: Deep folders in which people go back and forth between levels</span></li>
 </ul>
 <h2 class="k-h" id="ai">AI patterns</h2>
 <ul class="k-links">
 <li><a href="/patterns/promptbox">Prompt box</a><span>Good for: Any AI chat or generation feature</span></li>
+<li><a href="/patterns/editbranch">Edit an earlier message</a><span>Good for: Long chats, when a small change to an early question helps more than a new message</span></li>
+<li><a href="/patterns/chathistory">Chat history and search</a><span>Good for: Assistants that people use every week for different tasks</span></li>
+<li><a href="/patterns/modelpicker">Model picker</a><span>Good for: Tools where speed, detail or privacy change the best choice</span></li>
+<li><a href="/patterns/aicontext">Attachments and context</a><span>Good for: Answers that depend on files, notes or a long chat</span></li>
+<li><a href="/patterns/aiaccess">Connect an app to the AI</a><span>Good for: Assistants that read or change things in a calendar, a mailbox or a file store</span></li>
+<li><a href="/patterns/aimemory">What the assistant remembers</a><span>Good for: Assistants that help one person for weeks, so that people do not repeat the same facts</span></li>
+<li><a href="/patterns/airules">Custom instructions</a><span>Good for: People who use one assistant often and always want the same tone, length or units</span></li>
 <li><a href="/patterns/streaming">Streaming response</a><span>Good for: Long AI answers, so people can start to read at once</span></li>
+<li><a href="/patterns/aisteps">Thinking and steps shown</a><span>Good for: Answers that take more than a few seconds, or that people must check</span></li>
+<li><a href="/patterns/toolcall">Tool call with input and result</a><span>Good for: Assistants that look things up in other systems, when people must be able to check the facts</span></li>
+<li><a href="/patterns/regenerate">Regenerate and refine</a><span>Good for: Drafts, titles, pictures and other results that have more than one good version</span></li>
+<li><a href="/patterns/aiimage">Change one part of a picture</a><span>Good for: Posters, product pictures and other pictures that are almost right</span></li>
+<li><a href="/patterns/sidedoc">Document beside the chat</a><span>Good for: Letters, reports, code and other results that people change several times</span></li>
+<li><a href="/patterns/compareanswers">Compare two answers</a><span>Good for: Texts and pictures with no single right answer, where taste decides</span></li>
 <li><a href="/patterns/suggestions">Suggested prompts</a><span>Good for: Empty AI screens and first-time users</span></li>
 <li><a href="/patterns/citations">Inline citations</a><span>Good for: AI answers, research, fact-based content</span></li>
+<li><a href="/patterns/aisure">How sure the AI is</a><span>Good for: Values that the AI reads or guesses, such as receipts, forms, names and dates</span></li>
+<li><a href="/patterns/aifeedback">Feedback on an answer</a><span>Good for: Answers that a team reads and improves later</span></li>
+<li><a href="/patterns/aishare">Share a chat with a link</a><span>Good for: Chats that help a coworker, a friend or a class</span></li>
+<li><a href="/patterns/suggestedit">Suggested changes in the text</a><span>Good for: Texts that a person signs, such as letters, contracts and articles</span></li>
+<li><a href="/patterns/agentplan">Agent plan and progress</a><span>Good for: Work with several steps in other apps, such as calendars and orders</span></li>
+<li><a href="/patterns/aibackground">Background task that reports back</a><span>Good for: Research and other work that takes minutes, when people have more to do</span></li>
+<li><a href="/patterns/aischedule">Scheduled task for the AI</a><span>Good for: Reports and checks that repeat, such as a list for each Monday</span></li>
+<li><a href="/patterns/agentundo">Activity log with undo</a><span>Good for: Assistants that work alone, when people check the work later</span></li>
+<li><a href="/patterns/approve">Approve before the AI acts</a><span>Good for: Emails, payments, deletions and anything that other people see</span></li>
+<li><a href="/patterns/ailimits">Limits and AI errors</a><span>Good for: Tools with a message limit, and AI services that can fail</span></li>
+<li><a href="/patterns/handover">Hand over to a person</a><span>Good for: Support chats about money, health or complaints, and questions that the assistant fails to answer twice</span></li>
 <li><a href="/patterns/voice">Voice &amp; multimodal input</a><span>Good for: Accessibility, and moments when hands are busy, such as when people drive or cook</span></li>
+</ul>
+<h2 class="k-h" id="honest">Honest data</h2>
+<ul class="k-links">
+<li><a href="/patterns/missingvalue">Missing value, not zero</a><span>Good for: Sensor lists, health records and reports with gaps</span></li>
+<li><a href="/patterns/cutlist">Results count for a cut list</a><span>Good for: Order lists, search results and reports that load only a part</span></li>
+<li><a href="/patterns/tabletotal">Table total</a><span>Good for: Sales reports, invoices and lists with a filter</span></li>
+<li><a href="/patterns/emptyreason">None, unknown or not applicable</a><span>Good for: Health records, guest lists and tables that people fill in over time</span></li>
+<li><a href="/patterns/smallbase">Percentage with its base</a><span>Good for: Survey results, reviews and tests with few people</span></li>
+<li><a href="/patterns/estimate">Estimated value</a><span>Good for: Meter readings, forecasts and arrival times</span></li>
+<li><a href="/patterns/staledata">Stale data mark</a><span>Good for: Stock levels, sensor lists and prices that come from another system</span></li>
+<li><a href="/patterns/zerobase">Bar chart from zero</a><span>Good for: Bar and column charts that compare amounts</span></li>
 </ul>
 <h2 class="k-h" id="laws">UX laws</h2>
 <ul class="k-links">
 <li><a href="/patterns/fitts">Fitts's law</a><span>Good for: Size and position of primary buttons and touch targets</span></li>
 <li><a href="/patterns/hick">Hick's law</a><span>Good for: Menus, settings, choice-heavy screens</span></li>
+<li><a href="/patterns/choiceoverload">Choice overload</a><span>Good for: Large catalogs with filters, defaults and short lists</span></li>
 <li><a href="/patterns/jakob">Jakob's law</a><span>Good for: Navigation, carts, search, forms</span></li>
 <li><a href="/patterns/miller">Miller's law (chunking)</a><span>Good for: Phone and card numbers, codes, long lists</span></li>
+<li><a href="/patterns/cogload">Cognitive load</a><span>Good for: Checkout, forms and any screen with one clear task</span></li>
+<li><a href="/patterns/serialpos">Serial position effect</a><span>Good for: Order of menu items, lists and steps</span></li>
 <li><a href="/patterns/gestalt">Gestalt principles</a><span>Good for: Groups made with space, color and shared boxes</span></li>
 <li><a href="/patterns/vonrestorff">Von Restorff effect</a><span>Good for: A highlight on the one thing that matters most</span></li>
 <li><a href="/patterns/tesler">Tesler's law</a><span>Good for: Complexity moved into defaults and automation</span></li>
+<li><a href="/patterns/postel">Postel's law</a><span>Good for: Phone, date, card and code fields</span></li>
 <li><a href="/patterns/doherty">Doherty threshold</a><span>Good for: Responses in under 400 ms, or feedback at once</span></li>
+<li><a href="/patterns/goalgradient">Goal-gradient effect</a><span>Good for: Reward cards, profile setup, multi-step tasks with a real reward</span></li>
+<li><a href="/patterns/zeigarnik">Zeigarnik effect</a><span>Good for: Drafts, saved carts and clear ways back to an open task</span></li>
+<li><a href="/patterns/peakend">Peak-end rule</a><span>Good for: The last screen of a task, and the worst step on the way to it</span></li>
+<li><a href="/patterns/parkinson">Parkinson's law</a><span>Good for: Short, clear limits on small tasks, with an easy way to get more time</span></li>
 <li><a href="/patterns/aesthetic">Aesthetic-usability effect</a><span>Good for: More trust and patience through polish</span></li>
 <li><a href="/patterns/nielsen">Nielsen's 10 heuristics</a><span>Good for: Quick heuristic reviews of any interface</span></li>
 </ul>

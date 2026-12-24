@@ -1,0 +1,19 @@
+{
+ "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+ "name": "masonry",
+ "type": "registry:item",
+ "title": "Masonry grid",
+ "description": "Columns of items with different heights that stack tightly with no gaps, like a brick wall.",
+ "categories": [
+  "layouts"
+ ],
+ "files": [
+  {
+   "path": "parts/masonry.js",
+   "type": "registry:file",
+   "target": "~/src/kindofui/masonry.js",
+   "content": "// Masonry grid, from kindofui: https://kindofui.vercel.app/patterns/masonry\n// SPDX-License-Identifier: MIT-0\n// Use it as <kui-masonry></kui-masonry>. To change the text or the look, edit \"html\" and \"css\" below, then reload the page.\n{\nconst html = `\n<div class=\"stage wf s-mason\"><div class=\"w\">\n    <div style=\"height:90px;background:#fca5a5\"></div><div style=\"height:140px;background:#fdba74\"></div><div style=\"height:70px;background:#fde047\"></div>\n    <div style=\"height:120px;background:#86efac\"></div><div style=\"height:80px;background:#67e8f9\"></div><div style=\"height:150px;background:#93c5fd\"></div>\n    <div style=\"height:100px;background:#c4b5fd\"></div><div style=\"height:65px;background:#f9a8d4\"></div><div style=\"height:130px;background:#a7f3d0\"></div>\n    <div style=\"height:85px;background:#fcd34d\"></div><div style=\"height:110px;background:#bfdbfe\"></div><div style=\"height:95px;background:#fecaca\"></div>\n  </div></div>\n`;\n\nconst css = `\n:host { display: block; }\n:host([hidden]) { display: none; }\n/* base styles the site gives every demo (scoped to this demo) */\n.s-mason, .s-mason *, .s-mason *::before, .s-mason *::after { box-sizing: border-box; }\n.s-mason { position: relative; height: 290px; border-bottom: 1px solid transparent; overflow: hidden auto; overflow-wrap: break-word; font: 15px/1.55 system-ui, sans-serif; color: #1f2430; color-scheme: light; }\n.s-mason button { font: inherit; cursor: pointer; }\n.wf { background: #f3f4f7; color: #2b3040; }\n.s-mason { padding: 12px; overflow: hidden; }\n.s-mason .w { columns: 4 56px; column-gap: 8px; }\n.s-mason .w div { break-inside: avoid; margin-bottom: 8px; border-radius: 8px; }\n`;\n\nclass KuiMasonry extends (globalThis.HTMLElement || class {}) {\n  #life = null;\n  connectedCallback() {\n    if (this.#life) return;   // it was only moved\n    const root = this.shadowRoot || this.attachShadow({ mode: 'open' }), { signal } = this.#life = new AbortController();\n    root.innerHTML = '<style>' + css + '</style>' + html;\n  }\n  disconnectedCallback() {\n    queueMicrotask(() => { if (!this.isConnected && this.#life) { this.#life.abort(); this.#life = null; } });\n  }\n}\nif (globalThis.customElements && !customElements.get('kui-masonry')) customElements.define('kui-masonry', KuiMasonry);\n}\n"
+  }
+ ],
+ "docs": "Import src/kindofui/masonry.js, then use <kui-masonry>. Help: https://kindofui.vercel.app/patterns/masonry"
+}

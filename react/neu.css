@@ -1,0 +1,12 @@
+/* Neumorphism, from kindofui: https://kindofui.vercel.app/patterns/neu
+   SPDX-License-Identifier: MIT-0 */
+.kui-neu { --body: "Figtree",system-ui,sans-serif; position: relative; overflow-wrap: break-word; font: 15px/1.55 system-ui, sans-serif; color-scheme: light; background: #e2e7ee; display: flex; align-items: center; justify-content: center; gap: 28px; flex-wrap: wrap; color: #5e6878; padding: 24px; }
+/* fonts used (all on Google Fonts): Figtree */
+.kui-neu, .kui-neu *, .kui-neu *::before, .kui-neu *::after { box-sizing: border-box; }
+.kui-neu button { font: inherit; cursor: pointer; }
+.kui-neu .knob { width: 110px; height: 110px; border-radius: 50%; box-shadow: 9px 9px 18px #bec4ce,-9px -9px 18px #fff; display: grid; place-items: center; }
+.kui-neu .knob div { width: 76px; height: 76px; border-radius: 50%; box-shadow: inset 6px 6px 12px #c3c9d3,inset -6px -6px 12px #fff; display: grid; place-items: center; font: 700 18px var(--body); }
+.kui-neu .col { display: grid; gap: 14px; }
+.kui-neu .nb { border: 0; background: #e2e7ee; color: #5e6878; min-width: 110px; min-height: 40px; border-radius: 12px; box-shadow: 6px 6px 12px #c3c9d3,-6px -6px 12px #fff; font-weight: 600; }
+.kui-neu .nb[aria-pressed="true"] { box-shadow: inset 5px 5px 10px #c3c9d3,inset -5px -5px 10px #fff; color: #1a62d3; }
+.kui-neu .nb:focus-visible { outline: 2px solid #1a62d3; outline-offset: 3px; }

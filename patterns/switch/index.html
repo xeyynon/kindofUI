@@ -1,0 +1,529 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script>try{var kt=localStorage.getItem("kui-theme");if(kt==="light"||kt==="dark")document.documentElement.setAttribute("data-theme",kt)}catch(e){}</script>
+<script>window.va=window.va||function(){(window.vaq=window.vaq||[]).push(arguments)};</script>
+<script defer src="/_vercel/insights/script.js"></script>
+<script>addEventListener("load",function(){try{navigator.serviceWorker.register("/sw.js").catch(function(){})}catch(e){}})</script>
+<title>Switch: live demo, when to use it and code | kindofui</title>
+<meta name="description" content="A control with two states, on and off. It acts at once, like a switch on a wall, so there is no Save button.">
+<link rel="canonical" href="https://kindofui.vercel.app/patterns/switch">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="kindofui">
+<meta property="og:title" content="Switch: live demo, when to use it and code | kindofui">
+<meta property="og:description" content="A control with two states, on and off. It acts at once, like a switch on a wall, so there is no Save button.">
+<meta property="og:url" content="https://kindofui.vercel.app/patterns/switch">
+<meta property="og:image" content="https://kindofui.vercel.app/docs/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" type="image/png" href="/patterns/icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&amp;family=Figtree:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@400;600&amp;display=swap">
+<style>
+:root{--k-bg:#eceff3;--k-surface:#fff;--k-fg:#151821;--k-muted:#596273;--k-line:#d5dae2;--k-field:#6f7888;--k-accent:#3557e0}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--k-bg:#0e1015;--k-surface:#171a21;--k-fg:#e7e9ee;--k-muted:#9aa3b2;--k-line:#2a2f3a;--k-field:#68717f;--k-accent:#8aa2ff;color-scheme:dark}}
+:root[data-theme="dark"]{--k-bg:#0e1015;--k-surface:#171a21;--k-fg:#e7e9ee;--k-muted:#9aa3b2;--k-line:#2a2f3a;--k-field:#68717f;--k-accent:#8aa2ff;color-scheme:dark}
+body{margin:0;background:var(--k-bg);color:var(--k-fg);font:400 16px/1.6 Figtree,system-ui,sans-serif}
+.k-page{max-width:760px;margin:0 auto;padding:0 max(16px,env(safe-area-inset-right,0px)) 64px max(16px,env(safe-area-inset-left,0px))}
+.k-page.k-wide{max-width:1240px}
+.k-top{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:4px 20px;min-height:68px;border-bottom:1px solid var(--k-line);margin-bottom:32px}
+.k-brand{font:700 25px/1.2 "Bricolage Grotesque",system-ui,sans-serif;color:var(--k-fg);text-decoration:none}
+.k-top nav{display:flex;gap:20px}
+.k-top a,.k-links a{display:inline-flex;align-items:center;min-height:44px}
+.k-page a{color:var(--k-fg);text-underline-offset:3px}
+.k-top nav a{font-size:14px;font-weight:500;text-decoration:none}
+.k-page a:hover{text-decoration:underline}
+.k-page a:focus-visible,.k-btn:focus-visible,.k-code pre:focus-visible,.k-add pre:focus-visible{outline:2px solid var(--k-accent);outline-offset:2px}
+.k-sec{margin:0 0 4px;font-size:14px;color:var(--k-muted)}
+.k-page h1{margin:0 0 12px;font:700 39px/1.12 "Bricolage Grotesque",system-ui,sans-serif;letter-spacing:-.02em;overflow-wrap:anywhere}
+.k-page h2.k-h{margin:40px 0 12px;font:700 25px/1.15 "Bricolage Grotesque",system-ui,sans-serif;letter-spacing:-.01em}
+.k-lead{margin:0 0 24px;font-size:20px;line-height:1.5}
+.k-demo{border:1px solid var(--k-line);border-radius:14px;overflow:hidden;background:var(--k-surface)}
+.k-facts{margin:24px 0 0}
+.k-facts div{padding:12px 0;border-bottom:1px solid var(--k-line)}
+.k-facts dt{font-weight:600}
+.k-facts dd{margin:0;color:var(--k-muted);overflow-wrap:anywhere}
+.k-facts ul{margin:0;padding:0 0 0 20px}
+.k-facts li{margin:2px 0}
+.k-sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.k-code,.k-add{margin:0 0 20px}
+.k-ch{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:8px}
+.k-ch h3{margin:0;font:600 16px/1.4 Figtree,system-ui,sans-serif}
+.k-code pre,.k-add pre{margin:0;max-height:360px;overflow:auto;padding:14px;border:1px solid var(--k-line);border-radius:10px;background:var(--k-surface);color:var(--k-fg);font:13px/1.55 "JetBrains Mono",ui-monospace,monospace;tab-size:2}
+.k-code pre.k-wrap{white-space:pre-wrap;overflow-wrap:anywhere}
+.k-more summary{display:list-item;padding:10px 0;font-weight:600;cursor:pointer}
+.k-more p{margin:0 0 12px;color:var(--k-muted)}
+.k-btn{min-height:36px;padding:0 12px;border:1px solid var(--k-line);border-radius:10px;background:var(--k-surface);color:var(--k-fg);font:500 14px/1.2 Figtree,system-ui,sans-serif;cursor:pointer}
+.k-btn:hover{border-color:var(--k-field)}
+.k-pick{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin:0 0 20px;padding:0;border:0;min-width:0}
+.k-pick[hidden],[data-k-fw][hidden]{display:none}
+.k-pick legend{float:left;margin-right:4px;padding:0;color:var(--k-muted)}
+.k-pick label{position:relative}
+.k-pick input{position:absolute;opacity:0;width:1px;height:1px}
+.k-pick span{display:inline-flex;align-items:center;min-height:36px;padding:0 14px;border:1px solid var(--k-line);border-radius:10px;background:var(--k-surface);font:500 14px/1.2 Figtree,system-ui,sans-serif;cursor:pointer}
+.k-pick input:checked+span{background:var(--k-fg);border-color:var(--k-fg);color:var(--k-bg)}
+.k-pick input:focus-visible+span{outline:2px solid var(--k-accent);outline-offset:2px}
+[data-k-fw]>p{margin:0 0 20px}
+[data-k-fw]>p code{font:14px/1.5 "JetBrains Mono",ui-monospace,monospace;overflow-wrap:anywhere}
+.k-shot{margin:6px 0 4px}
+.k-shot>a{display:block;width:fit-content;max-width:100%}
+.k-shot>a[hidden]{display:none}
+.k-shot img{display:block;max-width:100%;height:auto;border:1px solid var(--k-line);border-radius:8px;box-sizing:border-box}
+.k-shot figcaption{margin-top:10px}
+.k-shot figcaption p{margin:0 0 4px}
+.k-shot .k-small{font-size:14px}
+.k-shot b{font-weight:600;color:var(--k-fg)}
+.k-links{list-style:none;margin:0;padding:0}
+.k-links li{border-bottom:1px solid var(--k-line);padding:4px 0 10px}
+.k-links span{display:block;font-size:14px;color:var(--k-muted)}
+.k-wide .k-links{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,340px),1fr));gap:0 32px}
+.k-keys dl{margin:0}
+.k-keys dl>div{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2fr);gap:0 20px;padding:8px 0;border-bottom:1px solid var(--k-line)}
+.k-keys dd{margin:0;color:var(--k-muted)}
+.k-keys h3{margin:20px 0 4px;font:600 16px/1.4 Figtree,system-ui,sans-serif}
+.k-keys kbd{display:inline-block;padding:0 7px;border:1px solid var(--k-line);border-radius:6px;background:var(--k-surface);font:500 14px/1.6 Figtree,system-ui,sans-serif;white-space:nowrap}
+.k-keys p{margin:12px 0 0;font-size:14px;color:var(--k-muted)}
+.k-foot{margin-top:48px;font-size:14px;color:var(--k-muted)}
+@media (max-width:640px){.k-page h1{font-size:31px}.k-lead{font-size:16px}}
+@media (max-width:430px){.k-keys dl>div{grid-template-columns:minmax(0,1fr)}}
+@media (pointer:coarse){.k-btn,.k-pick span{min-height:44px}}
+@media (forced-colors:active){.k-pick input:checked+span{forced-color-adjust:none;background:Highlight;color:HighlightText}}
+@media (prefers-reduced-motion:reduce){.k-demo *,.k-demo *::before,.k-demo *::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}}
+</style>
+<style>
+/* the tag styles of your page do not change this demo */
+.s-swt :where(input, label, ul, li, b, i, small) { all: revert; }
+/* base styles the site gives every demo (scoped to this demo) */
+.s-swt, .s-swt *, .s-swt *::before, .s-swt *::after { box-sizing: border-box; }
+.s-swt { position: relative; height: 290px; border-bottom: 1px solid transparent; overflow: hidden auto; overflow-wrap: break-word; font: 15px/1.55 system-ui, sans-serif; color: #1f2430; color-scheme: light; }
+.s-swt button { font: inherit; cursor: pointer; }
+.s-swt { overflow-wrap: anywhere; background: #e9ecea; color: #1e2622; padding: 14px 16px; font-size: 14px; }
+.s-swt .hd { display: flex; justify-content: space-between; align-items: baseline; padding: 0 2px 8px; }
+.s-swt .hd b { font-size: 16px; }
+.s-swt .n { font-size: 12px; color: #4c5852; }
+.s-swt ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 6px; }
+.s-swt li { position: relative; margin: 0; display: grid; grid-template-columns: 1fr auto; align-items: center; column-gap: 12px; min-height: 50px; padding: 6px 12px; border-radius: 8px; background: #fff; }
+.s-swt label { align-self: end; font-weight: 600; line-height: 1.35715em; cursor: pointer; }
+.s-swt label::after { content: ""; position: absolute; inset: 0; }
+.s-swt small { grid-row: 2; align-self: start; font-size: 12px; line-height: 1.33334em; color: #4c5852; }
+.s-swt .k { grid-area: 1/2/3/3; display: flex; align-items: center; gap: 8px; position: relative; }
+.s-swt .k b { width: 22px; text-align: right; font-size: 12px; font-weight: 600; color: #4c5852; }
+.s-swt .k input { position: absolute; right: 0; width: 44px; height: 26px; margin: 0; opacity: 0; z-index: 1; cursor: pointer; }
+.s-swt .k i { position: relative; width: 44px; height: 26px; border: 2px solid #6d7a73; border-radius: 8px; background: #fff; transition: background .15s; }
+.s-swt .k i::after { content: ""; position: absolute; left: 3px; top: 3px; width: 16px; height: 16px; border-radius: 4px; background: #6d7a73; transition: transform .15s; }
+.s-swt input:checked+i { background: #24694a; border-color: #24694a; }
+.s-swt input:checked+i::after { background: #fff; transform: translateX(18px); }
+.s-swt input:focus-visible+i { outline: 2px solid #1f4fbf; outline-offset: 2px; }
+.s-swt li.busy .k i { opacity: .55; }
+.s-swt li.fail small { color: #a3271c; font-weight: 600; }
+.s-swt li:has(:disabled) { background: #f4f6f5; }
+.s-swt li:has(:disabled) label,.s-swt input:disabled { cursor: default; }
+.s-swt input:disabled+i { border-color: #b3bcb7; background: none; }
+.s-swt input:disabled+i::after { background: #b3bcb7; }
+@media (prefers-reduced-motion:reduce) {
+  .s-swt .k i,.s-swt .k i::after { transition: none; }
+}
+
+</style>
+<style>
+/* ---------- Break it: the bar under the open demo, in the look of the State menu (src/js/30-break-it.js) ---------- */
+.brk{display:flex;flex-wrap:wrap;gap:6px 16px;align-items:center;padding:10px 20px;border-bottom:1px solid var(--k-line,var(--line,#d5dae2));background:var(--k-surface,var(--surface,#fff));color:var(--k-muted,var(--muted,#596273));font:400 14px/1.5 system-ui,sans-serif;font-family:var(--body,Figtree,system-ui,sans-serif)}
+.brk .state-menu{flex:1 1 420px;padding:0;border:0;background:none}
+.brk-bar,.brk-set{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+.brk-set[hidden],.brk-set [hidden],.brk-in .state-menu,.brk-two:not(.brk-in) .brk-say{display:none}
+.brk button{min-height:36px;padding:0 12px;border:1px solid var(--k-field,var(--field-line,#6f7888));border-radius:8px;background:var(--k-surface,var(--surface,#fff));color:var(--k-fg,var(--fg,#151821));font:inherit;font-weight:500;cursor:pointer}
+.brk button[aria-pressed="true"]{border-color:var(--k-fg,var(--fg,#151821));background:var(--k-fg,var(--fg,#151821));color:var(--k-surface,var(--surface,#fff))}
+.brk .brk-reset{padding:0 4px;border-color:transparent;text-decoration:underline;text-underline-offset:3px}
+.brk .brk-reset[aria-disabled="true"]{color:var(--k-muted,var(--muted,#596273));text-decoration:none;cursor:default}
+.brk button:focus-visible{outline:2px solid var(--k-accent,var(--accent,#3557e0));outline-offset:2px}
+.brk-say{flex:1 1 300px;min-width:0;margin:0;font:inherit;overflow-wrap:anywhere}
+.brk-in .brk-bar{flex:1 1 100%}
+.brk-in .brk-say{min-height:42px;color:var(--k-fg,var(--fg,#151821))}
+.brk-away{display:none!important}
+.brk-box{position:relative;border-bottom:1px solid var(--k-line,var(--line,#d5dae2))}
+.brk-frame{position:absolute;top:0;left:0;display:block;width:100%;height:290px;margin:0 auto;border:0;visibility:hidden;background:#fff;color-scheme:light}
+.brk-frame.brk-on{position:static;visibility:visible}
+.brk-frame.brk-off{pointer-events:none}
+@media (pointer:coarse){.brk button{min-height:44px}}
+@media (forced-colors:active){.brk button[aria-pressed="true"]{forced-color-adjust:none;background:Highlight;color:HighlightText}}
+/* ---------- The focus ring of a demo that scrolls can be seen: inside the frame, or around a row in it (src/js/31-scroll-keys.js) ---------- */
+[data-roll]:focus-visible{outline:2px solid var(--ring,#3557e0);outline-offset:2px}
+.stage[data-roll]:focus-visible{outline-offset:-3px}
+</style>
+</head>
+<body>
+<div class="k-page">
+<header class="k-top"><a class="k-brand" href="/">kindofui</a><nav aria-label="Site"><a href="/patterns/">All patterns</a><a href="/guides/">Guides</a><a href="https://github.com/xeyynon/kindofUI">GitHub</a></nav></header>
+<main>
+<p class="k-sec">Components and UX patterns</p>
+<h1>Switch</h1>
+<p class="k-lead">A control with two states, on and off. It acts at once, like a switch on a wall, so there is no Save button. A word next to it says the state, because color is not enough. When the change fails, the switch returns to its old state and says so. The Settings page card shows switches in a full screen.</p>
+<div class="k-demo" role="group" aria-label="Live demo: Switch">
+<div class="stage s-swt">
+    <div class="hd"><b id="sw-h">Ground floor</b><span class="n"></span></div>
+    <ul aria-labelledby="sw-h">
+      <li><label for="sw-1">Hall light</label><small id="sw-1d">Changes at once</small><span class="k"><b aria-hidden="true"></b><input type="checkbox" role="switch" id="sw-1" aria-describedby="sw-1d" checked=""><i></i></span></li>
+      <li><label for="sw-2">Water heater</label><small id="sw-2d" role="status">Needs a second to start</small><span class="k"><b aria-hidden="true"></b><input type="checkbox" role="switch" id="sw-2" aria-describedby="sw-2d"><i></i></span></li>
+      <li><label for="sw-3">Ceiling fan</label><small id="sw-3d" role="status">Weak signal</small><span class="k"><b aria-hidden="true"></b><input type="checkbox" role="switch" id="sw-3" aria-describedby="sw-3d"><i></i></span></li>
+      <li><label for="sw-4">Porch camera</label><small id="sw-4d">Offline. Check its plug.</small><span class="k"><b aria-hidden="true"></b><input type="checkbox" role="switch" id="sw-4" aria-describedby="sw-4d" disabled=""><i></i></span></li>
+    </ul>
+  </div>
+
+</div>
+<dl class="k-facts">
+<div><dt>Also called</dt><dd>toggle switch.</dd></div>
+<div><dt>Good for</dt><dd>Settings that act at once: light, sound, alerts.</dd></div>
+<div><dt>Watch out</dt><dd>Forms with a Save button, and a color as the only sign of on or off.</dd></div>
+<div><dt>Use something else when</dt><dd><ul><li>The change waits for a Save button: <a href="/patterns/checkbox">Checkbox</a></li><li>The action happens once, such as &quot;Send&quot;: <a href="/patterns/button">Button</a></li></ul></dd></div>
+<div><dt>Compared side by side</dt><dd><a href="/guides/switch-or-button">Switch or button?</a></dd></div>
+<div><dt>Make it work for everyone</dt><dd><ul><li>Keep the name the same for on and off. The state says the rest. ARIA APG, Switch. The demo does this.</li><li>When a change fails, tell screen readers that the switch went back. WCAG 2.2, Status Messages (4.1.3). The demo does this.</li></ul></dd></div>
+<div><dt>Based on</dt><dd>WAI-ARIA switch pattern, checkbox version.</dd></div>
+<div><dt>A picture from a real product</dt><dd><figure class="k-shot"><a href="/pictures/switch-svgomg.webp"><img src="/pictures/switch-svgomg.webp" width="365" height="262" loading="lazy" decoding="async" alt="SVGOMG: Four switches with their names: Show original, Compare gzipped, Prettify markup and Multipass. Only the second one is on."><span class="k-sr"> Open the picture at full size</span></a><p data-k-lost hidden>The picture of SVGOMG did not load. You may be offline.</p>
+<figcaption><p><b>SVGOMG.</b> Look at the color and the place of the round handle. No word says on or off, and our advice is to add one.</p><p class="k-small">We took this picture on 24 Dec 2026 and cropped it. <a href="https://jakearchibald.github.io/svgomg/" target="_blank" rel="noopener noreferrer">Open SVGOMG<span class="k-sr"> (opens in a new tab)</span></a>. Licence of the code: <a href="https://github.com/jakearchibald/svgomg/blob/main/LICENSE.md" target="_blank" rel="noopener noreferrer">MIT<span class="k-sr"> (opens in a new tab)</span></a>. SVGOMG has no connection with kindofui.</p></figcaption></figure></dd></div>
+<div><dt>Source</dt><dd>Platform guide, <a href="https://github.com/material-components/material-components-android/blob/master/docs/components/Switch.md">Material Design, Switch</a>: “The effects of a switch should start immediately, without needing to save.” It backs: “It acts at once, like a switch on a wall, so there is no Save button”. Quote found on 24 Dec 2026.</dd></div>
+<div><dt>Browser support</dt><dd>Works in all major browsers (Baseline Widely available). Browsers support every web feature that the site found in this code.</dd></div>
+</dl>
+<section class="k-keys" aria-labelledby="k-keys">
+<h2 class="k-h" id="k-keys">Keys, tested</h2>
+<dl>
+<div><dt><kbd>Space</kbd></dt><dd>Turns the switch on or off.</dd></div>
+</dl>
+<p>Real key presses in Chromium 158 on Windows, 25 December 2026. Not tested: other browsers and screen readers. W3C guide: <a href="https://www.w3.org/WAI/ARIA/apg/patterns/switch/">Switch</a>.</p>
+</section>
+<h2 class="k-h">Prompt for an AI assistant</h2>
+<div class="k-code"><div class="k-ch"><h3>Prompt</h3><button type="button" class="k-btn" data-k-copy aria-label="Copy Prompt">Copy</button></div><pre tabindex="0" role="region" aria-label="Prompt" class="k-wrap"><code>Build this UI pattern for my app: Switch.
+
+What it is: A control with two states, on and off. It acts at once, like a switch on a wall, so there is no Save button. A word next to it says the state, because color is not enough. When the change fails, the switch returns to its old state and says so. The Settings page card shows switches in a full screen.
+Also called: toggle switch
+Good for: Settings that act at once: light, sound, alerts.
+Watch out: Forms with a Save button, and a color as the only sign of on or off.
+Use something else when:
+- The change waits for a Save button: Checkbox
+- The action happens once, such as &quot;Send&quot;: Button
+Make it work for everyone:
+- Keep the name the same for on and off. The state says the rest. ARIA APG, Switch. The demo does this.
+- When a change fails, tell screen readers that the switch went back. WCAG 2.2, Status Messages (4.1.3). The demo does this.
+Based on: WAI-ARIA switch pattern, checkbox version
+Source: Platform guide, Material Design, &quot;Switch&quot;: &quot;The effects of a switch should start immediately, without needing to save.&quot; It backs: &quot;It acts at once, like a switch on a wall, so there is no Save button&quot;. https://github.com/material-components/material-components-android/blob/master/docs/components/Switch.md (quote found on 24 Dec 2026)
+Browser support: Works in all major browsers (Baseline Widely available). Browsers support every web feature that the site found in this code.
+
+Requirements:
+1. Match my existing stack, components and design tokens. If I have none, use semantic HTML, CSS and a little vanilla JavaScript.
+2. Every control must work with the keyboard and show a visible focus ring.
+3. Keep text contrast at WCAG AA or better (4.5:1 for body text, 3:1 for large text and icons).
+4. Respect prefers-reduced-motion. Keep any motion calm and short.
+5. Make it work from 320px wide to large desktops, with no sideways scroll.
+6. Use realistic content instead of lorem ipsum. Do not add features that I did not ask for.
+7. Target browsers: use web features that are Baseline Widely available. If you use newer ones (see Browser support), add a fallback.
+
+Use the kindofui reference code below for the look and behaviour. Adapt it to my project. Do not paste it as is.
+
+Must do with the keyboard:
+- Space: Turns the switch on or off.
+Real key presses in Chromium 158 on Windows, 25 December 2026. Not tested: other browsers and screen readers.</code></pre></div>
+<h2 class="k-h">Code</h2>
+<fieldset class="k-pick" id="k-pick" hidden><legend>Code for</legend><label><input type="radio" name="k-fw" value="HTML" checked><span>HTML</span></label><label><input type="radio" name="k-fw" value="React"><span>React</span></label><label><input type="radio" name="k-fw" value="Vue"><span>Vue</span></label></fieldset>
+<div data-k-fw="HTML">
+<div class="k-code"><div class="k-ch"><h3>HTML</h3><button type="button" class="k-btn" data-k-copy aria-label="Copy HTML">Copy</button></div><pre tabindex="0" role="region" aria-label="HTML"><code>&lt;div class=&quot;stage s-swt&quot;&gt;
+    &lt;div class=&quot;hd&quot;&gt;&lt;b id=&quot;sw-h&quot;&gt;Ground floor&lt;/b&gt;&lt;span class=&quot;n&quot;&gt;&lt;/span&gt;&lt;/div&gt;
+    &lt;ul aria-labelledby=&quot;sw-h&quot;&gt;
+      &lt;li&gt;&lt;label for=&quot;sw-1&quot;&gt;Hall light&lt;/label&gt;&lt;small id=&quot;sw-1d&quot;&gt;Changes at once&lt;/small&gt;&lt;span class=&quot;k&quot;&gt;&lt;b aria-hidden=&quot;true&quot;&gt;&lt;/b&gt;&lt;input type=&quot;checkbox&quot; role=&quot;switch&quot; id=&quot;sw-1&quot; aria-describedby=&quot;sw-1d&quot; checked=&quot;&quot;&gt;&lt;i&gt;&lt;/i&gt;&lt;/span&gt;&lt;/li&gt;
+      &lt;li&gt;&lt;label for=&quot;sw-2&quot;&gt;Water heater&lt;/label&gt;&lt;small id=&quot;sw-2d&quot; role=&quot;status&quot;&gt;Needs a second to start&lt;/small&gt;&lt;span class=&quot;k&quot;&gt;&lt;b aria-hidden=&quot;true&quot;&gt;&lt;/b&gt;&lt;input type=&quot;checkbox&quot; role=&quot;switch&quot; id=&quot;sw-2&quot; aria-describedby=&quot;sw-2d&quot;&gt;&lt;i&gt;&lt;/i&gt;&lt;/span&gt;&lt;/li&gt;
+      &lt;li&gt;&lt;label for=&quot;sw-3&quot;&gt;Ceiling fan&lt;/label&gt;&lt;small id=&quot;sw-3d&quot; role=&quot;status&quot;&gt;Weak signal&lt;/small&gt;&lt;span class=&quot;k&quot;&gt;&lt;b aria-hidden=&quot;true&quot;&gt;&lt;/b&gt;&lt;input type=&quot;checkbox&quot; role=&quot;switch&quot; id=&quot;sw-3&quot; aria-describedby=&quot;sw-3d&quot;&gt;&lt;i&gt;&lt;/i&gt;&lt;/span&gt;&lt;/li&gt;
+      &lt;li&gt;&lt;label for=&quot;sw-4&quot;&gt;Porch camera&lt;/label&gt;&lt;small id=&quot;sw-4d&quot;&gt;Offline. Check its plug.&lt;/small&gt;&lt;span class=&quot;k&quot;&gt;&lt;b aria-hidden=&quot;true&quot;&gt;&lt;/b&gt;&lt;input type=&quot;checkbox&quot; role=&quot;switch&quot; id=&quot;sw-4&quot; aria-describedby=&quot;sw-4d&quot; disabled=&quot;&quot;&gt;&lt;i&gt;&lt;/i&gt;&lt;/span&gt;&lt;/li&gt;
+    &lt;/ul&gt;
+  &lt;/div&gt;</code></pre></div>
+<div class="k-code"><div class="k-ch"><h3>CSS</h3><button type="button" class="k-btn" data-k-copy aria-label="Copy CSS">Copy</button></div><pre tabindex="0" role="region" aria-label="CSS"><code>/* the tag styles of your page do not change this demo */
+.s-swt :where(input, label, ul, li, b, i, small) { all: revert; }
+/* base styles the site gives every demo (scoped to this demo) */
+.s-swt, .s-swt *, .s-swt *::before, .s-swt *::after { box-sizing: border-box; }
+.s-swt { position: relative; height: 290px; border-bottom: 1px solid transparent; overflow: hidden auto; overflow-wrap: break-word; font: 15px/1.55 system-ui, sans-serif; color: #1f2430; color-scheme: light; }
+.s-swt button { font: inherit; cursor: pointer; }
+.s-swt { overflow-wrap: anywhere; background: #e9ecea; color: #1e2622; padding: 14px 16px; font-size: 14px; }
+.s-swt .hd { display: flex; justify-content: space-between; align-items: baseline; padding: 0 2px 8px; }
+.s-swt .hd b { font-size: 16px; }
+.s-swt .n { font-size: 12px; color: #4c5852; }
+.s-swt ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 6px; }
+.s-swt li { position: relative; margin: 0; display: grid; grid-template-columns: 1fr auto; align-items: center; column-gap: 12px; min-height: 50px; padding: 6px 12px; border-radius: 8px; background: #fff; }
+.s-swt label { align-self: end; font-weight: 600; line-height: 1.35715em; cursor: pointer; }
+.s-swt label::after { content: &quot;&quot;; position: absolute; inset: 0; }
+.s-swt small { grid-row: 2; align-self: start; font-size: 12px; line-height: 1.33334em; color: #4c5852; }
+.s-swt .k { grid-area: 1/2/3/3; display: flex; align-items: center; gap: 8px; position: relative; }
+.s-swt .k b { width: 22px; text-align: right; font-size: 12px; font-weight: 600; color: #4c5852; }
+.s-swt .k input { position: absolute; right: 0; width: 44px; height: 26px; margin: 0; opacity: 0; z-index: 1; cursor: pointer; }
+.s-swt .k i { position: relative; width: 44px; height: 26px; border: 2px solid #6d7a73; border-radius: 8px; background: #fff; transition: background .15s; }
+.s-swt .k i::after { content: &quot;&quot;; position: absolute; left: 3px; top: 3px; width: 16px; height: 16px; border-radius: 4px; background: #6d7a73; transition: transform .15s; }
+.s-swt input:checked+i { background: #24694a; border-color: #24694a; }
+.s-swt input:checked+i::after { background: #fff; transform: translateX(18px); }
+.s-swt input:focus-visible+i { outline: 2px solid #1f4fbf; outline-offset: 2px; }
+.s-swt li.busy .k i { opacity: .55; }
+.s-swt li.fail small { color: #a3271c; font-weight: 600; }
+.s-swt li:has(:disabled) { background: #f4f6f5; }
+.s-swt li:has(:disabled) label,.s-swt input:disabled { cursor: default; }
+.s-swt input:disabled+i { border-color: #b3bcb7; background: none; }
+.s-swt input:disabled+i::after { background: #b3bcb7; }
+@media (prefers-reduced-motion:reduce) {
+  .s-swt .k i,.s-swt .k i::after { transition: none; }
+}</code></pre></div>
+<div class="k-code"><div class="k-ch"><h3>JavaScript</h3><button type="button" class="k-btn" data-k-copy aria-label="Copy JavaScript">Copy</button></div><pre tabindex="0" role="region" aria-label="JavaScript"><code>document.querySelectorAll('.s-swt:not([data-started])').forEach(demo =&gt; {
+  // An id can be on a page only one time. The second copy gets &quot;-copy2&quot; after each id, the third &quot;-copy3&quot;.
+  let copy = 1; while (document.querySelector(`.s-swt[data-started=&quot;${copy}&quot;]`)) copy++;
+  demo.dataset.started = copy;
+  const end = copy &gt; 1 ? '-copy' + copy : '';
+  const own = id =&gt; id.endsWith(end) ? id : id + end;
+  demo.querySelectorAll('[id], [aria-labelledby], [for], [aria-describedby]').forEach(el =&gt; {
+    for (const name of ['id', 'aria-labelledby', 'for', 'aria-describedby']) if (el.hasAttribute(name)) el.setAttribute(name, el.getAttribute(name).split(' ').map(own).join(' '));
+  });
+  const $ = (s, r = demo) =&gt; r.querySelector(s.replace(/#[\w-]+/g, own)), $$ = (s, r = demo) =&gt; [...r.querySelectorAll(s.replace(/#[\w-]+/g, own))];
+
+  // switch: acts at once; a slow device shows that it works on it, a failed one goes back
+  (() =&gt; { const s = demo; const sw = $$('input', s);
+    const draw = () =&gt; { sw.forEach(i =&gt; { $('b', i.parentElement).textContent = i.checked ? 'On' : 'Off'; }); $('.n', s).textContent = sw.filter(i =&gt; i.checked).length + ' on'; };
+    sw.forEach((i, k) =&gt; { const li = i.closest('li'), msg = $('small', li), rest = msg.textContent; let busy = false;
+      i.addEventListener('change', () =&gt; { if (busy) { i.checked = !i.checked; return; } li.classList.remove('fail'); draw(); if (!k) return;
+        const want = i.checked; busy = true; li.classList.add('busy'); msg.textContent = want ? 'Turning on…' : 'Turning off…';
+        setTimeout(() =&gt; { busy = false; li.classList.remove('busy'); if (k === 2) { i.checked = !want; li.classList.add('fail'); msg.textContent = `No answer. The fan is still ${want ? 'off' : 'on'}.`; } else msg.textContent = want ? 'On. Hot in 15 minutes.' : rest; draw(); }, 1200); }); }); draw();
+  })();
+});</code></pre></div>
+</div>
+<div data-k-fw="React" hidden>
+<div class="k-code"><div class="k-ch"><h3>Install</h3><button type="button" class="k-btn" data-k-copy aria-label="Copy Install">Copy</button></div><pre tabindex="0" role="region" aria-label="Install" class="k-wrap"><code>npx shadcn add https://kindofui.vercel.app/r/react-switch.json</code></pre></div>
+<p>Run the command in the folder of your project. It adds two files to src/kindofui/react: switch.tsx and switch.css.</p>
+<div class="k-code"><div class="k-ch"><h3>Example</h3><button type="button" class="k-btn" data-k-copy aria-label="Copy Example">Copy</button></div><pre tabindex="0" role="region" aria-label="Example"><code>import { useState } from 'react';
+import { Switch, SwitchList } from './kindofui/react/switch';
+
+// Put your own request here.
+const send = () =&gt; new Promise(done =&gt; setTimeout(done, 1200));
+
+export default function App() {
+  const [hall, setHall] = useState(true);
+  const [heater, setHeater] = useState(false);
+
+  return (
+    &lt;SwitchList title=&quot;Ground floor&quot; summary={`${[hall, heater].filter(Boolean).length} on`}&gt;
+      &lt;Switch label=&quot;Hall light&quot; note=&quot;Changes at once&quot; checked={hall} onCheckedChange={setHall} /&gt;
+      &lt;Switch label=&quot;Water heater&quot; note={heater ? 'On. Hot in 15 minutes.' : 'Needs a second to start'} checked={heater}
+        onCheckedChange={async on =&gt; { await send(); setHeater(on); }} /&gt;
+      &lt;Switch label=&quot;Porch camera&quot; note=&quot;Offline. Check its plug.&quot; disabled /&gt;
+    &lt;/SwitchList&gt;
+  );
+}</code></pre></div>
+<div class="k-code"><div class="k-ch"><h3>switch.tsx</h3><button type="button" class="k-btn" data-k-copy aria-label="Copy switch.tsx">Copy</button></div><pre tabindex="0" role="region" aria-label="switch.tsx"><code>// Switch, from kindofui: https://kindofui.vercel.app/patterns/switch
+// SPDX-License-Identifier: MIT-0
+'use client';
+import { useEffect, useId, useRef, useState } from 'react';
+import type { ComponentProps, ReactNode } from 'react';
+import './switch.css';
+
+export type SwitchListProps = Omit&lt;ComponentProps&lt;'div'&gt;, 'title'&gt; &amp; {
+  title: ReactNode;
+  /** Text on the right of the title, for example &quot;2 on&quot;. */
+  summary?: ReactNode;
+};
+
+/** A titled list of switches. Put &lt;Switch&gt; parts in it. */
+export function SwitchList({ title, summary, children, className = '', ...rest }: SwitchListProps) {
+  const id = useId();
+  return (
+    &lt;div {...rest} className={`kui-switch ${className}`.trim()}&gt;
+      &lt;div className=&quot;hd&quot;&gt;&lt;b id={id}&gt;{title}&lt;/b&gt;&lt;span className=&quot;n&quot;&gt;{summary}&lt;/span&gt;&lt;/div&gt;
+      &lt;ul aria-labelledby={id}&gt;{children}&lt;/ul&gt;
+    &lt;/div&gt;
+  );
+}
+
+/** The other attributes of an &lt;input&gt; work here too: name, disabled, ref. */
+export type SwitchProps = Omit&lt;ComponentProps&lt;'input'&gt;, 'type' | 'role' | 'onChange' | 'children'&gt; &amp; {
+  label: ReactNode;
+  note?: ReactNode;
+  /**
+   * Runs at once, without a Save button. Return a promise when the change takes time: the switch waits,
+   * and it goes back when the promise fails.
+   */
+  onCheckedChange?: (checked: boolean) =&gt; void | Promise&lt;unknown&gt;;
+  /** The note after a change that failed. */
+  failed?: ReactNode;
+};
+
+export function Switch({ label, note, checked, defaultChecked = false, onCheckedChange, failed = 'No answer. Nothing changed.', id, ...rest }: SwitchProps) {
+  const own = useId();
+  const field = id ?? own;
+  const [kept, setKept] = useState(defaultChecked);
+  const [wanted, setWanted] = useState&lt;boolean | null&gt;(null);
+  const [error, setError] = useState(false);
+  const here = useRef(true);
+  const now = wanted ?? checked ?? kept;
+
+  useEffect(() =&gt; { here.current = true; return () =&gt; { here.current = false; }; }, []);
+
+  const change = async (next: boolean) =&gt; {
+    if (wanted !== null) return;
+    setError(false);
+    const work = onCheckedChange?.(next);
+    if (work) {
+      setWanted(next);
+      const done = await work.then(() =&gt; true, () =&gt; false);
+      if (!here.current) return;
+      setWanted(null);
+      setError(!done);
+      if (!done) return;
+    }
+    if (checked === undefined) setKept(next);
+  };
+
+  return (
+    &lt;li className={wanted !== null ? 'busy' : error ? 'fail' : undefined}&gt;
+      &lt;label htmlFor={field}&gt;{label}&lt;/label&gt;
+      &lt;small id={`${field}-n`} role=&quot;status&quot;&gt;{wanted !== null ? (wanted ? 'Turning on…' : 'Turning off…') : error ? failed : note}&lt;/small&gt;
+      &lt;span className=&quot;k&quot;&gt;
+        &lt;b aria-hidden=&quot;true&quot;&gt;{now ? 'On' : 'Off'}&lt;/b&gt;
+        &lt;input {...rest} type=&quot;checkbox&quot; role=&quot;switch&quot; id={field} aria-describedby={`${field}-n`} checked={now} onChange={e =&gt; { void change(e.target.checked); }} /&gt;
+        &lt;i /&gt;
+      &lt;/span&gt;
+    &lt;/li&gt;
+  );
+}</code></pre></div>
+<div class="k-code"><div class="k-ch"><h3>switch.css</h3><button type="button" class="k-btn" data-k-copy aria-label="Copy switch.css">Copy</button></div><pre tabindex="0" role="region" aria-label="switch.css"><code>/* Switch, from kindofui: https://kindofui.vercel.app/patterns/switch
+   SPDX-License-Identifier: MIT-0 */
+.kui-switch, .kui-switch *, .kui-switch *::before, .kui-switch *::after { box-sizing: border-box; }
+.kui-switch { position: relative; font: 15px/1.55 system-ui, sans-serif; color-scheme: light; overflow-wrap: anywhere; background: #e9ecea; color: #1e2622; padding: 14px 16px; font-size: 14px; border-radius: 10px; }
+.kui-switch .hd { display: flex; justify-content: space-between; align-items: baseline; padding: 0 2px 8px; }
+.kui-switch .hd b { font-size: 16px; }
+.kui-switch .n { font-size: 12px; color: #4c5852; }
+.kui-switch ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 6px; }
+.kui-switch li { position: relative; margin: 0; display: grid; grid-template-columns: 1fr auto; align-items: center; column-gap: 12px; min-height: 50px; padding: 6px 12px; border-radius: 8px; background: #fff; }
+.kui-switch label { align-self: end; font-weight: 600; line-height: 1.35715em; cursor: pointer; }
+.kui-switch label::after { content: &quot;&quot;; position: absolute; inset: 0; }
+.kui-switch small { grid-row: 2; align-self: start; font-size: 12px; line-height: 1.33334em; color: #4c5852; }
+.kui-switch .k { grid-area: 1/2/3/3; display: flex; align-items: center; gap: 8px; position: relative; }
+.kui-switch .k b { width: 22px; text-align: right; font-size: 12px; font-weight: 600; color: #4c5852; }
+.kui-switch .k input { position: absolute; right: 0; width: 44px; height: 26px; margin: 0; opacity: 0; z-index: 1; cursor: pointer; }
+.kui-switch .k i { position: relative; width: 44px; height: 26px; border: 2px solid #6d7a73; border-radius: 8px; background: #fff; transition: background .15s; }
+.kui-switch .k i::after { content: &quot;&quot;; position: absolute; left: 3px; top: 3px; width: 16px; height: 16px; border-radius: 4px; background: #6d7a73; transition: transform .15s; }
+.kui-switch input:checked+i { background: #24694a; border-color: #24694a; }
+.kui-switch input:checked+i::after { background: #fff; transform: translateX(18px); }
+.kui-switch input:focus-visible+i { outline: 2px solid #1f4fbf; outline-offset: 2px; }
+.kui-switch li.busy .k i { opacity: .55; }
+.kui-switch li.fail small { color: #a3271c; font-weight: 600; }
+.kui-switch li:has(:disabled) { background: #f4f6f5; }
+.kui-switch li:has(:disabled) label, .kui-switch input:disabled { cursor: default; }
+.kui-switch input:disabled+i { border-color: #b3bcb7; background: none; }
+.kui-switch input:disabled+i::after { background: #b3bcb7; }
+@media (prefers-reduced-motion:reduce) {
+  .kui-switch .k i, .kui-switch .k i::after { transition: none; }
+}</code></pre></div>
+<p>This is a React 19 component with TypeScript types. It uses only React and plain CSS. The files are yours, so you can change them.</p>
+</div>
+<div data-k-fw="Vue" hidden>
+<div class="k-code"><div class="k-ch"><h3>Install</h3><button type="button" class="k-btn" data-k-copy aria-label="Copy Install">Copy</button></div><pre tabindex="0" role="region" aria-label="Install" class="k-wrap"><code>npx shadcn add https://kindofui.vercel.app/r/switch.json</code></pre></div>
+<p>Run the command in the folder of your project. It adds one file: <code>src/kindofui/switch.js</code>. <a href="/parts/switch.js" download>Or download the file.</a></p>
+<div class="k-code"><div class="k-ch"><h3>Use in Vue</h3><button type="button" class="k-btn" data-k-copy aria-label="Copy Use in Vue">Copy</button></div><pre tabindex="0" role="region" aria-label="Use in Vue" class="k-wrap"><code>&lt;script setup&gt;
+import './kindofui/switch.js';
+&lt;/script&gt;
+
+&lt;template&gt;
+  &lt;component is=&quot;kui-switch&quot; /&gt;
+&lt;/template&gt;</code></pre></div>
+<p>This is a custom element: one file that makes a new HTML tag. The text and data are fixed until you edit the file. The CSS of your page does not style the parts inside it. A value that a person enters does not go out with your form.</p>
+</div>
+<h2 class="k-h">More in Components and UX patterns</h2>
+<ul class="k-links">
+<li><a href="/patterns/select">Select</a><span>A closed field that opens a list. People choose one item from it. It saves space, but it hides the choices.</span></li>
+<li><a href="/patterns/rangeslider">Range slider</a><span>People drag a handle along a line to choose a value. Two handles choose a range. It is quick for a rough choice and slow for an exact number.</span></li>
+<li><a href="/patterns/datepicker">Date picker</a><span>A date field with a calendar next to it. The calendar helps people who need the day of the week or a day close to today.</span></li>
+<li><a href="/patterns/wheelpick">Wheel picker</a><span>Columns of values turn like wheels. The value in the middle is the choice. It works well by touch for lists in a known order, such as hours.</span></li>
+<li><a href="/patterns/fileupload">File upload</a><span>People give the page a file from their device. The rules for type and size come before the choice. Each file shows its name, its size and how far it is.</span></li>
+</ul>
+</main>
+<footer class="k-foot"><a href="/#switch">See this pattern in the full library</a></footer>
+<div id="k-say" role="status" style="position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)"></div>
+</div>
+<script>
+document.querySelectorAll('.s-swt:not([data-started])').forEach(demo => {
+  // An id can be on a page only one time. The second copy gets "-copy2" after each id, the third "-copy3".
+  let copy = 1; while (document.querySelector(`.s-swt[data-started="${copy}"]`)) copy++;
+  demo.dataset.started = copy;
+  const end = copy > 1 ? '-copy' + copy : '';
+  const own = id => id.endsWith(end) ? id : id + end;
+  demo.querySelectorAll('[id], [aria-labelledby], [for], [aria-describedby]').forEach(el => {
+    for (const name of ['id', 'aria-labelledby', 'for', 'aria-describedby']) if (el.hasAttribute(name)) el.setAttribute(name, el.getAttribute(name).split(' ').map(own).join(' '));
+  });
+  const $ = (s, r = demo) => r.querySelector(s.replace(/#[\w-]+/g, own)), $$ = (s, r = demo) => [...r.querySelectorAll(s.replace(/#[\w-]+/g, own))];
+
+  // switch: acts at once; a slow device shows that it works on it, a failed one goes back
+  (() => { const s = demo; const sw = $$('input', s);
+    const draw = () => { sw.forEach(i => { $('b', i.parentElement).textContent = i.checked ? 'On' : 'Off'; }); $('.n', s).textContent = sw.filter(i => i.checked).length + ' on'; };
+    sw.forEach((i, k) => { const li = i.closest('li'), msg = $('small', li), rest = msg.textContent; let busy = false;
+      i.addEventListener('change', () => { if (busy) { i.checked = !i.checked; return; } li.classList.remove('fail'); draw(); if (!k) return;
+        const want = i.checked; busy = true; li.classList.add('busy'); msg.textContent = want ? 'Turning on…' : 'Turning off…';
+        setTimeout(() => { busy = false; li.classList.remove('busy'); if (k === 2) { i.checked = !want; li.classList.add('fail'); msg.textContent = `No answer. The fan is still ${want ? 'off' : 'on'}.`; } else msg.textContent = want ? 'On. Hot in 15 minutes.' : rest; draw(); }, 1200); }); }); draw();
+  })();
+});
+</script>
+<script>
+(() => {
+/* ---------- Break it, the button: only the open card and the pattern page have it. The first press loads the tool (src/break/break-it.js) ---------- */
+/* stands under the demo, in one bar with the State menu. code() gives the html, css and js that visitors copy. Returns a switch: true puts the bar in, false takes it out */
+function breakBar(stage, id, code) {
+  if (/^(kinetic|genz)$/.test(id)) return () => {};   /* a moving band of words and a collage: nothing to press, and their words run over the edges on purpose */
+  const root = document.createElement('div'); root.className = 'brk'; root.innerHTML = '<div class="brk-bar"><button type="button" class="brk-open" aria-expanded="false">Break it</button></div><p class="brk-say" role="status">Put this demo under stress. The result is measured here, in your browser.</p>';
+  const open = root.querySelector('button'), line = root.querySelector('p'); let tool = null, menu = null;
+  const load = () => window.kuiBreakIt ? 0 : new Promise((ok, no) => { const s = document.createElement('script'); s.src = '/patterns/break-it.js'; s.onload = ok; s.onerror = () => { s.remove(); no(); }; document.head.append(s); });
+  open.addEventListener('click', async () => { if (!tool) { try { await load(); } catch (_) { root.classList.remove('brk-two'); line.textContent = 'This tool did not load. Check the network, then press the button again.'; return; } root.classList.toggle('brk-two', !!menu); tool = tool || window.kuiBreakIt(stage, id, code, root); } tool(open.ariaExpanded !== 'true'); });
+  return on => { if (!on) { if (tool) tool(false); if (menu) stage.after(menu); root.remove(); return; }
+    menu = stage.parentNode.querySelector('.state-menu'); stage.after(root); if (!menu) return; root.prepend(menu); root.classList.add('brk-two');
+    /* "Long text" is in this bar, where it works together with the other stresses. The State menu keeps it in the code and in the prompt */
+    const o = [...menu.querySelectorAll('option')].find(x => x.textContent === 'Long text'); if (o) o.remove(); };
+}
+const st = document.querySelector('.k-demo .stage'), c = n => { const p = document.querySelector('[data-k-fw="HTML"] pre[aria-label="' + n + '"]'); return p ? p.textContent : ''; };
+breakBar(st, 'switch', () => ({ html: c('HTML'), css: c('CSS'), js: c('JavaScript') }))(true);
+/* ---------- A demo that scrolls and holds nothing to focus: its frame takes the focus, so the arrow keys scroll it in every browser ---------- */
+/* Also on the pattern pages. Only while it scrolls. Copied code does not have it. A card is measured when it comes near the screen, not when the page loads */
+function rollKeys(stages) {
+  const FOC = 'a[href],button,input,select,textarea,summary,[tabindex],[contenteditable=true]', mine = new WeakMap();
+  const rolls = e => { const h = e.scrollHeight > e.clientHeight + 1, w = e.scrollWidth > e.clientWidth + 1; if ((!h && !w) || !e.clientWidth) return false; const c = e.ownerDocument.defaultView.getComputedStyle(e); return (h && /auto|scroll/.test(c.overflowY)) || (w && /auto|scroll/.test(c.overflowX)); };
+  const holds = e => [...e.querySelectorAll(FOC)].some(x => !mine.has(x) && x.tabIndex >= 0 && !x.disabled && x.checkVisibility({ visibilityProperty: true }));
+  function check(st) {
+    /* the keys of a list box or a menu come from its own control */
+    const all = [st, ...st.querySelectorAll('*')], on = all.filter(e => rolls(e) && (mine.has(e) || !e.matches('[tabindex="0"],input,select,textarea,[role=listbox],[role=menu]')) && !e.closest('[aria-hidden=true],[inert]') && !holds(e));
+    for (const e of all) {
+      if (on.includes(e)) { const add = mine.get(e) || {}; mine.set(e, add);
+        if (!e.hasAttribute('role') && /^(DIV|SPAN|PRE|FIGURE)$/.test(e.tagName)) add.role = 'group';
+        if (!e.hasAttribute('aria-label') && !e.hasAttribute('aria-labelledby')) add['aria-label'] = e === st ? 'Demo, scrolls' : 'Part of the demo, scrolls';
+        Object.assign(add, { tabindex: '0', 'data-roll': '' }); for (const k in add) if (e.getAttribute(k) !== add[k]) e.setAttribute(k, add[k]);
+      } else if (mine.has(e) && e !== e.ownerDocument.activeElement) { for (const k in mine.get(e)) e.removeAttribute(k); mine.delete(e); }
+    }
+  }
+  const wait = new Set(), soon = st => { if (!st || wait.has(st)) return; wait.add(st); setTimeout(() => { wait.delete(st); check(st); }, 300); };
+  const size = new ResizeObserver(es => es.forEach(x => soon(x.target)));
+  const words = new MutationObserver(ms => ms.forEach(m => soon((m.target.closest ? m.target : m.target.parentElement).closest('.stage'))));
+  const near = new IntersectionObserver(es => es.forEach(x => { if (!x.isIntersecting) return; near.unobserve(x.target); check(x.target); size.observe(x.target); words.observe(x.target, { childList: true, subtree: true, attributes: true, attributeFilter: ['hidden', 'data-state'] }); }), { rootMargin: '200px 0px' });
+  stages.forEach(st => near.observe(st));
+  return check;
+}
+window.kuiRolls = rollKeys([st]);
+})();
+</script>
+<script>
+(() => {
+  const say = document.getElementById('k-say');
+  document.querySelectorAll('[data-k-copy]').forEach(b => b.addEventListener('click', async () => {
+    const pre = b.closest('.k-code,.k-add').querySelector('pre'); let ok = true;
+    try { await navigator.clipboard.writeText(pre.textContent); } catch (_) { ok = false; const r = document.createRange(); r.selectNodeContents(pre); const s = getSelection(); s.removeAllRanges(); s.addRange(r); }
+    b.textContent = ok ? 'Copied' : 'Press Ctrl+C'; say.textContent = ok ? 'Copied' : 'The text is selected. Press Ctrl+C to copy it.';
+    setTimeout(() => { b.textContent = 'Copy'; say.textContent = ''; }, 2000);
+  }));
+})();
+(() => {
+  const pick = document.getElementById('k-pick'), show = v => document.querySelectorAll('[data-k-fw]').forEach(e => { e.hidden = e.dataset.kFw !== v; });
+  pick.hidden = false; let v = null; try { v = localStorage.getItem('kui-code'); } catch (_) {}
+  const old = [...pick.querySelectorAll('input')].find(i => i.value === v); if (old) old.checked = true;
+  show(pick.querySelector('input:checked').value);
+  pick.addEventListener('change', e => { show(e.target.value); try { localStorage.setItem('kui-code', e.target.value); } catch (_) {} });
+})();
+document.querySelectorAll('.k-shot img').forEach(i => { const lost = () => { i.parentNode.hidden = true; i.parentNode.nextElementSibling.hidden = false; }; if (i.complete && !i.naturalWidth) lost(); else i.addEventListener('error', lost); });
+</script>
+</body>
+</html>

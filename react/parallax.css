@@ -1,0 +1,17 @@
+/* Parallax scrolling, from kindofui: https://kindofui.vercel.app/patterns/parallax
+   SPDX-License-Identifier: MIT-0 */
+.kui-parallax { --display: "Bricolage Grotesque",system-ui,sans-serif; --mono: "JetBrains Mono",ui-monospace,monospace; position: relative; overflow-wrap: break-word; font: 15px/1.55 system-ui, sans-serif; color-scheme: light; background: #f9d29d; color: #fff; height: 290px; overflow: hidden; }
+/* fonts used (all on Google Fonts): Bricolage Grotesque, JetBrains Mono */
+.kui-parallax, .kui-parallax *, .kui-parallax *::before, .kui-parallax *::after { box-sizing: border-box; }
+.kui-parallax .scr { position: absolute; inset: 0; overflow-y: auto; scrollbar-width: thin; }
+.kui-parallax .pin { position: sticky; top: 0; overflow: hidden; height: 100%; }
+.kui-parallax .ly { position: absolute; left: 0; width: 100%; top: 0; height: 100%; transform: translateY(calc(var(--y, 0px) * var(--speed))); }
+.kui-parallax .sky { inset: 0; height: 100%; background: linear-gradient(#f6a96b,#f9d29d 60%,#fbe7c6); }
+.kui-parallax svg.ly { bottom: 0; height: 200px; }
+.kui-parallax .tx { top: 56px; display: grid; justify-items: center; gap: 4px; text-align: center; height: auto; }
+.kui-parallax .tx b { font: 800 26px var(--display); text-shadow: 0 2px 8px rgba(0,0,0,.25); }
+.kui-parallax .tx span { font: 11px var(--mono); }
+.kui-parallax .ly > svg { position: absolute; left: 0; bottom: 0; width: 100%; height: 200px; }
+@media (prefers-reduced-motion: reduce) {
+  .kui-parallax .ly { transform: none; }
+}

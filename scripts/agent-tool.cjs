@@ -16,12 +16,28 @@ const plain = h => h.replace(/<[^>]*>/g, '').replace(/&(#x?[\da-f]+|\w+);/gi, (m
 function cardText(page, id) { const a = page.search(new RegExp(`<article[^>]*\\sid="${id}"`)), m = page.indexOf('<div class="meta"', a), z = page.slice(m, page.indexOf('</article>', m)), h = /<h3[^>]*>([\s\S]*?)<\/h3>/.exec(z), p = /<p>([\s\S]*?)<\/p>/.exec(z); if (a < 0 || m < 0 || !h || !p) throw new Error('Card not found: ' + id); return { title: plain(h[1]), text: plain(p[1]) }; }
 const keyLines = k => k && k.lines.map(l => `${l.part ? l.part + ', ' : ''}${l.keys.join(` ${l.join} `)}${l.when ? ' ' + l.when : ''}: ${l.result}`);
 
-function make(data) {
+/* the facts and the search, shared with scripts/online-mcp.cjs */
+function core(data) {
   const page = read('ui-style-atlas.html'), code = ['14-search-filter.js', '26-names-search.js'].flatMap(f => read('src/js/' + f).split('/* ranking: start').slice(1).map(x => { x = x.slice(x.indexOf('*/') + 2); const i = x.indexOf('/* ranking: end */'); if (i < 0) throw new Error('A "ranking: end" comment is missing in ' + f); return x.slice(0, i).trim(); }));
   if (code.length !== 4) throw new Error('The search must have four parts between "ranking" comments, two in 14-search-filter.js and two in 26-names-search.js');
   const rows = data.patterns.map(p => { const c = cardText(page, p.id), starts = c.text.trim().startsWith(p.description);
     return { id: p.id, title: p.title, full: c.title === p.title ? undefined : c.title, text: p.description, more: starts ? c.text.trim().slice(p.description.length) || undefined : undefined, card: starts ? undefined : c.text, goodFor: p.goodFor || undefined, watchOut: p.watchOut || undefined, limits: p.limits || undefined, alsoCalled: p.alsoCalled || undefined, seenIn: p.seenIn || undefined, basedOn: p.basedOn || undefined, keys: keyLines(p.keys) || undefined }; });
-  const part = f => read('src/agent/' + f), own = f => `(() => { const module = { exports: {} };\n${read(f)}\nreturn module.exports; })()`;
+  const part = f => read('src/agent/' + f);
+  return { rows, part, search: `const finder = (() => {
+${read('src/js/12-everyday-words.js')}
+${code[0]}
+${part('search.js')}
+${code[1]}
+${read('src/js/25-names-list.js')}
+${code[2]}
+${code[3]}
+${part('answer.js')}
+return answer;
+})();` };
+}
+
+function make(data) {
+  const { rows, part, search } = core(data), own = f => `(() => { const module = { exports: {} };\n${read(f)}\nreturn module.exports; })()`;
   return `#!/usr/bin/env node
 /* kindofui, build ${data.build}. One file, Node 20 or newer, no packages. https://kindofui.vercel.app
 
@@ -48,17 +64,7 @@ ${rows.map(r => JSON.stringify(r)).join(',\n')}
 ];
 
 /* ---------- the search ---------- */
-const finder = (() => {
-${read('src/js/12-everyday-words.js')}
-${code[0]}
-${part('search.js')}
-${code[1]}
-${read('src/js/25-names-list.js')}
-${code[2]}
-${code[3]}
-${part('answer.js')}
-return answer;
-})();
+${search}
 
 /* ---------- the key contracts: scripts/keys/contracts.js and scripts/keys/page.js, unchanged ---------- */
 const { KINDS, APG, NA } = ${own('scripts/keys/contracts.js')};
@@ -67,7 +73,7 @@ const makeReader = ${own('scripts/keys/page.js')};
 ${['parts.js', 'browser.js', 'check.js', 'mcp.js', 'cli.js'].map(part).join('\n\n')}
 `;
 }
-module.exports = { make, OUT };
+module.exports = { make, core, OUT };
 
 if (require.main === module) {
   const text = make(JSON.parse(fs.readFileSync(path.join(ROOT, 'patterns.json'), 'utf8'))), to = path.join(ROOT, OUT), size = Math.round(Buffer.byteLength(text) / 1024);

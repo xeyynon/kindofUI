@@ -1,0 +1,25 @@
+{
+ "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+ "name": "react-empty",
+ "type": "registry:item",
+ "title": "Empty states & onboarding for React",
+ "description": "Left: an empty screen that explains what will appear and how to start. Right: a coach mark that highlights one button during a first-time tour.",
+ "categories": [
+  "interaction"
+ ],
+ "files": [
+  {
+   "path": "react/empty.tsx",
+   "type": "registry:file",
+   "target": "~/src/kindofui/react/empty.tsx",
+   "content": "// Empty states & onboarding, from kindofui: https://kindofui.vercel.app/patterns/empty\n// SPDX-License-Identifier: MIT-0\nimport type { ComponentProps, ReactNode } from 'react';\nimport './empty.css';\n\nexport type EmptyStateProps = Omit<ComponentProps<'div'>, 'title' | 'children'> & {\n  /** A small drawing. Hide it from screen readers with aria-hidden. */\n  picture?: ReactNode;\n  title: ReactNode;\n  /** What will show up here, and when. */\n  children?: ReactNode;\n  /** The button that starts it. */\n  action?: { label: ReactNode; onClick: () => void };\n};\n\n/** Stands in the place of a list that has no items yet. */\nexport function EmptyState({ picture, title, children, action, className = '', ...rest }: EmptyStateProps) {\n  return (\n    <div {...rest} className={`kui-empty ${className}`.trim()}>\n      {picture}\n      <b>{title}</b>\n      {children && <span>{children}</span>}\n      {action && <button type=\"button\" onClick={action.onClick}>{action.label}</button>}\n    </div>\n  );\n}\n"
+  },
+  {
+   "path": "react/empty.css",
+   "type": "registry:file",
+   "target": "~/src/kindofui/react/empty.css",
+   "content": "/* Empty states & onboarding, from kindofui: https://kindofui.vercel.app/patterns/empty\n   SPDX-License-Identifier: MIT-0 */\n.kui-empty, .kui-empty *, .kui-empty *::before, .kui-empty *::after { box-sizing: border-box; }\n.kui-empty { position: relative; overflow-wrap: break-word; font: 15px/1.55 system-ui, sans-serif; color-scheme: light; color: #1f2430; font-size: 12px; display: grid; justify-items: center; align-content: center; text-align: center; gap: 8px; padding: 14px; grid-template-columns: minmax(0,1fr); }\n.kui-empty button { font: inherit; cursor: pointer; }\n.kui-empty svg { width: 90px; height: 70px; }\n.kui-empty b { font-size: 14px; }\n.kui-empty span { color: #6e6e6e; font-size: 11px; }\n.kui-empty button { border: 0; background: #3557e0; color: #fff; border-radius: 6px; padding: 6px 12px; font-weight: 600; }\n"
+  }
+ ],
+ "docs": "React 19 and TypeScript. Import from ./kindofui/react/empty. Help: https://kindofui.vercel.app/patterns/empty"
+}

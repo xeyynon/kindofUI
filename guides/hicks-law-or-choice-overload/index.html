@@ -1,0 +1,337 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script>try{var kt=localStorage.getItem("kui-theme");if(kt==="light"||kt==="dark")document.documentElement.setAttribute("data-theme",kt)}catch(e){}</script>
+<script>window.va=window.va||function(){(window.vaq=window.vaq||[]).push(arguments)};</script>
+<script defer src="/_vercel/insights/script.js"></script>
+<script>addEventListener("load",function(){try{navigator.serviceWorker.register("/sw.js").catch(function(){})}catch(e){}})</script>
+<title>Hick's law or choice overload? When to use each, with live demos | kindofui</title>
+<meta name="description" content="Hick's law is about the time to find a command in a menu, and choice overload is about doubt when many options look good.">
+<link rel="canonical" href="https://kindofui.vercel.app/guides/hicks-law-or-choice-overload">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="kindofui">
+<meta property="og:title" content="Hick's law or choice overload? When to use each, with live demos | kindofui">
+<meta property="og:description" content="Hick's law is about the time to find a command in a menu, and choice overload is about doubt when many options look good.">
+<meta property="og:url" content="https://kindofui.vercel.app/guides/hicks-law-or-choice-overload">
+<meta property="og:image" content="https://kindofui.vercel.app/docs/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" type="image/png" href="/patterns/icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&amp;family=Figtree:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@400;600&amp;display=swap">
+<style>
+:root{--k-bg:#eceff3;--k-surface:#fff;--k-fg:#151821;--k-muted:#596273;--k-line:#d5dae2;--k-field:#6f7888;--k-accent:#3557e0}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--k-bg:#0e1015;--k-surface:#171a21;--k-fg:#e7e9ee;--k-muted:#9aa3b2;--k-line:#2a2f3a;--k-field:#68717f;--k-accent:#8aa2ff;color-scheme:dark}}
+:root[data-theme="dark"]{--k-bg:#0e1015;--k-surface:#171a21;--k-fg:#e7e9ee;--k-muted:#9aa3b2;--k-line:#2a2f3a;--k-field:#68717f;--k-accent:#8aa2ff;color-scheme:dark}
+body{margin:0;background:var(--k-bg);color:var(--k-fg);font:400 16px/1.6 Figtree,system-ui,sans-serif}
+.k-page{max-width:760px;margin:0 auto;padding:0 max(16px,env(safe-area-inset-right,0px)) 64px max(16px,env(safe-area-inset-left,0px))}
+.k-page.k-wide{max-width:1240px}
+.k-top{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:4px 20px;min-height:68px;border-bottom:1px solid var(--k-line);margin-bottom:32px}
+.k-brand{font:700 25px/1.2 "Bricolage Grotesque",system-ui,sans-serif;color:var(--k-fg);text-decoration:none}
+.k-top nav{display:flex;gap:20px}
+.k-top a,.k-links a{display:inline-flex;align-items:center;min-height:44px}
+.k-page a{color:var(--k-fg);text-underline-offset:3px}
+.k-top nav a{font-size:14px;font-weight:500;text-decoration:none}
+.k-page a:hover{text-decoration:underline}
+.k-page a:focus-visible,.k-btn:focus-visible,.k-code pre:focus-visible,.k-add pre:focus-visible{outline:2px solid var(--k-accent);outline-offset:2px}
+.k-sec{margin:0 0 4px;font-size:14px;color:var(--k-muted)}
+.k-page h1{margin:0 0 12px;font:700 39px/1.12 "Bricolage Grotesque",system-ui,sans-serif;letter-spacing:-.02em;overflow-wrap:anywhere}
+.k-page h2.k-h{margin:40px 0 12px;font:700 25px/1.15 "Bricolage Grotesque",system-ui,sans-serif;letter-spacing:-.01em}
+.k-lead{margin:0 0 24px;font-size:20px;line-height:1.5}
+.k-demo{border:1px solid var(--k-line);border-radius:14px;overflow:hidden;background:var(--k-surface)}
+.k-facts{margin:24px 0 0}
+.k-facts div{padding:12px 0;border-bottom:1px solid var(--k-line)}
+.k-facts dt{font-weight:600}
+.k-facts dd{margin:0;color:var(--k-muted);overflow-wrap:anywhere}
+.k-facts ul{margin:0;padding:0 0 0 20px}
+.k-facts li{margin:2px 0}
+.k-sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.k-code,.k-add{margin:0 0 20px}
+.k-ch{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:8px}
+.k-ch h3{margin:0;font:600 16px/1.4 Figtree,system-ui,sans-serif}
+.k-code pre,.k-add pre{margin:0;max-height:360px;overflow:auto;padding:14px;border:1px solid var(--k-line);border-radius:10px;background:var(--k-surface);color:var(--k-fg);font:13px/1.55 "JetBrains Mono",ui-monospace,monospace;tab-size:2}
+.k-code pre.k-wrap{white-space:pre-wrap;overflow-wrap:anywhere}
+.k-more summary{display:list-item;padding:10px 0;font-weight:600;cursor:pointer}
+.k-more p{margin:0 0 12px;color:var(--k-muted)}
+.k-btn{min-height:36px;padding:0 12px;border:1px solid var(--k-line);border-radius:10px;background:var(--k-surface);color:var(--k-fg);font:500 14px/1.2 Figtree,system-ui,sans-serif;cursor:pointer}
+.k-btn:hover{border-color:var(--k-field)}
+.k-pick{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin:0 0 20px;padding:0;border:0;min-width:0}
+.k-pick[hidden],[data-k-fw][hidden]{display:none}
+.k-pick legend{float:left;margin-right:4px;padding:0;color:var(--k-muted)}
+.k-pick label{position:relative}
+.k-pick input{position:absolute;opacity:0;width:1px;height:1px}
+.k-pick span{display:inline-flex;align-items:center;min-height:36px;padding:0 14px;border:1px solid var(--k-line);border-radius:10px;background:var(--k-surface);font:500 14px/1.2 Figtree,system-ui,sans-serif;cursor:pointer}
+.k-pick input:checked+span{background:var(--k-fg);border-color:var(--k-fg);color:var(--k-bg)}
+.k-pick input:focus-visible+span{outline:2px solid var(--k-accent);outline-offset:2px}
+[data-k-fw]>p{margin:0 0 20px}
+[data-k-fw]>p code{font:14px/1.5 "JetBrains Mono",ui-monospace,monospace;overflow-wrap:anywhere}
+.k-shot{margin:6px 0 4px}
+.k-shot>a{display:block;width:fit-content;max-width:100%}
+.k-shot>a[hidden]{display:none}
+.k-shot img{display:block;max-width:100%;height:auto;border:1px solid var(--k-line);border-radius:8px;box-sizing:border-box}
+.k-shot figcaption{margin-top:10px}
+.k-shot figcaption p{margin:0 0 4px}
+.k-shot .k-small{font-size:14px}
+.k-shot b{font-weight:600;color:var(--k-fg)}
+.k-links{list-style:none;margin:0;padding:0}
+.k-links li{border-bottom:1px solid var(--k-line);padding:4px 0 10px}
+.k-links span{display:block;font-size:14px;color:var(--k-muted)}
+.k-wide .k-links{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,340px),1fr));gap:0 32px}
+.k-keys dl{margin:0}
+.k-keys dl>div{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2fr);gap:0 20px;padding:8px 0;border-bottom:1px solid var(--k-line)}
+.k-keys dd{margin:0;color:var(--k-muted)}
+.k-keys h3{margin:20px 0 4px;font:600 16px/1.4 Figtree,system-ui,sans-serif}
+.k-keys kbd{display:inline-block;padding:0 7px;border:1px solid var(--k-line);border-radius:6px;background:var(--k-surface);font:500 14px/1.6 Figtree,system-ui,sans-serif;white-space:nowrap}
+.k-keys p{margin:12px 0 0;font-size:14px;color:var(--k-muted)}
+.k-foot{margin-top:48px;font-size:14px;color:var(--k-muted)}
+@media (max-width:640px){.k-page h1{font-size:31px}.k-lead{font-size:16px}}
+@media (max-width:430px){.k-keys dl>div{grid-template-columns:minmax(0,1fr)}}
+@media (pointer:coarse){.k-btn,.k-pick span{min-height:44px}}
+@media (forced-colors:active){.k-pick input:checked+span{forced-color-adjust:none;background:Highlight;color:HighlightText}}
+@media (prefers-reduced-motion:reduce){.k-demo *,.k-demo *::before,.k-demo *::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}}
+</style>
+<style>
+.k-two{display:grid;grid-template-columns:minmax(0,1fr);gap:0 32px}
+.k-two:first-of-type h2.k-h{margin-top:24px}
+.k-to{margin:0}
+.k-to a{display:inline-flex;align-items:center;min-height:44px;font-size:14px}
+.k-page ul.k-when{margin:0;padding:0 0 0 20px}
+.k-when li{margin:4px 0}
+.k-only,.k-cost{margin:0;font-size:14px;color:var(--k-muted)}
+.k-cost{margin-top:12px;font-size:inherit;color:inherit}
+.k-vs{width:100%;border-collapse:collapse;table-layout:fixed;text-align:left}
+.k-vs th,.k-vs td{padding:12px 16px 12px 0;border-bottom:1px solid var(--k-line);vertical-align:top;font-weight:400;overflow-wrap:break-word}
+.k-vs thead th,.k-vs tbody th{font-weight:600}
+.k-vs th:first-child{width:28%}
+.k-src p{margin:0 0 12px;color:var(--k-muted);overflow-wrap:anywhere}
+@media (min-width:900px){.k-two{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:640px){.k-vs{font-size:14px}.k-vs th,.k-vs td{padding-right:10px;hyphens:auto}.k-vs th:first-child{width:27%}}
+</style>
+</head>
+<body>
+<div class="k-page k-wide">
+<header class="k-top"><a class="k-brand" href="/">kindofui</a><nav aria-label="Site"><a href="/patterns/">All patterns</a><a href="/guides/">Guides</a><a href="https://github.com/xeyynon/kindofUI">GitHub</a></nav></header>
+<main>
+<p class="k-sec"><a href="/guides/">Guides</a>, methods and laws</p>
+<h1>Hick's law or choice overload?</h1>
+<p class="k-lead">Hick's law is about the time to find a command in a menu, and choice overload is about doubt when many options look good.</p>
+<div class="k-two">
+<section aria-labelledby="k-a">
+<h2 class="k-h" id="k-a">Hick's law</h2>
+<div class="k-demo" role="group" aria-label="Live demo: Hick's law"><kui-hick></kui-hick></div>
+<p class="k-to"><a href="/patterns/hick">Code and full advice: Hick's law</a></p>
+</section>
+<section aria-labelledby="k-b">
+<h2 class="k-h" id="k-b">Choice overload</h2>
+<div class="k-demo" role="group" aria-label="Live demo: Choice overload"><kui-choiceoverload></kui-choiceoverload></div>
+<p class="k-to"><a href="/patterns/choiceoverload">Code and full advice: Choice overload</a></p>
+</section>
+</div>
+<noscript><p>The two demos need JavaScript.</p></noscript>
+<h2 class="k-h" id="k-diff">The differences that decide</h2>
+<table class="k-vs" aria-labelledby="k-diff">
+<thead><tr><th scope="col">Question</th><th scope="col">Hick's law</th><th scope="col">Choice overload</th></tr></thead>
+<tbody>
+<tr><th scope="row">What grows with more options</th><td>The time to decide</td><td>The doubt, and sometimes the number of people who leave</td></tr>
+<tr><th scope="row">Kind of choice</th><td>A command that people know</td><td>A product that people must compare</td></tr>
+<tr><th scope="row">Does it always happen?</th><td>No, and lab tests say little about real menus</td><td>No, only in some cases</td></tr>
+<tr><th scope="row">What helps</th><td>Groups with clear names</td><td>Filters, a default and a short list</td></tr>
+</tbody>
+</table>
+<div class="k-two">
+<section aria-labelledby="k-u0">
+<h2 class="k-h" id="k-u0">Think of Hick's law when</h2>
+<ul class="k-when">
+<li>People use a menu or a settings page.</li>
+<li>The items have real groups.</li>
+<li>People know what they want and look for it.</li>
+</ul>
+</section>
+<section aria-labelledby="k-u1">
+<h2 class="k-h" id="k-u1">Think of choice overload when</h2>
+<ul class="k-when">
+<li>People choose between things that look the same.</li>
+<li>People read and compare for a long time.</li>
+<li>People leave without a choice, and you have numbers that show it.</li>
+</ul>
+</section>
+</div>
+<h2 class="k-h">When neither fits</h2>
+<ul class="k-when">
+<li>People know the name of the thing: <a href="/patterns/searchfirst">Search-first navigation</a></li>
+<li>The whole screen shows too much: <a href="/patterns/cogload">Cognitive load</a></li>
+</ul>
+<section class="k-src" aria-labelledby="k-src">
+<h2 class="k-h" id="k-src">Sources</h2>
+<p>The advice on this page is our opinion. This is what studies of the two say:</p>
+<p>Hick's law: holds in some cases. Proctor and Schneider (2018) reviewed the studies of reaction time. Practice, very large sets of choices and a natural match between signal and answer all change the result. It comes from simple lab reaction tests and is rarely relevant to most HCI tasks. It does not show that fewer options are better. Groups still help when items have real categories (Liu et al. 2020, CHI review). <a href="https://doi.org/10.1080/17470218.2017.1322622">doi.org/10.1080/17470218.2017.1322622</a></p>
+<p>Choice overload: holds in some cases. Scheibehenne and others (2010, 5,036 people) combined 50 experiments. The average effect was “virtually zero”. It can appear when the choice is hard or complex, or when people do not know what they want (Chernev and others, 2014). <a href="https://doi.org/10.1086/651235">doi.org/10.1086/651235</a></p>
+</section>
+<h2 class="k-h">More comparisons</h2>
+<ul class="k-links">
+<li><a href="/guides/design-system-or-design-tokens">Design system or design tokens?</a><span>Start with design tokens when only colors and sizes must match, and make a design system when teams also share components.</span></li>
+<li><a href="/guides/atomic-design-or-a-design-system">Atomic design or a design system?</a><span>Atomic design is a way to sort and name the parts, and a design system is the shared library that you make with them.</span></li>
+<li><a href="/guides/persona-or-journey-map">Persona or journey map?</a><span>Use a persona to agree on who you design for, and a journey map to find where that person has trouble.</span></li>
+</ul>
+</main>
+<footer class="k-foot"><a href="/guides/">All guides</a></footer>
+</div>
+<script>
+// Hick's law, from kindofui: https://kindofui.vercel.app/patterns/hick
+// SPDX-License-Identifier: MIT-0
+// Use it as <kui-hick></kui-hick>. To change the text or the look, edit "html" and "css" below, then reload the page.
+{
+const html = `
+<!-- This code shows different versions to compare. Build "Grouped into 4". "16 choices at once" shows the mistake: do not copy it. -->
+<div class="stage s-hick"><div class="vs2">
+    <div><span class="lb2 b">16 choices at once</span><div class="m16"><span>Overview</span><span>Invoices</span><span>Payments</span><span>Taxes</span><span>Members</span><span>Roles</span><span>Invites</span><span>Audit log</span><span>Sales</span><span>Traffic</span><span>Exports</span><span>Profile</span><span>Security</span><span>Plan</span><span>API keys</span><span>Integrations</span></div></div>
+    <div><span class="lb2 g">Grouped into 4</span><div class="m4"><details open=""><summary>Billing</summary><span>Invoices</span><span>Payments</span><span>Taxes</span></details><details><summary>Team</summary><span>Members</span><span>Roles</span><span>Invites</span></details><details><summary>Reports</summary><span>Sales</span><span>Traffic</span><span>Exports</span></details><details><summary>Settings</summary><span>Profile</span><span>Security</span><span>API keys</span></details></div></div>
+  </div></div>
+`;
+
+const css = `
+:host { display: block; }
+:host([hidden]) { display: none; }
+:host { --mono: "JetBrains Mono",ui-monospace,monospace; }
+/* fonts used (all on Google Fonts): JetBrains Mono */
+/* the tag styles of your page do not change this demo */
+.s-hick :where(details, summary) { all: revert; }
+/* base styles the site gives every demo (scoped to this demo) */
+.s-hick, .s-hick *, .s-hick *::before, .s-hick *::after { box-sizing: border-box; }
+.s-hick { position: relative; height: 290px; border-bottom: 1px solid transparent; overflow: hidden auto; overflow-wrap: break-word; font: 15px/1.55 system-ui, sans-serif; color: #1f2430; color-scheme: light; }
+.s-hick button { font: inherit; cursor: pointer; }
+.vs2 { display: grid; grid-template-columns: 1fr 1fr; min-height: 100%; font-size: 11px; color: #1f2430; }
+.vs2 > div { padding: 10px 12px; display: grid; gap: 8px; align-content: start; position: relative; min-width: 0; }
+.vs2 > div:first-child { background: #fff; border-right: 1px solid #e5e7eb; }
+.vs2 > div:last-child { background: #fafafa; }
+.vs2 .lb2 { font: 700 10px var(--mono); letter-spacing: .06em; text-transform: uppercase; }
+.vs2 .lb2.b { color: #b42318; }
+.vs2 .lb2.g { color: #067647; }
+.s-hick .m16 { display: grid; grid-template-columns: 1fr 1fr; gap: 3px; }
+.s-hick .m16 span { background: #fff; border: 1px solid #eee; border-radius: 4px; padding: 3px 5px; font-size: 10px; min-width: 0; overflow-wrap: anywhere; }
+.s-hick .m4 { display: grid; gap: 4px; }
+.s-hick .m4 details { background: #fff; border: 1px solid #e3efe6; border-radius: 6px; padding: 5px 8px; }
+.s-hick .m4 summary { font-weight: 600; cursor: pointer; }
+.s-hick .m4 span { display: block; padding: 2px 0 0 12px; color: #555; }
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}}
+`;
+
+class KuiHick extends (globalThis.HTMLElement || class {}) {
+  #life = null;
+  connectedCallback() {
+    if (this.#life) return;   // it was only moved
+    const root = this.shadowRoot || this.attachShadow({ mode: 'open' }), { signal } = this.#life = new AbortController();
+    root.innerHTML = '<style>' + css + '</style>' + html;
+  }
+  disconnectedCallback() {
+    queueMicrotask(() => { if (!this.isConnected && this.#life) { this.#life.abort(); this.#life = null; } });
+  }
+}
+if (globalThis.customElements && !customElements.get('kui-hick')) customElements.define('kui-hick', KuiHick);
+}
+</script>
+<script>
+// Choice overload, from kindofui: https://kindofui.vercel.app/patterns/choiceoverload
+// SPDX-License-Identifier: MIT-0
+// Use it as <kui-choiceoverload></kui-choiceoverload>. To change the text or the look, edit "html" and "css" below, then reload the page.
+{
+const html = `
+<div class="stage s-chov">
+    <div class="hd"><b>Pick a tea</b><div class="sw" role="group" aria-label="Size of the menu"><button type="button" data-k="6" aria-pressed="true">6 teas</button><button type="button" data-k="24" aria-pressed="false">24 teas</button></div></div>
+    <div class="ls" role="group" aria-label="Teas"></div>
+    <div class="ask" hidden=""><p class="qn" tabindex="-1"></p><div class="sure" role="group" aria-label="How sure are you, from 1 to 5"><button type="button">1</button><button type="button">2</button><button type="button">3</button><button type="button">4</button><button type="button">5</button></div><p class="hint">1 is not sure. 5 is very sure.</p></div>
+    <dl><div><dt>6 teas</dt><dd class="r-6">Not tried</dd></div><div><dt>24 teas</dt><dd class="r-24">Not tried</dd></div></dl>
+    <p class="st" role="status">Pick from both menus.</p>
+  </div>
+`;
+
+const css = `
+:host { display: block; }
+:host([hidden]) { display: none; }
+:host { --body: "Figtree",system-ui,sans-serif; }
+/* fonts used (all on Google Fonts): Figtree */
+/* the tag styles of your page do not change this demo */
+.s-chov :where(button, p, dl, dt, dd, b) { all: revert; }
+/* base styles the site gives every demo (scoped to this demo) */
+.s-chov, .s-chov *, .s-chov *::before, .s-chov *::after { box-sizing: border-box; }
+.s-chov { position: relative; height: 290px; border-bottom: 1px solid transparent; overflow: hidden auto; overflow-wrap: break-word; font: 15px/1.55 system-ui, sans-serif; color: #1f2430; color-scheme: light; }
+.s-chov button { font: inherit; cursor: pointer; }
+[hidden] { display: none !important; }
+.s-chov { background: #fff; color: #1f2430; padding: 8px 16px; font: 13px/1.4 var(--body); display: grid; grid-template-columns: minmax(0,1fr); gap: 6px; align-content: start; }
+.s-chov p { margin: 0; }
+.s-chov { grid-auto-rows: max-content; }
+.s-chov .hd { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 8px; min-height: 32px; }
+.s-chov .hd b { flex: 1 1 3.4em; }
+.s-chov .sw { display: flex; flex: none; border: 1px solid #868e9c; border-radius: 8px; overflow: hidden; }
+.s-chov .sw button { min-height: 30px; border: 0; background: #fff; color: #1f2430; padding: 0 7px; font: 500 12px var(--body); cursor: pointer; }
+.s-chov .sw button + button { border-left: 1px solid #868e9c; }
+.s-chov .sw button[aria-pressed="true"] { background: #1f2430; color: #fff; }
+.s-chov .sw button:focus-visible { outline: 2px solid #1d4ed8; outline-offset: -4px; box-shadow: inset 0 0 0 2px #fff; }
+.s-chov dl { margin: 0; border-top: 1px solid #e3e6ec; }
+.s-chov dl div { display: flex; justify-content: space-between; gap: 10px; padding: 4px 0; border-bottom: 1px solid #e3e6ec; }
+.s-chov dt { color: #475063; }
+.s-chov dd { margin: 0; font-weight: 600; text-align: right; font-variant-numeric: tabular-nums; }
+.s-chov .st { color: #475063; font-size: 12px; line-height: 1.35; }
+.s-chov .ls,.s-chov .ask { height: 116px; }
+.s-chov .ls { display: grid; grid-template-columns: repeat(auto-fit,minmax(76px,1fr)); gap: 5px; align-content: start; overflow-y: auto; }
+.s-chov .ls button { min-height: 30px; border: 1px solid #d6dae1; border-radius: 6px; background: #fff; color: #1f2430; padding: 2px 4px; font: 12px/1.2 var(--body); cursor: pointer; }
+.s-chov .ls button:hover,.s-chov .sure button:hover { background: #f3f5f8; }
+.s-chov .ls button:focus-visible { outline: 2px solid #1d4ed8; outline-offset: -2px; }
+.s-chov .ask { display: grid; gap: 8px; align-content: center; }
+.s-chov .qn { font-weight: 600; outline: none; }
+.s-chov .sure { display: flex; gap: 6px; }
+.s-chov .sure button { flex: 1; max-width: 48px; min-height: 36px; border: 1px solid #868e9c; border-radius: 6px; background: #fff; color: #1f2430; font: 600 13px var(--body); cursor: pointer; }
+.s-chov .hint { color: #475063; font-size: 12px; }
+
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}}
+`;
+
+// The script of the pattern, the same as on its page. Here, "document" is only this copy.
+function start(document) {
+document.querySelectorAll('.s-chov:not([data-started])').forEach(demo => {
+  demo.dataset.started = '';
+  const $ = (s, r = demo) => r.querySelector(s), $$ = (s, r = demo) => [...r.querySelectorAll(s)];
+
+  // choice overload: pick from 6 or 24, say how sure you are, compare
+  (() => { const s = demo; const tabs = $$('.sw button', s), ls = $('.ls', s), ask = $('.ask', s), qn = $('.qn', s), st = $('.st', s), got = {}; let v = '6', pick = '';
+    const TEAS = ['Assam', 'Ginger', 'Earl Grey', 'Mint', 'Jasmine', 'Masala', 'Darjeeling', 'Nilgiri', 'Tulsi', 'Sencha', 'Matcha', 'Oolong', 'Chamomile', 'Rooibos', 'Hibiscus', 'Lemon', 'Cardamom', 'Saffron', 'Kahwa', 'Pu-erh', 'Genmaicha', 'White', 'Rose', 'Peach'];
+    const menu = k => { v = k; tabs.forEach(b => b.setAttribute('aria-pressed', b.dataset.k === k)); ask.hidden = true; ls.hidden = false; ls.textContent = '';
+      TEAS.slice(0, +k).forEach(n => { const b = document.createElement('button'); b.type = 'button'; b.textContent = n; b.addEventListener('click', () => { pick = n; ls.hidden = true; ask.hidden = false; qn.textContent = 'You picked ' + n + '. How sure are you?'; qn.focus({ preventScroll: true }); }); ls.append(b); }); };
+    tabs.forEach(b => b.addEventListener('click', () => menu(b.dataset.k)));
+    $$('.sure button', s).forEach((b, i) => b.addEventListener('click', () => { got[v] = i + 1; $('.r-' + v, s).textContent = pick + ', ' + (i + 1) + ' of 5 sure'; const a = got[6], z = got[24], other = v === '6' ? '24' : '6';
+      st.textContent = a && z ? (a > z ? 'You were less sure with 24.' : a < z ? 'You were more sure with 24.' : 'You were equally sure.') + ' In 50 experiments, the average effect was close to zero.' : 'Now pick from the menu with ' + other + ' teas.';
+      menu(v); tabs.find(x => x.dataset.k === (a && z ? v : other)).focus({ preventScroll: true }); }));
+    menu('6');
+  })();
+});
+}
+
+// What the script gets. All of it stops when "signal" stops.
+function own(root, signal) {
+  return [
+    {
+      querySelectorAll: s => root.querySelectorAll(s),
+      createElement: tag => document.createElement(tag)
+    }
+  ];
+}
+
+class KuiChoiceoverload extends (globalThis.HTMLElement || class {}) {
+  #life = null;
+  connectedCallback() {
+    if (this.#life) return;   // it was only moved
+    const root = this.shadowRoot || this.attachShadow({ mode: 'open' }), { signal } = this.#life = new AbortController();
+    root.innerHTML = '<style>' + css + '</style>' + html;
+    start(...own(root, signal));
+  }
+  disconnectedCallback() {
+    queueMicrotask(() => { if (!this.isConnected && this.#life) { this.#life.abort(); this.#life = null; } });
+  }
+}
+if (globalThis.customElements && !customElements.get('kui-choiceoverload')) customElements.define('kui-choiceoverload', KuiChoiceoverload);
+}
+</script>
+</body>
+</html>

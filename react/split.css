@@ -1,0 +1,14 @@
+/* Split screen, from kindofui: https://kindofui.vercel.app/patterns/split
+   SPDX-License-Identifier: MIT-0 */
+.kui-split { --display: "Bricolage Grotesque",system-ui,sans-serif; position: relative; overflow-wrap: break-word; font: 15px/1.55 system-ui, sans-serif; color: #1f2430; color-scheme: light; display: grid; grid-template-columns: 1fr 1fr; min-height: 290px; }
+/* fonts used (all on Google Fonts): Bricolage Grotesque */
+.kui-split, .kui-split *, .kui-split *::before, .kui-split *::after { box-sizing: border-box; }
+.kui-split button { font: inherit; cursor: pointer; }
+.kui-split .l { background: linear-gradient(160deg,#0f766e,#134e4a); color: #e6fffa; padding: 20px; display: flex; flex-direction: column; justify-content: space-between; }
+.kui-split .l q { font: 600 15px/1.35 var(--display); }
+.kui-split .r { background: #fff; padding: 18px; display: grid; gap: 8px; align-content: center; color: #111; font-size: 12px; grid-template-columns: minmax(0,1fr); }
+.kui-split label { display: block; margin-bottom: 3px; font-weight: 600; }
+.kui-split input { width: 100%; border: 1px solid #cfd5dd; border-radius: 6px; padding: 7px 8px; font: inherit; }
+.kui-split button { background: #0f766e; color: #fff; border: 0; border-radius: 6px; padding: 8px; font-weight: 700; }
+.kui-split form { display: grid; gap: 8px; }
+.kui-split .l, .kui-split .r { min-width: 0; }

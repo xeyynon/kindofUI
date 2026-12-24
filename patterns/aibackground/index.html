@@ -1,0 +1,567 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script>try{var kt=localStorage.getItem("kui-theme");if(kt==="light"||kt==="dark")document.documentElement.setAttribute("data-theme",kt)}catch(e){}</script>
+<script>window.va=window.va||function(){(window.vaq=window.vaq||[]).push(arguments)};</script>
+<script defer src="/_vercel/insights/script.js"></script>
+<script>addEventListener("load",function(){try{navigator.serviceWorker.register("/sw.js").catch(function(){})}catch(e){}})</script>
+<title>Background task that reports back: live demo, when to use it and code | kindofui</title>
+<meta name="description" content="The AI works on a long task, and people go on with another chat. One line stays on the screen with the state of the task.">
+<link rel="canonical" href="https://kindofui.vercel.app/patterns/aibackground">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="kindofui">
+<meta property="og:title" content="Background task that reports back: live demo, when to use it and code | kindofui">
+<meta property="og:description" content="The AI works on a long task, and people go on with another chat. One line stays on the screen with the state of the task.">
+<meta property="og:url" content="https://kindofui.vercel.app/patterns/aibackground">
+<meta property="og:image" content="https://kindofui.vercel.app/docs/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" type="image/png" href="/patterns/icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&amp;family=Figtree:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@400;600&amp;display=swap">
+<style>
+:root{--k-bg:#eceff3;--k-surface:#fff;--k-fg:#151821;--k-muted:#596273;--k-line:#d5dae2;--k-field:#6f7888;--k-accent:#3557e0}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--k-bg:#0e1015;--k-surface:#171a21;--k-fg:#e7e9ee;--k-muted:#9aa3b2;--k-line:#2a2f3a;--k-field:#68717f;--k-accent:#8aa2ff;color-scheme:dark}}
+:root[data-theme="dark"]{--k-bg:#0e1015;--k-surface:#171a21;--k-fg:#e7e9ee;--k-muted:#9aa3b2;--k-line:#2a2f3a;--k-field:#68717f;--k-accent:#8aa2ff;color-scheme:dark}
+body{margin:0;background:var(--k-bg);color:var(--k-fg);font:400 16px/1.6 Figtree,system-ui,sans-serif}
+.k-page{max-width:760px;margin:0 auto;padding:0 max(16px,env(safe-area-inset-right,0px)) 64px max(16px,env(safe-area-inset-left,0px))}
+.k-page.k-wide{max-width:1240px}
+.k-top{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:4px 20px;min-height:68px;border-bottom:1px solid var(--k-line);margin-bottom:32px}
+.k-brand{font:700 25px/1.2 "Bricolage Grotesque",system-ui,sans-serif;color:var(--k-fg);text-decoration:none}
+.k-top nav{display:flex;gap:20px}
+.k-top a,.k-links a{display:inline-flex;align-items:center;min-height:44px}
+.k-page a{color:var(--k-fg);text-underline-offset:3px}
+.k-top nav a{font-size:14px;font-weight:500;text-decoration:none}
+.k-page a:hover{text-decoration:underline}
+.k-page a:focus-visible,.k-btn:focus-visible,.k-code pre:focus-visible,.k-add pre:focus-visible{outline:2px solid var(--k-accent);outline-offset:2px}
+.k-sec{margin:0 0 4px;font-size:14px;color:var(--k-muted)}
+.k-page h1{margin:0 0 12px;font:700 39px/1.12 "Bricolage Grotesque",system-ui,sans-serif;letter-spacing:-.02em;overflow-wrap:anywhere}
+.k-page h2.k-h{margin:40px 0 12px;font:700 25px/1.15 "Bricolage Grotesque",system-ui,sans-serif;letter-spacing:-.01em}
+.k-lead{margin:0 0 24px;font-size:20px;line-height:1.5}
+.k-demo{border:1px solid var(--k-line);border-radius:14px;overflow:hidden;background:var(--k-surface)}
+.k-facts{margin:24px 0 0}
+.k-facts div{padding:12px 0;border-bottom:1px solid var(--k-line)}
+.k-facts dt{font-weight:600}
+.k-facts dd{margin:0;color:var(--k-muted);overflow-wrap:anywhere}
+.k-facts ul{margin:0;padding:0 0 0 20px}
+.k-facts li{margin:2px 0}
+.k-sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.k-code,.k-add{margin:0 0 20px}
+.k-ch{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:8px}
+.k-ch h3{margin:0;font:600 16px/1.4 Figtree,system-ui,sans-serif}
+.k-code pre,.k-add pre{margin:0;max-height:360px;overflow:auto;padding:14px;border:1px solid var(--k-line);border-radius:10px;background:var(--k-surface);color:var(--k-fg);font:13px/1.55 "JetBrains Mono",ui-monospace,monospace;tab-size:2}
+.k-code pre.k-wrap{white-space:pre-wrap;overflow-wrap:anywhere}
+.k-more summary{display:list-item;padding:10px 0;font-weight:600;cursor:pointer}
+.k-more p{margin:0 0 12px;color:var(--k-muted)}
+.k-btn{min-height:36px;padding:0 12px;border:1px solid var(--k-line);border-radius:10px;background:var(--k-surface);color:var(--k-fg);font:500 14px/1.2 Figtree,system-ui,sans-serif;cursor:pointer}
+.k-btn:hover{border-color:var(--k-field)}
+.k-pick{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin:0 0 20px;padding:0;border:0;min-width:0}
+.k-pick[hidden],[data-k-fw][hidden]{display:none}
+.k-pick legend{float:left;margin-right:4px;padding:0;color:var(--k-muted)}
+.k-pick label{position:relative}
+.k-pick input{position:absolute;opacity:0;width:1px;height:1px}
+.k-pick span{display:inline-flex;align-items:center;min-height:36px;padding:0 14px;border:1px solid var(--k-line);border-radius:10px;background:var(--k-surface);font:500 14px/1.2 Figtree,system-ui,sans-serif;cursor:pointer}
+.k-pick input:checked+span{background:var(--k-fg);border-color:var(--k-fg);color:var(--k-bg)}
+.k-pick input:focus-visible+span{outline:2px solid var(--k-accent);outline-offset:2px}
+[data-k-fw]>p{margin:0 0 20px}
+[data-k-fw]>p code{font:14px/1.5 "JetBrains Mono",ui-monospace,monospace;overflow-wrap:anywhere}
+.k-shot{margin:6px 0 4px}
+.k-shot>a{display:block;width:fit-content;max-width:100%}
+.k-shot>a[hidden]{display:none}
+.k-shot img{display:block;max-width:100%;height:auto;border:1px solid var(--k-line);border-radius:8px;box-sizing:border-box}
+.k-shot figcaption{margin-top:10px}
+.k-shot figcaption p{margin:0 0 4px}
+.k-shot .k-small{font-size:14px}
+.k-shot b{font-weight:600;color:var(--k-fg)}
+.k-links{list-style:none;margin:0;padding:0}
+.k-links li{border-bottom:1px solid var(--k-line);padding:4px 0 10px}
+.k-links span{display:block;font-size:14px;color:var(--k-muted)}
+.k-wide .k-links{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,340px),1fr));gap:0 32px}
+.k-keys dl{margin:0}
+.k-keys dl>div{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2fr);gap:0 20px;padding:8px 0;border-bottom:1px solid var(--k-line)}
+.k-keys dd{margin:0;color:var(--k-muted)}
+.k-keys h3{margin:20px 0 4px;font:600 16px/1.4 Figtree,system-ui,sans-serif}
+.k-keys kbd{display:inline-block;padding:0 7px;border:1px solid var(--k-line);border-radius:6px;background:var(--k-surface);font:500 14px/1.6 Figtree,system-ui,sans-serif;white-space:nowrap}
+.k-keys p{margin:12px 0 0;font-size:14px;color:var(--k-muted)}
+.k-foot{margin-top:48px;font-size:14px;color:var(--k-muted)}
+@media (max-width:640px){.k-page h1{font-size:31px}.k-lead{font-size:16px}}
+@media (max-width:430px){.k-keys dl>div{grid-template-columns:minmax(0,1fr)}}
+@media (pointer:coarse){.k-btn,.k-pick span{min-height:44px}}
+@media (forced-colors:active){.k-pick input:checked+span{forced-color-adjust:none;background:Highlight;color:HighlightText}}
+@media (prefers-reduced-motion:reduce){.k-demo *,.k-demo *::before,.k-demo *::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}}
+</style>
+<style>
+:root { --body: "Figtree",system-ui,sans-serif; }
+/* fonts used (all on Google Fonts): Figtree */
+/* the tag styles of your page do not change this demo */
+.s-aibg :where(button, p, b) { all: revert; }
+/* base styles the site gives every demo (scoped to this demo) */
+.s-aibg, .s-aibg *, .s-aibg *::before, .s-aibg *::after { box-sizing: border-box; }
+.s-aibg { position: relative; height: 290px; border-bottom: 1px solid transparent; overflow: hidden auto; overflow-wrap: break-word; font: 15px/1.55 system-ui, sans-serif; color: #1f2430; color-scheme: light; }
+.s-aibg button { font: inherit; cursor: pointer; }
+[hidden] { display: none !important; }
+.s-ai.s-pb .bad { margin: 0 -20px; }
+.s-ai { height: 340px; display: flex; flex-direction: column; padding-bottom: 0; }
+.s-ai>* { flex: none; }
+.s-ai .bad { align-self: stretch; margin: auto -18px 0; min-height: 36px; padding: 0 16px; display: flex; align-items: center; justify-content: space-between; gap: 10px; border-top: 1px solid #e3e6ec; background: #fff; font-size: 12px; color: #5b6475; }
+.s-ai .bad .fail { border: 0; background: none; padding: 4px 0; min-height: 28px; font: 500 12px var(--body); color: #3c4454; text-align: left; text-decoration: underline; text-decoration-color: #a3aab8; text-underline-offset: 3px; }
+.s-ai .bad .fail:hover { text-decoration-color: currentColor; }
+.s-ai .bad span { white-space: nowrap; }
+.s-ai .b { min-height: 30px; padding: 4px 11px; border: 1px solid #b9c0cc; border-radius: 7px; background: #fff; color: #1f2430; font: 500 12.5px/1.3 var(--body); white-space: nowrap; }
+.s-ai .b:hover { background: #f3f5f8; }
+.s-ai .b.p { background: #1f2430; border-color: #1f2430; color: #fff; }
+.s-ai .b.p:hover { background: #343b4b; }
+.s-ai .b:disabled { color: #6b7280; background: #f3f5f8; cursor: default; }
+.s-ai .row { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
+.s-ai p { margin: 0; }
+.s-ai .err { color: #b42318; }
+.s-ai svg { flex: none; }
+.s-ai .vh { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+@media (max-width:360px) {
+  .s-ai { height: 390px; }
+}
+@media (pointer:coarse) {
+  .s-ai .b,.s-ai .bad .fail { min-height: 34px; }
+}
+.s-voice.s-ai { background: #161a22; gap: 10px; --ring: #9db4ff; }
+.s-ai .q,.s-ailm .u { justify-self: end; align-self: end; max-width: 88%; background: #eef0f4; border-radius: 12px; padding: 6px 12px; }
+.s-ai .hd { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
+.s-aic { background: #fff; color: #1f2430; padding: 16px 18px 0; font: 13px/1.5 var(--body); gap: 8px; }
+.s-aic .st { min-height: 20px; color: #3c4454; }
+.s-aic .st.err { color: #b42318; }
+.s-aic .sm { font-size: 12px; color: #5b6475; }
+.s-aic ul { list-style: none; margin: 0; padding: 0; }
+.s-aic input:not([type="checkbox"]),.s-aic textarea { width: 100%; height: 32px; min-width: 0; border: 1px solid #868e9c; border-radius: 7px; padding: 0 10px; font: 13px var(--body); color: #1f2430; background: #fff; }
+.s-aibg { gap: 10px; }
+.s-aibg .jb { display: flex; align-items: center; gap: 10px; padding: 0 0 10px; border-bottom: 1px solid #d6dae1; }
+.s-aibg .jb>span { flex: 1; min-width: 0; overflow-wrap: anywhere; }
+.s-aibg .jl { display: block; }
+.s-aibg .jl.err { color: #b42318; }
+.s-aibg .ask { display: flex; flex-wrap: wrap; gap: 6px; }
+.s-aibg .lg,.s-aibg .rp { display: grid; grid-template-columns: minmax(0,1fr); gap: 10px; }
+.s-aibg .q { overflow-wrap: anywhere; }
+.s-aibg .an { font-size: 14px; overflow-wrap: anywhere; }
+.s-aibg .rp .t { font-size: 15px; }
+.s-aibg .nx { align-self: end; }
+
+</style>
+<style>
+/* ---------- Break it: the bar under the open demo, in the look of the State menu (src/js/30-break-it.js) ---------- */
+.brk{display:flex;flex-wrap:wrap;gap:6px 16px;align-items:center;padding:10px 20px;border-bottom:1px solid var(--k-line,var(--line,#d5dae2));background:var(--k-surface,var(--surface,#fff));color:var(--k-muted,var(--muted,#596273));font:400 14px/1.5 system-ui,sans-serif;font-family:var(--body,Figtree,system-ui,sans-serif)}
+.brk .state-menu{flex:1 1 420px;padding:0;border:0;background:none}
+.brk-bar,.brk-set{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+.brk-set[hidden],.brk-set [hidden],.brk-in .state-menu,.brk-two:not(.brk-in) .brk-say{display:none}
+.brk button{min-height:36px;padding:0 12px;border:1px solid var(--k-field,var(--field-line,#6f7888));border-radius:8px;background:var(--k-surface,var(--surface,#fff));color:var(--k-fg,var(--fg,#151821));font:inherit;font-weight:500;cursor:pointer}
+.brk button[aria-pressed="true"]{border-color:var(--k-fg,var(--fg,#151821));background:var(--k-fg,var(--fg,#151821));color:var(--k-surface,var(--surface,#fff))}
+.brk .brk-reset{padding:0 4px;border-color:transparent;text-decoration:underline;text-underline-offset:3px}
+.brk .brk-reset[aria-disabled="true"]{color:var(--k-muted,var(--muted,#596273));text-decoration:none;cursor:default}
+.brk button:focus-visible{outline:2px solid var(--k-accent,var(--accent,#3557e0));outline-offset:2px}
+.brk-say{flex:1 1 300px;min-width:0;margin:0;font:inherit;overflow-wrap:anywhere}
+.brk-in .brk-bar{flex:1 1 100%}
+.brk-in .brk-say{min-height:42px;color:var(--k-fg,var(--fg,#151821))}
+.brk-away{display:none!important}
+.brk-box{position:relative;border-bottom:1px solid var(--k-line,var(--line,#d5dae2))}
+.brk-frame{position:absolute;top:0;left:0;display:block;width:100%;height:290px;margin:0 auto;border:0;visibility:hidden;background:#fff;color-scheme:light}
+.brk-frame.brk-on{position:static;visibility:visible}
+.brk-frame.brk-off{pointer-events:none}
+@media (pointer:coarse){.brk button{min-height:44px}}
+@media (forced-colors:active){.brk button[aria-pressed="true"]{forced-color-adjust:none;background:Highlight;color:HighlightText}}
+/* ---------- The focus ring of a demo that scrolls can be seen: inside the frame, or around a row in it (src/js/31-scroll-keys.js) ---------- */
+[data-roll]:focus-visible{outline:2px solid var(--ring,#3557e0);outline-offset:2px}
+.stage[data-roll]:focus-visible{outline-offset:-3px}
+</style>
+</head>
+<body>
+<div class="k-page">
+<header class="k-top"><a class="k-brand" href="/">kindofui</a><nav aria-label="Site"><a href="/patterns/">All patterns</a><a href="/guides/">Guides</a><a href="https://github.com/xeyynon/kindofUI">GitHub</a></nav></header>
+<main>
+<p class="k-sec">AI patterns</p>
+<h1>Background task that reports back</h1>
+<p class="k-lead">The AI works on a long task, and people go on with another chat. One line stays on the screen with the state of the task. When the report is ready, the line says so and has a button to open it. If the task needs an answer, the question comes to the place where the person is now.</p>
+<div class="k-demo" role="group" aria-label="Live demo: Background task that reports back">
+<!-- The line with "Make it fail" and "Scripted demo" is only for this demo. Leave it out of the product, and keep the way back that it shows. -->
+<div class="stage s-aibg s-aic s-ai">
+    <div class="jb"><span><b>Compare 6 washing machines</b><span class="sm jl">Not started</span></span><button type="button" class="b p go">Start</button></div>
+    <div class="ask" hidden=""><button type="button" class="b p fi">Finish with 4</button><button type="button" class="b re">Try the 2 again</button></div>
+    <div class="lg"><p class="q">What goes with lentil soup?</p><p class="an">Flatbread, a lemon and a small salad.</p></div>
+    <div class="rp" hidden=""><b class="t" tabindex="-1">6 washing machines</b><p class="an"></p></div>
+    <button type="button" class="b nx">And for dessert?</button>
+    <p class="vh" role="status"></p>
+    <div class="bad"><button type="button" class="fail">Make it fail: it needs an answer</button><span>Scripted demo</span></div>
+  </div>
+
+</div>
+<dl class="k-facts">
+<div><dt>Also called</dt><dd>asynchronous agent, long-running task, background agent.</dd></div>
+<div><dt>Good for</dt><dd>Research and other work that takes minutes, when people have more to do.</dd></div>
+<div><dt>Watch out</dt><dd>A message about the task only in the old chat, where nobody looks.</dd></div>
+<div><dt>Use something else when</dt><dd><ul><li>People wait and watch the steps: <a href="/patterns/agentplan">Agent plan and progress</a></li><li>The answer comes in some seconds: <a href="/patterns/aisteps">Thinking and steps shown</a></li><li>The same task runs each week: <a href="/patterns/aischedule">Scheduled task for the AI</a></li></ul></dd></div>
+<div><dt>Make it work for everyone</dt><dd><ul><li>Say once that the task started and once that it is ready. Do not read out each step. WCAG 2.2, Status Messages (4.1.3). The demo does this.</li><li>Do not move people to the report when it is ready. Let them open it. WCAG 2.2, On Input (3.2.2). The demo does this.</li><li>Let people stop the task at any time. The demo does this.</li></ul></dd></div>
+<div><dt>Seen in</dt><dd>Deep Research in Gemini.</dd></div>
+<div><dt>Source</dt><dd>Platform guide, <a href="https://support.google.com/gemini/answer/15719111#:~:text=While%20you%20wait%20for%20the%20report%2C%20you%20can%20leave%20the%20chat">Google, Use Deep Research in Gemini Apps</a>: “While you wait for the report, you can leave the chat.” It backs: “people go on with another chat”. The page tells how one product does this. Quote found on 25 Dec 2026.</dd></div>
+<div><dt>Browser support</dt><dd>Works in all major browsers (Baseline Widely available). Browsers support every web feature that the site found in this code.</dd></div>
+</dl>
+<h2 class="k-h">Prompt for an AI assistant</h2>
+<div class="k-code"><div class="k-ch"><h3>Prompt</h3><button type="button" class="k-btn" data-k-copy aria-label="Copy Prompt">Copy</button></div><pre tabindex="0" role="region" aria-label="Prompt" class="k-wrap"><code>Build this AI interface pattern for my app: Background task that reports back.
+
+What it is: The AI works on a long task, and people go on with another chat. One line stays on the screen with the state of the task. When the report is ready, the line says so and has a button to open it. If the task needs an answer, the question comes to the place where the person is now.
+Also called: asynchronous agent, long-running task, background agent
+Good for: Research and other work that takes minutes, when people have more to do.
+Watch out: A message about the task only in the old chat, where nobody looks.
+Use something else when:
+- People wait and watch the steps: Agent plan and progress
+- The answer comes in some seconds: Thinking and steps shown
+- The same task runs each week: Scheduled task for the AI
+Make it work for everyone:
+- Say once that the task started and once that it is ready. Do not read out each step. WCAG 2.2, Status Messages (4.1.3). The demo does this.
+- Do not move people to the report when it is ready. Let them open it. WCAG 2.2, On Input (3.2.2). The demo does this.
+- Let people stop the task at any time. The demo does this.
+Seen in: Deep Research in Gemini.
+Source: Platform guide, Google, &quot;Use Deep Research in Gemini Apps&quot;: &quot;While you wait for the report, you can leave the chat.&quot; It backs: &quot;people go on with another chat&quot;. The page tells how one product does this. https://support.google.com/gemini/answer/15719111 (quote found on 25 Dec 2026)
+Browser support: Works in all major browsers (Baseline Widely available). Browsers support every web feature that the site found in this code.
+
+Requirements:
+1. Match my existing stack, components and design tokens. If I have none, use semantic HTML, CSS and a little vanilla JavaScript.
+2. Every control must work with the keyboard and show a visible focus ring.
+3. Keep text contrast at WCAG AA or better (4.5:1 for body text, 3:1 for large text and icons).
+4. Respect prefers-reduced-motion. Keep any motion calm and short.
+5. Make it work from 320px wide to large desktops, with no sideways scroll.
+6. Use realistic content instead of lorem ipsum. Do not add features that I did not ask for.
+7. Target browsers: use web features that are Baseline Widely available. If you use newer ones (see Browser support), add a fallback.
+
+Use the kindofui reference code below for the look and behaviour. Adapt it to my project. Do not paste it as is.
+
+Important: The line with &quot;Make it fail&quot; and &quot;Scripted demo&quot; is only for this demo. Leave it out of the product, and keep the way back that it shows.</code></pre></div>
+<h2 class="k-h">Code</h2>
+<fieldset class="k-pick" id="k-pick" hidden><legend>Code for</legend><label><input type="radio" name="k-fw" value="HTML" checked><span>HTML</span></label><label><input type="radio" name="k-fw" value="React"><span>React</span></label><label><input type="radio" name="k-fw" value="Vue"><span>Vue</span></label></fieldset>
+<div data-k-fw="HTML">
+<div class="k-code"><div class="k-ch"><h3>HTML</h3><button type="button" class="k-btn" data-k-copy aria-label="Copy HTML">Copy</button></div><pre tabindex="0" role="region" aria-label="HTML"><code>&lt;!-- The line with &quot;Make it fail&quot; and &quot;Scripted demo&quot; is only for this demo. Leave it out of the product, and keep the way back that it shows. --&gt;
+&lt;div class=&quot;stage s-aibg s-aic s-ai&quot;&gt;
+    &lt;div class=&quot;jb&quot;&gt;&lt;span&gt;&lt;b&gt;Compare 6 washing machines&lt;/b&gt;&lt;span class=&quot;sm jl&quot;&gt;Not started&lt;/span&gt;&lt;/span&gt;&lt;button type=&quot;button&quot; class=&quot;b p go&quot;&gt;Start&lt;/button&gt;&lt;/div&gt;
+    &lt;div class=&quot;ask&quot; hidden=&quot;&quot;&gt;&lt;button type=&quot;button&quot; class=&quot;b p fi&quot;&gt;Finish with 4&lt;/button&gt;&lt;button type=&quot;button&quot; class=&quot;b re&quot;&gt;Try the 2 again&lt;/button&gt;&lt;/div&gt;
+    &lt;div class=&quot;lg&quot;&gt;&lt;p class=&quot;q&quot;&gt;What goes with lentil soup?&lt;/p&gt;&lt;p class=&quot;an&quot;&gt;Flatbread, a lemon and a small salad.&lt;/p&gt;&lt;/div&gt;
+    &lt;div class=&quot;rp&quot; hidden=&quot;&quot;&gt;&lt;b class=&quot;t&quot; tabindex=&quot;-1&quot;&gt;6 washing machines&lt;/b&gt;&lt;p class=&quot;an&quot;&gt;&lt;/p&gt;&lt;/div&gt;
+    &lt;button type=&quot;button&quot; class=&quot;b nx&quot;&gt;And for dessert?&lt;/button&gt;
+    &lt;p class=&quot;vh&quot; role=&quot;status&quot;&gt;&lt;/p&gt;
+    &lt;div class=&quot;bad&quot;&gt;&lt;button type=&quot;button&quot; class=&quot;fail&quot;&gt;Make it fail: it needs an answer&lt;/button&gt;&lt;span&gt;Scripted demo&lt;/span&gt;&lt;/div&gt;
+  &lt;/div&gt;</code></pre></div>
+<div class="k-code"><div class="k-ch"><h3>CSS</h3><button type="button" class="k-btn" data-k-copy aria-label="Copy CSS">Copy</button></div><pre tabindex="0" role="region" aria-label="CSS"><code>:root { --body: &quot;Figtree&quot;,system-ui,sans-serif; }
+/* fonts used (all on Google Fonts): Figtree */
+/* the tag styles of your page do not change this demo */
+.s-aibg :where(button, p, b) { all: revert; }
+/* base styles the site gives every demo (scoped to this demo) */
+.s-aibg, .s-aibg *, .s-aibg *::before, .s-aibg *::after { box-sizing: border-box; }
+.s-aibg { position: relative; height: 290px; border-bottom: 1px solid transparent; overflow: hidden auto; overflow-wrap: break-word; font: 15px/1.55 system-ui, sans-serif; color: #1f2430; color-scheme: light; }
+.s-aibg button { font: inherit; cursor: pointer; }
+[hidden] { display: none !important; }
+.s-ai.s-pb .bad { margin: 0 -20px; }
+.s-ai { height: 340px; display: flex; flex-direction: column; padding-bottom: 0; }
+.s-ai&gt;* { flex: none; }
+.s-ai .bad { align-self: stretch; margin: auto -18px 0; min-height: 36px; padding: 0 16px; display: flex; align-items: center; justify-content: space-between; gap: 10px; border-top: 1px solid #e3e6ec; background: #fff; font-size: 12px; color: #5b6475; }
+.s-ai .bad .fail { border: 0; background: none; padding: 4px 0; min-height: 28px; font: 500 12px var(--body); color: #3c4454; text-align: left; text-decoration: underline; text-decoration-color: #a3aab8; text-underline-offset: 3px; }
+.s-ai .bad .fail:hover { text-decoration-color: currentColor; }
+.s-ai .bad span { white-space: nowrap; }
+.s-ai .b { min-height: 30px; padding: 4px 11px; border: 1px solid #b9c0cc; border-radius: 7px; background: #fff; color: #1f2430; font: 500 12.5px/1.3 var(--body); white-space: nowrap; }
+.s-ai .b:hover { background: #f3f5f8; }
+.s-ai .b.p { background: #1f2430; border-color: #1f2430; color: #fff; }
+.s-ai .b.p:hover { background: #343b4b; }
+.s-ai .b:disabled { color: #6b7280; background: #f3f5f8; cursor: default; }
+.s-ai .row { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
+.s-ai p { margin: 0; }
+.s-ai .err { color: #b42318; }
+.s-ai svg { flex: none; }
+.s-ai .vh { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+@media (max-width:360px) {
+  .s-ai { height: 390px; }
+}
+@media (pointer:coarse) {
+  .s-ai .b,.s-ai .bad .fail { min-height: 34px; }
+}
+.s-voice.s-ai { background: #161a22; gap: 10px; --ring: #9db4ff; }
+.s-ai .q,.s-ailm .u { justify-self: end; align-self: end; max-width: 88%; background: #eef0f4; border-radius: 12px; padding: 6px 12px; }
+.s-ai .hd { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
+.s-aic { background: #fff; color: #1f2430; padding: 16px 18px 0; font: 13px/1.5 var(--body); gap: 8px; }
+.s-aic .st { min-height: 20px; color: #3c4454; }
+.s-aic .st.err { color: #b42318; }
+.s-aic .sm { font-size: 12px; color: #5b6475; }
+.s-aic ul { list-style: none; margin: 0; padding: 0; }
+.s-aic input:not([type=&quot;checkbox&quot;]),.s-aic textarea { width: 100%; height: 32px; min-width: 0; border: 1px solid #868e9c; border-radius: 7px; padding: 0 10px; font: 13px var(--body); color: #1f2430; background: #fff; }
+.s-aibg { gap: 10px; }
+.s-aibg .jb { display: flex; align-items: center; gap: 10px; padding: 0 0 10px; border-bottom: 1px solid #d6dae1; }
+.s-aibg .jb&gt;span { flex: 1; min-width: 0; overflow-wrap: anywhere; }
+.s-aibg .jl { display: block; }
+.s-aibg .jl.err { color: #b42318; }
+.s-aibg .ask { display: flex; flex-wrap: wrap; gap: 6px; }
+.s-aibg .lg,.s-aibg .rp { display: grid; grid-template-columns: minmax(0,1fr); gap: 10px; }
+.s-aibg .q { overflow-wrap: anywhere; }
+.s-aibg .an { font-size: 14px; overflow-wrap: anywhere; }
+.s-aibg .rp .t { font-size: 15px; }
+.s-aibg .nx { align-self: end; }</code></pre></div>
+<div class="k-code"><div class="k-ch"><h3>JavaScript</h3><button type="button" class="k-btn" data-k-copy aria-label="Copy JavaScript">Copy</button></div><pre tabindex="0" role="region" aria-label="JavaScript"><code>document.querySelectorAll('.s-aibg:not([data-started])').forEach(demo =&gt; {
+  demo.dataset.started = '';
+  const $ = (s, r = demo) =&gt; r.querySelector(s), $$ = (s, r = demo) =&gt; [...r.querySelectorAll(s)];
+
+  // background task: one line with the state, while the chat goes on; the question comes to the person
+  (() =&gt; { const s = demo; const jl = $('.jl', s), go = $('.go', s), ask = $('.ask', s), fi = $('.fi', s), lg = $('.lg', s), rp = $('.rp', s), nx = $('.nx', s), st = $('.vh', s); let k = 0, now = 'new', all = true, bad = false, tm, c = 0;
+    const C = [['And for dessert?', 'Baked apples. They need 40 minutes in the oven.'], ['Can I make it today?', 'Yes. The soup tastes better on the next day.'], ['What goes with lentil soup?', 'Flatbread, a lemon and a small salad.']];
+    const line = (x, err) =&gt; { jl.textContent = x; jl.classList.toggle('err', !!err); }, chat = v =&gt; { lg.hidden = !v; nx.hidden = !v; rp.hidden = v; };
+    const label = () =&gt; { go.hidden = now === 'ask'; go.textContent = { new: 'Start', run: 'Stop', done: rp.hidden ? 'Open' : 'Back to the chat' }[now] || 'Start'; go.classList.toggle('p', now === 'new' || (now === 'done' &amp;&amp; rp.hidden)); ask.hidden = now !== 'ask'; };
+    const end = () =&gt; { now = 'done'; line(all ? 'Report ready: 6 machines' : 'Report ready: 4 of 6 machines'); label(); st.textContent = 'The report on washing machines is ready.'; };
+    const step = () =&gt; { if (bad &amp;&amp; k === 4) { now = 'ask'; bad = false; line('Stopped at 4 of 6. Two shops did not open. What now?', true); label(); st.textContent = jl.textContent; return; } if (k === 6) return end(); k++; line('Reading shop ' + k + ' of 6'); tm = setTimeout(step, 700); };
+    const run = from =&gt; { clearTimeout(tm); k = from; now = 'run'; chat(true); label(); step(); };
+    go.addEventListener('click', e =&gt; { if (e.detail &gt; 1) return;
+      if (now === 'new') { all = true; st.textContent = 'The task has started. You can go on with the chat.'; run(0); }
+      else if (now === 'run') { clearTimeout(tm); now = 'new'; line('Stopped. Nothing was saved.'); label(); st.textContent = jl.textContent; }
+      else if (rp.hidden) { chat(false); $('.an', rp).textContent = all ? 'Machine B costs the least in 5 years: ₹31,400 with power and water. Machine E is cheaper to buy, but it uses more water.' : 'Machine B costs the least of the 4 that I could read: ₹31,400 in 5 years. Machines C and F are not in this report.'; $('.rp .t', s).textContent = all ? '6 washing machines' : '4 of 6 washing machines'; label(); $('.rp .t', s).focus({ preventScroll: true }); }
+      else { chat(true); label(); } });
+    fi.addEventListener('click', () =&gt; { all = false; end(); go.focus({ preventScroll: true }); });
+    $('.re', s).addEventListener('click', () =&gt; { all = true; st.textContent = 'The task goes on.'; run(4); go.focus({ preventScroll: true }); });
+    nx.addEventListener('click', () =&gt; { $('.q', lg).textContent = C[c][0]; $('.an', lg).textContent = st.textContent = C[c][1]; c = (c + 1) % C.length; nx.textContent = C[c][0]; });
+    $('.fail', s).addEventListener('click', () =&gt; { bad = true; run(2); });
+  })();
+});</code></pre></div>
+</div>
+<div data-k-fw="React" hidden>
+<div class="k-code"><div class="k-ch"><h3>Install</h3><button type="button" class="k-btn" data-k-copy aria-label="Copy Install">Copy</button></div><pre tabindex="0" role="region" aria-label="Install" class="k-wrap"><code>npx shadcn add https://kindofui.vercel.app/r/react-aibackground.json</code></pre></div>
+<p>Run the command in the folder of your project. It adds two files to src/kindofui/react: aibackground.tsx and aibackground.css.</p>
+<div class="k-code"><div class="k-ch"><h3>Example</h3><button type="button" class="k-btn" data-k-copy aria-label="Copy Example">Copy</button></div><pre tabindex="0" role="region" aria-label="Example"><code>import { useEffect, useState } from 'react';
+import { BackgroundTask } from './kindofui/react/aibackground';
+import type { BackgroundTaskProps } from './kindofui/react/aibackground';
+
+const CHAT = [['What goes with lentil soup?', 'Flatbread, a lemon and a small salad.'], ['And for dessert?', 'Baked apples. They need 40 minutes in the oven.'], ['Can I make it today?', 'Yes. The soup tastes better on the next day.']] as const;
+
+// Your server runs the task and tells the page how far it is. These are fixed steps, and shop 5 does not open the first time.
+export default function App() {
+  const [state, setState] = useState&lt;BackgroundTaskProps['state']&gt;('new');
+  const [step, setStep] = useState(0);
+  const [asked, setAsked] = useState(false);
+  const [all, setAll] = useState(true);
+  const [open, setOpen] = useState(false);
+  const [talk, setTalk] = useState(0);
+  const now = CHAT[talk % 3] ?? CHAT[0], more = CHAT[(talk + 1) % 3] ?? CHAT[0];
+
+  useEffect(() =&gt; {
+    if (state !== 'running') return;
+    const timer = setTimeout(() =&gt; {
+      if (step === 4 &amp;&amp; !asked) { setAsked(true); setState('asking'); } else if (step === 6) setState('ready'); else setStep(step + 1);
+    }, 300);
+    return () =&gt; clearTimeout(timer);
+  }, [state, step, asked]);
+
+  const line = { new: 'Not started', running: `Reading shop ${step || 1} of 6`, asking: 'Stopped at 4 of 6. Two shops did not open. What now?', ready: all ? 'Report ready: 6 machines' : 'Report ready: 4 of 6 machines' }[state];
+  const said = { new: '', running: 'The task runs. You can go on with the chat.', asking: line, ready: 'The report on washing machines is ready.' }[state];
+
+  return (
+    &lt;BackgroundTask title=&quot;Compare 6 washing machines&quot; state={state} line={line} announce={said} open={open} onOpenChange={setOpen}
+      onStart={() =&gt; { setStep(0); setAll(true); setAsked(false); setState('running'); }} onStop={() =&gt; setState('new')}
+      answers={[{ label: 'Finish with 4', onChoose: () =&gt; { setAll(false); setState('ready'); } }, { label: 'Try the 2 again', onChoose: () =&gt; setState('running') }]}
+      reportTitle={all ? '6 washing machines' : '4 of 6 washing machines'}
+      report={all ? 'Machine B costs the least in 5 years: ₹31,400 with power and water. Machine E is cheaper to buy, but it uses more water.' : 'Machine B costs the least of the 4 that I could read: ₹31,400 in 5 years. Machines C and F are not in this report.'}&gt;
+      &lt;div className=&quot;lg&quot;&gt;&lt;p className=&quot;q&quot;&gt;{now[0]}&lt;/p&gt;&lt;p className=&quot;an&quot;&gt;{now[1]}&lt;/p&gt;&lt;/div&gt;
+      &lt;button type=&quot;button&quot; className=&quot;b nx&quot; onClick={() =&gt; setTalk(talk + 1)}&gt;{more[0]}&lt;/button&gt;
+    &lt;/BackgroundTask&gt;
+  );
+}</code></pre></div>
+<div class="k-code"><div class="k-ch"><h3>aibackground.tsx</h3><button type="button" class="k-btn" data-k-copy aria-label="Copy aibackground.tsx">Copy</button></div><pre tabindex="0" role="region" aria-label="aibackground.tsx"><code>// Background task that reports back, from kindofui: https://kindofui.vercel.app/patterns/aibackground
+// SPDX-License-Identifier: MIT-0
+'use client';
+import { useEffect, useRef } from 'react';
+import type { ComponentProps, ReactNode } from 'react';
+import './aibackground.css';
+
+const TEXTS = { start: 'Start', stop: 'Stop', open: 'Open', back: 'Back to the chat' };
+
+export type BackgroundTaskProps = Omit&lt;ComponentProps&lt;'div'&gt;, 'title' | 'children'&gt; &amp; {
+  title: ReactNode;
+  /** new: not started. running: it works. asking: it waits for an answer. ready: the report can be opened. */
+  state: 'new' | 'running' | 'asking' | 'ready';
+  /** The state in words, for example &quot;Reading shop 2 of 6&quot;. */
+  line: ReactNode;
+  onStart: () =&gt; void;
+  onStop: () =&gt; void;
+  /** What the person can answer when the task asks. The first one is the main button. */
+  answers?: readonly { label: string; onChoose: () =&gt; void }[];
+  open: boolean;
+  onOpenChange: (open: boolean) =&gt; void;
+  reportTitle: ReactNode;
+  report: ReactNode;
+  /** What a screen reader says: that it started, that it asks, that it is ready. Not each step. */
+  announce?: string;
+  /** Your own words, for example in another language. */
+  texts?: Partial&lt;typeof TEXTS&gt;;
+  /** The chat that goes on. */
+  children: ReactNode;
+};
+
+/** One line for a long task of the assistant, above a chat that goes on. */
+export function BackgroundTask({ title, state, line, onStart, onStop, answers = [], open, onOpenChange, reportTitle, report, announce = '', texts, children, className = '', ...rest }: BackgroundTaskProps) {
+  const t = { ...TEXTS, ...texts };
+  const main = useRef&lt;HTMLButtonElement&gt;(null), head = useRef&lt;HTMLElement&gt;(null), next = useRef('');
+  const shown = open &amp;&amp; state === 'ready';
+
+  // After an answer the main button is there again. After Open the focus goes to the title of the report.
+  useEffect(() =&gt; {
+    if (next.current === 'main' &amp;&amp; main.current) { main.current.focus({ preventScroll: true }); next.current = ''; }
+    if (next.current === 'head' &amp;&amp; shown) { head.current?.focus({ preventScroll: true }); next.current = ''; }
+  });
+
+  return (
+    &lt;div {...rest} className={`kui-aibackground ${className}`.trim()}&gt;
+      &lt;div className=&quot;jb&quot;&gt;
+        &lt;span&gt;&lt;b&gt;{title}&lt;/b&gt;&lt;span className={state === 'asking' ? 'sm jl err' : 'sm jl'}&gt;{line}&lt;/span&gt;&lt;/span&gt;
+        {state !== 'asking' &amp;&amp; &lt;button ref={main} type=&quot;button&quot; className={state === 'new' || (state === 'ready' &amp;&amp; !shown) ? 'b p' : 'b'} onClick={e =&gt; { if (e.detail &gt; 1) return; if (state === 'new') onStart(); else if (state === 'running') onStop(); else { if (!shown) next.current = 'head'; onOpenChange(!shown); } }}&gt;{state === 'new' ? t.start : state === 'running' ? t.stop : shown ? t.back : t.open}&lt;/button&gt;}
+      &lt;/div&gt;
+      {state === 'asking' &amp;&amp; &lt;div className=&quot;ask&quot;&gt;{answers.map((a, i) =&gt; &lt;button key={a.label} type=&quot;button&quot; className={i ? 'b' : 'b p'} onClick={() =&gt; { next.current = 'main'; a.onChoose(); }}&gt;{a.label}&lt;/button&gt;)}&lt;/div&gt;}
+      {shown ? &lt;div className=&quot;rp&quot;&gt;&lt;b ref={head} className=&quot;t&quot; tabIndex={-1}&gt;{reportTitle}&lt;/b&gt;&lt;p className=&quot;an&quot;&gt;{report}&lt;/p&gt;&lt;/div&gt; : children}
+      &lt;p className=&quot;vh&quot; role=&quot;status&quot;&gt;{announce}&lt;/p&gt;
+    &lt;/div&gt;
+  );
+}</code></pre></div>
+<div class="k-code"><div class="k-ch"><h3>aibackground.css</h3><button type="button" class="k-btn" data-k-copy aria-label="Copy aibackground.css">Copy</button></div><pre tabindex="0" role="region" aria-label="aibackground.css"><code>/* Background task that reports back, from kindofui: https://kindofui.vercel.app/patterns/aibackground
+   SPDX-License-Identifier: MIT-0 */
+.kui-aibackground { --body: &quot;Figtree&quot;,system-ui,sans-serif; position: relative; overflow-wrap: break-word; color-scheme: light; display: flex; flex-direction: column; padding-bottom: 0; color: #1f2430; font: 13px/1.5 var(--body); gap: 10px; }
+/* fonts used (all on Google Fonts): Figtree */
+.kui-aibackground, .kui-aibackground *, .kui-aibackground *::before, .kui-aibackground *::after { box-sizing: border-box; }
+.kui-aibackground button { font: inherit; cursor: pointer; }
+.kui-aibackground [hidden] { display: none !important; }
+.kui-aibackground&gt;* { flex: none; }
+.kui-aibackground .b { min-height: 30px; padding: 4px 11px; border: 1px solid #b9c0cc; border-radius: 7px; background: #fff; color: #1f2430; font: 500 12.5px/1.3 var(--body); white-space: nowrap; }
+.kui-aibackground .b:hover { background: #f3f5f8; }
+.kui-aibackground .b.p { background: #1f2430; border-color: #1f2430; color: #fff; }
+.kui-aibackground .b.p:hover { background: #343b4b; }
+.kui-aibackground .b:disabled { color: #6b7280; background: #f3f5f8; cursor: default; }
+.kui-aibackground p { margin: 0; }
+.kui-aibackground .err { color: #b42318; }
+.kui-aibackground .vh { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+@media (pointer:coarse) {
+  .kui-aibackground .b { min-height: 34px; }
+}
+.kui-aibackground .q { justify-self: end; align-self: end; max-width: 88%; background: #eef0f4; border-radius: 12px; padding: 6px 12px; }
+.kui-aibackground .sm { font-size: 12px; color: #5b6475; }
+.kui-aibackground .jb { display: flex; align-items: center; gap: 10px; padding: 0 0 10px; border-bottom: 1px solid #d6dae1; }
+.kui-aibackground .jb&gt;span { flex: 1; min-width: 0; overflow-wrap: anywhere; }
+.kui-aibackground .jl { display: block; }
+.kui-aibackground .jl.err { color: #b42318; }
+.kui-aibackground .ask { display: flex; flex-wrap: wrap; gap: 6px; }
+.kui-aibackground .lg, .kui-aibackground .rp { display: grid; grid-template-columns: minmax(0,1fr); gap: 10px; }
+.kui-aibackground .q { overflow-wrap: anywhere; }
+.kui-aibackground .an { font-size: 14px; overflow-wrap: anywhere; }
+.kui-aibackground .rp .t { font-size: 15px; }
+.kui-aibackground .nx { align-self: end; }</code></pre></div>
+<p>This is a React 19 component with TypeScript types. It uses only React and plain CSS. The files are yours, so you can change them.</p>
+</div>
+<div data-k-fw="Vue" hidden>
+<div class="k-code"><div class="k-ch"><h3>Install</h3><button type="button" class="k-btn" data-k-copy aria-label="Copy Install">Copy</button></div><pre tabindex="0" role="region" aria-label="Install" class="k-wrap"><code>npx shadcn add https://kindofui.vercel.app/r/aibackground.json</code></pre></div>
+<p>Run the command in the folder of your project. It adds one file: <code>src/kindofui/aibackground.js</code>. <a href="/parts/aibackground.js" download>Or download the file.</a></p>
+<div class="k-code"><div class="k-ch"><h3>Use in Vue</h3><button type="button" class="k-btn" data-k-copy aria-label="Copy Use in Vue">Copy</button></div><pre tabindex="0" role="region" aria-label="Use in Vue" class="k-wrap"><code>&lt;script setup&gt;
+import './kindofui/aibackground.js';
+&lt;/script&gt;
+
+&lt;template&gt;
+  &lt;component is=&quot;kui-aibackground&quot; /&gt;
+&lt;/template&gt;</code></pre></div>
+<p>This is a custom element: one file that makes a new HTML tag. The text and data are fixed until you edit the file. The CSS of your page does not style the parts inside it. A value that a person enters does not go out with your form.</p>
+</div>
+<h2 class="k-h">More in AI patterns</h2>
+<ul class="k-links">
+<li><a href="/patterns/aischedule">Scheduled task for the AI</a><span>The AI does the same task again at a set day and time. The screen shows the task in words, the next run and the result of each past run.</span></li>
+<li><a href="/patterns/agentundo">Activity log with undo</a><span>A list shows each thing that the assistant did, with the time. Each line has its own Undo button. A line that nobody can take back says so.</span></li>
+<li><a href="/patterns/approve">Approve before the AI acts</a><span>The AI stops and asks before it does something that matters. The panel names the exact action, who it affects and what cannot be undone.</span></li>
+<li><a href="/patterns/ailimits">Limits and AI errors</a><span>A quiet line says how many messages are left, before they run out. At the limit, the screen says when more arrive and what people can do now.</span></li>
+<li><a href="/patterns/handover">Hand over to a person</a><span>When the assistant cannot help, it offers a person. Before the chat moves, people see what the person gets: the order, the problem and the messages.</span></li>
+</ul>
+</main>
+<footer class="k-foot"><a href="/#aibackground">See this pattern in the full library</a></footer>
+<div id="k-say" role="status" style="position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)"></div>
+</div>
+<script>
+document.querySelectorAll('.s-aibg:not([data-started])').forEach(demo => {
+  demo.dataset.started = '';
+  const $ = (s, r = demo) => r.querySelector(s), $$ = (s, r = demo) => [...r.querySelectorAll(s)];
+
+  // background task: one line with the state, while the chat goes on; the question comes to the person
+  (() => { const s = demo; const jl = $('.jl', s), go = $('.go', s), ask = $('.ask', s), fi = $('.fi', s), lg = $('.lg', s), rp = $('.rp', s), nx = $('.nx', s), st = $('.vh', s); let k = 0, now = 'new', all = true, bad = false, tm, c = 0;
+    const C = [['And for dessert?', 'Baked apples. They need 40 minutes in the oven.'], ['Can I make it today?', 'Yes. The soup tastes better on the next day.'], ['What goes with lentil soup?', 'Flatbread, a lemon and a small salad.']];
+    const line = (x, err) => { jl.textContent = x; jl.classList.toggle('err', !!err); }, chat = v => { lg.hidden = !v; nx.hidden = !v; rp.hidden = v; };
+    const label = () => { go.hidden = now === 'ask'; go.textContent = { new: 'Start', run: 'Stop', done: rp.hidden ? 'Open' : 'Back to the chat' }[now] || 'Start'; go.classList.toggle('p', now === 'new' || (now === 'done' && rp.hidden)); ask.hidden = now !== 'ask'; };
+    const end = () => { now = 'done'; line(all ? 'Report ready: 6 machines' : 'Report ready: 4 of 6 machines'); label(); st.textContent = 'The report on washing machines is ready.'; };
+    const step = () => { if (bad && k === 4) { now = 'ask'; bad = false; line('Stopped at 4 of 6. Two shops did not open. What now?', true); label(); st.textContent = jl.textContent; return; } if (k === 6) return end(); k++; line('Reading shop ' + k + ' of 6'); tm = setTimeout(step, 700); };
+    const run = from => { clearTimeout(tm); k = from; now = 'run'; chat(true); label(); step(); };
+    go.addEventListener('click', e => { if (e.detail > 1) return;
+      if (now === 'new') { all = true; st.textContent = 'The task has started. You can go on with the chat.'; run(0); }
+      else if (now === 'run') { clearTimeout(tm); now = 'new'; line('Stopped. Nothing was saved.'); label(); st.textContent = jl.textContent; }
+      else if (rp.hidden) { chat(false); $('.an', rp).textContent = all ? 'Machine B costs the least in 5 years: ₹31,400 with power and water. Machine E is cheaper to buy, but it uses more water.' : 'Machine B costs the least of the 4 that I could read: ₹31,400 in 5 years. Machines C and F are not in this report.'; $('.rp .t', s).textContent = all ? '6 washing machines' : '4 of 6 washing machines'; label(); $('.rp .t', s).focus({ preventScroll: true }); }
+      else { chat(true); label(); } });
+    fi.addEventListener('click', () => { all = false; end(); go.focus({ preventScroll: true }); });
+    $('.re', s).addEventListener('click', () => { all = true; st.textContent = 'The task goes on.'; run(4); go.focus({ preventScroll: true }); });
+    nx.addEventListener('click', () => { $('.q', lg).textContent = C[c][0]; $('.an', lg).textContent = st.textContent = C[c][1]; c = (c + 1) % C.length; nx.textContent = C[c][0]; });
+    $('.fail', s).addEventListener('click', () => { bad = true; run(2); });
+  })();
+});
+</script>
+<script>
+(() => {
+/* ---------- Break it, the button: only the open card and the pattern page have it. The first press loads the tool (src/break/break-it.js) ---------- */
+/* stands under the demo, in one bar with the State menu. code() gives the html, css and js that visitors copy. Returns a switch: true puts the bar in, false takes it out */
+function breakBar(stage, id, code) {
+  if (/^(kinetic|genz)$/.test(id)) return () => {};   /* a moving band of words and a collage: nothing to press, and their words run over the edges on purpose */
+  const root = document.createElement('div'); root.className = 'brk'; root.innerHTML = '<div class="brk-bar"><button type="button" class="brk-open" aria-expanded="false">Break it</button></div><p class="brk-say" role="status">Put this demo under stress. The result is measured here, in your browser.</p>';
+  const open = root.querySelector('button'), line = root.querySelector('p'); let tool = null, menu = null;
+  const load = () => window.kuiBreakIt ? 0 : new Promise((ok, no) => { const s = document.createElement('script'); s.src = '/patterns/break-it.js'; s.onload = ok; s.onerror = () => { s.remove(); no(); }; document.head.append(s); });
+  open.addEventListener('click', async () => { if (!tool) { try { await load(); } catch (_) { root.classList.remove('brk-two'); line.textContent = 'This tool did not load. Check the network, then press the button again.'; return; } root.classList.toggle('brk-two', !!menu); tool = tool || window.kuiBreakIt(stage, id, code, root); } tool(open.ariaExpanded !== 'true'); });
+  return on => { if (!on) { if (tool) tool(false); if (menu) stage.after(menu); root.remove(); return; }
+    menu = stage.parentNode.querySelector('.state-menu'); stage.after(root); if (!menu) return; root.prepend(menu); root.classList.add('brk-two');
+    /* "Long text" is in this bar, where it works together with the other stresses. The State menu keeps it in the code and in the prompt */
+    const o = [...menu.querySelectorAll('option')].find(x => x.textContent === 'Long text'); if (o) o.remove(); };
+}
+const st = document.querySelector('.k-demo .stage'), c = n => { const p = document.querySelector('[data-k-fw="HTML"] pre[aria-label="' + n + '"]'); return p ? p.textContent : ''; };
+breakBar(st, 'aibackground', () => ({ html: c('HTML'), css: c('CSS'), js: c('JavaScript') }))(true);
+/* ---------- A demo that scrolls and holds nothing to focus: its frame takes the focus, so the arrow keys scroll it in every browser ---------- */
+/* Also on the pattern pages. Only while it scrolls. Copied code does not have it. A card is measured when it comes near the screen, not when the page loads */
+function rollKeys(stages) {
+  const FOC = 'a[href],button,input,select,textarea,summary,[tabindex],[contenteditable=true]', mine = new WeakMap();
+  const rolls = e => { const h = e.scrollHeight > e.clientHeight + 1, w = e.scrollWidth > e.clientWidth + 1; if ((!h && !w) || !e.clientWidth) return false; const c = e.ownerDocument.defaultView.getComputedStyle(e); return (h && /auto|scroll/.test(c.overflowY)) || (w && /auto|scroll/.test(c.overflowX)); };
+  const holds = e => [...e.querySelectorAll(FOC)].some(x => !mine.has(x) && x.tabIndex >= 0 && !x.disabled && x.checkVisibility({ visibilityProperty: true }));
+  function check(st) {
+    /* the keys of a list box or a menu come from its own control */
+    const all = [st, ...st.querySelectorAll('*')], on = all.filter(e => rolls(e) && (mine.has(e) || !e.matches('[tabindex="0"],input,select,textarea,[role=listbox],[role=menu]')) && !e.closest('[aria-hidden=true],[inert]') && !holds(e));
+    for (const e of all) {
+      if (on.includes(e)) { const add = mine.get(e) || {}; mine.set(e, add);
+        if (!e.hasAttribute('role') && /^(DIV|SPAN|PRE|FIGURE)$/.test(e.tagName)) add.role = 'group';
+        if (!e.hasAttribute('aria-label') && !e.hasAttribute('aria-labelledby')) add['aria-label'] = e === st ? 'Demo, scrolls' : 'Part of the demo, scrolls';
+        Object.assign(add, { tabindex: '0', 'data-roll': '' }); for (const k in add) if (e.getAttribute(k) !== add[k]) e.setAttribute(k, add[k]);
+      } else if (mine.has(e) && e !== e.ownerDocument.activeElement) { for (const k in mine.get(e)) e.removeAttribute(k); mine.delete(e); }
+    }
+  }
+  const wait = new Set(), soon = st => { if (!st || wait.has(st)) return; wait.add(st); setTimeout(() => { wait.delete(st); check(st); }, 300); };
+  const size = new ResizeObserver(es => es.forEach(x => soon(x.target)));
+  const words = new MutationObserver(ms => ms.forEach(m => soon((m.target.closest ? m.target : m.target.parentElement).closest('.stage'))));
+  const near = new IntersectionObserver(es => es.forEach(x => { if (!x.isIntersecting) return; near.unobserve(x.target); check(x.target); size.observe(x.target); words.observe(x.target, { childList: true, subtree: true, attributes: true, attributeFilter: ['hidden', 'data-state'] }); }), { rootMargin: '200px 0px' });
+  stages.forEach(st => near.observe(st));
+  return check;
+}
+window.kuiRolls = rollKeys([st]);
+})();
+</script>
+<script>
+(() => {
+  const say = document.getElementById('k-say');
+  document.querySelectorAll('[data-k-copy]').forEach(b => b.addEventListener('click', async () => {
+    const pre = b.closest('.k-code,.k-add').querySelector('pre'); let ok = true;
+    try { await navigator.clipboard.writeText(pre.textContent); } catch (_) { ok = false; const r = document.createRange(); r.selectNodeContents(pre); const s = getSelection(); s.removeAllRanges(); s.addRange(r); }
+    b.textContent = ok ? 'Copied' : 'Press Ctrl+C'; say.textContent = ok ? 'Copied' : 'The text is selected. Press Ctrl+C to copy it.';
+    setTimeout(() => { b.textContent = 'Copy'; say.textContent = ''; }, 2000);
+  }));
+})();
+(() => {
+  const pick = document.getElementById('k-pick'), show = v => document.querySelectorAll('[data-k-fw]').forEach(e => { e.hidden = e.dataset.kFw !== v; });
+  pick.hidden = false; let v = null; try { v = localStorage.getItem('kui-code'); } catch (_) {}
+  const old = [...pick.querySelectorAll('input')].find(i => i.value === v); if (old) old.checked = true;
+  show(pick.querySelector('input:checked').value);
+  pick.addEventListener('change', e => { show(e.target.value); try { localStorage.setItem('kui-code', e.target.value); } catch (_) {} });
+})();
+</script>
+</body>
+</html>

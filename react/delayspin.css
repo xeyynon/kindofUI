@@ -1,0 +1,15 @@
+/* Delayed spinner (no flash of loading), from kindofui: https://kindofui.vercel.app/patterns/delayspin
+   SPDX-License-Identifier: MIT-0 */
+.kui-delayspin { --display: "Bricolage Grotesque",system-ui,sans-serif; --body: "Figtree",system-ui,sans-serif; --mono: "JetBrains Mono",ui-monospace,monospace; position: relative; overflow-wrap: break-word; font: 15px/1.55 system-ui, sans-serif; color-scheme: light; color: #1f2430; font-size: 12px; }
+/* fonts used (all on Google Fonts): Bricolage Grotesque, Figtree, JetBrains Mono */
+.kui-delayspin, .kui-delayspin *, .kui-delayspin *::before, .kui-delayspin *::after { box-sizing: border-box; }
+.kui-delayspin button { font: inherit; cursor: pointer; }
+.kui-delayspin [hidden] { display: none !important; }
+.kui-delayspin .ov { position: absolute; inset: 0; display: grid; place-items: center; background: rgba(255,255,255,.88); }
+.kui-delayspin .ov[hidden] { display: none; }
+.kui-delayspin .ring { width: 18px; height: 18px; border: 2px solid #d3d7df; border-top-color: #3557e0; border-radius: 50%; animation: kui-delayspin-s2spin .8s linear infinite; }
+@media (prefers-reduced-motion:reduce) {
+  .kui-delayspin .ring { animation: none; }
+}
+@keyframes kui-delayspin-s2spin { to{transform:rotate(360deg)} }
+.kui-delayspin .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }

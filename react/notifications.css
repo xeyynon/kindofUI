@@ -1,0 +1,19 @@
+/* Notification center, from kindofui: https://kindofui.vercel.app/patterns/notifications
+   SPDX-License-Identifier: MIT-0 */
+.kui-notifications { --body: "Figtree",system-ui,sans-serif; position: relative; overflow-wrap: break-word; font: 15px/1.55 system-ui, sans-serif; color-scheme: light; color: #1f2430; font-size: 12px; display: inline-block; }
+/* fonts used (all on Google Fonts): Figtree */
+.kui-notifications, .kui-notifications *, .kui-notifications *::before, .kui-notifications *::after { box-sizing: border-box; }
+.kui-notifications button { font: inherit; cursor: pointer; }
+.kui-notifications [hidden] { display: none !important; }
+.kui-notifications .bell { position: relative; border: 0; background: none; padding: 4px; color: #1f2430; display: grid; }
+.kui-notifications .bdg { position: absolute; top: -2px; right: -4px; background: #dc2626; color: #fff; font: 700 9px var(--body); min-width: 16px; height: 16px; border-radius: 8px; display: grid; place-items: center; padding: 0 3px; }
+.kui-notifications .pnl { position: absolute; background: #fff; border: 1px solid #e5e7eb; border-radius: 10px; box-shadow: 0 14px 30px rgba(0,0,0,.12); overflow: auto; right: 0; top: calc(100% + 8px); width: 280px; max-width: 86vw; max-height: 60vh; z-index: 2; }
+.kui-notifications .ph { display: flex; justify-content: space-between; align-items: center; padding: 9px 12px; border-bottom: 1px solid #eee; }
+.kui-notifications .ph button { border: 0; background: none; color: #3557e0; font-size: 11px; font-weight: 600; }
+.kui-notifications .nt { display: flex; gap: 8px; padding: 8px 12px; position: relative; border-bottom: 1px solid #f4f5f7; }
+.kui-notifications .nt.un { background: #f5f7ff; }
+.kui-notifications .nt.un::after { content: ""; position: absolute; right: 12px; top: 14px; width: 7px; height: 7px; border-radius: 50%; background: #3557e0; }
+.kui-notifications .nt i { width: 26px; height: 26px; border-radius: 50%; flex: none; color: #fff; font: 700 9px var(--body); font-style: normal; display: grid; place-items: center; }
+.kui-notifications .nt>span { display: grid; padding-right: 14px; min-width: 0; overflow-wrap: anywhere; }
+.kui-notifications small { color: #6e6e6e; font-size: 10px; }
+.kui-notifications .pnl.start { left: 0; right: auto; }

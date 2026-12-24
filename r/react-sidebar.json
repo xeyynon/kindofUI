@@ -1,0 +1,25 @@
+{
+ "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+ "name": "react-sidebar",
+ "type": "registry:item",
+ "title": "Sidebar / drawer for React",
+ "description": "A vertical panel on the left that lists sections or channels. It is good when there are many destinations and a wide screen.",
+ "categories": [
+  "navigation"
+ ],
+ "files": [
+  {
+   "path": "react/sidebar.tsx",
+   "type": "registry:file",
+   "target": "~/src/kindofui/react/sidebar.tsx",
+   "content": "// Sidebar / drawer, from kindofui: https://kindofui.vercel.app/patterns/sidebar\n// SPDX-License-Identifier: MIT-0\nimport type { ComponentProps, MouseEvent, ReactNode } from 'react';\nimport './sidebar.css';\n\nexport type SidebarProps = Omit<ComponentProps<'nav'>, 'title' | 'children'> & {\n  /** The name of the bar, for a screen reader. */\n  label: string;\n  title?: ReactNode;\n  /** The first group often has no title. */\n  groups: readonly { title?: string; links: readonly { label: ReactNode; href: string }[] }[];\n  /** The address of the page that is open. */\n  current?: string;\n  /** Runs before a link opens. With a router: call e.preventDefault() and go to the address yourself. */\n  onLink?: (href: string, e: MouseEvent<HTMLAnchorElement>) => void;\n};\n\n/** A bar on the left with groups of links. Many links scroll inside it. */\nexport function Sidebar({ label, title, groups, current, onLink, className = '', ...rest }: SidebarProps) {\n  return (\n    <nav aria-label={label} {...rest} className={`kui-sidebar sb ${className}`.trim()}>\n      {title && <b>{title}</b>}\n      {groups.map((g, i) => (\n        <div key={g.title ?? i}>\n          {g.title && <small>{g.title}</small>}\n          <ul aria-label={g.title}>\n            {g.links.map(l => <li key={l.href}><a href={l.href} className={l.href === current ? 'on' : undefined} aria-current={l.href === current ? 'page' : undefined} onClick={e => onLink?.(l.href, e)}>{l.label}</a></li>)}\n          </ul>\n        </div>\n      ))}\n    </nav>\n  );\n}\n"
+  },
+  {
+   "path": "react/sidebar.css",
+   "type": "registry:file",
+   "target": "~/src/kindofui/react/sidebar.css",
+   "content": "/* Sidebar / drawer, from kindofui: https://kindofui.vercel.app/patterns/sidebar\n   SPDX-License-Identifier: MIT-0 */\n.kui-sidebar, .kui-sidebar *, .kui-sidebar *::before, .kui-sidebar *::after { box-sizing: border-box; }\n.kui-sidebar { position: relative; font: 15px/1.55 system-ui, sans-serif; color: #1f2430; color-scheme: light; overflow-wrap: anywhere; display: grid; font-size: 12px; }\n.kui-sidebar.sb { background: #3f0e40; color: #d7c6d8; display: grid; align-content: start; gap: 3px; padding: 12px 10px; overflow-y: auto; --ring: #fff; }\n.kui-sidebar.sb b { color: #fff; font-size: 13px; margin-bottom: 8px; }\n.kui-sidebar.sb small { font-size: 10px; text-transform: uppercase; letter-spacing: .08em; opacity: .7; margin-top: 8px; }\n.kui-sidebar small { display: block; padding: 0 6px; }\n.kui-sidebar ul { display: grid; gap: 3px; margin: 3px 0 0; padding: 0; list-style: none; }\n.kui-sidebar a { display: block; padding: 3px 6px; border-radius: 4px; color: inherit; text-decoration: none; }\n.kui-sidebar a:hover { background: rgba(255,255,255,.12); }\n.kui-sidebar a:focus-visible { outline: 2px solid #fff; outline-offset: -2px; }\n.kui-sidebar a.on { background: #1164a3; color: #fff; }\n"
+  }
+ ],
+ "docs": "React 19 and TypeScript. Import from ./kindofui/react/sidebar. Help: https://kindofui.vercel.app/patterns/sidebar"
+}

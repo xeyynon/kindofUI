@@ -1,0 +1,9 @@
+/* Table of contents (scroll spy), from kindofui: https://kindofui.vercel.app/patterns/toc
+   SPDX-License-Identifier: MIT-0 */
+.kui-toc { --display: "Bricolage Grotesque",system-ui,sans-serif; --mono: "JetBrains Mono",ui-monospace,monospace; position: relative; overflow-wrap: break-word; font: 15px/1.55 system-ui, sans-serif; color-scheme: light; display: grid; color: #1f2430; font-size: 12px; }
+/* fonts used (all on Google Fonts): Bricolage Grotesque, JetBrains Mono */
+.kui-toc, .kui-toc *, .kui-toc *::before, .kui-toc *::after { box-sizing: border-box; }
+.kui-toc.tc { padding: 14px 10px; display: grid; grid-auto-rows: max-content; align-content: start; gap: 2px; border-right: 1px solid #eef0f3; }
+.kui-toc.tc b { font-size: 10px; text-transform: uppercase; letter-spacing: .08em; color: #6e6e6e; margin-bottom: 6px; }
+.kui-toc a { padding: 4px 8px; border-left: 2px solid #e3e6ec; color: #666; font-size: 12px; text-decoration: none; }
+.kui-toc a.on { border-color: #3557e0; color: #3557e0; font-weight: 600; }

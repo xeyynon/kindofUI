@@ -1,0 +1,9 @@
+/* Double-submit protection, from kindofui: https://kindofui.vercel.app/patterns/doublesubmit
+   SPDX-License-Identifier: MIT-0 */
+.kui-doublesubmit { --body: "Figtree",system-ui,sans-serif; --mono: "JetBrains Mono",ui-monospace,monospace; position: relative; overflow-wrap: break-word; font: 15px/1.55 system-ui, sans-serif; color-scheme: light; color: #1f2430; font-size: 12px; display: inline-block; }
+/* fonts used (all on Google Fonts): Figtree, JetBrains Mono */
+.kui-doublesubmit, .kui-doublesubmit *, .kui-doublesubmit *::before, .kui-doublesubmit *::after { box-sizing: border-box; }
+.kui-doublesubmit button { font: inherit; cursor: pointer; }
+.kui-doublesubmit .act { border: 1px solid #1f2430; background: #1f2430; color: #fff; border-radius: 6px; padding: 6px 12px; font: 600 12px var(--body); }
+.kui-doublesubmit .act[aria-disabled] { opacity: .7; cursor: progress; }
+.kui-doublesubmit ol { margin: 0; padding: 6px 8px 6px 24px; border: 1px solid #e3e6ec; border-radius: 7px; font: 11px/1.5 var(--mono); overflow: auto; min-height: 0; }

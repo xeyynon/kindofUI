@@ -1,0 +1,25 @@
+{
+ "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+ "name": "react-disclosure",
+ "type": "registry:item",
+ "title": "Progressive disclosure for React",
+ "description": "Show the few options most people need. Hide the rest behind \"Advanced\" or \"Show more\" until someone asks for them.",
+ "categories": [
+  "interaction"
+ ],
+ "files": [
+  {
+   "path": "react/disclosure.tsx",
+   "type": "registry:file",
+   "target": "~/src/kindofui/react/disclosure.tsx",
+   "content": "// Progressive disclosure, from kindofui: https://kindofui.vercel.app/patterns/disclosure\n// SPDX-License-Identifier: MIT-0\n'use client';\nimport { useState } from 'react';\nimport type { ComponentProps, ReactNode } from 'react';\nimport './disclosure.css';\n\nexport type DisclosureProps = Omit<ComponentProps<'details'>, 'open' | 'onToggle'> & {\n  /** The line that is always there, for example \"Advanced settings\". */\n  summary: ReactNode;\n  /** Leave it out, and the component opens and closes itself. */\n  open?: boolean;\n  defaultOpen?: boolean;\n  onOpenChange?: (open: boolean) => void;\n};\n\nexport function Disclosure({ summary, open, defaultOpen = false, onOpenChange, className = '', children, ...rest }: DisclosureProps) {\n  const [own, setOwn] = useState(defaultOpen);\n  const now = open ?? own;\n\n  const set = (next: boolean) => {\n    if (next === now) return;\n    if (open === undefined) setOwn(next);\n    onOpenChange?.(next);\n  };\n\n  // The browser can open it too, for example when somebody searches in the page: onToggle hears that.\n  return (\n    <details {...rest} open={now} onToggle={e => set(e.currentTarget.open)} className={`kui-disclosure ${className}`.trim()}>\n      <summary onClick={e => { e.preventDefault(); set(!now); }}>{summary}</summary>\n      {children}\n    </details>\n  );\n}\n"
+  },
+  {
+   "path": "react/disclosure.css",
+   "type": "registry:file",
+   "target": "~/src/kindofui/react/disclosure.css",
+   "content": "/* Progressive disclosure, from kindofui: https://kindofui.vercel.app/patterns/disclosure\n   SPDX-License-Identifier: MIT-0 */\n.kui-disclosure { --body: \"Figtree\",system-ui,sans-serif; position: relative; overflow-wrap: break-word; font: 15px/1.55 system-ui, sans-serif; color-scheme: light; background: #fff; color: #1f2430; font-size: 12px; border: 1px solid #e3e6ec; border-radius: 8px; padding: 8px 10px; }\n/* fonts used (all on Google Fonts): Figtree */\n.kui-disclosure, .kui-disclosure *, .kui-disclosure *::before, .kui-disclosure *::after { box-sizing: border-box; }\n.kui-disclosure label { display: grid; gap: 3px; font-weight: 600; }\n.kui-disclosure input, .kui-disclosure select { border: 1px solid #cfd5dd; border-radius: 6px; padding: 6px 8px; font: 400 12px var(--body); width: 100%; }\n.kui-disclosure summary { cursor: pointer; color: #3557e0; font-weight: 600; }\n.kui-disclosure[open] summary { margin-bottom: 8px; }\n"
+  }
+ ],
+ "docs": "React 19 and TypeScript. Import from ./kindofui/react/disclosure. Help: https://kindofui.vercel.app/patterns/disclosure"
+}

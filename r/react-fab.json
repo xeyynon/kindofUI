@@ -1,0 +1,25 @@
+{
+ "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+ "name": "react-fab",
+ "type": "registry:item",
+ "title": "Floating action button (speed dial) for React",
+ "description": "One round button floats above the content for the main action. It can open a short menu of related actions, here three kinds of note.",
+ "categories": [
+  "navigation"
+ ],
+ "files": [
+  {
+   "path": "react/fab.tsx",
+   "type": "registry:file",
+   "target": "~/src/kindofui/react/fab.tsx",
+   "content": "// Floating action button (speed dial), from kindofui: https://kindofui.vercel.app/patterns/fab\n// SPDX-License-Identifier: MIT-0\n'use client';\nimport { useRef, useState } from 'react';\nimport type { ComponentProps, ReactNode } from 'react';\nimport './fab.css';\n\nexport type SpeedDialProps = Omit<ComponentProps<'div'>, 'children'> & {\n  /** The name of the button, for a screen reader. */\n  label: string;\n  actions: readonly { label: string; icon: ReactNode; onClick: () => void }[];\n};\n\n/** Sits in the bottom right corner of the nearest box with \"position: relative\". Use \"position: fixed\" for the corner of the window. */\nexport function SpeedDial({ label, actions, className = '', ...rest }: SpeedDialProps) {\n  const [open, setOpen] = useState(false);\n  const button = useRef<HTMLButtonElement>(null);\n  const close = () => { setOpen(false); button.current?.focus(); };\n\n  return (\n    <div {...rest} className={`kui-fab ${open ? 'open' : ''} ${className}`.trim()}\n      onKeyDown={e => { if (e.key === 'Escape' && open) { e.preventDefault(); e.stopPropagation(); close(); } }}>\n      {actions.map(a => (\n        <div key={a.label} className=\"act\">\n          <span aria-hidden=\"true\">{a.label}</span>\n          <button type=\"button\" aria-label={a.label} onClick={() => { close(); a.onClick(); }}>{a.icon}</button>\n        </div>\n      ))}\n      <button ref={button} type=\"button\" className=\"main\" aria-expanded={open} aria-label={label} onClick={() => setOpen(!open)}>+</button>\n    </div>\n  );\n}\n"
+  },
+  {
+   "path": "react/fab.css",
+   "type": "registry:file",
+   "target": "~/src/kindofui/react/fab.css",
+   "content": "/* Floating action button (speed dial), from kindofui: https://kindofui.vercel.app/patterns/fab\n   SPDX-License-Identifier: MIT-0 */\n.kui-fab { --display: \"Bricolage Grotesque\",system-ui,sans-serif; overflow-wrap: break-word; font: 15px/1.55 system-ui, sans-serif; color-scheme: light; color: #1b1d22; font-size: 11px; position: absolute; right: 12px; bottom: 12px; display: grid; justify-items: end; gap: 10px; z-index: 2; }\n/* fonts used (all on Google Fonts): Bricolage Grotesque */\n.kui-fab, .kui-fab *, .kui-fab *::before, .kui-fab *::after { box-sizing: border-box; }\n.kui-fab button { font: inherit; cursor: pointer; }\n.kui-fab .act { display: flex; align-items: center; gap: 8px; opacity: 0; transform: translateY(10px); transition: .2s; pointer-events: none; visibility: hidden; }\n.kui-fab.open .act { opacity: 1; transform: none; pointer-events: auto; visibility: visible; }\n.kui-fab .act span { background: #fff; box-shadow: 0 1px 4px rgba(0,0,0,.2); border-radius: 4px; padding: 2px 6px; font-size: 10px; }\n.kui-fab .act button { width: 36px; height: 36px; border-radius: 50%; border: 0; background: #fff; box-shadow: 0 2px 6px rgba(0,0,0,.25); font-size: 14px; margin-right: 6px; color: #1f2430; }\n.kui-fab .main { width: 48px; height: 48px; line-height: 1; border-radius: 16px; border: 0; background: #3557e0; color: #fff; font-size: 26px; box-shadow: 0 4px 10px rgba(53,87,224,.4); transition: transform .2s; }\n.kui-fab.open .main { transform: rotate(45deg); }\n"
+  }
+ ],
+ "docs": "React 19 and TypeScript. Import from ./kindofui/react/fab. Help: https://kindofui.vercel.app/patterns/fab"
+}

@@ -1,0 +1,16 @@
+/* Error summary on submit, from kindofui: https://kindofui.vercel.app/patterns/errsummary
+   SPDX-License-Identifier: MIT-0 */
+.kui-errsummary { --body: "Figtree",system-ui,sans-serif; position: relative; overflow-wrap: break-word; font: 15px/1.55 system-ui, sans-serif; color-scheme: light; color: #1f2430; font-size: 12px; display: block; }
+/* fonts used (all on Google Fonts): Figtree */
+.kui-errsummary, .kui-errsummary *, .kui-errsummary *::before, .kui-errsummary *::after { box-sizing: border-box; }
+.kui-errsummary button { font: inherit; cursor: pointer; }
+.kui-errsummary .sum { border: 2px solid #c2352b; border-radius: 6px; padding: 7px 9px; outline: none; }
+.kui-errsummary .sum:focus { outline: 2px solid var(--ring,#3557e0); outline-offset: 2px; }
+.kui-errsummary .sum b { display: block; font-size: 12px; margin-bottom: 3px; }
+.kui-errsummary .sum a { display: block; color: #b3261e; font-size: 11.5px; padding: 4px 0; }
+.kui-errsummary label { display: grid; gap: 3px; font: 600 11.5px var(--body); }
+.kui-errsummary input { border: 1px solid #8a919e; border-radius: 5px; padding: 5px 7px; font: 12px var(--body); }
+.kui-errsummary .bad input { border: 2px solid #c2352b; }
+.kui-errsummary .msg { color: #b3261e; font-weight: 600; font-size: 11px; }
+.kui-errsummary.field { display: grid; gap: 3px; }
+.kui-errsummary.bad input { border: 2px solid #c2352b; }

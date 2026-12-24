@@ -1,0 +1,372 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script>try{var kt=localStorage.getItem("kui-theme");if(kt==="light"||kt==="dark")document.documentElement.setAttribute("data-theme",kt)}catch(e){}</script>
+<script>window.va=window.va||function(){(window.vaq=window.vaq||[]).push(arguments)};</script>
+<script defer src="/_vercel/insights/script.js"></script>
+<script>addEventListener("load",function(){try{navigator.serviceWorker.register("/sw.js").catch(function(){})}catch(e){}})</script>
+<title>Persona or journey map? When to use each, with live demos | kindofui</title>
+<meta name="description" content="Use a persona to agree on who you design for, and a journey map to find where that person has trouble.">
+<link rel="canonical" href="https://kindofui.vercel.app/guides/persona-or-journey-map">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="kindofui">
+<meta property="og:title" content="Persona or journey map? When to use each, with live demos | kindofui">
+<meta property="og:description" content="Use a persona to agree on who you design for, and a journey map to find where that person has trouble.">
+<meta property="og:url" content="https://kindofui.vercel.app/guides/persona-or-journey-map">
+<meta property="og:image" content="https://kindofui.vercel.app/docs/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" type="image/png" href="/patterns/icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&amp;family=Figtree:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@400;600&amp;display=swap">
+<style>
+:root{--k-bg:#eceff3;--k-surface:#fff;--k-fg:#151821;--k-muted:#596273;--k-line:#d5dae2;--k-field:#6f7888;--k-accent:#3557e0}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--k-bg:#0e1015;--k-surface:#171a21;--k-fg:#e7e9ee;--k-muted:#9aa3b2;--k-line:#2a2f3a;--k-field:#68717f;--k-accent:#8aa2ff;color-scheme:dark}}
+:root[data-theme="dark"]{--k-bg:#0e1015;--k-surface:#171a21;--k-fg:#e7e9ee;--k-muted:#9aa3b2;--k-line:#2a2f3a;--k-field:#68717f;--k-accent:#8aa2ff;color-scheme:dark}
+body{margin:0;background:var(--k-bg);color:var(--k-fg);font:400 16px/1.6 Figtree,system-ui,sans-serif}
+.k-page{max-width:760px;margin:0 auto;padding:0 max(16px,env(safe-area-inset-right,0px)) 64px max(16px,env(safe-area-inset-left,0px))}
+.k-page.k-wide{max-width:1240px}
+.k-top{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:4px 20px;min-height:68px;border-bottom:1px solid var(--k-line);margin-bottom:32px}
+.k-brand{font:700 25px/1.2 "Bricolage Grotesque",system-ui,sans-serif;color:var(--k-fg);text-decoration:none}
+.k-top nav{display:flex;gap:20px}
+.k-top a,.k-links a{display:inline-flex;align-items:center;min-height:44px}
+.k-page a{color:var(--k-fg);text-underline-offset:3px}
+.k-top nav a{font-size:14px;font-weight:500;text-decoration:none}
+.k-page a:hover{text-decoration:underline}
+.k-page a:focus-visible,.k-btn:focus-visible,.k-code pre:focus-visible,.k-add pre:focus-visible{outline:2px solid var(--k-accent);outline-offset:2px}
+.k-sec{margin:0 0 4px;font-size:14px;color:var(--k-muted)}
+.k-page h1{margin:0 0 12px;font:700 39px/1.12 "Bricolage Grotesque",system-ui,sans-serif;letter-spacing:-.02em;overflow-wrap:anywhere}
+.k-page h2.k-h{margin:40px 0 12px;font:700 25px/1.15 "Bricolage Grotesque",system-ui,sans-serif;letter-spacing:-.01em}
+.k-lead{margin:0 0 24px;font-size:20px;line-height:1.5}
+.k-demo{border:1px solid var(--k-line);border-radius:14px;overflow:hidden;background:var(--k-surface)}
+.k-facts{margin:24px 0 0}
+.k-facts div{padding:12px 0;border-bottom:1px solid var(--k-line)}
+.k-facts dt{font-weight:600}
+.k-facts dd{margin:0;color:var(--k-muted);overflow-wrap:anywhere}
+.k-facts ul{margin:0;padding:0 0 0 20px}
+.k-facts li{margin:2px 0}
+.k-sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.k-code,.k-add{margin:0 0 20px}
+.k-ch{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:8px}
+.k-ch h3{margin:0;font:600 16px/1.4 Figtree,system-ui,sans-serif}
+.k-code pre,.k-add pre{margin:0;max-height:360px;overflow:auto;padding:14px;border:1px solid var(--k-line);border-radius:10px;background:var(--k-surface);color:var(--k-fg);font:13px/1.55 "JetBrains Mono",ui-monospace,monospace;tab-size:2}
+.k-code pre.k-wrap{white-space:pre-wrap;overflow-wrap:anywhere}
+.k-more summary{display:list-item;padding:10px 0;font-weight:600;cursor:pointer}
+.k-more p{margin:0 0 12px;color:var(--k-muted)}
+.k-btn{min-height:36px;padding:0 12px;border:1px solid var(--k-line);border-radius:10px;background:var(--k-surface);color:var(--k-fg);font:500 14px/1.2 Figtree,system-ui,sans-serif;cursor:pointer}
+.k-btn:hover{border-color:var(--k-field)}
+.k-pick{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin:0 0 20px;padding:0;border:0;min-width:0}
+.k-pick[hidden],[data-k-fw][hidden]{display:none}
+.k-pick legend{float:left;margin-right:4px;padding:0;color:var(--k-muted)}
+.k-pick label{position:relative}
+.k-pick input{position:absolute;opacity:0;width:1px;height:1px}
+.k-pick span{display:inline-flex;align-items:center;min-height:36px;padding:0 14px;border:1px solid var(--k-line);border-radius:10px;background:var(--k-surface);font:500 14px/1.2 Figtree,system-ui,sans-serif;cursor:pointer}
+.k-pick input:checked+span{background:var(--k-fg);border-color:var(--k-fg);color:var(--k-bg)}
+.k-pick input:focus-visible+span{outline:2px solid var(--k-accent);outline-offset:2px}
+[data-k-fw]>p{margin:0 0 20px}
+[data-k-fw]>p code{font:14px/1.5 "JetBrains Mono",ui-monospace,monospace;overflow-wrap:anywhere}
+.k-shot{margin:6px 0 4px}
+.k-shot>a{display:block;width:fit-content;max-width:100%}
+.k-shot>a[hidden]{display:none}
+.k-shot img{display:block;max-width:100%;height:auto;border:1px solid var(--k-line);border-radius:8px;box-sizing:border-box}
+.k-shot figcaption{margin-top:10px}
+.k-shot figcaption p{margin:0 0 4px}
+.k-shot .k-small{font-size:14px}
+.k-shot b{font-weight:600;color:var(--k-fg)}
+.k-links{list-style:none;margin:0;padding:0}
+.k-links li{border-bottom:1px solid var(--k-line);padding:4px 0 10px}
+.k-links span{display:block;font-size:14px;color:var(--k-muted)}
+.k-wide .k-links{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,340px),1fr));gap:0 32px}
+.k-keys dl{margin:0}
+.k-keys dl>div{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2fr);gap:0 20px;padding:8px 0;border-bottom:1px solid var(--k-line)}
+.k-keys dd{margin:0;color:var(--k-muted)}
+.k-keys h3{margin:20px 0 4px;font:600 16px/1.4 Figtree,system-ui,sans-serif}
+.k-keys kbd{display:inline-block;padding:0 7px;border:1px solid var(--k-line);border-radius:6px;background:var(--k-surface);font:500 14px/1.6 Figtree,system-ui,sans-serif;white-space:nowrap}
+.k-keys p{margin:12px 0 0;font-size:14px;color:var(--k-muted)}
+.k-foot{margin-top:48px;font-size:14px;color:var(--k-muted)}
+@media (max-width:640px){.k-page h1{font-size:31px}.k-lead{font-size:16px}}
+@media (max-width:430px){.k-keys dl>div{grid-template-columns:minmax(0,1fr)}}
+@media (pointer:coarse){.k-btn,.k-pick span{min-height:44px}}
+@media (forced-colors:active){.k-pick input:checked+span{forced-color-adjust:none;background:Highlight;color:HighlightText}}
+@media (prefers-reduced-motion:reduce){.k-demo *,.k-demo *::before,.k-demo *::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}}
+</style>
+<style>
+.k-two{display:grid;grid-template-columns:minmax(0,1fr);gap:0 32px}
+.k-two:first-of-type h2.k-h{margin-top:24px}
+.k-to{margin:0}
+.k-to a{display:inline-flex;align-items:center;min-height:44px;font-size:14px}
+.k-page ul.k-when{margin:0;padding:0 0 0 20px}
+.k-when li{margin:4px 0}
+.k-only,.k-cost{margin:0;font-size:14px;color:var(--k-muted)}
+.k-cost{margin-top:12px;font-size:inherit;color:inherit}
+.k-vs{width:100%;border-collapse:collapse;table-layout:fixed;text-align:left}
+.k-vs th,.k-vs td{padding:12px 16px 12px 0;border-bottom:1px solid var(--k-line);vertical-align:top;font-weight:400;overflow-wrap:break-word}
+.k-vs thead th,.k-vs tbody th{font-weight:600}
+.k-vs th:first-child{width:28%}
+.k-src p{margin:0 0 12px;color:var(--k-muted);overflow-wrap:anywhere}
+@media (min-width:900px){.k-two{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:640px){.k-vs{font-size:14px}.k-vs th,.k-vs td{padding-right:10px;hyphens:auto}.k-vs th:first-child{width:27%}}
+</style>
+</head>
+<body>
+<div class="k-page k-wide">
+<header class="k-top"><a class="k-brand" href="/">kindofui</a><nav aria-label="Site"><a href="/patterns/">All patterns</a><a href="/guides/">Guides</a><a href="https://github.com/xeyynon/kindofUI">GitHub</a></nav></header>
+<main>
+<p class="k-sec"><a href="/guides/">Guides</a>, methods and laws</p>
+<h1>Persona or journey map?</h1>
+<p class="k-lead">Use a persona to agree on who you design for, and a journey map to find where that person has trouble.</p>
+<div class="k-two">
+<section aria-labelledby="k-a">
+<h2 class="k-h" id="k-a">Persona</h2>
+<div class="k-demo" role="group" aria-label="Live demo: User persona"><kui-persona></kui-persona></div>
+<p class="k-to"><a href="/patterns/persona">Code and full advice: User persona</a></p>
+<p class="k-only">The questions about Riya are only on this page. The copied code leaves this out.</p>
+</section>
+<section aria-labelledby="k-b">
+<h2 class="k-h" id="k-b">Journey map</h2>
+<div class="k-demo" role="group" aria-label="Live demo: Customer journey map"><kui-journey></kui-journey></div>
+<p class="k-to"><a href="/patterns/journey">Code and full advice: Customer journey map</a></p>
+<p class="k-only">The buttons for the stages are only on this page. The copied code leaves this out.</p>
+</section>
+</div>
+<noscript><p>The two demos need JavaScript.</p></noscript>
+<h2 class="k-h" id="k-diff">The differences that decide</h2>
+<table class="k-vs" aria-labelledby="k-diff">
+<thead><tr><th scope="col">Question</th><th scope="col">Persona</th><th scope="col">Journey map</th></tr></thead>
+<tbody>
+<tr><th scope="row">The question</th><td>Who is it?</td><td>What happens to them, step by step?</td></tr>
+<tr><th scope="row">What it shows</th><td>Goals, frustrations and daily life</td><td>Stages, actions and feelings</td></tr>
+<tr><th scope="row">Does it show time?</th><td>No</td><td>Yes, from the first contact to the last</td></tr>
+<tr><th scope="row">What you do next</th><td>Decide what matters to this person</td><td>Fix the worst stage</td></tr>
+</tbody>
+</table>
+<div class="k-two">
+<section aria-labelledby="k-u0">
+<h2 class="k-h" id="k-u0">Use a persona when</h2>
+<ul class="k-when">
+<li>The team argues about what &quot;the user&quot; wants.</li>
+<li>You start a product and have results from interviews.</li>
+<li>You must say no to ideas that help nobody.</li>
+</ul>
+</section>
+<section aria-labelledby="k-u1">
+<h2 class="k-h" id="k-u1">Use a journey map when</h2>
+<ul class="k-when">
+<li>People leave, and you do not know at which point.</li>
+<li>Several teams each own a part of the service.</li>
+<li>The trouble is between the screens, such as a late email.</li>
+</ul>
+</section>
+</div>
+<h2 class="k-h">When neither fits</h2>
+<ul class="k-when">
+<li>You want to know how people group topics: <a href="/patterns/cardsort">Card sorting</a></li>
+<li>You have not done any research yet: <a href="/patterns/hcd">Human-centered design process</a></li>
+</ul>
+<section class="k-src" aria-labelledby="k-src">
+<h2 class="k-h" id="k-src">Sources</h2>
+<p>The advice on this page is our opinion. Each of these sources names the line that it backs:</p>
+<p>Expert advice, <a href="https://www.nngroup.com/articles/persona/#:~:text=Personas%20must%20be%20based%20on%20user%20research%20to%20accurately%20represent%20a">Nielsen Norman Group, Personas Make Users Memorable</a>: “Personas must be based on user research to accurately represent a product’s users.” It backs this warning: “Invented personas not based on research”. Quote found on 24 Dec 2026.</p>
+<p>Expert advice, <a href="https://www.nngroup.com/articles/journey-mapping-101/#:~:text=their%20actions%20throughout%20the%20journey%20should%20be%20grounded%20in%20research%20data">Nielsen Norman Group, Journey Mapping 101</a>: “their actions throughout the journey should be grounded in research data”. It backs this warning: “A map made without conversations with users”. Quote found on 24 Dec 2026.</p>
+</section>
+<h2 class="k-h">More comparisons</h2>
+<ul class="k-links">
+<li><a href="/guides/card-sorting-or-sitemap">Card sorting or sitemap?</a><span>Use card sorting to learn how people group the topics, and then a sitemap to plan the pages in those groups.</span></li>
+<li><a href="/guides/hicks-law-or-choice-overload">Hick's law or choice overload?</a><span>Hick's law is about the time to find a command in a menu, and choice overload is about doubt when many options look good.</span></li>
+<li><a href="/guides/design-system-or-design-tokens">Design system or design tokens?</a><span>Start with design tokens when only colors and sizes must match, and make a design system when teams also share components.</span></li>
+</ul>
+</main>
+<footer class="k-foot"><a href="/guides/">All guides</a></footer>
+</div>
+<script>
+// User persona, from kindofui: https://kindofui.vercel.app/patterns/persona
+// SPDX-License-Identifier: MIT-0
+// Use it as <kui-persona></kui-persona>. To change the text or the look, edit "html" and "css" below, then reload the page.
+{
+const html = `
+<div class="stage s-pers">
+    <div class="hd"><i>RK</i><span><b>Riya Kapoor, 29</b><small>Product manager · Bengaluru</small></span><em>"I plan my week on the metro. If it takes more than two taps, I won't use it."</em></div>
+    <div class="gr3">
+      <div><b>Goals</b><ul><li>See all deadlines in one place</li><li>Share status with her lead fast</li></ul></div>
+      <div><b>Frustrations</b><ul><li>Too many apps for one task</li><li>Slow, cluttered mobile screens</li></ul></div>
+      <div><b>Devices</b><span>Android phone 70% · Laptop 30%</span></div>
+      <div><b>Tech comfort</b><span class="mt2"><i></i></span></div>
+    </div>
+  </div>
+
+<div class="bar3"><div role="group" aria-label="Ask about Riya"><b>Ask about Riya</b><button type="button" aria-pressed="false">A weekly PDF?</button><button type="button" aria-pressed="false">One list of deadlines?</button><button type="button" aria-pressed="false">A form with 5 steps?</button></div><p role="status">Press an idea. The persona gives the answer.</p></div>
+`;
+
+const css = `
+:host { display: block; }
+:host([hidden]) { display: none; }
+:host { --body: "Figtree",system-ui,sans-serif; }
+/* fonts used (all on Google Fonts): Figtree */
+/* the tag styles of your page do not change this demo */
+.s-pers :where(ul, li, b, i, em, small) { all: revert; }
+/* base styles the site gives every demo (scoped to this demo) */
+.s-pers, .s-pers *, .s-pers *::before, .s-pers *::after { box-sizing: border-box; }
+.s-pers { position: relative; height: 290px; border-bottom: 1px solid transparent; overflow: hidden auto; overflow-wrap: break-word; font: 15px/1.55 system-ui, sans-serif; color: #1f2430; color-scheme: light; }
+.s-pers button { font: inherit; cursor: pointer; }
+.s-pers { background: #fff; color: #1f2430; padding: 14px; display: grid; gap: 10px; align-content: start; font-size: 11px; }
+.s-pers { overflow-wrap: anywhere; }
+.s-pers .hd { display: grid; grid-template-columns: auto minmax(0,1fr); gap: 6px 10px; align-items: center; }
+.s-pers .hd i { width: 42px; height: 42px; border-radius: 50%; background: linear-gradient(135deg,#f59e0b,#ef4444); color: #fff; font: 700 13px var(--body); font-style: normal; display: grid; place-items: center; }
+.s-pers .hd span { display: grid; }
+.s-pers .hd b { font-size: 14px; }
+.s-pers small { color: #6e6e6e; }
+.s-pers em { grid-column: 1/-1; font-style: italic; color: #444; font-size: 12px; line-height: 1.45; }
+.s-pers .gr3 { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 8px; }
+.s-pers .gr3 > div { display: grid; gap: 3px; align-content: start; }
+.s-pers .gr3 b { font-size: 10px; text-transform: uppercase; letter-spacing: .08em; color: #6e6e6e; }
+.s-pers ul { margin: 0; padding-left: 14px; display: grid; gap: 2px; }
+.s-pers .mt2 { height: 6px; background: #eef0f3; border-radius: 3px; display: block; }
+.s-pers .mt2 i { display: block; height: 100%; width: 80%; background: #3557e0; border-radius: 3px; }
+.bar3, .bar3 * { box-sizing: border-box; }
+.bar3 { padding: 12px 16px 14px; border-top: 1px solid #dfe3ea; background: #fff; color: #1f2430; font: 13px/1.45 system-ui, sans-serif; display: grid; gap: 8px; }
+.bar3 div { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+.bar3 b { font-weight: 600; margin-right: 4px; }
+.bar3 button { min-height: 36px; padding: 6px 12px; border: 1px solid #767d8a; border-radius: 6px; background: #fff; color: #1f2430; font: inherit; cursor: pointer; }
+.bar3 button:hover { background: #f3f4f7; }
+.bar3 button[aria-pressed="true"] { background: #1f2430; border-color: #1f2430; color: #fff; }
+.bar3 button:focus-visible { outline: 2px solid #3557e0; outline-offset: 2px; }
+.bar3 p { margin: 0; min-height: 38px; }
+
+.s-pers .why3 { background: #fff3bf; }
+
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}}
+`;
+
+// The script of the pattern, the same as on its page. Here, "document" is only this copy.
+function start(document) {
+
+(() => {
+  const all = s => [...document.querySelectorAll(s)], bs = all('.bar3 button'), say = document.querySelector('.bar3 p'), one = b => bs.forEach(x => x.setAttribute('aria-pressed', String(x === b)));
+  // a part that scrolls on a phone also scrolls with the arrow keys
+  const keys = (e, name) => { if (e.scrollWidth > e.clientWidth + 1 || e.scrollHeight > e.clientHeight + 1) { e.tabIndex = 0; e.setAttribute('role', 'region'); e.setAttribute('aria-label', name); } };
+  const li = all('.s-pers li'), at = [li[2], li[0], document.querySelector('.s-pers em')], words = ['No. Riya has too many apps and files for one task.', 'Yes. This is her first goal.', 'No. She stops after two taps.'];
+  bs.forEach((b, i) => b.addEventListener('click', () => { one(b); at.forEach((x, k) => x.classList.toggle('why3', k === i)); say.textContent = words[i] + ' The line with a color says it.'; }));
+})();
+}
+
+// What the script gets. All of it stops when "signal" stops.
+function own(root, signal) {
+  return [
+    {
+      querySelector: s => root.querySelector(s),
+      querySelectorAll: s => root.querySelectorAll(s)
+    }
+  ];
+}
+
+class KuiPersona extends (globalThis.HTMLElement || class {}) {
+  #life = null;
+  connectedCallback() {
+    if (this.#life) return;   // it was only moved
+    const root = this.shadowRoot || this.attachShadow({ mode: 'open' }), { signal } = this.#life = new AbortController();
+    root.innerHTML = '<style>' + css + '</style>' + html;
+    start(...own(root, signal));
+  }
+  disconnectedCallback() {
+    queueMicrotask(() => { if (!this.isConnected && this.#life) { this.#life.abort(); this.#life = null; } });
+  }
+}
+if (globalThis.customElements && !customElements.get('kui-persona')) customElements.define('kui-persona', KuiPersona);
+}
+</script>
+<script>
+// Customer journey map, from kindofui: https://kindofui.vercel.app/patterns/journey
+// SPDX-License-Identifier: MIT-0
+// Use it as <kui-journey></kui-journey>. To change the text or the look, edit "html" and "css" below, then reload the page.
+{
+const html = `
+<div class="stage s-jm"><div class="g5">
+    <span class="rl">Stage</span><b>Discover</b><b>Sign up</b><b>First use</b><b>Pay</b><b>Renew</b>
+    <span class="rl">Doing</span><span>Sees an ad</span><span>Fills 9 fields</span><span>Imports tasks</span><span>Enters card</span><span>Gets reminder</span>
+    <span class="rl">Feeling</span><div class="cvw"><svg viewBox="0 0 500 60" preserveAspectRatio="none" aria-hidden="true"><polyline points="50,20 150,48 250,12 350,40 450,14" fill="none" stroke="#3557e0" stroke-width="2" vector-effect="non-scaling-stroke"></polyline></svg><span class="dt2" style="left:10%;top:33%">Curious</span><span class="dt2" style="left:30%;top:80%">Annoyed</span><span class="dt2" style="left:50%;top:20%">Delighted</span><span class="dt2" style="left:70%;top:67%">Worried</span><span class="dt2" style="left:90%;top:23%">Happy</span></div>
+    <span class="rl">Pain</span><span></span><span class="pn">Form too long</span><span></span><span class="pn">Surprise fee</span><span></span>
+    <span class="rl">Idea</span><span></span><span class="id">Sign up with phone</span><span></span><span class="id">Show price early</span><span></span>
+  </div></div>
+
+<div class="bar3"><div role="group" aria-label="Look at a stage"><b>Look at a stage</b><button type="button" aria-pressed="false">Discover</button><button type="button" aria-pressed="false">Sign up</button><button type="button" aria-pressed="false">First use</button><button type="button" aria-pressed="false">Pay</button><button type="button" aria-pressed="false">Renew</button></div><p role="status">Press a stage to read what happens there.</p></div>
+`;
+
+const css = `
+:host { display: block; }
+:host([hidden]) { display: none; }
+:host { --mono: "JetBrains Mono",ui-monospace,monospace; }
+/* fonts used (all on Google Fonts): JetBrains Mono */
+/* the tag styles of your page do not change this demo */
+.s-jm :where(b) { all: revert; }
+/* base styles the site gives every demo (scoped to this demo) */
+.s-jm, .s-jm *, .s-jm *::before, .s-jm *::after { box-sizing: border-box; }
+.s-jm { position: relative; height: 290px; border-bottom: 1px solid transparent; overflow: hidden auto; overflow-wrap: break-word; font: 15px/1.55 system-ui, sans-serif; color: #1f2430; color-scheme: light; }
+.s-jm button { font: inherit; cursor: pointer; }
+.s-jm { background: #fff; color: #1f2430; padding: 12px; font-size: 10px; overflow: auto; }
+.s-jm .g5 { display: grid; grid-template-columns: 46px repeat(5,minmax(54px,1fr)); gap: 5px; align-items: center; min-width: 330px; }
+.s-jm .g5 > b { background: #1f2430; color: #fff; border-radius: 5px; padding: 5px 2px; text-align: center; font-size: 10px; }
+.s-jm .rl { font: 700 9px var(--mono); text-transform: uppercase; color: #6e6e6e; }
+.s-jm .g5 > span:not(.rl) { text-align: center; line-height: 1.3; }
+.s-jm .cvw { grid-column: 2/-1; position: relative; height: 70px; background: linear-gradient(#f0fdf4,#fff 50%,#fef2f2); border-radius: 6px; }
+.s-jm .cvw svg { position: absolute; inset: 0; width: 100%; height: 100%; }
+.s-jm .dt2 { position: absolute; transform: translate(-50%,-50%); background: #fff; border: 2px solid #3557e0; border-radius: 999px; padding: 1px 6px; font-size: 9px; white-space: nowrap; }
+.s-jm .pn { background: #fef2f2; color: #991b1b; border-radius: 5px; padding: 4px; }
+.s-jm .id { background: #eff6ff; color: #1e40af; border-radius: 5px; padding: 4px; }
+.bar3, .bar3 * { box-sizing: border-box; }
+.bar3 { padding: 12px 16px 14px; border-top: 1px solid #dfe3ea; background: #fff; color: #1f2430; font: 13px/1.45 system-ui, sans-serif; display: grid; gap: 8px; }
+.bar3 div { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+.bar3 b { font-weight: 600; margin-right: 4px; }
+.bar3 button { min-height: 36px; padding: 6px 12px; border: 1px solid #767d8a; border-radius: 6px; background: #fff; color: #1f2430; font: inherit; cursor: pointer; }
+.bar3 button:hover { background: #f3f4f7; }
+.bar3 button[aria-pressed="true"] { background: #1f2430; border-color: #1f2430; color: #fff; }
+.bar3 button:focus-visible { outline: 2px solid #3557e0; outline-offset: 2px; }
+.bar3 p { margin: 0; min-height: 38px; }
+
+.s-jm .g5 > .here3, .s-jm .dt2.here3 { outline: 2px solid #3557e0; outline-offset: -2px; }
+
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}}
+`;
+
+// The script of the pattern, the same as on its page. Here, "document" is only this copy.
+function start(document) {
+
+(() => {
+  const all = s => [...document.querySelectorAll(s)], bs = all('.bar3 button'), say = document.querySelector('.bar3 p'), one = b => bs.forEach(x => x.setAttribute('aria-pressed', String(x === b)));
+  // a part that scrolls on a phone also scrolls with the arrow keys
+  const keys = (e, name) => { if (e.scrollWidth > e.clientWidth + 1 || e.scrollHeight > e.clientHeight + 1) { e.tabIndex = 0; e.setAttribute('role', 'region'); e.setAttribute('aria-label', name); } };
+  keys(document.querySelector('.s-jm'), 'The journey, stage by stage');
+  const g = [...document.querySelector('.s-jm .g5').children], feel = all('.s-jm .dt2'), rows = [0, 6, 14, 20].map(i => g.slice(i + 1, i + 6)), heads = rows[0];
+  bs.forEach((b, i) => b.addEventListener('click', () => { one(b); rows.forEach(r => r.forEach((x, k) => x.classList.toggle('here3', k === i && x.textContent.trim() !== ''))); feel.forEach((x, k) => x.classList.toggle('here3', k === i));
+    const t = k => rows[k][i].textContent, pain = t(2), idea = t(3); say.textContent = heads[i].textContent + '. Doing: ' + t(1).toLowerCase() + '. Feeling: ' + feel[i].textContent.toLowerCase() + '.' + (pain ? ' Problem: ' + pain.toLowerCase() + '. Idea: ' + idea.toLowerCase() + '.' : ' No problem here.'); }));
+})();
+}
+
+// What the script gets. All of it stops when "signal" stops.
+function own(root, signal) {
+  return [
+    {
+      querySelector: s => root.querySelector(s),
+      querySelectorAll: s => root.querySelectorAll(s)
+    }
+  ];
+}
+
+class KuiJourney extends (globalThis.HTMLElement || class {}) {
+  #life = null;
+  connectedCallback() {
+    if (this.#life) return;   // it was only moved
+    const root = this.shadowRoot || this.attachShadow({ mode: 'open' }), { signal } = this.#life = new AbortController();
+    root.innerHTML = '<style>' + css + '</style>' + html;
+    start(...own(root, signal));
+  }
+  disconnectedCallback() {
+    queueMicrotask(() => { if (!this.isConnected && this.#life) { this.#life.abort(); this.#life = null; } });
+  }
+}
+if (globalThis.customElements && !customElements.get('kui-journey')) customElements.define('kui-journey', KuiJourney);
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,370 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script>try{var kt=localStorage.getItem("kui-theme");if(kt==="light"||kt==="dark")document.documentElement.setAttribute("data-theme",kt)}catch(e){}</script>
+<script>window.va=window.va||function(){(window.vaq=window.vaq||[]).push(arguments)};</script>
+<script defer src="/_vercel/insights/script.js"></script>
+<script>addEventListener("load",function(){try{navigator.serviceWorker.register("/sw.js").catch(function(){})}catch(e){}})</script>
+<title>Tag, chip or badge? When to use each, with live demos | kindofui</title>
+<meta name="description" content="Use a tag for a topic, a chip that people press to filter, and a badge for a status or a count that the system sets.">
+<link rel="canonical" href="https://kindofui.vercel.app/guides/tag-chip-or-badge">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="kindofui">
+<meta property="og:title" content="Tag, chip or badge? When to use each, with live demos | kindofui">
+<meta property="og:description" content="Use a tag for a topic, a chip that people press to filter, and a badge for a status or a count that the system sets.">
+<meta property="og:url" content="https://kindofui.vercel.app/guides/tag-chip-or-badge">
+<meta property="og:image" content="https://kindofui.vercel.app/docs/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" type="image/png" href="/patterns/icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&amp;family=Figtree:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@400;600&amp;display=swap">
+<style>
+:root{--k-bg:#eceff3;--k-surface:#fff;--k-fg:#151821;--k-muted:#596273;--k-line:#d5dae2;--k-field:#6f7888;--k-accent:#3557e0}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--k-bg:#0e1015;--k-surface:#171a21;--k-fg:#e7e9ee;--k-muted:#9aa3b2;--k-line:#2a2f3a;--k-field:#68717f;--k-accent:#8aa2ff;color-scheme:dark}}
+:root[data-theme="dark"]{--k-bg:#0e1015;--k-surface:#171a21;--k-fg:#e7e9ee;--k-muted:#9aa3b2;--k-line:#2a2f3a;--k-field:#68717f;--k-accent:#8aa2ff;color-scheme:dark}
+body{margin:0;background:var(--k-bg);color:var(--k-fg);font:400 16px/1.6 Figtree,system-ui,sans-serif}
+.k-page{max-width:760px;margin:0 auto;padding:0 max(16px,env(safe-area-inset-right,0px)) 64px max(16px,env(safe-area-inset-left,0px))}
+.k-page.k-wide{max-width:1240px}
+.k-top{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:4px 20px;min-height:68px;border-bottom:1px solid var(--k-line);margin-bottom:32px}
+.k-brand{font:700 25px/1.2 "Bricolage Grotesque",system-ui,sans-serif;color:var(--k-fg);text-decoration:none}
+.k-top nav{display:flex;gap:20px}
+.k-top a,.k-links a{display:inline-flex;align-items:center;min-height:44px}
+.k-page a{color:var(--k-fg);text-underline-offset:3px}
+.k-top nav a{font-size:14px;font-weight:500;text-decoration:none}
+.k-page a:hover{text-decoration:underline}
+.k-page a:focus-visible,.k-btn:focus-visible,.k-code pre:focus-visible,.k-add pre:focus-visible{outline:2px solid var(--k-accent);outline-offset:2px}
+.k-sec{margin:0 0 4px;font-size:14px;color:var(--k-muted)}
+.k-page h1{margin:0 0 12px;font:700 39px/1.12 "Bricolage Grotesque",system-ui,sans-serif;letter-spacing:-.02em;overflow-wrap:anywhere}
+.k-page h2.k-h{margin:40px 0 12px;font:700 25px/1.15 "Bricolage Grotesque",system-ui,sans-serif;letter-spacing:-.01em}
+.k-lead{margin:0 0 24px;font-size:20px;line-height:1.5}
+.k-demo{border:1px solid var(--k-line);border-radius:14px;overflow:hidden;background:var(--k-surface)}
+.k-facts{margin:24px 0 0}
+.k-facts div{padding:12px 0;border-bottom:1px solid var(--k-line)}
+.k-facts dt{font-weight:600}
+.k-facts dd{margin:0;color:var(--k-muted);overflow-wrap:anywhere}
+.k-facts ul{margin:0;padding:0 0 0 20px}
+.k-facts li{margin:2px 0}
+.k-sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.k-code,.k-add{margin:0 0 20px}
+.k-ch{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:8px}
+.k-ch h3{margin:0;font:600 16px/1.4 Figtree,system-ui,sans-serif}
+.k-code pre,.k-add pre{margin:0;max-height:360px;overflow:auto;padding:14px;border:1px solid var(--k-line);border-radius:10px;background:var(--k-surface);color:var(--k-fg);font:13px/1.55 "JetBrains Mono",ui-monospace,monospace;tab-size:2}
+.k-code pre.k-wrap{white-space:pre-wrap;overflow-wrap:anywhere}
+.k-more summary{display:list-item;padding:10px 0;font-weight:600;cursor:pointer}
+.k-more p{margin:0 0 12px;color:var(--k-muted)}
+.k-btn{min-height:36px;padding:0 12px;border:1px solid var(--k-line);border-radius:10px;background:var(--k-surface);color:var(--k-fg);font:500 14px/1.2 Figtree,system-ui,sans-serif;cursor:pointer}
+.k-btn:hover{border-color:var(--k-field)}
+.k-pick{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin:0 0 20px;padding:0;border:0;min-width:0}
+.k-pick[hidden],[data-k-fw][hidden]{display:none}
+.k-pick legend{float:left;margin-right:4px;padding:0;color:var(--k-muted)}
+.k-pick label{position:relative}
+.k-pick input{position:absolute;opacity:0;width:1px;height:1px}
+.k-pick span{display:inline-flex;align-items:center;min-height:36px;padding:0 14px;border:1px solid var(--k-line);border-radius:10px;background:var(--k-surface);font:500 14px/1.2 Figtree,system-ui,sans-serif;cursor:pointer}
+.k-pick input:checked+span{background:var(--k-fg);border-color:var(--k-fg);color:var(--k-bg)}
+.k-pick input:focus-visible+span{outline:2px solid var(--k-accent);outline-offset:2px}
+[data-k-fw]>p{margin:0 0 20px}
+[data-k-fw]>p code{font:14px/1.5 "JetBrains Mono",ui-monospace,monospace;overflow-wrap:anywhere}
+.k-shot{margin:6px 0 4px}
+.k-shot>a{display:block;width:fit-content;max-width:100%}
+.k-shot>a[hidden]{display:none}
+.k-shot img{display:block;max-width:100%;height:auto;border:1px solid var(--k-line);border-radius:8px;box-sizing:border-box}
+.k-shot figcaption{margin-top:10px}
+.k-shot figcaption p{margin:0 0 4px}
+.k-shot .k-small{font-size:14px}
+.k-shot b{font-weight:600;color:var(--k-fg)}
+.k-links{list-style:none;margin:0;padding:0}
+.k-links li{border-bottom:1px solid var(--k-line);padding:4px 0 10px}
+.k-links span{display:block;font-size:14px;color:var(--k-muted)}
+.k-wide .k-links{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,340px),1fr));gap:0 32px}
+.k-keys dl{margin:0}
+.k-keys dl>div{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2fr);gap:0 20px;padding:8px 0;border-bottom:1px solid var(--k-line)}
+.k-keys dd{margin:0;color:var(--k-muted)}
+.k-keys h3{margin:20px 0 4px;font:600 16px/1.4 Figtree,system-ui,sans-serif}
+.k-keys kbd{display:inline-block;padding:0 7px;border:1px solid var(--k-line);border-radius:6px;background:var(--k-surface);font:500 14px/1.6 Figtree,system-ui,sans-serif;white-space:nowrap}
+.k-keys p{margin:12px 0 0;font-size:14px;color:var(--k-muted)}
+.k-foot{margin-top:48px;font-size:14px;color:var(--k-muted)}
+@media (max-width:640px){.k-page h1{font-size:31px}.k-lead{font-size:16px}}
+@media (max-width:430px){.k-keys dl>div{grid-template-columns:minmax(0,1fr)}}
+@media (pointer:coarse){.k-btn,.k-pick span{min-height:44px}}
+@media (forced-colors:active){.k-pick input:checked+span{forced-color-adjust:none;background:Highlight;color:HighlightText}}
+@media (prefers-reduced-motion:reduce){.k-demo *,.k-demo *::before,.k-demo *::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}}
+</style>
+<style>
+.k-two{display:grid;grid-template-columns:minmax(0,1fr);gap:0 32px}
+.k-two:first-of-type h2.k-h{margin-top:24px}
+.k-to{margin:0}
+.k-to a{display:inline-flex;align-items:center;min-height:44px;font-size:14px}
+.k-page ul.k-when{margin:0;padding:0 0 0 20px}
+.k-when li{margin:4px 0}
+.k-only,.k-cost{margin:0;font-size:14px;color:var(--k-muted)}
+.k-cost{margin-top:12px;font-size:inherit;color:inherit}
+.k-vs{width:100%;border-collapse:collapse;table-layout:fixed;text-align:left}
+.k-vs th,.k-vs td{padding:12px 16px 12px 0;border-bottom:1px solid var(--k-line);vertical-align:top;font-weight:400;overflow-wrap:break-word}
+.k-vs thead th,.k-vs tbody th{font-weight:600}
+.k-vs th:first-child{width:28%}
+.k-src p{margin:0 0 12px;color:var(--k-muted);overflow-wrap:anywhere}
+@media (min-width:900px){.k-two{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:640px){.k-vs{font-size:14px}.k-vs th,.k-vs td{padding-right:10px;hyphens:auto}.k-vs th:first-child{width:27%}}
+</style>
+</head>
+<body>
+<div class="k-page k-wide">
+<header class="k-top"><a class="k-brand" href="/">kindofui</a><nav aria-label="Site"><a href="/patterns/">All patterns</a><a href="/guides/">Guides</a><a href="https://github.com/xeyynon/kindofUI">GitHub</a></nav></header>
+<main>
+<p class="k-sec"><a href="/guides/">Guides</a>, buttons and fields</p>
+<h1>Tag, chip or badge?</h1>
+<p class="k-lead">Use a tag for a topic, a chip that people press to filter, and a badge for a status or a count that the system sets.</p>
+<div class="k-two">
+<section aria-labelledby="k-a">
+<h2 class="k-h" id="k-a">Tag or chip</h2>
+<div class="k-demo" role="group" aria-label="Live demo: Tag and chip"><kui-tagchip></kui-tagchip></div>
+<p class="k-to"><a href="/patterns/tagchip">Code and full advice: Tag and chip</a></p>
+</section>
+<section aria-labelledby="k-b">
+<h2 class="k-h" id="k-b">Badge</h2>
+<div class="k-demo" role="group" aria-label="Live demo: Badge"><kui-badge></kui-badge></div>
+<p class="k-to"><a href="/patterns/badge">Code and full advice: Badge</a></p>
+</section>
+</div>
+<noscript><p>The two demos need JavaScript.</p></noscript>
+<h2 class="k-h" id="k-diff">The differences that decide</h2>
+<table class="k-vs" aria-labelledby="k-diff">
+<thead><tr><th scope="col">Question</th><th scope="col">Tag or chip</th><th scope="col">Badge</th></tr></thead>
+<tbody>
+<tr><th scope="row">What it says</th><td>What the item is about</td><td>What state the item is in, or how many are new</td></tr>
+<tr><th scope="row">Who sets it</th><td>A person who sorts the items</td><td>The system</td></tr>
+<tr><th scope="row">How many on one item</th><td>Several</td><td>One</td></tr>
+<tr><th scope="row">Can people press it?</th><td>A chip yes, a tag no</td><td>No</td></tr>
+</tbody>
+</table>
+<div class="k-two">
+<section aria-labelledby="k-u0">
+<h2 class="k-h" id="k-u0">Use a tag or chip when</h2>
+<ul class="k-when">
+<li>The words are topics, such as Vegetarian.</li>
+<li>One item can have several of them.</li>
+<li>People use the same words to filter the list.</li>
+</ul>
+</section>
+<section aria-labelledby="k-u1">
+<h2 class="k-h" id="k-u1">Use a badge when</h2>
+<ul class="k-when">
+<li>The word can change by itself, such as Paid or Overdue.</li>
+<li>You show how many messages are new.</li>
+<li>People must see it before they open the item.</li>
+</ul>
+</section>
+</div>
+<h2 class="k-h">When neither fits</h2>
+<ul class="k-when">
+<li>People write their own labels: <a href="/patterns/taginput">Tag input</a></li>
+<li>People want to read what happened: <a href="/patterns/notifications">Notification center</a></li>
+</ul>
+<section class="k-src" aria-labelledby="k-src">
+<h2 class="k-h" id="k-src">Sources</h2>
+<p>The advice on this page is our opinion. Each of these sources names the line that it backs:</p>
+<p>Platform guide, <a href="https://designsystem.digital.gov/components/tag/#:~:text=Users%20frequently%20confuse%20tags%20as%20buttons">U.S. Web Design System, Tag</a>: “Users frequently confuse tags as buttons.” It backs this warning: “Tags that look like buttons”. Quote found on 24 Dec 2026.</p>
+<p>Platform guide, <a href="https://design-system.service.gov.uk/components/tag/#:~:text=Do%20not%20use%20colour%20alone%20to%20convey%20information%2C%20because">GOV.UK Design System, Tag</a>: “Do not use colour alone to convey information, because it’s not accessible.” It backs this warning: “A color with no word”. Quote found on 24 Dec 2026.</p>
+</section>
+<h2 class="k-h">More comparisons</h2>
+<ul class="k-links">
+<li><a href="/guides/checkboxes-or-filter-chips">Checkboxes or filter chips?</a><span>Use checkboxes for a long list or a form, and filter chips for a few short words that change the list at once.</span></li>
+<li><a href="/guides/notification-center-or-badge">Notification center or badge?</a><span>Use a badge to say that something is new or how many, and a notification center when people must read what happened.</span></li>
+<li><a href="/guides/toolbar-or-selection-toolbar">Toolbar or selection toolbar?</a><span>Use a toolbar for tools that people need all the time, and a selection toolbar for tools that only change the selected text.</span></li>
+</ul>
+</main>
+<footer class="k-foot"><a href="/guides/">All guides</a></footer>
+</div>
+<script>
+// Tag and chip, from kindofui: https://kindofui.vercel.app/patterns/tagchip
+// SPDX-License-Identifier: MIT-0
+// Use it as <kui-tagchip></kui-tagchip>. To change the text or the look, edit "html" and "css" below, then reload the page.
+{
+const html = `
+<div class="stage s-tch">
+    <div class="ch" role="group" aria-label="Filter the recipes"><button type="button" aria-pressed="false">Vegetarian</button><button type="button" aria-pressed="true">30 minutes</button><button type="button" aria-pressed="false">No nuts</button><button type="button" aria-pressed="false">Good for lunch the next day</button><button type="button" aria-pressed="false" aria-disabled="true">Gluten free</button></div>
+    <p class="st" role="status"></p>
+    <ul>
+      <li>Lemon dal<span><i>Vegetarian</i><i>30 minutes</i><i>No nuts</i></span></li>
+      <li>Peanut noodles<span><i>Vegetarian</i><i>30 minutes</i></span></li>
+      <li>Fish curry with raw mango<span><i>No nuts</i><i>30 minutes</i></span></li>
+      <li>Mushroom biryani<span><i>Vegetarian</i><i>Good for lunch the next day</i></span></li>
+    </ul>
+    <div class="no" hidden="">No recipe has all of these.<button type="button">Clear the chips</button></div>
+  </div>
+`;
+
+const css = `
+:host { display: block; }
+:host([hidden]) { display: none; }
+:host { --body: "Figtree",system-ui,sans-serif; }
+/* fonts used (all on Google Fonts): Figtree */
+/* the tag styles of your page do not change this demo */
+.s-tch :where(button, p, ul, li, i) { all: revert; }
+/* base styles the site gives every demo (scoped to this demo) */
+.s-tch, .s-tch *, .s-tch *::before, .s-tch *::after { box-sizing: border-box; }
+.s-tch { position: relative; height: 290px; border-bottom: 1px solid transparent; overflow: hidden auto; overflow-wrap: break-word; font: 15px/1.55 system-ui, sans-serif; color: #1f2430; color-scheme: light; }
+.s-tch button { font: inherit; cursor: pointer; }
+[hidden] { display: none !important; }
+.s-tch { background: #fff; color: #2a2a22; padding: 12px 16px 6px; font-size: 14px; }
+.s-tch .ch { display: flex; flex-wrap: wrap; gap: 6px; }
+.s-tch .ch button { min-height: 30px; max-width: 100%; padding: 4px 10px; border: 1px solid #7f7f6e; border-radius: 6px; background: #fff; color: #2a2a22; font: 600 12.5px/1.6em var(--body); text-align: left; }
+.s-tch .ch [aria-pressed="true"] { background: #4a5423; border-color: #4a5423; color: #fff; }
+.s-tch .ch [aria-pressed="true"]::before { content: ""; display: inline-block; width: 5px; height: 9px; margin: 0 8px 0 2px; border: solid; border-width: 0 2px 2px 0; transform: rotate(45deg); }
+.s-tch .ch [aria-disabled="true"] { border-style: dashed; color: #65655a; }
+.s-tch .st { margin: 6px 0 2px; min-height: 18px; font-size: 12px; line-height: 1.5em; color: #5f5f52; }
+.s-tch ul { list-style: none; margin: 0; padding: 0; }
+.s-tch li { margin: 0; padding: 3px 0 4px; border-top: 1px solid #e4e4da; line-height: 1.28572em; }
+.s-tch li span { display: flex; flex-wrap: wrap; gap: 2px 5px; }
+.s-tch li i { padding: 0 5px; border-radius: 3px; background: #efefe6; font-style: normal; font-size: 11.5px; line-height: 1.47827em; color: #4d4d41; }
+.s-tch .no { padding-top: 14px; border-top: 1px solid #e4e4da; }
+.s-tch .no button { display: block; margin-top: 8px; padding: 0; border: 0; background: none; color: #4a5423; font: 600 13px/1.84616em var(--body); text-decoration: underline; text-underline-offset: 3px; }
+@media (hover:hover) {
+  .s-tch .ch button:not([aria-pressed="true"],[aria-disabled="true"]):hover { background: #f1f1e8; }
+}
+
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}}
+`;
+
+// The script of the pattern, the same as on its page. Here, "document" is only this copy.
+function start(document) {
+document.querySelectorAll('.s-tch:not([data-started])').forEach(demo => {
+  demo.dataset.started = '';
+  const $ = (s, r = demo) => r.querySelector(s), $$ = (s, r = demo) => [...r.querySelectorAll(s)];
+
+  // tag and chip: the chips are buttons that filter; the tags in the list only describe
+  (() => { const s = demo; const chips = $$('.ch button', s), li = $$('li', s), st = $('.st', s), no = $('.no', s);
+    const draw = () => { const on = chips.filter(c => c.getAttribute('aria-pressed') === 'true').map(c => c.textContent); let n = 0; li.forEach(x => { const has = $$('i', x).map(i => i.textContent), ok = on.every(t => has.includes(t)); x.hidden = !ok; if (ok) n++; }); no.hidden = n > 0; st.textContent = n === 1 ? '1 recipe' : n + ' recipes'; };
+    chips.forEach(c => c.addEventListener('click', () => { if (c.getAttribute('aria-disabled')) { st.textContent = 'There is no gluten free recipe this week.'; return; } c.setAttribute('aria-pressed', c.getAttribute('aria-pressed') !== 'true'); draw(); }));
+    $('button', no).addEventListener('click', () => { chips.forEach(c => c.setAttribute('aria-pressed', 'false')); draw(); chips[0].focus(); }); draw();
+  })();
+});
+}
+
+// What the script gets. All of it stops when "signal" stops.
+function own(root, signal) {
+  return [
+    {
+      querySelectorAll: s => root.querySelectorAll(s)
+    }
+  ];
+}
+
+class KuiTagchip extends (globalThis.HTMLElement || class {}) {
+  #life = null;
+  connectedCallback() {
+    if (this.#life) return;   // it was only moved
+    const root = this.shadowRoot || this.attachShadow({ mode: 'open' }), { signal } = this.#life = new AbortController();
+    root.innerHTML = '<style>' + css + '</style>' + html;
+    start(...own(root, signal));
+  }
+  disconnectedCallback() {
+    queueMicrotask(() => { if (!this.isConnected && this.#life) { this.#life.abort(); this.#life = null; } });
+  }
+}
+if (globalThis.customElements && !customElements.get('kui-tagchip')) customElements.define('kui-tagchip', KuiTagchip);
+}
+</script>
+<script>
+// Badge, from kindofui: https://kindofui.vercel.app/patterns/badge
+// SPDX-License-Identifier: MIT-0
+// Use it as <kui-badge></kui-badge>. To change the text or the look, edit "html" and "css" below, then reload the page.
+{
+const html = `
+<div class="stage s-bdg">
+    <div class="tb"><b>Northline</b><button type="button" class="in" aria-label="Inbox"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 4.5h14v11H3zM3 11h4l1 2h4l1-2h4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"></path></svg><span class="c" aria-hidden="true"></span></button></div>
+    <table><caption>Invoices</caption><tbody>
+      <tr><th scope="row">Lakshmi Textiles</th><td>₹18,400</td><td><span class="bg red">Overdue</span></td></tr>
+      <tr><th scope="row">Blue Door Cafe</th><td>₹6,250</td><td><span class="bg amb">Waiting for the bank</span></td></tr>
+      <tr><th scope="row">Rao and Sons</th><td>₹42,000</td><td><span class="bg grn">Paid</span></td></tr>
+      <tr><th scope="row">Hill School</th><td>₹9,900</td><td><span class="bg">Draft</span></td></tr>
+    </tbody></table>
+    <div class="ft"><button type="button" class="ad">New message</button><button type="button" class="rd">Mark all as read</button><span class="sr" role="status"></span></div>
+  </div>
+`;
+
+const css = `
+:host { display: block; }
+:host([hidden]) { display: none; }
+:host { --body: "Figtree",system-ui,sans-serif; }
+/* fonts used (all on Google Fonts): Figtree */
+/* the tag styles of your page do not change this demo */
+.s-bdg :where(button, table, caption, tbody, tr, th, td, b) { all: revert; }
+/* base styles the site gives every demo (scoped to this demo) */
+.s-bdg, .s-bdg *, .s-bdg *::before, .s-bdg *::after { box-sizing: border-box; }
+.s-bdg { position: relative; height: 290px; border-bottom: 1px solid transparent; overflow: hidden auto; overflow-wrap: break-word; font: 15px/1.55 system-ui, sans-serif; color: #1f2430; color-scheme: light; }
+.s-bdg button { font: inherit; cursor: pointer; }
+[hidden] { display: none !important; }
+.s-txa .sr,.s-file .sr,.s-bdg .sr { position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+.s-bdg { background: #fff; color: #20262e; font-size: 13px; container-type: inline-size; }
+.s-bdg .tb { display: flex; align-items: center; justify-content: space-between; min-height: 48px; padding: 0 18px 0 16px; background: #26303c; color: #fff; }
+.s-bdg .in { position: relative; width: 44px; height: 40px; padding: 0; border: 0; background: none; color: #fff; }
+.s-bdg .in:focus-visible { outline-color: #fff; outline-offset: -3px; }
+.s-bdg .in svg { width: 22px; height: 22px; vertical-align: middle; }
+.s-bdg .c { position: absolute; left: 25px; top: 3px; min-width: 17px; height: 17px; padding: 0 4px; border-radius: 9px; background: #f2c14e; color: #20262e; font: 700 11px/1.54546em var(--body); font-variant-numeric: tabular-nums; }
+.s-bdg table { width: 100%; border-collapse: collapse; }
+.s-bdg caption { padding: 9px 16px 4px; text-align: left; font-weight: 700; font-size: 15px; }
+.s-bdg th,.s-bdg td { height: 35px; padding: 0 0 0 8px; border-top: 1px solid #e6e9ed; text-align: left; font-weight: 400; line-height: 1.23077em; }
+.s-bdg th { padding-left: 16px; overflow-wrap: anywhere; }
+.s-bdg td { text-align: right; font-variant-numeric: tabular-nums; }
+.s-bdg td:last-child { width: 1%; padding-right: 16px; text-align: left; white-space: nowrap; }
+@container (max-width:20em) {
+  .s-bdg td:last-child { white-space: normal; }
+}
+.s-bdg .bg { padding: 2px 6px; border-radius: 3px; background: #e9ecf0; color: #3a434e; font-size: 12px; font-weight: 600; }
+.s-bdg .bg.red { background: #fadfdb; color: #8c1d13; }
+.s-bdg .bg.amb { background: #fbe9c4; color: #6b4300; }
+.s-bdg .bg.grn { background: #d8eddd; color: #1b5530; }
+.s-bdg .ft { display: flex; gap: 8px; padding: 10px 16px; border-top: 1px solid #e6e9ed; }
+.s-bdg .ft button { min-height: 32px; padding: 4px 11px; border: 1px solid #7b8590; border-radius: 6px; background: #fff; color: #20262e; font: 600 12.5px/1.6em var(--body); }
+@media (hover:hover) {
+  .s-bdg .ft button:hover { background: #eef1f4; }
+  .s-bdg .in:hover { background: #3b4757; }
+}
+
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}}
+`;
+
+// The script of the pattern, the same as on its page. Here, "document" is only this copy.
+function start(document) {
+document.querySelectorAll('.s-bdg:not([data-started])').forEach(demo => {
+  demo.dataset.started = '';
+  const $ = (s, r = demo) => r.querySelector(s), $$ = (s, r = demo) => [...r.querySelectorAll(s)];
+
+  // badge: the count stops at 99+ and goes away at zero; the button's name says the real number
+  (() => { const s = demo; const inb = $('.in', s), c = $('.c', s); let n = 98;
+    const draw = say => { c.hidden = !n; c.textContent = n > 99 ? '99+' : n; const t = n ? `${n} unread` : 'no unread messages'; inb.setAttribute('aria-label', 'Inbox, ' + t); if (say) $('.sr', s).textContent = 'Inbox, ' + t; };
+    $('.ad', s).addEventListener('click', () => { n++; draw(true); }); [inb, $('.rd', s)].forEach(b => b.addEventListener('click', () => { n = 0; draw(true); })); draw();
+  })();
+});
+}
+
+// What the script gets. All of it stops when "signal" stops.
+function own(root, signal) {
+  return [
+    {
+      querySelectorAll: s => root.querySelectorAll(s)
+    }
+  ];
+}
+
+class KuiBadge extends (globalThis.HTMLElement || class {}) {
+  #life = null;
+  connectedCallback() {
+    if (this.#life) return;   // it was only moved
+    const root = this.shadowRoot || this.attachShadow({ mode: 'open' }), { signal } = this.#life = new AbortController();
+    root.innerHTML = '<style>' + css + '</style>' + html;
+    start(...own(root, signal));
+  }
+  disconnectedCallback() {
+    queueMicrotask(() => { if (!this.isConnected && this.#life) { this.#life.abort(); this.#life = null; } });
+  }
+}
+if (globalThis.customElements && !customElements.get('kui-badge')) customElements.define('kui-badge', KuiBadge);
+}
+</script>
+</body>
+</html>

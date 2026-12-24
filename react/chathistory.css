@@ -1,0 +1,29 @@
+/* Chat history and search, from kindofui: https://kindofui.vercel.app/patterns/chathistory
+   SPDX-License-Identifier: MIT-0 */
+.kui-chathistory { --body: "Figtree",system-ui,sans-serif; position: relative; overflow-wrap: break-word; color-scheme: light; display: flex; flex-direction: column; padding-bottom: 0; color: #1f2430; font: 13px/1.5 var(--body); gap: 8px; }
+/* fonts used (all on Google Fonts): Figtree */
+.kui-chathistory, .kui-chathistory *, .kui-chathistory *::before, .kui-chathistory *::after { box-sizing: border-box; }
+.kui-chathistory button { font: inherit; cursor: pointer; }
+.kui-chathistory [hidden] { display: none !important; }
+.kui-chathistory>* { flex: none; }
+.kui-chathistory .b { min-height: 30px; padding: 4px 11px; border: 1px solid #b9c0cc; border-radius: 7px; background: #fff; color: #1f2430; font: 500 12.5px/1.3 var(--body); white-space: nowrap; }
+.kui-chathistory .b:hover { background: #f3f5f8; }
+.kui-chathistory .b.p { background: #1f2430; border-color: #1f2430; color: #fff; }
+.kui-chathistory .b.p:hover { background: #343b4b; }
+.kui-chathistory .b:disabled { color: #6b7280; background: #f3f5f8; cursor: default; }
+.kui-chathistory p { margin: 0; }
+@media (pointer:coarse) {
+  .kui-chathistory .b { min-height: 34px; }
+}
+.kui-chathistory .st { min-height: 20px; color: #3c4454; }
+.kui-chathistory .sm { font-size: 12px; color: #5b6475; }
+.kui-chathistory ul { list-style: none; margin: 0; padding: 0; }
+.kui-chathistory input:not([type="checkbox"]) { width: 100%; height: 32px; min-width: 0; border: 1px solid #868e9c; border-radius: 7px; padding: 0 10px; font: 13px var(--body); color: #1f2430; background: #fff; }
+.kui-chathistory .ls { display: grid; gap: 8px; }
+.kui-chathistory li button { display: grid; grid-template-columns: minmax(0,1fr) auto; gap: 0 10px; width: 100%; min-height: 31px; align-items: center; padding: 4px 0; border: 0; border-top: 1px solid #e9ecf1; background: none; color: #1f2430; font: 13px/1.45 var(--body); text-align: left; }
+.kui-chathistory li button:hover b { text-decoration: underline; text-underline-offset: 3px; }
+.kui-chathistory li b { font-weight: 500; overflow-wrap: anywhere; }
+.kui-chathistory li .sm { white-space: nowrap; }
+.kui-chathistory li .in { grid-column: 1/-1; font-size: 12px; color: #475063; }
+.kui-chathistory mark { background: #ffe9a8; color: inherit; }
+.kui-chathistory .er p { margin-bottom: 6px; color: #b42318; }

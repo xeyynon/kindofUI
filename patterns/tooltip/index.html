@@ -6,6 +6,7 @@
 <script>try{var kt=localStorage.getItem("kui-theme");if(kt==="light"||kt==="dark")document.documentElement.setAttribute("data-theme",kt)}catch(e){}</script>
 <script>window.va=window.va||function(){(window.vaq=window.vaq||[]).push(arguments)};</script>
 <script defer src="/_vercel/insights/script.js"></script>
+<script>addEventListener("load",function(){try{navigator.serviceWorker.register("/sw.js").catch(function(){})}catch(e){}})</script>
 <title>Tooltips &amp; popovers: live demo, when to use it and code | kindofui</title>
 <meta name="description" content="A tooltip is a short label that appears on hover or focus. A popover is a small panel you open on click and can interact with.">
 <link rel="canonical" href="https://kindofui.vercel.app/patterns/tooltip">
@@ -34,7 +35,7 @@ body{margin:0;background:var(--k-bg);color:var(--k-fg);font:400 16px/1.6 Figtree
 .k-page a{color:var(--k-fg);text-underline-offset:3px}
 .k-top nav a{font-size:14px;font-weight:500;text-decoration:none}
 .k-page a:hover{text-decoration:underline}
-.k-page a:focus-visible,.k-btn:focus-visible,.k-code pre:focus-visible{outline:2px solid var(--k-accent);outline-offset:2px}
+.k-page a:focus-visible,.k-btn:focus-visible,.k-code pre:focus-visible,.k-add pre:focus-visible{outline:2px solid var(--k-accent);outline-offset:2px}
 .k-sec{margin:0 0 4px;font-size:14px;color:var(--k-muted)}
 .k-page h1{margin:0 0 12px;font:700 39px/1.12 "Bricolage Grotesque",system-ui,sans-serif;letter-spacing:-.02em;overflow-wrap:anywhere}
 .k-page h2.k-h{margin:40px 0 12px;font:700 25px/1.15 "Bricolage Grotesque",system-ui,sans-serif;letter-spacing:-.01em}
@@ -43,29 +44,62 @@ body{margin:0;background:var(--k-bg);color:var(--k-fg);font:400 16px/1.6 Figtree
 .k-facts{margin:24px 0 0}
 .k-facts div{padding:12px 0;border-bottom:1px solid var(--k-line)}
 .k-facts dt{font-weight:600}
-.k-facts dd{margin:0;color:var(--k-muted)}
-.k-code{margin:0 0 20px}
+.k-facts dd{margin:0;color:var(--k-muted);overflow-wrap:anywhere}
+.k-facts ul{margin:0;padding:0 0 0 20px}
+.k-facts li{margin:2px 0}
+.k-sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.k-code,.k-add{margin:0 0 20px}
 .k-ch{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:8px}
 .k-ch h3{margin:0;font:600 16px/1.4 Figtree,system-ui,sans-serif}
-.k-code pre{margin:0;max-height:360px;overflow:auto;padding:14px;border:1px solid var(--k-line);border-radius:10px;background:var(--k-surface);color:var(--k-fg);font:13px/1.55 "JetBrains Mono",ui-monospace,monospace;tab-size:2}
+.k-code pre,.k-add pre{margin:0;max-height:360px;overflow:auto;padding:14px;border:1px solid var(--k-line);border-radius:10px;background:var(--k-surface);color:var(--k-fg);font:13px/1.55 "JetBrains Mono",ui-monospace,monospace;tab-size:2}
 .k-code pre.k-wrap{white-space:pre-wrap;overflow-wrap:anywhere}
+.k-more summary{display:list-item;padding:10px 0;font-weight:600;cursor:pointer}
+.k-more p{margin:0 0 12px;color:var(--k-muted)}
 .k-btn{min-height:36px;padding:0 12px;border:1px solid var(--k-line);border-radius:10px;background:var(--k-surface);color:var(--k-fg);font:500 14px/1.2 Figtree,system-ui,sans-serif;cursor:pointer}
 .k-btn:hover{border-color:var(--k-field)}
+.k-pick{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin:0 0 20px;padding:0;border:0;min-width:0}
+.k-pick[hidden],[data-k-fw][hidden]{display:none}
+.k-pick legend{float:left;margin-right:4px;padding:0;color:var(--k-muted)}
+.k-pick label{position:relative}
+.k-pick input{position:absolute;opacity:0;width:1px;height:1px}
+.k-pick span{display:inline-flex;align-items:center;min-height:36px;padding:0 14px;border:1px solid var(--k-line);border-radius:10px;background:var(--k-surface);font:500 14px/1.2 Figtree,system-ui,sans-serif;cursor:pointer}
+.k-pick input:checked+span{background:var(--k-fg);border-color:var(--k-fg);color:var(--k-bg)}
+.k-pick input:focus-visible+span{outline:2px solid var(--k-accent);outline-offset:2px}
+[data-k-fw]>p{margin:0 0 20px}
+[data-k-fw]>p code{font:14px/1.5 "JetBrains Mono",ui-monospace,monospace;overflow-wrap:anywhere}
+.k-shot{margin:6px 0 4px}
+.k-shot>a{display:block;width:fit-content;max-width:100%}
+.k-shot>a[hidden]{display:none}
+.k-shot img{display:block;max-width:100%;height:auto;border:1px solid var(--k-line);border-radius:8px;box-sizing:border-box}
+.k-shot figcaption{margin-top:10px}
+.k-shot figcaption p{margin:0 0 4px}
+.k-shot .k-small{font-size:14px}
+.k-shot b{font-weight:600;color:var(--k-fg)}
 .k-links{list-style:none;margin:0;padding:0}
 .k-links li{border-bottom:1px solid var(--k-line);padding:4px 0 10px}
 .k-links span{display:block;font-size:14px;color:var(--k-muted)}
 .k-wide .k-links{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,340px),1fr));gap:0 32px}
+.k-keys dl{margin:0}
+.k-keys dl>div{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2fr);gap:0 20px;padding:8px 0;border-bottom:1px solid var(--k-line)}
+.k-keys dd{margin:0;color:var(--k-muted)}
+.k-keys h3{margin:20px 0 4px;font:600 16px/1.4 Figtree,system-ui,sans-serif}
+.k-keys kbd{display:inline-block;padding:0 7px;border:1px solid var(--k-line);border-radius:6px;background:var(--k-surface);font:500 14px/1.6 Figtree,system-ui,sans-serif;white-space:nowrap}
+.k-keys p{margin:12px 0 0;font-size:14px;color:var(--k-muted)}
 .k-foot{margin-top:48px;font-size:14px;color:var(--k-muted)}
 @media (max-width:640px){.k-page h1{font-size:31px}.k-lead{font-size:16px}}
-@media (pointer:coarse){.k-btn{min-height:44px}}
+@media (max-width:430px){.k-keys dl>div{grid-template-columns:minmax(0,1fr)}}
+@media (pointer:coarse){.k-btn,.k-pick span{min-height:44px}}
+@media (forced-colors:active){.k-pick input:checked+span{forced-color-adjust:none;background:Highlight;color:HighlightText}}
 @media (prefers-reduced-motion:reduce){.k-demo *,.k-demo *::before,.k-demo *::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}}
 </style>
 <style>
 :root { --mono: "JetBrains Mono",ui-monospace,monospace; }
 /* fonts used (all on Google Fonts): JetBrains Mono */
+/* the tag styles of your page do not change this demo */
+.s-tip :where(button, input, label, kbd, b, i, small) { all: revert; }
 /* base styles the site gives every demo (scoped to this demo) */
 .s-tip, .s-tip *, .s-tip *::before, .s-tip *::after { box-sizing: border-box; }
-.s-tip { position: relative; height: 290px; border-bottom: 1px solid transparent; overflow: hidden; font: 15px/1.55 system-ui, sans-serif; color: #1f2430; color-scheme: light; }
+.s-tip { position: relative; height: 290px; border-bottom: 1px solid transparent; overflow: hidden auto; overflow-wrap: break-word; font: 15px/1.55 system-ui, sans-serif; color: #1f2430; color-scheme: light; }
 .s-tip button { font: inherit; cursor: pointer; }
 [hidden] { display: none !important; }
 .s-tip { background: #fff; color: #1f2430; padding: 16px; font-size: 12px; }
@@ -75,21 +109,85 @@ body{margin:0;background:var(--k-bg);color:var(--k-fg);font:400 16px/1.6 Figtree
 .s-tip .ib:hover { background: #f1f3f8; }
 .s-tip .tt { position: absolute; top: calc(100% + 8px); left: 50%; transform: translateX(-50%); background: #111827; color: #fff; font-size: 11px; padding: 4px 8px; border-radius: 5px; white-space: nowrap; opacity: 0; pointer-events: none; transition: opacity .15s; z-index: 3; }
 .s-tip .tt::before { content: ""; position: absolute; top: -4px; left: 50%; margin-left: -4px; border: 4px solid transparent; border-top: 0; border-bottom-color: #111827; }
-.s-tip .tw:hover .tt,.s-tip .tw:focus-within .tt { opacity: 1; }
-.s-tip .tw.esc .tt { opacity: 0; }
+.s-tip .tt::after { content: ""; position: absolute; inset: -8px 0 100%; }
+.s-tip .tw:hover .tt,.s-tip .tw:focus-within .tt { opacity: 1; pointer-events: auto; }
+.s-tip .tw.esc .tt { opacity: 0; pointer-events: none; }
 .s-tip kbd { font: 10px var(--mono); opacity: .7; margin-left: 4px; }
 .s-tip .sh { border: 1px solid #d6dae1; background: #fff; border-radius: 6px; padding: 6px 10px; margin-right: 4px; color: #1f2430; }
-.s-tip .pop { position: absolute; left: 0; top: calc(100% + 10px); width: 220px; background: #fff; border: 1px solid #e3e6ec; border-radius: 10px; box-shadow: 0 14px 30px rgba(0,0,0,.12); padding: 12px; display: grid; gap: 8px; z-index: 2; }
+.s-tip .pop { position: absolute; left: 0; top: calc(100% + 10px); width: 220px; background: #fff; border: 1px solid #e3e6ec; border-radius: 10px; box-shadow: 0 14px 30px rgba(0,0,0,.12); padding: 12px; display: grid; gap: 8px; z-index: 2; overflow-wrap: anywhere; }
 .s-tip .pop input[readonly] { border: 1px solid #e3e6ec; border-radius: 6px; padding: 6px; font: 11px var(--mono); background: #f7f8fa; color: #1f2430; min-width: 0; }
 .s-tip .pop label { display: flex; gap: 6px; align-items: center; font-size: 11px; }
 .s-tip .cp2 { border: 0; background: #3557e0; color: #fff; border-radius: 6px; padding: 7px; font-weight: 600; }
 .s-tip .hint { position: absolute; left: 16px; bottom: 12px; color: #6e6e6e; font-size: 11px; }
 
 </style>
+<style>
+/* One form for every "Try both versions" part. All names start with kp-, so the code of a demo cannot clash with them. */
+.kp-task{margin:0 0 4px;font-weight:500}
+.kp-note{margin:0 0 16px;color:var(--k-muted)}
+.kp-bar{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:12px}
+.kp-bar .kp-again{margin-left:auto}
+.kp-bar [aria-pressed="true"]{border-color:var(--k-fg);background:var(--k-fg);color:var(--k-bg)}
+.kp-st{box-sizing:border-box;max-width:420px;min-height:300px;margin:0 auto;padding:16px;border:1px solid var(--k-line);border-radius:14px;background:var(--k-surface);font-size:15px;line-height:1.5;overflow-wrap:anywhere}
+.kp-st *,.kp-st *::before{box-sizing:border-box}
+.kp-st h3,.kp-st h4,.kp-st p,.kp-st ul{margin:0;padding:0;list-style:none}
+.kp-st h3{font:600 17px/1.4 Figtree,system-ui,sans-serif}
+.kp-st button,.kp-st input,.kp-st textarea{font:inherit;color:inherit}
+.kp-st button{min-height:44px;cursor:pointer}
+.kp-st input,.kp-st textarea{border:1px solid var(--k-field);border-radius:8px;background:var(--k-surface);padding:9px 12px;font-size:16px}
+.kp-st label{display:block;margin-bottom:6px;font-weight:500}
+.kp-st .kp-sub{color:var(--k-muted);font-size:14px}
+.kp-st .kp-go{padding:0 18px;border:0;border-radius:8px;background:var(--k-fg);color:var(--k-surface);font-weight:600}
+.kp-st [role="alert"],.kp-st [role="status"]{min-height:24px;margin-top:12px}
+.kp-st:focus-visible,.kp-st :focus-visible,.kp-why:focus-visible{outline:2px solid var(--k-accent);outline-offset:2px}
+.kp-res{display:grid;grid-template-columns:1fr 1fr;gap:0 24px;margin:16px 0 0}
+.kp-res div{padding:12px 0;border-top:1px solid var(--k-line)}
+.kp-res dt{font-size:14px;color:var(--k-muted)}
+.kp-res dd{margin:0}
+.kp-res b{display:block;font:700 31px/1.2 "Bricolage Grotesque",system-ui,sans-serif;font-variant-numeric:tabular-nums}
+.kp-say{min-height:26px;margin:4px 0 12px}
+.kp-acts{display:flex;flex-wrap:wrap;gap:8px}
+.kp-why{margin-top:16px}
+.kp-why .k-facts{margin:0}
+.k-page .kp-acts [hidden],.k-page .kp-why[hidden]{display:none}
+@media (pointer:coarse){.kp-bar .k-btn,.kp-acts .k-btn{min-height:44px}}
+.kp-ls li{padding:10px 0;border-bottom:1px solid var(--k-line)}
+.kp-row{display:flex;align-items:center;gap:4px}
+.kp-row>div{flex:1;min-width:0}
+.kp-inf{display:grid;place-items:center;width:44px;padding:0;border:0;background:none}
+.kp-ch{padding:0 12px;border:1px solid var(--k-field);border-radius:8px;background:var(--k-surface);font-weight:500}
+.kp-tip{margin-top:8px!important;padding:8px 12px!important;border:1px solid var(--k-field);border-radius:8px;font-size:14px}
+.k-page .kp-tip[hidden]{display:none}
+</style>
+<style>
+/* ---------- Break it: the bar under the open demo, in the look of the State menu (src/js/30-break-it.js) ---------- */
+.brk{display:flex;flex-wrap:wrap;gap:6px 16px;align-items:center;padding:10px 20px;border-bottom:1px solid var(--k-line,var(--line,#d5dae2));background:var(--k-surface,var(--surface,#fff));color:var(--k-muted,var(--muted,#596273));font:400 14px/1.5 system-ui,sans-serif;font-family:var(--body,Figtree,system-ui,sans-serif)}
+.brk .state-menu{flex:1 1 420px;padding:0;border:0;background:none}
+.brk-bar,.brk-set{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+.brk-set[hidden],.brk-set [hidden],.brk-in .state-menu,.brk-two:not(.brk-in) .brk-say{display:none}
+.brk button{min-height:36px;padding:0 12px;border:1px solid var(--k-field,var(--field-line,#6f7888));border-radius:8px;background:var(--k-surface,var(--surface,#fff));color:var(--k-fg,var(--fg,#151821));font:inherit;font-weight:500;cursor:pointer}
+.brk button[aria-pressed="true"]{border-color:var(--k-fg,var(--fg,#151821));background:var(--k-fg,var(--fg,#151821));color:var(--k-surface,var(--surface,#fff))}
+.brk .brk-reset{padding:0 4px;border-color:transparent;text-decoration:underline;text-underline-offset:3px}
+.brk .brk-reset[aria-disabled="true"]{color:var(--k-muted,var(--muted,#596273));text-decoration:none;cursor:default}
+.brk button:focus-visible{outline:2px solid var(--k-accent,var(--accent,#3557e0));outline-offset:2px}
+.brk-say{flex:1 1 300px;min-width:0;margin:0;font:inherit;overflow-wrap:anywhere}
+.brk-in .brk-bar{flex:1 1 100%}
+.brk-in .brk-say{min-height:42px;color:var(--k-fg,var(--fg,#151821))}
+.brk-away{display:none!important}
+.brk-box{position:relative;border-bottom:1px solid var(--k-line,var(--line,#d5dae2))}
+.brk-frame{position:absolute;top:0;left:0;display:block;width:100%;height:290px;margin:0 auto;border:0;visibility:hidden;background:#fff;color-scheme:light}
+.brk-frame.brk-on{position:static;visibility:visible}
+.brk-frame.brk-off{pointer-events:none}
+@media (pointer:coarse){.brk button{min-height:44px}}
+@media (forced-colors:active){.brk button[aria-pressed="true"]{forced-color-adjust:none;background:Highlight;color:HighlightText}}
+/* ---------- The focus ring of a demo that scrolls can be seen: inside the frame, or around a row in it (src/js/31-scroll-keys.js) ---------- */
+[data-roll]:focus-visible{outline:2px solid var(--ring,#3557e0);outline-offset:2px}
+.stage[data-roll]:focus-visible{outline-offset:-3px}
+</style>
 </head>
 <body>
 <div class="k-page">
-<header class="k-top"><a class="k-brand" href="/">kindofui</a><nav aria-label="Site"><a href="/patterns/">All patterns</a><a href="https://github.com/xeyynon/kindofUI">GitHub</a></nav></header>
+<header class="k-top"><a class="k-brand" href="/">kindofui</a><nav aria-label="Site"><a href="/patterns/">All patterns</a><a href="/guides/">Guides</a><a href="https://github.com/xeyynon/kindofUI">GitHub</a></nav></header>
 <main>
 <p class="k-sec">Components and UX patterns</p>
 <h1>Tooltips &amp; popovers</h1>
@@ -106,19 +204,51 @@ body{margin:0;background:var(--k-bg);color:var(--k-fg);font:400 16px/1.6 Figtree
   </div>
 
 </div>
+<section class="kp" data-pair aria-labelledby="k-try">
+<h2 class="k-h" id="k-try">Try both versions</h2>
+<p class="kp-task">Choose the cheapest delivery that arrives by Friday.</p>
+<p class="kp-note">Do the task in version A and in version B. The page counts the info boxes that you open first.</p>
+<div id="kp-box"></div>
+</section>
 <dl class="k-facts">
 <div><dt>Good for</dt><dd>Labels for icon buttons and short hints.</dd></div>
 <div><dt>Watch out</dt><dd>Essential info, or touch-only screens.</dd></div>
+<div><dt>Use something else when</dt><dd><ul><li>People need the text to complete the task: <a href="/patterns/labels">Label placement</a></li><li>The button opens a list of actions: <a href="/patterns/dropdown">Dropdown menu</a></li></ul></dd></div>
+<div><dt>Compared side by side</dt><dd><a href="/guides/tooltip-or-a-show-more-part">Tooltip or a &quot;show more&quot; part?</a>, <a href="/guides/product-tour-or-tooltip">Product tour or tooltip?</a></dd></div>
+<div><dt>Make it work for everyone</dt><dd><ul><li>Let people move the pointer onto the tooltip, and keep it open there. WCAG 2.2, Content on Hover or Focus (1.4.13). The demo does this.</li><li>Give an icon button its own name too. Do not use the tooltip as its only name. WCAG 2.2, Name, Role, Value (4.1.2). The demo does this.</li></ul></dd></div>
 <div><dt>Seen in</dt><dd>Figma toolbar, Google Docs, Notion share menu.</dd></div>
+<div><dt>Source</dt><dd>Expert advice, <a href="https://www.nngroup.com/articles/tooltip-guidelines/#:~:text=use%20tooltips%20for%20information%20that%20is%20vital%20to%20task%20completion">Nielsen Norman Group, Tooltip Guidelines</a>: “Don’t use tooltips for information that is vital to task completion.” It backs this warning: “Essential info”. Quote found on 24 Dec 2026.</dd></div>
 <div><dt>Browser support</dt><dd>Works in all major browsers (Baseline Widely available). Browsers support every web feature that the site found in this code.</dd></div>
 </dl>
+<section class="k-keys" aria-labelledby="k-keys">
+<h2 class="k-h" id="k-keys">Keys, tested</h2>
+<h3>Tooltip</h3>
+<dl>
+<div><dt><kbd>Tab</kbd> to the button</dt><dd>Shows the tooltip. (W3C: optional)</dd></div>
+<div><dt><kbd>Escape</kbd></dt><dd>Hides the tooltip. The focus stays on the button.</dd></div>
+</dl>
+<h3>Popover</h3>
+<dl>
+<div><dt><kbd>Enter</kbd> or <kbd>Space</kbd> on the button</dt><dd>Shows the content. The same key hides it again.</dd></div>
+<div><dt><kbd>Tab</kbd></dt><dd>Goes to each link or control in the open part. (W3C: optional)</dd></div>
+<div><dt><kbd>Escape</kbd></dt><dd>Hides the open part. The focus goes back to the button. (W3C: optional)</dd></div>
+</dl>
+<p>Real key presses in Chromium 158 on Windows, 25 December 2026. Not tested: other browsers and screen readers. W3C guide: <a href="https://www.w3.org/WAI/ARIA/apg/patterns/tooltip/">Tooltip</a>, <a href="https://www.w3.org/WAI/ARIA/apg/patterns/disclosure/">Disclosure</a>.</p>
+</section>
 <h2 class="k-h">Prompt for an AI assistant</h2>
 <div class="k-code"><div class="k-ch"><h3>Prompt</h3><button type="button" class="k-btn" data-k-copy aria-label="Copy Prompt">Copy</button></div><pre tabindex="0" role="region" aria-label="Prompt" class="k-wrap"><code>Build this UI pattern for my app: Tooltips &amp; popovers.
 
 What it is: A tooltip is a short label that appears on hover or focus. A popover is a small panel you open on click and can interact with.
 Good for: Labels for icon buttons and short hints.
 Watch out: Essential info, or touch-only screens.
+Use something else when:
+- People need the text to complete the task: Label placement
+- The button opens a list of actions: Dropdown menu
+Make it work for everyone:
+- Let people move the pointer onto the tooltip, and keep it open there. WCAG 2.2, Content on Hover or Focus (1.4.13). The demo does this.
+- Give an icon button its own name too. Do not use the tooltip as its only name. WCAG 2.2, Name, Role, Value (4.1.2). The demo does this.
 Seen in: Figma toolbar, Google Docs, Notion share menu
+Source: Expert advice, Nielsen Norman Group, &quot;Tooltip Guidelines&quot;: &quot;Don’t use tooltips for information that is vital to task completion.&quot; It backs this warning: &quot;Essential info&quot;. https://www.nngroup.com/articles/tooltip-guidelines/ (quote found on 24 Dec 2026)
 Browser support: Works in all major browsers (Baseline Widely available). Browsers support every web feature that the site found in this code.
 
 Requirements:
@@ -130,8 +260,18 @@ Requirements:
 6. Use realistic content instead of lorem ipsum. Do not add features that I did not ask for.
 7. Target browsers: use web features that are Baseline Widely available. If you use newer ones (see Browser support), add a fallback.
 
-Use the kindofui reference code below for the look and behaviour. Adapt it to my project. Do not paste it as is.</code></pre></div>
+Use the kindofui reference code below for the look and behaviour. Adapt it to my project. Do not paste it as is.
+
+Must do with the keyboard:
+- Tooltip, Tab to the button: Shows the tooltip. (W3C: optional)
+- Tooltip, Escape: Hides the tooltip. The focus stays on the button.
+- Popover, Enter or Space on the button: Shows the content. The same key hides it again.
+- Popover, Tab: Goes to each link or control in the open part. (W3C: optional)
+- Popover, Escape: Hides the open part. The focus goes back to the button. (W3C: optional)
+Real key presses in Chromium 158 on Windows, 25 December 2026. Not tested: other browsers and screen readers.</code></pre></div>
 <h2 class="k-h">Code</h2>
+<fieldset class="k-pick" id="k-pick" hidden><legend>Code for</legend><label><input type="radio" name="k-fw" value="HTML" checked><span>HTML</span></label><label><input type="radio" name="k-fw" value="React"><span>React</span></label><label><input type="radio" name="k-fw" value="Vue"><span>Vue</span></label></fieldset>
+<div data-k-fw="HTML">
 <div class="k-code"><div class="k-ch"><h3>HTML</h3><button type="button" class="k-btn" data-k-copy aria-label="Copy HTML">Copy</button></div><pre tabindex="0" role="region" aria-label="HTML"><code>&lt;div class=&quot;stage s-tip&quot;&gt;
     &lt;div class=&quot;row&quot;&gt;
       &lt;span class=&quot;pw&quot;&gt;&lt;button class=&quot;sh&quot; id=&quot;pop-b&quot; aria-expanded=&quot;true&quot;&gt;Share ▾&lt;/button&gt;&lt;div class=&quot;pop&quot; id=&quot;pop&quot;&gt;&lt;b&gt;Share &quot;Q4 plan&quot;&lt;/b&gt;&lt;input id=&quot;pop-l&quot; value=&quot;docs.example.com/q4&quot; readonly=&quot;&quot; aria-label=&quot;Share link&quot;&gt;&lt;label for=&quot;pop-c&quot;&gt;&lt;input type=&quot;checkbox&quot; checked=&quot;&quot; id=&quot;pop-c&quot;&gt; Anyone with the link can view&lt;/label&gt;&lt;button class=&quot;cp2&quot;&gt;Copy link&lt;/button&gt;&lt;/div&gt;&lt;/span&gt;
@@ -143,9 +283,11 @@ Use the kindofui reference code below for the look and behaviour. Adapt it to my
   &lt;/div&gt;</code></pre></div>
 <div class="k-code"><div class="k-ch"><h3>CSS</h3><button type="button" class="k-btn" data-k-copy aria-label="Copy CSS">Copy</button></div><pre tabindex="0" role="region" aria-label="CSS"><code>:root { --mono: &quot;JetBrains Mono&quot;,ui-monospace,monospace; }
 /* fonts used (all on Google Fonts): JetBrains Mono */
+/* the tag styles of your page do not change this demo */
+.s-tip :where(button, input, label, kbd, b, i, small) { all: revert; }
 /* base styles the site gives every demo (scoped to this demo) */
 .s-tip, .s-tip *, .s-tip *::before, .s-tip *::after { box-sizing: border-box; }
-.s-tip { position: relative; height: 290px; border-bottom: 1px solid transparent; overflow: hidden; font: 15px/1.55 system-ui, sans-serif; color: #1f2430; color-scheme: light; }
+.s-tip { position: relative; height: 290px; border-bottom: 1px solid transparent; overflow: hidden auto; overflow-wrap: break-word; font: 15px/1.55 system-ui, sans-serif; color: #1f2430; color-scheme: light; }
 .s-tip button { font: inherit; cursor: pointer; }
 [hidden] { display: none !important; }
 .s-tip { background: #fff; color: #1f2430; padding: 16px; font-size: 12px; }
@@ -155,17 +297,26 @@ Use the kindofui reference code below for the look and behaviour. Adapt it to my
 .s-tip .ib:hover { background: #f1f3f8; }
 .s-tip .tt { position: absolute; top: calc(100% + 8px); left: 50%; transform: translateX(-50%); background: #111827; color: #fff; font-size: 11px; padding: 4px 8px; border-radius: 5px; white-space: nowrap; opacity: 0; pointer-events: none; transition: opacity .15s; z-index: 3; }
 .s-tip .tt::before { content: &quot;&quot;; position: absolute; top: -4px; left: 50%; margin-left: -4px; border: 4px solid transparent; border-top: 0; border-bottom-color: #111827; }
-.s-tip .tw:hover .tt,.s-tip .tw:focus-within .tt { opacity: 1; }
-.s-tip .tw.esc .tt { opacity: 0; }
+.s-tip .tt::after { content: &quot;&quot;; position: absolute; inset: -8px 0 100%; }
+.s-tip .tw:hover .tt,.s-tip .tw:focus-within .tt { opacity: 1; pointer-events: auto; }
+.s-tip .tw.esc .tt { opacity: 0; pointer-events: none; }
 .s-tip kbd { font: 10px var(--mono); opacity: .7; margin-left: 4px; }
 .s-tip .sh { border: 1px solid #d6dae1; background: #fff; border-radius: 6px; padding: 6px 10px; margin-right: 4px; color: #1f2430; }
-.s-tip .pop { position: absolute; left: 0; top: calc(100% + 10px); width: 220px; background: #fff; border: 1px solid #e3e6ec; border-radius: 10px; box-shadow: 0 14px 30px rgba(0,0,0,.12); padding: 12px; display: grid; gap: 8px; z-index: 2; }
+.s-tip .pop { position: absolute; left: 0; top: calc(100% + 10px); width: 220px; background: #fff; border: 1px solid #e3e6ec; border-radius: 10px; box-shadow: 0 14px 30px rgba(0,0,0,.12); padding: 12px; display: grid; gap: 8px; z-index: 2; overflow-wrap: anywhere; }
 .s-tip .pop input[readonly] { border: 1px solid #e3e6ec; border-radius: 6px; padding: 6px; font: 11px var(--mono); background: #f7f8fa; color: #1f2430; min-width: 0; }
 .s-tip .pop label { display: flex; gap: 6px; align-items: center; font-size: 11px; }
 .s-tip .cp2 { border: 0; background: #3557e0; color: #fff; border-radius: 6px; padding: 7px; font-weight: 600; }
 .s-tip .hint { position: absolute; left: 16px; bottom: 12px; color: #6e6e6e; font-size: 11px; }</code></pre></div>
-<div class="k-code"><div class="k-ch"><h3>JavaScript</h3><button type="button" class="k-btn" data-k-copy aria-label="Copy JavaScript">Copy</button></div><pre tabindex="0" role="region" aria-label="JavaScript"><code>(() =&gt; {
-  const $ = (s, r = document) =&gt; r.querySelector(s), $$ = (s, r = document) =&gt; [...r.querySelectorAll(s)];
+<div class="k-code"><div class="k-ch"><h3>JavaScript</h3><button type="button" class="k-btn" data-k-copy aria-label="Copy JavaScript">Copy</button></div><pre tabindex="0" role="region" aria-label="JavaScript"><code>document.querySelectorAll('.s-tip:not([data-started])').forEach(demo =&gt; {
+  // An id can be on a page only one time. The second copy gets &quot;-copy2&quot; after each id, the third &quot;-copy3&quot;.
+  let copy = 1; while (document.querySelector(`.s-tip[data-started=&quot;${copy}&quot;]`)) copy++;
+  demo.dataset.started = copy;
+  const end = copy &gt; 1 ? '-copy' + copy : '';
+  const own = id =&gt; id.endsWith(end) ? id : id + end;
+  demo.querySelectorAll('[id], [for], [aria-describedby]').forEach(el =&gt; {
+    for (const name of ['id', 'for', 'aria-describedby']) if (el.hasAttribute(name)) el.setAttribute(name, el.getAttribute(name).split(' ').map(own).join(' '));
+  });
+  const $ = (s, r = demo) =&gt; r.querySelector(s.replace(/#[\w-]+/g, own)), $$ = (s, r = demo) =&gt; [...r.querySelectorAll(s.replace(/#[\w-]+/g, own))];
 
   const on = (sel, ev, fn) =&gt; { const el = $(sel); if (el) el.addEventListener(ev, fn); return el; };
 
@@ -173,7 +324,7 @@ Use the kindofui reference code below for the look and behaviour. Adapt it to my
   on('#pop-b', 'click', e =&gt; { const p = $('#pop'); p.hidden = !p.hidden; e.currentTarget.setAttribute('aria-expanded', !p.hidden); });
 
   // Escape hides an open tooltip (focus stays) and closes the popover (focus goes back to its button)
-  (() =&gt; { const s = $('.s-tip'); if (!s) return; const tips = $$('.tw', s), pop = $('#pop'), b = $('#pop-b');
+  (() =&gt; { const s = demo; const tips = $$('.tw', s), pop = $('#pop'), b = $('#pop-b');
     document.addEventListener('keydown', e =&gt; { if (e.key !== 'Escape') return; const t = tips.filter(x =&gt; x.matches(':hover,:focus-within') &amp;&amp; !x.classList.contains('esc'));
       if (t.length) t.forEach(x =&gt; x.classList.add('esc')); else if (!pop.hidden &amp;&amp; pop.parentNode.contains(document.activeElement)) { pop.hidden = true; b.setAttribute('aria-expanded', 'false'); b.focus(); } else return;
       e.preventDefault(); e.stopPropagation(); }, true);
@@ -181,7 +332,143 @@ Use the kindofui reference code below for the look and behaviour. Adapt it to my
   })();
 
   on('.s-tip .cp2', 'click', e =&gt; { const t = e.currentTarget; try { navigator.clipboard &amp;&amp; navigator.clipboard.writeText('https://docs.example.com/q4').catch(() =&gt; {}); } catch (_) {} t.textContent = 'Link copied ✓'; setTimeout(() =&gt; t.textContent = 'Copy link', 1500); });
-})();</code></pre></div>
+});</code></pre></div>
+</div>
+<div data-k-fw="React" hidden>
+<div class="k-code"><div class="k-ch"><h3>Install</h3><button type="button" class="k-btn" data-k-copy aria-label="Copy Install">Copy</button></div><pre tabindex="0" role="region" aria-label="Install" class="k-wrap"><code>npx shadcn add https://kindofui.vercel.app/r/react-tooltip.json</code></pre></div>
+<p>Run the command in the folder of your project. It adds two files to src/kindofui/react: tooltip.tsx and tooltip.css.</p>
+<div class="k-code"><div class="k-ch"><h3>Example</h3><button type="button" class="k-btn" data-k-copy aria-label="Copy Example">Copy</button></div><pre tabindex="0" role="region" aria-label="Example"><code>import { useState } from 'react';
+import { Popover, Tooltip } from './kindofui/react/tooltip';
+
+export default function App() {
+  const [anyone, setAnyone] = useState(true);
+
+  return (
+    &lt;div&gt;
+      &lt;Popover label=&quot;Share ▾&quot;&gt;
+        &lt;b&gt;Share &quot;Q4 plan&quot;&lt;/b&gt;
+        &lt;input value=&quot;docs.example.com/q4&quot; readOnly aria-label=&quot;Share link&quot; /&gt;
+        &lt;label&gt;&lt;input type=&quot;checkbox&quot; checked={anyone} onChange={e =&gt; setAnyone(e.target.checked)} /&gt; Anyone with the link can view&lt;/label&gt;
+      &lt;/Popover&gt;{' '}
+      &lt;Tooltip text=&quot;Bold&quot; keys=&quot;Ctrl B&quot;&gt;&lt;button type=&quot;button&quot; aria-label=&quot;Bold&quot;&gt;&lt;b&gt;B&lt;/b&gt;&lt;/button&gt;&lt;/Tooltip&gt;{' '}
+      &lt;Tooltip text=&quot;Italic&quot; keys=&quot;Ctrl I&quot;&gt;&lt;button type=&quot;button&quot; aria-label=&quot;Italic&quot;&gt;&lt;i&gt;I&lt;/i&gt;&lt;/button&gt;&lt;/Tooltip&gt;{' '}
+      &lt;Tooltip text=&quot;Insert link&quot; keys=&quot;Ctrl K&quot;&gt;&lt;button type=&quot;button&quot;&gt;Link&lt;/button&gt;&lt;/Tooltip&gt;
+    &lt;/div&gt;
+  );
+}</code></pre></div>
+<div class="k-code"><div class="k-ch"><h3>tooltip.tsx</h3><button type="button" class="k-btn" data-k-copy aria-label="Copy tooltip.tsx">Copy</button></div><pre tabindex="0" role="region" aria-label="tooltip.tsx"><code>// Tooltips &amp; popovers, from kindofui: https://kindofui.vercel.app/patterns/tooltip
+// SPDX-License-Identifier: MIT-0
+'use client';
+import { cloneElement, useEffect, useId, useRef, useState } from 'react';
+import type { ReactElement, ReactNode } from 'react';
+import './tooltip.css';
+
+export type TooltipProps = {
+  text: ReactNode;
+  /** A keyboard shortcut to show after the text. */
+  keys?: string;
+  /** One control that can get the focus, such as a button or a link. */
+  children: ReactElement&lt;{ 'aria-describedby'?: string }&gt;;
+};
+
+/** Shows a short text when the pointer or the focus is on the control. Escape hides it. */
+export function Tooltip({ text, keys, children }: TooltipProps) {
+  const id = useId();
+  const [near, setNear] = useState(false);
+  const [hidden, setHidden] = useState(false);
+
+  // Escape also works when only the pointer is there, so the page listens while the tooltip shows.
+  useEffect(() =&gt; {
+    if (!near || hidden) return;
+    const onKey = (e: KeyboardEvent) =&gt; {
+      if (e.key !== 'Escape') return;
+      e.preventDefault();
+      e.stopPropagation();   // a dialog around it stays open
+      setHidden(true);
+    };
+    document.addEventListener('keydown', onKey, true);
+    return () =&gt; document.removeEventListener('keydown', onKey, true);
+  }, [near, hidden]);
+
+  const come = () =&gt; setNear(true);
+  const go = () =&gt; { setNear(false); setHidden(false); };
+
+  return (
+    &lt;span className=&quot;kui-tooltip&quot;&gt;
+      &lt;span className={hidden ? 'tw esc' : 'tw'} onMouseEnter={come} onMouseLeave={go} onFocus={come} onBlur={go}&gt;
+        {cloneElement(children, { 'aria-describedby': id })}
+        &lt;span role=&quot;tooltip&quot; id={id} className=&quot;tt&quot;&gt;{text}{keys &amp;&amp; &lt;&gt; &lt;kbd&gt;{keys}&lt;/kbd&gt;&lt;/&gt;}&lt;/span&gt;
+      &lt;/span&gt;
+    &lt;/span&gt;
+  );
+}
+
+export type PopoverProps = {
+  /** What the button shows. */
+  label: ReactNode;
+  children: ReactNode;
+  open?: boolean;
+  defaultOpen?: boolean;
+  onOpenChange?: (open: boolean) =&gt; void;
+};
+
+/** A button that shows a small panel with controls. Escape closes it, and the focus goes back to the button. */
+export function Popover({ label, children, open, defaultOpen = false, onOpenChange }: PopoverProps) {
+  const id = useId();
+  const [own, setOwn] = useState(defaultOpen);
+  const button = useRef&lt;HTMLButtonElement&gt;(null);
+  const now = open ?? own;
+
+  const set = (next: boolean) =&gt; {
+    if (open === undefined) setOwn(next);
+    onOpenChange?.(next);
+  };
+
+  return (
+    &lt;span className=&quot;kui-tooltip&quot;&gt;
+      &lt;span className=&quot;pw&quot; onKeyDown={e =&gt; {
+        if (e.key !== 'Escape' || !now) return;
+        e.stopPropagation();
+        set(false);
+        button.current?.focus();
+      }}&gt;
+        &lt;button ref={button} type=&quot;button&quot; className=&quot;sh&quot; aria-expanded={now} aria-controls={id} onClick={() =&gt; set(!now)}&gt;{label}&lt;/button&gt;
+        &lt;div className=&quot;pop&quot; id={id} hidden={!now}&gt;{children}&lt;/div&gt;
+      &lt;/span&gt;
+    &lt;/span&gt;
+  );
+}</code></pre></div>
+<div class="k-code"><div class="k-ch"><h3>tooltip.css</h3><button type="button" class="k-btn" data-k-copy aria-label="Copy tooltip.css">Copy</button></div><pre tabindex="0" role="region" aria-label="tooltip.css"><code>/* Tooltips &amp; popovers, from kindofui: https://kindofui.vercel.app/patterns/tooltip
+   SPDX-License-Identifier: MIT-0 */
+.kui-tooltip { --mono: &quot;JetBrains Mono&quot;,ui-monospace,monospace; overflow-wrap: break-word; }
+/* fonts used (all on Google Fonts): JetBrains Mono */
+.kui-tooltip, .kui-tooltip *, .kui-tooltip *::before, .kui-tooltip *::after { box-sizing: border-box; }
+.kui-tooltip [hidden] { display: none !important; }
+.kui-tooltip .tw, .kui-tooltip .pw { position: relative; display: inline-block; }
+.kui-tooltip .tt { position: absolute; top: calc(100% + 8px); left: 50%; transform: translateX(-50%); background: #111827; color: #fff; padding: 4px 8px; border-radius: 5px; white-space: nowrap; opacity: 0; pointer-events: none; transition: opacity .15s; z-index: 3; font: 11px/1.55 system-ui, sans-serif; }
+.kui-tooltip .tt::before { content: &quot;&quot;; position: absolute; top: -4px; left: 50%; margin-left: -4px; border: 4px solid transparent; border-top: 0; border-bottom-color: #111827; }
+.kui-tooltip .tt::after { content: &quot;&quot;; position: absolute; inset: -8px 0 100%; }
+.kui-tooltip .tw:hover .tt, .kui-tooltip .tw:focus-within .tt { opacity: 1; pointer-events: auto; }
+.kui-tooltip .tw.esc .tt { opacity: 0; pointer-events: none; }
+.kui-tooltip kbd { font: 10px var(--mono); opacity: .7; margin-left: 4px; }
+.kui-tooltip .sh { border: 1px solid #d6dae1; background: #fff; border-radius: 6px; padding: 6px 10px; margin-right: 4px; color: #1f2430; font: 12px/1.55 system-ui, sans-serif; cursor: pointer; }
+.kui-tooltip .pop { position: absolute; left: 0; top: calc(100% + 10px); width: 220px; background: #fff; border: 1px solid #e3e6ec; border-radius: 10px; box-shadow: 0 14px 30px rgba(0,0,0,.12); padding: 12px; display: grid; gap: 8px; z-index: 2; overflow-wrap: anywhere; font: 12px/1.55 system-ui, sans-serif; color: #1f2430; }
+.kui-tooltip .pop input[readonly] { border: 1px solid #e3e6ec; border-radius: 6px; padding: 6px; font: 11px var(--mono); background: #f7f8fa; color: #1f2430; min-width: 0; }
+.kui-tooltip .pop label { display: flex; gap: 6px; align-items: center; font-size: 11px; }</code></pre></div>
+<p>This is a React 19 component with TypeScript types. It uses only React and plain CSS. The files are yours, so you can change them.</p>
+</div>
+<div data-k-fw="Vue" hidden>
+<div class="k-code"><div class="k-ch"><h3>Install</h3><button type="button" class="k-btn" data-k-copy aria-label="Copy Install">Copy</button></div><pre tabindex="0" role="region" aria-label="Install" class="k-wrap"><code>npx shadcn add https://kindofui.vercel.app/r/tooltip.json</code></pre></div>
+<p>Run the command in the folder of your project. It adds one file: <code>src/kindofui/tooltip.js</code>. <a href="/parts/tooltip.js" download>Or download the file.</a></p>
+<div class="k-code"><div class="k-ch"><h3>Use in Vue</h3><button type="button" class="k-btn" data-k-copy aria-label="Copy Use in Vue">Copy</button></div><pre tabindex="0" role="region" aria-label="Use in Vue" class="k-wrap"><code>&lt;script setup&gt;
+import './kindofui/tooltip.js';
+&lt;/script&gt;
+
+&lt;template&gt;
+  &lt;component is=&quot;kui-tooltip&quot; /&gt;
+&lt;/template&gt;</code></pre></div>
+<p>This is a custom element: one file that makes a new HTML tag. The text and data are fixed until you edit the file. The CSS of your page does not style the parts inside it. A value that a person enters does not go out with your form.</p>
+</div>
 <h2 class="k-h">More in Components and UX patterns</h2>
 <ul class="k-links">
 <li><a href="/patterns/pulltorefresh">Pull to refresh</a><span>People drag a list down past the top and release it to load new items. A spinner appears while the list loads.</span></li>
@@ -195,8 +482,16 @@ Use the kindofui reference code below for the look and behaviour. Adapt it to my
 <div id="k-say" role="status" style="position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)"></div>
 </div>
 <script>
-(() => {
-  const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
+document.querySelectorAll('.s-tip:not([data-started])').forEach(demo => {
+  // An id can be on a page only one time. The second copy gets "-copy2" after each id, the third "-copy3".
+  let copy = 1; while (document.querySelector(`.s-tip[data-started="${copy}"]`)) copy++;
+  demo.dataset.started = copy;
+  const end = copy > 1 ? '-copy' + copy : '';
+  const own = id => id.endsWith(end) ? id : id + end;
+  demo.querySelectorAll('[id], [for], [aria-describedby]').forEach(el => {
+    for (const name of ['id', 'for', 'aria-describedby']) if (el.hasAttribute(name)) el.setAttribute(name, el.getAttribute(name).split(' ').map(own).join(' '));
+  });
+  const $ = (s, r = demo) => r.querySelector(s.replace(/#[\w-]+/g, own)), $$ = (s, r = demo) => [...r.querySelectorAll(s.replace(/#[\w-]+/g, own))];
 
   const on = (sel, ev, fn) => { const el = $(sel); if (el) el.addEventListener(ev, fn); return el; };
 
@@ -204,7 +499,7 @@ Use the kindofui reference code below for the look and behaviour. Adapt it to my
   on('#pop-b', 'click', e => { const p = $('#pop'); p.hidden = !p.hidden; e.currentTarget.setAttribute('aria-expanded', !p.hidden); });
 
   // Escape hides an open tooltip (focus stays) and closes the popover (focus goes back to its button)
-  (() => { const s = $('.s-tip'); if (!s) return; const tips = $$('.tw', s), pop = $('#pop'), b = $('#pop-b');
+  (() => { const s = demo; const tips = $$('.tw', s), pop = $('#pop'), b = $('#pop-b');
     document.addEventListener('keydown', e => { if (e.key !== 'Escape') return; const t = tips.filter(x => x.matches(':hover,:focus-within') && !x.classList.contains('esc'));
       if (t.length) t.forEach(x => x.classList.add('esc')); else if (!pop.hidden && pop.parentNode.contains(document.activeElement)) { pop.hidden = true; b.setAttribute('aria-expanded', 'false'); b.focus(); } else return;
       e.preventDefault(); e.stopPropagation(); }, true);
@@ -212,17 +507,133 @@ Use the kindofui reference code below for the look and behaviour. Adapt it to my
   })();
 
   on('.s-tip .cp2', 'click', e => { const t = e.currentTarget; try { navigator.clipboard && navigator.clipboard.writeText('https://docs.example.com/q4').catch(() => {}); } catch (_) {} t.textContent = 'Link copied ✓'; setTimeout(() => t.textContent = 'Copy link', 1500); });
+});
+</script>
+<script>
+(() => {
+/* ---------- Break it, the button: only the open card and the pattern page have it. The first press loads the tool (src/break/break-it.js) ---------- */
+/* stands under the demo, in one bar with the State menu. code() gives the html, css and js that visitors copy. Returns a switch: true puts the bar in, false takes it out */
+function breakBar(stage, id, code) {
+  if (/^(kinetic|genz)$/.test(id)) return () => {};   /* a moving band of words and a collage: nothing to press, and their words run over the edges on purpose */
+  const root = document.createElement('div'); root.className = 'brk'; root.innerHTML = '<div class="brk-bar"><button type="button" class="brk-open" aria-expanded="false">Break it</button></div><p class="brk-say" role="status">Put this demo under stress. The result is measured here, in your browser.</p>';
+  const open = root.querySelector('button'), line = root.querySelector('p'); let tool = null, menu = null;
+  const load = () => window.kuiBreakIt ? 0 : new Promise((ok, no) => { const s = document.createElement('script'); s.src = '/patterns/break-it.js'; s.onload = ok; s.onerror = () => { s.remove(); no(); }; document.head.append(s); });
+  open.addEventListener('click', async () => { if (!tool) { try { await load(); } catch (_) { root.classList.remove('brk-two'); line.textContent = 'This tool did not load. Check the network, then press the button again.'; return; } root.classList.toggle('brk-two', !!menu); tool = tool || window.kuiBreakIt(stage, id, code, root); } tool(open.ariaExpanded !== 'true'); });
+  return on => { if (!on) { if (tool) tool(false); if (menu) stage.after(menu); root.remove(); return; }
+    menu = stage.parentNode.querySelector('.state-menu'); stage.after(root); if (!menu) return; root.prepend(menu); root.classList.add('brk-two');
+    /* "Long text" is in this bar, where it works together with the other stresses. The State menu keeps it in the code and in the prompt */
+    const o = [...menu.querySelectorAll('option')].find(x => x.textContent === 'Long text'); if (o) o.remove(); };
+}
+const st = document.querySelector('.k-demo .stage'), c = n => { const p = document.querySelector('[data-k-fw="HTML"] pre[aria-label="' + n + '"]'); return p ? p.textContent : ''; };
+breakBar(st, 'tooltip', () => ({ html: c('HTML'), css: c('CSS'), js: c('JavaScript') }))(true);
+/* ---------- A demo that scrolls and holds nothing to focus: its frame takes the focus, so the arrow keys scroll it in every browser ---------- */
+/* Also on the pattern pages. Only while it scrolls. Copied code does not have it. A card is measured when it comes near the screen, not when the page loads */
+function rollKeys(stages) {
+  const FOC = 'a[href],button,input,select,textarea,summary,[tabindex],[contenteditable=true]', mine = new WeakMap();
+  const rolls = e => { const h = e.scrollHeight > e.clientHeight + 1, w = e.scrollWidth > e.clientWidth + 1; if ((!h && !w) || !e.clientWidth) return false; const c = e.ownerDocument.defaultView.getComputedStyle(e); return (h && /auto|scroll/.test(c.overflowY)) || (w && /auto|scroll/.test(c.overflowX)); };
+  const holds = e => [...e.querySelectorAll(FOC)].some(x => !mine.has(x) && x.tabIndex >= 0 && !x.disabled && x.checkVisibility({ visibilityProperty: true }));
+  function check(st) {
+    /* the keys of a list box or a menu come from its own control */
+    const all = [st, ...st.querySelectorAll('*')], on = all.filter(e => rolls(e) && (mine.has(e) || !e.matches('[tabindex="0"],input,select,textarea,[role=listbox],[role=menu]')) && !e.closest('[aria-hidden=true],[inert]') && !holds(e));
+    for (const e of all) {
+      if (on.includes(e)) { const add = mine.get(e) || {}; mine.set(e, add);
+        if (!e.hasAttribute('role') && /^(DIV|SPAN|PRE|FIGURE)$/.test(e.tagName)) add.role = 'group';
+        if (!e.hasAttribute('aria-label') && !e.hasAttribute('aria-labelledby')) add['aria-label'] = e === st ? 'Demo, scrolls' : 'Part of the demo, scrolls';
+        Object.assign(add, { tabindex: '0', 'data-roll': '' }); for (const k in add) if (e.getAttribute(k) !== add[k]) e.setAttribute(k, add[k]);
+      } else if (mine.has(e) && e !== e.ownerDocument.activeElement) { for (const k in mine.get(e)) e.removeAttribute(k); mine.delete(e); }
+    }
+  }
+  const wait = new Set(), soon = st => { if (!st || wait.has(st)) return; wait.add(st); setTimeout(() => { wait.delete(st); check(st); }, 300); };
+  const size = new ResizeObserver(es => es.forEach(x => soon(x.target)));
+  const words = new MutationObserver(ms => ms.forEach(m => soon((m.target.closest ? m.target : m.target.parentElement).closest('.stage'))));
+  const near = new IntersectionObserver(es => es.forEach(x => { if (!x.isIntersecting) return; near.unobserve(x.target); check(x.target); size.observe(x.target); words.observe(x.target, { childList: true, subtree: true, attributes: true, attributeFilter: ['hidden', 'data-state'] }); }), { rootMargin: '200px 0px' });
+  stages.forEach(st => near.observe(st));
+  return check;
+}
+window.kuiRolls = rollKeys([st]);
+})();
+</script>
+<script>
+(() => {
+/* Count: the info boxes that you open before you choose the right delivery. */
+const PAIR = { flip: true,
+  task: 'Choose the cheapest delivery that arrives by Friday.',
+  count: 'The page counts the info boxes that you open first.', unit: ['info box opened', 'info boxes opened'],
+  bad: 'puts the delivery day in an info box.', good: 'shows the delivery day in the list.',
+  why: 'People need the day to choose. With info boxes they open each one and must remember what it said.',
+  fine: 'The box holds an extra detail, such as what a rare word means.',
+  same: 'Did you guess in version B? Start again, and find out the delivery day first.',
+  src: ['Nielsen Norman Group, Tooltip Guidelines', 'https://www.nngroup.com/articles/tooltip-guidelines/'],
+  run(st, bad, report) {
+    const all = [['Saver', 0, 'Arrives on Tuesday next week'], ['Post', 40, 'Arrives on Saturday'], ['Courier', 90, 'Arrives on Friday'], ['Express', 150, 'Arrives on Thursday']]; let n = 0;
+    st.innerHTML = '<h3>Delivery</h3><p class="kp-sub">Today is Wednesday.</p><ul class="kp-ls">' + all.map(([t, p, d]) => `<li><div class="kp-row"><div><b>${t}</b><p class="kp-sub">${p ? '₹' + p : 'Free'}${bad ? '' : `<br>${d}`}</p></div>${bad ? `<button type="button" class="kp-inf" aria-expanded="false" aria-label="About ${t}"><svg viewBox="0 0 20 20" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true"><circle cx="10" cy="10" r="7.5"/><path d="M10 9.2v4.3M10 6.5v.1"/></svg></button>` : ''}<button type="button" class="kp-ch" aria-label="Choose ${t}">Choose</button></div>${bad ? `<p class="kp-tip" hidden>${d}</p>` : ''}</li>`).join('') + '</ul><p role="status"></p>';
+    const infos = [...st.querySelectorAll('.kp-inf')], shut = () => infos.forEach(b => { b.setAttribute('aria-expanded', 'false'); b.closest('li').querySelector('.kp-tip').hidden = true; });
+    infos.forEach(b => b.addEventListener('click', () => { const open = b.getAttribute('aria-expanded') === 'false'; shut(); if (open) { n++; b.setAttribute('aria-expanded', 'true'); b.closest('li').querySelector('.kp-tip').hidden = false; } }));
+    st.addEventListener('keydown', shutKey); function shutKey(e) { if (e.key === 'Escape') shut(); }
+    st.querySelectorAll('.kp-ch').forEach((b, i) => b.addEventListener('click', () => { const say = st.querySelector('[role=status]');
+      if (i === 2) { shut(); say.textContent = 'Courier chosen. Your parcel arrives on Friday.'; report(n); } else say.textContent = i === 3 ? 'Express arrives in time, but a cheaper one does too.' : `${all[i][0]} arrives after Friday. Choose again.`; }));
+    return () => st.removeEventListener('keydown', shutKey);
+  }
+};
+/* "Try both versions": one runner for every pair. scripts/pattern-pages.cjs puts it in a page together with the one PAIR of that page.
+   PAIR.run(st, bad, report) draws one version in st. `bad` is the only thing that it gets, so only one thing can change between A and B.
+   It calls report(n) with the one number that it measured, and it can return a function that stops its timers. A lower number is always better.
+   PAIR.src is [name, address] of the source for the better version. Without it, the page says that this is our own advice.
+   Both versions live outside .stage, so they never enter the copied code, the prompts, p/ or patterns.json. */
+const box = document.getElementById('kp-box'), badV = PAIR.flip ? 'B' : 'A', goodV = PAIR.flip ? 'A' : 'B', other = v => v === 'A' ? 'B' : 'A';
+box.innerHTML = `<div class="kp-bar" role="group" aria-label="Version"><button type="button" class="k-btn" data-v="A">Version A</button><button type="button" class="k-btn" data-v="B">Version B</button><button type="button" class="k-btn kp-again">Start again</button></div>
+<div class="kp-st" role="group" tabindex="-1"></div>
+<dl class="kp-res"><div><dt>Version A</dt><dd data-r="A">Not tried</dd></div><div><dt>Version B</dt><dd data-r="B">Not tried</dd></div></dl>
+<p class="kp-say" role="status"></p>
+<div class="kp-acts"><button type="button" class="k-btn kp-next" hidden></button><button type="button" class="k-btn kp-show">Just show me</button></div>
+<div class="kp-why" role="group" aria-label="The difference" tabindex="-1" hidden></div>`;
+const kp = s => box.querySelector(s), st = kp('.kp-st'), next = kp('.kp-next'), got = {};
+let cur = 'A', halt = null, told = false, run = 0;
+const words = n => PAIR.unit[n === 1 ? 0 : 1];
+function draw(v) {
+  cur = v; if (halt) halt(); const me = ++run; let done = false;
+  st.replaceChildren(); st.scrollTop = 0; st.toggleAttribute('data-bad', v === badV); st.setAttribute('aria-label', 'Version ' + v);
+  box.querySelectorAll('[data-v]').forEach(b => b.setAttribute('aria-pressed', b.dataset.v === v));
+  halt = PAIR.run(st, v === badV, n => { if (done || me !== run) return; done = true; result(v, n); }) || null;
+  offer();
+}
+/* the button for the next step: the version that has no result yet, or the better version at the end */
+function offer() {
+  const v = told ? goodV : other(cur); next.hidden = told ? cur === goodV : !(cur in got) || v in got;
+  next.dataset.to = v; next.textContent = told ? `Open version ${v}, the better one` : `Try version ${v}`;
+}
+function result(v, n) {
+  got[v] = n; const d = kp(`[data-r="${v}"]`), b = document.createElement('b'); b.textContent = n.toLocaleString('en'); d.replaceChildren(b, words(n));
+  if (!('A' in got && 'B' in got)) kp('.kp-say').textContent = `Version ${v}: ${n.toLocaleString('en')} ${words(n)}. Now do the same task in version ${other(v)}.`;
+  else { why(); kp('.kp-say').textContent = got[badV] > got[goodV] ? `Version ${goodV} is the better one. These are only your own two numbers, and one try proves little.` : 'Your two results do not show the difference. ' + PAIR.same; }
+  offer();
+}
+function why() {
+  const from = PAIR.src ? `<a href="${PAIR.src[1]}" rel="noopener">${PAIR.src[0]}</a>` : 'This is our own advice.'; told = true; kp('.kp-show').hidden = true; const w = kp('.kp-why'); w.hidden = false;
+  w.innerHTML = `<dl class="k-facts"><div><dt>The one difference</dt><dd>Version ${badV} ${PAIR.bad} Version ${goodV} ${PAIR.good}</dd></div><div><dt>Why it matters</dt><dd>${PAIR.why}</dd></div><div><dt>When version ${badV} is fine</dt><dd>${PAIR.fine}</dd></div><div><dt>Source</dt><dd>${from}</dd></div></dl>`;
+}
+kp('.kp-bar').addEventListener('click', e => { const b = e.target.closest('button'); if (b) draw(b.dataset.v || cur); });
+next.addEventListener('click', () => { draw(next.dataset.to); st.focus({ preventScroll: true }); st.scrollIntoView({ block: 'nearest' }); });
+kp('.kp-show').addEventListener('click', () => { why(); draw(goodV); kp('.kp-say').textContent = `This is version ${goodV}, the better one. You can still do the task in both versions.`; kp('.kp-why').focus({ preventScroll: true }); });
+draw('A');
 })();
 </script>
 <script>
 (() => {
   const say = document.getElementById('k-say');
   document.querySelectorAll('[data-k-copy]').forEach(b => b.addEventListener('click', async () => {
-    const pre = b.closest('.k-code').querySelector('pre'); let ok = true;
+    const pre = b.closest('.k-code,.k-add').querySelector('pre'); let ok = true;
     try { await navigator.clipboard.writeText(pre.textContent); } catch (_) { ok = false; const r = document.createRange(); r.selectNodeContents(pre); const s = getSelection(); s.removeAllRanges(); s.addRange(r); }
     b.textContent = ok ? 'Copied' : 'Press Ctrl+C'; say.textContent = ok ? 'Copied' : 'The text is selected. Press Ctrl+C to copy it.';
     setTimeout(() => { b.textContent = 'Copy'; say.textContent = ''; }, 2000);
   }));
+})();
+(() => {
+  const pick = document.getElementById('k-pick'), show = v => document.querySelectorAll('[data-k-fw]').forEach(e => { e.hidden = e.dataset.kFw !== v; });
+  pick.hidden = false; let v = null; try { v = localStorage.getItem('kui-code'); } catch (_) {}
+  const old = [...pick.querySelectorAll('input')].find(i => i.value === v); if (old) old.checked = true;
+  show(pick.querySelector('input:checked').value);
+  pick.addEventListener('change', e => { show(e.target.value); try { localStorage.setItem('kui-code', e.target.value); } catch (_) {} });
 })();
 </script>
 </body>

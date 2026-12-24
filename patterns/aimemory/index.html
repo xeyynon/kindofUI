@@ -1,0 +1,562 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script>try{var kt=localStorage.getItem("kui-theme");if(kt==="light"||kt==="dark")document.documentElement.setAttribute("data-theme",kt)}catch(e){}</script>
+<script>window.va=window.va||function(){(window.vaq=window.vaq||[]).push(arguments)};</script>
+<script defer src="/_vercel/insights/script.js"></script>
+<script>addEventListener("load",function(){try{navigator.serviceWorker.register("/sw.js").catch(function(){})}catch(e){}})</script>
+<title>What the assistant remembers: live demo, when to use it and code | kindofui</title>
+<meta name="description" content="A list shows each fact that the assistant keeps about a person, and the chat that it comes from. People can edit or delete each fact.">
+<link rel="canonical" href="https://kindofui.vercel.app/patterns/aimemory">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="kindofui">
+<meta property="og:title" content="What the assistant remembers: live demo, when to use it and code | kindofui">
+<meta property="og:description" content="A list shows each fact that the assistant keeps about a person, and the chat that it comes from. People can edit or delete each fact.">
+<meta property="og:url" content="https://kindofui.vercel.app/patterns/aimemory">
+<meta property="og:image" content="https://kindofui.vercel.app/docs/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" type="image/png" href="/patterns/icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&amp;family=Figtree:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@400;600&amp;display=swap">
+<style>
+:root{--k-bg:#eceff3;--k-surface:#fff;--k-fg:#151821;--k-muted:#596273;--k-line:#d5dae2;--k-field:#6f7888;--k-accent:#3557e0}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--k-bg:#0e1015;--k-surface:#171a21;--k-fg:#e7e9ee;--k-muted:#9aa3b2;--k-line:#2a2f3a;--k-field:#68717f;--k-accent:#8aa2ff;color-scheme:dark}}
+:root[data-theme="dark"]{--k-bg:#0e1015;--k-surface:#171a21;--k-fg:#e7e9ee;--k-muted:#9aa3b2;--k-line:#2a2f3a;--k-field:#68717f;--k-accent:#8aa2ff;color-scheme:dark}
+body{margin:0;background:var(--k-bg);color:var(--k-fg);font:400 16px/1.6 Figtree,system-ui,sans-serif}
+.k-page{max-width:760px;margin:0 auto;padding:0 max(16px,env(safe-area-inset-right,0px)) 64px max(16px,env(safe-area-inset-left,0px))}
+.k-page.k-wide{max-width:1240px}
+.k-top{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:4px 20px;min-height:68px;border-bottom:1px solid var(--k-line);margin-bottom:32px}
+.k-brand{font:700 25px/1.2 "Bricolage Grotesque",system-ui,sans-serif;color:var(--k-fg);text-decoration:none}
+.k-top nav{display:flex;gap:20px}
+.k-top a,.k-links a{display:inline-flex;align-items:center;min-height:44px}
+.k-page a{color:var(--k-fg);text-underline-offset:3px}
+.k-top nav a{font-size:14px;font-weight:500;text-decoration:none}
+.k-page a:hover{text-decoration:underline}
+.k-page a:focus-visible,.k-btn:focus-visible,.k-code pre:focus-visible,.k-add pre:focus-visible{outline:2px solid var(--k-accent);outline-offset:2px}
+.k-sec{margin:0 0 4px;font-size:14px;color:var(--k-muted)}
+.k-page h1{margin:0 0 12px;font:700 39px/1.12 "Bricolage Grotesque",system-ui,sans-serif;letter-spacing:-.02em;overflow-wrap:anywhere}
+.k-page h2.k-h{margin:40px 0 12px;font:700 25px/1.15 "Bricolage Grotesque",system-ui,sans-serif;letter-spacing:-.01em}
+.k-lead{margin:0 0 24px;font-size:20px;line-height:1.5}
+.k-demo{border:1px solid var(--k-line);border-radius:14px;overflow:hidden;background:var(--k-surface)}
+.k-facts{margin:24px 0 0}
+.k-facts div{padding:12px 0;border-bottom:1px solid var(--k-line)}
+.k-facts dt{font-weight:600}
+.k-facts dd{margin:0;color:var(--k-muted);overflow-wrap:anywhere}
+.k-facts ul{margin:0;padding:0 0 0 20px}
+.k-facts li{margin:2px 0}
+.k-sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.k-code,.k-add{margin:0 0 20px}
+.k-ch{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:8px}
+.k-ch h3{margin:0;font:600 16px/1.4 Figtree,system-ui,sans-serif}
+.k-code pre,.k-add pre{margin:0;max-height:360px;overflow:auto;padding:14px;border:1px solid var(--k-line);border-radius:10px;background:var(--k-surface);color:var(--k-fg);font:13px/1.55 "JetBrains Mono",ui-monospace,monospace;tab-size:2}
+.k-code pre.k-wrap{white-space:pre-wrap;overflow-wrap:anywhere}
+.k-more summary{display:list-item;padding:10px 0;font-weight:600;cursor:pointer}
+.k-more p{margin:0 0 12px;color:var(--k-muted)}
+.k-btn{min-height:36px;padding:0 12px;border:1px solid var(--k-line);border-radius:10px;background:var(--k-surface);color:var(--k-fg);font:500 14px/1.2 Figtree,system-ui,sans-serif;cursor:pointer}
+.k-btn:hover{border-color:var(--k-field)}
+.k-pick{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin:0 0 20px;padding:0;border:0;min-width:0}
+.k-pick[hidden],[data-k-fw][hidden]{display:none}
+.k-pick legend{float:left;margin-right:4px;padding:0;color:var(--k-muted)}
+.k-pick label{position:relative}
+.k-pick input{position:absolute;opacity:0;width:1px;height:1px}
+.k-pick span{display:inline-flex;align-items:center;min-height:36px;padding:0 14px;border:1px solid var(--k-line);border-radius:10px;background:var(--k-surface);font:500 14px/1.2 Figtree,system-ui,sans-serif;cursor:pointer}
+.k-pick input:checked+span{background:var(--k-fg);border-color:var(--k-fg);color:var(--k-bg)}
+.k-pick input:focus-visible+span{outline:2px solid var(--k-accent);outline-offset:2px}
+[data-k-fw]>p{margin:0 0 20px}
+[data-k-fw]>p code{font:14px/1.5 "JetBrains Mono",ui-monospace,monospace;overflow-wrap:anywhere}
+.k-shot{margin:6px 0 4px}
+.k-shot>a{display:block;width:fit-content;max-width:100%}
+.k-shot>a[hidden]{display:none}
+.k-shot img{display:block;max-width:100%;height:auto;border:1px solid var(--k-line);border-radius:8px;box-sizing:border-box}
+.k-shot figcaption{margin-top:10px}
+.k-shot figcaption p{margin:0 0 4px}
+.k-shot .k-small{font-size:14px}
+.k-shot b{font-weight:600;color:var(--k-fg)}
+.k-links{list-style:none;margin:0;padding:0}
+.k-links li{border-bottom:1px solid var(--k-line);padding:4px 0 10px}
+.k-links span{display:block;font-size:14px;color:var(--k-muted)}
+.k-wide .k-links{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,340px),1fr));gap:0 32px}
+.k-keys dl{margin:0}
+.k-keys dl>div{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2fr);gap:0 20px;padding:8px 0;border-bottom:1px solid var(--k-line)}
+.k-keys dd{margin:0;color:var(--k-muted)}
+.k-keys h3{margin:20px 0 4px;font:600 16px/1.4 Figtree,system-ui,sans-serif}
+.k-keys kbd{display:inline-block;padding:0 7px;border:1px solid var(--k-line);border-radius:6px;background:var(--k-surface);font:500 14px/1.6 Figtree,system-ui,sans-serif;white-space:nowrap}
+.k-keys p{margin:12px 0 0;font-size:14px;color:var(--k-muted)}
+.k-foot{margin-top:48px;font-size:14px;color:var(--k-muted)}
+@media (max-width:640px){.k-page h1{font-size:31px}.k-lead{font-size:16px}}
+@media (max-width:430px){.k-keys dl>div{grid-template-columns:minmax(0,1fr)}}
+@media (pointer:coarse){.k-btn,.k-pick span{min-height:44px}}
+@media (forced-colors:active){.k-pick input:checked+span{forced-color-adjust:none;background:Highlight;color:HighlightText}}
+@media (prefers-reduced-motion:reduce){.k-demo *,.k-demo *::before,.k-demo *::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}}
+</style>
+<style>
+:root { --body: "Figtree",system-ui,sans-serif; }
+/* fonts used (all on Google Fonts): Figtree */
+/* the tag styles of your page do not change this demo */
+.s-aimm :where(button, input, label, form, p, ul, b) { all: revert; }
+/* base styles the site gives every demo (scoped to this demo) */
+.s-aimm, .s-aimm *, .s-aimm *::before, .s-aimm *::after { box-sizing: border-box; }
+.s-aimm { position: relative; height: 290px; border-bottom: 1px solid transparent; overflow: hidden auto; overflow-wrap: break-word; font: 15px/1.55 system-ui, sans-serif; color: #1f2430; color-scheme: light; }
+.s-aimm button { font: inherit; cursor: pointer; }
+[hidden] { display: none !important; }
+.s-ai.s-pb .bad { margin: 0 -20px; }
+.s-ai { height: 340px; display: flex; flex-direction: column; padding-bottom: 0; }
+.s-ai>* { flex: none; }
+.s-ai .bad { align-self: stretch; margin: auto -18px 0; min-height: 36px; padding: 0 16px; display: flex; align-items: center; justify-content: space-between; gap: 10px; border-top: 1px solid #e3e6ec; background: #fff; font-size: 12px; color: #5b6475; }
+.s-ai .bad .fail { border: 0; background: none; padding: 4px 0; min-height: 28px; font: 500 12px var(--body); color: #3c4454; text-align: left; text-decoration: underline; text-decoration-color: #a3aab8; text-underline-offset: 3px; }
+.s-ai .bad .fail:hover { text-decoration-color: currentColor; }
+.s-ai .bad span { white-space: nowrap; }
+.s-ai .b { min-height: 30px; padding: 4px 11px; border: 1px solid #b9c0cc; border-radius: 7px; background: #fff; color: #1f2430; font: 500 12.5px/1.3 var(--body); white-space: nowrap; }
+.s-ai .b:hover { background: #f3f5f8; }
+.s-ai .b.p { background: #1f2430; border-color: #1f2430; color: #fff; }
+.s-ai .b.p:hover { background: #343b4b; }
+.s-ai .b:disabled { color: #6b7280; background: #f3f5f8; cursor: default; }
+.s-ai .row { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
+.s-ai p { margin: 0; }
+.s-ai .err { color: #b42318; }
+.s-ai svg { flex: none; }
+.s-ai .vh { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+@media (max-width:360px) {
+  .s-ai { height: 390px; }
+}
+@media (pointer:coarse) {
+  .s-ai .b,.s-ai .bad .fail { min-height: 34px; }
+}
+.s-voice.s-ai { background: #161a22; gap: 10px; --ring: #9db4ff; }
+.s-ai .q,.s-ailm .u { justify-self: end; align-self: end; max-width: 88%; background: #eef0f4; border-radius: 12px; padding: 6px 12px; }
+.s-ai .hd { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
+.s-aic { background: #fff; color: #1f2430; padding: 16px 18px 0; font: 13px/1.5 var(--body); gap: 8px; }
+.s-aic .st { min-height: 20px; color: #3c4454; }
+.s-aic .st.err { color: #b42318; }
+.s-aic .sm { font-size: 12px; color: #5b6475; }
+.s-aic ul { list-style: none; margin: 0; padding: 0; }
+.s-aic input:not([type="checkbox"]),.s-aic textarea { width: 100%; height: 32px; min-width: 0; border: 1px solid #868e9c; border-radius: 7px; padding: 0 10px; font: 13px var(--body); color: #1f2430; background: #fff; }
+.s-aimm .hd { min-height: 30px; }
+.s-aimm .use { display: flex; align-items: center; gap: 7px; min-height: 28px; }
+.s-aimm .use input { width: 15px; height: 15px; margin: 0; }
+.s-aimm li { display: flex; align-items: center; gap: 5px; min-height: 46px; border-top: 1px solid #e9ecf1; }
+.s-aimm li>span { flex: 1; min-width: 0; line-height: 1.35; }
+.s-aimm li .sm { display: block; }
+.s-aimm li .b { padding: 4px 8px; }
+.s-aimm li form { display: flex; gap: 5px; width: 100%; }
+
+</style>
+<style>
+/* ---------- Break it: the bar under the open demo, in the look of the State menu (src/js/30-break-it.js) ---------- */
+.brk{display:flex;flex-wrap:wrap;gap:6px 16px;align-items:center;padding:10px 20px;border-bottom:1px solid var(--k-line,var(--line,#d5dae2));background:var(--k-surface,var(--surface,#fff));color:var(--k-muted,var(--muted,#596273));font:400 14px/1.5 system-ui,sans-serif;font-family:var(--body,Figtree,system-ui,sans-serif)}
+.brk .state-menu{flex:1 1 420px;padding:0;border:0;background:none}
+.brk-bar,.brk-set{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+.brk-set[hidden],.brk-set [hidden],.brk-in .state-menu,.brk-two:not(.brk-in) .brk-say{display:none}
+.brk button{min-height:36px;padding:0 12px;border:1px solid var(--k-field,var(--field-line,#6f7888));border-radius:8px;background:var(--k-surface,var(--surface,#fff));color:var(--k-fg,var(--fg,#151821));font:inherit;font-weight:500;cursor:pointer}
+.brk button[aria-pressed="true"]{border-color:var(--k-fg,var(--fg,#151821));background:var(--k-fg,var(--fg,#151821));color:var(--k-surface,var(--surface,#fff))}
+.brk .brk-reset{padding:0 4px;border-color:transparent;text-decoration:underline;text-underline-offset:3px}
+.brk .brk-reset[aria-disabled="true"]{color:var(--k-muted,var(--muted,#596273));text-decoration:none;cursor:default}
+.brk button:focus-visible{outline:2px solid var(--k-accent,var(--accent,#3557e0));outline-offset:2px}
+.brk-say{flex:1 1 300px;min-width:0;margin:0;font:inherit;overflow-wrap:anywhere}
+.brk-in .brk-bar{flex:1 1 100%}
+.brk-in .brk-say{min-height:42px;color:var(--k-fg,var(--fg,#151821))}
+.brk-away{display:none!important}
+.brk-box{position:relative;border-bottom:1px solid var(--k-line,var(--line,#d5dae2))}
+.brk-frame{position:absolute;top:0;left:0;display:block;width:100%;height:290px;margin:0 auto;border:0;visibility:hidden;background:#fff;color-scheme:light}
+.brk-frame.brk-on{position:static;visibility:visible}
+.brk-frame.brk-off{pointer-events:none}
+@media (pointer:coarse){.brk button{min-height:44px}}
+@media (forced-colors:active){.brk button[aria-pressed="true"]{forced-color-adjust:none;background:Highlight;color:HighlightText}}
+/* ---------- The focus ring of a demo that scrolls can be seen: inside the frame, or around a row in it (src/js/31-scroll-keys.js) ---------- */
+[data-roll]:focus-visible{outline:2px solid var(--ring,#3557e0);outline-offset:2px}
+.stage[data-roll]:focus-visible{outline-offset:-3px}
+</style>
+</head>
+<body>
+<div class="k-page">
+<header class="k-top"><a class="k-brand" href="/">kindofui</a><nav aria-label="Site"><a href="/patterns/">All patterns</a><a href="/guides/">Guides</a><a href="https://github.com/xeyynon/kindofUI">GitHub</a></nav></header>
+<main>
+<p class="k-sec">AI patterns</p>
+<h1>What the assistant remembers</h1>
+<p class="k-lead">A list shows each fact that the assistant keeps about a person, and the chat that it comes from. People can edit or delete each fact. One switch stops the use of the whole list, and it deletes nothing.</p>
+<div class="k-demo" role="group" aria-label="Live demo: What the assistant remembers">
+<!-- The line with "Make it fail" and "Scripted demo" is only for this demo. Leave it out of the product, and keep the way back that it shows. -->
+<div class="stage s-aimm s-aic s-ai">
+    <div class="hd"><b>What I remember about you</b><button type="button" class="b un" hidden="">Undo</button></div>
+    <label class="use"><input type="checkbox" checked=""> Use this list in new answers</label>
+    <ul></ul>
+    <p class="st" role="status"></p>
+    <div class="bad"><button type="button" class="fail">Make it fail: a wrong fact</button><span>Scripted demo</span></div>
+  </div>
+
+</div>
+<dl class="k-facts">
+<div><dt>Also called</dt><dd>ai memory, saved memories, personalization.</dd></div>
+<div><dt>Good for</dt><dd>Assistants that help one person for weeks, so that people do not repeat the same facts.</dd></div>
+<div><dt>Watch out</dt><dd>Facts that the assistant keeps in silence, above all about health, money or other people.</dd></div>
+<div><dt>Use something else when</dt><dd><ul><li>The fact is for one answer only: <a href="/patterns/aicontext">Attachments and context</a></li><li>People set a fixed option, such as the language: <a href="/patterns/settings">Settings page</a></li><li>People tell the AI how to answer: <a href="/patterns/airules">Custom instructions</a></li></ul></dd></div>
+<div><dt>Compared side by side</dt><dd><a href="/guides/ai-memory-or-chat-history">AI memory or chat history?</a></dd></div>
+<div><dt>Make it work for everyone</dt><dd><ul><li>Put the fact in the name of its buttons, such as &quot;Delete: You want short answers&quot;. WCAG 2.2, Headings and Labels (2.4.6). The demo does this.</li><li>After people delete a line, move the focus to a place that is still there. WCAG 2.2, Focus Order (2.4.3). The demo does this.</li></ul></dd></div>
+<div><dt>Seen in</dt><dd>ChatGPT, Claude.</dd></div>
+<div><dt>Source</dt><dd>Platform guide, <a href="https://pair.withgoogle.com/chapter/feedback-controls/#:~:text=Always%20provide%20a%20way%20to%20see%2C%20and%20ideally%20edit%2C%20data%20collected">Google, People + AI Guidebook: Feedback + Control</a>: “Always provide a way to see, and ideally edit, data collected.” It backs: “People can edit or delete each fact”. It speaks of all data that a product collects, not only of the memory of an assistant. Quote found on 24 Dec 2026.</dd></div>
+<div><dt>Browser support</dt><dd>Works in all major browsers (Baseline Widely available). Browsers support every web feature that the site found in this code.</dd></div>
+</dl>
+<h2 class="k-h">Prompt for an AI assistant</h2>
+<div class="k-code"><div class="k-ch"><h3>Prompt</h3><button type="button" class="k-btn" data-k-copy aria-label="Copy Prompt">Copy</button></div><pre tabindex="0" role="region" aria-label="Prompt" class="k-wrap"><code>Build this AI interface pattern for my app: What the assistant remembers.
+
+What it is: A list shows each fact that the assistant keeps about a person, and the chat that it comes from. People can edit or delete each fact. One switch stops the use of the whole list, and it deletes nothing.
+Also called: ai memory, saved memories, personalization
+Good for: Assistants that help one person for weeks, so that people do not repeat the same facts.
+Watch out: Facts that the assistant keeps in silence, above all about health, money or other people.
+Use something else when:
+- The fact is for one answer only: Attachments and context
+- People set a fixed option, such as the language: Settings page
+- People tell the AI how to answer: Custom instructions
+Make it work for everyone:
+- Put the fact in the name of its buttons, such as &quot;Delete: You want short answers&quot;. WCAG 2.2, Headings and Labels (2.4.6). The demo does this.
+- After people delete a line, move the focus to a place that is still there. WCAG 2.2, Focus Order (2.4.3). The demo does this.
+Seen in: ChatGPT, Claude.
+Source: Platform guide, Google, &quot;People + AI Guidebook: Feedback + Control&quot;: &quot;Always provide a way to see, and ideally edit, data collected.&quot; It backs: &quot;People can edit or delete each fact&quot;. It speaks of all data that a product collects, not only of the memory of an assistant. https://pair.withgoogle.com/chapter/feedback-controls/ (quote found on 24 Dec 2026)
+Browser support: Works in all major browsers (Baseline Widely available). Browsers support every web feature that the site found in this code.
+
+Requirements:
+1. Match my existing stack, components and design tokens. If I have none, use semantic HTML, CSS and a little vanilla JavaScript.
+2. Every control must work with the keyboard and show a visible focus ring.
+3. Keep text contrast at WCAG AA or better (4.5:1 for body text, 3:1 for large text and icons).
+4. Respect prefers-reduced-motion. Keep any motion calm and short.
+5. Make it work from 320px wide to large desktops, with no sideways scroll.
+6. Use realistic content instead of lorem ipsum. Do not add features that I did not ask for.
+7. Target browsers: use web features that are Baseline Widely available. If you use newer ones (see Browser support), add a fallback.
+
+Use the kindofui reference code below for the look and behaviour. Adapt it to my project. Do not paste it as is.
+
+Important: The line with &quot;Make it fail&quot; and &quot;Scripted demo&quot; is only for this demo. Leave it out of the product, and keep the way back that it shows.</code></pre></div>
+<h2 class="k-h">Code</h2>
+<fieldset class="k-pick" id="k-pick" hidden><legend>Code for</legend><label><input type="radio" name="k-fw" value="HTML" checked><span>HTML</span></label><label><input type="radio" name="k-fw" value="React"><span>React</span></label><label><input type="radio" name="k-fw" value="Vue"><span>Vue</span></label></fieldset>
+<div data-k-fw="HTML">
+<div class="k-code"><div class="k-ch"><h3>HTML</h3><button type="button" class="k-btn" data-k-copy aria-label="Copy HTML">Copy</button></div><pre tabindex="0" role="region" aria-label="HTML"><code>&lt;!-- The line with &quot;Make it fail&quot; and &quot;Scripted demo&quot; is only for this demo. Leave it out of the product, and keep the way back that it shows. --&gt;
+&lt;div class=&quot;stage s-aimm s-aic s-ai&quot;&gt;
+    &lt;div class=&quot;hd&quot;&gt;&lt;b&gt;What I remember about you&lt;/b&gt;&lt;button type=&quot;button&quot; class=&quot;b un&quot; hidden=&quot;&quot;&gt;Undo&lt;/button&gt;&lt;/div&gt;
+    &lt;label class=&quot;use&quot;&gt;&lt;input type=&quot;checkbox&quot; checked=&quot;&quot;&gt; Use this list in new answers&lt;/label&gt;
+    &lt;ul&gt;&lt;/ul&gt;
+    &lt;p class=&quot;st&quot; role=&quot;status&quot;&gt;&lt;/p&gt;
+    &lt;div class=&quot;bad&quot;&gt;&lt;button type=&quot;button&quot; class=&quot;fail&quot;&gt;Make it fail: a wrong fact&lt;/button&gt;&lt;span&gt;Scripted demo&lt;/span&gt;&lt;/div&gt;
+  &lt;/div&gt;</code></pre></div>
+<div class="k-code"><div class="k-ch"><h3>CSS</h3><button type="button" class="k-btn" data-k-copy aria-label="Copy CSS">Copy</button></div><pre tabindex="0" role="region" aria-label="CSS"><code>:root { --body: &quot;Figtree&quot;,system-ui,sans-serif; }
+/* fonts used (all on Google Fonts): Figtree */
+/* the tag styles of your page do not change this demo */
+.s-aimm :where(button, input, label, form, p, ul, b) { all: revert; }
+/* base styles the site gives every demo (scoped to this demo) */
+.s-aimm, .s-aimm *, .s-aimm *::before, .s-aimm *::after { box-sizing: border-box; }
+.s-aimm { position: relative; height: 290px; border-bottom: 1px solid transparent; overflow: hidden auto; overflow-wrap: break-word; font: 15px/1.55 system-ui, sans-serif; color: #1f2430; color-scheme: light; }
+.s-aimm button { font: inherit; cursor: pointer; }
+[hidden] { display: none !important; }
+.s-ai.s-pb .bad { margin: 0 -20px; }
+.s-ai { height: 340px; display: flex; flex-direction: column; padding-bottom: 0; }
+.s-ai&gt;* { flex: none; }
+.s-ai .bad { align-self: stretch; margin: auto -18px 0; min-height: 36px; padding: 0 16px; display: flex; align-items: center; justify-content: space-between; gap: 10px; border-top: 1px solid #e3e6ec; background: #fff; font-size: 12px; color: #5b6475; }
+.s-ai .bad .fail { border: 0; background: none; padding: 4px 0; min-height: 28px; font: 500 12px var(--body); color: #3c4454; text-align: left; text-decoration: underline; text-decoration-color: #a3aab8; text-underline-offset: 3px; }
+.s-ai .bad .fail:hover { text-decoration-color: currentColor; }
+.s-ai .bad span { white-space: nowrap; }
+.s-ai .b { min-height: 30px; padding: 4px 11px; border: 1px solid #b9c0cc; border-radius: 7px; background: #fff; color: #1f2430; font: 500 12.5px/1.3 var(--body); white-space: nowrap; }
+.s-ai .b:hover { background: #f3f5f8; }
+.s-ai .b.p { background: #1f2430; border-color: #1f2430; color: #fff; }
+.s-ai .b.p:hover { background: #343b4b; }
+.s-ai .b:disabled { color: #6b7280; background: #f3f5f8; cursor: default; }
+.s-ai .row { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
+.s-ai p { margin: 0; }
+.s-ai .err { color: #b42318; }
+.s-ai svg { flex: none; }
+.s-ai .vh { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+@media (max-width:360px) {
+  .s-ai { height: 390px; }
+}
+@media (pointer:coarse) {
+  .s-ai .b,.s-ai .bad .fail { min-height: 34px; }
+}
+.s-voice.s-ai { background: #161a22; gap: 10px; --ring: #9db4ff; }
+.s-ai .q,.s-ailm .u { justify-self: end; align-self: end; max-width: 88%; background: #eef0f4; border-radius: 12px; padding: 6px 12px; }
+.s-ai .hd { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
+.s-aic { background: #fff; color: #1f2430; padding: 16px 18px 0; font: 13px/1.5 var(--body); gap: 8px; }
+.s-aic .st { min-height: 20px; color: #3c4454; }
+.s-aic .st.err { color: #b42318; }
+.s-aic .sm { font-size: 12px; color: #5b6475; }
+.s-aic ul { list-style: none; margin: 0; padding: 0; }
+.s-aic input:not([type=&quot;checkbox&quot;]),.s-aic textarea { width: 100%; height: 32px; min-width: 0; border: 1px solid #868e9c; border-radius: 7px; padding: 0 10px; font: 13px var(--body); color: #1f2430; background: #fff; }
+.s-aimm .hd { min-height: 30px; }
+.s-aimm .use { display: flex; align-items: center; gap: 7px; min-height: 28px; }
+.s-aimm .use input { width: 15px; height: 15px; margin: 0; }
+.s-aimm li { display: flex; align-items: center; gap: 5px; min-height: 46px; border-top: 1px solid #e9ecf1; }
+.s-aimm li&gt;span { flex: 1; min-width: 0; line-height: 1.35; }
+.s-aimm li .sm { display: block; }
+.s-aimm li .b { padding: 4px 8px; }
+.s-aimm li form { display: flex; gap: 5px; width: 100%; }</code></pre></div>
+<div class="k-code"><div class="k-ch"><h3>JavaScript</h3><button type="button" class="k-btn" data-k-copy aria-label="Copy JavaScript">Copy</button></div><pre tabindex="0" role="region" aria-label="JavaScript"><code>document.querySelectorAll('.s-aimm:not([data-started])').forEach(demo =&gt; {
+  demo.dataset.started = '';
+  const $ = (s, r = demo) =&gt; r.querySelector(s), $$ = (s, r = demo) =&gt; [...r.querySelectorAll(s)];
+
+  // memory: each fact shows where it comes from; people edit it, delete it or stop the use of the list
+  (() =&gt; { const s = demo; const ul = $('ul', s), st = $('.st', s), un = $('.un', s), use = $('.use input', s); let gone = null, now = -1;
+    const F = [['You teach in a primary school', 'Lesson plan, 12 Nov'], ['You want short answers', 'Email help, 20 Nov'], ['You do not eat meat', 'Dinner ideas, 1 Dec']], good = F[2];
+    const say = (t, bad) =&gt; { st.textContent = t; st.classList.toggle('err', !!bad); };
+    const draw = () =&gt; { ul.textContent = ''; F.forEach((x, i) =&gt; { const li = document.createElement('li'); ul.append(li);
+        if (i === now) { li.innerHTML = '&lt;form&gt;&lt;input aria-label=&quot;Correct this fact&quot; autocomplete=&quot;off&quot;&gt;&lt;button class=&quot;b p&quot;&gt;Save&lt;/button&gt;&lt;button type=&quot;button&quot; class=&quot;b&quot;&gt;Cancel&lt;/button&gt;&lt;/form&gt;'; const n = $('input', li); n.value = x[0]; const shut = m =&gt; { now = -1; draw(); $$('.ed', s)[i].focus({ preventScroll: true }); say(m || 'Nothing changed.'); };
+          $('[type=&quot;button&quot;]', li).addEventListener('click', () =&gt; shut());
+          $('form', li).addEventListener('submit', e =&gt; { e.preventDefault(); const v = n.value.trim(); if (!v || v === x[0]) return shut(); F[i] = [v, 'Edited by you']; shut('Saved. New answers use the new fact.'); });
+          n.addEventListener('keydown', e =&gt; { if (e.key === 'Escape') { e.preventDefault(); e.stopPropagation(); shut(); } }); return; }
+        li.innerHTML = '&lt;span&gt;&lt;span class=&quot;tx&quot;&gt;&lt;/span&gt;&lt;span class=&quot;sm&quot;&gt;&lt;/span&gt;&lt;/span&gt;&lt;button type=&quot;button&quot; class=&quot;b ed&quot;&gt;Edit&lt;/button&gt;&lt;button type=&quot;button&quot; class=&quot;b de&quot;&gt;Delete&lt;/button&gt;'; $('.tx', li).textContent = x[0]; $('.sm', li).textContent = x[1];
+        $('.ed', li).setAttribute('aria-label', 'Edit: ' + x[0]); $('.de', li).setAttribute('aria-label', 'Delete: ' + x[0]);
+        $('.ed', li).addEventListener('click', () =&gt; { now = i; draw(); $('form input', s).focus({ preventScroll: true }); });
+        $('.de', li).addEventListener('click', e =&gt; { if (e.detail &gt; 1) return; gone = [i, x]; F.splice(i, 1); now = -1; draw(); un.hidden = false; say('Deleted. New answers do not use it.'); un.focus({ preventScroll: true }); }); }); };
+    un.addEventListener('click', () =&gt; { F.splice(gone[0], 0, gone[1]); un.hidden = true; draw(); say('The fact is back.'); $$('.de', s)[gone[0]].focus({ preventScroll: true }); });
+    use.addEventListener('change', () =&gt; say(use.checked ? 'On. New answers use this list.' : 'Off. New answers do not use this list. Nothing was deleted.'));
+    $('.fail', s).addEventListener('click', () =&gt; { un.hidden = true; now = -1; use.checked = true; F.splice(0, 9, F[0] || good, ['You are allergic to eggs', 'Cake for my son, 4 Dec']); draw(); say('The last answer left out eggs because of this fact. But the allergy is your son\'s.', true); });
+    draw();
+  })();
+});</code></pre></div>
+</div>
+<div data-k-fw="React" hidden>
+<div class="k-code"><div class="k-ch"><h3>Install</h3><button type="button" class="k-btn" data-k-copy aria-label="Copy Install">Copy</button></div><pre tabindex="0" role="region" aria-label="Install" class="k-wrap"><code>npx shadcn add https://kindofui.vercel.app/r/react-aimemory.json</code></pre></div>
+<p>Run the command in the folder of your project. It adds two files to src/kindofui/react: aimemory.tsx and aimemory.css.</p>
+<div class="k-code"><div class="k-ch"><h3>Example</h3><button type="button" class="k-btn" data-k-copy aria-label="Copy Example">Copy</button></div><pre tabindex="0" role="region" aria-label="Example"><code>import { useState } from 'react';
+import { MemoryList } from './kindofui/react/aimemory';
+import type { MemoryFact } from './kindofui/react/aimemory';
+
+export default function App() {
+  const [used, setUsed] = useState(true);
+  const [facts, setFacts] = useState&lt;MemoryFact[]&gt;([
+    { id: 1, text: 'You teach in a primary school', from: 'Lesson plan, 12 Nov' },
+    { id: 2, text: 'You want short answers', from: 'Email help, 20 Nov' },
+    { id: 3, text: 'You do not eat meat', from: 'Dinner ideas, 1 Dec' }
+  ]);
+
+  return (
+    &lt;MemoryList title=&quot;What I remember about you&quot; facts={facts} used={used} onUsedChange={setUsed}
+      onEdit={(id, text) =&gt; setFacts(all =&gt; all.map(f =&gt; f.id === id ? { id, text, from: 'Edited by you' } : f))}
+      onDelete={id =&gt; setFacts(all =&gt; all.filter(f =&gt; f.id !== id))}
+      onRestore={(fact, index) =&gt; setFacts(all =&gt; [...all.slice(0, index), fact, ...all.slice(index)])} /&gt;
+  );
+}</code></pre></div>
+<div class="k-code"><div class="k-ch"><h3>aimemory.tsx</h3><button type="button" class="k-btn" data-k-copy aria-label="Copy aimemory.tsx">Copy</button></div><pre tabindex="0" role="region" aria-label="aimemory.tsx"><code>// What the assistant remembers, from kindofui: https://kindofui.vercel.app/patterns/aimemory
+// SPDX-License-Identifier: MIT-0
+'use client';
+import { useEffect, useRef, useState } from 'react';
+import type { ComponentProps, ReactNode } from 'react';
+import './aimemory.css';
+
+export type MemoryFact = { id: string | number; text: string; /** Where the fact comes from, for example a chat and a day. */ from: ReactNode };
+
+const TEXTS = {
+  use: 'Use this list in new answers', on: 'On. New answers use this list.', off: 'Off. New answers do not use this list. Nothing was deleted.',
+  edit: 'Edit', remove: 'Delete', undo: 'Undo', save: 'Save', cancel: 'Cancel', field: 'Correct this fact',
+  removed: 'Deleted. New answers do not use it.', back: 'The fact is back.', saved: 'Saved. New answers use the new fact.', same: 'Nothing changed.'
+};
+
+export type MemoryListProps = Omit&lt;ComponentProps&lt;'div'&gt;, 'title' | 'children'&gt; &amp; {
+  title: ReactNode;
+  facts: readonly MemoryFact[];
+  onEdit: (id: MemoryFact['id'], text: string) =&gt; void;
+  onDelete: (id: MemoryFact['id']) =&gt; void;
+  /** Undo after a delete: put the fact back at this place. */
+  onRestore: (fact: MemoryFact, index: number) =&gt; void;
+  /** The switch for the whole list. It deletes nothing. */
+  used: boolean;
+  onUsedChange: (used: boolean) =&gt; void;
+  /** Your own words, for example in another language. */
+  texts?: Partial&lt;typeof TEXTS&gt;;
+};
+
+/** Each fact that the assistant keeps about a person, and where it comes from. */
+export function MemoryList({ title, facts, onEdit, onDelete, onRestore, used, onUsedChange, texts, className = '', ...rest }: MemoryListProps) {
+  const t = { ...TEXTS, ...texts };
+  const [draft, setDraft] = useState&lt;{ id: MemoryFact['id']; text: string }&gt;();
+  const [gone, setGone] = useState&lt;{ fact: MemoryFact; index: number }&gt;();
+  const [said, setSaid] = useState('');
+  const box = useRef&lt;HTMLDivElement&gt;(null);
+  const next = useRef('');
+
+  // After each change the focus goes to the part that comes next.
+  useEffect(() =&gt; {
+    if (!next.current) return;
+    const target = box.current?.querySelector&lt;HTMLElement&gt;(`[data-at=&quot;${CSS.escape(next.current)}&quot;]`);
+    next.current = '';
+    target?.focus({ preventScroll: true });
+  });
+
+  const shut = (id: MemoryFact['id'], message: string) =&gt; { next.current = `edit-${id}`; setDraft(undefined); setSaid(message); };
+  const save = (f: MemoryFact) =&gt; {
+    const text = draft?.text.trim();
+    if (!text || text === f.text) return shut(f.id, t.same);
+    onEdit(f.id, text);
+    shut(f.id, t.saved);
+  };
+
+  return (
+    &lt;div {...rest} ref={box} className={`kui-aimemory ${className}`.trim()}&gt;
+      &lt;div className=&quot;hd&quot;&gt;&lt;b&gt;{title}&lt;/b&gt;{gone &amp;&amp; &lt;button type=&quot;button&quot; className=&quot;b&quot; data-at=&quot;undo&quot; onClick={() =&gt; { onRestore(gone.fact, gone.index); next.current = `delete-${gone.fact.id}`; setGone(undefined); setSaid(t.back); }}&gt;{t.undo}&lt;/button&gt;}&lt;/div&gt;
+      &lt;label className=&quot;use&quot;&gt;&lt;input type=&quot;checkbox&quot; checked={used} onChange={e =&gt; { onUsedChange(e.target.checked); setSaid(e.target.checked ? t.on : t.off); }} /&gt; {t.use}&lt;/label&gt;
+      &lt;ul&gt;
+        {facts.map((f, i) =&gt; (
+          &lt;li key={f.id}&gt;
+            {draft?.id === f.id ? (
+              &lt;form onSubmit={e =&gt; { e.preventDefault(); save(f); }}&gt;
+                &lt;input data-at=&quot;field&quot; aria-label={t.field} autoComplete=&quot;off&quot; value={draft.text} onChange={e =&gt; setDraft({ id: f.id, text: e.target.value })} onKeyDown={e =&gt; { if (e.key === 'Escape') { e.preventDefault(); e.stopPropagation(); shut(f.id, t.same); } }} /&gt;
+                &lt;button className=&quot;b p&quot;&gt;{t.save}&lt;/button&gt;&lt;button type=&quot;button&quot; className=&quot;b&quot; onClick={() =&gt; shut(f.id, t.same)}&gt;{t.cancel}&lt;/button&gt;
+              &lt;/form&gt;
+            ) : (
+              &lt;&gt;
+                &lt;span&gt;{f.text}&lt;span className=&quot;sm&quot;&gt;{f.from}&lt;/span&gt;&lt;/span&gt;
+                &lt;button type=&quot;button&quot; className=&quot;b&quot; data-at={`edit-${f.id}`} aria-label={`${t.edit}: ${f.text}`} onClick={() =&gt; { next.current = 'field'; setSaid(''); setDraft({ id: f.id, text: f.text }); }}&gt;{t.edit}&lt;/button&gt;
+                &lt;button type=&quot;button&quot; className=&quot;b&quot; data-at={`delete-${f.id}`} aria-label={`${t.remove}: ${f.text}`} onClick={e =&gt; { if (e.detail &gt; 1) return; next.current = 'undo'; onDelete(f.id); setGone({ fact: f, index: i }); setSaid(t.removed); }}&gt;{t.remove}&lt;/button&gt;
+              &lt;/&gt;
+            )}
+          &lt;/li&gt;
+        ))}
+      &lt;/ul&gt;
+      &lt;p className=&quot;st&quot; role=&quot;status&quot;&gt;{said}&lt;/p&gt;
+    &lt;/div&gt;
+  );
+}</code></pre></div>
+<div class="k-code"><div class="k-ch"><h3>aimemory.css</h3><button type="button" class="k-btn" data-k-copy aria-label="Copy aimemory.css">Copy</button></div><pre tabindex="0" role="region" aria-label="aimemory.css"><code>/* What the assistant remembers, from kindofui: https://kindofui.vercel.app/patterns/aimemory
+   SPDX-License-Identifier: MIT-0 */
+.kui-aimemory { --body: &quot;Figtree&quot;,system-ui,sans-serif; position: relative; overflow-wrap: break-word; color-scheme: light; display: flex; flex-direction: column; padding-bottom: 0; color: #1f2430; font: 13px/1.5 var(--body); gap: 8px; }
+/* fonts used (all on Google Fonts): Figtree */
+.kui-aimemory, .kui-aimemory *, .kui-aimemory *::before, .kui-aimemory *::after { box-sizing: border-box; }
+.kui-aimemory button { font: inherit; cursor: pointer; }
+.kui-aimemory [hidden] { display: none !important; }
+.kui-aimemory&gt;* { flex: none; }
+.kui-aimemory .b { min-height: 30px; padding: 4px 11px; border: 1px solid #b9c0cc; border-radius: 7px; background: #fff; color: #1f2430; font: 500 12.5px/1.3 var(--body); white-space: nowrap; }
+.kui-aimemory .b:hover { background: #f3f5f8; }
+.kui-aimemory .b.p { background: #1f2430; border-color: #1f2430; color: #fff; }
+.kui-aimemory .b.p:hover { background: #343b4b; }
+.kui-aimemory .b:disabled { color: #6b7280; background: #f3f5f8; cursor: default; }
+.kui-aimemory p { margin: 0; }
+@media (pointer:coarse) {
+  .kui-aimemory .b { min-height: 34px; }
+}
+.kui-aimemory .hd { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
+.kui-aimemory .st { min-height: 20px; color: #3c4454; }
+.kui-aimemory .sm { font-size: 12px; color: #5b6475; }
+.kui-aimemory ul { list-style: none; margin: 0; padding: 0; }
+.kui-aimemory input:not([type=&quot;checkbox&quot;]) { width: 100%; height: 32px; min-width: 0; border: 1px solid #868e9c; border-radius: 7px; padding: 0 10px; font: 13px var(--body); color: #1f2430; background: #fff; }
+.kui-aimemory .hd { min-height: 30px; }
+.kui-aimemory .use { display: flex; align-items: center; gap: 7px; min-height: 28px; }
+.kui-aimemory .use input { width: 15px; height: 15px; margin: 0; }
+.kui-aimemory li { display: flex; align-items: center; gap: 5px; min-height: 46px; border-top: 1px solid #e9ecf1; }
+.kui-aimemory li&gt;span { flex: 1; min-width: 0; line-height: 1.35; }
+.kui-aimemory li .sm { display: block; }
+.kui-aimemory li .b { padding: 4px 8px; }
+.kui-aimemory li form { display: flex; gap: 5px; width: 100%; }</code></pre></div>
+<p>This is a React 19 component with TypeScript types. It uses only React and plain CSS. The files are yours, so you can change them.</p>
+</div>
+<div data-k-fw="Vue" hidden>
+<div class="k-code"><div class="k-ch"><h3>Install</h3><button type="button" class="k-btn" data-k-copy aria-label="Copy Install">Copy</button></div><pre tabindex="0" role="region" aria-label="Install" class="k-wrap"><code>npx shadcn add https://kindofui.vercel.app/r/aimemory.json</code></pre></div>
+<p>Run the command in the folder of your project. It adds one file: <code>src/kindofui/aimemory.js</code>. <a href="/parts/aimemory.js" download>Or download the file.</a></p>
+<div class="k-code"><div class="k-ch"><h3>Use in Vue</h3><button type="button" class="k-btn" data-k-copy aria-label="Copy Use in Vue">Copy</button></div><pre tabindex="0" role="region" aria-label="Use in Vue" class="k-wrap"><code>&lt;script setup&gt;
+import './kindofui/aimemory.js';
+&lt;/script&gt;
+
+&lt;template&gt;
+  &lt;component is=&quot;kui-aimemory&quot; /&gt;
+&lt;/template&gt;</code></pre></div>
+<p>This is a custom element: one file that makes a new HTML tag. The text and data are fixed until you edit the file. The CSS of your page does not style the parts inside it. A value that a person enters does not go out with your form.</p>
+</div>
+<h2 class="k-h">More in AI patterns</h2>
+<ul class="k-links">
+<li><a href="/patterns/airules">Custom instructions</a><span>People write once how the AI must answer, in their own words. The instructions apply to every new answer.</span></li>
+<li><a href="/patterns/streaming">Streaming response</a><span>The answer appears word by word, so people can start to read at once. A Stop button shows while the AI writes.</span></li>
+<li><a href="/patterns/aisteps">Thinking and steps shown</a><span>While the AI works, one line says what it does now. When the answer is ready, the steps stay in a short list that people can open and close.</span></li>
+<li><a href="/patterns/toolcall">Tool call with input and result</a><span>When the AI uses a tool, one line in the chat names the tool and its state. The line opens to show what the AI sent and what came back.</span></li>
+<li><a href="/patterns/regenerate">Regenerate and refine</a><span>Short buttons change one thing about a result, such as its length or its tone. Each change makes a new version, and the old versions stay.</span></li>
+</ul>
+</main>
+<footer class="k-foot"><a href="/#aimemory">See this pattern in the full library</a></footer>
+<div id="k-say" role="status" style="position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)"></div>
+</div>
+<script>
+document.querySelectorAll('.s-aimm:not([data-started])').forEach(demo => {
+  demo.dataset.started = '';
+  const $ = (s, r = demo) => r.querySelector(s), $$ = (s, r = demo) => [...r.querySelectorAll(s)];
+
+  // memory: each fact shows where it comes from; people edit it, delete it or stop the use of the list
+  (() => { const s = demo; const ul = $('ul', s), st = $('.st', s), un = $('.un', s), use = $('.use input', s); let gone = null, now = -1;
+    const F = [['You teach in a primary school', 'Lesson plan, 12 Nov'], ['You want short answers', 'Email help, 20 Nov'], ['You do not eat meat', 'Dinner ideas, 1 Dec']], good = F[2];
+    const say = (t, bad) => { st.textContent = t; st.classList.toggle('err', !!bad); };
+    const draw = () => { ul.textContent = ''; F.forEach((x, i) => { const li = document.createElement('li'); ul.append(li);
+        if (i === now) { li.innerHTML = '<form><input aria-label="Correct this fact" autocomplete="off"><button class="b p">Save</button><button type="button" class="b">Cancel</button></form>'; const n = $('input', li); n.value = x[0]; const shut = m => { now = -1; draw(); $$('.ed', s)[i].focus({ preventScroll: true }); say(m || 'Nothing changed.'); };
+          $('[type="button"]', li).addEventListener('click', () => shut());
+          $('form', li).addEventListener('submit', e => { e.preventDefault(); const v = n.value.trim(); if (!v || v === x[0]) return shut(); F[i] = [v, 'Edited by you']; shut('Saved. New answers use the new fact.'); });
+          n.addEventListener('keydown', e => { if (e.key === 'Escape') { e.preventDefault(); e.stopPropagation(); shut(); } }); return; }
+        li.innerHTML = '<span><span class="tx"></span><span class="sm"></span></span><button type="button" class="b ed">Edit</button><button type="button" class="b de">Delete</button>'; $('.tx', li).textContent = x[0]; $('.sm', li).textContent = x[1];
+        $('.ed', li).setAttribute('aria-label', 'Edit: ' + x[0]); $('.de', li).setAttribute('aria-label', 'Delete: ' + x[0]);
+        $('.ed', li).addEventListener('click', () => { now = i; draw(); $('form input', s).focus({ preventScroll: true }); });
+        $('.de', li).addEventListener('click', e => { if (e.detail > 1) return; gone = [i, x]; F.splice(i, 1); now = -1; draw(); un.hidden = false; say('Deleted. New answers do not use it.'); un.focus({ preventScroll: true }); }); }); };
+    un.addEventListener('click', () => { F.splice(gone[0], 0, gone[1]); un.hidden = true; draw(); say('The fact is back.'); $$('.de', s)[gone[0]].focus({ preventScroll: true }); });
+    use.addEventListener('change', () => say(use.checked ? 'On. New answers use this list.' : 'Off. New answers do not use this list. Nothing was deleted.'));
+    $('.fail', s).addEventListener('click', () => { un.hidden = true; now = -1; use.checked = true; F.splice(0, 9, F[0] || good, ['You are allergic to eggs', 'Cake for my son, 4 Dec']); draw(); say('The last answer left out eggs because of this fact. But the allergy is your son\'s.', true); });
+    draw();
+  })();
+});
+</script>
+<script>
+(() => {
+/* ---------- Break it, the button: only the open card and the pattern page have it. The first press loads the tool (src/break/break-it.js) ---------- */
+/* stands under the demo, in one bar with the State menu. code() gives the html, css and js that visitors copy. Returns a switch: true puts the bar in, false takes it out */
+function breakBar(stage, id, code) {
+  if (/^(kinetic|genz)$/.test(id)) return () => {};   /* a moving band of words and a collage: nothing to press, and their words run over the edges on purpose */
+  const root = document.createElement('div'); root.className = 'brk'; root.innerHTML = '<div class="brk-bar"><button type="button" class="brk-open" aria-expanded="false">Break it</button></div><p class="brk-say" role="status">Put this demo under stress. The result is measured here, in your browser.</p>';
+  const open = root.querySelector('button'), line = root.querySelector('p'); let tool = null, menu = null;
+  const load = () => window.kuiBreakIt ? 0 : new Promise((ok, no) => { const s = document.createElement('script'); s.src = '/patterns/break-it.js'; s.onload = ok; s.onerror = () => { s.remove(); no(); }; document.head.append(s); });
+  open.addEventListener('click', async () => { if (!tool) { try { await load(); } catch (_) { root.classList.remove('brk-two'); line.textContent = 'This tool did not load. Check the network, then press the button again.'; return; } root.classList.toggle('brk-two', !!menu); tool = tool || window.kuiBreakIt(stage, id, code, root); } tool(open.ariaExpanded !== 'true'); });
+  return on => { if (!on) { if (tool) tool(false); if (menu) stage.after(menu); root.remove(); return; }
+    menu = stage.parentNode.querySelector('.state-menu'); stage.after(root); if (!menu) return; root.prepend(menu); root.classList.add('brk-two');
+    /* "Long text" is in this bar, where it works together with the other stresses. The State menu keeps it in the code and in the prompt */
+    const o = [...menu.querySelectorAll('option')].find(x => x.textContent === 'Long text'); if (o) o.remove(); };
+}
+const st = document.querySelector('.k-demo .stage'), c = n => { const p = document.querySelector('[data-k-fw="HTML"] pre[aria-label="' + n + '"]'); return p ? p.textContent : ''; };
+breakBar(st, 'aimemory', () => ({ html: c('HTML'), css: c('CSS'), js: c('JavaScript') }))(true);
+/* ---------- A demo that scrolls and holds nothing to focus: its frame takes the focus, so the arrow keys scroll it in every browser ---------- */
+/* Also on the pattern pages. Only while it scrolls. Copied code does not have it. A card is measured when it comes near the screen, not when the page loads */
+function rollKeys(stages) {
+  const FOC = 'a[href],button,input,select,textarea,summary,[tabindex],[contenteditable=true]', mine = new WeakMap();
+  const rolls = e => { const h = e.scrollHeight > e.clientHeight + 1, w = e.scrollWidth > e.clientWidth + 1; if ((!h && !w) || !e.clientWidth) return false; const c = e.ownerDocument.defaultView.getComputedStyle(e); return (h && /auto|scroll/.test(c.overflowY)) || (w && /auto|scroll/.test(c.overflowX)); };
+  const holds = e => [...e.querySelectorAll(FOC)].some(x => !mine.has(x) && x.tabIndex >= 0 && !x.disabled && x.checkVisibility({ visibilityProperty: true }));
+  function check(st) {
+    /* the keys of a list box or a menu come from its own control */
+    const all = [st, ...st.querySelectorAll('*')], on = all.filter(e => rolls(e) && (mine.has(e) || !e.matches('[tabindex="0"],input,select,textarea,[role=listbox],[role=menu]')) && !e.closest('[aria-hidden=true],[inert]') && !holds(e));
+    for (const e of all) {
+      if (on.includes(e)) { const add = mine.get(e) || {}; mine.set(e, add);
+        if (!e.hasAttribute('role') && /^(DIV|SPAN|PRE|FIGURE)$/.test(e.tagName)) add.role = 'group';
+        if (!e.hasAttribute('aria-label') && !e.hasAttribute('aria-labelledby')) add['aria-label'] = e === st ? 'Demo, scrolls' : 'Part of the demo, scrolls';
+        Object.assign(add, { tabindex: '0', 'data-roll': '' }); for (const k in add) if (e.getAttribute(k) !== add[k]) e.setAttribute(k, add[k]);
+      } else if (mine.has(e) && e !== e.ownerDocument.activeElement) { for (const k in mine.get(e)) e.removeAttribute(k); mine.delete(e); }
+    }
+  }
+  const wait = new Set(), soon = st => { if (!st || wait.has(st)) return; wait.add(st); setTimeout(() => { wait.delete(st); check(st); }, 300); };
+  const size = new ResizeObserver(es => es.forEach(x => soon(x.target)));
+  const words = new MutationObserver(ms => ms.forEach(m => soon((m.target.closest ? m.target : m.target.parentElement).closest('.stage'))));
+  const near = new IntersectionObserver(es => es.forEach(x => { if (!x.isIntersecting) return; near.unobserve(x.target); check(x.target); size.observe(x.target); words.observe(x.target, { childList: true, subtree: true, attributes: true, attributeFilter: ['hidden', 'data-state'] }); }), { rootMargin: '200px 0px' });
+  stages.forEach(st => near.observe(st));
+  return check;
+}
+window.kuiRolls = rollKeys([st]);
+})();
+</script>
+<script>
+(() => {
+  const say = document.getElementById('k-say');
+  document.querySelectorAll('[data-k-copy]').forEach(b => b.addEventListener('click', async () => {
+    const pre = b.closest('.k-code,.k-add').querySelector('pre'); let ok = true;
+    try { await navigator.clipboard.writeText(pre.textContent); } catch (_) { ok = false; const r = document.createRange(); r.selectNodeContents(pre); const s = getSelection(); s.removeAllRanges(); s.addRange(r); }
+    b.textContent = ok ? 'Copied' : 'Press Ctrl+C'; say.textContent = ok ? 'Copied' : 'The text is selected. Press Ctrl+C to copy it.';
+    setTimeout(() => { b.textContent = 'Copy'; say.textContent = ''; }, 2000);
+  }));
+})();
+(() => {
+  const pick = document.getElementById('k-pick'), show = v => document.querySelectorAll('[data-k-fw]').forEach(e => { e.hidden = e.dataset.kFw !== v; });
+  pick.hidden = false; let v = null; try { v = localStorage.getItem('kui-code'); } catch (_) {}
+  const old = [...pick.querySelectorAll('input')].find(i => i.value === v); if (old) old.checked = true;
+  show(pick.querySelector('input:checked').value);
+  pick.addEventListener('change', e => { show(e.target.value); try { localStorage.setItem('kui-code', e.target.value); } catch (_) {} });
+})();
+</script>
+</body>
+</html>

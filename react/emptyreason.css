@@ -1,0 +1,11 @@
+/* None, unknown or not applicable, from kindofui: https://kindofui.vercel.app/patterns/emptyreason
+   SPDX-License-Identifier: MIT-0 */
+.kui-emptyreason { --body: "Figtree",system-ui,sans-serif; position: relative; overflow-wrap: break-word; color-scheme: light; height: auto; color: #1f2430; font: 13px/1.4 var(--body); display: flex; flex-direction: column; gap: 7px; }
+/* fonts used (all on Google Fonts): Figtree */
+.kui-emptyreason, .kui-emptyreason *, .kui-emptyreason *::before, .kui-emptyreason *::after { box-sizing: border-box; }
+.kui-emptyreason table { width: 100%; border-collapse: collapse; font-size: 13px; }
+.kui-emptyreason caption { text-align: left; font-weight: 600; font-size: 14px; padding-bottom: 3px; }
+.kui-emptyreason th, .kui-emptyreason td { padding: 4px 0; border-top: 1px solid #e3e6ec; font-weight: 400; text-align: left; vertical-align: top; }
+.kui-emptyreason td, .kui-emptyreason th:last-child { text-align: right; padding-left: 12px; font-variant-numeric: tabular-nums; }
+.kui-emptyreason thead th { border: 0; font-size: 12px; color: #5b6475; }
+.kui-emptyreason :is(caption,tbody th) { overflow-wrap: anywhere; }

@@ -1,0 +1,25 @@
+{
+ "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+ "name": "react-bento",
+ "type": "registry:item",
+ "title": "Bento grid for React",
+ "description": "Rounded tiles of different sizes packed into one grid. The biggest tile holds the headline feature and small tiles hold single facts.",
+ "categories": [
+  "styles"
+ ],
+ "files": [
+  {
+   "path": "react/bento.tsx",
+   "type": "registry:file",
+   "target": "~/src/kindofui/react/bento.tsx",
+   "content": "// Bento grid, from kindofui: https://kindofui.vercel.app/patterns/bento\n// SPDX-License-Identifier: MIT-0\n'use client';\nimport type { ComponentProps, ReactNode } from 'react';\nimport './bento.css';\n\nexport type BentoGridProps = ComponentProps<'div'> & { columns?: number };\n\n/** Boxes with different sizes that fill one block. Put <BentoTile> in it. */\nexport function BentoGrid({ columns = 4, className = '', style, ...rest }: BentoGridProps) {\n  return <div {...rest} className={`kui-bento ${className}`.trim()} style={{ gridTemplateColumns: `repeat(${columns}, minmax(0, 1fr))`, ...style }} />;\n}\n\nexport type BentoTileProps = ComponentProps<'div'> & {\n  /** The small line at the top. */\n  label: ReactNode;\n  /** The large words or the number. */\n  value?: ReactNode;\n  /** Two columns. */\n  wide?: boolean;\n  /** Two rows, and larger words. */\n  tall?: boolean;\n  tone?: 'white' | 'dark' | 'green' | 'blue';\n};\n\nexport function BentoTile({ label, value, wide, tall, tone = 'white', className = '', children, ...rest }: BentoTileProps) {\n  return (\n    <div {...rest} className={[wide && 'wide', tall && 'tall', tone !== 'white' && tone, className].filter(Boolean).join(' ') || undefined}>\n      <span>{label}</span>{value && <big>{value}</big>}{children}\n    </div>\n  );\n}\n"
+  },
+  {
+   "path": "react/bento.css",
+   "type": "registry:file",
+   "target": "~/src/kindofui/react/bento.css",
+   "content": "/* Bento grid, from kindofui: https://kindofui.vercel.app/patterns/bento\n   SPDX-License-Identifier: MIT-0 */\n.kui-bento { --display: \"Bricolage Grotesque\",system-ui,sans-serif; position: relative; overflow-wrap: break-word; font: 15px/1.55 system-ui, sans-serif; color: #1f2430; color-scheme: light; background: #ebebee; padding: 10px; display: grid; grid-template-columns: repeat(4,minmax(0,1fr)); gap: 8px; container-type: inline-size; grid-auto-rows: minmax(84px,auto); }\n/* fonts used (all on Google Fonts): Bricolage Grotesque */\n.kui-bento, .kui-bento *, .kui-bento *::before, .kui-bento *::after { box-sizing: border-box; }\n.kui-bento > div { background: #fff; border-radius: 14px; padding: 10px; color: #111; display: flex; flex-direction: column; justify-content: space-between; overflow: clip; font-size: 10.5px; line-height: 1.25; }\n.kui-bento big { font: 700 20px/1 var(--display); display: block; }\n@container (max-width:380px) {\n  .kui-bento > div { padding: 8px; }\n  .kui-bento big { font-size: 15px; }\n}\n@container (max-width:300px) {\n  .kui-bento > div { padding: 7px; }\n  .kui-bento big { font-size: 12.5px; }\n}\n.kui-bento .bars { display: flex; gap: 3px; align-items: end; height: 22px; }\n.kui-bento .bars i { flex: 1; background: #111; border-radius: 2px; }\n.kui-bento .wide { grid-column: span 2; }\n.kui-bento .tall { grid-row: span 2; }\n.kui-bento .dark { background: linear-gradient(155deg,#1d1d20,#43444b); color: #fff; }\n.kui-bento .green { background: #d9f99d; }\n.kui-bento .blue { background: #dbe7ff; }\n.kui-bento .tall big { font-size: 24px; }\n@container (max-width: 380px) {\n  .kui-bento .tall big { font-size: 21px; }\n}\n@container (max-width: 300px) {\n  .kui-bento .tall big { font-size: 18px; }\n}\n"
+  }
+ ],
+ "docs": "React 19 and TypeScript. Import from ./kindofui/react/bento. Help: https://kindofui.vercel.app/patterns/bento"
+}

@@ -6,6 +6,7 @@
 <script>try{var kt=localStorage.getItem("kui-theme");if(kt==="light"||kt==="dark")document.documentElement.setAttribute("data-theme",kt)}catch(e){}</script>
 <script>window.va=window.va||function(){(window.vaq=window.vaq||[]).push(arguments)};</script>
 <script defer src="/_vercel/insights/script.js"></script>
+<script>addEventListener("load",function(){try{navigator.serviceWorker.register("/sw.js").catch(function(){})}catch(e){}})</script>
 <title>Microinteractions: live demo, when to use it and code | kindofui</title>
 <meta name="description" content="Small animations that confirm an action happened: a heart that pops, a switch that slides, a button that says &quot;Copied&quot;.">
 <link rel="canonical" href="https://kindofui.vercel.app/patterns/micro">
@@ -34,7 +35,7 @@ body{margin:0;background:var(--k-bg);color:var(--k-fg);font:400 16px/1.6 Figtree
 .k-page a{color:var(--k-fg);text-underline-offset:3px}
 .k-top nav a{font-size:14px;font-weight:500;text-decoration:none}
 .k-page a:hover{text-decoration:underline}
-.k-page a:focus-visible,.k-btn:focus-visible,.k-code pre:focus-visible{outline:2px solid var(--k-accent);outline-offset:2px}
+.k-page a:focus-visible,.k-btn:focus-visible,.k-code pre:focus-visible,.k-add pre:focus-visible{outline:2px solid var(--k-accent);outline-offset:2px}
 .k-sec{margin:0 0 4px;font-size:14px;color:var(--k-muted)}
 .k-page h1{margin:0 0 12px;font:700 39px/1.12 "Bricolage Grotesque",system-ui,sans-serif;letter-spacing:-.02em;overflow-wrap:anywhere}
 .k-page h2.k-h{margin:40px 0 12px;font:700 25px/1.15 "Bricolage Grotesque",system-ui,sans-serif;letter-spacing:-.01em}
@@ -43,29 +44,62 @@ body{margin:0;background:var(--k-bg);color:var(--k-fg);font:400 16px/1.6 Figtree
 .k-facts{margin:24px 0 0}
 .k-facts div{padding:12px 0;border-bottom:1px solid var(--k-line)}
 .k-facts dt{font-weight:600}
-.k-facts dd{margin:0;color:var(--k-muted)}
-.k-code{margin:0 0 20px}
+.k-facts dd{margin:0;color:var(--k-muted);overflow-wrap:anywhere}
+.k-facts ul{margin:0;padding:0 0 0 20px}
+.k-facts li{margin:2px 0}
+.k-sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.k-code,.k-add{margin:0 0 20px}
 .k-ch{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:8px}
 .k-ch h3{margin:0;font:600 16px/1.4 Figtree,system-ui,sans-serif}
-.k-code pre{margin:0;max-height:360px;overflow:auto;padding:14px;border:1px solid var(--k-line);border-radius:10px;background:var(--k-surface);color:var(--k-fg);font:13px/1.55 "JetBrains Mono",ui-monospace,monospace;tab-size:2}
+.k-code pre,.k-add pre{margin:0;max-height:360px;overflow:auto;padding:14px;border:1px solid var(--k-line);border-radius:10px;background:var(--k-surface);color:var(--k-fg);font:13px/1.55 "JetBrains Mono",ui-monospace,monospace;tab-size:2}
 .k-code pre.k-wrap{white-space:pre-wrap;overflow-wrap:anywhere}
+.k-more summary{display:list-item;padding:10px 0;font-weight:600;cursor:pointer}
+.k-more p{margin:0 0 12px;color:var(--k-muted)}
 .k-btn{min-height:36px;padding:0 12px;border:1px solid var(--k-line);border-radius:10px;background:var(--k-surface);color:var(--k-fg);font:500 14px/1.2 Figtree,system-ui,sans-serif;cursor:pointer}
 .k-btn:hover{border-color:var(--k-field)}
+.k-pick{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin:0 0 20px;padding:0;border:0;min-width:0}
+.k-pick[hidden],[data-k-fw][hidden]{display:none}
+.k-pick legend{float:left;margin-right:4px;padding:0;color:var(--k-muted)}
+.k-pick label{position:relative}
+.k-pick input{position:absolute;opacity:0;width:1px;height:1px}
+.k-pick span{display:inline-flex;align-items:center;min-height:36px;padding:0 14px;border:1px solid var(--k-line);border-radius:10px;background:var(--k-surface);font:500 14px/1.2 Figtree,system-ui,sans-serif;cursor:pointer}
+.k-pick input:checked+span{background:var(--k-fg);border-color:var(--k-fg);color:var(--k-bg)}
+.k-pick input:focus-visible+span{outline:2px solid var(--k-accent);outline-offset:2px}
+[data-k-fw]>p{margin:0 0 20px}
+[data-k-fw]>p code{font:14px/1.5 "JetBrains Mono",ui-monospace,monospace;overflow-wrap:anywhere}
+.k-shot{margin:6px 0 4px}
+.k-shot>a{display:block;width:fit-content;max-width:100%}
+.k-shot>a[hidden]{display:none}
+.k-shot img{display:block;max-width:100%;height:auto;border:1px solid var(--k-line);border-radius:8px;box-sizing:border-box}
+.k-shot figcaption{margin-top:10px}
+.k-shot figcaption p{margin:0 0 4px}
+.k-shot .k-small{font-size:14px}
+.k-shot b{font-weight:600;color:var(--k-fg)}
 .k-links{list-style:none;margin:0;padding:0}
 .k-links li{border-bottom:1px solid var(--k-line);padding:4px 0 10px}
 .k-links span{display:block;font-size:14px;color:var(--k-muted)}
 .k-wide .k-links{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,340px),1fr));gap:0 32px}
+.k-keys dl{margin:0}
+.k-keys dl>div{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2fr);gap:0 20px;padding:8px 0;border-bottom:1px solid var(--k-line)}
+.k-keys dd{margin:0;color:var(--k-muted)}
+.k-keys h3{margin:20px 0 4px;font:600 16px/1.4 Figtree,system-ui,sans-serif}
+.k-keys kbd{display:inline-block;padding:0 7px;border:1px solid var(--k-line);border-radius:6px;background:var(--k-surface);font:500 14px/1.6 Figtree,system-ui,sans-serif;white-space:nowrap}
+.k-keys p{margin:12px 0 0;font-size:14px;color:var(--k-muted)}
 .k-foot{margin-top:48px;font-size:14px;color:var(--k-muted)}
 @media (max-width:640px){.k-page h1{font-size:31px}.k-lead{font-size:16px}}
-@media (pointer:coarse){.k-btn{min-height:44px}}
+@media (max-width:430px){.k-keys dl>div{grid-template-columns:minmax(0,1fr)}}
+@media (pointer:coarse){.k-btn,.k-pick span{min-height:44px}}
+@media (forced-colors:active){.k-pick input:checked+span{forced-color-adjust:none;background:Highlight;color:HighlightText}}
 @media (prefers-reduced-motion:reduce){.k-demo *,.k-demo *::before,.k-demo *::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}}
 </style>
 <style>
 :root { --mono: "JetBrains Mono",ui-monospace,monospace; }
 /* fonts used (all on Google Fonts): JetBrains Mono */
+/* the tag styles of your page do not change this demo */
+.s-micro :where(button, figure, figcaption) { all: revert; }
 /* base styles the site gives every demo (scoped to this demo) */
 .s-micro, .s-micro *, .s-micro *::before, .s-micro *::after { box-sizing: border-box; }
-.s-micro { position: relative; height: 290px; border-bottom: 1px solid transparent; overflow: hidden; font: 15px/1.55 system-ui, sans-serif; color: #1f2430; color-scheme: light; }
+.s-micro { position: relative; height: 290px; border-bottom: 1px solid transparent; overflow: hidden auto; overflow-wrap: break-word; font: 15px/1.55 system-ui, sans-serif; color: #1f2430; color-scheme: light; }
 .s-micro button { font: inherit; cursor: pointer; }
 .s-micro { background: #fff; color: #1f2430; display: flex; align-items: center; justify-content: center; gap: 26px; flex-wrap: wrap; padding: 14px; }
 .s-micro .like { border: 1px solid #e5e7eb; background: #fff; border-radius: 999px; padding: 8px 16px; display: flex; gap: 8px; align-items: center; font-weight: 600; font-variant-numeric: tabular-nums; }
@@ -76,24 +110,49 @@ body{margin:0;background:var(--k-bg);color:var(--k-fg);font:400 16px/1.6 Figtree
 .s-micro .tg[aria-pressed="true"] { background: #22c55e; }
 .s-micro .tg[aria-pressed="true"]::after { left: 25px; }
 .s-micro .cp { border: 0; background: #111827; color: #fff; border-radius: 8px; padding: 9px 16px; min-width: 110px; transition: background .2s; }
-.s-micro .cp.ok { background: #16a34a; }
+.s-micro .cp.ok { background: #15803d; }
 .s-micro figure { margin: 0; display: grid; gap: 8px; justify-items: center; font: 11px var(--mono); color: #6e6e6e; }
 @keyframes pop {
   40%{transform:scale(1.45)}
 }
 
 </style>
+<style>
+/* ---------- Break it: the bar under the open demo, in the look of the State menu (src/js/30-break-it.js) ---------- */
+.brk{display:flex;flex-wrap:wrap;gap:6px 16px;align-items:center;padding:10px 20px;border-bottom:1px solid var(--k-line,var(--line,#d5dae2));background:var(--k-surface,var(--surface,#fff));color:var(--k-muted,var(--muted,#596273));font:400 14px/1.5 system-ui,sans-serif;font-family:var(--body,Figtree,system-ui,sans-serif)}
+.brk .state-menu{flex:1 1 420px;padding:0;border:0;background:none}
+.brk-bar,.brk-set{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+.brk-set[hidden],.brk-set [hidden],.brk-in .state-menu,.brk-two:not(.brk-in) .brk-say{display:none}
+.brk button{min-height:36px;padding:0 12px;border:1px solid var(--k-field,var(--field-line,#6f7888));border-radius:8px;background:var(--k-surface,var(--surface,#fff));color:var(--k-fg,var(--fg,#151821));font:inherit;font-weight:500;cursor:pointer}
+.brk button[aria-pressed="true"]{border-color:var(--k-fg,var(--fg,#151821));background:var(--k-fg,var(--fg,#151821));color:var(--k-surface,var(--surface,#fff))}
+.brk .brk-reset{padding:0 4px;border-color:transparent;text-decoration:underline;text-underline-offset:3px}
+.brk .brk-reset[aria-disabled="true"]{color:var(--k-muted,var(--muted,#596273));text-decoration:none;cursor:default}
+.brk button:focus-visible{outline:2px solid var(--k-accent,var(--accent,#3557e0));outline-offset:2px}
+.brk-say{flex:1 1 300px;min-width:0;margin:0;font:inherit;overflow-wrap:anywhere}
+.brk-in .brk-bar{flex:1 1 100%}
+.brk-in .brk-say{min-height:42px;color:var(--k-fg,var(--fg,#151821))}
+.brk-away{display:none!important}
+.brk-box{position:relative;border-bottom:1px solid var(--k-line,var(--line,#d5dae2))}
+.brk-frame{position:absolute;top:0;left:0;display:block;width:100%;height:290px;margin:0 auto;border:0;visibility:hidden;background:#fff;color-scheme:light}
+.brk-frame.brk-on{position:static;visibility:visible}
+.brk-frame.brk-off{pointer-events:none}
+@media (pointer:coarse){.brk button{min-height:44px}}
+@media (forced-colors:active){.brk button[aria-pressed="true"]{forced-color-adjust:none;background:Highlight;color:HighlightText}}
+/* ---------- The focus ring of a demo that scrolls can be seen: inside the frame, or around a row in it (src/js/31-scroll-keys.js) ---------- */
+[data-roll]:focus-visible{outline:2px solid var(--ring,#3557e0);outline-offset:2px}
+.stage[data-roll]:focus-visible{outline-offset:-3px}
+</style>
 </head>
 <body>
 <div class="k-page">
-<header class="k-top"><a class="k-brand" href="/">kindofui</a><nav aria-label="Site"><a href="/patterns/">All patterns</a><a href="https://github.com/xeyynon/kindofUI">GitHub</a></nav></header>
+<header class="k-top"><a class="k-brand" href="/">kindofui</a><nav aria-label="Site"><a href="/patterns/">All patterns</a><a href="/guides/">Guides</a><a href="https://github.com/xeyynon/kindofUI">GitHub</a></nav></header>
 <main>
 <p class="k-sec">Components and UX patterns</p>
 <h1>Microinteractions</h1>
 <p class="k-lead">Small animations that confirm an action happened: a heart that pops, a switch that slides, a button that says &quot;Copied&quot;.</p>
 <div class="k-demo" role="group" aria-label="Live demo: Microinteractions">
 <div class="stage s-micro">
-    <figure><button class="like" id="like" aria-pressed="false"><svg viewBox="0 0 24 24"><path d="M12 21s-7-4.5-9.5-9A5.5 5.5 0 0 1 12 6a5.5 5.5 0 0 1 9.5 6c-2.5 4.5-9.5 9-9.5 9z"></path></svg><span id="like-n">128</span></button><figcaption>Like</figcaption></figure>
+    <figure><button class="like" id="like" aria-pressed="false"><svg viewBox="0 0 24 24" role="img" aria-label="Like"><path d="M12 21s-7-4.5-9.5-9A5.5 5.5 0 0 1 12 6a5.5 5.5 0 0 1 9.5 6c-2.5 4.5-9.5 9-9.5 9z"></path></svg><span id="like-n">128</span></button><figcaption>Like</figcaption></figure>
     <figure><button class="tg" aria-pressed="false" aria-label="Notifications" data-toggle></button><figcaption>Toggle</figcaption></figure>
     <figure><button class="cp" id="copy">Copy link</button><figcaption>Feedback</figcaption></figure>
   </div>
@@ -102,7 +161,11 @@ body{margin:0;background:var(--k-bg);color:var(--k-fg);font:400 16px/1.6 Figtree
 <dl class="k-facts">
 <div><dt>Good for</dt><dd>Confirmation of actions, and a little delight.</dd></div>
 <div><dt>Watch out</dt><dd>Slow or flashy effects that delay the task.</dd></div>
+<div><dt>Use something else when</dt><dd><ul><li>The action can fail, or the result needs words: <a href="/patterns/inlinestatus">Inline message vs toast</a></li><li>The wait is longer than about one second: <a href="/patterns/loaders">Loaders &amp; progress</a></li></ul></dd></div>
+<div><dt>Make it work for everyone</dt><dd><ul><li>When the text changes to &quot;Copied&quot;, tell screen readers too. WCAG 2.2, Status Messages (4.1.3). The demo does not do this yet.</li><li>Give the heart a name, such as &quot;Like&quot;. A number alone does not say what the button does. WCAG 2.2, Name, Role, Value (4.1.2). The demo does not do this yet.</li></ul></dd></div>
 <div><dt>Seen in</dt><dd>Twitter/X like, iOS switches, Stripe copy buttons.</dd></div>
+<div><dt>Use it in a real product</dt><dd><a href="https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Properties/position" target="_blank" rel="noopener noreferrer">MDN Web Docs<span class="k-sr"> (opens in a new tab)</span></a>. Press Copy on a code example. Checked on 2026-12-24.</dd></div>
+<div><dt>Source</dt><dd>Expert advice, <a href="https://www.nngroup.com/articles/microinteractions/#:~:text=Microinteractions%20provide%20feedback%20to%20the%20user">Nielsen Norman Group, Microinteractions in User Experience</a>: “Microinteractions provide feedback to the user”. It backs: “Small animations that confirm an action happened”. Quote found on 24 Dec 2026.</dd></div>
 <div><dt>Browser support</dt><dd>Works in all major browsers (Baseline Widely available). Browsers support every web feature that the site found in this code.</dd></div>
 </dl>
 <h2 class="k-h">Prompt for an AI assistant</h2>
@@ -111,7 +174,14 @@ body{margin:0;background:var(--k-bg);color:var(--k-fg);font:400 16px/1.6 Figtree
 What it is: Small animations that confirm an action happened: a heart that pops, a switch that slides, a button that says &quot;Copied&quot;.
 Good for: Confirmation of actions, and a little delight.
 Watch out: Slow or flashy effects that delay the task.
+Use something else when:
+- The action can fail, or the result needs words: Inline message vs toast
+- The wait is longer than about one second: Loaders &amp; progress
+Make it work for everyone:
+- When the text changes to &quot;Copied&quot;, tell screen readers too. WCAG 2.2, Status Messages (4.1.3). The demo does not do this yet.
+- Give the heart a name, such as &quot;Like&quot;. A number alone does not say what the button does. WCAG 2.2, Name, Role, Value (4.1.2). The demo does not do this yet.
 Seen in: Twitter/X like, iOS switches, Stripe copy buttons
+Source: Expert advice, Nielsen Norman Group, &quot;Microinteractions in User Experience&quot;: &quot;Microinteractions provide feedback to the user&quot;. It backs: &quot;Small animations that confirm an action happened&quot;. https://www.nngroup.com/articles/microinteractions/ (quote found on 24 Dec 2026)
 Browser support: Works in all major browsers (Baseline Widely available). Browsers support every web feature that the site found in this code.
 
 Requirements:
@@ -125,16 +195,20 @@ Requirements:
 
 Use the kindofui reference code below for the look and behaviour. Adapt it to my project. Do not paste it as is.</code></pre></div>
 <h2 class="k-h">Code</h2>
+<fieldset class="k-pick" id="k-pick" hidden><legend>Code for</legend><label><input type="radio" name="k-fw" value="HTML" checked><span>HTML</span></label><label><input type="radio" name="k-fw" value="React"><span>React</span></label><label><input type="radio" name="k-fw" value="Vue"><span>Vue</span></label></fieldset>
+<div data-k-fw="HTML">
 <div class="k-code"><div class="k-ch"><h3>HTML</h3><button type="button" class="k-btn" data-k-copy aria-label="Copy HTML">Copy</button></div><pre tabindex="0" role="region" aria-label="HTML"><code>&lt;div class=&quot;stage s-micro&quot;&gt;
-    &lt;figure&gt;&lt;button class=&quot;like&quot; id=&quot;like&quot; aria-pressed=&quot;false&quot;&gt;&lt;svg viewBox=&quot;0 0 24 24&quot;&gt;&lt;path d=&quot;M12 21s-7-4.5-9.5-9A5.5 5.5 0 0 1 12 6a5.5 5.5 0 0 1 9.5 6c-2.5 4.5-9.5 9-9.5 9z&quot;&gt;&lt;/path&gt;&lt;/svg&gt;&lt;span id=&quot;like-n&quot;&gt;128&lt;/span&gt;&lt;/button&gt;&lt;figcaption&gt;Like&lt;/figcaption&gt;&lt;/figure&gt;
+    &lt;figure&gt;&lt;button class=&quot;like&quot; id=&quot;like&quot; aria-pressed=&quot;false&quot;&gt;&lt;svg viewBox=&quot;0 0 24 24&quot; role=&quot;img&quot; aria-label=&quot;Like&quot;&gt;&lt;path d=&quot;M12 21s-7-4.5-9.5-9A5.5 5.5 0 0 1 12 6a5.5 5.5 0 0 1 9.5 6c-2.5 4.5-9.5 9-9.5 9z&quot;&gt;&lt;/path&gt;&lt;/svg&gt;&lt;span id=&quot;like-n&quot;&gt;128&lt;/span&gt;&lt;/button&gt;&lt;figcaption&gt;Like&lt;/figcaption&gt;&lt;/figure&gt;
     &lt;figure&gt;&lt;button class=&quot;tg&quot; aria-pressed=&quot;false&quot; aria-label=&quot;Notifications&quot; data-toggle&gt;&lt;/button&gt;&lt;figcaption&gt;Toggle&lt;/figcaption&gt;&lt;/figure&gt;
     &lt;figure&gt;&lt;button class=&quot;cp&quot; id=&quot;copy&quot;&gt;Copy link&lt;/button&gt;&lt;figcaption&gt;Feedback&lt;/figcaption&gt;&lt;/figure&gt;
   &lt;/div&gt;</code></pre></div>
 <div class="k-code"><div class="k-ch"><h3>CSS</h3><button type="button" class="k-btn" data-k-copy aria-label="Copy CSS">Copy</button></div><pre tabindex="0" role="region" aria-label="CSS"><code>:root { --mono: &quot;JetBrains Mono&quot;,ui-monospace,monospace; }
 /* fonts used (all on Google Fonts): JetBrains Mono */
+/* the tag styles of your page do not change this demo */
+.s-micro :where(button, figure, figcaption) { all: revert; }
 /* base styles the site gives every demo (scoped to this demo) */
 .s-micro, .s-micro *, .s-micro *::before, .s-micro *::after { box-sizing: border-box; }
-.s-micro { position: relative; height: 290px; border-bottom: 1px solid transparent; overflow: hidden; font: 15px/1.55 system-ui, sans-serif; color: #1f2430; color-scheme: light; }
+.s-micro { position: relative; height: 290px; border-bottom: 1px solid transparent; overflow: hidden auto; overflow-wrap: break-word; font: 15px/1.55 system-ui, sans-serif; color: #1f2430; color-scheme: light; }
 .s-micro button { font: inherit; cursor: pointer; }
 .s-micro { background: #fff; color: #1f2430; display: flex; align-items: center; justify-content: center; gap: 26px; flex-wrap: wrap; padding: 14px; }
 .s-micro .like { border: 1px solid #e5e7eb; background: #fff; border-radius: 999px; padding: 8px 16px; display: flex; gap: 8px; align-items: center; font-weight: 600; font-variant-numeric: tabular-nums; }
@@ -145,13 +219,19 @@ Use the kindofui reference code below for the look and behaviour. Adapt it to my
 .s-micro .tg[aria-pressed=&quot;true&quot;] { background: #22c55e; }
 .s-micro .tg[aria-pressed=&quot;true&quot;]::after { left: 25px; }
 .s-micro .cp { border: 0; background: #111827; color: #fff; border-radius: 8px; padding: 9px 16px; min-width: 110px; transition: background .2s; }
-.s-micro .cp.ok { background: #16a34a; }
+.s-micro .cp.ok { background: #15803d; }
 .s-micro figure { margin: 0; display: grid; gap: 8px; justify-items: center; font: 11px var(--mono); color: #6e6e6e; }
 @keyframes pop {
   40%{transform:scale(1.45)}
 }</code></pre></div>
-<div class="k-code"><div class="k-ch"><h3>JavaScript</h3><button type="button" class="k-btn" data-k-copy aria-label="Copy JavaScript">Copy</button></div><pre tabindex="0" role="region" aria-label="JavaScript"><code>(() =&gt; {
-  const $ = (s, r = document) =&gt; r.querySelector(s), $$ = (s, r = document) =&gt; [...r.querySelectorAll(s)];
+<div class="k-code"><div class="k-ch"><h3>JavaScript</h3><button type="button" class="k-btn" data-k-copy aria-label="Copy JavaScript">Copy</button></div><pre tabindex="0" role="region" aria-label="JavaScript"><code>document.querySelectorAll('.s-micro:not([data-started])').forEach(demo =&gt; {
+  // An id can be on a page only one time. The second copy gets &quot;-copy2&quot; after each id, the third &quot;-copy3&quot;.
+  let copy = 1; while (document.querySelector(`.s-micro[data-started=&quot;${copy}&quot;]`)) copy++;
+  demo.dataset.started = copy;
+  const end = copy &gt; 1 ? '-copy' + copy : '';
+  const own = id =&gt; id.endsWith(end) ? id : id + end;
+  demo.querySelectorAll('[id]').forEach(el =&gt; { el.id = own(el.id); });
+  const $ = (s, r = demo) =&gt; r.querySelector(s.replace(/#[\w-]+/g, own)), $$ = (s, r = demo) =&gt; [...r.querySelectorAll(s.replace(/#[\w-]+/g, own))];
 
   // generic toggles
   $$('[data-toggle]').forEach(b=&gt;b.addEventListener('click',()=&gt;b.setAttribute('aria-pressed',b.getAttribute('aria-pressed')!=='true')));
@@ -161,7 +241,119 @@ Use the kindofui reference code below for the look and behaviour. Adapt it to my
   like.addEventListener('click',()=&gt;{const on=!like.classList.contains('on');like.classList.toggle('on',on);like.setAttribute('aria-pressed',on);ln.textContent=128+(on?1:0)});
   const cp=$('#copy');
   cp.addEventListener('click',()=&gt;{try{navigator.clipboard&amp;&amp;navigator.clipboard.writeText('https://suryapratik.vercel.app/').catch(()=&gt;{})}catch(e){}cp.textContent='Copied ✓';cp.classList.add('ok');setTimeout(()=&gt;{cp.textContent='Copy link';cp.classList.remove('ok')},1500)});
-})();</code></pre></div>
+});</code></pre></div>
+</div>
+<div data-k-fw="React" hidden>
+<div class="k-code"><div class="k-ch"><h3>Install</h3><button type="button" class="k-btn" data-k-copy aria-label="Copy Install">Copy</button></div><pre tabindex="0" role="region" aria-label="Install" class="k-wrap"><code>npx shadcn add https://kindofui.vercel.app/r/react-micro.json</code></pre></div>
+<p>Run the command in the folder of your project. It adds two files to src/kindofui/react: micro.tsx and micro.css.</p>
+<div class="k-code"><div class="k-ch"><h3>Example</h3><button type="button" class="k-btn" data-k-copy aria-label="Copy Example">Copy</button></div><pre tabindex="0" role="region" aria-label="Example"><code>import { CopyButton, LikeButton } from './kindofui/react/micro';
+
+export default function App() {
+  return (
+    &lt;div style={{ display: 'flex', gap: 26, alignItems: 'center' }}&gt;
+      &lt;LikeButton label=&quot;Like&quot; others={128} /&gt;
+      &lt;CopyButton text=&quot;https://example.com/recipes/lemon-dal&quot;&gt;Copy link&lt;/CopyButton&gt;
+    &lt;/div&gt;
+  );
+}</code></pre></div>
+<div class="k-code"><div class="k-ch"><h3>micro.tsx</h3><button type="button" class="k-btn" data-k-copy aria-label="Copy micro.tsx">Copy</button></div><pre tabindex="0" role="region" aria-label="micro.tsx"><code>// Microinteractions, from kindofui: https://kindofui.vercel.app/patterns/micro
+// SPDX-License-Identifier: MIT-0
+'use client';
+import { useEffect, useRef, useState } from 'react';
+import type { ComponentProps, ReactNode } from 'react';
+import './micro.css';
+
+export type LikeButtonProps = Omit&lt;ComponentProps&lt;'button'&gt;, 'children'&gt; &amp; {
+  /** The name of the button, for a screen reader. */
+  label: string;
+  /** How many other people like it. The component adds this person. */
+  others?: number;
+  /** Leave it out, and the component keeps it itself. */
+  liked?: boolean;
+  defaultLiked?: boolean;
+  onLikedChange?: (liked: boolean) =&gt; void;
+};
+
+/** A heart that pops when it turns on. */
+export function LikeButton({ label, others = 0, liked, defaultLiked = false, onLikedChange, onClick, className = '', ...rest }: LikeButtonProps) {
+  const [own, setOwn] = useState(defaultLiked);
+  const now = liked ?? own;
+  const count = others + (now ? 1 : 0);
+
+  return (
+    &lt;span className=&quot;kui-micro&quot;&gt;
+      &lt;button type=&quot;button&quot; aria-label={`${label}, ${count}`} aria-pressed={now} {...rest} className={`like ${now ? 'on' : ''} ${className}`.trim()}
+        onClick={e =&gt; { onClick?.(e); if (e.defaultPrevented) return; if (liked === undefined) setOwn(!now); onLikedChange?.(!now); }}&gt;
+        &lt;svg viewBox=&quot;0 0 24 24&quot; aria-hidden=&quot;true&quot;&gt;&lt;path d=&quot;M12 21s-7-4.5-9.5-9A5.5 5.5 0 0 1 12 6a5.5 5.5 0 0 1 9.5 6c-2.5 4.5-9.5 9-9.5 9z&quot; /&gt;&lt;/svg&gt;
+        &lt;span&gt;{count.toLocaleString()}&lt;/span&gt;
+      &lt;/button&gt;
+    &lt;/span&gt;
+  );
+}
+
+export type CopyButtonProps = Omit&lt;ComponentProps&lt;'button'&gt;, 'children'&gt; &amp; {
+  /** What goes to the clipboard. */
+  text: string;
+  children: ReactNode;
+  /** The button shows this for a moment after it copied the text. */
+  done?: string;
+  /** The button shows this when the browser does not let the page copy. */
+  failed?: string;
+};
+
+/** A button that says when it copied. */
+export function CopyButton({ text, children, done = 'Copied ✓', failed = 'Not copied', onClick, className = '', ...rest }: CopyButtonProps) {
+  const [state, setState] = useState&lt;'ready' | 'done' | 'failed'&gt;('ready');
+  const timer = useRef&lt;ReturnType&lt;typeof setTimeout&gt;&gt;(undefined);
+  useEffect(() =&gt; () =&gt; clearTimeout(timer.current), []);
+
+  const copy = async () =&gt; {
+    let next: 'done' | 'failed' = 'done';
+    try { await navigator.clipboard.writeText(text); } catch { next = 'failed'; }
+    setState(next);
+    clearTimeout(timer.current);
+    timer.current = setTimeout(() =&gt; setState('ready'), 1500);
+  };
+
+  return (
+    &lt;span className=&quot;kui-micro&quot;&gt;
+      &lt;button type=&quot;button&quot; {...rest} className={`cp ${state === 'done' ? 'ok' : ''} ${className}`.trim()} onClick={e =&gt; { onClick?.(e); if (!e.defaultPrevented) void copy(); }}&gt;
+        {state === 'done' ? done : state === 'failed' ? failed : children}
+      &lt;/button&gt;
+      &lt;span className=&quot;sr&quot; role=&quot;status&quot;&gt;{state === 'done' ? done : state === 'failed' ? failed : ''}&lt;/span&gt;
+    &lt;/span&gt;
+  );
+}</code></pre></div>
+<div class="k-code"><div class="k-ch"><h3>micro.css</h3><button type="button" class="k-btn" data-k-copy aria-label="Copy micro.css">Copy</button></div><pre tabindex="0" role="region" aria-label="micro.css"><code>/* Microinteractions, from kindofui: https://kindofui.vercel.app/patterns/micro
+   SPDX-License-Identifier: MIT-0 */
+.kui-micro { --mono: &quot;JetBrains Mono&quot;,ui-monospace,monospace; position: relative; overflow-wrap: break-word; color-scheme: light; color: #1f2430; display: inline-flex; font: 11px var(--mono); }
+/* fonts used (all on Google Fonts): JetBrains Mono */
+.kui-micro, .kui-micro *, .kui-micro *::before, .kui-micro *::after { box-sizing: border-box; }
+.kui-micro button { font: inherit; cursor: pointer; }
+.kui-micro .like { border: 1px solid #e5e7eb; background: #fff; border-radius: 999px; padding: 8px 16px; display: flex; gap: 8px; align-items: center; font-weight: 600; font-variant-numeric: tabular-nums; }
+.kui-micro .like svg { width: 20px; height: 20px; fill: none; stroke: #555; stroke-width: 2; transition: transform .2s; }
+.kui-micro .like.on svg { fill: #f43f5e; stroke: #f43f5e; animation: kui-micro-pop .35s; }
+.kui-micro .cp { border: 0; background: #111827; color: #fff; border-radius: 8px; padding: 9px 16px; min-width: 110px; transition: background .2s; }
+.kui-micro .cp.ok { background: #15803d; }
+@keyframes kui-micro-pop { 40%{transform:scale(1.45)} }
+.kui-micro .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+@media (prefers-reduced-motion:reduce) {
+  .kui-micro .like.on svg { animation: none; }
+}</code></pre></div>
+<p>This is a React 19 component with TypeScript types. It uses only React and plain CSS. The files are yours, so you can change them.</p>
+</div>
+<div data-k-fw="Vue" hidden>
+<div class="k-code"><div class="k-ch"><h3>Install</h3><button type="button" class="k-btn" data-k-copy aria-label="Copy Install">Copy</button></div><pre tabindex="0" role="region" aria-label="Install" class="k-wrap"><code>npx shadcn add https://kindofui.vercel.app/r/micro.json</code></pre></div>
+<p>Run the command in the folder of your project. It adds one file: <code>src/kindofui/micro.js</code>. <a href="/parts/micro.js" download>Or download the file.</a></p>
+<div class="k-code"><div class="k-ch"><h3>Use in Vue</h3><button type="button" class="k-btn" data-k-copy aria-label="Copy Use in Vue">Copy</button></div><pre tabindex="0" role="region" aria-label="Use in Vue" class="k-wrap"><code>&lt;script setup&gt;
+import './kindofui/micro.js';
+&lt;/script&gt;
+
+&lt;template&gt;
+  &lt;component is=&quot;kui-micro&quot; /&gt;
+&lt;/template&gt;</code></pre></div>
+<p>This is a custom element: one file that makes a new HTML tag. The text and data are fixed until you edit the file. The CSS of your page does not style the parts inside it. A value that a person enters does not go out with your form.</p>
+</div>
 <h2 class="k-h">More in Components and UX patterns</h2>
 <ul class="k-links">
 <li><a href="/patterns/skeleton">Skeleton loading</a><span>Grey shimmering shapes show where content will be while it loads, so people see the layout early and the page doesn't jump.</span></li>
@@ -175,8 +367,14 @@ Use the kindofui reference code below for the look and behaviour. Adapt it to my
 <div id="k-say" role="status" style="position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)"></div>
 </div>
 <script>
-(() => {
-  const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
+document.querySelectorAll('.s-micro:not([data-started])').forEach(demo => {
+  // An id can be on a page only one time. The second copy gets "-copy2" after each id, the third "-copy3".
+  let copy = 1; while (document.querySelector(`.s-micro[data-started="${copy}"]`)) copy++;
+  demo.dataset.started = copy;
+  const end = copy > 1 ? '-copy' + copy : '';
+  const own = id => id.endsWith(end) ? id : id + end;
+  demo.querySelectorAll('[id]').forEach(el => { el.id = own(el.id); });
+  const $ = (s, r = demo) => r.querySelector(s.replace(/#[\w-]+/g, own)), $$ = (s, r = demo) => [...r.querySelectorAll(s.replace(/#[\w-]+/g, own))];
 
   // generic toggles
   $$('[data-toggle]').forEach(b=>b.addEventListener('click',()=>b.setAttribute('aria-pressed',b.getAttribute('aria-pressed')!=='true')));
@@ -186,17 +384,68 @@ Use the kindofui reference code below for the look and behaviour. Adapt it to my
   like.addEventListener('click',()=>{const on=!like.classList.contains('on');like.classList.toggle('on',on);like.setAttribute('aria-pressed',on);ln.textContent=128+(on?1:0)});
   const cp=$('#copy');
   cp.addEventListener('click',()=>{try{navigator.clipboard&&navigator.clipboard.writeText('https://suryapratik.vercel.app/').catch(()=>{})}catch(e){}cp.textContent='Copied ✓';cp.classList.add('ok');setTimeout(()=>{cp.textContent='Copy link';cp.classList.remove('ok')},1500)});
+});
+</script>
+<script>
+(() => {
+/* ---------- Break it, the button: only the open card and the pattern page have it. The first press loads the tool (src/break/break-it.js) ---------- */
+/* stands under the demo, in one bar with the State menu. code() gives the html, css and js that visitors copy. Returns a switch: true puts the bar in, false takes it out */
+function breakBar(stage, id, code) {
+  if (/^(kinetic|genz)$/.test(id)) return () => {};   /* a moving band of words and a collage: nothing to press, and their words run over the edges on purpose */
+  const root = document.createElement('div'); root.className = 'brk'; root.innerHTML = '<div class="brk-bar"><button type="button" class="brk-open" aria-expanded="false">Break it</button></div><p class="brk-say" role="status">Put this demo under stress. The result is measured here, in your browser.</p>';
+  const open = root.querySelector('button'), line = root.querySelector('p'); let tool = null, menu = null;
+  const load = () => window.kuiBreakIt ? 0 : new Promise((ok, no) => { const s = document.createElement('script'); s.src = '/patterns/break-it.js'; s.onload = ok; s.onerror = () => { s.remove(); no(); }; document.head.append(s); });
+  open.addEventListener('click', async () => { if (!tool) { try { await load(); } catch (_) { root.classList.remove('brk-two'); line.textContent = 'This tool did not load. Check the network, then press the button again.'; return; } root.classList.toggle('brk-two', !!menu); tool = tool || window.kuiBreakIt(stage, id, code, root); } tool(open.ariaExpanded !== 'true'); });
+  return on => { if (!on) { if (tool) tool(false); if (menu) stage.after(menu); root.remove(); return; }
+    menu = stage.parentNode.querySelector('.state-menu'); stage.after(root); if (!menu) return; root.prepend(menu); root.classList.add('brk-two');
+    /* "Long text" is in this bar, where it works together with the other stresses. The State menu keeps it in the code and in the prompt */
+    const o = [...menu.querySelectorAll('option')].find(x => x.textContent === 'Long text'); if (o) o.remove(); };
+}
+const st = document.querySelector('.k-demo .stage'), c = n => { const p = document.querySelector('[data-k-fw="HTML"] pre[aria-label="' + n + '"]'); return p ? p.textContent : ''; };
+breakBar(st, 'micro', () => ({ html: c('HTML'), css: c('CSS'), js: c('JavaScript') }))(true);
+/* ---------- A demo that scrolls and holds nothing to focus: its frame takes the focus, so the arrow keys scroll it in every browser ---------- */
+/* Also on the pattern pages. Only while it scrolls. Copied code does not have it. A card is measured when it comes near the screen, not when the page loads */
+function rollKeys(stages) {
+  const FOC = 'a[href],button,input,select,textarea,summary,[tabindex],[contenteditable=true]', mine = new WeakMap();
+  const rolls = e => { const h = e.scrollHeight > e.clientHeight + 1, w = e.scrollWidth > e.clientWidth + 1; if ((!h && !w) || !e.clientWidth) return false; const c = e.ownerDocument.defaultView.getComputedStyle(e); return (h && /auto|scroll/.test(c.overflowY)) || (w && /auto|scroll/.test(c.overflowX)); };
+  const holds = e => [...e.querySelectorAll(FOC)].some(x => !mine.has(x) && x.tabIndex >= 0 && !x.disabled && x.checkVisibility({ visibilityProperty: true }));
+  function check(st) {
+    /* the keys of a list box or a menu come from its own control */
+    const all = [st, ...st.querySelectorAll('*')], on = all.filter(e => rolls(e) && (mine.has(e) || !e.matches('[tabindex="0"],input,select,textarea,[role=listbox],[role=menu]')) && !e.closest('[aria-hidden=true],[inert]') && !holds(e));
+    for (const e of all) {
+      if (on.includes(e)) { const add = mine.get(e) || {}; mine.set(e, add);
+        if (!e.hasAttribute('role') && /^(DIV|SPAN|PRE|FIGURE)$/.test(e.tagName)) add.role = 'group';
+        if (!e.hasAttribute('aria-label') && !e.hasAttribute('aria-labelledby')) add['aria-label'] = e === st ? 'Demo, scrolls' : 'Part of the demo, scrolls';
+        Object.assign(add, { tabindex: '0', 'data-roll': '' }); for (const k in add) if (e.getAttribute(k) !== add[k]) e.setAttribute(k, add[k]);
+      } else if (mine.has(e) && e !== e.ownerDocument.activeElement) { for (const k in mine.get(e)) e.removeAttribute(k); mine.delete(e); }
+    }
+  }
+  const wait = new Set(), soon = st => { if (!st || wait.has(st)) return; wait.add(st); setTimeout(() => { wait.delete(st); check(st); }, 300); };
+  const size = new ResizeObserver(es => es.forEach(x => soon(x.target)));
+  const words = new MutationObserver(ms => ms.forEach(m => soon((m.target.closest ? m.target : m.target.parentElement).closest('.stage'))));
+  const near = new IntersectionObserver(es => es.forEach(x => { if (!x.isIntersecting) return; near.unobserve(x.target); check(x.target); size.observe(x.target); words.observe(x.target, { childList: true, subtree: true, attributes: true, attributeFilter: ['hidden', 'data-state'] }); }), { rootMargin: '200px 0px' });
+  stages.forEach(st => near.observe(st));
+  return check;
+}
+window.kuiRolls = rollKeys([st]);
 })();
 </script>
 <script>
 (() => {
   const say = document.getElementById('k-say');
   document.querySelectorAll('[data-k-copy]').forEach(b => b.addEventListener('click', async () => {
-    const pre = b.closest('.k-code').querySelector('pre'); let ok = true;
+    const pre = b.closest('.k-code,.k-add').querySelector('pre'); let ok = true;
     try { await navigator.clipboard.writeText(pre.textContent); } catch (_) { ok = false; const r = document.createRange(); r.selectNodeContents(pre); const s = getSelection(); s.removeAllRanges(); s.addRange(r); }
     b.textContent = ok ? 'Copied' : 'Press Ctrl+C'; say.textContent = ok ? 'Copied' : 'The text is selected. Press Ctrl+C to copy it.';
     setTimeout(() => { b.textContent = 'Copy'; say.textContent = ''; }, 2000);
   }));
+})();
+(() => {
+  const pick = document.getElementById('k-pick'), show = v => document.querySelectorAll('[data-k-fw]').forEach(e => { e.hidden = e.dataset.kFw !== v; });
+  pick.hidden = false; let v = null; try { v = localStorage.getItem('kui-code'); } catch (_) {}
+  const old = [...pick.querySelectorAll('input')].find(i => i.value === v); if (old) old.checked = true;
+  show(pick.querySelector('input:checked').value);
+  pick.addEventListener('change', e => { show(e.target.value); try { localStorage.setItem('kui-code', e.target.value); } catch (_) {} });
 })();
 </script>
 </body>

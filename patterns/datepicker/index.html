@@ -1,0 +1,834 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script>try{var kt=localStorage.getItem("kui-theme");if(kt==="light"||kt==="dark")document.documentElement.setAttribute("data-theme",kt)}catch(e){}</script>
+<script>window.va=window.va||function(){(window.vaq=window.vaq||[]).push(arguments)};</script>
+<script defer src="/_vercel/insights/script.js"></script>
+<script>addEventListener("load",function(){try{navigator.serviceWorker.register("/sw.js").catch(function(){})}catch(e){}})</script>
+<title>Date picker: live demo, when to use it and code | kindofui</title>
+<meta name="description" content="A date field with a calendar next to it. The calendar helps people who need the day of the week or a day close to today.">
+<link rel="canonical" href="https://kindofui.vercel.app/patterns/datepicker">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="kindofui">
+<meta property="og:title" content="Date picker: live demo, when to use it and code | kindofui">
+<meta property="og:description" content="A date field with a calendar next to it. The calendar helps people who need the day of the week or a day close to today.">
+<meta property="og:url" content="https://kindofui.vercel.app/patterns/datepicker">
+<meta property="og:image" content="https://kindofui.vercel.app/docs/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" type="image/png" href="/patterns/icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&amp;family=Figtree:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@400;600&amp;display=swap">
+<style>
+:root{--k-bg:#eceff3;--k-surface:#fff;--k-fg:#151821;--k-muted:#596273;--k-line:#d5dae2;--k-field:#6f7888;--k-accent:#3557e0}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--k-bg:#0e1015;--k-surface:#171a21;--k-fg:#e7e9ee;--k-muted:#9aa3b2;--k-line:#2a2f3a;--k-field:#68717f;--k-accent:#8aa2ff;color-scheme:dark}}
+:root[data-theme="dark"]{--k-bg:#0e1015;--k-surface:#171a21;--k-fg:#e7e9ee;--k-muted:#9aa3b2;--k-line:#2a2f3a;--k-field:#68717f;--k-accent:#8aa2ff;color-scheme:dark}
+body{margin:0;background:var(--k-bg);color:var(--k-fg);font:400 16px/1.6 Figtree,system-ui,sans-serif}
+.k-page{max-width:760px;margin:0 auto;padding:0 max(16px,env(safe-area-inset-right,0px)) 64px max(16px,env(safe-area-inset-left,0px))}
+.k-page.k-wide{max-width:1240px}
+.k-top{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:4px 20px;min-height:68px;border-bottom:1px solid var(--k-line);margin-bottom:32px}
+.k-brand{font:700 25px/1.2 "Bricolage Grotesque",system-ui,sans-serif;color:var(--k-fg);text-decoration:none}
+.k-top nav{display:flex;gap:20px}
+.k-top a,.k-links a{display:inline-flex;align-items:center;min-height:44px}
+.k-page a{color:var(--k-fg);text-underline-offset:3px}
+.k-top nav a{font-size:14px;font-weight:500;text-decoration:none}
+.k-page a:hover{text-decoration:underline}
+.k-page a:focus-visible,.k-btn:focus-visible,.k-code pre:focus-visible,.k-add pre:focus-visible{outline:2px solid var(--k-accent);outline-offset:2px}
+.k-sec{margin:0 0 4px;font-size:14px;color:var(--k-muted)}
+.k-page h1{margin:0 0 12px;font:700 39px/1.12 "Bricolage Grotesque",system-ui,sans-serif;letter-spacing:-.02em;overflow-wrap:anywhere}
+.k-page h2.k-h{margin:40px 0 12px;font:700 25px/1.15 "Bricolage Grotesque",system-ui,sans-serif;letter-spacing:-.01em}
+.k-lead{margin:0 0 24px;font-size:20px;line-height:1.5}
+.k-demo{border:1px solid var(--k-line);border-radius:14px;overflow:hidden;background:var(--k-surface)}
+.k-facts{margin:24px 0 0}
+.k-facts div{padding:12px 0;border-bottom:1px solid var(--k-line)}
+.k-facts dt{font-weight:600}
+.k-facts dd{margin:0;color:var(--k-muted);overflow-wrap:anywhere}
+.k-facts ul{margin:0;padding:0 0 0 20px}
+.k-facts li{margin:2px 0}
+.k-sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.k-code,.k-add{margin:0 0 20px}
+.k-ch{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:8px}
+.k-ch h3{margin:0;font:600 16px/1.4 Figtree,system-ui,sans-serif}
+.k-code pre,.k-add pre{margin:0;max-height:360px;overflow:auto;padding:14px;border:1px solid var(--k-line);border-radius:10px;background:var(--k-surface);color:var(--k-fg);font:13px/1.55 "JetBrains Mono",ui-monospace,monospace;tab-size:2}
+.k-code pre.k-wrap{white-space:pre-wrap;overflow-wrap:anywhere}
+.k-more summary{display:list-item;padding:10px 0;font-weight:600;cursor:pointer}
+.k-more p{margin:0 0 12px;color:var(--k-muted)}
+.k-btn{min-height:36px;padding:0 12px;border:1px solid var(--k-line);border-radius:10px;background:var(--k-surface);color:var(--k-fg);font:500 14px/1.2 Figtree,system-ui,sans-serif;cursor:pointer}
+.k-btn:hover{border-color:var(--k-field)}
+.k-pick{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin:0 0 20px;padding:0;border:0;min-width:0}
+.k-pick[hidden],[data-k-fw][hidden]{display:none}
+.k-pick legend{float:left;margin-right:4px;padding:0;color:var(--k-muted)}
+.k-pick label{position:relative}
+.k-pick input{position:absolute;opacity:0;width:1px;height:1px}
+.k-pick span{display:inline-flex;align-items:center;min-height:36px;padding:0 14px;border:1px solid var(--k-line);border-radius:10px;background:var(--k-surface);font:500 14px/1.2 Figtree,system-ui,sans-serif;cursor:pointer}
+.k-pick input:checked+span{background:var(--k-fg);border-color:var(--k-fg);color:var(--k-bg)}
+.k-pick input:focus-visible+span{outline:2px solid var(--k-accent);outline-offset:2px}
+[data-k-fw]>p{margin:0 0 20px}
+[data-k-fw]>p code{font:14px/1.5 "JetBrains Mono",ui-monospace,monospace;overflow-wrap:anywhere}
+.k-shot{margin:6px 0 4px}
+.k-shot>a{display:block;width:fit-content;max-width:100%}
+.k-shot>a[hidden]{display:none}
+.k-shot img{display:block;max-width:100%;height:auto;border:1px solid var(--k-line);border-radius:8px;box-sizing:border-box}
+.k-shot figcaption{margin-top:10px}
+.k-shot figcaption p{margin:0 0 4px}
+.k-shot .k-small{font-size:14px}
+.k-shot b{font-weight:600;color:var(--k-fg)}
+.k-links{list-style:none;margin:0;padding:0}
+.k-links li{border-bottom:1px solid var(--k-line);padding:4px 0 10px}
+.k-links span{display:block;font-size:14px;color:var(--k-muted)}
+.k-wide .k-links{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,340px),1fr));gap:0 32px}
+.k-keys dl{margin:0}
+.k-keys dl>div{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2fr);gap:0 20px;padding:8px 0;border-bottom:1px solid var(--k-line)}
+.k-keys dd{margin:0;color:var(--k-muted)}
+.k-keys h3{margin:20px 0 4px;font:600 16px/1.4 Figtree,system-ui,sans-serif}
+.k-keys kbd{display:inline-block;padding:0 7px;border:1px solid var(--k-line);border-radius:6px;background:var(--k-surface);font:500 14px/1.6 Figtree,system-ui,sans-serif;white-space:nowrap}
+.k-keys p{margin:12px 0 0;font-size:14px;color:var(--k-muted)}
+.k-foot{margin-top:48px;font-size:14px;color:var(--k-muted)}
+@media (max-width:640px){.k-page h1{font-size:31px}.k-lead{font-size:16px}}
+@media (max-width:430px){.k-keys dl>div{grid-template-columns:minmax(0,1fr)}}
+@media (pointer:coarse){.k-btn,.k-pick span{min-height:44px}}
+@media (forced-colors:active){.k-pick input:checked+span{forced-color-adjust:none;background:Highlight;color:HighlightText}}
+@media (prefers-reduced-motion:reduce){.k-demo *,.k-demo *::before,.k-demo *::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}}
+</style>
+<style>
+:root { --body: "Figtree",system-ui,sans-serif; }
+/* fonts used (all on Google Fonts): Figtree */
+/* the tag styles of your page do not change this demo */
+.s-date :where(button, input, label, p, table, thead, tbody, tr, th, b) { all: revert; }
+/* base styles the site gives every demo (scoped to this demo) */
+.s-date, .s-date *, .s-date *::before, .s-date *::after { box-sizing: border-box; }
+.s-date { position: relative; height: 290px; border-bottom: 1px solid transparent; overflow: hidden auto; overflow-wrap: break-word; font: 15px/1.55 system-ui, sans-serif; color: #1f2430; color-scheme: light; }
+.s-date button { font: inherit; cursor: pointer; }
+[hidden] { display: none !important; }
+.s-date { background: #fff; color: #20242e; padding: 12px 18px; font-size: 13px; }
+.s-date label { display: block; font-weight: 600; line-height: 1.38462em; margin-bottom: 4px; }
+.s-date .f { display: flex; gap: 6px; max-width: 260px; }
+.s-date input { min-width: 0; flex: 1; height: 38px; border: 1px solid #7c8292; border-radius: 6px; padding: 0 10px; background: #fff; color: #20242e; font: 15px var(--body); font-variant-numeric: tabular-nums; }
+.s-date .bad input { border-color: #b3261e; box-shadow: inset 0 0 0 1px #b3261e; }
+.s-date .op { width: 40px; height: 38px; flex: none; padding: 0; border: 1px solid #7c8292; border-radius: 6px; background: #fff; color: #20242e; display: grid; place-items: center; }
+.s-date .op svg { width: 20px; height: 20px; }
+.s-date .m { margin: 4px 0 0; min-height: 36px; font-size: 12px; line-height: 1.5em; color: #565d6d; }
+.s-date .bad+.m { color: #b3261e; font-weight: 600; }
+.s-date .nat { margin-top: 18px; padding-top: 14px; border-top: 1px solid #dfe2e9; }
+.s-date .nat input { display: block; width: 100%; max-width: 260px; }
+.s-date .dlg { position: absolute; left: 10px; top: 76px; width: 272px; height: 208px; padding: 4px 8px 6px; border: 1px solid #a9afbd; border-radius: 8px; background: #fff; box-shadow: 0 6px 18px rgba(24,30,48,.16); }
+.s-date .hd { display: flex; align-items: center; height: 32px; }
+.s-date .hd b { min-width: 118px; text-align: center; font-size: 13px; }
+.s-date .hd button { height: 28px; min-width: 30px; padding: 0; border: 0; border-radius: 5px; background: none; color: #20242e; font: 600 12px var(--body); display: grid; place-items: center; }
+.s-date .hd svg { width: 16px; height: 16px; }
+.s-date .hd .cl { margin-left: auto; padding: 0 8px; }
+.s-date table { width: 100%; height: 162px; border-collapse: collapse; table-layout: fixed; font-variant-numeric: tabular-nums; }
+.s-date th { height: 16px; padding: 0; font-size: 11px; font-weight: 600; color: #565d6d; }
+.s-date td { padding: 0; text-align: center; border-radius: 5px; cursor: pointer; line-height: 1; }
+.s-date td:empty { cursor: default; }
+.s-date td[aria-disabled] { color: #6b7180; text-decoration: line-through; cursor: default; }
+.s-date td[aria-current] { font-weight: 700; text-decoration: underline; text-underline-offset: 3px; }
+.s-date td[aria-selected="true"] { background: #3d3a8c; color: #fff; }
+.s-date td:focus { outline: 2px solid #20242e; outline-offset: -2px; }
+.s-date td[aria-selected="true"]:focus { outline-color: #fff; box-shadow: 0 0 0 2px #20242e; }
+@media (hover:hover) {
+  .s-date .hd button:hover,.s-date .op:hover { background: #eceef4; }
+  .s-date td:not(:empty,[aria-disabled],[aria-selected="true"]):hover { background: #e6e6f4; }
+}
+
+</style>
+<style>
+/* One form for every "Try both versions" part. All names start with kp-, so the code of a demo cannot clash with them. */
+.kp-task{margin:0 0 4px;font-weight:500}
+.kp-note{margin:0 0 16px;color:var(--k-muted)}
+.kp-bar{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:12px}
+.kp-bar .kp-again{margin-left:auto}
+.kp-bar [aria-pressed="true"]{border-color:var(--k-fg);background:var(--k-fg);color:var(--k-bg)}
+.kp-st{box-sizing:border-box;max-width:420px;min-height:300px;margin:0 auto;padding:16px;border:1px solid var(--k-line);border-radius:14px;background:var(--k-surface);font-size:15px;line-height:1.5;overflow-wrap:anywhere}
+.kp-st *,.kp-st *::before{box-sizing:border-box}
+.kp-st h3,.kp-st h4,.kp-st p,.kp-st ul{margin:0;padding:0;list-style:none}
+.kp-st h3{font:600 17px/1.4 Figtree,system-ui,sans-serif}
+.kp-st button,.kp-st input,.kp-st textarea{font:inherit;color:inherit}
+.kp-st button{min-height:44px;cursor:pointer}
+.kp-st input,.kp-st textarea{border:1px solid var(--k-field);border-radius:8px;background:var(--k-surface);padding:9px 12px;font-size:16px}
+.kp-st label{display:block;margin-bottom:6px;font-weight:500}
+.kp-st .kp-sub{color:var(--k-muted);font-size:14px}
+.kp-st .kp-go{padding:0 18px;border:0;border-radius:8px;background:var(--k-fg);color:var(--k-surface);font-weight:600}
+.kp-st [role="alert"],.kp-st [role="status"]{min-height:24px;margin-top:12px}
+.kp-st:focus-visible,.kp-st :focus-visible,.kp-why:focus-visible{outline:2px solid var(--k-accent);outline-offset:2px}
+.kp-res{display:grid;grid-template-columns:1fr 1fr;gap:0 24px;margin:16px 0 0}
+.kp-res div{padding:12px 0;border-top:1px solid var(--k-line)}
+.kp-res dt{font-size:14px;color:var(--k-muted)}
+.kp-res dd{margin:0}
+.kp-res b{display:block;font:700 31px/1.2 "Bricolage Grotesque",system-ui,sans-serif;font-variant-numeric:tabular-nums}
+.kp-say{min-height:26px;margin:4px 0 12px}
+.kp-acts{display:flex;flex-wrap:wrap;gap:8px}
+.kp-why{margin-top:16px}
+.kp-why .k-facts{margin:0}
+.k-page .kp-acts [hidden],.k-page .kp-why[hidden]{display:none}
+@media (pointer:coarse){.kp-bar .k-btn,.kp-acts .k-btn{min-height:44px}}
+.kp-cal{width:100%;margin-top:12px;border-collapse:collapse;table-layout:fixed;text-align:center;font-variant-numeric:tabular-nums}
+.kp-cal th{padding:4px 0;font-size:14px;font-weight:500;color:var(--k-muted)}
+.kp-cal td{padding:1px}
+.kp-cal button{width:100%;padding:0;border:1px solid transparent;border-radius:8px;background:none}
+.kp-cal button:hover{border-color:var(--k-field)}
+.kp-cal [aria-disabled]{color:var(--k-muted);text-decoration:line-through}
+.kp-cal [aria-pressed]{background:var(--k-fg);color:var(--k-surface);font-weight:600}
+</style>
+<style>
+/* ---------- Break it: the bar under the open demo, in the look of the State menu (src/js/30-break-it.js) ---------- */
+.brk{display:flex;flex-wrap:wrap;gap:6px 16px;align-items:center;padding:10px 20px;border-bottom:1px solid var(--k-line,var(--line,#d5dae2));background:var(--k-surface,var(--surface,#fff));color:var(--k-muted,var(--muted,#596273));font:400 14px/1.5 system-ui,sans-serif;font-family:var(--body,Figtree,system-ui,sans-serif)}
+.brk .state-menu{flex:1 1 420px;padding:0;border:0;background:none}
+.brk-bar,.brk-set{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+.brk-set[hidden],.brk-set [hidden],.brk-in .state-menu,.brk-two:not(.brk-in) .brk-say{display:none}
+.brk button{min-height:36px;padding:0 12px;border:1px solid var(--k-field,var(--field-line,#6f7888));border-radius:8px;background:var(--k-surface,var(--surface,#fff));color:var(--k-fg,var(--fg,#151821));font:inherit;font-weight:500;cursor:pointer}
+.brk button[aria-pressed="true"]{border-color:var(--k-fg,var(--fg,#151821));background:var(--k-fg,var(--fg,#151821));color:var(--k-surface,var(--surface,#fff))}
+.brk .brk-reset{padding:0 4px;border-color:transparent;text-decoration:underline;text-underline-offset:3px}
+.brk .brk-reset[aria-disabled="true"]{color:var(--k-muted,var(--muted,#596273));text-decoration:none;cursor:default}
+.brk button:focus-visible{outline:2px solid var(--k-accent,var(--accent,#3557e0));outline-offset:2px}
+.brk-say{flex:1 1 300px;min-width:0;margin:0;font:inherit;overflow-wrap:anywhere}
+.brk-in .brk-bar{flex:1 1 100%}
+.brk-in .brk-say{min-height:42px;color:var(--k-fg,var(--fg,#151821))}
+.brk-away{display:none!important}
+.brk-box{position:relative;border-bottom:1px solid var(--k-line,var(--line,#d5dae2))}
+.brk-frame{position:absolute;top:0;left:0;display:block;width:100%;height:290px;margin:0 auto;border:0;visibility:hidden;background:#fff;color-scheme:light}
+.brk-frame.brk-on{position:static;visibility:visible}
+.brk-frame.brk-off{pointer-events:none}
+@media (pointer:coarse){.brk button{min-height:44px}}
+@media (forced-colors:active){.brk button[aria-pressed="true"]{forced-color-adjust:none;background:Highlight;color:HighlightText}}
+/* ---------- The focus ring of a demo that scrolls can be seen: inside the frame, or around a row in it (src/js/31-scroll-keys.js) ---------- */
+[data-roll]:focus-visible{outline:2px solid var(--ring,#3557e0);outline-offset:2px}
+.stage[data-roll]:focus-visible{outline-offset:-3px}
+</style>
+</head>
+<body>
+<div class="k-page">
+<header class="k-top"><a class="k-brand" href="/">kindofui</a><nav aria-label="Site"><a href="/patterns/">All patterns</a><a href="/guides/">Guides</a><a href="https://github.com/xeyynon/kindofUI">GitHub</a></nav></header>
+<main>
+<p class="k-sec">Components and UX patterns</p>
+<h1>Date picker</h1>
+<p class="k-lead">A date field with a calendar next to it. The calendar helps people who need the day of the week or a day close to today. People can always type the date too, which is faster for a birthday. In the calendar, the arrow keys move by day and week. Page Up and Page Down change the month, and with Shift the year. Start with the browser's own date field, because it needs no script.</p>
+<div class="k-demo" role="group" aria-label="Live demo: Date picker">
+<div class="stage s-date">
+    <label for="dte-i">Date of the boiler visit</label>
+    <div class="f"><input id="dte-i" autocomplete="off" aria-describedby="dte-m"><button type="button" class="op" aria-haspopup="dialog" aria-expanded="false" aria-label="Choose a date"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3.5 5h13v11.5h-13zM3.5 8.5h13M7 3v3.5M13 3v3.5" fill="none" stroke="currentColor" stroke-width="1.6"></path></svg></button></div>
+    <p class="m" id="dte-m" role="status"></p>
+    <div class="nat"><label for="dte-n">The same date in the browser's own field</label><input type="date" id="dte-n"></div>
+    <div class="dlg" role="dialog" aria-modal="true" aria-label="Choose a date" hidden="">
+      <div class="hd"><button type="button" class="pv" aria-label="Previous month"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M10 3 5 8l5 5" fill="none" stroke="currentColor" stroke-width="1.8"></path></svg></button><b id="dte-t" aria-live="polite"></b><button type="button" class="nx" aria-label="Next month"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="m6 3 5 5-5 5" fill="none" stroke="currentColor" stroke-width="1.8"></path></svg></button><button type="button" class="cl">Close</button></div>
+      <table role="grid" aria-labelledby="dte-t"><thead><tr><th abbr="Monday">Mo</th><th abbr="Tuesday">Tu</th><th abbr="Wednesday">We</th><th abbr="Thursday">Th</th><th abbr="Friday">Fr</th><th abbr="Saturday">Sa</th><th abbr="Sunday">Su</th></tr></thead><tbody></tbody></table>
+    </div>
+  </div>
+
+</div>
+<section class="kp" data-pair aria-labelledby="k-try">
+<h2 class="k-h" id="k-try">Try both versions</h2>
+<p class="kp-task">Book the first free day from Tuesday 12 on.</p>
+<p class="kp-note">Do the task in version A and in version B. The page counts the days that you press but cannot book.</p>
+<div id="kp-box"></div>
+</section>
+<dl class="k-facts">
+<div><dt>Also called</dt><dd>calendar picker, date field.</dd></div>
+<div><dt>Good for</dt><dd>Appointments, bookings and other days close to today.</dd></div>
+<div><dt>Watch out</dt><dd>Birthdays and other dates far away, and a calendar as the only way in.</dd></div>
+<div><dt>Use something else when</dt><dd><ul><li>People know the date by heart, such as a birthday: <a href="/patterns/textinput">Text input</a></li><li>People choose only an hour and a minute, by touch: <a href="/patterns/wheelpick">Wheel picker</a></li></ul></dd></div>
+<div><dt>Make it work for everyone</dt><dd><ul><li>Show the format of the date next to the field, and connect it to the field. WCAG 2.2, Labels or Instructions (3.3.2). The demo does this.</li><li>Give each day its full date as a name, such as &quot;Friday 4 December&quot;. A number alone is not clear. WCAG 2.2, Headings and Labels (2.4.6). The demo does not do this yet.</li></ul></dd></div>
+<div><dt>Based on</dt><dd>WAI-ARIA date picker dialog example; GOV.UK Design System on dates.</dd></div>
+<div><dt>A picture from a real product</dt><dd><figure class="k-shot"><a href="/pictures/datepicker-wordpress.webp"><img src="/pictures/datepicker-wordpress.webp" width="329" height="539" loading="lazy" decoding="async" alt="WordPress: A panel with fields for the day, the month and the year, and a calendar of December 2026 below them. Day 24 is marked."><span class="k-sr"> Open the picture at full size</span></a><p data-k-lost hidden>The picture of WordPress did not load. You may be offline.</p>
+<figcaption><p><b>WordPress 7.2.</b> People can type the date or press a day, both in one panel.</p><p class="k-small">We took this picture on 24 Dec 2026 and cropped it. <a href="https://playground.wordpress.net/?url=/wp-admin/post-new.php" target="_blank" rel="noopener noreferrer">Open WordPress<span class="k-sr"> (opens in a new tab)</span></a>. Licence of the code: <a href="https://github.com/WordPress/WordPress/blob/master/license.txt" target="_blank" rel="noopener noreferrer">GPL-2.0 or later<span class="k-sr"> (opens in a new tab)</span></a>. WordPress has no connection with kindofui.</p></figcaption></figure></dd></div>
+<div><dt>Source</dt><dd>Platform guide, <a href="https://designsystem.digital.gov/components/date-picker/#:~:text=Always%20allow%20a%20user%20to%20type%20in%20the%20date%20manually">U.S. Web Design System, Date picker</a>: “Always allow a user to type in the date manually.” It backs: “People can always type the date too”. Quote found on 24 Dec 2026.</dd></div>
+<div><dt>Browser support</dt><dd>Works in all major browsers (Baseline Widely available). Browsers support every web feature that the site found in this code.</dd></div>
+</dl>
+<section class="k-keys" aria-labelledby="k-keys">
+<h2 class="k-h" id="k-keys">Keys, tested</h2>
+<dl>
+<div><dt><kbd>Enter</kbd> or <kbd>Space</kbd> on the button</dt><dd>Opens the calendar. The focus goes to the chosen day, or to today.</dd></div>
+<div><dt><kbd>Right Arrow</kbd></dt><dd>Goes to the next day.</dd></div>
+<div><dt><kbd>Left Arrow</kbd></dt><dd>Goes to the day before.</dd></div>
+<div><dt><kbd>Down Arrow</kbd></dt><dd>Goes to the same day in the next week.</dd></div>
+<div><dt><kbd>Up Arrow</kbd></dt><dd>Goes to the same day in the week before.</dd></div>
+<div><dt><kbd>Home</kbd></dt><dd>Goes to the first day of the week.</dd></div>
+<div><dt><kbd>End</kbd></dt><dd>Goes to the last day of the week.</dd></div>
+<div><dt><kbd>Page Down</kbd></dt><dd>Goes to the same day in the next month.</dd></div>
+<div><dt><kbd>Page Up</kbd></dt><dd>Goes to the same day in the month before.</dd></div>
+<div><dt><kbd>Shift</kbd>+<kbd>Page Down</kbd></dt><dd>Goes to the same day in the next year.</dd></div>
+<div><dt><kbd>Shift</kbd>+<kbd>Page Up</kbd></dt><dd>Goes to the same day in the year before.</dd></div>
+<div><dt><kbd>Enter</kbd> or <kbd>Space</kbd> on a day</dt><dd>Chooses the day, closes the calendar and puts the date in the field.</dd></div>
+<div><dt><kbd>Tab</kbd></dt><dd>Goes to the next control in the dialog. After the last one comes the first.</dd></div>
+<div><dt><kbd>Shift</kbd>+<kbd>Tab</kbd></dt><dd>Goes back one control. Before the first one comes the last.</dd></div>
+<div><dt><kbd>Escape</kbd></dt><dd>Closes the dialog. The focus goes back to the button that opened it.</dd></div>
+</dl>
+<p>Real key presses in Chromium 158 on Windows, 25 December 2026. Not tested: other browsers and screen readers. W3C guide: <a href="https://www.w3.org/WAI/ARIA/apg/patterns/dialog-modal/examples/datepicker-dialog/">Date picker dialog</a>.</p>
+</section>
+<h2 class="k-h">Prompt for an AI assistant</h2>
+<div class="k-code"><div class="k-ch"><h3>Prompt</h3><button type="button" class="k-btn" data-k-copy aria-label="Copy Prompt">Copy</button></div><pre tabindex="0" role="region" aria-label="Prompt" class="k-wrap"><code>Build this UI pattern for my app: Date picker.
+
+What it is: A date field with a calendar next to it. The calendar helps people who need the day of the week or a day close to today. People can always type the date too, which is faster for a birthday. In the calendar, the arrow keys move by day and week. Page Up and Page Down change the month, and with Shift the year. Start with the browser's own date field, because it needs no script.
+Also called: calendar picker, date field
+Good for: Appointments, bookings and other days close to today.
+Watch out: Birthdays and other dates far away, and a calendar as the only way in.
+Use something else when:
+- People know the date by heart, such as a birthday: Text input
+- People choose only an hour and a minute, by touch: Wheel picker
+Make it work for everyone:
+- Show the format of the date next to the field, and connect it to the field. WCAG 2.2, Labels or Instructions (3.3.2). The demo does this.
+- Give each day its full date as a name, such as &quot;Friday 4 December&quot;. A number alone is not clear. WCAG 2.2, Headings and Labels (2.4.6). The demo does not do this yet.
+Based on: WAI-ARIA date picker dialog example; GOV.UK Design System on dates
+Source: Platform guide, U.S. Web Design System, &quot;Date picker&quot;: &quot;Always allow a user to type in the date manually.&quot; It backs: &quot;People can always type the date too&quot;. https://designsystem.digital.gov/components/date-picker/ (quote found on 24 Dec 2026)
+Browser support: Works in all major browsers (Baseline Widely available). Browsers support every web feature that the site found in this code.
+
+Requirements:
+1. Match my existing stack, components and design tokens. If I have none, use semantic HTML, CSS and a little vanilla JavaScript.
+2. Every control must work with the keyboard and show a visible focus ring.
+3. Keep text contrast at WCAG AA or better (4.5:1 for body text, 3:1 for large text and icons).
+4. Respect prefers-reduced-motion. Keep any motion calm and short.
+5. Make it work from 320px wide to large desktops, with no sideways scroll.
+6. Use realistic content instead of lorem ipsum. Do not add features that I did not ask for.
+7. Target browsers: use web features that are Baseline Widely available. If you use newer ones (see Browser support), add a fallback.
+
+Use the kindofui reference code below for the look and behaviour. Adapt it to my project. Do not paste it as is.
+
+Must do with the keyboard:
+- Enter or Space on the button: Opens the calendar. The focus goes to the chosen day, or to today.
+- Right Arrow: Goes to the next day.
+- Left Arrow: Goes to the day before.
+- Down Arrow: Goes to the same day in the next week.
+- Up Arrow: Goes to the same day in the week before.
+- Home: Goes to the first day of the week.
+- End: Goes to the last day of the week.
+- Page Down: Goes to the same day in the next month.
+- Page Up: Goes to the same day in the month before.
+- Shift+Page Down: Goes to the same day in the next year.
+- Shift+Page Up: Goes to the same day in the year before.
+- Enter or Space on a day: Chooses the day, closes the calendar and puts the date in the field.
+- Tab: Goes to the next control in the dialog. After the last one comes the first.
+- Shift+Tab: Goes back one control. Before the first one comes the last.
+- Escape: Closes the dialog. The focus goes back to the button that opened it.
+Real key presses in Chromium 158 on Windows, 25 December 2026. Not tested: other browsers and screen readers.</code></pre></div>
+<h2 class="k-h">Code</h2>
+<fieldset class="k-pick" id="k-pick" hidden><legend>Code for</legend><label><input type="radio" name="k-fw" value="HTML" checked><span>HTML</span></label><label><input type="radio" name="k-fw" value="React"><span>React</span></label><label><input type="radio" name="k-fw" value="Vue"><span>Vue</span></label></fieldset>
+<div data-k-fw="HTML">
+<div class="k-code"><div class="k-ch"><h3>HTML</h3><button type="button" class="k-btn" data-k-copy aria-label="Copy HTML">Copy</button></div><pre tabindex="0" role="region" aria-label="HTML"><code>&lt;div class=&quot;stage s-date&quot;&gt;
+    &lt;label for=&quot;dte-i&quot;&gt;Date of the boiler visit&lt;/label&gt;
+    &lt;div class=&quot;f&quot;&gt;&lt;input id=&quot;dte-i&quot; autocomplete=&quot;off&quot; aria-describedby=&quot;dte-m&quot;&gt;&lt;button type=&quot;button&quot; class=&quot;op&quot; aria-haspopup=&quot;dialog&quot; aria-expanded=&quot;false&quot; aria-label=&quot;Choose a date&quot;&gt;&lt;svg viewBox=&quot;0 0 20 20&quot; aria-hidden=&quot;true&quot;&gt;&lt;path d=&quot;M3.5 5h13v11.5h-13zM3.5 8.5h13M7 3v3.5M13 3v3.5&quot; fill=&quot;none&quot; stroke=&quot;currentColor&quot; stroke-width=&quot;1.6&quot;&gt;&lt;/path&gt;&lt;/svg&gt;&lt;/button&gt;&lt;/div&gt;
+    &lt;p class=&quot;m&quot; id=&quot;dte-m&quot; role=&quot;status&quot;&gt;&lt;/p&gt;
+    &lt;div class=&quot;nat&quot;&gt;&lt;label for=&quot;dte-n&quot;&gt;The same date in the browser's own field&lt;/label&gt;&lt;input type=&quot;date&quot; id=&quot;dte-n&quot;&gt;&lt;/div&gt;
+    &lt;div class=&quot;dlg&quot; role=&quot;dialog&quot; aria-modal=&quot;true&quot; aria-label=&quot;Choose a date&quot; hidden=&quot;&quot;&gt;
+      &lt;div class=&quot;hd&quot;&gt;&lt;button type=&quot;button&quot; class=&quot;pv&quot; aria-label=&quot;Previous month&quot;&gt;&lt;svg viewBox=&quot;0 0 16 16&quot; aria-hidden=&quot;true&quot;&gt;&lt;path d=&quot;M10 3 5 8l5 5&quot; fill=&quot;none&quot; stroke=&quot;currentColor&quot; stroke-width=&quot;1.8&quot;&gt;&lt;/path&gt;&lt;/svg&gt;&lt;/button&gt;&lt;b id=&quot;dte-t&quot; aria-live=&quot;polite&quot;&gt;&lt;/b&gt;&lt;button type=&quot;button&quot; class=&quot;nx&quot; aria-label=&quot;Next month&quot;&gt;&lt;svg viewBox=&quot;0 0 16 16&quot; aria-hidden=&quot;true&quot;&gt;&lt;path d=&quot;m6 3 5 5-5 5&quot; fill=&quot;none&quot; stroke=&quot;currentColor&quot; stroke-width=&quot;1.8&quot;&gt;&lt;/path&gt;&lt;/svg&gt;&lt;/button&gt;&lt;button type=&quot;button&quot; class=&quot;cl&quot;&gt;Close&lt;/button&gt;&lt;/div&gt;
+      &lt;table role=&quot;grid&quot; aria-labelledby=&quot;dte-t&quot;&gt;&lt;thead&gt;&lt;tr&gt;&lt;th abbr=&quot;Monday&quot;&gt;Mo&lt;/th&gt;&lt;th abbr=&quot;Tuesday&quot;&gt;Tu&lt;/th&gt;&lt;th abbr=&quot;Wednesday&quot;&gt;We&lt;/th&gt;&lt;th abbr=&quot;Thursday&quot;&gt;Th&lt;/th&gt;&lt;th abbr=&quot;Friday&quot;&gt;Fr&lt;/th&gt;&lt;th abbr=&quot;Saturday&quot;&gt;Sa&lt;/th&gt;&lt;th abbr=&quot;Sunday&quot;&gt;Su&lt;/th&gt;&lt;/tr&gt;&lt;/thead&gt;&lt;tbody&gt;&lt;/tbody&gt;&lt;/table&gt;
+    &lt;/div&gt;
+  &lt;/div&gt;</code></pre></div>
+<div class="k-code"><div class="k-ch"><h3>CSS</h3><button type="button" class="k-btn" data-k-copy aria-label="Copy CSS">Copy</button></div><pre tabindex="0" role="region" aria-label="CSS"><code>:root { --body: &quot;Figtree&quot;,system-ui,sans-serif; }
+/* fonts used (all on Google Fonts): Figtree */
+/* the tag styles of your page do not change this demo */
+.s-date :where(button, input, label, p, table, thead, tbody, tr, th, b) { all: revert; }
+/* base styles the site gives every demo (scoped to this demo) */
+.s-date, .s-date *, .s-date *::before, .s-date *::after { box-sizing: border-box; }
+.s-date { position: relative; height: 290px; border-bottom: 1px solid transparent; overflow: hidden auto; overflow-wrap: break-word; font: 15px/1.55 system-ui, sans-serif; color: #1f2430; color-scheme: light; }
+.s-date button { font: inherit; cursor: pointer; }
+[hidden] { display: none !important; }
+.s-date { background: #fff; color: #20242e; padding: 12px 18px; font-size: 13px; }
+.s-date label { display: block; font-weight: 600; line-height: 1.38462em; margin-bottom: 4px; }
+.s-date .f { display: flex; gap: 6px; max-width: 260px; }
+.s-date input { min-width: 0; flex: 1; height: 38px; border: 1px solid #7c8292; border-radius: 6px; padding: 0 10px; background: #fff; color: #20242e; font: 15px var(--body); font-variant-numeric: tabular-nums; }
+.s-date .bad input { border-color: #b3261e; box-shadow: inset 0 0 0 1px #b3261e; }
+.s-date .op { width: 40px; height: 38px; flex: none; padding: 0; border: 1px solid #7c8292; border-radius: 6px; background: #fff; color: #20242e; display: grid; place-items: center; }
+.s-date .op svg { width: 20px; height: 20px; }
+.s-date .m { margin: 4px 0 0; min-height: 36px; font-size: 12px; line-height: 1.5em; color: #565d6d; }
+.s-date .bad+.m { color: #b3261e; font-weight: 600; }
+.s-date .nat { margin-top: 18px; padding-top: 14px; border-top: 1px solid #dfe2e9; }
+.s-date .nat input { display: block; width: 100%; max-width: 260px; }
+.s-date .dlg { position: absolute; left: 10px; top: 76px; width: 272px; height: 208px; padding: 4px 8px 6px; border: 1px solid #a9afbd; border-radius: 8px; background: #fff; box-shadow: 0 6px 18px rgba(24,30,48,.16); }
+.s-date .hd { display: flex; align-items: center; height: 32px; }
+.s-date .hd b { min-width: 118px; text-align: center; font-size: 13px; }
+.s-date .hd button { height: 28px; min-width: 30px; padding: 0; border: 0; border-radius: 5px; background: none; color: #20242e; font: 600 12px var(--body); display: grid; place-items: center; }
+.s-date .hd svg { width: 16px; height: 16px; }
+.s-date .hd .cl { margin-left: auto; padding: 0 8px; }
+.s-date table { width: 100%; height: 162px; border-collapse: collapse; table-layout: fixed; font-variant-numeric: tabular-nums; }
+.s-date th { height: 16px; padding: 0; font-size: 11px; font-weight: 600; color: #565d6d; }
+.s-date td { padding: 0; text-align: center; border-radius: 5px; cursor: pointer; line-height: 1; }
+.s-date td:empty { cursor: default; }
+.s-date td[aria-disabled] { color: #6b7180; text-decoration: line-through; cursor: default; }
+.s-date td[aria-current] { font-weight: 700; text-decoration: underline; text-underline-offset: 3px; }
+.s-date td[aria-selected=&quot;true&quot;] { background: #3d3a8c; color: #fff; }
+.s-date td:focus { outline: 2px solid #20242e; outline-offset: -2px; }
+.s-date td[aria-selected=&quot;true&quot;]:focus { outline-color: #fff; box-shadow: 0 0 0 2px #20242e; }
+@media (hover:hover) {
+  .s-date .hd button:hover,.s-date .op:hover { background: #eceef4; }
+  .s-date td:not(:empty,[aria-disabled],[aria-selected=&quot;true&quot;]):hover { background: #e6e6f4; }
+}</code></pre></div>
+<div class="k-code"><div class="k-ch"><h3>JavaScript</h3><button type="button" class="k-btn" data-k-copy aria-label="Copy JavaScript">Copy</button></div><pre tabindex="0" role="region" aria-label="JavaScript"><code>document.querySelectorAll('.s-date:not([data-started])').forEach(demo =&gt; {
+  // An id can be on a page only one time. The second copy gets &quot;-copy2&quot; after each id, the third &quot;-copy3&quot;.
+  let copy = 1; while (document.querySelector(`.s-date[data-started=&quot;${copy}&quot;]`)) copy++;
+  demo.dataset.started = copy;
+  const end = copy &gt; 1 ? '-copy' + copy : '';
+  const own = id =&gt; id.endsWith(end) ? id : id + end;
+  demo.querySelectorAll('[id], [for], [aria-describedby], [aria-labelledby]').forEach(el =&gt; {
+    for (const name of ['id', 'for', 'aria-describedby', 'aria-labelledby']) if (el.hasAttribute(name)) el.setAttribute(name, el.getAttribute(name).split(' ').map(own).join(' '));
+  });
+  const $ = (s, r = demo) =&gt; r.querySelector(s.replace(/#[\w-]+/g, own)), $$ = (s, r = demo) =&gt; [...r.querySelectorAll(s.replace(/#[\w-]+/g, own))];
+
+  // date picker: a typed date and a calendar set the same value; the keys follow the W3C date picker dialog
+  (() =&gt; { const s = demo; const box = $('.f', s), inp = $('#dte-i', s), nat = $('#dte-n', s), op = $('.op', s), msg = $('#dte-m', s), dlg = $('.dlg', s), title = $('#dte-t', s), body = $('tbody', s);
+    const MON = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'], DAY = ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'], two = n =&gt; String(n).padStart(2, '0');
+    const at = (y, m, d) =&gt; new Date(y, m, d), plus = (d, n) =&gt; at(d.getFullYear(), d.getMonth(), d.getDate() + n), same = (a, b) =&gt; !!a &amp;&amp; !!b &amp;&amp; +a === +b, slash = d =&gt; `${two(d.getDate())}/${two(d.getMonth() + 1)}/${d.getFullYear()}`, iso = d =&gt; `${d.getFullYear()}-${two(d.getMonth() + 1)}-${two(d.getDate())}`;
+    const long = d =&gt; `${DAY[d.getDay()]} ${d.getDate()} ${MON[d.getMonth()]} ${d.getFullYear()}`, now = new Date(), today = at(now.getFullYear(), now.getMonth(), now.getDate()), first = plus(today, 1), last = at(today.getFullYear() + 1, today.getMonth(), today.getDate()); let val = null, cur = today;
+    const eg = first.getDay() ? first : plus(first, 1), hint = `For example, ${slash(eg)}. We do not work on Sundays.`;
+    const no = d =&gt; d &lt; first ? 'Choose a day after today.' : d &gt; last ? 'Choose a day in the next 12 months.' : !d.getDay() ? 'We do not work on Sundays. Choose another day.' : '';
+    // months of a different length: 31 January and one month becomes the last day of February
+    const month = (d, n) =&gt; { const t = at(d.getFullYear(), d.getMonth() + n, 1); return at(t.getFullYear(), t.getMonth(), Math.min(d.getDate(), at(t.getFullYear(), t.getMonth() + 1, 0).getDate())); };
+    const read = t =&gt; { const m = t.trim().toLowerCase().match(/^(\d{1,2})[\s\/.-]+(\d{1,2}|[a-z]{3,9})[\s\/.-]+(\d{4})$/); if (!m) return null; const k = /\d/.test(m[2]) ? m[2] - 1 : MON.findIndex(x =&gt; x.toLowerCase().startsWith(m[2])), d = at(+m[3], k, +m[1]); return k &gt;= 0 &amp;&amp; d.getMonth() === k &amp;&amp; d.getDate() === +m[1] ? d : null; };
+    const tell = (t, bad) =&gt; { msg.textContent = t; box.classList.toggle('bad', !!bad); if (bad) inp.setAttribute('aria-invalid', 'true'); else inp.removeAttribute('aria-invalid'); };
+    const set = d =&gt; { val = d; inp.value = slash(d); nat.value = iso(d); op.setAttribute('aria-label', 'Change date, ' + long(d)); tell('We will come on ' + long(d) + '.'); };
+    const draw = focus =&gt; { const y = cur.getFullYear(), m = cur.getMonth(), n = at(y, m + 1, 0).getDate(), gap = (at(y, m, 1).getDay() + 6) % 7; title.textContent = MON[m] + ' ' + y; body.innerHTML = '';
+      for (let i = 0; i &lt; gap + n; i += 7) { const tr = body.insertRow(); for (let j = i; j &lt; i + 7; j++) { const td = tr.insertCell(), d = at(y, m, j - gap + 1); if (j &lt; gap || j &gt;= gap + n) continue; td.textContent = d.getDate(); td.tabIndex = same(d, cur) ? 0 : -1; td._d = d;
+        if (same(d, val)) td.setAttribute('aria-selected', 'true'); if (same(d, today)) td.setAttribute('aria-current', 'date'); if (no(d)) td.setAttribute('aria-disabled', 'true'); if (focus &amp;&amp; same(d, cur)) td.focus({ preventScroll: true }); } } };
+    const show = () =&gt; { cur = val || read(inp.value) || today; dlg.hidden = false; op.setAttribute('aria-expanded', 'true'); draw(true); };
+    const hide = back =&gt; { if (dlg.hidden) return; dlg.hidden = true; op.setAttribute('aria-expanded', 'false'); if (back) op.focus(); };
+    const pick = d =&gt; { if (no(d)) { cur = d; return draw(true); } set(d); hide(true); };
+    op.addEventListener('click', () =&gt; dlg.hidden ? show() : hide(true)); $('.cl', s).addEventListener('click', () =&gt; hide(true));
+    $('.pv', s).addEventListener('click', () =&gt; { cur = month(cur, -1); draw(); }); $('.nx', s).addEventListener('click', () =&gt; { cur = month(cur, 1); draw(); });
+    body.addEventListener('click', e =&gt; { const td = e.target.closest('td'); if (td &amp;&amp; td._d) pick(td._d); });
+    dlg.addEventListener('keydown', e =&gt; { const k = e.key, stop = () =&gt; { e.preventDefault(); e.stopPropagation(); };
+      if (k === 'Escape') { stop(); return hide(true); }
+      if (k === 'Tab') { const t = [...$$('button', dlg), $('td[tabindex=&quot;0&quot;]', dlg)], i = t.indexOf(document.activeElement); stop(); return t[(i + (e.shiftKey ? t.length - 1 : 1)) % t.length].focus(); }
+      const td = e.target.closest('td'); if (!td || e.ctrlKey || e.metaKey || e.altKey) return; if (k === 'Enter' || k === ' ') { stop(); return pick(cur); } const wd = (cur.getDay() + 6) % 7;
+      const to = { ArrowLeft: () =&gt; plus(cur, -1), ArrowRight: () =&gt; plus(cur, 1), ArrowUp: () =&gt; plus(cur, -7), ArrowDown: () =&gt; plus(cur, 7), Home: () =&gt; plus(cur, -wd), End: () =&gt; plus(cur, 6 - wd), PageUp: () =&gt; month(cur, e.shiftKey ? -12 : -1), PageDown: () =&gt; month(cur, e.shiftKey ? 12 : 1) }[k];
+      if (to) { stop(); cur = to(); draw(true); } });
+    s.addEventListener('pointerdown', e =&gt; { if (!dlg.contains(e.target) &amp;&amp; !op.contains(e.target)) hide(); });
+    inp.addEventListener('change', () =&gt; { const t = inp.value.trim(), d = read(t); if (d &amp;&amp; !no(d)) return set(d); val = null; nat.value = ''; op.setAttribute('aria-label', 'Choose a date'); if (!t) return tell(hint); tell(d ? no(d) : `Enter a real date, for example ${slash(eg)}.`, true); });
+    nat.min = iso(first); nat.max = iso(last); nat.addEventListener('change', () =&gt; { const p = nat.value.split('-'); if (p.length &lt; 3) return; const d = at(+p[0], p[1] - 1, +p[2]); if (no(d)) { inp.value = slash(d); val = null; tell(no(d), true); } else set(d); });
+    tell(hint);
+  })();
+});</code></pre></div>
+</div>
+<div data-k-fw="React" hidden>
+<div class="k-code"><div class="k-ch"><h3>Install</h3><button type="button" class="k-btn" data-k-copy aria-label="Copy Install">Copy</button></div><pre tabindex="0" role="region" aria-label="Install" class="k-wrap"><code>npx shadcn add https://kindofui.vercel.app/r/react-datepicker.json</code></pre></div>
+<p>Run the command in the folder of your project. It adds two files to src/kindofui/react: datepicker.tsx and datepicker.css.</p>
+<div class="k-code"><div class="k-ch"><h3>Example</h3><button type="button" class="k-btn" data-k-copy aria-label="Copy Example">Copy</button></div><pre tabindex="0" role="region" aria-label="Example"><code>import { DatePicker, longDate } from './kindofui/react/datepicker';
+
+const today = new Date();
+const yearFromNow = new Date(today.getFullYear() + 1, today.getMonth(), today.getDate());
+
+function refuse(date: Date) {
+  if (date &lt;= today) return 'Choose a day after today.';
+  if (date &gt; yearFromNow) return 'Choose a day in the next 12 months.';
+  if (date.getDay() === 0) return 'We do not work on Sundays. Choose another day.';
+  return undefined;
+}
+
+export default function App() {
+  return (
+    &lt;DatePicker label=&quot;Date of the boiler visit&quot; name=&quot;visit&quot; refuse={refuse} hint=&quot;Day, month and year. We do not work on Sundays.&quot;
+      message={date =&gt; `We will come on ${longDate(date)}.`} /&gt;
+  );
+}</code></pre></div>
+<div class="k-code"><div class="k-ch"><h3>datepicker.tsx</h3><button type="button" class="k-btn" data-k-copy aria-label="Copy datepicker.tsx">Copy</button></div><pre tabindex="0" role="region" aria-label="datepicker.tsx"><code>// Date picker, from kindofui: https://kindofui.vercel.app/patterns/datepicker
+// SPDX-License-Identifier: MIT-0
+'use client';
+import { useEffect, useId, useRef, useState } from 'react';
+import type { ComponentProps, KeyboardEvent, ReactNode } from 'react';
+import './datepicker.css';
+
+const MONTHS = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
+const DAYS = ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'];
+const WEEK = ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday', 'Sunday'];
+
+const two = (n: number) =&gt; String(n).padStart(2, '0');
+const plus = (d: Date, days: number) =&gt; new Date(d.getFullYear(), d.getMonth(), d.getDate() + days);
+const same = (a: Date | null, b: Date) =&gt; a !== null &amp;&amp; a.toDateString() === b.toDateString();
+
+/** 31 January and one month is the last day of February. */
+function plusMonths(d: Date, months: number) {
+  const last = new Date(d.getFullYear(), d.getMonth() + months + 1, 0);
+  return new Date(last.getFullYear(), last.getMonth(), Math.min(d.getDate(), last.getDate()));
+}
+
+/** 05/03/2027 */
+export const shortDate = (d: Date) =&gt; `${two(d.getDate())}/${two(d.getMonth() + 1)}/${d.getFullYear()}`;
+/** Friday 5 March 2027 */
+export const longDate = (d: Date) =&gt; `${DAYS[d.getDay()]} ${d.getDate()} ${MONTHS[d.getMonth()]} ${d.getFullYear()}`;
+
+/** Reads &quot;5/3/2027&quot;, &quot;05-03-2027&quot; and &quot;5 mar 2027&quot;. The day comes first. */
+function readDate(text: string): Date | null {
+  const [, day = '', month = '', year = ''] = /^(\d{1,2})[\s/.-]+(\d{1,2}|[a-z]{3,9})[\s/.-]+(\d{4})$/.exec(text.trim().toLowerCase()) ?? [];
+  if (!day) return null;
+  const m = /\d/.test(month) ? Number(month) - 1 : MONTHS.findIndex(x =&gt; x.toLowerCase().startsWith(month));
+  const d = new Date(Number(year), m, Number(day));
+  return m &gt;= 0 &amp;&amp; d.getMonth() === m &amp;&amp; d.getDate() === Number(day) ? d : null;
+}
+
+/** The other attributes of an &lt;input&gt; work here too: name, required, ref. */
+export type DatePickerProps = Omit&lt;ComponentProps&lt;'input'&gt;, 'value' | 'defaultValue' | 'onChange' | 'type'&gt; &amp; {
+  label: ReactNode;
+  /** Leave it out, and the component keeps the date itself. */
+  value?: Date | null;
+  defaultValue?: Date | null;
+  onValueChange?: (date: Date | null) =&gt; void;
+  /** Says why a day cannot be picked. Return nothing when the day is fine. */
+  refuse?: (date: Date) =&gt; string | undefined;
+  /** Shows under the field while there is no date. */
+  hint?: ReactNode;
+  /** Shows under the field when there is a date. */
+  message?: (date: Date) =&gt; ReactNode;
+};
+
+export function DatePicker({ label, value, defaultValue = null, onValueChange, refuse, hint, message, id, className = '', ...rest }: DatePickerProps) {
+  const own = useId();
+  const field = id ?? own;
+  const [kept, setKept] = useState(defaultValue);
+  const now = value === undefined ? kept : value;
+  // The text while somebody types, and the reason when it is not a date that we can take.
+  const [draft, setDraft] = useState&lt;string | null&gt;(null);
+  const [error, setError] = useState('');
+  // The day that has the focus in the calendar. The calendar is open when there is one.
+  const [day, setDay] = useState&lt;Date | null&gt;(null);
+  const button = useRef&lt;HTMLButtonElement&gt;(null);
+  const dialog = useRef&lt;HTMLDivElement&gt;(null);
+  const moveFocus = useRef(false);
+  const open = day !== null;
+
+  useEffect(() =&gt; {
+    if (!day || !moveFocus.current) return;
+    moveFocus.current = false;
+    dialog.current?.querySelector&lt;HTMLElement&gt;('td[tabindex=&quot;0&quot;]')?.focus({ preventScroll: true });
+  }, [day]);
+
+  useEffect(() =&gt; {
+    if (!open) return;
+    const away = (e: PointerEvent) =&gt; {
+      if (e.target instanceof Node &amp;&amp; !dialog.current?.contains(e.target) &amp;&amp; !button.current?.contains(e.target)) setDay(null);
+    };
+    document.addEventListener('pointerdown', away);
+    return () =&gt; document.removeEventListener('pointerdown', away);
+  }, [open]);
+
+  const set = (next: Date | null) =&gt; {
+    if (next ? same(now, next) : !now) return;
+    if (value === undefined) setKept(next);
+    onValueChange?.(next);
+  };
+
+  /** Checks the text when the person leaves the field or presses Enter. */
+  const check = () =&gt; {
+    if (draft === null) return;
+    const date = readDate(draft);
+    const why = !draft.trim() ? '' : date ? refuse?.(date) ?? '' : 'Enter a real date: day, month and year.';
+    setError(why);
+    if (!why) setDraft(null);
+    set(why ? null : date);
+  };
+
+  const goTo = (next: Date) =&gt; { moveFocus.current = true; setDay(new Date(next)); };
+  const close = () =&gt; { setDay(null); button.current?.focus(); };
+  const pick = (date: Date) =&gt; {
+    if (refuse?.(date)) { goTo(date); return; }
+    set(date); setDraft(null); setError(''); close();
+  };
+
+  const onDialogKey = (e: KeyboardEvent) =&gt; {
+    if (!day) return;
+    const stop = () =&gt; { e.preventDefault(); e.stopPropagation(); };
+    if (e.key === 'Escape') { stop(); close(); return; }
+    if (e.key === 'Tab') {
+      // The focus stays in the dialog.
+      const all = [...(dialog.current?.querySelectorAll&lt;HTMLElement&gt;('button, td[tabindex=&quot;0&quot;]') ?? [])];
+      const i = all.findIndex(x =&gt; x === document.activeElement);
+      stop(); all[(i + (e.shiftKey ? all.length - 1 : 1)) % all.length]?.focus();
+      return;
+    }
+    if (!(e.target instanceof HTMLTableCellElement) || e.ctrlKey || e.metaKey || e.altKey) return;
+    if (e.key === 'Enter' || e.key === ' ') { stop(); pick(day); return; }
+    const weekday = (day.getDay() + 6) % 7, months = e.shiftKey ? 12 : 1;
+    const moves: Record&lt;string, Date&gt; = {
+      ArrowLeft: plus(day, -1), ArrowRight: plus(day, 1), ArrowUp: plus(day, -7), ArrowDown: plus(day, 7),
+      Home: plus(day, -weekday), End: plus(day, 6 - weekday), PageUp: plusMonths(day, -months), PageDown: plusMonths(day, months)
+    };
+    const next = moves[e.key];
+    if (next) { stop(); goTo(next); }
+  };
+
+  return (
+    &lt;div className={`kui-datepicker ${className}`.trim()}&gt;
+      &lt;label htmlFor={field}&gt;{label}&lt;/label&gt;
+      &lt;div className={error ? 'f bad' : 'f'}&gt;
+        &lt;input {...rest} id={field} autoComplete=&quot;off&quot; value={draft ?? (now ? shortDate(now) : '')} aria-invalid={error ? true : undefined} aria-describedby={`${field}-m`}
+          onChange={e =&gt; setDraft(e.target.value)} onBlur={e =&gt; { check(); rest.onBlur?.(e); }}
+          onKeyDown={e =&gt; { if (e.key === 'Enter') check(); rest.onKeyDown?.(e); }} /&gt;
+        &lt;button ref={button} type=&quot;button&quot; className=&quot;op&quot; aria-haspopup=&quot;dialog&quot; aria-expanded={open} aria-label={now ? `Change date, ${longDate(now)}` : 'Choose a date'}
+          onClick={() =&gt; { if (day) close(); else goTo(now ?? new Date()); }}&gt;
+          &lt;svg viewBox=&quot;0 0 20 20&quot; aria-hidden=&quot;true&quot;&gt;&lt;path d=&quot;M3.5 5h13v11.5h-13zM3.5 8.5h13M7 3v3.5M13 3v3.5&quot; fill=&quot;none&quot; stroke=&quot;currentColor&quot; strokeWidth=&quot;1.6&quot; /&gt;&lt;/svg&gt;
+        &lt;/button&gt;
+      &lt;/div&gt;
+      &lt;p className=&quot;m&quot; id={`${field}-m`} role=&quot;status&quot;&gt;{error || (now &amp;&amp; message ? message(now) : hint)}&lt;/p&gt;
+
+      {day &amp;&amp; (
+        &lt;div ref={dialog} className=&quot;dlg&quot; role=&quot;dialog&quot; aria-modal=&quot;true&quot; aria-label=&quot;Choose a date&quot; onKeyDown={onDialogKey}&gt;
+          &lt;div className=&quot;hd&quot;&gt;
+            &lt;button type=&quot;button&quot; aria-label=&quot;Previous month&quot; onClick={() =&gt; setDay(plusMonths(day, -1))}&gt;
+              &lt;svg viewBox=&quot;0 0 16 16&quot; aria-hidden=&quot;true&quot;&gt;&lt;path d=&quot;M10 3 5 8l5 5&quot; fill=&quot;none&quot; stroke=&quot;currentColor&quot; strokeWidth=&quot;1.8&quot; /&gt;&lt;/svg&gt;
+            &lt;/button&gt;
+            &lt;b id={`${field}-t`} aria-live=&quot;polite&quot;&gt;{MONTHS[day.getMonth()]} {day.getFullYear()}&lt;/b&gt;
+            &lt;button type=&quot;button&quot; aria-label=&quot;Next month&quot; onClick={() =&gt; setDay(plusMonths(day, 1))}&gt;
+              &lt;svg viewBox=&quot;0 0 16 16&quot; aria-hidden=&quot;true&quot;&gt;&lt;path d=&quot;m6 3 5 5-5 5&quot; fill=&quot;none&quot; stroke=&quot;currentColor&quot; strokeWidth=&quot;1.8&quot; /&gt;&lt;/svg&gt;
+            &lt;/button&gt;
+            &lt;button type=&quot;button&quot; className=&quot;cl&quot; onClick={close}&gt;Close&lt;/button&gt;
+          &lt;/div&gt;
+          &lt;table role=&quot;grid&quot; aria-labelledby={`${field}-t`}&gt;
+            &lt;thead&gt;&lt;tr&gt;{WEEK.map(d =&gt; &lt;th key={d} abbr={d}&gt;{d.slice(0, 2)}&lt;/th&gt;)}&lt;/tr&gt;&lt;/thead&gt;
+            &lt;tbody&gt;
+              {weeksOf(day).map((week, w) =&gt; (
+                &lt;tr key={w}&gt;
+                  {week.map((d, i) =&gt; d
+                    ? &lt;td key={i} tabIndex={same(day, d) ? 0 : -1} aria-selected={same(now, d) || undefined} aria-current={same(new Date(), d) ? 'date' : undefined}
+                        aria-disabled={refuse?.(d) ? true : undefined} onClick={() =&gt; pick(d)}&gt;{d.getDate()}&lt;/td&gt;
+                    : &lt;td key={i} /&gt;)}
+                &lt;/tr&gt;
+              ))}
+            &lt;/tbody&gt;
+          &lt;/table&gt;
+        &lt;/div&gt;
+      )}
+    &lt;/div&gt;
+  );
+}
+
+/** The weeks of the month, Monday first. A place without a day is null. */
+function weeksOf(day: Date): (Date | null)[][] {
+  const first = new Date(day.getFullYear(), day.getMonth(), 1), gap = (first.getDay() + 6) % 7;
+  const count = new Date(day.getFullYear(), day.getMonth() + 1, 0).getDate();
+  return Array.from({ length: Math.ceil((gap + count) / 7) }, (_, w) =&gt;
+    Array.from({ length: 7 }, (_, i) =&gt; { const n = w * 7 + i - gap; return n &gt;= 0 &amp;&amp; n &lt; count ? plus(first, n) : null; }));
+}</code></pre></div>
+<div class="k-code"><div class="k-ch"><h3>datepicker.css</h3><button type="button" class="k-btn" data-k-copy aria-label="Copy datepicker.css">Copy</button></div><pre tabindex="0" role="region" aria-label="datepicker.css"><code>/* Date picker, from kindofui: https://kindofui.vercel.app/patterns/datepicker
+   SPDX-License-Identifier: MIT-0 */
+.kui-datepicker { --body: &quot;Figtree&quot;,system-ui,sans-serif; overflow-wrap: break-word; font: 15px/1.55 system-ui, sans-serif; color-scheme: light; color: #20242e; font-size: 13px; position: relative; }
+/* fonts used (all on Google Fonts): Figtree */
+.kui-datepicker, .kui-datepicker *, .kui-datepicker *::before, .kui-datepicker *::after { box-sizing: border-box; }
+.kui-datepicker button { font: inherit; cursor: pointer; }
+.kui-datepicker [hidden] { display: none !important; }
+.kui-datepicker label { display: block; font-weight: 600; line-height: 1.38462em; margin-bottom: 4px; }
+.kui-datepicker .f { display: flex; gap: 6px; max-width: 260px; }
+.kui-datepicker input { min-width: 0; flex: 1; height: 38px; border: 1px solid #7c8292; border-radius: 6px; padding: 0 10px; background: #fff; color: #20242e; font: 15px var(--body); font-variant-numeric: tabular-nums; }
+.kui-datepicker .bad input { border-color: #b3261e; box-shadow: inset 0 0 0 1px #b3261e; }
+.kui-datepicker .op { width: 40px; height: 38px; flex: none; padding: 0; border: 1px solid #7c8292; border-radius: 6px; background: #fff; color: #20242e; display: grid; place-items: center; }
+.kui-datepicker .op svg { width: 20px; height: 20px; }
+.kui-datepicker .m { margin: 4px 0 0; font-size: 12px; line-height: 1.5em; color: #565d6d; min-height: 18px; }
+.kui-datepicker .bad+.m { color: #b3261e; font-weight: 600; }
+.kui-datepicker .dlg { position: absolute; width: 272px; height: 208px; padding: 4px 8px 6px; border: 1px solid #a9afbd; border-radius: 8px; background: #fff; box-shadow: 0 6px 18px rgba(24,30,48,.16); left: 0; top: 64px; z-index: 2; box-sizing: border-box; }
+.kui-datepicker .hd { display: flex; align-items: center; height: 32px; }
+.kui-datepicker .hd b { min-width: 118px; text-align: center; font-size: 13px; }
+.kui-datepicker .hd button { height: 28px; min-width: 30px; padding: 0; border: 0; border-radius: 5px; background: none; color: #20242e; font: 600 12px var(--body); display: grid; place-items: center; }
+.kui-datepicker .hd svg { width: 16px; height: 16px; }
+.kui-datepicker .hd .cl { margin-left: auto; padding: 0 8px; }
+.kui-datepicker table { width: 100%; height: 162px; border-collapse: collapse; table-layout: fixed; font-variant-numeric: tabular-nums; }
+.kui-datepicker th { height: 16px; padding: 0; font-size: 11px; font-weight: 600; color: #565d6d; }
+.kui-datepicker td { padding: 0; text-align: center; border-radius: 5px; cursor: pointer; line-height: 1; }
+.kui-datepicker td:empty { cursor: default; }
+.kui-datepicker td[aria-disabled] { color: #6b7180; text-decoration: line-through; cursor: default; }
+.kui-datepicker td[aria-current] { font-weight: 700; text-decoration: underline; text-underline-offset: 3px; }
+.kui-datepicker td[aria-selected=&quot;true&quot;] { background: #3d3a8c; color: #fff; }
+.kui-datepicker td:focus { outline: 2px solid #20242e; outline-offset: -2px; }
+.kui-datepicker td[aria-selected=&quot;true&quot;]:focus { outline-color: #fff; box-shadow: 0 0 0 2px #20242e; }
+@media (hover:hover) {
+  .kui-datepicker .hd button:hover, .kui-datepicker .op:hover { background: #eceef4; }
+  .kui-datepicker td:not(:empty,[aria-disabled],[aria-selected=&quot;true&quot;]):hover { background: #e6e6f4; }
+}</code></pre></div>
+<p>This is a React 19 component with TypeScript types. It uses only React and plain CSS. The files are yours, so you can change them.</p>
+</div>
+<div data-k-fw="Vue" hidden>
+<div class="k-code"><div class="k-ch"><h3>Install</h3><button type="button" class="k-btn" data-k-copy aria-label="Copy Install">Copy</button></div><pre tabindex="0" role="region" aria-label="Install" class="k-wrap"><code>npx shadcn add https://kindofui.vercel.app/r/datepicker.json</code></pre></div>
+<p>Run the command in the folder of your project. It adds one file: <code>src/kindofui/datepicker.js</code>. <a href="/parts/datepicker.js" download>Or download the file.</a></p>
+<div class="k-code"><div class="k-ch"><h3>Use in Vue</h3><button type="button" class="k-btn" data-k-copy aria-label="Copy Use in Vue">Copy</button></div><pre tabindex="0" role="region" aria-label="Use in Vue" class="k-wrap"><code>&lt;script setup&gt;
+import './kindofui/datepicker.js';
+&lt;/script&gt;
+
+&lt;template&gt;
+  &lt;component is=&quot;kui-datepicker&quot; /&gt;
+&lt;/template&gt;</code></pre></div>
+<p>This is a custom element: one file that makes a new HTML tag. The text and data are fixed until you edit the file. The CSS of your page does not style the parts inside it. A value that a person enters does not go out with your form.</p>
+</div>
+<h2 class="k-h">More in Components and UX patterns</h2>
+<ul class="k-links">
+<li><a href="/patterns/wheelpick">Wheel picker</a><span>Columns of values turn like wheels. The value in the middle is the choice. It works well by touch for lists in a known order, such as hours.</span></li>
+<li><a href="/patterns/fileupload">File upload</a><span>People give the page a file from their device. The rules for type and size come before the choice. Each file shows its name, its size and how far it is.</span></li>
+<li><a href="/patterns/formlayout">Form layout</a><span>One column, from top to bottom, in the order in which people think of the answers.</span></li>
+<li><a href="/patterns/tagchip">Tag and chip</a><span>Both are short words in a small box. A tag only describes an item, so nothing happens when people press it.</span></li>
+<li><a href="/patterns/taginput">Tag input</a><span>A text field that turns each entry into a small tag. People can see, check and remove each entry.</span></li>
+</ul>
+</main>
+<footer class="k-foot"><a href="/#datepicker">See this pattern in the full library</a></footer>
+<div id="k-say" role="status" style="position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)"></div>
+</div>
+<script>
+document.querySelectorAll('.s-date:not([data-started])').forEach(demo => {
+  // An id can be on a page only one time. The second copy gets "-copy2" after each id, the third "-copy3".
+  let copy = 1; while (document.querySelector(`.s-date[data-started="${copy}"]`)) copy++;
+  demo.dataset.started = copy;
+  const end = copy > 1 ? '-copy' + copy : '';
+  const own = id => id.endsWith(end) ? id : id + end;
+  demo.querySelectorAll('[id], [for], [aria-describedby], [aria-labelledby]').forEach(el => {
+    for (const name of ['id', 'for', 'aria-describedby', 'aria-labelledby']) if (el.hasAttribute(name)) el.setAttribute(name, el.getAttribute(name).split(' ').map(own).join(' '));
+  });
+  const $ = (s, r = demo) => r.querySelector(s.replace(/#[\w-]+/g, own)), $$ = (s, r = demo) => [...r.querySelectorAll(s.replace(/#[\w-]+/g, own))];
+
+  // date picker: a typed date and a calendar set the same value; the keys follow the W3C date picker dialog
+  (() => { const s = demo; const box = $('.f', s), inp = $('#dte-i', s), nat = $('#dte-n', s), op = $('.op', s), msg = $('#dte-m', s), dlg = $('.dlg', s), title = $('#dte-t', s), body = $('tbody', s);
+    const MON = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'], DAY = ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'], two = n => String(n).padStart(2, '0');
+    const at = (y, m, d) => new Date(y, m, d), plus = (d, n) => at(d.getFullYear(), d.getMonth(), d.getDate() + n), same = (a, b) => !!a && !!b && +a === +b, slash = d => `${two(d.getDate())}/${two(d.getMonth() + 1)}/${d.getFullYear()}`, iso = d => `${d.getFullYear()}-${two(d.getMonth() + 1)}-${two(d.getDate())}`;
+    const long = d => `${DAY[d.getDay()]} ${d.getDate()} ${MON[d.getMonth()]} ${d.getFullYear()}`, now = new Date(), today = at(now.getFullYear(), now.getMonth(), now.getDate()), first = plus(today, 1), last = at(today.getFullYear() + 1, today.getMonth(), today.getDate()); let val = null, cur = today;
+    const eg = first.getDay() ? first : plus(first, 1), hint = `For example, ${slash(eg)}. We do not work on Sundays.`;
+    const no = d => d < first ? 'Choose a day after today.' : d > last ? 'Choose a day in the next 12 months.' : !d.getDay() ? 'We do not work on Sundays. Choose another day.' : '';
+    // months of a different length: 31 January and one month becomes the last day of February
+    const month = (d, n) => { const t = at(d.getFullYear(), d.getMonth() + n, 1); return at(t.getFullYear(), t.getMonth(), Math.min(d.getDate(), at(t.getFullYear(), t.getMonth() + 1, 0).getDate())); };
+    const read = t => { const m = t.trim().toLowerCase().match(/^(\d{1,2})[\s\/.-]+(\d{1,2}|[a-z]{3,9})[\s\/.-]+(\d{4})$/); if (!m) return null; const k = /\d/.test(m[2]) ? m[2] - 1 : MON.findIndex(x => x.toLowerCase().startsWith(m[2])), d = at(+m[3], k, +m[1]); return k >= 0 && d.getMonth() === k && d.getDate() === +m[1] ? d : null; };
+    const tell = (t, bad) => { msg.textContent = t; box.classList.toggle('bad', !!bad); if (bad) inp.setAttribute('aria-invalid', 'true'); else inp.removeAttribute('aria-invalid'); };
+    const set = d => { val = d; inp.value = slash(d); nat.value = iso(d); op.setAttribute('aria-label', 'Change date, ' + long(d)); tell('We will come on ' + long(d) + '.'); };
+    const draw = focus => { const y = cur.getFullYear(), m = cur.getMonth(), n = at(y, m + 1, 0).getDate(), gap = (at(y, m, 1).getDay() + 6) % 7; title.textContent = MON[m] + ' ' + y; body.innerHTML = '';
+      for (let i = 0; i < gap + n; i += 7) { const tr = body.insertRow(); for (let j = i; j < i + 7; j++) { const td = tr.insertCell(), d = at(y, m, j - gap + 1); if (j < gap || j >= gap + n) continue; td.textContent = d.getDate(); td.tabIndex = same(d, cur) ? 0 : -1; td._d = d;
+        if (same(d, val)) td.setAttribute('aria-selected', 'true'); if (same(d, today)) td.setAttribute('aria-current', 'date'); if (no(d)) td.setAttribute('aria-disabled', 'true'); if (focus && same(d, cur)) td.focus({ preventScroll: true }); } } };
+    const show = () => { cur = val || read(inp.value) || today; dlg.hidden = false; op.setAttribute('aria-expanded', 'true'); draw(true); };
+    const hide = back => { if (dlg.hidden) return; dlg.hidden = true; op.setAttribute('aria-expanded', 'false'); if (back) op.focus(); };
+    const pick = d => { if (no(d)) { cur = d; return draw(true); } set(d); hide(true); };
+    op.addEventListener('click', () => dlg.hidden ? show() : hide(true)); $('.cl', s).addEventListener('click', () => hide(true));
+    $('.pv', s).addEventListener('click', () => { cur = month(cur, -1); draw(); }); $('.nx', s).addEventListener('click', () => { cur = month(cur, 1); draw(); });
+    body.addEventListener('click', e => { const td = e.target.closest('td'); if (td && td._d) pick(td._d); });
+    dlg.addEventListener('keydown', e => { const k = e.key, stop = () => { e.preventDefault(); e.stopPropagation(); };
+      if (k === 'Escape') { stop(); return hide(true); }
+      if (k === 'Tab') { const t = [...$$('button', dlg), $('td[tabindex="0"]', dlg)], i = t.indexOf(document.activeElement); stop(); return t[(i + (e.shiftKey ? t.length - 1 : 1)) % t.length].focus(); }
+      const td = e.target.closest('td'); if (!td || e.ctrlKey || e.metaKey || e.altKey) return; if (k === 'Enter' || k === ' ') { stop(); return pick(cur); } const wd = (cur.getDay() + 6) % 7;
+      const to = { ArrowLeft: () => plus(cur, -1), ArrowRight: () => plus(cur, 1), ArrowUp: () => plus(cur, -7), ArrowDown: () => plus(cur, 7), Home: () => plus(cur, -wd), End: () => plus(cur, 6 - wd), PageUp: () => month(cur, e.shiftKey ? -12 : -1), PageDown: () => month(cur, e.shiftKey ? 12 : 1) }[k];
+      if (to) { stop(); cur = to(); draw(true); } });
+    s.addEventListener('pointerdown', e => { if (!dlg.contains(e.target) && !op.contains(e.target)) hide(); });
+    inp.addEventListener('change', () => { const t = inp.value.trim(), d = read(t); if (d && !no(d)) return set(d); val = null; nat.value = ''; op.setAttribute('aria-label', 'Choose a date'); if (!t) return tell(hint); tell(d ? no(d) : `Enter a real date, for example ${slash(eg)}.`, true); });
+    nat.min = iso(first); nat.max = iso(last); nat.addEventListener('change', () => { const p = nat.value.split('-'); if (p.length < 3) return; const d = at(+p[0], p[1] - 1, +p[2]); if (no(d)) { inp.value = slash(d); val = null; tell(no(d), true); } else set(d); });
+    tell(hint);
+  })();
+});
+</script>
+<script>
+(() => {
+/* ---------- Break it, the button: only the open card and the pattern page have it. The first press loads the tool (src/break/break-it.js) ---------- */
+/* stands under the demo, in one bar with the State menu. code() gives the html, css and js that visitors copy. Returns a switch: true puts the bar in, false takes it out */
+function breakBar(stage, id, code) {
+  if (/^(kinetic|genz)$/.test(id)) return () => {};   /* a moving band of words and a collage: nothing to press, and their words run over the edges on purpose */
+  const root = document.createElement('div'); root.className = 'brk'; root.innerHTML = '<div class="brk-bar"><button type="button" class="brk-open" aria-expanded="false">Break it</button></div><p class="brk-say" role="status">Put this demo under stress. The result is measured here, in your browser.</p>';
+  const open = root.querySelector('button'), line = root.querySelector('p'); let tool = null, menu = null;
+  const load = () => window.kuiBreakIt ? 0 : new Promise((ok, no) => { const s = document.createElement('script'); s.src = '/patterns/break-it.js'; s.onload = ok; s.onerror = () => { s.remove(); no(); }; document.head.append(s); });
+  open.addEventListener('click', async () => { if (!tool) { try { await load(); } catch (_) { root.classList.remove('brk-two'); line.textContent = 'This tool did not load. Check the network, then press the button again.'; return; } root.classList.toggle('brk-two', !!menu); tool = tool || window.kuiBreakIt(stage, id, code, root); } tool(open.ariaExpanded !== 'true'); });
+  return on => { if (!on) { if (tool) tool(false); if (menu) stage.after(menu); root.remove(); return; }
+    menu = stage.parentNode.querySelector('.state-menu'); stage.after(root); if (!menu) return; root.prepend(menu); root.classList.add('brk-two');
+    /* "Long text" is in this bar, where it works together with the other stresses. The State menu keeps it in the code and in the prompt */
+    const o = [...menu.querySelectorAll('option')].find(x => x.textContent === 'Long text'); if (o) o.remove(); };
+}
+const st = document.querySelector('.k-demo .stage'), c = n => { const p = document.querySelector('[data-k-fw="HTML"] pre[aria-label="' + n + '"]'); return p ? p.textContent : ''; };
+breakBar(st, 'datepicker', () => ({ html: c('HTML'), css: c('CSS'), js: c('JavaScript') }))(true);
+/* ---------- A demo that scrolls and holds nothing to focus: its frame takes the focus, so the arrow keys scroll it in every browser ---------- */
+/* Also on the pattern pages. Only while it scrolls. Copied code does not have it. A card is measured when it comes near the screen, not when the page loads */
+function rollKeys(stages) {
+  const FOC = 'a[href],button,input,select,textarea,summary,[tabindex],[contenteditable=true]', mine = new WeakMap();
+  const rolls = e => { const h = e.scrollHeight > e.clientHeight + 1, w = e.scrollWidth > e.clientWidth + 1; if ((!h && !w) || !e.clientWidth) return false; const c = e.ownerDocument.defaultView.getComputedStyle(e); return (h && /auto|scroll/.test(c.overflowY)) || (w && /auto|scroll/.test(c.overflowX)); };
+  const holds = e => [...e.querySelectorAll(FOC)].some(x => !mine.has(x) && x.tabIndex >= 0 && !x.disabled && x.checkVisibility({ visibilityProperty: true }));
+  function check(st) {
+    /* the keys of a list box or a menu come from its own control */
+    const all = [st, ...st.querySelectorAll('*')], on = all.filter(e => rolls(e) && (mine.has(e) || !e.matches('[tabindex="0"],input,select,textarea,[role=listbox],[role=menu]')) && !e.closest('[aria-hidden=true],[inert]') && !holds(e));
+    for (const e of all) {
+      if (on.includes(e)) { const add = mine.get(e) || {}; mine.set(e, add);
+        if (!e.hasAttribute('role') && /^(DIV|SPAN|PRE|FIGURE)$/.test(e.tagName)) add.role = 'group';
+        if (!e.hasAttribute('aria-label') && !e.hasAttribute('aria-labelledby')) add['aria-label'] = e === st ? 'Demo, scrolls' : 'Part of the demo, scrolls';
+        Object.assign(add, { tabindex: '0', 'data-roll': '' }); for (const k in add) if (e.getAttribute(k) !== add[k]) e.setAttribute(k, add[k]);
+      } else if (mine.has(e) && e !== e.ownerDocument.activeElement) { for (const k in mine.get(e)) e.removeAttribute(k); mine.delete(e); }
+    }
+  }
+  const wait = new Set(), soon = st => { if (!st || wait.has(st)) return; wait.add(st); setTimeout(() => { wait.delete(st); check(st); }, 300); };
+  const size = new ResizeObserver(es => es.forEach(x => soon(x.target)));
+  const words = new MutationObserver(ms => ms.forEach(m => soon((m.target.closest ? m.target : m.target.parentElement).closest('.stage'))));
+  const near = new IntersectionObserver(es => es.forEach(x => { if (!x.isIntersecting) return; near.unobserve(x.target); check(x.target); size.observe(x.target); words.observe(x.target, { childList: true, subtree: true, attributes: true, attributeFilter: ['hidden', 'data-state'] }); }), { rootMargin: '200px 0px' });
+  stages.forEach(st => near.observe(st));
+  return check;
+}
+window.kuiRolls = rollKeys([st]);
+})();
+</script>
+<script>
+(() => {
+/* Count: presses of a day on which nobody can come. The same days are taken in both versions. */
+const PAIR = {
+  task: 'Book the first free day from Tuesday 12 on.',
+  count: 'The page counts the days that you press but cannot book.', unit: ['day that you cannot book', 'days that you cannot book'],
+  bad: 'tells you that a day is taken only after you press it.', good: 'shows the taken days in the calendar.',
+  why: 'People must guess, and each wrong guess costs time. Some people stop before they find a free day.',
+  fine: 'Almost every day is free, and the page can offer the next free day at once.',
+  same: 'Start again. In each version, begin with Tuesday 12.',
+  src: ['U.S. Web Design System, Date picker', 'https://designsystem.digital.gov/components/date-picker/'],
+  run(st, bad, report) {
+    const taken = [5, 6, 12, 13, 14, 20, 21, 27], names = ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday', 'Sunday']; let n = 0;   /* 4 is a Monday, as in May 2026 */
+    st.innerHTML = `<h3>Window cleaner</h3><p class="kp-sub">Choose a day in May</p><table class="kp-cal"><thead><tr>${names.map(d => `<th scope="col" abbr="${d}">${d.slice(0, 2)}</th>`).join('')}</tr></thead><tbody>${[4, 11, 18, 25].map(w => '<tr>' + names.map((d, i) => { const k = w + i, off = !bad && taken.includes(k); return `<td><button type="button" data-d="${k}" aria-label="${d} ${k} May${off ? ', taken' : ''}"${off ? ' aria-disabled="true"' : ''}>${k}</button></td>`; }).join('') + '</tr>').join('')}</tbody></table><p role="status"></p>`;
+    const say = st.querySelector('[role=status]');
+    st.querySelector('tbody').addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; const d = +b.dataset.d;
+      if (taken.includes(d)) { n++; say.textContent = `${d} May is taken. Choose another day.`; return; }
+      if (d !== 15) { say.textContent = `${d} May is free, but it is not the first free day from Tuesday 12 on.`; return; }
+      st.querySelectorAll('[aria-pressed]').forEach(x => x.removeAttribute('aria-pressed')); b.setAttribute('aria-pressed', 'true'); say.textContent = 'Booked: Friday 15 May.'; report(n); });
+  }
+};
+/* "Try both versions": one runner for every pair. scripts/pattern-pages.cjs puts it in a page together with the one PAIR of that page.
+   PAIR.run(st, bad, report) draws one version in st. `bad` is the only thing that it gets, so only one thing can change between A and B.
+   It calls report(n) with the one number that it measured, and it can return a function that stops its timers. A lower number is always better.
+   PAIR.src is [name, address] of the source for the better version. Without it, the page says that this is our own advice.
+   Both versions live outside .stage, so they never enter the copied code, the prompts, p/ or patterns.json. */
+const box = document.getElementById('kp-box'), badV = PAIR.flip ? 'B' : 'A', goodV = PAIR.flip ? 'A' : 'B', other = v => v === 'A' ? 'B' : 'A';
+box.innerHTML = `<div class="kp-bar" role="group" aria-label="Version"><button type="button" class="k-btn" data-v="A">Version A</button><button type="button" class="k-btn" data-v="B">Version B</button><button type="button" class="k-btn kp-again">Start again</button></div>
+<div class="kp-st" role="group" tabindex="-1"></div>
+<dl class="kp-res"><div><dt>Version A</dt><dd data-r="A">Not tried</dd></div><div><dt>Version B</dt><dd data-r="B">Not tried</dd></div></dl>
+<p class="kp-say" role="status"></p>
+<div class="kp-acts"><button type="button" class="k-btn kp-next" hidden></button><button type="button" class="k-btn kp-show">Just show me</button></div>
+<div class="kp-why" role="group" aria-label="The difference" tabindex="-1" hidden></div>`;
+const kp = s => box.querySelector(s), st = kp('.kp-st'), next = kp('.kp-next'), got = {};
+let cur = 'A', halt = null, told = false, run = 0;
+const words = n => PAIR.unit[n === 1 ? 0 : 1];
+function draw(v) {
+  cur = v; if (halt) halt(); const me = ++run; let done = false;
+  st.replaceChildren(); st.scrollTop = 0; st.toggleAttribute('data-bad', v === badV); st.setAttribute('aria-label', 'Version ' + v);
+  box.querySelectorAll('[data-v]').forEach(b => b.setAttribute('aria-pressed', b.dataset.v === v));
+  halt = PAIR.run(st, v === badV, n => { if (done || me !== run) return; done = true; result(v, n); }) || null;
+  offer();
+}
+/* the button for the next step: the version that has no result yet, or the better version at the end */
+function offer() {
+  const v = told ? goodV : other(cur); next.hidden = told ? cur === goodV : !(cur in got) || v in got;
+  next.dataset.to = v; next.textContent = told ? `Open version ${v}, the better one` : `Try version ${v}`;
+}
+function result(v, n) {
+  got[v] = n; const d = kp(`[data-r="${v}"]`), b = document.createElement('b'); b.textContent = n.toLocaleString('en'); d.replaceChildren(b, words(n));
+  if (!('A' in got && 'B' in got)) kp('.kp-say').textContent = `Version ${v}: ${n.toLocaleString('en')} ${words(n)}. Now do the same task in version ${other(v)}.`;
+  else { why(); kp('.kp-say').textContent = got[badV] > got[goodV] ? `Version ${goodV} is the better one. These are only your own two numbers, and one try proves little.` : 'Your two results do not show the difference. ' + PAIR.same; }
+  offer();
+}
+function why() {
+  const from = PAIR.src ? `<a href="${PAIR.src[1]}" rel="noopener">${PAIR.src[0]}</a>` : 'This is our own advice.'; told = true; kp('.kp-show').hidden = true; const w = kp('.kp-why'); w.hidden = false;
+  w.innerHTML = `<dl class="k-facts"><div><dt>The one difference</dt><dd>Version ${badV} ${PAIR.bad} Version ${goodV} ${PAIR.good}</dd></div><div><dt>Why it matters</dt><dd>${PAIR.why}</dd></div><div><dt>When version ${badV} is fine</dt><dd>${PAIR.fine}</dd></div><div><dt>Source</dt><dd>${from}</dd></div></dl>`;
+}
+kp('.kp-bar').addEventListener('click', e => { const b = e.target.closest('button'); if (b) draw(b.dataset.v || cur); });
+next.addEventListener('click', () => { draw(next.dataset.to); st.focus({ preventScroll: true }); st.scrollIntoView({ block: 'nearest' }); });
+kp('.kp-show').addEventListener('click', () => { why(); draw(goodV); kp('.kp-say').textContent = `This is version ${goodV}, the better one. You can still do the task in both versions.`; kp('.kp-why').focus({ preventScroll: true }); });
+draw('A');
+})();
+</script>
+<script>
+(() => {
+  const say = document.getElementById('k-say');
+  document.querySelectorAll('[data-k-copy]').forEach(b => b.addEventListener('click', async () => {
+    const pre = b.closest('.k-code,.k-add').querySelector('pre'); let ok = true;
+    try { await navigator.clipboard.writeText(pre.textContent); } catch (_) { ok = false; const r = document.createRange(); r.selectNodeContents(pre); const s = getSelection(); s.removeAllRanges(); s.addRange(r); }
+    b.textContent = ok ? 'Copied' : 'Press Ctrl+C'; say.textContent = ok ? 'Copied' : 'The text is selected. Press Ctrl+C to copy it.';
+    setTimeout(() => { b.textContent = 'Copy'; say.textContent = ''; }, 2000);
+  }));
+})();
+(() => {
+  const pick = document.getElementById('k-pick'), show = v => document.querySelectorAll('[data-k-fw]').forEach(e => { e.hidden = e.dataset.kFw !== v; });
+  pick.hidden = false; let v = null; try { v = localStorage.getItem('kui-code'); } catch (_) {}
+  const old = [...pick.querySelectorAll('input')].find(i => i.value === v); if (old) old.checked = true;
+  show(pick.querySelector('input:checked').value);
+  pick.addEventListener('change', e => { show(e.target.value); try { localStorage.setItem('kui-code', e.target.value); } catch (_) {} });
+})();
+document.querySelectorAll('.k-shot img').forEach(i => { const lost = () => { i.parentNode.hidden = true; i.parentNode.nextElementSibling.hidden = false; }; if (i.complete && !i.naturalWidth) lost(); else i.addEventListener('error', lost); });
+</script>
+</body>
+</html>

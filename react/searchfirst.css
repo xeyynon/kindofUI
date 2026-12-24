@@ -1,0 +1,24 @@
+/* Search-first navigation, from kindofui: https://kindofui.vercel.app/patterns/searchfirst
+   SPDX-License-Identifier: MIT-0 */
+.kui-searchfirst { --display: "Bricolage Grotesque",system-ui,sans-serif; --body: "Figtree",system-ui,sans-serif; position: relative; font: 15px/1.55 system-ui, sans-serif; color-scheme: light; overflow-wrap: anywhere; color: #1f2430; display: grid; grid-template-columns: minmax(0,1fr); align-content: start; justify-items: center; gap: 10px; font-size: 12px; }
+/* fonts used (all on Google Fonts): Bricolage Grotesque, Figtree */
+.kui-searchfirst, .kui-searchfirst *, .kui-searchfirst *::before, .kui-searchfirst *::after { box-sizing: border-box; }
+.kui-searchfirst button { font: inherit; cursor: pointer; }
+.kui-searchfirst .sb:focus-within { outline: 2px solid var(--ring,#3557e0); outline-offset: 2px; }
+.kui-searchfirst .lg { font: 800 28px var(--display); letter-spacing: -.03em; color: #e8590c; }
+.kui-searchfirst .sb { width: 100%; display: flex; align-items: center; gap: 8px; border: 1px solid #dfe3ea; border-radius: 999px; padding: 8px 14px; box-shadow: 0 2px 8px rgba(0,0,0,.06); }
+.kui-searchfirst .sb input { flex: 1; min-width: 0; border: 0; outline: none; font: 13px var(--body); background: none; color: #1f2430; }
+.kui-searchfirst .sb:focus-within { border-color: #e8590c; box-shadow: 0 0 0 3px rgba(232,89,12,.15); }
+.kui-searchfirst .rc { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; justify-content: center; }
+.kui-searchfirst .rc small { color: #6e6e6e; }
+.kui-searchfirst .rc button { border: 1px solid #e3e6ec; background: #f7f8fa; border-radius: 999px; padding: 3px 10px; font-size: 11px; color: #1f2430; min-height: 24px; }
+.kui-searchfirst ul { list-style: none; margin: 0; padding: 0; width: 100%; display: grid; gap: 2px; }
+.kui-searchfirst li { padding: 5px 10px; border-radius: 6px; display: flex; flex-wrap: wrap; gap: 0 8px; justify-content: space-between; cursor: pointer; }
+.kui-searchfirst li span { color: #6e6e6e; font-size: 10px; }
+.kui-searchfirst li:hover { background: #f3f4f7; }
+.kui-searchfirst .list { width: 100%; }
+.kui-searchfirst .list small { display: block; padding: 5px 10px; color: #6e6e6e; font-size: 10px; }
+.kui-searchfirst li b { font-weight: 500; }
+.kui-searchfirst li[aria-selected="true"] { background: #e8ecf4; }
+.kui-searchfirst li:is(:hover,[aria-selected="true"]) span { color: #5b6475; }
+.kui-searchfirst [role="status"] { text-align: center; color: #6e6e6e; }

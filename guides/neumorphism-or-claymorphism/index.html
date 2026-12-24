@@ -1,0 +1,397 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script>try{var kt=localStorage.getItem("kui-theme");if(kt==="light"||kt==="dark")document.documentElement.setAttribute("data-theme",kt)}catch(e){}</script>
+<script>window.va=window.va||function(){(window.vaq=window.vaq||[]).push(arguments)};</script>
+<script defer src="/_vercel/insights/script.js"></script>
+<script>addEventListener("load",function(){try{navigator.serviceWorker.register("/sw.js").catch(function(){})}catch(e){}})</script>
+<title>Neumorphism or claymorphism? When to use each, with live demos | kindofui</title>
+<meta name="description" content="Use claymorphism for a friendly look with clear shapes, and keep neumorphism for concepts and small widgets.">
+<link rel="canonical" href="https://kindofui.vercel.app/guides/neumorphism-or-claymorphism">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="kindofui">
+<meta property="og:title" content="Neumorphism or claymorphism? When to use each, with live demos | kindofui">
+<meta property="og:description" content="Use claymorphism for a friendly look with clear shapes, and keep neumorphism for concepts and small widgets.">
+<meta property="og:url" content="https://kindofui.vercel.app/guides/neumorphism-or-claymorphism">
+<meta property="og:image" content="https://kindofui.vercel.app/docs/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" type="image/png" href="/patterns/icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&amp;family=Figtree:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@400;600&amp;display=swap">
+<style>
+:root{--k-bg:#eceff3;--k-surface:#fff;--k-fg:#151821;--k-muted:#596273;--k-line:#d5dae2;--k-field:#6f7888;--k-accent:#3557e0}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--k-bg:#0e1015;--k-surface:#171a21;--k-fg:#e7e9ee;--k-muted:#9aa3b2;--k-line:#2a2f3a;--k-field:#68717f;--k-accent:#8aa2ff;color-scheme:dark}}
+:root[data-theme="dark"]{--k-bg:#0e1015;--k-surface:#171a21;--k-fg:#e7e9ee;--k-muted:#9aa3b2;--k-line:#2a2f3a;--k-field:#68717f;--k-accent:#8aa2ff;color-scheme:dark}
+body{margin:0;background:var(--k-bg);color:var(--k-fg);font:400 16px/1.6 Figtree,system-ui,sans-serif}
+.k-page{max-width:760px;margin:0 auto;padding:0 max(16px,env(safe-area-inset-right,0px)) 64px max(16px,env(safe-area-inset-left,0px))}
+.k-page.k-wide{max-width:1240px}
+.k-top{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:4px 20px;min-height:68px;border-bottom:1px solid var(--k-line);margin-bottom:32px}
+.k-brand{font:700 25px/1.2 "Bricolage Grotesque",system-ui,sans-serif;color:var(--k-fg);text-decoration:none}
+.k-top nav{display:flex;gap:20px}
+.k-top a,.k-links a{display:inline-flex;align-items:center;min-height:44px}
+.k-page a{color:var(--k-fg);text-underline-offset:3px}
+.k-top nav a{font-size:14px;font-weight:500;text-decoration:none}
+.k-page a:hover{text-decoration:underline}
+.k-page a:focus-visible,.k-btn:focus-visible,.k-code pre:focus-visible,.k-add pre:focus-visible{outline:2px solid var(--k-accent);outline-offset:2px}
+.k-sec{margin:0 0 4px;font-size:14px;color:var(--k-muted)}
+.k-page h1{margin:0 0 12px;font:700 39px/1.12 "Bricolage Grotesque",system-ui,sans-serif;letter-spacing:-.02em;overflow-wrap:anywhere}
+.k-page h2.k-h{margin:40px 0 12px;font:700 25px/1.15 "Bricolage Grotesque",system-ui,sans-serif;letter-spacing:-.01em}
+.k-lead{margin:0 0 24px;font-size:20px;line-height:1.5}
+.k-demo{border:1px solid var(--k-line);border-radius:14px;overflow:hidden;background:var(--k-surface)}
+.k-facts{margin:24px 0 0}
+.k-facts div{padding:12px 0;border-bottom:1px solid var(--k-line)}
+.k-facts dt{font-weight:600}
+.k-facts dd{margin:0;color:var(--k-muted);overflow-wrap:anywhere}
+.k-facts ul{margin:0;padding:0 0 0 20px}
+.k-facts li{margin:2px 0}
+.k-sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.k-code,.k-add{margin:0 0 20px}
+.k-ch{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:8px}
+.k-ch h3{margin:0;font:600 16px/1.4 Figtree,system-ui,sans-serif}
+.k-code pre,.k-add pre{margin:0;max-height:360px;overflow:auto;padding:14px;border:1px solid var(--k-line);border-radius:10px;background:var(--k-surface);color:var(--k-fg);font:13px/1.55 "JetBrains Mono",ui-monospace,monospace;tab-size:2}
+.k-code pre.k-wrap{white-space:pre-wrap;overflow-wrap:anywhere}
+.k-more summary{display:list-item;padding:10px 0;font-weight:600;cursor:pointer}
+.k-more p{margin:0 0 12px;color:var(--k-muted)}
+.k-btn{min-height:36px;padding:0 12px;border:1px solid var(--k-line);border-radius:10px;background:var(--k-surface);color:var(--k-fg);font:500 14px/1.2 Figtree,system-ui,sans-serif;cursor:pointer}
+.k-btn:hover{border-color:var(--k-field)}
+.k-pick{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin:0 0 20px;padding:0;border:0;min-width:0}
+.k-pick[hidden],[data-k-fw][hidden]{display:none}
+.k-pick legend{float:left;margin-right:4px;padding:0;color:var(--k-muted)}
+.k-pick label{position:relative}
+.k-pick input{position:absolute;opacity:0;width:1px;height:1px}
+.k-pick span{display:inline-flex;align-items:center;min-height:36px;padding:0 14px;border:1px solid var(--k-line);border-radius:10px;background:var(--k-surface);font:500 14px/1.2 Figtree,system-ui,sans-serif;cursor:pointer}
+.k-pick input:checked+span{background:var(--k-fg);border-color:var(--k-fg);color:var(--k-bg)}
+.k-pick input:focus-visible+span{outline:2px solid var(--k-accent);outline-offset:2px}
+[data-k-fw]>p{margin:0 0 20px}
+[data-k-fw]>p code{font:14px/1.5 "JetBrains Mono",ui-monospace,monospace;overflow-wrap:anywhere}
+.k-shot{margin:6px 0 4px}
+.k-shot>a{display:block;width:fit-content;max-width:100%}
+.k-shot>a[hidden]{display:none}
+.k-shot img{display:block;max-width:100%;height:auto;border:1px solid var(--k-line);border-radius:8px;box-sizing:border-box}
+.k-shot figcaption{margin-top:10px}
+.k-shot figcaption p{margin:0 0 4px}
+.k-shot .k-small{font-size:14px}
+.k-shot b{font-weight:600;color:var(--k-fg)}
+.k-links{list-style:none;margin:0;padding:0}
+.k-links li{border-bottom:1px solid var(--k-line);padding:4px 0 10px}
+.k-links span{display:block;font-size:14px;color:var(--k-muted)}
+.k-wide .k-links{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,340px),1fr));gap:0 32px}
+.k-keys dl{margin:0}
+.k-keys dl>div{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2fr);gap:0 20px;padding:8px 0;border-bottom:1px solid var(--k-line)}
+.k-keys dd{margin:0;color:var(--k-muted)}
+.k-keys h3{margin:20px 0 4px;font:600 16px/1.4 Figtree,system-ui,sans-serif}
+.k-keys kbd{display:inline-block;padding:0 7px;border:1px solid var(--k-line);border-radius:6px;background:var(--k-surface);font:500 14px/1.6 Figtree,system-ui,sans-serif;white-space:nowrap}
+.k-keys p{margin:12px 0 0;font-size:14px;color:var(--k-muted)}
+.k-foot{margin-top:48px;font-size:14px;color:var(--k-muted)}
+@media (max-width:640px){.k-page h1{font-size:31px}.k-lead{font-size:16px}}
+@media (max-width:430px){.k-keys dl>div{grid-template-columns:minmax(0,1fr)}}
+@media (pointer:coarse){.k-btn,.k-pick span{min-height:44px}}
+@media (forced-colors:active){.k-pick input:checked+span{forced-color-adjust:none;background:Highlight;color:HighlightText}}
+@media (prefers-reduced-motion:reduce){.k-demo *,.k-demo *::before,.k-demo *::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}}
+</style>
+<style>
+.k-two{display:grid;grid-template-columns:minmax(0,1fr);gap:0 32px}
+.k-two:first-of-type h2.k-h{margin-top:24px}
+.k-to{margin:0}
+.k-to a{display:inline-flex;align-items:center;min-height:44px;font-size:14px}
+.k-page ul.k-when{margin:0;padding:0 0 0 20px}
+.k-when li{margin:4px 0}
+.k-only,.k-cost{margin:0;font-size:14px;color:var(--k-muted)}
+.k-cost{margin-top:12px;font-size:inherit;color:inherit}
+.k-vs{width:100%;border-collapse:collapse;table-layout:fixed;text-align:left}
+.k-vs th,.k-vs td{padding:12px 16px 12px 0;border-bottom:1px solid var(--k-line);vertical-align:top;font-weight:400;overflow-wrap:break-word}
+.k-vs thead th,.k-vs tbody th{font-weight:600}
+.k-vs th:first-child{width:28%}
+.k-src p{margin:0 0 12px;color:var(--k-muted);overflow-wrap:anywhere}
+@media (min-width:900px){.k-two{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:640px){.k-vs{font-size:14px}.k-vs th,.k-vs td{padding-right:10px;hyphens:auto}.k-vs th:first-child{width:27%}}
+</style>
+</head>
+<body>
+<div class="k-page k-wide">
+<header class="k-top"><a class="k-brand" href="/">kindofui</a><nav aria-label="Site"><a href="/patterns/">All patterns</a><a href="/guides/">Guides</a><a href="https://github.com/xeyynon/kindofUI">GitHub</a></nav></header>
+<main>
+<p class="k-sec"><a href="/guides/">Guides</a>, visual styles</p>
+<h1>Neumorphism or claymorphism?</h1>
+<p class="k-lead">Use claymorphism for a friendly look with clear shapes, and keep neumorphism for concepts and small widgets.</p>
+<div class="k-two">
+<section aria-labelledby="k-a">
+<h2 class="k-h" id="k-a">Neumorphism</h2>
+<div class="k-demo" role="group" aria-label="Live demo: Neumorphism"><kui-neu></kui-neu></div>
+<p class="k-to"><a href="/patterns/neu">Code and full advice: Neumorphism</a></p>
+<p class="k-only">The field, the button and the switch under the picture are only on this page. The copied code leaves this out.</p>
+</section>
+<section aria-labelledby="k-b">
+<h2 class="k-h" id="k-b">Claymorphism</h2>
+<div class="k-demo" role="group" aria-label="Live demo: Claymorphism"><kui-clay></kui-clay></div>
+<p class="k-to"><a href="/patterns/clay">Code and full advice: Claymorphism</a></p>
+<p class="k-only">The field, the button and the switch under the picture are only on this page. The copied code leaves this out.</p>
+</section>
+</div>
+<noscript><p>The two demos need JavaScript.</p></noscript>
+<h2 class="k-h" id="k-diff">The differences that decide</h2>
+<table class="k-vs" aria-labelledby="k-diff">
+<thead><tr><th scope="col">Question</th><th scope="col">Neumorphism</th><th scope="col">Claymorphism</th></tr></thead>
+<tbody>
+<tr><th scope="row">The surface</th><td>One color for the page and the controls</td><td>Shapes with a color of their own</td></tr>
+<tr><th scope="row">The shadows</th><td>One light and one dark, so a shape looks pushed out or in</td><td>A soft one outside and a light one inside, so a shape looks puffy</td></tr>
+<tr><th scope="row">Can people see the edges?</th><td>Hardly, because the contrast is low</td><td>Yes, most of the time</td></tr>
+<tr><th scope="row">The mood</th><td>Calm and technical</td><td>Playful</td></tr>
+</tbody>
+</table>
+<div class="k-two">
+<section aria-labelledby="k-u0">
+<h2 class="k-h" id="k-u0">Use neumorphism when</h2>
+<ul class="k-when">
+<li>It is a picture for a portfolio, not a product.</li>
+<li>The screen has a few large controls, such as a music player.</li>
+<li>Each control also has a border or a strong icon.</li>
+</ul>
+</section>
+<section aria-labelledby="k-u1">
+<h2 class="k-h" id="k-u1">Use claymorphism when</h2>
+<ul class="k-when">
+<li>The product is for children or for learning.</li>
+<li>The screen has a few large cards.</li>
+<li>You want warm colors.</li>
+</ul>
+</section>
+</div>
+<h2 class="k-h">When neither fits</h2>
+<ul class="k-when">
+<li>It is a real product with many controls: <a href="/patterns/flat">Flat design</a></li>
+<li>The screen shows a lot of data: <a href="/patterns/material">Material Design</a></li>
+</ul>
+<section class="k-src" aria-labelledby="k-src">
+<h2 class="k-h" id="k-src">Sources</h2>
+<p>The advice on this page is our opinion. This source names the line that it backs:</p>
+<p>Standard, <a href="https://www.w3.org/WAI/WCAG22/Understanding/non-text-contrast.html#:~:text=have%20a%20contrast%20ratio%20of%20at%20least%203%3A1%20against%20adjacent%20color(s)">W3C, Understanding WCAG 2.2: Non-text Contrast</a>: “have a contrast ratio of at least 3:1 against adjacent color(s)”. It backs this warning: “Real products, where low contrast fails accessibility”. The rule is about controls in general. It does not name this style. Quote found on 24 Dec 2026.</p>
+</section>
+<h2 class="k-h">More comparisons</h2>
+<ul class="k-links">
+<li><a href="/guides/glassmorphism-or-neumorphism">Glassmorphism or neumorphism?</a><span>Use glassmorphism for a panel over a photo or a strong color, and neumorphism only for a few large controls on a plain page.</span></li>
+<li><a href="/guides/flat-design-or-material-design">Flat design or Material Design?</a><span>Use flat design for simple screens with one layer, and Material Design when people must see what lies on top of what.</span></li>
+<li><a href="/guides/flat-design-or-minimalism">Flat design or minimalism?</a><span>Flat design takes away depth, and minimalism takes away elements, so a page can be flat, minimal, both or neither.</span></li>
+</ul>
+</main>
+<footer class="k-foot"><a href="/guides/">All guides</a></footer>
+</div>
+<script>
+// Neumorphism, from kindofui: https://kindofui.vercel.app/patterns/neu
+// SPDX-License-Identifier: MIT-0
+// Use it as <kui-neu></kui-neu>. To change the text or the look, edit "html" and "css" below, then reload the page.
+{
+const html = `
+<div class="stage s-neu">
+    <div class="knob"><div>72%</div></div>
+    <div class="col">
+      <button class="nb" aria-pressed="true" data-toggle>Bass boost</button>
+      <button class="nb" aria-pressed="false" data-toggle>Night mode</button>
+      <button class="nb" aria-pressed="false" data-toggle>Shuffle</button>
+    </div>
+  </div>
+
+<form class="lk" novalidate>
+  <div class="f"><label for="lk-n">Your name</label><input id="lk-n" autocomplete="off" aria-describedby="lk-s"></div>
+  <button type="submit" class="go">Save</button>
+  <button type="button" class="sw" role="switch" aria-checked="false"><i></i>Reminders</button>
+  <p id="lk-s" role="status">Nothing is saved yet.</p>
+</form>
+`;
+
+const css = `
+:host { display: block; }
+:host([hidden]) { display: none; }
+:host { --body: "Figtree",system-ui,sans-serif; }
+/* fonts used (all on Google Fonts): Figtree */
+/* the tag styles of your page do not change this demo */
+.s-neu :where(button) { all: revert; }
+/* base styles the site gives every demo (scoped to this demo) */
+.s-neu, .s-neu *, .s-neu *::before, .s-neu *::after { box-sizing: border-box; }
+.s-neu { position: relative; height: 290px; border-bottom: 1px solid transparent; overflow: hidden auto; overflow-wrap: break-word; font: 15px/1.55 system-ui, sans-serif; color: #1f2430; color-scheme: light; }
+.s-neu button { font: inherit; cursor: pointer; }
+.s-neu { background: #e2e7ee; display: flex; align-items: center; justify-content: center; gap: 28px; flex-wrap: wrap; color: #5e6878; padding: 12px; }
+.s-neu .knob { width: 110px; height: 110px; border-radius: 50%; box-shadow: 9px 9px 18px #bec4ce,-9px -9px 18px #fff; display: grid; place-items: center; }
+.s-neu .knob div { width: 76px; height: 76px; border-radius: 50%; box-shadow: inset 6px 6px 12px #c3c9d3,inset -6px -6px 12px #fff; display: grid; place-items: center; font: 700 18px var(--body); }
+.s-neu .col { display: grid; gap: 14px; }
+.s-neu .nb { border: 0; background: #e2e7ee; color: #5e6878; min-width: 110px; min-height: 40px; border-radius: 12px; box-shadow: 6px 6px 12px #c3c9d3,-6px -6px 12px #fff; font-weight: 600; }
+.s-neu .nb[aria-pressed="true"] { box-shadow: inset 5px 5px 10px #c3c9d3,inset -5px -5px 10px #fff; color: #1a62d3; }
+
+.lk, .lk * { box-sizing: border-box; }
+.lk { --bg: #fff; --ink: #1f2430; --line: #767d8a; --fill: #1f2430; --on: #fff; --r: 6px; --ring: #3557e0; margin: 0; padding: 16px; display: flex; flex-wrap: wrap; align-items: end; gap: 12px; background: var(--bg); color: var(--ink); font: 14px/1.4 system-ui, sans-serif; }
+.lk .f { flex: 1 1 150px; min-width: 0; display: grid; gap: 4px; }
+.lk label { font-size: 13px; }
+.lk input { width: 100%; min-height: 40px; padding: 6px 10px; border: 1px solid var(--line); border-radius: var(--r); background: var(--field, var(--bg)); color: var(--ink); font: inherit; }
+.lk button { min-height: 40px; padding: 6px 14px; border: 0; border-radius: var(--r); background: var(--fill); color: var(--on); font: inherit; font-weight: 600; cursor: pointer; }
+.lk .sw { display: inline-flex; align-items: center; gap: 8px; padding: 6px 2px; background: none; color: var(--ink); font-weight: 400; box-shadow: none; }
+.lk .sw i { width: 40px; height: 24px; flex: none; border: 2px solid var(--ink); border-radius: 12px; display: flex; align-items: center; padding: 0 3px; }
+.lk .sw i::before { content: ""; width: 14px; height: 14px; border-radius: 50%; background: var(--ink); }
+.lk .sw[aria-checked="true"] i { justify-content: flex-end; background: var(--fill); border-color: var(--fill); }
+.lk .sw[aria-checked="true"] i::before { background: var(--on); }
+.lk :focus-visible { outline: 2px solid var(--ring); outline-offset: 2px; }
+.lk p { flex-basis: 100%; margin: 0; font-size: 13px; }
+.lk { --bg: #e2e7ee; --ink: #4a5363; --r: 12px; --fill: #e2e7ee; --on: #4a5363; --ring: #1a62d3; }
+.lk input { border: 0; box-shadow: inset 4px 4px 8px #c3c9d3, inset -4px -4px 8px #fff; }
+.lk .go { padding: 6px 20px; box-shadow: 5px 5px 10px #c3c9d3, -5px -5px 10px #fff; }
+.lk .go:active { box-shadow: inset 4px 4px 8px #c3c9d3, inset -4px -4px 8px #fff; color: #1a56bd; }
+.lk .sw i { border-color: transparent; box-shadow: inset 3px 3px 6px #c3c9d3, inset -3px -3px 6px #fff; }
+.lk .sw[aria-checked="true"] i { background: none; border-color: transparent; }
+.lk .sw[aria-checked="true"] i::before { background: #1a62d3; }
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}}
+`;
+
+// The script of the pattern, the same as on its page. Here, "document" is only this copy.
+function start(document) {
+document.querySelectorAll('.s-neu:not([data-started])').forEach(demo => {
+  demo.dataset.started = '';
+  const $ = (s, r = demo) => r.querySelector(s), $$ = (s, r = demo) => [...r.querySelectorAll(s)];
+
+  // generic toggles
+  $$('[data-toggle]').forEach(b=>b.addEventListener('click',()=>b.setAttribute('aria-pressed',b.getAttribute('aria-pressed')!=='true')));
+});
+
+(() => {
+  const form = document.querySelector('.lk'), field = document.querySelector('#lk-n'), say = document.querySelector('#lk-s'), sw = document.querySelector('.lk .sw'), stage = document.querySelector('.stage');
+  const on = () => sw.getAttribute('aria-checked') === 'true';
+  form.addEventListener('submit', e => { e.preventDefault(); const n = field.value.trim();
+    if (!n) { field.setAttribute('aria-invalid', 'true'); say.textContent = 'Type a name first.'; field.focus(); return; }
+    field.removeAttribute('aria-invalid'); say.textContent = 'Saved for ' + n + '. Reminders are ' + (on() ? 'on.' : 'off.'); });
+  sw.addEventListener('click', () => { sw.setAttribute('aria-checked', String(!on())); say.textContent = 'Reminders are ' + (on() ? 'on.' : 'off.'); });
+  // the buttons and links in the picture above belong to an example page
+  stage.addEventListener('click', e => { const b = e.target.closest('button:not([data-toggle]):not([role=switch]), a'); if (b) say.textContent = 'This is a part of the picture. Press the controls here.'; });
+})();
+}
+
+// What the script gets. All of it stops when "signal" stops.
+function own(root, signal) {
+  return [
+    {
+      querySelector: s => root.querySelector(s),
+      querySelectorAll: s => root.querySelectorAll(s)
+    }
+  ];
+}
+
+class KuiNeu extends (globalThis.HTMLElement || class {}) {
+  #life = null;
+  connectedCallback() {
+    if (this.#life) return;   // it was only moved
+    const root = this.shadowRoot || this.attachShadow({ mode: 'open' }), { signal } = this.#life = new AbortController();
+    root.innerHTML = '<style>' + css + '</style>' + html;
+    start(...own(root, signal));
+  }
+  disconnectedCallback() {
+    queueMicrotask(() => { if (!this.isConnected && this.#life) { this.#life.abort(); this.#life = null; } });
+  }
+}
+if (globalThis.customElements && !customElements.get('kui-neu')) customElements.define('kui-neu', KuiNeu);
+}
+</script>
+<script>
+// Claymorphism, from kindofui: https://kindofui.vercel.app/patterns/clay
+// SPDX-License-Identifier: MIT-0
+// Use it as <kui-clay></kui-clay>. To change the text or the look, edit "html" and "css" below, then reload the page.
+{
+const html = `
+<div class="stage s-clay">
+    <div class="c"><span class="ic" style="background:#ffb4c6"></span>Lessons<small>12 left</small></div>
+    <div class="c"><span class="ic" style="background:#9fe0c8"></span>Streak<small>7 days</small></div>
+    <div class="c"><span class="ic" style="background:#ffd98a"></span>Badges<small>5 earned</small></div>
+  </div>
+
+<form class="lk" novalidate>
+  <div class="f"><label for="lk-n">Your name</label><input id="lk-n" autocomplete="off" aria-describedby="lk-s"></div>
+  <button type="submit" class="go">Save</button>
+  <button type="button" class="sw" role="switch" aria-checked="false"><i></i>Reminders</button>
+  <p id="lk-s" role="status">Nothing is saved yet.</p>
+</form>
+`;
+
+const css = `
+:host { display: block; }
+:host([hidden]) { display: none; }
+:host { --body: "Figtree",system-ui,sans-serif; }
+/* fonts used (all on Google Fonts): Figtree */
+/* the tag styles of your page do not change this demo */
+.s-clay :where(small) { all: revert; }
+/* base styles the site gives every demo (scoped to this demo) */
+.s-clay, .s-clay *, .s-clay *::before, .s-clay *::after { box-sizing: border-box; }
+.s-clay { position: relative; height: 290px; border-bottom: 1px solid transparent; overflow: hidden auto; overflow-wrap: break-word; font: 15px/1.55 system-ui, sans-serif; color: #1f2430; color-scheme: light; }
+.s-clay button { font: inherit; cursor: pointer; }
+.s-clay { background: #efe4ff; display: flex; gap: 14px; align-items: center; justify-content: center; flex-wrap: wrap; align-content: safe center; padding: 12px; font-family: var(--body); color: #3b2a5c; container-type: inline-size; }
+.s-clay .c { width: 118px; padding: 12px 12px; border-radius: 30px; background: #fff; text-align: center; box-shadow: 12px 14px 26px rgba(138,99,210,.35),inset -6px -6px 14px rgba(160,120,220,.25),inset 6px 6px 12px #fff; display: grid; gap: 6px; justify-items: center; font-weight: 700; font-size: 13px; }
+.s-clay .ic { width: 44px; height: 44px; border-radius: 18px; box-shadow: inset -5px -5px 10px rgba(0,0,0,.15),inset 5px 5px 10px rgba(255,255,255,.6); }
+.s-clay small { font-weight: 500; font-size: 11px; color: #7a6a99; }
+@container (max-width:300px) {
+  .s-clay { gap: 10px; padding: 8px; }
+  .s-clay .c { width: 100px; padding: 9px 8px; gap: 4px; font-size: 12px; }
+  .s-clay .ic { width: 34px; height: 34px; border-radius: 14px; }
+}
+@container (max-width:240px) {
+  .s-clay .c { padding: 5px 8px; gap: 2px; }
+  .s-clay .ic { width: 26px; height: 26px; border-radius: 12px; }
+}
+.lk, .lk * { box-sizing: border-box; }
+.lk { --bg: #fff; --ink: #1f2430; --line: #767d8a; --fill: #1f2430; --on: #fff; --r: 6px; --ring: #3557e0; margin: 0; padding: 16px; display: flex; flex-wrap: wrap; align-items: end; gap: 12px; background: var(--bg); color: var(--ink); font: 14px/1.4 system-ui, sans-serif; }
+.lk .f { flex: 1 1 150px; min-width: 0; display: grid; gap: 4px; }
+.lk label { font-size: 13px; }
+.lk input { width: 100%; min-height: 40px; padding: 6px 10px; border: 1px solid var(--line); border-radius: var(--r); background: var(--field, var(--bg)); color: var(--ink); font: inherit; }
+.lk button { min-height: 40px; padding: 6px 14px; border: 0; border-radius: var(--r); background: var(--fill); color: var(--on); font: inherit; font-weight: 600; cursor: pointer; }
+.lk .sw { display: inline-flex; align-items: center; gap: 8px; padding: 6px 2px; background: none; color: var(--ink); font-weight: 400; box-shadow: none; }
+.lk .sw i { width: 40px; height: 24px; flex: none; border: 2px solid var(--ink); border-radius: 12px; display: flex; align-items: center; padding: 0 3px; }
+.lk .sw i::before { content: ""; width: 14px; height: 14px; border-radius: 50%; background: var(--ink); }
+.lk .sw[aria-checked="true"] i { justify-content: flex-end; background: var(--fill); border-color: var(--fill); }
+.lk .sw[aria-checked="true"] i::before { background: var(--on); }
+.lk :focus-visible { outline: 2px solid var(--ring); outline-offset: 2px; }
+.lk p { flex-basis: 100%; margin: 0; font-size: 13px; }
+.lk { --bg: #efe4ff; --ink: #3b2a5c; --fill: #6f42c1; --ring: #3b2a5c; --r: 20px; --field: #fff; font-family: "Figtree", system-ui, sans-serif; }
+.lk input { border: 0; padding: 6px 16px; box-shadow: inset 4px 4px 10px rgba(120,80,180,.35), inset -3px -3px 8px #fff; }
+.lk .go { padding: 6px 24px; box-shadow: 6px 8px 14px rgba(138,99,210,.4), inset -4px -4px 8px rgba(40,10,90,.35), inset 4px 4px 8px rgba(255,255,255,.35); }
+.lk .go:active { box-shadow: 2px 3px 6px rgba(138,99,210,.4), inset 4px 4px 8px rgba(40,10,90,.45); }
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}}
+`;
+
+// The script of the pattern, the same as on its page. Here, "document" is only this copy.
+function start(document) {
+
+(() => {
+  const form = document.querySelector('.lk'), field = document.querySelector('#lk-n'), say = document.querySelector('#lk-s'), sw = document.querySelector('.lk .sw'), stage = document.querySelector('.stage');
+  const on = () => sw.getAttribute('aria-checked') === 'true';
+  form.addEventListener('submit', e => { e.preventDefault(); const n = field.value.trim();
+    if (!n) { field.setAttribute('aria-invalid', 'true'); say.textContent = 'Type a name first.'; field.focus(); return; }
+    field.removeAttribute('aria-invalid'); say.textContent = 'Saved for ' + n + '. Reminders are ' + (on() ? 'on.' : 'off.'); });
+  sw.addEventListener('click', () => { sw.setAttribute('aria-checked', String(!on())); say.textContent = 'Reminders are ' + (on() ? 'on.' : 'off.'); });
+  // the buttons and links in the picture above belong to an example page
+  stage.addEventListener('click', e => { const b = e.target.closest('button:not([data-toggle]):not([role=switch]), a'); if (b) say.textContent = 'This is a part of the picture. Press the controls here.'; });
+})();
+}
+
+// What the script gets. All of it stops when "signal" stops.
+function own(root, signal) {
+  return [
+    {
+      querySelector: s => root.querySelector(s)
+    }
+  ];
+}
+
+class KuiClay extends (globalThis.HTMLElement || class {}) {
+  #life = null;
+  connectedCallback() {
+    if (this.#life) return;   // it was only moved
+    const root = this.shadowRoot || this.attachShadow({ mode: 'open' }), { signal } = this.#life = new AbortController();
+    root.innerHTML = '<style>' + css + '</style>' + html;
+    start(...own(root, signal));
+  }
+  disconnectedCallback() {
+    queueMicrotask(() => { if (!this.isConnected && this.#life) { this.#life.abort(); this.#life = null; } });
+  }
+}
+if (globalThis.customElements && !customElements.get('kui-clay')) customElements.define('kui-clay', KuiClay);
+}
+</script>
+</body>
+</html>

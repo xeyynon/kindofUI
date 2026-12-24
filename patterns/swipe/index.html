@@ -6,6 +6,7 @@
 <script>try{var kt=localStorage.getItem("kui-theme");if(kt==="light"||kt==="dark")document.documentElement.setAttribute("data-theme",kt)}catch(e){}</script>
 <script>window.va=window.va||function(){(window.vaq=window.vaq||[]).push(arguments)};</script>
 <script defer src="/_vercel/insights/script.js"></script>
+<script>addEventListener("load",function(){try{navigator.serviceWorker.register("/sw.js").catch(function(){})}catch(e){}})</script>
 <title>Gesture-based UI: live demo, when to use it and code | kindofui</title>
 <meta name="description" content="Gestures such as swipe, drag, pinch, long-press and pull-to-refresh replace buttons.">
 <link rel="canonical" href="https://kindofui.vercel.app/patterns/swipe">
@@ -34,7 +35,7 @@ body{margin:0;background:var(--k-bg);color:var(--k-fg);font:400 16px/1.6 Figtree
 .k-page a{color:var(--k-fg);text-underline-offset:3px}
 .k-top nav a{font-size:14px;font-weight:500;text-decoration:none}
 .k-page a:hover{text-decoration:underline}
-.k-page a:focus-visible,.k-btn:focus-visible,.k-code pre:focus-visible{outline:2px solid var(--k-accent);outline-offset:2px}
+.k-page a:focus-visible,.k-btn:focus-visible,.k-code pre:focus-visible,.k-add pre:focus-visible{outline:2px solid var(--k-accent);outline-offset:2px}
 .k-sec{margin:0 0 4px;font-size:14px;color:var(--k-muted)}
 .k-page h1{margin:0 0 12px;font:700 39px/1.12 "Bricolage Grotesque",system-ui,sans-serif;letter-spacing:-.02em;overflow-wrap:anywhere}
 .k-page h2.k-h{margin:40px 0 12px;font:700 25px/1.15 "Bricolage Grotesque",system-ui,sans-serif;letter-spacing:-.01em}
@@ -43,34 +44,67 @@ body{margin:0;background:var(--k-bg);color:var(--k-fg);font:400 16px/1.6 Figtree
 .k-facts{margin:24px 0 0}
 .k-facts div{padding:12px 0;border-bottom:1px solid var(--k-line)}
 .k-facts dt{font-weight:600}
-.k-facts dd{margin:0;color:var(--k-muted)}
-.k-code{margin:0 0 20px}
+.k-facts dd{margin:0;color:var(--k-muted);overflow-wrap:anywhere}
+.k-facts ul{margin:0;padding:0 0 0 20px}
+.k-facts li{margin:2px 0}
+.k-sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.k-code,.k-add{margin:0 0 20px}
 .k-ch{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:8px}
 .k-ch h3{margin:0;font:600 16px/1.4 Figtree,system-ui,sans-serif}
-.k-code pre{margin:0;max-height:360px;overflow:auto;padding:14px;border:1px solid var(--k-line);border-radius:10px;background:var(--k-surface);color:var(--k-fg);font:13px/1.55 "JetBrains Mono",ui-monospace,monospace;tab-size:2}
+.k-code pre,.k-add pre{margin:0;max-height:360px;overflow:auto;padding:14px;border:1px solid var(--k-line);border-radius:10px;background:var(--k-surface);color:var(--k-fg);font:13px/1.55 "JetBrains Mono",ui-monospace,monospace;tab-size:2}
 .k-code pre.k-wrap{white-space:pre-wrap;overflow-wrap:anywhere}
+.k-more summary{display:list-item;padding:10px 0;font-weight:600;cursor:pointer}
+.k-more p{margin:0 0 12px;color:var(--k-muted)}
 .k-btn{min-height:36px;padding:0 12px;border:1px solid var(--k-line);border-radius:10px;background:var(--k-surface);color:var(--k-fg);font:500 14px/1.2 Figtree,system-ui,sans-serif;cursor:pointer}
 .k-btn:hover{border-color:var(--k-field)}
+.k-pick{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin:0 0 20px;padding:0;border:0;min-width:0}
+.k-pick[hidden],[data-k-fw][hidden]{display:none}
+.k-pick legend{float:left;margin-right:4px;padding:0;color:var(--k-muted)}
+.k-pick label{position:relative}
+.k-pick input{position:absolute;opacity:0;width:1px;height:1px}
+.k-pick span{display:inline-flex;align-items:center;min-height:36px;padding:0 14px;border:1px solid var(--k-line);border-radius:10px;background:var(--k-surface);font:500 14px/1.2 Figtree,system-ui,sans-serif;cursor:pointer}
+.k-pick input:checked+span{background:var(--k-fg);border-color:var(--k-fg);color:var(--k-bg)}
+.k-pick input:focus-visible+span{outline:2px solid var(--k-accent);outline-offset:2px}
+[data-k-fw]>p{margin:0 0 20px}
+[data-k-fw]>p code{font:14px/1.5 "JetBrains Mono",ui-monospace,monospace;overflow-wrap:anywhere}
+.k-shot{margin:6px 0 4px}
+.k-shot>a{display:block;width:fit-content;max-width:100%}
+.k-shot>a[hidden]{display:none}
+.k-shot img{display:block;max-width:100%;height:auto;border:1px solid var(--k-line);border-radius:8px;box-sizing:border-box}
+.k-shot figcaption{margin-top:10px}
+.k-shot figcaption p{margin:0 0 4px}
+.k-shot .k-small{font-size:14px}
+.k-shot b{font-weight:600;color:var(--k-fg)}
 .k-links{list-style:none;margin:0;padding:0}
 .k-links li{border-bottom:1px solid var(--k-line);padding:4px 0 10px}
 .k-links span{display:block;font-size:14px;color:var(--k-muted)}
 .k-wide .k-links{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,340px),1fr));gap:0 32px}
+.k-keys dl{margin:0}
+.k-keys dl>div{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2fr);gap:0 20px;padding:8px 0;border-bottom:1px solid var(--k-line)}
+.k-keys dd{margin:0;color:var(--k-muted)}
+.k-keys h3{margin:20px 0 4px;font:600 16px/1.4 Figtree,system-ui,sans-serif}
+.k-keys kbd{display:inline-block;padding:0 7px;border:1px solid var(--k-line);border-radius:6px;background:var(--k-surface);font:500 14px/1.6 Figtree,system-ui,sans-serif;white-space:nowrap}
+.k-keys p{margin:12px 0 0;font-size:14px;color:var(--k-muted)}
 .k-foot{margin-top:48px;font-size:14px;color:var(--k-muted)}
 @media (max-width:640px){.k-page h1{font-size:31px}.k-lead{font-size:16px}}
-@media (pointer:coarse){.k-btn{min-height:44px}}
+@media (max-width:430px){.k-keys dl>div{grid-template-columns:minmax(0,1fr)}}
+@media (pointer:coarse){.k-btn,.k-pick span{min-height:44px}}
+@media (forced-colors:active){.k-pick input:checked+span{forced-color-adjust:none;background:Highlight;color:HighlightText}}
 @media (prefers-reduced-motion:reduce){.k-demo *,.k-demo *::before,.k-demo *::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}}
 </style>
 <style>
 :root { --body: "Figtree",system-ui,sans-serif; --mono: "JetBrains Mono",ui-monospace,monospace; --accent: #3557e0; }
 /* fonts used (all on Google Fonts): Figtree, JetBrains Mono */
+/* the tag styles of your page do not change this demo */
+.s-swipe :where(button, small) { all: revert; }
 /* base styles the site gives every demo (scoped to this demo) */
 .s-swipe, .s-swipe *, .s-swipe *::before, .s-swipe *::after { box-sizing: border-box; }
-.s-swipe { position: relative; height: 290px; border-bottom: 1px solid transparent; overflow: hidden; font: 15px/1.55 system-ui, sans-serif; color: #1f2430; color-scheme: light; }
+.s-swipe { position: relative; height: 290px; border-bottom: 1px solid transparent; overflow: hidden auto; overflow-wrap: break-word; font: 15px/1.55 system-ui, sans-serif; color: #1f2430; color-scheme: light; }
 .s-swipe button { font: inherit; cursor: pointer; }
 .stage.s-skeu,.stage.s-fs,.stage.s-swipe,.stage.s-voice,.stage.s-cb { --ring: var(--accent); }
-.s-swipe { background: linear-gradient(#fff1f2,#ffe4e6); display: grid; place-items: center; }
+.s-swipe { overflow-wrap: anywhere; background: linear-gradient(#fff1f2,#ffe4e6); display: grid; place-items: center; }
 .s-swipe .deck { position: relative; width: 170px; height: 210px; }
-.s-swipe .sc { position: absolute; inset: 0; border-radius: 16px; box-shadow: 0 8px 20px rgba(0,0,0,.18); display: flex; flex-direction: column; justify-content: flex-end; padding: 12px; color: #fff; font: 700 16px var(--body); touch-action: pan-y; -webkit-user-select: none; user-select: none; cursor: grab; transition: transform .3s; }
+.s-swipe .sc { position: absolute; inset: 0; border-radius: 16px; box-shadow: 0 8px 20px rgba(0,0,0,.18); display: flex; flex-direction: column; justify-content: safe flex-end; overflow: hidden auto; scrollbar-width: none; padding: 12px; color: #fff; font: 700 16px var(--body); touch-action: pan-y; -webkit-user-select: none; user-select: none; cursor: grab; transition: transform .3s; }
 .s-swipe .sc small { font-weight: 500; font-size: 11px; opacity: .9; }
 .s-swipe .sc.drag { transition: none; cursor: grabbing; }
 .s-swipe .acts { position: absolute; bottom: 10px; left: 0; right: 0; display: flex; justify-content: center; gap: 14px; }
@@ -78,10 +112,35 @@ body{margin:0;background:var(--k-bg);color:var(--k-fg);font:400 16px/1.6 Figtree
 .s-swipe .hint { position: absolute; top: 8px; left: 0; right: 0; text-align: center; font: 10px var(--mono); color: #9f1239; }
 
 </style>
+<style>
+/* ---------- Break it: the bar under the open demo, in the look of the State menu (src/js/30-break-it.js) ---------- */
+.brk{display:flex;flex-wrap:wrap;gap:6px 16px;align-items:center;padding:10px 20px;border-bottom:1px solid var(--k-line,var(--line,#d5dae2));background:var(--k-surface,var(--surface,#fff));color:var(--k-muted,var(--muted,#596273));font:400 14px/1.5 system-ui,sans-serif;font-family:var(--body,Figtree,system-ui,sans-serif)}
+.brk .state-menu{flex:1 1 420px;padding:0;border:0;background:none}
+.brk-bar,.brk-set{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+.brk-set[hidden],.brk-set [hidden],.brk-in .state-menu,.brk-two:not(.brk-in) .brk-say{display:none}
+.brk button{min-height:36px;padding:0 12px;border:1px solid var(--k-field,var(--field-line,#6f7888));border-radius:8px;background:var(--k-surface,var(--surface,#fff));color:var(--k-fg,var(--fg,#151821));font:inherit;font-weight:500;cursor:pointer}
+.brk button[aria-pressed="true"]{border-color:var(--k-fg,var(--fg,#151821));background:var(--k-fg,var(--fg,#151821));color:var(--k-surface,var(--surface,#fff))}
+.brk .brk-reset{padding:0 4px;border-color:transparent;text-decoration:underline;text-underline-offset:3px}
+.brk .brk-reset[aria-disabled="true"]{color:var(--k-muted,var(--muted,#596273));text-decoration:none;cursor:default}
+.brk button:focus-visible{outline:2px solid var(--k-accent,var(--accent,#3557e0));outline-offset:2px}
+.brk-say{flex:1 1 300px;min-width:0;margin:0;font:inherit;overflow-wrap:anywhere}
+.brk-in .brk-bar{flex:1 1 100%}
+.brk-in .brk-say{min-height:42px;color:var(--k-fg,var(--fg,#151821))}
+.brk-away{display:none!important}
+.brk-box{position:relative;border-bottom:1px solid var(--k-line,var(--line,#d5dae2))}
+.brk-frame{position:absolute;top:0;left:0;display:block;width:100%;height:290px;margin:0 auto;border:0;visibility:hidden;background:#fff;color-scheme:light}
+.brk-frame.brk-on{position:static;visibility:visible}
+.brk-frame.brk-off{pointer-events:none}
+@media (pointer:coarse){.brk button{min-height:44px}}
+@media (forced-colors:active){.brk button[aria-pressed="true"]{forced-color-adjust:none;background:Highlight;color:HighlightText}}
+/* ---------- The focus ring of a demo that scrolls can be seen: inside the frame, or around a row in it (src/js/31-scroll-keys.js) ---------- */
+[data-roll]:focus-visible{outline:2px solid var(--ring,#3557e0);outline-offset:2px}
+.stage[data-roll]:focus-visible{outline-offset:-3px}
+</style>
 </head>
 <body>
 <div class="k-page">
-<header class="k-top"><a class="k-brand" href="/">kindofui</a><nav aria-label="Site"><a href="/patterns/">All patterns</a><a href="https://github.com/xeyynon/kindofUI">GitHub</a></nav></header>
+<header class="k-top"><a class="k-brand" href="/">kindofui</a><nav aria-label="Site"><a href="/patterns/">All patterns</a><a href="/guides/">Guides</a><a href="https://github.com/xeyynon/kindofUI">GitHub</a></nav></header>
 <main>
 <p class="k-sec">Components and UX patterns</p>
 <h1>Gesture-based UI</h1>
@@ -97,8 +156,12 @@ body{margin:0;background:var(--k-bg);color:var(--k-fg);font:400 16px/1.6 Figtree
 <dl class="k-facts">
 <div><dt>Good for</dt><dd>Fast yes/no choices and list actions on touch.</dd></div>
 <div><dt>Watch out</dt><dd>Swipe as the only way to act, with no buttons.</dd></div>
+<div><dt>Use something else when</dt><dd><ul><li>People want to see all the items before they choose: <a href="/patterns/list">List and divider</a></li><li>People change the order of the items: <a href="/patterns/dragdrop">Drag and drop reorder</a></li></ul></dd></div>
+<div><dt>Make it work for everyone</dt><dd><ul><li>For each swipe, give a button that does the same. WCAG 2.2, Pointer Gestures (2.5.1). The demo does this.</li><li>Say what happened and which card is next. The movement tells it only to people who see it. WCAG 2.2, Status Messages (4.1.3). The demo does not do this yet.</li></ul></dd></div>
 <div><dt>Seen in</dt><dd>Tinder, Bumble, iOS mail swipe actions, Google Photos pinch zoom.</dd></div>
-<div><dt>Browser support</dt><dd>user-select is not in every major browser yet (web-features). Keep a fallback.</dd></div>
+<div><dt>Use it in a real product</dt><dd><a href="https://www.openstreetmap.org/#map=6/54.9/-3.4" target="_blank" rel="noopener noreferrer">OpenStreetMap<span class="k-sr"> (opens in a new tab)</span></a>. On a phone, drag the map with one finger and pinch it with two. Checked on 2026-12-24.</dd></div>
+<div><dt>Source</dt><dd>Standard, <a href="https://www.w3.org/WAI/WCAG22/Understanding/pointer-gestures.html#:~:text=can%20be%20operated%20with%20a%20single%20pointer%20without%20a%20path%2Dbased%20gesture">W3C, Understanding WCAG 2.2: Pointer Gestures</a>: “can be operated with a single pointer without a path-based gesture”. It backs this warning: “Swipe as the only way to act, with no buttons”. Quote found on 24 Dec 2026.</dd></div>
+<div><dt>Browser support</dt><dd>scrollbar-width (since Dec 2024) is fine in current major browsers but not older ones (Baseline Newly available). user-select is not in every major browser yet (web-features). Keep a fallback.</dd></div>
 </dl>
 <h2 class="k-h">Prompt for an AI assistant</h2>
 <div class="k-code"><div class="k-ch"><h3>Prompt</h3><button type="button" class="k-btn" data-k-copy aria-label="Copy Prompt">Copy</button></div><pre tabindex="0" role="region" aria-label="Prompt" class="k-wrap"><code>Build this UI pattern for my app: Gesture-based UI.
@@ -106,8 +169,15 @@ body{margin:0;background:var(--k-bg);color:var(--k-fg);font:400 16px/1.6 Figtree
 What it is: Gestures such as swipe, drag, pinch, long-press and pull-to-refresh replace buttons.
 Good for: Fast yes/no choices and list actions on touch.
 Watch out: Swipe as the only way to act, with no buttons.
+Use something else when:
+- People want to see all the items before they choose: List and divider
+- People change the order of the items: Drag and drop reorder
+Make it work for everyone:
+- For each swipe, give a button that does the same. WCAG 2.2, Pointer Gestures (2.5.1). The demo does this.
+- Say what happened and which card is next. The movement tells it only to people who see it. WCAG 2.2, Status Messages (4.1.3). The demo does not do this yet.
 Seen in: Tinder, Bumble, iOS mail swipe actions, Google Photos pinch zoom
-Browser support: user-select is not in every major browser yet (web-features). Keep a fallback.
+Source: Standard, W3C, &quot;Understanding WCAG 2.2: Pointer Gestures&quot;: &quot;can be operated with a single pointer without a path-based gesture&quot;. It backs this warning: &quot;Swipe as the only way to act, with no buttons&quot;. https://www.w3.org/WAI/WCAG22/Understanding/pointer-gestures.html (quote found on 24 Dec 2026)
+Browser support: scrollbar-width (since Dec 2024) is fine in current major browsers but not older ones (Baseline Newly available). user-select is not in every major browser yet (web-features). Keep a fallback.
 
 Requirements:
 1. Match my existing stack, components and design tokens. If I have none, use semantic HTML, CSS and a little vanilla JavaScript.
@@ -120,6 +190,8 @@ Requirements:
 
 Use the kindofui reference code below for the look and behaviour. Adapt it to my project. Do not paste it as is.</code></pre></div>
 <h2 class="k-h">Code</h2>
+<fieldset class="k-pick" id="k-pick" hidden><legend>Code for</legend><label><input type="radio" name="k-fw" value="HTML" checked><span>HTML</span></label><label><input type="radio" name="k-fw" value="React"><span>React</span></label><label><input type="radio" name="k-fw" value="Vue"><span>Vue</span></label></fieldset>
+<div data-k-fw="HTML">
 <div class="k-code"><div class="k-ch"><h3>HTML</h3><button type="button" class="k-btn" data-k-copy aria-label="Copy HTML">Copy</button></div><pre tabindex="0" role="region" aria-label="HTML"><code>&lt;div class=&quot;stage s-swipe&quot;&gt;
     &lt;span class=&quot;hint&quot;&gt;drag a card left or right&lt;/span&gt;
     &lt;div class=&quot;deck&quot; id=&quot;deck&quot;&gt;&lt;/div&gt;
@@ -127,21 +199,29 @@ Use the kindofui reference code below for the look and behaviour. Adapt it to my
   &lt;/div&gt;</code></pre></div>
 <div class="k-code"><div class="k-ch"><h3>CSS</h3><button type="button" class="k-btn" data-k-copy aria-label="Copy CSS">Copy</button></div><pre tabindex="0" role="region" aria-label="CSS"><code>:root { --body: &quot;Figtree&quot;,system-ui,sans-serif; --mono: &quot;JetBrains Mono&quot;,ui-monospace,monospace; --accent: #3557e0; }
 /* fonts used (all on Google Fonts): Figtree, JetBrains Mono */
+/* the tag styles of your page do not change this demo */
+.s-swipe :where(button, small) { all: revert; }
 /* base styles the site gives every demo (scoped to this demo) */
 .s-swipe, .s-swipe *, .s-swipe *::before, .s-swipe *::after { box-sizing: border-box; }
-.s-swipe { position: relative; height: 290px; border-bottom: 1px solid transparent; overflow: hidden; font: 15px/1.55 system-ui, sans-serif; color: #1f2430; color-scheme: light; }
+.s-swipe { position: relative; height: 290px; border-bottom: 1px solid transparent; overflow: hidden auto; overflow-wrap: break-word; font: 15px/1.55 system-ui, sans-serif; color: #1f2430; color-scheme: light; }
 .s-swipe button { font: inherit; cursor: pointer; }
 .stage.s-skeu,.stage.s-fs,.stage.s-swipe,.stage.s-voice,.stage.s-cb { --ring: var(--accent); }
-.s-swipe { background: linear-gradient(#fff1f2,#ffe4e6); display: grid; place-items: center; }
+.s-swipe { overflow-wrap: anywhere; background: linear-gradient(#fff1f2,#ffe4e6); display: grid; place-items: center; }
 .s-swipe .deck { position: relative; width: 170px; height: 210px; }
-.s-swipe .sc { position: absolute; inset: 0; border-radius: 16px; box-shadow: 0 8px 20px rgba(0,0,0,.18); display: flex; flex-direction: column; justify-content: flex-end; padding: 12px; color: #fff; font: 700 16px var(--body); touch-action: pan-y; -webkit-user-select: none; user-select: none; cursor: grab; transition: transform .3s; }
+.s-swipe .sc { position: absolute; inset: 0; border-radius: 16px; box-shadow: 0 8px 20px rgba(0,0,0,.18); display: flex; flex-direction: column; justify-content: safe flex-end; overflow: hidden auto; scrollbar-width: none; padding: 12px; color: #fff; font: 700 16px var(--body); touch-action: pan-y; -webkit-user-select: none; user-select: none; cursor: grab; transition: transform .3s; }
 .s-swipe .sc small { font-weight: 500; font-size: 11px; opacity: .9; }
 .s-swipe .sc.drag { transition: none; cursor: grabbing; }
 .s-swipe .acts { position: absolute; bottom: 10px; left: 0; right: 0; display: flex; justify-content: center; gap: 14px; }
 .s-swipe .acts button { width: 38px; height: 38px; border-radius: 50%; border: 0; background: #fff; box-shadow: 0 3px 8px rgba(0,0,0,.15); font-size: 16px; }
 .s-swipe .hint { position: absolute; top: 8px; left: 0; right: 0; text-align: center; font: 10px var(--mono); color: #9f1239; }</code></pre></div>
-<div class="k-code"><div class="k-ch"><h3>JavaScript</h3><button type="button" class="k-btn" data-k-copy aria-label="Copy JavaScript">Copy</button></div><pre tabindex="0" role="region" aria-label="JavaScript"><code>(() =&gt; {
-  const $ = (s, r = document) =&gt; r.querySelector(s), $$ = (s, r = document) =&gt; [...r.querySelectorAll(s)];
+<div class="k-code"><div class="k-ch"><h3>JavaScript</h3><button type="button" class="k-btn" data-k-copy aria-label="Copy JavaScript">Copy</button></div><pre tabindex="0" role="region" aria-label="JavaScript"><code>document.querySelectorAll('.s-swipe:not([data-started])').forEach(demo =&gt; {
+  // An id can be on a page only one time. The second copy gets &quot;-copy2&quot; after each id, the third &quot;-copy3&quot;.
+  let copy = 1; while (document.querySelector(`.s-swipe[data-started=&quot;${copy}&quot;]`)) copy++;
+  demo.dataset.started = copy;
+  const end = copy &gt; 1 ? '-copy' + copy : '';
+  const own = id =&gt; id.endsWith(end) ? id : id + end;
+  demo.querySelectorAll('[id]').forEach(el =&gt; { el.id = own(el.id); });
+  const $ = (s, r = demo) =&gt; r.querySelector(s.replace(/#[\w-]+/g, own)), $$ = (s, r = demo) =&gt; [...r.querySelectorAll(s.replace(/#[\w-]+/g, own))];
 
   // swipe deck
   const people=[['Ishita, 26','Loves trekking',&quot;#f472b6,#be185d&quot;],['Aarav, 28','Coffee and code',&quot;#60a5fa,#1d4ed8&quot;],['Zoya, 25','Painter',&quot;#fbbf24,#ea580c&quot;],['Vikram, 29','Plays the tabla',&quot;#34d399,#047857&quot;]];
@@ -155,7 +235,143 @@ Use the kindofui reference code below for the look and behaviour. Adapt it to my
     const end=()=&gt;{if(x0===null)return;c.classList.remove('drag');x0=null;if(Math.abs(dx)&gt;70)fly(c,Math.sign(dx));else c.style.transform='';dx=0};
     c.addEventListener('pointerup',end);c.addEventListener('pointercancel',end)}
   $('#sw-no').addEventListener('click',()=&gt;top()&amp;&amp;fly(top(),-1));$('#sw-yes').addEventListener('click',()=&gt;top()&amp;&amp;fly(top(),1));fill();
-})();</code></pre></div>
+});</code></pre></div>
+</div>
+<div data-k-fw="React" hidden>
+<div class="k-code"><div class="k-ch"><h3>Install</h3><button type="button" class="k-btn" data-k-copy aria-label="Copy Install">Copy</button></div><pre tabindex="0" role="region" aria-label="Install" class="k-wrap"><code>npx shadcn add https://kindofui.vercel.app/r/react-swipe.json</code></pre></div>
+<p>Run the command in the folder of your project. It adds two files to src/kindofui/react: swipe.tsx and swipe.css.</p>
+<div class="k-code"><div class="k-ch"><h3>Example</h3><button type="button" class="k-btn" data-k-copy aria-label="Copy Example">Copy</button></div><pre tabindex="0" role="region" aria-label="Example"><code>import { useState } from 'react';
+import { SwipeDeck } from './kindofui/react/swipe';
+
+const people = [
+  { id: 1, name: 'Ishita, 26', about: 'Loves trekking', background: 'linear-gradient(160deg, #db2777, #be185d)' },
+  { id: 2, name: 'Aarav, 28', about: 'Coffee and code', background: 'linear-gradient(160deg, #2563eb, #1d4ed8)' },
+  { id: 3, name: 'Zoya, 25', about: 'Painter', background: 'linear-gradient(160deg, #c2410c, #9a3412)' }
+];
+
+export default function App() {
+  const [left, setLeft] = useState(people);
+  const [liked, setLiked] = useState&lt;string[]&gt;([]);
+
+  return (
+    &lt;&gt;
+      &lt;SwipeDeck cards={left.map(p =&gt; ({ ...p, content: &lt;&gt;{p.name}&lt;small&gt;{p.about}&lt;/small&gt;&lt;/&gt; }))}
+        left={{ label: 'Skip', icon: '✕' }} right={{ label: 'Like', icon: &lt;span style={{ color: '#e11d48' }}&gt;♥&lt;/span&gt; }}
+        onSwipe={(id, way) =&gt; {
+          const person = left.find(p =&gt; p.id === id);
+          if (person &amp;&amp; way === 'right') setLiked(all =&gt; [...all, person.name]);
+          setLeft(all =&gt; all.filter(p =&gt; p.id !== id));
+        }}
+        empty={&lt;button type=&quot;button&quot; onClick={() =&gt; setLeft(people)}&gt;Start again&lt;/button&gt;} /&gt;
+      &lt;p&gt;Liked: {liked.join(', ') || 'nobody yet'}&lt;/p&gt;
+    &lt;/&gt;
+  );
+}</code></pre></div>
+<div class="k-code"><div class="k-ch"><h3>swipe.tsx</h3><button type="button" class="k-btn" data-k-copy aria-label="Copy swipe.tsx">Copy</button></div><pre tabindex="0" role="region" aria-label="swipe.tsx"><code>// Gesture-based UI, from kindofui: https://kindofui.vercel.app/patterns/swipe
+// SPDX-License-Identifier: MIT-0
+'use client';
+import { useEffect, useRef, useState } from 'react';
+import type { ComponentProps, PointerEvent, ReactNode } from 'react';
+import './swipe.css';
+
+export type SwipeCard = {
+  id: string | number;
+  /** The name of the card, for a screen reader. */
+  name: string;
+  content: ReactNode;
+  /** A CSS background. The text on it is white. */
+  background?: string;
+};
+export type SwipeWay = 'left' | 'right';
+
+export type SwipeDeckProps = Omit&lt;ComponentProps&lt;'div'&gt;, 'children'&gt; &amp; {
+  /** The first card is on top. Take a card out of the list when onSwipe runs. */
+  cards: readonly SwipeCard[];
+  onSwipe: (id: SwipeCard['id'], way: SwipeWay) =&gt; void;
+  /** The two buttons do the same job as a swipe. The label is for a screen reader. */
+  left: { label: string; icon: ReactNode };
+  right: { label: string; icon: ReactNode };
+  /** Shows when no card is left. */
+  empty?: ReactNode;
+};
+
+/** Drag the top card to the left or to the right, or press a button. */
+export function SwipeDeck({ cards, onSwipe, left, right, empty, className = '', ...rest }: SwipeDeckProps) {
+  const [drag, setDrag] = useState&lt;number&gt;(); // how far the top card is from its place, in pixels
+  const [gone, setGone] = useState&lt;{ id: SwipeCard['id']; way: SwipeWay }&gt;();
+  const start = useRef(0);
+  const timer = useRef&lt;ReturnType&lt;typeof setTimeout&gt;&gt;(undefined);
+  useEffect(() =&gt; () =&gt; clearTimeout(timer.current), []);
+  const top = cards[0];
+
+  const swipe = (way: SwipeWay) =&gt; {
+    if (!top || gone) return;
+    setDrag(undefined);
+    setGone({ id: top.id, way });
+    timer.current = setTimeout(() =&gt; { setGone(undefined); onSwipe(top.id, way); }, matchMedia('(prefers-reduced-motion: reduce)').matches ? 0 : 300);
+  };
+  const end = () =&gt; {
+    if (drag === undefined) return;
+    setDrag(undefined);
+    if (Math.abs(drag) &gt; 70) swipe(drag &lt; 0 ? 'left' : 'right');
+  };
+  const hold = (e: PointerEvent&lt;HTMLElement&gt;) =&gt; { if (gone || e.button) return; start.current = e.clientX; setDrag(0); e.currentTarget.setPointerCapture(e.pointerId); };
+
+  const look = (c: SwipeCard) =&gt; {
+    if (gone?.id === c.id) return { transform: `translateX(${gone.way === 'left' ? -260 : 260}px) rotate(${gone.way === 'left' ? -25 : 25}deg)`, opacity: 0 };
+    return c === top &amp;&amp; drag !== undefined ? { transform: `translateX(${drag}px) rotate(${drag / 12}deg)` } : {};
+  };
+
+  return (
+    &lt;div {...rest} className={`kui-swipe ${className}`.trim()}&gt;
+      &lt;div className=&quot;deck&quot;&gt;
+        {!top &amp;&amp; empty}
+        {cards.slice(0, 3).reverse().map(c =&gt; (
+          &lt;div key={c.id} className={c === top &amp;&amp; drag !== undefined ? 'sc drag' : 'sc'} style={{ background: c.background, ...look(c) }} aria-hidden={c !== top || undefined}
+            onPointerDown={c === top ? hold : undefined} onPointerMove={e =&gt; { if (c === top &amp;&amp; drag !== undefined) setDrag(e.clientX - start.current); }} onPointerUp={end} onPointerCancel={() =&gt; setDrag(undefined)}&gt;
+            {c.content}
+          &lt;/div&gt;
+        ))}
+      &lt;/div&gt;
+      &lt;span className=&quot;sr&quot; role=&quot;status&quot;&gt;{top?.name}&lt;/span&gt;
+      &lt;div className=&quot;acts&quot;&gt;
+        &lt;button type=&quot;button&quot; aria-label={left.label} aria-disabled={!top || undefined} onClick={() =&gt; swipe('left')}&gt;{left.icon}&lt;/button&gt;
+        &lt;button type=&quot;button&quot; aria-label={right.label} aria-disabled={!top || undefined} onClick={() =&gt; swipe('right')}&gt;{right.icon}&lt;/button&gt;
+      &lt;/div&gt;
+    &lt;/div&gt;
+  );
+}</code></pre></div>
+<div class="k-code"><div class="k-ch"><h3>swipe.css</h3><button type="button" class="k-btn" data-k-copy aria-label="Copy swipe.css">Copy</button></div><pre tabindex="0" role="region" aria-label="swipe.css"><code>/* Gesture-based UI, from kindofui: https://kindofui.vercel.app/patterns/swipe
+   SPDX-License-Identifier: MIT-0 */
+.kui-swipe { --body: &quot;Figtree&quot;,system-ui,sans-serif; --mono: &quot;JetBrains Mono&quot;,ui-monospace,monospace; --accent: #3557e0; position: relative; font: 15px/1.55 system-ui, sans-serif; color: #1f2430; color-scheme: light; overflow-wrap: anywhere; display: grid; place-items: center; gap: 12px; }
+/* fonts used (all on Google Fonts): Figtree, JetBrains Mono */
+.kui-swipe, .kui-swipe *, .kui-swipe *::before, .kui-swipe *::after { box-sizing: border-box; }
+.kui-swipe button { font: inherit; cursor: pointer; }
+.kui-swipe .deck { position: relative; width: 170px; height: 210px; display: grid; place-items: center; }
+.kui-swipe .sc { position: absolute; inset: 0; border-radius: 16px; box-shadow: 0 8px 20px rgba(0,0,0,.18); display: flex; flex-direction: column; justify-content: safe flex-end; overflow: hidden auto; scrollbar-width: none; padding: 12px; color: #fff; font: 700 16px var(--body); touch-action: pan-y; -webkit-user-select: none; user-select: none; cursor: grab; transition: transform .3s,opacity .3s; }
+.kui-swipe .sc small { font-weight: 500; font-size: 11px; opacity: .9; }
+.kui-swipe .sc.drag { transition: none; cursor: grabbing; }
+.kui-swipe .acts { display: flex; justify-content: center; gap: 14px; }
+.kui-swipe .acts button { width: 38px; height: 38px; border-radius: 50%; border: 0; background: #fff; box-shadow: 0 3px 8px rgba(0,0,0,.15); font-size: 16px; }
+.kui-swipe .acts button[aria-disabled] { opacity: .5; cursor: default; }
+.kui-swipe .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+@media (prefers-reduced-motion:reduce) {
+  .kui-swipe .sc { transition: none; }
+}</code></pre></div>
+<p>This is a React 19 component with TypeScript types. It uses only React and plain CSS. The files are yours, so you can change them.</p>
+</div>
+<div data-k-fw="Vue" hidden>
+<div class="k-code"><div class="k-ch"><h3>Install</h3><button type="button" class="k-btn" data-k-copy aria-label="Copy Install">Copy</button></div><pre tabindex="0" role="region" aria-label="Install" class="k-wrap"><code>npx shadcn add https://kindofui.vercel.app/r/swipe.json</code></pre></div>
+<p>Run the command in the folder of your project. It adds one file: <code>src/kindofui/swipe.js</code>. <a href="/parts/swipe.js" download>Or download the file.</a></p>
+<div class="k-code"><div class="k-ch"><h3>Use in Vue</h3><button type="button" class="k-btn" data-k-copy aria-label="Copy Use in Vue">Copy</button></div><pre tabindex="0" role="region" aria-label="Use in Vue" class="k-wrap"><code>&lt;script setup&gt;
+import './kindofui/swipe.js';
+&lt;/script&gt;
+
+&lt;template&gt;
+  &lt;component is=&quot;kui-swipe&quot; /&gt;
+&lt;/template&gt;</code></pre></div>
+<p>This is a custom element: one file that makes a new HTML tag. The text and data are fixed until you edit the file. The CSS of your page does not style the parts inside it. A value that a person enters does not go out with your form.</p>
+</div>
 <h2 class="k-h">More in Components and UX patterns</h2>
 <ul class="k-links">
 <li><a href="/patterns/chat">Conversational UI</a><span>Users chat to complete tasks, with quick-reply buttons for common answers.</span></li>
@@ -169,8 +385,14 @@ Use the kindofui reference code below for the look and behaviour. Adapt it to my
 <div id="k-say" role="status" style="position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)"></div>
 </div>
 <script>
-(() => {
-  const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
+document.querySelectorAll('.s-swipe:not([data-started])').forEach(demo => {
+  // An id can be on a page only one time. The second copy gets "-copy2" after each id, the third "-copy3".
+  let copy = 1; while (document.querySelector(`.s-swipe[data-started="${copy}"]`)) copy++;
+  demo.dataset.started = copy;
+  const end = copy > 1 ? '-copy' + copy : '';
+  const own = id => id.endsWith(end) ? id : id + end;
+  demo.querySelectorAll('[id]').forEach(el => { el.id = own(el.id); });
+  const $ = (s, r = demo) => r.querySelector(s.replace(/#[\w-]+/g, own)), $$ = (s, r = demo) => [...r.querySelectorAll(s.replace(/#[\w-]+/g, own))];
 
   // swipe deck
   const people=[['Ishita, 26','Loves trekking',"#f472b6,#be185d"],['Aarav, 28','Coffee and code',"#60a5fa,#1d4ed8"],['Zoya, 25','Painter',"#fbbf24,#ea580c"],['Vikram, 29','Plays the tabla',"#34d399,#047857"]];
@@ -184,17 +406,68 @@ Use the kindofui reference code below for the look and behaviour. Adapt it to my
     const end=()=>{if(x0===null)return;c.classList.remove('drag');x0=null;if(Math.abs(dx)>70)fly(c,Math.sign(dx));else c.style.transform='';dx=0};
     c.addEventListener('pointerup',end);c.addEventListener('pointercancel',end)}
   $('#sw-no').addEventListener('click',()=>top()&&fly(top(),-1));$('#sw-yes').addEventListener('click',()=>top()&&fly(top(),1));fill();
+});
+</script>
+<script>
+(() => {
+/* ---------- Break it, the button: only the open card and the pattern page have it. The first press loads the tool (src/break/break-it.js) ---------- */
+/* stands under the demo, in one bar with the State menu. code() gives the html, css and js that visitors copy. Returns a switch: true puts the bar in, false takes it out */
+function breakBar(stage, id, code) {
+  if (/^(kinetic|genz)$/.test(id)) return () => {};   /* a moving band of words and a collage: nothing to press, and their words run over the edges on purpose */
+  const root = document.createElement('div'); root.className = 'brk'; root.innerHTML = '<div class="brk-bar"><button type="button" class="brk-open" aria-expanded="false">Break it</button></div><p class="brk-say" role="status">Put this demo under stress. The result is measured here, in your browser.</p>';
+  const open = root.querySelector('button'), line = root.querySelector('p'); let tool = null, menu = null;
+  const load = () => window.kuiBreakIt ? 0 : new Promise((ok, no) => { const s = document.createElement('script'); s.src = '/patterns/break-it.js'; s.onload = ok; s.onerror = () => { s.remove(); no(); }; document.head.append(s); });
+  open.addEventListener('click', async () => { if (!tool) { try { await load(); } catch (_) { root.classList.remove('brk-two'); line.textContent = 'This tool did not load. Check the network, then press the button again.'; return; } root.classList.toggle('brk-two', !!menu); tool = tool || window.kuiBreakIt(stage, id, code, root); } tool(open.ariaExpanded !== 'true'); });
+  return on => { if (!on) { if (tool) tool(false); if (menu) stage.after(menu); root.remove(); return; }
+    menu = stage.parentNode.querySelector('.state-menu'); stage.after(root); if (!menu) return; root.prepend(menu); root.classList.add('brk-two');
+    /* "Long text" is in this bar, where it works together with the other stresses. The State menu keeps it in the code and in the prompt */
+    const o = [...menu.querySelectorAll('option')].find(x => x.textContent === 'Long text'); if (o) o.remove(); };
+}
+const st = document.querySelector('.k-demo .stage'), c = n => { const p = document.querySelector('[data-k-fw="HTML"] pre[aria-label="' + n + '"]'); return p ? p.textContent : ''; };
+breakBar(st, 'swipe', () => ({ html: c('HTML'), css: c('CSS'), js: c('JavaScript') }))(true);
+/* ---------- A demo that scrolls and holds nothing to focus: its frame takes the focus, so the arrow keys scroll it in every browser ---------- */
+/* Also on the pattern pages. Only while it scrolls. Copied code does not have it. A card is measured when it comes near the screen, not when the page loads */
+function rollKeys(stages) {
+  const FOC = 'a[href],button,input,select,textarea,summary,[tabindex],[contenteditable=true]', mine = new WeakMap();
+  const rolls = e => { const h = e.scrollHeight > e.clientHeight + 1, w = e.scrollWidth > e.clientWidth + 1; if ((!h && !w) || !e.clientWidth) return false; const c = e.ownerDocument.defaultView.getComputedStyle(e); return (h && /auto|scroll/.test(c.overflowY)) || (w && /auto|scroll/.test(c.overflowX)); };
+  const holds = e => [...e.querySelectorAll(FOC)].some(x => !mine.has(x) && x.tabIndex >= 0 && !x.disabled && x.checkVisibility({ visibilityProperty: true }));
+  function check(st) {
+    /* the keys of a list box or a menu come from its own control */
+    const all = [st, ...st.querySelectorAll('*')], on = all.filter(e => rolls(e) && (mine.has(e) || !e.matches('[tabindex="0"],input,select,textarea,[role=listbox],[role=menu]')) && !e.closest('[aria-hidden=true],[inert]') && !holds(e));
+    for (const e of all) {
+      if (on.includes(e)) { const add = mine.get(e) || {}; mine.set(e, add);
+        if (!e.hasAttribute('role') && /^(DIV|SPAN|PRE|FIGURE)$/.test(e.tagName)) add.role = 'group';
+        if (!e.hasAttribute('aria-label') && !e.hasAttribute('aria-labelledby')) add['aria-label'] = e === st ? 'Demo, scrolls' : 'Part of the demo, scrolls';
+        Object.assign(add, { tabindex: '0', 'data-roll': '' }); for (const k in add) if (e.getAttribute(k) !== add[k]) e.setAttribute(k, add[k]);
+      } else if (mine.has(e) && e !== e.ownerDocument.activeElement) { for (const k in mine.get(e)) e.removeAttribute(k); mine.delete(e); }
+    }
+  }
+  const wait = new Set(), soon = st => { if (!st || wait.has(st)) return; wait.add(st); setTimeout(() => { wait.delete(st); check(st); }, 300); };
+  const size = new ResizeObserver(es => es.forEach(x => soon(x.target)));
+  const words = new MutationObserver(ms => ms.forEach(m => soon((m.target.closest ? m.target : m.target.parentElement).closest('.stage'))));
+  const near = new IntersectionObserver(es => es.forEach(x => { if (!x.isIntersecting) return; near.unobserve(x.target); check(x.target); size.observe(x.target); words.observe(x.target, { childList: true, subtree: true, attributes: true, attributeFilter: ['hidden', 'data-state'] }); }), { rootMargin: '200px 0px' });
+  stages.forEach(st => near.observe(st));
+  return check;
+}
+window.kuiRolls = rollKeys([st]);
 })();
 </script>
 <script>
 (() => {
   const say = document.getElementById('k-say');
   document.querySelectorAll('[data-k-copy]').forEach(b => b.addEventListener('click', async () => {
-    const pre = b.closest('.k-code').querySelector('pre'); let ok = true;
+    const pre = b.closest('.k-code,.k-add').querySelector('pre'); let ok = true;
     try { await navigator.clipboard.writeText(pre.textContent); } catch (_) { ok = false; const r = document.createRange(); r.selectNodeContents(pre); const s = getSelection(); s.removeAllRanges(); s.addRange(r); }
     b.textContent = ok ? 'Copied' : 'Press Ctrl+C'; say.textContent = ok ? 'Copied' : 'The text is selected. Press Ctrl+C to copy it.';
     setTimeout(() => { b.textContent = 'Copy'; say.textContent = ''; }, 2000);
   }));
+})();
+(() => {
+  const pick = document.getElementById('k-pick'), show = v => document.querySelectorAll('[data-k-fw]').forEach(e => { e.hidden = e.dataset.kFw !== v; });
+  pick.hidden = false; let v = null; try { v = localStorage.getItem('kui-code'); } catch (_) {}
+  const old = [...pick.querySelectorAll('input')].find(i => i.value === v); if (old) old.checked = true;
+  show(pick.querySelector('input:checked').value);
+  pick.addEventListener('change', e => { show(e.target.value); try { localStorage.setItem('kui-code', e.target.value); } catch (_) {} });
 })();
 </script>
 </body>

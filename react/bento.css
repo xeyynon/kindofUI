@@ -1,0 +1,29 @@
+/* Bento grid, from kindofui: https://kindofui.vercel.app/patterns/bento
+   SPDX-License-Identifier: MIT-0 */
+.kui-bento { --display: "Bricolage Grotesque",system-ui,sans-serif; position: relative; overflow-wrap: break-word; font: 15px/1.55 system-ui, sans-serif; color: #1f2430; color-scheme: light; background: #ebebee; padding: 10px; display: grid; grid-template-columns: repeat(4,minmax(0,1fr)); gap: 8px; container-type: inline-size; grid-auto-rows: minmax(84px,auto); }
+/* fonts used (all on Google Fonts): Bricolage Grotesque */
+.kui-bento, .kui-bento *, .kui-bento *::before, .kui-bento *::after { box-sizing: border-box; }
+.kui-bento > div { background: #fff; border-radius: 14px; padding: 10px; color: #111; display: flex; flex-direction: column; justify-content: space-between; overflow: clip; font-size: 10.5px; line-height: 1.25; }
+.kui-bento big { font: 700 20px/1 var(--display); display: block; }
+@container (max-width:380px) {
+  .kui-bento > div { padding: 8px; }
+  .kui-bento big { font-size: 15px; }
+}
+@container (max-width:300px) {
+  .kui-bento > div { padding: 7px; }
+  .kui-bento big { font-size: 12.5px; }
+}
+.kui-bento .bars { display: flex; gap: 3px; align-items: end; height: 22px; }
+.kui-bento .bars i { flex: 1; background: #111; border-radius: 2px; }
+.kui-bento .wide { grid-column: span 2; }
+.kui-bento .tall { grid-row: span 2; }
+.kui-bento .dark { background: linear-gradient(155deg,#1d1d20,#43444b); color: #fff; }
+.kui-bento .green { background: #d9f99d; }
+.kui-bento .blue { background: #dbe7ff; }
+.kui-bento .tall big { font-size: 24px; }
+@container (max-width: 380px) {
+  .kui-bento .tall big { font-size: 21px; }
+}
+@container (max-width: 300px) {
+  .kui-bento .tall big { font-size: 18px; }
+}

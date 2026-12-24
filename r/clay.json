@@ -1,0 +1,19 @@
+{
+ "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+ "name": "clay",
+ "type": "registry:item",
+ "title": "Claymorphism",
+ "description": "Puffy, inflated shapes with big rounded corners, soft outer shadows and inner highlights so they look like soft clay. Friendly and playful.",
+ "categories": [
+  "styles"
+ ],
+ "files": [
+  {
+   "path": "parts/clay.js",
+   "type": "registry:file",
+   "target": "~/src/kindofui/clay.js",
+   "content": "// Claymorphism, from kindofui: https://kindofui.vercel.app/patterns/clay\n// SPDX-License-Identifier: MIT-0\n// Use it as <kui-clay></kui-clay>. To change the text or the look, edit \"html\" and \"css\" below, then reload the page.\n{\nconst html = `\n<div class=\"stage s-clay\">\n    <div class=\"c\"><span class=\"ic\" style=\"background:#ffb4c6\"></span>Lessons<small>12 left</small></div>\n    <div class=\"c\"><span class=\"ic\" style=\"background:#9fe0c8\"></span>Streak<small>7 days</small></div>\n    <div class=\"c\"><span class=\"ic\" style=\"background:#ffd98a\"></span>Badges<small>5 earned</small></div>\n  </div>\n`;\n\nconst css = `\n:host { display: block; }\n:host([hidden]) { display: none; }\n:host { --body: \"Figtree\",system-ui,sans-serif; }\n/* fonts used (all on Google Fonts): Figtree */\n/* the tag styles of your page do not change this demo */\n.s-clay :where(small) { all: revert; }\n/* base styles the site gives every demo (scoped to this demo) */\n.s-clay, .s-clay *, .s-clay *::before, .s-clay *::after { box-sizing: border-box; }\n.s-clay { position: relative; height: 290px; border-bottom: 1px solid transparent; overflow: hidden auto; overflow-wrap: break-word; font: 15px/1.55 system-ui, sans-serif; color: #1f2430; color-scheme: light; }\n.s-clay button { font: inherit; cursor: pointer; }\n.s-clay { background: #efe4ff; display: flex; gap: 14px; align-items: center; justify-content: center; flex-wrap: wrap; align-content: safe center; padding: 12px; font-family: var(--body); color: #3b2a5c; container-type: inline-size; }\n.s-clay .c { width: 118px; padding: 12px 12px; border-radius: 30px; background: #fff; text-align: center; box-shadow: 12px 14px 26px rgba(138,99,210,.35),inset -6px -6px 14px rgba(160,120,220,.25),inset 6px 6px 12px #fff; display: grid; gap: 6px; justify-items: center; font-weight: 700; font-size: 13px; }\n.s-clay .ic { width: 44px; height: 44px; border-radius: 18px; box-shadow: inset -5px -5px 10px rgba(0,0,0,.15),inset 5px 5px 10px rgba(255,255,255,.6); }\n.s-clay small { font-weight: 500; font-size: 11px; color: #7a6a99; }\n@container (max-width:300px) {\n  .s-clay { gap: 10px; padding: 8px; }\n  .s-clay .c { width: 100px; padding: 9px 8px; gap: 4px; font-size: 12px; }\n  .s-clay .ic { width: 34px; height: 34px; border-radius: 14px; }\n}\n@container (max-width:240px) {\n  .s-clay .c { padding: 5px 8px; gap: 2px; }\n  .s-clay .ic { width: 26px; height: 26px; border-radius: 12px; }\n}\n`;\n\nclass KuiClay extends (globalThis.HTMLElement || class {}) {\n  #life = null;\n  connectedCallback() {\n    if (this.#life) return;   // it was only moved\n    const root = this.shadowRoot || this.attachShadow({ mode: 'open' }), { signal } = this.#life = new AbortController();\n    root.innerHTML = '<style>' + css + '</style>' + html;\n  }\n  disconnectedCallback() {\n    queueMicrotask(() => { if (!this.isConnected && this.#life) { this.#life.abort(); this.#life = null; } });\n  }\n}\nif (globalThis.customElements && !customElements.get('kui-clay')) customElements.define('kui-clay', KuiClay);\n}\n"
+  }
+ ],
+ "docs": "Import src/kindofui/clay.js, then use <kui-clay>. Help: https://kindofui.vercel.app/patterns/clay"
+}

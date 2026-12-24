@@ -1,0 +1,25 @@
+{
+ "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+ "name": "react-missingvalue",
+ "type": "registry:item",
+ "title": "Missing value, not zero for React",
+ "description": "A value that nobody measured is not zero. Leave the number out, and write the reason in its place in real words. A 0 says that somebody measured it.",
+ "categories": [
+  "honest"
+ ],
+ "files": [
+  {
+   "path": "react/missingvalue.tsx",
+   "type": "registry:file",
+   "target": "~/src/kindofui/react/missingvalue.tsx",
+   "content": "// Missing value, not zero, from kindofui: https://kindofui.vercel.app/patterns/missingvalue\n// SPDX-License-Identifier: MIT-0\nimport type { ComponentProps, ReactNode } from 'react';\nimport './missingvalue.css';\n\n/** A row has a value, or a reason why there is none. */\nexport type Reading = { name: string; value: number; reason?: undefined } | { name: string; value: null; /** For example \"No reading. The sensor is off.\" */ reason: string };\n\nexport type ReadingsTableProps = Omit<ComponentProps<'div'>, 'children'> & {\n  caption: ReactNode;\n  /** The names of the two columns. */\n  columns: readonly [ReactNode, ReactNode];\n  rows: readonly Reading[];\n  /** Writes a number, for example n => `${n.toFixed(1)} °C`. */\n  format?: (value: number) => string;\n};\n\n/** A value that nobody measured is null, never 0. The table writes the reason in its place. */\nexport function ReadingsTable({ caption, columns, rows, format = String, className = '', ...rest }: ReadingsTableProps) {\n  return (\n    <div {...rest} className={`kui-missingvalue ${className}`.trim()}>\n      <table>\n        <caption>{caption}</caption>\n        <thead><tr><th scope=\"col\">{columns[0]}</th><th scope=\"col\">{columns[1]}</th></tr></thead>\n        <tbody>{rows.map(r => <tr key={r.name}><th scope=\"row\">{r.name}</th><td>{r.value === null ? r.reason : format(r.value)}</td></tr>)}</tbody>\n      </table>\n    </div>\n  );\n}\n"
+  },
+  {
+   "path": "react/missingvalue.css",
+   "type": "registry:file",
+   "target": "~/src/kindofui/react/missingvalue.css",
+   "content": "/* Missing value, not zero, from kindofui: https://kindofui.vercel.app/patterns/missingvalue\n   SPDX-License-Identifier: MIT-0 */\n.kui-missingvalue { --body: \"Figtree\",system-ui,sans-serif; position: relative; overflow-wrap: break-word; color-scheme: light; height: auto; color: #1f2430; font: 13px/1.4 var(--body); display: flex; flex-direction: column; gap: 7px; }\n/* fonts used (all on Google Fonts): Figtree */\n.kui-missingvalue, .kui-missingvalue *, .kui-missingvalue *::before, .kui-missingvalue *::after { box-sizing: border-box; }\n.kui-missingvalue table { width: 100%; border-collapse: collapse; font-size: 13px; }\n.kui-missingvalue caption { text-align: left; font-weight: 600; font-size: 14px; padding-bottom: 3px; }\n.kui-missingvalue th, .kui-missingvalue td { padding: 4px 0; border-top: 1px solid #e3e6ec; font-weight: 400; text-align: left; vertical-align: top; }\n.kui-missingvalue td, .kui-missingvalue th:last-child { text-align: right; padding-left: 12px; font-variant-numeric: tabular-nums; }\n.kui-missingvalue thead th { border: 0; font-size: 12px; color: #5b6475; }\n.kui-missingvalue :is(caption,tbody th) { overflow-wrap: anywhere; }\n"
+  }
+ ],
+ "docs": "React 19 and TypeScript. Import from ./kindofui/react/missingvalue. Help: https://kindofui.vercel.app/patterns/missingvalue"
+}

@@ -1,0 +1,9 @@
+/* Postel's law, from kindofui: https://kindofui.vercel.app/patterns/postel
+   SPDX-License-Identifier: MIT-0 */
+.kui-postel { --body: "Figtree",system-ui,sans-serif; position: relative; overflow-wrap: break-word; color-scheme: light; color: #1f2430; font: 13px/1.4 var(--body); display: grid; grid-template-columns: minmax(0,1fr); gap: 5px; align-content: start; }
+/* fonts used (all on Google Fonts): Figtree */
+.kui-postel, .kui-postel *, .kui-postel *::before, .kui-postel *::after { box-sizing: border-box; }
+.kui-postel p { margin: 0; color: #475063; min-height: 1.4em; }
+.kui-postel > label { font-weight: 600; }
+.kui-postel input { width: 100%; height: 42px; border: 1px solid #868e9c; border-radius: 8px; background: #fff; color: #1f2430; padding: 0 12px; font: 16px var(--body); }
+.kui-postel input:focus { outline: 2px solid #1d4ed8; outline-offset: 1px; }

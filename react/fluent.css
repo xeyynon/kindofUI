@@ -1,0 +1,25 @@
+/* Fluent (Windows style), from kindofui: https://kindofui.vercel.app/patterns/fluent
+   SPDX-License-Identifier: MIT-0 */
+.kui-fluent, .kui-fluent *, .kui-fluent *::before, .kui-fluent *::after { box-sizing: border-box; }
+.kui-fluent { position: relative; overflow-wrap: break-word; color-scheme: light; background: linear-gradient(135deg,#eef2f7,#f5eff3); color: #1b1b1b; font: 12px "Segoe UI Variable","Segoe UI",system-ui,sans-serif; display: grid; grid-template-columns: 118px minmax(0,1fr); min-height: 290px; }
+.kui-fluent button { font: inherit; cursor: pointer; }
+.kui-fluent .nv { padding: 12px 3px; display: grid; grid-template-columns: minmax(0,1fr); gap: 2px; align-content: start; }
+.kui-fluent .nv span { padding: 6px 8px; border-radius: 5px; position: relative; }
+.kui-fluent .nv span.on { background: rgba(0,0,0,.05); }
+.kui-fluent .nv span.on::before { content: ""; position: absolute; left: 0; top: 25%; bottom: 25%; width: 3px; border-radius: 2px; background: #0067c0; }
+.kui-fluent .mn { padding: 12px; display: grid; gap: 6px; align-content: start; min-width: 0; }
+.kui-fluent .ti { margin: 0 0 6px; font-size: 18px; font-weight: 600; }
+.kui-fluent .fc { background: rgba(255,255,255,.75); border: 1px solid #e5e5e5; border-radius: 6px; padding: 9px 12px; display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 8px 4px; }
+.kui-fluent .fc span { display: grid; flex: 1 1 0; min-width: min-content; }
+.kui-fluent small { color: #666; font-size: 10.5px; }
+.kui-fluent input[type=range] { accent-color: #0067c0; flex: 1 1 60px; max-width: 90px; min-width: 0; margin-inline: 0; }
+.kui-fluent .fsw { width: 40px; height: 20px; border-radius: 10px; border: 1px solid #868686; background: #fff; position: relative; padding: 0; flex: none; }
+.kui-fluent .fsw::after { content: ""; position: absolute; top: 3px; left: 3px; width: 12px; height: 12px; border-radius: 50%; background: #5d5d5d; transition: left .15s; }
+.kui-fluent .fsw[aria-pressed="true"] { background: #0067c0; border-color: #0067c0; }
+.kui-fluent .fsw[aria-pressed="true"]::after { left: 23px; background: #fff; }
+.kui-fluent .nv a { display: grid; color: inherit; text-decoration: none; border-radius: 5px; }
+.kui-fluent .nv a:hover { background: rgba(0,0,0,.04); }
+.kui-fluent a:focus-visible, .kui-fluent .fsw:focus-visible { outline: 2px solid #1b1b1b; outline-offset: 1px; }
+@media (prefers-reduced-motion: reduce) {
+  .kui-fluent .fsw::after { transition: none; }
+}

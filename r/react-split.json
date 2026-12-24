@@ -1,0 +1,25 @@
+{
+ "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+ "name": "react-split",
+ "type": "registry:item",
+ "title": "Split screen for React",
+ "description": "Two halves with different jobs: one sells or shows a picture, the other holds the action, often a form.",
+ "categories": [
+  "layouts"
+ ],
+ "files": [
+  {
+   "path": "react/split.tsx",
+   "type": "registry:file",
+   "target": "~/src/kindofui/react/split.tsx",
+   "content": "// Split screen, from kindofui: https://kindofui.vercel.app/patterns/split\n// SPDX-License-Identifier: MIT-0\n'use client';\nimport type { ComponentProps, ReactNode } from 'react';\nimport './split.css';\n\nexport type SplitScreenProps = ComponentProps<'div'> & {\n  /** The coloured side: the brand, a quote or a picture. */\n  aside: ReactNode;\n  /** The width of the coloured side, in percent. */\n  asideWidth?: number;\n};\n\n/** Two sides of one screen. The children are the side where people do something, for example a form. */\nexport function SplitScreen({ aside, asideWidth = 50, className = '', style, children, ...rest }: SplitScreenProps) {\n  return (\n    <div {...rest} className={`kui-split ${className}`.trim()} style={{ gridTemplateColumns: `${asideWidth}% minmax(0, 1fr)`, ...style }}>\n      <div className=\"l\">{aside}</div>\n      <div className=\"r\">{children}</div>\n    </div>\n  );\n}\n"
+  },
+  {
+   "path": "react/split.css",
+   "type": "registry:file",
+   "target": "~/src/kindofui/react/split.css",
+   "content": "/* Split screen, from kindofui: https://kindofui.vercel.app/patterns/split\n   SPDX-License-Identifier: MIT-0 */\n.kui-split { --display: \"Bricolage Grotesque\",system-ui,sans-serif; position: relative; overflow-wrap: break-word; font: 15px/1.55 system-ui, sans-serif; color: #1f2430; color-scheme: light; display: grid; grid-template-columns: 1fr 1fr; min-height: 290px; }\n/* fonts used (all on Google Fonts): Bricolage Grotesque */\n.kui-split, .kui-split *, .kui-split *::before, .kui-split *::after { box-sizing: border-box; }\n.kui-split button { font: inherit; cursor: pointer; }\n.kui-split .l { background: linear-gradient(160deg,#0f766e,#134e4a); color: #e6fffa; padding: 20px; display: flex; flex-direction: column; justify-content: space-between; }\n.kui-split .l q { font: 600 15px/1.35 var(--display); }\n.kui-split .r { background: #fff; padding: 18px; display: grid; gap: 8px; align-content: center; color: #111; font-size: 12px; grid-template-columns: minmax(0,1fr); }\n.kui-split label { display: block; margin-bottom: 3px; font-weight: 600; }\n.kui-split input { width: 100%; border: 1px solid #cfd5dd; border-radius: 6px; padding: 7px 8px; font: inherit; }\n.kui-split button { background: #0f766e; color: #fff; border: 0; border-radius: 6px; padding: 8px; font-weight: 700; }\n.kui-split form { display: grid; gap: 8px; }\n.kui-split .l, .kui-split .r { min-width: 0; }\n"
+  }
+ ],
+ "docs": "React 19 and TypeScript. Import from ./kindofui/react/split. Help: https://kindofui.vercel.app/patterns/split"
+}

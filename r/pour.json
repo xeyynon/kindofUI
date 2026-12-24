@@ -1,0 +1,19 @@
+{
+ "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+ "name": "pour",
+ "type": "registry:item",
+ "title": "WCAG POUR principles",
+ "description": "The Web Content Accessibility Guidelines (WCAG) rest on four principles. Every WCAG rule fits under one of them.",
+ "categories": [
+  "access"
+ ],
+ "files": [
+  {
+   "path": "parts/pour.js",
+   "type": "registry:file",
+   "target": "~/src/kindofui/pour.js",
+   "content": "// WCAG POUR principles, from kindofui: https://kindofui.vercel.app/patterns/pour\n// SPDX-License-Identifier: MIT-0\n// Use it as <kui-pour></kui-pour>. To change the text or the look, edit \"html\" and \"css\" below, then reload the page.\n{\nconst html = `\n<div class=\"stage s-pour\">\n    <div><b>P</b><strong>Perceivable</strong><span>Text alternatives, captions, enough contrast</span></div>\n    <div><b>O</b><strong>Operable</strong><span>Works with a keyboard, enough time, nothing that flashes</span></div>\n    <div><b>U</b><strong>Understandable</strong><span>Clear words, predictable behaviour, helpful errors</span></div>\n    <div><b>R</b><strong>Robust</strong><span>Clean markup that works with assistive technology</span></div>\n  </div>\n`;\n\nconst css = `\n:host { display: block; }\n:host([hidden]) { display: none; }\n:host { --display: \"Bricolage Grotesque\",system-ui,sans-serif; }\n/* fonts used (all on Google Fonts): Bricolage Grotesque */\n/* the tag styles of your page do not change this demo */\n.s-pour :where(b, strong) { all: revert; }\n/* base styles the site gives every demo (scoped to this demo) */\n.s-pour, .s-pour *, .s-pour *::before, .s-pour *::after { box-sizing: border-box; }\n.s-pour { position: relative; height: 290px; border-bottom: 1px solid transparent; overflow: hidden auto; overflow-wrap: break-word; font: 15px/1.55 system-ui, sans-serif; color: #1f2430; color-scheme: light; }\n.s-pour button { font: inherit; cursor: pointer; }\n.s-pour { background: #fff; color: #1f2430; display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 8px; padding: 14px; font-size: 11px; }\n.s-pour > div { border-radius: 10px; padding: 12px; display: grid; gap: 4px; align-content: start; }\n.s-pour > div:nth-child(1) { background: #eff6ff; }\n.s-pour > div:nth-child(2) { background: #f0fdf4; }\n.s-pour > div:nth-child(3) { background: #fefce8; }\n.s-pour > div:nth-child(4) { background: #fdf2f8; }\n.s-pour b { font: 800 26px/1 var(--display); color: #3557e0; }\n.s-pour { overflow-wrap: anywhere; container-type: inline-size; }\n@container (max-width:270px) {\n  .s-pour > div { grid-column: 1/-1; }\n}\n.s-pour strong { font-size: 13px; }\n.s-pour span { color: #555; line-height: 1.4; }\n`;\n\nclass KuiPour extends (globalThis.HTMLElement || class {}) {\n  #life = null;\n  connectedCallback() {\n    if (this.#life) return;   // it was only moved\n    const root = this.shadowRoot || this.attachShadow({ mode: 'open' }), { signal } = this.#life = new AbortController();\n    root.innerHTML = '<style>' + css + '</style>' + html;\n  }\n  disconnectedCallback() {\n    queueMicrotask(() => { if (!this.isConnected && this.#life) { this.#life.abort(); this.#life = null; } });\n  }\n}\nif (globalThis.customElements && !customElements.get('kui-pour')) customElements.define('kui-pour', KuiPour);\n}\n"
+  }
+ ],
+ "docs": "Import src/kindofui/pour.js, then use <kui-pour>. Help: https://kindofui.vercel.app/patterns/pour"
+}

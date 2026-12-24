@@ -1,0 +1,19 @@
+/* Tag and chip, from kindofui: https://kindofui.vercel.app/patterns/tagchip
+   SPDX-License-Identifier: MIT-0 */
+.kui-tagchip { --body: "Figtree",system-ui,sans-serif; position: relative; overflow-wrap: break-word; font: 15px/1.55 system-ui, sans-serif; color-scheme: light; color: #2a2a22; font-size: 14px; }
+/* fonts used (all on Google Fonts): Figtree */
+.kui-tagchip, .kui-tagchip *, .kui-tagchip *::before, .kui-tagchip *::after { box-sizing: border-box; }
+.kui-tagchip button { font: inherit; cursor: pointer; }
+.kui-tagchip [hidden] { display: none !important; }
+.kui-tagchip .ch { display: flex; flex-wrap: wrap; gap: 6px; }
+.kui-tagchip .ch button { min-height: 30px; max-width: 100%; padding: 4px 10px; border: 1px solid #7f7f6e; border-radius: 6px; background: #fff; color: #2a2a22; font: 600 12.5px/1.6em var(--body); text-align: left; }
+.kui-tagchip .ch [aria-pressed="true"] { background: #4a5423; border-color: #4a5423; color: #fff; }
+.kui-tagchip .ch [aria-pressed="true"]::before { content: ""; display: inline-block; width: 5px; height: 9px; margin: 0 8px 0 2px; border: solid; border-width: 0 2px 2px 0; transform: rotate(45deg); }
+.kui-tagchip .ch [aria-disabled="true"] { border-style: dashed; color: #65655a; }
+.kui-tagchip .st { margin: 6px 0 2px; min-height: 18px; font-size: 12px; line-height: 1.5em; color: #5f5f52; }
+.kui-tagchip .no { padding-top: 14px; border-top: 1px solid #e4e4da; }
+.kui-tagchip .no button { display: block; margin-top: 8px; padding: 0; border: 0; background: none; color: #4a5423; font: 600 13px/1.84616em var(--body); text-decoration: underline; text-underline-offset: 3px; }
+@media (hover:hover) {
+  .kui-tagchip .ch button:not([aria-pressed="true"],[aria-disabled="true"]):hover { background: #f1f1e8; }
+}
+.kui-tag { display: inline-block; padding: 0 5px; border-radius: 3px; background: #efefe6; color: #4d4d41; font-size: 11.5px; line-height: 17px; }

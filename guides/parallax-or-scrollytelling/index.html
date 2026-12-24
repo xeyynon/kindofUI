@@ -1,0 +1,355 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script>try{var kt=localStorage.getItem("kui-theme");if(kt==="light"||kt==="dark")document.documentElement.setAttribute("data-theme",kt)}catch(e){}</script>
+<script>window.va=window.va||function(){(window.vaq=window.vaq||[]).push(arguments)};</script>
+<script defer src="/_vercel/insights/script.js"></script>
+<script>addEventListener("load",function(){try{navigator.serviceWorker.register("/sw.js").catch(function(){})}catch(e){}})</script>
+<title>Parallax or scrollytelling? When to use each, with live demos | kindofui</title>
+<meta name="description" content="Use scrollytelling when the scroll explains something step by step, and parallax only for a feeling of depth.">
+<link rel="canonical" href="https://kindofui.vercel.app/guides/parallax-or-scrollytelling">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="kindofui">
+<meta property="og:title" content="Parallax or scrollytelling? When to use each, with live demos | kindofui">
+<meta property="og:description" content="Use scrollytelling when the scroll explains something step by step, and parallax only for a feeling of depth.">
+<meta property="og:url" content="https://kindofui.vercel.app/guides/parallax-or-scrollytelling">
+<meta property="og:image" content="https://kindofui.vercel.app/docs/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" type="image/png" href="/patterns/icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&amp;family=Figtree:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@400;600&amp;display=swap">
+<style>
+:root{--k-bg:#eceff3;--k-surface:#fff;--k-fg:#151821;--k-muted:#596273;--k-line:#d5dae2;--k-field:#6f7888;--k-accent:#3557e0}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--k-bg:#0e1015;--k-surface:#171a21;--k-fg:#e7e9ee;--k-muted:#9aa3b2;--k-line:#2a2f3a;--k-field:#68717f;--k-accent:#8aa2ff;color-scheme:dark}}
+:root[data-theme="dark"]{--k-bg:#0e1015;--k-surface:#171a21;--k-fg:#e7e9ee;--k-muted:#9aa3b2;--k-line:#2a2f3a;--k-field:#68717f;--k-accent:#8aa2ff;color-scheme:dark}
+body{margin:0;background:var(--k-bg);color:var(--k-fg);font:400 16px/1.6 Figtree,system-ui,sans-serif}
+.k-page{max-width:760px;margin:0 auto;padding:0 max(16px,env(safe-area-inset-right,0px)) 64px max(16px,env(safe-area-inset-left,0px))}
+.k-page.k-wide{max-width:1240px}
+.k-top{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:4px 20px;min-height:68px;border-bottom:1px solid var(--k-line);margin-bottom:32px}
+.k-brand{font:700 25px/1.2 "Bricolage Grotesque",system-ui,sans-serif;color:var(--k-fg);text-decoration:none}
+.k-top nav{display:flex;gap:20px}
+.k-top a,.k-links a{display:inline-flex;align-items:center;min-height:44px}
+.k-page a{color:var(--k-fg);text-underline-offset:3px}
+.k-top nav a{font-size:14px;font-weight:500;text-decoration:none}
+.k-page a:hover{text-decoration:underline}
+.k-page a:focus-visible,.k-btn:focus-visible,.k-code pre:focus-visible,.k-add pre:focus-visible{outline:2px solid var(--k-accent);outline-offset:2px}
+.k-sec{margin:0 0 4px;font-size:14px;color:var(--k-muted)}
+.k-page h1{margin:0 0 12px;font:700 39px/1.12 "Bricolage Grotesque",system-ui,sans-serif;letter-spacing:-.02em;overflow-wrap:anywhere}
+.k-page h2.k-h{margin:40px 0 12px;font:700 25px/1.15 "Bricolage Grotesque",system-ui,sans-serif;letter-spacing:-.01em}
+.k-lead{margin:0 0 24px;font-size:20px;line-height:1.5}
+.k-demo{border:1px solid var(--k-line);border-radius:14px;overflow:hidden;background:var(--k-surface)}
+.k-facts{margin:24px 0 0}
+.k-facts div{padding:12px 0;border-bottom:1px solid var(--k-line)}
+.k-facts dt{font-weight:600}
+.k-facts dd{margin:0;color:var(--k-muted);overflow-wrap:anywhere}
+.k-facts ul{margin:0;padding:0 0 0 20px}
+.k-facts li{margin:2px 0}
+.k-sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.k-code,.k-add{margin:0 0 20px}
+.k-ch{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:8px}
+.k-ch h3{margin:0;font:600 16px/1.4 Figtree,system-ui,sans-serif}
+.k-code pre,.k-add pre{margin:0;max-height:360px;overflow:auto;padding:14px;border:1px solid var(--k-line);border-radius:10px;background:var(--k-surface);color:var(--k-fg);font:13px/1.55 "JetBrains Mono",ui-monospace,monospace;tab-size:2}
+.k-code pre.k-wrap{white-space:pre-wrap;overflow-wrap:anywhere}
+.k-more summary{display:list-item;padding:10px 0;font-weight:600;cursor:pointer}
+.k-more p{margin:0 0 12px;color:var(--k-muted)}
+.k-btn{min-height:36px;padding:0 12px;border:1px solid var(--k-line);border-radius:10px;background:var(--k-surface);color:var(--k-fg);font:500 14px/1.2 Figtree,system-ui,sans-serif;cursor:pointer}
+.k-btn:hover{border-color:var(--k-field)}
+.k-pick{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin:0 0 20px;padding:0;border:0;min-width:0}
+.k-pick[hidden],[data-k-fw][hidden]{display:none}
+.k-pick legend{float:left;margin-right:4px;padding:0;color:var(--k-muted)}
+.k-pick label{position:relative}
+.k-pick input{position:absolute;opacity:0;width:1px;height:1px}
+.k-pick span{display:inline-flex;align-items:center;min-height:36px;padding:0 14px;border:1px solid var(--k-line);border-radius:10px;background:var(--k-surface);font:500 14px/1.2 Figtree,system-ui,sans-serif;cursor:pointer}
+.k-pick input:checked+span{background:var(--k-fg);border-color:var(--k-fg);color:var(--k-bg)}
+.k-pick input:focus-visible+span{outline:2px solid var(--k-accent);outline-offset:2px}
+[data-k-fw]>p{margin:0 0 20px}
+[data-k-fw]>p code{font:14px/1.5 "JetBrains Mono",ui-monospace,monospace;overflow-wrap:anywhere}
+.k-shot{margin:6px 0 4px}
+.k-shot>a{display:block;width:fit-content;max-width:100%}
+.k-shot>a[hidden]{display:none}
+.k-shot img{display:block;max-width:100%;height:auto;border:1px solid var(--k-line);border-radius:8px;box-sizing:border-box}
+.k-shot figcaption{margin-top:10px}
+.k-shot figcaption p{margin:0 0 4px}
+.k-shot .k-small{font-size:14px}
+.k-shot b{font-weight:600;color:var(--k-fg)}
+.k-links{list-style:none;margin:0;padding:0}
+.k-links li{border-bottom:1px solid var(--k-line);padding:4px 0 10px}
+.k-links span{display:block;font-size:14px;color:var(--k-muted)}
+.k-wide .k-links{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,340px),1fr));gap:0 32px}
+.k-keys dl{margin:0}
+.k-keys dl>div{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2fr);gap:0 20px;padding:8px 0;border-bottom:1px solid var(--k-line)}
+.k-keys dd{margin:0;color:var(--k-muted)}
+.k-keys h3{margin:20px 0 4px;font:600 16px/1.4 Figtree,system-ui,sans-serif}
+.k-keys kbd{display:inline-block;padding:0 7px;border:1px solid var(--k-line);border-radius:6px;background:var(--k-surface);font:500 14px/1.6 Figtree,system-ui,sans-serif;white-space:nowrap}
+.k-keys p{margin:12px 0 0;font-size:14px;color:var(--k-muted)}
+.k-foot{margin-top:48px;font-size:14px;color:var(--k-muted)}
+@media (max-width:640px){.k-page h1{font-size:31px}.k-lead{font-size:16px}}
+@media (max-width:430px){.k-keys dl>div{grid-template-columns:minmax(0,1fr)}}
+@media (pointer:coarse){.k-btn,.k-pick span{min-height:44px}}
+@media (forced-colors:active){.k-pick input:checked+span{forced-color-adjust:none;background:Highlight;color:HighlightText}}
+@media (prefers-reduced-motion:reduce){.k-demo *,.k-demo *::before,.k-demo *::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}}
+</style>
+<style>
+.k-two{display:grid;grid-template-columns:minmax(0,1fr);gap:0 32px}
+.k-two:first-of-type h2.k-h{margin-top:24px}
+.k-to{margin:0}
+.k-to a{display:inline-flex;align-items:center;min-height:44px;font-size:14px}
+.k-page ul.k-when{margin:0;padding:0 0 0 20px}
+.k-when li{margin:4px 0}
+.k-only,.k-cost{margin:0;font-size:14px;color:var(--k-muted)}
+.k-cost{margin-top:12px;font-size:inherit;color:inherit}
+.k-vs{width:100%;border-collapse:collapse;table-layout:fixed;text-align:left}
+.k-vs th,.k-vs td{padding:12px 16px 12px 0;border-bottom:1px solid var(--k-line);vertical-align:top;font-weight:400;overflow-wrap:break-word}
+.k-vs thead th,.k-vs tbody th{font-weight:600}
+.k-vs th:first-child{width:28%}
+.k-src p{margin:0 0 12px;color:var(--k-muted);overflow-wrap:anywhere}
+@media (min-width:900px){.k-two{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:640px){.k-vs{font-size:14px}.k-vs th,.k-vs td{padding-right:10px;hyphens:auto}.k-vs th:first-child{width:27%}}
+</style>
+</head>
+<body>
+<div class="k-page k-wide">
+<header class="k-top"><a class="k-brand" href="/">kindofui</a><nav aria-label="Site"><a href="/patterns/">All patterns</a><a href="/guides/">Guides</a><a href="https://github.com/xeyynon/kindofUI">GitHub</a></nav></header>
+<main>
+<p class="k-sec"><a href="/guides/">Guides</a>, layouts</p>
+<h1>Parallax or scrollytelling?</h1>
+<p class="k-lead">Use scrollytelling when the scroll explains something step by step, and parallax only for a feeling of depth.</p>
+<div class="k-two">
+<section aria-labelledby="k-a">
+<h2 class="k-h" id="k-a">Parallax</h2>
+<div class="k-demo" role="group" aria-label="Live demo: Parallax scrolling"><kui-parallax></kui-parallax></div>
+<p class="k-to"><a href="/patterns/parallax">Code and full advice: Parallax scrolling</a></p>
+</section>
+<section aria-labelledby="k-b">
+<h2 class="k-h" id="k-b">Scrollytelling</h2>
+<div class="k-demo" role="group" aria-label="Live demo: Scrollytelling"><kui-scrolly></kui-scrolly></div>
+<p class="k-to"><a href="/patterns/scrolly">Code and full advice: Scrollytelling</a></p>
+</section>
+</div>
+<noscript><p>The two demos need JavaScript.</p></noscript>
+<h2 class="k-h" id="k-diff">The differences that decide</h2>
+<table class="k-vs" aria-labelledby="k-diff">
+<thead><tr><th scope="col">Question</th><th scope="col">Parallax</th><th scope="col">Scrollytelling</th></tr></thead>
+<tbody>
+<tr><th scope="row">What the scroll changes</th><td>The speed of the background</td><td>The picture, at each step of the text</td></tr>
+<tr><th scope="row">What people lose without it</th><td>A mood</td><td>A part of the story</td></tr>
+<tr><th scope="row">Work to make it</th><td>Small</td><td>Large: a picture for each step</td></tr>
+<tr><th scope="row">With reduced motion</th><td>Turn it off, and nothing is missing</td><td>Keep the steps, and change the picture with no movement</td></tr>
+</tbody>
+</table>
+<div class="k-two">
+<section aria-labelledby="k-u0">
+<h2 class="k-h" id="k-u0">Use parallax when</h2>
+<ul class="k-when">
+<li>The page has one short scene, such as the top of a campaign.</li>
+<li>The text does not move against its background.</li>
+<li>The page still works with the effect off.</li>
+</ul>
+</section>
+<section aria-labelledby="k-u1">
+<h2 class="k-h" id="k-u1">Use scrollytelling when</h2>
+<ul class="k-when">
+<li>A chart or a map changes from step to step.</li>
+<li>The story has a start and an end.</li>
+<li>People read it once.</li>
+</ul>
+</section>
+</div>
+<h2 class="k-h">When neither fits</h2>
+<ul class="k-when">
+<li>People must read or do something there: <a href="/patterns/hero">Hero + sections</a></li>
+<li>Each point needs its own full screen: <a href="/patterns/fullscreen">Full-screen sections (scroll snap)</a></li>
+</ul>
+<section class="k-src" aria-labelledby="k-src">
+<h2 class="k-h" id="k-src">Sources</h2>
+<p>The advice on this page is our opinion. Each of these sources names the line that it backs:</p>
+<p>Standard, <a href="https://www.w3.org/WAI/WCAG22/Understanding/animation-from-interactions.html#:~:text=it%20can%20trigger%20vestibular%20disorders">W3C, Understanding WCAG 2.2: Animation from Interactions</a>: “it can trigger vestibular disorders”. It backs this warning: “Every page, because it can cause motion sickness and lag”. It backs the part about motion sickness. Quote found on 24 Dec 2026.</p>
+<p>Study, <a href="https://arxiv.org/abs/2603.04367#:~:text=yielding%20higher%20engagement%2C%20lower%20cognitive%20load">Méndez and Such, 2026, Scrollytelling as an Alternative Format for Privacy Policies</a>: “yielding higher engagement, lower cognitive load”. It backs this use: “Data stories, product launches, explainers”. The test compared it with plain text, for a privacy policy, with 454 people. People did not understand more. Quote found on 24 Dec 2026.</p>
+</section>
+<h2 class="k-h">More comparisons</h2>
+<ul class="k-links">
+<li><a href="/guides/carousel-or-grid-of-cards">Carousel or grid of cards?</a><span>Use a grid when people must see all the items, and a carousel only for a few pictures that people can miss without a loss.</span></li>
+<li><a href="/guides/carousel-or-horizontal-scroll-row">Carousel or horizontal scroll row?</a><span>Use a carousel to show one large item at a time, and a scroll row to let people look through many small ones.</span></li>
+<li><a href="/guides/masonry-or-card-grid">Masonry or card grid?</a><span>Use masonry for pictures of different heights in no order, and a card grid when people read across the rows.</span></li>
+</ul>
+</main>
+<footer class="k-foot"><a href="/guides/">All guides</a></footer>
+</div>
+<script>
+// Parallax scrolling, from kindofui: https://kindofui.vercel.app/patterns/parallax
+// SPDX-License-Identifier: MIT-0
+// Use it as <kui-parallax></kui-parallax>. To change the text or the look, edit "html" and "css" below, then reload the page.
+{
+const html = `
+<div class="stage s-plx">
+    <div class="scr" id="plx" tabindex="0" role="region" aria-label="Parallax scene"><div class="pin">
+      <span class="ly sky"></span>
+      <svg class="ly" data-f=".15" viewBox="0 0 400 200" preserveAspectRatio="none" aria-hidden="true"><polygon points="0,200 0,120 60,70 120,110 190,50 260,105 330,60 400,100 400,200" fill="#7b8fd1"></polygon></svg>
+      <svg class="ly" data-f=".35" viewBox="0 0 400 200" preserveAspectRatio="none" aria-hidden="true"><polygon points="0,200 0,150 80,100 150,140 230,90 310,140 400,110 400,200" fill="#45599a"></polygon></svg>
+      <div class="ly tx" data-f="-.4"><b>Into the Himalaya</b><span>scroll inside ↓</span></div>
+      <svg class="ly" data-f=".7" viewBox="0 0 400 200" preserveAspectRatio="none" aria-hidden="true"><polygon points="0,200 0,175 100,135 200,170 300,130 400,165 400,200" fill="#1c2a52"></polygon></svg>
+    </div><div class="sp"></div></div>
+  </div>
+`;
+
+const css = `
+:host { display: block; }
+:host([hidden]) { display: none; }
+:host { --display: "Bricolage Grotesque",system-ui,sans-serif; --mono: "JetBrains Mono",ui-monospace,monospace; }
+/* fonts used (all on Google Fonts): Bricolage Grotesque, JetBrains Mono */
+/* the tag styles of your page do not change this demo */
+.s-plx :where(b) { all: revert; }
+/* base styles the site gives every demo (scoped to this demo) */
+.s-plx, .s-plx *, .s-plx *::before, .s-plx *::after { box-sizing: border-box; }
+.s-plx { position: relative; height: 290px; border-bottom: 1px solid transparent; overflow: hidden auto; overflow-wrap: break-word; font: 15px/1.55 system-ui, sans-serif; color: #1f2430; color-scheme: light; }
+.s-plx button { font: inherit; cursor: pointer; }
+.s-plx { background: #f9d29d; color: #fff; }
+.s-plx .scr { position: absolute; inset: 0; overflow-y: auto; scrollbar-width: thin; }
+.s-plx .pin { position: sticky; top: 0; height: 290px; overflow: hidden; }
+.s-plx .ly { position: absolute; left: 0; width: 100%; }
+.s-plx .sky { inset: 0; height: 100%; background: linear-gradient(#f6a96b,#f9d29d 60%,#fbe7c6); }
+.s-plx svg.ly { bottom: 0; height: 200px; }
+.s-plx .tx { top: 56px; display: grid; justify-items: center; gap: 4px; text-align: center; }
+.s-plx .tx b { font: 800 26px var(--display); text-shadow: 0 2px 8px rgba(0,0,0,.25); }
+.s-plx .tx span { font: 11px var(--mono); }
+.s-plx .sp { height: 520px; }
+
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}}
+`;
+
+// The script of the pattern, the same as on its page. Here, "document" is only this copy.
+function start(document) {
+document.querySelectorAll('.s-plx:not([data-started])').forEach(demo => {
+  // An id can be on a page only one time. The second copy gets "-copy2" after each id, the third "-copy3".
+  let copy = 1; while (document.querySelector(`.s-plx[data-started="${copy}"]`)) copy++;
+  demo.dataset.started = copy;
+  const end = copy > 1 ? '-copy' + copy : '';
+  const own = id => id.endsWith(end) ? id : id + end;
+  demo.querySelectorAll('[id]').forEach(el => { el.id = own(el.id); });
+  const $ = (s, r = demo) => r.querySelector(s.replace(/#[\w-]+/g, own)), $$ = (s, r = demo) => [...r.querySelectorAll(s.replace(/#[\w-]+/g, own))];
+
+  // parallax
+  (() => { const s = $('#plx'); if (!s) return; const ly = $$('#plx [data-f]');
+    s.addEventListener('scroll', () => { const t = s.scrollTop; ly.forEach(l => l.style.transform = `translateY(${t * l.dataset.f}px)`); }, { passive: true });
+  })();
+});
+}
+
+// What the script gets. All of it stops when "signal" stops.
+function own(root, signal) {
+  return [
+    {
+      querySelector: s => root.querySelector(s),
+      querySelectorAll: s => root.querySelectorAll(s)
+    }
+  ];
+}
+
+class KuiParallax extends (globalThis.HTMLElement || class {}) {
+  #life = null;
+  connectedCallback() {
+    if (this.#life) return;   // it was only moved
+    const root = this.shadowRoot || this.attachShadow({ mode: 'open' }), { signal } = this.#life = new AbortController();
+    root.innerHTML = '<style>' + css + '</style>' + html;
+    start(...own(root, signal));
+  }
+  disconnectedCallback() {
+    queueMicrotask(() => { if (!this.isConnected && this.#life) { this.#life.abort(); this.#life = null; } });
+  }
+}
+if (globalThis.customElements && !customElements.get('kui-parallax')) customElements.define('kui-parallax', KuiParallax);
+}
+</script>
+<script>
+// Scrollytelling, from kindofui: https://kindofui.vercel.app/patterns/scrolly
+// SPDX-License-Identifier: MIT-0
+// Use it as <kui-scrolly></kui-scrolly>. To change the text or the look, edit "html" and "css" below, then reload the page.
+{
+const html = `
+<div class="stage s-scrolly">
+    <div class="vis"><div class="dot" id="sc-dot">2015</div></div>
+    <div class="steps" id="sc-steps" tabindex="0" role="region" aria-label="Story steps">
+      <div class="step on" data-c="#38bdf8" data-s="70" data-l="2015">In 2015, the city had 40 km of metro line.</div>
+      <div class="step" data-c="#a78bfa" data-s="100" data-l="2020">By 2020 it had doubled, and daily riders crossed one million.</div>
+      <div class="step" data-c="#f472b6" data-s="130" data-l="2025">Today 160 km of track carry three million people a day.</div>
+    </div>
+    <span class="hint">scroll the right side →</span>
+  </div>
+`;
+
+const css = `
+:host { display: block; }
+:host([hidden]) { display: none; }
+:host { --mono: "JetBrains Mono",ui-monospace,monospace; }
+/* fonts used (all on Google Fonts): JetBrains Mono */
+/* base styles the site gives every demo (scoped to this demo) */
+.s-scrolly, .s-scrolly *, .s-scrolly *::before, .s-scrolly *::after { box-sizing: border-box; }
+.s-scrolly { position: relative; height: 290px; border-bottom: 1px solid transparent; overflow: hidden auto; overflow-wrap: break-word; font: 15px/1.55 system-ui, sans-serif; color: #1f2430; color-scheme: light; }
+.s-scrolly button { font: inherit; cursor: pointer; }
+.stage.s-dark,.stage.s-aur,.stage.s-neon,.stage.s-pix,.stage.s-deco,.stage.s-scrolly,.stage.s-ff { --ring: #8aa2ff; }
+.s-scrolly { display: grid; grid-template-columns: 1fr 1fr; background: #0f172a; color: #e2e8f0; }
+.s-scrolly .vis { display: grid; place-items: center; border-right: 1px solid #1e293b; }
+.s-scrolly .dot { width: 70px; height: 70px; border-radius: 50%; background: #38bdf8; transition: all .5s; display: grid; place-items: center; font: 700 12px var(--mono); color: #0f172a; }
+.s-scrolly .steps { overflow-y: auto; padding: 0 14px; }
+.s-scrolly .step { min-height: 200px; display: flex; align-items: center; font-size: 13px; color: #718199; transition: color .3s; }
+.s-scrolly .step.on { color: #fff; }
+.s-scrolly .step:first-child { min-height: 150px; }
+.s-scrolly .step:last-child { min-height: 240px; }
+.s-scrolly .hint { position: absolute; bottom: 8px; left: 0; width: 50%; text-align: center; font: 9.5px var(--mono); color: #718199; }
+
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}}
+`;
+
+// The script of the pattern, the same as on its page. Here, "document" is only this copy.
+function start(document) {
+document.querySelectorAll('.s-scrolly:not([data-started])').forEach(demo => {
+  // An id can be on a page only one time. The second copy gets "-copy2" after each id, the third "-copy3".
+  let copy = 1; while (document.querySelector(`.s-scrolly[data-started="${copy}"]`)) copy++;
+  demo.dataset.started = copy;
+  const end = copy > 1 ? '-copy' + copy : '';
+  const own = id => id.endsWith(end) ? id : id + end;
+  demo.querySelectorAll('[id]').forEach(el => { el.id = own(el.id); });
+  const $ = (s, r = demo) => r.querySelector(s.replace(/#[\w-]+/g, own)), $$ = (s, r = demo) => [...r.querySelectorAll(s.replace(/#[\w-]+/g, own))];
+
+  // scrollytelling
+  const steps=$$('#sc-steps .step'),dot=$('#sc-dot'),box=$('#sc-steps');
+  function upd(){
+    const mid=box.getBoundingClientRect().top+box.clientHeight/2;let best=steps[0],d=1e9;
+    steps.forEach(s=>{const r=s.getBoundingClientRect();const dd=Math.abs(r.top+r.height/2-mid);if(dd<d){d=dd;best=s}});
+    steps.forEach(s=>s.classList.toggle('on',s===best));
+    dot.style.background=best.dataset.c;dot.style.width=dot.style.height=best.dataset.s+'px';dot.textContent=best.dataset.l;
+  }
+  box.addEventListener('scroll',upd,{passive:true});
+});
+}
+
+// What the script gets. All of it stops when "signal" stops.
+function own(root, signal) {
+  return [
+    {
+      querySelector: s => root.querySelector(s),
+      querySelectorAll: s => root.querySelectorAll(s)
+    }
+  ];
+}
+
+class KuiScrolly extends (globalThis.HTMLElement || class {}) {
+  #life = null;
+  connectedCallback() {
+    if (this.#life) return;   // it was only moved
+    const root = this.shadowRoot || this.attachShadow({ mode: 'open' }), { signal } = this.#life = new AbortController();
+    root.innerHTML = '<style>' + css + '</style>' + html;
+    start(...own(root, signal));
+  }
+  disconnectedCallback() {
+    queueMicrotask(() => { if (!this.isConnected && this.#life) { this.#life.abort(); this.#life = null; } });
+  }
+}
+if (globalThis.customElements && !customElements.get('kui-scrolly')) customElements.define('kui-scrolly', KuiScrolly);
+}
+</script>
+</body>
+</html>

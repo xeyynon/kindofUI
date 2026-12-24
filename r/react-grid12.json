@@ -1,0 +1,25 @@
+{
+ "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+ "name": "react-grid12",
+ "type": "registry:item",
+ "title": "12-column grid for React",
+ "description": "The page has 12 equal columns with gutters. Blocks span 12, 8, 6, 4 or 3 columns, so everything aligns.",
+ "categories": [
+  "layouts"
+ ],
+ "files": [
+  {
+   "path": "react/grid12.tsx",
+   "type": "registry:file",
+   "target": "~/src/kindofui/react/grid12.tsx",
+   "content": "// 12-column grid, from kindofui: https://kindofui.vercel.app/patterns/grid12\n// SPDX-License-Identifier: MIT-0\n'use client';\nimport type { ComponentProps } from 'react';\nimport './grid12.css';\n\nexport type GridProps = ComponentProps<'div'> & {\n  columns?: number;\n  /** The space between the columns and the rows, in pixels. */\n  gap?: number;\n  /** Shows the columns over the page, for work on a design. */\n  showColumns?: boolean;\n};\n\n/** Twelve equal columns. Put <Col span={4}> in it. */\nexport function Grid({ columns = 12, gap = 8, showColumns = false, className = '', children, ...rest }: GridProps) {\n  const style = { gridTemplateColumns: `repeat(${columns}, minmax(0, 1fr))`, gap };\n\n  return (\n    <div {...rest} className={`kui-grid12 ${className}`.trim()}>\n      {showColumns && <div className=\"cols\" aria-hidden=\"true\" style={style}>{Array.from({ length: columns }, (_, i) => <i key={i} />)}</div>}\n      <div className=\"g\" style={style}>{children}</div>\n    </div>\n  );\n}\n\nexport type ColProps = ComponentProps<'div'> & {\n  /** How many columns the part takes. */\n  span: number;\n  /** The first column of the part, counted from 1. Leave it out, and the part takes the next free place. */\n  start?: number;\n};\n\nexport function Col({ span, start, style, ...rest }: ColProps) {\n  return <div {...rest} style={{ gridColumn: start ? `${start} / span ${span}` : `span ${span}`, ...style }} />;\n}\n"
+  },
+  {
+   "path": "react/grid12.css",
+   "type": "registry:file",
+   "target": "~/src/kindofui/react/grid12.css",
+   "content": "/* 12-column grid, from kindofui: https://kindofui.vercel.app/patterns/grid12\n   SPDX-License-Identifier: MIT-0 */\n.kui-grid12 { --mono: \"JetBrains Mono\",ui-monospace,monospace; position: relative; overflow-wrap: break-word; font: 15px/1.55 system-ui, sans-serif; color: #1f2430; color-scheme: light; }\n/* fonts used (all on Google Fonts): JetBrains Mono */\n.kui-grid12, .kui-grid12 *, .kui-grid12 *::before, .kui-grid12 *::after { box-sizing: border-box; }\n.kui-grid12 button { font: inherit; cursor: pointer; }\n.kui-grid12 [hidden] { display: none !important; }\n.kui-grid12 .bx { background: #fff; border: 1px solid #dfe3ea; border-radius: 6px; }\n.kui-grid12 .cols, .kui-grid12 .g { display: grid; grid-template-columns: repeat(12,1fr); gap: 8px; }\n.kui-grid12 .cols { position: absolute; pointer-events: none; z-index: 1; inset: 0; }\n.kui-grid12 .cols i { background: rgba(229,72,77,.13); }\n.kui-grid12 .g .bx { padding: 6px; font: 9px/1.2 var(--mono); min-height: 30px; min-width: 0; overflow-wrap: anywhere; }\n.kui-grid12 .g > * { min-width: 0; }\n"
+  }
+ ],
+ "docs": "React 19 and TypeScript. Import from ./kindofui/react/grid12. Help: https://kindofui.vercel.app/patterns/grid12"
+}

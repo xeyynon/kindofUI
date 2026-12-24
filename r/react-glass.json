@@ -1,0 +1,25 @@
+{
+ "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+ "name": "react-glass",
+ "type": "registry:item",
+ "title": "Glassmorphism for React",
+ "description": "Frosted, semi-transparent panels that blur what sits behind them, with a thin light border. It needs a colorful background to work.",
+ "categories": [
+  "styles"
+ ],
+ "files": [
+  {
+   "path": "react/glass.tsx",
+   "type": "registry:file",
+   "target": "~/src/kindofui/react/glass.tsx",
+   "content": "// Glassmorphism, from kindofui: https://kindofui.vercel.app/patterns/glass\n// SPDX-License-Identifier: MIT-0\n'use client';\nimport type { ComponentProps } from 'react';\nimport './glass.css';\n\nexport type GlassCardProps = ComponentProps<'div'>;\n\n/** A card like frosted glass. It needs a colourful background behind it, and it needs dark colours there, because the text is white. */\nexport function GlassCard({ className = '', ...rest }: GlassCardProps) {\n  return <div {...rest} className={`kui-glass card ${className}`.trim()} />;\n}\n"
+  },
+  {
+   "path": "react/glass.css",
+   "type": "registry:file",
+   "target": "~/src/kindofui/react/glass.css",
+   "content": "/* Glassmorphism, from kindofui: https://kindofui.vercel.app/patterns/glass\n   SPDX-License-Identifier: MIT-0 */\n.kui-glass { --body: \"Figtree\",system-ui,sans-serif; position: relative; overflow-wrap: break-word; font: 15px/1.55 system-ui, sans-serif; color-scheme: light; }\n/* fonts used (all on Google Fonts): Figtree */\n.kui-glass, .kui-glass *, .kui-glass *::before, .kui-glass *::after { box-sizing: border-box; }\n.kui-glass .center { display: grid; place-items: center; }\n.kui-glass.card { position: relative; padding: 18px; border-radius: 20px; background: rgba(255,255,255,.14); border: 1px solid rgba(255,255,255,.4); backdrop-filter: blur(16px); -webkit-backdrop-filter: blur(16px); color: #fff; box-shadow: 0 10px 30px rgba(0,0,0,.25); }\n.kui-glass .temp { font: 300 46px/1 var(--body); }\n.kui-glass .hrs { display: flex; justify-content: space-between; margin-top: 12px; font-size: 11px; opacity: .9; }\n.kui-glass .hrs span { display: grid; text-align: center; gap: 2px; }\n@supports not ((backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px))) {\n  .kui-glass.card { background: rgba(255,255,255,.3); }\n}\n"
+  }
+ ],
+ "docs": "React 19 and TypeScript. Import from ./kindofui/react/glass. Help: https://kindofui.vercel.app/patterns/glass"
+}

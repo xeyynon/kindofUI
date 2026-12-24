@@ -1,0 +1,25 @@
+{
+ "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+ "name": "react-holygrail",
+ "type": "registry:item",
+ "title": "Holy grail layout for React",
+ "description": "Header on top, footer at the bottom, and three columns between them: navigation, main content and a side panel.",
+ "categories": [
+  "layouts"
+ ],
+ "files": [
+  {
+   "path": "react/holygrail.tsx",
+   "type": "registry:file",
+   "target": "~/src/kindofui/react/holygrail.tsx",
+   "content": "// Holy grail layout, from kindofui: https://kindofui.vercel.app/patterns/holygrail\n// SPDX-License-Identifier: MIT-0\n'use client';\nimport type { ComponentProps, CSSProperties, ReactNode } from 'react';\nimport './holygrail.css';\n\nexport type HolyGrailProps = ComponentProps<'div'> & {\n  header: ReactNode;\n  nav: ReactNode;\n  /** The name of the navigation for a screen reader. */\n  navLabel?: string;\n  aside: ReactNode;\n  footer: ReactNode;\n  /** Widths of the two side columns, in pixels. The middle takes the rest. */\n  navWidth?: number;\n  asideWidth?: number;\n  /** The space between the parts, in pixels. */\n  gap?: number;\n};\n\n/** Header, footer and three columns. The children are the middle. The height is 290 pixels or more: use style={{ minHeight: '100dvh' }} for a full page. */\nexport function HolyGrail({ header, nav, navLabel = 'Main', aside, footer, navWidth = 60, asideWidth = 70, gap = 6, className = '', style, children, ...rest }: HolyGrailProps) {\n  return (\n    <div {...rest} className={`kui-holygrail ${className}`.trim()}\n      style={{ '--nav': `${navWidth}px`, '--aside': `${asideWidth}px`, gap, ...style } as CSSProperties}>\n      <header className=\"h\">{header}</header>\n      <nav className=\"n\" aria-label={navLabel}>{nav}</nav>\n      <main className=\"m\">{children}</main>\n      <aside className=\"a\">{aside}</aside>\n      <footer className=\"f\">{footer}</footer>\n    </div>\n  );\n}\n"
+  },
+  {
+   "path": "react/holygrail.css",
+   "type": "registry:file",
+   "target": "~/src/kindofui/react/holygrail.css",
+   "content": "/* Holy grail layout, from kindofui: https://kindofui.vercel.app/patterns/holygrail\n   SPDX-License-Identifier: MIT-0 */\n.kui-holygrail { --mono: \"JetBrains Mono\",ui-monospace,monospace; position: relative; overflow-wrap: break-word; color-scheme: light; display: grid; gap: 6px; min-height: 290px; grid-template: \"h h h\" auto \"n m a\" 1fr \"f f f\" auto/var(--nav) minmax(0,1fr) var(--aside); }\n/* fonts used (all on Google Fonts): JetBrains Mono */\n.kui-holygrail, .kui-holygrail *, .kui-holygrail *::before, .kui-holygrail *::after { box-sizing: border-box; }\n.kui-holygrail > div { display: grid; place-items: center; border-radius: 6px; }\n.kui-holygrail .h { grid-area: h; }\n.kui-holygrail .n { grid-area: n; }\n.kui-holygrail .m { grid-area: m; }\n.kui-holygrail .a { grid-area: a; }\n.kui-holygrail .f { grid-area: f; }\n.kui-holygrail .h, .kui-holygrail .n, .kui-holygrail .a, .kui-holygrail .f, .kui-holygrail .m { min-width: 0; }\n"
+  }
+ ],
+ "docs": "React 19 and TypeScript. Import from ./kindofui/react/holygrail. Help: https://kindofui.vercel.app/patterns/holygrail"
+}

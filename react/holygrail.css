@@ -1,0 +1,12 @@
+/* Holy grail layout, from kindofui: https://kindofui.vercel.app/patterns/holygrail
+   SPDX-License-Identifier: MIT-0 */
+.kui-holygrail { --mono: "JetBrains Mono",ui-monospace,monospace; position: relative; overflow-wrap: break-word; color-scheme: light; display: grid; gap: 6px; min-height: 290px; grid-template: "h h h" auto "n m a" 1fr "f f f" auto/var(--nav) minmax(0,1fr) var(--aside); }
+/* fonts used (all on Google Fonts): JetBrains Mono */
+.kui-holygrail, .kui-holygrail *, .kui-holygrail *::before, .kui-holygrail *::after { box-sizing: border-box; }
+.kui-holygrail > div { display: grid; place-items: center; border-radius: 6px; }
+.kui-holygrail .h { grid-area: h; }
+.kui-holygrail .n { grid-area: n; }
+.kui-holygrail .m { grid-area: m; }
+.kui-holygrail .a { grid-area: a; }
+.kui-holygrail .f { grid-area: f; }
+.kui-holygrail .h, .kui-holygrail .n, .kui-holygrail .a, .kui-holygrail .f, .kui-holygrail .m { min-width: 0; }

@@ -1,0 +1,19 @@
+{
+ "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+ "name": "nielsen",
+ "type": "registry:item",
+ "title": "Nielsen's 10 heuristics",
+ "description": "These are Jakob Nielsen's ten rules of thumb for usable interfaces. Teams use them as a checklist for quick design reviews.",
+ "categories": [
+  "laws"
+ ],
+ "files": [
+  {
+   "path": "parts/nielsen.js",
+   "type": "registry:file",
+   "target": "~/src/kindofui/nielsen.js",
+   "content": "// Nielsen's 10 heuristics, from kindofui: https://kindofui.vercel.app/patterns/nielsen\n// SPDX-License-Identifier: MIT-0\n// Use it as <kui-nielsen></kui-nielsen>. To change the text or the look, edit \"html\" and \"css\" below, then reload the page.\n{\nconst html = `\n<div class=\"stage s-nh\"><ol>\n    <li><b>Visibility of system status</b>Keep people informed</li><li><b>Match the real world</b>Use their words</li>\n    <li><b>User control and freedom</b>Easy undo and exit</li><li><b>Consistency and standards</b>Same thing, same look</li>\n    <li><b>Error prevention</b>Stop mistakes early</li><li><b>Recognition over recall</b>Show options, don't make them remember</li>\n    <li><b>Flexibility and efficiency</b>Shortcuts for experts</li><li><b>Minimalist design</b>Only what's needed</li>\n    <li><b>Help users recover from errors</b>Plain-language fixes</li><li><b>Help and documentation</b>Easy to search</li>\n  </ol></div>\n`;\n\nconst css = `\n:host { display: block; }\n:host([hidden]) { display: none; }\n:host { --mono: \"JetBrains Mono\",ui-monospace,monospace; }\n/* fonts used (all on Google Fonts): JetBrains Mono */\n/* the tag styles of your page do not change this demo */\n.s-nh :where(ol, li, b) { all: revert; }\n/* base styles the site gives every demo (scoped to this demo) */\n.s-nh, .s-nh *, .s-nh *::before, .s-nh *::after { box-sizing: border-box; }\n.s-nh { position: relative; height: 290px; border-bottom: 1px solid transparent; overflow: hidden auto; overflow-wrap: break-word; font: 15px/1.55 system-ui, sans-serif; color: #1f2430; color-scheme: light; }\n.s-nh button { font: inherit; cursor: pointer; }\n.s-nh { overflow-wrap: anywhere; background: #fff; color: #1f2430; padding: 9px; font-size: 10px; container-type: inline-size; }\n.s-nh ol { margin: 0; padding: 0; list-style: none; display: grid; grid-template-columns: 1fr 1fr; gap: 4px; counter-reset: h; }\n.s-nh li { counter-increment: h; background: #f7f8fa; border-radius: 6px; padding: 3px 6px 3px 21px; position: relative; display: grid; align-content: center; color: #666; line-height: 1.2; }\n.s-nh li::before { content: counter(h); position: absolute; left: 6px; top: 3px; font: 700 11px var(--mono); color: #3557e0; }\n.s-nh li b { color: #1f2430; font-size: 11px; }\n@container (max-width:300px) {\n  .s-nh li { font-size: 0; line-height: 0; padding-block: 4px; }\n  .s-nh li b { font-size: 10.5px; line-height: 1.2; }\n  .s-nh li::before { top: 4px; }\n}\n`;\n\nclass KuiNielsen extends (globalThis.HTMLElement || class {}) {\n  #life = null;\n  connectedCallback() {\n    if (this.#life) return;   // it was only moved\n    const root = this.shadowRoot || this.attachShadow({ mode: 'open' }), { signal } = this.#life = new AbortController();\n    root.innerHTML = '<style>' + css + '</style>' + html;\n  }\n  disconnectedCallback() {\n    queueMicrotask(() => { if (!this.isConnected && this.#life) { this.#life.abort(); this.#life = null; } });\n  }\n}\nif (globalThis.customElements && !customElements.get('kui-nielsen')) customElements.define('kui-nielsen', KuiNielsen);\n}\n"
+  }
+ ],
+ "docs": "Import src/kindofui/nielsen.js, then use <kui-nielsen>. Help: https://kindofui.vercel.app/patterns/nielsen"
+}

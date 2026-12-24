@@ -1,0 +1,372 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script>try{var kt=localStorage.getItem("kui-theme");if(kt==="light"||kt==="dark")document.documentElement.setAttribute("data-theme",kt)}catch(e){}</script>
+<script>window.va=window.va||function(){(window.vaq=window.vaq||[]).push(arguments)};</script>
+<script defer src="/_vercel/insights/script.js"></script>
+<script>addEventListener("load",function(){try{navigator.serviceWorker.register("/sw.js").catch(function(){})}catch(e){}})</script>
+<title>Notification center or badge? When to use each, with live demos | kindofui</title>
+<meta name="description" content="Use a badge to say that something is new or how many, and a notification center when people must read what happened.">
+<link rel="canonical" href="https://kindofui.vercel.app/guides/notification-center-or-badge">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="kindofui">
+<meta property="og:title" content="Notification center or badge? When to use each, with live demos | kindofui">
+<meta property="og:description" content="Use a badge to say that something is new or how many, and a notification center when people must read what happened.">
+<meta property="og:url" content="https://kindofui.vercel.app/guides/notification-center-or-badge">
+<meta property="og:image" content="https://kindofui.vercel.app/docs/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" type="image/png" href="/patterns/icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&amp;family=Figtree:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@400;600&amp;display=swap">
+<style>
+:root{--k-bg:#eceff3;--k-surface:#fff;--k-fg:#151821;--k-muted:#596273;--k-line:#d5dae2;--k-field:#6f7888;--k-accent:#3557e0}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--k-bg:#0e1015;--k-surface:#171a21;--k-fg:#e7e9ee;--k-muted:#9aa3b2;--k-line:#2a2f3a;--k-field:#68717f;--k-accent:#8aa2ff;color-scheme:dark}}
+:root[data-theme="dark"]{--k-bg:#0e1015;--k-surface:#171a21;--k-fg:#e7e9ee;--k-muted:#9aa3b2;--k-line:#2a2f3a;--k-field:#68717f;--k-accent:#8aa2ff;color-scheme:dark}
+body{margin:0;background:var(--k-bg);color:var(--k-fg);font:400 16px/1.6 Figtree,system-ui,sans-serif}
+.k-page{max-width:760px;margin:0 auto;padding:0 max(16px,env(safe-area-inset-right,0px)) 64px max(16px,env(safe-area-inset-left,0px))}
+.k-page.k-wide{max-width:1240px}
+.k-top{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:4px 20px;min-height:68px;border-bottom:1px solid var(--k-line);margin-bottom:32px}
+.k-brand{font:700 25px/1.2 "Bricolage Grotesque",system-ui,sans-serif;color:var(--k-fg);text-decoration:none}
+.k-top nav{display:flex;gap:20px}
+.k-top a,.k-links a{display:inline-flex;align-items:center;min-height:44px}
+.k-page a{color:var(--k-fg);text-underline-offset:3px}
+.k-top nav a{font-size:14px;font-weight:500;text-decoration:none}
+.k-page a:hover{text-decoration:underline}
+.k-page a:focus-visible,.k-btn:focus-visible,.k-code pre:focus-visible,.k-add pre:focus-visible{outline:2px solid var(--k-accent);outline-offset:2px}
+.k-sec{margin:0 0 4px;font-size:14px;color:var(--k-muted)}
+.k-page h1{margin:0 0 12px;font:700 39px/1.12 "Bricolage Grotesque",system-ui,sans-serif;letter-spacing:-.02em;overflow-wrap:anywhere}
+.k-page h2.k-h{margin:40px 0 12px;font:700 25px/1.15 "Bricolage Grotesque",system-ui,sans-serif;letter-spacing:-.01em}
+.k-lead{margin:0 0 24px;font-size:20px;line-height:1.5}
+.k-demo{border:1px solid var(--k-line);border-radius:14px;overflow:hidden;background:var(--k-surface)}
+.k-facts{margin:24px 0 0}
+.k-facts div{padding:12px 0;border-bottom:1px solid var(--k-line)}
+.k-facts dt{font-weight:600}
+.k-facts dd{margin:0;color:var(--k-muted);overflow-wrap:anywhere}
+.k-facts ul{margin:0;padding:0 0 0 20px}
+.k-facts li{margin:2px 0}
+.k-sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.k-code,.k-add{margin:0 0 20px}
+.k-ch{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:8px}
+.k-ch h3{margin:0;font:600 16px/1.4 Figtree,system-ui,sans-serif}
+.k-code pre,.k-add pre{margin:0;max-height:360px;overflow:auto;padding:14px;border:1px solid var(--k-line);border-radius:10px;background:var(--k-surface);color:var(--k-fg);font:13px/1.55 "JetBrains Mono",ui-monospace,monospace;tab-size:2}
+.k-code pre.k-wrap{white-space:pre-wrap;overflow-wrap:anywhere}
+.k-more summary{display:list-item;padding:10px 0;font-weight:600;cursor:pointer}
+.k-more p{margin:0 0 12px;color:var(--k-muted)}
+.k-btn{min-height:36px;padding:0 12px;border:1px solid var(--k-line);border-radius:10px;background:var(--k-surface);color:var(--k-fg);font:500 14px/1.2 Figtree,system-ui,sans-serif;cursor:pointer}
+.k-btn:hover{border-color:var(--k-field)}
+.k-pick{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin:0 0 20px;padding:0;border:0;min-width:0}
+.k-pick[hidden],[data-k-fw][hidden]{display:none}
+.k-pick legend{float:left;margin-right:4px;padding:0;color:var(--k-muted)}
+.k-pick label{position:relative}
+.k-pick input{position:absolute;opacity:0;width:1px;height:1px}
+.k-pick span{display:inline-flex;align-items:center;min-height:36px;padding:0 14px;border:1px solid var(--k-line);border-radius:10px;background:var(--k-surface);font:500 14px/1.2 Figtree,system-ui,sans-serif;cursor:pointer}
+.k-pick input:checked+span{background:var(--k-fg);border-color:var(--k-fg);color:var(--k-bg)}
+.k-pick input:focus-visible+span{outline:2px solid var(--k-accent);outline-offset:2px}
+[data-k-fw]>p{margin:0 0 20px}
+[data-k-fw]>p code{font:14px/1.5 "JetBrains Mono",ui-monospace,monospace;overflow-wrap:anywhere}
+.k-shot{margin:6px 0 4px}
+.k-shot>a{display:block;width:fit-content;max-width:100%}
+.k-shot>a[hidden]{display:none}
+.k-shot img{display:block;max-width:100%;height:auto;border:1px solid var(--k-line);border-radius:8px;box-sizing:border-box}
+.k-shot figcaption{margin-top:10px}
+.k-shot figcaption p{margin:0 0 4px}
+.k-shot .k-small{font-size:14px}
+.k-shot b{font-weight:600;color:var(--k-fg)}
+.k-links{list-style:none;margin:0;padding:0}
+.k-links li{border-bottom:1px solid var(--k-line);padding:4px 0 10px}
+.k-links span{display:block;font-size:14px;color:var(--k-muted)}
+.k-wide .k-links{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,340px),1fr));gap:0 32px}
+.k-keys dl{margin:0}
+.k-keys dl>div{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2fr);gap:0 20px;padding:8px 0;border-bottom:1px solid var(--k-line)}
+.k-keys dd{margin:0;color:var(--k-muted)}
+.k-keys h3{margin:20px 0 4px;font:600 16px/1.4 Figtree,system-ui,sans-serif}
+.k-keys kbd{display:inline-block;padding:0 7px;border:1px solid var(--k-line);border-radius:6px;background:var(--k-surface);font:500 14px/1.6 Figtree,system-ui,sans-serif;white-space:nowrap}
+.k-keys p{margin:12px 0 0;font-size:14px;color:var(--k-muted)}
+.k-foot{margin-top:48px;font-size:14px;color:var(--k-muted)}
+@media (max-width:640px){.k-page h1{font-size:31px}.k-lead{font-size:16px}}
+@media (max-width:430px){.k-keys dl>div{grid-template-columns:minmax(0,1fr)}}
+@media (pointer:coarse){.k-btn,.k-pick span{min-height:44px}}
+@media (forced-colors:active){.k-pick input:checked+span{forced-color-adjust:none;background:Highlight;color:HighlightText}}
+@media (prefers-reduced-motion:reduce){.k-demo *,.k-demo *::before,.k-demo *::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}}
+</style>
+<style>
+.k-two{display:grid;grid-template-columns:minmax(0,1fr);gap:0 32px}
+.k-two:first-of-type h2.k-h{margin-top:24px}
+.k-to{margin:0}
+.k-to a{display:inline-flex;align-items:center;min-height:44px;font-size:14px}
+.k-page ul.k-when{margin:0;padding:0 0 0 20px}
+.k-when li{margin:4px 0}
+.k-only,.k-cost{margin:0;font-size:14px;color:var(--k-muted)}
+.k-cost{margin-top:12px;font-size:inherit;color:inherit}
+.k-vs{width:100%;border-collapse:collapse;table-layout:fixed;text-align:left}
+.k-vs th,.k-vs td{padding:12px 16px 12px 0;border-bottom:1px solid var(--k-line);vertical-align:top;font-weight:400;overflow-wrap:break-word}
+.k-vs thead th,.k-vs tbody th{font-weight:600}
+.k-vs th:first-child{width:28%}
+.k-src p{margin:0 0 12px;color:var(--k-muted);overflow-wrap:anywhere}
+@media (min-width:900px){.k-two{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:640px){.k-vs{font-size:14px}.k-vs th,.k-vs td{padding-right:10px;hyphens:auto}.k-vs th:first-child{width:27%}}
+</style>
+</head>
+<body>
+<div class="k-page k-wide">
+<header class="k-top"><a class="k-brand" href="/">kindofui</a><nav aria-label="Site"><a href="/patterns/">All patterns</a><a href="/guides/">Guides</a><a href="https://github.com/xeyynon/kindofUI">GitHub</a></nav></header>
+<main>
+<p class="k-sec"><a href="/guides/">Guides</a>, messages and loading</p>
+<h1>Notification center or badge?</h1>
+<p class="k-lead">Use a badge to say that something is new or how many, and a notification center when people must read what happened.</p>
+<div class="k-two">
+<section aria-labelledby="k-a">
+<h2 class="k-h" id="k-a">Notification center</h2>
+<div class="k-demo" role="group" aria-label="Live demo: Notification center"><kui-notifications></kui-notifications></div>
+<p class="k-to"><a href="/patterns/notifications">Code and full advice: Notification center</a></p>
+</section>
+<section aria-labelledby="k-b">
+<h2 class="k-h" id="k-b">Badge</h2>
+<div class="k-demo" role="group" aria-label="Live demo: Badge"><kui-badge></kui-badge></div>
+<p class="k-to"><a href="/patterns/badge">Code and full advice: Badge</a></p>
+</section>
+</div>
+<noscript><p>The two demos need JavaScript.</p></noscript>
+<h2 class="k-h" id="k-diff">The differences that decide</h2>
+<table class="k-vs" aria-labelledby="k-diff">
+<thead><tr><th scope="col">Question</th><th scope="col">Notification center</th><th scope="col">Badge</th></tr></thead>
+<tbody>
+<tr><th scope="row">What it tells</th><td>Who did what, and when</td><td>A number or one word</td></tr>
+<tr><th scope="row">Space</th><td>A panel with a list</td><td>The corner of an icon or the end of a row</td></tr>
+<tr><th scope="row">What people do with it</th><td>Read, open and mark as read</td><td>See it</td></tr>
+<tr><th scope="row">History</th><td>It keeps the older messages</td><td>None</td></tr>
+</tbody>
+</table>
+<div class="k-two">
+<section aria-labelledby="k-u0">
+<h2 class="k-h" id="k-u0">Use a notification center when</h2>
+<ul class="k-when">
+<li>The news comes from several parts of the app.</li>
+<li>People must act on the messages.</li>
+<li>People come back later to look for one.</li>
+</ul>
+</section>
+<section aria-labelledby="k-u1">
+<h2 class="k-h" id="k-u1">Use a badge when</h2>
+<ul class="k-when">
+<li>The news belongs to one place, such as the inbox.</li>
+<li>The number alone is enough.</li>
+<li>You show a status, such as Overdue.</li>
+</ul>
+</section>
+</div>
+<h2 class="k-h">When neither fits</h2>
+<ul class="k-when">
+<li>The message is about the thing that people do now: <a href="/patterns/inlinestatus">Inline message vs toast</a></li>
+<li>People press the word to filter a list: <a href="/patterns/tagchip">Tag and chip</a></li>
+</ul>
+<section class="k-src" aria-labelledby="k-src">
+<h2 class="k-h" id="k-src">Sources</h2>
+<p>The advice on this page is our opinion. Each of these sources names the line that it backs:</p>
+<p>Platform guide, <a href="https://developer.apple.com/design/human-interface-guidelines/managing-notifications">Apple, Managing notifications</a>: “Don’t use notifications to send marketing or promotional content”. It backs this warning: “Marketing noise, and alerts during quiet hours”. Apple allows it when people agree to it. The page is not our source for quiet hours. Quote found on 24 Dec 2026.</p>
+<p>Platform guide, <a href="https://design-system.service.gov.uk/components/tag/#:~:text=Do%20not%20use%20colour%20alone%20to%20convey%20information%2C%20because">GOV.UK Design System, Tag</a>: “Do not use colour alone to convey information, because it’s not accessible.” It backs this warning: “A color with no word”. Quote found on 24 Dec 2026.</p>
+</section>
+<h2 class="k-h">More comparisons</h2>
+<ul class="k-links">
+<li><a href="/guides/tag-chip-or-badge">Tag, chip or badge?</a><span>Use a tag for a topic, a chip that people press to filter, and a badge for a status or a count that the system sets.</span></li>
+<li><a href="/guides/toast-or-notification-center">Toast or notification center?</a><span>Use a toast to say that the last click worked, and a notification center for news that people can read later.</span></li>
+<li><a href="/guides/show-success-at-once-or-wait-for-the-server">Show success at once or wait for the server?</a><span>Show success at once for small changes that people can undo, and wait for the server when money or other people are involved.</span></li>
+</ul>
+</main>
+<footer class="k-foot"><a href="/guides/">All guides</a></footer>
+</div>
+<script>
+// Notification center, from kindofui: https://kindofui.vercel.app/patterns/notifications
+// SPDX-License-Identifier: MIT-0
+// Use it as <kui-notifications></kui-notifications>. To change the text or the look, edit "html" and "css" below, then reload the page.
+{
+const html = `
+<div class="stage s-ntf">
+    <div class="tb"><b>Workspace</b><button class="bell" id="ntf-b" aria-expanded="true" aria-label="Notifications, 3 unread"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M6 16V11a6 6 0 0 1 12 0v5l2 2H4z"></path><path d="M10 20a2 2 0 0 0 4 0"></path></svg><span class="bdg" id="ntf-c">3</span></button></div>
+    <div class="pnl" id="ntf-p">
+      <div class="ph"><b>Notifications</b><button id="ntf-r">Mark all as read</button></div>
+      <div class="nt un"><i style="background:#f59e0b;color:#151821">AK</i><span><span><b>Ananya</b> commented on <b>Pricing page</b></span><small>2 min ago</small></span></div>
+      <div class="nt un"><i style="background:#047857">RS</i><span><span><b>Rohan</b> assigned you <b>Fix login timeout</b></span><small>18 min ago</small></span></div>
+      <div class="nt un"><i style="background:#7c3aed">ZK</i><span><span><b>Zoya</b> mentioned you in <b># design</b></span><small>1 hr ago</small></span></div>
+      <div class="nt"><i style="background:#64748b">KS</i><span><span><b>Kabir</b> shared <b>Q4 plan</b></span><small>Yesterday</small></span></div>
+    </div>
+  </div>
+`;
+
+const css = `
+:host { display: block; }
+:host([hidden]) { display: none; }
+:host { --body: "Figtree",system-ui,sans-serif; }
+/* fonts used (all on Google Fonts): Figtree */
+/* the tag styles of your page do not change this demo */
+.s-ntf :where(button, b, i, small) { all: revert; }
+/* base styles the site gives every demo (scoped to this demo) */
+.s-ntf, .s-ntf *, .s-ntf *::before, .s-ntf *::after { box-sizing: border-box; }
+.s-ntf { position: relative; height: 290px; border-bottom: 1px solid transparent; overflow: hidden auto; overflow-wrap: break-word; font: 15px/1.55 system-ui, sans-serif; color: #1f2430; color-scheme: light; }
+.s-ntf button { font: inherit; cursor: pointer; }
+[hidden] { display: none !important; }
+.s-ntf { background: #f3f4f7; color: #1f2430; font-size: 12px; }
+.s-ntf .tb { background: #fff; display: flex; justify-content: space-between; align-items: center; padding: 8px 14px; border-bottom: 1px solid #e5e7eb; }
+.s-ntf .bell { position: relative; border: 0; background: none; padding: 4px; color: #1f2430; display: grid; }
+.s-ntf .bdg { position: absolute; top: -2px; right: -4px; background: #dc2626; color: #fff; font: 700 9px var(--body); min-width: 16px; height: 16px; border-radius: 8px; display: grid; place-items: center; padding: 0 3px; }
+.s-ntf .pnl { position: absolute; right: 10px; top: 46px; width: min(280px,calc(100% - 20px)); background: #fff; border: 1px solid #e5e7eb; border-radius: 10px; box-shadow: 0 14px 30px rgba(0,0,0,.12); max-height: calc(100% - 54px); overflow: auto; }
+.s-ntf .ph { display: flex; justify-content: space-between; align-items: center; padding: 9px 12px; border-bottom: 1px solid #eee; }
+.s-ntf .ph button { border: 0; background: none; color: #3557e0; font-size: 11px; font-weight: 600; }
+.s-ntf .nt { display: flex; gap: 8px; padding: 8px 12px; position: relative; border-bottom: 1px solid #f4f5f7; }
+.s-ntf .nt.un { background: #f5f7ff; }
+.s-ntf .nt.un::after { content: ""; position: absolute; right: 12px; top: 14px; width: 7px; height: 7px; border-radius: 50%; background: #3557e0; }
+.s-ntf .nt i { width: 26px; height: 26px; border-radius: 50%; flex: none; color: #fff; font: 700 9px var(--body); font-style: normal; display: grid; place-items: center; }
+.s-ntf .nt>span { display: grid; padding-right: 14px; min-width: 0; overflow-wrap: anywhere; }
+.s-ntf small { color: #6e6e6e; font-size: 10px; }
+
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}}
+`;
+
+// The script of the pattern, the same as on its page. Here, "document" is only this copy.
+function start(document) {
+document.querySelectorAll('.s-ntf:not([data-started])').forEach(demo => {
+  // An id can be on a page only one time. The second copy gets "-copy2" after each id, the third "-copy3".
+  let copy = 1; while (document.querySelector(`.s-ntf[data-started="${copy}"]`)) copy++;
+  demo.dataset.started = copy;
+  const end = copy > 1 ? '-copy' + copy : '';
+  const own = id => id.endsWith(end) ? id : id + end;
+  demo.querySelectorAll('[id]').forEach(el => { el.id = own(el.id); });
+  const $ = (s, r = demo) => r.querySelector(s.replace(/#[\w-]+/g, own)), $$ = (s, r = demo) => [...r.querySelectorAll(s.replace(/#[\w-]+/g, own))];
+
+  const on = (sel, ev, fn) => { const el = $(sel); if (el) el.addEventListener(ev, fn); return el; };
+
+  // notifications
+  on('#ntf-b', 'click', e => { const p = $('#ntf-p'); p.hidden = !p.hidden; e.currentTarget.setAttribute('aria-expanded', !p.hidden); });
+
+  on('#ntf-r', 'click', () => { $$('.s-ntf .nt.un').forEach(n => n.classList.remove('un')); $('#ntf-c').hidden = true; $('#ntf-b').setAttribute('aria-label', 'Notifications, none unread'); });
+});
+}
+
+// What the script gets. All of it stops when "signal" stops.
+function own(root, signal) {
+  return [
+    {
+      querySelector: s => root.querySelector(s),
+      querySelectorAll: s => root.querySelectorAll(s)
+    }
+  ];
+}
+
+class KuiNotifications extends (globalThis.HTMLElement || class {}) {
+  #life = null;
+  connectedCallback() {
+    if (this.#life) return;   // it was only moved
+    const root = this.shadowRoot || this.attachShadow({ mode: 'open' }), { signal } = this.#life = new AbortController();
+    root.innerHTML = '<style>' + css + '</style>' + html;
+    start(...own(root, signal));
+  }
+  disconnectedCallback() {
+    queueMicrotask(() => { if (!this.isConnected && this.#life) { this.#life.abort(); this.#life = null; } });
+  }
+}
+if (globalThis.customElements && !customElements.get('kui-notifications')) customElements.define('kui-notifications', KuiNotifications);
+}
+</script>
+<script>
+// Badge, from kindofui: https://kindofui.vercel.app/patterns/badge
+// SPDX-License-Identifier: MIT-0
+// Use it as <kui-badge></kui-badge>. To change the text or the look, edit "html" and "css" below, then reload the page.
+{
+const html = `
+<div class="stage s-bdg">
+    <div class="tb"><b>Northline</b><button type="button" class="in" aria-label="Inbox"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 4.5h14v11H3zM3 11h4l1 2h4l1-2h4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"></path></svg><span class="c" aria-hidden="true"></span></button></div>
+    <table><caption>Invoices</caption><tbody>
+      <tr><th scope="row">Lakshmi Textiles</th><td>₹18,400</td><td><span class="bg red">Overdue</span></td></tr>
+      <tr><th scope="row">Blue Door Cafe</th><td>₹6,250</td><td><span class="bg amb">Waiting for the bank</span></td></tr>
+      <tr><th scope="row">Rao and Sons</th><td>₹42,000</td><td><span class="bg grn">Paid</span></td></tr>
+      <tr><th scope="row">Hill School</th><td>₹9,900</td><td><span class="bg">Draft</span></td></tr>
+    </tbody></table>
+    <div class="ft"><button type="button" class="ad">New message</button><button type="button" class="rd">Mark all as read</button><span class="sr" role="status"></span></div>
+  </div>
+`;
+
+const css = `
+:host { display: block; }
+:host([hidden]) { display: none; }
+:host { --body: "Figtree",system-ui,sans-serif; }
+/* fonts used (all on Google Fonts): Figtree */
+/* the tag styles of your page do not change this demo */
+.s-bdg :where(button, table, caption, tbody, tr, th, td, b) { all: revert; }
+/* base styles the site gives every demo (scoped to this demo) */
+.s-bdg, .s-bdg *, .s-bdg *::before, .s-bdg *::after { box-sizing: border-box; }
+.s-bdg { position: relative; height: 290px; border-bottom: 1px solid transparent; overflow: hidden auto; overflow-wrap: break-word; font: 15px/1.55 system-ui, sans-serif; color: #1f2430; color-scheme: light; }
+.s-bdg button { font: inherit; cursor: pointer; }
+[hidden] { display: none !important; }
+.s-txa .sr,.s-file .sr,.s-bdg .sr { position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+.s-bdg { background: #fff; color: #20262e; font-size: 13px; container-type: inline-size; }
+.s-bdg .tb { display: flex; align-items: center; justify-content: space-between; min-height: 48px; padding: 0 18px 0 16px; background: #26303c; color: #fff; }
+.s-bdg .in { position: relative; width: 44px; height: 40px; padding: 0; border: 0; background: none; color: #fff; }
+.s-bdg .in:focus-visible { outline-color: #fff; outline-offset: -3px; }
+.s-bdg .in svg { width: 22px; height: 22px; vertical-align: middle; }
+.s-bdg .c { position: absolute; left: 25px; top: 3px; min-width: 17px; height: 17px; padding: 0 4px; border-radius: 9px; background: #f2c14e; color: #20262e; font: 700 11px/1.54546em var(--body); font-variant-numeric: tabular-nums; }
+.s-bdg table { width: 100%; border-collapse: collapse; }
+.s-bdg caption { padding: 9px 16px 4px; text-align: left; font-weight: 700; font-size: 15px; }
+.s-bdg th,.s-bdg td { height: 35px; padding: 0 0 0 8px; border-top: 1px solid #e6e9ed; text-align: left; font-weight: 400; line-height: 1.23077em; }
+.s-bdg th { padding-left: 16px; overflow-wrap: anywhere; }
+.s-bdg td { text-align: right; font-variant-numeric: tabular-nums; }
+.s-bdg td:last-child { width: 1%; padding-right: 16px; text-align: left; white-space: nowrap; }
+@container (max-width:20em) {
+  .s-bdg td:last-child { white-space: normal; }
+}
+.s-bdg .bg { padding: 2px 6px; border-radius: 3px; background: #e9ecf0; color: #3a434e; font-size: 12px; font-weight: 600; }
+.s-bdg .bg.red { background: #fadfdb; color: #8c1d13; }
+.s-bdg .bg.amb { background: #fbe9c4; color: #6b4300; }
+.s-bdg .bg.grn { background: #d8eddd; color: #1b5530; }
+.s-bdg .ft { display: flex; gap: 8px; padding: 10px 16px; border-top: 1px solid #e6e9ed; }
+.s-bdg .ft button { min-height: 32px; padding: 4px 11px; border: 1px solid #7b8590; border-radius: 6px; background: #fff; color: #20262e; font: 600 12.5px/1.6em var(--body); }
+@media (hover:hover) {
+  .s-bdg .ft button:hover { background: #eef1f4; }
+  .s-bdg .in:hover { background: #3b4757; }
+}
+
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}}
+`;
+
+// The script of the pattern, the same as on its page. Here, "document" is only this copy.
+function start(document) {
+document.querySelectorAll('.s-bdg:not([data-started])').forEach(demo => {
+  demo.dataset.started = '';
+  const $ = (s, r = demo) => r.querySelector(s), $$ = (s, r = demo) => [...r.querySelectorAll(s)];
+
+  // badge: the count stops at 99+ and goes away at zero; the button's name says the real number
+  (() => { const s = demo; const inb = $('.in', s), c = $('.c', s); let n = 98;
+    const draw = say => { c.hidden = !n; c.textContent = n > 99 ? '99+' : n; const t = n ? `${n} unread` : 'no unread messages'; inb.setAttribute('aria-label', 'Inbox, ' + t); if (say) $('.sr', s).textContent = 'Inbox, ' + t; };
+    $('.ad', s).addEventListener('click', () => { n++; draw(true); }); [inb, $('.rd', s)].forEach(b => b.addEventListener('click', () => { n = 0; draw(true); })); draw();
+  })();
+});
+}
+
+// What the script gets. All of it stops when "signal" stops.
+function own(root, signal) {
+  return [
+    {
+      querySelectorAll: s => root.querySelectorAll(s)
+    }
+  ];
+}
+
+class KuiBadge extends (globalThis.HTMLElement || class {}) {
+  #life = null;
+  connectedCallback() {
+    if (this.#life) return;   // it was only moved
+    const root = this.shadowRoot || this.attachShadow({ mode: 'open' }), { signal } = this.#life = new AbortController();
+    root.innerHTML = '<style>' + css + '</style>' + html;
+    start(...own(root, signal));
+  }
+  disconnectedCallback() {
+    queueMicrotask(() => { if (!this.isConnected && this.#life) { this.#life.abort(); this.#life = null; } });
+  }
+}
+if (globalThis.customElements && !customElements.get('kui-badge')) customElements.define('kui-badge', KuiBadge);
+}
+</script>
+</body>
+</html>

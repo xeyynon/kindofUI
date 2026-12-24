@@ -1,0 +1,25 @@
+{
+ "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+ "name": "react-parallax",
+ "type": "registry:item",
+ "title": "Parallax scrolling for React",
+ "description": "Background layers move slower than the foreground, which gives a sense of depth.",
+ "categories": [
+  "layouts"
+ ],
+ "files": [
+  {
+   "path": "react/parallax.tsx",
+   "type": "registry:file",
+   "target": "~/src/kindofui/react/parallax.tsx",
+   "content": "// Parallax scrolling, from kindofui: https://kindofui.vercel.app/patterns/parallax\n// SPDX-License-Identifier: MIT-0\n'use client';\nimport type { ComponentProps, CSSProperties } from 'react';\nimport './parallax.css';\n\nexport type ParallaxProps = ComponentProps<'div'> & {\n  label?: string;\n  /** How far a person can scroll, in pixels. */\n  distance?: number;\n};\n\n/** A scene of layers. Each <ParallaxLayer> moves at its own speed while the box scrolls. The box is 290 pixels high: change that with style. */\nexport function Parallax({ label = 'Scene', distance = 520, className = '', children, ...rest }: ParallaxProps) {\n  return (\n    <div {...rest} className={`kui-parallax ${className}`.trim()}>\n      {/* The scroll place goes to CSS, so React does not draw again while a person scrolls. */}\n      <div className=\"scr\" tabIndex={0} role=\"region\" aria-label={label} onScroll={e => e.currentTarget.style.setProperty('--y', `${e.currentTarget.scrollTop}px`)}>\n        <div className=\"pin\">{children}</div>\n        <div style={{ height: distance }} />\n      </div>\n    </div>\n  );\n}\n\nexport type ParallaxLayerProps = ComponentProps<'div'> & {\n  /** 0 stands still. 1 goes down as fast as a person scrolls. A number under 0 goes up. */\n  speed?: number;\n};\n\n/** With reduced motion, all layers stand still. */\nexport function ParallaxLayer({ speed = 0, className = '', style, ...rest }: ParallaxLayerProps) {\n  return <div {...rest} className={`ly ${className}`.trim()} style={{ '--speed': speed, ...style } as CSSProperties} />;\n}\n"
+  },
+  {
+   "path": "react/parallax.css",
+   "type": "registry:file",
+   "target": "~/src/kindofui/react/parallax.css",
+   "content": "/* Parallax scrolling, from kindofui: https://kindofui.vercel.app/patterns/parallax\n   SPDX-License-Identifier: MIT-0 */\n.kui-parallax { --display: \"Bricolage Grotesque\",system-ui,sans-serif; --mono: \"JetBrains Mono\",ui-monospace,monospace; position: relative; overflow-wrap: break-word; font: 15px/1.55 system-ui, sans-serif; color-scheme: light; background: #f9d29d; color: #fff; height: 290px; overflow: hidden; }\n/* fonts used (all on Google Fonts): Bricolage Grotesque, JetBrains Mono */\n.kui-parallax, .kui-parallax *, .kui-parallax *::before, .kui-parallax *::after { box-sizing: border-box; }\n.kui-parallax .scr { position: absolute; inset: 0; overflow-y: auto; scrollbar-width: thin; }\n.kui-parallax .pin { position: sticky; top: 0; overflow: hidden; height: 100%; }\n.kui-parallax .ly { position: absolute; left: 0; width: 100%; top: 0; height: 100%; transform: translateY(calc(var(--y, 0px) * var(--speed))); }\n.kui-parallax .sky { inset: 0; height: 100%; background: linear-gradient(#f6a96b,#f9d29d 60%,#fbe7c6); }\n.kui-parallax svg.ly { bottom: 0; height: 200px; }\n.kui-parallax .tx { top: 56px; display: grid; justify-items: center; gap: 4px; text-align: center; height: auto; }\n.kui-parallax .tx b { font: 800 26px var(--display); text-shadow: 0 2px 8px rgba(0,0,0,.25); }\n.kui-parallax .tx span { font: 11px var(--mono); }\n.kui-parallax .ly > svg { position: absolute; left: 0; bottom: 0; width: 100%; height: 200px; }\n@media (prefers-reduced-motion: reduce) {\n  .kui-parallax .ly { transform: none; }\n}\n"
+  }
+ ],
+ "docs": "React 19 and TypeScript. Import from ./kindofui/react/parallax. Help: https://kindofui.vercel.app/patterns/parallax"
+}

@@ -1,0 +1,25 @@
+{
+ "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+ "name": "react-listdetail",
+ "type": "registry:item",
+ "title": "List-detail (master-detail) for React",
+ "description": "A list on one side and the selected item's full content on the other.",
+ "categories": [
+  "layouts"
+ ],
+ "files": [
+  {
+   "path": "react/listdetail.tsx",
+   "type": "registry:file",
+   "target": "~/src/kindofui/react/listdetail.tsx",
+   "content": "// List-detail (master-detail), from kindofui: https://kindofui.vercel.app/patterns/listdetail\n// SPDX-License-Identifier: MIT-0\n'use client';\nimport { useId, useState } from 'react';\nimport type { ComponentProps, ReactNode } from 'react';\nimport './listdetail.css';\n\nexport type ListItem = { id: string; title: ReactNode; text?: ReactNode };\n\nexport type ListDetailProps<T extends ListItem> = Omit<ComponentProps<'div'>, 'children' | 'defaultValue'> & {\n  items: readonly T[];\n  /** Draws the right side for the item that is open. */\n  children: (item: T) => ReactNode;\n  /** The id of the open item. Leave it out, and the component keeps it. */\n  value?: string;\n  defaultValue?: string;\n  onValueChange?: (id: string) => void;\n  listLabel?: string;\n};\n\n/** A list on the left. A press on a line shows its content on the right. The box is 290 pixels high: change that with style. */\nexport function ListDetail<T extends ListItem>({ items, children, value, defaultValue, onValueChange, listLabel = 'Items', className = '', ...rest }: ListDetailProps<T>) {\n  const [own, setOwn] = useState(defaultValue ?? items[0]?.id);\n  const id = useId();\n  const now = value ?? own;\n  const open = items.find(x => x.id === now) ?? items[0];\n\n  const pick = (next: string) => {\n    if (next === open?.id) return;\n    if (value === undefined) setOwn(next);\n    onValueChange?.(next);\n  };\n\n  return (\n    <div {...rest} className={`kui-listdetail ${className}`.trim()}>\n      <ul aria-label={listLabel} role=\"list\">\n        {items.map(x => (\n          <li key={x.id} className={x === open ? 'on' : undefined}>\n            <button type=\"button\" id={`${id}-${x.id}`} aria-current={x === open || undefined} onClick={() => pick(x.id)}><b>{x.title}</b>{x.text && <span>{x.text}</span>}</button>\n          </li>\n        ))}\n      </ul>\n      {open && <div className=\"dt\" role=\"region\" tabIndex={0} aria-labelledby={`${id}-${open.id}`}>{children(open)}</div>}\n    </div>\n  );\n}\n"
+  },
+  {
+   "path": "react/listdetail.css",
+   "type": "registry:file",
+   "target": "~/src/kindofui/react/listdetail.css",
+   "content": "/* List-detail (master-detail), from kindofui: https://kindofui.vercel.app/patterns/listdetail\n   SPDX-License-Identifier: MIT-0 */\n.kui-listdetail { --display: \"Bricolage Grotesque\",system-ui,sans-serif; position: relative; font: 15px/1.55 system-ui, sans-serif; color-scheme: light; overflow-wrap: anywhere; display: grid; grid-template-columns: 44% minmax(0,1fr); background: #fff; color: #1f2430; font-size: 12px; height: 290px; }\n/* fonts used (all on Google Fonts): Bricolage Grotesque */\n.kui-listdetail, .kui-listdetail *, .kui-listdetail *::before, .kui-listdetail *::after { box-sizing: border-box; }\n.kui-listdetail button { font: inherit; cursor: pointer; }\n.kui-listdetail ul { list-style: none; margin: 0; padding: 0; border-right: 1px solid #eef0f3; overflow-y: auto; }\n.kui-listdetail li { border-bottom: 1px solid #f2f3f6; }\n.kui-listdetail li button { all: unset; display: grid; gap: 1px; padding: 9px 12px; width: 100%; box-sizing: border-box; cursor: pointer; }\n.kui-listdetail li button:focus-visible { outline: 2px solid #3557e0; outline-offset: -2px; }\n.kui-listdetail li span { color: #6e6e6e; font-size: 11px; }\n.kui-listdetail li.on { background: #eef1ff; box-shadow: inset 3px 0 #3557e0; }\n.kui-listdetail .dt { padding: 14px; display: grid; gap: 6px; align-content: start; min-width: 0; overflow-y: auto; }\n.kui-listdetail .dt small { color: #6e6e6e; }\n.kui-listdetail .dt p { margin: 0; color: #555; line-height: 1.5; }\n.kui-listdetail .dt h3 { margin: 0; font: 700 15px var(--display); }\n"
+  }
+ ],
+ "docs": "React 19 and TypeScript. Import from ./kindofui/react/listdetail. Help: https://kindofui.vercel.app/patterns/listdetail"
+}

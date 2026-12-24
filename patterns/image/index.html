@@ -1,0 +1,416 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script>try{var kt=localStorage.getItem("kui-theme");if(kt==="light"||kt==="dark")document.documentElement.setAttribute("data-theme",kt)}catch(e){}</script>
+<script>window.va=window.va||function(){(window.vaq=window.vaq||[]).push(arguments)};</script>
+<script defer src="/_vercel/insights/script.js"></script>
+<script>addEventListener("load",function(){try{navigator.serviceWorker.register("/sw.js").catch(function(){})}catch(e){}})</script>
+<title>Image: live demo, when to use it and code | kindofui</title>
+<meta name="description" content="A picture in the page. Its alt text says what people need to know from it, for people who cannot see it.">
+<link rel="canonical" href="https://kindofui.vercel.app/patterns/image">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="kindofui">
+<meta property="og:title" content="Image: live demo, when to use it and code | kindofui">
+<meta property="og:description" content="A picture in the page. Its alt text says what people need to know from it, for people who cannot see it.">
+<meta property="og:url" content="https://kindofui.vercel.app/patterns/image">
+<meta property="og:image" content="https://kindofui.vercel.app/docs/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" type="image/png" href="/patterns/icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&amp;family=Figtree:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@400;600&amp;display=swap">
+<style>
+:root{--k-bg:#eceff3;--k-surface:#fff;--k-fg:#151821;--k-muted:#596273;--k-line:#d5dae2;--k-field:#6f7888;--k-accent:#3557e0}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--k-bg:#0e1015;--k-surface:#171a21;--k-fg:#e7e9ee;--k-muted:#9aa3b2;--k-line:#2a2f3a;--k-field:#68717f;--k-accent:#8aa2ff;color-scheme:dark}}
+:root[data-theme="dark"]{--k-bg:#0e1015;--k-surface:#171a21;--k-fg:#e7e9ee;--k-muted:#9aa3b2;--k-line:#2a2f3a;--k-field:#68717f;--k-accent:#8aa2ff;color-scheme:dark}
+body{margin:0;background:var(--k-bg);color:var(--k-fg);font:400 16px/1.6 Figtree,system-ui,sans-serif}
+.k-page{max-width:760px;margin:0 auto;padding:0 max(16px,env(safe-area-inset-right,0px)) 64px max(16px,env(safe-area-inset-left,0px))}
+.k-page.k-wide{max-width:1240px}
+.k-top{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:4px 20px;min-height:68px;border-bottom:1px solid var(--k-line);margin-bottom:32px}
+.k-brand{font:700 25px/1.2 "Bricolage Grotesque",system-ui,sans-serif;color:var(--k-fg);text-decoration:none}
+.k-top nav{display:flex;gap:20px}
+.k-top a,.k-links a{display:inline-flex;align-items:center;min-height:44px}
+.k-page a{color:var(--k-fg);text-underline-offset:3px}
+.k-top nav a{font-size:14px;font-weight:500;text-decoration:none}
+.k-page a:hover{text-decoration:underline}
+.k-page a:focus-visible,.k-btn:focus-visible,.k-code pre:focus-visible,.k-add pre:focus-visible{outline:2px solid var(--k-accent);outline-offset:2px}
+.k-sec{margin:0 0 4px;font-size:14px;color:var(--k-muted)}
+.k-page h1{margin:0 0 12px;font:700 39px/1.12 "Bricolage Grotesque",system-ui,sans-serif;letter-spacing:-.02em;overflow-wrap:anywhere}
+.k-page h2.k-h{margin:40px 0 12px;font:700 25px/1.15 "Bricolage Grotesque",system-ui,sans-serif;letter-spacing:-.01em}
+.k-lead{margin:0 0 24px;font-size:20px;line-height:1.5}
+.k-demo{border:1px solid var(--k-line);border-radius:14px;overflow:hidden;background:var(--k-surface)}
+.k-facts{margin:24px 0 0}
+.k-facts div{padding:12px 0;border-bottom:1px solid var(--k-line)}
+.k-facts dt{font-weight:600}
+.k-facts dd{margin:0;color:var(--k-muted);overflow-wrap:anywhere}
+.k-facts ul{margin:0;padding:0 0 0 20px}
+.k-facts li{margin:2px 0}
+.k-sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.k-code,.k-add{margin:0 0 20px}
+.k-ch{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:8px}
+.k-ch h3{margin:0;font:600 16px/1.4 Figtree,system-ui,sans-serif}
+.k-code pre,.k-add pre{margin:0;max-height:360px;overflow:auto;padding:14px;border:1px solid var(--k-line);border-radius:10px;background:var(--k-surface);color:var(--k-fg);font:13px/1.55 "JetBrains Mono",ui-monospace,monospace;tab-size:2}
+.k-code pre.k-wrap{white-space:pre-wrap;overflow-wrap:anywhere}
+.k-more summary{display:list-item;padding:10px 0;font-weight:600;cursor:pointer}
+.k-more p{margin:0 0 12px;color:var(--k-muted)}
+.k-btn{min-height:36px;padding:0 12px;border:1px solid var(--k-line);border-radius:10px;background:var(--k-surface);color:var(--k-fg);font:500 14px/1.2 Figtree,system-ui,sans-serif;cursor:pointer}
+.k-btn:hover{border-color:var(--k-field)}
+.k-pick{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin:0 0 20px;padding:0;border:0;min-width:0}
+.k-pick[hidden],[data-k-fw][hidden]{display:none}
+.k-pick legend{float:left;margin-right:4px;padding:0;color:var(--k-muted)}
+.k-pick label{position:relative}
+.k-pick input{position:absolute;opacity:0;width:1px;height:1px}
+.k-pick span{display:inline-flex;align-items:center;min-height:36px;padding:0 14px;border:1px solid var(--k-line);border-radius:10px;background:var(--k-surface);font:500 14px/1.2 Figtree,system-ui,sans-serif;cursor:pointer}
+.k-pick input:checked+span{background:var(--k-fg);border-color:var(--k-fg);color:var(--k-bg)}
+.k-pick input:focus-visible+span{outline:2px solid var(--k-accent);outline-offset:2px}
+[data-k-fw]>p{margin:0 0 20px}
+[data-k-fw]>p code{font:14px/1.5 "JetBrains Mono",ui-monospace,monospace;overflow-wrap:anywhere}
+.k-shot{margin:6px 0 4px}
+.k-shot>a{display:block;width:fit-content;max-width:100%}
+.k-shot>a[hidden]{display:none}
+.k-shot img{display:block;max-width:100%;height:auto;border:1px solid var(--k-line);border-radius:8px;box-sizing:border-box}
+.k-shot figcaption{margin-top:10px}
+.k-shot figcaption p{margin:0 0 4px}
+.k-shot .k-small{font-size:14px}
+.k-shot b{font-weight:600;color:var(--k-fg)}
+.k-links{list-style:none;margin:0;padding:0}
+.k-links li{border-bottom:1px solid var(--k-line);padding:4px 0 10px}
+.k-links span{display:block;font-size:14px;color:var(--k-muted)}
+.k-wide .k-links{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,340px),1fr));gap:0 32px}
+.k-keys dl{margin:0}
+.k-keys dl>div{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2fr);gap:0 20px;padding:8px 0;border-bottom:1px solid var(--k-line)}
+.k-keys dd{margin:0;color:var(--k-muted)}
+.k-keys h3{margin:20px 0 4px;font:600 16px/1.4 Figtree,system-ui,sans-serif}
+.k-keys kbd{display:inline-block;padding:0 7px;border:1px solid var(--k-line);border-radius:6px;background:var(--k-surface);font:500 14px/1.6 Figtree,system-ui,sans-serif;white-space:nowrap}
+.k-keys p{margin:12px 0 0;font-size:14px;color:var(--k-muted)}
+.k-foot{margin-top:48px;font-size:14px;color:var(--k-muted)}
+@media (max-width:640px){.k-page h1{font-size:31px}.k-lead{font-size:16px}}
+@media (max-width:430px){.k-keys dl>div{grid-template-columns:minmax(0,1fr)}}
+@media (pointer:coarse){.k-btn,.k-pick span{min-height:44px}}
+@media (forced-colors:active){.k-pick input:checked+span{forced-color-adjust:none;background:Highlight;color:HighlightText}}
+@media (prefers-reduced-motion:reduce){.k-demo *,.k-demo *::before,.k-demo *::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}}
+</style>
+<style>
+:root { --body: "Figtree",system-ui,sans-serif; }
+/* fonts used (all on Google Fonts): Figtree */
+/* the tag styles of your page do not change this demo */
+.s-imge :where(button, p, b, figure, figcaption) { all: revert; }
+/* base styles the site gives every demo (scoped to this demo) */
+.s-imge, .s-imge *, .s-imge *::before, .s-imge *::after { box-sizing: border-box; }
+.s-imge { position: relative; height: 290px; border-bottom: 1px solid transparent; overflow: hidden auto; overflow-wrap: break-word; font: 15px/1.55 system-ui, sans-serif; color: #1f2430; color-scheme: light; }
+.s-imge button { font: inherit; cursor: pointer; }
+[hidden] { display: none !important; }
+.s-imge { overflow-wrap: anywhere; background: #fff; color: #21262b; padding: 12px 16px; font-size: 13px; }
+.s-imge figure { margin: 0; }
+.s-imge .pic { position: relative; height: 150px; background: #e4e8ea; overflow: hidden; }
+.s-imge img { display: block; width: 100%; height: 100%; object-fit: cover; }
+.s-imge .wait img,.s-imge .gone img { visibility: hidden; }
+.s-imge .no { position: absolute; inset: 0; padding: 14px 18px; display: grid; gap: 4px; align-content: center; line-height: 1.38462em; }
+.s-imge figcaption { padding: 5px 0 8px; color: #525b63; font-size: 12.5px; line-height: 1.36em; border-bottom: 1px solid #dde1e4; }
+.s-imge .al { display: grid; grid-template-columns: 62px 1fr; margin: 7px 0 8px; font-size: 12.5px; line-height: 1.28em; }
+.s-imge button { min-height: 30px; padding: 4px 12px; border: 1px solid #76808a; border-radius: 6px; background: #fff; color: #21262b; font: 600 12.5px/1.6em var(--body); }
+.s-imge .st { margin-left: 10px; font-size: 12px; }
+@media (hover:hover) {
+  .s-imge button:hover { background: #edf0f2; }
+}
+
+</style>
+<style>
+/* ---------- Break it: the bar under the open demo, in the look of the State menu (src/js/30-break-it.js) ---------- */
+.brk{display:flex;flex-wrap:wrap;gap:6px 16px;align-items:center;padding:10px 20px;border-bottom:1px solid var(--k-line,var(--line,#d5dae2));background:var(--k-surface,var(--surface,#fff));color:var(--k-muted,var(--muted,#596273));font:400 14px/1.5 system-ui,sans-serif;font-family:var(--body,Figtree,system-ui,sans-serif)}
+.brk .state-menu{flex:1 1 420px;padding:0;border:0;background:none}
+.brk-bar,.brk-set{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+.brk-set[hidden],.brk-set [hidden],.brk-in .state-menu,.brk-two:not(.brk-in) .brk-say{display:none}
+.brk button{min-height:36px;padding:0 12px;border:1px solid var(--k-field,var(--field-line,#6f7888));border-radius:8px;background:var(--k-surface,var(--surface,#fff));color:var(--k-fg,var(--fg,#151821));font:inherit;font-weight:500;cursor:pointer}
+.brk button[aria-pressed="true"]{border-color:var(--k-fg,var(--fg,#151821));background:var(--k-fg,var(--fg,#151821));color:var(--k-surface,var(--surface,#fff))}
+.brk .brk-reset{padding:0 4px;border-color:transparent;text-decoration:underline;text-underline-offset:3px}
+.brk .brk-reset[aria-disabled="true"]{color:var(--k-muted,var(--muted,#596273));text-decoration:none;cursor:default}
+.brk button:focus-visible{outline:2px solid var(--k-accent,var(--accent,#3557e0));outline-offset:2px}
+.brk-say{flex:1 1 300px;min-width:0;margin:0;font:inherit;overflow-wrap:anywhere}
+.brk-in .brk-bar{flex:1 1 100%}
+.brk-in .brk-say{min-height:42px;color:var(--k-fg,var(--fg,#151821))}
+.brk-away{display:none!important}
+.brk-box{position:relative;border-bottom:1px solid var(--k-line,var(--line,#d5dae2))}
+.brk-frame{position:absolute;top:0;left:0;display:block;width:100%;height:290px;margin:0 auto;border:0;visibility:hidden;background:#fff;color-scheme:light}
+.brk-frame.brk-on{position:static;visibility:visible}
+.brk-frame.brk-off{pointer-events:none}
+@media (pointer:coarse){.brk button{min-height:44px}}
+@media (forced-colors:active){.brk button[aria-pressed="true"]{forced-color-adjust:none;background:Highlight;color:HighlightText}}
+/* ---------- The focus ring of a demo that scrolls can be seen: inside the frame, or around a row in it (src/js/31-scroll-keys.js) ---------- */
+[data-roll]:focus-visible{outline:2px solid var(--ring,#3557e0);outline-offset:2px}
+.stage[data-roll]:focus-visible{outline-offset:-3px}
+</style>
+</head>
+<body>
+<div class="k-page">
+<header class="k-top"><a class="k-brand" href="/">kindofui</a><nav aria-label="Site"><a href="/patterns/">All patterns</a><a href="/guides/">Guides</a><a href="https://github.com/xeyynon/kindofUI">GitHub</a></nav></header>
+<main>
+<p class="k-sec">Components and UX patterns</p>
+<h1>Image</h1>
+<p class="k-lead">A picture in the page. Its alt text says what people need to know from it, for people who cannot see it. The same words appear when the picture does not load. A caption is different: everyone reads it, so it does not repeat the alt text. The page keeps the space of the picture free, so nothing moves when it arrives.</p>
+<div class="k-demo" role="group" aria-label="Live demo: Image">
+<div class="stage s-imge">
+    <figure><div class="pic"><img width="320" height="160" alt="Two large fishing nets hang from wooden poles over a calm sea." src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 320 160'%3E%3Cpath fill='%23f0dcc0' d='M0 0h320v92H0z'/%3E%3Ccircle cx='236' cy='70' r='15' fill='%23e39a5b'/%3E%3Cpath fill='%235f8a94' d='M0 92h320v68H0z'/%3E%3Cpath fill='%237ea3a9' d='M206 100h62v3h-62zM214 110h46v3h-46zM224 120h28v3h-28z'/%3E%3Cg fill='none' stroke='%233b2c22' stroke-width='3'%3E%3Cpath d='M40 140 92 30M136 140 92 30M92 30 24 58M92 30l72 26M176 132l34-84M242 132l-32-84M210 48l-44 18M210 48l50 18'/%3E%3Cpath stroke-width='1' d='M24 58q34 62 70 30t70-32M44 74q50 26 100 0M166 66q24 44 46 22t48-22M180 78q34 18 66 0'/%3E%3C/g%3E%3Cpath fill='%233b2c22' d='M20 140h136v5H20zM166 132h86v4h-86z'/%3E%3C/svg%3E"><div class="no" hidden=""><b>The picture did not load</b><span></span></div></div>
+      <figcaption>Fort Kochi, just before sunset</figcaption></figure>
+    <p class="al"><b>Alt text</b><span></span></p>
+    <button type="button">Break the picture</button><span class="st" role="status"></span>
+  </div>
+
+</div>
+<dl class="k-facts">
+<div><dt>Also called</dt><dd>picture, figure.</dd></div>
+<div><dt>Good for</dt><dd>Pictures that show something that words cannot.</dd></div>
+<div><dt>Watch out</dt><dd>Text inside pictures, and alt text for a picture that is only decoration.</dd></div>
+<div><dt>Use something else when</dt><dd><ul><li>Many pictures are below the first screen: <a href="/patterns/lazyload">Lazy loading (blur-up)</a></li><li>People look at a few pictures one by one: <a href="/patterns/carousel">Carousel / slider</a></li></ul></dd></div>
+<div><dt>Compared side by side</dt><dd><a href="/guides/lazy-loading-or-a-normal-image">Lazy loading or a normal image?</a></dd></div>
+<div><dt>Make it work for everyone</dt><dd><ul><li>Write in the alt text what people must know from the picture on this page. WCAG 2.2, Non-text Content (1.1.1). The demo does this.</li><li>Keep words out of the picture. Real text can grow and change its color for the reader. WCAG 2.2, Images of Text (1.4.5). The demo does this.</li></ul></dd></div>
+<div><dt>Based on</dt><dd>the HTML figure and img elements; WCAG 2.2 Non-text Content (1.1.1).</dd></div>
+<div><dt>Source</dt><dd>Platform guide, <a href="https://www.w3.org/WAI/tutorials/images/decorative/#:~:text=Text%20values%20for%20these%20types%20of%20images%20would%20add%20audible%20clutter%20to%20screen%20reader%20output">W3C, Decorative Images</a>: “Text values for these types of images would add audible clutter to screen reader output”. It backs this warning: “alt text for a picture that is only decoration”. Quote found on 24 Dec 2026.</dd></div>
+<div><dt>Browser support</dt><dd>Works in all major browsers (Baseline Widely available). Browsers support every web feature that the site found in this code.</dd></div>
+</dl>
+<h2 class="k-h">Prompt for an AI assistant</h2>
+<div class="k-code"><div class="k-ch"><h3>Prompt</h3><button type="button" class="k-btn" data-k-copy aria-label="Copy Prompt">Copy</button></div><pre tabindex="0" role="region" aria-label="Prompt" class="k-wrap"><code>Build this UI pattern for my app: Image.
+
+What it is: A picture in the page. Its alt text says what people need to know from it, for people who cannot see it. The same words appear when the picture does not load. A caption is different: everyone reads it, so it does not repeat the alt text. The page keeps the space of the picture free, so nothing moves when it arrives.
+Also called: picture, figure
+Good for: Pictures that show something that words cannot.
+Watch out: Text inside pictures, and alt text for a picture that is only decoration.
+Use something else when:
+- Many pictures are below the first screen: Lazy loading (blur-up)
+- People look at a few pictures one by one: Carousel / slider
+Make it work for everyone:
+- Write in the alt text what people must know from the picture on this page. WCAG 2.2, Non-text Content (1.1.1). The demo does this.
+- Keep words out of the picture. Real text can grow and change its color for the reader. WCAG 2.2, Images of Text (1.4.5). The demo does this.
+Based on: the HTML figure and img elements; WCAG 2.2 Non-text Content (1.1.1)
+Source: Platform guide, W3C, &quot;Decorative Images&quot;: &quot;Text values for these types of images would add audible clutter to screen reader output&quot;. It backs this warning: &quot;alt text for a picture that is only decoration&quot;. https://www.w3.org/WAI/tutorials/images/decorative/ (quote found on 24 Dec 2026)
+Browser support: Works in all major browsers (Baseline Widely available). Browsers support every web feature that the site found in this code.
+
+Requirements:
+1. Match my existing stack, components and design tokens. If I have none, use semantic HTML, CSS and a little vanilla JavaScript.
+2. Every control must work with the keyboard and show a visible focus ring.
+3. Keep text contrast at WCAG AA or better (4.5:1 for body text, 3:1 for large text and icons).
+4. Respect prefers-reduced-motion. Keep any motion calm and short.
+5. Make it work from 320px wide to large desktops, with no sideways scroll.
+6. Use realistic content instead of lorem ipsum. Do not add features that I did not ask for.
+7. Target browsers: use web features that are Baseline Widely available. If you use newer ones (see Browser support), add a fallback.
+
+Use the kindofui reference code below for the look and behaviour. Adapt it to my project. Do not paste it as is.</code></pre></div>
+<h2 class="k-h">Code</h2>
+<fieldset class="k-pick" id="k-pick" hidden><legend>Code for</legend><label><input type="radio" name="k-fw" value="HTML" checked><span>HTML</span></label><label><input type="radio" name="k-fw" value="React"><span>React</span></label><label><input type="radio" name="k-fw" value="Vue"><span>Vue</span></label></fieldset>
+<div data-k-fw="HTML">
+<div class="k-code"><div class="k-ch"><h3>HTML</h3><button type="button" class="k-btn" data-k-copy aria-label="Copy HTML">Copy</button></div><pre tabindex="0" role="region" aria-label="HTML"><code>&lt;div class=&quot;stage s-imge&quot;&gt;
+    &lt;figure&gt;&lt;div class=&quot;pic&quot;&gt;&lt;img width=&quot;320&quot; height=&quot;160&quot; alt=&quot;Two large fishing nets hang from wooden poles over a calm sea.&quot; src=&quot;data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 320 160'%3E%3Cpath fill='%23f0dcc0' d='M0 0h320v92H0z'/%3E%3Ccircle cx='236' cy='70' r='15' fill='%23e39a5b'/%3E%3Cpath fill='%235f8a94' d='M0 92h320v68H0z'/%3E%3Cpath fill='%237ea3a9' d='M206 100h62v3h-62zM214 110h46v3h-46zM224 120h28v3h-28z'/%3E%3Cg fill='none' stroke='%233b2c22' stroke-width='3'%3E%3Cpath d='M40 140 92 30M136 140 92 30M92 30 24 58M92 30l72 26M176 132l34-84M242 132l-32-84M210 48l-44 18M210 48l50 18'/%3E%3Cpath stroke-width='1' d='M24 58q34 62 70 30t70-32M44 74q50 26 100 0M166 66q24 44 46 22t48-22M180 78q34 18 66 0'/%3E%3C/g%3E%3Cpath fill='%233b2c22' d='M20 140h136v5H20zM166 132h86v4h-86z'/%3E%3C/svg%3E&quot;&gt;&lt;div class=&quot;no&quot; hidden=&quot;&quot;&gt;&lt;b&gt;The picture did not load&lt;/b&gt;&lt;span&gt;&lt;/span&gt;&lt;/div&gt;&lt;/div&gt;
+      &lt;figcaption&gt;Fort Kochi, just before sunset&lt;/figcaption&gt;&lt;/figure&gt;
+    &lt;p class=&quot;al&quot;&gt;&lt;b&gt;Alt text&lt;/b&gt;&lt;span&gt;&lt;/span&gt;&lt;/p&gt;
+    &lt;button type=&quot;button&quot;&gt;Break the picture&lt;/button&gt;&lt;span class=&quot;st&quot; role=&quot;status&quot;&gt;&lt;/span&gt;
+  &lt;/div&gt;</code></pre></div>
+<div class="k-code"><div class="k-ch"><h3>CSS</h3><button type="button" class="k-btn" data-k-copy aria-label="Copy CSS">Copy</button></div><pre tabindex="0" role="region" aria-label="CSS"><code>:root { --body: &quot;Figtree&quot;,system-ui,sans-serif; }
+/* fonts used (all on Google Fonts): Figtree */
+/* the tag styles of your page do not change this demo */
+.s-imge :where(button, p, b, figure, figcaption) { all: revert; }
+/* base styles the site gives every demo (scoped to this demo) */
+.s-imge, .s-imge *, .s-imge *::before, .s-imge *::after { box-sizing: border-box; }
+.s-imge { position: relative; height: 290px; border-bottom: 1px solid transparent; overflow: hidden auto; overflow-wrap: break-word; font: 15px/1.55 system-ui, sans-serif; color: #1f2430; color-scheme: light; }
+.s-imge button { font: inherit; cursor: pointer; }
+[hidden] { display: none !important; }
+.s-imge { overflow-wrap: anywhere; background: #fff; color: #21262b; padding: 12px 16px; font-size: 13px; }
+.s-imge figure { margin: 0; }
+.s-imge .pic { position: relative; height: 150px; background: #e4e8ea; overflow: hidden; }
+.s-imge img { display: block; width: 100%; height: 100%; object-fit: cover; }
+.s-imge .wait img,.s-imge .gone img { visibility: hidden; }
+.s-imge .no { position: absolute; inset: 0; padding: 14px 18px; display: grid; gap: 4px; align-content: center; line-height: 1.38462em; }
+.s-imge figcaption { padding: 5px 0 8px; color: #525b63; font-size: 12.5px; line-height: 1.36em; border-bottom: 1px solid #dde1e4; }
+.s-imge .al { display: grid; grid-template-columns: 62px 1fr; margin: 7px 0 8px; font-size: 12.5px; line-height: 1.28em; }
+.s-imge button { min-height: 30px; padding: 4px 12px; border: 1px solid #76808a; border-radius: 6px; background: #fff; color: #21262b; font: 600 12.5px/1.6em var(--body); }
+.s-imge .st { margin-left: 10px; font-size: 12px; }
+@media (hover:hover) {
+  .s-imge button:hover { background: #edf0f2; }
+}</code></pre></div>
+<div class="k-code"><div class="k-ch"><h3>JavaScript</h3><button type="button" class="k-btn" data-k-copy aria-label="Copy JavaScript">Copy</button></div><pre tabindex="0" role="region" aria-label="JavaScript"><code>document.querySelectorAll('.s-imge:not([data-started])').forEach(demo =&gt; {
+  demo.dataset.started = '';
+  const $ = (s, r = demo) =&gt; r.querySelector(s), $$ = (s, r = demo) =&gt; [...r.querySelectorAll(s)];
+
+  // image: when the picture does not load, its place stays and the alt text is shown there
+  (() =&gt; { const s = demo; const img = $('img', s), bx = $('.pic', s), no = $('.no', s), b = $('button', s), st = $('.st', s), good = img.src; $('.al span', s).textContent = $('.no span', s).textContent = img.alt;
+    img.addEventListener('error', () =&gt; { bx.className = 'pic gone'; no.hidden = false; b.textContent = 'Load it again'; st.textContent = ''; });
+    b.addEventListener('click', () =&gt; { if (no.hidden) { img.src = 'data:image/png;base64,AAAA'; return; } if (bx.classList.contains('wait')) return; bx.className = 'pic wait'; st.textContent = 'Loading…'; setTimeout(() =&gt; { img.src = good; no.hidden = true; bx.className = 'pic'; b.textContent = 'Break the picture'; st.textContent = ''; }, 900); });
+  })();
+});</code></pre></div>
+</div>
+<div data-k-fw="React" hidden>
+<div class="k-code"><div class="k-ch"><h3>Install</h3><button type="button" class="k-btn" data-k-copy aria-label="Copy Install">Copy</button></div><pre tabindex="0" role="region" aria-label="Install" class="k-wrap"><code>npx shadcn add https://kindofui.vercel.app/r/react-image.json</code></pre></div>
+<p>Run the command in the folder of your project. It adds two files to src/kindofui/react: image.tsx and image.css.</p>
+<div class="k-code"><div class="k-ch"><h3>Example</h3><button type="button" class="k-btn" data-k-copy aria-label="Copy Example">Copy</button></div><pre tabindex="0" role="region" aria-label="Example"><code>import { useState } from 'react';
+import { Picture } from './kindofui/react/image';
+
+// Use the address of your picture here. This one is a small drawing.
+const nets = 'data:image/svg+xml,' + encodeURIComponent('&lt;svg xmlns=&quot;http://www.w3.org/2000/svg&quot; viewBox=&quot;0 0 320 160&quot;&gt;&lt;path fill=&quot;#f0dcc0&quot; d=&quot;M0 0h320v92H0z&quot;/&gt;&lt;circle cx=&quot;236&quot; cy=&quot;70&quot; r=&quot;15&quot; fill=&quot;#e39a5b&quot;/&gt;&lt;path fill=&quot;#5f8a94&quot; d=&quot;M0 92h320v68H0z&quot;/&gt;&lt;g fill=&quot;none&quot; stroke=&quot;#3b2c22&quot; stroke-width=&quot;3&quot;&gt;&lt;path d=&quot;M40 140 92 30M136 140 92 30M92 30 24 58M92 30l72 26M176 132l34-84M242 132l-32-84M210 48l-44 18M210 48l50 18&quot;/&gt;&lt;path stroke-width=&quot;1&quot; d=&quot;M24 58q34 62 70 30t70-32M44 74q50 26 100 0M166 66q24 44 46 22t48-22M180 78q34 18 66 0&quot;/&gt;&lt;/g&gt;&lt;path fill=&quot;#3b2c22&quot; d=&quot;M20 140h136v5H20zM166 132h86v4h-86z&quot;/&gt;&lt;/svg&gt;');
+
+export default function App() {
+  const [address, setAddress] = useState(nets);
+
+  return (
+    &lt;&gt;
+      &lt;Picture src={address} width={320} alt=&quot;Two large fishing nets hang from wooden poles over a calm sea.&quot; caption=&quot;Fort Kochi, just before sunset&quot; /&gt;
+      &lt;p&gt;&lt;button type=&quot;button&quot; onClick={() =&gt; setAddress(address === nets ? 'data:image/png;base64,AAAA' : nets)}&gt;{address === nets ? 'Break the picture' : 'Load it again'}&lt;/button&gt;&lt;/p&gt;
+    &lt;/&gt;
+  );
+}</code></pre></div>
+<div class="k-code"><div class="k-ch"><h3>image.tsx</h3><button type="button" class="k-btn" data-k-copy aria-label="Copy image.tsx">Copy</button></div><pre tabindex="0" role="region" aria-label="image.tsx"><code>// Image, from kindofui: https://kindofui.vercel.app/patterns/image
+// SPDX-License-Identifier: MIT-0
+'use client';
+import { useEffect, useRef, useState } from 'react';
+import type { ComponentProps, ReactNode } from 'react';
+import './image.css';
+
+export type PictureProps = Omit&lt;ComponentProps&lt;'img'&gt;, 'ref'&gt; &amp; {
+  src: string;
+  /** What people need to know from the picture. The same words show when it does not load. */
+  alt: string;
+  /** Everyone reads the caption, so do not repeat the alt text. */
+  caption?: ReactNode;
+  /** The height of the place that the page keeps free, in pixels. */
+  height?: number;
+  /** Shows above the alt text when the picture does not load. */
+  failedText?: string;
+};
+
+export function Picture({ src, alt, caption, height = 150, failedText = 'The picture did not load', onError, onLoad, className = '', ...rest }: PictureProps) {
+  const [broken, setBroken] = useState('');
+  const image = useRef&lt;HTMLImageElement&gt;(null);
+  const failed = broken === src;
+
+  // The picture can fail before React runs.
+  useEffect(() =&gt; { const i = image.current; if (i?.complete &amp;&amp; !i.naturalWidth) setBroken(src); }, [src]);
+
+  return (
+    &lt;figure className={`kui-image ${className}`.trim()}&gt;
+      &lt;div className={failed ? 'pic gone' : 'pic'} style={{ height }}&gt;
+        &lt;img {...rest} ref={image} src={src} alt={failed ? '' : alt} onError={e =&gt; { setBroken(src); onError?.(e); }} onLoad={e =&gt; { setBroken(''); onLoad?.(e); }} /&gt;
+        {failed &amp;&amp; &lt;div className=&quot;no&quot;&gt;&lt;b&gt;{failedText}&lt;/b&gt;&lt;span&gt;{alt}&lt;/span&gt;&lt;/div&gt;}
+      &lt;/div&gt;
+      {caption &amp;&amp; &lt;figcaption&gt;{caption}&lt;/figcaption&gt;}
+    &lt;/figure&gt;
+  );
+}</code></pre></div>
+<div class="k-code"><div class="k-ch"><h3>image.css</h3><button type="button" class="k-btn" data-k-copy aria-label="Copy image.css">Copy</button></div><pre tabindex="0" role="region" aria-label="image.css"><code>/* Image, from kindofui: https://kindofui.vercel.app/patterns/image
+   SPDX-License-Identifier: MIT-0 */
+.kui-image { --body: &quot;Figtree&quot;,system-ui,sans-serif; position: relative; font: 15px/1.55 system-ui, sans-serif; color-scheme: light; overflow-wrap: anywhere; color: #21262b; font-size: 13px; margin: 0; }
+/* fonts used (all on Google Fonts): Figtree */
+.kui-image, .kui-image *, .kui-image *::before, .kui-image *::after { box-sizing: border-box; }
+.kui-image button { font: inherit; cursor: pointer; }
+.kui-image [hidden] { display: none !important; }
+.kui-image figure { margin: 0; }
+.kui-image .pic { position: relative; background: #e4e8ea; overflow: hidden; }
+.kui-image img { display: block; width: 100%; height: 100%; object-fit: cover; }
+.kui-image .gone img { visibility: hidden; }
+.kui-image .no { position: absolute; inset: 0; padding: 14px 18px; display: grid; gap: 4px; align-content: center; line-height: 1.38462em; }
+.kui-image figcaption { padding: 5px 0 8px; color: #525b63; font-size: 12.5px; line-height: 1.36em; border-bottom: 1px solid #dde1e4; }
+.kui-image button { min-height: 30px; padding: 4px 12px; border: 1px solid #76808a; border-radius: 6px; background: #fff; color: #21262b; font: 600 12.5px/1.6em var(--body); }
+@media (hover:hover) {
+  .kui-image button:hover { background: #edf0f2; }
+}</code></pre></div>
+<p>This is a React 19 component with TypeScript types. It uses only React and plain CSS. The files are yours, so you can change them.</p>
+</div>
+<div data-k-fw="Vue" hidden>
+<div class="k-code"><div class="k-ch"><h3>Install</h3><button type="button" class="k-btn" data-k-copy aria-label="Copy Install">Copy</button></div><pre tabindex="0" role="region" aria-label="Install" class="k-wrap"><code>npx shadcn add https://kindofui.vercel.app/r/image.json</code></pre></div>
+<p>Run the command in the folder of your project. It adds one file: <code>src/kindofui/image.js</code>. <a href="/parts/image.js" download>Or download the file.</a></p>
+<div class="k-code"><div class="k-ch"><h3>Use in Vue</h3><button type="button" class="k-btn" data-k-copy aria-label="Copy Use in Vue">Copy</button></div><pre tabindex="0" role="region" aria-label="Use in Vue" class="k-wrap"><code>&lt;script setup&gt;
+import './kindofui/image.js';
+&lt;/script&gt;
+
+&lt;template&gt;
+  &lt;component is=&quot;kui-image&quot; /&gt;
+&lt;/template&gt;</code></pre></div>
+<p>This is a custom element: one file that makes a new HTML tag. The text and data are fixed until you edit the file. The CSS of your page does not style the parts inside it. A value that a person enters does not go out with your form.</p>
+</div>
+<h2 class="k-h">More in Components and UX patterns</h2>
+<ul class="k-links">
+<li><a href="/patterns/treeview">Tree view</a><span>A list with levels, such as files in folders. People open a branch to see what is inside it.</span></li>
+<li><a href="/patterns/tour">Product tour</a><span>A short set of tips points at real parts of the screen, one after the other. Each tip shows how many are left. People can always skip.</span></li>
+<li><a href="/patterns/scrim">Backdrop (scrim)</a><span>A layer between the page and an open dialog. It makes the page darker or blurs it, so the eye goes to the dialog. A click on it usually closes the dialog.</span></li>
+<li><a href="/patterns/bubblemenu">Selection toolbar</a><span>A small toolbar appears next to the text that a person selects. The tools are close to the work and leave when the selection ends.</span></li>
+<li><a href="/patterns/caret">Text cursor (caret)</a><span>The thin line that blinks in a text field. It shows where the next letter goes. It is different from the mouse pointer.</span></li>
+</ul>
+</main>
+<footer class="k-foot"><a href="/#image">See this pattern in the full library</a></footer>
+<div id="k-say" role="status" style="position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)"></div>
+</div>
+<script>
+document.querySelectorAll('.s-imge:not([data-started])').forEach(demo => {
+  demo.dataset.started = '';
+  const $ = (s, r = demo) => r.querySelector(s), $$ = (s, r = demo) => [...r.querySelectorAll(s)];
+
+  // image: when the picture does not load, its place stays and the alt text is shown there
+  (() => { const s = demo; const img = $('img', s), bx = $('.pic', s), no = $('.no', s), b = $('button', s), st = $('.st', s), good = img.src; $('.al span', s).textContent = $('.no span', s).textContent = img.alt;
+    img.addEventListener('error', () => { bx.className = 'pic gone'; no.hidden = false; b.textContent = 'Load it again'; st.textContent = ''; });
+    b.addEventListener('click', () => { if (no.hidden) { img.src = 'data:image/png;base64,AAAA'; return; } if (bx.classList.contains('wait')) return; bx.className = 'pic wait'; st.textContent = 'Loading…'; setTimeout(() => { img.src = good; no.hidden = true; bx.className = 'pic'; b.textContent = 'Break the picture'; st.textContent = ''; }, 900); });
+  })();
+});
+</script>
+<script>
+(() => {
+/* ---------- Break it, the button: only the open card and the pattern page have it. The first press loads the tool (src/break/break-it.js) ---------- */
+/* stands under the demo, in one bar with the State menu. code() gives the html, css and js that visitors copy. Returns a switch: true puts the bar in, false takes it out */
+function breakBar(stage, id, code) {
+  if (/^(kinetic|genz)$/.test(id)) return () => {};   /* a moving band of words and a collage: nothing to press, and their words run over the edges on purpose */
+  const root = document.createElement('div'); root.className = 'brk'; root.innerHTML = '<div class="brk-bar"><button type="button" class="brk-open" aria-expanded="false">Break it</button></div><p class="brk-say" role="status">Put this demo under stress. The result is measured here, in your browser.</p>';
+  const open = root.querySelector('button'), line = root.querySelector('p'); let tool = null, menu = null;
+  const load = () => window.kuiBreakIt ? 0 : new Promise((ok, no) => { const s = document.createElement('script'); s.src = '/patterns/break-it.js'; s.onload = ok; s.onerror = () => { s.remove(); no(); }; document.head.append(s); });
+  open.addEventListener('click', async () => { if (!tool) { try { await load(); } catch (_) { root.classList.remove('brk-two'); line.textContent = 'This tool did not load. Check the network, then press the button again.'; return; } root.classList.toggle('brk-two', !!menu); tool = tool || window.kuiBreakIt(stage, id, code, root); } tool(open.ariaExpanded !== 'true'); });
+  return on => { if (!on) { if (tool) tool(false); if (menu) stage.after(menu); root.remove(); return; }
+    menu = stage.parentNode.querySelector('.state-menu'); stage.after(root); if (!menu) return; root.prepend(menu); root.classList.add('brk-two');
+    /* "Long text" is in this bar, where it works together with the other stresses. The State menu keeps it in the code and in the prompt */
+    const o = [...menu.querySelectorAll('option')].find(x => x.textContent === 'Long text'); if (o) o.remove(); };
+}
+const st = document.querySelector('.k-demo .stage'), c = n => { const p = document.querySelector('[data-k-fw="HTML"] pre[aria-label="' + n + '"]'); return p ? p.textContent : ''; };
+breakBar(st, 'image', () => ({ html: c('HTML'), css: c('CSS'), js: c('JavaScript') }))(true);
+/* ---------- A demo that scrolls and holds nothing to focus: its frame takes the focus, so the arrow keys scroll it in every browser ---------- */
+/* Also on the pattern pages. Only while it scrolls. Copied code does not have it. A card is measured when it comes near the screen, not when the page loads */
+function rollKeys(stages) {
+  const FOC = 'a[href],button,input,select,textarea,summary,[tabindex],[contenteditable=true]', mine = new WeakMap();
+  const rolls = e => { const h = e.scrollHeight > e.clientHeight + 1, w = e.scrollWidth > e.clientWidth + 1; if ((!h && !w) || !e.clientWidth) return false; const c = e.ownerDocument.defaultView.getComputedStyle(e); return (h && /auto|scroll/.test(c.overflowY)) || (w && /auto|scroll/.test(c.overflowX)); };
+  const holds = e => [...e.querySelectorAll(FOC)].some(x => !mine.has(x) && x.tabIndex >= 0 && !x.disabled && x.checkVisibility({ visibilityProperty: true }));
+  function check(st) {
+    /* the keys of a list box or a menu come from its own control */
+    const all = [st, ...st.querySelectorAll('*')], on = all.filter(e => rolls(e) && (mine.has(e) || !e.matches('[tabindex="0"],input,select,textarea,[role=listbox],[role=menu]')) && !e.closest('[aria-hidden=true],[inert]') && !holds(e));
+    for (const e of all) {
+      if (on.includes(e)) { const add = mine.get(e) || {}; mine.set(e, add);
+        if (!e.hasAttribute('role') && /^(DIV|SPAN|PRE|FIGURE)$/.test(e.tagName)) add.role = 'group';
+        if (!e.hasAttribute('aria-label') && !e.hasAttribute('aria-labelledby')) add['aria-label'] = e === st ? 'Demo, scrolls' : 'Part of the demo, scrolls';
+        Object.assign(add, { tabindex: '0', 'data-roll': '' }); for (const k in add) if (e.getAttribute(k) !== add[k]) e.setAttribute(k, add[k]);
+      } else if (mine.has(e) && e !== e.ownerDocument.activeElement) { for (const k in mine.get(e)) e.removeAttribute(k); mine.delete(e); }
+    }
+  }
+  const wait = new Set(), soon = st => { if (!st || wait.has(st)) return; wait.add(st); setTimeout(() => { wait.delete(st); check(st); }, 300); };
+  const size = new ResizeObserver(es => es.forEach(x => soon(x.target)));
+  const words = new MutationObserver(ms => ms.forEach(m => soon((m.target.closest ? m.target : m.target.parentElement).closest('.stage'))));
+  const near = new IntersectionObserver(es => es.forEach(x => { if (!x.isIntersecting) return; near.unobserve(x.target); check(x.target); size.observe(x.target); words.observe(x.target, { childList: true, subtree: true, attributes: true, attributeFilter: ['hidden', 'data-state'] }); }), { rootMargin: '200px 0px' });
+  stages.forEach(st => near.observe(st));
+  return check;
+}
+window.kuiRolls = rollKeys([st]);
+})();
+</script>
+<script>
+(() => {
+  const say = document.getElementById('k-say');
+  document.querySelectorAll('[data-k-copy]').forEach(b => b.addEventListener('click', async () => {
+    const pre = b.closest('.k-code,.k-add').querySelector('pre'); let ok = true;
+    try { await navigator.clipboard.writeText(pre.textContent); } catch (_) { ok = false; const r = document.createRange(); r.selectNodeContents(pre); const s = getSelection(); s.removeAllRanges(); s.addRange(r); }
+    b.textContent = ok ? 'Copied' : 'Press Ctrl+C'; say.textContent = ok ? 'Copied' : 'The text is selected. Press Ctrl+C to copy it.';
+    setTimeout(() => { b.textContent = 'Copy'; say.textContent = ''; }, 2000);
+  }));
+})();
+(() => {
+  const pick = document.getElementById('k-pick'), show = v => document.querySelectorAll('[data-k-fw]').forEach(e => { e.hidden = e.dataset.kFw !== v; });
+  pick.hidden = false; let v = null; try { v = localStorage.getItem('kui-code'); } catch (_) {}
+  const old = [...pick.querySelectorAll('input')].find(i => i.value === v); if (old) old.checked = true;
+  show(pick.querySelector('input:checked').value);
+  pick.addEventListener('change', e => { show(e.target.value); try { localStorage.setItem('kui-code', e.target.value); } catch (_) {} });
+})();
+</script>
+</body>
+</html>

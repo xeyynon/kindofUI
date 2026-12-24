@@ -1,0 +1,37 @@
+/* Attachments and context, from kindofui: https://kindofui.vercel.app/patterns/aicontext
+   SPDX-License-Identifier: MIT-0 */
+.kui-aicontext { --body: "Figtree",system-ui,sans-serif; position: relative; overflow-wrap: break-word; color-scheme: light; display: flex; flex-direction: column; padding-bottom: 0; gap: 8px; color: #1f2430; font: 13px/1.5 var(--body); }
+/* fonts used (all on Google Fonts): Figtree */
+.kui-aicontext, .kui-aicontext *, .kui-aicontext *::before, .kui-aicontext *::after { box-sizing: border-box; }
+.kui-aicontext button { font: inherit; cursor: pointer; }
+.kui-aicontext [hidden] { display: none !important; }
+.kui-aicontext>* { flex: none; }
+.kui-aicontext .b { min-height: 30px; padding: 4px 11px; border: 1px solid #b9c0cc; border-radius: 7px; background: #fff; color: #1f2430; font: 500 12.5px/1.3 var(--body); white-space: nowrap; }
+.kui-aicontext .b:hover { background: #f3f5f8; }
+.kui-aicontext .b.p { background: #1f2430; border-color: #1f2430; color: #fff; }
+.kui-aicontext .b.p:hover { background: #343b4b; }
+.kui-aicontext .b:disabled { color: #6b7280; background: #f3f5f8; cursor: default; }
+.kui-aicontext .row { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
+.kui-aicontext p { margin: 0; }
+.kui-aicontext .err { color: #b42318; }
+.kui-aicontext svg { flex: none; }
+@media (pointer:coarse) {
+  .kui-aicontext .b { min-height: 34px; }
+}
+.kui-aicontext .hd { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
+.kui-aicontext ul { list-style: none; margin: 0; padding: 0; }
+.kui-aicontext li { display: flex; align-items: center; gap: 6px; min-height: 34px; border-top: 1px solid #e9ecf1; }
+.kui-aicontext label { flex: 1; min-width: 0; display: grid; grid-template-columns: 18px minmax(0,1fr) auto; gap: 6px; align-items: center; min-height: 34px; }
+.kui-aicontext input { width: 15px; height: 15px; margin: 0; }
+.kui-aicontext label b { font-weight: 500; overflow-wrap: anywhere; }
+.kui-aicontext label span { font-size: 12px; color: #5b6475; white-space: nowrap; }
+.kui-aicontext label span.err { color: #b42318; }
+.kui-aicontext .x { width: 28px; height: 28px; display: grid; place-items: center; border: 0; border-radius: 6px; background: none; color: #4f586a; }
+.kui-aicontext .x:hover { background: #eef1f6; }
+.kui-aicontext .sp { display: grid; grid-template-columns: 1fr auto; gap: 10px; align-items: center; font-size: 12px; color: #5b6475; }
+.kui-aicontext progress { width: 100%; height: 5px; border: 0; border-radius: 3px; overflow: hidden; background: #dfe3ea; appearance: none; -webkit-appearance: none; }
+.kui-aicontext progress::-webkit-progress-bar { background: #dfe3ea; }
+.kui-aicontext progress::-webkit-progress-value { background: #3557e0; }
+.kui-aicontext progress::-moz-progress-bar { background: #3557e0; }
+.kui-aicontext .st { min-height: 20px; color: #3c4454; }
+.kui-aicontext .st.err { color: #b42318; }

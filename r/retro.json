@@ -1,0 +1,19 @@
+{
+ "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+ "name": "retro",
+ "type": "registry:item",
+ "title": "Retro / Y2K / pixel",
+ "description": "Nostalgic computer looks: beveled grey windows, pixel fonts, blue title bars, chrome and early-2000s colors.",
+ "categories": [
+  "styles"
+ ],
+ "files": [
+  {
+   "path": "parts/retro.js",
+   "type": "registry:file",
+   "target": "~/src/kindofui/retro.js",
+   "content": "// Retro / Y2K / pixel, from kindofui: https://kindofui.vercel.app/patterns/retro\n// SPDX-License-Identifier: MIT-0\n// Use it as <kui-retro></kui-retro>. To change the text or the look, edit \"html\" and \"css\" below, then reload the page.\n{\nconst html = `\n<div class=\"stage s-retro\">\n    <div class=\"win\">\n      <div class=\"tb\"><span>Copying files…</span><span><b>_</b> <b>×</b></span></div>\n      <div class=\"bd\">\n        <span>From 'C:\\\\MUSIC' to 'A:\\\\'</span>\n        <div class=\"pb\"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>\n        <span>3 minutes remaining</span>\n        <div class=\"btns\"><button>Cancel</button></div>\n      </div>\n    </div>\n  </div>\n`;\n\nconst css = `\n:host { display: block; }\n:host([hidden]) { display: none; }\n/* fonts used (all on Google Fonts): VT323 */\n/* the tag styles of your page do not change this demo */\n.s-retro :where(button, b, i) { all: revert; }\n/* base styles the site gives every demo (scoped to this demo) */\n.s-retro, .s-retro *, .s-retro *::before, .s-retro *::after { box-sizing: border-box; }\n.s-retro { position: relative; height: 290px; border-bottom: 1px solid transparent; overflow: hidden auto; overflow-wrap: break-word; font: 15px/1.55 system-ui, sans-serif; color: #1f2430; color-scheme: light; }\n.s-retro button { font: inherit; cursor: pointer; }\n.s-retro { background: #008080; padding: 16px; display: grid; place-items: center; font-family: \"VT323\",monospace; font-size: 18px; color: #000; }\n.s-retro .win { width: min(100%,300px); background: #c0c0c0; border: 2px solid; border-color: #fff #404040 #404040 #fff; box-shadow: 1px 1px 0 #000; }\n.s-retro .tb { background: linear-gradient(90deg,#000080,#1084d0); color: #fff; padding: 2px 4px; display: flex; justify-content: space-between; align-items: center; }\n.s-retro .tb b { display: inline-grid; place-items: center; width: 1.28572em; height: 1.14286em; background: #c0c0c0; color: #000; border: 2px solid; border-color: #fff #404040 #404040 #fff; font-size: 14px; line-height: 1; }\n.s-retro .bd { padding: 10px; display: grid; gap: 8px; }\n.s-retro .pb { height: 18px; border: 2px solid; border-color: #404040 #fff #fff #404040; padding: 2px; display: flex; gap: 2px; }\n.s-retro .pb i { width: 10px; background: #000080; }\n.s-retro .btns { display: flex; justify-content: flex-end; gap: 8px; }\n.s-retro .btns button { font: inherit; background: #c0c0c0; border: 2px solid; border-color: #fff #404040 #404040 #fff; padding: 0 14px; }\n.s-retro .btns button:active { border-color: #404040 #fff #fff #404040; }\n`;\n\nclass KuiRetro extends (globalThis.HTMLElement || class {}) {\n  #life = null;\n  connectedCallback() {\n    if (this.#life) return;   // it was only moved\n    const root = this.shadowRoot || this.attachShadow({ mode: 'open' }), { signal } = this.#life = new AbortController();\n    root.innerHTML = '<style>' + css + '</style>' + html;\n  }\n  disconnectedCallback() {\n    queueMicrotask(() => { if (!this.isConnected && this.#life) { this.#life.abort(); this.#life = null; } });\n  }\n}\nif (globalThis.customElements && !customElements.get('kui-retro')) customElements.define('kui-retro', KuiRetro);\n}\n"
+  }
+ ],
+ "docs": "Import src/kindofui/retro.js, then use <kui-retro>. Help: https://kindofui.vercel.app/patterns/retro"
+}

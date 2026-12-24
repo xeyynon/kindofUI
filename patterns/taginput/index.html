@@ -6,6 +6,7 @@
 <script>try{var kt=localStorage.getItem("kui-theme");if(kt==="light"||kt==="dark")document.documentElement.setAttribute("data-theme",kt)}catch(e){}</script>
 <script>window.va=window.va||function(){(window.vaq=window.vaq||[]).push(arguments)};</script>
 <script defer src="/_vercel/insights/script.js"></script>
+<script>addEventListener("load",function(){try{navigator.serviceWorker.register("/sw.js").catch(function(){})}catch(e){}})</script>
 <title>Tag input: live demo, when to use it and code | kindofui</title>
 <meta name="description" content="A text field that turns each entry into a small tag. People can see, check and remove each entry.">
 <link rel="canonical" href="https://kindofui.vercel.app/patterns/taginput">
@@ -34,7 +35,7 @@ body{margin:0;background:var(--k-bg);color:var(--k-fg);font:400 16px/1.6 Figtree
 .k-page a{color:var(--k-fg);text-underline-offset:3px}
 .k-top nav a{font-size:14px;font-weight:500;text-decoration:none}
 .k-page a:hover{text-decoration:underline}
-.k-page a:focus-visible,.k-btn:focus-visible,.k-code pre:focus-visible{outline:2px solid var(--k-accent);outline-offset:2px}
+.k-page a:focus-visible,.k-btn:focus-visible,.k-code pre:focus-visible,.k-add pre:focus-visible{outline:2px solid var(--k-accent);outline-offset:2px}
 .k-sec{margin:0 0 4px;font-size:14px;color:var(--k-muted)}
 .k-page h1{margin:0 0 12px;font:700 39px/1.12 "Bricolage Grotesque",system-ui,sans-serif;letter-spacing:-.02em;overflow-wrap:anywhere}
 .k-page h2.k-h{margin:40px 0 12px;font:700 25px/1.15 "Bricolage Grotesque",system-ui,sans-serif;letter-spacing:-.01em}
@@ -43,37 +44,70 @@ body{margin:0;background:var(--k-bg);color:var(--k-fg);font:400 16px/1.6 Figtree
 .k-facts{margin:24px 0 0}
 .k-facts div{padding:12px 0;border-bottom:1px solid var(--k-line)}
 .k-facts dt{font-weight:600}
-.k-facts dd{margin:0;color:var(--k-muted)}
-.k-code{margin:0 0 20px}
+.k-facts dd{margin:0;color:var(--k-muted);overflow-wrap:anywhere}
+.k-facts ul{margin:0;padding:0 0 0 20px}
+.k-facts li{margin:2px 0}
+.k-sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.k-code,.k-add{margin:0 0 20px}
 .k-ch{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:8px}
 .k-ch h3{margin:0;font:600 16px/1.4 Figtree,system-ui,sans-serif}
-.k-code pre{margin:0;max-height:360px;overflow:auto;padding:14px;border:1px solid var(--k-line);border-radius:10px;background:var(--k-surface);color:var(--k-fg);font:13px/1.55 "JetBrains Mono",ui-monospace,monospace;tab-size:2}
+.k-code pre,.k-add pre{margin:0;max-height:360px;overflow:auto;padding:14px;border:1px solid var(--k-line);border-radius:10px;background:var(--k-surface);color:var(--k-fg);font:13px/1.55 "JetBrains Mono",ui-monospace,monospace;tab-size:2}
 .k-code pre.k-wrap{white-space:pre-wrap;overflow-wrap:anywhere}
+.k-more summary{display:list-item;padding:10px 0;font-weight:600;cursor:pointer}
+.k-more p{margin:0 0 12px;color:var(--k-muted)}
 .k-btn{min-height:36px;padding:0 12px;border:1px solid var(--k-line);border-radius:10px;background:var(--k-surface);color:var(--k-fg);font:500 14px/1.2 Figtree,system-ui,sans-serif;cursor:pointer}
 .k-btn:hover{border-color:var(--k-field)}
+.k-pick{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin:0 0 20px;padding:0;border:0;min-width:0}
+.k-pick[hidden],[data-k-fw][hidden]{display:none}
+.k-pick legend{float:left;margin-right:4px;padding:0;color:var(--k-muted)}
+.k-pick label{position:relative}
+.k-pick input{position:absolute;opacity:0;width:1px;height:1px}
+.k-pick span{display:inline-flex;align-items:center;min-height:36px;padding:0 14px;border:1px solid var(--k-line);border-radius:10px;background:var(--k-surface);font:500 14px/1.2 Figtree,system-ui,sans-serif;cursor:pointer}
+.k-pick input:checked+span{background:var(--k-fg);border-color:var(--k-fg);color:var(--k-bg)}
+.k-pick input:focus-visible+span{outline:2px solid var(--k-accent);outline-offset:2px}
+[data-k-fw]>p{margin:0 0 20px}
+[data-k-fw]>p code{font:14px/1.5 "JetBrains Mono",ui-monospace,monospace;overflow-wrap:anywhere}
+.k-shot{margin:6px 0 4px}
+.k-shot>a{display:block;width:fit-content;max-width:100%}
+.k-shot>a[hidden]{display:none}
+.k-shot img{display:block;max-width:100%;height:auto;border:1px solid var(--k-line);border-radius:8px;box-sizing:border-box}
+.k-shot figcaption{margin-top:10px}
+.k-shot figcaption p{margin:0 0 4px}
+.k-shot .k-small{font-size:14px}
+.k-shot b{font-weight:600;color:var(--k-fg)}
 .k-links{list-style:none;margin:0;padding:0}
 .k-links li{border-bottom:1px solid var(--k-line);padding:4px 0 10px}
 .k-links span{display:block;font-size:14px;color:var(--k-muted)}
 .k-wide .k-links{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,340px),1fr));gap:0 32px}
+.k-keys dl{margin:0}
+.k-keys dl>div{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2fr);gap:0 20px;padding:8px 0;border-bottom:1px solid var(--k-line)}
+.k-keys dd{margin:0;color:var(--k-muted)}
+.k-keys h3{margin:20px 0 4px;font:600 16px/1.4 Figtree,system-ui,sans-serif}
+.k-keys kbd{display:inline-block;padding:0 7px;border:1px solid var(--k-line);border-radius:6px;background:var(--k-surface);font:500 14px/1.6 Figtree,system-ui,sans-serif;white-space:nowrap}
+.k-keys p{margin:12px 0 0;font-size:14px;color:var(--k-muted)}
 .k-foot{margin-top:48px;font-size:14px;color:var(--k-muted)}
 @media (max-width:640px){.k-page h1{font-size:31px}.k-lead{font-size:16px}}
-@media (pointer:coarse){.k-btn{min-height:44px}}
+@media (max-width:430px){.k-keys dl>div{grid-template-columns:minmax(0,1fr)}}
+@media (pointer:coarse){.k-btn,.k-pick span{min-height:44px}}
+@media (forced-colors:active){.k-pick input:checked+span{forced-color-adjust:none;background:Highlight;color:HighlightText}}
 @media (prefers-reduced-motion:reduce){.k-demo *,.k-demo *::before,.k-demo *::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}}
 </style>
 <style>
 :root { --body: "Figtree",system-ui,sans-serif; }
 /* fonts used (all on Google Fonts): Figtree */
+/* the tag styles of your page do not change this demo */
+.s-tagin :where(input, label, p, ul) { all: revert; }
 /* base styles the site gives every demo (scoped to this demo) */
 .s-tagin, .s-tagin *, .s-tagin *::before, .s-tagin *::after { box-sizing: border-box; }
-.s-tagin { position: relative; height: 290px; border-bottom: 1px solid transparent; overflow: hidden; font: 15px/1.55 system-ui, sans-serif; color: #1f2430; color-scheme: light; }
+.s-tagin { position: relative; height: 290px; border-bottom: 1px solid transparent; overflow: hidden auto; overflow-wrap: break-word; font: 15px/1.55 system-ui, sans-serif; color: #1f2430; color-scheme: light; }
 .s-tagin button { font: inherit; cursor: pointer; }
 .s-tagin { background: #fff; color: #1f2430; padding: 22px 20px; display: grid; gap: 7px; align-content: start; font-size: 13px; }
 .s-tagin label { font-weight: 600; }
 .s-tagin .box { display: flex; flex-wrap: wrap; gap: 6px; align-content: flex-start; min-height: 92px; max-height: 120px; overflow: auto; border: 1px solid #868e9c; border-radius: 8px; padding: 8px; cursor: text; }
 .s-tagin .box:focus-within { outline: 2px solid #3557e0; outline-offset: 1px; }
 .s-tagin ul { display: contents; list-style: none; margin: 0; padding: 0; }
-.s-tagin li { display: flex; align-items: center; max-width: 100%; height: 28px; padding-left: 9px; border-radius: 5px; background: #e8ecf3; }
-.s-tagin li span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.s-tagin li { display: flex; align-items: center; max-width: 100%; min-height: 28px; padding-left: 9px; border-radius: 5px; background: #e8ecf3; }
+.s-tagin li span { min-width: 0; overflow-wrap: anywhere; }
 .s-tagin li button { width: 26px; height: 28px; flex: none; border: 0; background: none; color: #475063; font: 16px/1 var(--body); cursor: pointer; }
 .s-tagin li button:hover { color: #1f2430; }
 .s-tagin li.dup { background: #fbdcb0; }
@@ -83,10 +117,68 @@ body{margin:0;background:var(--k-bg);color:var(--k-fg);font:400 16px/1.6 Figtree
 .s-tagin .st { min-height: 20px; }
 
 </style>
+<style>
+/* ---------- State menu (outside the demo, in the colours of the page) and the parts that a state puts in a demo ---------- */
+.state-menu{display:flex;flex-wrap:wrap;gap:6px 16px;align-items:center;padding:10px 20px;border-bottom:1px solid var(--k-line,var(--line,#d5dae2));background:var(--k-surface,var(--surface,#fff));color:var(--k-muted,var(--muted,#596273));font:400 14px/1.5 system-ui,sans-serif;font-family:var(--body,Figtree,system-ui,sans-serif)}
+.state-menu[hidden]{display:none}
+.state-menu label{display:flex;gap:8px;align-items:center;font-weight:500;color:var(--k-fg,var(--fg,#151821))}
+.state-menu select{min-height:36px;padding:0 8px;border:1px solid var(--k-field,var(--field-line,#6f7888));border-radius:8px;background:var(--k-surface,var(--surface,#fff));color:inherit;font:inherit}
+.state-menu p{flex:1 1 300px;min-width:0;min-height:42px;margin:0;font:inherit}
+.state-menu b{font-weight:600;color:var(--k-fg,var(--fg,#151821))}
+.state-menu select:focus-visible{outline:2px solid var(--k-accent,var(--accent,#3557e0));outline-offset:2px}
+.state-off,.stage[data-state] :is(.bad,.fail){display:none!important}
+.state-box,.state-line{font:500 12.5px/1.45 system-ui,sans-serif;color:#1f2430;text-align:left}
+.state-box p,.state-line p{margin:0;outline-offset:2px}
+.state-box:not(tbody){display:grid;gap:8px;align-content:start;justify-items:start;width:100%;padding:10px}
+tbody.state-box p{padding-top:8px;white-space:normal}
+.state-line{position:sticky;bottom:0;left:0;flex:none;display:flex;flex-wrap:wrap;gap:4px 12px;align-items:center;justify-content:space-between;width:100%;padding:6px 10px;background:#fff}
+.state-line p{flex:1 1 120px}
+:is(.state-box,.state-line) button{flex:none;min-height:32px;padding:4px 11px;border:1px solid #868e9c;border-radius:7px;background:#fff;color:#1f2430;font:inherit;cursor:pointer}
+tbody.state-box button{margin:8px 0}
+:is(.state-box,.state-line) button[aria-disabled="true"]{color:#5b6475;border-color:#d5dae2;cursor:default}
+.state-bones{height:auto}
+div.state-bones{display:flex;gap:12px;justify-content:space-between;width:100%;padding:5px 0}
+.state-bones i{display:block;height:10px;border-radius:4px;background:#e3e7ee;animation:state-wait 1.6s ease-in-out infinite}
+div.state-bones i:first-child{width:52%}div.state-bones i{width:18%}
+@keyframes state-wait{50%{opacity:.5}}
+@media (hover:hover){:is(.state-box,.state-line) button:not([aria-disabled]):hover{background:#f3f5f8}}
+@media (pointer:coarse){.state-menu select{min-height:44px;font-size:16px}:is(.state-box,.state-line) button{min-height:36px}}
+@media (prefers-reduced-motion:reduce){.state-bones i{animation:none}}
+.s-dnd .state-line,.s-set .state-line,.s-dash .state-line,.s-tagin>.state-line{padding:0;background:none}
+.s-tagin:is([data-state="Error"],[data-state="Offline"],[data-state="No permission"]) .h{display:none}
+.s-tagin .state-wait{padding-right:9px;background:none;outline:1px dashed #868e9c;outline-offset:-1px}
+.s-tagin[data-state="Long text"] li{height:auto;min-height:28px}
+.s-tagin[data-state="Long text"] li span{white-space:normal}
+</style>
+<style>
+/* ---------- Break it: the bar under the open demo, in the look of the State menu (src/js/30-break-it.js) ---------- */
+.brk{display:flex;flex-wrap:wrap;gap:6px 16px;align-items:center;padding:10px 20px;border-bottom:1px solid var(--k-line,var(--line,#d5dae2));background:var(--k-surface,var(--surface,#fff));color:var(--k-muted,var(--muted,#596273));font:400 14px/1.5 system-ui,sans-serif;font-family:var(--body,Figtree,system-ui,sans-serif)}
+.brk .state-menu{flex:1 1 420px;padding:0;border:0;background:none}
+.brk-bar,.brk-set{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+.brk-set[hidden],.brk-set [hidden],.brk-in .state-menu,.brk-two:not(.brk-in) .brk-say{display:none}
+.brk button{min-height:36px;padding:0 12px;border:1px solid var(--k-field,var(--field-line,#6f7888));border-radius:8px;background:var(--k-surface,var(--surface,#fff));color:var(--k-fg,var(--fg,#151821));font:inherit;font-weight:500;cursor:pointer}
+.brk button[aria-pressed="true"]{border-color:var(--k-fg,var(--fg,#151821));background:var(--k-fg,var(--fg,#151821));color:var(--k-surface,var(--surface,#fff))}
+.brk .brk-reset{padding:0 4px;border-color:transparent;text-decoration:underline;text-underline-offset:3px}
+.brk .brk-reset[aria-disabled="true"]{color:var(--k-muted,var(--muted,#596273));text-decoration:none;cursor:default}
+.brk button:focus-visible{outline:2px solid var(--k-accent,var(--accent,#3557e0));outline-offset:2px}
+.brk-say{flex:1 1 300px;min-width:0;margin:0;font:inherit;overflow-wrap:anywhere}
+.brk-in .brk-bar{flex:1 1 100%}
+.brk-in .brk-say{min-height:42px;color:var(--k-fg,var(--fg,#151821))}
+.brk-away{display:none!important}
+.brk-box{position:relative;border-bottom:1px solid var(--k-line,var(--line,#d5dae2))}
+.brk-frame{position:absolute;top:0;left:0;display:block;width:100%;height:290px;margin:0 auto;border:0;visibility:hidden;background:#fff;color-scheme:light}
+.brk-frame.brk-on{position:static;visibility:visible}
+.brk-frame.brk-off{pointer-events:none}
+@media (pointer:coarse){.brk button{min-height:44px}}
+@media (forced-colors:active){.brk button[aria-pressed="true"]{forced-color-adjust:none;background:Highlight;color:HighlightText}}
+/* ---------- The focus ring of a demo that scrolls can be seen: inside the frame, or around a row in it (src/js/31-scroll-keys.js) ---------- */
+[data-roll]:focus-visible{outline:2px solid var(--ring,#3557e0);outline-offset:2px}
+.stage[data-roll]:focus-visible{outline-offset:-3px}
+</style>
 </head>
 <body>
 <div class="k-page">
-<header class="k-top"><a class="k-brand" href="/">kindofui</a><nav aria-label="Site"><a href="/patterns/">All patterns</a><a href="https://github.com/xeyynon/kindofUI">GitHub</a></nav></header>
+<header class="k-top"><a class="k-brand" href="/">kindofui</a><nav aria-label="Site"><a href="/patterns/">All patterns</a><a href="/guides/">Guides</a><a href="https://github.com/xeyynon/kindofUI">GitHub</a></nav></header>
 <main>
 <p class="k-sec">Components and UX patterns</p>
 <h1>Tag input</h1>
@@ -104,9 +196,25 @@ body{margin:0;background:var(--k-bg);color:var(--k-fg);font:400 16px/1.6 Figtree
 <div><dt>Also called</dt><dd>token field, chips input.</dd></div>
 <div><dt>Good for</dt><dd>Many short values: skills, recipients, labels.</dd></div>
 <div><dt>Watch out</dt><dd>Values that people must choose from a fixed list, and tags that no key can remove.</dd></div>
+<div><dt>Use something else when</dt><dd><ul><li>People must choose from a fixed list: <a href="/patterns/checkbox">Checkbox</a></li><li>There is only one value: <a href="/patterns/textinput">Text input</a></li></ul></dd></div>
+<div><dt>Compared side by side</dt><dd><a href="/guides/checkboxes-or-a-tag-input">Checkboxes or a tag input?</a></dd></div>
+<div><dt>Make it work for everyone</dt><dd><ul><li>Name each remove button after its tag, such as &quot;Remove CSS&quot;. WCAG 2.2, Headings and Labels (2.4.6). The demo does this.</li><li>When a tag goes away, say so and put the focus back in the field. WCAG 2.2, Status Messages (4.1.3) and Focus Order (2.4.3). The demo does this.</li></ul></dd></div>
 <div><dt>Seen in</dt><dd>Gmail recipients, Stack Overflow question tags.</dd></div>
+<div><dt>Use it in a real product</dt><dd><a href="https://playground.wordpress.net/?url=/wp-admin/post-new.php" target="_blank" rel="noopener noreferrer">WordPress Playground<span class="k-sr"> (opens in a new tab)</span></a>. On a computer, close the welcome window, open Tags at the right, type a word and press Enter. Checked on 2026-12-24.</dd></div>
+<div><dt>A picture from a real product</dt><dd><figure class="k-shot"><a href="/pictures/taginput-wordpress.webp"><img src="/pictures/taginput-wordpress.webp" width="290" height="215" loading="lazy" decoding="async" alt="WordPress: A field with three tags, balcony, garden and spring. Each tag has a cross. The line below says: Separate with commas or the Enter key."><span class="k-sr"> Open the picture at full size</span></a><p data-k-lost hidden>The picture of WordPress did not load. You may be offline.</p>
+<figcaption><p><b>WordPress 7.2.</b> Each tag has its own cross. We added the three tags for this picture.</p><p class="k-small">We took this picture on 24 Dec 2026 and cropped it. <a href="https://playground.wordpress.net/?url=/wp-admin/post-new.php" target="_blank" rel="noopener noreferrer">Open WordPress<span class="k-sr"> (opens in a new tab)</span></a>. Licence of the code: <a href="https://github.com/WordPress/WordPress/blob/master/license.txt" target="_blank" rel="noopener noreferrer">GPL-2.0 or later<span class="k-sr"> (opens in a new tab)</span></a>. WordPress has no connection with kindofui.</p></figcaption></figure></dd></div>
+<div><dt>Source</dt><dd>Platform guide, <a href="https://github.com/material-components/material-components-android/blob/master/docs/components/Chip.md">Material Design, Chips</a>: “They enable user input and verify that input by converting text into chips.” It backs: “A text field that turns each entry into a small tag”. Quote found on 24 Dec 2026.</dd></div>
 <div><dt>Browser support</dt><dd>Works in all major browsers (Baseline Widely available). Browsers support every web feature that the site found in this code.</dd></div>
 </dl>
+<section class="k-keys" aria-labelledby="k-keys">
+<h2 class="k-h" id="k-keys">Keys, tested</h2>
+<dl>
+<div><dt><kbd>Enter</kbd> or <kbd>Comma</kbd></dt><dd>Adds the text in the field as a tag. (our rule)</dd></div>
+<div><dt><kbd>Backspace</kbd> in the empty field</dt><dd>Removes the last tag. (our rule)</dd></div>
+<div><dt><kbd>Enter</kbd> or <kbd>Space</kbd> on the cross of a tag</dt><dd>Removes the tag. The focus goes to the field. (our rule)</dd></div>
+</dl>
+<p>Real key presses in Chromium 158 on Windows, 25 December 2026. Not tested: other browsers and screen readers.</p>
+</section>
 <h2 class="k-h">Prompt for an AI assistant</h2>
 <div class="k-code"><div class="k-ch"><h3>Prompt</h3><button type="button" class="k-btn" data-k-copy aria-label="Copy Prompt">Copy</button></div><pre tabindex="0" role="region" aria-label="Prompt" class="k-wrap"><code>Build this UI pattern for my app: Tag input.
 
@@ -114,7 +222,14 @@ What it is: A text field that turns each entry into a small tag. People can see,
 Also called: token field, chips input
 Good for: Many short values: skills, recipients, labels.
 Watch out: Values that people must choose from a fixed list, and tags that no key can remove.
+Use something else when:
+- People must choose from a fixed list: Checkbox
+- There is only one value: Text input
+Make it work for everyone:
+- Name each remove button after its tag, such as &quot;Remove CSS&quot;. WCAG 2.2, Headings and Labels (2.4.6). The demo does this.
+- When a tag goes away, say so and put the focus back in the field. WCAG 2.2, Status Messages (4.1.3) and Focus Order (2.4.3). The demo does this.
 Seen in: Gmail recipients, Stack Overflow question tags
+Source: Platform guide, Material Design, &quot;Chips&quot;: &quot;They enable user input and verify that input by converting text into chips.&quot; It backs: &quot;A text field that turns each entry into a small tag&quot;. https://github.com/material-components/material-components-android/blob/master/docs/components/Chip.md (quote found on 24 Dec 2026)
 Browser support: Works in all major browsers (Baseline Widely available). Browsers support every web feature that the site found in this code.
 
 Requirements:
@@ -126,8 +241,24 @@ Requirements:
 6. Use realistic content instead of lorem ipsum. Do not add features that I did not ask for.
 7. Target browsers: use web features that are Baseline Widely available. If you use newer ones (see Browser support), add a fallback.
 
-Use the kindofui reference code below for the look and behaviour. Adapt it to my project. Do not paste it as is.</code></pre></div>
+Use the kindofui reference code below for the look and behaviour. Adapt it to my project. Do not paste it as is.
+
+Must do with the keyboard:
+- Enter or Comma: Adds the text in the field as a tag. (our rule)
+- Backspace in the empty field: Removes the last tag. (our rule)
+- Enter or Space on the cross of a tag: Removes the tag. The focus goes to the field. (our rule)
+Real key presses in Chromium 158 on Windows, 25 December 2026. Not tested: other browsers and screen readers.
+
+States to build. In each one, the first part must stay on the screen, and the second part is what the person can do next:
+- Empty: the field and its label. Next: type the first skill. Example text: &quot;No skills yet. Type one, then press Enter.&quot;
+- Loading: the field. Next: type a skill before the others are here.
+- Error: the new skill in the list. Next: try again. Example text: &quot;The new skill is not saved.&quot; Button: &quot;Try again&quot;.
+- Long text: every word of the skill, and its remove button. Next: read it, or remove it.
+- Offline: the new skill. It waits on this device. Next: add more, or try again. Example text: &quot;You are offline. The new skill waits here.&quot; Button: &quot;Try again&quot;.
+- No permission: the new skill, with a mark that it waits. Next: ask the admin. Example text: &quot;Only an admin can add new skills.&quot; Button: &quot;Ask Meera&quot;.</code></pre></div>
 <h2 class="k-h">Code</h2>
+<fieldset class="k-pick" id="k-pick" hidden><legend>Code for</legend><label><input type="radio" name="k-fw" value="HTML" checked><span>HTML</span></label><label><input type="radio" name="k-fw" value="React"><span>React</span></label><label><input type="radio" name="k-fw" value="Vue"><span>Vue</span></label></fieldset>
+<div data-k-fw="HTML">
 <div class="k-code"><div class="k-ch"><h3>HTML</h3><button type="button" class="k-btn" data-k-copy aria-label="Copy HTML">Copy</button></div><pre tabindex="0" role="region" aria-label="HTML"><code>&lt;div class=&quot;stage s-tagin&quot;&gt;
     &lt;label for=&quot;tg-in&quot;&gt;Skills&lt;/label&gt;
     &lt;div class=&quot;box&quot;&gt;&lt;ul&gt;&lt;/ul&gt;&lt;input id=&quot;tg-in&quot; placeholder=&quot;Add a skill&quot; autocomplete=&quot;off&quot; aria-describedby=&quot;tg-h&quot;&gt;&lt;/div&gt;
@@ -136,17 +267,19 @@ Use the kindofui reference code below for the look and behaviour. Adapt it to my
   &lt;/div&gt;</code></pre></div>
 <div class="k-code"><div class="k-ch"><h3>CSS</h3><button type="button" class="k-btn" data-k-copy aria-label="Copy CSS">Copy</button></div><pre tabindex="0" role="region" aria-label="CSS"><code>:root { --body: &quot;Figtree&quot;,system-ui,sans-serif; }
 /* fonts used (all on Google Fonts): Figtree */
+/* the tag styles of your page do not change this demo */
+.s-tagin :where(input, label, p, ul) { all: revert; }
 /* base styles the site gives every demo (scoped to this demo) */
 .s-tagin, .s-tagin *, .s-tagin *::before, .s-tagin *::after { box-sizing: border-box; }
-.s-tagin { position: relative; height: 290px; border-bottom: 1px solid transparent; overflow: hidden; font: 15px/1.55 system-ui, sans-serif; color: #1f2430; color-scheme: light; }
+.s-tagin { position: relative; height: 290px; border-bottom: 1px solid transparent; overflow: hidden auto; overflow-wrap: break-word; font: 15px/1.55 system-ui, sans-serif; color: #1f2430; color-scheme: light; }
 .s-tagin button { font: inherit; cursor: pointer; }
 .s-tagin { background: #fff; color: #1f2430; padding: 22px 20px; display: grid; gap: 7px; align-content: start; font-size: 13px; }
 .s-tagin label { font-weight: 600; }
 .s-tagin .box { display: flex; flex-wrap: wrap; gap: 6px; align-content: flex-start; min-height: 92px; max-height: 120px; overflow: auto; border: 1px solid #868e9c; border-radius: 8px; padding: 8px; cursor: text; }
 .s-tagin .box:focus-within { outline: 2px solid #3557e0; outline-offset: 1px; }
 .s-tagin ul { display: contents; list-style: none; margin: 0; padding: 0; }
-.s-tagin li { display: flex; align-items: center; max-width: 100%; height: 28px; padding-left: 9px; border-radius: 5px; background: #e8ecf3; }
-.s-tagin li span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.s-tagin li { display: flex; align-items: center; max-width: 100%; min-height: 28px; padding-left: 9px; border-radius: 5px; background: #e8ecf3; }
+.s-tagin li span { min-width: 0; overflow-wrap: anywhere; }
 .s-tagin li button { width: 26px; height: 28px; flex: none; border: 0; background: none; color: #475063; font: 16px/1 var(--body); cursor: pointer; }
 .s-tagin li button:hover { color: #1f2430; }
 .s-tagin li.dup { background: #fbdcb0; }
@@ -154,11 +287,19 @@ Use the kindofui reference code below for the look and behaviour. Adapt it to my
 .s-tagin p { margin: 0; }
 .s-tagin .h { color: #5b6475; font-size: 12px; }
 .s-tagin .st { min-height: 20px; }</code></pre></div>
-<div class="k-code"><div class="k-ch"><h3>JavaScript</h3><button type="button" class="k-btn" data-k-copy aria-label="Copy JavaScript">Copy</button></div><pre tabindex="0" role="region" aria-label="JavaScript"><code>(() =&gt; {
-  const $ = (s, r = document) =&gt; r.querySelector(s), $$ = (s, r = document) =&gt; [...r.querySelectorAll(s)];
+<div class="k-code"><div class="k-ch"><h3>JavaScript</h3><button type="button" class="k-btn" data-k-copy aria-label="Copy JavaScript">Copy</button></div><pre tabindex="0" role="region" aria-label="JavaScript"><code>document.querySelectorAll('.s-tagin:not([data-started])').forEach(demo =&gt; {
+  // An id can be on a page only one time. The second copy gets &quot;-copy2&quot; after each id, the third &quot;-copy3&quot;.
+  let copy = 1; while (document.querySelector(`.s-tagin[data-started=&quot;${copy}&quot;]`)) copy++;
+  demo.dataset.started = copy;
+  const end = copy &gt; 1 ? '-copy' + copy : '';
+  const own = id =&gt; id.endsWith(end) ? id : id + end;
+  demo.querySelectorAll('[id], [for], [aria-describedby]').forEach(el =&gt; {
+    for (const name of ['id', 'for', 'aria-describedby']) if (el.hasAttribute(name)) el.setAttribute(name, el.getAttribute(name).split(' ').map(own).join(' '));
+  });
+  const $ = (s, r = demo) =&gt; r.querySelector(s.replace(/#[\w-]+/g, own)), $$ = (s, r = demo) =&gt; [...r.querySelectorAll(s.replace(/#[\w-]+/g, own))];
 
   // tag input: Enter or comma adds, Backspace in an empty field removes the last one, a repeat is shown and not added
-  (() =&gt; { const s = $('.s-tagin'); if (!s) return; const ul = $('ul', s), inp = $('input', s), st = $('.st', s);
+  (() =&gt; { const s = demo; const ul = $('ul', s), inp = $('input', s), st = $('.st', s);
     const all = () =&gt; [...ul.children].map(l =&gt; l.firstChild.textContent);
     const add = t =&gt; { t = t.trim(); if (!t) return; const i = all().findIndex(x =&gt; x.toLowerCase() === t.toLowerCase());
       if (i &gt;= 0) { const l = ul.children[i]; l.classList.add('dup'); setTimeout(() =&gt; l.classList.remove('dup'), 900); st.textContent = all()[i] + ' is already there.'; return; }
@@ -169,25 +310,251 @@ Use the kindofui reference code below for the look and behaviour. Adapt it to my
     inp.addEventListener('input', () =&gt; { if (inp.value.includes(',')) { inp.value.split(',').forEach(add); inp.value = ''; } });
     $('.box', s).addEventListener('click', e =&gt; { if (!e.target.closest('li')) inp.focus(); });
   })();
+});</code></pre></div>
+<details class="k-more"><summary>Add the states</summary>
+<p>The code above is the normal version. Put this code after it to get the State menu and all its states.</p>
+<div class="k-add"><div class="k-ch"><h3>CSS for the states</h3><button type="button" class="k-btn" data-k-copy aria-label="Copy CSS for the states">Copy</button></div><pre tabindex="0" role="region" aria-label="CSS for the states"><code>/* ---------- State menu (outside the demo, in the colours of the page) and the parts that a state puts in a demo ---------- */
+.state-menu{display:flex;flex-wrap:wrap;gap:6px 16px;align-items:center;padding:10px 20px;border-bottom:1px solid var(--k-line,var(--line,#d5dae2));background:var(--k-surface,var(--surface,#fff));color:var(--k-muted,var(--muted,#596273));font:400 14px/1.5 system-ui,sans-serif;font-family:var(--body,Figtree,system-ui,sans-serif)}
+.state-menu[hidden]{display:none}
+.state-menu label{display:flex;gap:8px;align-items:center;font-weight:500;color:var(--k-fg,var(--fg,#151821))}
+.state-menu select{min-height:36px;padding:0 8px;border:1px solid var(--k-field,var(--field-line,#6f7888));border-radius:8px;background:var(--k-surface,var(--surface,#fff));color:inherit;font:inherit}
+.state-menu p{flex:1 1 300px;min-width:0;min-height:42px;margin:0;font:inherit}
+.state-menu b{font-weight:600;color:var(--k-fg,var(--fg,#151821))}
+.state-menu select:focus-visible{outline:2px solid var(--k-accent,var(--accent,#3557e0));outline-offset:2px}
+.state-off,.stage[data-state] :is(.bad,.fail){display:none!important}
+.state-box,.state-line{font:500 12.5px/1.45 system-ui,sans-serif;color:#1f2430;text-align:left}
+.state-box p,.state-line p{margin:0;outline-offset:2px}
+.state-box:not(tbody){display:grid;gap:8px;align-content:start;justify-items:start;width:100%;padding:10px}
+tbody.state-box p{padding-top:8px;white-space:normal}
+.state-line{position:sticky;bottom:0;left:0;flex:none;display:flex;flex-wrap:wrap;gap:4px 12px;align-items:center;justify-content:space-between;width:100%;padding:6px 10px;background:#fff}
+.state-line p{flex:1 1 120px}
+:is(.state-box,.state-line) button{flex:none;min-height:32px;padding:4px 11px;border:1px solid #868e9c;border-radius:7px;background:#fff;color:#1f2430;font:inherit;cursor:pointer}
+tbody.state-box button{margin:8px 0}
+:is(.state-box,.state-line) button[aria-disabled=&quot;true&quot;]{color:#5b6475;border-color:#d5dae2;cursor:default}
+.state-bones{height:auto}
+div.state-bones{display:flex;gap:12px;justify-content:space-between;width:100%;padding:5px 0}
+.state-bones i{display:block;height:10px;border-radius:4px;background:#e3e7ee;animation:state-wait 1.6s ease-in-out infinite}
+div.state-bones i:first-child{width:52%}div.state-bones i{width:18%}
+@keyframes state-wait{50%{opacity:.5}}
+@media (hover:hover){:is(.state-box,.state-line) button:not([aria-disabled]):hover{background:#f3f5f8}}
+@media (pointer:coarse){.state-menu select{min-height:44px;font-size:16px}:is(.state-box,.state-line) button{min-height:36px}}
+@media (prefers-reduced-motion:reduce){.state-bones i{animation:none}}
+.s-dnd .state-line,.s-set .state-line,.s-dash .state-line,.s-tagin&gt;.state-line{padding:0;background:none}
+.s-tagin:is([data-state=&quot;Error&quot;],[data-state=&quot;Offline&quot;],[data-state=&quot;No permission&quot;]) .h{display:none}
+.s-tagin .state-wait{padding-right:9px;background:none;outline:1px dashed #868e9c;outline-offset:-1px}
+.s-tagin[data-state=&quot;Long text&quot;] li{height:auto;min-height:28px}
+.s-tagin[data-state=&quot;Long text&quot;] li span{white-space:normal}</code></pre></div>
+<div class="k-add"><div class="k-ch"><h3>JavaScript for the states</h3><button type="button" class="k-btn" data-k-copy aria-label="Copy JavaScript for the states">Copy</button></div><pre tabindex="0" role="region" aria-label="JavaScript for the states"><code>(() =&gt; {
+/* stateMenu puts a State menu under a demo. A card has one row for each state:
+   [what must stay, what the person can do, text on the screen, its button, more]
+   area: the part that the data fills. bone: one grey row, times: how many. at: the box that gets the line when the data stays.
+   more: type = words for an empty field, long = longer texts, run = extra steps that return their undo, after = the answer to a request,
+   act = what the button does, end = what happens when the load is done. */
+function stateMenu(st, card) {
+  const make = (tag, name, html) =&gt; { const x = document.createElement(tag); x.className = name; x.innerHTML = html; return x; };
+  const safe = s =&gt; s.replace(/[&amp;&lt;&gt;]/g, c =&gt; ({ '&amp;': '&amp;amp;', '&lt;': '&amp;lt;', '&gt;': '&amp;gt;' }[c])), names = Object.keys(card).filter(k =&gt; /^[A-Z]/.test(k));
+  const bar = make('div', 'state-menu', `&lt;label&gt;State&lt;select&gt;${['Normal', ...names].map(n =&gt; `&lt;option&gt;${n}&lt;/option&gt;`).join('')}&lt;/select&gt;&lt;/label&gt;&lt;p role=&quot;status&quot;&gt;&lt;/p&gt;`);
+  const sel = bar.querySelector('select'), line = bar.querySelector('p'); let undo = [], timer = 0, btn = null;
+  const put = (f, v) =&gt; { f.value = v; f.dispatchEvent(new Event('input', { bubbles: true })); };
+  /* longer words in place of the short ones, also after the demo draws its rows again */
+  const swap = map =&gt; { const w = document.createTreeWalker(st, NodeFilter.SHOW_TEXT); let n; while ((n = w.nextNode())) { const t = n.nodeValue.trim(); if (Object.hasOwn(map, t)) n.nodeValue = n.nodeValue.replace(t, () =&gt; map[t]); } };
+  /* a state can make the demo longer than its frame: with nothing to focus in it, the frame itself takes the focus, so the arrow keys scroll it */
+  let own = false; const reach = () =&gt; { const need = st.scrollHeight &gt; st.clientHeight + 1 &amp;&amp; ![...st.querySelectorAll('a[href],button,input,select,textarea,[tabindex=&quot;0&quot;]')].some(x =&gt; x.checkVisibility()); if (need === own) return; own = need;
+    if (need) { st.tabIndex = 0; st.setAttribute('role', 'group'); st.setAttribute('aria-label', 'Demo'); } else ['tabindex', 'role', 'aria-label'].forEach(a =&gt; st.removeAttribute(a)); };
+  /* done is true when the person or the load ended the state, and false when the menu did */
+  function show(name, done) {
+    const kept = st.contains(document.activeElement); clearTimeout(timer); btn = null; undo.splice(0).reverse().forEach(f =&gt; f(done)); st.dataset.state = sel.value = name; queueMicrotask(reach);
+    if (name === 'Normal') { line.textContent = (card.note || '') + (done ? 'Done. The demo is back to Normal.' : 'Pick a state to see what the demo does then.'); if (done &amp;&amp; kept &amp;&amp; !st.contains(document.activeElement)) { st.tabIndex = -1; st.focus({ preventScroll: true }); } return; }
+    const [stay, next, text = '', act, more] = card[name], o = { ...card, ...more }, keep = /^(Partial|Long|Offline)/.test(name) &amp;&amp; !(more &amp;&amp; more.area), wait = /^(Loading|Slow)/.test(name);
+    line.innerHTML = `&lt;b&gt;Must stay:&lt;/b&gt; ${stay}. &lt;b&gt;The person can:&lt;/b&gt; ${next}.`;
+    const f = o.type &amp;&amp; st.querySelector(o.type[0]);
+    if (f &amp;&amp; (!f.value.trim() || (name === 'Empty' &amp;&amp; f.value === f.defaultValue))) { const was = f.value, v = o.type[1]; put(f, v); undo.push(end =&gt; { if (!end &amp;&amp; f.value === v) put(f, was); }); }
+    if (o.run) undo.push(o.run(st) || (() =&gt; {}));
+    if (o.long &amp;&amp; name === 'Long text') { swap(o.long); const seen = new MutationObserver(() =&gt; swap(o.long)); seen.observe(st, { childList: true, subtree: true }); undo.push(() =&gt; { seen.disconnect(); swap(Object.fromEntries(Object.entries(o.long).map(x =&gt; x.reverse()))); }); }
+    const off = keep || !o.area ? [] : [...st.querySelectorAll(o.area)], last = off[off.length - 1], table = last &amp;&amp; last.tagName === 'TBODY';
+    off.forEach(x =&gt; x.classList.add('state-off')); undo.push(() =&gt; off.forEach(x =&gt; x.classList.remove('state-off')));
+    const say = text &amp;&amp; `&lt;p&gt;${text.replace('{words}', () =&gt; safe(f.value.trim()))}&lt;/p&gt;${act ? `&lt;button type=&quot;button&quot;&gt;${act}&lt;/button&gt;` : ''}`, bones = wait &amp;&amp; last &amp;&amp; o.bone ? `&lt;${table ? 'tr' : 'div'} class=&quot;state-bones&quot; aria-hidden=&quot;true&quot;&gt;${o.bone}&lt;/${table ? 'tr' : 'div'}&gt;`.repeat(o.times - (text ? 1 : 0)) : '';
+    if (say || bones) { const box = make(table ? 'tbody' : 'div', last ? 'state-box' : 'state-line', bones + (table &amp;&amp; say ? `&lt;tr&gt;&lt;td colspan=&quot;9&quot;&gt;${say}&lt;/td&gt;&lt;/tr&gt;` : say)); if (last) last.after(box); else (o.at ? st.querySelector(o.at) : st).append(box); undo.push(() =&gt; box.remove());
+      if ((btn = box.querySelector('button'))) btn.addEventListener('click', () =&gt; { if (btn.ariaDisabled) return; clearTimeout(timer); btn.ariaDisabled = 'true'; btn.textContent = 'One moment';
+        timer = setTimeout(() =&gt; { if (!o.after) { show('Normal', true); if (o.act) o.act(st); return; }
+          const p = box.querySelector('p'), had = document.activeElement === btn; btn.remove(); btn = null; p.textContent = line.textContent = o.after; p.tabIndex = -1; if (had) p.focus({ preventScroll: true }); }, 900); }); }
+    if (name === 'Loading') timer = setTimeout(() =&gt; { show('Normal', true); if (o.end) o.end(st); }, 4000);
+  }
+  sel.addEventListener('change', () =&gt; show(sel.value));
+  st.addEventListener('input', e =&gt; { if (e.isTrusted &amp;&amp; sel.value === 'Empty') show('Normal', true); });
+  /* card.send: a message cannot leave while a state is on, so the send key does what the button of the state does */
+  st.addEventListener('submit', e =&gt; { if (card.send &amp;&amp; !/^(Normal|Empty|Long text)$/.test(sel.value)) { e.preventDefault(); e.stopImmediatePropagation(); if (btn) btn.click(); } }, true);
+  st.after(bar); show('Normal');
+  return on =&gt; { show('Normal'); if (!on) delete st.dataset.state; };
+}
+const stWord = st =&gt; ['Prototyping', 'Copywriting', 'Sketching', 'Data tables'].find(w =&gt; ![...st.querySelectorAll('li span')].some(x =&gt; x.textContent === w)) || 'Typography';
+const stTag = () =&gt; st =&gt; { const li = document.createElement('li'); li.className = 'state-wait'; li.innerHTML = `&lt;span&gt;${stWord(st)}&lt;/span&gt;`; st.querySelector('ul').append(li); return () =&gt; li.remove(); };
+const states = {
+  area: 'ul', times: 2, bone: '&lt;i&gt;&lt;/i&gt;&lt;i&gt;&lt;/i&gt;', act: st =&gt; { const f = st.querySelector('input'); f.value = stWord(st) + ','; f.dispatchEvent(new Event('input')); },
+  Empty: ['the field and its label', 'type the first skill', 'No skills yet. Type one, then press Enter.'],
+  Loading: ['the field', 'type a skill before the others are here'],
+  Error: ['the new skill in the list', 'try again', 'The new skill is not saved.', 'Try again', { area: '', run: stTag() }],
+  'Long text': ['every word of the skill, and its remove button', 'read it, or remove it', '', '', { long: { 'User research': 'User research with people who use a screen reader on a phone' } }],
+  Offline: ['the new skill. It waits on this device', 'add more, or try again', 'You are offline. The new skill waits here.', 'Try again', { run: stTag() }],
+  'No permission': ['the new skill, with a mark that it waits', 'ask the admin', 'Only an admin can add new skills.', 'Ask Meera', { area: '', run: stTag(), after: 'Meera has your request.' }]
+};
+stateMenu(document.querySelector('.s-tagin'), states);
 })();</code></pre></div>
+</details>
+</div>
+<div data-k-fw="React" hidden>
+<div class="k-code"><div class="k-ch"><h3>Install</h3><button type="button" class="k-btn" data-k-copy aria-label="Copy Install">Copy</button></div><pre tabindex="0" role="region" aria-label="Install" class="k-wrap"><code>npx shadcn add https://kindofui.vercel.app/r/react-taginput.json</code></pre></div>
+<p>Run the command in the folder of your project. It adds two files to src/kindofui/react: taginput.tsx and taginput.css.</p>
+<div class="k-code"><div class="k-ch"><h3>Example</h3><button type="button" class="k-btn" data-k-copy aria-label="Copy Example">Copy</button></div><pre tabindex="0" role="region" aria-label="Example"><code>import { useState } from 'react';
+import { TagInput } from './kindofui/react/taginput';
+
+export default function App() {
+  const [skills, setSkills] = useState(['Figma', 'User research', 'CSS']);
+
+  return (
+    &lt;TagInput label=&quot;Skills&quot; placeholder=&quot;Add a skill&quot; value={skills} onValueChange={setSkills}
+      hint=&quot;Press Enter or comma to add. Press Backspace to remove the last one.&quot; /&gt;
+  );
+}</code></pre></div>
+<div class="k-code"><div class="k-ch"><h3>taginput.tsx</h3><button type="button" class="k-btn" data-k-copy aria-label="Copy taginput.tsx">Copy</button></div><pre tabindex="0" role="region" aria-label="taginput.tsx"><code>// Tag input, from kindofui: https://kindofui.vercel.app/patterns/taginput
+// SPDX-License-Identifier: MIT-0
+'use client';
+import { useEffect, useId, useRef, useState } from 'react';
+import type { ComponentProps, KeyboardEvent, ReactNode } from 'react';
+import './taginput.css';
+
+/** The other attributes of an &lt;input&gt; work here too: name, placeholder. */
+export type TagInputProps = Omit&lt;ComponentProps&lt;'input'&gt;, 'value' | 'defaultValue' | 'onChange' | 'ref'&gt; &amp; {
+  label: ReactNode;
+  /** Leave it out, and the component keeps the tags itself. */
+  value?: readonly string[];
+  defaultValue?: readonly string[];
+  onValueChange?: (tags: string[]) =&gt; void;
+  hint?: ReactNode;
+};
+
+/** Enter or a comma adds a tag. Backspace in the empty field removes the last one. */
+export function TagInput({ label, value, defaultValue = [], onValueChange, hint, id, className = '', ...rest }: TagInputProps) {
+  const own = useId();
+  const field = id ?? own;
+  const [kept, setKept] = useState(defaultValue);
+  const [text, setText] = useState('');
+  const [message, setMessage] = useState('');
+  const [twice, setTwice] = useState('');
+  const input = useRef&lt;HTMLInputElement&gt;(null);
+  const tags = value ?? kept;
+
+  // A tag that is already there shows for a moment.
+  useEffect(() =&gt; {
+    if (!twice) return;
+    const timer = setTimeout(() =&gt; setTwice(''), 900);
+    return () =&gt; clearTimeout(timer);
+  }, [twice]);
+
+  const set = (next: string[]) =&gt; {
+    if (value === undefined) setKept(next);
+    onValueChange?.(next);
+  };
+  const add = (words: string[]) =&gt; {
+    const next = [...tags];
+    for (const word of words.map(w =&gt; w.trim()).filter(Boolean)) {
+      const there = next.find(t =&gt; t.toLowerCase() === word.toLowerCase());
+      if (there) { setTwice(there); setMessage(`${there} is already there.`); }
+      else { next.push(word); setMessage(`${word} added.`); }
+    }
+    if (next.length &gt; tags.length) set(next);
+  };
+  const remove = (tag: string) =&gt; { set(tags.filter(t =&gt; t !== tag)); setMessage(`${tag} removed.`); };
+
+  const onKeyDown = (e: KeyboardEvent&lt;HTMLInputElement&gt;) =&gt; {
+    rest.onKeyDown?.(e);
+    if (e.nativeEvent.isComposing) return;
+    const last = tags.at(-1);
+    if (e.key === 'Enter') { e.preventDefault(); add([text]); setText(''); }
+    else if (e.key === 'Backspace' &amp;&amp; !text &amp;&amp; last) remove(last);
+  };
+  const write = (next: string) =&gt; {
+    if (next.includes(',')) { add(next.split(',')); setText(''); } else setText(next);
+  };
+
+  return (
+    &lt;div className={`kui-taginput ${className}`.trim()}&gt;
+      &lt;label htmlFor={field}&gt;{label}&lt;/label&gt;
+      &lt;div className=&quot;box&quot; onClick={e =&gt; { if (e.target === e.currentTarget) input.current?.focus(); }}&gt;
+        &lt;ul&gt;
+          {tags.map(t =&gt; (
+            &lt;li key={t} className={t === twice ? 'dup' : undefined}&gt;
+              &lt;span&gt;{t}&lt;/span&gt;
+              &lt;button type=&quot;button&quot; aria-label={`Remove ${t}`} onClick={() =&gt; { remove(t); input.current?.focus(); }}&gt;×&lt;/button&gt;
+            &lt;/li&gt;
+          ))}
+        &lt;/ul&gt;
+        &lt;input {...rest} ref={input} id={field} value={text} autoComplete=&quot;off&quot; aria-describedby={hint ? `${field}-h` : undefined} onChange={e =&gt; write(e.target.value)} onKeyDown={onKeyDown} /&gt;
+      &lt;/div&gt;
+      {hint &amp;&amp; &lt;p className=&quot;h&quot; id={`${field}-h`}&gt;{hint}&lt;/p&gt;}
+      &lt;p className=&quot;st&quot; role=&quot;status&quot;&gt;{message}&lt;/p&gt;
+    &lt;/div&gt;
+  );
+}</code></pre></div>
+<div class="k-code"><div class="k-ch"><h3>taginput.css</h3><button type="button" class="k-btn" data-k-copy aria-label="Copy taginput.css">Copy</button></div><pre tabindex="0" role="region" aria-label="taginput.css"><code>/* Tag input, from kindofui: https://kindofui.vercel.app/patterns/taginput
+   SPDX-License-Identifier: MIT-0 */
+.kui-taginput { --body: &quot;Figtree&quot;,system-ui,sans-serif; position: relative; overflow-wrap: break-word; font: 15px/1.55 system-ui, sans-serif; color-scheme: light; color: #1f2430; display: grid; gap: 7px; align-content: start; font-size: 13px; }
+/* fonts used (all on Google Fonts): Figtree */
+.kui-taginput, .kui-taginput *, .kui-taginput *::before, .kui-taginput *::after { box-sizing: border-box; }
+.kui-taginput button { font: inherit; cursor: pointer; }
+.kui-taginput label { font-weight: 600; }
+.kui-taginput .box { display: flex; flex-wrap: wrap; gap: 6px; align-content: flex-start; min-height: 92px; max-height: 120px; overflow: auto; border: 1px solid #868e9c; border-radius: 8px; padding: 8px; cursor: text; }
+.kui-taginput .box:focus-within { outline: 2px solid #3557e0; outline-offset: 1px; }
+.kui-taginput ul { display: contents; list-style: none; margin: 0; padding: 0; }
+.kui-taginput li { display: flex; align-items: center; max-width: 100%; min-height: 28px; padding-left: 9px; border-radius: 5px; background: #e8ecf3; }
+.kui-taginput li span { min-width: 0; overflow-wrap: anywhere; }
+.kui-taginput li button { width: 26px; height: 28px; flex: none; border: 0; background: none; color: #475063; font: 16px/1 var(--body); cursor: pointer; }
+.kui-taginput li button:hover { color: #1f2430; }
+.kui-taginput li.dup { background: #fbdcb0; }
+.kui-taginput input { flex: 1; min-width: 90px; height: 28px; border: 0; outline: 0; background: none; font: 13px var(--body); color: #1f2430; }
+.kui-taginput p { margin: 0; }
+.kui-taginput .h { color: #5b6475; font-size: 12px; }
+.kui-taginput .st { min-height: 20px; }</code></pre></div>
+<p>This is a React 19 component with TypeScript types. It uses only React and plain CSS. The files are yours, so you can change them.</p>
+</div>
+<div data-k-fw="Vue" hidden>
+<div class="k-code"><div class="k-ch"><h3>Install</h3><button type="button" class="k-btn" data-k-copy aria-label="Copy Install">Copy</button></div><pre tabindex="0" role="region" aria-label="Install" class="k-wrap"><code>npx shadcn add https://kindofui.vercel.app/r/taginput.json</code></pre></div>
+<p>Run the command in the folder of your project. It adds one file: <code>src/kindofui/taginput.js</code>. <a href="/parts/taginput.js" download>Or download the file.</a></p>
+<div class="k-code"><div class="k-ch"><h3>Use in Vue</h3><button type="button" class="k-btn" data-k-copy aria-label="Copy Use in Vue">Copy</button></div><pre tabindex="0" role="region" aria-label="Use in Vue" class="k-wrap"><code>&lt;script setup&gt;
+import './kindofui/taginput.js';
+&lt;/script&gt;
+
+&lt;template&gt;
+  &lt;component is=&quot;kui-taginput&quot; /&gt;
+&lt;/template&gt;</code></pre></div>
+<p>This is a custom element: one file that makes a new HTML tag. The text and data are fixed until you edit the file. The CSS of your page does not style the parts inside it. A value that a person enters does not go out with your form.</p>
+</div>
 <h2 class="k-h">More in Components and UX patterns</h2>
 <ul class="k-links">
-<li><a href="/patterns/wheelpick">Wheel picker</a><span>Columns of values turn like wheels. The value in the middle is the choice. It works well by touch for lists in a known order, such as hours.</span></li>
-<li><a href="/patterns/tour">Product tour</a><span>A short set of tips points at real parts of the screen, one after the other. Each tip shows how many are left. People can always skip.</span></li>
-<li><a href="/patterns/scrim">Backdrop (scrim)</a><span>A layer between the page and an open dialog. It makes the page darker or blurs it, so the eye goes to the dialog. A click on it usually closes the dialog.</span></li>
-<li><a href="/patterns/bubblemenu">Selection toolbar</a><span>A small toolbar appears next to the text that a person selects. The tools are close to the work and leave when the selection ends.</span></li>
-<li><a href="/patterns/caret">Text cursor (caret)</a><span>The thin line that blinks in a text field. It shows where the next letter goes. It is different from the mouse pointer.</span></li>
+<li><a href="/patterns/badge">Badge</a><span>A small label that adds one fact to something else: a status or a number. The word says what the status is, so color is only extra help.</span></li>
+<li><a href="/patterns/avatar">Avatar</a><span>A small picture that stands for a person. It always has something to show: the picture, then the initials, then an icon.</span></li>
+<li><a href="/patterns/list">List and divider</a><span>A list shows items of one kind, one below the other. The part that people look for, here the time, stands in the same place in each row.</span></li>
+<li><a href="/patterns/image">Image</a><span>A picture in the page. Its alt text says what people need to know from it, for people who cannot see it.</span></li>
+<li><a href="/patterns/treeview">Tree view</a><span>A list with levels, such as files in folders. People open a branch to see what is inside it.</span></li>
 </ul>
 </main>
 <footer class="k-foot"><a href="/#taginput">See this pattern in the full library</a></footer>
 <div id="k-say" role="status" style="position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)"></div>
 </div>
 <script>
-(() => {
-  const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
+document.querySelectorAll('.s-tagin:not([data-started])').forEach(demo => {
+  // An id can be on a page only one time. The second copy gets "-copy2" after each id, the third "-copy3".
+  let copy = 1; while (document.querySelector(`.s-tagin[data-started="${copy}"]`)) copy++;
+  demo.dataset.started = copy;
+  const end = copy > 1 ? '-copy' + copy : '';
+  const own = id => id.endsWith(end) ? id : id + end;
+  demo.querySelectorAll('[id], [for], [aria-describedby]').forEach(el => {
+    for (const name of ['id', 'for', 'aria-describedby']) if (el.hasAttribute(name)) el.setAttribute(name, el.getAttribute(name).split(' ').map(own).join(' '));
+  });
+  const $ = (s, r = demo) => r.querySelector(s.replace(/#[\w-]+/g, own)), $$ = (s, r = demo) => [...r.querySelectorAll(s.replace(/#[\w-]+/g, own))];
 
   // tag input: Enter or comma adds, Backspace in an empty field removes the last one, a repeat is shown and not added
-  (() => { const s = $('.s-tagin'); if (!s) return; const ul = $('ul', s), inp = $('input', s), st = $('.st', s);
+  (() => { const s = demo; const ul = $('ul', s), inp = $('input', s), st = $('.st', s);
     const all = () => [...ul.children].map(l => l.firstChild.textContent);
     const add = t => { t = t.trim(); if (!t) return; const i = all().findIndex(x => x.toLowerCase() === t.toLowerCase());
       if (i >= 0) { const l = ul.children[i]; l.classList.add('dup'); setTimeout(() => l.classList.remove('dup'), 900); st.textContent = all()[i] + ' is already there.'; return; }
@@ -198,18 +565,128 @@ Use the kindofui reference code below for the look and behaviour. Adapt it to my
     inp.addEventListener('input', () => { if (inp.value.includes(',')) { inp.value.split(',').forEach(add); inp.value = ''; } });
     $('.box', s).addEventListener('click', e => { if (!e.target.closest('li')) inp.focus(); });
   })();
+});
+</script>
+<script>
+(() => {
+/* stateMenu puts a State menu under a demo. A card has one row for each state:
+   [what must stay, what the person can do, text on the screen, its button, more]
+   area: the part that the data fills. bone: one grey row, times: how many. at: the box that gets the line when the data stays.
+   more: type = words for an empty field, long = longer texts, run = extra steps that return their undo, after = the answer to a request,
+   act = what the button does, end = what happens when the load is done. */
+function stateMenu(st, card) {
+  const make = (tag, name, html) => { const x = document.createElement(tag); x.className = name; x.innerHTML = html; return x; };
+  const safe = s => s.replace(/[&<>]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;' }[c])), names = Object.keys(card).filter(k => /^[A-Z]/.test(k));
+  const bar = make('div', 'state-menu', `<label>State<select>${['Normal', ...names].map(n => `<option>${n}</option>`).join('')}</select></label><p role="status"></p>`);
+  const sel = bar.querySelector('select'), line = bar.querySelector('p'); let undo = [], timer = 0, btn = null;
+  const put = (f, v) => { f.value = v; f.dispatchEvent(new Event('input', { bubbles: true })); };
+  /* longer words in place of the short ones, also after the demo draws its rows again */
+  const swap = map => { const w = document.createTreeWalker(st, NodeFilter.SHOW_TEXT); let n; while ((n = w.nextNode())) { const t = n.nodeValue.trim(); if (Object.hasOwn(map, t)) n.nodeValue = n.nodeValue.replace(t, () => map[t]); } };
+  /* a state can make the demo longer than its frame: with nothing to focus in it, the frame itself takes the focus, so the arrow keys scroll it */
+  let own = false; const reach = () => { const need = st.scrollHeight > st.clientHeight + 1 && ![...st.querySelectorAll('a[href],button,input,select,textarea,[tabindex="0"]')].some(x => x.checkVisibility()); if (need === own) return; own = need;
+    if (need) { st.tabIndex = 0; st.setAttribute('role', 'group'); st.setAttribute('aria-label', 'Demo'); } else ['tabindex', 'role', 'aria-label'].forEach(a => st.removeAttribute(a)); };
+  /* done is true when the person or the load ended the state, and false when the menu did */
+  function show(name, done) {
+    const kept = st.contains(document.activeElement); clearTimeout(timer); btn = null; undo.splice(0).reverse().forEach(f => f(done)); st.dataset.state = sel.value = name; queueMicrotask(reach);
+    if (name === 'Normal') { line.textContent = (card.note || '') + (done ? 'Done. The demo is back to Normal.' : 'Pick a state to see what the demo does then.'); if (done && kept && !st.contains(document.activeElement)) { st.tabIndex = -1; st.focus({ preventScroll: true }); } return; }
+    const [stay, next, text = '', act, more] = card[name], o = { ...card, ...more }, keep = /^(Partial|Long|Offline)/.test(name) && !(more && more.area), wait = /^(Loading|Slow)/.test(name);
+    line.innerHTML = `<b>Must stay:</b> ${stay}. <b>The person can:</b> ${next}.`;
+    const f = o.type && st.querySelector(o.type[0]);
+    if (f && (!f.value.trim() || (name === 'Empty' && f.value === f.defaultValue))) { const was = f.value, v = o.type[1]; put(f, v); undo.push(end => { if (!end && f.value === v) put(f, was); }); }
+    if (o.run) undo.push(o.run(st) || (() => {}));
+    if (o.long && name === 'Long text') { swap(o.long); const seen = new MutationObserver(() => swap(o.long)); seen.observe(st, { childList: true, subtree: true }); undo.push(() => { seen.disconnect(); swap(Object.fromEntries(Object.entries(o.long).map(x => x.reverse()))); }); }
+    const off = keep || !o.area ? [] : [...st.querySelectorAll(o.area)], last = off[off.length - 1], table = last && last.tagName === 'TBODY';
+    off.forEach(x => x.classList.add('state-off')); undo.push(() => off.forEach(x => x.classList.remove('state-off')));
+    const say = text && `<p>${text.replace('{words}', () => safe(f.value.trim()))}</p>${act ? `<button type="button">${act}</button>` : ''}`, bones = wait && last && o.bone ? `<${table ? 'tr' : 'div'} class="state-bones" aria-hidden="true">${o.bone}</${table ? 'tr' : 'div'}>`.repeat(o.times - (text ? 1 : 0)) : '';
+    if (say || bones) { const box = make(table ? 'tbody' : 'div', last ? 'state-box' : 'state-line', bones + (table && say ? `<tr><td colspan="9">${say}</td></tr>` : say)); if (last) last.after(box); else (o.at ? st.querySelector(o.at) : st).append(box); undo.push(() => box.remove());
+      if ((btn = box.querySelector('button'))) btn.addEventListener('click', () => { if (btn.ariaDisabled) return; clearTimeout(timer); btn.ariaDisabled = 'true'; btn.textContent = 'One moment';
+        timer = setTimeout(() => { if (!o.after) { show('Normal', true); if (o.act) o.act(st); return; }
+          const p = box.querySelector('p'), had = document.activeElement === btn; btn.remove(); btn = null; p.textContent = line.textContent = o.after; p.tabIndex = -1; if (had) p.focus({ preventScroll: true }); }, 900); }); }
+    if (name === 'Loading') timer = setTimeout(() => { show('Normal', true); if (o.end) o.end(st); }, 4000);
+  }
+  sel.addEventListener('change', () => show(sel.value));
+  st.addEventListener('input', e => { if (e.isTrusted && sel.value === 'Empty') show('Normal', true); });
+  /* card.send: a message cannot leave while a state is on, so the send key does what the button of the state does */
+  st.addEventListener('submit', e => { if (card.send && !/^(Normal|Empty|Long text)$/.test(sel.value)) { e.preventDefault(); e.stopImmediatePropagation(); if (btn) btn.click(); } }, true);
+  st.after(bar); show('Normal');
+  return on => { show('Normal'); if (!on) delete st.dataset.state; };
+}
+const stWord = st => ['Prototyping', 'Copywriting', 'Sketching', 'Data tables'].find(w => ![...st.querySelectorAll('li span')].some(x => x.textContent === w)) || 'Typography';
+const stTag = () => st => { const li = document.createElement('li'); li.className = 'state-wait'; li.innerHTML = `<span>${stWord(st)}</span>`; st.querySelector('ul').append(li); return () => li.remove(); };
+const states = {
+  area: 'ul', times: 2, bone: '<i></i><i></i>', act: st => { const f = st.querySelector('input'); f.value = stWord(st) + ','; f.dispatchEvent(new Event('input')); },
+  Empty: ['the field and its label', 'type the first skill', 'No skills yet. Type one, then press Enter.'],
+  Loading: ['the field', 'type a skill before the others are here'],
+  Error: ['the new skill in the list', 'try again', 'The new skill is not saved.', 'Try again', { area: '', run: stTag() }],
+  'Long text': ['every word of the skill, and its remove button', 'read it, or remove it', '', '', { long: { 'User research': 'User research with people who use a screen reader on a phone' } }],
+  Offline: ['the new skill. It waits on this device', 'add more, or try again', 'You are offline. The new skill waits here.', 'Try again', { run: stTag() }],
+  'No permission': ['the new skill, with a mark that it waits', 'ask the admin', 'Only an admin can add new skills.', 'Ask Meera', { area: '', run: stTag(), after: 'Meera has your request.' }]
+};
+stateMenu(document.querySelector('.s-tagin'), states);
+})();
+</script>
+<script>
+(() => {
+/* ---------- Break it, the button: only the open card and the pattern page have it. The first press loads the tool (src/break/break-it.js) ---------- */
+/* stands under the demo, in one bar with the State menu. code() gives the html, css and js that visitors copy. Returns a switch: true puts the bar in, false takes it out */
+function breakBar(stage, id, code) {
+  if (/^(kinetic|genz)$/.test(id)) return () => {};   /* a moving band of words and a collage: nothing to press, and their words run over the edges on purpose */
+  const root = document.createElement('div'); root.className = 'brk'; root.innerHTML = '<div class="brk-bar"><button type="button" class="brk-open" aria-expanded="false">Break it</button></div><p class="brk-say" role="status">Put this demo under stress. The result is measured here, in your browser.</p>';
+  const open = root.querySelector('button'), line = root.querySelector('p'); let tool = null, menu = null;
+  const load = () => window.kuiBreakIt ? 0 : new Promise((ok, no) => { const s = document.createElement('script'); s.src = '/patterns/break-it.js'; s.onload = ok; s.onerror = () => { s.remove(); no(); }; document.head.append(s); });
+  open.addEventListener('click', async () => { if (!tool) { try { await load(); } catch (_) { root.classList.remove('brk-two'); line.textContent = 'This tool did not load. Check the network, then press the button again.'; return; } root.classList.toggle('brk-two', !!menu); tool = tool || window.kuiBreakIt(stage, id, code, root); } tool(open.ariaExpanded !== 'true'); });
+  return on => { if (!on) { if (tool) tool(false); if (menu) stage.after(menu); root.remove(); return; }
+    menu = stage.parentNode.querySelector('.state-menu'); stage.after(root); if (!menu) return; root.prepend(menu); root.classList.add('brk-two');
+    /* "Long text" is in this bar, where it works together with the other stresses. The State menu keeps it in the code and in the prompt */
+    const o = [...menu.querySelectorAll('option')].find(x => x.textContent === 'Long text'); if (o) o.remove(); };
+}
+const st = document.querySelector('.k-demo .stage'), c = n => { const p = document.querySelector('[data-k-fw="HTML"] pre[aria-label="' + n + '"]'); return p ? p.textContent : ''; };
+breakBar(st, 'taginput', () => ({ html: c('HTML'), css: c('CSS'), js: c('JavaScript') }))(true);
+/* ---------- A demo that scrolls and holds nothing to focus: its frame takes the focus, so the arrow keys scroll it in every browser ---------- */
+/* Also on the pattern pages. Only while it scrolls. Copied code does not have it. A card is measured when it comes near the screen, not when the page loads */
+function rollKeys(stages) {
+  const FOC = 'a[href],button,input,select,textarea,summary,[tabindex],[contenteditable=true]', mine = new WeakMap();
+  const rolls = e => { const h = e.scrollHeight > e.clientHeight + 1, w = e.scrollWidth > e.clientWidth + 1; if ((!h && !w) || !e.clientWidth) return false; const c = e.ownerDocument.defaultView.getComputedStyle(e); return (h && /auto|scroll/.test(c.overflowY)) || (w && /auto|scroll/.test(c.overflowX)); };
+  const holds = e => [...e.querySelectorAll(FOC)].some(x => !mine.has(x) && x.tabIndex >= 0 && !x.disabled && x.checkVisibility({ visibilityProperty: true }));
+  function check(st) {
+    /* the keys of a list box or a menu come from its own control */
+    const all = [st, ...st.querySelectorAll('*')], on = all.filter(e => rolls(e) && (mine.has(e) || !e.matches('[tabindex="0"],input,select,textarea,[role=listbox],[role=menu]')) && !e.closest('[aria-hidden=true],[inert]') && !holds(e));
+    for (const e of all) {
+      if (on.includes(e)) { const add = mine.get(e) || {}; mine.set(e, add);
+        if (!e.hasAttribute('role') && /^(DIV|SPAN|PRE|FIGURE)$/.test(e.tagName)) add.role = 'group';
+        if (!e.hasAttribute('aria-label') && !e.hasAttribute('aria-labelledby')) add['aria-label'] = e === st ? 'Demo, scrolls' : 'Part of the demo, scrolls';
+        Object.assign(add, { tabindex: '0', 'data-roll': '' }); for (const k in add) if (e.getAttribute(k) !== add[k]) e.setAttribute(k, add[k]);
+      } else if (mine.has(e) && e !== e.ownerDocument.activeElement) { for (const k in mine.get(e)) e.removeAttribute(k); mine.delete(e); }
+    }
+  }
+  const wait = new Set(), soon = st => { if (!st || wait.has(st)) return; wait.add(st); setTimeout(() => { wait.delete(st); check(st); }, 300); };
+  const size = new ResizeObserver(es => es.forEach(x => soon(x.target)));
+  const words = new MutationObserver(ms => ms.forEach(m => soon((m.target.closest ? m.target : m.target.parentElement).closest('.stage'))));
+  const near = new IntersectionObserver(es => es.forEach(x => { if (!x.isIntersecting) return; near.unobserve(x.target); check(x.target); size.observe(x.target); words.observe(x.target, { childList: true, subtree: true, attributes: true, attributeFilter: ['hidden', 'data-state'] }); }), { rootMargin: '200px 0px' });
+  stages.forEach(st => near.observe(st));
+  return check;
+}
+window.kuiRolls = rollKeys([st]);
 })();
 </script>
 <script>
 (() => {
   const say = document.getElementById('k-say');
   document.querySelectorAll('[data-k-copy]').forEach(b => b.addEventListener('click', async () => {
-    const pre = b.closest('.k-code').querySelector('pre'); let ok = true;
+    const pre = b.closest('.k-code,.k-add').querySelector('pre'); let ok = true;
     try { await navigator.clipboard.writeText(pre.textContent); } catch (_) { ok = false; const r = document.createRange(); r.selectNodeContents(pre); const s = getSelection(); s.removeAllRanges(); s.addRange(r); }
     b.textContent = ok ? 'Copied' : 'Press Ctrl+C'; say.textContent = ok ? 'Copied' : 'The text is selected. Press Ctrl+C to copy it.';
     setTimeout(() => { b.textContent = 'Copy'; say.textContent = ''; }, 2000);
   }));
 })();
+(() => {
+  const pick = document.getElementById('k-pick'), show = v => document.querySelectorAll('[data-k-fw]').forEach(e => { e.hidden = e.dataset.kFw !== v; });
+  pick.hidden = false; let v = null; try { v = localStorage.getItem('kui-code'); } catch (_) {}
+  const old = [...pick.querySelectorAll('input')].find(i => i.value === v); if (old) old.checked = true;
+  show(pick.querySelector('input:checked').value);
+  pick.addEventListener('change', e => { show(e.target.value); try { localStorage.setItem('kui-code', e.target.value); } catch (_) {} });
+})();
+document.querySelectorAll('.k-shot img').forEach(i => { const lost = () => { i.parentNode.hidden = true; i.parentNode.nextElementSibling.hidden = false; }; if (i.complete && !i.naturalWidth) lost(); else i.addEventListener('error', lost); });
 </script>
 </body>
 </html>

@@ -1,0 +1,721 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script>try{var kt=localStorage.getItem("kui-theme");if(kt==="light"||kt==="dark")document.documentElement.setAttribute("data-theme",kt)}catch(e){}</script>
+<script>window.va=window.va||function(){(window.vaq=window.vaq||[]).push(arguments)};</script>
+<script defer src="/_vercel/insights/script.js"></script>
+<script>addEventListener("load",function(){try{navigator.serviceWorker.register("/sw.js").catch(function(){})}catch(e){}})</script>
+<title>File upload: live demo, when to use it and code | kindofui</title>
+<meta name="description" content="People give the page a file from their device. The rules for type and size come before the choice. Each file shows its name, its size and how far it is.">
+<link rel="canonical" href="https://kindofui.vercel.app/patterns/fileupload">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="kindofui">
+<meta property="og:title" content="File upload: live demo, when to use it and code | kindofui">
+<meta property="og:description" content="People give the page a file from their device. The rules for type and size come before the choice. Each file shows its name, its size and how far it is.">
+<meta property="og:url" content="https://kindofui.vercel.app/patterns/fileupload">
+<meta property="og:image" content="https://kindofui.vercel.app/docs/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" type="image/png" href="/patterns/icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&amp;family=Figtree:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@400;600&amp;display=swap">
+<style>
+:root{--k-bg:#eceff3;--k-surface:#fff;--k-fg:#151821;--k-muted:#596273;--k-line:#d5dae2;--k-field:#6f7888;--k-accent:#3557e0}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--k-bg:#0e1015;--k-surface:#171a21;--k-fg:#e7e9ee;--k-muted:#9aa3b2;--k-line:#2a2f3a;--k-field:#68717f;--k-accent:#8aa2ff;color-scheme:dark}}
+:root[data-theme="dark"]{--k-bg:#0e1015;--k-surface:#171a21;--k-fg:#e7e9ee;--k-muted:#9aa3b2;--k-line:#2a2f3a;--k-field:#68717f;--k-accent:#8aa2ff;color-scheme:dark}
+body{margin:0;background:var(--k-bg);color:var(--k-fg);font:400 16px/1.6 Figtree,system-ui,sans-serif}
+.k-page{max-width:760px;margin:0 auto;padding:0 max(16px,env(safe-area-inset-right,0px)) 64px max(16px,env(safe-area-inset-left,0px))}
+.k-page.k-wide{max-width:1240px}
+.k-top{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:4px 20px;min-height:68px;border-bottom:1px solid var(--k-line);margin-bottom:32px}
+.k-brand{font:700 25px/1.2 "Bricolage Grotesque",system-ui,sans-serif;color:var(--k-fg);text-decoration:none}
+.k-top nav{display:flex;gap:20px}
+.k-top a,.k-links a{display:inline-flex;align-items:center;min-height:44px}
+.k-page a{color:var(--k-fg);text-underline-offset:3px}
+.k-top nav a{font-size:14px;font-weight:500;text-decoration:none}
+.k-page a:hover{text-decoration:underline}
+.k-page a:focus-visible,.k-btn:focus-visible,.k-code pre:focus-visible,.k-add pre:focus-visible{outline:2px solid var(--k-accent);outline-offset:2px}
+.k-sec{margin:0 0 4px;font-size:14px;color:var(--k-muted)}
+.k-page h1{margin:0 0 12px;font:700 39px/1.12 "Bricolage Grotesque",system-ui,sans-serif;letter-spacing:-.02em;overflow-wrap:anywhere}
+.k-page h2.k-h{margin:40px 0 12px;font:700 25px/1.15 "Bricolage Grotesque",system-ui,sans-serif;letter-spacing:-.01em}
+.k-lead{margin:0 0 24px;font-size:20px;line-height:1.5}
+.k-demo{border:1px solid var(--k-line);border-radius:14px;overflow:hidden;background:var(--k-surface)}
+.k-facts{margin:24px 0 0}
+.k-facts div{padding:12px 0;border-bottom:1px solid var(--k-line)}
+.k-facts dt{font-weight:600}
+.k-facts dd{margin:0;color:var(--k-muted);overflow-wrap:anywhere}
+.k-facts ul{margin:0;padding:0 0 0 20px}
+.k-facts li{margin:2px 0}
+.k-sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.k-code,.k-add{margin:0 0 20px}
+.k-ch{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:8px}
+.k-ch h3{margin:0;font:600 16px/1.4 Figtree,system-ui,sans-serif}
+.k-code pre,.k-add pre{margin:0;max-height:360px;overflow:auto;padding:14px;border:1px solid var(--k-line);border-radius:10px;background:var(--k-surface);color:var(--k-fg);font:13px/1.55 "JetBrains Mono",ui-monospace,monospace;tab-size:2}
+.k-code pre.k-wrap{white-space:pre-wrap;overflow-wrap:anywhere}
+.k-more summary{display:list-item;padding:10px 0;font-weight:600;cursor:pointer}
+.k-more p{margin:0 0 12px;color:var(--k-muted)}
+.k-btn{min-height:36px;padding:0 12px;border:1px solid var(--k-line);border-radius:10px;background:var(--k-surface);color:var(--k-fg);font:500 14px/1.2 Figtree,system-ui,sans-serif;cursor:pointer}
+.k-btn:hover{border-color:var(--k-field)}
+.k-pick{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin:0 0 20px;padding:0;border:0;min-width:0}
+.k-pick[hidden],[data-k-fw][hidden]{display:none}
+.k-pick legend{float:left;margin-right:4px;padding:0;color:var(--k-muted)}
+.k-pick label{position:relative}
+.k-pick input{position:absolute;opacity:0;width:1px;height:1px}
+.k-pick span{display:inline-flex;align-items:center;min-height:36px;padding:0 14px;border:1px solid var(--k-line);border-radius:10px;background:var(--k-surface);font:500 14px/1.2 Figtree,system-ui,sans-serif;cursor:pointer}
+.k-pick input:checked+span{background:var(--k-fg);border-color:var(--k-fg);color:var(--k-bg)}
+.k-pick input:focus-visible+span{outline:2px solid var(--k-accent);outline-offset:2px}
+[data-k-fw]>p{margin:0 0 20px}
+[data-k-fw]>p code{font:14px/1.5 "JetBrains Mono",ui-monospace,monospace;overflow-wrap:anywhere}
+.k-shot{margin:6px 0 4px}
+.k-shot>a{display:block;width:fit-content;max-width:100%}
+.k-shot>a[hidden]{display:none}
+.k-shot img{display:block;max-width:100%;height:auto;border:1px solid var(--k-line);border-radius:8px;box-sizing:border-box}
+.k-shot figcaption{margin-top:10px}
+.k-shot figcaption p{margin:0 0 4px}
+.k-shot .k-small{font-size:14px}
+.k-shot b{font-weight:600;color:var(--k-fg)}
+.k-links{list-style:none;margin:0;padding:0}
+.k-links li{border-bottom:1px solid var(--k-line);padding:4px 0 10px}
+.k-links span{display:block;font-size:14px;color:var(--k-muted)}
+.k-wide .k-links{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,340px),1fr));gap:0 32px}
+.k-keys dl{margin:0}
+.k-keys dl>div{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2fr);gap:0 20px;padding:8px 0;border-bottom:1px solid var(--k-line)}
+.k-keys dd{margin:0;color:var(--k-muted)}
+.k-keys h3{margin:20px 0 4px;font:600 16px/1.4 Figtree,system-ui,sans-serif}
+.k-keys kbd{display:inline-block;padding:0 7px;border:1px solid var(--k-line);border-radius:6px;background:var(--k-surface);font:500 14px/1.6 Figtree,system-ui,sans-serif;white-space:nowrap}
+.k-keys p{margin:12px 0 0;font-size:14px;color:var(--k-muted)}
+.k-foot{margin-top:48px;font-size:14px;color:var(--k-muted)}
+@media (max-width:640px){.k-page h1{font-size:31px}.k-lead{font-size:16px}}
+@media (max-width:430px){.k-keys dl>div{grid-template-columns:minmax(0,1fr)}}
+@media (pointer:coarse){.k-btn,.k-pick span{min-height:44px}}
+@media (forced-colors:active){.k-pick input:checked+span{forced-color-adjust:none;background:Highlight;color:HighlightText}}
+@media (prefers-reduced-motion:reduce){.k-demo *,.k-demo *::before,.k-demo *::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}}
+</style>
+<style>
+:root { --body: "Figtree",system-ui,sans-serif; }
+/* fonts used (all on Google Fonts): Figtree */
+/* the tag styles of your page do not change this demo */
+.s-file :where(button, input, label, p, ul, b, small, progress) { all: revert; }
+/* base styles the site gives every demo (scoped to this demo) */
+.s-file, .s-file *, .s-file *::before, .s-file *::after { box-sizing: border-box; }
+.s-file { position: relative; height: 290px; border-bottom: 1px solid transparent; overflow: hidden auto; overflow-wrap: break-word; font: 15px/1.55 system-ui, sans-serif; color: #1f2430; color-scheme: light; }
+.s-file button { font: inherit; cursor: pointer; }
+[hidden] { display: none !important; }
+.s-txa .sr,.s-file .sr,.s-bdg .sr { position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+.s-file { display: flex; flex-direction: column; background: #fff; color: #1f2a30; padding: 14px 18px 10px; font-size: 13px; }
+.s-file>b { font-size: 15px; }
+.s-file .dz { flex: none; display: flex; align-items: center; gap: 12px; margin-top: 8px; padding: 10px 12px; border: 1px dashed #6b7a82; border-radius: 8px; color: #4d5a61; }
+.s-file .dz.over { border-style: solid; border-color: #0b5c74; background: #e8f2f5; }
+.s-file .dz label { flex: none; padding: 7px 14px; border-radius: 6px; background: #0b5c74; color: #fff; font-weight: 600; line-height: 1.53847em; cursor: pointer; }
+.s-file input:focus-visible+label { outline: 2px solid #1f4fbf; outline-offset: 2px; }
+.s-file p { flex: none; margin: 6px 0 0; font-size: 12px; line-height: 1.41667em; color: #4d5a61; }
+.s-file .er { color: #ad2419; font-weight: 600; }
+.s-file .er:empty { display: none; }
+.s-file .no { margin-top: 16px; font-size: 13px; line-height: 1.46154em; }
+.s-file ul { list-style: none; margin: 6px 0 0; padding: 0; min-height: 0; overflow-y: auto; }
+.s-file li { margin: 0; display: grid; grid-template-columns: 1fr auto; align-items: center; column-gap: 10px; padding: 5px 2px; border-top: 1px solid #e1e6e9; }
+.s-file li b { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-weight: 600; }
+.s-file li small { grid-row: 2; font-size: 12px; line-height: 1.33334em; color: #4d5a61; }
+.s-file li.fail small { color: #ad2419; font-weight: 600; }
+.s-file li div { grid-area: 1/2/3/3; display: flex; gap: 4px; }
+.s-file li button { min-height: 28px; padding: 3px 9px; border: 1px solid #9aa6ac; border-radius: 5px; background: #fff; color: #1f2a30; font: 600 12px/1.66667em var(--body); }
+.s-file progress { grid-column: 1/-1; width: 100%; height: 4px; margin-top: 3px; border: 0; -webkit-appearance: none; appearance: none; background: #dbe2e5; color: #0b5c74; }
+.s-file progress::-webkit-progress-bar { background: #dbe2e5; }
+.s-file progress::-webkit-progress-value { background: #0b5c74; }
+.s-file progress::-moz-progress-bar { background: #0b5c74; }
+.s-file .fail progress::-webkit-progress-value { background: #ad2419; }
+.s-file .fail progress::-moz-progress-bar { background: #ad2419; }
+@media (hover:hover) {
+  .s-file .dz label:hover { background: #074354; }
+  .s-file li button:hover { background: #eef2f4; }
+}
+
+</style>
+<style>
+/* One form for every "Try both versions" part. All names start with kp-, so the code of a demo cannot clash with them. */
+.kp-task{margin:0 0 4px;font-weight:500}
+.kp-note{margin:0 0 16px;color:var(--k-muted)}
+.kp-bar{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:12px}
+.kp-bar .kp-again{margin-left:auto}
+.kp-bar [aria-pressed="true"]{border-color:var(--k-fg);background:var(--k-fg);color:var(--k-bg)}
+.kp-st{box-sizing:border-box;max-width:420px;min-height:300px;margin:0 auto;padding:16px;border:1px solid var(--k-line);border-radius:14px;background:var(--k-surface);font-size:15px;line-height:1.5;overflow-wrap:anywhere}
+.kp-st *,.kp-st *::before{box-sizing:border-box}
+.kp-st h3,.kp-st h4,.kp-st p,.kp-st ul{margin:0;padding:0;list-style:none}
+.kp-st h3{font:600 17px/1.4 Figtree,system-ui,sans-serif}
+.kp-st button,.kp-st input,.kp-st textarea{font:inherit;color:inherit}
+.kp-st button{min-height:44px;cursor:pointer}
+.kp-st input,.kp-st textarea{border:1px solid var(--k-field);border-radius:8px;background:var(--k-surface);padding:9px 12px;font-size:16px}
+.kp-st label{display:block;margin-bottom:6px;font-weight:500}
+.kp-st .kp-sub{color:var(--k-muted);font-size:14px}
+.kp-st .kp-go{padding:0 18px;border:0;border-radius:8px;background:var(--k-fg);color:var(--k-surface);font-weight:600}
+.kp-st [role="alert"],.kp-st [role="status"]{min-height:24px;margin-top:12px}
+.kp-st:focus-visible,.kp-st :focus-visible,.kp-why:focus-visible{outline:2px solid var(--k-accent);outline-offset:2px}
+.kp-res{display:grid;grid-template-columns:1fr 1fr;gap:0 24px;margin:16px 0 0}
+.kp-res div{padding:12px 0;border-top:1px solid var(--k-line)}
+.kp-res dt{font-size:14px;color:var(--k-muted)}
+.kp-res dd{margin:0}
+.kp-res b{display:block;font:700 31px/1.2 "Bricolage Grotesque",system-ui,sans-serif;font-variant-numeric:tabular-nums}
+.kp-say{min-height:26px;margin:4px 0 12px}
+.kp-acts{display:flex;flex-wrap:wrap;gap:8px}
+.kp-why{margin-top:16px}
+.kp-why .k-facts{margin:0}
+.k-page .kp-acts [hidden],.k-page .kp-why[hidden]{display:none}
+@media (pointer:coarse){.kp-bar .k-btn,.kp-acts .k-btn{min-height:44px}}
+.kp-st .kp-ls{margin-top:12px;border-top:1px solid var(--k-line)}
+.kp-ls button{display:flex;align-items:center;justify-content:space-between;gap:12px;width:100%;min-height:48px;padding:0 4px;border:0;border-bottom:1px solid var(--k-line);background:none;text-align:left}
+.kp-ls b{font-weight:500}
+.kp-ls button:hover b{text-decoration:underline;text-underline-offset:3px}
+</style>
+<style>
+/* ---------- Break it: the bar under the open demo, in the look of the State menu (src/js/30-break-it.js) ---------- */
+.brk{display:flex;flex-wrap:wrap;gap:6px 16px;align-items:center;padding:10px 20px;border-bottom:1px solid var(--k-line,var(--line,#d5dae2));background:var(--k-surface,var(--surface,#fff));color:var(--k-muted,var(--muted,#596273));font:400 14px/1.5 system-ui,sans-serif;font-family:var(--body,Figtree,system-ui,sans-serif)}
+.brk .state-menu{flex:1 1 420px;padding:0;border:0;background:none}
+.brk-bar,.brk-set{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+.brk-set[hidden],.brk-set [hidden],.brk-in .state-menu,.brk-two:not(.brk-in) .brk-say{display:none}
+.brk button{min-height:36px;padding:0 12px;border:1px solid var(--k-field,var(--field-line,#6f7888));border-radius:8px;background:var(--k-surface,var(--surface,#fff));color:var(--k-fg,var(--fg,#151821));font:inherit;font-weight:500;cursor:pointer}
+.brk button[aria-pressed="true"]{border-color:var(--k-fg,var(--fg,#151821));background:var(--k-fg,var(--fg,#151821));color:var(--k-surface,var(--surface,#fff))}
+.brk .brk-reset{padding:0 4px;border-color:transparent;text-decoration:underline;text-underline-offset:3px}
+.brk .brk-reset[aria-disabled="true"]{color:var(--k-muted,var(--muted,#596273));text-decoration:none;cursor:default}
+.brk button:focus-visible{outline:2px solid var(--k-accent,var(--accent,#3557e0));outline-offset:2px}
+.brk-say{flex:1 1 300px;min-width:0;margin:0;font:inherit;overflow-wrap:anywhere}
+.brk-in .brk-bar{flex:1 1 100%}
+.brk-in .brk-say{min-height:42px;color:var(--k-fg,var(--fg,#151821))}
+.brk-away{display:none!important}
+.brk-box{position:relative;border-bottom:1px solid var(--k-line,var(--line,#d5dae2))}
+.brk-frame{position:absolute;top:0;left:0;display:block;width:100%;height:290px;margin:0 auto;border:0;visibility:hidden;background:#fff;color-scheme:light}
+.brk-frame.brk-on{position:static;visibility:visible}
+.brk-frame.brk-off{pointer-events:none}
+@media (pointer:coarse){.brk button{min-height:44px}}
+@media (forced-colors:active){.brk button[aria-pressed="true"]{forced-color-adjust:none;background:Highlight;color:HighlightText}}
+/* ---------- The focus ring of a demo that scrolls can be seen: inside the frame, or around a row in it (src/js/31-scroll-keys.js) ---------- */
+[data-roll]:focus-visible{outline:2px solid var(--ring,#3557e0);outline-offset:2px}
+.stage[data-roll]:focus-visible{outline-offset:-3px}
+</style>
+</head>
+<body>
+<div class="k-page">
+<header class="k-top"><a class="k-brand" href="/">kindofui</a><nav aria-label="Site"><a href="/patterns/">All patterns</a><a href="/guides/">Guides</a><a href="https://github.com/xeyynon/kindofUI">GitHub</a></nav></header>
+<main>
+<p class="k-sec">Components and UX patterns</p>
+<h1>File upload</h1>
+<p class="k-lead">People give the page a file from their device. The rules for type and size come before the choice. Each file shows its name, its size and how far it is. A file that fails keeps its place and has a Retry button. People can drop a file, but the button does the same job by keyboard and touch.</p>
+<div class="k-demo" role="group" aria-label="Live demo: File upload">
+<div class="stage s-file">
+    <b>Receipts for your claim</b>
+    <div class="dz"><input type="file" id="fu-i" class="sr" multiple="" accept=".pdf,.jpg,.jpeg,.png" aria-describedby="fu-h"><label for="fu-i">Choose files</label><span>or drop them here</span></div>
+    <p class="h" id="fu-h">PDF, JPG or PNG. Up to 5 MB each, 3 files at most.</p>
+    <p class="er" role="alert"></p>
+    <ul aria-label="Your files"></ul>
+    <p class="no">No files yet. In this demo nothing leaves your device. The first file stops half way, so that you can try Retry.</p>
+    <p class="sr st" role="status"></p>
+  </div>
+
+</div>
+<section class="kp" data-pair aria-labelledby="k-try">
+<h2 class="k-h" id="k-try">Try both versions</h2>
+<p class="kp-task">Add one photo of yourself to the library card.</p>
+<p class="kp-note">Do the task in version A and in version B. The page counts the uploads that fail.</p>
+<div id="kp-box"></div>
+</section>
+<dl class="k-facts">
+<div><dt>Also called</dt><dd>file picker, drop zone.</dd></div>
+<div><dt>Good for</dt><dd>Documents and photos that the task cannot do without.</dd></div>
+<div><dt>Watch out</dt><dd>Limits that people learn only after the upload, and a drop area with no button.</dd></div>
+<div><dt>Use something else when</dt><dd><ul><li>People can write the answer as text: <a href="/patterns/textarea">Textarea</a></li><li>An AI must read the file: <a href="/patterns/aicontext">Attachments and context</a></li></ul></dd></div>
+<div><dt>Make it work for everyone</dt><dd><ul><li>Put the name of the file in each button, such as &quot;Remove plan.pdf&quot;. WCAG 2.2, Headings and Labels (2.4.6). The demo does this.</li><li>Tell screen readers when a file is ready and when it fails. WCAG 2.2, Status Messages (4.1.3). The demo does this.</li></ul></dd></div>
+<div><dt>Based on</dt><dd>the HTML file input; GOV.UK Design System on file upload; WCAG 2.2 Dragging Movements (2.5.7).</dd></div>
+<div><dt>A picture from a real product</dt><dd><figure class="k-shot"><a href="/pictures/fileupload-wordpress.webp"><img src="/pictures/fileupload-wordpress.webp" width="800" height="268" loading="lazy" decoding="async" alt="WordPress: A large area with the words Drop files to upload and a button, Select Files. The largest file size, 2 GB, stands below."><span class="k-sr"> Open the picture at full size</span></a><p data-k-lost hidden>The picture of WordPress did not load. You may be offline.</p>
+<figcaption><p><b>WordPress 7.2.</b> There is a button in the drop area, so nobody has to drag. The size limit is there before the choice, but the file types are not.</p><p class="k-small">We took this picture on 24 Dec 2026 and cropped it. <a href="https://playground.wordpress.net/?url=/wp-admin/media-new.php" target="_blank" rel="noopener noreferrer">Open WordPress<span class="k-sr"> (opens in a new tab)</span></a>. Licence of the code: <a href="https://github.com/WordPress/WordPress/blob/master/license.txt" target="_blank" rel="noopener noreferrer">GPL-2.0 or later<span class="k-sr"> (opens in a new tab)</span></a>. WordPress has no connection with kindofui.</p></figcaption></figure></dd></div>
+<div><dt>Source</dt><dd>Platform guide, <a href="https://design-system.service.gov.uk/components/file-upload/#:~:text=You%20should%20only%20ask%20users%20to%20upload%20something%20if">GOV.UK Design System, File upload</a>: “You should only ask users to upload something if it’s critical to the delivery of your service.” It backs this use: “Documents and photos that the task cannot do without”. Quote found on 24 Dec 2026.</dd></div>
+<div><dt>Browser support</dt><dd>Works in all major browsers (Baseline Widely available). Browsers support every web feature that the site found in this code.</dd></div>
+</dl>
+<h2 class="k-h">Prompt for an AI assistant</h2>
+<div class="k-code"><div class="k-ch"><h3>Prompt</h3><button type="button" class="k-btn" data-k-copy aria-label="Copy Prompt">Copy</button></div><pre tabindex="0" role="region" aria-label="Prompt" class="k-wrap"><code>Build this UI pattern for my app: File upload.
+
+What it is: People give the page a file from their device. The rules for type and size come before the choice. Each file shows its name, its size and how far it is. A file that fails keeps its place and has a Retry button. People can drop a file, but the button does the same job by keyboard and touch.
+Also called: file picker, drop zone
+Good for: Documents and photos that the task cannot do without.
+Watch out: Limits that people learn only after the upload, and a drop area with no button.
+Use something else when:
+- People can write the answer as text: Textarea
+- An AI must read the file: Attachments and context
+Make it work for everyone:
+- Put the name of the file in each button, such as &quot;Remove plan.pdf&quot;. WCAG 2.2, Headings and Labels (2.4.6). The demo does this.
+- Tell screen readers when a file is ready and when it fails. WCAG 2.2, Status Messages (4.1.3). The demo does this.
+Based on: the HTML file input; GOV.UK Design System on file upload; WCAG 2.2 Dragging Movements (2.5.7)
+Source: Platform guide, GOV.UK Design System, &quot;File upload&quot;: &quot;You should only ask users to upload something if it’s critical to the delivery of your service.&quot; It backs this use: &quot;Documents and photos that the task cannot do without&quot;. https://design-system.service.gov.uk/components/file-upload/ (quote found on 24 Dec 2026)
+Browser support: Works in all major browsers (Baseline Widely available). Browsers support every web feature that the site found in this code.
+
+Requirements:
+1. Match my existing stack, components and design tokens. If I have none, use semantic HTML, CSS and a little vanilla JavaScript.
+2. Every control must work with the keyboard and show a visible focus ring.
+3. Keep text contrast at WCAG AA or better (4.5:1 for body text, 3:1 for large text and icons).
+4. Respect prefers-reduced-motion. Keep any motion calm and short.
+5. Make it work from 320px wide to large desktops, with no sideways scroll.
+6. Use realistic content instead of lorem ipsum. Do not add features that I did not ask for.
+7. Target browsers: use web features that are Baseline Widely available. If you use newer ones (see Browser support), add a fallback.
+
+Use the kindofui reference code below for the look and behaviour. Adapt it to my project. Do not paste it as is.</code></pre></div>
+<h2 class="k-h">Code</h2>
+<fieldset class="k-pick" id="k-pick" hidden><legend>Code for</legend><label><input type="radio" name="k-fw" value="HTML" checked><span>HTML</span></label><label><input type="radio" name="k-fw" value="React"><span>React</span></label><label><input type="radio" name="k-fw" value="Vue"><span>Vue</span></label></fieldset>
+<div data-k-fw="HTML">
+<div class="k-code"><div class="k-ch"><h3>HTML</h3><button type="button" class="k-btn" data-k-copy aria-label="Copy HTML">Copy</button></div><pre tabindex="0" role="region" aria-label="HTML"><code>&lt;div class=&quot;stage s-file&quot;&gt;
+    &lt;b&gt;Receipts for your claim&lt;/b&gt;
+    &lt;div class=&quot;dz&quot;&gt;&lt;input type=&quot;file&quot; id=&quot;fu-i&quot; class=&quot;sr&quot; multiple=&quot;&quot; accept=&quot;.pdf,.jpg,.jpeg,.png&quot; aria-describedby=&quot;fu-h&quot;&gt;&lt;label for=&quot;fu-i&quot;&gt;Choose files&lt;/label&gt;&lt;span&gt;or drop them here&lt;/span&gt;&lt;/div&gt;
+    &lt;p class=&quot;h&quot; id=&quot;fu-h&quot;&gt;PDF, JPG or PNG. Up to 5 MB each, 3 files at most.&lt;/p&gt;
+    &lt;p class=&quot;er&quot; role=&quot;alert&quot;&gt;&lt;/p&gt;
+    &lt;ul aria-label=&quot;Your files&quot;&gt;&lt;/ul&gt;
+    &lt;p class=&quot;no&quot;&gt;No files yet. In this demo nothing leaves your device. The first file stops half way, so that you can try Retry.&lt;/p&gt;
+    &lt;p class=&quot;sr st&quot; role=&quot;status&quot;&gt;&lt;/p&gt;
+  &lt;/div&gt;</code></pre></div>
+<div class="k-code"><div class="k-ch"><h3>CSS</h3><button type="button" class="k-btn" data-k-copy aria-label="Copy CSS">Copy</button></div><pre tabindex="0" role="region" aria-label="CSS"><code>:root { --body: &quot;Figtree&quot;,system-ui,sans-serif; }
+/* fonts used (all on Google Fonts): Figtree */
+/* the tag styles of your page do not change this demo */
+.s-file :where(button, input, label, p, ul, b, small, progress) { all: revert; }
+/* base styles the site gives every demo (scoped to this demo) */
+.s-file, .s-file *, .s-file *::before, .s-file *::after { box-sizing: border-box; }
+.s-file { position: relative; height: 290px; border-bottom: 1px solid transparent; overflow: hidden auto; overflow-wrap: break-word; font: 15px/1.55 system-ui, sans-serif; color: #1f2430; color-scheme: light; }
+.s-file button { font: inherit; cursor: pointer; }
+[hidden] { display: none !important; }
+.s-txa .sr,.s-file .sr,.s-bdg .sr { position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+.s-file { display: flex; flex-direction: column; background: #fff; color: #1f2a30; padding: 14px 18px 10px; font-size: 13px; }
+.s-file&gt;b { font-size: 15px; }
+.s-file .dz { flex: none; display: flex; align-items: center; gap: 12px; margin-top: 8px; padding: 10px 12px; border: 1px dashed #6b7a82; border-radius: 8px; color: #4d5a61; }
+.s-file .dz.over { border-style: solid; border-color: #0b5c74; background: #e8f2f5; }
+.s-file .dz label { flex: none; padding: 7px 14px; border-radius: 6px; background: #0b5c74; color: #fff; font-weight: 600; line-height: 1.53847em; cursor: pointer; }
+.s-file input:focus-visible+label { outline: 2px solid #1f4fbf; outline-offset: 2px; }
+.s-file p { flex: none; margin: 6px 0 0; font-size: 12px; line-height: 1.41667em; color: #4d5a61; }
+.s-file .er { color: #ad2419; font-weight: 600; }
+.s-file .er:empty { display: none; }
+.s-file .no { margin-top: 16px; font-size: 13px; line-height: 1.46154em; }
+.s-file ul { list-style: none; margin: 6px 0 0; padding: 0; min-height: 0; overflow-y: auto; }
+.s-file li { margin: 0; display: grid; grid-template-columns: 1fr auto; align-items: center; column-gap: 10px; padding: 5px 2px; border-top: 1px solid #e1e6e9; }
+.s-file li b { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-weight: 600; }
+.s-file li small { grid-row: 2; font-size: 12px; line-height: 1.33334em; color: #4d5a61; }
+.s-file li.fail small { color: #ad2419; font-weight: 600; }
+.s-file li div { grid-area: 1/2/3/3; display: flex; gap: 4px; }
+.s-file li button { min-height: 28px; padding: 3px 9px; border: 1px solid #9aa6ac; border-radius: 5px; background: #fff; color: #1f2a30; font: 600 12px/1.66667em var(--body); }
+.s-file progress { grid-column: 1/-1; width: 100%; height: 4px; margin-top: 3px; border: 0; -webkit-appearance: none; appearance: none; background: #dbe2e5; color: #0b5c74; }
+.s-file progress::-webkit-progress-bar { background: #dbe2e5; }
+.s-file progress::-webkit-progress-value { background: #0b5c74; }
+.s-file progress::-moz-progress-bar { background: #0b5c74; }
+.s-file .fail progress::-webkit-progress-value { background: #ad2419; }
+.s-file .fail progress::-moz-progress-bar { background: #ad2419; }
+@media (hover:hover) {
+  .s-file .dz label:hover { background: #074354; }
+  .s-file li button:hover { background: #eef2f4; }
+}</code></pre></div>
+<div class="k-code"><div class="k-ch"><h3>JavaScript</h3><button type="button" class="k-btn" data-k-copy aria-label="Copy JavaScript">Copy</button></div><pre tabindex="0" role="region" aria-label="JavaScript"><code>document.querySelectorAll('.s-file:not([data-started])').forEach(demo =&gt; {
+  // An id can be on a page only one time. The second copy gets &quot;-copy2&quot; after each id, the third &quot;-copy3&quot;.
+  let copy = 1; while (document.querySelector(`.s-file[data-started=&quot;${copy}&quot;]`)) copy++;
+  demo.dataset.started = copy;
+  const end = copy &gt; 1 ? '-copy' + copy : '';
+  const own = id =&gt; id.endsWith(end) ? id : id + end;
+  demo.querySelectorAll('[id], [aria-describedby], [for]').forEach(el =&gt; {
+    for (const name of ['id', 'aria-describedby', 'for']) if (el.hasAttribute(name)) el.setAttribute(name, el.getAttribute(name).split(' ').map(own).join(' '));
+  });
+  const $ = (s, r = demo) =&gt; r.querySelector(s.replace(/#[\w-]+/g, own)), $$ = (s, r = demo) =&gt; [...r.querySelectorAll(s.replace(/#[\w-]+/g, own))];
+
+  // file upload: the progress is a timer, nothing is sent; the first file stops half way so that Retry can be tried
+  (() =&gt; { const s = demo; const inp = $('input', s), dz = $('.dz', s), ul = $('ul', s), er = $('.er', s), no = $('.no', s), st = $('.st', s), MB = 1048576; let broke = false;
+    const size = n =&gt; n &gt;= MB ? (n / MB).toFixed(1) + ' MB' : Math.max(1, Math.round(n / 1024)) + ' KB';
+    const room = () =&gt; { no.hidden = !!ul.children.length; };
+    const add = f =&gt; { const li = document.createElement('li'); li.innerHTML = '&lt;b&gt;&lt;/b&gt;&lt;small&gt;&lt;/small&gt;&lt;div&gt;&lt;button type=&quot;button&quot; class=&quot;again&quot; hidden&gt;Retry&lt;/button&gt;&lt;button type=&quot;button&quot; class=&quot;out&quot;&gt;Cancel&lt;/button&gt;&lt;/div&gt;&lt;progress max=&quot;100&quot; value=&quot;0&quot;&gt;&lt;/progress&gt;';
+      const name = $('b', li), info = $('small', li), bar = $('progress', li), again = $('.again', li), out = $('.out', li); let p = 0, timer; name.textContent = name.title = f.name; bar.setAttribute('aria-label', 'Upload of ' + f.name); again.setAttribute('aria-label', 'Retry ' + f.name);
+      const word = (b, t) =&gt; { b.textContent = t; b.setAttribute('aria-label', t + ' ' + f.name); };
+      const run = () =&gt; { li.classList.remove('fail'); again.hidden = true; bar.hidden = false; word(out, 'Cancel'); timer = setInterval(() =&gt; { p = Math.min(100, p + 5); bar.value = p; info.textContent = `${size(f.size * p / 100)} of ${size(f.size)}`;
+        if (p === 55 &amp;&amp; !broke) { broke = true; clearInterval(timer); li.classList.add('fail'); info.textContent = 'The connection stopped.'; st.textContent = f.name + ' did not upload.'; again.hidden = false; word(out, 'Remove'); }
+        if (p === 100) { clearInterval(timer); bar.hidden = true; info.textContent = size(f.size) + ', uploaded'; st.textContent = f.name + ' uploaded.'; word(out, 'Remove'); } }, 90); };
+      again.addEventListener('click', () =&gt; { p = 0; run(); out.focus(); });
+      out.addEventListener('click', () =&gt; { clearInterval(timer); li.remove(); er.textContent = ''; st.textContent = f.name + ' removed.'; room(); inp.focus(); });
+      ul.append(li); info.textContent = size(f.size); run(); };
+    const take = files =&gt; { er.textContent = ''; for (const f of files) { const bad = ul.children.length &gt;= 3 ? 'You can add 3 files at most.' : !/\.(pdf|jpe?g|png)$/i.test(f.name) ? `${f.name} must be a PDF, JPG or PNG.` : f.size &gt; 5 * MB ? `${f.name} must be smaller than 5 MB.` : !f.size ? `${f.name} is empty.` : ''; if (bad) { er.textContent = bad; continue; } add(f); } room(); };
+    inp.addEventListener('change', () =&gt; { take(inp.files); inp.value = ''; });
+    ['dragenter', 'dragover'].forEach(k =&gt; dz.addEventListener(k, e =&gt; { e.preventDefault(); dz.classList.add('over'); })); dz.addEventListener('dragleave', () =&gt; dz.classList.remove('over'));
+    dz.addEventListener('drop', e =&gt; { e.preventDefault(); dz.classList.remove('over'); take(e.dataTransfer.files); });
+  })();
+});</code></pre></div>
+</div>
+<div data-k-fw="React" hidden>
+<div class="k-code"><div class="k-ch"><h3>Install</h3><button type="button" class="k-btn" data-k-copy aria-label="Copy Install">Copy</button></div><pre tabindex="0" role="region" aria-label="Install" class="k-wrap"><code>npx shadcn add https://kindofui.vercel.app/r/react-fileupload.json</code></pre></div>
+<p>Run the command in the folder of your project. It adds two files to src/kindofui/react: fileupload.tsx and fileupload.css.</p>
+<div class="k-code"><div class="k-ch"><h3>Example</h3><button type="button" class="k-btn" data-k-copy aria-label="Copy Example">Copy</button></div><pre tabindex="0" role="region" aria-label="Example"><code>import { useRef } from 'react';
+import { FileUpload } from './kindofui/react/fileupload';
+
+export default function App() {
+  const broken = useRef(false);
+
+  // Send the file to your server here. In this example nothing leaves the device, and the first file stops half way.
+  const upload = async (file: File, progress: (sent: number) =&gt; void, signal: AbortSignal) =&gt; {
+    for (let part = 1; part &lt;= 20 &amp;&amp; !signal.aborted; part++) {
+      await new Promise(r =&gt; setTimeout(r, 50));
+      progress(file.size * part / 20);
+      if (part === 11 &amp;&amp; !broken.current) { broken.current = true; throw new Error('offline'); }
+    }
+  };
+
+  return (
+    &lt;FileUpload title=&quot;Receipts for your claim&quot; rules=&quot;PDF, JPG or PNG. Up to 5 MB each, 3 files at most.&quot; types={['.pdf', '.jpg', '.jpeg', '.png']} maxSize={5 * 1048576} maxFiles={3}
+      upload={upload} empty=&quot;No files yet.&quot; /&gt;
+  );
+}</code></pre></div>
+<div class="k-code"><div class="k-ch"><h3>fileupload.tsx</h3><button type="button" class="k-btn" data-k-copy aria-label="Copy fileupload.tsx">Copy</button></div><pre tabindex="0" role="region" aria-label="fileupload.tsx"><code>// File upload, from kindofui: https://kindofui.vercel.app/patterns/fileupload
+// SPDX-License-Identifier: MIT-0
+'use client';
+import { useEffect, useId, useRef, useState } from 'react';
+import type { ComponentProps, ReactNode } from 'react';
+import './fileupload.css';
+
+const MB = 1048576;
+const size = (n: number) =&gt; n &gt;= MB ? `${(n / MB).toFixed(1)} MB` : `${Math.max(1, Math.round(n / 1024))} KB`;
+
+const TEXTS = {
+  choose: 'Choose files',
+  drop: 'or drop them here',
+  list: 'Your files',
+  cancel: 'Cancel',
+  remove: 'Remove',
+  retry: 'Retry',
+  progress: (done: string, all: string) =&gt; `${done} of ${all}`,
+  uploaded: (all: string) =&gt; `${all}, uploaded`,
+  stopped: 'The connection stopped.',
+  tooMany: (max: number) =&gt; `You can add ${max} ${max === 1 ? 'file' : 'files'} at most.`,
+  wrongType: (name: string, types: string) =&gt; `${name} must be one of these: ${types}.`,
+  tooBig: (name: string, max: string) =&gt; `${name} must be ${max} or smaller.`,
+  emptyFile: (name: string) =&gt; `${name} is empty.`,
+  saidDone: (name: string) =&gt; `${name} uploaded.`,
+  saidFailed: (name: string) =&gt; `${name} did not upload.`,
+  saidRemoved: (name: string) =&gt; `${name} removed.`
+};
+
+export type FileUploadProps = Omit&lt;ComponentProps&lt;'div'&gt;, 'title' | 'children'&gt; &amp; {
+  title: ReactNode;
+  /** The rules, for example &quot;PDF, JPG or PNG. Up to 5 MB each, 3 files at most.&quot; They show before the choice. */
+  rules: ReactNode;
+  /** Sends one file. Call progress with the bytes that are sent. Stop when the signal aborts. */
+  upload: (file: File, progress: (sent: number) =&gt; void, signal: AbortSignal) =&gt; Promise&lt;void&gt;;
+  /** Runs when somebody takes away a file that is already uploaded. */
+  onRemove?: (file: File) =&gt; void;
+  /** The ends of the names that you take, for example ['.pdf', '.jpg']. */
+  types?: readonly string[];
+  /** Bytes. */
+  maxSize?: number;
+  maxFiles?: number;
+  /** Shows while there are no files. */
+  empty?: ReactNode;
+  /** Your own words, for example in another language. */
+  texts?: Partial&lt;typeof TEXTS&gt;;
+};
+
+type Row = { id: number; file: File; sent: number; state: 'sending' | 'done' | 'failed'; stop: AbortController };
+
+export function FileUpload({ title, rules, upload, onRemove, types = [], maxSize = Infinity, maxFiles = Infinity, empty, texts, className = '', ...rest }: FileUploadProps) {
+  const t = { ...TEXTS, ...texts };
+  const id = useId();
+  const [rows, setRows] = useState&lt;readonly Row[]&gt;([]);
+  const [over, setOver] = useState(false);
+  const [error, setError] = useState('');
+  const [said, setSaid] = useState('');
+  const input = useRef&lt;HTMLInputElement&gt;(null);
+  const next = useRef(1);
+  const running = useRef(new Set&lt;AbortController&gt;());
+  useEffect(() =&gt; { const all = running.current; return () =&gt; all.forEach(s =&gt; s.abort()); }, []);
+
+  const change = (rowId: number, part: Partial&lt;Row&gt;) =&gt; setRows(all =&gt; all.map(r =&gt; r.id === rowId ? { ...r, ...part } : r));
+
+  const send = async (row: Row) =&gt; {
+    running.current.add(row.stop);
+    try {
+      await upload(row.file, sent =&gt; { if (!row.stop.signal.aborted) change(row.id, { sent: Math.min(sent, row.file.size) }); }, row.stop.signal);
+      if (!row.stop.signal.aborted) { change(row.id, { state: 'done' }); setSaid(t.saidDone(row.file.name)); }
+    } catch {
+      if (!row.stop.signal.aborted) { change(row.id, { state: 'failed' }); setSaid(t.saidFailed(row.file.name)); }
+    }
+    running.current.delete(row.stop);
+  };
+
+  const take = (files: Iterable&lt;File&gt;) =&gt; {
+    const add: Row[] = [];
+    let wrong = '';
+    for (const file of files) {
+      const problem = rows.length + add.length &gt;= maxFiles ? t.tooMany(maxFiles)
+        : types.length &amp;&amp; !types.some(x =&gt; file.name.toLowerCase().endsWith(x.toLowerCase())) ? t.wrongType(file.name, types.map(x =&gt; x.replace('.', '').toUpperCase()).join(', '))
+        : file.size &gt; maxSize ? t.tooBig(file.name, size(maxSize))
+        : !file.size ? t.emptyFile(file.name) : '';
+      if (problem) wrong = problem;
+      else add.push({ id: next.current++, file, sent: 0, state: 'sending', stop: new AbortController() });
+    }
+    setError(wrong);
+    setRows(all =&gt; [...all, ...add]);
+    add.forEach(r =&gt; void send(r));
+  };
+
+  // The row goes away, so the focus moves to a place that stays.
+  const remove = (row: Row) =&gt; {
+    row.stop.abort();
+    setRows(all =&gt; all.filter(r =&gt; r.id !== row.id));
+    setError('');
+    setSaid(t.saidRemoved(row.file.name));
+    input.current?.focus();
+    if (row.state === 'done') onRemove?.(row.file);
+  };
+  const retry = (row: Row, list: HTMLElement | null) =&gt; {
+    const again: Row = { ...row, sent: 0, state: 'sending', stop: new AbortController() };
+    change(row.id, again);
+    list?.querySelector&lt;HTMLElement&gt;('.out')?.focus();
+    void send(again);
+  };
+
+  return (
+    &lt;div {...rest} className={`kui-fileupload ${className}`.trim()}&gt;
+      &lt;b id={`${id}-t`}&gt;{title}&lt;/b&gt;
+      &lt;div className={over ? 'dz over' : 'dz'} onDragEnter={e =&gt; { e.preventDefault(); setOver(true); }} onDragOver={e =&gt; { e.preventDefault(); setOver(true); }} onDragLeave={() =&gt; setOver(false)}
+        onDrop={e =&gt; { e.preventDefault(); setOver(false); take(e.dataTransfer.files); }}&gt;
+        &lt;input ref={input} type=&quot;file&quot; id={id} className=&quot;sr&quot; multiple={maxFiles &gt; 1} accept={types.join(',') || undefined} aria-describedby={`${id}-t ${id}-h`}
+          onChange={e =&gt; { take([...e.target.files ?? []]); e.target.value = ''; }} /&gt;
+        &lt;label htmlFor={id}&gt;{t.choose}&lt;/label&gt;&lt;span&gt;{t.drop}&lt;/span&gt;
+      &lt;/div&gt;
+      &lt;p className=&quot;h&quot; id={`${id}-h`}&gt;{rules}&lt;/p&gt;
+      &lt;p className=&quot;er&quot; role=&quot;alert&quot;&gt;{error}&lt;/p&gt;
+      &lt;ul aria-label={t.list} hidden={!rows.length}&gt;
+        {rows.map(r =&gt; {
+          const name = r.file.name, all = size(r.file.size), out = r.state === 'sending' ? t.cancel : t.remove;
+          return (
+            &lt;li key={r.id} className={r.state === 'failed' ? 'fail' : undefined}&gt;
+              &lt;b title={name}&gt;{name}&lt;/b&gt;
+              &lt;small&gt;{r.state === 'done' ? t.uploaded(all) : r.state === 'failed' ? t.stopped : t.progress(size(r.sent), all)}&lt;/small&gt;
+              &lt;div&gt;
+                {r.state === 'failed' &amp;&amp; &lt;button type=&quot;button&quot; aria-label={`${t.retry} ${name}`} onClick={e =&gt; retry(r, e.currentTarget.parentElement)}&gt;{t.retry}&lt;/button&gt;}
+                &lt;button type=&quot;button&quot; className=&quot;out&quot; aria-label={`${out} ${name}`} onClick={() =&gt; remove(r)}&gt;{out}&lt;/button&gt;
+              &lt;/div&gt;
+              {r.state !== 'done' &amp;&amp; &lt;progress max={r.file.size} value={r.sent} aria-label={name} /&gt;}
+            &lt;/li&gt;
+          );
+        })}
+      &lt;/ul&gt;
+      {!rows.length &amp;&amp; empty &amp;&amp; &lt;p className=&quot;no&quot;&gt;{empty}&lt;/p&gt;}
+      &lt;p className=&quot;sr&quot; role=&quot;status&quot;&gt;{said}&lt;/p&gt;
+    &lt;/div&gt;
+  );
+}</code></pre></div>
+<div class="k-code"><div class="k-ch"><h3>fileupload.css</h3><button type="button" class="k-btn" data-k-copy aria-label="Copy fileupload.css">Copy</button></div><pre tabindex="0" role="region" aria-label="fileupload.css"><code>/* File upload, from kindofui: https://kindofui.vercel.app/patterns/fileupload
+   SPDX-License-Identifier: MIT-0 */
+.kui-fileupload { --body: &quot;Figtree&quot;,system-ui,sans-serif; position: relative; overflow-wrap: break-word; font: 15px/1.55 system-ui, sans-serif; color-scheme: light; display: flex; flex-direction: column; color: #1f2a30; font-size: 13px; }
+/* fonts used (all on Google Fonts): Figtree */
+.kui-fileupload, .kui-fileupload *, .kui-fileupload *::before, .kui-fileupload *::after { box-sizing: border-box; }
+.kui-fileupload button { font: inherit; cursor: pointer; }
+.kui-fileupload [hidden] { display: none !important; }
+.kui-fileupload .sr { position: absolute; width: 1px; height: 1px; padding: 0; overflow: hidden; clip-path: inset(50%); white-space: nowrap; margin: 0; }
+.kui-fileupload&gt;b { font-size: 15px; }
+.kui-fileupload .dz { flex: none; display: flex; align-items: center; gap: 12px; margin-top: 8px; padding: 10px 12px; border: 1px dashed #6b7a82; border-radius: 8px; color: #4d5a61; }
+.kui-fileupload .dz.over { border-style: solid; border-color: #0b5c74; background: #e8f2f5; }
+.kui-fileupload .dz label { flex: none; padding: 7px 14px; border-radius: 6px; background: #0b5c74; color: #fff; font-weight: 600; line-height: 1.53847em; cursor: pointer; }
+.kui-fileupload input:focus-visible+label { outline: 2px solid #1f4fbf; outline-offset: 2px; }
+.kui-fileupload p { flex: none; margin: 6px 0 0; font-size: 12px; line-height: 1.41667em; color: #4d5a61; }
+.kui-fileupload .er { color: #ad2419; font-weight: 600; }
+.kui-fileupload .er:empty { display: none; }
+.kui-fileupload .no { margin-top: 16px; font-size: 13px; line-height: 1.46154em; }
+.kui-fileupload ul { list-style: none; margin: 6px 0 0; padding: 0; min-height: 0; overflow-y: auto; }
+.kui-fileupload li { margin: 0; display: grid; grid-template-columns: 1fr auto; align-items: center; column-gap: 10px; padding: 5px 2px; border-top: 1px solid #e1e6e9; }
+.kui-fileupload li b { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-weight: 600; }
+.kui-fileupload li small { grid-row: 2; font-size: 12px; line-height: 1.33334em; color: #4d5a61; }
+.kui-fileupload li.fail small { color: #ad2419; font-weight: 600; }
+.kui-fileupload li div { grid-area: 1/2/3/3; display: flex; gap: 4px; }
+.kui-fileupload li button { min-height: 28px; padding: 3px 9px; border: 1px solid #9aa6ac; border-radius: 5px; background: #fff; color: #1f2a30; font: 600 12px/1.66667em var(--body); }
+.kui-fileupload progress { grid-column: 1/-1; width: 100%; height: 4px; margin-top: 3px; border: 0; -webkit-appearance: none; appearance: none; background: #dbe2e5; color: #0b5c74; }
+.kui-fileupload progress::-webkit-progress-bar { background: #dbe2e5; }
+.kui-fileupload progress::-webkit-progress-value { background: #0b5c74; }
+.kui-fileupload progress::-moz-progress-bar { background: #0b5c74; }
+.kui-fileupload .fail progress::-webkit-progress-value { background: #ad2419; }
+.kui-fileupload .fail progress::-moz-progress-bar { background: #ad2419; }
+@media (hover:hover) {
+  .kui-fileupload .dz label:hover { background: #074354; }
+  .kui-fileupload li button:hover { background: #eef2f4; }
+}</code></pre></div>
+<p>This is a React 19 component with TypeScript types. It uses only React and plain CSS. The files are yours, so you can change them.</p>
+</div>
+<div data-k-fw="Vue" hidden>
+<div class="k-code"><div class="k-ch"><h3>Install</h3><button type="button" class="k-btn" data-k-copy aria-label="Copy Install">Copy</button></div><pre tabindex="0" role="region" aria-label="Install" class="k-wrap"><code>npx shadcn add https://kindofui.vercel.app/r/fileupload.json</code></pre></div>
+<p>Run the command in the folder of your project. It adds one file: <code>src/kindofui/fileupload.js</code>. <a href="/parts/fileupload.js" download>Or download the file.</a></p>
+<div class="k-code"><div class="k-ch"><h3>Use in Vue</h3><button type="button" class="k-btn" data-k-copy aria-label="Copy Use in Vue">Copy</button></div><pre tabindex="0" role="region" aria-label="Use in Vue" class="k-wrap"><code>&lt;script setup&gt;
+import './kindofui/fileupload.js';
+&lt;/script&gt;
+
+&lt;template&gt;
+  &lt;component is=&quot;kui-fileupload&quot; /&gt;
+&lt;/template&gt;</code></pre></div>
+<p>This is a custom element: one file that makes a new HTML tag. The text and data are fixed until you edit the file. The CSS of your page does not style the parts inside it. A value that a person enters does not go out with your form.</p>
+</div>
+<h2 class="k-h">More in Components and UX patterns</h2>
+<ul class="k-links">
+<li><a href="/patterns/formlayout">Form layout</a><span>One column, from top to bottom, in the order in which people think of the answers.</span></li>
+<li><a href="/patterns/tagchip">Tag and chip</a><span>Both are short words in a small box. A tag only describes an item, so nothing happens when people press it.</span></li>
+<li><a href="/patterns/taginput">Tag input</a><span>A text field that turns each entry into a small tag. People can see, check and remove each entry.</span></li>
+<li><a href="/patterns/badge">Badge</a><span>A small label that adds one fact to something else: a status or a number. The word says what the status is, so color is only extra help.</span></li>
+<li><a href="/patterns/avatar">Avatar</a><span>A small picture that stands for a person. It always has something to show: the picture, then the initials, then an icon.</span></li>
+</ul>
+</main>
+<footer class="k-foot"><a href="/#fileupload">See this pattern in the full library</a></footer>
+<div id="k-say" role="status" style="position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)"></div>
+</div>
+<script>
+document.querySelectorAll('.s-file:not([data-started])').forEach(demo => {
+  // An id can be on a page only one time. The second copy gets "-copy2" after each id, the third "-copy3".
+  let copy = 1; while (document.querySelector(`.s-file[data-started="${copy}"]`)) copy++;
+  demo.dataset.started = copy;
+  const end = copy > 1 ? '-copy' + copy : '';
+  const own = id => id.endsWith(end) ? id : id + end;
+  demo.querySelectorAll('[id], [aria-describedby], [for]').forEach(el => {
+    for (const name of ['id', 'aria-describedby', 'for']) if (el.hasAttribute(name)) el.setAttribute(name, el.getAttribute(name).split(' ').map(own).join(' '));
+  });
+  const $ = (s, r = demo) => r.querySelector(s.replace(/#[\w-]+/g, own)), $$ = (s, r = demo) => [...r.querySelectorAll(s.replace(/#[\w-]+/g, own))];
+
+  // file upload: the progress is a timer, nothing is sent; the first file stops half way so that Retry can be tried
+  (() => { const s = demo; const inp = $('input', s), dz = $('.dz', s), ul = $('ul', s), er = $('.er', s), no = $('.no', s), st = $('.st', s), MB = 1048576; let broke = false;
+    const size = n => n >= MB ? (n / MB).toFixed(1) + ' MB' : Math.max(1, Math.round(n / 1024)) + ' KB';
+    const room = () => { no.hidden = !!ul.children.length; };
+    const add = f => { const li = document.createElement('li'); li.innerHTML = '<b></b><small></small><div><button type="button" class="again" hidden>Retry</button><button type="button" class="out">Cancel</button></div><progress max="100" value="0"></progress>';
+      const name = $('b', li), info = $('small', li), bar = $('progress', li), again = $('.again', li), out = $('.out', li); let p = 0, timer; name.textContent = name.title = f.name; bar.setAttribute('aria-label', 'Upload of ' + f.name); again.setAttribute('aria-label', 'Retry ' + f.name);
+      const word = (b, t) => { b.textContent = t; b.setAttribute('aria-label', t + ' ' + f.name); };
+      const run = () => { li.classList.remove('fail'); again.hidden = true; bar.hidden = false; word(out, 'Cancel'); timer = setInterval(() => { p = Math.min(100, p + 5); bar.value = p; info.textContent = `${size(f.size * p / 100)} of ${size(f.size)}`;
+        if (p === 55 && !broke) { broke = true; clearInterval(timer); li.classList.add('fail'); info.textContent = 'The connection stopped.'; st.textContent = f.name + ' did not upload.'; again.hidden = false; word(out, 'Remove'); }
+        if (p === 100) { clearInterval(timer); bar.hidden = true; info.textContent = size(f.size) + ', uploaded'; st.textContent = f.name + ' uploaded.'; word(out, 'Remove'); } }, 90); };
+      again.addEventListener('click', () => { p = 0; run(); out.focus(); });
+      out.addEventListener('click', () => { clearInterval(timer); li.remove(); er.textContent = ''; st.textContent = f.name + ' removed.'; room(); inp.focus(); });
+      ul.append(li); info.textContent = size(f.size); run(); };
+    const take = files => { er.textContent = ''; for (const f of files) { const bad = ul.children.length >= 3 ? 'You can add 3 files at most.' : !/\.(pdf|jpe?g|png)$/i.test(f.name) ? `${f.name} must be a PDF, JPG or PNG.` : f.size > 5 * MB ? `${f.name} must be smaller than 5 MB.` : !f.size ? `${f.name} is empty.` : ''; if (bad) { er.textContent = bad; continue; } add(f); } room(); };
+    inp.addEventListener('change', () => { take(inp.files); inp.value = ''; });
+    ['dragenter', 'dragover'].forEach(k => dz.addEventListener(k, e => { e.preventDefault(); dz.classList.add('over'); })); dz.addEventListener('dragleave', () => dz.classList.remove('over'));
+    dz.addEventListener('drop', e => { e.preventDefault(); dz.classList.remove('over'); take(e.dataTransfer.files); });
+  })();
+});
+</script>
+<script>
+(() => {
+/* ---------- Break it, the button: only the open card and the pattern page have it. The first press loads the tool (src/break/break-it.js) ---------- */
+/* stands under the demo, in one bar with the State menu. code() gives the html, css and js that visitors copy. Returns a switch: true puts the bar in, false takes it out */
+function breakBar(stage, id, code) {
+  if (/^(kinetic|genz)$/.test(id)) return () => {};   /* a moving band of words and a collage: nothing to press, and their words run over the edges on purpose */
+  const root = document.createElement('div'); root.className = 'brk'; root.innerHTML = '<div class="brk-bar"><button type="button" class="brk-open" aria-expanded="false">Break it</button></div><p class="brk-say" role="status">Put this demo under stress. The result is measured here, in your browser.</p>';
+  const open = root.querySelector('button'), line = root.querySelector('p'); let tool = null, menu = null;
+  const load = () => window.kuiBreakIt ? 0 : new Promise((ok, no) => { const s = document.createElement('script'); s.src = '/patterns/break-it.js'; s.onload = ok; s.onerror = () => { s.remove(); no(); }; document.head.append(s); });
+  open.addEventListener('click', async () => { if (!tool) { try { await load(); } catch (_) { root.classList.remove('brk-two'); line.textContent = 'This tool did not load. Check the network, then press the button again.'; return; } root.classList.toggle('brk-two', !!menu); tool = tool || window.kuiBreakIt(stage, id, code, root); } tool(open.ariaExpanded !== 'true'); });
+  return on => { if (!on) { if (tool) tool(false); if (menu) stage.after(menu); root.remove(); return; }
+    menu = stage.parentNode.querySelector('.state-menu'); stage.after(root); if (!menu) return; root.prepend(menu); root.classList.add('brk-two');
+    /* "Long text" is in this bar, where it works together with the other stresses. The State menu keeps it in the code and in the prompt */
+    const o = [...menu.querySelectorAll('option')].find(x => x.textContent === 'Long text'); if (o) o.remove(); };
+}
+const st = document.querySelector('.k-demo .stage'), c = n => { const p = document.querySelector('[data-k-fw="HTML"] pre[aria-label="' + n + '"]'); return p ? p.textContent : ''; };
+breakBar(st, 'fileupload', () => ({ html: c('HTML'), css: c('CSS'), js: c('JavaScript') }))(true);
+/* ---------- A demo that scrolls and holds nothing to focus: its frame takes the focus, so the arrow keys scroll it in every browser ---------- */
+/* Also on the pattern pages. Only while it scrolls. Copied code does not have it. A card is measured when it comes near the screen, not when the page loads */
+function rollKeys(stages) {
+  const FOC = 'a[href],button,input,select,textarea,summary,[tabindex],[contenteditable=true]', mine = new WeakMap();
+  const rolls = e => { const h = e.scrollHeight > e.clientHeight + 1, w = e.scrollWidth > e.clientWidth + 1; if ((!h && !w) || !e.clientWidth) return false; const c = e.ownerDocument.defaultView.getComputedStyle(e); return (h && /auto|scroll/.test(c.overflowY)) || (w && /auto|scroll/.test(c.overflowX)); };
+  const holds = e => [...e.querySelectorAll(FOC)].some(x => !mine.has(x) && x.tabIndex >= 0 && !x.disabled && x.checkVisibility({ visibilityProperty: true }));
+  function check(st) {
+    /* the keys of a list box or a menu come from its own control */
+    const all = [st, ...st.querySelectorAll('*')], on = all.filter(e => rolls(e) && (mine.has(e) || !e.matches('[tabindex="0"],input,select,textarea,[role=listbox],[role=menu]')) && !e.closest('[aria-hidden=true],[inert]') && !holds(e));
+    for (const e of all) {
+      if (on.includes(e)) { const add = mine.get(e) || {}; mine.set(e, add);
+        if (!e.hasAttribute('role') && /^(DIV|SPAN|PRE|FIGURE)$/.test(e.tagName)) add.role = 'group';
+        if (!e.hasAttribute('aria-label') && !e.hasAttribute('aria-labelledby')) add['aria-label'] = e === st ? 'Demo, scrolls' : 'Part of the demo, scrolls';
+        Object.assign(add, { tabindex: '0', 'data-roll': '' }); for (const k in add) if (e.getAttribute(k) !== add[k]) e.setAttribute(k, add[k]);
+      } else if (mine.has(e) && e !== e.ownerDocument.activeElement) { for (const k in mine.get(e)) e.removeAttribute(k); mine.delete(e); }
+    }
+  }
+  const wait = new Set(), soon = st => { if (!st || wait.has(st)) return; wait.add(st); setTimeout(() => { wait.delete(st); check(st); }, 300); };
+  const size = new ResizeObserver(es => es.forEach(x => soon(x.target)));
+  const words = new MutationObserver(ms => ms.forEach(m => soon((m.target.closest ? m.target : m.target.parentElement).closest('.stage'))));
+  const near = new IntersectionObserver(es => es.forEach(x => { if (!x.isIntersecting) return; near.unobserve(x.target); check(x.target); size.observe(x.target); words.observe(x.target, { childList: true, subtree: true, attributes: true, attributeFilter: ['hidden', 'data-state'] }); }), { rootMargin: '200px 0px' });
+  stages.forEach(st => near.observe(st));
+  return check;
+}
+window.kuiRolls = rollKeys([st]);
+})();
+</script>
+<script>
+(() => {
+/* Count: the uploads that the form refuses before one photo goes through. Both versions have the same photos and the same limits. */
+const PAIR = {
+  task: 'Add one photo of yourself to the library card.',
+  count: 'The page counts the uploads that fail.', unit: ['upload that failed', 'uploads that failed'],
+  bad: 'tells you the limits only after the upload.', good: 'tells you the limits before you choose.',
+  why: 'People wait for the upload and then learn that the file is wrong. On a slow connection, each try costs minutes.',
+  fine: 'It is not fine. If the form can refuse a file, it must say first what it takes.',
+  same: 'Did you choose the small JPG first by chance? Start again, and choose the photo that you like.',
+  src: ['U.S. Web Design System, File input', 'https://designsystem.digital.gov/components/file-input/'],
+  run(st, bad, report) {
+    const files = [['On the beach', 'HEIC', 3.1], ['At the office', 'PNG', 6.4], ['Passport scan', 'PDF', 0.8], ['In the garden', 'JPG', 1.6]]; let n = 0, busy = 0;
+    st.innerHTML = `<h3>Photo for your library card</h3><p class="kp-sub">${bad ? 'Choose a photo from your phone.' : 'Choose a photo from your phone. JPG or PNG, not larger than 2 MB.'}</p><ul class="kp-ls">${files.map(([t, k, m]) => `<li><button type="button"><b>${t}</b><span class="kp-sub">${k}, ${m} MB</span></button></li>`).join('')}</ul><p role="status"></p>`;
+    const say = st.querySelector('[role=status]');
+    st.querySelectorAll('button').forEach((b, i) => b.addEventListener('click', () => { if (busy) return; const [t, k, m] = files[i]; say.textContent = `Uploading ${t}…`;
+      busy = setTimeout(() => { busy = 0; const no = !/JPG|PNG/.test(k) ? 'The photo must be a JPG or PNG.' : m > 2 ? 'The photo must not be larger than 2 MB.' : ''; if (no) { n++; say.textContent = `Not uploaded. ${no}`; return; } say.textContent = `${t} is now on your card.`; report(n); }, 1200); }));
+    return () => clearTimeout(busy);
+  }
+};
+/* "Try both versions": one runner for every pair. scripts/pattern-pages.cjs puts it in a page together with the one PAIR of that page.
+   PAIR.run(st, bad, report) draws one version in st. `bad` is the only thing that it gets, so only one thing can change between A and B.
+   It calls report(n) with the one number that it measured, and it can return a function that stops its timers. A lower number is always better.
+   PAIR.src is [name, address] of the source for the better version. Without it, the page says that this is our own advice.
+   Both versions live outside .stage, so they never enter the copied code, the prompts, p/ or patterns.json. */
+const box = document.getElementById('kp-box'), badV = PAIR.flip ? 'B' : 'A', goodV = PAIR.flip ? 'A' : 'B', other = v => v === 'A' ? 'B' : 'A';
+box.innerHTML = `<div class="kp-bar" role="group" aria-label="Version"><button type="button" class="k-btn" data-v="A">Version A</button><button type="button" class="k-btn" data-v="B">Version B</button><button type="button" class="k-btn kp-again">Start again</button></div>
+<div class="kp-st" role="group" tabindex="-1"></div>
+<dl class="kp-res"><div><dt>Version A</dt><dd data-r="A">Not tried</dd></div><div><dt>Version B</dt><dd data-r="B">Not tried</dd></div></dl>
+<p class="kp-say" role="status"></p>
+<div class="kp-acts"><button type="button" class="k-btn kp-next" hidden></button><button type="button" class="k-btn kp-show">Just show me</button></div>
+<div class="kp-why" role="group" aria-label="The difference" tabindex="-1" hidden></div>`;
+const kp = s => box.querySelector(s), st = kp('.kp-st'), next = kp('.kp-next'), got = {};
+let cur = 'A', halt = null, told = false, run = 0;
+const words = n => PAIR.unit[n === 1 ? 0 : 1];
+function draw(v) {
+  cur = v; if (halt) halt(); const me = ++run; let done = false;
+  st.replaceChildren(); st.scrollTop = 0; st.toggleAttribute('data-bad', v === badV); st.setAttribute('aria-label', 'Version ' + v);
+  box.querySelectorAll('[data-v]').forEach(b => b.setAttribute('aria-pressed', b.dataset.v === v));
+  halt = PAIR.run(st, v === badV, n => { if (done || me !== run) return; done = true; result(v, n); }) || null;
+  offer();
+}
+/* the button for the next step: the version that has no result yet, or the better version at the end */
+function offer() {
+  const v = told ? goodV : other(cur); next.hidden = told ? cur === goodV : !(cur in got) || v in got;
+  next.dataset.to = v; next.textContent = told ? `Open version ${v}, the better one` : `Try version ${v}`;
+}
+function result(v, n) {
+  got[v] = n; const d = kp(`[data-r="${v}"]`), b = document.createElement('b'); b.textContent = n.toLocaleString('en'); d.replaceChildren(b, words(n));
+  if (!('A' in got && 'B' in got)) kp('.kp-say').textContent = `Version ${v}: ${n.toLocaleString('en')} ${words(n)}. Now do the same task in version ${other(v)}.`;
+  else { why(); kp('.kp-say').textContent = got[badV] > got[goodV] ? `Version ${goodV} is the better one. These are only your own two numbers, and one try proves little.` : 'Your two results do not show the difference. ' + PAIR.same; }
+  offer();
+}
+function why() {
+  const from = PAIR.src ? `<a href="${PAIR.src[1]}" rel="noopener">${PAIR.src[0]}</a>` : 'This is our own advice.'; told = true; kp('.kp-show').hidden = true; const w = kp('.kp-why'); w.hidden = false;
+  w.innerHTML = `<dl class="k-facts"><div><dt>The one difference</dt><dd>Version ${badV} ${PAIR.bad} Version ${goodV} ${PAIR.good}</dd></div><div><dt>Why it matters</dt><dd>${PAIR.why}</dd></div><div><dt>When version ${badV} is fine</dt><dd>${PAIR.fine}</dd></div><div><dt>Source</dt><dd>${from}</dd></div></dl>`;
+}
+kp('.kp-bar').addEventListener('click', e => { const b = e.target.closest('button'); if (b) draw(b.dataset.v || cur); });
+next.addEventListener('click', () => { draw(next.dataset.to); st.focus({ preventScroll: true }); st.scrollIntoView({ block: 'nearest' }); });
+kp('.kp-show').addEventListener('click', () => { why(); draw(goodV); kp('.kp-say').textContent = `This is version ${goodV}, the better one. You can still do the task in both versions.`; kp('.kp-why').focus({ preventScroll: true }); });
+draw('A');
+})();
+</script>
+<script>
+(() => {
+  const say = document.getElementById('k-say');
+  document.querySelectorAll('[data-k-copy]').forEach(b => b.addEventListener('click', async () => {
+    const pre = b.closest('.k-code,.k-add').querySelector('pre'); let ok = true;
+    try { await navigator.clipboard.writeText(pre.textContent); } catch (_) { ok = false; const r = document.createRange(); r.selectNodeContents(pre); const s = getSelection(); s.removeAllRanges(); s.addRange(r); }
+    b.textContent = ok ? 'Copied' : 'Press Ctrl+C'; say.textContent = ok ? 'Copied' : 'The text is selected. Press Ctrl+C to copy it.';
+    setTimeout(() => { b.textContent = 'Copy'; say.textContent = ''; }, 2000);
+  }));
+})();
+(() => {
+  const pick = document.getElementById('k-pick'), show = v => document.querySelectorAll('[data-k-fw]').forEach(e => { e.hidden = e.dataset.kFw !== v; });
+  pick.hidden = false; let v = null; try { v = localStorage.getItem('kui-code'); } catch (_) {}
+  const old = [...pick.querySelectorAll('input')].find(i => i.value === v); if (old) old.checked = true;
+  show(pick.querySelector('input:checked').value);
+  pick.addEventListener('change', e => { show(e.target.value); try { localStorage.setItem('kui-code', e.target.value); } catch (_) {} });
+})();
+document.querySelectorAll('.k-shot img').forEach(i => { const lost = () => { i.parentNode.hidden = true; i.parentNode.nextElementSibling.hidden = false; }; if (i.complete && !i.naturalWidth) lost(); else i.addEventListener('error', lost); });
+</script>
+</body>
+</html>

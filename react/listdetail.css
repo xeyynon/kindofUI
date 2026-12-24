@@ -1,0 +1,16 @@
+/* List-detail (master-detail), from kindofui: https://kindofui.vercel.app/patterns/listdetail
+   SPDX-License-Identifier: MIT-0 */
+.kui-listdetail { --display: "Bricolage Grotesque",system-ui,sans-serif; position: relative; font: 15px/1.55 system-ui, sans-serif; color-scheme: light; overflow-wrap: anywhere; display: grid; grid-template-columns: 44% minmax(0,1fr); background: #fff; color: #1f2430; font-size: 12px; height: 290px; }
+/* fonts used (all on Google Fonts): Bricolage Grotesque */
+.kui-listdetail, .kui-listdetail *, .kui-listdetail *::before, .kui-listdetail *::after { box-sizing: border-box; }
+.kui-listdetail button { font: inherit; cursor: pointer; }
+.kui-listdetail ul { list-style: none; margin: 0; padding: 0; border-right: 1px solid #eef0f3; overflow-y: auto; }
+.kui-listdetail li { border-bottom: 1px solid #f2f3f6; }
+.kui-listdetail li button { all: unset; display: grid; gap: 1px; padding: 9px 12px; width: 100%; box-sizing: border-box; cursor: pointer; }
+.kui-listdetail li button:focus-visible { outline: 2px solid #3557e0; outline-offset: -2px; }
+.kui-listdetail li span { color: #6e6e6e; font-size: 11px; }
+.kui-listdetail li.on { background: #eef1ff; box-shadow: inset 3px 0 #3557e0; }
+.kui-listdetail .dt { padding: 14px; display: grid; gap: 6px; align-content: start; min-width: 0; overflow-y: auto; }
+.kui-listdetail .dt small { color: #6e6e6e; }
+.kui-listdetail .dt p { margin: 0; color: #555; line-height: 1.5; }
+.kui-listdetail .dt h3 { margin: 0; font: 700 15px var(--display); }

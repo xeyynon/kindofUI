@@ -1,0 +1,25 @@
+{
+ "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+ "name": "react-tabletotal",
+ "type": "registry:item",
+ "title": "Table total for React",
+ "description": "A total says what it adds up. When a filter hides rows, the total of the rows on the screen is not the total of everything. Name both totals.",
+ "categories": [
+  "honest"
+ ],
+ "files": [
+  {
+   "path": "react/tabletotal.tsx",
+   "type": "registry:file",
+   "target": "~/src/kindofui/react/tabletotal.tsx",
+   "content": "// Table total, from kindofui: https://kindofui.vercel.app/patterns/tabletotal\n// SPDX-License-Identifier: MIT-0\nimport type { ComponentProps, ReactNode } from 'react';\nimport './tabletotal.css';\n\nexport type TotalsTableProps = Omit<ComponentProps<'div'>, 'children'> & {\n  caption: ReactNode;\n  /** The names of the two columns. */\n  columns: readonly [ReactNode, ReactNode];\n  /** The rows on the screen, after the filter. */\n  rows: readonly { name: string; value: number }[];\n  /** Names the total of the rows on the screen, for example \"These 3 stores\". The table adds it up. */\n  shown: ReactNode;\n  /** The total of everything. Say what it counts, for example \"All 8 stores, all areas\". */\n  all?: { name: ReactNode; value: number };\n  /** Writes a number, for example as money. */\n  format?: (value: number) => string;\n};\n\n/** Each total says what it adds up. */\nexport function TotalsTable({ caption, columns, rows, shown, all, format = String, className = '', ...rest }: TotalsTableProps) {\n  return (\n    <div {...rest} className={`kui-tabletotal ${className}`.trim()}>\n      <table>\n        <caption>{caption}</caption>\n        <thead><tr><th scope=\"col\">{columns[0]}</th><th scope=\"col\">{columns[1]}</th></tr></thead>\n        <tbody>{rows.map(r => <tr key={r.name}><th scope=\"row\">{r.name}</th><td>{format(r.value)}</td></tr>)}</tbody>\n        <tfoot>\n          <tr><th scope=\"row\">{shown}</th><td>{format(rows.reduce((sum, r) => sum + r.value, 0))}</td></tr>\n          {all && <tr><th scope=\"row\">{all.name}</th><td>{format(all.value)}</td></tr>}\n        </tfoot>\n      </table>\n    </div>\n  );\n}\n"
+  },
+  {
+   "path": "react/tabletotal.css",
+   "type": "registry:file",
+   "target": "~/src/kindofui/react/tabletotal.css",
+   "content": "/* Table total, from kindofui: https://kindofui.vercel.app/patterns/tabletotal\n   SPDX-License-Identifier: MIT-0 */\n.kui-tabletotal { --body: \"Figtree\",system-ui,sans-serif; position: relative; overflow-wrap: break-word; color-scheme: light; height: auto; color: #1f2430; font: 13px/1.4 var(--body); display: flex; flex-direction: column; gap: 7px; }\n/* fonts used (all on Google Fonts): Figtree */\n.kui-tabletotal, .kui-tabletotal *, .kui-tabletotal *::before, .kui-tabletotal *::after { box-sizing: border-box; }\n.kui-tabletotal table { width: 100%; border-collapse: collapse; font-size: 13px; }\n.kui-tabletotal caption { text-align: left; font-weight: 600; font-size: 14px; padding-bottom: 3px; }\n.kui-tabletotal th, .kui-tabletotal td { padding: 4px 0; border-top: 1px solid #e3e6ec; font-weight: 400; text-align: left; vertical-align: top; }\n.kui-tabletotal td, .kui-tabletotal th:last-child { text-align: right; padding-left: 12px; font-variant-numeric: tabular-nums; }\n.kui-tabletotal thead th { border: 0; font-size: 12px; color: #5b6475; }\n.kui-tabletotal :is(caption,tbody th) { overflow-wrap: anywhere; }\n.kui-tabletotal tfoot :is(th,td) { font-weight: 600; }\n.kui-tabletotal tfoot tr:first-child>* { border-color: #868e9c; }\n"
+  }
+ ],
+ "docs": "React 19 and TypeScript. Import from ./kindofui/react/tabletotal. Help: https://kindofui.vercel.app/patterns/tabletotal"
+}

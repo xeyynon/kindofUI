@@ -1,0 +1,19 @@
+/* Tag input, from kindofui: https://kindofui.vercel.app/patterns/taginput
+   SPDX-License-Identifier: MIT-0 */
+.kui-taginput { --body: "Figtree",system-ui,sans-serif; position: relative; overflow-wrap: break-word; font: 15px/1.55 system-ui, sans-serif; color-scheme: light; color: #1f2430; display: grid; gap: 7px; align-content: start; font-size: 13px; }
+/* fonts used (all on Google Fonts): Figtree */
+.kui-taginput, .kui-taginput *, .kui-taginput *::before, .kui-taginput *::after { box-sizing: border-box; }
+.kui-taginput button { font: inherit; cursor: pointer; }
+.kui-taginput label { font-weight: 600; }
+.kui-taginput .box { display: flex; flex-wrap: wrap; gap: 6px; align-content: flex-start; min-height: 92px; max-height: 120px; overflow: auto; border: 1px solid #868e9c; border-radius: 8px; padding: 8px; cursor: text; }
+.kui-taginput .box:focus-within { outline: 2px solid #3557e0; outline-offset: 1px; }
+.kui-taginput ul { display: contents; list-style: none; margin: 0; padding: 0; }
+.kui-taginput li { display: flex; align-items: center; max-width: 100%; min-height: 28px; padding-left: 9px; border-radius: 5px; background: #e8ecf3; }
+.kui-taginput li span { min-width: 0; overflow-wrap: anywhere; }
+.kui-taginput li button { width: 26px; height: 28px; flex: none; border: 0; background: none; color: #475063; font: 16px/1 var(--body); cursor: pointer; }
+.kui-taginput li button:hover { color: #1f2430; }
+.kui-taginput li.dup { background: #fbdcb0; }
+.kui-taginput input { flex: 1; min-width: 90px; height: 28px; border: 0; outline: 0; background: none; font: 13px var(--body); color: #1f2430; }
+.kui-taginput p { margin: 0; }
+.kui-taginput .h { color: #5b6475; font-size: 12px; }
+.kui-taginput .st { min-height: 20px; }

@@ -6,6 +6,7 @@
 <script>try{var kt=localStorage.getItem("kui-theme");if(kt==="light"||kt==="dark")document.documentElement.setAttribute("data-theme",kt)}catch(e){}</script>
 <script>window.va=window.va||function(){(window.vaq=window.vaq||[]).push(arguments)};</script>
 <script defer src="/_vercel/insights/script.js"></script>
+<script>addEventListener("load",function(){try{navigator.serviceWorker.register("/sw.js").catch(function(){})}catch(e){}})</script>
 <title>Number stepper: live demo, when to use it and code | kindofui</title>
 <meta name="description" content="A number field with a minus and a plus button. It is good for small changes to a small number. People can also type the number.">
 <link rel="canonical" href="https://kindofui.vercel.app/patterns/numstep">
@@ -34,7 +35,7 @@ body{margin:0;background:var(--k-bg);color:var(--k-fg);font:400 16px/1.6 Figtree
 .k-page a{color:var(--k-fg);text-underline-offset:3px}
 .k-top nav a{font-size:14px;font-weight:500;text-decoration:none}
 .k-page a:hover{text-decoration:underline}
-.k-page a:focus-visible,.k-btn:focus-visible,.k-code pre:focus-visible{outline:2px solid var(--k-accent);outline-offset:2px}
+.k-page a:focus-visible,.k-btn:focus-visible,.k-code pre:focus-visible,.k-add pre:focus-visible{outline:2px solid var(--k-accent);outline-offset:2px}
 .k-sec{margin:0 0 4px;font-size:14px;color:var(--k-muted)}
 .k-page h1{margin:0 0 12px;font:700 39px/1.12 "Bricolage Grotesque",system-ui,sans-serif;letter-spacing:-.02em;overflow-wrap:anywhere}
 .k-page h2.k-h{margin:40px 0 12px;font:700 25px/1.15 "Bricolage Grotesque",system-ui,sans-serif;letter-spacing:-.01em}
@@ -43,31 +44,64 @@ body{margin:0;background:var(--k-bg);color:var(--k-fg);font:400 16px/1.6 Figtree
 .k-facts{margin:24px 0 0}
 .k-facts div{padding:12px 0;border-bottom:1px solid var(--k-line)}
 .k-facts dt{font-weight:600}
-.k-facts dd{margin:0;color:var(--k-muted)}
-.k-code{margin:0 0 20px}
+.k-facts dd{margin:0;color:var(--k-muted);overflow-wrap:anywhere}
+.k-facts ul{margin:0;padding:0 0 0 20px}
+.k-facts li{margin:2px 0}
+.k-sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.k-code,.k-add{margin:0 0 20px}
 .k-ch{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:8px}
 .k-ch h3{margin:0;font:600 16px/1.4 Figtree,system-ui,sans-serif}
-.k-code pre{margin:0;max-height:360px;overflow:auto;padding:14px;border:1px solid var(--k-line);border-radius:10px;background:var(--k-surface);color:var(--k-fg);font:13px/1.55 "JetBrains Mono",ui-monospace,monospace;tab-size:2}
+.k-code pre,.k-add pre{margin:0;max-height:360px;overflow:auto;padding:14px;border:1px solid var(--k-line);border-radius:10px;background:var(--k-surface);color:var(--k-fg);font:13px/1.55 "JetBrains Mono",ui-monospace,monospace;tab-size:2}
 .k-code pre.k-wrap{white-space:pre-wrap;overflow-wrap:anywhere}
+.k-more summary{display:list-item;padding:10px 0;font-weight:600;cursor:pointer}
+.k-more p{margin:0 0 12px;color:var(--k-muted)}
 .k-btn{min-height:36px;padding:0 12px;border:1px solid var(--k-line);border-radius:10px;background:var(--k-surface);color:var(--k-fg);font:500 14px/1.2 Figtree,system-ui,sans-serif;cursor:pointer}
 .k-btn:hover{border-color:var(--k-field)}
+.k-pick{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin:0 0 20px;padding:0;border:0;min-width:0}
+.k-pick[hidden],[data-k-fw][hidden]{display:none}
+.k-pick legend{float:left;margin-right:4px;padding:0;color:var(--k-muted)}
+.k-pick label{position:relative}
+.k-pick input{position:absolute;opacity:0;width:1px;height:1px}
+.k-pick span{display:inline-flex;align-items:center;min-height:36px;padding:0 14px;border:1px solid var(--k-line);border-radius:10px;background:var(--k-surface);font:500 14px/1.2 Figtree,system-ui,sans-serif;cursor:pointer}
+.k-pick input:checked+span{background:var(--k-fg);border-color:var(--k-fg);color:var(--k-bg)}
+.k-pick input:focus-visible+span{outline:2px solid var(--k-accent);outline-offset:2px}
+[data-k-fw]>p{margin:0 0 20px}
+[data-k-fw]>p code{font:14px/1.5 "JetBrains Mono",ui-monospace,monospace;overflow-wrap:anywhere}
+.k-shot{margin:6px 0 4px}
+.k-shot>a{display:block;width:fit-content;max-width:100%}
+.k-shot>a[hidden]{display:none}
+.k-shot img{display:block;max-width:100%;height:auto;border:1px solid var(--k-line);border-radius:8px;box-sizing:border-box}
+.k-shot figcaption{margin-top:10px}
+.k-shot figcaption p{margin:0 0 4px}
+.k-shot .k-small{font-size:14px}
+.k-shot b{font-weight:600;color:var(--k-fg)}
 .k-links{list-style:none;margin:0;padding:0}
 .k-links li{border-bottom:1px solid var(--k-line);padding:4px 0 10px}
 .k-links span{display:block;font-size:14px;color:var(--k-muted)}
 .k-wide .k-links{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,340px),1fr));gap:0 32px}
+.k-keys dl{margin:0}
+.k-keys dl>div{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2fr);gap:0 20px;padding:8px 0;border-bottom:1px solid var(--k-line)}
+.k-keys dd{margin:0;color:var(--k-muted)}
+.k-keys h3{margin:20px 0 4px;font:600 16px/1.4 Figtree,system-ui,sans-serif}
+.k-keys kbd{display:inline-block;padding:0 7px;border:1px solid var(--k-line);border-radius:6px;background:var(--k-surface);font:500 14px/1.6 Figtree,system-ui,sans-serif;white-space:nowrap}
+.k-keys p{margin:12px 0 0;font-size:14px;color:var(--k-muted)}
 .k-foot{margin-top:48px;font-size:14px;color:var(--k-muted)}
 @media (max-width:640px){.k-page h1{font-size:31px}.k-lead{font-size:16px}}
-@media (pointer:coarse){.k-btn{min-height:44px}}
+@media (max-width:430px){.k-keys dl>div{grid-template-columns:minmax(0,1fr)}}
+@media (pointer:coarse){.k-btn,.k-pick span{min-height:44px}}
+@media (forced-colors:active){.k-pick input:checked+span{forced-color-adjust:none;background:Highlight;color:HighlightText}}
 @media (prefers-reduced-motion:reduce){.k-demo *,.k-demo *::before,.k-demo *::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}}
 </style>
 <style>
 :root { --body: "Figtree",system-ui,sans-serif; }
 /* fonts used (all on Google Fonts): Figtree */
+/* the tag styles of your page do not change this demo */
+.s-num :where(button, input, label, p, b, i) { all: revert; }
 /* base styles the site gives every demo (scoped to this demo) */
 .s-num, .s-num *, .s-num *::before, .s-num *::after { box-sizing: border-box; }
-.s-num { position: relative; height: 290px; border-bottom: 1px solid transparent; overflow: hidden; font: 15px/1.55 system-ui, sans-serif; color: #1f2430; color-scheme: light; }
+.s-num { position: relative; height: 290px; border-bottom: 1px solid transparent; overflow: hidden auto; overflow-wrap: break-word; font: 15px/1.55 system-ui, sans-serif; color: #1f2430; color-scheme: light; }
 .s-num button { font: inherit; cursor: pointer; }
-.s-num { background: #fff; color: #1f2430; padding: 22px 20px; display: grid; gap: 14px; align-content: start; font-size: 13px; }
+.s-num { overflow-wrap: anywhere; background: #fff; color: #1f2430; padding: 22px 20px; display: grid; gap: 14px; align-content: start; font-size: 13px; }
 .s-num .it { display: flex; gap: 12px; align-items: center; }
 .s-num .it i { width: 46px; height: 52px; border-radius: 6px; background: #6b4423; flex: none; }
 .s-num .it div { display: grid; }
@@ -85,10 +119,72 @@ body{margin:0;background:var(--k-bg);color:var(--k-fg);font:400 16px/1.6 Figtree
 .s-num .tot b { font-size: 17px; font-variant-numeric: tabular-nums; }
 
 </style>
+<style>
+/* One form for every "Try both versions" part. All names start with kp-, so the code of a demo cannot clash with them. */
+.kp-task{margin:0 0 4px;font-weight:500}
+.kp-note{margin:0 0 16px;color:var(--k-muted)}
+.kp-bar{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:12px}
+.kp-bar .kp-again{margin-left:auto}
+.kp-bar [aria-pressed="true"]{border-color:var(--k-fg);background:var(--k-fg);color:var(--k-bg)}
+.kp-st{box-sizing:border-box;max-width:420px;min-height:300px;margin:0 auto;padding:16px;border:1px solid var(--k-line);border-radius:14px;background:var(--k-surface);font-size:15px;line-height:1.5;overflow-wrap:anywhere}
+.kp-st *,.kp-st *::before{box-sizing:border-box}
+.kp-st h3,.kp-st h4,.kp-st p,.kp-st ul{margin:0;padding:0;list-style:none}
+.kp-st h3{font:600 17px/1.4 Figtree,system-ui,sans-serif}
+.kp-st button,.kp-st input,.kp-st textarea{font:inherit;color:inherit}
+.kp-st button{min-height:44px;cursor:pointer}
+.kp-st input,.kp-st textarea{border:1px solid var(--k-field);border-radius:8px;background:var(--k-surface);padding:9px 12px;font-size:16px}
+.kp-st label{display:block;margin-bottom:6px;font-weight:500}
+.kp-st .kp-sub{color:var(--k-muted);font-size:14px}
+.kp-st .kp-go{padding:0 18px;border:0;border-radius:8px;background:var(--k-fg);color:var(--k-surface);font-weight:600}
+.kp-st [role="alert"],.kp-st [role="status"]{min-height:24px;margin-top:12px}
+.kp-st:focus-visible,.kp-st :focus-visible,.kp-why:focus-visible{outline:2px solid var(--k-accent);outline-offset:2px}
+.kp-res{display:grid;grid-template-columns:1fr 1fr;gap:0 24px;margin:16px 0 0}
+.kp-res div{padding:12px 0;border-top:1px solid var(--k-line)}
+.kp-res dt{font-size:14px;color:var(--k-muted)}
+.kp-res dd{margin:0}
+.kp-res b{display:block;font:700 31px/1.2 "Bricolage Grotesque",system-ui,sans-serif;font-variant-numeric:tabular-nums}
+.kp-say{min-height:26px;margin:4px 0 12px}
+.kp-acts{display:flex;flex-wrap:wrap;gap:8px}
+.kp-why{margin-top:16px}
+.kp-why .k-facts{margin:0}
+.k-page .kp-acts [hidden],.k-page .kp-why[hidden]{display:none}
+@media (pointer:coarse){.kp-bar .k-btn,.kp-acts .k-btn{min-height:44px}}
+.kp-st .kp-sub{margin-bottom:20px}
+.kp-lab{margin-bottom:6px;font-weight:500}
+.kp-num{display:flex;gap:8px}
+.kp-num button{width:48px;border:1px solid var(--k-field);border-radius:8px;background:var(--k-surface);font-size:20px}
+.kp-st .kp-num .kp-y{display:flex;align-items:center;justify-content:center;width:112px;min-height:46px;border:1px solid var(--k-field);border-radius:8px;font-size:18px;text-align:center;font-variant-numeric:tabular-nums}
+.kp-st{min-height:190px}
+</style>
+<style>
+/* ---------- Break it: the bar under the open demo, in the look of the State menu (src/js/30-break-it.js) ---------- */
+.brk{display:flex;flex-wrap:wrap;gap:6px 16px;align-items:center;padding:10px 20px;border-bottom:1px solid var(--k-line,var(--line,#d5dae2));background:var(--k-surface,var(--surface,#fff));color:var(--k-muted,var(--muted,#596273));font:400 14px/1.5 system-ui,sans-serif;font-family:var(--body,Figtree,system-ui,sans-serif)}
+.brk .state-menu{flex:1 1 420px;padding:0;border:0;background:none}
+.brk-bar,.brk-set{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+.brk-set[hidden],.brk-set [hidden],.brk-in .state-menu,.brk-two:not(.brk-in) .brk-say{display:none}
+.brk button{min-height:36px;padding:0 12px;border:1px solid var(--k-field,var(--field-line,#6f7888));border-radius:8px;background:var(--k-surface,var(--surface,#fff));color:var(--k-fg,var(--fg,#151821));font:inherit;font-weight:500;cursor:pointer}
+.brk button[aria-pressed="true"]{border-color:var(--k-fg,var(--fg,#151821));background:var(--k-fg,var(--fg,#151821));color:var(--k-surface,var(--surface,#fff))}
+.brk .brk-reset{padding:0 4px;border-color:transparent;text-decoration:underline;text-underline-offset:3px}
+.brk .brk-reset[aria-disabled="true"]{color:var(--k-muted,var(--muted,#596273));text-decoration:none;cursor:default}
+.brk button:focus-visible{outline:2px solid var(--k-accent,var(--accent,#3557e0));outline-offset:2px}
+.brk-say{flex:1 1 300px;min-width:0;margin:0;font:inherit;overflow-wrap:anywhere}
+.brk-in .brk-bar{flex:1 1 100%}
+.brk-in .brk-say{min-height:42px;color:var(--k-fg,var(--fg,#151821))}
+.brk-away{display:none!important}
+.brk-box{position:relative;border-bottom:1px solid var(--k-line,var(--line,#d5dae2))}
+.brk-frame{position:absolute;top:0;left:0;display:block;width:100%;height:290px;margin:0 auto;border:0;visibility:hidden;background:#fff;color-scheme:light}
+.brk-frame.brk-on{position:static;visibility:visible}
+.brk-frame.brk-off{pointer-events:none}
+@media (pointer:coarse){.brk button{min-height:44px}}
+@media (forced-colors:active){.brk button[aria-pressed="true"]{forced-color-adjust:none;background:Highlight;color:HighlightText}}
+/* ---------- The focus ring of a demo that scrolls can be seen: inside the frame, or around a row in it (src/js/31-scroll-keys.js) ---------- */
+[data-roll]:focus-visible{outline:2px solid var(--ring,#3557e0);outline-offset:2px}
+.stage[data-roll]:focus-visible{outline-offset:-3px}
+</style>
 </head>
 <body>
 <div class="k-page">
-<header class="k-top"><a class="k-brand" href="/">kindofui</a><nav aria-label="Site"><a href="/patterns/">All patterns</a><a href="https://github.com/xeyynon/kindofUI">GitHub</a></nav></header>
+<header class="k-top"><a class="k-brand" href="/">kindofui</a><nav aria-label="Site"><a href="/patterns/">All patterns</a><a href="/guides/">Guides</a><a href="https://github.com/xeyynon/kindofUI">GitHub</a></nav></header>
 <main>
 <p class="k-sec">Components and UX patterns</p>
 <h1>Number stepper</h1>
@@ -102,13 +198,36 @@ body{margin:0;background:var(--k-bg);color:var(--k-fg);font:400 16px/1.6 Figtree
   </div>
 
 </div>
+<section class="kp" data-pair aria-labelledby="k-try">
+<h2 class="k-h" id="k-try">Try both versions</h2>
+<p class="kp-task">Set the year of birth to 1978.</p>
+<p class="kp-note">Do the task in version A and in version B. The page counts your presses.</p>
+<div id="kp-box"></div>
+</section>
 <dl class="k-facts">
 <div><dt>Also called</dt><dd>number input, spinbutton, quantity selector.</dd></div>
 <div><dt>Good for</dt><dd>Small amounts, such as cart items, guests or copies.</dd></div>
 <div><dt>Watch out</dt><dd>Large numbers, phone numbers and years, where people type faster.</dd></div>
+<div><dt>Use something else when</dt><dd><ul><li>The number is large, or people know it by heart: <a href="/patterns/textinput">Text input</a></li><li>A rough value is enough: <a href="/patterns/rangeslider">Range slider</a></li></ul></dd></div>
+<div><dt>Compared side by side</dt><dd><a href="/guides/number-stepper-or-text-input">Number stepper or text input?</a>, <a href="/guides/number-stepper-or-slider">Number stepper or slider?</a>, <a href="/guides/number-stepper-or-dropdown">Number stepper or dropdown?</a></dd></div>
+<div><dt>Make it work for everyone</dt><dd><ul><li>Name the buttons after the thing that they change, such as &quot;One more guest&quot;. WCAG 2.2, Headings and Labels (2.4.6). The demo does not do this yet.</li><li>Say why the number stops at its limit. A grey button alone gives no reason. WCAG 2.2, Status Messages (4.1.3). The demo does this.</li></ul></dd></div>
 <div><dt>Seen in</dt><dd>shopping carts, print dialogs, iOS Stepper. Based on: WAI-ARIA spinbutton pattern.</dd></div>
+<div><dt>Use it in a real product</dt><dd><a href="https://demo.home-assistant.io/" target="_blank" rel="noopener noreferrer">Home Assistant<span class="k-sr"> (opens in a new tab)</span></a>. Press plus or minus on a room temperature in the Climate group. Checked on 2026-12-24.</dd></div>
+<div><dt>A picture from a real product</dt><dd><figure class="k-shot"><a href="/pictures/numstep-home-assistant.webp"><img src="/pictures/numstep-home-assistant.webp" width="350" height="240" loading="lazy" decoding="async" alt="Home Assistant: Two cards, Downstairs and Upstairs. Each one has a temperature between a minus and a plus button."><span class="k-sr"> Open the picture at full size</span></a><p data-k-lost hidden>The picture of Home Assistant did not load. You may be offline.</p>
+<figcaption><p><b>Home Assistant.</b> Look at the line above each control: it gives the temperature now, and the control gives the one that you want.</p><p class="k-small">We took this picture on 24 Dec 2026 and cropped it. <a href="https://demo.home-assistant.io/" target="_blank" rel="noopener noreferrer">Open Home Assistant<span class="k-sr"> (opens in a new tab)</span></a>. Licence of the code: <a href="https://github.com/home-assistant/frontend/blob/dev/LICENSE.md" target="_blank" rel="noopener noreferrer">Apache-2.0<span class="k-sr"> (opens in a new tab)</span></a>. Home Assistant has no connection with kindofui.</p></figcaption></figure></dd></div>
+<div><dt>Source</dt><dd>Platform guide, <a href="https://developer.apple.com/design/human-interface-guidelines/steppers">Apple, Steppers</a>: “Steppers work well by themselves for making small changes that require a few taps or clicks.” It backs: “It is good for small changes to a small number”. Quote found on 24 Dec 2026.</dd></div>
 <div><dt>Browser support</dt><dd>Works in all major browsers (Baseline Widely available). Browsers support every web feature that the site found in this code.</dd></div>
 </dl>
+<section class="k-keys" aria-labelledby="k-keys">
+<h2 class="k-h" id="k-keys">Keys, tested</h2>
+<dl>
+<div><dt><kbd>Up Arrow</kbd></dt><dd>Makes the value higher.</dd></div>
+<div><dt><kbd>Down Arrow</kbd></dt><dd>Makes the value lower.</dd></div>
+<div><dt><kbd>Home</kbd></dt><dd>Goes to the smallest value.</dd></div>
+<div><dt><kbd>End</kbd></dt><dd>Goes to the largest value.</dd></div>
+</dl>
+<p>Real key presses in Chromium 158 on Windows, 25 December 2026. Not tested: other browsers and screen readers. W3C guide: <a href="https://www.w3.org/WAI/ARIA/apg/patterns/spinbutton/">Spinbutton</a>.</p>
+</section>
 <h2 class="k-h">Prompt for an AI assistant</h2>
 <div class="k-code"><div class="k-ch"><h3>Prompt</h3><button type="button" class="k-btn" data-k-copy aria-label="Copy Prompt">Copy</button></div><pre tabindex="0" role="region" aria-label="Prompt" class="k-wrap"><code>Build this UI pattern for my app: Number stepper.
 
@@ -116,7 +235,14 @@ What it is: A number field with a minus and a plus button. It is good for small 
 Also called: number input, spinbutton, quantity selector
 Good for: Small amounts, such as cart items, guests or copies.
 Watch out: Large numbers, phone numbers and years, where people type faster.
+Use something else when:
+- The number is large, or people know it by heart: Text input
+- A rough value is enough: Range slider
+Make it work for everyone:
+- Name the buttons after the thing that they change, such as &quot;One more guest&quot;. WCAG 2.2, Headings and Labels (2.4.6). The demo does not do this yet.
+- Say why the number stops at its limit. A grey button alone gives no reason. WCAG 2.2, Status Messages (4.1.3). The demo does this.
 Seen in: shopping carts, print dialogs, iOS Stepper. Based on: WAI-ARIA spinbutton pattern
+Source: Platform guide, Apple, &quot;Steppers&quot;: &quot;Steppers work well by themselves for making small changes that require a few taps or clicks.&quot; It backs: &quot;It is good for small changes to a small number&quot;. https://developer.apple.com/design/human-interface-guidelines/steppers (quote found on 24 Dec 2026)
 Browser support: Works in all major browsers (Baseline Widely available). Browsers support every web feature that the site found in this code.
 
 Requirements:
@@ -128,8 +254,17 @@ Requirements:
 6. Use realistic content instead of lorem ipsum. Do not add features that I did not ask for.
 7. Target browsers: use web features that are Baseline Widely available. If you use newer ones (see Browser support), add a fallback.
 
-Use the kindofui reference code below for the look and behaviour. Adapt it to my project. Do not paste it as is.</code></pre></div>
+Use the kindofui reference code below for the look and behaviour. Adapt it to my project. Do not paste it as is.
+
+Must do with the keyboard:
+- Up Arrow: Makes the value higher.
+- Down Arrow: Makes the value lower.
+- Home: Goes to the smallest value.
+- End: Goes to the largest value.
+Real key presses in Chromium 158 on Windows, 25 December 2026. Not tested: other browsers and screen readers.</code></pre></div>
 <h2 class="k-h">Code</h2>
+<fieldset class="k-pick" id="k-pick" hidden><legend>Code for</legend><label><input type="radio" name="k-fw" value="HTML" checked><span>HTML</span></label><label><input type="radio" name="k-fw" value="React"><span>React</span></label><label><input type="radio" name="k-fw" value="Vue"><span>Vue</span></label></fieldset>
+<div data-k-fw="HTML">
 <div class="k-code"><div class="k-ch"><h3>HTML</h3><button type="button" class="k-btn" data-k-copy aria-label="Copy HTML">Copy</button></div><pre tabindex="0" role="region" aria-label="HTML"><code>&lt;div class=&quot;stage s-num&quot;&gt;
     &lt;div class=&quot;it&quot;&gt;&lt;i aria-hidden=&quot;true&quot;&gt;&lt;/i&gt;&lt;div&gt;&lt;b&gt;Filter coffee, 250 g&lt;/b&gt;&lt;span&gt;₹320 each&lt;/span&gt;&lt;/div&gt;&lt;/div&gt;
     &lt;div class=&quot;ln2&quot;&gt;&lt;label for=&quot;ns-q&quot;&gt;Quantity&lt;/label&gt;&lt;div class=&quot;ns&quot;&gt;&lt;button type=&quot;button&quot; data-d=&quot;-1&quot; aria-label=&quot;One less&quot; tabindex=&quot;-1&quot;&gt;−&lt;/button&gt;&lt;input id=&quot;ns-q&quot; value=&quot;2&quot; inputmode=&quot;numeric&quot; autocomplete=&quot;off&quot; role=&quot;spinbutton&quot; aria-valuemin=&quot;1&quot; aria-valuemax=&quot;10&quot; aria-valuenow=&quot;2&quot;&gt;&lt;button type=&quot;button&quot; data-d=&quot;1&quot; aria-label=&quot;One more&quot; tabindex=&quot;-1&quot;&gt;+&lt;/button&gt;&lt;/div&gt;&lt;/div&gt;
@@ -138,11 +273,13 @@ Use the kindofui reference code below for the look and behaviour. Adapt it to my
   &lt;/div&gt;</code></pre></div>
 <div class="k-code"><div class="k-ch"><h3>CSS</h3><button type="button" class="k-btn" data-k-copy aria-label="Copy CSS">Copy</button></div><pre tabindex="0" role="region" aria-label="CSS"><code>:root { --body: &quot;Figtree&quot;,system-ui,sans-serif; }
 /* fonts used (all on Google Fonts): Figtree */
+/* the tag styles of your page do not change this demo */
+.s-num :where(button, input, label, p, b, i) { all: revert; }
 /* base styles the site gives every demo (scoped to this demo) */
 .s-num, .s-num *, .s-num *::before, .s-num *::after { box-sizing: border-box; }
-.s-num { position: relative; height: 290px; border-bottom: 1px solid transparent; overflow: hidden; font: 15px/1.55 system-ui, sans-serif; color: #1f2430; color-scheme: light; }
+.s-num { position: relative; height: 290px; border-bottom: 1px solid transparent; overflow: hidden auto; overflow-wrap: break-word; font: 15px/1.55 system-ui, sans-serif; color: #1f2430; color-scheme: light; }
 .s-num button { font: inherit; cursor: pointer; }
-.s-num { background: #fff; color: #1f2430; padding: 22px 20px; display: grid; gap: 14px; align-content: start; font-size: 13px; }
+.s-num { overflow-wrap: anywhere; background: #fff; color: #1f2430; padding: 22px 20px; display: grid; gap: 14px; align-content: start; font-size: 13px; }
 .s-num .it { display: flex; gap: 12px; align-items: center; }
 .s-num .it i { width: 46px; height: 52px; border-radius: 6px; background: #6b4423; flex: none; }
 .s-num .it div { display: grid; }
@@ -158,11 +295,19 @@ Use the kindofui reference code below for the look and behaviour. Adapt it to my
 .s-num .msg { margin: -6px 0 0; min-height: 18px; font-size: 12px; color: #5b6475; text-align: right; }
 .s-num .tot { border-top: 1px solid #e3e6ec; padding-top: 12px; }
 .s-num .tot b { font-size: 17px; font-variant-numeric: tabular-nums; }</code></pre></div>
-<div class="k-code"><div class="k-ch"><h3>JavaScript</h3><button type="button" class="k-btn" data-k-copy aria-label="Copy JavaScript">Copy</button></div><pre tabindex="0" role="region" aria-label="JavaScript"><code>(() =&gt; {
-  const $ = (s, r = document) =&gt; r.querySelector(s), $$ = (s, r = document) =&gt; [...r.querySelectorAll(s)];
+<div class="k-code"><div class="k-ch"><h3>JavaScript</h3><button type="button" class="k-btn" data-k-copy aria-label="Copy JavaScript">Copy</button></div><pre tabindex="0" role="region" aria-label="JavaScript"><code>document.querySelectorAll('.s-num:not([data-started])').forEach(demo =&gt; {
+  // An id can be on a page only one time. The second copy gets &quot;-copy2&quot; after each id, the third &quot;-copy3&quot;.
+  let copy = 1; while (document.querySelector(`.s-num[data-started=&quot;${copy}&quot;]`)) copy++;
+  demo.dataset.started = copy;
+  const end = copy &gt; 1 ? '-copy' + copy : '';
+  const own = id =&gt; id.endsWith(end) ? id : id + end;
+  demo.querySelectorAll('[id], [for]').forEach(el =&gt; {
+    for (const name of ['id', 'for']) if (el.hasAttribute(name)) el.setAttribute(name, el.getAttribute(name).split(' ').map(own).join(' '));
+  });
+  const $ = (s, r = demo) =&gt; r.querySelector(s.replace(/#[\w-]+/g, own)), $$ = (s, r = demo) =&gt; [...r.querySelectorAll(s.replace(/#[\w-]+/g, own))];
 
   // number stepper: buttons, typing and arrow keys share one check; a number outside the limits is corrected with a reason
-  (() =&gt; { const s = $('.s-num'); if (!s) return; const q = $('input', s), msg = $('.msg', s), b = $$('.ns button', s), MIN = 1, MAX = 10; let v = 2;
+  (() =&gt; { const s = demo; const q = $('input', s), msg = $('.msg', s), b = $$('.ns button', s), MIN = 1, MAX = 10; let v = 2;
     const show = why =&gt; { q.value = v; q.setAttribute('aria-valuenow', v); b[0].disabled = v &lt;= MIN; b[1].disabled = v &gt;= MAX; msg.textContent = why || (v &gt;= MAX ? 'The limit is 10 per order.' : ''); $('.tot b', s).textContent = '₹' + (v * 320).toLocaleString('en-IN'); };
     const set = n =&gt; { const c = Math.max(MIN, Math.min(MAX, n)); v = c; show(c &lt; n ? 'The limit is 10 per order.' : c &gt; n ? 'The smallest order is 1.' : ''); };
     b.forEach(x =&gt; x.addEventListener('click', () =&gt; set(v + +x.dataset.d)));
@@ -170,25 +315,148 @@ Use the kindofui reference code below for the look and behaviour. Adapt it to my
     q.addEventListener('change', () =&gt; { const n = parseInt(q.value, 10); if (Number.isNaN(n)) show('Type a number from 1 to 10.'); else set(n); });
     show();
   })();
-})();</code></pre></div>
+});</code></pre></div>
+</div>
+<div data-k-fw="React" hidden>
+<div class="k-code"><div class="k-ch"><h3>Install</h3><button type="button" class="k-btn" data-k-copy aria-label="Copy Install">Copy</button></div><pre tabindex="0" role="region" aria-label="Install" class="k-wrap"><code>npx shadcn add https://kindofui.vercel.app/r/react-numstep.json</code></pre></div>
+<p>Run the command in the folder of your project. It adds two files to src/kindofui/react: numstep.tsx and numstep.css.</p>
+<div class="k-code"><div class="k-ch"><h3>Example</h3><button type="button" class="k-btn" data-k-copy aria-label="Copy Example">Copy</button></div><pre tabindex="0" role="region" aria-label="Example"><code>import { useState } from 'react';
+import { NumberStepper } from './kindofui/react/numstep';
+
+export default function App() {
+  const [bags, setBags] = useState(2);
+
+  return (
+    &lt;&gt;
+      &lt;p&gt;&lt;b&gt;Filter coffee, 250 g&lt;/b&gt;&lt;br /&gt;₹320 each&lt;/p&gt;
+      &lt;NumberStepper label=&quot;Quantity&quot; min={1} max={10} value={bags} onValueChange={setBags}
+        tooLow=&quot;The smallest order is 1.&quot; tooHigh=&quot;The limit is 10 per order.&quot; /&gt;
+      &lt;p&gt;Total &lt;b&gt;₹{(bags * 320).toLocaleString('en-IN')}&lt;/b&gt;&lt;/p&gt;
+    &lt;/&gt;
+  );
+}</code></pre></div>
+<div class="k-code"><div class="k-ch"><h3>numstep.tsx</h3><button type="button" class="k-btn" data-k-copy aria-label="Copy numstep.tsx">Copy</button></div><pre tabindex="0" role="region" aria-label="numstep.tsx"><code>// Number stepper, from kindofui: https://kindofui.vercel.app/patterns/numstep
+// SPDX-License-Identifier: MIT-0
+'use client';
+import { useId, useState } from 'react';
+import type { ComponentProps, KeyboardEvent, ReactNode } from 'react';
+import './numstep.css';
+
+/** The other attributes of an &lt;input&gt; work here too: name, ref. */
+export type NumberStepperProps = Omit&lt;ComponentProps&lt;'input'&gt;, 'value' | 'defaultValue' | 'onChange' | 'type' | 'role' | 'min' | 'max'&gt; &amp; {
+  label: ReactNode;
+  min: number;
+  max: number;
+  /** Leave it out, and the component keeps the number itself. */
+  value?: number;
+  defaultValue?: number;
+  onValueChange?: (value: number) =&gt; void;
+  /** Says why the number was changed to the smallest or the largest one. */
+  tooLow?: string;
+  tooHigh?: string;
+};
+
+export function NumberStepper({ label, min, max, value, defaultValue = min, onValueChange, tooLow = `The smallest number is ${min}.`, tooHigh = `The largest number is ${max}.`, disabled, id, className = '', ...rest }: NumberStepperProps) {
+  const own = useId();
+  const field = id ?? own;
+  const [kept, setKept] = useState(defaultValue);
+  const [draft, setDraft] = useState&lt;string | null&gt;(null);
+  const [why, setWhy] = useState('');
+  const now = value ?? kept;
+
+  // Buttons, typing and arrow keys share this check.
+  const set = (wanted: number) =&gt; {
+    const next = Math.max(min, Math.min(max, wanted));
+    setDraft(null);
+    setWhy(next &lt; wanted ? tooHigh : next &gt; wanted ? tooLow : '');
+    if (next === now) return;
+    if (value === undefined) setKept(next);
+    onValueChange?.(next);
+  };
+  const check = () =&gt; {
+    if (draft === null) return;
+    const typed = parseInt(draft, 10);
+    if (Number.isNaN(typed)) { setDraft(null); setWhy(`Type a number from ${min} to ${max}.`); } else set(typed);
+  };
+
+  const onKeyDown = (e: KeyboardEvent&lt;HTMLInputElement&gt;) =&gt; {
+    rest.onKeyDown?.(e);
+    if (e.key === 'Enter') { check(); return; }
+    const moves: Record&lt;string, number&gt; = { ArrowUp: now + 1, ArrowDown: now - 1, Home: min, End: max };
+    const next = moves[e.key];
+    if (next !== undefined) { e.preventDefault(); set(next); }
+  };
+
+  return (
+    &lt;div className={`kui-numstep ${className}`.trim()}&gt;
+      &lt;div className=&quot;ln2&quot;&gt;
+        &lt;label htmlFor={field}&gt;{label}&lt;/label&gt;
+        &lt;div className=&quot;ns&quot;&gt;
+          &lt;button type=&quot;button&quot; aria-label=&quot;One less&quot; tabIndex={-1} disabled={disabled || now &lt;= min} onClick={() =&gt; set(now - 1)}&gt;−&lt;/button&gt;
+          &lt;input {...rest} id={field} disabled={disabled} inputMode=&quot;numeric&quot; autoComplete=&quot;off&quot; role=&quot;spinbutton&quot; aria-valuemin={min} aria-valuemax={max} aria-valuenow={now}
+            aria-describedby={`${field}-m`} value={draft ?? now} onChange={e =&gt; setDraft(e.target.value)} onBlur={e =&gt; { check(); rest.onBlur?.(e); }} onKeyDown={onKeyDown} /&gt;
+          &lt;button type=&quot;button&quot; aria-label=&quot;One more&quot; tabIndex={-1} disabled={disabled || now &gt;= max} onClick={() =&gt; set(now + 1)}&gt;+&lt;/button&gt;
+        &lt;/div&gt;
+      &lt;/div&gt;
+      &lt;p className=&quot;msg&quot; id={`${field}-m`} role=&quot;status&quot;&gt;{why || (now &gt;= max ? tooHigh : '')}&lt;/p&gt;
+    &lt;/div&gt;
+  );
+}</code></pre></div>
+<div class="k-code"><div class="k-ch"><h3>numstep.css</h3><button type="button" class="k-btn" data-k-copy aria-label="Copy numstep.css">Copy</button></div><pre tabindex="0" role="region" aria-label="numstep.css"><code>/* Number stepper, from kindofui: https://kindofui.vercel.app/patterns/numstep
+   SPDX-License-Identifier: MIT-0 */
+.kui-numstep { --body: &quot;Figtree&quot;,system-ui,sans-serif; position: relative; font: 15px/1.55 system-ui, sans-serif; color-scheme: light; overflow-wrap: anywhere; color: #1f2430; display: grid; gap: 14px; align-content: start; font-size: 13px; }
+/* fonts used (all on Google Fonts): Figtree */
+.kui-numstep, .kui-numstep *, .kui-numstep *::before, .kui-numstep *::after { box-sizing: border-box; }
+.kui-numstep button { font: inherit; cursor: pointer; }
+.kui-numstep .ln2 { display: flex; justify-content: space-between; align-items: center; }
+.kui-numstep .ln2 label { font-weight: 600; }
+.kui-numstep .ns { display: flex; border: 1px solid #868e9c; border-radius: 8px; overflow: hidden; }
+.kui-numstep .ns button { width: 38px; height: 38px; border: 0; background: #f3f5f8; color: #1f2430; font: 500 18px/1 var(--body); cursor: pointer; touch-action: manipulation; }
+.kui-numstep .ns button:hover { background: #e6e9ef; }
+.kui-numstep .ns button:disabled { color: #a3aab8; background: #f8f9fb; cursor: default; }
+.kui-numstep .ns input { width: 46px; border: 0; border-inline: 1px solid #d6dae1; text-align: center; font: 600 15px var(--body); color: #1f2430; background: #fff; font-variant-numeric: tabular-nums; }
+.kui-numstep .ns input:focus { outline: 2px solid #3557e0; outline-offset: -2px; }
+.kui-numstep .msg { margin: -6px 0 0; min-height: 18px; font-size: 12px; color: #5b6475; text-align: right; }</code></pre></div>
+<p>This is a React 19 component with TypeScript types. It uses only React and plain CSS. The files are yours, so you can change them.</p>
+</div>
+<div data-k-fw="Vue" hidden>
+<div class="k-code"><div class="k-ch"><h3>Install</h3><button type="button" class="k-btn" data-k-copy aria-label="Copy Install">Copy</button></div><pre tabindex="0" role="region" aria-label="Install" class="k-wrap"><code>npx shadcn add https://kindofui.vercel.app/r/numstep.json</code></pre></div>
+<p>Run the command in the folder of your project. It adds one file: <code>src/kindofui/numstep.js</code>. <a href="/parts/numstep.js" download>Or download the file.</a></p>
+<div class="k-code"><div class="k-ch"><h3>Use in Vue</h3><button type="button" class="k-btn" data-k-copy aria-label="Copy Use in Vue">Copy</button></div><pre tabindex="0" role="region" aria-label="Use in Vue" class="k-wrap"><code>&lt;script setup&gt;
+import './kindofui/numstep.js';
+&lt;/script&gt;
+
+&lt;template&gt;
+  &lt;component is=&quot;kui-numstep&quot; /&gt;
+&lt;/template&gt;</code></pre></div>
+<p>This is a custom element: one file that makes a new HTML tag. The text and data are fixed until you edit the file. The CSS of your page does not style the parts inside it. A value that a person enters does not go out with your form.</p>
+</div>
 <h2 class="k-h">More in Components and UX patterns</h2>
 <ul class="k-links">
+<li><a href="/patterns/checkbox">Checkbox</a><span>A box that people tick to say yes. In a group, people can tick any number of boxes. The top box ticks the whole group.</span></li>
+<li><a href="/patterns/radio">Radio buttons</a><span>A short list where people choose exactly one item, and a new choice clears the old one. All the choices are in view, so people can compare them.</span></li>
+<li><a href="/patterns/switch">Switch</a><span>A control with two states, on and off. It acts at once, like a switch on a wall, so there is no Save button.</span></li>
+<li><a href="/patterns/select">Select</a><span>A closed field that opens a list. People choose one item from it. It saves space, but it hides the choices.</span></li>
 <li><a href="/patterns/rangeslider">Range slider</a><span>People drag a handle along a line to choose a value. Two handles choose a range. It is quick for a rough choice and slow for an exact number.</span></li>
-<li><a href="/patterns/taginput">Tag input</a><span>A text field that turns each entry into a small tag. People can see, check and remove each entry.</span></li>
-<li><a href="/patterns/wheelpick">Wheel picker</a><span>Columns of values turn like wheels. The value in the middle is the choice. It works well by touch for lists in a known order, such as hours.</span></li>
-<li><a href="/patterns/tour">Product tour</a><span>A short set of tips points at real parts of the screen, one after the other. Each tip shows how many are left. People can always skip.</span></li>
-<li><a href="/patterns/scrim">Backdrop (scrim)</a><span>A layer between the page and an open dialog. It makes the page darker or blurs it, so the eye goes to the dialog. A click on it usually closes the dialog.</span></li>
 </ul>
 </main>
 <footer class="k-foot"><a href="/#numstep">See this pattern in the full library</a></footer>
 <div id="k-say" role="status" style="position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)"></div>
 </div>
 <script>
-(() => {
-  const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
+document.querySelectorAll('.s-num:not([data-started])').forEach(demo => {
+  // An id can be on a page only one time. The second copy gets "-copy2" after each id, the third "-copy3".
+  let copy = 1; while (document.querySelector(`.s-num[data-started="${copy}"]`)) copy++;
+  demo.dataset.started = copy;
+  const end = copy > 1 ? '-copy' + copy : '';
+  const own = id => id.endsWith(end) ? id : id + end;
+  demo.querySelectorAll('[id], [for]').forEach(el => {
+    for (const name of ['id', 'for']) if (el.hasAttribute(name)) el.setAttribute(name, el.getAttribute(name).split(' ').map(own).join(' '));
+  });
+  const $ = (s, r = demo) => r.querySelector(s.replace(/#[\w-]+/g, own)), $$ = (s, r = demo) => [...r.querySelectorAll(s.replace(/#[\w-]+/g, own))];
 
   // number stepper: buttons, typing and arrow keys share one check; a number outside the limits is corrected with a reason
-  (() => { const s = $('.s-num'); if (!s) return; const q = $('input', s), msg = $('.msg', s), b = $$('.ns button', s), MIN = 1, MAX = 10; let v = 2;
+  (() => { const s = demo; const q = $('input', s), msg = $('.msg', s), b = $$('.ns button', s), MIN = 1, MAX = 10; let v = 2;
     const show = why => { q.value = v; q.setAttribute('aria-valuenow', v); b[0].disabled = v <= MIN; b[1].disabled = v >= MAX; msg.textContent = why || (v >= MAX ? 'The limit is 10 per order.' : ''); $('.tot b', s).textContent = '₹' + (v * 320).toLocaleString('en-IN'); };
     const set = n => { const c = Math.max(MIN, Math.min(MAX, n)); v = c; show(c < n ? 'The limit is 10 per order.' : c > n ? 'The smallest order is 1.' : ''); };
     b.forEach(x => x.addEventListener('click', () => set(v + +x.dataset.d)));
@@ -196,18 +464,132 @@ Use the kindofui reference code below for the look and behaviour. Adapt it to my
     q.addEventListener('change', () => { const n = parseInt(q.value, 10); if (Number.isNaN(n)) show('Type a number from 1 to 10.'); else set(n); });
     show();
   })();
+});
+</script>
+<script>
+(() => {
+/* ---------- Break it, the button: only the open card and the pattern page have it. The first press loads the tool (src/break/break-it.js) ---------- */
+/* stands under the demo, in one bar with the State menu. code() gives the html, css and js that visitors copy. Returns a switch: true puts the bar in, false takes it out */
+function breakBar(stage, id, code) {
+  if (/^(kinetic|genz)$/.test(id)) return () => {};   /* a moving band of words and a collage: nothing to press, and their words run over the edges on purpose */
+  const root = document.createElement('div'); root.className = 'brk'; root.innerHTML = '<div class="brk-bar"><button type="button" class="brk-open" aria-expanded="false">Break it</button></div><p class="brk-say" role="status">Put this demo under stress. The result is measured here, in your browser.</p>';
+  const open = root.querySelector('button'), line = root.querySelector('p'); let tool = null, menu = null;
+  const load = () => window.kuiBreakIt ? 0 : new Promise((ok, no) => { const s = document.createElement('script'); s.src = '/patterns/break-it.js'; s.onload = ok; s.onerror = () => { s.remove(); no(); }; document.head.append(s); });
+  open.addEventListener('click', async () => { if (!tool) { try { await load(); } catch (_) { root.classList.remove('brk-two'); line.textContent = 'This tool did not load. Check the network, then press the button again.'; return; } root.classList.toggle('brk-two', !!menu); tool = tool || window.kuiBreakIt(stage, id, code, root); } tool(open.ariaExpanded !== 'true'); });
+  return on => { if (!on) { if (tool) tool(false); if (menu) stage.after(menu); root.remove(); return; }
+    menu = stage.parentNode.querySelector('.state-menu'); stage.after(root); if (!menu) return; root.prepend(menu); root.classList.add('brk-two');
+    /* "Long text" is in this bar, where it works together with the other stresses. The State menu keeps it in the code and in the prompt */
+    const o = [...menu.querySelectorAll('option')].find(x => x.textContent === 'Long text'); if (o) o.remove(); };
+}
+const st = document.querySelector('.k-demo .stage'), c = n => { const p = document.querySelector('[data-k-fw="HTML"] pre[aria-label="' + n + '"]'); return p ? p.textContent : ''; };
+breakBar(st, 'numstep', () => ({ html: c('HTML'), css: c('CSS'), js: c('JavaScript') }))(true);
+/* ---------- A demo that scrolls and holds nothing to focus: its frame takes the focus, so the arrow keys scroll it in every browser ---------- */
+/* Also on the pattern pages. Only while it scrolls. Copied code does not have it. A card is measured when it comes near the screen, not when the page loads */
+function rollKeys(stages) {
+  const FOC = 'a[href],button,input,select,textarea,summary,[tabindex],[contenteditable=true]', mine = new WeakMap();
+  const rolls = e => { const h = e.scrollHeight > e.clientHeight + 1, w = e.scrollWidth > e.clientWidth + 1; if ((!h && !w) || !e.clientWidth) return false; const c = e.ownerDocument.defaultView.getComputedStyle(e); return (h && /auto|scroll/.test(c.overflowY)) || (w && /auto|scroll/.test(c.overflowX)); };
+  const holds = e => [...e.querySelectorAll(FOC)].some(x => !mine.has(x) && x.tabIndex >= 0 && !x.disabled && x.checkVisibility({ visibilityProperty: true }));
+  function check(st) {
+    /* the keys of a list box or a menu come from its own control */
+    const all = [st, ...st.querySelectorAll('*')], on = all.filter(e => rolls(e) && (mine.has(e) || !e.matches('[tabindex="0"],input,select,textarea,[role=listbox],[role=menu]')) && !e.closest('[aria-hidden=true],[inert]') && !holds(e));
+    for (const e of all) {
+      if (on.includes(e)) { const add = mine.get(e) || {}; mine.set(e, add);
+        if (!e.hasAttribute('role') && /^(DIV|SPAN|PRE|FIGURE)$/.test(e.tagName)) add.role = 'group';
+        if (!e.hasAttribute('aria-label') && !e.hasAttribute('aria-labelledby')) add['aria-label'] = e === st ? 'Demo, scrolls' : 'Part of the demo, scrolls';
+        Object.assign(add, { tabindex: '0', 'data-roll': '' }); for (const k in add) if (e.getAttribute(k) !== add[k]) e.setAttribute(k, add[k]);
+      } else if (mine.has(e) && e !== e.ownerDocument.activeElement) { for (const k in mine.get(e)) e.removeAttribute(k); mine.delete(e); }
+    }
+  }
+  const wait = new Set(), soon = st => { if (!st || wait.has(st)) return; wait.add(st); setTimeout(() => { wait.delete(st); check(st); }, 300); };
+  const size = new ResizeObserver(es => es.forEach(x => soon(x.target)));
+  const words = new MutationObserver(ms => ms.forEach(m => soon((m.target.closest ? m.target : m.target.parentElement).closest('.stage'))));
+  const near = new IntersectionObserver(es => es.forEach(x => { if (!x.isIntersecting) return; near.unobserve(x.target); check(x.target); size.observe(x.target); words.observe(x.target, { childList: true, subtree: true, attributes: true, attributeFilter: ['hidden', 'data-state'] }); }), { rootMargin: '200px 0px' });
+  stages.forEach(st => near.observe(st));
+  return check;
+}
+window.kuiRolls = rollKeys([st]);
+})();
+</script>
+<script>
+(() => {
+/* Count: one for each press of a button and one for each change in the field. The start year is fixed, 22 steps away, so today's date does not matter.
+   The slowest normal way to type is 8 changes (delete four, type four). */
+const PAIR = { flip: true,
+  task: 'Set the year of birth to 1978.',
+  count: 'The page counts your presses.', unit: ['press', 'presses'],
+  bad: 'has only the two buttons.', good: 'also lets you type in the number.',
+  why: 'A button costs one press for each step. A field costs one press for each digit, so the distance does not matter.',
+  fine: 'The answer is always a few steps from the start, such as the number of guests.',
+  same: 'Did you use the buttons in both versions? In version A, you can also type the year.',
+  run(st, bad, report) {
+    let v = 2000, n = 0;
+    st.innerHTML = `<h3>Your details</h3><p class="kp-sub">Application for a rail card</p><div class="kp-lab" id="kp-yl">Year of birth</div><div class="kp-num" role="group" aria-labelledby="kp-yl"><button type="button" aria-label="One year earlier">&minus;</button>${bad ? '<output class="kp-y">2000</output>' : '<input class="kp-y" inputmode="numeric" autocomplete="off" value="2000" aria-labelledby="kp-yl">'}<button type="button" aria-label="One year later">+</button></div>`;
+    const y = st.querySelector('.kp-y'), test = () => { if (v === 1978) report(n); };
+    st.querySelectorAll('button').forEach((b, i) => b.addEventListener('click', () => { n++; v += i ? 1 : -1; y.value = v; test(); }));
+    if (!bad) y.addEventListener('input', () => { n++; if (/^\d{4}$/.test(y.value)) { v = +y.value; test(); } });
+  }
+};
+/* "Try both versions": one runner for every pair. scripts/pattern-pages.cjs puts it in a page together with the one PAIR of that page.
+   PAIR.run(st, bad, report) draws one version in st. `bad` is the only thing that it gets, so only one thing can change between A and B.
+   It calls report(n) with the one number that it measured, and it can return a function that stops its timers. A lower number is always better.
+   PAIR.src is [name, address] of the source for the better version. Without it, the page says that this is our own advice.
+   Both versions live outside .stage, so they never enter the copied code, the prompts, p/ or patterns.json. */
+const box = document.getElementById('kp-box'), badV = PAIR.flip ? 'B' : 'A', goodV = PAIR.flip ? 'A' : 'B', other = v => v === 'A' ? 'B' : 'A';
+box.innerHTML = `<div class="kp-bar" role="group" aria-label="Version"><button type="button" class="k-btn" data-v="A">Version A</button><button type="button" class="k-btn" data-v="B">Version B</button><button type="button" class="k-btn kp-again">Start again</button></div>
+<div class="kp-st" role="group" tabindex="-1"></div>
+<dl class="kp-res"><div><dt>Version A</dt><dd data-r="A">Not tried</dd></div><div><dt>Version B</dt><dd data-r="B">Not tried</dd></div></dl>
+<p class="kp-say" role="status"></p>
+<div class="kp-acts"><button type="button" class="k-btn kp-next" hidden></button><button type="button" class="k-btn kp-show">Just show me</button></div>
+<div class="kp-why" role="group" aria-label="The difference" tabindex="-1" hidden></div>`;
+const kp = s => box.querySelector(s), st = kp('.kp-st'), next = kp('.kp-next'), got = {};
+let cur = 'A', halt = null, told = false, run = 0;
+const words = n => PAIR.unit[n === 1 ? 0 : 1];
+function draw(v) {
+  cur = v; if (halt) halt(); const me = ++run; let done = false;
+  st.replaceChildren(); st.scrollTop = 0; st.toggleAttribute('data-bad', v === badV); st.setAttribute('aria-label', 'Version ' + v);
+  box.querySelectorAll('[data-v]').forEach(b => b.setAttribute('aria-pressed', b.dataset.v === v));
+  halt = PAIR.run(st, v === badV, n => { if (done || me !== run) return; done = true; result(v, n); }) || null;
+  offer();
+}
+/* the button for the next step: the version that has no result yet, or the better version at the end */
+function offer() {
+  const v = told ? goodV : other(cur); next.hidden = told ? cur === goodV : !(cur in got) || v in got;
+  next.dataset.to = v; next.textContent = told ? `Open version ${v}, the better one` : `Try version ${v}`;
+}
+function result(v, n) {
+  got[v] = n; const d = kp(`[data-r="${v}"]`), b = document.createElement('b'); b.textContent = n.toLocaleString('en'); d.replaceChildren(b, words(n));
+  if (!('A' in got && 'B' in got)) kp('.kp-say').textContent = `Version ${v}: ${n.toLocaleString('en')} ${words(n)}. Now do the same task in version ${other(v)}.`;
+  else { why(); kp('.kp-say').textContent = got[badV] > got[goodV] ? `Version ${goodV} is the better one. These are only your own two numbers, and one try proves little.` : 'Your two results do not show the difference. ' + PAIR.same; }
+  offer();
+}
+function why() {
+  const from = PAIR.src ? `<a href="${PAIR.src[1]}" rel="noopener">${PAIR.src[0]}</a>` : 'This is our own advice.'; told = true; kp('.kp-show').hidden = true; const w = kp('.kp-why'); w.hidden = false;
+  w.innerHTML = `<dl class="k-facts"><div><dt>The one difference</dt><dd>Version ${badV} ${PAIR.bad} Version ${goodV} ${PAIR.good}</dd></div><div><dt>Why it matters</dt><dd>${PAIR.why}</dd></div><div><dt>When version ${badV} is fine</dt><dd>${PAIR.fine}</dd></div><div><dt>Source</dt><dd>${from}</dd></div></dl>`;
+}
+kp('.kp-bar').addEventListener('click', e => { const b = e.target.closest('button'); if (b) draw(b.dataset.v || cur); });
+next.addEventListener('click', () => { draw(next.dataset.to); st.focus({ preventScroll: true }); st.scrollIntoView({ block: 'nearest' }); });
+kp('.kp-show').addEventListener('click', () => { why(); draw(goodV); kp('.kp-say').textContent = `This is version ${goodV}, the better one. You can still do the task in both versions.`; kp('.kp-why').focus({ preventScroll: true }); });
+draw('A');
 })();
 </script>
 <script>
 (() => {
   const say = document.getElementById('k-say');
   document.querySelectorAll('[data-k-copy]').forEach(b => b.addEventListener('click', async () => {
-    const pre = b.closest('.k-code').querySelector('pre'); let ok = true;
+    const pre = b.closest('.k-code,.k-add').querySelector('pre'); let ok = true;
     try { await navigator.clipboard.writeText(pre.textContent); } catch (_) { ok = false; const r = document.createRange(); r.selectNodeContents(pre); const s = getSelection(); s.removeAllRanges(); s.addRange(r); }
     b.textContent = ok ? 'Copied' : 'Press Ctrl+C'; say.textContent = ok ? 'Copied' : 'The text is selected. Press Ctrl+C to copy it.';
     setTimeout(() => { b.textContent = 'Copy'; say.textContent = ''; }, 2000);
   }));
 })();
+(() => {
+  const pick = document.getElementById('k-pick'), show = v => document.querySelectorAll('[data-k-fw]').forEach(e => { e.hidden = e.dataset.kFw !== v; });
+  pick.hidden = false; let v = null; try { v = localStorage.getItem('kui-code'); } catch (_) {}
+  const old = [...pick.querySelectorAll('input')].find(i => i.value === v); if (old) old.checked = true;
+  show(pick.querySelector('input:checked').value);
+  pick.addEventListener('change', e => { show(e.target.value); try { localStorage.setItem('kui-code', e.target.value); } catch (_) {} });
+})();
+document.querySelectorAll('.k-shot img').forEach(i => { const lost = () => { i.parentNode.hidden = true; i.parentNode.nextElementSibling.hidden = false; }; if (i.complete && !i.naturalWidth) lost(); else i.addEventListener('error', lost); });
 </script>
 </body>
 </html>

@@ -6,6 +6,7 @@
 <script>try{var kt=localStorage.getItem("kui-theme");if(kt==="light"||kt==="dark")document.documentElement.setAttribute("data-theme",kt)}catch(e){}</script>
 <script>window.va=window.va||function(){(window.vaq=window.vaq||[]).push(arguments)};</script>
 <script defer src="/_vercel/insights/script.js"></script>
+<script>addEventListener("load",function(){try{navigator.serviceWorker.register("/sw.js").catch(function(){})}catch(e){}})</script>
 <title>Page transitions: live demo, when to use it and code | kindofui</title>
 <meta name="description" content="Motion between screens shows where you came from and where you went.">
 <link rel="canonical" href="https://kindofui.vercel.app/patterns/transitions">
@@ -34,7 +35,7 @@ body{margin:0;background:var(--k-bg);color:var(--k-fg);font:400 16px/1.6 Figtree
 .k-page a{color:var(--k-fg);text-underline-offset:3px}
 .k-top nav a{font-size:14px;font-weight:500;text-decoration:none}
 .k-page a:hover{text-decoration:underline}
-.k-page a:focus-visible,.k-btn:focus-visible,.k-code pre:focus-visible{outline:2px solid var(--k-accent);outline-offset:2px}
+.k-page a:focus-visible,.k-btn:focus-visible,.k-code pre:focus-visible,.k-add pre:focus-visible{outline:2px solid var(--k-accent);outline-offset:2px}
 .k-sec{margin:0 0 4px;font-size:14px;color:var(--k-muted)}
 .k-page h1{margin:0 0 12px;font:700 39px/1.12 "Bricolage Grotesque",system-ui,sans-serif;letter-spacing:-.02em;overflow-wrap:anywhere}
 .k-page h2.k-h{margin:40px 0 12px;font:700 25px/1.15 "Bricolage Grotesque",system-ui,sans-serif;letter-spacing:-.01em}
@@ -43,29 +44,62 @@ body{margin:0;background:var(--k-bg);color:var(--k-fg);font:400 16px/1.6 Figtree
 .k-facts{margin:24px 0 0}
 .k-facts div{padding:12px 0;border-bottom:1px solid var(--k-line)}
 .k-facts dt{font-weight:600}
-.k-facts dd{margin:0;color:var(--k-muted)}
-.k-code{margin:0 0 20px}
+.k-facts dd{margin:0;color:var(--k-muted);overflow-wrap:anywhere}
+.k-facts ul{margin:0;padding:0 0 0 20px}
+.k-facts li{margin:2px 0}
+.k-sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.k-code,.k-add{margin:0 0 20px}
 .k-ch{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:8px}
 .k-ch h3{margin:0;font:600 16px/1.4 Figtree,system-ui,sans-serif}
-.k-code pre{margin:0;max-height:360px;overflow:auto;padding:14px;border:1px solid var(--k-line);border-radius:10px;background:var(--k-surface);color:var(--k-fg);font:13px/1.55 "JetBrains Mono",ui-monospace,monospace;tab-size:2}
+.k-code pre,.k-add pre{margin:0;max-height:360px;overflow:auto;padding:14px;border:1px solid var(--k-line);border-radius:10px;background:var(--k-surface);color:var(--k-fg);font:13px/1.55 "JetBrains Mono",ui-monospace,monospace;tab-size:2}
 .k-code pre.k-wrap{white-space:pre-wrap;overflow-wrap:anywhere}
+.k-more summary{display:list-item;padding:10px 0;font-weight:600;cursor:pointer}
+.k-more p{margin:0 0 12px;color:var(--k-muted)}
 .k-btn{min-height:36px;padding:0 12px;border:1px solid var(--k-line);border-radius:10px;background:var(--k-surface);color:var(--k-fg);font:500 14px/1.2 Figtree,system-ui,sans-serif;cursor:pointer}
 .k-btn:hover{border-color:var(--k-field)}
+.k-pick{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin:0 0 20px;padding:0;border:0;min-width:0}
+.k-pick[hidden],[data-k-fw][hidden]{display:none}
+.k-pick legend{float:left;margin-right:4px;padding:0;color:var(--k-muted)}
+.k-pick label{position:relative}
+.k-pick input{position:absolute;opacity:0;width:1px;height:1px}
+.k-pick span{display:inline-flex;align-items:center;min-height:36px;padding:0 14px;border:1px solid var(--k-line);border-radius:10px;background:var(--k-surface);font:500 14px/1.2 Figtree,system-ui,sans-serif;cursor:pointer}
+.k-pick input:checked+span{background:var(--k-fg);border-color:var(--k-fg);color:var(--k-bg)}
+.k-pick input:focus-visible+span{outline:2px solid var(--k-accent);outline-offset:2px}
+[data-k-fw]>p{margin:0 0 20px}
+[data-k-fw]>p code{font:14px/1.5 "JetBrains Mono",ui-monospace,monospace;overflow-wrap:anywhere}
+.k-shot{margin:6px 0 4px}
+.k-shot>a{display:block;width:fit-content;max-width:100%}
+.k-shot>a[hidden]{display:none}
+.k-shot img{display:block;max-width:100%;height:auto;border:1px solid var(--k-line);border-radius:8px;box-sizing:border-box}
+.k-shot figcaption{margin-top:10px}
+.k-shot figcaption p{margin:0 0 4px}
+.k-shot .k-small{font-size:14px}
+.k-shot b{font-weight:600;color:var(--k-fg)}
 .k-links{list-style:none;margin:0;padding:0}
 .k-links li{border-bottom:1px solid var(--k-line);padding:4px 0 10px}
 .k-links span{display:block;font-size:14px;color:var(--k-muted)}
 .k-wide .k-links{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,340px),1fr));gap:0 32px}
+.k-keys dl{margin:0}
+.k-keys dl>div{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2fr);gap:0 20px;padding:8px 0;border-bottom:1px solid var(--k-line)}
+.k-keys dd{margin:0;color:var(--k-muted)}
+.k-keys h3{margin:20px 0 4px;font:600 16px/1.4 Figtree,system-ui,sans-serif}
+.k-keys kbd{display:inline-block;padding:0 7px;border:1px solid var(--k-line);border-radius:6px;background:var(--k-surface);font:500 14px/1.6 Figtree,system-ui,sans-serif;white-space:nowrap}
+.k-keys p{margin:12px 0 0;font-size:14px;color:var(--k-muted)}
 .k-foot{margin-top:48px;font-size:14px;color:var(--k-muted)}
 @media (max-width:640px){.k-page h1{font-size:31px}.k-lead{font-size:16px}}
-@media (pointer:coarse){.k-btn{min-height:44px}}
+@media (max-width:430px){.k-keys dl>div{grid-template-columns:minmax(0,1fr)}}
+@media (pointer:coarse){.k-btn,.k-pick span{min-height:44px}}
+@media (forced-colors:active){.k-pick input:checked+span{forced-color-adjust:none;background:Highlight;color:HighlightText}}
 @media (prefers-reduced-motion:reduce){.k-demo *,.k-demo *::before,.k-demo *::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}}
 </style>
 <style>
 :root { --display: "Bricolage Grotesque",system-ui,sans-serif; }
 /* fonts used (all on Google Fonts): Bricolage Grotesque */
+/* the tag styles of your page do not change this demo */
+.s-pt :where(button, b, i) { all: revert; }
 /* base styles the site gives every demo (scoped to this demo) */
 .s-pt, .s-pt *, .s-pt *::before, .s-pt *::after { box-sizing: border-box; }
-.s-pt { position: relative; height: 290px; border-bottom: 1px solid transparent; overflow: hidden; font: 15px/1.55 system-ui, sans-serif; color: #1f2430; color-scheme: light; }
+.s-pt { position: relative; height: 290px; border-bottom: 1px solid transparent; overflow: hidden auto; overflow-wrap: break-word; font: 15px/1.55 system-ui, sans-serif; color: #1f2430; color-scheme: light; }
 .s-pt button { font: inherit; cursor: pointer; }
 [hidden] { display: none !important; }
 .s-pt { background: #f3f4f7; color: #1f2430; padding: 12px; display: grid; grid-template-rows: auto 1fr; gap: 8px; font-size: 12px; }
@@ -99,25 +133,99 @@ body{margin:0;background:var(--k-bg);color:var(--k-fg);font:400 16px/1.6 Figtree
 }
 
 </style>
+<style>
+/* One form for every "Try both versions" part. All names start with kp-, so the code of a demo cannot clash with them. */
+.kp-task{margin:0 0 4px;font-weight:500}
+.kp-note{margin:0 0 16px;color:var(--k-muted)}
+.kp-bar{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:12px}
+.kp-bar .kp-again{margin-left:auto}
+.kp-bar [aria-pressed="true"]{border-color:var(--k-fg);background:var(--k-fg);color:var(--k-bg)}
+.kp-st{box-sizing:border-box;max-width:420px;min-height:300px;margin:0 auto;padding:16px;border:1px solid var(--k-line);border-radius:14px;background:var(--k-surface);font-size:15px;line-height:1.5;overflow-wrap:anywhere}
+.kp-st *,.kp-st *::before{box-sizing:border-box}
+.kp-st h3,.kp-st h4,.kp-st p,.kp-st ul{margin:0;padding:0;list-style:none}
+.kp-st h3{font:600 17px/1.4 Figtree,system-ui,sans-serif}
+.kp-st button,.kp-st input,.kp-st textarea{font:inherit;color:inherit}
+.kp-st button{min-height:44px;cursor:pointer}
+.kp-st input,.kp-st textarea{border:1px solid var(--k-field);border-radius:8px;background:var(--k-surface);padding:9px 12px;font-size:16px}
+.kp-st label{display:block;margin-bottom:6px;font-weight:500}
+.kp-st .kp-sub{color:var(--k-muted);font-size:14px}
+.kp-st .kp-go{padding:0 18px;border:0;border-radius:8px;background:var(--k-fg);color:var(--k-surface);font-weight:600}
+.kp-st [role="alert"],.kp-st [role="status"]{min-height:24px;margin-top:12px}
+.kp-st:focus-visible,.kp-st :focus-visible,.kp-why:focus-visible{outline:2px solid var(--k-accent);outline-offset:2px}
+.kp-res{display:grid;grid-template-columns:1fr 1fr;gap:0 24px;margin:16px 0 0}
+.kp-res div{padding:12px 0;border-top:1px solid var(--k-line)}
+.kp-res dt{font-size:14px;color:var(--k-muted)}
+.kp-res dd{margin:0}
+.kp-res b{display:block;font:700 31px/1.2 "Bricolage Grotesque",system-ui,sans-serif;font-variant-numeric:tabular-nums}
+.kp-say{min-height:26px;margin:4px 0 12px}
+.kp-acts{display:flex;flex-wrap:wrap;gap:8px}
+.kp-why{margin-top:16px}
+.kp-why .k-facts{margin:0}
+.k-page .kp-acts [hidden],.k-page .kp-why[hidden]{display:none}
+@media (pointer:coarse){.kp-bar .k-btn,.kp-acts .k-btn{min-height:44px}}
+.kp-win{position:relative;height:140px;margin:16px 0;overflow:hidden;border:1px solid var(--k-line);border-radius:10px}
+.kp-pg{position:absolute;inset:0;padding:18px;background:var(--k-surface);font-size:17px;animation-timing-function:ease-in-out;animation-fill-mode:both}
+.kp-in{animation-name:kp-in}
+.kp-out{animation-name:kp-out}
+@keyframes kp-in{from{transform:translateX(100%)}}
+@keyframes kp-out{to{transform:translateX(-100%)}}
+@media (prefers-reduced-motion:reduce){.kp-in{animation-name:kp-fade}.kp-out{animation-name:none}}
+@keyframes kp-fade{from{opacity:0}}
+.kp-win+.kp-go{width:100%}
+</style>
+<style>
+/* ---------- Break it: the bar under the open demo, in the look of the State menu (src/js/30-break-it.js) ---------- */
+.brk{display:flex;flex-wrap:wrap;gap:6px 16px;align-items:center;padding:10px 20px;border-bottom:1px solid var(--k-line,var(--line,#d5dae2));background:var(--k-surface,var(--surface,#fff));color:var(--k-muted,var(--muted,#596273));font:400 14px/1.5 system-ui,sans-serif;font-family:var(--body,Figtree,system-ui,sans-serif)}
+.brk .state-menu{flex:1 1 420px;padding:0;border:0;background:none}
+.brk-bar,.brk-set{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+.brk-set[hidden],.brk-set [hidden],.brk-in .state-menu,.brk-two:not(.brk-in) .brk-say{display:none}
+.brk button{min-height:36px;padding:0 12px;border:1px solid var(--k-field,var(--field-line,#6f7888));border-radius:8px;background:var(--k-surface,var(--surface,#fff));color:var(--k-fg,var(--fg,#151821));font:inherit;font-weight:500;cursor:pointer}
+.brk button[aria-pressed="true"]{border-color:var(--k-fg,var(--fg,#151821));background:var(--k-fg,var(--fg,#151821));color:var(--k-surface,var(--surface,#fff))}
+.brk .brk-reset{padding:0 4px;border-color:transparent;text-decoration:underline;text-underline-offset:3px}
+.brk .brk-reset[aria-disabled="true"]{color:var(--k-muted,var(--muted,#596273));text-decoration:none;cursor:default}
+.brk button:focus-visible{outline:2px solid var(--k-accent,var(--accent,#3557e0));outline-offset:2px}
+.brk-say{flex:1 1 300px;min-width:0;margin:0;font:inherit;overflow-wrap:anywhere}
+.brk-in .brk-bar{flex:1 1 100%}
+.brk-in .brk-say{min-height:42px;color:var(--k-fg,var(--fg,#151821))}
+.brk-away{display:none!important}
+.brk-box{position:relative;border-bottom:1px solid var(--k-line,var(--line,#d5dae2))}
+.brk-frame{position:absolute;top:0;left:0;display:block;width:100%;height:290px;margin:0 auto;border:0;visibility:hidden;background:#fff;color-scheme:light}
+.brk-frame.brk-on{position:static;visibility:visible}
+.brk-frame.brk-off{pointer-events:none}
+@media (pointer:coarse){.brk button{min-height:44px}}
+@media (forced-colors:active){.brk button[aria-pressed="true"]{forced-color-adjust:none;background:Highlight;color:HighlightText}}
+/* ---------- The focus ring of a demo that scrolls can be seen: inside the frame, or around a row in it (src/js/31-scroll-keys.js) ---------- */
+[data-roll]:focus-visible{outline:2px solid var(--ring,#3557e0);outline-offset:2px}
+.stage[data-roll]:focus-visible{outline-offset:-3px}
+</style>
 </head>
 <body>
 <div class="k-page">
-<header class="k-top"><a class="k-brand" href="/">kindofui</a><nav aria-label="Site"><a href="/patterns/">All patterns</a><a href="https://github.com/xeyynon/kindofUI">GitHub</a></nav></header>
+<header class="k-top"><a class="k-brand" href="/">kindofui</a><nav aria-label="Site"><a href="/patterns/">All patterns</a><a href="/guides/">Guides</a><a href="https://github.com/xeyynon/kindofUI">GitHub</a></nav></header>
 <main>
 <p class="k-sec">Accessibility and motion</p>
 <h1>Page transitions</h1>
 <p class="k-lead">Motion between screens shows where you came from and where you went.</p>
 <div class="k-demo" role="group" aria-label="Live demo: Page transitions">
 <div class="stage s-pt">
-    <div class="mode"><span>Transition:</span><button class="on" data-m="slide">Slide</button><button data-m="fade">Fade</button><button data-m="scale">Zoom</button></div>
+    <div class="mode"><span>Transition:</span><button class="on" data-m="slide" aria-pressed="true">Slide</button><button data-m="fade" aria-pressed="false">Fade</button><button data-m="scale" aria-pressed="false">Zoom</button></div>
     <div class="vw"><div class="pg2 ls" id="pt-list"><button data-i="0"><i style="background:linear-gradient(135deg,#f6d365,#fda085)"></i>Goa</button><button data-i="1"><i style="background:linear-gradient(135deg,#84fab0,#8fd3f4)"></i>Munnar</button><button data-i="2"><i style="background:linear-gradient(135deg,#a18cd1,#fbc2eb)"></i>Jaipur</button></div><div class="pg2 det" id="pt-det" hidden=""><button class="bk" id="pt-bk">‹ Back</button><i id="pt-img"></i><b id="pt-tt">Goa</b><span>3 nights · from ₹12,400</span></div></div>
   </div>
 
 </div>
+<section class="kp" data-pair aria-labelledby="k-try">
+<h2 class="k-h" id="k-try">Try both versions</h2>
+<p class="kp-task">Go to step 5 of the recipe. Press Next as fast as you like.</p>
+<p class="kp-note">Do the task in version A and in version B. The page counts the time that you wait for the movement.</p>
+<div id="kp-box"></div>
+</section>
 <dl class="k-facts">
 <div><dt>Good for</dt><dd>Motion that shows where content came from and went.</dd></div>
 <div><dt>Watch out</dt><dd>Slow transitions that delay every tap.</dd></div>
+<div><dt>Use something else when</dt><dd><ul><li>Only one small element moves: <a href="/patterns/easing">Easing curves</a></li><li>The next screen is slow to load: <a href="/patterns/skeleton">Skeleton loading</a></li></ul></dd></div>
+<div><dt>Make it work for everyone</dt><dd><ul><li>Move the focus to the title of the new screen. The motion does not tell screen readers that the page changed. WCAG 2.2, Focus Order (2.4.3). The demo does not do this yet.</li><li>For people who ask for less motion, change the screen at once. WCAG 2.2, Animation from Interactions (2.3.3, level AAA). This site does it for the demo, but the copied code does not.</li></ul></dd></div>
 <div><dt>Seen in</dt><dd>iOS navigation, Material container transform.</dd></div>
+<div><dt>Source</dt><dd>Expert advice, <a href="https://www.nngroup.com/articles/animation-duration/#:~:text=too%20slow%2C%20and%20it%20becomes%20intrusive%20and%20feels%20like%20a%20delay%20to%20the%20user">Nielsen Norman Group, Executing UX Animations: Duration and Motion Characteristics</a>: “too slow, and it becomes intrusive and feels like a delay to the user”. It backs this warning: “Slow transitions that delay every tap”. Quote found on 24 Dec 2026.</dd></div>
 <div><dt>Browser support</dt><dd>Works in all major browsers (Baseline Widely available). Browsers support every web feature that the site found in this code.</dd></div>
 </dl>
 <h2 class="k-h">Prompt for an AI assistant</h2>
@@ -126,7 +234,14 @@ body{margin:0;background:var(--k-bg);color:var(--k-fg);font:400 16px/1.6 Figtree
 What it is: Motion between screens shows where you came from and where you went.
 Good for: Motion that shows where content came from and went.
 Watch out: Slow transitions that delay every tap.
+Use something else when:
+- Only one small element moves: Easing curves
+- The next screen is slow to load: Skeleton loading
+Make it work for everyone:
+- Move the focus to the title of the new screen. The motion does not tell screen readers that the page changed. WCAG 2.2, Focus Order (2.4.3). The demo does not do this yet.
+- For people who ask for less motion, change the screen at once. WCAG 2.2, Animation from Interactions (2.3.3, level AAA). This site does it for the demo, but the copied code does not.
 Seen in: iOS navigation, Material container transform
+Source: Expert advice, Nielsen Norman Group, &quot;Executing UX Animations: Duration and Motion Characteristics&quot;: &quot;too slow, and it becomes intrusive and feels like a delay to the user&quot;. It backs this warning: &quot;Slow transitions that delay every tap&quot;. https://www.nngroup.com/articles/animation-duration/ (quote found on 24 Dec 2026)
 Browser support: Works in all major browsers (Baseline Widely available). Browsers support every web feature that the site found in this code.
 
 Steps:
@@ -137,15 +252,19 @@ Steps:
 
 The kindofui code below is a small working demo of the practice.</code></pre></div>
 <h2 class="k-h">Code</h2>
+<fieldset class="k-pick" id="k-pick" hidden><legend>Code for</legend><label><input type="radio" name="k-fw" value="HTML" checked><span>HTML</span></label><label><input type="radio" name="k-fw" value="React"><span>React</span></label><label><input type="radio" name="k-fw" value="Vue"><span>Vue</span></label></fieldset>
+<div data-k-fw="HTML">
 <div class="k-code"><div class="k-ch"><h3>HTML</h3><button type="button" class="k-btn" data-k-copy aria-label="Copy HTML">Copy</button></div><pre tabindex="0" role="region" aria-label="HTML"><code>&lt;div class=&quot;stage s-pt&quot;&gt;
-    &lt;div class=&quot;mode&quot;&gt;&lt;span&gt;Transition:&lt;/span&gt;&lt;button class=&quot;on&quot; data-m=&quot;slide&quot;&gt;Slide&lt;/button&gt;&lt;button data-m=&quot;fade&quot;&gt;Fade&lt;/button&gt;&lt;button data-m=&quot;scale&quot;&gt;Zoom&lt;/button&gt;&lt;/div&gt;
+    &lt;div class=&quot;mode&quot;&gt;&lt;span&gt;Transition:&lt;/span&gt;&lt;button class=&quot;on&quot; data-m=&quot;slide&quot; aria-pressed=&quot;true&quot;&gt;Slide&lt;/button&gt;&lt;button data-m=&quot;fade&quot; aria-pressed=&quot;false&quot;&gt;Fade&lt;/button&gt;&lt;button data-m=&quot;scale&quot; aria-pressed=&quot;false&quot;&gt;Zoom&lt;/button&gt;&lt;/div&gt;
     &lt;div class=&quot;vw&quot;&gt;&lt;div class=&quot;pg2 ls&quot; id=&quot;pt-list&quot;&gt;&lt;button data-i=&quot;0&quot;&gt;&lt;i style=&quot;background:linear-gradient(135deg,#f6d365,#fda085)&quot;&gt;&lt;/i&gt;Goa&lt;/button&gt;&lt;button data-i=&quot;1&quot;&gt;&lt;i style=&quot;background:linear-gradient(135deg,#84fab0,#8fd3f4)&quot;&gt;&lt;/i&gt;Munnar&lt;/button&gt;&lt;button data-i=&quot;2&quot;&gt;&lt;i style=&quot;background:linear-gradient(135deg,#a18cd1,#fbc2eb)&quot;&gt;&lt;/i&gt;Jaipur&lt;/button&gt;&lt;/div&gt;&lt;div class=&quot;pg2 det&quot; id=&quot;pt-det&quot; hidden=&quot;&quot;&gt;&lt;button class=&quot;bk&quot; id=&quot;pt-bk&quot;&gt;‹ Back&lt;/button&gt;&lt;i id=&quot;pt-img&quot;&gt;&lt;/i&gt;&lt;b id=&quot;pt-tt&quot;&gt;Goa&lt;/b&gt;&lt;span&gt;3 nights · from ₹12,400&lt;/span&gt;&lt;/div&gt;&lt;/div&gt;
   &lt;/div&gt;</code></pre></div>
 <div class="k-code"><div class="k-ch"><h3>CSS</h3><button type="button" class="k-btn" data-k-copy aria-label="Copy CSS">Copy</button></div><pre tabindex="0" role="region" aria-label="CSS"><code>:root { --display: &quot;Bricolage Grotesque&quot;,system-ui,sans-serif; }
 /* fonts used (all on Google Fonts): Bricolage Grotesque */
+/* the tag styles of your page do not change this demo */
+.s-pt :where(button, b, i) { all: revert; }
 /* base styles the site gives every demo (scoped to this demo) */
 .s-pt, .s-pt *, .s-pt *::before, .s-pt *::after { box-sizing: border-box; }
-.s-pt { position: relative; height: 290px; border-bottom: 1px solid transparent; overflow: hidden; font: 15px/1.55 system-ui, sans-serif; color: #1f2430; color-scheme: light; }
+.s-pt { position: relative; height: 290px; border-bottom: 1px solid transparent; overflow: hidden auto; overflow-wrap: break-word; font: 15px/1.55 system-ui, sans-serif; color: #1f2430; color-scheme: light; }
 .s-pt button { font: inherit; cursor: pointer; }
 [hidden] { display: none !important; }
 .s-pt { background: #f3f4f7; color: #1f2430; padding: 12px; display: grid; grid-template-rows: auto 1fr; gap: 8px; font-size: 12px; }
@@ -177,18 +296,113 @@ The kindofui code below is a small working demo of the practice.</code></pre></d
 @keyframes ptzoom {
   from{transform:scale(.85);opacity:0}
 }</code></pre></div>
-<div class="k-code"><div class="k-ch"><h3>JavaScript</h3><button type="button" class="k-btn" data-k-copy aria-label="Copy JavaScript">Copy</button></div><pre tabindex="0" role="region" aria-label="JavaScript"><code>(() =&gt; {
-  const $ = (s, r = document) =&gt; r.querySelector(s), $$ = (s, r = document) =&gt; [...r.querySelectorAll(s)];
+<div class="k-code"><div class="k-ch"><h3>JavaScript</h3><button type="button" class="k-btn" data-k-copy aria-label="Copy JavaScript">Copy</button></div><pre tabindex="0" role="region" aria-label="JavaScript"><code>document.querySelectorAll('.s-pt:not([data-started])').forEach(demo =&gt; {
+  // An id can be on a page only one time. The second copy gets &quot;-copy2&quot; after each id, the third &quot;-copy3&quot;.
+  let copy = 1; while (document.querySelector(`.s-pt[data-started=&quot;${copy}&quot;]`)) copy++;
+  demo.dataset.started = copy;
+  const end = copy &gt; 1 ? '-copy' + copy : '';
+  const own = id =&gt; id.endsWith(end) ? id : id + end;
+  demo.querySelectorAll('[id]').forEach(el =&gt; { el.id = own(el.id); });
+  const $ = (s, r = demo) =&gt; r.querySelector(s.replace(/#[\w-]+/g, own)), $$ = (s, r = demo) =&gt; [...r.querySelectorAll(s.replace(/#[\w-]+/g, own))];
 
   const on = (sel, ev, fn) =&gt; { const el = $(sel); if (el) el.addEventListener(ev, fn); return el; };
 
-  (() =&gt; { let mode = 'slide'; const L = $('#pt-list'), D = $('#pt-det'); if (!L) return; const T = ['Goa', 'Munnar', 'Jaipur'], G = ['#f6d365,#fda085', '#84fab0,#8fd3f4', '#a18cd1,#fbc2eb'];
-    const mb = $$('.s-pt .mode button'); mb.forEach(b =&gt; b.addEventListener('click', () =&gt; { mode = b.dataset.m; mb.forEach(x =&gt; x.classList.toggle('on', x === b)); }));
+  (() =&gt; { let mode = 'slide', at; const L = $('#pt-list'), D = $('#pt-det'); if (!L) return; const T = ['Goa', 'Munnar', 'Jaipur'], G = ['#f6d365,#fda085', '#84fab0,#8fd3f4', '#a18cd1,#fbc2eb'];
+    const mb = $$('.s-pt .mode button'); mb.forEach(b =&gt; b.addEventListener('click', () =&gt; { mode = b.dataset.m; mb.forEach(x =&gt; { x.classList.toggle('on', x === b); x.setAttribute('aria-pressed', x === b); }); }));
     const anim = (el, c) =&gt; { el.classList.remove('anim-slide', 'anim-back', 'anim-fade', 'anim-scale'); void el.offsetWidth; el.classList.add(c); };
-    $$('#pt-list button').forEach(b =&gt; b.addEventListener('click', () =&gt; { const i = +b.dataset.i; $('#pt-tt').textContent = T[i]; $('#pt-img').style.background = `linear-gradient(135deg,${G[i]})`; L.hidden = true; D.hidden = false; anim(D, 'anim-' + mode); }));
-    on('#pt-bk', 'click', () =&gt; { D.hidden = true; L.hidden = false; anim(L, mode === 'slide' ? 'anim-back' : 'anim-' + mode); });
+    $$('#pt-list button').forEach(b =&gt; b.addEventListener('click', () =&gt; { const i = +b.dataset.i; $('#pt-tt').textContent = T[i]; $('#pt-img').style.background = `linear-gradient(135deg,${G[i]})`; L.hidden = true; D.hidden = false; at = b; $('#pt-bk').focus({ preventScroll: true }); anim(D, 'anim-' + mode); }));
+    on('#pt-bk', 'click', () =&gt; { D.hidden = true; L.hidden = false; if (at) at.focus({ preventScroll: true }); anim(L, mode === 'slide' ? 'anim-back' : 'anim-' + mode); });
   })();
-})();</code></pre></div>
+});</code></pre></div>
+</div>
+<div data-k-fw="React" hidden>
+<div class="k-code"><div class="k-ch"><h3>Install</h3><button type="button" class="k-btn" data-k-copy aria-label="Copy Install">Copy</button></div><pre tabindex="0" role="region" aria-label="Install" class="k-wrap"><code>npx shadcn add https://kindofui.vercel.app/r/react-transitions.json</code></pre></div>
+<p>Run the command in the folder of your project. It adds two files to src/kindofui/react: transitions.tsx and transitions.css.</p>
+<div class="k-code"><div class="k-ch"><h3>Example</h3><button type="button" class="k-btn" data-k-copy aria-label="Copy Example">Copy</button></div><pre tabindex="0" role="region" aria-label="Example"><code>import { useState } from 'react';
+import { PageTransition } from './kindofui/react/transitions';
+
+const places = [['Goa', '#f6d365,#fda085'], ['Munnar', '#84fab0,#8fd3f4'], ['Jaipur', '#a18cd1,#fbc2eb']] as const;
+
+export default function App() {
+  const [open, setOpen] = useState('');
+  const [last, setLast] = useState('');
+  const colors = places.find(p =&gt; p[0] === open)?.[1];
+
+  return (
+    &lt;PageTransition page={open || 'list'} kind=&quot;slide&quot; back={!open}&gt;
+      {open ? (
+        &lt;div className=&quot;det&quot; style={{ display: 'grid', gap: 8 }}&gt;
+          &lt;button type=&quot;button&quot; className=&quot;bk&quot; autoFocus onClick={() =&gt; { setLast(open); setOpen(''); }}&gt;‹ Back&lt;/button&gt;
+          &lt;i style={{ background: `linear-gradient(135deg,${colors})` }} /&gt;&lt;b&gt;{open}&lt;/b&gt;&lt;span&gt;3 nights · from ₹12,400&lt;/span&gt;
+        &lt;/div&gt;
+      ) : (
+        &lt;div className=&quot;ls&quot; style={{ display: 'grid', gap: 8 }}&gt;
+          {places.map(([name, c]) =&gt; (
+            &lt;button key={name} type=&quot;button&quot; autoFocus={name === last} onClick={() =&gt; setOpen(name)}&gt;&lt;i style={{ background: `linear-gradient(135deg,${c})` }} /&gt;{name}&lt;/button&gt;
+          ))}
+        &lt;/div&gt;
+      )}
+    &lt;/PageTransition&gt;
+  );
+}</code></pre></div>
+<div class="k-code"><div class="k-ch"><h3>transitions.tsx</h3><button type="button" class="k-btn" data-k-copy aria-label="Copy transitions.tsx">Copy</button></div><pre tabindex="0" role="region" aria-label="transitions.tsx"><code>// Page transitions, from kindofui: https://kindofui.vercel.app/patterns/transitions
+// SPDX-License-Identifier: MIT-0
+'use client';
+import { useState } from 'react';
+import type { ComponentProps } from 'react';
+import './transitions.css';
+
+export type PageTransitionProps = ComponentProps&lt;'div'&gt; &amp; {
+  /** The name of the page that shows. When it changes, the new page comes in with a movement. */
+  page: string;
+  kind?: 'slide' | 'fade' | 'scale';
+  /** True when the person goes back: the page then slides in from the left. */
+  back?: boolean;
+};
+
+/** Put autoFocus on the first control of the new page, so the keyboard does not start from the top again. With reduced motion, the page changes at once. */
+export function PageTransition({ page, kind = 'slide', back = false, className = '', children, ...rest }: PageTransitionProps) {
+  // The first page is there without a movement.
+  const [seen, setSeen] = useState({ page, moved: false });
+  if (seen.page !== page) setSeen({ page, moved: true });
+  const anim = kind === 'slide' &amp;&amp; back ? 'anim-back' : { slide: 'anim-slide', fade: 'anim-fade', scale: 'anim-scale' }[kind];
+
+  return (
+    &lt;div {...rest} className={`kui-transitions ${className}`.trim()}&gt;
+      &lt;div key={page} className={seen.moved ? `pg2 ${anim}` : 'pg2'}&gt;{children}&lt;/div&gt;
+    &lt;/div&gt;
+  );
+}</code></pre></div>
+<div class="k-code"><div class="k-ch"><h3>transitions.css</h3><button type="button" class="k-btn" data-k-copy aria-label="Copy transitions.css">Copy</button></div><pre tabindex="0" role="region" aria-label="transitions.css"><code>/* Page transitions, from kindofui: https://kindofui.vercel.app/patterns/transitions
+   SPDX-License-Identifier: MIT-0 */
+.kui-transitions { --display: &quot;Bricolage Grotesque&quot;,system-ui,sans-serif; position: relative; overflow-wrap: break-word; font: 15px/1.55 system-ui, sans-serif; color-scheme: light; color: #1f2430; grid-template-rows: auto 1fr; gap: 8px; font-size: 12px; padding: 0; background: #fff; display: block; min-height: 220px; overflow: clip; border-radius: 10px; }
+/* fonts used (all on Google Fonts): Bricolage Grotesque */
+.kui-transitions, .kui-transitions *, .kui-transitions *::before, .kui-transitions *::after { box-sizing: border-box; }
+.kui-transitions button { font: inherit; cursor: pointer; }
+.kui-transitions [hidden] { display: none !important; }
+.kui-transitions .pg2 { padding: 10px; display: grid; gap: 8px; align-content: start; background: #fff; position: relative; }
+.kui-transitions .ls button { display: flex; gap: 10px; align-items: center; border: 1px solid #eef0f3; background: #fff; border-radius: 8px; padding: 6px; font-weight: 600; text-align: left; color: #1f2430; width: 100%; }
+.kui-transitions .ls i { width: 40px; height: 30px; border-radius: 5px; flex: none; }
+.kui-transitions .det i { display: block; height: 90px; border-radius: 8px; }
+.kui-transitions .det b { font: 700 18px var(--display); }
+.kui-transitions .det span { color: #666; }
+.kui-transitions .bk { justify-self: start; border: 0; background: none; color: #3557e0; font-weight: 600; padding: 0; }
+.kui-transitions .anim-slide { animation: kui-transitions-ptin .35s cubic-bezier(.2,.8,.2,1); }
+.kui-transitions .anim-back { animation: kui-transitions-ptback .35s cubic-bezier(.2,.8,.2,1); }
+.kui-transitions .anim-fade { animation: kui-transitions-ptfade .3s ease; }
+.kui-transitions .anim-scale { animation: kui-transitions-ptzoom .3s cubic-bezier(.2,.8,.2,1); }
+@keyframes kui-transitions-ptin { from{transform:translateX(100%)} }
+@keyframes kui-transitions-ptback { from{transform:translateX(-100%)} }
+@keyframes kui-transitions-ptfade { from{opacity:0} }
+@keyframes kui-transitions-ptzoom { from{transform:scale(.85);opacity:0} }
+@media (prefers-reduced-motion: reduce) {
+  .kui-transitions .pg2 { animation: none; }
+}</code></pre></div>
+<p>This is a React 19 component with TypeScript types. It uses only React and plain CSS. The files are yours, so you can change them.</p>
+</div>
+<div data-k-fw="Vue" hidden>
+<p>An element makes no sense for this card. The demo explains an idea and is not a part for your app. Use the prompt, or read the code in the HTML choice.</p>
+</div>
 <h2 class="k-h">More in Accessibility and motion</h2>
 <ul class="k-links">
 <li><a href="/patterns/a11y">Accessibility-first (WCAG)</a><span>Design so that everyone can use it, including people with low vision, motor issues or screen readers.</span></li>
@@ -202,28 +416,149 @@ The kindofui code below is a small working demo of the practice.</code></pre></d
 <div id="k-say" role="status" style="position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)"></div>
 </div>
 <script>
-(() => {
-  const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
+document.querySelectorAll('.s-pt:not([data-started])').forEach(demo => {
+  // An id can be on a page only one time. The second copy gets "-copy2" after each id, the third "-copy3".
+  let copy = 1; while (document.querySelector(`.s-pt[data-started="${copy}"]`)) copy++;
+  demo.dataset.started = copy;
+  const end = copy > 1 ? '-copy' + copy : '';
+  const own = id => id.endsWith(end) ? id : id + end;
+  demo.querySelectorAll('[id]').forEach(el => { el.id = own(el.id); });
+  const $ = (s, r = demo) => r.querySelector(s.replace(/#[\w-]+/g, own)), $$ = (s, r = demo) => [...r.querySelectorAll(s.replace(/#[\w-]+/g, own))];
 
   const on = (sel, ev, fn) => { const el = $(sel); if (el) el.addEventListener(ev, fn); return el; };
 
-  (() => { let mode = 'slide'; const L = $('#pt-list'), D = $('#pt-det'); if (!L) return; const T = ['Goa', 'Munnar', 'Jaipur'], G = ['#f6d365,#fda085', '#84fab0,#8fd3f4', '#a18cd1,#fbc2eb'];
-    const mb = $$('.s-pt .mode button'); mb.forEach(b => b.addEventListener('click', () => { mode = b.dataset.m; mb.forEach(x => x.classList.toggle('on', x === b)); }));
+  (() => { let mode = 'slide', at; const L = $('#pt-list'), D = $('#pt-det'); if (!L) return; const T = ['Goa', 'Munnar', 'Jaipur'], G = ['#f6d365,#fda085', '#84fab0,#8fd3f4', '#a18cd1,#fbc2eb'];
+    const mb = $$('.s-pt .mode button'); mb.forEach(b => b.addEventListener('click', () => { mode = b.dataset.m; mb.forEach(x => { x.classList.toggle('on', x === b); x.setAttribute('aria-pressed', x === b); }); }));
     const anim = (el, c) => { el.classList.remove('anim-slide', 'anim-back', 'anim-fade', 'anim-scale'); void el.offsetWidth; el.classList.add(c); };
-    $$('#pt-list button').forEach(b => b.addEventListener('click', () => { const i = +b.dataset.i; $('#pt-tt').textContent = T[i]; $('#pt-img').style.background = `linear-gradient(135deg,${G[i]})`; L.hidden = true; D.hidden = false; anim(D, 'anim-' + mode); }));
-    on('#pt-bk', 'click', () => { D.hidden = true; L.hidden = false; anim(L, mode === 'slide' ? 'anim-back' : 'anim-' + mode); });
+    $$('#pt-list button').forEach(b => b.addEventListener('click', () => { const i = +b.dataset.i; $('#pt-tt').textContent = T[i]; $('#pt-img').style.background = `linear-gradient(135deg,${G[i]})`; L.hidden = true; D.hidden = false; at = b; $('#pt-bk').focus({ preventScroll: true }); anim(D, 'anim-' + mode); }));
+    on('#pt-bk', 'click', () => { D.hidden = true; L.hidden = false; if (at) at.focus({ preventScroll: true }); anim(L, mode === 'slide' ? 'anim-back' : 'anim-' + mode); });
   })();
+});
+</script>
+<script>
+(() => {
+/* ---------- Break it, the button: only the open card and the pattern page have it. The first press loads the tool (src/break/break-it.js) ---------- */
+/* stands under the demo, in one bar with the State menu. code() gives the html, css and js that visitors copy. Returns a switch: true puts the bar in, false takes it out */
+function breakBar(stage, id, code) {
+  if (/^(kinetic|genz)$/.test(id)) return () => {};   /* a moving band of words and a collage: nothing to press, and their words run over the edges on purpose */
+  const root = document.createElement('div'); root.className = 'brk'; root.innerHTML = '<div class="brk-bar"><button type="button" class="brk-open" aria-expanded="false">Break it</button></div><p class="brk-say" role="status">Put this demo under stress. The result is measured here, in your browser.</p>';
+  const open = root.querySelector('button'), line = root.querySelector('p'); let tool = null, menu = null;
+  const load = () => window.kuiBreakIt ? 0 : new Promise((ok, no) => { const s = document.createElement('script'); s.src = '/patterns/break-it.js'; s.onload = ok; s.onerror = () => { s.remove(); no(); }; document.head.append(s); });
+  open.addEventListener('click', async () => { if (!tool) { try { await load(); } catch (_) { root.classList.remove('brk-two'); line.textContent = 'This tool did not load. Check the network, then press the button again.'; return; } root.classList.toggle('brk-two', !!menu); tool = tool || window.kuiBreakIt(stage, id, code, root); } tool(open.ariaExpanded !== 'true'); });
+  return on => { if (!on) { if (tool) tool(false); if (menu) stage.after(menu); root.remove(); return; }
+    menu = stage.parentNode.querySelector('.state-menu'); stage.after(root); if (!menu) return; root.prepend(menu); root.classList.add('brk-two');
+    /* "Long text" is in this bar, where it works together with the other stresses. The State menu keeps it in the code and in the prompt */
+    const o = [...menu.querySelectorAll('option')].find(x => x.textContent === 'Long text'); if (o) o.remove(); };
+}
+const st = document.querySelector('.k-demo .stage'), c = n => { const p = document.querySelector('[data-k-fw="HTML"] pre[aria-label="' + n + '"]'); return p ? p.textContent : ''; };
+breakBar(st, 'transitions', () => ({ html: c('HTML'), css: c('CSS'), js: c('JavaScript') }))(true);
+/* ---------- A demo that scrolls and holds nothing to focus: its frame takes the focus, so the arrow keys scroll it in every browser ---------- */
+/* Also on the pattern pages. Only while it scrolls. Copied code does not have it. A card is measured when it comes near the screen, not when the page loads */
+function rollKeys(stages) {
+  const FOC = 'a[href],button,input,select,textarea,summary,[tabindex],[contenteditable=true]', mine = new WeakMap();
+  const rolls = e => { const h = e.scrollHeight > e.clientHeight + 1, w = e.scrollWidth > e.clientWidth + 1; if ((!h && !w) || !e.clientWidth) return false; const c = e.ownerDocument.defaultView.getComputedStyle(e); return (h && /auto|scroll/.test(c.overflowY)) || (w && /auto|scroll/.test(c.overflowX)); };
+  const holds = e => [...e.querySelectorAll(FOC)].some(x => !mine.has(x) && x.tabIndex >= 0 && !x.disabled && x.checkVisibility({ visibilityProperty: true }));
+  function check(st) {
+    /* the keys of a list box or a menu come from its own control */
+    const all = [st, ...st.querySelectorAll('*')], on = all.filter(e => rolls(e) && (mine.has(e) || !e.matches('[tabindex="0"],input,select,textarea,[role=listbox],[role=menu]')) && !e.closest('[aria-hidden=true],[inert]') && !holds(e));
+    for (const e of all) {
+      if (on.includes(e)) { const add = mine.get(e) || {}; mine.set(e, add);
+        if (!e.hasAttribute('role') && /^(DIV|SPAN|PRE|FIGURE)$/.test(e.tagName)) add.role = 'group';
+        if (!e.hasAttribute('aria-label') && !e.hasAttribute('aria-labelledby')) add['aria-label'] = e === st ? 'Demo, scrolls' : 'Part of the demo, scrolls';
+        Object.assign(add, { tabindex: '0', 'data-roll': '' }); for (const k in add) if (e.getAttribute(k) !== add[k]) e.setAttribute(k, add[k]);
+      } else if (mine.has(e) && e !== e.ownerDocument.activeElement) { for (const k in mine.get(e)) e.removeAttribute(k); mine.delete(e); }
+    }
+  }
+  const wait = new Set(), soon = st => { if (!st || wait.has(st)) return; wait.add(st); setTimeout(() => { wait.delete(st); check(st); }, 300); };
+  const size = new ResizeObserver(es => es.forEach(x => soon(x.target)));
+  const words = new MutationObserver(ms => ms.forEach(m => soon((m.target.closest ? m.target : m.target.parentElement).closest('.stage'))));
+  const near = new IntersectionObserver(es => es.forEach(x => { if (!x.isIntersecting) return; near.unobserve(x.target); check(x.target); size.observe(x.target); words.observe(x.target, { childList: true, subtree: true, attributes: true, attributeFilter: ['hidden', 'data-state'] }); }), { rootMargin: '200px 0px' });
+  stages.forEach(st => near.observe(st));
+  return check;
+}
+window.kuiRolls = rollKeys([st]);
+})();
+</script>
+<script>
+(() => {
+/* Count: the time from each press of Next to the moment when the page can take the next press, added up over four presses. */
+const PAIR = { flip: true,
+  task: 'Go to step 5 of the recipe. Press Next as fast as you like.',
+  count: 'The page counts the time that you wait for the movement.', unit: ['millisecond of waiting', 'milliseconds of waiting'],
+  bad: 'takes 900 milliseconds for each change of page.', good: 'takes 200 milliseconds.',
+  why: 'The movement looks good one time. With each press it is a delay, and people wait for the page and not for data.',
+  fine: 'People see it one time, such as the first screen of a game.',
+  same: 'Start again, and go to step 5 in each version.',
+  src: ['Nielsen Norman Group, Executing UX Animations: Duration', 'https://www.nngroup.com/articles/animation-duration/'],
+  run(st, bad, report) {
+    const steps = ['Wash the rice until the water is clear.', 'Put the rice and the water in a pot.', 'Boil it with the lid on.', 'Turn the heat down and wait ten minutes.', 'Take the pot off the heat. Dinner is ready.'], ms = bad ? 900 : 200; let at = 0, all = 0, timer = 0;
+    st.innerHTML = '<h3>Plain rice</h3><p class="kp-sub">Five steps</p><div class="kp-win"></div><button type="button" class="kp-go">Next</button>';
+    const win = st.querySelector('.kp-win'), b = st.querySelector('button'), page = i => { const d = document.createElement('div'); d.className = 'kp-pg'; d.style.animationDuration = ms + 'ms'; d.innerHTML = `<p class="kp-sub">Step ${i + 1} of 5</p><p>${steps[i]}</p>`; return d; };
+    win.append(page(0));
+    b.addEventListener('click', () => { if (timer || at === 4) return; const t = performance.now(), old = win.firstChild, now = page(++at); old.classList.add('kp-out'); old.setAttribute('aria-hidden', 'true'); now.classList.add('kp-in'); win.append(now); b.setAttribute('aria-disabled', 'true');
+      timer = setTimeout(() => { timer = 0; old.remove(); now.classList.remove('kp-in'); all += performance.now() - t; if (at === 4) { b.textContent = 'Last step'; report(Math.round(all)); } else b.removeAttribute('aria-disabled'); }, ms); });
+    return () => clearTimeout(timer);
+  }
+};
+/* "Try both versions": one runner for every pair. scripts/pattern-pages.cjs puts it in a page together with the one PAIR of that page.
+   PAIR.run(st, bad, report) draws one version in st. `bad` is the only thing that it gets, so only one thing can change between A and B.
+   It calls report(n) with the one number that it measured, and it can return a function that stops its timers. A lower number is always better.
+   PAIR.src is [name, address] of the source for the better version. Without it, the page says that this is our own advice.
+   Both versions live outside .stage, so they never enter the copied code, the prompts, p/ or patterns.json. */
+const box = document.getElementById('kp-box'), badV = PAIR.flip ? 'B' : 'A', goodV = PAIR.flip ? 'A' : 'B', other = v => v === 'A' ? 'B' : 'A';
+box.innerHTML = `<div class="kp-bar" role="group" aria-label="Version"><button type="button" class="k-btn" data-v="A">Version A</button><button type="button" class="k-btn" data-v="B">Version B</button><button type="button" class="k-btn kp-again">Start again</button></div>
+<div class="kp-st" role="group" tabindex="-1"></div>
+<dl class="kp-res"><div><dt>Version A</dt><dd data-r="A">Not tried</dd></div><div><dt>Version B</dt><dd data-r="B">Not tried</dd></div></dl>
+<p class="kp-say" role="status"></p>
+<div class="kp-acts"><button type="button" class="k-btn kp-next" hidden></button><button type="button" class="k-btn kp-show">Just show me</button></div>
+<div class="kp-why" role="group" aria-label="The difference" tabindex="-1" hidden></div>`;
+const kp = s => box.querySelector(s), st = kp('.kp-st'), next = kp('.kp-next'), got = {};
+let cur = 'A', halt = null, told = false, run = 0;
+const words = n => PAIR.unit[n === 1 ? 0 : 1];
+function draw(v) {
+  cur = v; if (halt) halt(); const me = ++run; let done = false;
+  st.replaceChildren(); st.scrollTop = 0; st.toggleAttribute('data-bad', v === badV); st.setAttribute('aria-label', 'Version ' + v);
+  box.querySelectorAll('[data-v]').forEach(b => b.setAttribute('aria-pressed', b.dataset.v === v));
+  halt = PAIR.run(st, v === badV, n => { if (done || me !== run) return; done = true; result(v, n); }) || null;
+  offer();
+}
+/* the button for the next step: the version that has no result yet, or the better version at the end */
+function offer() {
+  const v = told ? goodV : other(cur); next.hidden = told ? cur === goodV : !(cur in got) || v in got;
+  next.dataset.to = v; next.textContent = told ? `Open version ${v}, the better one` : `Try version ${v}`;
+}
+function result(v, n) {
+  got[v] = n; const d = kp(`[data-r="${v}"]`), b = document.createElement('b'); b.textContent = n.toLocaleString('en'); d.replaceChildren(b, words(n));
+  if (!('A' in got && 'B' in got)) kp('.kp-say').textContent = `Version ${v}: ${n.toLocaleString('en')} ${words(n)}. Now do the same task in version ${other(v)}.`;
+  else { why(); kp('.kp-say').textContent = got[badV] > got[goodV] ? `Version ${goodV} is the better one. These are only your own two numbers, and one try proves little.` : 'Your two results do not show the difference. ' + PAIR.same; }
+  offer();
+}
+function why() {
+  const from = PAIR.src ? `<a href="${PAIR.src[1]}" rel="noopener">${PAIR.src[0]}</a>` : 'This is our own advice.'; told = true; kp('.kp-show').hidden = true; const w = kp('.kp-why'); w.hidden = false;
+  w.innerHTML = `<dl class="k-facts"><div><dt>The one difference</dt><dd>Version ${badV} ${PAIR.bad} Version ${goodV} ${PAIR.good}</dd></div><div><dt>Why it matters</dt><dd>${PAIR.why}</dd></div><div><dt>When version ${badV} is fine</dt><dd>${PAIR.fine}</dd></div><div><dt>Source</dt><dd>${from}</dd></div></dl>`;
+}
+kp('.kp-bar').addEventListener('click', e => { const b = e.target.closest('button'); if (b) draw(b.dataset.v || cur); });
+next.addEventListener('click', () => { draw(next.dataset.to); st.focus({ preventScroll: true }); st.scrollIntoView({ block: 'nearest' }); });
+kp('.kp-show').addEventListener('click', () => { why(); draw(goodV); kp('.kp-say').textContent = `This is version ${goodV}, the better one. You can still do the task in both versions.`; kp('.kp-why').focus({ preventScroll: true }); });
+draw('A');
 })();
 </script>
 <script>
 (() => {
   const say = document.getElementById('k-say');
   document.querySelectorAll('[data-k-copy]').forEach(b => b.addEventListener('click', async () => {
-    const pre = b.closest('.k-code').querySelector('pre'); let ok = true;
+    const pre = b.closest('.k-code,.k-add').querySelector('pre'); let ok = true;
     try { await navigator.clipboard.writeText(pre.textContent); } catch (_) { ok = false; const r = document.createRange(); r.selectNodeContents(pre); const s = getSelection(); s.removeAllRanges(); s.addRange(r); }
     b.textContent = ok ? 'Copied' : 'Press Ctrl+C'; say.textContent = ok ? 'Copied' : 'The text is selected. Press Ctrl+C to copy it.';
     setTimeout(() => { b.textContent = 'Copy'; say.textContent = ''; }, 2000);
   }));
+})();
+(() => {
+  const pick = document.getElementById('k-pick'), show = v => document.querySelectorAll('[data-k-fw]').forEach(e => { e.hidden = e.dataset.kFw !== v; });
+  pick.hidden = false; let v = null; try { v = localStorage.getItem('kui-code'); } catch (_) {}
+  const old = [...pick.querySelectorAll('input')].find(i => i.value === v); if (old) old.checked = true;
+  show(pick.querySelector('input:checked').value);
+  pick.addEventListener('change', e => { show(e.target.value); try { localStorage.setItem('kui-code', e.target.value); } catch (_) {} });
 })();
 </script>
 </body>

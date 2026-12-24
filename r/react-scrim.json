@@ -1,0 +1,25 @@
+{
+ "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+ "name": "react-scrim",
+ "type": "registry:item",
+ "title": "Backdrop (scrim) for React",
+ "description": "A layer between the page and an open dialog. It makes the page darker or blurs it, so the eye goes to the dialog. A click on it usually closes the dialog.",
+ "categories": [
+  "interaction"
+ ],
+ "files": [
+  {
+   "path": "react/scrim.tsx",
+   "type": "registry:file",
+   "target": "~/src/kindofui/react/scrim.tsx",
+   "content": "// Backdrop (scrim), from kindofui: https://kindofui.vercel.app/patterns/scrim\n// SPDX-License-Identifier: MIT-0\n'use client';\nimport { useEffect, useId, useRef } from 'react';\nimport type { ComponentProps, KeyboardEvent, ReactNode } from 'react';\nimport './scrim.css';\n\nexport type SheetProps = Omit<ComponentProps<'dialog'>, 'title' | 'open' | 'onClose' | 'ref'> & {\n  open: boolean;\n  /** Runs on Escape and on a press on the backdrop. Your own buttons call it too. */\n  onClose: () => void;\n  title: ReactNode;\n  /** What covers the page behind the sheet. */\n  backdrop?: 'none' | 'dim' | 'blur';\n  /** The buttons. */\n  children: ReactNode;\n};\n\n/** A sheet at the bottom of the window. The browser keeps the focus inside and gives it back when the sheet closes. */\nexport function Sheet({ open, onClose, title, backdrop = 'dim', children, className = '', ...rest }: SheetProps) {\n  const id = useId();\n  const box = useRef<HTMLDialogElement>(null);\n\n  useEffect(() => {\n    const dialog = box.current;\n    if (!open || !dialog) return;\n    dialog.showModal();\n    return () => dialog.close();\n  }, [open]);\n\n  // Without this, Tab after the last button goes to the browser's own buttons.\n  const keepFocus = (e: KeyboardEvent<HTMLDialogElement>) => {\n    if (e.key !== 'Tab') return;\n    const all = [...e.currentTarget.querySelectorAll<HTMLElement>('a[href], button, input, select, textarea, [tabindex]')]\n      .filter(x => x.tabIndex >= 0 && !x.matches(':disabled') && x.getClientRects().length > 0);\n    const end = e.shiftKey ? all[0] : all.at(-1);\n    if (document.activeElement !== end) return;\n    e.preventDefault();\n    (e.shiftKey ? all.at(-1) : all[0])?.focus();\n  };\n\n  return (\n    <dialog aria-labelledby={id} {...rest} ref={box} data-m={backdrop} className={`kui-scrim ${className}`.trim()} onKeyDown={keepFocus}\n      onCancel={e => { e.preventDefault(); onClose(); }} onClose={e => { if (open && !e.currentTarget.open) onClose(); }}>\n      <div className=\"bk\" onClick={onClose} />\n      <div className=\"sh\"><b id={id}>{title}</b>{children}</div>\n    </dialog>\n  );\n}\n"
+  },
+  {
+   "path": "react/scrim.css",
+   "type": "registry:file",
+   "target": "~/src/kindofui/react/scrim.css",
+   "content": "/* Backdrop (scrim), from kindofui: https://kindofui.vercel.app/patterns/scrim\n   SPDX-License-Identifier: MIT-0 */\n.kui-scrim { --body: \"Figtree\",system-ui,sans-serif; font: 15px/1.55 system-ui, sans-serif; color-scheme: light; overflow-wrap: anywhere; color: #1f2430; font-size: 13px; position: fixed; width: 100%; height: 100%; max-width: none; max-height: none; margin: 0; padding: 0; border: 0; background: none; overflow: hidden; }\n/* fonts used (all on Google Fonts): Figtree */\n.kui-scrim, .kui-scrim *, .kui-scrim *::before, .kui-scrim *::after { box-sizing: border-box; }\n.kui-scrim button { font: inherit; cursor: pointer; }\n.kui-scrim [hidden] { display: none !important; }\n.kui-scrim .sh button { border: 1px solid #868e9c; border-radius: 6px; background: #fff; color: #1f2430; font: 600 12px var(--body); min-height: 30px; padding: 0 12px; cursor: pointer; }\n.kui-scrim .bk { position: absolute; inset: 0; }\n.kui-scrim[data-m=\"dim\"] .bk { background: rgba(17,24,39,.55); }\n.kui-scrim[data-m=\"blur\"] .bk { background: rgba(255,255,255,.25); -webkit-backdrop-filter: blur(5px); backdrop-filter: blur(5px); }\n.kui-scrim .sh { position: absolute; left: 0; right: 0; bottom: 0; padding: 13px 14px; border-radius: 12px 12px 0 0; border-top: 1px solid #c3c9d5; background: #fff; display: flex; gap: 8px; align-items: center; max-width: 480px; margin: 0 auto; }\n.kui-scrim .sh b { margin-right: auto; }\n.kui-scrim .sh[hidden] { display: none; }\n.kui-scrim::backdrop { background: none; }\n"
+  }
+ ],
+ "docs": "React 19 and TypeScript. Import from ./kindofui/react/scrim. Help: https://kindofui.vercel.app/patterns/scrim"
+}

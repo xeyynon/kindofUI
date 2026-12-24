@@ -1,0 +1,25 @@
+{
+ "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+ "name": "react-emptyreason",
+ "type": "registry:item",
+ "title": "None, unknown or not applicable for React",
+ "description": "A cell with no value can mean three things. None: somebody asked, and there is nothing. Unknown: nobody knows yet. Not applicable: the question does not fit. Write which one it is.",
+ "categories": [
+  "honest"
+ ],
+ "files": [
+  {
+   "path": "react/emptyreason.tsx",
+   "type": "registry:file",
+   "target": "~/src/kindofui/react/emptyreason.tsx",
+   "content": "// None, unknown or not applicable, from kindofui: https://kindofui.vercel.app/patterns/emptyreason\n// SPDX-License-Identifier: MIT-0\nimport type { ComponentProps, ReactNode } from 'react';\nimport './emptyreason.css';\n\n/**\n * value: somebody asked, and this is the answer.\n * none: somebody asked, and there is nothing.\n * unknown: nobody knows yet. Say why.\n * notApplicable: the question does not fit. Say why.\n */\nexport type Answer = { value: ReactNode } | { none: true } | { unknown: string } | { notApplicable: string };\n\nconst TEXTS = { none: 'None', unknown: 'Unknown.', notApplicable: 'Not applicable.' };\n\nexport type AnswersTableProps = Omit<ComponentProps<'div'>, 'children'> & {\n  caption: ReactNode;\n  /** The names of the two columns. */\n  columns: readonly [ReactNode, ReactNode];\n  rows: readonly { name: string; answer: Answer }[];\n  /** Your own words, for example in another language. */\n  texts?: Partial<typeof TEXTS>;\n};\n\n/** A cell without a value says which kind of empty it is. */\nexport function AnswersTable({ caption, columns, rows, texts, className = '', ...rest }: AnswersTableProps) {\n  const t = { ...TEXTS, ...texts };\n  const words = (a: Answer) => 'value' in a ? a.value : 'none' in a ? t.none : 'unknown' in a ? `${t.unknown} ${a.unknown}` : `${t.notApplicable} ${a.notApplicable}`;\n  return (\n    <div {...rest} className={`kui-emptyreason ${className}`.trim()}>\n      <table>\n        <caption>{caption}</caption>\n        <thead><tr><th scope=\"col\">{columns[0]}</th><th scope=\"col\">{columns[1]}</th></tr></thead>\n        <tbody>{rows.map(r => <tr key={r.name}><th scope=\"row\">{r.name}</th><td>{words(r.answer)}</td></tr>)}</tbody>\n      </table>\n    </div>\n  );\n}\n"
+  },
+  {
+   "path": "react/emptyreason.css",
+   "type": "registry:file",
+   "target": "~/src/kindofui/react/emptyreason.css",
+   "content": "/* None, unknown or not applicable, from kindofui: https://kindofui.vercel.app/patterns/emptyreason\n   SPDX-License-Identifier: MIT-0 */\n.kui-emptyreason { --body: \"Figtree\",system-ui,sans-serif; position: relative; overflow-wrap: break-word; color-scheme: light; height: auto; color: #1f2430; font: 13px/1.4 var(--body); display: flex; flex-direction: column; gap: 7px; }\n/* fonts used (all on Google Fonts): Figtree */\n.kui-emptyreason, .kui-emptyreason *, .kui-emptyreason *::before, .kui-emptyreason *::after { box-sizing: border-box; }\n.kui-emptyreason table { width: 100%; border-collapse: collapse; font-size: 13px; }\n.kui-emptyreason caption { text-align: left; font-weight: 600; font-size: 14px; padding-bottom: 3px; }\n.kui-emptyreason th, .kui-emptyreason td { padding: 4px 0; border-top: 1px solid #e3e6ec; font-weight: 400; text-align: left; vertical-align: top; }\n.kui-emptyreason td, .kui-emptyreason th:last-child { text-align: right; padding-left: 12px; font-variant-numeric: tabular-nums; }\n.kui-emptyreason thead th { border: 0; font-size: 12px; color: #5b6475; }\n.kui-emptyreason :is(caption,tbody th) { overflow-wrap: anywhere; }\n"
+  }
+ ],
+ "docs": "React 19 and TypeScript. Import from ./kindofui/react/emptyreason. Help: https://kindofui.vercel.app/patterns/emptyreason"
+}

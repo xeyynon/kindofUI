@@ -1,0 +1,25 @@
+{
+ "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+ "name": "react-backtotop",
+ "type": "registry:item",
+ "title": "Back-to-top button for React",
+ "description": "A small button that appears once you leave the top of the page and returns you there.",
+ "categories": [
+  "navigation"
+ ],
+ "files": [
+  {
+   "path": "react/backtotop.tsx",
+   "type": "registry:file",
+   "target": "~/src/kindofui/react/backtotop.tsx",
+   "content": "// Back-to-top button, from kindofui: https://kindofui.vercel.app/patterns/backtotop\n// SPDX-License-Identifier: MIT-0\n'use client';\nimport { useEffect, useState } from 'react';\nimport type { ComponentProps, RefObject } from 'react';\nimport './backtotop.css';\n\nexport type BackToTopProps = Omit<ComponentProps<'button'>, 'children' | 'onClick'> & {\n  /** The name of the button, for a screen reader. */\n  label: string;\n  /** The box that scrolls. Leave it out when the page itself scrolls. */\n  box?: RefObject<HTMLElement | null>;\n  /** The button shows after this many pixels. */\n  after?: number;\n};\n\n/** Sits in the bottom right corner of the nearest box with \"position: relative\". Use \"position: fixed\" for the corner of the window. */\nexport function BackToTop({ label, box, after = 120, className = '', ...rest }: BackToTopProps) {\n  const [shown, setShown] = useState(false);\n\n  useEffect(() => {\n    const area = box?.current ?? null, target = area ?? window;\n    const look = () => setShown((area ? area.scrollTop : window.scrollY) >= after);\n    look();\n    target.addEventListener('scroll', look, { passive: true });\n    return () => target.removeEventListener('scroll', look);\n  }, [box, after]);\n\n  const go = () => {\n    const area = box?.current ?? null;\n    (area ?? window).scrollTo({ top: 0, behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });\n    // The button goes away, so the focus moves to the top with the person.\n    const start = area ?? document.body;\n    if (!start.hasAttribute('tabindex')) start.tabIndex = -1;\n    start.focus({ preventScroll: true });\n  };\n\n  if (!shown) return null;\n  return <button type=\"button\" aria-label={label} {...rest} className={`kui-backtotop up ${className}`.trim()} onClick={go}>↑</button>;\n}\n"
+  },
+  {
+   "path": "react/backtotop.css",
+   "type": "registry:file",
+   "target": "~/src/kindofui/react/backtotop.css",
+   "content": "/* Back-to-top button, from kindofui: https://kindofui.vercel.app/patterns/backtotop\n   SPDX-License-Identifier: MIT-0 */\n.kui-backtotop { --display: \"Bricolage Grotesque\",system-ui,sans-serif; --mono: \"JetBrains Mono\",ui-monospace,monospace; overflow-wrap: break-word; font: 15px/1.55 system-ui, sans-serif; color-scheme: light; background: #fff; color: #1f2430; }\n/* fonts used (all on Google Fonts): Bricolage Grotesque, JetBrains Mono */\n.kui-backtotop, .kui-backtotop *, .kui-backtotop *::before, .kui-backtotop *::after { box-sizing: border-box; }\n.kui-backtotop button { font: inherit; cursor: pointer; }\n.kui-backtotop [hidden] { display: none !important; }\n.kui-backtotop.up { position: absolute; right: 14px; bottom: 14px; width: 40px; height: 40px; border-radius: 50%; border: 0; background: #111827; color: #fff; font-size: 16px; box-shadow: 0 4px 10px rgba(0,0,0,.3); cursor: pointer; }\n"
+  }
+ ],
+ "docs": "React 19 and TypeScript. Import from ./kindofui/react/backtotop. Help: https://kindofui.vercel.app/patterns/backtotop"
+}

@@ -1,0 +1,619 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script>try{var kt=localStorage.getItem("kui-theme");if(kt==="light"||kt==="dark")document.documentElement.setAttribute("data-theme",kt)}catch(e){}</script>
+<script>window.va=window.va||function(){(window.vaq=window.vaq||[]).push(arguments)};</script>
+<script defer src="/_vercel/insights/script.js"></script>
+<script>addEventListener("load",function(){try{navigator.serviceWorker.register("/sw.js").catch(function(){})}catch(e){}})</script>
+<title>Button: live demo, when to use it and code | kindofui</title>
+<meta name="description" content="People press a button to do something. The text on it is a verb that says what happens.">
+<link rel="canonical" href="https://kindofui.vercel.app/patterns/button">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="kindofui">
+<meta property="og:title" content="Button: live demo, when to use it and code | kindofui">
+<meta property="og:description" content="People press a button to do something. The text on it is a verb that says what happens.">
+<meta property="og:url" content="https://kindofui.vercel.app/patterns/button">
+<meta property="og:image" content="https://kindofui.vercel.app/docs/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" type="image/png" href="/patterns/icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&amp;family=Figtree:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@400;600&amp;display=swap">
+<style>
+:root{--k-bg:#eceff3;--k-surface:#fff;--k-fg:#151821;--k-muted:#596273;--k-line:#d5dae2;--k-field:#6f7888;--k-accent:#3557e0}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--k-bg:#0e1015;--k-surface:#171a21;--k-fg:#e7e9ee;--k-muted:#9aa3b2;--k-line:#2a2f3a;--k-field:#68717f;--k-accent:#8aa2ff;color-scheme:dark}}
+:root[data-theme="dark"]{--k-bg:#0e1015;--k-surface:#171a21;--k-fg:#e7e9ee;--k-muted:#9aa3b2;--k-line:#2a2f3a;--k-field:#68717f;--k-accent:#8aa2ff;color-scheme:dark}
+body{margin:0;background:var(--k-bg);color:var(--k-fg);font:400 16px/1.6 Figtree,system-ui,sans-serif}
+.k-page{max-width:760px;margin:0 auto;padding:0 max(16px,env(safe-area-inset-right,0px)) 64px max(16px,env(safe-area-inset-left,0px))}
+.k-page.k-wide{max-width:1240px}
+.k-top{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:4px 20px;min-height:68px;border-bottom:1px solid var(--k-line);margin-bottom:32px}
+.k-brand{font:700 25px/1.2 "Bricolage Grotesque",system-ui,sans-serif;color:var(--k-fg);text-decoration:none}
+.k-top nav{display:flex;gap:20px}
+.k-top a,.k-links a{display:inline-flex;align-items:center;min-height:44px}
+.k-page a{color:var(--k-fg);text-underline-offset:3px}
+.k-top nav a{font-size:14px;font-weight:500;text-decoration:none}
+.k-page a:hover{text-decoration:underline}
+.k-page a:focus-visible,.k-btn:focus-visible,.k-code pre:focus-visible,.k-add pre:focus-visible{outline:2px solid var(--k-accent);outline-offset:2px}
+.k-sec{margin:0 0 4px;font-size:14px;color:var(--k-muted)}
+.k-page h1{margin:0 0 12px;font:700 39px/1.12 "Bricolage Grotesque",system-ui,sans-serif;letter-spacing:-.02em;overflow-wrap:anywhere}
+.k-page h2.k-h{margin:40px 0 12px;font:700 25px/1.15 "Bricolage Grotesque",system-ui,sans-serif;letter-spacing:-.01em}
+.k-lead{margin:0 0 24px;font-size:20px;line-height:1.5}
+.k-demo{border:1px solid var(--k-line);border-radius:14px;overflow:hidden;background:var(--k-surface)}
+.k-facts{margin:24px 0 0}
+.k-facts div{padding:12px 0;border-bottom:1px solid var(--k-line)}
+.k-facts dt{font-weight:600}
+.k-facts dd{margin:0;color:var(--k-muted);overflow-wrap:anywhere}
+.k-facts ul{margin:0;padding:0 0 0 20px}
+.k-facts li{margin:2px 0}
+.k-sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.k-code,.k-add{margin:0 0 20px}
+.k-ch{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:8px}
+.k-ch h3{margin:0;font:600 16px/1.4 Figtree,system-ui,sans-serif}
+.k-code pre,.k-add pre{margin:0;max-height:360px;overflow:auto;padding:14px;border:1px solid var(--k-line);border-radius:10px;background:var(--k-surface);color:var(--k-fg);font:13px/1.55 "JetBrains Mono",ui-monospace,monospace;tab-size:2}
+.k-code pre.k-wrap{white-space:pre-wrap;overflow-wrap:anywhere}
+.k-more summary{display:list-item;padding:10px 0;font-weight:600;cursor:pointer}
+.k-more p{margin:0 0 12px;color:var(--k-muted)}
+.k-btn{min-height:36px;padding:0 12px;border:1px solid var(--k-line);border-radius:10px;background:var(--k-surface);color:var(--k-fg);font:500 14px/1.2 Figtree,system-ui,sans-serif;cursor:pointer}
+.k-btn:hover{border-color:var(--k-field)}
+.k-pick{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin:0 0 20px;padding:0;border:0;min-width:0}
+.k-pick[hidden],[data-k-fw][hidden]{display:none}
+.k-pick legend{float:left;margin-right:4px;padding:0;color:var(--k-muted)}
+.k-pick label{position:relative}
+.k-pick input{position:absolute;opacity:0;width:1px;height:1px}
+.k-pick span{display:inline-flex;align-items:center;min-height:36px;padding:0 14px;border:1px solid var(--k-line);border-radius:10px;background:var(--k-surface);font:500 14px/1.2 Figtree,system-ui,sans-serif;cursor:pointer}
+.k-pick input:checked+span{background:var(--k-fg);border-color:var(--k-fg);color:var(--k-bg)}
+.k-pick input:focus-visible+span{outline:2px solid var(--k-accent);outline-offset:2px}
+[data-k-fw]>p{margin:0 0 20px}
+[data-k-fw]>p code{font:14px/1.5 "JetBrains Mono",ui-monospace,monospace;overflow-wrap:anywhere}
+.k-shot{margin:6px 0 4px}
+.k-shot>a{display:block;width:fit-content;max-width:100%}
+.k-shot>a[hidden]{display:none}
+.k-shot img{display:block;max-width:100%;height:auto;border:1px solid var(--k-line);border-radius:8px;box-sizing:border-box}
+.k-shot figcaption{margin-top:10px}
+.k-shot figcaption p{margin:0 0 4px}
+.k-shot .k-small{font-size:14px}
+.k-shot b{font-weight:600;color:var(--k-fg)}
+.k-links{list-style:none;margin:0;padding:0}
+.k-links li{border-bottom:1px solid var(--k-line);padding:4px 0 10px}
+.k-links span{display:block;font-size:14px;color:var(--k-muted)}
+.k-wide .k-links{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,340px),1fr));gap:0 32px}
+.k-keys dl{margin:0}
+.k-keys dl>div{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2fr);gap:0 20px;padding:8px 0;border-bottom:1px solid var(--k-line)}
+.k-keys dd{margin:0;color:var(--k-muted)}
+.k-keys h3{margin:20px 0 4px;font:600 16px/1.4 Figtree,system-ui,sans-serif}
+.k-keys kbd{display:inline-block;padding:0 7px;border:1px solid var(--k-line);border-radius:6px;background:var(--k-surface);font:500 14px/1.6 Figtree,system-ui,sans-serif;white-space:nowrap}
+.k-keys p{margin:12px 0 0;font-size:14px;color:var(--k-muted)}
+.k-foot{margin-top:48px;font-size:14px;color:var(--k-muted)}
+@media (max-width:640px){.k-page h1{font-size:31px}.k-lead{font-size:16px}}
+@media (max-width:430px){.k-keys dl>div{grid-template-columns:minmax(0,1fr)}}
+@media (pointer:coarse){.k-btn,.k-pick span{min-height:44px}}
+@media (forced-colors:active){.k-pick input:checked+span{forced-color-adjust:none;background:Highlight;color:HighlightText}}
+@media (prefers-reduced-motion:reduce){.k-demo *,.k-demo *::before,.k-demo *::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}}
+</style>
+<style>
+:root { --body: "Figtree",system-ui,sans-serif; }
+/* fonts used (all on Google Fonts): Figtree */
+/* the tag styles of your page do not change this demo */
+.s-btns :where(button, input, label, p, ul, li, i) { all: revert; }
+/* base styles the site gives every demo (scoped to this demo) */
+.s-btns, .s-btns *, .s-btns *::before, .s-btns *::after { box-sizing: border-box; }
+.s-btns { position: relative; height: 290px; border-bottom: 1px solid transparent; overflow: hidden auto; overflow-wrap: break-word; font: 15px/1.55 system-ui, sans-serif; color: #1f2430; color-scheme: light; }
+.s-btns button { font: inherit; cursor: pointer; }
+.s-btns { background: #f7f8f7; color: #1c2723; padding: 14px 18px; font-size: 13px; }
+.s-btns label { display: block; font-weight: 600; margin-bottom: 4px; }
+.s-btns input { display: block; width: 100%; height: 34px; border: 1px solid #7b8782; border-radius: 6px; padding: 0 10px; background: #fff; color: #1c2723; font: 14px var(--body); }
+.s-btns .row { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; }
+.s-btns .row button,.s-btns .x { min-height: 34px; padding: 6px 14px; border: 1px solid transparent; border-radius: 6px; font: 600 13px/1.53847em var(--body); text-align: center; }
+.s-btns .b1,.s-btns .x { background: #17594a; color: #fff; }
+.s-btns .row .b2 { background: #fff; border-color: #7b8782; color: #1c2723; }
+.s-btns .row .b3 { background: none; color: #a3271c; padding-inline: 8px; }
+.s-btns .b1[aria-disabled="true"],.s-btns .x.off { background: #dfe4e1; color: #55625c; cursor: default; }
+.s-btns .b1:not([aria-disabled="true"]):active,.s-btns .x.dwn { background: #0a3027; }
+.s-btns .b2:active { background: #dfe4e1; }
+.s-btns [aria-busy="true"]::before,.s-btns .bsy::before { content: ""; display: inline-block; width: 12px; height: 12px; margin: 0 6px 0 0; border: 2px solid; border-right-color: transparent; border-radius: 50%; vertical-align: -2px; animation: btn-spin .8s linear infinite; }
+.s-btns .why { margin: 6px 0 0; min-height: 19px; color: #4b5853; font-size: 12px; }
+.s-btns .spec { list-style: none; margin: 8px 0 0; padding: 10px 0 0; border-top: 1px solid #d5dbd8; display: grid; grid-template-columns: repeat(auto-fit,minmax(max(4.6em,(100% - 16px)/3),1fr)); gap: 7px 8px; }
+.s-btns .spec li { margin: 0; font-size: 11px; line-height: 1.36364em; color: #4b5853; text-align: center; }
+.s-btns .x { display: block; min-height: 26px; margin-bottom: 2px; padding: 3px 4px; font-style: normal; font-size: 12px; line-height: 1.5em; white-space: nowrap; }
+.s-btns .x.hov { background: #0f4438; }
+.s-btns .x.foc { outline: 2px solid #1f4fbf; outline-offset: 2px; }
+@media (hover:hover) {
+  .s-btns .b1:not([aria-disabled="true"],:active):hover { background: #0f4438; }
+  .s-btns .b2:not(:active):hover { background: #eceeed; }
+  .s-btns .b3:hover { text-decoration: underline; }
+}
+@media (prefers-reduced-motion:reduce) {
+  .s-btns [aria-busy="true"]::before,.s-btns .bsy::before { animation-duration: 4s; }
+}
+@keyframes btn-spin {
+  to{transform:rotate(1turn)}
+}
+
+</style>
+<style>
+/* One form for every "Try both versions" part. All names start with kp-, so the code of a demo cannot clash with them. */
+.kp-task{margin:0 0 4px;font-weight:500}
+.kp-note{margin:0 0 16px;color:var(--k-muted)}
+.kp-bar{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:12px}
+.kp-bar .kp-again{margin-left:auto}
+.kp-bar [aria-pressed="true"]{border-color:var(--k-fg);background:var(--k-fg);color:var(--k-bg)}
+.kp-st{box-sizing:border-box;max-width:420px;min-height:300px;margin:0 auto;padding:16px;border:1px solid var(--k-line);border-radius:14px;background:var(--k-surface);font-size:15px;line-height:1.5;overflow-wrap:anywhere}
+.kp-st *,.kp-st *::before{box-sizing:border-box}
+.kp-st h3,.kp-st h4,.kp-st p,.kp-st ul{margin:0;padding:0;list-style:none}
+.kp-st h3{font:600 17px/1.4 Figtree,system-ui,sans-serif}
+.kp-st button,.kp-st input,.kp-st textarea{font:inherit;color:inherit}
+.kp-st button{min-height:44px;cursor:pointer}
+.kp-st input,.kp-st textarea{border:1px solid var(--k-field);border-radius:8px;background:var(--k-surface);padding:9px 12px;font-size:16px}
+.kp-st label{display:block;margin-bottom:6px;font-weight:500}
+.kp-st .kp-sub{color:var(--k-muted);font-size:14px}
+.kp-st .kp-go{padding:0 18px;border:0;border-radius:8px;background:var(--k-fg);color:var(--k-surface);font-weight:600}
+.kp-st [role="alert"],.kp-st [role="status"]{min-height:24px;margin-top:12px}
+.kp-st:focus-visible,.kp-st :focus-visible,.kp-why:focus-visible{outline:2px solid var(--k-accent);outline-offset:2px}
+.kp-res{display:grid;grid-template-columns:1fr 1fr;gap:0 24px;margin:16px 0 0}
+.kp-res div{padding:12px 0;border-top:1px solid var(--k-line)}
+.kp-res dt{font-size:14px;color:var(--k-muted)}
+.kp-res dd{margin:0}
+.kp-res b{display:block;font:700 31px/1.2 "Bricolage Grotesque",system-ui,sans-serif;font-variant-numeric:tabular-nums}
+.kp-say{min-height:26px;margin:4px 0 12px}
+.kp-acts{display:flex;flex-wrap:wrap;gap:8px}
+.kp-why{margin-top:16px}
+.kp-why .k-facts{margin:0}
+.k-page .kp-acts [hidden],.k-page .kp-why[hidden]{display:none}
+@media (pointer:coarse){.kp-bar .k-btn,.kp-acts .k-btn{min-height:44px}}
+.kp-st label{margin-top:14px}
+.kp-st input{display:block;width:100%;margin-top:6px}
+.kp-st .kp-err{min-height:24px;margin:6px 0 10px;color:var(--kp-red);font-size:14px}
+.kp-st [aria-disabled]{background:var(--k-line);color:var(--k-muted);cursor:default}
+.kp{--kp-red:#b42318}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .kp{--kp-red:#ff9b8f}}
+:root[data-theme="dark"] .kp{--kp-red:#ff9b8f}
+</style>
+<style>
+/* ---------- Break it: the bar under the open demo, in the look of the State menu (src/js/30-break-it.js) ---------- */
+.brk{display:flex;flex-wrap:wrap;gap:6px 16px;align-items:center;padding:10px 20px;border-bottom:1px solid var(--k-line,var(--line,#d5dae2));background:var(--k-surface,var(--surface,#fff));color:var(--k-muted,var(--muted,#596273));font:400 14px/1.5 system-ui,sans-serif;font-family:var(--body,Figtree,system-ui,sans-serif)}
+.brk .state-menu{flex:1 1 420px;padding:0;border:0;background:none}
+.brk-bar,.brk-set{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+.brk-set[hidden],.brk-set [hidden],.brk-in .state-menu,.brk-two:not(.brk-in) .brk-say{display:none}
+.brk button{min-height:36px;padding:0 12px;border:1px solid var(--k-field,var(--field-line,#6f7888));border-radius:8px;background:var(--k-surface,var(--surface,#fff));color:var(--k-fg,var(--fg,#151821));font:inherit;font-weight:500;cursor:pointer}
+.brk button[aria-pressed="true"]{border-color:var(--k-fg,var(--fg,#151821));background:var(--k-fg,var(--fg,#151821));color:var(--k-surface,var(--surface,#fff))}
+.brk .brk-reset{padding:0 4px;border-color:transparent;text-decoration:underline;text-underline-offset:3px}
+.brk .brk-reset[aria-disabled="true"]{color:var(--k-muted,var(--muted,#596273));text-decoration:none;cursor:default}
+.brk button:focus-visible{outline:2px solid var(--k-accent,var(--accent,#3557e0));outline-offset:2px}
+.brk-say{flex:1 1 300px;min-width:0;margin:0;font:inherit;overflow-wrap:anywhere}
+.brk-in .brk-bar{flex:1 1 100%}
+.brk-in .brk-say{min-height:42px;color:var(--k-fg,var(--fg,#151821))}
+.brk-away{display:none!important}
+.brk-box{position:relative;border-bottom:1px solid var(--k-line,var(--line,#d5dae2))}
+.brk-frame{position:absolute;top:0;left:0;display:block;width:100%;height:290px;margin:0 auto;border:0;visibility:hidden;background:#fff;color-scheme:light}
+.brk-frame.brk-on{position:static;visibility:visible}
+.brk-frame.brk-off{pointer-events:none}
+@media (pointer:coarse){.brk button{min-height:44px}}
+@media (forced-colors:active){.brk button[aria-pressed="true"]{forced-color-adjust:none;background:Highlight;color:HighlightText}}
+/* ---------- The focus ring of a demo that scrolls can be seen: inside the frame, or around a row in it (src/js/31-scroll-keys.js) ---------- */
+[data-roll]:focus-visible{outline:2px solid var(--ring,#3557e0);outline-offset:2px}
+.stage[data-roll]:focus-visible{outline-offset:-3px}
+</style>
+</head>
+<body>
+<div class="k-page">
+<header class="k-top"><a class="k-brand" href="/">kindofui</a><nav aria-label="Site"><a href="/patterns/">All patterns</a><a href="/guides/">Guides</a><a href="https://github.com/xeyynon/kindofUI">GitHub</a></nav></header>
+<main>
+<p class="k-sec">Components and UX patterns</p>
+<h1>Button</h1>
+<p class="k-lead">People press a button to do something. The text on it is a verb that says what happens. One filled button marks the main action, and the others are quieter. A button that is not ready says why. A busy button says so and ignores a second press.</p>
+<div class="k-demo" role="group" aria-label="Live demo: Button">
+<div class="stage s-btns">
+    <label for="bt-n">Event name</label>
+    <input id="bt-n" autocomplete="off">
+    <div class="row"><button type="button" class="b1" aria-disabled="true" aria-describedby="bt-w">Publish</button><button type="button" class="b2">Save draft</button><button type="button" class="b3">Delete</button></div>
+    <p class="why" id="bt-w" role="status">Add a name to publish.</p>
+    <ul class="spec" aria-label="How the main button looks in each state">
+      <li><i class="x">Publish</i>Rest</li><li><i class="x hov">Publish</i>Hover</li><li><i class="x foc">Publish</i>Focus</li>
+      <li><i class="x dwn">Publish</i>Pressed</li><li><i class="x bsy">Publishing</i>Busy</li><li><i class="x off">Publish</i>Not ready</li>
+    </ul>
+  </div>
+
+</div>
+<section class="kp" data-pair aria-labelledby="k-try">
+<h2 class="k-h" id="k-try">Try both versions</h2>
+<p class="kp-task">The form is filled in. Book the seat.</p>
+<p class="kp-note">Do the task in version A and in version B. The page counts the presses of Book seat that get no answer.</p>
+<div id="kp-box"></div>
+</section>
+<dl class="k-facts">
+<div><dt>Also called</dt><dd>push button, call to action.</dd></div>
+<div><dt>Good for</dt><dd>One clear action: save, send, pay, delete.</dd></div>
+<div><dt>Watch out</dt><dd>Two filled buttons on one screen, and a grey button that gives no reason.</dd></div>
+<div><dt>Use something else when</dt><dd><ul><li>The click takes people to another page: <a href="/patterns/link">Link</a></li><li>The setting goes on or off at once: <a href="/patterns/switch">Switch</a></li><li>One main action has a few less common versions: <a href="/patterns/splitbtn">Split button</a></li></ul></dd></div>
+<div><dt>Compared side by side</dt><dd><a href="/guides/button-or-link">Button or link?</a>, <a href="/guides/switch-or-button">Switch or button?</a>, <a href="/guides/floating-action-button-or-normal-button">Floating action button or normal button?</a></dd></div>
+<div><dt>Make it work for everyone</dt><dd><ul><li>Keep a button that is not ready within reach of the focus, and connect the reason to it. The demo does this.</li><li>When a button is busy, say it in text that screen readers hear. WCAG 2.2, Status Messages (4.1.3). The demo does this.</li></ul></dd></div>
+<div><dt>Based on</dt><dd>WAI-ARIA button pattern; GOV.UK Design System on buttons.</dd></div>
+<div><dt>Source</dt><dd>Platform guide, <a href="https://design-system.service.gov.uk/components/button/#:~:text=Avoid%20using%20multiple%20default%20buttons%20on%20a%20single%20page">GOV.UK Design System, Button</a>: “Avoid using multiple default buttons on a single page.” It backs this warning: “Two filled buttons on one screen”. Its default button is the filled one. Quote found on 24 Dec 2026.<br>Platform guide, <a href="https://developer.apple.com/design/human-interface-guidelines/buttons">Apple, Buttons</a>: “Keep the number of prominent buttons to one or two per view.” It disagrees with: “Two filled buttons on one screen”. Apple allows two. Quote found on 24 Dec 2026.<br>The sources do not agree.</dd></div>
+<div><dt>Browser support</dt><dd>Works in all major browsers (Baseline Widely available). Browsers support every web feature that the site found in this code.</dd></div>
+</dl>
+<section class="k-keys" aria-labelledby="k-keys">
+<h2 class="k-h" id="k-keys">Keys, tested</h2>
+<dl>
+<div><dt><kbd>Enter</kbd> or <kbd>Space</kbd></dt><dd>Presses the button.</dd></div>
+</dl>
+<p>Real key presses in Chromium 158 on Windows, 25 December 2026. Not tested: other browsers and screen readers. W3C guide: <a href="https://www.w3.org/WAI/ARIA/apg/patterns/button/">Button</a>.</p>
+</section>
+<h2 class="k-h">Prompt for an AI assistant</h2>
+<div class="k-code"><div class="k-ch"><h3>Prompt</h3><button type="button" class="k-btn" data-k-copy aria-label="Copy Prompt">Copy</button></div><pre tabindex="0" role="region" aria-label="Prompt" class="k-wrap"><code>Build this UI pattern for my app: Button.
+
+What it is: People press a button to do something. The text on it is a verb that says what happens. One filled button marks the main action, and the others are quieter. A button that is not ready says why. A busy button says so and ignores a second press.
+Also called: push button, call to action
+Good for: One clear action: save, send, pay, delete.
+Watch out: Two filled buttons on one screen, and a grey button that gives no reason.
+Use something else when:
+- The click takes people to another page: Link
+- The setting goes on or off at once: Switch
+- One main action has a few less common versions: Split button
+Make it work for everyone:
+- Keep a button that is not ready within reach of the focus, and connect the reason to it. The demo does this.
+- When a button is busy, say it in text that screen readers hear. WCAG 2.2, Status Messages (4.1.3). The demo does this.
+Based on: WAI-ARIA button pattern; GOV.UK Design System on buttons
+Source: Platform guide, GOV.UK Design System, &quot;Button&quot;: &quot;Avoid using multiple default buttons on a single page.&quot; It backs this warning: &quot;Two filled buttons on one screen&quot;. Its default button is the filled one. https://design-system.service.gov.uk/components/button/ (quote found on 24 Dec 2026) Platform guide, Apple, &quot;Buttons&quot;: &quot;Keep the number of prominent buttons to one or two per view.&quot; It disagrees with: &quot;Two filled buttons on one screen&quot;. Apple allows two. https://developer.apple.com/design/human-interface-guidelines/buttons (quote found on 24 Dec 2026) The sources do not agree.
+Browser support: Works in all major browsers (Baseline Widely available). Browsers support every web feature that the site found in this code.
+
+Requirements:
+1. Match my existing stack, components and design tokens. If I have none, use semantic HTML, CSS and a little vanilla JavaScript.
+2. Every control must work with the keyboard and show a visible focus ring.
+3. Keep text contrast at WCAG AA or better (4.5:1 for body text, 3:1 for large text and icons).
+4. Respect prefers-reduced-motion. Keep any motion calm and short.
+5. Make it work from 320px wide to large desktops, with no sideways scroll.
+6. Use realistic content instead of lorem ipsum. Do not add features that I did not ask for.
+7. Target browsers: use web features that are Baseline Widely available. If you use newer ones (see Browser support), add a fallback.
+
+Use the kindofui reference code below for the look and behaviour. Adapt it to my project. Do not paste it as is.
+
+Must do with the keyboard:
+- Enter or Space: Presses the button.
+Real key presses in Chromium 158 on Windows, 25 December 2026. Not tested: other browsers and screen readers.</code></pre></div>
+<h2 class="k-h">Code</h2>
+<fieldset class="k-pick" id="k-pick" hidden><legend>Code for</legend><label><input type="radio" name="k-fw" value="HTML" checked><span>HTML</span></label><label><input type="radio" name="k-fw" value="React"><span>React</span></label><label><input type="radio" name="k-fw" value="Vue"><span>Vue</span></label></fieldset>
+<div data-k-fw="HTML">
+<div class="k-code"><div class="k-ch"><h3>HTML</h3><button type="button" class="k-btn" data-k-copy aria-label="Copy HTML">Copy</button></div><pre tabindex="0" role="region" aria-label="HTML"><code>&lt;div class=&quot;stage s-btns&quot;&gt;
+    &lt;label for=&quot;bt-n&quot;&gt;Event name&lt;/label&gt;
+    &lt;input id=&quot;bt-n&quot; autocomplete=&quot;off&quot;&gt;
+    &lt;div class=&quot;row&quot;&gt;&lt;button type=&quot;button&quot; class=&quot;b1&quot; aria-disabled=&quot;true&quot; aria-describedby=&quot;bt-w&quot;&gt;Publish&lt;/button&gt;&lt;button type=&quot;button&quot; class=&quot;b2&quot;&gt;Save draft&lt;/button&gt;&lt;button type=&quot;button&quot; class=&quot;b3&quot;&gt;Delete&lt;/button&gt;&lt;/div&gt;
+    &lt;p class=&quot;why&quot; id=&quot;bt-w&quot; role=&quot;status&quot;&gt;Add a name to publish.&lt;/p&gt;
+    &lt;ul class=&quot;spec&quot; aria-label=&quot;How the main button looks in each state&quot;&gt;
+      &lt;li&gt;&lt;i class=&quot;x&quot;&gt;Publish&lt;/i&gt;Rest&lt;/li&gt;&lt;li&gt;&lt;i class=&quot;x hov&quot;&gt;Publish&lt;/i&gt;Hover&lt;/li&gt;&lt;li&gt;&lt;i class=&quot;x foc&quot;&gt;Publish&lt;/i&gt;Focus&lt;/li&gt;
+      &lt;li&gt;&lt;i class=&quot;x dwn&quot;&gt;Publish&lt;/i&gt;Pressed&lt;/li&gt;&lt;li&gt;&lt;i class=&quot;x bsy&quot;&gt;Publishing&lt;/i&gt;Busy&lt;/li&gt;&lt;li&gt;&lt;i class=&quot;x off&quot;&gt;Publish&lt;/i&gt;Not ready&lt;/li&gt;
+    &lt;/ul&gt;
+  &lt;/div&gt;</code></pre></div>
+<div class="k-code"><div class="k-ch"><h3>CSS</h3><button type="button" class="k-btn" data-k-copy aria-label="Copy CSS">Copy</button></div><pre tabindex="0" role="region" aria-label="CSS"><code>:root { --body: &quot;Figtree&quot;,system-ui,sans-serif; }
+/* fonts used (all on Google Fonts): Figtree */
+/* the tag styles of your page do not change this demo */
+.s-btns :where(button, input, label, p, ul, li, i) { all: revert; }
+/* base styles the site gives every demo (scoped to this demo) */
+.s-btns, .s-btns *, .s-btns *::before, .s-btns *::after { box-sizing: border-box; }
+.s-btns { position: relative; height: 290px; border-bottom: 1px solid transparent; overflow: hidden auto; overflow-wrap: break-word; font: 15px/1.55 system-ui, sans-serif; color: #1f2430; color-scheme: light; }
+.s-btns button { font: inherit; cursor: pointer; }
+.s-btns { background: #f7f8f7; color: #1c2723; padding: 14px 18px; font-size: 13px; }
+.s-btns label { display: block; font-weight: 600; margin-bottom: 4px; }
+.s-btns input { display: block; width: 100%; height: 34px; border: 1px solid #7b8782; border-radius: 6px; padding: 0 10px; background: #fff; color: #1c2723; font: 14px var(--body); }
+.s-btns .row { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; }
+.s-btns .row button,.s-btns .x { min-height: 34px; padding: 6px 14px; border: 1px solid transparent; border-radius: 6px; font: 600 13px/1.53847em var(--body); text-align: center; }
+.s-btns .b1,.s-btns .x { background: #17594a; color: #fff; }
+.s-btns .row .b2 { background: #fff; border-color: #7b8782; color: #1c2723; }
+.s-btns .row .b3 { background: none; color: #a3271c; padding-inline: 8px; }
+.s-btns .b1[aria-disabled=&quot;true&quot;],.s-btns .x.off { background: #dfe4e1; color: #55625c; cursor: default; }
+.s-btns .b1:not([aria-disabled=&quot;true&quot;]):active,.s-btns .x.dwn { background: #0a3027; }
+.s-btns .b2:active { background: #dfe4e1; }
+.s-btns [aria-busy=&quot;true&quot;]::before,.s-btns .bsy::before { content: &quot;&quot;; display: inline-block; width: 12px; height: 12px; margin: 0 6px 0 0; border: 2px solid; border-right-color: transparent; border-radius: 50%; vertical-align: -2px; animation: btn-spin .8s linear infinite; }
+.s-btns .why { margin: 6px 0 0; min-height: 19px; color: #4b5853; font-size: 12px; }
+.s-btns .spec { list-style: none; margin: 8px 0 0; padding: 10px 0 0; border-top: 1px solid #d5dbd8; display: grid; grid-template-columns: repeat(auto-fit,minmax(max(4.6em,(100% - 16px)/3),1fr)); gap: 7px 8px; }
+.s-btns .spec li { margin: 0; font-size: 11px; line-height: 1.36364em; color: #4b5853; text-align: center; }
+.s-btns .x { display: block; min-height: 26px; margin-bottom: 2px; padding: 3px 4px; font-style: normal; font-size: 12px; line-height: 1.5em; white-space: nowrap; }
+.s-btns .x.hov { background: #0f4438; }
+.s-btns .x.foc { outline: 2px solid #1f4fbf; outline-offset: 2px; }
+@media (hover:hover) {
+  .s-btns .b1:not([aria-disabled=&quot;true&quot;],:active):hover { background: #0f4438; }
+  .s-btns .b2:not(:active):hover { background: #eceeed; }
+  .s-btns .b3:hover { text-decoration: underline; }
+}
+@media (prefers-reduced-motion:reduce) {
+  .s-btns [aria-busy=&quot;true&quot;]::before,.s-btns .bsy::before { animation-duration: 4s; }
+}
+@keyframes btn-spin {
+  to{transform:rotate(1turn)}
+}</code></pre></div>
+<div class="k-code"><div class="k-ch"><h3>JavaScript</h3><button type="button" class="k-btn" data-k-copy aria-label="Copy JavaScript">Copy</button></div><pre tabindex="0" role="region" aria-label="JavaScript"><code>document.querySelectorAll('.s-btns:not([data-started])').forEach(demo =&gt; {
+  // An id can be on a page only one time. The second copy gets &quot;-copy2&quot; after each id, the third &quot;-copy3&quot;.
+  let copy = 1; while (document.querySelector(`.s-btns[data-started=&quot;${copy}&quot;]`)) copy++;
+  demo.dataset.started = copy;
+  const end = copy &gt; 1 ? '-copy' + copy : '';
+  const own = id =&gt; id.endsWith(end) ? id : id + end;
+  demo.querySelectorAll('[id], [for], [aria-describedby]').forEach(el =&gt; {
+    for (const name of ['id', 'for', 'aria-describedby']) if (el.hasAttribute(name)) el.setAttribute(name, el.getAttribute(name).split(' ').map(own).join(' '));
+  });
+  const $ = (s, r = demo) =&gt; r.querySelector(s.replace(/#[\w-]+/g, own)), $$ = (s, r = demo) =&gt; [...r.querySelectorAll(s.replace(/#[\w-]+/g, own))];
+
+  // button: a button that is not ready stays reachable and says why; a busy one ignores a second press
+  (() =&gt; { const s = demo; const name = $('input', s), pub = $('.b1', s), save = $('.b2', s), del = $('.b3', s), why = $('.why', s); let kept = '';
+    const ready = () =&gt; { const ok = !!name.value.trim(); pub.setAttribute('aria-disabled', !ok); why.textContent = ok ? '' : 'Add a name to publish.'; };
+    const run = (b, now, then, done) =&gt; { if (b.ariaBusy === 'true') return; const was = b.textContent; b.ariaBusy = 'true'; b.textContent = now; why.textContent = ''; setTimeout(() =&gt; { b.ariaBusy = null; b.textContent = then || was; why.textContent = done; }, 1300); };
+    name.addEventListener('input', () =&gt; { if (pub.ariaBusy !== 'true') pub.textContent = 'Publish'; del.textContent = 'Delete'; ready(); });
+    pub.addEventListener('click', () =&gt; { if (pub.getAttribute('aria-disabled') === 'true') return name.focus(); run(pub, 'Publishing', 'Publish again', 'The event is public.'); });
+    save.addEventListener('click', () =&gt; run(save, 'Saving', '', 'Draft saved. Only you can see it.'));
+    del.addEventListener('click', () =&gt; { if (del.textContent === 'Delete') { kept = name.value; name.value = ''; ready(); del.textContent = 'Undo delete'; why.textContent = 'Draft deleted.'; } else { name.value = kept; del.textContent = 'Delete'; ready(); why.textContent = 'The draft is back.'; } });
+  })();
+});</code></pre></div>
+</div>
+<div data-k-fw="React" hidden>
+<div class="k-code"><div class="k-ch"><h3>Install</h3><button type="button" class="k-btn" data-k-copy aria-label="Copy Install">Copy</button></div><pre tabindex="0" role="region" aria-label="Install" class="k-wrap"><code>npx shadcn add https://kindofui.vercel.app/r/react-button.json</code></pre></div>
+<p>Run the command in the folder of your project. It adds two files to src/kindofui/react: button.tsx and button.css.</p>
+<div class="k-code"><div class="k-ch"><h3>Example</h3><button type="button" class="k-btn" data-k-copy aria-label="Copy Example">Copy</button></div><pre tabindex="0" role="region" aria-label="Example"><code>import { useId, useRef, useState } from 'react';
+import { Button } from './kindofui/react/button';
+
+const save = () =&gt; new Promise(done =&gt; setTimeout(done, 1300)); // your request
+
+export default function App() {
+  const id = useId();
+  const field = useRef&lt;HTMLInputElement&gt;(null);
+  const [name, setName] = useState('');
+  const [busy, setBusy] = useState&lt;'publish' | 'draft' | null&gt;(null);
+  const [message, setMessage] = useState('');
+  const ready = name.trim() !== '';
+
+  const run = async (what: 'publish' | 'draft', done: string) =&gt; {
+    setBusy(what); setMessage('');
+    await save();
+    setBusy(null); setMessage(done);
+  };
+
+  return (
+    &lt;&gt;
+      &lt;p&gt;&lt;label&gt;Event name &lt;input ref={field} value={name} onChange={e =&gt; { setName(e.target.value); setMessage(''); }} /&gt;&lt;/label&gt;&lt;/p&gt;
+      &lt;Button busy={busy === 'publish'} busyLabel=&quot;Publishing&quot; notReady={!ready} onNotReady={() =&gt; field.current?.focus()} aria-describedby={id}
+        onClick={() =&gt; run('publish', 'The event is public.')}&gt;Publish&lt;/Button&gt;{' '}
+      &lt;Button look=&quot;plain&quot; busy={busy === 'draft'} busyLabel=&quot;Saving&quot; onClick={() =&gt; run('draft', 'Draft saved. Only you can see it.')}&gt;Save draft&lt;/Button&gt;{' '}
+      &lt;Button look=&quot;danger&quot; onClick={() =&gt; { setName(''); setMessage('Draft deleted.'); }}&gt;Delete&lt;/Button&gt;
+      &lt;p id={id} role=&quot;status&quot;&gt;{message || (ready ? '' : 'Add a name to publish.')}&lt;/p&gt;
+    &lt;/&gt;
+  );
+}</code></pre></div>
+<div class="k-code"><div class="k-ch"><h3>button.tsx</h3><button type="button" class="k-btn" data-k-copy aria-label="Copy button.tsx">Copy</button></div><pre tabindex="0" role="region" aria-label="button.tsx"><code>// Button, from kindofui: https://kindofui.vercel.app/patterns/button
+// SPDX-License-Identifier: MIT-0
+'use client';
+import type { ComponentProps, MouseEvent, ReactNode } from 'react';
+import './button.css';
+
+/** All attributes of a &lt;button&gt; work here too: type, name, ref. The type is &quot;button&quot; when you leave it out. */
+export type ButtonProps = ComponentProps&lt;'button'&gt; &amp; {
+  /** One main button on a screen. */
+  look?: 'main' | 'plain' | 'danger';
+  /** The work goes on. A second press does nothing. */
+  busy?: boolean;
+  /** Shows while the work goes on, for example &quot;Saving&quot;. */
+  busyLabel?: ReactNode;
+  /**
+   * Something is missing. The button stays reachable, so everybody can find out why. Say the reason in a text
+   * next to the button and point aria-describedby at it.
+   */
+  notReady?: boolean;
+  /** Runs on a press while the button is not ready, for example to put the focus in the empty field. */
+  onNotReady?: () =&gt; void;
+};
+
+const looks = { main: 'b1', plain: 'b2', danger: 'b3' };
+
+export function Button({ look = 'main', busy, busyLabel, notReady, onNotReady, onClick, type = 'button', className = '', children, ...rest }: ButtonProps) {
+  const press = (e: MouseEvent&lt;HTMLButtonElement&gt;) =&gt; {
+    if (!busy &amp;&amp; !notReady) { onClick?.(e); return; }
+    e.preventDefault(); // no submit either
+    if (!busy) onNotReady?.();
+  };
+
+  return (
+    &lt;button {...rest} type={type} className={`kui-button ${looks[look]} ${className}`.trim()} aria-busy={busy || undefined} aria-disabled={notReady || undefined} onClick={press}&gt;
+      {busy &amp;&amp; busyLabel ? busyLabel : children}
+    &lt;/button&gt;
+  );
+}</code></pre></div>
+<div class="k-code"><div class="k-ch"><h3>button.css</h3><button type="button" class="k-btn" data-k-copy aria-label="Copy button.css">Copy</button></div><pre tabindex="0" role="region" aria-label="button.css"><code>/* Button, from kindofui: https://kindofui.vercel.app/patterns/button
+   SPDX-License-Identifier: MIT-0 */
+.kui-button { --body: &quot;Figtree&quot;,system-ui,sans-serif; position: relative; overflow-wrap: break-word; color-scheme: light; cursor: pointer; min-height: 34px; padding: 6px 14px; border: 1px solid transparent; border-radius: 6px; font: 600 13px/1.53847em var(--body); text-align: center; display: inline-block; }
+/* fonts used (all on Google Fonts): Figtree */
+.kui-button, .kui-button *, .kui-button *::before, .kui-button *::after { box-sizing: border-box; }
+.kui-button label { display: block; font-weight: 600; margin-bottom: 4px; }
+.kui-button input { display: block; width: 100%; height: 34px; border: 1px solid #7b8782; border-radius: 6px; padding: 0 10px; background: #fff; color: #1c2723; font: 14px var(--body); }
+.kui-button.b1 { background: #17594a; color: #fff; }
+.kui-button.b2 { background: #fff; border-color: #7b8782; color: #1c2723; }
+.kui-button.b3 { background: none; color: #a3271c; padding-inline: 8px; }
+.kui-button.b1[aria-disabled=&quot;true&quot;] { background: #dfe4e1; color: #55625c; cursor: default; }
+.kui-button.b1:not([aria-disabled=&quot;true&quot;]):active { background: #0a3027; }
+.kui-button.b2:active { background: #dfe4e1; }
+.kui-button[aria-busy=&quot;true&quot;]::before { content: &quot;&quot;; display: inline-block; width: 12px; height: 12px; margin: 0 6px 0 0; border: 2px solid; border-right-color: transparent; border-radius: 50%; vertical-align: -2px; animation: kui-button-btn-spin .8s linear infinite; }
+@media (hover:hover) {
+  .kui-button.b1:not([aria-disabled=&quot;true&quot;],:active):hover { background: #0f4438; }
+  .kui-button.b2:not(:active):hover { background: #eceeed; }
+  .kui-button.b3:hover { text-decoration: underline; }
+}
+@media (prefers-reduced-motion:reduce) {
+  .kui-button[aria-busy=&quot;true&quot;]::before { animation-duration: 4s; }
+}
+@keyframes kui-button-btn-spin { to{transform:rotate(1turn)} }</code></pre></div>
+<p>This is a React 19 component with TypeScript types. It uses only React and plain CSS. The files are yours, so you can change them.</p>
+</div>
+<div data-k-fw="Vue" hidden>
+<div class="k-code"><div class="k-ch"><h3>Install</h3><button type="button" class="k-btn" data-k-copy aria-label="Copy Install">Copy</button></div><pre tabindex="0" role="region" aria-label="Install" class="k-wrap"><code>npx shadcn add https://kindofui.vercel.app/r/button.json</code></pre></div>
+<p>Run the command in the folder of your project. It adds one file: <code>src/kindofui/button.js</code>. <a href="/parts/button.js" download>Or download the file.</a></p>
+<div class="k-code"><div class="k-ch"><h3>Use in Vue</h3><button type="button" class="k-btn" data-k-copy aria-label="Copy Use in Vue">Copy</button></div><pre tabindex="0" role="region" aria-label="Use in Vue" class="k-wrap"><code>&lt;script setup&gt;
+import './kindofui/button.js';
+&lt;/script&gt;
+
+&lt;template&gt;
+  &lt;component is=&quot;kui-button&quot; /&gt;
+&lt;/template&gt;</code></pre></div>
+<p>This is a custom element: one file that makes a new HTML tag. The text and data are fixed until you edit the file. The CSS of your page does not style the parts inside it. A value that a person enters does not go out with your form.</p>
+</div>
+<h2 class="k-h">More in Components and UX patterns</h2>
+<ul class="k-links">
+<li><a href="/patterns/splitbtn">Split button</a><span>One button does the usual action. A small arrow next to it opens the other ways to do it.</span></li>
+<li><a href="/patterns/toolbar">Toolbar</a><span>A row of controls for one thing, here a photo. For the Tab key the whole row is one stop.</span></li>
+<li><a href="/patterns/link">Link</a><span>A link takes people to another place: a page, a file or a part of the same page. Its words say where it goes, also when people read them alone.</span></li>
+<li><a href="/patterns/textinput">Text input</a><span>A field for one line of text. Its label stays above it. Fixed text, such as the start of an address, stands outside the part that people type.</span></li>
+<li><a href="/patterns/textarea">Textarea</a><span>A field for more than one line. Its height at the start tells people how much to write. It grows with the text up to a limit, then it scrolls.</span></li>
+</ul>
+</main>
+<footer class="k-foot"><a href="/#button">See this pattern in the full library</a></footer>
+<div id="k-say" role="status" style="position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)"></div>
+</div>
+<script>
+document.querySelectorAll('.s-btns:not([data-started])').forEach(demo => {
+  // An id can be on a page only one time. The second copy gets "-copy2" after each id, the third "-copy3".
+  let copy = 1; while (document.querySelector(`.s-btns[data-started="${copy}"]`)) copy++;
+  demo.dataset.started = copy;
+  const end = copy > 1 ? '-copy' + copy : '';
+  const own = id => id.endsWith(end) ? id : id + end;
+  demo.querySelectorAll('[id], [for], [aria-describedby]').forEach(el => {
+    for (const name of ['id', 'for', 'aria-describedby']) if (el.hasAttribute(name)) el.setAttribute(name, el.getAttribute(name).split(' ').map(own).join(' '));
+  });
+  const $ = (s, r = demo) => r.querySelector(s.replace(/#[\w-]+/g, own)), $$ = (s, r = demo) => [...r.querySelectorAll(s.replace(/#[\w-]+/g, own))];
+
+  // button: a button that is not ready stays reachable and says why; a busy one ignores a second press
+  (() => { const s = demo; const name = $('input', s), pub = $('.b1', s), save = $('.b2', s), del = $('.b3', s), why = $('.why', s); let kept = '';
+    const ready = () => { const ok = !!name.value.trim(); pub.setAttribute('aria-disabled', !ok); why.textContent = ok ? '' : 'Add a name to publish.'; };
+    const run = (b, now, then, done) => { if (b.ariaBusy === 'true') return; const was = b.textContent; b.ariaBusy = 'true'; b.textContent = now; why.textContent = ''; setTimeout(() => { b.ariaBusy = null; b.textContent = then || was; why.textContent = done; }, 1300); };
+    name.addEventListener('input', () => { if (pub.ariaBusy !== 'true') pub.textContent = 'Publish'; del.textContent = 'Delete'; ready(); });
+    pub.addEventListener('click', () => { if (pub.getAttribute('aria-disabled') === 'true') return name.focus(); run(pub, 'Publishing', 'Publish again', 'The event is public.'); });
+    save.addEventListener('click', () => run(save, 'Saving', '', 'Draft saved. Only you can see it.'));
+    del.addEventListener('click', () => { if (del.textContent === 'Delete') { kept = name.value; name.value = ''; ready(); del.textContent = 'Undo delete'; why.textContent = 'Draft deleted.'; } else { name.value = kept; del.textContent = 'Delete'; ready(); why.textContent = 'The draft is back.'; } });
+  })();
+});
+</script>
+<script>
+(() => {
+/* ---------- Break it, the button: only the open card and the pattern page have it. The first press loads the tool (src/break/break-it.js) ---------- */
+/* stands under the demo, in one bar with the State menu. code() gives the html, css and js that visitors copy. Returns a switch: true puts the bar in, false takes it out */
+function breakBar(stage, id, code) {
+  if (/^(kinetic|genz)$/.test(id)) return () => {};   /* a moving band of words and a collage: nothing to press, and their words run over the edges on purpose */
+  const root = document.createElement('div'); root.className = 'brk'; root.innerHTML = '<div class="brk-bar"><button type="button" class="brk-open" aria-expanded="false">Break it</button></div><p class="brk-say" role="status">Put this demo under stress. The result is measured here, in your browser.</p>';
+  const open = root.querySelector('button'), line = root.querySelector('p'); let tool = null, menu = null;
+  const load = () => window.kuiBreakIt ? 0 : new Promise((ok, no) => { const s = document.createElement('script'); s.src = '/patterns/break-it.js'; s.onload = ok; s.onerror = () => { s.remove(); no(); }; document.head.append(s); });
+  open.addEventListener('click', async () => { if (!tool) { try { await load(); } catch (_) { root.classList.remove('brk-two'); line.textContent = 'This tool did not load. Check the network, then press the button again.'; return; } root.classList.toggle('brk-two', !!menu); tool = tool || window.kuiBreakIt(stage, id, code, root); } tool(open.ariaExpanded !== 'true'); });
+  return on => { if (!on) { if (tool) tool(false); if (menu) stage.after(menu); root.remove(); return; }
+    menu = stage.parentNode.querySelector('.state-menu'); stage.after(root); if (!menu) return; root.prepend(menu); root.classList.add('brk-two');
+    /* "Long text" is in this bar, where it works together with the other stresses. The State menu keeps it in the code and in the prompt */
+    const o = [...menu.querySelectorAll('option')].find(x => x.textContent === 'Long text'); if (o) o.remove(); };
+}
+const st = document.querySelector('.k-demo .stage'), c = n => { const p = document.querySelector('[data-k-fw="HTML"] pre[aria-label="' + n + '"]'); return p ? p.textContent : ''; };
+breakBar(st, 'button', () => ({ html: c('HTML'), css: c('CSS'), js: c('JavaScript') }))(true);
+/* ---------- A demo that scrolls and holds nothing to focus: its frame takes the focus, so the arrow keys scroll it in every browser ---------- */
+/* Also on the pattern pages. Only while it scrolls. Copied code does not have it. A card is measured when it comes near the screen, not when the page loads */
+function rollKeys(stages) {
+  const FOC = 'a[href],button,input,select,textarea,summary,[tabindex],[contenteditable=true]', mine = new WeakMap();
+  const rolls = e => { const h = e.scrollHeight > e.clientHeight + 1, w = e.scrollWidth > e.clientWidth + 1; if ((!h && !w) || !e.clientWidth) return false; const c = e.ownerDocument.defaultView.getComputedStyle(e); return (h && /auto|scroll/.test(c.overflowY)) || (w && /auto|scroll/.test(c.overflowX)); };
+  const holds = e => [...e.querySelectorAll(FOC)].some(x => !mine.has(x) && x.tabIndex >= 0 && !x.disabled && x.checkVisibility({ visibilityProperty: true }));
+  function check(st) {
+    /* the keys of a list box or a menu come from its own control */
+    const all = [st, ...st.querySelectorAll('*')], on = all.filter(e => rolls(e) && (mine.has(e) || !e.matches('[tabindex="0"],input,select,textarea,[role=listbox],[role=menu]')) && !e.closest('[aria-hidden=true],[inert]') && !holds(e));
+    for (const e of all) {
+      if (on.includes(e)) { const add = mine.get(e) || {}; mine.set(e, add);
+        if (!e.hasAttribute('role') && /^(DIV|SPAN|PRE|FIGURE)$/.test(e.tagName)) add.role = 'group';
+        if (!e.hasAttribute('aria-label') && !e.hasAttribute('aria-labelledby')) add['aria-label'] = e === st ? 'Demo, scrolls' : 'Part of the demo, scrolls';
+        Object.assign(add, { tabindex: '0', 'data-roll': '' }); for (const k in add) if (e.getAttribute(k) !== add[k]) e.setAttribute(k, add[k]);
+      } else if (mine.has(e) && e !== e.ownerDocument.activeElement) { for (const k in mine.get(e)) e.removeAttribute(k); mine.delete(e); }
+    }
+  }
+  const wait = new Set(), soon = st => { if (!st || wait.has(st)) return; wait.add(st); setTimeout(() => { wait.delete(st); check(st); }, 300); };
+  const size = new ResizeObserver(es => es.forEach(x => soon(x.target)));
+  const words = new MutationObserver(ms => ms.forEach(m => soon((m.target.closest ? m.target : m.target.parentElement).closest('.stage'))));
+  const near = new IntersectionObserver(es => es.forEach(x => { if (!x.isIntersecting) return; near.unobserve(x.target); check(x.target); size.observe(x.target); words.observe(x.target, { childList: true, subtree: true, attributes: true, attributeFilter: ['hidden', 'data-state'] }); }), { rootMargin: '200px 0px' });
+  stages.forEach(st => near.observe(st));
+  return check;
+}
+window.kuiRolls = rollKeys([st]);
+})();
+</script>
+<script>
+(() => {
+/* Count: the presses of Book seat after which the page does nothing and says nothing. The phone number has one digit too few in both versions. */
+const PAIR = {
+  task: 'The form is filled in. Book the seat.',
+  count: 'The page counts the presses of Book seat that get no answer.', unit: ['press with no answer', 'presses with no answer'],
+  bad: 'makes the button grey and gives no reason.', good: 'keeps the button on and says what is missing.',
+  why: 'People press again and do not know what is wrong. They must search the whole form for the mistake.',
+  fine: 'The reason is next to the button, such as "Sold out".',
+  same: 'Did you see the short phone number before you pressed? Start again, and press Book seat first.',
+  src: ['GOV.UK Design System, Button', 'https://design-system.service.gov.uk/components/button/'],
+  run(st, bad, report) {
+    let n = 0;
+    st.innerHTML = '<h3>Night bus to Goa</h3><p class="kp-sub">Friday, seat 12</p><label>Name <input autocomplete="off" value="Asha Rao"></label><label>Phone number <input inputmode="numeric" autocomplete="off" value="980055123" aria-describedby="kp-why1"></label><p class="kp-err" id="kp-why1"></p><button type="button" class="kp-go">Book seat</button><p role="status"></p>';
+    const [name, tel] = st.querySelectorAll('input'), b = st.querySelector('button'), why = st.querySelector('.kp-err'), say = st.querySelector('[role=status]');
+    const short = () => 10 - tel.value.replace(/\D/g, '').length, wrong = () => !name.value.trim() ? ['Enter your name.', name] : short() ? [`The phone number needs 10 digits. It has ${10 - short()}.`, tel] : null;
+    const look = () => { if (bad) { if (wrong()) b.setAttribute('aria-disabled', 'true'); else b.removeAttribute('aria-disabled'); } else if (!wrong()) { why.textContent = ''; tel.removeAttribute('aria-invalid'); } };
+    b.addEventListener('click', () => { const x = wrong(); if (!x) { say.textContent = 'Seat 12 is yours.'; report(n); return; }
+      if (bad) { n++; return; }
+      why.textContent = x[0]; if (x[1] === tel) tel.setAttribute('aria-invalid', 'true'); x[1].focus({ preventScroll: true }); });
+    st.querySelectorAll('input').forEach(i => i.addEventListener('input', look)); look();
+  }
+};
+/* "Try both versions": one runner for every pair. scripts/pattern-pages.cjs puts it in a page together with the one PAIR of that page.
+   PAIR.run(st, bad, report) draws one version in st. `bad` is the only thing that it gets, so only one thing can change between A and B.
+   It calls report(n) with the one number that it measured, and it can return a function that stops its timers. A lower number is always better.
+   PAIR.src is [name, address] of the source for the better version. Without it, the page says that this is our own advice.
+   Both versions live outside .stage, so they never enter the copied code, the prompts, p/ or patterns.json. */
+const box = document.getElementById('kp-box'), badV = PAIR.flip ? 'B' : 'A', goodV = PAIR.flip ? 'A' : 'B', other = v => v === 'A' ? 'B' : 'A';
+box.innerHTML = `<div class="kp-bar" role="group" aria-label="Version"><button type="button" class="k-btn" data-v="A">Version A</button><button type="button" class="k-btn" data-v="B">Version B</button><button type="button" class="k-btn kp-again">Start again</button></div>
+<div class="kp-st" role="group" tabindex="-1"></div>
+<dl class="kp-res"><div><dt>Version A</dt><dd data-r="A">Not tried</dd></div><div><dt>Version B</dt><dd data-r="B">Not tried</dd></div></dl>
+<p class="kp-say" role="status"></p>
+<div class="kp-acts"><button type="button" class="k-btn kp-next" hidden></button><button type="button" class="k-btn kp-show">Just show me</button></div>
+<div class="kp-why" role="group" aria-label="The difference" tabindex="-1" hidden></div>`;
+const kp = s => box.querySelector(s), st = kp('.kp-st'), next = kp('.kp-next'), got = {};
+let cur = 'A', halt = null, told = false, run = 0;
+const words = n => PAIR.unit[n === 1 ? 0 : 1];
+function draw(v) {
+  cur = v; if (halt) halt(); const me = ++run; let done = false;
+  st.replaceChildren(); st.scrollTop = 0; st.toggleAttribute('data-bad', v === badV); st.setAttribute('aria-label', 'Version ' + v);
+  box.querySelectorAll('[data-v]').forEach(b => b.setAttribute('aria-pressed', b.dataset.v === v));
+  halt = PAIR.run(st, v === badV, n => { if (done || me !== run) return; done = true; result(v, n); }) || null;
+  offer();
+}
+/* the button for the next step: the version that has no result yet, or the better version at the end */
+function offer() {
+  const v = told ? goodV : other(cur); next.hidden = told ? cur === goodV : !(cur in got) || v in got;
+  next.dataset.to = v; next.textContent = told ? `Open version ${v}, the better one` : `Try version ${v}`;
+}
+function result(v, n) {
+  got[v] = n; const d = kp(`[data-r="${v}"]`), b = document.createElement('b'); b.textContent = n.toLocaleString('en'); d.replaceChildren(b, words(n));
+  if (!('A' in got && 'B' in got)) kp('.kp-say').textContent = `Version ${v}: ${n.toLocaleString('en')} ${words(n)}. Now do the same task in version ${other(v)}.`;
+  else { why(); kp('.kp-say').textContent = got[badV] > got[goodV] ? `Version ${goodV} is the better one. These are only your own two numbers, and one try proves little.` : 'Your two results do not show the difference. ' + PAIR.same; }
+  offer();
+}
+function why() {
+  const from = PAIR.src ? `<a href="${PAIR.src[1]}" rel="noopener">${PAIR.src[0]}</a>` : 'This is our own advice.'; told = true; kp('.kp-show').hidden = true; const w = kp('.kp-why'); w.hidden = false;
+  w.innerHTML = `<dl class="k-facts"><div><dt>The one difference</dt><dd>Version ${badV} ${PAIR.bad} Version ${goodV} ${PAIR.good}</dd></div><div><dt>Why it matters</dt><dd>${PAIR.why}</dd></div><div><dt>When version ${badV} is fine</dt><dd>${PAIR.fine}</dd></div><div><dt>Source</dt><dd>${from}</dd></div></dl>`;
+}
+kp('.kp-bar').addEventListener('click', e => { const b = e.target.closest('button'); if (b) draw(b.dataset.v || cur); });
+next.addEventListener('click', () => { draw(next.dataset.to); st.focus({ preventScroll: true }); st.scrollIntoView({ block: 'nearest' }); });
+kp('.kp-show').addEventListener('click', () => { why(); draw(goodV); kp('.kp-say').textContent = `This is version ${goodV}, the better one. You can still do the task in both versions.`; kp('.kp-why').focus({ preventScroll: true }); });
+draw('A');
+})();
+</script>
+<script>
+(() => {
+  const say = document.getElementById('k-say');
+  document.querySelectorAll('[data-k-copy]').forEach(b => b.addEventListener('click', async () => {
+    const pre = b.closest('.k-code,.k-add').querySelector('pre'); let ok = true;
+    try { await navigator.clipboard.writeText(pre.textContent); } catch (_) { ok = false; const r = document.createRange(); r.selectNodeContents(pre); const s = getSelection(); s.removeAllRanges(); s.addRange(r); }
+    b.textContent = ok ? 'Copied' : 'Press Ctrl+C'; say.textContent = ok ? 'Copied' : 'The text is selected. Press Ctrl+C to copy it.';
+    setTimeout(() => { b.textContent = 'Copy'; say.textContent = ''; }, 2000);
+  }));
+})();
+(() => {
+  const pick = document.getElementById('k-pick'), show = v => document.querySelectorAll('[data-k-fw]').forEach(e => { e.hidden = e.dataset.kFw !== v; });
+  pick.hidden = false; let v = null; try { v = localStorage.getItem('kui-code'); } catch (_) {}
+  const old = [...pick.querySelectorAll('input')].find(i => i.value === v); if (old) old.checked = true;
+  show(pick.querySelector('input:checked').value);
+  pick.addEventListener('change', e => { show(e.target.value); try { localStorage.setItem('kui-code', e.target.value); } catch (_) {} });
+})();
+</script>
+</body>
+</html>

@@ -473,7 +473,7 @@ node skills/kindofui/scripts/kindofui.cjs mcp
 
 The check covers keys only. It does not cover screen readers, touch, contrast or other browsers.
 
-The files are generated from the page, so they say exactly what the site says. After changing the page, run `node scripts/agent-files.cjs` to write them again. `node scripts/agent-files.cjs --check` fails if any of them has drifted from the page. The script needs Playwright with Chromium. Then run `node scripts/pattern-pages.cjs`: it writes the page for each pattern, the list in this README, `sitemap.xml` and `robots.txt` with plain Node.
+The files are generated from the page, so they say exactly what the site says. After changing the page, run `node scripts/agent-files.cjs` to write them again. `node scripts/agent-files.cjs --check` fails if any of them has drifted from the page. After it, run `node scripts/online-mcp.cjs` to write `api/mcp.mjs`, the MCP server that the host runs. The script needs Playwright with Chromium. Then run `node scripts/pattern-pages.cjs`: it writes the page for each pattern, the list in this README, `sitemap.xml` and `robots.txt` with plain Node.
 
 <br>
 
@@ -519,7 +519,7 @@ Every entry is an `<article>` with the same shape. Drop it into a section, then 
 </article>
 ```
 
-Then add `'unique-id': ['Good for ...', 'Watch out ...']` to the notes map, and run `node scripts/agent-files.cjs`, then `node scripts/pattern-pages.cjs`, so the agent files and the pattern pages include it.
+Then add `'unique-id': ['Good for ...', 'Watch out ...']` to the notes map, and run `node scripts/agent-files.cjs`, `node scripts/online-mcp.cjs` and `node scripts/pattern-pages.cjs`, so the agent files and the pattern pages include it.
 
 The rules that keep it working:
 

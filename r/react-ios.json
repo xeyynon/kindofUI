@@ -1,0 +1,25 @@
+{
+ "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+ "name": "react-ios",
+ "type": "registry:item",
+ "title": "Apple HIG (iOS style) for React",
+ "description": "Apple's Human Interface Guidelines: large titles, grouped rounded lists, colored icon squares, chevrons and green switches.",
+ "categories": [
+  "styles"
+ ],
+ "files": [
+  {
+   "path": "react/ios.tsx",
+   "type": "registry:file",
+   "target": "~/src/kindofui/react/ios.tsx",
+   "content": "// Apple HIG (iOS style), from kindofui: https://kindofui.vercel.app/patterns/ios\n// SPDX-License-Identifier: MIT-0\n'use client';\nimport { useState } from 'react';\nimport type { ComponentProps, ReactNode } from 'react';\nimport './ios.css';\n\nexport type SettingsScreenProps = Omit<ComponentProps<'div'>, 'title'> & {\n  title?: ReactNode;\n  titleAs?: 'h1' | 'h2' | 'h3';\n};\n\n/** The grey page. Put one or more <SettingsGroup> in it. */\nexport function SettingsScreen({ title, titleAs: Title = 'h2', className = '', children, ...rest }: SettingsScreenProps) {\n  return <div {...rest} className={`kui-ios ${className}`.trim()}>{title && <Title className=\"ti\">{title}</Title>}{children}</div>;\n}\n\n/** Lines that belong together, on one white card. */\nexport function SettingsGroup({ className = '', ...rest }: ComponentProps<'div'>) {\n  return <div {...rest} className={`grp ${className}`.trim()} />;\n}\n\ntype RowProps = { title: string; icon?: ReactNode; /** The colour behind the icon. */ iconColor?: string };\nconst Start = ({ title, icon, iconColor }: RowProps) => <>{icon && <i aria-hidden=\"true\" style={{ background: iconColor }}>{icon}</i>}<span>{title}</span></>;\n\nexport type LinkRowProps = RowProps & { href: string; /** The present value, in grey. */ value?: ReactNode };\n\n/** A line that opens the next page. */\nexport function LinkRow({ href, value, ...row }: LinkRowProps) {\n  return <a className=\"row\" href={href}><Start {...row} />{value && <em>{value}</em>}<b aria-hidden=\"true\">›</b></a>;\n}\n\nexport type SwitchRowProps = RowProps & {\n  /** Leave it out, and the switch keeps its own state. */\n  on?: boolean;\n  defaultOn?: boolean;\n  onChangeOn?: (on: boolean) => void;\n};\n\n/** A line with a switch. */\nexport function SwitchRow({ on, defaultOn = false, onChangeOn, ...row }: SwitchRowProps) {\n  const [own, setOwn] = useState(defaultOn);\n  const now = on ?? own;\n\n  return <div className=\"row\"><Start {...row} /><button type=\"button\" className=\"isw\" aria-label={row.title} aria-pressed={now} onClick={() => { if (on === undefined) setOwn(!now); onChangeOn?.(!now); }} /></div>;\n}\n"
+  },
+  {
+   "path": "react/ios.css",
+   "type": "registry:file",
+   "target": "~/src/kindofui/react/ios.css",
+   "content": "/* Apple HIG (iOS style), from kindofui: https://kindofui.vercel.app/patterns/ios\n   SPDX-License-Identifier: MIT-0 */\n.kui-ios, .kui-ios *, .kui-ios *::before, .kui-ios *::after { box-sizing: border-box; }\n.kui-ios { position: relative; color-scheme: light; overflow-wrap: anywhere; background: #f2f2f7; color: #000; font: 13px -apple-system,\"SF Pro Text\",system-ui,sans-serif; padding: 14px 16px; display: grid; grid-auto-rows: max-content; gap: 8px; align-content: start; }\n.kui-ios button { font: inherit; cursor: pointer; }\n.kui-ios .ti { margin: 0; font-size: 26px; font-weight: 700; }\n.kui-ios .grp { background: #fff; border-radius: 10px; overflow: hidden; }\n.kui-ios .row { display: flex; align-items: center; gap: 10px; padding: 6px 12px; border-bottom: .5px solid #d1d1d6; min-height: 38px; }\n.kui-ios .row:last-child { border: 0; }\n.kui-ios .row i { width: 26px; height: 26px; border-radius: 7px; color: #fff; font-style: normal; display: grid; place-items: center; font-size: 13px; flex: none; }\n.kui-ios .row span { flex: 1; min-width: min-content; overflow-wrap: break-word; }\n.kui-ios .row em { min-width: 0; }\n.kui-ios em { font-style: normal; color: #76767b; }\n.kui-ios .row b { color: #c4c4c7; font-size: 18px; font-weight: 400; line-height: 1; }\n.kui-ios .isw { width: 46px; height: 28px; border-radius: 14px; border: 0; background: #e9e9ea; position: relative; padding: 0; transition: background .2s; flex: none; }\n.kui-ios .isw::after { content: \"\"; position: absolute; top: 2px; left: 2px; width: 24px; height: 24px; border-radius: 50%; background: #fff; box-shadow: 0 2px 4px rgba(0,0,0,.2); transition: left .2s; }\n.kui-ios .isw[aria-pressed=\"true\"] { background: #34c759; }\n.kui-ios .isw[aria-pressed=\"true\"]::after { left: 20px; }\n.kui-ios a.row { color: inherit; text-decoration: none; }\n.kui-ios a.row:focus-visible, .kui-ios .isw:focus-visible { outline: 2px solid #007aff; outline-offset: -2px; }\n.kui-ios .isw:focus-visible { outline-offset: 2px; }\n@media (prefers-reduced-motion: reduce) {\n  .kui-ios .isw, .kui-ios .isw::after { transition: none; }\n}\n"
+  }
+ ],
+ "docs": "React 19 and TypeScript. Import from ./kindofui/react/ios. Help: https://kindofui.vercel.app/patterns/ios"
+}

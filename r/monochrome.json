@@ -1,0 +1,19 @@
+{
+ "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+ "name": "monochrome",
+ "type": "registry:item",
+ "title": "Monochrome",
+ "description": "Only black, white and greys. Contrast, size and space do all the work, which makes the product the hero.",
+ "categories": [
+  "styles"
+ ],
+ "files": [
+  {
+   "path": "parts/monochrome.js",
+   "type": "registry:file",
+   "target": "~/src/kindofui/monochrome.js",
+   "content": "// Monochrome, from kindofui: https://kindofui.vercel.app/patterns/monochrome\n// SPDX-License-Identifier: MIT-0\n// Use it as <kui-monochrome></kui-monochrome>. To change the text or the look, edit \"html\" and \"css\" below, then reload the page.\n{\nconst html = `\n<div class=\"stage s-mono\">\n    <div class=\"l\"><svg viewBox=\"0 0 120 70\" aria-hidden=\"true\"><path d=\"M8 52 C20 50 34 40 44 26 L58 30 C64 40 80 44 104 46 C112 47 114 56 108 60 L14 62 C8 62 6 56 8 52Z\" fill=\"#fff\"></path><path d=\"M14 62 L108 60\" stroke=\"#000\" stroke-width=\"3\"></path><path d=\"M50 34 l6 2 M54 38 l6 2 M58 42 l6 2\" stroke=\"#000\" stroke-width=\"2\"></path></svg></div>\n    <div class=\"r\"><small>MODEL 01</small><h4 role=\"none\">Everyday Runner</h4><p>One colour. Zero noise.</p><b>₹6,999</b><button>Add to bag</button></div>\n  </div>\n`;\n\nconst css = `\n:host { display: block; }\n:host([hidden]) { display: none; }\n:host { --display: \"Bricolage Grotesque\",system-ui,sans-serif; --mono: \"JetBrains Mono\",ui-monospace,monospace; }\n/* fonts used (all on Google Fonts): Bricolage Grotesque, JetBrains Mono */\n/* the tag styles of your page do not change this demo */\n.s-mono :where(button, h4, p, b, small) { all: revert; }\n/* base styles the site gives every demo (scoped to this demo) */\n.s-mono, .s-mono *, .s-mono *::before, .s-mono *::after { box-sizing: border-box; }\n.s-mono { position: relative; height: 290px; border-bottom: 1px solid transparent; overflow: hidden auto; overflow-wrap: break-word; font: 15px/1.55 system-ui, sans-serif; color: #1f2430; color-scheme: light; }\n.s-mono button { font: inherit; cursor: pointer; }\n.s-mono { background: #fff; color: #000; display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); overflow-wrap: anywhere; container-type: inline-size; }\n.s-mono .l { background: #000; display: grid; place-items: center; padding: 16px; }\n.s-mono .l svg { width: 100%; max-width: 150px; }\n.s-mono .r { padding: 18px; display: grid; gap: 6px; align-content: center; }\n.s-mono small { font: 600 10px var(--mono); letter-spacing: .2em; }\n.s-mono h4 { margin: 0; font: 800 24px/1 var(--display); }\n.s-mono p { margin: 0; font-size: 12px; color: #555; }\n.s-mono button { justify-self: start; background: #000; color: #fff; border: 0; padding: 8px 16px; font-weight: 600; }\n@container (max-width:270px) {\n  .s-mono .r { padding: 18px 10px; }\n  .s-mono h4 { font-size: 19px; }\n  .s-mono button { padding-inline: 12px; }\n}\n`;\n\nclass KuiMonochrome extends (globalThis.HTMLElement || class {}) {\n  #life = null;\n  connectedCallback() {\n    if (this.#life) return;   // it was only moved\n    const root = this.shadowRoot || this.attachShadow({ mode: 'open' }), { signal } = this.#life = new AbortController();\n    root.innerHTML = '<style>' + css + '</style>' + html;\n  }\n  disconnectedCallback() {\n    queueMicrotask(() => { if (!this.isConnected && this.#life) { this.#life.abort(); this.#life = null; } });\n  }\n}\nif (globalThis.customElements && !customElements.get('kui-monochrome')) customElements.define('kui-monochrome', KuiMonochrome);\n}\n"
+  }
+ ],
+ "docs": "Import src/kindofui/monochrome.js, then use <kui-monochrome>. Help: https://kindofui.vercel.app/patterns/monochrome"
+}

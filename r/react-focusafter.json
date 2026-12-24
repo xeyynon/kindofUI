@@ -1,0 +1,25 @@
+{
+ "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+ "name": "react-focusafter",
+ "type": "registry:item",
+ "title": "Focus after actions for React",
+ "description": "After a delete, a closed dialog or a new view, put keyboard focus in a sensible place. Good places are the next item or the button that opened the dialog. When focus goes to the page itself, keyboard and screen reader users land at the top again.",
+ "categories": [
+  "access"
+ ],
+ "files": [
+  {
+   "path": "react/focusafter.tsx",
+   "type": "registry:file",
+   "target": "~/src/kindofui/react/focusafter.tsx",
+   "content": "// Focus after actions, from kindofui: https://kindofui.vercel.app/patterns/focusafter\n// SPDX-License-Identifier: MIT-0\n'use client';\nimport { useEffect, useRef } from 'react';\nimport type { ComponentProps, ReactNode } from 'react';\nimport './focusafter.css';\n\nexport type DeletableItem = { id: string; name: string };\n\nexport type DeletableListProps = Omit<ComponentProps<'div'>, 'children'> & {\n  items: readonly DeletableItem[];\n  /** Take the item out of your list here. It can take time: the focus moves when the item is gone. */\n  onDelete: (item: DeletableItem) => void;\n  deleteLabel?: string;\n  /** Stands in the place of the list when nothing is left, and then gets the focus. */\n  empty?: ReactNode;\n};\n\n/** A list with a Delete button on each line. After a delete, the focus goes to the next Delete button and not to the top of the page. */\nexport function DeletableList({ items, onDelete, deleteLabel = 'Delete', empty = 'Nothing is left.', className = '', ...rest }: DeletableListProps) {\n  const box = useRef<HTMLDivElement>(null);\n  const deleted = useRef<{ id: string; at: number } | null>(null);\n\n  useEffect(() => {\n    const was = deleted.current;\n    if (!was || items.some(x => x.id === was.id)) return;\n    deleted.current = null;\n    // A person who went to another place in the meantime stays there.\n    if (document.activeElement !== document.body && !box.current?.contains(document.activeElement)) return;\n    const buttons = box.current?.querySelectorAll<HTMLElement>('li button');\n    (buttons?.[Math.min(was.at, buttons.length - 1)] ?? box.current?.querySelector<HTMLElement>('.none'))?.focus();\n  }, [items]);\n\n  return (\n    <div {...rest} ref={box} className={`kui-focusafter ${className}`.trim()}>\n      {items.length === 0 ? <p className=\"none\" tabIndex={-1}>{empty}</p> : (\n        <ul role=\"list\">\n          {items.map((x, at) => (\n            <li key={x.id}>\n              <span>{x.name}</span>\n              {/* The second press of a double click must not delete the next line. */}\n              <button type=\"button\" className=\"ghost\" aria-label={`${deleteLabel} ${x.name}`} onClick={e => { if (e.detail > 1) return; deleted.current = { id: x.id, at }; onDelete(x); }}>{deleteLabel}</button>\n            </li>\n          ))}\n        </ul>\n      )}\n    </div>\n  );\n}\n"
+  },
+  {
+   "path": "react/focusafter.css",
+   "type": "registry:file",
+   "target": "~/src/kindofui/react/focusafter.css",
+   "content": "/* Focus after actions, from kindofui: https://kindofui.vercel.app/patterns/focusafter\n   SPDX-License-Identifier: MIT-0 */\n.kui-focusafter { --body: \"Figtree\",system-ui,sans-serif; position: relative; overflow-wrap: break-word; font: 15px/1.55 system-ui, sans-serif; color-scheme: light; color: #1f2430; font-size: 12px; grid-template-rows: auto auto 1fr auto; gap: 0; display: block; }\n/* fonts used (all on Google Fonts): Figtree */\n.kui-focusafter, .kui-focusafter *, .kui-focusafter *::before, .kui-focusafter *::after { box-sizing: border-box; }\n.kui-focusafter button { font: inherit; cursor: pointer; }\n.kui-focusafter .ghost { border: 1px solid #c9ced8; background: #fff; color: #1f2430; border-radius: 6px; padding: 5px 10px; font: 600 11px var(--body); }\n.kui-focusafter ul { margin: 0; padding: 0; list-style: none; border: 1px solid #e3e6ec; border-radius: 8px; overflow: clip; overflow-wrap: anywhere; }\n.kui-focusafter li button { flex: none; }\n.kui-focusafter li { display: flex; justify-content: space-between; align-items: center; gap: 8px; padding: 6px 9px; border-top: 1px solid #eef0f3; font-size: 12px; }\n.kui-focusafter li:first-child { border-top: 0; }\n.kui-focusafter .ghost:focus-visible { outline: 3px solid #3557e0; outline-offset: 2px; }\n.kui-focusafter .none { margin: 0; color: #5f6672; }\n.kui-focusafter .none:focus-visible { outline: 3px solid #3557e0; outline-offset: 2px; }\n"
+  }
+ ],
+ "docs": "React 19 and TypeScript. Import from ./kindofui/react/focusafter. Help: https://kindofui.vercel.app/patterns/focusafter"
+}

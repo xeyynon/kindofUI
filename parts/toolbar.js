@@ -1,0 +1,93 @@
+// Toolbar, from kindofui: https://kindofui.vercel.app/patterns/toolbar
+// SPDX-License-Identifier: MIT-0
+// Use it as <kui-toolbar></kui-toolbar>. To change the text or the look, edit "html" and "css" below, then reload the page.
+{
+const html = `
+<div class="stage s-tbr">
+    <div class="bar" role="toolbar" aria-label="Photo tools">
+      <button type="button" class="ro" aria-label="Rotate right"><svg viewBox="0 0 20 20"><path d="M15.5 10a5.5 5.5 0 1 1-2-4.200M14 2.500v4h-4"></path></svg></button><button type="button" class="fl" aria-label="Flip" aria-pressed="false"><svg viewBox="0 0 20 20"><path d="M10 3v14M7.5 6v8L3 14zM12.5 6v8l4.5 0z"></path></svg></button>
+      <span class="g" role="radiogroup" aria-label="Shape"><button type="button" role="radio" aria-checked="true" aria-label="Full, original shape">Full</button><button type="button" role="radio" aria-checked="false" aria-label="1:1, square">1:1</button><button type="button" role="radio" aria-checked="false" aria-label="16:9, wide">16:9</button></span>
+      <button type="button" class="un" aria-label="Undo" aria-disabled="true"><svg viewBox="0 0 20 20"><path d="M7 4 3.5 7.5 7 11M4 7.500h8a4 4 0 0 1 0 8H8"></path></svg></button><button type="button" class="re" aria-label="Redo" aria-disabled="true"><svg viewBox="0 0 20 20"><path d="m13 4 3.5 3.500L13 11M16 7.500H8a4 4 0 0 0 0 8h4"></path></svg></button>
+    </div>
+    <div class="cv"><div class="ph" role="img" aria-label="A green mug on a table"><svg viewBox="0 0 160 120" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><path fill="#e8dfd0" d="M0 0h160v84H0z"></path><path fill="#b98d62" d="M0 84h160v36H0z"></path><path fill="#a47a52" d="M46 96h62v5H46z"></path><path fill="none" stroke="#3f6b57" stroke-width="7" d="M98 58h9a10 10 0 0 1 0 22h-9"></path><path fill="#4d8069" d="M54 46h46v44a8 8 0 0 1-8 8H62a8 8 0 0 1-8-8z"></path><path fill="#33584a" d="M54 46h46v6H54z"></path></svg></div></div>
+    <p class="nm" role="status"></p>
+  </div>
+`;
+
+const css = `
+:host { display: block; }
+:host([hidden]) { display: none; }
+:host { --body: "Figtree",system-ui,sans-serif; }
+/* fonts used (all on Google Fonts): Figtree */
+/* the tag styles of your page do not change this demo */
+.s-tbr :where(button, p) { all: revert; }
+/* base styles the site gives every demo (scoped to this demo) */
+.s-tbr, .s-tbr *, .s-tbr *::before, .s-tbr *::after { box-sizing: border-box; }
+.s-tbr { position: relative; height: 290px; border-bottom: 1px solid transparent; overflow: hidden auto; overflow-wrap: break-word; font: 15px/1.55 system-ui, sans-serif; color: #1f2430; color-scheme: light; }
+.s-tbr button { font: inherit; cursor: pointer; }
+.s-tbr { background: #2c2d31; color: #f2f2f3; font-size: 13px; display: grid; grid-template-rows: auto 1fr auto; }
+.s-tbr .bar { display: flex; align-items: center; justify-content: center; gap: 2px; padding: 6px 6px; background: #3a3c41; }
+.s-tbr .bar button { min-width: 34px; height: 34px; padding: 0 6px; border: 0; border-radius: 6px; background: none; color: #f2f2f3; font: 600 12.5px var(--body); display: grid; place-items: center; }
+.s-tbr .bar svg { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 1.7; stroke-linejoin: round; stroke-linecap: round; }
+.s-tbr .g { display: flex; gap: 2px; margin: 0 5px; padding: 0 6px; border: solid #6a6d75; border-width: 0 1px; }
+.s-tbr .bar [aria-pressed="true"],.s-tbr .bar [aria-checked="true"] { background: #f2f2f3; color: #2c2d31; }
+.s-tbr .bar [aria-disabled="true"] { color: #8b8e97; cursor: default; }
+.s-tbr .bar button:focus-visible { outline: 2px solid #ffd166; outline-offset: 1px; }
+.s-tbr .cv { min-height: 0; display: grid; place-items: center; overflow: hidden; }
+.s-tbr .ph { width: 190px; height: 142px; transition: transform .2s,width .2s,height .2s; }
+.s-tbr .ph svg { display: block; width: 100%; height: 100%; }
+.s-tbr .nm { margin: 0; padding: 4px 12px 10px; min-height: 32px; text-align: center; color: #d3d4d8; font-size: 12.5px; }
+@media (hover:hover) {
+  .s-tbr .bar button:not([aria-disabled="true"],[aria-pressed="true"],[aria-checked="true"]):hover { background: #54575f; }
+}
+@media (prefers-reduced-motion:reduce) {
+  .s-tbr .ph { transition: none; }
+}
+`;
+
+// The script of the pattern, the same as on its page. Here, "document" is only this copy.
+function start(document) {
+document.querySelectorAll('.s-tbr:not([data-started])').forEach(demo => {
+  demo.dataset.started = '';
+  const $ = (s, r = demo) => r.querySelector(s), $$ = (s, r = demo) => [...r.querySelectorAll(s)];
+
+  // toolbar: one Tab stop; left and right arrow keys move, up and down stay in the radio group, Space or Enter acts
+  (() => { const s = demo; const bar = $('.bar', s), B = $$('button', bar), R = $$('[role="radio"]', bar), ph = $('.ph', s), nm = $('.nm', s), un = $('.un', s), re = $('.re', s), SIZE = [[190, 142], [142, 142], [190, 107]];
+    let now = { turn: 0, flip: false, shape: 0 }, past = [], next = []; const label = b => b.getAttribute('aria-label');
+    const draw = () => { ph.style.transform = `rotate(${now.turn * 90}deg) scaleX(${now.flip ? -1 : 1})`; ph.style.width = SIZE[now.shape][0] + 'px'; ph.style.height = SIZE[now.shape][1] + 'px'; $('.fl', s).setAttribute('aria-pressed', now.flip); R.forEach((r, i) => r.setAttribute('aria-checked', i === now.shape)); un.setAttribute('aria-disabled', !past.length); re.setAttribute('aria-disabled', !next.length); };
+    const change = o => { past.push(now); next = []; now = { ...now, ...o }; draw(); };
+    const act = { ro: () => { change({ turn: now.turn + 1 }); return 'Rotated to the right'; }, fl: () => { change({ flip: !now.flip }); return now.flip ? 'Flipped' : 'Not flipped'; },
+      un: () => { if (!past.length) return 'Nothing to undo yet'; next.push(now); now = past.pop(); draw(); return 'Undone'; }, re: () => { if (!next.length) return 'Nothing to redo'; past.push(now); now = next.pop(); draw(); return 'Done again'; } };
+    const stop = b => B.forEach(x => { x.tabIndex = x === b ? 0 : -1; });
+    B.forEach(b => { b.addEventListener('click', () => { stop(b); const i = R.indexOf(b); if (i < 0) nm.textContent = act[b.className](); else { if (i !== now.shape) change({ shape: i }); nm.textContent = label(b); } });
+      b.addEventListener('focus', () => { stop(b); nm.textContent = label(b); }); b.addEventListener('pointerenter', () => { nm.textContent = label(b); }); });
+    bar.addEventListener('keydown', e => { const n = B.length, i = B.indexOf(e.target), r = R.indexOf(e.target), k = e.key; if (i < 0 || e.ctrlKey || e.metaKey || e.altKey) return; let to = { ArrowRight: B[(i + 1) % n], ArrowLeft: B[(i + n - 1) % n], Home: B[0], End: B[n - 1] }[k];
+      if (r >= 0 && k === 'ArrowDown') to = R[(r + 1) % R.length]; if (r >= 0 && k === 'ArrowUp') to = R[(r + R.length - 1) % R.length]; if (!to) return; e.preventDefault(); e.stopPropagation(); to.focus(); });
+    stop(B[0]); nm.textContent = 'Point at a tool to see its name'; draw();
+  })();
+});
+}
+
+// What the script gets. All of it stops when "signal" stops.
+function own(root, signal) {
+  return [
+    {
+      querySelectorAll: s => root.querySelectorAll(s)
+    }
+  ];
+}
+
+class KuiToolbar extends (globalThis.HTMLElement || class {}) {
+  #life = null;
+  connectedCallback() {
+    if (this.#life) return;   // it was only moved
+    const root = this.shadowRoot || this.attachShadow({ mode: 'open' }), { signal } = this.#life = new AbortController();
+    root.innerHTML = '<style>' + css + '</style>' + html;
+    start(...own(root, signal));
+  }
+  disconnectedCallback() {
+    queueMicrotask(() => { if (!this.isConnected && this.#life) { this.#life.abort(); this.#life = null; } });
+  }
+}
+if (globalThis.customElements && !customElements.get('kui-toolbar')) customElements.define('kui-toolbar', KuiToolbar);
+}

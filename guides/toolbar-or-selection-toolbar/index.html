@@ -1,0 +1,383 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script>try{var kt=localStorage.getItem("kui-theme");if(kt==="light"||kt==="dark")document.documentElement.setAttribute("data-theme",kt)}catch(e){}</script>
+<script>window.va=window.va||function(){(window.vaq=window.vaq||[]).push(arguments)};</script>
+<script defer src="/_vercel/insights/script.js"></script>
+<script>addEventListener("load",function(){try{navigator.serviceWorker.register("/sw.js").catch(function(){})}catch(e){}})</script>
+<title>Toolbar or selection toolbar? When to use each, with live demos | kindofui</title>
+<meta name="description" content="Use a toolbar for tools that people need all the time, and a selection toolbar for tools that only change the selected text.">
+<link rel="canonical" href="https://kindofui.vercel.app/guides/toolbar-or-selection-toolbar">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="kindofui">
+<meta property="og:title" content="Toolbar or selection toolbar? When to use each, with live demos | kindofui">
+<meta property="og:description" content="Use a toolbar for tools that people need all the time, and a selection toolbar for tools that only change the selected text.">
+<meta property="og:url" content="https://kindofui.vercel.app/guides/toolbar-or-selection-toolbar">
+<meta property="og:image" content="https://kindofui.vercel.app/docs/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" type="image/png" href="/patterns/icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&amp;family=Figtree:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@400;600&amp;display=swap">
+<style>
+:root{--k-bg:#eceff3;--k-surface:#fff;--k-fg:#151821;--k-muted:#596273;--k-line:#d5dae2;--k-field:#6f7888;--k-accent:#3557e0}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--k-bg:#0e1015;--k-surface:#171a21;--k-fg:#e7e9ee;--k-muted:#9aa3b2;--k-line:#2a2f3a;--k-field:#68717f;--k-accent:#8aa2ff;color-scheme:dark}}
+:root[data-theme="dark"]{--k-bg:#0e1015;--k-surface:#171a21;--k-fg:#e7e9ee;--k-muted:#9aa3b2;--k-line:#2a2f3a;--k-field:#68717f;--k-accent:#8aa2ff;color-scheme:dark}
+body{margin:0;background:var(--k-bg);color:var(--k-fg);font:400 16px/1.6 Figtree,system-ui,sans-serif}
+.k-page{max-width:760px;margin:0 auto;padding:0 max(16px,env(safe-area-inset-right,0px)) 64px max(16px,env(safe-area-inset-left,0px))}
+.k-page.k-wide{max-width:1240px}
+.k-top{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:4px 20px;min-height:68px;border-bottom:1px solid var(--k-line);margin-bottom:32px}
+.k-brand{font:700 25px/1.2 "Bricolage Grotesque",system-ui,sans-serif;color:var(--k-fg);text-decoration:none}
+.k-top nav{display:flex;gap:20px}
+.k-top a,.k-links a{display:inline-flex;align-items:center;min-height:44px}
+.k-page a{color:var(--k-fg);text-underline-offset:3px}
+.k-top nav a{font-size:14px;font-weight:500;text-decoration:none}
+.k-page a:hover{text-decoration:underline}
+.k-page a:focus-visible,.k-btn:focus-visible,.k-code pre:focus-visible,.k-add pre:focus-visible{outline:2px solid var(--k-accent);outline-offset:2px}
+.k-sec{margin:0 0 4px;font-size:14px;color:var(--k-muted)}
+.k-page h1{margin:0 0 12px;font:700 39px/1.12 "Bricolage Grotesque",system-ui,sans-serif;letter-spacing:-.02em;overflow-wrap:anywhere}
+.k-page h2.k-h{margin:40px 0 12px;font:700 25px/1.15 "Bricolage Grotesque",system-ui,sans-serif;letter-spacing:-.01em}
+.k-lead{margin:0 0 24px;font-size:20px;line-height:1.5}
+.k-demo{border:1px solid var(--k-line);border-radius:14px;overflow:hidden;background:var(--k-surface)}
+.k-facts{margin:24px 0 0}
+.k-facts div{padding:12px 0;border-bottom:1px solid var(--k-line)}
+.k-facts dt{font-weight:600}
+.k-facts dd{margin:0;color:var(--k-muted);overflow-wrap:anywhere}
+.k-facts ul{margin:0;padding:0 0 0 20px}
+.k-facts li{margin:2px 0}
+.k-sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.k-code,.k-add{margin:0 0 20px}
+.k-ch{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:8px}
+.k-ch h3{margin:0;font:600 16px/1.4 Figtree,system-ui,sans-serif}
+.k-code pre,.k-add pre{margin:0;max-height:360px;overflow:auto;padding:14px;border:1px solid var(--k-line);border-radius:10px;background:var(--k-surface);color:var(--k-fg);font:13px/1.55 "JetBrains Mono",ui-monospace,monospace;tab-size:2}
+.k-code pre.k-wrap{white-space:pre-wrap;overflow-wrap:anywhere}
+.k-more summary{display:list-item;padding:10px 0;font-weight:600;cursor:pointer}
+.k-more p{margin:0 0 12px;color:var(--k-muted)}
+.k-btn{min-height:36px;padding:0 12px;border:1px solid var(--k-line);border-radius:10px;background:var(--k-surface);color:var(--k-fg);font:500 14px/1.2 Figtree,system-ui,sans-serif;cursor:pointer}
+.k-btn:hover{border-color:var(--k-field)}
+.k-pick{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin:0 0 20px;padding:0;border:0;min-width:0}
+.k-pick[hidden],[data-k-fw][hidden]{display:none}
+.k-pick legend{float:left;margin-right:4px;padding:0;color:var(--k-muted)}
+.k-pick label{position:relative}
+.k-pick input{position:absolute;opacity:0;width:1px;height:1px}
+.k-pick span{display:inline-flex;align-items:center;min-height:36px;padding:0 14px;border:1px solid var(--k-line);border-radius:10px;background:var(--k-surface);font:500 14px/1.2 Figtree,system-ui,sans-serif;cursor:pointer}
+.k-pick input:checked+span{background:var(--k-fg);border-color:var(--k-fg);color:var(--k-bg)}
+.k-pick input:focus-visible+span{outline:2px solid var(--k-accent);outline-offset:2px}
+[data-k-fw]>p{margin:0 0 20px}
+[data-k-fw]>p code{font:14px/1.5 "JetBrains Mono",ui-monospace,monospace;overflow-wrap:anywhere}
+.k-shot{margin:6px 0 4px}
+.k-shot>a{display:block;width:fit-content;max-width:100%}
+.k-shot>a[hidden]{display:none}
+.k-shot img{display:block;max-width:100%;height:auto;border:1px solid var(--k-line);border-radius:8px;box-sizing:border-box}
+.k-shot figcaption{margin-top:10px}
+.k-shot figcaption p{margin:0 0 4px}
+.k-shot .k-small{font-size:14px}
+.k-shot b{font-weight:600;color:var(--k-fg)}
+.k-links{list-style:none;margin:0;padding:0}
+.k-links li{border-bottom:1px solid var(--k-line);padding:4px 0 10px}
+.k-links span{display:block;font-size:14px;color:var(--k-muted)}
+.k-wide .k-links{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,340px),1fr));gap:0 32px}
+.k-keys dl{margin:0}
+.k-keys dl>div{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2fr);gap:0 20px;padding:8px 0;border-bottom:1px solid var(--k-line)}
+.k-keys dd{margin:0;color:var(--k-muted)}
+.k-keys h3{margin:20px 0 4px;font:600 16px/1.4 Figtree,system-ui,sans-serif}
+.k-keys kbd{display:inline-block;padding:0 7px;border:1px solid var(--k-line);border-radius:6px;background:var(--k-surface);font:500 14px/1.6 Figtree,system-ui,sans-serif;white-space:nowrap}
+.k-keys p{margin:12px 0 0;font-size:14px;color:var(--k-muted)}
+.k-foot{margin-top:48px;font-size:14px;color:var(--k-muted)}
+@media (max-width:640px){.k-page h1{font-size:31px}.k-lead{font-size:16px}}
+@media (max-width:430px){.k-keys dl>div{grid-template-columns:minmax(0,1fr)}}
+@media (pointer:coarse){.k-btn,.k-pick span{min-height:44px}}
+@media (forced-colors:active){.k-pick input:checked+span{forced-color-adjust:none;background:Highlight;color:HighlightText}}
+@media (prefers-reduced-motion:reduce){.k-demo *,.k-demo *::before,.k-demo *::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}}
+</style>
+<style>
+.k-two{display:grid;grid-template-columns:minmax(0,1fr);gap:0 32px}
+.k-two:first-of-type h2.k-h{margin-top:24px}
+.k-to{margin:0}
+.k-to a{display:inline-flex;align-items:center;min-height:44px;font-size:14px}
+.k-page ul.k-when{margin:0;padding:0 0 0 20px}
+.k-when li{margin:4px 0}
+.k-only,.k-cost{margin:0;font-size:14px;color:var(--k-muted)}
+.k-cost{margin-top:12px;font-size:inherit;color:inherit}
+.k-vs{width:100%;border-collapse:collapse;table-layout:fixed;text-align:left}
+.k-vs th,.k-vs td{padding:12px 16px 12px 0;border-bottom:1px solid var(--k-line);vertical-align:top;font-weight:400;overflow-wrap:break-word}
+.k-vs thead th,.k-vs tbody th{font-weight:600}
+.k-vs th:first-child{width:28%}
+.k-src p{margin:0 0 12px;color:var(--k-muted);overflow-wrap:anywhere}
+@media (min-width:900px){.k-two{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:640px){.k-vs{font-size:14px}.k-vs th,.k-vs td{padding-right:10px;hyphens:auto}.k-vs th:first-child{width:27%}}
+</style>
+</head>
+<body>
+<div class="k-page k-wide">
+<header class="k-top"><a class="k-brand" href="/">kindofui</a><nav aria-label="Site"><a href="/patterns/">All patterns</a><a href="/guides/">Guides</a><a href="https://github.com/xeyynon/kindofUI">GitHub</a></nav></header>
+<main>
+<p class="k-sec"><a href="/guides/">Guides</a>, buttons and fields</p>
+<h1>Toolbar or selection toolbar?</h1>
+<p class="k-lead">Use a toolbar for tools that people need all the time, and a selection toolbar for tools that only change the selected text.</p>
+<div class="k-two">
+<section aria-labelledby="k-a">
+<h2 class="k-h" id="k-a">Toolbar</h2>
+<div class="k-demo" role="group" aria-label="Live demo: Toolbar"><kui-toolbar></kui-toolbar></div>
+<p class="k-to"><a href="/patterns/toolbar">Code and full advice: Toolbar</a></p>
+</section>
+<section aria-labelledby="k-b">
+<h2 class="k-h" id="k-b">Selection toolbar</h2>
+<div class="k-demo" role="group" aria-label="Live demo: Selection toolbar"><kui-bubblemenu></kui-bubblemenu></div>
+<p class="k-to"><a href="/patterns/bubblemenu">Code and full advice: Selection toolbar</a></p>
+</section>
+</div>
+<noscript><p>The two demos need JavaScript.</p></noscript>
+<h2 class="k-h" id="k-diff">The differences that decide</h2>
+<table class="k-vs" aria-labelledby="k-diff">
+<thead><tr><th scope="col">Question</th><th scope="col">Toolbar</th><th scope="col">Selection toolbar</th></tr></thead>
+<tbody>
+<tr><th scope="row">When people see it</th><td>Always</td><td>Only after they select something</td></tr>
+<tr><th scope="row">Where it stands</th><td>In one fixed place</td><td>Next to the selected words</td></tr>
+<tr><th scope="row">Can people find it?</th><td>Yes, it is on the screen</td><td>Only if they select text first</td></tr>
+<tr><th scope="row">What it covers</th><td>Nothing, but it takes a row of space</td><td>The text next to the selection</td></tr>
+</tbody>
+</table>
+<div class="k-two">
+<section aria-labelledby="k-u0">
+<h2 class="k-h" id="k-u0">Use a toolbar when</h2>
+<ul class="k-when">
+<li>A tool works with no selection, such as Undo.</li>
+<li>New users must see what the editor can do.</li>
+<li>People change tools many times in a minute.</li>
+</ul>
+</section>
+<section aria-labelledby="k-u1">
+<h2 class="k-h" id="k-u1">Use a selection toolbar when</h2>
+<ul class="k-when">
+<li>Every tool in it works on the selected words.</li>
+<li>The page is mostly for reading and writing, and must stay calm.</li>
+<li>The same tools also have a place in a menu or a shortcut.</li>
+</ul>
+</section>
+</div>
+<h2 class="k-h">When neither fits</h2>
+<ul class="k-when">
+<li>There are only one or two actions: <a href="/patterns/button">Button</a></li>
+<li>There are many actions, and people know their names: <a href="/patterns/cmdk">Command palette</a></li>
+</ul>
+<section class="k-src" aria-labelledby="k-src">
+<h2 class="k-h" id="k-src">Sources</h2>
+<p>The advice on this page is our opinion. Each of these sources names the line that it backs:</p>
+<p>Platform guide, <a href="https://www.w3.org/WAI/ARIA/apg/patterns/toolbar/#:~:text=Use%20toolbar%20as%20a%20grouping%20element%20only%20if%20the%20group%20contains%203%20or%20more%20controls">W3C, ARIA Authoring Practices, Toolbar Pattern</a>: “Use toolbar as a grouping element only if the group contains 3 or more controls.” It backs this use: “Three or more controls that change the same thing”. Quote found on 24 Dec 2026.</p>
+<p>Platform guide, <a href="https://developer.apple.com/design/human-interface-guidelines/edit-menus">Apple, Edit menus</a>: “An edit menu lets people make changes to selected content in the current view”. It backs: “A small toolbar appears next to the text that a person selects”. Quote found on 24 Dec 2026.</p>
+</section>
+<h2 class="k-h">More comparisons</h2>
+<ul class="k-links">
+<li><a href="/guides/checkboxes-or-filter-chips">Checkboxes or filter chips?</a><span>Use checkboxes for a long list or a form, and filter chips for a few short words that change the list at once.</span></li>
+<li><a href="/guides/checkboxes-or-a-tag-input">Checkboxes or a tag input?</a><span>Use checkboxes when people choose from a short list that you know, and a tag input when they add their own words.</span></li>
+<li><a href="/guides/switch-or-button">Switch or button?</a><span>Use a switch for a setting that stays on or off, and a button for something that happens one time.</span></li>
+</ul>
+</main>
+<footer class="k-foot"><a href="/guides/">All guides</a></footer>
+</div>
+<script>
+// Toolbar, from kindofui: https://kindofui.vercel.app/patterns/toolbar
+// SPDX-License-Identifier: MIT-0
+// Use it as <kui-toolbar></kui-toolbar>. To change the text or the look, edit "html" and "css" below, then reload the page.
+{
+const html = `
+<div class="stage s-tbr">
+    <div class="bar" role="toolbar" aria-label="Photo tools">
+      <button type="button" class="ro" aria-label="Rotate right"><svg viewBox="0 0 20 20"><path d="M15.5 10a5.5 5.5 0 1 1-2-4.200M14 2.500v4h-4"></path></svg></button><button type="button" class="fl" aria-label="Flip" aria-pressed="false"><svg viewBox="0 0 20 20"><path d="M10 3v14M7.5 6v8L3 14zM12.5 6v8l4.5 0z"></path></svg></button>
+      <span class="g" role="radiogroup" aria-label="Shape"><button type="button" role="radio" aria-checked="true" aria-label="Full, original shape">Full</button><button type="button" role="radio" aria-checked="false" aria-label="1:1, square">1:1</button><button type="button" role="radio" aria-checked="false" aria-label="16:9, wide">16:9</button></span>
+      <button type="button" class="un" aria-label="Undo" aria-disabled="true"><svg viewBox="0 0 20 20"><path d="M7 4 3.5 7.5 7 11M4 7.500h8a4 4 0 0 1 0 8H8"></path></svg></button><button type="button" class="re" aria-label="Redo" aria-disabled="true"><svg viewBox="0 0 20 20"><path d="m13 4 3.5 3.500L13 11M16 7.500H8a4 4 0 0 0 0 8h4"></path></svg></button>
+    </div>
+    <div class="cv"><div class="ph" role="img" aria-label="A green mug on a table"><svg viewBox="0 0 160 120" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><path fill="#e8dfd0" d="M0 0h160v84H0z"></path><path fill="#b98d62" d="M0 84h160v36H0z"></path><path fill="#a47a52" d="M46 96h62v5H46z"></path><path fill="none" stroke="#3f6b57" stroke-width="7" d="M98 58h9a10 10 0 0 1 0 22h-9"></path><path fill="#4d8069" d="M54 46h46v44a8 8 0 0 1-8 8H62a8 8 0 0 1-8-8z"></path><path fill="#33584a" d="M54 46h46v6H54z"></path></svg></div></div>
+    <p class="nm" role="status"></p>
+  </div>
+`;
+
+const css = `
+:host { display: block; }
+:host([hidden]) { display: none; }
+:host { --body: "Figtree",system-ui,sans-serif; }
+/* fonts used (all on Google Fonts): Figtree */
+/* the tag styles of your page do not change this demo */
+.s-tbr :where(button, p) { all: revert; }
+/* base styles the site gives every demo (scoped to this demo) */
+.s-tbr, .s-tbr *, .s-tbr *::before, .s-tbr *::after { box-sizing: border-box; }
+.s-tbr { position: relative; height: 290px; border-bottom: 1px solid transparent; overflow: hidden auto; overflow-wrap: break-word; font: 15px/1.55 system-ui, sans-serif; color: #1f2430; color-scheme: light; }
+.s-tbr button { font: inherit; cursor: pointer; }
+.s-tbr { background: #2c2d31; color: #f2f2f3; font-size: 13px; display: grid; grid-template-rows: auto 1fr auto; }
+.s-tbr .bar { display: flex; align-items: center; justify-content: center; gap: 2px; padding: 6px 6px; background: #3a3c41; }
+.s-tbr .bar button { min-width: 34px; height: 34px; padding: 0 6px; border: 0; border-radius: 6px; background: none; color: #f2f2f3; font: 600 12.5px var(--body); display: grid; place-items: center; }
+.s-tbr .bar svg { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 1.7; stroke-linejoin: round; stroke-linecap: round; }
+.s-tbr .g { display: flex; gap: 2px; margin: 0 5px; padding: 0 6px; border: solid #6a6d75; border-width: 0 1px; }
+.s-tbr .bar [aria-pressed="true"],.s-tbr .bar [aria-checked="true"] { background: #f2f2f3; color: #2c2d31; }
+.s-tbr .bar [aria-disabled="true"] { color: #8b8e97; cursor: default; }
+.s-tbr .bar button:focus-visible { outline: 2px solid #ffd166; outline-offset: 1px; }
+.s-tbr .cv { min-height: 0; display: grid; place-items: center; overflow: hidden; }
+.s-tbr .ph { width: 190px; height: 142px; transition: transform .2s,width .2s,height .2s; }
+.s-tbr .ph svg { display: block; width: 100%; height: 100%; }
+.s-tbr .nm { margin: 0; padding: 4px 12px 10px; min-height: 32px; text-align: center; color: #d3d4d8; font-size: 12.5px; }
+@media (hover:hover) {
+  .s-tbr .bar button:not([aria-disabled="true"],[aria-pressed="true"],[aria-checked="true"]):hover { background: #54575f; }
+}
+@media (prefers-reduced-motion:reduce) {
+  .s-tbr .ph { transition: none; }
+}
+
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}}
+`;
+
+// The script of the pattern, the same as on its page. Here, "document" is only this copy.
+function start(document) {
+document.querySelectorAll('.s-tbr:not([data-started])').forEach(demo => {
+  demo.dataset.started = '';
+  const $ = (s, r = demo) => r.querySelector(s), $$ = (s, r = demo) => [...r.querySelectorAll(s)];
+
+  // toolbar: one Tab stop; left and right arrow keys move, up and down stay in the radio group, Space or Enter acts
+  (() => { const s = demo; const bar = $('.bar', s), B = $$('button', bar), R = $$('[role="radio"]', bar), ph = $('.ph', s), nm = $('.nm', s), un = $('.un', s), re = $('.re', s), SIZE = [[190, 142], [142, 142], [190, 107]];
+    let now = { turn: 0, flip: false, shape: 0 }, past = [], next = []; const label = b => b.getAttribute('aria-label');
+    const draw = () => { ph.style.transform = `rotate(${now.turn * 90}deg) scaleX(${now.flip ? -1 : 1})`; ph.style.width = SIZE[now.shape][0] + 'px'; ph.style.height = SIZE[now.shape][1] + 'px'; $('.fl', s).setAttribute('aria-pressed', now.flip); R.forEach((r, i) => r.setAttribute('aria-checked', i === now.shape)); un.setAttribute('aria-disabled', !past.length); re.setAttribute('aria-disabled', !next.length); };
+    const change = o => { past.push(now); next = []; now = { ...now, ...o }; draw(); };
+    const act = { ro: () => { change({ turn: now.turn + 1 }); return 'Rotated to the right'; }, fl: () => { change({ flip: !now.flip }); return now.flip ? 'Flipped' : 'Not flipped'; },
+      un: () => { if (!past.length) return 'Nothing to undo yet'; next.push(now); now = past.pop(); draw(); return 'Undone'; }, re: () => { if (!next.length) return 'Nothing to redo'; past.push(now); now = next.pop(); draw(); return 'Done again'; } };
+    const stop = b => B.forEach(x => { x.tabIndex = x === b ? 0 : -1; });
+    B.forEach(b => { b.addEventListener('click', () => { stop(b); const i = R.indexOf(b); if (i < 0) nm.textContent = act[b.className](); else { if (i !== now.shape) change({ shape: i }); nm.textContent = label(b); } });
+      b.addEventListener('focus', () => { stop(b); nm.textContent = label(b); }); b.addEventListener('pointerenter', () => { nm.textContent = label(b); }); });
+    bar.addEventListener('keydown', e => { const n = B.length, i = B.indexOf(e.target), r = R.indexOf(e.target), k = e.key; if (i < 0 || e.ctrlKey || e.metaKey || e.altKey) return; let to = { ArrowRight: B[(i + 1) % n], ArrowLeft: B[(i + n - 1) % n], Home: B[0], End: B[n - 1] }[k];
+      if (r >= 0 && k === 'ArrowDown') to = R[(r + 1) % R.length]; if (r >= 0 && k === 'ArrowUp') to = R[(r + R.length - 1) % R.length]; if (!to) return; e.preventDefault(); e.stopPropagation(); to.focus(); });
+    stop(B[0]); nm.textContent = 'Point at a tool to see its name'; draw();
+  })();
+});
+}
+
+// What the script gets. All of it stops when "signal" stops.
+function own(root, signal) {
+  return [
+    {
+      querySelectorAll: s => root.querySelectorAll(s)
+    }
+  ];
+}
+
+class KuiToolbar extends (globalThis.HTMLElement || class {}) {
+  #life = null;
+  connectedCallback() {
+    if (this.#life) return;   // it was only moved
+    const root = this.shadowRoot || this.attachShadow({ mode: 'open' }), { signal } = this.#life = new AbortController();
+    root.innerHTML = '<style>' + css + '</style>' + html;
+    start(...own(root, signal));
+  }
+  disconnectedCallback() {
+    queueMicrotask(() => { if (!this.isConnected && this.#life) { this.#life.abort(); this.#life = null; } });
+  }
+}
+if (globalThis.customElements && !customElements.get('kui-toolbar')) customElements.define('kui-toolbar', KuiToolbar);
+}
+</script>
+<script>
+// Selection toolbar, from kindofui: https://kindofui.vercel.app/patterns/bubblemenu
+// SPDX-License-Identifier: MIT-0
+// Use it as <kui-bubblemenu></kui-bubblemenu>. To change the text or the look, edit "html" and "css" below, then reload the page.
+{
+const html = `
+<div class="stage s-bub">
+    <div class="doc" contenteditable="true" role="textbox" aria-multiline="true" aria-label="Draft" spellcheck="false">Our new store opens on Monday in Indiranagar. <span class="sel">The first 50 visitors</span> get a free filter coffee.</div>
+    <div class="bar" role="toolbar" aria-label="Format the selected text"><button type="button" data-c="b" aria-pressed="false" aria-label="Bold"><b>B</b></button><button type="button" data-c="i" aria-pressed="false" aria-label="Italic"><i>I</i></button><button type="button" data-c="u" aria-pressed="false" aria-label="Underline"><u>U</u></button><button type="button" data-c="h" aria-pressed="false">Highlight</button></div>
+    <p class="h">Select other words. The toolbar follows.</p>
+  </div>
+`;
+
+const css = `
+:host { display: block; }
+:host([hidden]) { display: none; }
+:host { --body: "Figtree",system-ui,sans-serif; }
+/* fonts used (all on Google Fonts): Figtree */
+/* the tag styles of your page do not change this demo */
+.s-bub :where(button, p, b, i, u) { all: revert; }
+/* base styles the site gives every demo (scoped to this demo) */
+.s-bub, .s-bub *, .s-bub *::before, .s-bub *::after { box-sizing: border-box; }
+.s-bub { position: relative; height: 290px; border-bottom: 1px solid transparent; overflow: hidden auto; overflow-wrap: break-word; font: 15px/1.55 system-ui, sans-serif; color: #1f2430; color-scheme: light; }
+.s-bub button { font: inherit; cursor: pointer; }
+[hidden] { display: none !important; }
+.s-bub { background: #fff; color: #1f2430; padding: 78px 22px 0; display: flex; flex-direction: column; font-size: 16px; line-height: 1.7; }
+.s-bub .doc { flex: none; outline-offset: 6px; border-radius: 4px; }
+.s-bub .sel { background: #bcd3fb; }
+.s-bub .b { font-weight: 700; }
+.s-bub .i { font-style: italic; }
+.s-bub .u { text-decoration: underline; text-underline-offset: 3px; }
+.s-bub .h:not(p) { background: #ffe58a; }
+.s-bub .bar { position: absolute; display: flex; gap: 2px; padding: 4px; border-radius: 8px; background: #1f2430; }
+.s-bub .bar button { min-width: 32px; height: 32px; padding: 0 9px; border: 0; border-radius: 5px; background: none; color: #fff; font: 14px var(--body); cursor: pointer; }
+.s-bub .bar button:hover { background: #3a4257; }
+.s-bub .bar button[aria-pressed="true"] { background: #fff; color: #1f2430; }
+.s-bub .bar button:focus-visible { outline: 2px solid #9db4ff; outline-offset: 1px; }
+.s-bub p.h { flex: none; margin: auto 0 12px; padding-top: 8px; font-size: 12px; color: #5b6475; }
+.s-scrim .sh[hidden],.s-bub .bar[hidden] { display: none; }
+
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}}
+`;
+
+// The script of the pattern, the same as on its page. Here, "document" is only this copy.
+function start(document, setTimeout, ResizeObserver, getSelection) {
+document.querySelectorAll('.s-bub:not([data-started])').forEach(demo => {
+  demo.dataset.started = '';
+  const $ = (s, r = demo) => r.querySelector(s), $$ = (s, r = demo) => [...r.querySelectorAll(s)];
+
+  // selection toolbar: follows the selected words; the selection is kept as a span, so the buttons know what to change
+  (() => { const s = demo; const doc = $('.doc', s), bar = $('.bar', s), F = ['b', 'i', 'u', 'h']; let sel = $('.sel', s);
+    const place = () => { bar.hidden = !sel; if (!sel || !s.offsetWidth) return; const k = s.getBoundingClientRect().width / s.offsetWidth || 1, r = sel.getClientRects()[0], o = s.getBoundingClientRect(); if (!r) return;
+      bar.style.left = Math.max(10, Math.min(s.clientWidth - bar.offsetWidth - 10, (r.left - o.left) / k)) + 'px'; bar.style.top = Math.max(6, (r.top - o.top) / k - bar.offsetHeight - 6) + 'px'; $$('button', bar).forEach(b => b.setAttribute('aria-pressed', sel.classList.contains(b.dataset.c))); };
+    const drop = () => { if (!sel) return; sel.classList.remove('sel'); if (!F.some(c => sel.classList.contains(c))) sel.replaceWith(...sel.childNodes); sel = null; doc.normalize(); };
+    const take = () => { const g = getSelection(); if (!g.rangeCount || !doc.contains(g.anchorNode) || !doc.contains(g.focusNode)) return; const r = g.getRangeAt(0); if (r.collapsed || !r.toString().trim()) { drop(); return place(); }
+      const n = document.createElement('span'), t = r.toString(); n.className = 'sel'; if (sel && sel.textContent === t) return; n.append(r.extractContents()); $$('span', n).forEach(x => { if (x.textContent === t) F.forEach(c => { if (x.classList.contains(c)) n.classList.add(c); }); x.classList.remove('sel'); }); r.insertNode(n); drop(); sel = n; g.removeAllRanges(); place(); };
+    doc.addEventListener('pointerup', () => setTimeout(take)); doc.addEventListener('keyup', e => { if (e.key === 'Shift') take(); }); doc.addEventListener('input', () => { if (sel && !doc.contains(sel)) sel = null; place(); });
+    bar.addEventListener('pointerdown', e => e.preventDefault()); const B = $$('button', bar), stop = b => B.forEach(x => { x.tabIndex = x === b ? 0 : -1; }); stop(B[0]);
+      // the toolbar is one Tab stop: the arrow keys, Home and End move in it, and it remembers the last button
+      bar.addEventListener('keydown', e => { const i = B.indexOf(e.target), n = B.length, to = B[{ ArrowRight: (i + 1) % n, ArrowLeft: (i + n - 1) % n, Home: 0, End: n - 1 }[e.key]]; if (i < 0 || !to || e.ctrlKey || e.metaKey || e.altKey) return; e.preventDefault(); e.stopPropagation(); stop(to); to.focus(); });
+      B.forEach(b => b.addEventListener('click', () => { stop(b); if (sel) { sel.classList.toggle(b.dataset.c); place(); } }));
+    new ResizeObserver(place).observe(s); place();
+  })();
+});
+}
+
+// What the script gets. All of it stops when "signal" stops.
+function own(root, signal) {
+  const timeouts = new Set(); signal.addEventListener('abort', () => timeouts.forEach(clearTimeout));
+  const watchers = new Set(); signal.addEventListener('abort', () => watchers.forEach(w => w.disconnect()));
+  // Browsers do not agree on how to read a selection inside an element
+  const selection = () => {
+    if (root.getSelection) return root.getSelection();
+    const all = getSelection(); if (!all.getComposedRanges || (all.anchorNode && root.contains(all.anchorNode))) return all;
+    const r = all.getComposedRanges({ shadowRoots: [root] })[0] || all.getComposedRanges(root)[0], range = document.createRange(); if (!r) return all;
+    range.setStart(r.startContainer, r.startOffset); range.setEnd(r.endContainer, r.endOffset);
+    return { rangeCount: 1, anchorNode: r.startContainer, focusNode: r.endContainer, getRangeAt: () => range, removeAllRanges: () => all.removeAllRanges() };
+  };
+  return [
+    {
+      querySelectorAll: s => root.querySelectorAll(s),
+      createElement: tag => document.createElement(tag)
+    },
+    (...a) => { const id = signal.aborted ? 0 : setTimeout(...a); timeouts.add(id); return id; },
+    function (run, options) { const w = new ResizeObserver(run, options); watchers.add(w); return w; },
+    selection
+  ];
+}
+
+class KuiBubblemenu extends (globalThis.HTMLElement || class {}) {
+  #life = null;
+  connectedCallback() {
+    if (this.#life) return;   // it was only moved
+    const root = this.shadowRoot || this.attachShadow({ mode: 'open' }), { signal } = this.#life = new AbortController();
+    root.innerHTML = '<style>' + css + '</style>' + html;
+    start(...own(root, signal));
+  }
+  disconnectedCallback() {
+    queueMicrotask(() => { if (!this.isConnected && this.#life) { this.#life.abort(); this.#life = null; } });
+  }
+}
+if (globalThis.customElements && !customElements.get('kui-bubblemenu')) customElements.define('kui-bubblemenu', KuiBubblemenu);
+}
+</script>
+</body>
+</html>

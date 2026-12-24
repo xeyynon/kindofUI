@@ -1,0 +1,540 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script>try{var kt=localStorage.getItem("kui-theme");if(kt==="light"||kt==="dark")document.documentElement.setAttribute("data-theme",kt)}catch(e){}</script>
+<script>window.va=window.va||function(){(window.vaq=window.vaq||[]).push(arguments)};</script>
+<script defer src="/_vercel/insights/script.js"></script>
+<script>addEventListener("load",function(){try{navigator.serviceWorker.register("/sw.js").catch(function(){})}catch(e){}})</script>
+<title>Suggested changes in the text: live demo, when to use it and code | kindofui</title>
+<meta name="description" content="The AI does not replace the text. It marks the old words with a line through them and the new words with a line under them.">
+<link rel="canonical" href="https://kindofui.vercel.app/patterns/suggestedit">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="kindofui">
+<meta property="og:title" content="Suggested changes in the text: live demo, when to use it and code | kindofui">
+<meta property="og:description" content="The AI does not replace the text. It marks the old words with a line through them and the new words with a line under them.">
+<meta property="og:url" content="https://kindofui.vercel.app/patterns/suggestedit">
+<meta property="og:image" content="https://kindofui.vercel.app/docs/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" type="image/png" href="/patterns/icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&amp;family=Figtree:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@400;600&amp;display=swap">
+<style>
+:root{--k-bg:#eceff3;--k-surface:#fff;--k-fg:#151821;--k-muted:#596273;--k-line:#d5dae2;--k-field:#6f7888;--k-accent:#3557e0}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--k-bg:#0e1015;--k-surface:#171a21;--k-fg:#e7e9ee;--k-muted:#9aa3b2;--k-line:#2a2f3a;--k-field:#68717f;--k-accent:#8aa2ff;color-scheme:dark}}
+:root[data-theme="dark"]{--k-bg:#0e1015;--k-surface:#171a21;--k-fg:#e7e9ee;--k-muted:#9aa3b2;--k-line:#2a2f3a;--k-field:#68717f;--k-accent:#8aa2ff;color-scheme:dark}
+body{margin:0;background:var(--k-bg);color:var(--k-fg);font:400 16px/1.6 Figtree,system-ui,sans-serif}
+.k-page{max-width:760px;margin:0 auto;padding:0 max(16px,env(safe-area-inset-right,0px)) 64px max(16px,env(safe-area-inset-left,0px))}
+.k-page.k-wide{max-width:1240px}
+.k-top{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:4px 20px;min-height:68px;border-bottom:1px solid var(--k-line);margin-bottom:32px}
+.k-brand{font:700 25px/1.2 "Bricolage Grotesque",system-ui,sans-serif;color:var(--k-fg);text-decoration:none}
+.k-top nav{display:flex;gap:20px}
+.k-top a,.k-links a{display:inline-flex;align-items:center;min-height:44px}
+.k-page a{color:var(--k-fg);text-underline-offset:3px}
+.k-top nav a{font-size:14px;font-weight:500;text-decoration:none}
+.k-page a:hover{text-decoration:underline}
+.k-page a:focus-visible,.k-btn:focus-visible,.k-code pre:focus-visible,.k-add pre:focus-visible{outline:2px solid var(--k-accent);outline-offset:2px}
+.k-sec{margin:0 0 4px;font-size:14px;color:var(--k-muted)}
+.k-page h1{margin:0 0 12px;font:700 39px/1.12 "Bricolage Grotesque",system-ui,sans-serif;letter-spacing:-.02em;overflow-wrap:anywhere}
+.k-page h2.k-h{margin:40px 0 12px;font:700 25px/1.15 "Bricolage Grotesque",system-ui,sans-serif;letter-spacing:-.01em}
+.k-lead{margin:0 0 24px;font-size:20px;line-height:1.5}
+.k-demo{border:1px solid var(--k-line);border-radius:14px;overflow:hidden;background:var(--k-surface)}
+.k-facts{margin:24px 0 0}
+.k-facts div{padding:12px 0;border-bottom:1px solid var(--k-line)}
+.k-facts dt{font-weight:600}
+.k-facts dd{margin:0;color:var(--k-muted);overflow-wrap:anywhere}
+.k-facts ul{margin:0;padding:0 0 0 20px}
+.k-facts li{margin:2px 0}
+.k-sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.k-code,.k-add{margin:0 0 20px}
+.k-ch{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:8px}
+.k-ch h3{margin:0;font:600 16px/1.4 Figtree,system-ui,sans-serif}
+.k-code pre,.k-add pre{margin:0;max-height:360px;overflow:auto;padding:14px;border:1px solid var(--k-line);border-radius:10px;background:var(--k-surface);color:var(--k-fg);font:13px/1.55 "JetBrains Mono",ui-monospace,monospace;tab-size:2}
+.k-code pre.k-wrap{white-space:pre-wrap;overflow-wrap:anywhere}
+.k-more summary{display:list-item;padding:10px 0;font-weight:600;cursor:pointer}
+.k-more p{margin:0 0 12px;color:var(--k-muted)}
+.k-btn{min-height:36px;padding:0 12px;border:1px solid var(--k-line);border-radius:10px;background:var(--k-surface);color:var(--k-fg);font:500 14px/1.2 Figtree,system-ui,sans-serif;cursor:pointer}
+.k-btn:hover{border-color:var(--k-field)}
+.k-pick{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin:0 0 20px;padding:0;border:0;min-width:0}
+.k-pick[hidden],[data-k-fw][hidden]{display:none}
+.k-pick legend{float:left;margin-right:4px;padding:0;color:var(--k-muted)}
+.k-pick label{position:relative}
+.k-pick input{position:absolute;opacity:0;width:1px;height:1px}
+.k-pick span{display:inline-flex;align-items:center;min-height:36px;padding:0 14px;border:1px solid var(--k-line);border-radius:10px;background:var(--k-surface);font:500 14px/1.2 Figtree,system-ui,sans-serif;cursor:pointer}
+.k-pick input:checked+span{background:var(--k-fg);border-color:var(--k-fg);color:var(--k-bg)}
+.k-pick input:focus-visible+span{outline:2px solid var(--k-accent);outline-offset:2px}
+[data-k-fw]>p{margin:0 0 20px}
+[data-k-fw]>p code{font:14px/1.5 "JetBrains Mono",ui-monospace,monospace;overflow-wrap:anywhere}
+.k-shot{margin:6px 0 4px}
+.k-shot>a{display:block;width:fit-content;max-width:100%}
+.k-shot>a[hidden]{display:none}
+.k-shot img{display:block;max-width:100%;height:auto;border:1px solid var(--k-line);border-radius:8px;box-sizing:border-box}
+.k-shot figcaption{margin-top:10px}
+.k-shot figcaption p{margin:0 0 4px}
+.k-shot .k-small{font-size:14px}
+.k-shot b{font-weight:600;color:var(--k-fg)}
+.k-links{list-style:none;margin:0;padding:0}
+.k-links li{border-bottom:1px solid var(--k-line);padding:4px 0 10px}
+.k-links span{display:block;font-size:14px;color:var(--k-muted)}
+.k-wide .k-links{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,340px),1fr));gap:0 32px}
+.k-keys dl{margin:0}
+.k-keys dl>div{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2fr);gap:0 20px;padding:8px 0;border-bottom:1px solid var(--k-line)}
+.k-keys dd{margin:0;color:var(--k-muted)}
+.k-keys h3{margin:20px 0 4px;font:600 16px/1.4 Figtree,system-ui,sans-serif}
+.k-keys kbd{display:inline-block;padding:0 7px;border:1px solid var(--k-line);border-radius:6px;background:var(--k-surface);font:500 14px/1.6 Figtree,system-ui,sans-serif;white-space:nowrap}
+.k-keys p{margin:12px 0 0;font-size:14px;color:var(--k-muted)}
+.k-foot{margin-top:48px;font-size:14px;color:var(--k-muted)}
+@media (max-width:640px){.k-page h1{font-size:31px}.k-lead{font-size:16px}}
+@media (max-width:430px){.k-keys dl>div{grid-template-columns:minmax(0,1fr)}}
+@media (pointer:coarse){.k-btn,.k-pick span{min-height:44px}}
+@media (forced-colors:active){.k-pick input:checked+span{forced-color-adjust:none;background:Highlight;color:HighlightText}}
+@media (prefers-reduced-motion:reduce){.k-demo *,.k-demo *::before,.k-demo *::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}}
+</style>
+<style>
+:root { --body: "Figtree",system-ui,sans-serif; }
+/* fonts used (all on Google Fonts): Figtree */
+/* the tag styles of your page do not change this demo */
+.s-aise :where(button, p, b) { all: revert; }
+/* base styles the site gives every demo (scoped to this demo) */
+.s-aise, .s-aise *, .s-aise *::before, .s-aise *::after { box-sizing: border-box; }
+.s-aise { position: relative; height: 290px; border-bottom: 1px solid transparent; overflow: hidden auto; overflow-wrap: break-word; font: 15px/1.55 system-ui, sans-serif; color: #1f2430; color-scheme: light; }
+.s-aise button { font: inherit; cursor: pointer; }
+[hidden] { display: none !important; }
+.s-ai.s-pb .bad { margin: 0 -20px; }
+.s-ai { height: 340px; display: flex; flex-direction: column; padding-bottom: 0; }
+.s-ai>* { flex: none; }
+.s-ai .bad { align-self: stretch; margin: auto -18px 0; min-height: 36px; padding: 0 16px; display: flex; align-items: center; justify-content: space-between; gap: 10px; border-top: 1px solid #e3e6ec; background: #fff; font-size: 12px; color: #5b6475; }
+.s-ai .bad .fail { border: 0; background: none; padding: 4px 0; min-height: 28px; font: 500 12px var(--body); color: #3c4454; text-align: left; text-decoration: underline; text-decoration-color: #a3aab8; text-underline-offset: 3px; }
+.s-ai .bad .fail:hover { text-decoration-color: currentColor; }
+.s-ai .bad span { white-space: nowrap; }
+.s-ai .b { min-height: 30px; padding: 4px 11px; border: 1px solid #b9c0cc; border-radius: 7px; background: #fff; color: #1f2430; font: 500 12.5px/1.3 var(--body); white-space: nowrap; }
+.s-ai .b:hover { background: #f3f5f8; }
+.s-ai .b.p { background: #1f2430; border-color: #1f2430; color: #fff; }
+.s-ai .b.p:hover { background: #343b4b; }
+.s-ai .b:disabled { color: #6b7280; background: #f3f5f8; cursor: default; }
+.s-ai .row { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
+.s-ai p { margin: 0; }
+.s-ai .err { color: #b42318; }
+.s-ai svg { flex: none; }
+.s-ai .vh { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+@media (max-width:360px) {
+  .s-ai { height: 390px; }
+}
+@media (pointer:coarse) {
+  .s-ai .b,.s-ai .bad .fail { min-height: 34px; }
+}
+.s-voice.s-ai { background: #161a22; gap: 10px; --ring: #9db4ff; }
+.s-ai .q,.s-ailm .u { justify-self: end; align-self: end; max-width: 88%; background: #eef0f4; border-radius: 12px; padding: 6px 12px; }
+.s-ai .hd { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
+.s-aic { background: #fff; color: #1f2430; padding: 16px 18px 0; font: 13px/1.5 var(--body); gap: 8px; }
+.s-aic .st { min-height: 20px; color: #3c4454; }
+.s-aic .st.err { color: #b42318; }
+.s-aic .sm { font-size: 12px; color: #5b6475; }
+.s-aic ul { list-style: none; margin: 0; padding: 0; }
+.s-aic input:not([type="checkbox"]),.s-aic textarea { width: 100%; height: 32px; min-width: 0; border: 1px solid #868e9c; border-radius: 7px; padding: 0 10px; font: 13px var(--body); color: #1f2430; background: #fff; }
+.s-aise .tx { font-size: 14px; line-height: 1.75; }
+.s-aise del { color: #5b6475; }
+.s-aise ins { text-underline-offset: 3px; font-weight: 600; }
+.s-aise .cur { background: #e6e9f0; }
+.s-aise .now { min-height: 40px; color: #3c4454; }
+.s-aise .now.err { color: #b42318; }
+
+</style>
+<style>
+/* ---------- Break it: the bar under the open demo, in the look of the State menu (src/js/30-break-it.js) ---------- */
+.brk{display:flex;flex-wrap:wrap;gap:6px 16px;align-items:center;padding:10px 20px;border-bottom:1px solid var(--k-line,var(--line,#d5dae2));background:var(--k-surface,var(--surface,#fff));color:var(--k-muted,var(--muted,#596273));font:400 14px/1.5 system-ui,sans-serif;font-family:var(--body,Figtree,system-ui,sans-serif)}
+.brk .state-menu{flex:1 1 420px;padding:0;border:0;background:none}
+.brk-bar,.brk-set{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+.brk-set[hidden],.brk-set [hidden],.brk-in .state-menu,.brk-two:not(.brk-in) .brk-say{display:none}
+.brk button{min-height:36px;padding:0 12px;border:1px solid var(--k-field,var(--field-line,#6f7888));border-radius:8px;background:var(--k-surface,var(--surface,#fff));color:var(--k-fg,var(--fg,#151821));font:inherit;font-weight:500;cursor:pointer}
+.brk button[aria-pressed="true"]{border-color:var(--k-fg,var(--fg,#151821));background:var(--k-fg,var(--fg,#151821));color:var(--k-surface,var(--surface,#fff))}
+.brk .brk-reset{padding:0 4px;border-color:transparent;text-decoration:underline;text-underline-offset:3px}
+.brk .brk-reset[aria-disabled="true"]{color:var(--k-muted,var(--muted,#596273));text-decoration:none;cursor:default}
+.brk button:focus-visible{outline:2px solid var(--k-accent,var(--accent,#3557e0));outline-offset:2px}
+.brk-say{flex:1 1 300px;min-width:0;margin:0;font:inherit;overflow-wrap:anywhere}
+.brk-in .brk-bar{flex:1 1 100%}
+.brk-in .brk-say{min-height:42px;color:var(--k-fg,var(--fg,#151821))}
+.brk-away{display:none!important}
+.brk-box{position:relative;border-bottom:1px solid var(--k-line,var(--line,#d5dae2))}
+.brk-frame{position:absolute;top:0;left:0;display:block;width:100%;height:290px;margin:0 auto;border:0;visibility:hidden;background:#fff;color-scheme:light}
+.brk-frame.brk-on{position:static;visibility:visible}
+.brk-frame.brk-off{pointer-events:none}
+@media (pointer:coarse){.brk button{min-height:44px}}
+@media (forced-colors:active){.brk button[aria-pressed="true"]{forced-color-adjust:none;background:Highlight;color:HighlightText}}
+/* ---------- The focus ring of a demo that scrolls can be seen: inside the frame, or around a row in it (src/js/31-scroll-keys.js) ---------- */
+[data-roll]:focus-visible{outline:2px solid var(--ring,#3557e0);outline-offset:2px}
+.stage[data-roll]:focus-visible{outline-offset:-3px}
+</style>
+</head>
+<body>
+<div class="k-page">
+<header class="k-top"><a class="k-brand" href="/">kindofui</a><nav aria-label="Site"><a href="/patterns/">All patterns</a><a href="/guides/">Guides</a><a href="https://github.com/xeyynon/kindofUI">GitHub</a></nav></header>
+<main>
+<p class="k-sec">AI patterns</p>
+<h1>Suggested changes in the text</h1>
+<p class="k-lead">The AI does not replace the text. It marks the old words with a line through them and the new words with a line under them. People accept or reject each change, and Undo takes back the last choice. A change to a fact, such as a time, gets a warning, and Accept all leaves it out.</p>
+<div class="k-demo" role="group" aria-label="Live demo: Suggested changes in the text">
+<!-- The line with "Make it fail" and "Scripted demo" is only for this demo. Leave it out of the product, and keep the way back that it shows. -->
+<div class="stage s-aise s-aic s-ai">
+    <b>Note to parents</b>
+    <p class="tx"></p>
+    <p class="now" role="status"></p>
+    <div class="row"><button type="button" class="b p ye">Accept</button><button type="button" class="b no">Reject</button><button type="button" class="b al">Accept all</button><button type="button" class="b un">Undo</button></div>
+    <div class="bad"><button type="button" class="fail">Make it fail: it changes a fact</button><span>Scripted demo</span></div>
+  </div>
+
+</div>
+<dl class="k-facts">
+<div><dt>Also called</dt><dd>tracked changes, suggestion mode, redline.</dd></div>
+<div><dt>Good for</dt><dd>Texts that a person signs, such as letters, contracts and articles.</dd></div>
+<div><dt>Watch out</dt><dd>Dozens of small changes at once, because people stop reading and accept all.</dd></div>
+<div><dt>Use something else when</dt><dd><ul><li>People want to write in the text together with the assistant: <a href="/patterns/sidedoc">Document beside the chat</a></li><li>People want a whole new version: <a href="/patterns/regenerate">Regenerate and refine</a></li></ul></dd></div>
+<div><dt>Make it work for everyone</dt><dd><ul><li>Say each change in words too: &quot;Change 1 of 3: Replace this with that&quot;. Lines and colors are not enough. WCAG 2.2, Use of Color (1.4.1). The demo does this.</li><li>Use the del and ins elements for the old and the new words. WCAG 2.2, Info and Relationships (1.3.1). The demo does this.</li></ul></dd></div>
+<div><dt>Seen in</dt><dd>Google Docs.</dd></div>
+<div><dt>Source</dt><dd>Platform guide, <a href="https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/del#:~:text=This%20can%20be%20used%20when%20rendering">MDN, HTML deleted text element</a>: “This can be used when rendering &quot;track changes&quot; or source code diff information”. It backs: “It marks the old words with a line through them and the new words with a line under them”. It says which element to use. It does not say how people must review the changes. Quote found on 24 Dec 2026.</dd></div>
+<div><dt>Browser support</dt><dd>Works in all major browsers (Baseline Widely available). Browsers support every web feature that the site found in this code.</dd></div>
+</dl>
+<h2 class="k-h">Prompt for an AI assistant</h2>
+<div class="k-code"><div class="k-ch"><h3>Prompt</h3><button type="button" class="k-btn" data-k-copy aria-label="Copy Prompt">Copy</button></div><pre tabindex="0" role="region" aria-label="Prompt" class="k-wrap"><code>Build this AI interface pattern for my app: Suggested changes in the text.
+
+What it is: The AI does not replace the text. It marks the old words with a line through them and the new words with a line under them. People accept or reject each change, and Undo takes back the last choice. A change to a fact, such as a time, gets a warning, and Accept all leaves it out.
+Also called: tracked changes, suggestion mode, redline
+Good for: Texts that a person signs, such as letters, contracts and articles.
+Watch out: Dozens of small changes at once, because people stop reading and accept all.
+Use something else when:
+- People want to write in the text together with the assistant: Document beside the chat
+- People want a whole new version: Regenerate and refine
+Make it work for everyone:
+- Say each change in words too: &quot;Change 1 of 3: Replace this with that&quot;. Lines and colors are not enough. WCAG 2.2, Use of Color (1.4.1). The demo does this.
+- Use the del and ins elements for the old and the new words. WCAG 2.2, Info and Relationships (1.3.1). The demo does this.
+Seen in: Google Docs.
+Source: Platform guide, MDN, &quot;HTML deleted text element&quot;: &quot;This can be used when rendering &quot;track changes&quot; or source code diff information&quot;. It backs: &quot;It marks the old words with a line through them and the new words with a line under them&quot;. It says which element to use. It does not say how people must review the changes. https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/del (quote found on 24 Dec 2026)
+Browser support: Works in all major browsers (Baseline Widely available). Browsers support every web feature that the site found in this code.
+
+Requirements:
+1. Match my existing stack, components and design tokens. If I have none, use semantic HTML, CSS and a little vanilla JavaScript.
+2. Every control must work with the keyboard and show a visible focus ring.
+3. Keep text contrast at WCAG AA or better (4.5:1 for body text, 3:1 for large text and icons).
+4. Respect prefers-reduced-motion. Keep any motion calm and short.
+5. Make it work from 320px wide to large desktops, with no sideways scroll.
+6. Use realistic content instead of lorem ipsum. Do not add features that I did not ask for.
+7. Target browsers: use web features that are Baseline Widely available. If you use newer ones (see Browser support), add a fallback.
+
+Use the kindofui reference code below for the look and behaviour. Adapt it to my project. Do not paste it as is.
+
+Important: The line with &quot;Make it fail&quot; and &quot;Scripted demo&quot; is only for this demo. Leave it out of the product, and keep the way back that it shows.</code></pre></div>
+<h2 class="k-h">Code</h2>
+<fieldset class="k-pick" id="k-pick" hidden><legend>Code for</legend><label><input type="radio" name="k-fw" value="HTML" checked><span>HTML</span></label><label><input type="radio" name="k-fw" value="React"><span>React</span></label><label><input type="radio" name="k-fw" value="Vue"><span>Vue</span></label></fieldset>
+<div data-k-fw="HTML">
+<div class="k-code"><div class="k-ch"><h3>HTML</h3><button type="button" class="k-btn" data-k-copy aria-label="Copy HTML">Copy</button></div><pre tabindex="0" role="region" aria-label="HTML"><code>&lt;!-- The line with &quot;Make it fail&quot; and &quot;Scripted demo&quot; is only for this demo. Leave it out of the product, and keep the way back that it shows. --&gt;
+&lt;div class=&quot;stage s-aise s-aic s-ai&quot;&gt;
+    &lt;b&gt;Note to parents&lt;/b&gt;
+    &lt;p class=&quot;tx&quot;&gt;&lt;/p&gt;
+    &lt;p class=&quot;now&quot; role=&quot;status&quot;&gt;&lt;/p&gt;
+    &lt;div class=&quot;row&quot;&gt;&lt;button type=&quot;button&quot; class=&quot;b p ye&quot;&gt;Accept&lt;/button&gt;&lt;button type=&quot;button&quot; class=&quot;b no&quot;&gt;Reject&lt;/button&gt;&lt;button type=&quot;button&quot; class=&quot;b al&quot;&gt;Accept all&lt;/button&gt;&lt;button type=&quot;button&quot; class=&quot;b un&quot;&gt;Undo&lt;/button&gt;&lt;/div&gt;
+    &lt;div class=&quot;bad&quot;&gt;&lt;button type=&quot;button&quot; class=&quot;fail&quot;&gt;Make it fail: it changes a fact&lt;/button&gt;&lt;span&gt;Scripted demo&lt;/span&gt;&lt;/div&gt;
+  &lt;/div&gt;</code></pre></div>
+<div class="k-code"><div class="k-ch"><h3>CSS</h3><button type="button" class="k-btn" data-k-copy aria-label="Copy CSS">Copy</button></div><pre tabindex="0" role="region" aria-label="CSS"><code>:root { --body: &quot;Figtree&quot;,system-ui,sans-serif; }
+/* fonts used (all on Google Fonts): Figtree */
+/* the tag styles of your page do not change this demo */
+.s-aise :where(button, p, b) { all: revert; }
+/* base styles the site gives every demo (scoped to this demo) */
+.s-aise, .s-aise *, .s-aise *::before, .s-aise *::after { box-sizing: border-box; }
+.s-aise { position: relative; height: 290px; border-bottom: 1px solid transparent; overflow: hidden auto; overflow-wrap: break-word; font: 15px/1.55 system-ui, sans-serif; color: #1f2430; color-scheme: light; }
+.s-aise button { font: inherit; cursor: pointer; }
+[hidden] { display: none !important; }
+.s-ai.s-pb .bad { margin: 0 -20px; }
+.s-ai { height: 340px; display: flex; flex-direction: column; padding-bottom: 0; }
+.s-ai&gt;* { flex: none; }
+.s-ai .bad { align-self: stretch; margin: auto -18px 0; min-height: 36px; padding: 0 16px; display: flex; align-items: center; justify-content: space-between; gap: 10px; border-top: 1px solid #e3e6ec; background: #fff; font-size: 12px; color: #5b6475; }
+.s-ai .bad .fail { border: 0; background: none; padding: 4px 0; min-height: 28px; font: 500 12px var(--body); color: #3c4454; text-align: left; text-decoration: underline; text-decoration-color: #a3aab8; text-underline-offset: 3px; }
+.s-ai .bad .fail:hover { text-decoration-color: currentColor; }
+.s-ai .bad span { white-space: nowrap; }
+.s-ai .b { min-height: 30px; padding: 4px 11px; border: 1px solid #b9c0cc; border-radius: 7px; background: #fff; color: #1f2430; font: 500 12.5px/1.3 var(--body); white-space: nowrap; }
+.s-ai .b:hover { background: #f3f5f8; }
+.s-ai .b.p { background: #1f2430; border-color: #1f2430; color: #fff; }
+.s-ai .b.p:hover { background: #343b4b; }
+.s-ai .b:disabled { color: #6b7280; background: #f3f5f8; cursor: default; }
+.s-ai .row { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
+.s-ai p { margin: 0; }
+.s-ai .err { color: #b42318; }
+.s-ai svg { flex: none; }
+.s-ai .vh { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+@media (max-width:360px) {
+  .s-ai { height: 390px; }
+}
+@media (pointer:coarse) {
+  .s-ai .b,.s-ai .bad .fail { min-height: 34px; }
+}
+.s-voice.s-ai { background: #161a22; gap: 10px; --ring: #9db4ff; }
+.s-ai .q,.s-ailm .u { justify-self: end; align-self: end; max-width: 88%; background: #eef0f4; border-radius: 12px; padding: 6px 12px; }
+.s-ai .hd { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
+.s-aic { background: #fff; color: #1f2430; padding: 16px 18px 0; font: 13px/1.5 var(--body); gap: 8px; }
+.s-aic .st { min-height: 20px; color: #3c4454; }
+.s-aic .st.err { color: #b42318; }
+.s-aic .sm { font-size: 12px; color: #5b6475; }
+.s-aic ul { list-style: none; margin: 0; padding: 0; }
+.s-aic input:not([type=&quot;checkbox&quot;]),.s-aic textarea { width: 100%; height: 32px; min-width: 0; border: 1px solid #868e9c; border-radius: 7px; padding: 0 10px; font: 13px var(--body); color: #1f2430; background: #fff; }
+.s-aise .tx { font-size: 14px; line-height: 1.75; }
+.s-aise del { color: #5b6475; }
+.s-aise ins { text-underline-offset: 3px; font-weight: 600; }
+.s-aise .cur { background: #e6e9f0; }
+.s-aise .now { min-height: 40px; color: #3c4454; }
+.s-aise .now.err { color: #b42318; }</code></pre></div>
+<div class="k-code"><div class="k-ch"><h3>JavaScript</h3><button type="button" class="k-btn" data-k-copy aria-label="Copy JavaScript">Copy</button></div><pre tabindex="0" role="region" aria-label="JavaScript"><code>document.querySelectorAll('.s-aise:not([data-started])').forEach(demo =&gt; {
+  demo.dataset.started = '';
+  const $ = (s, r = demo) =&gt; r.querySelector(s), $$ = (s, r = demo) =&gt; [...r.querySelectorAll(s)];
+
+  // suggested changes: one choice at a time; a changed fact gets a warning and stays out of Accept all
+  (() =&gt; { const s = demo; const tx = $('.tx', s), now = $('.now', s), ye = $('.ye', s), no = $('.no', s), al = $('.al', s), un = $('.un', s); let P, H;
+    const W = [['Children are required to bring', 'Please bring', 'Simpler words'], ['a lunch and also some water', 'lunch and water', 'Shorter'], ['in the event that', 'if', 'Simpler words']], FACT = ['8:30', '9:30', 'This changes a fact'];
+    const T = f =&gt; ['The bus leaves at ', f ? FACT : '8:30', ' on Friday. ', W[0], ' ', W[1], '. Call the office ', W[2], ' your child is ill.'];
+    const open = () =&gt; P.filter(x =&gt; Array.isArray(x) &amp;&amp; x[3] === undefined);
+    const draw = () =&gt; { const o = open(), all = P.filter(Array.isArray), c = o[0], i = all.indexOf(c); tx.textContent = '';
+      P.forEach(x =&gt; { if (!Array.isArray(x)) return tx.append(x); if (x[3] !== undefined) return tx.append(x[x[3]]); const d = document.createElement('del'), n = document.createElement('ins'); d.textContent = x[0]; n.textContent = x[1]; d.className = n.className = x === c ? 'cur' : ''; tx.append(d, ' ', n); });
+      now.classList.toggle('err', !!c &amp;&amp; c[2] === FACT[2]); const kept = all.filter(x =&gt; x[3] === 1).length;
+      now.textContent = c ? 'Change ' + (i + 1) + ' of ' + all.length + ': ' + c[2] + '. Replace &quot;' + c[0] + '&quot; with &quot;' + c[1] + '&quot;.' : 'All changes are done: ' + kept + ' accepted, ' + (all.length - kept) + ' rejected.';
+      const a = document.activeElement; ye.hidden = no.hidden = !c; al.hidden = o.filter(x =&gt; x[2] !== FACT[2]).length &lt; 2; un.hidden = !H.length; if ([ye, no, al, un].includes(a) &amp;&amp; a.hidden) (c ? ye : un).focus({ preventScroll: true }); };
+    const set = (L, v) =&gt; { H.push(L); L.forEach(x =&gt; { x[3] = v; }); draw(); }, start = f =&gt; { P = T(f).map(x =&gt; Array.isArray(x) ? x.slice() : x); H = []; draw(); };
+    /* e.detail is 2 on the second press of a double click: it must not answer the next change too */
+    ye.addEventListener('click', e =&gt; e.detail &gt; 1 || set(open().slice(0, 1), 1)); no.addEventListener('click', e =&gt; e.detail &gt; 1 || set(open().slice(0, 1), 0)); al.addEventListener('click', () =&gt; set(open().filter(x =&gt; x[2] !== FACT[2]), 1));
+    un.addEventListener('click', () =&gt; { H.pop().forEach(x =&gt; { x.length = 3; }); draw(); });
+    $('.fail', s).addEventListener('click', () =&gt; start(true)); start(false);
+  })();
+});</code></pre></div>
+</div>
+<div data-k-fw="React" hidden>
+<div class="k-code"><div class="k-ch"><h3>Install</h3><button type="button" class="k-btn" data-k-copy aria-label="Copy Install">Copy</button></div><pre tabindex="0" role="region" aria-label="Install" class="k-wrap"><code>npx shadcn add https://kindofui.vercel.app/r/react-suggestedit.json</code></pre></div>
+<p>Run the command in the folder of your project. It adds two files to src/kindofui/react: suggestedit.tsx and suggestedit.css.</p>
+<div class="k-code"><div class="k-ch"><h3>Example</h3><button type="button" class="k-btn" data-k-copy aria-label="Copy Example">Copy</button></div><pre tabindex="0" role="region" aria-label="Example"><code>import { SuggestedEdits } from './kindofui/react/suggestedit';
+
+// Your model makes the changes. These are fixed changes.
+export default function App() {
+  return (
+    &lt;SuggestedEdits title=&quot;Note to parents&quot; onChange={() =&gt; { /* the first value is the text now: save it here */ }}
+      parts={[
+        'The bus leaves at ', { id: 'time', old: '8:30', new: '9:30', why: 'This changes a fact', fact: true }, ' on Friday. ',
+        { id: 'please', old: 'Children are required to bring', new: 'Please bring', why: 'Simpler words' }, ' ',
+        { id: 'lunch', old: 'a lunch and also some water', new: 'lunch and water', why: 'Shorter' }, '. Call the office ',
+        { id: 'if', old: 'in the event that', new: 'if', why: 'Simpler words' }, ' your child is ill.'
+      ]} /&gt;
+  );
+}</code></pre></div>
+<div class="k-code"><div class="k-ch"><h3>suggestedit.tsx</h3><button type="button" class="k-btn" data-k-copy aria-label="Copy suggestedit.tsx">Copy</button></div><pre tabindex="0" role="region" aria-label="suggestedit.tsx"><code>// Suggested changes in the text, from kindofui: https://kindofui.vercel.app/patterns/suggestedit
+// SPDX-License-Identifier: MIT-0
+'use client';
+import { Fragment, useEffect, useRef, useState } from 'react';
+import type { ComponentProps, ReactNode } from 'react';
+import './suggestedit.css';
+
+export type TextChange = {
+  id: string | number;
+  old: string;
+  new: string;
+  /** Why, for example &quot;Simpler words&quot;. */
+  why: string;
+  /** It changes a fact, such as a time. It gets a warning, and &quot;Accept all&quot; leaves it out. */
+  fact?: boolean;
+};
+
+const TEXTS = {
+  accept: 'Accept', reject: 'Reject', all: 'Accept all', undo: 'Undo',
+  now: (n: number, count: number, c: TextChange) =&gt; `Change ${n} of ${count}: ${c.why}. Replace &quot;${c.old}&quot; with &quot;${c.new}&quot;.`,
+  done: (yes: number, no: number) =&gt; `All changes are done: ${yes} accepted, ${no} rejected.`
+};
+
+export type SuggestedEditsProps = Omit&lt;ComponentProps&lt;'div'&gt;, 'title' | 'children' | 'onChange'&gt; &amp; {
+  title: ReactNode;
+  /** The text in pieces. A piece is fixed text or a change. For a new text, give the component a new key. */
+  parts: readonly (string | TextChange)[];
+  /** Runs after each choice. A change without a choice keeps the old words. */
+  onChange?: (text: string, open: number) =&gt; void;
+  /** Your own words, for example in another language. */
+  texts?: Partial&lt;typeof TEXTS&gt;;
+};
+
+/** The old words have a line through them, and the new words have a line under them. People choose for each change. */
+export function SuggestedEdits({ title, parts, onChange, texts, className = '', ...rest }: SuggestedEditsProps) {
+  const t = { ...TEXTS, ...texts };
+  const [steps, setSteps] = useState&lt;readonly { ids: readonly TextChange['id'][]; yes: boolean }[]&gt;([]);
+  const row = useRef&lt;HTMLDivElement&gt;(null), moved = useRef(false);
+  const changes = parts.filter(p =&gt; typeof p !== 'string');
+  const choices = (list: typeof steps) =&gt; new Map(list.flatMap(s =&gt; s.ids.map(id =&gt; [id, s.yes] as const)));
+  const made = choices(steps), open = changes.filter(c =&gt; !made.has(c.id)), safe = open.filter(c =&gt; !c.fact), now = open[0];
+  const yes = [...made.values()].filter(Boolean).length;
+
+  // When the button that somebody pressed is gone, the focus goes to the first one.
+  useEffect(() =&gt; {
+    if (moved.current &amp;&amp; document.activeElement === document.body) row.current?.querySelector('button')?.focus({ preventScroll: true });
+    moved.current = false;
+  }, [steps]);
+
+  const set = (next: typeof steps) =&gt; {
+    moved.current = true;
+    setSteps(next);
+    const all = choices(next);
+    onChange?.(parts.map(p =&gt; typeof p === 'string' ? p : all.get(p.id) ? p.new : p.old).join(''), changes.filter(c =&gt; !all.has(c.id)).length);
+  };
+  const add = (list: readonly TextChange[], ok: boolean) =&gt; set([...steps, { ids: list.map(c =&gt; c.id), yes: ok }]);
+
+  return (
+    &lt;div {...rest} className={`kui-suggestedit ${className}`.trim()}&gt;
+      &lt;b&gt;{title}&lt;/b&gt;
+      &lt;p className=&quot;tx&quot;&gt;
+        {parts.map((p, i) =&gt; {
+          if (typeof p === 'string') return &lt;Fragment key={i}&gt;{p}&lt;/Fragment&gt;;
+          if (made.has(p.id)) return &lt;Fragment key={p.id}&gt;{made.get(p.id) ? p.new : p.old}&lt;/Fragment&gt;;
+          const look = p === now ? 'cur' : undefined;
+          return &lt;Fragment key={p.id}&gt;&lt;del className={look}&gt;{p.old}&lt;/del&gt; &lt;ins className={look}&gt;{p.new}&lt;/ins&gt;&lt;/Fragment&gt;;
+        })}
+      &lt;/p&gt;
+      &lt;p className={now?.fact ? 'now err' : 'now'} role=&quot;status&quot;&gt;{now ? t.now(changes.indexOf(now) + 1, changes.length, now) : t.done(yes, changes.length - yes)}&lt;/p&gt;
+      {/* The second press of a double click must not answer the next change too. */}
+      &lt;div className=&quot;row&quot; ref={row}&gt;
+        {now &amp;&amp; &lt;&gt;&lt;button type=&quot;button&quot; className=&quot;b p&quot; onClick={e =&gt; { if (e.detail &lt; 2) add([now], true); }}&gt;{t.accept}&lt;/button&gt;&lt;button type=&quot;button&quot; className=&quot;b&quot; onClick={e =&gt; { if (e.detail &lt; 2) add([now], false); }}&gt;{t.reject}&lt;/button&gt;&lt;/&gt;}
+        {safe.length &gt; 1 &amp;&amp; &lt;button type=&quot;button&quot; className=&quot;b&quot; onClick={() =&gt; add(safe, true)}&gt;{t.all}&lt;/button&gt;}
+        {steps.length &gt; 0 &amp;&amp; &lt;button type=&quot;button&quot; className=&quot;b&quot; onClick={() =&gt; set(steps.slice(0, -1))}&gt;{t.undo}&lt;/button&gt;}
+      &lt;/div&gt;
+    &lt;/div&gt;
+  );
+}</code></pre></div>
+<div class="k-code"><div class="k-ch"><h3>suggestedit.css</h3><button type="button" class="k-btn" data-k-copy aria-label="Copy suggestedit.css">Copy</button></div><pre tabindex="0" role="region" aria-label="suggestedit.css"><code>/* Suggested changes in the text, from kindofui: https://kindofui.vercel.app/patterns/suggestedit
+   SPDX-License-Identifier: MIT-0 */
+.kui-suggestedit { --body: &quot;Figtree&quot;,system-ui,sans-serif; position: relative; overflow-wrap: break-word; color-scheme: light; display: flex; flex-direction: column; padding-bottom: 0; color: #1f2430; font: 13px/1.5 var(--body); gap: 8px; }
+/* fonts used (all on Google Fonts): Figtree */
+.kui-suggestedit, .kui-suggestedit *, .kui-suggestedit *::before, .kui-suggestedit *::after { box-sizing: border-box; }
+.kui-suggestedit button { font: inherit; cursor: pointer; }
+.kui-suggestedit [hidden] { display: none !important; }
+.kui-suggestedit&gt;* { flex: none; }
+.kui-suggestedit .b { min-height: 30px; padding: 4px 11px; border: 1px solid #b9c0cc; border-radius: 7px; background: #fff; color: #1f2430; font: 500 12.5px/1.3 var(--body); white-space: nowrap; }
+.kui-suggestedit .b:hover { background: #f3f5f8; }
+.kui-suggestedit .b.p { background: #1f2430; border-color: #1f2430; color: #fff; }
+.kui-suggestedit .b.p:hover { background: #343b4b; }
+.kui-suggestedit .b:disabled { color: #6b7280; background: #f3f5f8; cursor: default; }
+.kui-suggestedit .row { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
+.kui-suggestedit p { margin: 0; }
+.kui-suggestedit .err { color: #b42318; }
+@media (pointer:coarse) {
+  .kui-suggestedit .b { min-height: 34px; }
+}
+.kui-suggestedit .tx { font-size: 14px; line-height: 1.75; }
+.kui-suggestedit del { color: #5b6475; }
+.kui-suggestedit ins { text-underline-offset: 3px; font-weight: 600; }
+.kui-suggestedit .cur { background: #e6e9f0; }
+.kui-suggestedit .now { min-height: 40px; color: #3c4454; }
+.kui-suggestedit .now.err { color: #b42318; }</code></pre></div>
+<p>This is a React 19 component with TypeScript types. It uses only React and plain CSS. The files are yours, so you can change them.</p>
+</div>
+<div data-k-fw="Vue" hidden>
+<div class="k-code"><div class="k-ch"><h3>Install</h3><button type="button" class="k-btn" data-k-copy aria-label="Copy Install">Copy</button></div><pre tabindex="0" role="region" aria-label="Install" class="k-wrap"><code>npx shadcn add https://kindofui.vercel.app/r/suggestedit.json</code></pre></div>
+<p>Run the command in the folder of your project. It adds one file: <code>src/kindofui/suggestedit.js</code>. <a href="/parts/suggestedit.js" download>Or download the file.</a></p>
+<div class="k-code"><div class="k-ch"><h3>Use in Vue</h3><button type="button" class="k-btn" data-k-copy aria-label="Copy Use in Vue">Copy</button></div><pre tabindex="0" role="region" aria-label="Use in Vue" class="k-wrap"><code>&lt;script setup&gt;
+import './kindofui/suggestedit.js';
+&lt;/script&gt;
+
+&lt;template&gt;
+  &lt;component is=&quot;kui-suggestedit&quot; /&gt;
+&lt;/template&gt;</code></pre></div>
+<p>This is a custom element: one file that makes a new HTML tag. The text and data are fixed until you edit the file. The CSS of your page does not style the parts inside it. A value that a person enters does not go out with your form.</p>
+</div>
+<h2 class="k-h">More in AI patterns</h2>
+<ul class="k-links">
+<li><a href="/patterns/agentplan">Agent plan and progress</a><span>The AI shows its plan before it starts. Each step shows its state: waiting, working, done or failed. People can pause at any time.</span></li>
+<li><a href="/patterns/aibackground">Background task that reports back</a><span>The AI works on a long task, and people go on with another chat. One line stays on the screen with the state of the task.</span></li>
+<li><a href="/patterns/aischedule">Scheduled task for the AI</a><span>The AI does the same task again at a set day and time. The screen shows the task in words, the next run and the result of each past run.</span></li>
+<li><a href="/patterns/agentundo">Activity log with undo</a><span>A list shows each thing that the assistant did, with the time. Each line has its own Undo button. A line that nobody can take back says so.</span></li>
+<li><a href="/patterns/approve">Approve before the AI acts</a><span>The AI stops and asks before it does something that matters. The panel names the exact action, who it affects and what cannot be undone.</span></li>
+</ul>
+</main>
+<footer class="k-foot"><a href="/#suggestedit">See this pattern in the full library</a></footer>
+<div id="k-say" role="status" style="position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)"></div>
+</div>
+<script>
+document.querySelectorAll('.s-aise:not([data-started])').forEach(demo => {
+  demo.dataset.started = '';
+  const $ = (s, r = demo) => r.querySelector(s), $$ = (s, r = demo) => [...r.querySelectorAll(s)];
+
+  // suggested changes: one choice at a time; a changed fact gets a warning and stays out of Accept all
+  (() => { const s = demo; const tx = $('.tx', s), now = $('.now', s), ye = $('.ye', s), no = $('.no', s), al = $('.al', s), un = $('.un', s); let P, H;
+    const W = [['Children are required to bring', 'Please bring', 'Simpler words'], ['a lunch and also some water', 'lunch and water', 'Shorter'], ['in the event that', 'if', 'Simpler words']], FACT = ['8:30', '9:30', 'This changes a fact'];
+    const T = f => ['The bus leaves at ', f ? FACT : '8:30', ' on Friday. ', W[0], ' ', W[1], '. Call the office ', W[2], ' your child is ill.'];
+    const open = () => P.filter(x => Array.isArray(x) && x[3] === undefined);
+    const draw = () => { const o = open(), all = P.filter(Array.isArray), c = o[0], i = all.indexOf(c); tx.textContent = '';
+      P.forEach(x => { if (!Array.isArray(x)) return tx.append(x); if (x[3] !== undefined) return tx.append(x[x[3]]); const d = document.createElement('del'), n = document.createElement('ins'); d.textContent = x[0]; n.textContent = x[1]; d.className = n.className = x === c ? 'cur' : ''; tx.append(d, ' ', n); });
+      now.classList.toggle('err', !!c && c[2] === FACT[2]); const kept = all.filter(x => x[3] === 1).length;
+      now.textContent = c ? 'Change ' + (i + 1) + ' of ' + all.length + ': ' + c[2] + '. Replace "' + c[0] + '" with "' + c[1] + '".' : 'All changes are done: ' + kept + ' accepted, ' + (all.length - kept) + ' rejected.';
+      const a = document.activeElement; ye.hidden = no.hidden = !c; al.hidden = o.filter(x => x[2] !== FACT[2]).length < 2; un.hidden = !H.length; if ([ye, no, al, un].includes(a) && a.hidden) (c ? ye : un).focus({ preventScroll: true }); };
+    const set = (L, v) => { H.push(L); L.forEach(x => { x[3] = v; }); draw(); }, start = f => { P = T(f).map(x => Array.isArray(x) ? x.slice() : x); H = []; draw(); };
+    /* e.detail is 2 on the second press of a double click: it must not answer the next change too */
+    ye.addEventListener('click', e => e.detail > 1 || set(open().slice(0, 1), 1)); no.addEventListener('click', e => e.detail > 1 || set(open().slice(0, 1), 0)); al.addEventListener('click', () => set(open().filter(x => x[2] !== FACT[2]), 1));
+    un.addEventListener('click', () => { H.pop().forEach(x => { x.length = 3; }); draw(); });
+    $('.fail', s).addEventListener('click', () => start(true)); start(false);
+  })();
+});
+</script>
+<script>
+(() => {
+/* ---------- Break it, the button: only the open card and the pattern page have it. The first press loads the tool (src/break/break-it.js) ---------- */
+/* stands under the demo, in one bar with the State menu. code() gives the html, css and js that visitors copy. Returns a switch: true puts the bar in, false takes it out */
+function breakBar(stage, id, code) {
+  if (/^(kinetic|genz)$/.test(id)) return () => {};   /* a moving band of words and a collage: nothing to press, and their words run over the edges on purpose */
+  const root = document.createElement('div'); root.className = 'brk'; root.innerHTML = '<div class="brk-bar"><button type="button" class="brk-open" aria-expanded="false">Break it</button></div><p class="brk-say" role="status">Put this demo under stress. The result is measured here, in your browser.</p>';
+  const open = root.querySelector('button'), line = root.querySelector('p'); let tool = null, menu = null;
+  const load = () => window.kuiBreakIt ? 0 : new Promise((ok, no) => { const s = document.createElement('script'); s.src = '/patterns/break-it.js'; s.onload = ok; s.onerror = () => { s.remove(); no(); }; document.head.append(s); });
+  open.addEventListener('click', async () => { if (!tool) { try { await load(); } catch (_) { root.classList.remove('brk-two'); line.textContent = 'This tool did not load. Check the network, then press the button again.'; return; } root.classList.toggle('brk-two', !!menu); tool = tool || window.kuiBreakIt(stage, id, code, root); } tool(open.ariaExpanded !== 'true'); });
+  return on => { if (!on) { if (tool) tool(false); if (menu) stage.after(menu); root.remove(); return; }
+    menu = stage.parentNode.querySelector('.state-menu'); stage.after(root); if (!menu) return; root.prepend(menu); root.classList.add('brk-two');
+    /* "Long text" is in this bar, where it works together with the other stresses. The State menu keeps it in the code and in the prompt */
+    const o = [...menu.querySelectorAll('option')].find(x => x.textContent === 'Long text'); if (o) o.remove(); };
+}
+const st = document.querySelector('.k-demo .stage'), c = n => { const p = document.querySelector('[data-k-fw="HTML"] pre[aria-label="' + n + '"]'); return p ? p.textContent : ''; };
+breakBar(st, 'suggestedit', () => ({ html: c('HTML'), css: c('CSS'), js: c('JavaScript') }))(true);
+/* ---------- A demo that scrolls and holds nothing to focus: its frame takes the focus, so the arrow keys scroll it in every browser ---------- */
+/* Also on the pattern pages. Only while it scrolls. Copied code does not have it. A card is measured when it comes near the screen, not when the page loads */
+function rollKeys(stages) {
+  const FOC = 'a[href],button,input,select,textarea,summary,[tabindex],[contenteditable=true]', mine = new WeakMap();
+  const rolls = e => { const h = e.scrollHeight > e.clientHeight + 1, w = e.scrollWidth > e.clientWidth + 1; if ((!h && !w) || !e.clientWidth) return false; const c = e.ownerDocument.defaultView.getComputedStyle(e); return (h && /auto|scroll/.test(c.overflowY)) || (w && /auto|scroll/.test(c.overflowX)); };
+  const holds = e => [...e.querySelectorAll(FOC)].some(x => !mine.has(x) && x.tabIndex >= 0 && !x.disabled && x.checkVisibility({ visibilityProperty: true }));
+  function check(st) {
+    /* the keys of a list box or a menu come from its own control */
+    const all = [st, ...st.querySelectorAll('*')], on = all.filter(e => rolls(e) && (mine.has(e) || !e.matches('[tabindex="0"],input,select,textarea,[role=listbox],[role=menu]')) && !e.closest('[aria-hidden=true],[inert]') && !holds(e));
+    for (const e of all) {
+      if (on.includes(e)) { const add = mine.get(e) || {}; mine.set(e, add);
+        if (!e.hasAttribute('role') && /^(DIV|SPAN|PRE|FIGURE)$/.test(e.tagName)) add.role = 'group';
+        if (!e.hasAttribute('aria-label') && !e.hasAttribute('aria-labelledby')) add['aria-label'] = e === st ? 'Demo, scrolls' : 'Part of the demo, scrolls';
+        Object.assign(add, { tabindex: '0', 'data-roll': '' }); for (const k in add) if (e.getAttribute(k) !== add[k]) e.setAttribute(k, add[k]);
+      } else if (mine.has(e) && e !== e.ownerDocument.activeElement) { for (const k in mine.get(e)) e.removeAttribute(k); mine.delete(e); }
+    }
+  }
+  const wait = new Set(), soon = st => { if (!st || wait.has(st)) return; wait.add(st); setTimeout(() => { wait.delete(st); check(st); }, 300); };
+  const size = new ResizeObserver(es => es.forEach(x => soon(x.target)));
+  const words = new MutationObserver(ms => ms.forEach(m => soon((m.target.closest ? m.target : m.target.parentElement).closest('.stage'))));
+  const near = new IntersectionObserver(es => es.forEach(x => { if (!x.isIntersecting) return; near.unobserve(x.target); check(x.target); size.observe(x.target); words.observe(x.target, { childList: true, subtree: true, attributes: true, attributeFilter: ['hidden', 'data-state'] }); }), { rootMargin: '200px 0px' });
+  stages.forEach(st => near.observe(st));
+  return check;
+}
+window.kuiRolls = rollKeys([st]);
+})();
+</script>
+<script>
+(() => {
+  const say = document.getElementById('k-say');
+  document.querySelectorAll('[data-k-copy]').forEach(b => b.addEventListener('click', async () => {
+    const pre = b.closest('.k-code,.k-add').querySelector('pre'); let ok = true;
+    try { await navigator.clipboard.writeText(pre.textContent); } catch (_) { ok = false; const r = document.createRange(); r.selectNodeContents(pre); const s = getSelection(); s.removeAllRanges(); s.addRange(r); }
+    b.textContent = ok ? 'Copied' : 'Press Ctrl+C'; say.textContent = ok ? 'Copied' : 'The text is selected. Press Ctrl+C to copy it.';
+    setTimeout(() => { b.textContent = 'Copy'; say.textContent = ''; }, 2000);
+  }));
+})();
+(() => {
+  const pick = document.getElementById('k-pick'), show = v => document.querySelectorAll('[data-k-fw]').forEach(e => { e.hidden = e.dataset.kFw !== v; });
+  pick.hidden = false; let v = null; try { v = localStorage.getItem('kui-code'); } catch (_) {}
+  const old = [...pick.querySelectorAll('input')].find(i => i.value === v); if (old) old.checked = true;
+  show(pick.querySelector('input:checked').value);
+  pick.addEventListener('change', e => { show(e.target.value); try { localStorage.setItem('kui-code', e.target.value); } catch (_) {} });
+})();
+</script>
+</body>
+</html>

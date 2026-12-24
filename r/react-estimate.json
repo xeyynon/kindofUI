@@ -1,0 +1,25 @@
+{
+ "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+ "name": "react-estimate",
+ "type": "registry:item",
+ "title": "Estimated value for React",
+ "description": "An estimate comes from a method, not from a measurement. Write \"Estimate\" next to the number, say how you made it, and give the range.",
+ "categories": [
+  "honest"
+ ],
+ "files": [
+  {
+   "path": "react/estimate.tsx",
+   "type": "registry:file",
+   "target": "~/src/kindofui/react/estimate.tsx",
+   "content": "// Estimated value, from kindofui: https://kindofui.vercel.app/patterns/estimate\n// SPDX-License-Identifier: MIT-0\nimport type { ComponentProps, ReactNode } from 'react';\nimport './estimate.css';\n\n/** An estimate says how you made it, and between which numbers the real value can be. */\nexport type MeasuredOrEstimated = { name: string; value: number; estimate?: { method: string; from: number; to: number } };\n\nconst TEXTS = { measured: 'Measured:', estimate: 'Estimate:', range: (from: string, to: string) => `Range: ${from} to ${to}.` };\n\nexport type EstimatesTableProps = Omit<ComponentProps<'div'>, 'children'> & {\n  caption: ReactNode;\n  /** The names of the two columns. */\n  columns: readonly [ReactNode, ReactNode];\n  rows: readonly MeasuredOrEstimated[];\n  /** Goes after each value, for example \"kWh\". */\n  unit?: string;\n  /** Writes a number. */\n  format?: (value: number) => string;\n  /** Your own words, for example { measured: 'Meter read:' }. */\n  texts?: Partial<typeof TEXTS>;\n};\n\n/** Each number says if somebody measured it. */\nexport function EstimatesTable({ caption, columns, rows, unit, format = String, texts, className = '', ...rest }: EstimatesTableProps) {\n  const t = { ...TEXTS, ...texts };\n  return (\n    <div {...rest} className={`kui-estimate ${className}`.trim()}>\n      <table>\n        <caption>{caption}</caption>\n        <thead><tr><th scope=\"col\">{columns[0]}</th><th scope=\"col\">{columns[1]}</th></tr></thead>\n        <tbody>\n          {rows.map(r => (\n            <tr key={r.name}>\n              <th scope=\"row\">{r.name}</th>\n              <td>{r.estimate ? t.estimate : t.measured} {format(r.value)}{unit && `\\u00a0${unit}`}{r.estimate && <small>{r.estimate.method} {t.range(format(r.estimate.from), format(r.estimate.to))}</small>}</td>\n            </tr>\n          ))}\n        </tbody>\n      </table>\n    </div>\n  );\n}\n"
+  },
+  {
+   "path": "react/estimate.css",
+   "type": "registry:file",
+   "target": "~/src/kindofui/react/estimate.css",
+   "content": "/* Estimated value, from kindofui: https://kindofui.vercel.app/patterns/estimate\n   SPDX-License-Identifier: MIT-0 */\n.kui-estimate { --body: \"Figtree\",system-ui,sans-serif; position: relative; overflow-wrap: break-word; color-scheme: light; height: auto; color: #1f2430; font: 13px/1.4 var(--body); display: flex; flex-direction: column; gap: 7px; }\n/* fonts used (all on Google Fonts): Figtree */\n.kui-estimate, .kui-estimate *, .kui-estimate *::before, .kui-estimate *::after { box-sizing: border-box; }\n.kui-estimate table { width: 100%; border-collapse: collapse; font-size: 13px; }\n.kui-estimate caption { text-align: left; font-weight: 600; font-size: 14px; padding-bottom: 3px; }\n.kui-estimate th, .kui-estimate td { padding: 4px 0; border-top: 1px solid #e3e6ec; font-weight: 400; text-align: left; vertical-align: top; }\n.kui-estimate td, .kui-estimate th:last-child { text-align: right; padding-left: 12px; font-variant-numeric: tabular-nums; }\n.kui-estimate thead th { border: 0; font-size: 12px; color: #5b6475; }\n.kui-estimate :is(caption,tbody th) { overflow-wrap: anywhere; }\n.kui-estimate small { display: block; font-size: 12px; color: #5b6475; }\n"
+  }
+ ],
+ "docs": "React 19 and TypeScript. Import from ./kindofui/react/estimate. Help: https://kindofui.vercel.app/patterns/estimate"
+}

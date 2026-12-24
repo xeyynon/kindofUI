@@ -1,0 +1,25 @@
+{
+ "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+ "name": "react-duotone",
+ "type": "registry:item",
+ "title": "Duotone for React",
+ "description": "A photo reduced to just two colors, one for shadows and one for highlights, often with bold type on top.",
+ "categories": [
+  "styles"
+ ],
+ "files": [
+  {
+   "path": "react/duotone.tsx",
+   "type": "registry:file",
+   "target": "~/src/kindofui/react/duotone.tsx",
+   "content": "// Duotone, from kindofui: https://kindofui.vercel.app/patterns/duotone\n// SPDX-License-Identifier: MIT-0\n'use client';\nimport type { ComponentProps, ReactNode } from 'react';\nimport './duotone.css';\n\nexport type DuotoneProps = ComponentProps<'div'> & {\n  /** Any picture. It loses its own colours. */\n  media: ReactNode;\n  /** The colour of the dark parts of the picture. */\n  dark?: string;\n  /** The colour of the light parts. */\n  light?: string;\n};\n\n/** A picture in two colours, with your text on it at the bottom. Check that the text is easy to read on the light parts too. */\nexport function Duotone({ media, dark = '#2b0a6b', light = '#ff4f8b', className = '', children, ...rest }: DuotoneProps) {\n  return (\n    <div {...rest} className={`kui-duotone ${className}`.trim()}>\n      <span className=\"ph\">{media}</span>\n      <span className=\"o1\" aria-hidden=\"true\" style={{ background: dark }} /><span className=\"o2\" aria-hidden=\"true\" style={{ background: light }} />\n      <div className=\"tx\">{children}</div>\n    </div>\n  );\n}\n"
+  },
+  {
+   "path": "react/duotone.css",
+   "type": "registry:file",
+   "target": "~/src/kindofui/react/duotone.css",
+   "content": "/* Duotone, from kindofui: https://kindofui.vercel.app/patterns/duotone\n   SPDX-License-Identifier: MIT-0 */\n.kui-duotone { --display: \"Bricolage Grotesque\",system-ui,sans-serif; --mono: \"JetBrains Mono\",ui-monospace,monospace; position: relative; overflow-wrap: break-word; font: 15px/1.55 system-ui, sans-serif; color-scheme: light; isolation: isolate; color: #fff; display: grid; align-content: end; padding: 18px; min-height: 290px; overflow: hidden; }\n/* fonts used (all on Google Fonts): Bricolage Grotesque, JetBrains Mono */\n.kui-duotone, .kui-duotone *, .kui-duotone *::before, .kui-duotone *::after { box-sizing: border-box; }\n.kui-duotone .ph { position: absolute; inset: 0; filter: grayscale(1) contrast(1.2); }\n.kui-duotone .o1 { position: absolute; inset: 0; background: #2b0a6b; mix-blend-mode: lighten; }\n.kui-duotone .o2 { position: absolute; inset: 0; background: #ff4f8b; mix-blend-mode: multiply; }\n.kui-duotone .tx { position: relative; z-index: 1; }\n.kui-duotone small { font: 700 10px var(--mono); letter-spacing: .2em; }\n.kui-duotone .ti { margin: 4px 0 0; font: 800 30px/1 var(--display); }\n.kui-duotone .ph > * { display: block; width: 100%; height: 100%; object-fit: cover; }\n"
+  }
+ ],
+ "docs": "React 19 and TypeScript. Import from ./kindofui/react/duotone. Help: https://kindofui.vercel.app/patterns/duotone"
+}

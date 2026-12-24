@@ -1,0 +1,387 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script>try{var kt=localStorage.getItem("kui-theme");if(kt==="light"||kt==="dark")document.documentElement.setAttribute("data-theme",kt)}catch(e){}</script>
+<script>window.va=window.va||function(){(window.vaq=window.vaq||[]).push(arguments)};</script>
+<script defer src="/_vercel/insights/script.js"></script>
+<script>addEventListener("load",function(){try{navigator.serviceWorker.register("/sw.js").catch(function(){})}catch(e){}})</script>
+<title>Slider or radio buttons? When to use each, with live demos | kindofui</title>
+<meta name="description" content="Use a slider for an amount on a wide scale, and radio buttons for a few answers that each have a name.">
+<link rel="canonical" href="https://kindofui.vercel.app/guides/slider-or-radio-buttons">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="kindofui">
+<meta property="og:title" content="Slider or radio buttons? When to use each, with live demos | kindofui">
+<meta property="og:description" content="Use a slider for an amount on a wide scale, and radio buttons for a few answers that each have a name.">
+<meta property="og:url" content="https://kindofui.vercel.app/guides/slider-or-radio-buttons">
+<meta property="og:image" content="https://kindofui.vercel.app/docs/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" type="image/png" href="/patterns/icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&amp;family=Figtree:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@400;600&amp;display=swap">
+<style>
+:root{--k-bg:#eceff3;--k-surface:#fff;--k-fg:#151821;--k-muted:#596273;--k-line:#d5dae2;--k-field:#6f7888;--k-accent:#3557e0}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--k-bg:#0e1015;--k-surface:#171a21;--k-fg:#e7e9ee;--k-muted:#9aa3b2;--k-line:#2a2f3a;--k-field:#68717f;--k-accent:#8aa2ff;color-scheme:dark}}
+:root[data-theme="dark"]{--k-bg:#0e1015;--k-surface:#171a21;--k-fg:#e7e9ee;--k-muted:#9aa3b2;--k-line:#2a2f3a;--k-field:#68717f;--k-accent:#8aa2ff;color-scheme:dark}
+body{margin:0;background:var(--k-bg);color:var(--k-fg);font:400 16px/1.6 Figtree,system-ui,sans-serif}
+.k-page{max-width:760px;margin:0 auto;padding:0 max(16px,env(safe-area-inset-right,0px)) 64px max(16px,env(safe-area-inset-left,0px))}
+.k-page.k-wide{max-width:1240px}
+.k-top{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:4px 20px;min-height:68px;border-bottom:1px solid var(--k-line);margin-bottom:32px}
+.k-brand{font:700 25px/1.2 "Bricolage Grotesque",system-ui,sans-serif;color:var(--k-fg);text-decoration:none}
+.k-top nav{display:flex;gap:20px}
+.k-top a,.k-links a{display:inline-flex;align-items:center;min-height:44px}
+.k-page a{color:var(--k-fg);text-underline-offset:3px}
+.k-top nav a{font-size:14px;font-weight:500;text-decoration:none}
+.k-page a:hover{text-decoration:underline}
+.k-page a:focus-visible,.k-btn:focus-visible,.k-code pre:focus-visible,.k-add pre:focus-visible{outline:2px solid var(--k-accent);outline-offset:2px}
+.k-sec{margin:0 0 4px;font-size:14px;color:var(--k-muted)}
+.k-page h1{margin:0 0 12px;font:700 39px/1.12 "Bricolage Grotesque",system-ui,sans-serif;letter-spacing:-.02em;overflow-wrap:anywhere}
+.k-page h2.k-h{margin:40px 0 12px;font:700 25px/1.15 "Bricolage Grotesque",system-ui,sans-serif;letter-spacing:-.01em}
+.k-lead{margin:0 0 24px;font-size:20px;line-height:1.5}
+.k-demo{border:1px solid var(--k-line);border-radius:14px;overflow:hidden;background:var(--k-surface)}
+.k-facts{margin:24px 0 0}
+.k-facts div{padding:12px 0;border-bottom:1px solid var(--k-line)}
+.k-facts dt{font-weight:600}
+.k-facts dd{margin:0;color:var(--k-muted);overflow-wrap:anywhere}
+.k-facts ul{margin:0;padding:0 0 0 20px}
+.k-facts li{margin:2px 0}
+.k-sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.k-code,.k-add{margin:0 0 20px}
+.k-ch{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:8px}
+.k-ch h3{margin:0;font:600 16px/1.4 Figtree,system-ui,sans-serif}
+.k-code pre,.k-add pre{margin:0;max-height:360px;overflow:auto;padding:14px;border:1px solid var(--k-line);border-radius:10px;background:var(--k-surface);color:var(--k-fg);font:13px/1.55 "JetBrains Mono",ui-monospace,monospace;tab-size:2}
+.k-code pre.k-wrap{white-space:pre-wrap;overflow-wrap:anywhere}
+.k-more summary{display:list-item;padding:10px 0;font-weight:600;cursor:pointer}
+.k-more p{margin:0 0 12px;color:var(--k-muted)}
+.k-btn{min-height:36px;padding:0 12px;border:1px solid var(--k-line);border-radius:10px;background:var(--k-surface);color:var(--k-fg);font:500 14px/1.2 Figtree,system-ui,sans-serif;cursor:pointer}
+.k-btn:hover{border-color:var(--k-field)}
+.k-pick{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin:0 0 20px;padding:0;border:0;min-width:0}
+.k-pick[hidden],[data-k-fw][hidden]{display:none}
+.k-pick legend{float:left;margin-right:4px;padding:0;color:var(--k-muted)}
+.k-pick label{position:relative}
+.k-pick input{position:absolute;opacity:0;width:1px;height:1px}
+.k-pick span{display:inline-flex;align-items:center;min-height:36px;padding:0 14px;border:1px solid var(--k-line);border-radius:10px;background:var(--k-surface);font:500 14px/1.2 Figtree,system-ui,sans-serif;cursor:pointer}
+.k-pick input:checked+span{background:var(--k-fg);border-color:var(--k-fg);color:var(--k-bg)}
+.k-pick input:focus-visible+span{outline:2px solid var(--k-accent);outline-offset:2px}
+[data-k-fw]>p{margin:0 0 20px}
+[data-k-fw]>p code{font:14px/1.5 "JetBrains Mono",ui-monospace,monospace;overflow-wrap:anywhere}
+.k-shot{margin:6px 0 4px}
+.k-shot>a{display:block;width:fit-content;max-width:100%}
+.k-shot>a[hidden]{display:none}
+.k-shot img{display:block;max-width:100%;height:auto;border:1px solid var(--k-line);border-radius:8px;box-sizing:border-box}
+.k-shot figcaption{margin-top:10px}
+.k-shot figcaption p{margin:0 0 4px}
+.k-shot .k-small{font-size:14px}
+.k-shot b{font-weight:600;color:var(--k-fg)}
+.k-links{list-style:none;margin:0;padding:0}
+.k-links li{border-bottom:1px solid var(--k-line);padding:4px 0 10px}
+.k-links span{display:block;font-size:14px;color:var(--k-muted)}
+.k-wide .k-links{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,340px),1fr));gap:0 32px}
+.k-keys dl{margin:0}
+.k-keys dl>div{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2fr);gap:0 20px;padding:8px 0;border-bottom:1px solid var(--k-line)}
+.k-keys dd{margin:0;color:var(--k-muted)}
+.k-keys h3{margin:20px 0 4px;font:600 16px/1.4 Figtree,system-ui,sans-serif}
+.k-keys kbd{display:inline-block;padding:0 7px;border:1px solid var(--k-line);border-radius:6px;background:var(--k-surface);font:500 14px/1.6 Figtree,system-ui,sans-serif;white-space:nowrap}
+.k-keys p{margin:12px 0 0;font-size:14px;color:var(--k-muted)}
+.k-foot{margin-top:48px;font-size:14px;color:var(--k-muted)}
+@media (max-width:640px){.k-page h1{font-size:31px}.k-lead{font-size:16px}}
+@media (max-width:430px){.k-keys dl>div{grid-template-columns:minmax(0,1fr)}}
+@media (pointer:coarse){.k-btn,.k-pick span{min-height:44px}}
+@media (forced-colors:active){.k-pick input:checked+span{forced-color-adjust:none;background:Highlight;color:HighlightText}}
+@media (prefers-reduced-motion:reduce){.k-demo *,.k-demo *::before,.k-demo *::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}}
+</style>
+<style>
+.k-two{display:grid;grid-template-columns:minmax(0,1fr);gap:0 32px}
+.k-two:first-of-type h2.k-h{margin-top:24px}
+.k-to{margin:0}
+.k-to a{display:inline-flex;align-items:center;min-height:44px;font-size:14px}
+.k-page ul.k-when{margin:0;padding:0 0 0 20px}
+.k-when li{margin:4px 0}
+.k-only,.k-cost{margin:0;font-size:14px;color:var(--k-muted)}
+.k-cost{margin-top:12px;font-size:inherit;color:inherit}
+.k-vs{width:100%;border-collapse:collapse;table-layout:fixed;text-align:left}
+.k-vs th,.k-vs td{padding:12px 16px 12px 0;border-bottom:1px solid var(--k-line);vertical-align:top;font-weight:400;overflow-wrap:break-word}
+.k-vs thead th,.k-vs tbody th{font-weight:600}
+.k-vs th:first-child{width:28%}
+.k-src p{margin:0 0 12px;color:var(--k-muted);overflow-wrap:anywhere}
+@media (min-width:900px){.k-two{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:640px){.k-vs{font-size:14px}.k-vs th,.k-vs td{padding-right:10px;hyphens:auto}.k-vs th:first-child{width:27%}}
+</style>
+</head>
+<body>
+<div class="k-page k-wide">
+<header class="k-top"><a class="k-brand" href="/">kindofui</a><nav aria-label="Site"><a href="/patterns/">All patterns</a><a href="/guides/">Guides</a><a href="https://github.com/xeyynon/kindofUI">GitHub</a></nav></header>
+<main>
+<p class="k-sec"><a href="/guides/">Guides</a>, buttons and fields</p>
+<h1>Slider or radio buttons?</h1>
+<p class="k-lead">Use a slider for an amount on a wide scale, and radio buttons for a few answers that each have a name.</p>
+<div class="k-two">
+<section aria-labelledby="k-a">
+<h2 class="k-h" id="k-a">Slider</h2>
+<div class="k-demo" role="group" aria-label="Live demo: Range slider"><kui-rangeslider></kui-rangeslider></div>
+<p class="k-to"><a href="/patterns/rangeslider">Code and full advice: Range slider</a></p>
+</section>
+<section aria-labelledby="k-b">
+<h2 class="k-h" id="k-b">Radio buttons</h2>
+<div class="k-demo" role="group" aria-label="Live demo: Radio buttons"><kui-radio></kui-radio></div>
+<p class="k-to"><a href="/patterns/radio">Code and full advice: Radio buttons</a></p>
+</section>
+</div>
+<noscript><p>The two demos need JavaScript.</p></noscript>
+<h2 class="k-h" id="k-diff">The differences that decide</h2>
+<table class="k-vs" aria-labelledby="k-diff">
+<thead><tr><th scope="col">Question</th><th scope="col">Slider</th><th scope="col">Radio buttons</th></tr></thead>
+<tbody>
+<tr><th scope="row">What people choose</th><td>A place on a scale</td><td>One of a few named answers</td></tr>
+<tr><th scope="row">Good number of values</th><td>Four or more, on one scale</td><td>A few</td></tr>
+<tr><th scope="row">Do people see all the answers?</th><td>No, only the ends</td><td>Yes</td></tr>
+<tr><th scope="row">Movement needed</th><td>A drag, or arrow keys</td><td>One press</td></tr>
+<tr><th scope="row">Before people answer</th><td>The handle already stands somewhere</td><td>Nothing is chosen</td></tr>
+</tbody>
+</table>
+<div class="k-two">
+<section aria-labelledby="k-u0">
+<h2 class="k-h" id="k-u0">Use a slider when</h2>
+<ul class="k-when">
+<li>More and less are what people think about, such as volume or price.</li>
+<li>People see the result while they drag.</li>
+<li>Near enough is good enough.</li>
+</ul>
+<p class="k-cost"><b>The cost of radio buttons here:</b> Many radio buttons for one amount fill the screen, and the amount that people want can be missing.</p>
+</section>
+<section aria-labelledby="k-u1">
+<h2 class="k-h" id="k-u1">Use radio buttons when</h2>
+<ul class="k-when">
+<li>Each answer has words of its own, such as &quot;Saturday, free&quot;.</li>
+<li>It is a question in a survey, and the start position must not change the answer.</li>
+<li>People use a small phone with one hand.</li>
+</ul>
+<p class="k-cost"><b>The cost of a slider here:</b> People must drag to see which answers there are, and the start position pulls their answer.</p>
+</section>
+</div>
+<h2 class="k-h">When neither fits</h2>
+<ul class="k-when">
+<li>People need an exact number: <a href="/patterns/numstep">Number stepper</a></li>
+<li>People rate a product: <a href="/patterns/ratings">Ratings &amp; reviews</a></li>
+</ul>
+<section class="k-src" aria-labelledby="k-src">
+<h2 class="k-h" id="k-src">Sources</h2>
+<p>The advice on this page is our opinion. Each of these sources names the line that it backs:</p>
+<p>Platform guide, <a href="https://designsystem.digital.gov/components/range-slider/#:~:text=Use%20a%20regular%20text%20input%20if%20a%20user%20needs%20to%20enter%20a%20precise%20number">U.S. Web Design System, Range slider</a>: “Use a regular text input if a user needs to enter a precise number.” It backs this warning: “Exact values with no text field next to it, and handles smaller than a finger”. It backs the part about exact values. Quote found on 24 Dec 2026.</p>
+<p>Platform guide, <a href="https://design-system.service.gov.uk/components/radios/#:~:text=Do%20not%20pre%2Dselect%20radio%20options">GOV.UK Design System, Radios</a>: “Do not pre-select radio options”. It backs: “Here there is none, because people can miss a question that already has an answer”. The page gives the same reason. Quote found on 24 Dec 2026.</p>
+<p>Platform guide, <a href="https://learn.microsoft.com/en-us/windows/apps/develop/ui/controls/slider">Microsoft Learn, Sliders</a>: “Does the setting have a range of four or more values? If not, use radio buttons.” It backs: “Four or more, on one scale”. Quote found on 25 Dec 2026.</p>
+<p>Study, <a href="https://www.gsb.stanford.edu/insights/clicks-drags-whips-when-taking-digital-surveys-your-movements-matter">Stanford Graduate School of Business, Clicks, Drags, and Whips: When Taking Digital Surveys, Your Movements Matter</a>: “people who used the slider tended to choose answers closer to the scale's starting point”. It backs: “the start position pulls their answer”. Quote found on 25 Dec 2026.</p>
+<p>Where this question comes up: <a href="https://learn.microsoft.com/en-us/windows/apps/develop/ui/controls/slider">Microsoft Learn, Sliders</a>.</p>
+</section>
+<h2 class="k-h">More comparisons</h2>
+<ul class="k-links">
+<li><a href="/guides/number-stepper-or-slider">Number stepper or slider?</a><span>Use a number stepper when the exact number matters, and a slider when &quot;about there&quot; is good enough.</span></li>
+<li><a href="/guides/number-stepper-or-dropdown">Number stepper or dropdown?</a><span>Use a number stepper for an amount that goes up or down by one, and a dropdown to choose one item from a list.</span></li>
+<li><a href="/guides/tooltip-or-a-show-more-part">Tooltip or a &quot;show more&quot; part?</a><span>Use a tooltip for a few words that name a control, and a &quot;show more&quot; part for help that some people must read.</span></li>
+</ul>
+</main>
+<footer class="k-foot"><a href="/guides/">All guides</a></footer>
+</div>
+<script>
+// Range slider, from kindofui: https://kindofui.vercel.app/patterns/rangeslider
+// SPDX-License-Identifier: MIT-0
+// Use it as <kui-rangeslider></kui-rangeslider>. To change the text or the look, edit "html" and "css" below, then reload the page.
+{
+const html = `
+<div class="stage s-rng">
+    <div class="hd"><b>Price per night</b><output></output></div>
+    <div class="bars" aria-hidden="true"></div>
+    <div class="tr"><i></i><input type="range" min="0" max="10000" step="500" value="2000" aria-label="Lowest price"><input type="range" min="0" max="10000" step="500" value="7000" aria-label="Highest price"></div>
+    <div class="ends" aria-hidden="true"><span>₹0</span><span>₹10,000</span></div>
+    <p class="n" role="status"></p>
+  </div>
+`;
+
+const css = `
+:host { display: block; }
+:host([hidden]) { display: none; }
+/* the tag styles of your page do not change this demo */
+.s-rng :where(input, p, b, i, output) { all: revert; }
+/* base styles the site gives every demo (scoped to this demo) */
+.s-rng, .s-rng *, .s-rng *::before, .s-rng *::after { box-sizing: border-box; }
+.s-rng { position: relative; height: 290px; border-bottom: 1px solid transparent; overflow: hidden auto; overflow-wrap: break-word; font: 15px/1.55 system-ui, sans-serif; color: #1f2430; color-scheme: light; }
+.s-rng button { font: inherit; cursor: pointer; }
+.s-rng { background: #fff; color: #1f2430; padding: 22px 24px; font-size: 13px; }
+.s-rng .hd { display: flex; justify-content: space-between; gap: 10px; }
+.s-rng output { font-variant-numeric: tabular-nums; }
+.s-rng .bars { display: flex; align-items: flex-end; gap: 2px; height: 92px; margin-top: 14px; padding-inline: 12px; }
+.s-rng .bars i { flex: 1; background: #d3d8e2; }
+.s-rng .bars i.on { background: #3557e0; }
+.s-rng .tr { position: relative; height: 24px; }
+.s-rng .tr::before,.s-rng .tr>i { content: ""; position: absolute; top: 0; height: 3px; border-radius: 2px; }
+.s-rng .tr::before { left: 0; right: 0; background: #c3c9d5; }
+.s-rng .tr>i { background: #3557e0; }
+.s-rng .tr::after { content: ""; position: absolute; inset: -11px 0 auto; height: 24px; cursor: pointer; }
+.s-rng input { position: absolute; left: 0; top: -11px; width: 100%; height: 24px; margin: 0; background: none; pointer-events: none; -webkit-appearance: none; appearance: none; }
+.s-rng input::-webkit-slider-runnable-track { height: 24px; background: none; }
+.s-rng input::-moz-range-track { background: none; }
+.s-rng input::-webkit-slider-thumb { -webkit-appearance: none; width: 24px; height: 24px; border-radius: 50%; border: 2px solid #3557e0; background: #fff; pointer-events: auto; cursor: grab; }
+.s-rng input::-moz-range-thumb { width: 20px; height: 20px; border-radius: 50%; border: 2px solid #3557e0; background: #fff; pointer-events: auto; cursor: grab; }
+.s-rng input:focus-visible { outline: none; }
+.s-rng input:focus-visible::-webkit-slider-thumb { outline: 3px solid #1f2430; outline-offset: 2px; }
+.s-rng input:focus-visible::-moz-range-thumb { outline: 3px solid #1f2430; outline-offset: 2px; }
+.s-rng .ends { padding-inline: 4px; display: flex; justify-content: space-between; color: #5b6475; font-size: 12px; }
+.s-rng .n { margin: 14px 0 0; font-weight: 600; }
+
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}}
+`;
+
+// The script of the pattern, the same as on its page. Here, "document" is only this copy.
+function start(document) {
+document.querySelectorAll('.s-rng:not([data-started])').forEach(demo => {
+  demo.dataset.started = '';
+  const $ = (s, r = demo) => r.querySelector(s), $$ = (s, r = demo) => [...r.querySelectorAll(s)];
+
+  // range slider: two real range inputs on one line; a handle cannot pass the other one
+  (() => { const s = demo; const [a, z] = $$('input', s), bars = $('.bars', s), H = [2, 4, 7, 11, 15, 18, 16, 13, 10, 8, 7, 5, 4, 3, 3, 2, 2, 1, 1, 1], M = 10000, money = n => '₹' + n.toLocaleString('en-IN');
+    bars.innerHTML = H.map(h => `<i style="height:${h * 5}%"></i>`).join('');
+    const draw = () => { const lo = +a.value, hi = +z.value; $('output', s).textContent = money(lo) + ' to ' + money(hi); a.setAttribute('aria-valuetext', money(lo)); z.setAttribute('aria-valuetext', money(hi));
+      const f = $('.tr>i', s); f.style.left = `calc(12px + (100% - 24px) * ${lo / M})`; f.style.right = `calc(12px + (100% - 24px) * ${1 - hi / M})`; let n = 0; [...bars.children].forEach((b, i) => { const on = i * 500 >= lo && i * 500 < hi; b.classList.toggle('on', on); if (on) n += H[i]; }); $('.n', s).textContent = n + ' stays'; a.style.zIndex = lo > M / 2 ? 2 : 1; z.style.zIndex = lo > M / 2 ? 1 : 2; };
+    a.addEventListener('input', () => { a.value = Math.min(+a.value, +z.value - 500); draw(); }); z.addEventListener('input', () => { z.value = Math.max(+z.value, +a.value + 500); draw(); }); draw();
+    /* a press on the line moves the handle that is nearer, so nobody has to drag (WCAG 2.5.7) */
+    const tr = $('.tr', s); let onLine = false; tr.addEventListener('pointerdown', e => { onLine = e.target === tr; });
+    tr.addEventListener('click', e => { if (!onLine) return; onLine = false; const b = tr.getBoundingClientRect(), v = Math.round((e.clientX - b.left - 12) / (b.width - 24) * M / 500) * 500, i = Math.abs(v - a.value) < Math.abs(v - z.value) || v < +a.value ? a : z;
+      i.focus(); i.value = v; i.dispatchEvent(new Event('input', { bubbles: true })); });
+  })();
+});
+}
+
+// What the script gets. All of it stops when "signal" stops.
+function own(root, signal) {
+  return [
+    {
+      querySelectorAll: s => root.querySelectorAll(s)
+    }
+  ];
+}
+
+class KuiRangeslider extends (globalThis.HTMLElement || class {}) {
+  #life = null;
+  connectedCallback() {
+    if (this.#life) return;   // it was only moved
+    const root = this.shadowRoot || this.attachShadow({ mode: 'open' }), { signal } = this.#life = new AbortController();
+    root.innerHTML = '<style>' + css + '</style>' + html;
+    start(...own(root, signal));
+  }
+  disconnectedCallback() {
+    queueMicrotask(() => { if (!this.isConnected && this.#life) { this.#life.abort(); this.#life = null; } });
+  }
+}
+if (globalThis.customElements && !customElements.get('kui-rangeslider')) customElements.define('kui-rangeslider', KuiRangeslider);
+}
+</script>
+<script>
+// Radio buttons, from kindofui: https://kindofui.vercel.app/patterns/radio
+// SPDX-License-Identifier: MIT-0
+// Use it as <kui-radio></kui-radio>. To change the text or the look, edit "html" and "css" below, then reload the page.
+{
+const html = `
+<div class="stage s-rad">
+    <form novalidate="">
+      <fieldset aria-describedby="rd-e"><legend>When should we bring your sofa?</legend>
+        <p class="er" id="rd-e" role="alert"></p>
+        <div class="op">
+          <label><input type="radio" name="rd-day" disabled=""><span>Today<small>All vans have left</small></span></label>
+          <label><input type="radio" name="rd-day" value="tomorrow, 9 AM to noon"><span>Tomorrow<small>9 AM to noon</small></span><em>₹349</em></label>
+          <label><input type="radio" name="rd-day" value="on Saturday"><span>Saturday<small>Any time. We call you first.</small></span><em>Free</em></label>
+          <label><input type="radio" name="rd-day" value="later"><span>I do not know yet</span></label>
+        </div>
+      </fieldset>
+      <button>Continue</button><span class="st" role="status"></span>
+    </form>
+  </div>
+`;
+
+const css = `
+:host { display: block; }
+:host([hidden]) { display: none; }
+:host { --body: "Figtree",system-ui,sans-serif; }
+/* fonts used (all on Google Fonts): Figtree */
+/* the tag styles of your page do not change this demo */
+.s-rad :where(button, input, label, fieldset, legend, form, p, em, small) { all: revert; }
+/* base styles the site gives every demo (scoped to this demo) */
+.s-rad, .s-rad *, .s-rad *::before, .s-rad *::after { box-sizing: border-box; }
+.s-rad { position: relative; height: 290px; border-bottom: 1px solid transparent; overflow: hidden auto; overflow-wrap: break-word; font: 15px/1.55 system-ui, sans-serif; color: #1f2430; color-scheme: light; }
+.s-rad button { font: inherit; cursor: pointer; }
+.s-rad { background: #f3f1f0; color: #262120; padding: 12px 16px 10px; font-size: 13px; }
+.s-rad fieldset { border: 0; margin: 0 0 10px; padding: 0; min-width: 0; }
+.s-rad legend { padding: 0; font-weight: 700; font-size: 15px; }
+.s-rad .er { margin: 2px 0 0; color: #ad2419; font-size: 12px; font-weight: 600; line-height: 1.5em; }
+.s-rad .er:empty { display: none; }
+.s-rad .op { margin-top: 8px; background: #fff; border: 1px solid #cbc5c2; border-radius: 8px; overflow: hidden; }
+.s-rad label { display: flex; align-items: center; gap: 10px; min-height: 38px; padding: 5px 12px; border-top: 1px solid #e5e0de; line-height: 1.3077em; cursor: pointer; }
+.s-rad label:first-child { border-top: 0; }
+.s-rad label span { flex: 1; min-width: 0; font-weight: 600; }
+.s-rad small { display: block; font-weight: 400; font-size: 12px; line-height: 1.25em; color: #645b58; }
+.s-rad em { font-style: normal; font-variant-numeric: tabular-nums; }
+.s-rad input { -webkit-appearance: none; appearance: none; flex: none; width: 18px; height: 18px; margin: 0; border: 2px solid #766c68; border-radius: 50%; background: #fff; cursor: inherit; }
+.s-rad input:checked { border: 6px solid #8a3b12; }
+.s-rad label:has(:checked) { background: #faf0e9; }
+.s-rad label:has(:disabled) { color: #645b58; cursor: default; }
+.s-rad input:disabled { border-color: #c4bdba; background: #efecea; }
+.s-rad .bad .op { border-color: #ad2419; }
+.s-rad button { min-height: 34px; padding: 5px 16px; border: 0; border-radius: 7px; background: #8a3b12; color: #fff; font: 600 13px/1.53847em var(--body); }
+.s-rad .st { margin-left: 12px; font-size: 12px; }
+@media (hover:hover) {
+  .s-rad button:hover { background: #6c2c0b; }
+  .s-rad label:hover input:enabled { border-color: #8a3b12; }
+}
+
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}}
+`;
+
+// The script of the pattern, the same as on its page. Here, "document" is only this copy.
+function start(document) {
+document.querySelectorAll('.s-rad:not([data-started])').forEach(demo => {
+  // An id can be on a page only one time. The second copy gets "-copy2" after each id, the third "-copy3".
+  let copy = 1; while (document.querySelector(`.s-rad[data-started="${copy}"]`)) copy++;
+  demo.dataset.started = copy;
+  const end = copy > 1 ? '-copy' + copy : '';
+  const own = id => id.endsWith(end) ? id : id + end;
+  demo.querySelectorAll('[id], [aria-describedby]').forEach(el => {
+    for (const name of ['id', 'aria-describedby']) if (el.hasAttribute(name)) el.setAttribute(name, el.getAttribute(name).split(' ').map(own).join(' '));
+  });
+  const $ = (s, r = demo) => r.querySelector(s.replace(/#[\w-]+/g, own)), $$ = (s, r = demo) => [...r.querySelectorAll(s.replace(/#[\w-]+/g, own))];
+
+  // radio buttons: nothing is chosen in advance; Continue with no choice says what to do
+  (() => { const s = demo; const r = $$('input:not(:disabled)', s), fs = $('fieldset', s), er = $('.er', s), st = $('.st', s);
+    r.forEach(x => x.addEventListener('change', () => { er.textContent = st.textContent = ''; fs.classList.remove('bad'); }));
+    $('form', s).addEventListener('submit', e => { e.preventDefault(); const on = r.find(x => x.checked); if (!on) { er.textContent = 'Select a day.'; fs.classList.add('bad'); return r[0].focus(); } st.textContent = on.value === 'later' ? 'We will ask you again by email.' : `We will come ${on.value}.`; });
+  })();
+});
+}
+
+// What the script gets. All of it stops when "signal" stops.
+function own(root, signal) {
+  return [
+    {
+      querySelector: s => root.querySelector(s),
+      querySelectorAll: s => root.querySelectorAll(s)
+    }
+  ];
+}
+
+class KuiRadio extends (globalThis.HTMLElement || class {}) {
+  #life = null;
+  connectedCallback() {
+    if (this.#life) return;   // it was only moved
+    const root = this.shadowRoot || this.attachShadow({ mode: 'open' }), { signal } = this.#life = new AbortController();
+    root.innerHTML = '<style>' + css + '</style>' + html;
+    start(...own(root, signal));
+  }
+  disconnectedCallback() {
+    queueMicrotask(() => { if (!this.isConnected && this.#life) { this.#life.abort(); this.#life = null; } });
+  }
+}
+if (globalThis.customElements && !customElements.get('kui-radio')) customElements.define('kui-radio', KuiRadio);
+}
+</script>
+</body>
+</html>

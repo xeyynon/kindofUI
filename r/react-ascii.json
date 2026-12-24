@@ -1,0 +1,25 @@
+{
+ "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+ "name": "react-ascii",
+ "type": "registry:item",
+ "title": "ASCII / dithering for React",
+ "description": "Pictures made of text characters and dot patterns, monospaced type and terminal colors. Dithering fakes shades with patterns of dots.",
+ "categories": [
+  "styles"
+ ],
+ "files": [
+  {
+   "path": "react/ascii.tsx",
+   "type": "registry:file",
+   "target": "~/src/kindofui/react/ascii.tsx",
+   "content": "// ASCII / dithering, from kindofui: https://kindofui.vercel.app/patterns/ascii\n// SPDX-License-Identifier: MIT-0\n'use client';\nimport type { ComponentProps } from 'react';\nimport './ascii.css';\n\nexport type AsciiProgressProps = Omit<ComponentProps<'div'>, 'children'> & {\n  label: string;\n  /** From 0 to 100. */\n  value: number;\n  /** How many signs the bar has. */\n  length?: number;\n};\n\n/** A progress bar from letters: LOADING [######----] 62% */\nexport function AsciiProgress({ label, value, length = 10, className = '', ...rest }: AsciiProgressProps) {\n  const now = Math.max(0, Math.min(100, Math.round(value))), full = Math.round(now / 100 * length);\n\n  return (\n    <div {...rest} role=\"progressbar\" aria-label={label} aria-valuenow={now} aria-valuemin={0} aria-valuemax={100} className={`kui-ascii bar3 ${className}`.trim()}>\n      {label} [{'#'.repeat(full)}{'-'.repeat(length - full)}] {now}%\n    </div>\n  );\n}\n\nexport type AsciiArtProps = Omit<ComponentProps<'pre'>, 'children'> & {\n  /** What the picture shows. A screen reader says this and not the signs. */\n  label: string;\n  children: string;\n};\n\nexport function AsciiArt({ label, children, className = '', ...rest }: AsciiArtProps) {\n  return <pre {...rest} role=\"img\" aria-label={label} className={`kui-ascii ${className}`.trim()}>{children}</pre>;\n}\n"
+  },
+  {
+   "path": "react/ascii.css",
+   "type": "registry:file",
+   "target": "~/src/kindofui/react/ascii.css",
+   "content": "/* ASCII / dithering, from kindofui: https://kindofui.vercel.app/patterns/ascii\n   SPDX-License-Identifier: MIT-0 */\n.kui-ascii { --mono: \"JetBrains Mono\",ui-monospace,monospace; position: relative; overflow-wrap: break-word; color-scheme: light; background: #0b0b0b; color: #d4d4d4; font: 11px/1.15 var(--mono); padding: 16px; display: block; }\n/* fonts used (all on Google Fonts): JetBrains Mono */\n.kui-ascii, .kui-ascii *, .kui-ascii *::before, .kui-ascii *::after { box-sizing: border-box; }\npre.kui-ascii { margin: 0; color: #9cff8f; overflow: auto; padding: 16px; font: 11px/1.15 var(--mono); }\n.kui-ascii.bar3 { grid-column: 1/-1; color: #9cff8f; padding: 8px 16px; white-space: pre-wrap; }\n"
+  }
+ ],
+ "docs": "React 19 and TypeScript. Import from ./kindofui/react/ascii. Help: https://kindofui.vercel.app/patterns/ascii"
+}

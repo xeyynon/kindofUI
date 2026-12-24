@@ -1,0 +1,25 @@
+{
+ "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+ "name": "react-goalgradient",
+ "type": "registry:item",
+ "title": "Goal-gradient effect for React",
+ "description": "People try harder as they come closer to a reward. A head start can make the goal feel closer.",
+ "categories": [
+  "laws"
+ ],
+ "files": [
+  {
+   "path": "react/goalgradient.tsx",
+   "type": "registry:file",
+   "target": "~/src/kindofui/react/goalgradient.tsx",
+   "content": "// Goal-gradient effect, from kindofui: https://kindofui.vercel.app/patterns/goalgradient\n// SPDX-License-Identifier: MIT-0\n'use client';\nimport type { ComponentProps, ReactNode } from 'react';\nimport './goalgradient.css';\n\nexport type StampCardProps = Omit<ComponentProps<'div'>, 'title' | 'children'> & {\n  title: ReactNode;\n  /** How many places the card has. */\n  total: number;\n  /** How many of them have a stamp. A new card can start with some, when they are a real gift. */\n  stamps: number;\n  countLabel?: (stamps: number, total: number) => string;\n};\n\n/** A loyalty card. The filled places show how near the goal is. */\nexport function StampCard({ title, total, stamps, countLabel = (n, of) => `${n} of ${of}`, className = '', ...rest }: StampCardProps) {\n  return (\n    <div {...rest} className={`kui-goalgradient ${className}`.trim()}>\n      <b>{title}</b>\n      <span className=\"dots\" aria-hidden=\"true\">{Array.from({ length: total }, (_, i) => <i key={i} className={i < stamps ? 'on' : undefined} />)}</span>\n      <span className=\"lf\" role=\"status\">{countLabel(stamps, total)}</span>\n    </div>\n  );\n}\n"
+  },
+  {
+   "path": "react/goalgradient.css",
+   "type": "registry:file",
+   "target": "~/src/kindofui/react/goalgradient.css",
+   "content": "/* Goal-gradient effect, from kindofui: https://kindofui.vercel.app/patterns/goalgradient\n   SPDX-License-Identifier: MIT-0 */\n.kui-goalgradient { --body: \"Figtree\",system-ui,sans-serif; position: relative; overflow-wrap: break-word; color-scheme: light; background: #fff; color: #1f2430; display: grid; grid-template-columns: minmax(0,1fr); align-content: start; max-width: 172px; border: 1px solid #868e9c; border-radius: 8px; padding: 10px; font: 12px/1.3 var(--body); gap: 8px; }\n/* fonts used (all on Google Fonts): Figtree */\n.kui-goalgradient, .kui-goalgradient *, .kui-goalgradient *::before, .kui-goalgradient *::after { box-sizing: border-box; }\n.kui-goalgradient button { font: inherit; cursor: pointer; }\n.kui-goalgradient p { margin: 0; }\n.kui-goalgradient .dots { display: grid; grid-template-columns: repeat(4,minmax(0,18px)); gap: 5px; align-content: start; }\n.kui-goalgradient .dots i { aspect-ratio: 1; border-radius: 50%; border: 1px solid #868e9c; }\n.kui-goalgradient .dots i.on { background: #6b4423; border-color: #6b4423; }\n.kui-goalgradient .lf { color: #475063; font-variant-numeric: tabular-nums; }\n"
+  }
+ ],
+ "docs": "React 19 and TypeScript. Import from ./kindofui/react/goalgradient. Help: https://kindofui.vercel.app/patterns/goalgradient"
+}

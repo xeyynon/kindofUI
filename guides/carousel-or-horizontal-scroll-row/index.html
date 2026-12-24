@@ -1,0 +1,344 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script>try{var kt=localStorage.getItem("kui-theme");if(kt==="light"||kt==="dark")document.documentElement.setAttribute("data-theme",kt)}catch(e){}</script>
+<script>window.va=window.va||function(){(window.vaq=window.vaq||[]).push(arguments)};</script>
+<script defer src="/_vercel/insights/script.js"></script>
+<script>addEventListener("load",function(){try{navigator.serviceWorker.register("/sw.js").catch(function(){})}catch(e){}})</script>
+<title>Carousel or horizontal scroll row? When to use each, with live demos | kindofui</title>
+<meta name="description" content="Use a carousel to show one large item at a time, and a scroll row to let people look through many small ones.">
+<link rel="canonical" href="https://kindofui.vercel.app/guides/carousel-or-horizontal-scroll-row">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="kindofui">
+<meta property="og:title" content="Carousel or horizontal scroll row? When to use each, with live demos | kindofui">
+<meta property="og:description" content="Use a carousel to show one large item at a time, and a scroll row to let people look through many small ones.">
+<meta property="og:url" content="https://kindofui.vercel.app/guides/carousel-or-horizontal-scroll-row">
+<meta property="og:image" content="https://kindofui.vercel.app/docs/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" type="image/png" href="/patterns/icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&amp;family=Figtree:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@400;600&amp;display=swap">
+<style>
+:root{--k-bg:#eceff3;--k-surface:#fff;--k-fg:#151821;--k-muted:#596273;--k-line:#d5dae2;--k-field:#6f7888;--k-accent:#3557e0}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--k-bg:#0e1015;--k-surface:#171a21;--k-fg:#e7e9ee;--k-muted:#9aa3b2;--k-line:#2a2f3a;--k-field:#68717f;--k-accent:#8aa2ff;color-scheme:dark}}
+:root[data-theme="dark"]{--k-bg:#0e1015;--k-surface:#171a21;--k-fg:#e7e9ee;--k-muted:#9aa3b2;--k-line:#2a2f3a;--k-field:#68717f;--k-accent:#8aa2ff;color-scheme:dark}
+body{margin:0;background:var(--k-bg);color:var(--k-fg);font:400 16px/1.6 Figtree,system-ui,sans-serif}
+.k-page{max-width:760px;margin:0 auto;padding:0 max(16px,env(safe-area-inset-right,0px)) 64px max(16px,env(safe-area-inset-left,0px))}
+.k-page.k-wide{max-width:1240px}
+.k-top{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:4px 20px;min-height:68px;border-bottom:1px solid var(--k-line);margin-bottom:32px}
+.k-brand{font:700 25px/1.2 "Bricolage Grotesque",system-ui,sans-serif;color:var(--k-fg);text-decoration:none}
+.k-top nav{display:flex;gap:20px}
+.k-top a,.k-links a{display:inline-flex;align-items:center;min-height:44px}
+.k-page a{color:var(--k-fg);text-underline-offset:3px}
+.k-top nav a{font-size:14px;font-weight:500;text-decoration:none}
+.k-page a:hover{text-decoration:underline}
+.k-page a:focus-visible,.k-btn:focus-visible,.k-code pre:focus-visible,.k-add pre:focus-visible{outline:2px solid var(--k-accent);outline-offset:2px}
+.k-sec{margin:0 0 4px;font-size:14px;color:var(--k-muted)}
+.k-page h1{margin:0 0 12px;font:700 39px/1.12 "Bricolage Grotesque",system-ui,sans-serif;letter-spacing:-.02em;overflow-wrap:anywhere}
+.k-page h2.k-h{margin:40px 0 12px;font:700 25px/1.15 "Bricolage Grotesque",system-ui,sans-serif;letter-spacing:-.01em}
+.k-lead{margin:0 0 24px;font-size:20px;line-height:1.5}
+.k-demo{border:1px solid var(--k-line);border-radius:14px;overflow:hidden;background:var(--k-surface)}
+.k-facts{margin:24px 0 0}
+.k-facts div{padding:12px 0;border-bottom:1px solid var(--k-line)}
+.k-facts dt{font-weight:600}
+.k-facts dd{margin:0;color:var(--k-muted);overflow-wrap:anywhere}
+.k-facts ul{margin:0;padding:0 0 0 20px}
+.k-facts li{margin:2px 0}
+.k-sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.k-code,.k-add{margin:0 0 20px}
+.k-ch{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:8px}
+.k-ch h3{margin:0;font:600 16px/1.4 Figtree,system-ui,sans-serif}
+.k-code pre,.k-add pre{margin:0;max-height:360px;overflow:auto;padding:14px;border:1px solid var(--k-line);border-radius:10px;background:var(--k-surface);color:var(--k-fg);font:13px/1.55 "JetBrains Mono",ui-monospace,monospace;tab-size:2}
+.k-code pre.k-wrap{white-space:pre-wrap;overflow-wrap:anywhere}
+.k-more summary{display:list-item;padding:10px 0;font-weight:600;cursor:pointer}
+.k-more p{margin:0 0 12px;color:var(--k-muted)}
+.k-btn{min-height:36px;padding:0 12px;border:1px solid var(--k-line);border-radius:10px;background:var(--k-surface);color:var(--k-fg);font:500 14px/1.2 Figtree,system-ui,sans-serif;cursor:pointer}
+.k-btn:hover{border-color:var(--k-field)}
+.k-pick{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin:0 0 20px;padding:0;border:0;min-width:0}
+.k-pick[hidden],[data-k-fw][hidden]{display:none}
+.k-pick legend{float:left;margin-right:4px;padding:0;color:var(--k-muted)}
+.k-pick label{position:relative}
+.k-pick input{position:absolute;opacity:0;width:1px;height:1px}
+.k-pick span{display:inline-flex;align-items:center;min-height:36px;padding:0 14px;border:1px solid var(--k-line);border-radius:10px;background:var(--k-surface);font:500 14px/1.2 Figtree,system-ui,sans-serif;cursor:pointer}
+.k-pick input:checked+span{background:var(--k-fg);border-color:var(--k-fg);color:var(--k-bg)}
+.k-pick input:focus-visible+span{outline:2px solid var(--k-accent);outline-offset:2px}
+[data-k-fw]>p{margin:0 0 20px}
+[data-k-fw]>p code{font:14px/1.5 "JetBrains Mono",ui-monospace,monospace;overflow-wrap:anywhere}
+.k-shot{margin:6px 0 4px}
+.k-shot>a{display:block;width:fit-content;max-width:100%}
+.k-shot>a[hidden]{display:none}
+.k-shot img{display:block;max-width:100%;height:auto;border:1px solid var(--k-line);border-radius:8px;box-sizing:border-box}
+.k-shot figcaption{margin-top:10px}
+.k-shot figcaption p{margin:0 0 4px}
+.k-shot .k-small{font-size:14px}
+.k-shot b{font-weight:600;color:var(--k-fg)}
+.k-links{list-style:none;margin:0;padding:0}
+.k-links li{border-bottom:1px solid var(--k-line);padding:4px 0 10px}
+.k-links span{display:block;font-size:14px;color:var(--k-muted)}
+.k-wide .k-links{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,340px),1fr));gap:0 32px}
+.k-keys dl{margin:0}
+.k-keys dl>div{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2fr);gap:0 20px;padding:8px 0;border-bottom:1px solid var(--k-line)}
+.k-keys dd{margin:0;color:var(--k-muted)}
+.k-keys h3{margin:20px 0 4px;font:600 16px/1.4 Figtree,system-ui,sans-serif}
+.k-keys kbd{display:inline-block;padding:0 7px;border:1px solid var(--k-line);border-radius:6px;background:var(--k-surface);font:500 14px/1.6 Figtree,system-ui,sans-serif;white-space:nowrap}
+.k-keys p{margin:12px 0 0;font-size:14px;color:var(--k-muted)}
+.k-foot{margin-top:48px;font-size:14px;color:var(--k-muted)}
+@media (max-width:640px){.k-page h1{font-size:31px}.k-lead{font-size:16px}}
+@media (max-width:430px){.k-keys dl>div{grid-template-columns:minmax(0,1fr)}}
+@media (pointer:coarse){.k-btn,.k-pick span{min-height:44px}}
+@media (forced-colors:active){.k-pick input:checked+span{forced-color-adjust:none;background:Highlight;color:HighlightText}}
+@media (prefers-reduced-motion:reduce){.k-demo *,.k-demo *::before,.k-demo *::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}}
+</style>
+<style>
+.k-two{display:grid;grid-template-columns:minmax(0,1fr);gap:0 32px}
+.k-two:first-of-type h2.k-h{margin-top:24px}
+.k-to{margin:0}
+.k-to a{display:inline-flex;align-items:center;min-height:44px;font-size:14px}
+.k-page ul.k-when{margin:0;padding:0 0 0 20px}
+.k-when li{margin:4px 0}
+.k-only,.k-cost{margin:0;font-size:14px;color:var(--k-muted)}
+.k-cost{margin-top:12px;font-size:inherit;color:inherit}
+.k-vs{width:100%;border-collapse:collapse;table-layout:fixed;text-align:left}
+.k-vs th,.k-vs td{padding:12px 16px 12px 0;border-bottom:1px solid var(--k-line);vertical-align:top;font-weight:400;overflow-wrap:break-word}
+.k-vs thead th,.k-vs tbody th{font-weight:600}
+.k-vs th:first-child{width:28%}
+.k-src p{margin:0 0 12px;color:var(--k-muted);overflow-wrap:anywhere}
+@media (min-width:900px){.k-two{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:640px){.k-vs{font-size:14px}.k-vs th,.k-vs td{padding-right:10px;hyphens:auto}.k-vs th:first-child{width:27%}}
+</style>
+</head>
+<body>
+<div class="k-page k-wide">
+<header class="k-top"><a class="k-brand" href="/">kindofui</a><nav aria-label="Site"><a href="/patterns/">All patterns</a><a href="/guides/">Guides</a><a href="https://github.com/xeyynon/kindofUI">GitHub</a></nav></header>
+<main>
+<p class="k-sec"><a href="/guides/">Guides</a>, layouts</p>
+<h1>Carousel or horizontal scroll row?</h1>
+<p class="k-lead">Use a carousel to show one large item at a time, and a scroll row to let people look through many small ones.</p>
+<div class="k-two">
+<section aria-labelledby="k-a">
+<h2 class="k-h" id="k-a">Carousel</h2>
+<div class="k-demo" role="group" aria-label="Live demo: Carousel / slider"><kui-carousel></kui-carousel></div>
+<p class="k-to"><a href="/patterns/carousel">Code and full advice: Carousel / slider</a></p>
+</section>
+<section aria-labelledby="k-b">
+<h2 class="k-h" id="k-b">Horizontal scroll row</h2>
+<div class="k-demo" role="group" aria-label="Live demo: Horizontal scroll rows (shelves)"><kui-shelf></kui-shelf></div>
+<p class="k-to"><a href="/patterns/shelf">Code and full advice: Horizontal scroll rows (shelves)</a></p>
+</section>
+</div>
+<noscript><p>The two demos need JavaScript.</p></noscript>
+<h2 class="k-h" id="k-diff">The differences that decide</h2>
+<table class="k-vs" aria-labelledby="k-diff">
+<thead><tr><th scope="col">Question</th><th scope="col">Carousel</th><th scope="col">Horizontal scroll row</th></tr></thead>
+<tbody>
+<tr><th scope="row">Items in view</th><td>One</td><td>Several, and a part of the next one</td></tr>
+<tr><th scope="row">How people see that there is more</th><td>Dots and arrows</td><td>The last item is cut off at the edge</td></tr>
+<tr><th scope="row">How people move</th><td>One item for each click</td><td>As far as they want</td></tr>
+<tr><th scope="row">Number of items</th><td>A few</td><td>Many, in several rows</td></tr>
+</tbody>
+</table>
+<div class="k-two">
+<section aria-labelledby="k-u0">
+<h2 class="k-h" id="k-u0">Use a carousel when</h2>
+<ul class="k-when">
+<li>Each picture needs the full width.</li>
+<li>The items have an order, such as the views of a product.</li>
+<li>There are only a few items.</li>
+</ul>
+</section>
+<section aria-labelledby="k-u1">
+<h2 class="k-h" id="k-u1">Use a horizontal scroll row when</h2>
+<ul class="k-when">
+<li>The page has several categories, one row for each.</li>
+<li>People look around and have no fixed goal.</li>
+<li>Most people use a touch screen.</li>
+</ul>
+</section>
+</div>
+<h2 class="k-h">When neither fits</h2>
+<ul class="k-when">
+<li>People must see all the items: <a href="/patterns/cards">Card layout</a></li>
+<li>People know what they want: <a href="/patterns/searchfirst">Search-first navigation</a></li>
+</ul>
+<section class="k-src" aria-labelledby="k-src">
+<h2 class="k-h" id="k-src">Sources</h2>
+<p>The advice on this page is our opinion. Each of these sources names the line that it backs:</p>
+<p>Study, <a href="https://www.nngroup.com/articles/horizontal-scrolling/#:~:text=Our%20research%20found%20that%20even%20strong%20cues%20such%20as%20arrows%20frequently%20remain%20unnoticed">Nielsen Norman Group, Beware Horizontal Scrolling and Mimicking Swipe on Desktop</a>: “Our research found that even strong cues such as arrows frequently remain unnoticed.” It backs this warning: “that people on a computer must not miss”. The page is from 2014. It says that people are comfortable with a sideways swipe on phones. Quote found on 24 Dec 2026.</p>
+<p>Expert advice, <a href="https://www.nngroup.com/articles/designing-effective-carousels/#:~:text=some%20people%20will%20only%20see%20the%20first%20frame%20or%20none%20at%20all">Nielsen Norman Group, Carousel Usability: Designing an Effective UI for Websites with Content Overload</a>: “some people will only see the first frame or none at all”. It backs this warning: “some people never see every slide”. Quote found on 24 Dec 2026.</p>
+</section>
+<h2 class="k-h">More comparisons</h2>
+<ul class="k-links">
+<li><a href="/guides/carousel-or-grid-of-cards">Carousel or grid of cards?</a><span>Use a grid when people must see all the items, and a carousel only for a few pictures that people can miss without a loss.</span></li>
+<li><a href="/guides/masonry-or-card-grid">Masonry or card grid?</a><span>Use masonry for pictures of different heights in no order, and a card grid when people read across the rows.</span></li>
+<li><a href="/guides/bento-grid-or-card-grid">Bento grid or card grid?</a><span>Use a bento grid to show the different sides of one product, and a card grid to list many items of one kind.</span></li>
+</ul>
+</main>
+<footer class="k-foot"><a href="/guides/">All guides</a></footer>
+</div>
+<script>
+// Carousel / slider, from kindofui: https://kindofui.vercel.app/patterns/carousel
+// SPDX-License-Identifier: MIT-0
+// Use it as <kui-carousel></kui-carousel>. To change the text or the look, edit "html" and "css" below, then reload the page.
+{
+const html = `
+<div class="stage s-car" role="region" aria-roledescription="carousel" aria-label="Offers">
+    <div class="tr" id="car-tr" tabindex="0" role="group" aria-label="Slides"><div class="sl" role="group" aria-roledescription="slide" aria-label="1 of 4" style="background:linear-gradient(135deg,#f6d365,#fda085)"><b>Summer sale</b><span>Up to 40% off sandals</span></div><div class="sl" role="group" aria-roledescription="slide" aria-label="2 of 4" style="background:linear-gradient(135deg,#43cea2,#185a9d)"><b>New: Trail series</b><span>Built for monsoon hikes</span></div><div class="sl" role="group" aria-roledescription="slide" aria-label="3 of 4" style="background:linear-gradient(135deg,#a18cd1,#7b4397)"><b>Members get more</b><span>Free delivery, always</span></div><div class="sl" role="group" aria-roledescription="slide" aria-label="4 of 4" style="background:linear-gradient(135deg,#30cfd0,#330867)"><b>Gift cards</b><span>From ₹500</span></div></div>
+    <button class="ar l" id="car-p" aria-label="Previous slide">‹</button><button class="ar r" id="car-n" aria-label="Next slide">›</button>
+    <div class="dots" id="car-d"></div>
+  </div>
+`;
+
+const css = `
+:host { display: block; }
+:host([hidden]) { display: none; }
+:host { --display: "Bricolage Grotesque",system-ui,sans-serif; }
+/* fonts used (all on Google Fonts): Bricolage Grotesque */
+/* the tag styles of your page do not change this demo */
+.s-car :where(button, b) { all: revert; }
+/* base styles the site gives every demo (scoped to this demo) */
+.s-car, .s-car *, .s-car *::before, .s-car *::after { box-sizing: border-box; }
+.s-car { position: relative; height: 290px; border-bottom: 1px solid transparent; overflow: hidden auto; overflow-wrap: break-word; font: 15px/1.55 system-ui, sans-serif; color: #1f2430; color-scheme: light; }
+.s-car button { font: inherit; cursor: pointer; }
+.s-car { background: #fff; padding: 14px; display: grid; grid-template-rows: 1fr auto; gap: 10px; color: #1f2430; }
+.s-car .tr { display: flex; gap: 10px; overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none; border-radius: 12px; }
+.s-car .tr::-webkit-scrollbar { display: none; }
+.s-car .sl { flex: 0 0 100%; scroll-snap-align: center; border-radius: 12px; padding: 18px; display: flex; flex-direction: column; justify-content: flex-end; color: #fff; text-shadow: 0 1px 4px rgba(0,0,0,.25); }
+.s-car .sl b { font: 800 22px var(--display); }
+.s-car .ar { position: absolute; top: calc(50% - 28px); width: 32px; height: 32px; border-radius: 50%; border: 0; background: rgba(255,255,255,.92); box-shadow: 0 2px 6px rgba(0,0,0,.2); font-size: 18px; line-height: 1; color: #1f2430; }
+.s-car .ar.l { left: 22px; }
+.s-car .ar.r { right: 22px; }
+.s-car .dots { display: flex; gap: 16px; justify-content: center; }
+.s-car .dots button { width: 8px; height: 8px; border-radius: 4px; border: 0; background: #d1d5db; padding: 0; transition: width .2s; }
+.s-car .dots button.on { width: 22px; background: #3557e0; }
+
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}}
+`;
+
+// The script of the pattern, the same as on its page. Here, "document" is only this copy.
+function start(document) {
+document.querySelectorAll('.s-car:not([data-started])').forEach(demo => {
+  // An id can be on a page only one time. The second copy gets "-copy2" after each id, the third "-copy3".
+  let copy = 1; while (document.querySelector(`.s-car[data-started="${copy}"]`)) copy++;
+  demo.dataset.started = copy;
+  const end = copy > 1 ? '-copy' + copy : '';
+  const own = id => id.endsWith(end) ? id : id + end;
+  demo.querySelectorAll('[id]').forEach(el => { el.id = own(el.id); });
+  const $ = (s, r = demo) => r.querySelector(s.replace(/#[\w-]+/g, own)), $$ = (s, r = demo) => [...r.querySelectorAll(s.replace(/#[\w-]+/g, own))];
+
+  const on = (sel, ev, fn) => { const el = $(sel); if (el) el.addEventListener(ev, fn); return el; };
+
+  // carousel
+  (() => { const tr = $('#car-tr'), d = $('#car-d'); if (!tr) return; const n = tr.children.length;
+    d.innerHTML = Array.from({ length: n }, (_, i) => `<button aria-label="Slide ${i + 1}"></button>`).join(''); const dots = [...d.children];
+    const cur = () => Math.round(tr.scrollLeft / (tr.clientWidth + 10));
+    const go = i => tr.scrollTo({ left: Math.max(0, Math.min(n - 1, i)) * (tr.clientWidth + 10), behavior: 'smooth' });
+    const upd = () => { const i = cur(); dots.forEach((b, j) => { b.classList.toggle('on', i === j); if (i === j) b.setAttribute('aria-current', 'true'); else b.removeAttribute('aria-current'); }); };
+    tr.addEventListener('scroll', upd, { passive: true }); dots.forEach((b, i) => b.addEventListener('click', () => go(i)));
+    on('#car-p', 'click', () => go(cur() - 1)); on('#car-n', 'click', () => go(cur() + 1)); upd();
+  })();
+});
+}
+
+// What the script gets. All of it stops when "signal" stops.
+function own(root, signal) {
+  return [
+    {
+      querySelector: s => root.querySelector(s),
+      querySelectorAll: s => root.querySelectorAll(s)
+    }
+  ];
+}
+
+class KuiCarousel extends (globalThis.HTMLElement || class {}) {
+  #life = null;
+  connectedCallback() {
+    if (this.#life) return;   // it was only moved
+    const root = this.shadowRoot || this.attachShadow({ mode: 'open' }), { signal } = this.#life = new AbortController();
+    root.innerHTML = '<style>' + css + '</style>' + html;
+    start(...own(root, signal));
+  }
+  disconnectedCallback() {
+    queueMicrotask(() => { if (!this.isConnected && this.#life) { this.#life.abort(); this.#life = null; } });
+  }
+}
+if (globalThis.customElements && !customElements.get('kui-carousel')) customElements.define('kui-carousel', KuiCarousel);
+}
+</script>
+<script>
+// Horizontal scroll rows (shelves), from kindofui: https://kindofui.vercel.app/patterns/shelf
+// SPDX-License-Identifier: MIT-0
+// Use it as <kui-shelf></kui-shelf>. To change the text or the look, edit "html" and "css" below, then reload the page.
+{
+const html = `
+<div class="stage s-shelf">
+    <div><div class="rh"><b>Continue watching</b><span>See all</span></div><div class="tk" role="group" aria-label="Continue watching" tabindex="0"></div></div>
+    <div><div class="rh"><b>Top picks for you</b><span>See all</span></div><div class="tk p" role="group" aria-label="Top picks for you" tabindex="0"></div></div>
+  </div>
+`;
+
+const css = `
+:host { display: block; }
+:host([hidden]) { display: none; }
+/* the tag styles of your page do not change this demo */
+.s-shelf :where(b, i) { all: revert; }
+/* base styles the site gives every demo (scoped to this demo) */
+.s-shelf, .s-shelf *, .s-shelf *::before, .s-shelf *::after { box-sizing: border-box; }
+.s-shelf { position: relative; height: 290px; border-bottom: 1px solid transparent; overflow: hidden auto; overflow-wrap: break-word; font: 15px/1.55 system-ui, sans-serif; color: #1f2430; color-scheme: light; }
+.s-shelf button { font: inherit; cursor: pointer; }
+.s-shelf { background: #141414; color: #fff; padding: 12px 0 4px 14px; display: grid; grid-template-columns: minmax(0,1fr); gap: 12px; align-content: start; font-size: 12px; }
+.s-shelf .rh { display: flex; justify-content: space-between; padding-right: 14px; margin-bottom: 6px; }
+.s-shelf .rh span { color: #aaa; font-size: 11px; }
+.s-shelf .tk { display: flex; gap: 8px; overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none; padding-right: 14px; }
+.s-shelf .tk::-webkit-scrollbar { display: none; }
+.s-shelf .tk:focus-visible { outline: 2px solid #fff; outline-offset: -2px; }
+.s-shelf .t { flex: 0 0 132px; aspect-ratio: 16/9; border-radius: 6px; scroll-snap-align: start; position: relative; display: flex; align-items: flex-end; padding: 6px; font-weight: 700; font-size: 11px; max-width: 100%; overflow: clip; overflow-wrap: anywhere; }
+.s-shelf .t i { position: absolute; left: 0; bottom: 0; height: 3px; background: #e50914; }
+.s-shelf .tk.p .t { flex-basis: 92px; aspect-ratio: 2/3; }
+
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}}
+`;
+
+// The script of the pattern, the same as on its page. Here, "document" is only this copy.
+function start(document) {
+document.querySelectorAll('.s-shelf:not([data-started])').forEach(demo => {
+  demo.dataset.started = '';
+  const $ = (s, r = demo) => r.querySelector(s), $$ = (s, r = demo) => [...r.querySelectorAll(s)];
+
+  // shelves
+  (() => { const r = $$('.s-shelf .tk'); if (r.length < 2) return;
+    const a = [['Monsoon Diaries', 62, '#7c3aed,#db2777'], ['The Last Over', 30, '#0ea5e9,#1e3a8a'], ['Spice Route', 85, '#f59e0b,#b91c1c'], ['Night Shift', 12, '#10b981,#064e3b'], ['Hill Station', 50, '#64748b,#0f172a'], ['Old City', 70, '#f97316,#7c2d12']];
+    r[0].innerHTML = a.map(x => `<div class="t" style="background:linear-gradient(135deg,${x[2]})">${x[0]}<i style="width:${x[1]}%"></i></div>`).join('');
+    r[1].innerHTML = a.slice().reverse().map(x => `<div class="t" style="background:linear-gradient(160deg,${x[2]})">${x[0]}</div>`).join('');
+  })();
+});
+}
+
+// What the script gets. All of it stops when "signal" stops.
+function own(root, signal) {
+  return [
+    {
+      querySelectorAll: s => root.querySelectorAll(s)
+    }
+  ];
+}
+
+class KuiShelf extends (globalThis.HTMLElement || class {}) {
+  #life = null;
+  connectedCallback() {
+    if (this.#life) return;   // it was only moved
+    const root = this.shadowRoot || this.attachShadow({ mode: 'open' }), { signal } = this.#life = new AbortController();
+    root.innerHTML = '<style>' + css + '</style>' + html;
+    start(...own(root, signal));
+  }
+  disconnectedCallback() {
+    queueMicrotask(() => { if (!this.isConnected && this.#life) { this.#life.abort(); this.#life = null; } });
+  }
+}
+if (globalThis.customElements && !customElements.get('kui-shelf')) customElements.define('kui-shelf', KuiShelf);
+}
+</script>
+</body>
+</html>

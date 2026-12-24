@@ -1,0 +1,25 @@
+{
+ "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+ "name": "react-spatial",
+ "type": "registry:item",
+ "title": "Spatial UI for React",
+ "description": "Floating glass windows placed in a real room, with side \"ornaments\" for tabs and a grab bar to move the window.",
+ "categories": [
+  "styles"
+ ],
+ "files": [
+  {
+   "path": "react/spatial.tsx",
+   "type": "registry:file",
+   "target": "~/src/kindofui/react/spatial.tsx",
+   "content": "// Spatial UI, from kindofui: https://kindofui.vercel.app/patterns/spatial\n// SPDX-License-Identifier: MIT-0\n'use client';\nimport type { ComponentProps, ReactNode } from 'react';\nimport './spatial.css';\n\nexport type SpatialTool = { id: string; label: string; icon: ReactNode };\n\nexport type SpatialWindowProps = Omit<ComponentProps<'section'>, 'title'> & {\n  title: ReactNode;\n  /** Round buttons on a small bar that floats on the left edge. */\n  tools?: readonly SpatialTool[];\n  /** The id of the tool that is on. */\n  tool?: string;\n  onToolChange?: (id: string) => void;\n  toolsLabel?: string;\n};\n\n/** A window of milky glass that floats in a room. The text is white, so the room behind it must not be too light. */\nexport function SpatialWindow({ title, tools = [], tool, onToolChange, toolsLabel = 'Tools', className = '', children, ...rest }: SpatialWindowProps) {\n  return (\n    <section {...rest} className={`kui-spatial win ${tools.length ? 'tools ' : ''}${className}`.trim()}>\n      {tools.length > 0 && (\n        <div className=\"orn\" role=\"group\" aria-label={toolsLabel}>\n          {tools.map(t => <button key={t.id} type=\"button\" aria-label={t.label} aria-pressed={t.id === tool} onClick={() => onToolChange?.(t.id)}><i className={t.id === tool ? 'on' : undefined}>{t.icon}</i></button>)}\n        </div>\n      )}\n      <b>{title}</b>\n      {children}\n      <span className=\"grab\" aria-hidden=\"true\" />\n    </section>\n  );\n}\n"
+  },
+  {
+   "path": "react/spatial.css",
+   "type": "registry:file",
+   "target": "~/src/kindofui/react/spatial.css",
+   "content": "/* Spatial UI, from kindofui: https://kindofui.vercel.app/patterns/spatial\n   SPDX-License-Identifier: MIT-0 */\n.kui-spatial, .kui-spatial *, .kui-spatial *::before, .kui-spatial *::after { box-sizing: border-box; }\n.kui-spatial { position: relative; overflow-wrap: break-word; font: 15px/1.55 system-ui, sans-serif; color-scheme: light; display: grid; color: #fff; }\n.kui-spatial button { font: inherit; cursor: pointer; }\n.kui-spatial::before { position: absolute; left: 8%; top: 12%; width: 70px; height: 90px; background: #e9eef2; border: 6px solid #a0aeb8; opacity: .7; filter: blur(1.5px); content: none; }\n.kui-spatial.win { padding: 14px; border-radius: 24px; background: rgba(235,235,245,.3); backdrop-filter: blur(20px) saturate(160%); -webkit-backdrop-filter: blur(20px) saturate(160%); border: 1px solid rgba(255,255,255,.5); box-shadow: 0 30px 50px rgba(0,0,0,.25); display: grid; gap: 10px; position: relative; font-size: 13px; text-shadow: 0 1px 2px rgba(0,0,0,.2); margin-left: 0; }\n.kui-spatial .orn { position: absolute; left: -46px; top: 50%; transform: translateY(-50%); display: grid; gap: 6px; padding: 6px; border-radius: 22px; background: rgba(235,235,245,.3); backdrop-filter: blur(20px); -webkit-backdrop-filter: blur(20px); border: 1px solid rgba(255,255,255,.5); }\n.kui-spatial .orn i { font-style: normal; width: 28px; height: 28px; display: grid; place-items: center; border-radius: 50%; font-size: 13px; }\n.kui-spatial .orn i.on { background: rgba(255,255,255,.4); }\n.kui-spatial .ph3 { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; }\n.kui-spatial .ph3 i { aspect-ratio: 4/3; border-radius: 10px; max-width: 100%; }\n.kui-spatial .grab { position: absolute; bottom: -14px; left: 50%; width: 56px; height: 5px; margin-left: -28px; border-radius: 3px; background: rgba(255,255,255,.8); }\n@supports not ((backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px))) {\n  .kui-spatial.win, .kui-spatial .orn { background: rgba(235,235,245,.72); color: #1d1b20; text-shadow: none; }\n}\n.kui-spatial.win.tools { margin-left: 46px; }\n.kui-spatial .orn button { padding: 0; border: 0; border-radius: 50%; background: none; color: inherit; }\n.kui-spatial .orn button:focus-visible { outline: 2px solid #fff; outline-offset: 1px; }\n"
+  }
+ ],
+ "docs": "React 19 and TypeScript. Import from ./kindofui/react/spatial. Help: https://kindofui.vercel.app/patterns/spatial"
+}

@@ -1,0 +1,10 @@
+/* Search as you type, done right, from kindofui: https://kindofui.vercel.app/patterns/debounce
+   SPDX-License-Identifier: MIT-0 */
+.kui-debounce { --body: "Figtree",system-ui,sans-serif; --mono: "JetBrains Mono",ui-monospace,monospace; position: relative; font: 15px/1.55 system-ui, sans-serif; color-scheme: light; color: #1f2430; font-size: 12px; overflow-wrap: anywhere; display: grid; gap: 8px; }
+/* fonts used (all on Google Fonts): Figtree, JetBrains Mono */
+.kui-debounce, .kui-debounce *, .kui-debounce *::before, .kui-debounce *::after { box-sizing: border-box; }
+.kui-debounce input { width: 100%; border: 1px solid #8a919e; border-radius: 6px; padding: 7px 9px; font: 13px var(--body); }
+.kui-debounce .shown { font-size: 11px; min-height: 17px; }
+.kui-debounce .log { margin: 0; padding: 6px 8px; border: 1px solid #e3e6ec; border-radius: 7px; color: #4a5160; overflow: auto; min-height: 0; list-style: none; font: 12px/1.6 var(--body); }
+.kui-debounce .log .x { text-decoration: line-through; color: #8a919e; }
+.kui-debounce .log[aria-busy="true"] { opacity: .6; }

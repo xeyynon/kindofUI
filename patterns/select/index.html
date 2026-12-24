@@ -1,0 +1,513 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script>try{var kt=localStorage.getItem("kui-theme");if(kt==="light"||kt==="dark")document.documentElement.setAttribute("data-theme",kt)}catch(e){}</script>
+<script>window.va=window.va||function(){(window.vaq=window.vaq||[]).push(arguments)};</script>
+<script defer src="/_vercel/insights/script.js"></script>
+<script>addEventListener("load",function(){try{navigator.serviceWorker.register("/sw.js").catch(function(){})}catch(e){}})</script>
+<title>Select: live demo, when to use it and code | kindofui</title>
+<meta name="description" content="A closed field that opens a list. People choose one item from it. It saves space, but it hides the choices.">
+<link rel="canonical" href="https://kindofui.vercel.app/patterns/select">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="kindofui">
+<meta property="og:title" content="Select: live demo, when to use it and code | kindofui">
+<meta property="og:description" content="A closed field that opens a list. People choose one item from it. It saves space, but it hides the choices.">
+<meta property="og:url" content="https://kindofui.vercel.app/patterns/select">
+<meta property="og:image" content="https://kindofui.vercel.app/docs/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" type="image/png" href="/patterns/icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&amp;family=Figtree:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@400;600&amp;display=swap">
+<style>
+:root{--k-bg:#eceff3;--k-surface:#fff;--k-fg:#151821;--k-muted:#596273;--k-line:#d5dae2;--k-field:#6f7888;--k-accent:#3557e0}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--k-bg:#0e1015;--k-surface:#171a21;--k-fg:#e7e9ee;--k-muted:#9aa3b2;--k-line:#2a2f3a;--k-field:#68717f;--k-accent:#8aa2ff;color-scheme:dark}}
+:root[data-theme="dark"]{--k-bg:#0e1015;--k-surface:#171a21;--k-fg:#e7e9ee;--k-muted:#9aa3b2;--k-line:#2a2f3a;--k-field:#68717f;--k-accent:#8aa2ff;color-scheme:dark}
+body{margin:0;background:var(--k-bg);color:var(--k-fg);font:400 16px/1.6 Figtree,system-ui,sans-serif}
+.k-page{max-width:760px;margin:0 auto;padding:0 max(16px,env(safe-area-inset-right,0px)) 64px max(16px,env(safe-area-inset-left,0px))}
+.k-page.k-wide{max-width:1240px}
+.k-top{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:4px 20px;min-height:68px;border-bottom:1px solid var(--k-line);margin-bottom:32px}
+.k-brand{font:700 25px/1.2 "Bricolage Grotesque",system-ui,sans-serif;color:var(--k-fg);text-decoration:none}
+.k-top nav{display:flex;gap:20px}
+.k-top a,.k-links a{display:inline-flex;align-items:center;min-height:44px}
+.k-page a{color:var(--k-fg);text-underline-offset:3px}
+.k-top nav a{font-size:14px;font-weight:500;text-decoration:none}
+.k-page a:hover{text-decoration:underline}
+.k-page a:focus-visible,.k-btn:focus-visible,.k-code pre:focus-visible,.k-add pre:focus-visible{outline:2px solid var(--k-accent);outline-offset:2px}
+.k-sec{margin:0 0 4px;font-size:14px;color:var(--k-muted)}
+.k-page h1{margin:0 0 12px;font:700 39px/1.12 "Bricolage Grotesque",system-ui,sans-serif;letter-spacing:-.02em;overflow-wrap:anywhere}
+.k-page h2.k-h{margin:40px 0 12px;font:700 25px/1.15 "Bricolage Grotesque",system-ui,sans-serif;letter-spacing:-.01em}
+.k-lead{margin:0 0 24px;font-size:20px;line-height:1.5}
+.k-demo{border:1px solid var(--k-line);border-radius:14px;overflow:hidden;background:var(--k-surface)}
+.k-facts{margin:24px 0 0}
+.k-facts div{padding:12px 0;border-bottom:1px solid var(--k-line)}
+.k-facts dt{font-weight:600}
+.k-facts dd{margin:0;color:var(--k-muted);overflow-wrap:anywhere}
+.k-facts ul{margin:0;padding:0 0 0 20px}
+.k-facts li{margin:2px 0}
+.k-sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.k-code,.k-add{margin:0 0 20px}
+.k-ch{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:8px}
+.k-ch h3{margin:0;font:600 16px/1.4 Figtree,system-ui,sans-serif}
+.k-code pre,.k-add pre{margin:0;max-height:360px;overflow:auto;padding:14px;border:1px solid var(--k-line);border-radius:10px;background:var(--k-surface);color:var(--k-fg);font:13px/1.55 "JetBrains Mono",ui-monospace,monospace;tab-size:2}
+.k-code pre.k-wrap{white-space:pre-wrap;overflow-wrap:anywhere}
+.k-more summary{display:list-item;padding:10px 0;font-weight:600;cursor:pointer}
+.k-more p{margin:0 0 12px;color:var(--k-muted)}
+.k-btn{min-height:36px;padding:0 12px;border:1px solid var(--k-line);border-radius:10px;background:var(--k-surface);color:var(--k-fg);font:500 14px/1.2 Figtree,system-ui,sans-serif;cursor:pointer}
+.k-btn:hover{border-color:var(--k-field)}
+.k-pick{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin:0 0 20px;padding:0;border:0;min-width:0}
+.k-pick[hidden],[data-k-fw][hidden]{display:none}
+.k-pick legend{float:left;margin-right:4px;padding:0;color:var(--k-muted)}
+.k-pick label{position:relative}
+.k-pick input{position:absolute;opacity:0;width:1px;height:1px}
+.k-pick span{display:inline-flex;align-items:center;min-height:36px;padding:0 14px;border:1px solid var(--k-line);border-radius:10px;background:var(--k-surface);font:500 14px/1.2 Figtree,system-ui,sans-serif;cursor:pointer}
+.k-pick input:checked+span{background:var(--k-fg);border-color:var(--k-fg);color:var(--k-bg)}
+.k-pick input:focus-visible+span{outline:2px solid var(--k-accent);outline-offset:2px}
+[data-k-fw]>p{margin:0 0 20px}
+[data-k-fw]>p code{font:14px/1.5 "JetBrains Mono",ui-monospace,monospace;overflow-wrap:anywhere}
+.k-shot{margin:6px 0 4px}
+.k-shot>a{display:block;width:fit-content;max-width:100%}
+.k-shot>a[hidden]{display:none}
+.k-shot img{display:block;max-width:100%;height:auto;border:1px solid var(--k-line);border-radius:8px;box-sizing:border-box}
+.k-shot figcaption{margin-top:10px}
+.k-shot figcaption p{margin:0 0 4px}
+.k-shot .k-small{font-size:14px}
+.k-shot b{font-weight:600;color:var(--k-fg)}
+.k-links{list-style:none;margin:0;padding:0}
+.k-links li{border-bottom:1px solid var(--k-line);padding:4px 0 10px}
+.k-links span{display:block;font-size:14px;color:var(--k-muted)}
+.k-wide .k-links{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,340px),1fr));gap:0 32px}
+.k-keys dl{margin:0}
+.k-keys dl>div{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2fr);gap:0 20px;padding:8px 0;border-bottom:1px solid var(--k-line)}
+.k-keys dd{margin:0;color:var(--k-muted)}
+.k-keys h3{margin:20px 0 4px;font:600 16px/1.4 Figtree,system-ui,sans-serif}
+.k-keys kbd{display:inline-block;padding:0 7px;border:1px solid var(--k-line);border-radius:6px;background:var(--k-surface);font:500 14px/1.6 Figtree,system-ui,sans-serif;white-space:nowrap}
+.k-keys p{margin:12px 0 0;font-size:14px;color:var(--k-muted)}
+.k-foot{margin-top:48px;font-size:14px;color:var(--k-muted)}
+@media (max-width:640px){.k-page h1{font-size:31px}.k-lead{font-size:16px}}
+@media (max-width:430px){.k-keys dl>div{grid-template-columns:minmax(0,1fr)}}
+@media (pointer:coarse){.k-btn,.k-pick span{min-height:44px}}
+@media (forced-colors:active){.k-pick input:checked+span{forced-color-adjust:none;background:Highlight;color:HighlightText}}
+@media (prefers-reduced-motion:reduce){.k-demo *,.k-demo *::before,.k-demo *::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}}
+</style>
+<style>
+:root { --body: "Figtree",system-ui,sans-serif; }
+/* fonts used (all on Google Fonts): Figtree */
+/* the tag styles of your page do not change this demo */
+.s-slct :where(button, select, label, form, p, b) { all: revert; }
+/* base styles the site gives every demo (scoped to this demo) */
+.s-slct, .s-slct *, .s-slct *::before, .s-slct *::after { box-sizing: border-box; }
+.s-slct { position: relative; height: 290px; border-bottom: 1px solid transparent; overflow: hidden auto; overflow-wrap: break-word; font: 15px/1.55 system-ui, sans-serif; color: #1f2430; color-scheme: light; }
+.s-slct button { font: inherit; cursor: pointer; }
+[hidden] { display: none !important; }
+.s-slct { background: #fff; color: #1d2730; padding: 16px 20px; font-size: 13px; }
+.s-slct form { display: grid; justify-items: start; }
+.s-slct b { font-size: 16px; margin-bottom: 10px; }
+.s-slct label { font-weight: 600; margin-bottom: 4px; }
+.s-slct select { width: 100%; height: 38px; border: 1px solid #75818c; border-radius: 6px; padding: 0 8px; background: #fff; color: #1d2730; font: 14px var(--body); text-overflow: ellipsis; }
+.s-slct select:disabled { background: #eef1f3; border-color: #c5ccd2; color: #5a6670; opacity: 1; }
+.s-slct .bad { border-color: #b3261e; box-shadow: inset 0 0 0 1px #b3261e; }
+.s-slct .m { margin: 3px 0 7px; min-height: 18px; font-size: 12px; line-height: 1.5em; color: #56616b; }
+.s-slct .m[role="alert"],.s-slct .bad+.m { color: #b3261e; font-weight: 600; }
+.s-slct .ft { display: flex; gap: 8px; margin-top: 2px; }
+.s-slct button { min-height: 36px; padding: 5px 14px; border: 1px solid #75818c; border-radius: 6px; background: #fff; color: #1d2730; font: 600 13px/1.53847em var(--body); }
+.s-slct .go { background: #22516f; border-color: #22516f; color: #fff; }
+@media (hover:hover) {
+  .s-slct button:hover { background: #eef1f3; }
+  .s-slct .go:hover { background: #183b52; }
+  .s-slct select:enabled:hover { border-color: #1d2730; }
+}
+
+</style>
+<style>
+/* ---------- Break it: the bar under the open demo, in the look of the State menu (src/js/30-break-it.js) ---------- */
+.brk{display:flex;flex-wrap:wrap;gap:6px 16px;align-items:center;padding:10px 20px;border-bottom:1px solid var(--k-line,var(--line,#d5dae2));background:var(--k-surface,var(--surface,#fff));color:var(--k-muted,var(--muted,#596273));font:400 14px/1.5 system-ui,sans-serif;font-family:var(--body,Figtree,system-ui,sans-serif)}
+.brk .state-menu{flex:1 1 420px;padding:0;border:0;background:none}
+.brk-bar,.brk-set{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+.brk-set[hidden],.brk-set [hidden],.brk-in .state-menu,.brk-two:not(.brk-in) .brk-say{display:none}
+.brk button{min-height:36px;padding:0 12px;border:1px solid var(--k-field,var(--field-line,#6f7888));border-radius:8px;background:var(--k-surface,var(--surface,#fff));color:var(--k-fg,var(--fg,#151821));font:inherit;font-weight:500;cursor:pointer}
+.brk button[aria-pressed="true"]{border-color:var(--k-fg,var(--fg,#151821));background:var(--k-fg,var(--fg,#151821));color:var(--k-surface,var(--surface,#fff))}
+.brk .brk-reset{padding:0 4px;border-color:transparent;text-decoration:underline;text-underline-offset:3px}
+.brk .brk-reset[aria-disabled="true"]{color:var(--k-muted,var(--muted,#596273));text-decoration:none;cursor:default}
+.brk button:focus-visible{outline:2px solid var(--k-accent,var(--accent,#3557e0));outline-offset:2px}
+.brk-say{flex:1 1 300px;min-width:0;margin:0;font:inherit;overflow-wrap:anywhere}
+.brk-in .brk-bar{flex:1 1 100%}
+.brk-in .brk-say{min-height:42px;color:var(--k-fg,var(--fg,#151821))}
+.brk-away{display:none!important}
+.brk-box{position:relative;border-bottom:1px solid var(--k-line,var(--line,#d5dae2))}
+.brk-frame{position:absolute;top:0;left:0;display:block;width:100%;height:290px;margin:0 auto;border:0;visibility:hidden;background:#fff;color-scheme:light}
+.brk-frame.brk-on{position:static;visibility:visible}
+.brk-frame.brk-off{pointer-events:none}
+@media (pointer:coarse){.brk button{min-height:44px}}
+@media (forced-colors:active){.brk button[aria-pressed="true"]{forced-color-adjust:none;background:Highlight;color:HighlightText}}
+/* ---------- The focus ring of a demo that scrolls can be seen: inside the frame, or around a row in it (src/js/31-scroll-keys.js) ---------- */
+[data-roll]:focus-visible{outline:2px solid var(--ring,#3557e0);outline-offset:2px}
+.stage[data-roll]:focus-visible{outline-offset:-3px}
+</style>
+</head>
+<body>
+<div class="k-page">
+<header class="k-top"><a class="k-brand" href="/">kindofui</a><nav aria-label="Site"><a href="/patterns/">All patterns</a><a href="/guides/">Guides</a><a href="https://github.com/xeyynon/kindofUI">GitHub</a></nav></header>
+<main>
+<p class="k-sec">Components and UX patterns</p>
+<h1>Select</h1>
+<p class="k-lead">A closed field that opens a list. People choose one item from it. It saves space, but it hides the choices. The browser draws the list, so it works with a keyboard, and phones show their own large picker. The second list waits for the first one and says so.</p>
+<div class="k-demo" role="group" aria-label="Live demo: Select">
+<div class="stage s-slct">
+    <form novalidate="">
+      <b>Find a repair centre</b>
+      <label for="sl-s">State</label>
+      <select id="sl-s" aria-describedby="sl-e"><option value="">Select a state</option><optgroup label="States"><option>Goa</option><option>Karnataka</option><option>Maharashtra</option><option>Tamil Nadu</option></optgroup><optgroup label="Union territories"><option>Dadra and Nagar Haveli and Daman and Diu</option><option>Delhi</option></optgroup></select>
+      <p class="m" id="sl-e" role="alert"></p>
+      <label for="sl-c">City</label>
+      <select id="sl-c" aria-describedby="sl-m" disabled=""><option value="">Select a city</option></select>
+      <p class="m" id="sl-m" role="status">Select a state first.</p>
+      <div class="ft"><button class="go">Show centres</button><button type="button" class="re" hidden="">Load cities again</button></div>
+    </form>
+  </div>
+
+</div>
+<dl class="k-facts">
+<div><dt>Also called</dt><dd>drop-down list, picklist.</dd></div>
+<div><dt>Good for</dt><dd>Settings with a list of medium length and little space.</dd></div>
+<div><dt>Watch out</dt><dd>Two to five choices, where radio buttons are easier, and very long lists, where people type faster.</dd></div>
+<div><dt>Use something else when</dt><dd><ul><li>All the choices fit on the screen: <a href="/patterns/radio">Radio buttons</a></li><li>People already know the answer, such as their city: <a href="/patterns/autocomplete">Autocomplete</a></li><li>The list holds actions, not answers: <a href="/patterns/dropdown">Dropdown menu</a></li></ul></dd></div>
+<div><dt>Compared side by side</dt><dd><a href="/guides/select-or-dropdown-menu">Select or dropdown menu?</a>, <a href="/guides/number-stepper-or-dropdown">Number stepper or dropdown?</a></dd></div>
+<div><dt>Make it work for everyone</dt><dd><ul><li>Do not open a page or send the form when people only change the choice. WCAG 2.2, On Input (3.2.2). The demo does this.</li><li>When a list is not ready, say next to it what people must choose first. WCAG 2.2, Labels or Instructions (3.3.2). The demo does this.</li></ul></dd></div>
+<div><dt>Based on</dt><dd>the HTML select element; GOV.UK Design System on select, which calls it a last resort for public services.</dd></div>
+<div><dt>Source</dt><dd>Platform guide, <a href="https://designsystem.digital.gov/components/select/#:~:text=only%20when%20a%20user%20needs%20to%20choose%20from%20about%20seven%20to%2015%20possible%20options%20and%20you%20have%20limited%20space">U.S. Web Design System, Select</a>: “only when a user needs to choose from about seven to 15 possible options and you have limited space”. It backs this use: “Settings with a list of medium length and little space”. Quote found on 24 Dec 2026.</dd></div>
+<div><dt>Browser support</dt><dd>Works in all major browsers (Baseline Widely available). Browsers support every web feature that the site found in this code.</dd></div>
+</dl>
+<section class="k-keys" aria-labelledby="k-keys">
+<h2 class="k-h" id="k-keys">Keys, tested</h2>
+<dl>
+<div><dt><kbd>Down Arrow</kbd></dt><dd>Chooses the next item in the list. (our rule)</dd></div>
+<div><dt><kbd>Up Arrow</kbd></dt><dd>Chooses the item before it. (our rule)</dd></div>
+<div><dt><kbd>A</kbd> to <kbd>Z</kbd></dt><dd>Chooses the next item that starts with the letter. (our rule)</dd></div>
+</dl>
+<p>Real key presses in Chromium 158 on Windows, 25 December 2026. Not tested: other browsers and screen readers.</p>
+</section>
+<h2 class="k-h">Prompt for an AI assistant</h2>
+<div class="k-code"><div class="k-ch"><h3>Prompt</h3><button type="button" class="k-btn" data-k-copy aria-label="Copy Prompt">Copy</button></div><pre tabindex="0" role="region" aria-label="Prompt" class="k-wrap"><code>Build this UI pattern for my app: Select.
+
+What it is: A closed field that opens a list. People choose one item from it. It saves space, but it hides the choices. The browser draws the list, so it works with a keyboard, and phones show their own large picker. The second list waits for the first one and says so.
+Also called: drop-down list, picklist
+Good for: Settings with a list of medium length and little space.
+Watch out: Two to five choices, where radio buttons are easier, and very long lists, where people type faster.
+Use something else when:
+- All the choices fit on the screen: Radio buttons
+- People already know the answer, such as their city: Autocomplete
+- The list holds actions, not answers: Dropdown menu
+Make it work for everyone:
+- Do not open a page or send the form when people only change the choice. WCAG 2.2, On Input (3.2.2). The demo does this.
+- When a list is not ready, say next to it what people must choose first. WCAG 2.2, Labels or Instructions (3.3.2). The demo does this.
+Based on: the HTML select element; GOV.UK Design System on select, which calls it a last resort for public services
+Source: Platform guide, U.S. Web Design System, &quot;Select&quot;: &quot;only when a user needs to choose from about seven to 15 possible options and you have limited space&quot;. It backs this use: &quot;Settings with a list of medium length and little space&quot;. https://designsystem.digital.gov/components/select/ (quote found on 24 Dec 2026)
+Browser support: Works in all major browsers (Baseline Widely available). Browsers support every web feature that the site found in this code.
+
+Requirements:
+1. Match my existing stack, components and design tokens. If I have none, use semantic HTML, CSS and a little vanilla JavaScript.
+2. Every control must work with the keyboard and show a visible focus ring.
+3. Keep text contrast at WCAG AA or better (4.5:1 for body text, 3:1 for large text and icons).
+4. Respect prefers-reduced-motion. Keep any motion calm and short.
+5. Make it work from 320px wide to large desktops, with no sideways scroll.
+6. Use realistic content instead of lorem ipsum. Do not add features that I did not ask for.
+7. Target browsers: use web features that are Baseline Widely available. If you use newer ones (see Browser support), add a fallback.
+
+Use the kindofui reference code below for the look and behaviour. Adapt it to my project. Do not paste it as is.
+
+Must do with the keyboard:
+- Down Arrow: Chooses the next item in the list. (our rule)
+- Up Arrow: Chooses the item before it. (our rule)
+- A to Z: Chooses the next item that starts with the letter. (our rule)
+Real key presses in Chromium 158 on Windows, 25 December 2026. Not tested: other browsers and screen readers.</code></pre></div>
+<h2 class="k-h">Code</h2>
+<fieldset class="k-pick" id="k-pick" hidden><legend>Code for</legend><label><input type="radio" name="k-fw" value="HTML" checked><span>HTML</span></label><label><input type="radio" name="k-fw" value="React"><span>React</span></label><label><input type="radio" name="k-fw" value="Vue"><span>Vue</span></label></fieldset>
+<div data-k-fw="HTML">
+<div class="k-code"><div class="k-ch"><h3>HTML</h3><button type="button" class="k-btn" data-k-copy aria-label="Copy HTML">Copy</button></div><pre tabindex="0" role="region" aria-label="HTML"><code>&lt;div class=&quot;stage s-slct&quot;&gt;
+    &lt;form novalidate=&quot;&quot;&gt;
+      &lt;b&gt;Find a repair centre&lt;/b&gt;
+      &lt;label for=&quot;sl-s&quot;&gt;State&lt;/label&gt;
+      &lt;select id=&quot;sl-s&quot; aria-describedby=&quot;sl-e&quot;&gt;&lt;option value=&quot;&quot;&gt;Select a state&lt;/option&gt;&lt;optgroup label=&quot;States&quot;&gt;&lt;option&gt;Goa&lt;/option&gt;&lt;option&gt;Karnataka&lt;/option&gt;&lt;option&gt;Maharashtra&lt;/option&gt;&lt;option&gt;Tamil Nadu&lt;/option&gt;&lt;/optgroup&gt;&lt;optgroup label=&quot;Union territories&quot;&gt;&lt;option&gt;Dadra and Nagar Haveli and Daman and Diu&lt;/option&gt;&lt;option&gt;Delhi&lt;/option&gt;&lt;/optgroup&gt;&lt;/select&gt;
+      &lt;p class=&quot;m&quot; id=&quot;sl-e&quot; role=&quot;alert&quot;&gt;&lt;/p&gt;
+      &lt;label for=&quot;sl-c&quot;&gt;City&lt;/label&gt;
+      &lt;select id=&quot;sl-c&quot; aria-describedby=&quot;sl-m&quot; disabled=&quot;&quot;&gt;&lt;option value=&quot;&quot;&gt;Select a city&lt;/option&gt;&lt;/select&gt;
+      &lt;p class=&quot;m&quot; id=&quot;sl-m&quot; role=&quot;status&quot;&gt;Select a state first.&lt;/p&gt;
+      &lt;div class=&quot;ft&quot;&gt;&lt;button class=&quot;go&quot;&gt;Show centres&lt;/button&gt;&lt;button type=&quot;button&quot; class=&quot;re&quot; hidden=&quot;&quot;&gt;Load cities again&lt;/button&gt;&lt;/div&gt;
+    &lt;/form&gt;
+  &lt;/div&gt;</code></pre></div>
+<div class="k-code"><div class="k-ch"><h3>CSS</h3><button type="button" class="k-btn" data-k-copy aria-label="Copy CSS">Copy</button></div><pre tabindex="0" role="region" aria-label="CSS"><code>:root { --body: &quot;Figtree&quot;,system-ui,sans-serif; }
+/* fonts used (all on Google Fonts): Figtree */
+/* the tag styles of your page do not change this demo */
+.s-slct :where(button, select, label, form, p, b) { all: revert; }
+/* base styles the site gives every demo (scoped to this demo) */
+.s-slct, .s-slct *, .s-slct *::before, .s-slct *::after { box-sizing: border-box; }
+.s-slct { position: relative; height: 290px; border-bottom: 1px solid transparent; overflow: hidden auto; overflow-wrap: break-word; font: 15px/1.55 system-ui, sans-serif; color: #1f2430; color-scheme: light; }
+.s-slct button { font: inherit; cursor: pointer; }
+[hidden] { display: none !important; }
+.s-slct { background: #fff; color: #1d2730; padding: 16px 20px; font-size: 13px; }
+.s-slct form { display: grid; justify-items: start; }
+.s-slct b { font-size: 16px; margin-bottom: 10px; }
+.s-slct label { font-weight: 600; margin-bottom: 4px; }
+.s-slct select { width: 100%; height: 38px; border: 1px solid #75818c; border-radius: 6px; padding: 0 8px; background: #fff; color: #1d2730; font: 14px var(--body); text-overflow: ellipsis; }
+.s-slct select:disabled { background: #eef1f3; border-color: #c5ccd2; color: #5a6670; opacity: 1; }
+.s-slct .bad { border-color: #b3261e; box-shadow: inset 0 0 0 1px #b3261e; }
+.s-slct .m { margin: 3px 0 7px; min-height: 18px; font-size: 12px; line-height: 1.5em; color: #56616b; }
+.s-slct .m[role=&quot;alert&quot;],.s-slct .bad+.m { color: #b3261e; font-weight: 600; }
+.s-slct .ft { display: flex; gap: 8px; margin-top: 2px; }
+.s-slct button { min-height: 36px; padding: 5px 14px; border: 1px solid #75818c; border-radius: 6px; background: #fff; color: #1d2730; font: 600 13px/1.53847em var(--body); }
+.s-slct .go { background: #22516f; border-color: #22516f; color: #fff; }
+@media (hover:hover) {
+  .s-slct button:hover { background: #eef1f3; }
+  .s-slct .go:hover { background: #183b52; }
+  .s-slct select:enabled:hover { border-color: #1d2730; }
+}</code></pre></div>
+<div class="k-code"><div class="k-ch"><h3>JavaScript</h3><button type="button" class="k-btn" data-k-copy aria-label="Copy JavaScript">Copy</button></div><pre tabindex="0" role="region" aria-label="JavaScript"><code>document.querySelectorAll('.s-slct:not([data-started])').forEach(demo =&gt; {
+  // An id can be on a page only one time. The second copy gets &quot;-copy2&quot; after each id, the third &quot;-copy3&quot;.
+  let copy = 1; while (document.querySelector(`.s-slct[data-started=&quot;${copy}&quot;]`)) copy++;
+  demo.dataset.started = copy;
+  const end = copy &gt; 1 ? '-copy' + copy : '';
+  const own = id =&gt; id.endsWith(end) ? id : id + end;
+  demo.querySelectorAll('[id], [for], [aria-describedby]').forEach(el =&gt; {
+    for (const name of ['id', 'for', 'aria-describedby']) if (el.hasAttribute(name)) el.setAttribute(name, el.getAttribute(name).split(' ').map(own).join(' '));
+  });
+  const $ = (s, r = demo) =&gt; r.querySelector(s.replace(/#[\w-]+/g, own)), $$ = (s, r = demo) =&gt; [...r.querySelectorAll(s.replace(/#[\w-]+/g, own))];
+
+  // select: the second list waits for the first one; it can load, fail or have nothing in it
+  (() =&gt; { const s = demo; const a = $('#sl-s', s), c = $('#sl-c', s), er = $('#sl-e', s), m = $('#sl-m', s), re = $('.re', s); let run = 0, fails = 1;
+    const CITY = { Goa: [], Karnataka: ['Bengaluru', 'Hubballi', 'Mysuru'], Maharashtra: ['Mumbai', 'Nagpur', 'Nashik', 'Pune'], 'Tamil Nadu': ['Chennai', 'Coimbatore', 'Madurai'], 'Dadra and Nagar Haveli and Daman and Diu': ['Silvassa'], Delhi: ['New Delhi'] };
+    const fill = (names, off, text) =&gt; { c.innerHTML = '&lt;option value=&quot;&quot;&gt;Select a city&lt;/option&gt;'; names.forEach(n =&gt; c.add(new Option(n))); c.disabled = off; c.classList.remove('bad'); m.textContent = text; };
+    const load = () =&gt; { const st = a.value, me = ++run; re.hidden = true; if (!st) return fill([], true, 'Select a state first.'); fill([], true, 'Loading cities…');
+      setTimeout(() =&gt; { if (me !== run) return; if (st === 'Karnataka' &amp;&amp; fails) { fails--; fill([], true, 'The cities did not load.'); c.classList.add('bad'); re.hidden = false; return; }
+        const n = CITY[st]; fill(n, !n.length, n.length ? '' : `We have no centre in ${st} yet.`); }, 800); };
+    const wrong = (el, p, t) =&gt; { el.classList.toggle('bad', !!t); if (t) el.setAttribute('aria-invalid', 'true'); else el.removeAttribute('aria-invalid'); p.textContent = t; };
+    a.addEventListener('change', () =&gt; { wrong(a, er, ''); load(); }); c.addEventListener('change', () =&gt; wrong(c, m, ''));
+    re.addEventListener('click', () =&gt; { load(); a.focus(); });
+    $('form', s).addEventListener('submit', e =&gt; { e.preventDefault(); if (!a.value) { wrong(a, er, 'Select a state.'); return a.focus(); } if (c.disabled) return; if (!c.value) { wrong(c, m, 'Select a city.'); return c.focus(); } m.textContent = `Centres in ${c.value} are on the map.`; });
+  })();
+});</code></pre></div>
+</div>
+<div data-k-fw="React" hidden>
+<div class="k-code"><div class="k-ch"><h3>Install</h3><button type="button" class="k-btn" data-k-copy aria-label="Copy Install">Copy</button></div><pre tabindex="0" role="region" aria-label="Install" class="k-wrap"><code>npx shadcn add https://kindofui.vercel.app/r/react-select.json</code></pre></div>
+<p>Run the command in the folder of your project. It adds two files to src/kindofui/react: select.tsx and select.css.</p>
+<div class="k-code"><div class="k-ch"><h3>Example</h3><button type="button" class="k-btn" data-k-copy aria-label="Copy Example">Copy</button></div><pre tabindex="0" role="region" aria-label="Example"><code>import { useEffect, useRef, useState } from 'react';
+import { Select } from './kindofui/react/select';
+
+const states = [
+  { label: 'States', options: ['Goa', 'Karnataka', 'Maharashtra', 'Tamil Nadu'] },
+  { label: 'Union territories', options: ['Dadra and Nagar Haveli and Daman and Diu', 'Delhi'] }
+];
+const cities: Record&lt;string, string[]&gt; = {
+  Karnataka: ['Bengaluru', 'Hubballi', 'Mysuru'], Maharashtra: ['Mumbai', 'Nagpur', 'Nashik', 'Pune'],
+  'Tamil Nadu': ['Chennai', 'Coimbatore', 'Madurai'], 'Dadra and Nagar Haveli and Daman and Diu': ['Silvassa'], Delhi: ['New Delhi']
+};
+
+export default function App() {
+  const [state, setState] = useState('');
+  const [city, setCity] = useState('');
+  const [loading, setLoading] = useState(false);
+  const [error, setError] = useState&lt;'state' | 'city' | null&gt;(null);
+  const stateField = useRef&lt;HTMLSelectElement&gt;(null);
+  const cityField = useRef&lt;HTMLSelectElement&gt;(null);
+  const list = cities[state] ?? [];
+
+  // Put your own request here.
+  useEffect(() =&gt; {
+    if (!loading) return;
+    const timer = setTimeout(() =&gt; setLoading(false), 800);
+    return () =&gt; clearTimeout(timer);
+  }, [loading, state]);
+
+  const send = () =&gt; {
+    if (!state) { setError('state'); stateField.current?.focus(); }
+    else if (list.length &amp;&amp; !loading &amp;&amp; !city) { setError('city'); cityField.current?.focus(); }
+  };
+
+  return (
+    &lt;form noValidate onSubmit={e =&gt; { e.preventDefault(); send(); }}&gt;
+      &lt;Select ref={stateField} label=&quot;State&quot; name=&quot;state&quot; placeholder=&quot;Select a state&quot; options={states} value={state}
+        error={error === 'state' ? 'Select a state.' : undefined}
+        onChange={e =&gt; { setState(e.target.value); setCity(''); setError(null); setLoading(e.target.value !== ''); }} /&gt;
+      &lt;Select ref={cityField} label=&quot;City&quot; name=&quot;city&quot; placeholder=&quot;Select a city&quot; options={loading ? [] : list} value={city}
+        disabled={loading || !list.length} error={error === 'city' ? 'Select a city.' : undefined}
+        message={!state ? 'Select a state first.' : loading ? 'Loading cities…' : list.length ? undefined : `We have no centre in ${state} yet.`}
+        onChange={e =&gt; { setCity(e.target.value); setError(null); }} /&gt;
+      &lt;button&gt;Show centres&lt;/button&gt;
+    &lt;/form&gt;
+  );
+}</code></pre></div>
+<div class="k-code"><div class="k-ch"><h3>select.tsx</h3><button type="button" class="k-btn" data-k-copy aria-label="Copy select.tsx">Copy</button></div><pre tabindex="0" role="region" aria-label="select.tsx"><code>// Select, from kindofui: https://kindofui.vercel.app/patterns/select
+// SPDX-License-Identifier: MIT-0
+'use client';
+import { useId } from 'react';
+import type { ComponentProps, ReactNode } from 'react';
+import './select.css';
+
+export type SelectGroup = { label: string; options: readonly string[] };
+
+/** All attributes of a &lt;select&gt; work here too: value, defaultValue, onChange, name, required, ref. */
+export type SelectProps = Omit&lt;ComponentProps&lt;'select'&gt;, 'children' | 'multiple' | 'size'&gt; &amp; {
+  label: ReactNode;
+  options: readonly (string | SelectGroup)[];
+  /** The first line of the list. It has an empty value. */
+  placeholder?: string;
+  /** Says what is wrong. The field gets a red border. */
+  error?: string;
+  /** Says what happens, for example &quot;Loading cities…&quot;. */
+  message?: string;
+};
+
+export function Select({ label, options, placeholder, error, message, id, className = '', ...rest }: SelectProps) {
+  const own = useId();
+  const field = id ?? own;
+
+  return (
+    &lt;div className={`kui-select ${className}`.trim()}&gt;
+      &lt;label htmlFor={field}&gt;{label}&lt;/label&gt;
+      &lt;select {...rest} id={field} className={error ? 'bad' : undefined} aria-invalid={error ? true : undefined} aria-describedby={`${field}-note`}&gt;
+        {placeholder !== undefined &amp;&amp; &lt;option value=&quot;&quot;&gt;{placeholder}&lt;/option&gt;}
+        {options.map(o =&gt; typeof o === 'string'
+          ? &lt;option key={o}&gt;{o}&lt;/option&gt;
+          : &lt;optgroup key={o.label} label={o.label}&gt;{o.options.map(x =&gt; &lt;option key={x}&gt;{x}&lt;/option&gt;)}&lt;/optgroup&gt;)}
+      &lt;/select&gt;
+      &lt;p className=&quot;m&quot; id={`${field}-note`} aria-live=&quot;polite&quot;&gt;{error || message}&lt;/p&gt;
+    &lt;/div&gt;
+  );
+}</code></pre></div>
+<div class="k-code"><div class="k-ch"><h3>select.css</h3><button type="button" class="k-btn" data-k-copy aria-label="Copy select.css">Copy</button></div><pre tabindex="0" role="region" aria-label="select.css"><code>/* Select, from kindofui: https://kindofui.vercel.app/patterns/select
+   SPDX-License-Identifier: MIT-0 */
+.kui-select { --body: &quot;Figtree&quot;,system-ui,sans-serif; position: relative; overflow-wrap: break-word; font: 15px/1.55 system-ui, sans-serif; color-scheme: light; color: #1d2730; font-size: 13px; display: grid; justify-items: start; }
+/* fonts used (all on Google Fonts): Figtree */
+.kui-select, .kui-select *, .kui-select *::before, .kui-select *::after { box-sizing: border-box; }
+.kui-select button { font: inherit; cursor: pointer; }
+.kui-select [hidden] { display: none !important; }
+.kui-select form { display: grid; justify-items: start; }
+.kui-select label { font-weight: 600; margin-bottom: 4px; }
+.kui-select select { width: 100%; height: 38px; border: 1px solid #75818c; border-radius: 6px; padding: 0 8px; background: #fff; color: #1d2730; font: 14px var(--body); text-overflow: ellipsis; }
+.kui-select select:disabled { background: #eef1f3; border-color: #c5ccd2; color: #5a6670; opacity: 1; }
+.kui-select .bad { border-color: #b3261e; box-shadow: inset 0 0 0 1px #b3261e; }
+.kui-select .m { margin: 3px 0 7px; min-height: 18px; font-size: 12px; line-height: 1.5em; color: #56616b; }
+.kui-select .m[role=&quot;alert&quot;], .kui-select .bad+.m { color: #b3261e; font-weight: 600; }
+.kui-select button { min-height: 36px; padding: 5px 14px; border: 1px solid #75818c; border-radius: 6px; background: #fff; color: #1d2730; font: 600 13px/1.53847em var(--body); }
+@media (hover:hover) {
+  .kui-select button:hover { background: #eef1f3; }
+  .kui-select select:enabled:hover { border-color: #1d2730; }
+}</code></pre></div>
+<p>This is a React 19 component with TypeScript types. It uses only React and plain CSS. The files are yours, so you can change them.</p>
+</div>
+<div data-k-fw="Vue" hidden>
+<div class="k-code"><div class="k-ch"><h3>Install</h3><button type="button" class="k-btn" data-k-copy aria-label="Copy Install">Copy</button></div><pre tabindex="0" role="region" aria-label="Install" class="k-wrap"><code>npx shadcn add https://kindofui.vercel.app/r/select.json</code></pre></div>
+<p>Run the command in the folder of your project. It adds one file: <code>src/kindofui/select.js</code>. <a href="/parts/select.js" download>Or download the file.</a></p>
+<div class="k-code"><div class="k-ch"><h3>Use in Vue</h3><button type="button" class="k-btn" data-k-copy aria-label="Copy Use in Vue">Copy</button></div><pre tabindex="0" role="region" aria-label="Use in Vue" class="k-wrap"><code>&lt;script setup&gt;
+import './kindofui/select.js';
+&lt;/script&gt;
+
+&lt;template&gt;
+  &lt;component is=&quot;kui-select&quot; /&gt;
+&lt;/template&gt;</code></pre></div>
+<p>This is a custom element: one file that makes a new HTML tag. The text and data are fixed until you edit the file. The CSS of your page does not style the parts inside it. A value that a person enters does not go out with your form.</p>
+</div>
+<h2 class="k-h">More in Components and UX patterns</h2>
+<ul class="k-links">
+<li><a href="/patterns/rangeslider">Range slider</a><span>People drag a handle along a line to choose a value. Two handles choose a range. It is quick for a rough choice and slow for an exact number.</span></li>
+<li><a href="/patterns/datepicker">Date picker</a><span>A date field with a calendar next to it. The calendar helps people who need the day of the week or a day close to today.</span></li>
+<li><a href="/patterns/wheelpick">Wheel picker</a><span>Columns of values turn like wheels. The value in the middle is the choice. It works well by touch for lists in a known order, such as hours.</span></li>
+<li><a href="/patterns/fileupload">File upload</a><span>People give the page a file from their device. The rules for type and size come before the choice. Each file shows its name, its size and how far it is.</span></li>
+<li><a href="/patterns/formlayout">Form layout</a><span>One column, from top to bottom, in the order in which people think of the answers.</span></li>
+</ul>
+</main>
+<footer class="k-foot"><a href="/#select">See this pattern in the full library</a></footer>
+<div id="k-say" role="status" style="position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)"></div>
+</div>
+<script>
+document.querySelectorAll('.s-slct:not([data-started])').forEach(demo => {
+  // An id can be on a page only one time. The second copy gets "-copy2" after each id, the third "-copy3".
+  let copy = 1; while (document.querySelector(`.s-slct[data-started="${copy}"]`)) copy++;
+  demo.dataset.started = copy;
+  const end = copy > 1 ? '-copy' + copy : '';
+  const own = id => id.endsWith(end) ? id : id + end;
+  demo.querySelectorAll('[id], [for], [aria-describedby]').forEach(el => {
+    for (const name of ['id', 'for', 'aria-describedby']) if (el.hasAttribute(name)) el.setAttribute(name, el.getAttribute(name).split(' ').map(own).join(' '));
+  });
+  const $ = (s, r = demo) => r.querySelector(s.replace(/#[\w-]+/g, own)), $$ = (s, r = demo) => [...r.querySelectorAll(s.replace(/#[\w-]+/g, own))];
+
+  // select: the second list waits for the first one; it can load, fail or have nothing in it
+  (() => { const s = demo; const a = $('#sl-s', s), c = $('#sl-c', s), er = $('#sl-e', s), m = $('#sl-m', s), re = $('.re', s); let run = 0, fails = 1;
+    const CITY = { Goa: [], Karnataka: ['Bengaluru', 'Hubballi', 'Mysuru'], Maharashtra: ['Mumbai', 'Nagpur', 'Nashik', 'Pune'], 'Tamil Nadu': ['Chennai', 'Coimbatore', 'Madurai'], 'Dadra and Nagar Haveli and Daman and Diu': ['Silvassa'], Delhi: ['New Delhi'] };
+    const fill = (names, off, text) => { c.innerHTML = '<option value="">Select a city</option>'; names.forEach(n => c.add(new Option(n))); c.disabled = off; c.classList.remove('bad'); m.textContent = text; };
+    const load = () => { const st = a.value, me = ++run; re.hidden = true; if (!st) return fill([], true, 'Select a state first.'); fill([], true, 'Loading cities…');
+      setTimeout(() => { if (me !== run) return; if (st === 'Karnataka' && fails) { fails--; fill([], true, 'The cities did not load.'); c.classList.add('bad'); re.hidden = false; return; }
+        const n = CITY[st]; fill(n, !n.length, n.length ? '' : `We have no centre in ${st} yet.`); }, 800); };
+    const wrong = (el, p, t) => { el.classList.toggle('bad', !!t); if (t) el.setAttribute('aria-invalid', 'true'); else el.removeAttribute('aria-invalid'); p.textContent = t; };
+    a.addEventListener('change', () => { wrong(a, er, ''); load(); }); c.addEventListener('change', () => wrong(c, m, ''));
+    re.addEventListener('click', () => { load(); a.focus(); });
+    $('form', s).addEventListener('submit', e => { e.preventDefault(); if (!a.value) { wrong(a, er, 'Select a state.'); return a.focus(); } if (c.disabled) return; if (!c.value) { wrong(c, m, 'Select a city.'); return c.focus(); } m.textContent = `Centres in ${c.value} are on the map.`; });
+  })();
+});
+</script>
+<script>
+(() => {
+/* ---------- Break it, the button: only the open card and the pattern page have it. The first press loads the tool (src/break/break-it.js) ---------- */
+/* stands under the demo, in one bar with the State menu. code() gives the html, css and js that visitors copy. Returns a switch: true puts the bar in, false takes it out */
+function breakBar(stage, id, code) {
+  if (/^(kinetic|genz)$/.test(id)) return () => {};   /* a moving band of words and a collage: nothing to press, and their words run over the edges on purpose */
+  const root = document.createElement('div'); root.className = 'brk'; root.innerHTML = '<div class="brk-bar"><button type="button" class="brk-open" aria-expanded="false">Break it</button></div><p class="brk-say" role="status">Put this demo under stress. The result is measured here, in your browser.</p>';
+  const open = root.querySelector('button'), line = root.querySelector('p'); let tool = null, menu = null;
+  const load = () => window.kuiBreakIt ? 0 : new Promise((ok, no) => { const s = document.createElement('script'); s.src = '/patterns/break-it.js'; s.onload = ok; s.onerror = () => { s.remove(); no(); }; document.head.append(s); });
+  open.addEventListener('click', async () => { if (!tool) { try { await load(); } catch (_) { root.classList.remove('brk-two'); line.textContent = 'This tool did not load. Check the network, then press the button again.'; return; } root.classList.toggle('brk-two', !!menu); tool = tool || window.kuiBreakIt(stage, id, code, root); } tool(open.ariaExpanded !== 'true'); });
+  return on => { if (!on) { if (tool) tool(false); if (menu) stage.after(menu); root.remove(); return; }
+    menu = stage.parentNode.querySelector('.state-menu'); stage.after(root); if (!menu) return; root.prepend(menu); root.classList.add('brk-two');
+    /* "Long text" is in this bar, where it works together with the other stresses. The State menu keeps it in the code and in the prompt */
+    const o = [...menu.querySelectorAll('option')].find(x => x.textContent === 'Long text'); if (o) o.remove(); };
+}
+const st = document.querySelector('.k-demo .stage'), c = n => { const p = document.querySelector('[data-k-fw="HTML"] pre[aria-label="' + n + '"]'); return p ? p.textContent : ''; };
+breakBar(st, 'select', () => ({ html: c('HTML'), css: c('CSS'), js: c('JavaScript') }))(true);
+/* ---------- A demo that scrolls and holds nothing to focus: its frame takes the focus, so the arrow keys scroll it in every browser ---------- */
+/* Also on the pattern pages. Only while it scrolls. Copied code does not have it. A card is measured when it comes near the screen, not when the page loads */
+function rollKeys(stages) {
+  const FOC = 'a[href],button,input,select,textarea,summary,[tabindex],[contenteditable=true]', mine = new WeakMap();
+  const rolls = e => { const h = e.scrollHeight > e.clientHeight + 1, w = e.scrollWidth > e.clientWidth + 1; if ((!h && !w) || !e.clientWidth) return false; const c = e.ownerDocument.defaultView.getComputedStyle(e); return (h && /auto|scroll/.test(c.overflowY)) || (w && /auto|scroll/.test(c.overflowX)); };
+  const holds = e => [...e.querySelectorAll(FOC)].some(x => !mine.has(x) && x.tabIndex >= 0 && !x.disabled && x.checkVisibility({ visibilityProperty: true }));
+  function check(st) {
+    /* the keys of a list box or a menu come from its own control */
+    const all = [st, ...st.querySelectorAll('*')], on = all.filter(e => rolls(e) && (mine.has(e) || !e.matches('[tabindex="0"],input,select,textarea,[role=listbox],[role=menu]')) && !e.closest('[aria-hidden=true],[inert]') && !holds(e));
+    for (const e of all) {
+      if (on.includes(e)) { const add = mine.get(e) || {}; mine.set(e, add);
+        if (!e.hasAttribute('role') && /^(DIV|SPAN|PRE|FIGURE)$/.test(e.tagName)) add.role = 'group';
+        if (!e.hasAttribute('aria-label') && !e.hasAttribute('aria-labelledby')) add['aria-label'] = e === st ? 'Demo, scrolls' : 'Part of the demo, scrolls';
+        Object.assign(add, { tabindex: '0', 'data-roll': '' }); for (const k in add) if (e.getAttribute(k) !== add[k]) e.setAttribute(k, add[k]);
+      } else if (mine.has(e) && e !== e.ownerDocument.activeElement) { for (const k in mine.get(e)) e.removeAttribute(k); mine.delete(e); }
+    }
+  }
+  const wait = new Set(), soon = st => { if (!st || wait.has(st)) return; wait.add(st); setTimeout(() => { wait.delete(st); check(st); }, 300); };
+  const size = new ResizeObserver(es => es.forEach(x => soon(x.target)));
+  const words = new MutationObserver(ms => ms.forEach(m => soon((m.target.closest ? m.target : m.target.parentElement).closest('.stage'))));
+  const near = new IntersectionObserver(es => es.forEach(x => { if (!x.isIntersecting) return; near.unobserve(x.target); check(x.target); size.observe(x.target); words.observe(x.target, { childList: true, subtree: true, attributes: true, attributeFilter: ['hidden', 'data-state'] }); }), { rootMargin: '200px 0px' });
+  stages.forEach(st => near.observe(st));
+  return check;
+}
+window.kuiRolls = rollKeys([st]);
+})();
+</script>
+<script>
+(() => {
+  const say = document.getElementById('k-say');
+  document.querySelectorAll('[data-k-copy]').forEach(b => b.addEventListener('click', async () => {
+    const pre = b.closest('.k-code,.k-add').querySelector('pre'); let ok = true;
+    try { await navigator.clipboard.writeText(pre.textContent); } catch (_) { ok = false; const r = document.createRange(); r.selectNodeContents(pre); const s = getSelection(); s.removeAllRanges(); s.addRange(r); }
+    b.textContent = ok ? 'Copied' : 'Press Ctrl+C'; say.textContent = ok ? 'Copied' : 'The text is selected. Press Ctrl+C to copy it.';
+    setTimeout(() => { b.textContent = 'Copy'; say.textContent = ''; }, 2000);
+  }));
+})();
+(() => {
+  const pick = document.getElementById('k-pick'), show = v => document.querySelectorAll('[data-k-fw]').forEach(e => { e.hidden = e.dataset.kFw !== v; });
+  pick.hidden = false; let v = null; try { v = localStorage.getItem('kui-code'); } catch (_) {}
+  const old = [...pick.querySelectorAll('input')].find(i => i.value === v); if (old) old.checked = true;
+  show(pick.querySelector('input:checked').value);
+  pick.addEventListener('change', e => { show(e.target.value); try { localStorage.setItem('kui-code', e.target.value); } catch (_) {} });
+})();
+</script>
+</body>
+</html>

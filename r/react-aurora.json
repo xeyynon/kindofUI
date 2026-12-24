@@ -1,0 +1,25 @@
+{
+ "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+ "name": "react-aurora",
+ "type": "registry:item",
+ "title": "Aurora / mesh gradient for React",
+ "description": "Large, heavily blurred color blobs that slowly drift behind the content, like northern lights.",
+ "categories": [
+  "styles"
+ ],
+ "files": [
+  {
+   "path": "react/aurora.tsx",
+   "type": "registry:file",
+   "target": "~/src/kindofui/react/aurora.tsx",
+   "content": "// Aurora / mesh gradient, from kindofui: https://kindofui.vercel.app/patterns/aurora\n// SPDX-License-Identifier: MIT-0\n'use client';\nimport type { ComponentProps, ReactNode } from 'react';\nimport './aurora.css';\n\nexport type AuroraPanelProps = Omit<ComponentProps<'section'>, 'title'> & {\n  title?: ReactNode;\n  titleAs?: 'h1' | 'h2' | 'h3';\n};\n\n/** Soft coloured light that moves slowly behind your text. A <p> and a <button> in it get the look too. */\nexport function AuroraPanel({ title, titleAs: Title = 'h2', className = '', children, ...rest }: AuroraPanelProps) {\n  return (\n    <section {...rest} className={`kui-aurora ${className}`.trim()}>\n      <span className=\"blob b1\" aria-hidden=\"true\" /><span className=\"blob b2\" aria-hidden=\"true\" /><span className=\"blob b3\" aria-hidden=\"true\" />\n      <div className=\"in\">{title && <Title className=\"ti\">{title}</Title>}{children}</div>\n    </section>\n  );\n}\n"
+  },
+  {
+   "path": "react/aurora.css",
+   "type": "registry:file",
+   "target": "~/src/kindofui/react/aurora.css",
+   "content": "/* Aurora / mesh gradient, from kindofui: https://kindofui.vercel.app/patterns/aurora\n   SPDX-License-Identifier: MIT-0 */\n.kui-aurora { --display: \"Bricolage Grotesque\",system-ui,sans-serif; position: relative; overflow-wrap: break-word; font: 15px/1.55 system-ui, sans-serif; color-scheme: light; overflow: hidden; background: #070b1a; color: #fff; display: grid; place-items: center; text-align: center; min-height: 290px; }\n/* fonts used (all on Google Fonts): Bricolage Grotesque */\n.kui-aurora, .kui-aurora *, .kui-aurora *::before, .kui-aurora *::after { box-sizing: border-box; }\n.kui-aurora button { font: inherit; cursor: pointer; }\n.kui-aurora .blob { position: absolute; width: 220px; height: 220px; border-radius: 50%; filter: blur(50px); opacity: .75; animation: kui-aurora-drift 12s ease-in-out infinite alternate; }\n.kui-aurora .b1 { background: #00d4ff; left: -40px; top: -60px; }\n.kui-aurora .b2 { background: #a855f7; right: -40px; top: 20px; animation-delay: -4s; }\n.kui-aurora .b3 { background: #22c55e; left: 30%; bottom: -120px; animation-delay: -8s; }\n.kui-aurora .in { position: relative; display: grid; gap: 12px; justify-items: center; padding: 32px 20px; }\n.kui-aurora .ti { font: 800 32px/1 var(--display); margin: 0; letter-spacing: -.02em; }\n.kui-aurora p { margin: 0; font-size: 13px; opacity: .8; }\n.kui-aurora button { border: 0; background: #fff; color: #070b1a; padding: 9px 18px; border-radius: 999px; font-weight: 700; }\n@keyframes kui-aurora-drift { to{transform:translate(40px,30px) scale(1.15)} }\n.kui-aurora button:focus-visible { outline: 3px solid #8aa2ff; outline-offset: 2px; }\n@media (prefers-reduced-motion: reduce) {\n  .kui-aurora .blob { animation: none; }\n}\n"
+  }
+ ],
+ "docs": "React 19 and TypeScript. Import from ./kindofui/react/aurora. Help: https://kindofui.vercel.app/patterns/aurora"
+}

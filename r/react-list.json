@@ -1,0 +1,25 @@
+{
+ "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+ "name": "react-list",
+ "type": "registry:item",
+ "title": "List and divider for React",
+ "description": "A list shows items of one kind, one below the other. The part that people look for, here the time, stands in the same place in each row. A divider is a thin line between groups. Space can often do its job. A line after each item adds noise when the rows are short.",
+ "categories": [
+  "interaction"
+ ],
+ "files": [
+  {
+   "path": "react/list.tsx",
+   "type": "registry:file",
+   "target": "~/src/kindofui/react/list.tsx",
+   "content": "// List and divider, from kindofui: https://kindofui.vercel.app/patterns/list\n// SPDX-License-Identifier: MIT-0\nimport { useId } from 'react';\nimport type { ComponentProps, ReactNode } from 'react';\nimport './list.css';\n\nexport type ListItem = {\n  id: string | number;\n  /** The part that people look for, for example a time. It stands in the same place in each row. */\n  lead?: ReactNode;\n  text: ReactNode;\n  note?: ReactNode;\n};\nexport type ListGroup = { id: string | number; title: ReactNode; items: readonly ListItem[]; /** Shows when the group has no items. */ empty?: ReactNode };\n\nexport type GroupedListProps = Omit<ComponentProps<'div'>, 'children'> & {\n  groups: readonly ListGroup[];\n  /** A thin line after each item too. It helps when the rows are long. */\n  lines?: boolean;\n};\n\n/** Groups of items, with a divider between the groups. */\nexport function GroupedList({ groups, lines = false, className = '', ...rest }: GroupedListProps) {\n  const id = useId();\n  return (\n    <div {...rest} className={`kui-list ${lines ? 'lines' : ''} ${className}`.trim()}>\n      {groups.map((g, n) => (\n        <div key={g.id}>\n          {n > 0 && <hr />}\n          <b className=\"d\" id={`${id}-${g.id}`}>{g.title}</b>\n          {g.items.length ? (\n            <ul aria-labelledby={`${id}-${g.id}`}>\n              {g.items.map(i => <li key={i.id}><span className=\"lead\">{i.lead}</span><span>{i.text}{i.note && <small>{i.note}</small>}</span></li>)}\n            </ul>\n          ) : g.empty && <p>{g.empty}</p>}\n        </div>\n      ))}\n    </div>\n  );\n}\n"
+  },
+  {
+   "path": "react/list.css",
+   "type": "registry:file",
+   "target": "~/src/kindofui/react/list.css",
+   "content": "/* List and divider, from kindofui: https://kindofui.vercel.app/patterns/list\n   SPDX-License-Identifier: MIT-0 */\n.kui-list, .kui-list *, .kui-list *::before, .kui-list *::after { box-sizing: border-box; }\n.kui-list { position: relative; overflow-wrap: break-word; font: 15px/1.55 system-ui, sans-serif; color-scheme: light; color: #26241f; font-size: 14px; display: block; }\n.kui-list .d { display: block; font-size: 13px; color: #6d5a2a; }\n.kui-list ul { list-style: none; margin: 0; padding: 0; }\n.kui-list li { margin: 0; display: grid; grid-template-columns: 52px 1fr; padding: 3px 0; line-height: 1.35715em; }\n.kui-list.lines li { padding: 5px 0; }\n.kui-list.lines li:not(:last-child) { border-bottom: 1px solid #cfc8b8; }\n.kui-list time { color: #5f5a4f; font-variant-numeric: tabular-nums; }\n.kui-list small { display: block; font-size: 12px; line-height: 1.33334em; color: #5f5a4f; }\n.kui-list hr { height: 0; border: 0; border-top: 1px solid #cfc8b8; margin: 8px 0; }\n.kui-list .lead { color: #5f5a4f; font-variant-numeric: tabular-nums; }\n.kui-list p { margin: 2px 0; color: #5f5a4f; }\n"
+  }
+ ],
+ "docs": "React 19 and TypeScript. Import from ./kindofui/react/list. Help: https://kindofui.vercel.app/patterns/list"
+}

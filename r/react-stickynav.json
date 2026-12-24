@@ -1,0 +1,25 @@
+{
+ "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+ "name": "react-stickynav",
+ "type": "registry:item",
+ "title": "Top navbar (sticky header) for React",
+ "description": "A horizontal menu at the top that stays pinned while the page scrolls under it.",
+ "categories": [
+  "navigation"
+ ],
+ "files": [
+  {
+   "path": "react/stickynav.tsx",
+   "type": "registry:file",
+   "target": "~/src/kindofui/react/stickynav.tsx",
+   "content": "// Top navbar (sticky header), from kindofui: https://kindofui.vercel.app/patterns/stickynav\n// SPDX-License-Identifier: MIT-0\nimport type { ComponentProps, MouseEvent, ReactNode } from 'react';\nimport './stickynav.css';\n\nexport type NavbarProps = Omit<ComponentProps<'header'>, 'children'> & {\n  brand: ReactNode;\n  /** The name of the links, for a screen reader. */\n  label: string;\n  links: readonly { label: ReactNode; href: string }[];\n  /** The address of the page that is open. */\n  current?: string;\n  /** Runs before a link opens. With a router: call e.preventDefault() and go to the address yourself. */\n  onLink?: (href: string, e: MouseEvent<HTMLAnchorElement>) => void;\n};\n\n/** Stays at the top while the page scrolls. For jumps inside the page, set scroll-padding-top on the page, so the bar covers no heading. */\nexport function Navbar({ brand, label, links, current, onLink, className = '', ...rest }: NavbarProps) {\n  return (\n    <header {...rest} className={`kui-stickynav hd ${className}`.trim()}>\n      <b>{brand}</b>\n      <nav aria-label={label}>\n        {links.map(l => <a key={l.href} href={l.href} aria-current={l.href === current ? 'page' : undefined} onClick={e => onLink?.(l.href, e)}>{l.label}</a>)}\n      </nav>\n    </header>\n  );\n}\n"
+  },
+  {
+   "path": "react/stickynav.css",
+   "type": "registry:file",
+   "target": "~/src/kindofui/react/stickynav.css",
+   "content": "/* Top navbar (sticky header), from kindofui: https://kindofui.vercel.app/patterns/stickynav\n   SPDX-License-Identifier: MIT-0 */\n.kui-stickynav { --display: \"Bricolage Grotesque\",system-ui,sans-serif; position: relative; overflow-wrap: break-word; font: 15px/1.55 system-ui, sans-serif; color: #1f2430; color-scheme: light; }\n/* fonts used (all on Google Fonts): Bricolage Grotesque */\n.kui-stickynav, .kui-stickynav *, .kui-stickynav *::before, .kui-stickynav *::after { box-sizing: border-box; }\n.kui-stickynav.hd { position: sticky; top: 0; background: rgba(255,255,255,.9); backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px); border-bottom: 1px solid #e5e7eb; display: flex; justify-content: space-between; align-items: center; padding: 10px 14px; font-size: 12px; z-index: 1; }\n.kui-stickynav.hd b { font-family: var(--display); font-size: 15px; }\n.kui-stickynav b { font-family: var(--display); font-size: 15px; }\n.kui-stickynav nav { display: flex; flex-wrap: wrap; gap: 0 12px; }\n.kui-stickynav a { padding: 4px 0; color: #555; text-decoration: none; }\n.kui-stickynav a:hover { text-decoration: underline; }\n.kui-stickynav a[aria-current] { color: #1f2430; font-weight: 600; }\n"
+  }
+ ],
+ "docs": "React 19 and TypeScript. Import from ./kindofui/react/stickynav. Help: https://kindofui.vercel.app/patterns/stickynav"
+}

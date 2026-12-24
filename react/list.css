@@ -1,0 +1,14 @@
+/* List and divider, from kindofui: https://kindofui.vercel.app/patterns/list
+   SPDX-License-Identifier: MIT-0 */
+.kui-list, .kui-list *, .kui-list *::before, .kui-list *::after { box-sizing: border-box; }
+.kui-list { position: relative; overflow-wrap: break-word; font: 15px/1.55 system-ui, sans-serif; color-scheme: light; color: #26241f; font-size: 14px; display: block; }
+.kui-list .d { display: block; font-size: 13px; color: #6d5a2a; }
+.kui-list ul { list-style: none; margin: 0; padding: 0; }
+.kui-list li { margin: 0; display: grid; grid-template-columns: 52px 1fr; padding: 3px 0; line-height: 1.35715em; }
+.kui-list.lines li { padding: 5px 0; }
+.kui-list.lines li:not(:last-child) { border-bottom: 1px solid #cfc8b8; }
+.kui-list time { color: #5f5a4f; font-variant-numeric: tabular-nums; }
+.kui-list small { display: block; font-size: 12px; line-height: 1.33334em; color: #5f5a4f; }
+.kui-list hr { height: 0; border: 0; border-top: 1px solid #cfc8b8; margin: 8px 0; }
+.kui-list .lead { color: #5f5a4f; font-variant-numeric: tabular-nums; }
+.kui-list p { margin: 2px 0; color: #5f5a4f; }

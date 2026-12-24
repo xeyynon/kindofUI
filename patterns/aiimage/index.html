@@ -1,0 +1,594 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script>try{var kt=localStorage.getItem("kui-theme");if(kt==="light"||kt==="dark")document.documentElement.setAttribute("data-theme",kt)}catch(e){}</script>
+<script>window.va=window.va||function(){(window.vaq=window.vaq||[]).push(arguments)};</script>
+<script defer src="/_vercel/insights/script.js"></script>
+<script>addEventListener("load",function(){try{navigator.serviceWorker.register("/sw.js").catch(function(){})}catch(e){}})</script>
+<title>Change one part of a picture: live demo, when to use it and code | kindofui</title>
+<meta name="description" content="People mark one part of a picture that the AI made and say what must change there. The AI makes a new picture and keeps the rest.">
+<link rel="canonical" href="https://kindofui.vercel.app/patterns/aiimage">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="kindofui">
+<meta property="og:title" content="Change one part of a picture: live demo, when to use it and code | kindofui">
+<meta property="og:description" content="People mark one part of a picture that the AI made and say what must change there. The AI makes a new picture and keeps the rest.">
+<meta property="og:url" content="https://kindofui.vercel.app/patterns/aiimage">
+<meta property="og:image" content="https://kindofui.vercel.app/docs/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" type="image/png" href="/patterns/icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&amp;family=Figtree:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@400;600&amp;display=swap">
+<style>
+:root{--k-bg:#eceff3;--k-surface:#fff;--k-fg:#151821;--k-muted:#596273;--k-line:#d5dae2;--k-field:#6f7888;--k-accent:#3557e0}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--k-bg:#0e1015;--k-surface:#171a21;--k-fg:#e7e9ee;--k-muted:#9aa3b2;--k-line:#2a2f3a;--k-field:#68717f;--k-accent:#8aa2ff;color-scheme:dark}}
+:root[data-theme="dark"]{--k-bg:#0e1015;--k-surface:#171a21;--k-fg:#e7e9ee;--k-muted:#9aa3b2;--k-line:#2a2f3a;--k-field:#68717f;--k-accent:#8aa2ff;color-scheme:dark}
+body{margin:0;background:var(--k-bg);color:var(--k-fg);font:400 16px/1.6 Figtree,system-ui,sans-serif}
+.k-page{max-width:760px;margin:0 auto;padding:0 max(16px,env(safe-area-inset-right,0px)) 64px max(16px,env(safe-area-inset-left,0px))}
+.k-page.k-wide{max-width:1240px}
+.k-top{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:4px 20px;min-height:68px;border-bottom:1px solid var(--k-line);margin-bottom:32px}
+.k-brand{font:700 25px/1.2 "Bricolage Grotesque",system-ui,sans-serif;color:var(--k-fg);text-decoration:none}
+.k-top nav{display:flex;gap:20px}
+.k-top a,.k-links a{display:inline-flex;align-items:center;min-height:44px}
+.k-page a{color:var(--k-fg);text-underline-offset:3px}
+.k-top nav a{font-size:14px;font-weight:500;text-decoration:none}
+.k-page a:hover{text-decoration:underline}
+.k-page a:focus-visible,.k-btn:focus-visible,.k-code pre:focus-visible,.k-add pre:focus-visible{outline:2px solid var(--k-accent);outline-offset:2px}
+.k-sec{margin:0 0 4px;font-size:14px;color:var(--k-muted)}
+.k-page h1{margin:0 0 12px;font:700 39px/1.12 "Bricolage Grotesque",system-ui,sans-serif;letter-spacing:-.02em;overflow-wrap:anywhere}
+.k-page h2.k-h{margin:40px 0 12px;font:700 25px/1.15 "Bricolage Grotesque",system-ui,sans-serif;letter-spacing:-.01em}
+.k-lead{margin:0 0 24px;font-size:20px;line-height:1.5}
+.k-demo{border:1px solid var(--k-line);border-radius:14px;overflow:hidden;background:var(--k-surface)}
+.k-facts{margin:24px 0 0}
+.k-facts div{padding:12px 0;border-bottom:1px solid var(--k-line)}
+.k-facts dt{font-weight:600}
+.k-facts dd{margin:0;color:var(--k-muted);overflow-wrap:anywhere}
+.k-facts ul{margin:0;padding:0 0 0 20px}
+.k-facts li{margin:2px 0}
+.k-sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.k-code,.k-add{margin:0 0 20px}
+.k-ch{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:8px}
+.k-ch h3{margin:0;font:600 16px/1.4 Figtree,system-ui,sans-serif}
+.k-code pre,.k-add pre{margin:0;max-height:360px;overflow:auto;padding:14px;border:1px solid var(--k-line);border-radius:10px;background:var(--k-surface);color:var(--k-fg);font:13px/1.55 "JetBrains Mono",ui-monospace,monospace;tab-size:2}
+.k-code pre.k-wrap{white-space:pre-wrap;overflow-wrap:anywhere}
+.k-more summary{display:list-item;padding:10px 0;font-weight:600;cursor:pointer}
+.k-more p{margin:0 0 12px;color:var(--k-muted)}
+.k-btn{min-height:36px;padding:0 12px;border:1px solid var(--k-line);border-radius:10px;background:var(--k-surface);color:var(--k-fg);font:500 14px/1.2 Figtree,system-ui,sans-serif;cursor:pointer}
+.k-btn:hover{border-color:var(--k-field)}
+.k-pick{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin:0 0 20px;padding:0;border:0;min-width:0}
+.k-pick[hidden],[data-k-fw][hidden]{display:none}
+.k-pick legend{float:left;margin-right:4px;padding:0;color:var(--k-muted)}
+.k-pick label{position:relative}
+.k-pick input{position:absolute;opacity:0;width:1px;height:1px}
+.k-pick span{display:inline-flex;align-items:center;min-height:36px;padding:0 14px;border:1px solid var(--k-line);border-radius:10px;background:var(--k-surface);font:500 14px/1.2 Figtree,system-ui,sans-serif;cursor:pointer}
+.k-pick input:checked+span{background:var(--k-fg);border-color:var(--k-fg);color:var(--k-bg)}
+.k-pick input:focus-visible+span{outline:2px solid var(--k-accent);outline-offset:2px}
+[data-k-fw]>p{margin:0 0 20px}
+[data-k-fw]>p code{font:14px/1.5 "JetBrains Mono",ui-monospace,monospace;overflow-wrap:anywhere}
+.k-shot{margin:6px 0 4px}
+.k-shot>a{display:block;width:fit-content;max-width:100%}
+.k-shot>a[hidden]{display:none}
+.k-shot img{display:block;max-width:100%;height:auto;border:1px solid var(--k-line);border-radius:8px;box-sizing:border-box}
+.k-shot figcaption{margin-top:10px}
+.k-shot figcaption p{margin:0 0 4px}
+.k-shot .k-small{font-size:14px}
+.k-shot b{font-weight:600;color:var(--k-fg)}
+.k-links{list-style:none;margin:0;padding:0}
+.k-links li{border-bottom:1px solid var(--k-line);padding:4px 0 10px}
+.k-links span{display:block;font-size:14px;color:var(--k-muted)}
+.k-wide .k-links{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,340px),1fr));gap:0 32px}
+.k-keys dl{margin:0}
+.k-keys dl>div{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2fr);gap:0 20px;padding:8px 0;border-bottom:1px solid var(--k-line)}
+.k-keys dd{margin:0;color:var(--k-muted)}
+.k-keys h3{margin:20px 0 4px;font:600 16px/1.4 Figtree,system-ui,sans-serif}
+.k-keys kbd{display:inline-block;padding:0 7px;border:1px solid var(--k-line);border-radius:6px;background:var(--k-surface);font:500 14px/1.6 Figtree,system-ui,sans-serif;white-space:nowrap}
+.k-keys p{margin:12px 0 0;font-size:14px;color:var(--k-muted)}
+.k-foot{margin-top:48px;font-size:14px;color:var(--k-muted)}
+@media (max-width:640px){.k-page h1{font-size:31px}.k-lead{font-size:16px}}
+@media (max-width:430px){.k-keys dl>div{grid-template-columns:minmax(0,1fr)}}
+@media (pointer:coarse){.k-btn,.k-pick span{min-height:44px}}
+@media (forced-colors:active){.k-pick input:checked+span{forced-color-adjust:none;background:Highlight;color:HighlightText}}
+@media (prefers-reduced-motion:reduce){.k-demo *,.k-demo *::before,.k-demo *::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}}
+</style>
+<style>
+:root { --body: "Figtree",system-ui,sans-serif; }
+/* fonts used (all on Google Fonts): Figtree */
+/* the tag styles of your page do not change this demo */
+.s-aiim :where(button, input, label, p) { all: revert; }
+/* base styles the site gives every demo (scoped to this demo) */
+.s-aiim, .s-aiim *, .s-aiim *::before, .s-aiim *::after { box-sizing: border-box; }
+.s-aiim { position: relative; height: 290px; border-bottom: 1px solid transparent; overflow: hidden auto; overflow-wrap: break-word; font: 15px/1.55 system-ui, sans-serif; color: #1f2430; color-scheme: light; }
+.s-aiim button { font: inherit; cursor: pointer; }
+[hidden] { display: none !important; }
+.s-ai.s-pb .bad { margin: 0 -20px; }
+.s-ai { height: 340px; display: flex; flex-direction: column; padding-bottom: 0; }
+.s-ai>* { flex: none; }
+.s-ai .bad { align-self: stretch; margin: auto -18px 0; min-height: 36px; padding: 0 16px; display: flex; align-items: center; justify-content: space-between; gap: 10px; border-top: 1px solid #e3e6ec; background: #fff; font-size: 12px; color: #5b6475; }
+.s-ai .bad .fail { border: 0; background: none; padding: 4px 0; min-height: 28px; font: 500 12px var(--body); color: #3c4454; text-align: left; text-decoration: underline; text-decoration-color: #a3aab8; text-underline-offset: 3px; }
+.s-ai .bad .fail:hover { text-decoration-color: currentColor; }
+.s-ai .bad span { white-space: nowrap; }
+.s-ai .b { min-height: 30px; padding: 4px 11px; border: 1px solid #b9c0cc; border-radius: 7px; background: #fff; color: #1f2430; font: 500 12.5px/1.3 var(--body); white-space: nowrap; }
+.s-ai .b:hover { background: #f3f5f8; }
+.s-ai .b.p { background: #1f2430; border-color: #1f2430; color: #fff; }
+.s-ai .b.p:hover { background: #343b4b; }
+.s-ai .b:disabled { color: #6b7280; background: #f3f5f8; cursor: default; }
+.s-ai .row { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
+.s-ai p { margin: 0; }
+.s-ai .err { color: #b42318; }
+.s-ai svg { flex: none; }
+.s-ai .vh { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+@media (max-width:360px) {
+  .s-ai { height: 390px; }
+}
+@media (pointer:coarse) {
+  .s-ai .b,.s-ai .bad .fail { min-height: 34px; }
+}
+.s-voice.s-ai { background: #161a22; gap: 10px; --ring: #9db4ff; }
+.s-ai .q,.s-ailm .u { justify-self: end; align-self: end; max-width: 88%; background: #eef0f4; border-radius: 12px; padding: 6px 12px; }
+.s-ai .hd { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
+.s-aic { background: #fff; color: #1f2430; padding: 16px 18px 0; font: 13px/1.5 var(--body); gap: 8px; }
+.s-aic .st { min-height: 20px; color: #3c4454; }
+.s-aic .st.err { color: #b42318; }
+.s-aic .sm { font-size: 12px; color: #5b6475; }
+.s-aic ul { list-style: none; margin: 0; padding: 0; }
+.s-aic input:not([type="checkbox"]),.s-aic textarea { width: 100%; height: 32px; min-width: 0; border: 1px solid #868e9c; border-radius: 7px; padding: 0 10px; font: 13px var(--body); color: #1f2430; background: #fff; }
+.s-aiim .im { display: grid; grid-template-columns: minmax(88px,190px) minmax(148px,1fr); gap: 14px; align-items: start; }
+.s-aiim .ps { display: block; width: 100%; height: auto; border-radius: 4px; }
+.s-aiim .ps text { font-family: var(--body); }
+.s-aiim .ct { display: grid; grid-template-columns: minmax(0,1fr); gap: 8px; justify-items: start; }
+.s-aiim .b { white-space: normal; text-align: left; }
+.s-aiim .pt { display: flex; flex-wrap: wrap; gap: 6px; }
+.s-aiim .pt [aria-pressed="true"] { background: #1f2430; border-color: #1f2430; color: #fff; }
+.s-aiim .er { display: flex; flex-wrap: wrap; gap: 6px; }
+@media (max-width:360px) {
+  .s-aiim .im { grid-template-columns: 88px minmax(0,1fr); gap: 12px; }
+}
+
+</style>
+<style>
+/* ---------- Break it: the bar under the open demo, in the look of the State menu (src/js/30-break-it.js) ---------- */
+.brk{display:flex;flex-wrap:wrap;gap:6px 16px;align-items:center;padding:10px 20px;border-bottom:1px solid var(--k-line,var(--line,#d5dae2));background:var(--k-surface,var(--surface,#fff));color:var(--k-muted,var(--muted,#596273));font:400 14px/1.5 system-ui,sans-serif;font-family:var(--body,Figtree,system-ui,sans-serif)}
+.brk .state-menu{flex:1 1 420px;padding:0;border:0;background:none}
+.brk-bar,.brk-set{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+.brk-set[hidden],.brk-set [hidden],.brk-in .state-menu,.brk-two:not(.brk-in) .brk-say{display:none}
+.brk button{min-height:36px;padding:0 12px;border:1px solid var(--k-field,var(--field-line,#6f7888));border-radius:8px;background:var(--k-surface,var(--surface,#fff));color:var(--k-fg,var(--fg,#151821));font:inherit;font-weight:500;cursor:pointer}
+.brk button[aria-pressed="true"]{border-color:var(--k-fg,var(--fg,#151821));background:var(--k-fg,var(--fg,#151821));color:var(--k-surface,var(--surface,#fff))}
+.brk .brk-reset{padding:0 4px;border-color:transparent;text-decoration:underline;text-underline-offset:3px}
+.brk .brk-reset[aria-disabled="true"]{color:var(--k-muted,var(--muted,#596273));text-decoration:none;cursor:default}
+.brk button:focus-visible{outline:2px solid var(--k-accent,var(--accent,#3557e0));outline-offset:2px}
+.brk-say{flex:1 1 300px;min-width:0;margin:0;font:inherit;overflow-wrap:anywhere}
+.brk-in .brk-bar{flex:1 1 100%}
+.brk-in .brk-say{min-height:42px;color:var(--k-fg,var(--fg,#151821))}
+.brk-away{display:none!important}
+.brk-box{position:relative;border-bottom:1px solid var(--k-line,var(--line,#d5dae2))}
+.brk-frame{position:absolute;top:0;left:0;display:block;width:100%;height:290px;margin:0 auto;border:0;visibility:hidden;background:#fff;color-scheme:light}
+.brk-frame.brk-on{position:static;visibility:visible}
+.brk-frame.brk-off{pointer-events:none}
+@media (pointer:coarse){.brk button{min-height:44px}}
+@media (forced-colors:active){.brk button[aria-pressed="true"]{forced-color-adjust:none;background:Highlight;color:HighlightText}}
+/* ---------- The focus ring of a demo that scrolls can be seen: inside the frame, or around a row in it (src/js/31-scroll-keys.js) ---------- */
+[data-roll]:focus-visible{outline:2px solid var(--ring,#3557e0);outline-offset:2px}
+.stage[data-roll]:focus-visible{outline-offset:-3px}
+</style>
+</head>
+<body>
+<div class="k-page">
+<header class="k-top"><a class="k-brand" href="/">kindofui</a><nav aria-label="Site"><a href="/patterns/">All patterns</a><a href="/guides/">Guides</a><a href="https://github.com/xeyynon/kindofUI">GitHub</a></nav></header>
+<main>
+<p class="k-sec">AI patterns</p>
+<h1>Change one part of a picture</h1>
+<p class="k-lead">People mark one part of a picture that the AI made and say what must change there. The AI makes a new picture and keeps the rest. A line says what changed, and Undo brings the old picture back. An edit can also change a part that nobody marked. Then the screen names that change and offers to repair it.</p>
+<div class="k-demo" role="group" aria-label="Live demo: Change one part of a picture">
+<!-- The line with "Make it fail" and "Scripted demo" is only for this demo. Leave it out of the product, and keep the way back that it shows. -->
+<div class="stage s-aiim s-aic s-ai">
+    <div class="im">
+      <svg class="ps" viewBox="0 0 150 200" role="img" aria-label="Poster"><rect class="sky" width="150" height="128" fill="#cfe3ea"></rect><circle class="sun" cx="112" cy="34" r="13" fill="#f4d58a"></circle><path d="M0 128h150v72H0z" fill="#2f6f86"></path><path d="M0 140q19-7 37 0t38 0 37 0 38 0v8H0z" fill="#26596c"></path><path d="M36 122h72l-12 18H48z" fill="#7a4a2b"></path><path d="M71 40h3v82h-3z" fill="#5d3820"></path><path class="sail" d="M77 44l34 70H77z" fill="#fbf7ee"></path><path d="M68 58v56H44z" fill="#e9e1cf"></path><text x="75" y="168" text-anchor="middle" font-size="17" font-weight="700" fill="#fff">Boat day</text><text class="dt" x="75" y="186" text-anchor="middle" font-size="12" fill="#fff">14 June, 10 AM</text><rect class="mk" fill="none" stroke="#1f2430" stroke-width="1.5" stroke-dasharray="4 3"></rect></svg>
+      <div class="ct">
+        <div class="pt" role="group" aria-label="Part to change"><button type="button" class="b" aria-pressed="true">Sail</button><button type="button" class="b" aria-pressed="false">Sky</button><button type="button" class="b" aria-pressed="false">Date</button></div>
+        <label for="im-i">What must change?</label><input id="im-i" autocomplete="off" readonly="">
+        <button type="button" class="b p go">Change this part</button>
+        <button type="button" class="b un" hidden="">Undo</button>
+        <p class="st" role="status"></p>
+        <div class="er" hidden=""><button type="button" class="b p fx">Put the date back</button><button type="button" class="b bk">Go back</button></div>
+      </div>
+    </div>
+    <div class="bad"><button type="button" class="fail">Make it fail: the date changes too</button><span>Scripted demo</span></div>
+  </div>
+
+</div>
+<dl class="k-facts">
+<div><dt>Also called</dt><dd>inpainting, region edit, generative fill.</dd></div>
+<div><dt>Good for</dt><dd>Posters, product pictures and other pictures that are almost right.</dd></div>
+<div><dt>Watch out</dt><dd>A new picture for each small wish, because the good parts are lost.</dd></div>
+<div><dt>Use something else when</dt><dd><ul><li>People want a new version of the whole result: <a href="/patterns/regenerate">Regenerate and refine</a></li><li>The result is a text: <a href="/patterns/suggestedit">Suggested changes in the text</a></li><li>Two results are both good, and people must choose: <a href="/patterns/compareanswers">Compare two answers</a></li></ul></dd></div>
+<div><dt>Make it work for everyone</dt><dd><ul><li>Describe the picture in words, and change the words when the picture changes. WCAG 2.2, Non-text Content (1.1.1). The demo does this.</li><li>Let people choose the part with a button too. Not everyone can draw on a picture. WCAG 2.2, Dragging Movements (2.5.7). The demo does this.</li><li>Say in text what changed. People who cannot see the picture need it. WCAG 2.2, Status Messages (4.1.3). The demo does this.</li></ul></dd></div>
+<div><dt>Seen in</dt><dd>ChatGPT, Midjourney.</dd></div>
+<div><dt>Source</dt><dd>Platform guide, <a href="https://help.openai.com/en/articles/9055440-editing-your-images-with-chatgpt-images#:~:text=Edits%20may%20extend%20beyond%20the%20area%20you%20select">OpenAI, Images in ChatGPT</a>: “Edits may extend beyond the area you select.” It backs: “An edit can also change a part that nobody marked”. The page tells about one product. Quote found on 25 Dec 2026.<br>Platform guide, <a href="https://developer.apple.com/design/human-interface-guidelines/generative-ai">Apple, Generative AI</a>: “Make it easy for people to refine or revert generated results”. It backs: “Undo brings the old picture back”. Quote found on 25 Dec 2026.</dd></div>
+<div><dt>Browser support</dt><dd>Works in all major browsers (Baseline Widely available). Browsers support every web feature that the site found in this code.</dd></div>
+</dl>
+<h2 class="k-h">Prompt for an AI assistant</h2>
+<div class="k-code"><div class="k-ch"><h3>Prompt</h3><button type="button" class="k-btn" data-k-copy aria-label="Copy Prompt">Copy</button></div><pre tabindex="0" role="region" aria-label="Prompt" class="k-wrap"><code>Build this AI interface pattern for my app: Change one part of a picture.
+
+What it is: People mark one part of a picture that the AI made and say what must change there. The AI makes a new picture and keeps the rest. A line says what changed, and Undo brings the old picture back. An edit can also change a part that nobody marked. Then the screen names that change and offers to repair it.
+Also called: inpainting, region edit, generative fill
+Good for: Posters, product pictures and other pictures that are almost right.
+Watch out: A new picture for each small wish, because the good parts are lost.
+Use something else when:
+- People want a new version of the whole result: Regenerate and refine
+- The result is a text: Suggested changes in the text
+- Two results are both good, and people must choose: Compare two answers
+Make it work for everyone:
+- Describe the picture in words, and change the words when the picture changes. WCAG 2.2, Non-text Content (1.1.1). The demo does this.
+- Let people choose the part with a button too. Not everyone can draw on a picture. WCAG 2.2, Dragging Movements (2.5.7). The demo does this.
+- Say in text what changed. People who cannot see the picture need it. WCAG 2.2, Status Messages (4.1.3). The demo does this.
+Seen in: ChatGPT, Midjourney.
+Source: Platform guide, OpenAI, &quot;Images in ChatGPT&quot;: &quot;Edits may extend beyond the area you select.&quot; It backs: &quot;An edit can also change a part that nobody marked&quot;. The page tells about one product. https://help.openai.com/en/articles/9055440-editing-your-images-with-chatgpt-images (quote found on 25 Dec 2026) Platform guide, Apple, &quot;Generative AI&quot;: &quot;Make it easy for people to refine or revert generated results&quot;. It backs: &quot;Undo brings the old picture back&quot;. https://developer.apple.com/design/human-interface-guidelines/generative-ai (quote found on 25 Dec 2026)
+Browser support: Works in all major browsers (Baseline Widely available). Browsers support every web feature that the site found in this code.
+
+Requirements:
+1. Match my existing stack, components and design tokens. If I have none, use semantic HTML, CSS and a little vanilla JavaScript.
+2. Every control must work with the keyboard and show a visible focus ring.
+3. Keep text contrast at WCAG AA or better (4.5:1 for body text, 3:1 for large text and icons).
+4. Respect prefers-reduced-motion. Keep any motion calm and short.
+5. Make it work from 320px wide to large desktops, with no sideways scroll.
+6. Use realistic content instead of lorem ipsum. Do not add features that I did not ask for.
+7. Target browsers: use web features that are Baseline Widely available. If you use newer ones (see Browser support), add a fallback.
+
+Use the kindofui reference code below for the look and behaviour. Adapt it to my project. Do not paste it as is.
+
+Important: The line with &quot;Make it fail&quot; and &quot;Scripted demo&quot; is only for this demo. Leave it out of the product, and keep the way back that it shows.</code></pre></div>
+<h2 class="k-h">Code</h2>
+<fieldset class="k-pick" id="k-pick" hidden><legend>Code for</legend><label><input type="radio" name="k-fw" value="HTML" checked><span>HTML</span></label><label><input type="radio" name="k-fw" value="React"><span>React</span></label><label><input type="radio" name="k-fw" value="Vue"><span>Vue</span></label></fieldset>
+<div data-k-fw="HTML">
+<div class="k-code"><div class="k-ch"><h3>HTML</h3><button type="button" class="k-btn" data-k-copy aria-label="Copy HTML">Copy</button></div><pre tabindex="0" role="region" aria-label="HTML"><code>&lt;!-- The line with &quot;Make it fail&quot; and &quot;Scripted demo&quot; is only for this demo. Leave it out of the product, and keep the way back that it shows. --&gt;
+&lt;div class=&quot;stage s-aiim s-aic s-ai&quot;&gt;
+    &lt;div class=&quot;im&quot;&gt;
+      &lt;svg class=&quot;ps&quot; viewBox=&quot;0 0 150 200&quot; role=&quot;img&quot; aria-label=&quot;Poster&quot;&gt;&lt;rect class=&quot;sky&quot; width=&quot;150&quot; height=&quot;128&quot; fill=&quot;#cfe3ea&quot;&gt;&lt;/rect&gt;&lt;circle class=&quot;sun&quot; cx=&quot;112&quot; cy=&quot;34&quot; r=&quot;13&quot; fill=&quot;#f4d58a&quot;&gt;&lt;/circle&gt;&lt;path d=&quot;M0 128h150v72H0z&quot; fill=&quot;#2f6f86&quot;&gt;&lt;/path&gt;&lt;path d=&quot;M0 140q19-7 37 0t38 0 37 0 38 0v8H0z&quot; fill=&quot;#26596c&quot;&gt;&lt;/path&gt;&lt;path d=&quot;M36 122h72l-12 18H48z&quot; fill=&quot;#7a4a2b&quot;&gt;&lt;/path&gt;&lt;path d=&quot;M71 40h3v82h-3z&quot; fill=&quot;#5d3820&quot;&gt;&lt;/path&gt;&lt;path class=&quot;sail&quot; d=&quot;M77 44l34 70H77z&quot; fill=&quot;#fbf7ee&quot;&gt;&lt;/path&gt;&lt;path d=&quot;M68 58v56H44z&quot; fill=&quot;#e9e1cf&quot;&gt;&lt;/path&gt;&lt;text x=&quot;75&quot; y=&quot;168&quot; text-anchor=&quot;middle&quot; font-size=&quot;17&quot; font-weight=&quot;700&quot; fill=&quot;#fff&quot;&gt;Boat day&lt;/text&gt;&lt;text class=&quot;dt&quot; x=&quot;75&quot; y=&quot;186&quot; text-anchor=&quot;middle&quot; font-size=&quot;12&quot; fill=&quot;#fff&quot;&gt;14 June, 10 AM&lt;/text&gt;&lt;rect class=&quot;mk&quot; fill=&quot;none&quot; stroke=&quot;#1f2430&quot; stroke-width=&quot;1.5&quot; stroke-dasharray=&quot;4 3&quot;&gt;&lt;/rect&gt;&lt;/svg&gt;
+      &lt;div class=&quot;ct&quot;&gt;
+        &lt;div class=&quot;pt&quot; role=&quot;group&quot; aria-label=&quot;Part to change&quot;&gt;&lt;button type=&quot;button&quot; class=&quot;b&quot; aria-pressed=&quot;true&quot;&gt;Sail&lt;/button&gt;&lt;button type=&quot;button&quot; class=&quot;b&quot; aria-pressed=&quot;false&quot;&gt;Sky&lt;/button&gt;&lt;button type=&quot;button&quot; class=&quot;b&quot; aria-pressed=&quot;false&quot;&gt;Date&lt;/button&gt;&lt;/div&gt;
+        &lt;label for=&quot;im-i&quot;&gt;What must change?&lt;/label&gt;&lt;input id=&quot;im-i&quot; autocomplete=&quot;off&quot; readonly=&quot;&quot;&gt;
+        &lt;button type=&quot;button&quot; class=&quot;b p go&quot;&gt;Change this part&lt;/button&gt;
+        &lt;button type=&quot;button&quot; class=&quot;b un&quot; hidden=&quot;&quot;&gt;Undo&lt;/button&gt;
+        &lt;p class=&quot;st&quot; role=&quot;status&quot;&gt;&lt;/p&gt;
+        &lt;div class=&quot;er&quot; hidden=&quot;&quot;&gt;&lt;button type=&quot;button&quot; class=&quot;b p fx&quot;&gt;Put the date back&lt;/button&gt;&lt;button type=&quot;button&quot; class=&quot;b bk&quot;&gt;Go back&lt;/button&gt;&lt;/div&gt;
+      &lt;/div&gt;
+    &lt;/div&gt;
+    &lt;div class=&quot;bad&quot;&gt;&lt;button type=&quot;button&quot; class=&quot;fail&quot;&gt;Make it fail: the date changes too&lt;/button&gt;&lt;span&gt;Scripted demo&lt;/span&gt;&lt;/div&gt;
+  &lt;/div&gt;</code></pre></div>
+<div class="k-code"><div class="k-ch"><h3>CSS</h3><button type="button" class="k-btn" data-k-copy aria-label="Copy CSS">Copy</button></div><pre tabindex="0" role="region" aria-label="CSS"><code>:root { --body: &quot;Figtree&quot;,system-ui,sans-serif; }
+/* fonts used (all on Google Fonts): Figtree */
+/* the tag styles of your page do not change this demo */
+.s-aiim :where(button, input, label, p) { all: revert; }
+/* base styles the site gives every demo (scoped to this demo) */
+.s-aiim, .s-aiim *, .s-aiim *::before, .s-aiim *::after { box-sizing: border-box; }
+.s-aiim { position: relative; height: 290px; border-bottom: 1px solid transparent; overflow: hidden auto; overflow-wrap: break-word; font: 15px/1.55 system-ui, sans-serif; color: #1f2430; color-scheme: light; }
+.s-aiim button { font: inherit; cursor: pointer; }
+[hidden] { display: none !important; }
+.s-ai.s-pb .bad { margin: 0 -20px; }
+.s-ai { height: 340px; display: flex; flex-direction: column; padding-bottom: 0; }
+.s-ai&gt;* { flex: none; }
+.s-ai .bad { align-self: stretch; margin: auto -18px 0; min-height: 36px; padding: 0 16px; display: flex; align-items: center; justify-content: space-between; gap: 10px; border-top: 1px solid #e3e6ec; background: #fff; font-size: 12px; color: #5b6475; }
+.s-ai .bad .fail { border: 0; background: none; padding: 4px 0; min-height: 28px; font: 500 12px var(--body); color: #3c4454; text-align: left; text-decoration: underline; text-decoration-color: #a3aab8; text-underline-offset: 3px; }
+.s-ai .bad .fail:hover { text-decoration-color: currentColor; }
+.s-ai .bad span { white-space: nowrap; }
+.s-ai .b { min-height: 30px; padding: 4px 11px; border: 1px solid #b9c0cc; border-radius: 7px; background: #fff; color: #1f2430; font: 500 12.5px/1.3 var(--body); white-space: nowrap; }
+.s-ai .b:hover { background: #f3f5f8; }
+.s-ai .b.p { background: #1f2430; border-color: #1f2430; color: #fff; }
+.s-ai .b.p:hover { background: #343b4b; }
+.s-ai .b:disabled { color: #6b7280; background: #f3f5f8; cursor: default; }
+.s-ai .row { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
+.s-ai p { margin: 0; }
+.s-ai .err { color: #b42318; }
+.s-ai svg { flex: none; }
+.s-ai .vh { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+@media (max-width:360px) {
+  .s-ai { height: 390px; }
+}
+@media (pointer:coarse) {
+  .s-ai .b,.s-ai .bad .fail { min-height: 34px; }
+}
+.s-voice.s-ai { background: #161a22; gap: 10px; --ring: #9db4ff; }
+.s-ai .q,.s-ailm .u { justify-self: end; align-self: end; max-width: 88%; background: #eef0f4; border-radius: 12px; padding: 6px 12px; }
+.s-ai .hd { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
+.s-aic { background: #fff; color: #1f2430; padding: 16px 18px 0; font: 13px/1.5 var(--body); gap: 8px; }
+.s-aic .st { min-height: 20px; color: #3c4454; }
+.s-aic .st.err { color: #b42318; }
+.s-aic .sm { font-size: 12px; color: #5b6475; }
+.s-aic ul { list-style: none; margin: 0; padding: 0; }
+.s-aic input:not([type=&quot;checkbox&quot;]),.s-aic textarea { width: 100%; height: 32px; min-width: 0; border: 1px solid #868e9c; border-radius: 7px; padding: 0 10px; font: 13px var(--body); color: #1f2430; background: #fff; }
+.s-aiim .im { display: grid; grid-template-columns: minmax(88px,190px) minmax(148px,1fr); gap: 14px; align-items: start; }
+.s-aiim .ps { display: block; width: 100%; height: auto; border-radius: 4px; }
+.s-aiim .ps text { font-family: var(--body); }
+.s-aiim .ct { display: grid; grid-template-columns: minmax(0,1fr); gap: 8px; justify-items: start; }
+.s-aiim .b { white-space: normal; text-align: left; }
+.s-aiim .pt { display: flex; flex-wrap: wrap; gap: 6px; }
+.s-aiim .pt [aria-pressed=&quot;true&quot;] { background: #1f2430; border-color: #1f2430; color: #fff; }
+.s-aiim .er { display: flex; flex-wrap: wrap; gap: 6px; }
+@media (max-width:360px) {
+  .s-aiim .im { grid-template-columns: 88px minmax(0,1fr); gap: 12px; }
+}</code></pre></div>
+<div class="k-code"><div class="k-ch"><h3>JavaScript</h3><button type="button" class="k-btn" data-k-copy aria-label="Copy JavaScript">Copy</button></div><pre tabindex="0" role="region" aria-label="JavaScript"><code>document.querySelectorAll('.s-aiim:not([data-started])').forEach(demo =&gt; {
+  // An id can be on a page only one time. The second copy gets &quot;-copy2&quot; after each id, the third &quot;-copy3&quot;.
+  let copy = 1; while (document.querySelector(`.s-aiim[data-started=&quot;${copy}&quot;]`)) copy++;
+  demo.dataset.started = copy;
+  const end = copy &gt; 1 ? '-copy' + copy : '';
+  const own = id =&gt; id.endsWith(end) ? id : id + end;
+  demo.querySelectorAll('[id], [for]').forEach(el =&gt; {
+    for (const name of ['id', 'for']) if (el.hasAttribute(name)) el.setAttribute(name, el.getAttribute(name).split(' ').map(own).join(' '));
+  });
+  const $ = (s, r = demo) =&gt; r.querySelector(s.replace(/#[\w-]+/g, own)), $$ = (s, r = demo) =&gt; [...r.querySelectorAll(s.replace(/#[\w-]+/g, own))];
+
+  // change one part of a picture: only the marked part changes; a change next to it is named and repaired
+  (() =&gt; { const s = demo; const p = $$('.pt button', s), f = $('#im-i', s), go = $('.go', s), un = $('.un', s), er = $('.er', s), st = $('.st', s), svg = $('.ps', s), mk = $('.mk', s); let k = 0, now = { sail: 0, sky: 0, date: 0 }, old = null;
+    const ASK = ['Make the sail red', 'Make it evening', 'Write 15 June'], KEY = ['sail', 'sky', 'date'], BOX = [[74, 40, 41, 78], [2, 2, 146, 124], [20, 173, 110, 19]], DATE = ['14 June, 10 AM', '15 June, 10 AM', '11 June, 10 AM'], DID = ['The sail is red now. The rest is the same.', 'It is evening now. The rest is the same.', 'The date is 15 June now. The rest is the same.'];
+    const say = (x, bad) =&gt; { st.textContent = x; st.classList.toggle('err', !!bad); };
+    const draw = () =&gt; { $('.sail', svg).setAttribute('fill', now.sail ? '#c8402f' : '#fbf7ee'); $('.sky', svg).setAttribute('fill', now.sky ? '#e8a87c' : '#cfe3ea'); $('.sun', svg).setAttribute('fill', now.sky ? '#fbe3b0' : '#f4d58a'); $('.sun', svg).setAttribute('cy', now.sky ? 108 : 34); $('.dt', svg).textContent = DATE[now.date];
+      svg.setAttribute('aria-label', 'Poster &quot;Boat day&quot;, ' + DATE[now.date] + '. A boat with a ' + (now.sail ? 'red' : 'white') + ' sail, ' + (now.sky ? 'an evening' : 'a blue') + ' sky.'); ['x', 'y', 'width', 'height'].forEach((a, i) =&gt; mk.setAttribute(a, BOX[k][i])); p.forEach((b, i) =&gt; b.setAttribute('aria-pressed', i === k)); f.value = ASK[k]; };
+    const mode = bad =&gt; { er.hidden = !bad; go.hidden = bad; un.hidden = bad || !old; };
+    p.forEach((b, i) =&gt; b.addEventListener('click', () =&gt; { k = i; draw(); if (er.hidden) say(''); }));
+    go.addEventListener('click', e =&gt; { if (e.detail &gt; 1) return; if (now[KEY[k]]) return say('This part is changed already. Click Undo, or choose another part.'); old = { ...now }; now[KEY[k]] = 1; draw(); mode(false); say(DID[k]); });
+    un.addEventListener('click', () =&gt; { now = old; old = null; draw(); mode(false); say('The old picture is back.'); go.focus({ preventScroll: true }); });
+    $('.fx', s).addEventListener('click', () =&gt; { now.date = old.date; draw(); mode(false); say('The date is right again. The sail is still red.'); go.focus({ preventScroll: true }); });
+    $('.bk', s).addEventListener('click', () =&gt; { now = old; old = null; draw(); mode(false); say('The old picture is back.'); go.focus({ preventScroll: true }); });
+    $('.fail', s).addEventListener('click', () =&gt; { k = 0; now = { sail: 0, sky: 0, date: 0 }; old = { ...now }; now.sail = 1; now.date = 2; draw(); mode(true); say('The date changed too. It was 14 June, and now it says 11 June.', true); });
+    draw();
+  })();
+});</code></pre></div>
+</div>
+<div data-k-fw="React" hidden>
+<div class="k-code"><div class="k-ch"><h3>Install</h3><button type="button" class="k-btn" data-k-copy aria-label="Copy Install">Copy</button></div><pre tabindex="0" role="region" aria-label="Install" class="k-wrap"><code>npx shadcn add https://kindofui.vercel.app/r/react-aiimage.json</code></pre></div>
+<p>Run the command in the folder of your project. It adds two files to src/kindofui/react: aiimage.tsx and aiimage.css.</p>
+<div class="k-code"><div class="k-ch"><h3>Example</h3><button type="button" class="k-btn" data-k-copy aria-label="Copy Example">Copy</button></div><pre tabindex="0" role="region" aria-label="Example"><code>import { useState } from 'react';
+import { PictureEdit } from './kindofui/react/aiimage';
+
+type Look = { red: boolean; evening: boolean; date: string };
+const START: Look = { red: false, evening: false, date: '14 June, 10 AM' };
+const ASK: Record&lt;string, string&gt; = { sail: 'Make the sail red', sky: 'Make it evening', date: 'Write 15 June' };
+const MARK: Record&lt;string, [number, number, number, number]&gt; = { sail: [74, 40, 41, 78], sky: [2, 2, 146, 124], date: [20, 173, 110, 19] };
+
+// Your image model makes the new picture from the request. Here each part has one fixed change, and the first change of the sail also breaks the date.
+export default function App() {
+  const [look, setLook] = useState(START);
+  const [old, setOld] = useState&lt;Look&gt;();
+  const [part, setPart] = useState('sail');
+  const [request, setRequest] = useState('Make the sail red');
+  const [broken, setBroken] = useState(false);
+  const [message, setMessage] = useState('');
+  const [x, y, width, height] = MARK[part] ?? [0, 0, 0, 0];
+
+  const edit = () =&gt; {
+    const slip = part === 'sail' &amp;&amp; !old;
+    setOld(look);
+    setBroken(slip);
+    setLook({ red: look.red || part === 'sail', evening: look.evening || part === 'sky', date: slip ? '11 June, 10 AM' : part === 'date' ? '15 June, 10 AM' : look.date });
+    setMessage(slip ? 'The date changed too. It was 14 June, and now it says 11 June.' : 'Changed. The rest is the same.');
+  };
+
+  return (
+    &lt;PictureEdit parts={[{ id: 'sail', label: 'Sail' }, { id: 'sky', label: 'Sky' }, { id: 'date', label: 'Date' }]} part={part} onPartChange={p =&gt; { setPart(p); setRequest(ASK[p] ?? ''); if (!broken) setMessage(''); }}
+      request={request} onRequestChange={setRequest} onEdit={edit} message={message}
+      canUndo={!!old} onUndo={() =&gt; { if (old) setLook(old); setOld(undefined); setBroken(false); setMessage('The old picture is back.'); }}
+      problem={broken ? { label: 'Put the date back', onRepair: () =&gt; { setLook({ ...look, date: START.date }); setBroken(false); setMessage('The date is right again. The sail is still red.'); } } : undefined}&gt;
+      &lt;svg className=&quot;ps&quot; viewBox=&quot;0 0 150 200&quot; role=&quot;img&quot; aria-label={`Poster &quot;Boat day&quot;, ${look.date}. A boat with a ${look.red ? 'red' : 'white'} sail, ${look.evening ? 'an evening' : 'a blue'} sky.`}&gt;
+        &lt;rect width=&quot;150&quot; height=&quot;128&quot; fill={look.evening ? '#e8a87c' : '#cfe3ea'} /&gt;
+        &lt;circle cx=&quot;112&quot; cy={look.evening ? 108 : 34} r=&quot;13&quot; fill={look.evening ? '#fbe3b0' : '#f4d58a'} /&gt;
+        &lt;path d=&quot;M0 128h150v72H0z&quot; fill=&quot;#2f6f86&quot; /&gt;
+        &lt;path d=&quot;M0 140q19-7 37 0t38 0 37 0 38 0v8H0z&quot; fill=&quot;#26596c&quot; /&gt;
+        &lt;path d=&quot;M36 122h72l-12 18H48z&quot; fill=&quot;#7a4a2b&quot; /&gt;
+        &lt;path d=&quot;M71 40h3v82h-3z&quot; fill=&quot;#5d3820&quot; /&gt;
+        &lt;path d=&quot;M77 44l34 70H77z&quot; fill={look.red ? '#c8402f' : '#fbf7ee'} /&gt;
+        &lt;path d=&quot;M68 58v56H44z&quot; fill=&quot;#e9e1cf&quot; /&gt;
+        &lt;text x=&quot;75&quot; y=&quot;168&quot; textAnchor=&quot;middle&quot; fontSize=&quot;17&quot; fontWeight=&quot;700&quot; fill=&quot;#fff&quot;&gt;Boat day&lt;/text&gt;
+        &lt;text x=&quot;75&quot; y=&quot;186&quot; textAnchor=&quot;middle&quot; fontSize=&quot;12&quot; fill=&quot;#fff&quot;&gt;{look.date}&lt;/text&gt;
+        &lt;rect x={x} y={y} width={width} height={height} fill=&quot;none&quot; stroke=&quot;#1f2430&quot; strokeWidth=&quot;1.5&quot; strokeDasharray=&quot;4 3&quot; /&gt;
+      &lt;/svg&gt;
+    &lt;/PictureEdit&gt;
+  );
+}</code></pre></div>
+<div class="k-code"><div class="k-ch"><h3>aiimage.tsx</h3><button type="button" class="k-btn" data-k-copy aria-label="Copy aiimage.tsx">Copy</button></div><pre tabindex="0" role="region" aria-label="aiimage.tsx"><code>// Change one part of a picture, from kindofui: https://kindofui.vercel.app/patterns/aiimage
+// SPDX-License-Identifier: MIT-0
+'use client';
+import { useId, useRef } from 'react';
+import type { ComponentProps, ReactNode } from 'react';
+import './aiimage.css';
+
+const TEXTS = { parts: 'Part to change', ask: 'What must change?', change: 'Change this part', undo: 'Undo', back: 'Go back' };
+
+export type PictureEditProps = Omit&lt;ComponentProps&lt;'div'&gt;, 'children'&gt; &amp; {
+  /** The picture, with words that describe it now. Show there which part is marked. */
+  children: ReactNode;
+  parts: readonly { id: string; label: string }[];
+  part: string;
+  onPartChange: (id: string) =&gt; void;
+  /** What the person wants to change in this part. */
+  request: string;
+  onRequestChange: (text: string) =&gt; void;
+  onEdit: () =&gt; void;
+  canUndo: boolean;
+  onUndo: () =&gt; void;
+  /** Another part changed too. The label says what the repair does, for example &quot;Put the date back&quot;. */
+  problem?: { label: string; onRepair: () =&gt; void };
+  /** What changed, and what did not. */
+  message?: ReactNode;
+  /** Your own words, for example in another language. */
+  texts?: Partial&lt;typeof TEXTS&gt;;
+};
+
+/** Changes one part of a picture that the assistant made. */
+export function PictureEdit({ children, parts, part, onPartChange, request, onRequestChange, onEdit, canUndo, onUndo, problem, message, texts, className = '', ...rest }: PictureEditProps) {
+  const t = { ...TEXTS, ...texts };
+  const id = useId();
+  const field = useRef&lt;HTMLInputElement&gt;(null);
+  const then = (f: () =&gt; void) =&gt; { f(); field.current?.focus({ preventScroll: true }); };
+
+  return (
+    &lt;div {...rest} className={`kui-aiimage ${className}`.trim()}&gt;
+      &lt;div className=&quot;im&quot;&gt;
+        {children}
+        &lt;div className=&quot;ct&quot;&gt;
+          &lt;div className=&quot;pt&quot; role=&quot;group&quot; aria-label={t.parts}&gt;{parts.map(p =&gt; &lt;button key={p.id} type=&quot;button&quot; className=&quot;b&quot; aria-pressed={p.id === part} onClick={() =&gt; onPartChange(p.id)}&gt;{p.label}&lt;/button&gt;)}&lt;/div&gt;
+          &lt;label htmlFor={id}&gt;{t.ask}&lt;/label&gt;
+          &lt;input ref={field} id={id} autoComplete=&quot;off&quot; value={request} onChange={e =&gt; onRequestChange(e.target.value)} /&gt;
+          {!problem &amp;&amp; &lt;button type=&quot;button&quot; className=&quot;b p&quot; disabled={!request.trim()} onClick={e =&gt; { if (e.detail &lt; 2) onEdit(); }}&gt;{t.change}&lt;/button&gt;}
+          {!problem &amp;&amp; canUndo &amp;&amp; &lt;button type=&quot;button&quot; className=&quot;b&quot; onClick={() =&gt; then(onUndo)}&gt;{t.undo}&lt;/button&gt;}
+          &lt;p className={problem ? 'st err' : 'st'} role=&quot;status&quot;&gt;{message}&lt;/p&gt;
+          {problem &amp;&amp; &lt;div className=&quot;er&quot;&gt;&lt;button type=&quot;button&quot; className=&quot;b p&quot; onClick={() =&gt; then(problem.onRepair)}&gt;{problem.label}&lt;/button&gt;&lt;button type=&quot;button&quot; className=&quot;b&quot; onClick={() =&gt; then(onUndo)}&gt;{t.back}&lt;/button&gt;&lt;/div&gt;}
+        &lt;/div&gt;
+      &lt;/div&gt;
+    &lt;/div&gt;
+  );
+}</code></pre></div>
+<div class="k-code"><div class="k-ch"><h3>aiimage.css</h3><button type="button" class="k-btn" data-k-copy aria-label="Copy aiimage.css">Copy</button></div><pre tabindex="0" role="region" aria-label="aiimage.css"><code>/* Change one part of a picture, from kindofui: https://kindofui.vercel.app/patterns/aiimage
+   SPDX-License-Identifier: MIT-0 */
+.kui-aiimage { --body: &quot;Figtree&quot;,system-ui,sans-serif; position: relative; overflow-wrap: break-word; color-scheme: light; display: flex; flex-direction: column; padding-bottom: 0; color: #1f2430; font: 13px/1.5 var(--body); gap: 8px; }
+/* fonts used (all on Google Fonts): Figtree */
+.kui-aiimage, .kui-aiimage *, .kui-aiimage *::before, .kui-aiimage *::after { box-sizing: border-box; }
+.kui-aiimage button { font: inherit; cursor: pointer; }
+.kui-aiimage [hidden] { display: none !important; }
+.kui-aiimage&gt;* { flex: none; }
+.kui-aiimage .b { min-height: 30px; padding: 4px 11px; border: 1px solid #b9c0cc; border-radius: 7px; background: #fff; color: #1f2430; font: 500 12.5px/1.3 var(--body); white-space: nowrap; }
+.kui-aiimage .b:hover { background: #f3f5f8; }
+.kui-aiimage .b.p { background: #1f2430; border-color: #1f2430; color: #fff; }
+.kui-aiimage .b.p:hover { background: #343b4b; }
+.kui-aiimage .b:disabled { color: #6b7280; background: #f3f5f8; cursor: default; }
+.kui-aiimage p { margin: 0; }
+.kui-aiimage .err { color: #b42318; }
+.kui-aiimage svg { flex: none; }
+@media (pointer:coarse) {
+  .kui-aiimage .b { min-height: 34px; }
+}
+.kui-aiimage .st { min-height: 20px; color: #3c4454; }
+.kui-aiimage .st.err { color: #b42318; }
+.kui-aiimage input:not([type=&quot;checkbox&quot;]) { width: 100%; height: 32px; min-width: 0; border: 1px solid #868e9c; border-radius: 7px; padding: 0 10px; font: 13px var(--body); color: #1f2430; background: #fff; }
+.kui-aiimage .im { display: grid; grid-template-columns: minmax(88px,190px) minmax(148px,1fr); gap: 14px; align-items: start; }
+.kui-aiimage .ps { display: block; width: 100%; height: auto; border-radius: 4px; }
+.kui-aiimage .ps text { font-family: var(--body); }
+.kui-aiimage .ct { display: grid; grid-template-columns: minmax(0,1fr); gap: 8px; justify-items: start; }
+.kui-aiimage .b { white-space: normal; text-align: left; }
+.kui-aiimage .pt { display: flex; flex-wrap: wrap; gap: 6px; }
+.kui-aiimage .pt [aria-pressed=&quot;true&quot;] { background: #1f2430; border-color: #1f2430; color: #fff; }
+.kui-aiimage .er { display: flex; flex-wrap: wrap; gap: 6px; }
+@media (max-width:360px) {
+  .kui-aiimage .im { grid-template-columns: 88px minmax(0,1fr); gap: 12px; }
+}</code></pre></div>
+<p>This is a React 19 component with TypeScript types. It uses only React and plain CSS. The files are yours, so you can change them.</p>
+</div>
+<div data-k-fw="Vue" hidden>
+<div class="k-code"><div class="k-ch"><h3>Install</h3><button type="button" class="k-btn" data-k-copy aria-label="Copy Install">Copy</button></div><pre tabindex="0" role="region" aria-label="Install" class="k-wrap"><code>npx shadcn add https://kindofui.vercel.app/r/aiimage.json</code></pre></div>
+<p>Run the command in the folder of your project. It adds one file: <code>src/kindofui/aiimage.js</code>. <a href="/parts/aiimage.js" download>Or download the file.</a></p>
+<div class="k-code"><div class="k-ch"><h3>Use in Vue</h3><button type="button" class="k-btn" data-k-copy aria-label="Copy Use in Vue">Copy</button></div><pre tabindex="0" role="region" aria-label="Use in Vue" class="k-wrap"><code>&lt;script setup&gt;
+import './kindofui/aiimage.js';
+&lt;/script&gt;
+
+&lt;template&gt;
+  &lt;component is=&quot;kui-aiimage&quot; /&gt;
+&lt;/template&gt;</code></pre></div>
+<p>This is a custom element: one file that makes a new HTML tag. The text and data are fixed until you edit the file. The CSS of your page does not style the parts inside it. A value that a person enters does not go out with your form.</p>
+</div>
+<h2 class="k-h">More in AI patterns</h2>
+<ul class="k-links">
+<li><a href="/patterns/sidedoc">Document beside the chat</a><span>A long answer opens as a document next to the chat. People can type in it, and the assistant can change it too.</span></li>
+<li><a href="/patterns/compareanswers">Compare two answers</a><span>Two answers to one question stand side by side. People pick one, and the chat goes on with it.</span></li>
+<li><a href="/patterns/suggestions">Suggested prompts</a><span>Starter cards on an empty screen show what the AI can do. When you tap a card, it fills the input.</span></li>
+<li><a href="/patterns/citations">Inline citations</a><span>Numbered markers link each claim to its source. A preview card lets people check the answer.</span></li>
+<li><a href="/patterns/aisure">How sure the AI is</a><span>The AI read a receipt and filled in a form. A word next to each value says how sure it is: Sure, Check this or Cannot read.</span></li>
+</ul>
+</main>
+<footer class="k-foot"><a href="/#aiimage">See this pattern in the full library</a></footer>
+<div id="k-say" role="status" style="position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)"></div>
+</div>
+<script>
+document.querySelectorAll('.s-aiim:not([data-started])').forEach(demo => {
+  // An id can be on a page only one time. The second copy gets "-copy2" after each id, the third "-copy3".
+  let copy = 1; while (document.querySelector(`.s-aiim[data-started="${copy}"]`)) copy++;
+  demo.dataset.started = copy;
+  const end = copy > 1 ? '-copy' + copy : '';
+  const own = id => id.endsWith(end) ? id : id + end;
+  demo.querySelectorAll('[id], [for]').forEach(el => {
+    for (const name of ['id', 'for']) if (el.hasAttribute(name)) el.setAttribute(name, el.getAttribute(name).split(' ').map(own).join(' '));
+  });
+  const $ = (s, r = demo) => r.querySelector(s.replace(/#[\w-]+/g, own)), $$ = (s, r = demo) => [...r.querySelectorAll(s.replace(/#[\w-]+/g, own))];
+
+  // change one part of a picture: only the marked part changes; a change next to it is named and repaired
+  (() => { const s = demo; const p = $$('.pt button', s), f = $('#im-i', s), go = $('.go', s), un = $('.un', s), er = $('.er', s), st = $('.st', s), svg = $('.ps', s), mk = $('.mk', s); let k = 0, now = { sail: 0, sky: 0, date: 0 }, old = null;
+    const ASK = ['Make the sail red', 'Make it evening', 'Write 15 June'], KEY = ['sail', 'sky', 'date'], BOX = [[74, 40, 41, 78], [2, 2, 146, 124], [20, 173, 110, 19]], DATE = ['14 June, 10 AM', '15 June, 10 AM', '11 June, 10 AM'], DID = ['The sail is red now. The rest is the same.', 'It is evening now. The rest is the same.', 'The date is 15 June now. The rest is the same.'];
+    const say = (x, bad) => { st.textContent = x; st.classList.toggle('err', !!bad); };
+    const draw = () => { $('.sail', svg).setAttribute('fill', now.sail ? '#c8402f' : '#fbf7ee'); $('.sky', svg).setAttribute('fill', now.sky ? '#e8a87c' : '#cfe3ea'); $('.sun', svg).setAttribute('fill', now.sky ? '#fbe3b0' : '#f4d58a'); $('.sun', svg).setAttribute('cy', now.sky ? 108 : 34); $('.dt', svg).textContent = DATE[now.date];
+      svg.setAttribute('aria-label', 'Poster "Boat day", ' + DATE[now.date] + '. A boat with a ' + (now.sail ? 'red' : 'white') + ' sail, ' + (now.sky ? 'an evening' : 'a blue') + ' sky.'); ['x', 'y', 'width', 'height'].forEach((a, i) => mk.setAttribute(a, BOX[k][i])); p.forEach((b, i) => b.setAttribute('aria-pressed', i === k)); f.value = ASK[k]; };
+    const mode = bad => { er.hidden = !bad; go.hidden = bad; un.hidden = bad || !old; };
+    p.forEach((b, i) => b.addEventListener('click', () => { k = i; draw(); if (er.hidden) say(''); }));
+    go.addEventListener('click', e => { if (e.detail > 1) return; if (now[KEY[k]]) return say('This part is changed already. Click Undo, or choose another part.'); old = { ...now }; now[KEY[k]] = 1; draw(); mode(false); say(DID[k]); });
+    un.addEventListener('click', () => { now = old; old = null; draw(); mode(false); say('The old picture is back.'); go.focus({ preventScroll: true }); });
+    $('.fx', s).addEventListener('click', () => { now.date = old.date; draw(); mode(false); say('The date is right again. The sail is still red.'); go.focus({ preventScroll: true }); });
+    $('.bk', s).addEventListener('click', () => { now = old; old = null; draw(); mode(false); say('The old picture is back.'); go.focus({ preventScroll: true }); });
+    $('.fail', s).addEventListener('click', () => { k = 0; now = { sail: 0, sky: 0, date: 0 }; old = { ...now }; now.sail = 1; now.date = 2; draw(); mode(true); say('The date changed too. It was 14 June, and now it says 11 June.', true); });
+    draw();
+  })();
+});
+</script>
+<script>
+(() => {
+/* ---------- Break it, the button: only the open card and the pattern page have it. The first press loads the tool (src/break/break-it.js) ---------- */
+/* stands under the demo, in one bar with the State menu. code() gives the html, css and js that visitors copy. Returns a switch: true puts the bar in, false takes it out */
+function breakBar(stage, id, code) {
+  if (/^(kinetic|genz)$/.test(id)) return () => {};   /* a moving band of words and a collage: nothing to press, and their words run over the edges on purpose */
+  const root = document.createElement('div'); root.className = 'brk'; root.innerHTML = '<div class="brk-bar"><button type="button" class="brk-open" aria-expanded="false">Break it</button></div><p class="brk-say" role="status">Put this demo under stress. The result is measured here, in your browser.</p>';
+  const open = root.querySelector('button'), line = root.querySelector('p'); let tool = null, menu = null;
+  const load = () => window.kuiBreakIt ? 0 : new Promise((ok, no) => { const s = document.createElement('script'); s.src = '/patterns/break-it.js'; s.onload = ok; s.onerror = () => { s.remove(); no(); }; document.head.append(s); });
+  open.addEventListener('click', async () => { if (!tool) { try { await load(); } catch (_) { root.classList.remove('brk-two'); line.textContent = 'This tool did not load. Check the network, then press the button again.'; return; } root.classList.toggle('brk-two', !!menu); tool = tool || window.kuiBreakIt(stage, id, code, root); } tool(open.ariaExpanded !== 'true'); });
+  return on => { if (!on) { if (tool) tool(false); if (menu) stage.after(menu); root.remove(); return; }
+    menu = stage.parentNode.querySelector('.state-menu'); stage.after(root); if (!menu) return; root.prepend(menu); root.classList.add('brk-two');
+    /* "Long text" is in this bar, where it works together with the other stresses. The State menu keeps it in the code and in the prompt */
+    const o = [...menu.querySelectorAll('option')].find(x => x.textContent === 'Long text'); if (o) o.remove(); };
+}
+const st = document.querySelector('.k-demo .stage'), c = n => { const p = document.querySelector('[data-k-fw="HTML"] pre[aria-label="' + n + '"]'); return p ? p.textContent : ''; };
+breakBar(st, 'aiimage', () => ({ html: c('HTML'), css: c('CSS'), js: c('JavaScript') }))(true);
+/* ---------- A demo that scrolls and holds nothing to focus: its frame takes the focus, so the arrow keys scroll it in every browser ---------- */
+/* Also on the pattern pages. Only while it scrolls. Copied code does not have it. A card is measured when it comes near the screen, not when the page loads */
+function rollKeys(stages) {
+  const FOC = 'a[href],button,input,select,textarea,summary,[tabindex],[contenteditable=true]', mine = new WeakMap();
+  const rolls = e => { const h = e.scrollHeight > e.clientHeight + 1, w = e.scrollWidth > e.clientWidth + 1; if ((!h && !w) || !e.clientWidth) return false; const c = e.ownerDocument.defaultView.getComputedStyle(e); return (h && /auto|scroll/.test(c.overflowY)) || (w && /auto|scroll/.test(c.overflowX)); };
+  const holds = e => [...e.querySelectorAll(FOC)].some(x => !mine.has(x) && x.tabIndex >= 0 && !x.disabled && x.checkVisibility({ visibilityProperty: true }));
+  function check(st) {
+    /* the keys of a list box or a menu come from its own control */
+    const all = [st, ...st.querySelectorAll('*')], on = all.filter(e => rolls(e) && (mine.has(e) || !e.matches('[tabindex="0"],input,select,textarea,[role=listbox],[role=menu]')) && !e.closest('[aria-hidden=true],[inert]') && !holds(e));
+    for (const e of all) {
+      if (on.includes(e)) { const add = mine.get(e) || {}; mine.set(e, add);
+        if (!e.hasAttribute('role') && /^(DIV|SPAN|PRE|FIGURE)$/.test(e.tagName)) add.role = 'group';
+        if (!e.hasAttribute('aria-label') && !e.hasAttribute('aria-labelledby')) add['aria-label'] = e === st ? 'Demo, scrolls' : 'Part of the demo, scrolls';
+        Object.assign(add, { tabindex: '0', 'data-roll': '' }); for (const k in add) if (e.getAttribute(k) !== add[k]) e.setAttribute(k, add[k]);
+      } else if (mine.has(e) && e !== e.ownerDocument.activeElement) { for (const k in mine.get(e)) e.removeAttribute(k); mine.delete(e); }
+    }
+  }
+  const wait = new Set(), soon = st => { if (!st || wait.has(st)) return; wait.add(st); setTimeout(() => { wait.delete(st); check(st); }, 300); };
+  const size = new ResizeObserver(es => es.forEach(x => soon(x.target)));
+  const words = new MutationObserver(ms => ms.forEach(m => soon((m.target.closest ? m.target : m.target.parentElement).closest('.stage'))));
+  const near = new IntersectionObserver(es => es.forEach(x => { if (!x.isIntersecting) return; near.unobserve(x.target); check(x.target); size.observe(x.target); words.observe(x.target, { childList: true, subtree: true, attributes: true, attributeFilter: ['hidden', 'data-state'] }); }), { rootMargin: '200px 0px' });
+  stages.forEach(st => near.observe(st));
+  return check;
+}
+window.kuiRolls = rollKeys([st]);
+})();
+</script>
+<script>
+(() => {
+  const say = document.getElementById('k-say');
+  document.querySelectorAll('[data-k-copy]').forEach(b => b.addEventListener('click', async () => {
+    const pre = b.closest('.k-code,.k-add').querySelector('pre'); let ok = true;
+    try { await navigator.clipboard.writeText(pre.textContent); } catch (_) { ok = false; const r = document.createRange(); r.selectNodeContents(pre); const s = getSelection(); s.removeAllRanges(); s.addRange(r); }
+    b.textContent = ok ? 'Copied' : 'Press Ctrl+C'; say.textContent = ok ? 'Copied' : 'The text is selected. Press Ctrl+C to copy it.';
+    setTimeout(() => { b.textContent = 'Copy'; say.textContent = ''; }, 2000);
+  }));
+})();
+(() => {
+  const pick = document.getElementById('k-pick'), show = v => document.querySelectorAll('[data-k-fw]').forEach(e => { e.hidden = e.dataset.kFw !== v; });
+  pick.hidden = false; let v = null; try { v = localStorage.getItem('kui-code'); } catch (_) {}
+  const old = [...pick.querySelectorAll('input')].find(i => i.value === v); if (old) old.checked = true;
+  show(pick.querySelector('input:checked').value);
+  pick.addEventListener('change', e => { show(e.target.value); try { localStorage.setItem('kui-code', e.target.value); } catch (_) {} });
+})();
+</script>
+</body>
+</html>

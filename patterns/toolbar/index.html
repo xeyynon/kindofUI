@@ -1,0 +1,619 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script>try{var kt=localStorage.getItem("kui-theme");if(kt==="light"||kt==="dark")document.documentElement.setAttribute("data-theme",kt)}catch(e){}</script>
+<script>window.va=window.va||function(){(window.vaq=window.vaq||[]).push(arguments)};</script>
+<script defer src="/_vercel/insights/script.js"></script>
+<script>addEventListener("load",function(){try{navigator.serviceWorker.register("/sw.js").catch(function(){})}catch(e){}})</script>
+<title>Toolbar: live demo, when to use it and code | kindofui</title>
+<meta name="description" content="A row of controls for one thing, here a photo. For the Tab key the whole row is one stop.">
+<link rel="canonical" href="https://kindofui.vercel.app/patterns/toolbar">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="kindofui">
+<meta property="og:title" content="Toolbar: live demo, when to use it and code | kindofui">
+<meta property="og:description" content="A row of controls for one thing, here a photo. For the Tab key the whole row is one stop.">
+<meta property="og:url" content="https://kindofui.vercel.app/patterns/toolbar">
+<meta property="og:image" content="https://kindofui.vercel.app/docs/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" type="image/png" href="/patterns/icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&amp;family=Figtree:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@400;600&amp;display=swap">
+<style>
+:root{--k-bg:#eceff3;--k-surface:#fff;--k-fg:#151821;--k-muted:#596273;--k-line:#d5dae2;--k-field:#6f7888;--k-accent:#3557e0}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--k-bg:#0e1015;--k-surface:#171a21;--k-fg:#e7e9ee;--k-muted:#9aa3b2;--k-line:#2a2f3a;--k-field:#68717f;--k-accent:#8aa2ff;color-scheme:dark}}
+:root[data-theme="dark"]{--k-bg:#0e1015;--k-surface:#171a21;--k-fg:#e7e9ee;--k-muted:#9aa3b2;--k-line:#2a2f3a;--k-field:#68717f;--k-accent:#8aa2ff;color-scheme:dark}
+body{margin:0;background:var(--k-bg);color:var(--k-fg);font:400 16px/1.6 Figtree,system-ui,sans-serif}
+.k-page{max-width:760px;margin:0 auto;padding:0 max(16px,env(safe-area-inset-right,0px)) 64px max(16px,env(safe-area-inset-left,0px))}
+.k-page.k-wide{max-width:1240px}
+.k-top{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:4px 20px;min-height:68px;border-bottom:1px solid var(--k-line);margin-bottom:32px}
+.k-brand{font:700 25px/1.2 "Bricolage Grotesque",system-ui,sans-serif;color:var(--k-fg);text-decoration:none}
+.k-top nav{display:flex;gap:20px}
+.k-top a,.k-links a{display:inline-flex;align-items:center;min-height:44px}
+.k-page a{color:var(--k-fg);text-underline-offset:3px}
+.k-top nav a{font-size:14px;font-weight:500;text-decoration:none}
+.k-page a:hover{text-decoration:underline}
+.k-page a:focus-visible,.k-btn:focus-visible,.k-code pre:focus-visible,.k-add pre:focus-visible{outline:2px solid var(--k-accent);outline-offset:2px}
+.k-sec{margin:0 0 4px;font-size:14px;color:var(--k-muted)}
+.k-page h1{margin:0 0 12px;font:700 39px/1.12 "Bricolage Grotesque",system-ui,sans-serif;letter-spacing:-.02em;overflow-wrap:anywhere}
+.k-page h2.k-h{margin:40px 0 12px;font:700 25px/1.15 "Bricolage Grotesque",system-ui,sans-serif;letter-spacing:-.01em}
+.k-lead{margin:0 0 24px;font-size:20px;line-height:1.5}
+.k-demo{border:1px solid var(--k-line);border-radius:14px;overflow:hidden;background:var(--k-surface)}
+.k-facts{margin:24px 0 0}
+.k-facts div{padding:12px 0;border-bottom:1px solid var(--k-line)}
+.k-facts dt{font-weight:600}
+.k-facts dd{margin:0;color:var(--k-muted);overflow-wrap:anywhere}
+.k-facts ul{margin:0;padding:0 0 0 20px}
+.k-facts li{margin:2px 0}
+.k-sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.k-code,.k-add{margin:0 0 20px}
+.k-ch{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:8px}
+.k-ch h3{margin:0;font:600 16px/1.4 Figtree,system-ui,sans-serif}
+.k-code pre,.k-add pre{margin:0;max-height:360px;overflow:auto;padding:14px;border:1px solid var(--k-line);border-radius:10px;background:var(--k-surface);color:var(--k-fg);font:13px/1.55 "JetBrains Mono",ui-monospace,monospace;tab-size:2}
+.k-code pre.k-wrap{white-space:pre-wrap;overflow-wrap:anywhere}
+.k-more summary{display:list-item;padding:10px 0;font-weight:600;cursor:pointer}
+.k-more p{margin:0 0 12px;color:var(--k-muted)}
+.k-btn{min-height:36px;padding:0 12px;border:1px solid var(--k-line);border-radius:10px;background:var(--k-surface);color:var(--k-fg);font:500 14px/1.2 Figtree,system-ui,sans-serif;cursor:pointer}
+.k-btn:hover{border-color:var(--k-field)}
+.k-pick{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin:0 0 20px;padding:0;border:0;min-width:0}
+.k-pick[hidden],[data-k-fw][hidden]{display:none}
+.k-pick legend{float:left;margin-right:4px;padding:0;color:var(--k-muted)}
+.k-pick label{position:relative}
+.k-pick input{position:absolute;opacity:0;width:1px;height:1px}
+.k-pick span{display:inline-flex;align-items:center;min-height:36px;padding:0 14px;border:1px solid var(--k-line);border-radius:10px;background:var(--k-surface);font:500 14px/1.2 Figtree,system-ui,sans-serif;cursor:pointer}
+.k-pick input:checked+span{background:var(--k-fg);border-color:var(--k-fg);color:var(--k-bg)}
+.k-pick input:focus-visible+span{outline:2px solid var(--k-accent);outline-offset:2px}
+[data-k-fw]>p{margin:0 0 20px}
+[data-k-fw]>p code{font:14px/1.5 "JetBrains Mono",ui-monospace,monospace;overflow-wrap:anywhere}
+.k-shot{margin:6px 0 4px}
+.k-shot>a{display:block;width:fit-content;max-width:100%}
+.k-shot>a[hidden]{display:none}
+.k-shot img{display:block;max-width:100%;height:auto;border:1px solid var(--k-line);border-radius:8px;box-sizing:border-box}
+.k-shot figcaption{margin-top:10px}
+.k-shot figcaption p{margin:0 0 4px}
+.k-shot .k-small{font-size:14px}
+.k-shot b{font-weight:600;color:var(--k-fg)}
+.k-links{list-style:none;margin:0;padding:0}
+.k-links li{border-bottom:1px solid var(--k-line);padding:4px 0 10px}
+.k-links span{display:block;font-size:14px;color:var(--k-muted)}
+.k-wide .k-links{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,340px),1fr));gap:0 32px}
+.k-keys dl{margin:0}
+.k-keys dl>div{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2fr);gap:0 20px;padding:8px 0;border-bottom:1px solid var(--k-line)}
+.k-keys dd{margin:0;color:var(--k-muted)}
+.k-keys h3{margin:20px 0 4px;font:600 16px/1.4 Figtree,system-ui,sans-serif}
+.k-keys kbd{display:inline-block;padding:0 7px;border:1px solid var(--k-line);border-radius:6px;background:var(--k-surface);font:500 14px/1.6 Figtree,system-ui,sans-serif;white-space:nowrap}
+.k-keys p{margin:12px 0 0;font-size:14px;color:var(--k-muted)}
+.k-foot{margin-top:48px;font-size:14px;color:var(--k-muted)}
+@media (max-width:640px){.k-page h1{font-size:31px}.k-lead{font-size:16px}}
+@media (max-width:430px){.k-keys dl>div{grid-template-columns:minmax(0,1fr)}}
+@media (pointer:coarse){.k-btn,.k-pick span{min-height:44px}}
+@media (forced-colors:active){.k-pick input:checked+span{forced-color-adjust:none;background:Highlight;color:HighlightText}}
+@media (prefers-reduced-motion:reduce){.k-demo *,.k-demo *::before,.k-demo *::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}}
+</style>
+<style>
+:root { --body: "Figtree",system-ui,sans-serif; }
+/* fonts used (all on Google Fonts): Figtree */
+/* the tag styles of your page do not change this demo */
+.s-tbr :where(button, p) { all: revert; }
+/* base styles the site gives every demo (scoped to this demo) */
+.s-tbr, .s-tbr *, .s-tbr *::before, .s-tbr *::after { box-sizing: border-box; }
+.s-tbr { position: relative; height: 290px; border-bottom: 1px solid transparent; overflow: hidden auto; overflow-wrap: break-word; font: 15px/1.55 system-ui, sans-serif; color: #1f2430; color-scheme: light; }
+.s-tbr button { font: inherit; cursor: pointer; }
+.s-tbr { background: #2c2d31; color: #f2f2f3; font-size: 13px; display: grid; grid-template-rows: auto 1fr auto; }
+.s-tbr .bar { display: flex; align-items: center; justify-content: center; gap: 2px; padding: 6px 6px; background: #3a3c41; }
+.s-tbr .bar button { min-width: 34px; height: 34px; padding: 0 6px; border: 0; border-radius: 6px; background: none; color: #f2f2f3; font: 600 12.5px var(--body); display: grid; place-items: center; }
+.s-tbr .bar svg { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 1.7; stroke-linejoin: round; stroke-linecap: round; }
+.s-tbr .g { display: flex; gap: 2px; margin: 0 5px; padding: 0 6px; border: solid #6a6d75; border-width: 0 1px; }
+.s-tbr .bar [aria-pressed="true"],.s-tbr .bar [aria-checked="true"] { background: #f2f2f3; color: #2c2d31; }
+.s-tbr .bar [aria-disabled="true"] { color: #8b8e97; cursor: default; }
+.s-tbr .bar button:focus-visible { outline: 2px solid #ffd166; outline-offset: 1px; }
+.s-tbr .cv { min-height: 0; display: grid; place-items: center; overflow: hidden; }
+.s-tbr .ph { width: 190px; height: 142px; transition: transform .2s,width .2s,height .2s; }
+.s-tbr .ph svg { display: block; width: 100%; height: 100%; }
+.s-tbr .nm { margin: 0; padding: 4px 12px 10px; min-height: 32px; text-align: center; color: #d3d4d8; font-size: 12.5px; }
+@media (hover:hover) {
+  .s-tbr .bar button:not([aria-disabled="true"],[aria-pressed="true"],[aria-checked="true"]):hover { background: #54575f; }
+}
+@media (prefers-reduced-motion:reduce) {
+  .s-tbr .ph { transition: none; }
+}
+
+</style>
+<style>
+/* One form for every "Try both versions" part. All names start with kp-, so the code of a demo cannot clash with them. */
+.kp-task{margin:0 0 4px;font-weight:500}
+.kp-note{margin:0 0 16px;color:var(--k-muted)}
+.kp-bar{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:12px}
+.kp-bar .kp-again{margin-left:auto}
+.kp-bar [aria-pressed="true"]{border-color:var(--k-fg);background:var(--k-fg);color:var(--k-bg)}
+.kp-st{box-sizing:border-box;max-width:420px;min-height:300px;margin:0 auto;padding:16px;border:1px solid var(--k-line);border-radius:14px;background:var(--k-surface);font-size:15px;line-height:1.5;overflow-wrap:anywhere}
+.kp-st *,.kp-st *::before{box-sizing:border-box}
+.kp-st h3,.kp-st h4,.kp-st p,.kp-st ul{margin:0;padding:0;list-style:none}
+.kp-st h3{font:600 17px/1.4 Figtree,system-ui,sans-serif}
+.kp-st button,.kp-st input,.kp-st textarea{font:inherit;color:inherit}
+.kp-st button{min-height:44px;cursor:pointer}
+.kp-st input,.kp-st textarea{border:1px solid var(--k-field);border-radius:8px;background:var(--k-surface);padding:9px 12px;font-size:16px}
+.kp-st label{display:block;margin-bottom:6px;font-weight:500}
+.kp-st .kp-sub{color:var(--k-muted);font-size:14px}
+.kp-st .kp-go{padding:0 18px;border:0;border-radius:8px;background:var(--k-fg);color:var(--k-surface);font-weight:600}
+.kp-st [role="alert"],.kp-st [role="status"]{min-height:24px;margin-top:12px}
+.kp-st:focus-visible,.kp-st :focus-visible,.kp-why:focus-visible{outline:2px solid var(--k-accent);outline-offset:2px}
+.kp-res{display:grid;grid-template-columns:1fr 1fr;gap:0 24px;margin:16px 0 0}
+.kp-res div{padding:12px 0;border-top:1px solid var(--k-line)}
+.kp-res dt{font-size:14px;color:var(--k-muted)}
+.kp-res dd{margin:0}
+.kp-res b{display:block;font:700 31px/1.2 "Bricolage Grotesque",system-ui,sans-serif;font-variant-numeric:tabular-nums}
+.kp-say{min-height:26px;margin:4px 0 12px}
+.kp-acts{display:flex;flex-wrap:wrap;gap:8px}
+.kp-why{margin-top:16px}
+.kp-why .k-facts{margin:0}
+.k-page .kp-acts [hidden],.k-page .kp-why[hidden]{display:none}
+@media (pointer:coarse){.kp-bar .k-btn,.kp-acts .k-btn{min-height:44px}}
+.kp-tl{display:grid;grid-template-columns:repeat(6,1fr);gap:2px;margin:-4px -8px 16px;padding-bottom:10px;border-bottom:1px solid var(--k-line)}
+.kp-tl button{display:grid;justify-items:center;align-content:center;gap:3px;min-width:0;padding:6px 0;border:0;border-radius:8px;background:none;font-size:12px;line-height:1.2}
+.kp-tl button:hover{background:var(--k-bg)}
+.kp-st h3+.kp-sub{margin-bottom:10px}
+@media (max-width:419px){.kp-tl{grid-template-columns:repeat(3,1fr)}}
+</style>
+<style>
+/* ---------- Break it: the bar under the open demo, in the look of the State menu (src/js/30-break-it.js) ---------- */
+.brk{display:flex;flex-wrap:wrap;gap:6px 16px;align-items:center;padding:10px 20px;border-bottom:1px solid var(--k-line,var(--line,#d5dae2));background:var(--k-surface,var(--surface,#fff));color:var(--k-muted,var(--muted,#596273));font:400 14px/1.5 system-ui,sans-serif;font-family:var(--body,Figtree,system-ui,sans-serif)}
+.brk .state-menu{flex:1 1 420px;padding:0;border:0;background:none}
+.brk-bar,.brk-set{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+.brk-set[hidden],.brk-set [hidden],.brk-in .state-menu,.brk-two:not(.brk-in) .brk-say{display:none}
+.brk button{min-height:36px;padding:0 12px;border:1px solid var(--k-field,var(--field-line,#6f7888));border-radius:8px;background:var(--k-surface,var(--surface,#fff));color:var(--k-fg,var(--fg,#151821));font:inherit;font-weight:500;cursor:pointer}
+.brk button[aria-pressed="true"]{border-color:var(--k-fg,var(--fg,#151821));background:var(--k-fg,var(--fg,#151821));color:var(--k-surface,var(--surface,#fff))}
+.brk .brk-reset{padding:0 4px;border-color:transparent;text-decoration:underline;text-underline-offset:3px}
+.brk .brk-reset[aria-disabled="true"]{color:var(--k-muted,var(--muted,#596273));text-decoration:none;cursor:default}
+.brk button:focus-visible{outline:2px solid var(--k-accent,var(--accent,#3557e0));outline-offset:2px}
+.brk-say{flex:1 1 300px;min-width:0;margin:0;font:inherit;overflow-wrap:anywhere}
+.brk-in .brk-bar{flex:1 1 100%}
+.brk-in .brk-say{min-height:42px;color:var(--k-fg,var(--fg,#151821))}
+.brk-away{display:none!important}
+.brk-box{position:relative;border-bottom:1px solid var(--k-line,var(--line,#d5dae2))}
+.brk-frame{position:absolute;top:0;left:0;display:block;width:100%;height:290px;margin:0 auto;border:0;visibility:hidden;background:#fff;color-scheme:light}
+.brk-frame.brk-on{position:static;visibility:visible}
+.brk-frame.brk-off{pointer-events:none}
+@media (pointer:coarse){.brk button{min-height:44px}}
+@media (forced-colors:active){.brk button[aria-pressed="true"]{forced-color-adjust:none;background:Highlight;color:HighlightText}}
+/* ---------- The focus ring of a demo that scrolls can be seen: inside the frame, or around a row in it (src/js/31-scroll-keys.js) ---------- */
+[data-roll]:focus-visible{outline:2px solid var(--ring,#3557e0);outline-offset:2px}
+.stage[data-roll]:focus-visible{outline-offset:-3px}
+</style>
+</head>
+<body>
+<div class="k-page">
+<header class="k-top"><a class="k-brand" href="/">kindofui</a><nav aria-label="Site"><a href="/patterns/">All patterns</a><a href="/guides/">Guides</a><a href="https://github.com/xeyynon/kindofUI">GitHub</a></nav></header>
+<main>
+<p class="k-sec">Components and UX patterns</p>
+<h1>Toolbar</h1>
+<p class="k-lead">A row of controls for one thing, here a photo. For the Tab key the whole row is one stop. The left and right arrow keys move along it, and Home and End go to the ends. The next Tab into the row lands on the control that people used last. Lines keep related tools together.</p>
+<div class="k-demo" role="group" aria-label="Live demo: Toolbar">
+<div class="stage s-tbr">
+    <div class="bar" role="toolbar" aria-label="Photo tools">
+      <button type="button" class="ro" aria-label="Rotate right"><svg viewBox="0 0 20 20"><path d="M15.5 10a5.5 5.5 0 1 1-2-4.200M14 2.500v4h-4"></path></svg></button><button type="button" class="fl" aria-label="Flip" aria-pressed="false"><svg viewBox="0 0 20 20"><path d="M10 3v14M7.5 6v8L3 14zM12.5 6v8l4.5 0z"></path></svg></button>
+      <span class="g" role="radiogroup" aria-label="Shape"><button type="button" role="radio" aria-checked="true" aria-label="Full, original shape">Full</button><button type="button" role="radio" aria-checked="false" aria-label="1:1, square">1:1</button><button type="button" role="radio" aria-checked="false" aria-label="16:9, wide">16:9</button></span>
+      <button type="button" class="un" aria-label="Undo" aria-disabled="true"><svg viewBox="0 0 20 20"><path d="M7 4 3.5 7.5 7 11M4 7.500h8a4 4 0 0 1 0 8H8"></path></svg></button><button type="button" class="re" aria-label="Redo" aria-disabled="true"><svg viewBox="0 0 20 20"><path d="m13 4 3.5 3.500L13 11M16 7.500H8a4 4 0 0 0 0 8h4"></path></svg></button>
+    </div>
+    <div class="cv"><div class="ph" role="img" aria-label="A green mug on a table"><svg viewBox="0 0 160 120" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><path fill="#e8dfd0" d="M0 0h160v84H0z"></path><path fill="#b98d62" d="M0 84h160v36H0z"></path><path fill="#a47a52" d="M46 96h62v5H46z"></path><path fill="none" stroke="#3f6b57" stroke-width="7" d="M98 58h9a10 10 0 0 1 0 22h-9"></path><path fill="#4d8069" d="M54 46h46v44a8 8 0 0 1-8 8H62a8 8 0 0 1-8-8z"></path><path fill="#33584a" d="M54 46h46v6H54z"></path></svg></div></div>
+    <p class="nm" role="status"></p>
+  </div>
+
+</div>
+<section class="kp" data-pair aria-labelledby="k-try">
+<h2 class="k-h" id="k-try">Try both versions</h2>
+<p class="kp-task">Archive the message. Then mark it as unread. Then remind yourself of it later.</p>
+<p class="kp-note">Do the task in version A and in version B. The page counts the presses of a wrong tool.</p>
+<div id="kp-box"></div>
+</section>
+<dl class="k-facts">
+<div><dt>Also called</dt><dd>action bar, tool strip.</dd></div>
+<div><dt>Good for</dt><dd>Three or more controls that change the same thing.</dd></div>
+<div><dt>Watch out</dt><dd>Icons with no name, and tools that people can reach only here.</dd></div>
+<div><dt>Use something else when</dt><dd><ul><li>The tools change only the text that people select: <a href="/patterns/bubblemenu">Selection toolbar</a></li><li>There are only one or two actions: <a href="/patterns/button">Button</a></li></ul></dd></div>
+<div><dt>Compared side by side</dt><dd><a href="/guides/toolbar-or-selection-toolbar">Toolbar or selection toolbar?</a></dd></div>
+<div><dt>Make it work for everyone</dt><dd><ul><li>Give each icon a name, and give the whole row a name too. ARIA APG, Toolbar. The demo does this.</li><li>The words that people see must be in the name. A button that shows &quot;1:1&quot; needs &quot;1:1&quot; in its name. WCAG 2.2, Label in Name (2.5.3). The demo does this.</li></ul></dd></div>
+<div><dt>Based on</dt><dd>WAI-ARIA toolbar pattern, with a radio group in it.</dd></div>
+<div><dt>A picture from a real product</dt><dd><figure class="k-shot"><a href="/pictures/toolbar-wordpress.webp"><img src="/pictures/toolbar-wordpress.webp" width="480" height="260" loading="lazy" decoding="async" alt="WordPress: A row of icons in four groups above a paragraph of text, for example bold, italic and link."><span class="k-sr"> Open the picture at full size</span></a><p data-k-lost hidden>The picture of WordPress did not load. You may be offline.</p>
+<figcaption><p><b>WordPress 7.2.</b> Thin lines split the tools into four groups. We typed the text for this picture.</p><p class="k-small">We took this picture on 24 Dec 2026 and cropped it. <a href="https://playground.wordpress.net/?url=/wp-admin/post-new.php" target="_blank" rel="noopener noreferrer">Open WordPress<span class="k-sr"> (opens in a new tab)</span></a>. Licence of the code: <a href="https://github.com/WordPress/WordPress/blob/master/license.txt" target="_blank" rel="noopener noreferrer">GPL-2.0 or later<span class="k-sr"> (opens in a new tab)</span></a>. WordPress has no connection with kindofui.</p></figcaption></figure></dd></div>
+<div><dt>Source</dt><dd>Platform guide, <a href="https://www.w3.org/WAI/ARIA/apg/patterns/toolbar/#:~:text=Use%20toolbar%20as%20a%20grouping%20element%20only%20if%20the%20group%20contains%203%20or%20more%20controls">W3C, ARIA Authoring Practices, Toolbar Pattern</a>: “Use toolbar as a grouping element only if the group contains 3 or more controls.” It backs this use: “Three or more controls that change the same thing”. Quote found on 24 Dec 2026.</dd></div>
+<div><dt>Browser support</dt><dd>Works in all major browsers (Baseline Widely available). Browsers support every web feature that the site found in this code.</dd></div>
+</dl>
+<section class="k-keys" aria-labelledby="k-keys">
+<h2 class="k-h" id="k-keys">Keys, tested</h2>
+<dl>
+<div><dt><kbd>Right Arrow</kbd></dt><dd>Goes to the next control.</dd></div>
+<div><dt><kbd>Left Arrow</kbd></dt><dd>Goes to the control before it.</dd></div>
+<div><dt><kbd>Home</kbd></dt><dd>Goes to the first control. (W3C: optional)</dd></div>
+<div><dt><kbd>End</kbd></dt><dd>Goes to the last control. (W3C: optional)</dd></div>
+<div><dt><kbd>Tab</kbd></dt><dd>Leaves the toolbar. It does not stop on each control.</dd></div>
+</dl>
+<p>Real key presses in Chromium 158 on Windows, 25 December 2026. Not tested: other browsers and screen readers. W3C guide: <a href="https://www.w3.org/WAI/ARIA/apg/patterns/toolbar/">Toolbar</a>.</p>
+</section>
+<h2 class="k-h">Prompt for an AI assistant</h2>
+<div class="k-code"><div class="k-ch"><h3>Prompt</h3><button type="button" class="k-btn" data-k-copy aria-label="Copy Prompt">Copy</button></div><pre tabindex="0" role="region" aria-label="Prompt" class="k-wrap"><code>Build this UI pattern for my app: Toolbar.
+
+What it is: A row of controls for one thing, here a photo. For the Tab key the whole row is one stop. The left and right arrow keys move along it, and Home and End go to the ends. The next Tab into the row lands on the control that people used last. Lines keep related tools together.
+Also called: action bar, tool strip
+Good for: Three or more controls that change the same thing.
+Watch out: Icons with no name, and tools that people can reach only here.
+Use something else when:
+- The tools change only the text that people select: Selection toolbar
+- There are only one or two actions: Button
+Make it work for everyone:
+- Give each icon a name, and give the whole row a name too. ARIA APG, Toolbar. The demo does this.
+- The words that people see must be in the name. A button that shows &quot;1:1&quot; needs &quot;1:1&quot; in its name. WCAG 2.2, Label in Name (2.5.3). The demo does this.
+Based on: WAI-ARIA toolbar pattern, with a radio group in it
+Source: Platform guide, W3C, &quot;ARIA Authoring Practices, Toolbar Pattern&quot;: &quot;Use toolbar as a grouping element only if the group contains 3 or more controls.&quot; It backs this use: &quot;Three or more controls that change the same thing&quot;. https://www.w3.org/WAI/ARIA/apg/patterns/toolbar/ (quote found on 24 Dec 2026)
+Browser support: Works in all major browsers (Baseline Widely available). Browsers support every web feature that the site found in this code.
+
+Requirements:
+1. Match my existing stack, components and design tokens. If I have none, use semantic HTML, CSS and a little vanilla JavaScript.
+2. Every control must work with the keyboard and show a visible focus ring.
+3. Keep text contrast at WCAG AA or better (4.5:1 for body text, 3:1 for large text and icons).
+4. Respect prefers-reduced-motion. Keep any motion calm and short.
+5. Make it work from 320px wide to large desktops, with no sideways scroll.
+6. Use realistic content instead of lorem ipsum. Do not add features that I did not ask for.
+7. Target browsers: use web features that are Baseline Widely available. If you use newer ones (see Browser support), add a fallback.
+
+Use the kindofui reference code below for the look and behaviour. Adapt it to my project. Do not paste it as is.
+
+Must do with the keyboard:
+- Right Arrow: Goes to the next control.
+- Left Arrow: Goes to the control before it.
+- Home: Goes to the first control. (W3C: optional)
+- End: Goes to the last control. (W3C: optional)
+- Tab: Leaves the toolbar. It does not stop on each control.
+Real key presses in Chromium 158 on Windows, 25 December 2026. Not tested: other browsers and screen readers.</code></pre></div>
+<h2 class="k-h">Code</h2>
+<fieldset class="k-pick" id="k-pick" hidden><legend>Code for</legend><label><input type="radio" name="k-fw" value="HTML" checked><span>HTML</span></label><label><input type="radio" name="k-fw" value="React"><span>React</span></label><label><input type="radio" name="k-fw" value="Vue"><span>Vue</span></label></fieldset>
+<div data-k-fw="HTML">
+<div class="k-code"><div class="k-ch"><h3>HTML</h3><button type="button" class="k-btn" data-k-copy aria-label="Copy HTML">Copy</button></div><pre tabindex="0" role="region" aria-label="HTML"><code>&lt;div class=&quot;stage s-tbr&quot;&gt;
+    &lt;div class=&quot;bar&quot; role=&quot;toolbar&quot; aria-label=&quot;Photo tools&quot;&gt;
+      &lt;button type=&quot;button&quot; class=&quot;ro&quot; aria-label=&quot;Rotate right&quot;&gt;&lt;svg viewBox=&quot;0 0 20 20&quot;&gt;&lt;path d=&quot;M15.5 10a5.5 5.5 0 1 1-2-4.200M14 2.500v4h-4&quot;&gt;&lt;/path&gt;&lt;/svg&gt;&lt;/button&gt;&lt;button type=&quot;button&quot; class=&quot;fl&quot; aria-label=&quot;Flip&quot; aria-pressed=&quot;false&quot;&gt;&lt;svg viewBox=&quot;0 0 20 20&quot;&gt;&lt;path d=&quot;M10 3v14M7.5 6v8L3 14zM12.5 6v8l4.5 0z&quot;&gt;&lt;/path&gt;&lt;/svg&gt;&lt;/button&gt;
+      &lt;span class=&quot;g&quot; role=&quot;radiogroup&quot; aria-label=&quot;Shape&quot;&gt;&lt;button type=&quot;button&quot; role=&quot;radio&quot; aria-checked=&quot;true&quot; aria-label=&quot;Full, original shape&quot;&gt;Full&lt;/button&gt;&lt;button type=&quot;button&quot; role=&quot;radio&quot; aria-checked=&quot;false&quot; aria-label=&quot;1:1, square&quot;&gt;1:1&lt;/button&gt;&lt;button type=&quot;button&quot; role=&quot;radio&quot; aria-checked=&quot;false&quot; aria-label=&quot;16:9, wide&quot;&gt;16:9&lt;/button&gt;&lt;/span&gt;
+      &lt;button type=&quot;button&quot; class=&quot;un&quot; aria-label=&quot;Undo&quot; aria-disabled=&quot;true&quot;&gt;&lt;svg viewBox=&quot;0 0 20 20&quot;&gt;&lt;path d=&quot;M7 4 3.5 7.5 7 11M4 7.500h8a4 4 0 0 1 0 8H8&quot;&gt;&lt;/path&gt;&lt;/svg&gt;&lt;/button&gt;&lt;button type=&quot;button&quot; class=&quot;re&quot; aria-label=&quot;Redo&quot; aria-disabled=&quot;true&quot;&gt;&lt;svg viewBox=&quot;0 0 20 20&quot;&gt;&lt;path d=&quot;m13 4 3.5 3.500L13 11M16 7.500H8a4 4 0 0 0 0 8h4&quot;&gt;&lt;/path&gt;&lt;/svg&gt;&lt;/button&gt;
+    &lt;/div&gt;
+    &lt;div class=&quot;cv&quot;&gt;&lt;div class=&quot;ph&quot; role=&quot;img&quot; aria-label=&quot;A green mug on a table&quot;&gt;&lt;svg viewBox=&quot;0 0 160 120&quot; preserveAspectRatio=&quot;xMidYMid slice&quot; aria-hidden=&quot;true&quot;&gt;&lt;path fill=&quot;#e8dfd0&quot; d=&quot;M0 0h160v84H0z&quot;&gt;&lt;/path&gt;&lt;path fill=&quot;#b98d62&quot; d=&quot;M0 84h160v36H0z&quot;&gt;&lt;/path&gt;&lt;path fill=&quot;#a47a52&quot; d=&quot;M46 96h62v5H46z&quot;&gt;&lt;/path&gt;&lt;path fill=&quot;none&quot; stroke=&quot;#3f6b57&quot; stroke-width=&quot;7&quot; d=&quot;M98 58h9a10 10 0 0 1 0 22h-9&quot;&gt;&lt;/path&gt;&lt;path fill=&quot;#4d8069&quot; d=&quot;M54 46h46v44a8 8 0 0 1-8 8H62a8 8 0 0 1-8-8z&quot;&gt;&lt;/path&gt;&lt;path fill=&quot;#33584a&quot; d=&quot;M54 46h46v6H54z&quot;&gt;&lt;/path&gt;&lt;/svg&gt;&lt;/div&gt;&lt;/div&gt;
+    &lt;p class=&quot;nm&quot; role=&quot;status&quot;&gt;&lt;/p&gt;
+  &lt;/div&gt;</code></pre></div>
+<div class="k-code"><div class="k-ch"><h3>CSS</h3><button type="button" class="k-btn" data-k-copy aria-label="Copy CSS">Copy</button></div><pre tabindex="0" role="region" aria-label="CSS"><code>:root { --body: &quot;Figtree&quot;,system-ui,sans-serif; }
+/* fonts used (all on Google Fonts): Figtree */
+/* the tag styles of your page do not change this demo */
+.s-tbr :where(button, p) { all: revert; }
+/* base styles the site gives every demo (scoped to this demo) */
+.s-tbr, .s-tbr *, .s-tbr *::before, .s-tbr *::after { box-sizing: border-box; }
+.s-tbr { position: relative; height: 290px; border-bottom: 1px solid transparent; overflow: hidden auto; overflow-wrap: break-word; font: 15px/1.55 system-ui, sans-serif; color: #1f2430; color-scheme: light; }
+.s-tbr button { font: inherit; cursor: pointer; }
+.s-tbr { background: #2c2d31; color: #f2f2f3; font-size: 13px; display: grid; grid-template-rows: auto 1fr auto; }
+.s-tbr .bar { display: flex; align-items: center; justify-content: center; gap: 2px; padding: 6px 6px; background: #3a3c41; }
+.s-tbr .bar button { min-width: 34px; height: 34px; padding: 0 6px; border: 0; border-radius: 6px; background: none; color: #f2f2f3; font: 600 12.5px var(--body); display: grid; place-items: center; }
+.s-tbr .bar svg { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 1.7; stroke-linejoin: round; stroke-linecap: round; }
+.s-tbr .g { display: flex; gap: 2px; margin: 0 5px; padding: 0 6px; border: solid #6a6d75; border-width: 0 1px; }
+.s-tbr .bar [aria-pressed=&quot;true&quot;],.s-tbr .bar [aria-checked=&quot;true&quot;] { background: #f2f2f3; color: #2c2d31; }
+.s-tbr .bar [aria-disabled=&quot;true&quot;] { color: #8b8e97; cursor: default; }
+.s-tbr .bar button:focus-visible { outline: 2px solid #ffd166; outline-offset: 1px; }
+.s-tbr .cv { min-height: 0; display: grid; place-items: center; overflow: hidden; }
+.s-tbr .ph { width: 190px; height: 142px; transition: transform .2s,width .2s,height .2s; }
+.s-tbr .ph svg { display: block; width: 100%; height: 100%; }
+.s-tbr .nm { margin: 0; padding: 4px 12px 10px; min-height: 32px; text-align: center; color: #d3d4d8; font-size: 12.5px; }
+@media (hover:hover) {
+  .s-tbr .bar button:not([aria-disabled=&quot;true&quot;],[aria-pressed=&quot;true&quot;],[aria-checked=&quot;true&quot;]):hover { background: #54575f; }
+}
+@media (prefers-reduced-motion:reduce) {
+  .s-tbr .ph { transition: none; }
+}</code></pre></div>
+<div class="k-code"><div class="k-ch"><h3>JavaScript</h3><button type="button" class="k-btn" data-k-copy aria-label="Copy JavaScript">Copy</button></div><pre tabindex="0" role="region" aria-label="JavaScript"><code>document.querySelectorAll('.s-tbr:not([data-started])').forEach(demo =&gt; {
+  demo.dataset.started = '';
+  const $ = (s, r = demo) =&gt; r.querySelector(s), $$ = (s, r = demo) =&gt; [...r.querySelectorAll(s)];
+
+  // toolbar: one Tab stop; left and right arrow keys move, up and down stay in the radio group, Space or Enter acts
+  (() =&gt; { const s = demo; const bar = $('.bar', s), B = $$('button', bar), R = $$('[role=&quot;radio&quot;]', bar), ph = $('.ph', s), nm = $('.nm', s), un = $('.un', s), re = $('.re', s), SIZE = [[190, 142], [142, 142], [190, 107]];
+    let now = { turn: 0, flip: false, shape: 0 }, past = [], next = []; const label = b =&gt; b.getAttribute('aria-label');
+    const draw = () =&gt; { ph.style.transform = `rotate(${now.turn * 90}deg) scaleX(${now.flip ? -1 : 1})`; ph.style.width = SIZE[now.shape][0] + 'px'; ph.style.height = SIZE[now.shape][1] + 'px'; $('.fl', s).setAttribute('aria-pressed', now.flip); R.forEach((r, i) =&gt; r.setAttribute('aria-checked', i === now.shape)); un.setAttribute('aria-disabled', !past.length); re.setAttribute('aria-disabled', !next.length); };
+    const change = o =&gt; { past.push(now); next = []; now = { ...now, ...o }; draw(); };
+    const act = { ro: () =&gt; { change({ turn: now.turn + 1 }); return 'Rotated to the right'; }, fl: () =&gt; { change({ flip: !now.flip }); return now.flip ? 'Flipped' : 'Not flipped'; },
+      un: () =&gt; { if (!past.length) return 'Nothing to undo yet'; next.push(now); now = past.pop(); draw(); return 'Undone'; }, re: () =&gt; { if (!next.length) return 'Nothing to redo'; past.push(now); now = next.pop(); draw(); return 'Done again'; } };
+    const stop = b =&gt; B.forEach(x =&gt; { x.tabIndex = x === b ? 0 : -1; });
+    B.forEach(b =&gt; { b.addEventListener('click', () =&gt; { stop(b); const i = R.indexOf(b); if (i &lt; 0) nm.textContent = act[b.className](); else { if (i !== now.shape) change({ shape: i }); nm.textContent = label(b); } });
+      b.addEventListener('focus', () =&gt; { stop(b); nm.textContent = label(b); }); b.addEventListener('pointerenter', () =&gt; { nm.textContent = label(b); }); });
+    bar.addEventListener('keydown', e =&gt; { const n = B.length, i = B.indexOf(e.target), r = R.indexOf(e.target), k = e.key; if (i &lt; 0 || e.ctrlKey || e.metaKey || e.altKey) return; let to = { ArrowRight: B[(i + 1) % n], ArrowLeft: B[(i + n - 1) % n], Home: B[0], End: B[n - 1] }[k];
+      if (r &gt;= 0 &amp;&amp; k === 'ArrowDown') to = R[(r + 1) % R.length]; if (r &gt;= 0 &amp;&amp; k === 'ArrowUp') to = R[(r + R.length - 1) % R.length]; if (!to) return; e.preventDefault(); e.stopPropagation(); to.focus(); });
+    stop(B[0]); nm.textContent = 'Point at a tool to see its name'; draw();
+  })();
+});</code></pre></div>
+</div>
+<div data-k-fw="React" hidden>
+<div class="k-code"><div class="k-ch"><h3>Install</h3><button type="button" class="k-btn" data-k-copy aria-label="Copy Install">Copy</button></div><pre tabindex="0" role="region" aria-label="Install" class="k-wrap"><code>npx shadcn add https://kindofui.vercel.app/r/react-toolbar.json</code></pre></div>
+<p>Run the command in the folder of your project. It adds two files to src/kindofui/react: toolbar.tsx and toolbar.css.</p>
+<div class="k-code"><div class="k-ch"><h3>Example</h3><button type="button" class="k-btn" data-k-copy aria-label="Copy Example">Copy</button></div><pre tabindex="0" role="region" aria-label="Example"><code>import { useState } from 'react';
+import { Toolbar } from './kindofui/react/toolbar';
+
+type Photo = { turn: number; flip: boolean; shape: string };
+
+const Icon = ({ d }: { d: string }) =&gt; &lt;svg viewBox=&quot;0 0 20 20&quot; aria-hidden=&quot;true&quot;&gt;&lt;path d={d} /&gt;&lt;/svg&gt;;
+
+export default function App() {
+  const [steps, setSteps] = useState&lt;Photo[]&gt;([{ turn: 0, flip: false, shape: 'full' }]);
+  const [at, setAt] = useState(0);
+  const now = steps[at]!;
+  const change = (part: Partial&lt;Photo&gt;) =&gt; { setSteps([...steps.slice(0, at + 1), { ...now, ...part }]); setAt(at + 1); };
+
+  return (
+    &lt;&gt;
+      &lt;Toolbar label=&quot;Photo tools&quot; hint=&quot;Point at a tool to see its name&quot; tools={[
+        { label: 'Rotate right', icon: &lt;Icon d=&quot;M15.5 10a5.5 5.5 0 1 1-2-4.2M14 2.5v4h-4&quot; /&gt;, onClick: () =&gt; change({ turn: now.turn + 90 }) },
+        { label: 'Flip', icon: &lt;Icon d=&quot;M10 3v14M7.5 6v8L3 14zM12.5 6v8l4.5 0z&quot; /&gt;, pressed: now.flip, onClick: () =&gt; change({ flip: !now.flip }) },
+        { label: 'Shape', value: now.shape, onValueChange: shape =&gt; change({ shape }), options: [
+          { value: 'full', label: 'Full, original shape', icon: 'Full' }, { value: '1:1', label: '1:1, square', icon: '1:1' }, { value: '16:9', label: '16:9, wide', icon: '16:9' }] },
+        { label: 'Undo', icon: &lt;Icon d=&quot;M7 4 3.5 7.5 7 11M4 7.5h8a4 4 0 0 1 0 8H8&quot; /&gt;, disabled: at === 0, onClick: () =&gt; setAt(at - 1) },
+        { label: 'Redo', icon: &lt;Icon d=&quot;m13 4 3.5 3.5L13 11M16 7.5H8a4 4 0 0 0 0 8h4&quot; /&gt;, disabled: at === steps.length - 1, onClick: () =&gt; setAt(at + 1) }
+      ]} /&gt;
+      &lt;p&gt;Turned {now.turn}°, {now.flip ? 'flipped' : 'not flipped'}, shape {now.shape}&lt;/p&gt;
+    &lt;/&gt;
+  );
+}</code></pre></div>
+<div class="k-code"><div class="k-ch"><h3>toolbar.tsx</h3><button type="button" class="k-btn" data-k-copy aria-label="Copy toolbar.tsx">Copy</button></div><pre tabindex="0" role="region" aria-label="toolbar.tsx"><code>// Toolbar, from kindofui: https://kindofui.vercel.app/patterns/toolbar
+// SPDX-License-Identifier: MIT-0
+'use client';
+import { useRef, useState } from 'react';
+import type { ComponentProps, KeyboardEvent, ReactNode } from 'react';
+import './toolbar.css';
+
+export type ToolbarButton = {
+  /** The name of the tool. A screen reader says it, and it shows under the bar. */
+  label: string;
+  icon: ReactNode;
+  onClick: () =&gt; void;
+  /** For a tool that is on or off. */
+  pressed?: boolean;
+  /** The button stays reachable, but a press does nothing. */
+  disabled?: boolean;
+};
+
+/** One of several, for example the shape of a picture. */
+export type ToolbarChoice = {
+  label: string;
+  value: string;
+  options: readonly { value: string; label: string; icon: ReactNode }[];
+  onValueChange: (value: string) =&gt; void;
+};
+
+export type ToolbarProps = Omit&lt;ComponentProps&lt;'div'&gt;, 'children'&gt; &amp; {
+  label: string;
+  tools: readonly (ToolbarButton | ToolbarChoice)[];
+  /** Shows under the bar until somebody points at a tool. Use false for no text under the bar. */
+  hint?: string | false;
+};
+
+/** One Tab stop. The left and right arrow keys move, and the up and down arrow keys stay in a choice. */
+export function Toolbar({ label, tools, hint = '', className = '', ...rest }: ToolbarProps) {
+  const bar = useRef&lt;HTMLDivElement&gt;(null);
+  const [stop, setStop] = useState(0);
+  const [name, setName] = useState('');
+
+  const onKeyDown = (e: KeyboardEvent) =&gt; {
+    if (e.ctrlKey || e.metaKey || e.altKey) return;
+    const all = [...(bar.current?.querySelectorAll('button') ?? [])], n = all.length, i = all.findIndex(b =&gt; b === e.target);
+    const steps: Record&lt;string, number&gt; = { ArrowRight: (i + 1) % n, ArrowLeft: (i + n - 1) % n, Home: 0, End: n - 1 };
+    let next = all[steps[e.key] ?? -1];
+    const choice = [...(all[i]?.closest('[role=radiogroup]')?.querySelectorAll('button') ?? [])], at = choice.findIndex(b =&gt; b === e.target);
+    if (at &gt;= 0 &amp;&amp; e.key === 'ArrowDown') next = choice[(at + 1) % choice.length];
+    if (at &gt;= 0 &amp;&amp; e.key === 'ArrowUp') next = choice.at(at - 1);
+    if (next) { e.preventDefault(); e.stopPropagation(); next.focus(); }
+  };
+
+  let count = 0;
+  const shared = (text: string) =&gt; {
+    const i = count++;
+    return { type: 'button' as const, 'aria-label': text, tabIndex: i === stop ? 0 : -1, onFocus: () =&gt; { setStop(i); setName(text); }, onPointerEnter: () =&gt; setName(text) };
+  };
+
+  return (
+    &lt;div {...rest} className={`kui-toolbar ${className}`.trim()}&gt;
+      &lt;div ref={bar} className=&quot;bar&quot; role=&quot;toolbar&quot; aria-label={label} onKeyDown={onKeyDown}&gt;
+        {tools.map(t =&gt; 'options' in t
+          ? (
+            &lt;span key={t.label} className=&quot;g&quot; role=&quot;radiogroup&quot; aria-label={t.label}&gt;
+              {t.options.map(o =&gt; &lt;button key={o.value} {...shared(o.label)} role=&quot;radio&quot; aria-checked={o.value === t.value} onClick={() =&gt; t.onValueChange(o.value)}&gt;{o.icon}&lt;/button&gt;)}
+            &lt;/span&gt;
+          )
+          : &lt;button key={t.label} {...shared(t.label)} aria-pressed={t.pressed} aria-disabled={t.disabled || undefined} onClick={() =&gt; { if (!t.disabled) t.onClick(); }}&gt;{t.icon}&lt;/button&gt;)}
+      &lt;/div&gt;
+      {hint !== false &amp;&amp; &lt;p className=&quot;nm&quot; role=&quot;status&quot;&gt;{name || hint}&lt;/p&gt;}
+    &lt;/div&gt;
+  );
+}</code></pre></div>
+<div class="k-code"><div class="k-ch"><h3>toolbar.css</h3><button type="button" class="k-btn" data-k-copy aria-label="Copy toolbar.css">Copy</button></div><pre tabindex="0" role="region" aria-label="toolbar.css"><code>/* Toolbar, from kindofui: https://kindofui.vercel.app/patterns/toolbar
+   SPDX-License-Identifier: MIT-0 */
+.kui-toolbar { --body: &quot;Figtree&quot;,system-ui,sans-serif; position: relative; overflow-wrap: break-word; font: 15px/1.55 system-ui, sans-serif; color-scheme: light; background: #2c2d31; color: #f2f2f3; font-size: 13px; display: grid; border-radius: 8px; overflow: hidden; }
+/* fonts used (all on Google Fonts): Figtree */
+.kui-toolbar, .kui-toolbar *, .kui-toolbar *::before, .kui-toolbar *::after { box-sizing: border-box; }
+.kui-toolbar button { font: inherit; cursor: pointer; }
+.kui-toolbar .bar { display: flex; align-items: center; justify-content: center; gap: 2px; padding: 6px 6px; background: #3a3c41; }
+.kui-toolbar .bar button { min-width: 34px; height: 34px; padding: 0 6px; border: 0; border-radius: 6px; background: none; color: #f2f2f3; font: 600 12.5px var(--body); display: grid; place-items: center; }
+.kui-toolbar .bar svg { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 1.7; stroke-linejoin: round; stroke-linecap: round; }
+.kui-toolbar .g { display: flex; gap: 2px; margin: 0 5px; padding: 0 6px; border: solid #6a6d75; border-width: 0 1px; }
+.kui-toolbar .bar [aria-pressed=&quot;true&quot;], .kui-toolbar .bar [aria-checked=&quot;true&quot;] { background: #f2f2f3; color: #2c2d31; }
+.kui-toolbar .bar [aria-disabled=&quot;true&quot;] { color: #8b8e97; cursor: default; }
+.kui-toolbar .bar button:focus-visible { outline: 2px solid #ffd166; outline-offset: 1px; }
+.kui-toolbar .nm { margin: 0; text-align: center; color: #d3d4d8; font-size: 12.5px; padding: 6px 12px; min-height: 18px; line-height: 18px; }
+@media (hover:hover) {
+  .kui-toolbar .bar button:not([aria-disabled=&quot;true&quot;],[aria-pressed=&quot;true&quot;],[aria-checked=&quot;true&quot;]):hover { background: #54575f; }
+}</code></pre></div>
+<p>This is a React 19 component with TypeScript types. It uses only React and plain CSS. The files are yours, so you can change them.</p>
+</div>
+<div data-k-fw="Vue" hidden>
+<div class="k-code"><div class="k-ch"><h3>Install</h3><button type="button" class="k-btn" data-k-copy aria-label="Copy Install">Copy</button></div><pre tabindex="0" role="region" aria-label="Install" class="k-wrap"><code>npx shadcn add https://kindofui.vercel.app/r/toolbar.json</code></pre></div>
+<p>Run the command in the folder of your project. It adds one file: <code>src/kindofui/toolbar.js</code>. <a href="/parts/toolbar.js" download>Or download the file.</a></p>
+<div class="k-code"><div class="k-ch"><h3>Use in Vue</h3><button type="button" class="k-btn" data-k-copy aria-label="Copy Use in Vue">Copy</button></div><pre tabindex="0" role="region" aria-label="Use in Vue" class="k-wrap"><code>&lt;script setup&gt;
+import './kindofui/toolbar.js';
+&lt;/script&gt;
+
+&lt;template&gt;
+  &lt;component is=&quot;kui-toolbar&quot; /&gt;
+&lt;/template&gt;</code></pre></div>
+<p>This is a custom element: one file that makes a new HTML tag. The text and data are fixed until you edit the file. The CSS of your page does not style the parts inside it. A value that a person enters does not go out with your form.</p>
+</div>
+<h2 class="k-h">More in Components and UX patterns</h2>
+<ul class="k-links">
+<li><a href="/patterns/link">Link</a><span>A link takes people to another place: a page, a file or a part of the same page. Its words say where it goes, also when people read them alone.</span></li>
+<li><a href="/patterns/textinput">Text input</a><span>A field for one line of text. Its label stays above it. Fixed text, such as the start of an address, stands outside the part that people type.</span></li>
+<li><a href="/patterns/textarea">Textarea</a><span>A field for more than one line. Its height at the start tells people how much to write. It grows with the text up to a limit, then it scrolls.</span></li>
+<li><a href="/patterns/numstep">Number stepper</a><span>A number field with a minus and a plus button. It is good for small changes to a small number. People can also type the number.</span></li>
+<li><a href="/patterns/checkbox">Checkbox</a><span>A box that people tick to say yes. In a group, people can tick any number of boxes. The top box ticks the whole group.</span></li>
+</ul>
+</main>
+<footer class="k-foot"><a href="/#toolbar">See this pattern in the full library</a></footer>
+<div id="k-say" role="status" style="position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)"></div>
+</div>
+<script>
+document.querySelectorAll('.s-tbr:not([data-started])').forEach(demo => {
+  demo.dataset.started = '';
+  const $ = (s, r = demo) => r.querySelector(s), $$ = (s, r = demo) => [...r.querySelectorAll(s)];
+
+  // toolbar: one Tab stop; left and right arrow keys move, up and down stay in the radio group, Space or Enter acts
+  (() => { const s = demo; const bar = $('.bar', s), B = $$('button', bar), R = $$('[role="radio"]', bar), ph = $('.ph', s), nm = $('.nm', s), un = $('.un', s), re = $('.re', s), SIZE = [[190, 142], [142, 142], [190, 107]];
+    let now = { turn: 0, flip: false, shape: 0 }, past = [], next = []; const label = b => b.getAttribute('aria-label');
+    const draw = () => { ph.style.transform = `rotate(${now.turn * 90}deg) scaleX(${now.flip ? -1 : 1})`; ph.style.width = SIZE[now.shape][0] + 'px'; ph.style.height = SIZE[now.shape][1] + 'px'; $('.fl', s).setAttribute('aria-pressed', now.flip); R.forEach((r, i) => r.setAttribute('aria-checked', i === now.shape)); un.setAttribute('aria-disabled', !past.length); re.setAttribute('aria-disabled', !next.length); };
+    const change = o => { past.push(now); next = []; now = { ...now, ...o }; draw(); };
+    const act = { ro: () => { change({ turn: now.turn + 1 }); return 'Rotated to the right'; }, fl: () => { change({ flip: !now.flip }); return now.flip ? 'Flipped' : 'Not flipped'; },
+      un: () => { if (!past.length) return 'Nothing to undo yet'; next.push(now); now = past.pop(); draw(); return 'Undone'; }, re: () => { if (!next.length) return 'Nothing to redo'; past.push(now); now = next.pop(); draw(); return 'Done again'; } };
+    const stop = b => B.forEach(x => { x.tabIndex = x === b ? 0 : -1; });
+    B.forEach(b => { b.addEventListener('click', () => { stop(b); const i = R.indexOf(b); if (i < 0) nm.textContent = act[b.className](); else { if (i !== now.shape) change({ shape: i }); nm.textContent = label(b); } });
+      b.addEventListener('focus', () => { stop(b); nm.textContent = label(b); }); b.addEventListener('pointerenter', () => { nm.textContent = label(b); }); });
+    bar.addEventListener('keydown', e => { const n = B.length, i = B.indexOf(e.target), r = R.indexOf(e.target), k = e.key; if (i < 0 || e.ctrlKey || e.metaKey || e.altKey) return; let to = { ArrowRight: B[(i + 1) % n], ArrowLeft: B[(i + n - 1) % n], Home: B[0], End: B[n - 1] }[k];
+      if (r >= 0 && k === 'ArrowDown') to = R[(r + 1) % R.length]; if (r >= 0 && k === 'ArrowUp') to = R[(r + R.length - 1) % R.length]; if (!to) return; e.preventDefault(); e.stopPropagation(); to.focus(); });
+    stop(B[0]); nm.textContent = 'Point at a tool to see its name'; draw();
+  })();
+});
+</script>
+<script>
+(() => {
+/* ---------- Break it, the button: only the open card and the pattern page have it. The first press loads the tool (src/break/break-it.js) ---------- */
+/* stands under the demo, in one bar with the State menu. code() gives the html, css and js that visitors copy. Returns a switch: true puts the bar in, false takes it out */
+function breakBar(stage, id, code) {
+  if (/^(kinetic|genz)$/.test(id)) return () => {};   /* a moving band of words and a collage: nothing to press, and their words run over the edges on purpose */
+  const root = document.createElement('div'); root.className = 'brk'; root.innerHTML = '<div class="brk-bar"><button type="button" class="brk-open" aria-expanded="false">Break it</button></div><p class="brk-say" role="status">Put this demo under stress. The result is measured here, in your browser.</p>';
+  const open = root.querySelector('button'), line = root.querySelector('p'); let tool = null, menu = null;
+  const load = () => window.kuiBreakIt ? 0 : new Promise((ok, no) => { const s = document.createElement('script'); s.src = '/patterns/break-it.js'; s.onload = ok; s.onerror = () => { s.remove(); no(); }; document.head.append(s); });
+  open.addEventListener('click', async () => { if (!tool) { try { await load(); } catch (_) { root.classList.remove('brk-two'); line.textContent = 'This tool did not load. Check the network, then press the button again.'; return; } root.classList.toggle('brk-two', !!menu); tool = tool || window.kuiBreakIt(stage, id, code, root); } tool(open.ariaExpanded !== 'true'); });
+  return on => { if (!on) { if (tool) tool(false); if (menu) stage.after(menu); root.remove(); return; }
+    menu = stage.parentNode.querySelector('.state-menu'); stage.after(root); if (!menu) return; root.prepend(menu); root.classList.add('brk-two');
+    /* "Long text" is in this bar, where it works together with the other stresses. The State menu keeps it in the code and in the prompt */
+    const o = [...menu.querySelectorAll('option')].find(x => x.textContent === 'Long text'); if (o) o.remove(); };
+}
+const st = document.querySelector('.k-demo .stage'), c = n => { const p = document.querySelector('[data-k-fw="HTML"] pre[aria-label="' + n + '"]'); return p ? p.textContent : ''; };
+breakBar(st, 'toolbar', () => ({ html: c('HTML'), css: c('CSS'), js: c('JavaScript') }))(true);
+/* ---------- A demo that scrolls and holds nothing to focus: its frame takes the focus, so the arrow keys scroll it in every browser ---------- */
+/* Also on the pattern pages. Only while it scrolls. Copied code does not have it. A card is measured when it comes near the screen, not when the page loads */
+function rollKeys(stages) {
+  const FOC = 'a[href],button,input,select,textarea,summary,[tabindex],[contenteditable=true]', mine = new WeakMap();
+  const rolls = e => { const h = e.scrollHeight > e.clientHeight + 1, w = e.scrollWidth > e.clientWidth + 1; if ((!h && !w) || !e.clientWidth) return false; const c = e.ownerDocument.defaultView.getComputedStyle(e); return (h && /auto|scroll/.test(c.overflowY)) || (w && /auto|scroll/.test(c.overflowX)); };
+  const holds = e => [...e.querySelectorAll(FOC)].some(x => !mine.has(x) && x.tabIndex >= 0 && !x.disabled && x.checkVisibility({ visibilityProperty: true }));
+  function check(st) {
+    /* the keys of a list box or a menu come from its own control */
+    const all = [st, ...st.querySelectorAll('*')], on = all.filter(e => rolls(e) && (mine.has(e) || !e.matches('[tabindex="0"],input,select,textarea,[role=listbox],[role=menu]')) && !e.closest('[aria-hidden=true],[inert]') && !holds(e));
+    for (const e of all) {
+      if (on.includes(e)) { const add = mine.get(e) || {}; mine.set(e, add);
+        if (!e.hasAttribute('role') && /^(DIV|SPAN|PRE|FIGURE)$/.test(e.tagName)) add.role = 'group';
+        if (!e.hasAttribute('aria-label') && !e.hasAttribute('aria-labelledby')) add['aria-label'] = e === st ? 'Demo, scrolls' : 'Part of the demo, scrolls';
+        Object.assign(add, { tabindex: '0', 'data-roll': '' }); for (const k in add) if (e.getAttribute(k) !== add[k]) e.setAttribute(k, add[k]);
+      } else if (mine.has(e) && e !== e.ownerDocument.activeElement) { for (const k in mine.get(e)) e.removeAttribute(k); mine.delete(e); }
+    }
+  }
+  const wait = new Set(), soon = st => { if (!st || wait.has(st)) return; wait.add(st); setTimeout(() => { wait.delete(st); check(st); }, 300); };
+  const size = new ResizeObserver(es => es.forEach(x => soon(x.target)));
+  const words = new MutationObserver(ms => ms.forEach(m => soon((m.target.closest ? m.target : m.target.parentElement).closest('.stage'))));
+  const near = new IntersectionObserver(es => es.forEach(x => { if (!x.isIntersecting) return; near.unobserve(x.target); check(x.target); size.observe(x.target); words.observe(x.target, { childList: true, subtree: true, attributes: true, attributeFilter: ['hidden', 'data-state'] }); }), { rootMargin: '200px 0px' });
+  stages.forEach(st => near.observe(st));
+  return check;
+}
+window.kuiRolls = rollKeys([st]);
+})();
+</script>
+<script>
+(() => {
+/* Count: every press of a tool that is not the next one in the task. */
+const PAIR = { flip: true,
+  task: 'Archive the message. Then mark it as unread. Then remind yourself of it later.',
+  count: 'The page counts the presses of a wrong tool.', unit: ['wrong tool pressed', 'wrong tools pressed'],
+  bad: 'shows only pictures.', good: 'shows a name under each picture.',
+  why: 'Few pictures mean the same to everybody. People guess, and a wrong guess can do something that they did not want.',
+  fine: 'The pictures are known to nearly everybody, such as bold and italic, or the same people use the tools every day.',
+  same: 'Did you know the pictures already? Many people do not.',
+  run(st, bad, report) {
+    const P = { 'Archive': '<path d="M3 4h14v4H3zM4.5 8v8.5h11V8M8 11h4"/>', 'Report': '<path d="M6.8 2.5h6.4l4.3 4.3v6.4l-4.3 4.3H6.8l-4.3-4.3V6.8zM10 6v4.7M10 13.6v.1"/>', 'Remind me': '<circle cx="10" cy="10" r="7.5"/><path d="M10 5.5V10l3 2"/>', 'Move': '<path d="M2.5 4.5h5l2 2.5h8v9h-15zM8 11.5h5M11 9.5l2 2-2 2"/>', 'Unread': '<path d="M2.5 5h15v10.5h-15zM2.5 5.5 10 11l7.5-5.5"/>', 'Label': '<path d="M3 3.5h7l7 7-6.5 6.5L3 9.5zM6.5 7v.1"/>' };
+    const todo = ['Archive', 'Unread', 'Remind me'], did = { 'Archive': 'Archived.', 'Unread': 'Marked as unread.', 'Remind me': 'You get a reminder tomorrow.', 'Report': 'Reported as spam.', 'Move': 'Moved to another folder.', 'Label': 'Label added.' }; let at = 0, n = 0;
+    st.innerHTML = `<div class="kp-tl" role="group" aria-label="Message">${Object.keys(P).map(t => `<button type="button" data-t="${t}" aria-label="${t}"><svg viewBox="0 0 20 20" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true">${P[t]}</svg>${bad ? '' : `<span>${t}</span>`}</button>`).join('')}</div><h3>Boiler service on 12 May</h3><p class="kp-sub">Hearth Heating</p><p>Hello, we come on 12 May between 9 and 11 am. Please keep the space around the boiler free.</p><p role="status"></p>`;
+    st.querySelector('.kp-tl').addEventListener('click', e => { const b = e.target.closest('button'); if (!b || at === 3) return; const t = b.dataset.t, ok = t === todo[at], say = st.querySelector('[role=status]');
+      if (ok) at++; else n++;
+      say.textContent = did[t] + (ok ? at === 3 ? ' All three are done.' : ` ${at} of 3 done.` : ' That was not the next task, so we changed it back.'); if (at === 3) report(n); });
+  }
+};
+/* "Try both versions": one runner for every pair. scripts/pattern-pages.cjs puts it in a page together with the one PAIR of that page.
+   PAIR.run(st, bad, report) draws one version in st. `bad` is the only thing that it gets, so only one thing can change between A and B.
+   It calls report(n) with the one number that it measured, and it can return a function that stops its timers. A lower number is always better.
+   PAIR.src is [name, address] of the source for the better version. Without it, the page says that this is our own advice.
+   Both versions live outside .stage, so they never enter the copied code, the prompts, p/ or patterns.json. */
+const box = document.getElementById('kp-box'), badV = PAIR.flip ? 'B' : 'A', goodV = PAIR.flip ? 'A' : 'B', other = v => v === 'A' ? 'B' : 'A';
+box.innerHTML = `<div class="kp-bar" role="group" aria-label="Version"><button type="button" class="k-btn" data-v="A">Version A</button><button type="button" class="k-btn" data-v="B">Version B</button><button type="button" class="k-btn kp-again">Start again</button></div>
+<div class="kp-st" role="group" tabindex="-1"></div>
+<dl class="kp-res"><div><dt>Version A</dt><dd data-r="A">Not tried</dd></div><div><dt>Version B</dt><dd data-r="B">Not tried</dd></div></dl>
+<p class="kp-say" role="status"></p>
+<div class="kp-acts"><button type="button" class="k-btn kp-next" hidden></button><button type="button" class="k-btn kp-show">Just show me</button></div>
+<div class="kp-why" role="group" aria-label="The difference" tabindex="-1" hidden></div>`;
+const kp = s => box.querySelector(s), st = kp('.kp-st'), next = kp('.kp-next'), got = {};
+let cur = 'A', halt = null, told = false, run = 0;
+const words = n => PAIR.unit[n === 1 ? 0 : 1];
+function draw(v) {
+  cur = v; if (halt) halt(); const me = ++run; let done = false;
+  st.replaceChildren(); st.scrollTop = 0; st.toggleAttribute('data-bad', v === badV); st.setAttribute('aria-label', 'Version ' + v);
+  box.querySelectorAll('[data-v]').forEach(b => b.setAttribute('aria-pressed', b.dataset.v === v));
+  halt = PAIR.run(st, v === badV, n => { if (done || me !== run) return; done = true; result(v, n); }) || null;
+  offer();
+}
+/* the button for the next step: the version that has no result yet, or the better version at the end */
+function offer() {
+  const v = told ? goodV : other(cur); next.hidden = told ? cur === goodV : !(cur in got) || v in got;
+  next.dataset.to = v; next.textContent = told ? `Open version ${v}, the better one` : `Try version ${v}`;
+}
+function result(v, n) {
+  got[v] = n; const d = kp(`[data-r="${v}"]`), b = document.createElement('b'); b.textContent = n.toLocaleString('en'); d.replaceChildren(b, words(n));
+  if (!('A' in got && 'B' in got)) kp('.kp-say').textContent = `Version ${v}: ${n.toLocaleString('en')} ${words(n)}. Now do the same task in version ${other(v)}.`;
+  else { why(); kp('.kp-say').textContent = got[badV] > got[goodV] ? `Version ${goodV} is the better one. These are only your own two numbers, and one try proves little.` : 'Your two results do not show the difference. ' + PAIR.same; }
+  offer();
+}
+function why() {
+  const from = PAIR.src ? `<a href="${PAIR.src[1]}" rel="noopener">${PAIR.src[0]}</a>` : 'This is our own advice.'; told = true; kp('.kp-show').hidden = true; const w = kp('.kp-why'); w.hidden = false;
+  w.innerHTML = `<dl class="k-facts"><div><dt>The one difference</dt><dd>Version ${badV} ${PAIR.bad} Version ${goodV} ${PAIR.good}</dd></div><div><dt>Why it matters</dt><dd>${PAIR.why}</dd></div><div><dt>When version ${badV} is fine</dt><dd>${PAIR.fine}</dd></div><div><dt>Source</dt><dd>${from}</dd></div></dl>`;
+}
+kp('.kp-bar').addEventListener('click', e => { const b = e.target.closest('button'); if (b) draw(b.dataset.v || cur); });
+next.addEventListener('click', () => { draw(next.dataset.to); st.focus({ preventScroll: true }); st.scrollIntoView({ block: 'nearest' }); });
+kp('.kp-show').addEventListener('click', () => { why(); draw(goodV); kp('.kp-say').textContent = `This is version ${goodV}, the better one. You can still do the task in both versions.`; kp('.kp-why').focus({ preventScroll: true }); });
+draw('A');
+})();
+</script>
+<script>
+(() => {
+  const say = document.getElementById('k-say');
+  document.querySelectorAll('[data-k-copy]').forEach(b => b.addEventListener('click', async () => {
+    const pre = b.closest('.k-code,.k-add').querySelector('pre'); let ok = true;
+    try { await navigator.clipboard.writeText(pre.textContent); } catch (_) { ok = false; const r = document.createRange(); r.selectNodeContents(pre); const s = getSelection(); s.removeAllRanges(); s.addRange(r); }
+    b.textContent = ok ? 'Copied' : 'Press Ctrl+C'; say.textContent = ok ? 'Copied' : 'The text is selected. Press Ctrl+C to copy it.';
+    setTimeout(() => { b.textContent = 'Copy'; say.textContent = ''; }, 2000);
+  }));
+})();
+(() => {
+  const pick = document.getElementById('k-pick'), show = v => document.querySelectorAll('[data-k-fw]').forEach(e => { e.hidden = e.dataset.kFw !== v; });
+  pick.hidden = false; let v = null; try { v = localStorage.getItem('kui-code'); } catch (_) {}
+  const old = [...pick.querySelectorAll('input')].find(i => i.value === v); if (old) old.checked = true;
+  show(pick.querySelector('input:checked').value);
+  pick.addEventListener('change', e => { show(e.target.value); try { localStorage.setItem('kui-code', e.target.value); } catch (_) {} });
+})();
+document.querySelectorAll('.k-shot img').forEach(i => { const lost = () => { i.parentNode.hidden = true; i.parentNode.nextElementSibling.hidden = false; }; if (i.complete && !i.naturalWidth) lost(); else i.addEventListener('error', lost); });
+</script>
+</body>
+</html>

@@ -1,0 +1,25 @@
+{
+ "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+ "name": "react-carousel",
+ "type": "registry:item",
+ "title": "Carousel / slider for React",
+ "description": "One slide at a time with arrows and dots.",
+ "categories": [
+  "layouts"
+ ],
+ "files": [
+  {
+   "path": "react/carousel.tsx",
+   "type": "registry:file",
+   "target": "~/src/kindofui/react/carousel.tsx",
+   "content": "// Carousel / slider, from kindofui: https://kindofui.vercel.app/patterns/carousel\n// SPDX-License-Identifier: MIT-0\n'use client';\nimport { useRef, useState } from 'react';\nimport type { ComponentProps, CSSProperties, ReactNode } from 'react';\nimport './carousel.css';\n\nconst GAP = 10; // the space between two slides in the CSS\n\nexport type CarouselProps = Omit<ComponentProps<'section'>, 'children'> & {\n  label: string;\n  slides: readonly { id: string | number; content: ReactNode; style?: CSSProperties }[];\n  /** Runs when another slide is in view. The first slide is 0. */\n  onSlideChange?: (index: number) => void;\n};\n\n/** Scroll snap does the moving, so a finger, a wheel and the arrow keys work too. It never moves by itself. */\nexport function Carousel({ label, slides, onSlideChange, className = '', ...rest }: CarouselProps) {\n  const row = useRef<HTMLDivElement>(null);\n  const [now, setNow] = useState(0);\n\n  const go = (i: number) => {\n    const el = row.current;\n    if (!el) return;\n    const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;\n    el.scrollTo({ left: Math.max(0, Math.min(slides.length - 1, i)) * (el.clientWidth + GAP), behavior: calm ? 'auto' : 'smooth' });\n  };\n  const onScroll = () => {\n    const el = row.current;\n    if (!el) return;\n    const i = Math.round(el.scrollLeft / (el.clientWidth + GAP));\n    if (i !== now) { setNow(i); onSlideChange?.(i); }\n  };\n\n  return (\n    <section {...rest} aria-roledescription=\"carousel\" aria-label={label} className={`kui-carousel ${className}`.trim()}>\n      <div ref={row} className=\"tr\" tabIndex={0} role=\"group\" aria-label=\"Slides\" onScroll={onScroll}>\n        {slides.map((s, i) => <div key={s.id} className=\"sl\" role=\"group\" aria-roledescription=\"slide\" aria-label={`${i + 1} of ${slides.length}`} style={s.style}>{s.content}</div>)}\n      </div>\n      <button type=\"button\" className=\"ar l\" aria-label=\"Previous slide\" onClick={() => go(now - 1)}>‹</button>\n      <button type=\"button\" className=\"ar r\" aria-label=\"Next slide\" onClick={() => go(now + 1)}>›</button>\n      <div className=\"dots\">\n        {slides.map((s, i) => <button key={s.id} type=\"button\" className={i === now ? 'on' : undefined} aria-label={`Slide ${i + 1}`} aria-current={i === now ? true : undefined} onClick={() => go(i)} />)}\n      </div>\n    </section>\n  );\n}\n"
+  },
+  {
+   "path": "react/carousel.css",
+   "type": "registry:file",
+   "target": "~/src/kindofui/react/carousel.css",
+   "content": "/* Carousel / slider, from kindofui: https://kindofui.vercel.app/patterns/carousel\n   SPDX-License-Identifier: MIT-0 */\n.kui-carousel { --display: \"Bricolage Grotesque\",system-ui,sans-serif; position: relative; overflow-wrap: break-word; font: 15px/1.55 system-ui, sans-serif; color-scheme: light; display: grid; grid-template-rows: 1fr auto; gap: 10px; color: #1f2430; }\n/* fonts used (all on Google Fonts): Bricolage Grotesque */\n.kui-carousel, .kui-carousel *, .kui-carousel *::before, .kui-carousel *::after { box-sizing: border-box; }\n.kui-carousel button { font: inherit; cursor: pointer; }\n.kui-carousel .tr { display: flex; gap: 10px; overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none; border-radius: 12px; height: 224px; }\n.kui-carousel .tr::-webkit-scrollbar { display: none; }\n.kui-carousel .sl { flex: 0 0 100%; scroll-snap-align: center; border-radius: 12px; padding: 18px; display: flex; flex-direction: column; justify-content: flex-end; color: #fff; text-shadow: 0 1px 4px rgba(0,0,0,.25); }\n.kui-carousel .sl b { font: 800 22px var(--display); }\n.kui-carousel .ar { position: absolute; top: calc(50% - 28px); width: 32px; height: 32px; border-radius: 50%; border: 0; background: rgba(255,255,255,.92); box-shadow: 0 2px 6px rgba(0,0,0,.2); font-size: 18px; line-height: 1; color: #1f2430; }\n.kui-carousel .ar.l { left: 8px; }\n.kui-carousel .ar.r { right: 8px; }\n.kui-carousel .dots { display: flex; gap: 16px; justify-content: center; }\n.kui-carousel .dots button { width: 8px; height: 8px; border-radius: 4px; border: 0; background: #d1d5db; padding: 0; transition: width .2s; }\n.kui-carousel .dots button.on { width: 22px; background: #3557e0; }\n"
+  }
+ ],
+ "docs": "React 19 and TypeScript. Import from ./kindofui/react/carousel. Help: https://kindofui.vercel.app/patterns/carousel"
+}

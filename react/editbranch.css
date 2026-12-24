@@ -1,0 +1,33 @@
+/* Edit an earlier message, from kindofui: https://kindofui.vercel.app/patterns/editbranch
+   SPDX-License-Identifier: MIT-0 */
+.kui-editbranch { --body: "Figtree",system-ui,sans-serif; position: relative; color-scheme: light; display: flex; flex-direction: column; padding-bottom: 0; color: #1f2430; font: 13px/1.5 var(--body); gap: 8px; overflow-wrap: anywhere; }
+/* fonts used (all on Google Fonts): Figtree */
+.kui-editbranch, .kui-editbranch *, .kui-editbranch *::before, .kui-editbranch *::after { box-sizing: border-box; }
+.kui-editbranch button { font: inherit; cursor: pointer; }
+.kui-editbranch [hidden] { display: none !important; }
+.kui-editbranch>* { flex: none; }
+.kui-editbranch .b { min-height: 30px; padding: 4px 11px; border: 1px solid #b9c0cc; border-radius: 7px; background: #fff; color: #1f2430; font: 500 12.5px/1.3 var(--body); white-space: nowrap; }
+.kui-editbranch .b:hover { background: #f3f5f8; }
+.kui-editbranch .b.p { background: #1f2430; border-color: #1f2430; color: #fff; }
+.kui-editbranch .b.p:hover { background: #343b4b; }
+.kui-editbranch .b:disabled { color: #6b7280; background: #f3f5f8; cursor: default; }
+.kui-editbranch .row { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
+.kui-editbranch p { margin: 0; }
+.kui-editbranch .err { color: #b42318; }
+.kui-editbranch svg { flex: none; }
+@media (pointer:coarse) {
+  .kui-editbranch .b { min-height: 34px; }
+}
+.kui-editbranch .q { justify-self: end; align-self: end; max-width: 88%; background: #eef0f4; border-radius: 12px; padding: 6px 12px; }
+.kui-editbranch .st { min-height: 20px; color: #3c4454; }
+.kui-editbranch .st.err { color: #b42318; }
+.kui-editbranch textarea { width: 100%; height: 32px; min-width: 0; border: 1px solid #868e9c; border-radius: 7px; padding: 0 10px; font: 13px var(--body); color: #1f2430; background: #fff; }
+.kui-editbranch .u { display: grid; gap: 4px; justify-items: end; }
+.kui-editbranch form { width: 100%; display: grid; gap: 6px; justify-items: end; }
+.kui-editbranch textarea { height: 58px; padding: 7px 10px; resize: none; line-height: 1.45; }
+.kui-editbranch .tl, .kui-editbranch .vs { display: flex; align-items: center; gap: 2px; color: #475063; }
+.kui-editbranch .tl .ed { border-color: transparent; text-decoration: underline; text-underline-offset: 3px; text-decoration-color: #a3aab8; }
+.kui-editbranch .vs button { width: 28px; height: 28px; display: grid; place-items: center; border: 0; border-radius: 6px; background: none; color: #1f2430; }
+.kui-editbranch .vs button:disabled { color: #a3aab8; cursor: default; }
+.kui-editbranch .lg { display: grid; gap: 8px; font-size: 14px; }
+.kui-editbranch .lg .q { font-size: 13px; }

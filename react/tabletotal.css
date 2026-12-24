@@ -1,0 +1,13 @@
+/* Table total, from kindofui: https://kindofui.vercel.app/patterns/tabletotal
+   SPDX-License-Identifier: MIT-0 */
+.kui-tabletotal { --body: "Figtree",system-ui,sans-serif; position: relative; overflow-wrap: break-word; color-scheme: light; height: auto; color: #1f2430; font: 13px/1.4 var(--body); display: flex; flex-direction: column; gap: 7px; }
+/* fonts used (all on Google Fonts): Figtree */
+.kui-tabletotal, .kui-tabletotal *, .kui-tabletotal *::before, .kui-tabletotal *::after { box-sizing: border-box; }
+.kui-tabletotal table { width: 100%; border-collapse: collapse; font-size: 13px; }
+.kui-tabletotal caption { text-align: left; font-weight: 600; font-size: 14px; padding-bottom: 3px; }
+.kui-tabletotal th, .kui-tabletotal td { padding: 4px 0; border-top: 1px solid #e3e6ec; font-weight: 400; text-align: left; vertical-align: top; }
+.kui-tabletotal td, .kui-tabletotal th:last-child { text-align: right; padding-left: 12px; font-variant-numeric: tabular-nums; }
+.kui-tabletotal thead th { border: 0; font-size: 12px; color: #5b6475; }
+.kui-tabletotal :is(caption,tbody th) { overflow-wrap: anywhere; }
+.kui-tabletotal tfoot :is(th,td) { font-weight: 600; }
+.kui-tabletotal tfoot tr:first-child>* { border-color: #868e9c; }

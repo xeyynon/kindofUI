@@ -1,0 +1,20 @@
+/* Thinking and steps shown, from kindofui: https://kindofui.vercel.app/patterns/aisteps
+   SPDX-License-Identifier: MIT-0 */
+.kui-aisteps { --body: "Figtree",system-ui,sans-serif; position: relative; overflow-wrap: break-word; color-scheme: light; display: flex; flex-direction: column; padding-bottom: 0; color: #1f2430; font: 13px/1.5 var(--body); gap: 9px; }
+/* fonts used (all on Google Fonts): Figtree */
+.kui-aisteps, .kui-aisteps *, .kui-aisteps *::before, .kui-aisteps *::after { box-sizing: border-box; }
+.kui-aisteps button { font: inherit; cursor: pointer; }
+.kui-aisteps [hidden] { display: none !important; }
+.kui-aisteps>* { flex: none; }
+.kui-aisteps p { margin: 0; }
+.kui-aisteps .err { color: #b42318; }
+.kui-aisteps svg { flex: none; }
+.kui-aisteps .vh { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+.kui-aisteps .tg { align-self: start; display: flex; align-items: center; gap: 6px; min-height: 28px; padding: 0; border: 0; background: none; color: #475063; font: 500 13px var(--body); }
+.kui-aisteps .tg[aria-expanded="true"] svg { transform: rotate(180deg); }
+.kui-aisteps ol { margin: 0; padding: 0 0 0 18px; color: #5b6475; }
+.kui-aisteps li { padding: 3px 0; }
+.kui-aisteps li span { color: #3c4454; }
+.kui-aisteps em { font-style: normal; font-size: 12px; }
+.kui-aisteps em { margin-left: 8px; }
+.kui-aisteps .tx { font-size: 14px; }

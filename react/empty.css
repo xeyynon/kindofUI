@@ -1,0 +1,9 @@
+/* Empty states & onboarding, from kindofui: https://kindofui.vercel.app/patterns/empty
+   SPDX-License-Identifier: MIT-0 */
+.kui-empty, .kui-empty *, .kui-empty *::before, .kui-empty *::after { box-sizing: border-box; }
+.kui-empty { position: relative; overflow-wrap: break-word; font: 15px/1.55 system-ui, sans-serif; color-scheme: light; color: #1f2430; font-size: 12px; display: grid; justify-items: center; align-content: center; text-align: center; gap: 8px; padding: 14px; grid-template-columns: minmax(0,1fr); }
+.kui-empty button { font: inherit; cursor: pointer; }
+.kui-empty svg { width: 90px; height: 70px; }
+.kui-empty b { font-size: 14px; }
+.kui-empty span { color: #6e6e6e; font-size: 11px; }
+.kui-empty button { border: 0; background: #3557e0; color: #fff; border-radius: 6px; padding: 6px 12px; font-weight: 600; }

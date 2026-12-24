@@ -6,6 +6,7 @@
 <script>try{var kt=localStorage.getItem("kui-theme");if(kt==="light"||kt==="dark")document.documentElement.setAttribute("data-theme",kt)}catch(e){}</script>
 <script>window.va=window.va||function(){(window.vaq=window.vaq||[]).push(arguments)};</script>
 <script defer src="/_vercel/insights/script.js"></script>
+<script>addEventListener("load",function(){try{navigator.serviceWorker.register("/sw.js").catch(function(){})}catch(e){}})</script>
 <title>Reduced motion: live demo, when to use it and code | kindofui</title>
 <meta name="description" content="Some people get dizzy or sick from movement. Respect the system &quot;reduce motion&quot; setting (the prefers-reduced-motion media query).">
 <link rel="canonical" href="https://kindofui.vercel.app/patterns/reducedmotion">
@@ -34,7 +35,7 @@ body{margin:0;background:var(--k-bg);color:var(--k-fg);font:400 16px/1.6 Figtree
 .k-page a{color:var(--k-fg);text-underline-offset:3px}
 .k-top nav a{font-size:14px;font-weight:500;text-decoration:none}
 .k-page a:hover{text-decoration:underline}
-.k-page a:focus-visible,.k-btn:focus-visible,.k-code pre:focus-visible{outline:2px solid var(--k-accent);outline-offset:2px}
+.k-page a:focus-visible,.k-btn:focus-visible,.k-code pre:focus-visible,.k-add pre:focus-visible{outline:2px solid var(--k-accent);outline-offset:2px}
 .k-sec{margin:0 0 4px;font-size:14px;color:var(--k-muted)}
 .k-page h1{margin:0 0 12px;font:700 39px/1.12 "Bricolage Grotesque",system-ui,sans-serif;letter-spacing:-.02em;overflow-wrap:anywhere}
 .k-page h2.k-h{margin:40px 0 12px;font:700 25px/1.15 "Bricolage Grotesque",system-ui,sans-serif;letter-spacing:-.01em}
@@ -43,29 +44,62 @@ body{margin:0;background:var(--k-bg);color:var(--k-fg);font:400 16px/1.6 Figtree
 .k-facts{margin:24px 0 0}
 .k-facts div{padding:12px 0;border-bottom:1px solid var(--k-line)}
 .k-facts dt{font-weight:600}
-.k-facts dd{margin:0;color:var(--k-muted)}
-.k-code{margin:0 0 20px}
+.k-facts dd{margin:0;color:var(--k-muted);overflow-wrap:anywhere}
+.k-facts ul{margin:0;padding:0 0 0 20px}
+.k-facts li{margin:2px 0}
+.k-sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.k-code,.k-add{margin:0 0 20px}
 .k-ch{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:8px}
 .k-ch h3{margin:0;font:600 16px/1.4 Figtree,system-ui,sans-serif}
-.k-code pre{margin:0;max-height:360px;overflow:auto;padding:14px;border:1px solid var(--k-line);border-radius:10px;background:var(--k-surface);color:var(--k-fg);font:13px/1.55 "JetBrains Mono",ui-monospace,monospace;tab-size:2}
+.k-code pre,.k-add pre{margin:0;max-height:360px;overflow:auto;padding:14px;border:1px solid var(--k-line);border-radius:10px;background:var(--k-surface);color:var(--k-fg);font:13px/1.55 "JetBrains Mono",ui-monospace,monospace;tab-size:2}
 .k-code pre.k-wrap{white-space:pre-wrap;overflow-wrap:anywhere}
+.k-more summary{display:list-item;padding:10px 0;font-weight:600;cursor:pointer}
+.k-more p{margin:0 0 12px;color:var(--k-muted)}
 .k-btn{min-height:36px;padding:0 12px;border:1px solid var(--k-line);border-radius:10px;background:var(--k-surface);color:var(--k-fg);font:500 14px/1.2 Figtree,system-ui,sans-serif;cursor:pointer}
 .k-btn:hover{border-color:var(--k-field)}
+.k-pick{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin:0 0 20px;padding:0;border:0;min-width:0}
+.k-pick[hidden],[data-k-fw][hidden]{display:none}
+.k-pick legend{float:left;margin-right:4px;padding:0;color:var(--k-muted)}
+.k-pick label{position:relative}
+.k-pick input{position:absolute;opacity:0;width:1px;height:1px}
+.k-pick span{display:inline-flex;align-items:center;min-height:36px;padding:0 14px;border:1px solid var(--k-line);border-radius:10px;background:var(--k-surface);font:500 14px/1.2 Figtree,system-ui,sans-serif;cursor:pointer}
+.k-pick input:checked+span{background:var(--k-fg);border-color:var(--k-fg);color:var(--k-bg)}
+.k-pick input:focus-visible+span{outline:2px solid var(--k-accent);outline-offset:2px}
+[data-k-fw]>p{margin:0 0 20px}
+[data-k-fw]>p code{font:14px/1.5 "JetBrains Mono",ui-monospace,monospace;overflow-wrap:anywhere}
+.k-shot{margin:6px 0 4px}
+.k-shot>a{display:block;width:fit-content;max-width:100%}
+.k-shot>a[hidden]{display:none}
+.k-shot img{display:block;max-width:100%;height:auto;border:1px solid var(--k-line);border-radius:8px;box-sizing:border-box}
+.k-shot figcaption{margin-top:10px}
+.k-shot figcaption p{margin:0 0 4px}
+.k-shot .k-small{font-size:14px}
+.k-shot b{font-weight:600;color:var(--k-fg)}
 .k-links{list-style:none;margin:0;padding:0}
 .k-links li{border-bottom:1px solid var(--k-line);padding:4px 0 10px}
 .k-links span{display:block;font-size:14px;color:var(--k-muted)}
 .k-wide .k-links{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,340px),1fr));gap:0 32px}
+.k-keys dl{margin:0}
+.k-keys dl>div{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2fr);gap:0 20px;padding:8px 0;border-bottom:1px solid var(--k-line)}
+.k-keys dd{margin:0;color:var(--k-muted)}
+.k-keys h3{margin:20px 0 4px;font:600 16px/1.4 Figtree,system-ui,sans-serif}
+.k-keys kbd{display:inline-block;padding:0 7px;border:1px solid var(--k-line);border-radius:6px;background:var(--k-surface);font:500 14px/1.6 Figtree,system-ui,sans-serif;white-space:nowrap}
+.k-keys p{margin:12px 0 0;font-size:14px;color:var(--k-muted)}
 .k-foot{margin-top:48px;font-size:14px;color:var(--k-muted)}
 @media (max-width:640px){.k-page h1{font-size:31px}.k-lead{font-size:16px}}
-@media (pointer:coarse){.k-btn{min-height:44px}}
+@media (max-width:430px){.k-keys dl>div{grid-template-columns:minmax(0,1fr)}}
+@media (pointer:coarse){.k-btn,.k-pick span{min-height:44px}}
+@media (forced-colors:active){.k-pick input:checked+span{forced-color-adjust:none;background:Highlight;color:HighlightText}}
 @media (prefers-reduced-motion:reduce){.k-demo *,.k-demo *::before,.k-demo *::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}}
 </style>
 <style>
 :root { --display: "Bricolage Grotesque",system-ui,sans-serif; --mono: "JetBrains Mono",ui-monospace,monospace; }
 /* fonts used (all on Google Fonts): Bricolage Grotesque, JetBrains Mono */
+/* the tag styles of your page do not change this demo */
+.s-rm :where(input, label, b, i, small) { all: revert; }
 /* base styles the site gives every demo (scoped to this demo) */
 .s-rm, .s-rm *, .s-rm *::before, .s-rm *::after { box-sizing: border-box; }
-.s-rm { position: relative; height: 290px; border-bottom: 1px solid transparent; overflow: hidden; font: 15px/1.55 system-ui, sans-serif; color: #1f2430; color-scheme: light; }
+.s-rm { position: relative; height: 290px; border-bottom: 1px solid transparent; overflow: hidden auto; overflow-wrap: break-word; font: 15px/1.55 system-ui, sans-serif; color: #1f2430; color-scheme: light; }
 .s-rm button { font: inherit; cursor: pointer; }
 .s-rm { background: #fff; color: #1f2430; display: grid; grid-template-rows: 1fr auto auto auto; font-size: 12px; }
 .s-rm .hero2 { position: relative; overflow: hidden; background: #eef1ff; display: grid; place-items: center; }
@@ -76,7 +110,13 @@ body{margin:0;background:var(--k-bg);color:var(--k-fg);font:400 16px/1.6 Figtree
 .s-rm .tk2 { overflow: hidden; white-space: nowrap; background: #1f2430; color: #fff; padding: 6px 0; font: 11px var(--mono); }
 .s-rm .tk2 span { display: inline-block; animation: mq 10s linear infinite; }
 .s-rm.red .bl1,.s-rm.red .bl2,.s-rm.red .tk2 span { animation: none; }
-.s-rm.red .tk2 { text-align: center; }
+.s-rm.red .tk2 { text-align: center; white-space: normal; padding-inline: 14px; }
+.s-rm .tk2 i { font-style: normal; }
+.s-rm.red .tk2 i { display: none; }
+@media (prefers-reduced-motion:reduce) {
+  .s-rm .tk2 { text-align: center; white-space: normal; padding-inline: 14px; }
+  .s-rm .tk2 i { display: none; }
+}
 .s-rm .tg4 { display: flex; gap: 6px; align-items: center; padding: 10px 14px 2px; font-weight: 600; }
 .s-rm .cap { padding: 0 14px 12px; color: #666; }
 @keyframes mq {
@@ -87,10 +127,35 @@ body{margin:0;background:var(--k-bg);color:var(--k-fg);font:400 16px/1.6 Figtree
 }
 
 </style>
+<style>
+/* ---------- Break it: the bar under the open demo, in the look of the State menu (src/js/30-break-it.js) ---------- */
+.brk{display:flex;flex-wrap:wrap;gap:6px 16px;align-items:center;padding:10px 20px;border-bottom:1px solid var(--k-line,var(--line,#d5dae2));background:var(--k-surface,var(--surface,#fff));color:var(--k-muted,var(--muted,#596273));font:400 14px/1.5 system-ui,sans-serif;font-family:var(--body,Figtree,system-ui,sans-serif)}
+.brk .state-menu{flex:1 1 420px;padding:0;border:0;background:none}
+.brk-bar,.brk-set{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+.brk-set[hidden],.brk-set [hidden],.brk-in .state-menu,.brk-two:not(.brk-in) .brk-say{display:none}
+.brk button{min-height:36px;padding:0 12px;border:1px solid var(--k-field,var(--field-line,#6f7888));border-radius:8px;background:var(--k-surface,var(--surface,#fff));color:var(--k-fg,var(--fg,#151821));font:inherit;font-weight:500;cursor:pointer}
+.brk button[aria-pressed="true"]{border-color:var(--k-fg,var(--fg,#151821));background:var(--k-fg,var(--fg,#151821));color:var(--k-surface,var(--surface,#fff))}
+.brk .brk-reset{padding:0 4px;border-color:transparent;text-decoration:underline;text-underline-offset:3px}
+.brk .brk-reset[aria-disabled="true"]{color:var(--k-muted,var(--muted,#596273));text-decoration:none;cursor:default}
+.brk button:focus-visible{outline:2px solid var(--k-accent,var(--accent,#3557e0));outline-offset:2px}
+.brk-say{flex:1 1 300px;min-width:0;margin:0;font:inherit;overflow-wrap:anywhere}
+.brk-in .brk-bar{flex:1 1 100%}
+.brk-in .brk-say{min-height:42px;color:var(--k-fg,var(--fg,#151821))}
+.brk-away{display:none!important}
+.brk-box{position:relative;border-bottom:1px solid var(--k-line,var(--line,#d5dae2))}
+.brk-frame{position:absolute;top:0;left:0;display:block;width:100%;height:290px;margin:0 auto;border:0;visibility:hidden;background:#fff;color-scheme:light}
+.brk-frame.brk-on{position:static;visibility:visible}
+.brk-frame.brk-off{pointer-events:none}
+@media (pointer:coarse){.brk button{min-height:44px}}
+@media (forced-colors:active){.brk button[aria-pressed="true"]{forced-color-adjust:none;background:Highlight;color:HighlightText}}
+/* ---------- The focus ring of a demo that scrolls can be seen: inside the frame, or around a row in it (src/js/31-scroll-keys.js) ---------- */
+[data-roll]:focus-visible{outline:2px solid var(--ring,#3557e0);outline-offset:2px}
+.stage[data-roll]:focus-visible{outline-offset:-3px}
+</style>
 </head>
 <body>
 <div class="k-page">
-<header class="k-top"><a class="k-brand" href="/">kindofui</a><nav aria-label="Site"><a href="/patterns/">All patterns</a><a href="https://github.com/xeyynon/kindofUI">GitHub</a></nav></header>
+<header class="k-top"><a class="k-brand" href="/">kindofui</a><nav aria-label="Site"><a href="/patterns/">All patterns</a><a href="/guides/">Guides</a><a href="https://github.com/xeyynon/kindofUI">GitHub</a></nav></header>
 <main>
 <p class="k-sec">Accessibility and motion</p>
 <h1>Reduced motion</h1>
@@ -98,7 +163,7 @@ body{margin:0;background:var(--k-bg);color:var(--k-fg);font:400 16px/1.6 Figtree
 <div class="k-demo" role="group" aria-label="Live demo: Reduced motion">
 <div class="stage s-rm" id="rm">
     <div class="hero2"><span class="bl1"></span><span class="bl2"></span><b>Welcome back</b></div>
-    <div class="tk2"><span>Sale ends Sunday · Free delivery over ₹999 · Sale ends Sunday · Free delivery over ₹999 ·&nbsp;</span></div>
+    <div class="tk2"><span>Sale ends Sunday · Free delivery over ₹999<i> · Sale ends Sunday · Free delivery over ₹999 ·&nbsp;</i></span></div>
     <label class="tg4" for="rm-c"><input type="checkbox" id="rm-c"> Reduce motion</label>
     <small class="cap" id="rm-cap">Full motion: floating shapes and a scrolling ticker.</small>
   </div>
@@ -107,7 +172,10 @@ body{margin:0;background:var(--k-bg);color:var(--k-fg);font:400 16px/1.6 Figtree
 <dl class="k-facts">
 <div><dt>Good for</dt><dd>Respect for the system reduce-motion setting.</dd></div>
 <div><dt>Watch out</dt><dd>Autoplay, parallax and big motion with no off switch.</dd></div>
+<div><dt>Use something else when</dt><dd><ul><li>You want to choose a natural speed for motion: <a href="/patterns/easing">Easing curves</a></li><li>You want to show how two screens belong together: <a href="/patterns/transitions">Page transitions</a></li></ul></dd></div>
+<div><dt>Make it work for everyone</dt><dd><ul><li>Add a Pause button for things that move by themselves for more than five seconds. Here a checkbox stops them. WCAG 2.2, Pause, Stop, Hide (2.2.2). The demo does this.</li><li>Never flash more than three times in one second. WCAG 2.2, Three Flashes or Below Threshold (2.3.1).</li></ul></dd></div>
 <div><dt>Seen in</dt><dd>iOS Reduce Motion, macOS, Android &quot;Remove animations&quot;.</dd></div>
+<div><dt>Source</dt><dd>Standard, <a href="https://www.w3.org/WAI/WCAG22/Understanding/animation-from-interactions.html#:~:text=Provide%20a%20control%20for%20users%20to%20turn%20off%20non%2Dessential%20animations">W3C, Understanding WCAG 2.2: Animation from Interactions</a>: “Provide a control for users to turn off non-essential animations”. It backs this warning: “Autoplay, parallax and big motion with no off switch”. Quote found on 24 Dec 2026.</dd></div>
 <div><dt>Browser support</dt><dd>Works in all major browsers (Baseline Widely available). Browsers support every web feature that the site found in this code.</dd></div>
 </dl>
 <h2 class="k-h">Prompt for an AI assistant</h2>
@@ -116,7 +184,14 @@ body{margin:0;background:var(--k-bg);color:var(--k-fg);font:400 16px/1.6 Figtree
 What it is: Some people get dizzy or sick from movement. Respect the system &quot;reduce motion&quot; setting (the prefers-reduced-motion media query). When the setting is on, stop or soften animation.
 Good for: Respect for the system reduce-motion setting.
 Watch out: Autoplay, parallax and big motion with no off switch.
+Use something else when:
+- You want to choose a natural speed for motion: Easing curves
+- You want to show how two screens belong together: Page transitions
+Make it work for everyone:
+- Add a Pause button for things that move by themselves for more than five seconds. Here a checkbox stops them. WCAG 2.2, Pause, Stop, Hide (2.2.2). The demo does this.
+- Never flash more than three times in one second. WCAG 2.2, Three Flashes or Below Threshold (2.3.1).
 Seen in: iOS Reduce Motion, macOS, Android &quot;Remove animations&quot;
+Source: Standard, W3C, &quot;Understanding WCAG 2.2: Animation from Interactions&quot;: &quot;Provide a control for users to turn off non-essential animations&quot;. It backs this warning: &quot;Autoplay, parallax and big motion with no off switch&quot;. https://www.w3.org/WAI/WCAG22/Understanding/animation-from-interactions.html (quote found on 24 Dec 2026)
 Browser support: Works in all major browsers (Baseline Widely available). Browsers support every web feature that the site found in this code.
 
 Steps:
@@ -127,17 +202,21 @@ Steps:
 
 The kindofui code below is a small working demo of the practice.</code></pre></div>
 <h2 class="k-h">Code</h2>
+<fieldset class="k-pick" id="k-pick" hidden><legend>Code for</legend><label><input type="radio" name="k-fw" value="HTML" checked><span>HTML</span></label><label><input type="radio" name="k-fw" value="React"><span>React</span></label><label><input type="radio" name="k-fw" value="Vue"><span>Vue</span></label></fieldset>
+<div data-k-fw="HTML">
 <div class="k-code"><div class="k-ch"><h3>HTML</h3><button type="button" class="k-btn" data-k-copy aria-label="Copy HTML">Copy</button></div><pre tabindex="0" role="region" aria-label="HTML"><code>&lt;div class=&quot;stage s-rm&quot; id=&quot;rm&quot;&gt;
     &lt;div class=&quot;hero2&quot;&gt;&lt;span class=&quot;bl1&quot;&gt;&lt;/span&gt;&lt;span class=&quot;bl2&quot;&gt;&lt;/span&gt;&lt;b&gt;Welcome back&lt;/b&gt;&lt;/div&gt;
-    &lt;div class=&quot;tk2&quot;&gt;&lt;span&gt;Sale ends Sunday · Free delivery over ₹999 · Sale ends Sunday · Free delivery over ₹999 ·&amp;nbsp;&lt;/span&gt;&lt;/div&gt;
+    &lt;div class=&quot;tk2&quot;&gt;&lt;span&gt;Sale ends Sunday · Free delivery over ₹999&lt;i&gt; · Sale ends Sunday · Free delivery over ₹999 ·&amp;nbsp;&lt;/i&gt;&lt;/span&gt;&lt;/div&gt;
     &lt;label class=&quot;tg4&quot; for=&quot;rm-c&quot;&gt;&lt;input type=&quot;checkbox&quot; id=&quot;rm-c&quot;&gt; Reduce motion&lt;/label&gt;
     &lt;small class=&quot;cap&quot; id=&quot;rm-cap&quot;&gt;Full motion: floating shapes and a scrolling ticker.&lt;/small&gt;
   &lt;/div&gt;</code></pre></div>
 <div class="k-code"><div class="k-ch"><h3>CSS</h3><button type="button" class="k-btn" data-k-copy aria-label="Copy CSS">Copy</button></div><pre tabindex="0" role="region" aria-label="CSS"><code>:root { --display: &quot;Bricolage Grotesque&quot;,system-ui,sans-serif; --mono: &quot;JetBrains Mono&quot;,ui-monospace,monospace; }
 /* fonts used (all on Google Fonts): Bricolage Grotesque, JetBrains Mono */
+/* the tag styles of your page do not change this demo */
+.s-rm :where(input, label, b, i, small) { all: revert; }
 /* base styles the site gives every demo (scoped to this demo) */
 .s-rm, .s-rm *, .s-rm *::before, .s-rm *::after { box-sizing: border-box; }
-.s-rm { position: relative; height: 290px; border-bottom: 1px solid transparent; overflow: hidden; font: 15px/1.55 system-ui, sans-serif; color: #1f2430; color-scheme: light; }
+.s-rm { position: relative; height: 290px; border-bottom: 1px solid transparent; overflow: hidden auto; overflow-wrap: break-word; font: 15px/1.55 system-ui, sans-serif; color: #1f2430; color-scheme: light; }
 .s-rm button { font: inherit; cursor: pointer; }
 .s-rm { background: #fff; color: #1f2430; display: grid; grid-template-rows: 1fr auto auto auto; font-size: 12px; }
 .s-rm .hero2 { position: relative; overflow: hidden; background: #eef1ff; display: grid; place-items: center; }
@@ -148,7 +227,13 @@ The kindofui code below is a small working demo of the practice.</code></pre></d
 .s-rm .tk2 { overflow: hidden; white-space: nowrap; background: #1f2430; color: #fff; padding: 6px 0; font: 11px var(--mono); }
 .s-rm .tk2 span { display: inline-block; animation: mq 10s linear infinite; }
 .s-rm.red .bl1,.s-rm.red .bl2,.s-rm.red .tk2 span { animation: none; }
-.s-rm.red .tk2 { text-align: center; }
+.s-rm.red .tk2 { text-align: center; white-space: normal; padding-inline: 14px; }
+.s-rm .tk2 i { font-style: normal; }
+.s-rm.red .tk2 i { display: none; }
+@media (prefers-reduced-motion:reduce) {
+  .s-rm .tk2 { text-align: center; white-space: normal; padding-inline: 14px; }
+  .s-rm .tk2 i { display: none; }
+}
 .s-rm .tg4 { display: flex; gap: 6px; align-items: center; padding: 10px 14px 2px; font-weight: 600; }
 .s-rm .cap { padding: 0 14px 12px; color: #666; }
 @keyframes mq {
@@ -157,13 +242,128 @@ The kindofui code below is a small working demo of the practice.</code></pre></d
 @keyframes float {
   50%{transform:translate(20px,-18px) scale(1.15)}
 }</code></pre></div>
-<div class="k-code"><div class="k-ch"><h3>JavaScript</h3><button type="button" class="k-btn" data-k-copy aria-label="Copy JavaScript">Copy</button></div><pre tabindex="0" role="region" aria-label="JavaScript"><code>(() =&gt; {
-  const $ = (s, r = document) =&gt; r.querySelector(s), $$ = (s, r = document) =&gt; [...r.querySelectorAll(s)];
+<div class="k-code"><div class="k-ch"><h3>JavaScript</h3><button type="button" class="k-btn" data-k-copy aria-label="Copy JavaScript">Copy</button></div><pre tabindex="0" role="region" aria-label="JavaScript"><code>document.querySelectorAll('.s-rm:not([data-started])').forEach(demo =&gt; {
+  // An id can be on a page only one time. The second copy gets &quot;-copy2&quot; after each id, the third &quot;-copy3&quot;.
+  let copy = 1; while (document.querySelector(`.s-rm[data-started=&quot;${copy}&quot;]`)) copy++;
+  demo.dataset.started = copy;
+  const end = copy &gt; 1 ? '-copy' + copy : '';
+  const own = id =&gt; id.endsWith(end) ? id : id + end;
+  [demo, ...demo.querySelectorAll('[id], [for]')].forEach(el =&gt; {
+    for (const name of ['id', 'for']) if (el.hasAttribute(name)) el.setAttribute(name, el.getAttribute(name).split(' ').map(own).join(' '));
+  });
+  const $ = (s, r = demo) =&gt; r.querySelector(s.replace(/#[\w-]+/g, own)), $$ = (s, r = demo) =&gt; [...r.querySelectorAll(s.replace(/#[\w-]+/g, own))];
 
   const on = (sel, ev, fn) =&gt; { const el = $(sel); if (el) el.addEventListener(ev, fn); return el; };
 
-  on('#rm-c', 'change', e =&gt; { $('#rm').classList.toggle('red', e.target.checked); $('#rm-cap').textContent = e.target.checked ? 'Reduced: shapes stay still and the ticker stops.' : 'Full motion: floating shapes and a scrolling ticker.'; });
-})();</code></pre></div>
+  on('#rm-c', 'change', e =&gt; { demo.classList.toggle('red', e.target.checked); $('#rm-cap').textContent = e.target.checked ? 'Reduced: shapes stay still and the ticker stops.' : 'Full motion: floating shapes and a scrolling ticker.'; });
+});</code></pre></div>
+</div>
+<div data-k-fw="React" hidden>
+<div class="k-code"><div class="k-ch"><h3>Install</h3><button type="button" class="k-btn" data-k-copy aria-label="Copy Install">Copy</button></div><pre tabindex="0" role="region" aria-label="Install" class="k-wrap"><code>npx shadcn add https://kindofui.vercel.app/r/react-reducedmotion.json</code></pre></div>
+<p>Run the command in the folder of your project. It adds two files to src/kindofui/react: reducedmotion.tsx and reducedmotion.css.</p>
+<div class="k-code"><div class="k-ch"><h3>Example</h3><button type="button" class="k-btn" data-k-copy aria-label="Copy Example">Copy</button></div><pre tabindex="0" role="region" aria-label="Example"><code>import { useState } from 'react';
+import { FloatingBanner, Ticker, useReducedMotion } from './kindofui/react/reducedmotion';
+
+export default function App() {
+  const [off, setOff] = useState(false);
+  const asked = useReducedMotion();
+
+  return (
+    &lt;&gt;
+      &lt;FloatingBanner still={off}&gt;&lt;b&gt;Welcome back&lt;/b&gt;&lt;/FloatingBanner&gt;
+      &lt;Ticker still={off}&gt;Sale ends Sunday · Free delivery over ₹999&lt;/Ticker&gt;
+      &lt;p&gt;&lt;label&gt;&lt;input type=&quot;checkbox&quot; checked={off || asked} disabled={asked} onChange={e =&gt; setOff(e.target.checked)} /&gt; Reduce motion&lt;/label&gt;&lt;/p&gt;
+    &lt;/&gt;
+  );
+}</code></pre></div>
+<div class="k-code"><div class="k-ch"><h3>reducedmotion.tsx</h3><button type="button" class="k-btn" data-k-copy aria-label="Copy reducedmotion.tsx">Copy</button></div><pre tabindex="0" role="region" aria-label="reducedmotion.tsx"><code>// Reduced motion, from kindofui: https://kindofui.vercel.app/patterns/reducedmotion
+// SPDX-License-Identifier: MIT-0
+'use client';
+import { Fragment, useSyncExternalStore } from 'react';
+import type { ComponentProps, ReactNode } from 'react';
+import './reducedmotion.css';
+
+const ask = '(prefers-reduced-motion: reduce)';
+const listen = (changed: () =&gt; void) =&gt; {
+  const m = matchMedia(ask);
+  m.addEventListener('change', changed);
+  return () =&gt; m.removeEventListener('change', changed);
+};
+
+/** True when the person asked the device for less motion. For movement that JavaScript makes: CSS can ask by itself. */
+export function useReducedMotion() {
+  return useSyncExternalStore(listen, () =&gt; matchMedia(ask).matches, () =&gt; false);
+}
+
+type StillProps = {
+  /** Stops the movement, for example from a setting of your app. With reduced motion on the device, it always stops. */
+  still?: boolean;
+};
+
+export type TickerProps = Omit&lt;ComponentProps&lt;'div'&gt;, 'children'&gt; &amp; StillProps &amp; {
+  children: ReactNode;
+  /** How often the text repeats before it starts again. A short text on a wide screen needs more. */
+  copies?: number;
+};
+
+/** A line that runs to the left without a gap. When it stops, the text stands in the middle, once. */
+export function Ticker({ still = false, copies = 2, className = '', children, ...rest }: TickerProps) {
+  const again = Array.from({ length: Math.max(0, copies - 1) }, (_, i) =&gt; &lt;Fragment key={i}&gt;{children} ·&amp;nbsp;&lt;/Fragment&gt;);
+
+  return (
+    &lt;div {...rest} className={`kui-reducedmotion ${still ? 'red ' : ''}${className}`.trim()}&gt;
+      &lt;div className=&quot;tk2&quot;&gt;&lt;span&gt;
+        &lt;b className=&quot;half&quot;&gt;{children}&lt;i aria-hidden=&quot;true&quot;&gt; ·&amp;nbsp;{again}&lt;/i&gt;&lt;/b&gt;
+        &lt;i className=&quot;half&quot; aria-hidden=&quot;true&quot;&gt;{children} ·&amp;nbsp;{again}&lt;/i&gt;
+      &lt;/span&gt;&lt;/div&gt;
+    &lt;/div&gt;
+  );
+}
+
+export type FloatingBannerProps = ComponentProps&lt;'div'&gt; &amp; StillProps;
+
+/** Two shapes float behind your text. */
+export function FloatingBanner({ still = false, className = '', children, ...rest }: FloatingBannerProps) {
+  return (
+    &lt;div {...rest} className={`kui-reducedmotion ${still ? 'red ' : ''}${className}`.trim()}&gt;
+      &lt;div className=&quot;hero2&quot;&gt;&lt;span className=&quot;bl1&quot; aria-hidden=&quot;true&quot; /&gt;&lt;span className=&quot;bl2&quot; aria-hidden=&quot;true&quot; /&gt;{children}&lt;/div&gt;
+    &lt;/div&gt;
+  );
+}</code></pre></div>
+<div class="k-code"><div class="k-ch"><h3>reducedmotion.css</h3><button type="button" class="k-btn" data-k-copy aria-label="Copy reducedmotion.css">Copy</button></div><pre tabindex="0" role="region" aria-label="reducedmotion.css"><code>/* Reduced motion, from kindofui: https://kindofui.vercel.app/patterns/reducedmotion
+   SPDX-License-Identifier: MIT-0 */
+.kui-reducedmotion { --display: &quot;Bricolage Grotesque&quot;,system-ui,sans-serif; --mono: &quot;JetBrains Mono&quot;,ui-monospace,monospace; position: relative; overflow-wrap: break-word; font: 15px/1.55 system-ui, sans-serif; color-scheme: light; color: #1f2430; grid-template-rows: 1fr auto auto auto; font-size: 12px; display: block; }
+/* fonts used (all on Google Fonts): Bricolage Grotesque, JetBrains Mono */
+.kui-reducedmotion, .kui-reducedmotion *, .kui-reducedmotion *::before, .kui-reducedmotion *::after { box-sizing: border-box; }
+.kui-reducedmotion .hero2 { position: relative; overflow: hidden; background: #eef1ff; display: grid; place-items: center; min-height: 150px; }
+.kui-reducedmotion .hero2 b { font: 700 20px var(--display); position: relative; }
+.kui-reducedmotion .bl1, .kui-reducedmotion .bl2 { position: absolute; width: 70px; height: 70px; border-radius: 50%; background: #c7d2fe; animation: kui-reducedmotion-float 3s ease-in-out infinite; }
+.kui-reducedmotion .bl1 { left: 18%; top: 16%; }
+.kui-reducedmotion .bl2 { right: 16%; bottom: 10%; background: #fbcfe8; animation-delay: -1.5s; }
+.kui-reducedmotion .tk2 { overflow: hidden; white-space: nowrap; background: #1f2430; color: #fff; padding: 6px 0; font: 11px var(--mono); }
+.kui-reducedmotion .tk2 span { display: inline-block; animation: kui-reducedmotion-mq 10s linear infinite; }
+.kui-reducedmotion.red .bl1, .kui-reducedmotion.red .bl2, .kui-reducedmotion.red .tk2 span { animation: none; }
+.kui-reducedmotion.red .tk2 { text-align: center; white-space: normal; padding-inline: 14px; }
+.kui-reducedmotion .tk2 i { font-style: normal; }
+.kui-reducedmotion.red .tk2 i { display: none; }
+@media (prefers-reduced-motion:reduce) {
+  .kui-reducedmotion .tk2 { text-align: center; white-space: normal; padding-inline: 14px; }
+  .kui-reducedmotion .tk2 i { display: none; }
+}
+@keyframes kui-reducedmotion-mq { to{transform:translateX(-50%)} }
+@keyframes kui-reducedmotion-float { 50%{transform:translate(20px,-18px) scale(1.15)} }
+.kui-reducedmotion .tk2 &gt; span { display: inline-flex; min-width: 200%; }
+.kui-reducedmotion .half { flex: 1 0 50%; font-weight: 400; }
+.kui-reducedmotion.red .tk2 &gt; span { display: inline; }
+@media (prefers-reduced-motion: reduce) {
+  .kui-reducedmotion .bl1, .kui-reducedmotion .bl2, .kui-reducedmotion .tk2 &gt; span { animation: none; }
+  .kui-reducedmotion .tk2 &gt; span { display: inline; }
+}</code></pre></div>
+<p>This is a React 19 component with TypeScript types. It uses only React and plain CSS. The files are yours, so you can change them.</p>
+</div>
+<div data-k-fw="Vue" hidden>
+<p>An element makes no sense for this card. The demo explains an idea and is not a part for your app. Use the prompt, or read the code in the HTML choice.</p>
+</div>
 <h2 class="k-h">More in Accessibility and motion</h2>
 <ul class="k-links">
 <li><a href="/patterns/easing">Easing curves</a><span>Easing controls how motion gets faster and slower. Ease-out feels natural for things that enter the screen. A little overshoot feels springy.</span></li>
@@ -177,23 +377,82 @@ The kindofui code below is a small working demo of the practice.</code></pre></d
 <div id="k-say" role="status" style="position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)"></div>
 </div>
 <script>
-(() => {
-  const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
+document.querySelectorAll('.s-rm:not([data-started])').forEach(demo => {
+  // An id can be on a page only one time. The second copy gets "-copy2" after each id, the third "-copy3".
+  let copy = 1; while (document.querySelector(`.s-rm[data-started="${copy}"]`)) copy++;
+  demo.dataset.started = copy;
+  const end = copy > 1 ? '-copy' + copy : '';
+  const own = id => id.endsWith(end) ? id : id + end;
+  [demo, ...demo.querySelectorAll('[id], [for]')].forEach(el => {
+    for (const name of ['id', 'for']) if (el.hasAttribute(name)) el.setAttribute(name, el.getAttribute(name).split(' ').map(own).join(' '));
+  });
+  const $ = (s, r = demo) => r.querySelector(s.replace(/#[\w-]+/g, own)), $$ = (s, r = demo) => [...r.querySelectorAll(s.replace(/#[\w-]+/g, own))];
 
   const on = (sel, ev, fn) => { const el = $(sel); if (el) el.addEventListener(ev, fn); return el; };
 
-  on('#rm-c', 'change', e => { $('#rm').classList.toggle('red', e.target.checked); $('#rm-cap').textContent = e.target.checked ? 'Reduced: shapes stay still and the ticker stops.' : 'Full motion: floating shapes and a scrolling ticker.'; });
+  on('#rm-c', 'change', e => { demo.classList.toggle('red', e.target.checked); $('#rm-cap').textContent = e.target.checked ? 'Reduced: shapes stay still and the ticker stops.' : 'Full motion: floating shapes and a scrolling ticker.'; });
+});
+</script>
+<script>
+(() => {
+/* ---------- Break it, the button: only the open card and the pattern page have it. The first press loads the tool (src/break/break-it.js) ---------- */
+/* stands under the demo, in one bar with the State menu. code() gives the html, css and js that visitors copy. Returns a switch: true puts the bar in, false takes it out */
+function breakBar(stage, id, code) {
+  if (/^(kinetic|genz)$/.test(id)) return () => {};   /* a moving band of words and a collage: nothing to press, and their words run over the edges on purpose */
+  const root = document.createElement('div'); root.className = 'brk'; root.innerHTML = '<div class="brk-bar"><button type="button" class="brk-open" aria-expanded="false">Break it</button></div><p class="brk-say" role="status">Put this demo under stress. The result is measured here, in your browser.</p>';
+  const open = root.querySelector('button'), line = root.querySelector('p'); let tool = null, menu = null;
+  const load = () => window.kuiBreakIt ? 0 : new Promise((ok, no) => { const s = document.createElement('script'); s.src = '/patterns/break-it.js'; s.onload = ok; s.onerror = () => { s.remove(); no(); }; document.head.append(s); });
+  open.addEventListener('click', async () => { if (!tool) { try { await load(); } catch (_) { root.classList.remove('brk-two'); line.textContent = 'This tool did not load. Check the network, then press the button again.'; return; } root.classList.toggle('brk-two', !!menu); tool = tool || window.kuiBreakIt(stage, id, code, root); } tool(open.ariaExpanded !== 'true'); });
+  return on => { if (!on) { if (tool) tool(false); if (menu) stage.after(menu); root.remove(); return; }
+    menu = stage.parentNode.querySelector('.state-menu'); stage.after(root); if (!menu) return; root.prepend(menu); root.classList.add('brk-two');
+    /* "Long text" is in this bar, where it works together with the other stresses. The State menu keeps it in the code and in the prompt */
+    const o = [...menu.querySelectorAll('option')].find(x => x.textContent === 'Long text'); if (o) o.remove(); };
+}
+const st = document.querySelector('.k-demo .stage'), c = n => { const p = document.querySelector('[data-k-fw="HTML"] pre[aria-label="' + n + '"]'); return p ? p.textContent : ''; };
+breakBar(st, 'reducedmotion', () => ({ html: c('HTML'), css: c('CSS'), js: c('JavaScript') }))(true);
+/* ---------- A demo that scrolls and holds nothing to focus: its frame takes the focus, so the arrow keys scroll it in every browser ---------- */
+/* Also on the pattern pages. Only while it scrolls. Copied code does not have it. A card is measured when it comes near the screen, not when the page loads */
+function rollKeys(stages) {
+  const FOC = 'a[href],button,input,select,textarea,summary,[tabindex],[contenteditable=true]', mine = new WeakMap();
+  const rolls = e => { const h = e.scrollHeight > e.clientHeight + 1, w = e.scrollWidth > e.clientWidth + 1; if ((!h && !w) || !e.clientWidth) return false; const c = e.ownerDocument.defaultView.getComputedStyle(e); return (h && /auto|scroll/.test(c.overflowY)) || (w && /auto|scroll/.test(c.overflowX)); };
+  const holds = e => [...e.querySelectorAll(FOC)].some(x => !mine.has(x) && x.tabIndex >= 0 && !x.disabled && x.checkVisibility({ visibilityProperty: true }));
+  function check(st) {
+    /* the keys of a list box or a menu come from its own control */
+    const all = [st, ...st.querySelectorAll('*')], on = all.filter(e => rolls(e) && (mine.has(e) || !e.matches('[tabindex="0"],input,select,textarea,[role=listbox],[role=menu]')) && !e.closest('[aria-hidden=true],[inert]') && !holds(e));
+    for (const e of all) {
+      if (on.includes(e)) { const add = mine.get(e) || {}; mine.set(e, add);
+        if (!e.hasAttribute('role') && /^(DIV|SPAN|PRE|FIGURE)$/.test(e.tagName)) add.role = 'group';
+        if (!e.hasAttribute('aria-label') && !e.hasAttribute('aria-labelledby')) add['aria-label'] = e === st ? 'Demo, scrolls' : 'Part of the demo, scrolls';
+        Object.assign(add, { tabindex: '0', 'data-roll': '' }); for (const k in add) if (e.getAttribute(k) !== add[k]) e.setAttribute(k, add[k]);
+      } else if (mine.has(e) && e !== e.ownerDocument.activeElement) { for (const k in mine.get(e)) e.removeAttribute(k); mine.delete(e); }
+    }
+  }
+  const wait = new Set(), soon = st => { if (!st || wait.has(st)) return; wait.add(st); setTimeout(() => { wait.delete(st); check(st); }, 300); };
+  const size = new ResizeObserver(es => es.forEach(x => soon(x.target)));
+  const words = new MutationObserver(ms => ms.forEach(m => soon((m.target.closest ? m.target : m.target.parentElement).closest('.stage'))));
+  const near = new IntersectionObserver(es => es.forEach(x => { if (!x.isIntersecting) return; near.unobserve(x.target); check(x.target); size.observe(x.target); words.observe(x.target, { childList: true, subtree: true, attributes: true, attributeFilter: ['hidden', 'data-state'] }); }), { rootMargin: '200px 0px' });
+  stages.forEach(st => near.observe(st));
+  return check;
+}
+window.kuiRolls = rollKeys([st]);
 })();
 </script>
 <script>
 (() => {
   const say = document.getElementById('k-say');
   document.querySelectorAll('[data-k-copy]').forEach(b => b.addEventListener('click', async () => {
-    const pre = b.closest('.k-code').querySelector('pre'); let ok = true;
+    const pre = b.closest('.k-code,.k-add').querySelector('pre'); let ok = true;
     try { await navigator.clipboard.writeText(pre.textContent); } catch (_) { ok = false; const r = document.createRange(); r.selectNodeContents(pre); const s = getSelection(); s.removeAllRanges(); s.addRange(r); }
     b.textContent = ok ? 'Copied' : 'Press Ctrl+C'; say.textContent = ok ? 'Copied' : 'The text is selected. Press Ctrl+C to copy it.';
     setTimeout(() => { b.textContent = 'Copy'; say.textContent = ''; }, 2000);
   }));
+})();
+(() => {
+  const pick = document.getElementById('k-pick'), show = v => document.querySelectorAll('[data-k-fw]').forEach(e => { e.hidden = e.dataset.kFw !== v; });
+  pick.hidden = false; let v = null; try { v = localStorage.getItem('kui-code'); } catch (_) {}
+  const old = [...pick.querySelectorAll('input')].find(i => i.value === v); if (old) old.checked = true;
+  show(pick.querySelector('input:checked').value);
+  pick.addEventListener('change', e => { show(e.target.value); try { localStorage.setItem('kui-code', e.target.value); } catch (_) {} });
 })();
 </script>
 </body>

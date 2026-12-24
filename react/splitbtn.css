@@ -1,0 +1,16 @@
+/* Split button, from kindofui: https://kindofui.vercel.app/patterns/splitbtn
+   SPDX-License-Identifier: MIT-0 */
+.kui-splitbtn { --body: "Figtree",system-ui,sans-serif; overflow-wrap: break-word; font: 15px/1.55 system-ui, sans-serif; color-scheme: light; color: #1f2430; font-size: 13px; display: inline-flex; position: relative; }
+/* fonts used (all on Google Fonts): Figtree */
+.kui-splitbtn, .kui-splitbtn *, .kui-splitbtn *::before, .kui-splitbtn *::after { box-sizing: border-box; }
+.kui-splitbtn button { font: inherit; cursor: pointer; }
+.kui-splitbtn [hidden] { display: none !important; }
+.kui-splitbtn .go, .kui-splitbtn .more { height: 36px; border: 0; background: #1d4ed8; color: #fff; font: 600 13px var(--body); cursor: pointer; }
+.kui-splitbtn .go { padding: 0 18px; border-radius: 8px 0 0 8px; }
+.kui-splitbtn .more { width: 34px; border-left: 1px solid #fff; border-radius: 0 8px 8px 0; display: grid; place-items: center; }
+.kui-splitbtn .go:hover, .kui-splitbtn .more:hover { background: #1e40af; }
+.kui-splitbtn .more svg { width: 16px; height: 16px; }
+.kui-splitbtn .mn { position: absolute; left: 0; top: calc(100% + 4px); z-index: 2; width: 190px; background: #fff; border: 1px solid #d6dae1; border-radius: 8px; padding: 4px; box-shadow: 0 8px 20px rgba(16,24,40,.14); }
+.kui-splitbtn .mn button { display: block; width: 100%; border: 0; background: none; text-align: left; padding: 6px 10px; border-radius: 5px; font: 13px var(--body); color: #1f2430; cursor: pointer; }
+.kui-splitbtn .mn button:hover, .kui-splitbtn .mn button:focus { background: #eef1f6; }
+.kui-splitbtn .go:disabled, .kui-splitbtn .more:disabled { background: #dfe2e8; color: #565d6d; cursor: default; }

@@ -6,6 +6,7 @@
 <script>try{var kt=localStorage.getItem("kui-theme");if(kt==="light"||kt==="dark")document.documentElement.setAttribute("data-theme",kt)}catch(e){}</script>
 <script>window.va=window.va||function(){(window.vaq=window.vaq||[]).push(arguments)};</script>
 <script defer src="/_vercel/insights/script.js"></script>
+<script>addEventListener("load",function(){try{navigator.serviceWorker.register("/sw.js").catch(function(){})}catch(e){}})</script>
 <title>Last known value (stale-while-revalidate): live demo, when to use it and code | kindofui</title>
 <meta name="description" content="While fresh data loads, keep the data from last time on screen. Add a small &quot;Updating&quot; note and the time of the last update.">
 <link rel="canonical" href="https://kindofui.vercel.app/patterns/lastknown">
@@ -34,7 +35,7 @@ body{margin:0;background:var(--k-bg);color:var(--k-fg);font:400 16px/1.6 Figtree
 .k-page a{color:var(--k-fg);text-underline-offset:3px}
 .k-top nav a{font-size:14px;font-weight:500;text-decoration:none}
 .k-page a:hover{text-decoration:underline}
-.k-page a:focus-visible,.k-btn:focus-visible,.k-code pre:focus-visible{outline:2px solid var(--k-accent);outline-offset:2px}
+.k-page a:focus-visible,.k-btn:focus-visible,.k-code pre:focus-visible,.k-add pre:focus-visible{outline:2px solid var(--k-accent);outline-offset:2px}
 .k-sec{margin:0 0 4px;font-size:14px;color:var(--k-muted)}
 .k-page h1{margin:0 0 12px;font:700 39px/1.12 "Bricolage Grotesque",system-ui,sans-serif;letter-spacing:-.02em;overflow-wrap:anywhere}
 .k-page h2.k-h{margin:40px 0 12px;font:700 25px/1.15 "Bricolage Grotesque",system-ui,sans-serif;letter-spacing:-.01em}
@@ -43,42 +44,75 @@ body{margin:0;background:var(--k-bg);color:var(--k-fg);font:400 16px/1.6 Figtree
 .k-facts{margin:24px 0 0}
 .k-facts div{padding:12px 0;border-bottom:1px solid var(--k-line)}
 .k-facts dt{font-weight:600}
-.k-facts dd{margin:0;color:var(--k-muted)}
-.k-code{margin:0 0 20px}
+.k-facts dd{margin:0;color:var(--k-muted);overflow-wrap:anywhere}
+.k-facts ul{margin:0;padding:0 0 0 20px}
+.k-facts li{margin:2px 0}
+.k-sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.k-code,.k-add{margin:0 0 20px}
 .k-ch{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:8px}
 .k-ch h3{margin:0;font:600 16px/1.4 Figtree,system-ui,sans-serif}
-.k-code pre{margin:0;max-height:360px;overflow:auto;padding:14px;border:1px solid var(--k-line);border-radius:10px;background:var(--k-surface);color:var(--k-fg);font:13px/1.55 "JetBrains Mono",ui-monospace,monospace;tab-size:2}
+.k-code pre,.k-add pre{margin:0;max-height:360px;overflow:auto;padding:14px;border:1px solid var(--k-line);border-radius:10px;background:var(--k-surface);color:var(--k-fg);font:13px/1.55 "JetBrains Mono",ui-monospace,monospace;tab-size:2}
 .k-code pre.k-wrap{white-space:pre-wrap;overflow-wrap:anywhere}
+.k-more summary{display:list-item;padding:10px 0;font-weight:600;cursor:pointer}
+.k-more p{margin:0 0 12px;color:var(--k-muted)}
 .k-btn{min-height:36px;padding:0 12px;border:1px solid var(--k-line);border-radius:10px;background:var(--k-surface);color:var(--k-fg);font:500 14px/1.2 Figtree,system-ui,sans-serif;cursor:pointer}
 .k-btn:hover{border-color:var(--k-field)}
+.k-pick{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin:0 0 20px;padding:0;border:0;min-width:0}
+.k-pick[hidden],[data-k-fw][hidden]{display:none}
+.k-pick legend{float:left;margin-right:4px;padding:0;color:var(--k-muted)}
+.k-pick label{position:relative}
+.k-pick input{position:absolute;opacity:0;width:1px;height:1px}
+.k-pick span{display:inline-flex;align-items:center;min-height:36px;padding:0 14px;border:1px solid var(--k-line);border-radius:10px;background:var(--k-surface);font:500 14px/1.2 Figtree,system-ui,sans-serif;cursor:pointer}
+.k-pick input:checked+span{background:var(--k-fg);border-color:var(--k-fg);color:var(--k-bg)}
+.k-pick input:focus-visible+span{outline:2px solid var(--k-accent);outline-offset:2px}
+[data-k-fw]>p{margin:0 0 20px}
+[data-k-fw]>p code{font:14px/1.5 "JetBrains Mono",ui-monospace,monospace;overflow-wrap:anywhere}
+.k-shot{margin:6px 0 4px}
+.k-shot>a{display:block;width:fit-content;max-width:100%}
+.k-shot>a[hidden]{display:none}
+.k-shot img{display:block;max-width:100%;height:auto;border:1px solid var(--k-line);border-radius:8px;box-sizing:border-box}
+.k-shot figcaption{margin-top:10px}
+.k-shot figcaption p{margin:0 0 4px}
+.k-shot .k-small{font-size:14px}
+.k-shot b{font-weight:600;color:var(--k-fg)}
 .k-links{list-style:none;margin:0;padding:0}
 .k-links li{border-bottom:1px solid var(--k-line);padding:4px 0 10px}
 .k-links span{display:block;font-size:14px;color:var(--k-muted)}
 .k-wide .k-links{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,340px),1fr));gap:0 32px}
+.k-keys dl{margin:0}
+.k-keys dl>div{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2fr);gap:0 20px;padding:8px 0;border-bottom:1px solid var(--k-line)}
+.k-keys dd{margin:0;color:var(--k-muted)}
+.k-keys h3{margin:20px 0 4px;font:600 16px/1.4 Figtree,system-ui,sans-serif}
+.k-keys kbd{display:inline-block;padding:0 7px;border:1px solid var(--k-line);border-radius:6px;background:var(--k-surface);font:500 14px/1.6 Figtree,system-ui,sans-serif;white-space:nowrap}
+.k-keys p{margin:12px 0 0;font-size:14px;color:var(--k-muted)}
 .k-foot{margin-top:48px;font-size:14px;color:var(--k-muted)}
 @media (max-width:640px){.k-page h1{font-size:31px}.k-lead{font-size:16px}}
-@media (pointer:coarse){.k-btn{min-height:44px}}
+@media (max-width:430px){.k-keys dl>div{grid-template-columns:minmax(0,1fr)}}
+@media (pointer:coarse){.k-btn,.k-pick span{min-height:44px}}
+@media (forced-colors:active){.k-pick input:checked+span{forced-color-adjust:none;background:Highlight;color:HighlightText}}
 @media (prefers-reduced-motion:reduce){.k-demo *,.k-demo *::before,.k-demo *::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}}
 </style>
 <style>
 :root { --display: "Bricolage Grotesque",system-ui,sans-serif; --body: "Figtree",system-ui,sans-serif; --mono: "JetBrains Mono",ui-monospace,monospace; }
 /* fonts used (all on Google Fonts): Bricolage Grotesque, Figtree, JetBrains Mono */
+/* the tag styles of your page do not change this demo */
+.s-lkv :where(button, b, small) { all: revert; }
 /* base styles the site gives every demo (scoped to this demo) */
 .s-lkv, .s-lkv *, .s-lkv *::before, .s-lkv *::after { box-sizing: border-box; }
-.s-lkv { position: relative; height: 290px; border-bottom: 1px solid transparent; overflow: hidden; font: 15px/1.55 system-ui, sans-serif; color: #1f2430; color-scheme: light; }
+.s-lkv { position: relative; height: 290px; border-bottom: 1px solid transparent; overflow: hidden auto; overflow-wrap: break-word; font: 15px/1.55 system-ui, sans-serif; color: #1f2430; color-scheme: light; }
 .s-lkv button { font: inherit; cursor: pointer; }
-.s-lkv { background: #fff; color: #1f2430; display: grid; grid-template-rows: repeat(3,minmax(0,1fr)) auto; gap: 8px; padding: 12px 14px; font-size: 12px; }
-.s-lkv .lk-row { display: grid; grid-template-columns: 84px minmax(0,1fr); gap: 10px; align-items: center; min-height: 0; }
+.s-lkv { background: #fff; color: #1f2430; display: grid; grid-template-rows: repeat(3,minmax(min-content,1fr)) auto; gap: 8px; padding: 12px 14px; font-size: 12px; }
+.s-lkv .lk-row { display: grid; grid-template-columns: minmax(84px,min-content) minmax(0,1fr); gap: 10px; align-items: center; }
 .s-lkv .lk-lbl { display: grid; gap: 2px; font-weight: 600; font-size: 12px; line-height: 1.25; }
 .s-lkv .lk-lbl small { display: grid; font: 10px/1.3 var(--mono); color: #5f6672; font-weight: 400; }
 .s-lkv .lk-lbl small b { color: #1f2430; font-weight: 600; }
 @media (max-width:420px) {
-  .s-lkv .lk-row { grid-template-columns: 72px minmax(0,1fr); gap: 8px; }
-  .s-lkv .lk-tile { padding: 6px 8px; }
+  .s-lkv .lk-row { grid-template-columns: minmax(72px,min-content) minmax(0,1fr); gap: 8px; }
+  .s-lkv .lk-tile { padding: 1px 8px; }
   .s-lkv .lk-top { font-size: 10px; }
 }
-.s-lkv .lk-tile { border: 1px solid #e3e6ec; border-radius: 8px; padding: 6px 10px; height: 60px; display: grid; align-content: center; gap: 1px; overflow: hidden; }
-.s-lkv .lk-top { display: flex; justify-content: space-between; align-items: center; gap: 8px; color: #5f6672; font-size: 10.5px; white-space: nowrap; }
+.s-lkv .lk-tile { border: 1px solid #e3e6ec; border-radius: 8px; padding: 1px 10px; min-height: 60px; display: grid; align-content: center; gap: 1px; }
+.s-lkv .lk-top { display: flex; justify-content: space-between; align-items: center; gap: 0 8px; flex-wrap: wrap; color: #5f6672; font-size: 10.5px; }
 .s-lkv .lk-num { font: 700 18px/1.15 var(--display); font-variant-numeric: tabular-nums; transition: color 1.2s; }
 .s-lkv .lk-num.chg { color: #3557e0; transition: none; }
 .s-lkv .lk-sub { color: #5f6672; font-size: 10.5px; font-variant-numeric: tabular-nums; }
@@ -88,7 +122,7 @@ body{margin:0;background:var(--k-bg);color:var(--k-fg);font:400 16px/1.6 Figtree
 .s-lkv .lk-sk { display: block; height: 8px; border-radius: 4px; background: linear-gradient(90deg,#eceef2 25%,#f6f7f9 50%,#eceef2 75%); background-size: 200% 100%; animation: lkshine 1.2s linear infinite; }
 .s-lkv .lk-bar { display: flex; justify-content: space-between; align-items: center; gap: 10px; color: #5f6672; font-size: 10.5px; }
 .s-lkv .lk-btn { border: 1px solid #c9ced8; background: #fff; color: #1f2430; border-radius: 6px; padding: 5px 12px; font: 600 12px var(--body); flex: none; }
-.s-lkv .lk-btn:disabled { opacity: .55; cursor: progress; }
+.s-lkv .lk-btn[aria-disabled] { opacity: .55; cursor: progress; }
 @media (prefers-reduced-motion:reduce) {
   .s-lkv .lk-ring,.s-lkv .lk-sk { animation: none; }
   .s-lkv .lk-num { transition: none; }
@@ -101,10 +135,35 @@ body{margin:0;background:var(--k-bg);color:var(--k-fg);font:400 16px/1.6 Figtree
 }
 
 </style>
+<style>
+/* ---------- Break it: the bar under the open demo, in the look of the State menu (src/js/30-break-it.js) ---------- */
+.brk{display:flex;flex-wrap:wrap;gap:6px 16px;align-items:center;padding:10px 20px;border-bottom:1px solid var(--k-line,var(--line,#d5dae2));background:var(--k-surface,var(--surface,#fff));color:var(--k-muted,var(--muted,#596273));font:400 14px/1.5 system-ui,sans-serif;font-family:var(--body,Figtree,system-ui,sans-serif)}
+.brk .state-menu{flex:1 1 420px;padding:0;border:0;background:none}
+.brk-bar,.brk-set{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+.brk-set[hidden],.brk-set [hidden],.brk-in .state-menu,.brk-two:not(.brk-in) .brk-say{display:none}
+.brk button{min-height:36px;padding:0 12px;border:1px solid var(--k-field,var(--field-line,#6f7888));border-radius:8px;background:var(--k-surface,var(--surface,#fff));color:var(--k-fg,var(--fg,#151821));font:inherit;font-weight:500;cursor:pointer}
+.brk button[aria-pressed="true"]{border-color:var(--k-fg,var(--fg,#151821));background:var(--k-fg,var(--fg,#151821));color:var(--k-surface,var(--surface,#fff))}
+.brk .brk-reset{padding:0 4px;border-color:transparent;text-decoration:underline;text-underline-offset:3px}
+.brk .brk-reset[aria-disabled="true"]{color:var(--k-muted,var(--muted,#596273));text-decoration:none;cursor:default}
+.brk button:focus-visible{outline:2px solid var(--k-accent,var(--accent,#3557e0));outline-offset:2px}
+.brk-say{flex:1 1 300px;min-width:0;margin:0;font:inherit;overflow-wrap:anywhere}
+.brk-in .brk-bar{flex:1 1 100%}
+.brk-in .brk-say{min-height:42px;color:var(--k-fg,var(--fg,#151821))}
+.brk-away{display:none!important}
+.brk-box{position:relative;border-bottom:1px solid var(--k-line,var(--line,#d5dae2))}
+.brk-frame{position:absolute;top:0;left:0;display:block;width:100%;height:290px;margin:0 auto;border:0;visibility:hidden;background:#fff;color-scheme:light}
+.brk-frame.brk-on{position:static;visibility:visible}
+.brk-frame.brk-off{pointer-events:none}
+@media (pointer:coarse){.brk button{min-height:44px}}
+@media (forced-colors:active){.brk button[aria-pressed="true"]{forced-color-adjust:none;background:Highlight;color:HighlightText}}
+/* ---------- The focus ring of a demo that scrolls can be seen: inside the frame, or around a row in it (src/js/31-scroll-keys.js) ---------- */
+[data-roll]:focus-visible{outline:2px solid var(--ring,#3557e0);outline-offset:2px}
+.stage[data-roll]:focus-visible{outline-offset:-3px}
+</style>
 </head>
 <body>
 <div class="k-page">
-<header class="k-top"><a class="k-brand" href="/">kindofui</a><nav aria-label="Site"><a href="/patterns/">All patterns</a><a href="https://github.com/xeyynon/kindofUI">GitHub</a></nav></header>
+<header class="k-top"><a class="k-brand" href="/">kindofui</a><nav aria-label="Site"><a href="/patterns/">All patterns</a><a href="/guides/">Guides</a><a href="https://github.com/xeyynon/kindofUI">GitHub</a></nav></header>
 <main>
 <p class="k-sec">Components and UX patterns</p>
 <h1>Last known value (stale-while-revalidate)</h1>
@@ -121,7 +180,10 @@ body{margin:0;background:var(--k-bg);color:var(--k-fg);font:400 16px/1.6 Figtree
 <dl class="k-facts">
 <div><dt>Good for</dt><dd>Dashboards, inboxes and lists that refresh data people already see.</dd></div>
 <div><dt>Watch out</dt><dd>First load, when there is nothing to show yet and a skeleton is better.</dd></div>
+<div><dt>Use something else when</dt><dd><ul><li>There is nothing to show yet: <a href="/patterns/skeleton">Skeleton loading</a></li><li>An old value can do harm, such as a price that people pay now: <a href="/patterns/loaders">Loaders &amp; progress</a></li></ul></dd></div>
+<div><dt>Make it work for everyone</dt><dd><ul><li>Say &quot;Updating&quot; and the time in words. A color or a small ring alone is not enough. The demo does this.</li><li>Tell screen readers once that the numbers are new. Do not read out each number. WCAG 2.2, Status Messages (4.1.3). The demo does not do this yet.</li></ul></dd></div>
 <div><dt>Seen in</dt><dd>email inboxes, analytics dashboards, apps built with SWR or TanStack Query.</dd></div>
+<div><dt>Source</dt><dd>Platform guide, <a href="https://web.dev/articles/stale-while-revalidate#:~:text=loading%20cached%20content%20right%20away">web.dev, Keeping things fresh with stale-while-revalidate</a>: “loading cached content right away”. It backs: “While fresh data loads, keep the data from last time on screen”. The article is about the browser cache. It does not test what people see on screen. Quote found on 24 Dec 2026.</dd></div>
 <div><dt>Browser support</dt><dd>Works in all major browsers (Baseline Widely available). Browsers support every web feature that the site found in this code.</dd></div>
 </dl>
 <h2 class="k-h">Prompt for an AI assistant</h2>
@@ -130,7 +192,14 @@ body{margin:0;background:var(--k-bg);color:var(--k-fg);font:400 16px/1.6 Figtree
 What it is: While fresh data loads, keep the data from last time on screen. Add a small &quot;Updating&quot; note and the time of the last update. When the new data arrives, change the numbers in place. People can read the old data while the new data loads, and nothing jumps.
 Good for: Dashboards, inboxes and lists that refresh data people already see.
 Watch out: First load, when there is nothing to show yet and a skeleton is better.
+Use something else when:
+- There is nothing to show yet: Skeleton loading
+- An old value can do harm, such as a price that people pay now: Loaders &amp; progress
+Make it work for everyone:
+- Say &quot;Updating&quot; and the time in words. A color or a small ring alone is not enough. The demo does this.
+- Tell screen readers once that the numbers are new. Do not read out each number. WCAG 2.2, Status Messages (4.1.3). The demo does not do this yet.
 Seen in: email inboxes, analytics dashboards, apps built with SWR or TanStack Query
+Source: Platform guide, web.dev, &quot;Keeping things fresh with stale-while-revalidate&quot;: &quot;loading cached content right away&quot;. It backs: &quot;While fresh data loads, keep the data from last time on screen&quot;. The article is about the browser cache. It does not test what people see on screen. https://web.dev/articles/stale-while-revalidate (quote found on 24 Dec 2026)
 Browser support: Works in all major browsers (Baseline Widely available). Browsers support every web feature that the site found in this code.
 
 Requirements:
@@ -144,6 +213,8 @@ Requirements:
 
 Use the kindofui reference code below for the look and behaviour. Adapt it to my project. Do not paste it as is.</code></pre></div>
 <h2 class="k-h">Code</h2>
+<fieldset class="k-pick" id="k-pick" hidden><legend>Code for</legend><label><input type="radio" name="k-fw" value="HTML" checked><span>HTML</span></label><label><input type="radio" name="k-fw" value="React"><span>React</span></label><label><input type="radio" name="k-fw" value="Vue"><span>Vue</span></label></fieldset>
+<div data-k-fw="HTML">
 <div class="k-code"><div class="k-ch"><h3>HTML</h3><button type="button" class="k-btn" data-k-copy aria-label="Copy HTML">Copy</button></div><pre tabindex="0" role="region" aria-label="HTML"><code>&lt;div class=&quot;stage s-lkv&quot;&gt;
     &lt;div class=&quot;lk-row&quot; data-lk=&quot;spin&quot;&gt;&lt;span class=&quot;lk-lbl&quot;&gt;Spinner&lt;small&gt;nothing to read&lt;b&gt;0 s&lt;/b&gt;&lt;/small&gt;&lt;/span&gt;&lt;div class=&quot;lk-tile&quot;&gt;&lt;div class=&quot;lk-top&quot;&gt;&lt;span&gt;Orders today&lt;/span&gt;&lt;span class=&quot;lk-when&quot;&gt;&lt;/span&gt;&lt;/div&gt;&lt;div class=&quot;lk-num&quot;&gt;1,284&lt;/div&gt;&lt;div class=&quot;lk-sub&quot;&gt;₹4.21L revenue&lt;/div&gt;&lt;/div&gt;&lt;/div&gt;
     &lt;div class=&quot;lk-row&quot; data-lk=&quot;skel&quot;&gt;&lt;span class=&quot;lk-lbl&quot;&gt;Skeleton&lt;small&gt;nothing to read&lt;b&gt;0 s&lt;/b&gt;&lt;/small&gt;&lt;/span&gt;&lt;div class=&quot;lk-tile&quot;&gt;&lt;div class=&quot;lk-top&quot;&gt;&lt;span&gt;Orders today&lt;/span&gt;&lt;span class=&quot;lk-when&quot;&gt;&lt;/span&gt;&lt;/div&gt;&lt;div class=&quot;lk-num&quot;&gt;1,284&lt;/div&gt;&lt;div class=&quot;lk-sub&quot;&gt;₹4.21L revenue&lt;/div&gt;&lt;/div&gt;&lt;/div&gt;
@@ -152,22 +223,24 @@ Use the kindofui reference code below for the look and behaviour. Adapt it to my
   &lt;/div&gt;</code></pre></div>
 <div class="k-code"><div class="k-ch"><h3>CSS</h3><button type="button" class="k-btn" data-k-copy aria-label="Copy CSS">Copy</button></div><pre tabindex="0" role="region" aria-label="CSS"><code>:root { --display: &quot;Bricolage Grotesque&quot;,system-ui,sans-serif; --body: &quot;Figtree&quot;,system-ui,sans-serif; --mono: &quot;JetBrains Mono&quot;,ui-monospace,monospace; }
 /* fonts used (all on Google Fonts): Bricolage Grotesque, Figtree, JetBrains Mono */
+/* the tag styles of your page do not change this demo */
+.s-lkv :where(button, b, small) { all: revert; }
 /* base styles the site gives every demo (scoped to this demo) */
 .s-lkv, .s-lkv *, .s-lkv *::before, .s-lkv *::after { box-sizing: border-box; }
-.s-lkv { position: relative; height: 290px; border-bottom: 1px solid transparent; overflow: hidden; font: 15px/1.55 system-ui, sans-serif; color: #1f2430; color-scheme: light; }
+.s-lkv { position: relative; height: 290px; border-bottom: 1px solid transparent; overflow: hidden auto; overflow-wrap: break-word; font: 15px/1.55 system-ui, sans-serif; color: #1f2430; color-scheme: light; }
 .s-lkv button { font: inherit; cursor: pointer; }
-.s-lkv { background: #fff; color: #1f2430; display: grid; grid-template-rows: repeat(3,minmax(0,1fr)) auto; gap: 8px; padding: 12px 14px; font-size: 12px; }
-.s-lkv .lk-row { display: grid; grid-template-columns: 84px minmax(0,1fr); gap: 10px; align-items: center; min-height: 0; }
+.s-lkv { background: #fff; color: #1f2430; display: grid; grid-template-rows: repeat(3,minmax(min-content,1fr)) auto; gap: 8px; padding: 12px 14px; font-size: 12px; }
+.s-lkv .lk-row { display: grid; grid-template-columns: minmax(84px,min-content) minmax(0,1fr); gap: 10px; align-items: center; }
 .s-lkv .lk-lbl { display: grid; gap: 2px; font-weight: 600; font-size: 12px; line-height: 1.25; }
 .s-lkv .lk-lbl small { display: grid; font: 10px/1.3 var(--mono); color: #5f6672; font-weight: 400; }
 .s-lkv .lk-lbl small b { color: #1f2430; font-weight: 600; }
 @media (max-width:420px) {
-  .s-lkv .lk-row { grid-template-columns: 72px minmax(0,1fr); gap: 8px; }
-  .s-lkv .lk-tile { padding: 6px 8px; }
+  .s-lkv .lk-row { grid-template-columns: minmax(72px,min-content) minmax(0,1fr); gap: 8px; }
+  .s-lkv .lk-tile { padding: 1px 8px; }
   .s-lkv .lk-top { font-size: 10px; }
 }
-.s-lkv .lk-tile { border: 1px solid #e3e6ec; border-radius: 8px; padding: 6px 10px; height: 60px; display: grid; align-content: center; gap: 1px; overflow: hidden; }
-.s-lkv .lk-top { display: flex; justify-content: space-between; align-items: center; gap: 8px; color: #5f6672; font-size: 10.5px; white-space: nowrap; }
+.s-lkv .lk-tile { border: 1px solid #e3e6ec; border-radius: 8px; padding: 1px 10px; min-height: 60px; display: grid; align-content: center; gap: 1px; }
+.s-lkv .lk-top { display: flex; justify-content: space-between; align-items: center; gap: 0 8px; flex-wrap: wrap; color: #5f6672; font-size: 10.5px; }
 .s-lkv .lk-num { font: 700 18px/1.15 var(--display); font-variant-numeric: tabular-nums; transition: color 1.2s; }
 .s-lkv .lk-num.chg { color: #3557e0; transition: none; }
 .s-lkv .lk-sub { color: #5f6672; font-size: 10.5px; font-variant-numeric: tabular-nums; }
@@ -177,7 +250,7 @@ Use the kindofui reference code below for the look and behaviour. Adapt it to my
 .s-lkv .lk-sk { display: block; height: 8px; border-radius: 4px; background: linear-gradient(90deg,#eceef2 25%,#f6f7f9 50%,#eceef2 75%); background-size: 200% 100%; animation: lkshine 1.2s linear infinite; }
 .s-lkv .lk-bar { display: flex; justify-content: space-between; align-items: center; gap: 10px; color: #5f6672; font-size: 10.5px; }
 .s-lkv .lk-btn { border: 1px solid #c9ced8; background: #fff; color: #1f2430; border-radius: 6px; padding: 5px 12px; font: 600 12px var(--body); flex: none; }
-.s-lkv .lk-btn:disabled { opacity: .55; cursor: progress; }
+.s-lkv .lk-btn[aria-disabled] { opacity: .55; cursor: progress; }
 @media (prefers-reduced-motion:reduce) {
   .s-lkv .lk-ring,.s-lkv .lk-sk { animation: none; }
   .s-lkv .lk-num { transition: none; }
@@ -188,12 +261,13 @@ Use the kindofui reference code below for the look and behaviour. Adapt it to my
 @keyframes lkshine {
   to{background-position:-200% 0}
 }</code></pre></div>
-<div class="k-code"><div class="k-ch"><h3>JavaScript</h3><button type="button" class="k-btn" data-k-copy aria-label="Copy JavaScript">Copy</button></div><pre tabindex="0" role="region" aria-label="JavaScript"><code>(() =&gt; {
-  const $ = (s, r = document) =&gt; r.querySelector(s), $$ = (s, r = document) =&gt; [...r.querySelectorAll(s)];
+<div class="k-code"><div class="k-ch"><h3>JavaScript</h3><button type="button" class="k-btn" data-k-copy aria-label="Copy JavaScript">Copy</button></div><pre tabindex="0" role="region" aria-label="JavaScript"><code>document.querySelectorAll('.s-lkv:not([data-started])').forEach(demo =&gt; {
+  demo.dataset.started = '';
+  const $ = (s, r = demo) =&gt; r.querySelector(s), $$ = (s, r = demo) =&gt; [...r.querySelectorAll(s)];
 
   // last known value vs spinner vs skeleton: same data, same slow network, measured time with nothing to read
   (() =&gt; {
-    const st = $('.s-lkv'); if (!st) return;
+    const st = demo;
     const btn = $('.lk-btn', st), rows = $$('.lk-row', st), DELAY = 1600;
     const calm = matchMedia('(prefers-reduced-motion: reduce)');
     let orders = 1284, rev = 4.21, busy = false;
@@ -201,7 +275,7 @@ Use the kindofui reference code below for the look and behaviour. Adapt it to my
     const tile = (r, o, v, when) =&gt; { $('.lk-tile', r).innerHTML = `&lt;div class=&quot;lk-top&quot;&gt;&lt;span&gt;Orders today&lt;/span&gt;&lt;span class=&quot;lk-when&quot;&gt;${when}&lt;/span&gt;&lt;/div&gt;&lt;div class=&quot;lk-num&quot;&gt;${fmt(o)}&lt;/div&gt;&lt;div class=&quot;lk-sub&quot;&gt;₹${v.toFixed(2)}L revenue&lt;/div&gt;`; };
     const blank = (r, ms) =&gt; { $('.lk-lbl small b', r).textContent = ms ? (ms / 1000).toFixed(1) + ' s' : '0 s'; };
     btn.addEventListener('click', () =&gt; {
-      if (busy) return; busy = true; btn.disabled = true; btn.textContent = 'Refreshing';
+      if (busy) return; busy = true; btn.setAttribute('aria-disabled', 'true'); btn.textContent = 'Refreshing';
       const t0 = performance.now(), next = [orders + 13 + Math.floor(Math.random() * 9), rev + 0.04 + Math.random() * 0.04];
       rows.forEach(r =&gt; {
         const k = r.dataset.lk, t = $('.lk-tile', r);
@@ -219,11 +293,116 @@ Use the kindofui reference code below for the look and behaviour. Adapt it to my
             blank(r, 0);
           } else { tile(r, orders, rev, ''); blank(r, ms); }
         });
-        busy = false; btn.disabled = false; btn.textContent = 'Refresh';
+        busy = false; btn.removeAttribute('aria-disabled'); btn.textContent = 'Refresh';
       }, DELAY);
     });
   })();
-})();</code></pre></div>
+});</code></pre></div>
+</div>
+<div data-k-fw="React" hidden>
+<div class="k-code"><div class="k-ch"><h3>Install</h3><button type="button" class="k-btn" data-k-copy aria-label="Copy Install">Copy</button></div><pre tabindex="0" role="region" aria-label="Install" class="k-wrap"><code>npx shadcn add https://kindofui.vercel.app/r/react-lastknown.json</code></pre></div>
+<p>Run the command in the folder of your project. It adds two files to src/kindofui/react: lastknown.tsx and lastknown.css.</p>
+<div class="k-code"><div class="k-ch"><h3>Example</h3><button type="button" class="k-btn" data-k-copy aria-label="Copy Example">Copy</button></div><pre tabindex="0" role="region" aria-label="Example"><code>import { useEffect, useState } from 'react';
+import { LastKnownValue } from './kindofui/react/lastknown';
+
+export default function App() {
+  const [data, setData] = useState({ orders: 1284, revenue: 4.21, when: '2 min ago' });
+  const [updating, setUpdating] = useState(false);
+
+  // Load the new numbers here. The old ones stay on the screen until they arrive.
+  useEffect(() =&gt; {
+    if (!updating) return;
+    const timer = setTimeout(() =&gt; {
+      setData(d =&gt; ({ orders: d.orders + 17, revenue: d.revenue + 0.06, when: 'Just updated' }));
+      setUpdating(false);
+    }, 1600);
+    return () =&gt; clearTimeout(timer);
+  }, [updating]);
+
+  return (
+    &lt;&gt;
+      &lt;LastKnownValue label=&quot;Orders today&quot; value={data.orders.toLocaleString('en-IN')} detail={`₹${data.revenue.toFixed(2)}L revenue`} when={data.when} updating={updating} /&gt;
+      &lt;p&gt;&lt;button type=&quot;button&quot; aria-disabled={updating} onClick={() =&gt; setUpdating(true)}&gt;{updating ? 'Refreshing' : 'Refresh'}&lt;/button&gt;&lt;/p&gt;
+    &lt;/&gt;
+  );
+}</code></pre></div>
+<div class="k-code"><div class="k-ch"><h3>lastknown.tsx</h3><button type="button" class="k-btn" data-k-copy aria-label="Copy lastknown.tsx">Copy</button></div><pre tabindex="0" role="region" aria-label="lastknown.tsx"><code>// Last known value (stale-while-revalidate), from kindofui: https://kindofui.vercel.app/patterns/lastknown
+// SPDX-License-Identifier: MIT-0
+'use client';
+import { useEffect, useState } from 'react';
+import type { ComponentProps, ReactNode } from 'react';
+import './lastknown.css';
+
+export type LastKnownValueProps = Omit&lt;ComponentProps&lt;'div'&gt;, 'children'&gt; &amp; {
+  label: ReactNode;
+  /** The last value that you have. Do not empty it while new data loads. */
+  value: string;
+  /** A second line, for example &quot;₹4.21L revenue&quot;. */
+  detail?: ReactNode;
+  /** How old the value is, for example &quot;2 min ago&quot;. When an update fails, say so here: &quot;Not updated. From 2 min ago&quot;. */
+  when: ReactNode;
+  updating?: boolean;
+  /** Shows in the place of the time while new data loads. */
+  updatingText?: string;
+};
+
+/** Keeps the last value on the screen while new data loads. A new value lights up for a moment, and nothing moves. */
+export function LastKnownValue({ label, value, detail, when, updating = false, updatingText = 'Updating', className = '', ...rest }: LastKnownValueProps) {
+  const [seen, setSeen] = useState(value);
+
+  useEffect(() =&gt; {
+    if (seen === value) return;
+    const timer = setTimeout(() =&gt; setSeen(value), 50);
+    return () =&gt; clearTimeout(timer);
+  }, [seen, value]);
+
+  return (
+    &lt;div {...rest} className={`kui-lastknown lk-tile ${className}`.trim()} aria-busy={updating}&gt;
+      &lt;div className=&quot;lk-top&quot;&gt;
+        &lt;span&gt;{label}&lt;/span&gt;
+        &lt;span className=&quot;lk-when&quot; role=&quot;status&quot;&gt;{updating ? &lt;&gt;&lt;span className=&quot;lk-ring&quot; aria-hidden=&quot;true&quot; /&gt;{updatingText}&lt;/&gt; : when}&lt;/span&gt;
+      &lt;/div&gt;
+      &lt;div className={seen === value ? 'lk-num' : 'lk-num chg'}&gt;{value}&lt;/div&gt;
+      {detail &amp;&amp; &lt;div className=&quot;lk-sub&quot;&gt;{detail}&lt;/div&gt;}
+    &lt;/div&gt;
+  );
+}</code></pre></div>
+<div class="k-code"><div class="k-ch"><h3>lastknown.css</h3><button type="button" class="k-btn" data-k-copy aria-label="Copy lastknown.css">Copy</button></div><pre tabindex="0" role="region" aria-label="lastknown.css"><code>/* Last known value (stale-while-revalidate), from kindofui: https://kindofui.vercel.app/patterns/lastknown
+   SPDX-License-Identifier: MIT-0 */
+.kui-lastknown { --display: &quot;Bricolage Grotesque&quot;,system-ui,sans-serif; --body: &quot;Figtree&quot;,system-ui,sans-serif; --mono: &quot;JetBrains Mono&quot;,ui-monospace,monospace; position: relative; overflow-wrap: break-word; font: 15px/1.55 system-ui, sans-serif; color-scheme: light; background: #fff; color: #1f2430; font-size: 12px; }
+/* fonts used (all on Google Fonts): Bricolage Grotesque, Figtree, JetBrains Mono */
+.kui-lastknown, .kui-lastknown *, .kui-lastknown *::before, .kui-lastknown *::after { box-sizing: border-box; }
+.kui-lastknown button { font: inherit; cursor: pointer; }
+@media (max-width:420px) {
+  .kui-lastknown.lk-tile { padding: 1px 8px; }
+  .kui-lastknown .lk-top { font-size: 10px; }
+}
+.kui-lastknown.lk-tile { border: 1px solid #e3e6ec; border-radius: 8px; padding: 1px 10px; min-height: 60px; display: grid; align-content: center; gap: 1px; }
+.kui-lastknown .lk-top { display: flex; justify-content: space-between; align-items: center; gap: 0 8px; flex-wrap: wrap; color: #5f6672; font-size: 10.5px; }
+.kui-lastknown .lk-num { font: 700 18px/1.15 var(--display); font-variant-numeric: tabular-nums; transition: color 1.2s; }
+.kui-lastknown .lk-num.chg { color: #3557e0; transition: none; }
+.kui-lastknown .lk-sub { color: #5f6672; font-size: 10.5px; font-variant-numeric: tabular-nums; }
+.kui-lastknown .lk-ring { display: inline-block; width: 16px; height: 16px; border: 2px solid #d3d7df; border-top-color: #3557e0; border-radius: 50%; animation: kui-lastknown-lkspin .8s linear infinite; }
+.kui-lastknown .lk-top .lk-ring { width: 10px; height: 10px; border-width: 1.5px; margin-right: 4px; vertical-align: -1px; }
+@media (prefers-reduced-motion:reduce) {
+  .kui-lastknown .lk-ring { animation: none; }
+  .kui-lastknown .lk-num { transition: none; }
+}
+@keyframes kui-lastknown-lkspin { to{transform:rotate(360deg)} }</code></pre></div>
+<p>This is a React 19 component with TypeScript types. It uses only React and plain CSS. The files are yours, so you can change them.</p>
+</div>
+<div data-k-fw="Vue" hidden>
+<div class="k-code"><div class="k-ch"><h3>Install</h3><button type="button" class="k-btn" data-k-copy aria-label="Copy Install">Copy</button></div><pre tabindex="0" role="region" aria-label="Install" class="k-wrap"><code>npx shadcn add https://kindofui.vercel.app/r/lastknown.json</code></pre></div>
+<p>Run the command in the folder of your project. It adds one file: <code>src/kindofui/lastknown.js</code>. <a href="/parts/lastknown.js" download>Or download the file.</a></p>
+<div class="k-code"><div class="k-ch"><h3>Use in Vue</h3><button type="button" class="k-btn" data-k-copy aria-label="Copy Use in Vue">Copy</button></div><pre tabindex="0" role="region" aria-label="Use in Vue" class="k-wrap"><code>&lt;script setup&gt;
+import './kindofui/lastknown.js';
+&lt;/script&gt;
+
+&lt;template&gt;
+  &lt;component is=&quot;kui-lastknown&quot; /&gt;
+&lt;/template&gt;</code></pre></div>
+<p>This is a custom element: one file that makes a new HTML tag. The text and data are fixed until you edit the file. The CSS of your page does not style the parts inside it. A value that a person enters does not go out with your form.</p>
+</div>
 <h2 class="k-h">More in Components and UX patterns</h2>
 <ul class="k-links">
 <li><a href="/patterns/delayspin">Delayed spinner (no flash of loading)</a><span>Fast requests show no loader at all. A spinner appears only if the wait passes a short delay.</span></li>
@@ -237,12 +416,13 @@ Use the kindofui reference code below for the look and behaviour. Adapt it to my
 <div id="k-say" role="status" style="position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)"></div>
 </div>
 <script>
-(() => {
-  const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
+document.querySelectorAll('.s-lkv:not([data-started])').forEach(demo => {
+  demo.dataset.started = '';
+  const $ = (s, r = demo) => r.querySelector(s), $$ = (s, r = demo) => [...r.querySelectorAll(s)];
 
   // last known value vs spinner vs skeleton: same data, same slow network, measured time with nothing to read
   (() => {
-    const st = $('.s-lkv'); if (!st) return;
+    const st = demo;
     const btn = $('.lk-btn', st), rows = $$('.lk-row', st), DELAY = 1600;
     const calm = matchMedia('(prefers-reduced-motion: reduce)');
     let orders = 1284, rev = 4.21, busy = false;
@@ -250,7 +430,7 @@ Use the kindofui reference code below for the look and behaviour. Adapt it to my
     const tile = (r, o, v, when) => { $('.lk-tile', r).innerHTML = `<div class="lk-top"><span>Orders today</span><span class="lk-when">${when}</span></div><div class="lk-num">${fmt(o)}</div><div class="lk-sub">₹${v.toFixed(2)}L revenue</div>`; };
     const blank = (r, ms) => { $('.lk-lbl small b', r).textContent = ms ? (ms / 1000).toFixed(1) + ' s' : '0 s'; };
     btn.addEventListener('click', () => {
-      if (busy) return; busy = true; btn.disabled = true; btn.textContent = 'Refreshing';
+      if (busy) return; busy = true; btn.setAttribute('aria-disabled', 'true'); btn.textContent = 'Refreshing';
       const t0 = performance.now(), next = [orders + 13 + Math.floor(Math.random() * 9), rev + 0.04 + Math.random() * 0.04];
       rows.forEach(r => {
         const k = r.dataset.lk, t = $('.lk-tile', r);
@@ -268,21 +448,72 @@ Use the kindofui reference code below for the look and behaviour. Adapt it to my
             blank(r, 0);
           } else { tile(r, orders, rev, ''); blank(r, ms); }
         });
-        busy = false; btn.disabled = false; btn.textContent = 'Refresh';
+        busy = false; btn.removeAttribute('aria-disabled'); btn.textContent = 'Refresh';
       }, DELAY);
     });
   })();
+});
+</script>
+<script>
+(() => {
+/* ---------- Break it, the button: only the open card and the pattern page have it. The first press loads the tool (src/break/break-it.js) ---------- */
+/* stands under the demo, in one bar with the State menu. code() gives the html, css and js that visitors copy. Returns a switch: true puts the bar in, false takes it out */
+function breakBar(stage, id, code) {
+  if (/^(kinetic|genz)$/.test(id)) return () => {};   /* a moving band of words and a collage: nothing to press, and their words run over the edges on purpose */
+  const root = document.createElement('div'); root.className = 'brk'; root.innerHTML = '<div class="brk-bar"><button type="button" class="brk-open" aria-expanded="false">Break it</button></div><p class="brk-say" role="status">Put this demo under stress. The result is measured here, in your browser.</p>';
+  const open = root.querySelector('button'), line = root.querySelector('p'); let tool = null, menu = null;
+  const load = () => window.kuiBreakIt ? 0 : new Promise((ok, no) => { const s = document.createElement('script'); s.src = '/patterns/break-it.js'; s.onload = ok; s.onerror = () => { s.remove(); no(); }; document.head.append(s); });
+  open.addEventListener('click', async () => { if (!tool) { try { await load(); } catch (_) { root.classList.remove('brk-two'); line.textContent = 'This tool did not load. Check the network, then press the button again.'; return; } root.classList.toggle('brk-two', !!menu); tool = tool || window.kuiBreakIt(stage, id, code, root); } tool(open.ariaExpanded !== 'true'); });
+  return on => { if (!on) { if (tool) tool(false); if (menu) stage.after(menu); root.remove(); return; }
+    menu = stage.parentNode.querySelector('.state-menu'); stage.after(root); if (!menu) return; root.prepend(menu); root.classList.add('brk-two');
+    /* "Long text" is in this bar, where it works together with the other stresses. The State menu keeps it in the code and in the prompt */
+    const o = [...menu.querySelectorAll('option')].find(x => x.textContent === 'Long text'); if (o) o.remove(); };
+}
+const st = document.querySelector('.k-demo .stage'), c = n => { const p = document.querySelector('[data-k-fw="HTML"] pre[aria-label="' + n + '"]'); return p ? p.textContent : ''; };
+breakBar(st, 'lastknown', () => ({ html: c('HTML'), css: c('CSS'), js: c('JavaScript') }))(true);
+/* ---------- A demo that scrolls and holds nothing to focus: its frame takes the focus, so the arrow keys scroll it in every browser ---------- */
+/* Also on the pattern pages. Only while it scrolls. Copied code does not have it. A card is measured when it comes near the screen, not when the page loads */
+function rollKeys(stages) {
+  const FOC = 'a[href],button,input,select,textarea,summary,[tabindex],[contenteditable=true]', mine = new WeakMap();
+  const rolls = e => { const h = e.scrollHeight > e.clientHeight + 1, w = e.scrollWidth > e.clientWidth + 1; if ((!h && !w) || !e.clientWidth) return false; const c = e.ownerDocument.defaultView.getComputedStyle(e); return (h && /auto|scroll/.test(c.overflowY)) || (w && /auto|scroll/.test(c.overflowX)); };
+  const holds = e => [...e.querySelectorAll(FOC)].some(x => !mine.has(x) && x.tabIndex >= 0 && !x.disabled && x.checkVisibility({ visibilityProperty: true }));
+  function check(st) {
+    /* the keys of a list box or a menu come from its own control */
+    const all = [st, ...st.querySelectorAll('*')], on = all.filter(e => rolls(e) && (mine.has(e) || !e.matches('[tabindex="0"],input,select,textarea,[role=listbox],[role=menu]')) && !e.closest('[aria-hidden=true],[inert]') && !holds(e));
+    for (const e of all) {
+      if (on.includes(e)) { const add = mine.get(e) || {}; mine.set(e, add);
+        if (!e.hasAttribute('role') && /^(DIV|SPAN|PRE|FIGURE)$/.test(e.tagName)) add.role = 'group';
+        if (!e.hasAttribute('aria-label') && !e.hasAttribute('aria-labelledby')) add['aria-label'] = e === st ? 'Demo, scrolls' : 'Part of the demo, scrolls';
+        Object.assign(add, { tabindex: '0', 'data-roll': '' }); for (const k in add) if (e.getAttribute(k) !== add[k]) e.setAttribute(k, add[k]);
+      } else if (mine.has(e) && e !== e.ownerDocument.activeElement) { for (const k in mine.get(e)) e.removeAttribute(k); mine.delete(e); }
+    }
+  }
+  const wait = new Set(), soon = st => { if (!st || wait.has(st)) return; wait.add(st); setTimeout(() => { wait.delete(st); check(st); }, 300); };
+  const size = new ResizeObserver(es => es.forEach(x => soon(x.target)));
+  const words = new MutationObserver(ms => ms.forEach(m => soon((m.target.closest ? m.target : m.target.parentElement).closest('.stage'))));
+  const near = new IntersectionObserver(es => es.forEach(x => { if (!x.isIntersecting) return; near.unobserve(x.target); check(x.target); size.observe(x.target); words.observe(x.target, { childList: true, subtree: true, attributes: true, attributeFilter: ['hidden', 'data-state'] }); }), { rootMargin: '200px 0px' });
+  stages.forEach(st => near.observe(st));
+  return check;
+}
+window.kuiRolls = rollKeys([st]);
 })();
 </script>
 <script>
 (() => {
   const say = document.getElementById('k-say');
   document.querySelectorAll('[data-k-copy]').forEach(b => b.addEventListener('click', async () => {
-    const pre = b.closest('.k-code').querySelector('pre'); let ok = true;
+    const pre = b.closest('.k-code,.k-add').querySelector('pre'); let ok = true;
     try { await navigator.clipboard.writeText(pre.textContent); } catch (_) { ok = false; const r = document.createRange(); r.selectNodeContents(pre); const s = getSelection(); s.removeAllRanges(); s.addRange(r); }
     b.textContent = ok ? 'Copied' : 'Press Ctrl+C'; say.textContent = ok ? 'Copied' : 'The text is selected. Press Ctrl+C to copy it.';
     setTimeout(() => { b.textContent = 'Copy'; say.textContent = ''; }, 2000);
   }));
+})();
+(() => {
+  const pick = document.getElementById('k-pick'), show = v => document.querySelectorAll('[data-k-fw]').forEach(e => { e.hidden = e.dataset.kFw !== v; });
+  pick.hidden = false; let v = null; try { v = localStorage.getItem('kui-code'); } catch (_) {}
+  const old = [...pick.querySelectorAll('input')].find(i => i.value === v); if (old) old.checked = true;
+  show(pick.querySelector('input:checked').value);
+  pick.addEventListener('change', e => { show(e.target.value); try { localStorage.setItem('kui-code', e.target.value); } catch (_) {} });
 })();
 </script>
 </body>

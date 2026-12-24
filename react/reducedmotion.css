@@ -1,0 +1,29 @@
+/* Reduced motion, from kindofui: https://kindofui.vercel.app/patterns/reducedmotion
+   SPDX-License-Identifier: MIT-0 */
+.kui-reducedmotion { --display: "Bricolage Grotesque",system-ui,sans-serif; --mono: "JetBrains Mono",ui-monospace,monospace; position: relative; overflow-wrap: break-word; font: 15px/1.55 system-ui, sans-serif; color-scheme: light; color: #1f2430; grid-template-rows: 1fr auto auto auto; font-size: 12px; display: block; }
+/* fonts used (all on Google Fonts): Bricolage Grotesque, JetBrains Mono */
+.kui-reducedmotion, .kui-reducedmotion *, .kui-reducedmotion *::before, .kui-reducedmotion *::after { box-sizing: border-box; }
+.kui-reducedmotion .hero2 { position: relative; overflow: hidden; background: #eef1ff; display: grid; place-items: center; min-height: 150px; }
+.kui-reducedmotion .hero2 b { font: 700 20px var(--display); position: relative; }
+.kui-reducedmotion .bl1, .kui-reducedmotion .bl2 { position: absolute; width: 70px; height: 70px; border-radius: 50%; background: #c7d2fe; animation: kui-reducedmotion-float 3s ease-in-out infinite; }
+.kui-reducedmotion .bl1 { left: 18%; top: 16%; }
+.kui-reducedmotion .bl2 { right: 16%; bottom: 10%; background: #fbcfe8; animation-delay: -1.5s; }
+.kui-reducedmotion .tk2 { overflow: hidden; white-space: nowrap; background: #1f2430; color: #fff; padding: 6px 0; font: 11px var(--mono); }
+.kui-reducedmotion .tk2 span { display: inline-block; animation: kui-reducedmotion-mq 10s linear infinite; }
+.kui-reducedmotion.red .bl1, .kui-reducedmotion.red .bl2, .kui-reducedmotion.red .tk2 span { animation: none; }
+.kui-reducedmotion.red .tk2 { text-align: center; white-space: normal; padding-inline: 14px; }
+.kui-reducedmotion .tk2 i { font-style: normal; }
+.kui-reducedmotion.red .tk2 i { display: none; }
+@media (prefers-reduced-motion:reduce) {
+  .kui-reducedmotion .tk2 { text-align: center; white-space: normal; padding-inline: 14px; }
+  .kui-reducedmotion .tk2 i { display: none; }
+}
+@keyframes kui-reducedmotion-mq { to{transform:translateX(-50%)} }
+@keyframes kui-reducedmotion-float { 50%{transform:translate(20px,-18px) scale(1.15)} }
+.kui-reducedmotion .tk2 > span { display: inline-flex; min-width: 200%; }
+.kui-reducedmotion .half { flex: 1 0 50%; font-weight: 400; }
+.kui-reducedmotion.red .tk2 > span { display: inline; }
+@media (prefers-reduced-motion: reduce) {
+  .kui-reducedmotion .bl1, .kui-reducedmotion .bl2, .kui-reducedmotion .tk2 > span { animation: none; }
+  .kui-reducedmotion .tk2 > span { display: inline; }
+}

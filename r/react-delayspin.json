@@ -1,0 +1,25 @@
+{
+ "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+ "name": "react-delayspin",
+ "type": "registry:item",
+ "title": "Delayed spinner (no flash of loading) for React",
+ "description": "Fast requests show no loader at all. A spinner appears only if the wait passes a short delay. After it appears, it stays for a minimum time, so quick loads never flash.",
+ "categories": [
+  "interaction"
+ ],
+ "files": [
+  {
+   "path": "react/delayspin.tsx",
+   "type": "registry:file",
+   "target": "~/src/kindofui/react/delayspin.tsx",
+   "content": "// Delayed spinner (no flash of loading), from kindofui: https://kindofui.vercel.app/patterns/delayspin\n// SPDX-License-Identifier: MIT-0\n'use client';\nimport { useEffect, useRef, useState } from 'react';\nimport type { ComponentProps } from 'react';\nimport './delayspin.css';\n\n/** Says when to show a loader: only after the delay, and then for a minimum time. Use it with your own loader too. */\nexport function useDelayedLoading(loading: boolean, delay = 300, minTime = 500) {\n  const [show, setShow] = useState(false);\n  const since = useRef(0);\n\n  useEffect(() => {\n    if (loading === show) return;\n    const wait = loading ? delay : Math.max(0, minTime - (performance.now() - since.current));\n    const timer = setTimeout(() => { since.current = performance.now(); setShow(loading); }, wait);\n    return () => clearTimeout(timer);\n  }, [loading, show, delay, minTime]);\n\n  return show;\n}\n\nexport type DelayedSpinnerProps = ComponentProps<'div'> & {\n  loading: boolean;\n  /** Milliseconds before the spinner shows. A shorter wait shows no spinner at all. */\n  delay?: number;\n  /** Milliseconds that the spinner stays after it shows, so it never flashes. */\n  minTime?: number;\n  /** What a screen reader says when the spinner shows. */\n  label?: string;\n};\n\n/** Covers its content with a spinner when loading takes long. */\nexport function DelayedSpinner({ loading, delay, minTime, label = 'Loading', children, className = '', ...rest }: DelayedSpinnerProps) {\n  const show = useDelayedLoading(loading, delay, minTime);\n\n  return (\n    <div {...rest} className={`kui-delayspin ${className}`.trim()} aria-busy={show}>\n      {children}\n      {show && <div className=\"ov\"><span className=\"ring\" aria-hidden=\"true\" /></div>}\n      <span className=\"sr\" role=\"status\">{show ? label : ''}</span>\n    </div>\n  );\n}\n"
+  },
+  {
+   "path": "react/delayspin.css",
+   "type": "registry:file",
+   "target": "~/src/kindofui/react/delayspin.css",
+   "content": "/* Delayed spinner (no flash of loading), from kindofui: https://kindofui.vercel.app/patterns/delayspin\n   SPDX-License-Identifier: MIT-0 */\n.kui-delayspin { --display: \"Bricolage Grotesque\",system-ui,sans-serif; --body: \"Figtree\",system-ui,sans-serif; --mono: \"JetBrains Mono\",ui-monospace,monospace; position: relative; overflow-wrap: break-word; font: 15px/1.55 system-ui, sans-serif; color-scheme: light; color: #1f2430; font-size: 12px; }\n/* fonts used (all on Google Fonts): Bricolage Grotesque, Figtree, JetBrains Mono */\n.kui-delayspin, .kui-delayspin *, .kui-delayspin *::before, .kui-delayspin *::after { box-sizing: border-box; }\n.kui-delayspin button { font: inherit; cursor: pointer; }\n.kui-delayspin [hidden] { display: none !important; }\n.kui-delayspin .ov { position: absolute; inset: 0; display: grid; place-items: center; background: rgba(255,255,255,.88); }\n.kui-delayspin .ov[hidden] { display: none; }\n.kui-delayspin .ring { width: 18px; height: 18px; border: 2px solid #d3d7df; border-top-color: #3557e0; border-radius: 50%; animation: kui-delayspin-s2spin .8s linear infinite; }\n@media (prefers-reduced-motion:reduce) {\n  .kui-delayspin .ring { animation: none; }\n}\n@keyframes kui-delayspin-s2spin { to{transform:rotate(360deg)} }\n.kui-delayspin .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }\n"
+  }
+ ],
+ "docs": "React 19 and TypeScript. Import from ./kindofui/react/delayspin. Help: https://kindofui.vercel.app/patterns/delayspin"
+}

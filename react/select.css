@@ -1,0 +1,19 @@
+/* Select, from kindofui: https://kindofui.vercel.app/patterns/select
+   SPDX-License-Identifier: MIT-0 */
+.kui-select { --body: "Figtree",system-ui,sans-serif; position: relative; overflow-wrap: break-word; font: 15px/1.55 system-ui, sans-serif; color-scheme: light; color: #1d2730; font-size: 13px; display: grid; justify-items: start; }
+/* fonts used (all on Google Fonts): Figtree */
+.kui-select, .kui-select *, .kui-select *::before, .kui-select *::after { box-sizing: border-box; }
+.kui-select button { font: inherit; cursor: pointer; }
+.kui-select [hidden] { display: none !important; }
+.kui-select form { display: grid; justify-items: start; }
+.kui-select label { font-weight: 600; margin-bottom: 4px; }
+.kui-select select { width: 100%; height: 38px; border: 1px solid #75818c; border-radius: 6px; padding: 0 8px; background: #fff; color: #1d2730; font: 14px var(--body); text-overflow: ellipsis; }
+.kui-select select:disabled { background: #eef1f3; border-color: #c5ccd2; color: #5a6670; opacity: 1; }
+.kui-select .bad { border-color: #b3261e; box-shadow: inset 0 0 0 1px #b3261e; }
+.kui-select .m { margin: 3px 0 7px; min-height: 18px; font-size: 12px; line-height: 1.5em; color: #56616b; }
+.kui-select .m[role="alert"], .kui-select .bad+.m { color: #b3261e; font-weight: 600; }
+.kui-select button { min-height: 36px; padding: 5px 14px; border: 1px solid #75818c; border-radius: 6px; background: #fff; color: #1d2730; font: 600 13px/1.53847em var(--body); }
+@media (hover:hover) {
+  .kui-select button:hover { background: #eef1f3; }
+  .kui-select select:enabled:hover { border-color: #1d2730; }
+}

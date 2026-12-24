@@ -1,0 +1,25 @@
+{
+ "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+ "name": "react-fullscreen",
+ "type": "registry:item",
+ "title": "Full-screen sections (scroll snap) for React",
+ "description": "Each section fills the screen. When you scroll, the view snaps from one section to the next, like slides.",
+ "categories": [
+  "layouts"
+ ],
+ "files": [
+  {
+   "path": "react/fullscreen.tsx",
+   "type": "registry:file",
+   "target": "~/src/kindofui/react/fullscreen.tsx",
+   "content": "// Full-screen sections (scroll snap), from kindofui: https://kindofui.vercel.app/patterns/fullscreen\n// SPDX-License-Identifier: MIT-0\n'use client';\nimport { Children, useEffect, useRef, useState } from 'react';\nimport type { ComponentProps } from 'react';\nimport './fullscreen.css';\n\nexport type SnapSectionsProps = ComponentProps<'div'> & {\n  label?: string;\n  /** The name of each dot. The number starts at 1. */\n  dotLabel?: (number: number) => string;\n};\n\n/** Sections that fill the box and stop one by one. The box is 290 pixels high: use style={{ height: '100dvh' }} for a full page. */\nexport function SnapSections({ label = 'Sections', dotLabel = n => `Section ${n}`, className = '', children, ...rest }: SnapSectionsProps) {\n  const [now, setNow] = useState(0);\n  const box = useRef<HTMLDivElement>(null);\n  const look = () => { const el = box.current; if (el?.clientHeight) setNow(Math.round(el.scrollTop / el.clientHeight)); };\n  // The browser can bring the box back at the place where it was.\n  useEffect(look, []);\n\n  const go = (i: number) => {\n    const el = box.current, still = matchMedia('(prefers-reduced-motion: reduce)').matches;\n    el?.scrollTo({ top: i * el.clientHeight, behavior: still ? 'auto' : 'smooth' });\n  };\n\n  return (\n    <div {...rest} className={`kui-fullscreen ${className}`.trim()}>\n      <div ref={box} className=\"scr\" tabIndex={0} role=\"region\" aria-label={label} onScroll={look}>{children}</div>\n      <div className=\"dots\">\n        {Children.toArray(children).map((_, i) => <button key={i} type=\"button\" className={i === now ? 'on' : undefined} aria-label={dotLabel(i + 1)} aria-current={i === now || undefined} onClick={() => go(i)} />)}\n      </div>\n    </div>\n  );\n}\n\nexport type SnapSectionProps = ComponentProps<'div'> & { background?: string };\n\nexport function SnapSection({ background, style, ...rest }: SnapSectionProps) {\n  return <div {...rest} style={{ background, ...style }} />;\n}\n"
+  },
+  {
+   "path": "react/fullscreen.css",
+   "type": "registry:file",
+   "target": "~/src/kindofui/react/fullscreen.css",
+   "content": "/* Full-screen sections (scroll snap), from kindofui: https://kindofui.vercel.app/patterns/fullscreen\n   SPDX-License-Identifier: MIT-0 */\n.kui-fullscreen { --display: \"Bricolage Grotesque\",system-ui,sans-serif; --accent: #3557e0; position: relative; overflow-wrap: break-word; font: 15px/1.55 system-ui, sans-serif; color-scheme: light; color: #fff; height: 290px; overflow: hidden; }\n/* fonts used (all on Google Fonts): Bricolage Grotesque */\n.kui-fullscreen, .kui-fullscreen *, .kui-fullscreen *::before, .kui-fullscreen *::after { box-sizing: border-box; }\n.kui-fullscreen button { font: inherit; cursor: pointer; }\n.kui-fullscreen .scr { position: absolute; inset: 0; overflow-y: auto; scroll-snap-type: y mandatory; scrollbar-width: none; }\n.kui-fullscreen .scr::-webkit-scrollbar { display: none; }\n.kui-fullscreen .scr > div { height: 100%; scroll-snap-align: start; display: grid; place-content: center; justify-items: center; gap: 4px; text-align: center; }\n.kui-fullscreen .scr b { font: 800 34px var(--display); }\n.kui-fullscreen .scr span { font-size: 13px; opacity: .85; }\n.kui-fullscreen .dots { position: absolute; right: 12px; top: 50%; transform: translateY(-50%); display: grid; gap: 18px; }\n.kui-fullscreen .dots button { width: 8px; height: 8px; border-radius: 4px; border: 0; padding: 0; background: rgba(255,255,255,.45); transition: height .2s; }\n.kui-fullscreen .dots button.on { background: #fff; height: 20px; }\n.kui-fullscreen .scr:focus-visible { outline: 2px solid #fff; outline-offset: -4px; }\n.kui-fullscreen .dots button:focus-visible { outline: 2px solid #fff; outline-offset: 3px; }\n@media (prefers-reduced-motion: reduce) {\n  .kui-fullscreen .dots button { transition: none; }\n}\n"
+  }
+ ],
+ "docs": "React 19 and TypeScript. Import from ./kindofui/react/fullscreen. Help: https://kindofui.vercel.app/patterns/fullscreen"
+}

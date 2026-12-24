@@ -1,0 +1,13 @@
+/* Timeline, from kindofui: https://kindofui.vercel.app/patterns/timeline
+   SPDX-License-Identifier: MIT-0 */
+.kui-timeline, .kui-timeline *, .kui-timeline *::before, .kui-timeline *::after { box-sizing: border-box; }
+.kui-timeline { position: relative; font: 15px/1.55 system-ui, sans-serif; color-scheme: light; overflow-wrap: anywhere; color: #1f2430; font-size: 12px; }
+.kui-timeline ol { list-style: none; margin: 0; padding: 0; display: grid; gap: 14px; position: relative; }
+.kui-timeline ol::before { content: ""; position: absolute; left: 7px; top: 6px; bottom: 6px; width: 2px; background: #e3e6ec; }
+.kui-timeline li { position: relative; padding-left: 28px; display: grid; gap: 1px; color: #6b7280; }
+.kui-timeline li::before { content: ""; position: absolute; left: 0; top: 2px; width: 16px; height: 16px; border-radius: 50%; background: #fff; border: 2px solid #d0d5de; box-sizing: border-box; }
+.kui-timeline li.done, .kui-timeline li.cur { color: #1f2430; }
+.kui-timeline li.done::before { background: #16a34a; border-color: #16a34a; }
+.kui-timeline li.cur::before { border-color: #3557e0; box-shadow: 0 0 0 4px rgba(53,87,224,.2); }
+.kui-timeline li span { font-size: 11px; color: #6e6e6e; }
+.kui-timeline .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }

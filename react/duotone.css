@@ -1,0 +1,12 @@
+/* Duotone, from kindofui: https://kindofui.vercel.app/patterns/duotone
+   SPDX-License-Identifier: MIT-0 */
+.kui-duotone { --display: "Bricolage Grotesque",system-ui,sans-serif; --mono: "JetBrains Mono",ui-monospace,monospace; position: relative; overflow-wrap: break-word; font: 15px/1.55 system-ui, sans-serif; color-scheme: light; isolation: isolate; color: #fff; display: grid; align-content: end; padding: 18px; min-height: 290px; overflow: hidden; }
+/* fonts used (all on Google Fonts): Bricolage Grotesque, JetBrains Mono */
+.kui-duotone, .kui-duotone *, .kui-duotone *::before, .kui-duotone *::after { box-sizing: border-box; }
+.kui-duotone .ph { position: absolute; inset: 0; filter: grayscale(1) contrast(1.2); }
+.kui-duotone .o1 { position: absolute; inset: 0; background: #2b0a6b; mix-blend-mode: lighten; }
+.kui-duotone .o2 { position: absolute; inset: 0; background: #ff4f8b; mix-blend-mode: multiply; }
+.kui-duotone .tx { position: relative; z-index: 1; }
+.kui-duotone small { font: 700 10px var(--mono); letter-spacing: .2em; }
+.kui-duotone .ti { margin: 4px 0 0; font: 800 30px/1 var(--display); }
+.kui-duotone .ph > * { display: block; width: 100%; height: 100%; object-fit: cover; }

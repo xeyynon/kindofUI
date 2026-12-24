@@ -1,0 +1,638 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script>try{var kt=localStorage.getItem("kui-theme");if(kt==="light"||kt==="dark")document.documentElement.setAttribute("data-theme",kt)}catch(e){}</script>
+<script>window.va=window.va||function(){(window.vaq=window.vaq||[]).push(arguments)};</script>
+<script defer src="/_vercel/insights/script.js"></script>
+<script>addEventListener("load",function(){try{navigator.serviceWorker.register("/sw.js").catch(function(){})}catch(e){}})</script>
+<title>Checkbox: live demo, when to use it and code | kindofui</title>
+<meta name="description" content="A box that people tick to say yes. In a group, people can tick any number of boxes. The top box ticks the whole group.">
+<link rel="canonical" href="https://kindofui.vercel.app/patterns/checkbox">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="kindofui">
+<meta property="og:title" content="Checkbox: live demo, when to use it and code | kindofui">
+<meta property="og:description" content="A box that people tick to say yes. In a group, people can tick any number of boxes. The top box ticks the whole group.">
+<meta property="og:url" content="https://kindofui.vercel.app/patterns/checkbox">
+<meta property="og:image" content="https://kindofui.vercel.app/docs/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" type="image/png" href="/patterns/icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&amp;family=Figtree:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@400;600&amp;display=swap">
+<style>
+:root{--k-bg:#eceff3;--k-surface:#fff;--k-fg:#151821;--k-muted:#596273;--k-line:#d5dae2;--k-field:#6f7888;--k-accent:#3557e0}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--k-bg:#0e1015;--k-surface:#171a21;--k-fg:#e7e9ee;--k-muted:#9aa3b2;--k-line:#2a2f3a;--k-field:#68717f;--k-accent:#8aa2ff;color-scheme:dark}}
+:root[data-theme="dark"]{--k-bg:#0e1015;--k-surface:#171a21;--k-fg:#e7e9ee;--k-muted:#9aa3b2;--k-line:#2a2f3a;--k-field:#68717f;--k-accent:#8aa2ff;color-scheme:dark}
+body{margin:0;background:var(--k-bg);color:var(--k-fg);font:400 16px/1.6 Figtree,system-ui,sans-serif}
+.k-page{max-width:760px;margin:0 auto;padding:0 max(16px,env(safe-area-inset-right,0px)) 64px max(16px,env(safe-area-inset-left,0px))}
+.k-page.k-wide{max-width:1240px}
+.k-top{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:4px 20px;min-height:68px;border-bottom:1px solid var(--k-line);margin-bottom:32px}
+.k-brand{font:700 25px/1.2 "Bricolage Grotesque",system-ui,sans-serif;color:var(--k-fg);text-decoration:none}
+.k-top nav{display:flex;gap:20px}
+.k-top a,.k-links a{display:inline-flex;align-items:center;min-height:44px}
+.k-page a{color:var(--k-fg);text-underline-offset:3px}
+.k-top nav a{font-size:14px;font-weight:500;text-decoration:none}
+.k-page a:hover{text-decoration:underline}
+.k-page a:focus-visible,.k-btn:focus-visible,.k-code pre:focus-visible,.k-add pre:focus-visible{outline:2px solid var(--k-accent);outline-offset:2px}
+.k-sec{margin:0 0 4px;font-size:14px;color:var(--k-muted)}
+.k-page h1{margin:0 0 12px;font:700 39px/1.12 "Bricolage Grotesque",system-ui,sans-serif;letter-spacing:-.02em;overflow-wrap:anywhere}
+.k-page h2.k-h{margin:40px 0 12px;font:700 25px/1.15 "Bricolage Grotesque",system-ui,sans-serif;letter-spacing:-.01em}
+.k-lead{margin:0 0 24px;font-size:20px;line-height:1.5}
+.k-demo{border:1px solid var(--k-line);border-radius:14px;overflow:hidden;background:var(--k-surface)}
+.k-facts{margin:24px 0 0}
+.k-facts div{padding:12px 0;border-bottom:1px solid var(--k-line)}
+.k-facts dt{font-weight:600}
+.k-facts dd{margin:0;color:var(--k-muted);overflow-wrap:anywhere}
+.k-facts ul{margin:0;padding:0 0 0 20px}
+.k-facts li{margin:2px 0}
+.k-sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.k-code,.k-add{margin:0 0 20px}
+.k-ch{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:8px}
+.k-ch h3{margin:0;font:600 16px/1.4 Figtree,system-ui,sans-serif}
+.k-code pre,.k-add pre{margin:0;max-height:360px;overflow:auto;padding:14px;border:1px solid var(--k-line);border-radius:10px;background:var(--k-surface);color:var(--k-fg);font:13px/1.55 "JetBrains Mono",ui-monospace,monospace;tab-size:2}
+.k-code pre.k-wrap{white-space:pre-wrap;overflow-wrap:anywhere}
+.k-more summary{display:list-item;padding:10px 0;font-weight:600;cursor:pointer}
+.k-more p{margin:0 0 12px;color:var(--k-muted)}
+.k-btn{min-height:36px;padding:0 12px;border:1px solid var(--k-line);border-radius:10px;background:var(--k-surface);color:var(--k-fg);font:500 14px/1.2 Figtree,system-ui,sans-serif;cursor:pointer}
+.k-btn:hover{border-color:var(--k-field)}
+.k-pick{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin:0 0 20px;padding:0;border:0;min-width:0}
+.k-pick[hidden],[data-k-fw][hidden]{display:none}
+.k-pick legend{float:left;margin-right:4px;padding:0;color:var(--k-muted)}
+.k-pick label{position:relative}
+.k-pick input{position:absolute;opacity:0;width:1px;height:1px}
+.k-pick span{display:inline-flex;align-items:center;min-height:36px;padding:0 14px;border:1px solid var(--k-line);border-radius:10px;background:var(--k-surface);font:500 14px/1.2 Figtree,system-ui,sans-serif;cursor:pointer}
+.k-pick input:checked+span{background:var(--k-fg);border-color:var(--k-fg);color:var(--k-bg)}
+.k-pick input:focus-visible+span{outline:2px solid var(--k-accent);outline-offset:2px}
+[data-k-fw]>p{margin:0 0 20px}
+[data-k-fw]>p code{font:14px/1.5 "JetBrains Mono",ui-monospace,monospace;overflow-wrap:anywhere}
+.k-shot{margin:6px 0 4px}
+.k-shot>a{display:block;width:fit-content;max-width:100%}
+.k-shot>a[hidden]{display:none}
+.k-shot img{display:block;max-width:100%;height:auto;border:1px solid var(--k-line);border-radius:8px;box-sizing:border-box}
+.k-shot figcaption{margin-top:10px}
+.k-shot figcaption p{margin:0 0 4px}
+.k-shot .k-small{font-size:14px}
+.k-shot b{font-weight:600;color:var(--k-fg)}
+.k-links{list-style:none;margin:0;padding:0}
+.k-links li{border-bottom:1px solid var(--k-line);padding:4px 0 10px}
+.k-links span{display:block;font-size:14px;color:var(--k-muted)}
+.k-wide .k-links{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,340px),1fr));gap:0 32px}
+.k-keys dl{margin:0}
+.k-keys dl>div{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2fr);gap:0 20px;padding:8px 0;border-bottom:1px solid var(--k-line)}
+.k-keys dd{margin:0;color:var(--k-muted)}
+.k-keys h3{margin:20px 0 4px;font:600 16px/1.4 Figtree,system-ui,sans-serif}
+.k-keys kbd{display:inline-block;padding:0 7px;border:1px solid var(--k-line);border-radius:6px;background:var(--k-surface);font:500 14px/1.6 Figtree,system-ui,sans-serif;white-space:nowrap}
+.k-keys p{margin:12px 0 0;font-size:14px;color:var(--k-muted)}
+.k-foot{margin-top:48px;font-size:14px;color:var(--k-muted)}
+@media (max-width:640px){.k-page h1{font-size:31px}.k-lead{font-size:16px}}
+@media (max-width:430px){.k-keys dl>div{grid-template-columns:minmax(0,1fr)}}
+@media (pointer:coarse){.k-btn,.k-pick span{min-height:44px}}
+@media (forced-colors:active){.k-pick input:checked+span{forced-color-adjust:none;background:Highlight;color:HighlightText}}
+@media (prefers-reduced-motion:reduce){.k-demo *,.k-demo *::before,.k-demo *::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}}
+</style>
+<style>
+:root { --body: "Figtree",system-ui,sans-serif; }
+/* fonts used (all on Google Fonts): Figtree */
+/* the tag styles of your page do not change this demo */
+.s-chk :where(button, input, label, fieldset, legend, form, p, em, small) { all: revert; }
+/* base styles the site gives every demo (scoped to this demo) */
+.s-chk, .s-chk *, .s-chk *::before, .s-chk *::after { box-sizing: border-box; }
+.s-chk { position: relative; height: 290px; border-bottom: 1px solid transparent; overflow: hidden auto; overflow-wrap: break-word; font: 15px/1.55 system-ui, sans-serif; color: #1f2430; color-scheme: light; }
+.s-chk button { font: inherit; cursor: pointer; }
+.s-chk { background: #fff; color: #1f2430; padding: 14px 18px; font-size: 13px; }
+.s-chk form { display: grid; gap: 10px; }
+.s-chk fieldset { border: 0; margin: 0; padding: 0; min-width: 0; display: grid; }
+.s-chk legend { padding: 0; font-weight: 700; font-size: 15px; }
+.s-chk p { margin: 1px 0 5px; font-size: 12px; line-height: 1.5em; }
+.s-chk .h { color: #5b6475; }
+.s-chk .er { color: #b3261e; font-weight: 600; }
+.s-chk .er:empty,.s-chk .bad .h { display: none; }
+.s-chk label { display: flex; align-items: flex-start; gap: 9px; padding: 4px 0 4px 24px; line-height: 1.38462em; cursor: pointer; }
+.s-chk .all { padding-left: 0; border-bottom: 1px solid #e3e6ec; font-weight: 600; }
+.s-chk input { width: 16px; height: 16px; margin: 1px 0 0; flex: none; accent-color: #1d4ed8; cursor: inherit; }
+.s-chk label span { flex: 1; min-width: 0; }
+.s-chk em { font-style: normal; color: #5b6475; font-variant-numeric: tabular-nums; }
+.s-chk small { display: block; font-size: 12px; line-height: 1.33334em; }
+.s-chk label:has(:disabled) { color: #5b6475; cursor: default; }
+.s-chk .ft { display: flex; align-items: center; gap: 12px; }
+.s-chk button { flex: none; height: 34px; padding: 0 14px; border: 0; border-radius: 7px; background: #1d4ed8; color: #fff; font: 600 13px var(--body); }
+.s-chk .st { color: #475063; font-size: 12px; line-height: 1.33334em; }
+@media (hover:hover) {
+  .s-chk button:hover { background: #1e40af; }
+  .s-chk label:hover input:enabled { outline: 1px solid #1d4ed8; outline-offset: 1px; }
+}
+
+</style>
+<style>
+/* One form for every "Try both versions" part. All names start with kp-, so the code of a demo cannot clash with them. */
+.kp-task{margin:0 0 4px;font-weight:500}
+.kp-note{margin:0 0 16px;color:var(--k-muted)}
+.kp-bar{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:12px}
+.kp-bar .kp-again{margin-left:auto}
+.kp-bar [aria-pressed="true"]{border-color:var(--k-fg);background:var(--k-fg);color:var(--k-bg)}
+.kp-st{box-sizing:border-box;max-width:420px;min-height:300px;margin:0 auto;padding:16px;border:1px solid var(--k-line);border-radius:14px;background:var(--k-surface);font-size:15px;line-height:1.5;overflow-wrap:anywhere}
+.kp-st *,.kp-st *::before{box-sizing:border-box}
+.kp-st h3,.kp-st h4,.kp-st p,.kp-st ul{margin:0;padding:0;list-style:none}
+.kp-st h3{font:600 17px/1.4 Figtree,system-ui,sans-serif}
+.kp-st button,.kp-st input,.kp-st textarea{font:inherit;color:inherit}
+.kp-st button{min-height:44px;cursor:pointer}
+.kp-st input,.kp-st textarea{border:1px solid var(--k-field);border-radius:8px;background:var(--k-surface);padding:9px 12px;font-size:16px}
+.kp-st label{display:block;margin-bottom:6px;font-weight:500}
+.kp-st .kp-sub{color:var(--k-muted);font-size:14px}
+.kp-st .kp-go{padding:0 18px;border:0;border-radius:8px;background:var(--k-fg);color:var(--k-surface);font-weight:600}
+.kp-st [role="alert"],.kp-st [role="status"]{min-height:24px;margin-top:12px}
+.kp-st:focus-visible,.kp-st :focus-visible,.kp-why:focus-visible{outline:2px solid var(--k-accent);outline-offset:2px}
+.kp-res{display:grid;grid-template-columns:1fr 1fr;gap:0 24px;margin:16px 0 0}
+.kp-res div{padding:12px 0;border-top:1px solid var(--k-line)}
+.kp-res dt{font-size:14px;color:var(--k-muted)}
+.kp-res dd{margin:0}
+.kp-res b{display:block;font:700 31px/1.2 "Bricolage Grotesque",system-ui,sans-serif;font-variant-numeric:tabular-nums}
+.kp-say{min-height:26px;margin:4px 0 12px}
+.kp-acts{display:flex;flex-wrap:wrap;gap:8px}
+.kp-why{margin-top:16px}
+.kp-why .k-facts{margin:0}
+.k-page .kp-acts [hidden],.k-page .kp-why[hidden]{display:none}
+@media (pointer:coarse){.kp-bar .k-btn,.kp-acts .k-btn{min-height:44px}}
+.kp-line{display:flex;justify-content:space-between;gap:12px;margin:8px 0 12px!important;padding-bottom:14px!important;border-bottom:1px solid var(--k-line)}
+.kp-st .kp-tick{display:flex;align-items:center;gap:12px;min-height:44px;margin:0;font-weight:400}
+.kp-tick input{flex:none;width:20px;height:20px;margin:0;accent-color:var(--k-accent)}
+.kp-st .kp-go{width:100%;margin-top:14px}
+</style>
+<style>
+/* ---------- Break it: the bar under the open demo, in the look of the State menu (src/js/30-break-it.js) ---------- */
+.brk{display:flex;flex-wrap:wrap;gap:6px 16px;align-items:center;padding:10px 20px;border-bottom:1px solid var(--k-line,var(--line,#d5dae2));background:var(--k-surface,var(--surface,#fff));color:var(--k-muted,var(--muted,#596273));font:400 14px/1.5 system-ui,sans-serif;font-family:var(--body,Figtree,system-ui,sans-serif)}
+.brk .state-menu{flex:1 1 420px;padding:0;border:0;background:none}
+.brk-bar,.brk-set{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+.brk-set[hidden],.brk-set [hidden],.brk-in .state-menu,.brk-two:not(.brk-in) .brk-say{display:none}
+.brk button{min-height:36px;padding:0 12px;border:1px solid var(--k-field,var(--field-line,#6f7888));border-radius:8px;background:var(--k-surface,var(--surface,#fff));color:var(--k-fg,var(--fg,#151821));font:inherit;font-weight:500;cursor:pointer}
+.brk button[aria-pressed="true"]{border-color:var(--k-fg,var(--fg,#151821));background:var(--k-fg,var(--fg,#151821));color:var(--k-surface,var(--surface,#fff))}
+.brk .brk-reset{padding:0 4px;border-color:transparent;text-decoration:underline;text-underline-offset:3px}
+.brk .brk-reset[aria-disabled="true"]{color:var(--k-muted,var(--muted,#596273));text-decoration:none;cursor:default}
+.brk button:focus-visible{outline:2px solid var(--k-accent,var(--accent,#3557e0));outline-offset:2px}
+.brk-say{flex:1 1 300px;min-width:0;margin:0;font:inherit;overflow-wrap:anywhere}
+.brk-in .brk-bar{flex:1 1 100%}
+.brk-in .brk-say{min-height:42px;color:var(--k-fg,var(--fg,#151821))}
+.brk-away{display:none!important}
+.brk-box{position:relative;border-bottom:1px solid var(--k-line,var(--line,#d5dae2))}
+.brk-frame{position:absolute;top:0;left:0;display:block;width:100%;height:290px;margin:0 auto;border:0;visibility:hidden;background:#fff;color-scheme:light}
+.brk-frame.brk-on{position:static;visibility:visible}
+.brk-frame.brk-off{pointer-events:none}
+@media (pointer:coarse){.brk button{min-height:44px}}
+@media (forced-colors:active){.brk button[aria-pressed="true"]{forced-color-adjust:none;background:Highlight;color:HighlightText}}
+/* ---------- The focus ring of a demo that scrolls can be seen: inside the frame, or around a row in it (src/js/31-scroll-keys.js) ---------- */
+[data-roll]:focus-visible{outline:2px solid var(--ring,#3557e0);outline-offset:2px}
+.stage[data-roll]:focus-visible{outline-offset:-3px}
+</style>
+</head>
+<body>
+<div class="k-page">
+<header class="k-top"><a class="k-brand" href="/">kindofui</a><nav aria-label="Site"><a href="/patterns/">All patterns</a><a href="/guides/">Guides</a><a href="https://github.com/xeyynon/kindofUI">GitHub</a></nav></header>
+<main>
+<p class="k-sec">Components and UX patterns</p>
+<h1>Checkbox</h1>
+<p class="k-lead">A box that people tick to say yes. In a group, people can tick any number of boxes. The top box ticks the whole group. It shows a line when people tick only some of the boxes. Nothing changes until people send the form.</p>
+<div class="k-demo" role="group" aria-label="Live demo: Checkbox">
+<div class="stage s-chk">
+    <form novalidate="">
+      <fieldset aria-describedby="ck-h ck-e"><legend>Download your data</legend>
+        <p class="h" id="ck-h">Select everything that you want in the file.</p><p class="er" id="ck-e" role="alert"></p>
+        <label class="all"><input type="checkbox" id="ck-all"><span>Everything</span></label>
+        <label><input type="checkbox" checked="" value="42"><span>Messages</span><em>42 MB</em></label>
+        <label><input type="checkbox" value="1840"><span>Photos and videos</span><em>1.8 GB</em></label>
+        <label><input type="checkbox" value="6"><span>Posts, comments and reactions that you shared in groups</span><em>6 MB</em></label>
+        <label><input type="checkbox" disabled=""><span>Call history<small>Not available. We delete it after 30 days.</small></span></label>
+      </fieldset>
+      <div class="ft"><button>Request file</button><span class="st" role="status"></span></div>
+    </form>
+  </div>
+
+</div>
+<section class="kp" data-pair aria-labelledby="k-try">
+<h2 class="k-h" id="k-try">Try both versions</h2>
+<p class="kp-task">Order the book. You want no emails, letters or calls.</p>
+<p class="kp-note">Do the task in version A and in version B. The page counts the things that you agree to but do not want.</p>
+<div id="kp-box"></div>
+</section>
+<dl class="k-facts">
+<div><dt>Also called</dt><dd>tick box.</dd></div>
+<div><dt>Good for</dt><dd>Lists where people can choose none, one or many items, and one yes or no in a form.</dd></div>
+<div><dt>Watch out</dt><dd>Boxes ticked in advance for consent, and changes that act at once, where a switch is better.</dd></div>
+<div><dt>Use something else when</dt><dd><ul><li>The change acts at once, with no Save button: <a href="/patterns/switch">Switch</a></li><li>People must choose exactly one: <a href="/patterns/radio">Radio buttons</a></li></ul></dd></div>
+<div><dt>Compared side by side</dt><dd><a href="/guides/checkboxes-or-filter-chips">Checkboxes or filter chips?</a>, <a href="/guides/checkboxes-or-a-tag-input">Checkboxes or a tag input?</a></dd></div>
+<div><dt>Make it work for everyone</dt><dd><ul><li>Put the group in a fieldset, and make the question its legend. WCAG 2.2, Info and Relationships (1.3.1). The demo does this.</li><li>Let people press the words too, not only the small box. The demo does this.</li></ul></dd></div>
+<div><dt>Based on</dt><dd>WAI-ARIA checkbox pattern, two-state and three-state; GOV.UK Design System on checkboxes.</dd></div>
+<div><dt>Source</dt><dd>Platform guide, <a href="https://learn.microsoft.com/en-us/windows/apps/design/controls/checkbox#:~:text=use%20a%20check%20box%20as%20an%20on%2Foff%20control%20or%20to%20perform%20a%20command%3B%20instead%2C%20use%20a%20toggle%20switch">Microsoft, Check boxes</a>: “Don't use a check box as an on/off control or to perform a command; instead, use a toggle switch.” It backs this warning: “changes that act at once, where a switch is better”. Quote found on 24 Dec 2026.</dd></div>
+<div><dt>Browser support</dt><dd>accent-color is not in every major browser yet (web-features). Keep a fallback.</dd></div>
+</dl>
+<section class="k-keys" aria-labelledby="k-keys">
+<h2 class="k-h" id="k-keys">Keys, tested</h2>
+<dl>
+<div><dt><kbd>Space</kbd></dt><dd>Ticks the box. The same key clears it.</dd></div>
+<div><dt><kbd>Space</kbd> on the top box</dt><dd>Ticks all the boxes. The same key clears them all. (our rule)</dd></div>
+</dl>
+<p>Real key presses in Chromium 158 on Windows, 25 December 2026. Not tested: other browsers and screen readers. W3C guide: <a href="https://www.w3.org/WAI/ARIA/apg/patterns/checkbox/">Checkbox</a>.</p>
+</section>
+<h2 class="k-h">Prompt for an AI assistant</h2>
+<div class="k-code"><div class="k-ch"><h3>Prompt</h3><button type="button" class="k-btn" data-k-copy aria-label="Copy Prompt">Copy</button></div><pre tabindex="0" role="region" aria-label="Prompt" class="k-wrap"><code>Build this UI pattern for my app: Checkbox.
+
+What it is: A box that people tick to say yes. In a group, people can tick any number of boxes. The top box ticks the whole group. It shows a line when people tick only some of the boxes. Nothing changes until people send the form.
+Also called: tick box
+Good for: Lists where people can choose none, one or many items, and one yes or no in a form.
+Watch out: Boxes ticked in advance for consent, and changes that act at once, where a switch is better.
+Use something else when:
+- The change acts at once, with no Save button: Switch
+- People must choose exactly one: Radio buttons
+Make it work for everyone:
+- Put the group in a fieldset, and make the question its legend. WCAG 2.2, Info and Relationships (1.3.1). The demo does this.
+- Let people press the words too, not only the small box. The demo does this.
+Based on: WAI-ARIA checkbox pattern, two-state and three-state; GOV.UK Design System on checkboxes
+Source: Platform guide, Microsoft, &quot;Check boxes&quot;: &quot;Don't use a check box as an on/off control or to perform a command; instead, use a toggle switch.&quot; It backs this warning: &quot;changes that act at once, where a switch is better&quot;. https://learn.microsoft.com/en-us/windows/apps/design/controls/checkbox (quote found on 24 Dec 2026)
+Browser support: accent-color is not in every major browser yet (web-features). Keep a fallback.
+
+Requirements:
+1. Match my existing stack, components and design tokens. If I have none, use semantic HTML, CSS and a little vanilla JavaScript.
+2. Every control must work with the keyboard and show a visible focus ring.
+3. Keep text contrast at WCAG AA or better (4.5:1 for body text, 3:1 for large text and icons).
+4. Respect prefers-reduced-motion. Keep any motion calm and short.
+5. Make it work from 320px wide to large desktops, with no sideways scroll.
+6. Use realistic content instead of lorem ipsum. Do not add features that I did not ask for.
+7. Target browsers: use web features that are Baseline Widely available. If you use newer ones (see Browser support), add a fallback.
+
+Use the kindofui reference code below for the look and behaviour. Adapt it to my project. Do not paste it as is.
+
+Must do with the keyboard:
+- Space: Ticks the box. The same key clears it.
+- Space on the top box: Ticks all the boxes. The same key clears them all. (our rule)
+Real key presses in Chromium 158 on Windows, 25 December 2026. Not tested: other browsers and screen readers.</code></pre></div>
+<h2 class="k-h">Code</h2>
+<fieldset class="k-pick" id="k-pick" hidden><legend>Code for</legend><label><input type="radio" name="k-fw" value="HTML" checked><span>HTML</span></label><label><input type="radio" name="k-fw" value="React"><span>React</span></label><label><input type="radio" name="k-fw" value="Vue"><span>Vue</span></label></fieldset>
+<div data-k-fw="HTML">
+<div class="k-code"><div class="k-ch"><h3>HTML</h3><button type="button" class="k-btn" data-k-copy aria-label="Copy HTML">Copy</button></div><pre tabindex="0" role="region" aria-label="HTML"><code>&lt;div class=&quot;stage s-chk&quot;&gt;
+    &lt;form novalidate=&quot;&quot;&gt;
+      &lt;fieldset aria-describedby=&quot;ck-h ck-e&quot;&gt;&lt;legend&gt;Download your data&lt;/legend&gt;
+        &lt;p class=&quot;h&quot; id=&quot;ck-h&quot;&gt;Select everything that you want in the file.&lt;/p&gt;&lt;p class=&quot;er&quot; id=&quot;ck-e&quot; role=&quot;alert&quot;&gt;&lt;/p&gt;
+        &lt;label class=&quot;all&quot;&gt;&lt;input type=&quot;checkbox&quot; id=&quot;ck-all&quot;&gt;&lt;span&gt;Everything&lt;/span&gt;&lt;/label&gt;
+        &lt;label&gt;&lt;input type=&quot;checkbox&quot; checked=&quot;&quot; value=&quot;42&quot;&gt;&lt;span&gt;Messages&lt;/span&gt;&lt;em&gt;42 MB&lt;/em&gt;&lt;/label&gt;
+        &lt;label&gt;&lt;input type=&quot;checkbox&quot; value=&quot;1840&quot;&gt;&lt;span&gt;Photos and videos&lt;/span&gt;&lt;em&gt;1.8 GB&lt;/em&gt;&lt;/label&gt;
+        &lt;label&gt;&lt;input type=&quot;checkbox&quot; value=&quot;6&quot;&gt;&lt;span&gt;Posts, comments and reactions that you shared in groups&lt;/span&gt;&lt;em&gt;6 MB&lt;/em&gt;&lt;/label&gt;
+        &lt;label&gt;&lt;input type=&quot;checkbox&quot; disabled=&quot;&quot;&gt;&lt;span&gt;Call history&lt;small&gt;Not available. We delete it after 30 days.&lt;/small&gt;&lt;/span&gt;&lt;/label&gt;
+      &lt;/fieldset&gt;
+      &lt;div class=&quot;ft&quot;&gt;&lt;button&gt;Request file&lt;/button&gt;&lt;span class=&quot;st&quot; role=&quot;status&quot;&gt;&lt;/span&gt;&lt;/div&gt;
+    &lt;/form&gt;
+  &lt;/div&gt;</code></pre></div>
+<div class="k-code"><div class="k-ch"><h3>CSS</h3><button type="button" class="k-btn" data-k-copy aria-label="Copy CSS">Copy</button></div><pre tabindex="0" role="region" aria-label="CSS"><code>:root { --body: &quot;Figtree&quot;,system-ui,sans-serif; }
+/* fonts used (all on Google Fonts): Figtree */
+/* the tag styles of your page do not change this demo */
+.s-chk :where(button, input, label, fieldset, legend, form, p, em, small) { all: revert; }
+/* base styles the site gives every demo (scoped to this demo) */
+.s-chk, .s-chk *, .s-chk *::before, .s-chk *::after { box-sizing: border-box; }
+.s-chk { position: relative; height: 290px; border-bottom: 1px solid transparent; overflow: hidden auto; overflow-wrap: break-word; font: 15px/1.55 system-ui, sans-serif; color: #1f2430; color-scheme: light; }
+.s-chk button { font: inherit; cursor: pointer; }
+.s-chk { background: #fff; color: #1f2430; padding: 14px 18px; font-size: 13px; }
+.s-chk form { display: grid; gap: 10px; }
+.s-chk fieldset { border: 0; margin: 0; padding: 0; min-width: 0; display: grid; }
+.s-chk legend { padding: 0; font-weight: 700; font-size: 15px; }
+.s-chk p { margin: 1px 0 5px; font-size: 12px; line-height: 1.5em; }
+.s-chk .h { color: #5b6475; }
+.s-chk .er { color: #b3261e; font-weight: 600; }
+.s-chk .er:empty,.s-chk .bad .h { display: none; }
+.s-chk label { display: flex; align-items: flex-start; gap: 9px; padding: 4px 0 4px 24px; line-height: 1.38462em; cursor: pointer; }
+.s-chk .all { padding-left: 0; border-bottom: 1px solid #e3e6ec; font-weight: 600; }
+.s-chk input { width: 16px; height: 16px; margin: 1px 0 0; flex: none; accent-color: #1d4ed8; cursor: inherit; }
+.s-chk label span { flex: 1; min-width: 0; }
+.s-chk em { font-style: normal; color: #5b6475; font-variant-numeric: tabular-nums; }
+.s-chk small { display: block; font-size: 12px; line-height: 1.33334em; }
+.s-chk label:has(:disabled) { color: #5b6475; cursor: default; }
+.s-chk .ft { display: flex; align-items: center; gap: 12px; }
+.s-chk button { flex: none; height: 34px; padding: 0 14px; border: 0; border-radius: 7px; background: #1d4ed8; color: #fff; font: 600 13px var(--body); }
+.s-chk .st { color: #475063; font-size: 12px; line-height: 1.33334em; }
+@media (hover:hover) {
+  .s-chk button:hover { background: #1e40af; }
+  .s-chk label:hover input:enabled { outline: 1px solid #1d4ed8; outline-offset: 1px; }
+}</code></pre></div>
+<div class="k-code"><div class="k-ch"><h3>JavaScript</h3><button type="button" class="k-btn" data-k-copy aria-label="Copy JavaScript">Copy</button></div><pre tabindex="0" role="region" aria-label="JavaScript"><code>document.querySelectorAll('.s-chk:not([data-started])').forEach(demo =&gt; {
+  // An id can be on a page only one time. The second copy gets &quot;-copy2&quot; after each id, the third &quot;-copy3&quot;.
+  let copy = 1; while (document.querySelector(`.s-chk[data-started=&quot;${copy}&quot;]`)) copy++;
+  demo.dataset.started = copy;
+  const end = copy &gt; 1 ? '-copy' + copy : '';
+  const own = id =&gt; id.endsWith(end) ? id : id + end;
+  demo.querySelectorAll('[id], [aria-describedby]').forEach(el =&gt; {
+    for (const name of ['id', 'aria-describedby']) if (el.hasAttribute(name)) el.setAttribute(name, el.getAttribute(name).split(' ').map(own).join(' '));
+  });
+  const $ = (s, r = demo) =&gt; r.querySelector(s.replace(/#[\w-]+/g, own)), $$ = (s, r = demo) =&gt; [...r.querySelectorAll(s.replace(/#[\w-]+/g, own))];
+
+  // checkbox: the top box ticks the whole group and shows a line when only some boxes are ticked
+  (() =&gt; { const s = demo; const f = $('form', s), all = $('.all input', s), kids = $$('label:not(.all) input:not(:disabled)', s), er = $('.er', s), st = $('.st', s), go = $('button', s);
+    const say = t =&gt; { er.textContent = t; $('fieldset', s).classList.toggle('bad', !!t); };
+    const draw = () =&gt; { const n = kids.filter(k =&gt; k.checked).length; all.checked = n === kids.length; all.indeterminate = n &gt; 0 &amp;&amp; n &lt; kids.length; if (n) say(''); st.textContent = ''; };
+    all.addEventListener('change', () =&gt; { kids.forEach(k =&gt; { k.checked = all.checked; }); draw(); });
+    kids.forEach(k =&gt; k.addEventListener('change', draw));
+    f.addEventListener('submit', e =&gt; { e.preventDefault(); const on = kids.filter(k =&gt; k.checked), mb = on.reduce((a, k) =&gt; a + +k.value, 0);
+      if (!on.length) { say('Select at least one item to download.'); return kids[0].focus(); }
+      if (go.ariaBusy === 'true') return; go.ariaBusy = 'true'; st.textContent = 'Preparing the file…';
+      setTimeout(() =&gt; { go.ariaBusy = null; st.textContent = `We will email a link to your file (${mb &gt; 999 ? (mb / 1024).toFixed(1) + ' GB' : mb + ' MB'}).`; }, 1100); });
+    draw();
+  })();
+});</code></pre></div>
+</div>
+<div data-k-fw="React" hidden>
+<div class="k-code"><div class="k-ch"><h3>Install</h3><button type="button" class="k-btn" data-k-copy aria-label="Copy Install">Copy</button></div><pre tabindex="0" role="region" aria-label="Install" class="k-wrap"><code>npx shadcn add https://kindofui.vercel.app/r/react-checkbox.json</code></pre></div>
+<p>Run the command in the folder of your project. It adds two files to src/kindofui/react: checkbox.tsx and checkbox.css.</p>
+<div class="k-code"><div class="k-ch"><h3>Example</h3><button type="button" class="k-btn" data-k-copy aria-label="Copy Example">Copy</button></div><pre tabindex="0" role="region" aria-label="Example"><code>import { useState } from 'react';
+import { CheckboxGroup } from './kindofui/react/checkbox';
+
+export default function App() {
+  const [parts, setParts] = useState(['messages']);
+  const [error, setError] = useState&lt;string&gt;();
+  const [sent, setSent] = useState(false);
+
+  return (
+    &lt;form onSubmit={e =&gt; { e.preventDefault(); if (parts.length) setSent(true); else setError('Select at least one item to download.'); }}&gt;
+      &lt;CheckboxGroup legend=&quot;Download your data&quot; hint=&quot;Select everything that you want in the file.&quot; all=&quot;Everything&quot; name=&quot;parts&quot; error={error}
+        value={parts} onValueChange={next =&gt; { setParts(next); setError(undefined); setSent(false); }} options={[
+          { value: 'messages', label: 'Messages', detail: '42 MB' },
+          { value: 'photos', label: 'Photos and videos', detail: '1.8 GB' },
+          { value: 'posts', label: 'Posts, comments and reactions that you shared in groups', detail: '6 MB' },
+          { value: 'calls', label: 'Call history', note: 'Not available. We delete it after 30 days.', disabled: true }
+        ]} /&gt;
+      &lt;button&gt;Request file&lt;/button&gt; &lt;span role=&quot;status&quot;&gt;{sent &amp;&amp; 'We will email a link to your file.'}&lt;/span&gt;
+    &lt;/form&gt;
+  );
+}</code></pre></div>
+<div class="k-code"><div class="k-ch"><h3>checkbox.tsx</h3><button type="button" class="k-btn" data-k-copy aria-label="Copy checkbox.tsx">Copy</button></div><pre tabindex="0" role="region" aria-label="checkbox.tsx"><code>// Checkbox, from kindofui: https://kindofui.vercel.app/patterns/checkbox
+// SPDX-License-Identifier: MIT-0
+'use client';
+import { useEffect, useId, useRef, useState } from 'react';
+import type { ComponentProps, ReactNode } from 'react';
+import './checkbox.css';
+
+export type CheckboxOption = {
+  value: string;
+  label: ReactNode;
+  /** Small text under the label, for example why the box is off. */
+  note?: ReactNode;
+  /** Text on the right, for example a size. */
+  detail?: ReactNode;
+  disabled?: boolean;
+};
+
+export type CheckboxGroupProps = Omit&lt;ComponentProps&lt;'fieldset'&gt;, 'children' | 'defaultValue' | 'onChange'&gt; &amp; {
+  legend: ReactNode;
+  options: readonly CheckboxOption[];
+  /** The label of a box on top that ticks all of them. Leave it out for no such box. */
+  all?: ReactNode;
+  hint?: ReactNode;
+  error?: string;
+  /** The values of the ticked boxes. Leave it out, and the component keeps them itself. */
+  value?: readonly string[];
+  defaultValue?: readonly string[];
+  onValueChange?: (value: string[]) =&gt; void;
+};
+
+/** The boxes are real check boxes. With a name, their values go out with your form. */
+export function CheckboxGroup({ legend, options, all, hint, error, name, value, defaultValue = [], onValueChange, className = '', ...rest }: CheckboxGroupProps) {
+  const id = useId();
+  const [own, setOwn] = useState(defaultValue);
+  const top = useRef&lt;HTMLInputElement&gt;(null);
+  const now = value ?? own;
+  const free = options.filter(o =&gt; !o.disabled);
+  const ticked = free.filter(o =&gt; now.includes(o.value)).length;
+  const some = ticked &gt; 0 &amp;&amp; ticked &lt; free.length;
+
+  // The line for &quot;some of them&quot; has no attribute in HTML.
+  useEffect(() =&gt; { if (top.current) top.current.indeterminate = some; }, [some, now]);
+
+  const set = (next: string[]) =&gt; {
+    if (value === undefined) setOwn(next);
+    onValueChange?.(next);
+  };
+  const turn = (v: string, on: boolean) =&gt; set(options.map(o =&gt; o.value).filter(x =&gt; x === v ? on : now.includes(x)));
+
+  return (
+    &lt;div className={`kui-checkbox ${className}`.trim()}&gt;
+      &lt;fieldset {...rest} className={error ? 'bad' : undefined} aria-describedby={`${id}-h ${id}-e`}&gt;
+        &lt;legend&gt;{legend}&lt;/legend&gt;
+        &lt;p className=&quot;h&quot; id={`${id}-h`}&gt;{hint}&lt;/p&gt;
+        &lt;p className=&quot;er&quot; id={`${id}-e`} role=&quot;alert&quot;&gt;{error}&lt;/p&gt;
+        {all &amp;&amp; (
+          &lt;label className=&quot;all&quot;&gt;
+            &lt;input ref={top} type=&quot;checkbox&quot; checked={ticked === free.length} onChange={e =&gt; set(e.target.checked ? free.map(o =&gt; o.value) : [])} /&gt;&lt;span&gt;{all}&lt;/span&gt;
+          &lt;/label&gt;
+        )}
+        {options.map(o =&gt; (
+          &lt;label key={o.value} className={all ? 'in' : undefined}&gt;
+            &lt;input type=&quot;checkbox&quot; name={name} value={o.value} disabled={o.disabled} checked={!o.disabled &amp;&amp; now.includes(o.value)} onChange={e =&gt; turn(o.value, e.target.checked)} /&gt;
+            &lt;span&gt;{o.label}{o.note &amp;&amp; &lt;small&gt;{o.note}&lt;/small&gt;}&lt;/span&gt;
+            {o.detail &amp;&amp; &lt;em&gt;{o.detail}&lt;/em&gt;}
+          &lt;/label&gt;
+        ))}
+      &lt;/fieldset&gt;
+    &lt;/div&gt;
+  );
+}</code></pre></div>
+<div class="k-code"><div class="k-ch"><h3>checkbox.css</h3><button type="button" class="k-btn" data-k-copy aria-label="Copy checkbox.css">Copy</button></div><pre tabindex="0" role="region" aria-label="checkbox.css"><code>/* Checkbox, from kindofui: https://kindofui.vercel.app/patterns/checkbox
+   SPDX-License-Identifier: MIT-0 */
+.kui-checkbox { --body: &quot;Figtree&quot;,system-ui,sans-serif; position: relative; overflow-wrap: break-word; font: 15px/1.55 system-ui, sans-serif; color-scheme: light; color: #1f2430; font-size: 13px; }
+/* fonts used (all on Google Fonts): Figtree */
+.kui-checkbox, .kui-checkbox *, .kui-checkbox *::before, .kui-checkbox *::after { box-sizing: border-box; }
+.kui-checkbox button { font: inherit; cursor: pointer; }
+.kui-checkbox form { display: grid; gap: 10px; }
+.kui-checkbox fieldset { border: 0; margin: 0; padding: 0; min-width: 0; display: grid; }
+.kui-checkbox legend { padding: 0; font-weight: 700; font-size: 15px; }
+.kui-checkbox p { margin: 1px 0 5px; font-size: 12px; line-height: 1.5em; }
+.kui-checkbox .h { color: #5b6475; }
+.kui-checkbox .er { color: #b3261e; font-weight: 600; }
+.kui-checkbox .er:empty, .kui-checkbox .bad .h { display: none; }
+.kui-checkbox label { display: flex; align-items: flex-start; gap: 9px; line-height: 1.38462em; cursor: pointer; padding: 4px 0; }
+.kui-checkbox .all { padding-left: 0; border-bottom: 1px solid #e3e6ec; font-weight: 600; }
+.kui-checkbox input { width: 16px; height: 16px; margin: 1px 0 0; flex: none; accent-color: #1d4ed8; cursor: inherit; }
+.kui-checkbox label span { flex: 1; min-width: 0; }
+.kui-checkbox em { font-style: normal; color: #5b6475; font-variant-numeric: tabular-nums; }
+.kui-checkbox small { display: block; font-size: 12px; line-height: 1.33334em; }
+.kui-checkbox label:has(:disabled) { color: #5b6475; cursor: default; }
+.kui-checkbox button { flex: none; height: 34px; padding: 0 14px; border: 0; border-radius: 7px; background: #1d4ed8; color: #fff; font: 600 13px var(--body); }
+@media (hover:hover) {
+  .kui-checkbox button:hover { background: #1e40af; }
+  .kui-checkbox label:hover input:enabled { outline: 1px solid #1d4ed8; outline-offset: 1px; }
+}
+.kui-checkbox .in { padding-left: 24px; }
+.kui-checkbox .h:empty { display: none; }</code></pre></div>
+<p>This is a React 19 component with TypeScript types. It uses only React and plain CSS. The files are yours, so you can change them.</p>
+</div>
+<div data-k-fw="Vue" hidden>
+<div class="k-code"><div class="k-ch"><h3>Install</h3><button type="button" class="k-btn" data-k-copy aria-label="Copy Install">Copy</button></div><pre tabindex="0" role="region" aria-label="Install" class="k-wrap"><code>npx shadcn add https://kindofui.vercel.app/r/checkbox.json</code></pre></div>
+<p>Run the command in the folder of your project. It adds one file: <code>src/kindofui/checkbox.js</code>. <a href="/parts/checkbox.js" download>Or download the file.</a></p>
+<div class="k-code"><div class="k-ch"><h3>Use in Vue</h3><button type="button" class="k-btn" data-k-copy aria-label="Copy Use in Vue">Copy</button></div><pre tabindex="0" role="region" aria-label="Use in Vue" class="k-wrap"><code>&lt;script setup&gt;
+import './kindofui/checkbox.js';
+&lt;/script&gt;
+
+&lt;template&gt;
+  &lt;component is=&quot;kui-checkbox&quot; /&gt;
+&lt;/template&gt;</code></pre></div>
+<p>This is a custom element: one file that makes a new HTML tag. The text and data are fixed until you edit the file. The CSS of your page does not style the parts inside it. A value that a person enters does not go out with your form.</p>
+</div>
+<h2 class="k-h">More in Components and UX patterns</h2>
+<ul class="k-links">
+<li><a href="/patterns/radio">Radio buttons</a><span>A short list where people choose exactly one item, and a new choice clears the old one. All the choices are in view, so people can compare them.</span></li>
+<li><a href="/patterns/switch">Switch</a><span>A control with two states, on and off. It acts at once, like a switch on a wall, so there is no Save button.</span></li>
+<li><a href="/patterns/select">Select</a><span>A closed field that opens a list. People choose one item from it. It saves space, but it hides the choices.</span></li>
+<li><a href="/patterns/rangeslider">Range slider</a><span>People drag a handle along a line to choose a value. Two handles choose a range. It is quick for a rough choice and slow for an exact number.</span></li>
+<li><a href="/patterns/datepicker">Date picker</a><span>A date field with a calendar next to it. The calendar helps people who need the day of the week or a day close to today.</span></li>
+</ul>
+</main>
+<footer class="k-foot"><a href="/#checkbox">See this pattern in the full library</a></footer>
+<div id="k-say" role="status" style="position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)"></div>
+</div>
+<script>
+document.querySelectorAll('.s-chk:not([data-started])').forEach(demo => {
+  // An id can be on a page only one time. The second copy gets "-copy2" after each id, the third "-copy3".
+  let copy = 1; while (document.querySelector(`.s-chk[data-started="${copy}"]`)) copy++;
+  demo.dataset.started = copy;
+  const end = copy > 1 ? '-copy' + copy : '';
+  const own = id => id.endsWith(end) ? id : id + end;
+  demo.querySelectorAll('[id], [aria-describedby]').forEach(el => {
+    for (const name of ['id', 'aria-describedby']) if (el.hasAttribute(name)) el.setAttribute(name, el.getAttribute(name).split(' ').map(own).join(' '));
+  });
+  const $ = (s, r = demo) => r.querySelector(s.replace(/#[\w-]+/g, own)), $$ = (s, r = demo) => [...r.querySelectorAll(s.replace(/#[\w-]+/g, own))];
+
+  // checkbox: the top box ticks the whole group and shows a line when only some boxes are ticked
+  (() => { const s = demo; const f = $('form', s), all = $('.all input', s), kids = $$('label:not(.all) input:not(:disabled)', s), er = $('.er', s), st = $('.st', s), go = $('button', s);
+    const say = t => { er.textContent = t; $('fieldset', s).classList.toggle('bad', !!t); };
+    const draw = () => { const n = kids.filter(k => k.checked).length; all.checked = n === kids.length; all.indeterminate = n > 0 && n < kids.length; if (n) say(''); st.textContent = ''; };
+    all.addEventListener('change', () => { kids.forEach(k => { k.checked = all.checked; }); draw(); });
+    kids.forEach(k => k.addEventListener('change', draw));
+    f.addEventListener('submit', e => { e.preventDefault(); const on = kids.filter(k => k.checked), mb = on.reduce((a, k) => a + +k.value, 0);
+      if (!on.length) { say('Select at least one item to download.'); return kids[0].focus(); }
+      if (go.ariaBusy === 'true') return; go.ariaBusy = 'true'; st.textContent = 'Preparing the file…';
+      setTimeout(() => { go.ariaBusy = null; st.textContent = `We will email a link to your file (${mb > 999 ? (mb / 1024).toFixed(1) + ' GB' : mb + ' MB'}).`; }, 1100); });
+    draw();
+  })();
+});
+</script>
+<script>
+(() => {
+/* ---------- Break it, the button: only the open card and the pattern page have it. The first press loads the tool (src/break/break-it.js) ---------- */
+/* stands under the demo, in one bar with the State menu. code() gives the html, css and js that visitors copy. Returns a switch: true puts the bar in, false takes it out */
+function breakBar(stage, id, code) {
+  if (/^(kinetic|genz)$/.test(id)) return () => {};   /* a moving band of words and a collage: nothing to press, and their words run over the edges on purpose */
+  const root = document.createElement('div'); root.className = 'brk'; root.innerHTML = '<div class="brk-bar"><button type="button" class="brk-open" aria-expanded="false">Break it</button></div><p class="brk-say" role="status">Put this demo under stress. The result is measured here, in your browser.</p>';
+  const open = root.querySelector('button'), line = root.querySelector('p'); let tool = null, menu = null;
+  const load = () => window.kuiBreakIt ? 0 : new Promise((ok, no) => { const s = document.createElement('script'); s.src = '/patterns/break-it.js'; s.onload = ok; s.onerror = () => { s.remove(); no(); }; document.head.append(s); });
+  open.addEventListener('click', async () => { if (!tool) { try { await load(); } catch (_) { root.classList.remove('brk-two'); line.textContent = 'This tool did not load. Check the network, then press the button again.'; return; } root.classList.toggle('brk-two', !!menu); tool = tool || window.kuiBreakIt(stage, id, code, root); } tool(open.ariaExpanded !== 'true'); });
+  return on => { if (!on) { if (tool) tool(false); if (menu) stage.after(menu); root.remove(); return; }
+    menu = stage.parentNode.querySelector('.state-menu'); stage.after(root); if (!menu) return; root.prepend(menu); root.classList.add('brk-two');
+    /* "Long text" is in this bar, where it works together with the other stresses. The State menu keeps it in the code and in the prompt */
+    const o = [...menu.querySelectorAll('option')].find(x => x.textContent === 'Long text'); if (o) o.remove(); };
+}
+const st = document.querySelector('.k-demo .stage'), c = n => { const p = document.querySelector('[data-k-fw="HTML"] pre[aria-label="' + n + '"]'); return p ? p.textContent : ''; };
+breakBar(st, 'checkbox', () => ({ html: c('HTML'), css: c('CSS'), js: c('JavaScript') }))(true);
+/* ---------- A demo that scrolls and holds nothing to focus: its frame takes the focus, so the arrow keys scroll it in every browser ---------- */
+/* Also on the pattern pages. Only while it scrolls. Copied code does not have it. A card is measured when it comes near the screen, not when the page loads */
+function rollKeys(stages) {
+  const FOC = 'a[href],button,input,select,textarea,summary,[tabindex],[contenteditable=true]', mine = new WeakMap();
+  const rolls = e => { const h = e.scrollHeight > e.clientHeight + 1, w = e.scrollWidth > e.clientWidth + 1; if ((!h && !w) || !e.clientWidth) return false; const c = e.ownerDocument.defaultView.getComputedStyle(e); return (h && /auto|scroll/.test(c.overflowY)) || (w && /auto|scroll/.test(c.overflowX)); };
+  const holds = e => [...e.querySelectorAll(FOC)].some(x => !mine.has(x) && x.tabIndex >= 0 && !x.disabled && x.checkVisibility({ visibilityProperty: true }));
+  function check(st) {
+    /* the keys of a list box or a menu come from its own control */
+    const all = [st, ...st.querySelectorAll('*')], on = all.filter(e => rolls(e) && (mine.has(e) || !e.matches('[tabindex="0"],input,select,textarea,[role=listbox],[role=menu]')) && !e.closest('[aria-hidden=true],[inert]') && !holds(e));
+    for (const e of all) {
+      if (on.includes(e)) { const add = mine.get(e) || {}; mine.set(e, add);
+        if (!e.hasAttribute('role') && /^(DIV|SPAN|PRE|FIGURE)$/.test(e.tagName)) add.role = 'group';
+        if (!e.hasAttribute('aria-label') && !e.hasAttribute('aria-labelledby')) add['aria-label'] = e === st ? 'Demo, scrolls' : 'Part of the demo, scrolls';
+        Object.assign(add, { tabindex: '0', 'data-roll': '' }); for (const k in add) if (e.getAttribute(k) !== add[k]) e.setAttribute(k, add[k]);
+      } else if (mine.has(e) && e !== e.ownerDocument.activeElement) { for (const k in mine.get(e)) e.removeAttribute(k); mine.delete(e); }
+    }
+  }
+  const wait = new Set(), soon = st => { if (!st || wait.has(st)) return; wait.add(st); setTimeout(() => { wait.delete(st); check(st); }, 300); };
+  const size = new ResizeObserver(es => es.forEach(x => soon(x.target)));
+  const words = new MutationObserver(ms => ms.forEach(m => soon((m.target.closest ? m.target : m.target.parentElement).closest('.stage'))));
+  const near = new IntersectionObserver(es => es.forEach(x => { if (!x.isIntersecting) return; near.unobserve(x.target); check(x.target); size.observe(x.target); words.observe(x.target, { childList: true, subtree: true, attributes: true, attributeFilter: ['hidden', 'data-state'] }); }), { rootMargin: '200px 0px' });
+  stages.forEach(st => near.observe(st));
+  return check;
+}
+window.kuiRolls = rollKeys([st]);
+})();
+</script>
+<script>
+(() => {
+/* Count: the boxes that are ticked when the order goes out. The task asks for none of them. */
+const PAIR = {
+  task: 'Order the book. You want no emails, letters or calls.',
+  count: 'The page counts the things that you agree to but do not want.', unit: ['thing agreed to that you did not want', 'things agreed to that you did not want'],
+  bad: 'ticks the boxes in advance.', good: 'leaves the boxes empty.',
+  why: 'People who press Order did not choose this. In the EU, a box that is ticked in advance is not consent.',
+  fine: 'The box is not a consent or an extra, and it saves work for nearly everybody, such as "Send the receipt by email".',
+  same: 'You saw the ticks and removed them. That is work that people did not ask for.',
+  src: ['GDPR, recital 32', 'https://gdpr-info.eu/recitals/no-32/'],
+  run(st, bad, report) {
+    const ask = ['Send me offers by email', 'Partner shops can write to me', 'Call me about new books'];
+    st.innerHTML = `<h3>Your order</h3><p class="kp-line"><span>The Salt Road, paperback</span><b>₹450</b></p>${ask.map(t => `<label class="kp-tick"><input type="checkbox"${bad ? ' checked' : ''}><span>${t}</span></label>`).join('')}<button type="button" class="kp-go">Order</button><p role="status"></p>`;
+    st.querySelector('.kp-go').addEventListener('click', () => { const yes = [...st.querySelectorAll('input:checked')].map(i => i.parentElement.textContent);
+      st.querySelector('[role=status]').textContent = 'Ordered. ' + (yes.length ? `You also agreed to this: ${yes.join('. ')}.` : 'You agreed to nothing else.'); report(yes.length); });
+  }
+};
+/* "Try both versions": one runner for every pair. scripts/pattern-pages.cjs puts it in a page together with the one PAIR of that page.
+   PAIR.run(st, bad, report) draws one version in st. `bad` is the only thing that it gets, so only one thing can change between A and B.
+   It calls report(n) with the one number that it measured, and it can return a function that stops its timers. A lower number is always better.
+   PAIR.src is [name, address] of the source for the better version. Without it, the page says that this is our own advice.
+   Both versions live outside .stage, so they never enter the copied code, the prompts, p/ or patterns.json. */
+const box = document.getElementById('kp-box'), badV = PAIR.flip ? 'B' : 'A', goodV = PAIR.flip ? 'A' : 'B', other = v => v === 'A' ? 'B' : 'A';
+box.innerHTML = `<div class="kp-bar" role="group" aria-label="Version"><button type="button" class="k-btn" data-v="A">Version A</button><button type="button" class="k-btn" data-v="B">Version B</button><button type="button" class="k-btn kp-again">Start again</button></div>
+<div class="kp-st" role="group" tabindex="-1"></div>
+<dl class="kp-res"><div><dt>Version A</dt><dd data-r="A">Not tried</dd></div><div><dt>Version B</dt><dd data-r="B">Not tried</dd></div></dl>
+<p class="kp-say" role="status"></p>
+<div class="kp-acts"><button type="button" class="k-btn kp-next" hidden></button><button type="button" class="k-btn kp-show">Just show me</button></div>
+<div class="kp-why" role="group" aria-label="The difference" tabindex="-1" hidden></div>`;
+const kp = s => box.querySelector(s), st = kp('.kp-st'), next = kp('.kp-next'), got = {};
+let cur = 'A', halt = null, told = false, run = 0;
+const words = n => PAIR.unit[n === 1 ? 0 : 1];
+function draw(v) {
+  cur = v; if (halt) halt(); const me = ++run; let done = false;
+  st.replaceChildren(); st.scrollTop = 0; st.toggleAttribute('data-bad', v === badV); st.setAttribute('aria-label', 'Version ' + v);
+  box.querySelectorAll('[data-v]').forEach(b => b.setAttribute('aria-pressed', b.dataset.v === v));
+  halt = PAIR.run(st, v === badV, n => { if (done || me !== run) return; done = true; result(v, n); }) || null;
+  offer();
+}
+/* the button for the next step: the version that has no result yet, or the better version at the end */
+function offer() {
+  const v = told ? goodV : other(cur); next.hidden = told ? cur === goodV : !(cur in got) || v in got;
+  next.dataset.to = v; next.textContent = told ? `Open version ${v}, the better one` : `Try version ${v}`;
+}
+function result(v, n) {
+  got[v] = n; const d = kp(`[data-r="${v}"]`), b = document.createElement('b'); b.textContent = n.toLocaleString('en'); d.replaceChildren(b, words(n));
+  if (!('A' in got && 'B' in got)) kp('.kp-say').textContent = `Version ${v}: ${n.toLocaleString('en')} ${words(n)}. Now do the same task in version ${other(v)}.`;
+  else { why(); kp('.kp-say').textContent = got[badV] > got[goodV] ? `Version ${goodV} is the better one. These are only your own two numbers, and one try proves little.` : 'Your two results do not show the difference. ' + PAIR.same; }
+  offer();
+}
+function why() {
+  const from = PAIR.src ? `<a href="${PAIR.src[1]}" rel="noopener">${PAIR.src[0]}</a>` : 'This is our own advice.'; told = true; kp('.kp-show').hidden = true; const w = kp('.kp-why'); w.hidden = false;
+  w.innerHTML = `<dl class="k-facts"><div><dt>The one difference</dt><dd>Version ${badV} ${PAIR.bad} Version ${goodV} ${PAIR.good}</dd></div><div><dt>Why it matters</dt><dd>${PAIR.why}</dd></div><div><dt>When version ${badV} is fine</dt><dd>${PAIR.fine}</dd></div><div><dt>Source</dt><dd>${from}</dd></div></dl>`;
+}
+kp('.kp-bar').addEventListener('click', e => { const b = e.target.closest('button'); if (b) draw(b.dataset.v || cur); });
+next.addEventListener('click', () => { draw(next.dataset.to); st.focus({ preventScroll: true }); st.scrollIntoView({ block: 'nearest' }); });
+kp('.kp-show').addEventListener('click', () => { why(); draw(goodV); kp('.kp-say').textContent = `This is version ${goodV}, the better one. You can still do the task in both versions.`; kp('.kp-why').focus({ preventScroll: true }); });
+draw('A');
+})();
+</script>
+<script>
+(() => {
+  const say = document.getElementById('k-say');
+  document.querySelectorAll('[data-k-copy]').forEach(b => b.addEventListener('click', async () => {
+    const pre = b.closest('.k-code,.k-add').querySelector('pre'); let ok = true;
+    try { await navigator.clipboard.writeText(pre.textContent); } catch (_) { ok = false; const r = document.createRange(); r.selectNodeContents(pre); const s = getSelection(); s.removeAllRanges(); s.addRange(r); }
+    b.textContent = ok ? 'Copied' : 'Press Ctrl+C'; say.textContent = ok ? 'Copied' : 'The text is selected. Press Ctrl+C to copy it.';
+    setTimeout(() => { b.textContent = 'Copy'; say.textContent = ''; }, 2000);
+  }));
+})();
+(() => {
+  const pick = document.getElementById('k-pick'), show = v => document.querySelectorAll('[data-k-fw]').forEach(e => { e.hidden = e.dataset.kFw !== v; });
+  pick.hidden = false; let v = null; try { v = localStorage.getItem('kui-code'); } catch (_) {}
+  const old = [...pick.querySelectorAll('input')].find(i => i.value === v); if (old) old.checked = true;
+  show(pick.querySelector('input:checked').value);
+  pick.addEventListener('change', e => { show(e.target.value); try { localStorage.setItem('kui-code', e.target.value); } catch (_) {} });
+})();
+</script>
+</body>
+</html>

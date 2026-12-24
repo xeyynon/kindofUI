@@ -1,0 +1,25 @@
+{
+ "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+ "name": "react-editorial",
+ "type": "registry:item",
+ "title": "Editorial / typography-led for React",
+ "description": "Big expressive type carries the design. The page looks like a magazine, with kickers, bylines, columns and drop caps.",
+ "categories": [
+  "styles"
+ ],
+ "files": [
+  {
+   "path": "react/editorial.tsx",
+   "type": "registry:file",
+   "target": "~/src/kindofui/react/editorial.tsx",
+   "content": "// Editorial / typography-led, from kindofui: https://kindofui.vercel.app/patterns/editorial\n// SPDX-License-Identifier: MIT-0\n'use client';\nimport type { ComponentProps, ReactNode } from 'react';\nimport './editorial.css';\n\nexport type EditorialProps = Omit<ComponentProps<'article'>, 'title'> & {\n  /** The small red line over the title. */\n  kicker?: ReactNode;\n  title: ReactNode;\n  titleAs?: 'h1' | 'h2' | 'h3';\n  /** Who wrote it, and how long it takes to read. */\n  byline?: ReactNode;\n};\n\n/** A story as in a magazine: a large title, two columns and a large first letter. The title font is DM Serif Display: load it on your page, or Georgia shows. */\nexport function Editorial({ kicker, title, titleAs: Title = 'h2', byline, className = '', children, ...rest }: EditorialProps) {\n  return (\n    <article {...rest} className={`kui-editorial ${className}`.trim()}>\n      {kicker && <span className=\"kick\">{kicker}</span>}\n      <Title className=\"ti\">{title}</Title>\n      {byline && <div className=\"by\">{byline}</div>}\n      <div className=\"cols\">{children}</div>\n    </article>\n  );\n}\n"
+  },
+  {
+   "path": "react/editorial.css",
+   "type": "registry:file",
+   "target": "~/src/kindofui/react/editorial.css",
+   "content": "/* Editorial / typography-led, from kindofui: https://kindofui.vercel.app/patterns/editorial\n   SPDX-License-Identifier: MIT-0 */\n.kui-editorial { --body: \"Figtree\",system-ui,sans-serif; position: relative; overflow-wrap: break-word; font: 15px/1.55 system-ui, sans-serif; color-scheme: light; background: #fbfbf9; color: #111; padding: 20px 22px; display: grid; grid-template-columns: minmax(0,1fr); gap: 10px; align-content: start; }\n/* fonts used (all on Google Fonts): Figtree, DM Serif Display */\n.kui-editorial, .kui-editorial *, .kui-editorial *::before, .kui-editorial *::after { box-sizing: border-box; }\n.kui-editorial .kick { font: 700 10px var(--body); letter-spacing: .2em; color: #c0262d; }\n.kui-editorial .ti { font: 400 36px/.98 \"DM Serif Display\",Georgia,serif; margin: 0; letter-spacing: -.01em; }\n.kui-editorial .by { font: 11px var(--body); color: #666; border-top: 1px solid #111; border-bottom: 1px solid #ddd; padding: 5px 0; }\n.kui-editorial .cols { columns: 2; column-gap: 16px; font: 12px/1.5 Georgia,serif; color: #333; }\n.kui-editorial .cols::first-letter { float: left; font: 400 40px/.8 \"DM Serif Display\",serif; margin: 4px 6px 0 0; color: #111; }\n.kui-editorial .cols p { margin: 0; }\n.kui-editorial .cols p + p { text-indent: 1.2em; }\n"
+  }
+ ],
+ "docs": "React 19 and TypeScript. Import from ./kindofui/react/editorial. Help: https://kindofui.vercel.app/patterns/editorial"
+}

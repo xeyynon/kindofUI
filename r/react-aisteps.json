@@ -1,0 +1,25 @@
+{
+ "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+ "name": "react-aisteps",
+ "type": "registry:item",
+ "title": "Thinking and steps shown for React",
+ "description": "While the AI works, one line says what it does now. When the answer is ready, the steps stay in a short list that people can open and close. If a step fails, the answer says what is missing and does not guess.",
+ "categories": [
+  "ai"
+ ],
+ "files": [
+  {
+   "path": "react/aisteps.tsx",
+   "type": "registry:file",
+   "target": "~/src/kindofui/react/aisteps.tsx",
+   "content": "// Thinking and steps shown, from kindofui: https://kindofui.vercel.app/patterns/aisteps\n// SPDX-License-Identifier: MIT-0\n'use client';\nimport { useId, useState } from 'react';\nimport type { ComponentProps, ReactNode } from 'react';\nimport './aisteps.css';\n\nexport type AiStep = {\n  id: string | number;\n  text: ReactNode;\n  /** What the step found, for example \"6 rides\". Leave it out while the step runs. */\n  result?: ReactNode;\n  failed?: boolean;\n};\n\nexport type AiStepsProps = Omit<ComponentProps<'div'>, 'children'> & {\n  /** The steps so far. Add each step when it starts. */\n  steps: readonly AiStep[];\n  /** What happens now, for example \"Reading the travel policy\". When the work ends: what was done, for example \"Checked 3 things in 4 seconds\". */\n  line: string;\n  /** What a screen reader says. Leave it out, and it says the line. */\n  announce?: string;\n  /** Shows the list. Leave it out, and the component opens and closes itself. */\n  open?: boolean;\n  defaultOpen?: boolean;\n  onOpenChange?: (open: boolean) => void;\n  /** The answer. It stands under the steps. */\n  children?: ReactNode;\n  /** A step failed, so the answer says what is missing. */\n  failed?: boolean;\n};\n\n/** One line says what the assistant does now. The steps stay in a list that people can open and close. */\nexport function AiSteps({ steps, line, announce, open, defaultOpen = false, onOpenChange, children, failed = false, className = '', ...rest }: AiStepsProps) {\n  const listId = useId();\n  const [own, setOwn] = useState(defaultOpen);\n  const now = open ?? own;\n\n  const turn = () => {\n    if (open === undefined) setOwn(!now);\n    onOpenChange?.(!now);\n  };\n\n  return (\n    <div {...rest} className={`kui-aisteps ${className}`.trim()}>\n      <button type=\"button\" className=\"tg\" aria-expanded={now} aria-controls={now ? listId : undefined} onClick={turn}>\n        <span>{line}</span>\n        <svg viewBox=\"0 0 16 16\" width=\"14\" height=\"14\" fill=\"none\" stroke=\"currentColor\" strokeWidth=\"1.6\" strokeLinecap=\"round\" strokeLinejoin=\"round\" aria-hidden=\"true\"><path d=\"m4 6 4 4 4-4\" /></svg>\n      </button>\n      {now && <ol id={listId}>{steps.map(s => <li key={s.id}><span>{s.text}</span>{s.result && <em className={s.failed ? 'err' : undefined}>{s.result}</em>}</li>)}</ol>}\n      {children && <p className={failed ? 'tx err' : 'tx'}>{children}</p>}\n      <p className=\"vh\" role=\"status\">{announce ?? line}</p>\n    </div>\n  );\n}\n"
+  },
+  {
+   "path": "react/aisteps.css",
+   "type": "registry:file",
+   "target": "~/src/kindofui/react/aisteps.css",
+   "content": "/* Thinking and steps shown, from kindofui: https://kindofui.vercel.app/patterns/aisteps\n   SPDX-License-Identifier: MIT-0 */\n.kui-aisteps { --body: \"Figtree\",system-ui,sans-serif; position: relative; overflow-wrap: break-word; color-scheme: light; display: flex; flex-direction: column; padding-bottom: 0; color: #1f2430; font: 13px/1.5 var(--body); gap: 9px; }\n/* fonts used (all on Google Fonts): Figtree */\n.kui-aisteps, .kui-aisteps *, .kui-aisteps *::before, .kui-aisteps *::after { box-sizing: border-box; }\n.kui-aisteps button { font: inherit; cursor: pointer; }\n.kui-aisteps [hidden] { display: none !important; }\n.kui-aisteps>* { flex: none; }\n.kui-aisteps p { margin: 0; }\n.kui-aisteps .err { color: #b42318; }\n.kui-aisteps svg { flex: none; }\n.kui-aisteps .vh { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }\n.kui-aisteps .tg { align-self: start; display: flex; align-items: center; gap: 6px; min-height: 28px; padding: 0; border: 0; background: none; color: #475063; font: 500 13px var(--body); }\n.kui-aisteps .tg[aria-expanded=\"true\"] svg { transform: rotate(180deg); }\n.kui-aisteps ol { margin: 0; padding: 0 0 0 18px; color: #5b6475; }\n.kui-aisteps li { padding: 3px 0; }\n.kui-aisteps li span { color: #3c4454; }\n.kui-aisteps em { font-style: normal; font-size: 12px; }\n.kui-aisteps em { margin-left: 8px; }\n.kui-aisteps .tx { font-size: 14px; }\n"
+  }
+ ],
+ "docs": "React 19 and TypeScript. Import from ./kindofui/react/aisteps. Help: https://kindofui.vercel.app/patterns/aisteps"
+}

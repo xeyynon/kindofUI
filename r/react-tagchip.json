@@ -1,0 +1,25 @@
+{
+ "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+ "name": "react-tagchip",
+ "type": "registry:item",
+ "title": "Tag and chip for React",
+ "description": "Both are short words in a small box. A tag only describes an item, so nothing happens when people press it. A chip is a button with two states, on and off, for example to filter a list. They must not look the same, so here only the chips have a border and a tick. The Tag input card shows tags that people type.",
+ "categories": [
+  "interaction"
+ ],
+ "files": [
+  {
+   "path": "react/tagchip.tsx",
+   "type": "registry:file",
+   "target": "~/src/kindofui/react/tagchip.tsx",
+   "content": "// Tag and chip, from kindofui: https://kindofui.vercel.app/patterns/tagchip\n// SPDX-License-Identifier: MIT-0\n'use client';\nimport { useState } from 'react';\nimport type { ComponentProps, ReactNode } from 'react';\nimport './tagchip.css';\n\nexport type Chip = {\n  value: string;\n  label: ReactNode;\n  /** The chip cannot be used now. A press on it shows this reason. */\n  whyNot?: string;\n};\n\nexport type ChipsProps = Omit<ComponentProps<'div'>, 'defaultValue' | 'children'> & {\n  label: string;\n  chips: readonly Chip[];\n  /** The chips that are on. Leave it out, and the component keeps them itself. */\n  value?: readonly string[];\n  defaultValue?: readonly string[];\n  onValueChange?: (value: string[]) => void;\n  /** Text under the chips, for example \"3 recipes\". */\n  note?: ReactNode;\n};\n\n/** Chips are buttons that filter. */\nexport function Chips({ label, chips, value, defaultValue = [], onValueChange, note, className = '', ...rest }: ChipsProps) {\n  const [own, setOwn] = useState(defaultValue);\n  const [reason, setReason] = useState('');\n  const now = value ?? own;\n\n  const press = (chip: Chip) => {\n    setReason(chip.whyNot ?? '');\n    if (chip.whyNot) return;\n    const next = now.includes(chip.value) ? now.filter(v => v !== chip.value) : [...now, chip.value];\n    if (value === undefined) setOwn(next);\n    onValueChange?.(next);\n  };\n\n  return (\n    <div {...rest} className={`kui-tagchip ${className}`.trim()}>\n      <div className=\"ch\" role=\"group\" aria-label={label}>\n        {chips.map(c => <button key={c.value} type=\"button\" aria-pressed={now.includes(c.value)} aria-disabled={c.whyNot ? true : undefined} onClick={() => press(c)}>{c.label}</button>)}\n      </div>\n      <p className=\"st\" role=\"status\">{reason || note}</p>\n    </div>\n  );\n}\n\n/** Tags only describe. They are text, not buttons. */\nexport function Tag({ className = '', ...rest }: ComponentProps<'span'>) {\n  return <span {...rest} className={`kui-tag ${className}`.trim()} />;\n}\n"
+  },
+  {
+   "path": "react/tagchip.css",
+   "type": "registry:file",
+   "target": "~/src/kindofui/react/tagchip.css",
+   "content": "/* Tag and chip, from kindofui: https://kindofui.vercel.app/patterns/tagchip\n   SPDX-License-Identifier: MIT-0 */\n.kui-tagchip { --body: \"Figtree\",system-ui,sans-serif; position: relative; overflow-wrap: break-word; font: 15px/1.55 system-ui, sans-serif; color-scheme: light; color: #2a2a22; font-size: 14px; }\n/* fonts used (all on Google Fonts): Figtree */\n.kui-tagchip, .kui-tagchip *, .kui-tagchip *::before, .kui-tagchip *::after { box-sizing: border-box; }\n.kui-tagchip button { font: inherit; cursor: pointer; }\n.kui-tagchip [hidden] { display: none !important; }\n.kui-tagchip .ch { display: flex; flex-wrap: wrap; gap: 6px; }\n.kui-tagchip .ch button { min-height: 30px; max-width: 100%; padding: 4px 10px; border: 1px solid #7f7f6e; border-radius: 6px; background: #fff; color: #2a2a22; font: 600 12.5px/1.6em var(--body); text-align: left; }\n.kui-tagchip .ch [aria-pressed=\"true\"] { background: #4a5423; border-color: #4a5423; color: #fff; }\n.kui-tagchip .ch [aria-pressed=\"true\"]::before { content: \"\"; display: inline-block; width: 5px; height: 9px; margin: 0 8px 0 2px; border: solid; border-width: 0 2px 2px 0; transform: rotate(45deg); }\n.kui-tagchip .ch [aria-disabled=\"true\"] { border-style: dashed; color: #65655a; }\n.kui-tagchip .st { margin: 6px 0 2px; min-height: 18px; font-size: 12px; line-height: 1.5em; color: #5f5f52; }\n.kui-tagchip .no { padding-top: 14px; border-top: 1px solid #e4e4da; }\n.kui-tagchip .no button { display: block; margin-top: 8px; padding: 0; border: 0; background: none; color: #4a5423; font: 600 13px/1.84616em var(--body); text-decoration: underline; text-underline-offset: 3px; }\n@media (hover:hover) {\n  .kui-tagchip .ch button:not([aria-pressed=\"true\"],[aria-disabled=\"true\"]):hover { background: #f1f1e8; }\n}\n.kui-tag { display: inline-block; padding: 0 5px; border-radius: 3px; background: #efefe6; color: #4d4d41; font-size: 11.5px; line-height: 17px; }\n"
+  }
+ ],
+ "docs": "React 19 and TypeScript. Import from ./kindofui/react/tagchip. Help: https://kindofui.vercel.app/patterns/tagchip"
+}

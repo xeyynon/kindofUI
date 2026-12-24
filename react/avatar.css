@@ -1,0 +1,18 @@
+/* Avatar, from kindofui: https://kindofui.vercel.app/patterns/avatar
+   SPDX-License-Identifier: MIT-0 */
+.kui-avatar { --body: "Figtree",system-ui,sans-serif; overflow-wrap: break-word; font: 15px/1.55 system-ui, sans-serif; color-scheme: light; }
+/* fonts used (all on Google Fonts): Figtree */
+.kui-avatar, .kui-avatar *, .kui-avatar *::before, .kui-avatar *::after { box-sizing: border-box; }
+.kui-avatar button { font: inherit; cursor: pointer; }
+.kui-avatar [hidden] { display: none !important; }
+.kui-avatar.a { flex: none; place-items: center; width: 2.92308em; height: 2.92308em; border-radius: 50%; background: #dcd6e8; color: #3a2f55; font: 700 13px/1 var(--body); overflow: hidden; display: inline-grid; vertical-align: middle; }
+.kui-avatar.a.k1 { background: #d3e2dc; color: #1f4a3a; }
+.kui-avatar.a.k2 { background: #f0dccb; color: #62370f; }
+.kui-avatar img { width: 100%; height: 100%; object-fit: cover; }
+.kui-avatar.a svg { width: 26px; height: 26px; fill: #3a2f55; }
+.kui-avatar .stk { display: flex; flex-wrap: wrap; gap: 4px 0; padding-left: 7px; }
+.kui-avatar .stk .a, .kui-avatar .stk button { width: 2.9091em; height: 2.9091em; margin-left: -7px; border: 2px solid #fff; font-size: 11px; }
+.kui-avatar .stk button { width: auto; min-width: 2.9091em; padding: 0 7px; border-radius: 2em; background: #25232b; color: #fff; font: 700 11px/1 var(--body); }
+@media (hover:hover) {
+  .kui-avatar .stk button:hover { background: #4a4656; }
+}

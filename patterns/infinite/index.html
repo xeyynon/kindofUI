@@ -6,6 +6,7 @@
 <script>try{var kt=localStorage.getItem("kui-theme");if(kt==="light"||kt==="dark")document.documentElement.setAttribute("data-theme",kt)}catch(e){}</script>
 <script>window.va=window.va||function(){(window.vaq=window.vaq||[]).push(arguments)};</script>
 <script defer src="/_vercel/insights/script.js"></script>
+<script>addEventListener("load",function(){try{navigator.serviceWorker.register("/sw.js").catch(function(){})}catch(e){}})</script>
 <title>Infinite scroll vs pagination: live demo, when to use it and code | kindofui</title>
 <meta name="description" content="Infinite scroll loads more items when you reach the bottom. It is good when people browse. Pagination splits results into numbered pages.">
 <link rel="canonical" href="https://kindofui.vercel.app/patterns/infinite">
@@ -34,7 +35,7 @@ body{margin:0;background:var(--k-bg);color:var(--k-fg);font:400 16px/1.6 Figtree
 .k-page a{color:var(--k-fg);text-underline-offset:3px}
 .k-top nav a{font-size:14px;font-weight:500;text-decoration:none}
 .k-page a:hover{text-decoration:underline}
-.k-page a:focus-visible,.k-btn:focus-visible,.k-code pre:focus-visible{outline:2px solid var(--k-accent);outline-offset:2px}
+.k-page a:focus-visible,.k-btn:focus-visible,.k-code pre:focus-visible,.k-add pre:focus-visible{outline:2px solid var(--k-accent);outline-offset:2px}
 .k-sec{margin:0 0 4px;font-size:14px;color:var(--k-muted)}
 .k-page h1{margin:0 0 12px;font:700 39px/1.12 "Bricolage Grotesque",system-ui,sans-serif;letter-spacing:-.02em;overflow-wrap:anywhere}
 .k-page h2.k-h{margin:40px 0 12px;font:700 25px/1.15 "Bricolage Grotesque",system-ui,sans-serif;letter-spacing:-.01em}
@@ -43,29 +44,62 @@ body{margin:0;background:var(--k-bg);color:var(--k-fg);font:400 16px/1.6 Figtree
 .k-facts{margin:24px 0 0}
 .k-facts div{padding:12px 0;border-bottom:1px solid var(--k-line)}
 .k-facts dt{font-weight:600}
-.k-facts dd{margin:0;color:var(--k-muted)}
-.k-code{margin:0 0 20px}
+.k-facts dd{margin:0;color:var(--k-muted);overflow-wrap:anywhere}
+.k-facts ul{margin:0;padding:0 0 0 20px}
+.k-facts li{margin:2px 0}
+.k-sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.k-code,.k-add{margin:0 0 20px}
 .k-ch{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:8px}
 .k-ch h3{margin:0;font:600 16px/1.4 Figtree,system-ui,sans-serif}
-.k-code pre{margin:0;max-height:360px;overflow:auto;padding:14px;border:1px solid var(--k-line);border-radius:10px;background:var(--k-surface);color:var(--k-fg);font:13px/1.55 "JetBrains Mono",ui-monospace,monospace;tab-size:2}
+.k-code pre,.k-add pre{margin:0;max-height:360px;overflow:auto;padding:14px;border:1px solid var(--k-line);border-radius:10px;background:var(--k-surface);color:var(--k-fg);font:13px/1.55 "JetBrains Mono",ui-monospace,monospace;tab-size:2}
 .k-code pre.k-wrap{white-space:pre-wrap;overflow-wrap:anywhere}
+.k-more summary{display:list-item;padding:10px 0;font-weight:600;cursor:pointer}
+.k-more p{margin:0 0 12px;color:var(--k-muted)}
 .k-btn{min-height:36px;padding:0 12px;border:1px solid var(--k-line);border-radius:10px;background:var(--k-surface);color:var(--k-fg);font:500 14px/1.2 Figtree,system-ui,sans-serif;cursor:pointer}
 .k-btn:hover{border-color:var(--k-field)}
+.k-pick{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin:0 0 20px;padding:0;border:0;min-width:0}
+.k-pick[hidden],[data-k-fw][hidden]{display:none}
+.k-pick legend{float:left;margin-right:4px;padding:0;color:var(--k-muted)}
+.k-pick label{position:relative}
+.k-pick input{position:absolute;opacity:0;width:1px;height:1px}
+.k-pick span{display:inline-flex;align-items:center;min-height:36px;padding:0 14px;border:1px solid var(--k-line);border-radius:10px;background:var(--k-surface);font:500 14px/1.2 Figtree,system-ui,sans-serif;cursor:pointer}
+.k-pick input:checked+span{background:var(--k-fg);border-color:var(--k-fg);color:var(--k-bg)}
+.k-pick input:focus-visible+span{outline:2px solid var(--k-accent);outline-offset:2px}
+[data-k-fw]>p{margin:0 0 20px}
+[data-k-fw]>p code{font:14px/1.5 "JetBrains Mono",ui-monospace,monospace;overflow-wrap:anywhere}
+.k-shot{margin:6px 0 4px}
+.k-shot>a{display:block;width:fit-content;max-width:100%}
+.k-shot>a[hidden]{display:none}
+.k-shot img{display:block;max-width:100%;height:auto;border:1px solid var(--k-line);border-radius:8px;box-sizing:border-box}
+.k-shot figcaption{margin-top:10px}
+.k-shot figcaption p{margin:0 0 4px}
+.k-shot .k-small{font-size:14px}
+.k-shot b{font-weight:600;color:var(--k-fg)}
 .k-links{list-style:none;margin:0;padding:0}
 .k-links li{border-bottom:1px solid var(--k-line);padding:4px 0 10px}
 .k-links span{display:block;font-size:14px;color:var(--k-muted)}
 .k-wide .k-links{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,340px),1fr));gap:0 32px}
+.k-keys dl{margin:0}
+.k-keys dl>div{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2fr);gap:0 20px;padding:8px 0;border-bottom:1px solid var(--k-line)}
+.k-keys dd{margin:0;color:var(--k-muted)}
+.k-keys h3{margin:20px 0 4px;font:600 16px/1.4 Figtree,system-ui,sans-serif}
+.k-keys kbd{display:inline-block;padding:0 7px;border:1px solid var(--k-line);border-radius:6px;background:var(--k-surface);font:500 14px/1.6 Figtree,system-ui,sans-serif;white-space:nowrap}
+.k-keys p{margin:12px 0 0;font-size:14px;color:var(--k-muted)}
 .k-foot{margin-top:48px;font-size:14px;color:var(--k-muted)}
 @media (max-width:640px){.k-page h1{font-size:31px}.k-lead{font-size:16px}}
-@media (pointer:coarse){.k-btn{min-height:44px}}
+@media (max-width:430px){.k-keys dl>div{grid-template-columns:minmax(0,1fr)}}
+@media (pointer:coarse){.k-btn,.k-pick span{min-height:44px}}
+@media (forced-colors:active){.k-pick input:checked+span{forced-color-adjust:none;background:Highlight;color:HighlightText}}
 @media (prefers-reduced-motion:reduce){.k-demo *,.k-demo *::before,.k-demo *::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}}
 </style>
 <style>
 :root { --mono: "JetBrains Mono",ui-monospace,monospace; }
 /* fonts used (all on Google Fonts): JetBrains Mono */
+/* the tag styles of your page do not change this demo */
+.s-inf :where(button) { all: revert; }
 /* base styles the site gives every demo (scoped to this demo) */
 .s-inf, .s-inf *, .s-inf *::before, .s-inf *::after { box-sizing: border-box; }
-.s-inf { position: relative; height: 290px; border-bottom: 1px solid transparent; overflow: hidden; font: 15px/1.55 system-ui, sans-serif; color: #1f2430; color-scheme: light; }
+.s-inf { position: relative; height: 290px; border-bottom: 1px solid transparent; overflow: hidden auto; overflow-wrap: break-word; font: 15px/1.55 system-ui, sans-serif; color: #1f2430; color-scheme: light; }
 .s-inf button { font: inherit; cursor: pointer; }
 .s-inf { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; padding: 12px; background: #f3f4f7; font-size: 11px; color: #2b3040; }
 .s-inf .col { display: grid; grid-template-rows: auto 1fr auto; gap: 6px; min-height: 0; }
@@ -78,10 +112,65 @@ body{margin:0;background:var(--k-bg);color:var(--k-fg);font:400 16px/1.6 Figtree
 .s-inf .pg button.on { background: #3557e0; color: #fff; border-color: #3557e0; }
 
 </style>
+<style>
+/* ---------- State menu (outside the demo, in the colours of the page) and the parts that a state puts in a demo ---------- */
+.state-menu{display:flex;flex-wrap:wrap;gap:6px 16px;align-items:center;padding:10px 20px;border-bottom:1px solid var(--k-line,var(--line,#d5dae2));background:var(--k-surface,var(--surface,#fff));color:var(--k-muted,var(--muted,#596273));font:400 14px/1.5 system-ui,sans-serif;font-family:var(--body,Figtree,system-ui,sans-serif)}
+.state-menu[hidden]{display:none}
+.state-menu label{display:flex;gap:8px;align-items:center;font-weight:500;color:var(--k-fg,var(--fg,#151821))}
+.state-menu select{min-height:36px;padding:0 8px;border:1px solid var(--k-field,var(--field-line,#6f7888));border-radius:8px;background:var(--k-surface,var(--surface,#fff));color:inherit;font:inherit}
+.state-menu p{flex:1 1 300px;min-width:0;min-height:42px;margin:0;font:inherit}
+.state-menu b{font-weight:600;color:var(--k-fg,var(--fg,#151821))}
+.state-menu select:focus-visible{outline:2px solid var(--k-accent,var(--accent,#3557e0));outline-offset:2px}
+.state-off,.stage[data-state] :is(.bad,.fail){display:none!important}
+.state-box,.state-line{font:500 12.5px/1.45 system-ui,sans-serif;color:#1f2430;text-align:left}
+.state-box p,.state-line p{margin:0;outline-offset:2px}
+.state-box:not(tbody){display:grid;gap:8px;align-content:start;justify-items:start;width:100%;padding:10px}
+tbody.state-box p{padding-top:8px;white-space:normal}
+.state-line{position:sticky;bottom:0;left:0;flex:none;display:flex;flex-wrap:wrap;gap:4px 12px;align-items:center;justify-content:space-between;width:100%;padding:6px 10px;background:#fff}
+.state-line p{flex:1 1 120px}
+:is(.state-box,.state-line) button{flex:none;min-height:32px;padding:4px 11px;border:1px solid #868e9c;border-radius:7px;background:#fff;color:#1f2430;font:inherit;cursor:pointer}
+tbody.state-box button{margin:8px 0}
+:is(.state-box,.state-line) button[aria-disabled="true"]{color:#5b6475;border-color:#d5dae2;cursor:default}
+.state-bones{height:auto}
+div.state-bones{display:flex;gap:12px;justify-content:space-between;width:100%;padding:5px 0}
+.state-bones i{display:block;height:10px;border-radius:4px;background:#e3e7ee;animation:state-wait 1.6s ease-in-out infinite}
+div.state-bones i:first-child{width:52%}div.state-bones i{width:18%}
+@keyframes state-wait{50%{opacity:.5}}
+@media (hover:hover){:is(.state-box,.state-line) button:not([aria-disabled]):hover{background:#f3f5f8}}
+@media (pointer:coarse){.state-menu select{min-height:44px;font-size:16px}:is(.state-box,.state-line) button{min-height:36px}}
+@media (prefers-reduced-motion:reduce){.state-bones i{animation:none}}
+.s-inf .state-line{border:1px solid #d5dae2;border-radius:6px}
+.s-inf[data-state]:not([data-state="Normal"],[data-state="Long text"]) .ld{visibility:hidden}
+</style>
+<style>
+/* ---------- Break it: the bar under the open demo, in the look of the State menu (src/js/30-break-it.js) ---------- */
+.brk{display:flex;flex-wrap:wrap;gap:6px 16px;align-items:center;padding:10px 20px;border-bottom:1px solid var(--k-line,var(--line,#d5dae2));background:var(--k-surface,var(--surface,#fff));color:var(--k-muted,var(--muted,#596273));font:400 14px/1.5 system-ui,sans-serif;font-family:var(--body,Figtree,system-ui,sans-serif)}
+.brk .state-menu{flex:1 1 420px;padding:0;border:0;background:none}
+.brk-bar,.brk-set{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+.brk-set[hidden],.brk-set [hidden],.brk-in .state-menu,.brk-two:not(.brk-in) .brk-say{display:none}
+.brk button{min-height:36px;padding:0 12px;border:1px solid var(--k-field,var(--field-line,#6f7888));border-radius:8px;background:var(--k-surface,var(--surface,#fff));color:var(--k-fg,var(--fg,#151821));font:inherit;font-weight:500;cursor:pointer}
+.brk button[aria-pressed="true"]{border-color:var(--k-fg,var(--fg,#151821));background:var(--k-fg,var(--fg,#151821));color:var(--k-surface,var(--surface,#fff))}
+.brk .brk-reset{padding:0 4px;border-color:transparent;text-decoration:underline;text-underline-offset:3px}
+.brk .brk-reset[aria-disabled="true"]{color:var(--k-muted,var(--muted,#596273));text-decoration:none;cursor:default}
+.brk button:focus-visible{outline:2px solid var(--k-accent,var(--accent,#3557e0));outline-offset:2px}
+.brk-say{flex:1 1 300px;min-width:0;margin:0;font:inherit;overflow-wrap:anywhere}
+.brk-in .brk-bar{flex:1 1 100%}
+.brk-in .brk-say{min-height:42px;color:var(--k-fg,var(--fg,#151821))}
+.brk-away{display:none!important}
+.brk-box{position:relative;border-bottom:1px solid var(--k-line,var(--line,#d5dae2))}
+.brk-frame{position:absolute;top:0;left:0;display:block;width:100%;height:290px;margin:0 auto;border:0;visibility:hidden;background:#fff;color-scheme:light}
+.brk-frame.brk-on{position:static;visibility:visible}
+.brk-frame.brk-off{pointer-events:none}
+@media (pointer:coarse){.brk button{min-height:44px}}
+@media (forced-colors:active){.brk button[aria-pressed="true"]{forced-color-adjust:none;background:Highlight;color:HighlightText}}
+/* ---------- The focus ring of a demo that scrolls can be seen: inside the frame, or around a row in it (src/js/31-scroll-keys.js) ---------- */
+[data-roll]:focus-visible{outline:2px solid var(--ring,#3557e0);outline-offset:2px}
+.stage[data-roll]:focus-visible{outline-offset:-3px}
+</style>
 </head>
 <body>
 <div class="k-page">
-<header class="k-top"><a class="k-brand" href="/">kindofui</a><nav aria-label="Site"><a href="/patterns/">All patterns</a><a href="https://github.com/xeyynon/kindofUI">GitHub</a></nav></header>
+<header class="k-top"><a class="k-brand" href="/">kindofui</a><nav aria-label="Site"><a href="/patterns/">All patterns</a><a href="/guides/">Guides</a><a href="https://github.com/xeyynon/kindofUI">GitHub</a></nav></header>
 <main>
 <p class="k-sec">Components and UX patterns</p>
 <h1>Infinite scroll vs pagination</h1>
@@ -97,7 +186,11 @@ body{margin:0;background:var(--k-bg);color:var(--k-fg);font:400 16px/1.6 Figtree
 <div><dt>Also called</dt><dd>endless scroll.</dd></div>
 <div><dt>Good for</dt><dd>Casual feeds that people browse.</dd></div>
 <div><dt>Watch out</dt><dd>Search results or anything people return to.</dd></div>
+<div><dt>Use something else when</dt><dd><ul><li>People look for one item that they know: <a href="/patterns/searchfirst">Search-first navigation</a></li><li>People narrow a large set of results: <a href="/patterns/facets">Faceted search &amp; filters</a></li></ul></dd></div>
+<div><dt>Make it work for everyone</dt><dd><ul><li>Mark the current page number with aria-current. Name the arrows &quot;Previous page&quot; and &quot;Next page&quot;. WCAG 2.2, Name, Role, Value (4.1.2). The demo does not do this yet.</li><li>In an endless feed, give each item its place in the feed with aria-posinset. ARIA APG, Feed. The demo does not do this yet.</li><li>Put important links above an endless list, not only in the footer. People may never reach the footer.</li></ul></dd></div>
 <div><dt>Seen in</dt><dd>Instagram and X feeds (infinite), Google results and Amazon (pages).</dd></div>
+<div><dt>Use it in a real product</dt><dd><a href="https://meta.discourse.org/latest" target="_blank" rel="noopener noreferrer">Discourse Meta<span class="k-sr"> (opens in a new tab)</span></a>. Scroll to the end of the topic list and wait a moment. Checked on 2026-12-24.</dd></div>
+<div><dt>Source</dt><dd>Expert advice, <a href="https://www.nngroup.com/articles/infinite-scrolling-tips/#:~:text=it%20is%20hard%20to%20remember%20the%20location%20of%20any%20specific%20item%20and%20return%20to%20it">Nielsen Norman Group, Infinite Scrolling: When to Use It, When to Avoid It</a>: “it is hard to remember the location of any specific item and return to it”. It backs this warning: “anything people return to”. Quote found on 24 Dec 2026.</dd></div>
 <div><dt>Browser support</dt><dd>Works in all major browsers (Baseline Widely available). Browsers support every web feature that the site found in this code.</dd></div>
 </dl>
 <h2 class="k-h">Prompt for an AI assistant</h2>
@@ -107,7 +200,15 @@ What it is: Infinite scroll loads more items when you reach the bottom. It is go
 Also called: endless scroll
 Good for: Casual feeds that people browse.
 Watch out: Search results or anything people return to.
+Use something else when:
+- People look for one item that they know: Search-first navigation
+- People narrow a large set of results: Faceted search &amp; filters
+Make it work for everyone:
+- Mark the current page number with aria-current. Name the arrows &quot;Previous page&quot; and &quot;Next page&quot;. WCAG 2.2, Name, Role, Value (4.1.2). The demo does not do this yet.
+- In an endless feed, give each item its place in the feed with aria-posinset. ARIA APG, Feed. The demo does not do this yet.
+- Put important links above an endless list, not only in the footer. People may never reach the footer.
 Seen in: Instagram and X feeds (infinite), Google results and Amazon (pages)
+Source: Expert advice, Nielsen Norman Group, &quot;Infinite Scrolling: When to Use It, When to Avoid It&quot;: &quot;it is hard to remember the location of any specific item and return to it&quot;. It backs this warning: &quot;anything people return to&quot;. https://www.nngroup.com/articles/infinite-scrolling-tips/ (quote found on 24 Dec 2026)
 Browser support: Works in all major browsers (Baseline Widely available). Browsers support every web feature that the site found in this code.
 
 Requirements:
@@ -119,17 +220,29 @@ Requirements:
 6. Use realistic content instead of lorem ipsum. Do not add features that I did not ask for.
 7. Target browsers: use web features that are Baseline Widely available. If you use newer ones (see Browser support), add a fallback.
 
-Use the kindofui reference code below for the look and behaviour. Adapt it to my project. Do not paste it as is.</code></pre></div>
+Use the kindofui reference code below for the look and behaviour. Adapt it to my project. Do not paste it as is.
+
+States to build. In each one, the first part must stay on the screen, and the second part is what the person can do next:
+- Empty: the items. The end of the list is clear. Next: go back to the top. Example text: &quot;You have seen all the items.&quot; Button: &quot;Back to the top&quot;.
+- Loading: the place in the list. Next: read the items that are here. Example text: &quot;Loading more…&quot;
+- Slow: the place in the list. Next: read on, or load again. Example text: &quot;Still loading. The next items are late.&quot; Button: &quot;Load again&quot;.
+- Error: the items and the place in the list. Next: try again from the same place. Example text: &quot;The next items did not load.&quot; Button: &quot;Try again&quot;.
+- Long text: the full title of each item. Next: read it all.
+- Offline: the items that are here. Next: read them, or try again. Example text: &quot;You are offline. These items stay here.&quot; Button: &quot;Try again&quot;.</code></pre></div>
 <h2 class="k-h">Code</h2>
+<fieldset class="k-pick" id="k-pick" hidden><legend>Code for</legend><label><input type="radio" name="k-fw" value="HTML" checked><span>HTML</span></label><label><input type="radio" name="k-fw" value="React"><span>React</span></label><label><input type="radio" name="k-fw" value="Vue"><span>Vue</span></label></fieldset>
+<div data-k-fw="HTML">
 <div class="k-code"><div class="k-ch"><h3>HTML</h3><button type="button" class="k-btn" data-k-copy aria-label="Copy HTML">Copy</button></div><pre tabindex="0" role="region" aria-label="HTML"><code>&lt;div class=&quot;stage s-inf&quot;&gt;
     &lt;div class=&quot;col&quot;&gt;&lt;span class=&quot;lbl&quot;&gt;Infinite scroll&lt;/span&gt;&lt;div class=&quot;feed&quot; id=&quot;inf-feed&quot; tabindex=&quot;0&quot; role=&quot;region&quot; aria-label=&quot;Feed&quot;&gt;&lt;/div&gt;&lt;span class=&quot;ld&quot;&gt;↓ scroll for more&lt;/span&gt;&lt;/div&gt;
     &lt;div class=&quot;col&quot;&gt;&lt;span class=&quot;lbl&quot;&gt;Pagination&lt;/span&gt;&lt;div class=&quot;feed&quot; id=&quot;pg-feed&quot;&gt;&lt;/div&gt;&lt;div class=&quot;pg&quot; id=&quot;pg-btns&quot;&gt;&lt;/div&gt;&lt;/div&gt;
   &lt;/div&gt;</code></pre></div>
 <div class="k-code"><div class="k-ch"><h3>CSS</h3><button type="button" class="k-btn" data-k-copy aria-label="Copy CSS">Copy</button></div><pre tabindex="0" role="region" aria-label="CSS"><code>:root { --mono: &quot;JetBrains Mono&quot;,ui-monospace,monospace; }
 /* fonts used (all on Google Fonts): JetBrains Mono */
+/* the tag styles of your page do not change this demo */
+.s-inf :where(button) { all: revert; }
 /* base styles the site gives every demo (scoped to this demo) */
 .s-inf, .s-inf *, .s-inf *::before, .s-inf *::after { box-sizing: border-box; }
-.s-inf { position: relative; height: 290px; border-bottom: 1px solid transparent; overflow: hidden; font: 15px/1.55 system-ui, sans-serif; color: #1f2430; color-scheme: light; }
+.s-inf { position: relative; height: 290px; border-bottom: 1px solid transparent; overflow: hidden auto; overflow-wrap: break-word; font: 15px/1.55 system-ui, sans-serif; color: #1f2430; color-scheme: light; }
 .s-inf button { font: inherit; cursor: pointer; }
 .s-inf { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; padding: 12px; background: #f3f4f7; font-size: 11px; color: #2b3040; }
 .s-inf .col { display: grid; grid-template-rows: auto 1fr auto; gap: 6px; min-height: 0; }
@@ -140,8 +253,14 @@ Use the kindofui reference code below for the look and behaviour. Adapt it to my
 .s-inf .pg { display: flex; gap: 4px; justify-content: center; }
 .s-inf .pg button { border: 1px solid #d6dae1; background: #fff; border-radius: 5px; min-width: 24px; height: 24px; font-size: 11px; }
 .s-inf .pg button.on { background: #3557e0; color: #fff; border-color: #3557e0; }</code></pre></div>
-<div class="k-code"><div class="k-ch"><h3>JavaScript</h3><button type="button" class="k-btn" data-k-copy aria-label="Copy JavaScript">Copy</button></div><pre tabindex="0" role="region" aria-label="JavaScript"><code>(() =&gt; {
-  const $ = (s, r = document) =&gt; r.querySelector(s), $$ = (s, r = document) =&gt; [...r.querySelectorAll(s)];
+<div class="k-code"><div class="k-ch"><h3>JavaScript</h3><button type="button" class="k-btn" data-k-copy aria-label="Copy JavaScript">Copy</button></div><pre tabindex="0" role="region" aria-label="JavaScript"><code>document.querySelectorAll('.s-inf:not([data-started])').forEach(demo =&gt; {
+  // An id can be on a page only one time. The second copy gets &quot;-copy2&quot; after each id, the third &quot;-copy3&quot;.
+  let copy = 1; while (document.querySelector(`.s-inf[data-started=&quot;${copy}&quot;]`)) copy++;
+  demo.dataset.started = copy;
+  const end = copy &gt; 1 ? '-copy' + copy : '';
+  const own = id =&gt; id.endsWith(end) ? id : id + end;
+  demo.querySelectorAll('[id]').forEach(el =&gt; { el.id = own(el.id); });
+  const $ = (s, r = demo) =&gt; r.querySelector(s.replace(/#[\w-]+/g, own)), $$ = (s, r = demo) =&gt; [...r.querySelectorAll(s.replace(/#[\w-]+/g, own))];
 
   // infinite + pagination
   const titles=['Morning standup notes','Hiring plan for Q1','Logo feedback round','Pricing page draft','Customer interview #12','Sprint retro','Bug: login timeout','Launch checklist','Holiday calendar','API rate limits','Design crit recap','Onboarding emails'];
@@ -150,9 +269,235 @@ Use the kindofui reference code below for the look and behaviour. Adapt it to my
   more(8);feed.addEventListener('scroll',()=&gt;{if(feed.scrollTop+feed.clientHeight&gt;feed.scrollHeight-20)more(5)},{passive:true});
   const pf=$('#pg-feed'),pb=$('#pg-btns');let pgi=0;
   function rp(){pf.innerHTML=Array.from({length:5},(_,i)=&gt;{const k=pgi*5+i;return `&lt;div class=&quot;it&quot;&gt;#${k+1} ${titles[k%titles.length]}&lt;/div&gt;`}).join('');
-    pb.innerHTML=['‹',1,2,3,'›'].map(x=&gt;`&lt;button class=&quot;${x===pgi+1?'on':''}&quot; data-p=&quot;${x}&quot;&gt;${x}&lt;/button&gt;`).join('')}
-  pb.addEventListener('click',e=&gt;{const p=e.target.dataset.p;if(!p)return;pgi=p==='‹'?Math.max(0,pgi-1):p==='›'?Math.min(2,pgi+1):p-1;rp()});rp();
+    pb.innerHTML=['‹',1,2,3,'›'].map(x=&gt;`&lt;button class=&quot;${x===pgi+1?'on':''}&quot;${x===pgi+1?' aria-current=&quot;page&quot;':''} data-p=&quot;${x}&quot;${x==='‹'?' aria-label=&quot;Previous page&quot;':x==='›'?' aria-label=&quot;Next page&quot;':''}&gt;${x}&lt;/button&gt;`).join('')}
+  pb.addEventListener('click',e=&gt;{const p=e.target.dataset.p;if(!p)return;pgi=p==='‹'?Math.max(0,pgi-1):p==='›'?Math.min(2,pgi+1):p-1;rp();pb.querySelector(`[data-p=&quot;${p}&quot;]`).focus()});rp();
+});</code></pre></div>
+<details class="k-more"><summary>Add the states</summary>
+<p>The code above is the normal version. Put this code after it to get the State menu and all its states.</p>
+<div class="k-add"><div class="k-ch"><h3>CSS for the states</h3><button type="button" class="k-btn" data-k-copy aria-label="Copy CSS for the states">Copy</button></div><pre tabindex="0" role="region" aria-label="CSS for the states"><code>/* ---------- State menu (outside the demo, in the colours of the page) and the parts that a state puts in a demo ---------- */
+.state-menu{display:flex;flex-wrap:wrap;gap:6px 16px;align-items:center;padding:10px 20px;border-bottom:1px solid var(--k-line,var(--line,#d5dae2));background:var(--k-surface,var(--surface,#fff));color:var(--k-muted,var(--muted,#596273));font:400 14px/1.5 system-ui,sans-serif;font-family:var(--body,Figtree,system-ui,sans-serif)}
+.state-menu[hidden]{display:none}
+.state-menu label{display:flex;gap:8px;align-items:center;font-weight:500;color:var(--k-fg,var(--fg,#151821))}
+.state-menu select{min-height:36px;padding:0 8px;border:1px solid var(--k-field,var(--field-line,#6f7888));border-radius:8px;background:var(--k-surface,var(--surface,#fff));color:inherit;font:inherit}
+.state-menu p{flex:1 1 300px;min-width:0;min-height:42px;margin:0;font:inherit}
+.state-menu b{font-weight:600;color:var(--k-fg,var(--fg,#151821))}
+.state-menu select:focus-visible{outline:2px solid var(--k-accent,var(--accent,#3557e0));outline-offset:2px}
+.state-off,.stage[data-state] :is(.bad,.fail){display:none!important}
+.state-box,.state-line{font:500 12.5px/1.45 system-ui,sans-serif;color:#1f2430;text-align:left}
+.state-box p,.state-line p{margin:0;outline-offset:2px}
+.state-box:not(tbody){display:grid;gap:8px;align-content:start;justify-items:start;width:100%;padding:10px}
+tbody.state-box p{padding-top:8px;white-space:normal}
+.state-line{position:sticky;bottom:0;left:0;flex:none;display:flex;flex-wrap:wrap;gap:4px 12px;align-items:center;justify-content:space-between;width:100%;padding:6px 10px;background:#fff}
+.state-line p{flex:1 1 120px}
+:is(.state-box,.state-line) button{flex:none;min-height:32px;padding:4px 11px;border:1px solid #868e9c;border-radius:7px;background:#fff;color:#1f2430;font:inherit;cursor:pointer}
+tbody.state-box button{margin:8px 0}
+:is(.state-box,.state-line) button[aria-disabled=&quot;true&quot;]{color:#5b6475;border-color:#d5dae2;cursor:default}
+.state-bones{height:auto}
+div.state-bones{display:flex;gap:12px;justify-content:space-between;width:100%;padding:5px 0}
+.state-bones i{display:block;height:10px;border-radius:4px;background:#e3e7ee;animation:state-wait 1.6s ease-in-out infinite}
+div.state-bones i:first-child{width:52%}div.state-bones i{width:18%}
+@keyframes state-wait{50%{opacity:.5}}
+@media (hover:hover){:is(.state-box,.state-line) button:not([aria-disabled]):hover{background:#f3f5f8}}
+@media (pointer:coarse){.state-menu select{min-height:44px;font-size:16px}:is(.state-box,.state-line) button{min-height:36px}}
+@media (prefers-reduced-motion:reduce){.state-bones i{animation:none}}
+.s-inf .state-line{border:1px solid #d5dae2;border-radius:6px}
+.s-inf[data-state]:not([data-state=&quot;Normal&quot;],[data-state=&quot;Long text&quot;]) .ld{visibility:hidden}</code></pre></div>
+<div class="k-add"><div class="k-ch"><h3>JavaScript for the states</h3><button type="button" class="k-btn" data-k-copy aria-label="Copy JavaScript for the states">Copy</button></div><pre tabindex="0" role="region" aria-label="JavaScript for the states"><code>(() =&gt; {
+/* stateMenu puts a State menu under a demo. A card has one row for each state:
+   [what must stay, what the person can do, text on the screen, its button, more]
+   area: the part that the data fills. bone: one grey row, times: how many. at: the box that gets the line when the data stays.
+   more: type = words for an empty field, long = longer texts, run = extra steps that return their undo, after = the answer to a request,
+   act = what the button does, end = what happens when the load is done. */
+function stateMenu(st, card) {
+  const make = (tag, name, html) =&gt; { const x = document.createElement(tag); x.className = name; x.innerHTML = html; return x; };
+  const safe = s =&gt; s.replace(/[&amp;&lt;&gt;]/g, c =&gt; ({ '&amp;': '&amp;amp;', '&lt;': '&amp;lt;', '&gt;': '&amp;gt;' }[c])), names = Object.keys(card).filter(k =&gt; /^[A-Z]/.test(k));
+  const bar = make('div', 'state-menu', `&lt;label&gt;State&lt;select&gt;${['Normal', ...names].map(n =&gt; `&lt;option&gt;${n}&lt;/option&gt;`).join('')}&lt;/select&gt;&lt;/label&gt;&lt;p role=&quot;status&quot;&gt;&lt;/p&gt;`);
+  const sel = bar.querySelector('select'), line = bar.querySelector('p'); let undo = [], timer = 0, btn = null;
+  const put = (f, v) =&gt; { f.value = v; f.dispatchEvent(new Event('input', { bubbles: true })); };
+  /* longer words in place of the short ones, also after the demo draws its rows again */
+  const swap = map =&gt; { const w = document.createTreeWalker(st, NodeFilter.SHOW_TEXT); let n; while ((n = w.nextNode())) { const t = n.nodeValue.trim(); if (Object.hasOwn(map, t)) n.nodeValue = n.nodeValue.replace(t, () =&gt; map[t]); } };
+  /* a state can make the demo longer than its frame: with nothing to focus in it, the frame itself takes the focus, so the arrow keys scroll it */
+  let own = false; const reach = () =&gt; { const need = st.scrollHeight &gt; st.clientHeight + 1 &amp;&amp; ![...st.querySelectorAll('a[href],button,input,select,textarea,[tabindex=&quot;0&quot;]')].some(x =&gt; x.checkVisibility()); if (need === own) return; own = need;
+    if (need) { st.tabIndex = 0; st.setAttribute('role', 'group'); st.setAttribute('aria-label', 'Demo'); } else ['tabindex', 'role', 'aria-label'].forEach(a =&gt; st.removeAttribute(a)); };
+  /* done is true when the person or the load ended the state, and false when the menu did */
+  function show(name, done) {
+    const kept = st.contains(document.activeElement); clearTimeout(timer); btn = null; undo.splice(0).reverse().forEach(f =&gt; f(done)); st.dataset.state = sel.value = name; queueMicrotask(reach);
+    if (name === 'Normal') { line.textContent = (card.note || '') + (done ? 'Done. The demo is back to Normal.' : 'Pick a state to see what the demo does then.'); if (done &amp;&amp; kept &amp;&amp; !st.contains(document.activeElement)) { st.tabIndex = -1; st.focus({ preventScroll: true }); } return; }
+    const [stay, next, text = '', act, more] = card[name], o = { ...card, ...more }, keep = /^(Partial|Long|Offline)/.test(name) &amp;&amp; !(more &amp;&amp; more.area), wait = /^(Loading|Slow)/.test(name);
+    line.innerHTML = `&lt;b&gt;Must stay:&lt;/b&gt; ${stay}. &lt;b&gt;The person can:&lt;/b&gt; ${next}.`;
+    const f = o.type &amp;&amp; st.querySelector(o.type[0]);
+    if (f &amp;&amp; (!f.value.trim() || (name === 'Empty' &amp;&amp; f.value === f.defaultValue))) { const was = f.value, v = o.type[1]; put(f, v); undo.push(end =&gt; { if (!end &amp;&amp; f.value === v) put(f, was); }); }
+    if (o.run) undo.push(o.run(st) || (() =&gt; {}));
+    if (o.long &amp;&amp; name === 'Long text') { swap(o.long); const seen = new MutationObserver(() =&gt; swap(o.long)); seen.observe(st, { childList: true, subtree: true }); undo.push(() =&gt; { seen.disconnect(); swap(Object.fromEntries(Object.entries(o.long).map(x =&gt; x.reverse()))); }); }
+    const off = keep || !o.area ? [] : [...st.querySelectorAll(o.area)], last = off[off.length - 1], table = last &amp;&amp; last.tagName === 'TBODY';
+    off.forEach(x =&gt; x.classList.add('state-off')); undo.push(() =&gt; off.forEach(x =&gt; x.classList.remove('state-off')));
+    const say = text &amp;&amp; `&lt;p&gt;${text.replace('{words}', () =&gt; safe(f.value.trim()))}&lt;/p&gt;${act ? `&lt;button type=&quot;button&quot;&gt;${act}&lt;/button&gt;` : ''}`, bones = wait &amp;&amp; last &amp;&amp; o.bone ? `&lt;${table ? 'tr' : 'div'} class=&quot;state-bones&quot; aria-hidden=&quot;true&quot;&gt;${o.bone}&lt;/${table ? 'tr' : 'div'}&gt;`.repeat(o.times - (text ? 1 : 0)) : '';
+    if (say || bones) { const box = make(table ? 'tbody' : 'div', last ? 'state-box' : 'state-line', bones + (table &amp;&amp; say ? `&lt;tr&gt;&lt;td colspan=&quot;9&quot;&gt;${say}&lt;/td&gt;&lt;/tr&gt;` : say)); if (last) last.after(box); else (o.at ? st.querySelector(o.at) : st).append(box); undo.push(() =&gt; box.remove());
+      if ((btn = box.querySelector('button'))) btn.addEventListener('click', () =&gt; { if (btn.ariaDisabled) return; clearTimeout(timer); btn.ariaDisabled = 'true'; btn.textContent = 'One moment';
+        timer = setTimeout(() =&gt; { if (!o.after) { show('Normal', true); if (o.act) o.act(st); return; }
+          const p = box.querySelector('p'), had = document.activeElement === btn; btn.remove(); btn = null; p.textContent = line.textContent = o.after; p.tabIndex = -1; if (had) p.focus({ preventScroll: true }); }, 900); }); }
+    if (name === 'Loading') timer = setTimeout(() =&gt; { show('Normal', true); if (o.end) o.end(st); }, 4000);
+  }
+  sel.addEventListener('change', () =&gt; show(sel.value));
+  st.addEventListener('input', e =&gt; { if (e.isTrusted &amp;&amp; sel.value === 'Empty') show('Normal', true); });
+  /* card.send: a message cannot leave while a state is on, so the send key does what the button of the state does */
+  st.addEventListener('submit', e =&gt; { if (card.send &amp;&amp; !/^(Normal|Empty|Long text)$/.test(sel.value)) { e.preventDefault(); e.stopImmediatePropagation(); if (btn) btn.click(); } }, true);
+  st.after(bar); show('Normal');
+  return on =&gt; { show('Normal'); if (!on) delete st.dataset.state; };
+}
+const stEnd = () =&gt; st =&gt; { const f = st.querySelector('#inf-feed'), hold = e =&gt; e.stopImmediatePropagation(); st.addEventListener('scroll', hold, true); f.scrollTop = 1e6; return () =&gt; st.removeEventListener('scroll', hold, true); };
+const states = {
+  at: '#inf-feed', run: stEnd(), act: st =&gt; st.querySelector('#inf-feed').dispatchEvent(new Event('scroll')),
+  Empty: ['the items. The end of the list is clear', 'go back to the top', 'You have seen all the items.', 'Back to the top', { act: st =&gt; { st.querySelector('#inf-feed').scrollTop = 0; } }],
+  Loading: ['the place in the list', 'read the items that are here', 'Loading more\u2026', '', { end: st =&gt; st.querySelector('#inf-feed').dispatchEvent(new Event('scroll')) }],
+  Slow: ['the place in the list', 'read on, or load again', 'Still loading. The next items are late.', 'Load again'],
+  Error: ['the items and the place in the list', 'try again from the same place', 'The next items did not load.', 'Try again'],
+  'Long text': ['the full title of each item', 'read it all', '', '', { run: st =&gt; { st.querySelector('#inf-feed').scrollTop = 80; }, long: Object.fromEntries([[6, 'Sprint retro'], [8, 'Launch checklist']].map(([n, t]) =&gt; [`#${n} ${t}`, `#${n} ${t}, with the notes from the last two meetings`])) }],
+  Offline: ['the items that are here', 'read them, or try again', 'You are offline. These items stay here.', 'Try again']
+};
+stateMenu(document.querySelector('.s-inf'), states);
 })();</code></pre></div>
+</details>
+</div>
+<div data-k-fw="React" hidden>
+<div class="k-code"><div class="k-ch"><h3>Install</h3><button type="button" class="k-btn" data-k-copy aria-label="Copy Install">Copy</button></div><pre tabindex="0" role="region" aria-label="Install" class="k-wrap"><code>npx shadcn add https://kindofui.vercel.app/r/react-infinite.json</code></pre></div>
+<p>Run the command in the folder of your project. It adds two files to src/kindofui/react: infinite.tsx and infinite.css.</p>
+<div class="k-code"><div class="k-ch"><h3>Example</h3><button type="button" class="k-btn" data-k-copy aria-label="Copy Example">Copy</button></div><pre tabindex="0" role="region" aria-label="Example"><code>import { useEffect, useState } from 'react';
+import { InfiniteList, Pagination } from './kindofui/react/infinite';
+
+const titles = ['Morning standup notes', 'Hiring plan for Q1', 'Logo feedback round', 'Pricing page draft', 'Customer interview #12', 'Sprint retro', 'Bug: login timeout', 'Launch checklist', 'Holiday calendar', 'API rate limits', 'Design crit recap', 'Onboarding emails'];
+const notes = Array.from({ length: 30 }, (_, i) =&gt; ({ id: i + 1, title: titles[i % titles.length] }));
+
+export default function App() {
+  const [count, setCount] = useState(8);
+  const [loading, setLoading] = useState(false);
+  const [page, setPage] = useState(1);
+
+  // Load the next items from your server here.
+  useEffect(() =&gt; {
+    if (!loading) return;
+    const timer = setTimeout(() =&gt; { setCount(c =&gt; Math.min(notes.length, c + 5)); setLoading(false); }, 300);
+    return () =&gt; clearTimeout(timer);
+  }, [loading]);
+
+  return (
+    &lt;&gt;
+      &lt;InfiniteList label=&quot;Notes&quot; style={{ height: 200 }} items={notes.slice(0, count)} itemKey={n =&gt; n.id} loading={loading} end={count === notes.length} onMore={() =&gt; setLoading(true)}
+        note={loading ? 'Loading…' : count === notes.length ? 'All 30 notes are here' : '↓ scroll for more'}&gt;{n =&gt; `#${n.id} ${n.title}`}&lt;/InfiniteList&gt;
+      &lt;br /&gt;
+      &lt;ul style={{ margin: 0, paddingLeft: 18, fontSize: 12 }}&gt;{notes.slice(page * 5 - 5, page * 5).map(n =&gt; &lt;li key={n.id}&gt;{n.title}&lt;/li&gt;)}&lt;/ul&gt;
+      &lt;Pagination label=&quot;Pages of notes&quot; page={page} pages={6} onPageChange={setPage} /&gt;
+    &lt;/&gt;
+  );
+}</code></pre></div>
+<div class="k-code"><div class="k-ch"><h3>infinite.tsx</h3><button type="button" class="k-btn" data-k-copy aria-label="Copy infinite.tsx">Copy</button></div><pre tabindex="0" role="region" aria-label="infinite.tsx"><code>// Infinite scroll vs pagination, from kindofui: https://kindofui.vercel.app/patterns/infinite
+// SPDX-License-Identifier: MIT-0
+'use client';
+import { useEffect, useRef } from 'react';
+import type { ComponentProps, ReactNode } from 'react';
+import './infinite.css';
+
+export type InfiniteListProps&lt;T&gt; = Omit&lt;ComponentProps&lt;'div'&gt;, 'children'&gt; &amp; {
+  /** The name of the list, for a screen reader. */
+  label: string;
+  items: readonly T[];
+  itemKey: (item: T) =&gt; string | number;
+  children: (item: T) =&gt; ReactNode;
+  /** Loads the next items. It runs when the end of the list is near. */
+  onMore: () =&gt; void;
+  /** Set it while the next items load, so that onMore does not run twice. */
+  loading?: boolean;
+  /** There are no more items. */
+  end?: boolean;
+  /** The line under the list, for example &quot;Loading…&quot; or &quot;All 60 notes are here&quot;. */
+  note?: ReactNode;
+};
+
+/** A list with its own scroll. Give it a height with style or a class. */
+export function InfiniteList&lt;T&gt;({ label, items, itemKey, children, onMore, loading = false, end = false, note, className = '', ...rest }: InfiniteListProps&lt;T&gt;) {
+  const box = useRef&lt;HTMLDivElement&gt;(null);
+  const last = useRef&lt;HTMLDivElement&gt;(null);
+  const more = useRef(onMore);
+  useEffect(() =&gt; { more.current = onMore; });
+
+  // Looks again after each load, so a tall list fills up.
+  useEffect(() =&gt; {
+    if (loading || end || !last.current) return;
+    const watch = new IntersectionObserver(seen =&gt; { if (seen.some(s =&gt; s.isIntersecting)) more.current(); }, { root: box.current, rootMargin: '20px' });
+    watch.observe(last.current);
+    return () =&gt; watch.disconnect();
+  }, [loading, end, items.length]);
+
+  return (
+    &lt;div {...rest} className={`kui-infinite col ${className}`.trim()}&gt;
+      &lt;div ref={box} className=&quot;feed&quot; role=&quot;region&quot; aria-label={label} tabIndex={0} aria-busy={loading}&gt;
+        {items.map(x =&gt; &lt;div key={itemKey(x)} className=&quot;it&quot;&gt;{children(x)}&lt;/div&gt;)}
+        &lt;div ref={last} /&gt;
+      &lt;/div&gt;
+      &lt;span className=&quot;ld&quot; role=&quot;status&quot;&gt;{note}&lt;/span&gt;
+    &lt;/div&gt;
+  );
+}
+
+const TEXTS = { previous: 'Previous page', next: 'Next page', page: (n: number) =&gt; `Page ${n}` };
+
+export type PaginationProps = Omit&lt;ComponentProps&lt;'nav'&gt;, 'children'&gt; &amp; {
+  /** The name of the row of pages, for a screen reader. */
+  label: string;
+  /** The page that is open. The first one is 1. */
+  page: number;
+  pages: number;
+  onPageChange: (page: number) =&gt; void;
+  /** Your own words, for example in another language. */
+  texts?: Partial&lt;typeof TEXTS&gt;;
+};
+
+/** Up to 7 pages show all numbers. With more pages, the first, the last and the ones near the open page show. */
+export function Pagination({ label, page, pages, onPageChange, texts, className = '', ...rest }: PaginationProps) {
+  const t = { ...TEXTS, ...texts };
+  const all = Array.from({ length: pages }, (_, i) =&gt; i + 1);
+  const shown = pages &lt;= 7 ? all : all.filter(n =&gt; n === 1 || n === pages || Math.abs(n - page) &lt;= 1 || (page &lt;= 3 &amp;&amp; n &lt;= 4) || (page &gt;= pages - 2 &amp;&amp; n &gt;= pages - 3));
+  const go = (n: number) =&gt; { if (n &gt;= 1 &amp;&amp; n &lt;= pages &amp;&amp; n !== page) onPageChange(n); };
+
+  return (
+    &lt;nav aria-label={label} {...rest} className={`kui-infinite pg ${className}`.trim()}&gt;
+      &lt;button type=&quot;button&quot; aria-label={t.previous} aria-disabled={page &lt;= 1} onClick={() =&gt; go(page - 1)}&gt;‹&lt;/button&gt;
+      {shown.map((n, i) =&gt; [
+        i &gt; 0 &amp;&amp; n - (shown[i - 1] ?? n) &gt; 1 &amp;&amp; &lt;span key={`gap${n}`}&gt;…&lt;/span&gt;,
+        &lt;button key={n} type=&quot;button&quot; className={n === page ? 'on' : undefined} aria-label={t.page(n)} aria-current={n === page ? 'page' : undefined} onClick={() =&gt; go(n)}&gt;{n}&lt;/button&gt;
+      ])}
+      &lt;button type=&quot;button&quot; aria-label={t.next} aria-disabled={page &gt;= pages} onClick={() =&gt; go(page + 1)}&gt;›&lt;/button&gt;
+    &lt;/nav&gt;
+  );
+}</code></pre></div>
+<div class="k-code"><div class="k-ch"><h3>infinite.css</h3><button type="button" class="k-btn" data-k-copy aria-label="Copy infinite.css">Copy</button></div><pre tabindex="0" role="region" aria-label="infinite.css"><code>/* Infinite scroll vs pagination, from kindofui: https://kindofui.vercel.app/patterns/infinite
+   SPDX-License-Identifier: MIT-0 */
+.kui-infinite { --mono: &quot;JetBrains Mono&quot;,ui-monospace,monospace; position: relative; overflow-wrap: break-word; font: 15px/1.55 system-ui, sans-serif; color-scheme: light; font-size: 11px; color: #2b3040; }
+/* fonts used (all on Google Fonts): JetBrains Mono */
+.kui-infinite, .kui-infinite *, .kui-infinite *::before, .kui-infinite *::after { box-sizing: border-box; }
+.kui-infinite button { font: inherit; cursor: pointer; }
+.kui-infinite.col { display: grid; gap: 6px; min-height: 0; grid-template-rows: 1fr auto; }
+.kui-infinite .feed { overflow-y: auto; display: grid; gap: 5px; align-content: start; padding-right: 2px; }
+.kui-infinite .it { border: 1px solid #e3e6ec; border-radius: 6px; padding: 7px 8px; background: #fff; }
+.kui-infinite .ld { text-align: center; color: #6e6e6e; padding: 4px; }
+.kui-infinite.pg { display: flex; gap: 4px; justify-content: center; flex-wrap: wrap; align-items: center; margin-top: 8px; }
+.kui-infinite.pg button { border: 1px solid #d6dae1; background: #fff; border-radius: 5px; min-width: 24px; height: 24px; font-size: 11px; padding: 1px 6px; color: inherit; }
+.kui-infinite.pg button.on { background: #3557e0; color: #fff; border-color: #3557e0; }
+.kui-infinite.pg button[aria-disabled=&quot;true&quot;] { color: #6e6e6e; cursor: default; }</code></pre></div>
+<p>This is a React 19 component with TypeScript types. It uses only React and plain CSS. The files are yours, so you can change them.</p>
+</div>
+<div data-k-fw="Vue" hidden>
+<div class="k-code"><div class="k-ch"><h3>Install</h3><button type="button" class="k-btn" data-k-copy aria-label="Copy Install">Copy</button></div><pre tabindex="0" role="region" aria-label="Install" class="k-wrap"><code>npx shadcn add https://kindofui.vercel.app/r/infinite.json</code></pre></div>
+<p>Run the command in the folder of your project. It adds one file: <code>src/kindofui/infinite.js</code>. <a href="/parts/infinite.js" download>Or download the file.</a></p>
+<div class="k-code"><div class="k-ch"><h3>Use in Vue</h3><button type="button" class="k-btn" data-k-copy aria-label="Copy Use in Vue">Copy</button></div><pre tabindex="0" role="region" aria-label="Use in Vue" class="k-wrap"><code>&lt;script setup&gt;
+import './kindofui/infinite.js';
+&lt;/script&gt;
+
+&lt;template&gt;
+  &lt;component is=&quot;kui-infinite&quot; /&gt;
+&lt;/template&gt;</code></pre></div>
+<p>This is a custom element: one file that makes a new HTML tag. The text and data are fixed until you edit the file. The CSS of your page does not style the parts inside it. A value that a person enters does not go out with your form.</p>
+</div>
 <h2 class="k-h">More in Components and UX patterns</h2>
 <ul class="k-links">
 <li><a href="/patterns/disclosure">Progressive disclosure</a><span>Show the few options most people need. Hide the rest behind &quot;Advanced&quot; or &quot;Show more&quot; until someone asks for them.</span></li>
@@ -166,8 +511,14 @@ Use the kindofui reference code below for the look and behaviour. Adapt it to my
 <div id="k-say" role="status" style="position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)"></div>
 </div>
 <script>
-(() => {
-  const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
+document.querySelectorAll('.s-inf:not([data-started])').forEach(demo => {
+  // An id can be on a page only one time. The second copy gets "-copy2" after each id, the third "-copy3".
+  let copy = 1; while (document.querySelector(`.s-inf[data-started="${copy}"]`)) copy++;
+  demo.dataset.started = copy;
+  const end = copy > 1 ? '-copy' + copy : '';
+  const own = id => id.endsWith(end) ? id : id + end;
+  demo.querySelectorAll('[id]').forEach(el => { el.id = own(el.id); });
+  const $ = (s, r = demo) => r.querySelector(s.replace(/#[\w-]+/g, own)), $$ = (s, r = demo) => [...r.querySelectorAll(s.replace(/#[\w-]+/g, own))];
 
   // infinite + pagination
   const titles=['Morning standup notes','Hiring plan for Q1','Logo feedback round','Pricing page draft','Customer interview #12','Sprint retro','Bug: login timeout','Launch checklist','Holiday calendar','API rate limits','Design crit recap','Onboarding emails'];
@@ -176,19 +527,127 @@ Use the kindofui reference code below for the look and behaviour. Adapt it to my
   more(8);feed.addEventListener('scroll',()=>{if(feed.scrollTop+feed.clientHeight>feed.scrollHeight-20)more(5)},{passive:true});
   const pf=$('#pg-feed'),pb=$('#pg-btns');let pgi=0;
   function rp(){pf.innerHTML=Array.from({length:5},(_,i)=>{const k=pgi*5+i;return `<div class="it">#${k+1} ${titles[k%titles.length]}</div>`}).join('');
-    pb.innerHTML=['‹',1,2,3,'›'].map(x=>`<button class="${x===pgi+1?'on':''}" data-p="${x}">${x}</button>`).join('')}
-  pb.addEventListener('click',e=>{const p=e.target.dataset.p;if(!p)return;pgi=p==='‹'?Math.max(0,pgi-1):p==='›'?Math.min(2,pgi+1):p-1;rp()});rp();
+    pb.innerHTML=['‹',1,2,3,'›'].map(x=>`<button class="${x===pgi+1?'on':''}"${x===pgi+1?' aria-current="page"':''} data-p="${x}"${x==='‹'?' aria-label="Previous page"':x==='›'?' aria-label="Next page"':''}>${x}</button>`).join('')}
+  pb.addEventListener('click',e=>{const p=e.target.dataset.p;if(!p)return;pgi=p==='‹'?Math.max(0,pgi-1):p==='›'?Math.min(2,pgi+1):p-1;rp();pb.querySelector(`[data-p="${p}"]`).focus()});rp();
+});
+</script>
+<script>
+(() => {
+/* stateMenu puts a State menu under a demo. A card has one row for each state:
+   [what must stay, what the person can do, text on the screen, its button, more]
+   area: the part that the data fills. bone: one grey row, times: how many. at: the box that gets the line when the data stays.
+   more: type = words for an empty field, long = longer texts, run = extra steps that return their undo, after = the answer to a request,
+   act = what the button does, end = what happens when the load is done. */
+function stateMenu(st, card) {
+  const make = (tag, name, html) => { const x = document.createElement(tag); x.className = name; x.innerHTML = html; return x; };
+  const safe = s => s.replace(/[&<>]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;' }[c])), names = Object.keys(card).filter(k => /^[A-Z]/.test(k));
+  const bar = make('div', 'state-menu', `<label>State<select>${['Normal', ...names].map(n => `<option>${n}</option>`).join('')}</select></label><p role="status"></p>`);
+  const sel = bar.querySelector('select'), line = bar.querySelector('p'); let undo = [], timer = 0, btn = null;
+  const put = (f, v) => { f.value = v; f.dispatchEvent(new Event('input', { bubbles: true })); };
+  /* longer words in place of the short ones, also after the demo draws its rows again */
+  const swap = map => { const w = document.createTreeWalker(st, NodeFilter.SHOW_TEXT); let n; while ((n = w.nextNode())) { const t = n.nodeValue.trim(); if (Object.hasOwn(map, t)) n.nodeValue = n.nodeValue.replace(t, () => map[t]); } };
+  /* a state can make the demo longer than its frame: with nothing to focus in it, the frame itself takes the focus, so the arrow keys scroll it */
+  let own = false; const reach = () => { const need = st.scrollHeight > st.clientHeight + 1 && ![...st.querySelectorAll('a[href],button,input,select,textarea,[tabindex="0"]')].some(x => x.checkVisibility()); if (need === own) return; own = need;
+    if (need) { st.tabIndex = 0; st.setAttribute('role', 'group'); st.setAttribute('aria-label', 'Demo'); } else ['tabindex', 'role', 'aria-label'].forEach(a => st.removeAttribute(a)); };
+  /* done is true when the person or the load ended the state, and false when the menu did */
+  function show(name, done) {
+    const kept = st.contains(document.activeElement); clearTimeout(timer); btn = null; undo.splice(0).reverse().forEach(f => f(done)); st.dataset.state = sel.value = name; queueMicrotask(reach);
+    if (name === 'Normal') { line.textContent = (card.note || '') + (done ? 'Done. The demo is back to Normal.' : 'Pick a state to see what the demo does then.'); if (done && kept && !st.contains(document.activeElement)) { st.tabIndex = -1; st.focus({ preventScroll: true }); } return; }
+    const [stay, next, text = '', act, more] = card[name], o = { ...card, ...more }, keep = /^(Partial|Long|Offline)/.test(name) && !(more && more.area), wait = /^(Loading|Slow)/.test(name);
+    line.innerHTML = `<b>Must stay:</b> ${stay}. <b>The person can:</b> ${next}.`;
+    const f = o.type && st.querySelector(o.type[0]);
+    if (f && (!f.value.trim() || (name === 'Empty' && f.value === f.defaultValue))) { const was = f.value, v = o.type[1]; put(f, v); undo.push(end => { if (!end && f.value === v) put(f, was); }); }
+    if (o.run) undo.push(o.run(st) || (() => {}));
+    if (o.long && name === 'Long text') { swap(o.long); const seen = new MutationObserver(() => swap(o.long)); seen.observe(st, { childList: true, subtree: true }); undo.push(() => { seen.disconnect(); swap(Object.fromEntries(Object.entries(o.long).map(x => x.reverse()))); }); }
+    const off = keep || !o.area ? [] : [...st.querySelectorAll(o.area)], last = off[off.length - 1], table = last && last.tagName === 'TBODY';
+    off.forEach(x => x.classList.add('state-off')); undo.push(() => off.forEach(x => x.classList.remove('state-off')));
+    const say = text && `<p>${text.replace('{words}', () => safe(f.value.trim()))}</p>${act ? `<button type="button">${act}</button>` : ''}`, bones = wait && last && o.bone ? `<${table ? 'tr' : 'div'} class="state-bones" aria-hidden="true">${o.bone}</${table ? 'tr' : 'div'}>`.repeat(o.times - (text ? 1 : 0)) : '';
+    if (say || bones) { const box = make(table ? 'tbody' : 'div', last ? 'state-box' : 'state-line', bones + (table && say ? `<tr><td colspan="9">${say}</td></tr>` : say)); if (last) last.after(box); else (o.at ? st.querySelector(o.at) : st).append(box); undo.push(() => box.remove());
+      if ((btn = box.querySelector('button'))) btn.addEventListener('click', () => { if (btn.ariaDisabled) return; clearTimeout(timer); btn.ariaDisabled = 'true'; btn.textContent = 'One moment';
+        timer = setTimeout(() => { if (!o.after) { show('Normal', true); if (o.act) o.act(st); return; }
+          const p = box.querySelector('p'), had = document.activeElement === btn; btn.remove(); btn = null; p.textContent = line.textContent = o.after; p.tabIndex = -1; if (had) p.focus({ preventScroll: true }); }, 900); }); }
+    if (name === 'Loading') timer = setTimeout(() => { show('Normal', true); if (o.end) o.end(st); }, 4000);
+  }
+  sel.addEventListener('change', () => show(sel.value));
+  st.addEventListener('input', e => { if (e.isTrusted && sel.value === 'Empty') show('Normal', true); });
+  /* card.send: a message cannot leave while a state is on, so the send key does what the button of the state does */
+  st.addEventListener('submit', e => { if (card.send && !/^(Normal|Empty|Long text)$/.test(sel.value)) { e.preventDefault(); e.stopImmediatePropagation(); if (btn) btn.click(); } }, true);
+  st.after(bar); show('Normal');
+  return on => { show('Normal'); if (!on) delete st.dataset.state; };
+}
+const stEnd = () => st => { const f = st.querySelector('#inf-feed'), hold = e => e.stopImmediatePropagation(); st.addEventListener('scroll', hold, true); f.scrollTop = 1e6; return () => st.removeEventListener('scroll', hold, true); };
+const states = {
+  at: '#inf-feed', run: stEnd(), act: st => st.querySelector('#inf-feed').dispatchEvent(new Event('scroll')),
+  Empty: ['the items. The end of the list is clear', 'go back to the top', 'You have seen all the items.', 'Back to the top', { act: st => { st.querySelector('#inf-feed').scrollTop = 0; } }],
+  Loading: ['the place in the list', 'read the items that are here', 'Loading more\u2026', '', { end: st => st.querySelector('#inf-feed').dispatchEvent(new Event('scroll')) }],
+  Slow: ['the place in the list', 'read on, or load again', 'Still loading. The next items are late.', 'Load again'],
+  Error: ['the items and the place in the list', 'try again from the same place', 'The next items did not load.', 'Try again'],
+  'Long text': ['the full title of each item', 'read it all', '', '', { run: st => { st.querySelector('#inf-feed').scrollTop = 80; }, long: Object.fromEntries([[6, 'Sprint retro'], [8, 'Launch checklist']].map(([n, t]) => [`#${n} ${t}`, `#${n} ${t}, with the notes from the last two meetings`])) }],
+  Offline: ['the items that are here', 'read them, or try again', 'You are offline. These items stay here.', 'Try again']
+};
+stateMenu(document.querySelector('.s-inf'), states);
+})();
+</script>
+<script>
+(() => {
+/* ---------- Break it, the button: only the open card and the pattern page have it. The first press loads the tool (src/break/break-it.js) ---------- */
+/* stands under the demo, in one bar with the State menu. code() gives the html, css and js that visitors copy. Returns a switch: true puts the bar in, false takes it out */
+function breakBar(stage, id, code) {
+  if (/^(kinetic|genz)$/.test(id)) return () => {};   /* a moving band of words and a collage: nothing to press, and their words run over the edges on purpose */
+  const root = document.createElement('div'); root.className = 'brk'; root.innerHTML = '<div class="brk-bar"><button type="button" class="brk-open" aria-expanded="false">Break it</button></div><p class="brk-say" role="status">Put this demo under stress. The result is measured here, in your browser.</p>';
+  const open = root.querySelector('button'), line = root.querySelector('p'); let tool = null, menu = null;
+  const load = () => window.kuiBreakIt ? 0 : new Promise((ok, no) => { const s = document.createElement('script'); s.src = '/patterns/break-it.js'; s.onload = ok; s.onerror = () => { s.remove(); no(); }; document.head.append(s); });
+  open.addEventListener('click', async () => { if (!tool) { try { await load(); } catch (_) { root.classList.remove('brk-two'); line.textContent = 'This tool did not load. Check the network, then press the button again.'; return; } root.classList.toggle('brk-two', !!menu); tool = tool || window.kuiBreakIt(stage, id, code, root); } tool(open.ariaExpanded !== 'true'); });
+  return on => { if (!on) { if (tool) tool(false); if (menu) stage.after(menu); root.remove(); return; }
+    menu = stage.parentNode.querySelector('.state-menu'); stage.after(root); if (!menu) return; root.prepend(menu); root.classList.add('brk-two');
+    /* "Long text" is in this bar, where it works together with the other stresses. The State menu keeps it in the code and in the prompt */
+    const o = [...menu.querySelectorAll('option')].find(x => x.textContent === 'Long text'); if (o) o.remove(); };
+}
+const st = document.querySelector('.k-demo .stage'), c = n => { const p = document.querySelector('[data-k-fw="HTML"] pre[aria-label="' + n + '"]'); return p ? p.textContent : ''; };
+breakBar(st, 'infinite', () => ({ html: c('HTML'), css: c('CSS'), js: c('JavaScript') }))(true);
+/* ---------- A demo that scrolls and holds nothing to focus: its frame takes the focus, so the arrow keys scroll it in every browser ---------- */
+/* Also on the pattern pages. Only while it scrolls. Copied code does not have it. A card is measured when it comes near the screen, not when the page loads */
+function rollKeys(stages) {
+  const FOC = 'a[href],button,input,select,textarea,summary,[tabindex],[contenteditable=true]', mine = new WeakMap();
+  const rolls = e => { const h = e.scrollHeight > e.clientHeight + 1, w = e.scrollWidth > e.clientWidth + 1; if ((!h && !w) || !e.clientWidth) return false; const c = e.ownerDocument.defaultView.getComputedStyle(e); return (h && /auto|scroll/.test(c.overflowY)) || (w && /auto|scroll/.test(c.overflowX)); };
+  const holds = e => [...e.querySelectorAll(FOC)].some(x => !mine.has(x) && x.tabIndex >= 0 && !x.disabled && x.checkVisibility({ visibilityProperty: true }));
+  function check(st) {
+    /* the keys of a list box or a menu come from its own control */
+    const all = [st, ...st.querySelectorAll('*')], on = all.filter(e => rolls(e) && (mine.has(e) || !e.matches('[tabindex="0"],input,select,textarea,[role=listbox],[role=menu]')) && !e.closest('[aria-hidden=true],[inert]') && !holds(e));
+    for (const e of all) {
+      if (on.includes(e)) { const add = mine.get(e) || {}; mine.set(e, add);
+        if (!e.hasAttribute('role') && /^(DIV|SPAN|PRE|FIGURE)$/.test(e.tagName)) add.role = 'group';
+        if (!e.hasAttribute('aria-label') && !e.hasAttribute('aria-labelledby')) add['aria-label'] = e === st ? 'Demo, scrolls' : 'Part of the demo, scrolls';
+        Object.assign(add, { tabindex: '0', 'data-roll': '' }); for (const k in add) if (e.getAttribute(k) !== add[k]) e.setAttribute(k, add[k]);
+      } else if (mine.has(e) && e !== e.ownerDocument.activeElement) { for (const k in mine.get(e)) e.removeAttribute(k); mine.delete(e); }
+    }
+  }
+  const wait = new Set(), soon = st => { if (!st || wait.has(st)) return; wait.add(st); setTimeout(() => { wait.delete(st); check(st); }, 300); };
+  const size = new ResizeObserver(es => es.forEach(x => soon(x.target)));
+  const words = new MutationObserver(ms => ms.forEach(m => soon((m.target.closest ? m.target : m.target.parentElement).closest('.stage'))));
+  const near = new IntersectionObserver(es => es.forEach(x => { if (!x.isIntersecting) return; near.unobserve(x.target); check(x.target); size.observe(x.target); words.observe(x.target, { childList: true, subtree: true, attributes: true, attributeFilter: ['hidden', 'data-state'] }); }), { rootMargin: '200px 0px' });
+  stages.forEach(st => near.observe(st));
+  return check;
+}
+window.kuiRolls = rollKeys([st]);
 })();
 </script>
 <script>
 (() => {
   const say = document.getElementById('k-say');
   document.querySelectorAll('[data-k-copy]').forEach(b => b.addEventListener('click', async () => {
-    const pre = b.closest('.k-code').querySelector('pre'); let ok = true;
+    const pre = b.closest('.k-code,.k-add').querySelector('pre'); let ok = true;
     try { await navigator.clipboard.writeText(pre.textContent); } catch (_) { ok = false; const r = document.createRange(); r.selectNodeContents(pre); const s = getSelection(); s.removeAllRanges(); s.addRange(r); }
     b.textContent = ok ? 'Copied' : 'Press Ctrl+C'; say.textContent = ok ? 'Copied' : 'The text is selected. Press Ctrl+C to copy it.';
     setTimeout(() => { b.textContent = 'Copy'; say.textContent = ''; }, 2000);
   }));
+})();
+(() => {
+  const pick = document.getElementById('k-pick'), show = v => document.querySelectorAll('[data-k-fw]').forEach(e => { e.hidden = e.dataset.kFw !== v; });
+  pick.hidden = false; let v = null; try { v = localStorage.getItem('kui-code'); } catch (_) {}
+  const old = [...pick.querySelectorAll('input')].find(i => i.value === v); if (old) old.checked = true;
+  show(pick.querySelector('input:checked').value);
+  pick.addEventListener('change', e => { show(e.target.value); try { localStorage.setItem('kui-code', e.target.value); } catch (_) {} });
 })();
 </script>
 </body>

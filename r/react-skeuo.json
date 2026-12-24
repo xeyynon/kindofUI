@@ -1,0 +1,25 @@
+{
+ "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+ "name": "react-skeuo",
+ "type": "registry:item",
+ "title": "Skeuomorphism for React",
+ "description": "Digital objects copy real materials: leather, wood, paper, brushed metal. The switch flips like a physical one.",
+ "categories": [
+  "styles"
+ ],
+ "files": [
+  {
+   "path": "react/skeuo.tsx",
+   "type": "registry:file",
+   "target": "~/src/kindofui/react/skeuo.tsx",
+   "content": "// Skeuomorphism, from kindofui: https://kindofui.vercel.app/patterns/skeuo\n// SPDX-License-Identifier: MIT-0\n'use client';\nimport { useState } from 'react';\nimport type { ComponentProps, ReactNode } from 'react';\nimport './skeuo.css';\n\nexport type LeatherPadProps = Omit<ComponentProps<'div'>, 'title'> & { title: ReactNode };\n\n/** A yellow writing pad with a leather top. The handwriting is the font Caveat: load it on your page, or another script font shows. */\nexport function LeatherPad({ title, className = '', children, ...rest }: LeatherPadProps) {\n  return <div {...rest} className={`kui-skeuo pad ${className}`.trim()}><div className=\"lea\">{title}</div><div className=\"paper\">{children}</div></div>;\n}\n\nexport type MetalSwitchProps = Omit<ComponentProps<'button'>, 'aria-pressed' | 'children'> & {\n  label: string;\n  /** Leave it out, and the switch keeps its own state. */\n  on?: boolean;\n  defaultOn?: boolean;\n  onChangeOn?: (on: boolean) => void;\n};\n\n/** A switch with a metal knob. The label has light text for a dark background, for example wood. */\nexport function MetalSwitch({ label, on, defaultOn = false, onChangeOn, onClick, className = '', ...rest }: MetalSwitchProps) {\n  const [own, setOwn] = useState(defaultOn);\n  const now = on ?? own;\n\n  return (\n    <label className={`kui-skeuo ${className}`.trim()}>{label}\n      <button type=\"button\" {...rest} className=\"sw\" aria-label={label} aria-pressed={now}\n        onClick={e => { onClick?.(e); if (e.defaultPrevented) return; if (on === undefined) setOwn(!now); onChangeOn?.(!now); }} />\n    </label>\n  );\n}\n"
+  },
+  {
+   "path": "react/skeuo.css",
+   "type": "registry:file",
+   "target": "~/src/kindofui/react/skeuo.css",
+   "content": "/* Skeuomorphism, from kindofui: https://kindofui.vercel.app/patterns/skeuo\n   SPDX-License-Identifier: MIT-0 */\n.kui-skeuo { --accent: #3557e0; position: relative; overflow-wrap: break-word; font: 15px/1.55 system-ui, sans-serif; color: #1f2430; color-scheme: light; align-items: safe center; justify-content: center; display: block; }\n/* fonts used (all on Google Fonts): Caveat */\n.kui-skeuo, .kui-skeuo *, .kui-skeuo *::before, .kui-skeuo *::after { box-sizing: border-box; }\n.kui-skeuo button { font: inherit; cursor: pointer; }\n.kui-skeuo.pad { width: 190px; border-radius: 8px; overflow: hidden; box-shadow: 0 12px 24px rgba(0,0,0,.45); }\n.kui-skeuo .lea { background: linear-gradient(#6b3a1f,#4e2913); height: 38px; position: relative; color: #f0d9b5; font: 600 13px Georgia,serif; display: grid; place-items: center; text-shadow: 0 -1px 0 #2a1408; }\n.kui-skeuo .lea::after { content: \"\"; position: absolute; inset: 5px; border: 1.5px dashed #c99a62; border-radius: 4px; }\n.kui-skeuo .paper { background: #fff7c2; background-image: repeating-linear-gradient(#fff7c2 0 21px,#b9cde4 21px 22px); padding: 6px 12px 10px 26px; font: 500 18px/22px \"Caveat\",cursive; color: #2c3e67; border-left: 2px solid #e8a6a6; min-height: 150px; }\n.kui-skeuo .sw { width: 72px; height: 34px; border-radius: 17px; background: linear-gradient(#5a5f66,#9aa0a8); box-shadow: inset 0 2px 5px rgba(0,0,0,.6),0 1px 0 rgba(255,255,255,.3); position: relative; border: 0; padding: 0; }\n.kui-skeuo .sw::after { content: \"\"; position: absolute; top: 2px; left: 2px; width: 30px; height: 30px; border-radius: 50%; background: radial-gradient(circle at 35% 30%,#fff,#c9ccd1 55%,#8e939b); box-shadow: 0 2px 4px rgba(0,0,0,.5); transition: left .2s; }\n.kui-skeuo .sw[aria-pressed=\"true\"] { background: linear-gradient(#2f7d32,#5cbf60); }\n.kui-skeuo .sw[aria-pressed=\"true\"]::after { left: 40px; }\nlabel.kui-skeuo { color: #f3e2c7; font: 600 11px Georgia,serif; display: grid; gap: 6px; justify-items: center; text-shadow: 0 1px 1px #000; }\n.kui-skeuo .sw:focus-visible { outline: 3px solid #fff; outline-offset: 2px; }\n@media (prefers-reduced-motion: reduce) {\n  .kui-skeuo .sw::after { transition: none; }\n}\n"
+  }
+ ],
+ "docs": "React 19 and TypeScript. Import from ./kindofui/react/skeuo. Help: https://kindofui.vercel.app/patterns/skeuo"
+}

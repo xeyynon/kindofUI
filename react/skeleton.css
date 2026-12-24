@@ -1,0 +1,15 @@
+/* Skeleton loading, from kindofui: https://kindofui.vercel.app/patterns/skeleton
+   SPDX-License-Identifier: MIT-0 */
+.kui-skeleton { --mono: "JetBrains Mono",ui-monospace,monospace; position: relative; font: 15px/1.55 system-ui, sans-serif; color-scheme: light; overflow-wrap: anywhere; font-size: 11px; color: #1f2430; display: block; }
+/* fonts used (all on Google Fonts): JetBrains Mono */
+.kui-skeleton, .kui-skeleton *, .kui-skeleton *::before, .kui-skeleton *::after { box-sizing: border-box; }
+.kui-skeleton button { font: inherit; cursor: pointer; }
+.kui-skeleton .post { border: 1px solid #eef0f3; border-radius: 8px; padding: 8px; display: grid; gap: 6px; }
+.kui-skeleton .row { display: flex; gap: 6px; align-items: center; }
+.kui-skeleton.sk { position: relative; overflow: hidden; background: #eceef2; border-radius: 4px; flex: none; max-width: 100%; }
+.kui-skeleton.sk::after { content: ""; position: absolute; inset: 0; background: linear-gradient(90deg,rgba(247,248,250,0) 20%,#f7f8fa 50%,rgba(247,248,250,0) 80%); animation: kui-skeleton-shim 1.3s linear infinite; }
+@keyframes kui-skeleton-shim { from{transform:translateX(-100%)}to{transform:translateX(100%)} }
+.kui-skeleton.sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+@media (prefers-reduced-motion:reduce) {
+  .kui-skeleton.sk::after { animation: none; }
+}

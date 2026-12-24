@@ -1,0 +1,19 @@
+{
+ "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+ "name": "duotone",
+ "type": "registry:item",
+ "title": "Duotone",
+ "description": "A photo reduced to just two colors, one for shadows and one for highlights, often with bold type on top.",
+ "categories": [
+  "styles"
+ ],
+ "files": [
+  {
+   "path": "parts/duotone.js",
+   "type": "registry:file",
+   "target": "~/src/kindofui/duotone.js",
+   "content": "// Duotone, from kindofui: https://kindofui.vercel.app/patterns/duotone\n// SPDX-License-Identifier: MIT-0\n// Use it as <kui-duotone></kui-duotone>. To change the text or the look, edit \"html\" and \"css\" below, then reload the page.\n{\nconst html = `\n<div class=\"stage s-duo\"><span class=\"ph\"></span><span class=\"o1\"></span><span class=\"o2\"></span><div class=\"tx\"><small>YOUR 2026</small><h4 role=\"none\">412 hours<br>of music</h4></div></div>\n`;\n\nconst css = `\n:host { display: block; }\n:host([hidden]) { display: none; }\n:host { --display: \"Bricolage Grotesque\",system-ui,sans-serif; --mono: \"JetBrains Mono\",ui-monospace,monospace; }\n/* fonts used (all on Google Fonts): Bricolage Grotesque, JetBrains Mono */\n/* the tag styles of your page do not change this demo */\n.s-duo :where(h4, small) { all: revert; }\n/* base styles the site gives every demo (scoped to this demo) */\n.s-duo, .s-duo *, .s-duo *::before, .s-duo *::after { box-sizing: border-box; }\n.s-duo { position: relative; height: 290px; border-bottom: 1px solid transparent; overflow: hidden auto; overflow-wrap: break-word; font: 15px/1.55 system-ui, sans-serif; color: #1f2430; color-scheme: light; }\n.s-duo button { font: inherit; cursor: pointer; }\n.s-duo { isolation: isolate; color: #fff; display: grid; align-content: end; padding: 18px; }\n.s-duo .ph { position: absolute; inset: 0; background: radial-gradient(circle at 62% 32%,#eee 0 13%,transparent 13.5%),radial-gradient(ellipse 34% 30% at 62% 78%,#ccc 0 99%,transparent 100%),radial-gradient(circle at 30% 20%,#999,#222 70%); filter: grayscale(1) contrast(1.2); }\n.s-duo .o1 { position: absolute; inset: 0; background: #2b0a6b; mix-blend-mode: lighten; }\n.s-duo .o2 { position: absolute; inset: 0; background: #ff4f8b; mix-blend-mode: multiply; }\n.s-duo .tx { position: relative; z-index: 1; }\n.s-duo small { font: 700 10px var(--mono); letter-spacing: .2em; }\n.s-duo h4 { margin: 4px 0 0; font: 800 30px/1 var(--display); }\n`;\n\nclass KuiDuotone extends (globalThis.HTMLElement || class {}) {\n  #life = null;\n  connectedCallback() {\n    if (this.#life) return;   // it was only moved\n    const root = this.shadowRoot || this.attachShadow({ mode: 'open' }), { signal } = this.#life = new AbortController();\n    root.innerHTML = '<style>' + css + '</style>' + html;\n  }\n  disconnectedCallback() {\n    queueMicrotask(() => { if (!this.isConnected && this.#life) { this.#life.abort(); this.#life = null; } });\n  }\n}\nif (globalThis.customElements && !customElements.get('kui-duotone')) customElements.define('kui-duotone', KuiDuotone);\n}\n"
+  }
+ ],
+ "docs": "Import src/kindofui/duotone.js, then use <kui-duotone>. Help: https://kindofui.vercel.app/patterns/duotone"
+}

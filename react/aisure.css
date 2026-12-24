@@ -1,0 +1,32 @@
+/* How sure the AI is, from kindofui: https://kindofui.vercel.app/patterns/aisure
+   SPDX-License-Identifier: MIT-0 */
+.kui-aisure { --body: "Figtree",system-ui,sans-serif; position: relative; overflow-wrap: break-word; color-scheme: light; display: flex; flex-direction: column; padding-bottom: 0; color: #1f2430; font: 13px/1.5 var(--body); gap: 8px; }
+/* fonts used (all on Google Fonts): Figtree */
+.kui-aisure, .kui-aisure *, .kui-aisure *::before, .kui-aisure *::after { box-sizing: border-box; }
+.kui-aisure button { font: inherit; cursor: pointer; }
+.kui-aisure [hidden] { display: none !important; }
+.kui-aisure>* { flex: none; }
+.kui-aisure .bad { align-self: stretch; margin: auto -18px 0; min-height: 36px; padding: 0 16px; display: flex; align-items: center; justify-content: space-between; gap: 10px; border-top: 1px solid #e3e6ec; background: #fff; font-size: 12px; color: #5b6475; }
+.kui-aisure .bad span { white-space: nowrap; }
+.kui-aisure .b { min-height: 30px; padding: 4px 11px; border: 1px solid #b9c0cc; border-radius: 7px; background: #fff; color: #1f2430; font: 500 12.5px/1.3 var(--body); white-space: nowrap; }
+.kui-aisure .b:hover { background: #f3f5f8; }
+.kui-aisure .b.p { background: #1f2430; border-color: #1f2430; color: #fff; }
+.kui-aisure .b.p:hover { background: #343b4b; }
+.kui-aisure .b:disabled { color: #6b7280; background: #f3f5f8; cursor: default; }
+.kui-aisure .row { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
+.kui-aisure p { margin: 0; }
+.kui-aisure .err { color: #b42318; }
+@media (pointer:coarse) {
+  .kui-aisure .b { min-height: 34px; }
+}
+.kui-aisure .st { min-height: 20px; color: #3c4454; }
+.kui-aisure .st.err { color: #b42318; }
+.kui-aisure input:not([type="checkbox"]) { width: 100%; height: 32px; min-width: 0; border: 1px solid #868e9c; border-radius: 7px; padding: 0 10px; font: 13px var(--body); color: #1f2430; background: #fff; }
+.kui-aisure form { display: grid; gap: 7px 9px; align-items: center; grid-template-columns: max-content minmax(0,1fr) auto; }
+.kui-aisure form span { font-size: 12px; color: #23663b; }
+.kui-aisure form span.ck { color: #8a4b00; font-weight: 600; }
+.kui-aisure form span.err { font-weight: 600; color: #b42318; }
+.kui-aisure input.ck { border-color: #8a4b00; }
+.kui-aisure input.err { border-color: #b42318; color: #1f2430; }
+.kui-aisure .wy { grid-column: 2/-1; min-height: 38px; font-size: 12px; color: #475063; }
+.kui-aisure .row { grid-column: 1/-1; }

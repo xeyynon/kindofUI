@@ -1,0 +1,25 @@
+{
+ "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+ "name": "react-dock",
+ "type": "registry:item",
+ "title": "Dock for React",
+ "description": "A row of app icons with a mark under running apps. On macOS, the icons can grow under the pointer.",
+ "categories": [
+  "navigation"
+ ],
+ "files": [
+  {
+   "path": "react/dock.tsx",
+   "type": "registry:file",
+   "target": "~/src/kindofui/react/dock.tsx",
+   "content": "// Dock, from kindofui: https://kindofui.vercel.app/patterns/dock\n// SPDX-License-Identifier: MIT-0\nimport type { ComponentProps, ReactNode } from 'react';\nimport './dock.css';\n\nexport type DockApp = {\n  id: string;\n  label: string;\n  icon: ReactNode;\n  /** A CSS background. */\n  background: string;\n  /** A dot under the icon. A screen reader says it too. */\n  running?: boolean;\n};\n\nexport type DockProps = Omit<ComponentProps<'div'>, 'children'> & {\n  /** The name of the row, for a screen reader. */\n  label: string;\n  apps: readonly DockApp[];\n  onOpen: (id: string) => void;\n  /** What a screen reader says for an app that runs. */\n  runningText?: string;\n};\n\n/** A row of app icons. They grow under the pointer and with the keyboard focus. Put it on a picture or on a dark colour. */\nexport function Dock({ label, apps, onOpen, runningText = 'running', className = '', ...rest }: DockProps) {\n  return (\n    <div role=\"group\" aria-label={label} {...rest} className={`kui-dock dk ${className}`.trim()}>\n      {apps.map(a => (\n        <button key={a.id} type=\"button\" className={a.running ? 'run' : undefined} data-n={a.label} aria-label={a.running ? `${a.label}, ${runningText}` : a.label} style={{ background: a.background }} onClick={() => onOpen(a.id)}>{a.icon}</button>\n      ))}\n    </div>\n  );\n}\n"
+  },
+  {
+   "path": "react/dock.css",
+   "type": "registry:file",
+   "target": "~/src/kindofui/react/dock.css",
+   "content": "/* Dock, from kindofui: https://kindofui.vercel.app/patterns/dock\n   SPDX-License-Identifier: MIT-0 */\n.kui-dock, .kui-dock *, .kui-dock *::before, .kui-dock *::after { box-sizing: border-box; }\n.kui-dock { position: relative; overflow-wrap: break-word; font: 15px/1.55 system-ui, sans-serif; color-scheme: light; color: #fff; display: grid; --ring: #fff; }\n.kui-dock button { font: inherit; cursor: pointer; }\n.kui-dock.dk { display: flex; align-items: flex-end; gap: 6px; padding: 6px 8px; border-radius: 18px; background: rgba(255,255,255,.22); backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px); border: 1px solid rgba(255,255,255,.35); height: 58px; max-width: 100%; }\n.kui-dock.dk button { border: 0; padding: 0; font: inherit; width: 40px; height: 40px; border-radius: 10px; display: grid; place-items: center; font-size: 18px; color: #fff; transform-origin: 50% 100%; transition: transform .15s; box-shadow: 0 2px 6px rgba(0,0,0,.2); cursor: pointer; position: relative; }\n.kui-dock.dk button:is(:hover,:focus-visible) { transform: scale(1.55); }\n.kui-dock.dk button:hover + button, .kui-dock.dk button:has(+ button:hover) { transform: scale(1.25); }\n.kui-dock.dk button::after { content: attr(data-n); position: absolute; bottom: calc(100% + 6px); background: rgba(30,30,30,.85); padding: 2px 5px; border-radius: 4px; white-space: nowrap; opacity: 0; transition: opacity .15s; pointer-events: none; font-size: 9px; }\n.kui-dock.dk button:is(:hover,:focus-visible)::after { opacity: 1; }\n.kui-dock.dk button.run::before { content: \"\"; position: absolute; bottom: -5px; width: 4px; height: 4px; border-radius: 50%; background: #fff; }\n@supports not ((backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px))) {\n  .kui-dock.dk { background: rgba(255,255,255,.5); }\n}\n.kui-dock button:focus-visible { outline: 2px solid var(--ring); outline-offset: 2px; }\n@media (prefers-reduced-motion:reduce) {\n  .kui-dock.dk button { transition: none; }\n}\n"
+  }
+ ],
+ "docs": "React 19 and TypeScript. Import from ./kindofui/react/dock. Help: https://kindofui.vercel.app/patterns/dock"
+}

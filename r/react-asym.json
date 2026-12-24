@@ -1,0 +1,25 @@
+{
+ "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+ "name": "react-asym",
+ "type": "registry:item",
+ "title": "Asymmetric / broken grid for React",
+ "description": "Elements overlap, rotate and break the regular grid on purpose, so the page feels editorial and dynamic.",
+ "categories": [
+  "layouts"
+ ],
+ "files": [
+  {
+   "path": "react/asym.tsx",
+   "type": "registry:file",
+   "target": "~/src/kindofui/react/asym.tsx",
+   "content": "// Asymmetric / broken grid, from kindofui: https://kindofui.vercel.app/patterns/asym\n// SPDX-License-Identifier: MIT-0\n'use client';\nimport type { ComponentProps, ReactNode } from 'react';\nimport './asym.css';\n\nexport type BrokenGridProps = Omit<ComponentProps<'div'>, 'title'> & {\n  /** A picture. It stands a little turned behind the text. */\n  media: ReactNode;\n  /** A short mark for decoration, for example a number. A screen reader does not say it. */\n  mark?: ReactNode;\n  title: ReactNode;\n};\n\n/** A picture, a text box over its edge and a large mark: parts that overlap on purpose. */\nexport function BrokenGrid({ media, mark, title, className = '', children, ...rest }: BrokenGridProps) {\n  return (\n    <div {...rest} className={`kui-asym ${className}`.trim()}>\n      {mark && <span className=\"big\" aria-hidden=\"true\">{mark}</span>}\n      <div className=\"img\">{media}</div>\n      <div className=\"txt\"><b>{title}</b>{children}</div>\n      <span className=\"strip\" aria-hidden=\"true\" />\n    </div>\n  );\n}\n"
+  },
+  {
+   "path": "react/asym.css",
+   "type": "registry:file",
+   "target": "~/src/kindofui/react/asym.css",
+   "content": "/* Asymmetric / broken grid, from kindofui: https://kindofui.vercel.app/patterns/asym\n   SPDX-License-Identifier: MIT-0 */\n.kui-asym { --display: \"Bricolage Grotesque\",system-ui,sans-serif; position: relative; overflow-wrap: break-word; font: 15px/1.55 system-ui, sans-serif; color-scheme: light; background: #f0ede6; color: #1a1a1a; min-height: 290px; overflow: hidden; }\n/* fonts used (all on Google Fonts): Bricolage Grotesque */\n.kui-asym, .kui-asym *, .kui-asym *::before, .kui-asym *::after { box-sizing: border-box; }\n.kui-asym .img { position: absolute; left: 8%; top: 12%; width: 46%; height: 68%; transform: rotate(-4deg); overflow: hidden; }\n.kui-asym .txt { position: absolute; right: 6%; top: 30%; width: 52%; background: #fff; padding: 14px; box-shadow: 0 10px 30px rgba(0,0,0,.12); }\n.kui-asym .txt b { font: 800 24px/1 var(--display); display: block; margin-bottom: 6px; overflow-wrap: anywhere; }\n.kui-asym .txt span { font-size: 11px; color: #555; }\n.kui-asym .big { position: absolute; right: 8%; top: 2%; font: 800 70px/1 var(--display); color: transparent; -webkit-text-stroke: 1.5px #1a1a1a; }\n.kui-asym .strip { position: absolute; left: 0; bottom: 12%; width: 60%; height: 12px; background: #1a1a1a; }\n.kui-asym .img > * { display: block; width: 100%; height: 100%; object-fit: cover; }\n"
+  }
+ ],
+ "docs": "React 19 and TypeScript. Import from ./kindofui/react/asym. Help: https://kindofui.vercel.app/patterns/asym"
+}

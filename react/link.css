@@ -1,0 +1,13 @@
+/* Link, from kindofui: https://kindofui.vercel.app/patterns/link
+   SPDX-License-Identifier: MIT-0 */
+.kui-link { --body: "Figtree",system-ui,sans-serif; position: relative; font: 15px/1.55 system-ui, sans-serif; color-scheme: light; color: #1a4fb4; text-decoration: underline; text-underline-offset: 3px; text-decoration-thickness: 1px; border-radius: 2px; overflow-wrap: anywhere; }
+/* fonts used (all on Google Fonts): Figtree */
+.kui-link, .kui-link *, .kui-link *::before, .kui-link *::after { box-sizing: border-box; }
+.kui-link button { font: inherit; cursor: pointer; }
+.kui-link p { margin: 7px 0 0; }
+.kui-link:visited { color: #6a2c91; }
+.kui-link button { margin-top: 4px; min-height: 32px; padding: 4px 12px; border: 1px solid #7d838e; border-radius: 6px; background: #fff; color: #22252b; font: 600 13px/1.53847em var(--body); }
+@media (hover:hover) {
+  .kui-link:hover { text-decoration-thickness: 2px; }
+  .kui-link button:hover { background: #f0f2f5; }
+}

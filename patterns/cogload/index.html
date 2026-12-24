@@ -1,0 +1,370 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script>try{var kt=localStorage.getItem("kui-theme");if(kt==="light"||kt==="dark")document.documentElement.setAttribute("data-theme",kt)}catch(e){}</script>
+<script>window.va=window.va||function(){(window.vaq=window.vaq||[]).push(arguments)};</script>
+<script defer src="/_vercel/insights/script.js"></script>
+<script>addEventListener("load",function(){try{navigator.serviceWorker.register("/sw.js").catch(function(){})}catch(e){}})</script>
+<title>Cognitive load: live demo, when to use it and code | kindofui</title>
+<meta name="description" content="People can hold and process only a little at a time. Every extra detail on a screen uses part of that.">
+<link rel="canonical" href="https://kindofui.vercel.app/patterns/cogload">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="kindofui">
+<meta property="og:title" content="Cognitive load: live demo, when to use it and code | kindofui">
+<meta property="og:description" content="People can hold and process only a little at a time. Every extra detail on a screen uses part of that.">
+<meta property="og:url" content="https://kindofui.vercel.app/patterns/cogload">
+<meta property="og:image" content="https://kindofui.vercel.app/docs/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" type="image/png" href="/patterns/icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&amp;family=Figtree:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@400;600&amp;display=swap">
+<style>
+:root{--k-bg:#eceff3;--k-surface:#fff;--k-fg:#151821;--k-muted:#596273;--k-line:#d5dae2;--k-field:#6f7888;--k-accent:#3557e0}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--k-bg:#0e1015;--k-surface:#171a21;--k-fg:#e7e9ee;--k-muted:#9aa3b2;--k-line:#2a2f3a;--k-field:#68717f;--k-accent:#8aa2ff;color-scheme:dark}}
+:root[data-theme="dark"]{--k-bg:#0e1015;--k-surface:#171a21;--k-fg:#e7e9ee;--k-muted:#9aa3b2;--k-line:#2a2f3a;--k-field:#68717f;--k-accent:#8aa2ff;color-scheme:dark}
+body{margin:0;background:var(--k-bg);color:var(--k-fg);font:400 16px/1.6 Figtree,system-ui,sans-serif}
+.k-page{max-width:760px;margin:0 auto;padding:0 max(16px,env(safe-area-inset-right,0px)) 64px max(16px,env(safe-area-inset-left,0px))}
+.k-page.k-wide{max-width:1240px}
+.k-top{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:4px 20px;min-height:68px;border-bottom:1px solid var(--k-line);margin-bottom:32px}
+.k-brand{font:700 25px/1.2 "Bricolage Grotesque",system-ui,sans-serif;color:var(--k-fg);text-decoration:none}
+.k-top nav{display:flex;gap:20px}
+.k-top a,.k-links a{display:inline-flex;align-items:center;min-height:44px}
+.k-page a{color:var(--k-fg);text-underline-offset:3px}
+.k-top nav a{font-size:14px;font-weight:500;text-decoration:none}
+.k-page a:hover{text-decoration:underline}
+.k-page a:focus-visible,.k-btn:focus-visible,.k-code pre:focus-visible,.k-add pre:focus-visible{outline:2px solid var(--k-accent);outline-offset:2px}
+.k-sec{margin:0 0 4px;font-size:14px;color:var(--k-muted)}
+.k-page h1{margin:0 0 12px;font:700 39px/1.12 "Bricolage Grotesque",system-ui,sans-serif;letter-spacing:-.02em;overflow-wrap:anywhere}
+.k-page h2.k-h{margin:40px 0 12px;font:700 25px/1.15 "Bricolage Grotesque",system-ui,sans-serif;letter-spacing:-.01em}
+.k-lead{margin:0 0 24px;font-size:20px;line-height:1.5}
+.k-demo{border:1px solid var(--k-line);border-radius:14px;overflow:hidden;background:var(--k-surface)}
+.k-facts{margin:24px 0 0}
+.k-facts div{padding:12px 0;border-bottom:1px solid var(--k-line)}
+.k-facts dt{font-weight:600}
+.k-facts dd{margin:0;color:var(--k-muted);overflow-wrap:anywhere}
+.k-facts ul{margin:0;padding:0 0 0 20px}
+.k-facts li{margin:2px 0}
+.k-sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.k-code,.k-add{margin:0 0 20px}
+.k-ch{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:8px}
+.k-ch h3{margin:0;font:600 16px/1.4 Figtree,system-ui,sans-serif}
+.k-code pre,.k-add pre{margin:0;max-height:360px;overflow:auto;padding:14px;border:1px solid var(--k-line);border-radius:10px;background:var(--k-surface);color:var(--k-fg);font:13px/1.55 "JetBrains Mono",ui-monospace,monospace;tab-size:2}
+.k-code pre.k-wrap{white-space:pre-wrap;overflow-wrap:anywhere}
+.k-more summary{display:list-item;padding:10px 0;font-weight:600;cursor:pointer}
+.k-more p{margin:0 0 12px;color:var(--k-muted)}
+.k-btn{min-height:36px;padding:0 12px;border:1px solid var(--k-line);border-radius:10px;background:var(--k-surface);color:var(--k-fg);font:500 14px/1.2 Figtree,system-ui,sans-serif;cursor:pointer}
+.k-btn:hover{border-color:var(--k-field)}
+.k-pick{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin:0 0 20px;padding:0;border:0;min-width:0}
+.k-pick[hidden],[data-k-fw][hidden]{display:none}
+.k-pick legend{float:left;margin-right:4px;padding:0;color:var(--k-muted)}
+.k-pick label{position:relative}
+.k-pick input{position:absolute;opacity:0;width:1px;height:1px}
+.k-pick span{display:inline-flex;align-items:center;min-height:36px;padding:0 14px;border:1px solid var(--k-line);border-radius:10px;background:var(--k-surface);font:500 14px/1.2 Figtree,system-ui,sans-serif;cursor:pointer}
+.k-pick input:checked+span{background:var(--k-fg);border-color:var(--k-fg);color:var(--k-bg)}
+.k-pick input:focus-visible+span{outline:2px solid var(--k-accent);outline-offset:2px}
+[data-k-fw]>p{margin:0 0 20px}
+[data-k-fw]>p code{font:14px/1.5 "JetBrains Mono",ui-monospace,monospace;overflow-wrap:anywhere}
+.k-shot{margin:6px 0 4px}
+.k-shot>a{display:block;width:fit-content;max-width:100%}
+.k-shot>a[hidden]{display:none}
+.k-shot img{display:block;max-width:100%;height:auto;border:1px solid var(--k-line);border-radius:8px;box-sizing:border-box}
+.k-shot figcaption{margin-top:10px}
+.k-shot figcaption p{margin:0 0 4px}
+.k-shot .k-small{font-size:14px}
+.k-shot b{font-weight:600;color:var(--k-fg)}
+.k-links{list-style:none;margin:0;padding:0}
+.k-links li{border-bottom:1px solid var(--k-line);padding:4px 0 10px}
+.k-links span{display:block;font-size:14px;color:var(--k-muted)}
+.k-wide .k-links{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,340px),1fr));gap:0 32px}
+.k-keys dl{margin:0}
+.k-keys dl>div{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2fr);gap:0 20px;padding:8px 0;border-bottom:1px solid var(--k-line)}
+.k-keys dd{margin:0;color:var(--k-muted)}
+.k-keys h3{margin:20px 0 4px;font:600 16px/1.4 Figtree,system-ui,sans-serif}
+.k-keys kbd{display:inline-block;padding:0 7px;border:1px solid var(--k-line);border-radius:6px;background:var(--k-surface);font:500 14px/1.6 Figtree,system-ui,sans-serif;white-space:nowrap}
+.k-keys p{margin:12px 0 0;font-size:14px;color:var(--k-muted)}
+.k-foot{margin-top:48px;font-size:14px;color:var(--k-muted)}
+@media (max-width:640px){.k-page h1{font-size:31px}.k-lead{font-size:16px}}
+@media (max-width:430px){.k-keys dl>div{grid-template-columns:minmax(0,1fr)}}
+@media (pointer:coarse){.k-btn,.k-pick span{min-height:44px}}
+@media (forced-colors:active){.k-pick input:checked+span{forced-color-adjust:none;background:Highlight;color:HighlightText}}
+@media (prefers-reduced-motion:reduce){.k-demo *,.k-demo *::before,.k-demo *::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}}
+</style>
+<style>
+:root { --body: "Figtree",system-ui,sans-serif; }
+/* fonts used (all on Google Fonts): Figtree */
+/* the tag styles of your page do not change this demo */
+.s-cogl :where(button, p, ul, dl, dt, dd, b) { all: revert; }
+/* base styles the site gives every demo (scoped to this demo) */
+.s-cogl, .s-cogl *, .s-cogl *::before, .s-cogl *::after { box-sizing: border-box; }
+.s-cogl { position: relative; height: 290px; border-bottom: 1px solid transparent; overflow: hidden auto; overflow-wrap: break-word; font: 15px/1.55 system-ui, sans-serif; color: #1f2430; color-scheme: light; }
+.s-cogl button { font: inherit; cursor: pointer; }
+[hidden] { display: none !important; }
+.s-cogl { background: #fff; color: #1f2430; padding: 8px 14px; font: 13px/1.4 var(--body); display: grid; grid-template-columns: minmax(0,1fr); gap: 6px; align-content: start; }
+.s-cogl p { margin: 0; }
+.s-cogl { grid-auto-rows: max-content; }
+.s-cogl .hd { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 8px; min-height: 32px; }
+.s-cogl .hd b { flex: 1 1 2.8em; }
+.s-cogl .sw { display: flex; flex: none; border: 1px solid #868e9c; border-radius: 8px; overflow: hidden; }
+.s-cogl .sw button { min-height: 30px; border: 0; background: #fff; color: #1f2430; padding: 0 7px; font: 500 12px var(--body); cursor: pointer; }
+.s-cogl .sw button + button { border-left: 1px solid #868e9c; }
+.s-cogl .sw button[aria-pressed="true"] { background: #1f2430; color: #fff; }
+.s-cogl .sw button:focus-visible { outline: 2px solid #1d4ed8; outline-offset: -4px; box-shadow: inset 0 0 0 2px #fff; }
+.s-cogl .go { justify-self: start; min-height: 36px; border: 0; border-radius: 8px; background: #1d4ed8; color: #fff; padding: 0 16px; font: 600 13px var(--body); cursor: pointer; }
+.s-cogl .go:hover { background: #1e40af; }
+.s-cogl dl { margin: 0; border-top: 1px solid #e3e6ec; }
+.s-cogl dl div { display: flex; justify-content: space-between; gap: 10px; padding: 2px 0; border-bottom: 1px solid #e3e6ec; }
+.s-cogl dt { color: #475063; }
+.s-cogl dd { margin: 0; font-weight: 600; text-align: right; font-variant-numeric: tabular-nums; }
+.s-cogl .st { color: #475063; }
+.s-cogl .st { min-height: 36px; }
+.s-cogl .bd { height: 130px; display: grid; align-content: center; }
+.s-cogl .bd .go { justify-self: center; }
+.s-cogl ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 4px; }
+.s-cogl ul.busy { grid-template-columns: 1fr 1fr; }
+.s-cogl li button { width: 100%; min-height: 29px; display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 0 4px; border: 1px solid #d6dae1; border-radius: 6px; background: #fff; color: #1f2430; padding: 2px 7px; font: 11px/1.1 var(--body); text-align: left; cursor: pointer; }
+.s-cogl li button:hover { background: #f3f5f8; }
+.s-cogl li b { font-weight: 600; white-space: nowrap; }
+.s-cogl ul.calm button { min-height: 36px; padding: 2px 12px; font-size: 13px; }
+
+</style>
+<style>
+/* ---------- Break it: the bar under the open demo, in the look of the State menu (src/js/30-break-it.js) ---------- */
+.brk{display:flex;flex-wrap:wrap;gap:6px 16px;align-items:center;padding:10px 20px;border-bottom:1px solid var(--k-line,var(--line,#d5dae2));background:var(--k-surface,var(--surface,#fff));color:var(--k-muted,var(--muted,#596273));font:400 14px/1.5 system-ui,sans-serif;font-family:var(--body,Figtree,system-ui,sans-serif)}
+.brk .state-menu{flex:1 1 420px;padding:0;border:0;background:none}
+.brk-bar,.brk-set{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+.brk-set[hidden],.brk-set [hidden],.brk-in .state-menu,.brk-two:not(.brk-in) .brk-say{display:none}
+.brk button{min-height:36px;padding:0 12px;border:1px solid var(--k-field,var(--field-line,#6f7888));border-radius:8px;background:var(--k-surface,var(--surface,#fff));color:var(--k-fg,var(--fg,#151821));font:inherit;font-weight:500;cursor:pointer}
+.brk button[aria-pressed="true"]{border-color:var(--k-fg,var(--fg,#151821));background:var(--k-fg,var(--fg,#151821));color:var(--k-surface,var(--surface,#fff))}
+.brk .brk-reset{padding:0 4px;border-color:transparent;text-decoration:underline;text-underline-offset:3px}
+.brk .brk-reset[aria-disabled="true"]{color:var(--k-muted,var(--muted,#596273));text-decoration:none;cursor:default}
+.brk button:focus-visible{outline:2px solid var(--k-accent,var(--accent,#3557e0));outline-offset:2px}
+.brk-say{flex:1 1 300px;min-width:0;margin:0;font:inherit;overflow-wrap:anywhere}
+.brk-in .brk-bar{flex:1 1 100%}
+.brk-in .brk-say{min-height:42px;color:var(--k-fg,var(--fg,#151821))}
+.brk-away{display:none!important}
+.brk-box{position:relative;border-bottom:1px solid var(--k-line,var(--line,#d5dae2))}
+.brk-frame{position:absolute;top:0;left:0;display:block;width:100%;height:290px;margin:0 auto;border:0;visibility:hidden;background:#fff;color-scheme:light}
+.brk-frame.brk-on{position:static;visibility:visible}
+.brk-frame.brk-off{pointer-events:none}
+@media (pointer:coarse){.brk button{min-height:44px}}
+@media (forced-colors:active){.brk button[aria-pressed="true"]{forced-color-adjust:none;background:Highlight;color:HighlightText}}
+/* ---------- The focus ring of a demo that scrolls can be seen: inside the frame, or around a row in it (src/js/31-scroll-keys.js) ---------- */
+[data-roll]:focus-visible{outline:2px solid var(--ring,#3557e0);outline-offset:2px}
+.stage[data-roll]:focus-visible{outline-offset:-3px}
+</style>
+</head>
+<body>
+<div class="k-page">
+<header class="k-top"><a class="k-brand" href="/">kindofui</a><nav aria-label="Site"><a href="/patterns/">All patterns</a><a href="/guides/">Guides</a><a href="https://github.com/xeyynon/kindofUI">GitHub</a></nav></header>
+<main>
+<p class="k-sec">UX laws</p>
+<h1>Cognitive load</h1>
+<p class="k-lead">People can hold and process only a little at a time. Every extra detail on a screen uses part of that.</p>
+<div class="k-demo" role="group" aria-label="Live demo: Cognitive load">
+<div class="stage s-cogl">
+    <div class="hd"><b>Order</b><div class="sw" role="group" aria-label="Order page"><button type="button" data-k="busy" aria-pressed="true">With extras</button><button type="button" data-k="calm" aria-pressed="false">Order only</button></div></div>
+    <p class="st" role="status">Find the delivery date and press it.</p>
+    <div class="bd"><button type="button" class="go">Show the page</button><ul hidden=""></ul></div>
+    <dl><div><dt>With extras</dt><dd class="r-busy">Not tried</dd></div><div><dt>Order only</dt><dd class="r-calm">Not tried</dd></div></dl>
+  </div>
+
+</div>
+<dl class="k-facts">
+<div><dt>Also called</dt><dd>cognitive load theory.</dd></div>
+<div><dt>Good for</dt><dd>Checkout, forms and any screen with one clear task.</dd></div>
+<div><dt>Watch out</dt><dd>Facts removed that people need to decide.</dd></div>
+<div><dt>Does it hold?</dt><dd>Holds in some cases. Sundararajan and Adesope (2020) combined many studies. They found that interesting but irrelevant details in lessons “can hinder learning”. Limit: The studies are about lessons, not apps. The size of the effect changes with the format and the subject. <a href="https://doi.org/10.1007/s10648-020-09522-4">doi.org/10.1007/s10648-020-09522-4</a></dd></div>
+<div><dt>Use something else when</dt><dd><ul><li>Most people need only a few of the options: <a href="/patterns/disclosure">Progressive disclosure</a></li><li>The number of menu items is the problem: <a href="/patterns/hick">Hick's law</a></li></ul></dd></div>
+<div><dt>Make it work for everyone</dt><dd><ul><li>Do not ask twice for the same fact in one task. WCAG 2.2, Redundant Entry (3.3.7).</li></ul></dd></div>
+<div><dt>Based on</dt><dd>John Sweller, 1988, Cognitive load during problem solving.</dd></div>
+<div><dt>Browser support</dt><dd>Works in all major browsers (Baseline Widely available). Browsers support every web feature that the site found in this code.</dd></div>
+</dl>
+<h2 class="k-h">Prompt for an AI assistant</h2>
+<div class="k-code"><div class="k-ch"><h3>Prompt</h3><button type="button" class="k-btn" data-k-copy aria-label="Copy Prompt">Copy</button></div><pre tabindex="0" role="region" aria-label="Prompt" class="k-wrap"><code>Review my UI against Cognitive load.
+
+What it is: People can hold and process only a little at a time. Every extra detail on a screen uses part of that.
+Also called: cognitive load theory
+Good for: Checkout, forms and any screen with one clear task.
+Watch out: Facts removed that people need to decide.
+Does it hold? Holds in some cases. Sundararajan and Adesope (2020) combined many studies. They found that interesting but irrelevant details in lessons “can hinder learning”. Limit: The studies are about lessons, not apps. The size of the effect changes with the format and the subject. Source: https://doi.org/10.1007/s10648-020-09522-4
+Use something else when:
+- Most people need only a few of the options: Progressive disclosure
+- The number of menu items is the problem: Hick's law
+Make it work for everyone:
+- Do not ask twice for the same fact in one task. WCAG 2.2, Redundant Entry (3.3.7).
+Based on: John Sweller, 1988, Cognitive load during problem solving
+Browser support: Works in all major browsers (Baseline Widely available). Browsers support every web feature that the site found in this code.
+
+For each screen or component I share:
+1. Point to each exact place where it breaks this law. Say why it matters to the user.
+2. Suggest a concrete fix for each one, smallest change first.
+3. When I tell you, apply the fixes in code. Keep my existing styles.
+4. Tell me how to check the result, for example with a quick user test or a measurement.
+
+The kindofui code below is a small working demo of the law.</code></pre></div>
+<h2 class="k-h">Code</h2>
+<fieldset class="k-pick" id="k-pick" hidden><legend>Code for</legend><label><input type="radio" name="k-fw" value="HTML" checked><span>HTML</span></label><label><input type="radio" name="k-fw" value="React"><span>React</span></label><label><input type="radio" name="k-fw" value="Vue"><span>Vue</span></label></fieldset>
+<div data-k-fw="HTML">
+<div class="k-code"><div class="k-ch"><h3>HTML</h3><button type="button" class="k-btn" data-k-copy aria-label="Copy HTML">Copy</button></div><pre tabindex="0" role="region" aria-label="HTML"><code>&lt;div class=&quot;stage s-cogl&quot;&gt;
+    &lt;div class=&quot;hd&quot;&gt;&lt;b&gt;Order&lt;/b&gt;&lt;div class=&quot;sw&quot; role=&quot;group&quot; aria-label=&quot;Order page&quot;&gt;&lt;button type=&quot;button&quot; data-k=&quot;busy&quot; aria-pressed=&quot;true&quot;&gt;With extras&lt;/button&gt;&lt;button type=&quot;button&quot; data-k=&quot;calm&quot; aria-pressed=&quot;false&quot;&gt;Order only&lt;/button&gt;&lt;/div&gt;&lt;/div&gt;
+    &lt;p class=&quot;st&quot; role=&quot;status&quot;&gt;Find the delivery date and press it.&lt;/p&gt;
+    &lt;div class=&quot;bd&quot;&gt;&lt;button type=&quot;button&quot; class=&quot;go&quot;&gt;Show the page&lt;/button&gt;&lt;ul hidden=&quot;&quot;&gt;&lt;/ul&gt;&lt;/div&gt;
+    &lt;dl&gt;&lt;div&gt;&lt;dt&gt;With extras&lt;/dt&gt;&lt;dd class=&quot;r-busy&quot;&gt;Not tried&lt;/dd&gt;&lt;/div&gt;&lt;div&gt;&lt;dt&gt;Order only&lt;/dt&gt;&lt;dd class=&quot;r-calm&quot;&gt;Not tried&lt;/dd&gt;&lt;/div&gt;&lt;/dl&gt;
+  &lt;/div&gt;</code></pre></div>
+<div class="k-code"><div class="k-ch"><h3>CSS</h3><button type="button" class="k-btn" data-k-copy aria-label="Copy CSS">Copy</button></div><pre tabindex="0" role="region" aria-label="CSS"><code>:root { --body: &quot;Figtree&quot;,system-ui,sans-serif; }
+/* fonts used (all on Google Fonts): Figtree */
+/* the tag styles of your page do not change this demo */
+.s-cogl :where(button, p, ul, dl, dt, dd, b) { all: revert; }
+/* base styles the site gives every demo (scoped to this demo) */
+.s-cogl, .s-cogl *, .s-cogl *::before, .s-cogl *::after { box-sizing: border-box; }
+.s-cogl { position: relative; height: 290px; border-bottom: 1px solid transparent; overflow: hidden auto; overflow-wrap: break-word; font: 15px/1.55 system-ui, sans-serif; color: #1f2430; color-scheme: light; }
+.s-cogl button { font: inherit; cursor: pointer; }
+[hidden] { display: none !important; }
+.s-cogl { background: #fff; color: #1f2430; padding: 8px 14px; font: 13px/1.4 var(--body); display: grid; grid-template-columns: minmax(0,1fr); gap: 6px; align-content: start; }
+.s-cogl p { margin: 0; }
+.s-cogl { grid-auto-rows: max-content; }
+.s-cogl .hd { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 8px; min-height: 32px; }
+.s-cogl .hd b { flex: 1 1 2.8em; }
+.s-cogl .sw { display: flex; flex: none; border: 1px solid #868e9c; border-radius: 8px; overflow: hidden; }
+.s-cogl .sw button { min-height: 30px; border: 0; background: #fff; color: #1f2430; padding: 0 7px; font: 500 12px var(--body); cursor: pointer; }
+.s-cogl .sw button + button { border-left: 1px solid #868e9c; }
+.s-cogl .sw button[aria-pressed=&quot;true&quot;] { background: #1f2430; color: #fff; }
+.s-cogl .sw button:focus-visible { outline: 2px solid #1d4ed8; outline-offset: -4px; box-shadow: inset 0 0 0 2px #fff; }
+.s-cogl .go { justify-self: start; min-height: 36px; border: 0; border-radius: 8px; background: #1d4ed8; color: #fff; padding: 0 16px; font: 600 13px var(--body); cursor: pointer; }
+.s-cogl .go:hover { background: #1e40af; }
+.s-cogl dl { margin: 0; border-top: 1px solid #e3e6ec; }
+.s-cogl dl div { display: flex; justify-content: space-between; gap: 10px; padding: 2px 0; border-bottom: 1px solid #e3e6ec; }
+.s-cogl dt { color: #475063; }
+.s-cogl dd { margin: 0; font-weight: 600; text-align: right; font-variant-numeric: tabular-nums; }
+.s-cogl .st { color: #475063; }
+.s-cogl .st { min-height: 36px; }
+.s-cogl .bd { height: 130px; display: grid; align-content: center; }
+.s-cogl .bd .go { justify-self: center; }
+.s-cogl ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 4px; }
+.s-cogl ul.busy { grid-template-columns: 1fr 1fr; }
+.s-cogl li button { width: 100%; min-height: 29px; display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 0 4px; border: 1px solid #d6dae1; border-radius: 6px; background: #fff; color: #1f2430; padding: 2px 7px; font: 11px/1.1 var(--body); text-align: left; cursor: pointer; }
+.s-cogl li button:hover { background: #f3f5f8; }
+.s-cogl li b { font-weight: 600; white-space: nowrap; }
+.s-cogl ul.calm button { min-height: 36px; padding: 2px 12px; font-size: 13px; }</code></pre></div>
+<div class="k-code"><div class="k-ch"><h3>JavaScript</h3><button type="button" class="k-btn" data-k-copy aria-label="Copy JavaScript">Copy</button></div><pre tabindex="0" role="region" aria-label="JavaScript"><code>document.querySelectorAll('.s-cogl:not([data-started])').forEach(demo =&gt; {
+  demo.dataset.started = '';
+  const $ = (s, r = demo) =&gt; r.querySelector(s), $$ = (s, r = demo) =&gt; [...r.querySelectorAll(s)];
+
+  // cognitive load: the same question on a page with extras and on a short page; the rows change order each time
+  (() =&gt; { const s = demo; const tabs = $$('.sw button', s), go = $('.go', s), ul = $('ul', s), st = $('.st', s), took = {}; let v = 'busy', t0 = 0;
+    const ROWS = { calm: ['Ordered', 'Delivery', 'Return by'], busy: ['Ordered', 'Delivery', 'Return by', 'Invoice due', 'Points expire', 'Sale ends', 'Plan renews', 'Price held to'] };
+    const reset = k =&gt; { v = k; tabs.forEach(b =&gt; b.setAttribute('aria-pressed', b.dataset.k === k)); go.hidden = false; ul.hidden = true; st.textContent = 'Find the delivery date and press it.'; };
+    tabs.forEach(b =&gt; b.addEventListener('click', () =&gt; reset(b.dataset.k)));
+    go.addEventListener('click', () =&gt; { const names = ROWS[v].map(n =&gt; [Math.random(), n]).sort((a, b) =&gt; a[0] - b[0]).map(x =&gt; x[1]), day = 3 + Math.floor(Math.random() * 9); ul.className = v; ul.textContent = '';
+      names.forEach((n, i) =&gt; { const li = document.createElement('li'), b = document.createElement('button'), d = document.createElement('b'); b.type = 'button'; d.textContent = (day + i * 2) + ' March'; b.append(n + ' ', d); li.append(b); ul.append(li);
+        b.addEventListener('click', () =&gt; { if (n !== 'Delivery') { st.textContent = 'That row is &quot;' + n + '&quot;. Look for Delivery.'; return; }
+          took[v] = (performance.now() - t0) / 1000; $('.r-' + v, s).textContent = took[v].toFixed(1) + ' s'; const gap = took.busy - took.calm; reset(v);
+          st.textContent = took.busy &amp;&amp; took.calm ? (Math.abs(gap) &lt; .3 ? 'You took about the same time on both.' : gap &gt; 0 ? 'The extras cost you ' + gap.toFixed(1) + ' s.' : 'The extras did not slow you down.') + ' One try is not a test.' : 'Found. Now try the other page.'; go.focus({ preventScroll: true }); }); });
+      go.hidden = true; ul.hidden = false; $('button', ul).focus({ preventScroll: true }); t0 = performance.now(); });
+  })();
+});</code></pre></div>
+</div>
+<div data-k-fw="React" hidden>
+<p>An element makes no sense for this card. The demo explains an idea and is not a part for your app. Use the prompt, or read the code in the HTML choice.</p>
+</div>
+<div data-k-fw="Vue" hidden>
+<p>An element makes no sense for this card. The demo explains an idea and is not a part for your app. Use the prompt, or read the code in the HTML choice.</p>
+</div>
+<h2 class="k-h">More in UX laws</h2>
+<ul class="k-links">
+<li><a href="/patterns/serialpos">Serial position effect</a><span>People remember the first and the last items of a list better than the items in the middle.</span></li>
+<li><a href="/patterns/gestalt">Gestalt principles</a><span>The eye groups things by closeness, by similar looks and by shared containers. It also fills gaps to see whole shapes.</span></li>
+<li><a href="/patterns/vonrestorff">Von Restorff effect</a><span>The item that looks different from the rest is the one people remember and notice first. Highlight only what matters most.</span></li>
+<li><a href="/patterns/tesler">Tesler's law</a><span>Every task has some complexity that nobody can remove. The question is who handles it. The system should handle it, not the user.</span></li>
+<li><a href="/patterns/postel">Postel's law</a><span>Accept input in the many forms that people type it. Send it on in one strict form.</span></li>
+</ul>
+</main>
+<footer class="k-foot"><a href="/#cogload">See this pattern in the full library</a></footer>
+<div id="k-say" role="status" style="position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)"></div>
+</div>
+<script>
+document.querySelectorAll('.s-cogl:not([data-started])').forEach(demo => {
+  demo.dataset.started = '';
+  const $ = (s, r = demo) => r.querySelector(s), $$ = (s, r = demo) => [...r.querySelectorAll(s)];
+
+  // cognitive load: the same question on a page with extras and on a short page; the rows change order each time
+  (() => { const s = demo; const tabs = $$('.sw button', s), go = $('.go', s), ul = $('ul', s), st = $('.st', s), took = {}; let v = 'busy', t0 = 0;
+    const ROWS = { calm: ['Ordered', 'Delivery', 'Return by'], busy: ['Ordered', 'Delivery', 'Return by', 'Invoice due', 'Points expire', 'Sale ends', 'Plan renews', 'Price held to'] };
+    const reset = k => { v = k; tabs.forEach(b => b.setAttribute('aria-pressed', b.dataset.k === k)); go.hidden = false; ul.hidden = true; st.textContent = 'Find the delivery date and press it.'; };
+    tabs.forEach(b => b.addEventListener('click', () => reset(b.dataset.k)));
+    go.addEventListener('click', () => { const names = ROWS[v].map(n => [Math.random(), n]).sort((a, b) => a[0] - b[0]).map(x => x[1]), day = 3 + Math.floor(Math.random() * 9); ul.className = v; ul.textContent = '';
+      names.forEach((n, i) => { const li = document.createElement('li'), b = document.createElement('button'), d = document.createElement('b'); b.type = 'button'; d.textContent = (day + i * 2) + ' March'; b.append(n + ' ', d); li.append(b); ul.append(li);
+        b.addEventListener('click', () => { if (n !== 'Delivery') { st.textContent = 'That row is "' + n + '". Look for Delivery.'; return; }
+          took[v] = (performance.now() - t0) / 1000; $('.r-' + v, s).textContent = took[v].toFixed(1) + ' s'; const gap = took.busy - took.calm; reset(v);
+          st.textContent = took.busy && took.calm ? (Math.abs(gap) < .3 ? 'You took about the same time on both.' : gap > 0 ? 'The extras cost you ' + gap.toFixed(1) + ' s.' : 'The extras did not slow you down.') + ' One try is not a test.' : 'Found. Now try the other page.'; go.focus({ preventScroll: true }); }); });
+      go.hidden = true; ul.hidden = false; $('button', ul).focus({ preventScroll: true }); t0 = performance.now(); });
+  })();
+});
+</script>
+<script>
+(() => {
+/* ---------- Break it, the button: only the open card and the pattern page have it. The first press loads the tool (src/break/break-it.js) ---------- */
+/* stands under the demo, in one bar with the State menu. code() gives the html, css and js that visitors copy. Returns a switch: true puts the bar in, false takes it out */
+function breakBar(stage, id, code) {
+  if (/^(kinetic|genz)$/.test(id)) return () => {};   /* a moving band of words and a collage: nothing to press, and their words run over the edges on purpose */
+  const root = document.createElement('div'); root.className = 'brk'; root.innerHTML = '<div class="brk-bar"><button type="button" class="brk-open" aria-expanded="false">Break it</button></div><p class="brk-say" role="status">Put this demo under stress. The result is measured here, in your browser.</p>';
+  const open = root.querySelector('button'), line = root.querySelector('p'); let tool = null, menu = null;
+  const load = () => window.kuiBreakIt ? 0 : new Promise((ok, no) => { const s = document.createElement('script'); s.src = '/patterns/break-it.js'; s.onload = ok; s.onerror = () => { s.remove(); no(); }; document.head.append(s); });
+  open.addEventListener('click', async () => { if (!tool) { try { await load(); } catch (_) { root.classList.remove('brk-two'); line.textContent = 'This tool did not load. Check the network, then press the button again.'; return; } root.classList.toggle('brk-two', !!menu); tool = tool || window.kuiBreakIt(stage, id, code, root); } tool(open.ariaExpanded !== 'true'); });
+  return on => { if (!on) { if (tool) tool(false); if (menu) stage.after(menu); root.remove(); return; }
+    menu = stage.parentNode.querySelector('.state-menu'); stage.after(root); if (!menu) return; root.prepend(menu); root.classList.add('brk-two');
+    /* "Long text" is in this bar, where it works together with the other stresses. The State menu keeps it in the code and in the prompt */
+    const o = [...menu.querySelectorAll('option')].find(x => x.textContent === 'Long text'); if (o) o.remove(); };
+}
+const st = document.querySelector('.k-demo .stage'), c = n => { const p = document.querySelector('[data-k-fw="HTML"] pre[aria-label="' + n + '"]'); return p ? p.textContent : ''; };
+breakBar(st, 'cogload', () => ({ html: c('HTML'), css: c('CSS'), js: c('JavaScript') }))(true);
+/* ---------- A demo that scrolls and holds nothing to focus: its frame takes the focus, so the arrow keys scroll it in every browser ---------- */
+/* Also on the pattern pages. Only while it scrolls. Copied code does not have it. A card is measured when it comes near the screen, not when the page loads */
+function rollKeys(stages) {
+  const FOC = 'a[href],button,input,select,textarea,summary,[tabindex],[contenteditable=true]', mine = new WeakMap();
+  const rolls = e => { const h = e.scrollHeight > e.clientHeight + 1, w = e.scrollWidth > e.clientWidth + 1; if ((!h && !w) || !e.clientWidth) return false; const c = e.ownerDocument.defaultView.getComputedStyle(e); return (h && /auto|scroll/.test(c.overflowY)) || (w && /auto|scroll/.test(c.overflowX)); };
+  const holds = e => [...e.querySelectorAll(FOC)].some(x => !mine.has(x) && x.tabIndex >= 0 && !x.disabled && x.checkVisibility({ visibilityProperty: true }));
+  function check(st) {
+    /* the keys of a list box or a menu come from its own control */
+    const all = [st, ...st.querySelectorAll('*')], on = all.filter(e => rolls(e) && (mine.has(e) || !e.matches('[tabindex="0"],input,select,textarea,[role=listbox],[role=menu]')) && !e.closest('[aria-hidden=true],[inert]') && !holds(e));
+    for (const e of all) {
+      if (on.includes(e)) { const add = mine.get(e) || {}; mine.set(e, add);
+        if (!e.hasAttribute('role') && /^(DIV|SPAN|PRE|FIGURE)$/.test(e.tagName)) add.role = 'group';
+        if (!e.hasAttribute('aria-label') && !e.hasAttribute('aria-labelledby')) add['aria-label'] = e === st ? 'Demo, scrolls' : 'Part of the demo, scrolls';
+        Object.assign(add, { tabindex: '0', 'data-roll': '' }); for (const k in add) if (e.getAttribute(k) !== add[k]) e.setAttribute(k, add[k]);
+      } else if (mine.has(e) && e !== e.ownerDocument.activeElement) { for (const k in mine.get(e)) e.removeAttribute(k); mine.delete(e); }
+    }
+  }
+  const wait = new Set(), soon = st => { if (!st || wait.has(st)) return; wait.add(st); setTimeout(() => { wait.delete(st); check(st); }, 300); };
+  const size = new ResizeObserver(es => es.forEach(x => soon(x.target)));
+  const words = new MutationObserver(ms => ms.forEach(m => soon((m.target.closest ? m.target : m.target.parentElement).closest('.stage'))));
+  const near = new IntersectionObserver(es => es.forEach(x => { if (!x.isIntersecting) return; near.unobserve(x.target); check(x.target); size.observe(x.target); words.observe(x.target, { childList: true, subtree: true, attributes: true, attributeFilter: ['hidden', 'data-state'] }); }), { rootMargin: '200px 0px' });
+  stages.forEach(st => near.observe(st));
+  return check;
+}
+window.kuiRolls = rollKeys([st]);
+})();
+</script>
+<script>
+(() => {
+  const say = document.getElementById('k-say');
+  document.querySelectorAll('[data-k-copy]').forEach(b => b.addEventListener('click', async () => {
+    const pre = b.closest('.k-code,.k-add').querySelector('pre'); let ok = true;
+    try { await navigator.clipboard.writeText(pre.textContent); } catch (_) { ok = false; const r = document.createRange(); r.selectNodeContents(pre); const s = getSelection(); s.removeAllRanges(); s.addRange(r); }
+    b.textContent = ok ? 'Copied' : 'Press Ctrl+C'; say.textContent = ok ? 'Copied' : 'The text is selected. Press Ctrl+C to copy it.';
+    setTimeout(() => { b.textContent = 'Copy'; say.textContent = ''; }, 2000);
+  }));
+})();
+(() => {
+  const pick = document.getElementById('k-pick'), show = v => document.querySelectorAll('[data-k-fw]').forEach(e => { e.hidden = e.dataset.kFw !== v; });
+  pick.hidden = false; let v = null; try { v = localStorage.getItem('kui-code'); } catch (_) {}
+  const old = [...pick.querySelectorAll('input')].find(i => i.value === v); if (old) old.checked = true;
+  show(pick.querySelector('input:checked').value);
+  pick.addEventListener('change', e => { show(e.target.value); try { localStorage.setItem('kui-code', e.target.value); } catch (_) {} });
+})();
+</script>
+</body>
+</html>

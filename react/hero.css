@@ -1,0 +1,19 @@
+/* Hero + sections, from kindofui: https://kindofui.vercel.app/patterns/hero
+   SPDX-License-Identifier: MIT-0 */
+.kui-hero { --display: "Bricolage Grotesque",system-ui,sans-serif; position: relative; overflow-wrap: break-word; font: 15px/1.55 system-ui, sans-serif; color-scheme: light; padding: 10px; display: grid; gap: 8px; grid-template-rows: auto 1fr auto; background: #f3f4f7; color: #2b3040; min-height: 290px; }
+/* fonts used (all on Google Fonts): Bricolage Grotesque */
+.kui-hero, .kui-hero *, .kui-hero *::before, .kui-hero *::after { box-sizing: border-box; }
+.kui-hero button { font: inherit; cursor: pointer; }
+.kui-hero .bx { background: #fff; border: 1px solid #dfe3ea; border-radius: 6px; }
+.kui-hero .nav { display: flex; justify-content: space-between; align-items: center; font-size: 11px; }
+.kui-hero .nav span { display: flex; gap: 10px; color: #666; }
+.kui-hero .h { display: grid; justify-items: center; text-align: center; gap: 8px; align-content: center; background: linear-gradient(#fff,#eef2ff); border-radius: 10px; padding: 10px; }
+.kui-hero .h b { font: 800 22px/1.05 var(--display); max-width: 22ch; }
+.kui-hero .h button { border: 0; background: #3557e0; color: #fff; border-radius: 6px; padding: 6px 14px; font-size: 12px; font-weight: 600; }
+.kui-hero .feat { display: grid; grid-template-columns: repeat(3,1fr); gap: 8px; }
+.kui-hero .feat div { padding: 8px; display: grid; gap: 5px; font-size: 10px; align-content: start; }
+.kui-hero .nav b { font-family: var(--display); }
+.kui-hero .nav a { color: inherit; text-decoration: none; }
+.kui-hero .nav a:hover { text-decoration: underline; }
+.kui-hero .ti { display: grid; justify-items: center; margin: 0; font: inherit; }
+.kui-hero .h p { margin: 0; font-size: 11px; color: #666; }

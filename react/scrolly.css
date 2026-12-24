@@ -1,0 +1,16 @@
+/* Scrollytelling, from kindofui: https://kindofui.vercel.app/patterns/scrolly
+   SPDX-License-Identifier: MIT-0 */
+.kui-scrolly { --mono: "JetBrains Mono",ui-monospace,monospace; position: relative; overflow-wrap: break-word; font: 15px/1.55 system-ui, sans-serif; color-scheme: light; display: grid; grid-template-columns: 1fr 1fr; background: #0f172a; color: #e2e8f0; height: 290px; }
+/* fonts used (all on Google Fonts): JetBrains Mono */
+.kui-scrolly, .kui-scrolly *, .kui-scrolly *::before, .kui-scrolly *::after { box-sizing: border-box; }
+.kui-scrolly .vis { display: grid; place-items: center; border-right: 1px solid #1e293b; min-width: 0; }
+.kui-scrolly .dot { width: 70px; height: 70px; border-radius: 50%; background: #38bdf8; transition: all .5s; display: grid; place-items: center; font: 700 12px var(--mono); color: #0f172a; }
+.kui-scrolly .steps { overflow-y: auto; padding: 0 14px; }
+.kui-scrolly .step { min-height: 200px; display: flex; align-items: center; font-size: 13px; color: #718199; transition: color .3s; overflow-wrap: anywhere; }
+.kui-scrolly .step.on { color: #fff; }
+.kui-scrolly .step:first-child { min-height: 150px; }
+.kui-scrolly .step:last-child { min-height: 240px; }
+.kui-scrolly .hint { position: absolute; bottom: 8px; left: 0; width: 50%; text-align: center; font: 9.5px var(--mono); color: #718199; }
+@media (prefers-reduced-motion: reduce) {
+  .kui-scrolly .dot, .kui-scrolly .step { transition: none; }
+}

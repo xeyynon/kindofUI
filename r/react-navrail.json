@@ -1,0 +1,25 @@
+{
+ "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+ "name": "react-navrail",
+ "type": "registry:item",
+ "title": "Navigation rail for React",
+ "description": "A slim vertical bar of icons with labels. It suits tablets and desktop. The selected item gets a pill.",
+ "categories": [
+  "navigation"
+ ],
+ "files": [
+  {
+   "path": "react/navrail.tsx",
+   "type": "registry:file",
+   "target": "~/src/kindofui/react/navrail.tsx",
+   "content": "// Navigation rail, from kindofui: https://kindofui.vercel.app/patterns/navrail\n// SPDX-License-Identifier: MIT-0\n'use client';\nimport { useState } from 'react';\nimport type { ComponentProps, ReactNode } from 'react';\nimport './navrail.css';\n\nexport type NavRailProps<V extends string> = Omit<ComponentProps<'nav'>, 'children' | 'defaultValue'> & {\n  /** The name of the bar, for a screen reader. */\n  label: string;\n  items: readonly { value: V; label: ReactNode; icon: ReactNode }[];\n  /** The open section. Leave it out, and the component keeps it itself. */\n  value?: V;\n  defaultValue?: V;\n  onValueChange?: (value: V) => void;\n  /** The main action of the app, above the sections. */\n  action?: { label: string; icon: ReactNode; onClick: () => void };\n};\n\n/** A slim bar on the left with a picture and a word for each section. */\nexport function NavRail<V extends string>({ label, items, value, defaultValue, onValueChange, action, className = '', ...rest }: NavRailProps<V>) {\n  const [own, setOwn] = useState(defaultValue ?? items[0]?.value);\n  const now = value ?? own;\n\n  const pick = (next: V) => {\n    if (next === now) return;\n    if (value === undefined) setOwn(next);\n    onValueChange?.(next);\n  };\n\n  return (\n    <nav aria-label={label} {...rest} className={`kui-navrail rl ${className}`.trim()}>\n      {action && <button type=\"button\" className=\"fb\" aria-label={action.label} onClick={action.onClick}>{action.icon}</button>}\n      {items.map(i => (\n        <button key={i.value} type=\"button\" className={i.value === now ? 'item on' : 'item'} aria-current={i.value === now ? 'page' : undefined} onClick={() => pick(i.value)}>\n          <i aria-hidden=\"true\">{i.icon}</i>{i.label}\n        </button>\n      ))}\n    </nav>\n  );\n}\n"
+  },
+  {
+   "path": "react/navrail.css",
+   "type": "registry:file",
+   "target": "~/src/kindofui/react/navrail.css",
+   "content": "/* Navigation rail, from kindofui: https://kindofui.vercel.app/patterns/navrail\n   SPDX-License-Identifier: MIT-0 */\n.kui-navrail, .kui-navrail *, .kui-navrail *::before, .kui-navrail *::after { box-sizing: border-box; }\n.kui-navrail { position: relative; color-scheme: light; overflow-wrap: anywhere; color: #1d1b20; display: grid; font: 11px Roboto,system-ui,sans-serif; }\n.kui-navrail button { font: inherit; cursor: pointer; }\n.kui-navrail [hidden] { display: none !important; }\n.kui-navrail.rl { display: grid; align-content: start; justify-items: center; gap: 6px; padding: 8px 0; border-right: 1px solid #ece6f0; }\n.kui-navrail .fb { width: 44px; height: 44px; border-radius: 14px; border: 0; background: #ffd8e4; font-size: 18px; margin-bottom: 4px; color: #31111d; }\n.kui-navrail.rl button[data-tab] { border: 0; background: none; display: grid; justify-items: center; gap: 3px; font-size: 11px; color: #49454f; }\n.kui-navrail.rl button i { font-style: normal; width: 52px; height: 30px; border-radius: 15px; display: grid; place-items: center; font-size: 15px; }\n.kui-navrail.rl button.on i { background: #e8def8; color: #1d192b; }\n.kui-navrail.rl button.on { font-weight: 700; color: #1d1b20; }\n.kui-navrail .item { border: 0; background: none; padding: 1px 6px; display: grid; justify-items: center; gap: 3px; font-size: 11px; color: #49454f; }\n.kui-navrail .item i { font-style: normal; width: 52px; height: 30px; border-radius: 15px; display: grid; place-items: center; font-size: 15px; }\n.kui-navrail .item.on { font-weight: 700; color: #1d1b20; }\n.kui-navrail .item.on i { background: #e8def8; color: #1d192b; }\n"
+  }
+ ],
+ "docs": "React 19 and TypeScript. Import from ./kindofui/react/navrail. Help: https://kindofui.vercel.app/patterns/navrail"
+}

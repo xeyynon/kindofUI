@@ -1,0 +1,388 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script>try{var kt=localStorage.getItem("kui-theme");if(kt==="light"||kt==="dark")document.documentElement.setAttribute("data-theme",kt)}catch(e){}</script>
+<script>window.va=window.va||function(){(window.vaq=window.vaq||[]).push(arguments)};</script>
+<script defer src="/_vercel/insights/script.js"></script>
+<script>addEventListener("load",function(){try{navigator.serviceWorker.register("/sw.js").catch(function(){})}catch(e){}})</script>
+<title>Goal-gradient effect: live demo, when to use it and code | kindofui</title>
+<meta name="description" content="People try harder as they come closer to a reward. A head start can make the goal feel closer.">
+<link rel="canonical" href="https://kindofui.vercel.app/patterns/goalgradient">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="kindofui">
+<meta property="og:title" content="Goal-gradient effect: live demo, when to use it and code | kindofui">
+<meta property="og:description" content="People try harder as they come closer to a reward. A head start can make the goal feel closer.">
+<meta property="og:url" content="https://kindofui.vercel.app/patterns/goalgradient">
+<meta property="og:image" content="https://kindofui.vercel.app/docs/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" type="image/png" href="/patterns/icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&amp;family=Figtree:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@400;600&amp;display=swap">
+<style>
+:root{--k-bg:#eceff3;--k-surface:#fff;--k-fg:#151821;--k-muted:#596273;--k-line:#d5dae2;--k-field:#6f7888;--k-accent:#3557e0}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--k-bg:#0e1015;--k-surface:#171a21;--k-fg:#e7e9ee;--k-muted:#9aa3b2;--k-line:#2a2f3a;--k-field:#68717f;--k-accent:#8aa2ff;color-scheme:dark}}
+:root[data-theme="dark"]{--k-bg:#0e1015;--k-surface:#171a21;--k-fg:#e7e9ee;--k-muted:#9aa3b2;--k-line:#2a2f3a;--k-field:#68717f;--k-accent:#8aa2ff;color-scheme:dark}
+body{margin:0;background:var(--k-bg);color:var(--k-fg);font:400 16px/1.6 Figtree,system-ui,sans-serif}
+.k-page{max-width:760px;margin:0 auto;padding:0 max(16px,env(safe-area-inset-right,0px)) 64px max(16px,env(safe-area-inset-left,0px))}
+.k-page.k-wide{max-width:1240px}
+.k-top{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:4px 20px;min-height:68px;border-bottom:1px solid var(--k-line);margin-bottom:32px}
+.k-brand{font:700 25px/1.2 "Bricolage Grotesque",system-ui,sans-serif;color:var(--k-fg);text-decoration:none}
+.k-top nav{display:flex;gap:20px}
+.k-top a,.k-links a{display:inline-flex;align-items:center;min-height:44px}
+.k-page a{color:var(--k-fg);text-underline-offset:3px}
+.k-top nav a{font-size:14px;font-weight:500;text-decoration:none}
+.k-page a:hover{text-decoration:underline}
+.k-page a:focus-visible,.k-btn:focus-visible,.k-code pre:focus-visible,.k-add pre:focus-visible{outline:2px solid var(--k-accent);outline-offset:2px}
+.k-sec{margin:0 0 4px;font-size:14px;color:var(--k-muted)}
+.k-page h1{margin:0 0 12px;font:700 39px/1.12 "Bricolage Grotesque",system-ui,sans-serif;letter-spacing:-.02em;overflow-wrap:anywhere}
+.k-page h2.k-h{margin:40px 0 12px;font:700 25px/1.15 "Bricolage Grotesque",system-ui,sans-serif;letter-spacing:-.01em}
+.k-lead{margin:0 0 24px;font-size:20px;line-height:1.5}
+.k-demo{border:1px solid var(--k-line);border-radius:14px;overflow:hidden;background:var(--k-surface)}
+.k-facts{margin:24px 0 0}
+.k-facts div{padding:12px 0;border-bottom:1px solid var(--k-line)}
+.k-facts dt{font-weight:600}
+.k-facts dd{margin:0;color:var(--k-muted);overflow-wrap:anywhere}
+.k-facts ul{margin:0;padding:0 0 0 20px}
+.k-facts li{margin:2px 0}
+.k-sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.k-code,.k-add{margin:0 0 20px}
+.k-ch{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:8px}
+.k-ch h3{margin:0;font:600 16px/1.4 Figtree,system-ui,sans-serif}
+.k-code pre,.k-add pre{margin:0;max-height:360px;overflow:auto;padding:14px;border:1px solid var(--k-line);border-radius:10px;background:var(--k-surface);color:var(--k-fg);font:13px/1.55 "JetBrains Mono",ui-monospace,monospace;tab-size:2}
+.k-code pre.k-wrap{white-space:pre-wrap;overflow-wrap:anywhere}
+.k-more summary{display:list-item;padding:10px 0;font-weight:600;cursor:pointer}
+.k-more p{margin:0 0 12px;color:var(--k-muted)}
+.k-btn{min-height:36px;padding:0 12px;border:1px solid var(--k-line);border-radius:10px;background:var(--k-surface);color:var(--k-fg);font:500 14px/1.2 Figtree,system-ui,sans-serif;cursor:pointer}
+.k-btn:hover{border-color:var(--k-field)}
+.k-pick{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin:0 0 20px;padding:0;border:0;min-width:0}
+.k-pick[hidden],[data-k-fw][hidden]{display:none}
+.k-pick legend{float:left;margin-right:4px;padding:0;color:var(--k-muted)}
+.k-pick label{position:relative}
+.k-pick input{position:absolute;opacity:0;width:1px;height:1px}
+.k-pick span{display:inline-flex;align-items:center;min-height:36px;padding:0 14px;border:1px solid var(--k-line);border-radius:10px;background:var(--k-surface);font:500 14px/1.2 Figtree,system-ui,sans-serif;cursor:pointer}
+.k-pick input:checked+span{background:var(--k-fg);border-color:var(--k-fg);color:var(--k-bg)}
+.k-pick input:focus-visible+span{outline:2px solid var(--k-accent);outline-offset:2px}
+[data-k-fw]>p{margin:0 0 20px}
+[data-k-fw]>p code{font:14px/1.5 "JetBrains Mono",ui-monospace,monospace;overflow-wrap:anywhere}
+.k-shot{margin:6px 0 4px}
+.k-shot>a{display:block;width:fit-content;max-width:100%}
+.k-shot>a[hidden]{display:none}
+.k-shot img{display:block;max-width:100%;height:auto;border:1px solid var(--k-line);border-radius:8px;box-sizing:border-box}
+.k-shot figcaption{margin-top:10px}
+.k-shot figcaption p{margin:0 0 4px}
+.k-shot .k-small{font-size:14px}
+.k-shot b{font-weight:600;color:var(--k-fg)}
+.k-links{list-style:none;margin:0;padding:0}
+.k-links li{border-bottom:1px solid var(--k-line);padding:4px 0 10px}
+.k-links span{display:block;font-size:14px;color:var(--k-muted)}
+.k-wide .k-links{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,340px),1fr));gap:0 32px}
+.k-keys dl{margin:0}
+.k-keys dl>div{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2fr);gap:0 20px;padding:8px 0;border-bottom:1px solid var(--k-line)}
+.k-keys dd{margin:0;color:var(--k-muted)}
+.k-keys h3{margin:20px 0 4px;font:600 16px/1.4 Figtree,system-ui,sans-serif}
+.k-keys kbd{display:inline-block;padding:0 7px;border:1px solid var(--k-line);border-radius:6px;background:var(--k-surface);font:500 14px/1.6 Figtree,system-ui,sans-serif;white-space:nowrap}
+.k-keys p{margin:12px 0 0;font-size:14px;color:var(--k-muted)}
+.k-foot{margin-top:48px;font-size:14px;color:var(--k-muted)}
+@media (max-width:640px){.k-page h1{font-size:31px}.k-lead{font-size:16px}}
+@media (max-width:430px){.k-keys dl>div{grid-template-columns:minmax(0,1fr)}}
+@media (pointer:coarse){.k-btn,.k-pick span{min-height:44px}}
+@media (forced-colors:active){.k-pick input:checked+span{forced-color-adjust:none;background:Highlight;color:HighlightText}}
+@media (prefers-reduced-motion:reduce){.k-demo *,.k-demo *::before,.k-demo *::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}}
+</style>
+<style>
+:root { --body: "Figtree",system-ui,sans-serif; }
+/* fonts used (all on Google Fonts): Figtree */
+/* the tag styles of your page do not change this demo */
+.s-goalg :where(button, p, b) { all: revert; }
+/* base styles the site gives every demo (scoped to this demo) */
+.s-goalg, .s-goalg *, .s-goalg *::before, .s-goalg *::after { box-sizing: border-box; }
+.s-goalg { position: relative; height: 290px; border-bottom: 1px solid transparent; overflow: hidden auto; overflow-wrap: break-word; font: 15px/1.55 system-ui, sans-serif; color: #1f2430; color-scheme: light; }
+.s-goalg button { font: inherit; cursor: pointer; }
+.s-goalg { background: #fff; color: #1f2430; padding: 10px 16px; font: 13px/1.4 var(--body); display: grid; grid-template-columns: minmax(0,1fr); gap: 6px; align-content: start; }
+.s-goalg p { margin: 0; }
+.s-goalg .hd { display: flex; justify-content: space-between; align-items: center; gap: 8px; min-height: 32px; }
+.s-goalg .buy { justify-self: start; min-height: 36px; border: 0; border-radius: 8px; background: #1d4ed8; color: #fff; padding: 0 16px; font: 600 13px var(--body); cursor: pointer; }
+.s-goalg .buy:hover { background: #1e40af; }
+.s-goalg .qn { font-weight: 600; }
+.s-goalg .cs { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+.s-goalg .cs button { display: grid; gap: 8px; align-content: start; min-width: 0; border: 1px solid #868e9c; border-radius: 8px; background: #fff; color: #1f2430; padding: 10px; font: 12px/1.3 var(--body); text-align: left; cursor: pointer; }
+.s-goalg .cs button[aria-pressed="true"] { border-color: #1f2430; box-shadow: 0 0 0 1px #1f2430; }
+.s-goalg .cs .lf { color: #475063; font-variant-numeric: tabular-nums; }
+.s-goalg .dots { display: grid; grid-template-columns: repeat(4,minmax(0,18px)); gap: 5px; min-height: 64px; align-content: start; }
+.s-goalg .dots i { aspect-ratio: 1; border-radius: 50%; border: 1px solid #868e9c; }
+.s-goalg .dots i.on { background: #6b4423; border-color: #6b4423; }
+.s-goalg .buy:disabled { background: #e3e6ec; color: #475063; cursor: default; }
+.s-goalg .st { color: #475063; min-height: 36px; }
+
+</style>
+<style>
+/* ---------- Break it: the bar under the open demo, in the look of the State menu (src/js/30-break-it.js) ---------- */
+.brk{display:flex;flex-wrap:wrap;gap:6px 16px;align-items:center;padding:10px 20px;border-bottom:1px solid var(--k-line,var(--line,#d5dae2));background:var(--k-surface,var(--surface,#fff));color:var(--k-muted,var(--muted,#596273));font:400 14px/1.5 system-ui,sans-serif;font-family:var(--body,Figtree,system-ui,sans-serif)}
+.brk .state-menu{flex:1 1 420px;padding:0;border:0;background:none}
+.brk-bar,.brk-set{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+.brk-set[hidden],.brk-set [hidden],.brk-in .state-menu,.brk-two:not(.brk-in) .brk-say{display:none}
+.brk button{min-height:36px;padding:0 12px;border:1px solid var(--k-field,var(--field-line,#6f7888));border-radius:8px;background:var(--k-surface,var(--surface,#fff));color:var(--k-fg,var(--fg,#151821));font:inherit;font-weight:500;cursor:pointer}
+.brk button[aria-pressed="true"]{border-color:var(--k-fg,var(--fg,#151821));background:var(--k-fg,var(--fg,#151821));color:var(--k-surface,var(--surface,#fff))}
+.brk .brk-reset{padding:0 4px;border-color:transparent;text-decoration:underline;text-underline-offset:3px}
+.brk .brk-reset[aria-disabled="true"]{color:var(--k-muted,var(--muted,#596273));text-decoration:none;cursor:default}
+.brk button:focus-visible{outline:2px solid var(--k-accent,var(--accent,#3557e0));outline-offset:2px}
+.brk-say{flex:1 1 300px;min-width:0;margin:0;font:inherit;overflow-wrap:anywhere}
+.brk-in .brk-bar{flex:1 1 100%}
+.brk-in .brk-say{min-height:42px;color:var(--k-fg,var(--fg,#151821))}
+.brk-away{display:none!important}
+.brk-box{position:relative;border-bottom:1px solid var(--k-line,var(--line,#d5dae2))}
+.brk-frame{position:absolute;top:0;left:0;display:block;width:100%;height:290px;margin:0 auto;border:0;visibility:hidden;background:#fff;color-scheme:light}
+.brk-frame.brk-on{position:static;visibility:visible}
+.brk-frame.brk-off{pointer-events:none}
+@media (pointer:coarse){.brk button{min-height:44px}}
+@media (forced-colors:active){.brk button[aria-pressed="true"]{forced-color-adjust:none;background:Highlight;color:HighlightText}}
+/* ---------- The focus ring of a demo that scrolls can be seen: inside the frame, or around a row in it (src/js/31-scroll-keys.js) ---------- */
+[data-roll]:focus-visible{outline:2px solid var(--ring,#3557e0);outline-offset:2px}
+.stage[data-roll]:focus-visible{outline-offset:-3px}
+</style>
+</head>
+<body>
+<div class="k-page">
+<header class="k-top"><a class="k-brand" href="/">kindofui</a><nav aria-label="Site"><a href="/patterns/">All patterns</a><a href="/guides/">Guides</a><a href="https://github.com/xeyynon/kindofUI">GitHub</a></nav></header>
+<main>
+<p class="k-sec">UX laws</p>
+<h1>Goal-gradient effect</h1>
+<p class="k-lead">People try harder as they come closer to a reward. A head start can make the goal feel closer.</p>
+<div class="k-demo" role="group" aria-label="Live demo: Goal-gradient effect">
+<div class="stage s-goalg">
+    <p class="qn">Which card do you want to fill?</p>
+    <div class="cs" role="group" aria-label="Coffee cards"><button type="button" data-k="10" aria-pressed="false"><b>10 stamps</b><span class="dots" aria-hidden="true"></span><span class="lf">0 of 10</span></button><button type="button" data-k="12" aria-pressed="false"><b>12 stamps, 2 free</b><span class="dots" aria-hidden="true"></span><span class="lf">2 of 12</span></button></div>
+    <button type="button" class="buy" disabled="">Buy a coffee</button>
+    <p class="st" role="status">Pick a card first.</p>
+  </div>
+
+</div>
+<dl class="k-facts">
+<div><dt>Also called</dt><dd>goal-gradient hypothesis.</dd></div>
+<div><dt>Good for</dt><dd>Reward cards, profile setup, multi-step tasks with a real reward.</dd></div>
+<div><dt>Watch out</dt><dd>Fake progress that misleads people.</dd></div>
+<div><dt>Does it hold?</dt><dd>Holds in some cases. Kivetz, Urminsky and Zheng (2006) found that members of a café reward program bought coffee more often as they came closer to a free one. Limit: This does not cover every progress bar. A steady progress bar did not keep significantly more people in web surveys (Villar and others, 2013). <a href="https://doi.org/10.1509/jmkr.43.1.39">doi.org/10.1509/jmkr.43.1.39</a></dd></div>
+<div><dt>Use something else when</dt><dd><ul><li>The task has steps, but no reward: <a href="/patterns/stepper">Stepper / wizard</a></li><li>A small task needs a time limit: <a href="/patterns/parkinson">Parkinson's law</a></li></ul></dd></div>
+<div><dt>Make it work for everyone</dt><dd><ul><li>Write the progress as a number, such as &quot;2 of 12&quot;. Stamps alone say nothing to screen readers. WCAG 2.2, Non-text Content (1.1.1). The demo does this.</li></ul></dd></div>
+<div><dt>Based on</dt><dd>Ran Kivetz, Oleg Urminsky and Yuhuang Zheng, 2006, The goal-gradient hypothesis resurrected.</dd></div>
+<div><dt>Browser support</dt><dd>Works in all major browsers (Baseline Widely available). Browsers support every web feature that the site found in this code.</dd></div>
+</dl>
+<h2 class="k-h">Prompt for an AI assistant</h2>
+<div class="k-code"><div class="k-ch"><h3>Prompt</h3><button type="button" class="k-btn" data-k-copy aria-label="Copy Prompt">Copy</button></div><pre tabindex="0" role="region" aria-label="Prompt" class="k-wrap"><code>Review my UI against Goal-gradient effect.
+
+What it is: People try harder as they come closer to a reward. A head start can make the goal feel closer.
+Also called: goal-gradient hypothesis
+Good for: Reward cards, profile setup, multi-step tasks with a real reward.
+Watch out: Fake progress that misleads people.
+Does it hold? Holds in some cases. Kivetz, Urminsky and Zheng (2006) found that members of a café reward program bought coffee more often as they came closer to a free one. Limit: This does not cover every progress bar. A steady progress bar did not keep significantly more people in web surveys (Villar and others, 2013). Source: https://doi.org/10.1509/jmkr.43.1.39
+Use something else when:
+- The task has steps, but no reward: Stepper / wizard
+- A small task needs a time limit: Parkinson's law
+Make it work for everyone:
+- Write the progress as a number, such as &quot;2 of 12&quot;. Stamps alone say nothing to screen readers. WCAG 2.2, Non-text Content (1.1.1). The demo does this.
+Based on: Ran Kivetz, Oleg Urminsky and Yuhuang Zheng, 2006, The goal-gradient hypothesis resurrected
+Browser support: Works in all major browsers (Baseline Widely available). Browsers support every web feature that the site found in this code.
+
+For each screen or component I share:
+1. Point to each exact place where it breaks this law. Say why it matters to the user.
+2. Suggest a concrete fix for each one, smallest change first.
+3. When I tell you, apply the fixes in code. Keep my existing styles.
+4. Tell me how to check the result, for example with a quick user test or a measurement.
+
+The kindofui code below is a small working demo of the law.</code></pre></div>
+<h2 class="k-h">Code</h2>
+<fieldset class="k-pick" id="k-pick" hidden><legend>Code for</legend><label><input type="radio" name="k-fw" value="HTML" checked><span>HTML</span></label><label><input type="radio" name="k-fw" value="React"><span>React</span></label><label><input type="radio" name="k-fw" value="Vue"><span>Vue</span></label></fieldset>
+<div data-k-fw="HTML">
+<div class="k-code"><div class="k-ch"><h3>HTML</h3><button type="button" class="k-btn" data-k-copy aria-label="Copy HTML">Copy</button></div><pre tabindex="0" role="region" aria-label="HTML"><code>&lt;div class=&quot;stage s-goalg&quot;&gt;
+    &lt;p class=&quot;qn&quot;&gt;Which card do you want to fill?&lt;/p&gt;
+    &lt;div class=&quot;cs&quot; role=&quot;group&quot; aria-label=&quot;Coffee cards&quot;&gt;&lt;button type=&quot;button&quot; data-k=&quot;10&quot; aria-pressed=&quot;false&quot;&gt;&lt;b&gt;10 stamps&lt;/b&gt;&lt;span class=&quot;dots&quot; aria-hidden=&quot;true&quot;&gt;&lt;/span&gt;&lt;span class=&quot;lf&quot;&gt;0 of 10&lt;/span&gt;&lt;/button&gt;&lt;button type=&quot;button&quot; data-k=&quot;12&quot; aria-pressed=&quot;false&quot;&gt;&lt;b&gt;12 stamps, 2 free&lt;/b&gt;&lt;span class=&quot;dots&quot; aria-hidden=&quot;true&quot;&gt;&lt;/span&gt;&lt;span class=&quot;lf&quot;&gt;2 of 12&lt;/span&gt;&lt;/button&gt;&lt;/div&gt;
+    &lt;button type=&quot;button&quot; class=&quot;buy&quot; disabled=&quot;&quot;&gt;Buy a coffee&lt;/button&gt;
+    &lt;p class=&quot;st&quot; role=&quot;status&quot;&gt;Pick a card first.&lt;/p&gt;
+  &lt;/div&gt;</code></pre></div>
+<div class="k-code"><div class="k-ch"><h3>CSS</h3><button type="button" class="k-btn" data-k-copy aria-label="Copy CSS">Copy</button></div><pre tabindex="0" role="region" aria-label="CSS"><code>:root { --body: &quot;Figtree&quot;,system-ui,sans-serif; }
+/* fonts used (all on Google Fonts): Figtree */
+/* the tag styles of your page do not change this demo */
+.s-goalg :where(button, p, b) { all: revert; }
+/* base styles the site gives every demo (scoped to this demo) */
+.s-goalg, .s-goalg *, .s-goalg *::before, .s-goalg *::after { box-sizing: border-box; }
+.s-goalg { position: relative; height: 290px; border-bottom: 1px solid transparent; overflow: hidden auto; overflow-wrap: break-word; font: 15px/1.55 system-ui, sans-serif; color: #1f2430; color-scheme: light; }
+.s-goalg button { font: inherit; cursor: pointer; }
+.s-goalg { background: #fff; color: #1f2430; padding: 10px 16px; font: 13px/1.4 var(--body); display: grid; grid-template-columns: minmax(0,1fr); gap: 6px; align-content: start; }
+.s-goalg p { margin: 0; }
+.s-goalg .hd { display: flex; justify-content: space-between; align-items: center; gap: 8px; min-height: 32px; }
+.s-goalg .buy { justify-self: start; min-height: 36px; border: 0; border-radius: 8px; background: #1d4ed8; color: #fff; padding: 0 16px; font: 600 13px var(--body); cursor: pointer; }
+.s-goalg .buy:hover { background: #1e40af; }
+.s-goalg .qn { font-weight: 600; }
+.s-goalg .cs { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+.s-goalg .cs button { display: grid; gap: 8px; align-content: start; min-width: 0; border: 1px solid #868e9c; border-radius: 8px; background: #fff; color: #1f2430; padding: 10px; font: 12px/1.3 var(--body); text-align: left; cursor: pointer; }
+.s-goalg .cs button[aria-pressed=&quot;true&quot;] { border-color: #1f2430; box-shadow: 0 0 0 1px #1f2430; }
+.s-goalg .cs .lf { color: #475063; font-variant-numeric: tabular-nums; }
+.s-goalg .dots { display: grid; grid-template-columns: repeat(4,minmax(0,18px)); gap: 5px; min-height: 64px; align-content: start; }
+.s-goalg .dots i { aspect-ratio: 1; border-radius: 50%; border: 1px solid #868e9c; }
+.s-goalg .dots i.on { background: #6b4423; border-color: #6b4423; }
+.s-goalg .buy:disabled { background: #e3e6ec; color: #475063; cursor: default; }
+.s-goalg .st { color: #475063; min-height: 36px; }</code></pre></div>
+<div class="k-code"><div class="k-ch"><h3>JavaScript</h3><button type="button" class="k-btn" data-k-copy aria-label="Copy JavaScript">Copy</button></div><pre tabindex="0" role="region" aria-label="JavaScript"><code>document.querySelectorAll('.s-goalg:not([data-started])').forEach(demo =&gt; {
+  demo.dataset.started = '';
+  const $ = (s, r = demo) =&gt; r.querySelector(s), $$ = (s, r = demo) =&gt; [...r.querySelectorAll(s)];
+
+  // goal gradient: two coffee cards that need the same ten coffees; one starts with two stamps
+  (() =&gt; { const s = demo; const cards = $$('.cs button', s), buy = $('.buy', s), st = $('.st', s), size = { 10: 10, 12: 12 }, full = { 10: 0, 12: 2 }; let v = '';
+    const draw = () =&gt; cards.forEach(b =&gt; { const k = b.dataset.k; $('.dots', b).innerHTML = Array.from({ length: size[k] }, (_, i) =&gt; '&lt;i' + (i &lt; full[k] ? ' class=&quot;on&quot;' : '') + '&gt;&lt;/i&gt;').join(''); $('.lf', b).textContent = full[k] + ' of ' + size[k]; b.setAttribute('aria-pressed', k === v); });
+    const left = () =&gt; size[v] - full[v], say = () =&gt; { const l = left(); buy.textContent = l ? 'Buy a coffee' : 'Start this card again'; st.textContent = l ? l + (l === 1 ? ' coffee' : ' coffees') + ' to a free one.' : 'Free coffee. Both cards need 10 coffees. In a café test, people filled the 12-stamp card faster.'; };
+    cards.forEach(b =&gt; b.addEventListener('click', () =&gt; { v = b.dataset.k; buy.disabled = false; draw(); say(); }));
+    buy.addEventListener('click', () =&gt; { if (left()) full[v]++; else full[v] = v === '12' ? 2 : 0; draw(); say(); }); draw();
+  })();
+});</code></pre></div>
+</div>
+<div data-k-fw="React" hidden>
+<div class="k-code"><div class="k-ch"><h3>Install</h3><button type="button" class="k-btn" data-k-copy aria-label="Copy Install">Copy</button></div><pre tabindex="0" role="region" aria-label="Install" class="k-wrap"><code>npx shadcn add https://kindofui.vercel.app/r/react-goalgradient.json</code></pre></div>
+<p>Run the command in the folder of your project. It adds two files to src/kindofui/react: goalgradient.tsx and goalgradient.css.</p>
+<div class="k-code"><div class="k-ch"><h3>Example</h3><button type="button" class="k-btn" data-k-copy aria-label="Copy Example">Copy</button></div><pre tabindex="0" role="region" aria-label="Example"><code>import { useState } from 'react';
+import { StampCard } from './kindofui/react/goalgradient';
+
+export default function App() {
+  const [stamps, setStamps] = useState(2);
+  const full = stamps === 12;
+
+  return (
+    &lt;&gt;
+      &lt;StampCard title=&quot;12 stamps, 2 free&quot; total={12} stamps={stamps} /&gt;
+      &lt;p&gt;&lt;button type=&quot;button&quot; onClick={() =&gt; setStamps(full ? 2 : stamps + 1)}&gt;{full ? 'Start a new card' : 'Buy a coffee'}&lt;/button&gt;&lt;/p&gt;
+    &lt;/&gt;
+  );
+}</code></pre></div>
+<div class="k-code"><div class="k-ch"><h3>goalgradient.tsx</h3><button type="button" class="k-btn" data-k-copy aria-label="Copy goalgradient.tsx">Copy</button></div><pre tabindex="0" role="region" aria-label="goalgradient.tsx"><code>// Goal-gradient effect, from kindofui: https://kindofui.vercel.app/patterns/goalgradient
+// SPDX-License-Identifier: MIT-0
+'use client';
+import type { ComponentProps, ReactNode } from 'react';
+import './goalgradient.css';
+
+export type StampCardProps = Omit&lt;ComponentProps&lt;'div'&gt;, 'title' | 'children'&gt; &amp; {
+  title: ReactNode;
+  /** How many places the card has. */
+  total: number;
+  /** How many of them have a stamp. A new card can start with some, when they are a real gift. */
+  stamps: number;
+  countLabel?: (stamps: number, total: number) =&gt; string;
+};
+
+/** A loyalty card. The filled places show how near the goal is. */
+export function StampCard({ title, total, stamps, countLabel = (n, of) =&gt; `${n} of ${of}`, className = '', ...rest }: StampCardProps) {
+  return (
+    &lt;div {...rest} className={`kui-goalgradient ${className}`.trim()}&gt;
+      &lt;b&gt;{title}&lt;/b&gt;
+      &lt;span className=&quot;dots&quot; aria-hidden=&quot;true&quot;&gt;{Array.from({ length: total }, (_, i) =&gt; &lt;i key={i} className={i &lt; stamps ? 'on' : undefined} /&gt;)}&lt;/span&gt;
+      &lt;span className=&quot;lf&quot; role=&quot;status&quot;&gt;{countLabel(stamps, total)}&lt;/span&gt;
+    &lt;/div&gt;
+  );
+}</code></pre></div>
+<div class="k-code"><div class="k-ch"><h3>goalgradient.css</h3><button type="button" class="k-btn" data-k-copy aria-label="Copy goalgradient.css">Copy</button></div><pre tabindex="0" role="region" aria-label="goalgradient.css"><code>/* Goal-gradient effect, from kindofui: https://kindofui.vercel.app/patterns/goalgradient
+   SPDX-License-Identifier: MIT-0 */
+.kui-goalgradient { --body: &quot;Figtree&quot;,system-ui,sans-serif; position: relative; overflow-wrap: break-word; color-scheme: light; background: #fff; color: #1f2430; display: grid; grid-template-columns: minmax(0,1fr); align-content: start; max-width: 172px; border: 1px solid #868e9c; border-radius: 8px; padding: 10px; font: 12px/1.3 var(--body); gap: 8px; }
+/* fonts used (all on Google Fonts): Figtree */
+.kui-goalgradient, .kui-goalgradient *, .kui-goalgradient *::before, .kui-goalgradient *::after { box-sizing: border-box; }
+.kui-goalgradient button { font: inherit; cursor: pointer; }
+.kui-goalgradient p { margin: 0; }
+.kui-goalgradient .dots { display: grid; grid-template-columns: repeat(4,minmax(0,18px)); gap: 5px; align-content: start; }
+.kui-goalgradient .dots i { aspect-ratio: 1; border-radius: 50%; border: 1px solid #868e9c; }
+.kui-goalgradient .dots i.on { background: #6b4423; border-color: #6b4423; }
+.kui-goalgradient .lf { color: #475063; font-variant-numeric: tabular-nums; }</code></pre></div>
+<p>This is a React 19 component with TypeScript types. It uses only React and plain CSS. The files are yours, so you can change them.</p>
+</div>
+<div data-k-fw="Vue" hidden>
+<p>An element makes no sense for this card. The demo explains an idea and is not a part for your app. Use the prompt, or read the code in the HTML choice.</p>
+</div>
+<h2 class="k-h">More in UX laws</h2>
+<ul class="k-links">
+<li><a href="/patterns/zeigarnik">Zeigarnik effect</a><span>The claim is that people remember unfinished tasks better than finished ones. Later studies do not support it. People often return to an open task.</span></li>
+<li><a href="/patterns/peakend">Peak-end rule</a><span>People judge an experience mostly by its strongest moment and by how it ends. Its length matters much less.</span></li>
+<li><a href="/patterns/parkinson">Parkinson's law</a><span>Work grows to fill the time that people have for it. A clear, short limit can keep a small task small.</span></li>
+<li><a href="/patterns/aesthetic">Aesthetic-usability effect</a><span>People think good-looking designs are easier to use. Both forms do the same job.</span></li>
+<li><a href="/patterns/nielsen">Nielsen's 10 heuristics</a><span>These are Jakob Nielsen's ten rules of thumb for usable interfaces. Teams use them as a checklist for quick design reviews.</span></li>
+</ul>
+</main>
+<footer class="k-foot"><a href="/#goalgradient">See this pattern in the full library</a></footer>
+<div id="k-say" role="status" style="position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)"></div>
+</div>
+<script>
+document.querySelectorAll('.s-goalg:not([data-started])').forEach(demo => {
+  demo.dataset.started = '';
+  const $ = (s, r = demo) => r.querySelector(s), $$ = (s, r = demo) => [...r.querySelectorAll(s)];
+
+  // goal gradient: two coffee cards that need the same ten coffees; one starts with two stamps
+  (() => { const s = demo; const cards = $$('.cs button', s), buy = $('.buy', s), st = $('.st', s), size = { 10: 10, 12: 12 }, full = { 10: 0, 12: 2 }; let v = '';
+    const draw = () => cards.forEach(b => { const k = b.dataset.k; $('.dots', b).innerHTML = Array.from({ length: size[k] }, (_, i) => '<i' + (i < full[k] ? ' class="on"' : '') + '></i>').join(''); $('.lf', b).textContent = full[k] + ' of ' + size[k]; b.setAttribute('aria-pressed', k === v); });
+    const left = () => size[v] - full[v], say = () => { const l = left(); buy.textContent = l ? 'Buy a coffee' : 'Start this card again'; st.textContent = l ? l + (l === 1 ? ' coffee' : ' coffees') + ' to a free one.' : 'Free coffee. Both cards need 10 coffees. In a café test, people filled the 12-stamp card faster.'; };
+    cards.forEach(b => b.addEventListener('click', () => { v = b.dataset.k; buy.disabled = false; draw(); say(); }));
+    buy.addEventListener('click', () => { if (left()) full[v]++; else full[v] = v === '12' ? 2 : 0; draw(); say(); }); draw();
+  })();
+});
+</script>
+<script>
+(() => {
+/* ---------- Break it, the button: only the open card and the pattern page have it. The first press loads the tool (src/break/break-it.js) ---------- */
+/* stands under the demo, in one bar with the State menu. code() gives the html, css and js that visitors copy. Returns a switch: true puts the bar in, false takes it out */
+function breakBar(stage, id, code) {
+  if (/^(kinetic|genz)$/.test(id)) return () => {};   /* a moving band of words and a collage: nothing to press, and their words run over the edges on purpose */
+  const root = document.createElement('div'); root.className = 'brk'; root.innerHTML = '<div class="brk-bar"><button type="button" class="brk-open" aria-expanded="false">Break it</button></div><p class="brk-say" role="status">Put this demo under stress. The result is measured here, in your browser.</p>';
+  const open = root.querySelector('button'), line = root.querySelector('p'); let tool = null, menu = null;
+  const load = () => window.kuiBreakIt ? 0 : new Promise((ok, no) => { const s = document.createElement('script'); s.src = '/patterns/break-it.js'; s.onload = ok; s.onerror = () => { s.remove(); no(); }; document.head.append(s); });
+  open.addEventListener('click', async () => { if (!tool) { try { await load(); } catch (_) { root.classList.remove('brk-two'); line.textContent = 'This tool did not load. Check the network, then press the button again.'; return; } root.classList.toggle('brk-two', !!menu); tool = tool || window.kuiBreakIt(stage, id, code, root); } tool(open.ariaExpanded !== 'true'); });
+  return on => { if (!on) { if (tool) tool(false); if (menu) stage.after(menu); root.remove(); return; }
+    menu = stage.parentNode.querySelector('.state-menu'); stage.after(root); if (!menu) return; root.prepend(menu); root.classList.add('brk-two');
+    /* "Long text" is in this bar, where it works together with the other stresses. The State menu keeps it in the code and in the prompt */
+    const o = [...menu.querySelectorAll('option')].find(x => x.textContent === 'Long text'); if (o) o.remove(); };
+}
+const st = document.querySelector('.k-demo .stage'), c = n => { const p = document.querySelector('[data-k-fw="HTML"] pre[aria-label="' + n + '"]'); return p ? p.textContent : ''; };
+breakBar(st, 'goalgradient', () => ({ html: c('HTML'), css: c('CSS'), js: c('JavaScript') }))(true);
+/* ---------- A demo that scrolls and holds nothing to focus: its frame takes the focus, so the arrow keys scroll it in every browser ---------- */
+/* Also on the pattern pages. Only while it scrolls. Copied code does not have it. A card is measured when it comes near the screen, not when the page loads */
+function rollKeys(stages) {
+  const FOC = 'a[href],button,input,select,textarea,summary,[tabindex],[contenteditable=true]', mine = new WeakMap();
+  const rolls = e => { const h = e.scrollHeight > e.clientHeight + 1, w = e.scrollWidth > e.clientWidth + 1; if ((!h && !w) || !e.clientWidth) return false; const c = e.ownerDocument.defaultView.getComputedStyle(e); return (h && /auto|scroll/.test(c.overflowY)) || (w && /auto|scroll/.test(c.overflowX)); };
+  const holds = e => [...e.querySelectorAll(FOC)].some(x => !mine.has(x) && x.tabIndex >= 0 && !x.disabled && x.checkVisibility({ visibilityProperty: true }));
+  function check(st) {
+    /* the keys of a list box or a menu come from its own control */
+    const all = [st, ...st.querySelectorAll('*')], on = all.filter(e => rolls(e) && (mine.has(e) || !e.matches('[tabindex="0"],input,select,textarea,[role=listbox],[role=menu]')) && !e.closest('[aria-hidden=true],[inert]') && !holds(e));
+    for (const e of all) {
+      if (on.includes(e)) { const add = mine.get(e) || {}; mine.set(e, add);
+        if (!e.hasAttribute('role') && /^(DIV|SPAN|PRE|FIGURE)$/.test(e.tagName)) add.role = 'group';
+        if (!e.hasAttribute('aria-label') && !e.hasAttribute('aria-labelledby')) add['aria-label'] = e === st ? 'Demo, scrolls' : 'Part of the demo, scrolls';
+        Object.assign(add, { tabindex: '0', 'data-roll': '' }); for (const k in add) if (e.getAttribute(k) !== add[k]) e.setAttribute(k, add[k]);
+      } else if (mine.has(e) && e !== e.ownerDocument.activeElement) { for (const k in mine.get(e)) e.removeAttribute(k); mine.delete(e); }
+    }
+  }
+  const wait = new Set(), soon = st => { if (!st || wait.has(st)) return; wait.add(st); setTimeout(() => { wait.delete(st); check(st); }, 300); };
+  const size = new ResizeObserver(es => es.forEach(x => soon(x.target)));
+  const words = new MutationObserver(ms => ms.forEach(m => soon((m.target.closest ? m.target : m.target.parentElement).closest('.stage'))));
+  const near = new IntersectionObserver(es => es.forEach(x => { if (!x.isIntersecting) return; near.unobserve(x.target); check(x.target); size.observe(x.target); words.observe(x.target, { childList: true, subtree: true, attributes: true, attributeFilter: ['hidden', 'data-state'] }); }), { rootMargin: '200px 0px' });
+  stages.forEach(st => near.observe(st));
+  return check;
+}
+window.kuiRolls = rollKeys([st]);
+})();
+</script>
+<script>
+(() => {
+  const say = document.getElementById('k-say');
+  document.querySelectorAll('[data-k-copy]').forEach(b => b.addEventListener('click', async () => {
+    const pre = b.closest('.k-code,.k-add').querySelector('pre'); let ok = true;
+    try { await navigator.clipboard.writeText(pre.textContent); } catch (_) { ok = false; const r = document.createRange(); r.selectNodeContents(pre); const s = getSelection(); s.removeAllRanges(); s.addRange(r); }
+    b.textContent = ok ? 'Copied' : 'Press Ctrl+C'; say.textContent = ok ? 'Copied' : 'The text is selected. Press Ctrl+C to copy it.';
+    setTimeout(() => { b.textContent = 'Copy'; say.textContent = ''; }, 2000);
+  }));
+})();
+(() => {
+  const pick = document.getElementById('k-pick'), show = v => document.querySelectorAll('[data-k-fw]').forEach(e => { e.hidden = e.dataset.kFw !== v; });
+  pick.hidden = false; let v = null; try { v = localStorage.getItem('kui-code'); } catch (_) {}
+  const old = [...pick.querySelectorAll('input')].find(i => i.value === v); if (old) old.checked = true;
+  show(pick.querySelector('input:checked').value);
+  pick.addEventListener('change', e => { show(e.target.value); try { localStorage.setItem('kui-code', e.target.value); } catch (_) {} });
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,25 @@
+{
+ "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+ "name": "react-kinetic",
+ "type": "registry:item",
+ "title": "Kinetic typography for React",
+ "description": "Type that moves: letters stretch, squash and scroll so the words themselves become the animation.",
+ "categories": [
+  "styles"
+ ],
+ "files": [
+  {
+   "path": "react/kinetic.tsx",
+   "type": "registry:file",
+   "target": "~/src/kindofui/react/kinetic.tsx",
+   "content": "// Kinetic typography, from kindofui: https://kindofui.vercel.app/patterns/kinetic\n// SPDX-License-Identifier: MIT-0\n'use client';\nimport type { ComponentProps, CSSProperties } from 'react';\nimport './kinetic.css';\n\nexport type MarqueeProps = Omit<ComponentProps<'div'>, 'children'> & {\n  children: string;\n  /** Runs to the right, and is pink. */\n  reverse?: boolean;\n  /** How often the text stands in the line. A short text on a wide screen needs more. */\n  copies?: number;\n};\n\n/** A line that runs without an end. A screen reader reads the text once. With reduced motion, it stands still. */\nexport function Marquee({ children, reverse, copies = 2, className = '', ...rest }: MarqueeProps) {\n  const line = `${children} · `.repeat(copies);\n\n  return (\n    <div {...rest} role=\"img\" aria-label={children} className={`kui-kinetic ${className}`.trim()}>\n      <div className={reverse ? 'mq r' : 'mq'} aria-hidden=\"true\"><span style={{ whiteSpace: 'pre' }}>{line}</span><span style={{ whiteSpace: 'pre' }}>{line}</span></div>\n    </div>\n  );\n}\n\nexport type JumpingWordProps = Omit<ComponentProps<'div'>, 'children'> & { children: string };\n\n/** Each letter goes down and up, one after the other. Use a short word. */\nexport function JumpingWord({ children, className = '', ...rest }: JumpingWordProps) {\n  return (\n    <div {...rest} role=\"img\" aria-label={children} className={`kui-kinetic ${className}`.trim()}>\n      <div className=\"w\" aria-hidden=\"true\">{[...children].map((letter, i) => <span key={i} style={{ '--d': `${i / 10}s` } as CSSProperties}>{letter}</span>)}</div>\n    </div>\n  );\n}\n"
+  },
+  {
+   "path": "react/kinetic.css",
+   "type": "registry:file",
+   "target": "~/src/kindofui/react/kinetic.css",
+   "content": "/* Kinetic typography, from kindofui: https://kindofui.vercel.app/patterns/kinetic\n   SPDX-License-Identifier: MIT-0 */\n.kui-kinetic { --display: \"Bricolage Grotesque\",system-ui,sans-serif; --mono: \"JetBrains Mono\",ui-monospace,monospace; position: relative; overflow-wrap: break-word; font: 15px/1.55 system-ui, sans-serif; color-scheme: light; overflow: hidden; background: #111; color: #f5f5f0; display: grid; align-content: center; gap: 8px; grid-template-columns: minmax(0,1fr); }\n/* fonts used (all on Google Fonts): Bricolage Grotesque, JetBrains Mono */\n.kui-kinetic, .kui-kinetic *, .kui-kinetic *::before, .kui-kinetic *::after { box-sizing: border-box; }\n.kui-kinetic .mq { display: flex; white-space: nowrap; font: 700 13px var(--mono); color: #ffde59; width: max-content; justify-self: start; animation: kui-kinetic-mq 10s linear infinite; }\n.kui-kinetic .mq.r { animation-direction: reverse; color: #ff5ca8; }\n.kui-kinetic .w { display: flex; justify-content: center; font: 800 88px/1 var(--display); letter-spacing: -.03em; }\n.kui-kinetic .w span { display: inline-block; transform-origin: 50% 100%; animation: kui-kinetic-kin 1.4s cubic-bezier(.6,0,.4,1) infinite; animation-delay: var(--d); white-space: pre; }\n@keyframes kui-kinetic-mq { to{transform:translateX(-50%)} }\n@keyframes kui-kinetic-kin { 0%,100%{transform:scaleY(1)}50%{transform:scaleY(.55);color:#ff5ca8} }\n@media (prefers-reduced-motion: reduce) {\n  .kui-kinetic .mq, .kui-kinetic .w span { animation: none; }\n}\n"
+  }
+ ],
+ "docs": "React 19 and TypeScript. Import from ./kindofui/react/kinetic. Help: https://kindofui.vercel.app/patterns/kinetic"
+}

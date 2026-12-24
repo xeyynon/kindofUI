@@ -1,0 +1,21 @@
+/* Product tour, from kindofui: https://kindofui.vercel.app/patterns/tour
+   SPDX-License-Identifier: MIT-0 */
+.kui-tour { --body: "Figtree",system-ui,sans-serif; overflow-wrap: break-word; font: 15px/1.55 system-ui, sans-serif; color-scheme: light; color: #1f2430; font-size: 12px; position: fixed; z-index: 20; inset: 0; pointer-events: none; }
+/* fonts used (all on Google Fonts): Figtree */
+.kui-tour, .kui-tour *, .kui-tour *::before, .kui-tour *::after { box-sizing: border-box; }
+.kui-tour button { font: inherit; cursor: pointer; }
+.kui-tour [hidden] { display: none !important; }
+.kui-tour .hole { position: absolute; border-radius: 9px; box-shadow: 0 0 0 999px rgba(17,24,39,.62); transition: left .25s,top .25s,width .25s,height .25s; pointer-events: none; }
+.kui-tour .tip { position: absolute; width: 212px; padding: 12px 14px; border-radius: 10px; background: #fff; color: #1f2430; display: grid; gap: 3px; pointer-events: auto; }
+.kui-tour .tip small { color: #5b6475; font-size: 11px; }
+.kui-tour .tip b { font-size: 14px; }
+.kui-tour .tip p { margin: 0; line-height: 1.45; }
+.kui-tour .ft { display: flex; gap: 6px; margin-top: 8px; }
+.kui-tour .ft button, .kui-tour .again { height: 30px; border: 1px solid #c3c9d5; border-radius: 6px; padding: 0 11px; background: #fff; color: #1f2430; font: 600 12px var(--body); cursor: pointer; }
+.kui-tour .ft .skp { margin-right: auto; border-color: transparent; padding-inline: 0; }
+.kui-tour .ft .nx { background: #1f2430; border-color: #1f2430; color: #fff; }
+.kui-tour .again { position: absolute; right: 14px; bottom: 12px; }
+@media (prefers-reduced-motion:reduce) {
+  .kui-tour .hole { transition: none; }
+}
+.kui-tour .tip > div:first-child { display: grid; gap: 3px; }

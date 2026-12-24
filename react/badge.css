@@ -1,0 +1,19 @@
+/* Badge, from kindofui: https://kindofui.vercel.app/patterns/badge
+   SPDX-License-Identifier: MIT-0 */
+.kui-badge { --body: "Figtree",system-ui,sans-serif; position: relative; overflow-wrap: break-word; font: 15px/1.55 system-ui, sans-serif; color-scheme: light; font-size: 13px; color: inherit; }
+/* fonts used (all on Google Fonts): Figtree */
+.kui-badge, .kui-badge *, .kui-badge *::before, .kui-badge *::after { box-sizing: border-box; }
+.kui-badge button { font: inherit; cursor: pointer; }
+.kui-badge [hidden] { display: none !important; }
+.kui-badge .sr { position: absolute; width: 1px; height: 1px; padding: 0; overflow: hidden; clip-path: inset(50%); white-space: nowrap; margin: 0; }
+.kui-badge .in { position: relative; width: 44px; height: 40px; padding: 0; border: 0; background: none; color: #fff; }
+.kui-badge .in:focus-visible { outline-color: #fff; outline-offset: -3px; }
+.kui-badge .in svg { width: 22px; height: 22px; vertical-align: middle; }
+.kui-badge .c { position: absolute; left: 25px; top: 3px; min-width: 17px; height: 17px; padding: 0 4px; border-radius: 9px; background: #f2c14e; color: #20262e; font: 700 11px/1.54546em var(--body); font-variant-numeric: tabular-nums; }
+.kui-badge .bg { padding: 2px 6px; border-radius: 3px; background: #e9ecf0; color: #3a434e; font-size: 12px; font-weight: 600; display: inline-block; line-height: 1.55; }
+.kui-badge .bg.red { background: #fadfdb; color: #8c1d13; }
+.kui-badge .bg.amb { background: #fbe9c4; color: #6b4300; }
+.kui-badge .bg.grn { background: #d8eddd; color: #1b5530; }
+@media (hover:hover) {
+  .kui-badge .in:hover { background: #3b4757; }
+}

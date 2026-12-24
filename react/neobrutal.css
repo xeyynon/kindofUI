@@ -1,0 +1,17 @@
+/* Neo-brutalism, from kindofui: https://kindofui.vercel.app/patterns/neobrutal
+   SPDX-License-Identifier: MIT-0 */
+.kui-neobrutal { --display: "Bricolage Grotesque",system-ui,sans-serif; --body: "Figtree",system-ui,sans-serif; position: relative; overflow-wrap: break-word; font: 15px/1.55 system-ui, sans-serif; color-scheme: light; color: #000; font-family: var(--body); }
+/* fonts used (all on Google Fonts): Bricolage Grotesque, Figtree */
+.kui-neobrutal, .kui-neobrutal *, .kui-neobrutal *::before, .kui-neobrutal *::after { box-sizing: border-box; }
+button.kui-neobrutal { cursor: pointer; font: 800 15px/1.55 var(--body); }
+.kui-neobrutal.card { background: #fff; border: 3px solid #000; box-shadow: 7px 7px 0 #000; border-radius: 10px; padding: 14px 16px; }
+.kui-neobrutal .ti { font: 800 24px/1.05 var(--display); margin: 0 0 6px; }
+.kui-neobrutal .row { display: flex; gap: 10px; flex-wrap: wrap; }
+button.kui-neobrutal { border: 3px solid #000; background: #ff6b9d; font-weight: 800; padding: 8px 16px; border-radius: 8px; box-shadow: 4px 4px 0 #000; transition: transform .1s,box-shadow .1s; }
+button.kui-neobrutal:active { transform: translate(4px,4px); box-shadow: 0 0 0 #000; }
+button.kui-neobrutal.alt { background: #7cf5c8; }
+.kui-neobrutal.tag { border: 2px solid #000; padding: 2px 8px; border-radius: 999px; font: 700 11px var(--body); background: #c3b5ff; }
+button.kui-neobrutal:focus-visible { outline: 3px solid #1d4ed8; outline-offset: 3px; }
+@media (prefers-reduced-motion: reduce) {
+  button.kui-neobrutal { transition: none; }
+}

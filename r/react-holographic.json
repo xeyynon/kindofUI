@@ -1,0 +1,25 @@
+{
+ "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+ "name": "react-holographic",
+ "type": "registry:item",
+ "title": "Holographic / iridescent for React",
+ "description": "Shifting rainbow pastels with shiny streaks, like a hologram sticker or foil card.",
+ "categories": [
+  "styles"
+ ],
+ "files": [
+  {
+   "path": "react/holographic.tsx",
+   "type": "registry:file",
+   "target": "~/src/kindofui/react/holographic.tsx",
+   "content": "// Holographic / iridescent, from kindofui: https://kindofui.vercel.app/patterns/holographic\n// SPDX-License-Identifier: MIT-0\n'use client';\nimport type { ComponentProps } from 'react';\nimport './holographic.css';\n\nexport type HoloCardProps = ComponentProps<'div'>;\n\n/** A card with the colours of a hologram. They move slowly, and stand still with reduced motion. */\nexport function HoloCard({ className = '', ...rest }: HoloCardProps) {\n  return <div {...rest} className={`kui-holographic cd ${className}`.trim()} />;\n}\n"
+  },
+  {
+   "path": "react/holographic.css",
+   "type": "registry:file",
+   "target": "~/src/kindofui/react/holographic.css",
+   "content": "/* Holographic / iridescent, from kindofui: https://kindofui.vercel.app/patterns/holographic\n   SPDX-License-Identifier: MIT-0 */\n.kui-holographic { --display: \"Bricolage Grotesque\",system-ui,sans-serif; --mono: \"JetBrains Mono\",ui-monospace,monospace; position: relative; overflow-wrap: break-word; font: 15px/1.55 system-ui, sans-serif; color-scheme: light; display: grid; color: #3a2f5c; }\n/* fonts used (all on Google Fonts): Bricolage Grotesque, JetBrains Mono */\n.kui-holographic, .kui-holographic *, .kui-holographic *::before, .kui-holographic *::after { box-sizing: border-box; }\n.kui-holographic.cd { overflow-wrap: anywhere; min-height: 144px; border-radius: 14px; padding: 16px; display: flex; flex-direction: column; justify-content: space-between; position: relative; overflow: hidden; background: linear-gradient(115deg,#ffd6e8,#c1f0ff,#e2ffd1,#fff1b8,#e3d1ff,#ffd6e8); background-size: 300% 300%; animation: kui-holographic-holo 6s ease-in-out infinite; box-shadow: 0 14px 30px rgba(80,60,140,.25); font: 600 11px var(--mono); color: #3a2f5c; gap: 8px; }\n.kui-holographic.cd::after { content: \"\"; position: absolute; inset: 0; background: repeating-linear-gradient(115deg,transparent 0 7px,rgba(255,255,255,.45) 7px 9px); mix-blend-mode: overlay; pointer-events: none; }\n.kui-holographic b { font: 800 24px var(--display); letter-spacing: .04em; }\n.kui-holographic .nm { display: flex; flex-wrap: wrap; justify-content: space-between; }\n.kui-holographic em { font-style: normal; white-space: nowrap; }\n@keyframes kui-holographic-holo { 50%{background-position:100% 50%} }\n@media (prefers-reduced-motion: reduce) {\n  .kui-holographic.cd { animation: none; }\n}\n"
+  }
+ ],
+ "docs": "React 19 and TypeScript. Import from ./kindofui/react/holographic. Help: https://kindofui.vercel.app/patterns/holographic"
+}

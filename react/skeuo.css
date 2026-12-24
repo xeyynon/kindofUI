@@ -1,0 +1,19 @@
+/* Skeuomorphism, from kindofui: https://kindofui.vercel.app/patterns/skeuo
+   SPDX-License-Identifier: MIT-0 */
+.kui-skeuo { --accent: #3557e0; position: relative; overflow-wrap: break-word; font: 15px/1.55 system-ui, sans-serif; color: #1f2430; color-scheme: light; align-items: safe center; justify-content: center; display: block; }
+/* fonts used (all on Google Fonts): Caveat */
+.kui-skeuo, .kui-skeuo *, .kui-skeuo *::before, .kui-skeuo *::after { box-sizing: border-box; }
+.kui-skeuo button { font: inherit; cursor: pointer; }
+.kui-skeuo.pad { width: 190px; border-radius: 8px; overflow: hidden; box-shadow: 0 12px 24px rgba(0,0,0,.45); }
+.kui-skeuo .lea { background: linear-gradient(#6b3a1f,#4e2913); height: 38px; position: relative; color: #f0d9b5; font: 600 13px Georgia,serif; display: grid; place-items: center; text-shadow: 0 -1px 0 #2a1408; }
+.kui-skeuo .lea::after { content: ""; position: absolute; inset: 5px; border: 1.5px dashed #c99a62; border-radius: 4px; }
+.kui-skeuo .paper { background: #fff7c2; background-image: repeating-linear-gradient(#fff7c2 0 21px,#b9cde4 21px 22px); padding: 6px 12px 10px 26px; font: 500 18px/22px "Caveat",cursive; color: #2c3e67; border-left: 2px solid #e8a6a6; min-height: 150px; }
+.kui-skeuo .sw { width: 72px; height: 34px; border-radius: 17px; background: linear-gradient(#5a5f66,#9aa0a8); box-shadow: inset 0 2px 5px rgba(0,0,0,.6),0 1px 0 rgba(255,255,255,.3); position: relative; border: 0; padding: 0; }
+.kui-skeuo .sw::after { content: ""; position: absolute; top: 2px; left: 2px; width: 30px; height: 30px; border-radius: 50%; background: radial-gradient(circle at 35% 30%,#fff,#c9ccd1 55%,#8e939b); box-shadow: 0 2px 4px rgba(0,0,0,.5); transition: left .2s; }
+.kui-skeuo .sw[aria-pressed="true"] { background: linear-gradient(#2f7d32,#5cbf60); }
+.kui-skeuo .sw[aria-pressed="true"]::after { left: 40px; }
+label.kui-skeuo { color: #f3e2c7; font: 600 11px Georgia,serif; display: grid; gap: 6px; justify-items: center; text-shadow: 0 1px 1px #000; }
+.kui-skeuo .sw:focus-visible { outline: 3px solid #fff; outline-offset: 2px; }
+@media (prefers-reduced-motion: reduce) {
+  .kui-skeuo .sw::after { transition: none; }
+}

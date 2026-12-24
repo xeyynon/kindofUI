@@ -1,0 +1,25 @@
+{
+ "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+ "name": "react-lazyload",
+ "type": "registry:item",
+ "title": "Lazy loading (blur-up) for React",
+ "description": "Images load only when they scroll into view. Each image starts as a blurry preview and becomes sharp when it is ready.",
+ "categories": [
+  "interaction"
+ ],
+ "files": [
+  {
+   "path": "react/lazyload.tsx",
+   "type": "registry:file",
+   "target": "~/src/kindofui/react/lazyload.tsx",
+   "content": "// Lazy loading (blur-up), from kindofui: https://kindofui.vercel.app/patterns/lazyload\n// SPDX-License-Identifier: MIT-0\n'use client';\nimport { useEffect, useRef, useState } from 'react';\nimport type { ComponentProps, CSSProperties, ReactNode } from 'react';\nimport './lazyload.css';\n\nexport type LazyImageProps = Omit<ComponentProps<'img'>, 'loading' | 'ref'> & {\n  src: string;\n  alt: string;\n  /** A CSS background that looks like the picture: a colour, a gradient, or url() with a very small copy. */\n  preview: string;\n  /** Width divided by height. The page keeps this space free, so nothing moves. */\n  ratio?: number;\n  /** A small text in the corner. */\n  caption?: ReactNode;\n};\n\n/** The browser loads the picture when it comes near the screen. Until then, a blurred preview stands in its place. */\nexport function LazyImage({ src, alt, preview, ratio = 4 / 3, caption, onLoad, onError, className = '', style, ...rest }: LazyImageProps) {\n  const [state, setState] = useState<{ src: string; ok: boolean }>();\n  const image = useRef<HTMLImageElement>(null);\n  const now = state?.src === src ? state : undefined;\n\n  // The picture can be ready before React runs, for example from the cache.\n  useEffect(() => { if (image.current?.complete && image.current.naturalWidth) setState({ src, ok: true }); }, [src]);\n\n  return (\n    <span className={`kui-lazyload im ${now?.ok ? 'ld' : ''} ${className}`.trim()} style={{ '--bg2': preview, aspectRatio: ratio, ...style } as CSSProperties}>\n      <img {...rest} ref={image} src={src} alt={alt} loading=\"lazy\" decoding=\"async\"\n        onLoad={e => { setState({ src, ok: true }); onLoad?.(e); }} onError={e => { setState({ src, ok: false }); onError?.(e); }} />\n      {caption && <span>{caption}</span>}\n    </span>\n  );\n}\n"
+  },
+  {
+   "path": "react/lazyload.css",
+   "type": "registry:file",
+   "target": "~/src/kindofui/react/lazyload.css",
+   "content": "/* Lazy loading (blur-up), from kindofui: https://kindofui.vercel.app/patterns/lazyload\n   SPDX-License-Identifier: MIT-0 */\n.kui-lazyload { --mono: \"JetBrains Mono\",ui-monospace,monospace; position: relative; overflow-wrap: break-word; font: 15px/1.55 system-ui, sans-serif; color-scheme: light; color: #1f2430; font-size: 11px; }\n/* fonts used (all on Google Fonts): JetBrains Mono */\n.kui-lazyload, .kui-lazyload *, .kui-lazyload *::before, .kui-lazyload *::after { box-sizing: border-box; }\n.kui-lazyload.im { border-radius: 8px; background: #e5e7eb; position: relative; overflow: clip; max-width: 100%; display: grid; align-items: end; justify-items: start; padding: 5px 6px; font-size: 11px; }\n.kui-lazyload.im::before { content: \"\"; position: absolute; inset: -12px; background: var(--bg2); filter: blur(12px); opacity: .45; transition: filter .6s,opacity .6s; }\n.kui-lazyload.im.ld::before { filter: blur(12px); opacity: .45; }\n.kui-lazyload.im span { position: relative; max-width: 100%; overflow-wrap: anywhere; font: 10px var(--mono); color: #fff; background: rgba(0,0,0,.65); padding: 1px 5px; border-radius: 3px; }\n.kui-lazyload img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: 0; transition: opacity .6s; }\n.kui-lazyload.ld img { opacity: 1; }\n@media (prefers-reduced-motion:reduce) {\n  .kui-lazyload img { transition: none; }\n}\n"
+  }
+ ],
+ "docs": "React 19 and TypeScript. Import from ./kindofui/react/lazyload. Help: https://kindofui.vercel.app/patterns/lazyload"
+}

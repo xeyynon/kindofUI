@@ -1,0 +1,18 @@
+/* Pricing table, from kindofui: https://kindofui.vercel.app/patterns/pricing
+   SPDX-License-Identifier: MIT-0 */
+.kui-pricing { --display: "Bricolage Grotesque",system-ui,sans-serif; --body: "Figtree",system-ui,sans-serif; position: relative; overflow-wrap: break-word; font: 15px/1.55 system-ui, sans-serif; color-scheme: light; background: #f6f7fb; color: #1f2430; padding: 14px; display: grid; grid-template-rows: auto 1fr; gap: 12px; font-size: 11px; }
+/* fonts used (all on Google Fonts): Bricolage Grotesque, Figtree */
+.kui-pricing, .kui-pricing *, .kui-pricing *::before, .kui-pricing *::after { box-sizing: border-box; }
+.kui-pricing button { font: inherit; cursor: pointer; }
+.kui-pricing .bill { justify-self: center; display: inline-flex; background: #e7e9f0; border-radius: 999px; padding: 3px; }
+.kui-pricing .bill button { border: 0; background: none; border-radius: 999px; padding: 5px 12px; font-size: 11px; color: #555; }
+.kui-pricing .bill button.on { background: #fff; color: #111; font-weight: 600; box-shadow: 0 1px 3px rgba(0,0,0,.12); }
+.kui-pricing .bill em { font-style: normal; color: #166534; }
+.kui-pricing .tiers { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+.kui-pricing .tr { background: #fff; border: 1px solid #e3e6ec; border-radius: 10px; padding: 12px 6px; display: grid; gap: 6px; justify-items: center; text-align: center; position: relative; flex: 1 1 0; min-width: min-content; min-height: 150px; align-content: center; }
+.kui-pricing .tr strong { font: 800 19px var(--display); font-variant-numeric: tabular-nums; }
+.kui-pricing .tr small { color: #6e6e6e; }
+.kui-pricing .tr button { border: 1px solid #3557e0; color: #3557e0; background: #fff; border-radius: 6px; padding: 5px 10px; font-size: 11px; font-weight: 600; }
+.kui-pricing .pop { border: 2px solid #3557e0; padding: 20px 6px; box-shadow: 0 10px 24px rgba(53,87,224,.18); }
+.kui-pricing .pop button { background: #3557e0; color: #fff; }
+.kui-pricing .bd { position: absolute; top: -9px; background: #3557e0; color: #fff; font: 600 9px var(--body); font-style: normal; padding: 2px 8px; border-radius: 999px; white-space: nowrap; }

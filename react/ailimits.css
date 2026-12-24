@@ -1,0 +1,27 @@
+/* Limits and AI errors, from kindofui: https://kindofui.vercel.app/patterns/ailimits
+   SPDX-License-Identifier: MIT-0 */
+.kui-ailimits { --body: "Figtree",system-ui,sans-serif; position: relative; overflow-wrap: break-word; color-scheme: light; display: flex; flex-direction: column; padding-bottom: 0; gap: 8px; color: #1f2430; font: 13px/1.5 var(--body); }
+/* fonts used (all on Google Fonts): Figtree */
+.kui-ailimits, .kui-ailimits *, .kui-ailimits *::before, .kui-ailimits *::after { box-sizing: border-box; }
+.kui-ailimits button { font: inherit; cursor: pointer; }
+.kui-ailimits [hidden] { display: none !important; }
+.kui-ailimits>* { flex: none; }
+.kui-ailimits .b { min-height: 30px; padding: 4px 11px; border: 1px solid #b9c0cc; border-radius: 7px; background: #fff; color: #1f2430; font: 500 12.5px/1.3 var(--body); white-space: nowrap; }
+.kui-ailimits .b:hover { background: #f3f5f8; }
+.kui-ailimits .b.p { background: #1f2430; border-color: #1f2430; color: #fff; }
+.kui-ailimits .b.p:hover { background: #343b4b; }
+.kui-ailimits .b:disabled { color: #6b7280; background: #f3f5f8; cursor: default; }
+.kui-ailimits .row { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
+.kui-ailimits p { margin: 0; }
+.kui-ailimits .vh { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+@media (pointer:coarse) {
+  .kui-ailimits .b { min-height: 34px; }
+}
+.kui-ailimits .u { justify-self: end; align-self: end; max-width: 88%; background: #eef0f4; border-radius: 12px; padding: 6px 12px; }
+.kui-ailimits .lg { flex-grow: 1; display: grid; gap: 10px; align-content: start; }
+.kui-ailimits .r { font-size: 14px; }
+.kui-ailimits .u, .kui-ailimits .r { overflow-wrap: anywhere; }
+.kui-ailimits .er p { margin-bottom: 10px; color: #b42318; }
+.kui-ailimits form { display: flex; gap: 6px; }
+.kui-ailimits input { flex: 1; min-width: 0; height: 34px; border: 1px solid #868e9c; border-radius: 7px; padding: 0 10px; font: 13px var(--body); color: #1f2430; background: #fff; }
+.kui-ailimits .lf { margin-bottom: 8px; font-size: 12px; color: #5b6475; }

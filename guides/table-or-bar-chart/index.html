@@ -1,0 +1,340 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script>try{var kt=localStorage.getItem("kui-theme");if(kt==="light"||kt==="dark")document.documentElement.setAttribute("data-theme",kt)}catch(e){}</script>
+<script>window.va=window.va||function(){(window.vaq=window.vaq||[]).push(arguments)};</script>
+<script defer src="/_vercel/insights/script.js"></script>
+<script>addEventListener("load",function(){try{navigator.serviceWorker.register("/sw.js").catch(function(){})}catch(e){}})</script>
+<title>Table or bar chart? When to use each, with live demos | kindofui</title>
+<meta name="description" content="Use a table when people look up an exact number, and a bar chart when they must see which one is larger at a glance.">
+<link rel="canonical" href="https://kindofui.vercel.app/guides/table-or-bar-chart">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="kindofui">
+<meta property="og:title" content="Table or bar chart? When to use each, with live demos | kindofui">
+<meta property="og:description" content="Use a table when people look up an exact number, and a bar chart when they must see which one is larger at a glance.">
+<meta property="og:url" content="https://kindofui.vercel.app/guides/table-or-bar-chart">
+<meta property="og:image" content="https://kindofui.vercel.app/docs/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" type="image/png" href="/patterns/icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&amp;family=Figtree:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@400;600&amp;display=swap">
+<style>
+:root{--k-bg:#eceff3;--k-surface:#fff;--k-fg:#151821;--k-muted:#596273;--k-line:#d5dae2;--k-field:#6f7888;--k-accent:#3557e0}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--k-bg:#0e1015;--k-surface:#171a21;--k-fg:#e7e9ee;--k-muted:#9aa3b2;--k-line:#2a2f3a;--k-field:#68717f;--k-accent:#8aa2ff;color-scheme:dark}}
+:root[data-theme="dark"]{--k-bg:#0e1015;--k-surface:#171a21;--k-fg:#e7e9ee;--k-muted:#9aa3b2;--k-line:#2a2f3a;--k-field:#68717f;--k-accent:#8aa2ff;color-scheme:dark}
+body{margin:0;background:var(--k-bg);color:var(--k-fg);font:400 16px/1.6 Figtree,system-ui,sans-serif}
+.k-page{max-width:760px;margin:0 auto;padding:0 max(16px,env(safe-area-inset-right,0px)) 64px max(16px,env(safe-area-inset-left,0px))}
+.k-page.k-wide{max-width:1240px}
+.k-top{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:4px 20px;min-height:68px;border-bottom:1px solid var(--k-line);margin-bottom:32px}
+.k-brand{font:700 25px/1.2 "Bricolage Grotesque",system-ui,sans-serif;color:var(--k-fg);text-decoration:none}
+.k-top nav{display:flex;gap:20px}
+.k-top a,.k-links a{display:inline-flex;align-items:center;min-height:44px}
+.k-page a{color:var(--k-fg);text-underline-offset:3px}
+.k-top nav a{font-size:14px;font-weight:500;text-decoration:none}
+.k-page a:hover{text-decoration:underline}
+.k-page a:focus-visible,.k-btn:focus-visible,.k-code pre:focus-visible,.k-add pre:focus-visible{outline:2px solid var(--k-accent);outline-offset:2px}
+.k-sec{margin:0 0 4px;font-size:14px;color:var(--k-muted)}
+.k-page h1{margin:0 0 12px;font:700 39px/1.12 "Bricolage Grotesque",system-ui,sans-serif;letter-spacing:-.02em;overflow-wrap:anywhere}
+.k-page h2.k-h{margin:40px 0 12px;font:700 25px/1.15 "Bricolage Grotesque",system-ui,sans-serif;letter-spacing:-.01em}
+.k-lead{margin:0 0 24px;font-size:20px;line-height:1.5}
+.k-demo{border:1px solid var(--k-line);border-radius:14px;overflow:hidden;background:var(--k-surface)}
+.k-facts{margin:24px 0 0}
+.k-facts div{padding:12px 0;border-bottom:1px solid var(--k-line)}
+.k-facts dt{font-weight:600}
+.k-facts dd{margin:0;color:var(--k-muted);overflow-wrap:anywhere}
+.k-facts ul{margin:0;padding:0 0 0 20px}
+.k-facts li{margin:2px 0}
+.k-sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.k-code,.k-add{margin:0 0 20px}
+.k-ch{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:8px}
+.k-ch h3{margin:0;font:600 16px/1.4 Figtree,system-ui,sans-serif}
+.k-code pre,.k-add pre{margin:0;max-height:360px;overflow:auto;padding:14px;border:1px solid var(--k-line);border-radius:10px;background:var(--k-surface);color:var(--k-fg);font:13px/1.55 "JetBrains Mono",ui-monospace,monospace;tab-size:2}
+.k-code pre.k-wrap{white-space:pre-wrap;overflow-wrap:anywhere}
+.k-more summary{display:list-item;padding:10px 0;font-weight:600;cursor:pointer}
+.k-more p{margin:0 0 12px;color:var(--k-muted)}
+.k-btn{min-height:36px;padding:0 12px;border:1px solid var(--k-line);border-radius:10px;background:var(--k-surface);color:var(--k-fg);font:500 14px/1.2 Figtree,system-ui,sans-serif;cursor:pointer}
+.k-btn:hover{border-color:var(--k-field)}
+.k-pick{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin:0 0 20px;padding:0;border:0;min-width:0}
+.k-pick[hidden],[data-k-fw][hidden]{display:none}
+.k-pick legend{float:left;margin-right:4px;padding:0;color:var(--k-muted)}
+.k-pick label{position:relative}
+.k-pick input{position:absolute;opacity:0;width:1px;height:1px}
+.k-pick span{display:inline-flex;align-items:center;min-height:36px;padding:0 14px;border:1px solid var(--k-line);border-radius:10px;background:var(--k-surface);font:500 14px/1.2 Figtree,system-ui,sans-serif;cursor:pointer}
+.k-pick input:checked+span{background:var(--k-fg);border-color:var(--k-fg);color:var(--k-bg)}
+.k-pick input:focus-visible+span{outline:2px solid var(--k-accent);outline-offset:2px}
+[data-k-fw]>p{margin:0 0 20px}
+[data-k-fw]>p code{font:14px/1.5 "JetBrains Mono",ui-monospace,monospace;overflow-wrap:anywhere}
+.k-shot{margin:6px 0 4px}
+.k-shot>a{display:block;width:fit-content;max-width:100%}
+.k-shot>a[hidden]{display:none}
+.k-shot img{display:block;max-width:100%;height:auto;border:1px solid var(--k-line);border-radius:8px;box-sizing:border-box}
+.k-shot figcaption{margin-top:10px}
+.k-shot figcaption p{margin:0 0 4px}
+.k-shot .k-small{font-size:14px}
+.k-shot b{font-weight:600;color:var(--k-fg)}
+.k-links{list-style:none;margin:0;padding:0}
+.k-links li{border-bottom:1px solid var(--k-line);padding:4px 0 10px}
+.k-links span{display:block;font-size:14px;color:var(--k-muted)}
+.k-wide .k-links{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,340px),1fr));gap:0 32px}
+.k-keys dl{margin:0}
+.k-keys dl>div{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2fr);gap:0 20px;padding:8px 0;border-bottom:1px solid var(--k-line)}
+.k-keys dd{margin:0;color:var(--k-muted)}
+.k-keys h3{margin:20px 0 4px;font:600 16px/1.4 Figtree,system-ui,sans-serif}
+.k-keys kbd{display:inline-block;padding:0 7px;border:1px solid var(--k-line);border-radius:6px;background:var(--k-surface);font:500 14px/1.6 Figtree,system-ui,sans-serif;white-space:nowrap}
+.k-keys p{margin:12px 0 0;font-size:14px;color:var(--k-muted)}
+.k-foot{margin-top:48px;font-size:14px;color:var(--k-muted)}
+@media (max-width:640px){.k-page h1{font-size:31px}.k-lead{font-size:16px}}
+@media (max-width:430px){.k-keys dl>div{grid-template-columns:minmax(0,1fr)}}
+@media (pointer:coarse){.k-btn,.k-pick span{min-height:44px}}
+@media (forced-colors:active){.k-pick input:checked+span{forced-color-adjust:none;background:Highlight;color:HighlightText}}
+@media (prefers-reduced-motion:reduce){.k-demo *,.k-demo *::before,.k-demo *::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}}
+</style>
+<style>
+.k-two{display:grid;grid-template-columns:minmax(0,1fr);gap:0 32px}
+.k-two:first-of-type h2.k-h{margin-top:24px}
+.k-to{margin:0}
+.k-to a{display:inline-flex;align-items:center;min-height:44px;font-size:14px}
+.k-page ul.k-when{margin:0;padding:0 0 0 20px}
+.k-when li{margin:4px 0}
+.k-only,.k-cost{margin:0;font-size:14px;color:var(--k-muted)}
+.k-cost{margin-top:12px;font-size:inherit;color:inherit}
+.k-vs{width:100%;border-collapse:collapse;table-layout:fixed;text-align:left}
+.k-vs th,.k-vs td{padding:12px 16px 12px 0;border-bottom:1px solid var(--k-line);vertical-align:top;font-weight:400;overflow-wrap:break-word}
+.k-vs thead th,.k-vs tbody th{font-weight:600}
+.k-vs th:first-child{width:28%}
+.k-src p{margin:0 0 12px;color:var(--k-muted);overflow-wrap:anywhere}
+@media (min-width:900px){.k-two{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:640px){.k-vs{font-size:14px}.k-vs th,.k-vs td{padding-right:10px;hyphens:auto}.k-vs th:first-child{width:27%}}
+</style>
+</head>
+<body>
+<div class="k-page k-wide">
+<header class="k-top"><a class="k-brand" href="/">kindofui</a><nav aria-label="Site"><a href="/patterns/">All patterns</a><a href="/guides/">Guides</a><a href="https://github.com/xeyynon/kindofUI">GitHub</a></nav></header>
+<main>
+<p class="k-sec"><a href="/guides/">Guides</a>, numbers and tables</p>
+<h1>Table or bar chart?</h1>
+<p class="k-lead">Use a table when people look up an exact number, and a bar chart when they must see which one is larger at a glance.</p>
+<div class="k-two">
+<section aria-labelledby="k-a">
+<h2 class="k-h" id="k-a">Table</h2>
+<div class="k-demo" role="group" aria-label="Live demo: Sortable data table"><kui-datatable></kui-datatable></div>
+<p class="k-to"><a href="/patterns/datatable">Code and full advice: Sortable data table</a></p>
+</section>
+<section aria-labelledby="k-b">
+<h2 class="k-h" id="k-b">Bar chart</h2>
+<div class="k-demo" role="group" aria-label="Live demo: Bar chart from zero"><kui-zerobase></kui-zerobase></div>
+<p class="k-to"><a href="/patterns/zerobase">Code and full advice: Bar chart from zero</a></p>
+</section>
+</div>
+<noscript><p>The two demos need JavaScript.</p></noscript>
+<h2 class="k-h" id="k-diff">The differences that decide</h2>
+<table class="k-vs" aria-labelledby="k-diff">
+<thead><tr><th scope="col">Question</th><th scope="col">Table</th><th scope="col">Bar chart</th></tr></thead>
+<tbody>
+<tr><th scope="row">The question it answers</th><td>&quot;How many tasks does Aditi have?&quot;</td><td>&quot;Which month was the best?&quot;</td></tr>
+<tr><th scope="row">Exact numbers</th><td>Yes</td><td>Only if you write them on the bars</td></tr>
+<tr><th scope="row">Several columns, such as hours, price and date</th><td>Yes</td><td>No, one measure at a time</td></tr>
+<tr><th scope="row">How it can mislead</th><td>People miss the one number that matters</td><td>An axis that does not start at zero</td></tr>
+</tbody>
+</table>
+<div class="k-two">
+<section aria-labelledby="k-u0">
+<h2 class="k-h" id="k-u0">Use a table when</h2>
+<ul class="k-when">
+<li>People look for one row and read its number.</li>
+<li>Each item has several values.</li>
+<li>People sort or copy the numbers.</li>
+</ul>
+<p class="k-cost"><b>The cost of a bar chart here:</b> People must guess the number from the height of a bar.</p>
+</section>
+<section aria-labelledby="k-u1">
+<h2 class="k-h" id="k-u1">Use a bar chart when</h2>
+<ul class="k-when">
+<li>People compare the size of a few things.</li>
+<li>The shape is the message, such as &quot;December is higher&quot;.</li>
+<li>There are only a few bars.</li>
+</ul>
+<p class="k-cost"><b>The cost of a table here:</b> People read twenty numbers and compare them in their head to find the largest.</p>
+</section>
+</div>
+<h2 class="k-h">When neither fits</h2>
+<ul class="k-when">
+<li>People watch a few numbers each day: <a href="/patterns/dashboard">Dashboard</a></li>
+<li>Each row is a task that moves on: <a href="/patterns/kanban">Kanban board</a></li>
+</ul>
+<section class="k-src" aria-labelledby="k-src">
+<h2 class="k-h" id="k-src">Sources</h2>
+<p>The advice on this page is our opinion. Each of these sources names the line that it backs:</p>
+<p>Expert advice, <a href="https://www.nngroup.com/articles/data-tables/#:~:text=Tables%20are%20most%20effective%20when%20they%20allow%20users%20to%20easily%20compare%20data">Nielsen Norman Group, Data Tables: Four Major User Tasks</a>: “Tables are most effective when they allow users to easily compare data”. It backs this use: “Many records to compare across columns”. Quote found on 24 Dec 2026.</p>
+<p>Study, <a href="https://scholars.duke.edu/publication/1474486#:~:text=y%2Daxis%20truncation%20leads%20viewers%20to%20perceive%20illustrated%20differences%20as%20larger">Yang, Vargas Restrepo, Stanley and Marsh, 2021, Truncating Bar Graphs Persistently Misleads Viewers</a>: “y-axis truncation leads viewers to perceive illustrated differences as larger”. It backs: “When it starts higher, a small difference looks large”. We read the summary only, not the whole paper. Quote found on 24 Dec 2026.</p>
+<p>Platform guide, <a href="https://www.bristol.gov.uk/bristol-style/a-to-z-of-style/a-to-z-of-style-item?id=99">Bristol City Council, Tables</a>: “Use a table for exact values and information that's too detailed for text.” It backs: “a table when people look up an exact number”. Quote found on 25 Dec 2026.</p>
+<p>Platform guide, <a href="https://analysisfunction.civilservice.gov.uk/policy-store/data-visualisation-charts/">Government Analysis Function, Data visualisation: charts</a>: “the numerical axis should never be broken on a bar chart”. It backs: “An axis that does not start at zero”. Quote found on 25 Dec 2026.</p>
+<p>Where this question comes up: <a href="https://infogram.com/blog/do-you-know-when-to-use-tables-vs-charts/">Infogram, Do You Know When to Use Tables vs. Charts?</a>.</p>
+</section>
+<h2 class="k-h">More comparisons</h2>
+<ul class="k-links">
+<li><a href="/guides/list-and-detail-or-table">List and detail, or table?</a><span>Use a list with details when people read one item after another, and a table when they compare the items.</span></li>
+<li><a href="/guides/kanban-board-or-table">Kanban board or table?</a><span>Use a board to see at which stage each task is, and a table to sort and compare many tasks.</span></li>
+<li><a href="/guides/pricing-cards-or-comparison-table">Pricing cards or comparison table?</a><span>Use pricing cards to help people choose a plan fast, and a table for people who check each fact before they pay.</span></li>
+</ul>
+</main>
+<footer class="k-foot"><a href="/guides/">All guides</a></footer>
+</div>
+<script>
+// Sortable data table, from kindofui: https://kindofui.vercel.app/patterns/datatable
+// SPDX-License-Identifier: MIT-0
+// Use it as <kui-datatable></kui-datatable>. To change the text or the look, edit "html" and "css" below, then reload the page.
+{
+const html = `
+<div class="stage s-tbl"><div class="wrap2"><table id="tbl"><thead><tr><th><button>Name</button></th><th><button>Team</button></th><th class="n"><button>Tasks</button></th><th class="n"><button>On time</button></th></tr></thead><tbody></tbody></table></div></div>
+`;
+
+const css = `
+:host { display: block; }
+:host([hidden]) { display: none; }
+/* the tag styles of your page do not change this demo */
+.s-tbl :where(button, table, thead, tbody, tr, th, td) { all: revert; }
+/* base styles the site gives every demo (scoped to this demo) */
+.s-tbl, .s-tbl *, .s-tbl *::before, .s-tbl *::after { box-sizing: border-box; }
+.s-tbl { position: relative; height: 290px; border-bottom: 1px solid transparent; overflow: hidden auto; overflow-wrap: break-word; font: 15px/1.55 system-ui, sans-serif; color: #1f2430; color-scheme: light; }
+.s-tbl button { font: inherit; cursor: pointer; }
+.s-tbl { background: #fff; color: #1f2430; padding: 12px; font-size: 12px; }
+.s-tbl .wrap2 { overflow: auto; height: 100%; border: 1px solid #e9ebf0; border-radius: 8px; }
+.s-tbl table { border-collapse: collapse; width: 100%; font-variant-numeric: tabular-nums; }
+.s-tbl th { position: sticky; top: 0; background: #f7f8fa; text-align: left; border-bottom: 1px solid #e9ebf0; padding: 0; }
+.s-tbl th button { all: unset; cursor: pointer; display: block; padding: 8px 10px; font-weight: 600; font-size: 11px; width: 100%; box-sizing: border-box; }
+.s-tbl th button:focus-visible { outline: 2px solid #3557e0; outline-offset: -2px; }
+.s-tbl th.n,.s-tbl td.n { text-align: right; }
+.s-tbl th[aria-sort="ascending"] button::after { content: " ▲"; color: #3557e0; }
+.s-tbl th[aria-sort="descending"] button::after { content: " ▼"; color: #3557e0; }
+.s-tbl td { padding: 7px 10px; border-bottom: 1px solid #f1f2f5; white-space: nowrap; }
+.s-tbl tr:hover td { background: #fafbff; }
+
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}}
+`;
+
+// The script of the pattern, the same as on its page. Here, "document" is only this copy.
+function start(document) {
+document.querySelectorAll('.s-tbl:not([data-started])').forEach(demo => {
+  // An id can be on a page only one time. The second copy gets "-copy2" after each id, the third "-copy3".
+  let copy = 1; while (document.querySelector(`.s-tbl[data-started="${copy}"]`)) copy++;
+  demo.dataset.started = copy;
+  const end = copy > 1 ? '-copy' + copy : '';
+  const own = id => id.endsWith(end) ? id : id + end;
+  demo.querySelectorAll('[id]').forEach(el => { el.id = own(el.id); });
+  const $ = (s, r = demo) => r.querySelector(s.replace(/#[\w-]+/g, own)), $$ = (s, r = demo) => [...r.querySelectorAll(s.replace(/#[\w-]+/g, own))];
+
+  // sortable table
+  (() => { const D = [['Aditi Rao', 'Design', 42, 96], ['Kabir Sen', 'Engineering', 57, 88], ['Meera Iyer', 'Engineering', 38, 92], ['Rohan Shah', 'Product', 21, 99], ['Zoya Khan', 'Design', 33, 85], ['Vikram Das', 'Support', 64, 90]];
+    const tb = $('#tbl tbody'), th = $$('#tbl th'); if (!tb) return; let sk = 2, dir = -1;
+    const r = () => { const d = D.slice().sort((a, b) => (typeof a[sk] === 'number' ? a[sk] - b[sk] : a[sk].localeCompare(b[sk])) * dir);
+      tb.innerHTML = d.map(x => `<tr><td>${x[0]}</td><td>${x[1]}</td><td class="n">${x[2]}</td><td class="n">${x[3]}%</td></tr>`).join('');
+      th.forEach((h, i) => h.setAttribute('aria-sort', i === sk ? (dir > 0 ? 'ascending' : 'descending') : 'none')); };
+    th.forEach((h, i) => h.querySelector('button').addEventListener('click', () => { dir = i === sk ? -dir : (typeof D[0][i] === 'number' ? -1 : 1); sk = i; r(); })); r();
+  })();
+});
+}
+
+// What the script gets. All of it stops when "signal" stops.
+function own(root, signal) {
+  return [
+    {
+      querySelector: s => root.querySelector(s),
+      querySelectorAll: s => root.querySelectorAll(s)
+    }
+  ];
+}
+
+class KuiDatatable extends (globalThis.HTMLElement || class {}) {
+  #life = null;
+  connectedCallback() {
+    if (this.#life) return;   // it was only moved
+    const root = this.shadowRoot || this.attachShadow({ mode: 'open' }), { signal } = this.#life = new AbortController();
+    root.innerHTML = '<style>' + css + '</style>' + html;
+    start(...own(root, signal));
+  }
+  disconnectedCallback() {
+    queueMicrotask(() => { if (!this.isConnected && this.#life) { this.#life.abort(); this.#life = null; } });
+  }
+}
+if (globalThis.customElements && !customElements.get('kui-datatable')) customElements.define('kui-datatable', KuiDatatable);
+}
+</script>
+<script>
+// Bar chart from zero, from kindofui: https://kindofui.vercel.app/patterns/zerobase
+// SPDX-License-Identifier: MIT-0
+// Use it as <kui-zerobase></kui-zerobase>. To change the text or the look, edit "html" and "css" below, then reload the page.
+{
+const html = `
+<!-- The demo shows one screen in two versions. Build only "Honest". "Misleading" shows the mistake: do not copy it. Leave the switch and the line below the screen out of the product. -->
+<div class="stage s-hdaxis s-hon">
+    <form onsubmit="return false"><div class="sw" role="radiogroup" aria-label="Version of this screen"><label><input type="radio" name="axis-v" value="misleading" checked=""><span>Misleading</span></label><label><input type="radio" name="axis-v" value="honest"><span>Honest</span></label></div></form>
+    <p class="cp">Orders per month<span class="hon">Up 7% since September</span></p>
+    <div class="ch"><p class="vh">The axis goes from <span class="mis">470 to 520</span><span class="hon">0 to 600</span>.</p><div class="ax" aria-hidden="true"><span><span class="mis">520</span><span class="hon">600</span></span><span><span class="mis">470</span><span class="hon">0</span></span></div><ol><li style="--v:480"><b>480</b><i></i><span>Sep</span></li><li style="--v:490"><b>490</b><i></i><span>Oct</span></li><li style="--v:500"><b>500</b><i></i><span>Nov</span></li><li style="--v:512"><b>512</b><i></i><span>Dec</span></li></ol></div>
+    <p class="say" role="status"><span class="mis"><b>Wrong decision:</b> The shop hires two people, because December looks four times as big as September.</span><span class="hon"><b>Clear now:</b> December has 32 more orders than September, 512 against 480.</span></p>
+  </div>
+`;
+
+const css = `
+:host { display: block; }
+:host([hidden]) { display: none; }
+:host { --body: "Figtree",system-ui,sans-serif; }
+/* fonts used (all on Google Fonts): Figtree */
+/* the tag styles of your page do not change this demo */
+.s-hdaxis :where(input, label, form, p, ol, li, b, i) { all: revert; }
+/* base styles the site gives every demo (scoped to this demo) */
+.s-hdaxis, .s-hdaxis *, .s-hdaxis *::before, .s-hdaxis *::after { box-sizing: border-box; }
+.s-hdaxis { position: relative; height: 290px; border-bottom: 1px solid transparent; overflow: hidden auto; overflow-wrap: break-word; font: 15px/1.55 system-ui, sans-serif; color: #1f2430; color-scheme: light; }
+.s-hdaxis button { font: inherit; cursor: pointer; }
+.s-hon { height: auto; min-height: 290px; background: #fff; color: #1f2430; padding: 11px 16px 10px; font: 13px/1.4 var(--body); display: flex; flex-direction: column; gap: 7px; }
+.s-hon:has([value="misleading"]:checked) .hon { display: none; }
+.s-hon:has([value="honest"]:checked) .mis { display: none; }
+.s-hon form { display: contents; }
+.s-hon .sw { display: flex; flex-wrap: wrap; align-self: flex-start; border: 1px solid #868e9c; border-radius: 8px; overflow: hidden; }
+.s-hon .sw label { position: relative; display: flex; }
+.s-hon .sw input { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: pointer; }
+.s-hon .sw span { min-height: 30px; display: flex; align-items: center; padding: 0 12px; font-weight: 500; }
+.s-hon .sw :checked+span { background: #1f2430; color: #fff; forced-color-adjust: none; }
+.s-hon .sw :focus-visible+span { outline: 2px solid #1d4ed8; outline-offset: -4px; box-shadow: inset 0 0 0 2px #fff; }
+.s-hon p { margin: 0; }
+.s-hon table { width: 100%; border-collapse: collapse; font-size: 13px; }
+.s-hon caption,.s-hon .cp { text-align: left; font-weight: 600; font-size: 14px; padding-bottom: 3px; }
+.s-hon th,.s-hon td { padding: 4px 0; border-top: 1px solid #e3e6ec; font-weight: 400; text-align: left; vertical-align: top; }
+.s-hon td,.s-hon th:last-child { text-align: right; padding-left: 12px; font-variant-numeric: tabular-nums; }
+.s-hon thead th { border: 0; font-size: 12px; color: #5b6475; }
+.s-hon :is(caption,tbody th) { overflow-wrap: anywhere; }
+.s-hon small { display: block; font-size: 12px; color: #5b6475; }
+.s-hon .say { margin-top: auto; font-size: 12.5px; }
+.s-hon .vh { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+.s-hdaxis { --a: 470; --b: 520; }
+.s-hdaxis:has([value="honest"]:checked) { --a: 0; --b: 600; }
+.s-hdaxis .cp { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 0 10px; }
+.s-hdaxis .cp span { font-weight: 400; font-size: 13px; }
+.s-hdaxis .ch { display: flex; gap: 6px; }
+.s-hdaxis .ax { display: flex; flex-direction: column; justify-content: space-between; align-self: flex-end; height: 112px; margin-bottom: calc(1.4em - 6px); font-size: 12px; line-height: 1; color: #5b6475; text-align: right; }
+.s-hdaxis ol { flex: 1; display: flex; justify-content: space-between; margin: 0; padding: 0; list-style: none; gap: 3px; font-size: 12px; text-align: center; }
+.s-hdaxis li { flex: 0 1 21%; display: flex; flex-direction: column; justify-content: flex-end; min-height: 136px; }
+.s-hdaxis li b { font-weight: 600; font-variant-numeric: tabular-nums; }
+.s-hdaxis li i { height: calc((var(--v) - var(--a)) / (var(--b) - var(--a)) * 100px); background: #5b74c4; border-bottom: 1px solid #5b6475; }
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}}
+`;
+
+class KuiZerobase extends (globalThis.HTMLElement || class {}) {
+  #life = null;
+  connectedCallback() {
+    if (this.#life) return;   // it was only moved
+    const root = this.shadowRoot || this.attachShadow({ mode: 'open' }), { signal } = this.#life = new AbortController();
+    root.innerHTML = '<style>' + css + '</style>' + html;
+  }
+  disconnectedCallback() {
+    queueMicrotask(() => { if (!this.isConnected && this.#life) { this.#life.abort(); this.#life = null; } });
+  }
+}
+if (globalThis.customElements && !customElements.get('kui-zerobase')) customElements.define('kui-zerobase', KuiZerobase);
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,25 @@
+{
+ "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+ "name": "react-eink",
+ "type": "registry:item",
+ "title": "E-ink / paper for React",
+ "description": "Grey paper, black serif text, no color and no animation. It looks calm. Real e-ink screens tire the eyes less than an ordinary screen. The same look on an ordinary screen may not.",
+ "categories": [
+  "styles"
+ ],
+ "files": [
+  {
+   "path": "react/eink.tsx",
+   "type": "registry:file",
+   "target": "~/src/kindofui/react/eink.tsx",
+   "content": "// E-ink / paper, from kindofui: https://kindofui.vercel.app/patterns/eink\n// SPDX-License-Identifier: MIT-0\n'use client';\nimport type { ComponentProps, ReactNode } from 'react';\nimport './eink.css';\n\nexport type ReadingPageProps = Omit<ComponentProps<'article'>, 'title'> & {\n  /** The small line at the top, for example the chapter. */\n  title: ReactNode;\n  /** The battery of the device, from 0 to 100. */\n  battery?: number;\n  batteryLabel?: string;\n  /** The small line at the bottom: the page on the left, the time that is left on the right. */\n  page?: ReactNode;\n  left?: ReactNode;\n};\n\n/** A quiet page for long texts, like a book reader. Put paragraphs in it. */\nexport function ReadingPage({ title, battery, batteryLabel = 'Battery', page, left, className = '', children, ...rest }: ReadingPageProps) {\n  return (\n    <article {...rest} className={`kui-eink ${className}`.trim()}>\n      <div className=\"tp\"><span>{title}</span>\n        {battery !== undefined && <span className=\"bat\" role=\"img\" aria-label={`${batteryLabel} ${battery}%`} style={{ backgroundImage: `linear-gradient(90deg,#333 ${battery}%,transparent ${battery}%)` }} />}\n      </div>\n      <div>{children}</div>\n      {(page || left) && <div className=\"ft\"><span>{page}</span><span>{left}</span></div>}\n    </article>\n  );\n}\n"
+  },
+  {
+   "path": "react/eink.css",
+   "type": "registry:file",
+   "target": "~/src/kindofui/react/eink.css",
+   "content": "/* E-ink / paper, from kindofui: https://kindofui.vercel.app/patterns/eink\n   SPDX-License-Identifier: MIT-0 */\n.kui-eink, .kui-eink *, .kui-eink *::before, .kui-eink *::after { box-sizing: border-box; }\n.kui-eink { position: relative; overflow-wrap: break-word; font: 15px/1.55 system-ui, sans-serif; color-scheme: light; background: #e8e6df; color: #1a1a1a; font-family: Georgia,\"Times New Roman\",serif; padding: 16px 22px; display: grid; grid-template-rows: auto 1fr auto; gap: 10px; }\n.kui-eink .tp, .kui-eink .ft { display: flex; justify-content: space-between; align-items: center; font: 11px Georgia,serif; color: #555; }\n.kui-eink p { margin: 0; font-size: 14px; line-height: 1.6; text-align: justify; hyphens: auto; overflow: clip; }\n.kui-eink .bat { width: 22px; height: 10px; border: 1.5px solid #333; border-radius: 2px; background: linear-gradient(90deg,#333 60%,transparent 60%) 1px 1px/calc(100% - 2px) calc(100% - 2px) no-repeat; }\n.kui-eink p + p { margin-top: .6em; }\n"
+  }
+ ],
+ "docs": "React 19 and TypeScript. Import from ./kindofui/react/eink. Help: https://kindofui.vercel.app/patterns/eink"
+}

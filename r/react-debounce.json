@@ -1,0 +1,25 @@
+{
+ "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+ "name": "react-debounce",
+ "type": "registry:item",
+ "title": "Search as you type, done right for React",
+ "description": "Wait for a short pause after each key before you search. Cancel or ignore older requests. Otherwise every key sends a request, and a slow reply for \"la\" can arrive after the one for \"lamp\" and replace the right results.",
+ "categories": [
+  "interaction"
+ ],
+ "files": [
+  {
+   "path": "react/debounce.tsx",
+   "type": "registry:file",
+   "target": "~/src/kindofui/react/debounce.tsx",
+   "content": "// Search as you type, done right, from kindofui: https://kindofui.vercel.app/patterns/debounce\n// SPDX-License-Identifier: MIT-0\n'use client';\nimport { useEffect, useId, useRef, useState } from 'react';\nimport type { ComponentProps, ReactNode } from 'react';\nimport './debounce.css';\n\nconst TEXTS = {\n  searching: 'Searching…',\n  found: (n: number, text: string) => n === 0 ? `Nothing found for \"${text}\"` : `${n} ${n === 1 ? 'result' : 'results'} for \"${text}\"`,\n  failed: 'The search did not work. Change the text to try again.'\n};\n\nexport type SearchAsYouTypeProps<T> = Omit<ComponentProps<'div'>, 'children'> & {\n  label: string;\n  placeholder?: string;\n  /** Finds the results. Give the signal to fetch, so that older requests stop. */\n  search: (text: string, signal: AbortSignal) => Promise<readonly T[]>;\n  /** Milliseconds without a new letter before the search starts. */\n  wait?: number;\n  itemKey: (item: T) => string | number;\n  children: (item: T) => ReactNode;\n  /** Your own words, for example in another language. */\n  texts?: Partial<typeof TEXTS>;\n};\n\n/** Waits for a pause before it searches, and never shows the results of older text. */\nexport function SearchAsYouType<T>({ label, placeholder, search, wait = 300, itemKey, children, texts, className = '', ...rest }: SearchAsYouTypeProps<T>) {\n  const t = { ...TEXTS, ...texts };\n  const listId = useId();\n  const [text, setText] = useState('');\n  const [result, setResult] = useState<{ text: string; items?: readonly T[] }>();\n  const find = useRef(search);\n  useEffect(() => { find.current = search; });\n  const query = text.trim();\n\n  useEffect(() => {\n    if (!query) return;\n    const stop = new AbortController();\n    const timer = setTimeout(async () => {\n      try {\n        const items = await find.current(query, stop.signal);\n        if (!stop.signal.aborted) setResult({ text: query, items });\n      } catch {\n        if (!stop.signal.aborted) setResult({ text: query });\n      }\n    }, wait);\n    return () => { clearTimeout(timer); stop.abort(); };\n  }, [query, wait]);\n\n  const fresh = result?.text === query;\n  const items = query ? result?.items ?? [] : [];\n\n  return (\n    <div {...rest} className={`kui-debounce ${className}`.trim()}>\n      <input type=\"search\" aria-label={label} placeholder={placeholder} autoComplete=\"off\" aria-controls={listId} value={text}\n        onChange={e => { setText(e.target.value); if (!e.target.value.trim()) setResult(undefined); }} />\n      <span className=\"shown\" role=\"status\">{!query ? '' : !fresh ? t.searching : result.items ? t.found(result.items.length, query) : t.failed}</span>\n      <ul className=\"log\" id={listId} aria-label={label} aria-busy={query !== '' && !fresh} hidden={!items.length}>\n        {items.map(x => <li key={itemKey(x)}>{children(x)}</li>)}\n      </ul>\n    </div>\n  );\n}\n"
+  },
+  {
+   "path": "react/debounce.css",
+   "type": "registry:file",
+   "target": "~/src/kindofui/react/debounce.css",
+   "content": "/* Search as you type, done right, from kindofui: https://kindofui.vercel.app/patterns/debounce\n   SPDX-License-Identifier: MIT-0 */\n.kui-debounce { --body: \"Figtree\",system-ui,sans-serif; --mono: \"JetBrains Mono\",ui-monospace,monospace; position: relative; font: 15px/1.55 system-ui, sans-serif; color-scheme: light; color: #1f2430; font-size: 12px; overflow-wrap: anywhere; display: grid; gap: 8px; }\n/* fonts used (all on Google Fonts): Figtree, JetBrains Mono */\n.kui-debounce, .kui-debounce *, .kui-debounce *::before, .kui-debounce *::after { box-sizing: border-box; }\n.kui-debounce input { width: 100%; border: 1px solid #8a919e; border-radius: 6px; padding: 7px 9px; font: 13px var(--body); }\n.kui-debounce .shown { font-size: 11px; min-height: 17px; }\n.kui-debounce .log { margin: 0; padding: 6px 8px; border: 1px solid #e3e6ec; border-radius: 7px; color: #4a5160; overflow: auto; min-height: 0; list-style: none; font: 12px/1.6 var(--body); }\n.kui-debounce .log .x { text-decoration: line-through; color: #8a919e; }\n.kui-debounce .log[aria-busy=\"true\"] { opacity: .6; }\n"
+  }
+ ],
+ "docs": "React 19 and TypeScript. Import from ./kindofui/react/debounce. Help: https://kindofui.vercel.app/patterns/debounce"
+}

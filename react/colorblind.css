@@ -1,0 +1,10 @@
+/* Color-blind safe design, from kindofui: https://kindofui.vercel.app/patterns/colorblind
+   SPDX-License-Identifier: MIT-0 */
+.kui-colorblind { --mono: "JetBrains Mono",ui-monospace,monospace; --accent: #3557e0; position: relative; overflow-wrap: break-word; font: 15px/1.55 system-ui, sans-serif; color: #1f2430; color-scheme: light; }
+/* fonts used (all on Google Fonts): JetBrains Mono */
+.kui-colorblind, .kui-colorblind *, .kui-colorblind *::before, .kui-colorblind *::after { box-sizing: border-box; }
+.kui-colorblind .ch { display: flex; gap: 6px; align-items: flex-end; border-bottom: 1px solid #ccc; padding: 14px 4px 0; height: 110px; }
+.kui-colorblind .ch i { flex: 1; position: relative; border-radius: 3px 3px 0 0; min-width: 0; min-height: 1px; }
+.kui-colorblind .ch em { position: absolute; top: -14px; left: 0; right: 0; text-align: center; font: 9px var(--mono); font-style: normal; color: #333; }
+.kui-colorblind .gain { background: #2563eb; }
+.kui-colorblind .loss { background: #f59e0b repeating-linear-gradient(45deg,rgba(255,255,255,.45) 0 3px,transparent 3px 6px); }

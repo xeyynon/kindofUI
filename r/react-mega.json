@@ -1,0 +1,25 @@
+{
+ "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+ "name": "react-mega",
+ "type": "registry:item",
+ "title": "Mega menu for React",
+ "description": "A wide dropdown that shows many grouped links at once, often with a promo tile. Sites with lots of sections use it. Tab reaches each link, and Escape closes the panel.",
+ "categories": [
+  "navigation"
+ ],
+ "files": [
+  {
+   "path": "react/mega.tsx",
+   "type": "registry:file",
+   "target": "~/src/kindofui/react/mega.tsx",
+   "content": "// Mega menu, from kindofui: https://kindofui.vercel.app/patterns/mega\n// SPDX-License-Identifier: MIT-0\n'use client';\nimport { useId, useRef, useState } from 'react';\nimport type { ComponentProps, MouseEvent, ReactNode } from 'react';\nimport './mega.css';\n\nexport type MegaLink = { label: ReactNode; href: string };\n\nexport type MegaMenuProps = Omit<ComponentProps<'nav'>, 'children'> & {\n  brand?: ReactNode;\n  /** The button that shows and hides the panel. */\n  label: ReactNode;\n  groups: readonly { title: string; links: readonly MegaLink[] }[];\n  /** A box on the right of the panel. */\n  promo?: { title: ReactNode; link: MegaLink };\n  /** Links next to the button. */\n  links?: readonly MegaLink[];\n  /** Runs before a link opens. With a router: call e.preventDefault() and go to the address yourself. */\n  onLink?: (href: string, e: MouseEvent<HTMLAnchorElement>) => void;\n};\n\n/** The entries are links, so Tab reaches each one. Escape closes the panel. */\nexport function MegaMenu({ brand, label, groups, promo, links = [], onLink, className = '', ...rest }: MegaMenuProps) {\n  const id = useId();\n  const [open, setOpen] = useState(false);\n  const button = useRef<HTMLButtonElement>(null);\n\n  const link = ({ label: text, href }: MegaLink) => <a href={href} onClick={e => { onLink?.(href, e); if (open) { setOpen(false); button.current?.focus(); } }}>{text}</a>;\n\n  return (\n    <nav aria-label=\"Main\" {...rest} className={`kui-mega ${className}`.trim()}\n      onKeyDown={e => { if (e.key === 'Escape' && open) { e.preventDefault(); e.stopPropagation(); setOpen(false); button.current?.focus(); } }}>\n      <div className=\"nv\">\n        {brand && <b>{brand}</b>}\n        <button ref={button} type=\"button\" aria-expanded={open} aria-controls={open ? id : undefined} onClick={() => setOpen(!open)}>{label}</button>\n        {links.map(l => <span key={l.href}>{link(l)}</span>)}\n      </div>\n      {open && (\n        <div className=\"panel\" id={id}>\n          {groups.map((g, i) => (\n            <div key={g.title}>\n              <h5 role=\"none\" id={`${id}-${i}`}>{g.title}</h5>\n              <ul aria-labelledby={`${id}-${i}`}>{g.links.map(l => <li key={l.href}>{link(l)}</li>)}</ul>\n            </div>\n          ))}\n          {promo && <div className=\"promo\"><b>{promo.title}</b>{link(promo.link)}</div>}\n        </div>\n      )}\n    </nav>\n  );\n}\n"
+  },
+  {
+   "path": "react/mega.css",
+   "type": "registry:file",
+   "target": "~/src/kindofui/react/mega.css",
+   "content": "/* Mega menu, from kindofui: https://kindofui.vercel.app/patterns/mega\n   SPDX-License-Identifier: MIT-0 */\n.kui-mega { --display: \"Bricolage Grotesque\",system-ui,sans-serif; --body: \"Figtree\",system-ui,sans-serif; position: relative; font: 15px/1.55 system-ui, sans-serif; color-scheme: light; overflow-wrap: anywhere; font-size: 12px; color: #1f2430; }\n/* fonts used (all on Google Fonts): Bricolage Grotesque, Figtree */\n.kui-mega, .kui-mega *, .kui-mega *::before, .kui-mega *::after { box-sizing: border-box; }\n.kui-mega button { font: inherit; cursor: pointer; }\n.kui-mega [hidden] { display: none !important; }\n.kui-mega .nv { background: #fff; display: flex; flex-wrap: wrap; gap: 0 16px; align-items: center; padding: 10px 14px; border-bottom: 1px solid #e5e7eb; }\n.kui-mega .nv b { font-family: var(--display); margin-right: 6px; }\n.kui-mega .nv button { border: 0; background: none; padding: 0; color: #3557e0; font-weight: 600; }\n.kui-mega a { color: inherit; text-decoration: none; }\n.kui-mega a:hover { text-decoration: underline; }\n.kui-mega .promo a { font-size: 11px; }\n.kui-mega .panel { margin: 0 10px; background: #fff; border: 1px solid #e5e7eb; border-top: 0; border-radius: 0 0 10px 10px; box-shadow: 0 14px 30px rgba(0,0,0,.08); display: grid; grid-template-columns: repeat(3,1fr); gap: 12px; padding: 14px; position: absolute; z-index: 2; left: 0; right: 0; top: 100%; }\n.kui-mega .panel h5 { margin: 0 0 6px; font: 700 10px var(--body); letter-spacing: .1em; text-transform: uppercase; color: #6e6e6e; }\n.kui-mega .panel ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 5px; }\n.kui-mega .promo { background: linear-gradient(150deg,#3557e0,#7c3aed); color: #fff; border-radius: 8px; padding: 10px; display: flex; flex-direction: column; justify-content: space-between; }\n"
+  }
+ ],
+ "docs": "React 19 and TypeScript. Import from ./kindofui/react/mega. Help: https://kindofui.vercel.app/patterns/mega"
+}

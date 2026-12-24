@@ -1,0 +1,27 @@
+/* Feedback on an answer, from kindofui: https://kindofui.vercel.app/patterns/aifeedback
+   SPDX-License-Identifier: MIT-0 */
+.kui-aifeedback { --body: "Figtree",system-ui,sans-serif; position: relative; overflow-wrap: break-word; color-scheme: light; display: flex; flex-direction: column; padding-bottom: 0; color: #1f2430; font: 13px/1.5 var(--body); gap: 8px; }
+/* fonts used (all on Google Fonts): Figtree */
+.kui-aifeedback, .kui-aifeedback *, .kui-aifeedback *::before, .kui-aifeedback *::after { box-sizing: border-box; }
+.kui-aifeedback button { font: inherit; cursor: pointer; }
+.kui-aifeedback [hidden] { display: none !important; }
+.kui-aifeedback>* { flex: none; }
+.kui-aifeedback .bad { align-self: stretch; margin: auto -18px 0; min-height: 36px; padding: 0 16px; display: flex; align-items: center; justify-content: space-between; gap: 10px; border-top: 1px solid #e3e6ec; background: #fff; font-size: 12px; color: #5b6475; }
+.kui-aifeedback .b { min-height: 30px; padding: 4px 11px; border: 1px solid #b9c0cc; border-radius: 7px; background: #fff; color: #1f2430; font: 500 12.5px/1.3 var(--body); white-space: nowrap; }
+.kui-aifeedback .b:hover { background: #f3f5f8; }
+.kui-aifeedback .b.p { background: #1f2430; border-color: #1f2430; color: #fff; }
+.kui-aifeedback .b.p:hover { background: #343b4b; }
+.kui-aifeedback .b:disabled { color: #6b7280; background: #f3f5f8; cursor: default; }
+.kui-aifeedback .row { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
+.kui-aifeedback p { margin: 0; }
+.kui-aifeedback svg { flex: none; }
+@media (pointer:coarse) {
+  .kui-aifeedback .b { min-height: 34px; }
+}
+.kui-aifeedback .th { display: flex; gap: 4px; margin-left: -6px; }
+.kui-aifeedback .th button { width: 32px; height: 30px; display: grid; place-items: center; border: 0; border-radius: 7px; background: none; color: #4f586a; }
+.kui-aifeedback .th button:hover { background: #eef1f6; }
+.kui-aifeedback .th button[aria-pressed="true"] { background: #1f2430; color: #fff; }
+.kui-aifeedback .why { display: grid; gap: 6px; }
+.kui-aifeedback .why .skip { border-color: transparent; }
+.kui-aifeedback .skip { border-color: transparent; }

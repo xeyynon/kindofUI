@@ -1,0 +1,6 @@
+/* Miller's law (chunking), from kindofui: https://kindofui.vercel.app/patterns/miller
+   SPDX-License-Identifier: MIT-0 */
+.kui-miller { --mono: "JetBrains Mono",ui-monospace,monospace; position: relative; overflow-wrap: break-word; font: 15px/1.55 system-ui, sans-serif; color: #1f2430; color-scheme: light; }
+/* fonts used (all on Google Fonts): JetBrains Mono */
+.kui-miller, .kui-miller *, .kui-miller *::before, .kui-miller *::after { box-sizing: border-box; }
+code.kui-miller { font: 600 14px var(--mono); background: #fff; border: 1px solid #eee; border-radius: 6px; padding: 8px; overflow-wrap: anywhere; display: inline-block; }

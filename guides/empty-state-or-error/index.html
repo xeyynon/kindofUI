@@ -1,0 +1,361 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script>try{var kt=localStorage.getItem("kui-theme");if(kt==="light"||kt==="dark")document.documentElement.setAttribute("data-theme",kt)}catch(e){}</script>
+<script>window.va=window.va||function(){(window.vaq=window.vaq||[]).push(arguments)};</script>
+<script defer src="/_vercel/insights/script.js"></script>
+<script>addEventListener("load",function(){try{navigator.serviceWorker.register("/sw.js").catch(function(){})}catch(e){}})</script>
+<title>Empty state or error? When to use each, with live demos | kindofui</title>
+<meta name="description" content="Use an empty state when nothing is there yet and all is well, and an error message when something failed.">
+<link rel="canonical" href="https://kindofui.vercel.app/guides/empty-state-or-error">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="kindofui">
+<meta property="og:title" content="Empty state or error? When to use each, with live demos | kindofui">
+<meta property="og:description" content="Use an empty state when nothing is there yet and all is well, and an error message when something failed.">
+<meta property="og:url" content="https://kindofui.vercel.app/guides/empty-state-or-error">
+<meta property="og:image" content="https://kindofui.vercel.app/docs/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" type="image/png" href="/patterns/icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&amp;family=Figtree:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@400;600&amp;display=swap">
+<style>
+:root{--k-bg:#eceff3;--k-surface:#fff;--k-fg:#151821;--k-muted:#596273;--k-line:#d5dae2;--k-field:#6f7888;--k-accent:#3557e0}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--k-bg:#0e1015;--k-surface:#171a21;--k-fg:#e7e9ee;--k-muted:#9aa3b2;--k-line:#2a2f3a;--k-field:#68717f;--k-accent:#8aa2ff;color-scheme:dark}}
+:root[data-theme="dark"]{--k-bg:#0e1015;--k-surface:#171a21;--k-fg:#e7e9ee;--k-muted:#9aa3b2;--k-line:#2a2f3a;--k-field:#68717f;--k-accent:#8aa2ff;color-scheme:dark}
+body{margin:0;background:var(--k-bg);color:var(--k-fg);font:400 16px/1.6 Figtree,system-ui,sans-serif}
+.k-page{max-width:760px;margin:0 auto;padding:0 max(16px,env(safe-area-inset-right,0px)) 64px max(16px,env(safe-area-inset-left,0px))}
+.k-page.k-wide{max-width:1240px}
+.k-top{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:4px 20px;min-height:68px;border-bottom:1px solid var(--k-line);margin-bottom:32px}
+.k-brand{font:700 25px/1.2 "Bricolage Grotesque",system-ui,sans-serif;color:var(--k-fg);text-decoration:none}
+.k-top nav{display:flex;gap:20px}
+.k-top a,.k-links a{display:inline-flex;align-items:center;min-height:44px}
+.k-page a{color:var(--k-fg);text-underline-offset:3px}
+.k-top nav a{font-size:14px;font-weight:500;text-decoration:none}
+.k-page a:hover{text-decoration:underline}
+.k-page a:focus-visible,.k-btn:focus-visible,.k-code pre:focus-visible,.k-add pre:focus-visible{outline:2px solid var(--k-accent);outline-offset:2px}
+.k-sec{margin:0 0 4px;font-size:14px;color:var(--k-muted)}
+.k-page h1{margin:0 0 12px;font:700 39px/1.12 "Bricolage Grotesque",system-ui,sans-serif;letter-spacing:-.02em;overflow-wrap:anywhere}
+.k-page h2.k-h{margin:40px 0 12px;font:700 25px/1.15 "Bricolage Grotesque",system-ui,sans-serif;letter-spacing:-.01em}
+.k-lead{margin:0 0 24px;font-size:20px;line-height:1.5}
+.k-demo{border:1px solid var(--k-line);border-radius:14px;overflow:hidden;background:var(--k-surface)}
+.k-facts{margin:24px 0 0}
+.k-facts div{padding:12px 0;border-bottom:1px solid var(--k-line)}
+.k-facts dt{font-weight:600}
+.k-facts dd{margin:0;color:var(--k-muted);overflow-wrap:anywhere}
+.k-facts ul{margin:0;padding:0 0 0 20px}
+.k-facts li{margin:2px 0}
+.k-sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.k-code,.k-add{margin:0 0 20px}
+.k-ch{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:8px}
+.k-ch h3{margin:0;font:600 16px/1.4 Figtree,system-ui,sans-serif}
+.k-code pre,.k-add pre{margin:0;max-height:360px;overflow:auto;padding:14px;border:1px solid var(--k-line);border-radius:10px;background:var(--k-surface);color:var(--k-fg);font:13px/1.55 "JetBrains Mono",ui-monospace,monospace;tab-size:2}
+.k-code pre.k-wrap{white-space:pre-wrap;overflow-wrap:anywhere}
+.k-more summary{display:list-item;padding:10px 0;font-weight:600;cursor:pointer}
+.k-more p{margin:0 0 12px;color:var(--k-muted)}
+.k-btn{min-height:36px;padding:0 12px;border:1px solid var(--k-line);border-radius:10px;background:var(--k-surface);color:var(--k-fg);font:500 14px/1.2 Figtree,system-ui,sans-serif;cursor:pointer}
+.k-btn:hover{border-color:var(--k-field)}
+.k-pick{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin:0 0 20px;padding:0;border:0;min-width:0}
+.k-pick[hidden],[data-k-fw][hidden]{display:none}
+.k-pick legend{float:left;margin-right:4px;padding:0;color:var(--k-muted)}
+.k-pick label{position:relative}
+.k-pick input{position:absolute;opacity:0;width:1px;height:1px}
+.k-pick span{display:inline-flex;align-items:center;min-height:36px;padding:0 14px;border:1px solid var(--k-line);border-radius:10px;background:var(--k-surface);font:500 14px/1.2 Figtree,system-ui,sans-serif;cursor:pointer}
+.k-pick input:checked+span{background:var(--k-fg);border-color:var(--k-fg);color:var(--k-bg)}
+.k-pick input:focus-visible+span{outline:2px solid var(--k-accent);outline-offset:2px}
+[data-k-fw]>p{margin:0 0 20px}
+[data-k-fw]>p code{font:14px/1.5 "JetBrains Mono",ui-monospace,monospace;overflow-wrap:anywhere}
+.k-shot{margin:6px 0 4px}
+.k-shot>a{display:block;width:fit-content;max-width:100%}
+.k-shot>a[hidden]{display:none}
+.k-shot img{display:block;max-width:100%;height:auto;border:1px solid var(--k-line);border-radius:8px;box-sizing:border-box}
+.k-shot figcaption{margin-top:10px}
+.k-shot figcaption p{margin:0 0 4px}
+.k-shot .k-small{font-size:14px}
+.k-shot b{font-weight:600;color:var(--k-fg)}
+.k-links{list-style:none;margin:0;padding:0}
+.k-links li{border-bottom:1px solid var(--k-line);padding:4px 0 10px}
+.k-links span{display:block;font-size:14px;color:var(--k-muted)}
+.k-wide .k-links{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,340px),1fr));gap:0 32px}
+.k-keys dl{margin:0}
+.k-keys dl>div{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2fr);gap:0 20px;padding:8px 0;border-bottom:1px solid var(--k-line)}
+.k-keys dd{margin:0;color:var(--k-muted)}
+.k-keys h3{margin:20px 0 4px;font:600 16px/1.4 Figtree,system-ui,sans-serif}
+.k-keys kbd{display:inline-block;padding:0 7px;border:1px solid var(--k-line);border-radius:6px;background:var(--k-surface);font:500 14px/1.6 Figtree,system-ui,sans-serif;white-space:nowrap}
+.k-keys p{margin:12px 0 0;font-size:14px;color:var(--k-muted)}
+.k-foot{margin-top:48px;font-size:14px;color:var(--k-muted)}
+@media (max-width:640px){.k-page h1{font-size:31px}.k-lead{font-size:16px}}
+@media (max-width:430px){.k-keys dl>div{grid-template-columns:minmax(0,1fr)}}
+@media (pointer:coarse){.k-btn,.k-pick span{min-height:44px}}
+@media (forced-colors:active){.k-pick input:checked+span{forced-color-adjust:none;background:Highlight;color:HighlightText}}
+@media (prefers-reduced-motion:reduce){.k-demo *,.k-demo *::before,.k-demo *::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}}
+</style>
+<style>
+.k-two{display:grid;grid-template-columns:minmax(0,1fr);gap:0 32px}
+.k-two:first-of-type h2.k-h{margin-top:24px}
+.k-to{margin:0}
+.k-to a{display:inline-flex;align-items:center;min-height:44px;font-size:14px}
+.k-page ul.k-when{margin:0;padding:0 0 0 20px}
+.k-when li{margin:4px 0}
+.k-only,.k-cost{margin:0;font-size:14px;color:var(--k-muted)}
+.k-cost{margin-top:12px;font-size:inherit;color:inherit}
+.k-vs{width:100%;border-collapse:collapse;table-layout:fixed;text-align:left}
+.k-vs th,.k-vs td{padding:12px 16px 12px 0;border-bottom:1px solid var(--k-line);vertical-align:top;font-weight:400;overflow-wrap:break-word}
+.k-vs thead th,.k-vs tbody th{font-weight:600}
+.k-vs th:first-child{width:28%}
+.k-src p{margin:0 0 12px;color:var(--k-muted);overflow-wrap:anywhere}
+@media (min-width:900px){.k-two{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:640px){.k-vs{font-size:14px}.k-vs th,.k-vs td{padding-right:10px;hyphens:auto}.k-vs th:first-child{width:27%}}
+</style>
+</head>
+<body>
+<div class="k-page k-wide">
+<header class="k-top"><a class="k-brand" href="/">kindofui</a><nav aria-label="Site"><a href="/patterns/">All patterns</a><a href="/guides/">Guides</a><a href="https://github.com/xeyynon/kindofUI">GitHub</a></nav></header>
+<main>
+<p class="k-sec"><a href="/guides/">Guides</a>, messages and loading</p>
+<h1>Empty state or error?</h1>
+<p class="k-lead">Use an empty state when nothing is there yet and all is well, and an error message when something failed.</p>
+<div class="k-two">
+<section aria-labelledby="k-a">
+<h2 class="k-h" id="k-a">Empty state</h2>
+<div class="k-demo" role="group" aria-label="Live demo: Empty states &amp; onboarding"><kui-empty></kui-empty></div>
+<p class="k-to"><a href="/patterns/empty">Code and full advice: Empty states &amp; onboarding</a></p>
+<p class="k-only">The things that happen after a click are only on this page. The copied code leaves this out.</p>
+</section>
+<section aria-labelledby="k-b">
+<h2 class="k-h" id="k-b">Error message</h2>
+<div class="k-demo" role="group" aria-label="Live demo: Error states"><kui-errors></kui-errors></div>
+<p class="k-to"><a href="/patterns/errors">Code and full advice: Error states</a></p>
+<p class="k-only">The things that happen after a click are only on this page. The copied code leaves this out.</p>
+</section>
+</div>
+<noscript><p>The two demos need JavaScript.</p></noscript>
+<h2 class="k-h" id="k-diff">The differences that decide</h2>
+<table class="k-vs" aria-labelledby="k-diff">
+<thead><tr><th scope="col">Question</th><th scope="col">Empty state</th><th scope="col">Error message</th></tr></thead>
+<tbody>
+<tr><th scope="row">What happened</th><td>Nothing yet, or nothing matches</td><td>Something failed</td></tr>
+<tr><th scope="row">What people feel</th><td>They wonder what belongs here</td><td>They fear that something is lost</td></tr>
+<tr><th scope="row">What the text says</th><td>What will appear here, and how to start</td><td>What went wrong, and how to fix it</td></tr>
+<tr><th scope="row">The button</th><td>The first step, such as &quot;Connect email&quot;</td><td>A second try, or another way</td></tr>
+</tbody>
+</table>
+<div class="k-two">
+<section aria-labelledby="k-u0">
+<h2 class="k-h" id="k-u0">Use an empty state when</h2>
+<ul class="k-when">
+<li>A new user opens the screen for the first time.</li>
+<li>The search worked but found nothing.</li>
+<li>People finished the list, such as an inbox with no messages.</li>
+</ul>
+</section>
+<section aria-labelledby="k-u1">
+<h2 class="k-h" id="k-u1">Use an error message when</h2>
+<ul class="k-when">
+<li>The connection is lost or the server gives no answer.</li>
+<li>You do not know if the list is empty.</li>
+<li>Something that people typed cannot be used.</li>
+</ul>
+</section>
+</div>
+<h2 class="k-h">When neither fits</h2>
+<ul class="k-when">
+<li>The data is still on its way: <a href="/patterns/skeleton">Skeleton loading</a></li>
+<li>Old data is there, and new data is late: <a href="/patterns/lastknown">Last known value (stale-while-revalidate)</a></li>
+</ul>
+<section class="k-src" aria-labelledby="k-src">
+<h2 class="k-h" id="k-src">Sources</h2>
+<p>The advice on this page is our opinion. Each of these sources names the line that it backs:</p>
+<p>Expert advice, <a href="https://www.nngroup.com/articles/empty-state-interface-design/#:~:text=Provide%20direct%20pathways%20for%20getting%20started%20with%20key%20tasks">Nielsen Norman Group, Designing Empty States in Complex Applications: 3 Guidelines</a>: “Provide direct pathways for getting started with key tasks”. It backs: “an empty screen that explains what will appear and how to start”. Quote found on 24 Dec 2026.</p>
+<p>Platform guide, <a href="https://design-system.service.gov.uk/components/error-message/#:~:text=General%20errors%20are%20not%20helpful%20to%20everyone">GOV.UK Design System, Error message</a>: “General errors are not helpful to everyone.” It backs this warning: “Messages that blame the user, &quot;Something went wrong&quot;”. It backs the part about &quot;Something went wrong&quot;. Quote found on 24 Dec 2026.</p>
+</section>
+<h2 class="k-h">More comparisons</h2>
+<ul class="k-links">
+<li><a href="/guides/product-tour-or-tooltip">Product tour or tooltip?</a><span>Use a tooltip to explain a control at the moment of use, and a product tour only for one or two new things.</span></li>
+<li><a href="/guides/notification-center-or-badge">Notification center or badge?</a><span>Use a badge to say that something is new or how many, and a notification center when people must read what happened.</span></li>
+<li><a href="/guides/show-success-at-once-or-wait-for-the-server">Show success at once or wait for the server?</a><span>Show success at once for small changes that people can undo, and wait for the server when money or other people are involved.</span></li>
+</ul>
+</main>
+<footer class="k-foot"><a href="/guides/">All guides</a></footer>
+</div>
+<script>
+// Empty states & onboarding, from kindofui: https://kindofui.vercel.app/patterns/empty
+// SPDX-License-Identifier: MIT-0
+// Use it as <kui-empty></kui-empty>. To change the text or the look, edit "html" and "css" below, then reload the page.
+{
+const html = `
+<div class="stage s-empty">
+    <div class="e">
+      <svg viewBox="0 0 90 70" aria-hidden="true"><rect x="10" y="20" width="70" height="44" rx="6" fill="#eef1ff" stroke="#3557e0" stroke-width="2"></rect><path d="M10 40 H32 L38 48 H52 L58 40 H80" fill="none" stroke="#3557e0" stroke-width="2"></path><circle cx="68" cy="14" r="8" fill="#ffd23f"></circle></svg>
+      <b>No messages yet</b><span>When customers write in, their messages will show up here.</span><button>Connect email</button>
+    </div>
+    <div class="o">
+      <button class="tgt">+ New project</button>
+      <div class="tip"><b>Create your first project</b><span style="color:#666;font-size:11px">Projects keep tasks, files and people together.</span><div class="ft"><span class="dots"><i class="on"></i><i></i><i></i></span><button>Next</button></div></div>
+    </div>
+  </div>
+`;
+
+const css = `
+:host { display: block; }
+:host([hidden]) { display: none; }
+/* the tag styles of your page do not change this demo */
+.s-empty :where(button, b, i) { all: revert; }
+/* base styles the site gives every demo (scoped to this demo) */
+.s-empty, .s-empty *, .s-empty *::before, .s-empty *::after { box-sizing: border-box; }
+.s-empty { position: relative; height: 290px; border-bottom: 1px solid transparent; overflow: hidden auto; overflow-wrap: break-word; font: 15px/1.55 system-ui, sans-serif; color: #1f2430; color-scheme: light; }
+.s-empty button { font: inherit; cursor: pointer; }
+.s-empty { display: grid; grid-template-columns: 1fr 1fr; background: #fff; color: #1f2430; font-size: 12px; }
+.s-empty .e { display: grid; justify-items: center; align-content: center; text-align: center; gap: 8px; padding: 14px; border-right: 1px solid #eef0f3; }
+.s-empty .e svg { width: 90px; height: 70px; }
+.s-empty .e b { font-size: 14px; }
+.s-empty .e span { color: #6e6e6e; font-size: 11px; }
+.s-empty .e button { border: 0; background: #3557e0; color: #fff; border-radius: 6px; padding: 6px 12px; font-weight: 600; }
+.s-empty .o { position: relative; background: #f3f4f7; padding: 12px; }
+.s-empty .o .tgt { position: absolute; left: 18px; top: 24px; border: 0; background: #3557e0; color: #fff; border-radius: 6px; padding: 6px 10px; font-size: 11px; box-shadow: 0 0 0 4px rgba(53,87,224,.25),0 0 0 9999px rgba(15,23,42,.35); }
+.s-empty .o .tip { position: absolute; left: 14px; right: 14px; top: 72px; background: #fff; border-radius: 10px; padding: 10px; box-shadow: 0 10px 24px rgba(0,0,0,.2); display: grid; gap: 6px; }
+.s-empty .o .tip::before { content: ""; position: absolute; top: -6px; left: 26px; width: 12px; height: 12px; background: #fff; transform: rotate(45deg); }
+.s-empty .o .tip .ft { display: flex; justify-content: space-between; align-items: center; }
+.s-empty .dots { display: flex; gap: 4px; }
+.s-empty .dots i { width: 6px; height: 6px; border-radius: 50%; background: #cfd5de; }
+.s-empty .dots i.on { background: #3557e0; }
+.s-empty .tip button { border: 0; background: #3557e0; color: #fff; border-radius: 5px; padding: 4px 10px; font-size: 11px; }
+.s-empty .ms { margin: 0; padding: 0; width: 100%; list-style: none; text-align: left; }
+.s-empty .ms li { padding: 8px 0; border-bottom: 1px solid #eef0f3; }
+.s-empty .pj { position: absolute; left: 18px; right: 18px; top: 72px; margin: 0; padding: 10px; border: 1px solid #dfe3ea; border-radius: 6px; background: #fff; }
+.s-empty :focus-visible { outline: 2px solid #1f2430; outline-offset: 2px; }
+
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}}
+`;
+
+// The script of the pattern, the same as on its page. Here, "document" is only this copy.
+function start(document) {
+
+(() => {
+  const e = document.querySelector('.s-empty .e'), svg = e.querySelector('svg'), b = e.querySelector('b'), text = e.querySelector('span'), go = e.querySelector('button'), was = [b.textContent, text.textContent, go.textContent], ms = document.createElement('ul');
+  ms.className = 'ms'; ['Asha: Where is my order?', 'Ravi: Thank you for the quick help'].forEach(t => { const l = document.createElement('li'); l.textContent = t; ms.append(l); });
+  let full = false; go.addEventListener('click', () => { full = !full; b.textContent = full ? '2 messages' : was[0]; text.textContent = full ? 'The space has content now, so the help text is gone.' : was[1]; go.textContent = full ? 'Make it empty again' : was[2]; if (full) { svg.remove(); go.before(ms); } else { ms.remove(); e.prepend(svg); } });
+  const o = document.querySelector('.s-empty .o'), make = o.querySelector('.tgt'), tip = o.querySelector('.tip'), dots = [...o.querySelectorAll('.dots i')], next = tip.querySelector('button'), pj = document.createElement('p'); let k = 0, n = 0; pj.className = 'pj';
+  const steps = [['Create your first project', 'Projects keep tasks, files and people together.'], ['Add a task', 'A task has one owner and one date.'], ['Ask your team to join', 'They see the same project.']];
+  const close = () => { tip.hidden = true; tip.style.display = 'none'; make.style.boxShadow = 'none'; };
+  next.addEventListener('click', () => { if (++k === 3) { close(); make.focus(); return; } dots.forEach((d, i) => { d.className = i === k ? 'on' : ''; }); tip.querySelector('b').textContent = steps[k][0]; tip.querySelector('b + span').textContent = steps[k][1]; next.textContent = k === 2 ? 'Done' : 'Next'; });
+  make.addEventListener('click', () => { close(); n++; pj.textContent = 'Project ' + n + (n > 1 ? ' and ' + (n - 1) + ' more' : '') + '. No tasks yet.'; o.append(pj); });
+})();
+}
+
+// What the script gets. All of it stops when "signal" stops.
+function own(root, signal) {
+  return [
+    {
+      querySelector: s => root.querySelector(s),
+      createElement: tag => document.createElement(tag)
+    }
+  ];
+}
+
+class KuiEmpty extends (globalThis.HTMLElement || class {}) {
+  #life = null;
+  connectedCallback() {
+    if (this.#life) return;   // it was only moved
+    const root = this.shadowRoot || this.attachShadow({ mode: 'open' }), { signal } = this.#life = new AbortController();
+    root.innerHTML = '<style>' + css + '</style>' + html;
+    start(...own(root, signal));
+  }
+  disconnectedCallback() {
+    queueMicrotask(() => { if (!this.isConnected && this.#life) { this.#life.abort(); this.#life = null; } });
+  }
+}
+if (globalThis.customElements && !customElements.get('kui-empty')) customElements.define('kui-empty', KuiEmpty);
+}
+</script>
+<script>
+// Error states, from kindofui: https://kindofui.vercel.app/patterns/errors
+// SPDX-License-Identifier: MIT-0
+// Use it as <kui-errors></kui-errors>. To change the text or the look, edit "html" and "css" below, then reload the page.
+{
+const html = `
+<div class="stage s-err">
+    <div class="nf"><b>404</b><span>This page could not be found.</span><button type="button" class="lk">Back to home</button></div>
+    <div class="fm"><div class="ban" role="status"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true"><path d="M1.5 6a9 9 0 0 1 4-2.2M14.5 6a9 9 0 0 0-3.2-1.9M4 8.6a5.5 5.5 0 0 1 2-1.2M12 8.6a5.5 5.5 0 0 0-1.4-1M8 12h.01M2 2l12 12"></path></svg><span>You're offline. Changes will sync when you reconnect.</span></div><label class="wr"><span class="lb">Card number</span><input value="4821 0000 1234" aria-invalid="true"><span class="m"><svg viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" d="M8 15A7 7 0 1 0 8 1a7 7 0 0 0 0 14Zm-.75-10.5h1.5v4.5h-1.5V4.5Zm0 6h1.5V12h-1.5v-1.5Z"></path></svg><span>Your card number is incomplete.</span></span></label><div class="fb2" role="alert"><svg viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" d="M8 15A7 7 0 1 0 8 1a7 7 0 0 0 0 14Zm-.75-10.5h1.5v4.5h-1.5V4.5Zm0 6h1.5V12h-1.5v-1.5Z"></path></svg><div><b>Card declined</b><span>Your bank declined this payment. Try another card.</span><div class="ac"><button type="button" class="lk">Try again</button><button type="button" class="lk">Use UPI</button></div></div></div></div>
+  </div>
+`;
+
+const css = `
+:host { display: block; }
+:host([hidden]) { display: none; }
+:host { --display: "Bricolage Grotesque",system-ui,sans-serif; --body: "Figtree",system-ui,sans-serif; }
+/* fonts used (all on Google Fonts): Bricolage Grotesque, Figtree */
+/* the tag styles of your page do not change this demo */
+.s-err :where(button, input, label, b) { all: revert; }
+/* base styles the site gives every demo (scoped to this demo) */
+.s-err, .s-err *, .s-err *::before, .s-err *::after { box-sizing: border-box; }
+.s-err { position: relative; height: 290px; border-bottom: 1px solid transparent; overflow: hidden auto; overflow-wrap: break-word; font: 15px/1.55 system-ui, sans-serif; color: #1f2430; color-scheme: light; }
+.s-err button { font: inherit; cursor: pointer; }
+.s-err { background: #fff; color: #1a1f36; display: grid; grid-template-columns: .8fr 1.7fr; font-size: 11px; }
+.s-err .nf { display: grid; align-content: center; justify-items: start; gap: 6px; padding: 12px; border-right: 1px solid #e3e8ee; }
+.s-err .nf b { font: 600 38px/1 var(--display); letter-spacing: -.03em; color: #1a1f36; }
+.s-err .nf span { color: #697386; line-height: 1.4; }
+.s-err .lk { border: 0; background: none; padding: 0; color: #0969da; font: 600 11.5px var(--body); cursor: pointer; }
+.s-err .lk:hover { text-decoration: underline; }
+.s-err .fm { padding: 10px; display: grid; gap: 5px; align-content: start; min-width: 0; }
+.s-err svg { width: 14px; height: 14px; flex: none; margin-top: 1px; }
+.s-err .ban { background: #1f2328; color: #fff; border-radius: 6px; padding: 7px 9px; display: flex; gap: 7px; align-items: flex-start; line-height: 1.35; }
+.s-err label { font-weight: 600; margin-top: 4px; }
+.s-err input { border: 1px solid #df1b41; background: #fff; border-radius: 6px; padding: 7px 9px; font: 12.5px var(--body); font-variant-numeric: tabular-nums; color: #1a1f36; min-width: 0; box-shadow: 0 0 0 3px rgba(223,27,65,.12); }
+.s-err .wr { display: contents; }
+.s-err .wr .lb { margin-top: 4px; }
+.s-err .wr .m { font-weight: 400; }
+.s-err .m { color: #df1b41; display: flex; gap: 5px; align-items: flex-start; line-height: 1.35; }
+.s-err .fb2 { border: 1px solid #e3e8ee; border-radius: 8px; padding: 9px 10px; display: flex; gap: 8px; align-items: flex-start; background: #fff; box-shadow: 0 1px 2px rgba(16,24,40,.06); margin-top: 2px; }
+.s-err .fb2 > svg { color: #df1b41; }
+.s-err .fb2 > div { display: grid; gap: 2px; min-width: 0; }
+.s-err .fb2 b { font-size: 12px; }
+.s-err .fb2 span { color: #697386; line-height: 1.4; }
+.s-err .ac { display: flex; gap: 12px; margin-top: 4px; }
+.s-err .fb2.ok3 > svg { display: none; }
+.s-err :focus-visible { outline: 2px solid #0969da; outline-offset: 2px; }
+
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}}
+`;
+
+// The script of the pattern, the same as on its page. Here, "document" is only this copy.
+function start(document) {
+
+(() => {
+  const nf = document.querySelector('.s-err .nf'), [big, line, home] = nf.children, box = document.querySelector('.s-err .fb2'), b = box.querySelector('b'), text = box.querySelector('span'), [again, upi] = box.querySelectorAll('.lk'), card = document.querySelector('.s-err input'), msg = document.querySelector('.s-err .m'), was = text.textContent;
+  let lost = true, paid = false, tries = 1;
+  home.addEventListener('click', () => { lost = !lost; big.textContent = lost ? '404' : 'Home'; line.textContent = lost ? 'This page could not be found.' : 'You are on the home page now.'; home.textContent = lost ? 'Back to home' : 'Open the lost page again'; });
+  again.addEventListener('click', () => { tries++; text.textContent = 'Your bank declined it again (' + tries + ' times). Use another way to pay.'; });
+  upi.addEventListener('click', () => { paid = !paid; box.classList.toggle('ok3', paid); b.textContent = paid ? 'Paid with UPI' : 'Card declined'; text.textContent = paid ? 'We sent the receipt to your email.' : was; again.hidden = paid; again.style.display = paid ? 'none' : ''; upi.textContent = paid ? 'Show the error again' : 'Use UPI'; tries = 1; });
+  card.addEventListener('input', () => { const ok = card.value.replace(/\D/g, '').length === 16; card.setAttribute('aria-invalid', String(!ok)); msg.style.visibility = ok ? 'hidden' : ''; card.style.borderColor = ok ? '#767d8a' : ''; card.style.boxShadow = ok ? 'none' : ''; });
+})();
+}
+
+// What the script gets. All of it stops when "signal" stops.
+function own(root, signal) {
+  return [
+    {
+      querySelector: s => root.querySelector(s)
+    }
+  ];
+}
+
+class KuiErrors extends (globalThis.HTMLElement || class {}) {
+  #life = null;
+  connectedCallback() {
+    if (this.#life) return;   // it was only moved
+    const root = this.shadowRoot || this.attachShadow({ mode: 'open' }), { signal } = this.#life = new AbortController();
+    root.innerHTML = '<style>' + css + '</style>' + html;
+    start(...own(root, signal));
+  }
+  disconnectedCallback() {
+    queueMicrotask(() => { if (!this.isConnected && this.#life) { this.#life.abort(); this.#life = null; } });
+  }
+}
+if (globalThis.customElements && !customElements.get('kui-errors')) customElements.define('kui-errors', KuiErrors);
+}
+</script>
+</body>
+</html>

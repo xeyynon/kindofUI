@@ -1,0 +1,25 @@
+{
+ "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+ "name": "react-hud",
+ "type": "registry:item",
+ "title": "HUD / sci-fi interface for React",
+ "description": "Thin glowing lines, corner brackets, radar sweeps and monospaced readouts, like a cockpit or a film's computer screen.",
+ "categories": [
+  "styles"
+ ],
+ "files": [
+  {
+   "path": "react/hud.tsx",
+   "type": "registry:file",
+   "target": "~/src/kindofui/react/hud.tsx",
+   "content": "// HUD / sci-fi interface, from kindofui: https://kindofui.vercel.app/patterns/hud\n// SPDX-License-Identifier: MIT-0\n'use client';\nimport type { ComponentProps, ReactNode } from 'react';\nimport './hud.css';\n\nexport type HudPanelProps = Omit<ComponentProps<'div'>, 'title'> & { title?: ReactNode };\n\n/** A panel with marked corners. Put <HudValue> and <HudMeter> in it. */\nexport function HudPanel({ title, className = '', children, ...rest }: HudPanelProps) {\n  return <div {...rest} className={`kui-hud pan ${className}`.trim()}>{title && <span className=\"t\">{title}</span>}{children}</div>;\n}\n\nexport function HudValue({ label, children }: { label: ReactNode; children: ReactNode }) {\n  return <span>{label} <b>{children}</b></span>;\n}\n\n/** A line with a level from 0 to 100. */\nexport function HudMeter({ label, value }: { label: string; value: number }) {\n  return <span className=\"mt\" role=\"meter\" aria-label={label} aria-valuenow={value} aria-valuemin={0} aria-valuemax={100}><i style={{ width: `${value}%` }} /></span>;\n}\n\n/** An orange line that blinks once a second. It stands still with reduced motion. */\nexport function HudWarning({ children }: { children: ReactNode }) {\n  return <span className=\"warn\" role=\"status\"><span><span aria-hidden=\"true\">⚠ </span>{children}</span></span>;\n}\n\nexport type HudRadarProps = Omit<ComponentProps<'div'>, 'children'> & {\n  /** What the radar shows, for a screen reader. */\n  label: string;\n  /** The place of each red point, in percent from the left and from the top. */\n  points?: readonly { x: number; y: number }[];\n};\n\nexport function HudRadar({ label, points = [], className = '', ...rest }: HudRadarProps) {\n  return <div {...rest} role=\"img\" aria-label={label} className={`kui-hud rad ${className}`.trim()}>{points.map((p, i) => <i key={i} className=\"bl\" style={{ left: `${p.x}%`, top: `${p.y}%` }} />)}</div>;\n}\n"
+  },
+  {
+   "path": "react/hud.css",
+   "type": "registry:file",
+   "target": "~/src/kindofui/react/hud.css",
+   "content": "/* HUD / sci-fi interface, from kindofui: https://kindofui.vercel.app/patterns/hud\n   SPDX-License-Identifier: MIT-0 */\n.kui-hud { --mono: \"JetBrains Mono\",ui-monospace,monospace; position: relative; overflow-wrap: break-word; color-scheme: light; background: #03121a; color: #5ff5ff; font: 11px/1.4 var(--mono); text-shadow: 0 0 6px rgba(95,245,255,.5); display: block; }\n/* fonts used (all on Google Fonts): JetBrains Mono */\n.kui-hud, .kui-hud *, .kui-hud *::before, .kui-hud *::after { box-sizing: border-box; }\n.kui-hud.rad { width: 130px; height: 130px; border-radius: 50%; border: 1px solid rgba(95,245,255,.6); position: relative; overflow: hidden; background: linear-gradient(rgba(95,245,255,.3),rgba(95,245,255,.3)) center/1px 100% no-repeat,linear-gradient(rgba(95,245,255,.3),rgba(95,245,255,.3)) center/100% 1px no-repeat,repeating-radial-gradient(circle,transparent 0 21px,rgba(95,245,255,.25) 21px 22px) #03121a; }\n.kui-hud.rad::before { content: \"\"; position: absolute; inset: 0; border-radius: 50%; background: conic-gradient(rgba(95,245,255,.5),transparent 22%); animation: kui-hud-spin 3s linear infinite; }\n.kui-hud .bl { position: absolute; width: 6px; height: 6px; border-radius: 50%; background: #ff5f5f; box-shadow: 0 0 8px #ff5f5f; }\n.kui-hud.pan { display: grid; gap: 6px; padding: 12px; min-width: 0; background: linear-gradient(#5ff5ff,#5ff5ff) 0 0/14px 2px,linear-gradient(#5ff5ff,#5ff5ff) 0 0/2px 14px,linear-gradient(#5ff5ff,#5ff5ff) 100% 0/14px 2px,linear-gradient(#5ff5ff,#5ff5ff) 100% 0/2px 14px,linear-gradient(#5ff5ff,#5ff5ff) 0 100%/14px 2px,linear-gradient(#5ff5ff,#5ff5ff) 0 100%/2px 14px,linear-gradient(#5ff5ff,#5ff5ff) 100% 100%/14px 2px,linear-gradient(#5ff5ff,#5ff5ff) 100% 100%/2px 14px,rgba(95,245,255,.05); background-repeat: no-repeat; background-color: #081d25; }\n.kui-hud .t { font-size: 10px; letter-spacing: .12em; opacity: .8; }\n.kui-hud.pan > span { display: flex; justify-content: space-between; gap: 6px; }\n.kui-hud .mt { height: 6px; border: 1px solid rgba(95,245,255,.5); }\n.kui-hud .mt i { display: block; height: 100%; width: 72%; background: #5ff5ff; }\n.kui-hud .warn { color: #ffb547; animation: kui-hud-blink 1s steps(2) infinite; }\n@keyframes kui-hud-spin { to{transform:rotate(1turn)} }\n@keyframes kui-hud-blink { 50%{opacity:.25} }\n@media (prefers-reduced-motion: reduce) {\n  .kui-hud.rad::before, .kui-hud .warn { animation: none; }\n}\n"
+  }
+ ],
+ "docs": "React 19 and TypeScript. Import from ./kindofui/react/hud. Help: https://kindofui.vercel.app/patterns/hud"
+}

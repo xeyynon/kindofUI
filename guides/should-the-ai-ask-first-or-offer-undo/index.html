@@ -1,0 +1,436 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script>try{var kt=localStorage.getItem("kui-theme");if(kt==="light"||kt==="dark")document.documentElement.setAttribute("data-theme",kt)}catch(e){}</script>
+<script>window.va=window.va||function(){(window.vaq=window.vaq||[]).push(arguments)};</script>
+<script defer src="/_vercel/insights/script.js"></script>
+<script>addEventListener("load",function(){try{navigator.serviceWorker.register("/sw.js").catch(function(){})}catch(e){}})</script>
+<title>Should the AI ask first or offer undo? When to use each, with live demos | kindofui</title>
+<meta name="description" content="Ask first when nobody can take the action back, such as an email, and offer an undo when one press puts it back.">
+<link rel="canonical" href="https://kindofui.vercel.app/guides/should-the-ai-ask-first-or-offer-undo">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="kindofui">
+<meta property="og:title" content="Should the AI ask first or offer undo? When to use each, with live demos | kindofui">
+<meta property="og:description" content="Ask first when nobody can take the action back, such as an email, and offer an undo when one press puts it back.">
+<meta property="og:url" content="https://kindofui.vercel.app/guides/should-the-ai-ask-first-or-offer-undo">
+<meta property="og:image" content="https://kindofui.vercel.app/docs/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" type="image/png" href="/patterns/icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&amp;family=Figtree:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@400;600&amp;display=swap">
+<style>
+:root{--k-bg:#eceff3;--k-surface:#fff;--k-fg:#151821;--k-muted:#596273;--k-line:#d5dae2;--k-field:#6f7888;--k-accent:#3557e0}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--k-bg:#0e1015;--k-surface:#171a21;--k-fg:#e7e9ee;--k-muted:#9aa3b2;--k-line:#2a2f3a;--k-field:#68717f;--k-accent:#8aa2ff;color-scheme:dark}}
+:root[data-theme="dark"]{--k-bg:#0e1015;--k-surface:#171a21;--k-fg:#e7e9ee;--k-muted:#9aa3b2;--k-line:#2a2f3a;--k-field:#68717f;--k-accent:#8aa2ff;color-scheme:dark}
+body{margin:0;background:var(--k-bg);color:var(--k-fg);font:400 16px/1.6 Figtree,system-ui,sans-serif}
+.k-page{max-width:760px;margin:0 auto;padding:0 max(16px,env(safe-area-inset-right,0px)) 64px max(16px,env(safe-area-inset-left,0px))}
+.k-page.k-wide{max-width:1240px}
+.k-top{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:4px 20px;min-height:68px;border-bottom:1px solid var(--k-line);margin-bottom:32px}
+.k-brand{font:700 25px/1.2 "Bricolage Grotesque",system-ui,sans-serif;color:var(--k-fg);text-decoration:none}
+.k-top nav{display:flex;gap:20px}
+.k-top a,.k-links a{display:inline-flex;align-items:center;min-height:44px}
+.k-page a{color:var(--k-fg);text-underline-offset:3px}
+.k-top nav a{font-size:14px;font-weight:500;text-decoration:none}
+.k-page a:hover{text-decoration:underline}
+.k-page a:focus-visible,.k-btn:focus-visible,.k-code pre:focus-visible,.k-add pre:focus-visible{outline:2px solid var(--k-accent);outline-offset:2px}
+.k-sec{margin:0 0 4px;font-size:14px;color:var(--k-muted)}
+.k-page h1{margin:0 0 12px;font:700 39px/1.12 "Bricolage Grotesque",system-ui,sans-serif;letter-spacing:-.02em;overflow-wrap:anywhere}
+.k-page h2.k-h{margin:40px 0 12px;font:700 25px/1.15 "Bricolage Grotesque",system-ui,sans-serif;letter-spacing:-.01em}
+.k-lead{margin:0 0 24px;font-size:20px;line-height:1.5}
+.k-demo{border:1px solid var(--k-line);border-radius:14px;overflow:hidden;background:var(--k-surface)}
+.k-facts{margin:24px 0 0}
+.k-facts div{padding:12px 0;border-bottom:1px solid var(--k-line)}
+.k-facts dt{font-weight:600}
+.k-facts dd{margin:0;color:var(--k-muted);overflow-wrap:anywhere}
+.k-facts ul{margin:0;padding:0 0 0 20px}
+.k-facts li{margin:2px 0}
+.k-sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.k-code,.k-add{margin:0 0 20px}
+.k-ch{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:8px}
+.k-ch h3{margin:0;font:600 16px/1.4 Figtree,system-ui,sans-serif}
+.k-code pre,.k-add pre{margin:0;max-height:360px;overflow:auto;padding:14px;border:1px solid var(--k-line);border-radius:10px;background:var(--k-surface);color:var(--k-fg);font:13px/1.55 "JetBrains Mono",ui-monospace,monospace;tab-size:2}
+.k-code pre.k-wrap{white-space:pre-wrap;overflow-wrap:anywhere}
+.k-more summary{display:list-item;padding:10px 0;font-weight:600;cursor:pointer}
+.k-more p{margin:0 0 12px;color:var(--k-muted)}
+.k-btn{min-height:36px;padding:0 12px;border:1px solid var(--k-line);border-radius:10px;background:var(--k-surface);color:var(--k-fg);font:500 14px/1.2 Figtree,system-ui,sans-serif;cursor:pointer}
+.k-btn:hover{border-color:var(--k-field)}
+.k-pick{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin:0 0 20px;padding:0;border:0;min-width:0}
+.k-pick[hidden],[data-k-fw][hidden]{display:none}
+.k-pick legend{float:left;margin-right:4px;padding:0;color:var(--k-muted)}
+.k-pick label{position:relative}
+.k-pick input{position:absolute;opacity:0;width:1px;height:1px}
+.k-pick span{display:inline-flex;align-items:center;min-height:36px;padding:0 14px;border:1px solid var(--k-line);border-radius:10px;background:var(--k-surface);font:500 14px/1.2 Figtree,system-ui,sans-serif;cursor:pointer}
+.k-pick input:checked+span{background:var(--k-fg);border-color:var(--k-fg);color:var(--k-bg)}
+.k-pick input:focus-visible+span{outline:2px solid var(--k-accent);outline-offset:2px}
+[data-k-fw]>p{margin:0 0 20px}
+[data-k-fw]>p code{font:14px/1.5 "JetBrains Mono",ui-monospace,monospace;overflow-wrap:anywhere}
+.k-shot{margin:6px 0 4px}
+.k-shot>a{display:block;width:fit-content;max-width:100%}
+.k-shot>a[hidden]{display:none}
+.k-shot img{display:block;max-width:100%;height:auto;border:1px solid var(--k-line);border-radius:8px;box-sizing:border-box}
+.k-shot figcaption{margin-top:10px}
+.k-shot figcaption p{margin:0 0 4px}
+.k-shot .k-small{font-size:14px}
+.k-shot b{font-weight:600;color:var(--k-fg)}
+.k-links{list-style:none;margin:0;padding:0}
+.k-links li{border-bottom:1px solid var(--k-line);padding:4px 0 10px}
+.k-links span{display:block;font-size:14px;color:var(--k-muted)}
+.k-wide .k-links{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,340px),1fr));gap:0 32px}
+.k-keys dl{margin:0}
+.k-keys dl>div{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2fr);gap:0 20px;padding:8px 0;border-bottom:1px solid var(--k-line)}
+.k-keys dd{margin:0;color:var(--k-muted)}
+.k-keys h3{margin:20px 0 4px;font:600 16px/1.4 Figtree,system-ui,sans-serif}
+.k-keys kbd{display:inline-block;padding:0 7px;border:1px solid var(--k-line);border-radius:6px;background:var(--k-surface);font:500 14px/1.6 Figtree,system-ui,sans-serif;white-space:nowrap}
+.k-keys p{margin:12px 0 0;font-size:14px;color:var(--k-muted)}
+.k-foot{margin-top:48px;font-size:14px;color:var(--k-muted)}
+@media (max-width:640px){.k-page h1{font-size:31px}.k-lead{font-size:16px}}
+@media (max-width:430px){.k-keys dl>div{grid-template-columns:minmax(0,1fr)}}
+@media (pointer:coarse){.k-btn,.k-pick span{min-height:44px}}
+@media (forced-colors:active){.k-pick input:checked+span{forced-color-adjust:none;background:Highlight;color:HighlightText}}
+@media (prefers-reduced-motion:reduce){.k-demo *,.k-demo *::before,.k-demo *::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}}
+</style>
+<style>
+.k-two{display:grid;grid-template-columns:minmax(0,1fr);gap:0 32px}
+.k-two:first-of-type h2.k-h{margin-top:24px}
+.k-to{margin:0}
+.k-to a{display:inline-flex;align-items:center;min-height:44px;font-size:14px}
+.k-page ul.k-when{margin:0;padding:0 0 0 20px}
+.k-when li{margin:4px 0}
+.k-only,.k-cost{margin:0;font-size:14px;color:var(--k-muted)}
+.k-cost{margin-top:12px;font-size:inherit;color:inherit}
+.k-vs{width:100%;border-collapse:collapse;table-layout:fixed;text-align:left}
+.k-vs th,.k-vs td{padding:12px 16px 12px 0;border-bottom:1px solid var(--k-line);vertical-align:top;font-weight:400;overflow-wrap:break-word}
+.k-vs thead th,.k-vs tbody th{font-weight:600}
+.k-vs th:first-child{width:28%}
+.k-src p{margin:0 0 12px;color:var(--k-muted);overflow-wrap:anywhere}
+@media (min-width:900px){.k-two{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:640px){.k-vs{font-size:14px}.k-vs th,.k-vs td{padding-right:10px;hyphens:auto}.k-vs th:first-child{width:27%}}
+</style>
+</head>
+<body>
+<div class="k-page k-wide">
+<header class="k-top"><a class="k-brand" href="/">kindofui</a><nav aria-label="Site"><a href="/patterns/">All patterns</a><a href="/guides/">Guides</a><a href="https://github.com/xeyynon/kindofUI">GitHub</a></nav></header>
+<main>
+<p class="k-sec"><a href="/guides/">Guides</a>, AI</p>
+<h1>Should the AI ask first or offer undo?</h1>
+<p class="k-lead">Ask first when nobody can take the action back, such as an email, and offer an undo when one press puts it back.</p>
+<div class="k-two">
+<section aria-labelledby="k-a">
+<h2 class="k-h" id="k-a">Asking first</h2>
+<div class="k-demo" role="group" aria-label="Live demo: Approve before the AI acts"><kui-approve></kui-approve></div>
+<p class="k-to"><a href="/patterns/approve">Code and full advice: Approve before the AI acts</a></p>
+</section>
+<section aria-labelledby="k-b">
+<h2 class="k-h" id="k-b">Undo</h2>
+<div class="k-demo" role="group" aria-label="Live demo: Activity log with undo"><kui-agentundo></kui-agentundo></div>
+<p class="k-to"><a href="/patterns/agentundo">Code and full advice: Activity log with undo</a></p>
+</section>
+</div>
+<noscript><p>The two demos need JavaScript.</p></noscript>
+<h2 class="k-h" id="k-diff">The differences that decide</h2>
+<table class="k-vs" aria-labelledby="k-diff">
+<thead><tr><th scope="col">Question</th><th scope="col">Asking first</th><th scope="col">Undo</th></tr></thead>
+<tbody>
+<tr><th scope="row">When does the person decide?</th><td>Before the action</td><td>After the action</td></tr>
+<tr><th scope="row">Work for the person</th><td>One question for each action</td><td>None, if all is well</td></tr>
+<tr><th scope="row">What people must see</th><td>What exactly will happen, and to whom</td><td>A list of what happened, with a button for each line</td></tr>
+<tr><th scope="row">The risk</th><td>People press Yes and do not read</td><td>People see the mistake too late</td></tr>
+</tbody>
+</table>
+<div class="k-two">
+<section aria-labelledby="k-u0">
+<h2 class="k-h" id="k-u0">Ask first when</h2>
+<ul class="k-when">
+<li>The action reaches other people.</li>
+<li>The action costs money or deletes something.</li>
+<li>The action happens rarely.</li>
+</ul>
+<p class="k-cost"><b>The cost of an undo here:</b> The email is gone. An undo button for it would be a lie.</p>
+</section>
+<section aria-labelledby="k-u1">
+<h2 class="k-h" id="k-u1">Offer an undo when</h2>
+<ul class="k-when">
+<li>The action only moves or sorts things of this person.</li>
+<li>There are many small actions in an hour.</li>
+<li>The undo really puts everything back.</li>
+</ul>
+<p class="k-cost"><b>The cost of asking first here:</b> Twenty questions in an hour teach people to press Yes and not read.</p>
+</section>
+</div>
+<h2 class="k-h">When neither fits</h2>
+<ul class="k-when">
+<li>The AI wants to do many steps in a row: <a href="/patterns/agentplan">Agent plan and progress</a></li>
+<li>The AI changes a text of the person: <a href="/patterns/suggestedit">Suggested changes in the text</a></li>
+</ul>
+<section class="k-src" aria-labelledby="k-src">
+<h2 class="k-h" id="k-src">Sources</h2>
+<p>The advice on this page is our opinion. Each of these sources names the line that it backs:</p>
+<p>Platform guide, <a href="https://developer.apple.com/design/human-interface-guidelines/generative-ai">Apple, Generative AI</a>: “ask for confirmation before performing a significant action on someone’s behalf”. It backs: “The AI stops and asks before it does something that matters”. Quote found on 24 Dec 2026.</p>
+<p>Platform guide, <a href="https://learn.microsoft.com/en-us/azure/architecture/patterns/compensating-transaction#:~:text=safely%20or%20meaningfully%20undo%20some%20operations%2C%20such%20as%20external%20side%20effects%20or%20legally%20binding%20actions">Microsoft, Compensating Transaction pattern</a>: “you can't safely or meaningfully undo some operations, such as external side effects or legally binding actions”. It backs: “A line that nobody can take back says so”. The page is about how to build an undo. It does not say what people must see. Quote found on 24 Dec 2026.</p>
+<p>Platform guide, <a href="https://docs.aws.amazon.com/wellarchitected/latest/agentic-ai-lens/agentsec04-bp02.html">AWS Well-Architected, Human-in-the-loop for critical decisions</a>: “Routing all agent actions through human review regardless of risk level, creating reviewer fatigue and rubber-stamp approvals.” It backs: “Twenty questions in an hour teach people to press Yes and not read”. Quote found on 25 Dec 2026.</p>
+<p>Platform guide, <a href="https://docs.aws.amazon.com/wellarchitected/latest/agentic-ai-lens/agentsec04-bp02.html">AWS Well-Architected, Human-in-the-loop for critical decisions</a>: “(financial transactions, data deletion, external communications) require stricter approval”. It backs: “the action costs money or deletes something”. Quote found on 25 Dec 2026.</p>
+<p>Where this question comes up: <a href="https://dev.to/brennhill/when-should-an-ai-agent-ask-for-human-approval-5a16">DEV Community, When Should an AI Agent Ask for Human Approval?</a>.</p>
+</section>
+<h2 class="k-h">More comparisons</h2>
+<ul class="k-links">
+<li><a href="/guides/ai-approval-or-confirm-dialog">AI approval or confirm dialog?</a><span>Use an approval when an AI wants to act, and a confirm dialog when the person already pressed the button.</span></li>
+<li><a href="/guides/chat-or-form">Chat or form?</a><span>Use a form when you always need the same facts, and a chat when each person asks something else.</span></li>
+<li><a href="/guides/show-the-ai-steps-or-show-a-plan">Show the AI steps or show a plan?</a><span>Show a plan before an AI changes things, and show the steps after an AI only read and answered.</span></li>
+</ul>
+</main>
+<footer class="k-foot"><a href="/guides/">All guides</a></footer>
+</div>
+<script>
+// Approve before the AI acts, from kindofui: https://kindofui.vercel.app/patterns/approve
+// SPDX-License-Identifier: MIT-0
+// Use it as <kui-approve></kui-approve>. To change the text or the look, edit "html" and "css" below, then reload the page.
+{
+const html = `
+<!-- The line with "Make it fail" and "Scripted demo" is only for this demo. Leave it out of the product, and keep the way back that it shows. -->
+<div class="stage s-aiok s-ai">
+    <p class="rq">You asked: tell the customers with late orders.</p>
+    <div class="pn" role="group" aria-labelledby="ok-h">
+      <p class="t" id="ok-h" tabindex="-1">Send this email?</p>
+      <dl><dt>Email</dt><dd>Your order is 2 days late</dd><dt><label for="ok-l">To</label></dt><dd><select id="ok-l"><option value="214">Late orders, 214 customers</option><option value="3,920">All customers, 3,920 people</option></select></dd><dt>Undo</dt><dd>Not possible. You cannot call back an email after it goes out.</dd></dl>
+      <div class="row"><button type="button" class="b no">Do not send</button><button type="button" class="b p yes">Send to 214 customers</button></div>
+    </div>
+    <p class="st" role="status"></p>
+    <button type="button" class="b rs" hidden="">Start again</button>
+    <div class="bad"><button type="button" class="fail">Make it fail: the wrong list</button><span>Scripted demo</span></div>
+  </div>
+`;
+
+const css = `
+:host { display: block; }
+:host([hidden]) { display: none; }
+:host { --body: "Figtree",system-ui,sans-serif; }
+/* fonts used (all on Google Fonts): Figtree */
+/* the tag styles of your page do not change this demo */
+.s-aiok :where(button, select, label, p, dl, dt, dd) { all: revert; }
+/* base styles the site gives every demo (scoped to this demo) */
+.s-aiok, .s-aiok *, .s-aiok *::before, .s-aiok *::after { box-sizing: border-box; }
+.s-aiok { position: relative; height: 290px; border-bottom: 1px solid transparent; overflow: hidden auto; overflow-wrap: break-word; font: 15px/1.55 system-ui, sans-serif; color: #1f2430; color-scheme: light; }
+.s-aiok button { font: inherit; cursor: pointer; }
+[hidden] { display: none !important; }
+.s-ai.s-pb .bad { margin: 0 -20px; }
+.s-ai { height: 340px; display: flex; flex-direction: column; padding-bottom: 0; }
+.s-ai>* { flex: none; }
+.s-ai .bad { align-self: stretch; margin: auto -18px 0; min-height: 36px; padding: 0 16px; display: flex; align-items: center; justify-content: space-between; gap: 10px; border-top: 1px solid #e3e6ec; background: #fff; font-size: 12px; color: #5b6475; }
+.s-ai .bad .fail { border: 0; background: none; padding: 4px 0; min-height: 28px; font: 500 12px var(--body); color: #3c4454; text-align: left; text-decoration: underline; text-decoration-color: #a3aab8; text-underline-offset: 3px; }
+.s-ai .bad .fail:hover { text-decoration-color: currentColor; }
+.s-ai .bad span { white-space: nowrap; }
+.s-ai .b { min-height: 30px; padding: 4px 11px; border: 1px solid #b9c0cc; border-radius: 7px; background: #fff; color: #1f2430; font: 500 12.5px/1.3 var(--body); white-space: nowrap; }
+.s-ai .b:hover { background: #f3f5f8; }
+.s-ai .b.p { background: #1f2430; border-color: #1f2430; color: #fff; }
+.s-ai .b.p:hover { background: #343b4b; }
+.s-ai .b:disabled { color: #6b7280; background: #f3f5f8; cursor: default; }
+.s-ai .row { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
+.s-ai p { margin: 0; }
+.s-ai .err { color: #b42318; }
+.s-ai svg { flex: none; }
+.s-ai .vh { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+@media (max-width:360px) {
+  .s-ai { height: 390px; }
+}
+@media (pointer:coarse) {
+  .s-ai .b,.s-ai .bad .fail { min-height: 34px; }
+}
+.s-voice.s-ai { background: #161a22; gap: 10px; --ring: #9db4ff; }
+.s-aimd,.s-aiat,.s-aist,.s-airg,.s-aifb,.s-aipl,.s-aiok,.s-ailm { background: #fff; color: #1f2430; padding: 16px 18px 0; font: 13px/1.5 var(--body); }
+.s-ai .q,.s-ailm .u { justify-self: end; align-self: end; max-width: 88%; background: #eef0f4; border-radius: 12px; padding: 6px 12px; }
+.s-ai .hd { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
+.s-aiok { gap: 9px; overflow-wrap: anywhere; }
+.s-aiok .rq { color: #475063; }
+.s-aiok .pn { border: 1px solid #c9ced8; border-radius: 10px; padding: 11px 13px; display: grid; grid-template-columns: minmax(0,1fr); gap: 8px; }
+.s-aiok .t { font-weight: 600; font-size: 15px; }
+.s-aiok dl { margin: 0; display: grid; grid-template-columns: minmax(42px,max-content) minmax(0,1fr); gap: 5px 10px; align-items: baseline; }
+.s-aiok dt { color: #5b6475; }
+.s-aiok dd { margin: 0; }
+.s-aiok select { width: 100%; height: 30px; border: 1px solid #868e9c; border-radius: 6px; padding: 0 6px; font: 13px var(--body); color: #1f2430; background: #fff; }
+.s-aiok .st { min-height: 20px; color: #3c4454; }
+.s-aiok .st.err { color: #b42318; }
+.s-aiok .rs { align-self: start; }
+
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}}
+`;
+
+// The script of the pattern, the same as on its page. Here, "document" is only this copy.
+function start(document) {
+document.querySelectorAll('.s-aiok:not([data-started])').forEach(demo => {
+  // An id can be on a page only one time. The second copy gets "-copy2" after each id, the third "-copy3".
+  let copy = 1; while (document.querySelector(`.s-aiok[data-started="${copy}"]`)) copy++;
+  demo.dataset.started = copy;
+  const end = copy > 1 ? '-copy' + copy : '';
+  const own = id => id.endsWith(end) ? id : id + end;
+  demo.querySelectorAll('[id], [aria-labelledby], [for]').forEach(el => {
+    for (const name of ['id', 'aria-labelledby', 'for']) if (el.hasAttribute(name)) el.setAttribute(name, el.getAttribute(name).split(' ').map(own).join(' '));
+  });
+  const $ = (s, r = demo) => r.querySelector(s.replace(/#[\w-]+/g, own)), $$ = (s, r = demo) => [...r.querySelectorAll(s.replace(/#[\w-]+/g, own))];
+
+  // approve: the panel names the action and who gets it; the button follows the list
+  (() => { const s = demo; const pn = $('.pn', s), t = $('.t', s), l = $('select', s), yes = $('.yes', s), st = $('.st', s), rs = $('.rs', s);
+    const sync = () => { yes.textContent = 'Send to ' + l.value + (l.value === '214' ? ' customers' : ' people'); }, show = () => { pn.hidden = false; rs.hidden = true; st.classList.remove('err'); sync(); t.focus({ preventScroll: true }); };
+    const done = m => { pn.hidden = true; rs.hidden = false; st.classList.remove('err'); st.textContent = m; rs.focus({ preventScroll: true }); };
+    l.addEventListener('change', () => { sync(); st.classList.remove('err'); st.textContent = l.value === '214' ? 'The list is right now: late orders only.' : 'This list has every customer, not only late orders.'; if (l.value !== '214') st.classList.add('err'); });
+    yes.addEventListener('click', () => done('Sent to ' + l.value + (l.value === '214' ? ' customers with late orders.' : ' people. You cannot call it back.')));
+    $('.no', s).addEventListener('click', () => done('Nothing was sent.'));
+    rs.addEventListener('click', () => { l.value = '214'; st.textContent = ''; show(); });
+    $('.fail', s).addEventListener('click', () => { l.value = '3,920'; show(); st.textContent = 'Check the list. The AI chose every customer.'; st.classList.add('err'); });
+  })();
+});
+}
+
+// What the script gets. All of it stops when "signal" stops.
+function own(root, signal) {
+  return [
+    {
+      querySelector: s => root.querySelector(s),
+      querySelectorAll: s => root.querySelectorAll(s)
+    }
+  ];
+}
+
+class KuiApprove extends (globalThis.HTMLElement || class {}) {
+  #life = null;
+  connectedCallback() {
+    if (this.#life) return;   // it was only moved
+    const root = this.shadowRoot || this.attachShadow({ mode: 'open' }), { signal } = this.#life = new AbortController();
+    root.innerHTML = '<style>' + css + '</style>' + html;
+    start(...own(root, signal));
+  }
+  disconnectedCallback() {
+    queueMicrotask(() => { if (!this.isConnected && this.#life) { this.#life.abort(); this.#life = null; } });
+  }
+}
+if (globalThis.customElements && !customElements.get('kui-approve')) customElements.define('kui-approve', KuiApprove);
+}
+</script>
+<script>
+// Activity log with undo, from kindofui: https://kindofui.vercel.app/patterns/agentundo
+// SPDX-License-Identifier: MIT-0
+// Use it as <kui-agentundo></kui-agentundo>. To change the text or the look, edit "html" and "css" below, then reload the page.
+{
+const html = `
+<!-- The line with "Make it fail" and "Scripted demo" is only for this demo. Leave it out of the product, and keep the way back that it shows. -->
+<div class="stage s-aiun s-aic s-ai">
+    <b>What the assistant did today</b>
+    <ul></ul>
+    <div class="er" hidden=""><p id="un-w">Asha moved the review to 4 PM after the assistant did. Undo also removes her change.</p><div class="row"><button type="button" class="b p" aria-describedby="un-w">Keep 4 PM</button><button type="button" class="b">Go back to 2 PM</button></div></div>
+    <p class="st" role="status"></p>
+    <div class="bad"><button type="button" class="fail">Make it fail: a person changed it too</button><span>Scripted demo</span></div>
+  </div>
+`;
+
+const css = `
+:host { display: block; }
+:host([hidden]) { display: none; }
+:host { --body: "Figtree",system-ui,sans-serif; }
+/* fonts used (all on Google Fonts): Figtree */
+/* the tag styles of your page do not change this demo */
+.s-aiun :where(button, p, ul, b, em) { all: revert; }
+/* base styles the site gives every demo (scoped to this demo) */
+.s-aiun, .s-aiun *, .s-aiun *::before, .s-aiun *::after { box-sizing: border-box; }
+.s-aiun { position: relative; height: 290px; border-bottom: 1px solid transparent; overflow: hidden auto; overflow-wrap: break-word; font: 15px/1.55 system-ui, sans-serif; color: #1f2430; color-scheme: light; }
+.s-aiun button { font: inherit; cursor: pointer; }
+[hidden] { display: none !important; }
+.s-ai.s-pb .bad { margin: 0 -20px; }
+.s-ai { height: 340px; display: flex; flex-direction: column; padding-bottom: 0; }
+.s-ai>* { flex: none; }
+.s-ai .bad { align-self: stretch; margin: auto -18px 0; min-height: 36px; padding: 0 16px; display: flex; align-items: center; justify-content: space-between; gap: 10px; border-top: 1px solid #e3e6ec; background: #fff; font-size: 12px; color: #5b6475; }
+.s-ai .bad .fail { border: 0; background: none; padding: 4px 0; min-height: 28px; font: 500 12px var(--body); color: #3c4454; text-align: left; text-decoration: underline; text-decoration-color: #a3aab8; text-underline-offset: 3px; }
+.s-ai .bad .fail:hover { text-decoration-color: currentColor; }
+.s-ai .bad span { white-space: nowrap; }
+.s-ai .b { min-height: 30px; padding: 4px 11px; border: 1px solid #b9c0cc; border-radius: 7px; background: #fff; color: #1f2430; font: 500 12.5px/1.3 var(--body); white-space: nowrap; }
+.s-ai .b:hover { background: #f3f5f8; }
+.s-ai .b.p { background: #1f2430; border-color: #1f2430; color: #fff; }
+.s-ai .b.p:hover { background: #343b4b; }
+.s-ai .b:disabled { color: #6b7280; background: #f3f5f8; cursor: default; }
+.s-ai .row { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
+.s-ai p { margin: 0; }
+.s-ai .err { color: #b42318; }
+.s-ai svg { flex: none; }
+.s-ai .vh { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+@media (max-width:360px) {
+  .s-ai { height: 390px; }
+}
+@media (pointer:coarse) {
+  .s-ai .b,.s-ai .bad .fail { min-height: 34px; }
+}
+.s-voice.s-ai { background: #161a22; gap: 10px; --ring: #9db4ff; }
+.s-ai .q,.s-ailm .u { justify-self: end; align-self: end; max-width: 88%; background: #eef0f4; border-radius: 12px; padding: 6px 12px; }
+.s-ai .hd { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
+.s-aic { background: #fff; color: #1f2430; padding: 16px 18px 0; font: 13px/1.5 var(--body); gap: 8px; }
+.s-aic .st { min-height: 20px; color: #3c4454; }
+.s-aic .st.err { color: #b42318; }
+.s-aic .sm { font-size: 12px; color: #5b6475; }
+.s-aic ul { list-style: none; margin: 0; padding: 0; }
+.s-aic input:not([type="checkbox"]),.s-aic textarea { width: 100%; height: 32px; min-width: 0; border: 1px solid #868e9c; border-radius: 7px; padding: 0 10px; font: 13px var(--body); color: #1f2430; background: #fff; }
+.s-aiun li { display: flex; align-items: center; gap: 8px; min-height: 44px; border-top: 1px solid #e9ecf1; }
+.s-aiun li>span { flex: 1; min-width: 0; line-height: 1.35; }
+.s-aiun li .sm { display: block; }
+.s-aiun li.un .tx { color: #5b6475; text-decoration: line-through; }
+.s-aiun li>em { font-style: normal; font-size: 12px; color: #5b6475; }
+.s-aiun .er p { margin-bottom: 6px; color: #b42318; }
+
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}}
+`;
+
+// The script of the pattern, the same as on its page. Here, "document" is only this copy.
+function start(document) {
+document.querySelectorAll('.s-aiun:not([data-started])').forEach(demo => {
+  // An id can be on a page only one time. The second copy gets "-copy2" after each id, the third "-copy3".
+  let copy = 1; while (document.querySelector(`.s-aiun[data-started="${copy}"]`)) copy++;
+  demo.dataset.started = copy;
+  const end = copy > 1 ? '-copy' + copy : '';
+  const own = id => id.endsWith(end) ? id : id + end;
+  demo.querySelectorAll('[id], [aria-describedby]').forEach(el => {
+    for (const name of ['id', 'aria-describedby']) if (el.hasAttribute(name)) el.setAttribute(name, el.getAttribute(name).split(' ').map(own).join(' '));
+  });
+  const $ = (s, r = demo) => r.querySelector(s.replace(/#[\w-]+/g, own)), $$ = (s, r = demo) => [...r.querySelectorAll(s.replace(/#[\w-]+/g, own))];
+
+  // activity log: Undo for each line; it stops when a person changed the same thing later
+  (() => { const s = demo; const ul = $('ul', s), er = $('.er', s), st = $('.st', s);
+    const L = [['Moved 14 newsletters to Archive', '9:12', 1], ['Moved the review from 2 PM to 3 PM', '9:20', 1], ['Sent the agenda to 5 people', '9:40', 0]];
+    L.forEach(([t, at, can]) => { const li = document.createElement('li'); li.innerHTML = '<span><span class="tx"></span><span class="sm"></span></span>' + (can ? '<button type="button" class="b"></button>' : '<em>Cannot undo</em>'); $('.tx', li).textContent = t; $('.sm', li).textContent = at; ul.append(li); });
+    const li = $$('li', ul), b = $$('li .b', s), pick = $$('.er .b', s); let both = false;
+    const set = (i, un) => { li[i].classList.toggle('un', un); b[i].textContent = un ? 'Redo' : 'Undo'; b[i].setAttribute('aria-label', (un ? 'Redo: ' : 'Undo: ') + L[i][0]); };
+    const ask = () => { er.hidden = false; st.textContent = ''; pick[0].focus({ preventScroll: true }); };
+    b.forEach((x, i) => { set(i, false); x.addEventListener('click', e => { if (e.detail > 1) return; if (i && both) return ask(); const un = !li[i].classList.contains('un'); set(i, un); st.textContent = un ? ['Undone. The 14 newsletters are in the inbox again.', 'Undone. The review is at 2 PM again.'][i] : ['Done again. The 14 newsletters are in Archive.', 'Done again. The review is at 3 PM.'][i]; }); });
+    const end = (un, t) => { both = false; er.hidden = true; set(1, un); $('.sm', li[1]).textContent = un ? '9:20' : '9:20, then Asha: 4 PM'; st.textContent = t; b[1].focus({ preventScroll: true }); };
+    pick[0].addEventListener('click', () => { end(false, 'Kept. The review stays at 4 PM.'); both = true; }); pick[1].addEventListener('click', () => end(true, 'Undone. The review is at 2 PM. Asha gets a message.'));
+    $('.fail', s).addEventListener('click', () => { both = true; set(1, false); $('.sm', li[1]).textContent = '9:20, then Asha: 4 PM'; ask(); });
+  })();
+});
+}
+
+// What the script gets. All of it stops when "signal" stops.
+function own(root, signal) {
+  return [
+    {
+      querySelector: s => root.querySelector(s),
+      querySelectorAll: s => root.querySelectorAll(s),
+      createElement: tag => document.createElement(tag)
+    }
+  ];
+}
+
+class KuiAgentundo extends (globalThis.HTMLElement || class {}) {
+  #life = null;
+  connectedCallback() {
+    if (this.#life) return;   // it was only moved
+    const root = this.shadowRoot || this.attachShadow({ mode: 'open' }), { signal } = this.#life = new AbortController();
+    root.innerHTML = '<style>' + css + '</style>' + html;
+    start(...own(root, signal));
+  }
+  disconnectedCallback() {
+    queueMicrotask(() => { if (!this.isConnected && this.#life) { this.#life.abort(); this.#life = null; } });
+  }
+}
+if (globalThis.customElements && !customElements.get('kui-agentundo')) customElements.define('kui-agentundo', KuiAgentundo);
+}
+</script>
+</body>
+</html>

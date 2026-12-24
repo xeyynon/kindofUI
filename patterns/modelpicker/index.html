@@ -1,0 +1,639 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script>try{var kt=localStorage.getItem("kui-theme");if(kt==="light"||kt==="dark")document.documentElement.setAttribute("data-theme",kt)}catch(e){}</script>
+<script>window.va=window.va||function(){(window.vaq=window.vaq||[]).push(arguments)};</script>
+<script defer src="/_vercel/insights/script.js"></script>
+<script>addEventListener("load",function(){try{navigator.serviceWorker.register("/sw.js").catch(function(){})}catch(e){}})</script>
+<title>Model picker: live demo, when to use it and code | kindofui</title>
+<meta name="description" content="A small menu lets people choose how the AI works: fast, careful, or on this device. Each choice says in plain words what it is good at.">
+<link rel="canonical" href="https://kindofui.vercel.app/patterns/modelpicker">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="kindofui">
+<meta property="og:title" content="Model picker: live demo, when to use it and code | kindofui">
+<meta property="og:description" content="A small menu lets people choose how the AI works: fast, careful, or on this device. Each choice says in plain words what it is good at.">
+<meta property="og:url" content="https://kindofui.vercel.app/patterns/modelpicker">
+<meta property="og:image" content="https://kindofui.vercel.app/docs/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" type="image/png" href="/patterns/icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&amp;family=Figtree:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@400;600&amp;display=swap">
+<style>
+:root{--k-bg:#eceff3;--k-surface:#fff;--k-fg:#151821;--k-muted:#596273;--k-line:#d5dae2;--k-field:#6f7888;--k-accent:#3557e0}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--k-bg:#0e1015;--k-surface:#171a21;--k-fg:#e7e9ee;--k-muted:#9aa3b2;--k-line:#2a2f3a;--k-field:#68717f;--k-accent:#8aa2ff;color-scheme:dark}}
+:root[data-theme="dark"]{--k-bg:#0e1015;--k-surface:#171a21;--k-fg:#e7e9ee;--k-muted:#9aa3b2;--k-line:#2a2f3a;--k-field:#68717f;--k-accent:#8aa2ff;color-scheme:dark}
+body{margin:0;background:var(--k-bg);color:var(--k-fg);font:400 16px/1.6 Figtree,system-ui,sans-serif}
+.k-page{max-width:760px;margin:0 auto;padding:0 max(16px,env(safe-area-inset-right,0px)) 64px max(16px,env(safe-area-inset-left,0px))}
+.k-page.k-wide{max-width:1240px}
+.k-top{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:4px 20px;min-height:68px;border-bottom:1px solid var(--k-line);margin-bottom:32px}
+.k-brand{font:700 25px/1.2 "Bricolage Grotesque",system-ui,sans-serif;color:var(--k-fg);text-decoration:none}
+.k-top nav{display:flex;gap:20px}
+.k-top a,.k-links a{display:inline-flex;align-items:center;min-height:44px}
+.k-page a{color:var(--k-fg);text-underline-offset:3px}
+.k-top nav a{font-size:14px;font-weight:500;text-decoration:none}
+.k-page a:hover{text-decoration:underline}
+.k-page a:focus-visible,.k-btn:focus-visible,.k-code pre:focus-visible,.k-add pre:focus-visible{outline:2px solid var(--k-accent);outline-offset:2px}
+.k-sec{margin:0 0 4px;font-size:14px;color:var(--k-muted)}
+.k-page h1{margin:0 0 12px;font:700 39px/1.12 "Bricolage Grotesque",system-ui,sans-serif;letter-spacing:-.02em;overflow-wrap:anywhere}
+.k-page h2.k-h{margin:40px 0 12px;font:700 25px/1.15 "Bricolage Grotesque",system-ui,sans-serif;letter-spacing:-.01em}
+.k-lead{margin:0 0 24px;font-size:20px;line-height:1.5}
+.k-demo{border:1px solid var(--k-line);border-radius:14px;overflow:hidden;background:var(--k-surface)}
+.k-facts{margin:24px 0 0}
+.k-facts div{padding:12px 0;border-bottom:1px solid var(--k-line)}
+.k-facts dt{font-weight:600}
+.k-facts dd{margin:0;color:var(--k-muted);overflow-wrap:anywhere}
+.k-facts ul{margin:0;padding:0 0 0 20px}
+.k-facts li{margin:2px 0}
+.k-sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.k-code,.k-add{margin:0 0 20px}
+.k-ch{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:8px}
+.k-ch h3{margin:0;font:600 16px/1.4 Figtree,system-ui,sans-serif}
+.k-code pre,.k-add pre{margin:0;max-height:360px;overflow:auto;padding:14px;border:1px solid var(--k-line);border-radius:10px;background:var(--k-surface);color:var(--k-fg);font:13px/1.55 "JetBrains Mono",ui-monospace,monospace;tab-size:2}
+.k-code pre.k-wrap{white-space:pre-wrap;overflow-wrap:anywhere}
+.k-more summary{display:list-item;padding:10px 0;font-weight:600;cursor:pointer}
+.k-more p{margin:0 0 12px;color:var(--k-muted)}
+.k-btn{min-height:36px;padding:0 12px;border:1px solid var(--k-line);border-radius:10px;background:var(--k-surface);color:var(--k-fg);font:500 14px/1.2 Figtree,system-ui,sans-serif;cursor:pointer}
+.k-btn:hover{border-color:var(--k-field)}
+.k-pick{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin:0 0 20px;padding:0;border:0;min-width:0}
+.k-pick[hidden],[data-k-fw][hidden]{display:none}
+.k-pick legend{float:left;margin-right:4px;padding:0;color:var(--k-muted)}
+.k-pick label{position:relative}
+.k-pick input{position:absolute;opacity:0;width:1px;height:1px}
+.k-pick span{display:inline-flex;align-items:center;min-height:36px;padding:0 14px;border:1px solid var(--k-line);border-radius:10px;background:var(--k-surface);font:500 14px/1.2 Figtree,system-ui,sans-serif;cursor:pointer}
+.k-pick input:checked+span{background:var(--k-fg);border-color:var(--k-fg);color:var(--k-bg)}
+.k-pick input:focus-visible+span{outline:2px solid var(--k-accent);outline-offset:2px}
+[data-k-fw]>p{margin:0 0 20px}
+[data-k-fw]>p code{font:14px/1.5 "JetBrains Mono",ui-monospace,monospace;overflow-wrap:anywhere}
+.k-shot{margin:6px 0 4px}
+.k-shot>a{display:block;width:fit-content;max-width:100%}
+.k-shot>a[hidden]{display:none}
+.k-shot img{display:block;max-width:100%;height:auto;border:1px solid var(--k-line);border-radius:8px;box-sizing:border-box}
+.k-shot figcaption{margin-top:10px}
+.k-shot figcaption p{margin:0 0 4px}
+.k-shot .k-small{font-size:14px}
+.k-shot b{font-weight:600;color:var(--k-fg)}
+.k-links{list-style:none;margin:0;padding:0}
+.k-links li{border-bottom:1px solid var(--k-line);padding:4px 0 10px}
+.k-links span{display:block;font-size:14px;color:var(--k-muted)}
+.k-wide .k-links{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,340px),1fr));gap:0 32px}
+.k-keys dl{margin:0}
+.k-keys dl>div{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2fr);gap:0 20px;padding:8px 0;border-bottom:1px solid var(--k-line)}
+.k-keys dd{margin:0;color:var(--k-muted)}
+.k-keys h3{margin:20px 0 4px;font:600 16px/1.4 Figtree,system-ui,sans-serif}
+.k-keys kbd{display:inline-block;padding:0 7px;border:1px solid var(--k-line);border-radius:6px;background:var(--k-surface);font:500 14px/1.6 Figtree,system-ui,sans-serif;white-space:nowrap}
+.k-keys p{margin:12px 0 0;font-size:14px;color:var(--k-muted)}
+.k-foot{margin-top:48px;font-size:14px;color:var(--k-muted)}
+@media (max-width:640px){.k-page h1{font-size:31px}.k-lead{font-size:16px}}
+@media (max-width:430px){.k-keys dl>div{grid-template-columns:minmax(0,1fr)}}
+@media (pointer:coarse){.k-btn,.k-pick span{min-height:44px}}
+@media (forced-colors:active){.k-pick input:checked+span{forced-color-adjust:none;background:Highlight;color:HighlightText}}
+@media (prefers-reduced-motion:reduce){.k-demo *,.k-demo *::before,.k-demo *::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}}
+</style>
+<style>
+:root { --body: "Figtree",system-ui,sans-serif; }
+/* fonts used (all on Google Fonts): Figtree */
+/* the tag styles of your page do not change this demo */
+.s-aimd :where(button, p, b) { all: revert; }
+/* base styles the site gives every demo (scoped to this demo) */
+.s-aimd, .s-aimd *, .s-aimd *::before, .s-aimd *::after { box-sizing: border-box; }
+.s-aimd { position: relative; height: 290px; border-bottom: 1px solid transparent; overflow: hidden auto; overflow-wrap: break-word; font: 15px/1.55 system-ui, sans-serif; color: #1f2430; color-scheme: light; }
+.s-aimd button { font: inherit; cursor: pointer; }
+[hidden] { display: none !important; }
+.s-ai.s-pb .bad { margin: 0 -20px; }
+.s-ai { height: 340px; display: flex; flex-direction: column; padding-bottom: 0; }
+.s-ai>* { flex: none; }
+.s-ai .bad { align-self: stretch; margin: auto -18px 0; min-height: 36px; padding: 0 16px; display: flex; align-items: center; justify-content: space-between; gap: 10px; border-top: 1px solid #e3e6ec; background: #fff; font-size: 12px; color: #5b6475; }
+.s-ai .bad .fail { border: 0; background: none; padding: 4px 0; min-height: 28px; font: 500 12px var(--body); color: #3c4454; text-align: left; text-decoration: underline; text-decoration-color: #a3aab8; text-underline-offset: 3px; }
+.s-ai .bad .fail:hover { text-decoration-color: currentColor; }
+.s-ai .bad span { white-space: nowrap; }
+.s-ai .b { min-height: 30px; padding: 4px 11px; border: 1px solid #b9c0cc; border-radius: 7px; background: #fff; color: #1f2430; font: 500 12.5px/1.3 var(--body); white-space: nowrap; }
+.s-ai .b:hover { background: #f3f5f8; }
+.s-ai .b.p { background: #1f2430; border-color: #1f2430; color: #fff; }
+.s-ai .b.p:hover { background: #343b4b; }
+.s-ai .b:disabled { color: #6b7280; background: #f3f5f8; cursor: default; }
+.s-ai .row { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
+.s-ai p { margin: 0; }
+.s-ai .err { color: #b42318; }
+.s-ai svg { flex: none; }
+.s-ai .vh { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+@media (max-width:360px) {
+  .s-ai { height: 390px; }
+}
+@media (pointer:coarse) {
+  .s-ai .b,.s-ai .bad .fail { min-height: 34px; }
+}
+.s-voice.s-ai { background: #161a22; gap: 10px; --ring: #9db4ff; }
+.s-aimd,.s-aiat,.s-aist,.s-airg,.s-aifb,.s-aipl,.s-aiok,.s-ailm { background: #fff; color: #1f2430; padding: 16px 18px 0; font: 13px/1.5 var(--body); }
+.s-ai .q,.s-ailm .u { justify-self: end; align-self: end; max-width: 88%; background: #eef0f4; border-radius: 12px; padding: 6px 12px; }
+.s-ai .hd { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
+.s-aimd { gap: 12px; }
+.s-aimd .an { flex-grow: 1; }
+.s-aimd .cmp { margin-bottom: 4px; }
+.s-aimd .tx { font-size: 14px; }
+.s-aimd .by { margin-top: 6px; font-size: 12px; color: #5b6475; }
+.s-aimd .by.err { font-size: 13px; color: #b42318; }
+.s-aimd .er { margin-top: 12px; }
+.s-aimd .cmp { display: flex; justify-content: space-between; border: 1px solid #c9ced8; border-radius: 10px; padding: 7px; }
+.s-aimd .pk { position: relative; }
+.s-aimd .cur { display: flex; align-items: center; gap: 6px; border-color: transparent; }
+.s-aimd .mn { position: absolute; left: 0; bottom: calc(100% + 6px); z-index: 2; width: 236px; padding: 4px; border: 1px solid #d6dae1; border-radius: 9px; background: #fff; box-shadow: 0 8px 20px rgba(16,24,40,.14); }
+.s-aimd .mn button { display: grid; width: 100%; padding: 6px 10px; border: 0; border-radius: 6px; background: none; color: #1f2430; font: 13px/1.4 var(--body); text-align: left; }
+.s-aimd .mn button:hover,.s-aimd .mn button:focus { background: #eef1f6; }
+.s-aimd .mn button[aria-checked="true"] { background: #e6e9f0; }
+.s-aimd .mn span { font-size: 12px; color: #4f586a; }
+
+</style>
+<style>
+/* ---------- Break it: the bar under the open demo, in the look of the State menu (src/js/30-break-it.js) ---------- */
+.brk{display:flex;flex-wrap:wrap;gap:6px 16px;align-items:center;padding:10px 20px;border-bottom:1px solid var(--k-line,var(--line,#d5dae2));background:var(--k-surface,var(--surface,#fff));color:var(--k-muted,var(--muted,#596273));font:400 14px/1.5 system-ui,sans-serif;font-family:var(--body,Figtree,system-ui,sans-serif)}
+.brk .state-menu{flex:1 1 420px;padding:0;border:0;background:none}
+.brk-bar,.brk-set{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+.brk-set[hidden],.brk-set [hidden],.brk-in .state-menu,.brk-two:not(.brk-in) .brk-say{display:none}
+.brk button{min-height:36px;padding:0 12px;border:1px solid var(--k-field,var(--field-line,#6f7888));border-radius:8px;background:var(--k-surface,var(--surface,#fff));color:var(--k-fg,var(--fg,#151821));font:inherit;font-weight:500;cursor:pointer}
+.brk button[aria-pressed="true"]{border-color:var(--k-fg,var(--fg,#151821));background:var(--k-fg,var(--fg,#151821));color:var(--k-surface,var(--surface,#fff))}
+.brk .brk-reset{padding:0 4px;border-color:transparent;text-decoration:underline;text-underline-offset:3px}
+.brk .brk-reset[aria-disabled="true"]{color:var(--k-muted,var(--muted,#596273));text-decoration:none;cursor:default}
+.brk button:focus-visible{outline:2px solid var(--k-accent,var(--accent,#3557e0));outline-offset:2px}
+.brk-say{flex:1 1 300px;min-width:0;margin:0;font:inherit;overflow-wrap:anywhere}
+.brk-in .brk-bar{flex:1 1 100%}
+.brk-in .brk-say{min-height:42px;color:var(--k-fg,var(--fg,#151821))}
+.brk-away{display:none!important}
+.brk-box{position:relative;border-bottom:1px solid var(--k-line,var(--line,#d5dae2))}
+.brk-frame{position:absolute;top:0;left:0;display:block;width:100%;height:290px;margin:0 auto;border:0;visibility:hidden;background:#fff;color-scheme:light}
+.brk-frame.brk-on{position:static;visibility:visible}
+.brk-frame.brk-off{pointer-events:none}
+@media (pointer:coarse){.brk button{min-height:44px}}
+@media (forced-colors:active){.brk button[aria-pressed="true"]{forced-color-adjust:none;background:Highlight;color:HighlightText}}
+/* ---------- The focus ring of a demo that scrolls can be seen: inside the frame, or around a row in it (src/js/31-scroll-keys.js) ---------- */
+[data-roll]:focus-visible{outline:2px solid var(--ring,#3557e0);outline-offset:2px}
+.stage[data-roll]:focus-visible{outline-offset:-3px}
+</style>
+</head>
+<body>
+<div class="k-page">
+<header class="k-top"><a class="k-brand" href="/">kindofui</a><nav aria-label="Site"><a href="/patterns/">All patterns</a><a href="/guides/">Guides</a><a href="https://github.com/xeyynon/kindofUI">GitHub</a></nav></header>
+<main>
+<p class="k-sec">AI patterns</p>
+<h1>Model picker</h1>
+<p class="k-lead">A small menu lets people choose how the AI works: fast, careful, or on this device. Each choice says in plain words what it is good at. The answer names the model that wrote it. If a model is busy, the question stays and people choose what happens next.</p>
+<div class="k-demo" role="group" aria-label="Live demo: Model picker">
+<!-- The line with "Make it fail" and "Scripted demo" is only for this demo. Leave it out of the product, and keep the way back that it shows. -->
+<div class="stage s-aimd s-ai">
+    <div class="q">Is the total in this quote right?</div>
+    <div class="an"><p class="tx">No. The total should be ₹48,300, not ₹47,300.</p><p class="by" role="status">Answered by Fast</p><div class="row er" hidden=""><button type="button" class="b p use">Send with Fast</button><button type="button" class="b again">Try Careful again</button></div></div>
+    <div class="cmp"><div class="pk"><button type="button" class="b cur" aria-haspopup="menu" aria-expanded="false" aria-label="Model: Fast"><span>Fast</span><svg viewBox="0 0 16 16" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m4 6 4 4 4-4"></path></svg></button>
+      <div class="mn" role="menu" aria-label="Model" hidden=""><button type="button" role="menuitemradio" aria-checked="true" tabindex="-1"><b>Fast</b><span>Short answers in a few seconds</span></button><button type="button" role="menuitemradio" aria-checked="false" tabindex="-1"><b>Careful</b><span>Slower. Shows how it got the sum</span></button><button type="button" role="menuitemradio" aria-checked="false" tabindex="-1"><b>On this device</b><span>Works offline. Less detail</span></button></div></div>
+      <button type="button" class="b p ask">Ask again</button></div>
+    <div class="bad"><button type="button" class="fail">Make it fail: the model is busy</button><span>Scripted demo</span></div>
+  </div>
+
+</div>
+<dl class="k-facts">
+<div><dt>Also called</dt><dd>model selector, model switcher.</dd></div>
+<div><dt>Good for</dt><dd>Tools where speed, detail or privacy change the best choice.</dd></div>
+<div><dt>Watch out</dt><dd>Model names with no plain words, and a switch to another model that nobody sees.</dd></div>
+<div><dt>Use something else when</dt><dd><ul><li>People choose once and keep it for months: <a href="/patterns/settings">Settings page</a></li><li>People only want a shorter or a warmer text: <a href="/patterns/regenerate">Regenerate and refine</a></li></ul></dd></div>
+<div><dt>Make it work for everyone</dt><dd><ul><li>Put the current model in the name of the button, such as &quot;Model: Fast&quot;. WCAG 2.2, Name, Role, Value (4.1.2). The demo does this.</li></ul></dd></div>
+<div><dt>Seen in</dt><dd>GitHub Copilot Chat.</dd></div>
+<div><dt>Source</dt><dd>Platform guide, <a href="https://developer.apple.com/design/human-interface-guidelines/generative-ai">Apple, Generative AI</a>: “On-device models keep people’s information on their device, respond quickly, and work offline.” It backs this use: “Tools where speed, detail or privacy change the best choice”. Apple writes this for the team that picks a model. It does not cover a menu for people. Quote found on 24 Dec 2026.</dd></div>
+<div><dt>Browser support</dt><dd>Works in all major browsers (Baseline Widely available). Browsers support every web feature that the site found in this code.</dd></div>
+</dl>
+<section class="k-keys" aria-labelledby="k-keys">
+<h2 class="k-h" id="k-keys">Keys, tested</h2>
+<dl>
+<div><dt><kbd>Enter</kbd> or <kbd>Space</kbd> or <kbd>Down Arrow</kbd> on the button</dt><dd>Opens the menu. The focus goes to the item that is chosen now. (our rule)</dd></div>
+<div><dt><kbd>Down Arrow</kbd></dt><dd>Goes to the next item.</dd></div>
+<div><dt><kbd>Up Arrow</kbd></dt><dd>Goes to the item before it.</dd></div>
+<div><dt><kbd>Down Arrow</kbd> on the last item</dt><dd>Goes to the first item. (W3C: optional)</dd></div>
+<div><dt><kbd>Home</kbd></dt><dd>Goes to the first item. (W3C: optional)</dd></div>
+<div><dt><kbd>End</kbd></dt><dd>Goes to the last item. (W3C: optional)</dd></div>
+<div><dt><kbd>Enter</kbd> on an item</dt><dd>Chooses the item and closes the menu.</dd></div>
+<div><dt><kbd>Escape</kbd></dt><dd>Closes the menu. The focus goes back to the button.</dd></div>
+<div><dt><kbd>Tab</kbd></dt><dd>Leaves the menu and closes it.</dd></div>
+</dl>
+<p>Real key presses in Chromium 158 on Windows, 25 December 2026. Not tested: other browsers and screen readers. W3C guide: <a href="https://www.w3.org/WAI/ARIA/apg/patterns/menu-button/">Menu button</a>.</p>
+</section>
+<h2 class="k-h">Prompt for an AI assistant</h2>
+<div class="k-code"><div class="k-ch"><h3>Prompt</h3><button type="button" class="k-btn" data-k-copy aria-label="Copy Prompt">Copy</button></div><pre tabindex="0" role="region" aria-label="Prompt" class="k-wrap"><code>Build this AI interface pattern for my app: Model picker.
+
+What it is: A small menu lets people choose how the AI works: fast, careful, or on this device. Each choice says in plain words what it is good at. The answer names the model that wrote it. If a model is busy, the question stays and people choose what happens next.
+Also called: model selector, model switcher
+Good for: Tools where speed, detail or privacy change the best choice.
+Watch out: Model names with no plain words, and a switch to another model that nobody sees.
+Use something else when:
+- People choose once and keep it for months: Settings page
+- People only want a shorter or a warmer text: Regenerate and refine
+Make it work for everyone:
+- Put the current model in the name of the button, such as &quot;Model: Fast&quot;. WCAG 2.2, Name, Role, Value (4.1.2). The demo does this.
+Seen in: GitHub Copilot Chat.
+Source: Platform guide, Apple, &quot;Generative AI&quot;: &quot;On-device models keep people’s information on their device, respond quickly, and work offline.&quot; It backs this use: &quot;Tools where speed, detail or privacy change the best choice&quot;. Apple writes this for the team that picks a model. It does not cover a menu for people. https://developer.apple.com/design/human-interface-guidelines/generative-ai (quote found on 24 Dec 2026)
+Browser support: Works in all major browsers (Baseline Widely available). Browsers support every web feature that the site found in this code.
+
+Requirements:
+1. Match my existing stack, components and design tokens. If I have none, use semantic HTML, CSS and a little vanilla JavaScript.
+2. Every control must work with the keyboard and show a visible focus ring.
+3. Keep text contrast at WCAG AA or better (4.5:1 for body text, 3:1 for large text and icons).
+4. Respect prefers-reduced-motion. Keep any motion calm and short.
+5. Make it work from 320px wide to large desktops, with no sideways scroll.
+6. Use realistic content instead of lorem ipsum. Do not add features that I did not ask for.
+7. Target browsers: use web features that are Baseline Widely available. If you use newer ones (see Browser support), add a fallback.
+
+Use the kindofui reference code below for the look and behaviour. Adapt it to my project. Do not paste it as is.
+
+Must do with the keyboard:
+- Enter or Space or Down Arrow on the button: Opens the menu. The focus goes to the item that is chosen now. (our rule)
+- Down Arrow: Goes to the next item.
+- Up Arrow: Goes to the item before it.
+- Down Arrow on the last item: Goes to the first item. (W3C: optional)
+- Home: Goes to the first item. (W3C: optional)
+- End: Goes to the last item. (W3C: optional)
+- Enter on an item: Chooses the item and closes the menu.
+- Escape: Closes the menu. The focus goes back to the button.
+- Tab: Leaves the menu and closes it.
+Real key presses in Chromium 158 on Windows, 25 December 2026. Not tested: other browsers and screen readers.
+
+Important: The line with &quot;Make it fail&quot; and &quot;Scripted demo&quot; is only for this demo. Leave it out of the product, and keep the way back that it shows.</code></pre></div>
+<h2 class="k-h">Code</h2>
+<fieldset class="k-pick" id="k-pick" hidden><legend>Code for</legend><label><input type="radio" name="k-fw" value="HTML" checked><span>HTML</span></label><label><input type="radio" name="k-fw" value="React"><span>React</span></label><label><input type="radio" name="k-fw" value="Vue"><span>Vue</span></label></fieldset>
+<div data-k-fw="HTML">
+<div class="k-code"><div class="k-ch"><h3>HTML</h3><button type="button" class="k-btn" data-k-copy aria-label="Copy HTML">Copy</button></div><pre tabindex="0" role="region" aria-label="HTML"><code>&lt;!-- The line with &quot;Make it fail&quot; and &quot;Scripted demo&quot; is only for this demo. Leave it out of the product, and keep the way back that it shows. --&gt;
+&lt;div class=&quot;stage s-aimd s-ai&quot;&gt;
+    &lt;div class=&quot;q&quot;&gt;Is the total in this quote right?&lt;/div&gt;
+    &lt;div class=&quot;an&quot;&gt;&lt;p class=&quot;tx&quot;&gt;No. The total should be ₹48,300, not ₹47,300.&lt;/p&gt;&lt;p class=&quot;by&quot; role=&quot;status&quot;&gt;Answered by Fast&lt;/p&gt;&lt;div class=&quot;row er&quot; hidden=&quot;&quot;&gt;&lt;button type=&quot;button&quot; class=&quot;b p use&quot;&gt;Send with Fast&lt;/button&gt;&lt;button type=&quot;button&quot; class=&quot;b again&quot;&gt;Try Careful again&lt;/button&gt;&lt;/div&gt;&lt;/div&gt;
+    &lt;div class=&quot;cmp&quot;&gt;&lt;div class=&quot;pk&quot;&gt;&lt;button type=&quot;button&quot; class=&quot;b cur&quot; aria-haspopup=&quot;menu&quot; aria-expanded=&quot;false&quot; aria-label=&quot;Model: Fast&quot;&gt;&lt;span&gt;Fast&lt;/span&gt;&lt;svg viewBox=&quot;0 0 16 16&quot; width=&quot;14&quot; height=&quot;14&quot; fill=&quot;none&quot; stroke=&quot;currentColor&quot; stroke-width=&quot;1.6&quot; stroke-linecap=&quot;round&quot; stroke-linejoin=&quot;round&quot; aria-hidden=&quot;true&quot;&gt;&lt;path d=&quot;m4 6 4 4 4-4&quot;&gt;&lt;/path&gt;&lt;/svg&gt;&lt;/button&gt;
+      &lt;div class=&quot;mn&quot; role=&quot;menu&quot; aria-label=&quot;Model&quot; hidden=&quot;&quot;&gt;&lt;button type=&quot;button&quot; role=&quot;menuitemradio&quot; aria-checked=&quot;true&quot; tabindex=&quot;-1&quot;&gt;&lt;b&gt;Fast&lt;/b&gt;&lt;span&gt;Short answers in a few seconds&lt;/span&gt;&lt;/button&gt;&lt;button type=&quot;button&quot; role=&quot;menuitemradio&quot; aria-checked=&quot;false&quot; tabindex=&quot;-1&quot;&gt;&lt;b&gt;Careful&lt;/b&gt;&lt;span&gt;Slower. Shows how it got the sum&lt;/span&gt;&lt;/button&gt;&lt;button type=&quot;button&quot; role=&quot;menuitemradio&quot; aria-checked=&quot;false&quot; tabindex=&quot;-1&quot;&gt;&lt;b&gt;On this device&lt;/b&gt;&lt;span&gt;Works offline. Less detail&lt;/span&gt;&lt;/button&gt;&lt;/div&gt;&lt;/div&gt;
+      &lt;button type=&quot;button&quot; class=&quot;b p ask&quot;&gt;Ask again&lt;/button&gt;&lt;/div&gt;
+    &lt;div class=&quot;bad&quot;&gt;&lt;button type=&quot;button&quot; class=&quot;fail&quot;&gt;Make it fail: the model is busy&lt;/button&gt;&lt;span&gt;Scripted demo&lt;/span&gt;&lt;/div&gt;
+  &lt;/div&gt;</code></pre></div>
+<div class="k-code"><div class="k-ch"><h3>CSS</h3><button type="button" class="k-btn" data-k-copy aria-label="Copy CSS">Copy</button></div><pre tabindex="0" role="region" aria-label="CSS"><code>:root { --body: &quot;Figtree&quot;,system-ui,sans-serif; }
+/* fonts used (all on Google Fonts): Figtree */
+/* the tag styles of your page do not change this demo */
+.s-aimd :where(button, p, b) { all: revert; }
+/* base styles the site gives every demo (scoped to this demo) */
+.s-aimd, .s-aimd *, .s-aimd *::before, .s-aimd *::after { box-sizing: border-box; }
+.s-aimd { position: relative; height: 290px; border-bottom: 1px solid transparent; overflow: hidden auto; overflow-wrap: break-word; font: 15px/1.55 system-ui, sans-serif; color: #1f2430; color-scheme: light; }
+.s-aimd button { font: inherit; cursor: pointer; }
+[hidden] { display: none !important; }
+.s-ai.s-pb .bad { margin: 0 -20px; }
+.s-ai { height: 340px; display: flex; flex-direction: column; padding-bottom: 0; }
+.s-ai&gt;* { flex: none; }
+.s-ai .bad { align-self: stretch; margin: auto -18px 0; min-height: 36px; padding: 0 16px; display: flex; align-items: center; justify-content: space-between; gap: 10px; border-top: 1px solid #e3e6ec; background: #fff; font-size: 12px; color: #5b6475; }
+.s-ai .bad .fail { border: 0; background: none; padding: 4px 0; min-height: 28px; font: 500 12px var(--body); color: #3c4454; text-align: left; text-decoration: underline; text-decoration-color: #a3aab8; text-underline-offset: 3px; }
+.s-ai .bad .fail:hover { text-decoration-color: currentColor; }
+.s-ai .bad span { white-space: nowrap; }
+.s-ai .b { min-height: 30px; padding: 4px 11px; border: 1px solid #b9c0cc; border-radius: 7px; background: #fff; color: #1f2430; font: 500 12.5px/1.3 var(--body); white-space: nowrap; }
+.s-ai .b:hover { background: #f3f5f8; }
+.s-ai .b.p { background: #1f2430; border-color: #1f2430; color: #fff; }
+.s-ai .b.p:hover { background: #343b4b; }
+.s-ai .b:disabled { color: #6b7280; background: #f3f5f8; cursor: default; }
+.s-ai .row { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
+.s-ai p { margin: 0; }
+.s-ai .err { color: #b42318; }
+.s-ai svg { flex: none; }
+.s-ai .vh { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+@media (max-width:360px) {
+  .s-ai { height: 390px; }
+}
+@media (pointer:coarse) {
+  .s-ai .b,.s-ai .bad .fail { min-height: 34px; }
+}
+.s-voice.s-ai { background: #161a22; gap: 10px; --ring: #9db4ff; }
+.s-aimd,.s-aiat,.s-aist,.s-airg,.s-aifb,.s-aipl,.s-aiok,.s-ailm { background: #fff; color: #1f2430; padding: 16px 18px 0; font: 13px/1.5 var(--body); }
+.s-ai .q,.s-ailm .u { justify-self: end; align-self: end; max-width: 88%; background: #eef0f4; border-radius: 12px; padding: 6px 12px; }
+.s-ai .hd { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
+.s-aimd { gap: 12px; }
+.s-aimd .an { flex-grow: 1; }
+.s-aimd .cmp { margin-bottom: 4px; }
+.s-aimd .tx { font-size: 14px; }
+.s-aimd .by { margin-top: 6px; font-size: 12px; color: #5b6475; }
+.s-aimd .by.err { font-size: 13px; color: #b42318; }
+.s-aimd .er { margin-top: 12px; }
+.s-aimd .cmp { display: flex; justify-content: space-between; border: 1px solid #c9ced8; border-radius: 10px; padding: 7px; }
+.s-aimd .pk { position: relative; }
+.s-aimd .cur { display: flex; align-items: center; gap: 6px; border-color: transparent; }
+.s-aimd .mn { position: absolute; left: 0; bottom: calc(100% + 6px); z-index: 2; width: 236px; padding: 4px; border: 1px solid #d6dae1; border-radius: 9px; background: #fff; box-shadow: 0 8px 20px rgba(16,24,40,.14); }
+.s-aimd .mn button { display: grid; width: 100%; padding: 6px 10px; border: 0; border-radius: 6px; background: none; color: #1f2430; font: 13px/1.4 var(--body); text-align: left; }
+.s-aimd .mn button:hover,.s-aimd .mn button:focus { background: #eef1f6; }
+.s-aimd .mn button[aria-checked=&quot;true&quot;] { background: #e6e9f0; }
+.s-aimd .mn span { font-size: 12px; color: #4f586a; }</code></pre></div>
+<div class="k-code"><div class="k-ch"><h3>JavaScript</h3><button type="button" class="k-btn" data-k-copy aria-label="Copy JavaScript">Copy</button></div><pre tabindex="0" role="region" aria-label="JavaScript"><code>document.querySelectorAll('.s-aimd:not([data-started])').forEach(demo =&gt; {
+  demo.dataset.started = '';
+  const $ = (s, r = demo) =&gt; r.querySelector(s), $$ = (s, r = demo) =&gt; [...r.querySelectorAll(s)];
+
+  // model picker: a menu of three, and a busy model that keeps the question
+  (() =&gt; { const s = demo; const cur = $('.cur', s), mn = $('.mn', s), it = $$('.mn button', s), tx = $('.tx', s), by = $('.by', s), er = $('.er', s), ask = $('.ask', s); let m = 0;
+    const N = ['Fast', 'Careful', 'On this device'], A = ['No. The total should be ₹48,300, not ₹47,300.', 'No. Line 3 is 6 × ₹1,850. That is ₹11,100, but the quote says ₹10,100. The total should be ₹48,300.', 'No. The total is ₹1,000 too low.'];
+    const open = (v, back) =&gt; { mn.hidden = !v; cur.setAttribute('aria-expanded', v); if (v) it[m].focus({ preventScroll: true }); else if (back) cur.focus({ preventScroll: true }); };
+    const pick = k =&gt; { m = k; $('span', cur).textContent = N[k]; cur.setAttribute('aria-label', 'Model: ' + N[k]); it.forEach((b, i) =&gt; b.setAttribute('aria-checked', i === k)); };
+    const answer = (k, t) =&gt; { er.hidden = true; tx.hidden = false; tx.textContent = A[k]; by.textContent = t || 'Answered by ' + N[k]; by.classList.remove('err'); };
+    cur.addEventListener('click', () =&gt; open(mn.hidden));
+    cur.addEventListener('keydown', e =&gt; { if (e.key === 'ArrowDown' || e.key === 'ArrowUp') { e.preventDefault(); open(true); } });
+    it.forEach((b, i) =&gt; b.addEventListener('click', () =&gt; { pick(i); open(false, true); }));
+    mn.addEventListener('keydown', e =&gt; { const i = it.indexOf(document.activeElement), n = { ArrowDown: (i + 1) % it.length, ArrowUp: (i + it.length - 1) % it.length, Home: 0, End: it.length - 1 }[e.key];
+      if (n !== undefined) { e.preventDefault(); it[n].focus(); } else if (e.key === 'Escape') { e.preventDefault(); e.stopPropagation(); open(false, true); } });
+    s.addEventListener('focusout', e =&gt; { if (!mn.hidden &amp;&amp; e.relatedTarget &amp;&amp; !$('.pk', s).contains(e.relatedTarget)) open(false); });
+    s.addEventListener('click', e =&gt; { if (!e.target.closest('.pk')) open(false); });
+    ask.addEventListener('click', () =&gt; answer(m));
+    $('.fail', s).addEventListener('click', () =&gt; { pick(1); tx.hidden = true; er.hidden = false; by.textContent = 'Careful is busy now. Your question was not sent.'; by.classList.add('err'); });
+    $('.use', s).addEventListener('click', () =&gt; { answer(0, 'Answered by Fast, this time only'); ask.focus({ preventScroll: true }); });
+    $('.again', s).addEventListener('click', () =&gt; { answer(1); ask.focus({ preventScroll: true }); });
+  })();
+});</code></pre></div>
+</div>
+<div data-k-fw="React" hidden>
+<div class="k-code"><div class="k-ch"><h3>Install</h3><button type="button" class="k-btn" data-k-copy aria-label="Copy Install">Copy</button></div><pre tabindex="0" role="region" aria-label="Install" class="k-wrap"><code>npx shadcn add https://kindofui.vercel.app/r/react-modelpicker.json</code></pre></div>
+<p>Run the command in the folder of your project. It adds two files to src/kindofui/react: modelpicker.tsx and modelpicker.css.</p>
+<div class="k-code"><div class="k-ch"><h3>Example</h3><button type="button" class="k-btn" data-k-copy aria-label="Copy Example">Copy</button></div><pre tabindex="0" role="region" aria-label="Example"><code>import { useRef, useState } from 'react';
+import { ModelAnswer, ModelPicker } from './kindofui/react/modelpicker';
+
+const models = [
+  { value: 'fast', label: 'Fast', note: 'Short answers in a few seconds' },
+  { value: 'careful', label: 'Careful', note: 'Slower. Shows how it got the sum' },
+  { value: 'device', label: 'On this device', note: 'Works offline. Less detail' }
+] as const;
+type Id = (typeof models)[number]['value'];
+
+// Your server writes the answers. These are fixed texts.
+const answers: Record&lt;Id, string&gt; = {
+  fast: 'No. The total should be ₹48,300, not ₹47,300.',
+  careful: 'No. Line 3 is 6 × ₹1,850. That is ₹11,100, but the quote says ₹10,100. The total should be ₹48,300.',
+  device: 'No. The total is ₹1,000 too low.'
+};
+
+export default function App() {
+  const [model, setModel] = useState&lt;Id&gt;('fast');
+  const [answer, setAnswer] = useState&lt;{ by: Id; busy?: boolean }&gt;({ by: 'fast' });
+  const ask = useRef&lt;HTMLButtonElement&gt;(null);
+  const name = models.find(m =&gt; m.value === answer.by)?.label;
+  const next = (by: Id) =&gt; { setAnswer({ by }); ask.current?.focus(); };
+
+  return (
+    &lt;&gt;
+      &lt;p&gt;Is the total in this quote right?&lt;/p&gt;
+      {answer.busy
+        ? &lt;ModelAnswer failed by={`${name} is busy now. Your question was not sent.`} actions={&lt;&gt;
+            &lt;button type=&quot;button&quot; className=&quot;b p&quot; onClick={() =&gt; next('fast')}&gt;Send with Fast&lt;/button&gt;
+            &lt;button type=&quot;button&quot; className=&quot;b&quot; onClick={() =&gt; next(answer.by)}&gt;Try {name} again&lt;/button&gt;
+          &lt;/&gt;} /&gt;
+        : &lt;ModelAnswer by={`Answered by ${name}`}&gt;{answers[answer.by]}&lt;/ModelAnswer&gt;}
+      &lt;div style={{ display: 'flex', justifyContent: 'space-between', marginTop: 24 }}&gt;
+        &lt;ModelPicker label=&quot;Model&quot; side=&quot;bottom&quot; models={models} value={model} onValueChange={setModel} /&gt;
+        &lt;button ref={ask} type=&quot;button&quot; onClick={() =&gt; setAnswer({ by: model })}&gt;Ask again&lt;/button&gt;
+      &lt;/div&gt;
+    &lt;/&gt;
+  );
+}</code></pre></div>
+<div class="k-code"><div class="k-ch"><h3>modelpicker.tsx</h3><button type="button" class="k-btn" data-k-copy aria-label="Copy modelpicker.tsx">Copy</button></div><pre tabindex="0" role="region" aria-label="modelpicker.tsx"><code>// Model picker, from kindofui: https://kindofui.vercel.app/patterns/modelpicker
+// SPDX-License-Identifier: MIT-0
+'use client';
+import { useEffect, useId, useRef, useState } from 'react';
+import type { ComponentProps, KeyboardEvent, ReactNode } from 'react';
+import './modelpicker.css';
+
+export type Model&lt;V extends string = string&gt; = {
+  value: V;
+  label: string;
+  /** What it is good at, in plain words. */
+  note?: ReactNode;
+};
+
+export type ModelPickerProps&lt;V extends string&gt; = Omit&lt;ComponentProps&lt;'div'&gt;, 'children' | 'defaultValue'&gt; &amp; {
+  /** The name of the menu, for a screen reader. */
+  label: string;
+  models: readonly Model&lt;V&gt;[];
+  /** The chosen model. Leave it out, and the component keeps it itself. */
+  value?: V;
+  defaultValue?: V;
+  onValueChange?: (value: V) =&gt; void;
+  /** The side on which the menu opens. */
+  side?: 'top' | 'bottom';
+};
+
+export function ModelPicker&lt;V extends string&gt;({ label, models, value, defaultValue, onValueChange, side = 'top', className = '', ...rest }: ModelPickerProps&lt;V&gt;) {
+  const menuId = useId();
+  const [own, setOwn] = useState(defaultValue ?? models[0]?.value);
+  const [open, setOpen] = useState(false);
+  const now = value ?? own;
+  const box = useRef&lt;HTMLDivElement&gt;(null);
+  const button = useRef&lt;HTMLButtonElement&gt;(null);
+  const items = () =&gt; [...(box.current?.querySelectorAll&lt;HTMLElement&gt;('[role=menuitemradio]') ?? [])];
+
+  // The focus goes to the chosen model when the menu opens.
+  useEffect(() =&gt; {
+    if (!open) return;
+    (box.current?.querySelector&lt;HTMLElement&gt;('[role=menuitemradio][aria-checked=true]') ?? items()[0])?.focus({ preventScroll: true });
+    const away = (e: PointerEvent) =&gt; { if (e.target instanceof Node &amp;&amp; !box.current?.contains(e.target)) setOpen(false); };
+    document.addEventListener('pointerdown', away);
+    return () =&gt; document.removeEventListener('pointerdown', away);
+  }, [open]);
+
+  const close = () =&gt; { setOpen(false); button.current?.focus({ preventScroll: true }); };
+
+  const pick = (next: V) =&gt; {
+    close();
+    if (next === now) return;
+    if (value === undefined) setOwn(next);
+    onValueChange?.(next);
+  };
+
+  const onMenuKey = (e: KeyboardEvent) =&gt; {
+    const all = items(), n = all.length, i = all.findIndex(x =&gt; x === document.activeElement);
+    const steps: Record&lt;string, number&gt; = { ArrowDown: (i + 1) % n, ArrowUp: (i + n - 1) % n, Home: 0, End: n - 1 };
+    const next = all[steps[e.key] ?? -1];
+    if (next) { e.preventDefault(); next.focus(); }
+    else if (e.key === 'Escape') { e.preventDefault(); e.stopPropagation(); close(); }
+  };
+
+  const name = models.find(m =&gt; m.value === now)?.label ?? '';
+
+  return (
+    &lt;div {...rest} ref={box} className={`kui-modelpicker pk ${className}`.trim()}
+      onBlur={e =&gt; { if (e.relatedTarget &amp;&amp; !e.currentTarget.contains(e.relatedTarget)) setOpen(false); }}&gt;
+      &lt;button ref={button} type=&quot;button&quot; className=&quot;b cur&quot; aria-haspopup=&quot;menu&quot; aria-expanded={open} aria-controls={open ? menuId : undefined} aria-label={`${label}: ${name}`}
+        onClick={() =&gt; setOpen(!open)} onKeyDown={e =&gt; { if (e.key === 'ArrowDown' || e.key === 'ArrowUp') { e.preventDefault(); setOpen(true); } }}&gt;
+        &lt;span&gt;{name}&lt;/span&gt;
+        &lt;svg viewBox=&quot;0 0 16 16&quot; width=&quot;14&quot; height=&quot;14&quot; fill=&quot;none&quot; stroke=&quot;currentColor&quot; strokeWidth=&quot;1.6&quot; strokeLinecap=&quot;round&quot; strokeLinejoin=&quot;round&quot; aria-hidden=&quot;true&quot;&gt;&lt;path d=&quot;m4 6 4 4 4-4&quot; /&gt;&lt;/svg&gt;
+      &lt;/button&gt;
+      {open &amp;&amp; (
+        &lt;div className={side === 'top' ? 'mn' : 'mn under'} role=&quot;menu&quot; id={menuId} aria-label={label} onKeyDown={onMenuKey}&gt;
+          {models.map(m =&gt; (
+            &lt;button key={m.value} type=&quot;button&quot; role=&quot;menuitemradio&quot; aria-checked={m.value === now} tabIndex={-1} onClick={() =&gt; pick(m.value)}&gt;
+              &lt;b&gt;{m.label}&lt;/b&gt;{m.note &amp;&amp; &lt;span&gt;{m.note}&lt;/span&gt;}
+            &lt;/button&gt;
+          ))}
+        &lt;/div&gt;
+      )}
+    &lt;/div&gt;
+  );
+}
+
+export type ModelAnswerProps = Omit&lt;ComponentProps&lt;'div'&gt;, 'children'&gt; &amp; {
+  /** The answer. Leave it out while there is none. */
+  children?: ReactNode;
+  /** Who wrote the answer, or why there is none. A screen reader reads it. */
+  by: ReactNode;
+  failed?: boolean;
+  /** Buttons for what happens next, for example &quot;Send with Fast&quot;. */
+  actions?: ReactNode;
+};
+
+/** An answer that names the model that wrote it. */
+export function ModelAnswer({ children, by, failed = false, actions, className = '', ...rest }: ModelAnswerProps) {
+  return (
+    &lt;div {...rest} className={`kui-modelpicker ${className}`.trim()}&gt;
+      {children &amp;&amp; &lt;p className=&quot;tx&quot;&gt;{children}&lt;/p&gt;}
+      &lt;p className={failed ? 'by err' : 'by'} role=&quot;status&quot;&gt;{by}&lt;/p&gt;
+      {actions &amp;&amp; &lt;div className=&quot;row er&quot;&gt;{actions}&lt;/div&gt;}
+    &lt;/div&gt;
+  );
+}</code></pre></div>
+<div class="k-code"><div class="k-ch"><h3>modelpicker.css</h3><button type="button" class="k-btn" data-k-copy aria-label="Copy modelpicker.css">Copy</button></div><pre tabindex="0" role="region" aria-label="modelpicker.css"><code>/* Model picker, from kindofui: https://kindofui.vercel.app/patterns/modelpicker
+   SPDX-License-Identifier: MIT-0 */
+.kui-modelpicker { --body: &quot;Figtree&quot;,system-ui,sans-serif; position: relative; overflow-wrap: break-word; color-scheme: light; padding-bottom: 0; color: #1f2430; font: 13px/1.5 var(--body); display: block; }
+/* fonts used (all on Google Fonts): Figtree */
+.kui-modelpicker, .kui-modelpicker *, .kui-modelpicker *::before, .kui-modelpicker *::after { box-sizing: border-box; }
+.kui-modelpicker button { font: inherit; cursor: pointer; }
+.kui-modelpicker [hidden] { display: none !important; }
+.kui-modelpicker&gt;* { flex: none; }
+.kui-modelpicker .b { min-height: 30px; padding: 4px 11px; border: 1px solid #b9c0cc; border-radius: 7px; background: #fff; color: #1f2430; font: 500 12.5px/1.3 var(--body); white-space: nowrap; }
+.kui-modelpicker .b:hover { background: #f3f5f8; }
+.kui-modelpicker .b.p { background: #1f2430; border-color: #1f2430; color: #fff; }
+.kui-modelpicker .b.p:hover { background: #343b4b; }
+.kui-modelpicker .b:disabled { color: #6b7280; background: #f3f5f8; cursor: default; }
+.kui-modelpicker .row { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
+.kui-modelpicker p { margin: 0; }
+.kui-modelpicker .err { color: #b42318; }
+.kui-modelpicker svg { flex: none; }
+@media (pointer:coarse) {
+  .kui-modelpicker .b { min-height: 34px; }
+}
+.kui-modelpicker .tx { font-size: 14px; }
+.kui-modelpicker .by { margin-top: 6px; font-size: 12px; color: #5b6475; }
+.kui-modelpicker .by.err { font-size: 13px; color: #b42318; }
+.kui-modelpicker .er { margin-top: 12px; }
+.kui-modelpicker.pk { position: relative; }
+.kui-modelpicker .cur { display: flex; align-items: center; gap: 6px; border-color: transparent; }
+.kui-modelpicker .mn { position: absolute; left: 0; bottom: calc(100% + 6px); z-index: 2; width: 236px; padding: 4px; border: 1px solid #d6dae1; border-radius: 9px; background: #fff; box-shadow: 0 8px 20px rgba(16,24,40,.14); }
+.kui-modelpicker .mn button { display: grid; width: 100%; padding: 6px 10px; border: 0; border-radius: 6px; background: none; color: #1f2430; font: 13px/1.4 var(--body); text-align: left; }
+.kui-modelpicker .mn button:hover, .kui-modelpicker .mn button:focus { background: #eef1f6; }
+.kui-modelpicker .mn button[aria-checked=&quot;true&quot;] { background: #e6e9f0; }
+.kui-modelpicker .mn span { font-size: 12px; color: #4f586a; }
+.kui-modelpicker .mn.under { bottom: auto; top: calc(100% + 6px); }</code></pre></div>
+<p>This is a React 19 component with TypeScript types. It uses only React and plain CSS. The files are yours, so you can change them.</p>
+</div>
+<div data-k-fw="Vue" hidden>
+<div class="k-code"><div class="k-ch"><h3>Install</h3><button type="button" class="k-btn" data-k-copy aria-label="Copy Install">Copy</button></div><pre tabindex="0" role="region" aria-label="Install" class="k-wrap"><code>npx shadcn add https://kindofui.vercel.app/r/modelpicker.json</code></pre></div>
+<p>Run the command in the folder of your project. It adds one file: <code>src/kindofui/modelpicker.js</code>. <a href="/parts/modelpicker.js" download>Or download the file.</a></p>
+<div class="k-code"><div class="k-ch"><h3>Use in Vue</h3><button type="button" class="k-btn" data-k-copy aria-label="Copy Use in Vue">Copy</button></div><pre tabindex="0" role="region" aria-label="Use in Vue" class="k-wrap"><code>&lt;script setup&gt;
+import './kindofui/modelpicker.js';
+&lt;/script&gt;
+
+&lt;template&gt;
+  &lt;component is=&quot;kui-modelpicker&quot; /&gt;
+&lt;/template&gt;</code></pre></div>
+<p>This is a custom element: one file that makes a new HTML tag. The text and data are fixed until you edit the file. The CSS of your page does not style the parts inside it. A value that a person enters does not go out with your form.</p>
+</div>
+<h2 class="k-h">More in AI patterns</h2>
+<ul class="k-links">
+<li><a href="/patterns/aicontext">Attachments and context</a><span>A list shows every file and message that the AI can use for its answer. A bar shows how much space they take. People can switch off or remove each one.</span></li>
+<li><a href="/patterns/aiaccess">Connect an app to the AI</a><span>Before the AI opens another app, one screen says why it needs the app. It lists each thing that the AI can do there.</span></li>
+<li><a href="/patterns/aimemory">What the assistant remembers</a><span>A list shows each fact that the assistant keeps about a person, and the chat that it comes from. People can edit or delete each fact.</span></li>
+<li><a href="/patterns/airules">Custom instructions</a><span>People write once how the AI must answer, in their own words. The instructions apply to every new answer.</span></li>
+<li><a href="/patterns/streaming">Streaming response</a><span>The answer appears word by word, so people can start to read at once. A Stop button shows while the AI writes.</span></li>
+</ul>
+</main>
+<footer class="k-foot"><a href="/#modelpicker">See this pattern in the full library</a></footer>
+<div id="k-say" role="status" style="position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)"></div>
+</div>
+<script>
+document.querySelectorAll('.s-aimd:not([data-started])').forEach(demo => {
+  demo.dataset.started = '';
+  const $ = (s, r = demo) => r.querySelector(s), $$ = (s, r = demo) => [...r.querySelectorAll(s)];
+
+  // model picker: a menu of three, and a busy model that keeps the question
+  (() => { const s = demo; const cur = $('.cur', s), mn = $('.mn', s), it = $$('.mn button', s), tx = $('.tx', s), by = $('.by', s), er = $('.er', s), ask = $('.ask', s); let m = 0;
+    const N = ['Fast', 'Careful', 'On this device'], A = ['No. The total should be ₹48,300, not ₹47,300.', 'No. Line 3 is 6 × ₹1,850. That is ₹11,100, but the quote says ₹10,100. The total should be ₹48,300.', 'No. The total is ₹1,000 too low.'];
+    const open = (v, back) => { mn.hidden = !v; cur.setAttribute('aria-expanded', v); if (v) it[m].focus({ preventScroll: true }); else if (back) cur.focus({ preventScroll: true }); };
+    const pick = k => { m = k; $('span', cur).textContent = N[k]; cur.setAttribute('aria-label', 'Model: ' + N[k]); it.forEach((b, i) => b.setAttribute('aria-checked', i === k)); };
+    const answer = (k, t) => { er.hidden = true; tx.hidden = false; tx.textContent = A[k]; by.textContent = t || 'Answered by ' + N[k]; by.classList.remove('err'); };
+    cur.addEventListener('click', () => open(mn.hidden));
+    cur.addEventListener('keydown', e => { if (e.key === 'ArrowDown' || e.key === 'ArrowUp') { e.preventDefault(); open(true); } });
+    it.forEach((b, i) => b.addEventListener('click', () => { pick(i); open(false, true); }));
+    mn.addEventListener('keydown', e => { const i = it.indexOf(document.activeElement), n = { ArrowDown: (i + 1) % it.length, ArrowUp: (i + it.length - 1) % it.length, Home: 0, End: it.length - 1 }[e.key];
+      if (n !== undefined) { e.preventDefault(); it[n].focus(); } else if (e.key === 'Escape') { e.preventDefault(); e.stopPropagation(); open(false, true); } });
+    s.addEventListener('focusout', e => { if (!mn.hidden && e.relatedTarget && !$('.pk', s).contains(e.relatedTarget)) open(false); });
+    s.addEventListener('click', e => { if (!e.target.closest('.pk')) open(false); });
+    ask.addEventListener('click', () => answer(m));
+    $('.fail', s).addEventListener('click', () => { pick(1); tx.hidden = true; er.hidden = false; by.textContent = 'Careful is busy now. Your question was not sent.'; by.classList.add('err'); });
+    $('.use', s).addEventListener('click', () => { answer(0, 'Answered by Fast, this time only'); ask.focus({ preventScroll: true }); });
+    $('.again', s).addEventListener('click', () => { answer(1); ask.focus({ preventScroll: true }); });
+  })();
+});
+</script>
+<script>
+(() => {
+/* ---------- Break it, the button: only the open card and the pattern page have it. The first press loads the tool (src/break/break-it.js) ---------- */
+/* stands under the demo, in one bar with the State menu. code() gives the html, css and js that visitors copy. Returns a switch: true puts the bar in, false takes it out */
+function breakBar(stage, id, code) {
+  if (/^(kinetic|genz)$/.test(id)) return () => {};   /* a moving band of words and a collage: nothing to press, and their words run over the edges on purpose */
+  const root = document.createElement('div'); root.className = 'brk'; root.innerHTML = '<div class="brk-bar"><button type="button" class="brk-open" aria-expanded="false">Break it</button></div><p class="brk-say" role="status">Put this demo under stress. The result is measured here, in your browser.</p>';
+  const open = root.querySelector('button'), line = root.querySelector('p'); let tool = null, menu = null;
+  const load = () => window.kuiBreakIt ? 0 : new Promise((ok, no) => { const s = document.createElement('script'); s.src = '/patterns/break-it.js'; s.onload = ok; s.onerror = () => { s.remove(); no(); }; document.head.append(s); });
+  open.addEventListener('click', async () => { if (!tool) { try { await load(); } catch (_) { root.classList.remove('brk-two'); line.textContent = 'This tool did not load. Check the network, then press the button again.'; return; } root.classList.toggle('brk-two', !!menu); tool = tool || window.kuiBreakIt(stage, id, code, root); } tool(open.ariaExpanded !== 'true'); });
+  return on => { if (!on) { if (tool) tool(false); if (menu) stage.after(menu); root.remove(); return; }
+    menu = stage.parentNode.querySelector('.state-menu'); stage.after(root); if (!menu) return; root.prepend(menu); root.classList.add('brk-two');
+    /* "Long text" is in this bar, where it works together with the other stresses. The State menu keeps it in the code and in the prompt */
+    const o = [...menu.querySelectorAll('option')].find(x => x.textContent === 'Long text'); if (o) o.remove(); };
+}
+const st = document.querySelector('.k-demo .stage'), c = n => { const p = document.querySelector('[data-k-fw="HTML"] pre[aria-label="' + n + '"]'); return p ? p.textContent : ''; };
+breakBar(st, 'modelpicker', () => ({ html: c('HTML'), css: c('CSS'), js: c('JavaScript') }))(true);
+/* ---------- A demo that scrolls and holds nothing to focus: its frame takes the focus, so the arrow keys scroll it in every browser ---------- */
+/* Also on the pattern pages. Only while it scrolls. Copied code does not have it. A card is measured when it comes near the screen, not when the page loads */
+function rollKeys(stages) {
+  const FOC = 'a[href],button,input,select,textarea,summary,[tabindex],[contenteditable=true]', mine = new WeakMap();
+  const rolls = e => { const h = e.scrollHeight > e.clientHeight + 1, w = e.scrollWidth > e.clientWidth + 1; if ((!h && !w) || !e.clientWidth) return false; const c = e.ownerDocument.defaultView.getComputedStyle(e); return (h && /auto|scroll/.test(c.overflowY)) || (w && /auto|scroll/.test(c.overflowX)); };
+  const holds = e => [...e.querySelectorAll(FOC)].some(x => !mine.has(x) && x.tabIndex >= 0 && !x.disabled && x.checkVisibility({ visibilityProperty: true }));
+  function check(st) {
+    /* the keys of a list box or a menu come from its own control */
+    const all = [st, ...st.querySelectorAll('*')], on = all.filter(e => rolls(e) && (mine.has(e) || !e.matches('[tabindex="0"],input,select,textarea,[role=listbox],[role=menu]')) && !e.closest('[aria-hidden=true],[inert]') && !holds(e));
+    for (const e of all) {
+      if (on.includes(e)) { const add = mine.get(e) || {}; mine.set(e, add);
+        if (!e.hasAttribute('role') && /^(DIV|SPAN|PRE|FIGURE)$/.test(e.tagName)) add.role = 'group';
+        if (!e.hasAttribute('aria-label') && !e.hasAttribute('aria-labelledby')) add['aria-label'] = e === st ? 'Demo, scrolls' : 'Part of the demo, scrolls';
+        Object.assign(add, { tabindex: '0', 'data-roll': '' }); for (const k in add) if (e.getAttribute(k) !== add[k]) e.setAttribute(k, add[k]);
+      } else if (mine.has(e) && e !== e.ownerDocument.activeElement) { for (const k in mine.get(e)) e.removeAttribute(k); mine.delete(e); }
+    }
+  }
+  const wait = new Set(), soon = st => { if (!st || wait.has(st)) return; wait.add(st); setTimeout(() => { wait.delete(st); check(st); }, 300); };
+  const size = new ResizeObserver(es => es.forEach(x => soon(x.target)));
+  const words = new MutationObserver(ms => ms.forEach(m => soon((m.target.closest ? m.target : m.target.parentElement).closest('.stage'))));
+  const near = new IntersectionObserver(es => es.forEach(x => { if (!x.isIntersecting) return; near.unobserve(x.target); check(x.target); size.observe(x.target); words.observe(x.target, { childList: true, subtree: true, attributes: true, attributeFilter: ['hidden', 'data-state'] }); }), { rootMargin: '200px 0px' });
+  stages.forEach(st => near.observe(st));
+  return check;
+}
+window.kuiRolls = rollKeys([st]);
+})();
+</script>
+<script>
+(() => {
+  const say = document.getElementById('k-say');
+  document.querySelectorAll('[data-k-copy]').forEach(b => b.addEventListener('click', async () => {
+    const pre = b.closest('.k-code,.k-add').querySelector('pre'); let ok = true;
+    try { await navigator.clipboard.writeText(pre.textContent); } catch (_) { ok = false; const r = document.createRange(); r.selectNodeContents(pre); const s = getSelection(); s.removeAllRanges(); s.addRange(r); }
+    b.textContent = ok ? 'Copied' : 'Press Ctrl+C'; say.textContent = ok ? 'Copied' : 'The text is selected. Press Ctrl+C to copy it.';
+    setTimeout(() => { b.textContent = 'Copy'; say.textContent = ''; }, 2000);
+  }));
+})();
+(() => {
+  const pick = document.getElementById('k-pick'), show = v => document.querySelectorAll('[data-k-fw]').forEach(e => { e.hidden = e.dataset.kFw !== v; });
+  pick.hidden = false; let v = null; try { v = localStorage.getItem('kui-code'); } catch (_) {}
+  const old = [...pick.querySelectorAll('input')].find(i => i.value === v); if (old) old.checked = true;
+  show(pick.querySelector('input:checked').value);
+  pick.addEventListener('change', e => { show(e.target.value); try { localStorage.setItem('kui-code', e.target.value); } catch (_) {} });
+})();
+</script>
+</body>
+</html>

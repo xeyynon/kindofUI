@@ -1,0 +1,385 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script>try{var kt=localStorage.getItem("kui-theme");if(kt==="light"||kt==="dark")document.documentElement.setAttribute("data-theme",kt)}catch(e){}</script>
+<script>window.va=window.va||function(){(window.vaq=window.vaq||[]).push(arguments)};</script>
+<script defer src="/_vercel/insights/script.js"></script>
+<script>addEventListener("load",function(){try{navigator.serviceWorker.register("/sw.js").catch(function(){})}catch(e){}})</script>
+<title>Breadcrumbs or a Back button? When to use each, with live demos | kindofui</title>
+<meta name="description" content="Use breadcrumbs to show where a page is in the site, and a Back button to return to the screen that people just saw.">
+<link rel="canonical" href="https://kindofui.vercel.app/guides/breadcrumbs-or-a-back-button">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="kindofui">
+<meta property="og:title" content="Breadcrumbs or a Back button? When to use each, with live demos | kindofui">
+<meta property="og:description" content="Use breadcrumbs to show where a page is in the site, and a Back button to return to the screen that people just saw.">
+<meta property="og:url" content="https://kindofui.vercel.app/guides/breadcrumbs-or-a-back-button">
+<meta property="og:image" content="https://kindofui.vercel.app/docs/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" type="image/png" href="/patterns/icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&amp;family=Figtree:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@400;600&amp;display=swap">
+<style>
+:root{--k-bg:#eceff3;--k-surface:#fff;--k-fg:#151821;--k-muted:#596273;--k-line:#d5dae2;--k-field:#6f7888;--k-accent:#3557e0}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--k-bg:#0e1015;--k-surface:#171a21;--k-fg:#e7e9ee;--k-muted:#9aa3b2;--k-line:#2a2f3a;--k-field:#68717f;--k-accent:#8aa2ff;color-scheme:dark}}
+:root[data-theme="dark"]{--k-bg:#0e1015;--k-surface:#171a21;--k-fg:#e7e9ee;--k-muted:#9aa3b2;--k-line:#2a2f3a;--k-field:#68717f;--k-accent:#8aa2ff;color-scheme:dark}
+body{margin:0;background:var(--k-bg);color:var(--k-fg);font:400 16px/1.6 Figtree,system-ui,sans-serif}
+.k-page{max-width:760px;margin:0 auto;padding:0 max(16px,env(safe-area-inset-right,0px)) 64px max(16px,env(safe-area-inset-left,0px))}
+.k-page.k-wide{max-width:1240px}
+.k-top{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:4px 20px;min-height:68px;border-bottom:1px solid var(--k-line);margin-bottom:32px}
+.k-brand{font:700 25px/1.2 "Bricolage Grotesque",system-ui,sans-serif;color:var(--k-fg);text-decoration:none}
+.k-top nav{display:flex;gap:20px}
+.k-top a,.k-links a{display:inline-flex;align-items:center;min-height:44px}
+.k-page a{color:var(--k-fg);text-underline-offset:3px}
+.k-top nav a{font-size:14px;font-weight:500;text-decoration:none}
+.k-page a:hover{text-decoration:underline}
+.k-page a:focus-visible,.k-btn:focus-visible,.k-code pre:focus-visible,.k-add pre:focus-visible{outline:2px solid var(--k-accent);outline-offset:2px}
+.k-sec{margin:0 0 4px;font-size:14px;color:var(--k-muted)}
+.k-page h1{margin:0 0 12px;font:700 39px/1.12 "Bricolage Grotesque",system-ui,sans-serif;letter-spacing:-.02em;overflow-wrap:anywhere}
+.k-page h2.k-h{margin:40px 0 12px;font:700 25px/1.15 "Bricolage Grotesque",system-ui,sans-serif;letter-spacing:-.01em}
+.k-lead{margin:0 0 24px;font-size:20px;line-height:1.5}
+.k-demo{border:1px solid var(--k-line);border-radius:14px;overflow:hidden;background:var(--k-surface)}
+.k-facts{margin:24px 0 0}
+.k-facts div{padding:12px 0;border-bottom:1px solid var(--k-line)}
+.k-facts dt{font-weight:600}
+.k-facts dd{margin:0;color:var(--k-muted);overflow-wrap:anywhere}
+.k-facts ul{margin:0;padding:0 0 0 20px}
+.k-facts li{margin:2px 0}
+.k-sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.k-code,.k-add{margin:0 0 20px}
+.k-ch{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:8px}
+.k-ch h3{margin:0;font:600 16px/1.4 Figtree,system-ui,sans-serif}
+.k-code pre,.k-add pre{margin:0;max-height:360px;overflow:auto;padding:14px;border:1px solid var(--k-line);border-radius:10px;background:var(--k-surface);color:var(--k-fg);font:13px/1.55 "JetBrains Mono",ui-monospace,monospace;tab-size:2}
+.k-code pre.k-wrap{white-space:pre-wrap;overflow-wrap:anywhere}
+.k-more summary{display:list-item;padding:10px 0;font-weight:600;cursor:pointer}
+.k-more p{margin:0 0 12px;color:var(--k-muted)}
+.k-btn{min-height:36px;padding:0 12px;border:1px solid var(--k-line);border-radius:10px;background:var(--k-surface);color:var(--k-fg);font:500 14px/1.2 Figtree,system-ui,sans-serif;cursor:pointer}
+.k-btn:hover{border-color:var(--k-field)}
+.k-pick{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin:0 0 20px;padding:0;border:0;min-width:0}
+.k-pick[hidden],[data-k-fw][hidden]{display:none}
+.k-pick legend{float:left;margin-right:4px;padding:0;color:var(--k-muted)}
+.k-pick label{position:relative}
+.k-pick input{position:absolute;opacity:0;width:1px;height:1px}
+.k-pick span{display:inline-flex;align-items:center;min-height:36px;padding:0 14px;border:1px solid var(--k-line);border-radius:10px;background:var(--k-surface);font:500 14px/1.2 Figtree,system-ui,sans-serif;cursor:pointer}
+.k-pick input:checked+span{background:var(--k-fg);border-color:var(--k-fg);color:var(--k-bg)}
+.k-pick input:focus-visible+span{outline:2px solid var(--k-accent);outline-offset:2px}
+[data-k-fw]>p{margin:0 0 20px}
+[data-k-fw]>p code{font:14px/1.5 "JetBrains Mono",ui-monospace,monospace;overflow-wrap:anywhere}
+.k-shot{margin:6px 0 4px}
+.k-shot>a{display:block;width:fit-content;max-width:100%}
+.k-shot>a[hidden]{display:none}
+.k-shot img{display:block;max-width:100%;height:auto;border:1px solid var(--k-line);border-radius:8px;box-sizing:border-box}
+.k-shot figcaption{margin-top:10px}
+.k-shot figcaption p{margin:0 0 4px}
+.k-shot .k-small{font-size:14px}
+.k-shot b{font-weight:600;color:var(--k-fg)}
+.k-links{list-style:none;margin:0;padding:0}
+.k-links li{border-bottom:1px solid var(--k-line);padding:4px 0 10px}
+.k-links span{display:block;font-size:14px;color:var(--k-muted)}
+.k-wide .k-links{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,340px),1fr));gap:0 32px}
+.k-keys dl{margin:0}
+.k-keys dl>div{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2fr);gap:0 20px;padding:8px 0;border-bottom:1px solid var(--k-line)}
+.k-keys dd{margin:0;color:var(--k-muted)}
+.k-keys h3{margin:20px 0 4px;font:600 16px/1.4 Figtree,system-ui,sans-serif}
+.k-keys kbd{display:inline-block;padding:0 7px;border:1px solid var(--k-line);border-radius:6px;background:var(--k-surface);font:500 14px/1.6 Figtree,system-ui,sans-serif;white-space:nowrap}
+.k-keys p{margin:12px 0 0;font-size:14px;color:var(--k-muted)}
+.k-foot{margin-top:48px;font-size:14px;color:var(--k-muted)}
+@media (max-width:640px){.k-page h1{font-size:31px}.k-lead{font-size:16px}}
+@media (max-width:430px){.k-keys dl>div{grid-template-columns:minmax(0,1fr)}}
+@media (pointer:coarse){.k-btn,.k-pick span{min-height:44px}}
+@media (forced-colors:active){.k-pick input:checked+span{forced-color-adjust:none;background:Highlight;color:HighlightText}}
+@media (prefers-reduced-motion:reduce){.k-demo *,.k-demo *::before,.k-demo *::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}}
+</style>
+<style>
+.k-two{display:grid;grid-template-columns:minmax(0,1fr);gap:0 32px}
+.k-two:first-of-type h2.k-h{margin-top:24px}
+.k-to{margin:0}
+.k-to a{display:inline-flex;align-items:center;min-height:44px;font-size:14px}
+.k-page ul.k-when{margin:0;padding:0 0 0 20px}
+.k-when li{margin:4px 0}
+.k-only,.k-cost{margin:0;font-size:14px;color:var(--k-muted)}
+.k-cost{margin-top:12px;font-size:inherit;color:inherit}
+.k-vs{width:100%;border-collapse:collapse;table-layout:fixed;text-align:left}
+.k-vs th,.k-vs td{padding:12px 16px 12px 0;border-bottom:1px solid var(--k-line);vertical-align:top;font-weight:400;overflow-wrap:break-word}
+.k-vs thead th,.k-vs tbody th{font-weight:600}
+.k-vs th:first-child{width:28%}
+.k-src p{margin:0 0 12px;color:var(--k-muted);overflow-wrap:anywhere}
+@media (min-width:900px){.k-two{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:640px){.k-vs{font-size:14px}.k-vs th,.k-vs td{padding-right:10px;hyphens:auto}.k-vs th:first-child{width:27%}}
+</style>
+</head>
+<body>
+<div class="k-page k-wide">
+<header class="k-top"><a class="k-brand" href="/">kindofui</a><nav aria-label="Site"><a href="/patterns/">All patterns</a><a href="/guides/">Guides</a><a href="https://github.com/xeyynon/kindofUI">GitHub</a></nav></header>
+<main>
+<p class="k-sec"><a href="/guides/">Guides</a>, menus and search</p>
+<h1>Breadcrumbs or a Back button?</h1>
+<p class="k-lead">Use breadcrumbs to show where a page is in the site, and a Back button to return to the screen that people just saw.</p>
+<div class="k-two">
+<section aria-labelledby="k-a">
+<h2 class="k-h" id="k-a">Breadcrumbs</h2>
+<div class="k-demo" role="group" aria-label="Live demo: Breadcrumbs"><kui-crumbs></kui-crumbs></div>
+<p class="k-to"><a href="/patterns/crumbs">Code and full advice: Breadcrumbs</a></p>
+<p class="k-only">The pages behind the breadcrumbs are only on this page. The copied code leaves this out.</p>
+</section>
+<section aria-labelledby="k-b">
+<h2 class="k-h" id="k-b">Back button</h2>
+<div class="k-demo" role="group" aria-label="Live demo: Back button closes overlays"><kui-backbutton></kui-backbutton></div>
+<p class="k-to"><a href="/patterns/backbutton">Code and full advice: Back button closes overlays</a></p>
+</section>
+</div>
+<noscript><p>The two demos need JavaScript.</p></noscript>
+<h2 class="k-h" id="k-diff">The differences that decide</h2>
+<table class="k-vs" aria-labelledby="k-diff">
+<thead><tr><th scope="col">Question</th><th scope="col">Breadcrumbs</th><th scope="col">Back button</th></tr></thead>
+<tbody>
+<tr><th scope="row">What it follows</th><td>The levels of the site</td><td>The last steps of this person</td></tr>
+<tr><th scope="row">Where it leads after a search</th><td>To the group of the page</td><td>Back to the search results</td></tr>
+<tr><th scope="row">How far</th><td>Any level above, in one press</td><td>One step</td></tr>
+<tr><th scope="row">The same for all people?</th><td>Yes</td><td>No, it depends on the way they came</td></tr>
+<tr><th scope="row">Both on one page?</th><td>Choose one of the two</td><td>Choose one of the two</td></tr>
+</tbody>
+</table>
+<div class="k-two">
+<section aria-labelledby="k-u0">
+<h2 class="k-h" id="k-u0">Use breadcrumbs when</h2>
+<ul class="k-when">
+<li>The site has three levels or more.</li>
+<li>People arrive in the middle, from a search engine or a link.</li>
+<li>People want the whole group after they saw one item.</li>
+</ul>
+<p class="k-cost"><b>The cost of a Back button here:</b> A Back button cannot show the group to a person who came from a link, because there is no screen before.</p>
+</section>
+<section aria-labelledby="k-u1">
+<h2 class="k-h" id="k-u1">Use a Back button when</h2>
+<ul class="k-when">
+<li>People go through steps, one after the other.</li>
+<li>A photo or a menu covers the page, and Back must close it.</li>
+<li>The app has only two levels.</li>
+</ul>
+<p class="k-cost"><b>The cost of breadcrumbs here:</b> Breadcrumbs lead to the group page, and people lose their search, their filters and their place.</p>
+</section>
+</div>
+<h2 class="k-h">When neither fits</h2>
+<ul class="k-when">
+<li>People go through a form with several parts: <a href="/patterns/stepper">Stepper / wizard</a></li>
+<li>People move inside one long page: <a href="/patterns/toc">Table of contents (scroll spy)</a></li>
+</ul>
+<section class="k-src" aria-labelledby="k-src">
+<h2 class="k-h" id="k-src">Sources</h2>
+<p>The advice on this page is our opinion. Each of these sources names the line that it backs:</p>
+<p>Platform guide, <a href="https://design-system.service.gov.uk/components/breadcrumbs/#:~:text=Do%20not%20use%20the%20breadcrumbs%20component%20on%20websites%20with%20a%20flat%20structure">GOV.UK Design System, Breadcrumbs</a>: “Do not use the breadcrumbs component on websites with a flat structure”. It backs this warning: “Flat sites with one or two levels”. Quote found on 24 Dec 2026.</p>
+<p>Study, <a href="https://baymard.com/blog/back-button-expectations#:~:text=if%20a%20new%20view%20conceptually%20feels%20like%20a%20new%20page%2C%20it%20will%20be%20perceived%20as%20one">Baymard Institute, 4 Design Patterns That Violate “Back” Button UX Expectations</a>: “if a new view conceptually feels like a new page, it will be perceived as one”. It backs: “People expect Back to undo what looks like a new page”. Quote found on 24 Dec 2026.</p>
+<p>Expert advice, <a href="https://www.nngroup.com/articles/breadcrumbs/">Nielsen Norman Group, Breadcrumbs: 11 Design Guidelines for Desktop and Mobile</a>: “Breadcrumbs are not intended to show the history of pages traversed during a session on the site”. It backs: “The levels of the site”. Quote found on 25 Dec 2026.</p>
+<p>Platform guide, <a href="https://learn.microsoft.com/en-us/windows/apps/develop/ui/controls/breadcrumbbar">Microsoft Learn, Breadcrumb bar</a>: “Don't use a breadcrumb bar if you only have 2 possible levels of navigation. Simple back navigation is sufficient.” It backs: “the app has only two levels”. Quote found on 25 Dec 2026.</p>
+<p>Platform guide, <a href="https://design-system.service.gov.uk/components/back-link/">GOV.UK Design System, Back link</a>: “Never use the back link component together with the Breadcrumbs component.” It backs: “Choose one of the two”. Quote found on 25 Dec 2026.</p>
+<p>Where this question comes up: <a href="https://ux.stackexchange.com/questions/112388/mixing-breadcrumbs-with-a-back-button">UX Stack Exchange, Mixing breadcrumbs with a Back button</a>.</p>
+</section>
+<h2 class="k-h">More comparisons</h2>
+<ul class="k-links">
+<li><a href="/guides/breadcrumbs-or-stepper">Breadcrumbs or stepper?</a><span>Use breadcrumbs to show where a page is in the site, and a stepper to show how far people are in a task.</span></li>
+<li><a href="/guides/table-of-contents-or-accordion">Table of contents or accordion?</a><span>Use a table of contents when people read most of a long page, and an accordion when each person needs only one or two parts.</span></li>
+<li><a href="/guides/search-or-filters">Search or filters?</a><span>Use search when people know the name of the thing, and filters when they only know some facts about it.</span></li>
+</ul>
+</main>
+<footer class="k-foot"><a href="/guides/">All guides</a></footer>
+</div>
+<script>
+// Breadcrumbs, from kindofui: https://kindofui.vercel.app/patterns/crumbs
+// SPDX-License-Identifier: MIT-0
+// Use it as <kui-crumbs></kui-crumbs>. To change the text or the look, edit "html" and "css" below, then reload the page.
+{
+const html = `
+<div class="stage s-crumb">
+    <nav aria-label="Breadcrumb"><a href="#crumbs">Home</a>/<a href="#crumbs">Electronics</a>/<a href="#crumbs">Laptops</a>/<span aria-current="page">ThinkPad X1 Carbon</span></nav>
+    <h5 role="none">ThinkPad X1 Carbon</h5>
+    <ul class="lv" aria-label="On this page" hidden></ul>
+    <div class="chev"><span>Account</span><span>Settings</span><span class="on">Privacy</span></div>
+  </div>
+`;
+
+const css = `
+:host { display: block; }
+:host([hidden]) { display: none; }
+:host { --display: "Bricolage Grotesque",system-ui,sans-serif; }
+/* fonts used (all on Google Fonts): Bricolage Grotesque */
+/* the tag styles of your page do not change this demo */
+.s-crumb :where(a, h5, nav) { all: revert; }
+/* base styles the site gives every demo (scoped to this demo) */
+.s-crumb, .s-crumb *, .s-crumb *::before, .s-crumb *::after { box-sizing: border-box; }
+.s-crumb { position: relative; height: 290px; border-bottom: 1px solid transparent; overflow: hidden auto; overflow-wrap: break-word; font: 15px/1.55 system-ui, sans-serif; color: #1f2430; color-scheme: light; }
+.s-crumb button { font: inherit; cursor: pointer; }
+.s-crumb { background: #fff; color: #1f2430; padding: 22px; display: grid; grid-template-columns: minmax(0,1fr); gap: 22px; align-content: safe center; font-size: 13px; }
+.s-crumb nav { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; color: #666; }
+.s-crumb nav a,.s-crumb nav span { min-width: 0; overflow-wrap: anywhere; }
+.s-crumb nav a { color: #3557e0; text-decoration: none; }
+.s-crumb nav a:hover { text-decoration: underline; }
+.s-crumb .chev { display: flex; flex-wrap: wrap; }
+.s-crumb .chev span { background: #e8ecf4; padding: 6px 14px 6px 18px; clip-path: polygon(0 0,calc(100% - 10px) 0,100% 50%,calc(100% - 10px) 100%,0 100%,10px 50%); margin-right: -6px; font-size: 12px; }
+.s-crumb .chev span:first-child { clip-path: polygon(0 0,calc(100% - 10px) 0,100% 50%,calc(100% - 10px) 100%,0 100%); padding-left: 12px; }
+.s-crumb .chev span.on { background: #3557e0; color: #fff; }
+.s-crumb h5 { margin: 0; font: 700 20px var(--display); }
+.s-crumb .lv { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 8px; }
+.s-crumb .lv[hidden] { display: none; }
+.s-crumb .lv button { min-height: 36px; padding: 6px 12px; border: 1px solid #767d8a; border-radius: 6px; background: #fff; color: #1f2430; font-size: 13px; }
+.s-crumb .lv button:hover { background: #f3f4f7; }
+.s-crumb nav span:focus { outline: none; }
+.s-crumb :focus-visible { outline: 2px solid #3557e0; outline-offset: 2px; }
+
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}}
+`;
+
+// The script of the pattern, the same as on its page. Here, "document" is only this copy.
+function start(document) {
+
+(() => {
+  const nav = document.querySelector('.s-crumb nav'), h = document.querySelector('.s-crumb h5'), list = document.querySelector('.s-crumb .lv');
+  const inside = { Home: ['Electronics', 'Kitchen'], Electronics: ['Laptops', 'Headphones'], Laptops: ['ThinkPad X1 Carbon', 'ThinkPad T14'], Kitchen: ['Kettles', 'Pans'] };
+  let way = ['Home', 'Electronics', 'Laptops', 'ThinkPad X1 Carbon'];
+  function draw() {
+    nav.replaceChildren(...way.flatMap((w, i) => { const last = i === way.length - 1, e = document.createElement(last ? 'span' : 'a'); e.textContent = w; if (last) { e.setAttribute('aria-current', 'page'); e.setAttribute('tabindex', '-1'); } else e.setAttribute('href', '#level'); return i ? ['/', e] : [e]; }));
+    const next = inside[way[way.length - 1]] || []; h.textContent = way[way.length - 1]; list.hidden = !next.length;
+    list.replaceChildren(...next.map(n => { const l = document.createElement('li'), b = document.createElement('button'); b.type = 'button'; b.textContent = n; b.addEventListener('click', () => go([...way, n])); l.append(b); return l; }));
+  }
+  const go = w => { way = w; draw(); nav.lastElementChild.focus({ preventScroll: true }); };
+  nav.addEventListener('click', e => { const a = e.target.closest('a'); if (!a) return; e.preventDefault(); go(way.slice(0, [...nav.querySelectorAll('a')].indexOf(a) + 1)); });
+})();
+}
+
+// What the script gets. All of it stops when "signal" stops.
+function own(root, signal) {
+  return [
+    {
+      querySelector: s => root.querySelector(s),
+      createElement: tag => document.createElement(tag)
+    }
+  ];
+}
+
+class KuiCrumbs extends (globalThis.HTMLElement || class {}) {
+  #life = null;
+  connectedCallback() {
+    if (this.#life) return;   // it was only moved
+    const root = this.shadowRoot || this.attachShadow({ mode: 'open' }), { signal } = this.#life = new AbortController();
+    root.innerHTML = '<style>' + css + '</style>' + html;
+    // A link such as href="#part" stays inside this copy. It does not change the address of your page.
+    root.addEventListener('click', e => {
+      const a = e.target.closest('a[href^="#"]'); if (!a) return;
+      e.preventDefault(); const to = root.getElementById(a.getAttribute('href').slice(1)); if (to) { to.scrollIntoView({ block: 'nearest' }); to.focus({ preventScroll: true }); }
+    }, { signal });
+    start(...own(root, signal));
+  }
+  disconnectedCallback() {
+    queueMicrotask(() => { if (!this.isConnected && this.#life) { this.#life.abort(); this.#life = null; } });
+  }
+}
+if (globalThis.customElements && !customElements.get('kui-crumbs')) customElements.define('kui-crumbs', KuiCrumbs);
+}
+</script>
+<script>
+// Back button closes overlays, from kindofui: https://kindofui.vercel.app/patterns/backbutton
+// SPDX-License-Identifier: MIT-0
+// Use it as <kui-backbutton></kui-backbutton>. To change the text or the look, edit "html" and "css" below, then reload the page.
+{
+const html = `
+<!-- This code shows different versions to compare. Build "Back closes the photo". "Back leaves the page" shows the mistake: do not copy it. -->
+<div class="stage s-back">
+    <div class="seg" role="group" aria-label="Version"><button type="button" aria-pressed="true" data-m="no">Back leaves the page</button><button type="button" aria-pressed="false" data-m="yes">Back closes the photo</button></div>
+    <div class="win"><div class="chrome"><button type="button" class="bk" aria-label="Back"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 3 5 8l5 5"></path></svg></button><span class="url">shop.example/lamps</span></div><div class="page"></div></div>
+    <p class="res">Open a photo, then press the Back arrow.</p>
+  </div>
+`;
+
+const css = `
+:host { display: block; }
+:host([hidden]) { display: none; }
+:host { --body: "Figtree",system-ui,sans-serif; --mono: "JetBrains Mono",ui-monospace,monospace; }
+/* fonts used (all on Google Fonts): Figtree, JetBrains Mono */
+/* the tag styles of your page do not change this demo */
+.s-back :where(button, p, b, i) { all: revert; }
+/* base styles the site gives every demo (scoped to this demo) */
+.s-back, .s-back *, .s-back *::before, .s-back *::after { box-sizing: border-box; }
+.s-back { position: relative; height: 290px; border-bottom: 1px solid transparent; overflow: hidden auto; overflow-wrap: break-word; font: 15px/1.55 system-ui, sans-serif; color: #1f2430; color-scheme: light; }
+.s-back button { font: inherit; cursor: pointer; }
+[hidden] { display: none !important; }
+.s-dly,.s-rsv,.s-esum,.s-lbl,.s-pwd,.s-dbl,.s-deb,.s-inl,.s-fcs,.s-back { background: #fff; color: #1f2430; font-size: 12px; padding: 12px 14px; }
+.s-esum .seg,.s-lbl .seg,.s-pwd .seg,.s-fcs .seg,.s-back .seg { display: flex; flex-wrap: wrap; border: 1px solid #c9ced8; border-radius: 7px; overflow: clip; margin-bottom: 9px; }
+.s-esum .seg button,.s-lbl .seg button,.s-pwd .seg button,.s-fcs .seg button,.s-back .seg button { flex: 1; border: 0; border-left: 1px solid #c9ced8; background: #fff; color: #4a5160; padding: 5px 6px; font: 600 11px var(--body); }
+.s-esum .seg button:first-child,.s-lbl .seg button:first-child,.s-pwd .seg button:first-child,.s-fcs .seg button:first-child,.s-back .seg button:first-child { border-left: 0; }
+.s-esum .seg [aria-pressed="true"],.s-lbl .seg [aria-pressed="true"],.s-pwd .seg [aria-pressed="true"],.s-fcs .seg [aria-pressed="true"],.s-back .seg [aria-pressed="true"] { background: #1f2430; color: #fff; }
+.s-dly .act,.s-rsv .act,.s-esum .act,.s-lbl .act,.s-pwd .act,.s-dbl .act,.s-inl .act,.s-fcs .act,.s-back .act { border: 1px solid #1f2430; background: #1f2430; color: #fff; border-radius: 6px; padding: 6px 12px; font: 600 12px var(--body); }
+.s-dly .ghost,.s-rsv .ghost,.s-fcs .ghost,.s-back .ghost { border: 1px solid #c9ced8; background: #fff; color: #1f2430; border-radius: 6px; padding: 5px 10px; font: 600 11px var(--body); }
+.s-back { display: grid; grid-template-rows: auto 1fr auto; gap: 0; }
+.s-back .win { border: 1px solid #c9ced8; border-radius: 9px; overflow: clip; display: grid; grid-template-rows: auto 1fr; }
+.s-back .chrome { display: flex; align-items: center; gap: 6px; padding: 5px 7px; background: #eef0f3; border-bottom: 1px solid #d6dae1; font: 11px var(--mono); color: #4a5160; }
+.s-back .chrome button { border: 1px solid #c9ced8; background: #fff; border-radius: 5px; width: 26px; height: 22px; display: grid; place-items: center; padding: 0; color: #1f2430; }
+.s-back .chrome svg { width: 13px; height: 13px; }
+.s-back .page { position: relative; padding: 8px; display: grid; grid-template-columns: repeat(3,1fr); gap: 6px; align-content: start; overflow: clip; }
+.s-back .page .hd { grid-column: 1/-1; margin: 0; font: 700 12px var(--body); }
+.s-back .th { height: 46px; border: 0; border-radius: 6px; padding: 0; background: linear-gradient(135deg,#c9d4f2,#eef0f3); }
+.s-back .th:nth-child(3) { background: linear-gradient(135deg,#f2d9c9,#eef0f3); }
+.s-back .th:nth-child(4) { background: linear-gradient(135deg,#cfe8d8,#eef0f3); }
+.s-back .lb { position: absolute; inset: 0; background: rgba(20,22,30,.82); display: grid; place-items: center; color: #fff; font: 600 12px var(--body); }
+.s-back .lb[hidden] { display: none; }
+.s-back .lb div { width: 60%; aspect-ratio: 1.3; border-radius: 8px; background: linear-gradient(135deg,#c9d4f2,#8aa2ff); }
+.s-back .away { grid-column: 1/-1; display: grid; gap: 6px; color: #4a5160; }
+.s-back .away i { display: block; height: 8px; border-radius: 4px; background: #e3e6ec; }
+.s-back .res { padding-top: 7px; font-size: 11px; color: #5f6672; min-height: 24px; }
+.s-back .res b { color: #1f2430; }
+
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}}
+`;
+
+// The script of the pattern, the same as on its page. Here, "document" is only this copy.
+function start(document, setTimeout) {
+document.querySelectorAll('.s-back:not([data-started])').forEach(demo => {
+  demo.dataset.started = '';
+  const $ = (s, r = demo) => r.querySelector(s), $$ = (s, r = demo) => [...r.querySelectorAll(s)];
+
+  // back button: a mini browser with its own history
+  (() => {
+    const st = demo;
+    const page = $('.page', st), url = $('.url', st), res = $('.res', st); let mode = 'no', stack = [];
+    const shop = () => { page.innerHTML = '<p class="hd">Desk lamps</p>' + [1, 2, 3, 4, 5, 6].map(i => `<button class="th" type="button" aria-label="Open photo ${i}"></button>`).join('') + '<div class="lb" hidden><div></div></div>'; url.textContent = 'shop.example/lamps'; };
+    const away = () => { page.innerHTML = '<div class="away"><b style="color:#1f2430">Search results</b><i style="width:90%"></i><i style="width:70%"></i><i style="width:80%"></i></div>'; url.textContent = 'shop.example/search?q=lamp'; };
+    const reset = () => { stack = ['search']; shop(); res.textContent = 'Open a photo, then press the Back arrow.'; };
+    page.addEventListener('click', e => { const t = e.target.closest('.th'); if (!t) return; $('.lb', page).hidden = false; if (mode === 'yes') { stack.push('photo'); url.textContent = 'shop.example/lamps#photo'; } res.textContent = 'Photo open. Now press the Back arrow.'; });
+    $('.bk', st).addEventListener('click', () => { const lb = $('.lb', page);
+      if (mode === 'yes' && stack[stack.length - 1] === 'photo') { stack.pop(); lb.hidden = true; url.textContent = 'shop.example/lamps'; res.innerHTML = 'Back <b>closed the photo</b>. You are still on the lamps page.'; }
+      else if (page.querySelector('.th')) { away(); res.innerHTML = 'Back <b>left the page</b>. The lamps and your place are gone.'; setTimeout(reset, 2600); } });
+    $$('.seg button', st).forEach(b => b.addEventListener('click', () => { mode = b.dataset.m; $$('.seg button', st).forEach(x => x.setAttribute('aria-pressed', x === b)); reset(); }));
+    reset();
+  })();
+});
+}
+
+// What the script gets. All of it stops when "signal" stops.
+function own(root, signal) {
+  const timeouts = new Set(); signal.addEventListener('abort', () => timeouts.forEach(clearTimeout));
+  return [
+    {
+      querySelectorAll: s => root.querySelectorAll(s)
+    },
+    (...a) => { const id = signal.aborted ? 0 : setTimeout(...a); timeouts.add(id); return id; }
+  ];
+}
+
+class KuiBackbutton extends (globalThis.HTMLElement || class {}) {
+  #life = null;
+  connectedCallback() {
+    if (this.#life) return;   // it was only moved
+    const root = this.shadowRoot || this.attachShadow({ mode: 'open' }), { signal } = this.#life = new AbortController();
+    root.innerHTML = '<style>' + css + '</style>' + html;
+    start(...own(root, signal));
+  }
+  disconnectedCallback() {
+    queueMicrotask(() => { if (!this.isConnected && this.#life) { this.#life.abort(); this.#life = null; } });
+  }
+}
+if (globalThis.customElements && !customElements.get('kui-backbutton')) customElements.define('kui-backbutton', KuiBackbutton);
+}
+</script>
+</body>
+</html>

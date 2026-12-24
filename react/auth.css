@@ -1,0 +1,19 @@
+/* Login & OTP verification, from kindofui: https://kindofui.vercel.app/patterns/auth
+   SPDX-License-Identifier: MIT-0 */
+.kui-auth { --display: "Bricolage Grotesque",system-ui,sans-serif; --mono: "JetBrains Mono",ui-monospace,monospace; position: relative; font: 15px/1.55 system-ui, sans-serif; color-scheme: light; overflow-wrap: anywhere; color: #1f2430; font-size: 12px; }
+/* fonts used (all on Google Fonts): Bricolage Grotesque, JetBrains Mono */
+.kui-auth, .kui-auth *, .kui-auth *::before, .kui-auth *::after { box-sizing: border-box; }
+.kui-auth button { font: inherit; cursor: pointer; }
+.kui-auth > b { font: 700 17px var(--display); }
+.kui-auth .sub { color: #666; }
+.kui-auth.otp { display: flex; gap: 6px; margin: 2px 0; flex-wrap: wrap; justify-content: center; }
+.kui-auth.otp input { width: 36px; height: 42px; text-align: center; font: 600 18px var(--mono); border: 1.5px solid #cfd5dd; border-radius: 8px; color: #1f2430; padding: 0; }
+.kui-auth.otp input:focus { border-color: #3557e0; }
+.kui-auth.otp.ok input { border-color: #16a34a; background: #f0fdf4; }
+.kui-auth .st { color: #6e6e6e; font-size: 11px; }
+.kui-auth .st.ok { color: #15803d; font-weight: 600; }
+.kui-auth .or { width: 100%; max-width: 260px; display: flex; align-items: center; gap: 8px; color: #6e6e6e; font-size: 10px; }
+.kui-auth .or::before, .kui-auth .or::after { content: ""; flex: 1; height: 1px; background: #eee; }
+.kui-auth .alt { width: 100%; max-width: 260px; border: 1px solid #d6dae1; background: #fff; border-radius: 8px; padding: 8px; font-weight: 600; color: #1f2430; }
+.kui-auth.panel { display: grid; gap: 8px; justify-items: center; text-align: center; }
+.kui-auth.panel > b { font: 700 17px var(--display); }

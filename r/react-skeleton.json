@@ -1,0 +1,25 @@
+{
+ "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+ "name": "react-skeleton",
+ "type": "registry:item",
+ "title": "Skeleton loading for React",
+ "description": "Grey shimmering shapes show where content will be while it loads, so people see the layout early and the page doesn't jump.",
+ "categories": [
+  "interaction"
+ ],
+ "files": [
+  {
+   "path": "react/skeleton.tsx",
+   "type": "registry:file",
+   "target": "~/src/kindofui/react/skeleton.tsx",
+   "content": "// Skeleton loading, from kindofui: https://kindofui.vercel.app/patterns/skeleton\n// SPDX-License-Identifier: MIT-0\nimport type { ComponentProps, ReactNode } from 'react';\nimport './skeleton.css';\n\nexport type SkeletonProps = ComponentProps<'span'> & {\n  width?: number | string;\n  height?: number | string;\n  /** A circle, for a picture of a person. */\n  round?: boolean;\n};\n\n/** One grey shape. Give it the size of the content that takes its place. */\nexport function Skeleton({ width = '100%', height = 8, round = false, style, className = '', ...rest }: SkeletonProps) {\n  return <span aria-hidden=\"true\" {...rest} className={`kui-skeleton sk ${className}`.trim()} style={{ width, height, borderRadius: round ? '50%' : undefined, ...style }} />;\n}\n\nexport type SkeletonAreaProps = ComponentProps<'div'> & {\n  loading: boolean;\n  /** What a screen reader says while the content loads. */\n  label: string;\n  /** The grey shapes. */\n  placeholder: ReactNode;\n};\n\n/** Shows the grey shapes while the content loads, and then the content. */\nexport function SkeletonArea({ loading, label, placeholder, children, ...rest }: SkeletonAreaProps) {\n  return (\n    <div {...rest} aria-busy={loading}>\n      <span className=\"kui-skeleton sr\" role=\"status\">{loading ? label : ''}</span>\n      {loading ? placeholder : children}\n    </div>\n  );\n}\n"
+  },
+  {
+   "path": "react/skeleton.css",
+   "type": "registry:file",
+   "target": "~/src/kindofui/react/skeleton.css",
+   "content": "/* Skeleton loading, from kindofui: https://kindofui.vercel.app/patterns/skeleton\n   SPDX-License-Identifier: MIT-0 */\n.kui-skeleton { --mono: \"JetBrains Mono\",ui-monospace,monospace; position: relative; font: 15px/1.55 system-ui, sans-serif; color-scheme: light; overflow-wrap: anywhere; font-size: 11px; color: #1f2430; display: block; }\n/* fonts used (all on Google Fonts): JetBrains Mono */\n.kui-skeleton, .kui-skeleton *, .kui-skeleton *::before, .kui-skeleton *::after { box-sizing: border-box; }\n.kui-skeleton button { font: inherit; cursor: pointer; }\n.kui-skeleton .post { border: 1px solid #eef0f3; border-radius: 8px; padding: 8px; display: grid; gap: 6px; }\n.kui-skeleton .row { display: flex; gap: 6px; align-items: center; }\n.kui-skeleton.sk { position: relative; overflow: hidden; background: #eceef2; border-radius: 4px; flex: none; max-width: 100%; }\n.kui-skeleton.sk::after { content: \"\"; position: absolute; inset: 0; background: linear-gradient(90deg,rgba(247,248,250,0) 20%,#f7f8fa 50%,rgba(247,248,250,0) 80%); animation: kui-skeleton-shim 1.3s linear infinite; }\n@keyframes kui-skeleton-shim { from{transform:translateX(-100%)}to{transform:translateX(100%)} }\n.kui-skeleton.sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }\n@media (prefers-reduced-motion:reduce) {\n  .kui-skeleton.sk::after { animation: none; }\n}\n"
+  }
+ ],
+ "docs": "React 19 and TypeScript. Import from ./kindofui/react/skeleton. Help: https://kindofui.vercel.app/patterns/skeleton"
+}

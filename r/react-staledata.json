@@ -1,0 +1,25 @@
+{
+ "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+ "name": "react-staledata",
+ "type": "registry:item",
+ "title": "Stale data mark for React",
+ "description": "When a source stops, its last numbers stay on the screen and look new. Write the time of the last update and how often a new one should come. When the data is too old to use, say so in words.",
+ "categories": [
+  "honest"
+ ],
+ "files": [
+  {
+   "path": "react/staledata.tsx",
+   "type": "registry:file",
+   "target": "~/src/kindofui/react/staledata.tsx",
+   "content": "// Stale data mark, from kindofui: https://kindofui.vercel.app/patterns/staledata\n// SPDX-License-Identifier: MIT-0\nimport type { ComponentProps, ReactNode } from 'react';\nimport './staledata.css';\n\nconst two = (n: number) => String(n).padStart(2, '0');\nconst amount = (n: number, word: string) => `${n} ${word}${n === 1 ? '' : 's'}`;\nconst long = (minutes: number) => minutes < 60 ? amount(minutes, 'minute') : minutes < 1440 ? amount(Math.floor(minutes / 60), 'hour') : amount(Math.floor(minutes / 1440), 'day');\n\nconst TEXTS = {\n  column: (time: string) => `At ${time}`, now: (time: string) => `Time now: ${time}`, old: 'Too old.',\n  last: (time: string, minutes: number) => `Last update ${time}, ${long(minutes)} ago.`,\n  every: (minutes: number) => `A new one should come every ${minutes === 1 ? 'minute' : long(minutes)}.`\n};\n\nexport type AgedTableProps = Omit<ComponentProps<'div'>, 'children'> & {\n  caption: ReactNode;\n  /** The name of the first column. */\n  column: ReactNode;\n  rows: readonly { name: string; value: ReactNode }[];\n  /** The time of the last update. */\n  updated: Date;\n  /** The time now. Set it again from time to time, so that the age stays right. */\n  now: Date;\n  /** A new update should come after this many minutes. */\n  every: number;\n  /** After this many minutes the data is too old to use. Leave it out, and it is two updates that did not come. */\n  oldAfter?: number;\n  /** Writes a time. */\n  formatTime?: (time: Date) => string;\n  /** Your own words, for example { column: time => `In stock at ${time}` }. */\n  texts?: Partial<typeof TEXTS>;\n};\n\n/** Numbers with the time that they are from. When the source stops, the table says so. */\nexport function AgedTable({ caption, column, rows, updated, now, every, oldAfter = every * 2, formatTime = d => `${two(d.getHours())}:${two(d.getMinutes())}`, texts, className = '', ...rest }: AgedTableProps) {\n  const t = { ...TEXTS, ...texts };\n  const age = Math.max(0, Math.floor((now.getTime() - updated.getTime()) / 60000)), time = formatTime(updated);\n  return (\n    <div {...rest} className={`kui-staledata ${className}`.trim()}>\n      <table>\n        <caption>{caption}<span className=\"now\">{t.now(formatTime(now))}</span></caption>\n        <thead><tr><th scope=\"col\">{column}</th><th scope=\"col\">{t.column(time)}</th></tr></thead>\n        <tbody>{rows.map(r => <tr key={r.name}><th scope=\"row\">{r.name}</th><td>{r.value}</td></tr>)}</tbody>\n      </table>\n      <p className=\"nt\" role=\"status\">{age > oldAfter && <b>{t.old} </b>}{t.last(time, age)} {t.every(every)}</p>\n    </div>\n  );\n}\n"
+  },
+  {
+   "path": "react/staledata.css",
+   "type": "registry:file",
+   "target": "~/src/kindofui/react/staledata.css",
+   "content": "/* Stale data mark, from kindofui: https://kindofui.vercel.app/patterns/staledata\n   SPDX-License-Identifier: MIT-0 */\n.kui-staledata { --body: \"Figtree\",system-ui,sans-serif; position: relative; overflow-wrap: break-word; color-scheme: light; height: auto; color: #1f2430; font: 13px/1.4 var(--body); display: flex; flex-direction: column; gap: 7px; }\n/* fonts used (all on Google Fonts): Figtree */\n.kui-staledata, .kui-staledata *, .kui-staledata *::before, .kui-staledata *::after { box-sizing: border-box; }\n.kui-staledata button { font: inherit; cursor: pointer; }\n.kui-staledata p { margin: 0; }\n.kui-staledata table { width: 100%; border-collapse: collapse; font-size: 13px; }\n.kui-staledata caption { text-align: left; font-weight: 600; font-size: 14px; padding-bottom: 3px; }\n.kui-staledata th, .kui-staledata td { padding: 4px 0; border-top: 1px solid #e3e6ec; font-weight: 400; text-align: left; vertical-align: top; }\n.kui-staledata td, .kui-staledata th:last-child { text-align: right; padding-left: 12px; font-variant-numeric: tabular-nums; }\n.kui-staledata thead th { border: 0; font-size: 12px; color: #5b6475; }\n.kui-staledata :is(caption,tbody th) { overflow-wrap: anywhere; }\n.kui-staledata .now { float: right; margin-left: 8px; font-weight: 400; font-size: 12px; color: #5b6475; }\n.kui-staledata .nt b { color: #b42318; }\n"
+  }
+ ],
+ "docs": "React 19 and TypeScript. Import from ./kindofui/react/staledata. Help: https://kindofui.vercel.app/patterns/staledata"
+}

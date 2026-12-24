@@ -1,0 +1,25 @@
+/* Hand over to a person, from kindofui: https://kindofui.vercel.app/patterns/handover
+   SPDX-License-Identifier: MIT-0 */
+.kui-handover { --body: "Figtree",system-ui,sans-serif; position: relative; overflow-wrap: break-word; color-scheme: light; display: flex; flex-direction: column; padding-bottom: 0; color: #1f2430; font: 13px/1.5 var(--body); gap: 8px; }
+/* fonts used (all on Google Fonts): Figtree */
+.kui-handover, .kui-handover *, .kui-handover *::before, .kui-handover *::after { box-sizing: border-box; }
+.kui-handover button { font: inherit; cursor: pointer; }
+.kui-handover [hidden] { display: none !important; }
+.kui-handover>* { flex: none; }
+.kui-handover .b { min-height: 30px; padding: 4px 11px; border: 1px solid #b9c0cc; border-radius: 7px; background: #fff; color: #1f2430; font: 500 12.5px/1.3 var(--body); white-space: nowrap; }
+.kui-handover .b:hover { background: #f3f5f8; }
+.kui-handover .b.p { background: #1f2430; border-color: #1f2430; color: #fff; }
+.kui-handover .b.p:hover { background: #343b4b; }
+.kui-handover .b:disabled { color: #6b7280; background: #f3f5f8; cursor: default; }
+.kui-handover .row { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
+.kui-handover p { margin: 0; }
+.kui-handover .err { color: #b42318; }
+@media (pointer:coarse) {
+  .kui-handover .b { min-height: 34px; }
+}
+.kui-handover .st { min-height: 20px; color: #3c4454; }
+.kui-handover .st.err { color: #b42318; }
+.kui-handover ul { list-style: none; margin: 0; padding: 0; }
+.kui-handover .an { font-size: 14px; }
+.kui-handover .pn { padding: 9px 12px; border: 1px solid #d6dae1; border-radius: 9px; }
+.kui-handover .pn li { color: #3c4454; }

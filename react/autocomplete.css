@@ -1,0 +1,16 @@
+/* Autocomplete, from kindofui: https://kindofui.vercel.app/patterns/autocomplete
+   SPDX-License-Identifier: MIT-0 */
+.kui-autocomplete { --body: "Figtree",system-ui,sans-serif; position: relative; font: 15px/1.55 system-ui, sans-serif; color-scheme: light; overflow-wrap: anywhere; color: #1f2430; display: grid; gap: 6px; align-content: start; font-size: 12px; }
+/* fonts used (all on Google Fonts): Figtree */
+.kui-autocomplete, .kui-autocomplete *, .kui-autocomplete *::before, .kui-autocomplete *::after { box-sizing: border-box; }
+.kui-autocomplete [hidden] { display: none !important; }
+.kui-autocomplete label { font-weight: 600; }
+.kui-autocomplete input { width: 100%; border: 1.5px solid #3557e0; border-radius: 8px; padding: 9px 11px; font: 13px var(--body); box-shadow: 0 0 0 3px rgba(53,87,224,.15); color: #1f2430; }
+.kui-autocomplete ul { list-style: none; margin: 4px 0 0; padding: 4px; border: 1px solid #e3e6ec; border-radius: 8px; box-shadow: 0 10px 24px rgba(0,0,0,.1); max-height: 150px; overflow: auto; background: #fff; position: absolute; z-index: 2; left: 0; right: 0; top: 100%; }
+.kui-autocomplete li { padding: 6px 8px; border-radius: 5px; cursor: pointer; display: flex; justify-content: space-between; gap: 8px; }
+.kui-autocomplete li b { font-weight: 400; }
+.kui-autocomplete li span { color: #6e6e6e; font-size: 10px; }
+.kui-autocomplete li.on, .kui-autocomplete li:hover { background: #eef1ff; }
+.kui-autocomplete mark { background: none; color: #3557e0; font-weight: 700; }
+.kui-autocomplete small { color: #6e6e6e; }
+.kui-autocomplete div { position: relative; }

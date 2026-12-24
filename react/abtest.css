@@ -1,0 +1,21 @@
+/* A/B testing, from kindofui: https://kindofui.vercel.app/patterns/abtest
+   SPDX-License-Identifier: MIT-0 */
+.kui-abtest { --mono: "JetBrains Mono",ui-monospace,monospace; position: relative; font: 15px/1.55 system-ui, sans-serif; color-scheme: light; overflow-wrap: anywhere; color: #1f2430; display: grid; grid-template-columns: 1fr 1fr; grid-template-rows: 1fr auto; gap: 10px; font-size: 11px; }
+/* fonts used (all on Google Fonts): JetBrains Mono */
+.kui-abtest, .kui-abtest *, .kui-abtest *::before, .kui-abtest *::after { box-sizing: border-box; }
+.kui-abtest button { font: inherit; cursor: pointer; }
+.kui-abtest .vr { border: 1px solid #e3e6ec; border-radius: 10px; padding: 10px; display: grid; gap: 8px; align-content: start; min-width: 0; }
+.kui-abtest .vr.win { border: 2px solid #16a34a; }
+.kui-abtest .hd3 { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 4px; }
+.kui-abtest .hd3 span { color: inherit; }
+.kui-abtest em { overflow-wrap: break-word; font-style: normal; background: #15803d; color: #fff; border-radius: 999px; padding: 1px 7px; font-size: 9px; font-weight: 700; }
+.kui-abtest .ba, .kui-abtest .bb { border: 0; border-radius: 6px; padding: 8px; font-weight: 600; font-size: 11px; color: #fff; }
+.kui-abtest .ba { background: #6b7280; }
+.kui-abtest .bb { background: #15803d; }
+.kui-abtest .mt3 { display: grid; color: #666; font-variant-numeric: tabular-nums; }
+.kui-abtest .cr2 { display: flex; align-items: center; gap: 6px; }
+.kui-abtest .cr2 i { height: 8px; background: #3557e0; border-radius: 4px; }
+.kui-abtest .win .cr2 i { background: #16a34a; }
+.kui-abtest .cr2 b { font: 700 13px var(--mono); }
+.kui-abtest .res { grid-column: 1/-1; border-radius: 8px; padding: 8px 10px; text-align: center; background: #f3f4f7; color: #1f2430; }
+.kui-abtest .res.yes { background: #f0fdf4; color: #166534; }

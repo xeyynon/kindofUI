@@ -1,0 +1,27 @@
+/* Checkbox, from kindofui: https://kindofui.vercel.app/patterns/checkbox
+   SPDX-License-Identifier: MIT-0 */
+.kui-checkbox { --body: "Figtree",system-ui,sans-serif; position: relative; overflow-wrap: break-word; font: 15px/1.55 system-ui, sans-serif; color-scheme: light; color: #1f2430; font-size: 13px; }
+/* fonts used (all on Google Fonts): Figtree */
+.kui-checkbox, .kui-checkbox *, .kui-checkbox *::before, .kui-checkbox *::after { box-sizing: border-box; }
+.kui-checkbox button { font: inherit; cursor: pointer; }
+.kui-checkbox form { display: grid; gap: 10px; }
+.kui-checkbox fieldset { border: 0; margin: 0; padding: 0; min-width: 0; display: grid; }
+.kui-checkbox legend { padding: 0; font-weight: 700; font-size: 15px; }
+.kui-checkbox p { margin: 1px 0 5px; font-size: 12px; line-height: 1.5em; }
+.kui-checkbox .h { color: #5b6475; }
+.kui-checkbox .er { color: #b3261e; font-weight: 600; }
+.kui-checkbox .er:empty, .kui-checkbox .bad .h { display: none; }
+.kui-checkbox label { display: flex; align-items: flex-start; gap: 9px; line-height: 1.38462em; cursor: pointer; padding: 4px 0; }
+.kui-checkbox .all { padding-left: 0; border-bottom: 1px solid #e3e6ec; font-weight: 600; }
+.kui-checkbox input { width: 16px; height: 16px; margin: 1px 0 0; flex: none; accent-color: #1d4ed8; cursor: inherit; }
+.kui-checkbox label span { flex: 1; min-width: 0; }
+.kui-checkbox em { font-style: normal; color: #5b6475; font-variant-numeric: tabular-nums; }
+.kui-checkbox small { display: block; font-size: 12px; line-height: 1.33334em; }
+.kui-checkbox label:has(:disabled) { color: #5b6475; cursor: default; }
+.kui-checkbox button { flex: none; height: 34px; padding: 0 14px; border: 0; border-radius: 7px; background: #1d4ed8; color: #fff; font: 600 13px var(--body); }
+@media (hover:hover) {
+  .kui-checkbox button:hover { background: #1e40af; }
+  .kui-checkbox label:hover input:enabled { outline: 1px solid #1d4ed8; outline-offset: 1px; }
+}
+.kui-checkbox .in { padding-left: 24px; }
+.kui-checkbox .h:empty { display: none; }

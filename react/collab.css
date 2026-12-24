@@ -1,0 +1,20 @@
+/* Live collaboration, from kindofui: https://kindofui.vercel.app/patterns/collab
+   SPDX-License-Identifier: MIT-0 */
+.kui-collab { --display: "Bricolage Grotesque",system-ui,sans-serif; --body: "Figtree",system-ui,sans-serif; position: relative; font: 15px/1.55 system-ui, sans-serif; color-scheme: light; overflow-wrap: anywhere; color: #1f2430; font-size: 12px; }
+/* fonts used (all on Google Fonts): Bricolage Grotesque, Figtree */
+.kui-collab, .kui-collab *, .kui-collab *::before, .kui-collab *::after { box-sizing: border-box; }
+.kui-collab.tb { background: #fff; display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; padding: 9px 14px; border-bottom: 1px solid #e5e7eb; font-size: 12px; }
+.kui-collab .avs { display: flex; align-items: center; }
+.kui-collab .avs i { overflow-wrap: normal; width: 3em; height: 3em; border-radius: 50%; border: 2px solid #fff; margin-left: -.75em; color: #fff; font: 700 8px var(--body); font-style: normal; display: grid; place-items: center; }
+.kui-collab .avs em { font-style: normal; margin-left: 6px; color: #666; font-size: 11px; }
+.kui-collab p { margin: 0 0 8px; line-height: 1.6; color: #374151; }
+.kui-collab.sel { color: inherit; border-radius: 2px; position: static; font: inherit; background: color-mix(in srgb,var(--c) 25%,transparent); }
+.kui-collab.caret { display: inline-block; width: 2px; height: 15px; background: var(--c); vertical-align: -3px; margin-left: 1px; animation: kui-collab-blink 1s steps(2) infinite; position: static; }
+.kui-collab.cur { position: absolute; display: flex; align-items: flex-start; pointer-events: none; transition: left .6s,top .6s; }
+.kui-collab.cur svg { width: 14px; height: 14px; fill: var(--c); }
+.kui-collab.cur em { overflow-wrap: anywhere; font-style: normal; background: var(--c); color: #fff; font: 600 10px var(--body); padding: 1px 6px; border-radius: 0 6px 6px 6px; margin: 10px 0 0 -2px; }
+@keyframes kui-collab-blink { 50%{opacity:.25} }
+@media (prefers-reduced-motion:reduce) {
+  .kui-collab.cur { transition: none; }
+  .kui-collab.caret { animation: none; }
+}

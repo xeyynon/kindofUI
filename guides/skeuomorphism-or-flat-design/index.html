@@ -1,0 +1,399 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script>try{var kt=localStorage.getItem("kui-theme");if(kt==="light"||kt==="dark")document.documentElement.setAttribute("data-theme",kt)}catch(e){}</script>
+<script>window.va=window.va||function(){(window.vaq=window.vaq||[]).push(arguments)};</script>
+<script defer src="/_vercel/insights/script.js"></script>
+<script>addEventListener("load",function(){try{navigator.serviceWorker.register("/sw.js").catch(function(){})}catch(e){}})</script>
+<title>Skeuomorphism or flat design? When to use each, with live demos | kindofui</title>
+<meta name="description" content="Use flat design for screens with a lot to read or do, and skeuomorphism when the copy of a real thing explains how it works.">
+<link rel="canonical" href="https://kindofui.vercel.app/guides/skeuomorphism-or-flat-design">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="kindofui">
+<meta property="og:title" content="Skeuomorphism or flat design? When to use each, with live demos | kindofui">
+<meta property="og:description" content="Use flat design for screens with a lot to read or do, and skeuomorphism when the copy of a real thing explains how it works.">
+<meta property="og:url" content="https://kindofui.vercel.app/guides/skeuomorphism-or-flat-design">
+<meta property="og:image" content="https://kindofui.vercel.app/docs/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" type="image/png" href="/patterns/icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&amp;family=Figtree:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@400;600&amp;family=Caveat:wght@500&amp;display=swap">
+<style>
+:root{--k-bg:#eceff3;--k-surface:#fff;--k-fg:#151821;--k-muted:#596273;--k-line:#d5dae2;--k-field:#6f7888;--k-accent:#3557e0}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--k-bg:#0e1015;--k-surface:#171a21;--k-fg:#e7e9ee;--k-muted:#9aa3b2;--k-line:#2a2f3a;--k-field:#68717f;--k-accent:#8aa2ff;color-scheme:dark}}
+:root[data-theme="dark"]{--k-bg:#0e1015;--k-surface:#171a21;--k-fg:#e7e9ee;--k-muted:#9aa3b2;--k-line:#2a2f3a;--k-field:#68717f;--k-accent:#8aa2ff;color-scheme:dark}
+body{margin:0;background:var(--k-bg);color:var(--k-fg);font:400 16px/1.6 Figtree,system-ui,sans-serif}
+.k-page{max-width:760px;margin:0 auto;padding:0 max(16px,env(safe-area-inset-right,0px)) 64px max(16px,env(safe-area-inset-left,0px))}
+.k-page.k-wide{max-width:1240px}
+.k-top{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:4px 20px;min-height:68px;border-bottom:1px solid var(--k-line);margin-bottom:32px}
+.k-brand{font:700 25px/1.2 "Bricolage Grotesque",system-ui,sans-serif;color:var(--k-fg);text-decoration:none}
+.k-top nav{display:flex;gap:20px}
+.k-top a,.k-links a{display:inline-flex;align-items:center;min-height:44px}
+.k-page a{color:var(--k-fg);text-underline-offset:3px}
+.k-top nav a{font-size:14px;font-weight:500;text-decoration:none}
+.k-page a:hover{text-decoration:underline}
+.k-page a:focus-visible,.k-btn:focus-visible,.k-code pre:focus-visible,.k-add pre:focus-visible{outline:2px solid var(--k-accent);outline-offset:2px}
+.k-sec{margin:0 0 4px;font-size:14px;color:var(--k-muted)}
+.k-page h1{margin:0 0 12px;font:700 39px/1.12 "Bricolage Grotesque",system-ui,sans-serif;letter-spacing:-.02em;overflow-wrap:anywhere}
+.k-page h2.k-h{margin:40px 0 12px;font:700 25px/1.15 "Bricolage Grotesque",system-ui,sans-serif;letter-spacing:-.01em}
+.k-lead{margin:0 0 24px;font-size:20px;line-height:1.5}
+.k-demo{border:1px solid var(--k-line);border-radius:14px;overflow:hidden;background:var(--k-surface)}
+.k-facts{margin:24px 0 0}
+.k-facts div{padding:12px 0;border-bottom:1px solid var(--k-line)}
+.k-facts dt{font-weight:600}
+.k-facts dd{margin:0;color:var(--k-muted);overflow-wrap:anywhere}
+.k-facts ul{margin:0;padding:0 0 0 20px}
+.k-facts li{margin:2px 0}
+.k-sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.k-code,.k-add{margin:0 0 20px}
+.k-ch{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:8px}
+.k-ch h3{margin:0;font:600 16px/1.4 Figtree,system-ui,sans-serif}
+.k-code pre,.k-add pre{margin:0;max-height:360px;overflow:auto;padding:14px;border:1px solid var(--k-line);border-radius:10px;background:var(--k-surface);color:var(--k-fg);font:13px/1.55 "JetBrains Mono",ui-monospace,monospace;tab-size:2}
+.k-code pre.k-wrap{white-space:pre-wrap;overflow-wrap:anywhere}
+.k-more summary{display:list-item;padding:10px 0;font-weight:600;cursor:pointer}
+.k-more p{margin:0 0 12px;color:var(--k-muted)}
+.k-btn{min-height:36px;padding:0 12px;border:1px solid var(--k-line);border-radius:10px;background:var(--k-surface);color:var(--k-fg);font:500 14px/1.2 Figtree,system-ui,sans-serif;cursor:pointer}
+.k-btn:hover{border-color:var(--k-field)}
+.k-pick{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin:0 0 20px;padding:0;border:0;min-width:0}
+.k-pick[hidden],[data-k-fw][hidden]{display:none}
+.k-pick legend{float:left;margin-right:4px;padding:0;color:var(--k-muted)}
+.k-pick label{position:relative}
+.k-pick input{position:absolute;opacity:0;width:1px;height:1px}
+.k-pick span{display:inline-flex;align-items:center;min-height:36px;padding:0 14px;border:1px solid var(--k-line);border-radius:10px;background:var(--k-surface);font:500 14px/1.2 Figtree,system-ui,sans-serif;cursor:pointer}
+.k-pick input:checked+span{background:var(--k-fg);border-color:var(--k-fg);color:var(--k-bg)}
+.k-pick input:focus-visible+span{outline:2px solid var(--k-accent);outline-offset:2px}
+[data-k-fw]>p{margin:0 0 20px}
+[data-k-fw]>p code{font:14px/1.5 "JetBrains Mono",ui-monospace,monospace;overflow-wrap:anywhere}
+.k-shot{margin:6px 0 4px}
+.k-shot>a{display:block;width:fit-content;max-width:100%}
+.k-shot>a[hidden]{display:none}
+.k-shot img{display:block;max-width:100%;height:auto;border:1px solid var(--k-line);border-radius:8px;box-sizing:border-box}
+.k-shot figcaption{margin-top:10px}
+.k-shot figcaption p{margin:0 0 4px}
+.k-shot .k-small{font-size:14px}
+.k-shot b{font-weight:600;color:var(--k-fg)}
+.k-links{list-style:none;margin:0;padding:0}
+.k-links li{border-bottom:1px solid var(--k-line);padding:4px 0 10px}
+.k-links span{display:block;font-size:14px;color:var(--k-muted)}
+.k-wide .k-links{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,340px),1fr));gap:0 32px}
+.k-keys dl{margin:0}
+.k-keys dl>div{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2fr);gap:0 20px;padding:8px 0;border-bottom:1px solid var(--k-line)}
+.k-keys dd{margin:0;color:var(--k-muted)}
+.k-keys h3{margin:20px 0 4px;font:600 16px/1.4 Figtree,system-ui,sans-serif}
+.k-keys kbd{display:inline-block;padding:0 7px;border:1px solid var(--k-line);border-radius:6px;background:var(--k-surface);font:500 14px/1.6 Figtree,system-ui,sans-serif;white-space:nowrap}
+.k-keys p{margin:12px 0 0;font-size:14px;color:var(--k-muted)}
+.k-foot{margin-top:48px;font-size:14px;color:var(--k-muted)}
+@media (max-width:640px){.k-page h1{font-size:31px}.k-lead{font-size:16px}}
+@media (max-width:430px){.k-keys dl>div{grid-template-columns:minmax(0,1fr)}}
+@media (pointer:coarse){.k-btn,.k-pick span{min-height:44px}}
+@media (forced-colors:active){.k-pick input:checked+span{forced-color-adjust:none;background:Highlight;color:HighlightText}}
+@media (prefers-reduced-motion:reduce){.k-demo *,.k-demo *::before,.k-demo *::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}}
+</style>
+<style>
+.k-two{display:grid;grid-template-columns:minmax(0,1fr);gap:0 32px}
+.k-two:first-of-type h2.k-h{margin-top:24px}
+.k-to{margin:0}
+.k-to a{display:inline-flex;align-items:center;min-height:44px;font-size:14px}
+.k-page ul.k-when{margin:0;padding:0 0 0 20px}
+.k-when li{margin:4px 0}
+.k-only,.k-cost{margin:0;font-size:14px;color:var(--k-muted)}
+.k-cost{margin-top:12px;font-size:inherit;color:inherit}
+.k-vs{width:100%;border-collapse:collapse;table-layout:fixed;text-align:left}
+.k-vs th,.k-vs td{padding:12px 16px 12px 0;border-bottom:1px solid var(--k-line);vertical-align:top;font-weight:400;overflow-wrap:break-word}
+.k-vs thead th,.k-vs tbody th{font-weight:600}
+.k-vs th:first-child{width:28%}
+.k-src p{margin:0 0 12px;color:var(--k-muted);overflow-wrap:anywhere}
+@media (min-width:900px){.k-two{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:640px){.k-vs{font-size:14px}.k-vs th,.k-vs td{padding-right:10px;hyphens:auto}.k-vs th:first-child{width:27%}}
+</style>
+</head>
+<body>
+<div class="k-page k-wide">
+<header class="k-top"><a class="k-brand" href="/">kindofui</a><nav aria-label="Site"><a href="/patterns/">All patterns</a><a href="/guides/">Guides</a><a href="https://github.com/xeyynon/kindofUI">GitHub</a></nav></header>
+<main>
+<p class="k-sec"><a href="/guides/">Guides</a>, visual styles</p>
+<h1>Skeuomorphism or flat design?</h1>
+<p class="k-lead">Use flat design for screens with a lot to read or do, and skeuomorphism when the copy of a real thing explains how it works.</p>
+<div class="k-two">
+<section aria-labelledby="k-a">
+<h2 class="k-h" id="k-a">Skeuomorphism</h2>
+<div class="k-demo" role="group" aria-label="Live demo: Skeuomorphism"><kui-skeuo></kui-skeuo></div>
+<p class="k-to"><a href="/patterns/skeuo">Code and full advice: Skeuomorphism</a></p>
+<p class="k-only">The field, the button and the switch under the picture are only on this page. The copied code leaves this out.</p>
+</section>
+<section aria-labelledby="k-b">
+<h2 class="k-h" id="k-b">Flat design</h2>
+<div class="k-demo" role="group" aria-label="Live demo: Flat design"><kui-flat></kui-flat></div>
+<p class="k-to"><a href="/patterns/flat">Code and full advice: Flat design</a></p>
+<p class="k-only">The field, the button and the switch under the picture are only on this page. The copied code leaves this out.</p>
+</section>
+</div>
+<noscript><p>The two demos need JavaScript.</p></noscript>
+<h2 class="k-h" id="k-diff">The differences that decide</h2>
+<table class="k-vs" aria-labelledby="k-diff">
+<thead><tr><th scope="col">Question</th><th scope="col">Skeuomorphism</th><th scope="col">Flat design</th></tr></thead>
+<tbody>
+<tr><th scope="row">Where the look comes from</th><td>Real things: wood, paper, metal</td><td>Shapes, colors and words</td></tr>
+<tr><th scope="row">How people see what they can press</th><td>It looks raised, such as a real button</td><td>By color, place and words</td></tr>
+<tr><th scope="row">Work to draw it</th><td>A lot, for each size and state</td><td>Little</td></tr>
+<tr><th scope="row">When you add a feature</th><td>The real thing may not have it</td><td>You add a part</td></tr>
+<tr><th scope="row">Which one worked better for people?</th><td>No clear winner in one study</td><td>No clear winner in one study</td></tr>
+</tbody>
+</table>
+<div class="k-two">
+<section aria-labelledby="k-u0">
+<h2 class="k-h" id="k-u0">Use skeuomorphism when</h2>
+<ul class="k-when">
+<li>People know the real thing, such as a piano or a mixer.</li>
+<li>The screen has a few large controls.</li>
+<li>The look is a part of the fun, such as in a game.</li>
+</ul>
+<p class="k-cost"><b>The cost of flat design here:</b> A flat piano is only a row of white boxes, and people do not see that they can play it.</p>
+</section>
+<section aria-labelledby="k-u1">
+<h2 class="k-h" id="k-u1">Use flat design when</h2>
+<ul class="k-when">
+<li>The screen has many parts or much text.</li>
+<li>The design must work in all sizes and in dark mode.</li>
+<li>You give each control a border, a color or an underline.</li>
+</ul>
+<p class="k-cost"><b>The cost of skeuomorphism here:</b> Wood and leather behind a table take the attention away from the numbers.</p>
+</section>
+</div>
+<h2 class="k-h">When neither fits</h2>
+<ul class="k-when">
+<li>You want soft shapes and a few shadows: <a href="/patterns/material">Material Design</a></li>
+<li>It is for children or for learning: <a href="/patterns/clay">Claymorphism</a></li>
+</ul>
+<section class="k-src" aria-labelledby="k-src">
+<h2 class="k-h" id="k-src">Sources</h2>
+<p>The advice on this page is our opinion. Each of these sources names the line that it backs:</p>
+<p>Expert advice, <a href="https://www.nngroup.com/articles/skeuomorphism/#:~:text=these%20detailed%20skeuomorphic%20designs%20began%20to%20feel%20outdated%20and%20cumbersome">Nielsen Norman Group, Skeuomorphism</a>: “these detailed skeuomorphic designs began to feel outdated and cumbersome”. It backs this warning: “it dates quickly and adds noise”. Quote found on 24 Dec 2026.</p>
+<p>Study, <a href="https://www.nngroup.com/articles/flat-ui-less-attention-cause-uncertainty/#:~:text=UIs%20with%20weak%20signifiers%20required%20more%20user%20effort%20than%20strong%20ones">Nielsen Norman Group, Flat UI Elements Attract Less Attention and Cause Uncertainty</a>: “UIs with weak signifiers required more user effort than strong ones”. It backs this warning: “Controls that do not look clickable”. Quote found on 24 Dec 2026.</p>
+<p>Study, <a href="https://www.mdpi.com/2414-4088/2/2/31">Multimodal Technologies and Interaction, A Comparative Study of Skeuomorphic and Flat Design from a UX Perspective</a>: “statistically there is no clear winning approach”. It backs: “No clear winner in one study”. Quote found on 25 Dec 2026.</p>
+<p>Where this question comes up: <a href="https://ux.stackexchange.com/questions/87649/skeuomorphism-flat-design-material-design-whats-next">UX Stack Exchange, Skeuomorphism, Flat design, Material design, what's next?</a>.</p>
+</section>
+<h2 class="k-h">More comparisons</h2>
+<ul class="k-links">
+<li><a href="/guides/flat-design-or-material-design">Flat design or Material Design?</a><span>Use flat design for simple screens with one layer, and Material Design when people must see what lies on top of what.</span></li>
+<li><a href="/guides/flat-design-or-minimalism">Flat design or minimalism?</a><span>Flat design takes away depth, and minimalism takes away elements, so a page can be flat, minimal, both or neither.</span></li>
+<li><a href="/guides/glassmorphism-or-neumorphism">Glassmorphism or neumorphism?</a><span>Use glassmorphism for a panel over a photo or a strong color, and neumorphism only for a few large controls on a plain page.</span></li>
+</ul>
+</main>
+<footer class="k-foot"><a href="/guides/">All guides</a></footer>
+</div>
+<script>
+// Skeuomorphism, from kindofui: https://kindofui.vercel.app/patterns/skeuo
+// SPDX-License-Identifier: MIT-0
+// Use it as <kui-skeuo></kui-skeuo>. To change the text or the look, edit "html" and "css" below, then reload the page.
+{
+const html = `
+<div class="stage s-skeu">
+    <div class="pad"><div class="lea">Notes</div><div class="paper">Groceries<br>Milk, eggs<br>Call Priya at 6</div></div>
+    <label>Wi‑Fi<button class="sw" aria-pressed="true" aria-label="Wi-Fi" data-toggle></button></label>
+  </div>
+
+<form class="lk" novalidate>
+  <div class="f"><label for="lk-n">Your name</label><input id="lk-n" autocomplete="off" aria-describedby="lk-s"></div>
+  <button type="submit" class="go">Save</button>
+  <button type="button" class="sw" role="switch" aria-checked="false"><i></i>Reminders</button>
+  <p id="lk-s" role="status">Nothing is saved yet.</p>
+</form>
+`;
+
+const css = `
+:host { display: block; }
+:host([hidden]) { display: none; }
+:host { --accent: #3557e0; }
+/* fonts used (all on Google Fonts): Caveat */
+/* the tag styles of your page do not change this demo */
+.s-skeu :where(button, label) { all: revert; }
+/* base styles the site gives every demo (scoped to this demo) */
+.s-skeu, .s-skeu *, .s-skeu *::before, .s-skeu *::after { box-sizing: border-box; }
+.s-skeu { position: relative; height: 290px; border-bottom: 1px solid transparent; overflow: hidden auto; overflow-wrap: break-word; font: 15px/1.55 system-ui, sans-serif; color: #1f2430; color-scheme: light; }
+.s-skeu button { font: inherit; cursor: pointer; }
+.stage.s-skeu,.stage.s-fs,.stage.s-swipe,.stage.s-voice,.stage.s-cb { --ring: var(--accent); }
+.s-skeu { background: repeating-linear-gradient(90deg,#8a5a34 0 14px,#7d5030 14px 28px,#94633b 28px 40px); display: flex; align-items: safe center; justify-content: center; gap: 22px; padding: 14px; }
+.s-skeu .pad { width: 190px; border-radius: 8px; overflow: hidden; box-shadow: 0 12px 24px rgba(0,0,0,.45); }
+.s-skeu .lea { background: linear-gradient(#6b3a1f,#4e2913); height: 38px; position: relative; color: #f0d9b5; font: 600 13px Georgia,serif; display: grid; place-items: center; text-shadow: 0 -1px 0 #2a1408; }
+.s-skeu .lea::after { content: ""; position: absolute; inset: 5px; border: 1.5px dashed #c99a62; border-radius: 4px; }
+.s-skeu .paper { background: #fff7c2; background-image: repeating-linear-gradient(#fff7c2 0 21px,#b9cde4 21px 22px); padding: 6px 12px 10px 26px; font: 500 18px/22px "Caveat",cursive; color: #2c3e67; border-left: 2px solid #e8a6a6; min-height: 150px; }
+.s-skeu .sw { width: 72px; height: 34px; border-radius: 17px; background: linear-gradient(#5a5f66,#9aa0a8); box-shadow: inset 0 2px 5px rgba(0,0,0,.6),0 1px 0 rgba(255,255,255,.3); position: relative; border: 0; padding: 0; }
+.s-skeu .sw::after { content: ""; position: absolute; top: 2px; left: 2px; width: 30px; height: 30px; border-radius: 50%; background: radial-gradient(circle at 35% 30%,#fff,#c9ccd1 55%,#8e939b); box-shadow: 0 2px 4px rgba(0,0,0,.5); transition: left .2s; }
+.s-skeu .sw[aria-pressed="true"] { background: linear-gradient(#2f7d32,#5cbf60); }
+.s-skeu .sw[aria-pressed="true"]::after { left: 40px; }
+.s-skeu label { color: #f3e2c7; font: 600 11px Georgia,serif; display: grid; gap: 6px; justify-items: center; text-shadow: 0 1px 1px #000; }
+
+.lk, .lk * { box-sizing: border-box; }
+.lk { --bg: #fff; --ink: #1f2430; --line: #767d8a; --fill: #1f2430; --on: #fff; --r: 6px; --ring: #3557e0; margin: 0; padding: 16px; display: flex; flex-wrap: wrap; align-items: end; gap: 12px; background: var(--bg); color: var(--ink); font: 14px/1.4 system-ui, sans-serif; }
+.lk .f { flex: 1 1 150px; min-width: 0; display: grid; gap: 4px; }
+.lk label { font-size: 13px; }
+.lk input { width: 100%; min-height: 40px; padding: 6px 10px; border: 1px solid var(--line); border-radius: var(--r); background: var(--field, var(--bg)); color: var(--ink); font: inherit; }
+.lk button { min-height: 40px; padding: 6px 14px; border: 0; border-radius: var(--r); background: var(--fill); color: var(--on); font: inherit; font-weight: 600; cursor: pointer; }
+.lk .sw { display: inline-flex; align-items: center; gap: 8px; padding: 6px 2px; background: none; color: var(--ink); font-weight: 400; box-shadow: none; }
+.lk .sw i { width: 40px; height: 24px; flex: none; border: 2px solid var(--ink); border-radius: 12px; display: flex; align-items: center; padding: 0 3px; }
+.lk .sw i::before { content: ""; width: 14px; height: 14px; border-radius: 50%; background: var(--ink); }
+.lk .sw[aria-checked="true"] i { justify-content: flex-end; background: var(--fill); border-color: var(--fill); }
+.lk .sw[aria-checked="true"] i::before { background: var(--on); }
+.lk :focus-visible { outline: 2px solid var(--ring); outline-offset: 2px; }
+.lk p { flex-basis: 100%; margin: 0; font-size: 13px; }
+.lk { --bg: #5b3a1e; --ink: #fff4dc; --line: #2c1a0b; --fill: #d9c9a8; --on: #2c1a0b; --ring: #fff; --field: #fff8dc; }
+.lk input { color: #2c1a0b; box-shadow: inset 0 2px 5px rgba(0,0,0,.45); }
+.lk .go { background: linear-gradient(#fbf3df,#c9b489); border: 1px solid #2c1a0b; box-shadow: inset 0 1px 0 #fff, 0 2px 4px rgba(0,0,0,.5); text-shadow: 0 1px 0 rgba(255,255,255,.6); }
+.lk .go:active { background: linear-gradient(#b9a375,#e2d3ae); box-shadow: inset 0 2px 5px rgba(0,0,0,.5); }
+.lk .sw i { border: 1px solid #2c1a0b; background: linear-gradient(#777,#aaa); box-shadow: inset 0 2px 4px rgba(0,0,0,.6); }
+.lk .sw i::before { width: 18px; height: 18px; background: radial-gradient(circle at 35% 30%,#fff,#bbb); box-shadow: 0 1px 3px rgba(0,0,0,.6); }
+.lk .sw[aria-checked="true"] i { background: linear-gradient(#2e7d32,#66bb6a); border-color: #2c1a0b; }
+.lk .sw[aria-checked="true"] i::before { background: radial-gradient(circle at 35% 30%,#fff,#bbb); }
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}}
+`;
+
+// The script of the pattern, the same as on its page. Here, "document" is only this copy.
+function start(document) {
+document.querySelectorAll('.s-skeu:not([data-started])').forEach(demo => {
+  demo.dataset.started = '';
+  const $ = (s, r = demo) => r.querySelector(s), $$ = (s, r = demo) => [...r.querySelectorAll(s)];
+
+  // generic toggles
+  $$('[data-toggle]').forEach(b=>b.addEventListener('click',()=>b.setAttribute('aria-pressed',b.getAttribute('aria-pressed')!=='true')));
+});
+
+(() => {
+  const form = document.querySelector('.lk'), field = document.querySelector('#lk-n'), say = document.querySelector('#lk-s'), sw = document.querySelector('.lk .sw'), stage = document.querySelector('.stage');
+  const on = () => sw.getAttribute('aria-checked') === 'true';
+  form.addEventListener('submit', e => { e.preventDefault(); const n = field.value.trim();
+    if (!n) { field.setAttribute('aria-invalid', 'true'); say.textContent = 'Type a name first.'; field.focus(); return; }
+    field.removeAttribute('aria-invalid'); say.textContent = 'Saved for ' + n + '. Reminders are ' + (on() ? 'on.' : 'off.'); });
+  sw.addEventListener('click', () => { sw.setAttribute('aria-checked', String(!on())); say.textContent = 'Reminders are ' + (on() ? 'on.' : 'off.'); });
+  // the buttons and links in the picture above belong to an example page
+  stage.addEventListener('click', e => { const b = e.target.closest('button:not([data-toggle]):not([role=switch]), a'); if (b) say.textContent = 'This is a part of the picture. Press the controls here.'; });
+})();
+}
+
+// What the script gets. All of it stops when "signal" stops.
+function own(root, signal) {
+  return [
+    {
+      querySelector: s => root.querySelector(s),
+      querySelectorAll: s => root.querySelectorAll(s)
+    }
+  ];
+}
+
+class KuiSkeuo extends (globalThis.HTMLElement || class {}) {
+  #life = null;
+  connectedCallback() {
+    if (this.#life) return;   // it was only moved
+    const root = this.shadowRoot || this.attachShadow({ mode: 'open' }), { signal } = this.#life = new AbortController();
+    root.innerHTML = '<style>' + css + '</style>' + html;
+    start(...own(root, signal));
+  }
+  disconnectedCallback() {
+    queueMicrotask(() => { if (!this.isConnected && this.#life) { this.#life.abort(); this.#life = null; } });
+  }
+}
+if (globalThis.customElements && !customElements.get('kui-skeuo')) customElements.define('kui-skeuo', KuiSkeuo);
+}
+</script>
+<script>
+// Flat design, from kindofui: https://kindofui.vercel.app/patterns/flat
+// SPDX-License-Identifier: MIT-0
+// Use it as <kui-flat></kui-flat>. To change the text or the look, edit "html" and "css" below, then reload the page.
+{
+const html = `
+<div class="stage s-flat">
+    <div class="w2 h2" style="background:#1976d2"><i>✉</i><span>Mail · 3 new</span></div>
+    <div style="background:#fb8c00;color:#151821"><i>☀</i><span>31°</span></div>
+    <div style="background:#2e7d32"><i>♫</i><span>Music</span></div>
+    <div class="w2" style="background:#8e24aa"><i>◷</i><span>Meeting at 10:30</span></div>
+    <div style="background:#d32f2f"><i>⌂</i><span>Home</span></div>
+    <div style="background:#00796b"><i>✎</i><span>Notes</span></div>
+    <div class="w2" style="background:#3949ab"><i>☷</i><span>Calendar</span></div>
+  </div>
+
+<form class="lk" novalidate>
+  <div class="f"><label for="lk-n">Your name</label><input id="lk-n" autocomplete="off" aria-describedby="lk-s"></div>
+  <button type="submit" class="go">Save</button>
+  <button type="button" class="sw" role="switch" aria-checked="false"><i></i>Reminders</button>
+  <p id="lk-s" role="status">Nothing is saved yet.</p>
+</form>
+`;
+
+const css = `
+:host { display: block; }
+:host([hidden]) { display: none; }
+/* the tag styles of your page do not change this demo */
+.s-flat :where(i) { all: revert; }
+/* base styles the site gives every demo (scoped to this demo) */
+.s-flat, .s-flat *, .s-flat *::before, .s-flat *::after { box-sizing: border-box; }
+.s-flat { position: relative; height: 290px; border-bottom: 1px solid transparent; overflow: hidden auto; overflow-wrap: break-word; font: 15px/1.55 system-ui, sans-serif; color: #1f2430; color-scheme: light; }
+.s-flat button { font: inherit; cursor: pointer; }
+.s-flat { background: #263238; padding: 12px; display: grid; grid-template-columns: repeat(4,1fr); grid-template-rows: repeat(3,1fr); gap: 6px; color: #fff; font-family: "Segoe UI",system-ui,sans-serif; }
+.s-flat div { padding: 8px; display: flex; flex-direction: column; justify-content: space-between; font-size: 11px; }
+.s-flat i { font-style: normal; font-size: 22px; line-height: 1; }
+.s-flat .w2 { grid-column: span 2; }
+.s-flat .h2 { grid-row: span 2; }
+.lk, .lk * { box-sizing: border-box; }
+.lk { --bg: #fff; --ink: #1f2430; --line: #767d8a; --fill: #1f2430; --on: #fff; --r: 6px; --ring: #3557e0; margin: 0; padding: 16px; display: flex; flex-wrap: wrap; align-items: end; gap: 12px; background: var(--bg); color: var(--ink); font: 14px/1.4 system-ui, sans-serif; }
+.lk .f { flex: 1 1 150px; min-width: 0; display: grid; gap: 4px; }
+.lk label { font-size: 13px; }
+.lk input { width: 100%; min-height: 40px; padding: 6px 10px; border: 1px solid var(--line); border-radius: var(--r); background: var(--field, var(--bg)); color: var(--ink); font: inherit; }
+.lk button { min-height: 40px; padding: 6px 14px; border: 0; border-radius: var(--r); background: var(--fill); color: var(--on); font: inherit; font-weight: 600; cursor: pointer; }
+.lk .sw { display: inline-flex; align-items: center; gap: 8px; padding: 6px 2px; background: none; color: var(--ink); font-weight: 400; box-shadow: none; }
+.lk .sw i { width: 40px; height: 24px; flex: none; border: 2px solid var(--ink); border-radius: 12px; display: flex; align-items: center; padding: 0 3px; }
+.lk .sw i::before { content: ""; width: 14px; height: 14px; border-radius: 50%; background: var(--ink); }
+.lk .sw[aria-checked="true"] i { justify-content: flex-end; background: var(--fill); border-color: var(--fill); }
+.lk .sw[aria-checked="true"] i::before { background: var(--on); }
+.lk :focus-visible { outline: 2px solid var(--ring); outline-offset: 2px; }
+.lk p { flex-basis: 100%; margin: 0; font-size: 13px; }
+.lk { --bg: #263238; --ink: #fff; --line: #fff; --fill: #fb8c00; --on: #151821; --r: 0; --ring: #fff; --field: #37474f; }
+.lk input { border-width: 0 0 2px; }
+.lk .go:hover { background: #ffa726; }
+.lk .go:active { background: #ffcc80; }
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}}
+`;
+
+// The script of the pattern, the same as on its page. Here, "document" is only this copy.
+function start(document) {
+
+(() => {
+  const form = document.querySelector('.lk'), field = document.querySelector('#lk-n'), say = document.querySelector('#lk-s'), sw = document.querySelector('.lk .sw'), stage = document.querySelector('.stage');
+  const on = () => sw.getAttribute('aria-checked') === 'true';
+  form.addEventListener('submit', e => { e.preventDefault(); const n = field.value.trim();
+    if (!n) { field.setAttribute('aria-invalid', 'true'); say.textContent = 'Type a name first.'; field.focus(); return; }
+    field.removeAttribute('aria-invalid'); say.textContent = 'Saved for ' + n + '. Reminders are ' + (on() ? 'on.' : 'off.'); });
+  sw.addEventListener('click', () => { sw.setAttribute('aria-checked', String(!on())); say.textContent = 'Reminders are ' + (on() ? 'on.' : 'off.'); });
+  // the buttons and links in the picture above belong to an example page
+  stage.addEventListener('click', e => { const b = e.target.closest('button:not([data-toggle]):not([role=switch]), a'); if (b) say.textContent = 'This is a part of the picture. Press the controls here.'; });
+})();
+}
+
+// What the script gets. All of it stops when "signal" stops.
+function own(root, signal) {
+  return [
+    {
+      querySelector: s => root.querySelector(s)
+    }
+  ];
+}
+
+class KuiFlat extends (globalThis.HTMLElement || class {}) {
+  #life = null;
+  connectedCallback() {
+    if (this.#life) return;   // it was only moved
+    const root = this.shadowRoot || this.attachShadow({ mode: 'open' }), { signal } = this.#life = new AbortController();
+    root.innerHTML = '<style>' + css + '</style>' + html;
+    start(...own(root, signal));
+  }
+  disconnectedCallback() {
+    queueMicrotask(() => { if (!this.isConnected && this.#life) { this.#life.abort(); this.#life = null; } });
+  }
+}
+if (globalThis.customElements && !customElements.get('kui-flat')) customElements.define('kui-flat', KuiFlat);
+}
+</script>
+</body>
+</html>

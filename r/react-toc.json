@@ -1,0 +1,25 @@
+{
+ "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+ "name": "react-toc",
+ "type": "registry:item",
+ "title": "Table of contents (scroll spy) for React",
+ "description": "A list of the page's sections that highlights where you are as you scroll, and jumps to a section when you click it.",
+ "categories": [
+  "navigation"
+ ],
+ "files": [
+  {
+   "path": "react/toc.tsx",
+   "type": "registry:file",
+   "target": "~/src/kindofui/react/toc.tsx",
+   "content": "// Table of contents (scroll spy), from kindofui: https://kindofui.vercel.app/patterns/toc\n// SPDX-License-Identifier: MIT-0\n'use client';\nimport { useEffect, useId, useState } from 'react';\nimport type { ComponentProps, ReactNode, RefObject } from 'react';\nimport './toc.css';\n\nexport type TableOfContentsProps = Omit<ComponentProps<'nav'>, 'title' | 'children'> & {\n  title: ReactNode;\n  /** The id of each heading in the text, in the same order. */\n  sections: readonly { id: string; label: ReactNode }[];\n  /** The box that scrolls. Leave it out when the page itself scrolls. */\n  box?: RefObject<HTMLElement | null>;\n  /** How far above a heading the scroll stops, in pixels. Use the height of a sticky bar. */\n  offset?: number;\n};\n\n/** Marks the section that people read now, and jumps to a section. */\nexport function TableOfContents({ title, sections, box, offset = 14, className = '', ...rest }: TableOfContentsProps) {\n  const titleId = useId();\n  const [now, setNow] = useState(sections[0]?.id);\n  const list = sections.map(s => s.id).join(' ');\n\n  useEffect(() => {\n    const area = box?.current ?? null, target = area ?? window;\n    const look = () => {\n      const top = (area ? area.getBoundingClientRect().top : 0) + offset + 16, ids = list.split(' ');\n      const above = ids.filter(id => { const h = document.getElementById(id); return h && h.getBoundingClientRect().top <= top; });\n      // At the very end the last section counts, also when it is too short to reach the top.\n      const end = area ? area.scrollTop > 0 && area.scrollTop + area.clientHeight >= area.scrollHeight - 1 : window.scrollY > 0 && window.scrollY + window.innerHeight >= document.documentElement.scrollHeight - 1;\n      setNow(end ? ids.at(-1) : above.at(-1) ?? ids[0]);\n    };\n    look();\n    target.addEventListener('scroll', look, { passive: true });\n    return () => target.removeEventListener('scroll', look);\n  }, [box, list, offset]);\n\n  const go = (id: string) => {\n    const heading = document.getElementById(id), area = box?.current;\n    if (!heading) return;\n    const up = heading.getBoundingClientRect().top - (area ? area.getBoundingClientRect().top : 0) - offset;\n    const behavior = matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth';\n    (area ?? window).scrollBy({ top: up, behavior });\n    // The next Tab starts from the section.\n    if (!heading.hasAttribute('tabindex')) heading.tabIndex = -1;\n    heading.focus({ preventScroll: true });\n  };\n\n  return (\n    <nav aria-labelledby={titleId} {...rest} className={`kui-toc tc ${className}`.trim()}>\n      <b id={titleId}>{title}</b>\n      {sections.map(s => <a key={s.id} href={`#${s.id}`} className={s.id === now ? 'on' : undefined} aria-current={s.id === now ? 'location' : undefined} onClick={e => { if (e.ctrlKey || e.metaKey || e.shiftKey) return; e.preventDefault(); go(s.id); }}>{s.label}</a>)}\n    </nav>\n  );\n}\n"
+  },
+  {
+   "path": "react/toc.css",
+   "type": "registry:file",
+   "target": "~/src/kindofui/react/toc.css",
+   "content": "/* Table of contents (scroll spy), from kindofui: https://kindofui.vercel.app/patterns/toc\n   SPDX-License-Identifier: MIT-0 */\n.kui-toc { --display: \"Bricolage Grotesque\",system-ui,sans-serif; --mono: \"JetBrains Mono\",ui-monospace,monospace; position: relative; overflow-wrap: break-word; font: 15px/1.55 system-ui, sans-serif; color-scheme: light; display: grid; color: #1f2430; font-size: 12px; }\n/* fonts used (all on Google Fonts): Bricolage Grotesque, JetBrains Mono */\n.kui-toc, .kui-toc *, .kui-toc *::before, .kui-toc *::after { box-sizing: border-box; }\n.kui-toc.tc { padding: 14px 10px; display: grid; grid-auto-rows: max-content; align-content: start; gap: 2px; border-right: 1px solid #eef0f3; }\n.kui-toc.tc b { font-size: 10px; text-transform: uppercase; letter-spacing: .08em; color: #6e6e6e; margin-bottom: 6px; }\n.kui-toc a { padding: 4px 8px; border-left: 2px solid #e3e6ec; color: #666; font-size: 12px; text-decoration: none; }\n.kui-toc a.on { border-color: #3557e0; color: #3557e0; font-weight: 600; }\n"
+  }
+ ],
+ "docs": "React 19 and TypeScript. Import from ./kindofui/react/toc. Help: https://kindofui.vercel.app/patterns/toc"
+}

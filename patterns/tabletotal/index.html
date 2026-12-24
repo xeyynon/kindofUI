@@ -1,0 +1,427 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script>try{var kt=localStorage.getItem("kui-theme");if(kt==="light"||kt==="dark")document.documentElement.setAttribute("data-theme",kt)}catch(e){}</script>
+<script>window.va=window.va||function(){(window.vaq=window.vaq||[]).push(arguments)};</script>
+<script defer src="/_vercel/insights/script.js"></script>
+<script>addEventListener("load",function(){try{navigator.serviceWorker.register("/sw.js").catch(function(){})}catch(e){}})</script>
+<title>Table total: live demo, when to use it and code | kindofui</title>
+<meta name="description" content="A total says what it adds up. When a filter hides rows, the total of the rows on the screen is not the total of everything. Name both totals.">
+<link rel="canonical" href="https://kindofui.vercel.app/patterns/tabletotal">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="kindofui">
+<meta property="og:title" content="Table total: live demo, when to use it and code | kindofui">
+<meta property="og:description" content="A total says what it adds up. When a filter hides rows, the total of the rows on the screen is not the total of everything. Name both totals.">
+<meta property="og:url" content="https://kindofui.vercel.app/patterns/tabletotal">
+<meta property="og:image" content="https://kindofui.vercel.app/docs/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" type="image/png" href="/patterns/icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&amp;family=Figtree:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@400;600&amp;display=swap">
+<style>
+:root{--k-bg:#eceff3;--k-surface:#fff;--k-fg:#151821;--k-muted:#596273;--k-line:#d5dae2;--k-field:#6f7888;--k-accent:#3557e0}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--k-bg:#0e1015;--k-surface:#171a21;--k-fg:#e7e9ee;--k-muted:#9aa3b2;--k-line:#2a2f3a;--k-field:#68717f;--k-accent:#8aa2ff;color-scheme:dark}}
+:root[data-theme="dark"]{--k-bg:#0e1015;--k-surface:#171a21;--k-fg:#e7e9ee;--k-muted:#9aa3b2;--k-line:#2a2f3a;--k-field:#68717f;--k-accent:#8aa2ff;color-scheme:dark}
+body{margin:0;background:var(--k-bg);color:var(--k-fg);font:400 16px/1.6 Figtree,system-ui,sans-serif}
+.k-page{max-width:760px;margin:0 auto;padding:0 max(16px,env(safe-area-inset-right,0px)) 64px max(16px,env(safe-area-inset-left,0px))}
+.k-page.k-wide{max-width:1240px}
+.k-top{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:4px 20px;min-height:68px;border-bottom:1px solid var(--k-line);margin-bottom:32px}
+.k-brand{font:700 25px/1.2 "Bricolage Grotesque",system-ui,sans-serif;color:var(--k-fg);text-decoration:none}
+.k-top nav{display:flex;gap:20px}
+.k-top a,.k-links a{display:inline-flex;align-items:center;min-height:44px}
+.k-page a{color:var(--k-fg);text-underline-offset:3px}
+.k-top nav a{font-size:14px;font-weight:500;text-decoration:none}
+.k-page a:hover{text-decoration:underline}
+.k-page a:focus-visible,.k-btn:focus-visible,.k-code pre:focus-visible,.k-add pre:focus-visible{outline:2px solid var(--k-accent);outline-offset:2px}
+.k-sec{margin:0 0 4px;font-size:14px;color:var(--k-muted)}
+.k-page h1{margin:0 0 12px;font:700 39px/1.12 "Bricolage Grotesque",system-ui,sans-serif;letter-spacing:-.02em;overflow-wrap:anywhere}
+.k-page h2.k-h{margin:40px 0 12px;font:700 25px/1.15 "Bricolage Grotesque",system-ui,sans-serif;letter-spacing:-.01em}
+.k-lead{margin:0 0 24px;font-size:20px;line-height:1.5}
+.k-demo{border:1px solid var(--k-line);border-radius:14px;overflow:hidden;background:var(--k-surface)}
+.k-facts{margin:24px 0 0}
+.k-facts div{padding:12px 0;border-bottom:1px solid var(--k-line)}
+.k-facts dt{font-weight:600}
+.k-facts dd{margin:0;color:var(--k-muted);overflow-wrap:anywhere}
+.k-facts ul{margin:0;padding:0 0 0 20px}
+.k-facts li{margin:2px 0}
+.k-sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.k-code,.k-add{margin:0 0 20px}
+.k-ch{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:8px}
+.k-ch h3{margin:0;font:600 16px/1.4 Figtree,system-ui,sans-serif}
+.k-code pre,.k-add pre{margin:0;max-height:360px;overflow:auto;padding:14px;border:1px solid var(--k-line);border-radius:10px;background:var(--k-surface);color:var(--k-fg);font:13px/1.55 "JetBrains Mono",ui-monospace,monospace;tab-size:2}
+.k-code pre.k-wrap{white-space:pre-wrap;overflow-wrap:anywhere}
+.k-more summary{display:list-item;padding:10px 0;font-weight:600;cursor:pointer}
+.k-more p{margin:0 0 12px;color:var(--k-muted)}
+.k-btn{min-height:36px;padding:0 12px;border:1px solid var(--k-line);border-radius:10px;background:var(--k-surface);color:var(--k-fg);font:500 14px/1.2 Figtree,system-ui,sans-serif;cursor:pointer}
+.k-btn:hover{border-color:var(--k-field)}
+.k-pick{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin:0 0 20px;padding:0;border:0;min-width:0}
+.k-pick[hidden],[data-k-fw][hidden]{display:none}
+.k-pick legend{float:left;margin-right:4px;padding:0;color:var(--k-muted)}
+.k-pick label{position:relative}
+.k-pick input{position:absolute;opacity:0;width:1px;height:1px}
+.k-pick span{display:inline-flex;align-items:center;min-height:36px;padding:0 14px;border:1px solid var(--k-line);border-radius:10px;background:var(--k-surface);font:500 14px/1.2 Figtree,system-ui,sans-serif;cursor:pointer}
+.k-pick input:checked+span{background:var(--k-fg);border-color:var(--k-fg);color:var(--k-bg)}
+.k-pick input:focus-visible+span{outline:2px solid var(--k-accent);outline-offset:2px}
+[data-k-fw]>p{margin:0 0 20px}
+[data-k-fw]>p code{font:14px/1.5 "JetBrains Mono",ui-monospace,monospace;overflow-wrap:anywhere}
+.k-shot{margin:6px 0 4px}
+.k-shot>a{display:block;width:fit-content;max-width:100%}
+.k-shot>a[hidden]{display:none}
+.k-shot img{display:block;max-width:100%;height:auto;border:1px solid var(--k-line);border-radius:8px;box-sizing:border-box}
+.k-shot figcaption{margin-top:10px}
+.k-shot figcaption p{margin:0 0 4px}
+.k-shot .k-small{font-size:14px}
+.k-shot b{font-weight:600;color:var(--k-fg)}
+.k-links{list-style:none;margin:0;padding:0}
+.k-links li{border-bottom:1px solid var(--k-line);padding:4px 0 10px}
+.k-links span{display:block;font-size:14px;color:var(--k-muted)}
+.k-wide .k-links{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,340px),1fr));gap:0 32px}
+.k-keys dl{margin:0}
+.k-keys dl>div{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2fr);gap:0 20px;padding:8px 0;border-bottom:1px solid var(--k-line)}
+.k-keys dd{margin:0;color:var(--k-muted)}
+.k-keys h3{margin:20px 0 4px;font:600 16px/1.4 Figtree,system-ui,sans-serif}
+.k-keys kbd{display:inline-block;padding:0 7px;border:1px solid var(--k-line);border-radius:6px;background:var(--k-surface);font:500 14px/1.6 Figtree,system-ui,sans-serif;white-space:nowrap}
+.k-keys p{margin:12px 0 0;font-size:14px;color:var(--k-muted)}
+.k-foot{margin-top:48px;font-size:14px;color:var(--k-muted)}
+@media (max-width:640px){.k-page h1{font-size:31px}.k-lead{font-size:16px}}
+@media (max-width:430px){.k-keys dl>div{grid-template-columns:minmax(0,1fr)}}
+@media (pointer:coarse){.k-btn,.k-pick span{min-height:44px}}
+@media (forced-colors:active){.k-pick input:checked+span{forced-color-adjust:none;background:Highlight;color:HighlightText}}
+@media (prefers-reduced-motion:reduce){.k-demo *,.k-demo *::before,.k-demo *::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}}
+</style>
+<style>
+:root { --body: "Figtree",system-ui,sans-serif; }
+/* fonts used (all on Google Fonts): Figtree */
+/* the tag styles of your page do not change this demo */
+.s-hdsum :where(input, label, form, p, table, caption, thead, tbody, tfoot, tr, th, td, b) { all: revert; }
+/* base styles the site gives every demo (scoped to this demo) */
+.s-hdsum, .s-hdsum *, .s-hdsum *::before, .s-hdsum *::after { box-sizing: border-box; }
+.s-hdsum { position: relative; height: 290px; border-bottom: 1px solid transparent; overflow: hidden auto; overflow-wrap: break-word; font: 15px/1.55 system-ui, sans-serif; color: #1f2430; color-scheme: light; }
+.s-hdsum button { font: inherit; cursor: pointer; }
+.s-hon { height: auto; min-height: 290px; background: #fff; color: #1f2430; padding: 11px 16px 10px; font: 13px/1.4 var(--body); display: flex; flex-direction: column; gap: 7px; }
+.s-hon:has([value="misleading"]:checked) .hon { display: none; }
+.s-hon:has([value="honest"]:checked) .mis { display: none; }
+.s-hon form { display: contents; }
+.s-hon .sw { display: flex; flex-wrap: wrap; align-self: flex-start; border: 1px solid #868e9c; border-radius: 8px; overflow: hidden; }
+.s-hon .sw label { position: relative; display: flex; }
+.s-hon .sw input { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: pointer; }
+.s-hon .sw span { min-height: 30px; display: flex; align-items: center; padding: 0 12px; font-weight: 500; }
+.s-hon .sw :checked+span { background: #1f2430; color: #fff; forced-color-adjust: none; }
+.s-hon .sw :focus-visible+span { outline: 2px solid #1d4ed8; outline-offset: -4px; box-shadow: inset 0 0 0 2px #fff; }
+.s-hon p { margin: 0; }
+.s-hon table { width: 100%; border-collapse: collapse; font-size: 13px; }
+.s-hon caption,.s-hon .cp { text-align: left; font-weight: 600; font-size: 14px; padding-bottom: 3px; }
+.s-hon th,.s-hon td { padding: 4px 0; border-top: 1px solid #e3e6ec; font-weight: 400; text-align: left; vertical-align: top; }
+.s-hon td,.s-hon th:last-child { text-align: right; padding-left: 12px; font-variant-numeric: tabular-nums; }
+.s-hon thead th { border: 0; font-size: 12px; color: #5b6475; }
+.s-hon :is(caption,tbody th) { overflow-wrap: anywhere; }
+.s-hon small { display: block; font-size: 12px; color: #5b6475; }
+.s-hon .say { margin-top: auto; font-size: 12.5px; }
+.s-hon .vh { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+.s-hdsum tfoot :is(th,td) { font-weight: 600; }
+.s-hdsum tfoot tr:first-child>* { border-color: #868e9c; }
+</style>
+<style>
+/* ---------- Break it: the bar under the open demo, in the look of the State menu (src/js/30-break-it.js) ---------- */
+.brk{display:flex;flex-wrap:wrap;gap:6px 16px;align-items:center;padding:10px 20px;border-bottom:1px solid var(--k-line,var(--line,#d5dae2));background:var(--k-surface,var(--surface,#fff));color:var(--k-muted,var(--muted,#596273));font:400 14px/1.5 system-ui,sans-serif;font-family:var(--body,Figtree,system-ui,sans-serif)}
+.brk .state-menu{flex:1 1 420px;padding:0;border:0;background:none}
+.brk-bar,.brk-set{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+.brk-set[hidden],.brk-set [hidden],.brk-in .state-menu,.brk-two:not(.brk-in) .brk-say{display:none}
+.brk button{min-height:36px;padding:0 12px;border:1px solid var(--k-field,var(--field-line,#6f7888));border-radius:8px;background:var(--k-surface,var(--surface,#fff));color:var(--k-fg,var(--fg,#151821));font:inherit;font-weight:500;cursor:pointer}
+.brk button[aria-pressed="true"]{border-color:var(--k-fg,var(--fg,#151821));background:var(--k-fg,var(--fg,#151821));color:var(--k-surface,var(--surface,#fff))}
+.brk .brk-reset{padding:0 4px;border-color:transparent;text-decoration:underline;text-underline-offset:3px}
+.brk .brk-reset[aria-disabled="true"]{color:var(--k-muted,var(--muted,#596273));text-decoration:none;cursor:default}
+.brk button:focus-visible{outline:2px solid var(--k-accent,var(--accent,#3557e0));outline-offset:2px}
+.brk-say{flex:1 1 300px;min-width:0;margin:0;font:inherit;overflow-wrap:anywhere}
+.brk-in .brk-bar{flex:1 1 100%}
+.brk-in .brk-say{min-height:42px;color:var(--k-fg,var(--fg,#151821))}
+.brk-away{display:none!important}
+.brk-box{position:relative;border-bottom:1px solid var(--k-line,var(--line,#d5dae2))}
+.brk-frame{position:absolute;top:0;left:0;display:block;width:100%;height:290px;margin:0 auto;border:0;visibility:hidden;background:#fff;color-scheme:light}
+.brk-frame.brk-on{position:static;visibility:visible}
+.brk-frame.brk-off{pointer-events:none}
+@media (pointer:coarse){.brk button{min-height:44px}}
+@media (forced-colors:active){.brk button[aria-pressed="true"]{forced-color-adjust:none;background:Highlight;color:HighlightText}}
+/* ---------- The focus ring of a demo that scrolls can be seen: inside the frame, or around a row in it (src/js/31-scroll-keys.js) ---------- */
+[data-roll]:focus-visible{outline:2px solid var(--ring,#3557e0);outline-offset:2px}
+.stage[data-roll]:focus-visible{outline-offset:-3px}
+</style>
+</head>
+<body>
+<div class="k-page">
+<header class="k-top"><a class="k-brand" href="/">kindofui</a><nav aria-label="Site"><a href="/patterns/">All patterns</a><a href="/guides/">Guides</a><a href="https://github.com/xeyynon/kindofUI">GitHub</a></nav></header>
+<main>
+<p class="k-sec">Honest data</p>
+<h1>Table total</h1>
+<p class="k-lead">A total says what it adds up. When a filter hides rows, the total of the rows on the screen is not the total of everything. Name both totals.</p>
+<div class="k-demo" role="group" aria-label="Live demo: Table total">
+<!-- The demo shows one screen in two versions. Build only "Honest". "Misleading" shows the mistake: do not copy it. Leave the switch and the line below the screen out of the product. -->
+<div class="stage s-hdsum s-hon">
+    <form onsubmit="return false"><div class="sw" role="radiogroup" aria-label="Version of this screen"><label><input type="radio" name="sum-v" value="misleading" checked=""><span>Misleading</span></label><label><input type="radio" name="sum-v" value="honest"><span>Honest</span></label></div></form>
+    <table>
+      <caption>Sales yesterday, area West</caption>
+      <thead><tr><th scope="col">Store</th><th scope="col">Sales</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">Hill Road</th><td>₹42,000</td></tr>
+        <tr><th scope="row">Lake View</th><td>₹38,500</td></tr>
+        <tr><th scope="row">Station</th><td>₹27,500</td></tr>
+      </tbody>
+      <tfoot>
+        <tr class="hon"><th scope="row">These 3 stores</th><td>₹1,08,000</td></tr>
+        <tr><th scope="row"><span class="mis">Total</span><span class="hon">All 8 stores, all areas</span></th><td>₹2,61,000</td></tr>
+      </tfoot>
+    </table>
+    <p class="say" role="status"><span class="mis"><b>Wrong decision:</b> The West team reports ₹2,61,000. Its 3 stores sold ₹1,08,000.</span><span class="hon"><b>Clear now:</b> The three rows add up to ₹1,08,000. The other number counts all areas.</span></p>
+  </div>
+
+</div>
+<dl class="k-facts">
+<div><dt>Also called</dt><dd>total row, summary row, grand total, subtotal.</dd></div>
+<div><dt>Good for</dt><dd>Sales reports, invoices and lists with a filter.</dd></div>
+<div><dt>Watch out</dt><dd>The word &quot;Total&quot; alone, when a filter or a page hides some rows.</dd></div>
+<div><dt>Use something else when</dt><dd><ul><li>The list is cut, and people need to know how long it is: <a href="/patterns/cutlist">Results count for a cut list</a></li><li>People compare the rows and need no total: <a href="/patterns/datatable">Sortable data table</a></li></ul></dd></div>
+<div><dt>Make it work for everyone</dt><dd><ul><li>Make the name of each total a row header, so screen readers read it with the number. WCAG 2.2, Info and Relationships (1.3.1). The demo does this.</li></ul></dd></div>
+<div><dt>Source</dt><dd>Platform guide, <a href="https://analysisfunction.civilservice.gov.uk/policy-store/releasing-statistics-in-spreadsheets/#:~:text=the%20reported%20totals%20no%20longer%20equal%20the%20sum%20of%20the%20component%20parts.%20If%20this%20is%20the%20case%20it%20should%20be%20communicated%20clearly">UK Government Analysis Function, Releasing statistics in spreadsheets</a>: “the reported totals no longer equal the sum of the component parts. If this is the case it should be communicated clearly.” It backs: “A total says what it adds up”. It is only about totals that differ because of rounding. It does not cover a total that counts rows that are not on the screen. Quote found on 24 Dec 2026.</dd></div>
+<div><dt>Browser support</dt><dd>Works in all major browsers (Baseline Widely available). Browsers support every web feature that the site found in this code.</dd></div>
+</dl>
+<section class="k-keys" aria-labelledby="k-keys">
+<h2 class="k-h" id="k-keys">Keys, tested</h2>
+<dl>
+<div><dt><kbd>Space</kbd></dt><dd>Chooses the radio button that has the focus.</dd></div>
+<div><dt><kbd>Down Arrow</kbd> or <kbd>Right Arrow</kbd></dt><dd>Goes to the next choice and chooses it. After the last one comes the first.</dd></div>
+<div><dt><kbd>Up Arrow</kbd> or <kbd>Left Arrow</kbd></dt><dd>Goes to the choice before it and chooses it. Before the first one comes the last.</dd></div>
+<div><dt><kbd>Tab</kbd></dt><dd>Goes to the chosen radio button. The next Tab leaves the group.</dd></div>
+</dl>
+<p>Real key presses in Chromium 158 on Windows, 25 December 2026. Not tested: other browsers and screen readers. W3C guide: <a href="https://www.w3.org/WAI/ARIA/apg/patterns/radio/">Radio group</a>.</p>
+</section>
+<h2 class="k-h">Prompt for an AI assistant</h2>
+<div class="k-code"><div class="k-ch"><h3>Prompt</h3><button type="button" class="k-btn" data-k-copy aria-label="Copy Prompt">Copy</button></div><pre tabindex="0" role="region" aria-label="Prompt" class="k-wrap"><code>Show data honestly in my app with this pattern: Table total.
+
+What it is: A total says what it adds up. When a filter hides rows, the total of the rows on the screen is not the total of everything. Name both totals.
+Also called: total row, summary row, grand total, subtotal
+Good for: Sales reports, invoices and lists with a filter.
+Watch out: The word &quot;Total&quot; alone, when a filter or a page hides some rows.
+Use something else when:
+- The list is cut, and people need to know how long it is: Results count for a cut list
+- People compare the rows and need no total: Sortable data table
+Make it work for everyone:
+- Make the name of each total a row header, so screen readers read it with the number. WCAG 2.2, Info and Relationships (1.3.1). The demo does this.
+Source: Platform guide, UK Government Analysis Function, &quot;Releasing statistics in spreadsheets&quot;: &quot;the reported totals no longer equal the sum of the component parts. If this is the case it should be communicated clearly.&quot; It backs: &quot;A total says what it adds up&quot;. It is only about totals that differ because of rounding. It does not cover a total that counts rows that are not on the screen. https://analysisfunction.civilservice.gov.uk/policy-store/releasing-statistics-in-spreadsheets/ (quote found on 24 Dec 2026)
+Browser support: Works in all major browsers (Baseline Widely available). Browsers support every web feature that the site found in this code.
+
+Requirements:
+1. Match my existing stack, components and design tokens. If I have none, use semantic HTML, CSS and a little vanilla JavaScript.
+2. Every control must work with the keyboard and show a visible focus ring.
+3. Keep text contrast at WCAG AA or better (4.5:1 for body text, 3:1 for large text and icons).
+4. Respect prefers-reduced-motion. Keep any motion calm and short.
+5. Make it work from 320px wide to large desktops, with no sideways scroll.
+6. Use realistic content instead of lorem ipsum. Do not add features that I did not ask for.
+7. Target browsers: use web features that are Baseline Widely available. If you use newer ones (see Browser support), add a fallback.
+
+Use the kindofui reference code below for the look and behaviour. Adapt it to my project. Do not paste it as is.
+
+Must do with the keyboard:
+- Space: Chooses the radio button that has the focus.
+- Down Arrow or Right Arrow: Goes to the next choice and chooses it. After the last one comes the first.
+- Up Arrow or Left Arrow: Goes to the choice before it and chooses it. Before the first one comes the last.
+- Tab: Goes to the chosen radio button. The next Tab leaves the group.
+Real key presses in Chromium 158 on Windows, 25 December 2026. Not tested: other browsers and screen readers.
+
+Important: The demo shows one screen in two versions. Build only &quot;Honest&quot;. &quot;Misleading&quot; shows the mistake: do not copy it. Leave the switch and the line below the screen out of the product.</code></pre></div>
+<h2 class="k-h">Code</h2>
+<fieldset class="k-pick" id="k-pick" hidden><legend>Code for</legend><label><input type="radio" name="k-fw" value="HTML" checked><span>HTML</span></label><label><input type="radio" name="k-fw" value="React"><span>React</span></label><label><input type="radio" name="k-fw" value="Vue"><span>Vue</span></label></fieldset>
+<div data-k-fw="HTML">
+<div class="k-code"><div class="k-ch"><h3>HTML</h3><button type="button" class="k-btn" data-k-copy aria-label="Copy HTML">Copy</button></div><pre tabindex="0" role="region" aria-label="HTML"><code>&lt;!-- The demo shows one screen in two versions. Build only &quot;Honest&quot;. &quot;Misleading&quot; shows the mistake: do not copy it. Leave the switch and the line below the screen out of the product. --&gt;
+&lt;div class=&quot;stage s-hdsum s-hon&quot;&gt;
+    &lt;form onsubmit=&quot;return false&quot;&gt;&lt;div class=&quot;sw&quot; role=&quot;radiogroup&quot; aria-label=&quot;Version of this screen&quot;&gt;&lt;label&gt;&lt;input type=&quot;radio&quot; name=&quot;sum-v&quot; value=&quot;misleading&quot; checked=&quot;&quot;&gt;&lt;span&gt;Misleading&lt;/span&gt;&lt;/label&gt;&lt;label&gt;&lt;input type=&quot;radio&quot; name=&quot;sum-v&quot; value=&quot;honest&quot;&gt;&lt;span&gt;Honest&lt;/span&gt;&lt;/label&gt;&lt;/div&gt;&lt;/form&gt;
+    &lt;table&gt;
+      &lt;caption&gt;Sales yesterday, area West&lt;/caption&gt;
+      &lt;thead&gt;&lt;tr&gt;&lt;th scope=&quot;col&quot;&gt;Store&lt;/th&gt;&lt;th scope=&quot;col&quot;&gt;Sales&lt;/th&gt;&lt;/tr&gt;&lt;/thead&gt;
+      &lt;tbody&gt;
+        &lt;tr&gt;&lt;th scope=&quot;row&quot;&gt;Hill Road&lt;/th&gt;&lt;td&gt;₹42,000&lt;/td&gt;&lt;/tr&gt;
+        &lt;tr&gt;&lt;th scope=&quot;row&quot;&gt;Lake View&lt;/th&gt;&lt;td&gt;₹38,500&lt;/td&gt;&lt;/tr&gt;
+        &lt;tr&gt;&lt;th scope=&quot;row&quot;&gt;Station&lt;/th&gt;&lt;td&gt;₹27,500&lt;/td&gt;&lt;/tr&gt;
+      &lt;/tbody&gt;
+      &lt;tfoot&gt;
+        &lt;tr class=&quot;hon&quot;&gt;&lt;th scope=&quot;row&quot;&gt;These 3 stores&lt;/th&gt;&lt;td&gt;₹1,08,000&lt;/td&gt;&lt;/tr&gt;
+        &lt;tr&gt;&lt;th scope=&quot;row&quot;&gt;&lt;span class=&quot;mis&quot;&gt;Total&lt;/span&gt;&lt;span class=&quot;hon&quot;&gt;All 8 stores, all areas&lt;/span&gt;&lt;/th&gt;&lt;td&gt;₹2,61,000&lt;/td&gt;&lt;/tr&gt;
+      &lt;/tfoot&gt;
+    &lt;/table&gt;
+    &lt;p class=&quot;say&quot; role=&quot;status&quot;&gt;&lt;span class=&quot;mis&quot;&gt;&lt;b&gt;Wrong decision:&lt;/b&gt; The West team reports ₹2,61,000. Its 3 stores sold ₹1,08,000.&lt;/span&gt;&lt;span class=&quot;hon&quot;&gt;&lt;b&gt;Clear now:&lt;/b&gt; The three rows add up to ₹1,08,000. The other number counts all areas.&lt;/span&gt;&lt;/p&gt;
+  &lt;/div&gt;</code></pre></div>
+<div class="k-code"><div class="k-ch"><h3>CSS</h3><button type="button" class="k-btn" data-k-copy aria-label="Copy CSS">Copy</button></div><pre tabindex="0" role="region" aria-label="CSS"><code>:root { --body: &quot;Figtree&quot;,system-ui,sans-serif; }
+/* fonts used (all on Google Fonts): Figtree */
+/* the tag styles of your page do not change this demo */
+.s-hdsum :where(input, label, form, p, table, caption, thead, tbody, tfoot, tr, th, td, b) { all: revert; }
+/* base styles the site gives every demo (scoped to this demo) */
+.s-hdsum, .s-hdsum *, .s-hdsum *::before, .s-hdsum *::after { box-sizing: border-box; }
+.s-hdsum { position: relative; height: 290px; border-bottom: 1px solid transparent; overflow: hidden auto; overflow-wrap: break-word; font: 15px/1.55 system-ui, sans-serif; color: #1f2430; color-scheme: light; }
+.s-hdsum button { font: inherit; cursor: pointer; }
+.s-hon { height: auto; min-height: 290px; background: #fff; color: #1f2430; padding: 11px 16px 10px; font: 13px/1.4 var(--body); display: flex; flex-direction: column; gap: 7px; }
+.s-hon:has([value=&quot;misleading&quot;]:checked) .hon { display: none; }
+.s-hon:has([value=&quot;honest&quot;]:checked) .mis { display: none; }
+.s-hon form { display: contents; }
+.s-hon .sw { display: flex; flex-wrap: wrap; align-self: flex-start; border: 1px solid #868e9c; border-radius: 8px; overflow: hidden; }
+.s-hon .sw label { position: relative; display: flex; }
+.s-hon .sw input { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: pointer; }
+.s-hon .sw span { min-height: 30px; display: flex; align-items: center; padding: 0 12px; font-weight: 500; }
+.s-hon .sw :checked+span { background: #1f2430; color: #fff; forced-color-adjust: none; }
+.s-hon .sw :focus-visible+span { outline: 2px solid #1d4ed8; outline-offset: -4px; box-shadow: inset 0 0 0 2px #fff; }
+.s-hon p { margin: 0; }
+.s-hon table { width: 100%; border-collapse: collapse; font-size: 13px; }
+.s-hon caption,.s-hon .cp { text-align: left; font-weight: 600; font-size: 14px; padding-bottom: 3px; }
+.s-hon th,.s-hon td { padding: 4px 0; border-top: 1px solid #e3e6ec; font-weight: 400; text-align: left; vertical-align: top; }
+.s-hon td,.s-hon th:last-child { text-align: right; padding-left: 12px; font-variant-numeric: tabular-nums; }
+.s-hon thead th { border: 0; font-size: 12px; color: #5b6475; }
+.s-hon :is(caption,tbody th) { overflow-wrap: anywhere; }
+.s-hon small { display: block; font-size: 12px; color: #5b6475; }
+.s-hon .say { margin-top: auto; font-size: 12.5px; }
+.s-hon .vh { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+.s-hdsum tfoot :is(th,td) { font-weight: 600; }
+.s-hdsum tfoot tr:first-child&gt;* { border-color: #868e9c; }</code></pre></div>
+</div>
+<div data-k-fw="React" hidden>
+<div class="k-code"><div class="k-ch"><h3>Install</h3><button type="button" class="k-btn" data-k-copy aria-label="Copy Install">Copy</button></div><pre tabindex="0" role="region" aria-label="Install" class="k-wrap"><code>npx shadcn add https://kindofui.vercel.app/r/react-tabletotal.json</code></pre></div>
+<p>Run the command in the folder of your project. It adds two files to src/kindofui/react: tabletotal.tsx and tabletotal.css.</p>
+<div class="k-code"><div class="k-ch"><h3>Example</h3><button type="button" class="k-btn" data-k-copy aria-label="Copy Example">Copy</button></div><pre tabindex="0" role="region" aria-label="Example"><code>import { TotalsTable } from './kindofui/react/tabletotal';
+
+const rows = [{ name: 'Hill Road', value: 42000 }, { name: 'Lake View', value: 38500 }, { name: 'Station', value: 27500 }];
+
+export default function App() {
+  return (
+    &lt;TotalsTable caption=&quot;Sales yesterday, area West&quot; columns={['Store', 'Sales']} rows={rows} format={n =&gt; `₹${n.toLocaleString('en-IN')}`}
+      shown={`These ${rows.length} stores`} all={{ name: 'All 8 stores, all areas', value: 261000 }} /&gt;
+  );
+}</code></pre></div>
+<div class="k-code"><div class="k-ch"><h3>tabletotal.tsx</h3><button type="button" class="k-btn" data-k-copy aria-label="Copy tabletotal.tsx">Copy</button></div><pre tabindex="0" role="region" aria-label="tabletotal.tsx"><code>// Table total, from kindofui: https://kindofui.vercel.app/patterns/tabletotal
+// SPDX-License-Identifier: MIT-0
+import type { ComponentProps, ReactNode } from 'react';
+import './tabletotal.css';
+
+export type TotalsTableProps = Omit&lt;ComponentProps&lt;'div'&gt;, 'children'&gt; &amp; {
+  caption: ReactNode;
+  /** The names of the two columns. */
+  columns: readonly [ReactNode, ReactNode];
+  /** The rows on the screen, after the filter. */
+  rows: readonly { name: string; value: number }[];
+  /** Names the total of the rows on the screen, for example &quot;These 3 stores&quot;. The table adds it up. */
+  shown: ReactNode;
+  /** The total of everything. Say what it counts, for example &quot;All 8 stores, all areas&quot;. */
+  all?: { name: ReactNode; value: number };
+  /** Writes a number, for example as money. */
+  format?: (value: number) =&gt; string;
+};
+
+/** Each total says what it adds up. */
+export function TotalsTable({ caption, columns, rows, shown, all, format = String, className = '', ...rest }: TotalsTableProps) {
+  return (
+    &lt;div {...rest} className={`kui-tabletotal ${className}`.trim()}&gt;
+      &lt;table&gt;
+        &lt;caption&gt;{caption}&lt;/caption&gt;
+        &lt;thead&gt;&lt;tr&gt;&lt;th scope=&quot;col&quot;&gt;{columns[0]}&lt;/th&gt;&lt;th scope=&quot;col&quot;&gt;{columns[1]}&lt;/th&gt;&lt;/tr&gt;&lt;/thead&gt;
+        &lt;tbody&gt;{rows.map(r =&gt; &lt;tr key={r.name}&gt;&lt;th scope=&quot;row&quot;&gt;{r.name}&lt;/th&gt;&lt;td&gt;{format(r.value)}&lt;/td&gt;&lt;/tr&gt;)}&lt;/tbody&gt;
+        &lt;tfoot&gt;
+          &lt;tr&gt;&lt;th scope=&quot;row&quot;&gt;{shown}&lt;/th&gt;&lt;td&gt;{format(rows.reduce((sum, r) =&gt; sum + r.value, 0))}&lt;/td&gt;&lt;/tr&gt;
+          {all &amp;&amp; &lt;tr&gt;&lt;th scope=&quot;row&quot;&gt;{all.name}&lt;/th&gt;&lt;td&gt;{format(all.value)}&lt;/td&gt;&lt;/tr&gt;}
+        &lt;/tfoot&gt;
+      &lt;/table&gt;
+    &lt;/div&gt;
+  );
+}</code></pre></div>
+<div class="k-code"><div class="k-ch"><h3>tabletotal.css</h3><button type="button" class="k-btn" data-k-copy aria-label="Copy tabletotal.css">Copy</button></div><pre tabindex="0" role="region" aria-label="tabletotal.css"><code>/* Table total, from kindofui: https://kindofui.vercel.app/patterns/tabletotal
+   SPDX-License-Identifier: MIT-0 */
+.kui-tabletotal { --body: &quot;Figtree&quot;,system-ui,sans-serif; position: relative; overflow-wrap: break-word; color-scheme: light; height: auto; color: #1f2430; font: 13px/1.4 var(--body); display: flex; flex-direction: column; gap: 7px; }
+/* fonts used (all on Google Fonts): Figtree */
+.kui-tabletotal, .kui-tabletotal *, .kui-tabletotal *::before, .kui-tabletotal *::after { box-sizing: border-box; }
+.kui-tabletotal table { width: 100%; border-collapse: collapse; font-size: 13px; }
+.kui-tabletotal caption { text-align: left; font-weight: 600; font-size: 14px; padding-bottom: 3px; }
+.kui-tabletotal th, .kui-tabletotal td { padding: 4px 0; border-top: 1px solid #e3e6ec; font-weight: 400; text-align: left; vertical-align: top; }
+.kui-tabletotal td, .kui-tabletotal th:last-child { text-align: right; padding-left: 12px; font-variant-numeric: tabular-nums; }
+.kui-tabletotal thead th { border: 0; font-size: 12px; color: #5b6475; }
+.kui-tabletotal :is(caption,tbody th) { overflow-wrap: anywhere; }
+.kui-tabletotal tfoot :is(th,td) { font-weight: 600; }
+.kui-tabletotal tfoot tr:first-child&gt;* { border-color: #868e9c; }</code></pre></div>
+<p>This is a React 19 component with TypeScript types. It uses only React and plain CSS. The files are yours, so you can change them.</p>
+</div>
+<div data-k-fw="Vue" hidden>
+<p>An element makes no sense for this card. The demo shows a mistake next to the good version. Copy only the good version from the HTML choice.</p>
+</div>
+<h2 class="k-h">More in Honest data</h2>
+<ul class="k-links">
+<li><a href="/patterns/emptyreason">None, unknown or not applicable</a><span>A cell with no value can mean three things. None: somebody asked, and there is nothing. Unknown: nobody knows yet.</span></li>
+<li><a href="/patterns/smallbase">Percentage with its base</a><span>A percentage hides how many people answered. Put the count next to it, such as &quot;2 of 3 people&quot;. When only a few people answered, say so in words.</span></li>
+<li><a href="/patterns/estimate">Estimated value</a><span>An estimate comes from a method, not from a measurement. Write &quot;Estimate&quot; next to the number, say how you made it, and give the range.</span></li>
+<li><a href="/patterns/staledata">Stale data mark</a><span>When a source stops, its last numbers stay on the screen and look new. Write the time of the last update and how often a new one should come.</span></li>
+<li><a href="/patterns/zerobase">Bar chart from zero</a><span>People compare the lengths of the bars, so the axis of a bar chart starts at zero. When it starts higher, a small difference looks large.</span></li>
+</ul>
+</main>
+<footer class="k-foot"><a href="/#tabletotal">See this pattern in the full library</a></footer>
+<div id="k-say" role="status" style="position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)"></div>
+</div>
+<script>
+(() => {
+/* ---------- Break it, the button: only the open card and the pattern page have it. The first press loads the tool (src/break/break-it.js) ---------- */
+/* stands under the demo, in one bar with the State menu. code() gives the html, css and js that visitors copy. Returns a switch: true puts the bar in, false takes it out */
+function breakBar(stage, id, code) {
+  if (/^(kinetic|genz)$/.test(id)) return () => {};   /* a moving band of words and a collage: nothing to press, and their words run over the edges on purpose */
+  const root = document.createElement('div'); root.className = 'brk'; root.innerHTML = '<div class="brk-bar"><button type="button" class="brk-open" aria-expanded="false">Break it</button></div><p class="brk-say" role="status">Put this demo under stress. The result is measured here, in your browser.</p>';
+  const open = root.querySelector('button'), line = root.querySelector('p'); let tool = null, menu = null;
+  const load = () => window.kuiBreakIt ? 0 : new Promise((ok, no) => { const s = document.createElement('script'); s.src = '/patterns/break-it.js'; s.onload = ok; s.onerror = () => { s.remove(); no(); }; document.head.append(s); });
+  open.addEventListener('click', async () => { if (!tool) { try { await load(); } catch (_) { root.classList.remove('brk-two'); line.textContent = 'This tool did not load. Check the network, then press the button again.'; return; } root.classList.toggle('brk-two', !!menu); tool = tool || window.kuiBreakIt(stage, id, code, root); } tool(open.ariaExpanded !== 'true'); });
+  return on => { if (!on) { if (tool) tool(false); if (menu) stage.after(menu); root.remove(); return; }
+    menu = stage.parentNode.querySelector('.state-menu'); stage.after(root); if (!menu) return; root.prepend(menu); root.classList.add('brk-two');
+    /* "Long text" is in this bar, where it works together with the other stresses. The State menu keeps it in the code and in the prompt */
+    const o = [...menu.querySelectorAll('option')].find(x => x.textContent === 'Long text'); if (o) o.remove(); };
+}
+const st = document.querySelector('.k-demo .stage'), c = n => { const p = document.querySelector('[data-k-fw="HTML"] pre[aria-label="' + n + '"]'); return p ? p.textContent : ''; };
+breakBar(st, 'tabletotal', () => ({ html: c('HTML'), css: c('CSS'), js: c('JavaScript') }))(true);
+/* ---------- A demo that scrolls and holds nothing to focus: its frame takes the focus, so the arrow keys scroll it in every browser ---------- */
+/* Also on the pattern pages. Only while it scrolls. Copied code does not have it. A card is measured when it comes near the screen, not when the page loads */
+function rollKeys(stages) {
+  const FOC = 'a[href],button,input,select,textarea,summary,[tabindex],[contenteditable=true]', mine = new WeakMap();
+  const rolls = e => { const h = e.scrollHeight > e.clientHeight + 1, w = e.scrollWidth > e.clientWidth + 1; if ((!h && !w) || !e.clientWidth) return false; const c = e.ownerDocument.defaultView.getComputedStyle(e); return (h && /auto|scroll/.test(c.overflowY)) || (w && /auto|scroll/.test(c.overflowX)); };
+  const holds = e => [...e.querySelectorAll(FOC)].some(x => !mine.has(x) && x.tabIndex >= 0 && !x.disabled && x.checkVisibility({ visibilityProperty: true }));
+  function check(st) {
+    /* the keys of a list box or a menu come from its own control */
+    const all = [st, ...st.querySelectorAll('*')], on = all.filter(e => rolls(e) && (mine.has(e) || !e.matches('[tabindex="0"],input,select,textarea,[role=listbox],[role=menu]')) && !e.closest('[aria-hidden=true],[inert]') && !holds(e));
+    for (const e of all) {
+      if (on.includes(e)) { const add = mine.get(e) || {}; mine.set(e, add);
+        if (!e.hasAttribute('role') && /^(DIV|SPAN|PRE|FIGURE)$/.test(e.tagName)) add.role = 'group';
+        if (!e.hasAttribute('aria-label') && !e.hasAttribute('aria-labelledby')) add['aria-label'] = e === st ? 'Demo, scrolls' : 'Part of the demo, scrolls';
+        Object.assign(add, { tabindex: '0', 'data-roll': '' }); for (const k in add) if (e.getAttribute(k) !== add[k]) e.setAttribute(k, add[k]);
+      } else if (mine.has(e) && e !== e.ownerDocument.activeElement) { for (const k in mine.get(e)) e.removeAttribute(k); mine.delete(e); }
+    }
+  }
+  const wait = new Set(), soon = st => { if (!st || wait.has(st)) return; wait.add(st); setTimeout(() => { wait.delete(st); check(st); }, 300); };
+  const size = new ResizeObserver(es => es.forEach(x => soon(x.target)));
+  const words = new MutationObserver(ms => ms.forEach(m => soon((m.target.closest ? m.target : m.target.parentElement).closest('.stage'))));
+  const near = new IntersectionObserver(es => es.forEach(x => { if (!x.isIntersecting) return; near.unobserve(x.target); check(x.target); size.observe(x.target); words.observe(x.target, { childList: true, subtree: true, attributes: true, attributeFilter: ['hidden', 'data-state'] }); }), { rootMargin: '200px 0px' });
+  stages.forEach(st => near.observe(st));
+  return check;
+}
+window.kuiRolls = rollKeys([st]);
+})();
+</script>
+<script>
+(() => {
+  const say = document.getElementById('k-say');
+  document.querySelectorAll('[data-k-copy]').forEach(b => b.addEventListener('click', async () => {
+    const pre = b.closest('.k-code,.k-add').querySelector('pre'); let ok = true;
+    try { await navigator.clipboard.writeText(pre.textContent); } catch (_) { ok = false; const r = document.createRange(); r.selectNodeContents(pre); const s = getSelection(); s.removeAllRanges(); s.addRange(r); }
+    b.textContent = ok ? 'Copied' : 'Press Ctrl+C'; say.textContent = ok ? 'Copied' : 'The text is selected. Press Ctrl+C to copy it.';
+    setTimeout(() => { b.textContent = 'Copy'; say.textContent = ''; }, 2000);
+  }));
+})();
+(() => {
+  const pick = document.getElementById('k-pick'), show = v => document.querySelectorAll('[data-k-fw]').forEach(e => { e.hidden = e.dataset.kFw !== v; });
+  pick.hidden = false; let v = null; try { v = localStorage.getItem('kui-code'); } catch (_) {}
+  const old = [...pick.querySelectorAll('input')].find(i => i.value === v); if (old) old.checked = true;
+  show(pick.querySelector('input:checked').value);
+  pick.addEventListener('change', e => { show(e.target.value); try { localStorage.setItem('kui-code', e.target.value); } catch (_) {} });
+})();
+</script>
+</body>
+</html>

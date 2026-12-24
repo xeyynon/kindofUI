@@ -1,0 +1,379 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script>try{var kt=localStorage.getItem("kui-theme");if(kt==="light"||kt==="dark")document.documentElement.setAttribute("data-theme",kt)}catch(e){}</script>
+<script>window.va=window.va||function(){(window.vaq=window.vaq||[]).push(arguments)};</script>
+<script defer src="/_vercel/insights/script.js"></script>
+<script>addEventListener("load",function(){try{navigator.serviceWorker.register("/sw.js").catch(function(){})}catch(e){}})</script>
+<title>Command palette or search box? When to use each, with live demos | kindofui</title>
+<meta name="description" content="Use a command palette to run actions fast with the keyboard, and a search box to find content.">
+<link rel="canonical" href="https://kindofui.vercel.app/guides/command-palette-or-search-box">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="kindofui">
+<meta property="og:title" content="Command palette or search box? When to use each, with live demos | kindofui">
+<meta property="og:description" content="Use a command palette to run actions fast with the keyboard, and a search box to find content.">
+<meta property="og:url" content="https://kindofui.vercel.app/guides/command-palette-or-search-box">
+<meta property="og:image" content="https://kindofui.vercel.app/docs/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" type="image/png" href="/patterns/icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&amp;family=Figtree:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@400;600&amp;display=swap">
+<style>
+:root{--k-bg:#eceff3;--k-surface:#fff;--k-fg:#151821;--k-muted:#596273;--k-line:#d5dae2;--k-field:#6f7888;--k-accent:#3557e0}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--k-bg:#0e1015;--k-surface:#171a21;--k-fg:#e7e9ee;--k-muted:#9aa3b2;--k-line:#2a2f3a;--k-field:#68717f;--k-accent:#8aa2ff;color-scheme:dark}}
+:root[data-theme="dark"]{--k-bg:#0e1015;--k-surface:#171a21;--k-fg:#e7e9ee;--k-muted:#9aa3b2;--k-line:#2a2f3a;--k-field:#68717f;--k-accent:#8aa2ff;color-scheme:dark}
+body{margin:0;background:var(--k-bg);color:var(--k-fg);font:400 16px/1.6 Figtree,system-ui,sans-serif}
+.k-page{max-width:760px;margin:0 auto;padding:0 max(16px,env(safe-area-inset-right,0px)) 64px max(16px,env(safe-area-inset-left,0px))}
+.k-page.k-wide{max-width:1240px}
+.k-top{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:4px 20px;min-height:68px;border-bottom:1px solid var(--k-line);margin-bottom:32px}
+.k-brand{font:700 25px/1.2 "Bricolage Grotesque",system-ui,sans-serif;color:var(--k-fg);text-decoration:none}
+.k-top nav{display:flex;gap:20px}
+.k-top a,.k-links a{display:inline-flex;align-items:center;min-height:44px}
+.k-page a{color:var(--k-fg);text-underline-offset:3px}
+.k-top nav a{font-size:14px;font-weight:500;text-decoration:none}
+.k-page a:hover{text-decoration:underline}
+.k-page a:focus-visible,.k-btn:focus-visible,.k-code pre:focus-visible,.k-add pre:focus-visible{outline:2px solid var(--k-accent);outline-offset:2px}
+.k-sec{margin:0 0 4px;font-size:14px;color:var(--k-muted)}
+.k-page h1{margin:0 0 12px;font:700 39px/1.12 "Bricolage Grotesque",system-ui,sans-serif;letter-spacing:-.02em;overflow-wrap:anywhere}
+.k-page h2.k-h{margin:40px 0 12px;font:700 25px/1.15 "Bricolage Grotesque",system-ui,sans-serif;letter-spacing:-.01em}
+.k-lead{margin:0 0 24px;font-size:20px;line-height:1.5}
+.k-demo{border:1px solid var(--k-line);border-radius:14px;overflow:hidden;background:var(--k-surface)}
+.k-facts{margin:24px 0 0}
+.k-facts div{padding:12px 0;border-bottom:1px solid var(--k-line)}
+.k-facts dt{font-weight:600}
+.k-facts dd{margin:0;color:var(--k-muted);overflow-wrap:anywhere}
+.k-facts ul{margin:0;padding:0 0 0 20px}
+.k-facts li{margin:2px 0}
+.k-sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.k-code,.k-add{margin:0 0 20px}
+.k-ch{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:8px}
+.k-ch h3{margin:0;font:600 16px/1.4 Figtree,system-ui,sans-serif}
+.k-code pre,.k-add pre{margin:0;max-height:360px;overflow:auto;padding:14px;border:1px solid var(--k-line);border-radius:10px;background:var(--k-surface);color:var(--k-fg);font:13px/1.55 "JetBrains Mono",ui-monospace,monospace;tab-size:2}
+.k-code pre.k-wrap{white-space:pre-wrap;overflow-wrap:anywhere}
+.k-more summary{display:list-item;padding:10px 0;font-weight:600;cursor:pointer}
+.k-more p{margin:0 0 12px;color:var(--k-muted)}
+.k-btn{min-height:36px;padding:0 12px;border:1px solid var(--k-line);border-radius:10px;background:var(--k-surface);color:var(--k-fg);font:500 14px/1.2 Figtree,system-ui,sans-serif;cursor:pointer}
+.k-btn:hover{border-color:var(--k-field)}
+.k-pick{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin:0 0 20px;padding:0;border:0;min-width:0}
+.k-pick[hidden],[data-k-fw][hidden]{display:none}
+.k-pick legend{float:left;margin-right:4px;padding:0;color:var(--k-muted)}
+.k-pick label{position:relative}
+.k-pick input{position:absolute;opacity:0;width:1px;height:1px}
+.k-pick span{display:inline-flex;align-items:center;min-height:36px;padding:0 14px;border:1px solid var(--k-line);border-radius:10px;background:var(--k-surface);font:500 14px/1.2 Figtree,system-ui,sans-serif;cursor:pointer}
+.k-pick input:checked+span{background:var(--k-fg);border-color:var(--k-fg);color:var(--k-bg)}
+.k-pick input:focus-visible+span{outline:2px solid var(--k-accent);outline-offset:2px}
+[data-k-fw]>p{margin:0 0 20px}
+[data-k-fw]>p code{font:14px/1.5 "JetBrains Mono",ui-monospace,monospace;overflow-wrap:anywhere}
+.k-shot{margin:6px 0 4px}
+.k-shot>a{display:block;width:fit-content;max-width:100%}
+.k-shot>a[hidden]{display:none}
+.k-shot img{display:block;max-width:100%;height:auto;border:1px solid var(--k-line);border-radius:8px;box-sizing:border-box}
+.k-shot figcaption{margin-top:10px}
+.k-shot figcaption p{margin:0 0 4px}
+.k-shot .k-small{font-size:14px}
+.k-shot b{font-weight:600;color:var(--k-fg)}
+.k-links{list-style:none;margin:0;padding:0}
+.k-links li{border-bottom:1px solid var(--k-line);padding:4px 0 10px}
+.k-links span{display:block;font-size:14px;color:var(--k-muted)}
+.k-wide .k-links{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,340px),1fr));gap:0 32px}
+.k-keys dl{margin:0}
+.k-keys dl>div{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2fr);gap:0 20px;padding:8px 0;border-bottom:1px solid var(--k-line)}
+.k-keys dd{margin:0;color:var(--k-muted)}
+.k-keys h3{margin:20px 0 4px;font:600 16px/1.4 Figtree,system-ui,sans-serif}
+.k-keys kbd{display:inline-block;padding:0 7px;border:1px solid var(--k-line);border-radius:6px;background:var(--k-surface);font:500 14px/1.6 Figtree,system-ui,sans-serif;white-space:nowrap}
+.k-keys p{margin:12px 0 0;font-size:14px;color:var(--k-muted)}
+.k-foot{margin-top:48px;font-size:14px;color:var(--k-muted)}
+@media (max-width:640px){.k-page h1{font-size:31px}.k-lead{font-size:16px}}
+@media (max-width:430px){.k-keys dl>div{grid-template-columns:minmax(0,1fr)}}
+@media (pointer:coarse){.k-btn,.k-pick span{min-height:44px}}
+@media (forced-colors:active){.k-pick input:checked+span{forced-color-adjust:none;background:Highlight;color:HighlightText}}
+@media (prefers-reduced-motion:reduce){.k-demo *,.k-demo *::before,.k-demo *::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}}
+</style>
+<style>
+.k-two{display:grid;grid-template-columns:minmax(0,1fr);gap:0 32px}
+.k-two:first-of-type h2.k-h{margin-top:24px}
+.k-to{margin:0}
+.k-to a{display:inline-flex;align-items:center;min-height:44px;font-size:14px}
+.k-page ul.k-when{margin:0;padding:0 0 0 20px}
+.k-when li{margin:4px 0}
+.k-only,.k-cost{margin:0;font-size:14px;color:var(--k-muted)}
+.k-cost{margin-top:12px;font-size:inherit;color:inherit}
+.k-vs{width:100%;border-collapse:collapse;table-layout:fixed;text-align:left}
+.k-vs th,.k-vs td{padding:12px 16px 12px 0;border-bottom:1px solid var(--k-line);vertical-align:top;font-weight:400;overflow-wrap:break-word}
+.k-vs thead th,.k-vs tbody th{font-weight:600}
+.k-vs th:first-child{width:28%}
+.k-src p{margin:0 0 12px;color:var(--k-muted);overflow-wrap:anywhere}
+@media (min-width:900px){.k-two{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:640px){.k-vs{font-size:14px}.k-vs th,.k-vs td{padding-right:10px;hyphens:auto}.k-vs th:first-child{width:27%}}
+</style>
+</head>
+<body>
+<div class="k-page k-wide">
+<header class="k-top"><a class="k-brand" href="/">kindofui</a><nav aria-label="Site"><a href="/patterns/">All patterns</a><a href="/guides/">Guides</a><a href="https://github.com/xeyynon/kindofUI">GitHub</a></nav></header>
+<main>
+<p class="k-sec"><a href="/guides/">Guides</a>, menus and search</p>
+<h1>Command palette or search box?</h1>
+<p class="k-lead">Use a command palette to run actions fast with the keyboard, and a search box to find content.</p>
+<div class="k-two">
+<section aria-labelledby="k-a">
+<h2 class="k-h" id="k-a">Command palette</h2>
+<div class="k-demo" role="group" aria-label="Live demo: Command palette"><kui-cmdk></kui-cmdk></div>
+<p class="k-to"><a href="/patterns/cmdk">Code and full advice: Command palette</a></p>
+</section>
+<section aria-labelledby="k-b">
+<h2 class="k-h" id="k-b">Search box</h2>
+<div class="k-demo" role="group" aria-label="Live demo: Search-first navigation"><kui-searchfirst></kui-searchfirst></div>
+<p class="k-to"><a href="/patterns/searchfirst">Code and full advice: Search-first navigation</a></p>
+</section>
+</div>
+<noscript><p>The two demos need JavaScript.</p></noscript>
+<h2 class="k-h" id="k-diff">The differences that decide</h2>
+<table class="k-vs" aria-labelledby="k-diff">
+<thead><tr><th scope="col">Question</th><th scope="col">Command palette</th><th scope="col">Search box</th></tr></thead>
+<tbody>
+<tr><th scope="row">What the list shows</th><td>Actions, such as &quot;Create issue&quot;</td><td>Content, such as recipes</td></tr>
+<tr><th scope="row">How people open it</th><td>With a shortcut, so new users miss it</td><td>It is on the page</td></tr>
+<tr><th scope="row">Who uses it</th><td>People who work in the app each day</td><td>Everybody</td></tr>
+<tr><th scope="row">If you take it away</th><td>Nothing is lost, because each action has a button too</td><td>People cannot find the content</td></tr>
+</tbody>
+</table>
+<div class="k-two">
+<section aria-labelledby="k-u0">
+<h2 class="k-h" id="k-u0">Use a command palette when</h2>
+<ul class="k-when">
+<li>The app has many actions, and people know their names.</li>
+<li>People keep their hands on the keyboard.</li>
+<li>Each action also has a place in a menu or on a button.</li>
+</ul>
+</section>
+<section aria-labelledby="k-u1">
+<h2 class="k-h" id="k-u1">Use a search box when</h2>
+<ul class="k-when">
+<li>Visitors come to find one item.</li>
+<li>Many visitors use a phone.</li>
+<li>The page has more content than a menu can show.</li>
+</ul>
+</section>
+</div>
+<h2 class="k-h">When neither fits</h2>
+<ul class="k-when">
+<li>People use the same few tools all the time: <a href="/patterns/toolbar">Toolbar</a></li>
+<li>People do not know the name, only the facts: <a href="/patterns/facets">Faceted search &amp; filters</a></li>
+</ul>
+<section class="k-src" aria-labelledby="k-src">
+<h2 class="k-h" id="k-src">Sources</h2>
+<p>The advice on this page is our opinion. Each of these sources names the line that it backs:</p>
+<p>Expert advice, <a href="https://www.nngroup.com/articles/ui-accelerators/#:~:text=Accelerators%20should%20be%20additional%2C%20alternate%20ways%20to%20accomplish%20a%20task">Nielsen Norman Group, Accelerators Maximize Efficiency in User Interfaces</a>: “Accelerators should be additional, alternate ways to accomplish a task”. It backs this warning: “A feature that people can reach only with the palette”. Quote found on 24 Dec 2026.</p>
+<p>Expert advice, <a href="https://www.nngroup.com/articles/search-visible-and-simple/#:~:text=On%20homepages%2C%20search%20should%20be%20a%20type%2Din%20field%20and%20not%20a%20link">Nielsen Norman Group, Search: Visible and Simple</a>: “On homepages, search should be a type-in field and not a link.” It backs: “A big search box is the main way to navigate”. It backs the visible box. That search can lead the whole site is our opinion. Quote found on 24 Dec 2026.</p>
+</section>
+<h2 class="k-h">More comparisons</h2>
+<ul class="k-links">
+<li><a href="/guides/search-or-filters">Search or filters?</a><span>Use search when people know the name of the thing, and filters when they only know some facts about it.</span></li>
+<li><a href="/guides/mega-menu-or-search">Mega menu or search?</a><span>Use a mega menu when people want to see what you have, and search when they already know the name of the thing.</span></li>
+<li><a href="/guides/breadcrumbs-or-stepper">Breadcrumbs or stepper?</a><span>Use breadcrumbs to show where a page is in the site, and a stepper to show how far people are in a task.</span></li>
+</ul>
+</main>
+<footer class="k-foot"><a href="/guides/">All guides</a></footer>
+</div>
+<script>
+// Command palette, from kindofui: https://kindofui.vercel.app/patterns/cmdk
+// SPDX-License-Identifier: MIT-0
+// Use it as <kui-cmdk></kui-cmdk>. To change the text or the look, edit "html" and "css" below, then reload the page.
+{
+const html = `
+<div class="stage s-cmd">
+    <div class="bgui"><div class="ln"></div><div class="ln" style="width:70%"></div><div class="ln" style="width:85%"></div><div class="ln" style="width:50%"></div></div>
+    <div class="pal">
+      <input id="cmd-input" placeholder="Type a command or search…" aria-label="Command search" autocomplete="off" role="combobox" aria-expanded="true" aria-controls="cmd-list" aria-autocomplete="list">
+      <ul id="cmd-list" role="listbox" aria-label="Commands"></ul>
+      <p class="ran" id="cmd-ran" role="status">Use ↑ and ↓, then press Enter.</p>
+    </div>
+  </div>
+`;
+
+const css = `
+:host { display: block; }
+:host([hidden]) { display: none; }
+:host { --mono: "JetBrains Mono",ui-monospace,monospace; }
+/* fonts used (all on Google Fonts): JetBrains Mono */
+/* the tag styles of your page do not change this demo */
+.s-cmd :where(input, p, ul, li, kbd) { all: revert; }
+/* base styles the site gives every demo (scoped to this demo) */
+.s-cmd, .s-cmd *, .s-cmd *::before, .s-cmd *::after { box-sizing: border-box; }
+.s-cmd { position: relative; height: 290px; border-bottom: 1px solid transparent; overflow: hidden auto; overflow-wrap: break-word; font: 15px/1.55 system-ui, sans-serif; color: #1f2430; color-scheme: light; }
+.s-cmd button { font: inherit; cursor: pointer; }
+[hidden] { display: none !important; }
+.ln { height: 6px; border-radius: 3px; background: #d6dbe4; }
+.s-cmd { overflow-wrap: anywhere; background: #1f2430; display: grid; place-items: center; padding: 14px; }
+.s-cmd .bgui { position: absolute; inset: 0; padding: 14px; display: grid; gap: 8px; align-content: start; opacity: .35; }
+.s-cmd .bgui .ln { background: #4a5266; }
+.s-cmd .pal { position: relative; width: min(100%,330px); background: #fff; border-radius: 12px; box-shadow: 0 20px 50px rgba(0,0,0,.5); overflow: hidden; color: #1b1d22; font-size: 13px; }
+.s-cmd input { width: 100%; border: 0; border-bottom: 1px solid #eee; padding: 12px 14px; font: inherit; outline: none; }
+.s-cmd input:focus-visible { box-shadow: inset 0 -2px 0 #3557e0; }
+.s-cmd ul { position: relative; list-style: none; margin: 0; padding: 6px; max-height: 170px; overflow: auto; }
+.s-cmd li { display: flex; justify-content: space-between; padding: 7px 8px; border-radius: 6px; }
+.s-cmd li.on { background: #eef1ff; }
+.s-cmd kbd { font: 11px var(--mono); color: #666; background: #f2f3f5; border-radius: 4px; padding: 1px 5px; }
+.s-cmd li { cursor: pointer; }
+.s-cmd .ran { margin: 0; min-height: 30px; padding: 6px 14px; border-top: 1px solid #eee; font-size: 12px; color: #5b6475; }
+.s-cmd .empty { cursor: default; padding: 10px 14px; color: #6e6e6e; }
+
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}}
+`;
+
+// The script of the pattern, the same as on its page. Here, "document" is only this copy.
+function start(document) {
+document.querySelectorAll('.s-cmd:not([data-started])').forEach(demo => {
+  // An id can be on a page only one time. The second copy gets "-copy2" after each id, the third "-copy3".
+  let copy = 1; while (document.querySelector(`.s-cmd[data-started="${copy}"]`)) copy++;
+  demo.dataset.started = copy;
+  const end = copy > 1 ? '-copy' + copy : '';
+  const own = id => id.endsWith(end) ? id : id + end;
+  demo.querySelectorAll('[id], [aria-controls]').forEach(el => {
+    for (const name of ['id', 'aria-controls']) if (el.hasAttribute(name)) el.setAttribute(name, el.getAttribute(name).split(' ').map(own).join(' '));
+  });
+  const $ = (s, r = demo) => r.querySelector(s.replace(/#[\w-]+/g, own)), $$ = (s, r = demo) => [...r.querySelectorAll(s.replace(/#[\w-]+/g, own))];
+
+  // command palette
+  const cmds=[['Create issue','C'],['Go to inbox','G I'],['Search projects','/'],['Assign to me','I'],['Change theme','⌘ T'],['Invite teammates',''],['Open settings','⌘ ,'],['Log out','']];
+  const ci=$('#cmd-input'),cl=$('#cmd-list');
+  let ck=0,cmdHits=[];   // the marked row, and the commands that match
+  function markCmd(){   // focus stays in the box; aria-activedescendant tells a screen reader which row is marked
+    [...cl.children].forEach((l,i)=>{if(!cmdHits.length)return;l.classList.toggle('on',i===ck);l.setAttribute('aria-selected',i===ck)});
+    const l=cmdHits.length&&cl.children[ck];
+    if(l){ci.setAttribute('aria-activedescendant',l.id);cl.scrollTop=Math.min(l.offsetTop-6,Math.max(cl.scrollTop,l.offsetTop+l.offsetHeight+6-cl.clientHeight))}else ci.removeAttribute('aria-activedescendant');
+  }
+  function renderCmd(){
+    const q=ci.value.trim().toLowerCase();cmdHits=cmds.filter(c=>c[0].toLowerCase().includes(q));ck=0;cl.hidden=false;ci.setAttribute('aria-expanded','true');
+    cl.innerHTML=cmdHits.length?cmdHits.map((c,i)=>`<li role="option" id="${cl.id}-${i}"><span>${c[0]}</span>${c[1]?`<kbd>${c[1]}</kbd>`:''}</li>`).join(''):'<li class="empty" role="option" aria-disabled="true">No commands match</li>';
+    markCmd();
+  }
+  function runCmd(){if(cmdHits[ck])$('#cmd-ran').textContent='You ran: '+cmdHits[ck][0]}
+  ci.addEventListener('input',renderCmd);
+  ci.addEventListener('keydown',e=>{const n=cmdHits.length;
+    if((e.key==='ArrowDown'||e.key==='ArrowUp')&&n){e.preventDefault();if(cl.hidden)return renderCmd();ck=(ck+(e.key==='ArrowDown'?1:n-1))%n;markCmd()}
+    else if(e.key==='Enter'){e.preventDefault();if(!cl.hidden)runCmd()}
+    else if(e.key==='Escape'&&!cl.hidden){e.preventDefault();e.stopPropagation();ci.value='';renderCmd();cl.hidden=true;ci.setAttribute('aria-expanded','false');ci.removeAttribute('aria-activedescendant')}});   // Escape clears the box and closes the list; a letter, an arrow key or a click opens it again
+  ci.addEventListener('click',()=>{if(cl.hidden)renderCmd()});
+  cl.addEventListener('click',e=>{const i=[...cl.children].indexOf(e.target.closest('li'));if(i>=0&&cmdHits[i]){ck=i;markCmd();runCmd()}});renderCmd();
+});
+}
+
+// What the script gets. All of it stops when "signal" stops.
+function own(root, signal) {
+  return [
+    {
+      querySelector: s => root.querySelector(s),
+      querySelectorAll: s => root.querySelectorAll(s)
+    }
+  ];
+}
+
+class KuiCmdk extends (globalThis.HTMLElement || class {}) {
+  #life = null;
+  connectedCallback() {
+    if (this.#life) return;   // it was only moved
+    const root = this.shadowRoot || this.attachShadow({ mode: 'open' }), { signal } = this.#life = new AbortController();
+    root.innerHTML = '<style>' + css + '</style>' + html;
+    start(...own(root, signal));
+  }
+  disconnectedCallback() {
+    queueMicrotask(() => { if (!this.isConnected && this.#life) { this.#life.abort(); this.#life = null; } });
+  }
+}
+if (globalThis.customElements && !customElements.get('kui-cmdk')) customElements.define('kui-cmdk', KuiCmdk);
+}
+</script>
+<script>
+// Search-first navigation, from kindofui: https://kindofui.vercel.app/patterns/searchfirst
+// SPDX-License-Identifier: MIT-0
+// Use it as <kui-searchfirst></kui-searchfirst>. To change the text or the look, edit "html" and "css" below, then reload the page.
+{
+const html = `
+<div class="stage s-sf">
+    <b class="lg">find</b>
+    <div class="sb"><span>⌕</span><input id="sf-in" placeholder="Search recipes, chefs, ingredients" aria-label="Search recipes" autocomplete="off"></div>
+    <div class="rc"><small>Recent:</small><button>paneer</button><button>dal makhani</button><button>chai</button></div>
+    <ul id="sf-list"></ul>
+  </div>
+`;
+
+const css = `
+:host { display: block; }
+:host([hidden]) { display: none; }
+:host { --display: "Bricolage Grotesque",system-ui,sans-serif; --body: "Figtree",system-ui,sans-serif; }
+/* fonts used (all on Google Fonts): Bricolage Grotesque, Figtree */
+/* the tag styles of your page do not change this demo */
+.s-sf :where(button, input, ul, li, b, small) { all: revert; }
+/* base styles the site gives every demo (scoped to this demo) */
+.s-sf, .s-sf *, .s-sf *::before, .s-sf *::after { box-sizing: border-box; }
+.s-sf { position: relative; height: 290px; border-bottom: 1px solid transparent; overflow: hidden auto; overflow-wrap: break-word; font: 15px/1.55 system-ui, sans-serif; color: #1f2430; color-scheme: light; }
+.s-sf button { font: inherit; cursor: pointer; }
+.s-sf .sb:focus-within,.s-pb .box:focus-within { outline: 2px solid var(--ring,#3557e0); outline-offset: 2px; }
+.s-sf { overflow-wrap: anywhere; background: #fff; color: #1f2430; padding: 20px; display: grid; grid-template-columns: minmax(0,1fr); align-content: start; justify-items: center; gap: 10px; font-size: 12px; }
+.s-sf .lg { font: 800 28px var(--display); letter-spacing: -.03em; color: #e8590c; }
+.s-sf .sb { width: 100%; display: flex; align-items: center; gap: 8px; border: 1px solid #dfe3ea; border-radius: 999px; padding: 8px 14px; box-shadow: 0 2px 8px rgba(0,0,0,.06); }
+.s-sf .sb input { flex: 1; min-width: 0; border: 0; outline: none; font: 13px var(--body); background: none; color: #1f2430; }
+.s-sf .sb:focus-within { border-color: #e8590c; box-shadow: 0 0 0 3px rgba(232,89,12,.15); }
+.s-sf .rc { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; justify-content: center; }
+.s-sf .rc small { color: #6e6e6e; }
+.s-sf .rc button { border: 1px solid #e3e6ec; background: #f7f8fa; border-radius: 999px; padding: 3px 10px; font-size: 11px; color: #1f2430; }
+.s-sf ul { list-style: none; margin: 0; padding: 0; width: 100%; display: grid; gap: 2px; }
+.s-sf li { padding: 5px 10px; border-radius: 6px; display: flex; flex-wrap: wrap; gap: 0 8px; justify-content: space-between; }
+.s-sf li span { color: #6e6e6e; font-size: 10px; }
+.s-sf li:hover { background: #f3f4f7; }
+
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}}
+`;
+
+// The script of the pattern, the same as on its page. Here, "document" is only this copy.
+function start(document) {
+document.querySelectorAll('.s-sf:not([data-started])').forEach(demo => {
+  // An id can be on a page only one time. The second copy gets "-copy2" after each id, the third "-copy3".
+  let copy = 1; while (document.querySelector(`.s-sf[data-started="${copy}"]`)) copy++;
+  demo.dataset.started = copy;
+  const end = copy > 1 ? '-copy' + copy : '';
+  const own = id => id.endsWith(end) ? id : id + end;
+  demo.querySelectorAll('[id]').forEach(el => { el.id = own(el.id); });
+  const $ = (s, r = demo) => r.querySelector(s.replace(/#[\w-]+/g, own)), $$ = (s, r = demo) => [...r.querySelectorAll(s.replace(/#[\w-]+/g, own))];
+
+  // search-first
+  (() => { const d = [['Paneer butter masala', 'Recipe'], ['Palak paneer', 'Recipe'], ['Paneer', 'Ingredient'], ['Pav bhaji', 'Recipe'], ['Poha', 'Recipe'], ['Masala chai', 'Recipe'], ['Chef Anita Rao', 'Chef'], ['Dal makhani', 'Recipe'], ['Dosa batter', 'Recipe'], ['Chef Rohan Iyer', 'Chef'], ['Peas', 'Ingredient'], ['Quick breakfast ideas', 'Collection']];
+    const i = $('#sf-in'), ul = $('#sf-list'); if (!i) return;
+    const r = () => { const q = i.value.trim().toLowerCase(); const f = q ? d.filter(x => x[0].toLowerCase().includes(q)).slice(0, 4) : d.slice(0, 3);
+      ul.innerHTML = (q ? '' : '<li style="color:#6e6e6e;font-size:10px">Trending</li>') + (f.length ? f.map(x => `<li><b style="font-weight:500">${x[0]}</b><span>${x[1]}</span></li>`).join('') : '<li style="color:#6e6e6e">No results. Try "paneer" or "chai".</li>'); };
+    i.addEventListener('input', r); $$('.s-sf .rc button').forEach(b => b.addEventListener('click', () => { i.value = b.textContent; r(); i.focus(); })); r();
+  })();
+});
+}
+
+// What the script gets. All of it stops when "signal" stops.
+function own(root, signal) {
+  return [
+    {
+      querySelector: s => root.querySelector(s),
+      querySelectorAll: s => root.querySelectorAll(s)
+    }
+  ];
+}
+
+class KuiSearchfirst extends (globalThis.HTMLElement || class {}) {
+  #life = null;
+  connectedCallback() {
+    if (this.#life) return;   // it was only moved
+    const root = this.shadowRoot || this.attachShadow({ mode: 'open' }), { signal } = this.#life = new AbortController();
+    root.innerHTML = '<style>' + css + '</style>' + html;
+    start(...own(root, signal));
+  }
+  disconnectedCallback() {
+    queueMicrotask(() => { if (!this.isConnected && this.#life) { this.#life.abort(); this.#life = null; } });
+  }
+}
+if (globalThis.customElements && !customElements.get('kui-searchfirst')) customElements.define('kui-searchfirst', KuiSearchfirst);
+}
+</script>
+</body>
+</html>

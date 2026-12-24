@@ -1,0 +1,402 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script>try{var kt=localStorage.getItem("kui-theme");if(kt==="light"||kt==="dark")document.documentElement.setAttribute("data-theme",kt)}catch(e){}</script>
+<script>window.va=window.va||function(){(window.vaq=window.vaq||[]).push(arguments)};</script>
+<script defer src="/_vercel/insights/script.js"></script>
+<script>addEventListener("load",function(){try{navigator.serviceWorker.register("/sw.js").catch(function(){})}catch(e){}})</script>
+<title>iOS style or Material Design? When to use each, with live demos | kindofui</title>
+<meta name="description" content="Use the iOS style for an app only for iPhone and iPad, and Material Design for Android or for all devices.">
+<link rel="canonical" href="https://kindofui.vercel.app/guides/ios-style-or-material-design">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="kindofui">
+<meta property="og:title" content="iOS style or Material Design? When to use each, with live demos | kindofui">
+<meta property="og:description" content="Use the iOS style for an app only for iPhone and iPad, and Material Design for Android or for all devices.">
+<meta property="og:url" content="https://kindofui.vercel.app/guides/ios-style-or-material-design">
+<meta property="og:image" content="https://kindofui.vercel.app/docs/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" type="image/png" href="/patterns/icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&amp;family=Figtree:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@400;600&amp;display=swap">
+<style>
+:root{--k-bg:#eceff3;--k-surface:#fff;--k-fg:#151821;--k-muted:#596273;--k-line:#d5dae2;--k-field:#6f7888;--k-accent:#3557e0}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--k-bg:#0e1015;--k-surface:#171a21;--k-fg:#e7e9ee;--k-muted:#9aa3b2;--k-line:#2a2f3a;--k-field:#68717f;--k-accent:#8aa2ff;color-scheme:dark}}
+:root[data-theme="dark"]{--k-bg:#0e1015;--k-surface:#171a21;--k-fg:#e7e9ee;--k-muted:#9aa3b2;--k-line:#2a2f3a;--k-field:#68717f;--k-accent:#8aa2ff;color-scheme:dark}
+body{margin:0;background:var(--k-bg);color:var(--k-fg);font:400 16px/1.6 Figtree,system-ui,sans-serif}
+.k-page{max-width:760px;margin:0 auto;padding:0 max(16px,env(safe-area-inset-right,0px)) 64px max(16px,env(safe-area-inset-left,0px))}
+.k-page.k-wide{max-width:1240px}
+.k-top{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:4px 20px;min-height:68px;border-bottom:1px solid var(--k-line);margin-bottom:32px}
+.k-brand{font:700 25px/1.2 "Bricolage Grotesque",system-ui,sans-serif;color:var(--k-fg);text-decoration:none}
+.k-top nav{display:flex;gap:20px}
+.k-top a,.k-links a{display:inline-flex;align-items:center;min-height:44px}
+.k-page a{color:var(--k-fg);text-underline-offset:3px}
+.k-top nav a{font-size:14px;font-weight:500;text-decoration:none}
+.k-page a:hover{text-decoration:underline}
+.k-page a:focus-visible,.k-btn:focus-visible,.k-code pre:focus-visible,.k-add pre:focus-visible{outline:2px solid var(--k-accent);outline-offset:2px}
+.k-sec{margin:0 0 4px;font-size:14px;color:var(--k-muted)}
+.k-page h1{margin:0 0 12px;font:700 39px/1.12 "Bricolage Grotesque",system-ui,sans-serif;letter-spacing:-.02em;overflow-wrap:anywhere}
+.k-page h2.k-h{margin:40px 0 12px;font:700 25px/1.15 "Bricolage Grotesque",system-ui,sans-serif;letter-spacing:-.01em}
+.k-lead{margin:0 0 24px;font-size:20px;line-height:1.5}
+.k-demo{border:1px solid var(--k-line);border-radius:14px;overflow:hidden;background:var(--k-surface)}
+.k-facts{margin:24px 0 0}
+.k-facts div{padding:12px 0;border-bottom:1px solid var(--k-line)}
+.k-facts dt{font-weight:600}
+.k-facts dd{margin:0;color:var(--k-muted);overflow-wrap:anywhere}
+.k-facts ul{margin:0;padding:0 0 0 20px}
+.k-facts li{margin:2px 0}
+.k-sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.k-code,.k-add{margin:0 0 20px}
+.k-ch{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:8px}
+.k-ch h3{margin:0;font:600 16px/1.4 Figtree,system-ui,sans-serif}
+.k-code pre,.k-add pre{margin:0;max-height:360px;overflow:auto;padding:14px;border:1px solid var(--k-line);border-radius:10px;background:var(--k-surface);color:var(--k-fg);font:13px/1.55 "JetBrains Mono",ui-monospace,monospace;tab-size:2}
+.k-code pre.k-wrap{white-space:pre-wrap;overflow-wrap:anywhere}
+.k-more summary{display:list-item;padding:10px 0;font-weight:600;cursor:pointer}
+.k-more p{margin:0 0 12px;color:var(--k-muted)}
+.k-btn{min-height:36px;padding:0 12px;border:1px solid var(--k-line);border-radius:10px;background:var(--k-surface);color:var(--k-fg);font:500 14px/1.2 Figtree,system-ui,sans-serif;cursor:pointer}
+.k-btn:hover{border-color:var(--k-field)}
+.k-pick{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin:0 0 20px;padding:0;border:0;min-width:0}
+.k-pick[hidden],[data-k-fw][hidden]{display:none}
+.k-pick legend{float:left;margin-right:4px;padding:0;color:var(--k-muted)}
+.k-pick label{position:relative}
+.k-pick input{position:absolute;opacity:0;width:1px;height:1px}
+.k-pick span{display:inline-flex;align-items:center;min-height:36px;padding:0 14px;border:1px solid var(--k-line);border-radius:10px;background:var(--k-surface);font:500 14px/1.2 Figtree,system-ui,sans-serif;cursor:pointer}
+.k-pick input:checked+span{background:var(--k-fg);border-color:var(--k-fg);color:var(--k-bg)}
+.k-pick input:focus-visible+span{outline:2px solid var(--k-accent);outline-offset:2px}
+[data-k-fw]>p{margin:0 0 20px}
+[data-k-fw]>p code{font:14px/1.5 "JetBrains Mono",ui-monospace,monospace;overflow-wrap:anywhere}
+.k-shot{margin:6px 0 4px}
+.k-shot>a{display:block;width:fit-content;max-width:100%}
+.k-shot>a[hidden]{display:none}
+.k-shot img{display:block;max-width:100%;height:auto;border:1px solid var(--k-line);border-radius:8px;box-sizing:border-box}
+.k-shot figcaption{margin-top:10px}
+.k-shot figcaption p{margin:0 0 4px}
+.k-shot .k-small{font-size:14px}
+.k-shot b{font-weight:600;color:var(--k-fg)}
+.k-links{list-style:none;margin:0;padding:0}
+.k-links li{border-bottom:1px solid var(--k-line);padding:4px 0 10px}
+.k-links span{display:block;font-size:14px;color:var(--k-muted)}
+.k-wide .k-links{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,340px),1fr));gap:0 32px}
+.k-keys dl{margin:0}
+.k-keys dl>div{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2fr);gap:0 20px;padding:8px 0;border-bottom:1px solid var(--k-line)}
+.k-keys dd{margin:0;color:var(--k-muted)}
+.k-keys h3{margin:20px 0 4px;font:600 16px/1.4 Figtree,system-ui,sans-serif}
+.k-keys kbd{display:inline-block;padding:0 7px;border:1px solid var(--k-line);border-radius:6px;background:var(--k-surface);font:500 14px/1.6 Figtree,system-ui,sans-serif;white-space:nowrap}
+.k-keys p{margin:12px 0 0;font-size:14px;color:var(--k-muted)}
+.k-foot{margin-top:48px;font-size:14px;color:var(--k-muted)}
+@media (max-width:640px){.k-page h1{font-size:31px}.k-lead{font-size:16px}}
+@media (max-width:430px){.k-keys dl>div{grid-template-columns:minmax(0,1fr)}}
+@media (pointer:coarse){.k-btn,.k-pick span{min-height:44px}}
+@media (forced-colors:active){.k-pick input:checked+span{forced-color-adjust:none;background:Highlight;color:HighlightText}}
+@media (prefers-reduced-motion:reduce){.k-demo *,.k-demo *::before,.k-demo *::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}}
+</style>
+<style>
+.k-two{display:grid;grid-template-columns:minmax(0,1fr);gap:0 32px}
+.k-two:first-of-type h2.k-h{margin-top:24px}
+.k-to{margin:0}
+.k-to a{display:inline-flex;align-items:center;min-height:44px;font-size:14px}
+.k-page ul.k-when{margin:0;padding:0 0 0 20px}
+.k-when li{margin:4px 0}
+.k-only,.k-cost{margin:0;font-size:14px;color:var(--k-muted)}
+.k-cost{margin-top:12px;font-size:inherit;color:inherit}
+.k-vs{width:100%;border-collapse:collapse;table-layout:fixed;text-align:left}
+.k-vs th,.k-vs td{padding:12px 16px 12px 0;border-bottom:1px solid var(--k-line);vertical-align:top;font-weight:400;overflow-wrap:break-word}
+.k-vs thead th,.k-vs tbody th{font-weight:600}
+.k-vs th:first-child{width:28%}
+.k-src p{margin:0 0 12px;color:var(--k-muted);overflow-wrap:anywhere}
+@media (min-width:900px){.k-two{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:640px){.k-vs{font-size:14px}.k-vs th,.k-vs td{padding-right:10px;hyphens:auto}.k-vs th:first-child{width:27%}}
+</style>
+</head>
+<body>
+<div class="k-page k-wide">
+<header class="k-top"><a class="k-brand" href="/">kindofui</a><nav aria-label="Site"><a href="/patterns/">All patterns</a><a href="/guides/">Guides</a><a href="https://github.com/xeyynon/kindofUI">GitHub</a></nav></header>
+<main>
+<p class="k-sec"><a href="/guides/">Guides</a>, visual styles</p>
+<h1>iOS style or Material Design?</h1>
+<p class="k-lead">Use the iOS style for an app only for iPhone and iPad, and Material Design for Android or for all devices.</p>
+<div class="k-two">
+<section aria-labelledby="k-a">
+<h2 class="k-h" id="k-a">The iOS style</h2>
+<div class="k-demo" role="group" aria-label="Live demo: Apple HIG (iOS style)"><kui-ios></kui-ios></div>
+<p class="k-to"><a href="/patterns/ios">Code and full advice: Apple HIG (iOS style)</a></p>
+<p class="k-only">The field, the button and the switch under the picture are only on this page. The copied code leaves this out.</p>
+</section>
+<section aria-labelledby="k-b">
+<h2 class="k-h" id="k-b">Material Design</h2>
+<div class="k-demo" role="group" aria-label="Live demo: Material Design"><kui-material></kui-material></div>
+<p class="k-to"><a href="/patterns/material">Code and full advice: Material Design</a></p>
+<p class="k-only">The field, the button and the switch under the picture are only on this page. The copied code leaves this out.</p>
+</section>
+</div>
+<noscript><p>The two demos need JavaScript.</p></noscript>
+<h2 class="k-h" id="k-diff">The differences that decide</h2>
+<table class="k-vs" aria-labelledby="k-diff">
+<thead><tr><th scope="col">Question</th><th scope="col">The iOS style</th><th scope="col">Material Design</th></tr></thead>
+<tbody>
+<tr><th scope="row">Who makes it</th><td>Apple</td><td>Google</td></tr>
+<tr><th scope="row">Main action</th><td>A word or an icon in the top bar</td><td>Often a floating button at the bottom</td></tr>
+<tr><th scope="row">A row in a list</th><td>Rows in a group, with a thin line between them</td><td>Cards or rows with more space</td></tr>
+<tr><th scope="row">How a layer shows</th><td>Blur and light grey</td><td>A shadow or another shade of the color</td></tr>
+</tbody>
+</table>
+<div class="k-two">
+<section aria-labelledby="k-u0">
+<h2 class="k-h" id="k-u0">Use the iOS style when</h2>
+<ul class="k-when">
+<li>The app is only for Apple devices.</li>
+<li>You use the parts that come with the system.</li>
+<li>The app must feel like Settings or Mail.</li>
+</ul>
+<p class="k-cost"><b>The cost of Material Design here:</b> On an iPhone, the floating button and the ripple look like a guest from another phone.</p>
+</section>
+<section aria-labelledby="k-u1">
+<h2 class="k-h" id="k-u1">Use Material Design when</h2>
+<ul class="k-when">
+<li>The app runs on Android.</li>
+<li>You want one design for the web and for phones.</li>
+<li>The team needs ready parts with rules.</li>
+</ul>
+<p class="k-cost"><b>The cost of the iOS style here:</b> On Android, the switches and the way back are not where people look for them.</p>
+</section>
+</div>
+<h2 class="k-h">When neither fits</h2>
+<ul class="k-when">
+<li>The app is a tool for Windows: <a href="/patterns/fluent">Fluent (Windows style)</a></li>
+<li>The brand has a strong look of its own: <a href="/patterns/flat">Flat design</a></li>
+</ul>
+<section class="k-src" aria-labelledby="k-src">
+<h2 class="k-h" id="k-src">Sources</h2>
+<p>The advice on this page is our opinion. Each of these sources names the line that it backs:</p>
+<p>Platform guide, <a href="https://developer.apple.com/design/human-interface-guidelines/lists-and-tables">Apple, Lists and tables</a>: “the grouped style uses headers, footers, and additional space to separate groups of data”. It backs: “grouped rounded lists”. Quote found on 24 Dec 2026.</p>
+<p>Platform guide, <a href="https://developer.android.com/design/ui/mobile">Android Developers, Mobile</a>: “Material Design 3 is an open source, adaptable system of guidelines, components, and tools”. It backs: “the team needs ready parts with rules”. Quote found on 25 Dec 2026.</p>
+<p>Platform guide, <a href="https://developer.apple.com/design/human-interface-guidelines/designing-for-ios">Apple Human Interface Guidelines, Designing for iOS</a>: “iOS provides several features that help people interact with the system and their apps in familiar, consistent ways.” It backs: “you use the parts that come with the system”. Quote found on 25 Dec 2026.</p>
+<p>Where this question comes up: <a href="https://ux.stackexchange.com/questions/133287/using-material-design-on-ios">UX Stack Exchange, Using Material Design on iOS</a>.</p>
+</section>
+<h2 class="k-h">More comparisons</h2>
+<ul class="k-links">
+<li><a href="/guides/flat-design-or-material-design">Flat design or Material Design?</a><span>Use flat design for simple screens with one layer, and Material Design when people must see what lies on top of what.</span></li>
+<li><a href="/guides/skeuomorphism-or-flat-design">Skeuomorphism or flat design?</a><span>Use flat design for screens with a lot to read or do, and skeuomorphism when the copy of a real thing explains how it works.</span></li>
+<li><a href="/guides/glassmorphism-or-neumorphism">Glassmorphism or neumorphism?</a><span>Use glassmorphism for a panel over a photo or a strong color, and neumorphism only for a few large controls on a plain page.</span></li>
+</ul>
+</main>
+<footer class="k-foot"><a href="/guides/">All guides</a></footer>
+</div>
+<script>
+// Apple HIG (iOS style), from kindofui: https://kindofui.vercel.app/patterns/ios
+// SPDX-License-Identifier: MIT-0
+// Use it as <kui-ios></kui-ios>. To change the text or the look, edit "html" and "css" below, then reload the page.
+{
+const html = `
+<div class="stage s-ios">
+    <h4 role="none">Settings</h4><div class="sr">⌕ Search</div>
+    <div class="grp"><div class="row"><i style="background:#ff9500">✈</i><span>Airplane Mode</span><button class="isw" aria-pressed="false" aria-label="Airplane Mode" data-toggle></button></div><div class="row"><i style="background:#007aff">≋</i><span>Wi‑Fi</span><em>Home_5G</em><b>›</b></div><div class="row"><i style="background:#34c759">◉</i><span>Mobile Data</span><b>›</b></div></div>
+    <div class="grp"><div class="row"><i style="background:#ff3b30">◔</i><span>Notifications</span><b>›</b></div></div>
+  </div>
+
+<form class="lk" novalidate>
+  <div class="f"><label for="lk-n">Your name</label><input id="lk-n" autocomplete="off" aria-describedby="lk-s"></div>
+  <button type="submit" class="go">Save</button>
+  <button type="button" class="sw" role="switch" aria-checked="false"><i></i>Reminders</button>
+  <p id="lk-s" role="status">Nothing is saved yet.</p>
+</form>
+`;
+
+const css = `
+:host { display: block; }
+:host([hidden]) { display: none; }
+/* the tag styles of your page do not change this demo */
+.s-ios :where(button, h4, b, i, em) { all: revert; }
+/* base styles the site gives every demo (scoped to this demo) */
+.s-ios, .s-ios *, .s-ios *::before, .s-ios *::after { box-sizing: border-box; }
+.s-ios { position: relative; height: 290px; border-bottom: 1px solid transparent; overflow: hidden auto; overflow-wrap: break-word; font: 15px/1.55 system-ui, sans-serif; color: #1f2430; color-scheme: light; }
+.s-ios button { font: inherit; cursor: pointer; }
+.s-ios { overflow-wrap: anywhere; background: #f2f2f7; color: #000; font: 13px -apple-system,"SF Pro Text",system-ui,sans-serif; padding: 14px 16px; display: grid; grid-auto-rows: max-content; gap: 8px; align-content: start; }
+.s-ios h4 { margin: 0; font-size: 26px; font-weight: 700; }
+.s-ios .sr { background: #e3e3e8; border-radius: 10px; padding: 6px 10px; color: #65656a; }
+.s-ios .grp { background: #fff; border-radius: 10px; overflow: hidden; }
+.s-ios .row { display: flex; align-items: center; gap: 10px; padding: 6px 12px; border-bottom: .5px solid #d1d1d6; min-height: 38px; }
+.s-ios .row:last-child { border: 0; }
+.s-ios .row i { width: 26px; height: 26px; border-radius: 7px; color: #fff; font-style: normal; display: grid; place-items: center; font-size: 13px; flex: none; }
+.s-ios .row span { flex: 1; min-width: min-content; overflow-wrap: break-word; }
+.s-ios .row em { min-width: 0; }
+.s-ios em { font-style: normal; color: #76767b; }
+.s-ios .row b { color: #c4c4c7; font-size: 18px; font-weight: 400; line-height: 1; }
+.s-ios .isw { width: 46px; height: 28px; border-radius: 14px; border: 0; background: #e9e9ea; position: relative; padding: 0; transition: background .2s; flex: none; }
+.s-ios .isw::after { content: ""; position: absolute; top: 2px; left: 2px; width: 24px; height: 24px; border-radius: 50%; background: #fff; box-shadow: 0 2px 4px rgba(0,0,0,.2); transition: left .2s; }
+.s-ios .isw[aria-pressed="true"] { background: #34c759; }
+.s-ios .isw[aria-pressed="true"]::after { left: 20px; }
+
+.lk, .lk * { box-sizing: border-box; }
+.lk { --bg: #fff; --ink: #1f2430; --line: #767d8a; --fill: #1f2430; --on: #fff; --r: 6px; --ring: #3557e0; margin: 0; padding: 16px; display: flex; flex-wrap: wrap; align-items: end; gap: 12px; background: var(--bg); color: var(--ink); font: 14px/1.4 system-ui, sans-serif; }
+.lk .f { flex: 1 1 150px; min-width: 0; display: grid; gap: 4px; }
+.lk label { font-size: 13px; }
+.lk input { width: 100%; min-height: 40px; padding: 6px 10px; border: 1px solid var(--line); border-radius: var(--r); background: var(--field, var(--bg)); color: var(--ink); font: inherit; }
+.lk button { min-height: 40px; padding: 6px 14px; border: 0; border-radius: var(--r); background: var(--fill); color: var(--on); font: inherit; font-weight: 600; cursor: pointer; }
+.lk .sw { display: inline-flex; align-items: center; gap: 8px; padding: 6px 2px; background: none; color: var(--ink); font-weight: 400; box-shadow: none; }
+.lk .sw i { width: 40px; height: 24px; flex: none; border: 2px solid var(--ink); border-radius: 12px; display: flex; align-items: center; padding: 0 3px; }
+.lk .sw i::before { content: ""; width: 14px; height: 14px; border-radius: 50%; background: var(--ink); }
+.lk .sw[aria-checked="true"] i { justify-content: flex-end; background: var(--fill); border-color: var(--fill); }
+.lk .sw[aria-checked="true"] i::before { background: var(--on); }
+.lk :focus-visible { outline: 2px solid var(--ring); outline-offset: 2px; }
+.lk p { flex-basis: 100%; margin: 0; font-size: 13px; }
+.lk { --bg: #f2f2f7; --ink: #000; --line: #c6c6c8; --fill: #0064d2; --ring: #0064d2; --r: 10px; --field: #fff; font-family: -apple-system, system-ui, sans-serif; }
+.lk .go { padding: 6px 20px; }
+.lk .go:active { opacity: .85; }
+.lk .sw i { width: 48px; height: 28px; border: 0; border-radius: 14px; background: #8e8e93; padding: 0 2px; }
+.lk .sw i::before { width: 24px; height: 24px; background: #fff; }
+.lk .sw[aria-checked="true"] i { background: #248a3d; }
+.lk .sw[aria-checked="true"] i::before { background: #fff; }
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}}
+`;
+
+// The script of the pattern, the same as on its page. Here, "document" is only this copy.
+function start(document) {
+document.querySelectorAll('.s-ios:not([data-started])').forEach(demo => {
+  demo.dataset.started = '';
+  const $ = (s, r = demo) => r.querySelector(s), $$ = (s, r = demo) => [...r.querySelectorAll(s)];
+
+  // generic toggles
+  $$('[data-toggle]').forEach(b=>b.addEventListener('click',()=>b.setAttribute('aria-pressed',b.getAttribute('aria-pressed')!=='true')));
+});
+
+(() => {
+  const form = document.querySelector('.lk'), field = document.querySelector('#lk-n'), say = document.querySelector('#lk-s'), sw = document.querySelector('.lk .sw'), stage = document.querySelector('.stage');
+  const on = () => sw.getAttribute('aria-checked') === 'true';
+  form.addEventListener('submit', e => { e.preventDefault(); const n = field.value.trim();
+    if (!n) { field.setAttribute('aria-invalid', 'true'); say.textContent = 'Type a name first.'; field.focus(); return; }
+    field.removeAttribute('aria-invalid'); say.textContent = 'Saved for ' + n + '. Reminders are ' + (on() ? 'on.' : 'off.'); });
+  sw.addEventListener('click', () => { sw.setAttribute('aria-checked', String(!on())); say.textContent = 'Reminders are ' + (on() ? 'on.' : 'off.'); });
+  // the buttons and links in the picture above belong to an example page
+  stage.addEventListener('click', e => { const b = e.target.closest('button:not([data-toggle]):not([role=switch]), a'); if (b) say.textContent = 'This is a part of the picture. Press the controls here.'; });
+})();
+}
+
+// What the script gets. All of it stops when "signal" stops.
+function own(root, signal) {
+  return [
+    {
+      querySelector: s => root.querySelector(s),
+      querySelectorAll: s => root.querySelectorAll(s)
+    }
+  ];
+}
+
+class KuiIos extends (globalThis.HTMLElement || class {}) {
+  #life = null;
+  connectedCallback() {
+    if (this.#life) return;   // it was only moved
+    const root = this.shadowRoot || this.attachShadow({ mode: 'open' }), { signal } = this.#life = new AbortController();
+    root.innerHTML = '<style>' + css + '</style>' + html;
+    start(...own(root, signal));
+  }
+  disconnectedCallback() {
+    queueMicrotask(() => { if (!this.isConnected && this.#life) { this.#life.abort(); this.#life = null; } });
+  }
+}
+if (globalThis.customElements && !customElements.get('kui-ios')) customElements.define('kui-ios', KuiIos);
+}
+</script>
+<script>
+// Material Design, from kindofui: https://kindofui.vercel.app/patterns/material
+// SPDX-License-Identifier: MIT-0
+// Use it as <kui-material></kui-material>. To change the text or the look, edit "html" and "css" below, then reload the page.
+{
+const html = `
+<div class="stage s-mat">
+    <div class="bar">☰ <span>Inbox</span></div>
+    <div class="chips"><span class="on">Primary</span><span>Updates</span><span>Promotions</span></div>
+    <div class="item"><span class="av">AK</span><div><b>Ananya Kapoor</b><br><span style="color:#666">Design review moved to 4 PM</span></div></div>
+    <div class="item"><span class="av" style="background:#386a20">RS</span><div><b>Rohan Shah</b><br><span style="color:#666">Here are the final icons</span></div></div>
+    <button class="fab" aria-label="Compose">+</button>
+  </div>
+
+<form class="lk" novalidate>
+  <div class="f"><label for="lk-n">Your name</label><input id="lk-n" autocomplete="off" aria-describedby="lk-s"></div>
+  <button type="submit" class="go">Save</button>
+  <button type="button" class="sw" role="switch" aria-checked="false"><i></i>Reminders</button>
+  <p id="lk-s" role="status">Nothing is saved yet.</p>
+</form>
+`;
+
+const css = `
+:host { display: block; }
+:host([hidden]) { display: none; }
+/* the tag styles of your page do not change this demo */
+.s-mat :where(button, b) { all: revert; }
+/* base styles the site gives every demo (scoped to this demo) */
+.s-mat, .s-mat *, .s-mat *::before, .s-mat *::after { box-sizing: border-box; }
+.s-mat { position: relative; height: 290px; border-bottom: 1px solid transparent; overflow: hidden auto; overflow-wrap: break-word; font: 15px/1.55 system-ui, sans-serif; color: #1f2430; color-scheme: light; }
+.s-mat button { font: inherit; cursor: pointer; }
+.s-mat { overflow-wrap: anywhere; background: #fdf7ff; color: #1d1b20; font-family: Roboto,system-ui,sans-serif; }
+.s-mat .bar { background: #6750a4; color: #fff; min-height: 52px; display: flex; align-items: center; gap: 14px; padding: 0 16px; font-size: 17px; box-shadow: 0 2px 4px rgba(0,0,0,.2); }
+.s-mat .chips { display: flex; gap: 6px; padding: 12px 14px 4px; }
+.s-mat .chips span { border: 1px solid #79747e; border-radius: 8px; padding: 4px 10px; font-size: 11px; }
+.s-mat .chips span.on { background: #e8def8; border-color: #e8def8; }
+.s-mat .item { margin: 8px 14px; background: #fff; border-radius: 12px; padding: 10px 12px; display: flex; gap: 10px; align-items: center; box-shadow: 0 1px 3px rgba(0,0,0,.18),0 1px 2px rgba(0,0,0,.1); font-size: 12px; }
+.s-mat .av { width: 32px; height: 32px; border-radius: 50%; background: #7d5260; color: #fff; display: grid; place-items: center; font-weight: 600; flex: none; }
+.s-mat .fab { position: absolute; right: 16px; bottom: 16px; width: 54px; height: 54px; border-radius: 16px; background: #eaddff; color: #21005d; border: 0; font-size: 26px; line-height: 1; box-shadow: 0 3px 6px rgba(0,0,0,.25); }
+.lk, .lk * { box-sizing: border-box; }
+.lk { --bg: #fff; --ink: #1f2430; --line: #767d8a; --fill: #1f2430; --on: #fff; --r: 6px; --ring: #3557e0; margin: 0; padding: 16px; display: flex; flex-wrap: wrap; align-items: end; gap: 12px; background: var(--bg); color: var(--ink); font: 14px/1.4 system-ui, sans-serif; }
+.lk .f { flex: 1 1 150px; min-width: 0; display: grid; gap: 4px; }
+.lk label { font-size: 13px; }
+.lk input { width: 100%; min-height: 40px; padding: 6px 10px; border: 1px solid var(--line); border-radius: var(--r); background: var(--field, var(--bg)); color: var(--ink); font: inherit; }
+.lk button { min-height: 40px; padding: 6px 14px; border: 0; border-radius: var(--r); background: var(--fill); color: var(--on); font: inherit; font-weight: 600; cursor: pointer; }
+.lk .sw { display: inline-flex; align-items: center; gap: 8px; padding: 6px 2px; background: none; color: var(--ink); font-weight: 400; box-shadow: none; }
+.lk .sw i { width: 40px; height: 24px; flex: none; border: 2px solid var(--ink); border-radius: 12px; display: flex; align-items: center; padding: 0 3px; }
+.lk .sw i::before { content: ""; width: 14px; height: 14px; border-radius: 50%; background: var(--ink); }
+.lk .sw[aria-checked="true"] i { justify-content: flex-end; background: var(--fill); border-color: var(--fill); }
+.lk .sw[aria-checked="true"] i::before { background: var(--on); }
+.lk :focus-visible { outline: 2px solid var(--ring); outline-offset: 2px; }
+.lk p { flex-basis: 100%; margin: 0; font-size: 13px; }
+.lk { --bg: #fdf7ff; --ink: #1d1b20; --line: #79747e; --fill: #6750a4; --ring: #6750a4; font-family: Roboto, system-ui, sans-serif; }
+.lk input { --r: 4px; }
+.lk .go { --r: 20px; padding: 6px 22px; box-shadow: 0 1px 2px rgba(0,0,0,.3), 0 1px 3px 1px rgba(0,0,0,.15); transition: box-shadow .15s; }
+.lk .go:hover { box-shadow: 0 1px 2px rgba(0,0,0,.3), 0 2px 6px 2px rgba(0,0,0,.15); }
+.lk .go:active { background: #4f378b; box-shadow: none; }
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}}
+`;
+
+// The script of the pattern, the same as on its page. Here, "document" is only this copy.
+function start(document) {
+
+(() => {
+  const form = document.querySelector('.lk'), field = document.querySelector('#lk-n'), say = document.querySelector('#lk-s'), sw = document.querySelector('.lk .sw'), stage = document.querySelector('.stage');
+  const on = () => sw.getAttribute('aria-checked') === 'true';
+  form.addEventListener('submit', e => { e.preventDefault(); const n = field.value.trim();
+    if (!n) { field.setAttribute('aria-invalid', 'true'); say.textContent = 'Type a name first.'; field.focus(); return; }
+    field.removeAttribute('aria-invalid'); say.textContent = 'Saved for ' + n + '. Reminders are ' + (on() ? 'on.' : 'off.'); });
+  sw.addEventListener('click', () => { sw.setAttribute('aria-checked', String(!on())); say.textContent = 'Reminders are ' + (on() ? 'on.' : 'off.'); });
+  // the buttons and links in the picture above belong to an example page
+  stage.addEventListener('click', e => { const b = e.target.closest('button:not([data-toggle]):not([role=switch]), a'); if (b) say.textContent = 'This is a part of the picture. Press the controls here.'; });
+})();
+}
+
+// What the script gets. All of it stops when "signal" stops.
+function own(root, signal) {
+  return [
+    {
+      querySelector: s => root.querySelector(s)
+    }
+  ];
+}
+
+class KuiMaterial extends (globalThis.HTMLElement || class {}) {
+  #life = null;
+  connectedCallback() {
+    if (this.#life) return;   // it was only moved
+    const root = this.shadowRoot || this.attachShadow({ mode: 'open' }), { signal } = this.#life = new AbortController();
+    root.innerHTML = '<style>' + css + '</style>' + html;
+    start(...own(root, signal));
+  }
+  disconnectedCallback() {
+    queueMicrotask(() => { if (!this.isConnected && this.#life) { this.#life.abort(); this.#life = null; } });
+  }
+}
+if (globalThis.customElements && !customElements.get('kui-material')) customElements.define('kui-material', KuiMaterial);
+}
+</script>
+</body>
+</html>

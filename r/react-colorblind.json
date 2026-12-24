@@ -1,0 +1,25 @@
+{
+ "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+ "name": "react-colorblind",
+ "type": "registry:item",
+ "title": "Color-blind safe design for React",
+ "description": "About 1 in 12 men of Northern European descent has red-green color blindness. Never use color alone. Add labels, patterns or icons.",
+ "categories": [
+  "access"
+ ],
+ "files": [
+  {
+   "path": "react/colorblind.tsx",
+   "type": "registry:file",
+   "target": "~/src/kindofui/react/colorblind.tsx",
+   "content": "// Color-blind safe design, from kindofui: https://kindofui.vercel.app/patterns/colorblind\n// SPDX-License-Identifier: MIT-0\n'use client';\nimport type { ComponentProps } from 'react';\nimport './colorblind.css';\n\nexport type GainLossChartProps = Omit<ComponentProps<'div'>, 'children'> & {\n  /** What the bars show. A screen reader says it, and then every value. */\n  label: string;\n  /** A value under 0 is a loss. */\n  data: readonly { label: string; value: number }[];\n  /** Writes a value on the page, for example with a currency. */\n  format?: (value: number) => string;\n};\n\nconst signed = (n: number) => (n > 0 ? '+' : n < 0 ? '−' : '') + Math.abs(n);\n\n/** Gains and losses that people can read without colour: blue and orange, a pattern on each loss, and the number with its sign. */\nexport function GainLossChart({ label, data, format = signed, className = '', ...rest }: GainLossChartProps) {\n  const top = Math.max(...data.map(d => Math.abs(d.value)), 0) || 1;\n\n  return (\n    <div {...rest} className={`kui-colorblind ${className}`.trim()}>\n      <div className=\"ch\" role=\"img\" aria-label={`${label}: ${data.map(d => `${d.label} ${format(d.value)}`).join(', ')}`}>\n        {data.map(d => (\n          <i key={d.label} className={d.value < 0 ? 'loss' : 'gain'} title={`${d.label}: ${format(d.value)}`} style={{ height: `${Math.abs(d.value) / top * 100}%` }}><em>{format(d.value)}</em></i>\n        ))}\n      </div>\n    </div>\n  );\n}\n"
+  },
+  {
+   "path": "react/colorblind.css",
+   "type": "registry:file",
+   "target": "~/src/kindofui/react/colorblind.css",
+   "content": "/* Color-blind safe design, from kindofui: https://kindofui.vercel.app/patterns/colorblind\n   SPDX-License-Identifier: MIT-0 */\n.kui-colorblind { --mono: \"JetBrains Mono\",ui-monospace,monospace; --accent: #3557e0; position: relative; overflow-wrap: break-word; font: 15px/1.55 system-ui, sans-serif; color: #1f2430; color-scheme: light; }\n/* fonts used (all on Google Fonts): JetBrains Mono */\n.kui-colorblind, .kui-colorblind *, .kui-colorblind *::before, .kui-colorblind *::after { box-sizing: border-box; }\n.kui-colorblind .ch { display: flex; gap: 6px; align-items: flex-end; border-bottom: 1px solid #ccc; padding: 14px 4px 0; height: 110px; }\n.kui-colorblind .ch i { flex: 1; position: relative; border-radius: 3px 3px 0 0; min-width: 0; min-height: 1px; }\n.kui-colorblind .ch em { position: absolute; top: -14px; left: 0; right: 0; text-align: center; font: 9px var(--mono); font-style: normal; color: #333; }\n.kui-colorblind .gain { background: #2563eb; }\n.kui-colorblind .loss { background: #f59e0b repeating-linear-gradient(45deg,rgba(255,255,255,.45) 0 3px,transparent 3px 6px); }\n"
+  }
+ ],
+ "docs": "React 19 and TypeScript. Import from ./kindofui/react/colorblind. Help: https://kindofui.vercel.app/patterns/colorblind"
+}

@@ -1,0 +1,23 @@
+/* Button, from kindofui: https://kindofui.vercel.app/patterns/button
+   SPDX-License-Identifier: MIT-0 */
+.kui-button { --body: "Figtree",system-ui,sans-serif; position: relative; overflow-wrap: break-word; color-scheme: light; cursor: pointer; min-height: 34px; padding: 6px 14px; border: 1px solid transparent; border-radius: 6px; font: 600 13px/1.53847em var(--body); text-align: center; display: inline-block; }
+/* fonts used (all on Google Fonts): Figtree */
+.kui-button, .kui-button *, .kui-button *::before, .kui-button *::after { box-sizing: border-box; }
+.kui-button label { display: block; font-weight: 600; margin-bottom: 4px; }
+.kui-button input { display: block; width: 100%; height: 34px; border: 1px solid #7b8782; border-radius: 6px; padding: 0 10px; background: #fff; color: #1c2723; font: 14px var(--body); }
+.kui-button.b1 { background: #17594a; color: #fff; }
+.kui-button.b2 { background: #fff; border-color: #7b8782; color: #1c2723; }
+.kui-button.b3 { background: none; color: #a3271c; padding-inline: 8px; }
+.kui-button.b1[aria-disabled="true"] { background: #dfe4e1; color: #55625c; cursor: default; }
+.kui-button.b1:not([aria-disabled="true"]):active { background: #0a3027; }
+.kui-button.b2:active { background: #dfe4e1; }
+.kui-button[aria-busy="true"]::before { content: ""; display: inline-block; width: 12px; height: 12px; margin: 0 6px 0 0; border: 2px solid; border-right-color: transparent; border-radius: 50%; vertical-align: -2px; animation: kui-button-btn-spin .8s linear infinite; }
+@media (hover:hover) {
+  .kui-button.b1:not([aria-disabled="true"],:active):hover { background: #0f4438; }
+  .kui-button.b2:not(:active):hover { background: #eceeed; }
+  .kui-button.b3:hover { text-decoration: underline; }
+}
+@media (prefers-reduced-motion:reduce) {
+  .kui-button[aria-busy="true"]::before { animation-duration: 4s; }
+}
+@keyframes kui-button-btn-spin { to{transform:rotate(1turn)} }

@@ -1,0 +1,25 @@
+{
+ "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+ "name": "react-scrolly",
+ "type": "registry:item",
+ "title": "Scrollytelling for React",
+ "description": "A visual stays pinned while text scrolls past it, and the visual changes with each step of the story.",
+ "categories": [
+  "layouts"
+ ],
+ "files": [
+  {
+   "path": "react/scrolly.tsx",
+   "type": "registry:file",
+   "target": "~/src/kindofui/react/scrolly.tsx",
+   "content": "// Scrollytelling, from kindofui: https://kindofui.vercel.app/patterns/scrolly\n// SPDX-License-Identifier: MIT-0\n'use client';\nimport { useEffect, useRef, useState } from 'react';\nimport type { ComponentProps, ReactNode } from 'react';\nimport './scrolly.css';\n\nexport type StoryStep = {\n  text: ReactNode;\n  /** What stands still on the left while this step is in the middle. Use the same element in each step, and CSS can move it from one state to the next. */\n  visual: ReactNode;\n};\n\nexport type ScrollStoryProps = Omit<ComponentProps<'div'>, 'children'> & {\n  steps: readonly StoryStep[];\n  label?: string;\n  /** A short line under the picture. */\n  hint?: ReactNode;\n};\n\n/** The text scrolls, and the picture next to it changes with the step in the middle. The box is 290 pixels high: change that with style. */\nexport function ScrollStory({ steps, label = 'Story steps', hint, className = '', ...rest }: ScrollStoryProps) {\n  const [now, setNow] = useState(0);\n  const box = useRef<HTMLDivElement>(null);\n\n  // The step that is nearest to the middle of the box.\n  const look = () => {\n    const el = box.current;\n    if (!el) return;\n    const r = el.getBoundingClientRect(), middle = r.top + el.clientHeight / 2;\n    const far = [...el.children].map(c => { const s = c.getBoundingClientRect(); return Math.abs(s.top + s.height / 2 - middle); });\n    setNow(Math.max(0, far.indexOf(Math.min(...far))));\n  };\n  // The browser can bring the box back at the place where it was.\n  useEffect(look, []);\n\n  return (\n    <div {...rest} className={`kui-scrolly ${className}`.trim()}>\n      <div className=\"vis\">{steps[now]?.visual}</div>\n      <div ref={box} className=\"steps\" tabIndex={0} role=\"region\" aria-label={label} onScroll={look}>\n        {steps.map((s, i) => <div key={i} className={i === now ? 'step on' : 'step'}>{s.text}</div>)}\n      </div>\n      {hint && <span className=\"hint\">{hint}</span>}\n    </div>\n  );\n}\n"
+  },
+  {
+   "path": "react/scrolly.css",
+   "type": "registry:file",
+   "target": "~/src/kindofui/react/scrolly.css",
+   "content": "/* Scrollytelling, from kindofui: https://kindofui.vercel.app/patterns/scrolly\n   SPDX-License-Identifier: MIT-0 */\n.kui-scrolly { --mono: \"JetBrains Mono\",ui-monospace,monospace; position: relative; overflow-wrap: break-word; font: 15px/1.55 system-ui, sans-serif; color-scheme: light; display: grid; grid-template-columns: 1fr 1fr; background: #0f172a; color: #e2e8f0; height: 290px; }\n/* fonts used (all on Google Fonts): JetBrains Mono */\n.kui-scrolly, .kui-scrolly *, .kui-scrolly *::before, .kui-scrolly *::after { box-sizing: border-box; }\n.kui-scrolly .vis { display: grid; place-items: center; border-right: 1px solid #1e293b; min-width: 0; }\n.kui-scrolly .dot { width: 70px; height: 70px; border-radius: 50%; background: #38bdf8; transition: all .5s; display: grid; place-items: center; font: 700 12px var(--mono); color: #0f172a; }\n.kui-scrolly .steps { overflow-y: auto; padding: 0 14px; }\n.kui-scrolly .step { min-height: 200px; display: flex; align-items: center; font-size: 13px; color: #718199; transition: color .3s; overflow-wrap: anywhere; }\n.kui-scrolly .step.on { color: #fff; }\n.kui-scrolly .step:first-child { min-height: 150px; }\n.kui-scrolly .step:last-child { min-height: 240px; }\n.kui-scrolly .hint { position: absolute; bottom: 8px; left: 0; width: 50%; text-align: center; font: 9.5px var(--mono); color: #718199; }\n@media (prefers-reduced-motion: reduce) {\n  .kui-scrolly .dot, .kui-scrolly .step { transition: none; }\n}\n"
+  }
+ ],
+ "docs": "React 19 and TypeScript. Import from ./kindofui/react/scrolly. Help: https://kindofui.vercel.app/patterns/scrolly"
+}

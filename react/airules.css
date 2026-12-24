@@ -1,0 +1,30 @@
+/* Custom instructions, from kindofui: https://kindofui.vercel.app/patterns/airules
+   SPDX-License-Identifier: MIT-0 */
+.kui-airules { --body: "Figtree",system-ui,sans-serif; position: relative; overflow-wrap: break-word; color-scheme: light; display: flex; flex-direction: column; padding-bottom: 0; color: #1f2430; font: 13px/1.5 var(--body); gap: 7px; }
+/* fonts used (all on Google Fonts): Figtree */
+.kui-airules, .kui-airules *, .kui-airules *::before, .kui-airules *::after { box-sizing: border-box; }
+.kui-airules button { font: inherit; cursor: pointer; }
+.kui-airules [hidden] { display: none !important; }
+.kui-airules>* { flex: none; }
+.kui-airules .b { min-height: 30px; padding: 4px 11px; border: 1px solid #b9c0cc; border-radius: 7px; background: #fff; color: #1f2430; font: 500 12.5px/1.3 var(--body); white-space: nowrap; }
+.kui-airules .b:hover { background: #f3f5f8; }
+.kui-airules .b.p { background: #1f2430; border-color: #1f2430; color: #fff; }
+.kui-airules .b.p:hover { background: #343b4b; }
+.kui-airules .b:disabled { color: #6b7280; background: #f3f5f8; cursor: default; }
+.kui-airules .row { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
+.kui-airules p { margin: 0; }
+.kui-airules .err { color: #b42318; }
+@media (pointer:coarse) {
+  .kui-airules .b { min-height: 34px; }
+}
+.kui-airules .q { justify-self: end; align-self: end; max-width: 88%; background: #eef0f4; border-radius: 12px; padding: 6px 12px; }
+.kui-airules .hd { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
+.kui-airules input:not([type="checkbox"]), .kui-airules textarea { width: 100%; height: 32px; min-width: 0; border: 1px solid #868e9c; border-radius: 7px; padding: 0 10px; font: 13px var(--body); color: #1f2430; background: #fff; }
+.kui-airules>label { font-weight: 600; }
+.kui-airules .use { display: flex; align-items: center; gap: 6px; min-height: 28px; white-space: nowrap; }
+.kui-airules .use input { width: 15px; height: 15px; margin: 0; }
+.kui-airules textarea { height: 46px; padding: 4px 10px; resize: none; line-height: 1.4; }
+.kui-airules .q { overflow-wrap: anywhere; }
+.kui-airules .an { font-size: 14px; line-height: 1.4; overflow-wrap: anywhere; }
+.kui-airules .by { font-size: 12px; color: #5b6475; }
+.kui-airules .by.err { font-size: 13px; color: #b42318; }

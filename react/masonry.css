@@ -1,0 +1,6 @@
+/* Masonry grid, from kindofui: https://kindofui.vercel.app/patterns/masonry
+   SPDX-License-Identifier: MIT-0 */
+.kui-masonry, .kui-masonry *, .kui-masonry *::before, .kui-masonry *::after { box-sizing: border-box; }
+.kui-masonry { position: relative; overflow-wrap: break-word; font: 15px/1.55 system-ui, sans-serif; color: #1f2430; color-scheme: light; }
+.kui-masonry.w { columns: 4 56px; column-gap: 8px; }
+.kui-masonry.w > * { break-inside: avoid; margin-bottom: var(--gap, 8px); border-radius: 8px; }

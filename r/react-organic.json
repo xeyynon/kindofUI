@@ -1,0 +1,25 @@
+{
+ "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+ "name": "react-organic",
+ "type": "registry:item",
+ "title": "Organic / biophilic for React",
+ "description": "Soft blob shapes, earthy greens and clay tones, gentle serifs and slow natural movement inspired by plants and nature.",
+ "categories": [
+  "styles"
+ ],
+ "files": [
+  {
+   "path": "react/organic.tsx",
+   "type": "registry:file",
+   "target": "~/src/kindofui/react/organic.tsx",
+   "content": "// Organic / biophilic, from kindofui: https://kindofui.vercel.app/patterns/organic\n// SPDX-License-Identifier: MIT-0\n'use client';\nimport type { ComponentProps, ReactNode } from 'react';\nimport './organic.css';\n\nexport type OrganicCardProps = Omit<ComponentProps<'div'>, 'title'> & {\n  /** A drawing or a picture. It stands in a soft shape that changes slowly. */\n  art: ReactNode;\n  /** The small line over the title. */\n  label?: ReactNode;\n  title: ReactNode;\n  titleAs?: 'h1' | 'h2' | 'h3';\n};\n\n/** A card in the colours of plants and earth. A <p> and a <button> in it get the look too. */\nexport function OrganicCard({ art, label, title, titleAs: Title = 'h2', className = '', children, ...rest }: OrganicCardProps) {\n  return (\n    <div {...rest} className={`kui-organic ${className}`.trim()}>\n      <div className=\"blob\">{art}</div>\n      <div>{label && <small>{label}</small>}<Title className=\"ti\">{title}</Title>{children}</div>\n    </div>\n  );\n}\n"
+  },
+  {
+   "path": "react/organic.css",
+   "type": "registry:file",
+   "target": "~/src/kindofui/react/organic.css",
+   "content": "/* Organic / biophilic, from kindofui: https://kindofui.vercel.app/patterns/organic\n   SPDX-License-Identifier: MIT-0 */\n.kui-organic { --body: \"Figtree\",system-ui,sans-serif; position: relative; overflow-wrap: break-word; font: 15px/1.55 system-ui, sans-serif; color-scheme: light; background: #f1efe4; color: #2f3e2c; display: flex; flex-wrap: wrap; align-items: center; gap: 0 16px; padding: 20px; min-height: 200px; }\n/* fonts used (all on Google Fonts): Figtree, DM Serif Display */\n.kui-organic, .kui-organic *, .kui-organic *::before, .kui-organic *::after { box-sizing: border-box; }\n.kui-organic button { font: inherit; cursor: pointer; }\n.kui-organic > div + div { flex: 1 1 8em; min-width: 0; }\n.kui-organic .blob { width: 130px; height: 150px; background: #c9d8b6; border-radius: 63% 37% 54% 46%/55% 48% 52% 45%; display: grid; place-items: center; animation: kui-organic-morph 8s ease-in-out infinite; max-width: 100%; overflow: hidden; }\n.kui-organic .blob svg { width: 90px; height: 90px; }\n.kui-organic small { font: 600 10px var(--body); letter-spacing: .14em; text-transform: uppercase; color: #62724c; }\n.kui-organic .ti { font: 400 24px/1.05 \"DM Serif Display\",Georgia,serif; margin: 4px 0 6px; }\n.kui-organic p { margin: 0 0 12px; font-size: 12px; color: #5b6650; }\n.kui-organic .row { display: flex; gap: 10px; align-items: center; flex-wrap: wrap; }\n.kui-organic button { border: 0; background: #b55f2d; color: #fff; border-radius: 999px; padding: 8px 14px; font-weight: 600; }\n@keyframes kui-organic-morph { 50%{border-radius:40% 60% 38% 62%/60% 40% 58% 42%} }\n.kui-organic .blob img { width: 100%; height: 100%; object-fit: cover; }\n.kui-organic button:focus-visible { outline: 3px solid #2f5d3a; outline-offset: 2px; }\n@media (prefers-reduced-motion: reduce) {\n  .kui-organic .blob { animation: none; }\n}\n"
+  }
+ ],
+ "docs": "React 19 and TypeScript. Import from ./kindofui/react/organic. Help: https://kindofui.vercel.app/patterns/organic"
+}

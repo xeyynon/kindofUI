@@ -1,0 +1,446 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script>try{var kt=localStorage.getItem("kui-theme");if(kt==="light"||kt==="dark")document.documentElement.setAttribute("data-theme",kt)}catch(e){}</script>
+<script>window.va=window.va||function(){(window.vaq=window.vaq||[]).push(arguments)};</script>
+<script defer src="/_vercel/insights/script.js"></script>
+<script>addEventListener("load",function(){try{navigator.serviceWorker.register("/sw.js").catch(function(){})}catch(e){}})</script>
+<title>AI memory or chat history? When to use each, with live demos | kindofui</title>
+<meta name="description" content="Use AI memory for facts that the assistant uses in new answers, and chat history for old talks that people open again.">
+<link rel="canonical" href="https://kindofui.vercel.app/guides/ai-memory-or-chat-history">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="kindofui">
+<meta property="og:title" content="AI memory or chat history? When to use each, with live demos | kindofui">
+<meta property="og:description" content="Use AI memory for facts that the assistant uses in new answers, and chat history for old talks that people open again.">
+<meta property="og:url" content="https://kindofui.vercel.app/guides/ai-memory-or-chat-history">
+<meta property="og:image" content="https://kindofui.vercel.app/docs/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" type="image/png" href="/patterns/icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&amp;family=Figtree:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@400;600&amp;display=swap">
+<style>
+:root{--k-bg:#eceff3;--k-surface:#fff;--k-fg:#151821;--k-muted:#596273;--k-line:#d5dae2;--k-field:#6f7888;--k-accent:#3557e0}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--k-bg:#0e1015;--k-surface:#171a21;--k-fg:#e7e9ee;--k-muted:#9aa3b2;--k-line:#2a2f3a;--k-field:#68717f;--k-accent:#8aa2ff;color-scheme:dark}}
+:root[data-theme="dark"]{--k-bg:#0e1015;--k-surface:#171a21;--k-fg:#e7e9ee;--k-muted:#9aa3b2;--k-line:#2a2f3a;--k-field:#68717f;--k-accent:#8aa2ff;color-scheme:dark}
+body{margin:0;background:var(--k-bg);color:var(--k-fg);font:400 16px/1.6 Figtree,system-ui,sans-serif}
+.k-page{max-width:760px;margin:0 auto;padding:0 max(16px,env(safe-area-inset-right,0px)) 64px max(16px,env(safe-area-inset-left,0px))}
+.k-page.k-wide{max-width:1240px}
+.k-top{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:4px 20px;min-height:68px;border-bottom:1px solid var(--k-line);margin-bottom:32px}
+.k-brand{font:700 25px/1.2 "Bricolage Grotesque",system-ui,sans-serif;color:var(--k-fg);text-decoration:none}
+.k-top nav{display:flex;gap:20px}
+.k-top a,.k-links a{display:inline-flex;align-items:center;min-height:44px}
+.k-page a{color:var(--k-fg);text-underline-offset:3px}
+.k-top nav a{font-size:14px;font-weight:500;text-decoration:none}
+.k-page a:hover{text-decoration:underline}
+.k-page a:focus-visible,.k-btn:focus-visible,.k-code pre:focus-visible,.k-add pre:focus-visible{outline:2px solid var(--k-accent);outline-offset:2px}
+.k-sec{margin:0 0 4px;font-size:14px;color:var(--k-muted)}
+.k-page h1{margin:0 0 12px;font:700 39px/1.12 "Bricolage Grotesque",system-ui,sans-serif;letter-spacing:-.02em;overflow-wrap:anywhere}
+.k-page h2.k-h{margin:40px 0 12px;font:700 25px/1.15 "Bricolage Grotesque",system-ui,sans-serif;letter-spacing:-.01em}
+.k-lead{margin:0 0 24px;font-size:20px;line-height:1.5}
+.k-demo{border:1px solid var(--k-line);border-radius:14px;overflow:hidden;background:var(--k-surface)}
+.k-facts{margin:24px 0 0}
+.k-facts div{padding:12px 0;border-bottom:1px solid var(--k-line)}
+.k-facts dt{font-weight:600}
+.k-facts dd{margin:0;color:var(--k-muted);overflow-wrap:anywhere}
+.k-facts ul{margin:0;padding:0 0 0 20px}
+.k-facts li{margin:2px 0}
+.k-sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.k-code,.k-add{margin:0 0 20px}
+.k-ch{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:8px}
+.k-ch h3{margin:0;font:600 16px/1.4 Figtree,system-ui,sans-serif}
+.k-code pre,.k-add pre{margin:0;max-height:360px;overflow:auto;padding:14px;border:1px solid var(--k-line);border-radius:10px;background:var(--k-surface);color:var(--k-fg);font:13px/1.55 "JetBrains Mono",ui-monospace,monospace;tab-size:2}
+.k-code pre.k-wrap{white-space:pre-wrap;overflow-wrap:anywhere}
+.k-more summary{display:list-item;padding:10px 0;font-weight:600;cursor:pointer}
+.k-more p{margin:0 0 12px;color:var(--k-muted)}
+.k-btn{min-height:36px;padding:0 12px;border:1px solid var(--k-line);border-radius:10px;background:var(--k-surface);color:var(--k-fg);font:500 14px/1.2 Figtree,system-ui,sans-serif;cursor:pointer}
+.k-btn:hover{border-color:var(--k-field)}
+.k-pick{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin:0 0 20px;padding:0;border:0;min-width:0}
+.k-pick[hidden],[data-k-fw][hidden]{display:none}
+.k-pick legend{float:left;margin-right:4px;padding:0;color:var(--k-muted)}
+.k-pick label{position:relative}
+.k-pick input{position:absolute;opacity:0;width:1px;height:1px}
+.k-pick span{display:inline-flex;align-items:center;min-height:36px;padding:0 14px;border:1px solid var(--k-line);border-radius:10px;background:var(--k-surface);font:500 14px/1.2 Figtree,system-ui,sans-serif;cursor:pointer}
+.k-pick input:checked+span{background:var(--k-fg);border-color:var(--k-fg);color:var(--k-bg)}
+.k-pick input:focus-visible+span{outline:2px solid var(--k-accent);outline-offset:2px}
+[data-k-fw]>p{margin:0 0 20px}
+[data-k-fw]>p code{font:14px/1.5 "JetBrains Mono",ui-monospace,monospace;overflow-wrap:anywhere}
+.k-shot{margin:6px 0 4px}
+.k-shot>a{display:block;width:fit-content;max-width:100%}
+.k-shot>a[hidden]{display:none}
+.k-shot img{display:block;max-width:100%;height:auto;border:1px solid var(--k-line);border-radius:8px;box-sizing:border-box}
+.k-shot figcaption{margin-top:10px}
+.k-shot figcaption p{margin:0 0 4px}
+.k-shot .k-small{font-size:14px}
+.k-shot b{font-weight:600;color:var(--k-fg)}
+.k-links{list-style:none;margin:0;padding:0}
+.k-links li{border-bottom:1px solid var(--k-line);padding:4px 0 10px}
+.k-links span{display:block;font-size:14px;color:var(--k-muted)}
+.k-wide .k-links{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,340px),1fr));gap:0 32px}
+.k-keys dl{margin:0}
+.k-keys dl>div{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2fr);gap:0 20px;padding:8px 0;border-bottom:1px solid var(--k-line)}
+.k-keys dd{margin:0;color:var(--k-muted)}
+.k-keys h3{margin:20px 0 4px;font:600 16px/1.4 Figtree,system-ui,sans-serif}
+.k-keys kbd{display:inline-block;padding:0 7px;border:1px solid var(--k-line);border-radius:6px;background:var(--k-surface);font:500 14px/1.6 Figtree,system-ui,sans-serif;white-space:nowrap}
+.k-keys p{margin:12px 0 0;font-size:14px;color:var(--k-muted)}
+.k-foot{margin-top:48px;font-size:14px;color:var(--k-muted)}
+@media (max-width:640px){.k-page h1{font-size:31px}.k-lead{font-size:16px}}
+@media (max-width:430px){.k-keys dl>div{grid-template-columns:minmax(0,1fr)}}
+@media (pointer:coarse){.k-btn,.k-pick span{min-height:44px}}
+@media (forced-colors:active){.k-pick input:checked+span{forced-color-adjust:none;background:Highlight;color:HighlightText}}
+@media (prefers-reduced-motion:reduce){.k-demo *,.k-demo *::before,.k-demo *::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}}
+</style>
+<style>
+.k-two{display:grid;grid-template-columns:minmax(0,1fr);gap:0 32px}
+.k-two:first-of-type h2.k-h{margin-top:24px}
+.k-to{margin:0}
+.k-to a{display:inline-flex;align-items:center;min-height:44px;font-size:14px}
+.k-page ul.k-when{margin:0;padding:0 0 0 20px}
+.k-when li{margin:4px 0}
+.k-only,.k-cost{margin:0;font-size:14px;color:var(--k-muted)}
+.k-cost{margin-top:12px;font-size:inherit;color:inherit}
+.k-vs{width:100%;border-collapse:collapse;table-layout:fixed;text-align:left}
+.k-vs th,.k-vs td{padding:12px 16px 12px 0;border-bottom:1px solid var(--k-line);vertical-align:top;font-weight:400;overflow-wrap:break-word}
+.k-vs thead th,.k-vs tbody th{font-weight:600}
+.k-vs th:first-child{width:28%}
+.k-src p{margin:0 0 12px;color:var(--k-muted);overflow-wrap:anywhere}
+@media (min-width:900px){.k-two{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:640px){.k-vs{font-size:14px}.k-vs th,.k-vs td{padding-right:10px;hyphens:auto}.k-vs th:first-child{width:27%}}
+</style>
+</head>
+<body>
+<div class="k-page k-wide">
+<header class="k-top"><a class="k-brand" href="/">kindofui</a><nav aria-label="Site"><a href="/patterns/">All patterns</a><a href="/guides/">Guides</a><a href="https://github.com/xeyynon/kindofUI">GitHub</a></nav></header>
+<main>
+<p class="k-sec"><a href="/guides/">Guides</a>, AI</p>
+<h1>AI memory or chat history?</h1>
+<p class="k-lead">Use AI memory for facts that the assistant uses in new answers, and chat history for old talks that people open again.</p>
+<div class="k-two">
+<section aria-labelledby="k-a">
+<h2 class="k-h" id="k-a">AI memory</h2>
+<div class="k-demo" role="group" aria-label="Live demo: What the assistant remembers"><kui-aimemory></kui-aimemory></div>
+<p class="k-to"><a href="/patterns/aimemory">Code and full advice: What the assistant remembers</a></p>
+</section>
+<section aria-labelledby="k-b">
+<h2 class="k-h" id="k-b">Chat history</h2>
+<div class="k-demo" role="group" aria-label="Live demo: Chat history and search"><kui-chathistory></kui-chathistory></div>
+<p class="k-to"><a href="/patterns/chathistory">Code and full advice: Chat history and search</a></p>
+</section>
+</div>
+<noscript><p>The two demos need JavaScript.</p></noscript>
+<h2 class="k-h" id="k-diff">The differences that decide</h2>
+<table class="k-vs" aria-labelledby="k-diff">
+<thead><tr><th scope="col">Question</th><th scope="col">AI memory</th><th scope="col">Chat history</th></tr></thead>
+<tbody>
+<tr><th scope="row">Who uses it</th><td>The assistant</td><td>The person</td></tr>
+<tr><th scope="row">What is in it</th><td>Short facts, such as &quot;You want short answers&quot;</td><td>Whole talks, word for word</td></tr>
+<tr><th scope="row">Effect on new answers</th><td>Yes</td><td>None, unless you connect the two</td></tr>
+<tr><th scope="row">When people delete one</th><td>The assistant no longer uses the fact</td><td>The talk is gone, but a fact from it can stay in the memory</td></tr>
+</tbody>
+</table>
+<div class="k-two">
+<section aria-labelledby="k-u0">
+<h2 class="k-h" id="k-u0">Use AI memory when</h2>
+<ul class="k-when">
+<li>People say the same thing about themselves again and again.</li>
+<li>The fact is true for a long time.</li>
+<li>People can see, correct and delete each fact.</li>
+</ul>
+<p class="k-cost"><b>The cost of chat history here:</b> People open five old talks to copy the same facts into a new one.</p>
+</section>
+<section aria-labelledby="k-u1">
+<h2 class="k-h" id="k-u1">Use chat history when</h2>
+<ul class="k-when">
+<li>People look for an answer that they got last week.</li>
+<li>People continue a task where they stopped.</li>
+<li>People want to see their own words.</li>
+</ul>
+<p class="k-cost"><b>The cost of AI memory here:</b> People find a short note and not the answer that they are looking for.</p>
+</section>
+</div>
+<h2 class="k-h">When neither fits</h2>
+<ul class="k-when">
+<li>The fact is only for this talk: <a href="/patterns/aicontext">Attachments and context</a></li>
+<li>People set a fixed rule, such as the language: <a href="/patterns/settings">Settings page</a></li>
+</ul>
+<section class="k-src" aria-labelledby="k-src">
+<h2 class="k-h" id="k-src">Sources</h2>
+<p>The advice on this page is our opinion. Each of these sources names the line that it backs:</p>
+<p>Platform guide, <a href="https://pair.withgoogle.com/chapter/feedback-controls/#:~:text=Always%20provide%20a%20way%20to%20see%2C%20and%20ideally%20edit%2C%20data%20collected">Google, People + AI Guidebook: Feedback + Control</a>: “Always provide a way to see, and ideally edit, data collected.” It backs: “People can edit or delete each fact”. It speaks of all data that a product collects, not only of the memory of an assistant. Quote found on 24 Dec 2026.</p>
+<p>Expert advice, <a href="https://www.nngroup.com/articles/recognition-and-recall/#:~:text=searches%20performed%20in%20the%20near%20past%20can%20help%20users%20resume%20tasks%20that%20they%20left%20incomplete">Nielsen Norman Group, Memory Recognition and Recall in User Interfaces</a>: “searches performed in the near past can help users resume tasks that they left incomplete”. It backs: “A list shows past chats, newest first”. The article is about pages and searches, not about chats with an AI. Quote found on 24 Dec 2026.</p>
+<p>Platform guide, <a href="https://help.openai.com/en/articles/8590148-memory-in-chatgpt">OpenAI Help Center, Memory in ChatGPT</a>: “Deleting a chat alone does not necessarily delete a separate saved memory created from that chat.” It backs: “a fact from it can stay in the memory”. Quote found on 25 Dec 2026.</p>
+<p>Where this question comes up: <a href="https://help.openai.com/en/articles/8590148-memory-in-chatgpt">OpenAI Help Center, Memory in ChatGPT</a>.</p>
+</section>
+<h2 class="k-h">More comparisons</h2>
+<ul class="k-links">
+<li><a href="/guides/should-the-ai-ask-first-or-offer-undo">Should the AI ask first or offer undo?</a><span>Ask first when nobody can take the action back, such as an email, and offer an undo when one press puts it back.</span></li>
+<li><a href="/guides/chat-or-form">Chat or form?</a><span>Use a form when you always need the same facts, and a chat when each person asks something else.</span></li>
+<li><a href="/guides/show-the-ai-steps-or-show-a-plan">Show the AI steps or show a plan?</a><span>Show a plan before an AI changes things, and show the steps after an AI only read and answered.</span></li>
+</ul>
+</main>
+<footer class="k-foot"><a href="/guides/">All guides</a></footer>
+</div>
+<script>
+// What the assistant remembers, from kindofui: https://kindofui.vercel.app/patterns/aimemory
+// SPDX-License-Identifier: MIT-0
+// Use it as <kui-aimemory></kui-aimemory>. To change the text or the look, edit "html" and "css" below, then reload the page.
+{
+const html = `
+<!-- The line with "Make it fail" and "Scripted demo" is only for this demo. Leave it out of the product, and keep the way back that it shows. -->
+<div class="stage s-aimm s-aic s-ai">
+    <div class="hd"><b>What I remember about you</b><button type="button" class="b un" hidden="">Undo</button></div>
+    <label class="use"><input type="checkbox" checked=""> Use this list in new answers</label>
+    <ul></ul>
+    <p class="st" role="status"></p>
+    <div class="bad"><button type="button" class="fail">Make it fail: a wrong fact</button><span>Scripted demo</span></div>
+  </div>
+`;
+
+const css = `
+:host { display: block; }
+:host([hidden]) { display: none; }
+:host { --body: "Figtree",system-ui,sans-serif; }
+/* fonts used (all on Google Fonts): Figtree */
+/* the tag styles of your page do not change this demo */
+.s-aimm :where(button, input, label, form, p, ul, b) { all: revert; }
+/* base styles the site gives every demo (scoped to this demo) */
+.s-aimm, .s-aimm *, .s-aimm *::before, .s-aimm *::after { box-sizing: border-box; }
+.s-aimm { position: relative; height: 290px; border-bottom: 1px solid transparent; overflow: hidden auto; overflow-wrap: break-word; font: 15px/1.55 system-ui, sans-serif; color: #1f2430; color-scheme: light; }
+.s-aimm button { font: inherit; cursor: pointer; }
+[hidden] { display: none !important; }
+.s-ai.s-pb .bad { margin: 0 -20px; }
+.s-ai { height: 340px; display: flex; flex-direction: column; padding-bottom: 0; }
+.s-ai>* { flex: none; }
+.s-ai .bad { align-self: stretch; margin: auto -18px 0; min-height: 36px; padding: 0 16px; display: flex; align-items: center; justify-content: space-between; gap: 10px; border-top: 1px solid #e3e6ec; background: #fff; font-size: 12px; color: #5b6475; }
+.s-ai .bad .fail { border: 0; background: none; padding: 4px 0; min-height: 28px; font: 500 12px var(--body); color: #3c4454; text-align: left; text-decoration: underline; text-decoration-color: #a3aab8; text-underline-offset: 3px; }
+.s-ai .bad .fail:hover { text-decoration-color: currentColor; }
+.s-ai .bad span { white-space: nowrap; }
+.s-ai .b { min-height: 30px; padding: 4px 11px; border: 1px solid #b9c0cc; border-radius: 7px; background: #fff; color: #1f2430; font: 500 12.5px/1.3 var(--body); white-space: nowrap; }
+.s-ai .b:hover { background: #f3f5f8; }
+.s-ai .b.p { background: #1f2430; border-color: #1f2430; color: #fff; }
+.s-ai .b.p:hover { background: #343b4b; }
+.s-ai .b:disabled { color: #6b7280; background: #f3f5f8; cursor: default; }
+.s-ai .row { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
+.s-ai p { margin: 0; }
+.s-ai .err { color: #b42318; }
+.s-ai svg { flex: none; }
+.s-ai .vh { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+@media (max-width:360px) {
+  .s-ai { height: 390px; }
+}
+@media (pointer:coarse) {
+  .s-ai .b,.s-ai .bad .fail { min-height: 34px; }
+}
+.s-voice.s-ai { background: #161a22; gap: 10px; --ring: #9db4ff; }
+.s-ai .q,.s-ailm .u { justify-self: end; align-self: end; max-width: 88%; background: #eef0f4; border-radius: 12px; padding: 6px 12px; }
+.s-ai .hd { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
+.s-aic { background: #fff; color: #1f2430; padding: 16px 18px 0; font: 13px/1.5 var(--body); gap: 8px; }
+.s-aic .st { min-height: 20px; color: #3c4454; }
+.s-aic .st.err { color: #b42318; }
+.s-aic .sm { font-size: 12px; color: #5b6475; }
+.s-aic ul { list-style: none; margin: 0; padding: 0; }
+.s-aic input:not([type="checkbox"]),.s-aic textarea { width: 100%; height: 32px; min-width: 0; border: 1px solid #868e9c; border-radius: 7px; padding: 0 10px; font: 13px var(--body); color: #1f2430; background: #fff; }
+.s-aimm .hd { min-height: 30px; }
+.s-aimm .use { display: flex; align-items: center; gap: 7px; min-height: 28px; }
+.s-aimm .use input { width: 15px; height: 15px; margin: 0; }
+.s-aimm li { display: flex; align-items: center; gap: 5px; min-height: 46px; border-top: 1px solid #e9ecf1; }
+.s-aimm li>span { flex: 1; min-width: 0; line-height: 1.35; }
+.s-aimm li .sm { display: block; }
+.s-aimm li .b { padding: 4px 8px; }
+.s-aimm li form { display: flex; gap: 5px; width: 100%; }
+
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}}
+`;
+
+// The script of the pattern, the same as on its page. Here, "document" is only this copy.
+function start(document) {
+document.querySelectorAll('.s-aimm:not([data-started])').forEach(demo => {
+  demo.dataset.started = '';
+  const $ = (s, r = demo) => r.querySelector(s), $$ = (s, r = demo) => [...r.querySelectorAll(s)];
+
+  // memory: each fact shows where it comes from; people edit it, delete it or stop the use of the list
+  (() => { const s = demo; const ul = $('ul', s), st = $('.st', s), un = $('.un', s), use = $('.use input', s); let gone = null, now = -1;
+    const F = [['You teach in a primary school', 'Lesson plan, 12 Nov'], ['You want short answers', 'Email help, 20 Nov'], ['You do not eat meat', 'Dinner ideas, 1 Dec']], good = F[2];
+    const say = (t, bad) => { st.textContent = t; st.classList.toggle('err', !!bad); };
+    const draw = () => { ul.textContent = ''; F.forEach((x, i) => { const li = document.createElement('li'); ul.append(li);
+        if (i === now) { li.innerHTML = '<form><input aria-label="Correct this fact" autocomplete="off"><button class="b p">Save</button><button type="button" class="b">Cancel</button></form>'; const n = $('input', li); n.value = x[0]; const shut = m => { now = -1; draw(); $$('.ed', s)[i].focus({ preventScroll: true }); say(m || 'Nothing changed.'); };
+          $('[type="button"]', li).addEventListener('click', () => shut());
+          $('form', li).addEventListener('submit', e => { e.preventDefault(); const v = n.value.trim(); if (!v || v === x[0]) return shut(); F[i] = [v, 'Edited by you']; shut('Saved. New answers use the new fact.'); });
+          n.addEventListener('keydown', e => { if (e.key === 'Escape') { e.preventDefault(); e.stopPropagation(); shut(); } }); return; }
+        li.innerHTML = '<span><span class="tx"></span><span class="sm"></span></span><button type="button" class="b ed">Edit</button><button type="button" class="b de">Delete</button>'; $('.tx', li).textContent = x[0]; $('.sm', li).textContent = x[1];
+        $('.ed', li).setAttribute('aria-label', 'Edit: ' + x[0]); $('.de', li).setAttribute('aria-label', 'Delete: ' + x[0]);
+        $('.ed', li).addEventListener('click', () => { now = i; draw(); $('form input', s).focus({ preventScroll: true }); });
+        $('.de', li).addEventListener('click', e => { if (e.detail > 1) return; gone = [i, x]; F.splice(i, 1); now = -1; draw(); un.hidden = false; say('Deleted. New answers do not use it.'); un.focus({ preventScroll: true }); }); }); };
+    un.addEventListener('click', () => { F.splice(gone[0], 0, gone[1]); un.hidden = true; draw(); say('The fact is back.'); $$('.de', s)[gone[0]].focus({ preventScroll: true }); });
+    use.addEventListener('change', () => say(use.checked ? 'On. New answers use this list.' : 'Off. New answers do not use this list. Nothing was deleted.'));
+    $('.fail', s).addEventListener('click', () => { un.hidden = true; now = -1; use.checked = true; F.splice(0, 9, F[0] || good, ['You are allergic to eggs', 'Cake for my son, 4 Dec']); draw(); say('The last answer left out eggs because of this fact. But the allergy is your son\'s.', true); });
+    draw();
+  })();
+});
+}
+
+// What the script gets. All of it stops when "signal" stops.
+function own(root, signal) {
+  return [
+    {
+      querySelectorAll: s => root.querySelectorAll(s),
+      createElement: tag => document.createElement(tag)
+    }
+  ];
+}
+
+class KuiAimemory extends (globalThis.HTMLElement || class {}) {
+  #life = null;
+  connectedCallback() {
+    if (this.#life) return;   // it was only moved
+    const root = this.shadowRoot || this.attachShadow({ mode: 'open' }), { signal } = this.#life = new AbortController();
+    root.innerHTML = '<style>' + css + '</style>' + html;
+    start(...own(root, signal));
+  }
+  disconnectedCallback() {
+    queueMicrotask(() => { if (!this.isConnected && this.#life) { this.#life.abort(); this.#life = null; } });
+  }
+}
+if (globalThis.customElements && !customElements.get('kui-aimemory')) customElements.define('kui-aimemory', KuiAimemory);
+}
+</script>
+<script>
+// Chat history and search, from kindofui: https://kindofui.vercel.app/patterns/chathistory
+// SPDX-License-Identifier: MIT-0
+// Use it as <kui-chathistory></kui-chathistory>. To change the text or the look, edit "html" and "css" below, then reload the page.
+{
+const html = `
+<!-- The line with "Make it fail" and "Scripted demo" is only for this demo. Leave it out of the product, and keep the way back that it shows. -->
+<div class="stage s-aihs s-aic s-ai">
+    <div class="ls">
+      <b>Your chats</b>
+      <input type="search" aria-label="Search your chats" placeholder="Search your chats" autocomplete="off">
+      <ul></ul>
+      <div class="er" hidden=""><p>Chats before December did not load. This search can miss some.</p><button type="button" class="b">Load older chats</button></div>
+    </div>
+    <div class="op" hidden=""><button type="button" class="b bk">All chats</button><b></b><p class="q"></p><p class="an"></p></div>
+    <p class="st" role="status"></p>
+    <div class="bad"><button type="button" class="fail">Make it fail: lose the older chats</button><span>Scripted demo</span></div>
+  </div>
+`;
+
+const css = `
+:host { display: block; }
+:host([hidden]) { display: none; }
+:host { --body: "Figtree",system-ui,sans-serif; }
+/* fonts used (all on Google Fonts): Figtree */
+/* the tag styles of your page do not change this demo */
+.s-aihs :where(button, input, p, ul, b) { all: revert; }
+/* base styles the site gives every demo (scoped to this demo) */
+.s-aihs, .s-aihs *, .s-aihs *::before, .s-aihs *::after { box-sizing: border-box; }
+.s-aihs { position: relative; height: 290px; border-bottom: 1px solid transparent; overflow: hidden auto; overflow-wrap: break-word; font: 15px/1.55 system-ui, sans-serif; color: #1f2430; color-scheme: light; }
+.s-aihs button { font: inherit; cursor: pointer; }
+[hidden] { display: none !important; }
+.s-ai.s-pb .bad { margin: 0 -20px; }
+.s-ai { height: 340px; display: flex; flex-direction: column; padding-bottom: 0; }
+.s-ai>* { flex: none; }
+.s-ai .bad { align-self: stretch; margin: auto -18px 0; min-height: 36px; padding: 0 16px; display: flex; align-items: center; justify-content: space-between; gap: 10px; border-top: 1px solid #e3e6ec; background: #fff; font-size: 12px; color: #5b6475; }
+.s-ai .bad .fail { border: 0; background: none; padding: 4px 0; min-height: 28px; font: 500 12px var(--body); color: #3c4454; text-align: left; text-decoration: underline; text-decoration-color: #a3aab8; text-underline-offset: 3px; }
+.s-ai .bad .fail:hover { text-decoration-color: currentColor; }
+.s-ai .bad span { white-space: nowrap; }
+.s-ai .b { min-height: 30px; padding: 4px 11px; border: 1px solid #b9c0cc; border-radius: 7px; background: #fff; color: #1f2430; font: 500 12.5px/1.3 var(--body); white-space: nowrap; }
+.s-ai .b:hover { background: #f3f5f8; }
+.s-ai .b.p { background: #1f2430; border-color: #1f2430; color: #fff; }
+.s-ai .b.p:hover { background: #343b4b; }
+.s-ai .b:disabled { color: #6b7280; background: #f3f5f8; cursor: default; }
+.s-ai .row { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
+.s-ai p { margin: 0; }
+.s-ai .err { color: #b42318; }
+.s-ai svg { flex: none; }
+.s-ai .vh { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+@media (max-width:360px) {
+  .s-ai { height: 390px; }
+}
+@media (pointer:coarse) {
+  .s-ai .b,.s-ai .bad .fail { min-height: 34px; }
+}
+.s-voice.s-ai { background: #161a22; gap: 10px; --ring: #9db4ff; }
+.s-ai .q,.s-ailm .u { justify-self: end; align-self: end; max-width: 88%; background: #eef0f4; border-radius: 12px; padding: 6px 12px; }
+.s-ai .hd { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
+.s-aic { background: #fff; color: #1f2430; padding: 16px 18px 0; font: 13px/1.5 var(--body); gap: 8px; }
+.s-aic .st { min-height: 20px; color: #3c4454; }
+.s-aic .st.err { color: #b42318; }
+.s-aic .sm { font-size: 12px; color: #5b6475; }
+.s-aic ul { list-style: none; margin: 0; padding: 0; }
+.s-aic input:not([type="checkbox"]),.s-aic textarea { width: 100%; height: 32px; min-width: 0; border: 1px solid #868e9c; border-radius: 7px; padding: 0 10px; font: 13px var(--body); color: #1f2430; background: #fff; }
+.s-aihs .ls,.s-aihs .op { display: grid; gap: 8px; }
+.s-aihs li button { display: grid; grid-template-columns: minmax(0,1fr) auto; gap: 0 10px; width: 100%; min-height: 31px; align-items: center; padding: 4px 0; border: 0; border-top: 1px solid #e9ecf1; background: none; color: #1f2430; font: 13px/1.45 var(--body); text-align: left; }
+.s-aihs li button:hover b { text-decoration: underline; text-underline-offset: 3px; }
+.s-aihs li b { font-weight: 500; overflow-wrap: anywhere; }
+.s-aihs li .sm { white-space: nowrap; }
+.s-aihs li .in { grid-column: 1/-1; font-size: 12px; color: #475063; }
+.s-aihs mark { background: #ffe9a8; color: inherit; }
+.s-aihs .er p { margin-bottom: 6px; color: #b42318; }
+.s-aihs .bk { justify-self: start; }
+.s-aihs .an { font-size: 14px; }
+
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}}
+`;
+
+// The script of the pattern, the same as on its page. Here, "document" is only this copy.
+function start(document, setTimeout) {
+document.querySelectorAll('.s-aihs:not([data-started])').forEach(demo => {
+  demo.dataset.started = '';
+  const $ = (s, r = demo) => r.querySelector(s), $$ = (s, r = demo) => [...r.querySelectorAll(s)];
+
+  // chat history: the search reads the messages too, and says when a part of the list is missing
+  (() => { const s = demo; const f = $('input', s), ul = $('ul', s), ls = $('.ls', s), op = $('.op', s), er = $('.er', s), st = $('.st', s); let part = false, tm;
+    const C = [['Packing list for Coorg', 'Today', 'What do I pack for three days of rain?', 'Take a rain jacket, a dry bag for your phone and socks for six days.'],
+      ['Email to the landlord', 'Yesterday', 'Ask him to repair the geyser this week.', 'Hello Mr Rao, the geyser gives no hot water. Can you send someone this week?'],
+      ['Stock report in SQL', '3 Dec', 'How do I show items with no sales?', 'Use a left join from items to sales. Keep the rows where the sale is null.'],
+      ['Kitchen tap', '9 Oct', 'The tap drips all night. What can I do?', 'The washer is worn. Close the valve under the sink, then fit a new washer.'],
+      ['Birthday gift', '2 Sep', 'Ideas for my mother, below ₹3,000?', 'A brass lamp, a cotton saree or a class in pottery.']];
+    const show = (el, t, w) => { const i = w ? t.toLowerCase().indexOf(w) : -1, m = document.createElement('mark'); if (i < 0) { el.textContent = t; return; } m.textContent = t.slice(i, i + w.length); el.replaceChildren(t.slice(0, i), m, t.slice(i + w.length)); };
+    const word = () => f.value.trim().toLowerCase();
+    const draw = () => { const w = word(), L = C.filter((c, i) => (!part || i < 3) && c.some((t, k) => k !== 1 && t.toLowerCase().includes(w))); ul.textContent = ''; er.hidden = !part;
+      L.forEach(c => { const li = document.createElement('li'); li.innerHTML = '<button type="button"><b></b><span class="sm"></span></button>'; const b = $('button', li), hit = w && c.slice(2).find(t => t.toLowerCase().includes(w)); show($('b', li), c[0], w); $('.sm', li).textContent = c[1];
+        if (hit) { const p = document.createElement('span'); p.className = 'in'; show(p, hit, w); b.append(p); }
+        b.addEventListener('click', () => open(c)); ul.append(li); });
+      return !w ? '' : (part ? 'Older chats are missing. ' : '') + (!L.length ? 'No chat has "' + f.value.trim() + '".' : L.length + (L.length > 1 ? ' chats have' : ' chat has') + ' "' + f.value.trim() + '".'); };
+    const open = c => { ls.hidden = true; op.hidden = false; st.textContent = ''; $('b', op).textContent = c[0]; show($('.q', op), c[2], word()); show($('.an', op), c[3], word()); op.dataset.t = c[0]; $('.bk', s).focus({ preventScroll: true }); };
+    const back = () => { op.hidden = true; ls.hidden = false; const b = $$('li button', s).find(x => $('b', x).textContent === op.dataset.t); (b || f).focus({ preventScroll: true }); };
+    f.addEventListener('input', () => { const t = draw(); clearTimeout(tm); tm = setTimeout(() => { st.textContent = t; }, 400); });
+    $('.bk', s).addEventListener('click', back);
+    $('.er button', s).addEventListener('click', () => { part = false; st.textContent = 'All chats are here now. ' + draw(); f.focus({ preventScroll: true }); });
+    $('.fail', s).addEventListener('click', () => { op.hidden = true; ls.hidden = false; part = true; f.value = 'washer'; clearTimeout(tm); st.textContent = draw(); });
+    draw();
+  })();
+});
+}
+
+// What the script gets. All of it stops when "signal" stops.
+function own(root, signal) {
+  const timeouts = new Set(); signal.addEventListener('abort', () => timeouts.forEach(clearTimeout));
+  return [
+    {
+      querySelectorAll: s => root.querySelectorAll(s),
+      createElement: tag => document.createElement(tag)
+    },
+    (...a) => { const id = signal.aborted ? 0 : setTimeout(...a); timeouts.add(id); return id; }
+  ];
+}
+
+class KuiChathistory extends (globalThis.HTMLElement || class {}) {
+  #life = null;
+  connectedCallback() {
+    if (this.#life) return;   // it was only moved
+    const root = this.shadowRoot || this.attachShadow({ mode: 'open' }), { signal } = this.#life = new AbortController();
+    root.innerHTML = '<style>' + css + '</style>' + html;
+    start(...own(root, signal));
+  }
+  disconnectedCallback() {
+    queueMicrotask(() => { if (!this.isConnected && this.#life) { this.#life.abort(); this.#life = null; } });
+  }
+}
+if (globalThis.customElements && !customElements.get('kui-chathistory')) customElements.define('kui-chathistory', KuiChathistory);
+}
+</script>
+</body>
+</html>

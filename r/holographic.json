@@ -1,0 +1,19 @@
+{
+ "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+ "name": "holographic",
+ "type": "registry:item",
+ "title": "Holographic / iridescent",
+ "description": "Shifting rainbow pastels with shiny streaks, like a hologram sticker or foil card.",
+ "categories": [
+  "styles"
+ ],
+ "files": [
+  {
+   "path": "parts/holographic.js",
+   "type": "registry:file",
+   "target": "~/src/kindofui/holographic.js",
+   "content": "// Holographic / iridescent, from kindofui: https://kindofui.vercel.app/patterns/holographic\n// SPDX-License-Identifier: MIT-0\n// Use it as <kui-holographic></kui-holographic>. To change the text or the look, edit \"html\" and \"css\" below, then reload the page.\n{\nconst html = `\n<div class=\"stage s-holo\"><div class=\"cd\"><span>MEMBER · 2026</span><b>GOLD PASS</b><span class=\"nm\">ADITI RAO <em>Nº 004821</em></span></div></div>\n`;\n\nconst css = `\n:host { display: block; }\n:host([hidden]) { display: none; }\n:host { --display: \"Bricolage Grotesque\",system-ui,sans-serif; --mono: \"JetBrains Mono\",ui-monospace,monospace; }\n/* fonts used (all on Google Fonts): Bricolage Grotesque, JetBrains Mono */\n/* the tag styles of your page do not change this demo */\n.s-holo :where(b, em) { all: revert; }\n/* base styles the site gives every demo (scoped to this demo) */\n.s-holo, .s-holo *, .s-holo *::before, .s-holo *::after { box-sizing: border-box; }\n.s-holo { position: relative; height: 290px; border-bottom: 1px solid transparent; overflow: hidden auto; overflow-wrap: break-word; font: 15px/1.55 system-ui, sans-serif; color: #1f2430; color-scheme: light; }\n.s-holo button { font: inherit; cursor: pointer; }\n.s-holo { background: #e9e7f5; display: grid; place-items: safe center; color: #3a2f5c; }\n.s-holo .cd { overflow-wrap: anywhere; width: 230px; min-height: 144px; border-radius: 14px; padding: 16px; display: flex; flex-direction: column; justify-content: space-between; position: relative; overflow: hidden; background: linear-gradient(115deg,#ffd6e8,#c1f0ff,#e2ffd1,#fff1b8,#e3d1ff,#ffd6e8); background-size: 300% 300%; animation: holo 6s ease-in-out infinite; box-shadow: 0 14px 30px rgba(80,60,140,.25); font: 600 11px var(--mono); color: #3a2f5c; }\n.s-holo .cd::after { content: \"\"; position: absolute; inset: 0; background: repeating-linear-gradient(115deg,transparent 0 7px,rgba(255,255,255,.45) 7px 9px); mix-blend-mode: overlay; pointer-events: none; }\n.s-holo b { font: 800 24px var(--display); letter-spacing: .04em; }\n.s-holo .nm { display: flex; flex-wrap: wrap; justify-content: space-between; }\n.s-holo em { font-style: normal; white-space: nowrap; }\n@keyframes holo {\n  50%{background-position:100% 50%}\n}\n`;\n\nclass KuiHolographic extends (globalThis.HTMLElement || class {}) {\n  #life = null;\n  connectedCallback() {\n    if (this.#life) return;   // it was only moved\n    const root = this.shadowRoot || this.attachShadow({ mode: 'open' }), { signal } = this.#life = new AbortController();\n    root.innerHTML = '<style>' + css + '</style>' + html;\n  }\n  disconnectedCallback() {\n    queueMicrotask(() => { if (!this.isConnected && this.#life) { this.#life.abort(); this.#life = null; } });\n  }\n}\nif (globalThis.customElements && !customElements.get('kui-holographic')) customElements.define('kui-holographic', KuiHolographic);\n}\n"
+  }
+ ],
+ "docs": "Import src/kindofui/holographic.js, then use <kui-holographic>. Help: https://kindofui.vercel.app/patterns/holographic"
+}

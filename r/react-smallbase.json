@@ -1,0 +1,25 @@
+{
+ "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+ "name": "react-smallbase",
+ "type": "registry:item",
+ "title": "Percentage with its base for React",
+ "description": "A percentage hides how many people answered. Put the count next to it, such as \"2 of 3 people\". When only a few people answered, say so in words.",
+ "categories": [
+  "honest"
+ ],
+ "files": [
+  {
+   "path": "react/smallbase.tsx",
+   "type": "registry:file",
+   "target": "~/src/kindofui/react/smallbase.tsx",
+   "content": "// Percentage with its base, from kindofui: https://kindofui.vercel.app/patterns/smallbase\n// SPDX-License-Identifier: MIT-0\nimport type { ComponentProps, CSSProperties, ReactNode } from 'react';\nimport './smallbase.css';\n\nconst TEXTS = { base: (yes: number, of: number) => `${yes} of ${of} people`, few: 'Too few.', nobody: 'Nobody answered.' };\n\nexport type SharesTableProps = Omit<ComponentProps<'div'>, 'children'> & {\n  caption: ReactNode;\n  /** The names of the two columns. */\n  columns: readonly [ReactNode, ReactNode];\n  /** The counts. The table works out the percentage. */\n  rows: readonly { name: string; yes: number; of: number }[];\n  /** With fewer answers than this, the table says that they are too few. */\n  few?: number;\n  /** Your own words, for example in another language. */\n  texts?: Partial<typeof TEXTS>;\n};\n\n/** Each percentage stands next to the number of people behind it. */\nexport function SharesTable({ caption, columns, rows, few = 30, texts, className = '', ...rest }: SharesTableProps) {\n  const t = { ...TEXTS, ...texts };\n  return (\n    <div {...rest} className={`kui-smallbase ${className}`.trim()}>\n      <table>\n        <caption>{caption}</caption>\n        <thead><tr><th scope=\"col\">{columns[0]}</th><th scope=\"col\">{columns[1]}</th></tr></thead>\n        <tbody>\n          {rows.map(r => {\n            const share = `${Math.round(r.yes / r.of * 100)}%`;\n            return (\n              <tr key={r.name}>\n                <th scope=\"row\">{r.name}{r.of > 0 && <small>{t.base(r.yes, r.of)}{r.of < few && `. ${t.few}`}</small>}</th>\n                <td>{r.of > 0 ? <>{share}<i className=\"br\" style={{ '--p': share } as CSSProperties} /></> : t.nobody}</td>\n              </tr>\n            );\n          })}\n        </tbody>\n      </table>\n    </div>\n  );\n}\n"
+  },
+  {
+   "path": "react/smallbase.css",
+   "type": "registry:file",
+   "target": "~/src/kindofui/react/smallbase.css",
+   "content": "/* Percentage with its base, from kindofui: https://kindofui.vercel.app/patterns/smallbase\n   SPDX-License-Identifier: MIT-0 */\n.kui-smallbase { --body: \"Figtree\",system-ui,sans-serif; position: relative; overflow-wrap: break-word; color-scheme: light; height: auto; color: #1f2430; font: 13px/1.4 var(--body); display: flex; flex-direction: column; gap: 7px; }\n/* fonts used (all on Google Fonts): Figtree */\n.kui-smallbase, .kui-smallbase *, .kui-smallbase *::before, .kui-smallbase *::after { box-sizing: border-box; }\n.kui-smallbase table { width: 100%; border-collapse: collapse; font-size: 13px; }\n.kui-smallbase caption { text-align: left; font-weight: 600; font-size: 14px; padding-bottom: 3px; }\n.kui-smallbase th, .kui-smallbase td { padding: 4px 0; border-top: 1px solid #e3e6ec; font-weight: 400; text-align: left; vertical-align: top; }\n.kui-smallbase td, .kui-smallbase th:last-child { text-align: right; padding-left: 12px; font-variant-numeric: tabular-nums; }\n.kui-smallbase thead th { border: 0; font-size: 12px; color: #5b6475; }\n.kui-smallbase :is(caption,tbody th) { overflow-wrap: anywhere; }\n.kui-smallbase small { display: block; font-size: 12px; color: #5b6475; }\n.kui-smallbase td { width: 46%; }\n.kui-smallbase .br { display: block; height: 6px; margin-top: 3px; background: linear-gradient(#5b74c4,#5b74c4) 0/var(--p) no-repeat #e3e6ec; }\n"
+  }
+ ],
+ "docs": "React 19 and TypeScript. Import from ./kindofui/react/smallbase. Help: https://kindofui.vercel.app/patterns/smallbase"
+}

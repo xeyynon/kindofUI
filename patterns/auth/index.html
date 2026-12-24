@@ -6,6 +6,7 @@
 <script>try{var kt=localStorage.getItem("kui-theme");if(kt==="light"||kt==="dark")document.documentElement.setAttribute("data-theme",kt)}catch(e){}</script>
 <script>window.va=window.va||function(){(window.vaq=window.vaq||[]).push(arguments)};</script>
 <script defer src="/_vercel/insights/script.js"></script>
+<script>addEventListener("load",function(){try{navigator.serviceWorker.register("/sw.js").catch(function(){})}catch(e){}})</script>
 <title>Login &amp; OTP verification: live demo, when to use it and code | kindofui</title>
 <meta name="description" content="One-time code boxes that jump to the next box as you type and accept a pasted code, plus passwordless options.">
 <link rel="canonical" href="https://kindofui.vercel.app/patterns/auth">
@@ -34,7 +35,7 @@ body{margin:0;background:var(--k-bg);color:var(--k-fg);font:400 16px/1.6 Figtree
 .k-page a{color:var(--k-fg);text-underline-offset:3px}
 .k-top nav a{font-size:14px;font-weight:500;text-decoration:none}
 .k-page a:hover{text-decoration:underline}
-.k-page a:focus-visible,.k-btn:focus-visible,.k-code pre:focus-visible{outline:2px solid var(--k-accent);outline-offset:2px}
+.k-page a:focus-visible,.k-btn:focus-visible,.k-code pre:focus-visible,.k-add pre:focus-visible{outline:2px solid var(--k-accent);outline-offset:2px}
 .k-sec{margin:0 0 4px;font-size:14px;color:var(--k-muted)}
 .k-page h1{margin:0 0 12px;font:700 39px/1.12 "Bricolage Grotesque",system-ui,sans-serif;letter-spacing:-.02em;overflow-wrap:anywhere}
 .k-page h2.k-h{margin:40px 0 12px;font:700 25px/1.15 "Bricolage Grotesque",system-ui,sans-serif;letter-spacing:-.01em}
@@ -43,31 +44,64 @@ body{margin:0;background:var(--k-bg);color:var(--k-fg);font:400 16px/1.6 Figtree
 .k-facts{margin:24px 0 0}
 .k-facts div{padding:12px 0;border-bottom:1px solid var(--k-line)}
 .k-facts dt{font-weight:600}
-.k-facts dd{margin:0;color:var(--k-muted)}
-.k-code{margin:0 0 20px}
+.k-facts dd{margin:0;color:var(--k-muted);overflow-wrap:anywhere}
+.k-facts ul{margin:0;padding:0 0 0 20px}
+.k-facts li{margin:2px 0}
+.k-sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.k-code,.k-add{margin:0 0 20px}
 .k-ch{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:8px}
 .k-ch h3{margin:0;font:600 16px/1.4 Figtree,system-ui,sans-serif}
-.k-code pre{margin:0;max-height:360px;overflow:auto;padding:14px;border:1px solid var(--k-line);border-radius:10px;background:var(--k-surface);color:var(--k-fg);font:13px/1.55 "JetBrains Mono",ui-monospace,monospace;tab-size:2}
+.k-code pre,.k-add pre{margin:0;max-height:360px;overflow:auto;padding:14px;border:1px solid var(--k-line);border-radius:10px;background:var(--k-surface);color:var(--k-fg);font:13px/1.55 "JetBrains Mono",ui-monospace,monospace;tab-size:2}
 .k-code pre.k-wrap{white-space:pre-wrap;overflow-wrap:anywhere}
+.k-more summary{display:list-item;padding:10px 0;font-weight:600;cursor:pointer}
+.k-more p{margin:0 0 12px;color:var(--k-muted)}
 .k-btn{min-height:36px;padding:0 12px;border:1px solid var(--k-line);border-radius:10px;background:var(--k-surface);color:var(--k-fg);font:500 14px/1.2 Figtree,system-ui,sans-serif;cursor:pointer}
 .k-btn:hover{border-color:var(--k-field)}
+.k-pick{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin:0 0 20px;padding:0;border:0;min-width:0}
+.k-pick[hidden],[data-k-fw][hidden]{display:none}
+.k-pick legend{float:left;margin-right:4px;padding:0;color:var(--k-muted)}
+.k-pick label{position:relative}
+.k-pick input{position:absolute;opacity:0;width:1px;height:1px}
+.k-pick span{display:inline-flex;align-items:center;min-height:36px;padding:0 14px;border:1px solid var(--k-line);border-radius:10px;background:var(--k-surface);font:500 14px/1.2 Figtree,system-ui,sans-serif;cursor:pointer}
+.k-pick input:checked+span{background:var(--k-fg);border-color:var(--k-fg);color:var(--k-bg)}
+.k-pick input:focus-visible+span{outline:2px solid var(--k-accent);outline-offset:2px}
+[data-k-fw]>p{margin:0 0 20px}
+[data-k-fw]>p code{font:14px/1.5 "JetBrains Mono",ui-monospace,monospace;overflow-wrap:anywhere}
+.k-shot{margin:6px 0 4px}
+.k-shot>a{display:block;width:fit-content;max-width:100%}
+.k-shot>a[hidden]{display:none}
+.k-shot img{display:block;max-width:100%;height:auto;border:1px solid var(--k-line);border-radius:8px;box-sizing:border-box}
+.k-shot figcaption{margin-top:10px}
+.k-shot figcaption p{margin:0 0 4px}
+.k-shot .k-small{font-size:14px}
+.k-shot b{font-weight:600;color:var(--k-fg)}
 .k-links{list-style:none;margin:0;padding:0}
 .k-links li{border-bottom:1px solid var(--k-line);padding:4px 0 10px}
 .k-links span{display:block;font-size:14px;color:var(--k-muted)}
 .k-wide .k-links{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,340px),1fr));gap:0 32px}
+.k-keys dl{margin:0}
+.k-keys dl>div{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2fr);gap:0 20px;padding:8px 0;border-bottom:1px solid var(--k-line)}
+.k-keys dd{margin:0;color:var(--k-muted)}
+.k-keys h3{margin:20px 0 4px;font:600 16px/1.4 Figtree,system-ui,sans-serif}
+.k-keys kbd{display:inline-block;padding:0 7px;border:1px solid var(--k-line);border-radius:6px;background:var(--k-surface);font:500 14px/1.6 Figtree,system-ui,sans-serif;white-space:nowrap}
+.k-keys p{margin:12px 0 0;font-size:14px;color:var(--k-muted)}
 .k-foot{margin-top:48px;font-size:14px;color:var(--k-muted)}
 @media (max-width:640px){.k-page h1{font-size:31px}.k-lead{font-size:16px}}
-@media (pointer:coarse){.k-btn{min-height:44px}}
+@media (max-width:430px){.k-keys dl>div{grid-template-columns:minmax(0,1fr)}}
+@media (pointer:coarse){.k-btn,.k-pick span{min-height:44px}}
+@media (forced-colors:active){.k-pick input:checked+span{forced-color-adjust:none;background:Highlight;color:HighlightText}}
 @media (prefers-reduced-motion:reduce){.k-demo *,.k-demo *::before,.k-demo *::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}}
 </style>
 <style>
 :root { --display: "Bricolage Grotesque",system-ui,sans-serif; --mono: "JetBrains Mono",ui-monospace,monospace; }
 /* fonts used (all on Google Fonts): Bricolage Grotesque, JetBrains Mono */
+/* the tag styles of your page do not change this demo */
+.s-auth :where(button, input, b) { all: revert; }
 /* base styles the site gives every demo (scoped to this demo) */
 .s-auth, .s-auth *, .s-auth *::before, .s-auth *::after { box-sizing: border-box; }
-.s-auth { position: relative; height: 290px; border-bottom: 1px solid transparent; overflow: hidden; font: 15px/1.55 system-ui, sans-serif; color: #1f2430; color-scheme: light; }
+.s-auth { position: relative; height: 290px; border-bottom: 1px solid transparent; overflow: hidden auto; overflow-wrap: break-word; font: 15px/1.55 system-ui, sans-serif; color: #1f2430; color-scheme: light; }
 .s-auth button { font: inherit; cursor: pointer; }
-.s-auth { background: #fff; color: #1f2430; padding: 16px 20px; display: grid; gap: 8px; align-content: center; justify-items: center; text-align: center; font-size: 12px; }
+.s-auth { overflow-wrap: anywhere; background: #fff; color: #1f2430; padding: 16px 20px; display: grid; gap: 8px; align-content: safe center; justify-items: center; text-align: center; font-size: 12px; }
 .s-auth > b { font: 700 17px var(--display); }
 .s-auth .sub { color: #666; }
 .s-auth .otp { display: flex; gap: 6px; margin: 2px 0; }
@@ -81,10 +115,101 @@ body{margin:0;background:var(--k-bg);color:var(--k-fg);font:400 16px/1.6 Figtree
 .s-auth .alt { width: 100%; max-width: 260px; border: 1px solid #d6dae1; background: #fff; border-radius: 8px; padding: 8px; font-weight: 600; color: #1f2430; }
 
 </style>
+<style>
+/* One form for every "Try both versions" part. All names start with kp-, so the code of a demo cannot clash with them. */
+.kp-task{margin:0 0 4px;font-weight:500}
+.kp-note{margin:0 0 16px;color:var(--k-muted)}
+.kp-bar{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:12px}
+.kp-bar .kp-again{margin-left:auto}
+.kp-bar [aria-pressed="true"]{border-color:var(--k-fg);background:var(--k-fg);color:var(--k-bg)}
+.kp-st{box-sizing:border-box;max-width:420px;min-height:300px;margin:0 auto;padding:16px;border:1px solid var(--k-line);border-radius:14px;background:var(--k-surface);font-size:15px;line-height:1.5;overflow-wrap:anywhere}
+.kp-st *,.kp-st *::before{box-sizing:border-box}
+.kp-st h3,.kp-st h4,.kp-st p,.kp-st ul{margin:0;padding:0;list-style:none}
+.kp-st h3{font:600 17px/1.4 Figtree,system-ui,sans-serif}
+.kp-st button,.kp-st input,.kp-st textarea{font:inherit;color:inherit}
+.kp-st button{min-height:44px;cursor:pointer}
+.kp-st input,.kp-st textarea{border:1px solid var(--k-field);border-radius:8px;background:var(--k-surface);padding:9px 12px;font-size:16px}
+.kp-st label{display:block;margin-bottom:6px;font-weight:500}
+.kp-st .kp-sub{color:var(--k-muted);font-size:14px}
+.kp-st .kp-go{padding:0 18px;border:0;border-radius:8px;background:var(--k-fg);color:var(--k-surface);font-weight:600}
+.kp-st [role="alert"],.kp-st [role="status"]{min-height:24px;margin-top:12px}
+.kp-st:focus-visible,.kp-st :focus-visible,.kp-why:focus-visible{outline:2px solid var(--k-accent);outline-offset:2px}
+.kp-res{display:grid;grid-template-columns:1fr 1fr;gap:0 24px;margin:16px 0 0}
+.kp-res div{padding:12px 0;border-top:1px solid var(--k-line)}
+.kp-res dt{font-size:14px;color:var(--k-muted)}
+.kp-res dd{margin:0}
+.kp-res b{display:block;font:700 31px/1.2 "Bricolage Grotesque",system-ui,sans-serif;font-variant-numeric:tabular-nums}
+.kp-say{min-height:26px;margin:4px 0 12px}
+.kp-acts{display:flex;flex-wrap:wrap;gap:8px}
+.kp-why{margin-top:16px}
+.kp-why .k-facts{margin:0}
+.k-page .kp-acts [hidden],.k-page .kp-why[hidden]{display:none}
+@media (pointer:coarse){.kp-bar .k-btn,.kp-acts .k-btn{min-height:44px}}
+.kp-sms{margin-bottom:20px;padding-bottom:16px;border-bottom:1px solid var(--k-line)}
+.kp-sms b{font-variant-numeric:tabular-nums;letter-spacing:.08em}
+.kp-sms button{margin-top:8px;padding:0 14px;border:1px solid var(--k-field);border-radius:8px;background:var(--k-surface);font-weight:500}
+.kp-st input{display:block;width:100%;margin:6px 0 12px;letter-spacing:.08em}
+</style>
+<style>
+/* ---------- State menu (outside the demo, in the colours of the page) and the parts that a state puts in a demo ---------- */
+.state-menu{display:flex;flex-wrap:wrap;gap:6px 16px;align-items:center;padding:10px 20px;border-bottom:1px solid var(--k-line,var(--line,#d5dae2));background:var(--k-surface,var(--surface,#fff));color:var(--k-muted,var(--muted,#596273));font:400 14px/1.5 system-ui,sans-serif;font-family:var(--body,Figtree,system-ui,sans-serif)}
+.state-menu[hidden]{display:none}
+.state-menu label{display:flex;gap:8px;align-items:center;font-weight:500;color:var(--k-fg,var(--fg,#151821))}
+.state-menu select{min-height:36px;padding:0 8px;border:1px solid var(--k-field,var(--field-line,#6f7888));border-radius:8px;background:var(--k-surface,var(--surface,#fff));color:inherit;font:inherit}
+.state-menu p{flex:1 1 300px;min-width:0;min-height:42px;margin:0;font:inherit}
+.state-menu b{font-weight:600;color:var(--k-fg,var(--fg,#151821))}
+.state-menu select:focus-visible{outline:2px solid var(--k-accent,var(--accent,#3557e0));outline-offset:2px}
+.state-off,.stage[data-state] :is(.bad,.fail){display:none!important}
+.state-box,.state-line{font:500 12.5px/1.45 system-ui,sans-serif;color:#1f2430;text-align:left}
+.state-box p,.state-line p{margin:0;outline-offset:2px}
+.state-box:not(tbody){display:grid;gap:8px;align-content:start;justify-items:start;width:100%;padding:10px}
+tbody.state-box p{padding-top:8px;white-space:normal}
+.state-line{position:sticky;bottom:0;left:0;flex:none;display:flex;flex-wrap:wrap;gap:4px 12px;align-items:center;justify-content:space-between;width:100%;padding:6px 10px;background:#fff}
+.state-line p{flex:1 1 120px}
+:is(.state-box,.state-line) button{flex:none;min-height:32px;padding:4px 11px;border:1px solid #868e9c;border-radius:7px;background:#fff;color:#1f2430;font:inherit;cursor:pointer}
+tbody.state-box button{margin:8px 0}
+:is(.state-box,.state-line) button[aria-disabled="true"]{color:#5b6475;border-color:#d5dae2;cursor:default}
+.state-bones{height:auto}
+div.state-bones{display:flex;gap:12px;justify-content:space-between;width:100%;padding:5px 0}
+.state-bones i{display:block;height:10px;border-radius:4px;background:#e3e7ee;animation:state-wait 1.6s ease-in-out infinite}
+div.state-bones i:first-child{width:52%}div.state-bones i{width:18%}
+@keyframes state-wait{50%{opacity:.5}}
+@media (hover:hover){:is(.state-box,.state-line) button:not([aria-disabled]):hover{background:#f3f5f8}}
+@media (pointer:coarse){.state-menu select{min-height:44px;font-size:16px}:is(.state-box,.state-line) button{min-height:36px}}
+@media (prefers-reduced-motion:reduce){.state-bones i{animation:none}}
+.s-auth[data-state]:not([data-state="Normal"],[data-state="Long text"]) :is(.st,.or,.alt){display:none}
+.s-auth .state-line{flex-direction:column;gap:8px;text-align:center;padding:0}
+.s-auth .state-line p{flex:none}
+</style>
+<style>
+/* ---------- Break it: the bar under the open demo, in the look of the State menu (src/js/30-break-it.js) ---------- */
+.brk{display:flex;flex-wrap:wrap;gap:6px 16px;align-items:center;padding:10px 20px;border-bottom:1px solid var(--k-line,var(--line,#d5dae2));background:var(--k-surface,var(--surface,#fff));color:var(--k-muted,var(--muted,#596273));font:400 14px/1.5 system-ui,sans-serif;font-family:var(--body,Figtree,system-ui,sans-serif)}
+.brk .state-menu{flex:1 1 420px;padding:0;border:0;background:none}
+.brk-bar,.brk-set{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+.brk-set[hidden],.brk-set [hidden],.brk-in .state-menu,.brk-two:not(.brk-in) .brk-say{display:none}
+.brk button{min-height:36px;padding:0 12px;border:1px solid var(--k-field,var(--field-line,#6f7888));border-radius:8px;background:var(--k-surface,var(--surface,#fff));color:var(--k-fg,var(--fg,#151821));font:inherit;font-weight:500;cursor:pointer}
+.brk button[aria-pressed="true"]{border-color:var(--k-fg,var(--fg,#151821));background:var(--k-fg,var(--fg,#151821));color:var(--k-surface,var(--surface,#fff))}
+.brk .brk-reset{padding:0 4px;border-color:transparent;text-decoration:underline;text-underline-offset:3px}
+.brk .brk-reset[aria-disabled="true"]{color:var(--k-muted,var(--muted,#596273));text-decoration:none;cursor:default}
+.brk button:focus-visible{outline:2px solid var(--k-accent,var(--accent,#3557e0));outline-offset:2px}
+.brk-say{flex:1 1 300px;min-width:0;margin:0;font:inherit;overflow-wrap:anywhere}
+.brk-in .brk-bar{flex:1 1 100%}
+.brk-in .brk-say{min-height:42px;color:var(--k-fg,var(--fg,#151821))}
+.brk-away{display:none!important}
+.brk-box{position:relative;border-bottom:1px solid var(--k-line,var(--line,#d5dae2))}
+.brk-frame{position:absolute;top:0;left:0;display:block;width:100%;height:290px;margin:0 auto;border:0;visibility:hidden;background:#fff;color-scheme:light}
+.brk-frame.brk-on{position:static;visibility:visible}
+.brk-frame.brk-off{pointer-events:none}
+@media (pointer:coarse){.brk button{min-height:44px}}
+@media (forced-colors:active){.brk button[aria-pressed="true"]{forced-color-adjust:none;background:Highlight;color:HighlightText}}
+/* ---------- The focus ring of a demo that scrolls can be seen: inside the frame, or around a row in it (src/js/31-scroll-keys.js) ---------- */
+[data-roll]:focus-visible{outline:2px solid var(--ring,#3557e0);outline-offset:2px}
+.stage[data-roll]:focus-visible{outline-offset:-3px}
+</style>
 </head>
 <body>
 <div class="k-page">
-<header class="k-top"><a class="k-brand" href="/">kindofui</a><nav aria-label="Site"><a href="/patterns/">All patterns</a><a href="https://github.com/xeyynon/kindofUI">GitHub</a></nav></header>
+<header class="k-top"><a class="k-brand" href="/">kindofui</a><nav aria-label="Site"><a href="/patterns/">All patterns</a><a href="/guides/">Guides</a><a href="https://github.com/xeyynon/kindofUI">GitHub</a></nav></header>
 <main>
 <p class="k-sec">Components and UX patterns</p>
 <h1>Login &amp; OTP verification</h1>
@@ -99,10 +224,19 @@ body{margin:0;background:var(--k-bg);color:var(--k-fg);font:400 16px/1.6 Figtree
   </div>
 
 </div>
+<section class="kp" data-pair aria-labelledby="k-try">
+<h2 class="k-h" id="k-try">Try both versions</h2>
+<p class="kp-task">Press Copy code in the message. Paste the code in the field. Then press Confirm.</p>
+<p class="kp-note">Do the task in version A and in version B. The page counts the digits that you type by hand.</p>
+<div id="kp-box"></div>
+</section>
 <dl class="k-facts">
 <div><dt>Good for</dt><dd>Sign-in and two-step verification.</dd></div>
 <div><dt>Watch out</dt><dd>Code fields that block paste.</dd></div>
+<div><dt>Use something else when</dt><dd><ul><li>People make a new password: <a href="/patterns/password">Password field done right</a></li><li>People are signed in already, and only confirm one big action: <a href="/patterns/modal">Modals &amp; toasts</a></li></ul></dd></div>
+<div><dt>Make it work for everyone</dt><dd><ul><li>Let people paste the code, and set autocomplete=&quot;one-time-code&quot;. Do not make people copy it by hand. WCAG 2.2, Accessible Authentication (Minimum) (3.3.8). The demo does this.</li><li>Name each box, such as &quot;Digit 1&quot;, and give the row of boxes a name too. WCAG 2.2, Info and Relationships (1.3.1) and Labels or Instructions (3.3.2). The demo does only part of this.</li></ul></dd></div>
 <div><dt>Seen in</dt><dd>banking apps, WhatsApp, Google 2-step verification.</dd></div>
+<div><dt>Source</dt><dd>Standard, <a href="https://www.w3.org/WAI/WCAG22/Understanding/accessible-authentication-minimum.html#:~:text=users%20are%20prevented%20from%20copy%20and%20paste%20operations">W3C, Understanding WCAG 2.2: Accessible Authentication</a>: “users are prevented from copy and paste operations”. It backs this warning: “Code fields that block paste”. W3C lists this as a way to fail the rule. Quote found on 24 Dec 2026.</dd></div>
 <div><dt>Browser support</dt><dd>Works in all major browsers (Baseline Widely available). Browsers support every web feature that the site found in this code.</dd></div>
 </dl>
 <h2 class="k-h">Prompt for an AI assistant</h2>
@@ -111,7 +245,14 @@ body{margin:0;background:var(--k-bg);color:var(--k-fg);font:400 16px/1.6 Figtree
 What it is: One-time code boxes that jump to the next box as you type and accept a pasted code, plus passwordless options.
 Good for: Sign-in and two-step verification.
 Watch out: Code fields that block paste.
+Use something else when:
+- People make a new password: Password field done right
+- People are signed in already, and only confirm one big action: Modals &amp; toasts
+Make it work for everyone:
+- Let people paste the code, and set autocomplete=&quot;one-time-code&quot;. Do not make people copy it by hand. WCAG 2.2, Accessible Authentication (Minimum) (3.3.8). The demo does this.
+- Name each box, such as &quot;Digit 1&quot;, and give the row of boxes a name too. WCAG 2.2, Info and Relationships (1.3.1) and Labels or Instructions (3.3.2). The demo does only part of this.
 Seen in: banking apps, WhatsApp, Google 2-step verification
+Source: Standard, W3C, &quot;Understanding WCAG 2.2: Accessible Authentication&quot;: &quot;users are prevented from copy and paste operations&quot;. It backs this warning: &quot;Code fields that block paste&quot;. W3C lists this as a way to fail the rule. https://www.w3.org/WAI/WCAG22/Understanding/accessible-authentication-minimum.html (quote found on 24 Dec 2026)
 Browser support: Works in all major browsers (Baseline Widely available). Browsers support every web feature that the site found in this code.
 
 Requirements:
@@ -123,8 +264,18 @@ Requirements:
 6. Use realistic content instead of lorem ipsum. Do not add features that I did not ask for.
 7. Target browsers: use web features that are Baseline Widely available. If you use newer ones (see Browser support), add a fallback.
 
-Use the kindofui reference code below for the look and behaviour. Adapt it to my project. Do not paste it as is.</code></pre></div>
+Use the kindofui reference code below for the look and behaviour. Adapt it to my project. Do not paste it as is.
+
+States to build. In each one, the first part must stay on the screen, and the second part is what the person can do next:
+- Loading: all six digits. Next: fix a digit. That starts a new check. Example text: &quot;Checking the code…&quot;
+- Slow: the boxes and the phone number. Next: wait, or ask for a new code. Example text: &quot;The SMS is late. It can take 2 minutes.&quot; Button: &quot;Send a new code&quot;.
+- Error: the digits, so the person can compare them. Next: fix one digit, or start again. Example text: &quot;This code is wrong. Compare it with the SMS.&quot; Button: &quot;Clear the code&quot;.
+- Long text: the full address. It shows a wrong letter. Next: read it and check it.
+- Offline: the digits. Next: try again with the same code. Example text: &quot;You are offline. The code stays here.&quot; Button: &quot;Try again&quot;.
+- No permission: the reason and the time to wait. Next: sign in in another way. Example text: &quot;Too many tries. Wait 15 minutes, or use a passkey.&quot; Button: &quot;Use a passkey&quot;.</code></pre></div>
 <h2 class="k-h">Code</h2>
+<fieldset class="k-pick" id="k-pick" hidden><legend>Code for</legend><label><input type="radio" name="k-fw" value="HTML" checked><span>HTML</span></label><label><input type="radio" name="k-fw" value="React"><span>React</span></label><label><input type="radio" name="k-fw" value="Vue"><span>Vue</span></label></fieldset>
+<div data-k-fw="HTML">
 <div class="k-code"><div class="k-ch"><h3>HTML</h3><button type="button" class="k-btn" data-k-copy aria-label="Copy HTML">Copy</button></div><pre tabindex="0" role="region" aria-label="HTML"><code>&lt;div class=&quot;stage s-auth&quot;&gt;
     &lt;b&gt;Verify it's you&lt;/b&gt;&lt;span class=&quot;sub&quot;&gt;We sent a 6-digit code to +91 98•••• 4210&lt;/span&gt;
     &lt;div class=&quot;otp&quot; id=&quot;otp&quot;&gt;&lt;input id=&quot;otp1&quot; inputmode=&quot;numeric&quot; maxlength=&quot;1&quot; aria-label=&quot;Digit 1&quot; value=&quot;4&quot; autocomplete=&quot;one-time-code&quot;&gt;&lt;input id=&quot;otp2&quot; inputmode=&quot;numeric&quot; maxlength=&quot;1&quot; aria-label=&quot;Digit 2&quot; value=&quot;8&quot;&gt;&lt;input id=&quot;otp3&quot; inputmode=&quot;numeric&quot; maxlength=&quot;1&quot; aria-label=&quot;Digit 3&quot;&gt;&lt;input id=&quot;otp4&quot; inputmode=&quot;numeric&quot; maxlength=&quot;1&quot; aria-label=&quot;Digit 4&quot;&gt;&lt;input id=&quot;otp5&quot; inputmode=&quot;numeric&quot; maxlength=&quot;1&quot; aria-label=&quot;Digit 5&quot;&gt;&lt;input id=&quot;otp6&quot; inputmode=&quot;numeric&quot; maxlength=&quot;1&quot; aria-label=&quot;Digit 6&quot;&gt;&lt;/div&gt;
@@ -134,11 +285,13 @@ Use the kindofui reference code below for the look and behaviour. Adapt it to my
   &lt;/div&gt;</code></pre></div>
 <div class="k-code"><div class="k-ch"><h3>CSS</h3><button type="button" class="k-btn" data-k-copy aria-label="Copy CSS">Copy</button></div><pre tabindex="0" role="region" aria-label="CSS"><code>:root { --display: &quot;Bricolage Grotesque&quot;,system-ui,sans-serif; --mono: &quot;JetBrains Mono&quot;,ui-monospace,monospace; }
 /* fonts used (all on Google Fonts): Bricolage Grotesque, JetBrains Mono */
+/* the tag styles of your page do not change this demo */
+.s-auth :where(button, input, b) { all: revert; }
 /* base styles the site gives every demo (scoped to this demo) */
 .s-auth, .s-auth *, .s-auth *::before, .s-auth *::after { box-sizing: border-box; }
-.s-auth { position: relative; height: 290px; border-bottom: 1px solid transparent; overflow: hidden; font: 15px/1.55 system-ui, sans-serif; color: #1f2430; color-scheme: light; }
+.s-auth { position: relative; height: 290px; border-bottom: 1px solid transparent; overflow: hidden auto; overflow-wrap: break-word; font: 15px/1.55 system-ui, sans-serif; color: #1f2430; color-scheme: light; }
 .s-auth button { font: inherit; cursor: pointer; }
-.s-auth { background: #fff; color: #1f2430; padding: 16px 20px; display: grid; gap: 8px; align-content: center; justify-items: center; text-align: center; font-size: 12px; }
+.s-auth { overflow-wrap: anywhere; background: #fff; color: #1f2430; padding: 16px 20px; display: grid; gap: 8px; align-content: safe center; justify-items: center; text-align: center; font-size: 12px; }
 .s-auth &gt; b { font: 700 17px var(--display); }
 .s-auth .sub { color: #666; }
 .s-auth .otp { display: flex; gap: 6px; margin: 2px 0; }
@@ -150,8 +303,14 @@ Use the kindofui reference code below for the look and behaviour. Adapt it to my
 .s-auth .or { width: 100%; max-width: 260px; display: flex; align-items: center; gap: 8px; color: #6e6e6e; font-size: 10px; }
 .s-auth .or::before,.s-auth .or::after { content: &quot;&quot;; flex: 1; height: 1px; background: #eee; }
 .s-auth .alt { width: 100%; max-width: 260px; border: 1px solid #d6dae1; background: #fff; border-radius: 8px; padding: 8px; font-weight: 600; color: #1f2430; }</code></pre></div>
-<div class="k-code"><div class="k-ch"><h3>JavaScript</h3><button type="button" class="k-btn" data-k-copy aria-label="Copy JavaScript">Copy</button></div><pre tabindex="0" role="region" aria-label="JavaScript"><code>(() =&gt; {
-  const $ = (s, r = document) =&gt; r.querySelector(s), $$ = (s, r = document) =&gt; [...r.querySelectorAll(s)];
+<div class="k-code"><div class="k-ch"><h3>JavaScript</h3><button type="button" class="k-btn" data-k-copy aria-label="Copy JavaScript">Copy</button></div><pre tabindex="0" role="region" aria-label="JavaScript"><code>document.querySelectorAll('.s-auth:not([data-started])').forEach(demo =&gt; {
+  // An id can be on a page only one time. The second copy gets &quot;-copy2&quot; after each id, the third &quot;-copy3&quot;.
+  let copy = 1; while (document.querySelector(`.s-auth[data-started=&quot;${copy}&quot;]`)) copy++;
+  demo.dataset.started = copy;
+  const end = copy &gt; 1 ? '-copy' + copy : '';
+  const own = id =&gt; id.endsWith(end) ? id : id + end;
+  demo.querySelectorAll('[id]').forEach(el =&gt; { el.id = own(el.id); });
+  const $ = (s, r = demo) =&gt; r.querySelector(s.replace(/#[\w-]+/g, own)), $$ = (s, r = demo) =&gt; [...r.querySelectorAll(s.replace(/#[\w-]+/g, own))];
 
   // OTP
   (() =&gt; { const ins = $$('#otp input'), s = $('#otp-s'), w = $('#otp'); if (!w) return;
@@ -162,22 +321,261 @@ Use the kindofui reference code below for the look and behaviour. Adapt it to my
       i.addEventListener('paste', e =&gt; { e.preventDefault(); const d = (e.clipboardData.getData('text') || '').replace(/\D/g, '').slice(0, 6); d.split('').forEach((c, j) =&gt; { if (ins[k + j]) ins[k + j].value = c; }); ins[Math.min(5, k + d.length)].focus(); chk(); });
     });
   })();
+});</code></pre></div>
+<details class="k-more"><summary>Add the states</summary>
+<p>The code above is the normal version. Put this code after it to get the State menu and all its states.</p>
+<div class="k-add"><div class="k-ch"><h3>CSS for the states</h3><button type="button" class="k-btn" data-k-copy aria-label="Copy CSS for the states">Copy</button></div><pre tabindex="0" role="region" aria-label="CSS for the states"><code>/* ---------- State menu (outside the demo, in the colours of the page) and the parts that a state puts in a demo ---------- */
+.state-menu{display:flex;flex-wrap:wrap;gap:6px 16px;align-items:center;padding:10px 20px;border-bottom:1px solid var(--k-line,var(--line,#d5dae2));background:var(--k-surface,var(--surface,#fff));color:var(--k-muted,var(--muted,#596273));font:400 14px/1.5 system-ui,sans-serif;font-family:var(--body,Figtree,system-ui,sans-serif)}
+.state-menu[hidden]{display:none}
+.state-menu label{display:flex;gap:8px;align-items:center;font-weight:500;color:var(--k-fg,var(--fg,#151821))}
+.state-menu select{min-height:36px;padding:0 8px;border:1px solid var(--k-field,var(--field-line,#6f7888));border-radius:8px;background:var(--k-surface,var(--surface,#fff));color:inherit;font:inherit}
+.state-menu p{flex:1 1 300px;min-width:0;min-height:42px;margin:0;font:inherit}
+.state-menu b{font-weight:600;color:var(--k-fg,var(--fg,#151821))}
+.state-menu select:focus-visible{outline:2px solid var(--k-accent,var(--accent,#3557e0));outline-offset:2px}
+.state-off,.stage[data-state] :is(.bad,.fail){display:none!important}
+.state-box,.state-line{font:500 12.5px/1.45 system-ui,sans-serif;color:#1f2430;text-align:left}
+.state-box p,.state-line p{margin:0;outline-offset:2px}
+.state-box:not(tbody){display:grid;gap:8px;align-content:start;justify-items:start;width:100%;padding:10px}
+tbody.state-box p{padding-top:8px;white-space:normal}
+.state-line{position:sticky;bottom:0;left:0;flex:none;display:flex;flex-wrap:wrap;gap:4px 12px;align-items:center;justify-content:space-between;width:100%;padding:6px 10px;background:#fff}
+.state-line p{flex:1 1 120px}
+:is(.state-box,.state-line) button{flex:none;min-height:32px;padding:4px 11px;border:1px solid #868e9c;border-radius:7px;background:#fff;color:#1f2430;font:inherit;cursor:pointer}
+tbody.state-box button{margin:8px 0}
+:is(.state-box,.state-line) button[aria-disabled=&quot;true&quot;]{color:#5b6475;border-color:#d5dae2;cursor:default}
+.state-bones{height:auto}
+div.state-bones{display:flex;gap:12px;justify-content:space-between;width:100%;padding:5px 0}
+.state-bones i{display:block;height:10px;border-radius:4px;background:#e3e7ee;animation:state-wait 1.6s ease-in-out infinite}
+div.state-bones i:first-child{width:52%}div.state-bones i{width:18%}
+@keyframes state-wait{50%{opacity:.5}}
+@media (hover:hover){:is(.state-box,.state-line) button:not([aria-disabled]):hover{background:#f3f5f8}}
+@media (pointer:coarse){.state-menu select{min-height:44px;font-size:16px}:is(.state-box,.state-line) button{min-height:36px}}
+@media (prefers-reduced-motion:reduce){.state-bones i{animation:none}}
+.s-auth[data-state]:not([data-state=&quot;Normal&quot;],[data-state=&quot;Long text&quot;]) :is(.st,.or,.alt){display:none}
+.s-auth .state-line{flex-direction:column;gap:8px;text-align:center;padding:0}
+.s-auth .state-line p{flex:none}</code></pre></div>
+<div class="k-add"><div class="k-ch"><h3>JavaScript for the states</h3><button type="button" class="k-btn" data-k-copy aria-label="Copy JavaScript for the states">Copy</button></div><pre tabindex="0" role="region" aria-label="JavaScript for the states"><code>(() =&gt; {
+/* stateMenu puts a State menu under a demo. A card has one row for each state:
+   [what must stay, what the person can do, text on the screen, its button, more]
+   area: the part that the data fills. bone: one grey row, times: how many. at: the box that gets the line when the data stays.
+   more: type = words for an empty field, long = longer texts, run = extra steps that return their undo, after = the answer to a request,
+   act = what the button does, end = what happens when the load is done. */
+function stateMenu(st, card) {
+  const make = (tag, name, html) =&gt; { const x = document.createElement(tag); x.className = name; x.innerHTML = html; return x; };
+  const safe = s =&gt; s.replace(/[&amp;&lt;&gt;]/g, c =&gt; ({ '&amp;': '&amp;amp;', '&lt;': '&amp;lt;', '&gt;': '&amp;gt;' }[c])), names = Object.keys(card).filter(k =&gt; /^[A-Z]/.test(k));
+  const bar = make('div', 'state-menu', `&lt;label&gt;State&lt;select&gt;${['Normal', ...names].map(n =&gt; `&lt;option&gt;${n}&lt;/option&gt;`).join('')}&lt;/select&gt;&lt;/label&gt;&lt;p role=&quot;status&quot;&gt;&lt;/p&gt;`);
+  const sel = bar.querySelector('select'), line = bar.querySelector('p'); let undo = [], timer = 0, btn = null;
+  const put = (f, v) =&gt; { f.value = v; f.dispatchEvent(new Event('input', { bubbles: true })); };
+  /* longer words in place of the short ones, also after the demo draws its rows again */
+  const swap = map =&gt; { const w = document.createTreeWalker(st, NodeFilter.SHOW_TEXT); let n; while ((n = w.nextNode())) { const t = n.nodeValue.trim(); if (Object.hasOwn(map, t)) n.nodeValue = n.nodeValue.replace(t, () =&gt; map[t]); } };
+  /* a state can make the demo longer than its frame: with nothing to focus in it, the frame itself takes the focus, so the arrow keys scroll it */
+  let own = false; const reach = () =&gt; { const need = st.scrollHeight &gt; st.clientHeight + 1 &amp;&amp; ![...st.querySelectorAll('a[href],button,input,select,textarea,[tabindex=&quot;0&quot;]')].some(x =&gt; x.checkVisibility()); if (need === own) return; own = need;
+    if (need) { st.tabIndex = 0; st.setAttribute('role', 'group'); st.setAttribute('aria-label', 'Demo'); } else ['tabindex', 'role', 'aria-label'].forEach(a =&gt; st.removeAttribute(a)); };
+  /* done is true when the person or the load ended the state, and false when the menu did */
+  function show(name, done) {
+    const kept = st.contains(document.activeElement); clearTimeout(timer); btn = null; undo.splice(0).reverse().forEach(f =&gt; f(done)); st.dataset.state = sel.value = name; queueMicrotask(reach);
+    if (name === 'Normal') { line.textContent = (card.note || '') + (done ? 'Done. The demo is back to Normal.' : 'Pick a state to see what the demo does then.'); if (done &amp;&amp; kept &amp;&amp; !st.contains(document.activeElement)) { st.tabIndex = -1; st.focus({ preventScroll: true }); } return; }
+    const [stay, next, text = '', act, more] = card[name], o = { ...card, ...more }, keep = /^(Partial|Long|Offline)/.test(name) &amp;&amp; !(more &amp;&amp; more.area), wait = /^(Loading|Slow)/.test(name);
+    line.innerHTML = `&lt;b&gt;Must stay:&lt;/b&gt; ${stay}. &lt;b&gt;The person can:&lt;/b&gt; ${next}.`;
+    const f = o.type &amp;&amp; st.querySelector(o.type[0]);
+    if (f &amp;&amp; (!f.value.trim() || (name === 'Empty' &amp;&amp; f.value === f.defaultValue))) { const was = f.value, v = o.type[1]; put(f, v); undo.push(end =&gt; { if (!end &amp;&amp; f.value === v) put(f, was); }); }
+    if (o.run) undo.push(o.run(st) || (() =&gt; {}));
+    if (o.long &amp;&amp; name === 'Long text') { swap(o.long); const seen = new MutationObserver(() =&gt; swap(o.long)); seen.observe(st, { childList: true, subtree: true }); undo.push(() =&gt; { seen.disconnect(); swap(Object.fromEntries(Object.entries(o.long).map(x =&gt; x.reverse()))); }); }
+    const off = keep || !o.area ? [] : [...st.querySelectorAll(o.area)], last = off[off.length - 1], table = last &amp;&amp; last.tagName === 'TBODY';
+    off.forEach(x =&gt; x.classList.add('state-off')); undo.push(() =&gt; off.forEach(x =&gt; x.classList.remove('state-off')));
+    const say = text &amp;&amp; `&lt;p&gt;${text.replace('{words}', () =&gt; safe(f.value.trim()))}&lt;/p&gt;${act ? `&lt;button type=&quot;button&quot;&gt;${act}&lt;/button&gt;` : ''}`, bones = wait &amp;&amp; last &amp;&amp; o.bone ? `&lt;${table ? 'tr' : 'div'} class=&quot;state-bones&quot; aria-hidden=&quot;true&quot;&gt;${o.bone}&lt;/${table ? 'tr' : 'div'}&gt;`.repeat(o.times - (text ? 1 : 0)) : '';
+    if (say || bones) { const box = make(table ? 'tbody' : 'div', last ? 'state-box' : 'state-line', bones + (table &amp;&amp; say ? `&lt;tr&gt;&lt;td colspan=&quot;9&quot;&gt;${say}&lt;/td&gt;&lt;/tr&gt;` : say)); if (last) last.after(box); else (o.at ? st.querySelector(o.at) : st).append(box); undo.push(() =&gt; box.remove());
+      if ((btn = box.querySelector('button'))) btn.addEventListener('click', () =&gt; { if (btn.ariaDisabled) return; clearTimeout(timer); btn.ariaDisabled = 'true'; btn.textContent = 'One moment';
+        timer = setTimeout(() =&gt; { if (!o.after) { show('Normal', true); if (o.act) o.act(st); return; }
+          const p = box.querySelector('p'), had = document.activeElement === btn; btn.remove(); btn = null; p.textContent = line.textContent = o.after; p.tabIndex = -1; if (had) p.focus({ preventScroll: true }); }, 900); }); }
+    if (name === 'Loading') timer = setTimeout(() =&gt; { show('Normal', true); if (o.end) o.end(st); }, 4000);
+  }
+  sel.addEventListener('change', () =&gt; show(sel.value));
+  st.addEventListener('input', e =&gt; { if (e.isTrusted &amp;&amp; sel.value === 'Empty') show('Normal', true); });
+  /* card.send: a message cannot leave while a state is on, so the send key does what the button of the state does */
+  st.addEventListener('submit', e =&gt; { if (card.send &amp;&amp; !/^(Normal|Empty|Long text)$/.test(sel.value)) { e.preventDefault(); e.stopImmediatePropagation(); if (btn) btn.click(); } }, true);
+  st.after(bar); show('Normal');
+  return on =&gt; { show('Normal'); if (!on) delete st.dataset.state; };
+}
+const stCode = (code, lock) =&gt; st =&gt; { const c = [...st.querySelectorAll('#otp input')], was = c.map(x =&gt; x.value), set = v =&gt; c.forEach((x, i) =&gt; { x.value = v[i] || ''; }); set(code); c.forEach(x =&gt; { x.disabled = !!lock; }); st.querySelector('#otp').classList.remove('ok'); return done =&gt; { c.forEach(x =&gt; { x.disabled = false; }); if (!done) { set(was); c[5].dispatchEvent(new Event('input')); } }; };
+const stCheck = code =&gt; st =&gt; { const c = [...st.querySelectorAll('#otp input')]; c.forEach((x, i) =&gt; { x.value = code[i] || ''; }); c[5].dispatchEvent(new Event('input')); };
+const states = {
+  act: stCheck('481206'),
+  Loading: ['all six digits', 'fix a digit. That starts a new check', 'Checking the code\u2026', '', { run: stCode('481206'), end: stCheck('481206') }],
+  Slow: ['the boxes and the phone number', 'wait, or ask for a new code', 'The SMS is late. It can take 2 minutes.', 'Send a new code', { run: stCode(''), act: 0 }],
+  Error: ['the digits, so the person can compare them', 'fix one digit, or start again', 'This code is wrong. Compare it with the SMS.', 'Clear the code', { run: stCode('481260'), act: st =&gt; { stCheck('')(st); st.querySelector('#otp input').focus(); } }],
+  'Long text': ['the full address. It shows a wrong letter', 'read it and check it', '', '', { long: { 'We sent a 6-digit code to +91 98\u2022\u2022\u2022\u2022 4210': 'We sent a 6-digit code to meenakshi.venkataraghavan@example.com' } }],
+  Offline: ['the digits', 'try again with the same code', 'You are offline. The code stays here.', 'Try again', { run: stCode('481206') }],
+  'No permission': ['the reason and the time to wait', 'sign in in another way', 'Too many tries. Wait 15 minutes, or use a passkey.', 'Use a passkey', { run: stCode('481260', 1), after: 'Now use the lock of your device.' }]
+};
+stateMenu(document.querySelector('.s-auth'), states);
 })();</code></pre></div>
+</details>
+</div>
+<div data-k-fw="React" hidden>
+<div class="k-code"><div class="k-ch"><h3>Install</h3><button type="button" class="k-btn" data-k-copy aria-label="Copy Install">Copy</button></div><pre tabindex="0" role="region" aria-label="Install" class="k-wrap"><code>npx shadcn add https://kindofui.vercel.app/r/react-auth.json</code></pre></div>
+<p>Run the command in the folder of your project. It adds two files to src/kindofui/react: auth.tsx and auth.css.</p>
+<div class="k-code"><div class="k-ch"><h3>Example</h3><button type="button" class="k-btn" data-k-copy aria-label="Copy Example">Copy</button></div><pre tabindex="0" role="region" aria-label="Example"><code>import { useState } from 'react';
+import { CodeInput, VerifyPanel } from './kindofui/react/auth';
+
+export default function App() {
+  const [code, setCode] = useState('48');
+  const [verified, setVerified] = useState(false);
+  const [way, setWay] = useState('');
+
+  return (
+    &lt;VerifyPanel title=&quot;Verify it's you&quot; text=&quot;We sent a 6-digit code to +91 98•••• 4210&quot; verified={verified}
+      status={way || (verified ? 'Code verified ✓' : 'The code works for 10 minutes')}
+      others={{ or: 'or', options: [{ label: 'Use a passkey instead', onClick: () =&gt; setWay('Waiting for your passkey') }, { label: 'Email me a sign-in link', onClick: () =&gt; setWay('We sent you a link') }] }}&gt;
+      &lt;CodeInput label=&quot;6-digit code&quot; value={code} verified={verified} onValueChange={c =&gt; { setCode(c); setVerified(false); }}
+        onComplete={() =&gt; setVerified(true) /* ask your server first */} /&gt;
+    &lt;/VerifyPanel&gt;
+  );
+}</code></pre></div>
+<div class="k-code"><div class="k-ch"><h3>auth.tsx</h3><button type="button" class="k-btn" data-k-copy aria-label="Copy auth.tsx">Copy</button></div><pre tabindex="0" role="region" aria-label="auth.tsx"><code>// Login &amp; OTP verification, from kindofui: https://kindofui.vercel.app/patterns/auth
+// SPDX-License-Identifier: MIT-0
+'use client';
+import { useRef, useState } from 'react';
+import type { ClipboardEvent, ComponentProps, KeyboardEvent, ReactNode } from 'react';
+import './auth.css';
+
+export type CodeInputProps = Omit&lt;ComponentProps&lt;'div'&gt;, 'children' | 'defaultValue'&gt; &amp; {
+  /** The name of the group, for a screen reader. */
+  label: string;
+  length?: number;
+  /** The digits. An empty box in the middle is a space. Leave it out, and the component keeps them itself. */
+  value?: string;
+  defaultValue?: string;
+  onValueChange?: (code: string) =&gt; void;
+  /** Runs when the last empty box gets its digit. Send the code to your server here. */
+  onComplete?: (code: string) =&gt; void;
+  /** The code is right. The boxes turn green. */
+  verified?: boolean;
+  /** The name of one box. */
+  digitLabel?: (n: number, length: number) =&gt; string;
+};
+
+/** One box for each digit. It goes to the next box by itself, and takes a code that somebody pastes. */
+export function CodeInput({ label, length = 6, value, defaultValue = '', onValueChange, onComplete, verified = false, digitLabel = n =&gt; `Digit ${n}`, className = '', ...rest }: CodeInputProps) {
+  // One place for each box, with a space for an empty one.
+  const fit = (s: string) =&gt; s.padEnd(length).slice(0, length);
+  const [own, setOwn] = useState(defaultValue);
+  const code = fit(value ?? own);
+  const box = useRef&lt;HTMLDivElement&gt;(null);
+  const focus = (i: number) =&gt; box.current?.querySelectorAll('input')[Math.max(0, Math.min(length - 1, i))]?.focus();
+
+  const write = (next: string) =&gt; {
+    if (next === code) return;
+    if (value === undefined) setOwn(next);
+    onValueChange?.(next.trimEnd());
+    if (!next.includes(' ') &amp;&amp; next.length === length) onComplete?.(next);
+  };
+  const put = (i: number, text: string) =&gt; {
+    const digits = text.replace(/\D/g, '').slice(0, length - i);
+    if (!digits) return;
+    write(fit(code.slice(0, i) + digits + code.slice(i + digits.length)));
+    focus(i + digits.length);
+  };
+  const clear = (i: number) =&gt; write(code.slice(0, i) + ' ' + code.slice(i + 1));
+
+  const onKeyDown = (e: KeyboardEvent, i: number) =&gt; {
+    if (e.key !== 'Backspace') return;
+    e.preventDefault();
+    if (code[i] !== ' ') clear(i); else if (i) { clear(i - 1); focus(i - 1); }
+  };
+
+  return (
+    &lt;div role=&quot;group&quot; aria-label={label} {...rest} ref={box} className={`kui-auth otp ${verified ? 'ok' : ''} ${className}`.trim()}&gt;
+      {Array.from({ length }, (_, i) =&gt; {
+        const digit = code[i]?.trim() ?? '';
+        return (
+          &lt;input key={i} inputMode=&quot;numeric&quot; autoComplete={i ? 'off' : 'one-time-code'} aria-label={digitLabel(i + 1, length)} value={digit}
+            onChange={e =&gt; { const t = e.target.value; if (!t) clear(i); else put(i, digit &amp;&amp; t.length === 2 ? t.replace(digit, '') || digit : t); }}
+            onFocus={e =&gt; e.target.select()} onKeyDown={e =&gt; onKeyDown(e, i)}
+            onPaste={(e: ClipboardEvent) =&gt; { e.preventDefault(); put(i, e.clipboardData.getData('text')); }} /&gt;
+        );
+      })}
+    &lt;/div&gt;
+  );
+}
+
+export type VerifyPanelProps = Omit&lt;ComponentProps&lt;'div'&gt;, 'title'&gt; &amp; {
+  title: ReactNode;
+  /** Where the code went. */
+  text: ReactNode;
+  /** The line under the boxes, for example &quot;Resend code in 0:24&quot;. A screen reader reads it. */
+  status?: ReactNode;
+  verified?: boolean;
+  /** Other ways to sign in, for example a passkey. */
+  others?: { or: ReactNode; options: readonly { label: ReactNode; onClick: () =&gt; void }[] };
+  /** The boxes for the code. */
+  children: ReactNode;
+};
+
+export function VerifyPanel({ title, text, status, verified = false, others, children, className = '', ...rest }: VerifyPanelProps) {
+  return (
+    &lt;div {...rest} className={`kui-auth panel ${className}`.trim()}&gt;
+      &lt;b&gt;{title}&lt;/b&gt;
+      &lt;span className=&quot;sub&quot;&gt;{text}&lt;/span&gt;
+      {children}
+      &lt;span className={verified ? 'st ok' : 'st'} role=&quot;status&quot;&gt;{status}&lt;/span&gt;
+      {others &amp;&amp; &lt;&gt;&lt;div className=&quot;or&quot;&gt;{others.or}&lt;/div&gt;{others.options.map((o, i) =&gt; &lt;button key={i} type=&quot;button&quot; className=&quot;alt&quot; onClick={o.onClick}&gt;{o.label}&lt;/button&gt;)}&lt;/&gt;}
+    &lt;/div&gt;
+  );
+}</code></pre></div>
+<div class="k-code"><div class="k-ch"><h3>auth.css</h3><button type="button" class="k-btn" data-k-copy aria-label="Copy auth.css">Copy</button></div><pre tabindex="0" role="region" aria-label="auth.css"><code>/* Login &amp; OTP verification, from kindofui: https://kindofui.vercel.app/patterns/auth
+   SPDX-License-Identifier: MIT-0 */
+.kui-auth { --display: &quot;Bricolage Grotesque&quot;,system-ui,sans-serif; --mono: &quot;JetBrains Mono&quot;,ui-monospace,monospace; position: relative; font: 15px/1.55 system-ui, sans-serif; color-scheme: light; overflow-wrap: anywhere; color: #1f2430; font-size: 12px; }
+/* fonts used (all on Google Fonts): Bricolage Grotesque, JetBrains Mono */
+.kui-auth, .kui-auth *, .kui-auth *::before, .kui-auth *::after { box-sizing: border-box; }
+.kui-auth button { font: inherit; cursor: pointer; }
+.kui-auth &gt; b { font: 700 17px var(--display); }
+.kui-auth .sub { color: #666; }
+.kui-auth.otp { display: flex; gap: 6px; margin: 2px 0; flex-wrap: wrap; justify-content: center; }
+.kui-auth.otp input { width: 36px; height: 42px; text-align: center; font: 600 18px var(--mono); border: 1.5px solid #cfd5dd; border-radius: 8px; color: #1f2430; padding: 0; }
+.kui-auth.otp input:focus { border-color: #3557e0; }
+.kui-auth.otp.ok input { border-color: #16a34a; background: #f0fdf4; }
+.kui-auth .st { color: #6e6e6e; font-size: 11px; }
+.kui-auth .st.ok { color: #15803d; font-weight: 600; }
+.kui-auth .or { width: 100%; max-width: 260px; display: flex; align-items: center; gap: 8px; color: #6e6e6e; font-size: 10px; }
+.kui-auth .or::before, .kui-auth .or::after { content: &quot;&quot;; flex: 1; height: 1px; background: #eee; }
+.kui-auth .alt { width: 100%; max-width: 260px; border: 1px solid #d6dae1; background: #fff; border-radius: 8px; padding: 8px; font-weight: 600; color: #1f2430; }
+.kui-auth.panel { display: grid; gap: 8px; justify-items: center; text-align: center; }
+.kui-auth.panel &gt; b { font: 700 17px var(--display); }</code></pre></div>
+<p>This is a React 19 component with TypeScript types. It uses only React and plain CSS. The files are yours, so you can change them.</p>
+</div>
+<div data-k-fw="Vue" hidden>
+<div class="k-code"><div class="k-ch"><h3>Install</h3><button type="button" class="k-btn" data-k-copy aria-label="Copy Install">Copy</button></div><pre tabindex="0" role="region" aria-label="Install" class="k-wrap"><code>npx shadcn add https://kindofui.vercel.app/r/auth.json</code></pre></div>
+<p>Run the command in the folder of your project. It adds one file: <code>src/kindofui/auth.js</code>. <a href="/parts/auth.js" download>Or download the file.</a></p>
+<div class="k-code"><div class="k-ch"><h3>Use in Vue</h3><button type="button" class="k-btn" data-k-copy aria-label="Copy Use in Vue">Copy</button></div><pre tabindex="0" role="region" aria-label="Use in Vue" class="k-wrap"><code>&lt;script setup&gt;
+import './kindofui/auth.js';
+&lt;/script&gt;
+
+&lt;template&gt;
+  &lt;component is=&quot;kui-auth&quot; /&gt;
+&lt;/template&gt;</code></pre></div>
+<p>This is a custom element: one file that makes a new HTML tag. The text and data are fixed until you edit the file. The CSS of your page does not style the parts inside it. A value that a person enters does not go out with your form.</p>
+</div>
 <h2 class="k-h">More in Components and UX patterns</h2>
 <ul class="k-links">
 <li><a href="/patterns/settings">Settings page</a><span>Preferences grouped under clear headings, with switches that act at once. Risky actions are in a separate danger zone.</span></li>
 <li><a href="/patterns/ratings">Ratings &amp; reviews</a><span>An average score, a breakdown bar for each star level, and a star input that previews on hover.</span></li>
 <li><a href="/patterns/collab">Live collaboration</a><span>See who else is here: avatar stack, named cursors, other people's selections and typing carets. They all update live.</span></li>
+<li><a href="/patterns/button">Button</a><span>People press a button to do something. The text on it is a verb that says what happens.</span></li>
 <li><a href="/patterns/splitbtn">Split button</a><span>One button does the usual action. A small arrow next to it opens the other ways to do it.</span></li>
-<li><a href="/patterns/numstep">Number stepper</a><span>A number field with a minus and a plus button. It is good for small changes to a small number. People can also type the number.</span></li>
 </ul>
 </main>
 <footer class="k-foot"><a href="/#auth">See this pattern in the full library</a></footer>
 <div id="k-say" role="status" style="position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)"></div>
 </div>
 <script>
-(() => {
-  const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
+document.querySelectorAll('.s-auth:not([data-started])').forEach(demo => {
+  // An id can be on a page only one time. The second copy gets "-copy2" after each id, the third "-copy3".
+  let copy = 1; while (document.querySelector(`.s-auth[data-started="${copy}"]`)) copy++;
+  demo.dataset.started = copy;
+  const end = copy > 1 ? '-copy' + copy : '';
+  const own = id => id.endsWith(end) ? id : id + end;
+  demo.querySelectorAll('[id]').forEach(el => { el.id = own(el.id); });
+  const $ = (s, r = demo) => r.querySelector(s.replace(/#[\w-]+/g, own)), $$ = (s, r = demo) => [...r.querySelectorAll(s.replace(/#[\w-]+/g, own))];
 
   // OTP
   (() => { const ins = $$('#otp input'), s = $('#otp-s'), w = $('#otp'); if (!w) return;
@@ -188,17 +586,193 @@ Use the kindofui reference code below for the look and behaviour. Adapt it to my
       i.addEventListener('paste', e => { e.preventDefault(); const d = (e.clipboardData.getData('text') || '').replace(/\D/g, '').slice(0, 6); d.split('').forEach((c, j) => { if (ins[k + j]) ins[k + j].value = c; }); ins[Math.min(5, k + d.length)].focus(); chk(); });
     });
   })();
+});
+</script>
+<script>
+(() => {
+/* stateMenu puts a State menu under a demo. A card has one row for each state:
+   [what must stay, what the person can do, text on the screen, its button, more]
+   area: the part that the data fills. bone: one grey row, times: how many. at: the box that gets the line when the data stays.
+   more: type = words for an empty field, long = longer texts, run = extra steps that return their undo, after = the answer to a request,
+   act = what the button does, end = what happens when the load is done. */
+function stateMenu(st, card) {
+  const make = (tag, name, html) => { const x = document.createElement(tag); x.className = name; x.innerHTML = html; return x; };
+  const safe = s => s.replace(/[&<>]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;' }[c])), names = Object.keys(card).filter(k => /^[A-Z]/.test(k));
+  const bar = make('div', 'state-menu', `<label>State<select>${['Normal', ...names].map(n => `<option>${n}</option>`).join('')}</select></label><p role="status"></p>`);
+  const sel = bar.querySelector('select'), line = bar.querySelector('p'); let undo = [], timer = 0, btn = null;
+  const put = (f, v) => { f.value = v; f.dispatchEvent(new Event('input', { bubbles: true })); };
+  /* longer words in place of the short ones, also after the demo draws its rows again */
+  const swap = map => { const w = document.createTreeWalker(st, NodeFilter.SHOW_TEXT); let n; while ((n = w.nextNode())) { const t = n.nodeValue.trim(); if (Object.hasOwn(map, t)) n.nodeValue = n.nodeValue.replace(t, () => map[t]); } };
+  /* a state can make the demo longer than its frame: with nothing to focus in it, the frame itself takes the focus, so the arrow keys scroll it */
+  let own = false; const reach = () => { const need = st.scrollHeight > st.clientHeight + 1 && ![...st.querySelectorAll('a[href],button,input,select,textarea,[tabindex="0"]')].some(x => x.checkVisibility()); if (need === own) return; own = need;
+    if (need) { st.tabIndex = 0; st.setAttribute('role', 'group'); st.setAttribute('aria-label', 'Demo'); } else ['tabindex', 'role', 'aria-label'].forEach(a => st.removeAttribute(a)); };
+  /* done is true when the person or the load ended the state, and false when the menu did */
+  function show(name, done) {
+    const kept = st.contains(document.activeElement); clearTimeout(timer); btn = null; undo.splice(0).reverse().forEach(f => f(done)); st.dataset.state = sel.value = name; queueMicrotask(reach);
+    if (name === 'Normal') { line.textContent = (card.note || '') + (done ? 'Done. The demo is back to Normal.' : 'Pick a state to see what the demo does then.'); if (done && kept && !st.contains(document.activeElement)) { st.tabIndex = -1; st.focus({ preventScroll: true }); } return; }
+    const [stay, next, text = '', act, more] = card[name], o = { ...card, ...more }, keep = /^(Partial|Long|Offline)/.test(name) && !(more && more.area), wait = /^(Loading|Slow)/.test(name);
+    line.innerHTML = `<b>Must stay:</b> ${stay}. <b>The person can:</b> ${next}.`;
+    const f = o.type && st.querySelector(o.type[0]);
+    if (f && (!f.value.trim() || (name === 'Empty' && f.value === f.defaultValue))) { const was = f.value, v = o.type[1]; put(f, v); undo.push(end => { if (!end && f.value === v) put(f, was); }); }
+    if (o.run) undo.push(o.run(st) || (() => {}));
+    if (o.long && name === 'Long text') { swap(o.long); const seen = new MutationObserver(() => swap(o.long)); seen.observe(st, { childList: true, subtree: true }); undo.push(() => { seen.disconnect(); swap(Object.fromEntries(Object.entries(o.long).map(x => x.reverse()))); }); }
+    const off = keep || !o.area ? [] : [...st.querySelectorAll(o.area)], last = off[off.length - 1], table = last && last.tagName === 'TBODY';
+    off.forEach(x => x.classList.add('state-off')); undo.push(() => off.forEach(x => x.classList.remove('state-off')));
+    const say = text && `<p>${text.replace('{words}', () => safe(f.value.trim()))}</p>${act ? `<button type="button">${act}</button>` : ''}`, bones = wait && last && o.bone ? `<${table ? 'tr' : 'div'} class="state-bones" aria-hidden="true">${o.bone}</${table ? 'tr' : 'div'}>`.repeat(o.times - (text ? 1 : 0)) : '';
+    if (say || bones) { const box = make(table ? 'tbody' : 'div', last ? 'state-box' : 'state-line', bones + (table && say ? `<tr><td colspan="9">${say}</td></tr>` : say)); if (last) last.after(box); else (o.at ? st.querySelector(o.at) : st).append(box); undo.push(() => box.remove());
+      if ((btn = box.querySelector('button'))) btn.addEventListener('click', () => { if (btn.ariaDisabled) return; clearTimeout(timer); btn.ariaDisabled = 'true'; btn.textContent = 'One moment';
+        timer = setTimeout(() => { if (!o.after) { show('Normal', true); if (o.act) o.act(st); return; }
+          const p = box.querySelector('p'), had = document.activeElement === btn; btn.remove(); btn = null; p.textContent = line.textContent = o.after; p.tabIndex = -1; if (had) p.focus({ preventScroll: true }); }, 900); }); }
+    if (name === 'Loading') timer = setTimeout(() => { show('Normal', true); if (o.end) o.end(st); }, 4000);
+  }
+  sel.addEventListener('change', () => show(sel.value));
+  st.addEventListener('input', e => { if (e.isTrusted && sel.value === 'Empty') show('Normal', true); });
+  /* card.send: a message cannot leave while a state is on, so the send key does what the button of the state does */
+  st.addEventListener('submit', e => { if (card.send && !/^(Normal|Empty|Long text)$/.test(sel.value)) { e.preventDefault(); e.stopImmediatePropagation(); if (btn) btn.click(); } }, true);
+  st.after(bar); show('Normal');
+  return on => { show('Normal'); if (!on) delete st.dataset.state; };
+}
+const stCode = (code, lock) => st => { const c = [...st.querySelectorAll('#otp input')], was = c.map(x => x.value), set = v => c.forEach((x, i) => { x.value = v[i] || ''; }); set(code); c.forEach(x => { x.disabled = !!lock; }); st.querySelector('#otp').classList.remove('ok'); return done => { c.forEach(x => { x.disabled = false; }); if (!done) { set(was); c[5].dispatchEvent(new Event('input')); } }; };
+const stCheck = code => st => { const c = [...st.querySelectorAll('#otp input')]; c.forEach((x, i) => { x.value = code[i] || ''; }); c[5].dispatchEvent(new Event('input')); };
+const states = {
+  act: stCheck('481206'),
+  Loading: ['all six digits', 'fix a digit. That starts a new check', 'Checking the code\u2026', '', { run: stCode('481206'), end: stCheck('481206') }],
+  Slow: ['the boxes and the phone number', 'wait, or ask for a new code', 'The SMS is late. It can take 2 minutes.', 'Send a new code', { run: stCode(''), act: 0 }],
+  Error: ['the digits, so the person can compare them', 'fix one digit, or start again', 'This code is wrong. Compare it with the SMS.', 'Clear the code', { run: stCode('481260'), act: st => { stCheck('')(st); st.querySelector('#otp input').focus(); } }],
+  'Long text': ['the full address. It shows a wrong letter', 'read it and check it', '', '', { long: { 'We sent a 6-digit code to +91 98\u2022\u2022\u2022\u2022 4210': 'We sent a 6-digit code to meenakshi.venkataraghavan@example.com' } }],
+  Offline: ['the digits', 'try again with the same code', 'You are offline. The code stays here.', 'Try again', { run: stCode('481206') }],
+  'No permission': ['the reason and the time to wait', 'sign in in another way', 'Too many tries. Wait 15 minutes, or use a passkey.', 'Use a passkey', { run: stCode('481260', 1), after: 'Now use the lock of your device.' }]
+};
+stateMenu(document.querySelector('.s-auth'), states);
+})();
+</script>
+<script>
+(() => {
+/* ---------- Break it, the button: only the open card and the pattern page have it. The first press loads the tool (src/break/break-it.js) ---------- */
+/* stands under the demo, in one bar with the State menu. code() gives the html, css and js that visitors copy. Returns a switch: true puts the bar in, false takes it out */
+function breakBar(stage, id, code) {
+  if (/^(kinetic|genz)$/.test(id)) return () => {};   /* a moving band of words and a collage: nothing to press, and their words run over the edges on purpose */
+  const root = document.createElement('div'); root.className = 'brk'; root.innerHTML = '<div class="brk-bar"><button type="button" class="brk-open" aria-expanded="false">Break it</button></div><p class="brk-say" role="status">Put this demo under stress. The result is measured here, in your browser.</p>';
+  const open = root.querySelector('button'), line = root.querySelector('p'); let tool = null, menu = null;
+  const load = () => window.kuiBreakIt ? 0 : new Promise((ok, no) => { const s = document.createElement('script'); s.src = '/patterns/break-it.js'; s.onload = ok; s.onerror = () => { s.remove(); no(); }; document.head.append(s); });
+  open.addEventListener('click', async () => { if (!tool) { try { await load(); } catch (_) { root.classList.remove('brk-two'); line.textContent = 'This tool did not load. Check the network, then press the button again.'; return; } root.classList.toggle('brk-two', !!menu); tool = tool || window.kuiBreakIt(stage, id, code, root); } tool(open.ariaExpanded !== 'true'); });
+  return on => { if (!on) { if (tool) tool(false); if (menu) stage.after(menu); root.remove(); return; }
+    menu = stage.parentNode.querySelector('.state-menu'); stage.after(root); if (!menu) return; root.prepend(menu); root.classList.add('brk-two');
+    /* "Long text" is in this bar, where it works together with the other stresses. The State menu keeps it in the code and in the prompt */
+    const o = [...menu.querySelectorAll('option')].find(x => x.textContent === 'Long text'); if (o) o.remove(); };
+}
+const st = document.querySelector('.k-demo .stage'), c = n => { const p = document.querySelector('[data-k-fw="HTML"] pre[aria-label="' + n + '"]'); return p ? p.textContent : ''; };
+breakBar(st, 'auth', () => ({ html: c('HTML'), css: c('CSS'), js: c('JavaScript') }))(true);
+/* ---------- A demo that scrolls and holds nothing to focus: its frame takes the focus, so the arrow keys scroll it in every browser ---------- */
+/* Also on the pattern pages. Only while it scrolls. Copied code does not have it. A card is measured when it comes near the screen, not when the page loads */
+function rollKeys(stages) {
+  const FOC = 'a[href],button,input,select,textarea,summary,[tabindex],[contenteditable=true]', mine = new WeakMap();
+  const rolls = e => { const h = e.scrollHeight > e.clientHeight + 1, w = e.scrollWidth > e.clientWidth + 1; if ((!h && !w) || !e.clientWidth) return false; const c = e.ownerDocument.defaultView.getComputedStyle(e); return (h && /auto|scroll/.test(c.overflowY)) || (w && /auto|scroll/.test(c.overflowX)); };
+  const holds = e => [...e.querySelectorAll(FOC)].some(x => !mine.has(x) && x.tabIndex >= 0 && !x.disabled && x.checkVisibility({ visibilityProperty: true }));
+  function check(st) {
+    /* the keys of a list box or a menu come from its own control */
+    const all = [st, ...st.querySelectorAll('*')], on = all.filter(e => rolls(e) && (mine.has(e) || !e.matches('[tabindex="0"],input,select,textarea,[role=listbox],[role=menu]')) && !e.closest('[aria-hidden=true],[inert]') && !holds(e));
+    for (const e of all) {
+      if (on.includes(e)) { const add = mine.get(e) || {}; mine.set(e, add);
+        if (!e.hasAttribute('role') && /^(DIV|SPAN|PRE|FIGURE)$/.test(e.tagName)) add.role = 'group';
+        if (!e.hasAttribute('aria-label') && !e.hasAttribute('aria-labelledby')) add['aria-label'] = e === st ? 'Demo, scrolls' : 'Part of the demo, scrolls';
+        Object.assign(add, { tabindex: '0', 'data-roll': '' }); for (const k in add) if (e.getAttribute(k) !== add[k]) e.setAttribute(k, add[k]);
+      } else if (mine.has(e) && e !== e.ownerDocument.activeElement) { for (const k in mine.get(e)) e.removeAttribute(k); mine.delete(e); }
+    }
+  }
+  const wait = new Set(), soon = st => { if (!st || wait.has(st)) return; wait.add(st); setTimeout(() => { wait.delete(st); check(st); }, 300); };
+  const size = new ResizeObserver(es => es.forEach(x => soon(x.target)));
+  const words = new MutationObserver(ms => ms.forEach(m => soon((m.target.closest ? m.target : m.target.parentElement).closest('.stage'))));
+  const near = new IntersectionObserver(es => es.forEach(x => { if (!x.isIntersecting) return; near.unobserve(x.target); check(x.target); size.observe(x.target); words.observe(x.target, { childList: true, subtree: true, attributes: true, attributeFilter: ['hidden', 'data-state'] }); }), { rootMargin: '200px 0px' });
+  stages.forEach(st => near.observe(st));
+  return check;
+}
+window.kuiRolls = rollKeys([st]);
+})();
+</script>
+<script>
+(() => {
+/* Count: how many characters typing adds to the field. A paste, a drop or a code that the phone fills in adds none. */
+const PAIR = {
+  task: 'Press Copy code in the message. Paste the code in the field. Then press Confirm.',
+  count: 'The page counts the digits that you type by hand.', unit: ['digit typed by hand', 'digits typed by hand'],
+  bad: 'stops paste in the code field.', good: 'lets you paste the code.',
+  why: 'People must remember the code or look back at it, and type each digit. That is hard for some people, and they make mistakes.',
+  fine: 'It is not fine. W3C names blocked paste as a way to fail this rule.',
+  same: 'Start again, and paste the code with Ctrl+V, or with a long press on a phone.',
+  src: ['W3C, Understanding WCAG 2.2: Accessible Authentication', 'https://www.w3.org/WAI/WCAG22/Understanding/accessible-authentication-minimum.html'],
+  run(st, bad, report) {
+    let typed = 0, len = 0;
+    st.innerHTML = '<div class="kp-sms"><p class="kp-sub">Message from Fern Bank</p><p>Your code is <b>482913</b></p><button type="button" class="kp-copy">Copy code</button></div><label>Code <input inputmode="numeric" autocomplete="one-time-code" maxlength="6"></label><button type="button" class="kp-go">Confirm</button><p role="status"></p>';
+    const f = st.querySelector('input'), say = st.querySelector('[role=status]'), code = st.querySelector('.kp-sms b');
+    st.querySelector('.kp-copy').addEventListener('click', () => {
+      const old = () => { const r = document.createRange(), s = getSelection(); r.selectNodeContents(code); s.removeAllRanges(); s.addRange(r); say.textContent = document.execCommand('copy') ? 'Code copied.' : 'The code is selected. Copy it.'; };
+      try { navigator.clipboard.writeText(code.textContent).then(() => { say.textContent = 'Code copied.'; }, old); } catch (_) { old(); }
+    });
+    if (bad) ['paste', 'drop'].forEach(n => f.addEventListener(n, e => e.preventDefault()));
+    f.addEventListener('input', e => { if (!/^insert(FromPaste|FromDrop|ReplacementText)/.test(e.inputType || 'insertReplacementText')) typed += Math.max(0, f.value.length - len); len = f.value.length; });
+    st.querySelector('.kp-go').addEventListener('click', () => { const ok = f.value.trim() === code.textContent; say.textContent = ok ? 'You are signed in.' : 'This code is not correct. Try again.'; if (ok) report(typed); });
+  }
+};
+/* "Try both versions": one runner for every pair. scripts/pattern-pages.cjs puts it in a page together with the one PAIR of that page.
+   PAIR.run(st, bad, report) draws one version in st. `bad` is the only thing that it gets, so only one thing can change between A and B.
+   It calls report(n) with the one number that it measured, and it can return a function that stops its timers. A lower number is always better.
+   PAIR.src is [name, address] of the source for the better version. Without it, the page says that this is our own advice.
+   Both versions live outside .stage, so they never enter the copied code, the prompts, p/ or patterns.json. */
+const box = document.getElementById('kp-box'), badV = PAIR.flip ? 'B' : 'A', goodV = PAIR.flip ? 'A' : 'B', other = v => v === 'A' ? 'B' : 'A';
+box.innerHTML = `<div class="kp-bar" role="group" aria-label="Version"><button type="button" class="k-btn" data-v="A">Version A</button><button type="button" class="k-btn" data-v="B">Version B</button><button type="button" class="k-btn kp-again">Start again</button></div>
+<div class="kp-st" role="group" tabindex="-1"></div>
+<dl class="kp-res"><div><dt>Version A</dt><dd data-r="A">Not tried</dd></div><div><dt>Version B</dt><dd data-r="B">Not tried</dd></div></dl>
+<p class="kp-say" role="status"></p>
+<div class="kp-acts"><button type="button" class="k-btn kp-next" hidden></button><button type="button" class="k-btn kp-show">Just show me</button></div>
+<div class="kp-why" role="group" aria-label="The difference" tabindex="-1" hidden></div>`;
+const kp = s => box.querySelector(s), st = kp('.kp-st'), next = kp('.kp-next'), got = {};
+let cur = 'A', halt = null, told = false, run = 0;
+const words = n => PAIR.unit[n === 1 ? 0 : 1];
+function draw(v) {
+  cur = v; if (halt) halt(); const me = ++run; let done = false;
+  st.replaceChildren(); st.scrollTop = 0; st.toggleAttribute('data-bad', v === badV); st.setAttribute('aria-label', 'Version ' + v);
+  box.querySelectorAll('[data-v]').forEach(b => b.setAttribute('aria-pressed', b.dataset.v === v));
+  halt = PAIR.run(st, v === badV, n => { if (done || me !== run) return; done = true; result(v, n); }) || null;
+  offer();
+}
+/* the button for the next step: the version that has no result yet, or the better version at the end */
+function offer() {
+  const v = told ? goodV : other(cur); next.hidden = told ? cur === goodV : !(cur in got) || v in got;
+  next.dataset.to = v; next.textContent = told ? `Open version ${v}, the better one` : `Try version ${v}`;
+}
+function result(v, n) {
+  got[v] = n; const d = kp(`[data-r="${v}"]`), b = document.createElement('b'); b.textContent = n.toLocaleString('en'); d.replaceChildren(b, words(n));
+  if (!('A' in got && 'B' in got)) kp('.kp-say').textContent = `Version ${v}: ${n.toLocaleString('en')} ${words(n)}. Now do the same task in version ${other(v)}.`;
+  else { why(); kp('.kp-say').textContent = got[badV] > got[goodV] ? `Version ${goodV} is the better one. These are only your own two numbers, and one try proves little.` : 'Your two results do not show the difference. ' + PAIR.same; }
+  offer();
+}
+function why() {
+  const from = PAIR.src ? `<a href="${PAIR.src[1]}" rel="noopener">${PAIR.src[0]}</a>` : 'This is our own advice.'; told = true; kp('.kp-show').hidden = true; const w = kp('.kp-why'); w.hidden = false;
+  w.innerHTML = `<dl class="k-facts"><div><dt>The one difference</dt><dd>Version ${badV} ${PAIR.bad} Version ${goodV} ${PAIR.good}</dd></div><div><dt>Why it matters</dt><dd>${PAIR.why}</dd></div><div><dt>When version ${badV} is fine</dt><dd>${PAIR.fine}</dd></div><div><dt>Source</dt><dd>${from}</dd></div></dl>`;
+}
+kp('.kp-bar').addEventListener('click', e => { const b = e.target.closest('button'); if (b) draw(b.dataset.v || cur); });
+next.addEventListener('click', () => { draw(next.dataset.to); st.focus({ preventScroll: true }); st.scrollIntoView({ block: 'nearest' }); });
+kp('.kp-show').addEventListener('click', () => { why(); draw(goodV); kp('.kp-say').textContent = `This is version ${goodV}, the better one. You can still do the task in both versions.`; kp('.kp-why').focus({ preventScroll: true }); });
+draw('A');
 })();
 </script>
 <script>
 (() => {
   const say = document.getElementById('k-say');
   document.querySelectorAll('[data-k-copy]').forEach(b => b.addEventListener('click', async () => {
-    const pre = b.closest('.k-code').querySelector('pre'); let ok = true;
+    const pre = b.closest('.k-code,.k-add').querySelector('pre'); let ok = true;
     try { await navigator.clipboard.writeText(pre.textContent); } catch (_) { ok = false; const r = document.createRange(); r.selectNodeContents(pre); const s = getSelection(); s.removeAllRanges(); s.addRange(r); }
     b.textContent = ok ? 'Copied' : 'Press Ctrl+C'; say.textContent = ok ? 'Copied' : 'The text is selected. Press Ctrl+C to copy it.';
     setTimeout(() => { b.textContent = 'Copy'; say.textContent = ''; }, 2000);
   }));
+})();
+(() => {
+  const pick = document.getElementById('k-pick'), show = v => document.querySelectorAll('[data-k-fw]').forEach(e => { e.hidden = e.dataset.kFw !== v; });
+  pick.hidden = false; let v = null; try { v = localStorage.getItem('kui-code'); } catch (_) {}
+  const old = [...pick.querySelectorAll('input')].find(i => i.value === v); if (old) old.checked = true;
+  show(pick.querySelector('input:checked').value);
+  pick.addEventListener('change', e => { show(e.target.value); try { localStorage.setItem('kui-code', e.target.value); } catch (_) {} });
 })();
 </script>
 </body>

@@ -1,0 +1,20 @@
+/* Tool call with input and result, from kindofui: https://kindofui.vercel.app/patterns/toolcall
+   SPDX-License-Identifier: MIT-0 */
+.kui-toolcall { --body: "Figtree",system-ui,sans-serif; --mono: "JetBrains Mono",ui-monospace,monospace; position: relative; overflow-wrap: break-word; color-scheme: light; display: flex; flex-direction: column; padding-bottom: 0; color: #1f2430; font: 13px/1.5 var(--body); gap: 8px; }
+/* fonts used (all on Google Fonts): Figtree, JetBrains Mono */
+.kui-toolcall, .kui-toolcall *, .kui-toolcall *::before, .kui-toolcall *::after { box-sizing: border-box; }
+.kui-toolcall button { font: inherit; cursor: pointer; }
+.kui-toolcall [hidden] { display: none !important; }
+.kui-toolcall>* { flex: none; }
+.kui-toolcall p { margin: 0; }
+.kui-toolcall .err { color: #b42318; }
+.kui-toolcall svg { flex: none; }
+.kui-toolcall .vh { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+.kui-toolcall .tg { align-self: start; display: flex; align-items: center; gap: 6px; min-height: 28px; padding: 0; border: 0; background: none; color: #475063; font: 500 13px var(--body); text-align: left; }
+.kui-toolcall .tg[aria-expanded="true"] svg { transform: rotate(180deg); }
+.kui-toolcall .tg.err { color: #b42318; }
+.kui-toolcall dl { margin: 0; padding: 9px 11px; border: 1px solid #d6dae1; border-radius: 8px; display: grid; grid-template-columns: 68px minmax(0,1fr); gap: 4px 8px; font-size: 12px; }
+.kui-toolcall dt { color: #5b6475; }
+.kui-toolcall dd { margin: 0; }
+.kui-toolcall code { font: 11.5px/1.5 var(--mono); overflow-wrap: anywhere; }
+.kui-toolcall .tx { font-size: 14px; }

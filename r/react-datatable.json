@@ -1,0 +1,25 @@
+{
+ "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+ "name": "react-datatable",
+ "type": "registry:item",
+ "title": "Sortable data table for React",
+ "description": "Rows of records with a sticky header. Each column header sorts the rows when you click it. A second click reverses the order.",
+ "categories": [
+  "interaction"
+ ],
+ "files": [
+  {
+   "path": "react/datatable.tsx",
+   "type": "registry:file",
+   "target": "~/src/kindofui/react/datatable.tsx",
+   "content": "// Sortable data table, from kindofui: https://kindofui.vercel.app/patterns/datatable\n// SPDX-License-Identifier: MIT-0\n'use client';\nimport { useState } from 'react';\nimport type { ComponentProps, ReactNode } from 'react';\nimport './datatable.css';\n\nexport type Column<Row> = {\n  id: string;\n  label: ReactNode;\n  /** The value to sort by. Numbers stand on the right, and the largest comes first. */\n  value: (row: Row) => string | number;\n  /** What the cell shows. Leave it out to show the value. */\n  cell?: (row: Row) => ReactNode;\n};\n\nexport type Sort = { column: string; direction: 'ascending' | 'descending' };\n\nexport type DataTableProps<Row> = Omit<ComponentProps<'div'>, 'children'> & {\n  /** The name of the table, for a screen reader. */\n  label: string;\n  columns: readonly Column<Row>[];\n  rows: readonly Row[];\n  rowKey: (row: Row) => string | number;\n  /** Leave it out, and the component keeps the order itself. */\n  sort?: Sort | null;\n  defaultSort?: Sort | null;\n  onSortChange?: (sort: Sort) => void;\n};\n\nexport function DataTable<Row>({ label, columns, rows, rowKey, sort, defaultSort = null, onSortChange, className = '', ...rest }: DataTableProps<Row>) {\n  const [own, setOwn] = useState(defaultSort);\n  const now = sort === undefined ? own : sort;\n\n  const by = columns.find(c => c.id === now?.column);\n  const turn = now?.direction === 'descending' ? -1 : 1;\n  const sorted = !by ? rows : [...rows].sort((a, b) => {\n    const x = by.value(a), y = by.value(b);\n    return turn * (typeof x === 'number' && typeof y === 'number' ? x - y : String(x).localeCompare(String(y)));\n  });\n\n  const isNumber = (c: Column<Row>) => rows[0] !== undefined && typeof c.value(rows[0]) === 'number';\n  const press = (c: Column<Row>) => {\n    const down = now?.column === c.id ? now.direction === 'ascending' : isNumber(c);\n    const next: Sort = { column: c.id, direction: down ? 'descending' : 'ascending' };\n    if (sort === undefined) setOwn(next);\n    onSortChange?.(next);\n  };\n\n  return (\n    <div {...rest} className={`kui-datatable ${className}`.trim()}>\n      <table aria-label={label}>\n        <thead>\n          <tr>\n            {columns.map(c => (\n              <th key={c.id} scope=\"col\" className={isNumber(c) ? 'n' : undefined} aria-sort={now?.column === c.id ? now.direction : 'none'}>\n                <button type=\"button\" onClick={() => press(c)}>{c.label}</button>\n              </th>\n            ))}\n          </tr>\n        </thead>\n        <tbody>\n          {sorted.map(row => (\n            <tr key={rowKey(row)}>\n              {columns.map(c => <td key={c.id} className={isNumber(c) ? 'n' : undefined}>{c.cell ? c.cell(row) : c.value(row)}</td>)}\n            </tr>\n          ))}\n        </tbody>\n      </table>\n    </div>\n  );\n}\n"
+  },
+  {
+   "path": "react/datatable.css",
+   "type": "registry:file",
+   "target": "~/src/kindofui/react/datatable.css",
+   "content": "/* Sortable data table, from kindofui: https://kindofui.vercel.app/patterns/datatable\n   SPDX-License-Identifier: MIT-0 */\n.kui-datatable, .kui-datatable *, .kui-datatable *::before, .kui-datatable *::after { box-sizing: border-box; }\n.kui-datatable { position: relative; overflow-wrap: break-word; font: 15px/1.55 system-ui, sans-serif; color-scheme: light; background: #fff; color: #1f2430; font-size: 12px; overflow: auto; border: 1px solid #e9ebf0; border-radius: 8px; }\n.kui-datatable button { font: inherit; cursor: pointer; }\n.kui-datatable table { border-collapse: collapse; width: 100%; font-variant-numeric: tabular-nums; }\n.kui-datatable th { position: sticky; top: 0; background: #f7f8fa; text-align: left; border-bottom: 1px solid #e9ebf0; padding: 0; }\n.kui-datatable th button { all: unset; cursor: pointer; display: block; padding: 8px 10px; font-weight: 600; font-size: 11px; width: 100%; box-sizing: border-box; }\n.kui-datatable th button:focus-visible { outline: 2px solid #3557e0; outline-offset: -2px; }\n.kui-datatable th.n, .kui-datatable td.n { text-align: right; }\n.kui-datatable th[aria-sort=\"ascending\"] button::after { content: \" ▲\"; color: #3557e0; }\n.kui-datatable th[aria-sort=\"descending\"] button::after { content: \" ▼\"; color: #3557e0; }\n.kui-datatable td { padding: 7px 10px; border-bottom: 1px solid #f1f2f5; white-space: nowrap; }\n.kui-datatable tr:hover td { background: #fafbff; }\n"
+  }
+ ],
+ "docs": "React 19 and TypeScript. Import from ./kindofui/react/datatable. Help: https://kindofui.vercel.app/patterns/datatable"
+}

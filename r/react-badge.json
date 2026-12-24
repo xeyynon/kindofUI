@@ -1,0 +1,25 @@
+{
+ "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+ "name": "react-badge",
+ "type": "registry:item",
+ "title": "Badge for React",
+ "description": "A small label that adds one fact to something else: a status or a number. The word says what the status is, so color is only extra help. A count stops at 99+ so that it stays small, and at zero it goes away. The name of the inbox button says the number too, for people who listen to the page. A badge is not a button.",
+ "categories": [
+  "interaction"
+ ],
+ "files": [
+  {
+   "path": "react/badge.tsx",
+   "type": "registry:file",
+   "target": "~/src/kindofui/react/badge.tsx",
+   "content": "// Badge, from kindofui: https://kindofui.vercel.app/patterns/badge\n// SPDX-License-Identifier: MIT-0\nimport type { ComponentProps, ReactNode } from 'react';\nimport './badge.css';\n\nexport type BadgeProps = ComponentProps<'span'> & {\n  /** Colour is only extra help: the word must say what the status is. */\n  tone?: 'plain' | 'red' | 'amber' | 'green';\n};\nconst tones = { plain: '', red: 'red', amber: 'amb', green: 'grn' };\n\n/** A small label with one fact. It is not a button. */\nexport function Badge({ tone = 'plain', className = '', ...rest }: BadgeProps) {\n  return <span className=\"kui-badge\"><span {...rest} className={`bg ${tones[tone]} ${className}`.trim()} /></span>;\n}\n\nexport type CountButtonProps = Omit<ComponentProps<'button'>, 'children'> & {\n  /** What the button opens, for example \"Inbox\". */\n  label: string;\n  count: number;\n  /** The words for the count. A screen reader reads the real number. */\n  countText: (n: number) => string;\n  /** A higher count shows as \"99+\". */\n  max?: number;\n  icon: ReactNode;\n};\n\n/** A button with a picture and a count. The count goes away at zero. */\nexport function CountButton({ label, count, countText, max = 99, icon, className = '', ...rest }: CountButtonProps) {\n  const name = `${label}, ${countText(count)}`;\n  return (\n    <span className=\"kui-badge\">\n      <button type=\"button\" aria-label={name} {...rest} className={`in ${className}`.trim()}>\n        {icon}\n        {count > 0 && <span className=\"c\" aria-hidden=\"true\">{count > max ? `${max}+` : count}</span>}\n      </button>\n      <span className=\"sr\" role=\"status\">{name}</span>\n    </span>\n  );\n}\n"
+  },
+  {
+   "path": "react/badge.css",
+   "type": "registry:file",
+   "target": "~/src/kindofui/react/badge.css",
+   "content": "/* Badge, from kindofui: https://kindofui.vercel.app/patterns/badge\n   SPDX-License-Identifier: MIT-0 */\n.kui-badge { --body: \"Figtree\",system-ui,sans-serif; position: relative; overflow-wrap: break-word; font: 15px/1.55 system-ui, sans-serif; color-scheme: light; font-size: 13px; color: inherit; }\n/* fonts used (all on Google Fonts): Figtree */\n.kui-badge, .kui-badge *, .kui-badge *::before, .kui-badge *::after { box-sizing: border-box; }\n.kui-badge button { font: inherit; cursor: pointer; }\n.kui-badge [hidden] { display: none !important; }\n.kui-badge .sr { position: absolute; width: 1px; height: 1px; padding: 0; overflow: hidden; clip-path: inset(50%); white-space: nowrap; margin: 0; }\n.kui-badge .in { position: relative; width: 44px; height: 40px; padding: 0; border: 0; background: none; color: #fff; }\n.kui-badge .in:focus-visible { outline-color: #fff; outline-offset: -3px; }\n.kui-badge .in svg { width: 22px; height: 22px; vertical-align: middle; }\n.kui-badge .c { position: absolute; left: 25px; top: 3px; min-width: 17px; height: 17px; padding: 0 4px; border-radius: 9px; background: #f2c14e; color: #20262e; font: 700 11px/1.54546em var(--body); font-variant-numeric: tabular-nums; }\n.kui-badge .bg { padding: 2px 6px; border-radius: 3px; background: #e9ecf0; color: #3a434e; font-size: 12px; font-weight: 600; display: inline-block; line-height: 1.55; }\n.kui-badge .bg.red { background: #fadfdb; color: #8c1d13; }\n.kui-badge .bg.amb { background: #fbe9c4; color: #6b4300; }\n.kui-badge .bg.grn { background: #d8eddd; color: #1b5530; }\n@media (hover:hover) {\n  .kui-badge .in:hover { background: #3b4757; }\n}\n"
+  }
+ ],
+ "docs": "React 19 and TypeScript. Import from ./kindofui/react/badge. Help: https://kindofui.vercel.app/patterns/badge"
+}

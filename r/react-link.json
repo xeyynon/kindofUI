@@ -1,0 +1,25 @@
+{
+ "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+ "name": "react-link",
+ "type": "registry:item",
+ "title": "Link for React",
+ "description": "A link takes people to another place: a page, a file or a part of the same page. Its words say where it goes, also when people read them alone. The underline shows that it is a link, so color is not the only sign. A link that opens a new tab or a file says so first. Something that changes data is a button.",
+ "categories": [
+  "interaction"
+ ],
+ "files": [
+  {
+   "path": "react/link.tsx",
+   "type": "registry:file",
+   "target": "~/src/kindofui/react/link.tsx",
+   "content": "// Link, from kindofui: https://kindofui.vercel.app/patterns/link\n// SPDX-License-Identifier: MIT-0\n'use client';\nimport type { ComponentProps, MouseEvent } from 'react';\nimport './link.css';\n\n/** All attributes of an <a> work here too: download, hrefLang, ref. */\nexport type LinkProps = ComponentProps<'a'> & {\n  href: string;\n  /** Opens in a new tab and says so in the text. */\n  newTab?: boolean;\n  /** The text that says so. */\n  newTabText?: string;\n};\n\nexport function Link({ href, newTab, newTabText = '(opens in a new tab)', onClick, className = '', children, ...rest }: LinkProps) {\n  const press = (e: MouseEvent<HTMLAnchorElement>) => {\n    onClick?.(e);\n    if (e.defaultPrevented || newTab || !href.startsWith('#')) return;\n    // A jump inside the page moves the focus too, so the next Tab starts from there.\n    const goal = document.getElementById(decodeURIComponent(href.slice(1)));\n    if (!goal) return;\n    if (!goal.hasAttribute('tabindex')) goal.tabIndex = -1;\n    goal.focus({ preventScroll: true });\n  };\n\n  return (\n    <a {...rest} href={href} className={`kui-link ${className}`.trim()} onClick={press} {...(newTab ? { target: '_blank', rel: 'noopener' } : {})}>\n      {children}{newTab && ` ${newTabText}`}\n    </a>\n  );\n}\n"
+  },
+  {
+   "path": "react/link.css",
+   "type": "registry:file",
+   "target": "~/src/kindofui/react/link.css",
+   "content": "/* Link, from kindofui: https://kindofui.vercel.app/patterns/link\n   SPDX-License-Identifier: MIT-0 */\n.kui-link { --body: \"Figtree\",system-ui,sans-serif; position: relative; font: 15px/1.55 system-ui, sans-serif; color-scheme: light; color: #1a4fb4; text-decoration: underline; text-underline-offset: 3px; text-decoration-thickness: 1px; border-radius: 2px; overflow-wrap: anywhere; }\n/* fonts used (all on Google Fonts): Figtree */\n.kui-link, .kui-link *, .kui-link *::before, .kui-link *::after { box-sizing: border-box; }\n.kui-link button { font: inherit; cursor: pointer; }\n.kui-link p { margin: 7px 0 0; }\n.kui-link:visited { color: #6a2c91; }\n.kui-link button { margin-top: 4px; min-height: 32px; padding: 4px 12px; border: 1px solid #7d838e; border-radius: 6px; background: #fff; color: #22252b; font: 600 13px/1.53847em var(--body); }\n@media (hover:hover) {\n  .kui-link:hover { text-decoration-thickness: 2px; }\n  .kui-link button:hover { background: #f0f2f5; }\n}\n"
+  }
+ ],
+ "docs": "React 19 and TypeScript. Import from ./kindofui/react/link. Help: https://kindofui.vercel.app/patterns/link"
+}

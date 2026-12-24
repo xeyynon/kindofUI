@@ -1,0 +1,13 @@
+/* Glassmorphism, from kindofui: https://kindofui.vercel.app/patterns/glass
+   SPDX-License-Identifier: MIT-0 */
+.kui-glass { --body: "Figtree",system-ui,sans-serif; position: relative; overflow-wrap: break-word; font: 15px/1.55 system-ui, sans-serif; color-scheme: light; }
+/* fonts used (all on Google Fonts): Figtree */
+.kui-glass, .kui-glass *, .kui-glass *::before, .kui-glass *::after { box-sizing: border-box; }
+.kui-glass .center { display: grid; place-items: center; }
+.kui-glass.card { position: relative; padding: 18px; border-radius: 20px; background: rgba(255,255,255,.14); border: 1px solid rgba(255,255,255,.4); backdrop-filter: blur(16px); -webkit-backdrop-filter: blur(16px); color: #fff; box-shadow: 0 10px 30px rgba(0,0,0,.25); }
+.kui-glass .temp { font: 300 46px/1 var(--body); }
+.kui-glass .hrs { display: flex; justify-content: space-between; margin-top: 12px; font-size: 11px; opacity: .9; }
+.kui-glass .hrs span { display: grid; text-align: center; gap: 2px; }
+@supports not ((backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px))) {
+  .kui-glass.card { background: rgba(255,255,255,.3); }
+}

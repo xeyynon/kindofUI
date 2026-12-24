@@ -1,0 +1,25 @@
+{
+ "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+ "name": "react-neobrutal",
+ "type": "registry:item",
+ "title": "Neo-brutalism for React",
+ "description": "Thick black borders, hard offset shadows with no blur, loud flat colors and chunky type.",
+ "categories": [
+  "styles"
+ ],
+ "files": [
+  {
+   "path": "react/neobrutal.tsx",
+   "type": "registry:file",
+   "target": "~/src/kindofui/react/neobrutal.tsx",
+   "content": "// Neo-brutalism, from kindofui: https://kindofui.vercel.app/patterns/neobrutal\n// SPDX-License-Identifier: MIT-0\n'use client';\nimport type { ComponentProps, ReactNode } from 'react';\nimport './neobrutal.css';\n\nexport type NeoCardProps = Omit<ComponentProps<'div'>, 'title'> & {\n  title?: ReactNode;\n  titleAs?: 'h1' | 'h2' | 'h3' | 'h4';\n};\n\n/** A white box with a thick black line and a hard shadow. */\nexport function NeoCard({ title, titleAs: Title = 'h2', className = '', children, ...rest }: NeoCardProps) {\n  return <div {...rest} className={`kui-neobrutal card ${className}`.trim()}>{title && <Title className=\"ti\">{title}</Title>}{children}</div>;\n}\n\nexport type NeoButtonProps = ComponentProps<'button'> & {\n  /** Mint in place of pink, for the second button. */\n  second?: boolean;\n};\n\n/** The button goes down into its shadow while you press it. */\nexport function NeoButton({ second, className = '', ...rest }: NeoButtonProps) {\n  return <button type=\"button\" {...rest} className={`kui-neobrutal ${second ? 'alt ' : ''}${className}`.trim()} />;\n}\n\nexport type NeoTagProps = ComponentProps<'span'> & { color?: string };\n\nexport function NeoTag({ color, className = '', style, ...rest }: NeoTagProps) {\n  return <span {...rest} className={`kui-neobrutal tag ${className}`.trim()} style={{ background: color, ...style }} />;\n}\n"
+  },
+  {
+   "path": "react/neobrutal.css",
+   "type": "registry:file",
+   "target": "~/src/kindofui/react/neobrutal.css",
+   "content": "/* Neo-brutalism, from kindofui: https://kindofui.vercel.app/patterns/neobrutal\n   SPDX-License-Identifier: MIT-0 */\n.kui-neobrutal { --display: \"Bricolage Grotesque\",system-ui,sans-serif; --body: \"Figtree\",system-ui,sans-serif; position: relative; overflow-wrap: break-word; font: 15px/1.55 system-ui, sans-serif; color-scheme: light; color: #000; font-family: var(--body); }\n/* fonts used (all on Google Fonts): Bricolage Grotesque, Figtree */\n.kui-neobrutal, .kui-neobrutal *, .kui-neobrutal *::before, .kui-neobrutal *::after { box-sizing: border-box; }\nbutton.kui-neobrutal { cursor: pointer; font: 800 15px/1.55 var(--body); }\n.kui-neobrutal.card { background: #fff; border: 3px solid #000; box-shadow: 7px 7px 0 #000; border-radius: 10px; padding: 14px 16px; }\n.kui-neobrutal .ti { font: 800 24px/1.05 var(--display); margin: 0 0 6px; }\n.kui-neobrutal .row { display: flex; gap: 10px; flex-wrap: wrap; }\nbutton.kui-neobrutal { border: 3px solid #000; background: #ff6b9d; font-weight: 800; padding: 8px 16px; border-radius: 8px; box-shadow: 4px 4px 0 #000; transition: transform .1s,box-shadow .1s; }\nbutton.kui-neobrutal:active { transform: translate(4px,4px); box-shadow: 0 0 0 #000; }\nbutton.kui-neobrutal.alt { background: #7cf5c8; }\n.kui-neobrutal.tag { border: 2px solid #000; padding: 2px 8px; border-radius: 999px; font: 700 11px var(--body); background: #c3b5ff; }\nbutton.kui-neobrutal:focus-visible { outline: 3px solid #1d4ed8; outline-offset: 3px; }\n@media (prefers-reduced-motion: reduce) {\n  button.kui-neobrutal { transition: none; }\n}\n"
+  }
+ ],
+ "docs": "React 19 and TypeScript. Import from ./kindofui/react/neobrutal. Help: https://kindofui.vercel.app/patterns/neobrutal"
+}

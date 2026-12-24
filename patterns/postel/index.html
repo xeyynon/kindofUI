@@ -1,0 +1,424 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script>try{var kt=localStorage.getItem("kui-theme");if(kt==="light"||kt==="dark")document.documentElement.setAttribute("data-theme",kt)}catch(e){}</script>
+<script>window.va=window.va||function(){(window.vaq=window.vaq||[]).push(arguments)};</script>
+<script defer src="/_vercel/insights/script.js"></script>
+<script>addEventListener("load",function(){try{navigator.serviceWorker.register("/sw.js").catch(function(){})}catch(e){}})</script>
+<title>Postel's law: live demo, when to use it and code | kindofui</title>
+<meta name="description" content="Accept input in the many forms that people type it. Send it on in one strict form.">
+<link rel="canonical" href="https://kindofui.vercel.app/patterns/postel">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="kindofui">
+<meta property="og:title" content="Postel's law: live demo, when to use it and code | kindofui">
+<meta property="og:description" content="Accept input in the many forms that people type it. Send it on in one strict form.">
+<meta property="og:url" content="https://kindofui.vercel.app/patterns/postel">
+<meta property="og:image" content="https://kindofui.vercel.app/docs/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" type="image/png" href="/patterns/icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&amp;family=Figtree:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@400;600&amp;display=swap">
+<style>
+:root{--k-bg:#eceff3;--k-surface:#fff;--k-fg:#151821;--k-muted:#596273;--k-line:#d5dae2;--k-field:#6f7888;--k-accent:#3557e0}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--k-bg:#0e1015;--k-surface:#171a21;--k-fg:#e7e9ee;--k-muted:#9aa3b2;--k-line:#2a2f3a;--k-field:#68717f;--k-accent:#8aa2ff;color-scheme:dark}}
+:root[data-theme="dark"]{--k-bg:#0e1015;--k-surface:#171a21;--k-fg:#e7e9ee;--k-muted:#9aa3b2;--k-line:#2a2f3a;--k-field:#68717f;--k-accent:#8aa2ff;color-scheme:dark}
+body{margin:0;background:var(--k-bg);color:var(--k-fg);font:400 16px/1.6 Figtree,system-ui,sans-serif}
+.k-page{max-width:760px;margin:0 auto;padding:0 max(16px,env(safe-area-inset-right,0px)) 64px max(16px,env(safe-area-inset-left,0px))}
+.k-page.k-wide{max-width:1240px}
+.k-top{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:4px 20px;min-height:68px;border-bottom:1px solid var(--k-line);margin-bottom:32px}
+.k-brand{font:700 25px/1.2 "Bricolage Grotesque",system-ui,sans-serif;color:var(--k-fg);text-decoration:none}
+.k-top nav{display:flex;gap:20px}
+.k-top a,.k-links a{display:inline-flex;align-items:center;min-height:44px}
+.k-page a{color:var(--k-fg);text-underline-offset:3px}
+.k-top nav a{font-size:14px;font-weight:500;text-decoration:none}
+.k-page a:hover{text-decoration:underline}
+.k-page a:focus-visible,.k-btn:focus-visible,.k-code pre:focus-visible,.k-add pre:focus-visible{outline:2px solid var(--k-accent);outline-offset:2px}
+.k-sec{margin:0 0 4px;font-size:14px;color:var(--k-muted)}
+.k-page h1{margin:0 0 12px;font:700 39px/1.12 "Bricolage Grotesque",system-ui,sans-serif;letter-spacing:-.02em;overflow-wrap:anywhere}
+.k-page h2.k-h{margin:40px 0 12px;font:700 25px/1.15 "Bricolage Grotesque",system-ui,sans-serif;letter-spacing:-.01em}
+.k-lead{margin:0 0 24px;font-size:20px;line-height:1.5}
+.k-demo{border:1px solid var(--k-line);border-radius:14px;overflow:hidden;background:var(--k-surface)}
+.k-facts{margin:24px 0 0}
+.k-facts div{padding:12px 0;border-bottom:1px solid var(--k-line)}
+.k-facts dt{font-weight:600}
+.k-facts dd{margin:0;color:var(--k-muted);overflow-wrap:anywhere}
+.k-facts ul{margin:0;padding:0 0 0 20px}
+.k-facts li{margin:2px 0}
+.k-sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.k-code,.k-add{margin:0 0 20px}
+.k-ch{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:8px}
+.k-ch h3{margin:0;font:600 16px/1.4 Figtree,system-ui,sans-serif}
+.k-code pre,.k-add pre{margin:0;max-height:360px;overflow:auto;padding:14px;border:1px solid var(--k-line);border-radius:10px;background:var(--k-surface);color:var(--k-fg);font:13px/1.55 "JetBrains Mono",ui-monospace,monospace;tab-size:2}
+.k-code pre.k-wrap{white-space:pre-wrap;overflow-wrap:anywhere}
+.k-more summary{display:list-item;padding:10px 0;font-weight:600;cursor:pointer}
+.k-more p{margin:0 0 12px;color:var(--k-muted)}
+.k-btn{min-height:36px;padding:0 12px;border:1px solid var(--k-line);border-radius:10px;background:var(--k-surface);color:var(--k-fg);font:500 14px/1.2 Figtree,system-ui,sans-serif;cursor:pointer}
+.k-btn:hover{border-color:var(--k-field)}
+.k-pick{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin:0 0 20px;padding:0;border:0;min-width:0}
+.k-pick[hidden],[data-k-fw][hidden]{display:none}
+.k-pick legend{float:left;margin-right:4px;padding:0;color:var(--k-muted)}
+.k-pick label{position:relative}
+.k-pick input{position:absolute;opacity:0;width:1px;height:1px}
+.k-pick span{display:inline-flex;align-items:center;min-height:36px;padding:0 14px;border:1px solid var(--k-line);border-radius:10px;background:var(--k-surface);font:500 14px/1.2 Figtree,system-ui,sans-serif;cursor:pointer}
+.k-pick input:checked+span{background:var(--k-fg);border-color:var(--k-fg);color:var(--k-bg)}
+.k-pick input:focus-visible+span{outline:2px solid var(--k-accent);outline-offset:2px}
+[data-k-fw]>p{margin:0 0 20px}
+[data-k-fw]>p code{font:14px/1.5 "JetBrains Mono",ui-monospace,monospace;overflow-wrap:anywhere}
+.k-shot{margin:6px 0 4px}
+.k-shot>a{display:block;width:fit-content;max-width:100%}
+.k-shot>a[hidden]{display:none}
+.k-shot img{display:block;max-width:100%;height:auto;border:1px solid var(--k-line);border-radius:8px;box-sizing:border-box}
+.k-shot figcaption{margin-top:10px}
+.k-shot figcaption p{margin:0 0 4px}
+.k-shot .k-small{font-size:14px}
+.k-shot b{font-weight:600;color:var(--k-fg)}
+.k-links{list-style:none;margin:0;padding:0}
+.k-links li{border-bottom:1px solid var(--k-line);padding:4px 0 10px}
+.k-links span{display:block;font-size:14px;color:var(--k-muted)}
+.k-wide .k-links{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,340px),1fr));gap:0 32px}
+.k-keys dl{margin:0}
+.k-keys dl>div{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2fr);gap:0 20px;padding:8px 0;border-bottom:1px solid var(--k-line)}
+.k-keys dd{margin:0;color:var(--k-muted)}
+.k-keys h3{margin:20px 0 4px;font:600 16px/1.4 Figtree,system-ui,sans-serif}
+.k-keys kbd{display:inline-block;padding:0 7px;border:1px solid var(--k-line);border-radius:6px;background:var(--k-surface);font:500 14px/1.6 Figtree,system-ui,sans-serif;white-space:nowrap}
+.k-keys p{margin:12px 0 0;font-size:14px;color:var(--k-muted)}
+.k-foot{margin-top:48px;font-size:14px;color:var(--k-muted)}
+@media (max-width:640px){.k-page h1{font-size:31px}.k-lead{font-size:16px}}
+@media (max-width:430px){.k-keys dl>div{grid-template-columns:minmax(0,1fr)}}
+@media (pointer:coarse){.k-btn,.k-pick span{min-height:44px}}
+@media (forced-colors:active){.k-pick input:checked+span{forced-color-adjust:none;background:Highlight;color:HighlightText}}
+@media (prefers-reduced-motion:reduce){.k-demo *,.k-demo *::before,.k-demo *::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}}
+</style>
+<style>
+:root { --body: "Figtree",system-ui,sans-serif; }
+/* fonts used (all on Google Fonts): Figtree */
+/* the tag styles of your page do not change this demo */
+.s-post :where(button, input, label, p, b) { all: revert; }
+/* base styles the site gives every demo (scoped to this demo) */
+.s-post, .s-post *, .s-post *::before, .s-post *::after { box-sizing: border-box; }
+.s-post { position: relative; height: 290px; border-bottom: 1px solid transparent; overflow: hidden auto; overflow-wrap: break-word; font: 15px/1.55 system-ui, sans-serif; color: #1f2430; color-scheme: light; }
+.s-post button { font: inherit; cursor: pointer; }
+.s-post { background: #fff; color: #1f2430; padding: 8px 16px; font: 13px/1.4 var(--body); display: grid; grid-template-columns: minmax(0,1fr); gap: 5px; align-content: start; }
+.s-post p { margin: 0; }
+.s-post > label { font-weight: 600; }
+.s-post input { width: 100%; height: 42px; border: 1px solid #868e9c; border-radius: 8px; background: #fff; color: #1f2430; padding: 0 12px; font: 16px var(--body); }
+.s-post input:focus { outline: 2px solid #1d4ed8; outline-offset: 1px; }
+.s-post .ex { display: flex; flex-wrap: wrap; gap: 4px 14px; }
+.s-post .ex button { min-height: 28px; border: 0; background: none; color: #1d4ed8; padding: 0; font: 12px var(--body); text-decoration: underline; text-underline-offset: 3px; cursor: pointer; }
+.s-post .out { display: grid; border-top: 1px solid #e3e6ec; }
+.s-post .out div { padding: 5px 0; border-bottom: 1px solid #e3e6ec; min-height: 47px; }
+.s-post .out p { color: #475063; }
+.s-post .out .r-st { color: #b42318; }
+
+</style>
+<style>
+/* ---------- Break it: the bar under the open demo, in the look of the State menu (src/js/30-break-it.js) ---------- */
+.brk{display:flex;flex-wrap:wrap;gap:6px 16px;align-items:center;padding:10px 20px;border-bottom:1px solid var(--k-line,var(--line,#d5dae2));background:var(--k-surface,var(--surface,#fff));color:var(--k-muted,var(--muted,#596273));font:400 14px/1.5 system-ui,sans-serif;font-family:var(--body,Figtree,system-ui,sans-serif)}
+.brk .state-menu{flex:1 1 420px;padding:0;border:0;background:none}
+.brk-bar,.brk-set{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+.brk-set[hidden],.brk-set [hidden],.brk-in .state-menu,.brk-two:not(.brk-in) .brk-say{display:none}
+.brk button{min-height:36px;padding:0 12px;border:1px solid var(--k-field,var(--field-line,#6f7888));border-radius:8px;background:var(--k-surface,var(--surface,#fff));color:var(--k-fg,var(--fg,#151821));font:inherit;font-weight:500;cursor:pointer}
+.brk button[aria-pressed="true"]{border-color:var(--k-fg,var(--fg,#151821));background:var(--k-fg,var(--fg,#151821));color:var(--k-surface,var(--surface,#fff))}
+.brk .brk-reset{padding:0 4px;border-color:transparent;text-decoration:underline;text-underline-offset:3px}
+.brk .brk-reset[aria-disabled="true"]{color:var(--k-muted,var(--muted,#596273));text-decoration:none;cursor:default}
+.brk button:focus-visible{outline:2px solid var(--k-accent,var(--accent,#3557e0));outline-offset:2px}
+.brk-say{flex:1 1 300px;min-width:0;margin:0;font:inherit;overflow-wrap:anywhere}
+.brk-in .brk-bar{flex:1 1 100%}
+.brk-in .brk-say{min-height:42px;color:var(--k-fg,var(--fg,#151821))}
+.brk-away{display:none!important}
+.brk-box{position:relative;border-bottom:1px solid var(--k-line,var(--line,#d5dae2))}
+.brk-frame{position:absolute;top:0;left:0;display:block;width:100%;height:290px;margin:0 auto;border:0;visibility:hidden;background:#fff;color-scheme:light}
+.brk-frame.brk-on{position:static;visibility:visible}
+.brk-frame.brk-off{pointer-events:none}
+@media (pointer:coarse){.brk button{min-height:44px}}
+@media (forced-colors:active){.brk button[aria-pressed="true"]{forced-color-adjust:none;background:Highlight;color:HighlightText}}
+/* ---------- The focus ring of a demo that scrolls can be seen: inside the frame, or around a row in it (src/js/31-scroll-keys.js) ---------- */
+[data-roll]:focus-visible{outline:2px solid var(--ring,#3557e0);outline-offset:2px}
+.stage[data-roll]:focus-visible{outline-offset:-3px}
+</style>
+</head>
+<body>
+<div class="k-page">
+<header class="k-top"><a class="k-brand" href="/">kindofui</a><nav aria-label="Site"><a href="/patterns/">All patterns</a><a href="/guides/">Guides</a><a href="https://github.com/xeyynon/kindofUI">GitHub</a></nav></header>
+<main>
+<p class="k-sec">UX laws</p>
+<h1>Postel's law</h1>
+<p class="k-lead">Accept input in the many forms that people type it. Send it on in one strict form.</p>
+<div class="k-demo" role="group" aria-label="Live demo: Postel's law">
+<!-- This code shows different versions to compare. Build "Tolerant field". "Strict field" shows the mistake: do not copy it. -->
+<div class="stage s-post">
+    <label for="pl-in">Mobile number</label>
+    <input id="pl-in" type="tel" autocomplete="off" value="+91 98765-43210">
+    <div class="ex" role="group" aria-label="Examples"><button type="button">098765 43210</button><button type="button">(98765) 43210</button><button type="button">9876 5432</button></div>
+    <div class="out" role="status"><div><b>Strict field</b><p class="r-st"></p></div><div><b>Tolerant field</b><p class="r-to"></p></div></div>
+  </div>
+
+</div>
+<dl class="k-facts">
+<div><dt>Also called</dt><dd>robustness principle.</dd></div>
+<div><dt>Good for</dt><dd>Phone, date, card and code fields.</dd></div>
+<div><dt>Watch out</dt><dd>Silent guesses when the input is not clear.</dd></div>
+<div><dt>Does it hold?</dt><dd>Holds in some cases. Chatterjee and others (2016) studied passwords. More than 9% of failed logins came from one of three simple typing mistakes that a system can correct. Limit: The study covers passwords only. Between programs, RFC 9413 warns that faulty input that nobody reports causes problems over time. <a href="https://doi.org/10.1109/SP.2016.53">doi.org/10.1109/SP.2016.53</a></dd></div>
+<div><dt>Use something else when</dt><dd><ul><li>The value is wrong, not only written in another way: <a href="/patterns/validation">Inline form validation</a></li><li>People must choose from known answers: <a href="/patterns/autocomplete">Autocomplete</a></li></ul></dd></div>
+<div><dt>Make it work for everyone</dt><dd><ul><li>Say which form the system understood, so people can check it. WCAG 2.2, Status Messages (4.1.3). The demo does this.</li></ul></dd></div>
+<div><dt>Based on</dt><dd>Jon Postel, 1980, RFC 761, section 2.10, Robustness Principle.</dd></div>
+<div><dt>Browser support</dt><dd>Works in all major browsers (Baseline Widely available). Browsers support every web feature that the site found in this code.</dd></div>
+</dl>
+<h2 class="k-h">Prompt for an AI assistant</h2>
+<div class="k-code"><div class="k-ch"><h3>Prompt</h3><button type="button" class="k-btn" data-k-copy aria-label="Copy Prompt">Copy</button></div><pre tabindex="0" role="region" aria-label="Prompt" class="k-wrap"><code>Review my UI against Postel's law.
+
+What it is: Accept input in the many forms that people type it. Send it on in one strict form.
+Also called: robustness principle
+Good for: Phone, date, card and code fields.
+Watch out: Silent guesses when the input is not clear.
+Does it hold? Holds in some cases. Chatterjee and others (2016) studied passwords. More than 9% of failed logins came from one of three simple typing mistakes that a system can correct. Limit: The study covers passwords only. Between programs, RFC 9413 warns that faulty input that nobody reports causes problems over time. Source: https://doi.org/10.1109/SP.2016.53
+Use something else when:
+- The value is wrong, not only written in another way: Inline form validation
+- People must choose from known answers: Autocomplete
+Make it work for everyone:
+- Say which form the system understood, so people can check it. WCAG 2.2, Status Messages (4.1.3). The demo does this.
+Based on: Jon Postel, 1980, RFC 761, section 2.10, Robustness Principle
+Browser support: Works in all major browsers (Baseline Widely available). Browsers support every web feature that the site found in this code.
+
+For each screen or component I share:
+1. Point to each exact place where it breaks this law. Say why it matters to the user.
+2. Suggest a concrete fix for each one, smallest change first.
+3. When I tell you, apply the fixes in code. Keep my existing styles.
+4. Tell me how to check the result, for example with a quick user test or a measurement.
+
+The kindofui code below is a small working demo of the law.
+
+Important: This code shows different versions to compare. Build &quot;Tolerant field&quot;. &quot;Strict field&quot; shows the mistake: do not copy it.</code></pre></div>
+<h2 class="k-h">Code</h2>
+<fieldset class="k-pick" id="k-pick" hidden><legend>Code for</legend><label><input type="radio" name="k-fw" value="HTML" checked><span>HTML</span></label><label><input type="radio" name="k-fw" value="React"><span>React</span></label><label><input type="radio" name="k-fw" value="Vue"><span>Vue</span></label></fieldset>
+<div data-k-fw="HTML">
+<div class="k-code"><div class="k-ch"><h3>HTML</h3><button type="button" class="k-btn" data-k-copy aria-label="Copy HTML">Copy</button></div><pre tabindex="0" role="region" aria-label="HTML"><code>&lt;!-- This code shows different versions to compare. Build &quot;Tolerant field&quot;. &quot;Strict field&quot; shows the mistake: do not copy it. --&gt;
+&lt;div class=&quot;stage s-post&quot;&gt;
+    &lt;label for=&quot;pl-in&quot;&gt;Mobile number&lt;/label&gt;
+    &lt;input id=&quot;pl-in&quot; type=&quot;tel&quot; autocomplete=&quot;off&quot; value=&quot;+91 98765-43210&quot;&gt;
+    &lt;div class=&quot;ex&quot; role=&quot;group&quot; aria-label=&quot;Examples&quot;&gt;&lt;button type=&quot;button&quot;&gt;098765 43210&lt;/button&gt;&lt;button type=&quot;button&quot;&gt;(98765) 43210&lt;/button&gt;&lt;button type=&quot;button&quot;&gt;9876 5432&lt;/button&gt;&lt;/div&gt;
+    &lt;div class=&quot;out&quot; role=&quot;status&quot;&gt;&lt;div&gt;&lt;b&gt;Strict field&lt;/b&gt;&lt;p class=&quot;r-st&quot;&gt;&lt;/p&gt;&lt;/div&gt;&lt;div&gt;&lt;b&gt;Tolerant field&lt;/b&gt;&lt;p class=&quot;r-to&quot;&gt;&lt;/p&gt;&lt;/div&gt;&lt;/div&gt;
+  &lt;/div&gt;</code></pre></div>
+<div class="k-code"><div class="k-ch"><h3>CSS</h3><button type="button" class="k-btn" data-k-copy aria-label="Copy CSS">Copy</button></div><pre tabindex="0" role="region" aria-label="CSS"><code>:root { --body: &quot;Figtree&quot;,system-ui,sans-serif; }
+/* fonts used (all on Google Fonts): Figtree */
+/* the tag styles of your page do not change this demo */
+.s-post :where(button, input, label, p, b) { all: revert; }
+/* base styles the site gives every demo (scoped to this demo) */
+.s-post, .s-post *, .s-post *::before, .s-post *::after { box-sizing: border-box; }
+.s-post { position: relative; height: 290px; border-bottom: 1px solid transparent; overflow: hidden auto; overflow-wrap: break-word; font: 15px/1.55 system-ui, sans-serif; color: #1f2430; color-scheme: light; }
+.s-post button { font: inherit; cursor: pointer; }
+.s-post { background: #fff; color: #1f2430; padding: 8px 16px; font: 13px/1.4 var(--body); display: grid; grid-template-columns: minmax(0,1fr); gap: 5px; align-content: start; }
+.s-post p { margin: 0; }
+.s-post &gt; label { font-weight: 600; }
+.s-post input { width: 100%; height: 42px; border: 1px solid #868e9c; border-radius: 8px; background: #fff; color: #1f2430; padding: 0 12px; font: 16px var(--body); }
+.s-post input:focus { outline: 2px solid #1d4ed8; outline-offset: 1px; }
+.s-post .ex { display: flex; flex-wrap: wrap; gap: 4px 14px; }
+.s-post .ex button { min-height: 28px; border: 0; background: none; color: #1d4ed8; padding: 0; font: 12px var(--body); text-decoration: underline; text-underline-offset: 3px; cursor: pointer; }
+.s-post .out { display: grid; border-top: 1px solid #e3e6ec; }
+.s-post .out div { padding: 5px 0; border-bottom: 1px solid #e3e6ec; min-height: 47px; }
+.s-post .out p { color: #475063; }
+.s-post .out .r-st { color: #b42318; }</code></pre></div>
+<div class="k-code"><div class="k-ch"><h3>JavaScript</h3><button type="button" class="k-btn" data-k-copy aria-label="Copy JavaScript">Copy</button></div><pre tabindex="0" role="region" aria-label="JavaScript"><code>document.querySelectorAll('.s-post:not([data-started])').forEach(demo =&gt; {
+  // An id can be on a page only one time. The second copy gets &quot;-copy2&quot; after each id, the third &quot;-copy3&quot;.
+  let copy = 1; while (document.querySelector(`.s-post[data-started=&quot;${copy}&quot;]`)) copy++;
+  demo.dataset.started = copy;
+  const end = copy &gt; 1 ? '-copy' + copy : '';
+  const own = id =&gt; id.endsWith(end) ? id : id + end;
+  demo.querySelectorAll('[id], [for]').forEach(el =&gt; {
+    for (const name of ['id', 'for']) if (el.hasAttribute(name)) el.setAttribute(name, el.getAttribute(name).split(' ').map(own).join(' '));
+  });
+  const $ = (s, r = demo) =&gt; r.querySelector(s.replace(/#[\w-]+/g, own)), $$ = (s, r = demo) =&gt; [...r.querySelectorAll(s.replace(/#[\w-]+/g, own))];
+
+  // Postel's law: the tolerant field cleans what people type and saves one form; it asks when the number is not clear, it does not guess
+  (() =&gt; { const s = demo; const inp = $('input', s), a = $('.r-st', s), z = $('.r-to', s);
+    const check = () =&gt; { const t = inp.value; a.textContent = /^\d{10}$/.test(t) ? 'Accepted.' : 'Error. Enter 10 digits with no spaces or signs.';
+      const odd = t.replace(/[\d\s().+-]/g, ''), d = t.replace(/\D/g, '').replace(/^(0091|91(?=\d{10}$)|0(?=\d{10}$))/, '');
+      z.textContent = !t.trim() ? 'Type a number.' : odd ? 'Please check: &quot;' + odd[0] + '&quot; is not part of a number.' : d.length !== 10 ? 'Please check: this has ' + d.length + (d.length === 1 ? ' digit' : ' digits') + ', not 10.' : 'Saved as +91 ' + d.slice(0, 5) + ' ' + d.slice(5) + '.'; };
+    inp.addEventListener('input', check); $$('.ex button', s).forEach(b =&gt; b.addEventListener('click', () =&gt; { inp.value = b.textContent; check(); })); check();
+  })();
+});</code></pre></div>
+</div>
+<div data-k-fw="React" hidden>
+<div class="k-code"><div class="k-ch"><h3>Install</h3><button type="button" class="k-btn" data-k-copy aria-label="Copy Install">Copy</button></div><pre tabindex="0" role="region" aria-label="Install" class="k-wrap"><code>npx shadcn add https://kindofui.vercel.app/r/react-postel.json</code></pre></div>
+<p>Run the command in the folder of your project. It adds two files to src/kindofui/react: postel.tsx and postel.css.</p>
+<div class="k-code"><div class="k-ch"><h3>Example</h3><button type="button" class="k-btn" data-k-copy aria-label="Copy Example">Copy</button></div><pre tabindex="0" role="region" aria-label="Example"><code>import { PhoneField } from './kindofui/react/postel';
+
+export default function App() {
+  return &lt;PhoneField label=&quot;Mobile number&quot; name=&quot;mobile&quot; defaultValue=&quot;+91 98765-43210&quot; countryCode=&quot;91&quot; digits={10} /&gt;;
+}</code></pre></div>
+<div class="k-code"><div class="k-ch"><h3>postel.tsx</h3><button type="button" class="k-btn" data-k-copy aria-label="Copy postel.tsx">Copy</button></div><pre tabindex="0" role="region" aria-label="postel.tsx"><code>// Postel's law, from kindofui: https://kindofui.vercel.app/patterns/postel
+// SPDX-License-Identifier: MIT-0
+'use client';
+import { useId, useState } from 'react';
+import type { ComponentProps, ReactNode } from 'react';
+import './postel.css';
+
+export type PhoneRules = {
+  /** The country code without the plus sign, for example &quot;91&quot;. */
+  countryCode: string;
+  /** How many digits a number has after the country code. */
+  digits: number;
+};
+
+export type PhoneResult = { number: string } | { problem: 'empty' } | { problem: 'sign'; sign: string } | { problem: 'length'; count: number };
+
+/** &quot;+91 98765-43210&quot;, &quot;098765 43210&quot; and &quot;(98765) 43210&quot; all give &quot;+919876543210&quot;. It asks when the number is not clear, and does not guess. */
+export function readPhone(text: string, { countryCode, digits }: PhoneRules): PhoneResult {
+  if (!text.trim()) return { problem: 'empty' };
+  const sign = text.replace(/[\d\s().+-]/g, '');
+  if (sign) return { problem: 'sign', sign: [...sign][0] ?? '' };
+  const all = text.replace(/\D/g, '');
+  const before = ['00' + countryCode, countryCode, '0'].find(b =&gt; all.startsWith(b) &amp;&amp; all.length === b.length + digits) ?? '';
+  const count = all.length - before.length;
+  return count === digits ? { number: `+${countryCode}${all.slice(before.length)}` } : { problem: 'length', count };
+}
+
+export type PhoneFieldProps = Omit&lt;ComponentProps&lt;'input'&gt;, 'type' | 'value' | 'defaultValue' | 'name'&gt; &amp; Partial&lt;PhoneRules&gt; &amp; {
+  label: ReactNode;
+  defaultValue?: string;
+  /** Your form gets the clean number under this name. */
+  name?: string;
+  /** The clean number, or &quot;&quot; while it is not clear. */
+  onNumberChange?: (number: string) =&gt; void;
+  /** The line under the field. */
+  say?: (result: PhoneResult, rules: PhoneRules) =&gt; ReactNode;
+};
+
+const words = (r: PhoneResult, { countryCode, digits }: PhoneRules) =&gt;
+  'number' in r ? `Saved as +${countryCode} ${r.number.slice(countryCode.length + 1).replace(/(\d{5})(?=\d)/g, '$1 ')}.`
+    : r.problem === 'empty' ? 'Type a number.'
+    : r.problem === 'sign' ? `Please check: &quot;${r.sign}&quot; is not part of a number.`
+    : `Please check: this has ${r.count} ${r.count === 1 ? 'digit' : 'digits'}, not ${digits}.`;
+
+/** People type the number as they like. The field cleans it, and complains only after they leave the field. */
+export function PhoneField({ label, defaultValue = '', name, countryCode = '91', digits = 10, onNumberChange, say = words, className = '', id, onChange, onBlur, ...rest }: PhoneFieldProps) {
+  const [text, setText] = useState(defaultValue);
+  const [left, setLeft] = useState(defaultValue !== '');
+  const own = useId(), field = id ?? own;
+  const rules = { countryCode, digits }, result = readPhone(text, rules), good = 'number' in result;
+
+  return (
+    &lt;div className={`kui-postel ${className}`.trim()}&gt;
+      &lt;label htmlFor={field}&gt;{label}&lt;/label&gt;
+      &lt;input autoComplete=&quot;tel&quot; {...rest} id={field} type=&quot;tel&quot; value={text} aria-describedby={`${own}-say`} aria-invalid={(left &amp;&amp; !good &amp;&amp; text !== '') || undefined}
+        onChange={e =&gt; { const r = readPhone(e.target.value, rules); setText(e.target.value); onChange?.(e); onNumberChange?.('number' in r ? r.number : ''); }}
+        onBlur={e =&gt; { setLeft(true); onBlur?.(e); }} /&gt;
+      {name &amp;&amp; &lt;input type=&quot;hidden&quot; name={name} value={good ? result.number : ''} /&gt;}
+      &lt;p id={`${own}-say`} role=&quot;status&quot;&gt;{(good || left) &amp;&amp; say(result, rules)}&lt;/p&gt;
+    &lt;/div&gt;
+  );
+}</code></pre></div>
+<div class="k-code"><div class="k-ch"><h3>postel.css</h3><button type="button" class="k-btn" data-k-copy aria-label="Copy postel.css">Copy</button></div><pre tabindex="0" role="region" aria-label="postel.css"><code>/* Postel's law, from kindofui: https://kindofui.vercel.app/patterns/postel
+   SPDX-License-Identifier: MIT-0 */
+.kui-postel { --body: &quot;Figtree&quot;,system-ui,sans-serif; position: relative; overflow-wrap: break-word; color-scheme: light; color: #1f2430; font: 13px/1.4 var(--body); display: grid; grid-template-columns: minmax(0,1fr); gap: 5px; align-content: start; }
+/* fonts used (all on Google Fonts): Figtree */
+.kui-postel, .kui-postel *, .kui-postel *::before, .kui-postel *::after { box-sizing: border-box; }
+.kui-postel p { margin: 0; color: #475063; min-height: 1.4em; }
+.kui-postel &gt; label { font-weight: 600; }
+.kui-postel input { width: 100%; height: 42px; border: 1px solid #868e9c; border-radius: 8px; background: #fff; color: #1f2430; padding: 0 12px; font: 16px var(--body); }
+.kui-postel input:focus { outline: 2px solid #1d4ed8; outline-offset: 1px; }</code></pre></div>
+<p>This is a React 19 component with TypeScript types. It uses only React and plain CSS. The files are yours, so you can change them.</p>
+</div>
+<div data-k-fw="Vue" hidden>
+<p>An element makes no sense for this card. The demo explains an idea and is not a part for your app. Use the prompt, or read the code in the HTML choice.</p>
+</div>
+<h2 class="k-h">More in UX laws</h2>
+<ul class="k-links">
+<li><a href="/patterns/doherty">Doherty threshold</a><span>People stay engaged when the system answers in well under a second. The usual rule of thumb is about 400 ms.</span></li>
+<li><a href="/patterns/goalgradient">Goal-gradient effect</a><span>People try harder as they come closer to a reward. A head start can make the goal feel closer.</span></li>
+<li><a href="/patterns/zeigarnik">Zeigarnik effect</a><span>The claim is that people remember unfinished tasks better than finished ones. Later studies do not support it. People often return to an open task.</span></li>
+<li><a href="/patterns/peakend">Peak-end rule</a><span>People judge an experience mostly by its strongest moment and by how it ends. Its length matters much less.</span></li>
+<li><a href="/patterns/parkinson">Parkinson's law</a><span>Work grows to fill the time that people have for it. A clear, short limit can keep a small task small.</span></li>
+</ul>
+</main>
+<footer class="k-foot"><a href="/#postel">See this pattern in the full library</a></footer>
+<div id="k-say" role="status" style="position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)"></div>
+</div>
+<script>
+document.querySelectorAll('.s-post:not([data-started])').forEach(demo => {
+  // An id can be on a page only one time. The second copy gets "-copy2" after each id, the third "-copy3".
+  let copy = 1; while (document.querySelector(`.s-post[data-started="${copy}"]`)) copy++;
+  demo.dataset.started = copy;
+  const end = copy > 1 ? '-copy' + copy : '';
+  const own = id => id.endsWith(end) ? id : id + end;
+  demo.querySelectorAll('[id], [for]').forEach(el => {
+    for (const name of ['id', 'for']) if (el.hasAttribute(name)) el.setAttribute(name, el.getAttribute(name).split(' ').map(own).join(' '));
+  });
+  const $ = (s, r = demo) => r.querySelector(s.replace(/#[\w-]+/g, own)), $$ = (s, r = demo) => [...r.querySelectorAll(s.replace(/#[\w-]+/g, own))];
+
+  // Postel's law: the tolerant field cleans what people type and saves one form; it asks when the number is not clear, it does not guess
+  (() => { const s = demo; const inp = $('input', s), a = $('.r-st', s), z = $('.r-to', s);
+    const check = () => { const t = inp.value; a.textContent = /^\d{10}$/.test(t) ? 'Accepted.' : 'Error. Enter 10 digits with no spaces or signs.';
+      const odd = t.replace(/[\d\s().+-]/g, ''), d = t.replace(/\D/g, '').replace(/^(0091|91(?=\d{10}$)|0(?=\d{10}$))/, '');
+      z.textContent = !t.trim() ? 'Type a number.' : odd ? 'Please check: "' + odd[0] + '" is not part of a number.' : d.length !== 10 ? 'Please check: this has ' + d.length + (d.length === 1 ? ' digit' : ' digits') + ', not 10.' : 'Saved as +91 ' + d.slice(0, 5) + ' ' + d.slice(5) + '.'; };
+    inp.addEventListener('input', check); $$('.ex button', s).forEach(b => b.addEventListener('click', () => { inp.value = b.textContent; check(); })); check();
+  })();
+});
+</script>
+<script>
+(() => {
+/* ---------- Break it, the button: only the open card and the pattern page have it. The first press loads the tool (src/break/break-it.js) ---------- */
+/* stands under the demo, in one bar with the State menu. code() gives the html, css and js that visitors copy. Returns a switch: true puts the bar in, false takes it out */
+function breakBar(stage, id, code) {
+  if (/^(kinetic|genz)$/.test(id)) return () => {};   /* a moving band of words and a collage: nothing to press, and their words run over the edges on purpose */
+  const root = document.createElement('div'); root.className = 'brk'; root.innerHTML = '<div class="brk-bar"><button type="button" class="brk-open" aria-expanded="false">Break it</button></div><p class="brk-say" role="status">Put this demo under stress. The result is measured here, in your browser.</p>';
+  const open = root.querySelector('button'), line = root.querySelector('p'); let tool = null, menu = null;
+  const load = () => window.kuiBreakIt ? 0 : new Promise((ok, no) => { const s = document.createElement('script'); s.src = '/patterns/break-it.js'; s.onload = ok; s.onerror = () => { s.remove(); no(); }; document.head.append(s); });
+  open.addEventListener('click', async () => { if (!tool) { try { await load(); } catch (_) { root.classList.remove('brk-two'); line.textContent = 'This tool did not load. Check the network, then press the button again.'; return; } root.classList.toggle('brk-two', !!menu); tool = tool || window.kuiBreakIt(stage, id, code, root); } tool(open.ariaExpanded !== 'true'); });
+  return on => { if (!on) { if (tool) tool(false); if (menu) stage.after(menu); root.remove(); return; }
+    menu = stage.parentNode.querySelector('.state-menu'); stage.after(root); if (!menu) return; root.prepend(menu); root.classList.add('brk-two');
+    /* "Long text" is in this bar, where it works together with the other stresses. The State menu keeps it in the code and in the prompt */
+    const o = [...menu.querySelectorAll('option')].find(x => x.textContent === 'Long text'); if (o) o.remove(); };
+}
+const st = document.querySelector('.k-demo .stage'), c = n => { const p = document.querySelector('[data-k-fw="HTML"] pre[aria-label="' + n + '"]'); return p ? p.textContent : ''; };
+breakBar(st, 'postel', () => ({ html: c('HTML'), css: c('CSS'), js: c('JavaScript') }))(true);
+/* ---------- A demo that scrolls and holds nothing to focus: its frame takes the focus, so the arrow keys scroll it in every browser ---------- */
+/* Also on the pattern pages. Only while it scrolls. Copied code does not have it. A card is measured when it comes near the screen, not when the page loads */
+function rollKeys(stages) {
+  const FOC = 'a[href],button,input,select,textarea,summary,[tabindex],[contenteditable=true]', mine = new WeakMap();
+  const rolls = e => { const h = e.scrollHeight > e.clientHeight + 1, w = e.scrollWidth > e.clientWidth + 1; if ((!h && !w) || !e.clientWidth) return false; const c = e.ownerDocument.defaultView.getComputedStyle(e); return (h && /auto|scroll/.test(c.overflowY)) || (w && /auto|scroll/.test(c.overflowX)); };
+  const holds = e => [...e.querySelectorAll(FOC)].some(x => !mine.has(x) && x.tabIndex >= 0 && !x.disabled && x.checkVisibility({ visibilityProperty: true }));
+  function check(st) {
+    /* the keys of a list box or a menu come from its own control */
+    const all = [st, ...st.querySelectorAll('*')], on = all.filter(e => rolls(e) && (mine.has(e) || !e.matches('[tabindex="0"],input,select,textarea,[role=listbox],[role=menu]')) && !e.closest('[aria-hidden=true],[inert]') && !holds(e));
+    for (const e of all) {
+      if (on.includes(e)) { const add = mine.get(e) || {}; mine.set(e, add);
+        if (!e.hasAttribute('role') && /^(DIV|SPAN|PRE|FIGURE)$/.test(e.tagName)) add.role = 'group';
+        if (!e.hasAttribute('aria-label') && !e.hasAttribute('aria-labelledby')) add['aria-label'] = e === st ? 'Demo, scrolls' : 'Part of the demo, scrolls';
+        Object.assign(add, { tabindex: '0', 'data-roll': '' }); for (const k in add) if (e.getAttribute(k) !== add[k]) e.setAttribute(k, add[k]);
+      } else if (mine.has(e) && e !== e.ownerDocument.activeElement) { for (const k in mine.get(e)) e.removeAttribute(k); mine.delete(e); }
+    }
+  }
+  const wait = new Set(), soon = st => { if (!st || wait.has(st)) return; wait.add(st); setTimeout(() => { wait.delete(st); check(st); }, 300); };
+  const size = new ResizeObserver(es => es.forEach(x => soon(x.target)));
+  const words = new MutationObserver(ms => ms.forEach(m => soon((m.target.closest ? m.target : m.target.parentElement).closest('.stage'))));
+  const near = new IntersectionObserver(es => es.forEach(x => { if (!x.isIntersecting) return; near.unobserve(x.target); check(x.target); size.observe(x.target); words.observe(x.target, { childList: true, subtree: true, attributes: true, attributeFilter: ['hidden', 'data-state'] }); }), { rootMargin: '200px 0px' });
+  stages.forEach(st => near.observe(st));
+  return check;
+}
+window.kuiRolls = rollKeys([st]);
+})();
+</script>
+<script>
+(() => {
+  const say = document.getElementById('k-say');
+  document.querySelectorAll('[data-k-copy]').forEach(b => b.addEventListener('click', async () => {
+    const pre = b.closest('.k-code,.k-add').querySelector('pre'); let ok = true;
+    try { await navigator.clipboard.writeText(pre.textContent); } catch (_) { ok = false; const r = document.createRange(); r.selectNodeContents(pre); const s = getSelection(); s.removeAllRanges(); s.addRange(r); }
+    b.textContent = ok ? 'Copied' : 'Press Ctrl+C'; say.textContent = ok ? 'Copied' : 'The text is selected. Press Ctrl+C to copy it.';
+    setTimeout(() => { b.textContent = 'Copy'; say.textContent = ''; }, 2000);
+  }));
+})();
+(() => {
+  const pick = document.getElementById('k-pick'), show = v => document.querySelectorAll('[data-k-fw]').forEach(e => { e.hidden = e.dataset.kFw !== v; });
+  pick.hidden = false; let v = null; try { v = localStorage.getItem('kui-code'); } catch (_) {}
+  const old = [...pick.querySelectorAll('input')].find(i => i.value === v); if (old) old.checked = true;
+  show(pick.querySelector('input:checked').value);
+  pick.addEventListener('change', e => { show(e.target.value); try { localStorage.setItem('kui-code', e.target.value); } catch (_) {} });
+})();
+</script>
+</body>
+</html>

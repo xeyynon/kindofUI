@@ -1,0 +1,19 @@
+{
+ "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+ "name": "miller",
+ "type": "registry:item",
+ "title": "Miller's law (chunking)",
+ "description": "Short-term memory holds only a handful of items. Miller said about 7, and later work says about 4. Break long numbers and lists into small groups.",
+ "categories": [
+  "laws"
+ ],
+ "files": [
+  {
+   "path": "parts/miller.js",
+   "type": "registry:file",
+   "target": "~/src/kindofui/miller.js",
+   "content": "// Miller's law (chunking), from kindofui: https://kindofui.vercel.app/patterns/miller\n// SPDX-License-Identifier: MIT-0\n// Use it as <kui-miller></kui-miller>. To change the text or the look, edit \"html\" and \"css\" below, then reload the page.\n{\nconst html = `\n<!-- This code shows different versions to compare. Build \"Chunked\". \"One long string\" shows the mistake: do not copy it. -->\n<div class=\"stage s-miller\"><div class=\"vs2\">\n    <div><span class=\"lb2 b\">One long string</span><code>9876543210</code><code>4821000012345678</code><code>ABCD0001234</code><small>Hard to read back or check</small></div>\n    <div><span class=\"lb2 g\">Chunked</span><code>98765 43210</code><code>4821 0000 1234 5678</code><code>ABCD 0001 234</code><small>Small groups are easy to hold in memory</small></div>\n  </div></div>\n`;\n\nconst css = `\n:host { display: block; }\n:host([hidden]) { display: none; }\n:host { --mono: \"JetBrains Mono\",ui-monospace,monospace; }\n/* fonts used (all on Google Fonts): JetBrains Mono */\n/* the tag styles of your page do not change this demo */\n.s-miller :where(code, small) { all: revert; }\n/* base styles the site gives every demo (scoped to this demo) */\n.s-miller, .s-miller *, .s-miller *::before, .s-miller *::after { box-sizing: border-box; }\n.s-miller { position: relative; height: 290px; border-bottom: 1px solid transparent; overflow: hidden auto; overflow-wrap: break-word; font: 15px/1.55 system-ui, sans-serif; color: #1f2430; color-scheme: light; }\n.s-miller button { font: inherit; cursor: pointer; }\n.vs2 { display: grid; grid-template-columns: 1fr 1fr; min-height: 100%; font-size: 11px; color: #1f2430; }\n.vs2 > div { padding: 10px 12px; display: grid; gap: 8px; align-content: start; position: relative; min-width: 0; }\n.vs2 > div:first-child { background: #fff; border-right: 1px solid #e5e7eb; }\n.vs2 > div:last-child { background: #fafafa; }\n.vs2 .lb2 { font: 700 10px var(--mono); letter-spacing: .06em; text-transform: uppercase; }\n.vs2 .lb2.b { color: #b42318; }\n.vs2 .lb2.g { color: #067647; }\n.s-miller .vs2 > div { align-content: center; }\n.s-miller code { font: 600 14px var(--mono); background: #fff; border: 1px solid #eee; border-radius: 6px; padding: 8px; overflow-wrap: anywhere; }\n.s-miller small { color: #666; font-size: 10px; }\n`;\n\nclass KuiMiller extends (globalThis.HTMLElement || class {}) {\n  #life = null;\n  connectedCallback() {\n    if (this.#life) return;   // it was only moved\n    const root = this.shadowRoot || this.attachShadow({ mode: 'open' }), { signal } = this.#life = new AbortController();\n    root.innerHTML = '<style>' + css + '</style>' + html;\n  }\n  disconnectedCallback() {\n    queueMicrotask(() => { if (!this.isConnected && this.#life) { this.#life.abort(); this.#life = null; } });\n  }\n}\nif (globalThis.customElements && !customElements.get('kui-miller')) customElements.define('kui-miller', KuiMiller);\n}\n"
+  }
+ ],
+ "docs": "Import src/kindofui/miller.js, then use <kui-miller>. Help: https://kindofui.vercel.app/patterns/miller"
+}

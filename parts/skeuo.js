@@ -1,0 +1,69 @@
+// Skeuomorphism, from kindofui: https://kindofui.vercel.app/patterns/skeuo
+// SPDX-License-Identifier: MIT-0
+// Use it as <kui-skeuo></kui-skeuo>. To change the text or the look, edit "html" and "css" below, then reload the page.
+{
+const html = `
+<div class="stage s-skeu">
+    <div class="pad"><div class="lea">Notes</div><div class="paper">Groceries<br>Milk, eggs<br>Call Priya at 6</div></div>
+    <label>Wi‑Fi<button class="sw" aria-pressed="true" aria-label="Wi-Fi" data-toggle></button></label>
+  </div>
+`;
+
+const css = `
+:host { display: block; }
+:host([hidden]) { display: none; }
+:host { --accent: #3557e0; }
+/* fonts used (all on Google Fonts): Caveat */
+/* the tag styles of your page do not change this demo */
+.s-skeu :where(button, label) { all: revert; }
+/* base styles the site gives every demo (scoped to this demo) */
+.s-skeu, .s-skeu *, .s-skeu *::before, .s-skeu *::after { box-sizing: border-box; }
+.s-skeu { position: relative; height: 290px; border-bottom: 1px solid transparent; overflow: hidden auto; overflow-wrap: break-word; font: 15px/1.55 system-ui, sans-serif; color: #1f2430; color-scheme: light; }
+.s-skeu button { font: inherit; cursor: pointer; }
+.stage.s-skeu,.stage.s-fs,.stage.s-swipe,.stage.s-voice,.stage.s-cb { --ring: var(--accent); }
+.s-skeu { background: repeating-linear-gradient(90deg,#8a5a34 0 14px,#7d5030 14px 28px,#94633b 28px 40px); display: flex; align-items: safe center; justify-content: center; gap: 22px; padding: 14px; }
+.s-skeu .pad { width: 190px; border-radius: 8px; overflow: hidden; box-shadow: 0 12px 24px rgba(0,0,0,.45); }
+.s-skeu .lea { background: linear-gradient(#6b3a1f,#4e2913); height: 38px; position: relative; color: #f0d9b5; font: 600 13px Georgia,serif; display: grid; place-items: center; text-shadow: 0 -1px 0 #2a1408; }
+.s-skeu .lea::after { content: ""; position: absolute; inset: 5px; border: 1.5px dashed #c99a62; border-radius: 4px; }
+.s-skeu .paper { background: #fff7c2; background-image: repeating-linear-gradient(#fff7c2 0 21px,#b9cde4 21px 22px); padding: 6px 12px 10px 26px; font: 500 18px/22px "Caveat",cursive; color: #2c3e67; border-left: 2px solid #e8a6a6; min-height: 150px; }
+.s-skeu .sw { width: 72px; height: 34px; border-radius: 17px; background: linear-gradient(#5a5f66,#9aa0a8); box-shadow: inset 0 2px 5px rgba(0,0,0,.6),0 1px 0 rgba(255,255,255,.3); position: relative; border: 0; padding: 0; }
+.s-skeu .sw::after { content: ""; position: absolute; top: 2px; left: 2px; width: 30px; height: 30px; border-radius: 50%; background: radial-gradient(circle at 35% 30%,#fff,#c9ccd1 55%,#8e939b); box-shadow: 0 2px 4px rgba(0,0,0,.5); transition: left .2s; }
+.s-skeu .sw[aria-pressed="true"] { background: linear-gradient(#2f7d32,#5cbf60); }
+.s-skeu .sw[aria-pressed="true"]::after { left: 40px; }
+.s-skeu label { color: #f3e2c7; font: 600 11px Georgia,serif; display: grid; gap: 6px; justify-items: center; text-shadow: 0 1px 1px #000; }
+`;
+
+// The script of the pattern, the same as on its page. Here, "document" is only this copy.
+function start(document) {
+document.querySelectorAll('.s-skeu:not([data-started])').forEach(demo => {
+  demo.dataset.started = '';
+  const $ = (s, r = demo) => r.querySelector(s), $$ = (s, r = demo) => [...r.querySelectorAll(s)];
+
+  // generic toggles
+  $$('[data-toggle]').forEach(b=>b.addEventListener('click',()=>b.setAttribute('aria-pressed',b.getAttribute('aria-pressed')!=='true')));
+});
+}
+
+// What the script gets. All of it stops when "signal" stops.
+function own(root, signal) {
+  return [
+    {
+      querySelectorAll: s => root.querySelectorAll(s)
+    }
+  ];
+}
+
+class KuiSkeuo extends (globalThis.HTMLElement || class {}) {
+  #life = null;
+  connectedCallback() {
+    if (this.#life) return;   // it was only moved
+    const root = this.shadowRoot || this.attachShadow({ mode: 'open' }), { signal } = this.#life = new AbortController();
+    root.innerHTML = '<style>' + css + '</style>' + html;
+    start(...own(root, signal));
+  }
+  disconnectedCallback() {
+    queueMicrotask(() => { if (!this.isConnected && this.#life) { this.#life.abort(); this.#life = null; } });
+  }
+}
+if (globalThis.customElements && !customElements.get('kui-skeuo')) customElements.define('kui-skeuo', KuiSkeuo);
+}

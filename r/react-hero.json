@@ -1,0 +1,25 @@
+{
+ "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+ "name": "react-hero",
+ "type": "registry:item",
+ "title": "Hero + sections for React",
+ "description": "The classic landing page: navigation, a big headline with one call to action, then feature blocks as you scroll.",
+ "categories": [
+  "layouts"
+ ],
+ "files": [
+  {
+   "path": "react/hero.tsx",
+   "type": "registry:file",
+   "target": "~/src/kindofui/react/hero.tsx",
+   "content": "// Hero + sections, from kindofui: https://kindofui.vercel.app/patterns/hero\n// SPDX-License-Identifier: MIT-0\n'use client';\nimport type { ComponentProps, ReactNode } from 'react';\nimport './hero.css';\n\nexport type HeroProps = Omit<ComponentProps<'div'>, 'title'> & {\n  brand: ReactNode;\n  links?: readonly { label: string; href: string }[];\n  navLabel?: string;\n  title: ReactNode;\n  /** h2 when the page has another main heading. */\n  titleAs?: 'h1' | 'h2';\n  text?: ReactNode;\n  /** One button or link: the main thing to do. */\n  action?: ReactNode;\n};\n\n/** The top of a page: name, links, one promise, one action. The children are a row of <Feature>. */\nexport function Hero({ brand, links = [], navLabel = 'Main', title, titleAs: Title = 'h1', text, action, className = '', children, ...rest }: HeroProps) {\n  return (\n    <div {...rest} className={`kui-hero ${className}`.trim()}>\n      <div className=\"nav\">\n        <b>{brand}</b>\n        {links.length > 0 && <nav aria-label={navLabel}><span>{links.map(l => <a key={l.href} href={l.href}>{l.label}</a>)}</span></nav>}\n      </div>\n      <div className=\"h\">\n        <Title className=\"ti\"><b>{title}</b></Title>\n        {text && <p>{text}</p>}\n        {action}\n      </div>\n      {children && <div className=\"feat\">{children}</div>}\n    </div>\n  );\n}\n\nexport type FeatureProps = Omit<ComponentProps<'div'>, 'title'> & { title: ReactNode };\n\nexport function Feature({ title, className = '', children, ...rest }: FeatureProps) {\n  return <div {...rest} className={`bx ${className}`.trim()}><b>{title}</b>{children}</div>;\n}\n"
+  },
+  {
+   "path": "react/hero.css",
+   "type": "registry:file",
+   "target": "~/src/kindofui/react/hero.css",
+   "content": "/* Hero + sections, from kindofui: https://kindofui.vercel.app/patterns/hero\n   SPDX-License-Identifier: MIT-0 */\n.kui-hero { --display: \"Bricolage Grotesque\",system-ui,sans-serif; position: relative; overflow-wrap: break-word; font: 15px/1.55 system-ui, sans-serif; color-scheme: light; padding: 10px; display: grid; gap: 8px; grid-template-rows: auto 1fr auto; background: #f3f4f7; color: #2b3040; min-height: 290px; }\n/* fonts used (all on Google Fonts): Bricolage Grotesque */\n.kui-hero, .kui-hero *, .kui-hero *::before, .kui-hero *::after { box-sizing: border-box; }\n.kui-hero button { font: inherit; cursor: pointer; }\n.kui-hero .bx { background: #fff; border: 1px solid #dfe3ea; border-radius: 6px; }\n.kui-hero .nav { display: flex; justify-content: space-between; align-items: center; font-size: 11px; }\n.kui-hero .nav span { display: flex; gap: 10px; color: #666; }\n.kui-hero .h { display: grid; justify-items: center; text-align: center; gap: 8px; align-content: center; background: linear-gradient(#fff,#eef2ff); border-radius: 10px; padding: 10px; }\n.kui-hero .h b { font: 800 22px/1.05 var(--display); max-width: 22ch; }\n.kui-hero .h button { border: 0; background: #3557e0; color: #fff; border-radius: 6px; padding: 6px 14px; font-size: 12px; font-weight: 600; }\n.kui-hero .feat { display: grid; grid-template-columns: repeat(3,1fr); gap: 8px; }\n.kui-hero .feat div { padding: 8px; display: grid; gap: 5px; font-size: 10px; align-content: start; }\n.kui-hero .nav b { font-family: var(--display); }\n.kui-hero .nav a { color: inherit; text-decoration: none; }\n.kui-hero .nav a:hover { text-decoration: underline; }\n.kui-hero .ti { display: grid; justify-items: center; margin: 0; font: inherit; }\n.kui-hero .h p { margin: 0; font-size: 11px; color: #666; }\n"
+  }
+ ],
+ "docs": "React 19 and TypeScript. Import from ./kindofui/react/hero. Help: https://kindofui.vercel.app/patterns/hero"
+}

@@ -1,0 +1,25 @@
+{
+ "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+ "name": "react-masonry",
+ "type": "registry:item",
+ "title": "Masonry grid for React",
+ "description": "Columns of items with different heights that stack tightly with no gaps, like a brick wall.",
+ "categories": [
+  "layouts"
+ ],
+ "files": [
+  {
+   "path": "react/masonry.tsx",
+   "type": "registry:file",
+   "target": "~/src/kindofui/react/masonry.tsx",
+   "content": "// Masonry grid, from kindofui: https://kindofui.vercel.app/patterns/masonry\n// SPDX-License-Identifier: MIT-0\n'use client';\nimport type { ComponentProps, CSSProperties } from 'react';\nimport './masonry.css';\n\nexport type MasonryProps = ComponentProps<'div'> & {\n  /** The most columns that stand next to each other. */\n  columns?: number;\n  /** A column does not get narrower than this, in pixels. Then there are fewer columns. */\n  minWidth?: number;\n  /** The space between the parts, in pixels. */\n  gap?: number;\n};\n\n/** Parts with different heights fill the columns without holes. The order goes down each column first, also for the Tab key. */\nexport function Masonry({ columns = 4, minWidth = 56, gap = 8, className = '', style, ...rest }: MasonryProps) {\n  return (\n    <div {...rest} className={`kui-masonry w ${className}`.trim()}\n      style={{ columns: `${columns} ${minWidth}px`, columnGap: gap, '--gap': `${gap}px`, ...style } as CSSProperties} />\n  );\n}\n"
+  },
+  {
+   "path": "react/masonry.css",
+   "type": "registry:file",
+   "target": "~/src/kindofui/react/masonry.css",
+   "content": "/* Masonry grid, from kindofui: https://kindofui.vercel.app/patterns/masonry\n   SPDX-License-Identifier: MIT-0 */\n.kui-masonry, .kui-masonry *, .kui-masonry *::before, .kui-masonry *::after { box-sizing: border-box; }\n.kui-masonry { position: relative; overflow-wrap: break-word; font: 15px/1.55 system-ui, sans-serif; color: #1f2430; color-scheme: light; }\n.kui-masonry.w { columns: 4 56px; column-gap: 8px; }\n.kui-masonry.w > * { break-inside: avoid; margin-bottom: var(--gap, 8px); border-radius: 8px; }\n"
+  }
+ ],
+ "docs": "React 19 and TypeScript. Import from ./kindofui/react/masonry. Help: https://kindofui.vercel.app/patterns/masonry"
+}

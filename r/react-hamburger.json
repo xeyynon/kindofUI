@@ -1,0 +1,25 @@
+{
+ "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+ "name": "react-hamburger",
+ "type": "registry:item",
+ "title": "Hamburger menu for React",
+ "description": "Three lines that open a hidden menu. This saves space on small screens. The demo hides all its links to show the menu. In your own app, keep the main sections in view and put only secondary links here. Tab reaches each link, and Escape closes the menu.",
+ "categories": [
+  "navigation"
+ ],
+ "files": [
+  {
+   "path": "react/hamburger.tsx",
+   "type": "registry:file",
+   "target": "~/src/kindofui/react/hamburger.tsx",
+   "content": "// Hamburger menu, from kindofui: https://kindofui.vercel.app/patterns/hamburger\n// SPDX-License-Identifier: MIT-0\n'use client';\nimport { useId, useRef, useState } from 'react';\nimport type { ComponentProps, MouseEvent, ReactNode } from 'react';\nimport './hamburger.css';\n\nexport type HamburgerMenuProps = ComponentProps<'div'> & {\n  brand: ReactNode;\n  links: readonly { label: ReactNode; href: string }[];\n  /** The address of the page that is open. */\n  current?: string;\n  /** Runs before a link opens. With a router: call e.preventDefault() and go to the address yourself. */\n  onLink?: (href: string, e: MouseEvent<HTMLAnchorElement>) => void;\n  /** The page under the bar. The menu covers it. */\n  children?: ReactNode;\n};\n\nexport function HamburgerMenu({ brand, links, current, onLink, children, className = '', ...rest }: HamburgerMenuProps) {\n  const id = useId();\n  const [open, setOpen] = useState(false);\n  const button = useRef<HTMLButtonElement>(null);\n  const close = () => { setOpen(false); button.current?.focus(); };\n\n  return (\n    <div {...rest} className={`kui-hamburger ${open ? 'open' : ''} ${className}`.trim()}\n      onKeyDown={e => { if (e.key === 'Escape' && open) { e.preventDefault(); e.stopPropagation(); close(); } }}>\n      <div className=\"top\">\n        <button ref={button} type=\"button\" className=\"hb\" aria-label=\"Menu\" aria-expanded={open} aria-controls={id} onClick={() => setOpen(!open)}><i /><i /><i /></button>\n        <b>{brand}</b>\n        <span className=\"end\" />\n      </div>\n      {children}\n      <nav className=\"drawer\" id={id} aria-label=\"Site\">\n        {links.map(l => <a key={l.href} href={l.href} aria-current={l.href === current ? 'page' : undefined} onClick={e => { onLink?.(l.href, e); close(); }}>{l.label}</a>)}\n      </nav>\n    </div>\n  );\n}\n"
+  },
+  {
+   "path": "react/hamburger.css",
+   "type": "registry:file",
+   "target": "~/src/kindofui/react/hamburger.css",
+   "content": "/* Hamburger menu, from kindofui: https://kindofui.vercel.app/patterns/hamburger\n   SPDX-License-Identifier: MIT-0 */\n.kui-hamburger, .kui-hamburger *, .kui-hamburger *::before, .kui-hamburger *::after { box-sizing: border-box; }\n.kui-hamburger { overflow-wrap: break-word; font: 15px/1.55 system-ui, sans-serif; color-scheme: light; position: relative; overflow: hidden; color: #1b1d22; min-height: 230px; border: 1px solid #e5e7eb; background: #fff; font-size: 14px; }\n.kui-hamburger button { font: inherit; cursor: pointer; }\n.kui-hamburger .top { display: flex; align-items: center; justify-content: space-between; padding: 10px; border-bottom: 1px solid #eee; }\n.kui-hamburger .hb { width: 28px; height: 28px; border: 0; background: none; display: grid; gap: 4px; align-content: center; padding: 4px; }\n.kui-hamburger .hb i { display: block; height: 2px; background: #1b1d22; border-radius: 2px; transition: .25s; }\n.kui-hamburger.open .hb i:nth-child(1) { transform: translateY(6px) rotate(45deg); }\n.kui-hamburger.open .hb i:nth-child(2) { opacity: 0; }\n.kui-hamburger.open .hb i:nth-child(3) { transform: translateY(-6px) rotate(-45deg); }\n.kui-hamburger .drawer { position: absolute; top: 49px; left: 0; bottom: 0; overflow-y: auto; width: 78%; background: #1b1d22; color: #fff; padding: 14px; display: grid; align-content: start; gap: 12px; font-size: 13px; transform: translateX(-100%); visibility: hidden; transition: transform .3s,visibility .3s; }\n.kui-hamburger.open .drawer { transform: none; visibility: visible; }\n.kui-hamburger .drawer a { color: inherit; text-decoration: none; }\n.kui-hamburger .drawer { --ring: #fff; }\n.kui-hamburger .drawer a[aria-current] { font-weight: 700; }\n.kui-hamburger .drawer a:hover { text-decoration: underline; }\n.kui-hamburger .end { width: 28px; }\n"
+  }
+ ],
+ "docs": "React 19 and TypeScript. Import from ./kindofui/react/hamburger. Help: https://kindofui.vercel.app/patterns/hamburger"
+}

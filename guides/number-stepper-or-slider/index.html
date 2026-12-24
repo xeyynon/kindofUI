@@ -1,0 +1,370 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script>try{var kt=localStorage.getItem("kui-theme");if(kt==="light"||kt==="dark")document.documentElement.setAttribute("data-theme",kt)}catch(e){}</script>
+<script>window.va=window.va||function(){(window.vaq=window.vaq||[]).push(arguments)};</script>
+<script defer src="/_vercel/insights/script.js"></script>
+<script>addEventListener("load",function(){try{navigator.serviceWorker.register("/sw.js").catch(function(){})}catch(e){}})</script>
+<title>Number stepper or slider? When to use each, with live demos | kindofui</title>
+<meta name="description" content="Use a number stepper when the exact number matters, and a slider when &quot;about there&quot; is good enough.">
+<link rel="canonical" href="https://kindofui.vercel.app/guides/number-stepper-or-slider">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="kindofui">
+<meta property="og:title" content="Number stepper or slider? When to use each, with live demos | kindofui">
+<meta property="og:description" content="Use a number stepper when the exact number matters, and a slider when &quot;about there&quot; is good enough.">
+<meta property="og:url" content="https://kindofui.vercel.app/guides/number-stepper-or-slider">
+<meta property="og:image" content="https://kindofui.vercel.app/docs/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" type="image/png" href="/patterns/icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&amp;family=Figtree:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@400;600&amp;display=swap">
+<style>
+:root{--k-bg:#eceff3;--k-surface:#fff;--k-fg:#151821;--k-muted:#596273;--k-line:#d5dae2;--k-field:#6f7888;--k-accent:#3557e0}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--k-bg:#0e1015;--k-surface:#171a21;--k-fg:#e7e9ee;--k-muted:#9aa3b2;--k-line:#2a2f3a;--k-field:#68717f;--k-accent:#8aa2ff;color-scheme:dark}}
+:root[data-theme="dark"]{--k-bg:#0e1015;--k-surface:#171a21;--k-fg:#e7e9ee;--k-muted:#9aa3b2;--k-line:#2a2f3a;--k-field:#68717f;--k-accent:#8aa2ff;color-scheme:dark}
+body{margin:0;background:var(--k-bg);color:var(--k-fg);font:400 16px/1.6 Figtree,system-ui,sans-serif}
+.k-page{max-width:760px;margin:0 auto;padding:0 max(16px,env(safe-area-inset-right,0px)) 64px max(16px,env(safe-area-inset-left,0px))}
+.k-page.k-wide{max-width:1240px}
+.k-top{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:4px 20px;min-height:68px;border-bottom:1px solid var(--k-line);margin-bottom:32px}
+.k-brand{font:700 25px/1.2 "Bricolage Grotesque",system-ui,sans-serif;color:var(--k-fg);text-decoration:none}
+.k-top nav{display:flex;gap:20px}
+.k-top a,.k-links a{display:inline-flex;align-items:center;min-height:44px}
+.k-page a{color:var(--k-fg);text-underline-offset:3px}
+.k-top nav a{font-size:14px;font-weight:500;text-decoration:none}
+.k-page a:hover{text-decoration:underline}
+.k-page a:focus-visible,.k-btn:focus-visible,.k-code pre:focus-visible,.k-add pre:focus-visible{outline:2px solid var(--k-accent);outline-offset:2px}
+.k-sec{margin:0 0 4px;font-size:14px;color:var(--k-muted)}
+.k-page h1{margin:0 0 12px;font:700 39px/1.12 "Bricolage Grotesque",system-ui,sans-serif;letter-spacing:-.02em;overflow-wrap:anywhere}
+.k-page h2.k-h{margin:40px 0 12px;font:700 25px/1.15 "Bricolage Grotesque",system-ui,sans-serif;letter-spacing:-.01em}
+.k-lead{margin:0 0 24px;font-size:20px;line-height:1.5}
+.k-demo{border:1px solid var(--k-line);border-radius:14px;overflow:hidden;background:var(--k-surface)}
+.k-facts{margin:24px 0 0}
+.k-facts div{padding:12px 0;border-bottom:1px solid var(--k-line)}
+.k-facts dt{font-weight:600}
+.k-facts dd{margin:0;color:var(--k-muted);overflow-wrap:anywhere}
+.k-facts ul{margin:0;padding:0 0 0 20px}
+.k-facts li{margin:2px 0}
+.k-sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.k-code,.k-add{margin:0 0 20px}
+.k-ch{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:8px}
+.k-ch h3{margin:0;font:600 16px/1.4 Figtree,system-ui,sans-serif}
+.k-code pre,.k-add pre{margin:0;max-height:360px;overflow:auto;padding:14px;border:1px solid var(--k-line);border-radius:10px;background:var(--k-surface);color:var(--k-fg);font:13px/1.55 "JetBrains Mono",ui-monospace,monospace;tab-size:2}
+.k-code pre.k-wrap{white-space:pre-wrap;overflow-wrap:anywhere}
+.k-more summary{display:list-item;padding:10px 0;font-weight:600;cursor:pointer}
+.k-more p{margin:0 0 12px;color:var(--k-muted)}
+.k-btn{min-height:36px;padding:0 12px;border:1px solid var(--k-line);border-radius:10px;background:var(--k-surface);color:var(--k-fg);font:500 14px/1.2 Figtree,system-ui,sans-serif;cursor:pointer}
+.k-btn:hover{border-color:var(--k-field)}
+.k-pick{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin:0 0 20px;padding:0;border:0;min-width:0}
+.k-pick[hidden],[data-k-fw][hidden]{display:none}
+.k-pick legend{float:left;margin-right:4px;padding:0;color:var(--k-muted)}
+.k-pick label{position:relative}
+.k-pick input{position:absolute;opacity:0;width:1px;height:1px}
+.k-pick span{display:inline-flex;align-items:center;min-height:36px;padding:0 14px;border:1px solid var(--k-line);border-radius:10px;background:var(--k-surface);font:500 14px/1.2 Figtree,system-ui,sans-serif;cursor:pointer}
+.k-pick input:checked+span{background:var(--k-fg);border-color:var(--k-fg);color:var(--k-bg)}
+.k-pick input:focus-visible+span{outline:2px solid var(--k-accent);outline-offset:2px}
+[data-k-fw]>p{margin:0 0 20px}
+[data-k-fw]>p code{font:14px/1.5 "JetBrains Mono",ui-monospace,monospace;overflow-wrap:anywhere}
+.k-shot{margin:6px 0 4px}
+.k-shot>a{display:block;width:fit-content;max-width:100%}
+.k-shot>a[hidden]{display:none}
+.k-shot img{display:block;max-width:100%;height:auto;border:1px solid var(--k-line);border-radius:8px;box-sizing:border-box}
+.k-shot figcaption{margin-top:10px}
+.k-shot figcaption p{margin:0 0 4px}
+.k-shot .k-small{font-size:14px}
+.k-shot b{font-weight:600;color:var(--k-fg)}
+.k-links{list-style:none;margin:0;padding:0}
+.k-links li{border-bottom:1px solid var(--k-line);padding:4px 0 10px}
+.k-links span{display:block;font-size:14px;color:var(--k-muted)}
+.k-wide .k-links{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,340px),1fr));gap:0 32px}
+.k-keys dl{margin:0}
+.k-keys dl>div{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2fr);gap:0 20px;padding:8px 0;border-bottom:1px solid var(--k-line)}
+.k-keys dd{margin:0;color:var(--k-muted)}
+.k-keys h3{margin:20px 0 4px;font:600 16px/1.4 Figtree,system-ui,sans-serif}
+.k-keys kbd{display:inline-block;padding:0 7px;border:1px solid var(--k-line);border-radius:6px;background:var(--k-surface);font:500 14px/1.6 Figtree,system-ui,sans-serif;white-space:nowrap}
+.k-keys p{margin:12px 0 0;font-size:14px;color:var(--k-muted)}
+.k-foot{margin-top:48px;font-size:14px;color:var(--k-muted)}
+@media (max-width:640px){.k-page h1{font-size:31px}.k-lead{font-size:16px}}
+@media (max-width:430px){.k-keys dl>div{grid-template-columns:minmax(0,1fr)}}
+@media (pointer:coarse){.k-btn,.k-pick span{min-height:44px}}
+@media (forced-colors:active){.k-pick input:checked+span{forced-color-adjust:none;background:Highlight;color:HighlightText}}
+@media (prefers-reduced-motion:reduce){.k-demo *,.k-demo *::before,.k-demo *::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}}
+</style>
+<style>
+.k-two{display:grid;grid-template-columns:minmax(0,1fr);gap:0 32px}
+.k-two:first-of-type h2.k-h{margin-top:24px}
+.k-to{margin:0}
+.k-to a{display:inline-flex;align-items:center;min-height:44px;font-size:14px}
+.k-page ul.k-when{margin:0;padding:0 0 0 20px}
+.k-when li{margin:4px 0}
+.k-only,.k-cost{margin:0;font-size:14px;color:var(--k-muted)}
+.k-cost{margin-top:12px;font-size:inherit;color:inherit}
+.k-vs{width:100%;border-collapse:collapse;table-layout:fixed;text-align:left}
+.k-vs th,.k-vs td{padding:12px 16px 12px 0;border-bottom:1px solid var(--k-line);vertical-align:top;font-weight:400;overflow-wrap:break-word}
+.k-vs thead th,.k-vs tbody th{font-weight:600}
+.k-vs th:first-child{width:28%}
+.k-src p{margin:0 0 12px;color:var(--k-muted);overflow-wrap:anywhere}
+@media (min-width:900px){.k-two{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:640px){.k-vs{font-size:14px}.k-vs th,.k-vs td{padding-right:10px;hyphens:auto}.k-vs th:first-child{width:27%}}
+</style>
+</head>
+<body>
+<div class="k-page k-wide">
+<header class="k-top"><a class="k-brand" href="/">kindofui</a><nav aria-label="Site"><a href="/patterns/">All patterns</a><a href="/guides/">Guides</a><a href="https://github.com/xeyynon/kindofUI">GitHub</a></nav></header>
+<main>
+<p class="k-sec"><a href="/guides/">Guides</a>, buttons and fields</p>
+<h1>Number stepper or slider?</h1>
+<p class="k-lead">Use a number stepper when the exact number matters, and a slider when &quot;about there&quot; is good enough.</p>
+<div class="k-two">
+<section aria-labelledby="k-a">
+<h2 class="k-h" id="k-a">Number stepper</h2>
+<div class="k-demo" role="group" aria-label="Live demo: Number stepper"><kui-numstep></kui-numstep></div>
+<p class="k-to"><a href="/patterns/numstep">Code and full advice: Number stepper</a></p>
+</section>
+<section aria-labelledby="k-b">
+<h2 class="k-h" id="k-b">Slider</h2>
+<div class="k-demo" role="group" aria-label="Live demo: Range slider"><kui-rangeslider></kui-rangeslider></div>
+<p class="k-to"><a href="/patterns/rangeslider">Code and full advice: Range slider</a></p>
+</section>
+</div>
+<noscript><p>The two demos need JavaScript.</p></noscript>
+<h2 class="k-h" id="k-diff">The differences that decide</h2>
+<table class="k-vs" aria-labelledby="k-diff">
+<thead><tr><th scope="col">Question</th><th scope="col">Number stepper</th><th scope="col">Slider</th></tr></thead>
+<tbody>
+<tr><th scope="row">The number that people get</th><td>Exact</td><td>Rough</td></tr>
+<tr><th scope="row">Good range</th><td>Small</td><td>Wide, such as 0 to 10,000</td></tr>
+<tr><th scope="row">One move</th><td>Changes the value by one</td><td>Can cross the whole range</td></tr>
+<tr><th scope="row">Movement needed</th><td>A tap</td><td>A drag, or many presses of an arrow key</td></tr>
+</tbody>
+</table>
+<div class="k-two">
+<section aria-labelledby="k-u0">
+<h2 class="k-h" id="k-u0">Use a number stepper when</h2>
+<ul class="k-when">
+<li>One more or one less costs money.</li>
+<li>The range is small.</li>
+<li>People use the page with shaky hands or on a moving bus.</li>
+</ul>
+</section>
+<section aria-labelledby="k-u1">
+<h2 class="k-h" id="k-u1">Use a slider when</h2>
+<ul class="k-when">
+<li>People see the result while they drag, such as volume or a list of stays.</li>
+<li>People set a lowest and a highest value.</li>
+<li>Nobody needs the exact number.</li>
+</ul>
+</section>
+</div>
+<h2 class="k-h">When neither fits</h2>
+<ul class="k-when">
+<li>People need an exact value from a wide range: <a href="/patterns/textinput">Text input</a></li>
+<li>There are only two or three values: <a href="/patterns/radio">Radio buttons</a></li>
+</ul>
+<section class="k-src" aria-labelledby="k-src">
+<h2 class="k-h" id="k-src">Sources</h2>
+<p>The advice on this page is our opinion. Each of these sources names the line that it backs:</p>
+<p>Platform guide, <a href="https://designsystem.digital.gov/components/range-slider/#:~:text=Use%20a%20regular%20text%20input%20if%20a%20user%20needs%20to%20enter%20a%20precise%20number">U.S. Web Design System, Range slider</a>: “Use a regular text input if a user needs to enter a precise number.” It backs this warning: “Exact values with no text field next to it, and handles smaller than a finger”. It backs the part about exact values. Quote found on 24 Dec 2026.</p>
+<p>Platform guide, <a href="https://developer.apple.com/design/human-interface-guidelines/steppers">Apple, Steppers</a>: “Steppers work well by themselves for making small changes that require a few taps or clicks.” It backs: “It is good for small changes to a small number”. Quote found on 24 Dec 2026.</p>
+</section>
+<h2 class="k-h">More comparisons</h2>
+<ul class="k-links">
+<li><a href="/guides/number-stepper-or-text-input">Number stepper or text input?</a><span>Use a number stepper when people change a small amount by one or two, and a text input when they already know the number.</span></li>
+<li><a href="/guides/slider-or-radio-buttons">Slider or radio buttons?</a><span>Use a slider for an amount on a wide scale, and radio buttons for a few answers that each have a name.</span></li>
+<li><a href="/guides/number-stepper-or-dropdown">Number stepper or dropdown?</a><span>Use a number stepper for an amount that goes up or down by one, and a dropdown to choose one item from a list.</span></li>
+</ul>
+</main>
+<footer class="k-foot"><a href="/guides/">All guides</a></footer>
+</div>
+<script>
+// Number stepper, from kindofui: https://kindofui.vercel.app/patterns/numstep
+// SPDX-License-Identifier: MIT-0
+// Use it as <kui-numstep></kui-numstep>. To change the text or the look, edit "html" and "css" below, then reload the page.
+{
+const html = `
+<div class="stage s-num">
+    <div class="it"><i aria-hidden="true"></i><div><b>Filter coffee, 250 g</b><span>₹320 each</span></div></div>
+    <div class="ln2"><label for="ns-q">Quantity</label><div class="ns"><button type="button" data-d="-1" aria-label="One less" tabindex="-1">−</button><input id="ns-q" value="2" inputmode="numeric" autocomplete="off" role="spinbutton" aria-valuemin="1" aria-valuemax="10" aria-valuenow="2"><button type="button" data-d="1" aria-label="One more" tabindex="-1">+</button></div></div>
+    <p class="msg" role="status"></p>
+    <div class="tot"><span>Total</span><b></b></div>
+  </div>
+`;
+
+const css = `
+:host { display: block; }
+:host([hidden]) { display: none; }
+:host { --body: "Figtree",system-ui,sans-serif; }
+/* fonts used (all on Google Fonts): Figtree */
+/* the tag styles of your page do not change this demo */
+.s-num :where(button, input, label, p, b, i) { all: revert; }
+/* base styles the site gives every demo (scoped to this demo) */
+.s-num, .s-num *, .s-num *::before, .s-num *::after { box-sizing: border-box; }
+.s-num { position: relative; height: 290px; border-bottom: 1px solid transparent; overflow: hidden auto; overflow-wrap: break-word; font: 15px/1.55 system-ui, sans-serif; color: #1f2430; color-scheme: light; }
+.s-num button { font: inherit; cursor: pointer; }
+.s-num { overflow-wrap: anywhere; background: #fff; color: #1f2430; padding: 22px 20px; display: grid; gap: 14px; align-content: start; font-size: 13px; }
+.s-num .it { display: flex; gap: 12px; align-items: center; }
+.s-num .it i { width: 46px; height: 52px; border-radius: 6px; background: #6b4423; flex: none; }
+.s-num .it div { display: grid; }
+.s-num .it span { color: #5b6475; }
+.s-num .ln2,.s-num .tot { display: flex; justify-content: space-between; align-items: center; }
+.s-num .ln2 label { font-weight: 600; }
+.s-num .ns { display: flex; border: 1px solid #868e9c; border-radius: 8px; overflow: hidden; }
+.s-num .ns button { width: 38px; height: 38px; border: 0; background: #f3f5f8; color: #1f2430; font: 500 18px/1 var(--body); cursor: pointer; touch-action: manipulation; }
+.s-num .ns button:hover { background: #e6e9ef; }
+.s-num .ns button:disabled { color: #a3aab8; background: #f8f9fb; cursor: default; }
+.s-num .ns input { width: 46px; border: 0; border-inline: 1px solid #d6dae1; text-align: center; font: 600 15px var(--body); color: #1f2430; background: #fff; font-variant-numeric: tabular-nums; }
+.s-num .ns input:focus { outline: 2px solid #3557e0; outline-offset: -2px; }
+.s-num .msg { margin: -6px 0 0; min-height: 18px; font-size: 12px; color: #5b6475; text-align: right; }
+.s-num .tot { border-top: 1px solid #e3e6ec; padding-top: 12px; }
+.s-num .tot b { font-size: 17px; font-variant-numeric: tabular-nums; }
+
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}}
+`;
+
+// The script of the pattern, the same as on its page. Here, "document" is only this copy.
+function start(document) {
+document.querySelectorAll('.s-num:not([data-started])').forEach(demo => {
+  // An id can be on a page only one time. The second copy gets "-copy2" after each id, the third "-copy3".
+  let copy = 1; while (document.querySelector(`.s-num[data-started="${copy}"]`)) copy++;
+  demo.dataset.started = copy;
+  const end = copy > 1 ? '-copy' + copy : '';
+  const own = id => id.endsWith(end) ? id : id + end;
+  demo.querySelectorAll('[id], [for]').forEach(el => {
+    for (const name of ['id', 'for']) if (el.hasAttribute(name)) el.setAttribute(name, el.getAttribute(name).split(' ').map(own).join(' '));
+  });
+  const $ = (s, r = demo) => r.querySelector(s.replace(/#[\w-]+/g, own)), $$ = (s, r = demo) => [...r.querySelectorAll(s.replace(/#[\w-]+/g, own))];
+
+  // number stepper: buttons, typing and arrow keys share one check; a number outside the limits is corrected with a reason
+  (() => { const s = demo; const q = $('input', s), msg = $('.msg', s), b = $$('.ns button', s), MIN = 1, MAX = 10; let v = 2;
+    const show = why => { q.value = v; q.setAttribute('aria-valuenow', v); b[0].disabled = v <= MIN; b[1].disabled = v >= MAX; msg.textContent = why || (v >= MAX ? 'The limit is 10 per order.' : ''); $('.tot b', s).textContent = '₹' + (v * 320).toLocaleString('en-IN'); };
+    const set = n => { const c = Math.max(MIN, Math.min(MAX, n)); v = c; show(c < n ? 'The limit is 10 per order.' : c > n ? 'The smallest order is 1.' : ''); };
+    b.forEach(x => x.addEventListener('click', () => set(v + +x.dataset.d)));
+    q.addEventListener('keydown', e => { const n = { ArrowUp: v + 1, ArrowDown: v - 1, Home: MIN, End: MAX }[e.key]; if (n === undefined) return; e.preventDefault(); set(n); });
+    q.addEventListener('change', () => { const n = parseInt(q.value, 10); if (Number.isNaN(n)) show('Type a number from 1 to 10.'); else set(n); });
+    show();
+  })();
+});
+}
+
+// What the script gets. All of it stops when "signal" stops.
+function own(root, signal) {
+  return [
+    {
+      querySelector: s => root.querySelector(s),
+      querySelectorAll: s => root.querySelectorAll(s)
+    }
+  ];
+}
+
+class KuiNumstep extends (globalThis.HTMLElement || class {}) {
+  #life = null;
+  connectedCallback() {
+    if (this.#life) return;   // it was only moved
+    const root = this.shadowRoot || this.attachShadow({ mode: 'open' }), { signal } = this.#life = new AbortController();
+    root.innerHTML = '<style>' + css + '</style>' + html;
+    start(...own(root, signal));
+  }
+  disconnectedCallback() {
+    queueMicrotask(() => { if (!this.isConnected && this.#life) { this.#life.abort(); this.#life = null; } });
+  }
+}
+if (globalThis.customElements && !customElements.get('kui-numstep')) customElements.define('kui-numstep', KuiNumstep);
+}
+</script>
+<script>
+// Range slider, from kindofui: https://kindofui.vercel.app/patterns/rangeslider
+// SPDX-License-Identifier: MIT-0
+// Use it as <kui-rangeslider></kui-rangeslider>. To change the text or the look, edit "html" and "css" below, then reload the page.
+{
+const html = `
+<div class="stage s-rng">
+    <div class="hd"><b>Price per night</b><output></output></div>
+    <div class="bars" aria-hidden="true"></div>
+    <div class="tr"><i></i><input type="range" min="0" max="10000" step="500" value="2000" aria-label="Lowest price"><input type="range" min="0" max="10000" step="500" value="7000" aria-label="Highest price"></div>
+    <div class="ends" aria-hidden="true"><span>₹0</span><span>₹10,000</span></div>
+    <p class="n" role="status"></p>
+  </div>
+`;
+
+const css = `
+:host { display: block; }
+:host([hidden]) { display: none; }
+/* the tag styles of your page do not change this demo */
+.s-rng :where(input, p, b, i, output) { all: revert; }
+/* base styles the site gives every demo (scoped to this demo) */
+.s-rng, .s-rng *, .s-rng *::before, .s-rng *::after { box-sizing: border-box; }
+.s-rng { position: relative; height: 290px; border-bottom: 1px solid transparent; overflow: hidden auto; overflow-wrap: break-word; font: 15px/1.55 system-ui, sans-serif; color: #1f2430; color-scheme: light; }
+.s-rng button { font: inherit; cursor: pointer; }
+.s-rng { background: #fff; color: #1f2430; padding: 22px 24px; font-size: 13px; }
+.s-rng .hd { display: flex; justify-content: space-between; gap: 10px; }
+.s-rng output { font-variant-numeric: tabular-nums; }
+.s-rng .bars { display: flex; align-items: flex-end; gap: 2px; height: 92px; margin-top: 14px; padding-inline: 12px; }
+.s-rng .bars i { flex: 1; background: #d3d8e2; }
+.s-rng .bars i.on { background: #3557e0; }
+.s-rng .tr { position: relative; height: 24px; }
+.s-rng .tr::before,.s-rng .tr>i { content: ""; position: absolute; top: 0; height: 3px; border-radius: 2px; }
+.s-rng .tr::before { left: 0; right: 0; background: #c3c9d5; }
+.s-rng .tr>i { background: #3557e0; }
+.s-rng .tr::after { content: ""; position: absolute; inset: -11px 0 auto; height: 24px; cursor: pointer; }
+.s-rng input { position: absolute; left: 0; top: -11px; width: 100%; height: 24px; margin: 0; background: none; pointer-events: none; -webkit-appearance: none; appearance: none; }
+.s-rng input::-webkit-slider-runnable-track { height: 24px; background: none; }
+.s-rng input::-moz-range-track { background: none; }
+.s-rng input::-webkit-slider-thumb { -webkit-appearance: none; width: 24px; height: 24px; border-radius: 50%; border: 2px solid #3557e0; background: #fff; pointer-events: auto; cursor: grab; }
+.s-rng input::-moz-range-thumb { width: 20px; height: 20px; border-radius: 50%; border: 2px solid #3557e0; background: #fff; pointer-events: auto; cursor: grab; }
+.s-rng input:focus-visible { outline: none; }
+.s-rng input:focus-visible::-webkit-slider-thumb { outline: 3px solid #1f2430; outline-offset: 2px; }
+.s-rng input:focus-visible::-moz-range-thumb { outline: 3px solid #1f2430; outline-offset: 2px; }
+.s-rng .ends { padding-inline: 4px; display: flex; justify-content: space-between; color: #5b6475; font-size: 12px; }
+.s-rng .n { margin: 14px 0 0; font-weight: 600; }
+
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}}
+`;
+
+// The script of the pattern, the same as on its page. Here, "document" is only this copy.
+function start(document) {
+document.querySelectorAll('.s-rng:not([data-started])').forEach(demo => {
+  demo.dataset.started = '';
+  const $ = (s, r = demo) => r.querySelector(s), $$ = (s, r = demo) => [...r.querySelectorAll(s)];
+
+  // range slider: two real range inputs on one line; a handle cannot pass the other one
+  (() => { const s = demo; const [a, z] = $$('input', s), bars = $('.bars', s), H = [2, 4, 7, 11, 15, 18, 16, 13, 10, 8, 7, 5, 4, 3, 3, 2, 2, 1, 1, 1], M = 10000, money = n => '₹' + n.toLocaleString('en-IN');
+    bars.innerHTML = H.map(h => `<i style="height:${h * 5}%"></i>`).join('');
+    const draw = () => { const lo = +a.value, hi = +z.value; $('output', s).textContent = money(lo) + ' to ' + money(hi); a.setAttribute('aria-valuetext', money(lo)); z.setAttribute('aria-valuetext', money(hi));
+      const f = $('.tr>i', s); f.style.left = `calc(12px + (100% - 24px) * ${lo / M})`; f.style.right = `calc(12px + (100% - 24px) * ${1 - hi / M})`; let n = 0; [...bars.children].forEach((b, i) => { const on = i * 500 >= lo && i * 500 < hi; b.classList.toggle('on', on); if (on) n += H[i]; }); $('.n', s).textContent = n + ' stays'; a.style.zIndex = lo > M / 2 ? 2 : 1; z.style.zIndex = lo > M / 2 ? 1 : 2; };
+    a.addEventListener('input', () => { a.value = Math.min(+a.value, +z.value - 500); draw(); }); z.addEventListener('input', () => { z.value = Math.max(+z.value, +a.value + 500); draw(); }); draw();
+    /* a press on the line moves the handle that is nearer, so nobody has to drag (WCAG 2.5.7) */
+    const tr = $('.tr', s); let onLine = false; tr.addEventListener('pointerdown', e => { onLine = e.target === tr; });
+    tr.addEventListener('click', e => { if (!onLine) return; onLine = false; const b = tr.getBoundingClientRect(), v = Math.round((e.clientX - b.left - 12) / (b.width - 24) * M / 500) * 500, i = Math.abs(v - a.value) < Math.abs(v - z.value) || v < +a.value ? a : z;
+      i.focus(); i.value = v; i.dispatchEvent(new Event('input', { bubbles: true })); });
+  })();
+});
+}
+
+// What the script gets. All of it stops when "signal" stops.
+function own(root, signal) {
+  return [
+    {
+      querySelectorAll: s => root.querySelectorAll(s)
+    }
+  ];
+}
+
+class KuiRangeslider extends (globalThis.HTMLElement || class {}) {
+  #life = null;
+  connectedCallback() {
+    if (this.#life) return;   // it was only moved
+    const root = this.shadowRoot || this.attachShadow({ mode: 'open' }), { signal } = this.#life = new AbortController();
+    root.innerHTML = '<style>' + css + '</style>' + html;
+    start(...own(root, signal));
+  }
+  disconnectedCallback() {
+    queueMicrotask(() => { if (!this.isConnected && this.#life) { this.#life.abort(); this.#life = null; } });
+  }
+}
+if (globalThis.customElements && !customElements.get('kui-rangeslider')) customElements.define('kui-rangeslider', KuiRangeslider);
+}
+</script>
+</body>
+</html>

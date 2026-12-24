@@ -1,0 +1,33 @@
+/* Change one part of a picture, from kindofui: https://kindofui.vercel.app/patterns/aiimage
+   SPDX-License-Identifier: MIT-0 */
+.kui-aiimage { --body: "Figtree",system-ui,sans-serif; position: relative; overflow-wrap: break-word; color-scheme: light; display: flex; flex-direction: column; padding-bottom: 0; color: #1f2430; font: 13px/1.5 var(--body); gap: 8px; }
+/* fonts used (all on Google Fonts): Figtree */
+.kui-aiimage, .kui-aiimage *, .kui-aiimage *::before, .kui-aiimage *::after { box-sizing: border-box; }
+.kui-aiimage button { font: inherit; cursor: pointer; }
+.kui-aiimage [hidden] { display: none !important; }
+.kui-aiimage>* { flex: none; }
+.kui-aiimage .b { min-height: 30px; padding: 4px 11px; border: 1px solid #b9c0cc; border-radius: 7px; background: #fff; color: #1f2430; font: 500 12.5px/1.3 var(--body); white-space: nowrap; }
+.kui-aiimage .b:hover { background: #f3f5f8; }
+.kui-aiimage .b.p { background: #1f2430; border-color: #1f2430; color: #fff; }
+.kui-aiimage .b.p:hover { background: #343b4b; }
+.kui-aiimage .b:disabled { color: #6b7280; background: #f3f5f8; cursor: default; }
+.kui-aiimage p { margin: 0; }
+.kui-aiimage .err { color: #b42318; }
+.kui-aiimage svg { flex: none; }
+@media (pointer:coarse) {
+  .kui-aiimage .b { min-height: 34px; }
+}
+.kui-aiimage .st { min-height: 20px; color: #3c4454; }
+.kui-aiimage .st.err { color: #b42318; }
+.kui-aiimage input:not([type="checkbox"]) { width: 100%; height: 32px; min-width: 0; border: 1px solid #868e9c; border-radius: 7px; padding: 0 10px; font: 13px var(--body); color: #1f2430; background: #fff; }
+.kui-aiimage .im { display: grid; grid-template-columns: minmax(88px,190px) minmax(148px,1fr); gap: 14px; align-items: start; }
+.kui-aiimage .ps { display: block; width: 100%; height: auto; border-radius: 4px; }
+.kui-aiimage .ps text { font-family: var(--body); }
+.kui-aiimage .ct { display: grid; grid-template-columns: minmax(0,1fr); gap: 8px; justify-items: start; }
+.kui-aiimage .b { white-space: normal; text-align: left; }
+.kui-aiimage .pt { display: flex; flex-wrap: wrap; gap: 6px; }
+.kui-aiimage .pt [aria-pressed="true"] { background: #1f2430; border-color: #1f2430; color: #fff; }
+.kui-aiimage .er { display: flex; flex-wrap: wrap; gap: 6px; }
+@media (max-width:360px) {
+  .kui-aiimage .im { grid-template-columns: 88px minmax(0,1fr); gap: 12px; }
+}

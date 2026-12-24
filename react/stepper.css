@@ -1,0 +1,17 @@
+/* Stepper / wizard, from kindofui: https://kindofui.vercel.app/patterns/stepper
+   SPDX-License-Identifier: MIT-0 */
+.kui-stepper, .kui-stepper *, .kui-stepper *::before, .kui-stepper *::after { box-sizing: border-box; }
+.kui-stepper { position: relative; font: 15px/1.55 system-ui, sans-serif; color-scheme: light; overflow-wrap: anywhere; color: #1f2430; display: grid; grid-auto-rows: max-content; gap: 22px; font-size: 12px; }
+.kui-stepper button { font: inherit; cursor: pointer; }
+.kui-stepper ol { list-style: none; margin: 0; padding: 0; display: flex; justify-content: space-between; position: relative; }
+.kui-stepper ol::before { content: ""; position: absolute; top: 13px; left: 12%; right: 12%; height: 2px; background: #e3e6ec; }
+.kui-stepper li { position: relative; display: grid; justify-items: center; gap: 5px; flex: 1; color: #6e6e6e; }
+.kui-stepper li i { overflow-wrap: normal; width: 28px; height: 28px; border-radius: 50%; background: #fff; border: 2px solid #d0d5de; display: grid; place-items: center; font-style: normal; font-weight: 700; font-size: 12px; }
+.kui-stepper li.done i { background: #16a34a; border-color: #16a34a; color: #fff; }
+.kui-stepper li.cur { color: #1f2430; font-weight: 600; }
+.kui-stepper li.cur i { border-color: #3557e0; color: #3557e0; }
+.kui-stepper .pane { border: 1px solid #e3e6ec; border-radius: 8px; padding: 12px; min-height: 56px; }
+.kui-stepper .acts { display: flex; justify-content: space-between; }
+.kui-stepper .acts button { border: 1px solid #cfd5de; background: #fff; border-radius: 6px; padding: 6px 14px; }
+.kui-stepper .acts button.pri { background: #3557e0; border-color: #3557e0; color: #fff; }
+.kui-stepper .acts button:disabled { opacity: .4; cursor: default; }

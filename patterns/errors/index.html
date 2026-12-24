@@ -6,6 +6,7 @@
 <script>try{var kt=localStorage.getItem("kui-theme");if(kt==="light"||kt==="dark")document.documentElement.setAttribute("data-theme",kt)}catch(e){}</script>
 <script>window.va=window.va||function(){(window.vaq=window.vaq||[]).push(arguments)};</script>
 <script defer src="/_vercel/insights/script.js"></script>
+<script>addEventListener("load",function(){try{navigator.serviceWorker.register("/sw.js").catch(function(){})}catch(e){}})</script>
 <title>Error states: live demo, when to use it and code | kindofui</title>
 <meta name="description" content="Good errors say what happened and how to fix it.">
 <link rel="canonical" href="https://kindofui.vercel.app/patterns/errors">
@@ -34,7 +35,7 @@ body{margin:0;background:var(--k-bg);color:var(--k-fg);font:400 16px/1.6 Figtree
 .k-page a{color:var(--k-fg);text-underline-offset:3px}
 .k-top nav a{font-size:14px;font-weight:500;text-decoration:none}
 .k-page a:hover{text-decoration:underline}
-.k-page a:focus-visible,.k-btn:focus-visible,.k-code pre:focus-visible{outline:2px solid var(--k-accent);outline-offset:2px}
+.k-page a:focus-visible,.k-btn:focus-visible,.k-code pre:focus-visible,.k-add pre:focus-visible{outline:2px solid var(--k-accent);outline-offset:2px}
 .k-sec{margin:0 0 4px;font-size:14px;color:var(--k-muted)}
 .k-page h1{margin:0 0 12px;font:700 39px/1.12 "Bricolage Grotesque",system-ui,sans-serif;letter-spacing:-.02em;overflow-wrap:anywhere}
 .k-page h2.k-h{margin:40px 0 12px;font:700 25px/1.15 "Bricolage Grotesque",system-ui,sans-serif;letter-spacing:-.01em}
@@ -43,29 +44,62 @@ body{margin:0;background:var(--k-bg);color:var(--k-fg);font:400 16px/1.6 Figtree
 .k-facts{margin:24px 0 0}
 .k-facts div{padding:12px 0;border-bottom:1px solid var(--k-line)}
 .k-facts dt{font-weight:600}
-.k-facts dd{margin:0;color:var(--k-muted)}
-.k-code{margin:0 0 20px}
+.k-facts dd{margin:0;color:var(--k-muted);overflow-wrap:anywhere}
+.k-facts ul{margin:0;padding:0 0 0 20px}
+.k-facts li{margin:2px 0}
+.k-sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.k-code,.k-add{margin:0 0 20px}
 .k-ch{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:8px}
 .k-ch h3{margin:0;font:600 16px/1.4 Figtree,system-ui,sans-serif}
-.k-code pre{margin:0;max-height:360px;overflow:auto;padding:14px;border:1px solid var(--k-line);border-radius:10px;background:var(--k-surface);color:var(--k-fg);font:13px/1.55 "JetBrains Mono",ui-monospace,monospace;tab-size:2}
+.k-code pre,.k-add pre{margin:0;max-height:360px;overflow:auto;padding:14px;border:1px solid var(--k-line);border-radius:10px;background:var(--k-surface);color:var(--k-fg);font:13px/1.55 "JetBrains Mono",ui-monospace,monospace;tab-size:2}
 .k-code pre.k-wrap{white-space:pre-wrap;overflow-wrap:anywhere}
+.k-more summary{display:list-item;padding:10px 0;font-weight:600;cursor:pointer}
+.k-more p{margin:0 0 12px;color:var(--k-muted)}
 .k-btn{min-height:36px;padding:0 12px;border:1px solid var(--k-line);border-radius:10px;background:var(--k-surface);color:var(--k-fg);font:500 14px/1.2 Figtree,system-ui,sans-serif;cursor:pointer}
 .k-btn:hover{border-color:var(--k-field)}
+.k-pick{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin:0 0 20px;padding:0;border:0;min-width:0}
+.k-pick[hidden],[data-k-fw][hidden]{display:none}
+.k-pick legend{float:left;margin-right:4px;padding:0;color:var(--k-muted)}
+.k-pick label{position:relative}
+.k-pick input{position:absolute;opacity:0;width:1px;height:1px}
+.k-pick span{display:inline-flex;align-items:center;min-height:36px;padding:0 14px;border:1px solid var(--k-line);border-radius:10px;background:var(--k-surface);font:500 14px/1.2 Figtree,system-ui,sans-serif;cursor:pointer}
+.k-pick input:checked+span{background:var(--k-fg);border-color:var(--k-fg);color:var(--k-bg)}
+.k-pick input:focus-visible+span{outline:2px solid var(--k-accent);outline-offset:2px}
+[data-k-fw]>p{margin:0 0 20px}
+[data-k-fw]>p code{font:14px/1.5 "JetBrains Mono",ui-monospace,monospace;overflow-wrap:anywhere}
+.k-shot{margin:6px 0 4px}
+.k-shot>a{display:block;width:fit-content;max-width:100%}
+.k-shot>a[hidden]{display:none}
+.k-shot img{display:block;max-width:100%;height:auto;border:1px solid var(--k-line);border-radius:8px;box-sizing:border-box}
+.k-shot figcaption{margin-top:10px}
+.k-shot figcaption p{margin:0 0 4px}
+.k-shot .k-small{font-size:14px}
+.k-shot b{font-weight:600;color:var(--k-fg)}
 .k-links{list-style:none;margin:0;padding:0}
 .k-links li{border-bottom:1px solid var(--k-line);padding:4px 0 10px}
 .k-links span{display:block;font-size:14px;color:var(--k-muted)}
 .k-wide .k-links{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,340px),1fr));gap:0 32px}
+.k-keys dl{margin:0}
+.k-keys dl>div{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2fr);gap:0 20px;padding:8px 0;border-bottom:1px solid var(--k-line)}
+.k-keys dd{margin:0;color:var(--k-muted)}
+.k-keys h3{margin:20px 0 4px;font:600 16px/1.4 Figtree,system-ui,sans-serif}
+.k-keys kbd{display:inline-block;padding:0 7px;border:1px solid var(--k-line);border-radius:6px;background:var(--k-surface);font:500 14px/1.6 Figtree,system-ui,sans-serif;white-space:nowrap}
+.k-keys p{margin:12px 0 0;font-size:14px;color:var(--k-muted)}
 .k-foot{margin-top:48px;font-size:14px;color:var(--k-muted)}
 @media (max-width:640px){.k-page h1{font-size:31px}.k-lead{font-size:16px}}
-@media (pointer:coarse){.k-btn{min-height:44px}}
+@media (max-width:430px){.k-keys dl>div{grid-template-columns:minmax(0,1fr)}}
+@media (pointer:coarse){.k-btn,.k-pick span{min-height:44px}}
+@media (forced-colors:active){.k-pick input:checked+span{forced-color-adjust:none;background:Highlight;color:HighlightText}}
 @media (prefers-reduced-motion:reduce){.k-demo *,.k-demo *::before,.k-demo *::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}}
 </style>
 <style>
 :root { --display: "Bricolage Grotesque",system-ui,sans-serif; --body: "Figtree",system-ui,sans-serif; }
 /* fonts used (all on Google Fonts): Bricolage Grotesque, Figtree */
+/* the tag styles of your page do not change this demo */
+.s-err :where(button, input, label, b) { all: revert; }
 /* base styles the site gives every demo (scoped to this demo) */
 .s-err, .s-err *, .s-err *::before, .s-err *::after { box-sizing: border-box; }
-.s-err { position: relative; height: 290px; border-bottom: 1px solid transparent; overflow: hidden; font: 15px/1.55 system-ui, sans-serif; color: #1f2430; color-scheme: light; }
+.s-err { position: relative; height: 290px; border-bottom: 1px solid transparent; overflow: hidden auto; overflow-wrap: break-word; font: 15px/1.55 system-ui, sans-serif; color: #1f2430; color-scheme: light; }
 .s-err button { font: inherit; cursor: pointer; }
 .s-err { background: #fff; color: #1a1f36; display: grid; grid-template-columns: .8fr 1.7fr; font-size: 11px; }
 .s-err .nf { display: grid; align-content: center; justify-items: start; gap: 6px; padding: 12px; border-right: 1px solid #e3e8ee; }
@@ -78,6 +112,9 @@ body{margin:0;background:var(--k-bg);color:var(--k-fg);font:400 16px/1.6 Figtree
 .s-err .ban { background: #1f2328; color: #fff; border-radius: 6px; padding: 7px 9px; display: flex; gap: 7px; align-items: flex-start; line-height: 1.35; }
 .s-err label { font-weight: 600; margin-top: 4px; }
 .s-err input { border: 1px solid #df1b41; background: #fff; border-radius: 6px; padding: 7px 9px; font: 12.5px var(--body); font-variant-numeric: tabular-nums; color: #1a1f36; min-width: 0; box-shadow: 0 0 0 3px rgba(223,27,65,.12); }
+.s-err .wr { display: contents; }
+.s-err .wr .lb { margin-top: 4px; }
+.s-err .wr .m { font-weight: 400; }
 .s-err .m { color: #df1b41; display: flex; gap: 5px; align-items: flex-start; line-height: 1.35; }
 .s-err .fb2 { border: 1px solid #e3e8ee; border-radius: 8px; padding: 9px 10px; display: flex; gap: 8px; align-items: flex-start; background: #fff; box-shadow: 0 1px 2px rgba(16,24,40,.06); margin-top: 2px; }
 .s-err .fb2 > svg { color: #df1b41; }
@@ -86,10 +123,68 @@ body{margin:0;background:var(--k-bg);color:var(--k-fg);font:400 16px/1.6 Figtree
 .s-err .fb2 span { color: #697386; line-height: 1.4; }
 .s-err .ac { display: flex; gap: 12px; margin-top: 4px; }
 </style>
+<style>
+/* One form for every "Try both versions" part. All names start with kp-, so the code of a demo cannot clash with them. */
+.kp-task{margin:0 0 4px;font-weight:500}
+.kp-note{margin:0 0 16px;color:var(--k-muted)}
+.kp-bar{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:12px}
+.kp-bar .kp-again{margin-left:auto}
+.kp-bar [aria-pressed="true"]{border-color:var(--k-fg);background:var(--k-fg);color:var(--k-bg)}
+.kp-st{box-sizing:border-box;max-width:420px;min-height:300px;margin:0 auto;padding:16px;border:1px solid var(--k-line);border-radius:14px;background:var(--k-surface);font-size:15px;line-height:1.5;overflow-wrap:anywhere}
+.kp-st *,.kp-st *::before{box-sizing:border-box}
+.kp-st h3,.kp-st h4,.kp-st p,.kp-st ul{margin:0;padding:0;list-style:none}
+.kp-st h3{font:600 17px/1.4 Figtree,system-ui,sans-serif}
+.kp-st button,.kp-st input,.kp-st textarea{font:inherit;color:inherit}
+.kp-st button{min-height:44px;cursor:pointer}
+.kp-st input,.kp-st textarea{border:1px solid var(--k-field);border-radius:8px;background:var(--k-surface);padding:9px 12px;font-size:16px}
+.kp-st label{display:block;margin-bottom:6px;font-weight:500}
+.kp-st .kp-sub{color:var(--k-muted);font-size:14px}
+.kp-st .kp-go{padding:0 18px;border:0;border-radius:8px;background:var(--k-fg);color:var(--k-surface);font-weight:600}
+.kp-st [role="alert"],.kp-st [role="status"]{min-height:24px;margin-top:12px}
+.kp-st:focus-visible,.kp-st :focus-visible,.kp-why:focus-visible{outline:2px solid var(--k-accent);outline-offset:2px}
+.kp-res{display:grid;grid-template-columns:1fr 1fr;gap:0 24px;margin:16px 0 0}
+.kp-res div{padding:12px 0;border-top:1px solid var(--k-line)}
+.kp-res dt{font-size:14px;color:var(--k-muted)}
+.kp-res dd{margin:0}
+.kp-res b{display:block;font:700 31px/1.2 "Bricolage Grotesque",system-ui,sans-serif;font-variant-numeric:tabular-nums}
+.kp-say{min-height:26px;margin:4px 0 12px}
+.kp-acts{display:flex;flex-wrap:wrap;gap:8px}
+.kp-why{margin-top:16px}
+.kp-why .k-facts{margin:0}
+.k-page .kp-acts [hidden],.k-page .kp-why[hidden]{display:none}
+@media (pointer:coarse){.kp-bar .k-btn,.kp-acts .k-btn{min-height:44px}}
+.kp-st .kp-sub{margin-bottom:12px}
+.kp-st textarea{display:block;width:100%;margin-bottom:12px;resize:vertical}
+</style>
+<style>
+/* ---------- Break it: the bar under the open demo, in the look of the State menu (src/js/30-break-it.js) ---------- */
+.brk{display:flex;flex-wrap:wrap;gap:6px 16px;align-items:center;padding:10px 20px;border-bottom:1px solid var(--k-line,var(--line,#d5dae2));background:var(--k-surface,var(--surface,#fff));color:var(--k-muted,var(--muted,#596273));font:400 14px/1.5 system-ui,sans-serif;font-family:var(--body,Figtree,system-ui,sans-serif)}
+.brk .state-menu{flex:1 1 420px;padding:0;border:0;background:none}
+.brk-bar,.brk-set{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+.brk-set[hidden],.brk-set [hidden],.brk-in .state-menu,.brk-two:not(.brk-in) .brk-say{display:none}
+.brk button{min-height:36px;padding:0 12px;border:1px solid var(--k-field,var(--field-line,#6f7888));border-radius:8px;background:var(--k-surface,var(--surface,#fff));color:var(--k-fg,var(--fg,#151821));font:inherit;font-weight:500;cursor:pointer}
+.brk button[aria-pressed="true"]{border-color:var(--k-fg,var(--fg,#151821));background:var(--k-fg,var(--fg,#151821));color:var(--k-surface,var(--surface,#fff))}
+.brk .brk-reset{padding:0 4px;border-color:transparent;text-decoration:underline;text-underline-offset:3px}
+.brk .brk-reset[aria-disabled="true"]{color:var(--k-muted,var(--muted,#596273));text-decoration:none;cursor:default}
+.brk button:focus-visible{outline:2px solid var(--k-accent,var(--accent,#3557e0));outline-offset:2px}
+.brk-say{flex:1 1 300px;min-width:0;margin:0;font:inherit;overflow-wrap:anywhere}
+.brk-in .brk-bar{flex:1 1 100%}
+.brk-in .brk-say{min-height:42px;color:var(--k-fg,var(--fg,#151821))}
+.brk-away{display:none!important}
+.brk-box{position:relative;border-bottom:1px solid var(--k-line,var(--line,#d5dae2))}
+.brk-frame{position:absolute;top:0;left:0;display:block;width:100%;height:290px;margin:0 auto;border:0;visibility:hidden;background:#fff;color-scheme:light}
+.brk-frame.brk-on{position:static;visibility:visible}
+.brk-frame.brk-off{pointer-events:none}
+@media (pointer:coarse){.brk button{min-height:44px}}
+@media (forced-colors:active){.brk button[aria-pressed="true"]{forced-color-adjust:none;background:Highlight;color:HighlightText}}
+/* ---------- The focus ring of a demo that scrolls can be seen: inside the frame, or around a row in it (src/js/31-scroll-keys.js) ---------- */
+[data-roll]:focus-visible{outline:2px solid var(--ring,#3557e0);outline-offset:2px}
+.stage[data-roll]:focus-visible{outline-offset:-3px}
+</style>
 </head>
 <body>
 <div class="k-page">
-<header class="k-top"><a class="k-brand" href="/">kindofui</a><nav aria-label="Site"><a href="/patterns/">All patterns</a><a href="https://github.com/xeyynon/kindofUI">GitHub</a></nav></header>
+<header class="k-top"><a class="k-brand" href="/">kindofui</a><nav aria-label="Site"><a href="/patterns/">All patterns</a><a href="/guides/">Guides</a><a href="https://github.com/xeyynon/kindofUI">GitHub</a></nav></header>
 <main>
 <p class="k-sec">Components and UX patterns</p>
 <h1>Error states</h1>
@@ -97,14 +192,25 @@ body{margin:0;background:var(--k-bg);color:var(--k-fg);font:400 16px/1.6 Figtree
 <div class="k-demo" role="group" aria-label="Live demo: Error states">
 <div class="stage s-err">
     <div class="nf"><b>404</b><span>This page could not be found.</span><button type="button" class="lk">Back to home</button></div>
-    <div class="fm"><div class="ban" role="status"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true"><path d="M1.5 6a9 9 0 0 1 4-2.2M14.5 6a9 9 0 0 0-3.2-1.9M4 8.6a5.5 5.5 0 0 1 2-1.2M12 8.6a5.5 5.5 0 0 0-1.4-1M8 12h.01M2 2l12 12"></path></svg><span>You're offline. Changes will sync when you reconnect.</span></div><label for="er-c">Card number</label><input id="er-c" value="4821 0000 1234" aria-invalid="true" aria-describedby="er-m"><span class="m" id="er-m"><svg viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" d="M8 15A7 7 0 1 0 8 1a7 7 0 0 0 0 14Zm-.75-10.5h1.5v4.5h-1.5V4.5Zm0 6h1.5V12h-1.5v-1.5Z"></path></svg><span>Your card number is incomplete.</span></span><div class="fb2" role="alert"><svg viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" d="M8 15A7 7 0 1 0 8 1a7 7 0 0 0 0 14Zm-.75-10.5h1.5v4.5h-1.5V4.5Zm0 6h1.5V12h-1.5v-1.5Z"></path></svg><div><b>Card declined</b><span>Your bank declined this payment. Try another card.</span><div class="ac"><button type="button" class="lk">Try again</button><button type="button" class="lk">Use UPI</button></div></div></div></div>
+    <div class="fm"><div class="ban" role="status"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true"><path d="M1.5 6a9 9 0 0 1 4-2.2M14.5 6a9 9 0 0 0-3.2-1.9M4 8.6a5.5 5.5 0 0 1 2-1.2M12 8.6a5.5 5.5 0 0 0-1.4-1M8 12h.01M2 2l12 12"></path></svg><span>You're offline. Changes will sync when you reconnect.</span></div><label class="wr"><span class="lb">Card number</span><input value="4821 0000 1234" aria-invalid="true"><span class="m"><svg viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" d="M8 15A7 7 0 1 0 8 1a7 7 0 0 0 0 14Zm-.75-10.5h1.5v4.5h-1.5V4.5Zm0 6h1.5V12h-1.5v-1.5Z"></path></svg><span>Your card number is incomplete.</span></span></label><div class="fb2" role="alert"><svg viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" d="M8 15A7 7 0 1 0 8 1a7 7 0 0 0 0 14Zm-.75-10.5h1.5v4.5h-1.5V4.5Zm0 6h1.5V12h-1.5v-1.5Z"></path></svg><div><b>Card declined</b><span>Your bank declined this payment. Try another card.</span><div class="ac"><button type="button" class="lk">Try again</button><button type="button" class="lk">Use UPI</button></div></div></div></div>
   </div>
 
 </div>
+<section class="kp" data-pair aria-labelledby="k-try">
+<h2 class="k-h" id="k-try">Try both versions</h2>
+<p class="kp-task">The repair report is already written. Press Send. The first try fails.</p>
+<p class="kp-note">Do the task in version A and in version B. The page counts the characters that you must write again.</p>
+<div id="kp-box"></div>
+</section>
 <dl class="k-facts">
 <div><dt>Good for</dt><dd>Messages that say what went wrong and how to fix it.</dd></div>
-<div><dt>Watch out</dt><dd>Messages that blame the user, or &quot;Something went wrong&quot;.</dd></div>
+<div><dt>Watch out</dt><dd>Messages that blame the user, &quot;Something went wrong&quot;, and forms that lose the text after a failure.</dd></div>
+<div><dt>Use something else when</dt><dd><ul><li>One field is wrong, and people are still on the form: <a href="/patterns/validation">Inline form validation</a></li><li>People sent a long form, and several fields are wrong: <a href="/patterns/errsummary">Error summary on submit</a></li><li>There is nothing to show yet, and nothing failed: <a href="/patterns/empty">Empty states &amp; onboarding</a></li></ul></dd></div>
+<div><dt>Compared side by side</dt><dd><a href="/guides/empty-state-or-error">Empty state or error?</a></dd></div>
+<div><dt>Make it work for everyone</dt><dd><ul><li>Say in words what is wrong. A red border alone is not enough. WCAG 2.2, Use of Color (1.4.1) and Error Identification (3.3.1). The demo does this.</li><li>Use role=&quot;alert&quot; when people must act now, and role=&quot;status&quot; for a notice that can wait. WCAG 2.2, Status Messages (4.1.3). The demo does this.</li></ul></dd></div>
 <div><dt>Seen in</dt><dd>GitHub 404, Stripe form errors, Gmail offline banner.</dd></div>
+<div><dt>Use it in a real product</dt><dd><a href="https://mermaid.live/edit" target="_blank" rel="noopener noreferrer">Mermaid Live Editor<span class="k-sr"> (opens in a new tab)</span></a>. Close the first window and type &quot;A --&quot; on a new line: the message names the line and the fix. Checked on 2026-12-24.</dd></div>
+<div><dt>Source</dt><dd>Platform guide, <a href="https://design-system.service.gov.uk/components/error-message/#:~:text=General%20errors%20are%20not%20helpful%20to%20everyone">GOV.UK Design System, Error message</a>: “General errors are not helpful to everyone.” It backs this warning: “Messages that blame the user, &quot;Something went wrong&quot;”. It backs the part about &quot;Something went wrong&quot;. Quote found on 24 Dec 2026.</dd></div>
 <div><dt>Browser support</dt><dd>Works in all major browsers (Baseline Widely available). Browsers support every web feature that the site found in this code.</dd></div>
 </dl>
 <h2 class="k-h">Prompt for an AI assistant</h2>
@@ -112,8 +218,16 @@ body{margin:0;background:var(--k-bg);color:var(--k-fg);font:400 16px/1.6 Figtree
 
 What it is: Good errors say what happened and how to fix it. Examples are a plain 404, an offline notice, an inline field error and a failed-payment message with a way to retry.
 Good for: Messages that say what went wrong and how to fix it.
-Watch out: Messages that blame the user, or &quot;Something went wrong&quot;.
+Watch out: Messages that blame the user, &quot;Something went wrong&quot;, and forms that lose the text after a failure.
+Use something else when:
+- One field is wrong, and people are still on the form: Inline form validation
+- People sent a long form, and several fields are wrong: Error summary on submit
+- There is nothing to show yet, and nothing failed: Empty states &amp; onboarding
+Make it work for everyone:
+- Say in words what is wrong. A red border alone is not enough. WCAG 2.2, Use of Color (1.4.1) and Error Identification (3.3.1). The demo does this.
+- Use role=&quot;alert&quot; when people must act now, and role=&quot;status&quot; for a notice that can wait. WCAG 2.2, Status Messages (4.1.3). The demo does this.
 Seen in: GitHub 404, Stripe form errors, Gmail offline banner
+Source: Platform guide, GOV.UK Design System, &quot;Error message&quot;: &quot;General errors are not helpful to everyone.&quot; It backs this warning: &quot;Messages that blame the user, &quot;Something went wrong&quot;&quot;. It backs the part about &quot;Something went wrong&quot;. https://design-system.service.gov.uk/components/error-message/ (quote found on 24 Dec 2026)
 Browser support: Works in all major browsers (Baseline Widely available). Browsers support every web feature that the site found in this code.
 
 Requirements:
@@ -127,15 +241,19 @@ Requirements:
 
 Use the kindofui reference code below for the look and behaviour. Adapt it to my project. Do not paste it as is.</code></pre></div>
 <h2 class="k-h">Code</h2>
+<fieldset class="k-pick" id="k-pick" hidden><legend>Code for</legend><label><input type="radio" name="k-fw" value="HTML" checked><span>HTML</span></label><label><input type="radio" name="k-fw" value="React"><span>React</span></label><label><input type="radio" name="k-fw" value="Vue"><span>Vue</span></label></fieldset>
+<div data-k-fw="HTML">
 <div class="k-code"><div class="k-ch"><h3>HTML</h3><button type="button" class="k-btn" data-k-copy aria-label="Copy HTML">Copy</button></div><pre tabindex="0" role="region" aria-label="HTML"><code>&lt;div class=&quot;stage s-err&quot;&gt;
     &lt;div class=&quot;nf&quot;&gt;&lt;b&gt;404&lt;/b&gt;&lt;span&gt;This page could not be found.&lt;/span&gt;&lt;button type=&quot;button&quot; class=&quot;lk&quot;&gt;Back to home&lt;/button&gt;&lt;/div&gt;
-    &lt;div class=&quot;fm&quot;&gt;&lt;div class=&quot;ban&quot; role=&quot;status&quot;&gt;&lt;svg viewBox=&quot;0 0 16 16&quot; fill=&quot;none&quot; stroke=&quot;currentColor&quot; stroke-width=&quot;1.5&quot; stroke-linecap=&quot;round&quot; aria-hidden=&quot;true&quot;&gt;&lt;path d=&quot;M1.5 6a9 9 0 0 1 4-2.2M14.5 6a9 9 0 0 0-3.2-1.9M4 8.6a5.5 5.5 0 0 1 2-1.2M12 8.6a5.5 5.5 0 0 0-1.4-1M8 12h.01M2 2l12 12&quot;&gt;&lt;/path&gt;&lt;/svg&gt;&lt;span&gt;You're offline. Changes will sync when you reconnect.&lt;/span&gt;&lt;/div&gt;&lt;label for=&quot;er-c&quot;&gt;Card number&lt;/label&gt;&lt;input id=&quot;er-c&quot; value=&quot;4821 0000 1234&quot; aria-invalid=&quot;true&quot; aria-describedby=&quot;er-m&quot;&gt;&lt;span class=&quot;m&quot; id=&quot;er-m&quot;&gt;&lt;svg viewBox=&quot;0 0 16 16&quot; fill=&quot;currentColor&quot; aria-hidden=&quot;true&quot;&gt;&lt;path fill-rule=&quot;evenodd&quot; d=&quot;M8 15A7 7 0 1 0 8 1a7 7 0 0 0 0 14Zm-.75-10.5h1.5v4.5h-1.5V4.5Zm0 6h1.5V12h-1.5v-1.5Z&quot;&gt;&lt;/path&gt;&lt;/svg&gt;&lt;span&gt;Your card number is incomplete.&lt;/span&gt;&lt;/span&gt;&lt;div class=&quot;fb2&quot; role=&quot;alert&quot;&gt;&lt;svg viewBox=&quot;0 0 16 16&quot; fill=&quot;currentColor&quot; aria-hidden=&quot;true&quot;&gt;&lt;path fill-rule=&quot;evenodd&quot; d=&quot;M8 15A7 7 0 1 0 8 1a7 7 0 0 0 0 14Zm-.75-10.5h1.5v4.5h-1.5V4.5Zm0 6h1.5V12h-1.5v-1.5Z&quot;&gt;&lt;/path&gt;&lt;/svg&gt;&lt;div&gt;&lt;b&gt;Card declined&lt;/b&gt;&lt;span&gt;Your bank declined this payment. Try another card.&lt;/span&gt;&lt;div class=&quot;ac&quot;&gt;&lt;button type=&quot;button&quot; class=&quot;lk&quot;&gt;Try again&lt;/button&gt;&lt;button type=&quot;button&quot; class=&quot;lk&quot;&gt;Use UPI&lt;/button&gt;&lt;/div&gt;&lt;/div&gt;&lt;/div&gt;&lt;/div&gt;
+    &lt;div class=&quot;fm&quot;&gt;&lt;div class=&quot;ban&quot; role=&quot;status&quot;&gt;&lt;svg viewBox=&quot;0 0 16 16&quot; fill=&quot;none&quot; stroke=&quot;currentColor&quot; stroke-width=&quot;1.5&quot; stroke-linecap=&quot;round&quot; aria-hidden=&quot;true&quot;&gt;&lt;path d=&quot;M1.5 6a9 9 0 0 1 4-2.2M14.5 6a9 9 0 0 0-3.2-1.9M4 8.6a5.5 5.5 0 0 1 2-1.2M12 8.6a5.5 5.5 0 0 0-1.4-1M8 12h.01M2 2l12 12&quot;&gt;&lt;/path&gt;&lt;/svg&gt;&lt;span&gt;You're offline. Changes will sync when you reconnect.&lt;/span&gt;&lt;/div&gt;&lt;label class=&quot;wr&quot;&gt;&lt;span class=&quot;lb&quot;&gt;Card number&lt;/span&gt;&lt;input value=&quot;4821 0000 1234&quot; aria-invalid=&quot;true&quot;&gt;&lt;span class=&quot;m&quot;&gt;&lt;svg viewBox=&quot;0 0 16 16&quot; fill=&quot;currentColor&quot; aria-hidden=&quot;true&quot;&gt;&lt;path fill-rule=&quot;evenodd&quot; d=&quot;M8 15A7 7 0 1 0 8 1a7 7 0 0 0 0 14Zm-.75-10.5h1.5v4.5h-1.5V4.5Zm0 6h1.5V12h-1.5v-1.5Z&quot;&gt;&lt;/path&gt;&lt;/svg&gt;&lt;span&gt;Your card number is incomplete.&lt;/span&gt;&lt;/span&gt;&lt;/label&gt;&lt;div class=&quot;fb2&quot; role=&quot;alert&quot;&gt;&lt;svg viewBox=&quot;0 0 16 16&quot; fill=&quot;currentColor&quot; aria-hidden=&quot;true&quot;&gt;&lt;path fill-rule=&quot;evenodd&quot; d=&quot;M8 15A7 7 0 1 0 8 1a7 7 0 0 0 0 14Zm-.75-10.5h1.5v4.5h-1.5V4.5Zm0 6h1.5V12h-1.5v-1.5Z&quot;&gt;&lt;/path&gt;&lt;/svg&gt;&lt;div&gt;&lt;b&gt;Card declined&lt;/b&gt;&lt;span&gt;Your bank declined this payment. Try another card.&lt;/span&gt;&lt;div class=&quot;ac&quot;&gt;&lt;button type=&quot;button&quot; class=&quot;lk&quot;&gt;Try again&lt;/button&gt;&lt;button type=&quot;button&quot; class=&quot;lk&quot;&gt;Use UPI&lt;/button&gt;&lt;/div&gt;&lt;/div&gt;&lt;/div&gt;&lt;/div&gt;
   &lt;/div&gt;</code></pre></div>
 <div class="k-code"><div class="k-ch"><h3>CSS</h3><button type="button" class="k-btn" data-k-copy aria-label="Copy CSS">Copy</button></div><pre tabindex="0" role="region" aria-label="CSS"><code>:root { --display: &quot;Bricolage Grotesque&quot;,system-ui,sans-serif; --body: &quot;Figtree&quot;,system-ui,sans-serif; }
 /* fonts used (all on Google Fonts): Bricolage Grotesque, Figtree */
+/* the tag styles of your page do not change this demo */
+.s-err :where(button, input, label, b) { all: revert; }
 /* base styles the site gives every demo (scoped to this demo) */
 .s-err, .s-err *, .s-err *::before, .s-err *::after { box-sizing: border-box; }
-.s-err { position: relative; height: 290px; border-bottom: 1px solid transparent; overflow: hidden; font: 15px/1.55 system-ui, sans-serif; color: #1f2430; color-scheme: light; }
+.s-err { position: relative; height: 290px; border-bottom: 1px solid transparent; overflow: hidden auto; overflow-wrap: break-word; font: 15px/1.55 system-ui, sans-serif; color: #1f2430; color-scheme: light; }
 .s-err button { font: inherit; cursor: pointer; }
 .s-err { background: #fff; color: #1a1f36; display: grid; grid-template-columns: .8fr 1.7fr; font-size: 11px; }
 .s-err .nf { display: grid; align-content: center; justify-items: start; gap: 6px; padding: 12px; border-right: 1px solid #e3e8ee; }
@@ -148,6 +266,9 @@ Use the kindofui reference code below for the look and behaviour. Adapt it to my
 .s-err .ban { background: #1f2328; color: #fff; border-radius: 6px; padding: 7px 9px; display: flex; gap: 7px; align-items: flex-start; line-height: 1.35; }
 .s-err label { font-weight: 600; margin-top: 4px; }
 .s-err input { border: 1px solid #df1b41; background: #fff; border-radius: 6px; padding: 7px 9px; font: 12.5px var(--body); font-variant-numeric: tabular-nums; color: #1a1f36; min-width: 0; box-shadow: 0 0 0 3px rgba(223,27,65,.12); }
+.s-err .wr { display: contents; }
+.s-err .wr .lb { margin-top: 4px; }
+.s-err .wr .m { font-weight: 400; }
 .s-err .m { color: #df1b41; display: flex; gap: 5px; align-items: flex-start; line-height: 1.35; }
 .s-err .fb2 { border: 1px solid #e3e8ee; border-radius: 8px; padding: 9px 10px; display: flex; gap: 8px; align-items: flex-start; background: #fff; box-shadow: 0 1px 2px rgba(16,24,40,.06); margin-top: 2px; }
 .s-err .fb2 &gt; svg { color: #df1b41; }
@@ -155,6 +276,142 @@ Use the kindofui reference code below for the look and behaviour. Adapt it to my
 .s-err .fb2 b { font-size: 12px; }
 .s-err .fb2 span { color: #697386; line-height: 1.4; }
 .s-err .ac { display: flex; gap: 12px; margin-top: 4px; }</code></pre></div>
+</div>
+<div data-k-fw="React" hidden>
+<div class="k-code"><div class="k-ch"><h3>Install</h3><button type="button" class="k-btn" data-k-copy aria-label="Copy Install">Copy</button></div><pre tabindex="0" role="region" aria-label="Install" class="k-wrap"><code>npx shadcn add https://kindofui.vercel.app/r/react-errors.json</code></pre></div>
+<p>Run the command in the folder of your project. It adds two files to src/kindofui/react: errors.tsx and errors.css.</p>
+<div class="k-code"><div class="k-ch"><h3>Example</h3><button type="button" class="k-btn" data-k-copy aria-label="Copy Example">Copy</button></div><pre tabindex="0" role="region" aria-label="Example"><code>import { useId, useState } from 'react';
+import { ErrorMessage, FieldError, NotFound, OfflineBar } from './kindofui/react/errors';
+
+export default function App() {
+  const id = useId();
+  const [note, setNote] = useState('');
+  const [card, setCard] = useState('4821 0000 1234');
+  const wrong = card.replace(/\D/g, '').length !== 16;
+
+  return (
+    &lt;div style={{ display: 'grid', gap: 10 }}&gt;
+      &lt;NotFound title=&quot;404&quot; actions={[{ label: 'Back to home', onClick: () =&gt; setNote('Home') }]}&gt;This page could not be found.&lt;/NotFound&gt;
+      &lt;OfflineBar offline&gt;You're offline. Changes will sync when you reconnect.&lt;/OfflineBar&gt;
+      &lt;div&gt;
+        &lt;label htmlFor={id} style={{ fontSize: 12 }}&gt;Card number&lt;/label&gt;&lt;br /&gt;
+        &lt;input id={id} value={card} onChange={e =&gt; setCard(e.target.value)} aria-invalid={wrong} aria-describedby={wrong ? `${id}-e` : undefined} /&gt;
+        {wrong &amp;&amp; &lt;FieldError id={`${id}-e`}&gt;Your card number is incomplete.&lt;/FieldError&gt;}
+      &lt;/div&gt;
+      &lt;ErrorMessage title=&quot;Card declined&quot; actions={[{ label: 'Try again', onClick: () =&gt; setNote('Trying again') }, { label: 'Use UPI', onClick: () =&gt; setNote('UPI') }]}&gt;
+        Your bank declined this payment. Try another card.
+      &lt;/ErrorMessage&gt;
+      &lt;p role=&quot;status&quot; style={{ margin: 0 }}&gt;{note}&lt;/p&gt;
+    &lt;/div&gt;
+  );
+}</code></pre></div>
+<div class="k-code"><div class="k-ch"><h3>errors.tsx</h3><button type="button" class="k-btn" data-k-copy aria-label="Copy errors.tsx">Copy</button></div><pre tabindex="0" role="region" aria-label="errors.tsx"><code>// Error states, from kindofui: https://kindofui.vercel.app/patterns/errors
+// SPDX-License-Identifier: MIT-0
+'use client';
+import { useSyncExternalStore } from 'react';
+import type { ComponentProps, ReactNode } from 'react';
+import './errors.css';
+
+const sign = &lt;svg viewBox=&quot;0 0 16 16&quot; fill=&quot;currentColor&quot; aria-hidden=&quot;true&quot;&gt;&lt;path fillRule=&quot;evenodd&quot; d=&quot;M8 15A7 7 0 1 0 8 1a7 7 0 0 0 0 14Zm-.75-10.5h1.5v4.5h-1.5V4.5Zm0 6h1.5V12h-1.5v-1.5Z&quot; /&gt;&lt;/svg&gt;;
+
+type Action = { label: ReactNode; onClick: () =&gt; void };
+const buttons = (actions: readonly Action[]) =&gt; actions.map((a, i) =&gt; &lt;button key={i} type=&quot;button&quot; className=&quot;lk&quot; onClick={a.onClick}&gt;{a.label}&lt;/button&gt;);
+
+export type NotFoundProps = Omit&lt;ComponentProps&lt;'div'&gt;, 'children' | 'title'&gt; &amp; {
+  /** The large text, for example &quot;404&quot;. */
+  title: ReactNode;
+  children: ReactNode;
+  actions?: readonly Action[];
+};
+
+/** A page that is not there, with a way out. */
+export function NotFound({ title, children, actions = [], className = '', ...rest }: NotFoundProps) {
+  return &lt;div {...rest} className={`kui-errors nf ${className}`.trim()}&gt;&lt;b&gt;{title}&lt;/b&gt;&lt;span&gt;{children}&lt;/span&gt;{buttons(actions)}&lt;/div&gt;;
+}
+
+const listen = (run: () =&gt; void) =&gt; {
+  window.addEventListener('online', run);
+  window.addEventListener('offline', run);
+  return () =&gt; { window.removeEventListener('online', run); window.removeEventListener('offline', run); };
+};
+
+export type OfflineBarProps = ComponentProps&lt;'div'&gt; &amp; {
+  /** Leave it out, and the component asks the browser. */
+  offline?: boolean;
+};
+
+/** Shows only while there is no connection. Say what happens with the changes of the person. */
+export function OfflineBar({ offline, children, className = '', ...rest }: OfflineBarProps) {
+  const lost = useSyncExternalStore(listen, () =&gt; !navigator.onLine, () =&gt; false);
+  return (
+    &lt;div {...rest} className={`kui-errors ${className}`.trim()} role=&quot;status&quot;&gt;
+      {(offline ?? lost) &amp;&amp; (
+        &lt;div className=&quot;ban&quot;&gt;
+          &lt;svg viewBox=&quot;0 0 16 16&quot; fill=&quot;none&quot; stroke=&quot;currentColor&quot; strokeWidth=&quot;1.5&quot; strokeLinecap=&quot;round&quot; aria-hidden=&quot;true&quot;&gt;&lt;path d=&quot;M1.5 6a9 9 0 0 1 4-2.2M14.5 6a9 9 0 0 0-3.2-1.9M4 8.6a5.5 5.5 0 0 1 2-1.2M12 8.6a5.5 5.5 0 0 0-1.4-1M8 12h.01M2 2l12 12&quot; /&gt;&lt;/svg&gt;
+          &lt;span&gt;{children}&lt;/span&gt;
+        &lt;/div&gt;
+      )}
+    &lt;/div&gt;
+  );
+}
+
+/** The line under a field that is wrong. Give the field aria-invalid, and aria-describedby with the id of this line. */
+export function FieldError({ children, className = '', ...rest }: ComponentProps&lt;'span'&gt; &amp; { id: string }) {
+  return &lt;span {...rest} className={`kui-errors m ${className}`.trim()}&gt;{sign}&lt;span&gt;{children}&lt;/span&gt;&lt;/span&gt;;
+}
+
+export type ErrorMessageProps = Omit&lt;ComponentProps&lt;'div'&gt;, 'title'&gt; &amp; {
+  title: ReactNode;
+  /** What to do about it. */
+  children: ReactNode;
+  actions?: readonly Action[];
+};
+
+/** Says what happened and how to go on. A screen reader reads it at once. */
+export function ErrorMessage({ title, children, actions = [], className = '', ...rest }: ErrorMessageProps) {
+  return (
+    &lt;div role=&quot;alert&quot; {...rest} className={`kui-errors fb2 ${className}`.trim()}&gt;
+      {sign}
+      &lt;div&gt;&lt;b&gt;{title}&lt;/b&gt;&lt;span&gt;{children}&lt;/span&gt;{actions.length &gt; 0 &amp;&amp; &lt;div className=&quot;ac&quot;&gt;{buttons(actions)}&lt;/div&gt;}&lt;/div&gt;
+    &lt;/div&gt;
+  );
+}</code></pre></div>
+<div class="k-code"><div class="k-ch"><h3>errors.css</h3><button type="button" class="k-btn" data-k-copy aria-label="Copy errors.css">Copy</button></div><pre tabindex="0" role="region" aria-label="errors.css"><code>/* Error states, from kindofui: https://kindofui.vercel.app/patterns/errors
+   SPDX-License-Identifier: MIT-0 */
+.kui-errors { --display: &quot;Bricolage Grotesque&quot;,system-ui,sans-serif; --body: &quot;Figtree&quot;,system-ui,sans-serif; position: relative; overflow-wrap: break-word; font: 15px/1.55 system-ui, sans-serif; color-scheme: light; color: #1a1f36; font-size: 11px; display: block; }
+/* fonts used (all on Google Fonts): Bricolage Grotesque, Figtree */
+.kui-errors, .kui-errors *, .kui-errors *::before, .kui-errors *::after { box-sizing: border-box; }
+.kui-errors button { font: inherit; cursor: pointer; }
+.kui-errors.nf { display: grid; align-content: center; justify-items: start; gap: 6px; }
+.kui-errors.nf b { font: 600 38px/1 var(--display); letter-spacing: -.03em; color: #1a1f36; }
+.kui-errors.nf span { color: #697386; line-height: 1.4; }
+.kui-errors .lk { border: 0; background: none; padding: 0; color: #0969da; font: 600 11.5px var(--body); cursor: pointer; }
+.kui-errors .lk:hover { text-decoration: underline; }
+.kui-errors svg { width: 14px; height: 14px; flex: none; margin-top: 1px; }
+.kui-errors .ban { background: #1f2328; color: #fff; border-radius: 6px; padding: 7px 9px; display: flex; gap: 7px; align-items: flex-start; line-height: 1.35; }
+.kui-errors label { font-weight: 600; margin-top: 4px; }
+.kui-errors input { border: 1px solid #df1b41; background: #fff; border-radius: 6px; padding: 7px 9px; font: 12.5px var(--body); font-variant-numeric: tabular-nums; color: #1a1f36; min-width: 0; box-shadow: 0 0 0 3px rgba(223,27,65,.12); }
+.kui-errors.m { color: #df1b41; display: flex; gap: 5px; align-items: flex-start; line-height: 1.35; margin-top: 5px; }
+.kui-errors.fb2 { border: 1px solid #e3e8ee; border-radius: 8px; padding: 9px 10px; display: flex; gap: 8px; align-items: flex-start; background: #fff; box-shadow: 0 1px 2px rgba(16,24,40,.06); }
+.kui-errors.fb2 &gt; svg { color: #df1b41; }
+.kui-errors.fb2 &gt; div { display: grid; gap: 2px; min-width: 0; }
+.kui-errors.fb2 b { font-size: 12px; }
+.kui-errors.fb2 span { color: #697386; line-height: 1.4; }
+.kui-errors .ac { display: flex; gap: 12px; margin-top: 4px; }</code></pre></div>
+<p>This is a React 19 component with TypeScript types. It uses only React and plain CSS. The files are yours, so you can change them.</p>
+</div>
+<div data-k-fw="Vue" hidden>
+<div class="k-code"><div class="k-ch"><h3>Install</h3><button type="button" class="k-btn" data-k-copy aria-label="Copy Install">Copy</button></div><pre tabindex="0" role="region" aria-label="Install" class="k-wrap"><code>npx shadcn add https://kindofui.vercel.app/r/errors.json</code></pre></div>
+<p>Run the command in the folder of your project. It adds one file: <code>src/kindofui/errors.js</code>. <a href="/parts/errors.js" download>Or download the file.</a></p>
+<div class="k-code"><div class="k-ch"><h3>Use in Vue</h3><button type="button" class="k-btn" data-k-copy aria-label="Copy Use in Vue">Copy</button></div><pre tabindex="0" role="region" aria-label="Use in Vue" class="k-wrap"><code>&lt;script setup&gt;
+import './kindofui/errors.js';
+&lt;/script&gt;
+
+&lt;template&gt;
+  &lt;component is=&quot;kui-errors&quot; /&gt;
+&lt;/template&gt;</code></pre></div>
+<p>This is a custom element: one file that makes a new HTML tag. The text and data are fixed until you edit the file. The CSS of your page does not style the parts inside it. A value that a person enters does not go out with your form.</p>
+</div>
 <h2 class="k-h">More in Components and UX patterns</h2>
 <ul class="k-links">
 <li><a href="/patterns/loaders">Loaders &amp; progress</a><span>Spinners for short unknown waits, progress bars and rings when you know how far along it is, and buttons that show they're working.</span></li>
@@ -169,13 +426,132 @@ Use the kindofui reference code below for the look and behaviour. Adapt it to my
 </div>
 <script>
 (() => {
+/* ---------- Break it, the button: only the open card and the pattern page have it. The first press loads the tool (src/break/break-it.js) ---------- */
+/* stands under the demo, in one bar with the State menu. code() gives the html, css and js that visitors copy. Returns a switch: true puts the bar in, false takes it out */
+function breakBar(stage, id, code) {
+  if (/^(kinetic|genz)$/.test(id)) return () => {};   /* a moving band of words and a collage: nothing to press, and their words run over the edges on purpose */
+  const root = document.createElement('div'); root.className = 'brk'; root.innerHTML = '<div class="brk-bar"><button type="button" class="brk-open" aria-expanded="false">Break it</button></div><p class="brk-say" role="status">Put this demo under stress. The result is measured here, in your browser.</p>';
+  const open = root.querySelector('button'), line = root.querySelector('p'); let tool = null, menu = null;
+  const load = () => window.kuiBreakIt ? 0 : new Promise((ok, no) => { const s = document.createElement('script'); s.src = '/patterns/break-it.js'; s.onload = ok; s.onerror = () => { s.remove(); no(); }; document.head.append(s); });
+  open.addEventListener('click', async () => { if (!tool) { try { await load(); } catch (_) { root.classList.remove('brk-two'); line.textContent = 'This tool did not load. Check the network, then press the button again.'; return; } root.classList.toggle('brk-two', !!menu); tool = tool || window.kuiBreakIt(stage, id, code, root); } tool(open.ariaExpanded !== 'true'); });
+  return on => { if (!on) { if (tool) tool(false); if (menu) stage.after(menu); root.remove(); return; }
+    menu = stage.parentNode.querySelector('.state-menu'); stage.after(root); if (!menu) return; root.prepend(menu); root.classList.add('brk-two');
+    /* "Long text" is in this bar, where it works together with the other stresses. The State menu keeps it in the code and in the prompt */
+    const o = [...menu.querySelectorAll('option')].find(x => x.textContent === 'Long text'); if (o) o.remove(); };
+}
+const st = document.querySelector('.k-demo .stage'), c = n => { const p = document.querySelector('[data-k-fw="HTML"] pre[aria-label="' + n + '"]'); return p ? p.textContent : ''; };
+breakBar(st, 'errors', () => ({ html: c('HTML'), css: c('CSS'), js: c('JavaScript') }))(true);
+/* ---------- A demo that scrolls and holds nothing to focus: its frame takes the focus, so the arrow keys scroll it in every browser ---------- */
+/* Also on the pattern pages. Only while it scrolls. Copied code does not have it. A card is measured when it comes near the screen, not when the page loads */
+function rollKeys(stages) {
+  const FOC = 'a[href],button,input,select,textarea,summary,[tabindex],[contenteditable=true]', mine = new WeakMap();
+  const rolls = e => { const h = e.scrollHeight > e.clientHeight + 1, w = e.scrollWidth > e.clientWidth + 1; if ((!h && !w) || !e.clientWidth) return false; const c = e.ownerDocument.defaultView.getComputedStyle(e); return (h && /auto|scroll/.test(c.overflowY)) || (w && /auto|scroll/.test(c.overflowX)); };
+  const holds = e => [...e.querySelectorAll(FOC)].some(x => !mine.has(x) && x.tabIndex >= 0 && !x.disabled && x.checkVisibility({ visibilityProperty: true }));
+  function check(st) {
+    /* the keys of a list box or a menu come from its own control */
+    const all = [st, ...st.querySelectorAll('*')], on = all.filter(e => rolls(e) && (mine.has(e) || !e.matches('[tabindex="0"],input,select,textarea,[role=listbox],[role=menu]')) && !e.closest('[aria-hidden=true],[inert]') && !holds(e));
+    for (const e of all) {
+      if (on.includes(e)) { const add = mine.get(e) || {}; mine.set(e, add);
+        if (!e.hasAttribute('role') && /^(DIV|SPAN|PRE|FIGURE)$/.test(e.tagName)) add.role = 'group';
+        if (!e.hasAttribute('aria-label') && !e.hasAttribute('aria-labelledby')) add['aria-label'] = e === st ? 'Demo, scrolls' : 'Part of the demo, scrolls';
+        Object.assign(add, { tabindex: '0', 'data-roll': '' }); for (const k in add) if (e.getAttribute(k) !== add[k]) e.setAttribute(k, add[k]);
+      } else if (mine.has(e) && e !== e.ownerDocument.activeElement) { for (const k in mine.get(e)) e.removeAttribute(k); mine.delete(e); }
+    }
+  }
+  const wait = new Set(), soon = st => { if (!st || wait.has(st)) return; wait.add(st); setTimeout(() => { wait.delete(st); check(st); }, 300); };
+  const size = new ResizeObserver(es => es.forEach(x => soon(x.target)));
+  const words = new MutationObserver(ms => ms.forEach(m => soon((m.target.closest ? m.target : m.target.parentElement).closest('.stage'))));
+  const near = new IntersectionObserver(es => es.forEach(x => { if (!x.isIntersecting) return; near.unobserve(x.target); check(x.target); size.observe(x.target); words.observe(x.target, { childList: true, subtree: true, attributes: true, attributeFilter: ['hidden', 'data-state'] }); }), { rootMargin: '200px 0px' });
+  stages.forEach(st => near.observe(st));
+  return check;
+}
+window.kuiRolls = rollKeys([st]);
+})();
+</script>
+<script>
+(() => {
+/* Count: the characters that a failed send takes out of the field. The text is written in advance, so typing speed and method do not matter. */
+const PAIR = {
+  task: 'The repair report is already written. Press Send. The first try fails.',
+  count: 'The page counts the characters that you must write again.', unit: ['character to write again', 'characters to write again'],
+  bad: 'clears the text when the send fails.', good: 'keeps the text.',
+  why: 'The failure is not the fault of the person. It must not cost them their work.',
+  fine: 'The field holds a secret, such as a password or the security code of a card.',
+  same: 'Start again, and leave the text in the field before you press Send.',
+  run(st, bad, report) {
+    let tries = 0;
+    st.innerHTML = '<h3>Report a repair</h3><p class="kp-sub">Flat 12, Mill Lane</p><label for="kp-msg">What is the problem?</label><textarea id="kp-msg" rows="4"></textarea><button type="button" class="kp-go">Send</button><p role="alert"></p>';
+    const t = st.querySelector('textarea'), say = st.querySelector('[role=alert]');
+    t.value = 'The kitchen tap drips all night. I closed the valve under the sink, but it still leaks. I am home on Tuesday after 3 pm.';
+    st.querySelector('.kp-go').addEventListener('click', () => {
+      const had = t.value.length;
+      if (!had) { say.textContent = 'Write the problem first.'; return; }
+      if (tries++) { say.textContent = 'Report sent.'; return; }
+      if (bad) t.value = '';
+      say.textContent = 'The report was not sent. Check your connection and try again.';
+      report(had - t.value.length);
+    });
+  }
+};
+/* "Try both versions": one runner for every pair. scripts/pattern-pages.cjs puts it in a page together with the one PAIR of that page.
+   PAIR.run(st, bad, report) draws one version in st. `bad` is the only thing that it gets, so only one thing can change between A and B.
+   It calls report(n) with the one number that it measured, and it can return a function that stops its timers. A lower number is always better.
+   PAIR.src is [name, address] of the source for the better version. Without it, the page says that this is our own advice.
+   Both versions live outside .stage, so they never enter the copied code, the prompts, p/ or patterns.json. */
+const box = document.getElementById('kp-box'), badV = PAIR.flip ? 'B' : 'A', goodV = PAIR.flip ? 'A' : 'B', other = v => v === 'A' ? 'B' : 'A';
+box.innerHTML = `<div class="kp-bar" role="group" aria-label="Version"><button type="button" class="k-btn" data-v="A">Version A</button><button type="button" class="k-btn" data-v="B">Version B</button><button type="button" class="k-btn kp-again">Start again</button></div>
+<div class="kp-st" role="group" tabindex="-1"></div>
+<dl class="kp-res"><div><dt>Version A</dt><dd data-r="A">Not tried</dd></div><div><dt>Version B</dt><dd data-r="B">Not tried</dd></div></dl>
+<p class="kp-say" role="status"></p>
+<div class="kp-acts"><button type="button" class="k-btn kp-next" hidden></button><button type="button" class="k-btn kp-show">Just show me</button></div>
+<div class="kp-why" role="group" aria-label="The difference" tabindex="-1" hidden></div>`;
+const kp = s => box.querySelector(s), st = kp('.kp-st'), next = kp('.kp-next'), got = {};
+let cur = 'A', halt = null, told = false, run = 0;
+const words = n => PAIR.unit[n === 1 ? 0 : 1];
+function draw(v) {
+  cur = v; if (halt) halt(); const me = ++run; let done = false;
+  st.replaceChildren(); st.scrollTop = 0; st.toggleAttribute('data-bad', v === badV); st.setAttribute('aria-label', 'Version ' + v);
+  box.querySelectorAll('[data-v]').forEach(b => b.setAttribute('aria-pressed', b.dataset.v === v));
+  halt = PAIR.run(st, v === badV, n => { if (done || me !== run) return; done = true; result(v, n); }) || null;
+  offer();
+}
+/* the button for the next step: the version that has no result yet, or the better version at the end */
+function offer() {
+  const v = told ? goodV : other(cur); next.hidden = told ? cur === goodV : !(cur in got) || v in got;
+  next.dataset.to = v; next.textContent = told ? `Open version ${v}, the better one` : `Try version ${v}`;
+}
+function result(v, n) {
+  got[v] = n; const d = kp(`[data-r="${v}"]`), b = document.createElement('b'); b.textContent = n.toLocaleString('en'); d.replaceChildren(b, words(n));
+  if (!('A' in got && 'B' in got)) kp('.kp-say').textContent = `Version ${v}: ${n.toLocaleString('en')} ${words(n)}. Now do the same task in version ${other(v)}.`;
+  else { why(); kp('.kp-say').textContent = got[badV] > got[goodV] ? `Version ${goodV} is the better one. These are only your own two numbers, and one try proves little.` : 'Your two results do not show the difference. ' + PAIR.same; }
+  offer();
+}
+function why() {
+  const from = PAIR.src ? `<a href="${PAIR.src[1]}" rel="noopener">${PAIR.src[0]}</a>` : 'This is our own advice.'; told = true; kp('.kp-show').hidden = true; const w = kp('.kp-why'); w.hidden = false;
+  w.innerHTML = `<dl class="k-facts"><div><dt>The one difference</dt><dd>Version ${badV} ${PAIR.bad} Version ${goodV} ${PAIR.good}</dd></div><div><dt>Why it matters</dt><dd>${PAIR.why}</dd></div><div><dt>When version ${badV} is fine</dt><dd>${PAIR.fine}</dd></div><div><dt>Source</dt><dd>${from}</dd></div></dl>`;
+}
+kp('.kp-bar').addEventListener('click', e => { const b = e.target.closest('button'); if (b) draw(b.dataset.v || cur); });
+next.addEventListener('click', () => { draw(next.dataset.to); st.focus({ preventScroll: true }); st.scrollIntoView({ block: 'nearest' }); });
+kp('.kp-show').addEventListener('click', () => { why(); draw(goodV); kp('.kp-say').textContent = `This is version ${goodV}, the better one. You can still do the task in both versions.`; kp('.kp-why').focus({ preventScroll: true }); });
+draw('A');
+})();
+</script>
+<script>
+(() => {
   const say = document.getElementById('k-say');
   document.querySelectorAll('[data-k-copy]').forEach(b => b.addEventListener('click', async () => {
-    const pre = b.closest('.k-code').querySelector('pre'); let ok = true;
+    const pre = b.closest('.k-code,.k-add').querySelector('pre'); let ok = true;
     try { await navigator.clipboard.writeText(pre.textContent); } catch (_) { ok = false; const r = document.createRange(); r.selectNodeContents(pre); const s = getSelection(); s.removeAllRanges(); s.addRange(r); }
     b.textContent = ok ? 'Copied' : 'Press Ctrl+C'; say.textContent = ok ? 'Copied' : 'The text is selected. Press Ctrl+C to copy it.';
     setTimeout(() => { b.textContent = 'Copy'; say.textContent = ''; }, 2000);
   }));
+})();
+(() => {
+  const pick = document.getElementById('k-pick'), show = v => document.querySelectorAll('[data-k-fw]').forEach(e => { e.hidden = e.dataset.kFw !== v; });
+  pick.hidden = false; let v = null; try { v = localStorage.getItem('kui-code'); } catch (_) {}
+  const old = [...pick.querySelectorAll('input')].find(i => i.value === v); if (old) old.checked = true;
+  show(pick.querySelector('input:checked').value);
+  pick.addEventListener('change', e => { show(e.target.value); try { localStorage.setItem('kui-code', e.target.value); } catch (_) {} });
 })();
 </script>
 </body>

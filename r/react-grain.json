@@ -1,0 +1,25 @@
+{
+ "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+ "name": "react-grain",
+ "type": "registry:item",
+ "title": "Grain / noise texture for React",
+ "description": "A fine film-like noise over gradients and flat colors. It removes the \"too digital\" look and hides color banding.",
+ "categories": [
+  "styles"
+ ],
+ "files": [
+  {
+   "path": "react/grain.tsx",
+   "type": "registry:file",
+   "target": "~/src/kindofui/react/grain.tsx",
+   "content": "// Grain / noise texture, from kindofui: https://kindofui.vercel.app/patterns/grain\n// SPDX-License-Identifier: MIT-0\n'use client';\nimport type { ComponentProps, CSSProperties } from 'react';\nimport './grain.css';\n\nexport type GrainProps = ComponentProps<'div'> & {\n  /** How strong the grain is, from 0 to 1. */\n  amount?: number;\n};\n\n/** Puts fine noise on its background, so a gradient looks like paper or film. Give it the background with style or className. The children stay clean. */\nexport function Grain({ amount = .9, className = '', style, children, ...rest }: GrainProps) {\n  return (\n    <div {...rest} className={`kui-grain ${className}`.trim()} style={{ '--grain': amount, ...style } as CSSProperties}>\n      <div className=\"tx\" style={{ zIndex: 1 }}>{children}</div>\n    </div>\n  );\n}\n"
+  },
+  {
+   "path": "react/grain.css",
+   "type": "registry:file",
+   "target": "~/src/kindofui/react/grain.css",
+   "content": "/* Grain / noise texture, from kindofui: https://kindofui.vercel.app/patterns/grain\n   SPDX-License-Identifier: MIT-0 */\n.kui-grain { --mono: \"JetBrains Mono\",ui-monospace,monospace; position: relative; overflow-wrap: break-word; font: 15px/1.55 system-ui, sans-serif; color-scheme: light; place-items: safe center; display: block; }\n/* fonts used (all on Google Fonts): JetBrains Mono, DM Serif Display */\n.kui-grain, .kui-grain *, .kui-grain *::before, .kui-grain *::after { box-sizing: border-box; }\n.kui-grain::after { content: \"\"; position: absolute; background-image: url(\"data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E\"); mix-blend-mode: overlay; pointer-events: none; inset: 0; opacity: var(--grain); }\n.kui-grain::before { position: absolute; left: 50%; top: 0; bottom: 0; border-left: 1px dashed rgba(0,0,0,.3); content: none; }\n.kui-grain .tx { position: relative; }\n.kui-grain .ti { margin: 0; font: 400 38px/1 \"DM Serif Display\",serif; }\n.kui-grain p { margin: 6px 0 0; font-size: 12px; }\n"
+  }
+ ],
+ "docs": "React 19 and TypeScript. Import from ./kindofui/react/grain. Help: https://kindofui.vercel.app/patterns/grain"
+}

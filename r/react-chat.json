@@ -1,0 +1,25 @@
+{
+ "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+ "name": "react-chat",
+ "type": "registry:item",
+ "title": "Conversational UI for React",
+ "description": "Users chat to complete tasks, with quick-reply buttons for common answers.",
+ "categories": [
+  "interaction"
+ ],
+ "files": [
+  {
+   "path": "react/chat.tsx",
+   "type": "registry:file",
+   "target": "~/src/kindofui/react/chat.tsx",
+   "content": "// Conversational UI, from kindofui: https://kindofui.vercel.app/patterns/chat\n// SPDX-License-Identifier: MIT-0\n'use client';\nimport { useEffect, useRef, useState } from 'react';\nimport type { ComponentProps, ReactNode } from 'react';\nimport './chat.css';\n\nexport type ChatMessage = { id: string | number; from: 'me' | 'other'; text: ReactNode };\n\nexport type ChatProps = Omit<ComponentProps<'div'>, 'title' | 'children'> & {\n  title: ReactNode;\n  messages: readonly ChatMessage[];\n  onSend: (text: string) => void;\n  /** Buttons under the last message. A press sends the text of the button. A double click sends it once. */\n  quickReplies?: readonly string[];\n  placeholder?: string;\n};\n\nexport function Chat({ title, messages, onSend, quickReplies = [], placeholder = 'Type a message', className = '', ...rest }: ChatProps) {\n  const [text, setText] = useState('');\n  const log = useRef<HTMLDivElement>(null);\n\n  // The last message is always in view.\n  useEffect(() => { log.current?.scrollTo({ top: log.current.scrollHeight }); }, [messages.length]);\n\n  return (\n    <div {...rest} className={`kui-chat ${className}`.trim()}>\n      <div className=\"hd\"><i aria-hidden=\"true\" />{title}</div>\n      <div ref={log} className=\"log\" role=\"log\" aria-label=\"Messages\" tabIndex={0}>\n        {messages.map(m => <div key={m.id} className={m.from === 'me' ? 'm u' : 'm b'}>{m.text}</div>)}\n        {quickReplies.length > 0 && <div className=\"qr\">{quickReplies.map(q => <button key={q} type=\"button\" onClick={e => { if (e.detail < 2) onSend(q); }}>{q}</button>)}</div>}\n      </div>\n      <form onSubmit={e => { e.preventDefault(); if (text.trim()) { onSend(text.trim()); setText(''); } }}>\n        <input value={text} onChange={e => setText(e.target.value)} placeholder={placeholder} aria-label=\"Message\" autoComplete=\"off\" />\n        <button type=\"submit\">Send</button>\n      </form>\n    </div>\n  );\n}\n"
+  },
+  {
+   "path": "react/chat.css",
+   "type": "registry:file",
+   "target": "~/src/kindofui/react/chat.css",
+   "content": "/* Conversational UI, from kindofui: https://kindofui.vercel.app/patterns/chat\n   SPDX-License-Identifier: MIT-0 */\n.kui-chat, .kui-chat *, .kui-chat *::before, .kui-chat *::after { box-sizing: border-box; }\n.kui-chat { position: relative; overflow-wrap: break-word; font: 15px/1.55 system-ui, sans-serif; color-scheme: light; background: #fff; display: grid; grid-template-rows: auto 1fr auto; grid-template-columns: minmax(0,1fr); font-size: 12px; color: #1f2430; height: 290px; border: 1px solid #e3e6ec; border-radius: 10px; overflow: hidden; }\n.kui-chat button { font: inherit; cursor: pointer; }\n.kui-chat .hd { padding: 9px 12px; border-bottom: 1px solid #eef0f3; display: flex; gap: 8px; align-items: center; font-weight: 600; }\n.kui-chat .hd i { width: 22px; height: 22px; border-radius: 50%; background: linear-gradient(135deg,#3557e0,#22c1c3); }\n.kui-chat .log { overflow-y: auto; padding: 10px 12px; display: flex; flex-direction: column; gap: 7px; }\n.kui-chat .m { max-width: 78%; padding: 7px 10px; border-radius: 14px; line-height: 1.35; overflow-wrap: anywhere; }\n.kui-chat .m.u { align-self: flex-end; background: #3557e0; color: #fff; border-bottom-right-radius: 4px; }\n.kui-chat .m.b { align-self: flex-start; background: #eef0f4; border-bottom-left-radius: 4px; }\n.kui-chat .qr { display: flex; gap: 5px; flex-wrap: wrap; }\n.kui-chat .qr button { border: 1px solid #3557e0; color: #3557e0; background: #fff; border-radius: 999px; padding: 3px 9px; font-size: 11px; }\n.kui-chat form { display: flex; gap: 6px; padding: 8px; border-top: 1px solid #eef0f3; }\n.kui-chat input { flex: 1; min-width: 0; border: 1px solid #d6dae1; border-radius: 999px; padding: 6px 12px; font: inherit; }\n.kui-chat form button { border: 0; background: #3557e0; color: #fff; border-radius: 999px; padding: 0 14px; }\n"
+  }
+ ],
+ "docs": "React 19 and TypeScript. Import from ./kindofui/react/chat. Help: https://kindofui.vercel.app/patterns/chat"
+}

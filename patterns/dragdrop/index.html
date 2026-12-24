@@ -6,6 +6,7 @@
 <script>try{var kt=localStorage.getItem("kui-theme");if(kt==="light"||kt==="dark")document.documentElement.setAttribute("data-theme",kt)}catch(e){}</script>
 <script>window.va=window.va||function(){(window.vaq=window.vaq||[]).push(arguments)};</script>
 <script defer src="/_vercel/insights/script.js"></script>
+<script>addEventListener("load",function(){try{navigator.serviceWorker.register("/sw.js").catch(function(){})}catch(e){}})</script>
 <title>Drag and drop reorder: live demo, when to use it and code | kindofui</title>
 <meta name="description" content="People grab a handle and drag items into a new order. The numbers update after each drop.">
 <link rel="canonical" href="https://kindofui.vercel.app/patterns/dragdrop">
@@ -34,7 +35,7 @@ body{margin:0;background:var(--k-bg);color:var(--k-fg);font:400 16px/1.6 Figtree
 .k-page a{color:var(--k-fg);text-underline-offset:3px}
 .k-top nav a{font-size:14px;font-weight:500;text-decoration:none}
 .k-page a:hover{text-decoration:underline}
-.k-page a:focus-visible,.k-btn:focus-visible,.k-code pre:focus-visible{outline:2px solid var(--k-accent);outline-offset:2px}
+.k-page a:focus-visible,.k-btn:focus-visible,.k-code pre:focus-visible,.k-add pre:focus-visible{outline:2px solid var(--k-accent);outline-offset:2px}
 .k-sec{margin:0 0 4px;font-size:14px;color:var(--k-muted)}
 .k-page h1{margin:0 0 12px;font:700 39px/1.12 "Bricolage Grotesque",system-ui,sans-serif;letter-spacing:-.02em;overflow-wrap:anywhere}
 .k-page h2.k-h{margin:40px 0 12px;font:700 25px/1.15 "Bricolage Grotesque",system-ui,sans-serif;letter-spacing:-.01em}
@@ -43,31 +44,64 @@ body{margin:0;background:var(--k-bg);color:var(--k-fg);font:400 16px/1.6 Figtree
 .k-facts{margin:24px 0 0}
 .k-facts div{padding:12px 0;border-bottom:1px solid var(--k-line)}
 .k-facts dt{font-weight:600}
-.k-facts dd{margin:0;color:var(--k-muted)}
-.k-code{margin:0 0 20px}
+.k-facts dd{margin:0;color:var(--k-muted);overflow-wrap:anywhere}
+.k-facts ul{margin:0;padding:0 0 0 20px}
+.k-facts li{margin:2px 0}
+.k-sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.k-code,.k-add{margin:0 0 20px}
 .k-ch{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:8px}
 .k-ch h3{margin:0;font:600 16px/1.4 Figtree,system-ui,sans-serif}
-.k-code pre{margin:0;max-height:360px;overflow:auto;padding:14px;border:1px solid var(--k-line);border-radius:10px;background:var(--k-surface);color:var(--k-fg);font:13px/1.55 "JetBrains Mono",ui-monospace,monospace;tab-size:2}
+.k-code pre,.k-add pre{margin:0;max-height:360px;overflow:auto;padding:14px;border:1px solid var(--k-line);border-radius:10px;background:var(--k-surface);color:var(--k-fg);font:13px/1.55 "JetBrains Mono",ui-monospace,monospace;tab-size:2}
 .k-code pre.k-wrap{white-space:pre-wrap;overflow-wrap:anywhere}
+.k-more summary{display:list-item;padding:10px 0;font-weight:600;cursor:pointer}
+.k-more p{margin:0 0 12px;color:var(--k-muted)}
 .k-btn{min-height:36px;padding:0 12px;border:1px solid var(--k-line);border-radius:10px;background:var(--k-surface);color:var(--k-fg);font:500 14px/1.2 Figtree,system-ui,sans-serif;cursor:pointer}
 .k-btn:hover{border-color:var(--k-field)}
+.k-pick{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin:0 0 20px;padding:0;border:0;min-width:0}
+.k-pick[hidden],[data-k-fw][hidden]{display:none}
+.k-pick legend{float:left;margin-right:4px;padding:0;color:var(--k-muted)}
+.k-pick label{position:relative}
+.k-pick input{position:absolute;opacity:0;width:1px;height:1px}
+.k-pick span{display:inline-flex;align-items:center;min-height:36px;padding:0 14px;border:1px solid var(--k-line);border-radius:10px;background:var(--k-surface);font:500 14px/1.2 Figtree,system-ui,sans-serif;cursor:pointer}
+.k-pick input:checked+span{background:var(--k-fg);border-color:var(--k-fg);color:var(--k-bg)}
+.k-pick input:focus-visible+span{outline:2px solid var(--k-accent);outline-offset:2px}
+[data-k-fw]>p{margin:0 0 20px}
+[data-k-fw]>p code{font:14px/1.5 "JetBrains Mono",ui-monospace,monospace;overflow-wrap:anywhere}
+.k-shot{margin:6px 0 4px}
+.k-shot>a{display:block;width:fit-content;max-width:100%}
+.k-shot>a[hidden]{display:none}
+.k-shot img{display:block;max-width:100%;height:auto;border:1px solid var(--k-line);border-radius:8px;box-sizing:border-box}
+.k-shot figcaption{margin-top:10px}
+.k-shot figcaption p{margin:0 0 4px}
+.k-shot .k-small{font-size:14px}
+.k-shot b{font-weight:600;color:var(--k-fg)}
 .k-links{list-style:none;margin:0;padding:0}
 .k-links li{border-bottom:1px solid var(--k-line);padding:4px 0 10px}
 .k-links span{display:block;font-size:14px;color:var(--k-muted)}
 .k-wide .k-links{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,340px),1fr));gap:0 32px}
+.k-keys dl{margin:0}
+.k-keys dl>div{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2fr);gap:0 20px;padding:8px 0;border-bottom:1px solid var(--k-line)}
+.k-keys dd{margin:0;color:var(--k-muted)}
+.k-keys h3{margin:20px 0 4px;font:600 16px/1.4 Figtree,system-ui,sans-serif}
+.k-keys kbd{display:inline-block;padding:0 7px;border:1px solid var(--k-line);border-radius:6px;background:var(--k-surface);font:500 14px/1.6 Figtree,system-ui,sans-serif;white-space:nowrap}
+.k-keys p{margin:12px 0 0;font-size:14px;color:var(--k-muted)}
 .k-foot{margin-top:48px;font-size:14px;color:var(--k-muted)}
 @media (max-width:640px){.k-page h1{font-size:31px}.k-lead{font-size:16px}}
-@media (pointer:coarse){.k-btn{min-height:44px}}
+@media (max-width:430px){.k-keys dl>div{grid-template-columns:minmax(0,1fr)}}
+@media (pointer:coarse){.k-btn,.k-pick span{min-height:44px}}
+@media (forced-colors:active){.k-pick input:checked+span{forced-color-adjust:none;background:Highlight;color:HighlightText}}
 @media (prefers-reduced-motion:reduce){.k-demo *,.k-demo *::before,.k-demo *::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}}
 </style>
 <style>
 :root { --mono: "JetBrains Mono",ui-monospace,monospace; }
 /* fonts used (all on Google Fonts): JetBrains Mono */
+/* the tag styles of your page do not change this demo */
+.s-dnd :where(button, ol, li, b, i, small) { all: revert; }
 /* base styles the site gives every demo (scoped to this demo) */
 .s-dnd, .s-dnd *, .s-dnd *::before, .s-dnd *::after { box-sizing: border-box; }
-.s-dnd { position: relative; height: 290px; border-bottom: 1px solid transparent; overflow: hidden; font: 15px/1.55 system-ui, sans-serif; color: #1f2430; color-scheme: light; }
+.s-dnd { position: relative; height: 290px; border-bottom: 1px solid transparent; overflow: hidden auto; overflow-wrap: break-word; font: 15px/1.55 system-ui, sans-serif; color: #1f2430; color-scheme: light; }
 .s-dnd button { font: inherit; cursor: pointer; }
-.s-dnd { background: #f3f4f7; color: #1f2430; padding: 10px 18px; display: grid; gap: 6px; align-content: start; font-size: 12px; }
+.s-dnd { overflow-wrap: anywhere; background: #f3f4f7; color: #1f2430; padding: 10px 18px 6px; display: grid; gap: 6px; align-content: start; font-size: 12px; }
 .s-dnd ol { list-style: none; margin: 0; padding: 0; display: grid; gap: 4px; counter-reset: n; }
 .s-dnd li { background: #fff; border-radius: 8px; padding: 4px 10px; display: flex; gap: 10px; align-items: center; box-shadow: 0 1px 2px rgba(0,0,0,.06); }
 .s-dnd li::before { counter-increment: n; content: counter(n); width: 14px; color: #6e6e6e; font: 11px var(--mono); }
@@ -78,13 +112,71 @@ body{margin:0;background:var(--k-bg);color:var(--k-fg);font:400 16px/1.6 Figtree
 .s-dnd .ti { display: grid; flex: 1; }
 .s-dnd small { color: #6e6e6e; }
 .s-dnd li.up { outline: 2px solid #3557e0; }
-.s-dnd .sortable-ghost { opacity: .4; }
+.s-dnd .drag { position: relative; z-index: 1; opacity: .85; cursor: grabbing; }
 
+</style>
+<style>
+/* ---------- State menu (outside the demo, in the colours of the page) and the parts that a state puts in a demo ---------- */
+.state-menu{display:flex;flex-wrap:wrap;gap:6px 16px;align-items:center;padding:10px 20px;border-bottom:1px solid var(--k-line,var(--line,#d5dae2));background:var(--k-surface,var(--surface,#fff));color:var(--k-muted,var(--muted,#596273));font:400 14px/1.5 system-ui,sans-serif;font-family:var(--body,Figtree,system-ui,sans-serif)}
+.state-menu[hidden]{display:none}
+.state-menu label{display:flex;gap:8px;align-items:center;font-weight:500;color:var(--k-fg,var(--fg,#151821))}
+.state-menu select{min-height:36px;padding:0 8px;border:1px solid var(--k-field,var(--field-line,#6f7888));border-radius:8px;background:var(--k-surface,var(--surface,#fff));color:inherit;font:inherit}
+.state-menu p{flex:1 1 300px;min-width:0;min-height:42px;margin:0;font:inherit}
+.state-menu b{font-weight:600;color:var(--k-fg,var(--fg,#151821))}
+.state-menu select:focus-visible{outline:2px solid var(--k-accent,var(--accent,#3557e0));outline-offset:2px}
+.state-off,.stage[data-state] :is(.bad,.fail){display:none!important}
+.state-box,.state-line{font:500 12.5px/1.45 system-ui,sans-serif;color:#1f2430;text-align:left}
+.state-box p,.state-line p{margin:0;outline-offset:2px}
+.state-box:not(tbody){display:grid;gap:8px;align-content:start;justify-items:start;width:100%;padding:10px}
+tbody.state-box p{padding-top:8px;white-space:normal}
+.state-line{position:sticky;bottom:0;left:0;flex:none;display:flex;flex-wrap:wrap;gap:4px 12px;align-items:center;justify-content:space-between;width:100%;padding:6px 10px;background:#fff}
+.state-line p{flex:1 1 120px}
+:is(.state-box,.state-line) button{flex:none;min-height:32px;padding:4px 11px;border:1px solid #868e9c;border-radius:7px;background:#fff;color:#1f2430;font:inherit;cursor:pointer}
+tbody.state-box button{margin:8px 0}
+:is(.state-box,.state-line) button[aria-disabled="true"]{color:#5b6475;border-color:#d5dae2;cursor:default}
+.state-bones{height:auto}
+div.state-bones{display:flex;gap:12px;justify-content:space-between;width:100%;padding:5px 0}
+.state-bones i{display:block;height:10px;border-radius:4px;background:#e3e7ee;animation:state-wait 1.6s ease-in-out infinite}
+div.state-bones i:first-child{width:52%}div.state-bones i{width:18%}
+@keyframes state-wait{50%{opacity:.5}}
+@media (hover:hover){:is(.state-box,.state-line) button:not([aria-disabled]):hover{background:#f3f5f8}}
+@media (pointer:coarse){.state-menu select{min-height:44px;font-size:16px}:is(.state-box,.state-line) button{min-height:36px}}
+@media (prefers-reduced-motion:reduce){.state-bones i{animation:none}}
+.s-dnd .state-line,.s-set .state-line,.s-dash .state-line,.s-tagin>.state-line{padding:0;background:none}
+.s-dnd[data-state]:not([data-state="Normal"])>small{display:none}
+.s-dnd[data-state]:not([data-state="Normal"],[data-state="Long text"]) ol{gap:2px}
+.s-dnd[data-state]:not([data-state="Normal"],[data-state="Long text"]) li{padding-block:0}
+.s-dnd[data-state="No permission"] .h{visibility:hidden}
+</style>
+<style>
+/* ---------- Break it: the bar under the open demo, in the look of the State menu (src/js/30-break-it.js) ---------- */
+.brk{display:flex;flex-wrap:wrap;gap:6px 16px;align-items:center;padding:10px 20px;border-bottom:1px solid var(--k-line,var(--line,#d5dae2));background:var(--k-surface,var(--surface,#fff));color:var(--k-muted,var(--muted,#596273));font:400 14px/1.5 system-ui,sans-serif;font-family:var(--body,Figtree,system-ui,sans-serif)}
+.brk .state-menu{flex:1 1 420px;padding:0;border:0;background:none}
+.brk-bar,.brk-set{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+.brk-set[hidden],.brk-set [hidden],.brk-in .state-menu,.brk-two:not(.brk-in) .brk-say{display:none}
+.brk button{min-height:36px;padding:0 12px;border:1px solid var(--k-field,var(--field-line,#6f7888));border-radius:8px;background:var(--k-surface,var(--surface,#fff));color:var(--k-fg,var(--fg,#151821));font:inherit;font-weight:500;cursor:pointer}
+.brk button[aria-pressed="true"]{border-color:var(--k-fg,var(--fg,#151821));background:var(--k-fg,var(--fg,#151821));color:var(--k-surface,var(--surface,#fff))}
+.brk .brk-reset{padding:0 4px;border-color:transparent;text-decoration:underline;text-underline-offset:3px}
+.brk .brk-reset[aria-disabled="true"]{color:var(--k-muted,var(--muted,#596273));text-decoration:none;cursor:default}
+.brk button:focus-visible{outline:2px solid var(--k-accent,var(--accent,#3557e0));outline-offset:2px}
+.brk-say{flex:1 1 300px;min-width:0;margin:0;font:inherit;overflow-wrap:anywhere}
+.brk-in .brk-bar{flex:1 1 100%}
+.brk-in .brk-say{min-height:42px;color:var(--k-fg,var(--fg,#151821))}
+.brk-away{display:none!important}
+.brk-box{position:relative;border-bottom:1px solid var(--k-line,var(--line,#d5dae2))}
+.brk-frame{position:absolute;top:0;left:0;display:block;width:100%;height:290px;margin:0 auto;border:0;visibility:hidden;background:#fff;color-scheme:light}
+.brk-frame.brk-on{position:static;visibility:visible}
+.brk-frame.brk-off{pointer-events:none}
+@media (pointer:coarse){.brk button{min-height:44px}}
+@media (forced-colors:active){.brk button[aria-pressed="true"]{forced-color-adjust:none;background:Highlight;color:HighlightText}}
+/* ---------- The focus ring of a demo that scrolls can be seen: inside the frame, or around a row in it (src/js/31-scroll-keys.js) ---------- */
+[data-roll]:focus-visible{outline:2px solid var(--ring,#3557e0);outline-offset:2px}
+.stage[data-roll]:focus-visible{outline-offset:-3px}
 </style>
 </head>
 <body>
 <div class="k-page">
-<header class="k-top"><a class="k-brand" href="/">kindofui</a><nav aria-label="Site"><a href="/patterns/">All patterns</a><a href="https://github.com/xeyynon/kindofUI">GitHub</a></nav></header>
+<header class="k-top"><a class="k-brand" href="/">kindofui</a><nav aria-label="Site"><a href="/patterns/">All patterns</a><a href="/guides/">Guides</a><a href="https://github.com/xeyynon/kindofUI">GitHub</a></nav></header>
 <main>
 <p class="k-sec">Components and UX patterns</p>
 <h1>Drag and drop reorder</h1>
@@ -100,16 +192,37 @@ body{margin:0;background:var(--k-bg);color:var(--k-fg);font:400 16px/1.6 Figtree
 <dl class="k-facts">
 <div><dt>Good for</dt><dd>Lists to reorder, kanban, file upload.</dd></div>
 <div><dt>Watch out</dt><dd>Drag as the only way to reorder, with no way by click, tap or keyboard.</dd></div>
+<div><dt>Use something else when</dt><dd><ul><li>People want the order by date, name or price: <a href="/patterns/datatable">Sortable data table</a></li><li>The items move between stages of work: <a href="/patterns/kanban">Kanban board</a></li></ul></dd></div>
+<div><dt>Make it work for everyone</dt><dd><ul><li>Let people move an item without a drag, for example with two clicks. WCAG 2.2, Dragging Movements (2.5.7). The demo does this.</li><li>After each move, say the new place in words. WCAG 2.2, Status Messages (4.1.3). The demo does this.</li></ul></dd></div>
 <div><dt>Seen in</dt><dd>Spotify playlists, Trello, Notion blocks.</dd></div>
+<div><dt>Use it in a real product</dt><dd><a href="https://app.super-productivity.com/" target="_blank" rel="noopener noreferrer">Super Productivity<span class="k-sr"> (opens in a new tab)</span></a>. On a computer, add a task, open Inbox and drag one task under the other. Checked on 2026-12-24.</dd></div>
+<div><dt>Source</dt><dd>Standard, <a href="https://www.w3.org/WAI/WCAG22/Understanding/dragging-movements.html#:~:text=can%20be%20achieved%20by%20a%20single%20pointer%20without%20dragging">W3C, Understanding WCAG 2.2: Dragging Movements</a>: “can be achieved by a single pointer without dragging”. It backs this warning: “Drag as the only way to reorder, with no way by click, tap or keyboard”. Quote found on 24 Dec 2026.</dd></div>
 <div><dt>Browser support</dt><dd>Works in all major browsers (Baseline Widely available). Browsers support every web feature that the site found in this code.</dd></div>
 </dl>
+<section class="k-keys" aria-labelledby="k-keys">
+<h2 class="k-h" id="k-keys">Keys, tested</h2>
+<dl>
+<div><dt><kbd>Down Arrow</kbd> on a handle</dt><dd>Moves the item one place down. The focus stays on the handle. (our rule)</dd></div>
+<div><dt><kbd>Up Arrow</kbd> on a handle</dt><dd>Moves the item one place up. The focus stays on the handle. (our rule)</dd></div>
+<div><dt><kbd>Enter</kbd> or <kbd>Space</kbd> on a handle</dt><dd>Picks the item up. The same key on another handle puts it there. (our rule)</dd></div>
+<div><dt><kbd>Escape</kbd></dt><dd>Puts the item back. (our rule)</dd></div>
+</dl>
+<p>Real key presses in Chromium 158 on Windows, 25 December 2026. Not tested: other browsers and screen readers.</p>
+</section>
 <h2 class="k-h">Prompt for an AI assistant</h2>
 <div class="k-code"><div class="k-ch"><h3>Prompt</h3><button type="button" class="k-btn" data-k-copy aria-label="Copy Prompt">Copy</button></div><pre tabindex="0" role="region" aria-label="Prompt" class="k-wrap"><code>Build this UI pattern for my app: Drag and drop reorder.
 
 What it is: People grab a handle and drag items into a new order. The numbers update after each drop. It also works without a drag: click a handle, then click the new place, or use the arrow keys.
 Good for: Lists to reorder, kanban, file upload.
 Watch out: Drag as the only way to reorder, with no way by click, tap or keyboard.
+Use something else when:
+- People want the order by date, name or price: Sortable data table
+- The items move between stages of work: Kanban board
+Make it work for everyone:
+- Let people move an item without a drag, for example with two clicks. WCAG 2.2, Dragging Movements (2.5.7). The demo does this.
+- After each move, say the new place in words. WCAG 2.2, Status Messages (4.1.3). The demo does this.
 Seen in: Spotify playlists, Trello, Notion blocks
+Source: Standard, W3C, &quot;Understanding WCAG 2.2: Dragging Movements&quot;: &quot;can be achieved by a single pointer without dragging&quot;. It backs this warning: &quot;Drag as the only way to reorder, with no way by click, tap or keyboard&quot;. https://www.w3.org/WAI/WCAG22/Understanding/dragging-movements.html (quote found on 24 Dec 2026)
 Browser support: Works in all major browsers (Baseline Widely available). Browsers support every web feature that the site found in this code.
 
 Requirements:
@@ -121,8 +234,26 @@ Requirements:
 6. Use realistic content instead of lorem ipsum. Do not add features that I did not ask for.
 7. Target browsers: use web features that are Baseline Widely available. If you use newer ones (see Browser support), add a fallback.
 
-Use the kindofui reference code below for the look and behaviour. Adapt it to my project. Do not paste it as is.</code></pre></div>
+Use the kindofui reference code below for the look and behaviour. Adapt it to my project. Do not paste it as is.
+
+Must do with the keyboard:
+- Down Arrow on a handle: Moves the item one place down. The focus stays on the handle. (our rule)
+- Up Arrow on a handle: Moves the item one place up. The focus stays on the handle. (our rule)
+- Enter or Space on a handle: Picks the item up. The same key on another handle puts it there. (our rule)
+- Escape: Puts the item back. (our rule)
+Real key presses in Chromium 158 on Windows, 25 December 2026. Not tested: other browsers and screen readers.
+
+States to build. In each one, the first part must stay on the screen, and the second part is what the person can do next:
+- Empty: the title of the list. Next: add the first songs. Example text: &quot;No songs yet. Your songs show here.&quot; Button: &quot;Add songs&quot;.
+- Loading: the title and the height of the list. Next: read on. Nothing jumps.
+- Slow: the new order on the screen. Next: move more songs. Example text: &quot;Still saving the new order.&quot; Button: &quot;Save again&quot;.
+- Error: the new order on the screen. Next: save it again. Example text: &quot;The new order is not saved.&quot; Button: &quot;Save again&quot;.
+- Long text: the full name of each song, beside its handle. Next: read it and move it.
+- Offline: the new order. It waits on this device. Next: move more songs, or try again. Example text: &quot;You are offline. The order waits here.&quot; Button: &quot;Try again&quot;.
+- No permission: the list. The person can still read it. Next: ask the owner. Example text: &quot;Only Asha can change this order.&quot; Button: &quot;Ask Asha&quot;.</code></pre></div>
 <h2 class="k-h">Code</h2>
+<fieldset class="k-pick" id="k-pick" hidden><legend>Code for</legend><label><input type="radio" name="k-fw" value="HTML" checked><span>HTML</span></label><label><input type="radio" name="k-fw" value="React"><span>React</span></label><label><input type="radio" name="k-fw" value="Vue"><span>Vue</span></label></fieldset>
+<div data-k-fw="HTML">
 <div class="k-code"><div class="k-ch"><h3>HTML</h3><button type="button" class="k-btn" data-k-copy aria-label="Copy HTML">Copy</button></div><pre tabindex="0" role="region" aria-label="HTML"><code>&lt;div class=&quot;stage s-dnd&quot;&gt;
     &lt;b&gt;Your playlist order&lt;/b&gt;
     &lt;ol id=&quot;dnd&quot;&gt;&lt;li&gt;&lt;button type=&quot;button&quot; class=&quot;h&quot; aria-label=&quot;Move&quot;&gt;⋮⋮&lt;/button&gt;&lt;i style=&quot;background:#f472b6&quot;&gt;&lt;/i&gt;&lt;span class=&quot;ti&quot;&gt;Monsoon Letters&lt;small&gt;3:42&lt;/small&gt;&lt;/span&gt;&lt;/li&gt;&lt;li&gt;&lt;button type=&quot;button&quot; class=&quot;h&quot; aria-label=&quot;Move&quot;&gt;⋮⋮&lt;/button&gt;&lt;i style=&quot;background:#60a5fa&quot;&gt;&lt;/i&gt;&lt;span class=&quot;ti&quot;&gt;Old City Lights&lt;small&gt;4:05&lt;/small&gt;&lt;/span&gt;&lt;/li&gt;&lt;li&gt;&lt;button type=&quot;button&quot; class=&quot;h&quot; aria-label=&quot;Move&quot;&gt;⋮⋮&lt;/button&gt;&lt;i style=&quot;background:#fbbf24&quot;&gt;&lt;/i&gt;&lt;span class=&quot;ti&quot;&gt;Slow Train to Goa&lt;small&gt;3:18&lt;/small&gt;&lt;/span&gt;&lt;/li&gt;&lt;li&gt;&lt;button type=&quot;button&quot; class=&quot;h&quot; aria-label=&quot;Move&quot;&gt;⋮⋮&lt;/button&gt;&lt;i style=&quot;background:#34d399&quot;&gt;&lt;/i&gt;&lt;span class=&quot;ti&quot;&gt;Neon Chai&lt;small&gt;2:57&lt;/small&gt;&lt;/span&gt;&lt;/li&gt;&lt;li&gt;&lt;button type=&quot;button&quot; class=&quot;h&quot; aria-label=&quot;Move&quot;&gt;⋮⋮&lt;/button&gt;&lt;i style=&quot;background:#a78bfa&quot;&gt;&lt;/i&gt;&lt;span class=&quot;ti&quot;&gt;Hill Station&lt;small&gt;4:21&lt;/small&gt;&lt;/span&gt;&lt;/li&gt;&lt;/ol&gt;
@@ -130,11 +261,13 @@ Use the kindofui reference code below for the look and behaviour. Adapt it to my
   &lt;/div&gt;</code></pre></div>
 <div class="k-code"><div class="k-ch"><h3>CSS</h3><button type="button" class="k-btn" data-k-copy aria-label="Copy CSS">Copy</button></div><pre tabindex="0" role="region" aria-label="CSS"><code>:root { --mono: &quot;JetBrains Mono&quot;,ui-monospace,monospace; }
 /* fonts used (all on Google Fonts): JetBrains Mono */
+/* the tag styles of your page do not change this demo */
+.s-dnd :where(button, ol, li, b, i, small) { all: revert; }
 /* base styles the site gives every demo (scoped to this demo) */
 .s-dnd, .s-dnd *, .s-dnd *::before, .s-dnd *::after { box-sizing: border-box; }
-.s-dnd { position: relative; height: 290px; border-bottom: 1px solid transparent; overflow: hidden; font: 15px/1.55 system-ui, sans-serif; color: #1f2430; color-scheme: light; }
+.s-dnd { position: relative; height: 290px; border-bottom: 1px solid transparent; overflow: hidden auto; overflow-wrap: break-word; font: 15px/1.55 system-ui, sans-serif; color: #1f2430; color-scheme: light; }
 .s-dnd button { font: inherit; cursor: pointer; }
-.s-dnd { background: #f3f4f7; color: #1f2430; padding: 10px 18px; display: grid; gap: 6px; align-content: start; font-size: 12px; }
+.s-dnd { overflow-wrap: anywhere; background: #f3f4f7; color: #1f2430; padding: 10px 18px 6px; display: grid; gap: 6px; align-content: start; font-size: 12px; }
 .s-dnd ol { list-style: none; margin: 0; padding: 0; display: grid; gap: 4px; counter-reset: n; }
 .s-dnd li { background: #fff; border-radius: 8px; padding: 4px 10px; display: flex; gap: 10px; align-items: center; box-shadow: 0 1px 2px rgba(0,0,0,.06); }
 .s-dnd li::before { counter-increment: n; content: counter(n); width: 14px; color: #6e6e6e; font: 11px var(--mono); }
@@ -145,32 +278,173 @@ Use the kindofui reference code below for the look and behaviour. Adapt it to my
 .s-dnd .ti { display: grid; flex: 1; }
 .s-dnd small { color: #6e6e6e; }
 .s-dnd li.up { outline: 2px solid #3557e0; }
-.s-dnd .sortable-ghost { opacity: .4; }</code></pre></div>
-<div class="k-code"><div class="k-ch"><h3>JavaScript</h3><button type="button" class="k-btn" data-k-copy aria-label="Copy JavaScript">Copy</button></div><pre tabindex="0" role="region" aria-label="JavaScript"><code>(() =&gt; {
-  const $ = (s, r = document) =&gt; r.querySelector(s), $$ = (s, r = document) =&gt; [...r.querySelectorAll(s)];
+.s-dnd .drag { position: relative; z-index: 1; opacity: .85; cursor: grabbing; }</code></pre></div>
+<div class="k-code"><div class="k-ch"><h3>JavaScript</h3><button type="button" class="k-btn" data-k-copy aria-label="Copy JavaScript">Copy</button></div><pre tabindex="0" role="region" aria-label="JavaScript"><code>document.querySelectorAll('.s-dnd:not([data-started])').forEach(demo =&gt; {
+  // An id can be on a page only one time. The second copy gets &quot;-copy2&quot; after each id, the third &quot;-copy3&quot;.
+  let copy = 1; while (document.querySelector(`.s-dnd[data-started=&quot;${copy}&quot;]`)) copy++;
+  demo.dataset.started = copy;
+  const end = copy &gt; 1 ? '-copy' + copy : '';
+  const own = id =&gt; id.endsWith(end) ? id : id + end;
+  demo.querySelectorAll('[id]').forEach(el =&gt; { el.id = own(el.id); });
+  const $ = (s, r = demo) =&gt; r.querySelector(s.replace(/#[\w-]+/g, own)), $$ = (s, r = demo) =&gt; [...r.querySelectorAll(s.replace(/#[\w-]+/g, own))];
 
-  // loads SortableJS (drag and drop) from a CDN, then runs the demo
-  const whenSortable = fn =&gt; { if (window.Sortable) return fn(); const s = document.createElement('script'); s.src = 'https://cdnjs.cloudflare.com/ajax/libs/Sortable/1.15.2/Sortable.min.js'; s.integrity = 'sha512-TelkP3PCMJv+viMWynjKcvLsQzx6dJHvIGhfqzFtZKgAjKM1YPqcwzzDEoTc/BHjf43PcPzTQOjuTr4YdE8lNQ=='; s.crossOrigin = 'anonymous'; s.onload = fn; document.head.append(s); };
+  function dragItems(box, { item, list, handle = item, began, ended }) {
+    let it = null, hold, x, y, from = null;   // the item, its handle, where the pointer holds it, and its first place while a drag runs
+    const place = (to, next) =&gt; { if (it.parentNode === to &amp;&amp; it.nextElementSibling === next) return; to.insertBefore(it, next); hold.focus({ preventScroll: true }); };
+    const stop = back =&gt; { if (it &amp;&amp; from) { if (back) place(...from); it.style.translate = ''; it.classList.remove('drag'); if (!back) ended(it); } it = null; setTimeout(() =&gt; { from = null; }); };
+    box.addEventListener('pointerdown', e =&gt; { const h = e.button === 0 &amp;&amp; e.isPrimary &amp;&amp; e.target.closest(handle); if (h) { it = h.closest(item); hold = h; x = e.clientX; y = e.clientY; } });
+    box.addEventListener('pointermove', e =&gt; {
+      if (!it) return; if (!e.buttons) return stop(true);
+      if (!from) {   // a press that moves less than 5 px stays a click
+        if (Math.hypot(e.clientX - x, e.clientY - y) &lt; 5) return;
+        const r = it.getBoundingClientRect(); x -= r.left; y -= r.top; from = [it.parentNode, it.nextElementSibling]; box.setPointerCapture(e.pointerId); it.classList.add('drag'); began();
+      }
+      const inside = el =&gt; { const r = el.getBoundingClientRect(); return e.clientX &gt;= r.left &amp;&amp; e.clientX &lt;= r.right &amp;&amp; e.clientY &gt;= r.top &amp;&amp; e.clientY &lt;= r.bottom; };
+      const to = [...box.querySelectorAll(list)].find(inside);
+      if (to) {
+        const all = [...to.querySelectorAll(item)], over = all.find(o =&gt; o !== it &amp;&amp; inside(o)), here = all.indexOf(it), last = all[all.length - 1];
+        if (over) {   // the item goes past another one when the pointer passes the middle of it
+          const r = over.getBoundingClientRect(), past = getComputedStyle(to).display === 'flex' ? e.clientX &gt; r.left + r.width / 2 : e.clientY &gt; r.top + r.height / 2;
+          if (here &lt; 0 || past === here &lt; all.indexOf(over)) place(to, past ? over.nextElementSibling : over);
+        } else if (here &lt; 0 || (last !== it &amp;&amp; e.clientY &gt; last.getBoundingClientRect().bottom)) place(to, null);
+      }
+      it.style.translate = ''; const r = it.getBoundingClientRect(); it.style.translate = `${e.clientX - x - r.left}px ${e.clientY - y - r.top}px`;
+    });
+    box.addEventListener('selectstart', e =&gt; { if (it) e.preventDefault(); });   // the text on an item is not selected
+    box.addEventListener('pointerup', () =&gt; stop());
+    box.addEventListener('pointercancel', () =&gt; stop(true));
+    box.addEventListener('keydown', e =&gt; { if (from &amp;&amp; it &amp;&amp; e.key === 'Escape') { e.preventDefault(); e.stopImmediatePropagation(); stop(true); } });
+    box.addEventListener('click', e =&gt; { if (from) e.stopImmediatePropagation(); }, true);   // the end of a drag is not a click
+  }
 
-  whenSortable(() =&gt; {
-    const Srt = window.Sortable;
-
-    // drag &amp; drop reorder
-    if (Srt &amp;&amp; $('#dnd')) new Srt($('#dnd'), { handle: '.h', animation: 150 });
-
-    if ($('#dnd')) { const dl = $('#dnd'), name = li =&gt; li.querySelector('.ti').firstChild.textContent.trim();
-      dl.querySelectorAll('.h').forEach(h =&gt; h.setAttribute('aria-label', 'Move ' + name(h.closest('li')) + ', use the arrow keys'));
-      dl.addEventListener('keydown', e =&gt; { const h = e.target.closest('.h'); if (!h || (e.key !== 'ArrowUp' &amp;&amp; e.key !== 'ArrowDown')) return; e.preventDefault();
-        const li = h.closest('li'), to = e.key === 'ArrowUp' ? li.previousElementSibling : li.nextElementSibling; if (!to) return; e.key === 'ArrowUp' ? to.before(li) : to.after(li); h.focus(); say(li); });
-      // the same move without a drag: click a handle to pick the row up, then click the row where it must go (WCAG 2.5.7)
-      const say = li =&gt; { $('#dnd-say').textContent = name(li) + ' moved to position ' + ([...dl.children].indexOf(li) + 1) + ' of ' + dl.children.length; };
-      let up = null; const pick = li =&gt; { if (up) { up.classList.remove('up'); up.querySelector('.h').setAttribute('aria-pressed', 'false'); } up = li; if (li) { li.classList.add('up'); li.querySelector('.h').setAttribute('aria-pressed', 'true'); $('#dnd-say').textContent = name(li) + ' picked up. Choose the new place.'; } };
-      dl.addEventListener('click', e =&gt; { const li = e.target.closest('li'), h = e.target.closest('.h'); if (!li) return; if (!up) { if (h) pick(li); return; } if (li === up) return pick(null);
-        const m = up, L = [...dl.children]; pick(null); L.indexOf(m) &lt; L.indexOf(li) ? li.after(m) : li.before(m); m.querySelector('.h').focus(); say(m); });
-      dl.addEventListener('keydown', e =&gt; { if (e.key === 'Escape' &amp;&amp; up) { e.preventDefault(); e.stopPropagation(); pick(null); } });
-      dl.addEventListener('dragstart', () =&gt; pick(null)); }
-  });
+  // drag &amp; drop reorder
+  (() =&gt; { const dl = $('#dnd'); if (!dl) return; const name = li =&gt; li.querySelector('.ti').firstChild.textContent.trim();
+    dl.querySelectorAll('.h').forEach(h =&gt; h.setAttribute('aria-label', 'Move ' + name(h.closest('li')) + ', use the arrow keys'));
+    dl.addEventListener('keydown', e =&gt; { const h = e.target.closest('.h'); if (!h || (e.key !== 'ArrowUp' &amp;&amp; e.key !== 'ArrowDown')) return; e.preventDefault();
+      const li = h.closest('li'), to = e.key === 'ArrowUp' ? li.previousElementSibling : li.nextElementSibling; if (!to) return; e.key === 'ArrowUp' ? to.before(li) : to.after(li); h.focus(); say(li); });
+    // the same move without a drag: click a handle to pick the row up, then click the row where it must go (WCAG 2.5.7)
+    const say = li =&gt; { $('#dnd-say').textContent = name(li) + ' moved to position ' + ([...dl.children].indexOf(li) + 1) + ' of ' + dl.children.length; };
+    let up = null; const pick = li =&gt; { if (up) { up.classList.remove('up'); up.querySelector('.h').setAttribute('aria-pressed', 'false'); } up = li; if (li) { li.classList.add('up'); li.querySelector('.h').setAttribute('aria-pressed', 'true'); $('#dnd-say').textContent = name(li) + ' picked up. Choose the new place.'; } };
+    dl.addEventListener('click', e =&gt; { const li = e.target.closest('li'), h = e.target.closest('.h'); if (!li) return; if (!up) { if (h) pick(li); return; } if (li === up) return pick(null);
+      const m = up, L = [...dl.children]; pick(null); L.indexOf(m) &lt; L.indexOf(li) ? li.after(m) : li.before(m); m.querySelector('.h').focus(); say(m); });
+    dl.addEventListener('keydown', e =&gt; { if (e.key === 'Escape' &amp;&amp; up) { e.preventDefault(); e.stopPropagation(); pick(null); } });
+    dragItems(demo, { item: 'li', list: 'ol', handle: '.h', began: () =&gt; pick(null), ended: say });
+  })();
+});</code></pre></div>
+<details class="k-more"><summary>Add the states</summary>
+<p>The code above is the normal version. Put this code after it to get the State menu and all its states.</p>
+<div class="k-add"><div class="k-ch"><h3>CSS for the states</h3><button type="button" class="k-btn" data-k-copy aria-label="Copy CSS for the states">Copy</button></div><pre tabindex="0" role="region" aria-label="CSS for the states"><code>/* ---------- State menu (outside the demo, in the colours of the page) and the parts that a state puts in a demo ---------- */
+.state-menu{display:flex;flex-wrap:wrap;gap:6px 16px;align-items:center;padding:10px 20px;border-bottom:1px solid var(--k-line,var(--line,#d5dae2));background:var(--k-surface,var(--surface,#fff));color:var(--k-muted,var(--muted,#596273));font:400 14px/1.5 system-ui,sans-serif;font-family:var(--body,Figtree,system-ui,sans-serif)}
+.state-menu[hidden]{display:none}
+.state-menu label{display:flex;gap:8px;align-items:center;font-weight:500;color:var(--k-fg,var(--fg,#151821))}
+.state-menu select{min-height:36px;padding:0 8px;border:1px solid var(--k-field,var(--field-line,#6f7888));border-radius:8px;background:var(--k-surface,var(--surface,#fff));color:inherit;font:inherit}
+.state-menu p{flex:1 1 300px;min-width:0;min-height:42px;margin:0;font:inherit}
+.state-menu b{font-weight:600;color:var(--k-fg,var(--fg,#151821))}
+.state-menu select:focus-visible{outline:2px solid var(--k-accent,var(--accent,#3557e0));outline-offset:2px}
+.state-off,.stage[data-state] :is(.bad,.fail){display:none!important}
+.state-box,.state-line{font:500 12.5px/1.45 system-ui,sans-serif;color:#1f2430;text-align:left}
+.state-box p,.state-line p{margin:0;outline-offset:2px}
+.state-box:not(tbody){display:grid;gap:8px;align-content:start;justify-items:start;width:100%;padding:10px}
+tbody.state-box p{padding-top:8px;white-space:normal}
+.state-line{position:sticky;bottom:0;left:0;flex:none;display:flex;flex-wrap:wrap;gap:4px 12px;align-items:center;justify-content:space-between;width:100%;padding:6px 10px;background:#fff}
+.state-line p{flex:1 1 120px}
+:is(.state-box,.state-line) button{flex:none;min-height:32px;padding:4px 11px;border:1px solid #868e9c;border-radius:7px;background:#fff;color:#1f2430;font:inherit;cursor:pointer}
+tbody.state-box button{margin:8px 0}
+:is(.state-box,.state-line) button[aria-disabled=&quot;true&quot;]{color:#5b6475;border-color:#d5dae2;cursor:default}
+.state-bones{height:auto}
+div.state-bones{display:flex;gap:12px;justify-content:space-between;width:100%;padding:5px 0}
+.state-bones i{display:block;height:10px;border-radius:4px;background:#e3e7ee;animation:state-wait 1.6s ease-in-out infinite}
+div.state-bones i:first-child{width:52%}div.state-bones i{width:18%}
+@keyframes state-wait{50%{opacity:.5}}
+@media (hover:hover){:is(.state-box,.state-line) button:not([aria-disabled]):hover{background:#f3f5f8}}
+@media (pointer:coarse){.state-menu select{min-height:44px;font-size:16px}:is(.state-box,.state-line) button{min-height:36px}}
+@media (prefers-reduced-motion:reduce){.state-bones i{animation:none}}
+.s-dnd .state-line,.s-set .state-line,.s-dash .state-line,.s-tagin&gt;.state-line{padding:0;background:none}
+.s-dnd[data-state]:not([data-state=&quot;Normal&quot;])&gt;small{display:none}
+.s-dnd[data-state]:not([data-state=&quot;Normal&quot;],[data-state=&quot;Long text&quot;]) ol{gap:2px}
+.s-dnd[data-state]:not([data-state=&quot;Normal&quot;],[data-state=&quot;Long text&quot;]) li{padding-block:0}
+.s-dnd[data-state=&quot;No permission&quot;] .h{visibility:hidden}</code></pre></div>
+<div class="k-add"><div class="k-ch"><h3>JavaScript for the states</h3><button type="button" class="k-btn" data-k-copy aria-label="Copy JavaScript for the states">Copy</button></div><pre tabindex="0" role="region" aria-label="JavaScript for the states"><code>(() =&gt; {
+/* stateMenu puts a State menu under a demo. A card has one row for each state:
+   [what must stay, what the person can do, text on the screen, its button, more]
+   area: the part that the data fills. bone: one grey row, times: how many. at: the box that gets the line when the data stays.
+   more: type = words for an empty field, long = longer texts, run = extra steps that return their undo, after = the answer to a request,
+   act = what the button does, end = what happens when the load is done. */
+function stateMenu(st, card) {
+  const make = (tag, name, html) =&gt; { const x = document.createElement(tag); x.className = name; x.innerHTML = html; return x; };
+  const safe = s =&gt; s.replace(/[&amp;&lt;&gt;]/g, c =&gt; ({ '&amp;': '&amp;amp;', '&lt;': '&amp;lt;', '&gt;': '&amp;gt;' }[c])), names = Object.keys(card).filter(k =&gt; /^[A-Z]/.test(k));
+  const bar = make('div', 'state-menu', `&lt;label&gt;State&lt;select&gt;${['Normal', ...names].map(n =&gt; `&lt;option&gt;${n}&lt;/option&gt;`).join('')}&lt;/select&gt;&lt;/label&gt;&lt;p role=&quot;status&quot;&gt;&lt;/p&gt;`);
+  const sel = bar.querySelector('select'), line = bar.querySelector('p'); let undo = [], timer = 0, btn = null;
+  const put = (f, v) =&gt; { f.value = v; f.dispatchEvent(new Event('input', { bubbles: true })); };
+  /* longer words in place of the short ones, also after the demo draws its rows again */
+  const swap = map =&gt; { const w = document.createTreeWalker(st, NodeFilter.SHOW_TEXT); let n; while ((n = w.nextNode())) { const t = n.nodeValue.trim(); if (Object.hasOwn(map, t)) n.nodeValue = n.nodeValue.replace(t, () =&gt; map[t]); } };
+  /* a state can make the demo longer than its frame: with nothing to focus in it, the frame itself takes the focus, so the arrow keys scroll it */
+  let own = false; const reach = () =&gt; { const need = st.scrollHeight &gt; st.clientHeight + 1 &amp;&amp; ![...st.querySelectorAll('a[href],button,input,select,textarea,[tabindex=&quot;0&quot;]')].some(x =&gt; x.checkVisibility()); if (need === own) return; own = need;
+    if (need) { st.tabIndex = 0; st.setAttribute('role', 'group'); st.setAttribute('aria-label', 'Demo'); } else ['tabindex', 'role', 'aria-label'].forEach(a =&gt; st.removeAttribute(a)); };
+  /* done is true when the person or the load ended the state, and false when the menu did */
+  function show(name, done) {
+    const kept = st.contains(document.activeElement); clearTimeout(timer); btn = null; undo.splice(0).reverse().forEach(f =&gt; f(done)); st.dataset.state = sel.value = name; queueMicrotask(reach);
+    if (name === 'Normal') { line.textContent = (card.note || '') + (done ? 'Done. The demo is back to Normal.' : 'Pick a state to see what the demo does then.'); if (done &amp;&amp; kept &amp;&amp; !st.contains(document.activeElement)) { st.tabIndex = -1; st.focus({ preventScroll: true }); } return; }
+    const [stay, next, text = '', act, more] = card[name], o = { ...card, ...more }, keep = /^(Partial|Long|Offline)/.test(name) &amp;&amp; !(more &amp;&amp; more.area), wait = /^(Loading|Slow)/.test(name);
+    line.innerHTML = `&lt;b&gt;Must stay:&lt;/b&gt; ${stay}. &lt;b&gt;The person can:&lt;/b&gt; ${next}.`;
+    const f = o.type &amp;&amp; st.querySelector(o.type[0]);
+    if (f &amp;&amp; (!f.value.trim() || (name === 'Empty' &amp;&amp; f.value === f.defaultValue))) { const was = f.value, v = o.type[1]; put(f, v); undo.push(end =&gt; { if (!end &amp;&amp; f.value === v) put(f, was); }); }
+    if (o.run) undo.push(o.run(st) || (() =&gt; {}));
+    if (o.long &amp;&amp; name === 'Long text') { swap(o.long); const seen = new MutationObserver(() =&gt; swap(o.long)); seen.observe(st, { childList: true, subtree: true }); undo.push(() =&gt; { seen.disconnect(); swap(Object.fromEntries(Object.entries(o.long).map(x =&gt; x.reverse()))); }); }
+    const off = keep || !o.area ? [] : [...st.querySelectorAll(o.area)], last = off[off.length - 1], table = last &amp;&amp; last.tagName === 'TBODY';
+    off.forEach(x =&gt; x.classList.add('state-off')); undo.push(() =&gt; off.forEach(x =&gt; x.classList.remove('state-off')));
+    const say = text &amp;&amp; `&lt;p&gt;${text.replace('{words}', () =&gt; safe(f.value.trim()))}&lt;/p&gt;${act ? `&lt;button type=&quot;button&quot;&gt;${act}&lt;/button&gt;` : ''}`, bones = wait &amp;&amp; last &amp;&amp; o.bone ? `&lt;${table ? 'tr' : 'div'} class=&quot;state-bones&quot; aria-hidden=&quot;true&quot;&gt;${o.bone}&lt;/${table ? 'tr' : 'div'}&gt;`.repeat(o.times - (text ? 1 : 0)) : '';
+    if (say || bones) { const box = make(table ? 'tbody' : 'div', last ? 'state-box' : 'state-line', bones + (table &amp;&amp; say ? `&lt;tr&gt;&lt;td colspan=&quot;9&quot;&gt;${say}&lt;/td&gt;&lt;/tr&gt;` : say)); if (last) last.after(box); else (o.at ? st.querySelector(o.at) : st).append(box); undo.push(() =&gt; box.remove());
+      if ((btn = box.querySelector('button'))) btn.addEventListener('click', () =&gt; { if (btn.ariaDisabled) return; clearTimeout(timer); btn.ariaDisabled = 'true'; btn.textContent = 'One moment';
+        timer = setTimeout(() =&gt; { if (!o.after) { show('Normal', true); if (o.act) o.act(st); return; }
+          const p = box.querySelector('p'), had = document.activeElement === btn; btn.remove(); btn = null; p.textContent = line.textContent = o.after; p.tabIndex = -1; if (had) p.focus({ preventScroll: true }); }, 900); }); }
+    if (name === 'Loading') timer = setTimeout(() =&gt; { show('Normal', true); if (o.end) o.end(st); }, 4000);
+  }
+  sel.addEventListener('change', () =&gt; show(sel.value));
+  st.addEventListener('input', e =&gt; { if (e.isTrusted &amp;&amp; sel.value === 'Empty') show('Normal', true); });
+  /* card.send: a message cannot leave while a state is on, so the send key does what the button of the state does */
+  st.addEventListener('submit', e =&gt; { if (card.send &amp;&amp; !/^(Normal|Empty|Long text)$/.test(sel.value)) { e.preventDefault(); e.stopImmediatePropagation(); if (btn) btn.click(); } }, true);
+  st.after(bar); show('Normal');
+  return on =&gt; { show('Normal'); if (!on) delete st.dataset.state; };
+}
+const stMove = () =&gt; st =&gt; { const l = st.querySelector('#dnd'), li = l.lastElementChild, next = li.previousElementSibling; l.prepend(li); return done =&gt; done || next.after(li); };
+const states = {
+  area: '#dnd', times: 5, bone: '&lt;i&gt;&lt;/i&gt;&lt;i&gt;&lt;/i&gt;',
+  Empty: ['the title of the list', 'add the first songs', 'No songs yet. Your songs show here.', 'Add songs'],
+  Loading: ['the title and the height of the list', 'read on. Nothing jumps'],
+  Slow: ['the new order on the screen', 'move more songs', 'Still saving the new order.', 'Save again', { area: '', run: stMove() }],
+  Error: ['the new order on the screen', 'save it again', 'The new order is not saved.', 'Save again', { area: '', run: stMove() }],
+  'Long text': ['the full name of each song, beside its handle', 'read it and move it', '', '', { long: { 'Slow Train to Goa': 'Slow Train to Goa, recorded live at the old railway station' } }],
+  Offline: ['the new order. It waits on this device', 'move more songs, or try again', 'You are offline. The order waits here.', 'Try again', { run: stMove() }],
+  'No permission': ['the list. The person can still read it', 'ask the owner', 'Only Asha can change this order.', 'Ask Asha', { area: '', after: 'Asha has your request.' }]
+};
+stateMenu(document.querySelector('.s-dnd'), states);
 })();</code></pre></div>
+</details>
+</div>
+<div data-k-fw="React" hidden>
+<p>This card has no React component. The demo drags with a library, and our React components use only React. The file below is a custom element, and you can use it in a React app.</p>
+<div class="k-code"><div class="k-ch"><h3>Install</h3><button type="button" class="k-btn" data-k-copy aria-label="Copy Install">Copy</button></div><pre tabindex="0" role="region" aria-label="Install" class="k-wrap"><code>npx shadcn add https://kindofui.vercel.app/r/dragdrop.json</code></pre></div>
+<p>Run the command in the folder of your project. It adds one file: <code>src/kindofui/dragdrop.js</code>. <a href="/parts/dragdrop.js" download>Or download the file.</a></p>
+<div class="k-code"><div class="k-ch"><h3>Use in React</h3><button type="button" class="k-btn" data-k-copy aria-label="Copy Use in React">Copy</button></div><pre tabindex="0" role="region" aria-label="Use in React" class="k-wrap"><code>import './kindofui/dragdrop.js';
+
+export default function App() {
+  return &lt;kui-dragdrop /&gt;;
+}</code></pre></div>
+<p>This is a custom element: one file that makes a new HTML tag. The text and data are fixed until you edit the file. The CSS of your page does not style the parts inside it. A value that a person enters does not go out with your form.</p>
+</div>
+<div data-k-fw="Vue" hidden>
+<div class="k-code"><div class="k-ch"><h3>Install</h3><button type="button" class="k-btn" data-k-copy aria-label="Copy Install">Copy</button></div><pre tabindex="0" role="region" aria-label="Install" class="k-wrap"><code>npx shadcn add https://kindofui.vercel.app/r/dragdrop.json</code></pre></div>
+<p>Run the command in the folder of your project. It adds one file: <code>src/kindofui/dragdrop.js</code>. <a href="/parts/dragdrop.js" download>Or download the file.</a></p>
+<div class="k-code"><div class="k-ch"><h3>Use in Vue</h3><button type="button" class="k-btn" data-k-copy aria-label="Copy Use in Vue">Copy</button></div><pre tabindex="0" role="region" aria-label="Use in Vue" class="k-wrap"><code>&lt;script setup&gt;
+import './kindofui/dragdrop.js';
+&lt;/script&gt;
+
+&lt;template&gt;
+  &lt;component is=&quot;kui-dragdrop&quot; /&gt;
+&lt;/template&gt;</code></pre></div>
+<p>This is a custom element: one file that makes a new HTML tag. The text and data are fixed until you edit the file. The CSS of your page does not style the parts inside it. A value that a person enters does not go out with your form.</p>
+</div>
 <h2 class="k-h">More in Components and UX patterns</h2>
 <ul class="k-links">
 <li><a href="/patterns/optimistic">Optimistic UI</a><span>The change appears at once while it saves in the background. The app asks you to retry only if the save fails.</span></li>
@@ -184,41 +458,177 @@ Use the kindofui reference code below for the look and behaviour. Adapt it to my
 <div id="k-say" role="status" style="position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)"></div>
 </div>
 <script>
+document.querySelectorAll('.s-dnd:not([data-started])').forEach(demo => {
+  // An id can be on a page only one time. The second copy gets "-copy2" after each id, the third "-copy3".
+  let copy = 1; while (document.querySelector(`.s-dnd[data-started="${copy}"]`)) copy++;
+  demo.dataset.started = copy;
+  const end = copy > 1 ? '-copy' + copy : '';
+  const own = id => id.endsWith(end) ? id : id + end;
+  demo.querySelectorAll('[id]').forEach(el => { el.id = own(el.id); });
+  const $ = (s, r = demo) => r.querySelector(s.replace(/#[\w-]+/g, own)), $$ = (s, r = demo) => [...r.querySelectorAll(s.replace(/#[\w-]+/g, own))];
+
+  function dragItems(box, { item, list, handle = item, began, ended }) {
+    let it = null, hold, x, y, from = null;   // the item, its handle, where the pointer holds it, and its first place while a drag runs
+    const place = (to, next) => { if (it.parentNode === to && it.nextElementSibling === next) return; to.insertBefore(it, next); hold.focus({ preventScroll: true }); };
+    const stop = back => { if (it && from) { if (back) place(...from); it.style.translate = ''; it.classList.remove('drag'); if (!back) ended(it); } it = null; setTimeout(() => { from = null; }); };
+    box.addEventListener('pointerdown', e => { const h = e.button === 0 && e.isPrimary && e.target.closest(handle); if (h) { it = h.closest(item); hold = h; x = e.clientX; y = e.clientY; } });
+    box.addEventListener('pointermove', e => {
+      if (!it) return; if (!e.buttons) return stop(true);
+      if (!from) {   // a press that moves less than 5 px stays a click
+        if (Math.hypot(e.clientX - x, e.clientY - y) < 5) return;
+        const r = it.getBoundingClientRect(); x -= r.left; y -= r.top; from = [it.parentNode, it.nextElementSibling]; box.setPointerCapture(e.pointerId); it.classList.add('drag'); began();
+      }
+      const inside = el => { const r = el.getBoundingClientRect(); return e.clientX >= r.left && e.clientX <= r.right && e.clientY >= r.top && e.clientY <= r.bottom; };
+      const to = [...box.querySelectorAll(list)].find(inside);
+      if (to) {
+        const all = [...to.querySelectorAll(item)], over = all.find(o => o !== it && inside(o)), here = all.indexOf(it), last = all[all.length - 1];
+        if (over) {   // the item goes past another one when the pointer passes the middle of it
+          const r = over.getBoundingClientRect(), past = getComputedStyle(to).display === 'flex' ? e.clientX > r.left + r.width / 2 : e.clientY > r.top + r.height / 2;
+          if (here < 0 || past === here < all.indexOf(over)) place(to, past ? over.nextElementSibling : over);
+        } else if (here < 0 || (last !== it && e.clientY > last.getBoundingClientRect().bottom)) place(to, null);
+      }
+      it.style.translate = ''; const r = it.getBoundingClientRect(); it.style.translate = `${e.clientX - x - r.left}px ${e.clientY - y - r.top}px`;
+    });
+    box.addEventListener('selectstart', e => { if (it) e.preventDefault(); });   // the text on an item is not selected
+    box.addEventListener('pointerup', () => stop());
+    box.addEventListener('pointercancel', () => stop(true));
+    box.addEventListener('keydown', e => { if (from && it && e.key === 'Escape') { e.preventDefault(); e.stopImmediatePropagation(); stop(true); } });
+    box.addEventListener('click', e => { if (from) e.stopImmediatePropagation(); }, true);   // the end of a drag is not a click
+  }
+
+  // drag & drop reorder
+  (() => { const dl = $('#dnd'); if (!dl) return; const name = li => li.querySelector('.ti').firstChild.textContent.trim();
+    dl.querySelectorAll('.h').forEach(h => h.setAttribute('aria-label', 'Move ' + name(h.closest('li')) + ', use the arrow keys'));
+    dl.addEventListener('keydown', e => { const h = e.target.closest('.h'); if (!h || (e.key !== 'ArrowUp' && e.key !== 'ArrowDown')) return; e.preventDefault();
+      const li = h.closest('li'), to = e.key === 'ArrowUp' ? li.previousElementSibling : li.nextElementSibling; if (!to) return; e.key === 'ArrowUp' ? to.before(li) : to.after(li); h.focus(); say(li); });
+    // the same move without a drag: click a handle to pick the row up, then click the row where it must go (WCAG 2.5.7)
+    const say = li => { $('#dnd-say').textContent = name(li) + ' moved to position ' + ([...dl.children].indexOf(li) + 1) + ' of ' + dl.children.length; };
+    let up = null; const pick = li => { if (up) { up.classList.remove('up'); up.querySelector('.h').setAttribute('aria-pressed', 'false'); } up = li; if (li) { li.classList.add('up'); li.querySelector('.h').setAttribute('aria-pressed', 'true'); $('#dnd-say').textContent = name(li) + ' picked up. Choose the new place.'; } };
+    dl.addEventListener('click', e => { const li = e.target.closest('li'), h = e.target.closest('.h'); if (!li) return; if (!up) { if (h) pick(li); return; } if (li === up) return pick(null);
+      const m = up, L = [...dl.children]; pick(null); L.indexOf(m) < L.indexOf(li) ? li.after(m) : li.before(m); m.querySelector('.h').focus(); say(m); });
+    dl.addEventListener('keydown', e => { if (e.key === 'Escape' && up) { e.preventDefault(); e.stopPropagation(); pick(null); } });
+    dragItems(demo, { item: 'li', list: 'ol', handle: '.h', began: () => pick(null), ended: say });
+  })();
+});
+</script>
+<script>
 (() => {
-  const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
-
-  // loads SortableJS (drag and drop) from a CDN, then runs the demo
-  const whenSortable = fn => { if (window.Sortable) return fn(); const s = document.createElement('script'); s.src = 'https://cdnjs.cloudflare.com/ajax/libs/Sortable/1.15.2/Sortable.min.js'; s.integrity = 'sha512-TelkP3PCMJv+viMWynjKcvLsQzx6dJHvIGhfqzFtZKgAjKM1YPqcwzzDEoTc/BHjf43PcPzTQOjuTr4YdE8lNQ=='; s.crossOrigin = 'anonymous'; s.onload = fn; document.head.append(s); };
-
-  whenSortable(() => {
-    const Srt = window.Sortable;
-
-    // drag & drop reorder
-    if (Srt && $('#dnd')) new Srt($('#dnd'), { handle: '.h', animation: 150 });
-
-    if ($('#dnd')) { const dl = $('#dnd'), name = li => li.querySelector('.ti').firstChild.textContent.trim();
-      dl.querySelectorAll('.h').forEach(h => h.setAttribute('aria-label', 'Move ' + name(h.closest('li')) + ', use the arrow keys'));
-      dl.addEventListener('keydown', e => { const h = e.target.closest('.h'); if (!h || (e.key !== 'ArrowUp' && e.key !== 'ArrowDown')) return; e.preventDefault();
-        const li = h.closest('li'), to = e.key === 'ArrowUp' ? li.previousElementSibling : li.nextElementSibling; if (!to) return; e.key === 'ArrowUp' ? to.before(li) : to.after(li); h.focus(); say(li); });
-      // the same move without a drag: click a handle to pick the row up, then click the row where it must go (WCAG 2.5.7)
-      const say = li => { $('#dnd-say').textContent = name(li) + ' moved to position ' + ([...dl.children].indexOf(li) + 1) + ' of ' + dl.children.length; };
-      let up = null; const pick = li => { if (up) { up.classList.remove('up'); up.querySelector('.h').setAttribute('aria-pressed', 'false'); } up = li; if (li) { li.classList.add('up'); li.querySelector('.h').setAttribute('aria-pressed', 'true'); $('#dnd-say').textContent = name(li) + ' picked up. Choose the new place.'; } };
-      dl.addEventListener('click', e => { const li = e.target.closest('li'), h = e.target.closest('.h'); if (!li) return; if (!up) { if (h) pick(li); return; } if (li === up) return pick(null);
-        const m = up, L = [...dl.children]; pick(null); L.indexOf(m) < L.indexOf(li) ? li.after(m) : li.before(m); m.querySelector('.h').focus(); say(m); });
-      dl.addEventListener('keydown', e => { if (e.key === 'Escape' && up) { e.preventDefault(); e.stopPropagation(); pick(null); } });
-      dl.addEventListener('dragstart', () => pick(null)); }
-  });
+/* stateMenu puts a State menu under a demo. A card has one row for each state:
+   [what must stay, what the person can do, text on the screen, its button, more]
+   area: the part that the data fills. bone: one grey row, times: how many. at: the box that gets the line when the data stays.
+   more: type = words for an empty field, long = longer texts, run = extra steps that return their undo, after = the answer to a request,
+   act = what the button does, end = what happens when the load is done. */
+function stateMenu(st, card) {
+  const make = (tag, name, html) => { const x = document.createElement(tag); x.className = name; x.innerHTML = html; return x; };
+  const safe = s => s.replace(/[&<>]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;' }[c])), names = Object.keys(card).filter(k => /^[A-Z]/.test(k));
+  const bar = make('div', 'state-menu', `<label>State<select>${['Normal', ...names].map(n => `<option>${n}</option>`).join('')}</select></label><p role="status"></p>`);
+  const sel = bar.querySelector('select'), line = bar.querySelector('p'); let undo = [], timer = 0, btn = null;
+  const put = (f, v) => { f.value = v; f.dispatchEvent(new Event('input', { bubbles: true })); };
+  /* longer words in place of the short ones, also after the demo draws its rows again */
+  const swap = map => { const w = document.createTreeWalker(st, NodeFilter.SHOW_TEXT); let n; while ((n = w.nextNode())) { const t = n.nodeValue.trim(); if (Object.hasOwn(map, t)) n.nodeValue = n.nodeValue.replace(t, () => map[t]); } };
+  /* a state can make the demo longer than its frame: with nothing to focus in it, the frame itself takes the focus, so the arrow keys scroll it */
+  let own = false; const reach = () => { const need = st.scrollHeight > st.clientHeight + 1 && ![...st.querySelectorAll('a[href],button,input,select,textarea,[tabindex="0"]')].some(x => x.checkVisibility()); if (need === own) return; own = need;
+    if (need) { st.tabIndex = 0; st.setAttribute('role', 'group'); st.setAttribute('aria-label', 'Demo'); } else ['tabindex', 'role', 'aria-label'].forEach(a => st.removeAttribute(a)); };
+  /* done is true when the person or the load ended the state, and false when the menu did */
+  function show(name, done) {
+    const kept = st.contains(document.activeElement); clearTimeout(timer); btn = null; undo.splice(0).reverse().forEach(f => f(done)); st.dataset.state = sel.value = name; queueMicrotask(reach);
+    if (name === 'Normal') { line.textContent = (card.note || '') + (done ? 'Done. The demo is back to Normal.' : 'Pick a state to see what the demo does then.'); if (done && kept && !st.contains(document.activeElement)) { st.tabIndex = -1; st.focus({ preventScroll: true }); } return; }
+    const [stay, next, text = '', act, more] = card[name], o = { ...card, ...more }, keep = /^(Partial|Long|Offline)/.test(name) && !(more && more.area), wait = /^(Loading|Slow)/.test(name);
+    line.innerHTML = `<b>Must stay:</b> ${stay}. <b>The person can:</b> ${next}.`;
+    const f = o.type && st.querySelector(o.type[0]);
+    if (f && (!f.value.trim() || (name === 'Empty' && f.value === f.defaultValue))) { const was = f.value, v = o.type[1]; put(f, v); undo.push(end => { if (!end && f.value === v) put(f, was); }); }
+    if (o.run) undo.push(o.run(st) || (() => {}));
+    if (o.long && name === 'Long text') { swap(o.long); const seen = new MutationObserver(() => swap(o.long)); seen.observe(st, { childList: true, subtree: true }); undo.push(() => { seen.disconnect(); swap(Object.fromEntries(Object.entries(o.long).map(x => x.reverse()))); }); }
+    const off = keep || !o.area ? [] : [...st.querySelectorAll(o.area)], last = off[off.length - 1], table = last && last.tagName === 'TBODY';
+    off.forEach(x => x.classList.add('state-off')); undo.push(() => off.forEach(x => x.classList.remove('state-off')));
+    const say = text && `<p>${text.replace('{words}', () => safe(f.value.trim()))}</p>${act ? `<button type="button">${act}</button>` : ''}`, bones = wait && last && o.bone ? `<${table ? 'tr' : 'div'} class="state-bones" aria-hidden="true">${o.bone}</${table ? 'tr' : 'div'}>`.repeat(o.times - (text ? 1 : 0)) : '';
+    if (say || bones) { const box = make(table ? 'tbody' : 'div', last ? 'state-box' : 'state-line', bones + (table && say ? `<tr><td colspan="9">${say}</td></tr>` : say)); if (last) last.after(box); else (o.at ? st.querySelector(o.at) : st).append(box); undo.push(() => box.remove());
+      if ((btn = box.querySelector('button'))) btn.addEventListener('click', () => { if (btn.ariaDisabled) return; clearTimeout(timer); btn.ariaDisabled = 'true'; btn.textContent = 'One moment';
+        timer = setTimeout(() => { if (!o.after) { show('Normal', true); if (o.act) o.act(st); return; }
+          const p = box.querySelector('p'), had = document.activeElement === btn; btn.remove(); btn = null; p.textContent = line.textContent = o.after; p.tabIndex = -1; if (had) p.focus({ preventScroll: true }); }, 900); }); }
+    if (name === 'Loading') timer = setTimeout(() => { show('Normal', true); if (o.end) o.end(st); }, 4000);
+  }
+  sel.addEventListener('change', () => show(sel.value));
+  st.addEventListener('input', e => { if (e.isTrusted && sel.value === 'Empty') show('Normal', true); });
+  /* card.send: a message cannot leave while a state is on, so the send key does what the button of the state does */
+  st.addEventListener('submit', e => { if (card.send && !/^(Normal|Empty|Long text)$/.test(sel.value)) { e.preventDefault(); e.stopImmediatePropagation(); if (btn) btn.click(); } }, true);
+  st.after(bar); show('Normal');
+  return on => { show('Normal'); if (!on) delete st.dataset.state; };
+}
+const stMove = () => st => { const l = st.querySelector('#dnd'), li = l.lastElementChild, next = li.previousElementSibling; l.prepend(li); return done => done || next.after(li); };
+const states = {
+  area: '#dnd', times: 5, bone: '<i></i><i></i>',
+  Empty: ['the title of the list', 'add the first songs', 'No songs yet. Your songs show here.', 'Add songs'],
+  Loading: ['the title and the height of the list', 'read on. Nothing jumps'],
+  Slow: ['the new order on the screen', 'move more songs', 'Still saving the new order.', 'Save again', { area: '', run: stMove() }],
+  Error: ['the new order on the screen', 'save it again', 'The new order is not saved.', 'Save again', { area: '', run: stMove() }],
+  'Long text': ['the full name of each song, beside its handle', 'read it and move it', '', '', { long: { 'Slow Train to Goa': 'Slow Train to Goa, recorded live at the old railway station' } }],
+  Offline: ['the new order. It waits on this device', 'move more songs, or try again', 'You are offline. The order waits here.', 'Try again', { run: stMove() }],
+  'No permission': ['the list. The person can still read it', 'ask the owner', 'Only Asha can change this order.', 'Ask Asha', { area: '', after: 'Asha has your request.' }]
+};
+stateMenu(document.querySelector('.s-dnd'), states);
+})();
+</script>
+<script>
+(() => {
+/* ---------- Break it, the button: only the open card and the pattern page have it. The first press loads the tool (src/break/break-it.js) ---------- */
+/* stands under the demo, in one bar with the State menu. code() gives the html, css and js that visitors copy. Returns a switch: true puts the bar in, false takes it out */
+function breakBar(stage, id, code) {
+  if (/^(kinetic|genz)$/.test(id)) return () => {};   /* a moving band of words and a collage: nothing to press, and their words run over the edges on purpose */
+  const root = document.createElement('div'); root.className = 'brk'; root.innerHTML = '<div class="brk-bar"><button type="button" class="brk-open" aria-expanded="false">Break it</button></div><p class="brk-say" role="status">Put this demo under stress. The result is measured here, in your browser.</p>';
+  const open = root.querySelector('button'), line = root.querySelector('p'); let tool = null, menu = null;
+  const load = () => window.kuiBreakIt ? 0 : new Promise((ok, no) => { const s = document.createElement('script'); s.src = '/patterns/break-it.js'; s.onload = ok; s.onerror = () => { s.remove(); no(); }; document.head.append(s); });
+  open.addEventListener('click', async () => { if (!tool) { try { await load(); } catch (_) { root.classList.remove('brk-two'); line.textContent = 'This tool did not load. Check the network, then press the button again.'; return; } root.classList.toggle('brk-two', !!menu); tool = tool || window.kuiBreakIt(stage, id, code, root); } tool(open.ariaExpanded !== 'true'); });
+  return on => { if (!on) { if (tool) tool(false); if (menu) stage.after(menu); root.remove(); return; }
+    menu = stage.parentNode.querySelector('.state-menu'); stage.after(root); if (!menu) return; root.prepend(menu); root.classList.add('brk-two');
+    /* "Long text" is in this bar, where it works together with the other stresses. The State menu keeps it in the code and in the prompt */
+    const o = [...menu.querySelectorAll('option')].find(x => x.textContent === 'Long text'); if (o) o.remove(); };
+}
+const st = document.querySelector('.k-demo .stage'), c = n => { const p = document.querySelector('[data-k-fw="HTML"] pre[aria-label="' + n + '"]'); return p ? p.textContent : ''; };
+breakBar(st, 'dragdrop', () => ({ html: c('HTML'), css: c('CSS'), js: c('JavaScript') }))(true);
+/* ---------- A demo that scrolls and holds nothing to focus: its frame takes the focus, so the arrow keys scroll it in every browser ---------- */
+/* Also on the pattern pages. Only while it scrolls. Copied code does not have it. A card is measured when it comes near the screen, not when the page loads */
+function rollKeys(stages) {
+  const FOC = 'a[href],button,input,select,textarea,summary,[tabindex],[contenteditable=true]', mine = new WeakMap();
+  const rolls = e => { const h = e.scrollHeight > e.clientHeight + 1, w = e.scrollWidth > e.clientWidth + 1; if ((!h && !w) || !e.clientWidth) return false; const c = e.ownerDocument.defaultView.getComputedStyle(e); return (h && /auto|scroll/.test(c.overflowY)) || (w && /auto|scroll/.test(c.overflowX)); };
+  const holds = e => [...e.querySelectorAll(FOC)].some(x => !mine.has(x) && x.tabIndex >= 0 && !x.disabled && x.checkVisibility({ visibilityProperty: true }));
+  function check(st) {
+    /* the keys of a list box or a menu come from its own control */
+    const all = [st, ...st.querySelectorAll('*')], on = all.filter(e => rolls(e) && (mine.has(e) || !e.matches('[tabindex="0"],input,select,textarea,[role=listbox],[role=menu]')) && !e.closest('[aria-hidden=true],[inert]') && !holds(e));
+    for (const e of all) {
+      if (on.includes(e)) { const add = mine.get(e) || {}; mine.set(e, add);
+        if (!e.hasAttribute('role') && /^(DIV|SPAN|PRE|FIGURE)$/.test(e.tagName)) add.role = 'group';
+        if (!e.hasAttribute('aria-label') && !e.hasAttribute('aria-labelledby')) add['aria-label'] = e === st ? 'Demo, scrolls' : 'Part of the demo, scrolls';
+        Object.assign(add, { tabindex: '0', 'data-roll': '' }); for (const k in add) if (e.getAttribute(k) !== add[k]) e.setAttribute(k, add[k]);
+      } else if (mine.has(e) && e !== e.ownerDocument.activeElement) { for (const k in mine.get(e)) e.removeAttribute(k); mine.delete(e); }
+    }
+  }
+  const wait = new Set(), soon = st => { if (!st || wait.has(st)) return; wait.add(st); setTimeout(() => { wait.delete(st); check(st); }, 300); };
+  const size = new ResizeObserver(es => es.forEach(x => soon(x.target)));
+  const words = new MutationObserver(ms => ms.forEach(m => soon((m.target.closest ? m.target : m.target.parentElement).closest('.stage'))));
+  const near = new IntersectionObserver(es => es.forEach(x => { if (!x.isIntersecting) return; near.unobserve(x.target); check(x.target); size.observe(x.target); words.observe(x.target, { childList: true, subtree: true, attributes: true, attributeFilter: ['hidden', 'data-state'] }); }), { rootMargin: '200px 0px' });
+  stages.forEach(st => near.observe(st));
+  return check;
+}
+window.kuiRolls = rollKeys([st]);
 })();
 </script>
 <script>
 (() => {
   const say = document.getElementById('k-say');
   document.querySelectorAll('[data-k-copy]').forEach(b => b.addEventListener('click', async () => {
-    const pre = b.closest('.k-code').querySelector('pre'); let ok = true;
+    const pre = b.closest('.k-code,.k-add').querySelector('pre'); let ok = true;
     try { await navigator.clipboard.writeText(pre.textContent); } catch (_) { ok = false; const r = document.createRange(); r.selectNodeContents(pre); const s = getSelection(); s.removeAllRanges(); s.addRange(r); }
     b.textContent = ok ? 'Copied' : 'Press Ctrl+C'; say.textContent = ok ? 'Copied' : 'The text is selected. Press Ctrl+C to copy it.';
     setTimeout(() => { b.textContent = 'Copy'; say.textContent = ''; }, 2000);
   }));
+})();
+(() => {
+  const pick = document.getElementById('k-pick'), show = v => document.querySelectorAll('[data-k-fw]').forEach(e => { e.hidden = e.dataset.kFw !== v; });
+  pick.hidden = false; let v = null; try { v = localStorage.getItem('kui-code'); } catch (_) {}
+  const old = [...pick.querySelectorAll('input')].find(i => i.value === v); if (old) old.checked = true;
+  show(pick.querySelector('input:checked').value);
+  pick.addEventListener('change', e => { show(e.target.value); try { localStorage.setItem('kui-code', e.target.value); } catch (_) {} });
 })();
 </script>
 </body>

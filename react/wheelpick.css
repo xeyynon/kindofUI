@@ -1,0 +1,15 @@
+/* Wheel picker, from kindofui: https://kindofui.vercel.app/patterns/wheelpick
+   SPDX-License-Identifier: MIT-0 */
+.kui-wheelpick { --body: "Figtree",system-ui,sans-serif; position: relative; overflow-wrap: break-word; font: 15px/1.55 system-ui, sans-serif; color-scheme: light; color: #1f2430; display: grid; justify-items: center; align-content: start; gap: 10px; font-size: 13px; }
+/* fonts used (all on Google Fonts): Figtree */
+.kui-wheelpick, .kui-wheelpick *, .kui-wheelpick *::before, .kui-wheelpick *::after { box-sizing: border-box; }
+.kui-wheelpick .t { font: 700 16px var(--body); font-variant-numeric: tabular-nums; }
+.kui-wheelpick .wh { position: relative; display: flex; align-items: center; height: 13.84616em; padding: 0 18px; border-radius: 12px; background: #fff; overflow: hidden; border: 1px solid #d6dae1; }
+.kui-wheelpick .band { position: absolute; left: 8px; right: 8px; top: 5.53847em; height: 2.76924em; border-radius: 8px; background: #e8ebf1; }
+.kui-wheelpick em { position: relative; font: 600 20px var(--body); }
+.kui-wheelpick .col { position: relative; width: 5.69231em; height: 13.84616em; overflow-y: auto; overscroll-behavior: contain; scroll-snap-type: y mandatory; scrollbar-width: none; padding: 5.53847em 0; border-radius: 8px; }
+.kui-wheelpick .col::-webkit-scrollbar { display: none; }
+.kui-wheelpick .col:focus-visible { outline: 2px solid #3557e0; outline-offset: -2px; }
+.kui-wheelpick .col div { height: 1.89474em; line-height: 1.89474em; text-align: center; scroll-snap-align: center; font-size: 19px; color: #747c8c; cursor: pointer; font-variant-numeric: tabular-nums; }
+.kui-wheelpick .col div.on { color: #1f2430; font-weight: 700; }
+.kui-wheelpick .h { margin: 0; color: #5b6475; font-size: 12px; text-align: center; }

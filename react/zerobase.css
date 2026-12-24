@@ -1,0 +1,17 @@
+/* Bar chart from zero, from kindofui: https://kindofui.vercel.app/patterns/zerobase
+   SPDX-License-Identifier: MIT-0 */
+.kui-zerobase { --body: "Figtree",system-ui,sans-serif; position: relative; overflow-wrap: break-word; color-scheme: light; height: auto; color: #1f2430; font: 13px/1.4 var(--body); display: flex; flex-direction: column; gap: 7px; --a: 470; --b: 520; }
+/* fonts used (all on Google Fonts): Figtree */
+.kui-zerobase, .kui-zerobase *, .kui-zerobase *::before, .kui-zerobase *::after { box-sizing: border-box; }
+.kui-zerobase p { margin: 0; }
+.kui-zerobase .cp { text-align: left; font-weight: 600; font-size: 14px; padding-bottom: 3px; }
+.kui-zerobase .vh { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+.kui-zerobase:has([value="honest"]:checked) { --a: 0; --b: 600; }
+.kui-zerobase .cp { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 0 10px; }
+.kui-zerobase .cp span { font-weight: 400; font-size: 13px; }
+.kui-zerobase .ch { display: flex; gap: 6px; }
+.kui-zerobase .ax { display: flex; flex-direction: column; justify-content: space-between; align-self: flex-end; height: 112px; margin-bottom: calc(1.4em - 6px); font-size: 12px; line-height: 1; color: #5b6475; text-align: right; }
+.kui-zerobase ol { flex: 1; display: flex; justify-content: space-between; margin: 0; padding: 0; list-style: none; gap: 3px; font-size: 12px; text-align: center; }
+.kui-zerobase li { flex: 0 1 21%; display: flex; flex-direction: column; justify-content: flex-end; min-height: 136px; }
+.kui-zerobase li b { font-weight: 600; font-variant-numeric: tabular-nums; }
+.kui-zerobase li i { height: calc((var(--v) - var(--a)) / (var(--b) - var(--a)) * 100px); background: #5b74c4; border-bottom: 1px solid #5b6475; }

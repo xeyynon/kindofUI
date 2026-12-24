@@ -1,0 +1,25 @@
+{
+ "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+ "name": "react-miller",
+ "type": "registry:item",
+ "title": "Miller's law (chunking) for React",
+ "description": "Short-term memory holds only a handful of items. Miller said about 7, and later work says about 4. Break long numbers and lists into small groups.",
+ "categories": [
+  "laws"
+ ],
+ "files": [
+  {
+   "path": "react/miller.tsx",
+   "type": "registry:file",
+   "target": "~/src/kindofui/react/miller.tsx",
+   "content": "// Miller's law (chunking), from kindofui: https://kindofui.vercel.app/patterns/miller\n// SPDX-License-Identifier: MIT-0\n'use client';\nimport type { ComponentProps } from 'react';\nimport './miller.css';\n\nexport type ChunksProps = Omit<ComponentProps<'code'>, 'children'> & {\n  /** A long number or code, without spaces. */\n  value: string;\n  /** The length of each group: one number for all, or a list, for example [5, 5]. The last length counts for the rest. */\n  size?: number | readonly number[];\n};\n\nfunction groups(value: string, size: number | readonly number[]) {\n  const sizes = typeof size === 'number' ? [size] : size, out: string[] = [];\n  for (let at = 0, i = 0; at < value.length; i++) {\n    const n = Math.max(1, sizes[Math.min(i, sizes.length - 1)] ?? 4);\n    out.push(value.slice(at, at + n));\n    at += n;\n  }\n  return out;\n}\n\n/** Shows a long value in small groups, so people can read it back and check it. */\nexport function Chunks({ value, size = 4, className = '', ...rest }: ChunksProps) {\n  return <code {...rest} className={`kui-miller ${className}`.trim()}>{groups(value, size).join(' ')}</code>;\n}\n"
+  },
+  {
+   "path": "react/miller.css",
+   "type": "registry:file",
+   "target": "~/src/kindofui/react/miller.css",
+   "content": "/* Miller's law (chunking), from kindofui: https://kindofui.vercel.app/patterns/miller\n   SPDX-License-Identifier: MIT-0 */\n.kui-miller { --mono: \"JetBrains Mono\",ui-monospace,monospace; position: relative; overflow-wrap: break-word; font: 15px/1.55 system-ui, sans-serif; color: #1f2430; color-scheme: light; }\n/* fonts used (all on Google Fonts): JetBrains Mono */\n.kui-miller, .kui-miller *, .kui-miller *::before, .kui-miller *::after { box-sizing: border-box; }\ncode.kui-miller { font: 600 14px var(--mono); background: #fff; border: 1px solid #eee; border-radius: 6px; padding: 8px; overflow-wrap: anywhere; display: inline-block; }\n"
+  }
+ ],
+ "docs": "React 19 and TypeScript. Import from ./kindofui/react/miller. Help: https://kindofui.vercel.app/patterns/miller"
+}

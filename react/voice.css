@@ -1,0 +1,37 @@
+/* Voice & multimodal input, from kindofui: https://kindofui.vercel.app/patterns/voice
+   SPDX-License-Identifier: MIT-0 */
+.kui-voice { --body: "Figtree",system-ui,sans-serif; --accent: #3557e0; position: relative; font: 15px/1.55 system-ui, sans-serif; color-scheme: light; overflow-wrap: anywhere; color: #e2e8f0; align-items: center; gap: 14px; text-align: center; font-size: 13px; display: flex; flex-direction: column; padding-bottom: 0; padding: 18px; background: #161a22; }
+/* fonts used (all on Google Fonts): Figtree */
+.kui-voice, .kui-voice *, .kui-voice *::before, .kui-voice *::after { box-sizing: border-box; }
+.kui-voice button { font: inherit; cursor: pointer; }
+.kui-voice [hidden] { display: none !important; }
+.kui-voice.kui-voice { --ring: var(--accent); }
+.kui-voice>:first-child { margin-top: auto; }
+.kui-voice .tr2 { min-height: 42px; font: 500 15px/1.4 var(--body); max-width: 30ch; }
+.kui-voice .wave { display: flex; gap: 3px; align-items: center; height: 40px; }
+.kui-voice .wave i { width: 4px; height: 6px; border-radius: 2px; background: #818cf8; }
+.kui-voice .wave.on i { animation: kui-voice-wv .9s ease-in-out infinite; }
+.kui-voice .mic { width: 60px; height: 60px; border-radius: 50%; border: 0; background: #fff; color: #1e1b4b; display: grid; place-items: center; position: relative; cursor: pointer; }
+.kui-voice .mic[aria-pressed="true"] { background: #ef4444; color: #fff; }
+.kui-voice .mic[aria-pressed="true"]::before { content: ""; position: absolute; inset: -8px; border-radius: 50%; border: 2px solid rgba(239,68,68,.5); animation: kui-voice-pulse 1.2s ease-out infinite; }
+.kui-voice small { color: #94a3b8; }
+.kui-voice>* { flex: none; }
+.kui-voice .b { min-height: 30px; padding: 4px 11px; border: 1px solid #b9c0cc; border-radius: 7px; background: #fff; color: #1f2430; font: 500 12.5px/1.3 var(--body); white-space: nowrap; }
+.kui-voice .b:hover { background: #f3f5f8; }
+.kui-voice .b:disabled { color: #6b7280; background: #f3f5f8; cursor: default; }
+.kui-voice .row { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
+.kui-voice svg { flex: none; }
+@media (pointer:coarse) {
+  .kui-voice .b { min-height: 34px; }
+}
+.kui-voice .wave i { background: #aeb8c8; }
+.kui-voice .mic { color: #161a22; flex: none; }
+.kui-voice small { color: #aeb8c8; }
+.kui-voice .fx { display: flex; gap: 6px; width: 100%; max-width: 340px; }
+.kui-voice .fx input { flex: 1; min-width: 0; height: 34px; border: 1px solid #7d8798; border-radius: 7px; padding: 0 10px; font: 13px var(--body); background: #fff; color: #1f2430; }
+@keyframes kui-voice-wv { 50%{height:36px} }
+@keyframes kui-voice-pulse { to{transform:scale(1.4);opacity:0} }
+.kui-voice .mic:focus-visible { outline: 2px solid #fff; outline-offset: 3px; }
+@media (prefers-reduced-motion:reduce) {
+  .kui-voice .wave.on i, .kui-voice .mic[aria-pressed="true"]::before { animation: none; }
+}

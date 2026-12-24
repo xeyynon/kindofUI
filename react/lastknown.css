@@ -1,0 +1,22 @@
+/* Last known value (stale-while-revalidate), from kindofui: https://kindofui.vercel.app/patterns/lastknown
+   SPDX-License-Identifier: MIT-0 */
+.kui-lastknown { --display: "Bricolage Grotesque",system-ui,sans-serif; --body: "Figtree",system-ui,sans-serif; --mono: "JetBrains Mono",ui-monospace,monospace; position: relative; overflow-wrap: break-word; font: 15px/1.55 system-ui, sans-serif; color-scheme: light; background: #fff; color: #1f2430; font-size: 12px; }
+/* fonts used (all on Google Fonts): Bricolage Grotesque, Figtree, JetBrains Mono */
+.kui-lastknown, .kui-lastknown *, .kui-lastknown *::before, .kui-lastknown *::after { box-sizing: border-box; }
+.kui-lastknown button { font: inherit; cursor: pointer; }
+@media (max-width:420px) {
+  .kui-lastknown.lk-tile { padding: 1px 8px; }
+  .kui-lastknown .lk-top { font-size: 10px; }
+}
+.kui-lastknown.lk-tile { border: 1px solid #e3e6ec; border-radius: 8px; padding: 1px 10px; min-height: 60px; display: grid; align-content: center; gap: 1px; }
+.kui-lastknown .lk-top { display: flex; justify-content: space-between; align-items: center; gap: 0 8px; flex-wrap: wrap; color: #5f6672; font-size: 10.5px; }
+.kui-lastknown .lk-num { font: 700 18px/1.15 var(--display); font-variant-numeric: tabular-nums; transition: color 1.2s; }
+.kui-lastknown .lk-num.chg { color: #3557e0; transition: none; }
+.kui-lastknown .lk-sub { color: #5f6672; font-size: 10.5px; font-variant-numeric: tabular-nums; }
+.kui-lastknown .lk-ring { display: inline-block; width: 16px; height: 16px; border: 2px solid #d3d7df; border-top-color: #3557e0; border-radius: 50%; animation: kui-lastknown-lkspin .8s linear infinite; }
+.kui-lastknown .lk-top .lk-ring { width: 10px; height: 10px; border-width: 1.5px; margin-right: 4px; vertical-align: -1px; }
+@media (prefers-reduced-motion:reduce) {
+  .kui-lastknown .lk-ring { animation: none; }
+  .kui-lastknown .lk-num { transition: none; }
+}
+@keyframes kui-lastknown-lkspin { to{transform:rotate(360deg)} }

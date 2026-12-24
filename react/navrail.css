@@ -1,0 +1,16 @@
+/* Navigation rail, from kindofui: https://kindofui.vercel.app/patterns/navrail
+   SPDX-License-Identifier: MIT-0 */
+.kui-navrail, .kui-navrail *, .kui-navrail *::before, .kui-navrail *::after { box-sizing: border-box; }
+.kui-navrail { position: relative; color-scheme: light; overflow-wrap: anywhere; color: #1d1b20; display: grid; font: 11px Roboto,system-ui,sans-serif; }
+.kui-navrail button { font: inherit; cursor: pointer; }
+.kui-navrail [hidden] { display: none !important; }
+.kui-navrail.rl { display: grid; align-content: start; justify-items: center; gap: 6px; padding: 8px 0; border-right: 1px solid #ece6f0; }
+.kui-navrail .fb { width: 44px; height: 44px; border-radius: 14px; border: 0; background: #ffd8e4; font-size: 18px; margin-bottom: 4px; color: #31111d; }
+.kui-navrail.rl button[data-tab] { border: 0; background: none; display: grid; justify-items: center; gap: 3px; font-size: 11px; color: #49454f; }
+.kui-navrail.rl button i { font-style: normal; width: 52px; height: 30px; border-radius: 15px; display: grid; place-items: center; font-size: 15px; }
+.kui-navrail.rl button.on i { background: #e8def8; color: #1d192b; }
+.kui-navrail.rl button.on { font-weight: 700; color: #1d1b20; }
+.kui-navrail .item { border: 0; background: none; padding: 1px 6px; display: grid; justify-items: center; gap: 3px; font-size: 11px; color: #49454f; }
+.kui-navrail .item i { font-style: normal; width: 52px; height: 30px; border-radius: 15px; display: grid; place-items: center; font-size: 15px; }
+.kui-navrail .item.on { font-weight: 700; color: #1d1b20; }
+.kui-navrail .item.on i { background: #e8def8; color: #1d192b; }

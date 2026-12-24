@@ -6,6 +6,7 @@
 <script>try{var kt=localStorage.getItem("kui-theme");if(kt==="light"||kt==="dark")document.documentElement.setAttribute("data-theme",kt)}catch(e){}</script>
 <script>window.va=window.va||function(){(window.vaq=window.vaq||[]).push(arguments)};</script>
 <script defer src="/_vercel/insights/script.js"></script>
+<script>addEventListener("load",function(){try{navigator.serviceWorker.register("/sw.js").catch(function(){})}catch(e){}})</script>
 <title>Prompt box: live demo, when to use it and code | kindofui</title>
 <meta name="description" content="A roomy input grows with your text and holds attachments. It shows the model or mode. It enables Send only when there is something to send.">
 <link rel="canonical" href="https://kindofui.vercel.app/patterns/promptbox">
@@ -34,7 +35,7 @@ body{margin:0;background:var(--k-bg);color:var(--k-fg);font:400 16px/1.6 Figtree
 .k-page a{color:var(--k-fg);text-underline-offset:3px}
 .k-top nav a{font-size:14px;font-weight:500;text-decoration:none}
 .k-page a:hover{text-decoration:underline}
-.k-page a:focus-visible,.k-btn:focus-visible,.k-code pre:focus-visible{outline:2px solid var(--k-accent);outline-offset:2px}
+.k-page a:focus-visible,.k-btn:focus-visible,.k-code pre:focus-visible,.k-add pre:focus-visible{outline:2px solid var(--k-accent);outline-offset:2px}
 .k-sec{margin:0 0 4px;font-size:14px;color:var(--k-muted)}
 .k-page h1{margin:0 0 12px;font:700 39px/1.12 "Bricolage Grotesque",system-ui,sans-serif;letter-spacing:-.02em;overflow-wrap:anywhere}
 .k-page h2.k-h{margin:40px 0 12px;font:700 25px/1.15 "Bricolage Grotesque",system-ui,sans-serif;letter-spacing:-.01em}
@@ -43,32 +44,69 @@ body{margin:0;background:var(--k-bg);color:var(--k-fg);font:400 16px/1.6 Figtree
 .k-facts{margin:24px 0 0}
 .k-facts div{padding:12px 0;border-bottom:1px solid var(--k-line)}
 .k-facts dt{font-weight:600}
-.k-facts dd{margin:0;color:var(--k-muted)}
-.k-code{margin:0 0 20px}
+.k-facts dd{margin:0;color:var(--k-muted);overflow-wrap:anywhere}
+.k-facts ul{margin:0;padding:0 0 0 20px}
+.k-facts li{margin:2px 0}
+.k-sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.k-code,.k-add{margin:0 0 20px}
 .k-ch{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:8px}
 .k-ch h3{margin:0;font:600 16px/1.4 Figtree,system-ui,sans-serif}
-.k-code pre{margin:0;max-height:360px;overflow:auto;padding:14px;border:1px solid var(--k-line);border-radius:10px;background:var(--k-surface);color:var(--k-fg);font:13px/1.55 "JetBrains Mono",ui-monospace,monospace;tab-size:2}
+.k-code pre,.k-add pre{margin:0;max-height:360px;overflow:auto;padding:14px;border:1px solid var(--k-line);border-radius:10px;background:var(--k-surface);color:var(--k-fg);font:13px/1.55 "JetBrains Mono",ui-monospace,monospace;tab-size:2}
 .k-code pre.k-wrap{white-space:pre-wrap;overflow-wrap:anywhere}
+.k-more summary{display:list-item;padding:10px 0;font-weight:600;cursor:pointer}
+.k-more p{margin:0 0 12px;color:var(--k-muted)}
 .k-btn{min-height:36px;padding:0 12px;border:1px solid var(--k-line);border-radius:10px;background:var(--k-surface);color:var(--k-fg);font:500 14px/1.2 Figtree,system-ui,sans-serif;cursor:pointer}
 .k-btn:hover{border-color:var(--k-field)}
+.k-pick{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin:0 0 20px;padding:0;border:0;min-width:0}
+.k-pick[hidden],[data-k-fw][hidden]{display:none}
+.k-pick legend{float:left;margin-right:4px;padding:0;color:var(--k-muted)}
+.k-pick label{position:relative}
+.k-pick input{position:absolute;opacity:0;width:1px;height:1px}
+.k-pick span{display:inline-flex;align-items:center;min-height:36px;padding:0 14px;border:1px solid var(--k-line);border-radius:10px;background:var(--k-surface);font:500 14px/1.2 Figtree,system-ui,sans-serif;cursor:pointer}
+.k-pick input:checked+span{background:var(--k-fg);border-color:var(--k-fg);color:var(--k-bg)}
+.k-pick input:focus-visible+span{outline:2px solid var(--k-accent);outline-offset:2px}
+[data-k-fw]>p{margin:0 0 20px}
+[data-k-fw]>p code{font:14px/1.5 "JetBrains Mono",ui-monospace,monospace;overflow-wrap:anywhere}
+.k-shot{margin:6px 0 4px}
+.k-shot>a{display:block;width:fit-content;max-width:100%}
+.k-shot>a[hidden]{display:none}
+.k-shot img{display:block;max-width:100%;height:auto;border:1px solid var(--k-line);border-radius:8px;box-sizing:border-box}
+.k-shot figcaption{margin-top:10px}
+.k-shot figcaption p{margin:0 0 4px}
+.k-shot .k-small{font-size:14px}
+.k-shot b{font-weight:600;color:var(--k-fg)}
 .k-links{list-style:none;margin:0;padding:0}
 .k-links li{border-bottom:1px solid var(--k-line);padding:4px 0 10px}
 .k-links span{display:block;font-size:14px;color:var(--k-muted)}
 .k-wide .k-links{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,340px),1fr));gap:0 32px}
+.k-keys dl{margin:0}
+.k-keys dl>div{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2fr);gap:0 20px;padding:8px 0;border-bottom:1px solid var(--k-line)}
+.k-keys dd{margin:0;color:var(--k-muted)}
+.k-keys h3{margin:20px 0 4px;font:600 16px/1.4 Figtree,system-ui,sans-serif}
+.k-keys kbd{display:inline-block;padding:0 7px;border:1px solid var(--k-line);border-radius:6px;background:var(--k-surface);font:500 14px/1.6 Figtree,system-ui,sans-serif;white-space:nowrap}
+.k-keys p{margin:12px 0 0;font-size:14px;color:var(--k-muted)}
 .k-foot{margin-top:48px;font-size:14px;color:var(--k-muted)}
 @media (max-width:640px){.k-page h1{font-size:31px}.k-lead{font-size:16px}}
-@media (pointer:coarse){.k-btn{min-height:44px}}
+@media (max-width:430px){.k-keys dl>div{grid-template-columns:minmax(0,1fr)}}
+@media (pointer:coarse){.k-btn,.k-pick span{min-height:44px}}
+@media (forced-colors:active){.k-pick input:checked+span{forced-color-adjust:none;background:Highlight;color:HighlightText}}
 @media (prefers-reduced-motion:reduce){.k-demo *,.k-demo *::before,.k-demo *::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}}
 </style>
 <style>
 :root { --display: "Bricolage Grotesque",system-ui,sans-serif; --body: "Figtree",system-ui,sans-serif; }
 /* fonts used (all on Google Fonts): Bricolage Grotesque, Figtree */
+/* the tag styles of your page do not change this demo */
+.s-pb :where(button, textarea, form, small) { all: revert; }
 /* base styles the site gives every demo (scoped to this demo) */
 .s-pb, .s-pb *, .s-pb *::before, .s-pb *::after { box-sizing: border-box; }
-.s-pb { position: relative; height: 290px; border-bottom: 1px solid transparent; overflow: hidden; font: 15px/1.55 system-ui, sans-serif; color: #1f2430; color-scheme: light; }
+.s-pb { position: relative; height: 290px; border-bottom: 1px solid transparent; overflow: hidden auto; overflow-wrap: break-word; font: 15px/1.55 system-ui, sans-serif; color: #1f2430; color-scheme: light; }
 .s-pb button { font: inherit; cursor: pointer; }
+[hidden] { display: none !important; }
 .s-sf .sb:focus-within,.s-pb .box:focus-within { outline: 2px solid var(--ring,#3557e0); outline-offset: 2px; }
-.s-pb { background: #faf9f7; color: #1f2430; padding: 20px; display: grid; align-content: center; gap: 10px; font-size: 13px; }
+.s-pb { overflow-wrap: anywhere; background: #faf9f7; color: #1f2430; padding: 14px 20px; gap: 10px; font-size: 13px; }
+.s-pb>:first-child,.s-sugg>:first-child,.s-voice>:first-child { margin-top: auto; }
+.s-pb .after { margin-bottom: auto; }
+.s-ai.s-pb .bad { margin: 0 -20px; }
 .s-pb .greet { font: 600 20px var(--display); text-align: center; }
 .s-pb .box { background: #fff; border: 1px solid #e2e0dc; border-radius: 16px; padding: 10px 12px; box-shadow: 0 4px 14px rgba(0,0,0,.05); display: grid; gap: 6px; }
 .s-pb .box:focus-within { border-color: #b9b4ab; }
@@ -82,41 +120,150 @@ body{margin:0;background:var(--k-bg);color:var(--k-fg);font:400 16px/1.6 Figtree
 .s-pb .send { width: 30px; height: 30px; border-radius: 9px; border: 0; background: #1f2430; color: #fff; font-weight: 700; }
 .s-pb .send:disabled { background: #d6d3ce; cursor: default; }
 .s-pb .st { text-align: center; color: #15803d; min-height: 16px; }
+.s-ai { height: 340px; display: flex; flex-direction: column; padding-bottom: 0; }
+.s-ai>* { flex: none; }
+.s-ai .bad { align-self: stretch; margin: auto -18px 0; min-height: 36px; padding: 0 16px; display: flex; align-items: center; justify-content: space-between; gap: 10px; border-top: 1px solid #e3e6ec; background: #fff; font-size: 12px; color: #5b6475; }
+.s-ai .bad .fail { border: 0; background: none; padding: 4px 0; min-height: 28px; font: 500 12px var(--body); color: #3c4454; text-align: left; text-decoration: underline; text-decoration-color: #a3aab8; text-underline-offset: 3px; }
+.s-ai .bad .fail:hover { text-decoration-color: currentColor; }
+.s-ai .bad span { white-space: nowrap; }
+.s-ai .b { min-height: 30px; padding: 4px 11px; border: 1px solid #b9c0cc; border-radius: 7px; background: #fff; color: #1f2430; font: 500 12.5px/1.3 var(--body); white-space: nowrap; }
+.s-ai .b:hover { background: #f3f5f8; }
+.s-ai .b.p { background: #1f2430; border-color: #1f2430; color: #fff; }
+.s-ai .b.p:hover { background: #343b4b; }
+.s-ai .b:disabled { color: #6b7280; background: #f3f5f8; cursor: default; }
+.s-ai .row { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
+.s-ai p { margin: 0; }
+.s-ai .err { color: #b42318; }
+.s-ai svg { flex: none; }
+.s-ai .vh { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+@media (max-width:360px) {
+  .s-ai { height: 390px; }
+}
+@media (pointer:coarse) {
+  .s-ai .b,.s-ai .bad .fail { min-height: 34px; }
+}
+.s-pb .after { display: flex; align-items: center; justify-content: center; gap: 10px; min-height: 34px; }
+.s-pb .st.err { color: #b42318; text-align: left; }
+.s-pb .fchip button,.s-pb .ic,.s-pb .send { display: grid; place-items: center; }
+.s-pb .fchip button { width: 24px; height: 24px; margin: -4px -6px -4px -4px; }
+.s-voice.s-ai { background: #161a22; gap: 10px; --ring: #9db4ff; }
+.s-ai .q,.s-ailm .u { justify-self: end; align-self: end; max-width: 88%; background: #eef0f4; border-radius: 12px; padding: 6px 12px; }
+.s-ai .hd { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
 
+</style>
+<style>
+/* ---------- State menu (outside the demo, in the colours of the page) and the parts that a state puts in a demo ---------- */
+.state-menu{display:flex;flex-wrap:wrap;gap:6px 16px;align-items:center;padding:10px 20px;border-bottom:1px solid var(--k-line,var(--line,#d5dae2));background:var(--k-surface,var(--surface,#fff));color:var(--k-muted,var(--muted,#596273));font:400 14px/1.5 system-ui,sans-serif;font-family:var(--body,Figtree,system-ui,sans-serif)}
+.state-menu[hidden]{display:none}
+.state-menu label{display:flex;gap:8px;align-items:center;font-weight:500;color:var(--k-fg,var(--fg,#151821))}
+.state-menu select{min-height:36px;padding:0 8px;border:1px solid var(--k-field,var(--field-line,#6f7888));border-radius:8px;background:var(--k-surface,var(--surface,#fff));color:inherit;font:inherit}
+.state-menu p{flex:1 1 300px;min-width:0;min-height:42px;margin:0;font:inherit}
+.state-menu b{font-weight:600;color:var(--k-fg,var(--fg,#151821))}
+.state-menu select:focus-visible{outline:2px solid var(--k-accent,var(--accent,#3557e0));outline-offset:2px}
+.state-off,.stage[data-state] :is(.bad,.fail){display:none!important}
+.state-box,.state-line{font:500 12.5px/1.45 system-ui,sans-serif;color:#1f2430;text-align:left}
+.state-box p,.state-line p{margin:0;outline-offset:2px}
+.state-box:not(tbody){display:grid;gap:8px;align-content:start;justify-items:start;width:100%;padding:10px}
+tbody.state-box p{padding-top:8px;white-space:normal}
+.state-line{position:sticky;bottom:0;left:0;flex:none;display:flex;flex-wrap:wrap;gap:4px 12px;align-items:center;justify-content:space-between;width:100%;padding:6px 10px;background:#fff}
+.state-line p{flex:1 1 120px}
+:is(.state-box,.state-line) button{flex:none;min-height:32px;padding:4px 11px;border:1px solid #868e9c;border-radius:7px;background:#fff;color:#1f2430;font:inherit;cursor:pointer}
+tbody.state-box button{margin:8px 0}
+:is(.state-box,.state-line) button[aria-disabled="true"]{color:#5b6475;border-color:#d5dae2;cursor:default}
+.state-bones{height:auto}
+div.state-bones{display:flex;gap:12px;justify-content:space-between;width:100%;padding:5px 0}
+.state-bones i{display:block;height:10px;border-radius:4px;background:#e3e7ee;animation:state-wait 1.6s ease-in-out infinite}
+div.state-bones i:first-child{width:52%}div.state-bones i{width:18%}
+@keyframes state-wait{50%{opacity:.5}}
+@media (hover:hover){:is(.state-box,.state-line) button:not([aria-disabled]):hover{background:#f3f5f8}}
+@media (pointer:coarse){.state-menu select{min-height:44px;font-size:16px}:is(.state-box,.state-line) button{min-height:36px}}
+@media (prefers-reduced-motion:reduce){.state-bones i{animation:none}}
+.s-pb[data-state]:not([data-state="Normal"],[data-state="Long text"]) .after{display:none}
+.s-pb[data-state]{justify-content:safe center;padding-block:20px}
+.s-pb[data-state]>*{margin-block:0}
+.s-pb .state-line{background:none;padding:0 4px;min-height:34px}
+.s-pb .state-lost{text-decoration:line-through;color:#5b6475}
+</style>
+<style>
+/* ---------- Break it: the bar under the open demo, in the look of the State menu (src/js/30-break-it.js) ---------- */
+.brk{display:flex;flex-wrap:wrap;gap:6px 16px;align-items:center;padding:10px 20px;border-bottom:1px solid var(--k-line,var(--line,#d5dae2));background:var(--k-surface,var(--surface,#fff));color:var(--k-muted,var(--muted,#596273));font:400 14px/1.5 system-ui,sans-serif;font-family:var(--body,Figtree,system-ui,sans-serif)}
+.brk .state-menu{flex:1 1 420px;padding:0;border:0;background:none}
+.brk-bar,.brk-set{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+.brk-set[hidden],.brk-set [hidden],.brk-in .state-menu,.brk-two:not(.brk-in) .brk-say{display:none}
+.brk button{min-height:36px;padding:0 12px;border:1px solid var(--k-field,var(--field-line,#6f7888));border-radius:8px;background:var(--k-surface,var(--surface,#fff));color:var(--k-fg,var(--fg,#151821));font:inherit;font-weight:500;cursor:pointer}
+.brk button[aria-pressed="true"]{border-color:var(--k-fg,var(--fg,#151821));background:var(--k-fg,var(--fg,#151821));color:var(--k-surface,var(--surface,#fff))}
+.brk .brk-reset{padding:0 4px;border-color:transparent;text-decoration:underline;text-underline-offset:3px}
+.brk .brk-reset[aria-disabled="true"]{color:var(--k-muted,var(--muted,#596273));text-decoration:none;cursor:default}
+.brk button:focus-visible{outline:2px solid var(--k-accent,var(--accent,#3557e0));outline-offset:2px}
+.brk-say{flex:1 1 300px;min-width:0;margin:0;font:inherit;overflow-wrap:anywhere}
+.brk-in .brk-bar{flex:1 1 100%}
+.brk-in .brk-say{min-height:42px;color:var(--k-fg,var(--fg,#151821))}
+.brk-away{display:none!important}
+.brk-box{position:relative;border-bottom:1px solid var(--k-line,var(--line,#d5dae2))}
+.brk-frame{position:absolute;top:0;left:0;display:block;width:100%;height:290px;margin:0 auto;border:0;visibility:hidden;background:#fff;color-scheme:light}
+.brk-frame.brk-on{position:static;visibility:visible}
+.brk-frame.brk-off{pointer-events:none}
+@media (pointer:coarse){.brk button{min-height:44px}}
+@media (forced-colors:active){.brk button[aria-pressed="true"]{forced-color-adjust:none;background:Highlight;color:HighlightText}}
+/* ---------- The focus ring of a demo that scrolls can be seen: inside the frame, or around a row in it (src/js/31-scroll-keys.js) ---------- */
+[data-roll]:focus-visible{outline:2px solid var(--ring,#3557e0);outline-offset:2px}
+.stage[data-roll]:focus-visible{outline-offset:-3px}
 </style>
 </head>
 <body>
 <div class="k-page">
-<header class="k-top"><a class="k-brand" href="/">kindofui</a><nav aria-label="Site"><a href="/patterns/">All patterns</a><a href="https://github.com/xeyynon/kindofUI">GitHub</a></nav></header>
+<header class="k-top"><a class="k-brand" href="/">kindofui</a><nav aria-label="Site"><a href="/patterns/">All patterns</a><a href="/guides/">Guides</a><a href="https://github.com/xeyynon/kindofUI">GitHub</a></nav></header>
 <main>
 <p class="k-sec">AI patterns</p>
 <h1>Prompt box</h1>
-<p class="k-lead">A roomy input grows with your text and holds attachments. It shows the model or mode. It enables Send only when there is something to send. Enter sends, and Shift+Enter adds a line.</p>
+<p class="k-lead">A roomy input grows with your text and holds attachments. It shows the model or mode. It enables Send only when there is something to send. Enter sends, and Shift+Enter adds a line. If the connection drops, the text and the files stay in the box.</p>
 <div class="k-demo" role="group" aria-label="Live demo: Prompt box">
-<div class="stage s-pb">
+<!-- The line with "Make it fail" and "Scripted demo" is only for this demo. Leave it out of the product, and keep the way back that it shows. -->
+<div class="stage s-pb s-ai">
     <div class="greet">Good evening, Surya</div>
     <form class="box" id="pb-f">
-      <div class="att" id="pb-att"><span class="fchip">brief.pdf <button type="button" aria-label="Remove file">×</button></span></div>
+      <div class="att" id="pb-att"><span class="fchip">brief.pdf <button type="button" aria-label="Remove brief.pdf"><svg viewBox="0 0 16 16" width="12" height="12" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="m4 4 8 8M12 4l-8 8"></path></svg></button></span></div>
       <textarea id="pb-t" rows="2" placeholder="Ask anything…" aria-label="Message">Summarise this brief in 5 bullet points</textarea>
-      <div class="tools"><button type="button" class="ic" id="pb-a" aria-label="Attach file">＋</button><span class="model">Fast ▾</span><button class="send" id="pb-s" aria-label="Send">↑</button></div>
+      <div class="tools"><button type="button" class="ic" id="pb-a" aria-label="Attach file"><svg viewBox="0 0 16 16" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><path d="M8 3v10M3 8h10"></path></svg></button><span class="model">Fast</span><button class="send" id="pb-s" aria-label="Send"><svg viewBox="0 0 16 16" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 13V3M4 7l4-4 4 4"></path></svg></button></div>
     </form>
-    <small class="st" id="pb-st"></small>
+    <div class="after"><small class="st" id="pb-st" role="status"></small><button type="button" class="b" id="pb-r" hidden="">Try again</button></div>
+    <div class="bad"><button type="button" class="fail">Make it fail: lose the connection</button><span>Scripted demo</span></div>
   </div>
 
 </div>
 <dl class="k-facts">
 <div><dt>Good for</dt><dd>Any AI chat or generation feature.</dd></div>
 <div><dt>Watch out</dt><dd>Hidden attachments or options that people need.</dd></div>
+<div><dt>Use something else when</dt><dd><ul><li>You always need the same facts: <a href="/patterns/formlayout">Form layout</a></li><li>People do not know what they can ask: <a href="/patterns/suggestions">Suggested prompts</a></li><li>People have busy hands: <a href="/patterns/voice">Voice &amp; multimodal input</a></li></ul></dd></div>
+<div><dt>Compared side by side</dt><dd><a href="/guides/voice-input-or-typing">Voice input or typing?</a></dd></div>
+<div><dt>Make it work for everyone</dt><dd><ul><li>Name each remove button after its file. WCAG 2.2, Headings and Labels (2.4.6). The demo does this.</li><li>When the message does not go out, say it in text that screen readers hear. WCAG 2.2, Status Messages (4.1.3). The demo does this.</li></ul></dd></div>
 <div><dt>Seen in</dt><dd>Claude, ChatGPT, Gemini.</dd></div>
+<div><dt>Source</dt><dd>Study, <a href="https://www.nngroup.com/articles/prompt-controls-genai/#:~:text=none%20of%20the%20participants%20found%20the%20hidden%20text%2Dto%2Dvideo%20feature%20within%20the%20plugin%20hub">Nielsen Norman Group, Prompt Controls in GenAI Chatbots: 4 Main Uses and Best Practices</a>: “none of the participants found the hidden text-to-video feature within the plugin hub”. It backs this warning: “Hidden attachments or options that people need”. The test was about a hidden video option in one chatbot, in 2024. Quote found on 24 Dec 2026.</dd></div>
 <div><dt>Browser support</dt><dd>Works in all major browsers (Baseline Widely available). Browsers support every web feature that the site found in this code.</dd></div>
 </dl>
+<section class="k-keys" aria-labelledby="k-keys">
+<h2 class="k-h" id="k-keys">Keys, tested</h2>
+<dl>
+<div><dt><kbd>Enter</kbd> in the field</dt><dd>Sends the message and empties the field. (our rule)</dd></div>
+<div><dt><kbd>Shift</kbd>+<kbd>Enter</kbd> in the field</dt><dd>Starts a new line and does not send. (our rule)</dd></div>
+</dl>
+<p>Real key presses in Chromium 158 on Windows, 25 December 2026. Not tested: other browsers and screen readers.</p>
+</section>
 <h2 class="k-h">Prompt for an AI assistant</h2>
 <div class="k-code"><div class="k-ch"><h3>Prompt</h3><button type="button" class="k-btn" data-k-copy aria-label="Copy Prompt">Copy</button></div><pre tabindex="0" role="region" aria-label="Prompt" class="k-wrap"><code>Build this AI interface pattern for my app: Prompt box.
 
-What it is: A roomy input grows with your text and holds attachments. It shows the model or mode. It enables Send only when there is something to send. Enter sends, and Shift+Enter adds a line.
+What it is: A roomy input grows with your text and holds attachments. It shows the model or mode. It enables Send only when there is something to send. Enter sends, and Shift+Enter adds a line. If the connection drops, the text and the files stay in the box.
 Good for: Any AI chat or generation feature.
 Watch out: Hidden attachments or options that people need.
-Seen in: Claude, ChatGPT, Gemini
+Use something else when:
+- You always need the same facts: Form layout
+- People do not know what they can ask: Suggested prompts
+- People have busy hands: Voice &amp; multimodal input
+Make it work for everyone:
+- Name each remove button after its file. WCAG 2.2, Headings and Labels (2.4.6). The demo does this.
+- When the message does not go out, say it in text that screen readers hear. WCAG 2.2, Status Messages (4.1.3). The demo does this.
+Seen in: Claude, ChatGPT, Gemini.
+Source: Study, Nielsen Norman Group, &quot;Prompt Controls in GenAI Chatbots: 4 Main Uses and Best Practices&quot;: &quot;none of the participants found the hidden text-to-video feature within the plugin hub&quot;. It backs this warning: &quot;Hidden attachments or options that people need&quot;. The test was about a hidden video option in one chatbot, in 2024. https://www.nngroup.com/articles/prompt-controls-genai/ (quote found on 24 Dec 2026)
 Browser support: Works in all major browsers (Baseline Widely available). Browsers support every web feature that the site found in this code.
 
 Requirements:
@@ -128,25 +275,51 @@ Requirements:
 6. Use realistic content instead of lorem ipsum. Do not add features that I did not ask for.
 7. Target browsers: use web features that are Baseline Widely available. If you use newer ones (see Browser support), add a fallback.
 
-Use the kindofui reference code below for the look and behaviour. Adapt it to my project. Do not paste it as is.</code></pre></div>
+Use the kindofui reference code below for the look and behaviour. Adapt it to my project. Do not paste it as is.
+
+Must do with the keyboard:
+- Enter in the field: Sends the message and empties the field. (our rule)
+- Shift+Enter in the field: Starts a new line and does not send. (our rule)
+Real key presses in Chromium 158 on Windows, 25 December 2026. Not tested: other browsers and screen readers.
+
+States to build. In each one, the first part must stay on the screen, and the second part is what the person can do next:
+- Loading: the text and the files, until they are sent. Next: stop and edit. Example text: &quot;Sending…&quot; Button: &quot;Stop&quot;.
+- Slow: the text and the files. Next: stop and edit. Example text: &quot;Still sending. A large file takes longer.&quot; Button: &quot;Stop and edit&quot;.
+- Error: the text and the files. Next: try again. Example text: &quot;Not sent. The connection dropped. Your text and files are still here.&quot; Button: &quot;Try again&quot;.
+- Partial: the text and the files that are ready. Next: upload the lost file again. Example text: &quot;notes.txt did not upload. Your text is still here.&quot; Button: &quot;Upload it again&quot;.
+- Long text: all the words. The box grows, then it scrolls. Next: read and change all of it.
+- Offline: the text and the files, on this device. Next: go on writing, or try again. Example text: &quot;You are offline. Your text stays here.&quot; Button: &quot;Try again&quot;.
+- No permission: the text. Next: send it without the file. Example text: &quot;This workspace does not allow files.&quot; Button: &quot;Send without files&quot;.
+
+Important: The line with &quot;Make it fail&quot; and &quot;Scripted demo&quot; is only for this demo. Leave it out of the product, and keep the way back that it shows.</code></pre></div>
 <h2 class="k-h">Code</h2>
-<div class="k-code"><div class="k-ch"><h3>HTML</h3><button type="button" class="k-btn" data-k-copy aria-label="Copy HTML">Copy</button></div><pre tabindex="0" role="region" aria-label="HTML"><code>&lt;div class=&quot;stage s-pb&quot;&gt;
+<fieldset class="k-pick" id="k-pick" hidden><legend>Code for</legend><label><input type="radio" name="k-fw" value="HTML" checked><span>HTML</span></label><label><input type="radio" name="k-fw" value="React"><span>React</span></label><label><input type="radio" name="k-fw" value="Vue"><span>Vue</span></label></fieldset>
+<div data-k-fw="HTML">
+<div class="k-code"><div class="k-ch"><h3>HTML</h3><button type="button" class="k-btn" data-k-copy aria-label="Copy HTML">Copy</button></div><pre tabindex="0" role="region" aria-label="HTML"><code>&lt;!-- The line with &quot;Make it fail&quot; and &quot;Scripted demo&quot; is only for this demo. Leave it out of the product, and keep the way back that it shows. --&gt;
+&lt;div class=&quot;stage s-pb s-ai&quot;&gt;
     &lt;div class=&quot;greet&quot;&gt;Good evening, Surya&lt;/div&gt;
     &lt;form class=&quot;box&quot; id=&quot;pb-f&quot;&gt;
-      &lt;div class=&quot;att&quot; id=&quot;pb-att&quot;&gt;&lt;span class=&quot;fchip&quot;&gt;brief.pdf &lt;button type=&quot;button&quot; aria-label=&quot;Remove file&quot;&gt;×&lt;/button&gt;&lt;/span&gt;&lt;/div&gt;
+      &lt;div class=&quot;att&quot; id=&quot;pb-att&quot;&gt;&lt;span class=&quot;fchip&quot;&gt;brief.pdf &lt;button type=&quot;button&quot; aria-label=&quot;Remove brief.pdf&quot;&gt;&lt;svg viewBox=&quot;0 0 16 16&quot; width=&quot;12&quot; height=&quot;12&quot; fill=&quot;none&quot; stroke=&quot;currentColor&quot; stroke-width=&quot;1.8&quot; stroke-linecap=&quot;round&quot; aria-hidden=&quot;true&quot;&gt;&lt;path d=&quot;m4 4 8 8M12 4l-8 8&quot;&gt;&lt;/path&gt;&lt;/svg&gt;&lt;/button&gt;&lt;/span&gt;&lt;/div&gt;
       &lt;textarea id=&quot;pb-t&quot; rows=&quot;2&quot; placeholder=&quot;Ask anything…&quot; aria-label=&quot;Message&quot;&gt;Summarise this brief in 5 bullet points&lt;/textarea&gt;
-      &lt;div class=&quot;tools&quot;&gt;&lt;button type=&quot;button&quot; class=&quot;ic&quot; id=&quot;pb-a&quot; aria-label=&quot;Attach file&quot;&gt;＋&lt;/button&gt;&lt;span class=&quot;model&quot;&gt;Fast ▾&lt;/span&gt;&lt;button class=&quot;send&quot; id=&quot;pb-s&quot; aria-label=&quot;Send&quot;&gt;↑&lt;/button&gt;&lt;/div&gt;
+      &lt;div class=&quot;tools&quot;&gt;&lt;button type=&quot;button&quot; class=&quot;ic&quot; id=&quot;pb-a&quot; aria-label=&quot;Attach file&quot;&gt;&lt;svg viewBox=&quot;0 0 16 16&quot; width=&quot;16&quot; height=&quot;16&quot; fill=&quot;none&quot; stroke=&quot;currentColor&quot; stroke-width=&quot;1.6&quot; stroke-linecap=&quot;round&quot; aria-hidden=&quot;true&quot;&gt;&lt;path d=&quot;M8 3v10M3 8h10&quot;&gt;&lt;/path&gt;&lt;/svg&gt;&lt;/button&gt;&lt;span class=&quot;model&quot;&gt;Fast&lt;/span&gt;&lt;button class=&quot;send&quot; id=&quot;pb-s&quot; aria-label=&quot;Send&quot;&gt;&lt;svg viewBox=&quot;0 0 16 16&quot; width=&quot;16&quot; height=&quot;16&quot; fill=&quot;none&quot; stroke=&quot;currentColor&quot; stroke-width=&quot;1.8&quot; stroke-linecap=&quot;round&quot; stroke-linejoin=&quot;round&quot; aria-hidden=&quot;true&quot;&gt;&lt;path d=&quot;M8 13V3M4 7l4-4 4 4&quot;&gt;&lt;/path&gt;&lt;/svg&gt;&lt;/button&gt;&lt;/div&gt;
     &lt;/form&gt;
-    &lt;small class=&quot;st&quot; id=&quot;pb-st&quot;&gt;&lt;/small&gt;
+    &lt;div class=&quot;after&quot;&gt;&lt;small class=&quot;st&quot; id=&quot;pb-st&quot; role=&quot;status&quot;&gt;&lt;/small&gt;&lt;button type=&quot;button&quot; class=&quot;b&quot; id=&quot;pb-r&quot; hidden=&quot;&quot;&gt;Try again&lt;/button&gt;&lt;/div&gt;
+    &lt;div class=&quot;bad&quot;&gt;&lt;button type=&quot;button&quot; class=&quot;fail&quot;&gt;Make it fail: lose the connection&lt;/button&gt;&lt;span&gt;Scripted demo&lt;/span&gt;&lt;/div&gt;
   &lt;/div&gt;</code></pre></div>
 <div class="k-code"><div class="k-ch"><h3>CSS</h3><button type="button" class="k-btn" data-k-copy aria-label="Copy CSS">Copy</button></div><pre tabindex="0" role="region" aria-label="CSS"><code>:root { --display: &quot;Bricolage Grotesque&quot;,system-ui,sans-serif; --body: &quot;Figtree&quot;,system-ui,sans-serif; }
 /* fonts used (all on Google Fonts): Bricolage Grotesque, Figtree */
+/* the tag styles of your page do not change this demo */
+.s-pb :where(button, textarea, form, small) { all: revert; }
 /* base styles the site gives every demo (scoped to this demo) */
 .s-pb, .s-pb *, .s-pb *::before, .s-pb *::after { box-sizing: border-box; }
-.s-pb { position: relative; height: 290px; border-bottom: 1px solid transparent; overflow: hidden; font: 15px/1.55 system-ui, sans-serif; color: #1f2430; color-scheme: light; }
+.s-pb { position: relative; height: 290px; border-bottom: 1px solid transparent; overflow: hidden auto; overflow-wrap: break-word; font: 15px/1.55 system-ui, sans-serif; color: #1f2430; color-scheme: light; }
 .s-pb button { font: inherit; cursor: pointer; }
+[hidden] { display: none !important; }
 .s-sf .sb:focus-within,.s-pb .box:focus-within { outline: 2px solid var(--ring,#3557e0); outline-offset: 2px; }
-.s-pb { background: #faf9f7; color: #1f2430; padding: 20px; display: grid; align-content: center; gap: 10px; font-size: 13px; }
+.s-pb { overflow-wrap: anywhere; background: #faf9f7; color: #1f2430; padding: 14px 20px; gap: 10px; font-size: 13px; }
+.s-pb&gt;:first-child,.s-sugg&gt;:first-child,.s-voice&gt;:first-child { margin-top: auto; }
+.s-pb .after { margin-bottom: auto; }
+.s-ai.s-pb .bad { margin: 0 -20px; }
 .s-pb .greet { font: 600 20px var(--display); text-align: center; }
 .s-pb .box { background: #fff; border: 1px solid #e2e0dc; border-radius: 16px; padding: 10px 12px; box-shadow: 0 4px 14px rgba(0,0,0,.05); display: grid; gap: 6px; }
 .s-pb .box:focus-within { border-color: #b9b4ab; }
@@ -159,57 +332,494 @@ Use the kindofui reference code below for the look and behaviour. Adapt it to my
 .s-pb .model { font-size: 11px; color: #6e6e6e; margin-left: auto; }
 .s-pb .send { width: 30px; height: 30px; border-radius: 9px; border: 0; background: #1f2430; color: #fff; font-weight: 700; }
 .s-pb .send:disabled { background: #d6d3ce; cursor: default; }
-.s-pb .st { text-align: center; color: #15803d; min-height: 16px; }</code></pre></div>
-<div class="k-code"><div class="k-ch"><h3>JavaScript</h3><button type="button" class="k-btn" data-k-copy aria-label="Copy JavaScript">Copy</button></div><pre tabindex="0" role="region" aria-label="JavaScript"><code>(() =&gt; {
-  const $ = (s, r = document) =&gt; r.querySelector(s), $$ = (s, r = document) =&gt; [...r.querySelectorAll(s)];
+.s-pb .st { text-align: center; color: #15803d; min-height: 16px; }
+.s-ai { height: 340px; display: flex; flex-direction: column; padding-bottom: 0; }
+.s-ai&gt;* { flex: none; }
+.s-ai .bad { align-self: stretch; margin: auto -18px 0; min-height: 36px; padding: 0 16px; display: flex; align-items: center; justify-content: space-between; gap: 10px; border-top: 1px solid #e3e6ec; background: #fff; font-size: 12px; color: #5b6475; }
+.s-ai .bad .fail { border: 0; background: none; padding: 4px 0; min-height: 28px; font: 500 12px var(--body); color: #3c4454; text-align: left; text-decoration: underline; text-decoration-color: #a3aab8; text-underline-offset: 3px; }
+.s-ai .bad .fail:hover { text-decoration-color: currentColor; }
+.s-ai .bad span { white-space: nowrap; }
+.s-ai .b { min-height: 30px; padding: 4px 11px; border: 1px solid #b9c0cc; border-radius: 7px; background: #fff; color: #1f2430; font: 500 12.5px/1.3 var(--body); white-space: nowrap; }
+.s-ai .b:hover { background: #f3f5f8; }
+.s-ai .b.p { background: #1f2430; border-color: #1f2430; color: #fff; }
+.s-ai .b.p:hover { background: #343b4b; }
+.s-ai .b:disabled { color: #6b7280; background: #f3f5f8; cursor: default; }
+.s-ai .row { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
+.s-ai p { margin: 0; }
+.s-ai .err { color: #b42318; }
+.s-ai svg { flex: none; }
+.s-ai .vh { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+@media (max-width:360px) {
+  .s-ai { height: 390px; }
+}
+@media (pointer:coarse) {
+  .s-ai .b,.s-ai .bad .fail { min-height: 34px; }
+}
+.s-pb .after { display: flex; align-items: center; justify-content: center; gap: 10px; min-height: 34px; }
+.s-pb .st.err { color: #b42318; text-align: left; }
+.s-pb .fchip button,.s-pb .ic,.s-pb .send { display: grid; place-items: center; }
+.s-pb .fchip button { width: 24px; height: 24px; margin: -4px -6px -4px -4px; }
+.s-voice.s-ai { background: #161a22; gap: 10px; --ring: #9db4ff; }
+.s-ai .q,.s-ailm .u { justify-self: end; align-self: end; max-width: 88%; background: #eef0f4; border-radius: 12px; padding: 6px 12px; }
+.s-ai .hd { display: flex; align-items: center; justify-content: space-between; gap: 10px; }</code></pre></div>
+<div class="k-code"><div class="k-ch"><h3>JavaScript</h3><button type="button" class="k-btn" data-k-copy aria-label="Copy JavaScript">Copy</button></div><pre tabindex="0" role="region" aria-label="JavaScript"><code>document.querySelectorAll('.s-pb:not([data-started])').forEach(demo =&gt; {
+  // An id can be on a page only one time. The second copy gets &quot;-copy2&quot; after each id, the third &quot;-copy3&quot;.
+  let copy = 1; while (document.querySelector(`.s-pb[data-started=&quot;${copy}&quot;]`)) copy++;
+  demo.dataset.started = copy;
+  const end = copy &gt; 1 ? '-copy' + copy : '';
+  const own = id =&gt; id.endsWith(end) ? id : id + end;
+  demo.querySelectorAll('[id]').forEach(el =&gt; { el.id = own(el.id); });
+  const $ = (s, r = demo) =&gt; r.querySelector(s.replace(/#[\w-]+/g, own)), $$ = (s, r = demo) =&gt; [...r.querySelectorAll(s.replace(/#[\w-]+/g, own))];
 
   const on = (sel, ev, fn) =&gt; { const el = $(sel); if (el) el.addEventListener(ev, fn); return el; };
 
-  /* ---------- AI patterns ---------- */
-  (() =&gt; { const t = $('#pb-t'), s = $('#pb-s'), st = $('#pb-st'), att = $('#pb-att'), f = $('#pb-f'); if (!f) return;
-    const u = () =&gt; s.disabled = !t.value.trim(); t.addEventListener('input', u); u();
-    att.addEventListener('click', e =&gt; { const b = e.target.closest('button'); if (b) b.closest('.fchip').remove(); });
-    on('#pb-a', 'click', () =&gt; { const c = document.createElement('span'); c.className = 'fchip'; c.innerHTML = 'notes.txt &lt;button type=&quot;button&quot; aria-label=&quot;Remove file&quot;&gt;×&lt;/button&gt;'; att.appendChild(c); });
-    f.addEventListener('submit', e =&gt; { e.preventDefault(); if (!t.value.trim()) return; st.textContent = 'Sent: &quot;' + t.value.trim().slice(0, 40) + '&quot;'; t.value = ''; att.innerHTML = ''; u(); });
+  /* Every AI card has one quiet &quot;Make it fail&quot; button. It breaks the demo in one way, and the demo offers a way back. Nothing here calls an AI: all answers are fixed text. */
+  (() =&gt; { const t = $('#pb-t'), s = $('#pb-s'), st = $('#pb-st'), att = $('#pb-att'), f = $('#pb-f'), r = $('#pb-r'); if (!f) return; let lost = false;
+    const x = att.innerHTML, chip = n =&gt; x.replaceAll('brief.pdf', n);
+    const u = () =&gt; s.disabled = !t.value.trim(); t.addEventListener('input', () =&gt; { u(); t.style.height = 'auto'; t.style.height = Math.min(t.scrollHeight, 114) + 'px'; }); u();
+    const say = (m, bad) =&gt; { st.textContent = m; st.classList.toggle('err', !!bad); r.hidden = !bad; };
+    att.addEventListener('click', e =&gt; { const b = e.target.closest('button'); if (b) { b.closest('.fchip').remove(); $('#pb-a').focus(); } });
+    on('#pb-a', 'click', e =&gt; e.detail &gt; 1 || att.insertAdjacentHTML('beforeend', chip('notes.txt')));
+    f.addEventListener('submit', e =&gt; { e.preventDefault(); if (!t.value.trim()) return;
+      if (lost) { lost = false; say('Not sent. The connection dropped. Your text and files are still here.', true); return; }
+      say('Sent: &quot;' + t.value.trim().slice(0, 40) + '&quot;'); t.value = ''; att.innerHTML = ''; if (document.activeElement === s) t.focus(); u(); });
     t.addEventListener('keydown', e =&gt; { if (e.key === 'Enter' &amp;&amp; !e.shiftKey) { e.preventDefault(); f.requestSubmit(); } });
+    r.addEventListener('click', () =&gt; { f.requestSubmit(); t.focus({ preventScroll: true }); });
+    $('.fail', f.parentNode).addEventListener('click', () =&gt; { if (!t.value.trim()) { t.value = 'Summarise this brief in 5 bullet points'; att.innerHTML = x; u(); } lost = true; f.requestSubmit(); });
   })();
+});</code></pre></div>
+<details class="k-more"><summary>Add the states</summary>
+<p>The code above is the normal version. Put this code after it to get the State menu and all its states.</p>
+<div class="k-add"><div class="k-ch"><h3>CSS for the states</h3><button type="button" class="k-btn" data-k-copy aria-label="Copy CSS for the states">Copy</button></div><pre tabindex="0" role="region" aria-label="CSS for the states"><code>/* ---------- State menu (outside the demo, in the colours of the page) and the parts that a state puts in a demo ---------- */
+.state-menu{display:flex;flex-wrap:wrap;gap:6px 16px;align-items:center;padding:10px 20px;border-bottom:1px solid var(--k-line,var(--line,#d5dae2));background:var(--k-surface,var(--surface,#fff));color:var(--k-muted,var(--muted,#596273));font:400 14px/1.5 system-ui,sans-serif;font-family:var(--body,Figtree,system-ui,sans-serif)}
+.state-menu[hidden]{display:none}
+.state-menu label{display:flex;gap:8px;align-items:center;font-weight:500;color:var(--k-fg,var(--fg,#151821))}
+.state-menu select{min-height:36px;padding:0 8px;border:1px solid var(--k-field,var(--field-line,#6f7888));border-radius:8px;background:var(--k-surface,var(--surface,#fff));color:inherit;font:inherit}
+.state-menu p{flex:1 1 300px;min-width:0;min-height:42px;margin:0;font:inherit}
+.state-menu b{font-weight:600;color:var(--k-fg,var(--fg,#151821))}
+.state-menu select:focus-visible{outline:2px solid var(--k-accent,var(--accent,#3557e0));outline-offset:2px}
+.state-off,.stage[data-state] :is(.bad,.fail){display:none!important}
+.state-box,.state-line{font:500 12.5px/1.45 system-ui,sans-serif;color:#1f2430;text-align:left}
+.state-box p,.state-line p{margin:0;outline-offset:2px}
+.state-box:not(tbody){display:grid;gap:8px;align-content:start;justify-items:start;width:100%;padding:10px}
+tbody.state-box p{padding-top:8px;white-space:normal}
+.state-line{position:sticky;bottom:0;left:0;flex:none;display:flex;flex-wrap:wrap;gap:4px 12px;align-items:center;justify-content:space-between;width:100%;padding:6px 10px;background:#fff}
+.state-line p{flex:1 1 120px}
+:is(.state-box,.state-line) button{flex:none;min-height:32px;padding:4px 11px;border:1px solid #868e9c;border-radius:7px;background:#fff;color:#1f2430;font:inherit;cursor:pointer}
+tbody.state-box button{margin:8px 0}
+:is(.state-box,.state-line) button[aria-disabled=&quot;true&quot;]{color:#5b6475;border-color:#d5dae2;cursor:default}
+.state-bones{height:auto}
+div.state-bones{display:flex;gap:12px;justify-content:space-between;width:100%;padding:5px 0}
+.state-bones i{display:block;height:10px;border-radius:4px;background:#e3e7ee;animation:state-wait 1.6s ease-in-out infinite}
+div.state-bones i:first-child{width:52%}div.state-bones i{width:18%}
+@keyframes state-wait{50%{opacity:.5}}
+@media (hover:hover){:is(.state-box,.state-line) button:not([aria-disabled]):hover{background:#f3f5f8}}
+@media (pointer:coarse){.state-menu select{min-height:44px;font-size:16px}:is(.state-box,.state-line) button{min-height:36px}}
+@media (prefers-reduced-motion:reduce){.state-bones i{animation:none}}
+.s-pb[data-state]:not([data-state=&quot;Normal&quot;],[data-state=&quot;Long text&quot;]) .after{display:none}
+.s-pb[data-state]{justify-content:safe center;padding-block:20px}
+.s-pb[data-state]&gt;*{margin-block:0}
+.s-pb .state-line{background:none;padding:0 4px;min-height:34px}
+.s-pb .state-lost{text-decoration:line-through;color:#5b6475}</code></pre></div>
+<div class="k-add"><div class="k-ch"><h3>JavaScript for the states</h3><button type="button" class="k-btn" data-k-copy aria-label="Copy JavaScript for the states">Copy</button></div><pre tabindex="0" role="region" aria-label="JavaScript for the states"><code>(() =&gt; {
+/* stateMenu puts a State menu under a demo. A card has one row for each state:
+   [what must stay, what the person can do, text on the screen, its button, more]
+   area: the part that the data fills. bone: one grey row, times: how many. at: the box that gets the line when the data stays.
+   more: type = words for an empty field, long = longer texts, run = extra steps that return their undo, after = the answer to a request,
+   act = what the button does, end = what happens when the load is done. */
+function stateMenu(st, card) {
+  const make = (tag, name, html) =&gt; { const x = document.createElement(tag); x.className = name; x.innerHTML = html; return x; };
+  const safe = s =&gt; s.replace(/[&amp;&lt;&gt;]/g, c =&gt; ({ '&amp;': '&amp;amp;', '&lt;': '&amp;lt;', '&gt;': '&amp;gt;' }[c])), names = Object.keys(card).filter(k =&gt; /^[A-Z]/.test(k));
+  const bar = make('div', 'state-menu', `&lt;label&gt;State&lt;select&gt;${['Normal', ...names].map(n =&gt; `&lt;option&gt;${n}&lt;/option&gt;`).join('')}&lt;/select&gt;&lt;/label&gt;&lt;p role=&quot;status&quot;&gt;&lt;/p&gt;`);
+  const sel = bar.querySelector('select'), line = bar.querySelector('p'); let undo = [], timer = 0, btn = null;
+  const put = (f, v) =&gt; { f.value = v; f.dispatchEvent(new Event('input', { bubbles: true })); };
+  /* longer words in place of the short ones, also after the demo draws its rows again */
+  const swap = map =&gt; { const w = document.createTreeWalker(st, NodeFilter.SHOW_TEXT); let n; while ((n = w.nextNode())) { const t = n.nodeValue.trim(); if (Object.hasOwn(map, t)) n.nodeValue = n.nodeValue.replace(t, () =&gt; map[t]); } };
+  /* a state can make the demo longer than its frame: with nothing to focus in it, the frame itself takes the focus, so the arrow keys scroll it */
+  let own = false; const reach = () =&gt; { const need = st.scrollHeight &gt; st.clientHeight + 1 &amp;&amp; ![...st.querySelectorAll('a[href],button,input,select,textarea,[tabindex=&quot;0&quot;]')].some(x =&gt; x.checkVisibility()); if (need === own) return; own = need;
+    if (need) { st.tabIndex = 0; st.setAttribute('role', 'group'); st.setAttribute('aria-label', 'Demo'); } else ['tabindex', 'role', 'aria-label'].forEach(a =&gt; st.removeAttribute(a)); };
+  /* done is true when the person or the load ended the state, and false when the menu did */
+  function show(name, done) {
+    const kept = st.contains(document.activeElement); clearTimeout(timer); btn = null; undo.splice(0).reverse().forEach(f =&gt; f(done)); st.dataset.state = sel.value = name; queueMicrotask(reach);
+    if (name === 'Normal') { line.textContent = (card.note || '') + (done ? 'Done. The demo is back to Normal.' : 'Pick a state to see what the demo does then.'); if (done &amp;&amp; kept &amp;&amp; !st.contains(document.activeElement)) { st.tabIndex = -1; st.focus({ preventScroll: true }); } return; }
+    const [stay, next, text = '', act, more] = card[name], o = { ...card, ...more }, keep = /^(Partial|Long|Offline)/.test(name) &amp;&amp; !(more &amp;&amp; more.area), wait = /^(Loading|Slow)/.test(name);
+    line.innerHTML = `&lt;b&gt;Must stay:&lt;/b&gt; ${stay}. &lt;b&gt;The person can:&lt;/b&gt; ${next}.`;
+    const f = o.type &amp;&amp; st.querySelector(o.type[0]);
+    if (f &amp;&amp; (!f.value.trim() || (name === 'Empty' &amp;&amp; f.value === f.defaultValue))) { const was = f.value, v = o.type[1]; put(f, v); undo.push(end =&gt; { if (!end &amp;&amp; f.value === v) put(f, was); }); }
+    if (o.run) undo.push(o.run(st) || (() =&gt; {}));
+    if (o.long &amp;&amp; name === 'Long text') { swap(o.long); const seen = new MutationObserver(() =&gt; swap(o.long)); seen.observe(st, { childList: true, subtree: true }); undo.push(() =&gt; { seen.disconnect(); swap(Object.fromEntries(Object.entries(o.long).map(x =&gt; x.reverse()))); }); }
+    const off = keep || !o.area ? [] : [...st.querySelectorAll(o.area)], last = off[off.length - 1], table = last &amp;&amp; last.tagName === 'TBODY';
+    off.forEach(x =&gt; x.classList.add('state-off')); undo.push(() =&gt; off.forEach(x =&gt; x.classList.remove('state-off')));
+    const say = text &amp;&amp; `&lt;p&gt;${text.replace('{words}', () =&gt; safe(f.value.trim()))}&lt;/p&gt;${act ? `&lt;button type=&quot;button&quot;&gt;${act}&lt;/button&gt;` : ''}`, bones = wait &amp;&amp; last &amp;&amp; o.bone ? `&lt;${table ? 'tr' : 'div'} class=&quot;state-bones&quot; aria-hidden=&quot;true&quot;&gt;${o.bone}&lt;/${table ? 'tr' : 'div'}&gt;`.repeat(o.times - (text ? 1 : 0)) : '';
+    if (say || bones) { const box = make(table ? 'tbody' : 'div', last ? 'state-box' : 'state-line', bones + (table &amp;&amp; say ? `&lt;tr&gt;&lt;td colspan=&quot;9&quot;&gt;${say}&lt;/td&gt;&lt;/tr&gt;` : say)); if (last) last.after(box); else (o.at ? st.querySelector(o.at) : st).append(box); undo.push(() =&gt; box.remove());
+      if ((btn = box.querySelector('button'))) btn.addEventListener('click', () =&gt; { if (btn.ariaDisabled) return; clearTimeout(timer); btn.ariaDisabled = 'true'; btn.textContent = 'One moment';
+        timer = setTimeout(() =&gt; { if (!o.after) { show('Normal', true); if (o.act) o.act(st); return; }
+          const p = box.querySelector('p'), had = document.activeElement === btn; btn.remove(); btn = null; p.textContent = line.textContent = o.after; p.tabIndex = -1; if (had) p.focus({ preventScroll: true }); }, 900); }); }
+    if (name === 'Loading') timer = setTimeout(() =&gt; { show('Normal', true); if (o.end) o.end(st); }, 4000);
+  }
+  sel.addEventListener('change', () =&gt; show(sel.value));
+  st.addEventListener('input', e =&gt; { if (e.isTrusted &amp;&amp; sel.value === 'Empty') show('Normal', true); });
+  /* card.send: a message cannot leave while a state is on, so the send key does what the button of the state does */
+  st.addEventListener('submit', e =&gt; { if (card.send &amp;&amp; !/^(Normal|Empty|Long text)$/.test(sel.value)) { e.preventDefault(); e.stopImmediatePropagation(); if (btn) btn.click(); } }, true);
+  st.after(bar); show('Normal');
+  return on =&gt; { show('Normal'); if (!on) delete st.dataset.state; };
+}
+const states = {
+  note: 'Scripted demo. No AI runs here. ', send: true, type: ['#pb-t', 'Summarise this brief in 5 bullet points'], act: st =&gt; st.querySelector('form').requestSubmit(),
+  Loading: ['the text and the files, until they are sent', 'stop and edit', 'Sending\u2026', 'Stop', { act: 0, end: st =&gt; st.querySelector('form').requestSubmit() }],
+  Slow: ['the text and the files', 'stop and edit', 'Still sending. A large file takes longer.', 'Stop and edit', { act: 0 }],
+  Error: ['the text and the files', 'try again', 'Not sent. The connection dropped. Your text and files are still here.', 'Try again'],
+  Partial: ['the text and the files that are ready', 'upload the lost file again', 'notes.txt did not upload. Your text is still here.', 'Upload it again', { act: 0, run: st =&gt; { const c = document.createElement('span'); c.className = 'fchip state-lost'; c.textContent = 'notes.txt'; st.querySelector('#pb-att').append(c); return () =&gt; c.remove(); } }],
+  'Long text': ['all the words. The box grows, then it scrolls', 'read and change all of it', '', '', { run: st =&gt; { const f = st.querySelector('#pb-t'), was = f.value, set = v =&gt; { f.value = v; f.dispatchEvent(new Event('input')); }, v = 'Summarise this brief in 5 bullet points for the school board. Use short words. Say what changes in March, what it costs, who decides, and what parents must do before the first day. Keep the numbers from page 4. Leave out the names of the pupils. End with one question that the board must answer this month.'; set(v); return () =&gt; { if (f.value === v) set(was); }; } }],
+  Offline: ['the text and the files, on this device', 'go on writing, or try again', 'You are offline. Your text stays here.', 'Try again'],
+  'No permission': ['the text', 'send it without the file', 'This workspace does not allow files.', 'Send without files', { act: st =&gt; { st.querySelector('#pb-att').replaceChildren(); st.querySelector('form').requestSubmit(); } }]
+};
+
+stateMenu(document.querySelector('.s-pb'), states);
 })();</code></pre></div>
+</details>
+</div>
+<div data-k-fw="React" hidden>
+<div class="k-code"><div class="k-ch"><h3>Install</h3><button type="button" class="k-btn" data-k-copy aria-label="Copy Install">Copy</button></div><pre tabindex="0" role="region" aria-label="Install" class="k-wrap"><code>npx shadcn add https://kindofui.vercel.app/r/react-promptbox.json</code></pre></div>
+<p>Run the command in the folder of your project. It adds two files to src/kindofui/react: promptbox.tsx and promptbox.css.</p>
+<div class="k-code"><div class="k-ch"><h3>Example</h3><button type="button" class="k-btn" data-k-copy aria-label="Copy Example">Copy</button></div><pre tabindex="0" role="region" aria-label="Example"><code>import { useState } from 'react';
+import { PromptBox } from './kindofui/react/promptbox';
+
+export default function App() {
+  const [files, setFiles] = useState([{ id: 'a', name: 'brief.pdf' }]);
+  const [sent, setSent] = useState('');
+
+  const send = (text: string) =&gt; {
+    // Send the text and the files to your server here. When it fails, throw an error: the text and the files stay in the box.
+    setSent(`Sent: &quot;${text.slice(0, 40)}&quot;`);
+    setFiles([]);
+  };
+
+  return (
+    &lt;PromptBox placeholder=&quot;Ask anything…&quot; defaultValue=&quot;Summarise this brief in 5 bullet points&quot; model=&quot;Fast&quot;
+      files={files} onRemoveFile={f =&gt; setFiles(all =&gt; all.filter(x =&gt; x.id !== f.id))}
+      onAttach={() =&gt; setFiles(all =&gt; [...all, { id: crypto.randomUUID(), name: 'notes.txt' }])}
+      onSend={send} status={sent} /&gt;
+  );
+}</code></pre></div>
+<div class="k-code"><div class="k-ch"><h3>promptbox.tsx</h3><button type="button" class="k-btn" data-k-copy aria-label="Copy promptbox.tsx">Copy</button></div><pre tabindex="0" role="region" aria-label="promptbox.tsx"><code>// Prompt box, from kindofui: https://kindofui.vercel.app/patterns/promptbox
+// SPDX-License-Identifier: MIT-0
+'use client';
+import { useLayoutEffect, useRef, useState } from 'react';
+import type { ComponentProps, FormEvent, ReactNode } from 'react';
+import './promptbox.css';
+
+export type PromptFile = { id: string; name: string };
+
+const TEXTS = {
+  field: 'Message',
+  attach: 'Attach file',
+  remove: (name: string) =&gt; `Remove ${name}`,
+  send: 'Send',
+  sending: 'Sending…',
+  failed: 'Not sent. Your text and files are still here.',
+  again: 'Try again'
+};
+
+export type PromptBoxProps = Omit&lt;ComponentProps&lt;'div'&gt;, 'children' | 'defaultValue'&gt; &amp; {
+  /** Gets the text. The box empties when this is done. When the promise fails, the text stays and the box offers to try again. */
+  onSend: (text: string) =&gt; void | Promise&lt;void&gt;;
+  /** The text. Leave it out, and the component keeps it itself. */
+  value?: string;
+  defaultValue?: string;
+  onValueChange?: (text: string) =&gt; void;
+  placeholder?: string;
+  files?: readonly PromptFile[];
+  onRemoveFile?: (file: PromptFile) =&gt; void;
+  /** Shows the button that adds a file. Open your file picker here. */
+  onAttach?: () =&gt; void;
+  /** The model or the mode, for example &quot;Fast&quot; or a model picker. */
+  model?: ReactNode;
+  /** Shows under the box, for example &quot;Sent&quot;. A screen reader reads it. */
+  status?: ReactNode;
+  /** Your own words, for example in another language. */
+  texts?: Partial&lt;typeof TEXTS&gt;;
+};
+
+/** Enter sends, and Shift+Enter starts a new line. The field grows with the text, up to 114 pixels. */
+export function PromptBox({ onSend, value, defaultValue = '', onValueChange, placeholder, files = [], onRemoveFile, onAttach, model, status, texts, className = '', ...rest }: PromptBoxProps) {
+  const t = { ...TEXTS, ...texts };
+  const [own, setOwn] = useState(defaultValue);
+  const [state, setState] = useState&lt;'ready' | 'sending' | 'failed'&gt;('ready');
+  const text = value ?? own;
+  const field = useRef&lt;HTMLTextAreaElement&gt;(null);
+  const attach = useRef&lt;HTMLButtonElement&gt;(null);
+  const busy = useRef(false);
+
+  useLayoutEffect(() =&gt; {
+    const f = field.current;
+    if (!f) return;
+    f.style.height = 'auto';
+    if (f.value) f.style.height = `${Math.min(f.scrollHeight, 114)}px`;
+  }, [text]);
+
+  const write = (next: string) =&gt; {
+    if (value === undefined) setOwn(next);
+    onValueChange?.(next);
+  };
+
+  const send = async (e?: FormEvent) =&gt; {
+    e?.preventDefault();
+    if (!text.trim() || busy.current) return;
+    busy.current = true;
+    field.current?.focus({ preventScroll: true });
+    setState('sending');
+    try {
+      await onSend(text.trim());
+      write('');
+      setState('ready');
+    } catch {
+      setState('failed');
+    }
+    busy.current = false;
+  };
+
+  return (
+    &lt;div {...rest} className={`kui-promptbox ${className}`.trim()}&gt;
+      &lt;form className=&quot;box&quot; onSubmit={send}&gt;
+        {files.length &gt; 0 &amp;&amp; (
+          &lt;div className=&quot;att&quot;&gt;
+            {files.map(f =&gt; (
+              &lt;span key={f.id} className=&quot;fchip&quot;&gt;{f.name}{onRemoveFile &amp;&amp; (
+                &lt;button type=&quot;button&quot; aria-label={t.remove(f.name)} onClick={() =&gt; { onRemoveFile(f); (attach.current ?? field.current)?.focus(); }}&gt;
+                  &lt;svg viewBox=&quot;0 0 16 16&quot; width=&quot;12&quot; height=&quot;12&quot; fill=&quot;none&quot; stroke=&quot;currentColor&quot; strokeWidth=&quot;1.8&quot; strokeLinecap=&quot;round&quot; aria-hidden=&quot;true&quot;&gt;&lt;path d=&quot;m4 4 8 8M12 4l-8 8&quot; /&gt;&lt;/svg&gt;
+                &lt;/button&gt;
+              )}&lt;/span&gt;
+            ))}
+          &lt;/div&gt;
+        )}
+        &lt;textarea ref={field} rows={2} value={text} readOnly={state === 'sending'} placeholder={placeholder} aria-label={t.field}
+          onChange={e =&gt; write(e.target.value)}
+          onKeyDown={e =&gt; { if (e.key === 'Enter' &amp;&amp; !e.shiftKey &amp;&amp; !e.nativeEvent.isComposing) { e.preventDefault(); void send(); } }} /&gt;
+        &lt;div className=&quot;tools&quot;&gt;
+          {onAttach &amp;&amp; (
+            &lt;button ref={attach} type=&quot;button&quot; className=&quot;ic&quot; aria-label={t.attach} onClick={e =&gt; { if (e.detail &lt; 2) onAttach(); }}&gt;
+              &lt;svg viewBox=&quot;0 0 16 16&quot; width=&quot;16&quot; height=&quot;16&quot; fill=&quot;none&quot; stroke=&quot;currentColor&quot; strokeWidth=&quot;1.6&quot; strokeLinecap=&quot;round&quot; aria-hidden=&quot;true&quot;&gt;&lt;path d=&quot;M8 3v10M3 8h10&quot; /&gt;&lt;/svg&gt;
+            &lt;/button&gt;
+          )}
+          &lt;span className=&quot;model&quot;&gt;{model}&lt;/span&gt;
+          &lt;button className=&quot;send&quot; aria-label={t.send} disabled={!text.trim() || state === 'sending'}&gt;
+            &lt;svg viewBox=&quot;0 0 16 16&quot; width=&quot;16&quot; height=&quot;16&quot; fill=&quot;none&quot; stroke=&quot;currentColor&quot; strokeWidth=&quot;1.8&quot; strokeLinecap=&quot;round&quot; strokeLinejoin=&quot;round&quot; aria-hidden=&quot;true&quot;&gt;&lt;path d=&quot;M8 13V3M4 7l4-4 4 4&quot; /&gt;&lt;/svg&gt;
+          &lt;/button&gt;
+        &lt;/div&gt;
+      &lt;/form&gt;
+      &lt;div className=&quot;after&quot;&gt;
+        &lt;small className={state === 'failed' ? 'st err' : 'st'} role=&quot;status&quot;&gt;{state === 'failed' ? t.failed : state === 'sending' ? t.sending : status}&lt;/small&gt;
+        {state === 'failed' &amp;&amp; &lt;button type=&quot;button&quot; className=&quot;b&quot; onClick={() =&gt; void send()}&gt;{t.again}&lt;/button&gt;}
+      &lt;/div&gt;
+    &lt;/div&gt;
+  );
+}</code></pre></div>
+<div class="k-code"><div class="k-ch"><h3>promptbox.css</h3><button type="button" class="k-btn" data-k-copy aria-label="Copy promptbox.css">Copy</button></div><pre tabindex="0" role="region" aria-label="promptbox.css"><code>/* Prompt box, from kindofui: https://kindofui.vercel.app/patterns/promptbox
+   SPDX-License-Identifier: MIT-0 */
+.kui-promptbox { --display: &quot;Bricolage Grotesque&quot;,system-ui,sans-serif; --body: &quot;Figtree&quot;,system-ui,sans-serif; position: relative; font: 15px/1.55 system-ui, sans-serif; color-scheme: light; overflow-wrap: anywhere; color: #1f2430; gap: 10px; font-size: 13px; display: flex; flex-direction: column; padding-bottom: 0; }
+/* fonts used (all on Google Fonts): Bricolage Grotesque, Figtree */
+.kui-promptbox, .kui-promptbox *, .kui-promptbox *::before, .kui-promptbox *::after { box-sizing: border-box; }
+.kui-promptbox button { font: inherit; cursor: pointer; }
+.kui-promptbox [hidden] { display: none !important; }
+.kui-promptbox .box:focus-within { outline: 2px solid var(--ring,#3557e0); outline-offset: 2px; }
+.kui-promptbox .box { background: #fff; border: 1px solid #e2e0dc; border-radius: 16px; padding: 10px 12px; box-shadow: 0 4px 14px rgba(0,0,0,.05); display: grid; gap: 6px; }
+.kui-promptbox .box:focus-within { border-color: #b9b4ab; }
+.kui-promptbox .att { display: flex; gap: 6px; flex-wrap: wrap; }
+.kui-promptbox .fchip { display: inline-flex; gap: 6px; align-items: center; background: #f3f1ee; border-radius: 8px; padding: 4px 8px; font-size: 11px; }
+.kui-promptbox .fchip button { border: 0; background: none; padding: 0; color: #6e6e6e; }
+.kui-promptbox textarea { border: 0; resize: none; font: 13px/1.45 var(--body); outline: none; background: none; color: #1f2430; }
+.kui-promptbox .tools { display: flex; align-items: center; gap: 8px; }
+.kui-promptbox .ic { width: 28px; height: 28px; border-radius: 8px; border: 1px solid #e2e0dc; background: #fff; color: #1f2430; }
+.kui-promptbox .model { font-size: 11px; color: #6e6e6e; margin-left: auto; }
+.kui-promptbox .send { width: 30px; height: 30px; border-radius: 9px; border: 0; background: #1f2430; color: #fff; font-weight: 700; }
+.kui-promptbox .send:disabled { background: #d6d3ce; cursor: default; }
+.kui-promptbox .st { text-align: center; color: #15803d; min-height: 16px; }
+.kui-promptbox&gt;* { flex: none; }
+.kui-promptbox .b { min-height: 30px; padding: 4px 11px; border: 1px solid #b9c0cc; border-radius: 7px; background: #fff; color: #1f2430; font: 500 12.5px/1.3 var(--body); white-space: nowrap; }
+.kui-promptbox .b:hover { background: #f3f5f8; }
+.kui-promptbox .b:disabled { color: #6b7280; background: #f3f5f8; cursor: default; }
+.kui-promptbox .err { color: #b42318; }
+.kui-promptbox svg { flex: none; }
+@media (pointer:coarse) {
+  .kui-promptbox .b { min-height: 34px; }
+}
+.kui-promptbox .after { display: flex; align-items: center; justify-content: center; gap: 10px; min-height: 34px; }
+.kui-promptbox .st.err { color: #b42318; text-align: left; }
+.kui-promptbox .fchip button, .kui-promptbox .ic, .kui-promptbox .send { display: grid; place-items: center; }
+.kui-promptbox .fchip button { width: 24px; height: 24px; margin: -4px -6px -4px -4px; }</code></pre></div>
+<p>This is a React 19 component with TypeScript types. It uses only React and plain CSS. The files are yours, so you can change them.</p>
+</div>
+<div data-k-fw="Vue" hidden>
+<div class="k-code"><div class="k-ch"><h3>Install</h3><button type="button" class="k-btn" data-k-copy aria-label="Copy Install">Copy</button></div><pre tabindex="0" role="region" aria-label="Install" class="k-wrap"><code>npx shadcn add https://kindofui.vercel.app/r/promptbox.json</code></pre></div>
+<p>Run the command in the folder of your project. It adds one file: <code>src/kindofui/promptbox.js</code>. <a href="/parts/promptbox.js" download>Or download the file.</a></p>
+<div class="k-code"><div class="k-ch"><h3>Use in Vue</h3><button type="button" class="k-btn" data-k-copy aria-label="Copy Use in Vue">Copy</button></div><pre tabindex="0" role="region" aria-label="Use in Vue" class="k-wrap"><code>&lt;script setup&gt;
+import './kindofui/promptbox.js';
+&lt;/script&gt;
+
+&lt;template&gt;
+  &lt;component is=&quot;kui-promptbox&quot; /&gt;
+&lt;/template&gt;</code></pre></div>
+<p>This is a custom element: one file that makes a new HTML tag. The text and data are fixed until you edit the file. The CSS of your page does not style the parts inside it. A value that a person enters does not go out with your form.</p>
+</div>
 <h2 class="k-h">More in AI patterns</h2>
 <ul class="k-links">
-<li><a href="/patterns/streaming">Streaming response</a><span>The answer appears word by word, so people can start to read at once. A Stop button shows while the AI writes.</span></li>
-<li><a href="/patterns/suggestions">Suggested prompts</a><span>Starter cards on an empty screen show what the AI can do. When you tap a card, it fills the input.</span></li>
-<li><a href="/patterns/citations">Inline citations</a><span>Numbered markers link each claim to its source. A preview card lets people check the answer.</span></li>
-<li><a href="/patterns/voice">Voice &amp; multimodal input</a><span>A mic button shows a live waveform and transcript, so people can see that the app hears them.</span></li>
+<li><a href="/patterns/editbranch">Edit an earlier message</a><span>People can change a message that they sent before. The new question gets its own answer, and the old question keeps all its replies.</span></li>
+<li><a href="/patterns/chathistory">Chat history and search</a><span>A list shows past chats, newest first. The search reads every message, not only the titles.</span></li>
+<li><a href="/patterns/modelpicker">Model picker</a><span>A small menu lets people choose how the AI works: fast, careful, or on this device. Each choice says in plain words what it is good at.</span></li>
+<li><a href="/patterns/aicontext">Attachments and context</a><span>A list shows every file and message that the AI can use for its answer. A bar shows how much space they take. People can switch off or remove each one.</span></li>
+<li><a href="/patterns/aiaccess">Connect an app to the AI</a><span>Before the AI opens another app, one screen says why it needs the app. It lists each thing that the AI can do there.</span></li>
 </ul>
 </main>
 <footer class="k-foot"><a href="/#promptbox">See this pattern in the full library</a></footer>
 <div id="k-say" role="status" style="position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)"></div>
 </div>
 <script>
-(() => {
-  const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
+document.querySelectorAll('.s-pb:not([data-started])').forEach(demo => {
+  // An id can be on a page only one time. The second copy gets "-copy2" after each id, the third "-copy3".
+  let copy = 1; while (document.querySelector(`.s-pb[data-started="${copy}"]`)) copy++;
+  demo.dataset.started = copy;
+  const end = copy > 1 ? '-copy' + copy : '';
+  const own = id => id.endsWith(end) ? id : id + end;
+  demo.querySelectorAll('[id]').forEach(el => { el.id = own(el.id); });
+  const $ = (s, r = demo) => r.querySelector(s.replace(/#[\w-]+/g, own)), $$ = (s, r = demo) => [...r.querySelectorAll(s.replace(/#[\w-]+/g, own))];
 
   const on = (sel, ev, fn) => { const el = $(sel); if (el) el.addEventListener(ev, fn); return el; };
 
-  /* ---------- AI patterns ---------- */
-  (() => { const t = $('#pb-t'), s = $('#pb-s'), st = $('#pb-st'), att = $('#pb-att'), f = $('#pb-f'); if (!f) return;
-    const u = () => s.disabled = !t.value.trim(); t.addEventListener('input', u); u();
-    att.addEventListener('click', e => { const b = e.target.closest('button'); if (b) b.closest('.fchip').remove(); });
-    on('#pb-a', 'click', () => { const c = document.createElement('span'); c.className = 'fchip'; c.innerHTML = 'notes.txt <button type="button" aria-label="Remove file">×</button>'; att.appendChild(c); });
-    f.addEventListener('submit', e => { e.preventDefault(); if (!t.value.trim()) return; st.textContent = 'Sent: "' + t.value.trim().slice(0, 40) + '"'; t.value = ''; att.innerHTML = ''; u(); });
+  /* Every AI card has one quiet "Make it fail" button. It breaks the demo in one way, and the demo offers a way back. Nothing here calls an AI: all answers are fixed text. */
+  (() => { const t = $('#pb-t'), s = $('#pb-s'), st = $('#pb-st'), att = $('#pb-att'), f = $('#pb-f'), r = $('#pb-r'); if (!f) return; let lost = false;
+    const x = att.innerHTML, chip = n => x.replaceAll('brief.pdf', n);
+    const u = () => s.disabled = !t.value.trim(); t.addEventListener('input', () => { u(); t.style.height = 'auto'; t.style.height = Math.min(t.scrollHeight, 114) + 'px'; }); u();
+    const say = (m, bad) => { st.textContent = m; st.classList.toggle('err', !!bad); r.hidden = !bad; };
+    att.addEventListener('click', e => { const b = e.target.closest('button'); if (b) { b.closest('.fchip').remove(); $('#pb-a').focus(); } });
+    on('#pb-a', 'click', e => e.detail > 1 || att.insertAdjacentHTML('beforeend', chip('notes.txt')));
+    f.addEventListener('submit', e => { e.preventDefault(); if (!t.value.trim()) return;
+      if (lost) { lost = false; say('Not sent. The connection dropped. Your text and files are still here.', true); return; }
+      say('Sent: "' + t.value.trim().slice(0, 40) + '"'); t.value = ''; att.innerHTML = ''; if (document.activeElement === s) t.focus(); u(); });
     t.addEventListener('keydown', e => { if (e.key === 'Enter' && !e.shiftKey) { e.preventDefault(); f.requestSubmit(); } });
+    r.addEventListener('click', () => { f.requestSubmit(); t.focus({ preventScroll: true }); });
+    $('.fail', f.parentNode).addEventListener('click', () => { if (!t.value.trim()) { t.value = 'Summarise this brief in 5 bullet points'; att.innerHTML = x; u(); } lost = true; f.requestSubmit(); });
   })();
+});
+</script>
+<script>
+(() => {
+/* stateMenu puts a State menu under a demo. A card has one row for each state:
+   [what must stay, what the person can do, text on the screen, its button, more]
+   area: the part that the data fills. bone: one grey row, times: how many. at: the box that gets the line when the data stays.
+   more: type = words for an empty field, long = longer texts, run = extra steps that return their undo, after = the answer to a request,
+   act = what the button does, end = what happens when the load is done. */
+function stateMenu(st, card) {
+  const make = (tag, name, html) => { const x = document.createElement(tag); x.className = name; x.innerHTML = html; return x; };
+  const safe = s => s.replace(/[&<>]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;' }[c])), names = Object.keys(card).filter(k => /^[A-Z]/.test(k));
+  const bar = make('div', 'state-menu', `<label>State<select>${['Normal', ...names].map(n => `<option>${n}</option>`).join('')}</select></label><p role="status"></p>`);
+  const sel = bar.querySelector('select'), line = bar.querySelector('p'); let undo = [], timer = 0, btn = null;
+  const put = (f, v) => { f.value = v; f.dispatchEvent(new Event('input', { bubbles: true })); };
+  /* longer words in place of the short ones, also after the demo draws its rows again */
+  const swap = map => { const w = document.createTreeWalker(st, NodeFilter.SHOW_TEXT); let n; while ((n = w.nextNode())) { const t = n.nodeValue.trim(); if (Object.hasOwn(map, t)) n.nodeValue = n.nodeValue.replace(t, () => map[t]); } };
+  /* a state can make the demo longer than its frame: with nothing to focus in it, the frame itself takes the focus, so the arrow keys scroll it */
+  let own = false; const reach = () => { const need = st.scrollHeight > st.clientHeight + 1 && ![...st.querySelectorAll('a[href],button,input,select,textarea,[tabindex="0"]')].some(x => x.checkVisibility()); if (need === own) return; own = need;
+    if (need) { st.tabIndex = 0; st.setAttribute('role', 'group'); st.setAttribute('aria-label', 'Demo'); } else ['tabindex', 'role', 'aria-label'].forEach(a => st.removeAttribute(a)); };
+  /* done is true when the person or the load ended the state, and false when the menu did */
+  function show(name, done) {
+    const kept = st.contains(document.activeElement); clearTimeout(timer); btn = null; undo.splice(0).reverse().forEach(f => f(done)); st.dataset.state = sel.value = name; queueMicrotask(reach);
+    if (name === 'Normal') { line.textContent = (card.note || '') + (done ? 'Done. The demo is back to Normal.' : 'Pick a state to see what the demo does then.'); if (done && kept && !st.contains(document.activeElement)) { st.tabIndex = -1; st.focus({ preventScroll: true }); } return; }
+    const [stay, next, text = '', act, more] = card[name], o = { ...card, ...more }, keep = /^(Partial|Long|Offline)/.test(name) && !(more && more.area), wait = /^(Loading|Slow)/.test(name);
+    line.innerHTML = `<b>Must stay:</b> ${stay}. <b>The person can:</b> ${next}.`;
+    const f = o.type && st.querySelector(o.type[0]);
+    if (f && (!f.value.trim() || (name === 'Empty' && f.value === f.defaultValue))) { const was = f.value, v = o.type[1]; put(f, v); undo.push(end => { if (!end && f.value === v) put(f, was); }); }
+    if (o.run) undo.push(o.run(st) || (() => {}));
+    if (o.long && name === 'Long text') { swap(o.long); const seen = new MutationObserver(() => swap(o.long)); seen.observe(st, { childList: true, subtree: true }); undo.push(() => { seen.disconnect(); swap(Object.fromEntries(Object.entries(o.long).map(x => x.reverse()))); }); }
+    const off = keep || !o.area ? [] : [...st.querySelectorAll(o.area)], last = off[off.length - 1], table = last && last.tagName === 'TBODY';
+    off.forEach(x => x.classList.add('state-off')); undo.push(() => off.forEach(x => x.classList.remove('state-off')));
+    const say = text && `<p>${text.replace('{words}', () => safe(f.value.trim()))}</p>${act ? `<button type="button">${act}</button>` : ''}`, bones = wait && last && o.bone ? `<${table ? 'tr' : 'div'} class="state-bones" aria-hidden="true">${o.bone}</${table ? 'tr' : 'div'}>`.repeat(o.times - (text ? 1 : 0)) : '';
+    if (say || bones) { const box = make(table ? 'tbody' : 'div', last ? 'state-box' : 'state-line', bones + (table && say ? `<tr><td colspan="9">${say}</td></tr>` : say)); if (last) last.after(box); else (o.at ? st.querySelector(o.at) : st).append(box); undo.push(() => box.remove());
+      if ((btn = box.querySelector('button'))) btn.addEventListener('click', () => { if (btn.ariaDisabled) return; clearTimeout(timer); btn.ariaDisabled = 'true'; btn.textContent = 'One moment';
+        timer = setTimeout(() => { if (!o.after) { show('Normal', true); if (o.act) o.act(st); return; }
+          const p = box.querySelector('p'), had = document.activeElement === btn; btn.remove(); btn = null; p.textContent = line.textContent = o.after; p.tabIndex = -1; if (had) p.focus({ preventScroll: true }); }, 900); }); }
+    if (name === 'Loading') timer = setTimeout(() => { show('Normal', true); if (o.end) o.end(st); }, 4000);
+  }
+  sel.addEventListener('change', () => show(sel.value));
+  st.addEventListener('input', e => { if (e.isTrusted && sel.value === 'Empty') show('Normal', true); });
+  /* card.send: a message cannot leave while a state is on, so the send key does what the button of the state does */
+  st.addEventListener('submit', e => { if (card.send && !/^(Normal|Empty|Long text)$/.test(sel.value)) { e.preventDefault(); e.stopImmediatePropagation(); if (btn) btn.click(); } }, true);
+  st.after(bar); show('Normal');
+  return on => { show('Normal'); if (!on) delete st.dataset.state; };
+}
+const states = {
+  note: 'Scripted demo. No AI runs here. ', send: true, type: ['#pb-t', 'Summarise this brief in 5 bullet points'], act: st => st.querySelector('form').requestSubmit(),
+  Loading: ['the text and the files, until they are sent', 'stop and edit', 'Sending\u2026', 'Stop', { act: 0, end: st => st.querySelector('form').requestSubmit() }],
+  Slow: ['the text and the files', 'stop and edit', 'Still sending. A large file takes longer.', 'Stop and edit', { act: 0 }],
+  Error: ['the text and the files', 'try again', 'Not sent. The connection dropped. Your text and files are still here.', 'Try again'],
+  Partial: ['the text and the files that are ready', 'upload the lost file again', 'notes.txt did not upload. Your text is still here.', 'Upload it again', { act: 0, run: st => { const c = document.createElement('span'); c.className = 'fchip state-lost'; c.textContent = 'notes.txt'; st.querySelector('#pb-att').append(c); return () => c.remove(); } }],
+  'Long text': ['all the words. The box grows, then it scrolls', 'read and change all of it', '', '', { run: st => { const f = st.querySelector('#pb-t'), was = f.value, set = v => { f.value = v; f.dispatchEvent(new Event('input')); }, v = 'Summarise this brief in 5 bullet points for the school board. Use short words. Say what changes in March, what it costs, who decides, and what parents must do before the first day. Keep the numbers from page 4. Leave out the names of the pupils. End with one question that the board must answer this month.'; set(v); return () => { if (f.value === v) set(was); }; } }],
+  Offline: ['the text and the files, on this device', 'go on writing, or try again', 'You are offline. Your text stays here.', 'Try again'],
+  'No permission': ['the text', 'send it without the file', 'This workspace does not allow files.', 'Send without files', { act: st => { st.querySelector('#pb-att').replaceChildren(); st.querySelector('form').requestSubmit(); } }]
+};
+
+stateMenu(document.querySelector('.s-pb'), states);
+})();
+</script>
+<script>
+(() => {
+/* ---------- Break it, the button: only the open card and the pattern page have it. The first press loads the tool (src/break/break-it.js) ---------- */
+/* stands under the demo, in one bar with the State menu. code() gives the html, css and js that visitors copy. Returns a switch: true puts the bar in, false takes it out */
+function breakBar(stage, id, code) {
+  if (/^(kinetic|genz)$/.test(id)) return () => {};   /* a moving band of words and a collage: nothing to press, and their words run over the edges on purpose */
+  const root = document.createElement('div'); root.className = 'brk'; root.innerHTML = '<div class="brk-bar"><button type="button" class="brk-open" aria-expanded="false">Break it</button></div><p class="brk-say" role="status">Put this demo under stress. The result is measured here, in your browser.</p>';
+  const open = root.querySelector('button'), line = root.querySelector('p'); let tool = null, menu = null;
+  const load = () => window.kuiBreakIt ? 0 : new Promise((ok, no) => { const s = document.createElement('script'); s.src = '/patterns/break-it.js'; s.onload = ok; s.onerror = () => { s.remove(); no(); }; document.head.append(s); });
+  open.addEventListener('click', async () => { if (!tool) { try { await load(); } catch (_) { root.classList.remove('brk-two'); line.textContent = 'This tool did not load. Check the network, then press the button again.'; return; } root.classList.toggle('brk-two', !!menu); tool = tool || window.kuiBreakIt(stage, id, code, root); } tool(open.ariaExpanded !== 'true'); });
+  return on => { if (!on) { if (tool) tool(false); if (menu) stage.after(menu); root.remove(); return; }
+    menu = stage.parentNode.querySelector('.state-menu'); stage.after(root); if (!menu) return; root.prepend(menu); root.classList.add('brk-two');
+    /* "Long text" is in this bar, where it works together with the other stresses. The State menu keeps it in the code and in the prompt */
+    const o = [...menu.querySelectorAll('option')].find(x => x.textContent === 'Long text'); if (o) o.remove(); };
+}
+const st = document.querySelector('.k-demo .stage'), c = n => { const p = document.querySelector('[data-k-fw="HTML"] pre[aria-label="' + n + '"]'); return p ? p.textContent : ''; };
+breakBar(st, 'promptbox', () => ({ html: c('HTML'), css: c('CSS'), js: c('JavaScript') }))(true);
+/* ---------- A demo that scrolls and holds nothing to focus: its frame takes the focus, so the arrow keys scroll it in every browser ---------- */
+/* Also on the pattern pages. Only while it scrolls. Copied code does not have it. A card is measured when it comes near the screen, not when the page loads */
+function rollKeys(stages) {
+  const FOC = 'a[href],button,input,select,textarea,summary,[tabindex],[contenteditable=true]', mine = new WeakMap();
+  const rolls = e => { const h = e.scrollHeight > e.clientHeight + 1, w = e.scrollWidth > e.clientWidth + 1; if ((!h && !w) || !e.clientWidth) return false; const c = e.ownerDocument.defaultView.getComputedStyle(e); return (h && /auto|scroll/.test(c.overflowY)) || (w && /auto|scroll/.test(c.overflowX)); };
+  const holds = e => [...e.querySelectorAll(FOC)].some(x => !mine.has(x) && x.tabIndex >= 0 && !x.disabled && x.checkVisibility({ visibilityProperty: true }));
+  function check(st) {
+    /* the keys of a list box or a menu come from its own control */
+    const all = [st, ...st.querySelectorAll('*')], on = all.filter(e => rolls(e) && (mine.has(e) || !e.matches('[tabindex="0"],input,select,textarea,[role=listbox],[role=menu]')) && !e.closest('[aria-hidden=true],[inert]') && !holds(e));
+    for (const e of all) {
+      if (on.includes(e)) { const add = mine.get(e) || {}; mine.set(e, add);
+        if (!e.hasAttribute('role') && /^(DIV|SPAN|PRE|FIGURE)$/.test(e.tagName)) add.role = 'group';
+        if (!e.hasAttribute('aria-label') && !e.hasAttribute('aria-labelledby')) add['aria-label'] = e === st ? 'Demo, scrolls' : 'Part of the demo, scrolls';
+        Object.assign(add, { tabindex: '0', 'data-roll': '' }); for (const k in add) if (e.getAttribute(k) !== add[k]) e.setAttribute(k, add[k]);
+      } else if (mine.has(e) && e !== e.ownerDocument.activeElement) { for (const k in mine.get(e)) e.removeAttribute(k); mine.delete(e); }
+    }
+  }
+  const wait = new Set(), soon = st => { if (!st || wait.has(st)) return; wait.add(st); setTimeout(() => { wait.delete(st); check(st); }, 300); };
+  const size = new ResizeObserver(es => es.forEach(x => soon(x.target)));
+  const words = new MutationObserver(ms => ms.forEach(m => soon((m.target.closest ? m.target : m.target.parentElement).closest('.stage'))));
+  const near = new IntersectionObserver(es => es.forEach(x => { if (!x.isIntersecting) return; near.unobserve(x.target); check(x.target); size.observe(x.target); words.observe(x.target, { childList: true, subtree: true, attributes: true, attributeFilter: ['hidden', 'data-state'] }); }), { rootMargin: '200px 0px' });
+  stages.forEach(st => near.observe(st));
+  return check;
+}
+window.kuiRolls = rollKeys([st]);
 })();
 </script>
 <script>
 (() => {
   const say = document.getElementById('k-say');
   document.querySelectorAll('[data-k-copy]').forEach(b => b.addEventListener('click', async () => {
-    const pre = b.closest('.k-code').querySelector('pre'); let ok = true;
+    const pre = b.closest('.k-code,.k-add').querySelector('pre'); let ok = true;
     try { await navigator.clipboard.writeText(pre.textContent); } catch (_) { ok = false; const r = document.createRange(); r.selectNodeContents(pre); const s = getSelection(); s.removeAllRanges(); s.addRange(r); }
     b.textContent = ok ? 'Copied' : 'Press Ctrl+C'; say.textContent = ok ? 'Copied' : 'The text is selected. Press Ctrl+C to copy it.';
     setTimeout(() => { b.textContent = 'Copy'; say.textContent = ''; }, 2000);
   }));
+})();
+(() => {
+  const pick = document.getElementById('k-pick'), show = v => document.querySelectorAll('[data-k-fw]').forEach(e => { e.hidden = e.dataset.kFw !== v; });
+  pick.hidden = false; let v = null; try { v = localStorage.getItem('kui-code'); } catch (_) {}
+  const old = [...pick.querySelectorAll('input')].find(i => i.value === v); if (old) old.checked = true;
+  show(pick.querySelector('input:checked').value);
+  pick.addEventListener('change', e => { show(e.target.value); try { localStorage.setItem('kui-code', e.target.value); } catch (_) {} });
 })();
 </script>
 </body>

@@ -1,0 +1,25 @@
+{
+ "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+ "name": "react-liquidglass",
+ "type": "registry:item",
+ "title": "Liquid Glass for React",
+ "description": "Apple's newer take on glass: clear, lens-like controls with bright edge highlights that bend the colors behind them. Controls float above the content. They do not sit in solid bars.",
+ "categories": [
+  "styles"
+ ],
+ "files": [
+  {
+   "path": "react/liquidglass.tsx",
+   "type": "registry:file",
+   "target": "~/src/kindofui/react/liquidglass.tsx",
+   "content": "// Liquid Glass, from kindofui: https://kindofui.vercel.app/patterns/liquidglass\n// SPDX-License-Identifier: MIT-0\n'use client';\nimport type { ComponentProps, ReactNode } from 'react';\nimport './liquidglass.css';\n\nexport type LiquidGlassProps = ComponentProps<'div'>;\n\n/** Clear glass with a bright edge, for a bar that floats over a picture. The text is white, so the picture behind it must be dark enough. */\nexport function LiquidGlass({ className = '', ...rest }: LiquidGlassProps) {\n  return <div {...rest} className={`kui-liquidglass gl ${className}`.trim()} />;\n}\n\nexport type GlassTab = { label: string; href: string; icon: ReactNode };\n\nexport type GlassTabsProps = Omit<ComponentProps<'nav'>, 'children'> & {\n  tabs: readonly GlassTab[];\n  /** The href of the page that is open now. */\n  current: string;\n  label?: string;\n};\n\n/** The links of an app on one piece of glass. */\nexport function GlassTabs({ tabs, current, label = 'Main', className = '', ...rest }: GlassTabsProps) {\n  return (\n    <nav {...rest} aria-label={label} className={`kui-liquidglass gl bar2 ${className}`.trim()}>\n      {tabs.map(t => <a key={t.href} href={t.href} aria-current={t.href === current ? 'page' : undefined}><span className={t.href === current ? 'on' : undefined}><i aria-hidden=\"true\" style={{ fontStyle: 'normal' }}>{t.icon}</i><small>{t.label}</small></span></a>)}\n    </nav>\n  );\n}\n"
+  },
+  {
+   "path": "react/liquidglass.css",
+   "type": "registry:file",
+   "target": "~/src/kindofui/react/liquidglass.css",
+   "content": "/* Liquid Glass, from kindofui: https://kindofui.vercel.app/patterns/liquidglass\n   SPDX-License-Identifier: MIT-0 */\n.kui-liquidglass { --display: \"Bricolage Grotesque\",system-ui,sans-serif; position: relative; font: 15px/1.55 system-ui, sans-serif; color-scheme: light; overflow-wrap: anywhere; color: #fff; }\n/* fonts used (all on Google Fonts): Bricolage Grotesque */\n.kui-liquidglass, .kui-liquidglass *, .kui-liquidglass *::before, .kui-liquidglass *::after { box-sizing: border-box; }\n.kui-liquidglass small { font-size: 10px; opacity: .85; }\n.kui-liquidglass.gl { position: relative; background: rgba(255,255,255,.1); backdrop-filter: blur(3px) saturate(190%); -webkit-backdrop-filter: blur(3px) saturate(190%); border-radius: 999px; box-shadow: inset 1.5px 1.5px 0 rgba(255,255,255,.8),inset -1px -1px 0 rgba(255,255,255,.3),inset 0 0 20px rgba(255,255,255,.2),0 10px 26px rgba(0,0,0,.22); padding: 10px 18px; }\n.kui-liquidglass.np { display: flex; align-items: center; gap: 10px; font-size: 12px; padding: 7px 14px 7px 7px; }\n.kui-liquidglass.np .art { width: 34px; height: 34px; border-radius: 50%; background: conic-gradient(#ffd166,#ef476f,#118ab2,#ffd166); flex: none; }\n.kui-liquidglass.np .ti { flex: 1; min-width: 0; display: grid; }\n.kui-liquidglass.bar2 { overflow-wrap: break-word; min-width: 0; flex-wrap: wrap; display: flex; gap: 2px; width: fit-content; padding: 5px; }\n.kui-liquidglass.bar2 span { padding: 5px 14px; border-radius: 999px; display: grid; justify-items: center; font-size: 16px; line-height: 1.1; }\n.kui-liquidglass.bar2 span.on { background: rgba(255,255,255,.28); }\n@supports not ((backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px))) {\n  .kui-liquidglass.gl { background: rgba(255,255,255,.28); }\n}\n.kui-liquidglass.bar2 a { color: inherit; text-decoration: none; border-radius: 999px; }\n.kui-liquidglass.bar2 a:focus-visible { outline: 2px solid #fff; outline-offset: 1px; }\n"
+  }
+ ],
+ "docs": "React 19 and TypeScript. Import from ./kindofui/react/liquidglass. Help: https://kindofui.vercel.app/patterns/liquidglass"
+}

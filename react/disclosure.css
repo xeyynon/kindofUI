@@ -1,0 +1,9 @@
+/* Progressive disclosure, from kindofui: https://kindofui.vercel.app/patterns/disclosure
+   SPDX-License-Identifier: MIT-0 */
+.kui-disclosure { --body: "Figtree",system-ui,sans-serif; position: relative; overflow-wrap: break-word; font: 15px/1.55 system-ui, sans-serif; color-scheme: light; background: #fff; color: #1f2430; font-size: 12px; border: 1px solid #e3e6ec; border-radius: 8px; padding: 8px 10px; }
+/* fonts used (all on Google Fonts): Figtree */
+.kui-disclosure, .kui-disclosure *, .kui-disclosure *::before, .kui-disclosure *::after { box-sizing: border-box; }
+.kui-disclosure label { display: grid; gap: 3px; font-weight: 600; }
+.kui-disclosure input, .kui-disclosure select { border: 1px solid #cfd5dd; border-radius: 6px; padding: 6px 8px; font: 400 12px var(--body); width: 100%; }
+.kui-disclosure summary { cursor: pointer; color: #3557e0; font-weight: 600; }
+.kui-disclosure[open] summary { margin-bottom: 8px; }

@@ -1,0 +1,30 @@
+/* Connect an app to the AI, from kindofui: https://kindofui.vercel.app/patterns/aiaccess
+   SPDX-License-Identifier: MIT-0 */
+.kui-aiaccess { --body: "Figtree",system-ui,sans-serif; position: relative; overflow-wrap: break-word; color-scheme: light; display: flex; flex-direction: column; padding-bottom: 0; color: #1f2430; font: 13px/1.5 var(--body); gap: 8px; }
+/* fonts used (all on Google Fonts): Figtree */
+.kui-aiaccess, .kui-aiaccess *, .kui-aiaccess *::before, .kui-aiaccess *::after { box-sizing: border-box; }
+.kui-aiaccess button { font: inherit; cursor: pointer; }
+.kui-aiaccess [hidden] { display: none !important; }
+.kui-aiaccess>* { flex: none; }
+.kui-aiaccess .b { min-height: 30px; padding: 4px 11px; border: 1px solid #b9c0cc; border-radius: 7px; background: #fff; color: #1f2430; font: 500 12.5px/1.3 var(--body); white-space: nowrap; }
+.kui-aiaccess .b:hover { background: #f3f5f8; }
+.kui-aiaccess .b.p { background: #1f2430; border-color: #1f2430; color: #fff; }
+.kui-aiaccess .b.p:hover { background: #343b4b; }
+.kui-aiaccess .b:disabled { color: #6b7280; background: #f3f5f8; cursor: default; }
+.kui-aiaccess .row { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
+.kui-aiaccess p { margin: 0; }
+.kui-aiaccess .err { color: #b42318; }
+@media (pointer:coarse) {
+  .kui-aiaccess .b { min-height: 34px; }
+}
+.kui-aiaccess .st { min-height: 20px; color: #3c4454; }
+.kui-aiaccess .st.err { color: #b42318; }
+.kui-aiaccess select { height: 30px; border: 1px solid #868e9c; border-radius: 6px; padding: 0 6px; font: 13px var(--body); color: #1f2430; background: #fff; }
+.kui-aiaccess select:disabled { opacity: 1; color: #5b6475; background: #f3f5f8; border-color: #c9ced8; }
+.kui-aiaccess .t { font-size: 15px; }
+.kui-aiaccess .wy { color: #475063; }
+.kui-aiaccess .ls { border-bottom: 1px solid #e9ecf1; }
+.kui-aiaccess .ls label { display: flex; align-items: center; justify-content: space-between; gap: 10px; min-height: 38px; border-top: 1px solid #e9ecf1; }
+.kui-aiaccess .ls span { min-width: 0; overflow-wrap: anywhere; }
+.kui-aiaccess select { width: 138px; flex: none; }
+.kui-aiaccess .st { min-height: 39px; }

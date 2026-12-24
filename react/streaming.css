@@ -1,0 +1,23 @@
+/* Streaming response, from kindofui: https://kindofui.vercel.app/patterns/streaming
+   SPDX-License-Identifier: MIT-0 */
+.kui-streaming { --body: "Figtree",system-ui,sans-serif; position: relative; overflow-wrap: break-word; font: 15px/1.55 system-ui, sans-serif; color-scheme: light; color: #1f2430; gap: 10px; font-size: 13px; display: flex; flex-direction: column; padding-bottom: 0; }
+/* fonts used (all on Google Fonts): Figtree */
+.kui-streaming, .kui-streaming *, .kui-streaming *::before, .kui-streaming *::after { box-sizing: border-box; }
+.kui-streaming button { font: inherit; cursor: pointer; }
+.kui-streaming [hidden] { display: none !important; }
+.kui-streaming .a { flex-grow: 1; line-height: 1.55; }
+.kui-streaming .crt { display: inline-block; width: 8px; height: 14px; background: #3557e0; vertical-align: -2px; margin-left: 2px; animation: kui-streaming-blink 1s steps(2) infinite; }
+.kui-streaming .ctl { display: flex; gap: 6px; }
+.kui-streaming .ctl button { border: 1px solid #e3e6ec; background: #fff; border-radius: 7px; padding: 5px 10px; font-size: 11px; color: #1f2430; }
+.kui-streaming>* { flex: none; }
+.kui-streaming p { margin: 0; }
+.kui-streaming .err { color: #b42318; }
+.kui-streaming .ft { display: flex; flex-wrap: wrap; gap: 6px 10px; align-items: center; justify-content: space-between; }
+.kui-streaming .ft small { font-size: 12px; color: #5b6475; }
+.kui-streaming .ft small.err { color: #b42318; }
+.kui-streaming .ctl { margin-left: auto; }
+.kui-streaming .ctl button { min-height: 28px; }
+@keyframes kui-streaming-blink { 50%{opacity:.25} }
+@media (prefers-reduced-motion:reduce) {
+  .kui-streaming .crt { animation: none; }
+}

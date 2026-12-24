@@ -1,0 +1,25 @@
+{
+ "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+ "name": "react-ia",
+ "type": "registry:item",
+ "title": "Information architecture (sitemap) for React",
+ "description": "A sitemap shows every page and the group it belongs to. Teams plan it before any visual design, so that people can find things.",
+ "categories": [
+  "approaches"
+ ],
+ "files": [
+  {
+   "path": "react/ia.tsx",
+   "type": "registry:file",
+   "target": "~/src/kindofui/react/ia.tsx",
+   "content": "// Information architecture (sitemap), from kindofui: https://kindofui.vercel.app/patterns/ia\n// SPDX-License-Identifier: MIT-0\n'use client';\nimport type { ComponentProps, CSSProperties } from 'react';\nimport './ia.css';\n\nexport type SitePage = {\n  name: string;\n  /** With an address, the name is a link. */\n  href?: string;\n  pages?: readonly SitePage[];\n};\n\nconst Name = ({ page, className }: { page: SitePage; className: string }) =>\n  page.href === undefined ? <span className={className}>{page.name}</span> : <a className={className} href={page.href}>{page.name}</a>;\n\nexport type SitemapProps = Omit<ComponentProps<'nav'>, 'children'> & {\n  /** The first page, with the sections under it and the pages of each section: three levels. */\n  root: SitePage;\n  label?: string;\n};\n\n/** The pages of a site as a tree. */\nexport function Sitemap({ root, label = 'Sitemap', className = '', ...rest }: SitemapProps) {\n  const sections = root.pages ?? [], n = Math.max(1, sections.length);\n\n  return (\n    <nav {...rest} aria-label={label} className={`kui-ia ${className}`.trim()}>\n      <div className=\"tree\">\n        <Name page={root} className=\"nd r\" />\n        <ul className=\"lv\" role=\"list\" style={{ gridTemplateColumns: `repeat(${n}, minmax(0, 1fr))`, '--end': `${50 / n}%` } as CSSProperties}>\n          {sections.map(s => (\n            <li key={s.name} className=\"br\">\n              <Name page={s} className=\"nd\" />\n              {s.pages && <ul role=\"list\">{s.pages.map(p => <li key={p.name}><Name page={p} className=\"lf\" /></li>)}</ul>}\n            </li>\n          ))}\n        </ul>\n      </div>\n    </nav>\n  );\n}\n"
+  },
+  {
+   "path": "react/ia.css",
+   "type": "registry:file",
+   "target": "~/src/kindofui/react/ia.css",
+   "content": "/* Information architecture (sitemap), from kindofui: https://kindofui.vercel.app/patterns/ia\n   SPDX-License-Identifier: MIT-0 */\n.kui-ia, .kui-ia *, .kui-ia *::before, .kui-ia *::after { box-sizing: border-box; }\n.kui-ia { position: relative; overflow-wrap: break-word; font: 15px/1.55 system-ui, sans-serif; color-scheme: light; color: #1f2430; font-size: 11px; display: grid; place-items: center; }\n.kui-ia .tree { display: grid; justify-items: center; gap: 20px; width: 100%; }\n.kui-ia .nd { background: #1f2430; border-radius: 6px; padding: 6px 12px; font-weight: 600; position: relative; color: #fff; text-decoration: none; }\n.kui-ia .nd.r { background: #3557e0; }\n.kui-ia .nd.r::after { content: \"\"; position: absolute; left: 50%; top: 100%; height: 10px; border-left: 1.5px solid #cbd5e1; }\n.kui-ia .lv { display: grid; grid-template-columns: repeat(3,1fr); gap: 10px; width: 100%; position: relative; }\n.kui-ia .lv::before { content: \"\"; position: absolute; top: -10px; border-top: 1.5px solid #cbd5e1; left: var(--end); right: var(--end); }\n.kui-ia .br { display: grid; justify-items: center; gap: 6px; position: relative; align-content: start; min-width: 0; }\n.kui-ia .br::before { content: \"\"; position: absolute; top: -10px; left: 50%; height: 10px; border-left: 1.5px solid #cbd5e1; }\n.kui-ia .br .nd { margin-bottom: 4px; }\n.kui-ia .lf { background: #f3f4f7; border: 1px solid #e3e6ec; border-radius: 5px; padding: 4px 6px; width: 100%; max-width: 90px; text-align: center; display: block; box-sizing: border-box; color: inherit; text-decoration: none; overflow-wrap: anywhere; }\n.kui-ia ul { list-style: none; margin: 0; padding: 0; }\n.kui-ia .br ul { display: grid; gap: 6px; width: 100%; max-width: 90px; }\n.kui-ia a:hover { text-decoration: underline; }\n"
+  }
+ ],
+ "docs": "React 19 and TypeScript. Import from ./kindofui/react/ia. Help: https://kindofui.vercel.app/patterns/ia"
+}

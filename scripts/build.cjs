@@ -23,6 +23,9 @@ const parts = order.map(f => fs.readFileSync(path.join(SRC, f)));
 const bare = order.filter((f, i) => /(^|[^\r])\n/.test(parts[i].toString('latin1')));
 if (bare.length) { console.error('Pieces with LF line endings (use CRLF): ' + bare.join(', ')); process.exit(1); }
 const built = Buffer.concat(parts);
+/* the build number in the header is typed text: it must be the newest build of the What's new list */
+const page = built.toString('utf8'), newest = (/id="kui-builds">\[\{"n": ?(\d+)/.exec(page) || [])[1], typed = page.slice(page.indexOf('id="kh-build"')).split('</button>')[0].match(/\d{4}/g) || [];
+if (!newest || !typed.length || typed.some(n => n !== newest)) { console.error(`The header shows build ${typed.join(', ') || '?'}, but the newest build in src/data/kui-builds.html is ${newest}. Correct src/page-top.html.`); process.exit(1); }
 if (process.argv.includes('--check')) {
   const cur = fs.existsSync(OUT) ? fs.readFileSync(OUT) : Buffer.alloc(0);
   if (!cur.equals(built)) { console.error('ui-style-atlas.html is out of date with src/. Run: node scripts/build.cjs'); process.exit(1); }

@@ -1,0 +1,11 @@
+/* Goal-gradient effect, from kindofui: https://kindofui.vercel.app/patterns/goalgradient
+   SPDX-License-Identifier: MIT-0 */
+.kui-goalgradient { --body: "Figtree",system-ui,sans-serif; position: relative; overflow-wrap: break-word; color-scheme: light; background: #fff; color: #1f2430; display: grid; grid-template-columns: minmax(0,1fr); align-content: start; max-width: 172px; border: 1px solid #868e9c; border-radius: 8px; padding: 10px; font: 12px/1.3 var(--body); gap: 8px; }
+/* fonts used (all on Google Fonts): Figtree */
+.kui-goalgradient, .kui-goalgradient *, .kui-goalgradient *::before, .kui-goalgradient *::after { box-sizing: border-box; }
+.kui-goalgradient button { font: inherit; cursor: pointer; }
+.kui-goalgradient p { margin: 0; }
+.kui-goalgradient .dots { display: grid; grid-template-columns: repeat(4,minmax(0,18px)); gap: 5px; align-content: start; }
+.kui-goalgradient .dots i { aspect-ratio: 1; border-radius: 50%; border: 1px solid #868e9c; }
+.kui-goalgradient .dots i.on { background: #6b4423; border-color: #6b4423; }
+.kui-goalgradient .lf { color: #475063; font-variant-numeric: tabular-nums; }

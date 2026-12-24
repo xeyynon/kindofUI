@@ -1,0 +1,15 @@
+/* Command palette, from kindofui: https://kindofui.vercel.app/patterns/cmdk
+   SPDX-License-Identifier: MIT-0 */
+.kui-cmdk { --mono: "JetBrains Mono",ui-monospace,monospace; font: 15px/1.55 system-ui, sans-serif; color-scheme: light; overflow-wrap: anywhere; position: relative; width: min(100%,330px); background: #fff; border-radius: 12px; box-shadow: 0 20px 50px rgba(0,0,0,.5); overflow: hidden; color: #1b1d22; font-size: 13px; }
+/* fonts used (all on Google Fonts): JetBrains Mono */
+.kui-cmdk, .kui-cmdk *, .kui-cmdk *::before, .kui-cmdk *::after { box-sizing: border-box; }
+.kui-cmdk [hidden] { display: none !important; }
+.kui-cmdk input { width: 100%; border: 0; border-bottom: 1px solid #eee; padding: 12px 14px; font: inherit; outline: none; }
+.kui-cmdk input:focus-visible { box-shadow: inset 0 -2px 0 #3557e0; }
+.kui-cmdk ul { position: relative; list-style: none; margin: 0; padding: 6px; max-height: 170px; overflow: auto; }
+.kui-cmdk li { display: flex; justify-content: space-between; padding: 7px 8px; border-radius: 6px; }
+.kui-cmdk li.on { background: #eef1ff; }
+.kui-cmdk kbd { font: 11px var(--mono); color: #666; background: #f2f3f5; border-radius: 4px; padding: 1px 5px; }
+.kui-cmdk li { cursor: pointer; }
+.kui-cmdk .ran { margin: 0; min-height: 30px; padding: 6px 14px; border-top: 1px solid #eee; font-size: 12px; color: #5b6475; }
+.kui-cmdk .empty { cursor: default; padding: 10px 14px; color: #6e6e6e; }

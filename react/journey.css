@@ -1,0 +1,17 @@
+/* Customer journey map, from kindofui: https://kindofui.vercel.app/patterns/journey
+   SPDX-License-Identifier: MIT-0 */
+.kui-journey { --mono: "JetBrains Mono",ui-monospace,monospace; position: relative; overflow-wrap: break-word; font: 15px/1.55 system-ui, sans-serif; color-scheme: light; color: #1f2430; font-size: 10px; overflow: auto; }
+/* fonts used (all on Google Fonts): JetBrains Mono */
+.kui-journey, .kui-journey *, .kui-journey *::before, .kui-journey *::after { box-sizing: border-box; }
+.kui-journey .g5 { display: grid; grid-template-columns: 46px repeat(5,minmax(54px,1fr)); gap: 5px; align-items: center; min-width: 330px; }
+.kui-journey .rl { font: 700 9px var(--mono); text-transform: uppercase; color: #6e6e6e; }
+.kui-journey .g5 > span:not(.rl) { text-align: center; line-height: 1.3; }
+.kui-journey .cvw { grid-column: 2/-1; position: relative; height: 70px; background: linear-gradient(#f0fdf4,#fff 50%,#fef2f2); border-radius: 6px; }
+.kui-journey .cvw svg { position: absolute; inset: 0; width: 100%; height: 100%; }
+.kui-journey .dt2 { position: absolute; transform: translate(-50%,-50%); background: #fff; border: 2px solid #3557e0; border-radius: 999px; padding: 1px 6px; font-size: 9px; white-space: nowrap; }
+.kui-journey .pn { background: #fef2f2; color: #991b1b; border-radius: 5px; padding: 4px; }
+.kui-journey .id { background: #eff6ff; color: #1e40af; border-radius: 5px; padding: 4px; }
+.kui-journey:focus-visible { outline: 2px solid #3557e0; outline-offset: 2px; }
+.kui-journey [role=row] { display: contents; }
+.kui-journey .st { background: #1f2430; color: #fff; border-radius: 5px; padding: 5px 2px; text-align: center; font-size: 10px; font-weight: 700; }
+.kui-journey .cell { text-align: center; line-height: 1.3; min-width: 0; overflow-wrap: anywhere; }

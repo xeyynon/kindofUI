@@ -1,0 +1,14 @@
+/* Percentage with its base, from kindofui: https://kindofui.vercel.app/patterns/smallbase
+   SPDX-License-Identifier: MIT-0 */
+.kui-smallbase { --body: "Figtree",system-ui,sans-serif; position: relative; overflow-wrap: break-word; color-scheme: light; height: auto; color: #1f2430; font: 13px/1.4 var(--body); display: flex; flex-direction: column; gap: 7px; }
+/* fonts used (all on Google Fonts): Figtree */
+.kui-smallbase, .kui-smallbase *, .kui-smallbase *::before, .kui-smallbase *::after { box-sizing: border-box; }
+.kui-smallbase table { width: 100%; border-collapse: collapse; font-size: 13px; }
+.kui-smallbase caption { text-align: left; font-weight: 600; font-size: 14px; padding-bottom: 3px; }
+.kui-smallbase th, .kui-smallbase td { padding: 4px 0; border-top: 1px solid #e3e6ec; font-weight: 400; text-align: left; vertical-align: top; }
+.kui-smallbase td, .kui-smallbase th:last-child { text-align: right; padding-left: 12px; font-variant-numeric: tabular-nums; }
+.kui-smallbase thead th { border: 0; font-size: 12px; color: #5b6475; }
+.kui-smallbase :is(caption,tbody th) { overflow-wrap: anywhere; }
+.kui-smallbase small { display: block; font-size: 12px; color: #5b6475; }
+.kui-smallbase td { width: 46%; }
+.kui-smallbase .br { display: block; height: 6px; margin-top: 3px; background: linear-gradient(#5b74c4,#5b74c4) 0/var(--p) no-repeat #e3e6ec; }

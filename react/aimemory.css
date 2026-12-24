@@ -1,0 +1,30 @@
+/* What the assistant remembers, from kindofui: https://kindofui.vercel.app/patterns/aimemory
+   SPDX-License-Identifier: MIT-0 */
+.kui-aimemory { --body: "Figtree",system-ui,sans-serif; position: relative; overflow-wrap: break-word; color-scheme: light; display: flex; flex-direction: column; padding-bottom: 0; color: #1f2430; font: 13px/1.5 var(--body); gap: 8px; }
+/* fonts used (all on Google Fonts): Figtree */
+.kui-aimemory, .kui-aimemory *, .kui-aimemory *::before, .kui-aimemory *::after { box-sizing: border-box; }
+.kui-aimemory button { font: inherit; cursor: pointer; }
+.kui-aimemory [hidden] { display: none !important; }
+.kui-aimemory>* { flex: none; }
+.kui-aimemory .b { min-height: 30px; padding: 4px 11px; border: 1px solid #b9c0cc; border-radius: 7px; background: #fff; color: #1f2430; font: 500 12.5px/1.3 var(--body); white-space: nowrap; }
+.kui-aimemory .b:hover { background: #f3f5f8; }
+.kui-aimemory .b.p { background: #1f2430; border-color: #1f2430; color: #fff; }
+.kui-aimemory .b.p:hover { background: #343b4b; }
+.kui-aimemory .b:disabled { color: #6b7280; background: #f3f5f8; cursor: default; }
+.kui-aimemory p { margin: 0; }
+@media (pointer:coarse) {
+  .kui-aimemory .b { min-height: 34px; }
+}
+.kui-aimemory .hd { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
+.kui-aimemory .st { min-height: 20px; color: #3c4454; }
+.kui-aimemory .sm { font-size: 12px; color: #5b6475; }
+.kui-aimemory ul { list-style: none; margin: 0; padding: 0; }
+.kui-aimemory input:not([type="checkbox"]) { width: 100%; height: 32px; min-width: 0; border: 1px solid #868e9c; border-radius: 7px; padding: 0 10px; font: 13px var(--body); color: #1f2430; background: #fff; }
+.kui-aimemory .hd { min-height: 30px; }
+.kui-aimemory .use { display: flex; align-items: center; gap: 7px; min-height: 28px; }
+.kui-aimemory .use input { width: 15px; height: 15px; margin: 0; }
+.kui-aimemory li { display: flex; align-items: center; gap: 5px; min-height: 46px; border-top: 1px solid #e9ecf1; }
+.kui-aimemory li>span { flex: 1; min-width: 0; line-height: 1.35; }
+.kui-aimemory li .sm { display: block; }
+.kui-aimemory li .b { padding: 4px 8px; }
+.kui-aimemory li form { display: flex; gap: 5px; width: 100%; }

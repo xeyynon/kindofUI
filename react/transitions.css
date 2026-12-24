@@ -1,0 +1,25 @@
+/* Page transitions, from kindofui: https://kindofui.vercel.app/patterns/transitions
+   SPDX-License-Identifier: MIT-0 */
+.kui-transitions { --display: "Bricolage Grotesque",system-ui,sans-serif; position: relative; overflow-wrap: break-word; font: 15px/1.55 system-ui, sans-serif; color-scheme: light; color: #1f2430; grid-template-rows: auto 1fr; gap: 8px; font-size: 12px; padding: 0; background: #fff; display: block; min-height: 220px; overflow: clip; border-radius: 10px; }
+/* fonts used (all on Google Fonts): Bricolage Grotesque */
+.kui-transitions, .kui-transitions *, .kui-transitions *::before, .kui-transitions *::after { box-sizing: border-box; }
+.kui-transitions button { font: inherit; cursor: pointer; }
+.kui-transitions [hidden] { display: none !important; }
+.kui-transitions .pg2 { padding: 10px; display: grid; gap: 8px; align-content: start; background: #fff; position: relative; }
+.kui-transitions .ls button { display: flex; gap: 10px; align-items: center; border: 1px solid #eef0f3; background: #fff; border-radius: 8px; padding: 6px; font-weight: 600; text-align: left; color: #1f2430; width: 100%; }
+.kui-transitions .ls i { width: 40px; height: 30px; border-radius: 5px; flex: none; }
+.kui-transitions .det i { display: block; height: 90px; border-radius: 8px; }
+.kui-transitions .det b { font: 700 18px var(--display); }
+.kui-transitions .det span { color: #666; }
+.kui-transitions .bk { justify-self: start; border: 0; background: none; color: #3557e0; font-weight: 600; padding: 0; }
+.kui-transitions .anim-slide { animation: kui-transitions-ptin .35s cubic-bezier(.2,.8,.2,1); }
+.kui-transitions .anim-back { animation: kui-transitions-ptback .35s cubic-bezier(.2,.8,.2,1); }
+.kui-transitions .anim-fade { animation: kui-transitions-ptfade .3s ease; }
+.kui-transitions .anim-scale { animation: kui-transitions-ptzoom .3s cubic-bezier(.2,.8,.2,1); }
+@keyframes kui-transitions-ptin { from{transform:translateX(100%)} }
+@keyframes kui-transitions-ptback { from{transform:translateX(-100%)} }
+@keyframes kui-transitions-ptfade { from{opacity:0} }
+@keyframes kui-transitions-ptzoom { from{transform:scale(.85);opacity:0} }
+@media (prefers-reduced-motion: reduce) {
+  .kui-transitions .pg2 { animation: none; }
+}

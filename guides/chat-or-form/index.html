@@ -1,0 +1,384 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script>try{var kt=localStorage.getItem("kui-theme");if(kt==="light"||kt==="dark")document.documentElement.setAttribute("data-theme",kt)}catch(e){}</script>
+<script>window.va=window.va||function(){(window.vaq=window.vaq||[]).push(arguments)};</script>
+<script defer src="/_vercel/insights/script.js"></script>
+<script>addEventListener("load",function(){try{navigator.serviceWorker.register("/sw.js").catch(function(){})}catch(e){}})</script>
+<title>Chat or form? When to use each, with live demos | kindofui</title>
+<meta name="description" content="Use a form when you always need the same facts, and a chat when each person asks something else.">
+<link rel="canonical" href="https://kindofui.vercel.app/guides/chat-or-form">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="kindofui">
+<meta property="og:title" content="Chat or form? When to use each, with live demos | kindofui">
+<meta property="og:description" content="Use a form when you always need the same facts, and a chat when each person asks something else.">
+<meta property="og:url" content="https://kindofui.vercel.app/guides/chat-or-form">
+<meta property="og:image" content="https://kindofui.vercel.app/docs/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" type="image/png" href="/patterns/icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&amp;family=Figtree:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@400;600&amp;display=swap">
+<style>
+:root{--k-bg:#eceff3;--k-surface:#fff;--k-fg:#151821;--k-muted:#596273;--k-line:#d5dae2;--k-field:#6f7888;--k-accent:#3557e0}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--k-bg:#0e1015;--k-surface:#171a21;--k-fg:#e7e9ee;--k-muted:#9aa3b2;--k-line:#2a2f3a;--k-field:#68717f;--k-accent:#8aa2ff;color-scheme:dark}}
+:root[data-theme="dark"]{--k-bg:#0e1015;--k-surface:#171a21;--k-fg:#e7e9ee;--k-muted:#9aa3b2;--k-line:#2a2f3a;--k-field:#68717f;--k-accent:#8aa2ff;color-scheme:dark}
+body{margin:0;background:var(--k-bg);color:var(--k-fg);font:400 16px/1.6 Figtree,system-ui,sans-serif}
+.k-page{max-width:760px;margin:0 auto;padding:0 max(16px,env(safe-area-inset-right,0px)) 64px max(16px,env(safe-area-inset-left,0px))}
+.k-page.k-wide{max-width:1240px}
+.k-top{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:4px 20px;min-height:68px;border-bottom:1px solid var(--k-line);margin-bottom:32px}
+.k-brand{font:700 25px/1.2 "Bricolage Grotesque",system-ui,sans-serif;color:var(--k-fg);text-decoration:none}
+.k-top nav{display:flex;gap:20px}
+.k-top a,.k-links a{display:inline-flex;align-items:center;min-height:44px}
+.k-page a{color:var(--k-fg);text-underline-offset:3px}
+.k-top nav a{font-size:14px;font-weight:500;text-decoration:none}
+.k-page a:hover{text-decoration:underline}
+.k-page a:focus-visible,.k-btn:focus-visible,.k-code pre:focus-visible,.k-add pre:focus-visible{outline:2px solid var(--k-accent);outline-offset:2px}
+.k-sec{margin:0 0 4px;font-size:14px;color:var(--k-muted)}
+.k-page h1{margin:0 0 12px;font:700 39px/1.12 "Bricolage Grotesque",system-ui,sans-serif;letter-spacing:-.02em;overflow-wrap:anywhere}
+.k-page h2.k-h{margin:40px 0 12px;font:700 25px/1.15 "Bricolage Grotesque",system-ui,sans-serif;letter-spacing:-.01em}
+.k-lead{margin:0 0 24px;font-size:20px;line-height:1.5}
+.k-demo{border:1px solid var(--k-line);border-radius:14px;overflow:hidden;background:var(--k-surface)}
+.k-facts{margin:24px 0 0}
+.k-facts div{padding:12px 0;border-bottom:1px solid var(--k-line)}
+.k-facts dt{font-weight:600}
+.k-facts dd{margin:0;color:var(--k-muted);overflow-wrap:anywhere}
+.k-facts ul{margin:0;padding:0 0 0 20px}
+.k-facts li{margin:2px 0}
+.k-sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.k-code,.k-add{margin:0 0 20px}
+.k-ch{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:8px}
+.k-ch h3{margin:0;font:600 16px/1.4 Figtree,system-ui,sans-serif}
+.k-code pre,.k-add pre{margin:0;max-height:360px;overflow:auto;padding:14px;border:1px solid var(--k-line);border-radius:10px;background:var(--k-surface);color:var(--k-fg);font:13px/1.55 "JetBrains Mono",ui-monospace,monospace;tab-size:2}
+.k-code pre.k-wrap{white-space:pre-wrap;overflow-wrap:anywhere}
+.k-more summary{display:list-item;padding:10px 0;font-weight:600;cursor:pointer}
+.k-more p{margin:0 0 12px;color:var(--k-muted)}
+.k-btn{min-height:36px;padding:0 12px;border:1px solid var(--k-line);border-radius:10px;background:var(--k-surface);color:var(--k-fg);font:500 14px/1.2 Figtree,system-ui,sans-serif;cursor:pointer}
+.k-btn:hover{border-color:var(--k-field)}
+.k-pick{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin:0 0 20px;padding:0;border:0;min-width:0}
+.k-pick[hidden],[data-k-fw][hidden]{display:none}
+.k-pick legend{float:left;margin-right:4px;padding:0;color:var(--k-muted)}
+.k-pick label{position:relative}
+.k-pick input{position:absolute;opacity:0;width:1px;height:1px}
+.k-pick span{display:inline-flex;align-items:center;min-height:36px;padding:0 14px;border:1px solid var(--k-line);border-radius:10px;background:var(--k-surface);font:500 14px/1.2 Figtree,system-ui,sans-serif;cursor:pointer}
+.k-pick input:checked+span{background:var(--k-fg);border-color:var(--k-fg);color:var(--k-bg)}
+.k-pick input:focus-visible+span{outline:2px solid var(--k-accent);outline-offset:2px}
+[data-k-fw]>p{margin:0 0 20px}
+[data-k-fw]>p code{font:14px/1.5 "JetBrains Mono",ui-monospace,monospace;overflow-wrap:anywhere}
+.k-shot{margin:6px 0 4px}
+.k-shot>a{display:block;width:fit-content;max-width:100%}
+.k-shot>a[hidden]{display:none}
+.k-shot img{display:block;max-width:100%;height:auto;border:1px solid var(--k-line);border-radius:8px;box-sizing:border-box}
+.k-shot figcaption{margin-top:10px}
+.k-shot figcaption p{margin:0 0 4px}
+.k-shot .k-small{font-size:14px}
+.k-shot b{font-weight:600;color:var(--k-fg)}
+.k-links{list-style:none;margin:0;padding:0}
+.k-links li{border-bottom:1px solid var(--k-line);padding:4px 0 10px}
+.k-links span{display:block;font-size:14px;color:var(--k-muted)}
+.k-wide .k-links{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,340px),1fr));gap:0 32px}
+.k-keys dl{margin:0}
+.k-keys dl>div{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2fr);gap:0 20px;padding:8px 0;border-bottom:1px solid var(--k-line)}
+.k-keys dd{margin:0;color:var(--k-muted)}
+.k-keys h3{margin:20px 0 4px;font:600 16px/1.4 Figtree,system-ui,sans-serif}
+.k-keys kbd{display:inline-block;padding:0 7px;border:1px solid var(--k-line);border-radius:6px;background:var(--k-surface);font:500 14px/1.6 Figtree,system-ui,sans-serif;white-space:nowrap}
+.k-keys p{margin:12px 0 0;font-size:14px;color:var(--k-muted)}
+.k-foot{margin-top:48px;font-size:14px;color:var(--k-muted)}
+@media (max-width:640px){.k-page h1{font-size:31px}.k-lead{font-size:16px}}
+@media (max-width:430px){.k-keys dl>div{grid-template-columns:minmax(0,1fr)}}
+@media (pointer:coarse){.k-btn,.k-pick span{min-height:44px}}
+@media (forced-colors:active){.k-pick input:checked+span{forced-color-adjust:none;background:Highlight;color:HighlightText}}
+@media (prefers-reduced-motion:reduce){.k-demo *,.k-demo *::before,.k-demo *::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}}
+</style>
+<style>
+.k-two{display:grid;grid-template-columns:minmax(0,1fr);gap:0 32px}
+.k-two:first-of-type h2.k-h{margin-top:24px}
+.k-to{margin:0}
+.k-to a{display:inline-flex;align-items:center;min-height:44px;font-size:14px}
+.k-page ul.k-when{margin:0;padding:0 0 0 20px}
+.k-when li{margin:4px 0}
+.k-only,.k-cost{margin:0;font-size:14px;color:var(--k-muted)}
+.k-cost{margin-top:12px;font-size:inherit;color:inherit}
+.k-vs{width:100%;border-collapse:collapse;table-layout:fixed;text-align:left}
+.k-vs th,.k-vs td{padding:12px 16px 12px 0;border-bottom:1px solid var(--k-line);vertical-align:top;font-weight:400;overflow-wrap:break-word}
+.k-vs thead th,.k-vs tbody th{font-weight:600}
+.k-vs th:first-child{width:28%}
+.k-src p{margin:0 0 12px;color:var(--k-muted);overflow-wrap:anywhere}
+@media (min-width:900px){.k-two{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:640px){.k-vs{font-size:14px}.k-vs th,.k-vs td{padding-right:10px;hyphens:auto}.k-vs th:first-child{width:27%}}
+</style>
+</head>
+<body>
+<div class="k-page k-wide">
+<header class="k-top"><a class="k-brand" href="/">kindofui</a><nav aria-label="Site"><a href="/patterns/">All patterns</a><a href="/guides/">Guides</a><a href="https://github.com/xeyynon/kindofUI">GitHub</a></nav></header>
+<main>
+<p class="k-sec"><a href="/guides/">Guides</a>, AI</p>
+<h1>Chat or form?</h1>
+<p class="k-lead">Use a form when you always need the same facts, and a chat when each person asks something else.</p>
+<div class="k-two">
+<section aria-labelledby="k-a">
+<h2 class="k-h" id="k-a">Chat</h2>
+<div class="k-demo" role="group" aria-label="Live demo: Conversational UI"><kui-chat></kui-chat></div>
+<p class="k-to"><a href="/patterns/chat">Code and full advice: Conversational UI</a></p>
+</section>
+<section aria-labelledby="k-b">
+<h2 class="k-h" id="k-b">Form</h2>
+<div class="k-demo" role="group" aria-label="Live demo: Form layout"><kui-formlayout></kui-formlayout></div>
+<p class="k-to"><a href="/patterns/formlayout">Code and full advice: Form layout</a></p>
+</section>
+</div>
+<noscript><p>The two demos need JavaScript.</p></noscript>
+<h2 class="k-h" id="k-diff">The differences that decide</h2>
+<table class="k-vs" aria-labelledby="k-diff">
+<thead><tr><th scope="col">Question</th><th scope="col">Chat</th><th scope="col">Form</th></tr></thead>
+<tbody>
+<tr><th scope="row">Who asks</th><td>The person</td><td>You</td></tr>
+<tr><th scope="row">Questions in view</th><td>One at a time</td><td>All, so people know how long it takes</td></tr>
+<tr><th scope="row">A wrong answer</th><td>Hard to change, because it is higher up in the chat</td><td>Easy to change, because the field stays</td></tr>
+<tr><th scope="row">What you get</th><td>Text that somebody or something must understand</td><td>Clean values</td></tr>
+</tbody>
+</table>
+<div class="k-two">
+<section aria-labelledby="k-u0">
+<h2 class="k-h" id="k-u0">Use a chat when</h2>
+<ul class="k-when">
+<li>You cannot know the question before it comes.</li>
+<li>The next question depends on the last answer.</li>
+<li>People do not know the right words and must explain.</li>
+</ul>
+</section>
+<section aria-labelledby="k-u1">
+<h2 class="k-h" id="k-u1">Use a form when</h2>
+<ul class="k-when">
+<li>You need the same few facts from everybody.</li>
+<li>People check all their answers before they send them.</li>
+<li>The browser can fill in the answers, such as an address.</li>
+</ul>
+</section>
+</div>
+<h2 class="k-h">When neither fits</h2>
+<ul class="k-when">
+<li>The form has many groups of questions: <a href="/patterns/stepper">Stepper / wizard</a></li>
+<li>People look for content that exists already: <a href="/patterns/searchfirst">Search-first navigation</a></li>
+</ul>
+<section class="k-src" aria-labelledby="k-src">
+<h2 class="k-h" id="k-src">Sources</h2>
+<p>The advice on this page is our opinion. Each of these sources names the line that it backs:</p>
+<p>Platform guide, <a href="https://designsystem.digital.gov/components/form/#:~:text=Keep%20your%20form%20blocks%20in%20a%20vertical%20pattern">U.S. Web Design System, Form</a>: “Keep your form blocks in a vertical pattern.” It backs: “One column, from top to bottom”. Quote found on 24 Dec 2026.</p>
+<p>Study, <a href="https://www.nngroup.com/articles/chatbots/#:~:text=People%20preferred%20to%20be%20able%20to%20select%20an%20option">Nielsen Norman Group, The User Experience of Chatbots</a>: “People preferred to be able to select an option”. It backs: “with quick-reply buttons for common answers”. A test with 8 people, published in 2018. Quote found on 24 Dec 2026.</p>
+</section>
+<h2 class="k-h">More comparisons</h2>
+<ul class="k-links">
+<li><a href="/guides/chat-or-a-document-beside-the-chat">Chat or a document beside the chat?</a><span>Use a chat for a question with a short answer, and a document beside the chat for a text that people keep and change.</span></li>
+<li><a href="/guides/show-the-ai-steps-or-show-a-plan">Show the AI steps or show a plan?</a><span>Show a plan before an AI changes things, and show the steps after an AI only read and answered.</span></li>
+<li><a href="/guides/ai-approval-or-confirm-dialog">AI approval or confirm dialog?</a><span>Use an approval when an AI wants to act, and a confirm dialog when the person already pressed the button.</span></li>
+</ul>
+</main>
+<footer class="k-foot"><a href="/guides/">All guides</a></footer>
+</div>
+<script>
+// Conversational UI, from kindofui: https://kindofui.vercel.app/patterns/chat
+// SPDX-License-Identifier: MIT-0
+// Use it as <kui-chat></kui-chat>. To change the text or the look, edit "html" and "css" below, then reload the page.
+{
+const html = `
+<div class="stage s-chat">
+    <div class="hd"><i></i>Support assistant</div>
+    <div class="log" id="chat-log">
+      <div class="m b">Hi! What can I help you with today?</div>
+      <div class="m u">Where is my order?</div>
+      <div class="m b">Order #48213 left the warehouse today and should arrive Monday.</div>
+      <div class="qr"><button>Track package</button><button>Change address</button></div>
+    </div>
+    <form id="chat-form"><input id="chat-in" placeholder="Type a message" aria-label="Message"><button type="submit">Send</button></form>
+  </div>
+`;
+
+const css = `
+:host { display: block; }
+:host([hidden]) { display: none; }
+/* the tag styles of your page do not change this demo */
+.s-chat :where(button, input, form, i) { all: revert; }
+/* base styles the site gives every demo (scoped to this demo) */
+.s-chat, .s-chat *, .s-chat *::before, .s-chat *::after { box-sizing: border-box; }
+.s-chat { position: relative; height: 290px; border-bottom: 1px solid transparent; overflow: hidden auto; overflow-wrap: break-word; font: 15px/1.55 system-ui, sans-serif; color: #1f2430; color-scheme: light; }
+.s-chat button { font: inherit; cursor: pointer; }
+.s-chat { background: #fff; display: grid; grid-template-rows: auto 1fr auto; grid-template-columns: minmax(0,1fr); font-size: 12px; color: #1f2430; }
+.s-chat .hd { padding: 9px 12px; border-bottom: 1px solid #eef0f3; display: flex; gap: 8px; align-items: center; font-weight: 600; }
+.s-chat .hd i { width: 22px; height: 22px; border-radius: 50%; background: linear-gradient(135deg,#3557e0,#22c1c3); }
+.s-chat .log { overflow-y: auto; padding: 10px 12px; display: flex; flex-direction: column; gap: 7px; }
+.s-chat .m { max-width: 78%; padding: 7px 10px; border-radius: 14px; line-height: 1.35; overflow-wrap: anywhere; }
+.s-chat .m.u { align-self: flex-end; background: #3557e0; color: #fff; border-bottom-right-radius: 4px; }
+.s-chat .m.b { align-self: flex-start; background: #eef0f4; border-bottom-left-radius: 4px; }
+.s-chat .qr { display: flex; gap: 5px; flex-wrap: wrap; }
+.s-chat .qr button { border: 1px solid #3557e0; color: #3557e0; background: #fff; border-radius: 999px; padding: 3px 9px; font-size: 11px; }
+.s-chat form { display: flex; gap: 6px; padding: 8px; border-top: 1px solid #eef0f3; }
+.s-chat input { flex: 1; min-width: 0; border: 1px solid #d6dae1; border-radius: 999px; padding: 6px 12px; font: inherit; }
+.s-chat form button { border: 0; background: #3557e0; color: #fff; border-radius: 999px; padding: 0 14px; }
+
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}}
+`;
+
+// The script of the pattern, the same as on its page. Here, "document" is only this copy.
+function start(document, setTimeout) {
+document.querySelectorAll('.s-chat:not([data-started])').forEach(demo => {
+  // An id can be on a page only one time. The second copy gets "-copy2" after each id, the third "-copy3".
+  let copy = 1; while (document.querySelector(`.s-chat[data-started="${copy}"]`)) copy++;
+  demo.dataset.started = copy;
+  const end = copy > 1 ? '-copy' + copy : '';
+  const own = id => id.endsWith(end) ? id : id + end;
+  demo.querySelectorAll('[id]').forEach(el => { el.id = own(el.id); });
+  const $ = (s, r = demo) => r.querySelector(s.replace(/#[\w-]+/g, own)), $$ = (s, r = demo) => [...r.querySelectorAll(s.replace(/#[\w-]+/g, own))];
+
+  // chat
+  const log=$('#chat-log'),cf=$('#chat-form'),cin=$('#chat-in');
+  function say(t,who){const d=document.createElement('div');d.className='m '+who;d.textContent=t;log.appendChild(d);log.scrollTop=log.scrollHeight}
+  const replies=['Thanks! I have passed that to the delivery team.','Sure. Your package is in Nagpur and on schedule.','Done. You will get an SMS with the new address.'];let ri=0;
+  cf.addEventListener('submit',e=>{e.preventDefault();const t=cin.value.trim();if(!t)return;say(t,'u');cin.value='';setTimeout(()=>say(replies[ri++%3],'b'),600)});
+  $$('#chat-log .qr button').forEach(b=>b.addEventListener('click',e=>{if(e.detail>1)return;say(b.textContent,'u');setTimeout(()=>say(replies[ri++%3],'b'),600)}));
+});
+}
+
+// What the script gets. All of it stops when "signal" stops.
+function own(root, signal) {
+  const timeouts = new Set(); signal.addEventListener('abort', () => timeouts.forEach(clearTimeout));
+  return [
+    {
+      querySelector: s => root.querySelector(s),
+      querySelectorAll: s => root.querySelectorAll(s),
+      createElement: tag => document.createElement(tag)
+    },
+    (...a) => { const id = signal.aborted ? 0 : setTimeout(...a); timeouts.add(id); return id; }
+  ];
+}
+
+class KuiChat extends (globalThis.HTMLElement || class {}) {
+  #life = null;
+  connectedCallback() {
+    if (this.#life) return;   // it was only moved
+    const root = this.shadowRoot || this.attachShadow({ mode: 'open' }), { signal } = this.#life = new AbortController();
+    root.innerHTML = '<style>' + css + '</style>' + html;
+    start(...own(root, signal));
+  }
+  disconnectedCallback() {
+    queueMicrotask(() => { if (!this.isConnected && this.#life) { this.#life.abort(); this.#life = null; } });
+  }
+}
+if (globalThis.customElements && !customElements.get('kui-chat')) customElements.define('kui-chat', KuiChat);
+}
+</script>
+<script>
+// Form layout, from kindofui: https://kindofui.vercel.app/patterns/formlayout
+// SPDX-License-Identifier: MIT-0
+// Use it as <kui-formlayout></kui-formlayout>. To change the text or the look, edit "html" and "css" below, then reload the page.
+{
+const html = `
+<div class="stage s-fml">
+    <form novalidate="">
+      <div class="sc" tabindex="0" role="region" aria-label="Address form">
+        <fieldset><legend>Where to deliver</legend>
+          <div class="f"><label for="fl-a">Street and house number</label><input id="fl-a" value="14 Lake View Road" autocomplete="off"><p id="fl-ae"></p></div>
+          <div class="two"><div class="f"><label for="fl-p">PIN code</label><input id="fl-p" inputmode="numeric" value="5600" size="6" autocomplete="off"><p id="fl-pe"></p></div><div class="f"><label for="fl-t">Town or city</label><input id="fl-t" value="Bengaluru" autocomplete="off"><p id="fl-te"></p></div></div>
+        </fieldset>
+        <fieldset><legend>Who receives it</legend>
+          <div class="f"><label for="fl-n">Full name</label><input id="fl-n" autocomplete="off"><p id="fl-ne"></p></div>
+          <div class="f"><label for="fl-o">Note for the driver (optional)</label><input id="fl-o" autocomplete="off"></div>
+        </fieldset>
+      </div>
+      <div class="ft"><button>Save address</button><span class="st" role="status"></span></div>
+    </form>
+  </div>
+`;
+
+const css = `
+:host { display: block; }
+:host([hidden]) { display: none; }
+:host { --body: "Figtree",system-ui,sans-serif; }
+/* fonts used (all on Google Fonts): Figtree */
+/* the tag styles of your page do not change this demo */
+.s-fml :where(button, input, label, fieldset, legend, form, p) { all: revert; }
+/* base styles the site gives every demo (scoped to this demo) */
+.s-fml, .s-fml *, .s-fml *::before, .s-fml *::after { box-sizing: border-box; }
+.s-fml { position: relative; height: 290px; border-bottom: 1px solid transparent; overflow: hidden auto; overflow-wrap: break-word; font: 15px/1.55 system-ui, sans-serif; color: #1f2430; color-scheme: light; }
+.s-fml button { font: inherit; cursor: pointer; }
+.s-fml { background: #fff; color: #23262b; font-size: 13px; }
+.s-fml form { height: 100%; display: grid; grid-template-rows: 1fr auto; }
+.s-fml .sc { min-height: 0; overflow-y: auto; padding: 12px 20px 14px; }
+.s-fml .sc:focus-visible { outline-offset: -3px; }
+.s-fml fieldset { border: 0; margin: 0; padding: 0; min-width: 0; }
+.s-fml fieldset+fieldset { margin-top: 20px; }
+.s-fml legend { padding: 0; margin-bottom: 8px; font-weight: 700; font-size: 15px; }
+.s-fml .f { margin-bottom: 10px; min-width: 0; }
+.s-fml .two { display: flex; gap: 12px; }
+.s-fml .two .f:last-child { flex: 1; }
+.s-fml label { display: block; margin-bottom: 3px; font-weight: 600; }
+.s-fml input { width: 100%; height: 34px; border: 1px solid #7b8088; border-radius: 5px; padding: 0 9px; background: #fff; color: #23262b; font: 14px var(--body); }
+.s-fml .two .f:first-child { width: 92px; flex: none; }
+.s-fml .f p { margin: 3px 0 0; color: #b3261e; font-size: 12px; font-weight: 600; line-height: 1.33334em; }
+.s-fml .f p:empty { display: none; }
+.s-fml [aria-invalid="true"] { border-color: #b3261e; box-shadow: inset 0 0 0 1px #b3261e; }
+.s-fml .ft { display: flex; align-items: center; gap: 12px; padding: 9px 20px; border-top: 1px solid #dcdfe4; }
+.s-fml button { flex: none; min-height: 36px; padding: 5px 16px; border: 0; border-radius: 5px; background: #23262b; color: #fff; font: 600 13px/1.53847em var(--body); }
+.s-fml .st { font-size: 12px; line-height: 1.33334em; }
+@media (hover:hover) {
+  .s-fml button:hover { background: #464b54; }
+}
+
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}}
+`;
+
+// The script of the pattern, the same as on its page. Here, "document" is only this copy.
+function start(document, setTimeout) {
+document.querySelectorAll('.s-fml:not([data-started])').forEach(demo => {
+  // An id can be on a page only one time. The second copy gets "-copy2" after each id, the third "-copy3".
+  let copy = 1; while (document.querySelector(`.s-fml[data-started="${copy}"]`)) copy++;
+  demo.dataset.started = copy;
+  const end = copy > 1 ? '-copy' + copy : '';
+  const own = id => id.endsWith(end) ? id : id + end;
+  demo.querySelectorAll('[id], [for]').forEach(el => {
+    for (const name of ['id', 'for']) if (el.hasAttribute(name)) el.setAttribute(name, el.getAttribute(name).split(' ').map(own).join(' '));
+  });
+  const $ = (s, r = demo) => r.querySelector(s.replace(/#[\w-]+/g, own)), $$ = (s, r = demo) => [...r.querySelectorAll(s.replace(/#[\w-]+/g, own))];
+
+  // form layout: on Save each wrong field says how to fix it, and the first one gets the focus
+  (() => { const s = demo; const st = $('.st', s), go = $('button', s), CHECK = [['a', v => v ? '' : 'Enter the street and house number.'], ['p', v => /^\d{6}$/.test(v.replace(/\s/g, '')) ? '' : 'Enter 6 digits.'], ['t', v => v ? '' : 'Enter the town or city.'], ['n', v => v ? '' : 'Enter the full name.']];
+    const look = ([k, test]) => { const i = $('#fl-' + k, s), t = test(i.value.trim()), p = $(`#fl-${k}e`, s); p.textContent = t; if (t) { i.setAttribute('aria-invalid', 'true'); i.setAttribute('aria-describedby', p.id); } else { i.removeAttribute('aria-invalid'); i.removeAttribute('aria-describedby'); } return t ? i : null; };
+    CHECK.forEach(c => { const i = $('#fl-' + c[0], s); i.addEventListener('input', () => { st.textContent = ''; if (i.hasAttribute('aria-invalid')) look(c); }); });
+    $('form', s).addEventListener('submit', e => { e.preventDefault(); if (go.ariaBusy === 'true') return; const bad = CHECK.map(look).filter(Boolean);
+      if (bad.length) { st.textContent = bad.length === 1 ? '1 answer to fix' : bad.length + ' answers to fix'; const sc = $('.sc', s); bad[0].focus({ preventScroll: true }); sc.scrollTop += bad[0].closest('.f').getBoundingClientRect().top - sc.getBoundingClientRect().top - 12; return; }
+      go.ariaBusy = 'true'; st.textContent = 'Saving…'; setTimeout(() => { go.ariaBusy = null; st.textContent = 'Address saved.'; }, 900); });
+  })();
+});
+}
+
+// What the script gets. All of it stops when "signal" stops.
+function own(root, signal) {
+  const timeouts = new Set(); signal.addEventListener('abort', () => timeouts.forEach(clearTimeout));
+  return [
+    {
+      querySelector: s => root.querySelector(s),
+      querySelectorAll: s => root.querySelectorAll(s)
+    },
+    (...a) => { const id = signal.aborted ? 0 : setTimeout(...a); timeouts.add(id); return id; }
+  ];
+}
+
+class KuiFormlayout extends (globalThis.HTMLElement || class {}) {
+  #life = null;
+  connectedCallback() {
+    if (this.#life) return;   // it was only moved
+    const root = this.shadowRoot || this.attachShadow({ mode: 'open' }), { signal } = this.#life = new AbortController();
+    root.innerHTML = '<style>' + css + '</style>' + html;
+    start(...own(root, signal));
+  }
+  disconnectedCallback() {
+    queueMicrotask(() => { if (!this.isConnected && this.#life) { this.#life.abort(); this.#life = null; } });
+  }
+}
+if (globalThis.customElements && !customElements.get('kui-formlayout')) customElements.define('kui-formlayout', KuiFormlayout);
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,392 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script>try{var kt=localStorage.getItem("kui-theme");if(kt==="light"||kt==="dark")document.documentElement.setAttribute("data-theme",kt)}catch(e){}</script>
+<script>window.va=window.va||function(){(window.vaq=window.vaq||[]).push(arguments)};</script>
+<script defer src="/_vercel/insights/script.js"></script>
+<script>addEventListener("load",function(){try{navigator.serviceWorker.register("/sw.js").catch(function(){})}catch(e){}})</script>
+<title>Card sorting or sitemap? When to use each, with live demos | kindofui</title>
+<meta name="description" content="Use card sorting to learn how people group the topics, and then a sitemap to plan the pages in those groups.">
+<link rel="canonical" href="https://kindofui.vercel.app/guides/card-sorting-or-sitemap">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="kindofui">
+<meta property="og:title" content="Card sorting or sitemap? When to use each, with live demos | kindofui">
+<meta property="og:description" content="Use card sorting to learn how people group the topics, and then a sitemap to plan the pages in those groups.">
+<meta property="og:url" content="https://kindofui.vercel.app/guides/card-sorting-or-sitemap">
+<meta property="og:image" content="https://kindofui.vercel.app/docs/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" type="image/png" href="/patterns/icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&amp;family=Figtree:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@400;600&amp;display=swap">
+<style>
+:root{--k-bg:#eceff3;--k-surface:#fff;--k-fg:#151821;--k-muted:#596273;--k-line:#d5dae2;--k-field:#6f7888;--k-accent:#3557e0}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--k-bg:#0e1015;--k-surface:#171a21;--k-fg:#e7e9ee;--k-muted:#9aa3b2;--k-line:#2a2f3a;--k-field:#68717f;--k-accent:#8aa2ff;color-scheme:dark}}
+:root[data-theme="dark"]{--k-bg:#0e1015;--k-surface:#171a21;--k-fg:#e7e9ee;--k-muted:#9aa3b2;--k-line:#2a2f3a;--k-field:#68717f;--k-accent:#8aa2ff;color-scheme:dark}
+body{margin:0;background:var(--k-bg);color:var(--k-fg);font:400 16px/1.6 Figtree,system-ui,sans-serif}
+.k-page{max-width:760px;margin:0 auto;padding:0 max(16px,env(safe-area-inset-right,0px)) 64px max(16px,env(safe-area-inset-left,0px))}
+.k-page.k-wide{max-width:1240px}
+.k-top{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:4px 20px;min-height:68px;border-bottom:1px solid var(--k-line);margin-bottom:32px}
+.k-brand{font:700 25px/1.2 "Bricolage Grotesque",system-ui,sans-serif;color:var(--k-fg);text-decoration:none}
+.k-top nav{display:flex;gap:20px}
+.k-top a,.k-links a{display:inline-flex;align-items:center;min-height:44px}
+.k-page a{color:var(--k-fg);text-underline-offset:3px}
+.k-top nav a{font-size:14px;font-weight:500;text-decoration:none}
+.k-page a:hover{text-decoration:underline}
+.k-page a:focus-visible,.k-btn:focus-visible,.k-code pre:focus-visible,.k-add pre:focus-visible{outline:2px solid var(--k-accent);outline-offset:2px}
+.k-sec{margin:0 0 4px;font-size:14px;color:var(--k-muted)}
+.k-page h1{margin:0 0 12px;font:700 39px/1.12 "Bricolage Grotesque",system-ui,sans-serif;letter-spacing:-.02em;overflow-wrap:anywhere}
+.k-page h2.k-h{margin:40px 0 12px;font:700 25px/1.15 "Bricolage Grotesque",system-ui,sans-serif;letter-spacing:-.01em}
+.k-lead{margin:0 0 24px;font-size:20px;line-height:1.5}
+.k-demo{border:1px solid var(--k-line);border-radius:14px;overflow:hidden;background:var(--k-surface)}
+.k-facts{margin:24px 0 0}
+.k-facts div{padding:12px 0;border-bottom:1px solid var(--k-line)}
+.k-facts dt{font-weight:600}
+.k-facts dd{margin:0;color:var(--k-muted);overflow-wrap:anywhere}
+.k-facts ul{margin:0;padding:0 0 0 20px}
+.k-facts li{margin:2px 0}
+.k-sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.k-code,.k-add{margin:0 0 20px}
+.k-ch{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:8px}
+.k-ch h3{margin:0;font:600 16px/1.4 Figtree,system-ui,sans-serif}
+.k-code pre,.k-add pre{margin:0;max-height:360px;overflow:auto;padding:14px;border:1px solid var(--k-line);border-radius:10px;background:var(--k-surface);color:var(--k-fg);font:13px/1.55 "JetBrains Mono",ui-monospace,monospace;tab-size:2}
+.k-code pre.k-wrap{white-space:pre-wrap;overflow-wrap:anywhere}
+.k-more summary{display:list-item;padding:10px 0;font-weight:600;cursor:pointer}
+.k-more p{margin:0 0 12px;color:var(--k-muted)}
+.k-btn{min-height:36px;padding:0 12px;border:1px solid var(--k-line);border-radius:10px;background:var(--k-surface);color:var(--k-fg);font:500 14px/1.2 Figtree,system-ui,sans-serif;cursor:pointer}
+.k-btn:hover{border-color:var(--k-field)}
+.k-pick{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin:0 0 20px;padding:0;border:0;min-width:0}
+.k-pick[hidden],[data-k-fw][hidden]{display:none}
+.k-pick legend{float:left;margin-right:4px;padding:0;color:var(--k-muted)}
+.k-pick label{position:relative}
+.k-pick input{position:absolute;opacity:0;width:1px;height:1px}
+.k-pick span{display:inline-flex;align-items:center;min-height:36px;padding:0 14px;border:1px solid var(--k-line);border-radius:10px;background:var(--k-surface);font:500 14px/1.2 Figtree,system-ui,sans-serif;cursor:pointer}
+.k-pick input:checked+span{background:var(--k-fg);border-color:var(--k-fg);color:var(--k-bg)}
+.k-pick input:focus-visible+span{outline:2px solid var(--k-accent);outline-offset:2px}
+[data-k-fw]>p{margin:0 0 20px}
+[data-k-fw]>p code{font:14px/1.5 "JetBrains Mono",ui-monospace,monospace;overflow-wrap:anywhere}
+.k-shot{margin:6px 0 4px}
+.k-shot>a{display:block;width:fit-content;max-width:100%}
+.k-shot>a[hidden]{display:none}
+.k-shot img{display:block;max-width:100%;height:auto;border:1px solid var(--k-line);border-radius:8px;box-sizing:border-box}
+.k-shot figcaption{margin-top:10px}
+.k-shot figcaption p{margin:0 0 4px}
+.k-shot .k-small{font-size:14px}
+.k-shot b{font-weight:600;color:var(--k-fg)}
+.k-links{list-style:none;margin:0;padding:0}
+.k-links li{border-bottom:1px solid var(--k-line);padding:4px 0 10px}
+.k-links span{display:block;font-size:14px;color:var(--k-muted)}
+.k-wide .k-links{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,340px),1fr));gap:0 32px}
+.k-keys dl{margin:0}
+.k-keys dl>div{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2fr);gap:0 20px;padding:8px 0;border-bottom:1px solid var(--k-line)}
+.k-keys dd{margin:0;color:var(--k-muted)}
+.k-keys h3{margin:20px 0 4px;font:600 16px/1.4 Figtree,system-ui,sans-serif}
+.k-keys kbd{display:inline-block;padding:0 7px;border:1px solid var(--k-line);border-radius:6px;background:var(--k-surface);font:500 14px/1.6 Figtree,system-ui,sans-serif;white-space:nowrap}
+.k-keys p{margin:12px 0 0;font-size:14px;color:var(--k-muted)}
+.k-foot{margin-top:48px;font-size:14px;color:var(--k-muted)}
+@media (max-width:640px){.k-page h1{font-size:31px}.k-lead{font-size:16px}}
+@media (max-width:430px){.k-keys dl>div{grid-template-columns:minmax(0,1fr)}}
+@media (pointer:coarse){.k-btn,.k-pick span{min-height:44px}}
+@media (forced-colors:active){.k-pick input:checked+span{forced-color-adjust:none;background:Highlight;color:HighlightText}}
+@media (prefers-reduced-motion:reduce){.k-demo *,.k-demo *::before,.k-demo *::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}}
+</style>
+<style>
+.k-two{display:grid;grid-template-columns:minmax(0,1fr);gap:0 32px}
+.k-two:first-of-type h2.k-h{margin-top:24px}
+.k-to{margin:0}
+.k-to a{display:inline-flex;align-items:center;min-height:44px;font-size:14px}
+.k-page ul.k-when{margin:0;padding:0 0 0 20px}
+.k-when li{margin:4px 0}
+.k-only,.k-cost{margin:0;font-size:14px;color:var(--k-muted)}
+.k-cost{margin-top:12px;font-size:inherit;color:inherit}
+.k-vs{width:100%;border-collapse:collapse;table-layout:fixed;text-align:left}
+.k-vs th,.k-vs td{padding:12px 16px 12px 0;border-bottom:1px solid var(--k-line);vertical-align:top;font-weight:400;overflow-wrap:break-word}
+.k-vs thead th,.k-vs tbody th{font-weight:600}
+.k-vs th:first-child{width:28%}
+.k-src p{margin:0 0 12px;color:var(--k-muted);overflow-wrap:anywhere}
+@media (min-width:900px){.k-two{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:640px){.k-vs{font-size:14px}.k-vs th,.k-vs td{padding-right:10px;hyphens:auto}.k-vs th:first-child{width:27%}}
+</style>
+</head>
+<body>
+<div class="k-page k-wide">
+<header class="k-top"><a class="k-brand" href="/">kindofui</a><nav aria-label="Site"><a href="/patterns/">All patterns</a><a href="/guides/">Guides</a><a href="https://github.com/xeyynon/kindofUI">GitHub</a></nav></header>
+<main>
+<p class="k-sec"><a href="/guides/">Guides</a>, methods and laws</p>
+<h1>Card sorting or sitemap?</h1>
+<p class="k-lead">Use card sorting to learn how people group the topics, and then a sitemap to plan the pages in those groups.</p>
+<div class="k-two">
+<section aria-labelledby="k-a">
+<h2 class="k-h" id="k-a">Card sorting</h2>
+<div class="k-demo" role="group" aria-label="Live demo: Card sorting"><kui-cardsort></kui-cardsort></div>
+<p class="k-to"><a href="/patterns/cardsort">Code and full advice: Card sorting</a></p>
+</section>
+<section aria-labelledby="k-b">
+<h2 class="k-h" id="k-b">Sitemap</h2>
+<div class="k-demo" role="group" aria-label="Live demo: Information architecture (sitemap)"><kui-ia></kui-ia></div>
+<p class="k-to"><a href="/patterns/ia">Code and full advice: Information architecture (sitemap)</a></p>
+<p class="k-only">The buttons that find a page are only on this page. The copied code leaves this out.</p>
+</section>
+</div>
+<noscript><p>The two demos need JavaScript.</p></noscript>
+<h2 class="k-h" id="k-diff">The differences that decide</h2>
+<table class="k-vs" aria-labelledby="k-diff">
+<thead><tr><th scope="col">Question</th><th scope="col">Card sorting</th><th scope="col">Sitemap</th></tr></thead>
+<tbody>
+<tr><th scope="row">What it is</th><td>A test with people</td><td>A plan by the team</td></tr>
+<tr><th scope="row">When you do it</th><td>Before you plan the pages</td><td>After you know the groups</td></tr>
+<tr><th scope="row">What you get</th><td>Groups and names in the words of the users</td><td>Every page and the group that it belongs to</td></tr>
+<tr><th scope="row">What it cannot tell</th><td>If people find a page in the finished menu</td><td>If the groups make sense to the users</td></tr>
+</tbody>
+</table>
+<div class="k-two">
+<section aria-labelledby="k-u0">
+<h2 class="k-h" id="k-u0">Use card sorting when</h2>
+<ul class="k-when">
+<li>The team does not agree on the names in the menu.</li>
+<li>The site has many topics and no clear order.</li>
+<li>You hear that people cannot find things.</li>
+</ul>
+</section>
+<section aria-labelledby="k-u1">
+<h2 class="k-h" id="k-u1">Use a sitemap when</h2>
+<ul class="k-when">
+<li>You know the groups and must plan the pages.</li>
+<li>You move an old site and must not lose a page.</li>
+<li>Several people write the content and need one list.</li>
+</ul>
+</section>
+</div>
+<h2 class="k-h">When neither fits</h2>
+<ul class="k-when">
+<li>You want to show the stages that one person goes through: <a href="/patterns/journey">Customer journey map</a></li>
+<li>You have two finished menus and many visitors: <a href="/patterns/abtest">A/B testing</a></li>
+</ul>
+<section class="k-src" aria-labelledby="k-src">
+<h2 class="k-h" id="k-src">Sources</h2>
+<p>The advice on this page is our opinion. Each of these sources names the line that it backs:</p>
+<p>Expert advice, <a href="https://www.nngroup.com/articles/card-sorting-definition/#:~:text=In%20a%20card%2Dsorting%20study%2C%20users%20organize%20topics%20into%20groups">Nielsen Norman Group, Card Sorting: Uncover Users' Mental Models for Better Information Architecture</a>: “In a card-sorting study, users organize topics into groups.” It backs: “Users sort topics into groups that make sense to them”. Quote found on 24 Dec 2026.</p>
+<p>Study, <a href="https://www.nngroup.com/articles/intranet-information-architecture-ia/#:~:text=Task%2Dbased%20structures%20often%20better%20withstood%20organizational%20change%20than%20intranets%20organized%20by%20department">Nielsen Norman Group, Intranet Information Architecture (IA) Trends</a>: “Task-based structures often better withstood organizational change than intranets organized by department.” It backs this warning: “Structures that mirror the org chart”. It is about sites inside companies. Quote found on 24 Dec 2026.</p>
+</section>
+<h2 class="k-h">More comparisons</h2>
+<ul class="k-links">
+<li><a href="/guides/hicks-law-or-choice-overload">Hick's law or choice overload?</a><span>Hick's law is about the time to find a command in a menu, and choice overload is about doubt when many options look good.</span></li>
+<li><a href="/guides/design-system-or-design-tokens">Design system or design tokens?</a><span>Start with design tokens when only colors and sizes must match, and make a design system when teams also share components.</span></li>
+<li><a href="/guides/atomic-design-or-a-design-system">Atomic design or a design system?</a><span>Atomic design is a way to sort and name the parts, and a design system is the shared library that you make with them.</span></li>
+</ul>
+</main>
+<footer class="k-foot"><a href="/guides/">All guides</a></footer>
+</div>
+<script>
+// Card sorting, from kindofui: https://kindofui.vercel.app/patterns/cardsort
+// SPDX-License-Identifier: MIT-0
+// Use it as <kui-cardsort></kui-cardsort>. To change the text or the look, edit "html" and "css" below, then reload the page.
+{
+const html = `
+<div class="stage s-cs">
+    <div class="pile"><b>Cards to sort</b><div class="cl2"><span role="button" tabindex="0" aria-pressed="false" aria-describedby="cs-how">Invoices</span><span role="button" tabindex="0" aria-pressed="false" aria-describedby="cs-how">Change password</span><span role="button" tabindex="0" aria-pressed="false" aria-describedby="cs-how">Team members</span><span role="button" tabindex="0" aria-pressed="false" aria-describedby="cs-how">Export data</span><span role="button" tabindex="0" aria-pressed="false" aria-describedby="cs-how">Dark mode</span><span role="button" tabindex="0" aria-pressed="false" aria-describedby="cs-how">Refunds</span></div></div>
+    <div class="grps"><div><b>Billing</b><div class="cl2"><span role="button" tabindex="0" aria-pressed="false" aria-describedby="cs-how">Payment methods</span></div></div><div><b>Account</b><div class="cl2"><span role="button" tabindex="0" aria-pressed="false" aria-describedby="cs-how">Profile photo</span></div></div><div><b>Data</b><div class="cl2"></div></div></div>
+    <span class="sr" id="cs-how">Move the card with the arrow keys, or press it and then press the new group.</span><span class="sr" id="cs-say" role="status"></span>
+  </div>
+`;
+
+const css = `
+:host { display: block; }
+:host([hidden]) { display: none; }
+/* the tag styles of your page do not change this demo */
+.s-cs :where(b) { all: revert; }
+/* base styles the site gives every demo (scoped to this demo) */
+.s-cs, .s-cs *, .s-cs *::before, .s-cs *::after { box-sizing: border-box; }
+.s-cs { position: relative; height: 290px; border-bottom: 1px solid transparent; overflow: hidden auto; overflow-wrap: break-word; font: 15px/1.55 system-ui, sans-serif; color: #1f2430; color-scheme: light; }
+.s-cs button { font: inherit; cursor: pointer; }
+.s-cs { background: #f3f4f7; color: #1f2430; padding: 12px; display: grid; grid-template-rows: auto 1fr; gap: 10px; font-size: 11px; overflow-wrap: anywhere; }
+.s-cs b { font-size: 10px; text-transform: uppercase; letter-spacing: .08em; color: #666; }
+.s-cs .pile .cl2 { display: flex; flex-wrap: wrap; gap: 5px; min-height: 28px; margin-top: 5px; }
+.s-cs .grps { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: 6px; }
+.s-cs .grps > div { background: #fff; border: 1.5px dashed #cfd5dd; border-radius: 8px; padding: 6px; display: grid; grid-template-rows: auto 1fr; gap: 5px; min-width: 0; }
+.s-cs .grps .cl2 { display: grid; gap: 4px; align-content: start; min-height: 60px; }
+.s-cs .cl2 span { background: #fff; border: 1px solid #d6dae1; border-radius: 5px; padding: 4px 7px; cursor: grab; touch-action: none; box-shadow: 0 1px 2px rgba(0,0,0,.06); }
+.s-cs .pile .cl2 span { background: #fffbeb; border-color: #fde68a; }
+.s-cs .drag { position: relative; z-index: 1; opacity: .85; cursor: grabbing; }
+.s-cs .cl2 span:focus-visible,.s-cs .cl2 span.up { outline: 2px solid #3557e0; }
+.s-cs .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}}
+`;
+
+// The script of the pattern, the same as on its page. Here, "document" is only this copy.
+function start(document, setTimeout) {
+document.querySelectorAll('.s-cs:not([data-started])').forEach(demo => {
+  // An id can be on a page only one time. The second copy gets "-copy2" after each id, the third "-copy3".
+  let copy = 1; while (document.querySelector(`.s-cs[data-started="${copy}"]`)) copy++;
+  demo.dataset.started = copy;
+  const end = copy > 1 ? '-copy' + copy : '';
+  const own = id => id.endsWith(end) ? id : id + end;
+  demo.querySelectorAll('[id], [aria-describedby]').forEach(el => {
+    for (const name of ['id', 'aria-describedby']) if (el.hasAttribute(name)) el.setAttribute(name, el.getAttribute(name).split(' ').map(own).join(' '));
+  });
+  const $ = (s, r = demo) => r.querySelector(s.replace(/#[\w-]+/g, own)), $$ = (s, r = demo) => [...r.querySelectorAll(s.replace(/#[\w-]+/g, own))];
+
+  function dragItems(box, { item, list, handle = item, began, ended }) {
+    let it = null, hold, x, y, from = null;   // the item, its handle, where the pointer holds it, and its first place while a drag runs
+    const place = (to, next) => { if (it.parentNode === to && it.nextElementSibling === next) return; to.insertBefore(it, next); hold.focus({ preventScroll: true }); };
+    const stop = back => { if (it && from) { if (back) place(...from); it.style.translate = ''; it.classList.remove('drag'); if (!back) ended(it); } it = null; setTimeout(() => { from = null; }); };
+    box.addEventListener('pointerdown', e => { const h = e.button === 0 && e.isPrimary && e.target.closest(handle); if (h) { it = h.closest(item); hold = h; x = e.clientX; y = e.clientY; } });
+    box.addEventListener('pointermove', e => {
+      if (!it) return; if (!e.buttons) return stop(true);
+      if (!from) {   // a press that moves less than 5 px stays a click
+        if (Math.hypot(e.clientX - x, e.clientY - y) < 5) return;
+        const r = it.getBoundingClientRect(); x -= r.left; y -= r.top; from = [it.parentNode, it.nextElementSibling]; box.setPointerCapture(e.pointerId); it.classList.add('drag'); began();
+      }
+      const inside = el => { const r = el.getBoundingClientRect(); return e.clientX >= r.left && e.clientX <= r.right && e.clientY >= r.top && e.clientY <= r.bottom; };
+      const to = [...box.querySelectorAll(list)].find(inside);
+      if (to) {
+        const all = [...to.querySelectorAll(item)], over = all.find(o => o !== it && inside(o)), here = all.indexOf(it), last = all[all.length - 1];
+        if (over) {   // the item goes past another one when the pointer passes the middle of it
+          const r = over.getBoundingClientRect(), past = getComputedStyle(to).display === 'flex' ? e.clientX > r.left + r.width / 2 : e.clientY > r.top + r.height / 2;
+          if (here < 0 || past === here < all.indexOf(over)) place(to, past ? over.nextElementSibling : over);
+        } else if (here < 0 || (last !== it && e.clientY > last.getBoundingClientRect().bottom)) place(to, null);
+      }
+      it.style.translate = ''; const r = it.getBoundingClientRect(); it.style.translate = `${e.clientX - x - r.left}px ${e.clientY - y - r.top}px`;
+    });
+    box.addEventListener('selectstart', e => { if (it) e.preventDefault(); });   // the text on an item is not selected
+    box.addEventListener('pointerup', () => stop());
+    box.addEventListener('pointercancel', () => stop(true));
+    box.addEventListener('keydown', e => { if (from && it && e.key === 'Escape') { e.preventDefault(); e.stopImmediatePropagation(); stop(true); } });
+    box.addEventListener('click', e => { if (from) e.stopImmediatePropagation(); }, true);   // the end of a drag is not a click
+  }
+
+  // the same moves without a drag: Up and Down move a card in its group, Left and Right move it to the group beside it; or press a card, then press the new place (WCAG 2.5.7)
+  (() => { const cs = demo; const say = $('#cs-say'), piles = $$('.cl2', cs); let up = null;
+    const pick = c => { if (up) { up.classList.remove('up'); up.setAttribute('aria-pressed', 'false'); } up = c; if (c) { c.classList.add('up'); c.setAttribute('aria-pressed', 'true'); say.textContent = c.textContent + ' picked up. Choose the group.'; } };
+    /* put a card in a list, before another card or at the end, and say its new place */
+    const tell = c => { const list = c.parentNode; say.textContent = `${c.textContent} moved to ${list.previousElementSibling.textContent}, position ${[...list.children].indexOf(c) + 1} of ${list.children.length}`; };
+    const put = (c, list, next) => { list.insertBefore(c, next); c.focus(); tell(c); };
+    dragItems(cs, { item: '.cl2 span', list: '.cl2', began: () => pick(null), ended: tell });
+    cs.addEventListener('click', e => { const c = e.target.closest('.cl2 span'), box = e.target.closest('.pile, .grps > div'); if (!up) { if (c) pick(c); return; } if (!box) return; const m = up; pick(null); if (c === m) return;
+      const list = $('.cl2', box), L = [...list.children]; put(m, list, !c ? null : L.includes(m) && L.indexOf(m) < L.indexOf(c) ? c.nextElementSibling : c); });
+    cs.addEventListener('keydown', e => { const c = e.target.closest('.cl2 span'); if (!c) return; const list = c.parentNode, i = [...list.children].indexOf(c), k = piles.indexOf(list), side = { ArrowLeft: piles[k - 1], ArrowRight: piles[k + 1] }[e.key];
+      if (e.key === 'Escape') { if (!up) return; e.stopPropagation(); pick(null); say.textContent = 'Nothing moved.'; } else if (e.key === 'Enter' || e.key === ' ') { if (!e.repeat) c.click(); } else if (!/^Arrow/.test(e.key)) return;
+      else if (side) put(c, side, side.children[i] || null); else if (e.key === 'ArrowUp' && i) put(c, list, list.children[i - 1]); else if (e.key === 'ArrowDown' && c.nextElementSibling) put(c, list, list.children[i + 2] || null);
+      e.preventDefault(); });
+  })();
+});
+}
+
+// What the script gets. All of it stops when "signal" stops.
+function own(root, signal) {
+  const timeouts = new Set(); signal.addEventListener('abort', () => timeouts.forEach(clearTimeout));
+  return [
+    {
+      querySelector: s => root.querySelector(s),
+      querySelectorAll: s => root.querySelectorAll(s)
+    },
+    (...a) => { const id = signal.aborted ? 0 : setTimeout(...a); timeouts.add(id); return id; }
+  ];
+}
+
+class KuiCardsort extends (globalThis.HTMLElement || class {}) {
+  #life = null;
+  connectedCallback() {
+    if (this.#life) return;   // it was only moved
+    const root = this.shadowRoot || this.attachShadow({ mode: 'open' }), { signal } = this.#life = new AbortController();
+    root.innerHTML = '<style>' + css + '</style>' + html;
+    start(...own(root, signal));
+  }
+  disconnectedCallback() {
+    queueMicrotask(() => { if (!this.isConnected && this.#life) { this.#life.abort(); this.#life = null; } });
+  }
+}
+if (globalThis.customElements && !customElements.get('kui-cardsort')) customElements.define('kui-cardsort', KuiCardsort);
+}
+</script>
+<script>
+// Information architecture (sitemap), from kindofui: https://kindofui.vercel.app/patterns/ia
+// SPDX-License-Identifier: MIT-0
+// Use it as <kui-ia></kui-ia>. To change the text or the look, edit "html" and "css" below, then reload the page.
+{
+const html = `
+<div class="stage s-ia"><div class="tree"><span class="nd r">Home</span><div class="lv">
+    <div class="br"><span class="nd">Shop</span><span class="lf">Men</span><span class="lf">Women</span><span class="lf">Kids</span></div>
+    <div class="br"><span class="nd">Help</span><span class="lf">Orders</span><span class="lf">Returns</span><span class="lf">Contact</span></div>
+    <div class="br"><span class="nd">Account</span><span class="lf">Profile</span><span class="lf">Addresses</span><span class="lf">Wishlist</span></div>
+  </div></div></div>
+
+<div class="bar3"><div role="group" aria-label="Find a page"><b>Find a page</b><button type="button" aria-pressed="false">Returns</button><button type="button" aria-pressed="false">Wishlist</button><button type="button" aria-pressed="false">Kids</button></div><p role="status">Press a page to see the way to it.</p></div>
+`;
+
+const css = `
+:host { display: block; }
+:host([hidden]) { display: none; }
+/* base styles the site gives every demo (scoped to this demo) */
+.s-ia, .s-ia *, .s-ia *::before, .s-ia *::after { box-sizing: border-box; }
+.s-ia { position: relative; height: 290px; border-bottom: 1px solid transparent; overflow: hidden auto; overflow-wrap: break-word; font: 15px/1.55 system-ui, sans-serif; color: #1f2430; color-scheme: light; }
+.s-ia button { font: inherit; cursor: pointer; }
+.s-ia { background: #fff; color: #1f2430; padding: 16px; font-size: 11px; display: grid; place-items: center; }
+.s-ia .tree { display: grid; justify-items: center; gap: 20px; width: 100%; }
+.s-ia .nd { background: #1f2430; color: #fff; border-radius: 6px; padding: 6px 12px; font-weight: 600; position: relative; }
+.s-ia .nd.r { background: #3557e0; }
+.s-ia .nd.r::after { content: ""; position: absolute; left: 50%; top: 100%; height: 10px; border-left: 1.5px solid #cbd5e1; }
+.s-ia .lv { display: grid; grid-template-columns: repeat(3,1fr); gap: 10px; width: 100%; position: relative; }
+.s-ia .lv::before { content: ""; position: absolute; top: -10px; left: 16.6%; right: 16.6%; border-top: 1.5px solid #cbd5e1; }
+.s-ia .br { display: grid; justify-items: center; gap: 6px; position: relative; }
+.s-ia .br::before { content: ""; position: absolute; top: -10px; left: 50%; height: 10px; border-left: 1.5px solid #cbd5e1; }
+.s-ia .br .nd { margin-bottom: 4px; }
+.s-ia .lf { background: #f3f4f7; border: 1px solid #e3e6ec; border-radius: 5px; padding: 4px 6px; width: 100%; max-width: 90px; text-align: center; }
+.bar3, .bar3 * { box-sizing: border-box; }
+.bar3 { padding: 12px 16px 14px; border-top: 1px solid #dfe3ea; background: #fff; color: #1f2430; font: 13px/1.45 system-ui, sans-serif; display: grid; gap: 8px; }
+.bar3 div { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+.bar3 b { font-weight: 600; margin-right: 4px; }
+.bar3 button { min-height: 36px; padding: 6px 12px; border: 1px solid #767d8a; border-radius: 6px; background: #fff; color: #1f2430; font: inherit; cursor: pointer; }
+.bar3 button:hover { background: #f3f4f7; }
+.bar3 button[aria-pressed="true"] { background: #1f2430; border-color: #1f2430; color: #fff; }
+.bar3 button:focus-visible { outline: 2px solid #3557e0; outline-offset: 2px; }
+.bar3 p { margin: 0; min-height: 38px; }
+
+.s-ia .way { outline: 2px solid #3557e0; outline-offset: 2px; }
+.s-ia .lf.way { background: #dbe4ff; font-weight: 600; }
+
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}}
+`;
+
+// The script of the pattern, the same as on its page. Here, "document" is only this copy.
+function start(document) {
+
+(() => {
+  const all = s => [...document.querySelectorAll(s)], bs = all('.bar3 button'), say = document.querySelector('.bar3 p'), one = b => bs.forEach(x => x.setAttribute('aria-pressed', String(x === b)));
+  // a part that scrolls on a phone also scrolls with the arrow keys
+  const keys = (e, name) => { if (e.scrollWidth > e.clientWidth + 1 || e.scrollHeight > e.clientHeight + 1) { e.tabIndex = 0; e.setAttribute('role', 'region'); e.setAttribute('aria-label', name); } };
+  bs.forEach(b => b.addEventListener('click', () => { one(b); all('.s-ia .way').forEach(x => x.classList.remove('way')); const leaf = all('.s-ia .lf').find(x => x.textContent === b.textContent), top = leaf.parentNode.querySelector('.nd');
+    [document.querySelector('.s-ia .r'), top, leaf].forEach(x => x.classList.add('way')); say.textContent = 'Home, then ' + top.textContent + ', then ' + leaf.textContent + '. The plan gives this page one place.'; }));
+})();
+}
+
+// What the script gets. All of it stops when "signal" stops.
+function own(root, signal) {
+  return [
+    {
+      querySelector: s => root.querySelector(s),
+      querySelectorAll: s => root.querySelectorAll(s)
+    }
+  ];
+}
+
+class KuiIa extends (globalThis.HTMLElement || class {}) {
+  #life = null;
+  connectedCallback() {
+    if (this.#life) return;   // it was only moved
+    const root = this.shadowRoot || this.attachShadow({ mode: 'open' }), { signal } = this.#life = new AbortController();
+    root.innerHTML = '<style>' + css + '</style>' + html;
+    start(...own(root, signal));
+  }
+  disconnectedCallback() {
+    queueMicrotask(() => { if (!this.isConnected && this.#life) { this.#life.abort(); this.#life = null; } });
+  }
+}
+if (globalThis.customElements && !customElements.get('kui-ia')) customElements.define('kui-ia', KuiIa);
+}
+</script>
+</body>
+</html>

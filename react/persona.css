@@ -1,0 +1,18 @@
+/* User persona, from kindofui: https://kindofui.vercel.app/patterns/persona
+   SPDX-License-Identifier: MIT-0 */
+.kui-persona { --body: "Figtree",system-ui,sans-serif; position: relative; font: 15px/1.55 system-ui, sans-serif; color-scheme: light; color: #1f2430; display: grid; gap: 10px; align-content: start; font-size: 11px; overflow-wrap: anywhere; }
+/* fonts used (all on Google Fonts): Figtree */
+.kui-persona, .kui-persona *, .kui-persona *::before, .kui-persona *::after { box-sizing: border-box; }
+.kui-persona .hd { display: grid; grid-template-columns: auto minmax(0,1fr); gap: 6px 10px; align-items: center; }
+.kui-persona .hd i { width: 42px; height: 42px; border-radius: 50%; background: linear-gradient(135deg,#f59e0b,#ef4444); color: #fff; font: 700 13px var(--body); font-style: normal; display: grid; place-items: center; overflow: hidden; }
+.kui-persona .hd span { display: grid; }
+.kui-persona .hd b { font-size: 14px; }
+.kui-persona small { color: #6e6e6e; }
+.kui-persona em { grid-column: 1/-1; font-style: italic; color: #444; font-size: 12px; line-height: 1.45; }
+.kui-persona .gr3 { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 8px; }
+.kui-persona .gr3 > div { display: grid; gap: 3px; align-content: start; }
+.kui-persona .gr3 b { font-size: 10px; text-transform: uppercase; letter-spacing: .08em; color: #6e6e6e; }
+.kui-persona ul { margin: 0; padding-left: 14px; display: grid; gap: 2px; }
+.kui-persona .mt2 { height: 6px; background: #eef0f3; border-radius: 3px; display: block; }
+.kui-persona .mt2 i { display: block; height: 100%; width: 80%; background: #3557e0; border-radius: 3px; }
+.kui-persona .hd img { width: 100%; height: 100%; object-fit: cover; }

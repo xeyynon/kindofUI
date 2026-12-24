@@ -1,0 +1,19 @@
+{
+ "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+ "name": "glass",
+ "type": "registry:item",
+ "title": "Glassmorphism",
+ "description": "Frosted, semi-transparent panels that blur what sits behind them, with a thin light border. It needs a colorful background to work.",
+ "categories": [
+  "styles"
+ ],
+ "files": [
+  {
+   "path": "parts/glass.js",
+   "type": "registry:file",
+   "target": "~/src/kindofui/glass.js",
+   "content": "// Glassmorphism, from kindofui: https://kindofui.vercel.app/patterns/glass\n// SPDX-License-Identifier: MIT-0\n// Use it as <kui-glass></kui-glass>. To change the text or the look, edit \"html\" and \"css\" below, then reload the page.\n{\nconst html = `\n<div class=\"stage s-glass center\">\n    <span class=\"orb o1\"></span><span class=\"orb o2\"></span>\n    <div class=\"card\">\n      <div style=\"font-size:12px;opacity:.85\">Mumbai</div>\n      <div class=\"temp\">29°</div>\n      <div style=\"font-size:12px;opacity:.85\">Partly cloudy · H 31° L 26°</div>\n      <div class=\"hrs\"><span>Now<b>29°</b></span><span>3PM<b>30°</b></span><span>6PM<b>28°</b></span><span>9PM<b>27°</b></span></div>\n    </div>\n  </div>\n`;\n\nconst css = `\n:host { display: block; }\n:host([hidden]) { display: none; }\n:host { --body: \"Figtree\",system-ui,sans-serif; }\n/* fonts used (all on Google Fonts): Figtree */\n/* the tag styles of your page do not change this demo */\n.s-glass :where(b) { all: revert; }\n/* base styles the site gives every demo (scoped to this demo) */\n.s-glass, .s-glass *, .s-glass *::before, .s-glass *::after { box-sizing: border-box; }\n.s-glass { position: relative; height: 290px; border-bottom: 1px solid transparent; overflow: hidden auto; overflow-wrap: break-word; font: 15px/1.55 system-ui, sans-serif; color: #1f2430; color-scheme: light; }\n.s-glass button { font: inherit; cursor: pointer; }\n.center { display: grid; place-items: center; }\n.s-glass { background: radial-gradient(circle at 18% 28%,#ff6fae 0,transparent 32%),radial-gradient(circle at 82% 18%,#6f8bff 0,transparent 38%),radial-gradient(circle at 62% 88%,#ffcf5c 0,transparent 32%),#191d3a; }\n.s-glass .orb { position: absolute; border-radius: 50%; }\n.s-glass .o1 { width: 90px; height: 90px; background: #ff9a62; left: 22%; top: 20%; }\n.s-glass .o2 { width: 70px; height: 70px; background: #5ee0c8; right: 20%; bottom: 16%; }\n@media (max-width:360px) {\n  .s-glass .o2 { right: 3%; bottom: -24px; }\n}\n.s-glass .card { position: relative; width: min(78%,280px); padding: 18px; border-radius: 20px; background: rgba(255,255,255,.14); border: 1px solid rgba(255,255,255,.4); backdrop-filter: blur(16px); -webkit-backdrop-filter: blur(16px); color: #fff; box-shadow: 0 10px 30px rgba(0,0,0,.25); }\n.s-glass .temp { font: 300 46px/1 var(--body); }\n.s-glass .hrs { display: flex; justify-content: space-between; margin-top: 12px; font-size: 11px; opacity: .9; }\n.s-glass .hrs span { display: grid; text-align: center; gap: 2px; }\n@supports not ((backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px))) {\n  .s-glass .card { background: rgba(255,255,255,.3); }\n}\n`;\n\nclass KuiGlass extends (globalThis.HTMLElement || class {}) {\n  #life = null;\n  connectedCallback() {\n    if (this.#life) return;   // it was only moved\n    const root = this.shadowRoot || this.attachShadow({ mode: 'open' }), { signal } = this.#life = new AbortController();\n    root.innerHTML = '<style>' + css + '</style>' + html;\n  }\n  disconnectedCallback() {\n    queueMicrotask(() => { if (!this.isConnected && this.#life) { this.#life.abort(); this.#life = null; } });\n  }\n}\nif (globalThis.customElements && !customElements.get('kui-glass')) customElements.define('kui-glass', KuiGlass);\n}\n"
+  }
+ ],
+ "docs": "Import src/kindofui/glass.js, then use <kui-glass>. Help: https://kindofui.vercel.app/patterns/glass"
+}

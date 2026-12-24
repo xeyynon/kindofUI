@@ -1,0 +1,34 @@
+/* Date picker, from kindofui: https://kindofui.vercel.app/patterns/datepicker
+   SPDX-License-Identifier: MIT-0 */
+.kui-datepicker { --body: "Figtree",system-ui,sans-serif; overflow-wrap: break-word; font: 15px/1.55 system-ui, sans-serif; color-scheme: light; color: #20242e; font-size: 13px; position: relative; }
+/* fonts used (all on Google Fonts): Figtree */
+.kui-datepicker, .kui-datepicker *, .kui-datepicker *::before, .kui-datepicker *::after { box-sizing: border-box; }
+.kui-datepicker button { font: inherit; cursor: pointer; }
+.kui-datepicker [hidden] { display: none !important; }
+.kui-datepicker label { display: block; font-weight: 600; line-height: 1.38462em; margin-bottom: 4px; }
+.kui-datepicker .f { display: flex; gap: 6px; max-width: 260px; }
+.kui-datepicker input { min-width: 0; flex: 1; height: 38px; border: 1px solid #7c8292; border-radius: 6px; padding: 0 10px; background: #fff; color: #20242e; font: 15px var(--body); font-variant-numeric: tabular-nums; }
+.kui-datepicker .bad input { border-color: #b3261e; box-shadow: inset 0 0 0 1px #b3261e; }
+.kui-datepicker .op { width: 40px; height: 38px; flex: none; padding: 0; border: 1px solid #7c8292; border-radius: 6px; background: #fff; color: #20242e; display: grid; place-items: center; }
+.kui-datepicker .op svg { width: 20px; height: 20px; }
+.kui-datepicker .m { margin: 4px 0 0; font-size: 12px; line-height: 1.5em; color: #565d6d; min-height: 18px; }
+.kui-datepicker .bad+.m { color: #b3261e; font-weight: 600; }
+.kui-datepicker .dlg { position: absolute; width: 272px; height: 208px; padding: 4px 8px 6px; border: 1px solid #a9afbd; border-radius: 8px; background: #fff; box-shadow: 0 6px 18px rgba(24,30,48,.16); left: 0; top: 64px; z-index: 2; box-sizing: border-box; }
+.kui-datepicker .hd { display: flex; align-items: center; height: 32px; }
+.kui-datepicker .hd b { min-width: 118px; text-align: center; font-size: 13px; }
+.kui-datepicker .hd button { height: 28px; min-width: 30px; padding: 0; border: 0; border-radius: 5px; background: none; color: #20242e; font: 600 12px var(--body); display: grid; place-items: center; }
+.kui-datepicker .hd svg { width: 16px; height: 16px; }
+.kui-datepicker .hd .cl { margin-left: auto; padding: 0 8px; }
+.kui-datepicker table { width: 100%; height: 162px; border-collapse: collapse; table-layout: fixed; font-variant-numeric: tabular-nums; }
+.kui-datepicker th { height: 16px; padding: 0; font-size: 11px; font-weight: 600; color: #565d6d; }
+.kui-datepicker td { padding: 0; text-align: center; border-radius: 5px; cursor: pointer; line-height: 1; }
+.kui-datepicker td:empty { cursor: default; }
+.kui-datepicker td[aria-disabled] { color: #6b7180; text-decoration: line-through; cursor: default; }
+.kui-datepicker td[aria-current] { font-weight: 700; text-decoration: underline; text-underline-offset: 3px; }
+.kui-datepicker td[aria-selected="true"] { background: #3d3a8c; color: #fff; }
+.kui-datepicker td:focus { outline: 2px solid #20242e; outline-offset: -2px; }
+.kui-datepicker td[aria-selected="true"]:focus { outline-color: #fff; box-shadow: 0 0 0 2px #20242e; }
+@media (hover:hover) {
+  .kui-datepicker .hd button:hover, .kui-datepicker .op:hover { background: #eceef4; }
+  .kui-datepicker td:not(:empty,[aria-disabled],[aria-selected="true"]):hover { background: #e6e6f4; }
+}

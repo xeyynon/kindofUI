@@ -6,6 +6,7 @@
 <script>try{var kt=localStorage.getItem("kui-theme");if(kt==="light"||kt==="dark")document.documentElement.setAttribute("data-theme",kt)}catch(e){}</script>
 <script>window.va=window.va||function(){(window.vaq=window.vaq||[]).push(arguments)};</script>
 <script defer src="/_vercel/insights/script.js"></script>
+<script>addEventListener("load",function(){try{navigator.serviceWorker.register("/sw.js").catch(function(){})}catch(e){}})</script>
 <title>Backdrop (scrim): live demo, when to use it and code | kindofui</title>
 <meta name="description" content="A layer between the page and an open dialog. It makes the page darker or blurs it, so the eye goes to the dialog. A click on it usually closes the dialog.">
 <link rel="canonical" href="https://kindofui.vercel.app/patterns/scrim">
@@ -34,7 +35,7 @@ body{margin:0;background:var(--k-bg);color:var(--k-fg);font:400 16px/1.6 Figtree
 .k-page a{color:var(--k-fg);text-underline-offset:3px}
 .k-top nav a{font-size:14px;font-weight:500;text-decoration:none}
 .k-page a:hover{text-decoration:underline}
-.k-page a:focus-visible,.k-btn:focus-visible,.k-code pre:focus-visible{outline:2px solid var(--k-accent);outline-offset:2px}
+.k-page a:focus-visible,.k-btn:focus-visible,.k-code pre:focus-visible,.k-add pre:focus-visible{outline:2px solid var(--k-accent);outline-offset:2px}
 .k-sec{margin:0 0 4px;font-size:14px;color:var(--k-muted)}
 .k-page h1{margin:0 0 12px;font:700 39px/1.12 "Bricolage Grotesque",system-ui,sans-serif;letter-spacing:-.02em;overflow-wrap:anywhere}
 .k-page h2.k-h{margin:40px 0 12px;font:700 25px/1.15 "Bricolage Grotesque",system-ui,sans-serif;letter-spacing:-.01em}
@@ -43,43 +44,76 @@ body{margin:0;background:var(--k-bg);color:var(--k-fg);font:400 16px/1.6 Figtree
 .k-facts{margin:24px 0 0}
 .k-facts div{padding:12px 0;border-bottom:1px solid var(--k-line)}
 .k-facts dt{font-weight:600}
-.k-facts dd{margin:0;color:var(--k-muted)}
-.k-code{margin:0 0 20px}
+.k-facts dd{margin:0;color:var(--k-muted);overflow-wrap:anywhere}
+.k-facts ul{margin:0;padding:0 0 0 20px}
+.k-facts li{margin:2px 0}
+.k-sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.k-code,.k-add{margin:0 0 20px}
 .k-ch{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:8px}
 .k-ch h3{margin:0;font:600 16px/1.4 Figtree,system-ui,sans-serif}
-.k-code pre{margin:0;max-height:360px;overflow:auto;padding:14px;border:1px solid var(--k-line);border-radius:10px;background:var(--k-surface);color:var(--k-fg);font:13px/1.55 "JetBrains Mono",ui-monospace,monospace;tab-size:2}
+.k-code pre,.k-add pre{margin:0;max-height:360px;overflow:auto;padding:14px;border:1px solid var(--k-line);border-radius:10px;background:var(--k-surface);color:var(--k-fg);font:13px/1.55 "JetBrains Mono",ui-monospace,monospace;tab-size:2}
 .k-code pre.k-wrap{white-space:pre-wrap;overflow-wrap:anywhere}
+.k-more summary{display:list-item;padding:10px 0;font-weight:600;cursor:pointer}
+.k-more p{margin:0 0 12px;color:var(--k-muted)}
 .k-btn{min-height:36px;padding:0 12px;border:1px solid var(--k-line);border-radius:10px;background:var(--k-surface);color:var(--k-fg);font:500 14px/1.2 Figtree,system-ui,sans-serif;cursor:pointer}
 .k-btn:hover{border-color:var(--k-field)}
+.k-pick{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin:0 0 20px;padding:0;border:0;min-width:0}
+.k-pick[hidden],[data-k-fw][hidden]{display:none}
+.k-pick legend{float:left;margin-right:4px;padding:0;color:var(--k-muted)}
+.k-pick label{position:relative}
+.k-pick input{position:absolute;opacity:0;width:1px;height:1px}
+.k-pick span{display:inline-flex;align-items:center;min-height:36px;padding:0 14px;border:1px solid var(--k-line);border-radius:10px;background:var(--k-surface);font:500 14px/1.2 Figtree,system-ui,sans-serif;cursor:pointer}
+.k-pick input:checked+span{background:var(--k-fg);border-color:var(--k-fg);color:var(--k-bg)}
+.k-pick input:focus-visible+span{outline:2px solid var(--k-accent);outline-offset:2px}
+[data-k-fw]>p{margin:0 0 20px}
+[data-k-fw]>p code{font:14px/1.5 "JetBrains Mono",ui-monospace,monospace;overflow-wrap:anywhere}
+.k-shot{margin:6px 0 4px}
+.k-shot>a{display:block;width:fit-content;max-width:100%}
+.k-shot>a[hidden]{display:none}
+.k-shot img{display:block;max-width:100%;height:auto;border:1px solid var(--k-line);border-radius:8px;box-sizing:border-box}
+.k-shot figcaption{margin-top:10px}
+.k-shot figcaption p{margin:0 0 4px}
+.k-shot .k-small{font-size:14px}
+.k-shot b{font-weight:600;color:var(--k-fg)}
 .k-links{list-style:none;margin:0;padding:0}
 .k-links li{border-bottom:1px solid var(--k-line);padding:4px 0 10px}
 .k-links span{display:block;font-size:14px;color:var(--k-muted)}
 .k-wide .k-links{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,340px),1fr));gap:0 32px}
+.k-keys dl{margin:0}
+.k-keys dl>div{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2fr);gap:0 20px;padding:8px 0;border-bottom:1px solid var(--k-line)}
+.k-keys dd{margin:0;color:var(--k-muted)}
+.k-keys h3{margin:20px 0 4px;font:600 16px/1.4 Figtree,system-ui,sans-serif}
+.k-keys kbd{display:inline-block;padding:0 7px;border:1px solid var(--k-line);border-radius:6px;background:var(--k-surface);font:500 14px/1.6 Figtree,system-ui,sans-serif;white-space:nowrap}
+.k-keys p{margin:12px 0 0;font-size:14px;color:var(--k-muted)}
 .k-foot{margin-top:48px;font-size:14px;color:var(--k-muted)}
 @media (max-width:640px){.k-page h1{font-size:31px}.k-lead{font-size:16px}}
-@media (pointer:coarse){.k-btn{min-height:44px}}
+@media (max-width:430px){.k-keys dl>div{grid-template-columns:minmax(0,1fr)}}
+@media (pointer:coarse){.k-btn,.k-pick span{min-height:44px}}
+@media (forced-colors:active){.k-pick input:checked+span{forced-color-adjust:none;background:Highlight;color:HighlightText}}
 @media (prefers-reduced-motion:reduce){.k-demo *,.k-demo *::before,.k-demo *::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}}
 </style>
 <style>
 :root { --body: "Figtree",system-ui,sans-serif; }
 /* fonts used (all on Google Fonts): Figtree */
+/* the tag styles of your page do not change this demo */
+.s-scrim :where(button, p, b) { all: revert; }
 /* base styles the site gives every demo (scoped to this demo) */
 .s-scrim, .s-scrim *, .s-scrim *::before, .s-scrim *::after { box-sizing: border-box; }
-.s-scrim { position: relative; height: 290px; border-bottom: 1px solid transparent; overflow: hidden; font: 15px/1.55 system-ui, sans-serif; color: #1f2430; color-scheme: light; }
+.s-scrim { position: relative; height: 290px; border-bottom: 1px solid transparent; overflow: hidden auto; overflow-wrap: break-word; font: 15px/1.55 system-ui, sans-serif; color: #1f2430; color-scheme: light; }
 .s-scrim button { font: inherit; cursor: pointer; }
 [hidden] { display: none !important; }
-.s-scrim { background: #f2f3f7; color: #1f2430; padding: 12px 16px; font-size: 13px; }
+.s-scrim { overflow-wrap: anywhere; background: #f2f3f7; color: #1f2430; padding: 12px 16px; font-size: 13px; }
 .s-scrim .seg { display: flex; width: max-content; margin: 0 auto 10px; border: 1px solid #868e9c; border-radius: 8px; overflow: hidden; }
-.s-scrim .seg button { height: 30px; border: 0; border-left: 1px solid #c3c9d5; padding: 0 14px; background: #fff; color: #1f2430; font: 600 12px var(--body); cursor: pointer; }
+.s-scrim .seg button { min-height: 30px; border: 0; border-left: 1px solid #c3c9d5; padding: 0 14px; background: #fff; color: #1f2430; font: 600 12px var(--body); cursor: pointer; }
 .s-scrim .seg button:first-child { border-left: 0; }
 .s-scrim .seg button[aria-pressed="true"] { background: #1f2430; color: #fff; }
 .s-scrim .seg button:focus-visible { outline-offset: -4px; }
 .s-scrim .seg button[aria-pressed="true"]:focus-visible { outline-color: #fff; }
-.s-scrim .vw { position: relative; height: 222px; max-width: 300px; margin: 0 auto; border: 1px solid #c3c9d5; border-radius: 12px; background: #fff; overflow: hidden; }
+.s-scrim .vw { position: relative; min-height: 222px; max-width: 300px; margin: 0 auto; border: 1px solid #c3c9d5; border-radius: 12px; background: #fff; overflow: hidden; }
 .s-scrim .pg { padding: 12px 14px; display: grid; gap: 5px; justify-items: start; }
 .s-scrim .pg b { font-size: 15px; }
 .s-scrim .pg p { margin: 0; width: 100%; padding: 5px 9px; border-radius: 6px; background: #dbe6fb; }
-.s-scrim .pg .op,.s-scrim .sh button { border: 1px solid #868e9c; border-radius: 6px; background: #fff; color: #1f2430; font: 600 12px var(--body); height: 30px; padding: 0 12px; cursor: pointer; }
+.s-scrim .pg .op,.s-scrim .sh button { border: 1px solid #868e9c; border-radius: 6px; background: #fff; color: #1f2430; font: 600 12px var(--body); min-height: 30px; padding: 0 12px; cursor: pointer; }
 .s-scrim .bk { position: absolute; inset: 0; }
 .s-scrim [data-m="dim"] .bk { background: rgba(17,24,39,.55); }
 .s-scrim [data-m="blur"] .bk { background: rgba(255,255,255,.25); -webkit-backdrop-filter: blur(5px); backdrop-filter: blur(5px); }
@@ -88,10 +122,35 @@ body{margin:0;background:var(--k-bg);color:var(--k-fg);font:400 16px/1.6 Figtree
 .s-scrim .sh[hidden],.s-bub .bar[hidden] { display: none; }
 
 </style>
+<style>
+/* ---------- Break it: the bar under the open demo, in the look of the State menu (src/js/30-break-it.js) ---------- */
+.brk{display:flex;flex-wrap:wrap;gap:6px 16px;align-items:center;padding:10px 20px;border-bottom:1px solid var(--k-line,var(--line,#d5dae2));background:var(--k-surface,var(--surface,#fff));color:var(--k-muted,var(--muted,#596273));font:400 14px/1.5 system-ui,sans-serif;font-family:var(--body,Figtree,system-ui,sans-serif)}
+.brk .state-menu{flex:1 1 420px;padding:0;border:0;background:none}
+.brk-bar,.brk-set{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+.brk-set[hidden],.brk-set [hidden],.brk-in .state-menu,.brk-two:not(.brk-in) .brk-say{display:none}
+.brk button{min-height:36px;padding:0 12px;border:1px solid var(--k-field,var(--field-line,#6f7888));border-radius:8px;background:var(--k-surface,var(--surface,#fff));color:var(--k-fg,var(--fg,#151821));font:inherit;font-weight:500;cursor:pointer}
+.brk button[aria-pressed="true"]{border-color:var(--k-fg,var(--fg,#151821));background:var(--k-fg,var(--fg,#151821));color:var(--k-surface,var(--surface,#fff))}
+.brk .brk-reset{padding:0 4px;border-color:transparent;text-decoration:underline;text-underline-offset:3px}
+.brk .brk-reset[aria-disabled="true"]{color:var(--k-muted,var(--muted,#596273));text-decoration:none;cursor:default}
+.brk button:focus-visible{outline:2px solid var(--k-accent,var(--accent,#3557e0));outline-offset:2px}
+.brk-say{flex:1 1 300px;min-width:0;margin:0;font:inherit;overflow-wrap:anywhere}
+.brk-in .brk-bar{flex:1 1 100%}
+.brk-in .brk-say{min-height:42px;color:var(--k-fg,var(--fg,#151821))}
+.brk-away{display:none!important}
+.brk-box{position:relative;border-bottom:1px solid var(--k-line,var(--line,#d5dae2))}
+.brk-frame{position:absolute;top:0;left:0;display:block;width:100%;height:290px;margin:0 auto;border:0;visibility:hidden;background:#fff;color-scheme:light}
+.brk-frame.brk-on{position:static;visibility:visible}
+.brk-frame.brk-off{pointer-events:none}
+@media (pointer:coarse){.brk button{min-height:44px}}
+@media (forced-colors:active){.brk button[aria-pressed="true"]{forced-color-adjust:none;background:Highlight;color:HighlightText}}
+/* ---------- The focus ring of a demo that scrolls can be seen: inside the frame, or around a row in it (src/js/31-scroll-keys.js) ---------- */
+[data-roll]:focus-visible{outline:2px solid var(--ring,#3557e0);outline-offset:2px}
+.stage[data-roll]:focus-visible{outline-offset:-3px}
+</style>
 </head>
 <body>
 <div class="k-page">
-<header class="k-top"><a class="k-brand" href="/">kindofui</a><nav aria-label="Site"><a href="/patterns/">All patterns</a><a href="https://github.com/xeyynon/kindofUI">GitHub</a></nav></header>
+<header class="k-top"><a class="k-brand" href="/">kindofui</a><nav aria-label="Site"><a href="/patterns/">All patterns</a><a href="/guides/">Guides</a><a href="https://github.com/xeyynon/kindofUI">GitHub</a></nav></header>
 <main>
 <p class="k-sec">Components and UX patterns</p>
 <h1>Backdrop (scrim)</h1>
@@ -107,9 +166,25 @@ body{margin:0;background:var(--k-bg);color:var(--k-fg);font:400 16px/1.6 Figtree
 <div><dt>Also called</dt><dd>overlay.</dd></div>
 <div><dt>Good for</dt><dd>Dialogs and sheets that need an answer first.</dd></div>
 <div><dt>Watch out</dt><dd>Small menus and tooltips, and a backdrop so light that the page still looks active.</dd></div>
+<div><dt>Use something else when</dt><dd><ul><li>The panel is small, and people may ignore it: <a href="/patterns/tooltip">Tooltips &amp; popovers</a></li><li>The message needs no answer: <a href="/patterns/inlinestatus">Inline message vs toast</a></li></ul></dd></div>
+<div><dt>Make it work for everyone</dt><dd><ul><li>Turn off the page behind it for screen readers too. A dark layer stops only people who see it. ARIA APG, Dialog (Modal). The demo does this.</li><li>Give the dialog a Close or Cancel button. A click on the dark layer cannot be the only way out. WCAG 2.2, Keyboard (2.1.1). The demo does this.</li></ul></dd></div>
 <div><dt>Seen in</dt><dd>dialogs and sheets on iOS, Android and the web. Based on: the HTML dialog element and its ::backdrop.</dd></div>
+<div><dt>Use it in a real product</dt><dd><a href="https://demo.home-assistant.io/" target="_blank" rel="noopener noreferrer">Home Assistant<span class="k-sr"> (opens in a new tab)</span></a>. Press Blinds to open its window, then press the dark area around it. Checked on 2026-12-24.</dd></div>
+<div><dt>A picture from a real product</dt><dd><figure class="k-shot"><a href="/pictures/scrim-home-assistant.webp"><img src="/pictures/scrim-home-assistant.webp" width="800" height="663" loading="lazy" decoding="async" alt="Home Assistant: A white window for a garden shutter over a page that is darker and still visible."><span class="k-sr"> Open the picture at full size</span></a><p data-k-lost hidden>The picture of Home Assistant did not load. You may be offline.</p>
+<figcaption><p><b>Home Assistant.</b> The page behind stays visible but dark, so the window is clearly on top.</p><p class="k-small">We took this picture on 24 Dec 2026 and cropped it. <a href="https://demo.home-assistant.io/" target="_blank" rel="noopener noreferrer">Open Home Assistant<span class="k-sr"> (opens in a new tab)</span></a>. Licence of the code: <a href="https://github.com/home-assistant/frontend/blob/dev/LICENSE.md" target="_blank" rel="noopener noreferrer">Apache-2.0<span class="k-sr"> (opens in a new tab)</span></a>. Home Assistant has no connection with kindofui.</p></figcaption></figure></dd></div>
+<div><dt>Source</dt><dd>Platform guide, <a href="https://www.w3.org/WAI/ARIA/apg/patterns/dialog-modal/#:~:text=Inert%20content%20outside%20an%20active%20dialog%20is%20typically%20visually%20obscured%20or%20dimmed">W3C, ARIA Authoring Practices, Dialog (Modal) Pattern</a>: “Inert content outside an active dialog is typically visually obscured or dimmed”. It backs: “It makes the page darker or blurs it, so the eye goes to the dialog”. Quote found on 24 Dec 2026.</dd></div>
 <div><dt>Browser support</dt><dd>backdrop-filter (since Sep 2024) is fine in current major browsers but not older ones (Baseline Newly available).</dd></div>
 </dl>
+<section class="k-keys" aria-labelledby="k-keys">
+<h2 class="k-h" id="k-keys">Keys, tested</h2>
+<dl>
+<div><dt><kbd>Enter</kbd> or <kbd>Space</kbd> on the button</dt><dd>Opens the dialog. The focus goes into the dialog.</dd></div>
+<div><dt><kbd>Tab</kbd></dt><dd>Goes to the next control in the dialog. After the last one comes the first.</dd></div>
+<div><dt><kbd>Shift</kbd>+<kbd>Tab</kbd></dt><dd>Goes back one control. Before the first one comes the last.</dd></div>
+<div><dt><kbd>Escape</kbd></dt><dd>Closes the dialog. The focus goes back to the button that opened it.</dd></div>
+</dl>
+<p>Real key presses in Chromium 158 on Windows, 25 December 2026. Not tested: other browsers and screen readers. W3C guide: <a href="https://www.w3.org/WAI/ARIA/apg/patterns/dialog-modal/">Modal dialog</a>.</p>
+</section>
 <h2 class="k-h">Prompt for an AI assistant</h2>
 <div class="k-code"><div class="k-ch"><h3>Prompt</h3><button type="button" class="k-btn" data-k-copy aria-label="Copy Prompt">Copy</button></div><pre tabindex="0" role="region" aria-label="Prompt" class="k-wrap"><code>Build this UI pattern for my app: Backdrop (scrim).
 
@@ -117,7 +192,14 @@ What it is: A layer between the page and an open dialog. It makes the page darke
 Also called: overlay
 Good for: Dialogs and sheets that need an answer first.
 Watch out: Small menus and tooltips, and a backdrop so light that the page still looks active.
+Use something else when:
+- The panel is small, and people may ignore it: Tooltips &amp; popovers
+- The message needs no answer: Inline message vs toast
+Make it work for everyone:
+- Turn off the page behind it for screen readers too. A dark layer stops only people who see it. ARIA APG, Dialog (Modal). The demo does this.
+- Give the dialog a Close or Cancel button. A click on the dark layer cannot be the only way out. WCAG 2.2, Keyboard (2.1.1). The demo does this.
 Seen in: dialogs and sheets on iOS, Android and the web. Based on: the HTML dialog element and its ::backdrop
+Source: Platform guide, W3C, &quot;ARIA Authoring Practices, Dialog (Modal) Pattern&quot;: &quot;Inert content outside an active dialog is typically visually obscured or dimmed&quot;. It backs: &quot;It makes the page darker or blurs it, so the eye goes to the dialog&quot;. https://www.w3.org/WAI/ARIA/apg/patterns/dialog-modal/ (quote found on 24 Dec 2026)
 Browser support: backdrop-filter (since Sep 2024) is fine in current major browsers but not older ones (Baseline Newly available).
 
 Requirements:
@@ -129,42 +211,54 @@ Requirements:
 6. Use realistic content instead of lorem ipsum. Do not add features that I did not ask for.
 7. Target browsers: use web features that are Baseline Widely available. If you use newer ones (see Browser support), add a fallback.
 
-Use the kindofui reference code below for the look and behaviour. Adapt it to my project. Do not paste it as is.</code></pre></div>
+Use the kindofui reference code below for the look and behaviour. Adapt it to my project. Do not paste it as is.
+
+Must do with the keyboard:
+- Enter or Space on the button: Opens the dialog. The focus goes into the dialog.
+- Tab: Goes to the next control in the dialog. After the last one comes the first.
+- Shift+Tab: Goes back one control. Before the first one comes the last.
+- Escape: Closes the dialog. The focus goes back to the button that opened it.
+Real key presses in Chromium 158 on Windows, 25 December 2026. Not tested: other browsers and screen readers.</code></pre></div>
 <h2 class="k-h">Code</h2>
+<fieldset class="k-pick" id="k-pick" hidden><legend>Code for</legend><label><input type="radio" name="k-fw" value="HTML" checked><span>HTML</span></label><label><input type="radio" name="k-fw" value="React"><span>React</span></label><label><input type="radio" name="k-fw" value="Vue"><span>Vue</span></label></fieldset>
+<div data-k-fw="HTML">
 <div class="k-code"><div class="k-ch"><h3>HTML</h3><button type="button" class="k-btn" data-k-copy aria-label="Copy HTML">Copy</button></div><pre tabindex="0" role="region" aria-label="HTML"><code>&lt;div class=&quot;stage s-scrim&quot;&gt;
     &lt;div class=&quot;seg&quot; role=&quot;group&quot; aria-label=&quot;Backdrop&quot;&gt;&lt;button type=&quot;button&quot; data-m=&quot;none&quot; aria-pressed=&quot;false&quot;&gt;None&lt;/button&gt;&lt;button type=&quot;button&quot; data-m=&quot;dim&quot; aria-pressed=&quot;true&quot;&gt;Dim&lt;/button&gt;&lt;button type=&quot;button&quot; data-m=&quot;blur&quot; aria-pressed=&quot;false&quot;&gt;Blur&lt;/button&gt;&lt;/div&gt;
     &lt;div class=&quot;vw&quot; data-m=&quot;dim&quot;&gt;&lt;div class=&quot;pg&quot;&gt;&lt;b&gt;Trips&lt;/b&gt;&lt;p&gt;Goa, 3 nights&lt;/p&gt;&lt;p&gt;Munnar, 2 nights&lt;/p&gt;&lt;p&gt;Jaipur, 4 nights&lt;/p&gt;&lt;button type=&quot;button&quot; class=&quot;op&quot;&gt;Sort trips&lt;/button&gt;&lt;/div&gt;&lt;div class=&quot;bk&quot;&gt;&lt;/div&gt;&lt;div class=&quot;sh&quot; role=&quot;dialog&quot; aria-label=&quot;Sort trips&quot;&gt;&lt;b&gt;Sort trips&lt;/b&gt;&lt;button type=&quot;button&quot;&gt;Date&lt;/button&gt;&lt;button type=&quot;button&quot;&gt;Price&lt;/button&gt;&lt;/div&gt;&lt;/div&gt;
   &lt;/div&gt;</code></pre></div>
 <div class="k-code"><div class="k-ch"><h3>CSS</h3><button type="button" class="k-btn" data-k-copy aria-label="Copy CSS">Copy</button></div><pre tabindex="0" role="region" aria-label="CSS"><code>:root { --body: &quot;Figtree&quot;,system-ui,sans-serif; }
 /* fonts used (all on Google Fonts): Figtree */
+/* the tag styles of your page do not change this demo */
+.s-scrim :where(button, p, b) { all: revert; }
 /* base styles the site gives every demo (scoped to this demo) */
 .s-scrim, .s-scrim *, .s-scrim *::before, .s-scrim *::after { box-sizing: border-box; }
-.s-scrim { position: relative; height: 290px; border-bottom: 1px solid transparent; overflow: hidden; font: 15px/1.55 system-ui, sans-serif; color: #1f2430; color-scheme: light; }
+.s-scrim { position: relative; height: 290px; border-bottom: 1px solid transparent; overflow: hidden auto; overflow-wrap: break-word; font: 15px/1.55 system-ui, sans-serif; color: #1f2430; color-scheme: light; }
 .s-scrim button { font: inherit; cursor: pointer; }
 [hidden] { display: none !important; }
-.s-scrim { background: #f2f3f7; color: #1f2430; padding: 12px 16px; font-size: 13px; }
+.s-scrim { overflow-wrap: anywhere; background: #f2f3f7; color: #1f2430; padding: 12px 16px; font-size: 13px; }
 .s-scrim .seg { display: flex; width: max-content; margin: 0 auto 10px; border: 1px solid #868e9c; border-radius: 8px; overflow: hidden; }
-.s-scrim .seg button { height: 30px; border: 0; border-left: 1px solid #c3c9d5; padding: 0 14px; background: #fff; color: #1f2430; font: 600 12px var(--body); cursor: pointer; }
+.s-scrim .seg button { min-height: 30px; border: 0; border-left: 1px solid #c3c9d5; padding: 0 14px; background: #fff; color: #1f2430; font: 600 12px var(--body); cursor: pointer; }
 .s-scrim .seg button:first-child { border-left: 0; }
 .s-scrim .seg button[aria-pressed=&quot;true&quot;] { background: #1f2430; color: #fff; }
 .s-scrim .seg button:focus-visible { outline-offset: -4px; }
 .s-scrim .seg button[aria-pressed=&quot;true&quot;]:focus-visible { outline-color: #fff; }
-.s-scrim .vw { position: relative; height: 222px; max-width: 300px; margin: 0 auto; border: 1px solid #c3c9d5; border-radius: 12px; background: #fff; overflow: hidden; }
+.s-scrim .vw { position: relative; min-height: 222px; max-width: 300px; margin: 0 auto; border: 1px solid #c3c9d5; border-radius: 12px; background: #fff; overflow: hidden; }
 .s-scrim .pg { padding: 12px 14px; display: grid; gap: 5px; justify-items: start; }
 .s-scrim .pg b { font-size: 15px; }
 .s-scrim .pg p { margin: 0; width: 100%; padding: 5px 9px; border-radius: 6px; background: #dbe6fb; }
-.s-scrim .pg .op,.s-scrim .sh button { border: 1px solid #868e9c; border-radius: 6px; background: #fff; color: #1f2430; font: 600 12px var(--body); height: 30px; padding: 0 12px; cursor: pointer; }
+.s-scrim .pg .op,.s-scrim .sh button { border: 1px solid #868e9c; border-radius: 6px; background: #fff; color: #1f2430; font: 600 12px var(--body); min-height: 30px; padding: 0 12px; cursor: pointer; }
 .s-scrim .bk { position: absolute; inset: 0; }
 .s-scrim [data-m=&quot;dim&quot;] .bk { background: rgba(17,24,39,.55); }
 .s-scrim [data-m=&quot;blur&quot;] .bk { background: rgba(255,255,255,.25); -webkit-backdrop-filter: blur(5px); backdrop-filter: blur(5px); }
 .s-scrim .sh { position: absolute; left: 0; right: 0; bottom: 0; padding: 13px 14px; border-radius: 12px 12px 0 0; border-top: 1px solid #c3c9d5; background: #fff; display: flex; gap: 8px; align-items: center; }
 .s-scrim .sh b { margin-right: auto; }
 .s-scrim .sh[hidden],.s-bub .bar[hidden] { display: none; }</code></pre></div>
-<div class="k-code"><div class="k-ch"><h3>JavaScript</h3><button type="button" class="k-btn" data-k-copy aria-label="Copy JavaScript">Copy</button></div><pre tabindex="0" role="region" aria-label="JavaScript"><code>(() =&gt; {
-  const $ = (s, r = document) =&gt; r.querySelector(s), $$ = (s, r = document) =&gt; [...r.querySelectorAll(s)];
+<div class="k-code"><div class="k-ch"><h3>JavaScript</h3><button type="button" class="k-btn" data-k-copy aria-label="Copy JavaScript">Copy</button></div><pre tabindex="0" role="region" aria-label="JavaScript"><code>document.querySelectorAll('.s-scrim:not([data-started])').forEach(demo =&gt; {
+  demo.dataset.started = '';
+  const $ = (s, r = demo) =&gt; r.querySelector(s), $$ = (s, r = demo) =&gt; [...r.querySelectorAll(s)];
 
   // backdrop: the same sheet with no backdrop, a dark one or a blurred one; a click on it closes the sheet
-  (() =&gt; { const s = $('.s-scrim'); if (!s) return; const v = $('.vw', s), bk = $('.bk', s), sh = $('.sh', s), op = $('.op', s), pg = $('.pg', s);
+  (() =&gt; { const s = demo; const v = $('.vw', s), bk = $('.bk', s), sh = $('.sh', s), op = $('.op', s), pg = $('.pg', s);
     const open = (o, focus) =&gt; { bk.hidden = sh.hidden = !o; pg.inert = o; if (o &amp;&amp; focus) sh.setAttribute('aria-modal', 'true'); else sh.removeAttribute('aria-modal'); if (focus) (o ? $('button', sh) : op).focus(); };
     $$('.seg button', s).forEach(b =&gt; b.addEventListener('click', () =&gt; { v.dataset.m = b.dataset.m; $$('.seg button', s).forEach(x =&gt; x.setAttribute('aria-pressed', x === b)); open(true); }));
     bk.addEventListener('click', () =&gt; open(false, true)); op.addEventListener('click', () =&gt; open(true, true)); $$('button', sh).forEach(b =&gt; b.addEventListener('click', () =&gt; open(false, true)));
@@ -172,25 +266,128 @@ Use the kindofui reference code below for the look and behaviour. Adapt it to my
         if (e.key === 'Escape') { e.preventDefault(); e.stopPropagation(); open(false, true); }
         else if (e.key === 'Tab' &amp;&amp; document.activeElement === b[e.shiftKey ? 0 : z]) { e.preventDefault(); b[e.shiftKey ? z : 0].focus(); } }); open(true);
   })();
-})();</code></pre></div>
+});</code></pre></div>
+</div>
+<div data-k-fw="React" hidden>
+<div class="k-code"><div class="k-ch"><h3>Install</h3><button type="button" class="k-btn" data-k-copy aria-label="Copy Install">Copy</button></div><pre tabindex="0" role="region" aria-label="Install" class="k-wrap"><code>npx shadcn add https://kindofui.vercel.app/r/react-scrim.json</code></pre></div>
+<p>Run the command in the folder of your project. It adds two files to src/kindofui/react: scrim.tsx and scrim.css.</p>
+<div class="k-code"><div class="k-ch"><h3>Example</h3><button type="button" class="k-btn" data-k-copy aria-label="Copy Example">Copy</button></div><pre tabindex="0" role="region" aria-label="Example"><code>import { useState } from 'react';
+import { Sheet } from './kindofui/react/scrim';
+
+export default function App() {
+  const [open, setOpen] = useState(false);
+  const [order, setOrder] = useState('Date');
+  const sort = (by: string) =&gt; { setOrder(by); setOpen(false); };
+
+  return (
+    &lt;&gt;
+      &lt;p&gt;Trips by {order.toLowerCase()}: Goa, Munnar, Jaipur&lt;/p&gt;
+      &lt;button type=&quot;button&quot; aria-haspopup=&quot;dialog&quot; onClick={() =&gt; setOpen(true)}&gt;Sort trips&lt;/button&gt;
+
+      &lt;Sheet open={open} onClose={() =&gt; setOpen(false)} title=&quot;Sort trips&quot; backdrop=&quot;dim&quot;&gt;
+        &lt;button type=&quot;button&quot; onClick={() =&gt; sort('Date')}&gt;Date&lt;/button&gt;
+        &lt;button type=&quot;button&quot; onClick={() =&gt; sort('Price')}&gt;Price&lt;/button&gt;
+      &lt;/Sheet&gt;
+    &lt;/&gt;
+  );
+}</code></pre></div>
+<div class="k-code"><div class="k-ch"><h3>scrim.tsx</h3><button type="button" class="k-btn" data-k-copy aria-label="Copy scrim.tsx">Copy</button></div><pre tabindex="0" role="region" aria-label="scrim.tsx"><code>// Backdrop (scrim), from kindofui: https://kindofui.vercel.app/patterns/scrim
+// SPDX-License-Identifier: MIT-0
+'use client';
+import { useEffect, useId, useRef } from 'react';
+import type { ComponentProps, KeyboardEvent, ReactNode } from 'react';
+import './scrim.css';
+
+export type SheetProps = Omit&lt;ComponentProps&lt;'dialog'&gt;, 'title' | 'open' | 'onClose' | 'ref'&gt; &amp; {
+  open: boolean;
+  /** Runs on Escape and on a press on the backdrop. Your own buttons call it too. */
+  onClose: () =&gt; void;
+  title: ReactNode;
+  /** What covers the page behind the sheet. */
+  backdrop?: 'none' | 'dim' | 'blur';
+  /** The buttons. */
+  children: ReactNode;
+};
+
+/** A sheet at the bottom of the window. The browser keeps the focus inside and gives it back when the sheet closes. */
+export function Sheet({ open, onClose, title, backdrop = 'dim', children, className = '', ...rest }: SheetProps) {
+  const id = useId();
+  const box = useRef&lt;HTMLDialogElement&gt;(null);
+
+  useEffect(() =&gt; {
+    const dialog = box.current;
+    if (!open || !dialog) return;
+    dialog.showModal();
+    return () =&gt; dialog.close();
+  }, [open]);
+
+  // Without this, Tab after the last button goes to the browser's own buttons.
+  const keepFocus = (e: KeyboardEvent&lt;HTMLDialogElement&gt;) =&gt; {
+    if (e.key !== 'Tab') return;
+    const all = [...e.currentTarget.querySelectorAll&lt;HTMLElement&gt;('a[href], button, input, select, textarea, [tabindex]')]
+      .filter(x =&gt; x.tabIndex &gt;= 0 &amp;&amp; !x.matches(':disabled') &amp;&amp; x.getClientRects().length &gt; 0);
+    const end = e.shiftKey ? all[0] : all.at(-1);
+    if (document.activeElement !== end) return;
+    e.preventDefault();
+    (e.shiftKey ? all.at(-1) : all[0])?.focus();
+  };
+
+  return (
+    &lt;dialog aria-labelledby={id} {...rest} ref={box} data-m={backdrop} className={`kui-scrim ${className}`.trim()} onKeyDown={keepFocus}
+      onCancel={e =&gt; { e.preventDefault(); onClose(); }} onClose={e =&gt; { if (open &amp;&amp; !e.currentTarget.open) onClose(); }}&gt;
+      &lt;div className=&quot;bk&quot; onClick={onClose} /&gt;
+      &lt;div className=&quot;sh&quot;&gt;&lt;b id={id}&gt;{title}&lt;/b&gt;{children}&lt;/div&gt;
+    &lt;/dialog&gt;
+  );
+}</code></pre></div>
+<div class="k-code"><div class="k-ch"><h3>scrim.css</h3><button type="button" class="k-btn" data-k-copy aria-label="Copy scrim.css">Copy</button></div><pre tabindex="0" role="region" aria-label="scrim.css"><code>/* Backdrop (scrim), from kindofui: https://kindofui.vercel.app/patterns/scrim
+   SPDX-License-Identifier: MIT-0 */
+.kui-scrim { --body: &quot;Figtree&quot;,system-ui,sans-serif; font: 15px/1.55 system-ui, sans-serif; color-scheme: light; overflow-wrap: anywhere; color: #1f2430; font-size: 13px; position: fixed; width: 100%; height: 100%; max-width: none; max-height: none; margin: 0; padding: 0; border: 0; background: none; overflow: hidden; }
+/* fonts used (all on Google Fonts): Figtree */
+.kui-scrim, .kui-scrim *, .kui-scrim *::before, .kui-scrim *::after { box-sizing: border-box; }
+.kui-scrim button { font: inherit; cursor: pointer; }
+.kui-scrim [hidden] { display: none !important; }
+.kui-scrim .sh button { border: 1px solid #868e9c; border-radius: 6px; background: #fff; color: #1f2430; font: 600 12px var(--body); min-height: 30px; padding: 0 12px; cursor: pointer; }
+.kui-scrim .bk { position: absolute; inset: 0; }
+.kui-scrim[data-m=&quot;dim&quot;] .bk { background: rgba(17,24,39,.55); }
+.kui-scrim[data-m=&quot;blur&quot;] .bk { background: rgba(255,255,255,.25); -webkit-backdrop-filter: blur(5px); backdrop-filter: blur(5px); }
+.kui-scrim .sh { position: absolute; left: 0; right: 0; bottom: 0; padding: 13px 14px; border-radius: 12px 12px 0 0; border-top: 1px solid #c3c9d5; background: #fff; display: flex; gap: 8px; align-items: center; max-width: 480px; margin: 0 auto; }
+.kui-scrim .sh b { margin-right: auto; }
+.kui-scrim .sh[hidden] { display: none; }
+.kui-scrim::backdrop { background: none; }</code></pre></div>
+<p>This is a React 19 component with TypeScript types. It uses only React and plain CSS. The files are yours, so you can change them.</p>
+</div>
+<div data-k-fw="Vue" hidden>
+<div class="k-code"><div class="k-ch"><h3>Install</h3><button type="button" class="k-btn" data-k-copy aria-label="Copy Install">Copy</button></div><pre tabindex="0" role="region" aria-label="Install" class="k-wrap"><code>npx shadcn add https://kindofui.vercel.app/r/scrim.json</code></pre></div>
+<p>Run the command in the folder of your project. It adds one file: <code>src/kindofui/scrim.js</code>. <a href="/parts/scrim.js" download>Or download the file.</a></p>
+<div class="k-code"><div class="k-ch"><h3>Use in Vue</h3><button type="button" class="k-btn" data-k-copy aria-label="Copy Use in Vue">Copy</button></div><pre tabindex="0" role="region" aria-label="Use in Vue" class="k-wrap"><code>&lt;script setup&gt;
+import './kindofui/scrim.js';
+&lt;/script&gt;
+
+&lt;template&gt;
+  &lt;component is=&quot;kui-scrim&quot; /&gt;
+&lt;/template&gt;</code></pre></div>
+<p>This is a custom element: one file that makes a new HTML tag. The text and data are fixed until you edit the file. The CSS of your page does not style the parts inside it. A value that a person enters does not go out with your form.</p>
+</div>
 <h2 class="k-h">More in Components and UX patterns</h2>
 <ul class="k-links">
 <li><a href="/patterns/bubblemenu">Selection toolbar</a><span>A small toolbar appears next to the text that a person selects. The tools are close to the work and leave when the selection ends.</span></li>
 <li><a href="/patterns/caret">Text cursor (caret)</a><span>The thin line that blinks in a text field. It shows where the next letter goes. It is different from the mouse pointer.</span></li>
-<li><a href="/patterns/micro">Microinteractions</a><span>Small animations that confirm an action happened: a heart that pops, a switch that slides, a button that says &quot;Copied&quot;.</span></li>
-<li><a href="/patterns/skeleton">Skeleton loading</a><span>Grey shimmering shapes show where content will be while it loads, so people see the layout early and the page doesn't jump.</span></li>
-<li><a href="/patterns/lastknown">Last known value (stale-while-revalidate)</a><span>While fresh data loads, keep the data from last time on screen. Add a small &quot;Updating&quot; note and the time of the last update.</span></li>
+<li><a href="/patterns/listbuilder">List builder</a><span>Two lists next to each other. The left one holds what people can choose, and the right one holds what they chose.</span></li>
+<li><a href="/patterns/bottomsheet">Bottom sheet</a><span>A panel slides up from the bottom edge and covers part of the screen. People still see where they were. Here it starts at half height.</span></li>
+<li><a href="/patterns/actionsheet">Action sheet</a><span>A short list of choices comes up from the bottom, right after people start an action. Here they left an email that is not finished.</span></li>
 </ul>
 </main>
 <footer class="k-foot"><a href="/#scrim">See this pattern in the full library</a></footer>
 <div id="k-say" role="status" style="position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)"></div>
 </div>
 <script>
-(() => {
-  const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
+document.querySelectorAll('.s-scrim:not([data-started])').forEach(demo => {
+  demo.dataset.started = '';
+  const $ = (s, r = demo) => r.querySelector(s), $$ = (s, r = demo) => [...r.querySelectorAll(s)];
 
   // backdrop: the same sheet with no backdrop, a dark one or a blurred one; a click on it closes the sheet
-  (() => { const s = $('.s-scrim'); if (!s) return; const v = $('.vw', s), bk = $('.bk', s), sh = $('.sh', s), op = $('.op', s), pg = $('.pg', s);
+  (() => { const s = demo; const v = $('.vw', s), bk = $('.bk', s), sh = $('.sh', s), op = $('.op', s), pg = $('.pg', s);
     const open = (o, focus) => { bk.hidden = sh.hidden = !o; pg.inert = o; if (o && focus) sh.setAttribute('aria-modal', 'true'); else sh.removeAttribute('aria-modal'); if (focus) (o ? $('button', sh) : op).focus(); };
     $$('.seg button', s).forEach(b => b.addEventListener('click', () => { v.dataset.m = b.dataset.m; $$('.seg button', s).forEach(x => x.setAttribute('aria-pressed', x === b)); open(true); }));
     bk.addEventListener('click', () => open(false, true)); op.addEventListener('click', () => open(true, true)); $$('button', sh).forEach(b => b.addEventListener('click', () => open(false, true)));
@@ -198,18 +395,70 @@ Use the kindofui reference code below for the look and behaviour. Adapt it to my
         if (e.key === 'Escape') { e.preventDefault(); e.stopPropagation(); open(false, true); }
         else if (e.key === 'Tab' && document.activeElement === b[e.shiftKey ? 0 : z]) { e.preventDefault(); b[e.shiftKey ? z : 0].focus(); } }); open(true);
   })();
+});
+</script>
+<script>
+(() => {
+/* ---------- Break it, the button: only the open card and the pattern page have it. The first press loads the tool (src/break/break-it.js) ---------- */
+/* stands under the demo, in one bar with the State menu. code() gives the html, css and js that visitors copy. Returns a switch: true puts the bar in, false takes it out */
+function breakBar(stage, id, code) {
+  if (/^(kinetic|genz)$/.test(id)) return () => {};   /* a moving band of words and a collage: nothing to press, and their words run over the edges on purpose */
+  const root = document.createElement('div'); root.className = 'brk'; root.innerHTML = '<div class="brk-bar"><button type="button" class="brk-open" aria-expanded="false">Break it</button></div><p class="brk-say" role="status">Put this demo under stress. The result is measured here, in your browser.</p>';
+  const open = root.querySelector('button'), line = root.querySelector('p'); let tool = null, menu = null;
+  const load = () => window.kuiBreakIt ? 0 : new Promise((ok, no) => { const s = document.createElement('script'); s.src = '/patterns/break-it.js'; s.onload = ok; s.onerror = () => { s.remove(); no(); }; document.head.append(s); });
+  open.addEventListener('click', async () => { if (!tool) { try { await load(); } catch (_) { root.classList.remove('brk-two'); line.textContent = 'This tool did not load. Check the network, then press the button again.'; return; } root.classList.toggle('brk-two', !!menu); tool = tool || window.kuiBreakIt(stage, id, code, root); } tool(open.ariaExpanded !== 'true'); });
+  return on => { if (!on) { if (tool) tool(false); if (menu) stage.after(menu); root.remove(); return; }
+    menu = stage.parentNode.querySelector('.state-menu'); stage.after(root); if (!menu) return; root.prepend(menu); root.classList.add('brk-two');
+    /* "Long text" is in this bar, where it works together with the other stresses. The State menu keeps it in the code and in the prompt */
+    const o = [...menu.querySelectorAll('option')].find(x => x.textContent === 'Long text'); if (o) o.remove(); };
+}
+const st = document.querySelector('.k-demo .stage'), c = n => { const p = document.querySelector('[data-k-fw="HTML"] pre[aria-label="' + n + '"]'); return p ? p.textContent : ''; };
+breakBar(st, 'scrim', () => ({ html: c('HTML'), css: c('CSS'), js: c('JavaScript') }))(true);
+/* ---------- A demo that scrolls and holds nothing to focus: its frame takes the focus, so the arrow keys scroll it in every browser ---------- */
+/* Also on the pattern pages. Only while it scrolls. Copied code does not have it. A card is measured when it comes near the screen, not when the page loads */
+function rollKeys(stages) {
+  const FOC = 'a[href],button,input,select,textarea,summary,[tabindex],[contenteditable=true]', mine = new WeakMap();
+  const rolls = e => { const h = e.scrollHeight > e.clientHeight + 1, w = e.scrollWidth > e.clientWidth + 1; if ((!h && !w) || !e.clientWidth) return false; const c = e.ownerDocument.defaultView.getComputedStyle(e); return (h && /auto|scroll/.test(c.overflowY)) || (w && /auto|scroll/.test(c.overflowX)); };
+  const holds = e => [...e.querySelectorAll(FOC)].some(x => !mine.has(x) && x.tabIndex >= 0 && !x.disabled && x.checkVisibility({ visibilityProperty: true }));
+  function check(st) {
+    /* the keys of a list box or a menu come from its own control */
+    const all = [st, ...st.querySelectorAll('*')], on = all.filter(e => rolls(e) && (mine.has(e) || !e.matches('[tabindex="0"],input,select,textarea,[role=listbox],[role=menu]')) && !e.closest('[aria-hidden=true],[inert]') && !holds(e));
+    for (const e of all) {
+      if (on.includes(e)) { const add = mine.get(e) || {}; mine.set(e, add);
+        if (!e.hasAttribute('role') && /^(DIV|SPAN|PRE|FIGURE)$/.test(e.tagName)) add.role = 'group';
+        if (!e.hasAttribute('aria-label') && !e.hasAttribute('aria-labelledby')) add['aria-label'] = e === st ? 'Demo, scrolls' : 'Part of the demo, scrolls';
+        Object.assign(add, { tabindex: '0', 'data-roll': '' }); for (const k in add) if (e.getAttribute(k) !== add[k]) e.setAttribute(k, add[k]);
+      } else if (mine.has(e) && e !== e.ownerDocument.activeElement) { for (const k in mine.get(e)) e.removeAttribute(k); mine.delete(e); }
+    }
+  }
+  const wait = new Set(), soon = st => { if (!st || wait.has(st)) return; wait.add(st); setTimeout(() => { wait.delete(st); check(st); }, 300); };
+  const size = new ResizeObserver(es => es.forEach(x => soon(x.target)));
+  const words = new MutationObserver(ms => ms.forEach(m => soon((m.target.closest ? m.target : m.target.parentElement).closest('.stage'))));
+  const near = new IntersectionObserver(es => es.forEach(x => { if (!x.isIntersecting) return; near.unobserve(x.target); check(x.target); size.observe(x.target); words.observe(x.target, { childList: true, subtree: true, attributes: true, attributeFilter: ['hidden', 'data-state'] }); }), { rootMargin: '200px 0px' });
+  stages.forEach(st => near.observe(st));
+  return check;
+}
+window.kuiRolls = rollKeys([st]);
 })();
 </script>
 <script>
 (() => {
   const say = document.getElementById('k-say');
   document.querySelectorAll('[data-k-copy]').forEach(b => b.addEventListener('click', async () => {
-    const pre = b.closest('.k-code').querySelector('pre'); let ok = true;
+    const pre = b.closest('.k-code,.k-add').querySelector('pre'); let ok = true;
     try { await navigator.clipboard.writeText(pre.textContent); } catch (_) { ok = false; const r = document.createRange(); r.selectNodeContents(pre); const s = getSelection(); s.removeAllRanges(); s.addRange(r); }
     b.textContent = ok ? 'Copied' : 'Press Ctrl+C'; say.textContent = ok ? 'Copied' : 'The text is selected. Press Ctrl+C to copy it.';
     setTimeout(() => { b.textContent = 'Copy'; say.textContent = ''; }, 2000);
   }));
 })();
+(() => {
+  const pick = document.getElementById('k-pick'), show = v => document.querySelectorAll('[data-k-fw]').forEach(e => { e.hidden = e.dataset.kFw !== v; });
+  pick.hidden = false; let v = null; try { v = localStorage.getItem('kui-code'); } catch (_) {}
+  const old = [...pick.querySelectorAll('input')].find(i => i.value === v); if (old) old.checked = true;
+  show(pick.querySelector('input:checked').value);
+  pick.addEventListener('change', e => { show(e.target.value); try { localStorage.setItem('kui-code', e.target.value); } catch (_) {} });
+})();
+document.querySelectorAll('.k-shot img').forEach(i => { const lost = () => { i.parentNode.hidden = true; i.parentNode.nextElementSibling.hidden = false; }; if (i.complete && !i.naturalWidth) lost(); else i.addEventListener('error', lost); });
 </script>
 </body>
 </html>

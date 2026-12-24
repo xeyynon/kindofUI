@@ -1,0 +1,382 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script>try{var kt=localStorage.getItem("kui-theme");if(kt==="light"||kt==="dark")document.documentElement.setAttribute("data-theme",kt)}catch(e){}</script>
+<script>window.va=window.va||function(){(window.vaq=window.vaq||[]).push(arguments)};</script>
+<script defer src="/_vercel/insights/script.js"></script>
+<script>addEventListener("load",function(){try{navigator.serviceWorker.register("/sw.js").catch(function(){})}catch(e){}})</script>
+<title>Tabs or filters? When to use each, with live demos | kindofui</title>
+<meta name="description" content="Use tabs for a few fixed groups that people open one at a time, and filters when they mix several conditions.">
+<link rel="canonical" href="https://kindofui.vercel.app/guides/tabs-or-filters">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="kindofui">
+<meta property="og:title" content="Tabs or filters? When to use each, with live demos | kindofui">
+<meta property="og:description" content="Use tabs for a few fixed groups that people open one at a time, and filters when they mix several conditions.">
+<meta property="og:url" content="https://kindofui.vercel.app/guides/tabs-or-filters">
+<meta property="og:image" content="https://kindofui.vercel.app/docs/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" type="image/png" href="/patterns/icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&amp;family=Figtree:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@400;600&amp;display=swap">
+<style>
+:root{--k-bg:#eceff3;--k-surface:#fff;--k-fg:#151821;--k-muted:#596273;--k-line:#d5dae2;--k-field:#6f7888;--k-accent:#3557e0}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--k-bg:#0e1015;--k-surface:#171a21;--k-fg:#e7e9ee;--k-muted:#9aa3b2;--k-line:#2a2f3a;--k-field:#68717f;--k-accent:#8aa2ff;color-scheme:dark}}
+:root[data-theme="dark"]{--k-bg:#0e1015;--k-surface:#171a21;--k-fg:#e7e9ee;--k-muted:#9aa3b2;--k-line:#2a2f3a;--k-field:#68717f;--k-accent:#8aa2ff;color-scheme:dark}
+body{margin:0;background:var(--k-bg);color:var(--k-fg);font:400 16px/1.6 Figtree,system-ui,sans-serif}
+.k-page{max-width:760px;margin:0 auto;padding:0 max(16px,env(safe-area-inset-right,0px)) 64px max(16px,env(safe-area-inset-left,0px))}
+.k-page.k-wide{max-width:1240px}
+.k-top{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:4px 20px;min-height:68px;border-bottom:1px solid var(--k-line);margin-bottom:32px}
+.k-brand{font:700 25px/1.2 "Bricolage Grotesque",system-ui,sans-serif;color:var(--k-fg);text-decoration:none}
+.k-top nav{display:flex;gap:20px}
+.k-top a,.k-links a{display:inline-flex;align-items:center;min-height:44px}
+.k-page a{color:var(--k-fg);text-underline-offset:3px}
+.k-top nav a{font-size:14px;font-weight:500;text-decoration:none}
+.k-page a:hover{text-decoration:underline}
+.k-page a:focus-visible,.k-btn:focus-visible,.k-code pre:focus-visible,.k-add pre:focus-visible{outline:2px solid var(--k-accent);outline-offset:2px}
+.k-sec{margin:0 0 4px;font-size:14px;color:var(--k-muted)}
+.k-page h1{margin:0 0 12px;font:700 39px/1.12 "Bricolage Grotesque",system-ui,sans-serif;letter-spacing:-.02em;overflow-wrap:anywhere}
+.k-page h2.k-h{margin:40px 0 12px;font:700 25px/1.15 "Bricolage Grotesque",system-ui,sans-serif;letter-spacing:-.01em}
+.k-lead{margin:0 0 24px;font-size:20px;line-height:1.5}
+.k-demo{border:1px solid var(--k-line);border-radius:14px;overflow:hidden;background:var(--k-surface)}
+.k-facts{margin:24px 0 0}
+.k-facts div{padding:12px 0;border-bottom:1px solid var(--k-line)}
+.k-facts dt{font-weight:600}
+.k-facts dd{margin:0;color:var(--k-muted);overflow-wrap:anywhere}
+.k-facts ul{margin:0;padding:0 0 0 20px}
+.k-facts li{margin:2px 0}
+.k-sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.k-code,.k-add{margin:0 0 20px}
+.k-ch{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:8px}
+.k-ch h3{margin:0;font:600 16px/1.4 Figtree,system-ui,sans-serif}
+.k-code pre,.k-add pre{margin:0;max-height:360px;overflow:auto;padding:14px;border:1px solid var(--k-line);border-radius:10px;background:var(--k-surface);color:var(--k-fg);font:13px/1.55 "JetBrains Mono",ui-monospace,monospace;tab-size:2}
+.k-code pre.k-wrap{white-space:pre-wrap;overflow-wrap:anywhere}
+.k-more summary{display:list-item;padding:10px 0;font-weight:600;cursor:pointer}
+.k-more p{margin:0 0 12px;color:var(--k-muted)}
+.k-btn{min-height:36px;padding:0 12px;border:1px solid var(--k-line);border-radius:10px;background:var(--k-surface);color:var(--k-fg);font:500 14px/1.2 Figtree,system-ui,sans-serif;cursor:pointer}
+.k-btn:hover{border-color:var(--k-field)}
+.k-pick{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin:0 0 20px;padding:0;border:0;min-width:0}
+.k-pick[hidden],[data-k-fw][hidden]{display:none}
+.k-pick legend{float:left;margin-right:4px;padding:0;color:var(--k-muted)}
+.k-pick label{position:relative}
+.k-pick input{position:absolute;opacity:0;width:1px;height:1px}
+.k-pick span{display:inline-flex;align-items:center;min-height:36px;padding:0 14px;border:1px solid var(--k-line);border-radius:10px;background:var(--k-surface);font:500 14px/1.2 Figtree,system-ui,sans-serif;cursor:pointer}
+.k-pick input:checked+span{background:var(--k-fg);border-color:var(--k-fg);color:var(--k-bg)}
+.k-pick input:focus-visible+span{outline:2px solid var(--k-accent);outline-offset:2px}
+[data-k-fw]>p{margin:0 0 20px}
+[data-k-fw]>p code{font:14px/1.5 "JetBrains Mono",ui-monospace,monospace;overflow-wrap:anywhere}
+.k-shot{margin:6px 0 4px}
+.k-shot>a{display:block;width:fit-content;max-width:100%}
+.k-shot>a[hidden]{display:none}
+.k-shot img{display:block;max-width:100%;height:auto;border:1px solid var(--k-line);border-radius:8px;box-sizing:border-box}
+.k-shot figcaption{margin-top:10px}
+.k-shot figcaption p{margin:0 0 4px}
+.k-shot .k-small{font-size:14px}
+.k-shot b{font-weight:600;color:var(--k-fg)}
+.k-links{list-style:none;margin:0;padding:0}
+.k-links li{border-bottom:1px solid var(--k-line);padding:4px 0 10px}
+.k-links span{display:block;font-size:14px;color:var(--k-muted)}
+.k-wide .k-links{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,340px),1fr));gap:0 32px}
+.k-keys dl{margin:0}
+.k-keys dl>div{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2fr);gap:0 20px;padding:8px 0;border-bottom:1px solid var(--k-line)}
+.k-keys dd{margin:0;color:var(--k-muted)}
+.k-keys h3{margin:20px 0 4px;font:600 16px/1.4 Figtree,system-ui,sans-serif}
+.k-keys kbd{display:inline-block;padding:0 7px;border:1px solid var(--k-line);border-radius:6px;background:var(--k-surface);font:500 14px/1.6 Figtree,system-ui,sans-serif;white-space:nowrap}
+.k-keys p{margin:12px 0 0;font-size:14px;color:var(--k-muted)}
+.k-foot{margin-top:48px;font-size:14px;color:var(--k-muted)}
+@media (max-width:640px){.k-page h1{font-size:31px}.k-lead{font-size:16px}}
+@media (max-width:430px){.k-keys dl>div{grid-template-columns:minmax(0,1fr)}}
+@media (pointer:coarse){.k-btn,.k-pick span{min-height:44px}}
+@media (forced-colors:active){.k-pick input:checked+span{forced-color-adjust:none;background:Highlight;color:HighlightText}}
+@media (prefers-reduced-motion:reduce){.k-demo *,.k-demo *::before,.k-demo *::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}}
+</style>
+<style>
+.k-two{display:grid;grid-template-columns:minmax(0,1fr);gap:0 32px}
+.k-two:first-of-type h2.k-h{margin-top:24px}
+.k-to{margin:0}
+.k-to a{display:inline-flex;align-items:center;min-height:44px;font-size:14px}
+.k-page ul.k-when{margin:0;padding:0 0 0 20px}
+.k-when li{margin:4px 0}
+.k-only,.k-cost{margin:0;font-size:14px;color:var(--k-muted)}
+.k-cost{margin-top:12px;font-size:inherit;color:inherit}
+.k-vs{width:100%;border-collapse:collapse;table-layout:fixed;text-align:left}
+.k-vs th,.k-vs td{padding:12px 16px 12px 0;border-bottom:1px solid var(--k-line);vertical-align:top;font-weight:400;overflow-wrap:break-word}
+.k-vs thead th,.k-vs tbody th{font-weight:600}
+.k-vs th:first-child{width:28%}
+.k-src p{margin:0 0 12px;color:var(--k-muted);overflow-wrap:anywhere}
+@media (min-width:900px){.k-two{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:640px){.k-vs{font-size:14px}.k-vs th,.k-vs td{padding-right:10px;hyphens:auto}.k-vs th:first-child{width:27%}}
+</style>
+</head>
+<body>
+<div class="k-page k-wide">
+<header class="k-top"><a class="k-brand" href="/">kindofui</a><nav aria-label="Site"><a href="/patterns/">All patterns</a><a href="/guides/">Guides</a><a href="https://github.com/xeyynon/kindofUI">GitHub</a></nav></header>
+<main>
+<p class="k-sec"><a href="/guides/">Guides</a>, menus and search</p>
+<h1>Tabs or filters?</h1>
+<p class="k-lead">Use tabs for a few fixed groups that people open one at a time, and filters when they mix several conditions.</p>
+<div class="k-two">
+<section aria-labelledby="k-a">
+<h2 class="k-h" id="k-a">Tabs</h2>
+<div class="k-demo" role="group" aria-label="Live demo: Tabs &amp; segmented control"><kui-tabs></kui-tabs></div>
+<p class="k-to"><a href="/patterns/tabs">Code and full advice: Tabs &amp; segmented control</a></p>
+</section>
+<section aria-labelledby="k-b">
+<h2 class="k-h" id="k-b">Filters</h2>
+<div class="k-demo" role="group" aria-label="Live demo: Faceted search &amp; filters"><kui-facets></kui-facets></div>
+<p class="k-to"><a href="/patterns/facets">Code and full advice: Faceted search &amp; filters</a></p>
+</section>
+</div>
+<noscript><p>The two demos need JavaScript.</p></noscript>
+<h2 class="k-h" id="k-diff">The differences that decide</h2>
+<table class="k-vs" aria-labelledby="k-diff">
+<thead><tr><th scope="col">Question</th><th scope="col">Tabs</th><th scope="col">Filters</th></tr></thead>
+<tbody>
+<tr><th scope="row">How many at one time</th><td>One tab</td><td>Several filters together</td></tr>
+<tr><th scope="row">Who makes the groups</th><td>You, in advance</td><td>Each person, for the task of today</td></tr>
+<tr><th scope="row">What can change</th><td>Everything under the tab</td><td>Only which items are in the list</td></tr>
+<tr><th scope="row">Risk of an empty list</th><td>Small, because you know the groups</td><td>Real: three filters can leave nothing</td></tr>
+</tbody>
+</table>
+<div class="k-two">
+<section aria-labelledby="k-u0">
+<h2 class="k-h" id="k-u0">Use tabs when</h2>
+<ul class="k-when">
+<li>There are two to six groups, such as Open, Paid and Late.</li>
+<li>Most people want one group and stay there.</li>
+<li>Each group needs other columns or other buttons.</li>
+</ul>
+<p class="k-cost"><b>The cost of filters here:</b> People must set the same filter each time, and they do not see which groups there are.</p>
+</section>
+<section aria-labelledby="k-u1">
+<h2 class="k-h" id="k-u1">Use filters when</h2>
+<ul class="k-when">
+<li>People ask for two things, such as &quot;Aero&quot; and &quot;under 3,000&quot;.</li>
+<li>The groups are different for each person.</li>
+<li>One item belongs to many groups.</li>
+</ul>
+<p class="k-cost"><b>The cost of tabs here:</b> People cannot see two tabs at once, and you need one more tab for each mix.</p>
+</section>
+</div>
+<h2 class="k-h">When neither fits</h2>
+<ul class="k-when">
+<li>One row of short filters is enough: <a href="/patterns/tagchip">Tag and chip</a></li>
+<li>People know the name of the item: <a href="/patterns/searchfirst">Search-first navigation</a></li>
+</ul>
+<section class="k-src" aria-labelledby="k-src">
+<h2 class="k-h" id="k-src">Sources</h2>
+<p>The advice on this page is our opinion. Each of these sources names the line that it backs:</p>
+<p>Expert advice, <a href="https://www.nngroup.com/articles/filters-vs-facets/#:~:text=faceted%20navigation%20provides%20multiple%20filters%2C%20one%20for%20each%20different%20aspect%20of%20the%20content">Nielsen Norman Group, Filters vs. Facets: Definitions</a>: “faceted navigation provides multiple filters, one for each different aspect of the content”. It backs: “Checkboxes narrow a list by several attributes at once”. Quote found on 24 Dec 2026.</p>
+<p>Platform guide, <a href="https://v2.design.alberta.ca/examples/show-different-views-of-data-in-a-table/">Government of Alberta, Show different views of data in a table</a>: “Use tabs to organize table data into different views based on status or category”. It backs: “tabs for a few fixed groups that people open one at a time”. Quote found on 25 Dec 2026.</p>
+<p>Platform guide, <a href="https://design-system.service.gov.uk/components/tabs/">GOV.UK Design System, Tabs</a>: “having to memorise the information and switch backwards and forwards can be frustrating and difficult”. It backs: “People cannot see two tabs at once”. Quote found on 25 Dec 2026.</p>
+<p>Where this question comes up: <a href="https://ux.stackexchange.com/questions/96061/filter-vs-page-tabs">UX Stack Exchange, Filter vs Page Tabs?</a>.</p>
+</section>
+<h2 class="k-h">More comparisons</h2>
+<ul class="k-links">
+<li><a href="/guides/search-or-filters">Search or filters?</a><span>Use search when people know the name of the thing, and filters when they only know some facts about it.</span></li>
+<li><a href="/guides/tabs-or-bottom-tab-bar">Tabs or bottom tab bar?</a><span>Use tabs to change the view inside one page, and a bottom tab bar to move between the main sections of a phone app.</span></li>
+<li><a href="/guides/tabs-or-a-navigation-bar">Tabs or a navigation bar?</a><span>Use tabs when the page stays and only one part changes, and a navigation bar when each word opens another page.</span></li>
+</ul>
+</main>
+<footer class="k-foot"><a href="/guides/">All guides</a></footer>
+</div>
+<script>
+// Tabs & segmented control, from kindofui: https://kindofui.vercel.app/patterns/tabs
+// SPDX-License-Identifier: MIT-0
+// Use it as <kui-tabs></kui-tabs>. To change the text or the look, edit "html" and "css" below, then reload the page.
+{
+const html = `
+<div class="stage s-tabs">
+    <span class="lbl">Underline tabs</span>
+    <div data-tabs="">
+      <div class="ul" role="tablist" aria-label="Product details"><button type="button" class="on" role="tab" id="tb-o" aria-selected="true" aria-controls="tb-po" data-tab="o">Overview</button><button type="button" role="tab" id="tb-s" aria-selected="false" aria-controls="tb-ps" tabindex="-1" data-tab="s">Specs</button><button type="button" role="tab" id="tb-r" aria-selected="false" aria-controls="tb-pr" tabindex="-1" data-tab="r">Reviews (214)</button></div>
+      <p role="tabpanel" id="tb-po" aria-labelledby="tb-o" tabindex="0" data-panel="o" style="margin:10px 0 0">Noise-cancelling headphones with 40 hours of battery.</p>
+      <p role="tabpanel" id="tb-ps" aria-labelledby="tb-s" tabindex="0" data-panel="s" hidden="" style="margin:10px 0 0">Bluetooth 5.3 · 250 g · USB‑C fast charge</p>
+      <p role="tabpanel" id="tb-pr" aria-labelledby="tb-r" tabindex="0" data-panel="r" hidden="" style="margin:10px 0 0">★★★★½ "Best I've owned for the price."</p>
+    </div>
+    <span class="lbl">Segmented control</span>
+    <div data-tabs="" style="display:grid;gap:8px">
+      <div class="seg" role="group" aria-label="Period"><button type="button" aria-pressed="false" data-tab="d">Day</button><button type="button" class="on" aria-pressed="true" data-tab="w">Week</button><button type="button" aria-pressed="false" data-tab="m">Month</button></div>
+      <span data-panel="d" hidden="">6,240 steps today</span><span data-panel="w">41,880 steps this week</span><span data-panel="m" hidden="">182,400 steps this month</span>
+    </div>
+  </div>
+`;
+
+const css = `
+:host { display: block; }
+:host([hidden]) { display: none; }
+:host { --mono: "JetBrains Mono",ui-monospace,monospace; }
+/* fonts used (all on Google Fonts): JetBrains Mono */
+/* the tag styles of your page do not change this demo */
+.s-tabs :where(button, p) { all: revert; }
+/* base styles the site gives every demo (scoped to this demo) */
+.s-tabs, .s-tabs *, .s-tabs *::before, .s-tabs *::after { box-sizing: border-box; }
+.s-tabs { position: relative; height: 290px; border-bottom: 1px solid transparent; overflow: hidden auto; overflow-wrap: break-word; font: 15px/1.55 system-ui, sans-serif; color: #1f2430; color-scheme: light; }
+.s-tabs button { font: inherit; cursor: pointer; }
+[hidden] { display: none !important; }
+.s-tabs { background: #fff; color: #1f2430; padding: 18px; display: grid; gap: 18px; align-content: start; font-size: 13px; }
+.s-tabs .ul { display: flex; gap: 18px; border-bottom: 1px solid #e3e6ec; }
+.s-tabs .ul button { border: 0; background: none; padding: 8px 0; color: #5f6672; border-bottom: 2px solid transparent; margin-bottom: -1px; }
+.s-tabs .ul button.on { color: #3557e0; border-color: #3557e0; font-weight: 600; }
+.s-tabs .seg { display: inline-flex; background: #eef0f4; border-radius: 9px; padding: 3px; gap: 2px; justify-self: start; }
+.s-tabs .seg button { border: 0; background: none; padding: 5px 14px; border-radius: 7px; font-size: 12px; color: #555; }
+.s-tabs .seg button.on { background: #fff; box-shadow: 0 1px 3px rgba(0,0,0,.15); color: #111; font-weight: 600; }
+.s-tabs :focus-visible { outline-color: #3557e0; }
+.s-tabs .lbl { font: 10px var(--mono); color: #6b7280; text-transform: uppercase; letter-spacing: .08em; }
+
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}}
+`;
+
+// The script of the pattern, the same as on its page. Here, "document" is only this copy.
+function start(document) {
+document.querySelectorAll('.s-tabs:not([data-started])').forEach(demo => {
+  // An id can be on a page only one time. The second copy gets "-copy2" after each id, the third "-copy3".
+  let copy = 1; while (document.querySelector(`.s-tabs[data-started="${copy}"]`)) copy++;
+  demo.dataset.started = copy;
+  const end = copy > 1 ? '-copy' + copy : '';
+  const own = id => id.endsWith(end) ? id : id + end;
+  demo.querySelectorAll('[id], [aria-controls], [aria-labelledby]').forEach(el => {
+    for (const name of ['id', 'aria-controls', 'aria-labelledby']) if (el.hasAttribute(name)) el.setAttribute(name, el.getAttribute(name).split(' ').map(own).join(' '));
+  });
+  const $ = (s, r = demo) => r.querySelector(s.replace(/#[\w-]+/g, own)), $$ = (s, r = demo) => [...r.querySelectorAll(s.replace(/#[\w-]+/g, own))];
+
+  /* generic tabs: a click shows the panel. A group whose markup has role="tablist" also gets the W3C APG keyboard:
+     one Tab stop on the selected tab, Left and Right Arrow wrap, Home and End, and a tab opens its panel as soon as it gets focus */
+  $$('[data-tabs]').forEach(g=>{
+    const tabs=$$('[data-tab]',g),aria=!!$('[role=tablist]',g);
+    const pick=(b,focus)=>{
+      tabs.forEach(x=>{const on=x===b;x.classList.toggle('on',on);if(aria){x.setAttribute('aria-selected',on);x.tabIndex=on?0:-1}else for(const a of['aria-pressed','aria-current'])if(x.hasAttribute(a))x.setAttribute(a,on)});
+      $$('[data-panel]',g).forEach(p=>p.hidden=p.dataset.panel!==b.dataset.tab);
+      if(focus)b.focus();
+    };
+    tabs.forEach(b=>b.addEventListener('click',()=>pick(b)));
+    if(aria)g.addEventListener('keydown',e=>{
+      const i=tabs.indexOf(e.target),n=tabs.length;if(i<0)return;
+      const j={ArrowRight:(i+1)%n,ArrowLeft:(i+n-1)%n,Home:0,End:n-1}[e.key];
+      if(j===undefined)return;e.preventDefault();pick(tabs[j],true);
+    });
+  });
+});
+}
+
+// What the script gets. All of it stops when "signal" stops.
+function own(root, signal) {
+  return [
+    {
+      querySelector: s => root.querySelector(s),
+      querySelectorAll: s => root.querySelectorAll(s)
+    }
+  ];
+}
+
+class KuiTabs extends (globalThis.HTMLElement || class {}) {
+  #life = null;
+  connectedCallback() {
+    if (this.#life) return;   // it was only moved
+    const root = this.shadowRoot || this.attachShadow({ mode: 'open' }), { signal } = this.#life = new AbortController();
+    root.innerHTML = '<style>' + css + '</style>' + html;
+    start(...own(root, signal));
+  }
+  disconnectedCallback() {
+    queueMicrotask(() => { if (!this.isConnected && this.#life) { this.#life.abort(); this.#life = null; } });
+  }
+}
+if (globalThis.customElements && !customElements.get('kui-tabs')) customElements.define('kui-tabs', KuiTabs);
+}
+</script>
+<script>
+// Faceted search & filters, from kindofui: https://kindofui.vercel.app/patterns/facets
+// SPDX-License-Identifier: MIT-0
+// Use it as <kui-facets></kui-facets>. To change the text or the look, edit "html" and "css" below, then reload the page.
+{
+const html = `
+<div class="stage s-fac">
+    <div class="fl"><b>Brand</b><label for="fac-b1"><input type="checkbox" id="fac-b1" value="Aero" data-k="brand">Aero</label><label for="fac-b2"><input type="checkbox" id="fac-b2" value="Stride" data-k="brand">Stride</label><label for="fac-b3"><input type="checkbox" id="fac-b3" value="Kora" data-k="brand">Kora</label><b>Price</b><label for="fac-p"><input type="checkbox" id="fac-p">Under ₹3,000</label><b>Rating</b><label for="fac-r"><input type="checkbox" id="fac-r" checked="">4★ &amp; up</label></div>
+    <div class="rs"><div class="ct"><b id="fac-n">4</b> results <button id="fac-clr">Clear all</button></div><div class="chips" id="fac-chips"></div><ul id="fac-list"></ul></div>
+  </div>
+`;
+
+const css = `
+:host { display: block; }
+:host([hidden]) { display: none; }
+/* the tag styles of your page do not change this demo */
+.s-fac :where(button, input, label, ul, li, b) { all: revert; }
+/* base styles the site gives every demo (scoped to this demo) */
+.s-fac, .s-fac *, .s-fac *::before, .s-fac *::after { box-sizing: border-box; }
+.s-fac { position: relative; height: 290px; border-bottom: 1px solid transparent; overflow: hidden auto; overflow-wrap: break-word; font: 15px/1.55 system-ui, sans-serif; color: #1f2430; color-scheme: light; }
+.s-fac button { font: inherit; cursor: pointer; }
+.s-fac { overflow-wrap: anywhere; background: #fff; color: #1f2430; display: grid; grid-template-columns: minmax(120px,min-content) minmax(0,1fr); font-size: 12px; }
+.s-fac .fl { padding: 12px; border-right: 1px solid #eef0f3; display: grid; grid-auto-rows: max-content; gap: 4px; align-content: start; }
+.s-fac .fl b { font-size: 10px; text-transform: uppercase; letter-spacing: .08em; color: #6e6e6e; margin-top: 6px; }
+.s-fac label { display: flex; gap: 6px; align-items: center; min-height: 20px; }
+.s-fac .rs { padding: 12px; display: grid; gap: 8px; align-content: start; min-width: 0; }
+.s-fac .ct { display: flex; gap: 4px; align-items: center; }
+.s-fac .ct button { margin-left: auto; border: 0; background: none; color: #3557e0; font-size: 11px; font-weight: 600; }
+.s-fac .chips { display: flex; flex-wrap: wrap; gap: 8px 4px; }
+.s-fac .chips button { background: #eef1ff; color: #3557e0; border: 0; border-radius: 999px; padding: 2px 8px; font: inherit; font-size: 10px; cursor: pointer; }
+.s-fac ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 5px; }
+.s-fac li { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 6px; border: 1px solid #eef0f3; border-radius: 6px; padding: 6px 8px; }
+.s-fac li span { color: #6e6e6e; white-space: nowrap; }
+
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}}
+`;
+
+// The script of the pattern, the same as on its page. Here, "document" is only this copy.
+function start(document) {
+document.querySelectorAll('.s-fac:not([data-started])').forEach(demo => {
+  // An id can be on a page only one time. The second copy gets "-copy2" after each id, the third "-copy3".
+  let copy = 1; while (document.querySelector(`.s-fac[data-started="${copy}"]`)) copy++;
+  demo.dataset.started = copy;
+  const end = copy > 1 ? '-copy' + copy : '';
+  const own = id => id.endsWith(end) ? id : id + end;
+  demo.querySelectorAll('[id], [for]').forEach(el => {
+    for (const name of ['id', 'for']) if (el.hasAttribute(name)) el.setAttribute(name, el.getAttribute(name).split(' ').map(own).join(' '));
+  });
+  const $ = (s, r = demo) => r.querySelector(s.replace(/#[\w-]+/g, own)), $$ = (s, r = demo) => [...r.querySelectorAll(s.replace(/#[\w-]+/g, own))];
+
+  const on = (sel, ev, fn) => { const el = $(sel); if (el) el.addEventListener(ev, fn); return el; };
+
+  // faceted filters
+  (() => { const P = [['Aero Run 2', 'Aero', 2799, 4.5], ['Aero Glide', 'Aero', 4499, 4.2], ['Stride Lite', 'Stride', 1999, 3.9], ['Stride Pro', 'Stride', 3599, 4.6], ['Kora Trail', 'Kora', 3299, 4.1], ['Kora Flex', 'Kora', 2499, 3.8]];
+    const cb = $$('.s-fac input'), ul = $('#fac-list'), n = $('#fac-n'), ch = $('#fac-chips'); if (!ul) return;
+    const fmt = x => '₹' + x.toLocaleString('en-IN');
+    const r = () => { const br = cb.filter(c => c.dataset.k === 'brand' && c.checked).map(c => c.value), cheap = $('#fac-p').checked, top = $('#fac-r').checked;
+      const f = P.filter(p => (!br.length || br.includes(p[1])) && (!cheap || p[2] < 3000) && (!top || p[3] >= 4));
+      n.textContent = f.length; ch.innerHTML = cb.map((c, i) => { const t = c.parentNode.textContent.trim(); return c.checked ? `<button type="button" data-i="${i}" aria-label="Remove ${t}">${t} <span aria-hidden="true">×</span></button>` : ''; }).join('');
+      ul.innerHTML = f.map(p => `<li><b>${p[0]}</b><span>${fmt(p[2])} · ★${p[3]}</span></li>`).join('') || '<li>No shoes match. Remove a filter.</li>'; };
+    /* a press on a chip clears that filter; the focus goes to the next chip */
+    ch.addEventListener('click', e => { const x = e.target.closest('button'); if (!x) return; const at = [...ch.children].indexOf(x); cb[x.dataset.i].checked = false; r(); (ch.children[at] || ch.lastElementChild || $('#fac-clr')).focus(); });
+    cb.forEach(c => c.addEventListener('change', r)); on('#fac-clr', 'click', () => { cb.forEach(c => c.checked = false); r(); }); r();
+  })();
+});
+}
+
+// What the script gets. All of it stops when "signal" stops.
+function own(root, signal) {
+  return [
+    {
+      querySelector: s => root.querySelector(s),
+      querySelectorAll: s => root.querySelectorAll(s)
+    }
+  ];
+}
+
+class KuiFacets extends (globalThis.HTMLElement || class {}) {
+  #life = null;
+  connectedCallback() {
+    if (this.#life) return;   // it was only moved
+    const root = this.shadowRoot || this.attachShadow({ mode: 'open' }), { signal } = this.#life = new AbortController();
+    root.innerHTML = '<style>' + css + '</style>' + html;
+    start(...own(root, signal));
+  }
+  disconnectedCallback() {
+    queueMicrotask(() => { if (!this.isConnected && this.#life) { this.#life.abort(); this.#life = null; } });
+  }
+}
+if (globalThis.customElements && !customElements.get('kui-facets')) customElements.define('kui-facets', KuiFacets);
+}
+</script>
+</body>
+</html>

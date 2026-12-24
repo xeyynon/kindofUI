@@ -1,0 +1,27 @@
+/* Radio buttons, from kindofui: https://kindofui.vercel.app/patterns/radio
+   SPDX-License-Identifier: MIT-0 */
+.kui-radio { --body: "Figtree",system-ui,sans-serif; position: relative; overflow-wrap: break-word; font: 15px/1.55 system-ui, sans-serif; color-scheme: light; color: #262120; font-size: 13px; }
+/* fonts used (all on Google Fonts): Figtree */
+.kui-radio, .kui-radio *, .kui-radio *::before, .kui-radio *::after { box-sizing: border-box; }
+.kui-radio button { font: inherit; cursor: pointer; }
+.kui-radio fieldset { border: 0; margin: 0 0 10px; padding: 0; min-width: 0; }
+.kui-radio legend { padding: 0; font-weight: 700; font-size: 15px; }
+.kui-radio .er { margin: 2px 0 0; color: #ad2419; font-size: 12px; font-weight: 600; line-height: 1.5em; }
+.kui-radio .er:empty { display: none; }
+.kui-radio .op { margin-top: 8px; background: #fff; border: 1px solid #cbc5c2; border-radius: 8px; overflow: hidden; }
+.kui-radio label { display: flex; align-items: center; gap: 10px; min-height: 38px; padding: 5px 12px; border-top: 1px solid #e5e0de; line-height: 1.3077em; cursor: pointer; }
+.kui-radio label:first-child { border-top: 0; }
+.kui-radio label span { flex: 1; min-width: 0; font-weight: 600; }
+.kui-radio small { display: block; font-weight: 400; font-size: 12px; line-height: 1.25em; color: #645b58; }
+.kui-radio em { font-style: normal; font-variant-numeric: tabular-nums; }
+.kui-radio input { -webkit-appearance: none; appearance: none; flex: none; width: 18px; height: 18px; margin: 0; border: 2px solid #766c68; border-radius: 50%; background: #fff; cursor: inherit; }
+.kui-radio input:checked { border: 6px solid #8a3b12; }
+.kui-radio label:has(:checked) { background: #faf0e9; }
+.kui-radio label:has(:disabled) { color: #645b58; cursor: default; }
+.kui-radio input:disabled { border-color: #c4bdba; background: #efecea; }
+.kui-radio .bad .op { border-color: #ad2419; }
+.kui-radio button { min-height: 34px; padding: 5px 16px; border: 0; border-radius: 7px; background: #8a3b12; color: #fff; font: 600 13px/1.53847em var(--body); }
+@media (hover:hover) {
+  .kui-radio button:hover { background: #6c2c0b; }
+  .kui-radio label:hover input:enabled { border-color: #8a3b12; }
+}

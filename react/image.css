@@ -1,0 +1,17 @@
+/* Image, from kindofui: https://kindofui.vercel.app/patterns/image
+   SPDX-License-Identifier: MIT-0 */
+.kui-image { --body: "Figtree",system-ui,sans-serif; position: relative; font: 15px/1.55 system-ui, sans-serif; color-scheme: light; overflow-wrap: anywhere; color: #21262b; font-size: 13px; margin: 0; }
+/* fonts used (all on Google Fonts): Figtree */
+.kui-image, .kui-image *, .kui-image *::before, .kui-image *::after { box-sizing: border-box; }
+.kui-image button { font: inherit; cursor: pointer; }
+.kui-image [hidden] { display: none !important; }
+.kui-image figure { margin: 0; }
+.kui-image .pic { position: relative; background: #e4e8ea; overflow: hidden; }
+.kui-image img { display: block; width: 100%; height: 100%; object-fit: cover; }
+.kui-image .gone img { visibility: hidden; }
+.kui-image .no { position: absolute; inset: 0; padding: 14px 18px; display: grid; gap: 4px; align-content: center; line-height: 1.38462em; }
+.kui-image figcaption { padding: 5px 0 8px; color: #525b63; font-size: 12.5px; line-height: 1.36em; border-bottom: 1px solid #dde1e4; }
+.kui-image button { min-height: 30px; padding: 4px 12px; border: 1px solid #76808a; border-radius: 6px; background: #fff; color: #21262b; font: 600 12.5px/1.6em var(--body); }
+@media (hover:hover) {
+  .kui-image button:hover { background: #edf0f2; }
+}

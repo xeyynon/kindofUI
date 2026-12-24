@@ -1,0 +1,29 @@
+/* Switch, from kindofui: https://kindofui.vercel.app/patterns/switch
+   SPDX-License-Identifier: MIT-0 */
+.kui-switch, .kui-switch *, .kui-switch *::before, .kui-switch *::after { box-sizing: border-box; }
+.kui-switch { position: relative; font: 15px/1.55 system-ui, sans-serif; color-scheme: light; overflow-wrap: anywhere; background: #e9ecea; color: #1e2622; padding: 14px 16px; font-size: 14px; border-radius: 10px; }
+.kui-switch .hd { display: flex; justify-content: space-between; align-items: baseline; padding: 0 2px 8px; }
+.kui-switch .hd b { font-size: 16px; }
+.kui-switch .n { font-size: 12px; color: #4c5852; }
+.kui-switch ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 6px; }
+.kui-switch li { position: relative; margin: 0; display: grid; grid-template-columns: 1fr auto; align-items: center; column-gap: 12px; min-height: 50px; padding: 6px 12px; border-radius: 8px; background: #fff; }
+.kui-switch label { align-self: end; font-weight: 600; line-height: 1.35715em; cursor: pointer; }
+.kui-switch label::after { content: ""; position: absolute; inset: 0; }
+.kui-switch small { grid-row: 2; align-self: start; font-size: 12px; line-height: 1.33334em; color: #4c5852; }
+.kui-switch .k { grid-area: 1/2/3/3; display: flex; align-items: center; gap: 8px; position: relative; }
+.kui-switch .k b { width: 22px; text-align: right; font-size: 12px; font-weight: 600; color: #4c5852; }
+.kui-switch .k input { position: absolute; right: 0; width: 44px; height: 26px; margin: 0; opacity: 0; z-index: 1; cursor: pointer; }
+.kui-switch .k i { position: relative; width: 44px; height: 26px; border: 2px solid #6d7a73; border-radius: 8px; background: #fff; transition: background .15s; }
+.kui-switch .k i::after { content: ""; position: absolute; left: 3px; top: 3px; width: 16px; height: 16px; border-radius: 4px; background: #6d7a73; transition: transform .15s; }
+.kui-switch input:checked+i { background: #24694a; border-color: #24694a; }
+.kui-switch input:checked+i::after { background: #fff; transform: translateX(18px); }
+.kui-switch input:focus-visible+i { outline: 2px solid #1f4fbf; outline-offset: 2px; }
+.kui-switch li.busy .k i { opacity: .55; }
+.kui-switch li.fail small { color: #a3271c; font-weight: 600; }
+.kui-switch li:has(:disabled) { background: #f4f6f5; }
+.kui-switch li:has(:disabled) label, .kui-switch input:disabled { cursor: default; }
+.kui-switch input:disabled+i { border-color: #b3bcb7; background: none; }
+.kui-switch input:disabled+i::after { background: #b3bcb7; }
+@media (prefers-reduced-motion:reduce) {
+  .kui-switch .k i, .kui-switch .k i::after { transition: none; }
+}

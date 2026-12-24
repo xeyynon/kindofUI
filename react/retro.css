@@ -1,0 +1,16 @@
+/* Retro / Y2K / pixel, from kindofui: https://kindofui.vercel.app/patterns/retro
+   SPDX-License-Identifier: MIT-0 */
+/* fonts used (all on Google Fonts): VT323 */
+.kui-retro, .kui-retro *, .kui-retro *::before, .kui-retro *::after { box-sizing: border-box; }
+.kui-retro { position: relative; overflow-wrap: break-word; font: 15px/1.55 system-ui, sans-serif; color-scheme: light; font-family: "VT323",monospace; font-size: 18px; color: #000; }
+.kui-retro button { font: inherit; cursor: pointer; }
+.kui-retro.win { width: min(100%,300px); background: #c0c0c0; border: 2px solid; border-color: #fff #404040 #404040 #fff; box-shadow: 1px 1px 0 #000; }
+.kui-retro .tb { background: linear-gradient(90deg,#000080,#1084d0); color: #fff; padding: 2px 4px; display: flex; justify-content: space-between; align-items: center; }
+.kui-retro .bd { padding: 10px; display: grid; gap: 8px; }
+.kui-retro .pb { height: 18px; border: 2px solid; border-color: #404040 #fff #fff #404040; padding: 2px; display: flex; gap: 2px; }
+.kui-retro .btns { display: flex; justify-content: flex-end; gap: 8px; }
+.kui-retro .btns button { font: inherit; background: #c0c0c0; border: 2px solid; border-color: #fff #404040 #404040 #fff; padding: 0 14px; }
+.kui-retro .btns button:active { border-color: #404040 #fff #fff #404040; }
+.kui-retro .tb button { display: inline-grid; place-items: center; width: 18px; height: 16px; padding: 0; background: #c0c0c0; color: #000; border: 2px solid; border-color: #fff #404040 #404040 #fff; font-size: 14px; line-height: 1; }
+.kui-retro .tb button:active { border-color: #404040 #fff #fff #404040; }
+.kui-retro .pb div { height: 100%; background: repeating-linear-gradient(90deg,#000080 0 10px,transparent 10px 12px); }

@@ -1,0 +1,560 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script>try{var kt=localStorage.getItem("kui-theme");if(kt==="light"||kt==="dark")document.documentElement.setAttribute("data-theme",kt)}catch(e){}</script>
+<script>window.va=window.va||function(){(window.vaq=window.vaq||[]).push(arguments)};</script>
+<script defer src="/_vercel/insights/script.js"></script>
+<script>addEventListener("load",function(){try{navigator.serviceWorker.register("/sw.js").catch(function(){})}catch(e){}})</script>
+<title>Compare two answers: live demo, when to use it and code | kindofui</title>
+<meta name="description" content="Two answers to one question stand side by side. People pick one, and the chat goes on with it.">
+<link rel="canonical" href="https://kindofui.vercel.app/patterns/compareanswers">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="kindofui">
+<meta property="og:title" content="Compare two answers: live demo, when to use it and code | kindofui">
+<meta property="og:description" content="Two answers to one question stand side by side. People pick one, and the chat goes on with it.">
+<meta property="og:url" content="https://kindofui.vercel.app/patterns/compareanswers">
+<meta property="og:image" content="https://kindofui.vercel.app/docs/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" type="image/png" href="/patterns/icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&amp;family=Figtree:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@400;600&amp;display=swap">
+<style>
+:root{--k-bg:#eceff3;--k-surface:#fff;--k-fg:#151821;--k-muted:#596273;--k-line:#d5dae2;--k-field:#6f7888;--k-accent:#3557e0}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--k-bg:#0e1015;--k-surface:#171a21;--k-fg:#e7e9ee;--k-muted:#9aa3b2;--k-line:#2a2f3a;--k-field:#68717f;--k-accent:#8aa2ff;color-scheme:dark}}
+:root[data-theme="dark"]{--k-bg:#0e1015;--k-surface:#171a21;--k-fg:#e7e9ee;--k-muted:#9aa3b2;--k-line:#2a2f3a;--k-field:#68717f;--k-accent:#8aa2ff;color-scheme:dark}
+body{margin:0;background:var(--k-bg);color:var(--k-fg);font:400 16px/1.6 Figtree,system-ui,sans-serif}
+.k-page{max-width:760px;margin:0 auto;padding:0 max(16px,env(safe-area-inset-right,0px)) 64px max(16px,env(safe-area-inset-left,0px))}
+.k-page.k-wide{max-width:1240px}
+.k-top{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:4px 20px;min-height:68px;border-bottom:1px solid var(--k-line);margin-bottom:32px}
+.k-brand{font:700 25px/1.2 "Bricolage Grotesque",system-ui,sans-serif;color:var(--k-fg);text-decoration:none}
+.k-top nav{display:flex;gap:20px}
+.k-top a,.k-links a{display:inline-flex;align-items:center;min-height:44px}
+.k-page a{color:var(--k-fg);text-underline-offset:3px}
+.k-top nav a{font-size:14px;font-weight:500;text-decoration:none}
+.k-page a:hover{text-decoration:underline}
+.k-page a:focus-visible,.k-btn:focus-visible,.k-code pre:focus-visible,.k-add pre:focus-visible{outline:2px solid var(--k-accent);outline-offset:2px}
+.k-sec{margin:0 0 4px;font-size:14px;color:var(--k-muted)}
+.k-page h1{margin:0 0 12px;font:700 39px/1.12 "Bricolage Grotesque",system-ui,sans-serif;letter-spacing:-.02em;overflow-wrap:anywhere}
+.k-page h2.k-h{margin:40px 0 12px;font:700 25px/1.15 "Bricolage Grotesque",system-ui,sans-serif;letter-spacing:-.01em}
+.k-lead{margin:0 0 24px;font-size:20px;line-height:1.5}
+.k-demo{border:1px solid var(--k-line);border-radius:14px;overflow:hidden;background:var(--k-surface)}
+.k-facts{margin:24px 0 0}
+.k-facts div{padding:12px 0;border-bottom:1px solid var(--k-line)}
+.k-facts dt{font-weight:600}
+.k-facts dd{margin:0;color:var(--k-muted);overflow-wrap:anywhere}
+.k-facts ul{margin:0;padding:0 0 0 20px}
+.k-facts li{margin:2px 0}
+.k-sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.k-code,.k-add{margin:0 0 20px}
+.k-ch{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:8px}
+.k-ch h3{margin:0;font:600 16px/1.4 Figtree,system-ui,sans-serif}
+.k-code pre,.k-add pre{margin:0;max-height:360px;overflow:auto;padding:14px;border:1px solid var(--k-line);border-radius:10px;background:var(--k-surface);color:var(--k-fg);font:13px/1.55 "JetBrains Mono",ui-monospace,monospace;tab-size:2}
+.k-code pre.k-wrap{white-space:pre-wrap;overflow-wrap:anywhere}
+.k-more summary{display:list-item;padding:10px 0;font-weight:600;cursor:pointer}
+.k-more p{margin:0 0 12px;color:var(--k-muted)}
+.k-btn{min-height:36px;padding:0 12px;border:1px solid var(--k-line);border-radius:10px;background:var(--k-surface);color:var(--k-fg);font:500 14px/1.2 Figtree,system-ui,sans-serif;cursor:pointer}
+.k-btn:hover{border-color:var(--k-field)}
+.k-pick{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin:0 0 20px;padding:0;border:0;min-width:0}
+.k-pick[hidden],[data-k-fw][hidden]{display:none}
+.k-pick legend{float:left;margin-right:4px;padding:0;color:var(--k-muted)}
+.k-pick label{position:relative}
+.k-pick input{position:absolute;opacity:0;width:1px;height:1px}
+.k-pick span{display:inline-flex;align-items:center;min-height:36px;padding:0 14px;border:1px solid var(--k-line);border-radius:10px;background:var(--k-surface);font:500 14px/1.2 Figtree,system-ui,sans-serif;cursor:pointer}
+.k-pick input:checked+span{background:var(--k-fg);border-color:var(--k-fg);color:var(--k-bg)}
+.k-pick input:focus-visible+span{outline:2px solid var(--k-accent);outline-offset:2px}
+[data-k-fw]>p{margin:0 0 20px}
+[data-k-fw]>p code{font:14px/1.5 "JetBrains Mono",ui-monospace,monospace;overflow-wrap:anywhere}
+.k-shot{margin:6px 0 4px}
+.k-shot>a{display:block;width:fit-content;max-width:100%}
+.k-shot>a[hidden]{display:none}
+.k-shot img{display:block;max-width:100%;height:auto;border:1px solid var(--k-line);border-radius:8px;box-sizing:border-box}
+.k-shot figcaption{margin-top:10px}
+.k-shot figcaption p{margin:0 0 4px}
+.k-shot .k-small{font-size:14px}
+.k-shot b{font-weight:600;color:var(--k-fg)}
+.k-links{list-style:none;margin:0;padding:0}
+.k-links li{border-bottom:1px solid var(--k-line);padding:4px 0 10px}
+.k-links span{display:block;font-size:14px;color:var(--k-muted)}
+.k-wide .k-links{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,340px),1fr));gap:0 32px}
+.k-keys dl{margin:0}
+.k-keys dl>div{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2fr);gap:0 20px;padding:8px 0;border-bottom:1px solid var(--k-line)}
+.k-keys dd{margin:0;color:var(--k-muted)}
+.k-keys h3{margin:20px 0 4px;font:600 16px/1.4 Figtree,system-ui,sans-serif}
+.k-keys kbd{display:inline-block;padding:0 7px;border:1px solid var(--k-line);border-radius:6px;background:var(--k-surface);font:500 14px/1.6 Figtree,system-ui,sans-serif;white-space:nowrap}
+.k-keys p{margin:12px 0 0;font-size:14px;color:var(--k-muted)}
+.k-foot{margin-top:48px;font-size:14px;color:var(--k-muted)}
+@media (max-width:640px){.k-page h1{font-size:31px}.k-lead{font-size:16px}}
+@media (max-width:430px){.k-keys dl>div{grid-template-columns:minmax(0,1fr)}}
+@media (pointer:coarse){.k-btn,.k-pick span{min-height:44px}}
+@media (forced-colors:active){.k-pick input:checked+span{forced-color-adjust:none;background:Highlight;color:HighlightText}}
+@media (prefers-reduced-motion:reduce){.k-demo *,.k-demo *::before,.k-demo *::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}}
+</style>
+<style>
+:root { --body: "Figtree",system-ui,sans-serif; }
+/* fonts used (all on Google Fonts): Figtree */
+/* the tag styles of your page do not change this demo */
+.s-aicm :where(button, p, b) { all: revert; }
+/* base styles the site gives every demo (scoped to this demo) */
+.s-aicm, .s-aicm *, .s-aicm *::before, .s-aicm *::after { box-sizing: border-box; }
+.s-aicm { position: relative; height: 290px; border-bottom: 1px solid transparent; overflow: hidden auto; overflow-wrap: break-word; font: 15px/1.55 system-ui, sans-serif; color: #1f2430; color-scheme: light; }
+.s-aicm button { font: inherit; cursor: pointer; }
+[hidden] { display: none !important; }
+.s-ai.s-pb .bad { margin: 0 -20px; }
+.s-ai { height: 340px; display: flex; flex-direction: column; padding-bottom: 0; }
+.s-ai>* { flex: none; }
+.s-ai .bad { align-self: stretch; margin: auto -18px 0; min-height: 36px; padding: 0 16px; display: flex; align-items: center; justify-content: space-between; gap: 10px; border-top: 1px solid #e3e6ec; background: #fff; font-size: 12px; color: #5b6475; }
+.s-ai .bad .fail { border: 0; background: none; padding: 4px 0; min-height: 28px; font: 500 12px var(--body); color: #3c4454; text-align: left; text-decoration: underline; text-decoration-color: #a3aab8; text-underline-offset: 3px; }
+.s-ai .bad .fail:hover { text-decoration-color: currentColor; }
+.s-ai .bad span { white-space: nowrap; }
+.s-ai .b { min-height: 30px; padding: 4px 11px; border: 1px solid #b9c0cc; border-radius: 7px; background: #fff; color: #1f2430; font: 500 12.5px/1.3 var(--body); white-space: nowrap; }
+.s-ai .b:hover { background: #f3f5f8; }
+.s-ai .b.p { background: #1f2430; border-color: #1f2430; color: #fff; }
+.s-ai .b.p:hover { background: #343b4b; }
+.s-ai .b:disabled { color: #6b7280; background: #f3f5f8; cursor: default; }
+.s-ai .row { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
+.s-ai p { margin: 0; }
+.s-ai .err { color: #b42318; }
+.s-ai svg { flex: none; }
+.s-ai .vh { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+@media (max-width:360px) {
+  .s-ai { height: 390px; }
+}
+@media (pointer:coarse) {
+  .s-ai .b,.s-ai .bad .fail { min-height: 34px; }
+}
+.s-voice.s-ai { background: #161a22; gap: 10px; --ring: #9db4ff; }
+.s-ai .q,.s-ailm .u { justify-self: end; align-self: end; max-width: 88%; background: #eef0f4; border-radius: 12px; padding: 6px 12px; }
+.s-ai .hd { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
+.s-aic { background: #fff; color: #1f2430; padding: 16px 18px 0; font: 13px/1.5 var(--body); gap: 8px; }
+.s-aic .st { min-height: 20px; color: #3c4454; }
+.s-aic .st.err { color: #b42318; }
+.s-aic .sm { font-size: 12px; color: #5b6475; }
+.s-aic ul { list-style: none; margin: 0; padding: 0; }
+.s-aic input:not([type="checkbox"]),.s-aic textarea { width: 100%; height: 32px; min-width: 0; border: 1px solid #868e9c; border-radius: 7px; padding: 0 10px; font: 13px var(--body); color: #1f2430; background: #fff; }
+.s-aicm { gap: 10px; }
+.s-aicm .two { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+.s-aicm .two>div { display: grid; grid-template-rows: auto 1fr auto; gap: 5px; min-height: 158px; padding: 9px 10px; border: 1px solid #c9ced8; border-radius: 9px; }
+.s-aicm .two>div.on { border-color: #1f2430; box-shadow: inset 0 0 0 1px #1f2430; }
+.s-aicm .two p { line-height: 1.45; }
+.s-aicm .two .b { justify-self: start; }
+.s-aicm .st { min-height: 0; }
+
+</style>
+<style>
+/* ---------- Break it: the bar under the open demo, in the look of the State menu (src/js/30-break-it.js) ---------- */
+.brk{display:flex;flex-wrap:wrap;gap:6px 16px;align-items:center;padding:10px 20px;border-bottom:1px solid var(--k-line,var(--line,#d5dae2));background:var(--k-surface,var(--surface,#fff));color:var(--k-muted,var(--muted,#596273));font:400 14px/1.5 system-ui,sans-serif;font-family:var(--body,Figtree,system-ui,sans-serif)}
+.brk .state-menu{flex:1 1 420px;padding:0;border:0;background:none}
+.brk-bar,.brk-set{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+.brk-set[hidden],.brk-set [hidden],.brk-in .state-menu,.brk-two:not(.brk-in) .brk-say{display:none}
+.brk button{min-height:36px;padding:0 12px;border:1px solid var(--k-field,var(--field-line,#6f7888));border-radius:8px;background:var(--k-surface,var(--surface,#fff));color:var(--k-fg,var(--fg,#151821));font:inherit;font-weight:500;cursor:pointer}
+.brk button[aria-pressed="true"]{border-color:var(--k-fg,var(--fg,#151821));background:var(--k-fg,var(--fg,#151821));color:var(--k-surface,var(--surface,#fff))}
+.brk .brk-reset{padding:0 4px;border-color:transparent;text-decoration:underline;text-underline-offset:3px}
+.brk .brk-reset[aria-disabled="true"]{color:var(--k-muted,var(--muted,#596273));text-decoration:none;cursor:default}
+.brk button:focus-visible{outline:2px solid var(--k-accent,var(--accent,#3557e0));outline-offset:2px}
+.brk-say{flex:1 1 300px;min-width:0;margin:0;font:inherit;overflow-wrap:anywhere}
+.brk-in .brk-bar{flex:1 1 100%}
+.brk-in .brk-say{min-height:42px;color:var(--k-fg,var(--fg,#151821))}
+.brk-away{display:none!important}
+.brk-box{position:relative;border-bottom:1px solid var(--k-line,var(--line,#d5dae2))}
+.brk-frame{position:absolute;top:0;left:0;display:block;width:100%;height:290px;margin:0 auto;border:0;visibility:hidden;background:#fff;color-scheme:light}
+.brk-frame.brk-on{position:static;visibility:visible}
+.brk-frame.brk-off{pointer-events:none}
+@media (pointer:coarse){.brk button{min-height:44px}}
+@media (forced-colors:active){.brk button[aria-pressed="true"]{forced-color-adjust:none;background:Highlight;color:HighlightText}}
+/* ---------- The focus ring of a demo that scrolls can be seen: inside the frame, or around a row in it (src/js/31-scroll-keys.js) ---------- */
+[data-roll]:focus-visible{outline:2px solid var(--ring,#3557e0);outline-offset:2px}
+.stage[data-roll]:focus-visible{outline-offset:-3px}
+</style>
+</head>
+<body>
+<div class="k-page">
+<header class="k-top"><a class="k-brand" href="/">kindofui</a><nav aria-label="Site"><a href="/patterns/">All patterns</a><a href="/guides/">Guides</a><a href="https://github.com/xeyynon/kindofUI">GitHub</a></nav></header>
+<main>
+<p class="k-sec">AI patterns</p>
+<h1>Compare two answers</h1>
+<p class="k-lead">Two answers to one question stand side by side. People pick one, and the chat goes on with it. The names of the models stay hidden until then, so that a name does not decide. If one answer breaks off, its button changes to Finish.</p>
+<div class="k-demo" role="group" aria-label="Live demo: Compare two answers">
+<!-- The line with "Make it fail" and "Scripted demo" is only for this demo. Leave it out of the product, and keep the way back that it shows. -->
+<div class="stage s-aicm s-aic s-ai">
+    <p class="q">Write a sign for the broken lift</p>
+    <div class="two">
+      <div role="group" aria-labelledby="cm-a"><b id="cm-a">Answer A</b><p></p><button type="button" class="b">Use A</button></div>
+      <div role="group" aria-labelledby="cm-b"><b id="cm-b">Answer B</b><p></p><button type="button" class="b">Use B</button></div>
+    </div>
+    <p class="st" role="status"></p>
+    <div class="row"><button type="button" class="b no">Use neither</button><button type="button" class="b ag" hidden="">Compare again</button></div>
+    <div class="bad"><button type="button" class="fail">Make it fail: one answer breaks off</button><span>Scripted demo</span></div>
+  </div>
+
+</div>
+<dl class="k-facts">
+<div><dt>Also called</dt><dd>side-by-side answers, a or b answer, response comparison.</dd></div>
+<div><dt>Good for</dt><dd>Texts and pictures with no single right answer, where taste decides.</dd></div>
+<div><dt>Watch out</dt><dd>Two long answers for a simple question, because people must read twice as much.</dd></div>
+<div><dt>Use something else when</dt><dd><ul><li>One answer is enough, and people want to change it: <a href="/patterns/regenerate">Regenerate and refine</a></li><li>You want to know which version works better for many people: <a href="/patterns/abtest">A/B testing</a></li><li>People choose the model before they ask: <a href="/patterns/modelpicker">Model picker</a></li></ul></dd></div>
+<div><dt>Make it work for everyone</dt><dd><ul><li>Give each answer a group name, so people who listen know where A ends and B starts. WCAG 2.2, Info and Relationships (1.3.1). The demo does this.</li><li>Name each button after its answer, such as &quot;Use A&quot;. Two buttons with the same name are hard to tell apart. WCAG 2.2, Headings and Labels (2.4.6). The demo does this.</li></ul></dd></div>
+<div><dt>Seen in</dt><dd>Image Playground, which shows several pictures to choose from.</dd></div>
+<div><dt>Source</dt><dd>Platform guide, <a href="https://developer.apple.com/design/human-interface-guidelines/generative-ai">Apple, Generative AI</a>: “Offering people a choice can give them a greater sense of control”. It backs: “People pick one, and the chat goes on with it”. It speaks of several results in general. It does not say that the names must stay hidden. Quote found on 24 Dec 2026.</dd></div>
+<div><dt>Browser support</dt><dd>Works in all major browsers (Baseline Widely available). Browsers support every web feature that the site found in this code.</dd></div>
+</dl>
+<h2 class="k-h">Prompt for an AI assistant</h2>
+<div class="k-code"><div class="k-ch"><h3>Prompt</h3><button type="button" class="k-btn" data-k-copy aria-label="Copy Prompt">Copy</button></div><pre tabindex="0" role="region" aria-label="Prompt" class="k-wrap"><code>Build this AI interface pattern for my app: Compare two answers.
+
+What it is: Two answers to one question stand side by side. People pick one, and the chat goes on with it. The names of the models stay hidden until then, so that a name does not decide. If one answer breaks off, its button changes to Finish.
+Also called: side-by-side answers, a or b answer, response comparison
+Good for: Texts and pictures with no single right answer, where taste decides.
+Watch out: Two long answers for a simple question, because people must read twice as much.
+Use something else when:
+- One answer is enough, and people want to change it: Regenerate and refine
+- You want to know which version works better for many people: A/B testing
+- People choose the model before they ask: Model picker
+Make it work for everyone:
+- Give each answer a group name, so people who listen know where A ends and B starts. WCAG 2.2, Info and Relationships (1.3.1). The demo does this.
+- Name each button after its answer, such as &quot;Use A&quot;. Two buttons with the same name are hard to tell apart. WCAG 2.2, Headings and Labels (2.4.6). The demo does this.
+Seen in: Image Playground, which shows several pictures to choose from.
+Source: Platform guide, Apple, &quot;Generative AI&quot;: &quot;Offering people a choice can give them a greater sense of control&quot;. It backs: &quot;People pick one, and the chat goes on with it&quot;. It speaks of several results in general. It does not say that the names must stay hidden. https://developer.apple.com/design/human-interface-guidelines/generative-ai (quote found on 24 Dec 2026)
+Browser support: Works in all major browsers (Baseline Widely available). Browsers support every web feature that the site found in this code.
+
+Requirements:
+1. Match my existing stack, components and design tokens. If I have none, use semantic HTML, CSS and a little vanilla JavaScript.
+2. Every control must work with the keyboard and show a visible focus ring.
+3. Keep text contrast at WCAG AA or better (4.5:1 for body text, 3:1 for large text and icons).
+4. Respect prefers-reduced-motion. Keep any motion calm and short.
+5. Make it work from 320px wide to large desktops, with no sideways scroll.
+6. Use realistic content instead of lorem ipsum. Do not add features that I did not ask for.
+7. Target browsers: use web features that are Baseline Widely available. If you use newer ones (see Browser support), add a fallback.
+
+Use the kindofui reference code below for the look and behaviour. Adapt it to my project. Do not paste it as is.
+
+Important: The line with &quot;Make it fail&quot; and &quot;Scripted demo&quot; is only for this demo. Leave it out of the product, and keep the way back that it shows.</code></pre></div>
+<h2 class="k-h">Code</h2>
+<fieldset class="k-pick" id="k-pick" hidden><legend>Code for</legend><label><input type="radio" name="k-fw" value="HTML" checked><span>HTML</span></label><label><input type="radio" name="k-fw" value="React"><span>React</span></label><label><input type="radio" name="k-fw" value="Vue"><span>Vue</span></label></fieldset>
+<div data-k-fw="HTML">
+<div class="k-code"><div class="k-ch"><h3>HTML</h3><button type="button" class="k-btn" data-k-copy aria-label="Copy HTML">Copy</button></div><pre tabindex="0" role="region" aria-label="HTML"><code>&lt;!-- The line with &quot;Make it fail&quot; and &quot;Scripted demo&quot; is only for this demo. Leave it out of the product, and keep the way back that it shows. --&gt;
+&lt;div class=&quot;stage s-aicm s-aic s-ai&quot;&gt;
+    &lt;p class=&quot;q&quot;&gt;Write a sign for the broken lift&lt;/p&gt;
+    &lt;div class=&quot;two&quot;&gt;
+      &lt;div role=&quot;group&quot; aria-labelledby=&quot;cm-a&quot;&gt;&lt;b id=&quot;cm-a&quot;&gt;Answer A&lt;/b&gt;&lt;p&gt;&lt;/p&gt;&lt;button type=&quot;button&quot; class=&quot;b&quot;&gt;Use A&lt;/button&gt;&lt;/div&gt;
+      &lt;div role=&quot;group&quot; aria-labelledby=&quot;cm-b&quot;&gt;&lt;b id=&quot;cm-b&quot;&gt;Answer B&lt;/b&gt;&lt;p&gt;&lt;/p&gt;&lt;button type=&quot;button&quot; class=&quot;b&quot;&gt;Use B&lt;/button&gt;&lt;/div&gt;
+    &lt;/div&gt;
+    &lt;p class=&quot;st&quot; role=&quot;status&quot;&gt;&lt;/p&gt;
+    &lt;div class=&quot;row&quot;&gt;&lt;button type=&quot;button&quot; class=&quot;b no&quot;&gt;Use neither&lt;/button&gt;&lt;button type=&quot;button&quot; class=&quot;b ag&quot; hidden=&quot;&quot;&gt;Compare again&lt;/button&gt;&lt;/div&gt;
+    &lt;div class=&quot;bad&quot;&gt;&lt;button type=&quot;button&quot; class=&quot;fail&quot;&gt;Make it fail: one answer breaks off&lt;/button&gt;&lt;span&gt;Scripted demo&lt;/span&gt;&lt;/div&gt;
+  &lt;/div&gt;</code></pre></div>
+<div class="k-code"><div class="k-ch"><h3>CSS</h3><button type="button" class="k-btn" data-k-copy aria-label="Copy CSS">Copy</button></div><pre tabindex="0" role="region" aria-label="CSS"><code>:root { --body: &quot;Figtree&quot;,system-ui,sans-serif; }
+/* fonts used (all on Google Fonts): Figtree */
+/* the tag styles of your page do not change this demo */
+.s-aicm :where(button, p, b) { all: revert; }
+/* base styles the site gives every demo (scoped to this demo) */
+.s-aicm, .s-aicm *, .s-aicm *::before, .s-aicm *::after { box-sizing: border-box; }
+.s-aicm { position: relative; height: 290px; border-bottom: 1px solid transparent; overflow: hidden auto; overflow-wrap: break-word; font: 15px/1.55 system-ui, sans-serif; color: #1f2430; color-scheme: light; }
+.s-aicm button { font: inherit; cursor: pointer; }
+[hidden] { display: none !important; }
+.s-ai.s-pb .bad { margin: 0 -20px; }
+.s-ai { height: 340px; display: flex; flex-direction: column; padding-bottom: 0; }
+.s-ai&gt;* { flex: none; }
+.s-ai .bad { align-self: stretch; margin: auto -18px 0; min-height: 36px; padding: 0 16px; display: flex; align-items: center; justify-content: space-between; gap: 10px; border-top: 1px solid #e3e6ec; background: #fff; font-size: 12px; color: #5b6475; }
+.s-ai .bad .fail { border: 0; background: none; padding: 4px 0; min-height: 28px; font: 500 12px var(--body); color: #3c4454; text-align: left; text-decoration: underline; text-decoration-color: #a3aab8; text-underline-offset: 3px; }
+.s-ai .bad .fail:hover { text-decoration-color: currentColor; }
+.s-ai .bad span { white-space: nowrap; }
+.s-ai .b { min-height: 30px; padding: 4px 11px; border: 1px solid #b9c0cc; border-radius: 7px; background: #fff; color: #1f2430; font: 500 12.5px/1.3 var(--body); white-space: nowrap; }
+.s-ai .b:hover { background: #f3f5f8; }
+.s-ai .b.p { background: #1f2430; border-color: #1f2430; color: #fff; }
+.s-ai .b.p:hover { background: #343b4b; }
+.s-ai .b:disabled { color: #6b7280; background: #f3f5f8; cursor: default; }
+.s-ai .row { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
+.s-ai p { margin: 0; }
+.s-ai .err { color: #b42318; }
+.s-ai svg { flex: none; }
+.s-ai .vh { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+@media (max-width:360px) {
+  .s-ai { height: 390px; }
+}
+@media (pointer:coarse) {
+  .s-ai .b,.s-ai .bad .fail { min-height: 34px; }
+}
+.s-voice.s-ai { background: #161a22; gap: 10px; --ring: #9db4ff; }
+.s-ai .q,.s-ailm .u { justify-self: end; align-self: end; max-width: 88%; background: #eef0f4; border-radius: 12px; padding: 6px 12px; }
+.s-ai .hd { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
+.s-aic { background: #fff; color: #1f2430; padding: 16px 18px 0; font: 13px/1.5 var(--body); gap: 8px; }
+.s-aic .st { min-height: 20px; color: #3c4454; }
+.s-aic .st.err { color: #b42318; }
+.s-aic .sm { font-size: 12px; color: #5b6475; }
+.s-aic ul { list-style: none; margin: 0; padding: 0; }
+.s-aic input:not([type=&quot;checkbox&quot;]),.s-aic textarea { width: 100%; height: 32px; min-width: 0; border: 1px solid #868e9c; border-radius: 7px; padding: 0 10px; font: 13px var(--body); color: #1f2430; background: #fff; }
+.s-aicm { gap: 10px; }
+.s-aicm .two { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+.s-aicm .two&gt;div { display: grid; grid-template-rows: auto 1fr auto; gap: 5px; min-height: 158px; padding: 9px 10px; border: 1px solid #c9ced8; border-radius: 9px; }
+.s-aicm .two&gt;div.on { border-color: #1f2430; box-shadow: inset 0 0 0 1px #1f2430; }
+.s-aicm .two p { line-height: 1.45; }
+.s-aicm .two .b { justify-self: start; }
+.s-aicm .st { min-height: 0; }</code></pre></div>
+<div class="k-code"><div class="k-ch"><h3>JavaScript</h3><button type="button" class="k-btn" data-k-copy aria-label="Copy JavaScript">Copy</button></div><pre tabindex="0" role="region" aria-label="JavaScript"><code>document.querySelectorAll('.s-aicm:not([data-started])').forEach(demo =&gt; {
+  // An id can be on a page only one time. The second copy gets &quot;-copy2&quot; after each id, the third &quot;-copy3&quot;.
+  let copy = 1; while (document.querySelector(`.s-aicm[data-started=&quot;${copy}&quot;]`)) copy++;
+  demo.dataset.started = copy;
+  const end = copy &gt; 1 ? '-copy' + copy : '';
+  const own = id =&gt; id.endsWith(end) ? id : id + end;
+  demo.querySelectorAll('[id], [aria-labelledby]').forEach(el =&gt; {
+    for (const name of ['id', 'aria-labelledby']) if (el.hasAttribute(name)) el.setAttribute(name, el.getAttribute(name).split(' ').map(own).join(' '));
+  });
+  const $ = (s, r = demo) =&gt; r.querySelector(s.replace(/#[\w-]+/g, own)), $$ = (s, r = demo) =&gt; [...r.querySelectorAll(s.replace(/#[\w-]+/g, own))];
+
+  // compare: the names stay hidden until the choice; an answer that broke off offers Finish
+  (() =&gt; { const s = demo; const box = $$('.two &gt; div', s), st = $('.st', s), no = $('.no', s), ag = $('.ag', s); let half = false;
+    const T = ['The lift is out of order. Please use the stairs. It works again on Tuesday.', 'Sorry, the lift is broken. The stairs are on your left. Need help? Ask at the front desk.'], N = ['Fast', 'Careful'], AB = ['A', 'B'];
+    const say = (t, bad) =&gt; { st.textContent = t; st.classList.toggle('err', !!bad); };
+    const draw = () =&gt; box.forEach((b, i) =&gt; { const cut = half &amp;&amp; i === 1, u = $('.b', b); b.hidden = false; b.classList.remove('on'); $('p', b).textContent = cut ? T[1].slice(0, 45) : T[i]; u.hidden = false; u.textContent = cut ? 'Finish B' : 'Use ' + AB[i]; });
+    const end = t =&gt; { box.forEach(b =&gt; { $('.b', b).hidden = true; }); no.hidden = true; ag.hidden = false; say(t); ag.focus({ preventScroll: true }); };
+    box.forEach((b, i) =&gt; $('.b', b).addEventListener('click', () =&gt; { if (half &amp;&amp; i === 1) { half = false; draw(); say('Answer B is complete now.'); return; } b.classList.add('on'); end('The chat goes on with ' + AB[i] + '. ' + N[0] + ' wrote A, and ' + N[1] + ' wrote B.'); }));
+    no.addEventListener('click', () =&gt; end('The chat uses neither answer. Say what was wrong, then ask again.'));
+    const again = () =&gt; { draw(); no.hidden = false; ag.hidden = true; };
+    ag.addEventListener('click', () =&gt; { half = false; again(); say(''); $('.b', box[0]).focus({ preventScroll: true }); });
+    $('.fail', s).addEventListener('click', () =&gt; { half = true; again(); say('Answer B broke off. Finish it before you compare.', true); });
+    draw();
+  })();
+});</code></pre></div>
+</div>
+<div data-k-fw="React" hidden>
+<div class="k-code"><div class="k-ch"><h3>Install</h3><button type="button" class="k-btn" data-k-copy aria-label="Copy Install">Copy</button></div><pre tabindex="0" role="region" aria-label="Install" class="k-wrap"><code>npx shadcn add https://kindofui.vercel.app/r/react-compareanswers.json</code></pre></div>
+<p>Run the command in the folder of your project. It adds two files to src/kindofui/react: compareanswers.tsx and compareanswers.css.</p>
+<div class="k-code"><div class="k-ch"><h3>Example</h3><button type="button" class="k-btn" data-k-copy aria-label="Copy Example">Copy</button></div><pre tabindex="0" role="region" aria-label="Example"><code>import { useState } from 'react';
+import { CompareAnswers } from './kindofui/react/compareanswers';
+
+// Two models write the answers. These are fixed texts.
+const long = 'Sorry, the lift is broken. The stairs are on your left. Need help? Ask at the front desk.';
+
+export default function App() {
+  const [broken, setBroken] = useState(false);
+
+  return (
+    &lt;&gt;
+      &lt;p&gt;Write a sign for the broken lift&lt;/p&gt;
+      &lt;CompareAnswers onChoose={() =&gt; { /* the chat goes on with this answer */ }} onFinish={() =&gt; setBroken(false)} onAgain={() =&gt; setBroken(true)}
+        answers={[
+          { id: 'fast', model: 'Fast', text: 'The lift is out of order. Please use the stairs. It works again on Tuesday.' },
+          { id: 'careful', model: 'Careful', text: broken ? long.slice(0, 45) : long, broken }
+        ]} /&gt;
+    &lt;/&gt;
+  );
+}</code></pre></div>
+<div class="k-code"><div class="k-ch"><h3>compareanswers.tsx</h3><button type="button" class="k-btn" data-k-copy aria-label="Copy compareanswers.tsx">Copy</button></div><pre tabindex="0" role="region" aria-label="compareanswers.tsx"><code>// Compare two answers, from kindofui: https://kindofui.vercel.app/patterns/compareanswers
+// SPDX-License-Identifier: MIT-0
+'use client';
+import { useEffect, useId, useRef, useState } from 'react';
+import type { ComponentProps, ReactNode } from 'react';
+import './compareanswers.css';
+
+export type ComparedAnswer = {
+  id: string;
+  text: ReactNode;
+  /** The name of the model. It shows only after the choice, so that a name does not decide. */
+  model: string;
+  /** The answer broke off half way. Its button changes to Finish. */
+  broken?: boolean;
+};
+
+const TEXTS = {
+  answer: (letter: string) =&gt; `Answer ${letter}`, use: (letter: string) =&gt; `Use ${letter}`, finish: (letter: string) =&gt; `Finish ${letter}`,
+  neither: 'Use neither', again: 'Compare again', noChoice: 'The chat uses neither answer. Say what was wrong, then ask again.',
+  chosen: (letter: string, who: string) =&gt; `The chat goes on with ${letter}. ${who}.`, wrote: (model: string, letter: string) =&gt; `${model} wrote ${letter}`,
+  broke: (letter: string) =&gt; `Answer ${letter} broke off. Finish it before you compare.`
+};
+
+export type CompareAnswersProps = Omit&lt;ComponentProps&lt;'div'&gt;, 'children'&gt; &amp; {
+  answers: readonly ComparedAnswer[];
+  /** The id of the answer that somebody chose, or null for neither. */
+  onChoose: (id: string | null) =&gt; void;
+  /** Runs for an answer that broke off. */
+  onFinish?: (id: string) =&gt; void;
+  /** Takes the choice back. Leave it out, and there is no such button. */
+  onAgain?: () =&gt; void;
+  /** Your own words, for example in another language. */
+  texts?: Partial&lt;typeof TEXTS&gt;;
+};
+
+/** Two answers to one question, side by side, without the names of the models. */
+export function CompareAnswers({ answers, onChoose, onFinish, onAgain, texts, className = '', ...rest }: CompareAnswersProps) {
+  const t = { ...TEXTS, ...texts };
+  const id = useId();
+  const [choice, setChoice] = useState&lt;string | null&gt;();
+  const result = useRef&lt;HTMLParagraphElement&gt;(null), again = useRef&lt;HTMLButtonElement&gt;(null), first = useRef&lt;HTMLButtonElement&gt;(null), was = useRef(choice);
+  const letter = (i: number) =&gt; String.fromCharCode(65 + i);
+  const done = choice !== undefined;
+
+  // The buttons go away, so the focus goes to the next one, or to the result.
+  useEffect(() =&gt; {
+    if (was.current !== choice) (done ? again.current ?? result.current : first.current)?.focus({ preventScroll: true });
+    was.current = choice;
+  }, [choice, done]);
+
+  const choose = (next: string | null) =&gt; { setChoice(next); onChoose(next); };
+  const at = answers.findIndex(a =&gt; a.id === choice), cut = answers.findIndex(a =&gt; a.broken);
+  const said = choice === null ? t.noChoice : done ? t.chosen(letter(at), answers.map((a, i) =&gt; t.wrote(a.model, letter(i))).join(', and ')) : cut &gt;= 0 ? t.broke(letter(cut)) : '';
+
+  return (
+    &lt;div {...rest} className={`kui-compareanswers ${className}`.trim()}&gt;
+      &lt;div className=&quot;two&quot;&gt;
+        {answers.map((a, i) =&gt; (
+          &lt;div key={a.id} role=&quot;group&quot; aria-labelledby={`${id}-${i}`} className={a.id === choice ? 'on' : undefined}&gt;
+            &lt;b id={`${id}-${i}`}&gt;{t.answer(letter(i))}&lt;/b&gt;
+            &lt;p&gt;{a.text}&lt;/p&gt;
+            {!done &amp;&amp; &lt;button ref={i ? undefined : first} type=&quot;button&quot; className=&quot;b&quot; onClick={() =&gt; a.broken ? onFinish?.(a.id) : choose(a.id)}&gt;{a.broken ? t.finish(letter(i)) : t.use(letter(i))}&lt;/button&gt;}
+          &lt;/div&gt;
+        ))}
+      &lt;/div&gt;
+      &lt;p ref={result} tabIndex={-1} className={!done &amp;&amp; cut &gt;= 0 ? 'st err' : 'st'} role=&quot;status&quot;&gt;{said}&lt;/p&gt;
+      &lt;div className=&quot;row&quot;&gt;
+        {!done &amp;&amp; &lt;button type=&quot;button&quot; className=&quot;b&quot; onClick={() =&gt; choose(null)}&gt;{t.neither}&lt;/button&gt;}
+        {done &amp;&amp; onAgain &amp;&amp; &lt;button ref={again} type=&quot;button&quot; className=&quot;b&quot; onClick={() =&gt; { setChoice(undefined); onAgain(); }}&gt;{t.again}&lt;/button&gt;}
+      &lt;/div&gt;
+    &lt;/div&gt;
+  );
+}</code></pre></div>
+<div class="k-code"><div class="k-ch"><h3>compareanswers.css</h3><button type="button" class="k-btn" data-k-copy aria-label="Copy compareanswers.css">Copy</button></div><pre tabindex="0" role="region" aria-label="compareanswers.css"><code>/* Compare two answers, from kindofui: https://kindofui.vercel.app/patterns/compareanswers
+   SPDX-License-Identifier: MIT-0 */
+.kui-compareanswers { --body: &quot;Figtree&quot;,system-ui,sans-serif; position: relative; overflow-wrap: break-word; color-scheme: light; display: flex; flex-direction: column; padding-bottom: 0; color: #1f2430; font: 13px/1.5 var(--body); gap: 10px; }
+/* fonts used (all on Google Fonts): Figtree */
+.kui-compareanswers, .kui-compareanswers *, .kui-compareanswers *::before, .kui-compareanswers *::after { box-sizing: border-box; }
+.kui-compareanswers button { font: inherit; cursor: pointer; }
+.kui-compareanswers [hidden] { display: none !important; }
+.kui-compareanswers&gt;* { flex: none; }
+.kui-compareanswers .b { min-height: 30px; padding: 4px 11px; border: 1px solid #b9c0cc; border-radius: 7px; background: #fff; color: #1f2430; font: 500 12.5px/1.3 var(--body); white-space: nowrap; }
+.kui-compareanswers .b:hover { background: #f3f5f8; }
+.kui-compareanswers .b.p { background: #1f2430; border-color: #1f2430; color: #fff; }
+.kui-compareanswers .b.p:hover { background: #343b4b; }
+.kui-compareanswers .b:disabled { color: #6b7280; background: #f3f5f8; cursor: default; }
+.kui-compareanswers .row { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
+.kui-compareanswers p { margin: 0; }
+.kui-compareanswers .err { color: #b42318; }
+@media (pointer:coarse) {
+  .kui-compareanswers .b { min-height: 34px; }
+}
+.kui-compareanswers .st { min-height: 20px; color: #3c4454; }
+.kui-compareanswers .st.err { color: #b42318; }
+.kui-compareanswers .two { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+.kui-compareanswers .two&gt;div { display: grid; grid-template-rows: auto 1fr auto; gap: 5px; min-height: 158px; padding: 9px 10px; border: 1px solid #c9ced8; border-radius: 9px; }
+.kui-compareanswers .two&gt;div.on { border-color: #1f2430; box-shadow: inset 0 0 0 1px #1f2430; }
+.kui-compareanswers .two p { line-height: 1.45; }
+.kui-compareanswers .two .b { justify-self: start; }
+.kui-compareanswers .st { min-height: 0; }</code></pre></div>
+<p>This is a React 19 component with TypeScript types. It uses only React and plain CSS. The files are yours, so you can change them.</p>
+</div>
+<div data-k-fw="Vue" hidden>
+<div class="k-code"><div class="k-ch"><h3>Install</h3><button type="button" class="k-btn" data-k-copy aria-label="Copy Install">Copy</button></div><pre tabindex="0" role="region" aria-label="Install" class="k-wrap"><code>npx shadcn add https://kindofui.vercel.app/r/compareanswers.json</code></pre></div>
+<p>Run the command in the folder of your project. It adds one file: <code>src/kindofui/compareanswers.js</code>. <a href="/parts/compareanswers.js" download>Or download the file.</a></p>
+<div class="k-code"><div class="k-ch"><h3>Use in Vue</h3><button type="button" class="k-btn" data-k-copy aria-label="Copy Use in Vue">Copy</button></div><pre tabindex="0" role="region" aria-label="Use in Vue" class="k-wrap"><code>&lt;script setup&gt;
+import './kindofui/compareanswers.js';
+&lt;/script&gt;
+
+&lt;template&gt;
+  &lt;component is=&quot;kui-compareanswers&quot; /&gt;
+&lt;/template&gt;</code></pre></div>
+<p>This is a custom element: one file that makes a new HTML tag. The text and data are fixed until you edit the file. The CSS of your page does not style the parts inside it. A value that a person enters does not go out with your form.</p>
+</div>
+<h2 class="k-h">More in AI patterns</h2>
+<ul class="k-links">
+<li><a href="/patterns/suggestions">Suggested prompts</a><span>Starter cards on an empty screen show what the AI can do. When you tap a card, it fills the input.</span></li>
+<li><a href="/patterns/citations">Inline citations</a><span>Numbered markers link each claim to its source. A preview card lets people check the answer.</span></li>
+<li><a href="/patterns/aisure">How sure the AI is</a><span>The AI read a receipt and filled in a form. A word next to each value says how sure it is: Sure, Check this or Cannot read.</span></li>
+<li><a href="/patterns/aifeedback">Feedback on an answer</a><span>Two small buttons under an answer say good or bad. After a bad vote, people can add a reason or skip it.</span></li>
+<li><a href="/patterns/aishare">Share a chat with a link</a><span>A link shows a chat to other people. Before the link exists, the screen shows which messages it contains and what stays private.</span></li>
+</ul>
+</main>
+<footer class="k-foot"><a href="/#compareanswers">See this pattern in the full library</a></footer>
+<div id="k-say" role="status" style="position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)"></div>
+</div>
+<script>
+document.querySelectorAll('.s-aicm:not([data-started])').forEach(demo => {
+  // An id can be on a page only one time. The second copy gets "-copy2" after each id, the third "-copy3".
+  let copy = 1; while (document.querySelector(`.s-aicm[data-started="${copy}"]`)) copy++;
+  demo.dataset.started = copy;
+  const end = copy > 1 ? '-copy' + copy : '';
+  const own = id => id.endsWith(end) ? id : id + end;
+  demo.querySelectorAll('[id], [aria-labelledby]').forEach(el => {
+    for (const name of ['id', 'aria-labelledby']) if (el.hasAttribute(name)) el.setAttribute(name, el.getAttribute(name).split(' ').map(own).join(' '));
+  });
+  const $ = (s, r = demo) => r.querySelector(s.replace(/#[\w-]+/g, own)), $$ = (s, r = demo) => [...r.querySelectorAll(s.replace(/#[\w-]+/g, own))];
+
+  // compare: the names stay hidden until the choice; an answer that broke off offers Finish
+  (() => { const s = demo; const box = $$('.two > div', s), st = $('.st', s), no = $('.no', s), ag = $('.ag', s); let half = false;
+    const T = ['The lift is out of order. Please use the stairs. It works again on Tuesday.', 'Sorry, the lift is broken. The stairs are on your left. Need help? Ask at the front desk.'], N = ['Fast', 'Careful'], AB = ['A', 'B'];
+    const say = (t, bad) => { st.textContent = t; st.classList.toggle('err', !!bad); };
+    const draw = () => box.forEach((b, i) => { const cut = half && i === 1, u = $('.b', b); b.hidden = false; b.classList.remove('on'); $('p', b).textContent = cut ? T[1].slice(0, 45) : T[i]; u.hidden = false; u.textContent = cut ? 'Finish B' : 'Use ' + AB[i]; });
+    const end = t => { box.forEach(b => { $('.b', b).hidden = true; }); no.hidden = true; ag.hidden = false; say(t); ag.focus({ preventScroll: true }); };
+    box.forEach((b, i) => $('.b', b).addEventListener('click', () => { if (half && i === 1) { half = false; draw(); say('Answer B is complete now.'); return; } b.classList.add('on'); end('The chat goes on with ' + AB[i] + '. ' + N[0] + ' wrote A, and ' + N[1] + ' wrote B.'); }));
+    no.addEventListener('click', () => end('The chat uses neither answer. Say what was wrong, then ask again.'));
+    const again = () => { draw(); no.hidden = false; ag.hidden = true; };
+    ag.addEventListener('click', () => { half = false; again(); say(''); $('.b', box[0]).focus({ preventScroll: true }); });
+    $('.fail', s).addEventListener('click', () => { half = true; again(); say('Answer B broke off. Finish it before you compare.', true); });
+    draw();
+  })();
+});
+</script>
+<script>
+(() => {
+/* ---------- Break it, the button: only the open card and the pattern page have it. The first press loads the tool (src/break/break-it.js) ---------- */
+/* stands under the demo, in one bar with the State menu. code() gives the html, css and js that visitors copy. Returns a switch: true puts the bar in, false takes it out */
+function breakBar(stage, id, code) {
+  if (/^(kinetic|genz)$/.test(id)) return () => {};   /* a moving band of words and a collage: nothing to press, and their words run over the edges on purpose */
+  const root = document.createElement('div'); root.className = 'brk'; root.innerHTML = '<div class="brk-bar"><button type="button" class="brk-open" aria-expanded="false">Break it</button></div><p class="brk-say" role="status">Put this demo under stress. The result is measured here, in your browser.</p>';
+  const open = root.querySelector('button'), line = root.querySelector('p'); let tool = null, menu = null;
+  const load = () => window.kuiBreakIt ? 0 : new Promise((ok, no) => { const s = document.createElement('script'); s.src = '/patterns/break-it.js'; s.onload = ok; s.onerror = () => { s.remove(); no(); }; document.head.append(s); });
+  open.addEventListener('click', async () => { if (!tool) { try { await load(); } catch (_) { root.classList.remove('brk-two'); line.textContent = 'This tool did not load. Check the network, then press the button again.'; return; } root.classList.toggle('brk-two', !!menu); tool = tool || window.kuiBreakIt(stage, id, code, root); } tool(open.ariaExpanded !== 'true'); });
+  return on => { if (!on) { if (tool) tool(false); if (menu) stage.after(menu); root.remove(); return; }
+    menu = stage.parentNode.querySelector('.state-menu'); stage.after(root); if (!menu) return; root.prepend(menu); root.classList.add('brk-two');
+    /* "Long text" is in this bar, where it works together with the other stresses. The State menu keeps it in the code and in the prompt */
+    const o = [...menu.querySelectorAll('option')].find(x => x.textContent === 'Long text'); if (o) o.remove(); };
+}
+const st = document.querySelector('.k-demo .stage'), c = n => { const p = document.querySelector('[data-k-fw="HTML"] pre[aria-label="' + n + '"]'); return p ? p.textContent : ''; };
+breakBar(st, 'compareanswers', () => ({ html: c('HTML'), css: c('CSS'), js: c('JavaScript') }))(true);
+/* ---------- A demo that scrolls and holds nothing to focus: its frame takes the focus, so the arrow keys scroll it in every browser ---------- */
+/* Also on the pattern pages. Only while it scrolls. Copied code does not have it. A card is measured when it comes near the screen, not when the page loads */
+function rollKeys(stages) {
+  const FOC = 'a[href],button,input,select,textarea,summary,[tabindex],[contenteditable=true]', mine = new WeakMap();
+  const rolls = e => { const h = e.scrollHeight > e.clientHeight + 1, w = e.scrollWidth > e.clientWidth + 1; if ((!h && !w) || !e.clientWidth) return false; const c = e.ownerDocument.defaultView.getComputedStyle(e); return (h && /auto|scroll/.test(c.overflowY)) || (w && /auto|scroll/.test(c.overflowX)); };
+  const holds = e => [...e.querySelectorAll(FOC)].some(x => !mine.has(x) && x.tabIndex >= 0 && !x.disabled && x.checkVisibility({ visibilityProperty: true }));
+  function check(st) {
+    /* the keys of a list box or a menu come from its own control */
+    const all = [st, ...st.querySelectorAll('*')], on = all.filter(e => rolls(e) && (mine.has(e) || !e.matches('[tabindex="0"],input,select,textarea,[role=listbox],[role=menu]')) && !e.closest('[aria-hidden=true],[inert]') && !holds(e));
+    for (const e of all) {
+      if (on.includes(e)) { const add = mine.get(e) || {}; mine.set(e, add);
+        if (!e.hasAttribute('role') && /^(DIV|SPAN|PRE|FIGURE)$/.test(e.tagName)) add.role = 'group';
+        if (!e.hasAttribute('aria-label') && !e.hasAttribute('aria-labelledby')) add['aria-label'] = e === st ? 'Demo, scrolls' : 'Part of the demo, scrolls';
+        Object.assign(add, { tabindex: '0', 'data-roll': '' }); for (const k in add) if (e.getAttribute(k) !== add[k]) e.setAttribute(k, add[k]);
+      } else if (mine.has(e) && e !== e.ownerDocument.activeElement) { for (const k in mine.get(e)) e.removeAttribute(k); mine.delete(e); }
+    }
+  }
+  const wait = new Set(), soon = st => { if (!st || wait.has(st)) return; wait.add(st); setTimeout(() => { wait.delete(st); check(st); }, 300); };
+  const size = new ResizeObserver(es => es.forEach(x => soon(x.target)));
+  const words = new MutationObserver(ms => ms.forEach(m => soon((m.target.closest ? m.target : m.target.parentElement).closest('.stage'))));
+  const near = new IntersectionObserver(es => es.forEach(x => { if (!x.isIntersecting) return; near.unobserve(x.target); check(x.target); size.observe(x.target); words.observe(x.target, { childList: true, subtree: true, attributes: true, attributeFilter: ['hidden', 'data-state'] }); }), { rootMargin: '200px 0px' });
+  stages.forEach(st => near.observe(st));
+  return check;
+}
+window.kuiRolls = rollKeys([st]);
+})();
+</script>
+<script>
+(() => {
+  const say = document.getElementById('k-say');
+  document.querySelectorAll('[data-k-copy]').forEach(b => b.addEventListener('click', async () => {
+    const pre = b.closest('.k-code,.k-add').querySelector('pre'); let ok = true;
+    try { await navigator.clipboard.writeText(pre.textContent); } catch (_) { ok = false; const r = document.createRange(); r.selectNodeContents(pre); const s = getSelection(); s.removeAllRanges(); s.addRange(r); }
+    b.textContent = ok ? 'Copied' : 'Press Ctrl+C'; say.textContent = ok ? 'Copied' : 'The text is selected. Press Ctrl+C to copy it.';
+    setTimeout(() => { b.textContent = 'Copy'; say.textContent = ''; }, 2000);
+  }));
+})();
+(() => {
+  const pick = document.getElementById('k-pick'), show = v => document.querySelectorAll('[data-k-fw]').forEach(e => { e.hidden = e.dataset.kFw !== v; });
+  pick.hidden = false; let v = null; try { v = localStorage.getItem('kui-code'); } catch (_) {}
+  const old = [...pick.querySelectorAll('input')].find(i => i.value === v); if (old) old.checked = true;
+  show(pick.querySelector('input:checked').value);
+  pick.addEventListener('change', e => { show(e.target.value); try { localStorage.setItem('kui-code', e.target.value); } catch (_) {} });
+})();
+</script>
+</body>
+</html>

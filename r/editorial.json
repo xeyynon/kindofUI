@@ -1,0 +1,19 @@
+{
+ "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+ "name": "editorial",
+ "type": "registry:item",
+ "title": "Editorial / typography-led",
+ "description": "Big expressive type carries the design. The page looks like a magazine, with kickers, bylines, columns and drop caps.",
+ "categories": [
+  "styles"
+ ],
+ "files": [
+  {
+   "path": "parts/editorial.js",
+   "type": "registry:file",
+   "target": "~/src/kindofui/editorial.js",
+   "content": "// Editorial / typography-led, from kindofui: https://kindofui.vercel.app/patterns/editorial\n// SPDX-License-Identifier: MIT-0\n// Use it as <kui-editorial></kui-editorial>. To change the text or the look, edit \"html\" and \"css\" below, then reload the page.\n{\nconst html = `\n<div class=\"stage s-edit\">\n    <span class=\"kick\">THE WEEKEND ESSAY</span>\n    <h4 role=\"none\">The slow return of the printed page</h4>\n    <div class=\"by\">By Meera Iyer · 8 min read</div>\n    <div class=\"cols\">Independent bookshops reported their best year in a decade, and readers say the reason is simple. A book asks for nothing back: no alerts, no feeds, no streaks to protect.</div>\n  </div>\n`;\n\nconst css = `\n:host { display: block; }\n:host([hidden]) { display: none; }\n:host { --body: \"Figtree\",system-ui,sans-serif; }\n/* fonts used (all on Google Fonts): Figtree, DM Serif Display */\n/* the tag styles of your page do not change this demo */\n.s-edit :where(h4) { all: revert; }\n/* base styles the site gives every demo (scoped to this demo) */\n.s-edit, .s-edit *, .s-edit *::before, .s-edit *::after { box-sizing: border-box; }\n.s-edit { position: relative; height: 290px; border-bottom: 1px solid transparent; overflow: hidden auto; overflow-wrap: break-word; font: 15px/1.55 system-ui, sans-serif; color: #1f2430; color-scheme: light; }\n.s-edit button { font: inherit; cursor: pointer; }\n.s-edit { background: #fbfbf9; color: #111; padding: 20px 22px; display: grid; grid-template-columns: minmax(0,1fr); gap: 10px; align-content: start; }\n.s-edit .kick { font: 700 10px var(--body); letter-spacing: .2em; color: #c0262d; }\n.s-edit h4 { font: 400 36px/.98 \"DM Serif Display\",Georgia,serif; margin: 0; letter-spacing: -.01em; }\n.s-edit .by { font: 11px var(--body); color: #666; border-top: 1px solid #111; border-bottom: 1px solid #ddd; padding: 5px 0; }\n.s-edit .cols { columns: 2; column-gap: 16px; font: 12px/1.5 Georgia,serif; color: #333; }\n.s-edit .cols::first-letter { float: left; font: 400 40px/.8 \"DM Serif Display\",serif; margin: 4px 6px 0 0; color: #111; }\n`;\n\nclass KuiEditorial extends (globalThis.HTMLElement || class {}) {\n  #life = null;\n  connectedCallback() {\n    if (this.#life) return;   // it was only moved\n    const root = this.shadowRoot || this.attachShadow({ mode: 'open' }), { signal } = this.#life = new AbortController();\n    root.innerHTML = '<style>' + css + '</style>' + html;\n  }\n  disconnectedCallback() {\n    queueMicrotask(() => { if (!this.isConnected && this.#life) { this.#life.abort(); this.#life = null; } });\n  }\n}\nif (globalThis.customElements && !customElements.get('kui-editorial')) customElements.define('kui-editorial', KuiEditorial);\n}\n"
+  }
+ ],
+ "docs": "Import src/kindofui/editorial.js, then use <kui-editorial>. Help: https://kindofui.vercel.app/patterns/editorial"
+}

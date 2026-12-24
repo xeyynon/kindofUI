@@ -1,0 +1,13 @@
+/* 12-column grid, from kindofui: https://kindofui.vercel.app/patterns/grid12
+   SPDX-License-Identifier: MIT-0 */
+.kui-grid12 { --mono: "JetBrains Mono",ui-monospace,monospace; position: relative; overflow-wrap: break-word; font: 15px/1.55 system-ui, sans-serif; color: #1f2430; color-scheme: light; }
+/* fonts used (all on Google Fonts): JetBrains Mono */
+.kui-grid12, .kui-grid12 *, .kui-grid12 *::before, .kui-grid12 *::after { box-sizing: border-box; }
+.kui-grid12 button { font: inherit; cursor: pointer; }
+.kui-grid12 [hidden] { display: none !important; }
+.kui-grid12 .bx { background: #fff; border: 1px solid #dfe3ea; border-radius: 6px; }
+.kui-grid12 .cols, .kui-grid12 .g { display: grid; grid-template-columns: repeat(12,1fr); gap: 8px; }
+.kui-grid12 .cols { position: absolute; pointer-events: none; z-index: 1; inset: 0; }
+.kui-grid12 .cols i { background: rgba(229,72,77,.13); }
+.kui-grid12 .g .bx { padding: 6px; font: 9px/1.2 var(--mono); min-height: 30px; min-width: 0; overflow-wrap: anywhere; }
+.kui-grid12 .g > * { min-width: 0; }
