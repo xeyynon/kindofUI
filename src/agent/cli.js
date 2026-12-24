@@ -18,7 +18,7 @@ Exit codes of check: 0 no fault found, 1 a line that the W3C guide asks for fail
 
 function findText(words, get = id => `${ME} get ${id}`) {
   const f = finder(words), l = f.ids.slice(0, 5).map(id => byId.get(id)); if (!l.length) return { ok: false, text: 'Nothing found. We may not have this. Use other words, for example what the part looks like or what it does.' };
-  const names = f.names.slice(0, 4).map(e => `Name without a demo: ${e.name}${e.aka.length ? ` (also called ${e.aka.join(', ')})` : ''}. ${e.def} Closest demo: ${e.closest}.`);
+  const names = f.names.slice(0, 4).map(e => `Name without a demo: ${e.name}${e.aka.length ? ` (also called ${e.aka.join(', ')})` : ''}. ${e.def} Closest demo: ${e.closest}.`); if (f.also.length) names.push(`${names.length ? 'Also' : 'Names without a demo'}: ${f.also.join(', ')}.`);
   const one = (p, i) => `${i + 1}. ${p.title} (${p.id}): ${p.text}${f.why(p.id).length ? `\n   Matches: ${f.why(p.id).join(', ')}` : ''}`;
   return { ok: true, text: `${f.sure ? sentence(f.head) : 'Not sure. ' + f.head}\n\n${names.length ? names.join('\n') + '\n\n' : ''}${l.map(one).join('\n')}\n\nGood for: ${l[0].goodFor || '-'}\nWatch out: ${l[0].watchOut || '-'}\nFacts and code of the first one: ${get(l[0].id)}` };
 }

@@ -51,17 +51,17 @@
         const p = phr.get(i) || phr.set(i, new Map()).get(i), one = new Map(); hit.forEach((k, x) => (docs[i].ph.get(x) || []).forEach(j => one.set(j, Math.max(one.get(j) || 0, k)))); one.forEach((k, j) => p.set(j, (p.get(j) || 0) + k * idf)); }); });
     const all = [...score].map(([i, s]) => { const one = Math.max(0, ...phr.get(i).values()); return { i, it: docs[i].it, s: (s + .8 * one) * (docs[i].it.nodeType ? 1 : .9), cov: cov.get(i) / mass, one: one / mass, two: num.get(i) > 1 }; }).sort((a, b) => b.s - a.s || a.i - b.i); all.words = q.length; return all; }
 
-  /* what the search knows about the words v: { same: exact names, own: exact cards, names: other names worth a look, lead: those of them that belong to the best three
-     answers and are not far below the best card. They stand above the cards. weak: we are not sure }. The other names stay in one short line */
+  /* what the search knows about the words v: { same: exact names, own: exact cards, names: other names worth a look, lead: the best answer of all, if it is a name.
+     Only that one stands above the cards, because the demos must stay in sight. weak: we are not sure }. The other names stay in one short line */
   let last = null;
   function look(v, f) { if (last && last.v === v && last.f === f) return last;
     const hits = [...(exact.get(keyOf(v)) || [])], same = hits.filter(x => !x.nodeType), own = hits.filter(x => x.nodeType), r = rank(v), top = r[0];
-    const names = same.length ? [] : r.filter((x, i) => !x.it.nodeType && (i < 3 || x.s >= top.s * .5 && x.cov >= .3)).slice(0, 3), three = r.slice(0, 3).map(x => x.it), titled = r.words < 3 && f.titled, card = (r.find(x => x.it.nodeType) || { s: 0 }).s;
+    const names = same.length ? [] : r.filter((x, i) => !x.it.nodeType && (i < 3 || x.s >= top.s * .5 && x.cov >= .3)).slice(0, 3), titled = r.words < 3 && f.titled;
     /* how good the best answer is: the share of the words that it holds, the share that one of its phrases holds, and how far it stands above the next answer.
        One word out of three or more is never enough. The limit comes from old searches: under 1, the right thing was among the best three in about 2 of 10.
        Above it, in 6 of 10 of the searches that set the limit, but only in 3 of 10 of others. So the line above the results never says more than "Closest matches" */
     const fit = top ? top.cov + top.one + Math.min(1, r[1] ? top.s / r[1].s - 1 : 1) : 0;
-    return last = { v, f, r, same, own, names: names.map(x => x.it), lead: own.length || titled ? [] : names.filter(x => three.includes(x.it) && x.s >= card * .75).map(x => x.it), weak: !hits.length && !(top && fit >= 1 && (r.words < 3 || top.two)) }; }
+    return last = { v, f, r, same, own, names: names.map(x => x.it), lead: own.length || titled || !names.length || names[0] !== top ? [] : [top.it], weak: !hits.length && !(top && fit >= 1 && (r.words < 3 || top.two)) }; }
   /* the card with that exact name comes first; so does the closest card of a name with no demo, which also makes sure that there is something to see.
      Then the cards stand in the order of the one ranking. A card among its best three is always there. Only one or two words that a card has in its name keep the order of findCards */
   const plain = findCards;
@@ -72,6 +72,8 @@
     if (!first.length && !order.length) k.names.forEach(e => first.push(byId.get(e.to)));
     if (first.length || order.length) f.rank = new Map([...new Set([...first, ...order])].map((a, i) => [a, i + 1]));
     return f; };
+  /* the one name with a full row above the cards, and the names for the short line */
+  const rows = k => { const row = [...k.same, ...k.lead].slice(0, 1); return { row, rest: [...k.same, ...k.names].filter(e => !row.includes(e)) }; };
   /* the line above the results; hit: the cards and names that have exactly these words as a name */
   const both = a => a.length < 3 ? a.join(' and ') : a.slice(0, -1).join(', ') + ' and ' + a[a.length - 1];
   const headOf = (hit, weak) => hit.length === 1 ? 'This is it' + (hit[0].nodeType ? ': ' + title(hit[0]) : '') : hit.length ? 'More than one thing has this name: ' + both(hit.map(x => x.nodeType ? title(x) : x.name)) : weak ? 'We may not have this. These are the closest.' : 'Closest matches';
@@ -88,12 +90,13 @@
       if (!fHead.hidden) { fHead.textContent = 'Closest matches in your saved cards'; res.textContent = res.textContent.replace(/\. (Best|Not sure\. Closest): /, '. Closest: '); } return; }
     const f = findCards(v), k = look(v, f), shown = !fHead.hidden, all = filt === 'all';
     if (!shown && !all) { if (nores.hidden) return; const n = k.same.length + k.names.length; if (n && $('#nores-all').hidden) { norT.textContent = 'Nothing in this section matches. The names list has a match.'; $('#nores-all').hidden = false; } return; }
-    const names = all ? [...k.same, ...k.lead] : [], hit = [...names.filter(e => k.same.includes(e)), ...k.own.filter(a => !a.hidden)];
+    const { row: names, rest } = all ? rows(k) : { row: [], rest: [] }, hit = [...(all ? k.same : []), ...k.own.filter(a => !a.hidden)];
     if (shown) fHead.textContent = headOf(hit, k.weak);
     if (!shown) norT.innerHTML = 'We may not have this. Try other words, ask your AI, or read <a href="/names/">the list of names</a>.';
     box.replaceChildren(...names.map(row));
-    const rest = k.names.filter(e => !names.includes(e)); if (all && rest.length && shown) { const p = el('p', 'kx-more', (names.length ? 'More names' : 'Names') + ' with no demo: '); rest.forEach((e, i) => { const b = el('button', '', e.name); b.type = 'button'; b.dataset.q = e.name; p.append(i ? ', ' : '', b); }); box.append(p); }
-    if (!hit.length) { if (shown) box.append(ask); else nores.append(ask); }
+    const line = el('div', 'kx-line'); if (rest.length && shown) { const p = el('p', 'kx-more', names.length ? 'Also: ' : 'Names with no demo: '); rest.forEach((e, i) => { const b = el('button', '', e.name); b.type = 'button'; b.dataset.q = e.name; p.append(i ? ', ' : '', b); }); line.append(p); }
+    if (!hit.length) { if (shown) line.append(ask); else nores.append(ask); }
+    if (line.childNodes.length) box.append(line);
     if (names.length && shown) box.append(el('h2', 'kx-sub', k.same.length && !k.own.length ? 'Closest cards' : 'Cards with a demo'));
     box.hidden = !box.childNodes.length;
     const says = shown ? fHead.textContent + (names.length ? '. Name with no demo: ' + both(names.map(e => e.name)) : '') : norT.textContent;
