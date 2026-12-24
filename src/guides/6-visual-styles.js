@@ -27,7 +27,7 @@ module.exports = { name: 'Visual styles', items: [
     B: ['the app runs on Android.', 'the team wants ready components.', 'the screen has menus, dialogs and a floating button.'],
     or: [['The app runs only on iPhone and iPad', 'ios'], ['The app is a tool for Windows', 'fluent']], src: ['flat:0'] },
   { a: 'flat', b: 'minimal', t: 'Flat design or minimalism?', u: ['flat design', 'minimalism'],
-    say: 'Flat design takes away depth, and minimalism takes away elements, so a page can be flat, minimal, both or none.',
+    say: 'Flat design takes away depth, and minimalism takes away elements, so a page can be flat, minimal, both or neither.',
     rows: [['What it removes', 'Shadows, gradients and textures', 'Elements, colors and words that the task does not need'],
       ['Can it be loud and full?', 'Yes, such as a screen of bright tiles', 'No'],
       ['Can it have a shadow?', 'No', 'Yes, if it helps'],

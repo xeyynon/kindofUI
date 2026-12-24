@@ -12,7 +12,7 @@ function load(P) {
   const groups = fs.readdirSync(DIR).filter(f => f.endsWith('.js')).sort().map(f => require(path.join(DIR, f)));
   const all = groups.flatMap(g => g.items);
   all.forEach(x => { const no = m => bad.push(`${x.t}: ${m}`), key = [x.a, x.b].sort().join(' ');
-    x.id = slug(x.t); x.names = x.u.map(u => cap(u.replace(/^an? /, '')));
+    x.id = slug(x.t); x.heads = x.h || x.u.map(u => `Use ${u} when`); x.names = x.u.map(u => cap(u.replace(/^an? /, '')));
     [x.a, x.b, ...x.or.map(o => o[1])].forEach(id => byId[id] || no('no card ' + id));
     for (const k of [key, x.id]) { if (seen.has(k)) no('is there twice'); seen.add(k); }
     if (x.or.some(o => o[1] === x.a || o[1] === x.b)) no('"neither" leads back to one of the two');
@@ -71,7 +71,7 @@ ${x.rows.map(r => `<tr><th scope="row">${esc(r[0])}</th><td>${esc(r[1])}</td><td
 </tbody>
 </table>
 <div class="k-two">
-${[x.A, x.B].map((a, k) => `<section aria-labelledby="k-u${k}">\n<h2 class="k-h" id="k-u${k}">Use ${esc(x.u[k])} when</h2>\n${list(a)}\n</section>`).join('\n')}
+${[x.A, x.B].map((a, k) => `<section aria-labelledby="k-u${k}">\n<h2 class="k-h" id="k-u${k}">${esc(x.heads[k])}</h2>\n${list(a)}\n</section>`).join('\n')}
 </div>
 <h2 class="k-h">When neither fits</h2>
 <ul class="k-when">
@@ -112,6 +112,6 @@ ${data.decisions.map(d => `<li><a href="/?tool=which&amp;guide=${d.id}">${esc(d.
 
 /* the short form for AI agents, in p/decisions.md */
 const markdown = P => { const G = load(P), title = id => P.find(p => p.id === id).title;
-  return `\n# Two patterns compared\n\n` + G.all.map(x => `## ${x.t}\n\n${x.say}\n\n${[x.A, x.B].map((a, k) => `- **Use ${x.u[k]} when:** ${a.map(s => s.replace(/\.$/, '')).join('; ')}. See [${title([x.a, x.b][k])}](${[x.a, x.b][k]}.md).`).join('\n')}\n- **When neither fits:** ${x.or.map(([w, id]) => `${w}: [${title(id)}](${id}.md)`).join('; ')}.\n- **Both demos:** ${SITE}/guides/${x.id}\n`).join('\n'); };
+  return `\n# Two patterns compared\n\n` + G.all.map(x => `## ${x.t}\n\n${x.say}\n\n${[x.A, x.B].map((a, k) => `- **${x.heads[k]}:** ${a.map(s => s.replace(/\.$/, '')).join('; ')}. See [${title([x.a, x.b][k])}](${[x.a, x.b][k]}.md).`).join('\n')}\n- **When neither fits:** ${x.or.map(([w, id]) => `${w}: [${title(id)}](${id}.md)`).join('; ')}.\n- **Both demos:** ${SITE}/guides/${x.id}\n`).join('\n'); };
 
 module.exports = { load, pages, markdown };

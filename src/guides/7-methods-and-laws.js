@@ -35,7 +35,7 @@ module.exports = { name: 'Methods and laws', items: [
     A: ['the team does not agree on the names in the menu.', 'the site has many topics and no clear order.', 'you hear that people cannot find things.'],
     B: ['you know the groups and must plan the pages.', 'you move an old site and must not lose a page.', 'several people write the content and need one list.'],
     or: [['You want to show the stages that one person goes through', 'journey'], ['You have two finished menus and many visitors', 'abtest']], src: ['cardsort:0', 'ia:0'] },
-  { a: 'hick', b: 'choiceoverload', t: "Hick's law or choice overload?", u: ["Hick's law", 'choice overload'],
+  { a: 'hick', b: 'choiceoverload', t: "Hick's law or choice overload?", u: ["Hick's law", 'choice overload'], h: ["Think of Hick's law when", 'Think of choice overload when'],
     say: "Hick's law is about the time to find a command in a menu, and choice overload is about doubt when many options look good.",
     rows: [['What grows with more options', 'The time to decide', 'The doubt, and sometimes the number of people who leave'],
       ['Kind of choice', 'A command that people know', 'A product that people must compare'],

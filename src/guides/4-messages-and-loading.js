@@ -26,7 +26,7 @@ module.exports = { name: 'Messages and loading', items: [
     A: ['the news comes from several parts of the app.', 'people must act on the messages.', 'people come back later to look for one.'],
     B: ['the news belongs to one place, such as the inbox.', 'the number alone is enough.', 'you show a status, such as Overdue.'],
     or: [['The message is about the thing that people do now', 'inlinestatus'], ['People press the word to filter a list', 'tagchip']], src: ['notifications:0', 'badge:0'] },
-  { a: 'optimistic', b: 'doublesubmit', t: 'Show success at once or wait for the server?', u: ['success at once', 'a wait for the server'],
+  { a: 'optimistic', b: 'doublesubmit', t: 'Show success at once or wait for the server?', u: ['success at once', 'wait for the server'], h: ['Show success at once when', 'Wait for the server when'],
     say: 'Show success at once for small changes that people can undo, and wait for the server when money or other people are involved.',
     rows: [['What people see after the click', 'The result', 'A busy button that ignores more clicks'],
       ['When it fails', 'The change goes back, with a message and a way to retry', 'Nothing changed yet, and people can try again'],

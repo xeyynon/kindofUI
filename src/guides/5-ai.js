@@ -8,7 +8,7 @@ module.exports = { name: 'AI', items: [
     A: ['you cannot know the question before it comes.', 'the next question depends on the last answer.', 'people do not know the right words and must explain.'],
     B: ['you need the same few facts from everybody.', 'people check all their answers before they send them.', 'the browser can fill in the answers, such as an address.'],
     or: [['The form has many groups of questions', 'stepper'], ['People look for content that exists already', 'searchfirst']], src: ['formlayout:0', 'chat:0'] },
-  { a: 'aisteps', b: 'agentplan', t: 'Show the AI steps or show a plan?', u: ['a list of steps', 'a plan'],
+  { a: 'aisteps', b: 'agentplan', t: 'Show the AI steps or show a plan?', u: ['a list of steps', 'a plan'], h: ['Show the steps when', 'Show a plan when'],
     say: 'Show a plan before an AI changes things, and show the steps after an AI only read and answered.',
     rows: [['When people see it', 'While the AI works, and after it', 'Before the AI starts'],
       ['What the AI does', 'Reads, searches and compares', 'Changes things in other apps'],

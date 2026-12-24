@@ -1,4 +1,4 @@
-/* Comparison pages: buttons and fields. a, b: the two cards. t: the title, and the address of the page. u: the words after "Use".
+/* Comparison pages: buttons and fields. a, b: the two cards. t: the title, and the address of the page. u: the words after "Use". h: the two headings, when "Use ... when" does not fit.
    say: the answer in one sentence. rows: the differences that decide. A, B: "Use it when". or: when neither fits, with a card.
    src: sources of the two cards that help with this choice, as card:number. */
 module.exports = { name: 'Buttons and fields', items: [

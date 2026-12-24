@@ -21,10 +21,10 @@ searchfirst + facets          both   Large lists need one of them first.
 cmdk + searchfirst            both   Both are one field over the page. One runs actions, the other finds content.
 crumbs + stepper              one    Both are a row of words that shows a place. One is a path, the other an order.
 stepper + timeline            both   They look almost the same. One is about now, the other about the past.
-toc + sidebar                 both   Both stand on the left. One stays on the page, the other leaves it.
+toc + sidebar                 one    Both stand on the left. One stays on the page, the other leaves it.
 tabs + tabbar                 one    The names are almost the same.
 tabs + stickynav              one    Many sites draw page links as tabs.
-treeview + accordion          both   Both open and close. The difference is levels inside levels.
+treeview + accordion          one    Both open and close. The difference is levels inside levels.
 disclosure + accordion        both   Both hide text behind a heading.
 fab + button                  one    A round floating button is often used where a plain one is clearer.
 
@@ -36,7 +36,7 @@ bento + cards                 one    Both are grids of tiles. One tells about on
 listdetail + datatable        one    Admin pages choose between them each time.
 kanban + datatable            one    The same tasks fit in both, and many tools offer both.
 pricing + datatable           one    Plans need a short choice or a full comparison.
-parallax + scrolly            both   Both move when people scroll. Only one of them tells something.
+parallax + scrolly            one    Both move when people scroll. Only one of them tells something.
 
 MESSAGES AND LOADING
 empty + errors                both   Both are a screen with no content, for opposite reasons.
@@ -49,12 +49,12 @@ AI
 chat + formlayout             one    Many forms became chats, and got slower.
 aisteps + agentplan           both   Both are a list of steps. One is a record, the other a plan.
 approve + modal               one    Both stop and ask. They differ in who started the action.
-ratings + aifeedback          both   Stars or thumbs.
+ratings + aifeedback          both   Both ask "Was it good?" One is for other customers, the other for your team.
 
 VISUAL STYLES
-glass + liquidglass           both   The names and the looks are close.
+glass + liquidglass           one    The names and the looks are close.
 neu + clay                    one    Both are soft shapes with shadows.
-flat + material               both   Material is often called flat, but it has layers.
+flat + material               one    Material is often called flat, but it has layers.
 flat + minimal                name   People use the two words for the same thing. They are not the same thing.
 neobrutal + brutal            both   The names are almost the same, the looks are not.
 neon + vaporwave              both   Both have a striped sun and a grid.
