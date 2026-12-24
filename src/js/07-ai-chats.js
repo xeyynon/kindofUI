@@ -124,7 +124,7 @@
 // hand over: what the person gets, the place in the line, and a way on when nobody is free
 (() => { const s = $('.s-aiho'); if (!s) return; const pn = $('.pn', s), an = $('.an', s), st = $('.st', s), go = $('.go', s), ml = $('.ml', s), no = $('.no', s), T = an.textContent; let tm;
   const say = (t, bad) => { st.textContent = t; st.classList.toggle('err', !!bad); };
-  const show = (a, b, c) => { const h = [go, ml, no].includes(document.activeElement); go.hidden = !a; go.textContent = a || ''; ml.hidden = !b; no.hidden = !c; if (h && document.activeElement !== document.body && !document.activeElement.checkVisibility()) [go, ml, no].find(x => !x.hidden).focus({ preventScroll: true }); };
+  const show = (a, b, c) => { const f = document.activeElement; go.hidden = !a; go.textContent = a || ''; ml.hidden = !b; no.hidden = !c; if ([go, ml, no].includes(f) && f.hidden) [go, ml, no].find(x => !x.hidden).focus({ preventScroll: true }); };
   const reset = m => { clearTimeout(tm); an.textContent = T; pn.hidden = false; show('Talk to a person'); say(m || ''); };
   const wait = () => { show('', false, true); say('You are number 2 in the line. About 3 minutes.'); tm = setTimeout(() => { say('You are next.'); tm = setTimeout(() => { pn.hidden = true; show('Start again'); an.textContent = 'Meera, support team: Hello, I have your chat and the order. I send the second ₹899 back today.'; say('Meera joined. The assistant does not write now.'); }, 1100); }, 1100); };
   go.addEventListener('click', () => go.textContent === 'Talk to a person' ? wait() : reset());
