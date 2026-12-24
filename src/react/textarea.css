@@ -1,0 +1,4 @@
+.kui-textarea { background: drop; padding: drop; }
+.kui-textarea.bad textarea { border-color: #a8321c; box-shadow: inset 0 0 0 1px #a8321c; }
+.kui-textarea.bad .er:empty+.ct { color: #a8321c; }
+.kui-textarea .sr { margin: 0; }

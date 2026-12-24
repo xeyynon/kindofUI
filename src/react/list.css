@@ -1,0 +1,5 @@
+.kui-list { background: drop; display: block; grid-template-rows: drop; }
+.kui-list .lead { color: #5f5a4f; font-variant-numeric: tabular-nums; }
+.kui-list p { margin: 2px 0; color: #5f5a4f; }
+.kui-list.lines li { padding: 5px 0; }
+.kui-list.lines li:not(:last-child) { border-bottom: 1px solid #cfc8b8; }

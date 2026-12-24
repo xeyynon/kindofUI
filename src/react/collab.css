@@ -1,0 +1,10 @@
+@root { .tb: same; .cur: same; .caret: same; .sel: same; }
+.kui-collab { background: drop; }
+.kui-collab.tb { font-size: 12px; }
+.kui-collab.cur { transition: left .6s,top .6s; }
+.kui-collab.caret { position: static; }
+.kui-collab.sel { position: static; font: inherit; background: color-mix(in srgb,var(--c) 25%,transparent); }
+@media (prefers-reduced-motion:reduce) {
+  .kui-collab.cur { transition: none; }
+  .kui-collab.caret { animation: none; }
+}

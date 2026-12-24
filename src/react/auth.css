@@ -1,0 +1,5 @@
+@root { .otp: same; }
+.kui-auth { background: drop; padding: drop; display: drop; gap: drop; align-content: drop; justify-items: drop; text-align: drop; }
+.kui-auth.panel { display: grid; gap: 8px; justify-items: center; text-align: center; }
+.kui-auth.panel > b { font: 700 17px var(--display); }
+.kui-auth.otp { flex-wrap: wrap; justify-content: center; }
