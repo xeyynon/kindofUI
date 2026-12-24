@@ -120,8 +120,15 @@ cmdk|#cmd-list li>span`;
   const READY = { cutlist: "$('.stage [value=honest]').click()" };
   const WAIT = { doublesubmit: 2500, optimistic: 2500, reserve: 3000, zeigarnik: 300, parkinson: 300, handover: 2600, agentplan: 2600, chat: 1600, lastknown: 2200, delayspin: 1200, skeleton: 1900, streaming: 3500, regenerate: 2500, toolcall: 3000, aisteps: 3000, approve: 1500 };
   const COUNT = { chat: ['.m.u', 'message sent', 'messages sent'], doublesubmit: ['[data-k=yes]+ol li', 'order sent', 'orders sent'], promptbox: ['.fchip', 'file added', 'files added'], optimistic: ['#opt-l li', 'task added', 'tasks added'] };
-  /* the same demo with one usual fault: [the stress that shows it, extra CSS, [code, code without the guard], the fault, the fix] */
-  const WEAK = {};
+  /* the same demo with one usual fault: [the stress that shows it, extra CSS, [a piece of the code, what stands there instead], the fault, the fix] */
+  const WEAK = {
+    settings: ['text', '.s-set .rw{height:46px;overflow:hidden}', 0, 'each row has a fixed height', 'min-height: 46px in place of height'],
+    modal: ['text', '.s-modal .dlg{height:138px;overflow:hidden}', 0, 'the dialog has a fixed height and hides the rest', 'no height, and overflow-y: auto on the layer around the dialog'],
+    datatable: ['long', '.s-tbl table{table-layout:fixed}.s-tbl td{overflow:hidden;text-overflow:ellipsis}', 0, 'long names end in three dots, and nothing shows the rest', 'no text-overflow: ellipsis. Let the table scroll in its own box'],
+    cards: ['narrow', '.s-cards{grid-template-columns:repeat(3,200px)}', 0, 'three columns with a fixed width', 'grid-template-columns: repeat(3, minmax(0, 1fr))'],
+    chat: ['double', '', ['if(e.detail>1)return;', ''], 'the button acts on each click', 'if (event.detail > 1) return; as the first line of the click handler'],
+    splitbtn: ['keys', '.s-sbtn .go{line-height:36px}', ['<button type="button" class="go">Send</button>', '<div class="go">Send</div>'], 'Send is a div with a click handler', 'a button element. The Tab key and Enter then work without more code']
+  };
   /* the words that are added, with a file name that has no place to break. After a sentence comes a new sentence */
   const FILE = 'quarterly_report_final_version_2026.pdf', longer = t => !t ? 'All the extra details are in the file ' + FILE : /[.!?\u2026]$/.test(t) ? `${t} All the extra details are in the file ${FILE}.` : `${t}, with all the extra details in the file ${FILE}`;
   const FOC = 'a[href],button,input:not([type=hidden]),select,textarea,summary,[tabindex],[contenteditable=true]';
@@ -192,16 +199,16 @@ cmdk|#cmd-list li>span`;
   /* a fresh copy of the demo. It stays unseen, with all movement at its end, until it is measured */
   const STILL = '*,::before,::after{animation-duration:.01ms!important;animation-delay:0s!important;animation-iteration-count:1!important;transition-duration:.01ms!important;transition-delay:0s!important;scroll-behavior:auto!important}';
   async function copy(weak) { const c = code(), f = document.createElement('iframe'), W = weak && WEAK[id], fonts = [...document.querySelectorAll('link[rel=stylesheet][href*="fonts.googleapis.com"]')].map(l => l.outerHTML).join('');
-    let js = c.js; if (W && W[2]) { if (!js.includes(W[2][0])) throw new Error('weak: ' + id); js = js.replaceAll(...W[2]); }
+    let { html, js } = c; if (W && W[2]) { if (!(html + js).includes(W[2][0])) throw new Error('weak: ' + id); html = html.replaceAll(...W[2]); js = js.replaceAll(...W[2]); }
     f.className = 'brk-frame'; f.title = 'Demo under stress'; f.style.height = stage.offsetHeight + 'px';
-    f.srcdoc = `<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Demo</title>${fonts}<style>body{margin:0;font:400 16px/1.6 Figtree,system-ui,sans-serif}\n${c.css}\n${W ? W[1] : ''}</style><style id="brk-still">${STILL}</style><body><i id="brk-top" tabindex="-1" style="position:absolute;outline:0"></i>${c.html}<script>{let n=7;Math.random=()=>(n=(n*16807)%2147483647)/2147483647}\n${js.replace(/<\/script/gi, '<\\/script')}<\/script>`;
+    f.srcdoc = `<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Demo</title>${fonts}<style>body{margin:0;font:400 16px/1.6 Figtree,system-ui,sans-serif}\n${c.css}\n${W ? W[1] : ''}</style><style id="brk-still">${STILL}</style><body><i id="brk-top" tabindex="-1" style="position:absolute;outline:0"></i>${html}<script>{let n=7;Math.random=()=>(n=(n*16807)%2147483647)/2147483647}\n${js.replace(/<\/script/gi, '<\\/script')}<\/script>`;
     const ready = new Promise(r => f.addEventListener('load', r, { once: true })); box.append(f); await ready; const d = f.contentDocument, S = d.querySelector('.stage');
     /* a link in a demo goes nowhere: only a jump inside the demo works */
     d.addEventListener('click', e => { const a = e.target.closest('a[href]'); if (!a || e.defaultPrevented) return; e.preventDefault(); const t = d.getElementById((a.getAttribute('href').match(/^#(.+)/) || [])[1]); if (t) t.scrollIntoView({ block: 'nearest' }); });
     d.addEventListener('submit', e => e.preventDefault());
     new f.contentWindow.ResizeObserver(() => { f.style.height = S.offsetHeight + 'px'; }).observe(S); await wait(180); await Promise.race([d.fonts.ready, wait(1500)]); return { f, d, S }; }
   const run = (c, js) => js && c.f.contentWindow.Function('$', js)(s => c.d.querySelector(s));
-  async function stress(c) { const { S, d, f } = c, base = new Map(); for (const x of scan(d).F) base.set(x.node, (base.get(x.node) || '') + x.k); if (on.has('narrow')) f.style.width = '320px'; if (on.has('long')) { run(c, FIRST[id]); lengthen(S); }
+  async function stress(c) { const { S, d, f } = c, base = new Map(); if (!on.has('weak')) for (const x of scan(d).F) base.set(x.node, (base.get(x.node) || '') + x.k); if (on.has('narrow')) f.style.width = '320px'; if (on.has('long')) { run(c, FIRST[id]); lengthen(S); }
     const grow = on.has('text') && big(S); if (grow) grow(); const again = m => { if (on.has('long')) lengthen(S, true); if (grow && m.some(x => [...x.addedNodes].some(n => n.nodeType === 1))) grow(); };
     if (grow || on.has('long')) new f.contentWindow.MutationObserver(again).observe(S, { childList: true, subtree: true });
     await wait(160); const r = scan(d); r.F = r.F.filter(x => { const b = base.get(x.node) || ''; return !(b.includes(x.k) || (x.k === 'spill' && b.includes('cut'))); }); return r; }
