@@ -457,6 +457,22 @@ Paste something like this into Claude Code or any agent that can read the web:
 Read https://kindofui.vercel.app/llms.txt and build my checkout using the error summary and double-submit patterns.
 ```
 
+### Connect an agent with one address
+
+The site has an MCP server. You download nothing and you do not sign in. Its seven tools only read: find, list, get, component code, compare two patterns, decision guides and the review checklist. We do not store the words that your agent sends.
+
+```text
+https://kindofui.vercel.app/mcp
+```
+
+For Claude Code:
+
+```text
+claude mcp add --transport http kindofui https://kindofui.vercel.app/mcp
+```
+
+The online server cannot press the keys of your page. For that, use the file below.
+
 ### Check the keys of your own page
 
 `kindofui.cjs` opens your page in Chrome or Edge, presses the keys of its controls, and compares the result with the W3C guide. It needs Node 20 or newer and no packages. It sends nothing about your page. It opens only files and addresses on your computer. It uses Edge only when it finds no Chrome or Chromium, because Edge connects to Microsoft by itself when it starts. The skill has the same file.
@@ -465,7 +481,7 @@ Read https://kindofui.vercel.app/llms.txt and build my checkout using the error 
 node skills/kindofui/scripts/kindofui.cjs check page.html
 ```
 
-The same file is an MCP server, for agents that use one. Give the agent this command, with the full path of the file:
+The same file is a local MCP server, for agents that use one. Give the agent this command, with the full path of the file:
 
 ```text
 node skills/kindofui/scripts/kindofui.cjs mcp

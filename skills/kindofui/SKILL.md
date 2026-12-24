@@ -10,7 +10,7 @@ metadata:
 
 # kindofui
 
-A free library of UI patterns with working demos. `SCRIPT` below means `scripts/kindofui.cjs` in the folder of this skill. If you cannot run Node, fetch the files in the table.
+A free library of UI patterns with working demos. `SCRIPT` below means `scripts/kindofui.cjs` in the folder of this skill. If you cannot run Node, fetch the files in the table, or use the MCP server at https://kindofui.vercel.app/mcp.
 
 ## 1. Find the pattern
 

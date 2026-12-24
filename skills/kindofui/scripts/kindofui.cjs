@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-/* kindofui, build 1018. One file, Node 20 or newer, no packages. https://kindofui.vercel.app
+/* kindofui, build 1019. One file, Node 20 or newer, no packages. https://kindofui.vercel.app
 
    What it does
      find    finds a UI pattern from plain words, with the same ranking as the search on the site
@@ -35,7 +35,7 @@
    SOFTWARE. */
 'use strict';
 const fs = require('fs'), os = require('os'), path = require('path'), net = require('net'), { spawn, spawnSync } = require('child_process'), { fileURLToPath, pathToFileURL } = require('url');
-const BUILD = 1018;
+const BUILD = 1019;
 const DATA = [
 {"id":"micro","title":"Microinteractions","text":"Small animations that confirm an action happened: a heart that pops, a switch that slides, a button that says \"Copied\".","more":" Click each one.","goodFor":"Confirmation of actions, and a little delight","watchOut":"Slow or flashy effects that delay the task","seenIn":"Twitter/X like, iOS switches, Stripe copy buttons"},
 {"id":"skeleton","title":"Skeleton loading","text":"Grey shimmering shapes show where content will be while it loads, so people see the layout early and the page doesn't jump.","more":" Click Reload.","goodFor":"Content that loads within a few seconds","watchOut":"Very short loads, and screens that already show data, where the last known value is better","seenIn":"YouTube, Facebook, LinkedIn, Swiggy"},

@@ -7,13 +7,15 @@
   const dlg = document.createElement('dialog'); dlg.className = 'agd'; dlg.setAttribute('aria-labelledby', 'ag-t');
   dlg.innerHTML = `<h2 id="ag-t">Use kindofui from an AI agent</h2><p>Give these files to Claude, Cursor or any other AI agent. The agent can find patterns, follow the decision guides and review an interface against the audit. It uses the same facts, prompts and code that you see on this page.</p>`
     + `<h3>Try this prompt</h3><div class="ag-ex"><code>${EX}</code><button type="button" class="ag-copy">Copy</button></div>`
+    + `<h3>Connect your agent with one address</h3><p>This is an MCP server. You download nothing. The agent can search, get the code of a pattern, compare two patterns and read the guides. We do not store the words that it sends.</p><div class="ag-ex"><code>${SITE}/mcp</code><button type="button" class="ag-copy">Copy</button></div>`
+    + `<div class="ag-steps ag-ways"><p><b>Claude Code:</b> type <code>claude mcp add --transport http kindofui ${SITE}/mcp</code></p><p><b>claude.ai:</b> open Settings, then Connectors. Add a custom connector with the address.</p><p><b>Any other agent:</b> add the address as a remote MCP server (Streamable HTTP).</p></div>`
     + '<h3>Install the kindofui skill</h3><ol class="ag-steps"><li><a href="/kindofui-skill.zip" download>Download kindofui-skill.zip</a> (SKILL.md tells an agent when and how to use these files. kindofui.cjs finds patterns and checks keys).</li>'
     + '<li><b>Claude Code:</b> unzip it into your skills folder, so that the file is at <code>~/.claude/skills/kindofui/SKILL.md</code>. Then start a new session.</li>'
     + '<li><b>claude.ai:</b> upload the zip in your Skills settings. Code execution must be on.</li>'
     + '<li><b>Any other agent:</b> give it <a href="/skills/kindofui/SKILL.md" target="_blank" rel="noopener">SKILL.md</a> as instructions. Or give it /llms.txt.</li></ol>'
     + '<h3>Check the keys of your own page</h3><p>The skill has one file for the terminal. It opens your page in Chrome or Edge, presses the keys, and compares the result with the W3C guide. It needs Node 20 or newer and no packages. Your page stays on your computer. Open a terminal in the folder of the skill:</p>'
     + '<div class="ag-ex"><code>node scripts/kindofui.cjs check path/to/page.html</code></div>'
-    + '<p class="ag-mcp">The same file is an MCP server, for agents that use one. Give the agent this command, with the full path of the file:</p><div class="ag-ex"><code>node scripts/kindofui.cjs mcp</code></div>'
+    + '<p class="ag-mcp">The same file is also a local MCP server. It has the key test, which the online one does not have. Give the agent this command, with the full path of the file:</p><div class="ag-ex"><code>node scripts/kindofui.cjs mcp</code></div>'
     + `<h3>The files</h3><ul>${FILES.map(([f, d]) => `<li><a href="${f}" target="_blank" rel="noopener">${f}</a><span>${d}</span></li>`).join('')}</ul>`
     + '<form method="dialog" class="ag-foot"><button>Close</button></form>';
   document.body.appendChild(dlg);
@@ -51,8 +53,8 @@
       if (k === 'download') { const u = URL.createObjectURL(new Blob([t], { type: 'text/markdown' })), a = document.createElement('a'); a.href = u; a.download = 'kindofui.md'; document.body.appendChild(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(u), 1000); flash(it, 'Downloaded'); setTimeout(() => close(), 1100); }
     });
   });
-  $('.ag-copy', dlg).addEventListener('click', e => { const b = e.currentTarget, done = t => { b.textContent = t; setTimeout(() => { b.textContent = 'Copy'; }, 1500); };
-    try { navigator.clipboard.writeText(EX).then(() => done('Copied'), () => done('Copy failed')); } catch (_) { done('Copy failed'); } });
+  $$('.ag-copy', dlg).forEach(c => c.addEventListener('click', e => { const b = e.currentTarget, text = b.previousElementSibling.textContent, done = t => { b.textContent = t; setTimeout(() => { b.textContent = 'Copy'; }, 1500); };
+    try { navigator.clipboard.writeText(text).then(() => done('Copied'), () => done('Copy failed')); } catch (_) { done('Copy failed'); } }));
   dlg.addEventListener('click', e => { if (e.target === dlg) dlg.close(); });
 })();
 
