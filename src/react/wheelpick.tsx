@@ -3,7 +3,8 @@ import { useEffect, useRef, useState } from 'react';
 import type { ComponentProps, KeyboardEvent, ReactNode } from 'react';
 import './wheelpick.css';
 
-const ROW = 36; // the height of a row in the CSS
+// The height of a row. It grows with the text size of the reader.
+const rowOf = (el: HTMLElement) => (el.firstElementChild as HTMLElement | null)?.offsetHeight || 36;
 
 export type WheelColumn = { label: string; values: readonly number[] };
 
@@ -61,7 +62,7 @@ function Wheel({ column: { label, values }, value, format, onPick }: WheelProps)
   useEffect(() => {
     const el = box.current;
     if (!el) return;
-    const turn = () => { if (el.offsetHeight && Math.round(el.scrollTop / ROW) !== at) el.scrollTop = at * ROW; };
+    const turn = () => { if (el.offsetHeight && Math.round(el.scrollTop / rowOf(el)) !== at) el.scrollTop = at * rowOf(el); };
     turn();
     const watch = new ResizeObserver(turn);
     watch.observe(el);
@@ -78,7 +79,7 @@ function Wheel({ column: { label, values }, value, format, onPick }: WheelProps)
 
   return (
     <div ref={box} className="col" tabIndex={0} role="spinbutton" aria-label={label} aria-valuemin={values[0]} aria-valuemax={values.at(-1)} aria-valuenow={value} aria-valuetext={format(value)}
-      onScroll={e => go(Math.round(e.currentTarget.scrollTop / ROW))} onKeyDown={onKeyDown}>
+      onScroll={e => go(Math.round(e.currentTarget.scrollTop / rowOf(e.currentTarget)))} onKeyDown={onKeyDown}>
       {values.map((n, i) => <div key={n} className={i === at ? 'on' : undefined} onClick={() => go(i)}>{format(n)}</div>)}
     </div>
   );
