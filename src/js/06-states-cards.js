@@ -127,3 +127,69 @@ CARD_STATES.chat = {
   Offline: ['the chat and the words in the field', 'read the chat, or send again', 'You are offline. Your words stay in the field.', 'Send again'],
   'No permission': ['the words in the field', 'sign in. The words go out after that', 'Sign in to ask about your orders.', 'Sign in']
 };
+/* the last song goes to the top, and comes back if the menu ends the state */
+const stMove = () => st => { const l = st.querySelector('#dnd'), li = l.lastElementChild, next = li.previousElementSibling; l.prepend(li); return done => done || next.after(li); };
+CARD_STATES.dragdrop = {
+  area: '#dnd', times: 5, bone: '<i></i><i></i>',
+  Empty: ['the title of the list', 'add the first songs', 'No songs yet. Your songs show here.', 'Add songs'],
+  Loading: ['the title and the height of the list', 'read on. Nothing jumps'],
+  Slow: ['the new order on the screen', 'move more songs', 'Still saving the new order.', 'Save again', { area: '', run: stMove() }],
+  Error: ['the new order on the screen', 'save it again', 'The new order is not saved.', 'Save again', { area: '', run: stMove() }],
+  'Long text': ['the full name of each song, beside its handle', 'read it and move it', '', '', { long: { 'Slow Train to Goa': 'Slow Train to Goa, recorded live at the old railway station' } }],
+  Offline: ['the new order. It waits on this device', 'move more songs, or try again', 'You are offline. The order waits here.', 'Try again', { run: stMove() }],
+  'No permission': ['the list. The person can still read it', 'ask the owner', 'Only Asha can change this order.', 'Ask Asha', { area: '', after: 'Asha has your request.' }]
+};
+CARD_STATES.settings = {
+  Loading: ['the name of each setting', 'read them. No switch shows a wrong value', 'Loading your choices\u2026'],
+  Slow: ['the new choice on the screen', 'change other settings', 'Still saving. This is slower than usual.', 'Save again'],
+  Error: ['the value that is really saved', 'try again', 'Push notifications is still off. The change is not saved.', 'Try again', { run: st => { const b = st.querySelectorAll('.sw3')[1]; b.ariaPressed = 'false'; }, act: st => { st.querySelectorAll('.sw3')[1].ariaPressed = 'true'; } }],
+  'Long text': ['the full help text. The switch stays beside it', 'read it all', '', '', { long: { 'A summary every Monday': 'A summary of all comments, tasks and files of the last week, every Monday at 9 in the morning', Language: 'Language of the menus and the emails' } }],
+  Offline: ['each choice, on this device', 'change more. They go out later', 'You are offline. Your choices wait on this device.', 'Try again'],
+  'No permission': ['the value, also when it is locked', 'ask the person who can change it', 'Your company sets the email digest.', 'Ask the admin', { after: 'The admin has your request.', run: st => { const b = st.querySelector('.sw3'); b.disabled = true; return () => { b.disabled = false; }; } }]
+};
+const stRate = () => st => { const b = st.querySelectorAll('#stars button')[3], t = st.querySelector('#star-t'), was = t.textContent; b.click(); t.textContent = '4 of 5'; return done => { if (done) b.click(); else t.textContent = was; }; };
+CARD_STATES.ratings = {
+  area: '.sum,.hist', times: 3, bone: '<i></i><i></i>',
+  Empty: ['the stars to tap. A score of 0 would be wrong', 'give the first rating', 'No ratings yet. Yours can be the first.'],
+  Loading: ['the stars to tap', 'rate before the numbers are here'],
+  Error: ['the stars that the person gave', 'try again', 'Your rating is not saved. Your stars are still here.', 'Try again', { area: '', run: stRate() }],
+  Partial: ['the average and the number of ratings', 'load the rest', 'The bars did not load.', 'Load them', { area: '.hist' }],
+  'Long text': ['the full name of the product', 'read it, then rate', '', '', { long: { 'Rate this product': 'Rate the Aero Glide waterproof walking shoe for wide feet' } }],
+  Offline: ['the stars that the person gave', 'read on, or try again', 'You are offline. Your rating waits on this device.', 'Try again', { run: stRate() }],
+  'No permission': ['the ratings. The person can still read them', 'find the order, then rate', 'Only people who bought this can rate it.', 'Find my order', { area: '', run: st => { const c = [...st.querySelectorAll('#stars button')]; c.forEach(x => { x.disabled = true; }); return () => c.forEach(x => { x.disabled = false; }); } }]
+};
+/* the six boxes with a code; lock: nobody can type in them */
+const stCode = (code, lock) => st => { const c = [...st.querySelectorAll('#otp input')], was = c.map(x => x.value), set = v => c.forEach((x, i) => { x.value = v[i] || ''; }); set(code); c.forEach(x => { x.disabled = !!lock; }); st.querySelector('#otp').classList.remove('ok'); return done => { c.forEach(x => { x.disabled = false; }); if (!done) { set(was); c[5].dispatchEvent(new Event('input')); } }; };
+const stCheck = code => st => { const c = [...st.querySelectorAll('#otp input')]; c.forEach((x, i) => { x.value = code[i] || ''; }); c[5].dispatchEvent(new Event('input')); };
+CARD_STATES.auth = {
+  act: stCheck('481206'),
+  Loading: ['all six digits', 'fix a digit. That starts a new check', 'Checking the code\u2026', '', { run: stCode('481206'), end: stCheck('481206') }],
+  Slow: ['the boxes and the phone number', 'wait, or ask for a new code', 'The SMS is late. It can take 2 minutes.', 'Send a new code', { run: stCode(''), act: 0 }],
+  Error: ['the digits, so the person can compare them', 'fix one digit, or start again', 'This code is wrong. Compare it with the SMS.', 'Clear the code', { run: stCode('481260'), act: st => { stCheck('')(st); st.querySelector('#otp input').focus(); } }],
+  'Long text': ['the full address. It shows a wrong letter', 'read it and check it', '', '', { long: { 'We sent a 6-digit code to +91 98\u2022\u2022\u2022\u2022 4210': 'We sent a 6-digit code to meenakshi.venkataraghavan@example.com' } }],
+  Offline: ['the digits', 'try again with the same code', 'You are offline. The code stays here.', 'Try again', { run: stCode('481206') }],
+  'No permission': ['the reason and the time to wait', 'sign in in another way', 'Too many tries. Wait 15 minutes, or use a passkey.', 'Use a passkey', { run: stCode('481260', 1), after: 'Now use the lock of your device.' }]
+};
+/* a tag that is not saved yet. After the action, the demo adds it as a real tag */
+const stWord = st => ['Prototyping', 'Copywriting', 'Sketching', 'Data tables'].find(w => ![...st.querySelectorAll('li span')].some(x => x.textContent === w)) || 'Typography';
+const stTag = () => st => { const li = document.createElement('li'); li.className = 'state-wait'; li.innerHTML = `<span>${stWord(st)}</span>`; st.querySelector('ul').append(li); return () => li.remove(); };
+CARD_STATES.taginput = {
+  area: 'ul', times: 2, bone: '<i></i><i></i>', act: st => { const f = st.querySelector('input'); f.value = stWord(st) + ','; f.dispatchEvent(new Event('input')); },
+  Empty: ['the field and its label', 'type the first skill', 'No skills yet. Type one, then press Enter.'],
+  Loading: ['the field', 'type a skill before the others are here'],
+  Error: ['the new skill in the list', 'try again', 'The new skill is not saved.', 'Try again', { area: '', run: stTag() }],
+  'Long text': ['every word of the skill, and its remove button', 'read it, or remove it', '', '', { long: { 'User research': 'User research with people who use a screen reader on a phone' } }],
+  Offline: ['the new skill. It waits on this device', 'add more, or try again', 'You are offline. The new skill waits here.', 'Try again', { run: stTag() }],
+  'No permission': ['the new skill, with a mark that it waits', 'ask the admin', 'Only an admin can add new skills.', 'Ask Meera', { area: '', run: stTag(), after: 'Meera has your request.' }]
+};
+CARD_STATES.dashboard = {
+  area: '.kpis,.chart', at: '.main', times: 5, bone: '<i></i><i></i>',
+  Empty: ['the title and the time filter', 'pick a longer time', 'No orders in the last 30 days.', 'Show the last 90 days'],
+  Loading: ['the title and the time filter', 'change the time before the numbers are here'],
+  Slow: ['the title and the time filter', 'pick a shorter time, or load again', 'Still counting. A shorter time is faster.', 'Load again'],
+  Error: ['the title and the time filter', 'try again', 'The numbers did not load.', 'Try again'],
+  Partial: ['the numbers that are here', 'load only the chart again', 'The chart did not load. The numbers above are complete.', 'Load the chart', { area: '.chart' }],
+  'Long text': ['every digit of a number', 'read it and compare', '', '', { long: { '\u20b94.2L': '\u20b94,21,36,508', Revenue: 'Revenue before tax' } }],
+  Offline: ['the last numbers, with their time', 'read them, or try again', 'You are offline. Numbers from 10:42.', 'Try again'],
+  'No permission': ['the numbers that this person may see', 'ask for access', 'Only the finance team sees the revenue.', 'Ask Meera', { area: '', after: 'Meera has your request.' }]
+};

@@ -8,7 +8,7 @@
 .state-off,[data-state] :is(.bad,.fail){display:none!important}
 .state-box,.state-line{font:500 12.5px/1.45 system-ui,sans-serif;color:#1f2430;text-align:left}
 .state-box p,.state-line p{margin:0;outline-offset:2px}
-.state-box:not(tbody){display:grid;gap:8px;justify-items:start;width:100%;padding:10px}
+.state-box:not(tbody){display:grid;gap:8px;align-content:start;justify-items:start;width:100%;padding:10px}
 tbody.state-box p{padding-top:8px;white-space:normal}
 .state-line{position:sticky;bottom:0;left:0;flex:none;display:flex;flex-wrap:wrap;gap:4px 12px;align-items:center;justify-content:space-between;width:100%;padding:6px 10px;background:#fff}
 .state-line p{flex:1 1 120px}
@@ -27,6 +27,7 @@ div.state-bones i:first-child{width:52%}div.state-bones i{width:18%}
 .s-tbl[data-state="Long text"] td:not(.n){white-space:normal}
 .s-tbl .state-box td:not([colspan]){padding-block:10.5px}
 .s-sf[data-state] li b{min-width:0}
+.s-sf .state-line{position:static;padding-block:0}
 .s-ntf .state-line{border-top:1px solid #e5e8ee}
 .s-ntf[data-state="Partial"] .nt:nth-of-type(n+4){display:none}
 .s-pb[data-state]:not([data-state="Normal"],[data-state="Long text"]) .after{display:none}
@@ -49,4 +50,23 @@ div.state-bones i:first-child{width:52%}div.state-bones i{width:18%}
 .s-collab[data-state]:not([data-state="Normal"],[data-state="Long text"]) .doc{height:calc(100% - 122px);overflow:auto}
 .s-collab:is([data-state="Empty"],[data-state="Loading"],[data-state="Error"],[data-state="Offline"]) :is(.cur,.caret,.avs){display:none}
 .s-chat .state-line{bottom:-10px}
-
+.s-dnd .state-line,.s-set .state-line,.s-dash .state-line,.s-tagin>.state-line{padding:0;background:none}
+.s-dnd[data-state]:not([data-state="Normal"])>small{display:none}
+.s-dnd[data-state]:not([data-state="Normal"],[data-state="Long text"]) ol{gap:2px}
+.s-dnd[data-state]:not([data-state="Normal"],[data-state="Long text"]) li{padding-block:0}
+.s-dnd[data-state="No permission"] .h{visibility:hidden}
+.s-set[data-state]:not([data-state="Normal"]) .dz{display:none}
+.s-set[data-state="Loading"] :is(.sw3,select){visibility:hidden}
+.s-set[data-state] .sw3:disabled{opacity:.5}
+.s-rate :is(.state-line,.state-box){grid-column:1/-1}
+.s-rate[data-state="Partial"] .state-box{grid-column:auto}
+.s-rate[data-state="Empty"] .state-box{justify-items:center}
+.s-auth[data-state]:not([data-state="Normal"],[data-state="Long text"]) :is(.st,.or,.alt){display:none}
+.s-auth .state-line{flex-direction:column;gap:8px;text-align:center;padding:0}
+.s-auth .state-line p{flex:none}
+.s-tagin:is([data-state="Error"],[data-state="Offline"],[data-state="No permission"]) .h{display:none}
+.s-tagin .state-wait{padding-right:9px;background:none;outline:1px dashed #868e9c;outline-offset:-1px}
+.s-tagin[data-state="Long text"] li{height:auto;min-height:28px}
+.s-tagin[data-state="Long text"] li span{white-space:normal}
+.s-dash[data-state="Long text"] .kpis{grid-template-columns:repeat(auto-fit,minmax(110px,1fr))}
+.s-dash[data-state="No permission"] .kpi:first-child :not(:first-child){visibility:hidden}
