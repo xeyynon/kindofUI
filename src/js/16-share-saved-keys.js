@@ -129,7 +129,6 @@
     $('#nores-clear').hidden = !v;
     noresT.textContent = saved.size ? 'No saved cards match that search.' : 'Nothing saved yet. Press Save on any card to keep it here. Saved cards stay in this browser.';
   };
-  qi.addEventListener('input', () => applyFilter());
   applyFilter();
 })();
 

@@ -219,7 +219,7 @@ function applyFilter() { const v = qi.value.trim(), f = v ? findCards(v) : null;
 function sayFound(f, list) { if (list.length) res.textContent += `. ${f.sure ? 'Best' : 'Not sure. Closest'}: ${list.slice(0, 3).map(a => $('h3', a).firstChild.textContent.trim()).join(', ')}`; }
 /* While searching, main is one flat grid (CSS .wrap.searching), so a card's place is its rank and not its section */
 function rankSections(v) { $('.wrap').classList.toggle('searching', !!v); }
-qi.addEventListener('input', applyFilter);
+qi.addEventListener('input', () => applyFilter());   /* later files put more work around applyFilter: this one listener runs all of it, once for each key */
 $$('nav.index button').forEach(b => b.addEventListener('click', () => { filt = b.dataset.f; $$('nav.index button').forEach(x => { x.classList.toggle('on', x === b); x.setAttribute('aria-pressed', x === b); }); applyFilter();
   const t = qi.value.trim() ? $('#content') : filt === 'all' || (CAT && (filt === 'compare' || filt === 'tools')) ? $('header.top') : document.getElementById(filt); if (t) t.scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth', block: 'start' }); }));
 applyFilter();
