@@ -77,10 +77,10 @@ Command bar||toolbar|A bar with the main commands of a page and a button for mor
 Ribbon||toolbar|A wide toolbar with tabs. Each tab holds groups of commands.|big toolbar with tabs in an office program; icons grouped under home and insert; + labelled clusters swaps organize hundreds excel|p
 Palette window|utility window|toolbar|A small window with tools that stays on top of the main window.|floating box of brushes and tools; small tool window in a drawing program; + swatches artwork anywhere|p
 Inspector window||settings|A panel that shows the properties of the selected item, and lets people change them.|side panel that changes the size and colour of what I select; details of the selected object; + height whatever adjust exact|p
-Home Screen quick actions||dropdown|A short menu that opens when people hold an app icon.|hold the app icon to see shortcuts; menu from an icon on the phone home page; + launcher selfie launching|a
+Home Screen quick actions||contextmenu|A short menu that opens when people hold an app icon.|hold the app icon to see shortcuts; menu from an icon on the phone home page; + launcher selfie launching|a
 App Shortcut||cmdk|A key function of an app that people can start from search, by voice or from a button.|start one task without opening the app; ask the phone to run part of an app; + siri spotlight phrase straight reorder coffee|a
 Dock menu||dock|A menu that opens from an app icon in the dock.|right click the icon at the bottom of a mac; list of open windows from the dock icon; + rising macbook quit recent|a
-Share sheet|activity view|dropdown|A panel with the apps and the actions to which people can send an item.|panel with apps to send a photo to; choose who to share with on a phone; + tray contact faces whatsapp airdrop|a
+Share sheet|activity view|bottomsheet|A panel with the apps and the actions to which people can send an item.|panel with apps to send a photo to; choose who to share with on a phone; + tray contact faces whatsapp airdrop|a
 Keyboard shortcut||cmdk|A set of keys that starts a command without the mouse.|ctrl and a letter to save; press keys to do it faster; + combo written faintly quicker|wp
 Keyboard mnemonic|access key|cmdk|A letter in a label that people press on the keyboard to use that control.|underlined letter in a menu; press alt and the letter; + beneath desktop|p
 # Messages and windows
@@ -92,7 +92,7 @@ Speech bubble|speech balloon|chat|A rounded shape with a tail that shows what a 
 Action sheet||modal|A panel with choices about the action that people just started, often at the bottom of a phone.|delete or cancel choices sliding up on an iphone; list of buttons at the bottom after a tap|a
 Bottom sheet|partial bottom sheet|scrim|A panel that slides up from the bottom edge and holds extra content.|panel that comes up from the bottom; pull up card over a map; + grab higher|g
 Side sheet||sidebar|A panel at the side edge that holds extra content or controls.|panel that slides in from the right; details open at the side of the page; + glides cart|g
-Sheet||scrim|A panel over the page for one short task.|page that slides over the page I was on; card that covers most of the screen; + peeking throw|a
+Sheet||bottomsheet|A panel over the page for one short task.|page that slides over the page I was on; card that covers most of the screen; + peeking throw|a
 Panel||modal|A box that holds one group of content or controls, in a page or above a window.|boxed area with its own title; floating box with options; + dashboard tidy|aup
 Hover card|hoverbox|tooltip|A small card with a preview that opens when the pointer stays on a link or a name.|preview when I put my mouse on a username; small profile card on hover; + mini bio fades moment peek wrote|p
 Interstitial page|interstitial, interstitial webpage|fullscreen|A page that shows before the page that people want.|full page ad before the article; page in between that I must skip; splash page; + promo|p
@@ -101,10 +101,10 @@ Pop-up ad||darkpat|An advertisement that opens in its own window or over the pag
 Paywall||pricing|A block that asks for money before people can read or see the rest.|article cut off until I subscribe; pay to keep reading; + fading story midway charge newsletter magazine|p
 Cookie banner|cookie consent|darkpat|A message that asks if the site can store cookies.|accept all or reject; box about cookies at the bottom of every site; + decline gdpr|un
 Banner||notifications|A message in a strip across the top of the page.|strip at the top with news; bar over the header that says something; + event promote shipping shopper|wsne
-Notification banner|notification message|notifications|A box at the top of a page that tells people about something outside their task.|important notice above the page title; message box that says your account changed; + success fresh application deadline|u
+Notification banner|notification message|banner|A box at the top of a page that tells people about something outside their task.|important notice above the page title; message box that says your account changed; + success fresh application deadline|u
 Site alert|global alert, announcement banner|notifications|A strip on every page of a site for urgent news.|storm warning on top of every page; whole site notice about an outage; + everywhere wherever snow|snu
-Phase banner||notifications|A strip that says that a service is new and still in test.|beta label at the top; this is a new service strip; + alpha carries opinions yet|u
-Outage banner|maintenance banner|errors|A strip that says that a service is down, or when it will be down.|sorry we are down tonight; planned work on the site message; + orange sunday repairs offline|u
+Phase banner||banner|A strip that says that a service is new and still in test.|beta label at the top; this is a new service strip; + alpha carries opinions yet|u
+Outage banner|maintenance banner|banner|A strip that says that a service is down, or when it will be down.|sorry we are down tonight; planned work on the site message; + orange sunday repairs offline|u
 Info bar||inlinestatus|A bar inside a window with a message and sometimes a button. It does not stop the work.|thin bar under the browser tabs that asks something; yellow bar inside the app; + slim tool restore password|cp
 Callout|summary box, highlight box|inlinestatus|A box in the text that makes an important point easy to see.|boxed note inside an article; tip box between paragraphs; + amid stress lesson|npse
 Inset text||editorial|Text that is set apart from the other text by a line or an indent.|paragraph with a line on the left; indented part of the page; + quote passage thick slightly normal|u
@@ -116,7 +116,7 @@ Timeout warning|timeout modal|modal|A message that says that the session will en
 Live region||inlinestatus|A part of the page that a screen reader announces when it changes.|make the screen reader say new text; tell blind users that something changed; + invisible aria html spoken|w
 Status message||inlinestatus|A message about a result or progress that people get without a move of focus.|says five results found after a search; item added text; + 3 cart quietly everyone|w
 Splash screen||loaders|A screen with a logo that shows while an app starts.|logo when I open the app; first picture before the program is ready; + centerd launch fades|p
-Loading screen||loaders|A full screen that shows while content loads.|wait screen in a game; whole page with a spinner; + maybe tips ready disappears players entertained download|p
+Loading screen||splash|A full screen that shows while content loads.|wait screen in a game; whole page with a spinner; + maybe tips ready disappears players entertained download|p
 Lock screen||fullscreen|The screen that a device shows before people unlock it.|clock and photo before I enter my code; screen when the phone is locked; + wallpaper fingerprint strangers|p
 Snippet||cards|A small view with the result of a voice request or a shortcut.|little answer card from the voice assistant; result box after I ask the phone; + compact siri spotlight|ap
 # Navigation
@@ -126,7 +126,6 @@ Section navigation|sub navigation|sidebar|Links to the pages in one part of a si
 Skip link|skip to content|link|A hidden link that shows on the first press of Tab and jumps to the main content.|link that appears when I press tab; jump past the menu with the keyboard; + leaps spare forty|un
 Back link||link|A link at the top of a page that goes to the page before.|small arrow and the word back; go to the last question in a form; + chevron applicants earlier|u
 Sequential navigation||infinite|Links to the previous page and the next page of a series.|previous and next links at the bottom of an article; go to the next chapter; + lesson students tutorial|u
-Page control|pips pager|carousel|A row of small dots that shows how many pages there are and which one is open.|dots under the pictures; little circles that show which slide I am on; + centerd swipeable onboarding remains|ac
 Load more||infinite|A button that adds more items to the end of a list.|button at the end of the list for more results; press to see the next ones; + beneath final batch twenty demand|p
 Language selector|language toggle, language navigation|dropdown|A control that changes the language of the page.|read this page in french; choose my language at the top; + globe en fr spanish serve countries|sdu
 Organisation switcher||dropdown|A control that changes the organisation or the account that people work in.|switch between my work accounts; change company at the top of the app; + workspace login clients|u
@@ -170,7 +169,7 @@ Badge|info badge, notification badge|badge|A small mark on an icon that shows a 
 Chip||tagchip|A small, rounded item for a choice, a filter or a contact.|small rounded buttons under a search box; rounded label with an x; + optional shoppers|gp
 Divider|separator, horizontal rule|cards|A thin line between two groups of content.|line across the page; thin grey line between rows|gsewn
 Heading||aria|A title for a part of a page.|big words above a section; title of a paragraph; + bolder begins essay h2|wd
-Block quote|block quotation|editorial|A long quote that is set apart from the other text.|words of someone else moved to the right; long quote in an article; + indented passage italics source flow cite essay|mwnep
+Block quote|block quotation|pullquote|A long quote that is set apart from the other text.|words of someone else moved to the right; long quote in an article; + indented passage italics source flow cite essay|mwnep
 Pull quote||editorial|A line from the article that is repeated in large type to catch the eye.|big sentence from the text in the middle of a magazine page; large quote between columns; + oversized phrase juicy skimmers interview exciting|p
 Initial|drop cap|editorial|A large first letter at the start of a text.|huge first letter like in old books; first letter that is three lines tall; + giant capital wrapping decorates react story begin fairy tale|p
 Byline||editorial|A line that gives the name of the writer of an article.|by and the author name; who wrote this line; + reporter credit journalist blog|p
@@ -227,7 +226,7 @@ Status bar||inlinestatus|A thin strip with small facts, such as the time, or the
 Web view|iframe|cards|An area in an app or a page that shows another web page.|website inside an app; page within a page; + embed youtube|am
 Canvas||threed|An area on which a script draws pictures, such as a graph or a game.|blank area for a drawing made with code; space where a game is drawn; + pixel painted javascript redraws motion signature pad|mp
 Notification area|system tray|notifications|The part of the taskbar that shows small status icons and the clock.|small icons near the clock; corner with wifi and sound; + reveal volume battery antivirus glance|p
-Adjustment handle||dragdrop|A small box on the edge of a selected item that people drag to change its size.|resize handle; little squares around a picture; pull the corner to make it bigger; + crop scale|p
+Adjustment handle||splitter|A small box on the edge of a selected item that people drag to change its size.|resize handle; little squares around a picture; pull the corner to make it bigger; + crop scale|p
 Marching ants||dragdrop|A moving dashed line around a selected area.|dotted line that moves around my selection; dashes that crawl around a cut out part; + animated region travelling deselect cells pixels copied|p
 Drop shadow||neu|A dark, soft shape below an item that makes it look raised.|shadow under a card; makes a box look like it floats; + blurry seems flat depth|p
 White space||minimal|The empty area around and between items.|empty room between things; air around the text; + breathing calm fewer crowded clean premium|m
@@ -247,7 +246,7 @@ Media player|video, media playback|cards|A player for sound or video, with play,
 Picture-in-picture|PiP|fab|A small video window that stays on top while people do other things.|tiny film in the corner while I work; video keeps playing over other apps; + mini movie else lecture|p
 Autoplay||a11y|Video or sound that starts without a press on play.|film starts by itself; sound plays when I open a site; + clip muted loops hero|p
 Closed captions|captions, subtitles|a11y|Text on a video that shows the speech and the important sounds.|words at the bottom of a film; read what they say with the sound off; + movie deaf viewers|wpm
-Transcript||a11y|The full text of a video or a sound recording.|read the podcast as text; all words of the video on the page; + written script clip listening students quote lecture|w
+Transcript||mediaplayer|The full text of a video or a sound recording.|read the podcast as text; all words of the video on the page; + written script clip listening students quote lecture|w
 Audio description||a11y|A voice that tells what happens in the picture of a video.|voice that explains the scene for blind people; extra sound track about the pictures; + narration narrator speaks quiet gaps viewers movie|w
 Text alternative|alternative text, alt text|image|A text that says what a picture shows, for people who cannot see it.|words read aloud instead of a photo; describe an image for blind users; + img spoken sight|w
 Thumbnail||image|A small version of a picture or a video.|tiny pictures to choose from; small preview of a film; + stamp sized viewers|p
@@ -341,7 +340,7 @@ Changelog|release notes|timeline|A list of the changes in each version of a prod
 /* Other names for our cards, for search only ("Also called" on the card is AKA in 14-search-filter.js) */
 const CARD_NAMES = `
 crumbs|breadcrumb, breadcrumb navigation, breadcrumb bar
-carousel|slide show, image rotator, flip view, card carousel
+carousel|slide show, image rotator, flip view, card carousel, page control, pips pager
 modal|modal dialog, modal window, dialog box, pop-up window, popup, pop-up notification
 rangeslider|slider, track bar, multi-thumb slider
 numstep|stepper, number box, spin control, numeric updown, spinner
@@ -380,7 +379,7 @@ cmdk|command palette
 chat|online chat
 hamburger|hamburger button
 mega|mega menu
-dragdrop|drag and drop
+dragdrop|drag and drop, drag handle, grip
 navrail|navigation rail
 splitbtn|split button
 disclosure|progressive disclosure

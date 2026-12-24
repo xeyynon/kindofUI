@@ -116,9 +116,26 @@ ratings|.you>span
 auth|.sub
 dashboard|.kpi>span:first-child
 timeline|li>b
-cmdk|#cmd-list li>span`;
+cmdk|#cmd-list li>span
+contextmenu|li b
+hovercard|.cd b,.cd small,p:not([class])
+calendar|.ag li>span
+gallery|#gal-t
+comments|li b,li p
+inlineedit|.v
+cookies|.ask p,.pg p
+mediaplayer|.t,.tx span
+timelimit|.pg>b,.pg>p:first-of-type
+listbuilder|li
+bottomsheet|.sh li b,.pg p
+actionsheet|.tx,.to
+banner|.bn b
+pullquote|h4,.ar p:not(.pq)
+splitter|.a li,.z p
+columnview|li,.inf b
+onepage|section p`;
   /* the main action: the number of its button. once = a second quick click must change nothing. twice = a switch, or a step that a person can want two times */
-  const ONCE = `agentplan agentundo aiaccess aibackground aicontext:1 aiimage:3 aimemory:2 ailimits:2 airules aischedule:1 aishare=.go aisteps:1 aisure:1 approve:1 badge:2 chat compareanswers darkpat delayspin doublesubmit:1 facets focusafter:2 formlayout goalgradient handover inlinestatus:1 labels:3 lastknown optimistic password:2 promptbox:1 pulltorefresh radio regenerate:2 reserve:4 select splitbtn stepper:1 streaming:1 suggestedit suggestions swipe:1 taginput textarea toolcall:1 validation cutlist=.more`, TWICE = `aifeedback avatar bubblemenu colorblind datatable datepicker dragdrop dropdown fab:3 fluent grid12 hamburger image infinite:4 ios mega micro neu notifications numstep:1 scrim:3 sidedoc:1 skeuo tagchip toolbar:1 tooltip voice:1 zeigarnik parkinson:2 button:2`;
+  const ONCE = `agentplan agentundo aiaccess aibackground aicontext:1 aiimage:3 aimemory:2 ailimits:2 airules aischedule:1 aishare=.go aisteps:1 aisure:1 approve:1 badge:2 chat compareanswers darkpat delayspin doublesubmit:1 facets focusafter:2 formlayout goalgradient handover inlinestatus:1 labels:3 lastknown optimistic password:2 promptbox:1 pulltorefresh radio regenerate:2 reserve:4 select splitbtn stepper:1 streaming:1 suggestedit suggestions swipe:1 taginput textarea toolcall:1 validation cutlist=.more listbuilder=.add bottomsheet=li:nth-child(2)>button actionsheet=.sv banner=.x splitter columnview=li splash=.go anchorpick=input hovercard=a timepicker=li gallery=li>button cookies=.no inlineedit=.ed timelimit=.yes`, TWICE = `aifeedback avatar bubblemenu colorblind datatable datepicker dragdrop dropdown fab:3 fluent grid12 hamburger image infinite:4 ios mega micro neu notifications numstep:1 scrim:3 sidedoc:1 skeuo tagchip toolbar:1 tooltip voice:1 zeigarnik parkinson:2 button:2 contextmenu=.mo calendar=.nx comments=.re mediaplayer=.mu`;
   /* not offered: the demo is a fixed poster or a moving band, or the action changes nothing that this script can see */
   const NOT = { threed: 'long', focusafter: 'double', swiss: 'text', vaporwave: 'text' };
   /* first: what brings the words, or the action, on the screen. wait: ms until the action is done. count: what one action adds */
