@@ -88,12 +88,12 @@ module.exports = {
   bs.forEach((b, i) => b.addEventListener('click', () => { one(b); at.forEach((x, k) => x.classList.toggle('why3', k === i)); say.textContent = words[i] + ' The line with a color says it.'; }));
 })();` },
   journey: { only: 'The buttons for the stages are', html: h => h + bar('Look at a stage', ['Discover', 'Sign up', 'First use', 'Pay', 'Renew'], 'Press a stage to read what happens there.', 'none'), css: BAR + `
-.s-jm .g5 > .here3, .s-jm .dt2.here3 { outline: 2px solid #1f2430; outline-offset: 1px; }
+.s-jm .g5 > .here3, .s-jm .dt2.here3 { outline: 2px solid #3557e0; outline-offset: -2px; }
 `, js: USE + `
   keys(document.querySelector('.s-jm'), 'The journey, stage by stage');
   const g = [...document.querySelector('.s-jm .g5').children], feel = all('.s-jm .dt2'), rows = [0, 6, 14, 20].map(i => g.slice(i + 1, i + 6)), heads = rows[0];
   bs.forEach((b, i) => b.addEventListener('click', () => { one(b); rows.forEach(r => r.forEach((x, k) => x.classList.toggle('here3', k === i && x.textContent.trim() !== ''))); feel.forEach((x, k) => x.classList.toggle('here3', k === i));
-    const t = k => rows[k][i].textContent, pain = t(2), idea = t(3); say.textContent = heads[i].textContent + ': the person ' + t(1).charAt(0).toLowerCase() + t(1).slice(1) + ' and feels ' + feel[i].textContent.toLowerCase() + '.' + (pain ? ' Problem: ' + pain.toLowerCase() + '. Idea: ' + idea.toLowerCase() + '.' : ' No problem here.'); }));
+    const t = k => rows[k][i].textContent, pain = t(2), idea = t(3); say.textContent = heads[i].textContent + '. Doing: ' + t(1).toLowerCase() + '. Feeling: ' + feel[i].textContent.toLowerCase() + '.' + (pain ? ' Problem: ' + pain.toLowerCase() + '. Idea: ' + idea.toLowerCase() + '.' : ' No problem here.'); }));
 })();` },
   timeline: { only: 'The two buttons are', html: h => h + bar('Order', ['Newest first', 'The parcel arrives'], 'Each event has its time. People cannot move the parcel, they can only look.', false), css: BAR, js: USE + `
   const ol = document.querySelector('.s-tl ol'), last = ol.lastElementChild, cur = document.querySelector('.s-tl .cur'); bs[0].setAttribute('aria-pressed', 'false');
