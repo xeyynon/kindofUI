@@ -1,5 +1,5 @@
 /* ---------- AI cards about what comes before and after one answer. s-aic holds the parts that they share. ---------- */
-.s-aic{background:#fff;color:#1f2430;padding:16px 18px 52px;font:13px/1.5 var(--body);display:grid;gap:8px;align-content:start}
+.s-aic{background:#fff;color:#1f2430;padding:16px 18px 0;font:13px/1.5 var(--body);gap:8px}
 .s-aic .st{min-height:20px;color:#3c4454}
 .s-aic .st.err{color:#b42318}
 .s-aic .sm{font-size:12px;color:#5b6475}
@@ -9,7 +9,7 @@
 .s-aihs .ls,.s-aihs .op{display:grid;gap:8px}
 .s-aihs li button{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:0 10px;width:100%;min-height:31px;align-items:center;padding:4px 0;border:0;border-top:1px solid #e9ecf1;background:none;color:#1f2430;font:13px/1.45 var(--body);text-align:left}
 .s-aihs li button:hover b{text-decoration:underline;text-underline-offset:3px}
-.s-aihs li b{font-weight:500;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.s-aihs li b{font-weight:500;overflow-wrap:anywhere}
 .s-aihs li .sm{white-space:nowrap}
 .s-aihs li .in{grid-column:1/-1;font-size:12px;color:#475063}
 .s-aihs mark{background:#ffe9a8;color:inherit}
@@ -43,7 +43,7 @@
 .s-aisu .wy{grid-column:2/-1;min-height:38px;font-size:12px;color:#475063}
 .s-aisu .row{grid-column:1/-1}
 
-.s-aitc .tg{justify-self:start;display:flex;align-items:center;gap:6px;min-height:28px;padding:0;border:0;background:none;color:#475063;font:500 13px var(--body);text-align:left}
+.s-aitc .tg{align-self:start;display:flex;align-items:center;gap:6px;min-height:28px;padding:0;border:0;background:none;color:#475063;font:500 13px var(--body);text-align:left}
 .s-aitc .tg[aria-expanded="true"] svg{transform:rotate(180deg)}
 .s-aitc .tg.err{color:#b42318}
 .s-aitc dl{margin:0;padding:9px 11px;border:1px solid #d6dae1;border-radius:8px;display:grid;grid-template-columns:68px minmax(0,1fr);gap:4px 8px;font-size:12px}
@@ -51,7 +51,7 @@
 .s-aitc dd{margin:0}
 .s-aitc code{font:11.5px/1.5 var(--mono);overflow-wrap:anywhere}
 .s-aitc .tx{font-size:14px}
-.s-aitc .go{justify-self:start}
+.s-aitc .go{align-self:start}
 
 .s-aiun li{display:flex;align-items:center;gap:8px;min-height:44px;border-top:1px solid #e9ecf1}
 .s-aiun li>span{flex:1;min-width:0;line-height:1.35}
@@ -60,8 +60,9 @@
 .s-aiun li>em{font-style:normal;font-size:12px;color:#5b6475}
 .s-aiun .er p{margin-bottom:6px;color:#b42318}
 
-.s-aidc{grid-template-columns:minmax(0,2fr) minmax(0,3fr);gap:8px 12px}
-.s-aidc .ch{display:grid;gap:8px;align-content:start;justify-items:start}
+.s-aidc{display:grid;grid-template:auto 1fr auto/minmax(0,2fr) minmax(0,3fr);gap:8px 12px}
+.s-aidc .bad{grid-area:3/1/auto/-1}
+.s-aidc .ch{display:grid;gap:8px;align-content:start;justify-items:start;overflow-wrap:anywhere}
 .s-aidc .b{white-space:normal;text-align:left}
 .s-aidc .hd{min-height:30px;margin-bottom:6px;font-weight:600}
 .s-aidc textarea{height:176px;padding:8px 10px;resize:none;font:12.5px/1.5 var(--body)}

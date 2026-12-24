@@ -1,6 +1,8 @@
 /* ---------- AI cards: one frame for all 13, with a quiet "Make it fail" line at the bottom ---------- */
-.s-ai{height:340px;padding-bottom:52px}
-.s-ai .bad{position:absolute;left:0;right:0;bottom:0;height:36px;padding:0 16px;display:flex;align-items:center;justify-content:space-between;gap:10px;border-top:1px solid #e3e6ec;background:#fff;font-size:12px;color:#5b6475}
+/* a column: the line stays at the bottom, and moves down when the content is higher than the stage */
+.s-ai{height:340px;display:flex;flex-direction:column;padding-bottom:0}
+.s-ai>*{flex:none}
+.s-ai .bad{align-self:stretch;margin:auto -18px 0;min-height:36px;padding:0 16px;display:flex;align-items:center;justify-content:space-between;gap:10px;border-top:1px solid #e3e6ec;background:#fff;font-size:12px;color:#5b6475}
 .s-ai .bad .fail{border:0;background:none;padding:4px 0;min-height:28px;font:500 12px var(--body);color:#3c4454;text-align:left;text-decoration:underline;text-decoration-color:#a3aab8;text-underline-offset:3px}
 .s-ai .bad .fail:hover{text-decoration-color:currentColor}
 .s-ai .bad span{white-space:nowrap}
@@ -22,7 +24,6 @@
 .s-pb .st.err{color:#b42318;text-align:left}
 .s-pb .fchip button,.s-pb .ic,.s-pb .send{display:grid;place-items:center}
 .s-pb .fchip button{width:24px;height:24px;margin:-4px -6px -4px -4px}
-.s-strm .a{min-height:0}
 .s-strm .ft{display:flex;flex-wrap:wrap;gap:6px 10px;align-items:center;justify-content:space-between}
 .s-strm .ft small{font-size:12px;color:#5b6475}
 .s-strm .ft small.err{color:#b42318}
@@ -45,11 +46,13 @@
 .s-voice .bad{background:#161a22;border-color:#2f3643;color:#aeb8c8}
 .s-voice .bad .fail{color:#e2e8f0;text-decoration-color:#7d8798}
 
-.s-aimd,.s-aiat,.s-aist,.s-airg,.s-aifb,.s-aipl,.s-aiok,.s-ailm{background:#fff;color:#1f2430;padding:16px 18px 52px;font:13px/1.5 var(--body)}
-.s-ai .q,.s-ailm .u{justify-self:end;max-width:88%;background:#eef0f4;border-radius:12px;padding:6px 12px}
+.s-aimd,.s-aiat,.s-aist,.s-airg,.s-aifb,.s-aipl,.s-aiok,.s-ailm{background:#fff;color:#1f2430;padding:16px 18px 0;font:13px/1.5 var(--body)}
+.s-ai .q,.s-ailm .u{justify-self:end;align-self:end;max-width:88%;background:#eef0f4;border-radius:12px;padding:6px 12px}
 .s-ai .hd{display:flex;align-items:center;justify-content:space-between;gap:10px}
 
-.s-aimd{display:grid;grid-template-rows:auto 1fr auto;gap:12px}
+.s-aimd{gap:12px}
+.s-aimd .an{flex-grow:1}
+.s-aimd .cmp{margin-bottom:4px}
 .s-aimd .tx{font-size:14px}
 .s-aimd .by{margin-top:6px;font-size:12px;color:#5b6475}
 .s-aimd .by.err{font-size:13px;color:#b42318}
@@ -63,12 +66,12 @@
 .s-aimd .mn button[aria-checked="true"]{background:#e6e9f0}
 .s-aimd .mn span{font-size:12px;color:#4f586a}
 
-.s-aiat{display:grid;gap:8px;align-content:start}
+.s-aiat{gap:8px}
 .s-aiat ul{list-style:none;margin:0;padding:0}
 .s-aiat li{display:flex;align-items:center;gap:6px;min-height:34px;border-top:1px solid #e9ecf1}
 .s-aiat label{flex:1;min-width:0;display:grid;grid-template-columns:18px minmax(0,1fr) auto;gap:6px;align-items:center;min-height:34px}
 .s-aiat input{width:15px;height:15px;margin:0}
-.s-aiat label b{font-weight:500;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.s-aiat label b{font-weight:500;overflow-wrap:anywhere}
 .s-aiat label span{font-size:12px;color:#5b6475;white-space:nowrap}
 .s-aiat label span.err{color:#b42318}
 .s-aiat .x{width:28px;height:28px;display:grid;place-items:center;border:0;border-radius:6px;background:none;color:#4f586a}
@@ -79,8 +82,8 @@
 .s-aiat progress::-webkit-progress-value,.s-aipl progress::-webkit-progress-value{background:#3557e0}
 .s-aiat progress::-moz-progress-bar,.s-aipl progress::-moz-progress-bar{background:#3557e0}
 
-.s-aist{display:grid;gap:9px;align-content:start}
-.s-aist .tg{justify-self:start;display:flex;align-items:center;gap:6px;min-height:28px;padding:0;border:0;background:none;color:#475063;font:500 13px var(--body)}
+.s-aist{gap:9px}
+.s-aist .tg{align-self:start;display:flex;align-items:center;gap:6px;min-height:28px;padding:0;border:0;background:none;color:#475063;font:500 13px var(--body)}
 .s-aist .tg[aria-expanded="true"] svg{transform:rotate(180deg)}
 .s-aist ol{margin:0;padding:0 0 0 18px;color:#5b6475}
 .s-aist li{padding:3px 0}
@@ -89,7 +92,7 @@
 .s-aist em{margin-left:8px}
 .s-aist .tx{font-size:14px}
 
-.s-airg{display:grid;gap:8px;align-content:start}
+.s-airg{gap:8px}
 .s-airg label{font-weight:600}
 .s-airg .vs{display:flex;align-items:center;gap:2px;color:#475063;font-variant-numeric:tabular-nums}
 .s-airg .vs button{width:28px;height:28px;display:grid;place-items:center;border:0;border-radius:6px;background:none;color:#1f2430}
@@ -98,7 +101,7 @@
 .s-airg .st{min-height:20px;color:#475063}
 .s-airg .st.err{color:#b42318}
 
-.s-aifb{display:grid;gap:8px;align-content:start}
+.s-aifb{gap:8px}
 .s-aifb .tx{font-size:14px}
 .s-aifb .sr{font-size:12px;color:#5b6475}
 .s-aifb .th{display:flex;gap:4px;margin-left:-6px}
@@ -108,17 +111,17 @@
 .s-aifb .why{display:grid;gap:6px}
 .s-aifb .why .sk{border-color:transparent}
 
-.s-aipl{display:grid;gap:8px;align-content:start}
+.s-aipl{gap:8px}
 .s-aipl .n{font-size:12px;color:#5b6475;white-space:nowrap}
 .s-aipl ol{margin:0;padding:0;list-style:none}
 .s-aipl li{display:flex;justify-content:space-between;gap:10px;padding:5px 0;border-bottom:1px solid #eef0f3}
-.s-aipl em{color:#5b6475;line-height:20px}
+.s-aipl em{color:#5b6475;line-height:1.66667em}
 .s-aipl em.now{color:#1f2430;font-weight:600}
 .s-aipl em.ok{color:#23663b}
 .s-aipl em.err{color:#b42318;font-weight:600}
 .s-aipl .st{min-height:20px;color:#3c4454}
 
-.s-aiok{display:grid;gap:9px;align-content:start}
+.s-aiok{gap:9px}
 .s-aiok .rq{color:#475063}
 .s-aiok .pn{border:1px solid #c9ced8;border-radius:10px;padding:11px 13px;display:grid;gap:8px}
 .s-aiok .t{font-weight:600;font-size:15px}
@@ -128,14 +131,14 @@
 .s-aiok select{width:100%;height:30px;border:1px solid #868e9c;border-radius:6px;padding:0 6px;font:13px var(--body);color:#1f2430;background:#fff}
 .s-aiok .st{min-height:20px;color:#3c4454}
 .s-aiok .st.err{color:#b42318}
-.s-aiok .rs{justify-self:start}
+.s-aiok .rs{align-self:start}
 
-.s-ailm{display:grid;grid-template-rows:1fr auto auto;gap:8px}
-.s-ailm .lg{display:grid;gap:10px;align-content:start}
+.s-ailm{gap:8px}
+.s-ailm .lg{flex-grow:1;display:grid;gap:10px;align-content:start}
 .s-ailm .r{font-size:14px}
 .s-ailm .u,.s-ailm .r{overflow-wrap:anywhere}
 .s-ailm .er p{margin-bottom:10px;color:#b42318}
 .s-ailm form{display:flex;gap:6px}
 .s-ailm input{flex:1;min-width:0;height:34px;border:1px solid #868e9c;border-radius:7px;padding:0 10px;font:13px var(--body);color:#1f2430;background:#fff}
-.s-ailm .lf{font-size:12px;color:#5b6475}
+.s-ailm .lf{margin-bottom:8px;font-size:12px;color:#5b6475}
 
