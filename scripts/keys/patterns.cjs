@@ -1,7 +1,7 @@
 /* Which key contracts belong to which pattern. Selectors here are options for our own demos; the contracts look for role and name.
    Each entry: [kind, options, left out, extra lines, name of the part when a demo has two]. "left out" names a line that this demo does not have, with the reason. It is allowed only for
    a line that the W3C guide does not ask for, for a line that cannot apply, or when an extra line proves the other way that the guide allows. scripts/keys/run.cjs stops when that is not so.
-   Patterns that are not here: demos to look at, demos where every control is a plain button or field, and kanban (it has no keys yet). */
+   Patterns that are not here: demos to look at, demos where every control is a plain button or field. */
 const NO_AUTO = { press: 'The tab opens as soon as it gets the focus.' }, btn = (name, x) => ({ role: 'button', name, ...x }), seg = name => ({ role: 'group', name });
 module.exports = {
   tabs: [['tabs', {}, NO_AUTO]],
@@ -43,6 +43,7 @@ module.exports = {
   carousel: [['carousel', { next: btn('Next slide'), previous: btn('Previous slide'), now: { role: 'button', where: { current: 'true' } } }]],
   datatable: [['sort', {}]],
   select: [['select', { letter: 'k' }]],
+  kanban: [['board', { columns: { sel: '.cards' } }]],
   dragdrop: [['reorder', { handles: { sel: '.h' } }]],
   taginput: [['tags', {}]],
   promptbox: [['send', {}]],

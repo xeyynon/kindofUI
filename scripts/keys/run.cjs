@@ -41,7 +41,7 @@ async function launch() { const b = await pw().chromium.launch(process.env.CHROM
 
 async function runPattern(ctx, origin, id) {
   const page = await ctx.newPage(), errs = []; page.on('pageerror', e => errs.push(e.message)); const out = [];
-  try { await page.goto(`${origin}/patterns/${id}/`); await page.waitForTimeout(300); if (id === 'dragdrop') await page.waitForFunction(() => window.Sortable, null, { timeout: 15000 }); const d = driver(page, '.k-demo');
+  try { await page.goto(`${origin}/patterns/${id}/`); await page.waitForTimeout(300); if (id === 'dragdrop' || id === 'kanban') await page.waitForFunction(() => window.Sortable, null, { timeout: 15000 }); const d = driver(page, '.k-demo');
     for (const x of linesOf(id)) out.push({ ...x, why: await runLine(d, x) }); } finally { await page.close(); }
   errs.forEach(e => out.push({ kind: 'page', l: { id: 'script error', keys: [], rule: 'guide' }, why: e })); return out;
 }
