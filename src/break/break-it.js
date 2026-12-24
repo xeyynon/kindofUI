@@ -142,6 +142,8 @@ cmdk|#cmd-list li>span`;
   if (!offered.length) return null;
 
   /* ---- measuring ---- */
+  /* a box that the visitor can scroll: down, or sideways. The page itself is not one of them: sideways scroll of the page is a fault. */
+  const rolls = S => { const r = { down: false, side: false }; for (const e of [S, ...S.querySelectorAll('*')]) { const h = e.scrollHeight > e.clientHeight + 1, w = e.scrollWidth > e.clientWidth + 1; if ((!h && !w) || !e.clientWidth || /^(INPUT|SELECT|TEXTAREA)$/.test(e.tagName) || (e !== S && !seen(e, S))) continue; const c = cs(e); if (h && /auto|scroll/.test(c.overflowY)) r.down = true; if (w && /auto|scroll/.test(c.overflowX)) r.side = true; } return r; };
   const seen = (e, S) => { if (!e.checkVisibility({ opacityProperty: true, visibilityProperty: true })) return false; for (let x = e; x && x !== S; x = x.parentElement) { const c = cs(x); if (((x.offsetWidth <= 2 || x.offsetHeight <= 2) && c.overflow !== 'visible' && c.position === 'absolute') || c.clipPath === 'inset(50%)') return false; } return true; };
   /* how much of a rectangle nobody can bring into view: a box that scrolls makes its content reachable */
   const reach = (r, e, S) => { const q = { left: r.left, right: r.right, top: r.top, bottom: r.bottom }, out = { left: 0, top: 0 }, by = {};
@@ -173,7 +175,7 @@ cmdk|#cmd-list li>span`;
     const C = controls(S); for (const e of C) { const r = e.getBoundingClientRect(), c = reach(r, e.parentElement, S); if (c.x > r.width * .5 || c.y > r.height * .5) add('reach', e, `${nameOf(e)} is out of reach`);
       if (e.matches('input:not([type=checkbox],[type=radio],[type=range],[type=file]),textarea,select') && e.clientHeight < parseFloat(cs(e).fontSize) * .95) add('cut', e, `The field ${nameOf(e)} is lower than its own text`); }
     const R = d.documentElement, side = R.scrollWidth - R.clientWidth; if (side > 1) add('page', d.body, `The demo scrolls sideways by ${side} px`);
-    return { F, texts: T.length, controls: C.length, more: S.scrollHeight > S.clientHeight + 1 && cs(S).overflowY !== 'hidden' }; }
+    return { F, texts: T.length, controls: C.length, ...rolls(S) }; }
 
   /* ---- the stresses ---- */
   const big = S => { const old = new Map(); return () => { for (const [e, v] of old) e.style.setProperty('font-size', ...v); old.clear();
@@ -246,7 +248,7 @@ cmdk|#cmd-list li>span`;
       say(words);
     } catch (e) { if (my === turn) { on.clear(); clear(); paint(); say('This did not work in your browser. The demo is back to normal.'); } throw e; } finally { if (my === turn) root.removeAttribute('aria-busy'); } }
   const show = c => { c.d.getElementById('brk-still').remove(); frame = c.f; c.f.classList.add('brk-on'); stage.classList.add('brk-away'); paint(); };
-  const tell = r => r.F.length ? `Broken: ${r.F[0].say}${r.F.length > 1 ? `, and ${r.F.length - 1} more ${r.F.length > 2 ? 'faults' : 'fault'}` : ''}.` : `Nothing is cut. No sideways scroll. Measured: ${r.texts} ${r.texts === 1 ? 'text' : 'texts'} and ${r.controls} ${r.controls === 1 ? 'control' : 'controls'}.${r.more ? ' Scroll in the demo to see all of it.' : ''}`;
+  const tell = r => r.F.length ? `Broken: ${r.F[0].say}${r.F.length > 1 ? `, and ${r.F.length - 1} more ${r.F.length > 2 ? 'faults' : 'fault'}` : ''}.` : `You can read everything. ${r.side ? 'One part scrolls sideways in its own box.' : 'No sideways scroll.'}${r.down ? ' Scroll down in the demo to see all of it.' : ''} Measured: ${r.texts} ${r.texts === 1 ? 'text' : 'texts'} and ${r.controls} ${r.controls === 1 ? 'control' : 'controls'}.`;
   /* the copy on the screen gets two quick clicks, an unseen copy gets one click, or two slow ones for a step that counts each time. Both must end the same */
   async function twice(c, a) { const ms = WAIT[id] || 900, n = COUNT[id], num = x => n ? x.d.querySelectorAll(n[0]).length : 0, was = num(c), start = sig(a.S), p = spot(c.d), q = spot(a.d); if (!p || !q) return 'The main action is not on the screen now.';
     press(a.d, q, 1); press(c.d, p, 1); await wait(60); const hit = press(c.d, p, 2); await wait(ms); const one = sig(a.S); if (!once) { press(a.d, spot(a.d) || q, 1); await wait(ms); }
