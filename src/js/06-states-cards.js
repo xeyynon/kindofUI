@@ -193,3 +193,68 @@ CARD_STATES.dashboard = {
   Offline: ['the last numbers, with their time', 'read them, or try again', 'You are offline. Numbers from 10:42.', 'Try again'],
   'No permission': ['the numbers that this person may see', 'ask for access', 'Only the finance team sees the revenue.', 'Ask Meera', { area: '', after: 'Meera has your request.' }]
 };
+/* cards on the board: 'none' takes all away, 'done' those of the last column, 'move' puts one card in the shortest column. The numbers in the titles follow */
+const stBoard = what => st => { const c = [...st.querySelectorAll('.cards')], was = c.map(x => [...x.children]), count = () => c.forEach(x => { x.parentNode.querySelector('em').textContent = x.children.length; });
+  if (what === 'move') { const by = [...c].sort((a, b) => b.children.length - a.children.length); by[2].prepend(by[0].firstElementChild); } else (what === 'none' ? c : c.slice(2)).forEach(x => x.replaceChildren());
+  count(); return done => { if (done && what === 'move') return; c.forEach((x, i) => x.append(...was[i])); count(); }; };
+CARD_STATES.kanban = {
+  Empty: ['the names of the columns', 'add the first task', 'No tasks yet. The columns are ready.', 'Add tasks', { run: stBoard('none') }],
+  Loading: ['the column names and the place of each card', 'read the names. Nothing jumps'],
+  Error: ['the card in its new column', 'save the move again', 'The move is not saved.', 'Save again', { run: stBoard('move') }],
+  Partial: ['the columns that are here', 'load only the lost column', 'The Done column did not load.', 'Load it', { run: stBoard('done') }],
+  'Long text': ['every word of the task', 'read it and move it', '', '', { long: { 'Fix login timeout': 'Fix the login timeout in the middle of a payment' } }],
+  Offline: ['the moves. They wait on this device', 'move more cards, or try again', 'You are offline. The moves wait here.', 'Try again', { run: stBoard('move') }],
+  'No permission': ['the whole board. The person can still read it', 'ask to join', 'Only members can move cards.', 'Ask to join', { after: 'Ravi has your request.', run: st => { const hold = e => { if (e.target.closest('.cards')) e.stopPropagation(); }, all = ['pointerdown', 'mousedown', 'touchstart']; all.forEach(t => st.addEventListener(t, hold, true)); return () => all.forEach(t => st.removeEventListener(t, hold, true)); } }]
+};
+CARD_STATES.listdetail = {
+  area: '#ld-dt', at: '#ld-dt', times: 4, bone: '<i></i><i></i>',
+  Empty: ['the place of the list', 'write the first message', 'No messages yet. New ones show here.', '', { area: '#ld-list,#ld-dt' }],
+  Loading: ['the list, with the picked message marked', 'pick another message'],
+  Slow: ['the list, with the picked message marked', 'pick another one, or load again', 'This message is slow to load.', 'Load again'],
+  Error: ['the list. It still works', 'try again, or pick another message', 'This message did not load.', 'Try again'],
+  'Long text': ['the full subject, also in the list', 'read it all', '', '', { long: { 'Design review moved': 'Design review moved to Room 3, with new mockups for the pricing page' } }],
+  Offline: ['the list and the message that is open', 'read it, or try again', 'You are offline. This message is saved.', 'Try again'],
+  'No permission': ['the list, and who can give access', 'ask that person', 'Only the design team can read this.', 'Ask Ananya', { after: 'Ananya has your request.' }]
+};
+CARD_STATES.timeline = {
+  area: 'ol', times: 5, bone: '<i></i><i></i>',
+  Empty: ['the place of the steps', 'come back later', 'The order is new. The first step shows here today.'],
+  Loading: ['the height of the list', 'wait. Nothing jumps'],
+  Error: ['the last steps, with the time of the check', 'check again', 'The tracking did not update. Last check: 8:12 AM.', 'Check again', { area: '' }],
+  Partial: ['the steps that are sure', 'ask for a message', 'The arrival time is not known yet.', 'Send me a message', { after: 'You get a message when the time is known.' }],
+  'Long text': ['every word of the step. The line stays straight', 'read it all', '', '', { long: { 'Out for delivery': 'Out for delivery, with a driver who calls ten minutes before' } }],
+  Offline: ['the last steps, with their time', 'read them, or try again', 'You are offline. Steps from 8:12 AM.', 'Try again'],
+  'No permission': ['the reason', 'sign in as the buyer', 'Only the buyer can see these steps.', 'Sign in']
+};
+CARD_STATES.cmdk = {
+  at: '.pal',
+  Empty: ['the words in the box', 'change the words, or see all commands', 'No command matches \u201c{words}\u201d.', 'Show all commands', { area: '#cmd-list', type: ['#cmd-input', 'invoice'], act: st => { const f = st.querySelector('#cmd-input'); f.value = ''; f.dispatchEvent(new Event('input')); } }],
+  Loading: ['the commands. They do not need the network', 'run a command now', 'Projects are still loading\u2026'],
+  Error: ['the commands. They still work', 'run a command, or load the projects again', 'The projects did not load.', 'Try again'],
+  'Long text': ['the full name of the command, and its keys', 'read it and run it', '', '', { long: { 'Search projects': 'Search projects, files and old messages in all your workspaces' } }],
+  Offline: ['the commands that work on this device', 'run one, or try again', 'You are offline. Changes wait on this device.', 'Try again'],
+  'No permission': ['the command, so the person knows that it exists', 'ask an admin', 'Only admins can invite people.', 'Ask Ravi', { type: ['#cmd-input', 'invite'], after: 'Ravi has your request.', run: st => { const hold = e => { if (e.type === 'click' ? e.target.closest('li') : e.key === 'Enter' && e.target.id === 'cmd-input') { e.preventDefault(); e.stopPropagation(); } }; ['click', 'keydown'].forEach(t => st.addEventListener(t, hold, true)); return () => ['click', 'keydown'].forEach(t => st.removeEventListener(t, hold, true)); } }]
+};
+const stPress = id => st => { const b = st.querySelector(id); if (!b.hidden) b.click(); };
+/* an answer that is still on its way stops, and goes on after the state */
+const stHold = () => st => { const on = !st.querySelector('#st-stop').hidden; stPress('#st-stop')(st); return () => on && stPress('#st-co')(st); };
+CARD_STATES.streaming = {
+  note: 'Scripted demo. No AI runs here. ', area: '.a', times: 5, bone: '<i></i><i></i>',
+  Loading: ['the question', 'read the question again. The answer starts soon', '', '', { end: stPress('#st-go') }],
+  Slow: ['the question', 'stop, and ask in another way', 'The answer starts late. Many people ask now.', 'Stop'],
+  Error: ['the question', 'try again. The same question goes out', 'No answer came. Your question is still here.', 'Try again', { act: stPress('#st-go') }],
+  Partial: ['the first part of the answer', 'press Continue to get the rest', '', '', { area: '', run: st => { st.querySelector('.fail').click(); return () => { stPress('#st-stop')(st); stPress('#st-co')(st); }; } }],
+  'Long text': ['the full question. The answer scrolls in its own box', 'read it all', '', '', { long: { 'What should I pack for Ladakh in June?': 'What should I pack for ten days in Ladakh in June, with two small children, a tent and a very small car?' } }],
+  Offline: ['the question and the answer that is here', 'read and copy it, or try again', 'You are offline. This answer is saved.', 'Try again', { run: stHold() }],
+  'No permission': ['the old answers', 'ask the owner of the plan', 'Your team has no answers left today.', 'Ask for more', { area: '', run: stHold(), after: 'Ravi has your request. New answers come at 6 AM.' }]
+};
+CARD_STATES.citations = {
+  note: 'Scripted demo. No AI runs here. ', area: '#ct-s', times: 2, bone: '<i></i><i></i>',
+  Empty: ['the answer, with no false numbers', 'search for sources', 'This answer has no source. Check it before you use it.', 'Search for sources'],
+  Loading: ['the answer and its numbers', 'read the answer before the sources are here'],
+  Error: ['the sentence, with a mark on the wrong word', 'correct the answer', 'Source 2 says \u201ca third\u201d, not \u201cmostly\u201d.', 'Correct the answer', { area: '', act: stPress('#ct-f'), run: st => { st.querySelector('.fail').click(); return done => { if (!done) stPress('#ct-f')(st); }; } }],
+  Partial: ['the sources that are here', 'load the lost source again', 'Source 3 did not load. Check that sentence.', 'Load it again'],
+  'Long text': ['the full name and address of the source', 'read it all', '', '', { run: stPress('.cn'), long: { 'Q3 2026 results deck': 'Q3 2026 results deck for investors, with the notes of the finance team and all the tables' } }],
+  Offline: ['the answer and the saved quotes', 'read the quotes, or try again', 'You are offline. The quotes are saved, the links are not.', 'Try again'],
+  'No permission': ['the quote. It is free to read', 'ask for the full source', 'The full source needs a subscription.', 'Ask the library', { area: '', after: 'The library has your request.' }]
+};

@@ -11,7 +11,7 @@
 .s-ld li{border-bottom:1px solid #f2f3f6}
 .s-ld li button{all:unset;display:grid;gap:1px;padding:9px 12px;width:100%;box-sizing:border-box;cursor:pointer}
 .s-ld li button:focus-visible{outline:2px solid #3557e0;outline-offset:-2px}
-.s-ld li span{color:#6e6e6e;font-size:11px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.s-ld li span{color:#6e6e6e;font-size:11px}
 .s-ld li.on{background:#eef1ff;box-shadow:inset 3px 0 #3557e0}
 .s-ld .dt{padding:14px;display:grid;gap:6px;align-content:start;min-width:0}
 .s-ld .dt h5{margin:0;font:700 15px var(--display)}

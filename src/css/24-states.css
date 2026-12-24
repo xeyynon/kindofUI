@@ -70,3 +70,26 @@ div.state-bones i:first-child{width:52%}div.state-bones i{width:18%}
 .s-tagin[data-state="Long text"] li span{white-space:normal}
 .s-dash[data-state="Long text"] .kpis{grid-template-columns:repeat(auto-fit,minmax(110px,1fr))}
 .s-dash[data-state="No permission"] .kpi:first-child :not(:first-child){visibility:hidden}
+.s-kb .state-line,.s-tl .state-line,.s-strm .state-line,.s-cite .state-line{padding:0;background:none}
+.s-kb .state-line{grid-column:1/-1}
+.s-kb[data-state="Loading"] .kc{visibility:hidden;position:relative}
+.s-kb[data-state="Loading"] .kc::after{content:"";visibility:visible;position:absolute;inset:0;border-radius:6px;background:#f6f7f9}
+.s-kb[data-state="Loading"] em,.s-kb[data-state="Partial"] .col:nth-child(3) em{visibility:hidden}
+.s-kb[data-state]:not([data-state="Normal"],[data-state="Long text"],[data-state="Loading"]){grid-template-rows:1fr auto}
+.s-kb[data-state="No permission"] .kc{cursor:default}
+@media (max-width:360px){.s-kb[data-state]:not([data-state="Normal"],[data-state="Long text"],[data-state="Loading"]) .tg2{display:none}}
+.s-ld[data-state="Empty"] .state-box{grid-column:1/-1}
+.s-ld .state-line{padding:0}
+.s-tl[data-state]:not([data-state="Normal"],[data-state="Long text"]){padding-block:10px}
+.s-tl[data-state]:not([data-state="Normal"],[data-state="Long text"]) ol{gap:6px}
+.s-tl .state-line{margin-top:8px}
+.s-tl[data-state="Partial"] li:last-child span{display:none}
+.s-cmd[data-state]:not([data-state="Normal"],[data-state="Long text"]) ul{max-height:124px}
+.s-cmd[data-state="Long text"] li{align-items:center;gap:10px}
+.s-cmd .state-line{border-top:1px solid #eee;padding-inline:14px}
+.s-strm[data-state],.s-cite[data-state]{padding-bottom:16px}
+.s-strm:is([data-state="Loading"],[data-state="Slow"],[data-state="Error"]) .ft{visibility:hidden}
+.s-strm:is([data-state="Offline"],[data-state="No permission"]) :is(#st-go,#st-co){display:none}
+.s-cite[data-state]:not([data-state="Normal"],[data-state="Long text"]) .chk{display:none}
+.s-cite[data-state="Empty"] .cn{display:none}
+.s-cite[data-state="Partial"] .cn:nth-of-type(3){text-decoration:line-through}
