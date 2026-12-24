@@ -67,7 +67,7 @@
   .cat>.kf{grid-area:5/1/6/-1}
 }
 /* a wide window: a fourth card in the row, at almost the same card width */
-@media (min-width:1600px){
+@media (min-width:1640px){
   .wrap.cat{max-width:1640px}
   .cat .grid,.wrap.cat.searching>main{grid-template-columns:repeat(4,minmax(0,1fr))}
 }
