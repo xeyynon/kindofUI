@@ -18,6 +18,7 @@ if (missing.length || stray.length || dup.length) {
   if (dup.length) console.error('Listed twice: ' + dup.join(', '));
   process.exit(1);
 }
+require('./check-deeper.cjs')(SRC);
 const parts = order.map(f => fs.readFileSync(path.join(SRC, f)));
 const bare = order.filter((f, i) => /(^|[^\r])\n/.test(parts[i].toString('latin1')));
 if (bare.length) { console.error('Pieces with LF line endings (use CRLF): ' + bare.join(', ')); process.exit(1); }

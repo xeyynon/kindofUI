@@ -153,7 +153,7 @@ function factsFor(a) {
   const about = (desc.trim().match(/[^.!?]+[.!?]+(\s|$)/g) || [desc]).filter((x, i) => !i || !/^\s*(Try|Click|Tap|Scroll|Hover|Press|Drag|Type|Open|Toggle|Switch|Resize|Pick|Change|Move|Fix both|Add a task|Rate it|Swipe|Look away)\b|to try it/i.test(x)).join('').trim();
   const bl = baselineText(a.id);
   const aka = (($('.kx-aka', m) || {}).textContent || '').replace(/^Also called:\s*/, '').trim();
-  return [about && 'What it is: ' + about, aka && 'Also called: ' + aka, u && 'Good for: ' + u[0] + '.', u && 'Watch out: ' + u[1] + '.', u && u[2] && 'Limits and misuse: ' + u[2] + '.', holdsText(a.id) && 'Does it hold? ' + holdsText(a.id), seen && lab + ': ' + seen.trim(), sourceText(a.id) && 'Source: ' + sourceText(a.id), bl && 'Browser support: ' + bl].filter(Boolean).join('\n');
+  return [about && 'What it is: ' + about, aka && 'Also called: ' + aka, u && 'Good for: ' + u[0] + '.', u && 'Watch out: ' + u[1] + '.', u && u[2] && 'Limits and misuse: ' + u[2] + '.', holdsText(a.id) && 'Does it hold? ' + holdsText(a.id), deeperText(a.id), seen && lab + ': ' + seen.trim(), sourceText(a.id) && 'Source: ' + sourceText(a.id), bl && 'Browser support: ' + bl].filter(Boolean).join('\n');
 }
 const promptFor = a => { const n = pairNote(a.id); return promptBody(a) + (n ? '\n\nImportant: ' + n : ''); };
 function promptBody(a) {
