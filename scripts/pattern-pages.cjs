@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 // Writes one HTML page per pattern, so each pattern has its own address, title and description:
-//   patterns/<id>/index.html, patterns/index.html (the list), patterns/icon.png, sitemap.xml, robots.txt,
+//   patterns/<id>/index.html, patterns/index.html (the list), patterns/icon.png, patterns/offline.json, sitemap.xml, robots.txt,
 //   names/index.html (names without a demo, from src/js/25-names-list.js),
 //   and the pattern list in README.md between the two pattern-list comments.
 // Everything comes from patterns.json (made by scripts/agent-files.cjs), and each page runs the same code that visitors copy.
@@ -87,6 +87,7 @@ const head = (title, desc, url, css) => `<!doctype html>
 <script>try{var kt=localStorage.getItem("kui-theme");if(kt==="light"||kt==="dark")document.documentElement.setAttribute("data-theme",kt)}catch(e){}</script>
 <script>window.va=window.va||function(){(window.vaq=window.vaq||[]).push(arguments)};</script>
 <script defer src="/_vercel/insights/script.js"></script>
+<script>addEventListener("load",function(){try{navigator.serviceWorker.register("/sw.js").catch(function(){})}catch(e){}})</script>
 <title>${esc(title)}</title>
 <meta name="description" content="${esc(desc)}">
 <link rel="canonical" href="${url}">
@@ -219,13 +220,17 @@ P.forEach(p => { if (!/^[\w-]+$/.test(p.id)) throw new Error('Unsafe id: ' + p.i
 const icon = /rel="icon"[^>]*href="data:image\/png;base64,([^"]+)"/.exec(fs.readFileSync(path.join(ROOT, 'src', 'head.html'), 'utf8'));
 if (!icon) throw new Error('No icon found in src/head.html');
 files['patterns/icon.png'] = Buffer.from(icon[1], 'base64');
+/* what "Keep offline" saves (src/js/28-offline.js): the pages, and their size in MB */
+const zlib = require('zlib'), saved = { '': fs.readFileSync(path.join(ROOT, 'ui-style-atlas.html'), 'utf8').replace(/\r\n/g, '\n'), 'patterns/': files['patterns/index.html'], 'names/': files['names/index.html'] }, mb = n => +(n / 1e6).toFixed(1);
+P.forEach(p => { saved[`patterns/${p.id}/`] = files[`patterns/${p.id}/index.html`]; });
+files['patterns/offline.json'] = JSON.stringify({ version: require('crypto').createHash('sha256').update(JSON.stringify(saved)).digest('hex').slice(0, 12), download: mb(Object.values(saved).reduce((n, t) => n + zlib.gzipSync(t).length, 0)), disk: mb(Object.values(saved).reduce((n, t) => n + Buffer.byteLength(t), 0)), pages: Object.keys(saved) });
 const RM = path.join(ROOT, 'README.md'), rm = fs.readFileSync(RM, 'utf8').replace(/\r\n/g, '\n'), RE = /(<!-- pattern-list:start[^>]*-->\n)[\s\S]*?(\n<!-- pattern-list:end -->)/;
 if (!RE.test(rm)) throw new Error('README.md has no pattern-list comments');
 files['README.md'] = rm.replace(RE, (m, a, b) => a + readmeList() + b);
 
 const same = (f, t) => { const fp = path.join(ROOT, f); return fs.existsSync(fp) && (Buffer.isBuffer(t) ? fs.readFileSync(fp).equals(t) : fs.readFileSync(fp, 'utf8').replace(/\r\n/g, '\n') === t.replace(/\r\n/g, '\n')); };
 const stale = Object.keys(files).filter(f => !same(f, files[f]));
-const dir = path.join(ROOT, 'patterns'), extra = fs.existsSync(dir) ? fs.readdirSync(dir).filter(d => !['index.html', 'icon.png'].includes(d) && !P.some(p => p.id === d)) : [];
+const dir = path.join(ROOT, 'patterns'), extra = fs.existsSync(dir) ? fs.readdirSync(dir).filter(d => !['index.html', 'icon.png', 'offline.json'].includes(d) && !P.some(p => p.id === d)) : [];
 if (process.argv.includes('--check')) {
   if (stale.length || extra.length) { console.error(`Pattern pages are out of date: ${stale.length} differ, ${extra.length} no longer in patterns.json.\n` + [...stale, ...extra.map(e => 'patterns/' + e)].slice(0, 20).join('\n')); process.exit(1); }
   console.log(`Pattern pages match patterns.json: ${P.length} pages.`);
