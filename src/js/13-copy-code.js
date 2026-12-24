@@ -151,7 +151,7 @@ function codeFor(st, states) {
   const tokenLine = used.length ? ':root { ' + used.map(k => '--' + k + ': ' + TOKENS[k] + ';').join(' ') + ' }\n' : '';
   const fonts = FONTS.filter(f => (tokenLine + out).includes(f));   /* includes the fonts that arrive through tokens such as --display */
   out = tokenLine + (fonts.length ? '/* fonts used (all on Google Fonts): ' + fonts.join(', ') + ' */\n' : '') + base + out;
-  const note = pairNote(st.closest('article').id);
+  const note = codeNote(st.closest('article').id);
   return '<!-- HTML -->\n' + (note ? '<!-- ' + note + ' -->\n' : '') + html + '\n\n/* CSS */\n' + out + (js ? '\n\n/* JS */\n' + js : '');
 }
 
@@ -175,6 +175,8 @@ function baselineText(id) {
    The copied code holds both, so the code and the prompt say which one to build. */
 const PAIRS = { delayspin: ['Spinner at once', 'Delayed spinner'], reserve: ['Nothing reserved', 'Space reserved'], errsummary: ['Errors at the fields only', 'Error summary on top'], labels: ['Placeholder only', 'Above the field'], password: ['Hidden rules', 'Rules up front'], doublesubmit: ['Unprotected', 'Protected'], debounce: ['A request per key', 'Wait for a pause'], inlinestatus: ['Toast', 'Inline message'], backbutton: ['Back leaves the page', 'Back closes the photo'], fitts: ['Small & far', 'Big & near'], hick: ['16 choices at once', 'Grouped into 4'], jakob: ['Reinvented', 'Familiar'], miller: ['One long string', 'Chunked'], vonrestorff: ['All the same', 'One stands out'], tesler: ['User does the work', 'System does the work'], doherty: ['1.5 s response', 'Under 400 ms'], aesthetic: ['Unpolished', 'Polished'], colorblind: ['Red vs green only', 'Blue vs orange + labels'], focus: ['outline: none', 'Visible focus ring'], focusafter: ['Focus is lost', 'Focus moves on'], aria: ['No meaning', 'Real meaning'], postel: ['Strict field', 'Tolerant field'], hci: ['Before', 'After'] };
 const pairNote = id => id === 'darkpat' ? 'This code shows tricks to avoid, each with a label. Do not build them.' : PAIRS[id] ? `This code shows different versions to compare. Build "${PAIRS[id][1]}". "${PAIRS[id][0]}" shows the mistake: do not copy it.` : $('#' + id + ' [value="misleading"]') ? 'The demo shows one screen in two versions. Build only "Honest". "Misleading" shows the mistake: do not copy it. Leave the switch and the line below the screen out of the product.' : $('#' + id + ' .bad .fail') ? 'The line with "Make it fail" and "Scripted demo" is only for this demo. Leave it out of the product, and keep the way back that it shows.' : '';
+/* the note at the top of the copied code and in the prompt */
+const codeNote = id => pairNote(id) || (id === 'accordion' ? 'The same name on each details element makes a group: only one part is open at a time, on the whole page. A second list on the page needs a name of its own.' : '');
 const BASE_RULES = ['Match my existing stack, components and design tokens. If I have none, use semantic HTML, CSS and a little vanilla JavaScript.', 'Every control must work with the keyboard and show a visible focus ring.', 'Keep text contrast at WCAG AA or better (4.5:1 for body text, 3:1 for large text and icons).', 'Respect prefers-reduced-motion. Keep any motion calm and short.', 'Make it work from 320px wide to large desktops, with no sideways scroll.', 'Use realistic content instead of lorem ipsum. Do not add features that I did not ask for.', 'Target browsers: use web features that are Baseline Widely available. If you use newer ones (see Browser support), add a fallback.'];
 function factsFor(a) {
   const m = $('.meta', a), desc = ($('p:not(.seen):not(.ua)', m) || {}).textContent || '', sl = (($('.seen', m) || {}).textContent || '').trim(), lab = /^Based on:/.test(sl) ? 'Based on' : 'Seen in', seen = sl.replace(/^(Seen in|Based on):\s*/, ''), u = UA[a.id];
@@ -183,7 +185,7 @@ function factsFor(a) {
   const aka = (($('.kx-aka', m) || {}).textContent || '').replace(/^Also called:\s*/, '').trim();
   return [about && 'What it is: ' + about, aka && 'Also called: ' + aka, u && 'Good for: ' + u[0] + '.', u && 'Watch out: ' + u[1] + '.', u && u[2] && 'Limits and misuse: ' + u[2] + '.', holdsText(a.id) && 'Does it hold? ' + holdsText(a.id), deeperText(a.id), seen && lab + ': ' + seen.trim(), sourceText(a.id) && 'Source: ' + sourceText(a.id), bl && 'Browser support: ' + bl].filter(Boolean).join('\n');
 }
-const promptFor = a => { const n = pairNote(a.id); return promptBody(a) + keysPrompt(a.id) + stateText(a.id) + (n ? '\n\nImportant: ' + n : ''); };
+const promptFor = a => { const n = codeNote(a.id); return promptBody(a) + keysPrompt(a.id) + stateText(a.id) + (n ? '\n\nImportant: ' + n : ''); };
 function promptBody(a) {
   const sec = secOf(a).id, m = $('.meta', a), t = $('h3', m).firstChild.textContent.trim();
   const desc = ($('p:not(.seen):not(.ua)', m) || {}).textContent || '', sl = (($('.seen', m) || {}).textContent || '').trim(), lab = /^Based on:/.test(sl) ? 'Based on' : 'Seen in', seen = sl.replace(/^(Seen in|Based on):\s*/, ''), u = UA[a.id];
