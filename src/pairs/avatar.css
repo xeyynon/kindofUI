@@ -1,0 +1,6 @@
+.kp-av{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:16px}
+.kp-av button{display:grid;justify-items:center;align-content:start;gap:6px;min-width:0;padding:10px 2px;border:1px solid transparent;border-radius:10px;background:none;font-size:14px;line-height:1.3}
+.kp-av button:hover{border-color:var(--k-line)}
+.kp-c{display:grid;place-items:center;width:48px;height:48px;border:1px solid var(--k-field);border-radius:50%;background:var(--k-bg);font-size:15px;font-weight:600}
+.kp-av [aria-pressed="true"]{border-color:var(--k-fg)}
+.kp-av [aria-pressed="true"] .kp-c{background:var(--k-fg);color:var(--k-surface)}

@@ -1,0 +1,8 @@
+.kp-me{margin:0 0 12px auto!important;padding:8px 14px!important;border:1px solid var(--k-line);border-radius:10px;background:var(--k-bg);width:fit-content}
+.kp-scr{height:176px;margin-bottom:12px;overflow:auto;border-top:1px solid var(--k-line);border-bottom:1px solid var(--k-line)}
+.kp-scr ol{margin:0;padding:0 4px 0 28px}
+.kp-scr li{padding:7px 0}
+.kp-scr li:first-child{min-height:50px}
+.kp-scr li button{float:right;margin:-5px 0 0 8px;padding:0 12px;border:1px solid var(--k-field);border-radius:8px;background:var(--k-surface);font-weight:500}
+.kp-scr:focus-visible{outline-offset:-2px!important}
+.kp-st [aria-disabled]{background:var(--k-line);color:var(--k-muted);cursor:default}

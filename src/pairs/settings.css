@@ -1,0 +1,13 @@
+.kp-hd{display:flex;align-items:center;gap:14px;margin-bottom:8px}
+.kp-hd button,.kp-ch{padding:0 14px;border:1px solid var(--k-field);border-radius:8px;background:var(--k-surface);font-weight:500}
+.kp-scr{height:210px;overflow:auto;border-top:1px solid var(--k-line);border-bottom:1px solid var(--k-line)}
+.kp-ls button{display:flex;align-items:center;justify-content:space-between;gap:12px;width:100%;min-height:50px;padding:0 4px;border:0;border-bottom:1px solid var(--k-line);background:none;text-align:left}
+.kp-ls i{flex:none;position:relative;width:38px;height:22px;border:1px solid var(--k-field);border-radius:11px}
+.kp-ls i::before{content:"";position:absolute;top:3px;left:3px;width:14px;height:14px;border-radius:50%;background:var(--k-field)}
+.kp-ls [aria-checked="true"] i{border-color:var(--k-fg);background:var(--k-fg)}
+.kp-ls [aria-checked="true"] i::before{left:19px;background:var(--k-surface)}
+.kp-scr .kp-go{width:calc(100% - 8px);margin:16px 4px}
+.kp-scr :focus-visible{outline-offset:-2px}
+.kp-sum{margin:16px 0}
+.kp-sum div{display:flex;justify-content:space-between;padding:10px 0;border-bottom:1px solid var(--k-line)}
+.kp-sum dd{margin:0;font-weight:600}

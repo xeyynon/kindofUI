@@ -1,0 +1,10 @@
+.kp-hd{display:flex;align-items:center;justify-content:space-between;min-height:44px;margin-bottom:8px}
+.kp-hd button{width:44px;margin-left:6px;padding:0;border:1px solid var(--k-field);border-radius:8px;background:var(--k-surface)}
+.kp-hd svg{display:block;margin:auto}
+.kp-st .kp-sh{display:flex;gap:12px;margin:0 -4px;padding:4px;overflow-x:auto;scroll-snap-type:x mandatory;scroll-padding:4px;scrollbar-width:none}
+.kp-sh::-webkit-scrollbar{display:none}
+.kp-sh li{flex:0 0 calc(50% - 6px);display:grid;align-content:start;padding:10px;border:1px solid var(--k-line);border-radius:10px;scroll-snap-align:start}
+.kp-peek li{flex-basis:calc(42% - 6px)}
+.kp-sh svg{height:84px;margin:0 auto 8px;color:var(--k-muted)}
+.kp-c{margin-bottom:8px}
+.kp-sh li button{border:1px solid var(--k-field);border-radius:8px;background:var(--k-surface);font-weight:500}

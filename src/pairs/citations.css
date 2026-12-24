@@ -1,0 +1,8 @@
+.kp-ans{padding-bottom:12px}
+.kp-src{padding:0;border:0;background:none;font-weight:600;text-decoration:underline;text-underline-offset:3px}
+.kp-doc{min-height:220px;padding-top:12px;border-top:1px solid var(--k-line)}
+.kp-scr{position:relative;height:180px;margin-top:8px;overflow:auto;border:1px solid var(--k-line);border-radius:8px}
+.kp-scr button{display:block;width:100%;padding:9px 12px;border:0;background:none;text-align:left}
+.kp-scr button:hover{text-decoration:underline;text-underline-offset:3px}
+.kp-scr .kp-hit{border-left:3px solid var(--k-fg);background:var(--k-bg);font-weight:600}
+.kp-scr :focus-visible,.kp-scr:focus-visible{outline-offset:-2px!important}

@@ -1,0 +1,9 @@
+.kp-win{position:relative;height:140px;margin:16px 0;overflow:hidden;border:1px solid var(--k-line);border-radius:10px}
+.kp-pg{position:absolute;inset:0;padding:18px;background:var(--k-surface);font-size:17px;animation-timing-function:ease-in-out;animation-fill-mode:both}
+.kp-in{animation-name:kp-in}
+.kp-out{animation-name:kp-out}
+@keyframes kp-in{from{transform:translateX(100%)}}
+@keyframes kp-out{to{transform:translateX(-100%)}}
+@media (prefers-reduced-motion:reduce){.kp-in{animation-name:kp-fade}.kp-out{animation-name:none}}
+@keyframes kp-fade{from{opacity:0}}
+.kp-win+.kp-go{width:100%}

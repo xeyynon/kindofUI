@@ -1,0 +1,7 @@
+.kp-st label{margin-top:14px}
+.kp-st input{display:block;width:100%;margin-top:6px}
+.kp-st .kp-err{min-height:24px;margin:6px 0 10px;color:var(--kp-red);font-size:14px}
+.kp-st [aria-disabled]{background:var(--k-line);color:var(--k-muted);cursor:default}
+.kp{--kp-red:#b42318}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .kp{--kp-red:#ff9b8f}}
+:root[data-theme="dark"] .kp{--kp-red:#ff9b8f}

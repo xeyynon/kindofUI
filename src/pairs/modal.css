@@ -1,0 +1,8 @@
+.kp-st{position:relative}
+.kp-ls li{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:8px 0;border-bottom:1px solid var(--k-line)}
+.kp-ls button{padding:0 14px;border:1px solid var(--k-field);border-radius:8px;background:var(--k-surface);font-weight:500}
+.kp-undo{padding:0 10px;border:0;background:none;font-weight:600;text-decoration:underline;text-underline-offset:3px}
+.kp-ask{position:absolute;inset:0;display:grid;place-items:center;padding:16px;border-radius:13px;background:rgb(0 0 0/.45)}
+.kp-ask>div{width:100%;max-width:300px;padding:20px;border:1px solid var(--k-line);border-radius:12px;background:var(--k-surface)}
+.kp-two{display:flex;justify-content:flex-end;gap:8px;margin-top:16px}
+.kp-two button:first-child{padding:0 14px;border:1px solid var(--k-field);border-radius:8px;background:var(--k-surface);font-weight:500}

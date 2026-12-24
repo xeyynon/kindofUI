@@ -1,0 +1,4 @@
+.kp-st .kp-ls{margin-top:12px;border-top:1px solid var(--k-line)}
+.kp-ls button{display:flex;align-items:center;justify-content:space-between;gap:12px;width:100%;min-height:48px;padding:0 4px;border:0;border-bottom:1px solid var(--k-line);background:none;text-align:left}
+.kp-ls b{font-weight:500}
+.kp-ls button:hover b{text-decoration:underline;text-underline-offset:3px}
