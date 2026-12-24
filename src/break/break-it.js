@@ -158,7 +158,9 @@ cmdk|#cmd-list li>span`;
     while ((n = w.nextNode())) { const e = n.parentElement; if (!n.data.trim() || /^(STYLE|SCRIPT|OPTION|OPTGROUP|TITLE)$/.test(e.tagName) || e.closest('svg,[aria-hidden=true]') || !seen(e, S)) continue;
       const g = d.createRange(); g.selectNodeContents(n); const R = [...g.getClientRects()].filter(r => r.width > 1 && r.height > 1); if (R.length) T.push({ n, e, t: n.data.trim(), R: R.map(r => ({ r, c: reach(r, e, S) })) }); }
     const turned = e => up(e, S, (x, c) => { const m = c.transform.match(/^matrix\(([^,]+), ([^,]+)/); return m && Math.abs(+m[2]) > .02; });
-    for (const x of T) { let cut = 0, out = 0; const dots = up(x.e, S, (y, c) => (c.textOverflow === 'ellipsis' && c.overflowX !== 'visible') || (c.webkitLineClamp && c.webkitLineClamp !== 'none'));
+    /* a band of words that moves by itself shows all of them in turn */
+    const band = e => up(e, S, (x, c) => c.animationName !== 'none' && c.animationTimingFunction === 'linear' && c.whiteSpace === 'nowrap');
+    for (const x of T) { if (band(x.e)) continue; let cut = 0, out = 0; const dots = up(x.e, S, (y, c) => (c.textOverflow === 'ellipsis' && c.overflowX !== 'visible') || (c.webkitLineClamp && c.webkitLineClamp !== 'none'));
       const told = dots && up(dots, S, y => ((y.title || '') + ' ' + (y.ariaLabel || '')).includes(x.t.replace(/^[^\p{L}\p{N}]+/u, '')));
       const box = !turned(x.e) && up(x.e, S, (y, c) => c.display !== 'inline' && c.display !== 'contents' && (solid(c, .1) || (parseFloat(c.borderTopWidth) > 0 && parseFloat(c.borderBottomWidth) > 0 && parseFloat(c.borderLeftWidth) > 0)));
       for (const { r, c } of x.R) { if ((c.x > (dots ? 1 : 3) || c.y > r.height * .3) && !(dots && (c.x > c.y ? c.by.left : c.by.top) === dots && told)) cut = max(cut, c.x, c.y);
@@ -223,7 +225,7 @@ cmdk|#cmd-list li>span`;
       let g = e.closest(COMP), ok = false; while (g && !ok) { ok = tab.some(x => g.contains(x) || (g.id && x.getAttribute('aria-controls') === g.id) || (x.ariaHasPopup && g.getAttribute('role') === 'menu')); g = g.parentElement.closest(COMP); } if (!ok) lost.push(e); }
     for (const e of S.querySelectorAll('*')) if (cs(e).cursor === 'pointer' && cs(e.parentElement).cursor !== 'pointer' && seen(e, S)) { const f = e.closest(FOC + ',label'); if (!(f && f !== S) && !e.querySelector(FOC) && !e.matches('[role=option]')) lost.push(e); }
     return { tab: new Set(tab.map(group)), lost }; };
-  function walk({ d, S, f }) { const k = { got: new Set(), dim: new Set(), idle: new Map() }; for (const e of controls(S)) for (const x of near(e, S)) if (!k.idle.has(x)) k.idle.set(x, look(x));
+  function walk({ d, S, f }) { if (S.contains(d.activeElement)) d.activeElement.blur(); const k = { got: new Set(), dim: new Set(), idle: new Map() }; for (const e of controls(S)) for (const x of near(e, S)) if (!k.idle.has(x)) k.idle.set(x, look(x));
     k.say = () => { const { tab, lost } = stops(S), n = [...tab].filter(x => k.got.has(x)).length, all = tab.size + lost.length, end = n === tab.size;
       return `${n} of ${all} controls reached with Tab.` + (!n ? ' The mouse and touch do nothing in the demo now. Press Tab.' : '') + (k.dim.size ? ` The focus is not visible on ${[...k.dim][0]}.` : end && n ? ' The focus is visible on each one.' : '') + (end && lost.length ? ` No key reaches ${nameOf(lost[0])}.` : ''); };
     d.addEventListener('focusin', e => { const t = e.target; if (!S.contains(t) || t === S) return; setTimeout(() => { if (keys !== k) return; k.got.add(group(t));
