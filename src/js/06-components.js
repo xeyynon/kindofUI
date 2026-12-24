@@ -114,13 +114,15 @@ on('.s-tip .cp2', 'click', e => { const t = e.currentTarget; try { navigator.cli
   const nm = [['Arjun', 'Tickets are booked'], ['Mom', 'Call when free'], ['HR', 'Holiday list for 2027'], ['Ishita', 'Sent the photos']];
   const begin = y => { if (busy) return; y0 = y; dy = 0; l.style.transition = ind.style.transition = 'none'; };
   const pull = y => { dy = Math.max(0, Math.min(90, (y - y0) * .6)); l.style.transform = `translateY(${dy}px)`; ind.style.transform = `translateY(${dy - 40}px) rotate(${dy * 4}deg)`; };
+  /* the pull and the Refresh button load in the same way */
+  const load = () => { if (busy) return; busy = true; $('#ptr-s').textContent = 'Checking for new messages'; l.style.transition = ind.style.transition = 'transform .25s'; l.style.transform = 'translateY(48px)'; ind.style.transform = 'translateY(8px)'; ind.classList.add('go');
+      setTimeout(() => { const x = nm[k++ % nm.length]; const d = document.createElement('div'); d.className = 'it4 new'; d.innerHTML = `<b>${x[0]}</b><span>${x[1]}</span>`; $('.hd2', l).after(d); $('#ptr-s').textContent = `1 new message from ${x[0]}`;
+        ind.classList.remove('go'); l.style.transform = ''; ind.style.transform = ''; busy = false; }, 1000); };
   const end = () => { if (y0 === null) return; y0 = null; l.style.transition = ind.style.transition = 'transform .25s';
-    if (dy > 55) { busy = true; l.style.transform = 'translateY(48px)'; ind.style.transform = 'translateY(8px)'; ind.classList.add('go');
-      setTimeout(() => { const x = nm[k++ % nm.length]; const d = document.createElement('div'); d.className = 'it4 new'; d.innerHTML = `<b>${x[0]}</b><span>${x[1]}</span>`; $('.hd2', l).after(d);
-        ind.classList.remove('go'); l.style.transform = ''; ind.style.transform = ''; busy = false; }, 1000); }
-    else { l.style.transform = ''; ind.style.transform = ''; } dy = 0; };
+    if (dy > 55) load(); else { l.style.transform = ''; ind.style.transform = ''; } dy = 0; };
+  $('#ptr-b').addEventListener('click', load);
   // mouse and pen: pointer events
-  l.addEventListener('pointerdown', e => { if (e.pointerType === 'touch') return; begin(e.clientY); if (y0 !== null) l.setPointerCapture(e.pointerId); });
+  l.addEventListener('pointerdown', e => { if (e.pointerType === 'touch' || e.target.closest('button')) return; begin(e.clientY); if (y0 !== null) l.setPointerCapture(e.pointerId); });
   l.addEventListener('pointermove', e => { if (e.pointerType !== 'touch' && y0 !== null) pull(e.clientY); });
   l.addEventListener('pointerup', e => { if (e.pointerType !== 'touch') end(); }); l.addEventListener('pointercancel', e => { if (e.pointerType !== 'touch') end(); });
   // touch: take over only a downward pull; an upward drag or a scroll already under way stays with the page
