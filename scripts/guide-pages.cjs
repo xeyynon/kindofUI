@@ -1,10 +1,16 @@
 // The comparison pages, "X or Y?": guides/<name>/index.html and the list guides/index.html.
 // The words are in src/guides/*.js, and src/guides/pairs.txt says why each pair is there. The demos, sources and other names come from patterns.json.
 // scripts/pattern-pages.cjs writes the files, together with the sitemap. scripts/agent-files.cjs puts the short form in p/decisions.md.
+// src/guides/act/ adds something to do to a demo that stands still on its card. It is only on these pages, and the page says so.
 // Both demos run as the elements that scripts/parts.cjs makes, so each one has its own styles, ids and script and cannot reach the other one.
 const fs = require('fs'), path = require('path');
 const ROOT = path.join(__dirname, '..'), DIR = path.join(ROOT, 'src', 'guides'), SITE = 'https://kindofui.vercel.app';
 const cap = s => s[0].toUpperCase() + s.slice(1), slug = t => t.toLowerCase().replace(/'/g, '').replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
+
+/* what people can do in a demo that is a still picture on its card: src/guides/act/ */
+const ACT = Object.assign({}, ...fs.readdirSync(path.join(DIR, 'act')).sort().map(f => require(path.join(DIR, 'act', f))));
+/* a source of one guide: [our sentence, kind, publisher, title, link, exact quote, day that the quote was found]. A sentence of a guide with no source is our advice */
+const KINDS = ['standard', 'guide', 'study', 'expert'];
 
 /* reads the comparisons and stops the build when one is not complete */
 function load(P) {
@@ -12,13 +18,19 @@ function load(P) {
   const groups = fs.readdirSync(DIR).filter(f => f.endsWith('.js')).sort().map(f => require(path.join(DIR, f)));
   const all = groups.flatMap(g => g.items);
   all.forEach(x => { const no = m => bad.push(`${x.t}: ${m}`), key = [x.a, x.b].sort().join(' ');
-    x.id = slug(x.t); x.heads = x.h || x.u.map(u => `Use ${u} when`); x.names = x.u.map(u => cap(u.replace(/^an? /, '')));
+    x.id = slug(x.t); x.heads = x.h || x.u.map(u => `Use ${u} when`); x.names = x.u.map(u => u.replace(/^an? /, '').replace(/[a-z]/i, c => c.toUpperCase()));
     [x.a, x.b, ...x.or.map(o => o[1])].forEach(id => byId[id] || no('no card ' + id));
     for (const k of [key, x.id]) { if (seen.has(k)) no('is there twice'); seen.add(k); }
     if (x.or.some(o => o[1] === x.a || o[1] === x.b)) no('"neither" leads back to one of the two');
     if (x.rows.length < 3 || x.rows.some(r => r.length !== 3) || x.A.length < 2 || x.B.length < 2 || !x.or.length) no('a part is missing');
     if (x.say.length > 160 || (x.say.match(/[.!?](\s|$)/g) || []).length !== 1) no('the answer must be one sentence of at most 160 characters');
-    x.sources = x.src.map(s => { const [id, i] = s.split(':'), list = (byId[id].sources || []).filter(q => q.quote); if (id !== x.a && id !== x.b || !list[i]) no('no source ' + s); return list[i]; }); });
+    x.sources = x.src.map(s => { const [id, i] = s.split(':'), list = (byId[id].sources || []).filter(q => q.quote); if (id !== x.a && id !== x.b || !list[i]) no('no source ' + s); return list[i]; });
+    /* a newer guide also says what the wrong choice costs, who asked the question, and names a source for each fact */
+    if (x.facts || x.cost || x.asked) { if (!x.cost || x.cost.length !== 2 || !x.asked || x.asked.length !== 3 || !x.facts || !x.facts.length) no('cost, asked and facts belong together');
+      else { if (x.facts.some(f => f.length !== 7 || !KINDS.includes(f[1]) || !/^https:/.test(f[4]) || !f[5] || !/^\d{4}-\d\d-\d\d$/.test(f[6]))) no('a source is not complete');
+        const lines = [x.say, ...x.rows.flat(), ...x.A, ...x.B, ...x.cost].join('\n'); x.facts.forEach(f => { if (!lines.includes(f[0])) no('a source backs a line that is not on the page: ' + f[0]); });
+        x.sources = x.sources.concat(x.facts.map(([backs, kind, publisher, title, link, quote, found]) => ({ backs, kind, publisher, title, link, quote, found, field: 'guide' }))); } } });
+  Object.keys(ACT).forEach(id => { if (!byId[id]) bad.push('src/guides/act has no card ' + id); else if (!all.some(x => x.a === id || x.b === id)) bad.push('src/guides/act: no guide shows ' + id); });
   if (bad.length) throw new Error('src/guides:\n' + bad.join('\n'));
   /* the short list on the home page must name the same pages */
   const home = (/GUIDE_PAGES = `([^`]*)`/.exec(fs.readFileSync(path.join(ROOT, 'src/js/25-guide-links.js'), 'utf8')) || ['', ''])[1].trim().split(/\r?\n/).join('\n'), want = all.map(x => `${x.a} ${x.b} ${x.t}`).join('\n');
@@ -32,6 +44,8 @@ const CSS = `.k-two{display:grid;grid-template-columns:minmax(0,1fr);gap:0 32px}
 .k-to a{display:inline-flex;align-items:center;min-height:44px;font-size:14px}
 .k-page ul.k-when{margin:0;padding:0 0 0 20px}
 .k-when li{margin:4px 0}
+.k-only,.k-cost{margin:0;font-size:14px;color:var(--k-muted)}
+.k-cost{margin-top:12px;font-size:inherit;color:inherit}
 .k-vs{width:100%;border-collapse:collapse;table-layout:fixed;text-align:left}
 .k-vs th,.k-vs td{padding:12px 16px 12px 0;border-bottom:1px solid var(--k-line);vertical-align:top;font-weight:400;overflow-wrap:break-word}
 .k-vs thead th,.k-vs tbody th{font-weight:600}
@@ -45,7 +59,7 @@ const CALM = '\n@media (prefers-reduced-motion:reduce){*,*::before,*::after{anim
 /* t: head, top, esc, sourceHtml from scripts/pattern-pages.cjs */
 function pages(data, t) {
   const { head, top, esc, sourceHtml } = t, P = data.patterns, byId = Object.fromEntries(P.map(p => [p.id, p])), G = load(P), files = {};
-  const element = require('./parts.cjs').element, script = id => { const p = byId[id], js = element({ ...p, code: { ...p.code, css: p.code.css + CALM } }); if (/<\/script/i.test(js)) throw new Error(id + ': the code closes its own script tag'); return `<script>\n${js}</script>\n`; };
+  const element = require('./parts.cjs').element, script = id => { const p = byId[id], act = ACT[id] || { html: h => h, css: '', js: '' }, js = element({ ...p, code: { html: act.html(p.code.html), css: p.code.css + act.css + CALM, js: [p.code.js, act.js].filter(Boolean).join('\n') } }); if (/<\/script/i.test(js)) throw new Error(id + ': the code closes its own script tag'); return `<script>\n${js}</script>\n`; };
   const linkTo = x => `<li><a href="/guides/${x.id}">${esc(x.t)}</a><span>${esc(x.say)}</span></li>`;
   const list = a => `<ul class="k-when">\n${a.map(x => `<li>${esc(cap(x))}</li>`).join('\n')}\n</ul>`;
   G.groups.forEach(g => g.items.forEach((x, i) => {
@@ -59,7 +73,7 @@ function pages(data, t) {
 ${two.map((p, k) => `<section aria-labelledby="k-${'ab'[k]}">
 <h2 class="k-h" id="k-${'ab'[k]}">${esc(x.names[k])}</h2>
 <div class="k-demo" role="group" aria-label="Live demo: ${esc(p.title)}"><kui-${p.id}></kui-${p.id}></div>
-<p class="k-to"><a href="/patterns/${p.id}">Code and full advice: ${esc(p.title)}</a></p>
+<p class="k-to"><a href="/patterns/${p.id}">Code and full advice: ${esc(p.title)}</a></p>${ACT[p.id] ? `\n<p class="k-only">${esc(ACT[p.id].only)} only on this page. The copied code leaves this out.</p>` : ''}
 </section>`).join('\n')}
 </div>
 <noscript><p>The two demos need JavaScript.</p></noscript>
@@ -71,7 +85,7 @@ ${x.rows.map(r => `<tr><th scope="row">${esc(r[0])}</th><td>${esc(r[1])}</td><td
 </tbody>
 </table>
 <div class="k-two">
-${[x.A, x.B].map((a, k) => `<section aria-labelledby="k-u${k}">\n<h2 class="k-h" id="k-u${k}">${esc(x.heads[k])}</h2>\n${list(a)}\n</section>`).join('\n')}
+${[x.A, x.B].map((a, k) => `<section aria-labelledby="k-u${k}">\n<h2 class="k-h" id="k-u${k}">${esc(x.heads[k])}</h2>\n${list(a)}${x.cost ? `\n<p class="k-cost"><b>The cost of ${esc(x.u[1 - k])} here:</b> ${esc(x.cost[k])}</p>` : ''}\n</section>`).join('\n')}
 </div>
 <h2 class="k-h">When neither fits</h2>
 <ul class="k-when">
@@ -79,8 +93,8 @@ ${x.or.map(([when, id]) => `<li>${esc(when)}: <a href="/patterns/${id}">${esc(by
 </ul>
 <section class="k-src" aria-labelledby="k-src">
 <h2 class="k-h" id="k-src">Sources</h2>
-<p>${src ? `The advice on this page is our opinion. ${x.sources.length > 1 ? 'These sources are from the pages of the two patterns. Each one names the line that it backs' : 'This source is from the page of one of the patterns. It names the line that it backs'}:` : 'The advice on this page is our opinion.' + (studies.length ? ' This is what studies of the two say:' : '')}</p>
-${src ? src.html.split('<br>').map(s => `<p>${s}</p>`).join('\n') : studies.join('\n')}
+<p>${src ? `The advice on this page is our opinion. ${x.sources.length > 1 ? 'Each of these sources names the line that it backs' : 'This source names the line that it backs'}:` : 'The advice on this page is our opinion.' + (studies.length ? ' This is what studies of the two say:' : '')}</p>
+${src ? src.html.split('<br>').map(s => `<p>${s}</p>`).join('\n') : studies.join('\n')}${x.asked ? `\n<p>Where this question comes up: <a href="${esc(x.asked[2])}">${esc(x.asked[0])}, ${esc(x.asked[1])}</a>.</p>` : ''}
 </section>
 <h2 class="k-h">More comparisons</h2>
 <ul class="k-links">
@@ -112,6 +126,6 @@ ${data.decisions.map(d => `<li><a href="/?tool=which&amp;guide=${d.id}">${esc(d.
 
 /* the short form for AI agents, in p/decisions.md */
 const markdown = P => { const G = load(P), title = id => P.find(p => p.id === id).title;
-  return `\n# Two patterns compared\n\n` + G.all.map(x => `## ${x.t}\n\n${x.say}\n\n${[x.A, x.B].map((a, k) => `- **${x.heads[k]}:** ${a.map(s => s.replace(/\.$/, '')).join('; ')}. See [${title([x.a, x.b][k])}](${[x.a, x.b][k]}.md).`).join('\n')}\n- **When neither fits:** ${x.or.map(([w, id]) => `${w}: [${title(id)}](${id}.md)`).join('; ')}.\n- **Both demos:** ${SITE}/guides/${x.id}\n`).join('\n'); };
+  return `\n# Two patterns compared\n\n` + G.all.map(x => `## ${x.t}\n\n${x.say}\n\n${[x.A, x.B].map((a, k) => `- **${x.heads[k]}:** ${a.map(s => s.replace(/\.$/, '')).join('; ')}. See [${title([x.a, x.b][k])}](${[x.a, x.b][k]}.md).${x.cost ? ` The cost of ${x.u[1 - k]} here: ${x.cost[k]}` : ''}`).join('\n')}\n- **When neither fits:** ${x.or.map(([w, id]) => `${w}: [${title(id)}](${id}.md)`).join('; ')}.\n- **Both demos:** ${SITE}/guides/${x.id}\n`).join('\n'); };
 
 module.exports = { load, pages, markdown };
