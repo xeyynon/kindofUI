@@ -58,7 +58,8 @@
     const hits = [...(exact.get(keyOf(v)) || [])], same = hits.filter(x => !x.nodeType), own = hits.filter(x => x.nodeType), r = rank(v), top = r[0];
     const names = same.length ? [] : r.filter((x, i) => !x.it.nodeType && (i < 3 || x.s >= top.s * .5 && x.cov >= .3)).slice(0, 3), three = r.slice(0, 3).map(x => x.it), titled = r.words < 3 && f.titled, card = (r.find(x => x.it.nodeType) || { s: 0 }).s;
     /* how good the best answer is: the share of the words that it holds, the share that one of its phrases holds, and how far it stands above the next answer.
-       One word out of three or more is never enough. The limit comes from old searches: under 1, the right thing was among the best three in 2 of 10, above it in 6 of 10 */
+       One word out of three or more is never enough. The limit comes from old searches: under 1, the right thing was among the best three in about 2 of 10.
+       Above it, in 6 of 10 of the searches that set the limit, but only in 3 of 10 of others. So the line above the results never says more than "Closest matches" */
     const fit = top ? top.cov + top.one + Math.min(1, r[1] ? top.s / r[1].s - 1 : 1) : 0;
     return last = { v, f, r, same, own, names: names.map(x => x.it), lead: own.length || titled ? [] : names.filter(x => three.includes(x.it) && x.s >= card * .75).map(x => x.it), weak: !hits.length && !(top && fit >= 1 && (r.words < 3 || top.two)) }; }
   /* the card with that exact name comes first; so does the closest card of a name with no demo, which also makes sure that there is something to see.
