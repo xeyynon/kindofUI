@@ -88,6 +88,9 @@
   const take = () => { const g = getSelection(); if (!g.rangeCount || !doc.contains(g.anchorNode) || !doc.contains(g.focusNode)) return; const r = g.getRangeAt(0); if (r.collapsed || !r.toString().trim()) { drop(); return place(); }
     const n = document.createElement('span'), t = r.toString(); n.className = 'sel'; if (sel && sel.textContent === t) return; n.append(r.extractContents()); $$('span', n).forEach(x => { if (x.textContent === t) F.forEach(c => { if (x.classList.contains(c)) n.classList.add(c); }); x.classList.remove('sel'); }); r.insertNode(n); drop(); sel = n; g.removeAllRanges(); place(); };
   doc.addEventListener('pointerup', () => setTimeout(take)); doc.addEventListener('keyup', e => { if (e.key === 'Shift') take(); }); doc.addEventListener('input', () => { if (sel && !doc.contains(sel)) sel = null; place(); });
-  bar.addEventListener('pointerdown', e => e.preventDefault()); $$('button', bar).forEach(b => b.addEventListener('click', () => { if (sel) { sel.classList.toggle(b.dataset.c); place(); } }));
+  bar.addEventListener('pointerdown', e => e.preventDefault()); const B = $$('button', bar), stop = b => B.forEach(x => { x.tabIndex = x === b ? 0 : -1; }); stop(B[0]);
+    // the toolbar is one Tab stop: the arrow keys, Home and End move in it, and it remembers the last button
+    bar.addEventListener('keydown', e => { const i = B.indexOf(e.target), n = B.length, to = B[{ ArrowRight: (i + 1) % n, ArrowLeft: (i + n - 1) % n, Home: 0, End: n - 1 }[e.key]]; if (i < 0 || !to || e.ctrlKey || e.metaKey || e.altKey) return; e.preventDefault(); e.stopPropagation(); stop(to); to.focus(); });
+    B.forEach(b => b.addEventListener('click', () => { stop(b); if (sel) { sel.classList.toggle(b.dataset.c); place(); } }));
   new ResizeObserver(place).observe(s); place();
 })();

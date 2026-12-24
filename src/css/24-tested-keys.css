@@ -1,0 +1,13 @@
+/* ---------- "Keys, tested" in the open card ---------- */
+.kx-keys{font:var(--t-meta)/1.5 var(--body);color:var(--muted)}
+.kx-keys h4{margin:4px 0 6px;font:600 var(--t-ui)/1.4 var(--body);color:var(--fg)}
+.kx-keys h5{margin:10px 0 4px;font:600 var(--t-meta)/1.4 var(--body);color:var(--fg)}
+.kx-keys dl{margin:0}
+.kx-keys dl>div{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2fr);gap:0 16px;padding:5px 0;border-top:1px solid var(--line)}
+.kx-keys dt{color:var(--fg)}
+.kx-keys dd{margin:0}
+.kx-keys kbd{display:inline-block;padding:0 6px;border:1px solid var(--line);border-radius:5px;background:var(--bg);color:var(--fg);font:500 12px/1.6 var(--body);white-space:nowrap}
+.kx-kn{margin:8px 0 0}
+.kx-keys a{color:inherit;text-decoration:underline;text-underline-offset:3px}
+@media (max-width:430px){.kx-keys dl>div{grid-template-columns:minmax(0,1fr)}}
+@media (pointer:coarse){.kx-keys a{display:inline-block;padding-block:4px}}
