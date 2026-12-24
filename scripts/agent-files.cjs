@@ -1,5 +1,5 @@
 // Also writes the browser-support block (#kui-baseline) into src/data/kui-baseline.html from web-features (pinned below), then rebuilds ui-style-atlas.html.
-// Writes the files AI agents read: llms.txt, patterns.json and p/<id>.md (plus p/decisions.md, p/ux-audit.md and kindofui-skill.zip from skills/kindofui/).
+// Writes the files AI agents read: llms.txt, patterns.json and p/<id>.md (plus p/decisions.md, p/ux-audit.md, skills/kindofui/scripts/kindofui.cjs, and kindofui-skill.zip from skills/kindofui/).
 // Everything comes from window.kindofui.export() in ui-style-atlas.html, so the files say exactly what the page says.
 //
 //   node scripts/agent-files.cjs           write the files
@@ -11,7 +11,7 @@ const fs = require('fs'), path = require('path');
 const ROOT = path.join(__dirname, '..'), SITE = 'https://kindofui.vercel.app';
 const pw = (() => { try { return require('playwright'); } catch (_) { return require(path.join(process.env.PLAYWRIGHT_DIR || path.join(process.env.APPDATA || '', 'npm/node_modules/@playwright/mcp/node_modules'), 'playwright')); } })();
 
-const nameList = require('./names.cjs');
+const nameList = require('./names.cjs'), agentTool = require('./agent-tool.cjs');
 
 const fence = code => { const f = /```/.test(code) ? '~~~~' : '```'; return f; };
 const block = (lang, code) => { const f = fence(code); return `${f}${lang}\n${code.replace(/\s+$/, '')}\n${f}\n`; };
@@ -136,14 +136,15 @@ function llmsTxt(data) {
   const byId = Object.fromEntries(data.patterns.map(p => [p.id, p]));
   const files = { 'llms.txt': llmsTxt(data), 'patterns.json': JSON.stringify({ notice: NOTE, ...data }, null, 1) + '\n', 'p/decisions.md': decisionsMd(data.decisions, byId, data.build), 'p/ux-audit.md': auditMd(data.uxAudit, byId, data.build), 'p/names.md': namesMd(nameList(data.patterns), data) };
   data.patterns.forEach(p => { files[`p/${p.id}.md`] = patternMd(p, data.build); });
-  files['kindofui-skill.zip'] = zip([['kindofui/SKILL.md', fs.readFileSync(path.join(ROOT, 'skills/kindofui/SKILL.md'), 'utf8')]]);
+  files[agentTool.OUT] = agentTool.make(data);
+  files['kindofui-skill.zip'] = zip([['kindofui/SKILL.md', fs.readFileSync(path.join(ROOT, 'skills/kindofui/SKILL.md'), 'utf8')], ['kindofui/scripts/kindofui.cjs', files[agentTool.OUT]]]);
   const norm = t => t.replace(/\r\n/g, '\n');
   const stale = Object.entries(files).filter(([f, t]) => { const fp = path.join(ROOT, f); return !fs.existsSync(fp) || (Buffer.isBuffer(t) ? !fs.readFileSync(fp).equals(t) : norm(fs.readFileSync(fp, 'utf8')) !== t); }).map(([f]) => f);
   const pdir = path.join(ROOT, 'p'), extra = fs.existsSync(pdir) ? fs.readdirSync(pdir).map(f => 'p/' + f).filter(f => !(f in files)) : [];
   if (check && blStale) stale.unshift('ui-style-atlas.html (#kui-baseline block)');
   if (check) { if (stale.length || extra.length) { console.error(`Agent files are out of date: ${stale.length} differ, ${extra.length} no longer made by the page.\n` + [...stale, ...extra].slice(0, 20).join('\n')); process.exit(1); } console.log(`Agent files match the page: ${Object.keys(files).length} files, build ${data.build}.`); return; }
-  fs.mkdirSync(pdir, { recursive: true });
+  fs.mkdirSync(pdir, { recursive: true }); fs.mkdirSync(path.dirname(path.join(ROOT, agentTool.OUT)), { recursive: true });
   for (const [f, t] of Object.entries(files)) fs.writeFileSync(path.join(ROOT, f), t);
   extra.forEach(f => console.log('No longer made by the page (left in place, review and remove by hand):', f));
-  console.log(`Wrote ${Object.keys(files).length} files for build ${data.build}: llms.txt, patterns.json, kindofui-skill.zip, p/decisions.md, p/ux-audit.md, p/names.md and ${data.patterns.length} pattern pages.`);
+  console.log(`Wrote ${Object.keys(files).length} files for build ${data.build}: llms.txt, patterns.json, kindofui.cjs, kindofui-skill.zip, p/decisions.md, p/ux-audit.md, p/names.md and ${data.patterns.length} pattern pages.`);
 })().catch(e => { console.error(e); process.exit(1); });
