@@ -1,0 +1,19 @@
+/* ---------- Check my page: the access half ---------- */
+.tl-lookout h3{margin:20px 0 6px}
+.tl-item p.cp-h{color:var(--fg);margin-bottom:4px}
+.cp-h .tl-kind{display:inline;margin:0 0 0 6px}
+.tl-item p:not(.cp-h) a{font-weight:600;color:inherit;text-underline-offset:3px;margin-right:6px}
+.cp-line{margin:0 0 10px;font-size:14.5px}
+.cp-wait{display:flex;align-items:center;gap:12px}
+.cp-places{list-style:none;margin:8px 0 0;padding:0;display:grid;gap:8px;font-size:13px}
+.cp-places li{display:flex;gap:10px;min-width:0}
+.cp-places li>span{color:var(--muted);flex:none;min-width:56px}
+.cp-places li>div{display:grid;gap:1px;min-width:0}
+.cp-places code{font:12.5px/1.45 var(--mono);overflow-wrap:anywhere}
+.cp-tag,.cp-why{color:var(--muted)}
+.cp-unsure{margin:14px 0 0;font-size:14px}
+.cp-unsure summary{cursor:pointer;min-height:24px}
+.cp-unsure ul{margin:6px 0 0;padding-left:20px;display:grid;gap:4px;color:var(--muted)}
+.cp-unsure a,.cp-note a{color:inherit;text-underline-offset:3px}
+.cp-left{margin-top:12px}
+.cp-note{margin-top:12px;max-width:80ch}
