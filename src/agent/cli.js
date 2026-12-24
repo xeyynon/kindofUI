@@ -17,9 +17,10 @@ check presses real keys, and a menu item that it chooses does its work. Use a pa
 Exit codes of check: 0 no fault found, 1 a line that the W3C guide asks for fails, 2 the check could not run or is not complete.`;
 
 function findText(words, get = id => `${ME} get ${id}`) {
-  const f = finder(words), l = f.ids.slice(0, 5).map(id => byId.get(id)); if (!l.length) return { ok: false, text: 'Nothing found. Use other words, for example what the part looks like or what it does.' };
+  const f = finder(words), l = f.ids.slice(0, 5).map(id => byId.get(id)); if (!l.length) return { ok: false, text: 'Nothing found. We may not have this. Use other words, for example what the part looks like or what it does.' };
+  const names = f.names.slice(0, 4).map(e => `Name without a demo: ${e.name}${e.aka.length ? ` (also called ${e.aka.join(', ')})` : ''}. ${e.def} Closest demo: ${e.closest}.`);
   const one = (p, i) => `${i + 1}. ${p.title} (${p.id}): ${p.text}${f.why(p.id).length ? `\n   Matches: ${f.why(p.id).join(', ')}` : ''}`;
-  return { ok: true, text: `${f.sure ? 'Best match first.' : 'Not sure. These are the closest.'}\n\n${l.map(one).join('\n')}\n\nGood for: ${l[0].goodFor || '-'}\nWatch out: ${l[0].watchOut || '-'}\nFacts and code of the first one: ${get(l[0].id)}` };
+  return { ok: true, text: `${f.sure ? sentence(f.head) : 'Not sure. ' + f.head}\n\n${names.length ? names.join('\n') + '\n\n' : ''}${l.map(one).join('\n')}\n\nGood for: ${l[0].goodFor || '-'}\nWatch out: ${l[0].watchOut || '-'}\nFacts and code of the first one: ${get(l[0].id)}` };
 }
 const shortFacts = p => [`# ${p.title}`, '', p.text, '', p.alsoCalled && `- Also called: ${p.alsoCalled}`, p.goodFor && `- Good for: ${p.goodFor}`, p.watchOut && `- Watch out: ${p.watchOut}`, p.limits && `- Limits and misuse: ${p.limits}`, p.seenIn && `- Seen in: ${p.seenIn}`, p.basedOn && `- Based on: ${p.basedOn}`, ...(p.keys ? ['', 'Keys, tested:', ...p.keys.map(k => '- ' + k)] : []), '', `Page: ${SITE}/patterns/${p.id}`].filter(x => x !== null && x !== undefined && x !== false).join('\n');
 async function getText(id) {

@@ -13,7 +13,7 @@ const qi = $('#q'), res = $('#res'), nores = $('#nores'); let filt = 'all';
    Title matches rank above description matches; words match from their start; one typo is forgiven in longer words; a few other names are known.
    SYN widens a search word to related words (search only). Other names for a pattern live in AKA below; SYN gets those names from it too. */
 /* The ranking code between the "ranking: start" and "ranking: end" comments also runs in skills/kindofui/scripts/kindofui.cjs (scripts/agent-tool.cjs copies it).
-   It must not touch the page: it uses only IDX, AKA_KEYS and SAY. */
+   It must not touch the page: it uses only IDX, AKA_KEYS, SAY and the names list. 26-names-search.js has two more such parts. */
 /* ranking: start */
 const SYN = { 'bottom sheet': ['drawer'], 'side sheet': ['drawer'], sheet: ['drawer'], spinner: ['loader', 'spinner'], loading: ['loading', 'loader', 'skeleton'], 'dark mode': ['dark'], select: ['dropdown', 'select'], toggle: ['switch', 'toggle'], wizard: ['stepper'], slider: ['carousel', 'slider'], 'command palette': ['command'], otp: ['otp'], '2fa': ['verification'], login: ['login', 'sign'], signin: ['login', 'sign'], 'sign in': ['login', 'sign in'], a11y: ['accessibility'], swr: ['last known'], 'stale while revalidate': ['last known'], cls: ['layout shift'], 'layout shift': ['reserve space', 'layout shift'] };
 const norm = t => String(t).toLowerCase().normalize('NFKD').replace(/[\u0300-\u036f]/g, '').replace(/&amp;|&/g, ' and ');

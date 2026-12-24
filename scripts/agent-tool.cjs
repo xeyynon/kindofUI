@@ -3,7 +3,8 @@
 // and presses the keys of a page. It needs Node 20 or newer and no package.
 //   node scripts/agent-tool.cjs           write the file
 //   node scripts/agent-tool.cjs --check   exit 1 if the file differs from what its parts would make
-// The parts: the ranking code of src/js/14-search-filter.js (between the "ranking" comments), src/js/12-everyday-words.js, patterns.json, the cards in
+// The parts: the ranking code of src/js/14-search-filter.js and src/js/26-names-search.js (between the "ranking" comments), src/js/12-everyday-words.js,
+// src/js/25-names-list.js, patterns.json, the cards in
 // ui-style-atlas.html (the search reads their full text), scripts/keys/contracts.js, scripts/keys/page.js, src/agent/ and LICENSE.
 // scripts/agent-files.cjs calls make() too, so the usual build order is enough. Plain Node, no packages.
 const fs = require('fs'), path = require('path');
@@ -16,8 +17,8 @@ function cardText(page, id) { const a = page.search(new RegExp(`<article[^>]*\\s
 const keyLines = k => k && k.lines.map(l => `${l.part ? l.part + ', ' : ''}${l.keys.join(` ${l.join} `)}${l.when ? ' ' + l.when : ''}: ${l.result}`);
 
 function make(data) {
-  const page = read('ui-style-atlas.html'), code = read('src/js/14-search-filter.js').split('/* ranking: start */').slice(1).map(x => { const i = x.indexOf('/* ranking: end */'); if (i < 0) throw new Error('A "ranking: end" comment is missing in 14-search-filter.js'); return x.slice(0, i).trim(); });
-  if (code.length !== 2) throw new Error('14-search-filter.js must have two parts between "ranking" comments');
+  const page = read('ui-style-atlas.html'), code = ['14-search-filter.js', '26-names-search.js'].flatMap(f => read('src/js/' + f).split('/* ranking: start').slice(1).map(x => { x = x.slice(x.indexOf('*/') + 2); const i = x.indexOf('/* ranking: end */'); if (i < 0) throw new Error('A "ranking: end" comment is missing in ' + f); return x.slice(0, i).trim(); }));
+  if (code.length !== 4) throw new Error('The search must have four parts between "ranking" comments, two in 14-search-filter.js and two in 26-names-search.js');
   const rows = data.patterns.map(p => { const c = cardText(page, p.id), starts = c.text.trim().startsWith(p.description);
     return { id: p.id, title: p.title, full: c.title === p.title ? undefined : c.title, text: p.description, more: starts ? c.text.trim().slice(p.description.length) || undefined : undefined, card: starts ? undefined : c.text, goodFor: p.goodFor || undefined, watchOut: p.watchOut || undefined, limits: p.limits || undefined, alsoCalled: p.alsoCalled || undefined, seenIn: p.seenIn || undefined, basedOn: p.basedOn || undefined, keys: keyLines(p.keys) || undefined }; });
   const part = f => read('src/agent/' + f), own = f => `(() => { const module = { exports: {} };\n${read(f)}\nreturn module.exports; })()`;
@@ -51,7 +52,11 @@ ${read('src/js/12-everyday-words.js')}
 ${code[0]}
 ${part('search.js')}
 ${code[1]}
-return words => { const f = findCards(words); return { ids: [...f.rank.keys()].map(a => a.id), sure: f.sure, why: id => f.why(cards.find(a => a.id === id)) }; };
+${read('src/js/25-names-list.js')}
+${code[2]}
+${code[3]}
+${part('answer.js')}
+return answer;
 })();
 
 /* ---------- the key contracts: scripts/keys/contracts.js and scripts/keys/page.js, unchanged ---------- */
