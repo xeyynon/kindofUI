@@ -1,2 +1,3 @@
-/* ---------- The focus ring of a demo that scrolls stays inside its frame (src/js/31-scroll-keys.js) ---------- */
-[data-roll]:focus-visible{outline:2px solid var(--ring,#3557e0);outline-offset:-3px}
+/* ---------- The focus ring of a demo that scrolls can be seen: inside the frame, or around a row in it (src/js/31-scroll-keys.js) ---------- */
+[data-roll]:focus-visible{outline:2px solid var(--ring,#3557e0);outline-offset:2px}
+.stage[data-roll]:focus-visible{outline-offset:-3px}
