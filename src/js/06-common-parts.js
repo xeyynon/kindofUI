@@ -19,9 +19,7 @@
 
 // hover card: a short wait before it opens and before it closes, so the pointer can move onto it
 (() => { const s = $('.s-hov'); if (!s) return; const all = $$('.w', s), st = $('.st', s); let timer;
-  const place = () => { const f = s.getBoundingClientRect(); all.forEach(w => { const c = $('.cd', w); c.style.translate = ''; const r = c.getBoundingClientRect(); if (r.width) c.style.translate = Math.max(f.left + 8 - r.left, Math.min(0, f.right - 8 - r.right)) + 'px 0'; }); };   // keeps the card inside the page
-  const show = w => { clearTimeout(timer); all.forEach(x => { $('.cd', x).hidden = x !== w; }); place(); };
-  const sizes = new ResizeObserver(place); [s, ...$$('p,.cd', s)].forEach(x => sizes.observe(x));
+  const show = w => { clearTimeout(timer); all.forEach(x => { $('.cd', x).hidden = x !== w; }); };
   all.forEach(w => { const a = $('a', w); w.addEventListener('mouseenter', () => { clearTimeout(timer); if ($('.cd', w).hidden) timer = setTimeout(() => show(w), 350); }); w.addEventListener('mouseleave', () => { clearTimeout(timer); if (document.activeElement !== a) timer = setTimeout(() => show(null), 300); });
     a.addEventListener('focus', () => show(w)); a.addEventListener('blur', () => show(null)); a.addEventListener('click', e => { e.preventDefault(); st.textContent = `This opens the page of ${a.textContent}.`; }); });
   s.addEventListener('keydown', e => { if (e.key === 'Escape' && all.some(w => !$('.cd', w).hidden)) { e.preventDefault(); e.stopPropagation(); show(null); } });
