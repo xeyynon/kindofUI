@@ -1,0 +1,9 @@
+.kui-reducedmotion { background: drop; display: block; }
+.kui-reducedmotion .hero2 { min-height: 150px; }
+.kui-reducedmotion .tk2 > span { display: inline-flex; min-width: 200%; }
+.kui-reducedmotion .half { flex: 1 0 50%; font-weight: 400; }
+.kui-reducedmotion.red .tk2 > span { display: inline; }
+@media (prefers-reduced-motion: reduce) {
+  .kui-reducedmotion .bl1, .kui-reducedmotion .bl2, .kui-reducedmotion .tk2 > span { animation: none; }
+  .kui-reducedmotion .tk2 > span { display: inline; }
+}
