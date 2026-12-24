@@ -76,7 +76,7 @@ Command bar||toolbar|A bar with the main commands of a page and a button for mor
 Ribbon||toolbar|A wide toolbar with tabs. Each tab holds groups of commands.|big toolbar with tabs in an office program; icons grouped under home and insert|p
 Palette window|utility window|toolbar|A small window with tools that stays on top of the main window.|floating box of brushes and tools; small tool window in a drawing program|p
 Inspector window||settings|A panel that shows the properties of the selected item, and lets people change them.|side panel that changes the size and colour of what I select; details of the selected object|p
-Home Screen quick actions||dropdown|A short menu that opens when people hold an app icon.|hold the app icon to see shortcuts; menu from an icon on the phone home page|a
+Home Screen quick actions||contextmenu|A short menu that opens when people hold an app icon.|hold the app icon to see shortcuts; menu from an icon on the phone home page|a
 App Shortcut||cmdk|A key function of an app that people can start from search, by voice or from a button.|start one task without opening the app; ask the phone to run part of an app|a
 Dock menu||dock|A menu that opens from an app icon in the dock.|right click the icon at the bottom of a mac; list of open windows from the dock icon|a
 Share sheet|activity view|bottomsheet|A panel with the apps and the actions to which people can send an item.|panel with apps to send a photo to; choose who to share with on a phone|a
@@ -125,7 +125,6 @@ Section navigation|sub navigation|sidebar|Links to the pages in one part of a si
 Skip link|skip to content|link|A hidden link that shows on the first press of Tab and jumps to the main content.|link that appears when I press tab; jump past the menu with the keyboard|un
 Back link||link|A link at the top of a page that goes to the page before.|small arrow and the word back; go to the last question in a form|u
 Sequential navigation||infinite|Links to the previous page and the next page of a series.|previous and next links at the bottom of an article; go to the next chapter|u
-Page control|pips pager|carousel|A row of small dots that shows how many pages there are and which one is open.|dots under the pictures; little circles that show which slide I am on|ac
 Load more||infinite|A button that adds more items to the end of a list.|button at the end of the list for more results; press to see the next ones|p
 Language selector|language toggle, language navigation|dropdown|A control that changes the language of the page.|read this page in french; choose my language at the top|sdu
 Organisation switcher||dropdown|A control that changes the organisation or the account that people work in.|switch between my work accounts; change company at the top of the app|u
@@ -246,7 +245,7 @@ Media player|video, media playback|cards|A player for sound or video, with play,
 Picture-in-picture|PiP|fab|A small video window that stays on top while people do other things.|tiny film in the corner while I work; video keeps playing over other apps|p
 Autoplay||a11y|Video or sound that starts without a press on play.|film starts by itself; sound plays when I open a site|p
 Closed captions|captions, subtitles|a11y|Text on a video that shows the speech and the important sounds.|words at the bottom of a film; read what they say with the sound off|wpm
-Transcript||a11y|The full text of a video or a sound recording.|read the podcast as text; all words of the video on the page|w
+Transcript||mediaplayer|The full text of a video or a sound recording.|read the podcast as text; all words of the video on the page|w
 Audio description||a11y|A voice that tells what happens in the picture of a video.|voice that explains the scene for blind people; extra sound track about the pictures|w
 Text alternative|alternative text, alt text|image|A text that says what a picture shows, for people who cannot see it.|words read aloud instead of a photo; describe an image for blind users|w
 Thumbnail||image|A small version of a picture or a video.|tiny pictures to choose from; small preview of a film|p
@@ -340,7 +339,7 @@ Changelog|release notes|timeline|A list of the changes in each version of a prod
 /* Other names for our cards, for search only ("Also called" on the card is AKA in 14-search-filter.js) */
 const CARD_NAMES = `
 crumbs|breadcrumb, breadcrumb navigation, breadcrumb bar
-carousel|slide show, image rotator, flip view, card carousel
+carousel|slide show, image rotator, flip view, card carousel, page control, pips pager
 modal|modal dialog, modal window, dialog box, pop-up window, popup, pop-up notification
 rangeslider|slider, track bar, multi-thumb slider
 numstep|stepper, number box, spin control, numeric updown, spinner

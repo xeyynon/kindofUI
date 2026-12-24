@@ -4,7 +4,7 @@
          yes, part and no are about the code that people copy: y = yes, p = part, n = not yet, s = only this site does it, '' = the demo cannot show it.
          The last part holds WCAG 2.2 numbers, or the name of one pattern in the ARIA Authoring Practices Guide (APG).
    The names of the criteria are copied from the W3C text of 12 December 2024. scripts/check-deeper.cjs stops the build on an unknown card, a link to itself or a double line. */
-const WCAG_NAME = { '1.1.1': 'Non-text Content', '1.3.1': 'Info and Relationships', '1.3.2': 'Meaningful Sequence', '1.3.4': 'Orientation', '1.3.5': 'Identify Input Purpose', '1.4.1': 'Use of Color', '1.4.3': 'Contrast (Minimum)', '1.4.4': 'Resize Text', '1.4.5': 'Images of Text', '1.4.10': 'Reflow', '1.4.11': 'Non-text Contrast', '1.4.13': 'Content on Hover or Focus', '2.1.1': 'Keyboard', '2.1.4': 'Character Key Shortcuts', '2.2.1': 'Timing Adjustable', '2.2.2': 'Pause, Stop, Hide', '2.2.6': 'Timeouts|AAA', '2.3.1': 'Three Flashes or Below Threshold', '2.3.3': 'Animation from Interactions|AAA', '2.4.1': 'Bypass Blocks', '2.4.2': 'Page Titled', '2.4.3': 'Focus Order', '2.4.4': 'Link Purpose (In Context)', '2.4.5': 'Multiple Ways', '2.4.6': 'Headings and Labels', '2.4.7': 'Focus Visible', '2.4.8': 'Location|AAA', '2.4.11': 'Focus Not Obscured (Minimum)', '2.5.1': 'Pointer Gestures', '2.5.3': 'Label in Name', '2.5.7': 'Dragging Movements', '2.5.8': 'Target Size (Minimum)', '3.1.2': 'Language of Parts', '3.2.2': 'On Input', '3.2.3': 'Consistent Navigation', '3.2.4': 'Consistent Identification', '3.2.6': 'Consistent Help', '3.3.1': 'Error Identification', '3.3.2': 'Labels or Instructions', '3.3.3': 'Error Suggestion', '3.3.7': 'Redundant Entry', '3.3.8': 'Accessible Authentication (Minimum)', '4.1.2': 'Name, Role, Value', '4.1.3': 'Status Messages' };
+const WCAG_NAME = { '1.1.1': 'Non-text Content', '1.2.1': 'Audio-only and Video-only (Prerecorded)', '1.3.1': 'Info and Relationships', '1.3.2': 'Meaningful Sequence', '1.3.4': 'Orientation', '1.3.5': 'Identify Input Purpose', '1.4.1': 'Use of Color', '1.4.2': 'Audio Control', '1.4.3': 'Contrast (Minimum)', '1.4.4': 'Resize Text', '1.4.5': 'Images of Text', '1.4.10': 'Reflow', '1.4.11': 'Non-text Contrast', '1.4.13': 'Content on Hover or Focus', '2.1.1': 'Keyboard', '2.1.4': 'Character Key Shortcuts', '2.2.1': 'Timing Adjustable', '2.2.2': 'Pause, Stop, Hide', '2.2.6': 'Timeouts|AAA', '2.3.1': 'Three Flashes or Below Threshold', '2.3.3': 'Animation from Interactions|AAA', '2.4.1': 'Bypass Blocks', '2.4.2': 'Page Titled', '2.4.3': 'Focus Order', '2.4.4': 'Link Purpose (In Context)', '2.4.5': 'Multiple Ways', '2.4.6': 'Headings and Labels', '2.4.7': 'Focus Visible', '2.4.8': 'Location|AAA', '2.4.11': 'Focus Not Obscured (Minimum)', '2.5.1': 'Pointer Gestures', '2.5.3': 'Label in Name', '2.5.7': 'Dragging Movements', '2.5.8': 'Target Size (Minimum)', '3.1.2': 'Language of Parts', '3.2.2': 'On Input', '3.2.3': 'Consistent Navigation', '3.2.4': 'Consistent Identification', '3.2.6': 'Consistent Help', '3.3.1': 'Error Identification', '3.3.2': 'Labels or Instructions', '3.3.3': 'Error Suggestion', '3.3.7': 'Redundant Entry', '3.3.8': 'Accessible Authentication (Minimum)', '4.1.2': 'Name, Role, Value', '4.1.3': 'Status Messages' };
 const DEMO_SAYS = { y: 'The demo does this.', p: 'The demo does only part of this.', n: 'The demo does not do this yet.', s: 'This site does it for the demo, but the copied code does not.' };
 const DEEPER = {
   /* Components and UX patterns */
@@ -485,6 +485,46 @@ const DEEPER = {
   onepage: { else: [['One long article needs a list of its parts', 'toc'], ['Each part fills the whole screen', 'fullscreen'], ['The subjects are different and have many pages', 'stickynav']],
     all: [['When a link jumps down the page, move the focus there too.', 'y', '2.4.3'],
       ['Leave room for the fixed bar, so it does not cover the title of the part.', 'y', '2.4.11']] },
+  contextmenu: { else: [['The menu belongs to one button, not to an item in a list', 'dropdown'], ['There are only one or two actions for each item', 'swipe'], ['The tools act on selected text', 'bubblemenu']],
+    all: [['Give each item a visible button that opens the same menu. Not everyone can press the right button or hold a finger still.', 'y', 'Menu and Menubar'],
+      ['Put the focus in the menu when it opens, and back on the button when it closes.', 'y', '2.4.3'],
+      ['Offer Undo after a deletion, because it is easy to press the wrong line in a small menu.', 'y']] },
+  hovercard: { else: [['It is a few words about an icon or a button', 'tooltip'], ['People press something and then read more', 'disclosure'], ['People see a whole list and open one item', 'listdetail']],
+    all: [['Show the card on keyboard focus too, not only under a mouse.', 'y', '2.1.1'],
+      ['Let Escape close the card, and let the pointer move onto it.', 'y', '1.4.13'],
+      ['Keep the same facts on the page behind the link, for people on a phone.', 'y']] },
+  timepicker: { else: [['People choose a day', 'datepicker'], ['A phone app has room for turning wheels', 'wheelpick'], ['There are only a few fixed times', 'radio']],
+    all: [['Let people type the time. Do not make them search in a list.', 'y', 'Combobox'],
+      ['Accept 9:30, 930 and 2 pm. Write the time in one way after that.', 'y', '3.3.1'],
+      ['Say the opening hours before people choose, not only after a mistake.', 'y', '3.3.2']] },
+  calendar: { else: [['People only choose a date for a form', 'datepicker'], ['The order of the events matters more than the day', 'timeline'], ['People drag tasks from one step to the next', 'kanban']],
+    all: [['Say the number of events in the name of each day. A colored mark alone tells a screen reader nothing.', 'y', '1.4.1'],
+      ['Make the whole month one Tab stop, and use the arrow keys inside it.', 'y', 'Grid'],
+      ['Mark today in a second way, not only with a color.', 'y']] },
+  gallery: { else: [['There is one main offer at a time', 'carousel'], ['The pictures only need to fit, and nobody opens them', 'masonry'], ['One picture stands with its caption', 'image']],
+    all: [['Write what each picture shows, not only its number.', 'y', '1.1.1'],
+      ['Give buttons for the next and the last picture. A swipe alone is not enough.', 'y', '2.5.1'],
+      ['Say "2 of 6" in text, and let a screen reader hear it after each step.', 'y', '4.1.3']] },
+  comments: { else: [['Two people write to each other now', 'chat'], ['People give stars and a short review', 'ratings'], ['The answer changes the text itself', 'suggestedit']],
+    all: [['Build the answers as a list inside the list, so a screen reader says how deep they are.', 'y', '1.3.1'],
+      ['Give each Reply button the name of the person, such as "Reply to Nadia Benali".', 'y', '2.4.6'],
+      ['Keep the unsent words when the field closes.', 'y']] },
+  inlineedit: { else: [['People change many values at once', 'formlayout'], ['It is a long text with styles', 'bubblemenu'], ['The value is only on or off', 'switch']],
+    all: [['Show an Edit button. A field that opens on a double click stays hidden from most people.', 'y', '2.1.1'],
+      ['Name the button after its value, such as "Edit phone".', 'y', '2.4.6'],
+      ['Put the focus in the field, and back on Edit when it closes.', 'y', '2.4.3']] },
+  cookies: { else: [['The message is about the site, and nobody must choose', 'banner'], ['People set many options', 'settings'], ['You want to know which tricks to avoid', 'darkpat']],
+    all: [['Give Accept and Reject the same size, color and place in the row.', 'y'],
+      ['Put the banner first in the page, so keyboard users meet it first. Do not lock the page behind it.', 'y', '2.4.3'],
+      ['After the answer, say what was saved and where people can change it.', 'y', '4.1.3']] },
+  mediaplayer: { else: [['It is a short moving picture without sound', 'image'], ['A voice answers and people talk back', 'voice'], ['The bar shows the state of a task', 'loaders']],
+    all: [['Never start the sound by yourself. Offer Pause and Mute next to each other.', 'y', '1.4.2'],
+      ['Write in the page what people can hear, for those who cannot hear it.', 'y', '1.2.1'],
+      ['Say the position in words, such as "8 seconds of 24".', 'y', '4.1.2']] },
+  timelimit: { else: [['People should see the waiting time all the way', 'loaders'], ['It is another question that stops the work', 'modal'], ['The work can be saved without a question', 'inlinestatus']],
+    all: [['Warn at least 20 seconds before the end, and let one simple press give more time.', 'y', '2.2.1'],
+      ['Do not read out each second. Say the time only at a few points.', 'y', '4.1.3'],
+      ['Tell people at the start how long they have.', 'y', '2.2.6']] },
 
   /* Honest data */
   missingvalue: { else: [['Each empty cell can have a different reason', 'emptyreason'], ['An older value is there, but no new one comes', 'staledata'], ['There is no data at all yet', 'empty']],

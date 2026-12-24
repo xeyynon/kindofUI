@@ -19,6 +19,7 @@ css/16-v2-components.css
 css/16-v2-controls.css
 css/16-v2-core.css
 css/16-v2-asked.css
+css/16-v2-common.css
 css/17-v2-ai.css
 css/17-ai-more.css
 css/17-ai-chats.css
@@ -113,6 +114,16 @@ cards/interaction/pullquote.html
 cards/interaction/splitter.html
 cards/interaction/splash.html
 cards/interaction/anchorpick.html
+cards/interaction/contextmenu.html
+cards/interaction/hovercard.html
+cards/interaction/timepicker.html
+cards/interaction/calendar.html
+cards/interaction/gallery.html
+cards/interaction/comments.html
+cards/interaction/inlineedit.html
+cards/interaction/cookies.html
+cards/interaction/mediaplayer.html
+cards/interaction/timelimit.html
 sections/interaction-close.html
 sections/styles-open.html
 cards/styles/bento.html
@@ -293,6 +304,7 @@ js/06-components.js
 js/06-controls.js
 js/06-core-controls.js
 js/06-asked-parts.js
+js/06-common-parts.js
 js/06-states.js
 js/06-states-cards.js
 js/07-ai-patterns.js
