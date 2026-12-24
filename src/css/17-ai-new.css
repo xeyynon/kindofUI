@@ -5,7 +5,7 @@
 .s-aiac .t{font-size:15px}
 .s-aiac .wy{color:#475063}
 .s-aiac .ls{border-bottom:1px solid #e9ecf1}
-.s-aiac .ls label{display:flex;align-items:center;justify-content:space-between;gap:10px;min-height:39px;border-top:1px solid #e9ecf1}
+.s-aiac .ls label{display:flex;align-items:center;justify-content:space-between;gap:10px;min-height:38px;border-top:1px solid #e9ecf1}
 .s-aiac .ls span{min-width:0;overflow-wrap:anywhere}
 .s-aiac select{width:138px;flex:none}
 .s-aiac .st{min-height:39px}
@@ -33,7 +33,7 @@
 .s-aibg .nx{align-self:end}
 
 .s-aish ol{margin:0;padding:0;list-style:none;border:1px solid #d6dae1;border-radius:8px}
-.s-aish li{padding:4px 10px;overflow-wrap:anywhere}
+.s-aish li{padding:1px 10px;overflow-wrap:anywhere}
 .s-aish li+li{border-top:1px solid #e9ecf1}
 .s-aish li.hit{color:#b42318}
 .s-aish li.out{color:#5b6475;text-decoration:line-through}
