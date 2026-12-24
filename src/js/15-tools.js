@@ -153,7 +153,7 @@
   /* More guides, and for every answer what the other choice costs: src/js/15-guides.js */
   root._guides(TOPICS, R, N);
   const wh = $('.tl-which', root), wide = matchMedia('(min-width: 901px)');
-  wh.innerHTML = `<details class="tl-guides"><summary><b></b><span>Choose from ${TOPICS.length} guides</span></summary><div class="tl-topics" role="group" aria-label="Pick a question">` + TOPICS.map((t, i) => `<button type="button" class="tl-topic" data-i="${i}" aria-pressed="${!i}">${t[1]}</button>`).join('') + '</div></details><div class="tl-side"><div class="tl-flow" aria-live="polite"></div><p class="tl-src tl-rule">Some answers name their sources. A line with no source is our advice.</p></div>';
+  wh.innerHTML = `<details class="tl-guides"><summary><b></b><span>Choose from ${TOPICS.length} guides</span></summary><div class="tl-topics" role="group" aria-label="Pick a question">` + TOPICS.map((t, i) => `<button type="button" class="tl-topic" data-i="${i}" data-g="${t[0]}" aria-pressed="${!i}">${t[1]}</button>`).join('') + '</div></details><div class="tl-side"><div class="tl-flow" aria-live="polite"></div><p class="tl-src tl-rule">Some answers name their sources. A line with no source is our advice.</p></div>';
   const flow = $('.tl-flow', wh), pickList = $('.tl-guides', wh), pickName = $('summary b', wh);
   const fold = () => { pickList.open = wide.matches; }; wide.addEventListener('change', fold); fold();
   /* past: the last answer and the replies that led to it, so a changed reply can show what it changed */

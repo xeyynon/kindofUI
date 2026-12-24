@@ -1,0 +1,85 @@
+Comparison pages: which pairs we made, and why.
+The words are in the .js files of this folder. scripts/guide-pages.cjs makes the pages.
+A pair is here for one of three reasons:
+  both   Both cards send people to each other in "Use something else when".
+  one    One of the two cards does.
+  name   The two names, or the two looks, are mixed up in daily work.
+A pair is not here when a guide with questions (src/js/15-tools.js, src/js/15-guides.js) already gives the choice.
+
+BUTTONS AND FIELDS
+button + link                 both   They can look the same, but only one of them changes data.
+splitbtn + dropdown           one    Both open a list from an arrow. Only one of them has a main action.
+select + dropdown             both   Both open a list under a button. One keeps an answer, the other runs an action.
+textinput + textarea          both   The size of the field tells people how much to write.
+numstep + textinput           both   A plus and a minus button help with 2 guests and hurt with a year.
+numstep + rangeslider         both   Both change a number with no keyboard. The difference is exact or rough.
+tagchip + badge               both   All three are small words in a box, and only the chip can be pressed.
+toolbar + bubblemenu          both   Editors have both, and teams ask which tool goes where.
+
+MENUS AND SEARCH
+searchfirst + facets          both   Large lists need one of them first.
+cmdk + searchfirst            both   Both are one field over the page. One runs actions, the other finds content.
+crumbs + stepper              one    Both are a row of words that shows a place. One is a path, the other an order.
+stepper + timeline            both   They look almost the same. One is about now, the other about the past.
+toc + sidebar                 both   Both stand on the left. One stays on the page, the other leaves it.
+tabs + tabbar                 one    The names are almost the same.
+tabs + stickynav              one    Many sites draw page links as tabs.
+treeview + accordion          both   Both open and close. The difference is levels inside levels.
+disclosure + accordion        both   Both hide text behind a heading.
+fab + button                  one    A round floating button is often used where a plain one is clearer.
+
+LAYOUTS
+carousel + cards              one    The most common question about a home page: one slide or all items.
+carousel + shelf              one    Both move sideways. One shows one item, the other shows many.
+masonry + cards               both   Both are grids of cards. The difference is order and height.
+bento + cards                 one    Both are grids of tiles. One tells about one thing, the other lists many.
+listdetail + datatable        one    Admin pages choose between them each time.
+kanban + datatable            one    The same tasks fit in both, and many tools offer both.
+pricing + datatable           one    Plans need a short choice or a full comparison.
+parallax + scrolly            both   Both move when people scroll. Only one of them tells something.
+
+MESSAGES AND LOADING
+empty + errors                both   Both are a screen with no content, for opposite reasons.
+tour + tooltip                one    Both are small boxes that point at a control.
+notifications + badge         both   Both report something new. One gives a number, the other the story.
+optimistic + doublesubmit     both   Show success at once, or wait for the server. The autosave guide names both cards for another question.
+lazyload + image              both   Teams set lazy loading on every picture, also on the first one.
+
+AI
+chat + formlayout             one    Many forms became chats, and got slower.
+aisteps + agentplan           both   Both are a list of steps. One is a record, the other a plan.
+approve + modal               one    Both stop and ask. They differ in who started the action.
+ratings + aifeedback          both   Stars or thumbs.
+
+VISUAL STYLES
+glass + liquidglass           both   The names and the looks are close.
+neu + clay                    one    Both are soft shapes with shadows.
+flat + material               both   Material is often called flat, but it has layers.
+flat + minimal                name   People use the two words for the same thing. They are not the same thing.
+neobrutal + brutal            both   The names are almost the same, the looks are not.
+neon + vaporwave              both   Both have a striped sun and a grid.
+
+METHODS AND LAWS
+designsystem + tokens         both   Tokens are a part of a design system, and teams ask what to make first.
+atomic + designsystem         both   One is a way to name parts, the other is the shared library.
+persona + journey             both   One is about the person, the other about the path.
+cardsort + ia                 both   One is the question to users, the other is the plan that comes out.
+hick + choiceoverload         both   Both are about "too many options", and they say different things.
+
+LEFT OUT
+empty + tour                  The demo of the empty state also shows a tour tip, so the two demos do not show the difference.
+hcd + abtest                  An A/B test is one step of the process, so it is not a choice.
+swipe + button                The swipe demo already has buttons, and it needs both.
+promptbox + suggestions       A good prompt box has suggestions. They belong together.
+regenerate + aifeedback       One is for the person and one is for the team. A product needs both.
+validation + errsummary       The guide "When should a form show errors?" answers it.
+settings + formlayout         The guide "Autosave or a Save button?" answers it.
+datepicker + wheelpick        The guide "Date fields or a calendar picker?" answers most of it.
+autocomplete + debounce       The second demo teaches when to send a request. It does not show another choice for the visitor.
+dock + navrail                Few products can choose a dock.
+toc + backtotop               They do different jobs, and long pages can have both.
+facets + tagchip              Both are filters, and the difference is only the number of them.
+a11y + pour                   Both describe the same standard.
+reducedmotion + easing        A product needs both.
+password + auth               A new password and a sign-in are two moments, not a choice.
+Style pairs such as swiss + bauhaus and pixel + retro: the cards say the difference in one line, and a page would add nothing.

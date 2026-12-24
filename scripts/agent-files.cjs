@@ -11,7 +11,7 @@ const fs = require('fs'), path = require('path');
 const ROOT = path.join(__dirname, '..'), SITE = 'https://kindofui.vercel.app';
 const pw = (() => { try { return require('playwright'); } catch (_) { return require(path.join(process.env.PLAYWRIGHT_DIR || path.join(process.env.APPDATA || '', 'npm/node_modules/@playwright/mcp/node_modules'), 'playwright')); } })();
 
-const nameList = require('./names.cjs'), agentTool = require('./agent-tool.cjs');
+const nameList = require('./names.cjs'), agentTool = require('./agent-tool.cjs'), guidePages = require('./guide-pages.cjs');
 
 const fence = code => { const f = /```/.test(code) ? '~~~~' : '```'; return f; };
 const block = (lang, code) => { const f = fence(code); return `${f}${lang}\n${code.replace(/\s+$/, '')}\n${f}\n`; };
@@ -116,7 +116,7 @@ function llmsTxt(data) {
     `${NOTE}\n\n` +
     `Read these files. Do not scrape the page. Every pattern has its own Markdown page with the full prompt and code.\n\n` +
     `- [All patterns as JSON](${SITE}/patterns.json): every pattern with its facts, prompt and code, plus the decision guides, the UX audit and the Compare screens\n` +
-    `- [Which should I use?](${SITE}/p/decisions.md): ${data.decisions.length} decision guides, for example modal vs drawer vs toast, spinner vs skeleton vs last known value, when to show form errors\n` +
+    `- [Which should I use?](${SITE}/p/decisions.md): ${data.decisions.length} decision guides, for example modal vs drawer vs toast, spinner vs skeleton vs last known value, when to show form errors. After them, ${guidePages.load(data.patterns).all.length} short comparisons of two patterns, for example button or link. The [web pages](${SITE}/guides/) show both demos\n` +
     `- [UX audit checklist](${SITE}/p/ux-audit.md): ${data.uxAudit.reduce((n, g) => n + g.checks.length, 0)} checks to review an interface, most linked to a pattern\n` +
     `- [Names of interface parts](${SITE}/p/names.md): use it when a person describes a part and does not know its name. It has every pattern and ${nameList(data.patterns).count} names that have no demo here, each with its closest pattern\n` +
     `- [kindofui skill](${SITE}/skills/kindofui/SKILL.md): an Agent Skill that tells an agent when and how to use these files. For claude.ai, upload the zip from ${SITE}/kindofui-skill.zip\n` +
@@ -138,7 +138,7 @@ function llmsTxt(data) {
   await browser.close();
   if (errs.length) { console.error('Page errors:', errs); process.exit(1); }
   const byId = Object.fromEntries(data.patterns.map(p => [p.id, p]));
-  const files = { 'llms.txt': llmsTxt(data), 'patterns.json': JSON.stringify({ notice: NOTE, ...data }, null, 1) + '\n', 'p/decisions.md': decisionsMd(data.decisions, byId, data.build), 'p/ux-audit.md': auditMd(data.uxAudit, byId, data.build), 'p/names.md': namesMd(nameList(data.patterns), data) };
+  const files = { 'llms.txt': llmsTxt(data), 'patterns.json': JSON.stringify({ notice: NOTE, ...data }, null, 1) + '\n', 'p/decisions.md': decisionsMd(data.decisions, byId, data.build) + guidePages.markdown(data.patterns), 'p/ux-audit.md': auditMd(data.uxAudit, byId, data.build), 'p/names.md': namesMd(nameList(data.patterns), data) };
   data.patterns.forEach(p => { files[`p/${p.id}.md`] = patternMd(p, data.build); });
   files[agentTool.OUT] = agentTool.make(data);
   files['kindofui-skill.zip'] = zip([['kindofui/SKILL.md', fs.readFileSync(path.join(ROOT, 'skills/kindofui/SKILL.md'), 'utf8')], ['kindofui/scripts/kindofui.cjs', files[agentTool.OUT]]]);

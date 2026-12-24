@@ -1,0 +1,32 @@
+/* ---------- The comparison pages, "X or Y?": links from the open card, from the list of guides and from the search.
+   The words are only on the pages (src/guides/, scripts/guide-pages.cjs). The build stops when this list and that folder differ. One line: first card, second card, title. ---------- */
+(() => {
+  const GUIDE_PAGES = `
+button link Button or link?
+splitbtn dropdown Split button or dropdown menu?
+select dropdown Select or dropdown menu?
+textinput textarea Text input or textarea?
+numstep textinput Number stepper or text input?
+numstep rangeslider Number stepper or slider?
+tagchip badge Tag, chip or badge?
+toolbar bubblemenu Toolbar or selection toolbar?
+`;
+  if (!/^http/.test(location.protocol)) return;
+  const all = GUIDE_PAGES.trim().split(/\r?\n/).map(l => { const [a, b, ...t] = l.split(' '); return { a, b, t: t.join(' ') }; });
+  const link = x => { const l = document.createElement('a'); l.href = '/guides/' + x.t.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/-$/, ''); l.textContent = x.t; return l; };
+  const line = (c, words, xs) => { const p = document.createElement('p'), b = document.createElement('b'); p.className = c; b.textContent = words; p.append(b, ...xs.flatMap((x, i) => [i ? ', ' : ' ', link(x)])); return p; };
+  /* the open card; the grid hides the line */
+  $$('article.demo').forEach(a => { const xs = all.filter(x => x.a === a.id || x.b === a.id), after = $('.kx-deep', a) || $('.ua', a); if (xs.length && after) after.after(line('kx-vs', 'Compared side by side:', xs)); });
+  /* the list of guides, and a link to one guide: /?tool=which&guide=overlay */
+  const topics = $('.tl-topics'); if (topics) { const p = document.createElement('p'), l = document.createElement('a'); p.className = 'tl-vs'; l.href = '/guides/'; l.textContent = `${all.length} more guides compare two patterns side by side`; p.append(l); topics.after(p); }
+  const one = new URLSearchParams(location.search).get('guide'), t = one && $(`.tl-topic[data-g="${CSS.escape(one)}"]`); if (t) t.click();
+  /* the search: "button or link", "link vs button", "button link". The words must name both sides */
+  const key = t => toks(t).filter(w => !FILL.has(w)).map(stem), side = (id, t) => new Set(key([t, $('h3', document.getElementById(id)).firstChild.textContent, ...akaNames(id)].join(' ')));
+  let sides = null; const found = v => { sides = sides || all.map(x => { const p = x.t.split(' or '), l = p.pop(); return [x, side(x.a, p.join(' ')), side(x.b, l)]; });
+    const cut = v.split(/\s+(?:or|vs\.?|versus)\s+/i).map(key), w = cut.flat(), into = (q, s) => q.length && q.every(x => s.has(x));
+    return sides.filter(([, a, b]) => cut.length === 2 ? into(cut[0], a) && into(cut[1], b) || into(cut[0], b) && into(cut[1], a)
+      : w.length > 1 && w.every(x => a.has(x) || b.has(x)) && w.some(x => !b.has(x)) && w.some(x => !a.has(x))).map(s => s[0]).slice(0, 3); };
+  let shown = null; const show = () => { if (shown) shown.remove(); shown = null; const xs = found(qi.value.trim()); if (!xs.length) return;
+    fHead.after(shown = line('kx-vsq', 'Compared side by side:', xs)); res.textContent += ` ${xs.length === 1 ? 'A page compares' : 'Pages compare'} them: ${xs.map(x => x.t).join(' ')}`; };
+  const before = applyFilter; applyFilter = function () { before(); show(); }; if (qi.value.trim()) show();
+})();
