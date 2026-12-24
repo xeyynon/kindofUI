@@ -1,0 +1,6 @@
+@root { .rl: same; }
+.kui-navrail { background: drop; grid-template-columns: drop; }
+.kui-navrail .item { border: 0; background: none; padding: 1px 6px; display: grid; justify-items: center; gap: 3px; font-size: 11px; color: #49454f; }
+.kui-navrail .item i { font-style: normal; width: 52px; height: 30px; border-radius: 15px; display: grid; place-items: center; font-size: 15px; }
+.kui-navrail .item.on { font-weight: 700; color: #1d1b20; }
+.kui-navrail .item.on i { background: #e8def8; color: #1d192b; }

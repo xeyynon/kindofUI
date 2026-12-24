@@ -1,0 +1,6 @@
+.kui-pulltorefresh { display: block; place-items: drop; overflow: hidden; background: #fff; color: #1b1d22; font-size: 11px; }
+.kui-pulltorefresh .ind { transition: transform .25s; }
+.kui-pulltorefresh .lst { transition: transform .25s; }
+@media (prefers-reduced-motion:reduce) {
+  .kui-pulltorefresh .ind.go .spin { animation: none; }
+}

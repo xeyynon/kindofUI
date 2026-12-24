@@ -1,0 +1,16 @@
+.kui-crumbs { background: drop; padding: drop; display: block; grid-template-columns: drop; gap: drop; align-content: drop; color: #666; }
+.kui-crumbs nav { display: drop; flex-wrap: drop; gap: drop; align-items: drop; color: drop; }
+.kui-crumbs nav a, .kui-crumbs nav span { min-width: drop; overflow-wrap: drop; }
+.kui-crumbs nav a { color: drop; text-decoration: drop; }
+.kui-crumbs nav a:hover { text-decoration: drop; }
+.kui-crumbs ol { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; margin: 0; padding: 0; list-style: none; }
+.kui-crumbs li { min-width: 0; overflow-wrap: anywhere; }
+.kui-crumbs a { color: #3557e0; text-decoration: none; }
+.kui-crumbs a:hover { text-decoration: underline; }
+.kui-crumbs.chev { display: block; color: #1f2430; }
+.kui-crumbs.chev ol { gap: 4px 0; }
+.kui-crumbs.chev li { background: #e8ecf4; padding: 6px 14px 6px 18px; clip-path: polygon(0 0,calc(100% - 10px) 0,100% 50%,calc(100% - 10px) 100%,0 100%,10px 50%); margin-right: -6px; font-size: 12px; }
+.kui-crumbs.chev li:first-child { clip-path: polygon(0 0,calc(100% - 10px) 0,100% 50%,calc(100% - 10px) 100%,0 100%); padding-left: 12px; }
+.kui-crumbs.chev li.on { background: #3557e0; color: #fff; }
+.kui-crumbs.chev a { color: inherit; }
+.kui-crumbs.chev a:focus-visible { outline-offset: -1px; }

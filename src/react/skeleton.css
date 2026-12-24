@@ -1,0 +1,7 @@
+@root { .sk: same; }
+.kui-skeleton { background: drop; display: block; grid-template-columns: drop; gap: drop; padding: drop; }
+.kui-skeleton.sk { flex: none; max-width: 100%; }
+.kui-skeleton.sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+@media (prefers-reduced-motion:reduce) {
+  .kui-skeleton.sk::after { animation: none; }
+}

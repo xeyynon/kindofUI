@@ -1,0 +1,7 @@
+@root { .col: same; .pg: same; }
+.kui-infinite { display: drop; grid-template-columns: drop; gap: drop; padding: drop; background: drop; }
+.kui-infinite.col { grid-template-rows: 1fr auto; }
+.kui-infinite .it { background: #fff; }
+.kui-infinite.pg { flex-wrap: wrap; align-items: center; margin-top: 8px; }
+.kui-infinite.pg button { padding: 1px 6px; color: inherit; }
+.kui-infinite.pg button[aria-disabled="true"] { color: #6e6e6e; cursor: default; }

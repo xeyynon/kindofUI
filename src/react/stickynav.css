@@ -1,0 +1,6 @@
+@root { .hd: same; }
+.kui-stickynav b { font-family: var(--display); font-size: 15px; }
+.kui-stickynav nav { display: flex; flex-wrap: wrap; gap: 0 12px; }
+.kui-stickynav a { padding: 4px 0; color: #555; text-decoration: none; }
+.kui-stickynav a:hover { text-decoration: underline; }
+.kui-stickynav a[aria-current] { color: #1f2430; font-weight: 600; }

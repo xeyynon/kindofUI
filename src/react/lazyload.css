@@ -1,0 +1,9 @@
+@root { .im: same; }
+.kui-lazyload { background: drop; }
+.kui-lazyload.im { aspect-ratio: drop; font-size: 11px; }
+.kui-lazyload.im.ld::before { filter: blur(12px); opacity: .45; }
+.kui-lazyload img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: 0; transition: opacity .6s; }
+.kui-lazyload.ld img { opacity: 1; }
+@media (prefers-reduced-motion:reduce) {
+  .kui-lazyload img { transition: none; }
+}

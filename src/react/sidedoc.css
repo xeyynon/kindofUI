@@ -1,0 +1,7 @@
+@root { .s-aic: gone; .s-ai: gone; }
+.kui-sidedoc { background: drop; padding: drop; }
+.kui-sidedoc { grid-template: auto auto/minmax(0,2fr) minmax(0,3fr); }
+.kui-sidedoc textarea { width: 100%; }
+@media (max-width:480px) {
+  .kui-sidedoc { grid-template: none/minmax(0,1fr); }
+}

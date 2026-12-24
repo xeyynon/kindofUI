@@ -1,0 +1,5 @@
+@root { .nf: same; .m: same; .fb2: same; }
+.kui-errors { background: drop; display: block; grid-template-columns: drop; }
+.kui-errors.nf { padding: drop; border-right: drop; }
+.kui-errors.m { margin-top: 5px; }
+.kui-errors.fb2 { margin-top: drop; }

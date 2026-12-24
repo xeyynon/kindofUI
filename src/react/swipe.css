@@ -1,0 +1,9 @@
+.kui-swipe { background: drop; display: grid; place-items: center; gap: 12px; }
+.kui-swipe .deck { display: grid; place-items: center; }
+.kui-swipe .sc { transition: transform .3s,opacity .3s; }
+.kui-swipe .acts { position: drop; bottom: drop; left: drop; right: drop; }
+.kui-swipe .acts button[aria-disabled] { opacity: .5; cursor: default; }
+.kui-swipe .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+@media (prefers-reduced-motion:reduce) {
+  .kui-swipe .sc { transition: none; }
+}
