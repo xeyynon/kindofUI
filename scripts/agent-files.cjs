@@ -116,7 +116,8 @@ function llmsTxt(data) {
     `- [Which should I use?](${SITE}/p/decisions.md): ${data.decisions.length} decision guides, for example modal vs drawer vs toast, spinner vs skeleton vs last known value, when to show form errors\n` +
     `- [UX audit checklist](${SITE}/p/ux-audit.md): ${data.uxAudit.reduce((n, g) => n + g.checks.length, 0)} checks to review an interface, most linked to a pattern\n` +
     `- [Names of interface parts](${SITE}/p/names.md): use it when a person describes a part and does not know its name. It has every pattern and ${nameList(data.patterns).count} names that have no demo here, each with its closest pattern\n` +
-    `- [kindofui skill](${SITE}/skills/kindofui/SKILL.md): an Agent Skill that tells an agent when and how to use these files. For claude.ai, upload the zip from ${SITE}/kindofui-skill.zip\n\n` +
+    `- [kindofui skill](${SITE}/skills/kindofui/SKILL.md): an Agent Skill that tells an agent when and how to use these files. For claude.ai, upload the zip from ${SITE}/kindofui-skill.zip\n` +
+    `- [kindofui.cjs](${SITE}/skills/kindofui/scripts/kindofui.cjs): one file for Node 20 or newer. It finds a pattern, gets its code, and presses the keys of your own page in a real browser. It is also an MCP server\n\n` +
     secs.map(s => `## ${s.name}\n\n` + s.items.map(p => `- [${p.title}](${SITE}/p/${p.id}.md): ${first(p.description)}`).join('\n') + '\n').join('\n') +
     `\n## Optional\n\n- [Live site](${SITE}/): every pattern as an interactive demo, the Compare tool (${data.compare.screens.length} screens in ${data.compare.styles.length} visual styles) and the tools\n- [Source](https://github.com/xeyynon/kindofUI)\n`;
 }

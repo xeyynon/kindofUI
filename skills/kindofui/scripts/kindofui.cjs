@@ -1614,7 +1614,7 @@ function report(res) {
 /* ---------- the MCP server: one JSON message on each line of stdin and stdout, nothing else on stdout ----------
    It serves both kinds of client: those that open with "initialize" (2025-11-25 and 2025-06-18) and those that send their version with each request (2026-07-28). */
 const NEW = ['2026-07-28'], OLD = ['2025-11-25', '2025-06-18'], META = 'io.modelcontextprotocol/', INFO = { name: 'kindofui', version: String(BUILD) };
-const text = (type, description) => ({ type, description }), S = d => text('string', d), hint = { readOnlyHint: true, destructiveHint: false };
+const text = (type, description) => ({ type, description }), S = d => text('string', d), hint = { readOnlyHint: true };
 const TOOLS = [
   { name: 'find_pattern', description: 'Find the UI pattern that fits a description in plain words. Returns up to five patterns, best first.', inputSchema: { type: 'object', properties: { words: S('What the part looks like or does') }, required: ['words'] }, annotations: hint },
   { name: 'get_pattern', description: 'Get one UI pattern: when to use it, keys, sources, HTML, CSS and JavaScript.', inputSchema: { type: 'object', properties: { id: S('Pattern id from find_pattern') }, required: ['id'] }, annotations: hint },
