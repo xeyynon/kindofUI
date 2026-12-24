@@ -2,7 +2,7 @@
 .tl-lookout h3{margin:20px 0 6px}
 .tl-item p.cp-h{color:var(--fg);margin-bottom:4px}
 .cp-h .tl-kind{display:inline;margin:0 0 0 6px}
-.tl-item p:not(.cp-h) a{font-weight:600;color:inherit;text-underline-offset:3px;margin-right:6px}
+.tl-item p:not(.cp-h) a{font-weight:600;color:inherit;text-underline-offset:3px;margin-right:6px;display:inline-block}
 .cp-line{margin:0 0 10px;font-size:14.5px}
 .cp-wait{display:flex;align-items:center;gap:12px}
 .cp-places{list-style:none;margin:8px 0 0;padding:0;display:grid;gap:8px;font-size:13px}

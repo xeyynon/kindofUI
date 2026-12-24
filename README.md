@@ -335,7 +335,7 @@ And five **Tools** that turn the library into decisions:
 - **Which should I use?** 12 decision guides that settle a "this or that" in a few questions: modal, drawer, popover, tooltip or toast; spinner, skeleton or last known value; when a form should show errors; switch, checkbox or radio; date fields or a calendar picker; and more. Each answer gives the reason and links to the card.
 - **Brief builder.** Turns your Saved cards and a few lines about your project into one brief for an AI assistant, with or without the code. Copy it or download it as Markdown.
 - **UX audit.** 33 checks to run on your own product, 7 of them done by hand because automated tools miss them, answered Yes, No or N/A, with a score. Copy the result as a to-do list or as a review prompt for an AI. A short critique template sits below the checks.
-- **AI-look check.** Paste the HTML, CSS or JSX of a page and see the design habits that make it read as AI-made, each linked to the card that explains it, with a prompt to fix them. Your code stays in the browser.
+- **Check my page.** Paste the HTML and CSS of a page, or send it with the bookmark, and get two lists. Access shows the faults that axe-core finds, each with its place in your code and a fix. The AI-look check shows the design habits that make a page read as AI-made, each linked to the card that explains it. One prompt fixes both. Your code stays in the browser.
 
 Getting around:
 

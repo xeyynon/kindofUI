@@ -130,7 +130,8 @@ const PageCheck = (() => {
       document.getAnimations().forEach(a => { try { a.finish(); } catch (_) { a.pause(); } }); // measure the end of an entrance, not its first frame
       const ids = axe.getRules().filter(r => !(r.tags || []).some(t => /^(wcag2+aaa|experimental|deprecated)$/.test(t))).map(r => r.ruleId), bad = { 'duplicate-id-aria': 1 }; // axe asks for a second look at a double id, but the double id itself is sure
       const slow = ['color-contrast', 'target-size'], use = ids.filter(id => !J.skip.includes(id)), rest = use.filter(id => !slow.includes(id)), sets = [];
-      for (let i = 0; i < rest.length; i += J.size) sets.push(rest.slice(i, i + J.size));
+      /* Chrome gives this frame its own process. Other browsers can run it on the thread of our page, so short runs let our page answer between them. */
+      for (let i = 0; i < rest.length; i += 20) sets.push(rest.slice(i, i + 20));
       slow.forEach(id => { if (use.includes(id)) sets.push([id]); });
       if (extra.length) post({ t: 'part', v: [{ id: 'meta-refresh', help: 'Delayed refresh under 20 hours must not be used', fix: '', wcag: ['wcag221'], n: extra.length, places: extra.slice(0, 5) }], i: [], bad: 0 });
       const top = /^(listitem|dlitem|aria-required-parent)$/;
@@ -214,7 +215,7 @@ const PageCheck = (() => {
       if (why === 'load' || why === 'empty') { say(WHY[why]); if (had) box.dispatchEvent(new CustomEvent('cp-lost')); return done({ found: [], fix: 0, check: 0, state: why === 'empty' ? 'none' : 'fail' }); }
       found.sort((a, b) => a.best - b.best || b.n - a.n); const out = [], rules = [];
       if (WHY[why]) out.push(el('p', 'cp-line', WHY[why] + (found.length ? ' It found these faults before that.' : '')));
-      if (found.length) out.push(el('ul', 'tl-looklist', ...found.map(item))); else if (!WHY[why]) out.push(el('p', 'cp-line', 'No faults found by this check.'));
+      if (found.length) out.push(el('p', 'cp-line', `${found.filter(r => !r.best).length} to fix, ${found.filter(r => r.best).length} to check.`), el('ul', 'tl-looklist', ...found.map(item))); else if (!WHY[why]) out.push(el('p', 'cp-line', 'No faults found by this check.'));
       if (unsure.length) { const n = unsure.reduce((a, r) => a + r.n, 0);
         out.push(el('details', 'cp-unsure', el('summary', '', `axe could not decide (${PLURAL(n, 'place')})`), el('ul', '', ...unsure.map(r => { const x = r.places[0]; return el('li', '', r.help + ': ' + PLURAL(r.n, 'place') + (x && x.line ? ', first at line ' + x.line : '') + '. ', link(help(r.id), 'Help from axe')); })))); }
       if (info.piece) rules.push('This code is a part of a page. The check left out the rules for a whole page: title, language, main part, main heading, landmarks and skip link.');
@@ -224,15 +225,16 @@ const PageCheck = (() => {
       box.replaceChildren(...out); if (had) box.dispatchEvent(new CustomEvent('cp-lost'));
       done({ found, fix: found.filter(r => !r.best).length, check: found.filter(r => r.best).length, state: why === 'done' && !bad ? 'ok' : 'part' });
     };
+    const add = (to, rs) => rs.forEach(r => { const o = to.find(x => x.id === r.id); if (!o) return to.push(r); o.n += r.n; o.places = o.places.concat(r.places).slice(0, 5); }); // one rule can come in several parts
     const hear = e => { if (!frame || e.source !== frame.contentWindow || e.origin !== 'null') return; const m = e.data; if (!m || typeof m !== 'object' || m.k !== k) return;
-      try { if (m.t === 'part') { const v = arr(m.v, 120, finding), i = arr(m.i, 120, finding), b = num(m.bad); found.push(...v); unsure.push(...i); bad += b; } else if (m.t === 'done' || m.t === 'empty' || m.t === 'error') end(m.t); } catch (_) { bad++; } };
+      try { if (m.t === 'part') { const v = arr(m.v, 120, finding), i = arr(m.i, 120, finding), b = num(m.bad); add(found, v); add(unsure, i); bad += b; } else if (m.t === 'done' || m.t === 'empty' || m.t === 'error') end(m.t); } catch (_) { bad++; } };
     live = { k, end }; timer = setTimeout(() => end('time'), SECONDS * 1000); addEventListener('message', hear);
     load().then(axe => { if (!live || live.k !== k) return;
       const n = [...crypto.getRandomValues(new Uint32Array(4))].map(x => x.toString(16)).join(''), TAG = `\x3cscript nonce="${n}">`, END = '\x3c/script>';
       const f = document.createElement('iframe'); f.setAttribute('sandbox', 'allow-scripts'); f.setAttribute('aria-hidden', 'true'); f.tabIndex = -1; f.title = 'Sealed check';
       f.style.cssText = 'position:fixed;left:-20000px;top:0;width:1280px;height:900px;border:0;visibility:hidden';
       f.srcdoc = `<!doctype html><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'nonce-${n}'; style-src 'unsafe-inline'; img-src data:; font-src data:; form-action 'none'; base-uri 'none'">`
-        + TAG + axe + END + TAG + '(' + inFrame.toString() + ')(' + JSON.stringify({ k, src: info.src, css: info.css, raw: RAW, piece: info.piece, skip, size: 20 }).replace(/</g, '\\u003c') + ')' + END;
+        + TAG + axe + END + TAG + '(' + inFrame.toString() + ')(' + JSON.stringify({ k, src: info.src, css: info.css, raw: RAW, piece: info.piece, skip }).replace(/</g, '\\u003c') + ')' + END;
       frame = f; document.body.appendChild(f);
     }, () => end('load'));
   };
