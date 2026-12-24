@@ -13,7 +13,7 @@
   $$('[data-tabs]').forEach(g=>{
     const tabs=$$('[data-tab]',g),aria=!!$('[role=tablist]',g);
     const pick=(b,focus)=>{
-      tabs.forEach(x=>{const on=x===b;x.classList.toggle('on',on);if(aria){x.setAttribute('aria-selected',on);x.tabIndex=on?0:-1}else if(x.hasAttribute('aria-pressed'))x.setAttribute('aria-pressed',on)});
+      tabs.forEach(x=>{const on=x===b;x.classList.toggle('on',on);if(aria){x.setAttribute('aria-selected',on);x.tabIndex=on?0:-1}else for(const a of['aria-pressed','aria-current'])if(x.hasAttribute(a))x.setAttribute(a,on)});
       $$('[data-panel]',g).forEach(p=>p.hidden=p.dataset.panel!==b.dataset.tab);
       if(focus)b.focus();
     };
@@ -272,7 +272,7 @@
   more(8);feed.addEventListener('scroll',()=>{if(feed.scrollTop+feed.clientHeight>feed.scrollHeight-20)more(5)},{passive:true});
   const pf=$('#pg-feed'),pb=$('#pg-btns');let pgi=0;
   function rp(){pf.innerHTML=Array.from({length:5},(_,i)=>{const k=pgi*5+i;return `<div class="it">#${k+1} ${titles[k%titles.length]}</div>`}).join('');
-    pb.innerHTML=['‹',1,2,3,'›'].map(x=>`<button class="${x===pgi+1?'on':''}" data-p="${x}">${x}</button>`).join('')}
+    pb.innerHTML=['‹',1,2,3,'›'].map(x=>`<button class="${x===pgi+1?'on':''}"${x===pgi+1?' aria-current="page"':''} data-p="${x}">${x}</button>`).join('')}
   pb.addEventListener('click',e=>{const p=e.target.dataset.p;if(!p)return;pgi=p==='‹'?Math.max(0,pgi-1):p==='›'?Math.min(2,pgi+1):p-1;rp();pb.querySelector(`[data-p="${p}"]`).focus()});rp();
 
   // swipe deck

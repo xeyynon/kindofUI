@@ -23,7 +23,7 @@ on('#fabph .main', 'click', e => { const o = $('#fabph').classList.toggle('open'
 // table of contents + scroll spy
 (() => { const ct = $('#toc-ct'); if (!ct) return; const bs = $$('#toc-nav button'); const hs = bs.map(b => document.getElementById(b.dataset.t));
   bs.forEach((b, i) => b.addEventListener('click', () => ct.scrollTo({ top: hs[i].offsetTop - 14, behavior: 'smooth' })));
-  ct.addEventListener('scroll', () => { let k = 0; hs.forEach((h, i) => { if (h.offsetTop - 30 <= ct.scrollTop) k = i; }); bs.forEach((b, i) => b.classList.toggle('on', i === k)); }, { passive: true });
+  ct.addEventListener('scroll', () => { let k = 0; hs.forEach((h, i) => { if (h.offsetTop - 30 <= ct.scrollTop) k = i; }); bs.forEach((b, i) => { b.classList.toggle('on', i === k); b.setAttribute('aria-current', i === k); }); }, { passive: true });
 })();
 
 // back to top

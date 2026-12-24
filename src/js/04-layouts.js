@@ -9,7 +9,7 @@ on('#g12-btn', 'click', e => { const c = $('#g12-cols'); c.hidden = !c.hidden; e
     ['Kavya', 'Lunch on Friday?', 'Thinking of the new South Indian place near the office. Does 1 PM work for you?', 'Mon']];
   const ul = $('#ld-list'), dt = $('#ld-dt'); if (!ul) return;
   ul.innerHTML = m.map(x => `<li><button><b>${x[0]}</b><span>${x[1]}</span></button></li>`).join('');
-  const show = i => { [...ul.children].forEach((li, j) => li.classList.toggle('on', i === j)); const x = m[i];
+  const show = i => { [...ul.children].forEach((li, j) => { li.classList.toggle('on', i === j); li.firstChild.setAttribute('aria-current', i === j); }); const x = m[i];
     dt.innerHTML = `<small>${x[3]}</small><h5 role="none">${x[1]}</h5><b>${x[0]}</b><p>${x[2]}</p>`; };
   [...ul.children].forEach((li, i) => li.firstChild.addEventListener('click', () => show(i))); show(0);
 })();
@@ -48,7 +48,7 @@ if ($('.s-kb')) { const kb = $('.s-kb'), say = $('#kb-say'), cols = $$('.cards',
 
 // pricing monthly/yearly
 (() => { const b = $$('.s-price .bill button');
-  b.forEach(x => x.addEventListener('click', () => { b.forEach(y => y.classList.toggle('on', y === x)); $$('.s-price [data-m]').forEach(s => s.textContent = s.dataset[x.dataset.b]); }));
+  b.forEach(x => x.addEventListener('click', () => { b.forEach(y => { y.classList.toggle('on', y === x); y.setAttribute('aria-pressed', y === x); }); $$('.s-price [data-m]').forEach(s => s.textContent = s.dataset[x.dataset.b]); }));
 })();
 
 // parallax
@@ -59,7 +59,7 @@ if ($('.s-kb')) { const kb = $('.s-kb'), say = $('#kb-say'), cols = $$('.cards',
 // full-screen snap sections
 (() => { const s = $('#fs'), d = $('#fs-d'); if (!s) return; const n = s.children.length;
   d.innerHTML = Array.from({ length: n }, (_, i) => `<button aria-label="Section ${i + 1}"></button>`).join(''); const b = [...d.children];
-  const upd = () => { const i = Math.round(s.scrollTop / s.clientHeight); b.forEach((x, j) => x.classList.toggle('on', i === j)); };
+  const upd = () => { const i = Math.round(s.scrollTop / s.clientHeight); b.forEach((x, j) => { x.classList.toggle('on', i === j); x.setAttribute('aria-current', i === j); }); };
   s.addEventListener('scroll', upd, { passive: true }); b.forEach((x, i) => x.addEventListener('click', () => s.scrollTo({ top: i * s.clientHeight, behavior: 'smooth' }))); upd();
 })();
 

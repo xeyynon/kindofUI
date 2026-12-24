@@ -39,7 +39,7 @@
 
 (() => { const S = [['Q3 2026 results deck', 'acme-example.com/investors/q3.pdf', 'Page 4: revenue up 18% year on year.'], ['Investor call transcript', 'acme-example.com/investors/call', '"Subscriptions were about two thirds of new revenue."'], ['Letter from the CFO', 'acme-example.com/blog/cfo-letter', '"We expect growth to slow next quarter as the festive season ends."']];
   const box = $('#ct-s'), bs = $$('.s-cite .cn'), claim = $('#ct-c'), m = $('#ct-m'), fix = $('#ct-f'), undo = $('#ct-u'); if (!box) return; const good = S[1][2];
-  const show = k => { bs.forEach((b, i) => b.classList.toggle('on', i === k)); box.innerHTML = `<em>[${k + 1}] ${S[k][1]}</em><b>${S[k][0]}</b><span>${S[k][2]}</span>`; };
+  const show = k => { bs.forEach((b, i) => { b.classList.toggle('on', i === k); b.setAttribute('aria-pressed', i === k); }); box.innerHTML = `<em>[${k + 1}] ${S[k][1]}</em><b>${S[k][0]}</b><span>${S[k][2]}</span>`; };
   bs.forEach((b, i) => { b.addEventListener('click', () => show(i)); b.addEventListener('mouseenter', () => show(i)); }); show(0);
   const set = (word, t, bad) => { claim.textContent = word; claim.classList.toggle('wrong', !!bad); m.textContent = t; m.classList.toggle('err', !!bad); fix.hidden = !bad; undo.hidden = bad || !t; };
   $('.fail', box.parentNode).addEventListener('click', () => { S[1][2] = '"Subscriptions were about a third of new revenue."'; show(1); set('mostly', 'Source 2 does not say "mostly". It says "a third".', true); });
