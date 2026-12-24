@@ -10,6 +10,16 @@ numstep textinput Number stepper or text input?
 numstep rangeslider Number stepper or slider?
 tagchip badge Tag, chip or badge?
 toolbar bubblemenu Toolbar or selection toolbar?
+searchfirst facets Search or filters?
+cmdk searchfirst Command palette or search box?
+crumbs stepper Breadcrumbs or stepper?
+stepper timeline Stepper or timeline?
+toc sidebar Table of contents or sidebar?
+tabs tabbar Tabs or bottom tab bar?
+tabs stickynav Tabs or a navigation bar?
+treeview accordion Tree view or accordion?
+disclosure accordion Show more or accordion?
+fab button Floating action button or normal button?
 `;
   if (!/^http/.test(location.protocol)) return;
   const all = GUIDE_PAGES.trim().split(/\r?\n/).map(l => { const [a, b, ...t] = l.split(' '); return { a, b, t: t.join(' ') }; });
