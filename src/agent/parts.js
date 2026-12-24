@@ -38,7 +38,7 @@ function findParts(rootSelector, wanted, opener) {
   some('checkbox', els('input[type=checkbox]:not([role]),[role=checkbox]'), { part: { role: 'checkbox', where: { checked: [true, false, 'mixed'] } } });
 
   /* radio buttons: one group */
-  const radios = els('input[type=radio]:not([role]),[role=radio]');
+  const radios = els('input[type=radio]:not([role]),[role=radio]').filter(r => !r.closest('[role=toolbar]'));   /* in a toolbar the arrow keys only move, they do not choose */
   if (radios.length) { const f = radios[0], own = f.closest('[role=radiogroup]'), set = f.tagName === 'INPUT' && f.name ? radios.filter(r => r.name === f.name && r.form === f.form) : own ? radios.filter(r => own.contains(r)) : radios;
     let g = f.parentElement; while (g && !set.every(r => g.contains(r))) g = g.parentElement; const mixed = radios.some(r => g.contains(r) && !set.includes(r)), groups = new Set(radios.map(r => r.name || r.closest('[role=radiogroup]'))).size;
     if (set.length > 1 && !mixed) put('radio', set, root !== g && root.contains(g) ? { group: { sel: path(g) } } : {}, { count: groups }); else hints.push('The page has radio buttons, but this check could not see which ones belong together.'); }

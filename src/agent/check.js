@@ -49,6 +49,8 @@ const ALSO = { 'menu-button.open': 'menu-choice', 'choice.press': 'toggle', 'com
 
 /* the keys of one line; '' when it passed, NA when it cannot apply, else the reason */
 async function pressLine(d, l, o) { for (const k of l.letters ? [l.keys[0]] : l.keys) { try { if (await l.run(d, k, o) === NA) return NA; } catch (e) { if (e instanceof Stop) throw e; return `${l.letters || l.keys.length < 2 ? '' : (KEY_WORDS[k] || k) + ': '}${e.message.split('\n')[0]}`; } } return ''; }
+/* "the test cannot start" is a fault of the line when it is the key of the line itself that did nothing */
+const ownKey = (w, l) => /so the test cannot start/.test(w) && l.keys.some(k => w.startsWith((KEY_WORDS[k] || k) + ' must '));
 const NO_START = /^([\w ]+: )?(Found no |Found fewer than two)|so the test cannot start|before the test\b/, NOT_HERE = /^(Found no closed folder|The toolbar has fewer than two controls)/;
 const TURNED = { ArrowRight: 'ArrowDown', ArrowLeft: 'ArrowUp' };
 
@@ -78,7 +80,7 @@ async function check({ page, html, kind, inside, opener, browser, allowRemote, p
           await within(fresh(), Math.min(left(), 15000), late); let a = await run(l, o);
           if (a.w && a.w !== NA) { dirty = true; /* a page that was used before can be in the way, so a line counts as failed only when it fails on a fresh page too */ await within(fresh(), left(), late); const again = await run(l, o); dirty = true; if (!again.w) r.note = 'It failed once and worked on a fresh page. The first time: ' + a.text; a = again; }
           const also = !plan && a.w && a.w !== NA && ALSO[kd + '.' + l.id]; if (also && !(also === 'toggle' && !x.other)) { await within(fresh(), left(), late); const line = typeof also === 'string' ? KINDS[also].lines.find(y => y.id === l.id) : also, c = await run(line, also === 'toggle' ? x.other.o : o); dirty = true; if (!c.w) { a = c; r.must = line.result; if (typeof also === 'string') r.kind = also; } }
-          if (a.w === NA || (a.w && NOT_HERE.test(a.w))) r.result = 'does not apply'; else if (a.w) { r.happened = a.text; r.result = NO_START.test(a.w) || x.unsure ? 'not tested' : l.rule === 'guide' && r.rule === 'guide' ? 'fault' : 'missing'; }
+          if (a.w === NA || (a.w && NOT_HERE.test(a.w))) r.result = 'does not apply'; else if (a.w) { r.happened = a.text; r.result = (NO_START.test(a.w) && !ownKey(a.w, l)) || x.unsure ? 'not tested' : l.rule === 'guide' && r.rule === 'guide' ? 'fault' : 'missing'; }
         } catch (e) { if (!(e instanceof Stop)) { r.result = 'not tested'; r.happened = 'The page could not be read'; dirty = true; continue; } r.result = 'not finished'; r.happened = e.message === slow ? (left() <= 0 ? late : `The line took longer than ${perLine / 1000} seconds.`) : e.message; res.unfinished = r; break; }
       }
       if (res.unfinished) break;
