@@ -15,8 +15,8 @@
 
 .s-ds{background:#fff;color:#1f2430;padding:14px 16px;display:grid;gap:12px;align-content:start;font-size:12px}
 .s-ds .lbl{font:10px var(--mono);color:#6e6e6e;text-transform:uppercase;letter-spacing:.08em;margin-bottom:4px}
-.s-ds .sw{display:flex;gap:6px}
-.s-ds .sw div{flex:1;height:34px;border-radius:6px;display:flex;align-items:flex-end;padding:3px 5px;font:9px var(--mono);color:#fff}
+.s-ds .sw{display:flex;flex-wrap:wrap;gap:6px}
+.s-ds .sw div{flex:1;min-width:min-content;min-height:34px;border-radius:6px;display:flex;align-items:flex-end;padding:3px 5px;font:9px var(--mono);color:#fff}
 .s-ds .type{display:flex;align-items:baseline;gap:12px;flex-wrap:wrap}
 .s-ds .btns{display:flex;gap:6px;flex-wrap:wrap}
 .s-ds .btns button{border-radius:6px;padding:6px 12px;font-size:12px;font-weight:600;border:1px solid #3557e0}
@@ -52,7 +52,7 @@
 .s-hci .vs2{height:auto}
 .s-hci small{color:#666;line-height:1.35;font-size:10.5px}
 .s-hci .pay{justify-self:start;border:0;border-radius:8px;background:#3557e0;color:#fff;padding:8px 12px;font:600 12px var(--body);cursor:pointer}
-.s-hci .pay:disabled{opacity:.85;cursor:default}
+.s-hci .pay[aria-disabled]{opacity:.85;cursor:default}
 .s-hci .sp{display:inline-block;width:10px;height:10px;border:2px solid #fff;border-top-color:transparent;border-radius:50%;animation:spin .7s linear infinite;vertical-align:-1px;margin-right:6px}
 .s-hci .flat{color:#444;font-size:12px}
 .s-hci .dl{justify-self:start;border:1px solid #c7d0f5;background:#eef1ff;color:#2a45c7;border-radius:8px;padding:7px 10px;font:600 12px var(--body);cursor:pointer}
