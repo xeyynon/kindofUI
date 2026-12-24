@@ -9,7 +9,7 @@
 .s-micro .tg[aria-pressed="true"]{background:#22c55e}
 .s-micro .tg[aria-pressed="true"]::after{left:25px}
 .s-micro .cp{border:0;background:#111827;color:#fff;border-radius:8px;padding:9px 16px;min-width:110px;transition:background .2s}
-.s-micro .cp.ok{background:#16a34a}
+.s-micro .cp.ok{background:#15803d}
 .s-micro figure{margin:0;display:grid;gap:8px;justify-items:center;font:11px var(--mono);color:#6e6e6e}
 
 /* shared look for the "without / with" demos */

@@ -109,7 +109,7 @@
 .s-aifb .th button:hover{background:#eef1f6}
 .s-aifb .th button[aria-pressed="true"]{background:#1f2430;color:#fff}
 .s-aifb .why{display:grid;gap:6px}
-.s-aifb .why .sk{border-color:transparent}
+.s-aifb .why .skip{border-color:transparent}
 
 .s-aipl{overflow-wrap:anywhere;gap:8px}
 .s-aipl .n{font-size:12px;color:#5b6475;white-space:nowrap}

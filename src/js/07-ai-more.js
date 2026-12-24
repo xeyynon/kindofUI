@@ -69,7 +69,7 @@
   const vote = v => { up.setAttribute('aria-pressed', v === 1); dn.setAttribute('aria-pressed', v === -1); why.hidden = v !== -1; er.hidden = true; }, on1 = b => b.getAttribute('aria-pressed') === 'true';
   up.addEventListener('click', () => { const v = on1(up); vote(v ? 0 : 1); st.textContent = v ? 'Your vote is gone.' : 'Thank you. Your vote is saved.'; });
   dn.addEventListener('click', () => { const v = on1(dn); vote(v ? 0 : -1); st.textContent = v ? 'Your vote is gone.' : ''; });
-  $$('.why button', s).forEach(b => b.addEventListener('click', () => { why.hidden = true; er.hidden = false; st.textContent = (b.classList.contains('sk') ? 'Vote sent with no reason.' : 'Report sent: ' + b.textContent.toLowerCase() + '.') + ' It does not change this answer.'; $('.fix', s).focus({ preventScroll: true }); }));
+  $$('.why button', s).forEach(b => b.addEventListener('click', () => { why.hidden = true; er.hidden = false; st.textContent = (b.classList.contains('skip') ? 'Vote sent with no reason.' : 'Report sent: ' + b.textContent.toLowerCase() + '.') + ' It does not change this answer.'; $('.fix', s).focus({ preventScroll: true }); }));
   $('.fix', s).addEventListener('click', () => { vote(0); tx.textContent = T; st.textContent = wrong ? 'Corrected. It matches the hours page now.' : 'Checked again. The answer matches the hours page.'; wrong = false; dn.focus({ preventScroll: true }); });
   $('.fail', s).addEventListener('click', () => { vote(0); wrong = true; tx.textContent = 'The library is open from 10 AM to 10 PM on Sunday.'; st.textContent = 'The answer and its source do not agree. Report it with the thumb down.'; });
 })();
