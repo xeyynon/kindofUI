@@ -1,0 +1,6 @@
+.kui-flat { grid-template-rows: drop; grid-auto-rows: minmax(82px,auto); }
+.kui-flat div { position: relative; min-width: 0; }
+.kui-flat a { color: inherit; text-decoration: none; }
+.kui-flat a::after { content: ""; position: absolute; inset: 0; }
+.kui-flat a:focus-visible { outline: none; }
+.kui-flat a:focus-visible::after { outline: 3px solid #fff; outline-offset: -4px; }

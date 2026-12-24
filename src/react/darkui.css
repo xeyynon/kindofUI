@@ -1,0 +1,5 @@
+.kui-darkui .art { background: drop; overflow: hidden; }
+.kui-darkui .art > * { display: block; width: 100%; height: 100%; object-fit: cover; }
+.kui-darkui .ctl button { min-width: 32px; min-height: 32px; padding: 0; }
+.kui-darkui button:focus-visible { outline: 2px solid #8aa2ff; outline-offset: 2px; }
+.kui-darkui .list { list-style: none; margin: 0; padding: 10px 0 0; }
