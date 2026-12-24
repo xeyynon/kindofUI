@@ -151,18 +151,18 @@
   // error summary: the same mistakes, with and without a summary that takes focus
   (() => {
     const st = $('.s-esum'); if (!st) return;
-    const sc = $('.sc', st), form = $('form', st), stEl = $('.st', st); let mode = 'no';
+    const sc = $('.sc', st), form = $('form', st), line = $('.st', st); let mode = 'no';
     const CHECKS = { name: v => v.trim() ? '' : 'Enter your full name', email: v => /^[^@\s]+@[^@\s]+\.[a-z]{2,}$/i.test(v) ? '' : 'Enter an email address like name@example.com', phone: v => /^\d{10}$/.test(v.replace(/\s/g, '')) ? '' : 'Enter a 10 digit phone number', pin: v => /^\d{6}$/.test(v) ? '' : 'Enter a 6 digit PIN code' };
     const clear = () => { $$('.sum', sc).forEach(x => x.remove()); $$('label', form).forEach(l => { l.classList.remove('bad'); const m = $('.msg', l); if (m) m.remove(); $('input', l).removeAttribute('aria-invalid'); }); };
-    $$('.seg button', st).forEach(b => b.addEventListener('click', () => { mode = b.dataset.m; $$('.seg button', st).forEach(x => x.setAttribute('aria-pressed', x === b)); clear(); stEl.textContent = 'Press Continue with the mistakes left in'; }));
+    $$('.seg button', st).forEach(b => b.addEventListener('click', () => { mode = b.dataset.m; $$('.seg button', st).forEach(x => x.setAttribute('aria-pressed', x === b)); clear(); line.textContent = 'Press Continue with the mistakes left in'; }));
     $('.act', st).addEventListener('click', () => {
       clear(); const errs = $$('label', form).map(l => [l, CHECKS[l.dataset.f]($('input', l).value)]).filter(x => x[1]);
       errs.forEach(([l, msg]) => { l.classList.add('bad'); const i = $('input', l); i.setAttribute('aria-invalid', 'true'); const m = document.createElement('span'); m.className = 'msg'; m.textContent = msg; i.before(m); });
-      if (!errs.length) { stEl.textContent = 'All good, sent.'; return; }
+      if (!errs.length) { line.textContent = 'All good, sent.'; return; }
       if (mode === 'yes') { const box = document.createElement('div'); box.className = 'sum'; box.tabIndex = -1; box.setAttribute('role', 'alert');
         box.innerHTML = `<b>There ${errs.length > 1 ? 'are ' + errs.length + ' problems' : 'is a problem'}</b>` + errs.map(([l, msg]) => `<a href="#" data-f="${l.dataset.f}">${msg}</a>`).join('');
-        sc.prepend(box); sc.scrollTop = 0; box.focus(); stEl.textContent = 'Focus moved to the summary'; }
-      else { sc.scrollTop = sc.scrollHeight; stEl.textContent = `${errs.length} errors, all above where you are`; }
+        sc.prepend(box); sc.scrollTop = 0; box.focus(); line.textContent = 'Focus moved to the summary'; }
+      else { sc.scrollTop = sc.scrollHeight; line.textContent = `${errs.length} errors, all above where you are`; }
     });
     sc.addEventListener('click', e => { const a = e.target.closest('.sum a'); if (!a) return; e.preventDefault(); const i = $(`label[data-f="${a.dataset.f}"] input`, form); i.scrollIntoView({ block: 'nearest' }); i.focus(); });
   })();

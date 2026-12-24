@@ -62,7 +62,7 @@ function splitChunks(src) {
   scan(false);
   return cuts.map((s, k) => src.slice(s, cuts[k + 1] === undefined ? n : cuts[k + 1])).filter(s => s.trim());
 }
-const NOT_DEMO = /\b(CARD_STATES|breakBar|breakOn|breakCode|rollKeys|stateMenu|st[A-Z]\w*|parseCss|declsOf|CSS_TREE|TOKENS|FONTS|dedent|TOK|HELPERS|NOT_DEMO|APP_SRC|splitChunks|CHUNKS|CHUNK_CACHE|PRISTINE|tokensOf|stageHits|jsFor|codeFor|applyFilter|RULES|HELP|LBL|secs|qi|TXT)\b|const UA\s*=/;
+const NOT_DEMO = /\b(CARD_STATES|breakBar|breakOn|breakCode|rollKeys|stateMenu|st[A-Z]\w*|parseCss|declsOf|CSS_TREE|TOKENS|FONTS|dedent|TOK|HELPERS|NOT_DEMO|APP_SRC|splitChunks|CHUNKS|CHUNK_CACHE|PRISTINE|tokensOf|stageHits|jsFor|codeFor|applyFilter|RULES|HELP|LBL|secs|qi|TXT)\b|const UA\s*=|nav\.index/;
 let CHUNK_CACHE = null;   // the script is only cut into chunks the first time someone opens a code panel, not on every page load
 const CHUNKS = () => CHUNK_CACHE || (CHUNK_CACHE = splitChunks(APP_SRC).filter(c => !NOT_DEMO.test(c)));
 const HELPERS = [[/\bon\(/, /^\s*(?:\/\*[\s\S]*?\*\/\s*)?const on\b/], [/\bSrt\b/, /^\s*(?:\/\*[\s\S]*?\*\/\s*)?const Srt\b/], [/\bkbCount\b/, /^\s*(?:\/\*[\s\S]*?\*\/\s*)?function kbCount\b/]];
@@ -73,7 +73,7 @@ function tokensOf(c) {
   for (const m of c.matchAll(/#([A-Za-z][\w-]*)(\$\{)?/g)) (m[2] ? t.pre : t.ids).push(m[1]);
   for (const m of c.matchAll(/getElementById\(\s*['"`]([\w-]+)/g)) t.ids.push(m[1]);
   for (const m of c.matchAll(/\.(s-[\w-]+)/g)) t.cls.add(m[1]);
-  for (const m of c.matchAll(/\[(data-[\w-]+)\]/g)) t.attrs.add(m[1]);
+  for (const m of c.matchAll(/(?<![#.][\w-]+ )\[(data-[\w-]+)\]/g)) t.attrs.add(m[1]);   /* '#a [data-x]' belongs to #a, not to every demo with data-x */
   TOK.set(c, t); return t;
 }
 function stageHits(c, st, ids) {
