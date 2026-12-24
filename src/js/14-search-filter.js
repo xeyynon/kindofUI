@@ -12,6 +12,9 @@ const qi = $('#q'), res = $('#res'), nores = $('#nores'); let filt = 'all';
 /* Search reads each card's own words (title, description, good for, watch out, seen in), not the text inside its demo.
    Title matches rank above description matches; words match from their start; one typo is forgiven in longer words; a few other names are known.
    SYN widens a search word to related words (search only). Other names for a pattern live in AKA below; SYN gets those names from it too. */
+/* The ranking code between the "ranking: start" and "ranking: end" comments also runs in skills/kindofui/scripts/kindofui.cjs (scripts/agent-tool.cjs copies it).
+   It must not touch the page: it uses only IDX, AKA_KEYS, SAY and the names list. 26-names-search.js has two more such parts. */
+/* ranking: start */
 const SYN = { 'bottom sheet': ['drawer'], 'side sheet': ['drawer'], sheet: ['drawer'], spinner: ['loader', 'spinner'], loading: ['loading', 'loader', 'skeleton'], 'dark mode': ['dark'], select: ['dropdown', 'select'], toggle: ['switch', 'toggle'], wizard: ['stepper'], slider: ['carousel', 'slider'], 'command palette': ['command'], otp: ['otp'], '2fa': ['verification'], login: ['login', 'sign'], signin: ['login', 'sign'], 'sign in': ['login', 'sign in'], a11y: ['accessibility'], swr: ['last known'], 'stale while revalidate': ['last known'], cls: ['layout shift'], 'layout shift': ['reserve space', 'layout shift'] };
 const norm = t => String(t).toLowerCase().normalize('NFKD').replace(/[\u0300-\u036f]/g, '').replace(/&amp;|&/g, ' and ');
 /* "Also called": other names in common use for a card's pattern (research T4: people know the look, not the name). Card id: { pattern: [its other names] }.
@@ -73,6 +76,7 @@ const akaNames = id => Object.values(AKA[id] || {}).flat();
 const akaKey = t => norm(t).replace(/[^a-z0-9]+/g, '');
 Object.values(AKA).forEach(g => Object.entries(g).forEach(([p, names]) => names.forEach(n => { n = norm(n);
   new Set([n, n.replace(/-/g, ' '), n.replace(/[\s-]+/g, '')]).forEach(k => { SYN[k] = [...new Set([...(SYN[k] || []), p])]; }); })));
+/* ranking: end */
 $$('article.demo').forEach(a => { const m = $('.meta', a), u = UA[a.id] || [], v = AKA[a.id];
   /* "Limits and misuse", the optional third note in UA, joins the card's Good for / Watch out line */
   const ua = $('.ua', m); if (u[2] && ua && !$('.ua-lim', ua)) ua.insertAdjacentHTML('beforeend', `<span class="ua-lim"><b>Limits and misuse:</b> ${u[2]}.</span>`);
@@ -82,6 +86,7 @@ $$('article.demo').forEach(a => { const m = $('.meta', a), u = UA[a.id] || [], v
 const AKA_KEYS = new Map($$('article.demo').map(a => [a, akaNames(a.id).map(akaKey)]));
 const IDX = new Map($$('article.demo').map(a => { const m = $('.meta', a), u = UA[a.id] || [];
   return [a, [[$('h3', m).textContent, 10], [($('p:not(.seen):not(.ua)', m) || {}).textContent || '', 3], [u.join(' '), 2], [($('.seen', m) || {}).textContent || '', 1], [akaNames(a.id).join(', '), 10]].map(([t, w]) => { t = norm(t); return { t, w, words: t.split(/[^a-z0-9]+/).filter(Boolean) }; })]; }));
+/* ranking: start */
 const near = (w, q) => { if (Math.abs(w.length - q.length) > 1) return false; let i = 0, j = 0, e = 0; while (i < w.length && j < q.length) { if (w[i] === q[j]) { i++; j++; continue; } if (w.length === q.length && w[i] === q[j + 1] && w[i + 1] === q[j]) { if (++e > 1) return false; i += 2; j += 2; continue; } if (++e > 1) return false; if (w.length > q.length) i++; else if (q.length > w.length) j++; else { i++; j++; } } return e + (w.length - i) + (q.length - j) <= 1; };
 /* A query word in the -ing, -ed or -es form also tries its stem ("browsing" finds "browse", "browses" or "browsed", whole words only, so "theming" does not match "them");
    a stem that ends in -at also finds the -ation noun ("validating" and "validates" find "validation"). Hyphens and slashes split words like spaces ("12-column").
@@ -144,6 +149,7 @@ function findCards(v, pool) { const key = norm(v).trim(); if (lastFind && lastFi
   const b = order.length ? res.get(order[0]) : null, sure = full.size > 0 || !!(b && b.cov >= .6 && b.s >= 1.4);
   const out = { rank: new Map(order.map((a, i) => [a, i + 1])), sure, why: a => (res.get(a) || { why: [] }).why };
   lastFind = { key, pool, out }; return out; }
+/* ranking: end */
 /* The line above the results, and the matched words on each card */
 const fHead = document.createElement('h2'); fHead.className = 'kx-found'; fHead.hidden = true; $('#main').insertBefore(fHead, nores);
 function paintFound(v, f) { const list = f ? [...f.rank.keys()].filter(a => !a.hidden) : []; fHead.hidden = !list.length; $$('.kx-why').forEach(x => x.remove());

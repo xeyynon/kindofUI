@@ -8,7 +8,7 @@
   more.addEventListener('keydown', e => { if (e.key === 'ArrowDown') { e.preventDefault(); open(true); } });
   it.forEach(b => b.addEventListener('click', () => { st.textContent = done[b.textContent]; open(false, true); }));
   mn.addEventListener('keydown', e => { const i = it.indexOf(document.activeElement), n = { ArrowDown: (i + 1) % it.length, ArrowUp: (i + it.length - 1) % it.length, Home: 0, End: it.length - 1 }[e.key];
-    if (n !== undefined) { e.preventDefault(); it[n].focus(); } else if (e.key === 'Escape') { e.preventDefault(); e.stopPropagation(); open(false, true); } });
+    if (n !== undefined) { e.preventDefault(); it[n].focus(); } else if (e.key === 'Escape') { e.preventDefault(); e.stopPropagation(); open(false, true); } else if (e.key === 'Tab') open(false); });
   s.addEventListener('focusout', e => { if (!mn.hidden && e.relatedTarget && !$('.sb', s).contains(e.relatedTarget)) open(false); });
   s.addEventListener('click', e => { if (!e.target.closest('.sb')) open(false); });
 })();

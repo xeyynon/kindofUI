@@ -162,7 +162,7 @@ Each link opens one page: the live demo, when to use it, when it hurts, the sour
 | [Carousel / slider](https://kindofui.vercel.app/patterns/carousel) | A few equally important visual items |
 | [Horizontal scroll rows (shelves)](https://kindofui.vercel.app/patterns/shelf) | Many items to browse by category: media, shops |
 | [Timeline](https://kindofui.vercel.app/patterns/timeline) | Order tracking, history, changelogs, processes |
-| [Pricing table](https://kindofui.vercel.app/patterns/pricing) | A quick comparison of 2 to 4 plans |
+| [Pricing table](https://kindofui.vercel.app/patterns/pricing) | A quick comparison of 2 to 5 plans |
 | [Parallax scrolling](https://kindofui.vercel.app/patterns/parallax) | Stories and brand moments |
 | [Full-screen sections (scroll snap)](https://kindofui.vercel.app/patterns/fullscreen) | Short product pages, presentations, app intros |
 
@@ -396,12 +396,29 @@ An agent doesn't need to scrape the page. The site publishes plain files made fo
 | [`/p/decisions.md`](https://kindofui.vercel.app/p/decisions.md) | The 12 "Which should I use?" guides as question trees |
 | [`/p/ux-audit.md`](https://kindofui.vercel.app/p/ux-audit.md) | The 33 audit checks as a checklist, most linked to a pattern |
 | [`/skills/kindofui/SKILL.md`](https://kindofui.vercel.app/skills/kindofui/SKILL.md) | An Agent Skill that tells an agent when and how to use these files ([zip for claude.ai](https://kindofui.vercel.app/kindofui-skill.zip)) |
+| [`/skills/kindofui/scripts/kindofui.cjs`](https://kindofui.vercel.app/skills/kindofui/scripts/kindofui.cjs) | One file for the terminal: find a pattern, get its code, check the keys of your own page |
 
 Paste something like this into Claude Code or any agent that can read the web:
 
 ```text
 Read https://kindofui.vercel.app/llms.txt and build my checkout using the error summary and double-submit patterns.
 ```
+
+### Check the keys of your own page
+
+`kindofui.cjs` opens your page in Chrome or Edge, presses the keys of its controls, and compares the result with the W3C guide. It needs Node 20 or newer and no packages. It sends nothing about your page. It opens only files and addresses on your computer. It uses Edge only when it finds no Chrome or Chromium, because Edge connects to Microsoft by itself when it starts. The skill has the same file.
+
+```text
+node skills/kindofui/scripts/kindofui.cjs check page.html
+```
+
+The same file is an MCP server, for agents that use one. Give the agent this command, with the full path of the file:
+
+```text
+node skills/kindofui/scripts/kindofui.cjs mcp
+```
+
+The check covers keys only. It does not cover screen readers, touch, contrast or other browsers.
 
 The files are generated from the page, so they say exactly what the site says. After changing the page, run `node scripts/agent-files.cjs` to write them again. `node scripts/agent-files.cjs --check` fails if any of them has drifted from the page. The script needs Playwright with Chromium. Then run `node scripts/pattern-pages.cjs`: it writes the page for each pattern, the list in this README, `sitemap.xml` and `robots.txt` with plain Node.
 

@@ -68,6 +68,7 @@
 .agd ul li a:hover{text-decoration:underline}
 .agd ul li span{color:var(--muted);font-size:13px}
 .agd .ag-foot{display:flex;justify-content:flex-end;margin-top:16px}
+.agd .ag-mcp{margin-top:12px}
 .agd .ag-steps{margin:0;padding-left:20px;display:grid;gap:6px;color:var(--muted);font-size:14px}
 .agd .ag-steps li{padding-left:2px}
 .agd .ag-steps b{color:var(--fg)}

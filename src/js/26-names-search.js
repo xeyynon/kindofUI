@@ -3,10 +3,13 @@
    "This is it" only for an exact name or other name, "Closest matches" for all else, "We may not have this" when little or nothing fits. ---------- */
 (() => {
   const SITE = 'https://kindofui.vercel.app', el = (t, c, x) => { const n = document.createElement(t); if (c) n.className = c; if (x) n.textContent = x; return n; };
+  /* ranking: start (see 14-search-filter.js) */
   const every = NAME_LIST.trim().split(/\r?\n/).filter(l => l && l[0] !== '#').map(l => { const [name, aka, to, def, say] = l.split('|'); return { name, aka: aka ? aka.split(', ') : [], to, def, say }; });
   /* one key for a name: small letters, no punctuation, singular, without "a" and "the", "colour" as "color" */
   const keyOf = t => norm(String(t).replace(/['\u2019]/g, '')).replace(/colour/g, 'color').split(/[^a-z0-9]+/).filter(w => w && w !== 'the' && w !== 'a').map(w => w.length < 4 ? w : w.replace(/(ss|x|ch|sh)es$/, '$1').replace(/ies$/, 'y').replace(/([^su])s$/, '$1').replace(/^menus$/, 'menu')).join('');
+  /* ranking: end */
   const cards = $$('article.demo'), byId = new Map(cards.map(a => [a.id, a])), title = a => $('h3', a).firstChild.textContent.trim();
+  /* ranking: start */
   /* a name that has a card of its own is not a "name with no demo": the entry is left out, and the card gets all its names */
   const own = new Map(); cards.forEach(a => own.set(keyOf(title(a)), a)); cards.forEach(a => akaNames(a.id).forEach(n => own.has(keyOf(n)) || own.set(keyOf(n), a)));
   const cardOf = e => { if (e.name === 'Task list') return; /* a form's list of tasks, not the card for an AI plan */ const n = [e.name, ...e.aka].find(n => own.has(keyOf(n))); return n && own.get(keyOf(n)); };
@@ -52,13 +55,16 @@
     if (!first.length && !order.length) k.names.forEach(e => first.push(byId.get(e.to)));
     if (first.length) { const all = [...new Set([...first, ...order])]; f.rank = new Map(all.map((a, i) => [a, i + 1])); }
     return f; };
+  /* the line above the results; hit: the cards and names that have exactly these words as a name */
+  const both = a => a.length < 3 ? a.join(' and ') : a.slice(0, -1).join(', ') + ' and ' + a[a.length - 1];
+  const headOf = (hit, weak) => hit.length === 1 ? 'This is it' + (hit[0].nodeType ? ': ' + title(hit[0]) : '') : hit.length ? 'More than one thing has this name: ' + both(hit.map(x => x.nodeType ? title(x) : x.name)) : weak ? 'We may not have this. These are the closest.' : 'Closest matches';
+  /* ranking: end */
 
   /* the page: the names stand above the cards in a block of their own, never in the grid */
   const box = el('div', 'kx-names'); box.hidden = true; fHead.after(box);
   const ask = el('div', 'kx-ask'); const askB = el('button', 'actbtn', 'Ask your AI'); askB.type = 'button'; ask.append(askB, el('span', '', 'Copies your words, short rules and the address of our names list. It sends nothing.'));
   const row = e => { const d = el('div', 'kx-name'), p = el('p', 'kx-to', 'We have no demo of this. Closest: '), b = el('button', '', title(byId.get(e.to))); b.type = 'button'; b.dataset.to = e.to; p.append(b);
     d.append(el('h3', '', e.name), el('p', '', e.def)); if (e.aka.length) d.append(el('p', 'kx-aka2', 'Also called: ' + e.aka.join(', '))); d.append(p); return d; };
-  const both = a => a.length < 3 ? a.join(' and ') : a.slice(0, -1).join(', ') + ' and ' + a[a.length - 1];
   const norT = $('#nores-t');
   function paint() { const v = qi.value.trim(); box.hidden = true; ask.remove(); if (!v) return;
     if (filt === 'saved') { /* only the saved cards: no names, and no claim that is too strong */
@@ -66,7 +72,7 @@
     const f = findCards(v), k = look(v, f), shown = !fHead.hidden, all = filt === 'all';
     if (!shown && !all) { if (nores.hidden) return; const n = k.same.length + k.names.length; if (n && $('#nores-all').hidden) { norT.textContent = 'Nothing in this section matches. The names list has a match.'; $('#nores-all').hidden = false; } return; }
     const names = all ? [...k.same, ...(k.lead ? k.names : [])] : [], hit = [...names.filter(e => k.same.includes(e)), ...k.own.filter(a => !a.hidden)];
-    if (shown) fHead.textContent = hit.length === 1 ? 'This is it' + (hit[0].nodeType ? ': ' + title(hit[0]) : '') : hit.length ? 'More than one thing has this name: ' + both(hit.map(x => x.nodeType ? title(x) : x.name)) : k.weak ? 'We may not have this. These are the closest.' : 'Closest matches';
+    if (shown) fHead.textContent = headOf(hit, k.weak);
     if (!shown) norT.innerHTML = 'We may not have this. Try other words, ask your AI, or read <a href="/names/">the list of names</a>.';
     box.replaceChildren(...names.map(row));
     if (all && !k.lead && k.names.length && shown) { const p = el('p', 'kx-more', 'Names with no demo: '); k.names.forEach((e, i) => { const b = el('button', '', e.name); b.type = 'button'; b.dataset.q = e.name; p.append(i ? ', ' : '', b); }); box.append(p); }
