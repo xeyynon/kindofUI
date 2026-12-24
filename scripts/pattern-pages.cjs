@@ -2,6 +2,7 @@
 // Writes one HTML page per pattern, so each pattern has its own address, title and description:
 //   patterns/<id>/index.html, patterns/index.html (the list), patterns/icon.png, patterns/offline.json, sitemap.xml, robots.txt,
 //   names/index.html (names without a demo, from src/js/25-names-list.js),
+//   guides/ (the comparison pages, made by scripts/guide-pages.cjs from src/guides/),
 //   and the pattern list in README.md between the two pattern-list comments.
 // Everything comes from patterns.json (made by scripts/agent-files.cjs), and each page runs the same code that visitors copy.
 // The home page stays one file. Plain Node, no packages.
@@ -135,7 +136,7 @@ ${CSS}
 </style>
 `;
 const top = wide => `<div class="k-page${wide ? ' k-wide' : ''}">
-<header class="k-top"><a class="k-brand" href="/">kindofui</a><nav aria-label="Site"><a href="/patterns/">All patterns</a><a href="${REPO}">GitHub</a></nav></header>
+<header class="k-top"><a class="k-brand" href="/">kindofui</a><nav aria-label="Site"><a href="/patterns/">All patterns</a><a href="/guides/">Guides</a><a href="${REPO}">GitHub</a></nav></header>
 `;
 const codeBox = (name, code, wrap, box = 'k-code') => `<div class="${box}"><div class="k-ch"><h3>${name}</h3><button type="button" class="k-btn" data-k-copy aria-label="Copy ${name}">Copy</button></div><pre tabindex="0" role="region" aria-label="${name}"${wrap ? ' class="k-wrap"' : ''}><code>${esc(code.replace(/\s+$/, ''))}</code></pre></div>
 `;
@@ -213,11 +214,14 @@ function statesOf(p) {
   return { css: SCSS.filter(l => !/\.s-/.test(l) || mine.some(c => new RegExp('\\.' + c + '(?![\\w-])').test(l))).join('\n'), js: `(() => {\n${[MENU, ...help, own.replace(/^CARD_STATES\.\w+ = /, 'const states = ')].join('\n')}\nstateMenu(document.querySelector('.${cls}'), states);\n})();` };
 }
 
+/* the comparison pages, and the links to them from the page of each pattern */
+const { files: GUIDES, guides } = require('./guide-pages.cjs').pages(data, { head, top, esc, sourceHtml });
+
 function page(p) {
   const pair = PAIRS[p.id], states = statesOf(p);
   const url = `${SITE}/patterns/${p.id}`, sec = secs.find(s => s.id === p.section), i = sec.items.indexOf(p);
   const near = Array.from({ length: Math.min(5, sec.items.length - 1) }, (_, k) => sec.items[(i + 1 + k) % sec.items.length]);
-  const facts = [['Also called', p.alsoCalled], ['Good for', p.goodFor], ['Watch out', p.watchOut], ['Limits and misuse', p.limits], ['Does it hold?', p.holds && `${p.holds.verdict}. ${p.holds.study}${p.limits ? '' : ' Limit: ' + p.holds.limit}`, p.holds && p.holds.doi], ['Use something else when', listHtml(p.useInstead.map(x => `${esc(x.when)}: <a href="/patterns/${x.pattern}">${esc(x.title)}</a>`))], ['Make it work for everyone', listHtml(p.forEveryone.map(esc))], ['Seen in', p.seenIn], ['Based on', p.basedOn], ['Use it in a real product', p.realProduct], ['A picture from a real product', shotHtml(SHOTS.pictures[p.id])], ['Source', sourceHtml(p)], ['Browser support', p.browserSupport]].filter(f => f[1]);
+  const facts = [['Also called', p.alsoCalled], ['Good for', p.goodFor], ['Watch out', p.watchOut], ['Limits and misuse', p.limits], ['Does it hold?', p.holds && `${p.holds.verdict}. ${p.holds.study}${p.limits ? '' : ' Limit: ' + p.holds.limit}`, p.holds && p.holds.doi], ['Use something else when', listHtml(p.useInstead.map(x => `${esc(x.when)}: <a href="/patterns/${x.pattern}">${esc(x.title)}</a>`))], ['Compared side by side', guides.of(p.id).length && { html: guides.of(p.id).map(x => `<a href="/guides/${x.id}">${esc(x.t)}</a>`).join(', ') }], ['Make it work for everyone', listHtml(p.forEveryone.map(esc))], ['Seen in', p.seenIn], ['Based on', p.basedOn], ['Use it in a real product', p.realProduct], ['A picture from a real product', shotHtml(SHOTS.pictures[p.id])], ['Source', sourceHtml(p)], ['Browser support', p.browserSupport]].filter(f => f[1]);
   return head(`${p.title}: live demo, when to use it and code | kindofui`, summary(p.description), url, p.code.css) +
     `<style>\n${p.code.css}\n</style>\n${pair ? `<style>\n${src('runner.css')}\n${pair.css}\n</style>\n` : ''}${states ? `<style>\n${states.css}\n</style>\n` : ''}</head>\n<body>\n` + top() +
     `<main>
@@ -285,14 +289,15 @@ ${N.groups.map((g, i) => `<h2 class="k-h" id="group-${i + 1}">${esc(g.name)}</h2
 const md = s => String(s).replace(/([|<>*_[\]])/g, '\\$1');
 const readmeList = () => secs.map(s => `<details>\n<summary><b>${esc(s.name)}</b> (${s.items.length})</summary>\n\n| Pattern | Good for |\n|---|---|\n${s.items.map(p => `| [${md(p.title)}](${SITE}/patterns/${p.id}) | ${md(p.goodFor || summary(p.description))} |`).join('\n')}\n\n</details>`).join('\n\n');
 
-const files = { 'patterns/index.html': indexPage(), 'names/index.html': namesPage(), 'robots.txt': `User-agent: *\nAllow: /\n\nSitemap: ${SITE}/sitemap.xml\n`,
-  'sitemap.xml': `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${[`${SITE}/`, `${SITE}/patterns/`, `${SITE}/names/`, ...P.map(p => `${SITE}/patterns/${p.id}`)].map(u => `  <url><loc>${u}</loc></url>`).join('\n')}\n</urlset>\n` };
+const files = { 'patterns/index.html': indexPage(), 'names/index.html': namesPage(), ...GUIDES, 'robots.txt': `User-agent: *\nAllow: /\n\nSitemap: ${SITE}/sitemap.xml\n`,
+  'sitemap.xml': `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${[`${SITE}/`, `${SITE}/patterns/`, `${SITE}/names/`, `${SITE}/guides/`, ...guides.all.map(x => `${SITE}/guides/${x.id}`), ...P.map(p => `${SITE}/patterns/${p.id}`)].map(u => `  <url><loc>${u}</loc></url>`).join('\n')}\n</urlset>\n` };
 P.forEach(p => { if (!/^[\w-]+$/.test(p.id)) throw new Error('Unsafe id: ' + p.id); files[`patterns/${p.id}/index.html`] = page(p); });
 const icon = /rel="icon"[^>]*href="data:image\/png;base64,([^"]+)"/.exec(fs.readFileSync(path.join(ROOT, 'src', 'head.html'), 'utf8'));
 if (!icon) throw new Error('No icon found in src/head.html');
 files['patterns/icon.png'] = Buffer.from(icon[1], 'base64');
 /* what "Keep offline" saves (src/js/28-offline.js): the pages, and their size in MB */
 const zlib = require('zlib'), saved = { '': fs.readFileSync(path.join(ROOT, 'ui-style-atlas.html'), 'utf8').replace(/\r\n/g, '\n'), 'patterns/': files['patterns/index.html'], 'names/': files['names/index.html'] }, mb = n => +(n / 1e6).toFixed(1);
+Object.keys(GUIDES).forEach(f => { saved[f.replace('index.html', '')] = GUIDES[f]; });
 P.forEach(p => { saved[`patterns/${p.id}/`] = files[`patterns/${p.id}/index.html`]; });
 files['patterns/offline.json'] = JSON.stringify({ version: require('crypto').createHash('sha256').update(JSON.stringify(saved)).digest('hex').slice(0, 12), download: mb(Object.values(saved).reduce((n, t) => n + zlib.gzipSync(t).length, 0)), disk: mb(Object.values(saved).reduce((n, t) => n + Buffer.byteLength(t), 0)), pages: Object.keys(saved) });
 const RM = path.join(ROOT, 'README.md'), rm = fs.readFileSync(RM, 'utf8').replace(/\r\n/g, '\n'), RE = /(<!-- pattern-list:start[^>]*-->\n)[\s\S]*?(\n<!-- pattern-list:end -->)/;
@@ -302,16 +307,19 @@ files['README.md'] = rm.replace(RE, (m, a, b) => a + readmeList() + b);
 const same = (f, t) => { const fp = path.join(ROOT, f); return fs.existsSync(fp) && (Buffer.isBuffer(t) ? fs.readFileSync(fp).equals(t) : fs.readFileSync(fp, 'utf8').replace(/\r\n/g, '\n') === t.replace(/\r\n/g, '\n')); };
 const stale = Object.keys(files).filter(f => !same(f, files[f]));
 const dir = path.join(ROOT, 'patterns'), extra = fs.existsSync(dir) ? fs.readdirSync(dir).filter(d => !['index.html', 'icon.png', 'offline.json'].includes(d) && !P.some(p => p.id === d)) : [];
+const gdir = path.join(ROOT, 'guides'), goneGuides = fs.existsSync(gdir) ? fs.readdirSync(gdir).filter(d => d !== 'index.html' && !guides.all.some(x => x.id === d)) : [];
 /* The tested lines belong to one version of the code. When a demo changes, press its keys again. */
 const KD = JSON.parse(/id="kui-keys">([\s\S]*?)<\/script>/.exec(fs.readFileSync(path.join(ROOT, 'src/data/kui-keys.html'), 'utf8'))[1]), hash = p => require('crypto').createHash('sha256').update(p.code.html + '\n' + p.code.css + '\n' + p.code.js).digest('hex').slice(0, 10);
 const untested = Object.keys(KD.patterns).filter(id => { const p = P.find(x => x.id === id); return !p || hash(p) !== KD.patterns[id].code; });
 if (untested.length) { console.error('The code changed after the key test: ' + untested.join(', ') + '. Run node scripts/keys/run.cjs, then build again.'); if (process.argv.includes('--check')) process.exitCode = 1; }
 if (process.argv.includes('--check')) {
+  if (goneGuides.length) { console.error('No longer in src/guides: guides/' + goneGuides.join(', guides/')); process.exitCode = 1; }
   if (stale.length || extra.length) { console.error(`Pattern pages are out of date: ${stale.length} differ, ${extra.length} no longer in patterns.json.\n` + [...stale, ...extra.map(e => 'patterns/' + e)].slice(0, 20).join('\n')); process.exit(1); }
-  console.log(`Pattern pages match patterns.json: ${P.length} pages.`);
+  console.log(`Pattern pages match patterns.json: ${P.length} pages and ${guides.all.length} comparisons.`);
 } else {
   for (const f of stale) { fs.mkdirSync(path.dirname(path.join(ROOT, f)), { recursive: true }); fs.writeFileSync(path.join(ROOT, f), f === 'README.md' && /\r\n/.test(fs.readFileSync(RM, 'utf8')) ? files[f].replace(/\n/g, '\r\n') : files[f]); }
   extra.forEach(e => console.log('No longer in patterns.json (left in place, review and remove by hand): patterns/' + e));
-  console.log(`${N.count} names in names/index.html.`);
+  goneGuides.forEach(d => console.log('No longer in src/guides (left in place, review and remove by hand): guides/' + d));
+  console.log(`${N.count} names in names/index.html. ${guides.all.length} comparisons in guides/.`);
   console.log(`${P.length} pattern pages: wrote ${stale.length} changed files.`);
 }

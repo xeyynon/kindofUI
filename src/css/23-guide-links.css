@@ -1,0 +1,8 @@
+/* ---------- Links to the comparison pages (25-guide-links.js) ---------- */
+.meta .kx-vs{display:none}
+.kx-detail .kx-vs{display:block}
+.meta .kx-vs,.kx-vsq{font:var(--t-meta)/1.5 var(--body);color:var(--muted);margin:0}
+.kx-vs b,.kx-vsq b{color:var(--fg);font-weight:600}
+.kx-vs a,.kx-vsq a,.tl-vs a{color:var(--fg);text-decoration:underline;text-underline-offset:3px}
+.tl-vs{margin:12px 0 16px;font-size:14px}
+@media (pointer:coarse){.kx-vs a,.kx-vsq a,.tl-vs a{display:inline-block;padding-block:10px}}
