@@ -19,10 +19,10 @@ on('#ease-b', 'click', () => { const s = $('#ease'); s.classList.remove('go'); v
     c.addEventListener('click', e => { const on = c.classList.toggle('on'), typed = !e.detail && /^(Enter| )$/.test(key); if (c.hasAttribute('aria-pressed')) c.setAttribute('aria-pressed', on);
       put(i, typed ? 'enter' : 'click', 'Works'); say.textContent = `The ${side[i]} one: ${on ? 'saved' : 'not saved'}${typed ? ', with the keyboard' : ''}.`; });
     c.addEventListener('focusin', e => { if (key !== 'Tab') return; put(i, 'tab', 'Stops here'); const from = e.relatedTarget;
-      if (i && from && both[0].compareDocumentPosition(from) & Node.DOCUMENT_POSITION_PRECEDING) { skipped(0); say.textContent = 'Tab went past the left one. Now press Enter.'; } });
+      if (i && from && (from === both[0] || both[0].compareDocumentPosition(from) & Node.DOCUMENT_POSITION_PRECEDING)) { if (lists[0].querySelector('[data-k="tab"]').textContent !== 'Stops here') skipped(0); say.textContent = `The left one: ${lists[0].querySelector('[data-k="tab"]').textContent}. The right one has the focus. Now press Enter.`; } });
   });
   box.querySelector('.go').addEventListener('click', () => { say.textContent = 'Now press Tab.'; });
   /* for people with no keyboard: the page tries to put the focus on each one and looks where it is */
   box.querySelector('.probe').addEventListener('click', e => { const back = e.currentTarget; key = '';
-    both.forEach((c, i) => { c.focus({ preventScroll: true }); if (c.matches(':focus')) put(i, 'tab', 'Stops here'); else skipped(i); }); back.focus({ preventScroll: true }); say.textContent = 'The page tried to focus both. Only the right one took it.'; });
+    const took = both.map((c, i) => { c.focus({ preventScroll: true }); const yes = c.matches(':focus'); if (yes) put(i, 'tab', 'Stops here'); else skipped(i); return `${side[i]}: ${yes ? 'yes' : 'no'}`; }); back.focus({ preventScroll: true }); say.textContent = `Takes the focus? ${took.join(', ').replace('left', 'Left')}.`; });
 })();
