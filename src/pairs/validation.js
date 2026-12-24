@@ -6,7 +6,7 @@ const PAIR = { flip: true,
   why: 'The form says that you are wrong before you are done. People stop, look and doubt an answer that is correct.',
   fine: 'The message helps while people type, such as the number of letters that are left, or a rule that is now met.',
   same: 'Start again, and type the address one letter at a time in each version.',
-  src: ['GOV.UK Design System, Recover from validation errors', 'https://design-system.service.gov.uk/patterns/validation/'],
+  src: ['A List Apart, Inline Validation in Web Forms (a test from 2009 with 22 people)', 'https://alistapart.com/article/inline-validation-in-web-forms/'],
   run(st, bad, report) {
     let n = 0, len = 0;
     st.innerHTML = '<h3>Get your ticket</h3><p class="kp-sub">We send it by email.</p><label>Email <input type="text" inputmode="email" autocomplete="off" autocapitalize="none" spellcheck="false"></label><p class="kp-err" role="alert"></p><button type="button" class="kp-go">Continue</button><p role="status"></p>';
