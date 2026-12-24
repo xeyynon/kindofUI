@@ -1,0 +1,11 @@
+
+<article class="demo" id="agentundo">
+  <div class="stage s-aiun s-aic s-ai">
+    <b>What the assistant did today</b>
+    <ul></ul>
+    <div class="er" hidden><p id="un-w">Asha moved the review to 4 PM after the assistant did. Undo also removes her change.</p><div class="row"><button type="button" class="b p" aria-describedby="un-w">Keep 4 PM</button><button type="button" class="b">Go back to 2 PM</button></div></div>
+    <p class="st" role="status"></p>
+    <div class="bad"><button type="button" class="fail">Make it fail: a person changed it too</button><span>Scripted demo</span></div>
+  </div>
+  <div class="meta"><h3>Activity log with undo</h3><p>A list shows each thing that the assistant did, with the time. Each line has its own Undo button. A line that nobody can take back says so. If a person changed the same thing later, Undo stops and asks first. Click Undo on a line. Click Make it fail to undo a meeting that Asha moved too.</p><p class="seen"><b>Seen in:</b> the rewind menu in Claude Code. It goes back to a point in the work, not one line at a time.</p></div>
+</article>
