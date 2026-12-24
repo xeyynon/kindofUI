@@ -50,7 +50,7 @@ function pages(data, t) {
   const list = a => `<ul class="k-when">\n${a.map(x => `<li>${esc(cap(x))}</li>`).join('\n')}\n</ul>`;
   G.groups.forEach(g => g.items.forEach((x, i) => {
     const two = [x.a, x.b].map(id => byId[id]), same = G.all.filter(y => y !== x && [y.a, y.b].some(id => id === x.a || id === x.b)), near = [...new Set([...same, ...g.items.slice(i + 1), ...g.items.slice(0, i)])].filter(y => y !== x).slice(0, 3);
-    const src = sourceHtml({ sources: x.sources });
+    const src = sourceHtml({ sources: x.sources }), studies = two.filter(p => p.holds).map(p => `<p>${esc(p.title)}: ${esc(p.holds.verdict.toLowerCase())}. ${esc(p.holds.study)} ${esc(p.holds.limit)} <a href="${esc(p.holds.doi)}">${esc(p.holds.doi.replace('https://', ''))}</a></p>`);
     files[`guides/${x.id}/index.html`] = head(`${x.t} When to use each, with live demos | kindofui`, x.say, `${SITE}/guides/${x.id}`, two.map(p => p.code.css).join('\n')) + `<style>\n${CSS}\n</style>\n</head>\n<body>\n` + top(true) + `<main>
 <p class="k-sec"><a href="/guides/">Guides</a>, ${esc(g.name.toLowerCase().replace(/^ai\b/, 'AI'))}</p>
 <h1>${esc(x.t)}</h1>
@@ -79,8 +79,8 @@ ${x.or.map(([when, id]) => `<li>${esc(when)}: <a href="/patterns/${id}">${esc(by
 </ul>
 <section class="k-src" aria-labelledby="k-src">
 <h2 class="k-h" id="k-src">Sources</h2>
-<p>${src ? `The advice on this page is our opinion. ${x.sources.length > 1 ? 'These sources are from the pages of the two patterns. Each one names the line that it backs' : 'This source is from the page of one of the patterns. It names the line that it backs'}:` : 'The advice on this page is our opinion. We found no public source that compares these two.'}</p>
-${src ? src.html.split('<br>').map(s => `<p>${s}</p>`).join('\n') : ''}
+<p>${src ? `The advice on this page is our opinion. ${x.sources.length > 1 ? 'These sources are from the pages of the two patterns. Each one names the line that it backs' : 'This source is from the page of one of the patterns. It names the line that it backs'}:` : 'The advice on this page is our opinion.' + (studies.length ? ' This is what studies of the two say:' : '')}</p>
+${src ? src.html.split('<br>').map(s => `<p>${s}</p>`).join('\n') : studies.join('\n')}
 </section>
 <h2 class="k-h">More comparisons</h2>
 <ul class="k-links">

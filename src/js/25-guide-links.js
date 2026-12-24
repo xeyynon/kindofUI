@@ -28,6 +28,15 @@ listdetail datatable List and detail, or table?
 kanban datatable Kanban board or table?
 pricing datatable Pricing cards or comparison table?
 parallax scrolly Parallax or scrollytelling?
+empty errors Empty state or error?
+tour tooltip Product tour or tooltip?
+notifications badge Notification center or badge?
+optimistic doublesubmit Show success at once or wait for the server?
+lazyload image Lazy loading or a normal image?
+chat formlayout Chat or form?
+aisteps agentplan Show the AI steps or show a plan?
+approve modal AI approval or confirm dialog?
+ratings aifeedback Stars or thumbs up and down?
 `;
   if (!/^http/.test(location.protocol)) return;
   const all = GUIDE_PAGES.trim().split(/\r?\n/).map(l => { const [a, b, ...t] = l.split(' '); return { a, b, t: t.join(' ') }; });
