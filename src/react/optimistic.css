@@ -1,0 +1,5 @@
+.kui-optimistic { background: drop; padding: drop; }
+.kui-optimistic li em button { min-height: 24px; padding: 0 4px; }
+@media (prefers-reduced-motion:reduce) {
+  .kui-optimistic li { animation: none; }
+}

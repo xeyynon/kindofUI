@@ -1,0 +1,8 @@
+@root { .wide: same; }
+.kui-loaders { background: drop; display: inline-grid; grid-template-columns: drop; gap: drop; padding: drop; align-content: drop; }
+.kui-loaders.wide { grid-column: drop; display: grid; gap: 8px; color: #6e6e6e; }
+.kui-loaders .txt { display: block; }
+.kui-loaders .lb.busy { background: #4a63c4; }
+@media (prefers-reduced-motion:reduce) {
+  .kui-loaders .sp1, .kui-loaders .dts i, .kui-loaders .lb.busy::before { animation-duration: 3s; }
+}
