@@ -18,10 +18,23 @@
 .s-foc .hint{position:relative;margin:-27px 0 10px;text-align:center;font-size:11px;color:#555;z-index:1}
 .s-foc kbd{font:10px var(--mono);border:1px solid #ccc;border-radius:3px;padding:0 4px;background:#fff}
 
-.s-aria code{font:10px/1.4 var(--mono);background:#1f2430;color:#e5e7eb;border-radius:6px;padding:6px 8px;overflow-wrap:anywhere;display:block}
-.s-aria .sr{display:grid;gap:2px;background:#fff;border:1px dashed #cfd5dd;border-radius:6px;padding:5px 7px}
-.s-aria .sr small{color:#6e6e6e;font-size:9px;text-transform:uppercase;letter-spacing:.06em}
-.s-aria .sr b{font-weight:600;font-size:10.5px}
+.s-aria{display:flex;flex-direction:column;background:#fff;color:#1f2430}
+.s-aria .how,.s-aria .end{display:flex;align-items:center;gap:10px;padding:7px 12px;font-size:12px;line-height:1.3}
+.s-aria .how{border-bottom:1px solid #e5e7eb}
+.s-aria .end{border-top:1px solid #e5e7eb}
+.s-aria .end p{flex:1;margin:0}
+.s-aria .go,.s-aria .probe{border:1px solid #8b93a1;background:#fff;color:#1f2430;border-radius:6px;padding:4px 10px;font-size:12px}
+.s-aria .vs2{flex:1 0 auto;min-height:0}
+.s-aria .vs2>div{gap:5px;padding:8px 12px 6px}
+.s-aria .shoe{display:flex;align-items:center;justify-content:space-between;gap:6px;font-size:12px;font-weight:600;line-height:1.3}
+.s-aria .ic{flex:none;display:grid;place-items:center;width:32px;height:32px;padding:0;border:1px solid #8b93a1;border-radius:8px;background:#fff;color:#1f2430;cursor:pointer}
+.s-aria .ic.on svg{fill:currentColor}
+.s-aria button:focus-visible{outline:3px solid #3557e0;outline-offset:2px}
+.s-aria code{font:10px/1.4 var(--mono);color:#4b5563;overflow-wrap:anywhere}
+.s-aria dl{margin:0;font-size:11px}
+.s-aria dl div{display:flex;justify-content:space-between;gap:8px;padding:2px 0;border-top:1px solid #e5e7eb;line-height:1.4}
+.s-aria dt{flex:none;color:#4b5563}
+.s-aria dd{margin:0;font-weight:600;text-align:right}
 
 .s-rm{background:#fff;color:#1f2430;display:grid;grid-template-rows:1fr auto auto auto;font-size:12px}
 .s-rm .hero2{position:relative;overflow:hidden;background:#eef1ff;display:grid;place-items:center}

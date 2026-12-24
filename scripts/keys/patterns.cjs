@@ -34,6 +34,7 @@ module.exports = {
   facets: [['checkbox', {}]],
   switch: [['switch', { part: { role: 'switch', name: 'Hall light' } }, { enter: 'The browser gives a checkbox switch only the Space key.' }]]   /* the other switches show a slow and a failed device on purpose */,
   settings: [['toggle', {}]],
+  aria: [['toggle', { part: btn('Save the shoe') }]],
   aifeedback: [['toggle', {}]],
   tagchip: [['toggle', {}]],
   ratings: [['choice', { group: { role: 'group' } }]],
