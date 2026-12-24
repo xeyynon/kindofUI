@@ -27,7 +27,7 @@ function stateMenu(st, card) {
     off.forEach(x => x.classList.add('state-off')); undo.push(() => off.forEach(x => x.classList.remove('state-off')));
     const say = text && `<p>${text.replace('{words}', () => safe(f.value.trim()))}</p>${act ? `<button type="button">${act}</button>` : ''}`, bones = wait && last && o.bone ? `<${table ? 'tr' : 'div'} class="state-bones" aria-hidden="true">${o.bone}</${table ? 'tr' : 'div'}>`.repeat(o.times - (text ? 1 : 0)) : '';
     if (say || bones) { const box = make(table ? 'tbody' : 'div', last ? 'state-box' : 'state-line', bones + (table && say ? `<tr><td colspan="9">${say}</td></tr>` : say)); if (last) last.after(box); else (o.at ? st.querySelector(o.at) : st).append(box); undo.push(() => box.remove());
-      if ((btn = box.querySelector('button'))) btn.addEventListener('click', () => { if (btn.ariaDisabled) return; btn.ariaDisabled = 'true'; btn.textContent = 'One moment';
+      if ((btn = box.querySelector('button'))) btn.addEventListener('click', () => { if (btn.ariaDisabled) return; clearTimeout(timer); btn.ariaDisabled = 'true'; btn.textContent = 'One moment';
         timer = setTimeout(() => { if (!o.after) { show('Normal', true); if (o.act) o.act(st); return; }
           const p = box.querySelector('p'), had = document.activeElement === btn; btn.remove(); btn = null; p.textContent = line.textContent = o.after; p.tabIndex = -1; if (had) p.focus({ preventScroll: true }); }, 900); }); }
     if (name === 'Loading') timer = setTimeout(() => { show('Normal', true); if (o.end) o.end(st); }, 4000);

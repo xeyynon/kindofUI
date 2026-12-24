@@ -1,11 +1,12 @@
 /* ---------- State menu (outside the demo, in the colours of the page) and the parts that a state puts in a demo ---------- */
 .state-menu{display:flex;flex-wrap:wrap;gap:6px 16px;align-items:center;padding:10px 20px;border-bottom:1px solid var(--k-line,var(--line,#d5dae2));background:var(--k-surface,var(--surface,#fff));color:var(--k-muted,var(--muted,#596273));font:400 14px/1.5 system-ui,sans-serif;font-family:var(--body,Figtree,system-ui,sans-serif)}
+.state-menu[hidden]{display:none}
 .state-menu label{display:flex;gap:8px;align-items:center;font-weight:500;color:var(--k-fg,var(--fg,#151821))}
 .state-menu select{min-height:36px;padding:0 8px;border:1px solid var(--k-field,var(--field-line,#6f7888));border-radius:8px;background:var(--k-surface,var(--surface,#fff));color:inherit;font:inherit}
 .state-menu p{flex:1 1 300px;min-width:0;min-height:42px;margin:0;font:inherit}
 .state-menu b{font-weight:600;color:var(--k-fg,var(--fg,#151821))}
 .state-menu select:focus-visible{outline:2px solid var(--k-accent,var(--accent,#3557e0));outline-offset:2px}
-.state-off,[data-state] :is(.bad,.fail){display:none!important}
+.state-off,.stage[data-state] :is(.bad,.fail){display:none!important}
 .state-box,.state-line{font:500 12.5px/1.45 system-ui,sans-serif;color:#1f2430;text-align:left}
 .state-box p,.state-line p{margin:0;outline-offset:2px}
 .state-box:not(tbody){display:grid;gap:8px;align-content:start;justify-items:start;width:100%;padding:10px}
