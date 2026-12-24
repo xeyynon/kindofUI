@@ -14,7 +14,7 @@ function breakIt(stage, id, code, root) {
   const LONG = `skeleton|.row b,.post>span:not([class])
 inlinestatus|.fld span
 infinite|.it
-disclosure|#pd-name
+disclosure|input:not([type])
 swipe|.sc,.sc small
 chat|.m
 modal|#mo-t
@@ -47,7 +47,7 @@ image|figcaption,.al span
 treeview|.r
 scrim|.pg p
 bubblemenu|.doc
-caret|#ct-in
+caret|input
 material|.item b,.item div>span
 skeuo|.paper
 brutal|td>a
