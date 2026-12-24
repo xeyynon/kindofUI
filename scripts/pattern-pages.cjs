@@ -82,6 +82,14 @@ body{margin:0;background:var(--k-bg);color:var(--k-fg);font:400 16px/1.6 Figtree
 .k-pick input:focus-visible+span{outline:2px solid var(--k-accent);outline-offset:2px}
 [data-k-fw]>p{margin:0 0 20px}
 [data-k-fw]>p code{font:14px/1.5 "JetBrains Mono",ui-monospace,monospace;overflow-wrap:anywhere}
+.k-shot{margin:6px 0 4px}
+.k-shot>a{display:block;width:fit-content;max-width:100%}
+.k-shot>a[hidden]{display:none}
+.k-shot img{display:block;max-width:100%;height:auto;border:1px solid var(--k-line);border-radius:8px;box-sizing:border-box}
+.k-shot figcaption{margin-top:10px}
+.k-shot figcaption p{margin:0 0 4px}
+.k-shot .k-small{font-size:14px}
+.k-shot b{font-weight:600;color:var(--k-fg)}
 .k-links{list-style:none;margin:0;padding:0}
 .k-links li{border-bottom:1px solid var(--k-line);padding:4px 0 10px}
 .k-links span{display:block;font-size:14px;color:var(--k-muted)}
@@ -174,6 +182,17 @@ const listHtml = a => a.length ? { html: `<ul>${a.map(x => `<li>${x}</li>`).join
 /* the link to a real product opens a new tab, and says so to screen readers */
 const realLink = r => `<a href="${esc(r.url)}" target="_blank" rel="noopener noreferrer">${esc(r.product)}<span class="k-sr"> (opens in a new tab)</span></a>. ${esc(r.look)} Checked on ${esc(r.checked)}.`;
 
+/* Our own picture of a real product: src/pictures/list.json holds the text, the date and the licence, pictures/ holds the files. Only this page loads the picture */
+const SHOTS = require('./check-pictures.cjs')(ROOT, P.map(p => p.id));
+if (SHOTS.faults.length) throw new Error('Faults in the pictures:\n' + SHOTS.faults.join('\n'));
+const tab = (url, text) => `<a href="${esc(url)}" target="_blank" rel="noopener noreferrer">${esc(text)}<span class="k-sr"> (opens in a new tab)</span></a>`;
+function shotHtml(x) {
+  if (!x) return null; const r = SHOTS.products[x.product], wide = x.show, high = Math.round(x.height * wide / x.width);
+  return { html: `<figure class="k-shot"><a href="/pictures/${x.file}"><img src="/pictures/${x.file}" width="${wide}" height="${high}" loading="lazy" decoding="async" alt="${esc(`${r.name}: ${x.alt}`)}"><span class="k-sr"> Open the picture at full size</span></a><p data-k-lost hidden>The picture of ${esc(r.name)} did not load. You may be offline.</p>
+<figcaption><p><b>${esc(r.name)}${r.version ? ' ' + esc(r.version) : ''}.</b> ${esc(x.look)}</p><p class="k-small">We took this picture on ${day(x.date)} and cropped it. ${tab(x.address, `Open ${r.name}`)}. Licence of the code: ${tab(r.licenceUrl, r.licence)}.${r.credit ? ` <a href="${esc(r.credit.url)}">${esc(r.credit.text.replace(/\.$/, ''))}</a>.` : ''} ${esc(r.name)} has no connection with kindofui.</p></figcaption></figure>` };
+}
+const LOST = `document.querySelectorAll('.k-shot img').forEach(i => { const lost = () => { i.parentNode.hidden = true; i.parentNode.nextElementSibling.hidden = false; }; if (i.complete && !i.naturalWidth) lost(); else i.addEventListener('error', lost); });`;
+
 /* "Keys, tested": only the lines that passed in scripts/keys/run.cjs */
 const keyRow = l => `<div><dt>${l.keys.map(c => c.split('+').map(w => `<kbd>${esc(w)}</kbd>`).join('+')).join(` ${l.join} `)}${l.when ? ' ' + esc(l.when) : ''}</dt><dd>${esc(l.result)}</dd></div>`;
 const keysHtml = k => { if (!k) return ''; const parts = [...new Set(k.lines.map(l => l.part))];
@@ -193,7 +212,7 @@ function page(p) {
   const pair = PAIRS[p.id], states = statesOf(p);
   const url = `${SITE}/patterns/${p.id}`, sec = secs.find(s => s.id === p.section), i = sec.items.indexOf(p);
   const near = Array.from({ length: Math.min(5, sec.items.length - 1) }, (_, k) => sec.items[(i + 1 + k) % sec.items.length]);
-  const facts = [['Also called', p.alsoCalled], ['Good for', p.goodFor], ['Watch out', p.watchOut], ['Limits and misuse', p.limits], ['Does it hold?', p.holds && `${p.holds.verdict}. ${p.holds.study}${p.limits ? '' : ' Limit: ' + p.holds.limit}`, p.holds && p.holds.doi], ['Use something else when', listHtml(p.useInstead.map(x => `${esc(x.when)}: <a href="/patterns/${x.pattern}">${esc(x.title)}</a>`))], ['Make it work for everyone', listHtml(p.forEveryone.map(esc))], ['Seen in', p.seenIn], ['Based on', p.basedOn], ['Use it in a real product', p.realProduct], ['Source', sourceHtml(p)], ['Browser support', p.browserSupport]].filter(f => f[1]);
+  const facts = [['Also called', p.alsoCalled], ['Good for', p.goodFor], ['Watch out', p.watchOut], ['Limits and misuse', p.limits], ['Does it hold?', p.holds && `${p.holds.verdict}. ${p.holds.study}${p.limits ? '' : ' Limit: ' + p.holds.limit}`, p.holds && p.holds.doi], ['Use something else when', listHtml(p.useInstead.map(x => `${esc(x.when)}: <a href="/patterns/${x.pattern}">${esc(x.title)}</a>`))], ['Make it work for everyone', listHtml(p.forEveryone.map(esc))], ['Seen in', p.seenIn], ['Based on', p.basedOn], ['Use it in a real product', p.realProduct], ['A picture from a real product', shotHtml(SHOTS.pictures[p.id])], ['Source', sourceHtml(p)], ['Browser support', p.browserSupport]].filter(f => f[1]);
   return head(`${p.title}: live demo, when to use it and code | kindofui`, summary(p.description), url, p.code.css) +
     `<style>\n${p.code.css}\n</style>\n${pair ? `<style>\n${src('runner.css')}\n${pair.css}\n</style>\n` : ''}${states ? `<style>\n${states.css}\n</style>\n` : ''}</head>\n<body>\n` + top() +
     `<main>
@@ -220,7 +239,7 @@ ${near.map(n => `<li><a href="/patterns/${n.id}">${esc(n.title)}</a><span>${esc(
 </div>
 ${p.code.js ? `<script>\n${p.code.js}\n</script>\n` : ''}${states ? `<script>\n${states.js}\n</script>\n` : ''}${pair ? `<script>\n(() => {\n${pair.js}\n${src('runner.js')}\n})();\n</script>\n` : ''}<script>
 ${COPY}
-${PICK}
+${PICK}${SHOTS.pictures[p.id] ? '\n' + LOST : ''}
 </script>
 </body>
 </html>
