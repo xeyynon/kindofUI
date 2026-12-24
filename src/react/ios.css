@@ -1,0 +1,5 @@
+@root { h4: as .ti; }
+.kui-ios a.row { color: inherit; text-decoration: none; }
+.kui-ios a.row:focus-visible, .kui-ios .isw:focus-visible { outline: 2px solid #007aff; outline-offset: -2px; }
+.kui-ios .isw:focus-visible { outline-offset: 2px; }
+@media (prefers-reduced-motion: reduce) { .kui-ios .isw, .kui-ios .isw::after { transition: none; } }

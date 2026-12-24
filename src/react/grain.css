@@ -1,0 +1,4 @@
+@root { h4: as .ti; }
+.kui-grain { background: drop; color: drop; display: block; padding: drop; text-align: drop; }
+.kui-grain::after { inset: 0; opacity: var(--grain); }
+.kui-grain::before { content: none; }
