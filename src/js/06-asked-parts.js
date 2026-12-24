@@ -26,9 +26,9 @@ const holdKeys = (box, live, close) => { box.addEventListener('mousedown', e => 
   op.addEventListener('click', () => open(true, true)); [bk, $('.cl', s)].forEach(b => b.addEventListener('click', () => open(false, true))); gr.addEventListener('click', () => { if (!held) { grew = Date.now(); full(!sh.classList.contains('full')); } });
   list.forEach(b => b.addEventListener('click', () => { if (Date.now() - grew < 400) return; list.forEach(x => x.setAttribute('aria-pressed', x === b)); $('.at', s).textContent = $('b', b).textContent; open(false, true); }));
   hd.addEventListener('pointerdown', e => { held = false; if (!e.target.closest('.cl') && !e.button) from = { y: e.clientY, h: sh.offsetHeight }; });
-  hd.addEventListener('pointermove', e => { if (!from) return; const d = e.clientY - from.y; if (!held && Math.abs(d) < 5) return; if (!held) { held = true; hd.setPointerCapture(e.pointerId); sh.classList.add('pull'); } sh.style.height = d < 0 ? Math.min(from.h - d, sh.parentNode.clientHeight * .94) + 'px' : ''; sh.style.transform = d > 0 ? `translateY(${d}px)` : ''; });
+  document.addEventListener('pointermove', e => { if (!from) return; const d = e.clientY - from.y; if (!held && Math.abs(d) < 5) return; if (!held) { held = true; hd.setPointerCapture(e.pointerId); sh.classList.add('pull'); } sh.style.height = d < 0 ? Math.min(from.h - d, sh.parentNode.clientHeight * .94) + 'px' : ''; sh.style.transform = d > 0 ? `translateY(${d}px)` : ''; });
   const end = e => { if (!from) return; const d = e.clientY - from.y; from = null; sh.classList.remove('pull'); sh.style.height = sh.style.transform = ''; setTimeout(() => { held = false; }); if (!held || e.type === 'pointercancel') return; if (d > 50) sh.classList.contains('full') && d < 130 ? full(false) : open(false, true); else if (d < -30) full(true); };
-  hd.addEventListener('pointerup', end); hd.addEventListener('pointercancel', end); holdKeys(sh, () => live, () => open(false, true)); open(true);
+  document.addEventListener('pointerup', end); document.addEventListener('pointercancel', end); holdKeys(sh, () => live, () => open(false, true)); open(true);
 })();
 
 // action sheet: the safe choice gets the focus first; each choice says what it did
