@@ -14,7 +14,9 @@ const fs = require('fs'), path = require('path'), crypto = require('crypto');
 const ROOT = path.join(__dirname, '..'), DIR = path.join(ROOT, 'src/react'), SITE = 'https://kindofui.vercel.app', LIST = path.join(DIR, 'checked.json');
 const read = f => fs.readFileSync(path.join(DIR, f), 'utf8').replace(/\r\n/g, '\n').trimEnd() + '\n';
 const ids = () => fs.readdirSync(DIR).filter(f => /^[a-z0-9]+\.tsx$/.test(f)).map(f => f.slice(0, -4)).sort();
-const hash = p => crypto.createHash('sha256').update(p.code.html + '\n' + p.code.js).digest('hex').slice(0, 10);
+/* the lines that start each copy are the same for every card, so only the card's own part of the script counts */
+const body = js => (js || '').replace(/^document\.querySelectorAll[\s\S]*?\n  const \$ = .*\n\n/, '');
+const hash = p => crypto.createHash('sha256').update(p.code.html + '\n' + body(p.code.js)).digest('hex').slice(0, 10);
 const checked = () => fs.existsSync(LIST) ? JSON.parse(fs.readFileSync(LIST, 'utf8')) : {};
 
 /* ---------- the CSS ---------- */
@@ -50,7 +52,8 @@ function styles(p, tsx, use) {
     return d.length ? { head, body: d.join('; ') + ';' } : null;
   }).filter(Boolean);
   /* one rule for the component itself, then the card's rules with the changes of the component */
-  let list = map(rules(p.code.css)); const split = b => decls(b).map(d => [d.slice(0, d.indexOf(':')).trim(), d]);
+  /* the rule that undoes the tag styles of a page is only for copied code: in an app it would also undo the classes that you add */
+  let list = map(rules(p.code.css).filter(r => !/ :where\([\w, ]+\)$/.test(r.head || ''))); const split = b => decls(b).map(d => [d.slice(0, d.indexOf(':')).trim(), d]);
   const merge = (a, b) => { const m = new Map(split(a)); split(b).forEach(([k, d]) => { m.delete(k); if (!/:\s*drop$/.test(d)) m.set(k, d); }); return m.size ? [...m.values()].join('; ') + ';' : ''; };
   const home = list.filter(r => r.head === root), first = { head: root, body: home.reduce((t, r) => merge(t, r.body), '') }, at = list.indexOf(home[0]); list = list.filter(r => r.head !== root); list.splice(at < 0 ? 0 : at, 0, first);
   for (const x of extra) { const same = x.body !== undefined && x.head[0] !== '@' && list.find(r => r.head === x.head); if (same) same.body = merge(same.body, x.body); else list.push(x.body === undefined || x.head[0] === '@' ? x : { head: x.head, body: decls(x.body).join('; ') + ';' }); }

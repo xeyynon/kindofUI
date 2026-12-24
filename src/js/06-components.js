@@ -50,7 +50,7 @@
     f = q ? C.filter(c => c[0].toLowerCase().includes(q)).sort((a, b) => a[0].toLowerCase().indexOf(q) - b[0].toLowerCase().indexOf(q)) : []; k = 0;
     ul.hidden = !q;
     ul.innerHTML = f.length ? f.map((c, j) => { const s = c[0].toLowerCase().indexOf(q);
-      return `<li role="option" id="ac-o${j}"><b>${esc(c[0].slice(0, s))}<mark>${esc(c[0].slice(s, s + q.length))}</mark>${esc(c[0].slice(s + q.length))}</b><span>${c[1]}</span></li>`; }).join('') : (q ? '<li role="option" aria-disabled="true">No city found. Check the spelling.</li>' : ''); mark(); };
+      return `<li role="option" id="${ul.id}-${j}"><b>${esc(c[0].slice(0, s))}<mark>${esc(c[0].slice(s, s + q.length))}</mark>${esc(c[0].slice(s + q.length))}</b><span>${c[1]}</span></li>`; }).join('') : (q ? '<li role="option" aria-disabled="true">No city found. Check the spelling.</li>' : ''); mark(); };
   // focus stays in the field; aria-activedescendant tells a screen reader which option is marked
   const mark = () => { const o = !ul.hidden, l = o && f.length && ul.children[k]; i.setAttribute('aria-expanded', o);
     if (f.length) [...ul.children].forEach((x, j) => { x.classList.toggle('on', j === k); x.setAttribute('aria-selected', j === k); });
@@ -73,8 +73,7 @@
 })();
 
 // drag & drop reorder
-if (Srt && $('#dnd')) new Srt($('#dnd'), { handle: '.h', animation: 150 });
-if ($('#dnd')) { const dl = $('#dnd'), name = li => li.querySelector('.ti').firstChild.textContent.trim();
+(() => { const dl = $('#dnd'); if (!dl) return; const name = li => li.querySelector('.ti').firstChild.textContent.trim();
   dl.querySelectorAll('.h').forEach(h => h.setAttribute('aria-label', 'Move ' + name(h.closest('li')) + ', use the arrow keys'));
   dl.addEventListener('keydown', e => { const h = e.target.closest('.h'); if (!h || (e.key !== 'ArrowUp' && e.key !== 'ArrowDown')) return; e.preventDefault();
     const li = h.closest('li'), to = e.key === 'ArrowUp' ? li.previousElementSibling : li.nextElementSibling; if (!to) return; e.key === 'ArrowUp' ? to.before(li) : to.after(li); h.focus(); say(li); });
@@ -84,7 +83,8 @@ if ($('#dnd')) { const dl = $('#dnd'), name = li => li.querySelector('.ti').firs
   dl.addEventListener('click', e => { const li = e.target.closest('li'), h = e.target.closest('.h'); if (!li) return; if (!up) { if (h) pick(li); return; } if (li === up) return pick(null);
     const m = up, L = [...dl.children]; pick(null); L.indexOf(m) < L.indexOf(li) ? li.after(m) : li.before(m); m.querySelector('.h').focus(); say(m); });
   dl.addEventListener('keydown', e => { if (e.key === 'Escape' && up) { e.preventDefault(); e.stopPropagation(); pick(null); } });
-  dl.addEventListener('dragstart', () => pick(null)); }
+  dragItems($('.s-dnd'), { item: 'li', list: 'ol', handle: '.h', began: () => pick(null), ended: say });
+})();
 
 // optimistic UI
 (() => { const f = $('#opt-f'), i = $('#opt-in'), l = $('#opt-l'), fail = $('#opt-fail'); if (!f) return;

@@ -483,7 +483,7 @@ The files are generated from the page, so they say exactly what the site says. A
   <img alt="Three phone screens: the home page, a bento card and the before-and-after HCI card" src="docs/phones.jpg" width="100%">
 </picture>
 
-- **One file.** The library is served as a single HTML file with inline CSS and JavaScript, plus one small generated page per pattern. No framework and no bundler: the source lives in `src/` in small parts (one file per card), and `node scripts/build.cjs` joins them into that one file with plain Node. Outside the page there are only web fonts, SortableJS for the drag demos, and Vercel Web Analytics for page view counts (one script tag, no package).
+- **One file.** The library is served as a single HTML file with inline CSS and JavaScript, plus one small generated page per pattern. No framework and no bundler: the source lives in `src/` in small parts (one file per card), and `node scripts/build.cjs` joins them into that one file with plain Node. Outside the page there are only web fonts and Vercel Web Analytics for page view counts (one script tag, no package).
 - **Smooth because it is quiet.** Cards that are off screen cost nothing: they are not laid out, painted or animated until you scroll near them. Measured in Chromium when the library had 134 cards (not re-measured at 145): **0.1% CPU while idle**, **steady 60 fps scrolling** across all of them, and on a phone with its CPU throttled to 4× slower it loads in about a second at 0.3% idle CPU. (An earlier build idled at 58% on desktop and 99% on that throttled phone, which is why this matters.)
 - **Calm motion.** The hero word moves once, softly, then stops. It gives way the moment you scroll, type or click, and it never moves at all if your system asks for reduced motion. Reduced motion stops every animation on the page.
 - **Works on a 320px phone.** Demos size to their card, not the screen. On a phone, Compare shows one side at a time with a switch, and Tools open from a short list. Dark and light themes, remembered between visits.
@@ -537,13 +537,12 @@ The rules that keep it working:
 
 [MIT No Attribution (MIT-0)](LICENSE). You can copy, change and sell the code. You do not have to give credit.
 
-The page loads its fonts from Google Fonts and SortableJS from a CDN. They are not in this repository and have their own licences. Product names on the page belong to their owners.
+The page loads its fonts from Google Fonts. They are not in this repository and have their own licences. Product names on the page belong to their owners.
 
 ## Known issues
 
 - Not yet verified in Apple's Safari: `backdrop-filter` on the glass demos. It is declared with the `-webkit-` prefix, and browsers without support get a firmer surface through an `@supports` fallback. The only WebKit available for testing, Playwright on Windows, has no `backdrop-filter`, so the real blur could not be checked there. Everything else renders the same in that WebKit as in Chrome.
 - Pull to refresh and swipe cards are tested with real touch input in a mobile-configured Chromium, not on a physical device. A downward drag that starts on the pull-to-refresh card is used for the pull, so it does not scroll the page.
-- The three drag-and-drop demos load SortableJS from a CDN, so they need a network connection.
 
 <br>
 

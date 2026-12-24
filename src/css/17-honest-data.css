@@ -2,6 +2,7 @@
 .s-hon{height:auto;min-height:290px;background:#fff;color:#1f2430;padding:11px 16px 10px;font:13px/1.4 var(--body);display:flex;flex-direction:column;gap:7px}
 .s-hon:has([value="misleading"]:checked) .hon{display:none}
 .s-hon:has([value="honest"]:checked) .mis{display:none}
+.s-hon form{display:contents}
 .s-hon .sw{display:flex;flex-wrap:wrap;align-self:flex-start;border:1px solid #868e9c;border-radius:8px;overflow:hidden}
 .s-hon .sw label{position:relative;display:flex}
 .s-hon .sw input{position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0;cursor:pointer}

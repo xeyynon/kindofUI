@@ -40,11 +40,8 @@ const TOOLS = {
     return { rangeCount: 1, anchorNode: r.startContainer, focusNode: r.endContainer, getRangeAt: () => range, removeAllRanges: () => all.removeAllRanges() };
   };`, made: () => 'selection' }
 };
-/* The drag and drop scripts load a library that listens on the whole page, so each list has to be taken down */
-const WINDOW = { use: `  const lists = new Set(); signal.addEventListener('abort', () => lists.forEach(l => l.destroy()));
-  const sortable = () => window.Sortable && function (el, options) { if (signal.aborted) return; const l = new window.Sortable(el, options); lists.add(l); return l; };`, made: () => '{ get Sortable() { return sortable(); } }' };
 /* Names that reach past the copy and that no pattern uses today. The build stops, so that a new pattern cannot leak in silence. */
-const UNKNOWN = /(?<![\w$.-])(?:window\.(?!Sortable\b)\w+|location\.\w+|history\.\w+|localStorage|sessionStorage|addEventListener\(|requestIdleCallback|scrollTo\(|scrollBy\(|customElements)/;
+const UNKNOWN = /(?<![\w$.-])(?:window\.\w+|location\.\w+|history\.\w+|localStorage|sessionStorage|addEventListener\(|requestIdleCallback|scrollTo\(|scrollBy\(|customElements)/;
 
 const tick = s => s.replace(/\r\n/g, '\n').replace(/\s+$/, '').replace(/\\/g, '\\\\').replace(/`/g, '\\`').replace(/\$\{/g, '\\${');
 const bare = js => js.replace(/\/\*[\s\S]*?\*\/|(^|\s)\/\/.*$/gm, '$1');
@@ -57,8 +54,7 @@ function element(p) {
   const members = new Set([...code.matchAll(/\bdocument\.(\w+)/g)].map(m => m[1])); if (/\br = document\)/.test(code)) members.add('querySelector').add('querySelectorAll');
   for (const m of members) if (!DOC[m]) throw new Error(`${p.id}: the script uses document.${m}. Add it to scripts/parts.cjs.`);
   const tools = Object.keys(TOOLS).filter(t => new RegExp(`(?<![\\w$.'])${t}\\(`).test(code));
-  if (/\bwindow\.Sortable\b/.test(code)) tools.push('window');
-  const doc = Object.keys(DOC).filter(m => members.has(m)), uses = [...new Set(tools.map(t => (TOOLS[t] || WINDOW).use))], links = /href="#/.test(p.code.html);
+  const doc = Object.keys(DOC).filter(m => members.has(m)), uses = [...new Set(tools.map(t => TOOLS[t].use))], links = /href="#/.test(p.code.html);
   const cls = 'Kui' + p.id.replace(/(^|-)(\w)/g, (m, a, c) => c.toUpperCase());
   return `// ${p.title}, from kindofui: ${SITE}/patterns/${p.id}
 // SPDX-License-Identifier: MIT-0
@@ -84,7 +80,7 @@ function own(root, signal) {
 ${uses.length ? uses.join('\n') + '\n' : ''}  return [
     {
       ${doc.map(m => DOC[m]).join(',\n      ')}
-    }${tools.map(t => ',\n    ' + (TOOLS[t] || WINDOW).made(t)).join('')}
+    }${tools.map(t => ',\n    ' + TOOLS[t].made(t)).join('')}
   ];
 }
 ` : ''}

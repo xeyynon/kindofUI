@@ -33,6 +33,9 @@
 .s-split .r{background:#fff;padding:18px;display:grid;gap:8px;align-content:center;color:#111;font-size:12px}
 .s-split label{display:block;margin-bottom:3px;font-weight:600}
 .s-split input{width:100%;border:1px solid #cfd5dd;border-radius:6px;padding:7px 8px;font:inherit}
+.s-split .wr{margin:0}
+.s-split .wr span{display:block;margin-bottom:3px}
+.s-split .wr input{font-weight:400}
 .s-split button{background:#0f766e;color:#fff;border:0;border-radius:6px;padding:8px;font-weight:700}
 
 .s-hero{padding:10px;display:grid;gap:8px;grid-template-rows:auto 1fr auto}
