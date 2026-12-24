@@ -10,6 +10,12 @@ numstep textinput Number stepper or text input?
 numstep rangeslider Number stepper or slider?
 tagchip badge Tag, chip or badge?
 toolbar bubblemenu Toolbar or selection toolbar?
+checkbox tagchip Checkboxes or filter chips?
+checkbox taginput Checkboxes or a tag input?
+switch button Switch or button?
+rangeslider radio Slider or radio buttons?
+numstep select Number stepper or dropdown?
+tooltip disclosure Tooltip or a "show more" part?
 searchfirst facets Search or filters?
 cmdk searchfirst Command palette or search box?
 crumbs stepper Breadcrumbs or stepper?
@@ -20,6 +26,10 @@ tabs stickynav Tabs or a navigation bar?
 treeview accordion Tree view or accordion?
 disclosure accordion Show more or accordion?
 fab button Floating action button or normal button?
+tabs facets Tabs or filters?
+mega searchfirst Mega menu or search?
+crumbs backbutton Breadcrumbs or a Back button?
+toc accordion Table of contents or accordion?
 carousel cards Carousel or grid of cards?
 carousel shelf Carousel or horizontal scroll row?
 masonry cards Masonry or card grid?
@@ -33,21 +43,35 @@ tour tooltip Product tour or tooltip?
 notifications badge Notification center or badge?
 optimistic doublesubmit Show success at once or wait for the server?
 lazyload image Lazy loading or a normal image?
+inlinestatus notifications Toast or notification center?
+lazyload skeleton Blurred preview or skeleton?
+disclosure stepper Show more settings or a step-by-step wizard?
 chat formlayout Chat or form?
 aisteps agentplan Show the AI steps or show a plan?
 approve modal AI approval or confirm dialog?
 ratings aifeedback Stars or thumbs up and down?
+streaming loaders Stream the answer or show a spinner?
+voice promptbox Voice input or typing?
+regenerate editbranch New answer or a changed question?
+chat sidedoc Chat or a document beside the chat?
+aimemory chathistory AI memory or chat history?
+approve agentundo Should the AI ask first or offer undo?
 glass liquidglass Glassmorphism or Liquid Glass?
 neu clay Neumorphism or claymorphism?
 flat material Flat design or Material Design?
 flat minimal Flat design or minimalism?
 neobrutal brutal Neo-brutalism or brutalism?
 neon vaporwave Synthwave or vaporwave?
+ios material iOS style or Material Design?
+skeuo flat Skeuomorphism or flat design?
+glass neu Glassmorphism or neumorphism?
 designsystem tokens Design system or design tokens?
 atomic designsystem Atomic design or a design system?
 persona journey Persona or journey map?
 cardsort ia Card sorting or sitemap?
 hick choiceoverload Hick's law or choice overload?
+datatable zerobase Table or bar chart?
+missingvalue emptyreason No data or not applicable?
 `;
   if (!/^http/.test(location.protocol)) return;
   const all = GUIDE_PAGES.trim().split(/\r?\n/).map(l => { const [a, b, ...t] = l.split(' '); return { a, b, t: t.join(' ') }; });

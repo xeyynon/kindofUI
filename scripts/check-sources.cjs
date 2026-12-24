@@ -4,6 +4,7 @@
 //   node scripts/check-sources.cjs --only tabs,fab check only these cards
 //   node scripts/check-sources.cjs --write         also write today's date on each quote that was found
 //   node scripts/check-sources.cjs --cache <dir>   keep each page in <dir> and use a kept page again (for repeated runs while you edit)
+//   node scripts/check-sources.cjs --guides       check the quotes of the comparison pages (src/guides/*.js), not those of the cards
 // found: the page holds the words. changed: the page opened, but the words are not there. blocked: the page did not open, or robots.txt says no.
 // Control run: the same pages, with one word changed in each quote. It must find 0. If it finds one, the search is too loose.
 // Polite: robots.txt first, one request at a time for each host, a pause between two requests to one host (60 s for nngroup.com), a plain user agent.
@@ -94,7 +95,7 @@ const spoil = q => { const w = q.split(' '); w[w.length >> 1] = 'zqxv'; return w
 module.exports = { words, place, load, save, norm, plain, FILE };
 if (require.main === module) (async () => {
   const arg = n => { const i = process.argv.indexOf(n); return i < 0 ? '' : process.argv[i + 1]; }, only = arg('--only').split(',').filter(Boolean), cache = arg('--cache'), today = new Date().toISOString().slice(0, 10);
-  const data = load(), rows = Object.entries(data.cards).filter(([id]) => !only.length || only.includes(id)).flatMap(([id, r]) => r.filter(s => s.kind !== 'opinion').map(s => ({ id, s })));
+  const guides = process.argv.includes('--guides'), DIR = path.join(__dirname, '..', 'src', 'guides'), data = load(), rows = guides ? fs.readdirSync(DIR).filter(f => f.endsWith('.js')).flatMap(f => require(path.join(DIR, f)).items).filter(x => x.facts && (!only.length || only.includes(x.a) || only.includes(x.b))).flatMap(x => x.facts.map(q => ({ id: x.a + '+' + x.b, s: { url: q[4], quote: q[5] } }))) : Object.entries(data.cards).filter(([id]) => !only.length || only.includes(id)).flatMap(([id, r]) => r.filter(s => s.kind !== 'opinion').map(s => ({ id, s })));
   const auto = rows.filter(r => !r.s.byHand), pages = {}, n = { found: 0, changed: 0, blocked: 0 }; let control = 0, tried = 0;
   auto.forEach(({ s }) => { pages[s.url] ??= words(s.url, cache); });
   console.log(`${auto.length} quotes on ${Object.keys(pages).length} pages. nngroup.com pages take one minute each.`);
@@ -102,7 +103,7 @@ if (require.main === module) (async () => {
     if (!p.why) { tried++; if (norm(p.text).includes(norm(spoil(s.quote)))) { control++; console.log('CONTROL FOUND', id, s.quote); } }
     if (r === 'found') s.found = today; console.log(r.padEnd(8), id.padEnd(16), s.url + (p.why ? '  (' + p.why + ')' : '')); }));
   rows.filter(r => r.s.byHand).forEach(({ id, s }) => console.log('by hand ', id.padEnd(16), s.url + '  (' + s.byHand + ')'));
-  if (process.argv.includes('--write')) save(data);
+  if (process.argv.includes('--write') && !guides) save(data);
   const op = Object.values(data.cards).filter(r => r.every(s => s.kind === 'opinion')).length;
   console.log(`\n${n.found} found, ${n.changed} changed, ${n.blocked} blocked, ${rows.length - auto.length} checked by hand. Cards marked as our opinion: ${op}.\nControl run, one word changed in each quote: ${control} of ${tried} found (must be 0).`);
   process.exit(n.changed || control ? 1 : 0);

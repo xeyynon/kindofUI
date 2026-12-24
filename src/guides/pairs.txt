@@ -15,6 +15,12 @@ numstep + textinput           both   A plus and a minus button help with 2 guest
 numstep + rangeslider         both   Both change a number with no keyboard. The difference is exact or rough.
 tagchip + badge               both   All three are small words in a box, and only the chip can be pressed.
 toolbar + bubblemenu          both   Editors have both, and teams ask which tool goes where.
+checkbox + tagchip            name   Shops use both for the same filters.
+checkbox + taginput           one    Both give more than one answer to one question.
+switch + button               both   A button with "On" on it does not say if the light is on now.
+rangeslider + radio           name   Surveys use both for the same question, and the answers come out different.
+numstep + select              name   Shops ask this for the quantity in the cart.
+tooltip + disclosure          name   Both hide a line of help. Only one of them works on a phone.
 
 MENUS AND SEARCH
 searchfirst + facets          both   Large lists need one of them first.
@@ -27,6 +33,10 @@ tabs + stickynav              one    Many sites draw page links as tabs.
 treeview + accordion          one    Both open and close. The difference is levels inside levels.
 disclosure + accordion        both   Both hide text behind a heading.
 fab + button                  one    A round floating button is often used where a plain one is clearer.
+tabs + facets                 name   Both show a part of one list.
+mega + searchfirst            one    Large sites need one of them first.
+crumbs + backbutton           name   Both lead back. One follows the site, the other follows the person.
+toc + accordion               one    Both make a long page shorter to look through.
 
 LAYOUTS
 carousel + cards              one    The most common question about a home page: one slide or all items.
@@ -44,12 +54,21 @@ tour + tooltip                one    Both are small boxes that point at a contro
 notifications + badge         both   Both report something new. One gives a number, the other the story.
 optimistic + doublesubmit     both   Show success at once, or wait for the server. The autosave guide names both cards for another question.
 lazyload + image              both   Teams set lazy loading on every picture, also on the first one.
+inlinestatus + notifications  one    Both tell people that something happened. One goes away.
+lazyload + skeleton           name   Both fill the place of something that still loads.
+disclosure + stepper          one    Both show a long form in parts.
 
 AI
 chat + formlayout             one    Many forms became chats, and got slower.
 aisteps + agentplan           both   Both are a list of steps. One is a record, the other a plan.
 approve + modal               one    Both stop and ask. They differ in who started the action.
 ratings + aifeedback          both   Both ask "Was it good?" One is for other customers, the other for your team.
+streaming + loaders           name   Each AI product chooses one of them for the wait.
+voice + promptbox             both   Both give a question to an AI.
+regenerate + editbranch       one    Both ask again. One keeps the question.
+chat + sidedoc                name   Both show what the AI wrote. One can be changed in place.
+aimemory + chathistory        one    People delete a chat and think that the memory of it is gone.
+approve + agentundo           one    Both keep people in control of an AI, before or after the action.
 
 VISUAL STYLES
 glass + liquidglass           one    The names and the looks are close.
@@ -58,6 +77,9 @@ flat + material               one    Material is often called flat, but it has l
 flat + minimal                name   People use the two words for the same thing. They are not the same thing.
 neobrutal + brutal            both   The names are almost the same, the looks are not.
 neon + vaporwave              both   Both have a striped sun and a grid.
+ios + material                both   An app for two kinds of phones must choose.
+skeuo + flat                  one    Both answer how real a control should look.
+glass + neu                   name   Both are soft looks with depth, and both have a contrast problem.
 
 METHODS AND LAWS
 designsystem + tokens         both   Tokens are a part of a design system, and teams ask what to make first.
@@ -65,6 +87,10 @@ atomic + designsystem         both   One is a way to name parts, the other is th
 persona + journey             both   One is about the person, the other about the path.
 cardsort + ia                 both   One is the question to users, the other is the plan that comes out.
 hick + choiceoverload         both   Both are about "too many options", and they say different things.
+
+NUMBERS AND TABLES
+datatable + zerobase          one    The same numbers fit in both.
+missingvalue + emptyreason    both   Both leave a cell with no number, for different reasons.
 
 LEFT OUT
 empty + tour                  The demo of the empty state also shows a tour tip, so the two demos do not show the difference.
@@ -78,8 +104,16 @@ datepicker + wheelpick        The guide "Date fields or a calendar picker?" answ
 autocomplete + debounce       The second demo teaches when to send a request. It does not show another choice for the visitor.
 dock + navrail                Few products can choose a dock.
 toc + backtotop               They do different jobs, and long pages can have both.
-facets + tagchip              Both are filters, and the difference is only the number of them.
+facets + tagchip              Both are filters, and the difference is only the number of them. "Checkboxes or filter chips?" answers the rest.
 a11y + pour                   Both describe the same standard.
 reducedmotion + easing        A product needs both.
 password + auth               A new password and a sign-in are two moments, not a choice.
+swipe + dropdown              The swipe demo is a stack of cards with buttons, so it does not show actions on a row of a list.
+optimistic + loaders          The page "Show success at once or wait for the server?" answers it.
+kanban + list                 Too close to the page "Kanban board or table?".
+treeview + list               The list demo only scrolls, so it does not show the choice.
+hero + carousel               Too close to the page "Carousel or grid of cards?".
+splitbtn + button             We found no page where people ask this.
+stickynav + searchfirst       The page "Mega menu or search?" answers it.
+pulltorefresh + button        The button demo is a form with nothing to refresh, and the pull demo has a Refresh button already.
 Style pairs such as swiss + bauhaus and pixel + retro: the cards say the difference in one line, and a page would add nothing.
