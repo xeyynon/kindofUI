@@ -64,3 +64,66 @@ CARD_STATES.promptbox = {
   'No permission': ['the text', 'send it without the file', 'This workspace does not allow files.', 'Send without files', { act: st => { st.querySelector('#pb-att').replaceChildren(); st.querySelector('form').requestSubmit(); } }]
 };
 
+CARD_STATES.facets = {
+  area: '#fac-list', at: '.rs', times: 4, bone: '<i></i><i></i>',
+  Empty: ['the filters that are on, so the person sees why', 'clear them, or take one away', 'No shoe matches these three filters.', 'Clear all filters', { act: st => st.querySelector('#fac-clr').click(), run: st => { const c = [...st.querySelectorAll('input')], was = c.map(x => x.checked), set = v => { c.forEach((x, i) => { x.checked = v[i]; }); c[0].dispatchEvent(new Event('change')); }; set([false, false, true, true, true]); return done => done || set(was); } }],
+  Loading: ['the filters that are on', 'change more filters. The newest choice wins'],
+  Slow: ['the filters that are on', 'change them, or search again', 'Still searching. This is slower than usual.', 'Search again'],
+  Error: ['the filters that are on', 'try again with the same filters', 'The shoes did not load. Your filters are still on.', 'Try again'],
+  'Long text': ['the full name. The price stays on one line', 'read it and compare', '', '', { long: { 'Aero Glide': 'Aero Glide waterproof walking shoe for wide feet' } }],
+  Offline: ['the filters and the shoes that are here', 'filter these shoes, or try again', 'You are offline. The filters still work on these shoes.', 'Try again']
+};
+/* a request that does not end well: the words go to both logs, and no result comes back */
+const stAsk = (note, words) => st => { const f = st.querySelector('input'), was = f.value, logs = [...st.querySelectorAll('.log')], mine = [];
+  const add = l => { const li = document.createElement('li'); l.append(li); mine.push(li); return li; }, last = add(logs[1]), log = () => { add(logs[0]).textContent = last.textContent = `GET ?q=${f.value.trim()}  ${note}`; logs.forEach(l => { l.scrollTop = 1e6; }); };
+  const hold = e => { e.stopImmediatePropagation(); log(); }; f.value = words || was.trim() || 'lamp'; log(); st.addEventListener('input', hold, true);
+  return done => { st.removeEventListener('input', hold, true); mine.forEach(li => li.remove()); if (!done) f.value = was; }; };
+const stType = words => st => { const f = st.querySelector('input'); if (words) f.value = words; f.dispatchEvent(new Event('input', { bubbles: true })); };
+CARD_STATES.debounce = {
+  act: stType(),
+  Empty: ['the words in the box', 'fix the words, or take the closest match', 'Nothing for \u201clampp\u201d. Did you mean lamp?', 'Search for lamp', { run: stAsk('0 results', 'lampp'), act: stType('lamp') }],
+  Loading: ['the old results, until the new ones are here', 'go on typing', 'Searching\u2026', '', { run: stAsk('pending'), end: stType() }],
+  Slow: ['the old results and the words in the box', 'go on typing, or search again', 'Still searching. The old results stay here.', 'Search again', { run: stAsk('pending') }],
+  Error: ['the old results and the words in the box', 'try again. The same words go out', 'The search did not work. Your words are still here.', 'Try again', { run: stAsk('failed') }],
+  'Long text': ['all the words, also in the address of the request', 'read and change them', '', '', { run: st => { const f = st.querySelector('input'), was = f.value; stType('warm white lamp for a small reading corner')(st); return () => { f.value = was; }; } }],
+  Offline: ['the old results and the words in the box', 'go on typing, or try again', 'You are offline. The words wait here.', 'Try again', { run: stAsk('waits') }]
+};
+/* the end of the list on the left. The list does not load more while a state is on */
+const stEnd = () => st => { const f = st.querySelector('#inf-feed'), hold = e => e.stopImmediatePropagation(); st.addEventListener('scroll', hold, true); f.scrollTop = 1e6; return () => st.removeEventListener('scroll', hold, true); };
+CARD_STATES.infinite = {
+  at: '#inf-feed', run: stEnd(), act: st => st.querySelector('#inf-feed').dispatchEvent(new Event('scroll')),
+  Empty: ['the items. The end of the list is clear', 'go back to the top', 'You have seen all the items.', 'Back to the top', { act: st => { st.querySelector('#inf-feed').scrollTop = 0; } }],
+  Loading: ['the place in the list', 'read the items that are here', 'Loading more\u2026', '', { end: st => st.querySelector('#inf-feed').dispatchEvent(new Event('scroll')) }],
+  Slow: ['the place in the list', 'read on, or load again', 'Still loading. The next items are late.', 'Load again'],
+  Error: ['the items and the place in the list', 'try again from the same place', 'The next items did not load.', 'Try again'],
+  'Long text': ['the full title of each item', 'read it all', '', '', { run: st => { st.querySelector('#inf-feed').scrollTop = 80; }, long: Object.fromEntries([[6, 'Sprint retro'], [8, 'Launch checklist']].map(([n, t]) => [`#${n} ${t}`, `#${n} ${t}, with the notes from the last two meetings`])) }],
+  Offline: ['the items that are here', 'read them, or try again', 'You are offline. These items stay here.', 'Try again']
+};
+CARD_STATES.lazyload = {
+  at: '#lz',
+  Empty: ['the place where the photos go', 'add the first photos', 'No photos yet. Your photos show here.', 'Add photos', { area: '#lz' }],
+  Loading: ['a box of the right size with a soft preview', 'scroll on. Nothing jumps'],
+  Slow: ['the previews and their size', 'scroll on, or ask for small photos', 'The network is slow. Small photos come faster.', 'Use small photos'],
+  Error: ['the box and the name of each photo', 'try again', 'The photos did not load.', 'Try again'],
+  Partial: ['the photos that are here', 'load the lost photo again', '1 photo did not load.', 'Load it again'],
+  'Long text': ['the full name of each photo, inside its box', 'read it', '', '', { long: { 'photo_01.jpg': 'the-old-harbour-seen-from-the-last-ferry-of-the-day.jpg' } }],
+  Offline: ['the saved photos and the box of each other photo', 'look at the saved ones, or try again', 'You are offline. 2 photos are saved on this device.', 'Try again']
+};
+CARD_STATES.collab = {
+  Empty: ['the text. It works for one person too', 'write alone, or invite people', 'Only you are here.', 'Invite the team'],
+  Loading: ['the text. It comes before the names', 'read and write', 'Looking for other people\u2026'],
+  Error: ['the text and your new words', 'write on, or connect again', 'Live changes stopped. Your words are safe.', 'Connect again'],
+  'Long text': ['the full name of each person, near the cursor', 'see who writes where', '', '', { long: { Ananya: 'Ananya Venkataraghavan', 'Q4 launch plan': 'Q4 launch plan for the three new city stores' } }],
+  Offline: ['the text and your new words', 'write on. The changes join later', 'You are offline. Your words wait on this device.', 'Connect again'],
+  'No permission': ['the text. The person can still read it', 'ask the owner', 'You can read this plan, but not change it.', 'Ask Ananya', { after: 'Ananya has your request. She gets an email.' }]
+};
+CARD_STATES.chat = {
+  at: '#chat-log', send: true, type: ['#chat-in', 'Can it come on Sunday?'], times: 4, bone: '<i></i><i></i>', act: st => st.querySelector('form').requestSubmit(),
+  Empty: ['the field, and what the assistant can do', 'write first', 'Ask about an order, a return or a payment.', '', { area: '.m,.qr', type: 0 }],
+  Loading: ['the field', 'write before the old messages are here', '', '', { area: '.m,.qr', type: 0 }],
+  Slow: ['the question and the field', 'wait, or talk to a person', 'The answer is late today.', 'Talk to a person', { type: 0, after: 'Meera from support answers in about 2 minutes.' }],
+  Error: ['the words in the field', 'send them again', 'Not sent. Your words are still in the field.', 'Send again'],
+  'Long text': ['every word of the message', 'read it all', '', '', { type: 0, long: { 'Where is my order?': 'Where is my order? I need the large blue suitcase before Thursday, because my flight to Thiruvananthapuram leaves at 6 in the morning.' } }],
+  Offline: ['the chat and the words in the field', 'read the chat, or send again', 'You are offline. Your words stay in the field.', 'Send again'],
+  'No permission': ['the words in the field', 'sign in. The words go out after that', 'Sign in to ask about your orders.', 'Sign in']
+};

@@ -10,7 +10,7 @@
 .state-box p,.state-line p{margin:0;outline-offset:2px}
 .state-box:not(tbody){display:grid;gap:8px;justify-items:start;width:100%;padding:10px}
 tbody.state-box p{padding-top:8px;white-space:normal}
-.state-line{display:flex;flex-wrap:wrap;gap:4px 12px;align-items:center;justify-content:space-between;width:100%;padding:6px 10px;background:#fff}
+.state-line{position:sticky;bottom:0;left:0;flex:none;display:flex;flex-wrap:wrap;gap:4px 12px;align-items:center;justify-content:space-between;width:100%;padding:6px 10px;background:#fff}
 .state-line p{flex:1 1 120px}
 :is(.state-box,.state-line) button{flex:none;min-height:32px;padding:4px 11px;border:1px solid #868e9c;border-radius:7px;background:#fff;color:#1f2430;font:inherit;cursor:pointer}
 tbody.state-box button{margin:8px 0}
@@ -26,12 +26,27 @@ div.state-bones i:first-child{width:52%}div.state-bones i{width:18%}
 .s-tbl[data-state="Partial"] tbody tr:nth-child(n+5){display:none}
 .s-tbl[data-state="Long text"] td:not(.n){white-space:normal}
 .s-tbl .state-box td:not([colspan]){padding-block:10.5px}
-.s-tbl .state-line{position:sticky;left:0;bottom:0}
 .s-sf[data-state] li b{min-width:0}
-.s-ntf .state-line{position:sticky;bottom:0;border-top:1px solid #e5e8ee}
+.s-ntf .state-line{border-top:1px solid #e5e8ee}
 .s-ntf[data-state="Partial"] .nt:nth-of-type(n+4){display:none}
 .s-pb[data-state]:not([data-state="Normal"],[data-state="Long text"]) .after{display:none}
 .s-pb[data-state]{padding-bottom:20px}
 .s-pb .state-line{background:none;padding:0 4px;min-height:34px}
 .s-pb .state-lost{text-decoration:line-through;color:#5b6475}
+.s-fac:is([data-state="Loading"],[data-state="Slow"],[data-state="Error"]) .ct{visibility:hidden}
+.s-fac[data-state]{grid-template-rows:100%}
+.s-fac[data-state] .rs{overflow:auto}
+.s-fac .state-line{bottom:-12px}
+.s-fac[data-state="Long text"] li{flex-wrap:wrap}
+.s-deb .state-line{padding-inline:0}
+.s-inf .state-line{border:1px solid #d5dae2;border-radius:6px}
+.s-inf[data-state]:not([data-state="Normal"],[data-state="Long text"]) .ld{visibility:hidden}
+.s-lazy[data-state]:not([data-state="Normal"]) .rp{display:none}
+.s-lazy .state-line{grid-column:1/-1;bottom:-12px;margin:0 -12px -12px;width:auto;border-top:1px solid #e5e8ee}
+.s-lazy:is([data-state="Loading"],[data-state="Slow"]) .im::before{filter:blur(12px);opacity:.45}
+.s-lazy[data-state="Error"] .im::before,.s-lazy[data-state="Partial"] .im:nth-child(2)::before,.s-lazy[data-state="Offline"] .im:nth-child(n+3)::before{display:none}
+.s-collab .state-line{padding-inline:16px}
+.s-collab[data-state]:not([data-state="Normal"],[data-state="Long text"]) .doc{height:calc(100% - 122px);overflow:auto}
+.s-collab:is([data-state="Empty"],[data-state="Loading"],[data-state="Error"],[data-state="Offline"]) :is(.cur,.caret,.avs){display:none}
+.s-chat .state-line{bottom:-10px}
 
