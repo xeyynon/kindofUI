@@ -50,7 +50,7 @@ body{margin:0;background:var(--k-bg);color:var(--k-fg);font:400 16px/1.6 Figtree
 .k-page a{color:var(--k-fg);text-underline-offset:3px}
 .k-top nav a{font-size:14px;font-weight:500;text-decoration:none}
 .k-page a:hover{text-decoration:underline}
-.k-page a:focus-visible,.k-btn:focus-visible,.k-code pre:focus-visible{outline:2px solid var(--k-accent);outline-offset:2px}
+.k-page a:focus-visible,.k-btn:focus-visible,.k-code pre:focus-visible,.k-add pre:focus-visible{outline:2px solid var(--k-accent);outline-offset:2px}
 .k-sec{margin:0 0 4px;font-size:14px;color:var(--k-muted)}
 .k-page h1{margin:0 0 12px;font:700 39px/1.12 "Bricolage Grotesque",system-ui,sans-serif;letter-spacing:-.02em;overflow-wrap:anywhere}
 .k-page h2.k-h{margin:40px 0 12px;font:700 25px/1.15 "Bricolage Grotesque",system-ui,sans-serif;letter-spacing:-.01em}
@@ -61,10 +61,10 @@ body{margin:0;background:var(--k-bg);color:var(--k-fg);font:400 16px/1.6 Figtree
 .k-facts dt{font-weight:600}
 .k-facts dd{margin:0;color:var(--k-muted);overflow-wrap:anywhere}
 .k-sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
-.k-code{margin:0 0 20px}
+.k-code,.k-add{margin:0 0 20px}
 .k-ch{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:8px}
 .k-ch h3{margin:0;font:600 16px/1.4 Figtree,system-ui,sans-serif}
-.k-code pre{margin:0;max-height:360px;overflow:auto;padding:14px;border:1px solid var(--k-line);border-radius:10px;background:var(--k-surface);color:var(--k-fg);font:13px/1.55 "JetBrains Mono",ui-monospace,monospace;tab-size:2}
+.k-code pre,.k-add pre{margin:0;max-height:360px;overflow:auto;padding:14px;border:1px solid var(--k-line);border-radius:10px;background:var(--k-surface);color:var(--k-fg);font:13px/1.55 "JetBrains Mono",ui-monospace,monospace;tab-size:2}
 .k-code pre.k-wrap{white-space:pre-wrap;overflow-wrap:anywhere}
 .k-more summary{display:list-item;padding:10px 0;font-weight:600;cursor:pointer}
 .k-more p{margin:0 0 12px;color:var(--k-muted)}
@@ -109,12 +109,12 @@ ${CSS}
 const top = wide => `<div class="k-page${wide ? ' k-wide' : ''}">
 <header class="k-top"><a class="k-brand" href="/">kindofui</a><nav aria-label="Site"><a href="/patterns/">All patterns</a><a href="${REPO}">GitHub</a></nav></header>
 `;
-const codeBox = (name, code, wrap) => `<div class="k-code"><div class="k-ch"><h3>${name}</h3><button type="button" class="k-btn" data-k-copy aria-label="Copy ${name}">Copy</button></div><pre tabindex="0" role="region" aria-label="${name}"${wrap ? ' class="k-wrap"' : ''}><code>${esc(code.replace(/\s+$/, ''))}</code></pre></div>
+const codeBox = (name, code, wrap, box = 'k-code') => `<div class="${box}"><div class="k-ch"><h3>${name}</h3><button type="button" class="k-btn" data-k-copy aria-label="Copy ${name}">Copy</button></div><pre tabindex="0" role="region" aria-label="${name}"${wrap ? ' class="k-wrap"' : ''}><code>${esc(code.replace(/\s+$/, ''))}</code></pre></div>
 `;
 const COPY = `(() => {
   const say = document.getElementById('k-say');
   document.querySelectorAll('[data-k-copy]').forEach(b => b.addEventListener('click', async () => {
-    const pre = b.closest('.k-code').querySelector('pre'); let ok = true;
+    const pre = b.closest('.k-code,.k-add').querySelector('pre'); let ok = true;
     try { await navigator.clipboard.writeText(pre.textContent); } catch (_) { ok = false; const r = document.createRange(); r.selectNodeContents(pre); const s = getSelection(); s.removeAllRanges(); s.addRange(r); }
     b.textContent = ok ? 'Copied' : 'Press Ctrl+C'; say.textContent = ok ? 'Copied' : 'The text is selected. Press Ctrl+C to copy it.';
     setTimeout(() => { b.textContent = 'Copy'; say.textContent = ''; }, 2000);
@@ -164,7 +164,7 @@ ${facts.map(([k, v, link]) => `<div><dt>${k}</dt><dd>${v.html || (v.url ? realLi
 </dl>
 <h2 class="k-h">Prompt for an AI assistant</h2>
 ${codeBox('Prompt', p.prompt, true)}<h2 class="k-h">Code</h2>
-${codeBox('HTML', p.code.html)}${codeBox('CSS', p.code.css)}${p.code.js ? codeBox('JavaScript', p.code.js) : ''}${states ? `<details class="k-more"><summary>Add the states</summary>\n<p>The code above is the normal version. Put this code after it to get the State menu and all its states.</p>\n${codeBox('CSS for the states', states.css)}${codeBox('JavaScript for the states', states.js)}</details>\n` : ''}<h2 class="k-h">More in ${esc(p.sectionName)}</h2>
+${codeBox('HTML', p.code.html)}${codeBox('CSS', p.code.css)}${p.code.js ? codeBox('JavaScript', p.code.js) : ''}${states ? `<details class="k-more"><summary>Add the states</summary>\n<p>The code above is the normal version. Put this code after it to get the State menu and all its states.</p>\n${codeBox('CSS for the states', states.css, false, 'k-add')}${codeBox('JavaScript for the states', states.js, false, 'k-add')}</details>\n` : ''}<h2 class="k-h">More in ${esc(p.sectionName)}</h2>
 <ul class="k-links">
 ${near.map(n => `<li><a href="/patterns/${n.id}">${esc(n.title)}</a><span>${esc(summary(n.description))}</span></li>`).join('\n')}
 </ul>
