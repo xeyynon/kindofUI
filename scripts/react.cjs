@@ -44,7 +44,7 @@ function styles(p, tsx, use) {
     if (r.note) return r; if (r.rules) { const l = map(r.rules); return l.length ? { head: r.head, rules: l } : null; }
     const k = /^@keyframes\s+([\w-]+)/.exec(r.head); if (k) return { head: `@keyframes kui-${p.id}-${k[1]}`, body: r.body, frames: true };
     const sel = parts(r.head).map(inside).filter(used); if (!sel.length) return null; const head = sel.join(', ');
-    let d = decls(anim(r.body)); if (d.includes('height: 290px')) d = d.filter(x => !/^(height: 290px|overflow: hidden auto|border-bottom: 1px solid transparent)$/.test(x));   // the size of the box on the card
+    let d = decls(anim(r.body)); if (head === root) d = d.filter(x => !/^height: (340|390)px$/.test(x)); if (d.includes('height: 290px')) d = d.filter(x => !/^(height: 290px|overflow: hidden auto|border-bottom: 1px solid transparent)$/.test(x));   // the size of the box on the card
     return d.length ? { head, body: d.join('; ') + ';' } : null;
   }).filter(Boolean);
   /* one rule for the component itself, then the card's rules with the changes of the component */
