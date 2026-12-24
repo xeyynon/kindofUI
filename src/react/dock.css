@@ -1,0 +1,8 @@
+@root { .dk: same; }
+.kui-dock { background: drop; align-content: drop; justify-items: drop; padding-bottom: drop; --ring: #fff; }
+.kui-dock.dk { max-width: 100%; }
+.kui-dock button:focus-visible { outline: 2px solid var(--ring); outline-offset: 2px; }
+.kui-dock.dk button::after { font-size: 9px; }
+@media (prefers-reduced-motion:reduce) {
+  .kui-dock.dk button { transition: none; }
+}

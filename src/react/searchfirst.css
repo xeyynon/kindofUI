@@ -1,0 +1,9 @@
+.kui-searchfirst { background: drop; padding: drop; }
+.kui-searchfirst .rc button { min-height: 24px; }
+.kui-searchfirst .list { width: 100%; }
+.kui-searchfirst .list small { display: block; padding: 5px 10px; color: #6e6e6e; font-size: 10px; }
+.kui-searchfirst li { cursor: pointer; }
+.kui-searchfirst li b { font-weight: 500; }
+.kui-searchfirst li[aria-selected="true"] { background: #e8ecf4; }
+.kui-searchfirst li:is(:hover,[aria-selected="true"]) span { color: #5b6475; }
+.kui-searchfirst [role="status"] { text-align: center; color: #6e6e6e; }

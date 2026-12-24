@@ -1,0 +1,4 @@
+@root { .tc: same; }
+.kui-toc { background: drop; grid-template-columns: drop; }
+.kui-toc a { padding: 4px 8px; border-left: 2px solid #e3e6ec; color: #666; font-size: 12px; text-decoration: none; }
+.kui-toc a.on { border-color: #3557e0; color: #3557e0; font-weight: 600; }
