@@ -215,10 +215,12 @@ function statesOf(p) {
 }
 
 /* the "Break it" button, from the same source as on the home page. It reads the code from the code boxes below the demo */
-const BRK_CSS = cut('css/25-break-it.css'), BRK_JS = `(() => {
+const BRK_CSS = cut('css/25-break-it.css') + '\n' + cut('css/26-scroll-keys.css'), BRK_JS = `(() => {
 ${cut('js/30-break-it-bar.js').split('\nconst breakCode')[0]}
 const st = document.querySelector('.k-demo .stage'), c = n => { const p = document.querySelector('[data-k-fw="HTML"] pre[aria-label="' + n + '"]'); return p ? p.textContent : ''; };
 breakBar(st, '@id', () => ({ html: c('HTML'), css: c('CSS'), js: c('JavaScript') }))(true);
+${cut('js/31-scroll-keys.js').split('\n/* the "Break it" frame')[0]}
+window.kuiRolls = rollKeys([st]);
 })();`;
 
 /* the comparison pages, and the links to them from the page of each pattern */

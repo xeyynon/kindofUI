@@ -131,7 +131,7 @@ cmdk|#cmd-list li>span`;
   };
   /* the words that are added, with a file name that has no place to break. After a sentence comes a new sentence */
   const FILE = 'quarterly_report_final_version_2026.pdf', longer = t => !t ? 'All the extra details are in the file ' + FILE : /[.!?\u2026]$/.test(t) ? `${t} All the extra details are in the file ${FILE}.` : `${t}, with all the extra details in the file ${FILE}`;
-  const FOC = 'a[href],button,input:not([type=hidden]),select,textarea,summary,[tabindex],[contenteditable=true]';
+  const FOC = 'a[href],button,input:not([type=hidden]),select,textarea,summary,[tabindex]:not([data-roll]),[contenteditable=true]';
   const COMP = ['radiogroup', 'tablist', 'toolbar', 'menu', 'menubar', 'listbox', 'tree', 'grid', 'group', 'treegrid'].map(r => `[role=${r}]`).join();
   const wait = ms => new Promise(r => setTimeout(r, ms)), cs = (e, p) => e.ownerDocument.defaultView.getComputedStyle(e, p), max = Math.max, min = Math.min;
   const row = t => { for (const l of t.split('\n')) if (l.startsWith(id + '|')) return l.slice(id.length + 1); return ''; };
@@ -205,7 +205,7 @@ cmdk|#cmd-list li>span`;
   async function copy(weak) { const c = code(), f = document.createElement('iframe'), W = weak && WEAK[id], fonts = [...document.querySelectorAll('link[rel=stylesheet][href*="fonts.googleapis.com"]')].map(l => l.outerHTML).join('');
     let { html, js } = c; if (W && W[2]) { if (!(html + js).includes(W[2][0])) throw new Error('weak: ' + id); html = html.replaceAll(...W[2]); js = js.replaceAll(...W[2]); }
     f.className = 'brk-frame'; f.title = 'Demo under stress'; f.style.height = stage.offsetHeight + 'px';
-    f.srcdoc = `<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Demo</title>${fonts}<style>body{margin:0;font:400 16px/1.6 Figtree,system-ui,sans-serif}\n${c.css}\n${W ? W[1] : ''}</style><style id="brk-still">${STILL}</style><body><i id="brk-top" tabindex="-1" style="position:absolute;outline:0"></i>${html}<script>{let n=7;Math.random=()=>(n=(n*16807)%2147483647)/2147483647}\n${js.replace(/<\/script/gi, '<\\/script')}<\/script>`;
+    f.srcdoc = `<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Demo</title>${fonts}<style>[data-roll]:focus-visible{outline:2px solid #3557e0;outline-offset:2px}.stage[data-roll]:focus-visible{outline-offset:-3px}body{margin:0;font:400 16px/1.6 Figtree,system-ui,sans-serif}\n${c.css}\n${W ? W[1] : ''}</style><style id="brk-still">${STILL}</style><body><i id="brk-top" tabindex="-1" style="position:absolute;outline:0"></i>${html}<script>{let n=7;Math.random=()=>(n=(n*16807)%2147483647)/2147483647}\n${js.replace(/<\/script/gi, '<\\/script')}<\/script>`;
     const ready = new Promise(r => f.addEventListener('load', r, { once: true })); box.append(f); await ready; const d = f.contentDocument, S = d.querySelector('.stage');
     /* a link in a demo goes nowhere: only a jump inside the demo works */
     d.addEventListener('click', e => { const a = e.target.closest('a[href]'); if (!a || e.defaultPrevented) return; e.preventDefault(); const t = d.getElementById((a.getAttribute('href').match(/^#(.+)/) || [])[1]); if (t) t.scrollIntoView({ block: 'nearest' }); });
@@ -247,7 +247,7 @@ cmdk|#cmd-list li>span`;
       if (on.has('keys')) { keys = walk(c); keys.first = words; keys.last = fault; words = keys.all(); if (from === 'keys') c.d.getElementById('brk-top').focus({ preventScroll: true }); } else words = [words, fault].filter(Boolean).join(' ');
       say(words);
     } catch (e) { if (my === turn) { on.clear(); clear(); paint(); say('This did not work in your browser. The demo is back to normal.'); } throw e; } finally { if (my === turn) root.removeAttribute('aria-busy'); } }
-  const show = c => { c.d.getElementById('brk-still').remove(); frame = c.f; c.f.classList.add('brk-on'); stage.classList.add('brk-away'); paint(); };
+  const show = c => { c.d.getElementById('brk-still').remove(); frame = c.f; c.f.classList.add('brk-on'); stage.classList.add('brk-away'); paint(); if (window.kuiRolls) window.kuiRolls(c.S); };
   const tell = r => r.F.length ? `Broken: ${r.F[0].say}${r.F.length > 1 ? `, and ${r.F.length - 1} more ${r.F.length > 2 ? 'faults' : 'fault'}` : ''}.` : `You can read everything. ${r.side ? 'One part scrolls sideways in its own box.' : 'No sideways scroll.'}${r.down ? ' Scroll down in the demo to see all of it.' : ''} Measured: ${r.texts} ${r.texts === 1 ? 'text' : 'texts'} and ${r.controls} ${r.controls === 1 ? 'control' : 'controls'}.`;
   /* the copy on the screen gets two quick clicks, an unseen copy gets one click, or two slow ones for a step that counts each time. Both must end the same */
   async function twice(c, a) { const ms = WAIT[id] || 900, n = COUNT[id], num = x => n ? x.d.querySelectorAll(n[0]).length : 0, was = num(c), start = sig(a.S), p = spot(c.d), q = spot(a.d); if (!p || !q) return 'The main action is not on the screen now.';
