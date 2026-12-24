@@ -1,0 +1,4 @@
+@root { .phone: gone; .sd: gone; }
+.kui-fab { width: drop; height: drop; border: drop; border-radius: drop; background: drop; overflow: drop; }
+.kui-fab .act { visibility: hidden; }
+.kui-fab.open .act { visibility: visible; }

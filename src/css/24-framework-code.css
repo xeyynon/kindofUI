@@ -10,7 +10,8 @@
 .fw-body p{margin:0;padding:10px 12px;font:13px/1.55 var(--body);color:var(--fg);overflow-wrap:anywhere}
 .fw-body p code{font:12px/1.5 var(--mono)}
 .fw-body p a{color:var(--fg);text-underline-offset:3px}
+.fw-body p button{border:1px solid var(--line);background:var(--surface);color:var(--fg);font:600 12px var(--body);min-height:32px;padding:0 12px;border-radius:6px;cursor:pointer}
 .code .fw-body pre{white-space:pre-wrap;overflow-wrap:anywhere}
 .code-bar[hidden],.code pre[hidden]{display:none}
-@media (pointer:coarse){.fw-pick span{min-height:44px}}
+@media (pointer:coarse){.fw-pick span,.fw-body p button{min-height:44px}}
 @media (forced-colors:active){.fw-pick input:checked+span{forced-color-adjust:none;background:Highlight;color:HighlightText}}

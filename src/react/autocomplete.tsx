@@ -46,7 +46,8 @@ export function Autocomplete({ label, options, value, defaultValue = '', onValue
   };
   const pick = (option: AutocompleteOption) => { write(option.value); setOpen(false); onPick?.(option); };
 
-  const onKeyDown = (e: KeyboardEvent) => {
+  const onKeyDown = (e: KeyboardEvent<HTMLInputElement>) => {
+    rest.onKeyDown?.(e);
     if ((e.key === 'ArrowDown' || e.key === 'ArrowUp') && found.length) {
       e.preventDefault();
       if (!shown) setOpen(true);
