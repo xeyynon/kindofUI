@@ -69,7 +69,7 @@
   const sp=['Cart: 2 items · ₹1,840','Deliver to: 14 MG Road, Pune 411001','Pay with: UPI · name@okbank','Order placed. Arriving Thursday.'];
   let si=1;const sli=$$('#stp li'),pane=$('#stp-pane'),bk=$('#stp-back'),nx=$('#stp-next');
   function rs(){sli.forEach((l,i)=>{l.className=i<si?'done':i===si?'cur':'';l.querySelector('i').textContent=i<si?'✓':i+1});pane.textContent=sp[si];bk.disabled=si===0;nx.textContent=si===3?'Start over':si===2?'Place order':'Next'}
-  nx.addEventListener('click',()=>{si=si===3?0:si+1;rs()});bk.addEventListener('click',()=>{if(si>0){si--;rs()}});rs();
+  nx.addEventListener('click',e=>{if(e.detail>1)return;si=si===3?0:si+1;rs()});bk.addEventListener('click',e=>{if(e.detail>1)return;if(si>0){si--;rs();if(!si)nx.focus()}});rs();
 
   // like / copy
   const like=$('#like'),ln=$('#like-n');
@@ -95,7 +95,7 @@
     const tile = (r, o, v, when) => { $('.lk-tile', r).innerHTML = `<div class="lk-top"><span>Orders today</span><span class="lk-when">${when}</span></div><div class="lk-num">${fmt(o)}</div><div class="lk-sub">₹${v.toFixed(2)}L revenue</div>`; };
     const blank = (r, ms) => { $('.lk-lbl small b', r).textContent = ms ? (ms / 1000).toFixed(1) + ' s' : '0 s'; };
     btn.addEventListener('click', () => {
-      if (busy) return; busy = true; btn.disabled = true; btn.textContent = 'Refreshing';
+      if (busy) return; busy = true; btn.setAttribute('aria-disabled', 'true'); btn.textContent = 'Refreshing';
       const t0 = performance.now(), next = [orders + 13 + Math.floor(Math.random() * 9), rev + 0.04 + Math.random() * 0.04];
       rows.forEach(r => {
         const k = r.dataset.lk, t = $('.lk-tile', r);
@@ -113,7 +113,7 @@
             blank(r, 0);
           } else { tile(r, orders, rev, ''); blank(r, ms); }
         });
-        busy = false; btn.disabled = false; btn.textContent = 'Refresh';
+        busy = false; btn.removeAttribute('aria-disabled'); btn.textContent = 'Refresh';
       }, DELAY);
     });
   })();
@@ -124,11 +124,11 @@
     const range = $('input', st), out = $('output', st), go = $('.act', st), boxes = $$('.box', st), cnt = $$('.cnt b', st), flashes = [0, 0];
     range.addEventListener('input', () => { out.textContent = range.value + ' ms'; });
     go.addEventListener('click', () => {
-      const d = +range.value; go.disabled = true;
+      if (go.hasAttribute('aria-disabled')) return; const d = +range.value; go.setAttribute('aria-disabled', 'true');
       boxes.forEach((box, i) => { const ov = $('.ov', box), t0 = performance.now();
         if (i === 0) { ov.hidden = false; setTimeout(() => { ov.hidden = true; if (performance.now() - t0 < 300) cnt[0].textContent = ++flashes[0]; }, d); }
         else if (d > 300) { setTimeout(() => { ov.hidden = false; const shownAt = performance.now(); setTimeout(() => { ov.hidden = true; if (performance.now() - shownAt < 300) cnt[1].textContent = ++flashes[1]; }, Math.max(d - 300, 500)); }, 300); } });
-      setTimeout(() => { go.disabled = false; }, Math.max(d, d > 300 ? 800 : 0) + 50);
+      setTimeout(() => { go.removeAttribute('aria-disabled'); }, Math.max(d, d > 300 ? 800 : 0) + 50);
     });
   })();
 
@@ -140,11 +140,11 @@
     const reset = ph => { const sl = $('.slot', ph); sl.innerHTML = ''; sl.style.height = ''; $('.tap', ph).style.top = (target(ph).offsetTop + 17) + 'px'; $('.tap', ph).hidden = true; ph.nextElementSibling.textContent = ''; };
     phones.forEach(reset);
     go.addEventListener('click', () => {
-      go.disabled = true; phones.forEach(reset);
+      if (go.hasAttribute('aria-disabled')) return; go.setAttribute('aria-disabled', 'true'); phones.forEach(reset);
       phones.forEach(ph => { const y0 = target(ph).offsetTop, tap = $('.tap', ph); tap.style.top = (y0 + 17) + 'px';
         setTimeout(() => { const sl = $('.slot', ph); sl.innerHTML = '<div class="ban">Free delivery this week</div>'; if (!sl.classList.contains('keep')) sl.style.height = '34px'; }, 900);
         setTimeout(() => { tap.hidden = false; const r = tap.getBoundingClientRect(), hit = document.elementFromPoint(r.left + r.width / 2, r.top + r.height / 2), b = hit && hit.closest('.opt'), moved = target(ph).offsetTop - y0;
-          ph.nextElementSibling.innerHTML = `Aimed at Cancel order, tapped: <b>${b ? b.textContent : 'the banner'}</b>. Page moved ${moved} px.`; go.disabled = false; }, 980); });
+          ph.nextElementSibling.innerHTML = `Aimed at Cancel order, tapped: <b>${b ? b.textContent : 'the banner'}</b>. Page moved ${moved} px.`; go.removeAttribute('aria-disabled'); }, 980); });
     });
   })();
 
@@ -194,7 +194,7 @@
       if (m === 'bad') inp.addEventListener('paste', e => { e.preventDefault(); $('.err', frm).textContent = 'Pasting is not allowed'; });
       else inp.addEventListener('input', () => $$('li', frm).forEach((li, i) => li.classList.toggle('ok', GOOD[i][0](inp.value))));
       const eye = $('.eye', frm); if (eye) eye.addEventListener('click', () => { const on = inp.type === 'password'; inp.type = on ? 'text' : 'password'; eye.setAttribute('aria-pressed', on); eye.setAttribute('aria-label', on ? 'Hide password' : 'Show password'); });
-      $('.act', frm).addEventListener('click', () => { $('.t', frm).textContent = ++tries; const v = inp.value, rules = m === 'bad' ? HIDDEN : GOOD, miss = rules.find(r => !r[0](v)); $('.err', frm).textContent = miss ? (m === 'bad' ? miss[1] : 'Check the rules above') : 'Account created'; $('.err', frm).style.color = miss ? '' : '#1e7f4f'; }); };
+      $('.act', frm).addEventListener('click', e => { if (e.detail > 1) return; $('.t', frm).textContent = ++tries; const v = inp.value, rules = m === 'bad' ? HIDDEN : GOOD, miss = rules.find(r => !r[0](v)); $('.err', frm).textContent = miss ? (m === 'bad' ? miss[1] : 'Check the rules above') : 'Account created'; $('.err', frm).style.color = miss ? '' : '#1e7f4f'; }); };
     const EYE = '<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M1.5 8S4 3.5 8 3.5 14.5 8 14.5 8 12 12.5 8 12.5 1.5 8 1.5 8Z"/><circle cx="8" cy="8" r="2"/></svg>';
     $$('.seg button', st).forEach(b => b.addEventListener('click', () => { $$('.seg button', st).forEach(x => x.setAttribute('aria-pressed', x === b)); draw(b.dataset.m); }));
     draw('bad');
@@ -205,9 +205,9 @@
     const st = $('.s-dbl'); if (!st) return;
     $$('.act', st).forEach(btn => { const ol = btn.nextElementSibling, safe = btn.dataset.k === 'yes'; let n = 0, busy = false;
       btn.addEventListener('click', () => {
-        if (safe) { if (busy) return; busy = true; btn.disabled = true; btn.textContent = 'Paying…'; }
+        if (safe) { if (busy) return; busy = true; btn.setAttribute('aria-disabled', 'true'); btn.textContent = 'Paying…'; }
         setTimeout(() => { n++; const li = document.createElement('li'); li.textContent = `Order ${1040 + n}, ₹499 charged`; ol.append(li); ol.setAttribute('aria-label', `${n} orders created`);
-          if (safe) { busy = false; btn.disabled = false; btn.textContent = 'Pay ₹499'; } }, 1500); }); });
+          if (safe) { busy = false; btn.removeAttribute('aria-disabled'); btn.textContent = 'Pay ₹499'; } }, 1500); }); });
   })();
 
   // search as you type: slow replies for short queries arrive last; a pause plus cancelling keeps the right results
@@ -230,11 +230,11 @@
   (() => {
     const st = $('.s-inl'); if (!st) return;
     $$('.pane', st).forEach(p => { const btn = $('.act', p), toast = p.dataset.k === 'toast';
-      btn.addEventListener('click', () => { btn.textContent = 'Saving…'; btn.disabled = true;
-        setTimeout(() => { btn.textContent = 'Save changes'; btn.disabled = false;
+      btn.addEventListener('click', () => { if (btn.hasAttribute('aria-disabled')) return; btn.textContent = 'Saving…'; btn.setAttribute('aria-disabled', 'true');
+        setTimeout(() => { btn.textContent = 'Save changes'; btn.removeAttribute('aria-disabled');
           if (toast) { const t = $('.toast', p); t.textContent = "Couldn't save. Try again."; t.hidden = false; clearTimeout(t._t); t._t = setTimeout(() => { t.hidden = true; }, 3000); }
           else { const m = $('.im', p); m.hidden = false; m.innerHTML = 'Couldn\u2019t save your name. <button type="button">Try again</button>'; } }, 700); });
-      p.addEventListener('click', e => { if (e.target.closest('.im button')) { $('.im', p).hidden = true; btn.click(); } }); });
+      p.addEventListener('click', e => { if (e.target.closest('.im button')) { $('.im', p).hidden = true; btn.focus(); btn.click(); } }); });
   })();
 
   // focus after actions: delete with the keyboard and see where focus goes
@@ -243,7 +243,7 @@
     const ul = $('ul', st), now = $('.now b', st); let mode = 'lost';
     const reset = () => { ul.innerHTML = ['Invoice 1042', 'Invoice 1041', 'Invoice 1040', 'Invoice 1039'].map(n => `<li><span>${n}</span><button class="ghost" type="button" aria-label="Delete ${n}">Delete</button></li>`).join(''); now.textContent = 'nothing yet'; now.className = ''; };
     const where = () => { const a = document.activeElement; if (a && st.contains(a)) { now.textContent = a.getAttribute('aria-label') || a.textContent; now.className = ''; } else { now.textContent = 'the page (lost)'; now.className = 'lost'; } };
-    ul.addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; const li = b.closest('li'), next = li.nextElementSibling || li.previousElementSibling; li.remove();
+    ul.addEventListener('click', e => { const b = e.target.closest('button'); if (!b || e.detail > 1) return; const li = b.closest('li'), next = li.nextElementSibling || li.previousElementSibling; li.remove();
       if (mode === 'kept' && next) $('button', next).focus(); else b.blur(); setTimeout(where, 30); });
     st.addEventListener('focusin', where);
     $$('.seg button', st).forEach(b => b.addEventListener('click', () => { mode = b.dataset.m; $$('.seg button', st).forEach(x => x.setAttribute('aria-pressed', x === b)); reset(); }));
@@ -273,7 +273,7 @@
   const pf=$('#pg-feed'),pb=$('#pg-btns');let pgi=0;
   function rp(){pf.innerHTML=Array.from({length:5},(_,i)=>{const k=pgi*5+i;return `<div class="it">#${k+1} ${titles[k%titles.length]}</div>`}).join('');
     pb.innerHTML=['‹',1,2,3,'›'].map(x=>`<button class="${x===pgi+1?'on':''}" data-p="${x}">${x}</button>`).join('')}
-  pb.addEventListener('click',e=>{const p=e.target.dataset.p;if(!p)return;pgi=p==='‹'?Math.max(0,pgi-1):p==='›'?Math.min(2,pgi+1):p-1;rp()});rp();
+  pb.addEventListener('click',e=>{const p=e.target.dataset.p;if(!p)return;pgi=p==='‹'?Math.max(0,pgi-1):p==='›'?Math.min(2,pgi+1):p-1;rp();pb.querySelector(`[data-p="${p}"]`).focus()});rp();
 
   // swipe deck
   const people=[['Ishita, 26','Loves trekking',"#f472b6,#be185d"],['Aarav, 28','Coffee and code',"#60a5fa,#1d4ed8"],['Zoya, 25','Painter',"#fbbf24,#ea580c"],['Vikram, 29','Plays the tabla',"#34d399,#047857"]];
@@ -293,7 +293,7 @@
   function say(t,who){const d=document.createElement('div');d.className='m '+who;d.textContent=t;log.appendChild(d);log.scrollTop=log.scrollHeight}
   const replies=['Thanks! I have passed that to the delivery team.','Sure. Your package is in Nagpur and on schedule.','Done. You will get an SMS with the new address.'];let ri=0;
   cf.addEventListener('submit',e=>{e.preventDefault();const t=cin.value.trim();if(!t)return;say(t,'u');cin.value='';setTimeout(()=>say(replies[ri++%3],'b'),600)});
-  $$('#chat-log .qr button').forEach(b=>b.addEventListener('click',()=>{say(b.textContent,'u');setTimeout(()=>say(replies[ri++%3],'b'),600)}));
+  $$('#chat-log .qr button').forEach(b=>b.addEventListener('click',e=>{if(e.detail>1)return;say(b.textContent,'u');setTimeout(()=>say(replies[ri++%3],'b'),600)}));
 
   // modal + toast
   const ov=$('#mo-ov'),toast=$('#mo-toast');let tt;

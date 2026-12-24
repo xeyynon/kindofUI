@@ -5,10 +5,10 @@
   const u = () => s.disabled = !t.value.trim(); t.addEventListener('input', () => { u(); t.style.height = 'auto'; t.style.height = Math.min(t.scrollHeight, 114) + 'px'; }); u();
   const say = (m, bad) => { st.textContent = m; st.classList.toggle('err', !!bad); r.hidden = !bad; };
   att.addEventListener('click', e => { const b = e.target.closest('button'); if (b) { b.closest('.fchip').remove(); $('#pb-a').focus(); } });
-  on('#pb-a', 'click', () => att.insertAdjacentHTML('beforeend', chip('notes.txt')));
+  on('#pb-a', 'click', e => e.detail > 1 || att.insertAdjacentHTML('beforeend', chip('notes.txt')));
   f.addEventListener('submit', e => { e.preventDefault(); if (!t.value.trim()) return;
     if (lost) { lost = false; say('Not sent. The connection dropped. Your text and files are still here.', true); return; }
-    say('Sent: "' + t.value.trim().slice(0, 40) + '"'); t.value = ''; att.innerHTML = ''; u(); });
+    say('Sent: "' + t.value.trim().slice(0, 40) + '"'); t.value = ''; att.innerHTML = ''; if (document.activeElement === s) t.focus(); u(); });
   t.addEventListener('keydown', e => { if (e.key === 'Enter' && !e.shiftKey) { e.preventDefault(); f.requestSubmit(); } });
   r.addEventListener('click', () => { f.requestSubmit(); t.focus({ preventScroll: true }); });
   $('.fail', f.parentNode).addEventListener('click', () => { if (!t.value.trim()) { t.value = 'Summarise this brief in 5 bullet points'; att.innerHTML = x; u(); } lost = true; f.requestSubmit(); });
@@ -22,7 +22,7 @@
   const run = (from, end) => { const f = document.activeElement; i = from; out.textContent = w.slice(0, i).join(' '); st.textContent = 'Writing the answer'; st.classList.remove('err'); c.classList.remove('off'); go.hidden = more.hidden = true; stop.hidden = false; if (f === go || f === more) stop.focus({ preventScroll: true }); clearInterval(tm);
     const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
     tm = setInterval(() => { i = calm ? end : i + 1; out.textContent = w.slice(0, i).join(' '); if (i >= end) end < w.length ? fin('The connection dropped. This is only the first part.', true) : fin('The answer is complete.'); }, 70); };
-  go.addEventListener('click', () => run(0, w.length)); more.addEventListener('click', () => run(i, w.length)); stop.addEventListener('click', () => fin('You stopped the answer.'));
+  go.addEventListener('click', () => run(0, w.length)); more.addEventListener('click', () => run(i, w.length)); stop.addEventListener('click', e => { if (e.detail < 2) fin('You stopped the answer.'); });
   $('.fail', out.closest('.s-strm')).addEventListener('click', () => run(0, 24));
   on('#st-cp', 'click', e => { const b = e.currentTarget; try { navigator.clipboard && navigator.clipboard.writeText(out.textContent).catch(() => {}); } catch (_) {} b.textContent = 'Copied'; setTimeout(() => b.textContent = 'Copy', 1400); });
 })();

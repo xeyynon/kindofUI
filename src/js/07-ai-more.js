@@ -25,12 +25,12 @@
       li.innerHTML = '<label><input type="checkbox"><b></b><span></span></label><button type="button" class="x"><svg viewBox="0 0 16 16" width="12" height="12" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="m4 4 8 8M12 4l-8 8"/></svg></button>';
       const c = $('input', li); c.checked = f.on; c.disabled = !!f.bad; $('b', li).textContent = f.n; $('span', li).textContent = f.d; $('span', li).classList.toggle('err', !!f.bad); $('.x', li).setAttribute('aria-label', 'Remove ' + f.n);
       c.addEventListener('change', () => { f.on = c.checked; sum(); });
-      $('.x', li).addEventListener('click', () => { L.splice(i, 1); draw(); sum(f.n + ' removed.'); add.focus({ preventScroll: true }); });
+      $('.x', li).addEventListener('click', e => { if (e.detail > 1) return; L.splice(i, 1); draw(); sum(f.n + ' removed.'); add.focus({ preventScroll: true }); });
       ul.append(li); }); er.hidden = !L.some(f => f.bad); };
   const mend = keep => { const k = L.findIndex(f => f.bad), f = L[k]; if (keep) Object.assign(f, { bad: false, on: true, d: '1 page', p: 9 }); else L.splice(k, 1); draw(); sum(keep ? 'The AI read it as a picture. The answer uses it now.' : f.n + ' removed.'); add.focus({ preventScroll: true }); };
   $('.read', s).addEventListener('click', () => mend(true)); $('.drop', s).addEventListener('click', () => mend(false));
   const sum = t => { const u = L.filter(f => f.on), p = u.reduce((a, f) => a + f.p, 0); bar.value = p; sp.textContent = p + '% of the space'; st.classList.remove('err'); st.textContent = t || (u.length ? 'The answer uses ' + u.length + (u.length > 1 ? ' sources.' : ' source.') : 'The answer uses no sources.'); add.disabled = L.length > 4; };
-  add.addEventListener('click', () => { const n = L.some(f => f.n === 'Site notes.txt') ? 'Floor plan.pdf' : 'Site notes.txt'; if (L.some(f => f.n === n)) return; L.push({ n, d: '1 page', p: 5, on: true }); draw(); sum(n + ' added.'); });
+  add.addEventListener('click', e => { if (e.detail > 1) return; const n = L.some(f => f.n === 'Site notes.txt') ? 'Floor plan.pdf' : 'Site notes.txt'; if (L.some(f => f.n === n)) return; L.push({ n, d: '1 page', p: 5, on: true }); draw(); sum(n + ' added.'); });
   $('.fail', s).addEventListener('click', () => { const k = L.findIndex(f => f.n === 'Signed scan.pdf'); if (k >= 0) L.splice(k, 1); if (L.length > 3) L.length = 3; L.push({ n: 'Signed scan.pdf', d: 'No text found', p: 0, on: false, bad: true }); draw(); sum('The answer does not use Signed scan.pdf.'); st.classList.add('err'); });
   draw(); sum();
 })();
@@ -55,7 +55,7 @@
   const V = [BASE]; let k = 0, good = 0;
   const draw = m => { t.value = V[k]; n.textContent = k + 1 + ' of ' + V.length; pv.disabled = !k; nx.disabled = k === V.length - 1; er.hidden = true; ch.hidden = false; st.classList.remove('err'); st.textContent = m || ''; };
   const push = (x, m) => { V.push(x); k = V.length - 1; draw(m); };
-  c.forEach((b, i) => b.addEventListener('click', () => push(MORE[i], SAID[i] + ' The old version is still here.')));
+  c.forEach((b, i) => b.addEventListener('click', e => e.detail > 1 || push(MORE[i], SAID[i] + ' The old version is still here.')));
   t.addEventListener('input', () => { V[k] = t.value; st.textContent = 'Your edit is saved in this version.'; });
   pv.addEventListener('click', () => { if (k) { k--; draw('Version ' + (k + 1)); if (!k) nx.focus({ preventScroll: true }); } }); nx.addEventListener('click', () => { if (k < V.length - 1) { k++; draw('Version ' + (k + 1)); if (k === V.length - 1) pv.focus({ preventScroll: true }); } });
   $('.fail', s).addEventListener('click', () => { good = k; push('Hi Rohan, the prints are ready! Have a look when you get a moment.'); ch.hidden = true; er.hidden = false; bk.textContent = 'Go back to version ' + (good + 1); st.textContent = 'This version lost the Thursday deadline.'; st.classList.add('err'); });
@@ -81,7 +81,7 @@
   const step = () => { if (k > 3) { on2 = false; btn('', false, true); st.textContent = 'The lunch is on Friday.'; return; } mark(k, 'Working', 'now'); st.textContent = $('span', li[k]).textContent;
     tm = setTimeout(() => { if (bad && k === 3) { bad = on2 = false; mark(3, 'Failed', 'err'); st.textContent = 'The caterer did not answer. The food is still ordered for Thursday.'; btn('', true, true); return; } mark(k, 'Done', 'ok'); k++; count(); step(); }, 700); };
   const start = () => { on2 = true; btn('Pause'); step(); }, clear = () => { clearTimeout(tm); on2 = false; k = 0; li.forEach((x, i) => mark(i, 'Waiting')); count(); };
-  go.addEventListener('click', () => { if (on2) { clearTimeout(tm); on2 = false; mark(k, 'Paused'); st.textContent = 'Paused. Nothing more happens until you continue.'; btn('Continue', false, k > 0); } else { if (go.textContent === 'Start') { bad = false; clear(); } start(); } });
+  go.addEventListener('click', e => { if (e.detail > 1) return; if (on2) { clearTimeout(tm); on2 = false; mark(k, 'Paused'); st.textContent = 'Paused. Nothing more happens until you continue.'; btn('Continue', false, k > 0); } else { if (go.textContent === 'Start') { bad = false; clear(); } start(); } });
   tr.addEventListener('click', start);
   sk.addEventListener('click', () => { mark(3, 'Skipped'); st.textContent = 'Skipped. Change the food order yourself.'; btn('', false, true); });
   un.addEventListener('click', () => { const told = $('em', li[2]).textContent === 'Done'; clear(); st.textContent = 'Undone. The lunch is on Thursday again.' + (told ? ' The 8 messages cannot come back.' : ''); btn('Start'); });
