@@ -1,0 +1,21 @@
+
+<article class="demo" id="tabletotal">
+  <div class="stage s-hdsum s-hon">
+    <div class="sw" role="radiogroup" aria-label="Version of this screen"><label><input type="radio" name="sum-v" value="misleading" checked><span>Misleading</span></label><label><input type="radio" name="sum-v" value="honest"><span>Honest</span></label></div>
+    <table>
+      <caption>Sales yesterday, area West</caption>
+      <thead><tr><th scope="col">Store</th><th scope="col">Sales</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">Hill Road</th><td>₹42,000</td></tr>
+        <tr><th scope="row">Lake View</th><td>₹38,500</td></tr>
+        <tr><th scope="row">Station</th><td>₹27,500</td></tr>
+      </tbody>
+      <tfoot>
+        <tr class="hon"><th scope="row">These 3 stores</th><td>₹1,08,000</td></tr>
+        <tr><th scope="row"><span class="mis">Total</span><span class="hon">All 8 stores, all areas</span></th><td>₹2,61,000</td></tr>
+      </tfoot>
+    </table>
+    <p class="say" role="status"><span class="mis"><b>Wrong decision:</b> The West team reports ₹2,61,000. Its 3 stores sold ₹1,08,000.</span><span class="hon"><b>Clear now:</b> The three rows add up to ₹1,08,000. The other number counts all areas.</span></p>
+  </div>
+  <div class="meta"><h3>Table total</h3><p>A total says what it adds up. When a filter hides rows, the total of the rows on the screen is not the total of everything. Name both totals. Switch between the two versions of the same sales report.</p><p class="seen" hidden></p></div>
+</article>

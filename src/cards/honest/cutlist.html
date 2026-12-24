@@ -1,0 +1,27 @@
+
+<article class="demo" id="cutlist">
+  <div class="stage s-hdcut s-hon">
+    <div class="sw" role="radiogroup" aria-label="Version of this screen"><label><input type="radio" name="cut-v" value="misleading" checked><span>Misleading</span></label><label><input type="radio" name="cut-v" value="honest"><span>Honest</span></label></div>
+    <table>
+      <caption>Orders to pack today</caption>
+      <thead><tr><th scope="col">Order</th><th scope="col">Size</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">1041</th><td>3 items</td></tr>
+        <tr><th scope="row">1042</th><td>1 item</td></tr>
+        <tr><th scope="row">1043</th><td>6 items</td></tr>
+        <tr><th scope="row">1044</th><td>2 items</td></tr>
+        <tr class="x" hidden><th scope="row">1045</th><td>4 items</td></tr>
+        <tr class="x" hidden><th scope="row">1046</th><td>1 item</td></tr>
+        <tr class="x" hidden><th scope="row">1047</th><td>2 items</td></tr>
+        <tr class="x" hidden><th scope="row">1048</th><td>5 items</td></tr>
+        <tr class="x" hidden><th scope="row">1049</th><td>1 item</td></tr>
+        <tr class="x" hidden><th scope="row">1050</th><td>3 items</td></tr>
+        <tr class="x" hidden><th scope="row">1051</th><td>2 items</td></tr>
+        <tr class="x" hidden><th scope="row">1052</th><td>1 item</td></tr>
+      </tbody>
+    </table>
+    <div class="ft hon"><span class="ct" role="status">Showing 4 of 12 orders</span><button type="button" class="more" aria-expanded="false">Show all 12</button></div>
+    <p class="say" role="status"><span class="mis"><b>Wrong decision:</b> The team packs 4 orders and goes home. The other 8 wait.</span><span class="hon"><b>Clear now:</b> 12 orders must go out today, not 4.</span></p>
+  </div>
+  <div class="meta"><h3>Results count for a cut list</h3><p>A screen often loads only the first part of a list. Say how much is on the screen and how much there is, such as "Showing 50 of 331". Put a way to see the rest next to it. Switch between the two versions of the same order list.</p><p class="seen" hidden></p></div>
+</article>

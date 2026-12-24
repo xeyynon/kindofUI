@@ -1,0 +1,18 @@
+
+<article class="demo" id="missingvalue">
+  <div class="stage s-hdmiss s-hon">
+    <div class="sw" role="radiogroup" aria-label="Version of this screen"><label><input type="radio" name="miss-v" value="misleading" checked><span>Misleading</span></label><label><input type="radio" name="miss-v" value="honest"><span>Honest</span></label></div>
+    <table>
+      <caption>Cold rooms at 14:20</caption>
+      <thead><tr><th scope="col">Room</th><th scope="col">Temperature</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">Dairy</th><td>4.1 °C</td></tr>
+        <tr><th scope="row">Fruit</th><td>6.3 °C</td></tr>
+        <tr><th scope="row">Fish</th><td><span class="mis">0 °C</span><span class="hon"><i aria-hidden="true">–</i> No reading. The sensor is off.</span></td></tr>
+        <tr><th scope="row">Drinks</th><td>7.0 °C</td></tr>
+      </tbody>
+    </table>
+    <p class="say" role="status"><span class="mis"><b>Wrong decision:</b> Someone turns the cooling in the fish room down, because 0 °C looks too cold.</span><span class="hon"><b>Clear now:</b> Nobody knows how cold the fish room is. Someone must go and look.</span></p>
+  </div>
+  <div class="meta"><h3>Missing value, not zero</h3><p>A value that nobody measured is not zero. Show a dash, and write the reason next to it in real words. A 0 says that somebody measured it. Switch between the two versions of the same list of cold rooms.</p><p class="seen" hidden></p></div>
+</article>

@@ -3,7 +3,7 @@
 const CAT = true;
 /* the section of a card, also while the card is open in the dialog */
 const SEC_OF = new Map($$('article.demo').map(a => [a, a.closest('section')])), secOf = a => SEC_OF.get(a);
-const LBL = { styles: 'visual styles', layouts: 'layouts', navigation: 'navigation patterns', interaction: 'components & UX patterns', ai: 'AI patterns', laws: 'UX laws', access: 'accessibility & motion', approaches: 'process & methods' };
+const LBL = { styles: 'visual styles', layouts: 'layouts', navigation: 'navigation patterns', interaction: 'components & UX patterns', ai: 'AI patterns', honest: 'honest data', laws: 'UX laws', access: 'accessibility & motion', approaches: 'process & methods' };
 const secs = $$('section.group'); let total = 0;
 const collections = secs.filter(s => LBL[s.id]); collections.forEach(s => { total += $$('article.demo', s).length; });
 $$('nav.index button[data-f]').forEach(b => { const s = collections.find(x => x.id === b.dataset.f); if (s) b.insertAdjacentHTML('beforeend', `<span class="kn">${$$('article.demo', s).length}</span>`); });
@@ -74,6 +74,14 @@ const AKA = {
   suggestedit: { 'suggested changes in the text': ['tracked changes', 'suggestion mode', 'redline'] },
   compareanswers: { 'compare two answers': ['side-by-side answers', 'a or b answer', 'response comparison'] },
   caret: { 'text cursor': ['insertion point'] },
+  missingvalue: { 'missing value': ['missing data', 'null value', 'data gap'] },
+  cutlist: { 'results count': ['record count', 'showing x of y', 'truncated list'] },
+  tabletotal: { 'table total': ['total row', 'summary row', 'grand total', 'subtotal'] },
+  emptyreason: { 'none, unknown or not applicable': ['N/A', 'empty cell', 'missing data code'] },
+  smallbase: { 'percentage with its base': ['base size', 'sample size', 'small sample'] },
+  estimate: { 'estimated value': ['approximate value', 'estimated reading'] },
+  staledata: { 'stale data mark': ['out-of-date data', 'data freshness', 'last updated time'] },
+  zerobase: { 'bar chart from zero': ['zero baseline', 'truncated axis', 'broken axis'] },
   cogload: { 'cognitive load': ['cognitive load theory'] },
   choiceoverload: { 'choice overload': ['overchoice'] },
   peakend: { 'peak-end rule': ['peak-end effect'] },

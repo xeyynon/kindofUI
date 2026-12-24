@@ -3,7 +3,7 @@
 window.kindofui = {
   build: (() => { try { return JSON.parse($('#kui-builds').textContent)[0].n; } catch (_) { return null; } })(),
   export() {
-    const SEC = { styles: 'Visual styles', layouts: 'Layouts', navigation: 'Navigation', interaction: 'Components and UX patterns', ai: 'AI patterns', laws: 'UX laws', access: 'Accessibility and motion', approaches: 'Process and methods' };
+    const SEC = { styles: 'Visual styles', layouts: 'Layouts', navigation: 'Navigation', interaction: 'Components and UX patterns', ai: 'AI patterns', honest: 'Honest data', laws: 'UX laws', access: 'Accessibility and motion', approaches: 'Process and methods' };
     const split = c => { const i = c.indexOf('\n/* CSS */\n'), j = c.indexOf('\n/* JS */\n'); return { html: c.slice(c.indexOf('\n') + 1, i), css: c.slice(i + 11, j < 0 ? undefined : j), js: j < 0 ? '' : c.slice(j + 10) }; };
     const patterns = $$('article.demo').map(a => {
       const m = $('.meta', a), sl = (($('.seen', m) || {}).textContent || '').trim(), u = UA[a.id] || [];
