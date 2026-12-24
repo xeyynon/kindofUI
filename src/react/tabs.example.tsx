@@ -13,7 +13,7 @@ export default function App() {
         { id: 'specs', label: 'Specs', content: 'Bluetooth 5.3 · 250 g · USB‑C fast charge' },
         { id: 'reviews', label: 'Reviews (214)', content: '★★★★½ "Best I\'ve owned for the price."' }
       ]} />
-
+      <br />
       <SegmentedControl label="Period" value={period} onValueChange={setPeriod}
         options={[{ value: 'day', label: 'Day' }, { value: 'week', label: 'Week' }, { value: 'month', label: 'Month' }]} />
       <p>{steps[period]}</p>
