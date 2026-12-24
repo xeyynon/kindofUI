@@ -124,7 +124,7 @@ function codeFor(st, states) {
   if (/\shidden(?=[\s>=])/.test(html) || /\.hidden\s*=[^=]|\.toggleAttribute\('hidden'/.test(js)) css.unshift('[hidden] { display: none !important; }'); let out = css.join('\n');
   /* what the page gives every demo for free, scoped to this demo so it cannot touch the page it is pasted into */
   const S = [...st.classList].find(c => /^s-/.test(c));
-  const base = S ? `/* base styles the site gives every demo (scoped to this demo) */\n.${S}, .${S} *, .${S} *::before, .${S} *::after { box-sizing: border-box; }\n.${S} { position: relative; height: 290px; border-bottom: 1px solid transparent; overflow: hidden; font: 15px/1.55 system-ui, sans-serif; color: #1f2430; color-scheme: light; }\n.${S} button { font: inherit; cursor: pointer; }\n` : '';
+  const base = S ? `/* base styles the site gives every demo (scoped to this demo) */\n.${S}, .${S} *, .${S} *::before, .${S} *::after { box-sizing: border-box; }\n.${S} { position: relative; height: 290px; border-bottom: 1px solid transparent; overflow: hidden auto; scrollbar-width: thin; overflow-wrap: break-word; font: 15px/1.55 system-ui, sans-serif; color: #1f2430; color-scheme: light; }\n.${S} button { font: inherit; cursor: pointer; }\n` : '';
   const used = Object.keys(TOKENS).filter(k => new RegExp('var\\(--' + k + '\\b').test(out + html));
   const tokenLine = used.length ? ':root { ' + used.map(k => '--' + k + ': ' + TOKENS[k] + ';').join(' ') + ' }\n' : '';
   const fonts = FONTS.filter(f => (tokenLine + out).includes(f));   /* includes the fonts that arrive through tokens such as --display */
