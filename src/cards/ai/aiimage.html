@@ -1,0 +1,17 @@
+<article class="demo" id="aiimage">
+  <div class="stage s-aiim s-aic s-ai">
+    <div class="im">
+      <svg class="ps" viewBox="0 0 150 200" role="img" aria-label="Poster"><rect class="sky" width="150" height="128" fill="#cfe3ea"/><circle class="sun" cx="112" cy="34" r="13" fill="#f4d58a"/><path d="M0 128h150v72H0z" fill="#2f6f86"/><path d="M0 140q19-7 37 0t38 0 37 0 38 0v8H0z" fill="#26596c"/><path d="M36 122h72l-12 18H48z" fill="#7a4a2b"/><path d="M71 40h3v82h-3z" fill="#5d3820"/><path class="sail" d="M77 44l34 70H77z" fill="#fbf7ee"/><path d="M68 58v56H44z" fill="#e9e1cf"/><text x="75" y="168" text-anchor="middle" font-size="17" font-weight="700" fill="#fff">Boat day</text><text class="dt" x="75" y="186" text-anchor="middle" font-size="12" fill="#fff">14 June, 10 AM</text><rect class="mk" fill="none" stroke="#1f2430" stroke-width="1.5" stroke-dasharray="4 3"/></svg>
+      <div class="ct">
+        <div class="pt" role="group" aria-label="Part to change"><button type="button" class="b" aria-pressed="true">Sail</button><button type="button" class="b" aria-pressed="false">Sky</button><button type="button" class="b" aria-pressed="false">Date</button></div>
+        <label for="im-i">What must change?</label><input id="im-i" autocomplete="off" readonly>
+        <button type="button" class="b p go">Change this part</button>
+        <button type="button" class="b un" hidden>Undo</button>
+        <p class="st" role="status"></p>
+        <div class="er" hidden><button type="button" class="b p fx">Put the date back</button><button type="button" class="b bk">Go back</button></div>
+      </div>
+    </div>
+    <div class="bad"><button type="button" class="fail">Make it fail: the date changes too</button><span>Scripted demo</span></div>
+  </div>
+  <div class="meta"><h3>Change one part of a picture</h3><p>People mark one part of a picture that the AI made and say what must change there. The AI makes a new picture and keeps the rest. A line says what changed, and Undo brings the old picture back. An edit can also change a part that nobody marked. Then the screen names that change and offers to repair it. Click Sail, Sky or Date, and then Change this part. Click Make it fail to lose the date.</p><p class="seen"><b>Seen in:</b> ChatGPT, Midjourney.</p></div>
+</article>

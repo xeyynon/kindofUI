@@ -1,0 +1,62 @@
+/* ---------- AI cards about other apps, time, sharing, rules and pictures. The shared parts are in s-aic (17-ai-chats.css). ---------- */
+.s-aiac select,.s-aisc select{height:30px;border:1px solid #868e9c;border-radius:6px;padding:0 6px;font:13px var(--body);color:#1f2430;background:#fff}
+.s-aiac select:disabled{opacity:1;color:#5b6475;background:#f3f5f8;border-color:#c9ced8}
+
+.s-aiac .t{font-size:15px}
+.s-aiac .wy{color:#475063}
+.s-aiac .ls{border-bottom:1px solid #e9ecf1}
+.s-aiac .ls label{display:flex;align-items:center;justify-content:space-between;gap:10px;min-height:39px;border-top:1px solid #e9ecf1}
+.s-aiac .ls span{min-width:0;overflow-wrap:anywhere}
+.s-aiac select{width:138px;flex:none}
+.s-aiac .st{min-height:39px}
+
+.s-aisc .hd{min-height:30px}
+.s-aisc .hd b{min-width:0;font-size:15px;overflow-wrap:anywhere}
+.s-aisc .tk{color:#475063;overflow-wrap:anywhere}
+.s-aisc .we{display:flex;flex-wrap:wrap;gap:6px 10px}
+.s-aisc .nx{font-weight:500}
+.s-aisc li{display:flex;flex-wrap:wrap;justify-content:space-between;gap:0 10px;padding:5px 0;border-top:1px solid #e9ecf1}
+.s-aisc li:last-child{border-bottom:1px solid #e9ecf1}
+.s-aisc li span:first-child{color:#475063;white-space:nowrap}
+.s-aisc li .err{font-weight:600}
+
+.s-aibg{gap:10px}
+.s-aibg .jb{display:flex;align-items:center;gap:10px;padding:0 0 10px;border-bottom:1px solid #d6dae1}
+.s-aibg .jb>span{flex:1;min-width:0;overflow-wrap:anywhere}
+.s-aibg .jl{display:block}
+.s-aibg .jl.err{color:#b42318}
+.s-aibg .ask{display:flex;flex-wrap:wrap;gap:6px}
+.s-aibg .lg,.s-aibg .rp{display:grid;grid-template-columns:minmax(0,1fr);gap:10px}
+.s-aibg .q{overflow-wrap:anywhere}
+.s-aibg .an{font-size:14px;overflow-wrap:anywhere}
+.s-aibg .rp .t{font-size:15px}
+.s-aibg .nx{align-self:end}
+
+.s-aish ol{margin:0;padding:0;list-style:none;border:1px solid #d6dae1;border-radius:8px}
+.s-aish li{padding:4px 10px;overflow-wrap:anywhere}
+.s-aish li+li{border-top:1px solid #e9ecf1}
+.s-aish li.hit{color:#b42318}
+.s-aish li.out{color:#5b6475;text-decoration:line-through}
+.s-aish .wh{color:#475063}
+.s-aish .lk{display:flex;gap:6px}
+.s-aish .lk input{flex:1}
+
+.s-airu{gap:7px}
+.s-airu>label{font-weight:600}
+.s-airu .use{display:flex;align-items:center;gap:6px;min-height:28px;white-space:nowrap}
+.s-airu .use input{width:15px;height:15px;margin:0}
+.s-airu textarea{height:46px;padding:4px 10px;resize:none;line-height:1.4}
+.s-airu .q{overflow-wrap:anywhere}
+.s-airu .an{font-size:14px;line-height:1.4;overflow-wrap:anywhere}
+.s-airu .by{font-size:12px;color:#5b6475}
+.s-airu .by.err{font-size:13px;color:#b42318}
+
+.s-aiim .im{display:grid;grid-template-columns:minmax(88px,190px) minmax(148px,1fr);gap:14px;align-items:start}
+.s-aiim .ps{display:block;width:100%;height:auto;border-radius:4px}
+.s-aiim .ps text{font-family:var(--body)}
+.s-aiim .ct{display:grid;grid-template-columns:minmax(0,1fr);gap:8px;justify-items:start}
+.s-aiim .b{white-space:normal;text-align:left}
+.s-aiim .pt{display:flex;flex-wrap:wrap;gap:6px}
+.s-aiim .pt [aria-pressed="true"]{background:#1f2430;border-color:#1f2430;color:#fff}
+.s-aiim .er{display:flex;flex-wrap:wrap;gap:6px}
+@media (max-width:360px){.s-aiim .im{grid-template-columns:88px minmax(0,1fr);gap:12px}}
