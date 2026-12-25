@@ -28,10 +28,12 @@ export type NotificationsProps = Omit<ComponentProps<'div'>, 'children'> & {
   align?: 'start' | 'end';
   /** Shows when there are no items. */
   empty?: ReactNode;
+  /** Hidden text before an unread item. The eye sees the colour. */
+  unreadLabel?: string;
 };
 
 /** A bell with the number of unread items, and the list that it shows and hides. */
-export function Notifications({ items, onMarkAllRead, open, defaultOpen = false, onOpenChange, align = 'end', empty = 'Nothing new.', className = '', ...rest }: NotificationsProps) {
+export function Notifications({ items, onMarkAllRead, open, defaultOpen = false, onOpenChange, align = 'end', empty = 'Nothing new.', unreadLabel = 'Unread', className = '', ...rest }: NotificationsProps) {
   const id = useId();
   const [own, setOwn] = useState(defaultOpen);
   const bell = useRef<HTMLButtonElement>(null);
@@ -56,7 +58,7 @@ export function Notifications({ items, onMarkAllRead, open, defaultOpen = false,
           {items.map(i => (
             <div key={i.id} className={i.unread ? 'nt un' : 'nt'}>
               <i aria-hidden="true" style={{ background: i.color ?? '#475569' }}>{i.sign}</i>
-              <span><span>{i.text}</span><small>{i.time}</small></span>
+              <span><span>{i.unread && <span className="vh">{unreadLabel}. </span>}{i.text}</span><small>{i.time}</small></span>
             </div>
           ))}
           {!items.length && <div className="nt">{empty}</div>}

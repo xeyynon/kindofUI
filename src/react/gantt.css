@@ -1,0 +1,5 @@
+@root { .s-cht: gone; .s-chb: gone; }
+.kui-gantt { min-height: drop; padding: drop; width: 100%; }
+.kui-gantt .t { background: linear-gradient(90deg, var(--grid) 1px, transparent 1px) 0/var(--step); }
+.kui-gantt .x { position: absolute; font-size: 11px; line-height: 1.4; color: var(--soft); white-space: nowrap; }
+.kui-gantt .sl input:focus-visible { outline: 2px solid #1d4ed8; outline-offset: 2px; }

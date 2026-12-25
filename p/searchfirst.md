@@ -14,7 +14,7 @@ A big search box is the main way to navigate, with recent searches and live sugg
   - People do not know the name, only the facts: [Faceted search & filters](facets.md)
 - **Make it work for everyone:**
   - Give the box a name in the code when it has no visible label. WCAG 2.2, Name, Role, Value (4.1.2). The demo does this.
-  - Say how many results there are when the list changes. WCAG 2.2, Status Messages (4.1.3). The demo does not do this yet.
+  - Say how many results there are when the list changes. WCAG 2.2, Status Messages (4.1.3). The demo does this.
 - **Seen in:** Google, Airbnb, Spotlight, recipe and help sites
 - **Use it in a real product:** [DevDocs](https://devdocs.io/). On a computer, type flex and press Enter. Checked on 2026-12-24.
 - **Source (expert advice):** [Nielsen Norman Group, Search: Visible and Simple](https://www.nngroup.com/articles/search-visible-and-simple/#:~:text=On%20homepages%2C%20search%20should%20be%20a%20type%2Din%20field%20and%20not%20a%20link): "On homepages, search should be a type-in field and not a link." It backs: "A big search box is the main way to navigate". It backs the visible box. That search can lead the whole site is our opinion. Quote found on 2026-12-24.
@@ -42,7 +42,7 @@ Use something else when:
 - People do not know the name, only the facts: Faceted search & filters
 Make it work for everyone:
 - Give the box a name in the code when it has no visible label. WCAG 2.2, Name, Role, Value (4.1.2). The demo does this.
-- Say how many results there are when the list changes. WCAG 2.2, Status Messages (4.1.3). The demo does not do this yet.
+- Say how many results there are when the list changes. WCAG 2.2, Status Messages (4.1.3). The demo does this.
 Seen in: Google, Airbnb, Spotlight, recipe and help sites
 Source: Expert advice, Nielsen Norman Group, "Search: Visible and Simple": "On homepages, search should be a type-in field and not a link." It backs: "A big search box is the main way to navigate". It backs the visible box. That search can lead the whole site is our opinion. https://www.nngroup.com/articles/search-visible-and-simple/ (quote found on 24 Dec 2026)
 Browser support: Works in all major browsers (Baseline Widely available). Browsers support every web feature that the site found in this code.
@@ -78,6 +78,7 @@ Copy and adapt the code. Most of the CSS applies only to this demo. Your page sh
     <div class="sb"><span>⌕</span><input id="sf-in" placeholder="Search recipes, chefs, ingredients" aria-label="Search recipes" autocomplete="off"></div>
     <div class="rc"><small>Recent:</small><button>paneer</button><button>dal makhani</button><button>chai</button></div>
     <ul id="sf-list"></ul>
+    <span class="vh" role="status"></span>
   </div>
 ```
 
@@ -105,6 +106,7 @@ Copy and adapt the code. Most of the CSS applies only to this demo. Your page sh
 .s-sf li { padding: 5px 10px; border-radius: 6px; display: flex; flex-wrap: wrap; gap: 0 8px; justify-content: space-between; }
 .s-sf li span { color: #6e6e6e; font-size: 10px; }
 .s-sf li:hover { background: #f3f4f7; }
+.s-sf .vh { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
 ```
 
 ### JavaScript
@@ -123,8 +125,9 @@ document.querySelectorAll('.s-sf:not([data-started])').forEach(demo => {
   (() => { const d = [['Paneer butter masala', 'Recipe'], ['Palak paneer', 'Recipe'], ['Paneer', 'Ingredient'], ['Pav bhaji', 'Recipe'], ['Poha', 'Recipe'], ['Masala chai', 'Recipe'], ['Chef Anita Rao', 'Chef'], ['Dal makhani', 'Recipe'], ['Dosa batter', 'Recipe'], ['Chef Rohan Iyer', 'Chef'], ['Peas', 'Ingredient'], ['Quick breakfast ideas', 'Collection']];
     const i = $('#sf-in'), ul = $('#sf-list'); if (!i) return;
     const r = () => { const q = i.value.trim().toLowerCase(); const f = q ? d.filter(x => x[0].toLowerCase().includes(q)).slice(0, 4) : d.slice(0, 3);
-      ul.innerHTML = (q ? '' : '<li style="color:#6e6e6e;font-size:10px">Trending</li>') + (f.length ? f.map(x => `<li><b style="font-weight:500">${x[0]}</b><span>${x[1]}</span></li>`).join('') : '<li style="color:#6e6e6e">No results. Try "paneer" or "chai".</li>'); };
-    i.addEventListener('input', r); $$('.s-sf .rc button').forEach(b => b.addEventListener('click', () => { i.value = b.textContent; r(); i.focus(); })); r();
+      ul.innerHTML = (q ? '' : '<li style="color:#6e6e6e;font-size:10px">Trending</li>') + (f.length ? f.map(x => `<li><b style="font-weight:500">${x[0]}</b><span>${x[1]}</span></li>`).join('') : '<li style="color:#6e6e6e">No results. Try "paneer" or "chai".</li>'); return q ? f.length === 1 ? '1 result' : (f.length || 'No') + ' results' : ''; };
+      const say = $('.s-sf [role=status]'), go = () => { say.textContent = r(); };
+    i.addEventListener('input', go); $$('.s-sf .rc button').forEach(b => b.addEventListener('click', () => { i.value = b.textContent; go(); i.focus(); })); r();
   })();
 });
 ```

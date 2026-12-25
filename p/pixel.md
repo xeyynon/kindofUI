@@ -12,7 +12,8 @@ Chunky square pixels, limited palettes, pixel fonts and stepped button edges, li
   - People read more than a few lines: [Editorial / typography-led](editorial.md)
   - You want old computer windows: [Retro / Y2K / pixel](retro.md)
 - **Make it work for everyone:**
-  - Say the number of lives in text too. Small hearts alone say nothing to screen readers. WCAG 2.2, Non-text Content (1.1.1). The demo does not do this yet.
+  - Say the number of lives in text too. Small hearts alone say nothing to screen readers. WCAG 2.2, Non-text Content (1.1.1). The demo does this.
+- **Lowest text contrast in this demo:** 5.3 to 1 (rule: 4.5). Measured with nothing pressed, at 1280 and 390 px, in Chromium 158 on Windows, 25 December 2026.
 - **Seen in:** Stardew Valley, Undertale, Shovel Knight, Dead Cells
 - **Source (origin):** [The History of the Web, Pixel Art Finds Its Home on the Web](https://thehistoryoftheweb.com/pixel-art-sites/#:~:text=they%20coined%20the%20phrase): "they coined the phrase “Pixel Art” to describe it".  "They" are Adele Goldberg and Robert Flegal, in 1982. Quote found on 2026-12-24.
 - **About the source:** The source tells where this comes from. The advice is our opinion.
@@ -29,7 +30,8 @@ Use something else when:
 - People read more than a few lines: Editorial / typography-led
 - You want old computer windows: Retro / Y2K / pixel
 Make it work for everyone:
-- Say the number of lives in text too. Small hearts alone say nothing to screen readers. WCAG 2.2, Non-text Content (1.1.1). The demo does not do this yet.
+- Say the number of lives in text too. Small hearts alone say nothing to screen readers. WCAG 2.2, Non-text Content (1.1.1). The demo does this.
+Lowest text contrast in this demo: 5.3 to 1 (rule: 4.5). Measured with nothing pressed, at 1280 and 390 px, in Chromium 158 on Windows, 25 December 2026.
 Seen in: Stardew Valley, Undertale, Shovel Knight, Dead Cells
 Source: Origin, The History of the Web, "Pixel Art Finds Its Home on the Web": "they coined the phrase “Pixel Art” to describe it". "They" are Adele Goldberg and Robert Flegal, in 1982. https://thehistoryoftheweb.com/pixel-art-sites/ (quote found on 24 Dec 2026) The source tells where this comes from. The advice is our opinion.
 Browser support: Works in all major browsers (Baseline Widely available). Browsers support every web feature that the site found in this code.
@@ -53,7 +55,7 @@ Copy and adapt the code. The CSS applies only to this demo. It does not change t
 
 ```html
 <div class="stage s-pix">
-    <div class="hud"><span><i class="ht"></i><i class="ht"></i><i class="ht e"></i></span><span>◉ ×042</span></div>
+    <div class="hud"><span role="img" aria-label="2 of 3 lives"><i class="ht"></i><i class="ht"></i><i class="ht e"></i></span><span>◉ ×042</span></div>
     <b class="ttl">WORLD 1-2</b>
     <div class="menu"><button class="pb on">▶ CONTINUE</button><button class="pb">NEW GAME</button><button class="pb">OPTIONS</button></div>
   </div>

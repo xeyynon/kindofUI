@@ -14,7 +14,7 @@ Rows of records with a sticky header. Each column header sorts the rows when you
   - People read the items from top to bottom and compare nothing: [List and divider](list.md)
 - **Make it work for everyone:**
   - Say the order of the sorted column with aria-sort, not only with an arrow. ARIA APG, Table. The demo does this.
-  - Give the table a caption, so people know which data comes next. WCAG 2.2, Info and Relationships (1.3.1). The demo does not do this yet.
+  - Give the table a caption, so people know which data comes next. WCAG 2.2, Info and Relationships (1.3.1). The demo does this.
   - On a phone, only the table may scroll sideways, not the whole page. WCAG 2.2, Reflow (1.4.10).
 - **Seen in:** Google Sheets, Airtable, admin panels, analytics tools
 - **Use it in a real product:** [Our World in Data](https://ourworldindata.org/grapher/life-expectancy?tab=table). Press the 2023 column header twice. Checked on 2026-12-24.
@@ -52,7 +52,7 @@ Use something else when:
 - People read the items from top to bottom and compare nothing: List and divider
 Make it work for everyone:
 - Say the order of the sorted column with aria-sort, not only with an arrow. ARIA APG, Table. The demo does this.
-- Give the table a caption, so people know which data comes next. WCAG 2.2, Info and Relationships (1.3.1). The demo does not do this yet.
+- Give the table a caption, so people know which data comes next. WCAG 2.2, Info and Relationships (1.3.1). The demo does this.
 - On a phone, only the table may scroll sideways, not the whole page. WCAG 2.2, Reflow (1.4.10).
 Seen in: Google Sheets, Airtable, admin panels, analytics tools
 Source: Expert advice, Nielsen Norman Group, "Data Tables: Four Major User Tasks": "Tables are most effective when they allow users to easily compare data". It backs this use: "Many records to compare across columns". https://www.nngroup.com/articles/data-tables/ (quote found on 24 Dec 2026) Platform guide, U.S. Web Design System, "Table": "numerical data across many columns can be easier to understand if the table scrolls horizontally". It backs this warning: "Phones, unless the table scrolls sideways". For rows of a directory, the same page prefers stacked rows, but not together with a sort. https://designsystem.digital.gov/components/table/ (quote found on 24 Dec 2026)
@@ -90,14 +90,14 @@ Copy and adapt the code. The CSS applies only to this demo. It does not change t
 ### HTML
 
 ```html
-<div class="stage s-tbl"><div class="wrap2"><table id="tbl"><thead><tr><th><button>Name</button></th><th><button>Team</button></th><th class="n"><button>Tasks</button></th><th class="n"><button>On time</button></th></tr></thead><tbody></tbody></table></div></div>
+<div class="stage s-tbl"><div class="wrap2"><table id="tbl"><caption class="vh">Team members, their tasks and how many are on time</caption><thead><tr><th><button>Name</button></th><th><button>Team</button></th><th class="n"><button>Tasks</button></th><th class="n"><button>On time</button></th></tr></thead><tbody></tbody></table></div></div>
 ```
 
 ### CSS
 
 ```css
 /* the tag styles of your page do not change this demo */
-.s-tbl :where(button, table, thead, tbody, tr, th, td) { all: revert; }
+.s-tbl :where(button, table, caption, thead, tbody, tr, th, td) { all: revert; }
 /* base styles the site gives every demo (scoped to this demo) */
 .s-tbl, .s-tbl *, .s-tbl *::before, .s-tbl *::after { box-sizing: border-box; }
 .s-tbl { position: relative; height: 290px; border-bottom: 1px solid transparent; overflow: hidden auto; overflow-wrap: break-word; font: 15px/1.55 system-ui, sans-serif; color: #1f2430; color-scheme: light; }
@@ -113,6 +113,7 @@ Copy and adapt the code. The CSS applies only to this demo. It does not change t
 .s-tbl th[aria-sort="descending"] button::after { content: " ▼"; color: #3557e0; }
 .s-tbl td { padding: 7px 10px; border-bottom: 1px solid #f1f2f5; white-space: nowrap; }
 .s-tbl tr:hover td { background: #fafbff; }
+.s-tbl .vh { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
 ```
 
 ### JavaScript

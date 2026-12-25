@@ -267,7 +267,7 @@ Real key presses in Chromium 158 on Windows, 25 December 2026. Not tested: other
 
   // time picker: a list of usual times and a field that reads what people type
   (() =&gt; { const s = demo; const f = $('.f', s), inp = $('input', s), ul = $('ul', s), m = $('.m', s), two = n =&gt; String(n).padStart(2, '0'), times = []; for (let t = 480; t &lt;= 1080; t += 30) times.push(two(Math.floor(t / 60)) + ':' + two(t % 60)); let at = -1;
-    const read = v =&gt; { const x = /^(\d{1,2})(?:[\s:.h]*(\d{2}))?\s*(am|pm|a|p)?\.?$/i.exec(v.trim().replace(/^(\d{1,2})(\d{2})(?!\d)/, '$1:$2')); if (!x) return null; let h = +x[1]; const n = +(x[2] || 0), p = (x[3] || '')[0]; if (p &amp;&amp; (h &lt; 1 || h &gt; 12)) return null; if (p) h = h % 12 + (/p/i.test(p) ? 12 : 0); return h &lt; 24 &amp;&amp; n &lt; 60 ? two(h) + ':' + two(n) : null; };
+    const read = v =&gt; { const x = /^(\d{1,2})(?:\s*h|[\s:.h]*(\d{2}))?\s*(am|pm|a|p)?\.?$/i.exec(v.trim().replace(/^(\d{1,2})(\d{2})(?!\d)/, '$1:$2')); if (!x) return null; let h = +x[1]; const n = +(x[2] || 0), p = (x[3] || '')[0]; if (p &amp;&amp; (h &lt; 1 || h &gt; 12)) return null; if (p) h = h % 12 + (/p/i.test(p) ? 12 : 0); return h &lt; 24 &amp;&amp; n &lt; 60 ? two(h) + ':' + two(n) : null; };
     const mark = i =&gt; { at = i; [...ul.children].forEach((li, k) =&gt; { li.setAttribute('aria-selected', k === i); if (k === i) { inp.setAttribute('aria-activedescendant', li.id); ul.scrollTop = li.offsetTop - 50; } }); if (i &lt; 0) inp.removeAttribute('aria-activedescendant'); };
     const open = some =&gt; { const v = inp.value.replace(/\D/g, ''), hit = some &amp;&amp; v ? times.filter(t =&gt; t.replace(':', '').startsWith(v) || t.replace(':', '').startsWith('0' + v)) : times; ul.replaceChildren(...hit.map((t, i) =&gt; { const li = document.createElement('li'); li.id = ul.id + '-' + i; li.setAttribute('role', 'option'); li.textContent = t; return li; })); ul.hidden = !hit.length; inp.setAttribute('aria-expanded', !!hit.length); mark(some ? -1 : hit.indexOf(read(inp.value))); };
     const close = () =&gt; { ul.hidden = true; inp.setAttribute('aria-expanded', 'false'); mark(-1); };
@@ -280,15 +280,124 @@ Real key presses in Chromium 158 on Windows, 25 December 2026. Not tested: other
 });</code></pre></div>
 </div>
 <div data-k-fw="React" hidden>
-<p>This card has no React component yet. The file below is a custom element, and you can use it in a React app.</p>
-<div class="k-code"><div class="k-ch"><h3>Install</h3><button type="button" class="k-btn" data-k-copy aria-label="Copy Install">Copy</button></div><pre tabindex="0" role="region" aria-label="Install" class="k-wrap"><code>npx shadcn add https://kindofui.vercel.app/r/timepicker.json</code></pre></div>
-<p>Run the command in the folder of your project. It adds one file: <code>src/kindofui/timepicker.js</code>. <a href="/parts/timepicker.js" download>Or download the file.</a></p>
-<div class="k-code"><div class="k-ch"><h3>Use in React</h3><button type="button" class="k-btn" data-k-copy aria-label="Copy Use in React">Copy</button></div><pre tabindex="0" role="region" aria-label="Use in React" class="k-wrap"><code>import './kindofui/timepicker.js';
+<div class="k-code"><div class="k-ch"><h3>Install</h3><button type="button" class="k-btn" data-k-copy aria-label="Copy Install">Copy</button></div><pre tabindex="0" role="region" aria-label="Install" class="k-wrap"><code>npx shadcn add https://kindofui.vercel.app/r/react-timepicker.json</code></pre></div>
+<p>Run the command in the folder of your project. It adds two files to src/kindofui/react: timepicker.tsx and timepicker.css.</p>
+<div class="k-code"><div class="k-ch"><h3>Example</h3><button type="button" class="k-btn" data-k-copy aria-label="Copy Example">Copy</button></div><pre tabindex="0" role="region" aria-label="Example"><code>import { TimePicker } from './kindofui/react/timepicker';
 
 export default function App() {
-  return &lt;kui-timepicker /&gt;;
+  return &lt;TimePicker label=&quot;When do you bring the bike?&quot; hint=&quot;We are open from 08:00 to 18:00.&quot; from=&quot;08:00&quot; to=&quot;18:00&quot; defaultValue=&quot;09:30&quot; required message={time =&gt; `See you at ${time}.`}
+    texts={{ outside: (time, from, to) =&gt; `We are closed at ${time}. Choose a time from ${from} to ${to}.` }} /&gt;;
 }</code></pre></div>
-<p>This is a custom element: one file that makes a new HTML tag. The text and data are fixed until you edit the file. The CSS of your page does not style the parts inside it. A value that a person enters does not go out with your form.</p>
+<div class="k-code"><div class="k-ch"><h3>timepicker.tsx</h3><button type="button" class="k-btn" data-k-copy aria-label="Copy timepicker.tsx">Copy</button></div><pre tabindex="0" role="region" aria-label="timepicker.tsx"><code>// Time picker, from kindofui: https://kindofui.vercel.app/patterns/timepicker
+// SPDX-License-Identifier: MIT-0
+'use client';
+import { useEffect, useId, useRef, useState } from 'react';
+import type { ComponentProps, KeyboardEvent, ReactNode } from 'react';
+import './timepicker.css';
+
+const TEXTS = {
+  list: 'Times', open: 'Show the times', wrong: 'Enter a time, such as 09:30 or 2 pm.',
+  outside: (time: string, from: string, to: string) =&gt; `${time} is not possible. Choose a time from ${from} to ${to}.`
+};
+
+export type TimePickerProps = Omit&lt;ComponentProps&lt;'input'&gt;, 'value' | 'defaultValue' | 'size' | 'step'&gt; &amp; {
+  label: ReactNode;
+  hint?: ReactNode;
+  /** The first and the last time, for example &quot;08:00&quot; and &quot;18:00&quot;. */
+  from?: string;
+  to?: string;
+  /** The minutes between two times in the list. People can type other times. */
+  step?: number;
+  /** A time such as &quot;09:30&quot;, or null. Leave it out, and the component keeps the time itself. */
+  value?: string | null;
+  defaultValue?: string | null;
+  /** Gets null when the field is empty or has no possible time. */
+  onValueChange?: (time: string | null) =&gt; void;
+  /** The line below the field for a good time, for example &quot;See you at 09:30.&quot; */
+  message?: (time: string) =&gt; ReactNode;
+  /** Your own words, for example for another language. */
+  texts?: Partial&lt;typeof TEXTS&gt;;
+};
+
+const two = (n: number) =&gt; String(n).padStart(2, '0'), minutes = (time: string) =&gt; Number(time.slice(0, 2)) * 60 + Number(time.slice(3));
+
+/** Reads what people type: &quot;9:30&quot;, &quot;930&quot;, &quot;9.30&quot;, &quot;9h30&quot;, &quot;17h&quot;, &quot;2 pm&quot;. Gives &quot;09:30&quot; or null. */
+function read(text: string) {
+  const x = /^(\d{1,2})(?:[\s:.h]*(\d{2}))?\s*h?\s*(am|pm|a|p)?\.?$/i.exec(text.trim());
+  if (!x) return null;
+  const half = x[3]?.[0]?.toLowerCase(), hour = Number(x[1]), minute = Number(x[2] ?? 0);
+  if (half &amp;&amp; (hour &lt; 1 || hour &gt; 12)) return null;
+  const h = half ? hour % 12 + (half === 'p' ? 12 : 0) : hour;
+  return h &lt; 24 &amp;&amp; minute &lt; 60 ? `${two(h)}:${two(minute)}` : null;
+}
+
+/** A text field with a list of usual times. The arrow keys go through the list, Enter takes a time, Escape closes the list. */
+export function TimePicker({ label, hint, from = '00:00', to = '23:59', step = 30, value, defaultValue = null, onValueChange, message, texts, id, className = '', ...rest }: TimePickerProps) {
+  const t = { ...TEXTS, ...texts }, own = useId(), field = id ?? own, input = useRef&lt;HTMLInputElement&gt;(null), list = useRef&lt;HTMLUListElement&gt;(null);
+  const [text, setText] = useState(value ?? defaultValue ?? ''), [checked, setChecked] = useState(text), [shown, setShown] = useState&lt;readonly string[]&gt;([]), [at, setAt] = useState(-1), [seen, setSeen] = useState(value);
+  if (value !== seen) { setSeen(value); if (value !== undefined &amp;&amp; (value ?? '') !== (read(checked) ?? '')) { setText(value ?? ''); setChecked(value ?? ''); } }
+  const times = Array.from({ length: Math.max(0, Math.floor((minutes(to) - minutes(from)) / step) + 1) }, (_, i) =&gt; { const m = minutes(from) + i * step; return `${two(Math.floor(m / 60))}:${two(m % 60)}`; });
+  const judge = (words: string) =&gt; {
+    const time = read(words), outside = !!time &amp;&amp; (time &lt; from || time &gt; to);
+    if (!words.trim() &amp;&amp; !rest.required) return { time: null, bad: false, say: null };
+    return !time ? { time: null, bad: true, say: t.wrong } : outside ? { time: null, bad: true, say: t.outside(time, from, to) } : { time, bad: false, say: message?.(time) };
+  };
+  const now = judge(checked), open = shown.length &gt; 0;
+
+  useEffect(() =&gt; { const box = list.current, row = box?.children[at] as HTMLElement | undefined; if (box &amp;&amp; row) box.scrollTop = row.offsetTop - 50; }, [at, shown]);
+
+  const show = (words?: string) =&gt; {
+    const digits = words?.replace(/\D/g, ''), hit = digits ? times.filter(x =&gt; x.replace(':', '').startsWith(digits) || x.replace(':', '').startsWith(`0${digits}`)) : times;
+    setShown(hit);
+    setAt(words === undefined ? hit.indexOf(read(text) ?? '') : -1);
+  };
+  const close = () =&gt; { setShown([]); setAt(-1); };
+  const done = (words: string) =&gt; { close(); setText(read(words) ?? words); setChecked(words); const next = judge(words).time; if (next !== now.time) onValueChange?.(next); };
+  const onKeyDown = (e: KeyboardEvent) =&gt; {
+    const n = shown.length;
+    if (e.key === 'ArrowDown' || e.key === 'ArrowUp') { e.preventDefault(); if (!open) show(); else setAt(e.key === 'ArrowDown' ? (at + 1) % n : at &lt;= 0 ? n - 1 : at - 1); }
+    else if (e.key === 'Enter') { if (open || text !== checked) e.preventDefault(); done(shown[at] ?? text); }
+    else if (e.key === 'Escape' &amp;&amp; open) { e.preventDefault(); e.stopPropagation(); close(); }
+  };
+
+  return (
+    &lt;div className={`kui-timepicker ${className}`.trim()}&gt;
+      &lt;label htmlFor={field}&gt;{label}&lt;/label&gt;
+      {hint &amp;&amp; &lt;p className=&quot;hi&quot; id={`${field}-h`}&gt;{hint}&lt;/p&gt;}
+      &lt;div className={now.bad ? 'f bad' : 'f'}&gt;
+        &lt;input {...rest} id={field} ref={input} role=&quot;combobox&quot; aria-expanded={open} aria-controls={`${field}-l`} aria-autocomplete=&quot;list&quot; aria-activedescendant={at &lt; 0 ? undefined : `${field}-${at}`} aria-invalid={now.bad || undefined} aria-describedby={`${hint ? `${field}-h ` : ''}${field}-m`} autoComplete=&quot;off&quot; value={text}
+          onChange={e =&gt; { setText(e.target.value); show(e.target.value); }} onBlur={() =&gt; done(text)} onKeyDown={onKeyDown} /&gt;
+        &lt;button type=&quot;button&quot; className=&quot;op&quot; tabIndex={-1} aria-label={t.open} onMouseDown={e =&gt; e.preventDefault()} onClick={() =&gt; { if (open) close(); else { input.current?.focus(); show(); } }}&gt;&lt;svg viewBox=&quot;0 0 20 20&quot; aria-hidden=&quot;true&quot;&gt;&lt;path d=&quot;M10 5.5V10l3 2M17 10a7 7 0 1 1-14 0 7 7 0 0 1 14 0&quot; fill=&quot;none&quot; stroke=&quot;currentColor&quot; strokeWidth=&quot;1.6&quot; strokeLinecap=&quot;round&quot; /&gt;&lt;/svg&gt;&lt;/button&gt;
+        &lt;ul role=&quot;listbox&quot; id={`${field}-l`} ref={list} aria-label={t.list} hidden={!open} onMouseDown={e =&gt; e.preventDefault()}&gt;{shown.map((x, i) =&gt; &lt;li key={x} id={`${field}-${i}`} role=&quot;option&quot; aria-selected={i === at} onClick={() =&gt; done(x)}&gt;{x}&lt;/li&gt;)}&lt;/ul&gt;
+      &lt;/div&gt;
+      &lt;p className=&quot;m&quot; id={`${field}-m`} role=&quot;status&quot;&gt;{now.say}&lt;/p&gt;
+    &lt;/div&gt;
+  );
+}</code></pre></div>
+<div class="k-code"><div class="k-ch"><h3>timepicker.css</h3><button type="button" class="k-btn" data-k-copy aria-label="Copy timepicker.css">Copy</button></div><pre tabindex="0" role="region" aria-label="timepicker.css"><code>/* Time picker, from kindofui: https://kindofui.vercel.app/patterns/timepicker
+   SPDX-License-Identifier: MIT-0 */
+.kui-timepicker { --body: &quot;Figtree&quot;,system-ui,sans-serif; position: relative; font: 15px/1.55 system-ui, sans-serif; color-scheme: light; height: auto; background: #fff; color: #1f2430; font-size: 13px; overflow-wrap: anywhere; display: grid; gap: 6px; align-content: start; }
+/* fonts used (all on Google Fonts): Figtree */
+.kui-timepicker, .kui-timepicker *, .kui-timepicker *::before, .kui-timepicker *::after { box-sizing: border-box; }
+.kui-timepicker button { font: inherit; cursor: pointer; }
+.kui-timepicker [hidden] { display: none !important; }
+.kui-timepicker label { font-size: 15px; font-weight: 600; }
+.kui-timepicker .hi, .kui-timepicker .m { color: #475063; }
+.kui-timepicker .f { position: relative; width: 190px; max-width: 100%; display: flex; border: 1px solid #868e9c; border-radius: 8px; background: #fff; }
+.kui-timepicker .f:focus-within { outline: 2px solid #3557e0; outline-offset: 1px; }
+.kui-timepicker .f.bad { border-color: #b42318; }
+.kui-timepicker input { flex: 1; min-width: 0; height: 2.6em; padding: 0 12px; border: 0; border-radius: 8px; outline: 0; background: none; color: #1f2430; font: 15px var(--body); font-variant-numeric: tabular-nums; }
+.kui-timepicker .op { flex: none; width: 38px; padding: 0; display: grid; place-items: center; border: 0; background: none; color: #475063; cursor: pointer; }
+.kui-timepicker .op svg { width: 20px; height: 20px; }
+.kui-timepicker .f ul { position: absolute; z-index: 2; inset: calc(100% + 4px) 0 auto; max-height: 148px; padding: 4px; overflow: auto; border: 1px solid #c3c9d5; border-radius: 8px; background: #fff; box-shadow: 0 8px 20px rgba(16,24,40,.14); }
+.kui-timepicker li { padding: 4px 9px; border-radius: 5px; font-size: 14px; font-variant-numeric: tabular-nums; cursor: pointer; }
+.kui-timepicker li:hover { background: #eef1f6; }
+.kui-timepicker li[aria-selected=&quot;true&quot;] { background: #1f2430; color: #fff; }
+.kui-timepicker .bad~.m, .kui-timepicker .bad+.m { color: #b42318; }
+.kui-timepicker p { margin: 0; }
+.kui-timepicker ul { margin: 0; list-style: none; }
+.kui-timepicker .m { min-height: 1.55em; }</code></pre></div>
+<p>This is a React 19 component with TypeScript types. It uses only React and plain CSS. The files are yours, so you can change them.</p>
 </div>
 <div data-k-fw="Vue" hidden>
 <div class="k-code"><div class="k-ch"><h3>Install</h3><button type="button" class="k-btn" data-k-copy aria-label="Copy Install">Copy</button></div><pre tabindex="0" role="region" aria-label="Install" class="k-wrap"><code>npx shadcn add https://kindofui.vercel.app/r/timepicker.json</code></pre></div>
@@ -328,7 +437,7 @@ document.querySelectorAll('.s-tim:not([data-started])').forEach(demo => {
 
   // time picker: a list of usual times and a field that reads what people type
   (() => { const s = demo; const f = $('.f', s), inp = $('input', s), ul = $('ul', s), m = $('.m', s), two = n => String(n).padStart(2, '0'), times = []; for (let t = 480; t <= 1080; t += 30) times.push(two(Math.floor(t / 60)) + ':' + two(t % 60)); let at = -1;
-    const read = v => { const x = /^(\d{1,2})(?:[\s:.h]*(\d{2}))?\s*(am|pm|a|p)?\.?$/i.exec(v.trim().replace(/^(\d{1,2})(\d{2})(?!\d)/, '$1:$2')); if (!x) return null; let h = +x[1]; const n = +(x[2] || 0), p = (x[3] || '')[0]; if (p && (h < 1 || h > 12)) return null; if (p) h = h % 12 + (/p/i.test(p) ? 12 : 0); return h < 24 && n < 60 ? two(h) + ':' + two(n) : null; };
+    const read = v => { const x = /^(\d{1,2})(?:\s*h|[\s:.h]*(\d{2}))?\s*(am|pm|a|p)?\.?$/i.exec(v.trim().replace(/^(\d{1,2})(\d{2})(?!\d)/, '$1:$2')); if (!x) return null; let h = +x[1]; const n = +(x[2] || 0), p = (x[3] || '')[0]; if (p && (h < 1 || h > 12)) return null; if (p) h = h % 12 + (/p/i.test(p) ? 12 : 0); return h < 24 && n < 60 ? two(h) + ':' + two(n) : null; };
     const mark = i => { at = i; [...ul.children].forEach((li, k) => { li.setAttribute('aria-selected', k === i); if (k === i) { inp.setAttribute('aria-activedescendant', li.id); ul.scrollTop = li.offsetTop - 50; } }); if (i < 0) inp.removeAttribute('aria-activedescendant'); };
     const open = some => { const v = inp.value.replace(/\D/g, ''), hit = some && v ? times.filter(t => t.replace(':', '').startsWith(v) || t.replace(':', '').startsWith('0' + v)) : times; ul.replaceChildren(...hit.map((t, i) => { const li = document.createElement('li'); li.id = ul.id + '-' + i; li.setAttribute('role', 'option'); li.textContent = t; return li; })); ul.hidden = !hit.length; inp.setAttribute('aria-expanded', !!hit.length); mark(some ? -1 : hit.indexOf(read(inp.value))); };
     const close = () => { ul.hidden = true; inp.setAttribute('aria-expanded', 'false'); mark(-1); };
@@ -349,7 +458,7 @@ function breakBar(stage, id, code) {
   const root = document.createElement('div'); root.className = 'brk'; root.innerHTML = '<div class="brk-bar"><button type="button" class="brk-open" aria-expanded="false">Break it</button></div><p class="brk-say" role="status">Put this demo under stress. The result is measured here, in your browser.</p>';
   const open = root.querySelector('button'), line = root.querySelector('p'); let tool = null, menu = null;
   const load = () => window.kuiBreakIt ? 0 : new Promise((ok, no) => { const s = document.createElement('script'); s.src = '/patterns/break-it.js'; s.onload = ok; s.onerror = () => { s.remove(); no(); }; document.head.append(s); });
-  open.addEventListener('click', async () => { if (!tool) { try { await load(); } catch (_) { root.classList.remove('brk-two'); line.textContent = 'This tool did not load. Check the network, then press the button again.'; return; } root.classList.toggle('brk-two', !!menu); tool = tool || window.kuiBreakIt(stage, id, code, root); } tool(open.ariaExpanded !== 'true'); });
+  open.addEventListener('click', async () => { if (!tool) { try { await load(); } catch (_) { root.classList.remove('brk-two'); line.textContent = 'This tool did not load. Check the network, then press the button again.'; return; } root.classList.toggle('brk-two', !!menu); tool = tool || window.kuiBreakIt(stage, id, () => { const c = code(); return { ...c, css: c.css.replace(/@media \(prefers-reduced-transparency:[^{]*\{[\s\S]*?\n\}\n?/g, '') }; }, root); } tool(open.ariaExpanded !== 'true'); });
   return on => { if (!on) { if (tool) tool(false); if (menu) stage.after(menu); root.remove(); return; }
     menu = stage.parentNode.querySelector('.state-menu'); stage.after(root); if (!menu) return; root.prepend(menu); root.classList.add('brk-two');
     /* "Long text" is in this bar, where it works together with the other stresses. The State menu keeps it in the code and in the prompt */

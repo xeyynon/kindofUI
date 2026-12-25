@@ -369,15 +369,172 @@ Use the kindofui reference code below for the look and behaviour. Adapt it to my
 });</code></pre></div>
 </div>
 <div data-k-fw="React" hidden>
-<p>This card has no React component yet. The file below is a custom element, and you can use it in a React app.</p>
-<div class="k-code"><div class="k-ch"><h3>Install</h3><button type="button" class="k-btn" data-k-copy aria-label="Copy Install">Copy</button></div><pre tabindex="0" role="region" aria-label="Install" class="k-wrap"><code>npx shadcn add https://kindofui.vercel.app/r/treemap.json</code></pre></div>
-<p>Run the command in the folder of your project. It adds one file: <code>src/kindofui/treemap.js</code>. <a href="/parts/treemap.js" download>Or download the file.</a></p>
-<div class="k-code"><div class="k-ch"><h3>Use in React</h3><button type="button" class="k-btn" data-k-copy aria-label="Copy Use in React">Copy</button></div><pre tabindex="0" role="region" aria-label="Use in React" class="k-wrap"><code>import './kindofui/treemap.js';
+<div class="k-code"><div class="k-ch"><h3>Install</h3><button type="button" class="k-btn" data-k-copy aria-label="Copy Install">Copy</button></div><pre tabindex="0" role="region" aria-label="Install" class="k-wrap"><code>npx shadcn add https://kindofui.vercel.app/r/react-treemap.json</code></pre></div>
+<p>Run the command in the folder of your project. It adds two files to src/kindofui/react: treemap.tsx and treemap.css.</p>
+<div class="k-code"><div class="k-ch"><h3>Example</h3><button type="button" class="k-btn" data-k-copy aria-label="Copy Example">Copy</button></div><pre tabindex="0" role="region" aria-label="Example"><code>import { Treemap } from './kindofui/react/treemap';
+
+const phone = [
+  { name: 'Photos and videos', parts: [{ name: 'Videos', value: 27 }, { name: 'Photos', value: 15 }, { name: 'Screenshots', value: 4 }] },
+  { name: 'Apps', parts: [{ name: 'Games', value: 14 }, { name: 'Maps', value: 8 }, { name: 'Chat', value: 5 }, { name: 'Bank', value: 4 }] },
+  { name: 'System', value: 18 },
+  { name: 'Music', parts: [{ name: 'Albums', value: 9 }, { name: 'Podcasts', value: 3 }] },
+  { name: 'Files', value: 7 }
+];
 
 export default function App() {
-  return &lt;kui-treemap /&gt;;
+  return (
+    &lt;Treemap title=&quot;What fills this phone&quot; note=&quot;Example data&quot; parts={phone} format={n =&gt; `${n} GB`}
+      finding={(name, size, total) =&gt; `${name} ${name.endsWith('s') ? 'take' : 'takes'} the most space: ${size} of ${total} GB, or ${Math.round(size / total * 100)}%.`} /&gt;
+  );
 }</code></pre></div>
-<p>This is a custom element: one file that makes a new HTML tag. The text and data are fixed until you edit the file. The CSS of your page does not style the parts inside it. A value that a person enters does not go out with your form.</p>
+<div class="k-code"><div class="k-ch"><h3>treemap.tsx</h3><button type="button" class="k-btn" data-k-copy aria-label="Copy treemap.tsx">Copy</button></div><pre tabindex="0" role="region" aria-label="treemap.tsx"><code>// Treemap, from kindofui: https://kindofui.vercel.app/patterns/treemap
+// SPDX-License-Identifier: MIT-0
+'use client';
+import { useEffect, useId, useRef, useState } from 'react';
+import type { ComponentProps, ReactNode } from 'react';
+import './treemap.css';
+
+const TEXTS = { back: 'Back', small: (names: string) =&gt; `Too small for a name: ${names}.`, total: (name: string, size: string) =&gt; `${name}: ${size}` };
+
+/** A part has a size of its own, or parts inside. A size that nobody knows is null, never 0. */
+export type TreePart = { name: string; value: number | null; parts?: undefined } | { name: string; parts: readonly TreePart[]; value?: undefined };
+
+export type TreemapProps = Omit&lt;ComponentProps&lt;'div'&gt;, 'title' | 'children'&gt; &amp; {
+  /** The total stands after it. */
+  title: string;
+  /** Small text under the title, for example the source. */
+  note?: ReactNode;
+  /** One sentence for the parts on the screen. It gets the largest part, its size and the total. */
+  finding?: (name: string, size: number, total: number) =&gt; ReactNode;
+  parts: readonly TreePart[];
+  /** Writes a size, for example n =&gt; `${n} GB`. */
+  format?: (size: number) =&gt; string;
+  /** The words for a value of null. */
+  missing?: string;
+  /** Your own words, for example for another language. */
+  texts?: Partial&lt;typeof TEXTS&gt;;
+};
+
+const sizeOf = (p: TreePart): number =&gt; p.parts ? p.parts.reduce((a, x) =&gt; a + sizeOf(x), 0) : Math.max(p.value ?? 0, 0);
+const isLost = (p: TreePart): boolean =&gt; p.parts ? p.parts.length &gt; 0 &amp;&amp; p.parts.every(isLost) : p.value === null;
+
+/** Fills a rectangle row by row, and keeps each box as close to a square as it can. The sizes go from large to small. */
+function place(sizes: readonly number[], width: number, height: number) {
+  const boxes: { x: number; y: number; w: number; h: number }[] = [], scale = width * height / sizes.reduce((a, b) =&gt; a + b, 0), areas = sizes.map(s =&gt; s * scale);
+  let x = 0, y = 0, w = width, h = height, i = 0;
+  while (i &lt; areas.length) {
+    const side = Math.min(w, h), worst = (row: number[]) =&gt; { const depth = row.reduce((a, b) =&gt; a + b, 0) / side; return Math.max(...row.map(a =&gt; Math.max(depth * depth / a, a / (depth * depth)))); };
+    let row = areas.slice(i, i + 1);
+    while (i + row.length &lt; areas.length &amp;&amp; worst(areas.slice(i, i + row.length + 1)) &lt;= worst(row)) row = areas.slice(i, i + row.length + 1);
+    const depth = row.reduce((a, b) =&gt; a + b, 0) / side, across = w &gt;= h;
+    let at = 0;
+    for (const area of row) { const long = area / depth; boxes.push(across ? { x, y: y + at, w: depth, h: long } : { x: x + at, y, w: long, h: depth }); at += long; }
+    if (across) { x += depth; w -= depth; } else { y += depth; h -= depth; }
+    i += row.length;
+  }
+  return boxes;
+}
+
+const HEIGHT = 162.5, LINE = 16.25;
+/** About how wide a text is. Chinese and Japanese signs are twice as wide. */
+const wide = (text: string) =&gt; [...text].reduce((a, c) =&gt; a + (c &gt; '\u2e7f' ? 13 : 6.9), 0);
+/** Tells if the name and the size fit in a box. Words go to the next line. A box with parts inside also has an arrow. */
+function fits(name: string, size: string, arrow: boolean, w: number, h: number) {
+  const room = w - 14; let lines = 1, used = 0;
+  for (const word of name.split(' ')) { const n = wide(word); if (n &gt; room) return false; if (used &amp;&amp; used + 4 + n &gt; room) { lines++; used = n; } else used += (used ? 4 : 0) + n; }
+  return wide(size) + (arrow ? 12 : 0) &lt;= room &amp;&amp; (lines + 1) * LINE + 14 &lt;= h;
+}
+
+/** A larger box is a larger part. A box with an arrow opens and shows the parts inside. */
+export function Treemap({ title, note, finding, parts, format = n =&gt; n.toLocaleString('en'), missing = 'No value', texts, className = '', ...rest }: TreemapProps) {
+  const t = { ...TEXTS, ...texts }, id = useId(), map = useRef&lt;HTMLUListElement&gt;(null), back = useRef&lt;HTMLButtonElement&gt;(null), focus = useRef&lt;string&gt;(undefined);
+  const [width, setWidth] = useState(340), [open, setOpen] = useState&lt;readonly string[]&gt;([]);
+  useEffect(() =&gt; {
+    const box = map.current;
+    if (!box) return;
+    const watch = new ResizeObserver(() =&gt; { if (box.clientWidth) setWidth(Math.round(box.clientWidth / box.clientHeight * HEIGHT)); });
+    watch.observe(box);
+    return () =&gt; watch.disconnect();
+  }, []);
+  // The box that had the focus is gone, so the focus goes to Back, and later to the box again.
+  useEffect(() =&gt; {
+    if (focus.current === undefined) return;
+    if (focus.current) [...map.current?.querySelectorAll('button') ?? []].find(b =&gt; b.dataset.name === focus.current)?.focus(); else back.current?.focus();
+    focus.current = undefined;
+  }, [open]);
+
+  const path: string[] = [];
+  let now = parts;
+  for (const name of open) { const next = now.find(p =&gt; p.name === name); if (!next?.parts) break; now = next.parts; path.push(name); }
+  const lost = now.filter(p =&gt; isLost(p) || sizeOf(p) === 0), shown = now.filter(p =&gt; !lost.includes(p)).map(p =&gt; ({ part: p, size: sizeOf(p) })).sort((a, b) =&gt; b.size - a.size), total = shown.reduce((a, s) =&gt; a + s.size, 0), first = shown[0];
+  const boxes = place(shown.map(s =&gt; s.size), width, HEIGHT).map((b, i) =&gt; ({ ...b, ...shown[i]!, named: fits(shown[i]!.part.name, format(shown[i]!.size), !!shown[i]!.part.parts, b.w, b.h) })), small = boxes.filter(b =&gt; !b.named);
+
+  return (
+    &lt;div {...rest} className={`kui-treemap ${className}`.trim()}&gt;
+      &lt;div className=&quot;hd&quot;&gt;
+        {path.length &gt; 0 &amp;&amp; &lt;button ref={back} type=&quot;button&quot; className=&quot;bk&quot; onClick={() =&gt; { focus.current = path.at(-1); setOpen(path.slice(0, -1)); }}&gt;&lt;svg viewBox=&quot;0 0 16 16&quot; aria-hidden=&quot;true&quot;&gt;&lt;path d=&quot;M10 3 5 8l5 5&quot; fill=&quot;none&quot; stroke=&quot;currentColor&quot; strokeWidth=&quot;1.8&quot; /&gt;&lt;/svg&gt;{t.back}&lt;/button&gt;}
+        &lt;div&gt;&lt;p className=&quot;cp&quot; id={id}&gt;{t.total(path.at(-1) ?? title, format(total))}&lt;/p&gt;{note &amp;&amp; &lt;p className=&quot;sub&quot;&gt;{note}&lt;/p&gt;}&lt;/div&gt;
+      &lt;/div&gt;
+      &lt;ul ref={map} className=&quot;tm&quot; aria-labelledby={id}&gt;
+        {boxes.map(b =&gt; {
+          const name = b.part.name, look = { className: b.named ? 'bo' : 'bo no', title: b.named ? undefined : t.total(name, format(b.size)), style: { background: `color-mix(in srgb, var(--c1) ${Math.round(12 + 50 * b.size / total)}%, transparent)` } };
+          return (
+            &lt;li key={name} style={{ left: `${b.x / width * 100}%`, top: `${b.y / HEIGHT * 100}%`, width: `${b.w / width * 100}%`, height: `${b.h / HEIGHT * 100}%` }}&gt;
+              {b.part.parts
+                ? &lt;button type=&quot;button&quot; {...look} data-name={name} onClick={() =&gt; { focus.current = ''; setOpen([...path, name]); }}&gt;&lt;span&gt;{name}&lt;/span&gt; &lt;b&gt;{format(b.size)}&lt;svg viewBox=&quot;0 0 16 16&quot; aria-hidden=&quot;true&quot;&gt;&lt;path d=&quot;m6 3 5 5-5 5&quot; fill=&quot;none&quot; stroke=&quot;currentColor&quot; strokeWidth=&quot;2&quot; /&gt;&lt;/svg&gt;&lt;/b&gt;&lt;/button&gt;
+                : &lt;div {...look}&gt;&lt;span&gt;{name}&lt;/span&gt; &lt;b&gt;{format(b.size)}&lt;/b&gt;&lt;/div&gt;}
+            &lt;/li&gt;);
+        })}
+      &lt;/ul&gt;
+      {small.length &gt; 0 &amp;&amp; &lt;p className=&quot;sub sm&quot;&gt;{t.small(small.map(b =&gt; `${b.part.name} ${format(b.size)}`).join(', '))}&lt;/p&gt;}
+      {(lost.length &gt; 0 || !now.length) &amp;&amp; &lt;p className=&quot;sub&quot;&gt;{lost.map(p =&gt; `${p.name}: ${isLost(p) ? missing : format(0)}`).join(', ') || missing}&lt;/p&gt;}
+      {finding &amp;&amp; first &amp;&amp; &lt;p className=&quot;say&quot; role=&quot;status&quot;&gt;{finding(first.part.name, first.size, total)}&lt;/p&gt;}
+    &lt;/div&gt;
+  );
+}</code></pre></div>
+<div class="k-code"><div class="k-ch"><h3>treemap.css</h3><button type="button" class="k-btn" data-k-copy aria-label="Copy treemap.css">Copy</button></div><pre tabindex="0" role="region" aria-label="treemap.css"><code>/* Treemap, from kindofui: https://kindofui.vercel.app/patterns/treemap
+   SPDX-License-Identifier: MIT-0 */
+.kui-treemap { --body: &quot;Figtree&quot;,system-ui,sans-serif; position: relative; overflow-wrap: break-word; color-scheme: light; --c1: #3b62cc; --c2: #d1621f; --c3: #0c8f79; --rest: #a3abb8; --ink: #1f2430; --soft: #5b6475; --grid: #e3e6ec; height: auto; background: #fff; color: var(--ink); font: 13px/1.4 var(--body); display: flex; flex-direction: column; gap: 8px; container-type: inline-size; width: 100%; }
+/* fonts used (all on Google Fonts): Figtree */
+.kui-treemap, .kui-treemap *, .kui-treemap *::before, .kui-treemap *::after { box-sizing: border-box; }
+.kui-treemap button { font: inherit; cursor: pointer; }
+.kui-treemap [hidden] { display: none !important; }
+.kui-treemap p { margin: 0; }
+.kui-treemap svg { display: block; width: 100%; height: auto; overflow: visible; }
+.kui-treemap .cp { font-weight: 600; font-size: 14px; }
+.kui-treemap .sub { font-size: 12px; color: var(--soft); }
+.kui-treemap .say { margin-top: auto; font-size: 12.5px; }
+.kui-treemap .key { display: flex; flex-wrap: wrap; gap: 2px 14px; font-size: 12px; }
+.kui-treemap .key li { display: flex; align-items: center; gap: 6px; }
+.kui-treemap .key :is(.a,.b) { height: 3px; border-radius: 0; }
+.kui-treemap .hd { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 4px 10px; }
+.kui-treemap button { white-space: nowrap; min-height: 30px; padding: 0 10px; border: 1px solid #868e9c; border-radius: 7px; background: #fff; color: var(--ink); font-weight: 500; }
+.kui-treemap .x { top: calc(100% + .6em); transform: translateX(-50%); }
+.kui-treemap .d { position: absolute; width: 12px; height: 12px; margin: -6px; border: 2px solid #fff; border-radius: 50%; }
+.kui-treemap .n { position: absolute; font-size: 12px; line-height: 1.3; white-space: nowrap; }
+.kui-treemap .at { position: absolute; inset: -6px -.7em; width: auto; height: auto; margin: 0; appearance: none; -webkit-appearance: none; background: none; border-radius: 4px; pointer-events: none; z-index: 2; }
+.kui-treemap .at::-webkit-slider-thumb { -webkit-appearance: none; width: 1px; height: 1px; }
+.kui-treemap .at::-moz-range-thumb { width: 1px; height: 1px; border: 0; background: none; }
+.kui-treemap .at::-moz-range-track { background: none; }
+.kui-treemap .at:focus-visible { outline: 2px solid #1d4ed8; outline-offset: 1px; }
+.kui-treemap .hd { justify-content: flex-start; min-height: 30px; }
+.kui-treemap .bk { display: flex; align-items: center; gap: 4px; padding-left: 6px; }
+.kui-treemap .bk svg { width: 14px; height: 14px; }
+.kui-treemap .tm { position: relative; height: 12.5em; }
+.kui-treemap :is(.tm,.tm *) { transition: none; }
+.kui-treemap .tm li { position: absolute; padding: 1px; }
+.kui-treemap .bo { display: flex; flex-direction: column; align-items: flex-start; white-space: normal; width: 100%; height: 100%; min-height: 0; padding: 5px; overflow: hidden; border: 0; border-radius: 3px; color: var(--ink); font: 500 12.5px/1.3 var(--body); text-align: left; overflow-wrap: normal; }
+.kui-treemap .bo span { display: block; }
+.kui-treemap .bo b { font-weight: 400; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.kui-treemap .bo svg { display: inline-block; width: 9px; height: 9px; margin-left: 1px; vertical-align: -1px; }
+.kui-treemap button.bo:hover { box-shadow: inset 0 0 0 2px var(--c1); }
+.kui-treemap button.bo:focus-visible { outline-offset: -3px; }
+.kui-treemap .no&gt;* { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+.kui-treemap .sm:empty { display: none; }
+.kui-treemap button[aria-pressed=true] { border-color: var(--ink); background: var(--ink); color: #fff; }
+.kui-treemap ul { margin: 0; padding: 0; list-style: none; }
+.kui-treemap button:focus-visible { outline: 2px solid #1d4ed8; outline-offset: 2px; }</code></pre></div>
+<p>This is a React 19 component with TypeScript types. It uses only React and plain CSS. The files are yours, so you can change them.</p>
 </div>
 <div data-k-fw="Vue" hidden>
 <div class="k-code"><div class="k-ch"><h3>Install</h3><button type="button" class="k-btn" data-k-copy aria-label="Copy Install">Copy</button></div><pre tabindex="0" role="region" aria-label="Install" class="k-wrap"><code>npx shadcn add https://kindofui.vercel.app/r/treemap.json</code></pre></div>
@@ -434,7 +591,7 @@ function breakBar(stage, id, code) {
   const root = document.createElement('div'); root.className = 'brk'; root.innerHTML = '<div class="brk-bar"><button type="button" class="brk-open" aria-expanded="false">Break it</button></div><p class="brk-say" role="status">Put this demo under stress. The result is measured here, in your browser.</p>';
   const open = root.querySelector('button'), line = root.querySelector('p'); let tool = null, menu = null;
   const load = () => window.kuiBreakIt ? 0 : new Promise((ok, no) => { const s = document.createElement('script'); s.src = '/patterns/break-it.js'; s.onload = ok; s.onerror = () => { s.remove(); no(); }; document.head.append(s); });
-  open.addEventListener('click', async () => { if (!tool) { try { await load(); } catch (_) { root.classList.remove('brk-two'); line.textContent = 'This tool did not load. Check the network, then press the button again.'; return; } root.classList.toggle('brk-two', !!menu); tool = tool || window.kuiBreakIt(stage, id, code, root); } tool(open.ariaExpanded !== 'true'); });
+  open.addEventListener('click', async () => { if (!tool) { try { await load(); } catch (_) { root.classList.remove('brk-two'); line.textContent = 'This tool did not load. Check the network, then press the button again.'; return; } root.classList.toggle('brk-two', !!menu); tool = tool || window.kuiBreakIt(stage, id, () => { const c = code(); return { ...c, css: c.css.replace(/@media \(prefers-reduced-transparency:[^{]*\{[\s\S]*?\n\}\n?/g, '') }; }, root); } tool(open.ariaExpanded !== 'true'); });
   return on => { if (!on) { if (tool) tool(false); if (menu) stage.after(menu); root.remove(); return; }
     menu = stage.parentNode.querySelector('.state-menu'); stage.after(root); if (!menu) return; root.prepend(menu); root.classList.add('brk-two');
     /* "Long text" is in this bar, where it works together with the other stresses. The State menu keeps it in the code and in the prompt */

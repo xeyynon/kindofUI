@@ -12,7 +12,7 @@ A small button that appears once you leave the top of the page and returns you t
   - People want one section, not the top: [Table of contents (scroll spy)](toc.md)
   - People need the menu at each point of the page: [Top navbar (sticky header)](stickynav.md)
 - **Make it work for everyone:**
-  - Move the focus to the top too. Else the focus stays far down the page. WCAG 2.2, Focus Order (2.4.3). The demo does not do this yet.
+  - Move the focus to the top too. Else the focus stays far down the page. WCAG 2.2, Focus Order (2.4.3). The demo does this.
 - **Based on:** NN/g, Back-to-Top button guidelines (2017): use it on pages longer than 4 screens
 - **Use it in a real product:** [FastAPI docs](https://fastapi.tiangolo.com/tutorial/first-steps/). Scroll down, then scroll up a little. Checked on 2026-12-24.
 - **Source (expert advice):** [Nielsen Norman Group, Back-to-Top Button Design Guidelines](https://www.nngroup.com/articles/back-to-top/#:~:text=For%20relatively%20short%20page%20lengths%2C%20Back%20to%20Top%20links%20are%20overkill): "For relatively short page lengths, Back to Top links are overkill". It backs this warning: "Short pages, where it only adds clutter". Quote found on 2026-12-24.
@@ -29,7 +29,7 @@ Use something else when:
 - People want one section, not the top: Table of contents (scroll spy)
 - People need the menu at each point of the page: Top navbar (sticky header)
 Make it work for everyone:
-- Move the focus to the top too. Else the focus stays far down the page. WCAG 2.2, Focus Order (2.4.3). The demo does not do this yet.
+- Move the focus to the top too. Else the focus stays far down the page. WCAG 2.2, Focus Order (2.4.3). The demo does this.
 Based on: NN/g, Back-to-Top button guidelines (2017): use it on pages longer than 4 screens
 Source: Expert advice, Nielsen Norman Group, "Back-to-Top Button Design Guidelines": "For relatively short page lengths, Back to Top links are overkill". It backs this warning: "Short pages, where it only adds clutter". https://www.nngroup.com/articles/back-to-top/ (quote found on 24 Dec 2026)
 Browser support: Works in all major browsers (Baseline Widely available). Browsers support every web feature that the site found in this code.
@@ -53,7 +53,7 @@ Copy and adapt the code. Most of the CSS applies only to this demo. Your page sh
 
 ```html
 <div class="stage s-btt">
-    <div class="scr" id="btt-s" tabindex="0" role="region" aria-label="Product list"><h5 role="none">All products</h5><div class="gr" id="btt-l"></div></div>
+    <div class="scr" id="btt-s" tabindex="0" role="region" aria-label="Product list"><h5>All products</h5><div class="gr" id="btt-l"></div></div>
     <button class="up" id="btt" hidden="" aria-label="Back to top">↑</button><span class="hint">scroll down ↓</span>
   </div>
 ```
@@ -74,6 +74,8 @@ Copy and adapt the code. Most of the CSS applies only to this demo. Your page sh
 .s-btt .scr { position: absolute; inset: 0; overflow-y: auto; padding: 14px; }
 .s-btt h5 { margin: 0 0 10px; font: 700 15px var(--display); }
 .s-btt .gr { display: grid; grid-template-columns: repeat(3,1fr); gap: 8px; }
+.s-btt .scr:focus-visible { outline: 2px solid #1f2430; outline-offset: -6px; }
+.s-btt:has(.scr:focus-visible)::after { content: ""; position: absolute; inset: 4px; border: 2px solid #1f2430; box-shadow: inset 0 0 0 2px #fff; pointer-events: none; }
 .s-btt .gr div { aspect-ratio: 1; border-radius: 8px; display: flex; align-items: flex-end; padding: 5px; font-size: 10px; color: #fff; font-weight: 600; max-width: 100%; }
 .s-btt .up { position: absolute; right: 14px; bottom: 14px; width: 40px; height: 40px; border-radius: 50%; border: 0; background: #111827; color: #fff; font-size: 16px; box-shadow: 0 4px 10px rgba(0,0,0,.3); }
 .s-btt .hint { position: absolute; right: 12px; bottom: 10px; font: 10px var(--mono); color: #555; background: #fff; padding: 3px 7px; border-radius: 4px; box-shadow: 0 1px 4px rgba(0,0,0,.15); }
@@ -96,7 +98,7 @@ document.querySelectorAll('.s-btt:not([data-started])').forEach(demo => {
     const n = ['Kurta', 'Sneakers', 'Tote', 'Watch', 'Scarf', 'Jeans', 'Shirt', 'Cap', 'Wallet', 'Sandals', 'Jacket', 'Saree', 'Belt', 'Mug', 'Lamp', 'Rug', 'Vase', 'Pillow', 'Bottle', 'Backpack', 'Hoodie', 'Socks', 'Earrings', 'Planter'];
     l.innerHTML = n.map((x, i) => `<div style="background:hsl(${i * 37 % 360} 50% 33%)">${x}</div>`).join('');
     s.addEventListener('scroll', () => { b.hidden = s.scrollTop < 120; h.hidden = s.scrollTop >= 120; }, { passive: true });
-    b.addEventListener('click', () => s.scrollTo({ top: 0, behavior: 'smooth' }));
+    b.addEventListener('click', () => { s.scrollTo({ top: 0, behavior: matchMedia('(prefers-reduced-motion:reduce)').matches ? 'auto' : 'smooth' }); s.focus({ preventScroll: true }); });
   })();
 });
 ```

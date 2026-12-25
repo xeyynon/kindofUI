@@ -1,0 +1,48 @@
+/* Pie chart, from kindofui: https://kindofui.vercel.app/patterns/piechart
+   SPDX-License-Identifier: MIT-0 */
+.kui-piechart { --body: "Figtree",system-ui,sans-serif; position: relative; overflow-wrap: break-word; color-scheme: light; --c1: #3b62cc; --c2: #d1621f; --c3: #0c8f79; --rest: #a3abb8; --ink: #1f2430; --soft: #5b6475; --grid: #e3e6ec; height: auto; background: #fff; color: var(--ink); font: 13px/1.4 var(--body); display: flex; flex-direction: column; gap: 8px; }
+/* fonts used (all on Google Fonts): Figtree */
+.kui-piechart, .kui-piechart *, .kui-piechart *::before, .kui-piechart *::after { box-sizing: border-box; }
+.kui-piechart p { margin: 0; }
+.kui-piechart svg { display: block; width: 100%; height: auto; overflow: visible; }
+.kui-piechart .cp { font-weight: 600; font-size: 14px; }
+.kui-piechart .sub { font-size: 12px; color: var(--soft); }
+.kui-piechart form { display: contents; }
+.kui-piechart .ct { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 14px; }
+.kui-piechart .sw { display: flex; flex-wrap: wrap; border: 1px solid #868e9c; border-radius: 8px; overflow: hidden; }
+.kui-piechart .sw label { position: relative; display: flex; }
+.kui-piechart .sw input { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: pointer; }
+.kui-piechart .sw span { min-height: 30px; display: flex; align-items: center; padding: 0 8px; font-size: 12.5px; font-weight: 500; }
+.kui-piechart .sw :checked+span { background: #1f2430; color: #fff; forced-color-adjust: none; }
+.kui-piechart .sw :focus-visible+span { outline: 2px solid #1d4ed8; outline-offset: -4px; box-shadow: inset 0 0 0 2px #fff; }
+.kui-piechart .tt { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: 0 12px; }
+.kui-piechart .fi { font-size: 13px; }
+.kui-piechart .rd { margin-top: auto; padding-top: 6px; border-top: 1px solid var(--grid); font-size: 12px; color: var(--soft); min-height: calc(2.8em + 7px); }
+.kui-piechart .c1 { background: var(--c1); }
+.kui-piechart .c0 { background: var(--rest); }
+.kui-piechart .pl { font-size: 12px; line-height: 1.3; min-height: 10em; }
+.kui-piechart .pl text { fill: var(--soft); font-size: 12px; }
+.kui-piechart .pl .nm { fill: var(--ink); }
+.kui-piechart .pl .hi { fill: var(--ink); font-weight: 600; }
+.kui-piechart .mk { cursor: default; }
+.kui-piechart .mk:focus-visible { outline: 2px solid #1d4ed8; outline-offset: 1px; border-radius: 3px; }
+.kui-piechart .fl { position: relative; --n: 7.4em; padding: 0 var(--right) 1.6em 0; }
+.kui-piechart .fl .gr { position: absolute; inset: 0 var(--right) 1.6em var(--n); }
+.kui-piechart .fl .gr i { position: absolute; top: 0; bottom: 0; border-left: 1px solid var(--grid); }
+.kui-piechart .gr b { font-style: normal; }
+.kui-piechart .fl .gr b { position: absolute; top: 100%; margin-top: 3px; font-weight: 400; color: var(--soft); transform: translateX(-50%); }
+.kui-piechart .fl .rw { position: relative; display: flex; align-items: center; min-height: 28px; }
+.kui-piechart .fl .nm { flex: none; width: var(--n); padding-right: 8px; overflow-wrap: anywhere; }
+.kui-piechart .fl .bs { flex: 1; min-width: 0; }
+.kui-piechart .fl .br { display: flex; align-items: center; }
+.kui-piechart .fl .br i { flex: none; height: 16px; border-radius: 0 4px 4px 0; }
+.kui-piechart .fl .br b { margin-left: 5px; font-weight: 600; font-variant-numeric: tabular-nums; }
+.kui-piechart .fl .on .nm { font-weight: 600; }
+.kui-piechart .sl { stroke: #fff; stroke-width: 2; stroke-linejoin: round; }
+.kui-piechart .on .sl { stroke: var(--ink); }
+.kui-piechart .pl { min-height: 186px; }
+.kui-piechart .pl :is(.fl,svg) { margin-block: auto; }
+.kui-piechart:has(.mk.on) .rd { color: var(--ink); }
+.kui-piechart .ld { fill: none; stroke: #868e9c; }
+.kui-piechart .no { font-size: 12px; color: var(--soft); }
+.kui-piechart .fl .no { margin-left: 5px; white-space: nowrap; }

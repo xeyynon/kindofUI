@@ -95,18 +95,23 @@ body{margin:0;background:var(--k-bg);color:var(--k-fg);font:400 16px/1.6 Figtree
 <style>
 :root { --mono: "JetBrains Mono",ui-monospace,monospace; }
 /* fonts used (all on Google Fonts): JetBrains Mono */
+/* the tag styles of your page do not change this demo */
+.s-hg :where(a, nav, aside, header, footer) { all: revert; }
 /* base styles the site gives every demo (scoped to this demo) */
 .s-hg, .s-hg *, .s-hg *::before, .s-hg *::after { box-sizing: border-box; }
 .s-hg { position: relative; height: 290px; border-bottom: 1px solid transparent; overflow: hidden auto; overflow-wrap: break-word; font: 15px/1.55 system-ui, sans-serif; color: #1f2430; color-scheme: light; }
 .s-hg button { font: inherit; cursor: pointer; }
 .wf { background: #f3f4f7; color: #2b3040; }
 .s-hg { padding: 12px; display: grid; gap: 6px; grid-template: "h h h" 34px "n m a" 1fr "f f f" 28px/60px 1fr 70px; font: 600 11px var(--mono); color: #4b5568; }
-.s-hg > div { display: grid; place-items: center; border-radius: 6px; }
+.s-hg>:not(.skip) { display: grid; place-items: center; border-radius: 6px; }
 .s-hg .h { grid-area: h; background: #c7d2fe; }
 .s-hg .n { grid-area: n; background: #ddd6fe; }
 .s-hg .m { grid-area: m; background: #fff; border: 1px solid #dfe3ea; }
 .s-hg .a { grid-area: a; background: #fde68a; }
 .s-hg .f { grid-area: f; background: #cbd5e1; }
+.s-hg .skip { position: absolute; left: 8px; top: 6px; z-index: 2; padding: 6px 10px; border-radius: 6px; background: #1f2430; color: #fff; font-size: 12px; text-decoration: none; transform: translateY(-200%); transition: none; }
+.s-hg .skip:focus { transform: none; }
+
 </style>
 <style>
 /* ---------- Break it: the bar under the open demo, in the look of the State menu (src/js/30-break-it.js) ---------- */
@@ -142,14 +147,14 @@ body{margin:0;background:var(--k-bg);color:var(--k-fg);font:400 16px/1.6 Figtree
 <h1>Holy grail layout</h1>
 <p class="k-lead">Header on top, footer at the bottom, and three columns between them: navigation, main content and a side panel.</p>
 <div class="k-demo" role="group" aria-label="Live demo: Holy grail layout">
-<div class="stage wf s-hg"><div class="h">Header</div><div class="n">Nav</div><div class="m">Main content</div><div class="a">Aside</div><div class="f">Footer</div></div>
+<div class="stage wf s-hg"><a class="skip" href="#hg-main" data-skip="">Skip to the content</a><header class="h">Header</header><nav class="n" aria-label="Main menu">Nav</nav><div class="m" id="hg-main" tabindex="-1">Main content</div><aside class="a">Aside</aside><footer class="f">Footer</footer></div>
 
 </div>
 <dl class="k-facts">
 <div><dt>Good for</dt><dd>Docs, news, admin panels, wikis.</dd></div>
 <div><dt>Watch out</dt><dd>Phones, unless the side columns collapse.</dd></div>
 <div><dt>Use something else when</dt><dd><ul><li>The page has one message: <a href="/patterns/hero">Hero + sections</a></li><li>The app needs only a menu and the content: <a href="/patterns/sidebar">Sidebar / drawer</a></li></ul></dd></div>
-<div><dt>Make it work for everyone</dt><dd><ul><li>Use the header, nav, main, aside and footer elements. Then people can jump from part to part. WCAG 2.2, Info and Relationships (1.3.1). The demo does not do this yet.</li><li>Add a link at the top that skips the menu. WCAG 2.2, Bypass Blocks (2.4.1). The demo does not do this yet.</li></ul></dd></div>
+<div><dt>Make it work for everyone</dt><dd><ul><li>Use the header, nav, main, aside and footer elements. Then people can jump from part to part. WCAG 2.2, Info and Relationships (1.3.1). The demo does only part of this.</li><li>Add a link at the top that skips the menu. WCAG 2.2, Bypass Blocks (2.4.1). The demo does this.</li></ul></dd></div>
 <div><dt>Seen in</dt><dd>MDN docs, Wikipedia, news sites, admin panels.</dd></div>
 <div><dt>Use it in a real product</dt><dd><a href="https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Properties/position" target="_blank" rel="noopener noreferrer">MDN Web Docs<span class="k-sr"> (opens in a new tab)</span></a>. On a wide screen, scroll the article: the columns at both sides stay. Checked on 2026-12-24.</dd></div>
 <div><dt>Source</dt><dd>Origin, <a href="https://alistapart.com/article/holygrail/#:~:text=Three%20columns.%20One%20fixed%2Dwidth%20sidebar%20for%20your%20navigation%2C%20another%20for%2C%20say%2C%20your%20Google%20Ads">A List Apart, 2006, In Search of the Holy Grail</a>: “Three columns. One fixed-width sidebar for your navigation, another for, say, your Google Ads”. It backs: “three columns between them: navigation, main content and a side panel”. Quote found on 24 Dec 2026.<br>The source tells where this comes from. The advice is our opinion.</dd></div>
@@ -165,8 +170,8 @@ Use something else when:
 - The page has one message: Hero + sections
 - The app needs only a menu and the content: Sidebar / drawer
 Make it work for everyone:
-- Use the header, nav, main, aside and footer elements. Then people can jump from part to part. WCAG 2.2, Info and Relationships (1.3.1). The demo does not do this yet.
-- Add a link at the top that skips the menu. WCAG 2.2, Bypass Blocks (2.4.1). The demo does not do this yet.
+- Use the header, nav, main, aside and footer elements. Then people can jump from part to part. WCAG 2.2, Info and Relationships (1.3.1). The demo does only part of this.
+- Add a link at the top that skips the menu. WCAG 2.2, Bypass Blocks (2.4.1). The demo does this.
 Seen in: MDN docs, Wikipedia, news sites, admin panels
 Source: Origin, A List Apart, 2006, &quot;In Search of the Holy Grail&quot;: &quot;Three columns. One fixed-width sidebar for your navigation, another for, say, your Google Ads&quot;. It backs: &quot;three columns between them: navigation, main content and a side panel&quot;. https://alistapart.com/article/holygrail/ (quote found on 24 Dec 2026) The source tells where this comes from. The advice is our opinion.
 Browser support: Works in all major browsers (Baseline Widely available). Browsers support every web feature that the site found in this code.
@@ -184,21 +189,39 @@ Use the kindofui reference code below for the look and behaviour. Adapt it to my
 <h2 class="k-h">Code</h2>
 <fieldset class="k-pick" id="k-pick" hidden><legend>Code for</legend><label><input type="radio" name="k-fw" value="HTML" checked><span>HTML</span></label><label><input type="radio" name="k-fw" value="React"><span>React</span></label><label><input type="radio" name="k-fw" value="Vue"><span>Vue</span></label></fieldset>
 <div data-k-fw="HTML">
-<div class="k-code"><div class="k-ch"><h3>HTML</h3><button type="button" class="k-btn" data-k-copy aria-label="Copy HTML">Copy</button></div><pre tabindex="0" role="region" aria-label="HTML"><code>&lt;div class=&quot;stage wf s-hg&quot;&gt;&lt;div class=&quot;h&quot;&gt;Header&lt;/div&gt;&lt;div class=&quot;n&quot;&gt;Nav&lt;/div&gt;&lt;div class=&quot;m&quot;&gt;Main content&lt;/div&gt;&lt;div class=&quot;a&quot;&gt;Aside&lt;/div&gt;&lt;div class=&quot;f&quot;&gt;Footer&lt;/div&gt;&lt;/div&gt;</code></pre></div>
+<div class="k-code"><div class="k-ch"><h3>HTML</h3><button type="button" class="k-btn" data-k-copy aria-label="Copy HTML">Copy</button></div><pre tabindex="0" role="region" aria-label="HTML"><code>&lt;div class=&quot;stage wf s-hg&quot;&gt;&lt;a class=&quot;skip&quot; href=&quot;#hg-main&quot; data-skip=&quot;&quot;&gt;Skip to the content&lt;/a&gt;&lt;header class=&quot;h&quot;&gt;Header&lt;/header&gt;&lt;nav class=&quot;n&quot; aria-label=&quot;Main menu&quot;&gt;Nav&lt;/nav&gt;&lt;div class=&quot;m&quot; id=&quot;hg-main&quot; tabindex=&quot;-1&quot;&gt;Main content&lt;/div&gt;&lt;aside class=&quot;a&quot;&gt;Aside&lt;/aside&gt;&lt;footer class=&quot;f&quot;&gt;Footer&lt;/footer&gt;&lt;/div&gt;</code></pre></div>
 <div class="k-code"><div class="k-ch"><h3>CSS</h3><button type="button" class="k-btn" data-k-copy aria-label="Copy CSS">Copy</button></div><pre tabindex="0" role="region" aria-label="CSS"><code>:root { --mono: &quot;JetBrains Mono&quot;,ui-monospace,monospace; }
 /* fonts used (all on Google Fonts): JetBrains Mono */
+/* the tag styles of your page do not change this demo */
+.s-hg :where(a, nav, aside, header, footer) { all: revert; }
 /* base styles the site gives every demo (scoped to this demo) */
 .s-hg, .s-hg *, .s-hg *::before, .s-hg *::after { box-sizing: border-box; }
 .s-hg { position: relative; height: 290px; border-bottom: 1px solid transparent; overflow: hidden auto; overflow-wrap: break-word; font: 15px/1.55 system-ui, sans-serif; color: #1f2430; color-scheme: light; }
 .s-hg button { font: inherit; cursor: pointer; }
 .wf { background: #f3f4f7; color: #2b3040; }
 .s-hg { padding: 12px; display: grid; gap: 6px; grid-template: &quot;h h h&quot; 34px &quot;n m a&quot; 1fr &quot;f f f&quot; 28px/60px 1fr 70px; font: 600 11px var(--mono); color: #4b5568; }
-.s-hg &gt; div { display: grid; place-items: center; border-radius: 6px; }
+.s-hg&gt;:not(.skip) { display: grid; place-items: center; border-radius: 6px; }
 .s-hg .h { grid-area: h; background: #c7d2fe; }
 .s-hg .n { grid-area: n; background: #ddd6fe; }
 .s-hg .m { grid-area: m; background: #fff; border: 1px solid #dfe3ea; }
 .s-hg .a { grid-area: a; background: #fde68a; }
-.s-hg .f { grid-area: f; background: #cbd5e1; }</code></pre></div>
+.s-hg .f { grid-area: f; background: #cbd5e1; }
+.s-hg .skip { position: absolute; left: 8px; top: 6px; z-index: 2; padding: 6px 10px; border-radius: 6px; background: #1f2430; color: #fff; font-size: 12px; text-decoration: none; transform: translateY(-200%); transition: none; }
+.s-hg .skip:focus { transform: none; }</code></pre></div>
+<div class="k-code"><div class="k-ch"><h3>JavaScript</h3><button type="button" class="k-btn" data-k-copy aria-label="Copy JavaScript">Copy</button></div><pre tabindex="0" role="region" aria-label="JavaScript"><code>document.querySelectorAll('.s-hg:not([data-started])').forEach(demo =&gt; {
+  // An id can be on a page only one time. The second copy gets &quot;-copy2&quot; after each id, the third &quot;-copy3&quot;.
+  let copy = 1; while (document.querySelector(`.s-hg[data-started=&quot;${copy}&quot;]`)) copy++;
+  demo.dataset.started = copy;
+  const end = copy &gt; 1 ? '-copy' + copy : '';
+  const own = id =&gt; id.endsWith(end) ? id : id + end;
+  demo.querySelectorAll('[id], [href^=&quot;#&quot;]').forEach(el =&gt; {
+    for (const name of ['id', 'href']) if (el.hasAttribute(name)) el.setAttribute(name, el.getAttribute(name).split(' ').map(own).join(' '));
+  });
+  const $ = (s, r = demo) =&gt; r.querySelector(s.replace(/#[\w-]+/g, own)), $$ = (s, r = demo) =&gt; [...r.querySelectorAll(s.replace(/#[\w-]+/g, own))];
+
+  // skip link: a press moves the focus over the menu, to the content
+  $$('[data-skip]').forEach(a =&gt; a.addEventListener('click', e =&gt; { e.preventDefault(); $(a.getAttribute('href')).focus({ preventScroll: true }); }));
+});</code></pre></div>
 </div>
 <div data-k-fw="React" hidden>
 <div class="k-code"><div class="k-ch"><h3>Install</h3><button type="button" class="k-btn" data-k-copy aria-label="Copy Install">Copy</button></div><pre tabindex="0" role="region" aria-label="Install" class="k-wrap"><code>npx shadcn add https://kindofui.vercel.app/r/react-holygrail.json</code></pre></div>
@@ -224,6 +247,7 @@ export default function App() {
 <div class="k-code"><div class="k-ch"><h3>holygrail.tsx</h3><button type="button" class="k-btn" data-k-copy aria-label="Copy holygrail.tsx">Copy</button></div><pre tabindex="0" role="region" aria-label="holygrail.tsx"><code>// Holy grail layout, from kindofui: https://kindofui.vercel.app/patterns/holygrail
 // SPDX-License-Identifier: MIT-0
 'use client';
+import { useRef } from 'react';
 import type { ComponentProps, CSSProperties, ReactNode } from 'react';
 import './holygrail.css';
 
@@ -234,6 +258,8 @@ export type HolyGrailProps = ComponentProps&lt;'div'&gt; &amp; {
   navLabel?: string;
   aside: ReactNode;
   footer: ReactNode;
+  /** Shows a link as the first Tab stop that takes the focus over the navigation to the middle. */
+  skipLabel?: string;
   /** Widths of the two side columns, in pixels. The middle takes the rest. */
   navWidth?: number;
   asideWidth?: number;
@@ -242,13 +268,16 @@ export type HolyGrailProps = ComponentProps&lt;'div'&gt; &amp; {
 };
 
 /** Header, footer and three columns. The children are the middle. The height is 290 pixels or more: use style={{ minHeight: '100dvh' }} for a full page. */
-export function HolyGrail({ header, nav, navLabel = 'Main', aside, footer, navWidth = 60, asideWidth = 70, gap = 6, className = '', style, children, ...rest }: HolyGrailProps) {
+export function HolyGrail({ header, nav, navLabel = 'Main', aside, footer, skipLabel = 'Skip to the content', navWidth = 60, asideWidth = 70, gap = 6, className = '', style, children, ...rest }: HolyGrailProps) {
+  const main = useRef&lt;HTMLElement&gt;(null);
+
   return (
     &lt;div {...rest} className={`kui-holygrail ${className}`.trim()}
       style={{ '--nav': `${navWidth}px`, '--aside': `${asideWidth}px`, gap, ...style } as CSSProperties}&gt;
+      &lt;button type=&quot;button&quot; className=&quot;skip&quot; onClick={() =&gt; main.current?.focus({ preventScroll: true })}&gt;{skipLabel}&lt;/button&gt;
       &lt;header className=&quot;h&quot;&gt;{header}&lt;/header&gt;
       &lt;nav className=&quot;n&quot; aria-label={navLabel}&gt;{nav}&lt;/nav&gt;
-      &lt;main className=&quot;m&quot;&gt;{children}&lt;/main&gt;
+      &lt;main ref={main} className=&quot;m&quot; tabIndex={-1}&gt;{children}&lt;/main&gt;
       &lt;aside className=&quot;a&quot;&gt;{aside}&lt;/aside&gt;
       &lt;footer className=&quot;f&quot;&gt;{footer}&lt;/footer&gt;
     &lt;/div&gt;
@@ -256,16 +285,19 @@ export function HolyGrail({ header, nav, navLabel = 'Main', aside, footer, navWi
 }</code></pre></div>
 <div class="k-code"><div class="k-ch"><h3>holygrail.css</h3><button type="button" class="k-btn" data-k-copy aria-label="Copy holygrail.css">Copy</button></div><pre tabindex="0" role="region" aria-label="holygrail.css"><code>/* Holy grail layout, from kindofui: https://kindofui.vercel.app/patterns/holygrail
    SPDX-License-Identifier: MIT-0 */
-.kui-holygrail { --mono: &quot;JetBrains Mono&quot;,ui-monospace,monospace; position: relative; overflow-wrap: break-word; color-scheme: light; display: grid; gap: 6px; min-height: 290px; grid-template: &quot;h h h&quot; auto &quot;n m a&quot; 1fr &quot;f f f&quot; auto/var(--nav) minmax(0,1fr) var(--aside); }
+.kui-holygrail { --mono: &quot;JetBrains Mono&quot;,ui-monospace,monospace; overflow-wrap: break-word; color-scheme: light; display: grid; gap: 6px; min-height: 290px; grid-template: &quot;h h h&quot; auto &quot;n m a&quot; 1fr &quot;f f f&quot; auto/var(--nav) minmax(0,1fr) var(--aside); position: relative; }
 /* fonts used (all on Google Fonts): JetBrains Mono */
 .kui-holygrail, .kui-holygrail *, .kui-holygrail *::before, .kui-holygrail *::after { box-sizing: border-box; }
-.kui-holygrail &gt; div { display: grid; place-items: center; border-radius: 6px; }
+.kui-holygrail button { font: inherit; cursor: pointer; }
 .kui-holygrail .h { grid-area: h; }
 .kui-holygrail .n { grid-area: n; }
 .kui-holygrail .m { grid-area: m; }
 .kui-holygrail .a { grid-area: a; }
 .kui-holygrail .f { grid-area: f; }
-.kui-holygrail .h, .kui-holygrail .n, .kui-holygrail .a, .kui-holygrail .f, .kui-holygrail .m { min-width: 0; }</code></pre></div>
+.kui-holygrail .skip { position: absolute; left: 8px; top: 6px; z-index: 2; padding: 6px 10px; border-radius: 6px; background: #1f2430; color: #fff; font-size: 12px; text-decoration: none; transform: translateY(-200%); transition: none; border: 0; font-family: inherit; }
+.kui-holygrail .skip:focus { transform: none; }
+.kui-holygrail .h, .kui-holygrail .n, .kui-holygrail .a, .kui-holygrail .f, .kui-holygrail .m { min-width: 0; }
+.kui-holygrail .m:focus { outline: none; }</code></pre></div>
 <p>This is a React 19 component with TypeScript types. It uses only React and plain CSS. The files are yours, so you can change them.</p>
 </div>
 <div data-k-fw="Vue" hidden>
@@ -284,6 +316,22 @@ export function HolyGrail({ header, nav, navLabel = 'Main', aside, footer, navWi
 <div id="k-say" role="status" style="position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)"></div>
 </div>
 <script>
+document.querySelectorAll('.s-hg:not([data-started])').forEach(demo => {
+  // An id can be on a page only one time. The second copy gets "-copy2" after each id, the third "-copy3".
+  let copy = 1; while (document.querySelector(`.s-hg[data-started="${copy}"]`)) copy++;
+  demo.dataset.started = copy;
+  const end = copy > 1 ? '-copy' + copy : '';
+  const own = id => id.endsWith(end) ? id : id + end;
+  demo.querySelectorAll('[id], [href^="#"]').forEach(el => {
+    for (const name of ['id', 'href']) if (el.hasAttribute(name)) el.setAttribute(name, el.getAttribute(name).split(' ').map(own).join(' '));
+  });
+  const $ = (s, r = demo) => r.querySelector(s.replace(/#[\w-]+/g, own)), $$ = (s, r = demo) => [...r.querySelectorAll(s.replace(/#[\w-]+/g, own))];
+
+  // skip link: a press moves the focus over the menu, to the content
+  $$('[data-skip]').forEach(a => a.addEventListener('click', e => { e.preventDefault(); $(a.getAttribute('href')).focus({ preventScroll: true }); }));
+});
+</script>
+<script>
 (() => {
 /* ---------- Break it, the button: only the open card and the pattern page have it. The first press loads the tool (src/break/break-it.js) ---------- */
 /* stands under the demo, in one bar with the State menu. code() gives the html, css and js that visitors copy. Returns a switch: true puts the bar in, false takes it out */
@@ -292,7 +340,7 @@ function breakBar(stage, id, code) {
   const root = document.createElement('div'); root.className = 'brk'; root.innerHTML = '<div class="brk-bar"><button type="button" class="brk-open" aria-expanded="false">Break it</button></div><p class="brk-say" role="status">Put this demo under stress. The result is measured here, in your browser.</p>';
   const open = root.querySelector('button'), line = root.querySelector('p'); let tool = null, menu = null;
   const load = () => window.kuiBreakIt ? 0 : new Promise((ok, no) => { const s = document.createElement('script'); s.src = '/patterns/break-it.js'; s.onload = ok; s.onerror = () => { s.remove(); no(); }; document.head.append(s); });
-  open.addEventListener('click', async () => { if (!tool) { try { await load(); } catch (_) { root.classList.remove('brk-two'); line.textContent = 'This tool did not load. Check the network, then press the button again.'; return; } root.classList.toggle('brk-two', !!menu); tool = tool || window.kuiBreakIt(stage, id, code, root); } tool(open.ariaExpanded !== 'true'); });
+  open.addEventListener('click', async () => { if (!tool) { try { await load(); } catch (_) { root.classList.remove('brk-two'); line.textContent = 'This tool did not load. Check the network, then press the button again.'; return; } root.classList.toggle('brk-two', !!menu); tool = tool || window.kuiBreakIt(stage, id, () => { const c = code(); return { ...c, css: c.css.replace(/@media \(prefers-reduced-transparency:[^{]*\{[\s\S]*?\n\}\n?/g, '') }; }, root); } tool(open.ariaExpanded !== 'true'); });
   return on => { if (!on) { if (tool) tool(false); if (menu) stage.after(menu); root.remove(); return; }
     menu = stage.parentNode.querySelector('.state-menu'); stage.after(root); if (!menu) return; root.prepend(menu); root.classList.add('brk-two');
     /* "Long text" is in this bar, where it works together with the other stresses. The State menu keeps it in the code and in the prompt */

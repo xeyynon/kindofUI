@@ -14,6 +14,7 @@ Apple's Human Interface Guidelines: large titles, grouped rounded lists, colored
 - **Make it work for everyone:**
   - Give each green switch the name of its row, such as "Airplane Mode". WCAG 2.2, Name, Role, Value (4.1.2). The demo does this.
   - Follow the text size that people choose on their phone.
+- **Lowest text contrast in this demo:** 4.5 to 1 (rule: 4.5). Measured with nothing pressed, at 1280 and 390 px, in Chromium 158 on Windows, 25 December 2026.
 - **Seen in:** iPhone Settings, Apple's own apps, most native iOS apps
 - **Use it in a real product:** [Voyager](https://vger.app/settings/appearance). On an iPhone or a computer, press a switch. Checked on 2026-12-24.
 - **Source (platform guide):** [Apple, Lists and tables](https://developer.apple.com/design/human-interface-guidelines/lists-and-tables): "the grouped style uses headers, footers, and additional space to separate groups of data". It backs: "grouped rounded lists". Quote found on 2026-12-24.
@@ -32,6 +33,7 @@ Use something else when:
 Make it work for everyone:
 - Give each green switch the name of its row, such as "Airplane Mode". WCAG 2.2, Name, Role, Value (4.1.2). The demo does this.
 - Follow the text size that people choose on their phone.
+Lowest text contrast in this demo: 4.5 to 1 (rule: 4.5). Measured with nothing pressed, at 1280 and 390 px, in Chromium 158 on Windows, 25 December 2026.
 Seen in: iPhone Settings, Apple's own apps, most native iOS apps
 Source: Platform guide, Apple, "Lists and tables": "the grouped style uses headers, footers, and additional space to separate groups of data". It backs: "grouped rounded lists". https://developer.apple.com/design/human-interface-guidelines/lists-and-tables (quote found on 24 Dec 2026)
 Browser support: Works in all major browsers (Baseline Widely available). Browsers support every web feature that the site found in this code.
@@ -55,7 +57,7 @@ Copy and adapt the code. The CSS applies only to this demo. It does not change t
 
 ```html
 <div class="stage s-ios">
-    <h4 role="none">Settings</h4><div class="sr">⌕ Search</div>
+    <h4>Settings</h4><div class="sr">⌕ Search</div>
     <div class="grp"><div class="row"><i style="background:#ff9500">✈</i><span>Airplane Mode</span><button class="isw" aria-pressed="false" aria-label="Airplane Mode" data-toggle></button></div><div class="row"><i style="background:#007aff">≋</i><span>Wi‑Fi</span><em>Home_5G</em><b>›</b></div><div class="row"><i style="background:#34c759">◉</i><span>Mobile Data</span><b>›</b></div></div>
     <div class="grp"><div class="row"><i style="background:#ff3b30">◔</i><span>Notifications</span><b>›</b></div></div>
   </div>

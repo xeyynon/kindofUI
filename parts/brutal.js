@@ -4,7 +4,7 @@
 {
 const html = `
 <div class="stage s-bru">
-    <h4 role="none">RAW DATA ARCHIVE</h4>
+    <h4>RAW DATA ARCHIVE</h4>
     <a href="#brutal">index</a> | <a href="#brutal">about</a> | <a href="#brutal">contact</a>
     <hr>
     <table><tbody><tr><th>file</th><th>size</th><th>date</th></tr><tr><td><a href="#brutal">report_q3.txt</a></td><td>12 KB</td><td>2026-10-02</td></tr><tr><td><a href="#brutal">notes.txt</a></td><td>3 KB</td><td>2026-09-14</td></tr><tr><td><a href="#brutal">photos/</a></td><td>-</td><td>2026-08-30</td></tr></tbody></table>

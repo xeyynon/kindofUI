@@ -5,7 +5,7 @@ on('#ease-b', 'click', () => { const s = $('#ease'); s.classList.remove('go'); v
 (() => { let mode = 'slide', at; const L = $('#pt-list'), D = $('#pt-det'); if (!L) return; const T = ['Goa', 'Munnar', 'Jaipur'], G = ['#f6d365,#fda085', '#84fab0,#8fd3f4', '#a18cd1,#fbc2eb'];
   const mb = $$('.s-pt .mode button'); mb.forEach(b => b.addEventListener('click', () => { mode = b.dataset.m; mb.forEach(x => { x.classList.toggle('on', x === b); x.setAttribute('aria-pressed', x === b); }); }));
   const anim = (el, c) => { el.classList.remove('anim-slide', 'anim-back', 'anim-fade', 'anim-scale'); void el.offsetWidth; el.classList.add(c); };
-  $$('#pt-list button').forEach(b => b.addEventListener('click', () => { const i = +b.dataset.i; $('#pt-tt').textContent = T[i]; $('#pt-img').style.background = `linear-gradient(135deg,${G[i]})`; L.hidden = true; D.hidden = false; at = b; $('#pt-bk').focus({ preventScroll: true }); anim(D, 'anim-' + mode); }));
+  $$('#pt-list button').forEach(b => b.addEventListener('click', () => { const i = +b.dataset.i; $('#pt-tt').textContent = T[i]; $('#pt-img').style.background = `linear-gradient(135deg,${G[i]})`; L.hidden = true; D.hidden = false; at = b; $('#pt-tt').focus({ preventScroll: true }); anim(D, 'anim-' + mode); }));
   on('#pt-bk', 'click', () => { D.hidden = true; L.hidden = false; if (at) at.focus({ preventScroll: true }); anim(L, mode === 'slide' ? 'anim-back' : 'anim-' + mode); });
 })();
 /* The same save button as a div and as a button. The first three rows say what happened to your own press. Role and name are read from the code, because a page cannot hear a screen reader. */

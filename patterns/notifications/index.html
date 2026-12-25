@@ -115,6 +115,7 @@ body{margin:0;background:var(--k-bg);color:var(--k-fg);font:400 16px/1.6 Figtree
 .s-ntf .nt i { width: 26px; height: 26px; border-radius: 50%; flex: none; color: #fff; font: 700 9px var(--body); font-style: normal; display: grid; place-items: center; }
 .s-ntf .nt>span { display: grid; padding-right: 14px; min-width: 0; overflow-wrap: anywhere; }
 .s-ntf small { color: #6e6e6e; font-size: 10px; }
+.s-ntf .vh { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
 
 </style>
 <style>
@@ -185,9 +186,9 @@ div.state-bones i:first-child{width:52%}div.state-bones i{width:18%}
     <div class="tb"><b>Workspace</b><button class="bell" id="ntf-b" aria-expanded="true" aria-label="Notifications, 3 unread"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M6 16V11a6 6 0 0 1 12 0v5l2 2H4z"></path><path d="M10 20a2 2 0 0 0 4 0"></path></svg><span class="bdg" id="ntf-c">3</span></button></div>
     <div class="pnl" id="ntf-p">
       <div class="ph"><b>Notifications</b><button id="ntf-r">Mark all as read</button></div>
-      <div class="nt un"><i style="background:#f59e0b;color:#151821">AK</i><span><span><b>Ananya</b> commented on <b>Pricing page</b></span><small>2 min ago</small></span></div>
-      <div class="nt un"><i style="background:#047857">RS</i><span><span><b>Rohan</b> assigned you <b>Fix login timeout</b></span><small>18 min ago</small></span></div>
-      <div class="nt un"><i style="background:#7c3aed">ZK</i><span><span><b>Zoya</b> mentioned you in <b># design</b></span><small>1 hr ago</small></span></div>
+      <div class="nt un"><i style="background:#f59e0b;color:#151821">AK</i><span><span><span class="vh">Unread. </span><b>Ananya</b> commented on <b>Pricing page</b></span><small>2 min ago</small></span></div>
+      <div class="nt un"><i style="background:#047857">RS</i><span><span><span class="vh">Unread. </span><b>Rohan</b> assigned you <b>Fix login timeout</b></span><small>18 min ago</small></span></div>
+      <div class="nt un"><i style="background:#7c3aed">ZK</i><span><span><span class="vh">Unread. </span><b>Zoya</b> mentioned you in <b># design</b></span><small>1 hr ago</small></span></div>
       <div class="nt"><i style="background:#64748b">KS</i><span><span><b>Kabir</b> shared <b>Q4 plan</b></span><small>Yesterday</small></span></div>
     </div>
   </div>
@@ -198,7 +199,7 @@ div.state-bones i:first-child{width:52%}div.state-bones i{width:18%}
 <div><dt>Watch out</dt><dd>Marketing noise, and alerts during quiet hours.</dd></div>
 <div><dt>Use something else when</dt><dd><ul><li>The message is about the thing that people do now: <a href="/patterns/inlinestatus">Inline message vs toast</a></li><li>A number or a status is enough: <a href="/patterns/badge">Badge</a></li></ul></dd></div>
 <div><dt>Compared side by side</dt><dd><a href="/guides/notification-center-or-badge">Notification center or badge?</a>, <a href="/guides/toast-or-notification-center">Toast or notification center?</a></dd></div>
-<div><dt>Make it work for everyone</dt><dd><ul><li>Put the number of unread messages in the name of the bell. WCAG 2.2, Name, Role, Value (4.1.2). The demo does this.</li><li>Mark each unread message with a word too. A tint and a dot say nothing to screen readers. WCAG 2.2, Info and Relationships (1.3.1). The demo does not do this yet.</li></ul></dd></div>
+<div><dt>Make it work for everyone</dt><dd><ul><li>Put the number of unread messages in the name of the bell. WCAG 2.2, Name, Role, Value (4.1.2). The demo does this.</li><li>Mark each unread message with a word too. A tint and a dot say nothing to screen readers. WCAG 2.2, Info and Relationships (1.3.1). The demo does this.</li></ul></dd></div>
 <div><dt>Seen in</dt><dd>GitHub, LinkedIn, Slack, Figma.</dd></div>
 <div><dt>Use it in a real product</dt><dd><a href="https://demo.home-assistant.io/" target="_blank" rel="noopener noreferrer">Home Assistant<span class="k-sr"> (opens in a new tab)</span></a>. On a wide screen, press the bell at the bottom left. Checked on 2026-12-24.</dd></div>
 <div><dt>A picture from a real product</dt><dd><figure class="k-shot"><a href="/pictures/notifications-home-assistant.webp"><img src="/pictures/notifications-home-assistant.webp" width="780" height="300" loading="lazy" decoding="async" alt="Home Assistant: A panel with the title Notifications and one message: Motion Detected! It gives the time and a Dismiss button."><span class="k-sr"> Open the picture at full size</span></a><p data-k-lost hidden>The picture of Home Assistant did not load. You may be offline.</p>
@@ -224,7 +225,7 @@ Use something else when:
 - A number or a status is enough: Badge
 Make it work for everyone:
 - Put the number of unread messages in the name of the bell. WCAG 2.2, Name, Role, Value (4.1.2). The demo does this.
-- Mark each unread message with a word too. A tint and a dot say nothing to screen readers. WCAG 2.2, Info and Relationships (1.3.1). The demo does not do this yet.
+- Mark each unread message with a word too. A tint and a dot say nothing to screen readers. WCAG 2.2, Info and Relationships (1.3.1). The demo does this.
 Seen in: GitHub, LinkedIn, Slack, Figma
 Source: Platform guide, Apple, &quot;Managing notifications&quot;: &quot;Don’t use notifications to send marketing or promotional content&quot;. It backs this warning: &quot;Marketing noise, and alerts during quiet hours&quot;. Apple allows it when people agree to it. The page is not our source for quiet hours. https://developer.apple.com/design/human-interface-guidelines/managing-notifications (quote found on 24 Dec 2026)
 Browser support: Works in all major browsers (Baseline Widely available). Browsers support every web feature that the site found in this code.
@@ -259,9 +260,9 @@ States to build. In each one, the first part must stay on the screen, and the se
     &lt;div class=&quot;tb&quot;&gt;&lt;b&gt;Workspace&lt;/b&gt;&lt;button class=&quot;bell&quot; id=&quot;ntf-b&quot; aria-expanded=&quot;true&quot; aria-label=&quot;Notifications, 3 unread&quot;&gt;&lt;svg viewBox=&quot;0 0 24 24&quot; width=&quot;20&quot; height=&quot;20&quot; fill=&quot;none&quot; stroke=&quot;currentColor&quot; stroke-width=&quot;2&quot; aria-hidden=&quot;true&quot;&gt;&lt;path d=&quot;M6 16V11a6 6 0 0 1 12 0v5l2 2H4z&quot;&gt;&lt;/path&gt;&lt;path d=&quot;M10 20a2 2 0 0 0 4 0&quot;&gt;&lt;/path&gt;&lt;/svg&gt;&lt;span class=&quot;bdg&quot; id=&quot;ntf-c&quot;&gt;3&lt;/span&gt;&lt;/button&gt;&lt;/div&gt;
     &lt;div class=&quot;pnl&quot; id=&quot;ntf-p&quot;&gt;
       &lt;div class=&quot;ph&quot;&gt;&lt;b&gt;Notifications&lt;/b&gt;&lt;button id=&quot;ntf-r&quot;&gt;Mark all as read&lt;/button&gt;&lt;/div&gt;
-      &lt;div class=&quot;nt un&quot;&gt;&lt;i style=&quot;background:#f59e0b;color:#151821&quot;&gt;AK&lt;/i&gt;&lt;span&gt;&lt;span&gt;&lt;b&gt;Ananya&lt;/b&gt; commented on &lt;b&gt;Pricing page&lt;/b&gt;&lt;/span&gt;&lt;small&gt;2 min ago&lt;/small&gt;&lt;/span&gt;&lt;/div&gt;
-      &lt;div class=&quot;nt un&quot;&gt;&lt;i style=&quot;background:#047857&quot;&gt;RS&lt;/i&gt;&lt;span&gt;&lt;span&gt;&lt;b&gt;Rohan&lt;/b&gt; assigned you &lt;b&gt;Fix login timeout&lt;/b&gt;&lt;/span&gt;&lt;small&gt;18 min ago&lt;/small&gt;&lt;/span&gt;&lt;/div&gt;
-      &lt;div class=&quot;nt un&quot;&gt;&lt;i style=&quot;background:#7c3aed&quot;&gt;ZK&lt;/i&gt;&lt;span&gt;&lt;span&gt;&lt;b&gt;Zoya&lt;/b&gt; mentioned you in &lt;b&gt;# design&lt;/b&gt;&lt;/span&gt;&lt;small&gt;1 hr ago&lt;/small&gt;&lt;/span&gt;&lt;/div&gt;
+      &lt;div class=&quot;nt un&quot;&gt;&lt;i style=&quot;background:#f59e0b;color:#151821&quot;&gt;AK&lt;/i&gt;&lt;span&gt;&lt;span&gt;&lt;span class=&quot;vh&quot;&gt;Unread. &lt;/span&gt;&lt;b&gt;Ananya&lt;/b&gt; commented on &lt;b&gt;Pricing page&lt;/b&gt;&lt;/span&gt;&lt;small&gt;2 min ago&lt;/small&gt;&lt;/span&gt;&lt;/div&gt;
+      &lt;div class=&quot;nt un&quot;&gt;&lt;i style=&quot;background:#047857&quot;&gt;RS&lt;/i&gt;&lt;span&gt;&lt;span&gt;&lt;span class=&quot;vh&quot;&gt;Unread. &lt;/span&gt;&lt;b&gt;Rohan&lt;/b&gt; assigned you &lt;b&gt;Fix login timeout&lt;/b&gt;&lt;/span&gt;&lt;small&gt;18 min ago&lt;/small&gt;&lt;/span&gt;&lt;/div&gt;
+      &lt;div class=&quot;nt un&quot;&gt;&lt;i style=&quot;background:#7c3aed&quot;&gt;ZK&lt;/i&gt;&lt;span&gt;&lt;span&gt;&lt;span class=&quot;vh&quot;&gt;Unread. &lt;/span&gt;&lt;b&gt;Zoya&lt;/b&gt; mentioned you in &lt;b&gt;# design&lt;/b&gt;&lt;/span&gt;&lt;small&gt;1 hr ago&lt;/small&gt;&lt;/span&gt;&lt;/div&gt;
       &lt;div class=&quot;nt&quot;&gt;&lt;i style=&quot;background:#64748b&quot;&gt;KS&lt;/i&gt;&lt;span&gt;&lt;span&gt;&lt;b&gt;Kabir&lt;/b&gt; shared &lt;b&gt;Q4 plan&lt;/b&gt;&lt;/span&gt;&lt;small&gt;Yesterday&lt;/small&gt;&lt;/span&gt;&lt;/div&gt;
     &lt;/div&gt;
   &lt;/div&gt;</code></pre></div>
@@ -286,7 +287,8 @@ States to build. In each one, the first part must stay on the screen, and the se
 .s-ntf .nt.un::after { content: &quot;&quot;; position: absolute; right: 12px; top: 14px; width: 7px; height: 7px; border-radius: 50%; background: #3557e0; }
 .s-ntf .nt i { width: 26px; height: 26px; border-radius: 50%; flex: none; color: #fff; font: 700 9px var(--body); font-style: normal; display: grid; place-items: center; }
 .s-ntf .nt&gt;span { display: grid; padding-right: 14px; min-width: 0; overflow-wrap: anywhere; }
-.s-ntf small { color: #6e6e6e; font-size: 10px; }</code></pre></div>
+.s-ntf small { color: #6e6e6e; font-size: 10px; }
+.s-ntf .vh { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }</code></pre></div>
 <div class="k-code"><div class="k-ch"><h3>JavaScript</h3><button type="button" class="k-btn" data-k-copy aria-label="Copy JavaScript">Copy</button></div><pre tabindex="0" role="region" aria-label="JavaScript"><code>document.querySelectorAll('.s-ntf:not([data-started])').forEach(demo =&gt; {
   // An id can be on a page only one time. The second copy gets &quot;-copy2&quot; after each id, the third &quot;-copy3&quot;.
   let copy = 1; while (document.querySelector(`.s-ntf[data-started=&quot;${copy}&quot;]`)) copy++;
@@ -301,7 +303,7 @@ States to build. In each one, the first part must stay on the screen, and the se
   // notifications
   on('#ntf-b', 'click', e =&gt; { const p = $('#ntf-p'); p.hidden = !p.hidden; e.currentTarget.setAttribute('aria-expanded', !p.hidden); });
 
-  on('#ntf-r', 'click', () =&gt; { $$('.s-ntf .nt.un').forEach(n =&gt; n.classList.remove('un')); $('#ntf-c').hidden = true; $('#ntf-b').setAttribute('aria-label', 'Notifications, none unread'); });
+  on('#ntf-r', 'click', () =&gt; { $$('.s-ntf .nt.un').forEach(n=&gt;{n.classList.remove('un');$('.vh',n).remove()}); $('#ntf-c').hidden = true; $('#ntf-b').setAttribute('aria-label', 'Notifications, none unread'); });
 });</code></pre></div>
 <details class="k-more"><summary>Add the states</summary>
 <p>The code above is the normal version. Put this code after it to get the State menu and all its states.</p>
@@ -438,10 +440,12 @@ export type NotificationsProps = Omit&lt;ComponentProps&lt;'div'&gt;, 'children'
   align?: 'start' | 'end';
   /** Shows when there are no items. */
   empty?: ReactNode;
+  /** Hidden text before an unread item. The eye sees the colour. */
+  unreadLabel?: string;
 };
 
 /** A bell with the number of unread items, and the list that it shows and hides. */
-export function Notifications({ items, onMarkAllRead, open, defaultOpen = false, onOpenChange, align = 'end', empty = 'Nothing new.', className = '', ...rest }: NotificationsProps) {
+export function Notifications({ items, onMarkAllRead, open, defaultOpen = false, onOpenChange, align = 'end', empty = 'Nothing new.', unreadLabel = 'Unread', className = '', ...rest }: NotificationsProps) {
   const id = useId();
   const [own, setOwn] = useState(defaultOpen);
   const bell = useRef&lt;HTMLButtonElement&gt;(null);
@@ -466,7 +470,7 @@ export function Notifications({ items, onMarkAllRead, open, defaultOpen = false,
           {items.map(i =&gt; (
             &lt;div key={i.id} className={i.unread ? 'nt un' : 'nt'}&gt;
               &lt;i aria-hidden=&quot;true&quot; style={{ background: i.color ?? '#475569' }}&gt;{i.sign}&lt;/i&gt;
-              &lt;span&gt;&lt;span&gt;{i.text}&lt;/span&gt;&lt;small&gt;{i.time}&lt;/small&gt;&lt;/span&gt;
+              &lt;span&gt;&lt;span&gt;{i.unread &amp;&amp; &lt;span className=&quot;vh&quot;&gt;{unreadLabel}. &lt;/span&gt;}{i.text}&lt;/span&gt;&lt;small&gt;{i.time}&lt;/small&gt;&lt;/span&gt;
             &lt;/div&gt;
           ))}
           {!items.length &amp;&amp; &lt;div className=&quot;nt&quot;&gt;{empty}&lt;/div&gt;}
@@ -493,6 +497,7 @@ export function Notifications({ items, onMarkAllRead, open, defaultOpen = false,
 .kui-notifications .nt i { width: 26px; height: 26px; border-radius: 50%; flex: none; color: #fff; font: 700 9px var(--body); font-style: normal; display: grid; place-items: center; }
 .kui-notifications .nt&gt;span { display: grid; padding-right: 14px; min-width: 0; overflow-wrap: anywhere; }
 .kui-notifications small { color: #6e6e6e; font-size: 10px; }
+.kui-notifications .vh { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
 .kui-notifications .pnl.start { left: 0; right: auto; }</code></pre></div>
 <p>This is a React 19 component with TypeScript types. It uses only React and plain CSS. The files are yours, so you can change them.</p>
 </div>
@@ -535,7 +540,7 @@ document.querySelectorAll('.s-ntf:not([data-started])').forEach(demo => {
   // notifications
   on('#ntf-b', 'click', e => { const p = $('#ntf-p'); p.hidden = !p.hidden; e.currentTarget.setAttribute('aria-expanded', !p.hidden); });
 
-  on('#ntf-r', 'click', () => { $$('.s-ntf .nt.un').forEach(n => n.classList.remove('un')); $('#ntf-c').hidden = true; $('#ntf-b').setAttribute('aria-label', 'Notifications, none unread'); });
+  on('#ntf-r', 'click', () => { $$('.s-ntf .nt.un').forEach(n=>{n.classList.remove('un');$('.vh',n).remove()}); $('#ntf-c').hidden = true; $('#ntf-b').setAttribute('aria-label', 'Notifications, none unread'); });
 });
 </script>
 <script>
@@ -604,7 +609,7 @@ function breakBar(stage, id, code) {
   const root = document.createElement('div'); root.className = 'brk'; root.innerHTML = '<div class="brk-bar"><button type="button" class="brk-open" aria-expanded="false">Break it</button></div><p class="brk-say" role="status">Put this demo under stress. The result is measured here, in your browser.</p>';
   const open = root.querySelector('button'), line = root.querySelector('p'); let tool = null, menu = null;
   const load = () => window.kuiBreakIt ? 0 : new Promise((ok, no) => { const s = document.createElement('script'); s.src = '/patterns/break-it.js'; s.onload = ok; s.onerror = () => { s.remove(); no(); }; document.head.append(s); });
-  open.addEventListener('click', async () => { if (!tool) { try { await load(); } catch (_) { root.classList.remove('brk-two'); line.textContent = 'This tool did not load. Check the network, then press the button again.'; return; } root.classList.toggle('brk-two', !!menu); tool = tool || window.kuiBreakIt(stage, id, code, root); } tool(open.ariaExpanded !== 'true'); });
+  open.addEventListener('click', async () => { if (!tool) { try { await load(); } catch (_) { root.classList.remove('brk-two'); line.textContent = 'This tool did not load. Check the network, then press the button again.'; return; } root.classList.toggle('brk-two', !!menu); tool = tool || window.kuiBreakIt(stage, id, () => { const c = code(); return { ...c, css: c.css.replace(/@media \(prefers-reduced-transparency:[^{]*\{[\s\S]*?\n\}\n?/g, '') }; }, root); } tool(open.ariaExpanded !== 'true'); });
   return on => { if (!on) { if (tool) tool(false); if (menu) stage.after(menu); root.remove(); return; }
     menu = stage.parentNode.querySelector('.state-menu'); stage.after(root); if (!menu) return; root.prepend(menu); root.classList.add('brk-two');
     /* "Long text" is in this bar, where it works together with the other stresses. The State menu keeps it in the code and in the prompt */

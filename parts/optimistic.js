@@ -7,6 +7,7 @@ const html = `
     <form id="opt-f"><input id="opt-in" value="Book flight to Kochi" aria-label="New task"><button>Add</button></form>
     <label class="fail" for="opt-fail"><input type="checkbox" id="opt-fail"> Simulate network failure</label>
     <ul id="opt-l"><li><span>Send invoice to client</span><em>Saved ✓</em></li><li><span>Renew domain</span><em>Saved ✓</em></li></ul>
+    <p class="vh" role="status"></p>
   </div>
 `;
 
@@ -16,7 +17,7 @@ const css = `
 :host { --body: "Figtree",system-ui,sans-serif; }
 /* fonts used (all on Google Fonts): Figtree */
 /* the tag styles of your page do not change this demo */
-.s-opt :where(button, input, label, form, ul, li, em) { all: revert; }
+.s-opt :where(button, input, label, form, p, ul, li, em) { all: revert; }
 /* base styles the site gives every demo (scoped to this demo) */
 .s-opt, .s-opt *, .s-opt *::before, .s-opt *::after { box-sizing: border-box; }
 .s-opt { position: relative; height: 290px; border-bottom: 1px solid transparent; overflow: hidden auto; overflow-wrap: break-word; font: 15px/1.55 system-ui, sans-serif; color: #1f2430; color-scheme: light; }
@@ -34,6 +35,7 @@ const css = `
 .s-opt li.err { border-color: #fecaca; background: #fef2f2; }
 .s-opt li.err em { color: #b91c1c; }
 .s-opt li em button { border: 0; background: none; color: #3557e0; font-weight: 600; font-size: 11px; padding: 0; margin-left: 6px; }
+.s-opt .vh { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
 @keyframes fadeIn {
   from{opacity:0;transform:translateY(-4px)}
 }
@@ -54,8 +56,9 @@ document.querySelectorAll('.s-opt:not([data-started])').forEach(demo => {
 
   // optimistic UI
   (() => { const f = $('#opt-f'), i = $('#opt-in'), l = $('#opt-l'), fail = $('#opt-fail'); if (!f) return;
-    const save = li => { li.className = 'pend'; $('em', li).textContent = 'Saving…';
-      setTimeout(() => { if (fail.checked) { li.className = 'err'; $('em', li).innerHTML = 'Not saved<button type="button">Retry</button>'; $('em button', li).addEventListener('click', () => save(li)); }
+    const said=$('.s-opt [role=status]');
+      const save=li=>{li.className='pend';said.textContent=''; $('em', li).textContent = 'Saving…';
+      setTimeout(() => { if (fail.checked) { li.className='err';said.textContent='Not saved: '+li.firstChild.textContent;$('em',li).innerHTML='Not saved<button type="button">Retry</button>'; $('em button', li).addEventListener('click', () => save(li)); }
         else { li.className = ''; $('em', li).textContent = 'Saved ✓'; } }, 900); };
     f.addEventListener('submit', e => { e.preventDefault(); const t = i.value.trim(); if (!t) return; const li = document.createElement('li'); li.innerHTML = '<span></span><em></em>'; li.firstChild.textContent = t; l.prepend(li); save(li); i.value = ''; });
   })();

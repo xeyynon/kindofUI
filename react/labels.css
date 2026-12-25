@@ -1,0 +1,15 @@
+/* Label placement, from kindofui: https://kindofui.vercel.app/patterns/labels
+   SPDX-License-Identifier: MIT-0 */
+.kui-labels { --body: "Figtree",system-ui,sans-serif; position: relative; overflow-wrap: break-word; font: 15px/1.55 system-ui, sans-serif; color-scheme: light; background: #fff; color: #1f2430; font-size: 12px; display: block; }
+/* fonts used (all on Google Fonts): Figtree */
+.kui-labels, .kui-labels *, .kui-labels *::before, .kui-labels *::after { box-sizing: border-box; }
+.kui-labels button { font: inherit; cursor: pointer; }
+.kui-labels .f { position: relative; display: grid; gap: 4px; grid-template-columns: minmax(0, 1fr); }
+.kui-labels .f > label { font: 600 11.5px var(--body); color: #1f2430; }
+.kui-labels input { border: 1px solid #8a919e; border-radius: 6px; padding: 8px 9px; font: 13px var(--body); color: #1f2430; width: 100%; }
+.kui-labels input::placeholder { color: #8a919e; }
+.kui-labels .err { color: #b3261e; font-size: 11px; font-weight: 600; }
+.kui-labels .note { color: #5f6672; font-size: 11px; }
+.kui-labels label { font: 600 11.5px var(--body); color: #1f2430; }
+.kui-labels [aria-invalid="true"] { border-color: #b3261e; }
+.kui-labels .f > .err { color: #b3261e; font: 600 11.5px var(--body); }

@@ -96,7 +96,7 @@ body{margin:0;background:var(--k-bg);color:var(--k-fg);font:400 16px/1.6 Figtree
 :root { --display: "Bricolage Grotesque",system-ui,sans-serif; }
 /* fonts used (all on Google Fonts): Bricolage Grotesque */
 /* the tag styles of your page do not change this demo */
-.s-sticky :where(b) { all: revert; }
+.s-sticky :where(a, b) { all: revert; }
 /* base styles the site gives every demo (scoped to this demo) */
 .s-sticky, .s-sticky *, .s-sticky *::before, .s-sticky *::after { box-sizing: border-box; }
 .s-sticky { position: relative; height: 290px; border-bottom: 1px solid transparent; overflow: hidden auto; overflow-wrap: break-word; font: 15px/1.55 system-ui, sans-serif; color: #1f2430; color-scheme: light; }
@@ -104,10 +104,16 @@ body{margin:0;background:var(--k-bg);color:var(--k-fg);font:400 16px/1.6 Figtree
 .wf { background: #f3f4f7; color: #2b3040; }
 .ln { height: 6px; border-radius: 3px; background: #d6dbe4; }
 .s-sticky .scr { position: absolute; inset: 0; overflow-y: auto; }
+.s-sticky .scr:focus-visible { outline: 2px solid #3557e0; outline-offset: -6px; }
+.s-sticky:has(.scr:focus-visible)::after { content: ""; position: absolute; inset: 4px; z-index: 1; border: 2px solid #3557e0; pointer-events: none; }
 .s-sticky .hd { position: sticky; top: 0; background: rgba(255,255,255,.9); backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px); border-bottom: 1px solid #e5e7eb; display: flex; justify-content: space-between; align-items: center; padding: 10px 14px; font-size: 12px; z-index: 1; }
 .s-sticky .hd span { display: flex; gap: 12px; color: #555; }
 .s-sticky .hd b { font-family: var(--display); font-size: 15px; }
 .s-sticky .body { padding: 14px; display: grid; gap: 9px; }
+.s-sticky .skip { position: absolute; left: 8px; top: 6px; z-index: 2; padding: 6px 10px; border-radius: 6px; background: #1f2430; color: #fff; font-size: 12px; text-decoration: none; transform: translateY(-200%); transition: none; }
+.s-sticky .skip:focus { transform: none; }
+.s-sticky .body:focus { outline: none; }
+
 </style>
 <style>
 /* One form for every "Try both versions" part. All names start with kp-, so the code of a demo cannot clash with them. */
@@ -186,8 +192,9 @@ body{margin:0;background:var(--k-bg);color:var(--k-fg);font:400 16px/1.6 Figtree
 <div class="k-demo" role="group" aria-label="Live demo: Top navbar (sticky header)">
 <div class="stage s-sticky" style="background:#fff;color:#1f2430">
     <div class="scr" tabindex="0" role="region" aria-label="Page content">
+      <a class="skip" href="#sn-main" data-skip="">Skip to the content</a>
       <div class="hd"><b>Brewly</b><span><span>Shop</span><span>Learn</span><span>Cart (2)</span></span></div>
-      <div class="body wf" style="background:#fff">
+      <div class="body wf" id="sn-main" tabindex="-1" style="background:#fff">
         <b style="font:700 18px var(--display)">Single-origin coffee, roasted weekly</b>
         <div class="ln"></div><div class="ln" style="width:85%"></div><div class="ln" style="width:92%"></div><div class="ln" style="width:70%"></div>
         <div style="height:60px;border-radius:8px;background:linear-gradient(135deg,#a16207,#451a03)"></div>
@@ -212,7 +219,7 @@ body{margin:0;background:var(--k-bg);color:var(--k-fg);font:400 16px/1.6 Figtree
 <div><dt>Watch out</dt><dd>Tall headers that eat small screens or cover the heading that a link opens.</dd></div>
 <div><dt>Use something else when</dt><dd><ul><li>The app has more than 7 places to go: <a href="/patterns/sidebar">Sidebar / drawer</a></li><li>The site has hundreds of categories: <a href="/patterns/mega">Mega menu</a></li><li>Most people use a phone, and there are 3 to 5 main sections: <a href="/patterns/tabbar">Bottom tab bar</a></li></ul></dd></div>
 <div><dt>Compared side by side</dt><dd><a href="/guides/tabs-or-a-navigation-bar">Tabs or a navigation bar?</a></dd></div>
-<div><dt>Make it work for everyone</dt><dd><ul><li>Leave space under the bar, so it never covers the link that has the focus. WCAG 2.2, Focus Not Obscured (Minimum) (2.4.11).</li><li>Put a link to the main content before the menu. WCAG 2.2, Bypass Blocks (2.4.1). The demo does not do this yet.</li></ul></dd></div>
+<div><dt>Make it work for everyone</dt><dd><ul><li>Leave space under the bar, so it never covers the link that has the focus. WCAG 2.2, Focus Not Obscured (Minimum) (2.4.11).</li><li>Put a link to the main content before the menu. WCAG 2.2, Bypass Blocks (2.4.1). The demo does this.</li></ul></dd></div>
 <div><dt>Seen in</dt><dd>nearly every website, GitHub, Shopify stores.</dd></div>
 <div><dt>Use it in a real product</dt><dd><a href="https://vite.dev/guide/" target="_blank" rel="noopener noreferrer">Vite docs<span class="k-sr"> (opens in a new tab)</span></a>. On a wide screen, scroll down: the bar at the top stays. Checked on 2026-12-24.</dd></div>
 <div><dt>Source</dt><dd>Expert advice, <a href="https://www.nngroup.com/articles/sticky-headers/#:~:text=Sticky%20headers%20inherently%20take%20up%20space%20on%20the%20screen%20that%20could%20be%20used%20for%20content">Nielsen Norman Group, Sticky Headers: 5 Ways to Make Them Better</a>: “Sticky headers inherently take up space on the screen that could be used for content”. It backs this warning: “Tall headers that eat small screens”. Quote found on 24 Dec 2026.</dd></div>
@@ -230,7 +237,7 @@ Use something else when:
 - Most people use a phone, and there are 3 to 5 main sections: Bottom tab bar
 Make it work for everyone:
 - Leave space under the bar, so it never covers the link that has the focus. WCAG 2.2, Focus Not Obscured (Minimum) (2.4.11).
-- Put a link to the main content before the menu. WCAG 2.2, Bypass Blocks (2.4.1). The demo does not do this yet.
+- Put a link to the main content before the menu. WCAG 2.2, Bypass Blocks (2.4.1). The demo does this.
 Seen in: nearly every website, GitHub, Shopify stores
 Source: Expert advice, Nielsen Norman Group, &quot;Sticky Headers: 5 Ways to Make Them Better&quot;: &quot;Sticky headers inherently take up space on the screen that could be used for content&quot;. It backs this warning: &quot;Tall headers that eat small screens&quot;. https://www.nngroup.com/articles/sticky-headers/ (quote found on 24 Dec 2026)
 Browser support: backdrop-filter (since Sep 2024) is fine in current major browsers but not older ones (Baseline Newly available).
@@ -250,8 +257,9 @@ Use the kindofui reference code below for the look and behaviour. Adapt it to my
 <div data-k-fw="HTML">
 <div class="k-code"><div class="k-ch"><h3>HTML</h3><button type="button" class="k-btn" data-k-copy aria-label="Copy HTML">Copy</button></div><pre tabindex="0" role="region" aria-label="HTML"><code>&lt;div class=&quot;stage s-sticky&quot; style=&quot;background:#fff;color:#1f2430&quot;&gt;
     &lt;div class=&quot;scr&quot; tabindex=&quot;0&quot; role=&quot;region&quot; aria-label=&quot;Page content&quot;&gt;
+      &lt;a class=&quot;skip&quot; href=&quot;#sn-main&quot; data-skip=&quot;&quot;&gt;Skip to the content&lt;/a&gt;
       &lt;div class=&quot;hd&quot;&gt;&lt;b&gt;Brewly&lt;/b&gt;&lt;span&gt;&lt;span&gt;Shop&lt;/span&gt;&lt;span&gt;Learn&lt;/span&gt;&lt;span&gt;Cart (2)&lt;/span&gt;&lt;/span&gt;&lt;/div&gt;
-      &lt;div class=&quot;body wf&quot; style=&quot;background:#fff&quot;&gt;
+      &lt;div class=&quot;body wf&quot; id=&quot;sn-main&quot; tabindex=&quot;-1&quot; style=&quot;background:#fff&quot;&gt;
         &lt;b style=&quot;font:700 18px var(--display)&quot;&gt;Single-origin coffee, roasted weekly&lt;/b&gt;
         &lt;div class=&quot;ln&quot;&gt;&lt;/div&gt;&lt;div class=&quot;ln&quot; style=&quot;width:85%&quot;&gt;&lt;/div&gt;&lt;div class=&quot;ln&quot; style=&quot;width:92%&quot;&gt;&lt;/div&gt;&lt;div class=&quot;ln&quot; style=&quot;width:70%&quot;&gt;&lt;/div&gt;
         &lt;div style=&quot;height:60px;border-radius:8px;background:linear-gradient(135deg,#a16207,#451a03)&quot;&gt;&lt;/div&gt;
@@ -266,7 +274,7 @@ Use the kindofui reference code below for the look and behaviour. Adapt it to my
 <div class="k-code"><div class="k-ch"><h3>CSS</h3><button type="button" class="k-btn" data-k-copy aria-label="Copy CSS">Copy</button></div><pre tabindex="0" role="region" aria-label="CSS"><code>:root { --display: &quot;Bricolage Grotesque&quot;,system-ui,sans-serif; }
 /* fonts used (all on Google Fonts): Bricolage Grotesque */
 /* the tag styles of your page do not change this demo */
-.s-sticky :where(b) { all: revert; }
+.s-sticky :where(a, b) { all: revert; }
 /* base styles the site gives every demo (scoped to this demo) */
 .s-sticky, .s-sticky *, .s-sticky *::before, .s-sticky *::after { box-sizing: border-box; }
 .s-sticky { position: relative; height: 290px; border-bottom: 1px solid transparent; overflow: hidden auto; overflow-wrap: break-word; font: 15px/1.55 system-ui, sans-serif; color: #1f2430; color-scheme: light; }
@@ -274,26 +282,46 @@ Use the kindofui reference code below for the look and behaviour. Adapt it to my
 .wf { background: #f3f4f7; color: #2b3040; }
 .ln { height: 6px; border-radius: 3px; background: #d6dbe4; }
 .s-sticky .scr { position: absolute; inset: 0; overflow-y: auto; }
+.s-sticky .scr:focus-visible { outline: 2px solid #3557e0; outline-offset: -6px; }
+.s-sticky:has(.scr:focus-visible)::after { content: &quot;&quot;; position: absolute; inset: 4px; z-index: 1; border: 2px solid #3557e0; pointer-events: none; }
 .s-sticky .hd { position: sticky; top: 0; background: rgba(255,255,255,.9); backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px); border-bottom: 1px solid #e5e7eb; display: flex; justify-content: space-between; align-items: center; padding: 10px 14px; font-size: 12px; z-index: 1; }
 .s-sticky .hd span { display: flex; gap: 12px; color: #555; }
 .s-sticky .hd b { font-family: var(--display); font-size: 15px; }
-.s-sticky .body { padding: 14px; display: grid; gap: 9px; }</code></pre></div>
+.s-sticky .body { padding: 14px; display: grid; gap: 9px; }
+.s-sticky .skip { position: absolute; left: 8px; top: 6px; z-index: 2; padding: 6px 10px; border-radius: 6px; background: #1f2430; color: #fff; font-size: 12px; text-decoration: none; transform: translateY(-200%); transition: none; }
+.s-sticky .skip:focus { transform: none; }
+.s-sticky .body:focus { outline: none; }</code></pre></div>
+<div class="k-code"><div class="k-ch"><h3>JavaScript</h3><button type="button" class="k-btn" data-k-copy aria-label="Copy JavaScript">Copy</button></div><pre tabindex="0" role="region" aria-label="JavaScript"><code>document.querySelectorAll('.s-sticky:not([data-started])').forEach(demo =&gt; {
+  // An id can be on a page only one time. The second copy gets &quot;-copy2&quot; after each id, the third &quot;-copy3&quot;.
+  let copy = 1; while (document.querySelector(`.s-sticky[data-started=&quot;${copy}&quot;]`)) copy++;
+  demo.dataset.started = copy;
+  const end = copy &gt; 1 ? '-copy' + copy : '';
+  const own = id =&gt; id.endsWith(end) ? id : id + end;
+  demo.querySelectorAll('[id], [href^=&quot;#&quot;]').forEach(el =&gt; {
+    for (const name of ['id', 'href']) if (el.hasAttribute(name)) el.setAttribute(name, el.getAttribute(name).split(' ').map(own).join(' '));
+  });
+  const $ = (s, r = demo) =&gt; r.querySelector(s.replace(/#[\w-]+/g, own)), $$ = (s, r = demo) =&gt; [...r.querySelectorAll(s.replace(/#[\w-]+/g, own))];
+
+  // skip link: a press moves the focus over the menu, to the content
+  $$('[data-skip]').forEach(a =&gt; a.addEventListener('click', e =&gt; { e.preventDefault(); $(a.getAttribute('href')).focus({ preventScroll: true }); }));
+});</code></pre></div>
 </div>
 <div data-k-fw="React" hidden>
 <div class="k-code"><div class="k-ch"><h3>Install</h3><button type="button" class="k-btn" data-k-copy aria-label="Copy Install">Copy</button></div><pre tabindex="0" role="region" aria-label="Install" class="k-wrap"><code>npx shadcn add https://kindofui.vercel.app/r/react-stickynav.json</code></pre></div>
 <p>Run the command in the folder of your project. It adds two files to src/kindofui/react: stickynav.tsx and stickynav.css.</p>
-<div class="k-code"><div class="k-ch"><h3>Example</h3><button type="button" class="k-btn" data-k-copy aria-label="Copy Example">Copy</button></div><pre tabindex="0" role="region" aria-label="Example"><code>import { useState } from 'react';
+<div class="k-code"><div class="k-ch"><h3>Example</h3><button type="button" class="k-btn" data-k-copy aria-label="Copy Example">Copy</button></div><pre tabindex="0" role="region" aria-label="Example"><code>import { useId, useState } from 'react';
 import { Navbar } from './kindofui/react/stickynav';
 
 const links = [{ label: 'Shop', href: '#shop' }, { label: 'Learn', href: '#learn' }, { label: 'Cart (2)', href: '#cart' }];
 
 export default function App() {
+  const main = useId();
   const [page, setPage] = useState('#shop');
 
   return (
     &lt;div role=&quot;region&quot; aria-label=&quot;Page&quot; tabIndex={0} style={{ height: 230, overflowY: 'auto' }}&gt;
-      &lt;Navbar brand=&quot;Brewly&quot; label=&quot;Main&quot; links={links} current={page} onLink={(href, e) =&gt; { e.preventDefault(); setPage(href); }} /&gt;
-      &lt;div style={{ padding: 14 }}&gt;
+      &lt;Navbar brand=&quot;Brewly&quot; label=&quot;Main&quot; skipTo={main} links={links} current={page} onLink={(href, e) =&gt; { e.preventDefault(); setPage(href); }} /&gt;
+      &lt;div id={main} tabIndex={-1} style={{ padding: 14 }}&gt;
         &lt;b&gt;Single-origin coffee, roasted weekly&lt;/b&gt;
         &lt;p&gt;We roast on Monday and send on Tuesday, so your coffee is never older than a week.&lt;/p&gt;
         &lt;div style={{ height: 160, borderRadius: 8, background: 'linear-gradient(135deg, #a16207, #451a03)' }} /&gt;
@@ -314,14 +342,18 @@ export type NavbarProps = Omit&lt;ComponentProps&lt;'header'&gt;, 'children'&gt;
   links: readonly { label: ReactNode; href: string }[];
   /** The address of the page that is open. */
   current?: string;
+  /** The id of the main content. The first Tab stop is then a link that takes the focus there. Put tabIndex={-1} on the content. */
+  skipTo?: string;
+  skipLabel?: string;
   /** Runs before a link opens. With a router: call e.preventDefault() and go to the address yourself. */
   onLink?: (href: string, e: MouseEvent&lt;HTMLAnchorElement&gt;) =&gt; void;
 };
 
 /** Stays at the top while the page scrolls. For jumps inside the page, set scroll-padding-top on the page, so the bar covers no heading. */
-export function Navbar({ brand, label, links, current, onLink, className = '', ...rest }: NavbarProps) {
+export function Navbar({ brand, label, links, current, skipTo, skipLabel = 'Skip to the content', onLink, className = '', ...rest }: NavbarProps) {
   return (
     &lt;header {...rest} className={`kui-stickynav hd ${className}`.trim()}&gt;
+      {skipTo &amp;&amp; &lt;a className=&quot;skip&quot; href={`#${skipTo}`} onClick={e =&gt; { e.preventDefault(); document.getElementById(skipTo)?.focus({ preventScroll: true }); }}&gt;{skipLabel}&lt;/a&gt;}
       &lt;b&gt;{brand}&lt;/b&gt;
       &lt;nav aria-label={label}&gt;
         {links.map(l =&gt; &lt;a key={l.href} href={l.href} aria-current={l.href === current ? 'page' : undefined} onClick={e =&gt; onLink?.(l.href, e)}&gt;{l.label}&lt;/a&gt;)}
@@ -336,6 +368,8 @@ export function Navbar({ brand, label, links, current, onLink, className = '', .
 .kui-stickynav, .kui-stickynav *, .kui-stickynav *::before, .kui-stickynav *::after { box-sizing: border-box; }
 .kui-stickynav.hd { position: sticky; top: 0; background: rgba(255,255,255,.9); backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px); border-bottom: 1px solid #e5e7eb; display: flex; justify-content: space-between; align-items: center; padding: 10px 14px; font-size: 12px; z-index: 1; }
 .kui-stickynav.hd b { font-family: var(--display); font-size: 15px; }
+.kui-stickynav .skip { position: absolute; left: 8px; top: 6px; z-index: 2; border-radius: 6px; background: #1f2430; font-size: 12px; text-decoration: none; transform: translateY(-200%); transition: none; padding: 6px 10px; color: #fff; }
+.kui-stickynav .skip:focus { transform: none; }
 .kui-stickynav b { font-family: var(--display); font-size: 15px; }
 .kui-stickynav nav { display: flex; flex-wrap: wrap; gap: 0 12px; }
 .kui-stickynav a { padding: 4px 0; color: #555; text-decoration: none; }
@@ -368,6 +402,22 @@ import './kindofui/stickynav.js';
 <div id="k-say" role="status" style="position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)"></div>
 </div>
 <script>
+document.querySelectorAll('.s-sticky:not([data-started])').forEach(demo => {
+  // An id can be on a page only one time. The second copy gets "-copy2" after each id, the third "-copy3".
+  let copy = 1; while (document.querySelector(`.s-sticky[data-started="${copy}"]`)) copy++;
+  demo.dataset.started = copy;
+  const end = copy > 1 ? '-copy' + copy : '';
+  const own = id => id.endsWith(end) ? id : id + end;
+  demo.querySelectorAll('[id], [href^="#"]').forEach(el => {
+    for (const name of ['id', 'href']) if (el.hasAttribute(name)) el.setAttribute(name, el.getAttribute(name).split(' ').map(own).join(' '));
+  });
+  const $ = (s, r = demo) => r.querySelector(s.replace(/#[\w-]+/g, own)), $$ = (s, r = demo) => [...r.querySelectorAll(s.replace(/#[\w-]+/g, own))];
+
+  // skip link: a press moves the focus over the menu, to the content
+  $$('[data-skip]').forEach(a => a.addEventListener('click', e => { e.preventDefault(); $(a.getAttribute('href')).focus({ preventScroll: true }); }));
+});
+</script>
+<script>
 (() => {
 /* ---------- Break it, the button: only the open card and the pattern page have it. The first press loads the tool (src/break/break-it.js) ---------- */
 /* stands under the demo, in one bar with the State menu. code() gives the html, css and js that visitors copy. Returns a switch: true puts the bar in, false takes it out */
@@ -376,7 +426,7 @@ function breakBar(stage, id, code) {
   const root = document.createElement('div'); root.className = 'brk'; root.innerHTML = '<div class="brk-bar"><button type="button" class="brk-open" aria-expanded="false">Break it</button></div><p class="brk-say" role="status">Put this demo under stress. The result is measured here, in your browser.</p>';
   const open = root.querySelector('button'), line = root.querySelector('p'); let tool = null, menu = null;
   const load = () => window.kuiBreakIt ? 0 : new Promise((ok, no) => { const s = document.createElement('script'); s.src = '/patterns/break-it.js'; s.onload = ok; s.onerror = () => { s.remove(); no(); }; document.head.append(s); });
-  open.addEventListener('click', async () => { if (!tool) { try { await load(); } catch (_) { root.classList.remove('brk-two'); line.textContent = 'This tool did not load. Check the network, then press the button again.'; return; } root.classList.toggle('brk-two', !!menu); tool = tool || window.kuiBreakIt(stage, id, code, root); } tool(open.ariaExpanded !== 'true'); });
+  open.addEventListener('click', async () => { if (!tool) { try { await load(); } catch (_) { root.classList.remove('brk-two'); line.textContent = 'This tool did not load. Check the network, then press the button again.'; return; } root.classList.toggle('brk-two', !!menu); tool = tool || window.kuiBreakIt(stage, id, () => { const c = code(); return { ...c, css: c.css.replace(/@media \(prefers-reduced-transparency:[^{]*\{[\s\S]*?\n\}\n?/g, '') }; }, root); } tool(open.ariaExpanded !== 'true'); });
   return on => { if (!on) { if (tool) tool(false); if (menu) stage.after(menu); root.remove(); return; }
     menu = stage.parentNode.querySelector('.state-menu'); stage.after(root); if (!menu) return; root.prepend(menu); root.classList.add('brk-two');
     /* "Long text" is in this bar, where it works together with the other stresses. The State menu keeps it in the code and in the prompt */

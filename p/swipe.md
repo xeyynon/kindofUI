@@ -13,7 +13,7 @@ Gestures such as swipe, drag, pinch, long-press and pull-to-refresh replace butt
   - People change the order of the items: [Drag and drop reorder](dragdrop.md)
 - **Make it work for everyone:**
   - For each swipe, give a button that does the same. WCAG 2.2, Pointer Gestures (2.5.1). The demo does this.
-  - Say what happened and which card is next. The movement tells it only to people who see it. WCAG 2.2, Status Messages (4.1.3). The demo does not do this yet.
+  - Say what happened and which card is next. The movement tells it only to people who see it. WCAG 2.2, Status Messages (4.1.3). The demo does this.
 - **Seen in:** Tinder, Bumble, iOS mail swipe actions, Google Photos pinch zoom
 - **Use it in a real product:** [OpenStreetMap](https://www.openstreetmap.org/#map=6/54.9/-3.4). On a phone, drag the map with one finger and pinch it with two. Checked on 2026-12-24.
 - **Source (standard):** [W3C, Understanding WCAG 2.2: Pointer Gestures](https://www.w3.org/WAI/WCAG22/Understanding/pointer-gestures.html#:~:text=can%20be%20operated%20with%20a%20single%20pointer%20without%20a%20path%2Dbased%20gesture): "can be operated with a single pointer without a path-based gesture". It backs this warning: "Swipe as the only way to act, with no buttons". Quote found on 2026-12-24.
@@ -31,7 +31,7 @@ Use something else when:
 - People change the order of the items: Drag and drop reorder
 Make it work for everyone:
 - For each swipe, give a button that does the same. WCAG 2.2, Pointer Gestures (2.5.1). The demo does this.
-- Say what happened and which card is next. The movement tells it only to people who see it. WCAG 2.2, Status Messages (4.1.3). The demo does not do this yet.
+- Say what happened and which card is next. The movement tells it only to people who see it. WCAG 2.2, Status Messages (4.1.3). The demo does this.
 Seen in: Tinder, Bumble, iOS mail swipe actions, Google Photos pinch zoom
 Source: Standard, W3C, "Understanding WCAG 2.2: Pointer Gestures": "can be operated with a single pointer without a path-based gesture". It backs this warning: "Swipe as the only way to act, with no buttons". https://www.w3.org/WAI/WCAG22/Understanding/pointer-gestures.html (quote found on 24 Dec 2026)
 Browser support: scrollbar-width (since Dec 2024) is fine in current major browsers but not older ones (Baseline Newly available). user-select is not in every major browser yet (web-features). Keep a fallback.
@@ -58,6 +58,7 @@ Copy and adapt the code. Most of the CSS applies only to this demo. Your page sh
     <span class="hint">drag a card left or right</span>
     <div class="deck" id="deck"></div>
     <div class="acts"><button id="sw-no" aria-label="Skip">✕</button><button id="sw-yes" aria-label="Like" style="color:#e11d48">♥</button></div>
+    <span class="vh" role="status"></span>
   </div>
 ```
 
@@ -81,6 +82,7 @@ Copy and adapt the code. Most of the CSS applies only to this demo. Your page sh
 .s-swipe .acts { position: absolute; bottom: 10px; left: 0; right: 0; display: flex; justify-content: center; gap: 14px; }
 .s-swipe .acts button { width: 38px; height: 38px; border-radius: 50%; border: 0; background: #fff; box-shadow: 0 3px 8px rgba(0,0,0,.15); font-size: 16px; }
 .s-swipe .hint { position: absolute; top: 8px; left: 0; right: 0; text-align: center; font: 10px var(--mono); color: #9f1239; }
+.s-swipe .vh { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
 ```
 
 ### JavaScript
@@ -98,9 +100,10 @@ document.querySelectorAll('.s-swipe:not([data-started])').forEach(demo => {
   // swipe deck
   const people=[['Ishita, 26','Loves trekking',"#f472b6,#be185d"],['Aarav, 28','Coffee and code',"#60a5fa,#1d4ed8"],['Zoya, 25','Painter',"#fbbf24,#ea580c"],['Vikram, 29','Plays the tabla',"#34d399,#047857"]];
   const deck=$('#deck');
-  function fill(){deck.innerHTML='';people.slice().reverse().forEach(p=>{const c=document.createElement('div');c.className='sc';c.style.background=`linear-gradient(160deg,${p[2]})`;c.innerHTML=`${p[0]}<small>${p[1]}</small>`;deck.appendChild(c);drag(c)})}
+  function fill(){deck.innerHTML='';people.slice().reverse().forEach(p=>{const c=document.createElement('div');c.className='sc';c.style.background=`linear-gradient(160deg,${p[2]})`;c.innerHTML=`${p[0]}<small>${p[1]}</small>`;deck.appendChild(c);drag(c)});front()}
+  function front(){[...deck.children].forEach(c=>c.setAttribute('aria-hidden',c!==top()))}   // the cards under the top one are hidden
   function top(){return deck.lastElementChild}
-  function fly(c,dir){c.style.transform=`translateX(${dir*260}px) rotate(${dir*25}deg)`;c.style.opacity='0';setTimeout(()=>{c.remove();if(!deck.children.length)setTimeout(fill,400)},300)}
+  function fly(c,dir){if(c.dataset.gone)return;c.dataset.gone='';const next=c.previousElementSibling,name=x=>x.firstChild.data;$('.s-swipe [role=status]').textContent=`${dir>0?'Liked':'Skipped'} ${name(c)}. ${next?'Next: '+name(next)+', '+next.lastChild.textContent:'That was the last card. The first one comes again'}.`;c.style.transform=`translateX(${dir*260}px) rotate(${dir*25}deg)`;c.style.opacity='0';setTimeout(()=>{c.remove();front();if(!deck.children.length)setTimeout(fill,400)},300)}
   function drag(c){let x0=null,dx=0;
     c.addEventListener('pointerdown',e=>{if(c!==top())return;x0=e.clientX;c.classList.add('drag');c.setPointerCapture(e.pointerId)});
     c.addEventListener('pointermove',e=>{if(x0===null)return;dx=e.clientX-x0;c.style.transform=`translateX(${dx}px) rotate(${dx/12}deg)`});

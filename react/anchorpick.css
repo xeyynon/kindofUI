@@ -1,0 +1,13 @@
+/* Anchor selector, from kindofui: https://kindofui.vercel.app/patterns/anchorpick
+   SPDX-License-Identifier: MIT-0 */
+.kui-anchorpick, .kui-anchorpick *, .kui-anchorpick *::before, .kui-anchorpick *::after { box-sizing: border-box; }
+.kui-anchorpick { position: relative; font: 15px/1.55 system-ui, sans-serif; color-scheme: light; height: auto; background: #fff; color: #1f2430; font-size: 13px; overflow-wrap: anywhere; display: block; }
+.kui-anchorpick fieldset { min-width: 0; margin: 0; padding: 0; border: 0; display: grid; gap: 8px; justify-items: start; }
+.kui-anchorpick legend { padding: 0; margin-bottom: 8px; font-weight: 600; }
+.kui-anchorpick .g { display: grid; grid-template-columns: repeat(3,36px); border: 1px solid #868e9c; border-radius: 6px; overflow: hidden; }
+.kui-anchorpick .g label { position: relative; height: 36px; display: grid; place-items: center; }
+.kui-anchorpick .g input { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: pointer; }
+.kui-anchorpick .g i { width: 8px; height: 8px; border-radius: 50%; background: #868e9c; pointer-events: none; }
+.kui-anchorpick .g label:hover { background: #eef1f6; }
+.kui-anchorpick .g :checked+i { width: 22px; height: 22px; border-radius: 4px; background: #1d4ed8; forced-color-adjust: none; }
+.kui-anchorpick .g :focus-visible+i { outline: 2px solid #1f2430; outline-offset: 3px; }

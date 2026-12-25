@@ -13,6 +13,7 @@ Only black, white and greys. Contrast, size and space do all the work, which mak
   - You want one or two strong colors on a photo: [Duotone](duotone.md)
 - **Make it work for everyone:**
   - Show an error with a word and an icon, because there is no red. WCAG 2.2, Use of Color (1.4.1).
+- **Lowest text contrast in this demo:** 7.4 to 1 (rule: 4.5). Measured with nothing pressed, at 1280 and 390 px, in Chromium 158 on Windows, 25 December 2026.
 - **Seen in:** Rick Owens, Vercel
 - **Source (platform guide):** [Red Hat Design System, Color usage](https://ux.redhat.com/foundations/color/usage/#:~:text=For%20danger%20or%20error%20states%2C%20use%20red%20orange): "For danger or error states, use red orange." It backs this warning: "Status-heavy UIs that need color for errors". It shows that errors get their own color. It does not name this style. Quote found on 2026-12-24.
 - **Browser support:** Works in all major browsers (Baseline Widely available). Browsers support every web feature that the site found in this code.
@@ -29,6 +30,7 @@ Use something else when:
 - You want one or two strong colors on a photo: Duotone
 Make it work for everyone:
 - Show an error with a word and an icon, because there is no red. WCAG 2.2, Use of Color (1.4.1).
+Lowest text contrast in this demo: 7.4 to 1 (rule: 4.5). Measured with nothing pressed, at 1280 and 390 px, in Chromium 158 on Windows, 25 December 2026.
 Seen in: Rick Owens, Vercel
 Source: Platform guide, Red Hat Design System, "Color usage": "For danger or error states, use red orange." It backs this warning: "Status-heavy UIs that need color for errors". It shows that errors get their own color. It does not name this style. https://ux.redhat.com/foundations/color/usage/ (quote found on 24 Dec 2026)
 Browser support: Works in all major browsers (Baseline Widely available). Browsers support every web feature that the site found in this code.
@@ -53,7 +55,7 @@ Copy and adapt the code. Most of the CSS applies only to this demo. Your page sh
 ```html
 <div class="stage s-mono">
     <div class="l"><svg viewBox="0 0 120 70" aria-hidden="true"><path d="M8 52 C20 50 34 40 44 26 L58 30 C64 40 80 44 104 46 C112 47 114 56 108 60 L14 62 C8 62 6 56 8 52Z" fill="#fff"></path><path d="M14 62 L108 60" stroke="#000" stroke-width="3"></path><path d="M50 34 l6 2 M54 38 l6 2 M58 42 l6 2" stroke="#000" stroke-width="2"></path></svg></div>
-    <div class="r"><small>MODEL 01</small><h4 role="none">Everyday Runner</h4><p>One colour. Zero noise.</p><b>₹6,999</b><button>Add to bag</button></div>
+    <div class="r"><small>MODEL 01</small><h4>Everyday Runner</h4><p>One colour. Zero noise.</p><b>₹6,999</b><button>Add to bag</button></div>
   </div>
 ```
 

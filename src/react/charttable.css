@@ -1,0 +1,16 @@
+@root { .s-cht: gone; .s-chb: gone; }
+.kui-charttable { min-height: drop; padding: drop; width: 100%; }
+.kui-charttable ul { margin: 0; padding: 0; list-style: none; }
+.kui-charttable .plot { margin-left: var(--side); }
+.kui-charttable button:focus-visible { outline: 2px solid #1d4ed8; outline-offset: 2px; }
+.kui-charttable .scroll { overflow-x: auto; }
+.kui-charttable .scroll:focus-visible { outline: 2px solid #1d4ed8; }
+.kui-charttable :is(th,td) + :is(th,td) { padding-left: 10px; }
+.kui-charttable .dr .c { stroke: var(--c3); }
+.kui-charttable .d.c { background: var(--c3); }
+.kui-charttable .ln { flex: none; width: 22px; height: 3px; fill: none; stroke-width: 3px; }
+.kui-charttable .ln.a { stroke: var(--c1); }
+.kui-charttable .ln.b { stroke: var(--c2); }
+.kui-charttable .ln.c { stroke: var(--c3); }
+.kui-charttable .dr .b { stroke-dasharray: drop; }
+.kui-charttable .key .b { background: drop; }

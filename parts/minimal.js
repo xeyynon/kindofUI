@@ -5,7 +5,7 @@
 const html = `
 <div class="stage s-min">
     <small>Notes</small>
-    <h4 role="none">Write less.<br>Mean more.</h4>
+    <h4>Write less.<br>Mean more.</h4>
     <p>A blank page, a blinking cursor and nothing else in your way.</p>
     <a href="#minimal">Start writing →</a>
   </div>

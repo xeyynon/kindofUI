@@ -94,13 +94,16 @@ body{margin:0;background:var(--k-bg);color:var(--k-fg);font:400 16px/1.6 Figtree
 </style>
 <style>
 /* the tag styles of your page do not change this demo */
-.s-cards :where(b) { all: revert; }
+.s-cards :where(a, ul, li, b) { all: revert; }
 /* base styles the site gives every demo (scoped to this demo) */
 .s-cards, .s-cards *, .s-cards *::before, .s-cards *::after { box-sizing: border-box; }
 .s-cards { position: relative; height: 290px; border-bottom: 1px solid transparent; overflow: hidden auto; overflow-wrap: break-word; font: 15px/1.55 system-ui, sans-serif; color: #1f2430; color-scheme: light; }
 .s-cards button { font: inherit; cursor: pointer; }
 .wf { background: #f3f4f7; color: #2b3040; }
-.s-cards { padding: 10px 12px; display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: 8px; align-content: safe center; container-type: inline-size; }
+.s-cards ul { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: 8px; margin: 0; padding: 0; list-style: none; }
+.s-cards a { color: inherit; text-decoration: none; }
+.s-cards a:hover { text-decoration: underline; }
+.s-cards { padding: 10px 12px; display: grid; align-content: safe center; container-type: inline-size; }
 .s-cards .cd { background: #fff; border-radius: 10px; overflow: clip; box-shadow: 0 1px 3px rgba(0,0,0,.08); font-size: 11px; min-width: 0; }
 .s-cards .im { aspect-ratio: 16/9; max-width: 100%; max-height: 64px; width: 100%; }
 @container (max-width:420px) {
@@ -149,12 +152,14 @@ body{margin:0;background:var(--k-bg);color:var(--k-fg);font:400 16px/1.6 Figtree
 <p class="k-lead">Equal cards in a grid, each a self-contained preview with image, title and key facts. Good for browsing.</p>
 <div class="k-demo" role="group" aria-label="Live demo: Card layout">
 <div class="stage wf s-cards">
-    <div class="cd"><div class="im" style="background:linear-gradient(135deg,#fbbf24,#f97316)"></div><div class="tx"><b>Goa beach villa</b><span>★ 4.8</span><span class="pr">₹8,400 / night</span></div></div>
-    <div class="cd"><div class="im" style="background:linear-gradient(135deg,#34d399,#0f766e)"></div><div class="tx"><b>Munnar tea estate</b><span>★ 4.9</span><span class="pr">₹5,200 / night</span></div></div>
-    <div class="cd"><div class="im" style="background:linear-gradient(135deg,#93c5fd,#4f46e5)"></div><div class="tx"><b>Manali cabin</b><span>★ 4.7</span><span class="pr">₹3,900 / night</span></div></div>
-    <div class="cd"><div class="im" style="background:linear-gradient(135deg,#fda4af,#be185d)"></div><div class="tx"><b>Jaipur haveli</b><span>★ 4.6</span><span class="pr">₹6,100 / night</span></div></div>
-    <div class="cd"><div class="im" style="background:linear-gradient(135deg,#c4b5fd,#7c3aed)"></div><div class="tx"><b>Udaipur lake room</b><span>★ 4.9</span><span class="pr">₹7,300 / night</span></div></div>
-    <div class="cd"><div class="im" style="background:linear-gradient(135deg,#fde68a,#ca8a04)"></div><div class="tx"><b>Rishikesh camp</b><span>★ 4.5</span><span class="pr">₹2,800 / night</span></div></div>
+    <ul>
+    <li class="cd"><div class="im" style="background:linear-gradient(135deg,#fbbf24,#f97316)"></div><div class="tx"><b><a href="#cards">Goa beach villa</a></b><span>★ 4.8</span><span class="pr">₹8,400 / night</span></div></li>
+    <li class="cd"><div class="im" style="background:linear-gradient(135deg,#34d399,#0f766e)"></div><div class="tx"><b><a href="#cards">Munnar tea estate</a></b><span>★ 4.9</span><span class="pr">₹5,200 / night</span></div></li>
+    <li class="cd"><div class="im" style="background:linear-gradient(135deg,#93c5fd,#4f46e5)"></div><div class="tx"><b><a href="#cards">Manali cabin</a></b><span>★ 4.7</span><span class="pr">₹3,900 / night</span></div></li>
+    <li class="cd"><div class="im" style="background:linear-gradient(135deg,#fda4af,#be185d)"></div><div class="tx"><b><a href="#cards">Jaipur haveli</a></b><span>★ 4.6</span><span class="pr">₹6,100 / night</span></div></li>
+    <li class="cd"><div class="im" style="background:linear-gradient(135deg,#c4b5fd,#7c3aed)"></div><div class="tx"><b><a href="#cards">Udaipur lake room</a></b><span>★ 4.9</span><span class="pr">₹7,300 / night</span></div></li>
+    <li class="cd"><div class="im" style="background:linear-gradient(135deg,#fde68a,#ca8a04)"></div><div class="tx"><b><a href="#cards">Rishikesh camp</a></b><span>★ 4.5</span><span class="pr">₹2,800 / night</span></div></li>
+    </ul>
   </div>
 
 </div>
@@ -163,7 +168,7 @@ body{margin:0;background:var(--k-bg);color:var(--k-fg);font:400 16px/1.6 Figtree
 <div><dt>Watch out</dt><dd>Items that people compare closely, where a table or a list is easier to scan.</dd></div>
 <div><dt>Use something else when</dt><dd><ul><li>People compare the same facts, such as price or date: <a href="/patterns/datatable">Sortable data table</a></li><li>No picture helps people choose: <a href="/patterns/list">List and divider</a></li><li>The pictures have different heights: <a href="/patterns/masonry">Masonry grid</a></li></ul></dd></div>
 <div><dt>Compared side by side</dt><dd><a href="/guides/carousel-or-grid-of-cards">Carousel or grid of cards?</a>, <a href="/guides/masonry-or-card-grid">Masonry or card grid?</a>, <a href="/guides/bento-grid-or-card-grid">Bento grid or card grid?</a></dd></div>
-<div><dt>Make it work for everyone</dt><dd><ul><li>Make only the title the link. Then its name is short, not the text of the whole card. WCAG 2.2, Link Purpose (In Context) (2.4.4). The demo does not do this yet.</li><li>Put the cards in a list, so screen readers say how many there are. WCAG 2.2, Info and Relationships (1.3.1). The demo does not do this yet.</li></ul></dd></div>
+<div><dt>Make it work for everyone</dt><dd><ul><li>Make only the title the link. Then its name is short, not the text of the whole card. WCAG 2.2, Link Purpose (In Context) (2.4.4). The demo does this.</li><li>Put the cards in a list, so screen readers say how many there are. WCAG 2.2, Info and Relationships (1.3.1). The demo does this.</li></ul></dd></div>
 <div><dt>Seen in</dt><dd>Airbnb, Netflix, Trello, Dribbble.</dd></div>
 <div><dt>Use it in a real product</dt><dd><a href="https://apps.gnome.org/" target="_blank" rel="noopener noreferrer">Apps for GNOME<span class="k-sr"> (opens in a new tab)</span></a>. Scroll through the apps and press one. Checked on 2026-12-24.</dd></div>
 <div><dt>Source</dt><dd>Study, <a href="https://www.nngroup.com/articles/cards-component/#:~:text=Cards%20are%20also%20a%20poor%20choice%20when%20users%20need%20to%20compare%20between%20multiple%20options">Nielsen Norman Group, Cards: UI-Component Definition</a>: “Cards are also a poor choice when users need to compare between multiple options”. It backs this warning: “Items that people compare closely”. Quote found on 24 Dec 2026.</dd></div>
@@ -180,8 +185,8 @@ Use something else when:
 - No picture helps people choose: List and divider
 - The pictures have different heights: Masonry grid
 Make it work for everyone:
-- Make only the title the link. Then its name is short, not the text of the whole card. WCAG 2.2, Link Purpose (In Context) (2.4.4). The demo does not do this yet.
-- Put the cards in a list, so screen readers say how many there are. WCAG 2.2, Info and Relationships (1.3.1). The demo does not do this yet.
+- Make only the title the link. Then its name is short, not the text of the whole card. WCAG 2.2, Link Purpose (In Context) (2.4.4). The demo does this.
+- Put the cards in a list, so screen readers say how many there are. WCAG 2.2, Info and Relationships (1.3.1). The demo does this.
 Seen in: Airbnb, Netflix, Trello, Dribbble
 Source: Study, Nielsen Norman Group, &quot;Cards: UI-Component Definition&quot;: &quot;Cards are also a poor choice when users need to compare between multiple options&quot;. It backs this warning: &quot;Items that people compare closely&quot;. https://www.nngroup.com/articles/cards-component/ (quote found on 24 Dec 2026)
 Browser support: Works in all major browsers (Baseline Widely available). Browsers support every web feature that the site found in this code.
@@ -200,21 +205,26 @@ Use the kindofui reference code below for the look and behaviour. Adapt it to my
 <fieldset class="k-pick" id="k-pick" hidden><legend>Code for</legend><label><input type="radio" name="k-fw" value="HTML" checked><span>HTML</span></label><label><input type="radio" name="k-fw" value="React"><span>React</span></label><label><input type="radio" name="k-fw" value="Vue"><span>Vue</span></label></fieldset>
 <div data-k-fw="HTML">
 <div class="k-code"><div class="k-ch"><h3>HTML</h3><button type="button" class="k-btn" data-k-copy aria-label="Copy HTML">Copy</button></div><pre tabindex="0" role="region" aria-label="HTML"><code>&lt;div class=&quot;stage wf s-cards&quot;&gt;
-    &lt;div class=&quot;cd&quot;&gt;&lt;div class=&quot;im&quot; style=&quot;background:linear-gradient(135deg,#fbbf24,#f97316)&quot;&gt;&lt;/div&gt;&lt;div class=&quot;tx&quot;&gt;&lt;b&gt;Goa beach villa&lt;/b&gt;&lt;span&gt;★ 4.8&lt;/span&gt;&lt;span class=&quot;pr&quot;&gt;₹8,400 / night&lt;/span&gt;&lt;/div&gt;&lt;/div&gt;
-    &lt;div class=&quot;cd&quot;&gt;&lt;div class=&quot;im&quot; style=&quot;background:linear-gradient(135deg,#34d399,#0f766e)&quot;&gt;&lt;/div&gt;&lt;div class=&quot;tx&quot;&gt;&lt;b&gt;Munnar tea estate&lt;/b&gt;&lt;span&gt;★ 4.9&lt;/span&gt;&lt;span class=&quot;pr&quot;&gt;₹5,200 / night&lt;/span&gt;&lt;/div&gt;&lt;/div&gt;
-    &lt;div class=&quot;cd&quot;&gt;&lt;div class=&quot;im&quot; style=&quot;background:linear-gradient(135deg,#93c5fd,#4f46e5)&quot;&gt;&lt;/div&gt;&lt;div class=&quot;tx&quot;&gt;&lt;b&gt;Manali cabin&lt;/b&gt;&lt;span&gt;★ 4.7&lt;/span&gt;&lt;span class=&quot;pr&quot;&gt;₹3,900 / night&lt;/span&gt;&lt;/div&gt;&lt;/div&gt;
-    &lt;div class=&quot;cd&quot;&gt;&lt;div class=&quot;im&quot; style=&quot;background:linear-gradient(135deg,#fda4af,#be185d)&quot;&gt;&lt;/div&gt;&lt;div class=&quot;tx&quot;&gt;&lt;b&gt;Jaipur haveli&lt;/b&gt;&lt;span&gt;★ 4.6&lt;/span&gt;&lt;span class=&quot;pr&quot;&gt;₹6,100 / night&lt;/span&gt;&lt;/div&gt;&lt;/div&gt;
-    &lt;div class=&quot;cd&quot;&gt;&lt;div class=&quot;im&quot; style=&quot;background:linear-gradient(135deg,#c4b5fd,#7c3aed)&quot;&gt;&lt;/div&gt;&lt;div class=&quot;tx&quot;&gt;&lt;b&gt;Udaipur lake room&lt;/b&gt;&lt;span&gt;★ 4.9&lt;/span&gt;&lt;span class=&quot;pr&quot;&gt;₹7,300 / night&lt;/span&gt;&lt;/div&gt;&lt;/div&gt;
-    &lt;div class=&quot;cd&quot;&gt;&lt;div class=&quot;im&quot; style=&quot;background:linear-gradient(135deg,#fde68a,#ca8a04)&quot;&gt;&lt;/div&gt;&lt;div class=&quot;tx&quot;&gt;&lt;b&gt;Rishikesh camp&lt;/b&gt;&lt;span&gt;★ 4.5&lt;/span&gt;&lt;span class=&quot;pr&quot;&gt;₹2,800 / night&lt;/span&gt;&lt;/div&gt;&lt;/div&gt;
+    &lt;ul&gt;
+    &lt;li class=&quot;cd&quot;&gt;&lt;div class=&quot;im&quot; style=&quot;background:linear-gradient(135deg,#fbbf24,#f97316)&quot;&gt;&lt;/div&gt;&lt;div class=&quot;tx&quot;&gt;&lt;b&gt;&lt;a href=&quot;#cards&quot;&gt;Goa beach villa&lt;/a&gt;&lt;/b&gt;&lt;span&gt;★ 4.8&lt;/span&gt;&lt;span class=&quot;pr&quot;&gt;₹8,400 / night&lt;/span&gt;&lt;/div&gt;&lt;/li&gt;
+    &lt;li class=&quot;cd&quot;&gt;&lt;div class=&quot;im&quot; style=&quot;background:linear-gradient(135deg,#34d399,#0f766e)&quot;&gt;&lt;/div&gt;&lt;div class=&quot;tx&quot;&gt;&lt;b&gt;&lt;a href=&quot;#cards&quot;&gt;Munnar tea estate&lt;/a&gt;&lt;/b&gt;&lt;span&gt;★ 4.9&lt;/span&gt;&lt;span class=&quot;pr&quot;&gt;₹5,200 / night&lt;/span&gt;&lt;/div&gt;&lt;/li&gt;
+    &lt;li class=&quot;cd&quot;&gt;&lt;div class=&quot;im&quot; style=&quot;background:linear-gradient(135deg,#93c5fd,#4f46e5)&quot;&gt;&lt;/div&gt;&lt;div class=&quot;tx&quot;&gt;&lt;b&gt;&lt;a href=&quot;#cards&quot;&gt;Manali cabin&lt;/a&gt;&lt;/b&gt;&lt;span&gt;★ 4.7&lt;/span&gt;&lt;span class=&quot;pr&quot;&gt;₹3,900 / night&lt;/span&gt;&lt;/div&gt;&lt;/li&gt;
+    &lt;li class=&quot;cd&quot;&gt;&lt;div class=&quot;im&quot; style=&quot;background:linear-gradient(135deg,#fda4af,#be185d)&quot;&gt;&lt;/div&gt;&lt;div class=&quot;tx&quot;&gt;&lt;b&gt;&lt;a href=&quot;#cards&quot;&gt;Jaipur haveli&lt;/a&gt;&lt;/b&gt;&lt;span&gt;★ 4.6&lt;/span&gt;&lt;span class=&quot;pr&quot;&gt;₹6,100 / night&lt;/span&gt;&lt;/div&gt;&lt;/li&gt;
+    &lt;li class=&quot;cd&quot;&gt;&lt;div class=&quot;im&quot; style=&quot;background:linear-gradient(135deg,#c4b5fd,#7c3aed)&quot;&gt;&lt;/div&gt;&lt;div class=&quot;tx&quot;&gt;&lt;b&gt;&lt;a href=&quot;#cards&quot;&gt;Udaipur lake room&lt;/a&gt;&lt;/b&gt;&lt;span&gt;★ 4.9&lt;/span&gt;&lt;span class=&quot;pr&quot;&gt;₹7,300 / night&lt;/span&gt;&lt;/div&gt;&lt;/li&gt;
+    &lt;li class=&quot;cd&quot;&gt;&lt;div class=&quot;im&quot; style=&quot;background:linear-gradient(135deg,#fde68a,#ca8a04)&quot;&gt;&lt;/div&gt;&lt;div class=&quot;tx&quot;&gt;&lt;b&gt;&lt;a href=&quot;#cards&quot;&gt;Rishikesh camp&lt;/a&gt;&lt;/b&gt;&lt;span&gt;★ 4.5&lt;/span&gt;&lt;span class=&quot;pr&quot;&gt;₹2,800 / night&lt;/span&gt;&lt;/div&gt;&lt;/li&gt;
+    &lt;/ul&gt;
   &lt;/div&gt;</code></pre></div>
 <div class="k-code"><div class="k-ch"><h3>CSS</h3><button type="button" class="k-btn" data-k-copy aria-label="Copy CSS">Copy</button></div><pre tabindex="0" role="region" aria-label="CSS"><code>/* the tag styles of your page do not change this demo */
-.s-cards :where(b) { all: revert; }
+.s-cards :where(a, ul, li, b) { all: revert; }
 /* base styles the site gives every demo (scoped to this demo) */
 .s-cards, .s-cards *, .s-cards *::before, .s-cards *::after { box-sizing: border-box; }
 .s-cards { position: relative; height: 290px; border-bottom: 1px solid transparent; overflow: hidden auto; overflow-wrap: break-word; font: 15px/1.55 system-ui, sans-serif; color: #1f2430; color-scheme: light; }
 .s-cards button { font: inherit; cursor: pointer; }
 .wf { background: #f3f4f7; color: #2b3040; }
-.s-cards { padding: 10px 12px; display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: 8px; align-content: safe center; container-type: inline-size; }
+.s-cards ul { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: 8px; margin: 0; padding: 0; list-style: none; }
+.s-cards a { color: inherit; text-decoration: none; }
+.s-cards a:hover { text-decoration: underline; }
+.s-cards { padding: 10px 12px; display: grid; align-content: safe center; container-type: inline-size; }
 .s-cards .cd { background: #fff; border-radius: 10px; overflow: clip; box-shadow: 0 1px 3px rgba(0,0,0,.08); font-size: 11px; min-width: 0; }
 .s-cards .im { aspect-ratio: 16/9; max-width: 100%; max-height: 64px; width: 100%; }
 @container (max-width:420px) {
@@ -247,7 +257,7 @@ export default function App() {
     &lt;CardGrid columns={3} aria-label=&quot;Places to stay&quot;&gt;
       {stays.map(s =&gt; (
         // Use &lt;img src=&quot;...&quot; alt=&quot;...&quot; /&gt; for a real picture.
-        &lt;Card key={s.name} title={s.name} media={&lt;div style={{ background: `linear-gradient(135deg,${s.colors})` }} /&gt;}&gt;
+        &lt;Card key={s.name} title={&lt;a href=&quot;#stay&quot;&gt;{s.name}&lt;/a&gt;} media={&lt;div style={{ background: `linear-gradient(135deg,${s.colors})` }} /&gt;}&gt;
           &lt;span&gt;★ {s.stars}&lt;/span&gt;
           &lt;span className=&quot;pr&quot;&gt;{s.price} / night&lt;/span&gt;
         &lt;/Card&gt;
@@ -294,7 +304,9 @@ export function Card({ media, title, className = '', children, ...rest }: CardPr
 <div class="k-code"><div class="k-ch"><h3>cards.css</h3><button type="button" class="k-btn" data-k-copy aria-label="Copy cards.css">Copy</button></div><pre tabindex="0" role="region" aria-label="cards.css"><code>/* Card layout, from kindofui: https://kindofui.vercel.app/patterns/cards
    SPDX-License-Identifier: MIT-0 */
 .kui-cards, .kui-cards *, .kui-cards *::before, .kui-cards *::after { box-sizing: border-box; }
-.kui-cards { position: relative; overflow-wrap: break-word; font: 15px/1.55 system-ui, sans-serif; color: #1f2430; color-scheme: light; display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: 8px; align-content: safe center; container-type: inline-size; list-style: none; margin: 0; padding: 0; }
+.kui-cards { position: relative; overflow-wrap: break-word; font: 15px/1.55 system-ui, sans-serif; color: #1f2430; color-scheme: light; display: grid; align-content: safe center; container-type: inline-size; list-style: none; margin: 0; padding: 0; }
+.kui-cards a { color: inherit; text-decoration: none; }
+.kui-cards a:hover { text-decoration: underline; }
 .kui-cards .cd { background: #fff; border-radius: 10px; overflow: clip; box-shadow: 0 1px 3px rgba(0,0,0,.08); font-size: 11px; min-width: 0; }
 .kui-cards .im { aspect-ratio: 16/9; max-width: 100%; width: 100%; }
 @container (max-width:420px) {
@@ -334,7 +346,7 @@ function breakBar(stage, id, code) {
   const root = document.createElement('div'); root.className = 'brk'; root.innerHTML = '<div class="brk-bar"><button type="button" class="brk-open" aria-expanded="false">Break it</button></div><p class="brk-say" role="status">Put this demo under stress. The result is measured here, in your browser.</p>';
   const open = root.querySelector('button'), line = root.querySelector('p'); let tool = null, menu = null;
   const load = () => window.kuiBreakIt ? 0 : new Promise((ok, no) => { const s = document.createElement('script'); s.src = '/patterns/break-it.js'; s.onload = ok; s.onerror = () => { s.remove(); no(); }; document.head.append(s); });
-  open.addEventListener('click', async () => { if (!tool) { try { await load(); } catch (_) { root.classList.remove('brk-two'); line.textContent = 'This tool did not load. Check the network, then press the button again.'; return; } root.classList.toggle('brk-two', !!menu); tool = tool || window.kuiBreakIt(stage, id, code, root); } tool(open.ariaExpanded !== 'true'); });
+  open.addEventListener('click', async () => { if (!tool) { try { await load(); } catch (_) { root.classList.remove('brk-two'); line.textContent = 'This tool did not load. Check the network, then press the button again.'; return; } root.classList.toggle('brk-two', !!menu); tool = tool || window.kuiBreakIt(stage, id, () => { const c = code(); return { ...c, css: c.css.replace(/@media \(prefers-reduced-transparency:[^{]*\{[\s\S]*?\n\}\n?/g, '') }; }, root); } tool(open.ariaExpanded !== 'true'); });
   return on => { if (!on) { if (tool) tool(false); if (menu) stage.after(menu); root.remove(); return; }
     menu = stage.parentNode.querySelector('.state-menu'); stage.after(root); if (!menu) return; root.prepend(menu); root.classList.add('brk-two');
     /* "Long text" is in this bar, where it works together with the other stresses. The State menu keeps it in the code and in the prompt */

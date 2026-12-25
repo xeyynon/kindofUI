@@ -94,16 +94,17 @@ body{margin:0;background:var(--k-bg);color:var(--k-fg);font:400 16px/1.6 Figtree
 </style>
 <style>
 /* the tag styles of your page do not change this demo */
-.s-flu :where(button, input, h4, small) { all: revert; }
+.s-flu :where(a, button, input, h4, small, nav) { all: revert; }
 /* base styles the site gives every demo (scoped to this demo) */
 .s-flu, .s-flu *, .s-flu *::before, .s-flu *::after { box-sizing: border-box; }
 .s-flu { position: relative; height: 290px; border-bottom: 1px solid transparent; overflow: hidden auto; overflow-wrap: break-word; font: 15px/1.55 system-ui, sans-serif; color: #1f2430; color-scheme: light; }
 .s-flu button { font: inherit; cursor: pointer; }
-.s-flu { background: linear-gradient(135deg,#eef2f7,#f5eff3); color: #1b1b1b; font: 12px "Segoe UI Variable","Segoe UI",system-ui,sans-serif; display: grid; grid-template-columns: 118px minmax(0,1fr); }
+.s-flu { background: #f2f3f7 linear-gradient(135deg,#eef2f7,#f5eff3); color: #1b1b1b; font: 12px "Segoe UI Variable","Segoe UI",system-ui,sans-serif; display: grid; grid-template-columns: 118px minmax(0,1fr); }
 .s-flu .nv { padding: 12px 3px; display: grid; grid-template-columns: minmax(0,1fr); gap: 2px; align-content: start; }
-.s-flu .nv span { padding: 6px 8px; border-radius: 5px; position: relative; }
-.s-flu .nv span.on { background: rgba(0,0,0,.05); }
-.s-flu .nv span.on::before { content: ""; position: absolute; left: 0; top: 25%; bottom: 25%; width: 3px; border-radius: 2px; background: #0067c0; }
+.s-flu .nv a { color: inherit; text-decoration: none; padding: 6px 8px; border-radius: 5px; position: relative; }
+.s-flu .nv a.on { background: rgba(0,0,0,.05); }
+.s-flu .nv a:focus-visible { outline-offset: 1px; }
+.s-flu .nv a.on::before { content: ""; position: absolute; left: 0; top: 25%; bottom: 25%; width: 3px; border-radius: 2px; background: #0067c0; }
 .s-flu .mn { padding: 12px; display: grid; gap: 6px; align-content: start; min-width: 0; }
 .s-flu h4 { margin: 0 0 6px; font-size: 18px; font-weight: 600; }
 .s-flu .fc { background: rgba(255,255,255,.75); border: 1px solid #e5e5e5; border-radius: 6px; padding: 9px 12px; display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 8px 4px; }
@@ -151,7 +152,7 @@ body{margin:0;background:var(--k-bg);color:var(--k-fg);font:400 16px/1.6 Figtree
 <p class="k-lead">Microsoft's design system: soft tinted backgrounds, light cards, a blue accent bar on the selected item and rounded toggles.</p>
 <div class="k-demo" role="group" aria-label="Live demo: Fluent (Windows style)">
 <div class="stage s-flu">
-    <div class="nv"><span>⌂ Home</span><span class="on">▭ System</span><span>✱ Bluetooth</span><span>◐ Personalisation</span><span>☰ Apps</span></div>
+    <nav class="nv" aria-label="Settings"><a href="#fluent">⌂ Home</a><a href="#fluent" class="on" aria-current="page">▭ System</a><a href="#fluent">✱ Bluetooth</a><a href="#fluent">◐ Personalisation</a><a href="#fluent">☰ Apps</a></nav>
     <div class="mn"><h4 role="none">Display</h4><div class="fc"><span>Brightness</span><input type="range" id="flu-r" value="70" aria-label="Brightness"></div><div class="fc"><span>Night light<small>Warmer colours at night</small></span><button class="fsw" aria-pressed="true" aria-label="Night light" data-toggle></button></div><div class="fc"><span>HDR<small>Brighter, more vivid video</small></span><button class="fsw" aria-pressed="false" aria-label="HDR" data-toggle></button></div></div>
   </div>
 
@@ -160,7 +161,8 @@ body{margin:0;background:var(--k-bg);color:var(--k-fg);font:400 16px/1.6 Figtree
 <div><dt>Good for</dt><dd>Windows apps and Microsoft-ecosystem tools.</dd></div>
 <div><dt>Watch out</dt><dd>Brands that need their own identity.</dd></div>
 <div><dt>Use something else when</dt><dd><ul><li>The app runs on iPhone: <a href="/patterns/ios">Apple HIG (iOS style)</a></li><li>The app runs on Android: <a href="/patterns/material">Material Design</a></li></ul></dd></div>
-<div><dt>Make it work for everyone</dt><dd><ul><li>The accent bar shows the selected item only to people who see it. Add aria-current. WCAG 2.2, Name, Role, Value (4.1.2). The demo does not do this yet.</li></ul></dd></div>
+<div><dt>Make it work for everyone</dt><dd><ul><li>The accent bar shows the selected item only to people who see it. Add aria-current. WCAG 2.2, Name, Role, Value (4.1.2). The demo does this.</li></ul></dd></div>
+<div><dt>Lowest text contrast in this demo</dt><dd>5.5 to 1 (rule: 4.5).</dd></div>
 <div><dt>Seen in</dt><dd>Windows 11 Settings, Microsoft 365, Teams.</dd></div>
 <div><dt>Source</dt><dd>Platform guide, <a href="https://learn.microsoft.com/en-us/windows/apps/design/signature-experiences/materials#:~:text=Mica%20surfaces%20are%20subtly%20tinted%20with%20the">Microsoft, Materials used in Windows apps</a>: “Mica surfaces are subtly tinted with the user's desktop background color”. It backs: “soft tinted backgrounds”. Quote found on 24 Dec 2026.</dd></div>
 <div><dt>Browser support</dt><dd>accent-color is not in every major browser yet (web-features). Keep a fallback.</dd></div>
@@ -175,7 +177,8 @@ Use something else when:
 - The app runs on iPhone: Apple HIG (iOS style)
 - The app runs on Android: Material Design
 Make it work for everyone:
-- The accent bar shows the selected item only to people who see it. Add aria-current. WCAG 2.2, Name, Role, Value (4.1.2). The demo does not do this yet.
+- The accent bar shows the selected item only to people who see it. Add aria-current. WCAG 2.2, Name, Role, Value (4.1.2). The demo does this.
+Lowest text contrast in this demo: 5.5 to 1 (rule: 4.5). Measured with nothing pressed, at 1280 and 390 px, in Chromium 158 on Windows, 25 December 2026.
 Seen in: Windows 11 Settings, Microsoft 365, Teams
 Source: Platform guide, Microsoft, &quot;Materials used in Windows apps&quot;: &quot;Mica surfaces are subtly tinted with the user's desktop background color&quot;. It backs: &quot;soft tinted backgrounds&quot;. https://learn.microsoft.com/en-us/windows/apps/design/signature-experiences/materials (quote found on 24 Dec 2026)
 Browser support: accent-color is not in every major browser yet (web-features). Keep a fallback.
@@ -194,20 +197,21 @@ Use the kindofui reference code below for the look and behaviour. Adapt it to my
 <fieldset class="k-pick" id="k-pick" hidden><legend>Code for</legend><label><input type="radio" name="k-fw" value="HTML" checked><span>HTML</span></label><label><input type="radio" name="k-fw" value="React"><span>React</span></label><label><input type="radio" name="k-fw" value="Vue"><span>Vue</span></label></fieldset>
 <div data-k-fw="HTML">
 <div class="k-code"><div class="k-ch"><h3>HTML</h3><button type="button" class="k-btn" data-k-copy aria-label="Copy HTML">Copy</button></div><pre tabindex="0" role="region" aria-label="HTML"><code>&lt;div class=&quot;stage s-flu&quot;&gt;
-    &lt;div class=&quot;nv&quot;&gt;&lt;span&gt;⌂ Home&lt;/span&gt;&lt;span class=&quot;on&quot;&gt;▭ System&lt;/span&gt;&lt;span&gt;✱ Bluetooth&lt;/span&gt;&lt;span&gt;◐ Personalisation&lt;/span&gt;&lt;span&gt;☰ Apps&lt;/span&gt;&lt;/div&gt;
-    &lt;div class=&quot;mn&quot;&gt;&lt;h4 role=&quot;none&quot;&gt;Display&lt;/h4&gt;&lt;div class=&quot;fc&quot;&gt;&lt;span&gt;Brightness&lt;/span&gt;&lt;input type=&quot;range&quot; id=&quot;flu-r&quot; value=&quot;70&quot; aria-label=&quot;Brightness&quot;&gt;&lt;/div&gt;&lt;div class=&quot;fc&quot;&gt;&lt;span&gt;Night light&lt;small&gt;Warmer colours at night&lt;/small&gt;&lt;/span&gt;&lt;button class=&quot;fsw&quot; aria-pressed=&quot;true&quot; aria-label=&quot;Night light&quot; data-toggle&gt;&lt;/button&gt;&lt;/div&gt;&lt;div class=&quot;fc&quot;&gt;&lt;span&gt;HDR&lt;small&gt;Brighter, more vivid video&lt;/small&gt;&lt;/span&gt;&lt;button class=&quot;fsw&quot; aria-pressed=&quot;false&quot; aria-label=&quot;HDR&quot; data-toggle&gt;&lt;/button&gt;&lt;/div&gt;&lt;/div&gt;
+    &lt;nav class=&quot;nv&quot; aria-label=&quot;Settings&quot;&gt;&lt;a href=&quot;#fluent&quot;&gt;⌂ Home&lt;/a&gt;&lt;a href=&quot;#fluent&quot; class=&quot;on&quot; aria-current=&quot;page&quot;&gt;▭ System&lt;/a&gt;&lt;a href=&quot;#fluent&quot;&gt;✱ Bluetooth&lt;/a&gt;&lt;a href=&quot;#fluent&quot;&gt;◐ Personalisation&lt;/a&gt;&lt;a href=&quot;#fluent&quot;&gt;☰ Apps&lt;/a&gt;&lt;/nav&gt;
+    &lt;div class=&quot;mn&quot;&gt;&lt;h4&gt;Display&lt;/h4&gt;&lt;div class=&quot;fc&quot;&gt;&lt;span&gt;Brightness&lt;/span&gt;&lt;input type=&quot;range&quot; id=&quot;flu-r&quot; value=&quot;70&quot; aria-label=&quot;Brightness&quot;&gt;&lt;/div&gt;&lt;div class=&quot;fc&quot;&gt;&lt;span&gt;Night light&lt;small&gt;Warmer colours at night&lt;/small&gt;&lt;/span&gt;&lt;button class=&quot;fsw&quot; aria-pressed=&quot;true&quot; aria-label=&quot;Night light&quot; data-toggle&gt;&lt;/button&gt;&lt;/div&gt;&lt;div class=&quot;fc&quot;&gt;&lt;span&gt;HDR&lt;small&gt;Brighter, more vivid video&lt;/small&gt;&lt;/span&gt;&lt;button class=&quot;fsw&quot; aria-pressed=&quot;false&quot; aria-label=&quot;HDR&quot; data-toggle&gt;&lt;/button&gt;&lt;/div&gt;&lt;/div&gt;
   &lt;/div&gt;</code></pre></div>
 <div class="k-code"><div class="k-ch"><h3>CSS</h3><button type="button" class="k-btn" data-k-copy aria-label="Copy CSS">Copy</button></div><pre tabindex="0" role="region" aria-label="CSS"><code>/* the tag styles of your page do not change this demo */
-.s-flu :where(button, input, h4, small) { all: revert; }
+.s-flu :where(a, button, input, h4, small, nav) { all: revert; }
 /* base styles the site gives every demo (scoped to this demo) */
 .s-flu, .s-flu *, .s-flu *::before, .s-flu *::after { box-sizing: border-box; }
 .s-flu { position: relative; height: 290px; border-bottom: 1px solid transparent; overflow: hidden auto; overflow-wrap: break-word; font: 15px/1.55 system-ui, sans-serif; color: #1f2430; color-scheme: light; }
 .s-flu button { font: inherit; cursor: pointer; }
-.s-flu { background: linear-gradient(135deg,#eef2f7,#f5eff3); color: #1b1b1b; font: 12px &quot;Segoe UI Variable&quot;,&quot;Segoe UI&quot;,system-ui,sans-serif; display: grid; grid-template-columns: 118px minmax(0,1fr); }
+.s-flu { background: #f2f3f7 linear-gradient(135deg,#eef2f7,#f5eff3); color: #1b1b1b; font: 12px &quot;Segoe UI Variable&quot;,&quot;Segoe UI&quot;,system-ui,sans-serif; display: grid; grid-template-columns: 118px minmax(0,1fr); }
 .s-flu .nv { padding: 12px 3px; display: grid; grid-template-columns: minmax(0,1fr); gap: 2px; align-content: start; }
-.s-flu .nv span { padding: 6px 8px; border-radius: 5px; position: relative; }
-.s-flu .nv span.on { background: rgba(0,0,0,.05); }
-.s-flu .nv span.on::before { content: &quot;&quot;; position: absolute; left: 0; top: 25%; bottom: 25%; width: 3px; border-radius: 2px; background: #0067c0; }
+.s-flu .nv a { color: inherit; text-decoration: none; padding: 6px 8px; border-radius: 5px; position: relative; }
+.s-flu .nv a.on { background: rgba(0,0,0,.05); }
+.s-flu .nv a:focus-visible { outline-offset: 1px; }
+.s-flu .nv a.on::before { content: &quot;&quot;; position: absolute; left: 0; top: 25%; bottom: 25%; width: 3px; border-radius: 2px; background: #0067c0; }
 .s-flu .mn { padding: 12px; display: grid; gap: 6px; align-content: start; min-width: 0; }
 .s-flu h4 { margin: 0 0 6px; font-size: 18px; font-weight: 600; }
 .s-flu .fc { background: rgba(255,255,255,.75); border: 1px solid #e5e5e5; border-radius: 6px; padding: 9px 12px; display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 8px 4px; }
@@ -267,7 +271,7 @@ export type FluentPageProps = Omit&lt;ComponentProps&lt;'div'&gt;, 'title'&gt; &
 export function FluentPage({ links, current, navLabel = 'Settings', title, titleAs: Title = 'h2', className = '', children, ...rest }: FluentPageProps) {
   return (
     &lt;div {...rest} className={`kui-fluent ${className}`.trim()}&gt;
-      &lt;nav className=&quot;nv&quot; aria-label={navLabel}&gt;{links.map(l =&gt; &lt;a key={l.href} href={l.href} aria-current={l.href === current ? 'page' : undefined}&gt;&lt;span className={l.href === current ? 'on' : undefined}&gt;{l.label}&lt;/span&gt;&lt;/a&gt;)}&lt;/nav&gt;
+      &lt;nav className=&quot;nv&quot; aria-label={navLabel}&gt;{links.map(l =&gt; &lt;a key={l.href} href={l.href} className={l.href === current ? 'on' : undefined} aria-current={l.href === current ? 'page' : undefined}&gt;{l.label}&lt;/a&gt;)}&lt;/nav&gt;
       &lt;div className=&quot;mn&quot;&gt;&lt;Title className=&quot;ti&quot;&gt;{title}&lt;/Title&gt;{children}&lt;/div&gt;
     &lt;/div&gt;
   );
@@ -300,12 +304,13 @@ export function FluentSwitch({ label, on, defaultOn = false, onChangeOn, onClick
 <div class="k-code"><div class="k-ch"><h3>fluent.css</h3><button type="button" class="k-btn" data-k-copy aria-label="Copy fluent.css">Copy</button></div><pre tabindex="0" role="region" aria-label="fluent.css"><code>/* Fluent (Windows style), from kindofui: https://kindofui.vercel.app/patterns/fluent
    SPDX-License-Identifier: MIT-0 */
 .kui-fluent, .kui-fluent *, .kui-fluent *::before, .kui-fluent *::after { box-sizing: border-box; }
-.kui-fluent { position: relative; overflow-wrap: break-word; color-scheme: light; background: linear-gradient(135deg,#eef2f7,#f5eff3); color: #1b1b1b; font: 12px &quot;Segoe UI Variable&quot;,&quot;Segoe UI&quot;,system-ui,sans-serif; display: grid; grid-template-columns: 118px minmax(0,1fr); min-height: 290px; }
+.kui-fluent { position: relative; overflow-wrap: break-word; color-scheme: light; background: #f2f3f7 linear-gradient(135deg,#eef2f7,#f5eff3); color: #1b1b1b; font: 12px &quot;Segoe UI Variable&quot;,&quot;Segoe UI&quot;,system-ui,sans-serif; display: grid; grid-template-columns: 118px minmax(0,1fr); min-height: 290px; }
 .kui-fluent button { font: inherit; cursor: pointer; }
 .kui-fluent .nv { padding: 12px 3px; display: grid; grid-template-columns: minmax(0,1fr); gap: 2px; align-content: start; }
-.kui-fluent .nv span { padding: 6px 8px; border-radius: 5px; position: relative; }
-.kui-fluent .nv span.on { background: rgba(0,0,0,.05); }
-.kui-fluent .nv span.on::before { content: &quot;&quot;; position: absolute; left: 0; top: 25%; bottom: 25%; width: 3px; border-radius: 2px; background: #0067c0; }
+.kui-fluent .nv a { color: inherit; text-decoration: none; padding: 6px 8px; border-radius: 5px; position: relative; }
+.kui-fluent .nv a.on { background: rgba(0,0,0,.05); }
+.kui-fluent .nv a:focus-visible { outline-offset: 1px; }
+.kui-fluent .nv a.on::before { content: &quot;&quot;; position: absolute; left: 0; top: 25%; bottom: 25%; width: 3px; border-radius: 2px; background: #0067c0; }
 .kui-fluent .mn { padding: 12px; display: grid; gap: 6px; align-content: start; min-width: 0; }
 .kui-fluent .ti { margin: 0 0 6px; font-size: 18px; font-weight: 600; }
 .kui-fluent .fc { background: rgba(255,255,255,.75); border: 1px solid #e5e5e5; border-radius: 6px; padding: 9px 12px; display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 8px 4px; }
@@ -316,7 +321,6 @@ export function FluentSwitch({ label, on, defaultOn = false, onChangeOn, onClick
 .kui-fluent .fsw::after { content: &quot;&quot;; position: absolute; top: 3px; left: 3px; width: 12px; height: 12px; border-radius: 50%; background: #5d5d5d; transition: left .15s; }
 .kui-fluent .fsw[aria-pressed=&quot;true&quot;] { background: #0067c0; border-color: #0067c0; }
 .kui-fluent .fsw[aria-pressed=&quot;true&quot;]::after { left: 23px; background: #fff; }
-.kui-fluent .nv a { display: grid; color: inherit; text-decoration: none; border-radius: 5px; }
 .kui-fluent .nv a:hover { background: rgba(0,0,0,.04); }
 .kui-fluent a:focus-visible, .kui-fluent .fsw:focus-visible { outline: 2px solid #1b1b1b; outline-offset: 1px; }
 @media (prefers-reduced-motion: reduce) {
@@ -329,11 +333,11 @@ export function FluentSwitch({ label, on, defaultOn = false, onChangeOn, onClick
 </div>
 <h2 class="k-h">More in Visual styles</h2>
 <ul class="k-links">
+<li><a href="/patterns/aqua">Aqua</a><span>The look of the first Mac OS X: buttons like drops of blue gel, fine stripes in the windows and soft shadows. The main button pulses.</span></li>
+<li><a href="/patterns/aero">Windows Aero</a><span>The look of Windows Vista and Windows 7: the frame of each window is tinted glass, and the picture behind it shows through, blurred.</span></li>
+<li><a href="/patterns/frutiger">Frutiger Aero</a><span>Glossy buttons and clear glass in front of a blue sky, green grass and water. Technology looks clean, friendly and close to nature.</span></li>
+<li><a href="/patterns/vernacular">Vernacular web</a><span>The home page that people made by themselves in the 1990s: a tiled star background, a road sign, a visitor counter, a guestbook and bright colors.</span></li>
 <li><a href="/patterns/bento">Bento grid</a><span>Rounded tiles of different sizes packed into one grid. The biggest tile holds the headline feature and small tiles hold single facts.</span></li>
-<li><a href="/patterns/glass">Glassmorphism</a><span>Frosted, semi-transparent panels that blur what sits behind them, with a thin light border. It needs a colorful background to work.</span></li>
-<li><a href="/patterns/neu">Neumorphism</a><span>Elements look pushed out of, or pressed into, the same-colored surface. One light and one dark shadow make the effect.</span></li>
-<li><a href="/patterns/minimal">Minimalism</a><span>Lots of white space, one or two colors and only the elements the task needs. Hierarchy comes from size and spacing instead of decoration.</span></li>
-<li><a href="/patterns/material">Material Design</a><span>Google's system: layered surfaces with elevation shadows, a top app bar, chips, and a floating action button for the main action.</span></li>
 </ul>
 </main>
 <footer class="k-foot"><a href="/#fluent">See this pattern in the full library</a></footer>
@@ -362,7 +366,7 @@ function breakBar(stage, id, code) {
   const root = document.createElement('div'); root.className = 'brk'; root.innerHTML = '<div class="brk-bar"><button type="button" class="brk-open" aria-expanded="false">Break it</button></div><p class="brk-say" role="status">Put this demo under stress. The result is measured here, in your browser.</p>';
   const open = root.querySelector('button'), line = root.querySelector('p'); let tool = null, menu = null;
   const load = () => window.kuiBreakIt ? 0 : new Promise((ok, no) => { const s = document.createElement('script'); s.src = '/patterns/break-it.js'; s.onload = ok; s.onerror = () => { s.remove(); no(); }; document.head.append(s); });
-  open.addEventListener('click', async () => { if (!tool) { try { await load(); } catch (_) { root.classList.remove('brk-two'); line.textContent = 'This tool did not load. Check the network, then press the button again.'; return; } root.classList.toggle('brk-two', !!menu); tool = tool || window.kuiBreakIt(stage, id, code, root); } tool(open.ariaExpanded !== 'true'); });
+  open.addEventListener('click', async () => { if (!tool) { try { await load(); } catch (_) { root.classList.remove('brk-two'); line.textContent = 'This tool did not load. Check the network, then press the button again.'; return; } root.classList.toggle('brk-two', !!menu); tool = tool || window.kuiBreakIt(stage, id, () => { const c = code(); return { ...c, css: c.css.replace(/@media \(prefers-reduced-transparency:[^{]*\{[\s\S]*?\n\}\n?/g, '') }; }, root); } tool(open.ariaExpanded !== 'true'); });
   return on => { if (!on) { if (tool) tool(false); if (menu) stage.after(menu); root.remove(); return; }
     menu = stage.parentNode.querySelector('.state-menu'); stage.after(root); if (!menu) return; root.prepend(menu); root.classList.add('brk-two');
     /* "Long text" is in this bar, where it works together with the other stresses. The State menu keeps it in the code and in the prompt */

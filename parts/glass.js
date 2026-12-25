@@ -37,6 +37,9 @@ const css = `
 .s-glass .temp { font: 300 46px/1 var(--body); }
 .s-glass .hrs { display: flex; justify-content: space-between; margin-top: 12px; font-size: 11px; opacity: .9; }
 .s-glass .hrs span { display: grid; text-align: center; gap: 2px; }
+@media (prefers-reduced-transparency:reduce) {
+  .s-glass .card { background: #2a2f55; backdrop-filter: none; -webkit-backdrop-filter: none; }
+}
 @supports not ((backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px))) {
   .s-glass .card { background: rgba(255,255,255,.3); }
 }

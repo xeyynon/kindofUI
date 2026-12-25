@@ -9,6 +9,7 @@ const html = `
       <input id="cmd-input" placeholder="Type a command or search…" aria-label="Command search" autocomplete="off" role="combobox" aria-expanded="true" aria-controls="cmd-list" aria-autocomplete="list">
       <ul id="cmd-list" role="listbox" aria-label="Commands"></ul>
       <p class="ran" id="cmd-ran" role="status">Use ↑ and ↓, then press Enter.</p>
+      <span class="vh" id="cmd-n" role="status"></span>
     </div>
   </div>
 `;
@@ -39,6 +40,7 @@ const css = `
 .s-cmd li { cursor: pointer; }
 .s-cmd .ran { margin: 0; min-height: 30px; padding: 6px 14px; border-top: 1px solid #eee; font-size: 12px; color: #5b6475; }
 .s-cmd .empty { cursor: default; padding: 10px 14px; color: #6e6e6e; }
+.s-cmd .vh { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
 `;
 
 // The script of the pattern, the same as on its page. Here, "document" is only this copy.
@@ -69,7 +71,7 @@ document.querySelectorAll('.s-cmd:not([data-started])').forEach(demo => {
     markCmd();
   }
   function runCmd(){if(cmdHits[ck])$('#cmd-ran').textContent='You ran: '+cmdHits[ck][0]}
-  ci.addEventListener('input',renderCmd);
+  ci.addEventListener('input',()=>{renderCmd();$('#cmd-n').textContent=cmdHits.length===1?'1 command':(cmdHits.length||'No')+' commands'});
   ci.addEventListener('keydown',e=>{const n=cmdHits.length;
     if((e.key==='ArrowDown'||e.key==='ArrowUp')&&n){e.preventDefault();if(cl.hidden)return renderCmd();ck=(ck+(e.key==='ArrowDown'?1:n-1))%n;markCmd()}
     else if(e.key==='Enter'){e.preventDefault();if(!cl.hidden)runCmd()}

@@ -117,8 +117,9 @@ Copy and adapt the code. Most of the CSS applies only to this demo. Your page sh
 .s-spl .bar:focus-visible { background: #3557e0; outline-offset: 0; }
 .s-spl .bar:focus-visible::before { background: #fff; }
 .s-spl .z { min-width: 0; overflow: auto; padding: 10px 14px; line-height: 1.55; }
-.s-spl .z:focus-visible { outline-offset: -3px; }
+.s-spl .a:focus-visible,.s-spl .z:focus-visible { outline-offset: -3px; }
 .s-spl .z p { margin: 7px 0 0; }
+.s-spl .tb [aria-pressed="true"]:hover { background: #1f2430; }
 ```
 
 ### JavaScript

@@ -1,0 +1,5 @@
+.kui-splitter { min-height: drop; display: block; grid-template-rows: drop; }
+.kui-splitter .tb button { border: 1px solid #868e9c; border-radius: 7px; background: #fff; color: #1f2430; font: 500 12.5px var(--body); min-height: 28px; padding: 2px 9px; cursor: pointer; }
+.kui-splitter .tb button:not([aria-pressed="true"]):hover { background: #eef1f6; }
+.kui-splitter .ps { height: drop; }
+.kui-splitter .tb button:hover { background: drop; }

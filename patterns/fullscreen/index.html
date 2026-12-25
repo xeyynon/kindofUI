@@ -105,6 +105,7 @@ body{margin:0;background:var(--k-bg);color:var(--k-fg);font:400 16px/1.6 Figtree
 .s-fs { color: #fff; }
 .s-fs .scr { position: absolute; inset: 0; overflow-y: auto; scroll-snap-type: y mandatory; scrollbar-width: none; }
 .s-fs .scr::-webkit-scrollbar { display: none; }
+.s-fs .scr:focus-visible { background: #0f172a; outline: 2px solid #fff; outline-offset: -6px; }
 .s-fs .scr > div { height: 100%; scroll-snap-align: start; display: grid; place-content: center; justify-items: center; gap: 4px; text-align: center; }
 .s-fs .scr b { font: 800 34px var(--display); }
 .s-fs .scr span { font-size: 13px; opacity: .85; }
@@ -157,7 +158,7 @@ body{margin:0;background:var(--k-bg);color:var(--k-fg);font:400 16px/1.6 Figtree
 <div><dt>Good for</dt><dd>Short product pages, presentations, app intros.</dd></div>
 <div><dt>Watch out</dt><dd>Long content, where scroll snap fights free scroll.</dd></div>
 <div><dt>Use something else when</dt><dd><ul><li>The text is long: <a href="/patterns/toc">Table of contents (scroll spy)</a></li><li>One picture must stay in view while the text moves: <a href="/patterns/scrolly">Scrollytelling</a></li></ul></dd></div>
-<div><dt>Make it work for everyone</dt><dd><ul><li>Give each dot the name of its section, such as &quot;Private&quot;, and mark the current one. WCAG 2.2, Headings and Labels (2.4.6) and Name, Role, Value (4.1.2). The demo does not do this yet.</li><li>When people make the text larger, let the section grow and scroll. WCAG 2.2, Resize Text (1.4.4).</li></ul></dd></div>
+<div><dt>Make it work for everyone</dt><dd><ul><li>Give each dot the name of its section, such as &quot;Private&quot;, and mark the current one. WCAG 2.2, Headings and Labels (2.4.6) and Name, Role, Value (4.1.2). The demo does this.</li><li>When people make the text larger, let the section grow and scroll. WCAG 2.2, Resize Text (1.4.4).</li></ul></dd></div>
 <div><dt>Seen in</dt><dd>Shaker bottle site, Craig David music page.</dd></div>
 <div><dt>Source</dt><dd>Study, <a href="https://www.nngroup.com/articles/scrolljacking-101/#:~:text=websites%20with%20scrolljacking%20exhibit%20significant%20threats%20to%20user%20control%20and%20freedom">Nielsen Norman Group, Scrolljacking 101</a>: “websites with scrolljacking exhibit significant threats to user control and freedom”. It backs this warning: “Long content, where scroll snap fights free scroll”. These are user tests of pages that change how scrolling works. Scroll snap is one way to do that. Quote found on 24 Dec 2026.</dd></div>
 <div><dt>Browser support</dt><dd>scrollbar-width (since Dec 2024) is fine in current major browsers but not older ones (Baseline Newly available).</dd></div>
@@ -172,7 +173,7 @@ Use something else when:
 - The text is long: Table of contents (scroll spy)
 - One picture must stay in view while the text moves: Scrollytelling
 Make it work for everyone:
-- Give each dot the name of its section, such as &quot;Private&quot;, and mark the current one. WCAG 2.2, Headings and Labels (2.4.6) and Name, Role, Value (4.1.2). The demo does not do this yet.
+- Give each dot the name of its section, such as &quot;Private&quot;, and mark the current one. WCAG 2.2, Headings and Labels (2.4.6) and Name, Role, Value (4.1.2). The demo does this.
 - When people make the text larger, let the section grow and scroll. WCAG 2.2, Resize Text (1.4.4).
 Seen in: Shaker bottle site, Craig David music page
 Source: Study, Nielsen Norman Group, &quot;Scrolljacking 101&quot;: &quot;websites with scrolljacking exhibit significant threats to user control and freedom&quot;. It backs this warning: &quot;Long content, where scroll snap fights free scroll&quot;. These are user tests of pages that change how scrolling works. Scroll snap is one way to do that. https://www.nngroup.com/articles/scrolljacking-101/ (quote found on 24 Dec 2026)
@@ -207,6 +208,7 @@ Use the kindofui reference code below for the look and behaviour. Adapt it to my
 .s-fs { color: #fff; }
 .s-fs .scr { position: absolute; inset: 0; overflow-y: auto; scroll-snap-type: y mandatory; scrollbar-width: none; }
 .s-fs .scr::-webkit-scrollbar { display: none; }
+.s-fs .scr:focus-visible { background: #0f172a; outline: 2px solid #fff; outline-offset: -6px; }
 .s-fs .scr &gt; div { height: 100%; scroll-snap-align: start; display: grid; place-content: center; justify-items: center; gap: 4px; text-align: center; }
 .s-fs .scr b { font: 800 34px var(--display); }
 .s-fs .scr span { font-size: 13px; opacity: .85; }
@@ -224,9 +226,9 @@ Use the kindofui reference code below for the look and behaviour. Adapt it to my
 
   // full-screen snap sections
   (() =&gt; { const s = $('#fs'), d = $('#fs-d'); if (!s) return; const n = s.children.length;
-    d.innerHTML = Array.from({ length: n }, (_, i) =&gt; `&lt;button aria-label=&quot;Section ${i + 1}&quot;&gt;&lt;/button&gt;`).join(''); const b = [...d.children];
+    d.innerHTML = Array.from({ length: n }, (_, i) =&gt; `&lt;button aria-label=&quot;${$('b', s.children[i]).textContent}&quot;&gt;&lt;/button&gt;`).join(''); const b = [...d.children];
     const upd = () =&gt; { const i = Math.round(s.scrollTop / s.clientHeight); b.forEach((x, j) =&gt; { x.classList.toggle('on', i === j); x.setAttribute('aria-current', i === j); }); };
-    s.addEventListener('scroll', upd, { passive: true }); b.forEach((x, i) =&gt; x.addEventListener('click', () =&gt; s.scrollTo({ top: i * s.clientHeight, behavior: 'smooth' }))); upd();
+    s.addEventListener('scroll', upd, { passive: true }); b.forEach((x, i) =&gt; x.addEventListener('click', () =&gt; s.scrollTo({ top: i * s.clientHeight, behavior: matchMedia('(prefers-reduced-motion:reduce)').matches ? 'auto' : 'smooth' }))); upd();
   })();
 });</code></pre></div>
 </div>
@@ -235,9 +237,11 @@ Use the kindofui reference code below for the look and behaviour. Adapt it to my
 <p>Run the command in the folder of your project. It adds two files to src/kindofui/react: fullscreen.tsx and fullscreen.css.</p>
 <div class="k-code"><div class="k-ch"><h3>Example</h3><button type="button" class="k-btn" data-k-copy aria-label="Copy Example">Copy</button></div><pre tabindex="0" role="region" aria-label="Example"><code>import { SnapSection, SnapSections } from './kindofui/react/fullscreen';
 
+const titles = ['Fast', 'Private', 'Free', 'Get the app'];
+
 export default function App() {
   return (
-    &lt;SnapSections label=&quot;About the app&quot;&gt;
+    &lt;SnapSections label=&quot;About the app&quot; dotLabel={n =&gt; titles[n - 1] ?? `Section ${n}`}&gt;
       &lt;SnapSection background=&quot;#0f172a&quot;&gt;&lt;b&gt;Fast&lt;/b&gt;&lt;span&gt;Loads in under a second&lt;/span&gt;&lt;/SnapSection&gt;
       &lt;SnapSection background=&quot;#3557e0&quot;&gt;&lt;b&gt;Private&lt;/b&gt;&lt;span&gt;Your data stays on your phone&lt;/span&gt;&lt;/SnapSection&gt;
       &lt;SnapSection background=&quot;#15803d&quot;&gt;&lt;b&gt;Free&lt;/b&gt;&lt;span&gt;No ads, no trials&lt;/span&gt;&lt;/SnapSection&gt;
@@ -254,7 +258,7 @@ import './fullscreen.css';
 
 export type SnapSectionsProps = ComponentProps&lt;'div'&gt; &amp; {
   label?: string;
-  /** The name of each dot. The number starts at 1. */
+  /** The name of each dot. The number starts at 1. Give the title of the section when it has one. */
   dotLabel?: (number: number) =&gt; string;
 };
 
@@ -294,13 +298,13 @@ export function SnapSection({ background, style, ...rest }: SnapSectionProps) {
 .kui-fullscreen button { font: inherit; cursor: pointer; }
 .kui-fullscreen .scr { position: absolute; inset: 0; overflow-y: auto; scroll-snap-type: y mandatory; scrollbar-width: none; }
 .kui-fullscreen .scr::-webkit-scrollbar { display: none; }
+.kui-fullscreen .scr:focus-visible { background: #0f172a; outline: 2px solid #fff; outline-offset: -4px; }
 .kui-fullscreen .scr &gt; div { height: 100%; scroll-snap-align: start; display: grid; place-content: center; justify-items: center; gap: 4px; text-align: center; }
 .kui-fullscreen .scr b { font: 800 34px var(--display); }
 .kui-fullscreen .scr span { font-size: 13px; opacity: .85; }
 .kui-fullscreen .dots { position: absolute; right: 12px; top: 50%; transform: translateY(-50%); display: grid; gap: 18px; }
 .kui-fullscreen .dots button { width: 8px; height: 8px; border-radius: 4px; border: 0; padding: 0; background: rgba(255,255,255,.45); transition: height .2s; }
 .kui-fullscreen .dots button.on { background: #fff; height: 20px; }
-.kui-fullscreen .scr:focus-visible { outline: 2px solid #fff; outline-offset: -4px; }
 .kui-fullscreen .dots button:focus-visible { outline: 2px solid #fff; outline-offset: 3px; }
 @media (prefers-reduced-motion: reduce) {
   .kui-fullscreen .dots button { transition: none; }
@@ -334,9 +338,9 @@ document.querySelectorAll('.s-fs:not([data-started])').forEach(demo => {
 
   // full-screen snap sections
   (() => { const s = $('#fs'), d = $('#fs-d'); if (!s) return; const n = s.children.length;
-    d.innerHTML = Array.from({ length: n }, (_, i) => `<button aria-label="Section ${i + 1}"></button>`).join(''); const b = [...d.children];
+    d.innerHTML = Array.from({ length: n }, (_, i) => `<button aria-label="${$('b', s.children[i]).textContent}"></button>`).join(''); const b = [...d.children];
     const upd = () => { const i = Math.round(s.scrollTop / s.clientHeight); b.forEach((x, j) => { x.classList.toggle('on', i === j); x.setAttribute('aria-current', i === j); }); };
-    s.addEventListener('scroll', upd, { passive: true }); b.forEach((x, i) => x.addEventListener('click', () => s.scrollTo({ top: i * s.clientHeight, behavior: 'smooth' }))); upd();
+    s.addEventListener('scroll', upd, { passive: true }); b.forEach((x, i) => x.addEventListener('click', () => s.scrollTo({ top: i * s.clientHeight, behavior: matchMedia('(prefers-reduced-motion:reduce)').matches ? 'auto' : 'smooth' }))); upd();
   })();
 });
 </script>
@@ -349,7 +353,7 @@ function breakBar(stage, id, code) {
   const root = document.createElement('div'); root.className = 'brk'; root.innerHTML = '<div class="brk-bar"><button type="button" class="brk-open" aria-expanded="false">Break it</button></div><p class="brk-say" role="status">Put this demo under stress. The result is measured here, in your browser.</p>';
   const open = root.querySelector('button'), line = root.querySelector('p'); let tool = null, menu = null;
   const load = () => window.kuiBreakIt ? 0 : new Promise((ok, no) => { const s = document.createElement('script'); s.src = '/patterns/break-it.js'; s.onload = ok; s.onerror = () => { s.remove(); no(); }; document.head.append(s); });
-  open.addEventListener('click', async () => { if (!tool) { try { await load(); } catch (_) { root.classList.remove('brk-two'); line.textContent = 'This tool did not load. Check the network, then press the button again.'; return; } root.classList.toggle('brk-two', !!menu); tool = tool || window.kuiBreakIt(stage, id, code, root); } tool(open.ariaExpanded !== 'true'); });
+  open.addEventListener('click', async () => { if (!tool) { try { await load(); } catch (_) { root.classList.remove('brk-two'); line.textContent = 'This tool did not load. Check the network, then press the button again.'; return; } root.classList.toggle('brk-two', !!menu); tool = tool || window.kuiBreakIt(stage, id, () => { const c = code(); return { ...c, css: c.css.replace(/@media \(prefers-reduced-transparency:[^{]*\{[\s\S]*?\n\}\n?/g, '') }; }, root); } tool(open.ariaExpanded !== 'true'); });
   return on => { if (!on) { if (tool) tool(false); if (menu) stage.after(menu); root.remove(); return; }
     menu = stage.parentNode.querySelector('.state-menu'); stage.after(root); if (!menu) return; root.prepend(menu); root.classList.add('brk-two');
     /* "Long text" is in this bar, where it works together with the other stresses. The State menu keeps it in the code and in the prompt */

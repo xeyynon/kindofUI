@@ -4,7 +4,7 @@
 {
 const html = `
 <div class="stage s-inf">
-    <div class="col"><span class="lbl">Infinite scroll</span><div class="feed" id="inf-feed" tabindex="0" role="region" aria-label="Feed"></div><span class="ld">↓ scroll for more</span></div>
+    <div class="col"><span class="lbl">Infinite scroll</span><div class="feed" id="inf-feed" role="feed" aria-label="Notes"></div><span class="ld">↓ scroll for more</span></div>
     <div class="col"><span class="lbl">Pagination</span><div class="feed" id="pg-feed"></div><div class="pg" id="pg-btns"></div></div>
   </div>
 `;
@@ -29,6 +29,7 @@ const css = `
 .s-inf .pg { display: flex; gap: 4px; justify-content: center; }
 .s-inf .pg button { border: 1px solid #d6dae1; background: #fff; border-radius: 5px; min-width: 24px; height: 24px; font-size: 11px; }
 .s-inf .pg button.on { background: #3557e0; color: #fff; border-color: #3557e0; }
+.s-inf .it:focus-visible { outline: 2px solid #3557e0; outline-offset: -2px; }
 `;
 
 // The script of the pattern, the same as on its page. Here, "document" is only this copy.
@@ -45,8 +46,13 @@ document.querySelectorAll('.s-inf:not([data-started])').forEach(demo => {
   // infinite + pagination
   const titles=['Morning standup notes','Hiring plan for Q1','Logo feedback round','Pricing page draft','Customer interview #12','Sprint retro','Bug: login timeout','Launch checklist','Holiday calendar','API rate limits','Design crit recap','Onboarding emails'];
   const feed=$('#inf-feed');let n=0;
-  function more(k){for(let i=0;i<k&&n<60;i++,n++){const d=document.createElement('div');d.className='it';d.textContent=`#${n+1} ${titles[n%titles.length]}`;feed.appendChild(d)}}
+  function more(k){for(let i=0;i<k&&n<60;i++,n++){const d=document.createElement('div');d.className='it';d.textContent=`#${n+1} ${titles[n%titles.length]}`;d.setAttribute('role','article');d.setAttribute('aria-label',d.textContent);d.setAttribute('aria-posinset',n+1);d.setAttribute('aria-setsize',60);d.tabIndex=n?-1:0;feed.appendChild(d)}}
   more(8);feed.addEventListener('scroll',()=>{if(feed.scrollTop+feed.clientHeight>feed.scrollHeight-20)more(5)},{passive:true});
+
+  // keys of a feed: Page Down and Page Up go to the next and the previous item, Control+End leaves the list
+  const toItem=d=>{if(!d||d.className!=='it')return;[...feed.children].forEach(x=>{x.tabIndex=x===d?0:-1});d.focus()};
+  feed.addEventListener('focusin',e=>{if(e.target.tabIndex<0)toItem(e.target)});
+  feed.addEventListener('keydown',e=>{const d=document.activeElement;if(e.key==='PageDown'){e.preventDefault();if(!d.nextElementSibling)more(5);toItem(d.nextElementSibling)}else if(e.key==='PageUp'){e.preventDefault();toItem(d.previousElementSibling)}else if(e.key==='End'&&e.ctrlKey){e.preventDefault();$('#pg-btns button').focus()}});
   const pf=$('#pg-feed'),pb=$('#pg-btns');let pgi=0;
   function rp(){pf.innerHTML=Array.from({length:5},(_,i)=>{const k=pgi*5+i;return `<div class="it">#${k+1} ${titles[k%titles.length]}</div>`}).join('');
     pb.innerHTML=['‹',1,2,3,'›'].map(x=>`<button class="${x===pgi+1?'on':''}"${x===pgi+1?' aria-current="page"':''} data-p="${x}"${x==='‹'?' aria-label="Previous page"':x==='›'?' aria-label="Next page"':''}>${x}</button>`).join('')}
@@ -60,6 +66,7 @@ function own(root, signal) {
     {
       querySelector: s => root.querySelector(s),
       querySelectorAll: s => root.querySelectorAll(s),
+      get activeElement() { return root.activeElement || document.activeElement; },
       createElement: tag => document.createElement(tag)
     }
   ];

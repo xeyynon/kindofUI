@@ -13,6 +13,7 @@ A photo reduced to just two colors, one for shadows and one for highlights, ofte
   - There is no photo: [Aurora / mesh gradient](aurora.md)
 - **Make it work for everyone:**
   - Check the title on the lightest part of the photo, not on the average color. WCAG 2.2, Contrast (Minimum) (1.4.3).
+- **Lowest text contrast in this demo:** 4.1 to 1 (rule for large text: 3). Measured with nothing pressed, at 1280 and 390 px, in Chromium 158 on Windows, 25 December 2026.
 - **Seen in:** Spotify's brand photography (2015 identity)
 - **Source (origin):** [Collins, Spotify case study](https://wearecollins.com/case-studies/spotify#:~:text=draws%20from%20the%20duotone%20screen%2Dprinting%20used%20throughout): "draws from the duotone screen-printing used throughout music's history".  Quote found on 2026-12-24.
 - **About the source:** The source tells where this comes from. The advice is our opinion.
@@ -30,6 +31,7 @@ Use something else when:
 - There is no photo: Aurora / mesh gradient
 Make it work for everyone:
 - Check the title on the lightest part of the photo, not on the average color. WCAG 2.2, Contrast (Minimum) (1.4.3).
+Lowest text contrast in this demo: 4.1 to 1 (rule for large text: 3). Measured with nothing pressed, at 1280 and 390 px, in Chromium 158 on Windows, 25 December 2026.
 Seen in: Spotify's brand photography (2015 identity)
 Source: Origin, Collins, "Spotify case study": "draws from the duotone screen-printing used throughout music's history". https://wearecollins.com/case-studies/spotify (quote found on 24 Dec 2026) The source tells where this comes from. The advice is our opinion.
 Browser support: Works in all major browsers (Baseline Widely available). Browsers support every web feature that the site found in this code.
@@ -52,7 +54,7 @@ Copy and adapt the code. Most of the CSS applies only to this demo. Your page sh
 ### HTML
 
 ```html
-<div class="stage s-duo"><span class="ph"></span><span class="o1"></span><span class="o2"></span><div class="tx"><small>YOUR 2026</small><h4 role="none">412 hours<br>of music</h4></div></div>
+<div class="stage s-duo"><span class="ph"></span><span class="o1"></span><span class="o2"></span><div class="tx"><small>YOUR 2026</small><h4>412 hours<br>of music</h4></div></div>
 ```
 
 ### CSS

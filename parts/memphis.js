@@ -12,7 +12,7 @@ const html = `
       <path d="M150 260 l20 -20 l20 20 l20 -20 l20 20" fill="none" stroke="#6a4cff" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"></path>
       <rect x="230" y="20" width="10" height="60" fill="#111" transform="rotate(35 235 50)"></rect>
     </svg>
-    <div class="box"><h4 role="none">Party Mode</h4><p>Fri 14 Nov · Doors 8 PM</p></div>
+    <div class="box"><h4>Party Mode</h4><p>Fri 14 Nov · Doors 8 PM</p></div>
   </div>
 `;
 

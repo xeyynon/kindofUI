@@ -111,6 +111,10 @@ body{margin:0;background:var(--k-bg);color:var(--k-fg);font:400 16px/1.6 Figtree
 .s-split .wr span { display: block; margin-bottom: 3px; }
 .s-split .wr input { font-weight: 400; }
 .s-split button { background: #0f766e; color: #fff; border: 0; border-radius: 6px; padding: 8px; font-weight: 700; }
+@media (max-width:360px) {
+  .s-split { grid-template-columns: minmax(0,1fr); }
+  .s-split .l { gap: 14px; }
+}
 </style>
 <style>
 /* ---------- Break it: the bar under the open demo, in the look of the State menu (src/js/30-break-it.js) ---------- */
@@ -162,7 +166,7 @@ body{margin:0;background:var(--k-bg);color:var(--k-fg);font:400 16px/1.6 Figtree
 <div><dt>Good for</dt><dd>Login, sign-up, before/after, two-option choices.</dd></div>
 <div><dt>Watch out</dt><dd>Content that needs full width, especially on phones.</dd></div>
 <div><dt>Use something else when</dt><dd><ul><li>The page must explain a product to new visitors: <a href="/patterns/hero">Hero + sections</a></li><li>There are more than two choices: <a href="/patterns/cards">Card layout</a></li></ul></dd></div>
-<div><dt>Make it work for everyone</dt><dd><ul><li>On a narrow screen, put one half under the other. WCAG 2.2, Reflow (1.4.10). The demo does not do this yet.</li><li>Show the labels above the fields, so people still see them after they type. WCAG 2.2, Labels or Instructions (3.3.2). The demo does this.</li></ul></dd></div>
+<div><dt>Make it work for everyone</dt><dd><ul><li>On a narrow screen, put one half under the other. WCAG 2.2, Reflow (1.4.10). The demo does this.</li><li>Show the labels above the fields, so people still see them after they type. WCAG 2.2, Labels or Instructions (3.3.2). The demo does this.</li></ul></dd></div>
 <div><dt>Seen in</dt><dd>Airtable and Webflow sign-in pages.</dd></div>
 <div><dt>Source</dt><dd>Expert advice, <a href="https://www.sitepoint.com/how-to-design-a-daring-but-effective-split-screen-layout/#:~:text=two%20side%2Dby%2Dside%20selectable%20options%2C%20such%20as%20login%20and%20signup%20forms">SitePoint, How to Design a Daring but Effective Split-Screen Layout</a>: “two side-by-side selectable options, such as login and signup forms”. It backs this use: “Login, sign-up, before/after, two-option choices”. Quote found on 24 Dec 2026.</dd></div>
 <div><dt>Browser support</dt><dd>Works in all major browsers (Baseline Widely available). Browsers support every web feature that the site found in this code.</dd></div>
@@ -177,7 +181,7 @@ Use something else when:
 - The page must explain a product to new visitors: Hero + sections
 - There are more than two choices: Card layout
 Make it work for everyone:
-- On a narrow screen, put one half under the other. WCAG 2.2, Reflow (1.4.10). The demo does not do this yet.
+- On a narrow screen, put one half under the other. WCAG 2.2, Reflow (1.4.10). The demo does this.
 - Show the labels above the fields, so people still see them after they type. WCAG 2.2, Labels or Instructions (3.3.2). The demo does this.
 Seen in: Airtable and Webflow sign-in pages
 Source: Expert advice, SitePoint, &quot;How to Design a Daring but Effective Split-Screen Layout&quot;: &quot;two side-by-side selectable options, such as login and signup forms&quot;. It backs this use: &quot;Login, sign-up, before/after, two-option choices&quot;. https://www.sitepoint.com/how-to-design-a-daring-but-effective-split-screen-layout/ (quote found on 24 Dec 2026)
@@ -223,7 +227,11 @@ Use the kindofui reference code below for the look and behaviour. Adapt it to my
 .s-split .wr { margin: 0; }
 .s-split .wr span { display: block; margin-bottom: 3px; }
 .s-split .wr input { font-weight: 400; }
-.s-split button { background: #0f766e; color: #fff; border: 0; border-radius: 6px; padding: 8px; font-weight: 700; }</code></pre></div>
+.s-split button { background: #0f766e; color: #fff; border: 0; border-radius: 6px; padding: 8px; font-weight: 700; }
+@media (max-width:360px) {
+  .s-split { grid-template-columns: minmax(0,1fr); }
+  .s-split .l { gap: 14px; }
+}</code></pre></div>
 </div>
 <div data-k-fw="React" hidden>
 <div class="k-code"><div class="k-ch"><h3>Install</h3><button type="button" class="k-btn" data-k-copy aria-label="Copy Install">Copy</button></div><pre tabindex="0" role="region" aria-label="Install" class="k-wrap"><code>npx shadcn add https://kindofui.vercel.app/r/react-split.json</code></pre></div>
@@ -249,7 +257,7 @@ export default function App() {
 <div class="k-code"><div class="k-ch"><h3>split.tsx</h3><button type="button" class="k-btn" data-k-copy aria-label="Copy split.tsx">Copy</button></div><pre tabindex="0" role="region" aria-label="split.tsx"><code>// Split screen, from kindofui: https://kindofui.vercel.app/patterns/split
 // SPDX-License-Identifier: MIT-0
 'use client';
-import type { ComponentProps, ReactNode } from 'react';
+import type { ComponentProps, CSSProperties, ReactNode } from 'react';
 import './split.css';
 
 export type SplitScreenProps = ComponentProps&lt;'div'&gt; &amp; {
@@ -259,10 +267,10 @@ export type SplitScreenProps = ComponentProps&lt;'div'&gt; &amp; {
   asideWidth?: number;
 };
 
-/** Two sides of one screen. The children are the side where people do something, for example a form. */
+/** Two sides of one screen. On a narrow screen they stand one under the other. The children are the side where people do something, for example a form. */
 export function SplitScreen({ aside, asideWidth = 50, className = '', style, children, ...rest }: SplitScreenProps) {
   return (
-    &lt;div {...rest} className={`kui-split ${className}`.trim()} style={{ gridTemplateColumns: `${asideWidth}% minmax(0, 1fr)`, ...style }}&gt;
+    &lt;div {...rest} className={`kui-split ${className}`.trim()} style={{ '--aside': `${asideWidth}%`, ...style } as CSSProperties}&gt;
       &lt;div className=&quot;l&quot;&gt;{aside}&lt;/div&gt;
       &lt;div className=&quot;r&quot;&gt;{children}&lt;/div&gt;
     &lt;/div&gt;
@@ -270,7 +278,7 @@ export function SplitScreen({ aside, asideWidth = 50, className = '', style, chi
 }</code></pre></div>
 <div class="k-code"><div class="k-ch"><h3>split.css</h3><button type="button" class="k-btn" data-k-copy aria-label="Copy split.css">Copy</button></div><pre tabindex="0" role="region" aria-label="split.css"><code>/* Split screen, from kindofui: https://kindofui.vercel.app/patterns/split
    SPDX-License-Identifier: MIT-0 */
-.kui-split { --display: &quot;Bricolage Grotesque&quot;,system-ui,sans-serif; position: relative; overflow-wrap: break-word; font: 15px/1.55 system-ui, sans-serif; color: #1f2430; color-scheme: light; display: grid; grid-template-columns: 1fr 1fr; min-height: 290px; }
+.kui-split { --display: &quot;Bricolage Grotesque&quot;,system-ui,sans-serif; position: relative; overflow-wrap: break-word; font: 15px/1.55 system-ui, sans-serif; color: #1f2430; color-scheme: light; display: grid; min-height: 290px; grid-template-columns: var(--aside) minmax(0, 1fr); }
 /* fonts used (all on Google Fonts): Bricolage Grotesque */
 .kui-split, .kui-split *, .kui-split *::before, .kui-split *::after { box-sizing: border-box; }
 .kui-split button { font: inherit; cursor: pointer; }
@@ -280,6 +288,10 @@ export function SplitScreen({ aside, asideWidth = 50, className = '', style, chi
 .kui-split label { display: block; margin-bottom: 3px; font-weight: 600; }
 .kui-split input { width: 100%; border: 1px solid #cfd5dd; border-radius: 6px; padding: 7px 8px; font: inherit; }
 .kui-split button { background: #0f766e; color: #fff; border: 0; border-radius: 6px; padding: 8px; font-weight: 700; }
+@media (max-width:360px) {
+  .kui-split { grid-template-columns: minmax(0,1fr); }
+  .kui-split .l { gap: 14px; }
+}
 .kui-split form { display: grid; gap: 8px; }
 .kui-split .l, .kui-split .r { min-width: 0; }</code></pre></div>
 <p>This is a React 19 component with TypeScript types. It uses only React and plain CSS. The files are yours, so you can change them.</p>
@@ -308,7 +320,7 @@ function breakBar(stage, id, code) {
   const root = document.createElement('div'); root.className = 'brk'; root.innerHTML = '<div class="brk-bar"><button type="button" class="brk-open" aria-expanded="false">Break it</button></div><p class="brk-say" role="status">Put this demo under stress. The result is measured here, in your browser.</p>';
   const open = root.querySelector('button'), line = root.querySelector('p'); let tool = null, menu = null;
   const load = () => window.kuiBreakIt ? 0 : new Promise((ok, no) => { const s = document.createElement('script'); s.src = '/patterns/break-it.js'; s.onload = ok; s.onerror = () => { s.remove(); no(); }; document.head.append(s); });
-  open.addEventListener('click', async () => { if (!tool) { try { await load(); } catch (_) { root.classList.remove('brk-two'); line.textContent = 'This tool did not load. Check the network, then press the button again.'; return; } root.classList.toggle('brk-two', !!menu); tool = tool || window.kuiBreakIt(stage, id, code, root); } tool(open.ariaExpanded !== 'true'); });
+  open.addEventListener('click', async () => { if (!tool) { try { await load(); } catch (_) { root.classList.remove('brk-two'); line.textContent = 'This tool did not load. Check the network, then press the button again.'; return; } root.classList.toggle('brk-two', !!menu); tool = tool || window.kuiBreakIt(stage, id, () => { const c = code(); return { ...c, css: c.css.replace(/@media \(prefers-reduced-transparency:[^{]*\{[\s\S]*?\n\}\n?/g, '') }; }, root); } tool(open.ariaExpanded !== 'true'); });
   return on => { if (!on) { if (tool) tool(false); if (menu) stage.after(menu); root.remove(); return; }
     menu = stage.parentNode.querySelector('.state-menu'); stage.after(root); if (!menu) return; root.prepend(menu); root.classList.add('brk-two');
     /* "Long text" is in this bar, where it works together with the other stresses. The State menu keeps it in the code and in the prompt */

@@ -7,8 +7,8 @@ const html = `
 <div class="stage s-dly">
     <label class="ctl">Response time <input type="range" min="100" max="3000" step="50" value="150" aria-label="Response time in milliseconds"><output>150 ms</output></label>
     <div class="two">
-      <div class="pane"><span class="cap">Spinner at once<small>shown for every request</small></span><div class="box" data-k="now"><b>Orders</b><i style="width:80%"></i><i style="width:60%"></i><i style="width:70%"></i><div class="ov" hidden=""><span class="ring"></span></div></div><span class="cnt">flashes: <b>0</b></span></div>
-      <div class="pane"><span class="cap">Delayed spinner<small>after 300 ms, kept 500 ms</small></span><div class="box" data-k="late"><b>Orders</b><i style="width:80%"></i><i style="width:60%"></i><i style="width:70%"></i><div class="ov" hidden=""><span class="ring"></span></div></div><span class="cnt">flashes: <b>0</b></span></div>
+      <div class="pane"><span class="cap">Spinner at once<small>shown for every request</small></span><div class="box" data-k="now"><b>Orders</b><i style="width:80%"></i><i style="width:60%"></i><i style="width:70%"></i><div class="ov" hidden=""><span class="ring" aria-hidden="true"></span></div></div><span class="vh" role="status"></span><span class="cnt">flashes: <b>0</b></span></div>
+      <div class="pane"><span class="cap">Delayed spinner<small>after 300 ms, kept 500 ms</small></span><div class="box" data-k="late"><b>Orders</b><i style="width:80%"></i><i style="width:60%"></i><i style="width:70%"></i><div class="ov" hidden=""><span class="ring" aria-hidden="true"></span></div></div><span class="vh" role="status"></span><span class="cnt">flashes: <b>0</b></span></div>
     </div>
     <div class="bar"><span>A flash is a spinner seen for under 300 ms</span><button class="act" type="button">Refresh</button></div>
   </div>
@@ -45,6 +45,7 @@ const css = `
 .s-dly .ring { width: 18px; height: 18px; border: 2px solid #d3d7df; border-top-color: #3557e0; border-radius: 50%; animation: s2spin .8s linear infinite; }
 .s-dly .cnt { font: 11px var(--mono); color: #5f6672; }
 .s-dly .bar { display: flex; justify-content: space-between; align-items: center; gap: 8px; color: #5f6672; font-size: 11px; }
+.s-dly .vh { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
 @media (prefers-reduced-motion:reduce) {
   .s-dly .ring { animation: none; }
 }
@@ -62,13 +63,14 @@ document.querySelectorAll('.s-dly:not([data-started])').forEach(demo => {
   // delayed spinner: same response time, two loading policies, real flash count
   (() => {
     const st = demo;
-    const range = $('input', st), out = $('output', st), go = $('.act', st), boxes = $$('.box', st), cnt = $$('.cnt b', st), flashes = [0, 0];
+    const range = $('input', st), out = $('output', st), go = $('.act', st), boxes = $$('.box', st), cnt = $$('.cnt b', st), says = $$('[role=status]', st), flashes = [0, 0];
+    const spin = (i, on) => { $('.ov', boxes[i]).hidden = !on; says[i].textContent = on ? 'Loading' : ''; };
     range.addEventListener('input', () => { out.textContent = range.value + ' ms'; });
     go.addEventListener('click', () => {
       if (go.hasAttribute('aria-disabled')) return; const d = +range.value; go.setAttribute('aria-disabled', 'true');
-      boxes.forEach((box, i) => { const ov = $('.ov', box), t0 = performance.now();
-        if (i === 0) { ov.hidden = false; setTimeout(() => { ov.hidden = true; if (performance.now() - t0 < 300) cnt[0].textContent = ++flashes[0]; }, d); }
-        else if (d > 300) { setTimeout(() => { ov.hidden = false; const shownAt = performance.now(); setTimeout(() => { ov.hidden = true; if (performance.now() - shownAt < 300) cnt[1].textContent = ++flashes[1]; }, Math.max(d - 300, 500)); }, 300); } });
+      boxes.forEach((box, i) => { const t0 = performance.now();
+        if (i === 0) { spin(i, true); setTimeout(() => { spin(i, false); if (performance.now() - t0 < 300) cnt[0].textContent = ++flashes[0]; }, d); }
+        else if (d > 300) { setTimeout(() => { spin(i, true); const shownAt = performance.now(); setTimeout(() => { spin(i, false); if (performance.now() - shownAt < 300) cnt[1].textContent = ++flashes[1]; }, Math.max(d - 300, 500)); }, 300); } });
       setTimeout(() => { go.removeAttribute('aria-disabled'); }, Math.max(d, d > 300 ? 800 : 0) + 50);
     });
   })();

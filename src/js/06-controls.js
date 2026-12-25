@@ -67,10 +67,10 @@
   const place = () => { if (tip.hidden || !s.offsetWidth) return; const t = $(`[data-t="${i}"]`, s), p = 4; let x = 0, y = 0; for (let e = t; e && e !== s; e = e.offsetParent) { x += e.offsetLeft; y += e.offsetTop; }
     Object.assign(hole.style, { left: x - p + 'px', top: y - p + 'px', width: t.offsetWidth + p * 2 + 'px', height: t.offsetHeight + p * 2 + 'px' });
     tip.style.left = Math.max(10, Math.min(s.clientWidth - tip.offsetWidth - 10, x)) + 'px'; tip.style.top = Math.min(s.clientHeight - tip.offsetHeight - 8, y + t.offsetHeight + 14) + 'px'; };
-  const show = n => { i = n; tip.hidden = hole.hidden = false; again.hidden = true; $('small', tip).textContent = `${i + 1} of ${T.length}`; $('b', tip).textContent = T[i][0]; $('p', tip).textContent = T[i][1]; $('.bk', tip).hidden = !i; $('.nx', tip).textContent = i === T.length - 1 ? 'Done' : 'Next'; place(); };
+  const show=(n,say)=>{i=n;tip.hidden=hole.hidden=false;if(say)$('[role=status]',s).textContent=`${n+1} of ${T.length}. ${T[n][0]}. ${T[n][1]}`; again.hidden = true; $('small', tip).textContent = `${i + 1} of ${T.length}`; $('b', tip).textContent = T[i][0]; $('p', tip).textContent = T[i][1]; $('.bk', tip).hidden = !i; $('.nx', tip).textContent = i === T.length - 1 ? 'Done' : 'Next'; place(); };
   const end = () => { tip.hidden = hole.hidden = true; again.hidden = false; again.focus(); };
-  $('.nx', tip).addEventListener('click', () => i === T.length - 1 ? end() : show(i + 1)); $('.bk', tip).addEventListener('click', () => { show(i - 1); if (!i) $('.nx', tip).focus(); }); $('.skp', tip).addEventListener('click', end);
-  tip.addEventListener('keydown', e => { if (e.key === 'Escape') { e.preventDefault(); e.stopPropagation(); end(); } }); again.addEventListener('click', () => { show(0); $('.nx', tip).focus(); });
+  $('.nx', tip).addEventListener('click', () => i === T.length - 1 ? end():show(i+1,true)); $('.bk', tip).addEventListener('click', () => { show(i-1,true);if(!i) $('.nx', tip).focus(); }); $('.skp', tip).addEventListener('click', end);
+  tip.addEventListener('keydown', e => { if (e.key === 'Escape') { e.preventDefault(); e.stopPropagation(); end(); } }); again.addEventListener('click', () => {show(0,true);$('.nx',tip).focus(); });
   new ResizeObserver(place).observe(s); show(0);
 })();
 

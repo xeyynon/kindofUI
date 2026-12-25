@@ -1,7 +1,7 @@
 // The comparison pages, "X or Y?": guides/<name>/index.html and the list guides/index.html.
 // The words are in src/guides/*.js, and src/guides/pairs.txt says why each pair is there. The demos, sources and other names come from patterns.json.
 // scripts/pattern-pages.cjs writes the files, together with the sitemap. scripts/agent-files.cjs puts the short form in p/decisions.md.
-// src/guides/act/ adds something to do to a demo that stands still on its card. It is only on these pages, and the page says so.
+// src/guides/act/ adds something to do to a demo that stands still on its card, and src/guides/own/ adds it for one guide only. It is only on these pages, and the page says so.
 // Both demos run as the elements that scripts/parts.cjs makes, so each one has its own styles, ids and script and cannot reach the other one.
 const fs = require('fs'), path = require('path');
 const ROOT = path.join(__dirname, '..'), DIR = path.join(ROOT, 'src', 'guides'), SITE = 'https://kindofui.vercel.app';
@@ -9,6 +9,8 @@ const cap = s => s[0].toUpperCase() + s.slice(1), slug = t => t.toLowerCase().re
 
 /* what people can do in a demo that is a still picture on its card: src/guides/act/ */
 const ACT = Object.assign({}, ...fs.readdirSync(path.join(DIR, 'act')).sort().map(f => require(path.join(DIR, 'act', f))));
+/* what people can do on one guide only, because it shows the difference of these two cards */
+const OWN = require(path.join(DIR, 'own', 'looks.js')), actOf = (x, id) => (OWN[x.a + ' ' + x.b] || ACT)[id];
 /* a source of one guide: [our sentence, kind, publisher, title, link, exact quote, day that the quote was found]. A sentence of a guide with no source is our advice */
 const KINDS = ['standard', 'guide', 'study', 'expert'];
 
@@ -31,6 +33,7 @@ function load(P) {
         const lines = [x.say, ...x.rows.flat(), ...x.A, ...x.B, ...x.cost].join('\n'); x.facts.forEach(f => { if (!lines.includes(f[0])) no('a source backs a line that is not on the page: ' + f[0]); });
         x.sources = x.sources.concat(x.facts.map(([backs, kind, publisher, title, link, quote, found]) => ({ backs, kind, publisher, title, link, quote, found, field: 'guide' }))); } } });
   Object.keys(ACT).forEach(id => { if (!byId[id]) bad.push('src/guides/act has no card ' + id); else if (!all.some(x => x.a === id || x.b === id)) bad.push('src/guides/act: no guide shows ' + id); });
+  Object.entries(OWN).forEach(([key, sides]) => { if (!all.some(x => key === x.a + ' ' + x.b && sides[x.a] && sides[x.b])) bad.push('src/guides/own: no guide with these two sides: ' + key); });
   if (bad.length) throw new Error('src/guides:\n' + bad.join('\n'));
   /* the short list on the home page must name the same pages */
   const home = (/GUIDE_PAGES = `([^`]*)`/.exec(fs.readFileSync(path.join(ROOT, 'src/js/25-guide-links.js'), 'utf8')) || ['', ''])[1].trim().split(/\r?\n/).join('\n'), want = all.map(x => `${x.a} ${x.b} ${x.t}`).join('\n');
@@ -59,7 +62,7 @@ const CALM = '\n@media (prefers-reduced-motion:reduce){*,*::before,*::after{anim
 /* t: head, top, esc, sourceHtml from scripts/pattern-pages.cjs */
 function pages(data, t) {
   const { head, top, esc, sourceHtml } = t, P = data.patterns, byId = Object.fromEntries(P.map(p => [p.id, p])), G = load(P), files = {};
-  const element = require('./parts.cjs').element, script = id => { const p = byId[id], act = ACT[id] || { html: h => h, css: '', js: '' }, js = element({ ...p, code: { html: act.html(p.code.html), css: p.code.css + act.css + CALM, js: [p.code.js, act.js].filter(Boolean).join('\n') } }); if (/<\/script/i.test(js)) throw new Error(id + ': the code closes its own script tag'); return `<script>\n${js}</script>\n`; };
+  const { element, onSite, noHeads } = require('./parts.cjs'), script = (x, id) => { const p = byId[id], act = actOf(x, id) || { html: h => h, css: '', js: '' }, js = element({ ...p, code: { html: noHeads(act.html(p.code.html)), css: onSite(p.code.css) + act.css + CALM, js: [noHeads(p.code.js || ''), act.js].filter(Boolean).join('\n') } }); if (/<\/script/i.test(js)) throw new Error(id + ': the code closes its own script tag'); return `<script>\n${js}</script>\n`; };
   const linkTo = x => `<li><a href="/guides/${x.id}">${esc(x.t)}</a><span>${esc(x.say)}</span></li>`;
   const list = a => `<ul class="k-when">\n${a.map(x => `<li>${esc(cap(x))}</li>`).join('\n')}\n</ul>`;
   G.groups.forEach(g => g.items.forEach((x, i) => {
@@ -73,7 +76,7 @@ function pages(data, t) {
 ${two.map((p, k) => `<section aria-labelledby="k-${'ab'[k]}">
 <h2 class="k-h" id="k-${'ab'[k]}">${esc(x.names[k])}</h2>
 <div class="k-demo" role="group" aria-label="Live demo: ${esc(p.title)}"><kui-${p.id}></kui-${p.id}></div>
-<p class="k-to"><a href="/patterns/${p.id}">Code and full advice: ${esc(p.title)}</a></p>${ACT[p.id] ? `\n<p class="k-only">${esc(ACT[p.id].only)} only on this page. The copied code leaves this out.</p>` : ''}
+<p class="k-to"><a href="/patterns/${p.id}">Code and full advice: ${esc(p.title)}</a></p>${actOf(x, p.id) ? `\n<p class="k-only">${esc(actOf(x, p.id).only)} only on this page. The copied code leaves this out.</p>` : ''}
 </section>`).join('\n')}
 </div>
 <noscript><p>The two demos need JavaScript.</p></noscript>
@@ -103,7 +106,7 @@ ${near.map(linkTo).join('\n')}
 </main>
 <footer class="k-foot"><a href="/guides/">All guides</a></footer>
 </div>
-${script(x.a)}${script(x.b)}</body>
+${script(x, x.a)}${script(x, x.b)}</body>
 </html>
 `;
   }));

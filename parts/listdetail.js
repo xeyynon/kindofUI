@@ -50,7 +50,7 @@ document.querySelectorAll('.s-ld:not([data-started])').forEach(demo => {
     const ul = $('#ld-list'), dt = $('#ld-dt'); if (!ul) return;
     ul.innerHTML = m.map(x => `<li><button><b>${x[0]}</b><span>${x[1]}</span></button></li>`).join('');
     const show = i => { [...ul.children].forEach((li, j) => { li.classList.toggle('on', i === j); li.firstChild.setAttribute('aria-current', i === j); }); const x = m[i];
-      dt.innerHTML = `<small>${x[3]}</small><h5 role="none">${x[1]}</h5><b>${x[0]}</b><p>${x[2]}</p>`; };
+      dt.innerHTML = `<small>${x[3]}</small><h5>${x[1]}</h5><b>${x[0]}</b><p>${x[2]}</p>`; };
     [...ul.children].forEach((li, i) => li.firstChild.addEventListener('click', () => show(i))); show(0);
   })();
 });

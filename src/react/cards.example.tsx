@@ -14,7 +14,7 @@ export default function App() {
     <CardGrid columns={3} aria-label="Places to stay">
       {stays.map(s => (
         // Use <img src="..." alt="..." /> for a real picture.
-        <Card key={s.name} title={s.name} media={<div style={{ background: `linear-gradient(135deg,${s.colors})` }} />}>
+        <Card key={s.name} title={<a href="#stay">{s.name}</a>} media={<div style={{ background: `linear-gradient(135deg,${s.colors})` }} />}>
           <span>★ {s.stars}</span>
           <span className="pr">{s.price} / night</span>
         </Card>

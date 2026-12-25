@@ -12,7 +12,7 @@ Two halves with different jobs: one sells or shows a picture, the other holds th
   - The page must explain a product to new visitors: [Hero + sections](hero.md)
   - There are more than two choices: [Card layout](cards.md)
 - **Make it work for everyone:**
-  - On a narrow screen, put one half under the other. WCAG 2.2, Reflow (1.4.10). The demo does not do this yet.
+  - On a narrow screen, put one half under the other. WCAG 2.2, Reflow (1.4.10). The demo does this.
   - Show the labels above the fields, so people still see them after they type. WCAG 2.2, Labels or Instructions (3.3.2). The demo does this.
 - **Seen in:** Airtable and Webflow sign-in pages
 - **Source (expert advice):** [SitePoint, How to Design a Daring but Effective Split-Screen Layout](https://www.sitepoint.com/how-to-design-a-daring-but-effective-split-screen-layout/#:~:text=two%20side%2Dby%2Dside%20selectable%20options%2C%20such%20as%20login%20and%20signup%20forms): "two side-by-side selectable options, such as login and signup forms". It backs this use: "Login, sign-up, before/after, two-option choices". Quote found on 2026-12-24.
@@ -29,7 +29,7 @@ Use something else when:
 - The page must explain a product to new visitors: Hero + sections
 - There are more than two choices: Card layout
 Make it work for everyone:
-- On a narrow screen, put one half under the other. WCAG 2.2, Reflow (1.4.10). The demo does not do this yet.
+- On a narrow screen, put one half under the other. WCAG 2.2, Reflow (1.4.10). The demo does this.
 - Show the labels above the fields, so people still see them after they type. WCAG 2.2, Labels or Instructions (3.3.2). The demo does this.
 Seen in: Airtable and Webflow sign-in pages
 Source: Expert advice, SitePoint, "How to Design a Daring but Effective Split-Screen Layout": "two side-by-side selectable options, such as login and signup forms". It backs this use: "Login, sign-up, before/after, two-option choices". https://www.sitepoint.com/how-to-design-a-daring-but-effective-split-screen-layout/ (quote found on 24 Dec 2026)
@@ -86,6 +86,10 @@ Copy and adapt the code. Most of the CSS applies only to this demo. Your page sh
 .s-split .wr span { display: block; margin-bottom: 3px; }
 .s-split .wr input { font-weight: 400; }
 .s-split button { background: #0f766e; color: #fff; border: 0; border-radius: 6px; padding: 8px; font-weight: 700; }
+@media (max-width:360px) {
+  .s-split { grid-template-columns: minmax(0,1fr); }
+  .s-split .l { gap: 14px; }
+}
 ```
 
 No JavaScript needed.

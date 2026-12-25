@@ -17,11 +17,13 @@ export type AutocompleteProps = Omit<ComponentProps<'input'>, 'value' | 'default
   onPick?: (option: AutocompleteOption) => void;
   /** Shows when nothing fits. */
   empty?: string;
+  /** The text for the status line that the eye does not see: how many options are in the list. */
+  countText?: (count: number) => string;
   hint?: ReactNode;
 };
 
 /** The focus stays in the field. aria-activedescendant tells a screen reader which option is marked. */
-export function Autocomplete({ label, options, value, defaultValue = '', onValueChange, onPick, empty = 'Nothing found. Check the spelling.', hint, id, className = '', ...rest }: AutocompleteProps) {
+export function Autocomplete({ label, options, value, defaultValue = '', onValueChange, onPick, empty = 'Nothing found. Check the spelling.', countText = n => n === 1 ? '1 suggestion' : `${n} suggestions`, hint, id, className = '', ...rest }: AutocompleteProps) {
   const own = useId();
   const field = id ?? own;
   const [text, setText] = useState(defaultValue);
@@ -77,6 +79,7 @@ export function Autocomplete({ label, options, value, defaultValue = '', onValue
           {!found.length && <li role="option" aria-disabled="true" aria-selected="false">{empty}</li>}
         </ul>
       </div>
+      <span className="vh" role="status">{shown && (found.length ? countText(found.length) : empty)}</span>
       {hint && <small>{hint}</small>}
     </div>
   );

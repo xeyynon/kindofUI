@@ -60,7 +60,7 @@
   i.addEventListener('keydown', e => {
     if (e.key === 'ArrowDown' || e.key === 'ArrowUp') { e.preventDefault(); if (!f.length) return; if (ul.hidden) ul.hidden = false; else k = (k + (e.key === 'ArrowDown' ? 1 : -1) + f.length) % f.length; mark(); }
     else if (e.key === 'Enter') { e.preventDefault(); if (!ul.hidden) pick(k); } else if (e.key === 'Escape' && !ul.hidden) { e.preventDefault(); e.stopPropagation(); ul.hidden = true; mark(); } });
-  i.addEventListener('input', r); r();
+  i.addEventListener('input',()=>{r();$('.s-ac [role=status]').textContent=!i.value.trim()?'':f.length===1?'1 city found':(f.length||'No')+' cities found'});r();
 })();
 
 // sortable table
@@ -88,15 +88,16 @@
 
 // optimistic UI
 (() => { const f = $('#opt-f'), i = $('#opt-in'), l = $('#opt-l'), fail = $('#opt-fail'); if (!f) return;
-  const save = li => { li.className = 'pend'; $('em', li).textContent = 'Saving…';
-    setTimeout(() => { if (fail.checked) { li.className = 'err'; $('em', li).innerHTML = 'Not saved<button type="button">Retry</button>'; $('em button', li).addEventListener('click', () => save(li)); }
+  const said=$('.s-opt [role=status]');
+    const save=li=>{li.className='pend';said.textContent=''; $('em', li).textContent = 'Saving…';
+    setTimeout(() => { if (fail.checked) { li.className='err';said.textContent='Not saved: '+li.firstChild.textContent;$('em',li).innerHTML='Not saved<button type="button">Retry</button>'; $('em button', li).addEventListener('click', () => save(li)); }
       else { li.className = ''; $('em', li).textContent = 'Saved ✓'; } }, 900); };
   f.addEventListener('submit', e => { e.preventDefault(); const t = i.value.trim(); if (!t) return; const li = document.createElement('li'); li.innerHTML = '<span></span><em></em>'; li.firstChild.textContent = t; l.prepend(li); save(li); i.value = ''; });
 })();
 
 // notifications
 on('#ntf-b', 'click', e => { const p = $('#ntf-p'); p.hidden = !p.hidden; e.currentTarget.setAttribute('aria-expanded', !p.hidden); });
-on('#ntf-r', 'click', () => { $$('.s-ntf .nt.un').forEach(n => n.classList.remove('un')); $('#ntf-c').hidden = true; $('#ntf-b').setAttribute('aria-label', 'Notifications, none unread'); });
+on('#ntf-r', 'click', () => { $$('.s-ntf .nt.un').forEach(n=>{n.classList.remove('un');$('.vh',n).remove()}); $('#ntf-c').hidden = true; $('#ntf-b').setAttribute('aria-label', 'Notifications, none unread'); });
 
 // popover + copy
 on('#pop-b', 'click', e => { const p = $('#pop'); p.hidden = !p.hidden; e.currentTarget.setAttribute('aria-expanded', !p.hidden); });
@@ -135,7 +136,8 @@ on('.s-tip .cp2', 'click', e => { const t = e.currentTarget; try { navigator.cli
 // lazy loading (blur-up)
 (() => { const s = $('#lz'); if (!s) return; let io;
   const g = ['#f6d365,#fda085', '#84fab0,#8fd3f4', '#a18cd1,#fbc2eb', '#fccb90,#d57eeb', '#e0c3fc,#8ec5fc', '#f093fb,#f5576c', '#4facfe,#00f2fe', '#43e97b,#38f9d7', '#fa709a,#fee140', '#30cfd0,#330867', '#ff9a9e,#fecfef', '#667eea,#764ba2'];
-  const build = () => { s.innerHTML = g.map((c, i) => `<div class="im" style="--bg2:linear-gradient(135deg,${c})"><span>photo_${String(i + 1).padStart(2, '0')}.jpg</span></div>`).join(''); s.scrollTop = 0;
+  const alt=['yellow to orange','green to light blue','purple to pink','orange to purple','lilac to blue','pink to red','blue to cyan','green to turquoise','pink to yellow','turquoise to dark purple','salmon to light pink','blue to purple'];
+    const build=()=>{s.innerHTML=g.map((c,i)=>`<div class="im" role="img" aria-label="Colors from ${alt[i]}" style="--bg2:linear-gradient(135deg,${c})"><span>photo_${String(i + 1).padStart(2, '0')}.jpg</span></div>`).join(''); s.scrollTop = 0;
     if ('IntersectionObserver' in window) { io && io.disconnect(); io = new IntersectionObserver(es => es.forEach(en => { if (en.isIntersecting) { const t = en.target; io.unobserve(t); setTimeout(() => t.classList.add('ld'), 500 + Math.random() * 500); } }), { root: s }); $$('.im', s).forEach(x => io.observe(x)); }
     else $$('.im', s).forEach(x => x.classList.add('ld')); };
   build(); on('#lz-r', 'click', build);
@@ -143,7 +145,7 @@ on('.s-tip .cp2', 'click', e => { const t = e.currentTarget; try { navigator.cli
 
 // loaders
 (() => { const ring = $('#ld-ring'), pct = $('#ld-pct'), bar = $('#ld-bar'), txt = $('#ld-txt'); if (!ring) return; let p = 0;
-  setInterval(() => { p = p >= 100 ? 0 : p + 2; ring.style.setProperty('--p', p); pct.textContent = p + '%'; bar.style.width = p + '%'; txt.textContent = p >= 100 ? 'Upload complete ✓' : `Uploading report.pdf · ${(p * 4.2 / 100).toFixed(1)} of 4.2 MB`; }, 120);
+  setInterval(() => { p = p >= 100 ? 0 : p + 2; ring.style.setProperty('--p', p); pct.textContent = p + '%'; bar.style.width=p+'%';[ring,bar.parentNode].forEach(x=>x.setAttribute('aria-valuenow',p)); txt.textContent = p >= 100 ? 'Upload complete ✓' : `Uploading report.pdf · ${(p * 4.2 / 100).toFixed(1)} of 4.2 MB`; }, 120);
   on('#ld-btn', 'click', e => { const b = e.currentTarget; if (b.classList.contains('busy')) return; b.classList.add('busy'); b.textContent = 'Saving…';
     setTimeout(() => { b.classList.remove('busy'); b.textContent = 'Saved ✓'; setTimeout(() => b.textContent = 'Save changes', 1500); }, 1600); });
 })();

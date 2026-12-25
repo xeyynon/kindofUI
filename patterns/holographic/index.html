@@ -153,6 +153,7 @@ body{margin:0;background:var(--k-bg);color:var(--k-fg);font:400 16px/1.6 Figtree
 <div><dt>Watch out</dt><dd>Large areas, where it gets tacky and hard to read.</dd></div>
 <div><dt>Use something else when</dt><dd><ul><li>The colors fill a large area: <a href="/patterns/aurora">Aurora / mesh gradient</a></li><li>The card must tilt in space: <a href="/patterns/threed">3D / hyperrealism</a></li></ul></dd></div>
 <div><dt>Make it work for everyone</dt><dd><ul><li>Use dark text that stays clear on each color of the rainbow. WCAG 2.2, Contrast (Minimum) (1.4.3). The demo does this.</li></ul></dd></div>
+<div><dt>Lowest text contrast in this demo</dt><dd>8.5 to 1 (rule for large text: 3).</dd></div>
 <div><dt>Seen in</dt><dd>Hologram Sciences by Pentagram, Obé, Scandy packaging.</dd></div>
 <div><dt>Source</dt><dd>Origin, <a href="https://eyeondesign.aiga.org/the-y2k-aesthetic-is-fully-back-but-can-it-stick-around/#:~:text=glossy%20holographic%20gradients%2C%20watery%20iridescent%20colors%2C%20and%20shiny%20silvers">AIGA Eye on Design, The Y2K Aesthetic is Fully Back, but Can It Stick Around?</a>: “glossy holographic gradients, watery iridescent colors, and shiny silvers”. It backs: “Shifting rainbow pastels with shiny streaks”. The article describes the look of the late 1990s and early 2000s. Quote found on 24 Dec 2026.<br>The source tells where this comes from. The advice is our opinion.</dd></div>
 <div><dt>Browser support</dt><dd>Works in all major browsers (Baseline Widely available). Browsers support every web feature that the site found in this code.</dd></div>
@@ -168,6 +169,7 @@ Use something else when:
 - The card must tilt in space: 3D / hyperrealism
 Make it work for everyone:
 - Use dark text that stays clear on each color of the rainbow. WCAG 2.2, Contrast (Minimum) (1.4.3). The demo does this.
+Lowest text contrast in this demo: 8.5 to 1 (rule for large text: 3). Measured with nothing pressed, at 1280 and 390 px, in Chromium 158 on Windows, 25 December 2026.
 Seen in: Hologram Sciences by Pentagram, Obé, Scandy packaging
 Source: Origin, AIGA Eye on Design, &quot;The Y2K Aesthetic is Fully Back, but Can It Stick Around?&quot;: &quot;glossy holographic gradients, watery iridescent colors, and shiny silvers&quot;. It backs: &quot;Shifting rainbow pastels with shiny streaks&quot;. The article describes the look of the late 1990s and early 2000s. https://eyeondesign.aiga.org/the-y2k-aesthetic-is-fully-back-but-can-it-stick-around/ (quote found on 24 Dec 2026) The source tells where this comes from. The advice is our opinion.
 Browser support: Works in all major browsers (Baseline Widely available). Browsers support every web feature that the site found in this code.
@@ -256,8 +258,8 @@ export function HoloCard({ className = '', ...rest }: HoloCardProps) {
 <li><a href="/patterns/eink">E-ink / paper</a><span>Grey paper, black serif text, no color and no animation. It looks calm. Real e-ink screens tire the eyes less than an ordinary screen.</span></li>
 <li><a href="/patterns/ios">Apple HIG (iOS style)</a><span>Apple's Human Interface Guidelines: large titles, grouped rounded lists, colored icon squares, chevrons and green switches.</span></li>
 <li><a href="/patterns/fluent">Fluent (Windows style)</a><span>Microsoft's design system: soft tinted backgrounds, light cards, a blue accent bar on the selected item and rounded toggles.</span></li>
-<li><a href="/patterns/bento">Bento grid</a><span>Rounded tiles of different sizes packed into one grid. The biggest tile holds the headline feature and small tiles hold single facts.</span></li>
-<li><a href="/patterns/glass">Glassmorphism</a><span>Frosted, semi-transparent panels that blur what sits behind them, with a thin light border. It needs a colorful background to work.</span></li>
+<li><a href="/patterns/aqua">Aqua</a><span>The look of the first Mac OS X: buttons like drops of blue gel, fine stripes in the windows and soft shadows. The main button pulses.</span></li>
+<li><a href="/patterns/aero">Windows Aero</a><span>The look of Windows Vista and Windows 7: the frame of each window is tinted glass, and the picture behind it shows through, blurred.</span></li>
 </ul>
 </main>
 <footer class="k-foot"><a href="/#holographic">See this pattern in the full library</a></footer>
@@ -272,7 +274,7 @@ function breakBar(stage, id, code) {
   const root = document.createElement('div'); root.className = 'brk'; root.innerHTML = '<div class="brk-bar"><button type="button" class="brk-open" aria-expanded="false">Break it</button></div><p class="brk-say" role="status">Put this demo under stress. The result is measured here, in your browser.</p>';
   const open = root.querySelector('button'), line = root.querySelector('p'); let tool = null, menu = null;
   const load = () => window.kuiBreakIt ? 0 : new Promise((ok, no) => { const s = document.createElement('script'); s.src = '/patterns/break-it.js'; s.onload = ok; s.onerror = () => { s.remove(); no(); }; document.head.append(s); });
-  open.addEventListener('click', async () => { if (!tool) { try { await load(); } catch (_) { root.classList.remove('brk-two'); line.textContent = 'This tool did not load. Check the network, then press the button again.'; return; } root.classList.toggle('brk-two', !!menu); tool = tool || window.kuiBreakIt(stage, id, code, root); } tool(open.ariaExpanded !== 'true'); });
+  open.addEventListener('click', async () => { if (!tool) { try { await load(); } catch (_) { root.classList.remove('brk-two'); line.textContent = 'This tool did not load. Check the network, then press the button again.'; return; } root.classList.toggle('brk-two', !!menu); tool = tool || window.kuiBreakIt(stage, id, () => { const c = code(); return { ...c, css: c.css.replace(/@media \(prefers-reduced-transparency:[^{]*\{[\s\S]*?\n\}\n?/g, '') }; }, root); } tool(open.ariaExpanded !== 'true'); });
   return on => { if (!on) { if (tool) tool(false); if (menu) stage.after(menu); root.remove(); return; }
     menu = stage.parentNode.querySelector('.state-menu'); stage.after(root); if (!menu) return; root.prepend(menu); root.classList.add('brk-two');
     /* "Long text" is in this bar, where it works together with the other stresses. The State menu keeps it in the code and in the prompt */

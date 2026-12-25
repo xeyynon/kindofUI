@@ -1876,6 +1876,70 @@
    ]
   },
   {
+   "name": "aqua",
+   "type": "registry:item",
+   "title": "Aqua",
+   "description": "The look of the first Mac OS X: buttons like drops of blue gel, fine stripes in the windows and soft shadows. The main button pulses.",
+   "categories": [
+    "styles"
+   ],
+   "files": [
+    {
+     "path": "parts/aqua.js",
+     "type": "registry:file",
+     "target": "~/src/kindofui/aqua.js"
+    }
+   ]
+  },
+  {
+   "name": "aero",
+   "type": "registry:item",
+   "title": "Windows Aero",
+   "description": "The look of Windows Vista and Windows 7: the frame of each window is tinted glass, and the picture behind it shows through, blurred. Text sits on a plain white part.",
+   "categories": [
+    "styles"
+   ],
+   "files": [
+    {
+     "path": "parts/aero.js",
+     "type": "registry:file",
+     "target": "~/src/kindofui/aero.js"
+    }
+   ]
+  },
+  {
+   "name": "frutiger",
+   "type": "registry:item",
+   "title": "Frutiger Aero",
+   "description": "Glossy buttons and clear glass in front of a blue sky, green grass and water. Technology looks clean, friendly and close to nature.",
+   "categories": [
+    "styles"
+   ],
+   "files": [
+    {
+     "path": "parts/frutiger.js",
+     "type": "registry:file",
+     "target": "~/src/kindofui/frutiger.js"
+    }
+   ]
+  },
+  {
+   "name": "vernacular",
+   "type": "registry:item",
+   "title": "Vernacular web",
+   "description": "The home page that people made by themselves in the 1990s: a tiled star background, a road sign, a visitor counter, a guestbook and bright colors. Sign the guestbook.",
+   "categories": [
+    "styles"
+   ],
+   "files": [
+    {
+     "path": "parts/vernacular.js",
+     "type": "registry:file",
+     "target": "~/src/kindofui/vernacular.js"
+    }
+   ]
+  },
+  {
    "name": "cards",
    "type": "registry:item",
    "title": "Card layout",
@@ -4078,6 +4142,48 @@
    ]
   },
   {
+   "name": "react-actionsheet",
+   "type": "registry:item",
+   "title": "Action sheet for React",
+   "description": "A short list of choices comes up from the bottom, right after people start an action. Here they left an email that is not finished. Each button says what happens. The dangerous choice is red, and the last button goes back without a change.",
+   "categories": [
+    "interaction"
+   ],
+   "files": [
+    {
+     "path": "react/actionsheet.tsx",
+     "type": "registry:file",
+     "target": "~/src/kindofui/react/actionsheet.tsx"
+    },
+    {
+     "path": "react/actionsheet.css",
+     "type": "registry:file",
+     "target": "~/src/kindofui/react/actionsheet.css"
+    }
+   ]
+  },
+  {
+   "name": "react-aero",
+   "type": "registry:item",
+   "title": "Windows Aero for React",
+   "description": "The look of Windows Vista and Windows 7: the frame of each window is tinted glass, and the picture behind it shows through, blurred. Text sits on a plain white part.",
+   "categories": [
+    "styles"
+   ],
+   "files": [
+    {
+     "path": "react/aero.tsx",
+     "type": "registry:file",
+     "target": "~/src/kindofui/react/aero.tsx"
+    },
+    {
+     "path": "react/aero.css",
+     "type": "registry:file",
+     "target": "~/src/kindofui/react/aero.css"
+    }
+   ]
+  },
+  {
    "name": "react-agentplan",
    "type": "registry:item",
    "title": "Agent plan and progress for React",
@@ -4372,6 +4478,27 @@
    ]
   },
   {
+   "name": "react-anchorpick",
+   "type": "registry:item",
+   "title": "Anchor selector for React",
+   "description": "A small grid of nine points: the corners, the sides and the center. People click one point to say where something sits, or which point stays still when its size changes. The grid has the same shape as the picture, so nobody has to read a list. The chosen point also stands in words.",
+   "categories": [
+    "interaction"
+   ],
+   "files": [
+    {
+     "path": "react/anchorpick.tsx",
+     "type": "registry:file",
+     "target": "~/src/kindofui/react/anchorpick.tsx"
+    },
+    {
+     "path": "react/anchorpick.css",
+     "type": "registry:file",
+     "target": "~/src/kindofui/react/anchorpick.css"
+    }
+   ]
+  },
+  {
    "name": "react-approve",
    "type": "registry:item",
    "title": "Approve before the AI acts for React",
@@ -4389,6 +4516,27 @@
      "path": "react/approve.css",
      "type": "registry:file",
      "target": "~/src/kindofui/react/approve.css"
+    }
+   ]
+  },
+  {
+   "name": "react-aqua",
+   "type": "registry:item",
+   "title": "Aqua for React",
+   "description": "The look of the first Mac OS X: buttons like drops of blue gel, fine stripes in the windows and soft shadows. The main button pulses.",
+   "categories": [
+    "styles"
+   ],
+   "files": [
+    {
+     "path": "react/aqua.tsx",
+     "type": "registry:file",
+     "target": "~/src/kindofui/react/aqua.tsx"
+    },
+    {
+     "path": "react/aqua.css",
+     "type": "registry:file",
+     "target": "~/src/kindofui/react/aqua.css"
     }
    ]
   },
@@ -4603,6 +4751,48 @@
    ]
   },
   {
+   "name": "react-banner",
+   "type": "registry:item",
+   "title": "Banner for React",
+   "description": "A strip at the top of every page, for one piece of news that concerns the whole site. It is not an advertisement. It says what happens, when, and what people can do. It pushes the page down and covers nothing. After people close it, a small button in the header brings it back.",
+   "categories": [
+    "interaction"
+   ],
+   "files": [
+    {
+     "path": "react/banner.tsx",
+     "type": "registry:file",
+     "target": "~/src/kindofui/react/banner.tsx"
+    },
+    {
+     "path": "react/banner.css",
+     "type": "registry:file",
+     "target": "~/src/kindofui/react/banner.css"
+    }
+   ]
+  },
+  {
+   "name": "react-barchart",
+   "type": "registry:item",
+   "title": "Bar chart for React",
+   "description": "A bar chart shows which value is larger. People compare the lengths, so all bars start at zero. Bars that go to the right leave room for long names. Bars that go up suit a few months or years. Put the largest bar first when the order has no other meaning.",
+   "categories": [
+    "charts"
+   ],
+   "files": [
+    {
+     "path": "react/barchart.tsx",
+     "type": "registry:file",
+     "target": "~/src/kindofui/react/barchart.tsx"
+    },
+    {
+     "path": "react/barchart.css",
+     "type": "registry:file",
+     "target": "~/src/kindofui/react/barchart.css"
+    }
+   ]
+  },
+  {
    "name": "react-bento",
    "type": "registry:item",
    "title": "Bento grid for React",
@@ -4624,6 +4814,69 @@
    ]
   },
   {
+   "name": "react-bottomsheet",
+   "type": "registry:item",
+   "title": "Bottom sheet for React",
+   "description": "A panel slides up from the bottom edge and covers part of the screen. People still see where they were. Here it starts at half height. The short line at the top shows that the sheet can move. To close the sheet, drag it down, press Close, press Escape or click next to it.",
+   "categories": [
+    "interaction"
+   ],
+   "files": [
+    {
+     "path": "react/bottomsheet.tsx",
+     "type": "registry:file",
+     "target": "~/src/kindofui/react/bottomsheet.tsx"
+    },
+    {
+     "path": "react/bottomsheet.css",
+     "type": "registry:file",
+     "target": "~/src/kindofui/react/bottomsheet.css"
+    }
+   ]
+  },
+  {
+   "name": "react-boxplot",
+   "type": "registry:item",
+   "title": "Box plot for React",
+   "description": "Compares groups by their middle value and by their spread. One average cannot show that one clinic is quick on most days and very slow on some. Choose what to compare. The chart then marks the clinic that answers the question and writes the numbers next to each box. Show each visit to see which values the box stands for.",
+   "categories": [
+    "charts"
+   ],
+   "files": [
+    {
+     "path": "react/boxplot.tsx",
+     "type": "registry:file",
+     "target": "~/src/kindofui/react/boxplot.tsx"
+    },
+    {
+     "path": "react/boxplot.css",
+     "type": "registry:file",
+     "target": "~/src/kindofui/react/boxplot.css"
+    }
+   ]
+  },
+  {
+   "name": "react-bulletchart",
+   "type": "registry:item",
+   "title": "Bullet chart for React",
+   "description": "A bullet chart shows how far a value is from its target. A bar shows the value, and a dark line shows the target. Many of them fit below each other, and all bars start at the same line. Gauges need more room, and people cannot compare them as easily.",
+   "categories": [
+    "charts"
+   ],
+   "files": [
+    {
+     "path": "react/bulletchart.tsx",
+     "type": "registry:file",
+     "target": "~/src/kindofui/react/bulletchart.tsx"
+    },
+    {
+     "path": "react/bulletchart.css",
+     "type": "registry:file",
+     "target": "~/src/kindofui/react/bulletchart.css"
+    }
+   ]
+  },
+  {
    "name": "react-button",
    "type": "registry:item",
    "title": "Button for React",
@@ -4641,6 +4894,48 @@
      "path": "react/button.css",
      "type": "registry:file",
      "target": "~/src/kindofui/react/button.css"
+    }
+   ]
+  },
+  {
+   "name": "react-calendar",
+   "type": "registry:item",
+   "title": "Calendar view for React",
+   "description": "A month in a grid, with a mark on each day that has something planned. A click on a day lists its events next to the grid. The calendar stays on the page, because people look at their plans here. A date picker is different: it opens only to choose one date for a form. The arrow keys move by day and week. Page Up and Page Down change the month.",
+   "categories": [
+    "interaction"
+   ],
+   "files": [
+    {
+     "path": "react/calendar.tsx",
+     "type": "registry:file",
+     "target": "~/src/kindofui/react/calendar.tsx"
+    },
+    {
+     "path": "react/calendar.css",
+     "type": "registry:file",
+     "target": "~/src/kindofui/react/calendar.css"
+    }
+   ]
+  },
+  {
+   "name": "react-candlestick",
+   "type": "registry:item",
+   "title": "Candlestick chart for React",
+   "description": "Shows four prices for each day: the first, the last, the highest and the lowest. The thick part goes from the first price to the last price. The thin line goes to the highest and the lowest. An empty candle rose and a full one fell, so color is not needed.",
+   "categories": [
+    "charts"
+   ],
+   "files": [
+    {
+     "path": "react/candlestick.tsx",
+     "type": "registry:file",
+     "target": "~/src/kindofui/react/candlestick.tsx"
+    },
+    {
+     "path": "react/candlestick.css",
+     "type": "registry:file",
+     "target": "~/src/kindofui/react/candlestick.css"
     }
    ]
   },
@@ -4683,6 +4978,27 @@
      "path": "react/carousel.css",
      "type": "registry:file",
      "target": "~/src/kindofui/react/carousel.css"
+    }
+   ]
+  },
+  {
+   "name": "react-charttable",
+   "type": "registry:item",
+   "title": "Chart with a table view for React",
+   "description": "One set of numbers in three forms: a sentence that says the main point, a chart for the shape and a table for the exact values. The table has the same numbers, for people who cannot see the chart and for people who want to copy a value.",
+   "categories": [
+    "charts"
+   ],
+   "files": [
+    {
+     "path": "react/charttable.tsx",
+     "type": "registry:file",
+     "target": "~/src/kindofui/react/charttable.tsx"
+    },
+    {
+     "path": "react/charttable.css",
+     "type": "registry:file",
+     "target": "~/src/kindofui/react/charttable.css"
     }
    ]
   },
@@ -4855,6 +5171,27 @@
    ]
   },
   {
+   "name": "react-comments",
+   "type": "registry:item",
+   "title": "Comments thread for React",
+   "description": "What readers write about a page, with each answer under the comment that it belongs to. A small step to the right shows who answers whom. One step is enough, because more steps leave no room on a phone. The field to answer opens right below the comment, so people still see what they answer.",
+   "categories": [
+    "interaction"
+   ],
+   "files": [
+    {
+     "path": "react/comments.tsx",
+     "type": "registry:file",
+     "target": "~/src/kindofui/react/comments.tsx"
+    },
+    {
+     "path": "react/comments.css",
+     "type": "registry:file",
+     "target": "~/src/kindofui/react/comments.css"
+    }
+   ]
+  },
+  {
    "name": "react-compareanswers",
    "type": "registry:item",
    "title": "Compare two answers for React",
@@ -4872,6 +5209,48 @@
      "path": "react/compareanswers.css",
      "type": "registry:file",
      "target": "~/src/kindofui/react/compareanswers.css"
+    }
+   ]
+  },
+  {
+   "name": "react-contextmenu",
+   "type": "registry:item",
+   "title": "Context menu for React",
+   "description": "A short menu for one item. It opens at the mouse pointer after a right-click, or after a long press on a phone. Nobody can see that it is there, so each file also has a button with three dots that opens the same menu. On the keyboard, the menu key or Shift and F10 opens it.",
+   "categories": [
+    "interaction"
+   ],
+   "files": [
+    {
+     "path": "react/contextmenu.tsx",
+     "type": "registry:file",
+     "target": "~/src/kindofui/react/contextmenu.tsx"
+    },
+    {
+     "path": "react/contextmenu.css",
+     "type": "registry:file",
+     "target": "~/src/kindofui/react/contextmenu.css"
+    }
+   ]
+  },
+  {
+   "name": "react-cookies",
+   "type": "registry:item",
+   "title": "Cookie banner for React",
+   "description": "It asks if the site can use cookies that it does not need to work. Accept and Reject look the same and stand next to each other. The text says what the site wants to do with the cookies. Until people answer, the site does not set them. After the answer, a link stays on the page to change it.",
+   "categories": [
+    "interaction"
+   ],
+   "files": [
+    {
+     "path": "react/cookies.tsx",
+     "type": "registry:file",
+     "target": "~/src/kindofui/react/cookies.tsx"
+    },
+    {
+     "path": "react/cookies.css",
+     "type": "registry:file",
+     "target": "~/src/kindofui/react/cookies.css"
     }
    ]
   },
@@ -5464,6 +5843,27 @@
    ]
   },
   {
+   "name": "react-forecast",
+   "type": "registry:item",
+   "title": "Forecast with a range for React",
+   "description": "Shows what happened, and then a range of what can happen. The range gets wider with time, because later months are less certain. One line into the future looks like a fact. Choose how sure the range must be: a surer range is a wider one.",
+   "categories": [
+    "charts"
+   ],
+   "files": [
+    {
+     "path": "react/forecast.tsx",
+     "type": "registry:file",
+     "target": "~/src/kindofui/react/forecast.tsx"
+    },
+    {
+     "path": "react/forecast.css",
+     "type": "registry:file",
+     "target": "~/src/kindofui/react/forecast.css"
+    }
+   ]
+  },
+  {
    "name": "react-formlayout",
    "type": "registry:item",
    "title": "Form layout for React",
@@ -5485,6 +5885,27 @@
    ]
   },
   {
+   "name": "react-frutiger",
+   "type": "registry:item",
+   "title": "Frutiger Aero for React",
+   "description": "Glossy buttons and clear glass in front of a blue sky, green grass and water. Technology looks clean, friendly and close to nature.",
+   "categories": [
+    "styles"
+   ],
+   "files": [
+    {
+     "path": "react/frutiger.tsx",
+     "type": "registry:file",
+     "target": "~/src/kindofui/react/frutiger.tsx"
+    },
+    {
+     "path": "react/frutiger.css",
+     "type": "registry:file",
+     "target": "~/src/kindofui/react/frutiger.css"
+    }
+   ]
+  },
+  {
    "name": "react-fullscreen",
    "type": "registry:item",
    "title": "Full-screen sections (scroll snap) for React",
@@ -5502,6 +5923,69 @@
      "path": "react/fullscreen.css",
      "type": "registry:file",
      "target": "~/src/kindofui/react/fullscreen.css"
+    }
+   ]
+  },
+  {
+   "name": "react-funnel",
+   "type": "registry:item",
+   "title": "Funnel chart for React",
+   "description": "Shows how many people go on at each step of a task, and where they stop. All bars start on the same line, so people can compare their lengths. Each step also shows how many people were lost before it. Choose a device: the step that loses the largest share is not the same on a phone and on a computer.",
+   "categories": [
+    "charts"
+   ],
+   "files": [
+    {
+     "path": "react/funnel.tsx",
+     "type": "registry:file",
+     "target": "~/src/kindofui/react/funnel.tsx"
+    },
+    {
+     "path": "react/funnel.css",
+     "type": "registry:file",
+     "target": "~/src/kindofui/react/funnel.css"
+    }
+   ]
+  },
+  {
+   "name": "react-gallery",
+   "type": "registry:item",
+   "title": "Image gallery for React",
+   "description": "Small pictures show everything at once. A click on one opens it large, over the page. In the large view, people go on with the buttons, the arrow keys or a swipe. It says which picture this is and how many there are. Close and Escape go back to the same small picture.",
+   "categories": [
+    "interaction"
+   ],
+   "files": [
+    {
+     "path": "react/gallery.tsx",
+     "type": "registry:file",
+     "target": "~/src/kindofui/react/gallery.tsx"
+    },
+    {
+     "path": "react/gallery.css",
+     "type": "registry:file",
+     "target": "~/src/kindofui/react/gallery.css"
+    }
+   ]
+  },
+  {
+   "name": "react-gantt",
+   "type": "registry:item",
+   "title": "Gantt chart for React",
+   "description": "Shows when each task runs, how long it takes and what it waits for. Make one task late and see which other tasks move. Late paint moves the opening at once. Late stock does not, as long as the shelves are not ready either.",
+   "categories": [
+    "charts"
+   ],
+   "files": [
+    {
+     "path": "react/gantt.tsx",
+     "type": "registry:file",
+     "target": "~/src/kindofui/react/gantt.tsx"
+    },
+    {
+     "path": "react/gantt.css",
+     "type": "registry:file",
+     "target": "~/src/kindofui/react/gantt.css"
     }
    ]
   },
@@ -5632,6 +6116,27 @@
    ]
   },
   {
+   "name": "react-heatmap",
+   "type": "registry:item",
+   "title": "Heat map for React",
+   "description": "A heat map shows where the large values are, such as the busy hours of a week. Each square is one hour of one day, and a darker color is a larger value. One color from light to dark has a clear order. A color does not give an exact number, so let people turn on the numbers too.",
+   "categories": [
+    "charts"
+   ],
+   "files": [
+    {
+     "path": "react/heatmap.tsx",
+     "type": "registry:file",
+     "target": "~/src/kindofui/react/heatmap.tsx"
+    },
+    {
+     "path": "react/heatmap.css",
+     "type": "registry:file",
+     "target": "~/src/kindofui/react/heatmap.css"
+    }
+   ]
+  },
+  {
    "name": "react-hero",
    "type": "registry:item",
    "title": "Hero + sections for React",
@@ -5649,6 +6154,27 @@
      "path": "react/hero.css",
      "type": "registry:file",
      "target": "~/src/kindofui/react/hero.css"
+    }
+   ]
+  },
+  {
+   "name": "react-histogram",
+   "type": "registry:item",
+   "title": "Histogram for React",
+   "description": "A histogram shows how values are spread. It cuts the range into bins of equal width and counts the values in each bin. The width of the bins changes the picture. Narrow bins show noise, and wide bins hide a second peak.",
+   "categories": [
+    "charts"
+   ],
+   "files": [
+    {
+     "path": "react/histogram.tsx",
+     "type": "registry:file",
+     "target": "~/src/kindofui/react/histogram.tsx"
+    },
+    {
+     "path": "react/histogram.css",
+     "type": "registry:file",
+     "target": "~/src/kindofui/react/histogram.css"
     }
    ]
   },
@@ -5691,6 +6217,27 @@
      "path": "react/holygrail.css",
      "type": "registry:file",
      "target": "~/src/kindofui/react/holygrail.css"
+    }
+   ]
+  },
+  {
+   "name": "react-hovercard",
+   "type": "registry:item",
+   "title": "Hover card for React",
+   "description": "A small card shows more about a person or a link when the pointer rests on it. People get the main facts and do not leave the page. It waits a moment, so it does not jump up at each move of the mouse. The pointer can move onto the card, and Escape closes it. Phones have no hover, so the page behind the link must hold the same facts. Rest on a name.",
+   "categories": [
+    "interaction"
+   ],
+   "files": [
+    {
+     "path": "react/hovercard.tsx",
+     "type": "registry:file",
+     "target": "~/src/kindofui/react/hovercard.tsx"
+    },
+    {
+     "path": "react/hovercard.css",
+     "type": "registry:file",
+     "target": "~/src/kindofui/react/hovercard.css"
     }
    ]
   },
@@ -5775,6 +6322,27 @@
      "path": "react/infinite.css",
      "type": "registry:file",
      "target": "~/src/kindofui/react/infinite.css"
+    }
+   ]
+  },
+  {
+   "name": "react-inlineedit",
+   "type": "registry:item",
+   "title": "Inline edit for React",
+   "description": "People change one value in the place where they read it. No other page opens, and the other values stay as they are. The Edit button shows that a change is possible. Enter or Save keeps the new text. Escape or Cancel brings back the old one.",
+   "categories": [
+    "interaction"
+   ],
+   "files": [
+    {
+     "path": "react/inlineedit.tsx",
+     "type": "registry:file",
+     "target": "~/src/kindofui/react/inlineedit.tsx"
+    },
+    {
+     "path": "react/inlineedit.css",
+     "type": "registry:file",
+     "target": "~/src/kindofui/react/inlineedit.css"
     }
    ]
   },
@@ -5884,6 +6452,27 @@
    ]
   },
   {
+   "name": "react-labels",
+   "type": "registry:item",
+   "title": "Label placement for React",
+   "description": "Three common places for a field's name are a placeholder, a floating label and a label above the field. A placeholder disappears as soon as there is text, so people can't check filled and autofilled forms. A floating label stays but is tiny. A label above the field is always readable.",
+   "categories": [
+    "interaction"
+   ],
+   "files": [
+    {
+     "path": "react/labels.tsx",
+     "type": "registry:file",
+     "target": "~/src/kindofui/react/labels.tsx"
+    },
+    {
+     "path": "react/labels.css",
+     "type": "registry:file",
+     "target": "~/src/kindofui/react/labels.css"
+    }
+   ]
+  },
+  {
    "name": "react-lastknown",
    "type": "registry:item",
    "title": "Last known value (stale-while-revalidate) for React",
@@ -5922,6 +6511,27 @@
      "path": "react/lazyload.css",
      "type": "registry:file",
      "target": "~/src/kindofui/react/lazyload.css"
+    }
+   ]
+  },
+  {
+   "name": "react-linechart",
+   "type": "registry:item",
+   "title": "Line chart for React",
+   "description": "A line chart shows how values change over time. Time goes from left to right. Each line has its name at its end, so nobody has to match colors with a list. One line of text reads the month for all lines at once. A line keeps its color and its scale when you turn another line off.",
+   "categories": [
+    "charts"
+   ],
+   "files": [
+    {
+     "path": "react/linechart.tsx",
+     "type": "registry:file",
+     "target": "~/src/kindofui/react/linechart.tsx"
+    },
+    {
+     "path": "react/linechart.css",
+     "type": "registry:file",
+     "target": "~/src/kindofui/react/linechart.css"
     }
    ]
   },
@@ -5985,6 +6595,27 @@
      "path": "react/list.css",
      "type": "registry:file",
      "target": "~/src/kindofui/react/list.css"
+    }
+   ]
+  },
+  {
+   "name": "react-listbuilder",
+   "type": "registry:item",
+   "title": "List builder for React",
+   "description": "Two lists next to each other. The left one holds what people can choose, and the right one holds what they chose. Buttons move items from one list to the other, and up or down. People see their whole choice in its order.",
+   "categories": [
+    "interaction"
+   ],
+   "files": [
+    {
+     "path": "react/listbuilder.tsx",
+     "type": "registry:file",
+     "target": "~/src/kindofui/react/listbuilder.tsx"
+    },
+    {
+     "path": "react/listbuilder.css",
+     "type": "registry:file",
+     "target": "~/src/kindofui/react/listbuilder.css"
     }
    ]
   },
@@ -6069,6 +6700,27 @@
      "path": "react/material.css",
      "type": "registry:file",
      "target": "~/src/kindofui/react/material.css"
+    }
+   ]
+  },
+  {
+   "name": "react-mediaplayer",
+   "type": "registry:item",
+   "title": "Media player for React",
+   "description": "The controls for sound or video: play and pause, a line to move to another place, and the volume. The sound starts only when people press Play. A text below says what there is to hear, and each time in it is a button. Start with the browser's own player, because it needs no script. This page makes the tune itself.",
+   "categories": [
+    "interaction"
+   ],
+   "files": [
+    {
+     "path": "react/mediaplayer.tsx",
+     "type": "registry:file",
+     "target": "~/src/kindofui/react/mediaplayer.tsx"
+    },
+    {
+     "path": "react/mediaplayer.css",
+     "type": "registry:file",
+     "target": "~/src/kindofui/react/mediaplayer.css"
     }
    ]
   },
@@ -6451,6 +7103,27 @@
    ]
   },
   {
+   "name": "react-piechart",
+   "type": "registry:item",
+   "title": "Pie chart for React",
+   "description": "A pie shows the parts of one whole. It works when there are few parts and one of them is clearly the largest. When the parts have a similar size, bars show the order better.",
+   "categories": [
+    "charts"
+   ],
+   "files": [
+    {
+     "path": "react/piechart.tsx",
+     "type": "registry:file",
+     "target": "~/src/kindofui/react/piechart.tsx"
+    },
+    {
+     "path": "react/piechart.css",
+     "type": "registry:file",
+     "target": "~/src/kindofui/react/piechart.css"
+    }
+   ]
+  },
+  {
    "name": "react-pixel",
    "type": "registry:item",
    "title": "Pixel art for React",
@@ -6531,6 +7204,27 @@
      "path": "react/promptbox.css",
      "type": "registry:file",
      "target": "~/src/kindofui/react/promptbox.css"
+    }
+   ]
+  },
+  {
+   "name": "react-pullquote",
+   "type": "registry:item",
+   "title": "Pull quote for React",
+   "description": "One strong sentence from the article, shown again in large type. It catches the eye of people who only skim, and it gives a long text a break. The words also stand in the article, close to the large copy. A block quote is different: it is a part of the text, and it stands there only once.",
+   "categories": [
+    "interaction"
+   ],
+   "files": [
+    {
+     "path": "react/pullquote.tsx",
+     "type": "registry:file",
+     "target": "~/src/kindofui/react/pullquote.tsx"
+    },
+    {
+     "path": "react/pullquote.css",
+     "type": "registry:file",
+     "target": "~/src/kindofui/react/pullquote.css"
     }
    ]
   },
@@ -6661,6 +7355,27 @@
    ]
   },
   {
+   "name": "react-reserve",
+   "type": "registry:item",
+   "title": "Reserve space (no layout shift) for React",
+   "description": "Give images, ads, banners and anything that loads late a fixed slot, so the page never jumps. A jump right before a tap sends the finger to the wrong button.",
+   "categories": [
+    "interaction"
+   ],
+   "files": [
+    {
+     "path": "react/reserve.tsx",
+     "type": "registry:file",
+     "target": "~/src/kindofui/react/reserve.tsx"
+    },
+    {
+     "path": "react/reserve.css",
+     "type": "registry:file",
+     "target": "~/src/kindofui/react/reserve.css"
+    }
+   ]
+  },
+  {
    "name": "react-retro",
    "type": "registry:item",
    "title": "Retro / Y2K / pixel for React",
@@ -6678,6 +7393,27 @@
      "path": "react/retro.css",
      "type": "registry:file",
      "target": "~/src/kindofui/react/retro.css"
+    }
+   ]
+  },
+  {
+   "name": "react-scatter",
+   "type": "registry:item",
+   "title": "Scatter plot for React",
+   "description": "A scatter plot shows if two values go together. Each dot is one thing, with one value on each axis. When the dots lie close to a line, the values go together. The number r says how closely: 1 or −1 is a straight line, and 0 is no line. The size of a dot can show a third value.",
+   "categories": [
+    "charts"
+   ],
+   "files": [
+    {
+     "path": "react/scatter.tsx",
+     "type": "registry:file",
+     "target": "~/src/kindofui/react/scatter.tsx"
+    },
+    {
+     "path": "react/scatter.css",
+     "type": "registry:file",
+     "target": "~/src/kindofui/react/scatter.css"
     }
    ]
   },
@@ -6892,6 +7628,27 @@
    ]
   },
   {
+   "name": "react-slopechart",
+   "type": "registry:item",
+   "title": "Slope chart for React",
+   "description": "Connects two values of each item with one line: before and after. Lines that go up got better. A line that goes the other way is easy to see. Every line has its name and both numbers, so no axis is needed. Choose which shops to mark, and the others turn grey.",
+   "categories": [
+    "charts"
+   ],
+   "files": [
+    {
+     "path": "react/slopechart.tsx",
+     "type": "registry:file",
+     "target": "~/src/kindofui/react/slopechart.tsx"
+    },
+    {
+     "path": "react/slopechart.css",
+     "type": "registry:file",
+     "target": "~/src/kindofui/react/slopechart.css"
+    }
+   ]
+  },
+  {
    "name": "react-smallbase",
    "type": "registry:item",
    "title": "Percentage with its base for React",
@@ -6913,6 +7670,48 @@
    ]
   },
   {
+   "name": "react-smallmultiples",
+   "type": "registry:item",
+   "title": "Small multiples for React",
+   "description": "Small multiples show many series as many small charts. Every chart has the same axes, so people can compare the shapes and the heights. One chart with all the lines gets hard to follow.",
+   "categories": [
+    "charts"
+   ],
+   "files": [
+    {
+     "path": "react/smallmultiples.tsx",
+     "type": "registry:file",
+     "target": "~/src/kindofui/react/smallmultiples.tsx"
+    },
+    {
+     "path": "react/smallmultiples.css",
+     "type": "registry:file",
+     "target": "~/src/kindofui/react/smallmultiples.css"
+    }
+   ]
+  },
+  {
+   "name": "react-sparkline",
+   "type": "registry:item",
+   "title": "Sparkline for React",
+   "description": "A sparkline is a very small line without axes. It stands next to a number and shows how that number changed. The number gives the exact value, and the line gives the direction. It works in a tile and in the row of a table.",
+   "categories": [
+    "charts"
+   ],
+   "files": [
+    {
+     "path": "react/sparkline.tsx",
+     "type": "registry:file",
+     "target": "~/src/kindofui/react/sparkline.tsx"
+    },
+    {
+     "path": "react/sparkline.css",
+     "type": "registry:file",
+     "target": "~/src/kindofui/react/sparkline.css"
+    }
+   ]
+  },
+  {
    "name": "react-spatial",
    "type": "registry:item",
    "title": "Spatial UI for React",
@@ -6930,6 +7729,27 @@
      "path": "react/spatial.css",
      "type": "registry:file",
      "target": "~/src/kindofui/react/spatial.css"
+    }
+   ]
+  },
+  {
+   "name": "react-splash",
+   "type": "registry:item",
+   "title": "Splash screen for React",
+   "description": "The first picture that people see while an app starts, often only a logo and a name. It fills the time until the app can show something useful, and then it goes. Do not make it stay longer to show the logo. When people come back to an app that is still in memory, they need no splash screen.",
+   "categories": [
+    "interaction"
+   ],
+   "files": [
+    {
+     "path": "react/splash.tsx",
+     "type": "registry:file",
+     "target": "~/src/kindofui/react/splash.tsx"
+    },
+    {
+     "path": "react/splash.css",
+     "type": "registry:file",
+     "target": "~/src/kindofui/react/splash.css"
     }
    ]
   },
@@ -6972,6 +7792,48 @@
      "path": "react/splitbtn.css",
      "type": "registry:file",
      "target": "~/src/kindofui/react/splitbtn.css"
+    }
+   ]
+  },
+  {
+   "name": "react-splitter",
+   "type": "registry:item",
+   "title": "Window splitter for React",
+   "description": "A bar between two parts of a window. People move it to give one part more room. Enter closes the list and opens it again. The buttons above do the same without a drag.",
+   "categories": [
+    "interaction"
+   ],
+   "files": [
+    {
+     "path": "react/splitter.tsx",
+     "type": "registry:file",
+     "target": "~/src/kindofui/react/splitter.tsx"
+    },
+    {
+     "path": "react/splitter.css",
+     "type": "registry:file",
+     "target": "~/src/kindofui/react/splitter.css"
+    }
+   ]
+  },
+  {
+   "name": "react-stackedbar",
+   "type": "registry:item",
+   "title": "Stacked bar chart for React",
+   "description": "A stacked bar shows what is in a total. The length of the whole bar is the total, and each part has its own color. Shares make all bars equally long, so that people compare the mix. Only the first part starts at the same line in every bar, so put the most important part first.",
+   "categories": [
+    "charts"
+   ],
+   "files": [
+    {
+     "path": "react/stackedbar.tsx",
+     "type": "registry:file",
+     "target": "~/src/kindofui/react/stackedbar.tsx"
+    },
+    {
+     "path": "react/stackedbar.css",
+     "type": "registry:file",
+     "target": "~/src/kindofui/react/stackedbar.css"
     }
    ]
   },
@@ -7312,6 +8174,27 @@
    ]
   },
   {
+   "name": "react-timelimit",
+   "type": "registry:item",
+   "title": "Time limit warning for React",
+   "description": "Before a time limit ends, the page says so and offers more time. One press is enough to go on. It comes early enough for people who read or type slowly. When the time is up, the page says what is lost and what is kept. Never end a session without a word.",
+   "categories": [
+    "interaction"
+   ],
+   "files": [
+    {
+     "path": "react/timelimit.tsx",
+     "type": "registry:file",
+     "target": "~/src/kindofui/react/timelimit.tsx"
+    },
+    {
+     "path": "react/timelimit.css",
+     "type": "registry:file",
+     "target": "~/src/kindofui/react/timelimit.css"
+    }
+   ]
+  },
+  {
    "name": "react-timeline",
    "type": "registry:item",
    "title": "Timeline for React",
@@ -7329,6 +8212,27 @@
      "path": "react/timeline.css",
      "type": "registry:file",
      "target": "~/src/kindofui/react/timeline.css"
+    }
+   ]
+  },
+  {
+   "name": "react-timepicker",
+   "type": "registry:item",
+   "title": "Time picker for React",
+   "description": "A field for a time, with a list of usual times. People choose one from the list or type any time. The field also understands short forms, such as 930 or 2 pm, and writes them in one way. For a time that people know, typing is faster than a clock face. Start with the browser's own time field, because it needs no script.",
+   "categories": [
+    "interaction"
+   ],
+   "files": [
+    {
+     "path": "react/timepicker.tsx",
+     "type": "registry:file",
+     "target": "~/src/kindofui/react/timepicker.tsx"
+    },
+    {
+     "path": "react/timepicker.css",
+     "type": "registry:file",
+     "target": "~/src/kindofui/react/timepicker.css"
     }
    ]
   },
@@ -7459,6 +8363,27 @@
    ]
   },
   {
+   "name": "react-treemap",
+   "type": "registry:item",
+   "title": "Treemap for React",
+   "description": "Fills one area with boxes. A larger box takes a larger part of the total. It suits a total with parts inside parts, such as folders on a phone. A name that does not fit in its box is written under the chart.",
+   "categories": [
+    "charts"
+   ],
+   "files": [
+    {
+     "path": "react/treemap.tsx",
+     "type": "registry:file",
+     "target": "~/src/kindofui/react/treemap.tsx"
+    },
+    {
+     "path": "react/treemap.css",
+     "type": "registry:file",
+     "target": "~/src/kindofui/react/treemap.css"
+    }
+   ]
+  },
+  {
    "name": "react-treeview",
    "type": "registry:item",
    "title": "Tree view for React",
@@ -7476,6 +8401,27 @@
      "path": "react/treeview.css",
      "type": "registry:file",
      "target": "~/src/kindofui/react/treeview.css"
+    }
+   ]
+  },
+  {
+   "name": "react-twoaxes",
+   "type": "registry:item",
+   "title": "Two measures, one time line for React",
+   "description": "Two scales in one chart can make almost any two lines meet. Two charts below each other do not have this problem. An index sets both measures to 100 at the start, so people compare growth.",
+   "categories": [
+    "charts"
+   ],
+   "files": [
+    {
+     "path": "react/twoaxes.tsx",
+     "type": "registry:file",
+     "target": "~/src/kindofui/react/twoaxes.tsx"
+    },
+    {
+     "path": "react/twoaxes.css",
+     "type": "registry:file",
+     "target": "~/src/kindofui/react/twoaxes.css"
     }
    ]
   },
@@ -7501,6 +8447,27 @@
    ]
   },
   {
+   "name": "react-vernacular",
+   "type": "registry:item",
+   "title": "Vernacular web for React",
+   "description": "The home page that people made by themselves in the 1990s: a tiled star background, a road sign, a visitor counter, a guestbook and bright colors. Sign the guestbook.",
+   "categories": [
+    "styles"
+   ],
+   "files": [
+    {
+     "path": "react/vernacular.tsx",
+     "type": "registry:file",
+     "target": "~/src/kindofui/react/vernacular.tsx"
+    },
+    {
+     "path": "react/vernacular.css",
+     "type": "registry:file",
+     "target": "~/src/kindofui/react/vernacular.css"
+    }
+   ]
+  },
+  {
    "name": "react-voice",
    "type": "registry:item",
    "title": "Voice & multimodal input for React",
@@ -7518,6 +8485,27 @@
      "path": "react/voice.css",
      "type": "registry:file",
      "target": "~/src/kindofui/react/voice.css"
+    }
+   ]
+  },
+  {
+   "name": "react-waterfall",
+   "type": "registry:item",
+   "title": "Waterfall chart for React",
+   "description": "Shows which gains and losses turn one total into the next one. Each bar starts where the bar before it ends. The first and the last bar start at zero, because they are totals. Leave out the cost that is paid only once, and the end of the month tells another story.",
+   "categories": [
+    "charts"
+   ],
+   "files": [
+    {
+     "path": "react/waterfall.tsx",
+     "type": "registry:file",
+     "target": "~/src/kindofui/react/waterfall.tsx"
+    },
+    {
+     "path": "react/waterfall.css",
+     "type": "registry:file",
+     "target": "~/src/kindofui/react/waterfall.css"
     }
    ]
   },

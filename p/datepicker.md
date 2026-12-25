@@ -14,7 +14,7 @@ A date field with a calendar next to it. The calendar helps people who need the 
   - People choose only an hour and a minute, by touch: [Wheel picker](wheelpick.md)
 - **Make it work for everyone:**
   - Show the format of the date next to the field, and connect it to the field. WCAG 2.2, Labels or Instructions (3.3.2). The demo does this.
-  - Give each day its full date as a name, such as "Friday 4 December". A number alone is not clear. WCAG 2.2, Headings and Labels (2.4.6). The demo does not do this yet.
+  - Give each day its full date as a name, such as "Friday 4 December". A number alone is not clear. WCAG 2.2, Headings and Labels (2.4.6). The demo does this.
 - **Based on:** WAI-ARIA date picker dialog example; GOV.UK Design System on dates
 - **Source (platform guide):** [U.S. Web Design System, Date picker](https://designsystem.digital.gov/components/date-picker/#:~:text=Always%20allow%20a%20user%20to%20type%20in%20the%20date%20manually): "Always allow a user to type in the date manually." It backs: "People can always type the date too". Quote found on 2026-12-24.
 - **Browser support:** Works in all major browsers (Baseline Widely available). Browsers support every web feature that the site found in this code.
@@ -52,7 +52,7 @@ Use something else when:
 - People choose only an hour and a minute, by touch: Wheel picker
 Make it work for everyone:
 - Show the format of the date next to the field, and connect it to the field. WCAG 2.2, Labels or Instructions (3.3.2). The demo does this.
-- Give each day its full date as a name, such as "Friday 4 December". A number alone is not clear. WCAG 2.2, Headings and Labels (2.4.6). The demo does not do this yet.
+- Give each day its full date as a name, such as "Friday 4 December". A number alone is not clear. WCAG 2.2, Headings and Labels (2.4.6). The demo does this.
 Based on: WAI-ARIA date picker dialog example; GOV.UK Design System on dates
 Source: Platform guide, U.S. Web Design System, "Date picker": "Always allow a user to type in the date manually." It backs: "People can always type the date too". https://designsystem.digital.gov/components/date-picker/ (quote found on 24 Dec 2026)
 Browser support: Works in all major browsers (Baseline Widely available). Browsers support every web feature that the site found in this code.
@@ -176,7 +176,7 @@ document.querySelectorAll('.s-date:not([data-started])').forEach(demo => {
     const tell = (t, bad) => { msg.textContent = t; box.classList.toggle('bad', !!bad); if (bad) inp.setAttribute('aria-invalid', 'true'); else inp.removeAttribute('aria-invalid'); };
     const set = d => { val = d; inp.value = slash(d); nat.value = iso(d); op.setAttribute('aria-label', 'Change date, ' + long(d)); tell('We will come on ' + long(d) + '.'); };
     const draw = focus => { const y = cur.getFullYear(), m = cur.getMonth(), n = at(y, m + 1, 0).getDate(), gap = (at(y, m, 1).getDay() + 6) % 7; title.textContent = MON[m] + ' ' + y; body.innerHTML = '';
-      for (let i = 0; i < gap + n; i += 7) { const tr = body.insertRow(); for (let j = i; j < i + 7; j++) { const td = tr.insertCell(), d = at(y, m, j - gap + 1); if (j < gap || j >= gap + n) continue; td.textContent = d.getDate(); td.tabIndex = same(d, cur) ? 0 : -1; td._d = d;
+      for (let i = 0; i < gap + n; i += 7) { const tr = body.insertRow(); for (let j = i; j < i + 7; j++) { const td = tr.insertCell(), d = at(y, m, j - gap + 1); if (j < gap || j >= gap + n) continue; td.textContent = d.getDate(); td.tabIndex = same(d, cur) ? 0 : -1; td._d = d; td.setAttribute('aria-label',long(d));
         if (same(d, val)) td.setAttribute('aria-selected', 'true'); if (same(d, today)) td.setAttribute('aria-current', 'date'); if (no(d)) td.setAttribute('aria-disabled', 'true'); if (focus && same(d, cur)) td.focus({ preventScroll: true }); } } };
     const show = () => { cur = val || read(inp.value) || today; dlg.hidden = false; op.setAttribute('aria-expanded', 'true'); draw(true); };
     const hide = back => { if (dlg.hidden) return; dlg.hidden = true; op.setAttribute('aria-expanded', 'false'); if (back) op.focus(); };

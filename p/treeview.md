@@ -6,7 +6,7 @@ Components and UX patterns · kindofui build 1020 · Live demo: https://kindofui
 
 A list with levels, such as files in folders. People open a branch to see what is inside it. The whole tree is one stop for the Tab key, and the up and down arrow keys move through it. The right arrow key opens a folder and the left arrow key closes it. Home, End, the first letters of a name and the star key save time in a long tree.
 
-- **Also called:** file tree, folder tree, outline view
+- **Also called:** file tree, folder tree
 - **Good for:** Files, folders and other levels inside levels, for people who use them often
 - **Watch out:** Website menus, and lists with only one or two levels
 - **Use something else when:**
@@ -38,7 +38,7 @@ Real key presses in Chromium 158 on Windows, 25 December 2026. Not tested: other
 Build this UI pattern for my app: Tree view.
 
 What it is: A list with levels, such as files in folders. People open a branch to see what is inside it. The whole tree is one stop for the Tab key, and the up and down arrow keys move through it. The right arrow key opens a folder and the left arrow key closes it. Home, End, the first letters of a name and the star key save time in a long tree.
-Also called: file tree, folder tree, outline view
+Also called: file tree, folder tree
 Good for: Files, folders and other levels inside levels, for people who use them often.
 Watch out: Website menus, and lists with only one or two levels.
 Use something else when:

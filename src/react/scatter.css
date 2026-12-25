@@ -1,0 +1,5 @@
+@root { .s-cht: gone; .s-cha: gone; }
+.kui-scatter { min-height: drop; padding: drop; }
+.kui-scatter .pl text { font-size: 12px; }
+.kui-scatter .open { fill: #fff; stroke: var(--c1); stroke-dasharray: 3 2; }
+.kui-scatter .no { font-size: 12px; color: var(--soft); }

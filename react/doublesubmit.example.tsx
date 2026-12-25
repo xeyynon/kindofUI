@@ -11,7 +11,7 @@ export default function App() {
 
   return (
     <>
-      <SubmitOnceButton onPress={pay} pending="Paying…">Pay ₹499</SubmitOnceButton>
+      <SubmitOnceButton onPress={pay} pending="Paying…" done="Paid">Pay ₹499</SubmitOnceButton>
       <ol aria-label="Orders" aria-live="polite">{orders.map((key, i) => <li key={key}>Order {1041 + i}, ₹499 charged</li>)}</ol>
     </>
   );

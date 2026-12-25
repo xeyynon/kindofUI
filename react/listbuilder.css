@@ -1,0 +1,20 @@
+/* List builder, from kindofui: https://kindofui.vercel.app/patterns/listbuilder
+   SPDX-License-Identifier: MIT-0 */
+.kui-listbuilder { --body: "Figtree",system-ui,sans-serif; position: relative; font: 15px/1.55 system-ui, sans-serif; color-scheme: light; height: auto; background: #fff; color: #1f2430; font-size: 13px; overflow-wrap: anywhere; display: grid; grid-template-columns: 1fr 1fr; gap: 10px 14px; align-content: start; }
+/* fonts used (all on Google Fonts): Figtree */
+.kui-listbuilder, .kui-listbuilder *, .kui-listbuilder *::before, .kui-listbuilder *::after { box-sizing: border-box; }
+.kui-listbuilder button { font: inherit; cursor: pointer; }
+.kui-listbuilder button { border: 1px solid #868e9c; border-radius: 7px; background: #fff; color: #1f2430; font: 600 12.5px var(--body); min-height: 32px; padding: 3px 11px; cursor: pointer; }
+.kui-listbuilder button:hover { background: #eef1f6; }
+.kui-listbuilder .c { display: grid; grid-template-rows: auto 1fr auto; gap: 6px; min-width: 0; }
+.kui-listbuilder ul { list-style: none; margin: 0; padding: 3px; min-height: 170px; border: 1px solid #868e9c; border-radius: 8px; max-height: 240px; overflow: auto; }
+.kui-listbuilder li { padding: 5px 8px; border-radius: 5px; cursor: pointer; }
+.kui-listbuilder li+li { margin-top: 1px; }
+.kui-listbuilder li[aria-selected="true"] { background: #1f2430; color: #fff; }
+.kui-listbuilder li:focus-visible { outline-offset: 0; box-shadow: 0 0 0 2px #fff; }
+.kui-listbuilder .b { display: flex; flex-wrap: wrap; gap: 6px; }
+.kui-listbuilder button[aria-disabled="true"] { border-color: #c3c9d5; color: #6b7383; background: #fff; cursor: default; }
+.kui-listbuilder .st { grid-column: 1/-1; margin: 0; color: #475063; }
+@media (hover:hover) {
+  .kui-listbuilder li:not([aria-selected="true"]):hover { background: #eef1f6; }
+}

@@ -113,6 +113,7 @@ body{margin:0;background:var(--k-bg);color:var(--k-fg);font:400 16px/1.6 Figtree
 .s-dbl ol { margin: 0; padding: 6px 8px 6px 24px; border: 1px solid #e3e6ec; border-radius: 7px; font: 11px/1.5 var(--mono); overflow: auto; min-height: 0; }
 .s-dbl .n { font: 600 11.5px var(--body); }
 .s-dbl .n.bad { color: #b3261e; }
+.s-dbl .vh { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
 
 </style>
 <style>
@@ -154,7 +155,7 @@ body{margin:0;background:var(--k-bg);color:var(--k-fg);font:400 16px/1.6 Figtree
     <p class="tip" style="margin:0">Click Pay three times quickly on each side.</p>
     <div class="two">
       <div class="pane"><span class="cap">Unprotected<small>every click sends an order</small></span><button class="act" type="button" data-k="no">Pay ₹499</button><ol aria-label="Orders created, unprotected"></ol></div>
-      <div class="pane"><span class="cap">Protected<small>pressed at once, repeats ignored</small></span><button class="act" type="button" data-k="yes">Pay ₹499</button><ol aria-label="Orders created, protected"></ol></div>
+      <div class="pane"><span class="cap">Protected<small>pressed at once, repeats ignored</small></span><button class="act" type="button" data-k="yes">Pay ₹499</button><ol aria-label="Orders created, protected"></ol><span class="vh" role="status"></span></div>
     </div>
   </div>
 
@@ -164,7 +165,7 @@ body{margin:0;background:var(--k-bg);color:var(--k-fg);font:400 16px/1.6 Figtree
 <div><dt>Watch out</dt><dd>A click block in the browser alone, with no check for duplicates on the server.</dd></div>
 <div><dt>Use something else when</dt><dd><ul><li>People can undo the action, and it rarely fails: <a href="/patterns/optimistic">Optimistic UI</a></li><li>The loss is big, and people must check the facts first: <a href="/patterns/modal">Modals &amp; toasts</a></li></ul></dd></div>
 <div><dt>Compared side by side</dt><dd><a href="/guides/show-success-at-once-or-wait-for-the-server">Show success at once or wait for the server?</a></dd></div>
-<div><dt>Make it work for everyone</dt><dd><ul><li>Keep the focus on the button while it works. A button that you disable can lose the focus. The demo does not do this yet.</li><li>Tell screen readers that the payment runs, and when it ends. WCAG 2.2, Status Messages (4.1.3). The demo does not do this yet.</li></ul></dd></div>
+<div><dt>Make it work for everyone</dt><dd><ul><li>Keep the focus on the button while it works. A button that you disable can lose the focus. The demo does this.</li><li>Tell screen readers that the payment runs, and when it ends. WCAG 2.2, Status Messages (4.1.3). The demo does this.</li></ul></dd></div>
 <div><dt>Seen in</dt><dd>Stripe API (idempotency keys), GOV.UK Design System (prevent double click).</dd></div>
 <div><dt>Source</dt><dd>Platform guide, <a href="https://docs.stripe.com/api/idempotent_requests#:~:text=safely%20retrying%20requests%20without%20accidentally%20performing%20the%20same%20operation%20twice">Stripe, Idempotent requests</a>: “safely retrying requests without accidentally performing the same operation twice”. It backs: “Let the server drop duplicates with an idempotency key”. Quote found on 24 Dec 2026.<br>Platform guide, <a href="https://design-system.service.gov.uk/components/button/#:~:text=you%20can%20configure%20the%20button%20to%20ignore%20the%20second%20click">GOV.UK Design System, Button</a>: “you can configure the button to ignore the second click”. It backs: “Ignore repeat clicks while the request runs”. Quote found on 24 Dec 2026.</dd></div>
 <div><dt>Browser support</dt><dd>Works in all major browsers (Baseline Widely available). Browsers support every web feature that the site found in this code.</dd></div>
@@ -179,8 +180,8 @@ Use something else when:
 - People can undo the action, and it rarely fails: Optimistic UI
 - The loss is big, and people must check the facts first: Modals &amp; toasts
 Make it work for everyone:
-- Keep the focus on the button while it works. A button that you disable can lose the focus. The demo does not do this yet.
-- Tell screen readers that the payment runs, and when it ends. WCAG 2.2, Status Messages (4.1.3). The demo does not do this yet.
+- Keep the focus on the button while it works. A button that you disable can lose the focus. The demo does this.
+- Tell screen readers that the payment runs, and when it ends. WCAG 2.2, Status Messages (4.1.3). The demo does this.
 Seen in: Stripe API (idempotency keys), GOV.UK Design System (prevent double click)
 Source: Platform guide, Stripe, &quot;Idempotent requests&quot;: &quot;safely retrying requests without accidentally performing the same operation twice&quot;. It backs: &quot;Let the server drop duplicates with an idempotency key&quot;. https://docs.stripe.com/api/idempotent_requests (quote found on 24 Dec 2026) Platform guide, GOV.UK Design System, &quot;Button&quot;: &quot;you can configure the button to ignore the second click&quot;. It backs: &quot;Ignore repeat clicks while the request runs&quot;. https://design-system.service.gov.uk/components/button/ (quote found on 24 Dec 2026)
 Browser support: Works in all major browsers (Baseline Widely available). Browsers support every web feature that the site found in this code.
@@ -205,7 +206,7 @@ Important: This code shows different versions to compare. Build &quot;Protected&
     &lt;p class=&quot;tip&quot; style=&quot;margin:0&quot;&gt;Click Pay three times quickly on each side.&lt;/p&gt;
     &lt;div class=&quot;two&quot;&gt;
       &lt;div class=&quot;pane&quot;&gt;&lt;span class=&quot;cap&quot;&gt;Unprotected&lt;small&gt;every click sends an order&lt;/small&gt;&lt;/span&gt;&lt;button class=&quot;act&quot; type=&quot;button&quot; data-k=&quot;no&quot;&gt;Pay ₹499&lt;/button&gt;&lt;ol aria-label=&quot;Orders created, unprotected&quot;&gt;&lt;/ol&gt;&lt;/div&gt;
-      &lt;div class=&quot;pane&quot;&gt;&lt;span class=&quot;cap&quot;&gt;Protected&lt;small&gt;pressed at once, repeats ignored&lt;/small&gt;&lt;/span&gt;&lt;button class=&quot;act&quot; type=&quot;button&quot; data-k=&quot;yes&quot;&gt;Pay ₹499&lt;/button&gt;&lt;ol aria-label=&quot;Orders created, protected&quot;&gt;&lt;/ol&gt;&lt;/div&gt;
+      &lt;div class=&quot;pane&quot;&gt;&lt;span class=&quot;cap&quot;&gt;Protected&lt;small&gt;pressed at once, repeats ignored&lt;/small&gt;&lt;/span&gt;&lt;button class=&quot;act&quot; type=&quot;button&quot; data-k=&quot;yes&quot;&gt;Pay ₹499&lt;/button&gt;&lt;ol aria-label=&quot;Orders created, protected&quot;&gt;&lt;/ol&gt;&lt;span class=&quot;vh&quot; role=&quot;status&quot;&gt;&lt;/span&gt;&lt;/div&gt;
     &lt;/div&gt;
   &lt;/div&gt;</code></pre></div>
 <div class="k-code"><div class="k-ch"><h3>CSS</h3><button type="button" class="k-btn" data-k-copy aria-label="Copy CSS">Copy</button></div><pre tabindex="0" role="region" aria-label="CSS"><code>:root { --body: &quot;Figtree&quot;,system-ui,sans-serif; --mono: &quot;JetBrains Mono&quot;,ui-monospace,monospace; }
@@ -227,7 +228,8 @@ Important: This code shows different versions to compare. Build &quot;Protected&
 .s-dbl .act[aria-disabled] { opacity: .7; cursor: progress; }
 .s-dbl ol { margin: 0; padding: 6px 8px 6px 24px; border: 1px solid #e3e6ec; border-radius: 7px; font: 11px/1.5 var(--mono); overflow: auto; min-height: 0; }
 .s-dbl .n { font: 600 11.5px var(--body); }
-.s-dbl .n.bad { color: #b3261e; }</code></pre></div>
+.s-dbl .n.bad { color: #b3261e; }
+.s-dbl .vh { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }</code></pre></div>
 <div class="k-code"><div class="k-ch"><h3>JavaScript</h3><button type="button" class="k-btn" data-k-copy aria-label="Copy JavaScript">Copy</button></div><pre tabindex="0" role="region" aria-label="JavaScript"><code>document.querySelectorAll('.s-dbl:not([data-started])').forEach(demo =&gt; {
   demo.dataset.started = '';
   const $ = (s, r = demo) =&gt; r.querySelector(s), $$ = (s, r = demo) =&gt; [...r.querySelectorAll(s)];
@@ -235,11 +237,11 @@ Important: This code shows different versions to compare. Build &quot;Protected&
   // double submit: three quick clicks on each side, a ledger of orders
   (() =&gt; {
     const st = demo;
-    $$('.act', st).forEach(btn =&gt; { const ol = btn.nextElementSibling, safe = btn.dataset.k === 'yes'; let n = 0, busy = false;
+    $$('.act', st).forEach(btn =&gt; { const ol = btn.nextElementSibling, safe = btn.dataset.k === 'yes'; let n = 0, busy = false; const say = $('[role=status]', st);
       btn.addEventListener('click', () =&gt; {
-        if (safe) { if (busy) return; busy = true; btn.setAttribute('aria-disabled', 'true'); btn.textContent = 'Paying…'; }
+        if (safe) { if (busy) return; busy = true; btn.setAttribute('aria-disabled', 'true'); btn.textContent = 'Paying…'; say.textContent = 'Paying'; }
         setTimeout(() =&gt; { n++; const li = document.createElement('li'); li.textContent = `Order ${1040 + n}, ₹499 charged`; ol.append(li); ol.setAttribute('aria-label', `${n} orders created`);
-          if (safe) { busy = false; btn.removeAttribute('aria-disabled'); btn.textContent = 'Pay ₹499'; } }, 1500); }); });
+          if (safe) { busy = false; btn.removeAttribute('aria-disabled'); btn.textContent = 'Pay ₹499'; say.textContent = 'Paid. ' + li.textContent; } }, 1500); }); });
   })();
 });</code></pre></div>
 </div>
@@ -259,7 +261,7 @@ export default function App() {
 
   return (
     &lt;&gt;
-      &lt;SubmitOnceButton onPress={pay} pending=&quot;Paying…&quot;&gt;Pay ₹499&lt;/SubmitOnceButton&gt;
+      &lt;SubmitOnceButton onPress={pay} pending=&quot;Paying…&quot; done=&quot;Paid&quot;&gt;Pay ₹499&lt;/SubmitOnceButton&gt;
       &lt;ol aria-label=&quot;Orders&quot; aria-live=&quot;polite&quot;&gt;{orders.map((key, i) =&gt; &lt;li key={key}&gt;Order {1041 + i}, ₹499 charged&lt;/li&gt;)}&lt;/ol&gt;
     &lt;/&gt;
   );
@@ -281,11 +283,14 @@ export type SubmitOnceButtonProps = Omit&lt;ComponentProps&lt;'button'&gt;, 'onC
   onFail?: (error: unknown) =&gt; void;
   /** Shows while the request runs. */
   pending: ReactNode;
+  /** A status line that the eye does not see gets this text when the request worked, for example &quot;Paid&quot;. It gets the pending text too. */
+  done?: ReactNode;
 };
 
 /** A button that is safe to press twice. It keeps the focus while the request runs. */
-export function SubmitOnceButton({ onPress, onFail, pending, children, className = '', ...rest }: SubmitOnceButtonProps) {
+export function SubmitOnceButton({ onPress, onFail, pending, done, children, className = '', ...rest }: SubmitOnceButtonProps) {
   const [busy, setBusy] = useState(false);
+  const [worked, setWorked] = useState(false);
   const running = useRef(false); // the state is too late for two quick presses
   const key = useRef('');
 
@@ -293,10 +298,12 @@ export function SubmitOnceButton({ onPress, onFail, pending, children, className
     if (running.current) return;
     running.current = true;
     setBusy(true);
+    setWorked(false);
     key.current ||= crypto.randomUUID();
     try {
       await onPress(key.current);
       key.current = '';
+      setWorked(true);
     } catch (error) {
       onFail?.(error);
     }
@@ -307,6 +314,7 @@ export function SubmitOnceButton({ onPress, onFail, pending, children, className
   return (
     &lt;span className=&quot;kui-doublesubmit&quot;&gt;
       &lt;button type=&quot;button&quot; {...rest} className={`act ${className}`.trim()} aria-disabled={busy || undefined} onClick={() =&gt; void press()}&gt;{busy ? pending : children}&lt;/button&gt;
+      &lt;span className=&quot;vh&quot; role=&quot;status&quot;&gt;{busy ? pending : worked &amp;&amp; done}&lt;/span&gt;
     &lt;/span&gt;
   );
 }</code></pre></div>
@@ -318,7 +326,8 @@ export function SubmitOnceButton({ onPress, onFail, pending, children, className
 .kui-doublesubmit button { font: inherit; cursor: pointer; }
 .kui-doublesubmit .act { border: 1px solid #1f2430; background: #1f2430; color: #fff; border-radius: 6px; padding: 6px 12px; font: 600 12px var(--body); }
 .kui-doublesubmit .act[aria-disabled] { opacity: .7; cursor: progress; }
-.kui-doublesubmit ol { margin: 0; padding: 6px 8px 6px 24px; border: 1px solid #e3e6ec; border-radius: 7px; font: 11px/1.5 var(--mono); overflow: auto; min-height: 0; }</code></pre></div>
+.kui-doublesubmit ol { margin: 0; padding: 6px 8px 6px 24px; border: 1px solid #e3e6ec; border-radius: 7px; font: 11px/1.5 var(--mono); overflow: auto; min-height: 0; }
+.kui-doublesubmit .vh { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }</code></pre></div>
 <p>This is a React 19 component with TypeScript types. It uses only React and plain CSS. The files are yours, so you can change them.</p>
 </div>
 <div data-k-fw="Vue" hidden>
@@ -344,11 +353,11 @@ document.querySelectorAll('.s-dbl:not([data-started])').forEach(demo => {
   // double submit: three quick clicks on each side, a ledger of orders
   (() => {
     const st = demo;
-    $$('.act', st).forEach(btn => { const ol = btn.nextElementSibling, safe = btn.dataset.k === 'yes'; let n = 0, busy = false;
+    $$('.act', st).forEach(btn => { const ol = btn.nextElementSibling, safe = btn.dataset.k === 'yes'; let n = 0, busy = false; const say = $('[role=status]', st);
       btn.addEventListener('click', () => {
-        if (safe) { if (busy) return; busy = true; btn.setAttribute('aria-disabled', 'true'); btn.textContent = 'Paying…'; }
+        if (safe) { if (busy) return; busy = true; btn.setAttribute('aria-disabled', 'true'); btn.textContent = 'Paying…'; say.textContent = 'Paying'; }
         setTimeout(() => { n++; const li = document.createElement('li'); li.textContent = `Order ${1040 + n}, ₹499 charged`; ol.append(li); ol.setAttribute('aria-label', `${n} orders created`);
-          if (safe) { busy = false; btn.removeAttribute('aria-disabled'); btn.textContent = 'Pay ₹499'; } }, 1500); }); });
+          if (safe) { busy = false; btn.removeAttribute('aria-disabled'); btn.textContent = 'Pay ₹499'; say.textContent = 'Paid. ' + li.textContent; } }, 1500); }); });
   })();
 });
 </script>
@@ -361,7 +370,7 @@ function breakBar(stage, id, code) {
   const root = document.createElement('div'); root.className = 'brk'; root.innerHTML = '<div class="brk-bar"><button type="button" class="brk-open" aria-expanded="false">Break it</button></div><p class="brk-say" role="status">Put this demo under stress. The result is measured here, in your browser.</p>';
   const open = root.querySelector('button'), line = root.querySelector('p'); let tool = null, menu = null;
   const load = () => window.kuiBreakIt ? 0 : new Promise((ok, no) => { const s = document.createElement('script'); s.src = '/patterns/break-it.js'; s.onload = ok; s.onerror = () => { s.remove(); no(); }; document.head.append(s); });
-  open.addEventListener('click', async () => { if (!tool) { try { await load(); } catch (_) { root.classList.remove('brk-two'); line.textContent = 'This tool did not load. Check the network, then press the button again.'; return; } root.classList.toggle('brk-two', !!menu); tool = tool || window.kuiBreakIt(stage, id, code, root); } tool(open.ariaExpanded !== 'true'); });
+  open.addEventListener('click', async () => { if (!tool) { try { await load(); } catch (_) { root.classList.remove('brk-two'); line.textContent = 'This tool did not load. Check the network, then press the button again.'; return; } root.classList.toggle('brk-two', !!menu); tool = tool || window.kuiBreakIt(stage, id, () => { const c = code(); return { ...c, css: c.css.replace(/@media \(prefers-reduced-transparency:[^{]*\{[\s\S]*?\n\}\n?/g, '') }; }, root); } tool(open.ariaExpanded !== 'true'); });
   return on => { if (!on) { if (tool) tool(false); if (menu) stage.after(menu); root.remove(); return; }
     menu = stage.parentNode.querySelector('.state-menu'); stage.after(root); if (!menu) return; root.prepend(menu); root.classList.add('brk-two');
     /* "Long text" is in this bar, where it works together with the other stresses. The State menu keeps it in the code and in the prompt */

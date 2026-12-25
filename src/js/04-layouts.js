@@ -53,14 +53,14 @@ on('#g12-btn', 'click', e => { const c = $('#g12-cols'); c.hidden = !c.hidden; e
 })();
 
 // parallax
-(() => { const s = $('#plx'); if (!s) return; const ly = $$('#plx [data-f]');
-  s.addEventListener('scroll', () => { const t = s.scrollTop; ly.forEach(l => l.style.transform = `translateY(${t * l.dataset.f}px)`); }, { passive: true });
+(() => { const s = $('#plx'); if (!s) return; const ly = $$('#plx [data-f]'), calm = matchMedia('(prefers-reduced-motion:reduce)');
+  s.addEventListener('scroll', () => { const t = calm.matches ? 0 : s.scrollTop; ly.forEach(l => l.style.transform = `translateY(${t * l.dataset.f}px)`); }, { passive: true });
 })();
 
 // full-screen snap sections
 (() => { const s = $('#fs'), d = $('#fs-d'); if (!s) return; const n = s.children.length;
-  d.innerHTML = Array.from({ length: n }, (_, i) => `<button aria-label="Section ${i + 1}"></button>`).join(''); const b = [...d.children];
+  d.innerHTML = Array.from({ length: n }, (_, i) => `<button aria-label="${$('b', s.children[i]).textContent}"></button>`).join(''); const b = [...d.children];
   const upd = () => { const i = Math.round(s.scrollTop / s.clientHeight); b.forEach((x, j) => { x.classList.toggle('on', i === j); x.setAttribute('aria-current', i === j); }); };
-  s.addEventListener('scroll', upd, { passive: true }); b.forEach((x, i) => x.addEventListener('click', () => s.scrollTo({ top: i * s.clientHeight, behavior: 'smooth' }))); upd();
+  s.addEventListener('scroll', upd, { passive: true }); b.forEach((x, i) => x.addEventListener('click', () => s.scrollTo({ top: i * s.clientHeight, behavior: matchMedia('(prefers-reduced-motion:reduce)').matches ? 'auto' : 'smooth' }))); upd();
 })();
 

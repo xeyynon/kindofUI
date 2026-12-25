@@ -3,7 +3,6 @@
 .kui-crumbs nav a, .kui-crumbs nav span { min-width: drop; overflow-wrap: drop; }
 .kui-crumbs nav a { color: drop; text-decoration: drop; }
 .kui-crumbs nav a:hover { text-decoration: drop; }
-.kui-crumbs ol { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; margin: 0; padding: 0; list-style: none; }
 .kui-crumbs li { min-width: 0; overflow-wrap: anywhere; }
 .kui-crumbs a { color: #3557e0; text-decoration: none; }
 .kui-crumbs a:hover { text-decoration: underline; }
@@ -14,3 +13,4 @@
 .kui-crumbs.chev li.on { background: #3557e0; color: #fff; }
 .kui-crumbs.chev a { color: inherit; }
 .kui-crumbs.chev a:focus-visible { outline-offset: -1px; }
+.kui-crumbs.chev li::after { content: none; }

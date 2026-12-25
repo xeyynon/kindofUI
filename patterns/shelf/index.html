@@ -94,20 +94,21 @@ body{margin:0;background:var(--k-bg);color:var(--k-fg);font:400 16px/1.6 Figtree
 </style>
 <style>
 /* the tag styles of your page do not change this demo */
-.s-shelf :where(b, i) { all: revert; }
+.s-shelf :where(a, b, i) { all: revert; }
 /* base styles the site gives every demo (scoped to this demo) */
 .s-shelf, .s-shelf *, .s-shelf *::before, .s-shelf *::after { box-sizing: border-box; }
 .s-shelf { position: relative; height: 290px; border-bottom: 1px solid transparent; overflow: hidden auto; overflow-wrap: break-word; font: 15px/1.55 system-ui, sans-serif; color: #1f2430; color-scheme: light; }
 .s-shelf button { font: inherit; cursor: pointer; }
 .s-shelf { background: #141414; color: #fff; padding: 12px 0 4px 14px; display: grid; grid-template-columns: minmax(0,1fr); gap: 12px; align-content: start; font-size: 12px; }
 .s-shelf .rh { display: flex; justify-content: space-between; padding-right: 14px; margin-bottom: 6px; }
-.s-shelf .rh span { color: #aaa; font-size: 11px; }
+.s-shelf .rh a { text-decoration: none; color: #aaa; font-size: 11px; }
 .s-shelf .tk { display: flex; gap: 8px; overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none; padding-right: 14px; }
 .s-shelf .tk::-webkit-scrollbar { display: none; }
 .s-shelf .tk:focus-visible { outline: 2px solid #fff; outline-offset: -2px; }
 .s-shelf .t { flex: 0 0 132px; aspect-ratio: 16/9; border-radius: 6px; scroll-snap-align: start; position: relative; display: flex; align-items: flex-end; padding: 6px; font-weight: 700; font-size: 11px; max-width: 100%; overflow: clip; overflow-wrap: anywhere; }
 .s-shelf .t i { position: absolute; left: 0; bottom: 0; height: 3px; background: #e50914; }
 .s-shelf .tk.p .t { flex-basis: 92px; aspect-ratio: 2/3; }
+.s-shelf .vh { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
 
 </style>
 <style>
@@ -186,8 +187,8 @@ body{margin:0;background:var(--k-bg);color:var(--k-fg);font:400 16px/1.6 Figtree
 <p class="k-lead">Rows of items that scroll sideways, one row per category. They let people browse many items without long pages.</p>
 <div class="k-demo" role="group" aria-label="Live demo: Horizontal scroll rows (shelves)">
 <div class="stage s-shelf">
-    <div><div class="rh"><b>Continue watching</b><span>See all</span></div><div class="tk" role="group" aria-label="Continue watching" tabindex="0"></div></div>
-    <div><div class="rh"><b>Top picks for you</b><span>See all</span></div><div class="tk p" role="group" aria-label="Top picks for you" tabindex="0"></div></div>
+    <div><div class="rh"><b>Continue watching</b><a href="#shelf">See all<span class="vh"> of Continue watching</span></a></div><div class="tk" role="group" aria-label="Continue watching" tabindex="0"></div></div>
+    <div><div class="rh"><b>Top picks for you</b><a href="#shelf">See all<span class="vh"> of Top picks for you</span></a></div><div class="tk p" role="group" aria-label="Top picks for you" tabindex="0"></div></div>
   </div>
 
 </div>
@@ -202,7 +203,7 @@ body{margin:0;background:var(--k-bg);color:var(--k-fg);font:400 16px/1.6 Figtree
 <div><dt>Watch out</dt><dd>Content that needs side-by-side comparison, or that people on a computer must not miss.</dd></div>
 <div><dt>Use something else when</dt><dd><ul><li>People compare the items: <a href="/patterns/datatable">Sortable data table</a></li><li>People know what they want: <a href="/patterns/searchfirst">Search-first navigation</a></li></ul></dd></div>
 <div><dt>Compared side by side</dt><dd><a href="/guides/carousel-or-horizontal-scroll-row">Carousel or horizontal scroll row?</a></dd></div>
-<div><dt>Make it work for everyone</dt><dd><ul><li>Add two arrow buttons to each row. A sideways scroll is hard with a mouse or with weak hands. The demo does not do this yet.</li><li>Make &quot;See all&quot; a real link that names its row, such as &quot;See all top picks&quot;. WCAG 2.2, Link Purpose (In Context) (2.4.4). The demo does not do this yet.</li></ul></dd></div>
+<div><dt>Make it work for everyone</dt><dd><ul><li>Add two arrow buttons to each row. A sideways scroll is hard with a mouse or with weak hands. The demo does not do this yet.</li><li>Make &quot;See all&quot; a real link that names its row, such as &quot;See all top picks&quot;. WCAG 2.2, Link Purpose (In Context) (2.4.4). The demo does this.</li></ul></dd></div>
 <div><dt>Seen in</dt><dd>Netflix, Prime Video, App Store, Spotify.</dd></div>
 <div><dt>Use it in a real product</dt><dd><a href="https://openlibrary.org/" target="_blank" rel="noopener noreferrer">Open Library<span class="k-sr"> (opens in a new tab)</span></a>. Press the arrow at the end of the Trending row. Checked on 2026-12-24.</dd></div>
 <div><dt>Source</dt><dd>Study, <a href="https://www.nngroup.com/articles/horizontal-scrolling/#:~:text=Our%20research%20found%20that%20even%20strong%20cues%20such%20as%20arrows%20frequently%20remain%20unnoticed">Nielsen Norman Group, Beware Horizontal Scrolling and Mimicking Swipe on Desktop</a>: “Our research found that even strong cues such as arrows frequently remain unnoticed.” It backs this warning: “that people on a computer must not miss”. The page is from 2014. It says that people are comfortable with a sideways swipe on phones. Quote found on 24 Dec 2026.</dd></div>
@@ -219,7 +220,7 @@ Use something else when:
 - People know what they want: Search-first navigation
 Make it work for everyone:
 - Add two arrow buttons to each row. A sideways scroll is hard with a mouse or with weak hands. The demo does not do this yet.
-- Make &quot;See all&quot; a real link that names its row, such as &quot;See all top picks&quot;. WCAG 2.2, Link Purpose (In Context) (2.4.4). The demo does not do this yet.
+- Make &quot;See all&quot; a real link that names its row, such as &quot;See all top picks&quot;. WCAG 2.2, Link Purpose (In Context) (2.4.4). The demo does this.
 Seen in: Netflix, Prime Video, App Store, Spotify
 Source: Study, Nielsen Norman Group, &quot;Beware Horizontal Scrolling and Mimicking Swipe on Desktop&quot;: &quot;Our research found that even strong cues such as arrows frequently remain unnoticed.&quot; It backs this warning: &quot;that people on a computer must not miss&quot;. The page is from 2014. It says that people are comfortable with a sideways swipe on phones. https://www.nngroup.com/articles/horizontal-scrolling/ (quote found on 24 Dec 2026)
 Browser support: scrollbar-width (since Dec 2024) is fine in current major browsers but not older ones (Baseline Newly available).
@@ -238,24 +239,25 @@ Use the kindofui reference code below for the look and behaviour. Adapt it to my
 <fieldset class="k-pick" id="k-pick" hidden><legend>Code for</legend><label><input type="radio" name="k-fw" value="HTML" checked><span>HTML</span></label><label><input type="radio" name="k-fw" value="React"><span>React</span></label><label><input type="radio" name="k-fw" value="Vue"><span>Vue</span></label></fieldset>
 <div data-k-fw="HTML">
 <div class="k-code"><div class="k-ch"><h3>HTML</h3><button type="button" class="k-btn" data-k-copy aria-label="Copy HTML">Copy</button></div><pre tabindex="0" role="region" aria-label="HTML"><code>&lt;div class=&quot;stage s-shelf&quot;&gt;
-    &lt;div&gt;&lt;div class=&quot;rh&quot;&gt;&lt;b&gt;Continue watching&lt;/b&gt;&lt;span&gt;See all&lt;/span&gt;&lt;/div&gt;&lt;div class=&quot;tk&quot; role=&quot;group&quot; aria-label=&quot;Continue watching&quot; tabindex=&quot;0&quot;&gt;&lt;/div&gt;&lt;/div&gt;
-    &lt;div&gt;&lt;div class=&quot;rh&quot;&gt;&lt;b&gt;Top picks for you&lt;/b&gt;&lt;span&gt;See all&lt;/span&gt;&lt;/div&gt;&lt;div class=&quot;tk p&quot; role=&quot;group&quot; aria-label=&quot;Top picks for you&quot; tabindex=&quot;0&quot;&gt;&lt;/div&gt;&lt;/div&gt;
+    &lt;div&gt;&lt;div class=&quot;rh&quot;&gt;&lt;b&gt;Continue watching&lt;/b&gt;&lt;a href=&quot;#shelf&quot;&gt;See all&lt;span class=&quot;vh&quot;&gt; of Continue watching&lt;/span&gt;&lt;/a&gt;&lt;/div&gt;&lt;div class=&quot;tk&quot; role=&quot;group&quot; aria-label=&quot;Continue watching&quot; tabindex=&quot;0&quot;&gt;&lt;/div&gt;&lt;/div&gt;
+    &lt;div&gt;&lt;div class=&quot;rh&quot;&gt;&lt;b&gt;Top picks for you&lt;/b&gt;&lt;a href=&quot;#shelf&quot;&gt;See all&lt;span class=&quot;vh&quot;&gt; of Top picks for you&lt;/span&gt;&lt;/a&gt;&lt;/div&gt;&lt;div class=&quot;tk p&quot; role=&quot;group&quot; aria-label=&quot;Top picks for you&quot; tabindex=&quot;0&quot;&gt;&lt;/div&gt;&lt;/div&gt;
   &lt;/div&gt;</code></pre></div>
 <div class="k-code"><div class="k-ch"><h3>CSS</h3><button type="button" class="k-btn" data-k-copy aria-label="Copy CSS">Copy</button></div><pre tabindex="0" role="region" aria-label="CSS"><code>/* the tag styles of your page do not change this demo */
-.s-shelf :where(b, i) { all: revert; }
+.s-shelf :where(a, b, i) { all: revert; }
 /* base styles the site gives every demo (scoped to this demo) */
 .s-shelf, .s-shelf *, .s-shelf *::before, .s-shelf *::after { box-sizing: border-box; }
 .s-shelf { position: relative; height: 290px; border-bottom: 1px solid transparent; overflow: hidden auto; overflow-wrap: break-word; font: 15px/1.55 system-ui, sans-serif; color: #1f2430; color-scheme: light; }
 .s-shelf button { font: inherit; cursor: pointer; }
 .s-shelf { background: #141414; color: #fff; padding: 12px 0 4px 14px; display: grid; grid-template-columns: minmax(0,1fr); gap: 12px; align-content: start; font-size: 12px; }
 .s-shelf .rh { display: flex; justify-content: space-between; padding-right: 14px; margin-bottom: 6px; }
-.s-shelf .rh span { color: #aaa; font-size: 11px; }
+.s-shelf .rh a { text-decoration: none; color: #aaa; font-size: 11px; }
 .s-shelf .tk { display: flex; gap: 8px; overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none; padding-right: 14px; }
 .s-shelf .tk::-webkit-scrollbar { display: none; }
 .s-shelf .tk:focus-visible { outline: 2px solid #fff; outline-offset: -2px; }
 .s-shelf .t { flex: 0 0 132px; aspect-ratio: 16/9; border-radius: 6px; scroll-snap-align: start; position: relative; display: flex; align-items: flex-end; padding: 6px; font-weight: 700; font-size: 11px; max-width: 100%; overflow: clip; overflow-wrap: anywhere; }
 .s-shelf .t i { position: absolute; left: 0; bottom: 0; height: 3px; background: #e50914; }
-.s-shelf .tk.p .t { flex-basis: 92px; aspect-ratio: 2/3; }</code></pre></div>
+.s-shelf .tk.p .t { flex-basis: 92px; aspect-ratio: 2/3; }
+.s-shelf .vh { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }</code></pre></div>
 <div class="k-code"><div class="k-ch"><h3>JavaScript</h3><button type="button" class="k-btn" data-k-copy aria-label="Copy JavaScript">Copy</button></div><pre tabindex="0" role="region" aria-label="JavaScript"><code>document.querySelectorAll('.s-shelf:not([data-started])').forEach(demo =&gt; {
   demo.dataset.started = '';
   const $ = (s, r = demo) =&gt; r.querySelector(s), $$ = (s, r = demo) =&gt; [...r.querySelectorAll(s)];
@@ -279,10 +281,10 @@ const shows = [['Monsoon Diaries', 62, '#7c3aed,#db2777'], ['The Last Over', 30,
 export default function App() {
   return (
     &lt;&gt;
-      &lt;Shelf title=&quot;Continue watching&quot; action={&lt;a href=&quot;#watching&quot;&gt;See all&lt;/a&gt;}&gt;
+      &lt;Shelf title=&quot;Continue watching&quot; action={&lt;a href=&quot;#watching&quot;&gt;See all&lt;span className=&quot;vh&quot;&gt; of Continue watching&lt;/span&gt;&lt;/a&gt;}&gt;
         {shows.map(([name, done, colors]) =&gt; &lt;ShelfItem key={name} title={name} href=&quot;#show&quot; progress={done} background={`linear-gradient(135deg,${colors})`} /&gt;)}
       &lt;/Shelf&gt;
-      &lt;Shelf title=&quot;Top picks for you&quot; action={&lt;a href=&quot;#picks&quot;&gt;See all&lt;/a&gt;} poster&gt;
+      &lt;Shelf title=&quot;Top picks for you&quot; action={&lt;a href=&quot;#picks&quot;&gt;See all&lt;span className=&quot;vh&quot;&gt; of Top picks for you&lt;/span&gt;&lt;/a&gt;} poster&gt;
         {shows.toReversed().map(([name, , colors]) =&gt; &lt;ShelfItem key={name} title={name} href=&quot;#show&quot; background={`linear-gradient(160deg,${colors})`} /&gt;)}
       &lt;/Shelf&gt;
     &lt;/&gt;
@@ -297,7 +299,7 @@ import './shelf.css';
 
 export type ShelfProps = Omit&lt;ComponentProps&lt;'section'&gt;, 'title'&gt; &amp; {
   title: ReactNode;
-  /** On the right of the title, for example a link to all items. */
+  /** On the right of the title, for example a link to all items. Name the row in the link, because each row has one. */
   action?: ReactNode;
   /** High posters in place of wide pictures. */
   poster?: boolean;
@@ -337,16 +339,17 @@ export function ShelfItem({ title, href, background, progress, progressLabel = '
 .kui-shelf, .kui-shelf *, .kui-shelf *::before, .kui-shelf *::after { box-sizing: border-box; }
 .kui-shelf { position: relative; overflow-wrap: break-word; font: 15px/1.55 system-ui, sans-serif; color-scheme: light; background: #141414; color: #fff; padding: 12px 0 4px 14px; display: grid; grid-template-columns: minmax(0,1fr); align-content: start; font-size: 12px; gap: 0; }
 .kui-shelf .rh { display: flex; justify-content: space-between; padding-right: 14px; margin-bottom: 6px; }
-.kui-shelf .rh span { color: #aaa; font-size: 11px; }
+.kui-shelf .rh a { text-decoration: none; color: #aaa; font-size: 11px; }
 .kui-shelf .tk { display: flex; gap: 8px; overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none; padding-right: 14px; list-style: none; margin: 0; padding: 0 14px 8px 0; }
 .kui-shelf .tk::-webkit-scrollbar { display: none; }
 .kui-shelf .tk:focus-visible { outline: 2px solid #8aa2ff; outline-offset: -2px; }
 .kui-shelf .t { flex: 0 0 132px; aspect-ratio: 16/9; border-radius: 6px; scroll-snap-align: start; position: relative; display: flex; align-items: flex-end; padding: 6px; font-weight: 700; font-size: 11px; max-width: 100%; overflow: clip; overflow-wrap: anywhere; color: #fff; text-decoration: none; }
 .kui-shelf .t i { position: absolute; left: 0; bottom: 0; height: 3px; background: #e50914; }
 .kui-shelf .tk.p .t { flex-basis: 92px; aspect-ratio: 2/3; }
-.kui-shelf .rh a { color: inherit; text-decoration: none; }
+.kui-shelf .vh { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
 .kui-shelf .rh a:hover { text-decoration: underline; }
-.kui-shelf a.t:focus-visible { outline: 2px solid #fff; outline-offset: -3px; }</code></pre></div>
+.kui-shelf a.t:focus-visible { outline: 2px solid #fff; outline-offset: -3px; }
+.kui-shelf .rh span { font-size: 11px; }</code></pre></div>
 <p>This is a React 19 component with TypeScript types. It uses only React and plain CSS. The files are yours, so you can change them.</p>
 </div>
 <div data-k-fw="Vue" hidden>
@@ -395,7 +398,7 @@ function breakBar(stage, id, code) {
   const root = document.createElement('div'); root.className = 'brk'; root.innerHTML = '<div class="brk-bar"><button type="button" class="brk-open" aria-expanded="false">Break it</button></div><p class="brk-say" role="status">Put this demo under stress. The result is measured here, in your browser.</p>';
   const open = root.querySelector('button'), line = root.querySelector('p'); let tool = null, menu = null;
   const load = () => window.kuiBreakIt ? 0 : new Promise((ok, no) => { const s = document.createElement('script'); s.src = '/patterns/break-it.js'; s.onload = ok; s.onerror = () => { s.remove(); no(); }; document.head.append(s); });
-  open.addEventListener('click', async () => { if (!tool) { try { await load(); } catch (_) { root.classList.remove('brk-two'); line.textContent = 'This tool did not load. Check the network, then press the button again.'; return; } root.classList.toggle('brk-two', !!menu); tool = tool || window.kuiBreakIt(stage, id, code, root); } tool(open.ariaExpanded !== 'true'); });
+  open.addEventListener('click', async () => { if (!tool) { try { await load(); } catch (_) { root.classList.remove('brk-two'); line.textContent = 'This tool did not load. Check the network, then press the button again.'; return; } root.classList.toggle('brk-two', !!menu); tool = tool || window.kuiBreakIt(stage, id, () => { const c = code(); return { ...c, css: c.css.replace(/@media \(prefers-reduced-transparency:[^{]*\{[\s\S]*?\n\}\n?/g, '') }; }, root); } tool(open.ariaExpanded !== 'true'); });
   return on => { if (!on) { if (tool) tool(false); if (menu) stage.after(menu); root.remove(); return; }
     menu = stage.parentNode.querySelector('.state-menu'); stage.after(root); if (!menu) return; root.prepend(menu); root.classList.add('brk-two');
     /* "Long text" is in this bar, where it works together with the other stresses. The State menu keeps it in the code and in the prompt */

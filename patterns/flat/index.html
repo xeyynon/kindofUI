@@ -156,6 +156,7 @@ body{margin:0;background:var(--k-bg);color:var(--k-fg);font:400 16px/1.6 Figtree
 <div><dt>Use something else when</dt><dd><ul><li>People must see which layer is on top: <a href="/patterns/material">Material Design</a></li><li>The brand must feel soft and playful: <a href="/patterns/clay">Claymorphism</a></li></ul></dd></div>
 <div><dt>Compared side by side</dt><dd><a href="/guides/flat-design-or-material-design">Flat design or Material Design?</a>, <a href="/guides/flat-design-or-minimalism">Flat design or minimalism?</a>, <a href="/guides/skeuomorphism-or-flat-design">Skeuomorphism or flat design?</a></dd></div>
 <div><dt>Make it work for everyone</dt><dd><ul><li>Mark what people can press with a border, an underline or a word. There is no shadow to show it. The demo does not do this yet.</li></ul></dd></div>
+<div><dt>Lowest text contrast in this demo</dt><dd>4.6 to 1 (rule: 4.5).</dd></div>
 <div><dt>Seen in</dt><dd>Windows 8 Metro, early iOS 7, Microsoft Office icons.</dd></div>
 <div><dt>Source</dt><dd>Study, <a href="https://www.nngroup.com/articles/flat-ui-less-attention-cause-uncertainty/#:~:text=UIs%20with%20weak%20signifiers%20required%20more%20user%20effort%20than%20strong%20ones">Nielsen Norman Group, Flat UI Elements Attract Less Attention and Cause Uncertainty</a>: “UIs with weak signifiers required more user effort than strong ones”. It backs this warning: “Controls that do not look clickable”. Quote found on 24 Dec 2026.</dd></div>
 <div><dt>Browser support</dt><dd>Works in all major browsers (Baseline Widely available). Browsers support every web feature that the site found in this code.</dd></div>
@@ -171,6 +172,7 @@ Use something else when:
 - The brand must feel soft and playful: Claymorphism
 Make it work for everyone:
 - Mark what people can press with a border, an underline or a word. There is no shadow to show it. The demo does not do this yet.
+Lowest text contrast in this demo: 4.6 to 1 (rule: 4.5). Measured with nothing pressed, at 1280 and 390 px, in Chromium 158 on Windows, 25 December 2026.
 Seen in: Windows 8 Metro, early iOS 7, Microsoft Office icons
 Source: Study, Nielsen Norman Group, &quot;Flat UI Elements Attract Less Attention and Cause Uncertainty&quot;: &quot;UIs with weak signifiers required more user effort than strong ones&quot;. It backs this warning: &quot;Controls that do not look clickable&quot;. https://www.nngroup.com/articles/flat-ui-less-attention-cause-uncertainty/ (quote found on 24 Dec 2026)
 Browser support: Works in all major browsers (Baseline Widely available). Browsers support every web feature that the site found in this code.
@@ -298,7 +300,7 @@ function breakBar(stage, id, code) {
   const root = document.createElement('div'); root.className = 'brk'; root.innerHTML = '<div class="brk-bar"><button type="button" class="brk-open" aria-expanded="false">Break it</button></div><p class="brk-say" role="status">Put this demo under stress. The result is measured here, in your browser.</p>';
   const open = root.querySelector('button'), line = root.querySelector('p'); let tool = null, menu = null;
   const load = () => window.kuiBreakIt ? 0 : new Promise((ok, no) => { const s = document.createElement('script'); s.src = '/patterns/break-it.js'; s.onload = ok; s.onerror = () => { s.remove(); no(); }; document.head.append(s); });
-  open.addEventListener('click', async () => { if (!tool) { try { await load(); } catch (_) { root.classList.remove('brk-two'); line.textContent = 'This tool did not load. Check the network, then press the button again.'; return; } root.classList.toggle('brk-two', !!menu); tool = tool || window.kuiBreakIt(stage, id, code, root); } tool(open.ariaExpanded !== 'true'); });
+  open.addEventListener('click', async () => { if (!tool) { try { await load(); } catch (_) { root.classList.remove('brk-two'); line.textContent = 'This tool did not load. Check the network, then press the button again.'; return; } root.classList.toggle('brk-two', !!menu); tool = tool || window.kuiBreakIt(stage, id, () => { const c = code(); return { ...c, css: c.css.replace(/@media \(prefers-reduced-transparency:[^{]*\{[\s\S]*?\n\}\n?/g, '') }; }, root); } tool(open.ariaExpanded !== 'true'); });
   return on => { if (!on) { if (tool) tool(false); if (menu) stage.after(menu); root.remove(); return; }
     menu = stage.parentNode.querySelector('.state-menu'); stage.after(root); if (!menu) return; root.prepend(menu); root.classList.add('brk-two');
     /* "Long text" is in this bar, where it works together with the other stresses. The State menu keeps it in the code and in the prompt */

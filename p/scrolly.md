@@ -13,7 +13,7 @@ A visual stays pinned while text scrolls past it, and the visual changes with ea
   - Each point needs its own full screen: [Full-screen sections (scroll snap)](fullscreen.md)
 - **Make it work for everyone:**
   - Tell the whole story in the text. The picture only helps. WCAG 2.2, Non-text Content (1.1.1). The demo does this.
-  - Change the picture at once, with no movement, for people who ask for less motion. This site does it for the demo, but the copied code does not.
+  - Change the picture at once, with no movement, for people who ask for less motion. The demo does this.
 - **Seen in:** NYT and Guardian data stories, Apple AirPods pages
 - **Use it in a real product:** [The Pudding](https://pudding.cool/2017/05/song-repetition/). On a wide screen, scroll slowly past the first chart. Checked on 2026-12-24.
 - **Source (study):** [Méndez and Such, 2026, Scrollytelling as an Alternative Format for Privacy Policies](https://arxiv.org/abs/2603.04367#:~:text=yielding%20higher%20engagement%2C%20lower%20cognitive%20load): "yielding higher engagement, lower cognitive load". It backs this use: "Data stories, product launches, explainers". The test compared it with plain text, for a privacy policy, with 454 people. People did not understand more. Quote found on 2026-12-24.
@@ -31,7 +31,7 @@ Use something else when:
 - Each point needs its own full screen: Full-screen sections (scroll snap)
 Make it work for everyone:
 - Tell the whole story in the text. The picture only helps. WCAG 2.2, Non-text Content (1.1.1). The demo does this.
-- Change the picture at once, with no movement, for people who ask for less motion. This site does it for the demo, but the copied code does not.
+- Change the picture at once, with no movement, for people who ask for less motion. The demo does this.
 Seen in: NYT and Guardian data stories, Apple AirPods pages
 Source: Study, Méndez and Such, 2026, "Scrollytelling as an Alternative Format for Privacy Policies": "yielding higher engagement, lower cognitive load". It backs this use: "Data stories, product launches, explainers". The test compared it with plain text, for a privacy policy, with 454 people. People did not understand more. https://arxiv.org/abs/2603.04367 (quote found on 24 Dec 2026)
 Browser support: Works in all major browsers (Baseline Widely available). Browsers support every web feature that the site found in this code.
@@ -79,11 +79,15 @@ Copy and adapt the code. Most of the CSS applies only to this demo. Your page sh
 .s-scrolly .vis { display: grid; place-items: center; border-right: 1px solid #1e293b; }
 .s-scrolly .dot { width: 70px; height: 70px; border-radius: 50%; background: #38bdf8; transition: all .5s; display: grid; place-items: center; font: 700 12px var(--mono); color: #0f172a; }
 .s-scrolly .steps { overflow-y: auto; padding: 0 14px; }
+.s-scrolly .steps:focus-visible { outline: 2px solid #8aa2ff; outline-offset: -6px; }
 .s-scrolly .step { min-height: 200px; display: flex; align-items: center; font-size: 13px; color: #718199; transition: color .3s; }
 .s-scrolly .step.on { color: #fff; }
 .s-scrolly .step:first-child { min-height: 150px; }
 .s-scrolly .step:last-child { min-height: 240px; }
 .s-scrolly .hint { position: absolute; bottom: 8px; left: 0; width: 50%; text-align: center; font: 9.5px var(--mono); color: #718199; }
+@media (prefers-reduced-motion:reduce) {
+  .s-scrolly .dot,.s-scrolly .step { transition: none; }
+}
 ```
 
 ### JavaScript

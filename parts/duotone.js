@@ -3,7 +3,7 @@
 // Use it as <kui-duotone></kui-duotone>. To change the text or the look, edit "html" and "css" below, then reload the page.
 {
 const html = `
-<div class="stage s-duo"><span class="ph"></span><span class="o1"></span><span class="o2"></span><div class="tx"><small>YOUR 2026</small><h4 role="none">412 hours<br>of music</h4></div></div>
+<div class="stage s-duo"><span class="ph"></span><span class="o1"></span><span class="o2"></span><div class="tx"><small>YOUR 2026</small><h4>412 hours<br>of music</h4></div></div>
 `;
 
 const css = `

@@ -4,7 +4,7 @@
 {
 const html = `
 <div class="stage s-pq" tabindex="0" role="region" aria-label="Article with a pull quote">
-    <h4 role="none">The last night train</h4>
+    <h4>The last night train</h4>
     <p class="by">Text by Leela Menon</p>
     <div class="ar"><p>For forty years the 23:10 brought the fish to the market and the students home. In spring it will stop. The rail company says that eleven people a night are not enough.</p>
     <p class="pq" aria-hidden="true">I have never met a stranger on this train.</p>

@@ -13,7 +13,7 @@ A bell with an unread count opens a panel of recent activity. Unread items have 
   - A number or a status is enough: [Badge](badge.md)
 - **Make it work for everyone:**
   - Put the number of unread messages in the name of the bell. WCAG 2.2, Name, Role, Value (4.1.2). The demo does this.
-  - Mark each unread message with a word too. A tint and a dot say nothing to screen readers. WCAG 2.2, Info and Relationships (1.3.1). The demo does not do this yet.
+  - Mark each unread message with a word too. A tint and a dot say nothing to screen readers. WCAG 2.2, Info and Relationships (1.3.1). The demo does this.
 - **Seen in:** GitHub, LinkedIn, Slack, Figma
 - **Use it in a real product:** [Home Assistant](https://demo.home-assistant.io/). On a wide screen, press the bell at the bottom left. Checked on 2026-12-24.
 - **Source (platform guide):** [Apple, Managing notifications](https://developer.apple.com/design/human-interface-guidelines/managing-notifications): "Don’t use notifications to send marketing or promotional content". It backs this warning: "Marketing noise, and alerts during quiet hours". Apple allows it when people agree to it. The page is not our source for quiet hours. Quote found on 2026-12-24.
@@ -47,7 +47,7 @@ Use something else when:
 - A number or a status is enough: Badge
 Make it work for everyone:
 - Put the number of unread messages in the name of the bell. WCAG 2.2, Name, Role, Value (4.1.2). The demo does this.
-- Mark each unread message with a word too. A tint and a dot say nothing to screen readers. WCAG 2.2, Info and Relationships (1.3.1). The demo does not do this yet.
+- Mark each unread message with a word too. A tint and a dot say nothing to screen readers. WCAG 2.2, Info and Relationships (1.3.1). The demo does this.
 Seen in: GitHub, LinkedIn, Slack, Figma
 Source: Platform guide, Apple, "Managing notifications": "Don’t use notifications to send marketing or promotional content". It backs this warning: "Marketing noise, and alerts during quiet hours". Apple allows it when people agree to it. The page is not our source for quiet hours. https://developer.apple.com/design/human-interface-guidelines/managing-notifications (quote found on 24 Dec 2026)
 Browser support: Works in all major browsers (Baseline Widely available). Browsers support every web feature that the site found in this code.
@@ -87,9 +87,9 @@ Copy and adapt the code. Most of the CSS applies only to this demo. Your page sh
     <div class="tb"><b>Workspace</b><button class="bell" id="ntf-b" aria-expanded="true" aria-label="Notifications, 3 unread"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M6 16V11a6 6 0 0 1 12 0v5l2 2H4z"></path><path d="M10 20a2 2 0 0 0 4 0"></path></svg><span class="bdg" id="ntf-c">3</span></button></div>
     <div class="pnl" id="ntf-p">
       <div class="ph"><b>Notifications</b><button id="ntf-r">Mark all as read</button></div>
-      <div class="nt un"><i style="background:#f59e0b;color:#151821">AK</i><span><span><b>Ananya</b> commented on <b>Pricing page</b></span><small>2 min ago</small></span></div>
-      <div class="nt un"><i style="background:#047857">RS</i><span><span><b>Rohan</b> assigned you <b>Fix login timeout</b></span><small>18 min ago</small></span></div>
-      <div class="nt un"><i style="background:#7c3aed">ZK</i><span><span><b>Zoya</b> mentioned you in <b># design</b></span><small>1 hr ago</small></span></div>
+      <div class="nt un"><i style="background:#f59e0b;color:#151821">AK</i><span><span><span class="vh">Unread. </span><b>Ananya</b> commented on <b>Pricing page</b></span><small>2 min ago</small></span></div>
+      <div class="nt un"><i style="background:#047857">RS</i><span><span><span class="vh">Unread. </span><b>Rohan</b> assigned you <b>Fix login timeout</b></span><small>18 min ago</small></span></div>
+      <div class="nt un"><i style="background:#7c3aed">ZK</i><span><span><span class="vh">Unread. </span><b>Zoya</b> mentioned you in <b># design</b></span><small>1 hr ago</small></span></div>
       <div class="nt"><i style="background:#64748b">KS</i><span><span><b>Kabir</b> shared <b>Q4 plan</b></span><small>Yesterday</small></span></div>
     </div>
   </div>
@@ -120,6 +120,7 @@ Copy and adapt the code. Most of the CSS applies only to this demo. Your page sh
 .s-ntf .nt i { width: 26px; height: 26px; border-radius: 50%; flex: none; color: #fff; font: 700 9px var(--body); font-style: normal; display: grid; place-items: center; }
 .s-ntf .nt>span { display: grid; padding-right: 14px; min-width: 0; overflow-wrap: anywhere; }
 .s-ntf small { color: #6e6e6e; font-size: 10px; }
+.s-ntf .vh { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
 ```
 
 ### JavaScript
@@ -139,6 +140,6 @@ document.querySelectorAll('.s-ntf:not([data-started])').forEach(demo => {
   // notifications
   on('#ntf-b', 'click', e => { const p = $('#ntf-p'); p.hidden = !p.hidden; e.currentTarget.setAttribute('aria-expanded', !p.hidden); });
 
-  on('#ntf-r', 'click', () => { $$('.s-ntf .nt.un').forEach(n => n.classList.remove('un')); $('#ntf-c').hidden = true; $('#ntf-b').setAttribute('aria-label', 'Notifications, none unread'); });
+  on('#ntf-r', 'click', () => { $$('.s-ntf .nt.un').forEach(n=>{n.classList.remove('un');$('.vh',n).remove()}); $('#ntf-c').hidden = true; $('#ntf-b').setAttribute('aria-label', 'Notifications, none unread'); });
 });
 ```

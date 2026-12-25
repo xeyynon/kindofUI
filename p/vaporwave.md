@@ -13,6 +13,7 @@ Pink and teal sunsets, striped suns, checkerboard floors, wide-spaced letters an
   - You want a dark city that glows: [Cyberpunk / synthwave neon](neon.md)
 - **Make it work for everyone:**
   - Make wide letters with the CSS letter-spacing property. Special wide characters are not normal letters for search and screen readers. The demo does not do this yet.
+- **Lowest text contrast in this demo:** 1.8 to 1 (rule for large text: 3). These texts are under the rule: "ＶＡＰＯＲＷＡＶＥ" (1.8 to 1) and "ｍａｌｌ ｓｏｆｔ ９５" (2.2 to 1, rule: 4.5). Measured with nothing pressed, at 1280 and 390 px, in Chromium 158 on Windows, 25 December 2026.
 - **Seen in:** Macintosh Plus's Floral Shoppe, Eccojams Vol. 1, MTV's 2015 on-air look
 - **Source (origin):** [AIGA Eye on Design, Vaporwave is Dead, Long Live Vaporwave](https://eyeondesign.aiga.org/vaporwave-is-dead-long-live-vaporwave/#:~:text=gradients%20in%20soothing%20variations%20of%20pink%20and%20teal): "gradients in soothing variations of pink and teal". It backs: "Pink and teal sunsets". Quote found on 2026-12-24.
 - **About the source:** The source tells where this comes from. The advice is our opinion.
@@ -30,6 +31,7 @@ Use something else when:
 - You want a dark city that glows: Cyberpunk / synthwave neon
 Make it work for everyone:
 - Make wide letters with the CSS letter-spacing property. Special wide characters are not normal letters for search and screen readers. The demo does not do this yet.
+Lowest text contrast in this demo: 1.8 to 1 (rule for large text: 3). These texts are under the rule: "ＶＡＰＯＲＷＡＶＥ" (1.8 to 1) and "ｍａｌｌ ｓｏｆｔ ９５" (2.2 to 1, rule: 4.5). Measured with nothing pressed, at 1280 and 390 px, in Chromium 158 on Windows, 25 December 2026.
 Seen in: Macintosh Plus's Floral Shoppe, Eccojams Vol. 1, MTV's 2015 on-air look
 Source: Origin, AIGA Eye on Design, "Vaporwave is Dead, Long Live Vaporwave": "gradients in soothing variations of pink and teal". It backs: "Pink and teal sunsets". https://eyeondesign.aiga.org/vaporwave-is-dead-long-live-vaporwave/ (quote found on 24 Dec 2026) The source tells where this comes from. The advice is our opinion.
 Browser support: Works in all major browsers (Baseline Widely available). Browsers support every web feature that the site found in this code.
@@ -52,7 +54,7 @@ Copy and adapt the code. The CSS applies only to this demo. It does not change t
 ### HTML
 
 ```html
-<div class="stage s-vap"><span class="sky"></span><span class="sun"></span><span class="fl"></span><h4 role="none">ＶＡＰＯＲＷＡＶＥ</h4><span class="sub">ｍａｌｌ ｓｏｆｔ ９５</span></div>
+<div class="stage s-vap"><span class="sky"></span><span class="sun"></span><span class="fl"></span><h4>ＶＡＰＯＲＷＡＶＥ</h4><span class="sub">ｍａｌｌ ｓｏｆｔ ９５</span></div>
 ```
 
 ### CSS

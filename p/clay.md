@@ -13,6 +13,7 @@ Puffy, inflated shapes with big rounded corners, soft outer shadows and inner hi
   - The brand is about nature, not play: [Organic / biophilic](organic.md)
 - **Make it work for everyone:**
   - Use dark text on the pastel shapes. White text on them is often too pale. WCAG 2.2, Contrast (Minimum) (1.4.3). The demo does this.
+- **Lowest text contrast in this demo:** 4.7 to 1 (rule: 4.5). Measured with nothing pressed, at 1280 and 390 px, in Chromium 158 on Windows, 25 December 2026.
 - **Seen in:** Pitch key visuals, Icons8 illustrations, Meta Horizon Worlds
 - **Source (origin):** [Smashing Magazine, Claymorphism: Will It Stick Around?](https://www.smashingmagazine.com/2022/03/claymorphism-css-ui-design-trend/#:~:text=this%20term%20was%20coined%20by%20Michal%20Malewicz): "this term was coined by Michal Malewicz".  Quote found on 2026-12-24.
 - **About the source:** The source tells where this comes from. The advice is our opinion.
@@ -30,6 +31,7 @@ Use something else when:
 - The brand is about nature, not play: Organic / biophilic
 Make it work for everyone:
 - Use dark text on the pastel shapes. White text on them is often too pale. WCAG 2.2, Contrast (Minimum) (1.4.3). The demo does this.
+Lowest text contrast in this demo: 4.7 to 1 (rule: 4.5). Measured with nothing pressed, at 1280 and 390 px, in Chromium 158 on Windows, 25 December 2026.
 Seen in: Pitch key visuals, Icons8 illustrations, Meta Horizon Worlds
 Source: Origin, Smashing Magazine, "Claymorphism: Will It Stick Around?": "this term was coined by Michal Malewicz". https://www.smashingmagazine.com/2022/03/claymorphism-css-ui-design-trend/ (quote found on 24 Dec 2026) The source tells where this comes from. The advice is our opinion.
 Browser support: Works in all major browsers (Baseline Widely available). Browsers support every web feature that the site found in this code.

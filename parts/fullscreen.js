@@ -24,6 +24,7 @@ const css = `
 .s-fs { color: #fff; }
 .s-fs .scr { position: absolute; inset: 0; overflow-y: auto; scroll-snap-type: y mandatory; scrollbar-width: none; }
 .s-fs .scr::-webkit-scrollbar { display: none; }
+.s-fs .scr:focus-visible { background: #0f172a; outline: 2px solid #fff; outline-offset: -6px; }
 .s-fs .scr > div { height: 100%; scroll-snap-align: start; display: grid; place-content: center; justify-items: center; gap: 4px; text-align: center; }
 .s-fs .scr b { font: 800 34px var(--display); }
 .s-fs .scr span { font-size: 13px; opacity: .85; }
@@ -45,9 +46,9 @@ document.querySelectorAll('.s-fs:not([data-started])').forEach(demo => {
 
   // full-screen snap sections
   (() => { const s = $('#fs'), d = $('#fs-d'); if (!s) return; const n = s.children.length;
-    d.innerHTML = Array.from({ length: n }, (_, i) => `<button aria-label="Section ${i + 1}"></button>`).join(''); const b = [...d.children];
+    d.innerHTML = Array.from({ length: n }, (_, i) => `<button aria-label="${$('b', s.children[i]).textContent}"></button>`).join(''); const b = [...d.children];
     const upd = () => { const i = Math.round(s.scrollTop / s.clientHeight); b.forEach((x, j) => { x.classList.toggle('on', i === j); x.setAttribute('aria-current', i === j); }); };
-    s.addEventListener('scroll', upd, { passive: true }); b.forEach((x, i) => x.addEventListener('click', () => s.scrollTo({ top: i * s.clientHeight, behavior: 'smooth' }))); upd();
+    s.addEventListener('scroll', upd, { passive: true }); b.forEach((x, i) => x.addEventListener('click', () => s.scrollTo({ top: i * s.clientHeight, behavior: matchMedia('(prefers-reduced-motion:reduce)').matches ? 'auto' : 'smooth' }))); upd();
   })();
 });
 }

@@ -159,6 +159,7 @@ body{margin:0;background:var(--k-bg);color:var(--k-fg);font:400 16px/1.6 Figtree
 <div><dt>Use something else when</dt><dd><ul><li>The product must feel calm, such as a bank: <a href="/patterns/minimal">Minimalism</a></li><li>You want a raw page with almost no style: <a href="/patterns/brutal">Brutalism</a></li></ul></dd></div>
 <div><dt>Compared side by side</dt><dd><a href="/guides/neo-brutalism-or-brutalism">Neo-brutalism or brutalism?</a></dd></div>
 <div><dt>Make it work for everyone</dt><dd><ul><li>Make the focus ring different from the thick black border. Else people do not see where they are. WCAG 2.2, Focus Visible (2.4.7).</li></ul></dd></div>
+<div><dt>Lowest text contrast in this demo</dt><dd>7.8 to 1 (rule: 4.5).</dd></div>
 <div><dt>Based on</dt><dd>NN/g, Neobrutalism (2025).</dd></div>
 <div><dt>Source</dt><dd>Expert advice, <a href="https://www.nngroup.com/articles/neobrutalism/#:~:text=It%20incorporates%20solid%2C%20single%2Dcolor%20shadows">Nielsen Norman Group, Neobrutalism: Definition and Best Practices</a>: “It incorporates solid, single-color shadows”. It backs: “hard offset shadows with no blur”. It describes the look. The advice is our opinion. Quote found on 24 Dec 2026.</dd></div>
 <div><dt>Browser support</dt><dd>Works in all major browsers (Baseline Widely available). Browsers support every web feature that the site found in this code.</dd></div>
@@ -174,6 +175,7 @@ Use something else when:
 - You want a raw page with almost no style: Brutalism
 Make it work for everyone:
 - Make the focus ring different from the thick black border. Else people do not see where they are. WCAG 2.2, Focus Visible (2.4.7).
+Lowest text contrast in this demo: 7.8 to 1 (rule: 4.5). Measured with nothing pressed, at 1280 and 390 px, in Chromium 158 on Windows, 25 December 2026.
 Based on: NN/g, Neobrutalism (2025)
 Source: Expert advice, Nielsen Norman Group, &quot;Neobrutalism: Definition and Best Practices&quot;: &quot;It incorporates solid, single-color shadows&quot;. It backs: &quot;hard offset shadows with no blur&quot;. It describes the look. The advice is our opinion. https://www.nngroup.com/articles/neobrutalism/ (quote found on 24 Dec 2026)
 Browser support: Works in all major browsers (Baseline Widely available). Browsers support every web feature that the site found in this code.
@@ -193,7 +195,7 @@ Use the kindofui reference code below for the look and behaviour. Adapt it to my
 <div data-k-fw="HTML">
 <div class="k-code"><div class="k-ch"><h3>HTML</h3><button type="button" class="k-btn" data-k-copy aria-label="Copy HTML">Copy</button></div><pre tabindex="0" role="region" aria-label="HTML"><code>&lt;div class=&quot;stage s-nb&quot;&gt;
     &lt;div class=&quot;card&quot;&gt;
-      &lt;h4 role=&quot;none&quot;&gt;Sell your stuff online.&lt;/h4&gt;
+      &lt;h4&gt;Sell your stuff online.&lt;/h4&gt;
       &lt;div class=&quot;row&quot;&gt;&lt;span class=&quot;tag&quot;&gt;No code&lt;/span&gt;&lt;span class=&quot;tag&quot; style=&quot;background:#7cf5c8&quot;&gt;0% setup fee&lt;/span&gt;&lt;/div&gt;
     &lt;/div&gt;
     &lt;div class=&quot;row&quot;&gt;&lt;button&gt;Start selling&lt;/button&gt;&lt;button class=&quot;alt&quot;&gt;See pricing&lt;/button&gt;&lt;/div&gt;
@@ -304,7 +306,7 @@ function breakBar(stage, id, code) {
   const root = document.createElement('div'); root.className = 'brk'; root.innerHTML = '<div class="brk-bar"><button type="button" class="brk-open" aria-expanded="false">Break it</button></div><p class="brk-say" role="status">Put this demo under stress. The result is measured here, in your browser.</p>';
   const open = root.querySelector('button'), line = root.querySelector('p'); let tool = null, menu = null;
   const load = () => window.kuiBreakIt ? 0 : new Promise((ok, no) => { const s = document.createElement('script'); s.src = '/patterns/break-it.js'; s.onload = ok; s.onerror = () => { s.remove(); no(); }; document.head.append(s); });
-  open.addEventListener('click', async () => { if (!tool) { try { await load(); } catch (_) { root.classList.remove('brk-two'); line.textContent = 'This tool did not load. Check the network, then press the button again.'; return; } root.classList.toggle('brk-two', !!menu); tool = tool || window.kuiBreakIt(stage, id, code, root); } tool(open.ariaExpanded !== 'true'); });
+  open.addEventListener('click', async () => { if (!tool) { try { await load(); } catch (_) { root.classList.remove('brk-two'); line.textContent = 'This tool did not load. Check the network, then press the button again.'; return; } root.classList.toggle('brk-two', !!menu); tool = tool || window.kuiBreakIt(stage, id, () => { const c = code(); return { ...c, css: c.css.replace(/@media \(prefers-reduced-transparency:[^{]*\{[\s\S]*?\n\}\n?/g, '') }; }, root); } tool(open.ariaExpanded !== 'true'); });
   return on => { if (!on) { if (tool) tool(false); if (menu) stage.after(menu); root.remove(); return; }
     menu = stage.parentNode.querySelector('.state-menu'); stage.after(root); if (!menu) return; root.prepend(menu); root.classList.add('brk-two');
     /* "Long text" is in this bar, where it works together with the other stresses. The State menu keeps it in the code and in the prompt */

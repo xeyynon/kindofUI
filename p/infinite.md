@@ -13,8 +13,8 @@ Infinite scroll loads more items when you reach the bottom. It is good when peop
   - People look for one item that they know: [Search-first navigation](searchfirst.md)
   - People narrow a large set of results: [Faceted search & filters](facets.md)
 - **Make it work for everyone:**
-  - Mark the current page number with aria-current. Name the arrows "Previous page" and "Next page". WCAG 2.2, Name, Role, Value (4.1.2). The demo does not do this yet.
-  - In an endless feed, give each item its place in the feed with aria-posinset. ARIA APG, Feed. The demo does not do this yet.
+  - Mark the current page number with aria-current. Name the arrows "Previous page" and "Next page". WCAG 2.2, Name, Role, Value (4.1.2). The demo does this.
+  - In an endless feed, give each item its place in the feed with aria-posinset. ARIA APG, Feed. The demo does this.
   - Put important links above an endless list, not only in the footer. People may never reach the footer.
 - **Seen in:** Instagram and X feeds (infinite), Google results and Amazon (pages)
 - **Use it in a real product:** [Discourse Meta](https://meta.discourse.org/latest). Scroll to the end of the topic list and wait a moment. Checked on 2026-12-24.
@@ -30,6 +30,14 @@ Infinite scroll loads more items when you reach the bottom. It is good when peop
 - **Long text.** Must stay: the full title of each item. The person can: read it all.
 - **Offline.** Must stay: the items that are here. The person can: read them, or try again. Example text: "You are offline. These items stay here." Button: "Try again".
 
+## Keys, tested
+
+- **Page Down:** Goes to the next item. (W3C: optional)
+- **Page Up:** Goes to the item before it. (W3C: optional)
+- **Control+End:** Leaves the list, so the next Tab goes on after it. (W3C: optional)
+
+Real key presses in Chromium 158 on Windows, 25 December 2026. Not tested: other browsers and screen readers. W3C guide: [Feed](https://www.w3.org/WAI/ARIA/apg/patterns/feed/).
+
 ## Prompt for an AI assistant
 
 Build this UI pattern for my app: Infinite scroll vs pagination.
@@ -42,8 +50,8 @@ Use something else when:
 - People look for one item that they know: Search-first navigation
 - People narrow a large set of results: Faceted search & filters
 Make it work for everyone:
-- Mark the current page number with aria-current. Name the arrows "Previous page" and "Next page". WCAG 2.2, Name, Role, Value (4.1.2). The demo does not do this yet.
-- In an endless feed, give each item its place in the feed with aria-posinset. ARIA APG, Feed. The demo does not do this yet.
+- Mark the current page number with aria-current. Name the arrows "Previous page" and "Next page". WCAG 2.2, Name, Role, Value (4.1.2). The demo does this.
+- In an endless feed, give each item its place in the feed with aria-posinset. ARIA APG, Feed. The demo does this.
 - Put important links above an endless list, not only in the footer. People may never reach the footer.
 Seen in: Instagram and X feeds (infinite), Google results and Amazon (pages)
 Source: Expert advice, Nielsen Norman Group, "Infinite Scrolling: When to Use It, When to Avoid It": "it is hard to remember the location of any specific item and return to it". It backs this warning: "anything people return to". https://www.nngroup.com/articles/infinite-scrolling-tips/ (quote found on 24 Dec 2026)
@@ -59,6 +67,12 @@ Requirements:
 7. Target browsers: use web features that are Baseline Widely available. If you use newer ones (see Browser support), add a fallback.
 
 Use the kindofui reference code below for the look and behaviour. Adapt it to my project. Do not paste it as is.
+
+Must do with the keyboard:
+- Page Down: Goes to the next item. (W3C: optional)
+- Page Up: Goes to the item before it. (W3C: optional)
+- Control+End: Leaves the list, so the next Tab goes on after it. (W3C: optional)
+Real key presses in Chromium 158 on Windows, 25 December 2026. Not tested: other browsers and screen readers.
 
 States to build. In each one, the first part must stay on the screen, and the second part is what the person can do next:
 - Empty: the items. The end of the list is clear. Next: go back to the top. Example text: "You have seen all the items." Button: "Back to the top".
@@ -76,7 +90,7 @@ Copy and adapt the code. Most of the CSS applies only to this demo. Your page sh
 
 ```html
 <div class="stage s-inf">
-    <div class="col"><span class="lbl">Infinite scroll</span><div class="feed" id="inf-feed" tabindex="0" role="region" aria-label="Feed"></div><span class="ld">↓ scroll for more</span></div>
+    <div class="col"><span class="lbl">Infinite scroll</span><div class="feed" id="inf-feed" role="feed" aria-label="Notes"></div><span class="ld">↓ scroll for more</span></div>
     <div class="col"><span class="lbl">Pagination</span><div class="feed" id="pg-feed"></div><div class="pg" id="pg-btns"></div></div>
   </div>
 ```
@@ -101,6 +115,7 @@ Copy and adapt the code. Most of the CSS applies only to this demo. Your page sh
 .s-inf .pg { display: flex; gap: 4px; justify-content: center; }
 .s-inf .pg button { border: 1px solid #d6dae1; background: #fff; border-radius: 5px; min-width: 24px; height: 24px; font-size: 11px; }
 .s-inf .pg button.on { background: #3557e0; color: #fff; border-color: #3557e0; }
+.s-inf .it:focus-visible { outline: 2px solid #3557e0; outline-offset: -2px; }
 ```
 
 ### JavaScript
@@ -118,8 +133,13 @@ document.querySelectorAll('.s-inf:not([data-started])').forEach(demo => {
   // infinite + pagination
   const titles=['Morning standup notes','Hiring plan for Q1','Logo feedback round','Pricing page draft','Customer interview #12','Sprint retro','Bug: login timeout','Launch checklist','Holiday calendar','API rate limits','Design crit recap','Onboarding emails'];
   const feed=$('#inf-feed');let n=0;
-  function more(k){for(let i=0;i<k&&n<60;i++,n++){const d=document.createElement('div');d.className='it';d.textContent=`#${n+1} ${titles[n%titles.length]}`;feed.appendChild(d)}}
+  function more(k){for(let i=0;i<k&&n<60;i++,n++){const d=document.createElement('div');d.className='it';d.textContent=`#${n+1} ${titles[n%titles.length]}`;d.setAttribute('role','article');d.setAttribute('aria-label',d.textContent);d.setAttribute('aria-posinset',n+1);d.setAttribute('aria-setsize',60);d.tabIndex=n?-1:0;feed.appendChild(d)}}
   more(8);feed.addEventListener('scroll',()=>{if(feed.scrollTop+feed.clientHeight>feed.scrollHeight-20)more(5)},{passive:true});
+
+  // keys of a feed: Page Down and Page Up go to the next and the previous item, Control+End leaves the list
+  const toItem=d=>{if(!d||d.className!=='it')return;[...feed.children].forEach(x=>{x.tabIndex=x===d?0:-1});d.focus()};
+  feed.addEventListener('focusin',e=>{if(e.target.tabIndex<0)toItem(e.target)});
+  feed.addEventListener('keydown',e=>{const d=document.activeElement;if(e.key==='PageDown'){e.preventDefault();if(!d.nextElementSibling)more(5);toItem(d.nextElementSibling)}else if(e.key==='PageUp'){e.preventDefault();toItem(d.previousElementSibling)}else if(e.key==='End'&&e.ctrlKey){e.preventDefault();$('#pg-btns button').focus()}});
   const pf=$('#pg-feed'),pb=$('#pg-btns');let pgi=0;
   function rp(){pf.innerHTML=Array.from({length:5},(_,i)=>{const k=pgi*5+i;return `<div class="it">#${k+1} ${titles[k%titles.length]}</div>`}).join('');
     pb.innerHTML=['‹',1,2,3,'›'].map(x=>`<button class="${x===pgi+1?'on':''}"${x===pgi+1?' aria-current="page"':''} data-p="${x}"${x==='‹'?' aria-label="Previous page"':x==='›'?' aria-label="Next page"':''}>${x}</button>`).join('')}

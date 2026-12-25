@@ -7,6 +7,7 @@ const html = `
     <span class="hint">drag a card left or right</span>
     <div class="deck" id="deck"></div>
     <div class="acts"><button id="sw-no" aria-label="Skip">✕</button><button id="sw-yes" aria-label="Like" style="color:#e11d48">♥</button></div>
+    <span class="vh" role="status"></span>
   </div>
 `;
 
@@ -30,6 +31,7 @@ const css = `
 .s-swipe .acts { position: absolute; bottom: 10px; left: 0; right: 0; display: flex; justify-content: center; gap: 14px; }
 .s-swipe .acts button { width: 38px; height: 38px; border-radius: 50%; border: 0; background: #fff; box-shadow: 0 3px 8px rgba(0,0,0,.15); font-size: 16px; }
 .s-swipe .hint { position: absolute; top: 8px; left: 0; right: 0; text-align: center; font: 10px var(--mono); color: #9f1239; }
+.s-swipe .vh { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
 `;
 
 // The script of the pattern, the same as on its page. Here, "document" is only this copy.
@@ -46,9 +48,10 @@ document.querySelectorAll('.s-swipe:not([data-started])').forEach(demo => {
   // swipe deck
   const people=[['Ishita, 26','Loves trekking',"#f472b6,#be185d"],['Aarav, 28','Coffee and code',"#60a5fa,#1d4ed8"],['Zoya, 25','Painter',"#fbbf24,#ea580c"],['Vikram, 29','Plays the tabla',"#34d399,#047857"]];
   const deck=$('#deck');
-  function fill(){deck.innerHTML='';people.slice().reverse().forEach(p=>{const c=document.createElement('div');c.className='sc';c.style.background=`linear-gradient(160deg,${p[2]})`;c.innerHTML=`${p[0]}<small>${p[1]}</small>`;deck.appendChild(c);drag(c)})}
+  function fill(){deck.innerHTML='';people.slice().reverse().forEach(p=>{const c=document.createElement('div');c.className='sc';c.style.background=`linear-gradient(160deg,${p[2]})`;c.innerHTML=`${p[0]}<small>${p[1]}</small>`;deck.appendChild(c);drag(c)});front()}
+  function front(){[...deck.children].forEach(c=>c.setAttribute('aria-hidden',c!==top()))}   // the cards under the top one are hidden
   function top(){return deck.lastElementChild}
-  function fly(c,dir){c.style.transform=`translateX(${dir*260}px) rotate(${dir*25}deg)`;c.style.opacity='0';setTimeout(()=>{c.remove();if(!deck.children.length)setTimeout(fill,400)},300)}
+  function fly(c,dir){if(c.dataset.gone)return;c.dataset.gone='';const next=c.previousElementSibling,name=x=>x.firstChild.data;$('.s-swipe [role=status]').textContent=`${dir>0?'Liked':'Skipped'} ${name(c)}. ${next?'Next: '+name(next)+', '+next.lastChild.textContent:'That was the last card. The first one comes again'}.`;c.style.transform=`translateX(${dir*260}px) rotate(${dir*25}deg)`;c.style.opacity='0';setTimeout(()=>{c.remove();front();if(!deck.children.length)setTimeout(fill,400)},300)}
   function drag(c){let x0=null,dx=0;
     c.addEventListener('pointerdown',e=>{if(c!==top())return;x0=e.clientX;c.classList.add('drag');c.setPointerCapture(e.pointerId)});
     c.addEventListener('pointermove',e=>{if(x0===null)return;dx=e.clientX-x0;c.style.transform=`translateX(${dx}px) rotate(${dx/12}deg)`});

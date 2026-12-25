@@ -12,7 +12,7 @@ A search box where you type to run any action. It is fast for power users. The a
   - People look for content, not for actions: [Search-first navigation](searchfirst.md)
   - People use the same few tools all the time: [Toolbar](toolbar.md)
 - **Make it work for everyone:**
-  - Tell screen readers how many commands are left. WCAG 2.2, Status Messages (4.1.3). The demo does not do this yet.
+  - Tell screen readers how many commands are left. WCAG 2.2, Status Messages (4.1.3). The demo does this.
   - If one letter alone runs a command, let people turn that off. WCAG 2.2, Character Key Shortcuts (2.1.4).
 - **Seen in:** Linear, Notion, VS Code, Raycast, GitHub
 - **Use it in a real product:** [Hoppscotch](https://hoppscotch.io/). Press Ctrl+K (Command+K on a Mac) and type theme. Checked on 2026-12-24.
@@ -49,7 +49,7 @@ Use something else when:
 - People look for content, not for actions: Search-first navigation
 - People use the same few tools all the time: Toolbar
 Make it work for everyone:
-- Tell screen readers how many commands are left. WCAG 2.2, Status Messages (4.1.3). The demo does not do this yet.
+- Tell screen readers how many commands are left. WCAG 2.2, Status Messages (4.1.3). The demo does this.
 - If one letter alone runs a command, let people turn that off. WCAG 2.2, Character Key Shortcuts (2.1.4).
 Seen in: Linear, Notion, VS Code, Raycast, GitHub
 Source: Expert advice, Nielsen Norman Group, "Accelerators Maximize Efficiency in User Interfaces": "Accelerators should be additional, alternate ways to accomplish a task". It backs this warning: "A feature that people can reach only with the palette". https://www.nngroup.com/articles/ui-accelerators/ (quote found on 24 Dec 2026)
@@ -95,6 +95,7 @@ Copy and adapt the code. Most of the CSS applies only to this demo. Your page sh
       <input id="cmd-input" placeholder="Type a command or search…" aria-label="Command search" autocomplete="off" role="combobox" aria-expanded="true" aria-controls="cmd-list" aria-autocomplete="list">
       <ul id="cmd-list" role="listbox" aria-label="Commands"></ul>
       <p class="ran" id="cmd-ran" role="status">Use ↑ and ↓, then press Enter.</p>
+      <span class="vh" id="cmd-n" role="status"></span>
     </div>
   </div>
 ```
@@ -125,6 +126,7 @@ Copy and adapt the code. Most of the CSS applies only to this demo. Your page sh
 .s-cmd li { cursor: pointer; }
 .s-cmd .ran { margin: 0; min-height: 30px; padding: 6px 14px; border-top: 1px solid #eee; font-size: 12px; color: #5b6475; }
 .s-cmd .empty { cursor: default; padding: 10px 14px; color: #6e6e6e; }
+.s-cmd .vh { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
 ```
 
 ### JavaScript
@@ -156,7 +158,7 @@ document.querySelectorAll('.s-cmd:not([data-started])').forEach(demo => {
     markCmd();
   }
   function runCmd(){if(cmdHits[ck])$('#cmd-ran').textContent='You ran: '+cmdHits[ck][0]}
-  ci.addEventListener('input',renderCmd);
+  ci.addEventListener('input',()=>{renderCmd();$('#cmd-n').textContent=cmdHits.length===1?'1 command':(cmdHits.length||'No')+' commands'});
   ci.addEventListener('keydown',e=>{const n=cmdHits.length;
     if((e.key==='ArrowDown'||e.key==='ArrowUp')&&n){e.preventDefault();if(cl.hidden)return renderCmd();ck=(ck+(e.key==='ArrowDown'?1:n-1))%n;markCmd()}
     else if(e.key==='Enter'){e.preventDefault();if(!cl.hidden)runCmd()}

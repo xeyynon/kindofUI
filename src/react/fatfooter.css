@@ -6,3 +6,5 @@
 .kui-fatfooter :focus-visible { outline: 2px solid var(--ring); outline-offset: 2px; }
 .kui-fatfooter input::placeholder { color: #9ca3af; }
 .kui-fatfooter .legal span { display: flex; flex-wrap: wrap; align-items: center; gap: 0 12px; }
+.kui-fatfooter ul { gap: 0; }
+.kui-fatfooter li a { display: block; }

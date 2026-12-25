@@ -36,6 +36,10 @@ const css = `
 .s-split .wr span { display: block; margin-bottom: 3px; }
 .s-split .wr input { font-weight: 400; }
 .s-split button { background: #0f766e; color: #fff; border: 0; border-radius: 6px; padding: 8px; font-weight: 700; }
+@media (max-width:360px) {
+  .s-split { grid-template-columns: minmax(0,1fr); }
+  .s-split .l { gap: 14px; }
+}
 `;
 
 class KuiSplit extends (globalThis.HTMLElement || class {}) {

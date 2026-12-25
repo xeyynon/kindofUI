@@ -106,14 +106,16 @@ body{margin:0;background:var(--k-bg);color:var(--k-fg);font:400 16px/1.6 Figtree
 .s-esum .seg button,.s-lbl .seg button,.s-pwd .seg button,.s-fcs .seg button,.s-back .seg button { flex: 1; border: 0; border-left: 1px solid #c9ced8; background: #fff; color: #4a5160; padding: 5px 6px; font: 600 11px var(--body); }
 .s-esum .seg button:first-child,.s-lbl .seg button:first-child,.s-pwd .seg button:first-child,.s-fcs .seg button:first-child,.s-back .seg button:first-child { border-left: 0; }
 .s-esum .seg [aria-pressed="true"],.s-lbl .seg [aria-pressed="true"],.s-pwd .seg [aria-pressed="true"],.s-fcs .seg [aria-pressed="true"],.s-back .seg [aria-pressed="true"] { background: #1f2430; color: #fff; }
+.s-esum .seg button:focus-visible,.s-lbl .seg button:focus-visible,.s-pwd .seg button:focus-visible,.s-fcs .seg button:focus-visible,.s-back .seg button:focus-visible { outline: 2px solid #3557e0; outline-offset: -4px; }
+.s-esum .seg [aria-pressed="true"]:focus-visible,.s-lbl .seg [aria-pressed="true"]:focus-visible,.s-pwd .seg [aria-pressed="true"]:focus-visible,.s-fcs .seg [aria-pressed="true"]:focus-visible,.s-back .seg [aria-pressed="true"]:focus-visible { outline-color: #fff; }
 .s-dly .act,.s-rsv .act,.s-esum .act,.s-lbl .act,.s-pwd .act,.s-dbl .act,.s-inl .act,.s-fcs .act,.s-back .act { border: 1px solid #1f2430; background: #1f2430; color: #fff; border-radius: 6px; padding: 6px 12px; font: 600 12px var(--body); }
 .s-lbl { display: grid; grid-template-rows: auto 1fr; gap: 0; }
 .s-lbl .frm { display: grid; gap: 10px; align-content: start; }
 .s-lbl .f { position: relative; display: grid; gap: 4px; }
-.s-lbl .f > span { font: 600 11.5px var(--body); color: #1f2430; }
+.s-lbl .f > label { font: 600 11.5px var(--body); color: #1f2430; }
 .s-lbl input { border: 1px solid #8a919e; border-radius: 6px; padding: 8px 9px; font: 13px var(--body); color: #1f2430; width: 100%; }
 .s-lbl input::placeholder { color: #8a919e; }
-.s-lbl .float > span { position: absolute; left: 10px; top: 3px; font-size: 9px; font-weight: 600; color: #5f6672; }
+.s-lbl .float > label { position: absolute; left: 10px; top: 3px; font-size: 9px; font-weight: 600; color: #5f6672; }
 .s-lbl .float input { padding: 15px 9px 4px; }
 .s-lbl .err { color: #b3261e; font-size: 11px; font-weight: 600; }
 .s-lbl .note { color: #5f6672; font-size: 11px; }
@@ -156,7 +158,7 @@ body{margin:0;background:var(--k-bg);color:var(--k-fg);font:400 16px/1.6 Figtree
 <!-- This code shows different versions to compare. Build "Above the field". "Placeholder only" shows the mistake: do not copy it. -->
 <div class="stage s-lbl">
     <div class="seg" role="group" aria-label="Label style"><button type="button" aria-pressed="true" data-m="ph">Placeholder only</button><button type="button" aria-pressed="false" data-m="fl">Floating</button><button type="button" aria-pressed="false" data-m="top">Above the field</button></div>
-    <div class="frm"></div>
+    <div class="frm" id="lbl-f"></div>
   </div>
 
 </div>
@@ -164,7 +166,7 @@ body{margin:0;background:var(--k-bg);color:var(--k-fg);font:400 16px/1.6 Figtree
 <div><dt>Good for</dt><dd>Every form, and labels above fields on phones, where they work best.</dd></div>
 <div><dt>Watch out</dt><dd>Floating labels with no check of their error states, contrast and autofill.</dd></div>
 <div><dt>Use something else when</dt><dd><ul><li>The page has one search box with a Search button: <a href="/patterns/searchfirst">Search-first navigation</a></li><li>People choose from a few answers that fit on the screen: <a href="/patterns/radio">Radio buttons</a></li></ul></dd></div>
-<div><dt>Make it work for everyone</dt><dd><ul><li>Use a real label element for each field. Then a click on the words also goes to the field. WCAG 2.2, Info and Relationships (1.3.1) and Labels or Instructions (3.3.2). The demo does this.</li><li>Connect the error text with its field, so screen readers read both. WCAG 2.2, Info and Relationships (1.3.1). The demo does not do this yet.</li></ul></dd></div>
+<div><dt>Make it work for everyone</dt><dd><ul><li>Use a real label element for each field. Then a click on the words also goes to the field. WCAG 2.2, Info and Relationships (1.3.1) and Labels or Instructions (3.3.2). The demo does this.</li><li>Connect the error text with its field, so screen readers read both. WCAG 2.2, Info and Relationships (1.3.1). The demo does this.</li></ul></dd></div>
 <div><dt>Based on</dt><dd>NN/g on placeholders (2014); Baymard on inline labels (2013); Google research on form guidelines (Seckler et al., CHI 2014).</dd></div>
 <div><dt>Use it in a real product</dt><dd><a href="https://creativecommons.org/chooser/" target="_blank" rel="noopener noreferrer">Creative Commons License Chooser<span class="k-sr"> (opens in a new tab)</span></a>. Go to &quot;Attribution details&quot; and type in a field: its name stays above it. Checked on 2026-12-24.</dd></div>
 <div><dt>Source</dt><dd>Expert advice, <a href="https://www.nngroup.com/articles/form-design-placeholders/#:~:text=Without%20labels%2C%20users%20cannot%20check%20their%20work%20before%20submitting%20a%20form">Nielsen Norman Group, Placeholders in Form Fields Are Harmful</a>: “Without labels, users cannot check their work before submitting a form.” It backs: “people can't check filled and autofilled forms”. Quote found on 24 Dec 2026.</dd></div>
@@ -181,7 +183,7 @@ Use something else when:
 - People choose from a few answers that fit on the screen: Radio buttons
 Make it work for everyone:
 - Use a real label element for each field. Then a click on the words also goes to the field. WCAG 2.2, Info and Relationships (1.3.1) and Labels or Instructions (3.3.2). The demo does this.
-- Connect the error text with its field, so screen readers read both. WCAG 2.2, Info and Relationships (1.3.1). The demo does not do this yet.
+- Connect the error text with its field, so screen readers read both. WCAG 2.2, Info and Relationships (1.3.1). The demo does this.
 Based on: NN/g on placeholders (2014); Baymard on inline labels (2013); Google research on form guidelines (Seckler et al., CHI 2014)
 Source: Expert advice, Nielsen Norman Group, &quot;Placeholders in Form Fields Are Harmful&quot;: &quot;Without labels, users cannot check their work before submitting a form.&quot; It backs: &quot;people can't check filled and autofilled forms&quot;. https://www.nngroup.com/articles/form-design-placeholders/ (quote found on 24 Dec 2026)
 Browser support: Works in all major browsers (Baseline Widely available). Browsers support every web feature that the site found in this code.
@@ -204,7 +206,7 @@ Important: This code shows different versions to compare. Build &quot;Above the 
 <div class="k-code"><div class="k-ch"><h3>HTML</h3><button type="button" class="k-btn" data-k-copy aria-label="Copy HTML">Copy</button></div><pre tabindex="0" role="region" aria-label="HTML"><code>&lt;!-- This code shows different versions to compare. Build &quot;Above the field&quot;. &quot;Placeholder only&quot; shows the mistake: do not copy it. --&gt;
 &lt;div class=&quot;stage s-lbl&quot;&gt;
     &lt;div class=&quot;seg&quot; role=&quot;group&quot; aria-label=&quot;Label style&quot;&gt;&lt;button type=&quot;button&quot; aria-pressed=&quot;true&quot; data-m=&quot;ph&quot;&gt;Placeholder only&lt;/button&gt;&lt;button type=&quot;button&quot; aria-pressed=&quot;false&quot; data-m=&quot;fl&quot;&gt;Floating&lt;/button&gt;&lt;button type=&quot;button&quot; aria-pressed=&quot;false&quot; data-m=&quot;top&quot;&gt;Above the field&lt;/button&gt;&lt;/div&gt;
-    &lt;div class=&quot;frm&quot;&gt;&lt;/div&gt;
+    &lt;div class=&quot;frm&quot; id=&quot;lbl-f&quot;&gt;&lt;/div&gt;
   &lt;/div&gt;</code></pre></div>
 <div class="k-code"><div class="k-ch"><h3>CSS</h3><button type="button" class="k-btn" data-k-copy aria-label="Copy CSS">Copy</button></div><pre tabindex="0" role="region" aria-label="CSS"><code>:root { --body: &quot;Figtree&quot;,system-ui,sans-serif; }
 /* fonts used (all on Google Fonts): Figtree */
@@ -219,29 +221,37 @@ Important: This code shows different versions to compare. Build &quot;Above the 
 .s-esum .seg button,.s-lbl .seg button,.s-pwd .seg button,.s-fcs .seg button,.s-back .seg button { flex: 1; border: 0; border-left: 1px solid #c9ced8; background: #fff; color: #4a5160; padding: 5px 6px; font: 600 11px var(--body); }
 .s-esum .seg button:first-child,.s-lbl .seg button:first-child,.s-pwd .seg button:first-child,.s-fcs .seg button:first-child,.s-back .seg button:first-child { border-left: 0; }
 .s-esum .seg [aria-pressed=&quot;true&quot;],.s-lbl .seg [aria-pressed=&quot;true&quot;],.s-pwd .seg [aria-pressed=&quot;true&quot;],.s-fcs .seg [aria-pressed=&quot;true&quot;],.s-back .seg [aria-pressed=&quot;true&quot;] { background: #1f2430; color: #fff; }
+.s-esum .seg button:focus-visible,.s-lbl .seg button:focus-visible,.s-pwd .seg button:focus-visible,.s-fcs .seg button:focus-visible,.s-back .seg button:focus-visible { outline: 2px solid #3557e0; outline-offset: -4px; }
+.s-esum .seg [aria-pressed=&quot;true&quot;]:focus-visible,.s-lbl .seg [aria-pressed=&quot;true&quot;]:focus-visible,.s-pwd .seg [aria-pressed=&quot;true&quot;]:focus-visible,.s-fcs .seg [aria-pressed=&quot;true&quot;]:focus-visible,.s-back .seg [aria-pressed=&quot;true&quot;]:focus-visible { outline-color: #fff; }
 .s-dly .act,.s-rsv .act,.s-esum .act,.s-lbl .act,.s-pwd .act,.s-dbl .act,.s-inl .act,.s-fcs .act,.s-back .act { border: 1px solid #1f2430; background: #1f2430; color: #fff; border-radius: 6px; padding: 6px 12px; font: 600 12px var(--body); }
 .s-lbl { display: grid; grid-template-rows: auto 1fr; gap: 0; }
 .s-lbl .frm { display: grid; gap: 10px; align-content: start; }
 .s-lbl .f { position: relative; display: grid; gap: 4px; }
-.s-lbl .f &gt; span { font: 600 11.5px var(--body); color: #1f2430; }
+.s-lbl .f &gt; label { font: 600 11.5px var(--body); color: #1f2430; }
 .s-lbl input { border: 1px solid #8a919e; border-radius: 6px; padding: 8px 9px; font: 13px var(--body); color: #1f2430; width: 100%; }
 .s-lbl input::placeholder { color: #8a919e; }
-.s-lbl .float &gt; span { position: absolute; left: 10px; top: 3px; font-size: 9px; font-weight: 600; color: #5f6672; }
+.s-lbl .float &gt; label { position: absolute; left: 10px; top: 3px; font-size: 9px; font-weight: 600; color: #5f6672; }
 .s-lbl .float input { padding: 15px 9px 4px; }
 .s-lbl .err { color: #b3261e; font-size: 11px; font-weight: 600; }
 .s-lbl .note { color: #5f6672; font-size: 11px; }</code></pre></div>
 <div class="k-code"><div class="k-ch"><h3>JavaScript</h3><button type="button" class="k-btn" data-k-copy aria-label="Copy JavaScript">Copy</button></div><pre tabindex="0" role="region" aria-label="JavaScript"><code>document.querySelectorAll('.s-lbl:not([data-started])').forEach(demo =&gt; {
-  demo.dataset.started = '';
-  const $ = (s, r = demo) =&gt; r.querySelector(s), $$ = (s, r = demo) =&gt; [...r.querySelectorAll(s)];
+  // An id can be on a page only one time. The second copy gets &quot;-copy2&quot; after each id, the third &quot;-copy3&quot;.
+  let copy = 1; while (document.querySelector(`.s-lbl[data-started=&quot;${copy}&quot;]`)) copy++;
+  demo.dataset.started = copy;
+  const end = copy &gt; 1 ? '-copy' + copy : '';
+  const own = id =&gt; id.endsWith(end) ? id : id + end;
+  demo.querySelectorAll('[id]').forEach(el =&gt; { el.id = own(el.id); });
+  const $ = (s, r = demo) =&gt; r.querySelector(s.replace(/#[\w-]+/g, own)), $$ = (s, r = demo) =&gt; [...r.querySelectorAll(s.replace(/#[\w-]+/g, own))];
 
   // label placement: the same filled form three ways, then a check
   (() =&gt; {
     const st = demo;
     const frm = $('.frm', st), F = [['Email', 'asha@studio', 'email'], ['Phone', '', 'tel']];
-    const draw = m =&gt; { frm.innerHTML = F.map(([l, v, t]) =&gt; m === 'ph' ? `&lt;div class=&quot;f&quot;&gt;&lt;input type=&quot;${t}&quot; aria-label=&quot;${l}&quot; placeholder=&quot;${l}&quot; value=&quot;${v}&quot;&gt;&lt;/div&gt;` : `&lt;label class=&quot;f${m === 'fl' ? ' float' : ''}&quot;&gt;&lt;span&gt;${l}&lt;/span&gt;&lt;input type=&quot;${t}&quot; ${m === 'fl' ? '' : ''}value=&quot;${v}&quot;&gt;&lt;/label&gt;`).join('')
+    const draw = m =&gt; { frm.innerHTML = F.map(([l, v, t], i) =&gt; m === 'ph' ? `&lt;div class=&quot;f&quot;&gt;&lt;input type=&quot;${t}&quot; aria-label=&quot;${l}&quot; placeholder=&quot;${l}&quot; value=&quot;${v}&quot;&gt;&lt;/div&gt;` : `&lt;div class=&quot;f${m === 'fl' ? ' float' : ''}&quot;&gt;&lt;label for=&quot;${frm.id}-${i}&quot;&gt;${l}&lt;/label&gt;&lt;input id=&quot;${frm.id}-${i}&quot; type=&quot;${t}&quot; value=&quot;${v}&quot;&gt;&lt;/div&gt;`).join('')
       + '&lt;div&gt;&lt;button class=&quot;act&quot; type=&quot;button&quot;&gt;Check&lt;/button&gt;&lt;/div&gt;&lt;p class=&quot;note&quot;&gt;&lt;/p&gt;'; };
-    frm.addEventListener('click', e =&gt; { if (!e.target.closest('.act')) return; const box = $('.f', frm), ok = /\S+@\S+\.\S+/.test($('input', box).value); $$('.err', frm).forEach(x =&gt; x.remove());
-      if (!ok) { const er = document.createElement('span'); er.className = 'err'; er.textContent = 'Enter a valid email address'; box.append(er); }
+    frm.addEventListener('click', e =&gt; { if (!e.target.closest('.act')) return; const box = $('.f', frm), inp = $('input', box), ok = /\S+@\S+\.\S+/.test(inp.value); $$('.err', frm).forEach(x =&gt; x.remove()); inp.removeAttribute('aria-invalid'); inp.removeAttribute('aria-describedby');
+      /* the error stands next to the label, not in it, and the field points to it */
+      if (!ok) { const er = document.createElement('span'); er.className = 'err'; er.id = frm.id + '-e'; er.textContent = 'Enter a valid email address'; box.append(er); inp.setAttribute('aria-invalid', 'true'); inp.setAttribute('aria-describedby', er.id); }
       const m = $('.seg [aria-pressed=&quot;true&quot;]', st).dataset.m; $('.note', frm).textContent = m === 'ph' ? 'Which field is wrong? The label vanished when the text went in.' : m === 'fl' ? 'The label is there, but small and faint.' : 'Label, value and error all readable.'; });
     $$('.seg button', st).forEach(b =&gt; b.addEventListener('click', () =&gt; { $$('.seg button', st).forEach(x =&gt; x.setAttribute('aria-pressed', x === b)); draw(b.dataset.m); }));
     draw('ph');
@@ -249,7 +259,82 @@ Important: This code shows different versions to compare. Build &quot;Above the 
 });</code></pre></div>
 </div>
 <div data-k-fw="React" hidden>
-<p>An element makes no sense for this card. The demo shows a mistake next to the good version. Copy only the good version from the HTML choice.</p>
+<div class="k-code"><div class="k-ch"><h3>Install</h3><button type="button" class="k-btn" data-k-copy aria-label="Copy Install">Copy</button></div><pre tabindex="0" role="region" aria-label="Install" class="k-wrap"><code>npx shadcn add https://kindofui.vercel.app/r/react-labels.json</code></pre></div>
+<p>Run the command in the folder of your project. It adds two files to src/kindofui/react: labels.tsx and labels.css.</p>
+<div class="k-code"><div class="k-ch"><h3>Example</h3><button type="button" class="k-btn" data-k-copy aria-label="Copy Example">Copy</button></div><pre tabindex="0" role="region" aria-label="Example"><code>import { useRef, useState } from 'react';
+import type { FormEvent } from 'react';
+import { LabelledField } from './kindofui/react/labels';
+
+export default function App() {
+  const [error, setError] = useState('');
+  const [note, setNote] = useState('');
+  const email = useRef&lt;HTMLInputElement&gt;(null);
+
+  const check = (e: FormEvent&lt;HTMLFormElement&gt;) =&gt; {
+    e.preventDefault();
+    const ok = /\S+@\S+\.\S+/.test(email.current?.value ?? '');
+    setError(ok ? '' : 'Enter a valid email address');
+    setNote(ok ? 'The email address is fine.' : '');
+    if (!ok) email.current?.focus();
+  };
+
+  return (
+    &lt;form noValidate onSubmit={check} style={{ display: 'grid', gap: 10 }}&gt;
+      &lt;LabelledField label=&quot;Email&quot; ref={email} type=&quot;email&quot; name=&quot;email&quot; autoComplete=&quot;email&quot; defaultValue=&quot;asha@studio&quot; error={error} /&gt;
+      &lt;LabelledField label=&quot;Phone&quot; type=&quot;tel&quot; name=&quot;phone&quot; autoComplete=&quot;tel&quot; /&gt;
+      &lt;div&gt;&lt;button&gt;Check&lt;/button&gt;&lt;/div&gt;
+      &lt;p role=&quot;status&quot;&gt;{note}&lt;/p&gt;
+    &lt;/form&gt;
+  );
+}</code></pre></div>
+<div class="k-code"><div class="k-ch"><h3>labels.tsx</h3><button type="button" class="k-btn" data-k-copy aria-label="Copy labels.tsx">Copy</button></div><pre tabindex="0" role="region" aria-label="labels.tsx"><code>// Label placement, from kindofui: https://kindofui.vercel.app/patterns/labels
+// SPDX-License-Identifier: MIT-0
+'use client';
+import { useId } from 'react';
+import type { ComponentProps, ReactNode } from 'react';
+import './labels.css';
+
+/** All attributes of an &lt;input&gt; work here: type, value, onChange, name, required, ref. */
+export type LabelledFieldProps = ComponentProps&lt;'input'&gt; &amp; {
+  /** Always stands above the field, also when there is text in it. */
+  label: ReactNode;
+  /** Help that people need before they type. Do not put it in the placeholder. */
+  hint?: ReactNode;
+  /** What is wrong and how to repair it. A screen reader reads it with the field. */
+  error?: ReactNode;
+};
+
+/** The label, the value and the error are all visible at the same time. */
+export function LabelledField({ label, hint, error, id, className = '', ...rest }: LabelledFieldProps) {
+  const own = useId(), field = id ?? own, help = [rest['aria-describedby'], hint &amp;&amp; `${field}-h`, error &amp;&amp; `${field}-e`].filter(Boolean).join(' ');
+
+  return (
+    &lt;div className={`kui-labels ${className}`.trim()}&gt;
+      &lt;div className=&quot;f&quot;&gt;
+        &lt;label htmlFor={field}&gt;{label}&lt;/label&gt;
+        {hint &amp;&amp; &lt;small className=&quot;note&quot; id={`${field}-h`}&gt;{hint}&lt;/small&gt;}
+        &lt;input {...rest} id={field} aria-invalid={error ? true : rest['aria-invalid']} aria-describedby={help || undefined} /&gt;
+        {error &amp;&amp; &lt;span className=&quot;err&quot; id={`${field}-e`}&gt;{error}&lt;/span&gt;}
+      &lt;/div&gt;
+    &lt;/div&gt;
+  );
+}</code></pre></div>
+<div class="k-code"><div class="k-ch"><h3>labels.css</h3><button type="button" class="k-btn" data-k-copy aria-label="Copy labels.css">Copy</button></div><pre tabindex="0" role="region" aria-label="labels.css"><code>/* Label placement, from kindofui: https://kindofui.vercel.app/patterns/labels
+   SPDX-License-Identifier: MIT-0 */
+.kui-labels { --body: &quot;Figtree&quot;,system-ui,sans-serif; position: relative; overflow-wrap: break-word; font: 15px/1.55 system-ui, sans-serif; color-scheme: light; background: #fff; color: #1f2430; font-size: 12px; display: block; }
+/* fonts used (all on Google Fonts): Figtree */
+.kui-labels, .kui-labels *, .kui-labels *::before, .kui-labels *::after { box-sizing: border-box; }
+.kui-labels button { font: inherit; cursor: pointer; }
+.kui-labels .f { position: relative; display: grid; gap: 4px; grid-template-columns: minmax(0, 1fr); }
+.kui-labels .f &gt; label { font: 600 11.5px var(--body); color: #1f2430; }
+.kui-labels input { border: 1px solid #8a919e; border-radius: 6px; padding: 8px 9px; font: 13px var(--body); color: #1f2430; width: 100%; }
+.kui-labels input::placeholder { color: #8a919e; }
+.kui-labels .err { color: #b3261e; font-size: 11px; font-weight: 600; }
+.kui-labels .note { color: #5f6672; font-size: 11px; }
+.kui-labels label { font: 600 11.5px var(--body); color: #1f2430; }
+.kui-labels [aria-invalid=&quot;true&quot;] { border-color: #b3261e; }
+.kui-labels .f &gt; .err { color: #b3261e; font: 600 11.5px var(--body); }</code></pre></div>
+<p>This is a React 19 component with TypeScript types. It uses only React and plain CSS. The files are yours, so you can change them.</p>
 </div>
 <div data-k-fw="Vue" hidden>
 <p>An element makes no sense for this card. The demo shows a mistake next to the good version. Copy only the good version from the HTML choice.</p>
@@ -268,17 +353,23 @@ Important: This code shows different versions to compare. Build &quot;Above the 
 </div>
 <script>
 document.querySelectorAll('.s-lbl:not([data-started])').forEach(demo => {
-  demo.dataset.started = '';
-  const $ = (s, r = demo) => r.querySelector(s), $$ = (s, r = demo) => [...r.querySelectorAll(s)];
+  // An id can be on a page only one time. The second copy gets "-copy2" after each id, the third "-copy3".
+  let copy = 1; while (document.querySelector(`.s-lbl[data-started="${copy}"]`)) copy++;
+  demo.dataset.started = copy;
+  const end = copy > 1 ? '-copy' + copy : '';
+  const own = id => id.endsWith(end) ? id : id + end;
+  demo.querySelectorAll('[id]').forEach(el => { el.id = own(el.id); });
+  const $ = (s, r = demo) => r.querySelector(s.replace(/#[\w-]+/g, own)), $$ = (s, r = demo) => [...r.querySelectorAll(s.replace(/#[\w-]+/g, own))];
 
   // label placement: the same filled form three ways, then a check
   (() => {
     const st = demo;
     const frm = $('.frm', st), F = [['Email', 'asha@studio', 'email'], ['Phone', '', 'tel']];
-    const draw = m => { frm.innerHTML = F.map(([l, v, t]) => m === 'ph' ? `<div class="f"><input type="${t}" aria-label="${l}" placeholder="${l}" value="${v}"></div>` : `<label class="f${m === 'fl' ? ' float' : ''}"><span>${l}</span><input type="${t}" ${m === 'fl' ? '' : ''}value="${v}"></label>`).join('')
+    const draw = m => { frm.innerHTML = F.map(([l, v, t], i) => m === 'ph' ? `<div class="f"><input type="${t}" aria-label="${l}" placeholder="${l}" value="${v}"></div>` : `<div class="f${m === 'fl' ? ' float' : ''}"><label for="${frm.id}-${i}">${l}</label><input id="${frm.id}-${i}" type="${t}" value="${v}"></div>`).join('')
       + '<div><button class="act" type="button">Check</button></div><p class="note"></p>'; };
-    frm.addEventListener('click', e => { if (!e.target.closest('.act')) return; const box = $('.f', frm), ok = /\S+@\S+\.\S+/.test($('input', box).value); $$('.err', frm).forEach(x => x.remove());
-      if (!ok) { const er = document.createElement('span'); er.className = 'err'; er.textContent = 'Enter a valid email address'; box.append(er); }
+    frm.addEventListener('click', e => { if (!e.target.closest('.act')) return; const box = $('.f', frm), inp = $('input', box), ok = /\S+@\S+\.\S+/.test(inp.value); $$('.err', frm).forEach(x => x.remove()); inp.removeAttribute('aria-invalid'); inp.removeAttribute('aria-describedby');
+      /* the error stands next to the label, not in it, and the field points to it */
+      if (!ok) { const er = document.createElement('span'); er.className = 'err'; er.id = frm.id + '-e'; er.textContent = 'Enter a valid email address'; box.append(er); inp.setAttribute('aria-invalid', 'true'); inp.setAttribute('aria-describedby', er.id); }
       const m = $('.seg [aria-pressed="true"]', st).dataset.m; $('.note', frm).textContent = m === 'ph' ? 'Which field is wrong? The label vanished when the text went in.' : m === 'fl' ? 'The label is there, but small and faint.' : 'Label, value and error all readable.'; });
     $$('.seg button', st).forEach(b => b.addEventListener('click', () => { $$('.seg button', st).forEach(x => x.setAttribute('aria-pressed', x === b)); draw(b.dataset.m); }));
     draw('ph');
@@ -294,7 +385,7 @@ function breakBar(stage, id, code) {
   const root = document.createElement('div'); root.className = 'brk'; root.innerHTML = '<div class="brk-bar"><button type="button" class="brk-open" aria-expanded="false">Break it</button></div><p class="brk-say" role="status">Put this demo under stress. The result is measured here, in your browser.</p>';
   const open = root.querySelector('button'), line = root.querySelector('p'); let tool = null, menu = null;
   const load = () => window.kuiBreakIt ? 0 : new Promise((ok, no) => { const s = document.createElement('script'); s.src = '/patterns/break-it.js'; s.onload = ok; s.onerror = () => { s.remove(); no(); }; document.head.append(s); });
-  open.addEventListener('click', async () => { if (!tool) { try { await load(); } catch (_) { root.classList.remove('brk-two'); line.textContent = 'This tool did not load. Check the network, then press the button again.'; return; } root.classList.toggle('brk-two', !!menu); tool = tool || window.kuiBreakIt(stage, id, code, root); } tool(open.ariaExpanded !== 'true'); });
+  open.addEventListener('click', async () => { if (!tool) { try { await load(); } catch (_) { root.classList.remove('brk-two'); line.textContent = 'This tool did not load. Check the network, then press the button again.'; return; } root.classList.toggle('brk-two', !!menu); tool = tool || window.kuiBreakIt(stage, id, () => { const c = code(); return { ...c, css: c.css.replace(/@media \(prefers-reduced-transparency:[^{]*\{[\s\S]*?\n\}\n?/g, '') }; }, root); } tool(open.ariaExpanded !== 'true'); });
   return on => { if (!on) { if (tool) tool(false); if (menu) stage.after(menu); root.remove(); return; }
     menu = stage.parentNode.querySelector('.state-menu'); stage.after(root); if (!menu) return; root.prepend(menu); root.classList.add('brk-two');
     /* "Long text" is in this bar, where it works together with the other stresses. The State menu keeps it in the code and in the prompt */

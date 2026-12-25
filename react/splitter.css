@@ -1,0 +1,26 @@
+/* Window splitter, from kindofui: https://kindofui.vercel.app/patterns/splitter
+   SPDX-License-Identifier: MIT-0 */
+.kui-splitter { --body: "Figtree",system-ui,sans-serif; position: relative; font: 15px/1.55 system-ui, sans-serif; color-scheme: light; height: auto; background: #fff; color: #1f2430; font-size: 13px; overflow-wrap: anywhere; display: block; }
+/* fonts used (all on Google Fonts): Figtree */
+.kui-splitter, .kui-splitter *, .kui-splitter *::before, .kui-splitter *::after { box-sizing: border-box; }
+.kui-splitter button { font: inherit; cursor: pointer; }
+.kui-splitter [hidden] { display: none !important; }
+.kui-splitter .tb button { border: 1px solid #868e9c; border-radius: 7px; background: #fff; color: #1f2430; font: 500 12.5px var(--body); min-height: 28px; padding: 2px 9px; cursor: pointer; }
+.kui-splitter .tb { display: flex; flex-wrap: wrap; gap: 6px; padding: 9px 12px; border-bottom: 1px solid #d6dae1; }
+.kui-splitter .tb button { min-height: 28px; padding: 2px 9px; font-weight: 500; }
+.kui-splitter .tb [aria-pressed="true"] { background: #1f2430; border-color: #1f2430; color: #fff; }
+.kui-splitter .ps { display: grid; grid-template-columns: minmax(0,var(--w,40%)) 11px minmax(0,1fr); }
+.kui-splitter .a { min-width: 0; overflow: auto; padding: 10px; background: #f6f7f9; }
+.kui-splitter .ps:has(.a[hidden]) { grid-template-columns: 11px minmax(0,1fr); }
+.kui-splitter .a ul { list-style: none; margin: 6px 0 0; padding: 0; display: grid; gap: 7px; }
+.kui-splitter .a [aria-current] { font-weight: 600; }
+.kui-splitter .bar { position: relative; background: #d6dae1; cursor: col-resize; touch-action: none; }
+.kui-splitter .bar::before { content: ""; position: absolute; left: 4px; top: calc(50% - 13px); width: 3px; height: 26px; border-radius: 2px; background: #5b6475; }
+.kui-splitter .bar:hover { background: #c3c9d5; }
+.kui-splitter .bar:focus-visible { background: #3557e0; outline-offset: 0; }
+.kui-splitter .bar:focus-visible::before { background: #fff; }
+.kui-splitter .z { min-width: 0; overflow: auto; padding: 10px 14px; line-height: 1.55; }
+.kui-splitter .a:focus-visible, .kui-splitter .z:focus-visible { outline-offset: -3px; }
+.kui-splitter .z p { margin: 7px 0 0; }
+.kui-splitter .tb [aria-pressed="true"]:hover { background: #1f2430; }
+.kui-splitter .tb button:not([aria-pressed="true"]):hover { background: #eef1f6; }

@@ -12,8 +12,8 @@ Small animations that confirm an action happened: a heart that pops, a switch th
   - The action can fail, or the result needs words: [Inline message vs toast](inlinestatus.md)
   - The wait is longer than about one second: [Loaders & progress](loaders.md)
 - **Make it work for everyone:**
-  - When the text changes to "Copied", tell screen readers too. WCAG 2.2, Status Messages (4.1.3). The demo does not do this yet.
-  - Give the heart a name, such as "Like". A number alone does not say what the button does. WCAG 2.2, Name, Role, Value (4.1.2). The demo does not do this yet.
+  - When the text changes to "Copied", tell screen readers too. WCAG 2.2, Status Messages (4.1.3). The demo does this.
+  - Give the heart a name, such as "Like". A number alone does not say what the button does. WCAG 2.2, Name, Role, Value (4.1.2). The demo does this.
 - **Seen in:** Twitter/X like, iOS switches, Stripe copy buttons
 - **Use it in a real product:** [MDN Web Docs](https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Properties/position). Press Copy on a code example. Checked on 2026-12-24.
 - **Source (expert advice):** [Nielsen Norman Group, Microinteractions in User Experience](https://www.nngroup.com/articles/microinteractions/#:~:text=Microinteractions%20provide%20feedback%20to%20the%20user): "Microinteractions provide feedback to the user". It backs: "Small animations that confirm an action happened". Quote found on 2026-12-24.
@@ -30,8 +30,8 @@ Use something else when:
 - The action can fail, or the result needs words: Inline message vs toast
 - The wait is longer than about one second: Loaders & progress
 Make it work for everyone:
-- When the text changes to "Copied", tell screen readers too. WCAG 2.2, Status Messages (4.1.3). The demo does not do this yet.
-- Give the heart a name, such as "Like". A number alone does not say what the button does. WCAG 2.2, Name, Role, Value (4.1.2). The demo does not do this yet.
+- When the text changes to "Copied", tell screen readers too. WCAG 2.2, Status Messages (4.1.3). The demo does this.
+- Give the heart a name, such as "Like". A number alone does not say what the button does. WCAG 2.2, Name, Role, Value (4.1.2). The demo does this.
 Seen in: Twitter/X like, iOS switches, Stripe copy buttons
 Source: Expert advice, Nielsen Norman Group, "Microinteractions in User Experience": "Microinteractions provide feedback to the user". It backs: "Small animations that confirm an action happened". https://www.nngroup.com/articles/microinteractions/ (quote found on 24 Dec 2026)
 Browser support: Works in all major browsers (Baseline Widely available). Browsers support every web feature that the site found in this code.
@@ -57,7 +57,7 @@ Copy and adapt the code. Most of the CSS applies only to this demo. Your page sh
 <div class="stage s-micro">
     <figure><button class="like" id="like" aria-pressed="false"><svg viewBox="0 0 24 24" role="img" aria-label="Like"><path d="M12 21s-7-4.5-9.5-9A5.5 5.5 0 0 1 12 6a5.5 5.5 0 0 1 9.5 6c-2.5 4.5-9.5 9-9.5 9z"></path></svg><span id="like-n">128</span></button><figcaption>Like</figcaption></figure>
     <figure><button class="tg" aria-pressed="false" aria-label="Notifications" data-toggle></button><figcaption>Toggle</figcaption></figure>
-    <figure><button class="cp" id="copy">Copy link</button><figcaption>Feedback</figcaption></figure>
+    <figure><button class="cp" id="copy">Copy link</button><span class="vh" role="status"></span><figcaption>Feedback</figcaption></figure>
   </div>
 ```
 
@@ -83,6 +83,7 @@ Copy and adapt the code. Most of the CSS applies only to this demo. Your page sh
 .s-micro .cp { border: 0; background: #111827; color: #fff; border-radius: 8px; padding: 9px 16px; min-width: 110px; transition: background .2s; }
 .s-micro .cp.ok { background: #15803d; }
 .s-micro figure { margin: 0; display: grid; gap: 8px; justify-items: center; font: 11px var(--mono); color: #6e6e6e; }
+.s-micro .vh { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
 @keyframes pop {
   40%{transform:scale(1.45)}
 }
@@ -107,6 +108,6 @@ document.querySelectorAll('.s-micro:not([data-started])').forEach(demo => {
   const like=$('#like'),ln=$('#like-n');
   like.addEventListener('click',()=>{const on=!like.classList.contains('on');like.classList.toggle('on',on);like.setAttribute('aria-pressed',on);ln.textContent=128+(on?1:0)});
   const cp=$('#copy');
-  cp.addEventListener('click',()=>{try{navigator.clipboard&&navigator.clipboard.writeText('https://suryapratik.vercel.app/').catch(()=>{})}catch(e){}cp.textContent='Copied ✓';cp.classList.add('ok');setTimeout(()=>{cp.textContent='Copy link';cp.classList.remove('ok')},1500)});
+  cp.addEventListener('click',()=>{try{navigator.clipboard&&navigator.clipboard.writeText('https://suryapratik.vercel.app/').catch(()=>{})}catch(e){}cp.textContent='Copied ✓';cp.nextElementSibling.textContent='Link copied';cp.classList.add('ok');setTimeout(()=>{cp.textContent='Copy link';cp.nextElementSibling.textContent='';cp.classList.remove('ok')},1500)});
 });
 ```

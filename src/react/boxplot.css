@@ -1,0 +1,9 @@
+@root { .s-cht: gone; .s-chb: gone; }
+.kui-boxplot { min-height: drop; padding: drop; width: 100%; }
+.kui-boxplot .ax { margin-top: 0; align-self: start; }
+.kui-boxplot .t { min-width: 4em; }
+.kui-boxplot .t>.vh { top: 0; left: 0; }
+.kui-boxplot .lost { grid-column: 1/-1; font-size: 12px; color: var(--soft); }
+.kui-boxplot ul { margin: 0; padding: 0; list-style: none; }
+.kui-boxplot .ck input:focus-visible { outline: 2px solid #1d4ed8; outline-offset: 2px; }
+.kui-boxplot li[aria-hidden] { min-height: 0; }

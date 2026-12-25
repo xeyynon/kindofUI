@@ -116,6 +116,7 @@ body{margin:0;background:var(--k-bg);color:var(--k-fg);font:400 16px/1.6 Figtree
 .s-cmd li { cursor: pointer; }
 .s-cmd .ran { margin: 0; min-height: 30px; padding: 6px 14px; border-top: 1px solid #eee; font-size: 12px; color: #5b6475; }
 .s-cmd .empty { cursor: default; padding: 10px 14px; color: #6e6e6e; }
+.s-cmd .vh { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
 
 </style>
 <style>
@@ -148,6 +149,7 @@ div.state-bones i:first-child{width:52%}div.state-bones i{width:18%}
 .s-cmd[data-state]:not([data-state="Normal"],[data-state="Long text"]) ul{max-height:124px}
 .s-cmd[data-state="Long text"] li{align-items:center;gap:10px}
 .s-cmd .state-line{border-top:1px solid #eee;padding-inline:14px}
+.s-cmd[data-state]:not([data-state="Normal"],[data-state="Long text"]) .vh{display:none}
 </style>
 <style>
 /* ---------- Break it: the bar under the open demo, in the look of the State menu (src/js/30-break-it.js) ---------- */
@@ -189,6 +191,7 @@ div.state-bones i:first-child{width:52%}div.state-bones i{width:18%}
       <input id="cmd-input" placeholder="Type a command or search…" aria-label="Command search" autocomplete="off" role="combobox" aria-expanded="true" aria-controls="cmd-list" aria-autocomplete="list">
       <ul id="cmd-list" role="listbox" aria-label="Commands"></ul>
       <p class="ran" id="cmd-ran" role="status">Use ↑ and ↓, then press Enter.</p>
+      <span class="vh" id="cmd-n" role="status"></span>
     </div>
   </div>
 
@@ -198,7 +201,7 @@ div.state-bones i:first-child{width:52%}div.state-bones i{width:18%}
 <div><dt>Watch out</dt><dd>A feature that people can reach only with the palette.</dd></div>
 <div><dt>Use something else when</dt><dd><ul><li>People look for content, not for actions: <a href="/patterns/searchfirst">Search-first navigation</a></li><li>People use the same few tools all the time: <a href="/patterns/toolbar">Toolbar</a></li></ul></dd></div>
 <div><dt>Compared side by side</dt><dd><a href="/guides/command-palette-or-search-box">Command palette or search box?</a></dd></div>
-<div><dt>Make it work for everyone</dt><dd><ul><li>Tell screen readers how many commands are left. WCAG 2.2, Status Messages (4.1.3). The demo does not do this yet.</li><li>If one letter alone runs a command, let people turn that off. WCAG 2.2, Character Key Shortcuts (2.1.4).</li></ul></dd></div>
+<div><dt>Make it work for everyone</dt><dd><ul><li>Tell screen readers how many commands are left. WCAG 2.2, Status Messages (4.1.3). The demo does this.</li><li>If one letter alone runs a command, let people turn that off. WCAG 2.2, Character Key Shortcuts (2.1.4).</li></ul></dd></div>
 <div><dt>Seen in</dt><dd>Linear, Notion, VS Code, Raycast, GitHub.</dd></div>
 <div><dt>Use it in a real product</dt><dd><a href="https://hoppscotch.io/" target="_blank" rel="noopener noreferrer">Hoppscotch<span class="k-sr"> (opens in a new tab)</span></a>. Press Ctrl+K (Command+K on a Mac) and type theme. Checked on 2026-12-24.</dd></div>
 <div><dt>A picture from a real product</dt><dd><figure class="k-shot"><a href="/pictures/cmdk-hoppscotch.webp"><img src="/pictures/cmdk-hoppscotch.webp" width="600" height="520" loading="lazy" decoding="async" alt="Hoppscotch: A search box with the word theme. The list shows four theme commands and some help pages, and the first command is marked."><span class="k-sr"> Open the picture at full size</span></a><p data-k-lost hidden>The picture of Hoppscotch did not load. You may be offline.</p>
@@ -227,7 +230,7 @@ Use something else when:
 - People look for content, not for actions: Search-first navigation
 - People use the same few tools all the time: Toolbar
 Make it work for everyone:
-- Tell screen readers how many commands are left. WCAG 2.2, Status Messages (4.1.3). The demo does not do this yet.
+- Tell screen readers how many commands are left. WCAG 2.2, Status Messages (4.1.3). The demo does this.
 - If one letter alone runs a command, let people turn that off. WCAG 2.2, Character Key Shortcuts (2.1.4).
 Seen in: Linear, Notion, VS Code, Raycast, GitHub
 Source: Expert advice, Nielsen Norman Group, &quot;Accelerators Maximize Efficiency in User Interfaces&quot;: &quot;Accelerators should be additional, alternate ways to accomplish a task&quot;. It backs this warning: &quot;A feature that people can reach only with the palette&quot;. https://www.nngroup.com/articles/ui-accelerators/ (quote found on 24 Dec 2026)
@@ -268,6 +271,7 @@ States to build. In each one, the first part must stay on the screen, and the se
       &lt;input id=&quot;cmd-input&quot; placeholder=&quot;Type a command or search…&quot; aria-label=&quot;Command search&quot; autocomplete=&quot;off&quot; role=&quot;combobox&quot; aria-expanded=&quot;true&quot; aria-controls=&quot;cmd-list&quot; aria-autocomplete=&quot;list&quot;&gt;
       &lt;ul id=&quot;cmd-list&quot; role=&quot;listbox&quot; aria-label=&quot;Commands&quot;&gt;&lt;/ul&gt;
       &lt;p class=&quot;ran&quot; id=&quot;cmd-ran&quot; role=&quot;status&quot;&gt;Use ↑ and ↓, then press Enter.&lt;/p&gt;
+      &lt;span class=&quot;vh&quot; id=&quot;cmd-n&quot; role=&quot;status&quot;&gt;&lt;/span&gt;
     &lt;/div&gt;
   &lt;/div&gt;</code></pre></div>
 <div class="k-code"><div class="k-ch"><h3>CSS</h3><button type="button" class="k-btn" data-k-copy aria-label="Copy CSS">Copy</button></div><pre tabindex="0" role="region" aria-label="CSS"><code>:root { --mono: &quot;JetBrains Mono&quot;,ui-monospace,monospace; }
@@ -292,7 +296,8 @@ States to build. In each one, the first part must stay on the screen, and the se
 .s-cmd kbd { font: 11px var(--mono); color: #666; background: #f2f3f5; border-radius: 4px; padding: 1px 5px; }
 .s-cmd li { cursor: pointer; }
 .s-cmd .ran { margin: 0; min-height: 30px; padding: 6px 14px; border-top: 1px solid #eee; font-size: 12px; color: #5b6475; }
-.s-cmd .empty { cursor: default; padding: 10px 14px; color: #6e6e6e; }</code></pre></div>
+.s-cmd .empty { cursor: default; padding: 10px 14px; color: #6e6e6e; }
+.s-cmd .vh { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }</code></pre></div>
 <div class="k-code"><div class="k-ch"><h3>JavaScript</h3><button type="button" class="k-btn" data-k-copy aria-label="Copy JavaScript">Copy</button></div><pre tabindex="0" role="region" aria-label="JavaScript"><code>document.querySelectorAll('.s-cmd:not([data-started])').forEach(demo =&gt; {
   // An id can be on a page only one time. The second copy gets &quot;-copy2&quot; after each id, the third &quot;-copy3&quot;.
   let copy = 1; while (document.querySelector(`.s-cmd[data-started=&quot;${copy}&quot;]`)) copy++;
@@ -319,7 +324,7 @@ States to build. In each one, the first part must stay on the screen, and the se
     markCmd();
   }
   function runCmd(){if(cmdHits[ck])$('#cmd-ran').textContent='You ran: '+cmdHits[ck][0]}
-  ci.addEventListener('input',renderCmd);
+  ci.addEventListener('input',()=&gt;{renderCmd();$('#cmd-n').textContent=cmdHits.length===1?'1 command':(cmdHits.length||'No')+' commands'});
   ci.addEventListener('keydown',e=&gt;{const n=cmdHits.length;
     if((e.key==='ArrowDown'||e.key==='ArrowUp')&amp;&amp;n){e.preventDefault();if(cl.hidden)return renderCmd();ck=(ck+(e.key==='ArrowDown'?1:n-1))%n;markCmd()}
     else if(e.key==='Enter'){e.preventDefault();if(!cl.hidden)runCmd()}
@@ -357,7 +362,8 @@ div.state-bones i:first-child{width:52%}div.state-bones i{width:18%}
 @media (prefers-reduced-motion:reduce){.state-bones i{animation:none}}
 .s-cmd[data-state]:not([data-state=&quot;Normal&quot;],[data-state=&quot;Long text&quot;]) ul{max-height:124px}
 .s-cmd[data-state=&quot;Long text&quot;] li{align-items:center;gap:10px}
-.s-cmd .state-line{border-top:1px solid #eee;padding-inline:14px}</code></pre></div>
+.s-cmd .state-line{border-top:1px solid #eee;padding-inline:14px}
+.s-cmd[data-state]:not([data-state=&quot;Normal&quot;],[data-state=&quot;Long text&quot;]) .vh{display:none}</code></pre></div>
 <div class="k-add"><div class="k-ch"><h3>JavaScript for the states</h3><button type="button" class="k-btn" data-k-copy aria-label="Copy JavaScript for the states">Copy</button></div><pre tabindex="0" role="region" aria-label="JavaScript for the states"><code>(() =&gt; {
 /* stateMenu puts a State menu under a demo. A card has one row for each state:
    [what must stay, what the person can do, text on the screen, its button, more]
@@ -452,12 +458,14 @@ export type CommandPaletteProps = Omit&lt;ComponentProps&lt;'div'&gt;, 'children
   placeholder?: string;
   /** Shows when nothing fits. */
   empty?: ReactNode;
+  /** The text for the status line that the eye does not see: how many commands are left. */
+  countText?: (count: number) =&gt; string;
   /** The line at the bottom. A screen reader reads it when it changes. */
   note?: ReactNode;
 };
 
 /** The focus stays in the field. aria-activedescendant tells a screen reader which command is marked. */
-export function CommandPalette({ commands, placeholder = 'Type a command or search…', empty = 'No commands match', note, className = '', ...rest }: CommandPaletteProps) {
+export function CommandPalette({ commands, placeholder = 'Type a command or search…', empty = 'No commands match', countText = n =&gt; n === 1 ? '1 command' : `${n} commands`, note, className = '', ...rest }: CommandPaletteProps) {
   const id = useId();
   const [text, setText] = useState('');
   const [open, setOpen] = useState(true);
@@ -495,6 +503,7 @@ export function CommandPalette({ commands, placeholder = 'Type a command or sear
         {!found.length &amp;&amp; &lt;li className=&quot;empty&quot; role=&quot;option&quot; aria-disabled=&quot;true&quot; aria-selected=&quot;false&quot;&gt;{empty}&lt;/li&gt;}
       &lt;/ul&gt;
       {note &amp;&amp; &lt;p className=&quot;ran&quot; role=&quot;status&quot;&gt;{note}&lt;/p&gt;}
+      &lt;span className=&quot;vh&quot; role=&quot;status&quot;&gt;{open &amp;&amp; text.trim() &amp;&amp; (found.length ? countText(found.length) : empty)}&lt;/span&gt;
     &lt;/div&gt;
   );
 }</code></pre></div>
@@ -512,7 +521,8 @@ export function CommandPalette({ commands, placeholder = 'Type a command or sear
 .kui-cmdk kbd { font: 11px var(--mono); color: #666; background: #f2f3f5; border-radius: 4px; padding: 1px 5px; }
 .kui-cmdk li { cursor: pointer; }
 .kui-cmdk .ran { margin: 0; min-height: 30px; padding: 6px 14px; border-top: 1px solid #eee; font-size: 12px; color: #5b6475; }
-.kui-cmdk .empty { cursor: default; padding: 10px 14px; color: #6e6e6e; }</code></pre></div>
+.kui-cmdk .empty { cursor: default; padding: 10px 14px; color: #6e6e6e; }
+.kui-cmdk .vh { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }</code></pre></div>
 <p>This is a React 19 component with TypeScript types. It uses only React and plain CSS. The files are yours, so you can change them.</p>
 </div>
 <div data-k-fw="Vue" hidden>
@@ -566,7 +576,7 @@ document.querySelectorAll('.s-cmd:not([data-started])').forEach(demo => {
     markCmd();
   }
   function runCmd(){if(cmdHits[ck])$('#cmd-ran').textContent='You ran: '+cmdHits[ck][0]}
-  ci.addEventListener('input',renderCmd);
+  ci.addEventListener('input',()=>{renderCmd();$('#cmd-n').textContent=cmdHits.length===1?'1 command':(cmdHits.length||'No')+' commands'});
   ci.addEventListener('keydown',e=>{const n=cmdHits.length;
     if((e.key==='ArrowDown'||e.key==='ArrowUp')&&n){e.preventDefault();if(cl.hidden)return renderCmd();ck=(ck+(e.key==='ArrowDown'?1:n-1))%n;markCmd()}
     else if(e.key==='Enter'){e.preventDefault();if(!cl.hidden)runCmd()}
@@ -640,7 +650,7 @@ function breakBar(stage, id, code) {
   const root = document.createElement('div'); root.className = 'brk'; root.innerHTML = '<div class="brk-bar"><button type="button" class="brk-open" aria-expanded="false">Break it</button></div><p class="brk-say" role="status">Put this demo under stress. The result is measured here, in your browser.</p>';
   const open = root.querySelector('button'), line = root.querySelector('p'); let tool = null, menu = null;
   const load = () => window.kuiBreakIt ? 0 : new Promise((ok, no) => { const s = document.createElement('script'); s.src = '/patterns/break-it.js'; s.onload = ok; s.onerror = () => { s.remove(); no(); }; document.head.append(s); });
-  open.addEventListener('click', async () => { if (!tool) { try { await load(); } catch (_) { root.classList.remove('brk-two'); line.textContent = 'This tool did not load. Check the network, then press the button again.'; return; } root.classList.toggle('brk-two', !!menu); tool = tool || window.kuiBreakIt(stage, id, code, root); } tool(open.ariaExpanded !== 'true'); });
+  open.addEventListener('click', async () => { if (!tool) { try { await load(); } catch (_) { root.classList.remove('brk-two'); line.textContent = 'This tool did not load. Check the network, then press the button again.'; return; } root.classList.toggle('brk-two', !!menu); tool = tool || window.kuiBreakIt(stage, id, () => { const c = code(); return { ...c, css: c.css.replace(/@media \(prefers-reduced-transparency:[^{]*\{[\s\S]*?\n\}\n?/g, '') }; }, root); } tool(open.ariaExpanded !== 'true'); });
   return on => { if (!on) { if (tool) tool(false); if (menu) stage.after(menu); root.remove(); return; }
     menu = stage.parentNode.querySelector('.state-menu'); stage.after(root); if (!menu) return; root.prepend(menu); root.classList.add('brk-two');
     /* "Long text" is in this bar, where it works together with the other stresses. The State menu keeps it in the code and in the prompt */

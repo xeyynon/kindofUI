@@ -190,9 +190,9 @@ body{margin:0;background:var(--k-bg);color:var(--k-fg);font:400 16px/1.6 Figtree
 <div class="stage s-price">
     <div class="bill"><button class="on" data-b="m" aria-pressed="true">Monthly</button><button data-b="y" aria-pressed="false">Yearly <em>−20%</em></button></div>
     <div class="tiers">
-      <div class="tr"><b>Free</b><strong data-m="₹0" data-y="₹0">₹0</strong><small>/ month</small><span>1 project</span><button>Start</button></div>
-      <div class="tr pop"><em class="bd">Most popular</em><b>Pro</b><strong data-m="₹499" data-y="₹399">₹499</strong><small data-m="/ month" data-y="/ month, ₹4,788 a year">/ month</small><span>Unlimited projects</span><button>Upgrade</button></div>
-      <div class="tr"><b>Team</b><strong data-m="₹1,299" data-y="₹1,039">₹1,299</strong><small data-m="/ month" data-y="/ month, ₹12,468 a year">/ month</small><span>10 seats, SSO</span><button>Contact</button></div>
+      <div class="tr"><b>Free</b><strong data-m="₹0" data-y="₹0">₹0</strong><small>/ month</small><span>1 project</span><button aria-label="Start with Free">Start</button></div>
+      <div class="tr pop"><em class="bd">Most popular</em><b>Pro</b><strong data-m="₹499" data-y="₹399">₹499</strong><small data-m="/ month" data-y="/ month, ₹4,788 a year">/ month</small><span>Unlimited projects</span><button aria-label="Upgrade to Pro">Upgrade</button></div>
+      <div class="tr"><b>Team</b><strong data-m="₹1,299" data-y="₹1,039">₹1,299</strong><small data-m="/ month" data-y="/ month, ₹12,468 a year">/ month</small><span>10 seats, SSO</span><button aria-label="Contact us about Team">Contact</button></div>
     </div>
   </div>
 
@@ -208,7 +208,7 @@ body{margin:0;background:var(--k-bg);color:var(--k-fg);font:400 16px/1.6 Figtree
 <div><dt>Watch out</dt><dd>More than five plans, or hidden fees, such as a yearly charge that only a monthly price shows.</dd></div>
 <div><dt>Use something else when</dt><dd><ul><li>People compare many facts across the plans: <a href="/patterns/datatable">Sortable data table</a></li><li>There is only one plan: <a href="/patterns/hero">Hero + sections</a></li></ul></dd></div>
 <div><dt>Compared side by side</dt><dd><a href="/guides/pricing-cards-or-comparison-table">Pricing cards or comparison table?</a></dd></div>
-<div><dt>Make it work for everyone</dt><dd><ul><li>Say with aria-pressed which period is on, monthly or yearly. WCAG 2.2, Name, Role, Value (4.1.2). The demo does not do this yet.</li><li>Name the plan in each button, such as &quot;Upgrade to Pro&quot;. WCAG 2.2, Headings and Labels (2.4.6). The demo does not do this yet.</li><li>Write &quot;Most popular&quot; as text. A color or a larger card alone does not say it. WCAG 2.2, Use of Color (1.4.1). The demo does this.</li></ul></dd></div>
+<div><dt>Make it work for everyone</dt><dd><ul><li>Say with aria-pressed which period is on, monthly or yearly. WCAG 2.2, Name, Role, Value (4.1.2). The demo does this.</li><li>Name the plan in each button, such as &quot;Upgrade to Pro&quot;. WCAG 2.2, Headings and Labels (2.4.6). The demo does this.</li><li>Write &quot;Most popular&quot; as text. A color or a larger card alone does not say it. WCAG 2.2, Use of Color (1.4.1). The demo does this.</li></ul></dd></div>
 <div><dt>Seen in</dt><dd>Notion, Slack, Linear.</dd></div>
 <div><dt>Use it in a real product</dt><dd><a href="https://plausible.io/#pricing" target="_blank" rel="noopener noreferrer">Plausible Analytics<span class="k-sr"> (opens in a new tab)</span></a>. Move the page view slider, then choose Yearly. Checked on 2026-12-24.</dd></div>
 <div><dt>Source</dt><dd>Expert advice, <a href="https://www.nngroup.com/articles/comparison-tables/#:~:text=When%20more%20than%205%20items%20need%20to%20be%20compared%2C%20add%20other%20mechanisms">Nielsen Norman Group, Comparison Tables for Products, Services, and Features</a>: “When more than 5 items need to be compared, add other mechanisms”. It backs this warning: “More than five plans”. Quote found on 24 Dec 2026.</dd></div>
@@ -224,8 +224,8 @@ Use something else when:
 - People compare many facts across the plans: Sortable data table
 - There is only one plan: Hero + sections
 Make it work for everyone:
-- Say with aria-pressed which period is on, monthly or yearly. WCAG 2.2, Name, Role, Value (4.1.2). The demo does not do this yet.
-- Name the plan in each button, such as &quot;Upgrade to Pro&quot;. WCAG 2.2, Headings and Labels (2.4.6). The demo does not do this yet.
+- Say with aria-pressed which period is on, monthly or yearly. WCAG 2.2, Name, Role, Value (4.1.2). The demo does this.
+- Name the plan in each button, such as &quot;Upgrade to Pro&quot;. WCAG 2.2, Headings and Labels (2.4.6). The demo does this.
 - Write &quot;Most popular&quot; as text. A color or a larger card alone does not say it. WCAG 2.2, Use of Color (1.4.1). The demo does this.
 Seen in: Notion, Slack, Linear
 Source: Expert advice, Nielsen Norman Group, &quot;Comparison Tables for Products, Services, and Features&quot;: &quot;When more than 5 items need to be compared, add other mechanisms&quot;. It backs this warning: &quot;More than five plans&quot;. https://www.nngroup.com/articles/comparison-tables/ (quote found on 24 Dec 2026)
@@ -247,9 +247,9 @@ Use the kindofui reference code below for the look and behaviour. Adapt it to my
 <div class="k-code"><div class="k-ch"><h3>HTML</h3><button type="button" class="k-btn" data-k-copy aria-label="Copy HTML">Copy</button></div><pre tabindex="0" role="region" aria-label="HTML"><code>&lt;div class=&quot;stage s-price&quot;&gt;
     &lt;div class=&quot;bill&quot;&gt;&lt;button class=&quot;on&quot; data-b=&quot;m&quot; aria-pressed=&quot;true&quot;&gt;Monthly&lt;/button&gt;&lt;button data-b=&quot;y&quot; aria-pressed=&quot;false&quot;&gt;Yearly &lt;em&gt;−20%&lt;/em&gt;&lt;/button&gt;&lt;/div&gt;
     &lt;div class=&quot;tiers&quot;&gt;
-      &lt;div class=&quot;tr&quot;&gt;&lt;b&gt;Free&lt;/b&gt;&lt;strong data-m=&quot;₹0&quot; data-y=&quot;₹0&quot;&gt;₹0&lt;/strong&gt;&lt;small&gt;/ month&lt;/small&gt;&lt;span&gt;1 project&lt;/span&gt;&lt;button&gt;Start&lt;/button&gt;&lt;/div&gt;
-      &lt;div class=&quot;tr pop&quot;&gt;&lt;em class=&quot;bd&quot;&gt;Most popular&lt;/em&gt;&lt;b&gt;Pro&lt;/b&gt;&lt;strong data-m=&quot;₹499&quot; data-y=&quot;₹399&quot;&gt;₹499&lt;/strong&gt;&lt;small data-m=&quot;/ month&quot; data-y=&quot;/ month, ₹4,788 a year&quot;&gt;/ month&lt;/small&gt;&lt;span&gt;Unlimited projects&lt;/span&gt;&lt;button&gt;Upgrade&lt;/button&gt;&lt;/div&gt;
-      &lt;div class=&quot;tr&quot;&gt;&lt;b&gt;Team&lt;/b&gt;&lt;strong data-m=&quot;₹1,299&quot; data-y=&quot;₹1,039&quot;&gt;₹1,299&lt;/strong&gt;&lt;small data-m=&quot;/ month&quot; data-y=&quot;/ month, ₹12,468 a year&quot;&gt;/ month&lt;/small&gt;&lt;span&gt;10 seats, SSO&lt;/span&gt;&lt;button&gt;Contact&lt;/button&gt;&lt;/div&gt;
+      &lt;div class=&quot;tr&quot;&gt;&lt;b&gt;Free&lt;/b&gt;&lt;strong data-m=&quot;₹0&quot; data-y=&quot;₹0&quot;&gt;₹0&lt;/strong&gt;&lt;small&gt;/ month&lt;/small&gt;&lt;span&gt;1 project&lt;/span&gt;&lt;button aria-label=&quot;Start with Free&quot;&gt;Start&lt;/button&gt;&lt;/div&gt;
+      &lt;div class=&quot;tr pop&quot;&gt;&lt;em class=&quot;bd&quot;&gt;Most popular&lt;/em&gt;&lt;b&gt;Pro&lt;/b&gt;&lt;strong data-m=&quot;₹499&quot; data-y=&quot;₹399&quot;&gt;₹499&lt;/strong&gt;&lt;small data-m=&quot;/ month&quot; data-y=&quot;/ month, ₹4,788 a year&quot;&gt;/ month&lt;/small&gt;&lt;span&gt;Unlimited projects&lt;/span&gt;&lt;button aria-label=&quot;Upgrade to Pro&quot;&gt;Upgrade&lt;/button&gt;&lt;/div&gt;
+      &lt;div class=&quot;tr&quot;&gt;&lt;b&gt;Team&lt;/b&gt;&lt;strong data-m=&quot;₹1,299&quot; data-y=&quot;₹1,039&quot;&gt;₹1,299&lt;/strong&gt;&lt;small data-m=&quot;/ month&quot; data-y=&quot;/ month, ₹12,468 a year&quot;&gt;/ month&lt;/small&gt;&lt;span&gt;10 seats, SSO&lt;/span&gt;&lt;button aria-label=&quot;Contact us about Team&quot;&gt;Contact&lt;/button&gt;&lt;/div&gt;
     &lt;/div&gt;
   &lt;/div&gt;</code></pre></div>
 <div class="k-code"><div class="k-ch"><h3>CSS</h3><button type="button" class="k-btn" data-k-copy aria-label="Copy CSS">Copy</button></div><pre tabindex="0" role="region" aria-label="CSS"><code>:root { --display: &quot;Bricolage Grotesque&quot;,system-ui,sans-serif; --body: &quot;Figtree&quot;,system-ui,sans-serif; }
@@ -309,7 +309,7 @@ export default function App() {
 <div class="k-code"><div class="k-ch"><h3>pricing.tsx</h3><button type="button" class="k-btn" data-k-copy aria-label="Copy pricing.tsx">Copy</button></div><pre tabindex="0" role="region" aria-label="pricing.tsx"><code>// Pricing table, from kindofui: https://kindofui.vercel.app/patterns/pricing
 // SPDX-License-Identifier: MIT-0
 'use client';
-import { useState } from 'react';
+import { useId, useState } from 'react';
 import type { ComponentProps, ReactNode } from 'react';
 import './pricing.css';
 
@@ -342,6 +342,7 @@ export type PricingTableProps = Omit&lt;ComponentProps&lt;'div'&gt;, 'children'&
 };
 
 export function PricingTable({ plans, onChoose, billing, defaultBilling = 'monthly', onBillingChange, monthlyLabel = 'Monthly', yearlyLabel = 'Yearly', billingLabel = 'Billing', className = '', ...rest }: PricingTableProps) {
+  const id = useId();
   const [own, setOwn] = useState(defaultBilling);
   const now = billing ?? own;
 
@@ -359,11 +360,12 @@ export function PricingTable({ plans, onChoose, billing, defaultBilling = 'month
         ))}
       &lt;/div&gt;
       &lt;div className=&quot;tiers&quot;&gt;
-        {plans.map(p =&gt; (
+        {plans.map((p, i) =&gt; (
           &lt;div key={p.id} className={p.badge ? 'tr pop' : 'tr'}&gt;
             {p.badge &amp;&amp; &lt;em className=&quot;bd&quot;&gt;{p.badge}&lt;/em&gt;}
-            &lt;b&gt;{p.name}&lt;/b&gt;&lt;strong&gt;{p.price[now]}&lt;/strong&gt;&lt;small&gt;{p.note[now]}&lt;/small&gt;{p.text &amp;&amp; &lt;span&gt;{p.text}&lt;/span&gt;}
-            &lt;button type=&quot;button&quot; onClick={() =&gt; onChoose(p, now)}&gt;{p.action}&lt;/button&gt;
+            &lt;b id={`${id}-n${i}`}&gt;{p.name}&lt;/b&gt;&lt;strong&gt;{p.price[now]}&lt;/strong&gt;&lt;small&gt;{p.note[now]}&lt;/small&gt;{p.text &amp;&amp; &lt;span&gt;{p.text}&lt;/span&gt;}
+            {/* The name of the button has the name of the plan too: &quot;Upgrade Pro&quot;. */}
+            &lt;button type=&quot;button&quot; id={`${id}-b${i}`} aria-labelledby={`${id}-b${i} ${id}-n${i}`} onClick={() =&gt; onChoose(p, now)}&gt;{p.action}&lt;/button&gt;
           &lt;/div&gt;
         ))}
       &lt;/div&gt;
@@ -434,7 +436,7 @@ function breakBar(stage, id, code) {
   const root = document.createElement('div'); root.className = 'brk'; root.innerHTML = '<div class="brk-bar"><button type="button" class="brk-open" aria-expanded="false">Break it</button></div><p class="brk-say" role="status">Put this demo under stress. The result is measured here, in your browser.</p>';
   const open = root.querySelector('button'), line = root.querySelector('p'); let tool = null, menu = null;
   const load = () => window.kuiBreakIt ? 0 : new Promise((ok, no) => { const s = document.createElement('script'); s.src = '/patterns/break-it.js'; s.onload = ok; s.onerror = () => { s.remove(); no(); }; document.head.append(s); });
-  open.addEventListener('click', async () => { if (!tool) { try { await load(); } catch (_) { root.classList.remove('brk-two'); line.textContent = 'This tool did not load. Check the network, then press the button again.'; return; } root.classList.toggle('brk-two', !!menu); tool = tool || window.kuiBreakIt(stage, id, code, root); } tool(open.ariaExpanded !== 'true'); });
+  open.addEventListener('click', async () => { if (!tool) { try { await load(); } catch (_) { root.classList.remove('brk-two'); line.textContent = 'This tool did not load. Check the network, then press the button again.'; return; } root.classList.toggle('brk-two', !!menu); tool = tool || window.kuiBreakIt(stage, id, () => { const c = code(); return { ...c, css: c.css.replace(/@media \(prefers-reduced-transparency:[^{]*\{[\s\S]*?\n\}\n?/g, '') }; }, root); } tool(open.ariaExpanded !== 'true'); });
   return on => { if (!on) { if (tool) tool(false); if (menu) stage.after(menu); root.remove(); return; }
     menu = stage.parentNode.querySelector('.state-menu'); stage.after(root); if (!menu) return; root.prepend(menu); root.classList.add('brk-two');
     /* "Long text" is in this bar, where it works together with the other stresses. The State menu keeps it in the code and in the prompt */

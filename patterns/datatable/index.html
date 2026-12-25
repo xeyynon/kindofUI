@@ -94,7 +94,7 @@ body{margin:0;background:var(--k-bg);color:var(--k-fg);font:400 16px/1.6 Figtree
 </style>
 <style>
 /* the tag styles of your page do not change this demo */
-.s-tbl :where(button, table, thead, tbody, tr, th, td) { all: revert; }
+.s-tbl :where(button, table, caption, thead, tbody, tr, th, td) { all: revert; }
 /* base styles the site gives every demo (scoped to this demo) */
 .s-tbl, .s-tbl *, .s-tbl *::before, .s-tbl *::after { box-sizing: border-box; }
 .s-tbl { position: relative; height: 290px; border-bottom: 1px solid transparent; overflow: hidden auto; overflow-wrap: break-word; font: 15px/1.55 system-ui, sans-serif; color: #1f2430; color-scheme: light; }
@@ -110,6 +110,7 @@ body{margin:0;background:var(--k-bg);color:var(--k-fg);font:400 16px/1.6 Figtree
 .s-tbl th[aria-sort="descending"] button::after { content: " ▼"; color: #3557e0; }
 .s-tbl td { padding: 7px 10px; border-bottom: 1px solid #f1f2f5; white-space: nowrap; }
 .s-tbl tr:hover td { background: #fafbff; }
+.s-tbl .vh { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
 
 </style>
 <style>
@@ -215,7 +216,7 @@ div.state-bones i:first-child{width:52%}div.state-bones i{width:18%}
 <h1>Sortable data table</h1>
 <p class="k-lead">Rows of records with a sticky header. Each column header sorts the rows when you click it. A second click reverses the order.</p>
 <div class="k-demo" role="group" aria-label="Live demo: Sortable data table">
-<div class="stage s-tbl"><div class="wrap2"><table id="tbl"><thead><tr><th><button>Name</button></th><th><button>Team</button></th><th class="n"><button>Tasks</button></th><th class="n"><button>On time</button></th></tr></thead><tbody></tbody></table></div></div>
+<div class="stage s-tbl"><div class="wrap2"><table id="tbl"><caption class="vh">Team members, their tasks and how many are on time</caption><thead><tr><th><button>Name</button></th><th><button>Team</button></th><th class="n"><button>Tasks</button></th><th class="n"><button>On time</button></th></tr></thead><tbody></tbody></table></div></div>
 
 </div>
 <section class="kp" data-pair aria-labelledby="k-try">
@@ -230,7 +231,7 @@ div.state-bones i:first-child{width:52%}div.state-bones i{width:18%}
 <div><dt>Watch out</dt><dd>Phones, unless the table scrolls sideways, and numbers that it sorts as text.</dd></div>
 <div><dt>Use something else when</dt><dd><ul><li>A picture helps people choose, such as homes or recipes: <a href="/patterns/cards">Card layout</a></li><li>People read the items from top to bottom and compare nothing: <a href="/patterns/list">List and divider</a></li></ul></dd></div>
 <div><dt>Compared side by side</dt><dd><a href="/guides/list-and-detail-or-table">List and detail, or table?</a>, <a href="/guides/kanban-board-or-table">Kanban board or table?</a>, <a href="/guides/pricing-cards-or-comparison-table">Pricing cards or comparison table?</a>, <a href="/guides/table-or-bar-chart">Table or bar chart?</a></dd></div>
-<div><dt>Make it work for everyone</dt><dd><ul><li>Say the order of the sorted column with aria-sort, not only with an arrow. ARIA APG, Table. The demo does this.</li><li>Give the table a caption, so people know which data comes next. WCAG 2.2, Info and Relationships (1.3.1). The demo does not do this yet.</li><li>On a phone, only the table may scroll sideways, not the whole page. WCAG 2.2, Reflow (1.4.10).</li></ul></dd></div>
+<div><dt>Make it work for everyone</dt><dd><ul><li>Say the order of the sorted column with aria-sort, not only with an arrow. ARIA APG, Table. The demo does this.</li><li>Give the table a caption, so people know which data comes next. WCAG 2.2, Info and Relationships (1.3.1). The demo does this.</li><li>On a phone, only the table may scroll sideways, not the whole page. WCAG 2.2, Reflow (1.4.10).</li></ul></dd></div>
 <div><dt>Seen in</dt><dd>Google Sheets, Airtable, admin panels, analytics tools.</dd></div>
 <div><dt>Use it in a real product</dt><dd><a href="https://ourworldindata.org/grapher/life-expectancy?tab=table" target="_blank" rel="noopener noreferrer">Our World in Data<span class="k-sr"> (opens in a new tab)</span></a>. Press the 2023 column header twice. Checked on 2026-12-24.</dd></div>
 <div><dt>A picture from a real product</dt><dd><figure class="k-shot"><a href="/pictures/datatable-wordpress.webp"><img src="/pictures/datatable-wordpress.webp" width="660" height="489" loading="lazy" decoding="async" alt="WordPress: A table of five categories. The Name column has a dark arrow, and the names run from Uncategorized down to Balcony."><span class="k-sr"> Open the picture at full size</span></a><p data-k-lost hidden>The picture of WordPress did not load. You may be offline.</p>
@@ -257,7 +258,7 @@ Use something else when:
 - People read the items from top to bottom and compare nothing: List and divider
 Make it work for everyone:
 - Say the order of the sorted column with aria-sort, not only with an arrow. ARIA APG, Table. The demo does this.
-- Give the table a caption, so people know which data comes next. WCAG 2.2, Info and Relationships (1.3.1). The demo does not do this yet.
+- Give the table a caption, so people know which data comes next. WCAG 2.2, Info and Relationships (1.3.1). The demo does this.
 - On a phone, only the table may scroll sideways, not the whole page. WCAG 2.2, Reflow (1.4.10).
 Seen in: Google Sheets, Airtable, admin panels, analytics tools
 Source: Expert advice, Nielsen Norman Group, &quot;Data Tables: Four Major User Tasks&quot;: &quot;Tables are most effective when they allow users to easily compare data&quot;. It backs this use: &quot;Many records to compare across columns&quot;. https://www.nngroup.com/articles/data-tables/ (quote found on 24 Dec 2026) Platform guide, U.S. Web Design System, &quot;Table&quot;: &quot;numerical data across many columns can be easier to understand if the table scrolls horizontally&quot;. It backs this warning: &quot;Phones, unless the table scrolls sideways&quot;. For rows of a directory, the same page prefers stacked rows, but not together with a sort. https://designsystem.digital.gov/components/table/ (quote found on 24 Dec 2026)
@@ -290,9 +291,9 @@ States to build. In each one, the first part must stay on the screen, and the se
 <h2 class="k-h">Code</h2>
 <fieldset class="k-pick" id="k-pick" hidden><legend>Code for</legend><label><input type="radio" name="k-fw" value="HTML" checked><span>HTML</span></label><label><input type="radio" name="k-fw" value="React"><span>React</span></label><label><input type="radio" name="k-fw" value="Vue"><span>Vue</span></label></fieldset>
 <div data-k-fw="HTML">
-<div class="k-code"><div class="k-ch"><h3>HTML</h3><button type="button" class="k-btn" data-k-copy aria-label="Copy HTML">Copy</button></div><pre tabindex="0" role="region" aria-label="HTML"><code>&lt;div class=&quot;stage s-tbl&quot;&gt;&lt;div class=&quot;wrap2&quot;&gt;&lt;table id=&quot;tbl&quot;&gt;&lt;thead&gt;&lt;tr&gt;&lt;th&gt;&lt;button&gt;Name&lt;/button&gt;&lt;/th&gt;&lt;th&gt;&lt;button&gt;Team&lt;/button&gt;&lt;/th&gt;&lt;th class=&quot;n&quot;&gt;&lt;button&gt;Tasks&lt;/button&gt;&lt;/th&gt;&lt;th class=&quot;n&quot;&gt;&lt;button&gt;On time&lt;/button&gt;&lt;/th&gt;&lt;/tr&gt;&lt;/thead&gt;&lt;tbody&gt;&lt;/tbody&gt;&lt;/table&gt;&lt;/div&gt;&lt;/div&gt;</code></pre></div>
+<div class="k-code"><div class="k-ch"><h3>HTML</h3><button type="button" class="k-btn" data-k-copy aria-label="Copy HTML">Copy</button></div><pre tabindex="0" role="region" aria-label="HTML"><code>&lt;div class=&quot;stage s-tbl&quot;&gt;&lt;div class=&quot;wrap2&quot;&gt;&lt;table id=&quot;tbl&quot;&gt;&lt;caption class=&quot;vh&quot;&gt;Team members, their tasks and how many are on time&lt;/caption&gt;&lt;thead&gt;&lt;tr&gt;&lt;th&gt;&lt;button&gt;Name&lt;/button&gt;&lt;/th&gt;&lt;th&gt;&lt;button&gt;Team&lt;/button&gt;&lt;/th&gt;&lt;th class=&quot;n&quot;&gt;&lt;button&gt;Tasks&lt;/button&gt;&lt;/th&gt;&lt;th class=&quot;n&quot;&gt;&lt;button&gt;On time&lt;/button&gt;&lt;/th&gt;&lt;/tr&gt;&lt;/thead&gt;&lt;tbody&gt;&lt;/tbody&gt;&lt;/table&gt;&lt;/div&gt;&lt;/div&gt;</code></pre></div>
 <div class="k-code"><div class="k-ch"><h3>CSS</h3><button type="button" class="k-btn" data-k-copy aria-label="Copy CSS">Copy</button></div><pre tabindex="0" role="region" aria-label="CSS"><code>/* the tag styles of your page do not change this demo */
-.s-tbl :where(button, table, thead, tbody, tr, th, td) { all: revert; }
+.s-tbl :where(button, table, caption, thead, tbody, tr, th, td) { all: revert; }
 /* base styles the site gives every demo (scoped to this demo) */
 .s-tbl, .s-tbl *, .s-tbl *::before, .s-tbl *::after { box-sizing: border-box; }
 .s-tbl { position: relative; height: 290px; border-bottom: 1px solid transparent; overflow: hidden auto; overflow-wrap: break-word; font: 15px/1.55 system-ui, sans-serif; color: #1f2430; color-scheme: light; }
@@ -307,7 +308,8 @@ States to build. In each one, the first part must stay on the screen, and the se
 .s-tbl th[aria-sort=&quot;ascending&quot;] button::after { content: &quot; ▲&quot;; color: #3557e0; }
 .s-tbl th[aria-sort=&quot;descending&quot;] button::after { content: &quot; ▼&quot;; color: #3557e0; }
 .s-tbl td { padding: 7px 10px; border-bottom: 1px solid #f1f2f5; white-space: nowrap; }
-.s-tbl tr:hover td { background: #fafbff; }</code></pre></div>
+.s-tbl tr:hover td { background: #fafbff; }
+.s-tbl .vh { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }</code></pre></div>
 <div class="k-code"><div class="k-ch"><h3>JavaScript</h3><button type="button" class="k-btn" data-k-copy aria-label="Copy JavaScript">Copy</button></div><pre tabindex="0" role="region" aria-label="JavaScript"><code>document.querySelectorAll('.s-tbl:not([data-started])').forEach(demo =&gt; {
   // An id can be on a page only one time. The second copy gets &quot;-copy2&quot; after each id, the third &quot;-copy3&quot;.
   let copy = 1; while (document.querySelector(`.s-tbl[data-started=&quot;${copy}&quot;]`)) copy++;
@@ -638,7 +640,7 @@ function breakBar(stage, id, code) {
   const root = document.createElement('div'); root.className = 'brk'; root.innerHTML = '<div class="brk-bar"><button type="button" class="brk-open" aria-expanded="false">Break it</button></div><p class="brk-say" role="status">Put this demo under stress. The result is measured here, in your browser.</p>';
   const open = root.querySelector('button'), line = root.querySelector('p'); let tool = null, menu = null;
   const load = () => window.kuiBreakIt ? 0 : new Promise((ok, no) => { const s = document.createElement('script'); s.src = '/patterns/break-it.js'; s.onload = ok; s.onerror = () => { s.remove(); no(); }; document.head.append(s); });
-  open.addEventListener('click', async () => { if (!tool) { try { await load(); } catch (_) { root.classList.remove('brk-two'); line.textContent = 'This tool did not load. Check the network, then press the button again.'; return; } root.classList.toggle('brk-two', !!menu); tool = tool || window.kuiBreakIt(stage, id, code, root); } tool(open.ariaExpanded !== 'true'); });
+  open.addEventListener('click', async () => { if (!tool) { try { await load(); } catch (_) { root.classList.remove('brk-two'); line.textContent = 'This tool did not load. Check the network, then press the button again.'; return; } root.classList.toggle('brk-two', !!menu); tool = tool || window.kuiBreakIt(stage, id, () => { const c = code(); return { ...c, css: c.css.replace(/@media \(prefers-reduced-transparency:[^{]*\{[\s\S]*?\n\}\n?/g, '') }; }, root); } tool(open.ariaExpanded !== 'true'); });
   return on => { if (!on) { if (tool) tool(false); if (menu) stage.after(menu); root.remove(); return; }
     menu = stage.parentNode.querySelector('.state-menu'); stage.after(root); if (!menu) return; root.prepend(menu); root.classList.add('brk-two');
     /* "Long text" is in this bar, where it works together with the other stresses. The State menu keeps it in the code and in the prompt */

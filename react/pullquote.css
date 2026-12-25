@@ -1,0 +1,5 @@
+/* Pull quote, from kindofui: https://kindofui.vercel.app/patterns/pullquote
+   SPDX-License-Identifier: MIT-0 */
+.kui-pullquote { --body: "Figtree",system-ui,sans-serif; color-scheme: light; font-size: 13px; overflow-wrap: anywhere; margin: 16px 0; padding: 12px 0; border-block: 1px solid #b9b09c; font: italic 23px/1.3 Georgia, serif; color: #7a2e1d; text-wrap: balance; }
+/* fonts used (all on Google Fonts): Figtree */
+.kui-pullquote, .kui-pullquote *, .kui-pullquote *::before, .kui-pullquote *::after { box-sizing: border-box; }

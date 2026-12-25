@@ -106,6 +106,8 @@ body{margin:0;background:var(--k-bg);color:var(--k-fg);font:400 16px/1.6 Figtree
 .s-btt .scr { position: absolute; inset: 0; overflow-y: auto; padding: 14px; }
 .s-btt h5 { margin: 0 0 10px; font: 700 15px var(--display); }
 .s-btt .gr { display: grid; grid-template-columns: repeat(3,1fr); gap: 8px; }
+.s-btt .scr:focus-visible { outline: 2px solid #1f2430; outline-offset: -6px; }
+.s-btt:has(.scr:focus-visible)::after { content: ""; position: absolute; inset: 4px; border: 2px solid #1f2430; box-shadow: inset 0 0 0 2px #fff; pointer-events: none; }
 .s-btt .gr div { aspect-ratio: 1; border-radius: 8px; display: flex; align-items: flex-end; padding: 5px; font-size: 10px; color: #fff; font-weight: 600; max-width: 100%; }
 .s-btt .up { position: absolute; right: 14px; bottom: 14px; width: 40px; height: 40px; border-radius: 50%; border: 0; background: #111827; color: #fff; font-size: 16px; box-shadow: 0 4px 10px rgba(0,0,0,.3); }
 .s-btt .hint { position: absolute; right: 12px; bottom: 10px; font: 10px var(--mono); color: #555; background: #fff; padding: 3px 7px; border-radius: 4px; box-shadow: 0 1px 4px rgba(0,0,0,.15); }
@@ -155,7 +157,7 @@ body{margin:0;background:var(--k-bg);color:var(--k-fg);font:400 16px/1.6 Figtree
 <div><dt>Good for</dt><dd>Very long pages and feeds.</dd></div>
 <div><dt>Watch out</dt><dd>Short pages, where it only adds clutter.</dd></div>
 <div><dt>Use something else when</dt><dd><ul><li>People want one section, not the top: <a href="/patterns/toc">Table of contents (scroll spy)</a></li><li>People need the menu at each point of the page: <a href="/patterns/stickynav">Top navbar (sticky header)</a></li></ul></dd></div>
-<div><dt>Make it work for everyone</dt><dd><ul><li>Move the focus to the top too. Else the focus stays far down the page. WCAG 2.2, Focus Order (2.4.3). The demo does not do this yet.</li></ul></dd></div>
+<div><dt>Make it work for everyone</dt><dd><ul><li>Move the focus to the top too. Else the focus stays far down the page. WCAG 2.2, Focus Order (2.4.3). The demo does this.</li></ul></dd></div>
 <div><dt>Based on</dt><dd>NN/g, Back-to-Top button guidelines (2017): use it on pages longer than 4 screens.</dd></div>
 <div><dt>Use it in a real product</dt><dd><a href="https://fastapi.tiangolo.com/tutorial/first-steps/" target="_blank" rel="noopener noreferrer">FastAPI docs<span class="k-sr"> (opens in a new tab)</span></a>. Scroll down, then scroll up a little. Checked on 2026-12-24.</dd></div>
 <div><dt>A picture from a real product</dt><dd><figure class="k-shot"><a href="/pictures/backtotop-fastapi.webp"><img src="/pictures/backtotop-fastapi.webp" width="800" height="417" loading="lazy" decoding="async" alt="FastAPI docs: A page of documentation with a code example. A small button with the words Back to top floats near the bottom."><span class="k-sr"> Open the picture at full size</span></a><p data-k-lost hidden>The picture of FastAPI docs did not load. You may be offline.</p>
@@ -173,7 +175,7 @@ Use something else when:
 - People want one section, not the top: Table of contents (scroll spy)
 - People need the menu at each point of the page: Top navbar (sticky header)
 Make it work for everyone:
-- Move the focus to the top too. Else the focus stays far down the page. WCAG 2.2, Focus Order (2.4.3). The demo does not do this yet.
+- Move the focus to the top too. Else the focus stays far down the page. WCAG 2.2, Focus Order (2.4.3). The demo does this.
 Based on: NN/g, Back-to-Top button guidelines (2017): use it on pages longer than 4 screens
 Source: Expert advice, Nielsen Norman Group, &quot;Back-to-Top Button Design Guidelines&quot;: &quot;For relatively short page lengths, Back to Top links are overkill&quot;. It backs this warning: &quot;Short pages, where it only adds clutter&quot;. https://www.nngroup.com/articles/back-to-top/ (quote found on 24 Dec 2026)
 Browser support: Works in all major browsers (Baseline Widely available). Browsers support every web feature that the site found in this code.
@@ -192,7 +194,7 @@ Use the kindofui reference code below for the look and behaviour. Adapt it to my
 <fieldset class="k-pick" id="k-pick" hidden><legend>Code for</legend><label><input type="radio" name="k-fw" value="HTML" checked><span>HTML</span></label><label><input type="radio" name="k-fw" value="React"><span>React</span></label><label><input type="radio" name="k-fw" value="Vue"><span>Vue</span></label></fieldset>
 <div data-k-fw="HTML">
 <div class="k-code"><div class="k-ch"><h3>HTML</h3><button type="button" class="k-btn" data-k-copy aria-label="Copy HTML">Copy</button></div><pre tabindex="0" role="region" aria-label="HTML"><code>&lt;div class=&quot;stage s-btt&quot;&gt;
-    &lt;div class=&quot;scr&quot; id=&quot;btt-s&quot; tabindex=&quot;0&quot; role=&quot;region&quot; aria-label=&quot;Product list&quot;&gt;&lt;h5 role=&quot;none&quot;&gt;All products&lt;/h5&gt;&lt;div class=&quot;gr&quot; id=&quot;btt-l&quot;&gt;&lt;/div&gt;&lt;/div&gt;
+    &lt;div class=&quot;scr&quot; id=&quot;btt-s&quot; tabindex=&quot;0&quot; role=&quot;region&quot; aria-label=&quot;Product list&quot;&gt;&lt;h5&gt;All products&lt;/h5&gt;&lt;div class=&quot;gr&quot; id=&quot;btt-l&quot;&gt;&lt;/div&gt;&lt;/div&gt;
     &lt;button class=&quot;up&quot; id=&quot;btt&quot; hidden=&quot;&quot; aria-label=&quot;Back to top&quot;&gt;↑&lt;/button&gt;&lt;span class=&quot;hint&quot;&gt;scroll down ↓&lt;/span&gt;
   &lt;/div&gt;</code></pre></div>
 <div class="k-code"><div class="k-ch"><h3>CSS</h3><button type="button" class="k-btn" data-k-copy aria-label="Copy CSS">Copy</button></div><pre tabindex="0" role="region" aria-label="CSS"><code>:root { --display: &quot;Bricolage Grotesque&quot;,system-ui,sans-serif; --mono: &quot;JetBrains Mono&quot;,ui-monospace,monospace; }
@@ -208,6 +210,8 @@ Use the kindofui reference code below for the look and behaviour. Adapt it to my
 .s-btt .scr { position: absolute; inset: 0; overflow-y: auto; padding: 14px; }
 .s-btt h5 { margin: 0 0 10px; font: 700 15px var(--display); }
 .s-btt .gr { display: grid; grid-template-columns: repeat(3,1fr); gap: 8px; }
+.s-btt .scr:focus-visible { outline: 2px solid #1f2430; outline-offset: -6px; }
+.s-btt:has(.scr:focus-visible)::after { content: &quot;&quot;; position: absolute; inset: 4px; border: 2px solid #1f2430; box-shadow: inset 0 0 0 2px #fff; pointer-events: none; }
 .s-btt .gr div { aspect-ratio: 1; border-radius: 8px; display: flex; align-items: flex-end; padding: 5px; font-size: 10px; color: #fff; font-weight: 600; max-width: 100%; }
 .s-btt .up { position: absolute; right: 14px; bottom: 14px; width: 40px; height: 40px; border-radius: 50%; border: 0; background: #111827; color: #fff; font-size: 16px; box-shadow: 0 4px 10px rgba(0,0,0,.3); }
 .s-btt .hint { position: absolute; right: 12px; bottom: 10px; font: 10px var(--mono); color: #555; background: #fff; padding: 3px 7px; border-radius: 4px; box-shadow: 0 1px 4px rgba(0,0,0,.15); }</code></pre></div>
@@ -225,7 +229,7 @@ Use the kindofui reference code below for the look and behaviour. Adapt it to my
     const n = ['Kurta', 'Sneakers', 'Tote', 'Watch', 'Scarf', 'Jeans', 'Shirt', 'Cap', 'Wallet', 'Sandals', 'Jacket', 'Saree', 'Belt', 'Mug', 'Lamp', 'Rug', 'Vase', 'Pillow', 'Bottle', 'Backpack', 'Hoodie', 'Socks', 'Earrings', 'Planter'];
     l.innerHTML = n.map((x, i) =&gt; `&lt;div style=&quot;background:hsl(${i * 37 % 360} 50% 33%)&quot;&gt;${x}&lt;/div&gt;`).join('');
     s.addEventListener('scroll', () =&gt; { b.hidden = s.scrollTop &lt; 120; h.hidden = s.scrollTop &gt;= 120; }, { passive: true });
-    b.addEventListener('click', () =&gt; s.scrollTo({ top: 0, behavior: 'smooth' }));
+    b.addEventListener('click', () =&gt; { s.scrollTo({ top: 0, behavior: matchMedia('(prefers-reduced-motion:reduce)').matches ? 'auto' : 'smooth' }); s.focus({ preventScroll: true }); });
   })();
 });</code></pre></div>
 </div>
@@ -341,7 +345,7 @@ document.querySelectorAll('.s-btt:not([data-started])').forEach(demo => {
     const n = ['Kurta', 'Sneakers', 'Tote', 'Watch', 'Scarf', 'Jeans', 'Shirt', 'Cap', 'Wallet', 'Sandals', 'Jacket', 'Saree', 'Belt', 'Mug', 'Lamp', 'Rug', 'Vase', 'Pillow', 'Bottle', 'Backpack', 'Hoodie', 'Socks', 'Earrings', 'Planter'];
     l.innerHTML = n.map((x, i) => `<div style="background:hsl(${i * 37 % 360} 50% 33%)">${x}</div>`).join('');
     s.addEventListener('scroll', () => { b.hidden = s.scrollTop < 120; h.hidden = s.scrollTop >= 120; }, { passive: true });
-    b.addEventListener('click', () => s.scrollTo({ top: 0, behavior: 'smooth' }));
+    b.addEventListener('click', () => { s.scrollTo({ top: 0, behavior: matchMedia('(prefers-reduced-motion:reduce)').matches ? 'auto' : 'smooth' }); s.focus({ preventScroll: true }); });
   })();
 });
 </script>
@@ -354,7 +358,7 @@ function breakBar(stage, id, code) {
   const root = document.createElement('div'); root.className = 'brk'; root.innerHTML = '<div class="brk-bar"><button type="button" class="brk-open" aria-expanded="false">Break it</button></div><p class="brk-say" role="status">Put this demo under stress. The result is measured here, in your browser.</p>';
   const open = root.querySelector('button'), line = root.querySelector('p'); let tool = null, menu = null;
   const load = () => window.kuiBreakIt ? 0 : new Promise((ok, no) => { const s = document.createElement('script'); s.src = '/patterns/break-it.js'; s.onload = ok; s.onerror = () => { s.remove(); no(); }; document.head.append(s); });
-  open.addEventListener('click', async () => { if (!tool) { try { await load(); } catch (_) { root.classList.remove('brk-two'); line.textContent = 'This tool did not load. Check the network, then press the button again.'; return; } root.classList.toggle('brk-two', !!menu); tool = tool || window.kuiBreakIt(stage, id, code, root); } tool(open.ariaExpanded !== 'true'); });
+  open.addEventListener('click', async () => { if (!tool) { try { await load(); } catch (_) { root.classList.remove('brk-two'); line.textContent = 'This tool did not load. Check the network, then press the button again.'; return; } root.classList.toggle('brk-two', !!menu); tool = tool || window.kuiBreakIt(stage, id, () => { const c = code(); return { ...c, css: c.css.replace(/@media \(prefers-reduced-transparency:[^{]*\{[\s\S]*?\n\}\n?/g, '') }; }, root); } tool(open.ariaExpanded !== 'true'); });
   return on => { if (!on) { if (tool) tool(false); if (menu) stage.after(menu); root.remove(); return; }
     menu = stage.parentNode.querySelector('.state-menu'); stage.after(root); if (!menu) return; root.prepend(menu); root.classList.add('brk-two');
     /* "Long text" is in this bar, where it works together with the other stresses. The State menu keeps it in the code and in the prompt */

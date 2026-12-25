@@ -1,0 +1,8 @@
+@root { .s-cht: gone; .s-cha: gone; }
+.kui-piechart { min-height: drop; padding: drop; }
+.kui-piechart .pl text { font-size: 12px; }
+.kui-piechart .ld { fill: none; stroke: #868e9c; }
+.kui-piechart .no { font-size: 12px; color: var(--soft); }
+.kui-piechart .fl { padding: 0 var(--right) 1.6em 0; }
+.kui-piechart .fl .gr { inset: 0 var(--right) 1.6em var(--n); }
+.kui-piechart .fl .no { margin-left: 5px; white-space: nowrap; }

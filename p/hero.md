@@ -12,7 +12,7 @@ The classic landing page: navigation, a big headline with one call to action, th
   - People come to work, not to learn about the product: [Dashboard](dashboard.md)
   - The message is a story with several steps: [Scrollytelling](scrolly.md)
 - **Make it work for everyone:**
-  - Make the headline the h1 of the page, and give each block its own heading. WCAG 2.2, Info and Relationships (1.3.1). The demo does not do this yet.
+  - Make the headline the h1 of the page, and give each block its own heading. WCAG 2.2, Info and Relationships (1.3.1). The demo does only part of this.
 - **Seen in:** Stripe, Linear
 - **Use it in a real product:** [Godot Engine](https://godotengine.org/). Look at the first screen, then scroll through the blocks below it. Checked on 2026-12-24.
 - **Source (expert advice):** [Nielsen Norman Group, The Fold Manifesto: Why the Page Fold Still Matters](https://www.nngroup.com/articles/page-fold-manifesto/#:~:text=above%20the%20fold%20is%20promising%20enough): "Users do scroll, but only if what’s above the fold is promising enough." It backs: "a big headline with one call to action, then feature blocks as you scroll". It backs the weight on the top of the page. Quote found on 2026-12-24.
@@ -29,7 +29,7 @@ Use something else when:
 - People come to work, not to learn about the product: Dashboard
 - The message is a story with several steps: Scrollytelling
 Make it work for everyone:
-- Make the headline the h1 of the page, and give each block its own heading. WCAG 2.2, Info and Relationships (1.3.1). The demo does not do this yet.
+- Make the headline the h1 of the page, and give each block its own heading. WCAG 2.2, Info and Relationships (1.3.1). The demo does only part of this.
 Seen in: Stripe, Linear
 Source: Expert advice, Nielsen Norman Group, "The Fold Manifesto: Why the Page Fold Still Matters": "Users do scroll, but only if what’s above the fold is promising enough." It backs: "a big headline with one call to action, then feature blocks as you scroll". It backs the weight on the top of the page. https://www.nngroup.com/articles/page-fold-manifesto/ (quote found on 24 Dec 2026)
 Browser support: Works in all major browsers (Baseline Widely available). Browsers support every web feature that the site found in this code.
@@ -54,8 +54,8 @@ Copy and adapt the code. Most of the CSS applies only to this demo. Your page sh
 ```html
 <div class="stage wf s-hero">
     <div class="nav"><b style="font-family:var(--display)">Taskly</b><span><span>Features</span><span>Pricing</span><span>Docs</span></span></div>
-    <div class="h"><b>Plan your week in five minutes</b><span style="font-size:11px;color:#666">Tasks, calendar and notes in one place.</span><button>Start free</button></div>
-    <div class="feat"><div class="bx"><b>Smart lists</b><div class="ln"></div><div class="ln" style="width:70%"></div></div><div class="bx"><b>Calendar sync</b><div class="ln"></div><div class="ln" style="width:60%"></div></div><div class="bx"><b>Reminders</b><div class="ln"></div><div class="ln" style="width:80%"></div></div></div>
+    <div class="h"><h2 class="ti"><b>Plan your week in five minutes</b></h2><span style="font-size:11px;color:#666">Tasks, calendar and notes in one place.</span><button>Start free</button></div>
+    <div class="feat"><div class="bx"><h3 class="ti"><b>Smart lists</b></h3><div class="ln"></div><div class="ln" style="width:70%"></div></div><div class="bx"><h3 class="ti"><b>Calendar sync</b></h3><div class="ln"></div><div class="ln" style="width:60%"></div></div><div class="bx"><h3 class="ti"><b>Reminders</b></h3><div class="ln"></div><div class="ln" style="width:80%"></div></div></div>
   </div>
 ```
 
@@ -65,7 +65,7 @@ Copy and adapt the code. Most of the CSS applies only to this demo. Your page sh
 :root { --display: "Bricolage Grotesque",system-ui,sans-serif; }
 /* fonts used (all on Google Fonts): Bricolage Grotesque */
 /* the tag styles of your page do not change this demo */
-.s-hero :where(button, b) { all: revert; }
+.s-hero :where(button, h2, h3, b) { all: revert; }
 /* base styles the site gives every demo (scoped to this demo) */
 .s-hero, .s-hero *, .s-hero *::before, .s-hero *::after { box-sizing: border-box; }
 .s-hero { position: relative; height: 290px; border-bottom: 1px solid transparent; overflow: hidden auto; overflow-wrap: break-word; font: 15px/1.55 system-ui, sans-serif; color: #1f2430; color-scheme: light; }
@@ -81,6 +81,8 @@ Copy and adapt the code. Most of the CSS applies only to this demo. Your page sh
 .s-hero .h button { border: 0; background: #3557e0; color: #fff; border-radius: 6px; padding: 6px 14px; font-size: 12px; font-weight: 600; }
 .s-hero .feat { display: grid; grid-template-columns: repeat(3,1fr); gap: 8px; }
 .s-hero .feat div { padding: 8px; display: grid; gap: 5px; font-size: 10px; }
+.s-hero .ti { margin: 0; font: inherit; display: grid; }
+.s-hero h2.ti { justify-items: center; }
 ```
 
 No JavaScript needed.

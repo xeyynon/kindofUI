@@ -1,0 +1,5 @@
+.kui-labels { padding: drop; display: block; grid-template-rows: drop; gap: drop; }
+.kui-labels label { font: 600 11.5px var(--body); color: #1f2430; }
+.kui-labels [aria-invalid="true"] { border-color: #b3261e; }
+.kui-labels .f > .err { color: #b3261e; font: 600 11.5px var(--body); }
+.kui-labels .f { grid-template-columns: minmax(0, 1fr); }

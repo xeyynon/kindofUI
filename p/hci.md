@@ -116,6 +116,9 @@ Copy and adapt the code. Most of the CSS applies only to this demo. Your page sh
 .s-hci .tb button.on { color: #1f2430; border-bottom-color: #3557e0; }
 .s-hci .pn { flex: 1; min-height: 0; }
 .s-hci .pn:not([hidden]) { display: grid; }
+.s-hci .pn:focus-visible { position: relative; outline: 2px solid #3557e0; outline-offset: -4px; }
+.s-hci .pn:focus-visible::after { content: ""; position: absolute; inset: 2px; border: 2px solid #3557e0; pointer-events: none; }
+.s-hci .tb button:focus-visible { outline: 2px solid #3557e0; outline-offset: -2px; }
 .s-hci .vs2 { height: auto; }
 .s-hci small { color: #666; line-height: 1.35; font-size: 10.5px; }
 .s-hci .pay { justify-self: start; border: 0; border-radius: 8px; background: #3557e0; color: #fff; padding: 8px 12px; font: 600 12px var(--body); cursor: pointer; }

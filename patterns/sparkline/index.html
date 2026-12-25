@@ -379,15 +379,156 @@ Real key presses in Chromium 158 on Windows, 25 December 2026. Not tested: other
 });</code></pre></div>
 </div>
 <div data-k-fw="React" hidden>
-<p>This card has no React component yet. The file below is a custom element, and you can use it in a React app.</p>
-<div class="k-code"><div class="k-ch"><h3>Install</h3><button type="button" class="k-btn" data-k-copy aria-label="Copy Install">Copy</button></div><pre tabindex="0" role="region" aria-label="Install" class="k-wrap"><code>npx shadcn add https://kindofui.vercel.app/r/sparkline.json</code></pre></div>
-<p>Run the command in the folder of your project. It adds one file: <code>src/kindofui/sparkline.js</code>. <a href="/parts/sparkline.js" download>Or download the file.</a></p>
-<div class="k-code"><div class="k-ch"><h3>Use in React</h3><button type="button" class="k-btn" data-k-copy aria-label="Copy Use in React">Copy</button></div><pre tabindex="0" role="region" aria-label="Use in React" class="k-wrap"><code>import './kindofui/sparkline.js';
+<div class="k-code"><div class="k-ch"><h3>Install</h3><button type="button" class="k-btn" data-k-copy aria-label="Copy Install">Copy</button></div><pre tabindex="0" role="region" aria-label="Install" class="k-wrap"><code>npx shadcn add https://kindofui.vercel.app/r/react-sparkline.json</code></pre></div>
+<p>Run the command in the folder of your project. It adds two files to src/kindofui/react: sparkline.tsx and sparkline.css.</p>
+<div class="k-code"><div class="k-ch"><h3>Example</h3><button type="button" class="k-btn" data-k-copy aria-label="Copy Example">Copy</button></div><pre tabindex="0" role="region" aria-label="Example"><code>import { useState } from 'react';
+import { SparklineList } from './kindofui/react/sparkline';
+
+const rows = [
+  { label: 'Orders', values: [980, 940, 1010, 1050, 1020, 1090, 1130, 1100, 1160, 1210, 1190, 1240] },
+  { label: 'Returns', values: [62, 58, 60, 55, 57, 52, 49, 51, 46, 44, 45, 41] },
+  { label: 'Minutes to answer', values: [14, 15, 14, 16, 15, 17, 16, 18, 19, 18, 20, 21] }
+];
+const weeks = Array.from({ length: 12 }, (_, i) =&gt; String(i + 1));
+const views = [['tiles', 'Tiles'], ['table', 'Table'], ['numbers', 'All numbers']] as const;
 
 export default function App() {
-  return &lt;kui-sparkline /&gt;;
+  const [as, setAs] = useState&lt;'tiles' | 'table' | 'numbers'&gt;('tiles');
+
+  return (
+    &lt;SparklineList title=&quot;Shop, last 12 weeks&quot; note=&quot;Example data&quot; rows={rows} period=&quot;12 weeks&quot; times={weeks} heads={{ row: 'Measure', now: 'Now', change: 'Change', time: 'Week' }} as={as} controls={
+      &lt;form onSubmit={e =&gt; e.preventDefault()}&gt;&lt;div className=&quot;sw&quot; role=&quot;radiogroup&quot; aria-label=&quot;Show as&quot;&gt;
+        {views.map(([value, name]) =&gt; &lt;label key={value}&gt;&lt;input type=&quot;radio&quot; name=&quot;as&quot; checked={as === value} onChange={() =&gt; setAs(value)} /&gt;&lt;span&gt;{name}&lt;/span&gt;&lt;/label&gt;)}
+      &lt;/div&gt;&lt;/form&gt;
+    } /&gt;
+  );
 }</code></pre></div>
-<p>This is a custom element: one file that makes a new HTML tag. The text and data are fixed until you edit the file. The CSS of your page does not style the parts inside it. A value that a person enters does not go out with your form.</p>
+<div class="k-code"><div class="k-ch"><h3>sparkline.tsx</h3><button type="button" class="k-btn" data-k-copy aria-label="Copy sparkline.tsx">Copy</button></div><pre tabindex="0" role="region" aria-label="sparkline.tsx"><code>// Sparkline, from kindofui: https://kindofui.vercel.app/patterns/sparkline
+// SPDX-License-Identifier: MIT-0
+import { useId } from 'react';
+import type { ComponentProps, ReactNode } from 'react';
+import './sparkline.css';
+
+const TEXTS = {
+  line: (first: string, last: string, lowest: string, highest: string) =&gt; `from ${first} to ${last}. Lowest ${lowest}, highest ${highest}.`, lost: (count: number, all: number) =&gt; `${count} of ${all}`,
+  up: (change: string) =&gt; `Up ${change}`, down: (change: string) =&gt; `Down ${change}`, same: 'No change'
+};
+
+/** A value that nobody knows is null, never 0. The line has a gap there. */
+export type Values = readonly (number | null)[];
+const isKnown = (v: number | null | undefined): v is number =&gt; v != null;
+
+/** Only the line, for a tile or a table of your own. Put it into an element with the class kui-sparkline. */
+export function Sparkline({ values, label }: { values: Values; /** What the line shows, for a screen reader. */ label: string }) {
+  const known = values.filter(isKnown), low = Math.min(...known), high = Math.max(...known), last = values.at(-1);
+  const x = (i: number) =&gt; values.length &gt; 1 ? i / (values.length - 1) * 100 : 100, y = (v: number) =&gt; high === low ? 50 : 100 - (v - low) / (high - low) * 100;
+  const line = values.map((v, i) =&gt; v === null ? '' : `${i &amp;&amp; values[i - 1] !== null ? 'L' : 'M'}${x(i).toFixed(1)} ${y(v).toFixed(1)}${i &amp;&amp; values[i - 1] !== null ? '' : 'h0'}`).join('');
+  return (
+    &lt;span className=&quot;sp&quot; role=&quot;img&quot; aria-label={label}&gt;
+      &lt;svg viewBox=&quot;0 0 100 100&quot; preserveAspectRatio=&quot;none&quot; aria-hidden=&quot;true&quot;&gt;&lt;path d={line} /&gt;&lt;/svg&gt;
+      {last != null &amp;&amp; &lt;i style={{ left: '100%', top: `${y(last)}%` }} /&gt;}
+    &lt;/span&gt;
+  );
+}
+
+export type SparklineListProps = Omit&lt;ComponentProps&lt;'div'&gt;, 'title' | 'children'&gt; &amp; {
+  title: ReactNode;
+  /** Small text next to the title, for example the source. */
+  note?: ReactNode;
+  /** Your own fields above the list. */
+  controls?: ReactNode;
+  rows: readonly { label: string; values: Values }[];
+  /** The time that the lines show, for example &quot;12 weeks&quot;. */
+  period: string;
+  /** &quot;numbers&quot; shows every value in a table. It needs &quot;times&quot;. */
+  as?: 'tiles' | 'table' | 'numbers';
+  /** A name for each value, for example the number of the week. */
+  times?: readonly string[];
+  /** The words at the top of the columns. */
+  heads?: { row: string; now: string; change: string; time: string };
+  format?: (value: number) =&gt; string;
+  /** The change from the first to the last value. A percentage needs a first value above 0, so else it is a difference. */
+  change?: (first: number, last: number) =&gt; string;
+  /** The words for a value of null. */
+  missing?: string;
+  hint?: ReactNode;
+  /** Your own words, for example for another language. */
+  texts?: Partial&lt;typeof TEXTS&gt;;
+};
+
+export function SparklineList({ title, note, controls, rows, period, as = 'tiles', times, heads = { row: 'Measure', now: 'Now', change: 'Change', time: 'Time' }, format = n =&gt; n.toLocaleString('en'), change, missing = 'No value', hint = as === 'numbers' ? '' : 'Each line has its own scale. Compare the shapes, not the heights.', texts, className = '', ...rest }: SparklineListProps) {
+  const t = { ...TEXTS, ...texts };
+  const id = useId(), show = (v: number | null | undefined) =&gt; v == null ? missing : format(v);
+  const usual = (first: number, last: number) =&gt; { const percent = first &gt; 0, d = percent ? Math.round((last / first - 1) * 100) : Number((last - first).toPrecision(12)); return d ? (d &gt; 0 ? t.up : t.down)(percent ? `${Math.abs(d)}%` : format(Math.abs(d))) : t.same; };
+  const moved = (values: Values) =&gt; { const first = values.find(isKnown), last = values.at(-1); return first == null || last == null || values.length &lt; 2 ? '' : (change ?? usual)(first, last); };
+  const line = (r: { label: string; values: Values }) =&gt; {
+    const known = r.values.filter(isKnown), lost = r.values.length - known.length;
+    return &lt;Sparkline values={r.values} label={`${r.label}, ${period}: ` + (known.length ? t.line(show(r.values[0]), show(r.values.at(-1)), format(Math.min(...known)), format(Math.max(...known))) + (lost ? ` ${missing}: ${t.lost(lost, r.values.length)}.` : '') : missing)} /&gt;;
+  };
+
+  return (
+    &lt;div {...rest} className={`kui-sparkline ${className}`.trim()}&gt;
+      {controls &amp;&amp; &lt;div className=&quot;ct&quot;&gt;{controls}&lt;/div&gt;}
+      &lt;div className=&quot;tt&quot;&gt;&lt;p className=&quot;cp&quot; id={id}&gt;{title}&lt;/p&gt;{note &amp;&amp; &lt;p className=&quot;sub&quot;&gt;{note}&lt;/p&gt;}&lt;/div&gt;
+      {as === 'tiles' ? (
+        &lt;ul className=&quot;ti&quot; aria-labelledby={id}&gt;{rows.map(r =&gt; &lt;li key={r.label}&gt;&lt;span className=&quot;nm&quot;&gt;{r.label}&lt;/span&gt;&lt;b className={r.values.at(-1) == null ? 'no none' : 'no'}&gt;{show(r.values.at(-1))}&lt;/b&gt;&lt;small&gt;{moved(r.values)}&lt;/small&gt;{line(r)}&lt;/li&gt;)}&lt;/ul&gt;
+      ) : as === 'table' ? (
+        &lt;table aria-labelledby={id}&gt;
+          &lt;thead&gt;&lt;tr&gt;&lt;th scope=&quot;col&quot;&gt;{heads.row}&lt;/th&gt;&lt;th scope=&quot;col&quot;&gt;{period}&lt;/th&gt;&lt;th scope=&quot;col&quot; className=&quot;n&quot;&gt;{heads.now}&lt;/th&gt;&lt;th scope=&quot;col&quot; className=&quot;n&quot;&gt;{heads.change}&lt;/th&gt;&lt;/tr&gt;&lt;/thead&gt;
+          &lt;tbody&gt;{rows.map(r =&gt; &lt;tr key={r.label}&gt;&lt;th scope=&quot;row&quot;&gt;{r.label}&lt;/th&gt;&lt;td&gt;{line(r)}&lt;/td&gt;&lt;td className=&quot;n&quot;&gt;{show(r.values.at(-1))}&lt;/td&gt;&lt;td className=&quot;n&quot;&gt;{moved(r.values)}&lt;/td&gt;&lt;/tr&gt;)}&lt;/tbody&gt;
+        &lt;/table&gt;
+      ) : (
+        &lt;table aria-labelledby={id} className=&quot;all&quot;&gt;
+          &lt;thead&gt;&lt;tr&gt;&lt;th scope=&quot;col&quot;&gt;{heads.time}&lt;/th&gt;{rows.map(r =&gt; &lt;th key={r.label} scope=&quot;col&quot; className=&quot;n&quot;&gt;{r.label}&lt;/th&gt;)}&lt;/tr&gt;&lt;/thead&gt;
+          &lt;tbody&gt;{(times ?? []).map((time, i) =&gt; &lt;tr key={time}&gt;&lt;th scope=&quot;row&quot;&gt;{time}&lt;/th&gt;{rows.map(r =&gt; &lt;td key={r.label} className=&quot;n&quot;&gt;{show(r.values[i])}&lt;/td&gt;)}&lt;/tr&gt;)}&lt;/tbody&gt;
+        &lt;/table&gt;
+      )}
+      {hint &amp;&amp; &lt;p className=&quot;rd&quot;&gt;{hint}&lt;/p&gt;}
+    &lt;/div&gt;
+  );
+}</code></pre></div>
+<div class="k-code"><div class="k-ch"><h3>sparkline.css</h3><button type="button" class="k-btn" data-k-copy aria-label="Copy sparkline.css">Copy</button></div><pre tabindex="0" role="region" aria-label="sparkline.css"><code>/* Sparkline, from kindofui: https://kindofui.vercel.app/patterns/sparkline
+   SPDX-License-Identifier: MIT-0 */
+.kui-sparkline { --body: &quot;Figtree&quot;,system-ui,sans-serif; position: relative; overflow-wrap: break-word; color-scheme: light; --c1: #3b62cc; --c2: #d1621f; --c3: #0c8f79; --rest: #a3abb8; --ink: #1f2430; --soft: #5b6475; --grid: #e3e6ec; height: auto; background: #fff; color: var(--ink); font: 13px/1.4 var(--body); display: flex; flex-direction: column; gap: 8px; }
+/* fonts used (all on Google Fonts): Figtree */
+.kui-sparkline, .kui-sparkline *, .kui-sparkline *::before, .kui-sparkline *::after { box-sizing: border-box; }
+.kui-sparkline p { margin: 0; }
+.kui-sparkline svg { display: block; width: 100%; height: auto; overflow: visible; }
+.kui-sparkline .cp { font-weight: 600; font-size: 14px; }
+.kui-sparkline .sub { font-size: 12px; color: var(--soft); }
+.kui-sparkline form { display: contents; }
+.kui-sparkline .ct { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 14px; }
+.kui-sparkline .sw { display: flex; flex-wrap: wrap; border: 1px solid #868e9c; border-radius: 8px; overflow: hidden; }
+.kui-sparkline .sw label { position: relative; display: flex; }
+.kui-sparkline .sw input { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: pointer; }
+.kui-sparkline .sw span { min-height: 30px; display: flex; align-items: center; padding: 0 8px; font-size: 12.5px; font-weight: 500; }
+.kui-sparkline .sw :checked+span { background: #1f2430; color: #fff; forced-color-adjust: none; }
+.kui-sparkline .sw :focus-visible+span { outline: 2px solid #1d4ed8; outline-offset: -4px; box-shadow: inset 0 0 0 2px #fff; }
+.kui-sparkline .tt { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: 0 12px; }
+.kui-sparkline .rd { margin-top: auto; padding-top: 6px; border-top: 1px solid var(--grid); font-size: 12px; color: var(--soft); min-height: calc(2.8em + 7px); }
+.kui-sparkline .up { position: relative; height: 172px; margin: .6em 0 0 2.8em; }
+.kui-sparkline .ti { display: grid; grid-template-columns: repeat(auto-fit,minmax(200px,1fr)); gap: 0 24px; margin: 0; padding: 0; list-style: none; }
+.kui-sparkline .ti li { display: grid; grid-template-columns: 1fr minmax(0,110px); gap: 0 12px; align-items: center; padding: 9px 0; border-top: 1px solid var(--grid); }
+.kui-sparkline .ti .nm { overflow-wrap: anywhere; }
+.kui-sparkline .ti .no { font-size: 22px; line-height: 1.25; font-weight: 600; font-variant-numeric: tabular-nums; }
+.kui-sparkline .ti small { font-size: 12px; color: var(--soft); }
+.kui-sparkline .ti .sp { grid-column: 2; grid-row: 1/span 3; height: 42px; }
+.kui-sparkline .sp { position: relative; display: block; margin: 4px 5px 4px 0; }
+.kui-sparkline .sp svg { width: 100%; height: 100%; }
+.kui-sparkline .sp path { fill: none; stroke: var(--rest); stroke-width: 2; stroke-linejoin: round; vector-effect: non-scaling-stroke; stroke-linecap: round; }
+.kui-sparkline .sp i { position: absolute; width: 12px; height: 12px; margin: -6px; border: 2px solid #fff; border-radius: 50%; background: var(--c1); }
+.kui-sparkline table { width: 100%; border-collapse: collapse; font-size: 13px; }
+.kui-sparkline :is(th,td) { padding: 5px 0; border-top: 1px solid var(--grid); font-weight: 400; text-align: left; vertical-align: middle; }
+.kui-sparkline thead th { border: 0; padding: 0 0 3px; font-size: 12px; color: var(--soft); vertical-align: bottom; }
+.kui-sparkline tbody th { overflow-wrap: anywhere; }
+.kui-sparkline :is(th,td):not(:first-child) { padding-left: 10px; }
+.kui-sparkline td.n { white-space: nowrap; }
+.kui-sparkline :is(th,td).n { text-align: right; font-variant-numeric: tabular-nums; }
+.kui-sparkline td .sp { width: clamp(44px,22vw - 22px,90px); height: 26px; }
+.kui-sparkline .all :is(th,td) { padding-block: 1px; }
+.kui-sparkline .ti .none { font-size: 14px; font-weight: 400; color: var(--soft); }
+.kui-sparkline .all .n { white-space: normal; }</code></pre></div>
+<p>This is a React 19 component with TypeScript types. It uses only React and plain CSS. The files are yours, so you can change them.</p>
 </div>
 <div data-k-fw="Vue" hidden>
 <div class="k-code"><div class="k-ch"><h3>Install</h3><button type="button" class="k-btn" data-k-copy aria-label="Copy Install">Copy</button></div><pre tabindex="0" role="region" aria-label="Install" class="k-wrap"><code>npx shadcn add https://kindofui.vercel.app/r/sparkline.json</code></pre></div>
@@ -440,7 +581,7 @@ function breakBar(stage, id, code) {
   const root = document.createElement('div'); root.className = 'brk'; root.innerHTML = '<div class="brk-bar"><button type="button" class="brk-open" aria-expanded="false">Break it</button></div><p class="brk-say" role="status">Put this demo under stress. The result is measured here, in your browser.</p>';
   const open = root.querySelector('button'), line = root.querySelector('p'); let tool = null, menu = null;
   const load = () => window.kuiBreakIt ? 0 : new Promise((ok, no) => { const s = document.createElement('script'); s.src = '/patterns/break-it.js'; s.onload = ok; s.onerror = () => { s.remove(); no(); }; document.head.append(s); });
-  open.addEventListener('click', async () => { if (!tool) { try { await load(); } catch (_) { root.classList.remove('brk-two'); line.textContent = 'This tool did not load. Check the network, then press the button again.'; return; } root.classList.toggle('brk-two', !!menu); tool = tool || window.kuiBreakIt(stage, id, code, root); } tool(open.ariaExpanded !== 'true'); });
+  open.addEventListener('click', async () => { if (!tool) { try { await load(); } catch (_) { root.classList.remove('brk-two'); line.textContent = 'This tool did not load. Check the network, then press the button again.'; return; } root.classList.toggle('brk-two', !!menu); tool = tool || window.kuiBreakIt(stage, id, () => { const c = code(); return { ...c, css: c.css.replace(/@media \(prefers-reduced-transparency:[^{]*\{[\s\S]*?\n\}\n?/g, '') }; }, root); } tool(open.ariaExpanded !== 'true'); });
   return on => { if (!on) { if (tool) tool(false); if (menu) stage.after(menu); root.remove(); return; }
     menu = stage.parentNode.querySelector('.state-menu'); stage.after(root); if (!menu) return; root.prepend(menu); root.classList.add('brk-two');
     /* "Long text" is in this bar, where it works together with the other stresses. The State menu keeps it in the code and in the prompt */

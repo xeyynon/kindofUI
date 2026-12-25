@@ -13,6 +13,7 @@ Google's system: layered surfaces with elevation shadows, a top app bar, chips, 
   - The app is a tool for Windows: [Fluent (Windows style)](fluent.md)
 - **Make it work for everyone:**
   - Give the round "+" button a name, such as "Compose". WCAG 2.2, Name, Role, Value (4.1.2). The demo does this.
+- **Lowest text contrast in this demo:** 5.7 to 1 (rule: 4.5). Measured with nothing pressed, at 1280 and 390 px, in Chromium 158 on Windows, 25 December 2026.
 - **Seen in:** Android, Gmail, Google Drive, Google Calendar
 - **Source (origin):** [Google Design, When Material Made Its Global Debut](https://design.google/library/material-design-launch-2014#:~:text=been%20familiar%20with%20for%20thousands%20of%20years%3A%20paper): "focused on a material we’ve been familiar with for thousands of years: paper".  Quote found on 2026-12-24.
 - **About the source:** The source tells where this comes from. The advice is our opinion.
@@ -30,6 +31,7 @@ Use something else when:
 - The app is a tool for Windows: Fluent (Windows style)
 Make it work for everyone:
 - Give the round "+" button a name, such as "Compose". WCAG 2.2, Name, Role, Value (4.1.2). The demo does this.
+Lowest text contrast in this demo: 5.7 to 1 (rule: 4.5). Measured with nothing pressed, at 1280 and 390 px, in Chromium 158 on Windows, 25 December 2026.
 Seen in: Android, Gmail, Google Drive, Google Calendar
 Source: Origin, Google Design, "When Material Made Its Global Debut": "focused on a material we’ve been familiar with for thousands of years: paper". https://design.google/library/material-design-launch-2014 (quote found on 24 Dec 2026) The source tells where this comes from. The advice is our opinion.
 Browser support: Works in all major browsers (Baseline Widely available). Browsers support every web feature that the site found in this code.

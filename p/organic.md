@@ -13,6 +13,7 @@ Soft blob shapes, earthy greens and clay tones, gentle serifs and slow natural m
   - The look must be puffy and playful: [Claymorphism](clay.md)
 - **Make it work for everyone:**
   - Check the brown and green text on cream. Soft earth colors are often too close to each other. WCAG 2.2, Contrast (Minimum) (1.4.3). The demo does this.
+- **Lowest text contrast in this demo:** 4.5 to 1 (rule: 4.5). Measured with nothing pressed, at 1280 and 390 px, in Chromium 158 on Windows, 25 December 2026.
 - **Seen in:** Sproutl and Good Flower Farm brand identities
 - **Source (origin):** [Tate, Art terms: Biomorphic](https://www.tate.org.uk/art/art-terms/b/biomorphic#:~:text=refer%20to%2C%20or%20evoke%2C%20living%20forms%20such%20as%20plants%20and%20the%20human%20body): "refer to, or evoke, living forms such as plants and the human body". It backs: "inspired by plants and nature". Quote found on 2026-12-24.
 - **About the source:** The source tells where this comes from. The advice is our opinion.
@@ -30,6 +31,7 @@ Use something else when:
 - The look must be puffy and playful: Claymorphism
 Make it work for everyone:
 - Check the brown and green text on cream. Soft earth colors are often too close to each other. WCAG 2.2, Contrast (Minimum) (1.4.3). The demo does this.
+Lowest text contrast in this demo: 4.5 to 1 (rule: 4.5). Measured with nothing pressed, at 1280 and 390 px, in Chromium 158 on Windows, 25 December 2026.
 Seen in: Sproutl and Good Flower Farm brand identities
 Source: Origin, Tate, "Art terms: Biomorphic": "refer to, or evoke, living forms such as plants and the human body". It backs: "inspired by plants and nature". https://www.tate.org.uk/art/art-terms/b/biomorphic (quote found on 24 Dec 2026) The source tells where this comes from. The advice is our opinion.
 Browser support: Works in all major browsers (Baseline Widely available). Browsers support every web feature that the site found in this code.
@@ -54,7 +56,7 @@ Copy and adapt the code. Most of the CSS applies only to this demo. Your page sh
 ```html
 <div class="stage s-org">
     <div class="blob"><svg viewBox="0 0 100 100" aria-hidden="true"><path d="M50 92 C50 62 50 40 50 14" stroke="#2f5d3a" stroke-width="3" fill="none"></path><path d="M50 56 C30 51 20 36 22 22 C38 24 48 38 50 56Z" fill="#3e7c4f"></path><path d="M50 42 C68 38 78 24 76 12 C60 14 52 26 50 42Z" fill="#4f9461"></path><path d="M50 72 C70 70 82 58 82 46 C66 46 54 56 50 72Z" fill="#3e7c4f"></path></svg></div>
-    <div><small>Indoor plants</small><h4 role="none">Monstera Deliciosa</h4><p>Loves bright, indirect light. Water once a week.</p><span class="row"><b>₹1,249</b><button>Add to basket</button></span></div>
+    <div><small>Indoor plants</small><h4>Monstera Deliciosa</h4><p>Loves bright, indirect light. Water once a week.</p><span class="row"><b>₹1,249</b><button>Add to basket</button></span></div>
   </div>
 ```
 

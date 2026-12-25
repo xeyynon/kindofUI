@@ -61,7 +61,10 @@ document.querySelectorAll('.s-modal:not([data-started])').forEach(demo => {
     if(e.key==='Tab'){const f=[...moDlg.querySelectorAll('button')],i=f.indexOf(document.activeElement);if(e.shiftKey&&i<=0){e.preventDefault();f[f.length-1].focus()}else if(!e.shiftKey&&i===f.length-1){e.preventDefault();f[0].focus()}}});
   const moHide=()=>{clearTimeout(tt);const had=toast.contains(document.activeElement);toast.hidden=true;if(had)moOpen.focus()};
   const moUndo=$('#mo-undo'),moMsg=toast.firstChild;
-  $('#mo-del').addEventListener('click',()=>{ov.hidden=true;moDlg.removeAttribute('aria-modal');moMsg.nodeValue='Project deleted';moUndo.hidden=false;toast.hidden=false;moUndo.focus();clearTimeout(tt);tt=setTimeout(moHide,10000)});
+  $('#mo-del').addEventListener('click',()=>{ov.hidden=true;moDlg.removeAttribute('aria-modal');moMsg.nodeValue='Project deleted';moUndo.hidden=false;toast.hidden=false;moUndo.focus()});
+  const moWait=()=>{if(moUndo.hidden)return;clearTimeout(tt);if(!toast.hidden&&!toast.matches(':hover')&&!toast.contains(document.activeElement))tt=setTimeout(moHide,10000)};   // the 10 seconds stand still while the focus or the pointer is on the message
+  toast.addEventListener('pointerenter',()=>{if(!moUndo.hidden)clearTimeout(tt)});toast.addEventListener('pointerleave',moWait);toast.addEventListener('focusout',()=>setTimeout(moWait));
+  moUndo.addEventListener('click',()=>{clearTimeout(tt);moMsg.nodeValue='Project restored';moOpen.focus();moUndo.hidden=true;tt=setTimeout(()=>{toast.hidden=true},4000)});   // R-12: Undo says what happened in the same status toast, then focus returns to the button that started it
 });
 }
 

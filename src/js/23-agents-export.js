@@ -15,6 +15,7 @@ window.kindofui = {
       o.browserSupport = baselineText(a.id) || null; o.webFeatures = (BL.cards || {})[a.id] || [];
       if (CARD_STATES[a.id]) o.states = stateRows(a.id);
       if (holdsFor(a.id)) o.holds = holdsFor(a.id);
+      if (contrastFor(a.id)) o.textContrast = contrastFor(a.id);
       if (keysFor(a.id)) o.keys = keysFor(a.id);
       if (pairNote(a.id)) o.compareNote = pairNote(a.id); o.prompt = promptFor(a); o.code = split(codeFor($('.stage', a))); return o;
     });

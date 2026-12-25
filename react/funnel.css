@@ -1,0 +1,37 @@
+/* Funnel chart, from kindofui: https://kindofui.vercel.app/patterns/funnel
+   SPDX-License-Identifier: MIT-0 */
+.kui-funnel { --body: "Figtree",system-ui,sans-serif; position: relative; overflow-wrap: break-word; color-scheme: light; --c1: #3b62cc; --c2: #d1621f; --c3: #0c8f79; --rest: #a3abb8; --ink: #1f2430; --soft: #5b6475; --grid: #e3e6ec; height: auto; background: #fff; color: var(--ink); font: 13px/1.4 var(--body); display: flex; flex-direction: column; gap: 8px; container-type: inline-size; width: 100%; }
+/* fonts used (all on Google Fonts): Figtree */
+.kui-funnel, .kui-funnel *, .kui-funnel *::before, .kui-funnel *::after { box-sizing: border-box; }
+.kui-funnel p { margin: 0; }
+.kui-funnel .cp { font-weight: 600; font-size: 14px; }
+.kui-funnel .sub { font-size: 12px; color: var(--soft); }
+.kui-funnel form { display: contents; }
+.kui-funnel .sw { display: flex; flex-wrap: wrap; align-self: flex-start; border: 1px solid #868e9c; border-radius: 8px; overflow: hidden; }
+.kui-funnel .sw label { position: relative; display: flex; }
+.kui-funnel .sw input { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: pointer; }
+.kui-funnel .sw span { min-height: 30px; display: flex; align-items: center; padding: 0 12px; font-weight: 500; }
+.kui-funnel .sw :checked+span { background: var(--ink); color: #fff; forced-color-adjust: none; }
+.kui-funnel .sw :focus-visible+span { outline: 2px solid #1d4ed8; outline-offset: -4px; box-shadow: inset 0 0 0 2px #fff; }
+.kui-funnel i { font-style: normal; }
+.kui-funnel .tt { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: 0 12px; }
+.kui-funnel .say { margin-top: auto; font-size: 12.5px; }
+.kui-funnel .key { display: flex; flex-wrap: wrap; gap: 2px 14px; font-size: 12px; }
+.kui-funnel .key li { display: flex; align-items: center; gap: 6px; }
+.kui-funnel .key i { width: 12px; height: 12px; border-radius: 3px; background: var(--rest); forced-color-adjust: none; }
+.kui-funnel .key :is(.a,.b) { height: 3px; border-radius: 0; }
+.kui-funnel .n { position: absolute; font-size: 12px; line-height: 1.3; white-space: nowrap; }
+.kui-funnel .at { position: absolute; inset: -6px -.7em; width: auto; height: auto; margin: 0; appearance: none; -webkit-appearance: none; background: none; border-radius: 4px; pointer-events: none; z-index: 2; }
+.kui-funnel .at::-webkit-slider-thumb { -webkit-appearance: none; width: 1px; height: 1px; }
+.kui-funnel .at::-moz-range-thumb { width: 1px; height: 1px; border: 0; background: none; }
+.kui-funnel .at::-moz-range-track { background: none; }
+.kui-funnel .at:focus-visible { outline: 2px solid #1d4ed8; outline-offset: 1px; }
+.kui-funnel li { overflow-wrap: anywhere; display: grid; grid-template-columns: minmax(0,1fr) auto; gap: 0 10px; padding: 3px 0; }
+.kui-funnel b { font-weight: 600; font-variant-numeric: tabular-nums; }
+.kui-funnel .t { grid-column: 1/-1; height: 14px; background: var(--grid); }
+.kui-funnel .t i { display: block; height: 100%; border-radius: 0 4px 4px 0; background: var(--rest); }
+.kui-funnel .big .t i { background: var(--c1); }
+.kui-funnel small { grid-column: 1/-1; font-size: 12px; color: var(--soft); }
+.kui-funnel .big small { font-weight: 600; color: var(--ink); }
+.kui-funnel .no { font-weight: 400; color: var(--soft); }
+.kui-funnel ol { margin: 0; padding: 0; list-style: none; }

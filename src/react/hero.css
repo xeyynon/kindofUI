@@ -5,3 +5,4 @@
 .kui-hero .ti { display: grid; justify-items: center; margin: 0; font: inherit; }
 .kui-hero .h p { margin: 0; font-size: 11px; color: #666; }
 .kui-hero .feat div { align-content: start; }
+.kui-hero .feat .ti { justify-items: stretch; }

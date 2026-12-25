@@ -5,3 +5,7 @@
 .kui-holygrail .m { background: drop; border: drop; }
 .kui-holygrail .a { background: drop; }
 .kui-holygrail .f { background: drop; }
+.kui-holygrail>:not(.skip) { display: drop; place-items: drop; border-radius: drop; }
+.kui-holygrail { position: relative; }
+.kui-holygrail .skip { border: 0; font-family: inherit; }
+.kui-holygrail .m:focus { outline: none; }

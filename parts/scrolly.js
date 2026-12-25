@@ -28,11 +28,15 @@ const css = `
 .s-scrolly .vis { display: grid; place-items: center; border-right: 1px solid #1e293b; }
 .s-scrolly .dot { width: 70px; height: 70px; border-radius: 50%; background: #38bdf8; transition: all .5s; display: grid; place-items: center; font: 700 12px var(--mono); color: #0f172a; }
 .s-scrolly .steps { overflow-y: auto; padding: 0 14px; }
+.s-scrolly .steps:focus-visible { outline: 2px solid #8aa2ff; outline-offset: -6px; }
 .s-scrolly .step { min-height: 200px; display: flex; align-items: center; font-size: 13px; color: #718199; transition: color .3s; }
 .s-scrolly .step.on { color: #fff; }
 .s-scrolly .step:first-child { min-height: 150px; }
 .s-scrolly .step:last-child { min-height: 240px; }
 .s-scrolly .hint { position: absolute; bottom: 8px; left: 0; width: 50%; text-align: center; font: 9.5px var(--mono); color: #718199; }
+@media (prefers-reduced-motion:reduce) {
+  .s-scrolly .dot,.s-scrolly .step { transition: none; }
+}
 `;
 
 // The script of the pattern, the same as on its page. Here, "document" is only this copy.

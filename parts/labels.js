@@ -6,7 +6,7 @@ const html = `
 <!-- This code shows different versions to compare. Build "Above the field". "Placeholder only" shows the mistake: do not copy it. -->
 <div class="stage s-lbl">
     <div class="seg" role="group" aria-label="Label style"><button type="button" aria-pressed="true" data-m="ph">Placeholder only</button><button type="button" aria-pressed="false" data-m="fl">Floating</button><button type="button" aria-pressed="false" data-m="top">Above the field</button></div>
-    <div class="frm"></div>
+    <div class="frm" id="lbl-f"></div>
   </div>
 `;
 
@@ -26,14 +26,16 @@ const css = `
 .s-esum .seg button,.s-lbl .seg button,.s-pwd .seg button,.s-fcs .seg button,.s-back .seg button { flex: 1; border: 0; border-left: 1px solid #c9ced8; background: #fff; color: #4a5160; padding: 5px 6px; font: 600 11px var(--body); }
 .s-esum .seg button:first-child,.s-lbl .seg button:first-child,.s-pwd .seg button:first-child,.s-fcs .seg button:first-child,.s-back .seg button:first-child { border-left: 0; }
 .s-esum .seg [aria-pressed="true"],.s-lbl .seg [aria-pressed="true"],.s-pwd .seg [aria-pressed="true"],.s-fcs .seg [aria-pressed="true"],.s-back .seg [aria-pressed="true"] { background: #1f2430; color: #fff; }
+.s-esum .seg button:focus-visible,.s-lbl .seg button:focus-visible,.s-pwd .seg button:focus-visible,.s-fcs .seg button:focus-visible,.s-back .seg button:focus-visible { outline: 2px solid #3557e0; outline-offset: -4px; }
+.s-esum .seg [aria-pressed="true"]:focus-visible,.s-lbl .seg [aria-pressed="true"]:focus-visible,.s-pwd .seg [aria-pressed="true"]:focus-visible,.s-fcs .seg [aria-pressed="true"]:focus-visible,.s-back .seg [aria-pressed="true"]:focus-visible { outline-color: #fff; }
 .s-dly .act,.s-rsv .act,.s-esum .act,.s-lbl .act,.s-pwd .act,.s-dbl .act,.s-inl .act,.s-fcs .act,.s-back .act { border: 1px solid #1f2430; background: #1f2430; color: #fff; border-radius: 6px; padding: 6px 12px; font: 600 12px var(--body); }
 .s-lbl { display: grid; grid-template-rows: auto 1fr; gap: 0; }
 .s-lbl .frm { display: grid; gap: 10px; align-content: start; }
 .s-lbl .f { position: relative; display: grid; gap: 4px; }
-.s-lbl .f > span { font: 600 11.5px var(--body); color: #1f2430; }
+.s-lbl .f > label { font: 600 11.5px var(--body); color: #1f2430; }
 .s-lbl input { border: 1px solid #8a919e; border-radius: 6px; padding: 8px 9px; font: 13px var(--body); color: #1f2430; width: 100%; }
 .s-lbl input::placeholder { color: #8a919e; }
-.s-lbl .float > span { position: absolute; left: 10px; top: 3px; font-size: 9px; font-weight: 600; color: #5f6672; }
+.s-lbl .float > label { position: absolute; left: 10px; top: 3px; font-size: 9px; font-weight: 600; color: #5f6672; }
 .s-lbl .float input { padding: 15px 9px 4px; }
 .s-lbl .err { color: #b3261e; font-size: 11px; font-weight: 600; }
 .s-lbl .note { color: #5f6672; font-size: 11px; }
@@ -42,17 +44,23 @@ const css = `
 // The script of the pattern, the same as on its page. Here, "document" is only this copy.
 function start(document) {
 document.querySelectorAll('.s-lbl:not([data-started])').forEach(demo => {
-  demo.dataset.started = '';
-  const $ = (s, r = demo) => r.querySelector(s), $$ = (s, r = demo) => [...r.querySelectorAll(s)];
+  // An id can be on a page only one time. The second copy gets "-copy2" after each id, the third "-copy3".
+  let copy = 1; while (document.querySelector(`.s-lbl[data-started="${copy}"]`)) copy++;
+  demo.dataset.started = copy;
+  const end = copy > 1 ? '-copy' + copy : '';
+  const own = id => id.endsWith(end) ? id : id + end;
+  demo.querySelectorAll('[id]').forEach(el => { el.id = own(el.id); });
+  const $ = (s, r = demo) => r.querySelector(s.replace(/#[\w-]+/g, own)), $$ = (s, r = demo) => [...r.querySelectorAll(s.replace(/#[\w-]+/g, own))];
 
   // label placement: the same filled form three ways, then a check
   (() => {
     const st = demo;
     const frm = $('.frm', st), F = [['Email', 'asha@studio', 'email'], ['Phone', '', 'tel']];
-    const draw = m => { frm.innerHTML = F.map(([l, v, t]) => m === 'ph' ? `<div class="f"><input type="${t}" aria-label="${l}" placeholder="${l}" value="${v}"></div>` : `<label class="f${m === 'fl' ? ' float' : ''}"><span>${l}</span><input type="${t}" ${m === 'fl' ? '' : ''}value="${v}"></label>`).join('')
+    const draw = m => { frm.innerHTML = F.map(([l, v, t], i) => m === 'ph' ? `<div class="f"><input type="${t}" aria-label="${l}" placeholder="${l}" value="${v}"></div>` : `<div class="f${m === 'fl' ? ' float' : ''}"><label for="${frm.id}-${i}">${l}</label><input id="${frm.id}-${i}" type="${t}" value="${v}"></div>`).join('')
       + '<div><button class="act" type="button">Check</button></div><p class="note"></p>'; };
-    frm.addEventListener('click', e => { if (!e.target.closest('.act')) return; const box = $('.f', frm), ok = /\S+@\S+\.\S+/.test($('input', box).value); $$('.err', frm).forEach(x => x.remove());
-      if (!ok) { const er = document.createElement('span'); er.className = 'err'; er.textContent = 'Enter a valid email address'; box.append(er); }
+    frm.addEventListener('click', e => { if (!e.target.closest('.act')) return; const box = $('.f', frm), inp = $('input', box), ok = /\S+@\S+\.\S+/.test(inp.value); $$('.err', frm).forEach(x => x.remove()); inp.removeAttribute('aria-invalid'); inp.removeAttribute('aria-describedby');
+      /* the error stands next to the label, not in it, and the field points to it */
+      if (!ok) { const er = document.createElement('span'); er.className = 'err'; er.id = frm.id + '-e'; er.textContent = 'Enter a valid email address'; box.append(er); inp.setAttribute('aria-invalid', 'true'); inp.setAttribute('aria-describedby', er.id); }
       const m = $('.seg [aria-pressed="true"]', st).dataset.m; $('.note', frm).textContent = m === 'ph' ? 'Which field is wrong? The label vanished when the text went in.' : m === 'fl' ? 'The label is there, but small and faint.' : 'Label, value and error all readable.'; });
     $$('.seg button', st).forEach(b => b.addEventListener('click', () => { $$('.seg button', st).forEach(x => x.setAttribute('aria-pressed', x === b)); draw(b.dataset.m); }));
     draw('ph');
@@ -64,6 +72,7 @@ document.querySelectorAll('.s-lbl:not([data-started])').forEach(demo => {
 function own(root, signal) {
   return [
     {
+      querySelector: s => root.querySelector(s),
       querySelectorAll: s => root.querySelectorAll(s),
       createElement: tag => document.createElement(tag)
     }

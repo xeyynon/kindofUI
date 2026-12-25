@@ -35,6 +35,8 @@ const css = `
 .s-plx .tx b { font: 800 26px var(--display); text-shadow: 0 2px 8px rgba(0,0,0,.25); }
 .s-plx .tx span { font: 11px var(--mono); }
 .s-plx .sp { height: 520px; }
+.s-plx .scr:focus-visible { outline: 2px solid #1f2430; outline-offset: -6px; }
+.s-plx:has(.scr:focus-visible)::after { content: ""; position: absolute; inset: 4px; border: 2px solid #1f2430; box-shadow: inset 0 0 0 2px #fff; pointer-events: none; }
 `;
 
 // The script of the pattern, the same as on its page. Here, "document" is only this copy.
@@ -49,8 +51,8 @@ document.querySelectorAll('.s-plx:not([data-started])').forEach(demo => {
   const $ = (s, r = demo) => r.querySelector(s.replace(/#[\w-]+/g, own)), $$ = (s, r = demo) => [...r.querySelectorAll(s.replace(/#[\w-]+/g, own))];
 
   // parallax
-  (() => { const s = $('#plx'); if (!s) return; const ly = $$('#plx [data-f]');
-    s.addEventListener('scroll', () => { const t = s.scrollTop; ly.forEach(l => l.style.transform = `translateY(${t * l.dataset.f}px)`); }, { passive: true });
+  (() => { const s = $('#plx'); if (!s) return; const ly = $$('#plx [data-f]'), calm = matchMedia('(prefers-reduced-motion:reduce)');
+    s.addEventListener('scroll', () => { const t = calm.matches ? 0 : s.scrollTop; ly.forEach(l => l.style.transform = `translateY(${t * l.dataset.f}px)`); }, { passive: true });
   })();
 });
 }

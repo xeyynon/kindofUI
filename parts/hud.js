@@ -30,6 +30,9 @@ const css = `
 .s-hud .mt { height: 6px; border: 1px solid rgba(95,245,255,.5); }
 .s-hud .mt i { display: block; height: 100%; width: 72%; background: #5ff5ff; }
 .s-hud .warn { color: #ffb547; animation: blink 1s steps(2) infinite; }
+@media (prefers-reduced-motion:reduce) {
+  .s-hud .rad::before,.s-hud .warn { animation: none; }
+}
 @keyframes spin {
   to{transform:rotate(1turn)}
 }

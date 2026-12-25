@@ -1,0 +1,25 @@
+{
+ "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+ "name": "react-splash",
+ "type": "registry:item",
+ "title": "Splash screen for React",
+ "description": "The first picture that people see while an app starts, often only a logo and a name. It fills the time until the app can show something useful, and then it goes. Do not make it stay longer to show the logo. When people come back to an app that is still in memory, they need no splash screen.",
+ "categories": [
+  "interaction"
+ ],
+ "files": [
+  {
+   "path": "react/splash.tsx",
+   "type": "registry:file",
+   "target": "~/src/kindofui/react/splash.tsx",
+   "content": "// Splash screen, from kindofui: https://kindofui.vercel.app/patterns/splash\n// SPDX-License-Identifier: MIT-0\nimport type { ComponentProps, ReactNode } from 'react';\nimport './splash.css';\n\nconst TEXTS = { loading: (name: string) => `${name} is loading`, ready: (name: string) => `${name} is ready` };\n\nexport type SplashScreenProps = ComponentProps<'div'> & {\n  /** True until the first data is there. Never wait longer than the loading takes. */\n  loading: boolean;\n  name: string;\n  /** A small picture, for example an <svg>. The name stands below it, so the picture needs no text of its own. */\n  logo?: ReactNode;\n  /** The app. It comes when the loading ends. */\n  children: ReactNode;\n  /** Your own words, for example for another language. */\n  texts?: Partial<typeof TEXTS>;\n};\n\n/** The first picture of an app, while it loads. It fills its box, so give the box a height, for example \"100dvh\". A screen reader hears when the app is ready. */\nexport function SplashScreen({ loading, name, logo, children, texts, className = '', ...rest }: SplashScreenProps) {\n  const t = { ...TEXTS, ...texts };\n\n  return (\n    <div {...rest} className={`kui-splash ${className}`.trim()}>\n      <p className=\"vh\" role=\"status\">{loading ? t.loading(name) : t.ready(name)}</p>\n      {loading ? <div className=\"sp\" aria-hidden=\"true\">{logo}<b>{name}</b></div> : children}\n    </div>\n  );\n}\n"
+  },
+  {
+   "path": "react/splash.css",
+   "type": "registry:file",
+   "target": "~/src/kindofui/react/splash.css",
+   "content": "/* Splash screen, from kindofui: https://kindofui.vercel.app/patterns/splash\n   SPDX-License-Identifier: MIT-0 */\n.kui-splash { --body: \"Figtree\",system-ui,sans-serif; position: relative; font: 15px/1.55 system-ui, sans-serif; color-scheme: light; color: #1f2430; font-size: 13px; overflow-wrap: anywhere; display: block; min-height: 100px; height: 100%; }\n/* fonts used (all on Google Fonts): Figtree */\n.kui-splash, .kui-splash *, .kui-splash *::before, .kui-splash *::after { box-sizing: border-box; }\n.kui-splash [hidden] { display: none !important; }\n.kui-splash .sp { position: absolute; inset: 0; display: grid; justify-items: center; gap: 8px; background: #14576b; color: #fff; overflow: auto; place-content: safe center; }\n.kui-splash .sp svg { width: 52px; height: 52px; }\n.kui-splash .sp b { font-size: 17px; }\n.kui-splash .ap { height: 100%; padding: 18px 12px; overflow: auto; }\n.kui-splash .ap .big { margin: 6px 0 12px; font-size: 19px; font-weight: 700; line-height: 1.2; color: #14576b; }\n.kui-splash .ap ul { list-style: none; margin: 0; padding: 0; }\n.kui-splash .ap li { display: flex; flex-wrap: wrap; justify-content: space-between; padding: 6px 0; border-top: 1px solid #e3e6ec; }\n.kui-splash .vh { position: absolute; width: 1px; height: 1px; margin: -1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }\n"
+  }
+ ],
+ "docs": "React 19 and TypeScript. Import from ./kindofui/react/splash. Help: https://kindofui.vercel.app/patterns/splash"
+}

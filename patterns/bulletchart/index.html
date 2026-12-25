@@ -399,15 +399,182 @@ Real key presses in Chromium 158 on Windows, 25 December 2026. Not tested: other
 });</code></pre></div>
 </div>
 <div data-k-fw="React" hidden>
-<p>This card has no React component yet. The file below is a custom element, and you can use it in a React app.</p>
-<div class="k-code"><div class="k-ch"><h3>Install</h3><button type="button" class="k-btn" data-k-copy aria-label="Copy Install">Copy</button></div><pre tabindex="0" role="region" aria-label="Install" class="k-wrap"><code>npx shadcn add https://kindofui.vercel.app/r/bulletchart.json</code></pre></div>
-<p>Run the command in the folder of your project. It adds one file: <code>src/kindofui/bulletchart.js</code>. <a href="/parts/bulletchart.js" download>Or download the file.</a></p>
-<div class="k-code"><div class="k-ch"><h3>Use in React</h3><button type="button" class="k-btn" data-k-copy aria-label="Copy Use in React">Copy</button></div><pre tabindex="0" role="region" aria-label="Use in React" class="k-wrap"><code>import './kindofui/bulletchart.js';
+<div class="k-code"><div class="k-ch"><h3>Install</h3><button type="button" class="k-btn" data-k-copy aria-label="Copy Install">Copy</button></div><pre tabindex="0" role="region" aria-label="Install" class="k-wrap"><code>npx shadcn add https://kindofui.vercel.app/r/react-bulletchart.json</code></pre></div>
+<p>Run the command in the folder of your project. It adds two files to src/kindofui/react: bulletchart.tsx and bulletchart.css.</p>
+<div class="k-code"><div class="k-ch"><h3>Example</h3><button type="button" class="k-btn" data-k-copy aria-label="Copy Example">Copy</button></div><pre tabindex="0" role="region" aria-label="Example"><code>import { useState } from 'react';
+import { BulletChart } from './kindofui/react/bulletchart';
+
+const stores = [{ label: 'Hill Road', value: 72 }, { label: 'Lake View', value: 58 }, { label: 'Station', value: 45 }, { label: 'Market', value: 31 }];
 
 export default function App() {
-  return &lt;kui-bulletchart /&gt;;
+  const [as, setAs] = useState&lt;'bars' | 'gauges'&gt;('bars');
+  const [target, setTarget] = useState(60);
+  const reached = stores.filter(s =&gt; s.value &gt;= target).length, last = stores.reduce((a, s) =&gt; s.value &lt; a.value ? s : a);
+
+  return (
+    &lt;BulletChart title=&quot;Sales this month, thousand rupees&quot; note=&quot;Example data&quot; columns={['Store', 'Sales']} rows={stores} target={target} max={100} as={as}
+      hint={as === 'bars' ? 'All bars start on one line, so you compare the stores at a glance. The dark line is the target.' : 'The same numbers. Round gauges do not start on one line, so the stores are harder to compare.'}
+      finding={`${reached} of ${stores.length} stores reached the target.${last.value &lt; target ? ` ${last.label} is the furthest from it.` : ''}`} controls={&lt;&gt;
+        &lt;form onSubmit={e =&gt; e.preventDefault()}&gt;&lt;div className=&quot;sw&quot; role=&quot;radiogroup&quot; aria-label=&quot;Draw it as&quot;&gt;
+          &lt;label&gt;&lt;input type=&quot;radio&quot; name=&quot;as&quot; checked={as === 'bars'} onChange={() =&gt; setAs('bars')} /&gt;&lt;span&gt;Bullet bars&lt;/span&gt;&lt;/label&gt;
+          &lt;label&gt;&lt;input type=&quot;radio&quot; name=&quot;as&quot; checked={as === 'gauges'} onChange={() =&gt; setAs('gauges')} /&gt;&lt;span&gt;Gauges&lt;/span&gt;&lt;/label&gt;
+        &lt;/div&gt;&lt;/form&gt;
+        &lt;label className=&quot;rg&quot;&gt;&lt;span&gt;Target&lt;/span&gt;&lt;input type=&quot;range&quot; min={20} max={90} step={5} value={target} onChange={e =&gt; setTarget(e.target.valueAsNumber)} /&gt;&lt;output&gt;{target}&lt;/output&gt;&lt;/label&gt;
+      &lt;/&gt;} /&gt;
+  );
 }</code></pre></div>
-<p>This is a custom element: one file that makes a new HTML tag. The text and data are fixed until you edit the file. The CSS of your page does not style the parts inside it. A value that a person enters does not go out with your form.</p>
+<div class="k-code"><div class="k-ch"><h3>bulletchart.tsx</h3><button type="button" class="k-btn" data-k-copy aria-label="Copy bulletchart.tsx">Copy</button></div><pre tabindex="0" role="region" aria-label="bulletchart.tsx"><code>// Bullet chart, from kindofui: https://kindofui.vercel.app/patterns/bulletchart
+// SPDX-License-Identifier: MIT-0
+import { useId } from 'react';
+import type { ComponentProps, ReactNode } from 'react';
+import './bulletchart.css';
+
+const TEXTS = {
+  over: (difference: string) =&gt; `${difference} over`, short: (difference: string) =&gt; `${difference} short`, reached: 'On target', own: (target: string) =&gt; `target ${target}`,
+  bars: 'All bars start on one line, so you compare them at a glance.', line: 'The dark line is the target.'
+};
+
+/** A value that nobody knows is null, never 0. A value below 0 has its number but no bar. */
+export type BulletRow = { label: string; value: number | null; /** Only when this row has a target of its own. */ target?: number };
+
+export type BulletChartProps = Omit&lt;ComponentProps&lt;'div'&gt;, 'title' | 'children'&gt; &amp; {
+  title: ReactNode;
+  /** Small text next to the title, for example the source. */
+  note?: ReactNode;
+  /** One sentence that says what the chart shows. */
+  finding?: ReactNode;
+  /** Your own fields above the chart. */
+  controls?: ReactNode;
+  /** The names of the first and the last column, for example ['Store', 'Sales']. */
+  columns: readonly [label: string, value: string];
+  rows: readonly BulletRow[];
+  /** The target of all rows. */
+  target?: number;
+  /** The word before the target. */
+  targetName?: string;
+  /** The end of the axis. Leave it out for the next round number. The axis starts at 0. */
+  max?: number;
+  /** Bars are easier to compare. Gauges need more room. */
+  as?: 'bars' | 'gauges';
+  format?: (value: number) =&gt; string;
+  /** The words next to the value, for example &quot;12 over&quot;. */
+  compare?: (value: number, target: number) =&gt; string;
+  /** The words for a value of null. */
+  missing?: string;
+  hint?: ReactNode;
+  /** Your own words, for example for another language. */
+  texts?: Partial&lt;typeof TEXTS&gt;;
+};
+
+/** Round numbers from 0 that hold all values, for example 0, 25, 50, 75, 100. */
+function ticks(values: readonly number[], parts = 4) {
+  const high = Math.max(0, ...values) || 1, size = 10 ** Math.floor(Math.log10(high / parts)), step = size * ([1, 2, 2.5, 5].find(k =&gt; k * size * parts &gt;= high) ?? 10);
+  return Array.from({ length: Math.ceil(high / step - 1e-9) + 1 }, (_, i) =&gt; Number((i * step).toPrecision(12)));
+}
+
+// A half circle. 0 is on the left, and 1 is on the right.
+const point = (part: number, r: number) =&gt; { const a = Math.PI * (1 - part); return [(60 + r * Math.cos(a)).toFixed(2), (62 - r * Math.sin(a)).toFixed(2)] as const; };
+const arc = (part: number) =&gt; `M${point(0, 48).join(' ')}A48 48 0 0 1 ${point(part, 48).join(' ')}`;
+
+export function BulletChart({ title, note, finding, controls, columns, rows, target, targetName = 'Target', max, as = 'bars', format = n =&gt; n.toLocaleString('en'), compare, missing = 'No value', hint, texts, className = '', ...rest }: BulletChartProps) {
+  const t = { ...TEXTS, ...texts };
+  const id = useId(), aim = (r: BulletRow) =&gt; r.target ?? target;
+  const axis = ticks([max, target, ...rows.flatMap(r =&gt; [r.value, r.target])].filter((v): v is number =&gt; v != null)), top = axis.at(-1) ?? 1, part = (v: number) =&gt; Math.min(1, Math.max(0, v / top));
+  const say = compare ?? ((v: number, goal: number) =&gt; { const d = Number((v - goal).toPrecision(12)); return d &gt; 0 ? t.over(format(d)) : d &lt; 0 ? t.short(format(-d)) : t.reached; });
+  const result = (r: BulletRow) =&gt; { const goal = aim(r); return r.value !== null &amp;&amp; goal !== undefined ? say(r.value, goal) + (r.target === undefined ? '' : `, ${t.own(format(goal))}`) : ''; };
+  const help = hint ?? [as === 'bars' &amp;&amp; t.bars, rows.some(r =&gt; aim(r) !== undefined) &amp;&amp; t.line].filter(Boolean).join(' ');
+  // The words over the target line stay inside their column.
+  const goalWidth = target === undefined ? 0 : (targetName.length + format(target).length + 1) * 0.58;
+  const long = Math.max(...axis.map(v =&gt; format(v).length)) &gt; 4, at = part(target ?? 0) * 100;
+
+  return (
+    &lt;div {...rest} className={`kui-bulletchart ${className}`.trim()}&gt;
+      {controls &amp;&amp; &lt;div className=&quot;ct&quot;&gt;{controls}&lt;/div&gt;}
+      &lt;div className=&quot;tt&quot;&gt;&lt;p className=&quot;cp&quot; id={id}&gt;{title}&lt;/p&gt;{note &amp;&amp; &lt;p className=&quot;sub&quot;&gt;{note}&lt;/p&gt;}&lt;/div&gt;
+      {finding &amp;&amp; &lt;p className=&quot;fi&quot; role=&quot;status&quot;&gt;{finding}&lt;/p&gt;}
+      {as === 'bars' ? (
+        &lt;table aria-labelledby={id}&gt;
+          &lt;thead&gt;&lt;tr&gt;
+            &lt;th scope=&quot;col&quot;&gt;{columns[0]}&lt;/th&gt;
+            &lt;th scope=&quot;col&quot;&gt;&lt;div className=&quot;hd&quot;&gt;{target !== undefined &amp;&amp; &lt;span style={{ [at &gt; 60 ? 'right' : 'left']: `min(${at &gt; 60 ? 100 - at : at}%, 100% - ${goalWidth}em)` }}&gt;{targetName} {format(target)}&lt;/span&gt;}&lt;/div&gt;&lt;/th&gt;
+            &lt;th scope=&quot;col&quot;&gt;{columns[1]}&lt;/th&gt;
+          &lt;/tr&gt;&lt;/thead&gt;
+          &lt;tbody&gt;{rows.map(r =&gt; { const goal = aim(r); return (
+            &lt;tr key={r.label}&gt;
+              &lt;th scope=&quot;row&quot;&gt;{r.label}&lt;/th&gt;
+              &lt;td&gt;&lt;div className=&quot;tk&quot; aria-hidden=&quot;true&quot;&gt;{r.value !== null &amp;&amp; &lt;i style={{ width: `${part(r.value) * 100}%` }} /&gt;}{goal !== undefined &amp;&amp; &lt;u style={{ left: `${part(goal) * 100}%` }} /&gt;}&lt;/div&gt;&lt;/td&gt;
+              &lt;td&gt;{r.value === null ? missing : &lt;&gt;&lt;b&gt;{format(r.value)}&lt;/b&gt;{result(r)}&lt;/&gt;}&lt;/td&gt;
+            &lt;/tr&gt;); })}&lt;/tbody&gt;
+          &lt;tfoot aria-hidden=&quot;true&quot;&gt;&lt;tr&gt;&lt;td /&gt;&lt;td&gt;&lt;div className=&quot;ax&quot;&gt;{axis.map((v, i) =&gt; (!long || i === 0 || v === top) &amp;&amp; &lt;span key={v} style={{ left: `${v / top * 100}%` }}&gt;{format(v)}&lt;/span&gt;)}&lt;/div&gt;&lt;/td&gt;&lt;td /&gt;&lt;/tr&gt;&lt;/tfoot&gt;
+        &lt;/table&gt;
+      ) : (
+        &lt;ul className=&quot;ga&quot; aria-labelledby={id}&gt;{rows.map(r =&gt; { const goal = aim(r), [x1, y1] = point(part(goal ?? 0), 38), [x2, y2] = point(part(goal ?? 0), 59); return (
+          &lt;li key={r.label}&gt;
+            &lt;svg viewBox=&quot;0 0 120 70&quot; aria-hidden=&quot;true&quot;&gt;&lt;path d={arc(1)} /&gt;{r.value !== null &amp;&amp; &lt;path className=&quot;v&quot; d={arc(part(r.value))} /&gt;}{goal !== undefined &amp;&amp; &lt;line x1={x1} y1={y1} x2={x2} y2={y2} /&gt;}&lt;/svg&gt;
+            &lt;b&gt;{r.value === null ? '–' : format(r.value)}&lt;/b&gt;&lt;span&gt;{r.label}&lt;/span&gt;&lt;small&gt;{r.value === null ? missing : result(r)}&lt;/small&gt;
+          &lt;/li&gt;); })}&lt;/ul&gt;
+      )}
+      {help &amp;&amp; &lt;p className=&quot;rd&quot;&gt;{help}&lt;/p&gt;}
+    &lt;/div&gt;
+  );
+}</code></pre></div>
+<div class="k-code"><div class="k-ch"><h3>bulletchart.css</h3><button type="button" class="k-btn" data-k-copy aria-label="Copy bulletchart.css">Copy</button></div><pre tabindex="0" role="region" aria-label="bulletchart.css"><code>/* Bullet chart, from kindofui: https://kindofui.vercel.app/patterns/bulletchart
+   SPDX-License-Identifier: MIT-0 */
+.kui-bulletchart { --body: &quot;Figtree&quot;,system-ui,sans-serif; position: relative; overflow-wrap: break-word; color-scheme: light; --c1: #3b62cc; --c2: #d1621f; --c3: #0c8f79; --rest: #a3abb8; --ink: #1f2430; --soft: #5b6475; --grid: #e3e6ec; height: auto; background: #fff; color: var(--ink); font: 13px/1.4 var(--body); display: flex; flex-direction: column; gap: 8px; container-type: inline-size; width: 100%; }
+/* fonts used (all on Google Fonts): Figtree */
+.kui-bulletchart, .kui-bulletchart *, .kui-bulletchart *::before, .kui-bulletchart *::after { box-sizing: border-box; }
+.kui-bulletchart p { margin: 0; }
+.kui-bulletchart svg { display: block; width: 100%; height: auto; overflow: visible; }
+.kui-bulletchart .cp { font-weight: 600; font-size: 14px; }
+.kui-bulletchart .sub { font-size: 12px; color: var(--soft); }
+.kui-bulletchart form { display: contents; }
+.kui-bulletchart .ct { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 14px; }
+.kui-bulletchart .sw { display: flex; flex-wrap: wrap; border: 1px solid #868e9c; border-radius: 8px; overflow: hidden; }
+.kui-bulletchart .sw label { position: relative; display: flex; }
+.kui-bulletchart .sw input { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: pointer; }
+.kui-bulletchart .sw span { min-height: 30px; display: flex; align-items: center; padding: 0 8px; font-size: 12.5px; font-weight: 500; }
+.kui-bulletchart .sw :checked+span { background: #1f2430; color: #fff; forced-color-adjust: none; }
+.kui-bulletchart .sw :focus-visible+span { outline: 2px solid #1d4ed8; outline-offset: -4px; box-shadow: inset 0 0 0 2px #fff; }
+.kui-bulletchart .rg { display: flex; flex-wrap: wrap; align-items: center; gap: 2px 10px; flex: 1 1 180px; }
+.kui-bulletchart .rg span, .kui-bulletchart .rg output { white-space: nowrap; }
+.kui-bulletchart .rg input { flex: 1 1 80px; min-width: 0; height: 28px; margin: 0; accent-color: #1f2430; }
+.kui-bulletchart .rg output { font-weight: 600; font-variant-numeric: tabular-nums; }
+.kui-bulletchart .tt { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: 0 12px; }
+.kui-bulletchart .fi { font-size: 13px; }
+.kui-bulletchart .rd { margin-top: auto; padding-top: 6px; border-top: 1px solid var(--grid); font-size: 12px; color: var(--soft); min-height: calc(2.8em + 7px); }
+.kui-bulletchart table { width: 100%; border-collapse: collapse; font-size: 12px; table-layout: fixed; }
+.kui-bulletchart thead th { padding: 0 0 4px; font-weight: 400; color: var(--soft); vertical-align: bottom; text-align: left; }
+.kui-bulletchart :is(th,td):first-child { width: 5.6em; }
+.kui-bulletchart :is(th,td):last-child { width: 6.2em; text-align: right; }
+.kui-bulletchart tbody th { font-weight: 400; text-align: left; overflow-wrap: anywhere; padding: 0 6px 0 0; }
+.kui-bulletchart tbody td { padding: 0; height: 40px; }
+.kui-bulletchart td b { display: block; font-size: 13px; font-variant-numeric: tabular-nums; }
+.kui-bulletchart .tk { position: relative; height: 20px; background: #eceff4; }
+.kui-bulletchart .tk i { position: absolute; left: 0; top: 4px; height: 12px; border-radius: 0 4px 4px 0; background: var(--c1); }
+.kui-bulletchart .tk u { position: absolute; top: -3px; bottom: -3px; width: 3px; margin-left: -1.5px; background: var(--ink); box-shadow: 0 0 0 1px #fff; }
+.kui-bulletchart .hd { position: relative; height: 1.4em; }
+.kui-bulletchart .hd span { position: absolute; white-space: nowrap; color: var(--ink); font-weight: 600; }
+.kui-bulletchart .ax { position: relative; height: 1.5em; color: var(--soft); }
+.kui-bulletchart .ax span { position: absolute; top: 2px; transform: translateX(-50%); white-space: nowrap; }
+.kui-bulletchart .ga { display: grid; grid-template-columns: repeat(auto-fit,minmax(112px,1fr)); gap: 8px 14px; margin: 0; padding: 0; list-style: none; font-size: 12px; text-align: center; }
+.kui-bulletchart .ga svg { max-width: 130px; margin: 0 auto; }
+.kui-bulletchart .ga path { fill: none; stroke: #e3e7ee; stroke-width: 12; }
+.kui-bulletchart .ga .v { stroke: var(--c1); }
+.kui-bulletchart .ga line { stroke: var(--ink); stroke-width: 3; }
+.kui-bulletchart .ga b { display: block; font-size: 14px; margin-top: -16px; }
+.kui-bulletchart .ga span { display: block; overflow-wrap: anywhere; }
+.kui-bulletchart .ga small { font-size: 12px; color: var(--soft); }
+@container (max-width: 17em) {
+  .kui-bulletchart table, .kui-bulletchart thead, .kui-bulletchart tbody { display: block; }
+  .kui-bulletchart tfoot { display: none; }
+  .kui-bulletchart tr { display: grid; grid-template-columns: 1fr auto; gap: 0 8px; padding-bottom: 10px; }
+  .kui-bulletchart :is(th, td):first-child, .kui-bulletchart :is(th, td):last-child { width: auto; }
+  .kui-bulletchart tr&gt;:nth-child(2) { grid-column: 1/-1; order: 1; }
+  .kui-bulletchart tbody td { height: auto; }
+  .kui-bulletchart .hd { height: auto; }
+  .kui-bulletchart .hd span { position: static; }
+}</code></pre></div>
+<p>This is a React 19 component with TypeScript types. It uses only React and plain CSS. The files are yours, so you can change them.</p>
 </div>
 <div data-k-fw="Vue" hidden>
 <div class="k-code"><div class="k-ch"><h3>Install</h3><button type="button" class="k-btn" data-k-copy aria-label="Copy Install">Copy</button></div><pre tabindex="0" role="region" aria-label="Install" class="k-wrap"><code>npx shadcn add https://kindofui.vercel.app/r/bulletchart.json</code></pre></div>
@@ -462,7 +629,7 @@ function breakBar(stage, id, code) {
   const root = document.createElement('div'); root.className = 'brk'; root.innerHTML = '<div class="brk-bar"><button type="button" class="brk-open" aria-expanded="false">Break it</button></div><p class="brk-say" role="status">Put this demo under stress. The result is measured here, in your browser.</p>';
   const open = root.querySelector('button'), line = root.querySelector('p'); let tool = null, menu = null;
   const load = () => window.kuiBreakIt ? 0 : new Promise((ok, no) => { const s = document.createElement('script'); s.src = '/patterns/break-it.js'; s.onload = ok; s.onerror = () => { s.remove(); no(); }; document.head.append(s); });
-  open.addEventListener('click', async () => { if (!tool) { try { await load(); } catch (_) { root.classList.remove('brk-two'); line.textContent = 'This tool did not load. Check the network, then press the button again.'; return; } root.classList.toggle('brk-two', !!menu); tool = tool || window.kuiBreakIt(stage, id, code, root); } tool(open.ariaExpanded !== 'true'); });
+  open.addEventListener('click', async () => { if (!tool) { try { await load(); } catch (_) { root.classList.remove('brk-two'); line.textContent = 'This tool did not load. Check the network, then press the button again.'; return; } root.classList.toggle('brk-two', !!menu); tool = tool || window.kuiBreakIt(stage, id, () => { const c = code(); return { ...c, css: c.css.replace(/@media \(prefers-reduced-transparency:[^{]*\{[\s\S]*?\n\}\n?/g, '') }; }, root); } tool(open.ariaExpanded !== 'true'); });
   return on => { if (!on) { if (tool) tool(false); if (menu) stage.after(menu); root.remove(); return; }
     menu = stage.parentNode.querySelector('.state-menu'); stage.after(root); if (!menu) return; root.prepend(menu); root.classList.add('brk-two');
     /* "Long text" is in this bar, where it works together with the other stresses. The State menu keeps it in the code and in the prompt */

@@ -160,6 +160,7 @@ body{margin:0;background:var(--k-bg);color:var(--k-fg);font:400 16px/1.6 Figtree
 <div><dt>Use something else when</dt><dd><ul><li>People use the app each day for work: <a href="/patterns/flat">Flat design</a></li><li>You want soft shapes, with no leather or wood: <a href="/patterns/clay">Claymorphism</a></li></ul></dd></div>
 <div><dt>Compared side by side</dt><dd><a href="/guides/skeuomorphism-or-flat-design">Skeuomorphism or flat design?</a></dd></div>
 <div><dt>Make it work for everyone</dt><dd><ul><li>Build a drawn switch as a real button with a name and a state. WCAG 2.2, Name, Role, Value (4.1.2). The demo does this.</li></ul></dd></div>
+<div><dt>Lowest text contrast in this demo</dt><dd>4 to 1 (rule: 4.5). This text is under the rule: &quot;Wi‑Fi&quot; (4 to 1).</dd></div>
 <div><dt>Seen in</dt><dd>iOS 1 to 6, old Notes and Calendar apps, audio plugins.</dd></div>
 <div><dt>Use it in a real product</dt><dd><a href="https://webamp.org/" target="_blank" rel="noopener noreferrer">Webamp<span class="k-sr"> (opens in a new tab)</span></a>. Press Play, then drag the volume bar. Checked on 2026-12-24.</dd></div>
 <div><dt>Source</dt><dd>Expert advice, <a href="https://www.nngroup.com/articles/skeuomorphism/#:~:text=these%20detailed%20skeuomorphic%20designs%20began%20to%20feel%20outdated%20and%20cumbersome">Nielsen Norman Group, Skeuomorphism</a>: “these detailed skeuomorphic designs began to feel outdated and cumbersome”. It backs this warning: “it dates quickly and adds noise”. Quote found on 24 Dec 2026.</dd></div>
@@ -176,6 +177,7 @@ Use something else when:
 - You want soft shapes, with no leather or wood: Claymorphism
 Make it work for everyone:
 - Build a drawn switch as a real button with a name and a state. WCAG 2.2, Name, Role, Value (4.1.2). The demo does this.
+Lowest text contrast in this demo: 4 to 1 (rule: 4.5). This text is under the rule: &quot;Wi‑Fi&quot; (4 to 1). Measured with nothing pressed, at 1280 and 390 px, in Chromium 158 on Windows, 25 December 2026.
 Seen in: iOS 1 to 6, old Notes and Calendar apps, audio plugins
 Source: Expert advice, Nielsen Norman Group, &quot;Skeuomorphism&quot;: &quot;these detailed skeuomorphic designs began to feel outdated and cumbersome&quot;. It backs this warning: &quot;it dates quickly and adds noise&quot;. https://www.nngroup.com/articles/skeuomorphism/ (quote found on 24 Dec 2026)
 Browser support: Works in all major browsers (Baseline Widely available). Browsers support every web feature that the site found in this code.
@@ -327,7 +329,7 @@ function breakBar(stage, id, code) {
   const root = document.createElement('div'); root.className = 'brk'; root.innerHTML = '<div class="brk-bar"><button type="button" class="brk-open" aria-expanded="false">Break it</button></div><p class="brk-say" role="status">Put this demo under stress. The result is measured here, in your browser.</p>';
   const open = root.querySelector('button'), line = root.querySelector('p'); let tool = null, menu = null;
   const load = () => window.kuiBreakIt ? 0 : new Promise((ok, no) => { const s = document.createElement('script'); s.src = '/patterns/break-it.js'; s.onload = ok; s.onerror = () => { s.remove(); no(); }; document.head.append(s); });
-  open.addEventListener('click', async () => { if (!tool) { try { await load(); } catch (_) { root.classList.remove('brk-two'); line.textContent = 'This tool did not load. Check the network, then press the button again.'; return; } root.classList.toggle('brk-two', !!menu); tool = tool || window.kuiBreakIt(stage, id, code, root); } tool(open.ariaExpanded !== 'true'); });
+  open.addEventListener('click', async () => { if (!tool) { try { await load(); } catch (_) { root.classList.remove('brk-two'); line.textContent = 'This tool did not load. Check the network, then press the button again.'; return; } root.classList.toggle('brk-two', !!menu); tool = tool || window.kuiBreakIt(stage, id, () => { const c = code(); return { ...c, css: c.css.replace(/@media \(prefers-reduced-transparency:[^{]*\{[\s\S]*?\n\}\n?/g, '') }; }, root); } tool(open.ariaExpanded !== 'true'); });
   return on => { if (!on) { if (tool) tool(false); if (menu) stage.after(menu); root.remove(); return; }
     menu = stage.parentNode.querySelector('.state-menu'); stage.after(root); if (!menu) return; root.prepend(menu); root.classList.add('brk-two');
     /* "Long text" is in this bar, where it works together with the other stresses. The State menu keeps it in the code and in the prompt */

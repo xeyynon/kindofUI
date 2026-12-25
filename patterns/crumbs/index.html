@@ -96,13 +96,16 @@ body{margin:0;background:var(--k-bg);color:var(--k-fg);font:400 16px/1.6 Figtree
 :root { --display: "Bricolage Grotesque",system-ui,sans-serif; }
 /* fonts used (all on Google Fonts): Bricolage Grotesque */
 /* the tag styles of your page do not change this demo */
-.s-crumb :where(a, h5, nav) { all: revert; }
+.s-crumb :where(a, h5, ol, li, nav) { all: revert; }
 /* base styles the site gives every demo (scoped to this demo) */
 .s-crumb, .s-crumb *, .s-crumb *::before, .s-crumb *::after { box-sizing: border-box; }
 .s-crumb { position: relative; height: 290px; border-bottom: 1px solid transparent; overflow: hidden auto; overflow-wrap: break-word; font: 15px/1.55 system-ui, sans-serif; color: #1f2430; color-scheme: light; }
 .s-crumb button { font: inherit; cursor: pointer; }
 .s-crumb { background: #fff; color: #1f2430; padding: 22px; display: grid; grid-template-columns: minmax(0,1fr); gap: 22px; align-content: safe center; font-size: 13px; }
-.s-crumb nav { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; color: #666; }
+.s-crumb nav { color: #666; }
+.s-crumb ol,.s-crumb li { display: flex; gap: 6px; align-items: center; min-width: 0; margin: 0; padding: 0; list-style: none; }
+.s-crumb ol { flex-wrap: wrap; }
+.s-crumb li:not(:last-child)::after { content: "/"; content: "/" / ""; }
 .s-crumb nav a,.s-crumb nav span { min-width: 0; overflow-wrap: anywhere; }
 .s-crumb nav a { color: #3557e0; text-decoration: none; }
 .s-crumb nav a:hover { text-decoration: underline; }
@@ -147,7 +150,7 @@ body{margin:0;background:var(--k-bg);color:var(--k-fg);font:400 16px/1.6 Figtree
 <p class="k-lead">A trail that shows where you are in a hierarchy and lets you return to a higher level. Two common styles are slash and chevron.</p>
 <div class="k-demo" role="group" aria-label="Live demo: Breadcrumbs">
 <div class="stage s-crumb">
-    <nav aria-label="Breadcrumb"><a href="#crumbs">Home</a>/<a href="#crumbs">Electronics</a>/<a href="#crumbs">Laptops</a>/<span aria-current="page">ThinkPad X1 Carbon</span></nav>
+    <nav aria-label="Breadcrumb"><ol><li><a href="#crumbs">Home</a></li><li><a href="#crumbs">Electronics</a></li><li><a href="#crumbs">Laptops</a></li><li><span aria-current="page">ThinkPad X1 Carbon</span></li></ol></nav>
     <h5 role="none">ThinkPad X1 Carbon</h5>
     <div class="chev"><span>Account</span><span>Settings</span><span class="on">Privacy</span></div>
   </div>
@@ -158,7 +161,7 @@ body{margin:0;background:var(--k-bg);color:var(--k-fg);font:400 16px/1.6 Figtree
 <div><dt>Watch out</dt><dd>Flat sites with one or two levels.</dd></div>
 <div><dt>Use something else when</dt><dd><ul><li>The site has only one or two levels: <a href="/patterns/stickynav">Top navbar (sticky header)</a></li><li>People go through steps in order: <a href="/patterns/stepper">Stepper / wizard</a></li><li>The links go to parts of one long page: <a href="/patterns/toc">Table of contents (scroll spy)</a></li></ul></dd></div>
 <div><dt>Compared side by side</dt><dd><a href="/guides/breadcrumbs-or-stepper">Breadcrumbs or stepper?</a>, <a href="/guides/breadcrumbs-or-a-back-button">Breadcrumbs or a Back button?</a></dd></div>
-<div><dt>Make it work for everyone</dt><dd><ul><li>Name the nav element &quot;Breadcrumb&quot;, and mark the last item with aria-current. ARIA APG, Breadcrumb. The demo does this.</li><li>Draw the slash with CSS. As text, screen readers can read it out after each link. The demo does not do this yet.</li></ul></dd></div>
+<div><dt>Make it work for everyone</dt><dd><ul><li>Name the nav element &quot;Breadcrumb&quot;, and mark the last item with aria-current. ARIA APG, Breadcrumb. The demo does this.</li><li>Draw the slash with CSS. As text, screen readers can read it out after each link. The demo does this.</li></ul></dd></div>
 <div><dt>Seen in</dt><dd>Amazon, Flipkart, file managers, documentation.</dd></div>
 <div><dt>Use it in a real product</dt><dd><a href="https://www.nhs.uk/conditions/asthma/" target="_blank" rel="noopener noreferrer">NHS website<span class="k-sr"> (opens in a new tab)</span></a>. Press a link in the trail above the title to go up one level. Checked on 2026-12-24.</dd></div>
 <div><dt>A picture from a real product</dt><dd><figure class="k-shot"><a href="/pictures/crumbs-govuk.webp"><img src="/pictures/crumbs-govuk.webp" width="720" height="148" loading="lazy" decoding="async" alt="GOV.UK: A trail of three links, Home, Working, jobs and pensions, and Holidays, time off, sick leave, maternity and paternity leave, above the title UK bank holidays."><span class="k-sr"> Open the picture at full size</span></a><p data-k-lost hidden>The picture of GOV.UK did not load. You may be offline.</p>
@@ -178,7 +181,7 @@ Use something else when:
 - The links go to parts of one long page: Table of contents (scroll spy)
 Make it work for everyone:
 - Name the nav element &quot;Breadcrumb&quot;, and mark the last item with aria-current. ARIA APG, Breadcrumb. The demo does this.
-- Draw the slash with CSS. As text, screen readers can read it out after each link. The demo does not do this yet.
+- Draw the slash with CSS. As text, screen readers can read it out after each link. The demo does this.
 Seen in: Amazon, Flipkart, file managers, documentation
 Source: Platform guide, GOV.UK Design System, &quot;Breadcrumbs&quot;: &quot;Do not use the breadcrumbs component on websites with a flat structure&quot;. It backs this warning: &quot;Flat sites with one or two levels&quot;. https://design-system.service.gov.uk/components/breadcrumbs/ (quote found on 24 Dec 2026)
 Browser support: Works in all major browsers (Baseline Widely available). Browsers support every web feature that the site found in this code.
@@ -197,20 +200,23 @@ Use the kindofui reference code below for the look and behaviour. Adapt it to my
 <fieldset class="k-pick" id="k-pick" hidden><legend>Code for</legend><label><input type="radio" name="k-fw" value="HTML" checked><span>HTML</span></label><label><input type="radio" name="k-fw" value="React"><span>React</span></label><label><input type="radio" name="k-fw" value="Vue"><span>Vue</span></label></fieldset>
 <div data-k-fw="HTML">
 <div class="k-code"><div class="k-ch"><h3>HTML</h3><button type="button" class="k-btn" data-k-copy aria-label="Copy HTML">Copy</button></div><pre tabindex="0" role="region" aria-label="HTML"><code>&lt;div class=&quot;stage s-crumb&quot;&gt;
-    &lt;nav aria-label=&quot;Breadcrumb&quot;&gt;&lt;a href=&quot;#crumbs&quot;&gt;Home&lt;/a&gt;/&lt;a href=&quot;#crumbs&quot;&gt;Electronics&lt;/a&gt;/&lt;a href=&quot;#crumbs&quot;&gt;Laptops&lt;/a&gt;/&lt;span aria-current=&quot;page&quot;&gt;ThinkPad X1 Carbon&lt;/span&gt;&lt;/nav&gt;
-    &lt;h5 role=&quot;none&quot;&gt;ThinkPad X1 Carbon&lt;/h5&gt;
+    &lt;nav aria-label=&quot;Breadcrumb&quot;&gt;&lt;ol&gt;&lt;li&gt;&lt;a href=&quot;#crumbs&quot;&gt;Home&lt;/a&gt;&lt;/li&gt;&lt;li&gt;&lt;a href=&quot;#crumbs&quot;&gt;Electronics&lt;/a&gt;&lt;/li&gt;&lt;li&gt;&lt;a href=&quot;#crumbs&quot;&gt;Laptops&lt;/a&gt;&lt;/li&gt;&lt;li&gt;&lt;span aria-current=&quot;page&quot;&gt;ThinkPad X1 Carbon&lt;/span&gt;&lt;/li&gt;&lt;/ol&gt;&lt;/nav&gt;
+    &lt;h5&gt;ThinkPad X1 Carbon&lt;/h5&gt;
     &lt;div class=&quot;chev&quot;&gt;&lt;span&gt;Account&lt;/span&gt;&lt;span&gt;Settings&lt;/span&gt;&lt;span class=&quot;on&quot;&gt;Privacy&lt;/span&gt;&lt;/div&gt;
   &lt;/div&gt;</code></pre></div>
 <div class="k-code"><div class="k-ch"><h3>CSS</h3><button type="button" class="k-btn" data-k-copy aria-label="Copy CSS">Copy</button></div><pre tabindex="0" role="region" aria-label="CSS"><code>:root { --display: &quot;Bricolage Grotesque&quot;,system-ui,sans-serif; }
 /* fonts used (all on Google Fonts): Bricolage Grotesque */
 /* the tag styles of your page do not change this demo */
-.s-crumb :where(a, h5, nav) { all: revert; }
+.s-crumb :where(a, h5, ol, li, nav) { all: revert; }
 /* base styles the site gives every demo (scoped to this demo) */
 .s-crumb, .s-crumb *, .s-crumb *::before, .s-crumb *::after { box-sizing: border-box; }
 .s-crumb { position: relative; height: 290px; border-bottom: 1px solid transparent; overflow: hidden auto; overflow-wrap: break-word; font: 15px/1.55 system-ui, sans-serif; color: #1f2430; color-scheme: light; }
 .s-crumb button { font: inherit; cursor: pointer; }
 .s-crumb { background: #fff; color: #1f2430; padding: 22px; display: grid; grid-template-columns: minmax(0,1fr); gap: 22px; align-content: safe center; font-size: 13px; }
-.s-crumb nav { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; color: #666; }
+.s-crumb nav { color: #666; }
+.s-crumb ol,.s-crumb li { display: flex; gap: 6px; align-items: center; min-width: 0; margin: 0; padding: 0; list-style: none; }
+.s-crumb ol { flex-wrap: wrap; }
+.s-crumb li:not(:last-child)::after { content: &quot;/&quot;; content: &quot;/&quot; / &quot;&quot;; }
 .s-crumb nav a,.s-crumb nav span { min-width: 0; overflow-wrap: anywhere; }
 .s-crumb nav a { color: #3557e0; text-decoration: none; }
 .s-crumb nav a:hover { text-decoration: underline; }
@@ -236,7 +242,6 @@ export default function App() {
 }</code></pre></div>
 <div class="k-code"><div class="k-ch"><h3>crumbs.tsx</h3><button type="button" class="k-btn" data-k-copy aria-label="Copy crumbs.tsx">Copy</button></div><pre tabindex="0" role="region" aria-label="crumbs.tsx"><code>// Breadcrumbs, from kindofui: https://kindofui.vercel.app/patterns/crumbs
 // SPDX-License-Identifier: MIT-0
-import { Fragment } from 'react';
 import type { ComponentProps, MouseEvent, ReactNode } from 'react';
 import './crumbs.css';
 
@@ -258,12 +263,9 @@ export function Breadcrumbs({ label = 'Breadcrumb', items, look = 'slash', onLin
         {items.map((x, i) =&gt; {
           const href = x.href;
           return (
-            &lt;Fragment key={i}&gt;
-              {i &gt; 0 &amp;&amp; look === 'slash' &amp;&amp; &lt;li aria-hidden=&quot;true&quot;&gt;/&lt;/li&gt;}
-              &lt;li className={i === last ? 'on' : undefined}&gt;
-                {href !== undefined &amp;&amp; i &lt; last ? &lt;a href={href} onClick={e =&gt; onLink?.(href, e)}&gt;{x.label}&lt;/a&gt; : &lt;span aria-current={i === last ? 'page' : undefined}&gt;{x.label}&lt;/span&gt;}
-              &lt;/li&gt;
-            &lt;/Fragment&gt;
+            &lt;li key={i} className={i === last ? 'on' : undefined}&gt;
+              {href !== undefined &amp;&amp; i &lt; last ? &lt;a href={href} onClick={e =&gt; onLink?.(href, e)}&gt;{x.label}&lt;/a&gt; : &lt;span aria-current={i === last ? 'page' : undefined}&gt;{x.label}&lt;/span&gt;}
+            &lt;/li&gt;
           );
         })}
       &lt;/ol&gt;
@@ -275,11 +277,13 @@ export function Breadcrumbs({ label = 'Breadcrumb', items, look = 'slash', onLin
 .kui-crumbs { --display: &quot;Bricolage Grotesque&quot;,system-ui,sans-serif; position: relative; overflow-wrap: break-word; font: 15px/1.55 system-ui, sans-serif; color-scheme: light; font-size: 13px; display: block; color: #666; }
 /* fonts used (all on Google Fonts): Bricolage Grotesque */
 .kui-crumbs, .kui-crumbs *, .kui-crumbs *::before, .kui-crumbs *::after { box-sizing: border-box; }
+.kui-crumbs ol, .kui-crumbs li { display: flex; gap: 6px; align-items: center; min-width: 0; margin: 0; padding: 0; list-style: none; }
+.kui-crumbs ol { flex-wrap: wrap; }
+.kui-crumbs li:not(:last-child)::after { content: &quot;/&quot;; content: &quot;/&quot; / &quot;&quot;; }
 .kui-crumbs .chev { display: flex; flex-wrap: wrap; }
 .kui-crumbs .chev span { background: #e8ecf4; padding: 6px 14px 6px 18px; clip-path: polygon(0 0,calc(100% - 10px) 0,100% 50%,calc(100% - 10px) 100%,0 100%,10px 50%); margin-right: -6px; font-size: 12px; }
 .kui-crumbs .chev span:first-child { clip-path: polygon(0 0,calc(100% - 10px) 0,100% 50%,calc(100% - 10px) 100%,0 100%); padding-left: 12px; }
 .kui-crumbs .chev span.on { background: #3557e0; color: #fff; }
-.kui-crumbs ol { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; margin: 0; padding: 0; list-style: none; }
 .kui-crumbs li { min-width: 0; overflow-wrap: anywhere; }
 .kui-crumbs a { color: #3557e0; text-decoration: none; }
 .kui-crumbs a:hover { text-decoration: underline; }
@@ -289,7 +293,8 @@ export function Breadcrumbs({ label = 'Breadcrumb', items, look = 'slash', onLin
 .kui-crumbs.chev li:first-child { clip-path: polygon(0 0,calc(100% - 10px) 0,100% 50%,calc(100% - 10px) 100%,0 100%); padding-left: 12px; }
 .kui-crumbs.chev li.on { background: #3557e0; color: #fff; }
 .kui-crumbs.chev a { color: inherit; }
-.kui-crumbs.chev a:focus-visible { outline-offset: -1px; }</code></pre></div>
+.kui-crumbs.chev a:focus-visible { outline-offset: -1px; }
+.kui-crumbs.chev li::after { content: none; }</code></pre></div>
 <p>This is a React 19 component with TypeScript types. It uses only React and plain CSS. The files are yours, so you can change them.</p>
 </div>
 <div data-k-fw="Vue" hidden>
@@ -325,7 +330,7 @@ function breakBar(stage, id, code) {
   const root = document.createElement('div'); root.className = 'brk'; root.innerHTML = '<div class="brk-bar"><button type="button" class="brk-open" aria-expanded="false">Break it</button></div><p class="brk-say" role="status">Put this demo under stress. The result is measured here, in your browser.</p>';
   const open = root.querySelector('button'), line = root.querySelector('p'); let tool = null, menu = null;
   const load = () => window.kuiBreakIt ? 0 : new Promise((ok, no) => { const s = document.createElement('script'); s.src = '/patterns/break-it.js'; s.onload = ok; s.onerror = () => { s.remove(); no(); }; document.head.append(s); });
-  open.addEventListener('click', async () => { if (!tool) { try { await load(); } catch (_) { root.classList.remove('brk-two'); line.textContent = 'This tool did not load. Check the network, then press the button again.'; return; } root.classList.toggle('brk-two', !!menu); tool = tool || window.kuiBreakIt(stage, id, code, root); } tool(open.ariaExpanded !== 'true'); });
+  open.addEventListener('click', async () => { if (!tool) { try { await load(); } catch (_) { root.classList.remove('brk-two'); line.textContent = 'This tool did not load. Check the network, then press the button again.'; return; } root.classList.toggle('brk-two', !!menu); tool = tool || window.kuiBreakIt(stage, id, () => { const c = code(); return { ...c, css: c.css.replace(/@media \(prefers-reduced-transparency:[^{]*\{[\s\S]*?\n\}\n?/g, '') }; }, root); } tool(open.ariaExpanded !== 'true'); });
   return on => { if (!on) { if (tool) tool(false); if (menu) stage.after(menu); root.remove(); return; }
     menu = stage.parentNode.querySelector('.state-menu'); stage.after(root); if (!menu) return; root.prepend(menu); root.classList.add('brk-two');
     /* "Long text" is in this bar, where it works together with the other stresses. The State menu keeps it in the code and in the prompt */

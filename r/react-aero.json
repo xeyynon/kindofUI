@@ -1,0 +1,25 @@
+{
+ "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+ "name": "react-aero",
+ "type": "registry:item",
+ "title": "Windows Aero for React",
+ "description": "The look of Windows Vista and Windows 7: the frame of each window is tinted glass, and the picture behind it shows through, blurred. Text sits on a plain white part.",
+ "categories": [
+  "styles"
+ ],
+ "files": [
+  {
+   "path": "react/aero.tsx",
+   "type": "registry:file",
+   "target": "~/src/kindofui/react/aero.tsx",
+   "content": "// Windows Aero, from kindofui: https://kindofui.vercel.app/patterns/aero\n// SPDX-License-Identifier: MIT-0\n'use client';\nimport type { ComponentProps, CSSProperties } from 'react';\nimport './aero.css';\n\nexport type AeroWindowProps = Omit<ComponentProps<'section'>, 'title'> & {\n  title: string;\n  /** The color of the glass, from 0 to 360. */\n  hue?: number;\n  /** From 0 to 100. */\n  saturation?: number;\n  /** How much color the glass has, from 0 to 100. */\n  strength?: number;\n  /** A plain frame, for people who do not want to see through it. */\n  solid?: boolean;\n  /** With this, the window has a red close button. */\n  onClose?: () => void;\n  closeLabel?: string;\n};\n\n/** A window with a frame of tinted glass. The text stands on a white part. Put it over a picture, because glass over a plain color shows nothing. */\nexport function AeroWindow({ title, hue = 205, saturation = 75, strength = 40, solid = false, onClose, closeLabel = 'Close', style, className = '', children, ...rest }: AeroWindowProps) {\n  return (\n    <section aria-label={title} {...rest} className={`kui-aero win ${solid ? 'solid ' : ''}${className}`.trim()} style={{ '--h': hue, '--s': `${saturation}%`, '--k': strength / 100, ...style } as CSSProperties}>\n      <div className=\"tb\"><b>{title}</b>{onClose && <button type=\"button\" className=\"x\" aria-label={closeLabel} onClick={onClose} />}</div>\n      <div className=\"bd\">{children}</div>\n    </section>\n  );\n}\n"
+  },
+  {
+   "path": "react/aero.css",
+   "type": "registry:file",
+   "target": "~/src/kindofui/react/aero.css",
+   "content": "/* Windows Aero, from kindofui: https://kindofui.vercel.app/patterns/aero\n   SPDX-License-Identifier: MIT-0 */\n.kui-aero, .kui-aero *, .kui-aero *::before, .kui-aero *::after { box-sizing: border-box; }\n.kui-aero { position: relative; overflow-wrap: break-word; color-scheme: light; background: #0a3f6b; color: #1a1a1a; font: 13px/1.4 \"Segoe UI\",system-ui,sans-serif; padding: 14px; }\n.kui-aero button { font: inherit; cursor: pointer; }\n.kui-aero.win { position: relative; width: min(100%,340px); padding: 0 7px 7px; border-radius: 8px; border: 1px solid rgba(0,0,0,.65); background: linear-gradient(100deg,rgba(255,255,255,.55),rgba(255,255,255,.08) 30%,rgba(255,255,255,.4) 46%,rgba(255,255,255,.08) 62%),hsl(var(--h) var(--s) 55%/var(--k)); backdrop-filter: blur(7px); -webkit-backdrop-filter: blur(7px); box-shadow: inset 0 0 0 1px rgba(255,255,255,.65),0 10px 26px rgba(0,0,0,.55); }\n.kui-aero.solid { background: linear-gradient(rgba(255,255,255,.45),rgba(255,255,255,.25)),hsl(var(--h) var(--s) 72%); backdrop-filter: none; -webkit-backdrop-filter: none; }\n.kui-aero .tb { display: flex; justify-content: space-between; align-items: center; gap: 8px; min-height: 32px; padding-left: 5px; }\n.kui-aero .tb b { margin-left: 3px; font-weight: 400; color: #000; background: rgba(255,255,255,.66); border-radius: 6px; box-shadow: 0 0 7px 5px rgba(255,255,255,.66); }\n.kui-aero .bd { padding: 12px 14px 14px; background: #fff; border: 1px solid rgba(0,0,0,.55); display: grid; gap: 10px; }\n.kui-aero .rg { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 12px; }\n.kui-aero .rg input { flex: 1 1 110px; min-width: 0; margin: 0; min-height: 24px; accent-color: #2f78c4; }\n.kui-aero .ck { display: flex; align-items: center; gap: 8px; min-height: 24px; }\n.kui-aero .ck input { flex: none; width: 15px; height: 15px; margin: 0; accent-color: #2f78c4; }\n.kui-aero .x { position: relative; align-self: start; width: 44px; height: 24px; padding: 0; border: 1px solid rgba(0,0,0,.55); border-top: 0; border-radius: 0 0 5px 5px; background: linear-gradient(#e9a99c,#cc5a44 48%,#a8230b 50%,#dd6a4a); cursor: pointer; }\n.kui-aero .x::before, .kui-aero .x::after { content: \"\"; position: absolute; left: 50%; top: 50%; width: 12px; height: 3px; margin: -2px 0 0 -6px; background: #fff; transform: rotate(45deg); }\n.kui-aero .x::after { transform: rotate(-45deg); }\n.kui-aero button:focus-visible { outline: 2px solid #fff; outline-offset: -4px; }\n.kui-aero input:focus-visible { outline: 2px solid #1a56bd; outline-offset: 2px; }\n"
+  }
+ ],
+ "docs": "React 19 and TypeScript. Import from ./kindofui/react/aero. Help: https://kindofui.vercel.app/patterns/aero"
+}

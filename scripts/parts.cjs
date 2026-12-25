@@ -23,7 +23,8 @@ const DOC = {
   createElement: 'createElement: tag => document.createElement(tag)',
   body: 'body: document.body',
   head: 'head: document.head',
-  addEventListener: 'addEventListener: (type, run, options) => document.addEventListener(type, run, { ...(options === true ? { capture: true } : options), signal })'
+  addEventListener: 'addEventListener: (type, run, options) => document.addEventListener(type, run, { ...(options === true ? { capture: true } : options), signal })',
+  removeEventListener: 'removeEventListener: (type, run, options) => document.removeEventListener(type, run, options)'
 };
 const stopAll = (name, clear) => `  const ${name} = new Set(); signal.addEventListener('abort', () => ${name}.forEach(${clear}));`;
 const timer = (set, clear) => ({ use: stopAll(set, clear), made: n => `(...a) => { const id = signal.aborted ? 0 : ${n}(...a); ${set}.add(id); return id; }` });
@@ -120,7 +121,11 @@ function build() {
   files['r/registry.json'] = json({ $schema: FORMAT + 'registry.json', name: 'kindofui', homepage: SITE, items: P.map(p => ({ ...about(p), categories: [p.section], files: [file(p)] })).concat(own.items.map(({ docs, ...i }) => ({ ...i, files: i.files.map(({ content, ...f }) => f) }))) });
   return { files, count: P.length, components: own.items.length, unchecked: own.stale };
 }
-module.exports = { build, element };
+/* the demos on the site keep their glass, also for a person whose computer asks for less transparency. The code that people copy has the solid version */
+const onSite = css => css.replace(/@media \(prefers-reduced-transparency:[^{]*\{[\s\S]*?\n\}\n?/g, '');
+/* a title in a demo is a heading in the code that people copy, but not on the pages of this site: it would stand in the wrong place in their list of headings */
+const noHeads = code => code.replace(/<h([1-6])\b(?![^>]*\brole=)/g, '<h$1 role="none"');
+module.exports = { build, element, onSite, noHeads };
 
 if (require.main === module) {
   const { files, count, components, unchecked } = build(), at = f => path.join(ROOT, f), bytes = d => Object.keys(files).filter(f => f.startsWith(d)).reduce((n, f) => n + Buffer.byteLength(files[f]), 0);

@@ -5,7 +5,7 @@
 const html = `
 <div class="stage s-gal">
     <div class="pg"><b class="hd">Floor tiles from the workshop</b><ul></ul></div>
-    <div class="fv" role="dialog" aria-modal="true" aria-labelledby="gal-t" hidden=""><div class="tp"><b id="gal-t"></b><span class="n" role="status"></span><button type="button" class="cl">Close</button></div><img alt=""><div class="bt"><button type="button" class="pv">Previous</button><button type="button" class="nx">Next</button></div></div>
+    <div class="fv" role="dialog" aria-modal="true" aria-labelledby="gal-t" hidden=""><div class="tp"><b id="gal-t"></b><span role="status"><span class="n"></span><span class="vh"></span></span><button type="button" class="cl">Close</button></div><img alt=""><div class="bt"><button type="button" class="pv">Previous</button><button type="button" class="nx">Next</button></div></div>
   </div>
 `;
 
@@ -33,10 +33,11 @@ const css = `
 .s-gal .pg button:hover img { opacity: .85; }
 .s-gal .fv { position: absolute; inset: 0; z-index: 2; display: grid; grid-template-rows: auto minmax(110px,1fr) auto; gap: 8px; padding: 9px 12px; overflow: auto; background: #16181d; color: #fff; }
 .s-gal .tp { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 12px; }
-.s-gal .n { flex: 1; color: #c3c9d5; }
+.s-gal .tp [role=status] { flex: 1; color: #c3c9d5; }
 .s-gal .fv>img { width: 100%; height: 100%; min-height: 0; object-fit: contain; touch-action: pan-y; }
 .s-gal .bt { display: flex; flex-wrap: wrap; gap: 8px; justify-content: center; }
 .s-gal .fv button:focus-visible { outline-color: #fff; }
+.s-gal .vh { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
 `;
 
 // The script of the pattern, the same as on its page. Here, "document" is only this copy.
@@ -61,7 +62,7 @@ document.querySelectorAll('.s-gal:not([data-started])').forEach(demo => {
   (() => { const s = demo; const ul = $('ul', s), pg = $('.pg', s), fv = $('.fv', s), big = $('img', fv); let at = 0, x0 = null;
     const tiles = [['Harbour', 'Blue and white quarter circles in a wave', '#e9eef2', '<path d="M0 0a20 20 0 0 1 20 20H0zM40 40a20 20 0 0 1-20-20h20z" fill="#27567d"/>'], ['Orchard', 'Green leaves that meet in the middle', '#f3efe2', '<path d="M0 20C0 9 9 0 20 0c0 11-9 20-20 20zM40 20c0 11-9 20-20 20 0-11 9-20 20-20z" fill="#4c6b3c"/>'], ['Brick lane', 'Red bricks in rows with light lines', '#e6d9cc', '<path d="M1 1h38v18H1zM-19 21h38v18h-38zM21 21h38v18H21z" fill="#a4513a"/>'], ['Night market', 'Yellow diamonds on a dark ground', '#22283a', '<path d="m20 6 14 14-14 14L6 20z" fill="#e0ab45"/><path d="M0-5 5 0 0 5-5 0zM40 35l5 5-5 5-5-5zM40-5l5 5-5 5-5-5zM0 35l5 5-5 5-5-5z" fill="#c8573f"/>'], ['Chess club', 'Grey and cream squares', '#efe9dc', '<path d="M0 0h20v20H0zM20 20h20v20H20z" fill="#6c7076"/>'], ['Rain', 'Thin slanted lines on pale grey', '#e8ebec', '<path d="M-10 30 30-10M10 50 50 10" stroke="#3f7480" stroke-width="5"/>']];
     const src = i => 'data:image/svg+xml,' + encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" width="320" height="240"><pattern id="p" width="40" height="40" patternUnits="userSpaceOnUse">${tiles[i][3]}</pattern><path fill="${tiles[i][2]}" d="M0 0h320v240H0z"/><path fill="url(#p)" d="M0 0h320v240H0z"/></svg>`);
-    const show = i => { at = (i + tiles.length) % tiles.length; big.src = src(at); big.alt = tiles[at][1]; $('#gal-t', s).textContent = tiles[at][0]; $('.n', s).textContent = `${at + 1} of ${tiles.length}`; };
+    const show = i => { at = (i + tiles.length) % tiles.length; big.src = src(at); big.alt = tiles[at][1]; $('#gal-t', s).textContent = tiles[at][0]; $('.n', s).textContent = `${at + 1} of ${tiles.length}`; $('.tp .vh', s).textContent = `. ${tiles[at][0]}: ${tiles[at][1]}`; };
     const open = i => { show(i); fv.hidden = false; pg.inert = true; $('.cl', s).focus({ preventScroll: true }); }, close = () => { fv.hidden = true; pg.inert = false; $$('button', ul)[at].focus({ preventScroll: true }); };
     tiles.forEach(([n, a], i) => { const li = document.createElement('li'), b = document.createElement('button'), im = document.createElement('img'); b.type = 'button'; b.setAttribute('aria-label', `${n}: ${a}. Open large`); im.src = src(i); im.alt = ''; b.append(im); li.append(b); ul.append(li); b.addEventListener('click', () => open(i)); });
     $('.pv', s).addEventListener('click', () => show(at - 1)); $('.nx', s).addEventListener('click', () => show(at + 1)); $('.cl', s).addEventListener('click', close); holdKeys(fv, () => !fv.hidden, close);

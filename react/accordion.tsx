@@ -12,13 +12,15 @@ export type AccordionProps = Omit<ComponentProps<'div'>, 'title' | 'children'> &
   items: readonly AccordionItem[];
   /** Lets more than one section be open. */
   multiple?: boolean;
+  /** The level of the heading in each section. */
+  headingAs?: 'h2' | 'h3' | 'h4' | 'h5' | 'h6';
   /** The ids of the open sections. Leave it out, and the component keeps them itself. */
   open?: readonly string[];
   defaultOpen?: readonly string[];
   onOpenChange?: (open: string[]) => void;
 };
 
-export function Accordion({ title, items, multiple = false, open, defaultOpen = [], onOpenChange, className = '', ...rest }: AccordionProps) {
+export function Accordion({ title, items, multiple = false, headingAs: Heading = 'h3', open, defaultOpen = [], onOpenChange, className = '', ...rest }: AccordionProps) {
   const titleId = useId();
   const [own, setOwn] = useState(defaultOpen);
   const now = open ?? own;
@@ -38,7 +40,7 @@ export function Accordion({ title, items, multiple = false, open, defaultOpen = 
         return (
           // The browser opens a section itself when "Find in page" meets a word in it, so onToggle listens too.
           <details key={id} open={on} onToggle={e => show(id, e.currentTarget.open)}>
-            <summary onClick={e => { e.preventDefault(); show(id, !on); }}>{name}</summary>
+            <summary onClick={e => { e.preventDefault(); show(id, !on); }}><Heading>{name}</Heading></summary>
             <div className="body">{content}</div>
           </details>
         );

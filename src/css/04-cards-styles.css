@@ -21,6 +21,8 @@
 .s-glass .temp{font:300 46px/1 var(--body)}
 .s-glass .hrs{display:flex;justify-content:space-between;margin-top:12px;font-size:11px;opacity:.9}
 .s-glass .hrs span{display:grid;text-align:center;gap:2px}
+/* only the copied code has this rule: nothing on the site has the class .copy-only, so the demo here keeps its glass, and the copy loses the class */
+@media (prefers-reduced-transparency:reduce){.copy-only .s-glass .card{background:#2a2f55;backdrop-filter:none;-webkit-backdrop-filter:none}}
 
 .s-neu{background:#e2e7ee;display:flex;align-items:center;justify-content:center;gap:28px;flex-wrap:wrap;color:#5e6878;padding:12px}
 .s-neu .knob{width:110px;height:110px;border-radius:50%;box-shadow:9px 9px 18px #bec4ce,-9px -9px 18px #fff;display:grid;place-items:center}
@@ -101,6 +103,7 @@
 .s-aur h4{font:800 32px/1 var(--display);margin:0;letter-spacing:-.02em}
 .s-aur p{margin:0;font-size:13px;opacity:.8}
 .s-aur button{border:0;background:#fff;color:#070b1a;padding:9px 18px;border-radius:999px;font-weight:700}
+@media (prefers-reduced-motion:reduce){.s-aur .blob{animation:none}}
 
 .s-clay{background:#efe4ff;display:flex;gap:14px;align-items:center;justify-content:center;flex-wrap:wrap;align-content:safe center;padding:12px;font-family:var(--body);color:#3b2a5c;container-type:inline-size}
 .s-clay .c{width:118px;padding:12px 12px;border-radius:30px;background:#fff;text-align:center;box-shadow:12px 14px 26px rgba(138,99,210,.35),inset -6px -6px 14px rgba(160,120,220,.25),inset 6px 6px 12px #fff;display:grid;gap:6px;justify-items:center;font-weight:700;font-size:13px}
@@ -124,7 +127,7 @@
 .s-edit .kick{font:700 10px var(--body);letter-spacing:.2em;color:#c0262d}
 .s-edit h4{font:400 36px/.98 "DM Serif Display",Georgia,serif;margin:0;letter-spacing:-.01em}
 .s-edit .by{font:11px var(--body);color:#666;border-top:1px solid #111;border-bottom:1px solid #ddd;padding:5px 0}
-.s-edit .cols{columns:2;column-gap:16px;font:12px/1.5 Georgia,serif;color:#333}
+.s-edit .cols{columns:2 8em;column-gap:16px;font:12px/1.5 Georgia,serif;color:#333}
 .s-edit .cols::first-letter{float:left;font:400 40px/.8 "DM Serif Display",serif;margin:4px 6px 0 0;color:#111}
 
 .s-illus{background:#e6f2ff;color:#16324f;display:grid;grid-template-columns:1fr 1fr;align-items:center;padding:0 18px;gap:10px}

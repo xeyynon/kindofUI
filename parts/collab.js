@@ -6,7 +6,7 @@ const html = `
 <div class="stage s-collab">
     <div class="tb"><b>Q4 launch plan</b><span class="avs"><i style="background:#f59e0b;color:#151821">AK</i><i style="background:#047857">RS</i><i style="background:#7c3aed">ZK</i><em>+2</em></span></div>
     <div class="doc">
-      <h5 role="none">Goals</h5>
+      <h5>Goals</h5>
       <p>Grow paid sign-ups by <mark class="sel">25% in the first quarter</mark> after launch, while keeping support tickets flat.</p>
       <p>Launch in three cities first: Pune, Kochi and Indore.<span class="caret" style="--c:#047857"></span></p>
       <span class="cur c1" style="--c:#f59e0b"><svg viewBox="0 0 14 14" aria-hidden="true"><path d="M1 1 L13 6 L7 7.5 L5 13 Z"></path></svg><em style="color:#151821">Ananya</em></span>

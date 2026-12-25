@@ -12,7 +12,8 @@ Microsoft's design system: soft tinted backgrounds, light cards, a blue accent b
   - The app runs on iPhone: [Apple HIG (iOS style)](ios.md)
   - The app runs on Android: [Material Design](material.md)
 - **Make it work for everyone:**
-  - The accent bar shows the selected item only to people who see it. Add aria-current. WCAG 2.2, Name, Role, Value (4.1.2). The demo does not do this yet.
+  - The accent bar shows the selected item only to people who see it. Add aria-current. WCAG 2.2, Name, Role, Value (4.1.2). The demo does this.
+- **Lowest text contrast in this demo:** 5.5 to 1 (rule: 4.5). Measured with nothing pressed, at 1280 and 390 px, in Chromium 158 on Windows, 25 December 2026.
 - **Seen in:** Windows 11 Settings, Microsoft 365, Teams
 - **Source (platform guide):** [Microsoft, Materials used in Windows apps](https://learn.microsoft.com/en-us/windows/apps/design/signature-experiences/materials#:~:text=Mica%20surfaces%20are%20subtly%20tinted%20with%20the): "Mica surfaces are subtly tinted with the user's desktop background color". It backs: "soft tinted backgrounds". Quote found on 2026-12-24.
 - **Browser support:** accent-color is not in every major browser yet (web-features). Keep a fallback.
@@ -28,7 +29,8 @@ Use something else when:
 - The app runs on iPhone: Apple HIG (iOS style)
 - The app runs on Android: Material Design
 Make it work for everyone:
-- The accent bar shows the selected item only to people who see it. Add aria-current. WCAG 2.2, Name, Role, Value (4.1.2). The demo does not do this yet.
+- The accent bar shows the selected item only to people who see it. Add aria-current. WCAG 2.2, Name, Role, Value (4.1.2). The demo does this.
+Lowest text contrast in this demo: 5.5 to 1 (rule: 4.5). Measured with nothing pressed, at 1280 and 390 px, in Chromium 158 on Windows, 25 December 2026.
 Seen in: Windows 11 Settings, Microsoft 365, Teams
 Source: Platform guide, Microsoft, "Materials used in Windows apps": "Mica surfaces are subtly tinted with the user's desktop background color". It backs: "soft tinted backgrounds". https://learn.microsoft.com/en-us/windows/apps/design/signature-experiences/materials (quote found on 24 Dec 2026)
 Browser support: accent-color is not in every major browser yet (web-features). Keep a fallback.
@@ -52,8 +54,8 @@ Copy and adapt the code. The CSS applies only to this demo. It does not change t
 
 ```html
 <div class="stage s-flu">
-    <div class="nv"><span>⌂ Home</span><span class="on">▭ System</span><span>✱ Bluetooth</span><span>◐ Personalisation</span><span>☰ Apps</span></div>
-    <div class="mn"><h4 role="none">Display</h4><div class="fc"><span>Brightness</span><input type="range" id="flu-r" value="70" aria-label="Brightness"></div><div class="fc"><span>Night light<small>Warmer colours at night</small></span><button class="fsw" aria-pressed="true" aria-label="Night light" data-toggle></button></div><div class="fc"><span>HDR<small>Brighter, more vivid video</small></span><button class="fsw" aria-pressed="false" aria-label="HDR" data-toggle></button></div></div>
+    <nav class="nv" aria-label="Settings"><a href="#fluent">⌂ Home</a><a href="#fluent" class="on" aria-current="page">▭ System</a><a href="#fluent">✱ Bluetooth</a><a href="#fluent">◐ Personalisation</a><a href="#fluent">☰ Apps</a></nav>
+    <div class="mn"><h4>Display</h4><div class="fc"><span>Brightness</span><input type="range" id="flu-r" value="70" aria-label="Brightness"></div><div class="fc"><span>Night light<small>Warmer colours at night</small></span><button class="fsw" aria-pressed="true" aria-label="Night light" data-toggle></button></div><div class="fc"><span>HDR<small>Brighter, more vivid video</small></span><button class="fsw" aria-pressed="false" aria-label="HDR" data-toggle></button></div></div>
   </div>
 ```
 
@@ -61,16 +63,17 @@ Copy and adapt the code. The CSS applies only to this demo. It does not change t
 
 ```css
 /* the tag styles of your page do not change this demo */
-.s-flu :where(button, input, h4, small) { all: revert; }
+.s-flu :where(a, button, input, h4, small, nav) { all: revert; }
 /* base styles the site gives every demo (scoped to this demo) */
 .s-flu, .s-flu *, .s-flu *::before, .s-flu *::after { box-sizing: border-box; }
 .s-flu { position: relative; height: 290px; border-bottom: 1px solid transparent; overflow: hidden auto; overflow-wrap: break-word; font: 15px/1.55 system-ui, sans-serif; color: #1f2430; color-scheme: light; }
 .s-flu button { font: inherit; cursor: pointer; }
-.s-flu { background: linear-gradient(135deg,#eef2f7,#f5eff3); color: #1b1b1b; font: 12px "Segoe UI Variable","Segoe UI",system-ui,sans-serif; display: grid; grid-template-columns: 118px minmax(0,1fr); }
+.s-flu { background: #f2f3f7 linear-gradient(135deg,#eef2f7,#f5eff3); color: #1b1b1b; font: 12px "Segoe UI Variable","Segoe UI",system-ui,sans-serif; display: grid; grid-template-columns: 118px minmax(0,1fr); }
 .s-flu .nv { padding: 12px 3px; display: grid; grid-template-columns: minmax(0,1fr); gap: 2px; align-content: start; }
-.s-flu .nv span { padding: 6px 8px; border-radius: 5px; position: relative; }
-.s-flu .nv span.on { background: rgba(0,0,0,.05); }
-.s-flu .nv span.on::before { content: ""; position: absolute; left: 0; top: 25%; bottom: 25%; width: 3px; border-radius: 2px; background: #0067c0; }
+.s-flu .nv a { color: inherit; text-decoration: none; padding: 6px 8px; border-radius: 5px; position: relative; }
+.s-flu .nv a.on { background: rgba(0,0,0,.05); }
+.s-flu .nv a:focus-visible { outline-offset: 1px; }
+.s-flu .nv a.on::before { content: ""; position: absolute; left: 0; top: 25%; bottom: 25%; width: 3px; border-radius: 2px; background: #0067c0; }
 .s-flu .mn { padding: 12px; display: grid; gap: 6px; align-content: start; min-width: 0; }
 .s-flu h4 { margin: 0 0 6px; font-size: 18px; font-weight: 600; }
 .s-flu .fc { background: rgba(255,255,255,.75); border: 1px solid #e5e5e5; border-radius: 6px; padding: 9px 12px; display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 8px 4px; }

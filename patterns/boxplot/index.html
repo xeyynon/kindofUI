@@ -398,15 +398,198 @@ Real key presses in Chromium 158 on Windows, 25 December 2026. Not tested: other
 });</code></pre></div>
 </div>
 <div data-k-fw="React" hidden>
-<p>This card has no React component yet. The file below is a custom element, and you can use it in a React app.</p>
-<div class="k-code"><div class="k-ch"><h3>Install</h3><button type="button" class="k-btn" data-k-copy aria-label="Copy Install">Copy</button></div><pre tabindex="0" role="region" aria-label="Install" class="k-wrap"><code>npx shadcn add https://kindofui.vercel.app/r/boxplot.json</code></pre></div>
-<p>Run the command in the folder of your project. It adds one file: <code>src/kindofui/boxplot.js</code>. <a href="/parts/boxplot.js" download>Or download the file.</a></p>
-<div class="k-code"><div class="k-ch"><h3>Use in React</h3><button type="button" class="k-btn" data-k-copy aria-label="Copy Use in React">Copy</button></div><pre tabindex="0" role="region" aria-label="Use in React" class="k-wrap"><code>import './kindofui/boxplot.js';
+<div class="k-code"><div class="k-ch"><h3>Install</h3><button type="button" class="k-btn" data-k-copy aria-label="Copy Install">Copy</button></div><pre tabindex="0" role="region" aria-label="Install" class="k-wrap"><code>npx shadcn add https://kindofui.vercel.app/r/react-boxplot.json</code></pre></div>
+<p>Run the command in the folder of your project. It adds two files to src/kindofui/react: boxplot.tsx and boxplot.css.</p>
+<div class="k-code"><div class="k-ch"><h3>Example</h3><button type="button" class="k-btn" data-k-copy aria-label="Copy Example">Copy</button></div><pre tabindex="0" role="region" aria-label="Example"><code>import { useState } from 'react';
+import { BoxPlot, boxOf } from './kindofui/react/boxplot';
+import type { Box } from './kindofui/react/boxplot';
+
+const clinics = [
+  { name: 'Hill', values: [6, 9, 11, 12, 13, 14, 16, 18, 21, 24, 31] },
+  { name: 'Lake', values: [12, 14, 15, 16, 17, 18, 19, 20, 21, 22, 25] },
+  { name: 'Park', values: [4, 8, 13, 17, 20, 23, 27, 32, 38, 44, 52] },
+  { name: 'Dock', values: [10, 13, 16, 19, 21, 22, 24, 26, 29, 33, 40] }
+];
+// Each question looks for the group with the smallest number.
+const questions = {
+  middle: { label: 'Middle', number: (b: Box) =&gt; b.middle, say: (name: string, b: Box) =&gt; `${name} is the quickest. The middle wait is ${b.middle} minutes.` },
+  half: { label: 'Middle half', number: (b: Box) =&gt; b.q3 - b.q1, say: (name: string, b: Box) =&gt; `${name} is the easiest to plan. The middle half of the visits takes ${b.q1} to ${b.q3} minutes.` },
+  range: { label: 'All', number: (b: Box) =&gt; -b.high, say: (name: string, b: Box) =&gt; `${name} has the longest wait. One visit took ${b.high} minutes.` }
+};
+const names = ['middle', 'half', 'range'] as const;
 
 export default function App() {
-  return &lt;kui-boxplot /&gt;;
+  const [show, setShow] = useState&lt;(typeof names)[number]&gt;('middle');
+  const [dots, setDots] = useState(false);
+  const question = questions[show];
+  const best = clinics.flatMap(c =&gt; { const box = boxOf(c.values); return box ? [{ name: c.name, box }] : []; }).sort((a, b) =&gt; question.number(a.box) - question.number(b.box))[0]!;
+
+  return (
+    &lt;BoxPlot title=&quot;Wait in minutes, 11 visits each&quot; note=&quot;Example data&quot; groups={clinics} show={show} highlight={best.name} dots={dots} format={n =&gt; `${n} min`} finding={question.say(best.name, best.box)} controls={
+      &lt;form onSubmit={e =&gt; e.preventDefault()}&gt;&lt;div className=&quot;sw&quot; role=&quot;radiogroup&quot; aria-label=&quot;What to compare&quot;&gt;
+        {names.map(name =&gt; &lt;label key={name}&gt;&lt;input type=&quot;radio&quot; name=&quot;show&quot; checked={show === name} onChange={() =&gt; setShow(name)} /&gt;&lt;span&gt;{questions[name].label}&lt;/span&gt;&lt;/label&gt;)}
+      &lt;/div&gt;&lt;/form&gt;
+    }&gt;
+      &lt;label className=&quot;ck&quot;&gt;&lt;input type=&quot;checkbox&quot; checked={dots} onChange={e =&gt; setDots(e.target.checked)} /&gt;&lt;span&gt;Show each visit&lt;/span&gt;&lt;/label&gt;
+      &lt;p className=&quot;sub&quot;&gt;The box holds the middle half of the visits. The line in it is the middle visit. The thin lines go to the lowest and the highest.&lt;/p&gt;
+    &lt;/BoxPlot&gt;
+  );
 }</code></pre></div>
-<p>This is a custom element: one file that makes a new HTML tag. The text and data are fixed until you edit the file. The CSS of your page does not style the parts inside it. A value that a person enters does not go out with your form.</p>
+<div class="k-code"><div class="k-ch"><h3>boxplot.tsx</h3><button type="button" class="k-btn" data-k-copy aria-label="Copy boxplot.tsx">Copy</button></div><pre tabindex="0" role="region" aria-label="boxplot.tsx"><code>// Box plot, from kindofui: https://kindofui.vercel.app/patterns/boxplot
+// SPDX-License-Identifier: MIT-0
+import { useId } from 'react';
+import type { ComponentProps, ReactNode } from 'react';
+import './boxplot.css';
+
+const TEXTS = {
+  /** What a screen reader says about a group. */
+  all: (low: string, q1: string, middle: string, q3: string, high: string) =&gt; `Lowest ${low}, middle half ${q1} to ${q3}, middle ${middle}, highest ${high}.`,
+  range: (from: string, to: string) =&gt; `${from} to ${to}`, lost: (count: number, all: number) =&gt; `${count} of ${all}`
+};
+
+/** Five numbers of a group. The middle half of the values lies between q1 and q3. */
+export type Box = { low: number; q1: number; middle: number; q3: number; high: number };
+
+export type BoxPlotProps = Omit&lt;ComponentProps&lt;'div'&gt;, 'title' | 'children'&gt; &amp; {
+  title: ReactNode;
+  /** Small text next to the title, for example the source. */
+  note?: ReactNode;
+  /** One sentence that says what the chart shows. Use boxOf to work out the numbers. */
+  finding?: ReactNode;
+  /** Your own fields above the chart. */
+  controls?: ReactNode;
+  /** More fields or words below the axis. */
+  children?: ReactNode;
+  /** The values as you measured them, in any order. A null is not counted, and the row says how many there are. */
+  groups: readonly { name: string; values: readonly (number | null)[] }[];
+  /** The numbers next to each box. */
+  show?: 'middle' | 'half' | 'range';
+  /** The name of the group that answers the question. */
+  highlight?: string;
+  /** Shows each value as a dot, and the list of values. */
+  dots?: boolean;
+  /** The axis has 0. Turn this off for values that never come near 0. */
+  fromZero?: boolean;
+  /** Writes a value next to a box, for example n =&gt; `${n} min`. */
+  format?: (value: number) =&gt; string;
+  /** Writes a number of the axis and of a range. */
+  formatShort?: (value: number) =&gt; string;
+  /** The words for a value of null, and for a group with no values. */
+  missing?: string;
+  /** Your own words, for example for another language. */
+  texts?: Partial&lt;typeof TEXTS&gt;;
+};
+
+/** Round numbers that hold all values, for example 0, 300, 600, 900. */
+function ticks(values: readonly number[], fromZero = true, parts = 3) {
+  if (!values.length) return [0, 1];
+  const least = Math.min(...values), most = Math.max(...values), flat = most === least &amp;&amp; !fromZero ? Math.abs(most) * 0.1 || 1 : 0;
+  const low = fromZero ? Math.min(0, least) : least - flat, high = fromZero ? Math.max(0, most) || (low ? 0 : 1) : most + flat, size = 10 ** Math.floor(Math.log10((high - low) / parts));
+  const step = size * ([1, 2, 3, 5].find(k =&gt; k * size * parts &gt;= high - low) ?? 10), first = Math.floor(low / step + 1e-9), last = Math.ceil(high / step - 1e-9);
+  return Array.from({ length: last - first + 1 }, (_, i) =&gt; Number(((first + i) * step).toPrecision(12)));
+}
+
+const middleOf = (sorted: readonly number[]) =&gt; { const half = sorted.length &gt;&gt; 1, high = sorted[half] ?? 0; return sorted.length % 2 ? high : ((sorted[half - 1] ?? 0) + high) / 2; };
+
+/** The numbers of a box. q1 and q3 are the middles of the lower and the upper half, without the middle value itself. */
+export function boxOf(values: readonly (number | null)[]): Box | null {
+  const l = values.filter((v): v is number =&gt; v !== null).sort((a, b) =&gt; a - b), half = l.length &gt;&gt; 1, low = l[0], high = l.at(-1);
+  if (low === undefined || high === undefined) return null;
+  return { low, q1: half ? middleOf(l.slice(0, half)) : low, middle: middleOf(l), q3: half ? middleOf(l.slice(-half)) : low, high };
+}
+
+export function BoxPlot({ title, note, finding, controls, children, groups, show = 'middle', highlight, dots = false, fromZero = true, formatShort = n =&gt; n.toLocaleString('en'), format = formatShort, missing = 'No value', texts, className = '', ...rest }: BoxPlotProps) {
+  const t = { ...TEXTS, ...texts }, id = useId();
+  const rows = groups.map(g =&gt; { const values = g.values.filter((v): v is number =&gt; v !== null).sort((a, b) =&gt; a - b); return { name: g.name, values, lost: g.values.length - values.length, all: g.values.length, box: boxOf(values) }; });
+  const axis = ticks(rows.flatMap(r =&gt; r.box ? [r.box.low, r.box.high] : []), fromZero), low = axis[0] ?? 0, span = (axis.at(-1) ?? 1) - low, at = (v: number) =&gt; `${(v - low) / span * 100}%`, long = axis.some(v =&gt; formatShort(v).length &gt; 6), wide = (a: number, b: number) =&gt; `${(b - a) / span * 100}%`;
+  const say = (b: Box) =&gt; show === 'middle' ? format(b.middle) : show === 'half' ? t.range(formatShort(b.q1), formatShort(b.q3)) : t.range(formatShort(b.low), formatShort(b.high));
+
+  return (
+    &lt;div {...rest} className={`kui-boxplot ${className}`.trim()}&gt;
+      {controls}
+      &lt;div className=&quot;tt&quot;&gt;&lt;p className=&quot;cp&quot; id={id}&gt;{title}&lt;/p&gt;{note &amp;&amp; &lt;p className=&quot;sub&quot;&gt;{note}&lt;/p&gt;}&lt;/div&gt;
+      &lt;ul className=&quot;rows&quot; aria-labelledby={id}&gt;
+        {rows.map(r =&gt; (
+          &lt;li key={r.name} className={`${r.name === highlight ? 'on' : ''}${dots ? ' all' : ''}`.trim() || undefined}&gt;
+            &lt;span&gt;{r.name}&lt;/span&gt;
+            &lt;span className=&quot;t&quot;&gt;{r.box &amp;&amp; &lt;&gt;
+              &lt;span className=&quot;vh&quot;&gt;{t.all(...([r.box.low, r.box.q1, r.box.middle, r.box.q3, r.box.high].map(formatShort) as [string, string, string, string, string]))}&lt;/span&gt;
+              &lt;i className=&quot;w&quot; style={{ left: at(r.box.low), width: wide(r.box.low, r.box.high) }} /&gt;&lt;i className=&quot;b&quot; style={{ left: at(r.box.q1), width: wide(r.box.q1, r.box.q3) }} /&gt;&lt;i className=&quot;m&quot; style={{ left: at(r.box.middle) }} /&gt;
+              {dots &amp;&amp; r.values.map((v, i) =&gt; &lt;i key={i} className=&quot;v&quot; style={{ left: at(v) }} /&gt;)}
+            &lt;/&gt;}&lt;/span&gt;
+            &lt;b&gt;{r.box ? say(r.box) : missing}&lt;/b&gt;
+            {dots &amp;&amp; r.values.length &gt; 0 &amp;&amp; &lt;small&gt;{r.values.map(formatShort).join(', ')}&lt;/small&gt;}
+            {r.box &amp;&amp; r.lost &gt; 0 &amp;&amp; &lt;span className=&quot;lost&quot;&gt;{missing}: {t.lost(r.lost, r.all)}&lt;/span&gt;}
+          &lt;/li&gt;))}
+        &lt;li aria-hidden=&quot;true&quot;&gt;&lt;span /&gt;&lt;span className=&quot;ax&quot;&gt;{axis.map((v, i) =&gt; { const inside = i &gt; 0 &amp;&amp; i &lt; axis.length - 1; return !(inside &amp;&amp; long) &amp;&amp; &lt;span key={v} className={inside ? 'x o' : 'x'} style={{ left: at(v) }}&gt;{formatShort(v)}&lt;/span&gt;; })}&lt;/span&gt;&lt;b /&gt;&lt;/li&gt;
+      &lt;/ul&gt;
+      {children}
+      {finding &amp;&amp; &lt;p className=&quot;say&quot; role=&quot;status&quot;&gt;{finding}&lt;/p&gt;}
+    &lt;/div&gt;
+  );
+}</code></pre></div>
+<div class="k-code"><div class="k-ch"><h3>boxplot.css</h3><button type="button" class="k-btn" data-k-copy aria-label="Copy boxplot.css">Copy</button></div><pre tabindex="0" role="region" aria-label="boxplot.css"><code>/* Box plot, from kindofui: https://kindofui.vercel.app/patterns/boxplot
+   SPDX-License-Identifier: MIT-0 */
+.kui-boxplot { --body: &quot;Figtree&quot;,system-ui,sans-serif; position: relative; overflow-wrap: break-word; color-scheme: light; --c1: #3b62cc; --c2: #d1621f; --c3: #0c8f79; --rest: #a3abb8; --ink: #1f2430; --soft: #5b6475; --grid: #e3e6ec; height: auto; background: #fff; color: var(--ink); font: 13px/1.4 var(--body); display: flex; flex-direction: column; gap: 8px; container-type: inline-size; width: 100%; }
+/* fonts used (all on Google Fonts): Figtree */
+.kui-boxplot, .kui-boxplot *, .kui-boxplot *::before, .kui-boxplot *::after { box-sizing: border-box; }
+.kui-boxplot p { margin: 0; }
+.kui-boxplot .cp { font-weight: 600; font-size: 14px; }
+.kui-boxplot .sub { font-size: 12px; color: var(--soft); }
+.kui-boxplot form { display: contents; }
+.kui-boxplot .sw { display: flex; flex-wrap: wrap; align-self: flex-start; border: 1px solid #868e9c; border-radius: 8px; overflow: hidden; }
+.kui-boxplot .sw label { position: relative; display: flex; }
+.kui-boxplot .sw input { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: pointer; }
+.kui-boxplot .sw span { min-height: 30px; display: flex; align-items: center; padding: 0 12px; font-weight: 500; }
+.kui-boxplot .sw :checked+span { background: var(--ink); color: #fff; forced-color-adjust: none; }
+.kui-boxplot .sw :focus-visible+span { outline: 2px solid #1d4ed8; outline-offset: -4px; box-shadow: inset 0 0 0 2px #fff; }
+.kui-boxplot i { font-style: normal; }
+.kui-boxplot .tt { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: 0 12px; }
+.kui-boxplot .say { margin-top: auto; font-size: 12.5px; }
+.kui-boxplot .vh { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+.kui-boxplot .ck { display: flex; align-items: center; gap: 8px; min-height: 24px; cursor: pointer; }
+.kui-boxplot .ck input { flex: none; width: 18px; height: 18px; margin: 0; accent-color: #1f2430; }
+.kui-boxplot .key { display: flex; flex-wrap: wrap; gap: 2px 14px; font-size: 12px; }
+.kui-boxplot .key li { display: flex; align-items: center; gap: 6px; }
+.kui-boxplot .key i { width: 12px; height: 12px; border-radius: 3px; background: var(--rest); forced-color-adjust: none; }
+.kui-boxplot .key :is(.a,.b) { height: 3px; border-radius: 0; }
+.kui-boxplot .g { position: absolute; left: -.7em; right: -.7em; border-top: 1px solid var(--grid); }
+.kui-boxplot :is(.g b,.x) { position: absolute; font-weight: 400; font-size: 11px; line-height: 1.4; color: var(--soft); white-space: nowrap; }
+.kui-boxplot .g b { right: 100%; top: -.75em; padding-right: 4px; }
+.kui-boxplot .g b.r { right: auto; left: 100%; padding: 0 0 0 4px; }
+.kui-boxplot .x { top: calc(100% + .6em); transform: translateX(-50%); }
+.kui-boxplot .n { position: absolute; font-size: 12px; line-height: 1.3; white-space: nowrap; }
+.kui-boxplot .at { position: absolute; inset: -6px -.7em; width: auto; height: auto; margin: 0; appearance: none; -webkit-appearance: none; background: none; border-radius: 4px; pointer-events: none; z-index: 2; }
+.kui-boxplot .at::-webkit-slider-thumb { -webkit-appearance: none; width: 1px; height: 1px; }
+.kui-boxplot .at::-moz-range-thumb { width: 1px; height: 1px; border: 0; background: none; }
+.kui-boxplot .at::-moz-range-track { background: none; }
+.kui-boxplot .at:focus-visible { outline: 2px solid #1d4ed8; outline-offset: 1px; }
+.kui-boxplot .rows { display: grid; grid-template-columns: fit-content(8em) 1fr auto; overflow-wrap: anywhere; gap: 0 10px; }
+.kui-boxplot li { display: grid; grid-column: 1/-1; grid-template-columns: subgrid; align-items: center; min-height: 24px; }
+.kui-boxplot .t { position: relative; height: 16px; min-width: 4em; }
+.kui-boxplot .t i { position: absolute; top: 0; height: 16px; }
+.kui-boxplot .all .t { height: 30px; }
+.kui-boxplot .w { border-block: 7px solid transparent; background: var(--soft); background-clip: padding-box; }
+.kui-boxplot .b { border-radius: 3px; background: var(--rest); }
+.kui-boxplot .m { width: 2px; margin-left: -1px; background: var(--ink); }
+.kui-boxplot .on .b { background: var(--c1); }
+.kui-boxplot .on .m { background: #fff; }
+.kui-boxplot .t .v { top: 18px; width: 10px; height: 10px; margin-left: -5px; border: 1px solid #fff; border-radius: 50%; background: var(--ink); }
+.kui-boxplot li:not(.all) :is(.v,small) { display: none; }
+.kui-boxplot small { grid-column: 1/-1; margin-bottom: 4px; font-size: 12px; color: var(--soft); font-variant-numeric: tabular-nums; }
+.kui-boxplot b { min-width: 4.2em; font-weight: 400; text-align: right; font-variant-numeric: tabular-nums; }
+.kui-boxplot .on b { font-weight: 600; }
+.kui-boxplot .ax .x { top: 2px; }
+.kui-boxplot .ax { position: relative; height: 1.3em; border-top: 1px solid var(--grid); margin-top: 0; align-self: start; }
+@container (max-width:14em) {
+  .kui-boxplot .o { display: none; }
+}
+.kui-boxplot .t&gt;.vh { top: 0; left: 0; }
+.kui-boxplot .lost { grid-column: 1/-1; font-size: 12px; color: var(--soft); }
+.kui-boxplot ul { margin: 0; padding: 0; list-style: none; }
+.kui-boxplot .ck input:focus-visible { outline: 2px solid #1d4ed8; outline-offset: 2px; }
+.kui-boxplot li[aria-hidden] { min-height: 0; }</code></pre></div>
+<p>This is a React 19 component with TypeScript types. It uses only React and plain CSS. The files are yours, so you can change them.</p>
 </div>
 <div data-k-fw="Vue" hidden>
 <div class="k-code"><div class="k-ch"><h3>Install</h3><button type="button" class="k-btn" data-k-copy aria-label="Copy Install">Copy</button></div><pre tabindex="0" role="region" aria-label="Install" class="k-wrap"><code>npx shadcn add https://kindofui.vercel.app/r/boxplot.json</code></pre></div>
@@ -465,7 +648,7 @@ function breakBar(stage, id, code) {
   const root = document.createElement('div'); root.className = 'brk'; root.innerHTML = '<div class="brk-bar"><button type="button" class="brk-open" aria-expanded="false">Break it</button></div><p class="brk-say" role="status">Put this demo under stress. The result is measured here, in your browser.</p>';
   const open = root.querySelector('button'), line = root.querySelector('p'); let tool = null, menu = null;
   const load = () => window.kuiBreakIt ? 0 : new Promise((ok, no) => { const s = document.createElement('script'); s.src = '/patterns/break-it.js'; s.onload = ok; s.onerror = () => { s.remove(); no(); }; document.head.append(s); });
-  open.addEventListener('click', async () => { if (!tool) { try { await load(); } catch (_) { root.classList.remove('brk-two'); line.textContent = 'This tool did not load. Check the network, then press the button again.'; return; } root.classList.toggle('brk-two', !!menu); tool = tool || window.kuiBreakIt(stage, id, code, root); } tool(open.ariaExpanded !== 'true'); });
+  open.addEventListener('click', async () => { if (!tool) { try { await load(); } catch (_) { root.classList.remove('brk-two'); line.textContent = 'This tool did not load. Check the network, then press the button again.'; return; } root.classList.toggle('brk-two', !!menu); tool = tool || window.kuiBreakIt(stage, id, () => { const c = code(); return { ...c, css: c.css.replace(/@media \(prefers-reduced-transparency:[^{]*\{[\s\S]*?\n\}\n?/g, '') }; }, root); } tool(open.ariaExpanded !== 'true'); });
   return on => { if (!on) { if (tool) tool(false); if (menu) stage.after(menu); root.remove(); return; }
     menu = stage.parentNode.querySelector('.state-menu'); stage.after(root); if (!menu) return; root.prepend(menu); root.classList.add('brk-two');
     /* "Long text" is in this bar, where it works together with the other stresses. The State menu keeps it in the code and in the prompt */

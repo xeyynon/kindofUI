@@ -116,6 +116,7 @@ Copy and adapt the code. Most of the CSS applies only to this demo. Your page sh
 .s-bsh .hd { flex: none; display: grid; grid-template-columns: 1fr auto; align-items: center; gap: 0 10px; padding: 0 10px 8px 16px; border-bottom: 1px solid #e3e6ec; touch-action: none; }
 .s-bsh .gr { grid-column: 1/-1; justify-self: center; width: 72px; height: 24px; padding: 0; border: 0; background: none; cursor: pointer; }
 .s-bsh .gr i { display: block; width: 36px; height: 4px; margin: auto; border-radius: 2px; background: #868e9c; }
+.s-bsh .gr:focus-visible { outline: 2px solid #3557e0; outline-offset: -2px; }
 .s-bsh .hd>b { font-size: 15px; }
 .s-bsh .sh ul { flex: 1; min-height: 0; overflow: auto; list-style: none; margin: 0; padding: 4px 8px 8px; }
 .s-bsh li button { position: relative; display: grid; width: 100%; padding: 7px 34px 7px 8px; border: 0; border-radius: 7px; background: none; color: #1f2430; font: 13px/1.4 var(--body); text-align: left; cursor: pointer; }

@@ -279,8 +279,9 @@ Real key presses in Chromium 158 on Windows, 25 December 2026. Not tested: other
   // context menu: right-click, a long press, the menu key, Shift and F10 or the button with three dots open the same menu
   (() =&gt; { const s = demo; const ul = $('ul', s), mn = $('.mn', s), st = $('[role=status]', s), un = $('.un', s), it = $$('button', mn); let li = null, back = null, hold = 0;
     const btn = x =&gt; $('.mo', x), name = x =&gt; $('b', x).textContent;
-    const close = focus =&gt; { if (mn.hidden) return; mn.hidden = true; li.classList.remove('on'); btn(li).setAttribute('aria-expanded', 'false'); if (focus) btn(li).focus(); };
-    const open = (row, x, y, last) =&gt; { close(); li = row; li.classList.add('on'); btn(li).setAttribute('aria-expanded', 'true'); mn.setAttribute('aria-label', 'Actions for ' + name(li)); mn.hidden = false; const r = s.getBoundingClientRect(); mn.style.left = Math.max(8, Math.min(x - r.left, s.clientWidth - mn.offsetWidth - 8)) + 'px'; mn.style.top = Math.max(8, Math.min(y - r.top, s.clientHeight - mn.offsetHeight - 8)) + s.scrollTop + 'px'; it[last ? it.length - 1 : 0].focus({ preventScroll: true }); };
+    const away = e =&gt; { const at = e.composedPath()[0]; if (!mn.contains(at) &amp;&amp; !(s.contains(at) &amp;&amp; at.closest('.mo'))) close(); };   // a press on any place outside the menu closes it
+      const close = focus =&gt; { if (mn.hidden) return; mn.hidden = true; document.removeEventListener('pointerdown', away); li.classList.remove('on'); btn(li).setAttribute('aria-expanded', 'false'); if (focus) btn(li).focus(); };
+    const open = (row, x, y, last) =&gt; { close(); li = row; li.classList.add('on'); btn(li).setAttribute('aria-expanded', 'true'); mn.setAttribute('aria-label', 'Actions for ' + name(li)); mn.hidden = false; document.addEventListener('pointerdown', away); const r = s.getBoundingClientRect(); mn.style.left = Math.max(8, Math.min(x - r.left, s.clientWidth - mn.offsetWidth - 8)) + 'px'; mn.style.top = Math.max(8, Math.min(y - r.top, s.clientHeight - mn.offsetHeight - 8)) + s.scrollTop + 'px'; it[last ? it.length - 1 : 0].focus({ preventScroll: true }); };
     const under = (row, last) =&gt; { const r = btn(row).getBoundingClientRect(); open(row, r.right - 150, r.bottom + 2, last); };
     const wire = row =&gt; { btn(row).addEventListener('click', () =&gt; !mn.hidden &amp;&amp; li === row ? close(true) : under(row)); };
     $$('li', ul).forEach(wire);
@@ -291,20 +292,147 @@ Real key presses in Chromium 158 on Windows, 25 December 2026. Not tested: other
     const act = [() =&gt; { keep(`${name(li)} is at the top.`); ul.prepend(li); btn(li).focus(); }, () =&gt; { const c = li.cloneNode(true), n = name(li).replace(/(\.\w+)?$/, ' copy$1'); keep(`Made ${n}.`); c.classList.remove('on'); $('b', c).textContent = n; btn(c).setAttribute('aria-label', 'Actions for ' + n); wire(c); li.after(c); btn(c).focus(); }, () =&gt; { const n = li.nextElementSibling || li.previousElementSibling; keep(`Deleted ${name(li)}.`); li.remove(); (n ? btn(n) : un).focus(); }];
     it.forEach((b, i) =&gt; b.addEventListener('click', () =&gt; { close(); act[i](); })); un.addEventListener('click', () =&gt; { back(); st.textContent = 'Undone.'; un.hidden = true; btn(li).focus(); });
     mn.addEventListener('keydown', e =&gt; { const i = it.indexOf(document.activeElement), n = { ArrowDown: (i + 1) % it.length, ArrowUp: (i + it.length - 1) % it.length, Home: 0, End: it.length - 1 }[e.key]; if (n !== undefined) { e.preventDefault(); it[n].focus(); } else if (e.key === 'Escape') { e.preventDefault(); e.stopPropagation(); close(true); } else if (e.key === 'Tab') close(true); });
-    s.addEventListener('pointerdown', e =&gt; { if (!mn.contains(e.target) &amp;&amp; !e.target.closest('.mo')) close(); }); s.addEventListener('focusout', e =&gt; { if (e.relatedTarget &amp;&amp; !mn.contains(e.relatedTarget) &amp;&amp; !(li &amp;&amp; btn(li) === e.relatedTarget)) close(); });
+     s.addEventListener('focusout', e =&gt; { if (e.relatedTarget &amp;&amp; !mn.contains(e.relatedTarget) &amp;&amp; !(li &amp;&amp; btn(li) === e.relatedTarget)) close(); });
   })();
 });</code></pre></div>
 </div>
 <div data-k-fw="React" hidden>
-<p>This card has no React component yet. The file below is a custom element, and you can use it in a React app.</p>
-<div class="k-code"><div class="k-ch"><h3>Install</h3><button type="button" class="k-btn" data-k-copy aria-label="Copy Install">Copy</button></div><pre tabindex="0" role="region" aria-label="Install" class="k-wrap"><code>npx shadcn add https://kindofui.vercel.app/r/contextmenu.json</code></pre></div>
-<p>Run the command in the folder of your project. It adds one file: <code>src/kindofui/contextmenu.js</code>. <a href="/parts/contextmenu.js" download>Or download the file.</a></p>
-<div class="k-code"><div class="k-ch"><h3>Use in React</h3><button type="button" class="k-btn" data-k-copy aria-label="Copy Use in React">Copy</button></div><pre tabindex="0" role="region" aria-label="Use in React" class="k-wrap"><code>import './kindofui/contextmenu.js';
+<div class="k-code"><div class="k-ch"><h3>Install</h3><button type="button" class="k-btn" data-k-copy aria-label="Copy Install">Copy</button></div><pre tabindex="0" role="region" aria-label="Install" class="k-wrap"><code>npx shadcn add https://kindofui.vercel.app/r/react-contextmenu.json</code></pre></div>
+<p>Run the command in the folder of your project. It adds two files to src/kindofui/react: contextmenu.tsx and contextmenu.css.</p>
+<div class="k-code"><div class="k-ch"><h3>Example</h3><button type="button" class="k-btn" data-k-copy aria-label="Copy Example">Copy</button></div><pre tabindex="0" role="region" aria-label="Example"><code>import { useState } from 'react';
+import { ContextMenuList } from './kindofui/react/contextmenu';
+
+type Scan = { id: string; name: string; note: string };
+const scans: Scan[] = [{ id: 'a', name: 'Lease 2027.pdf', note: '2 pages' }, { id: 'b', name: 'Electricity bill.pdf', note: '1 page' }, { id: 'c', name: 'Passport.jpg', note: 'Photo' }];
 
 export default function App() {
-  return &lt;kui-contextmenu /&gt;;
+  const [list, setList] = useState(scans);
+  const [before, setBefore] = useState&lt;Scan[]&gt;();
+  const [said, setSaid] = useState('Right-click a file, or use its button.');
+  const change = (next: Scan[], words: string) =&gt; { setBefore(list); setList(next); setSaid(words); };
+
+  return (
+    &lt;&gt;
+      &lt;h2&gt;Scans&lt;/h2&gt;
+      &lt;ContextMenuList label=&quot;Scans&quot; items={list} actions={[
+        { label: 'Move to the top', onSelect: x =&gt; change([x, ...list.filter(y =&gt; y !== x)], `${x.name} is at the top.`) },
+        { label: 'Make a copy', onSelect: x =&gt; { const name = x.name.replace(/(\.\w+)?$/, ' copy$1'); change(list.flatMap(y =&gt; y === x ? [x, { ...x, id: `${x.id}-${list.length}`, name }] : [y]), `Made ${name}.`); } },
+        { label: 'Delete', danger: true, onSelect: x =&gt; change(list.filter(y =&gt; y !== x), `Deleted ${x.name}.`) }
+      ]} /&gt;
+      &lt;p&gt;&lt;span role=&quot;status&quot;&gt;{said}&lt;/span&gt; {before &amp;&amp; &lt;button type=&quot;button&quot; onClick={() =&gt; { setList(before); setBefore(undefined); setSaid('Undone.'); }}&gt;Undo&lt;/button&gt;}&lt;/p&gt;
+    &lt;/&gt;
+  );
 }</code></pre></div>
-<p>This is a custom element: one file that makes a new HTML tag. The text and data are fixed until you edit the file. The CSS of your page does not style the parts inside it. A value that a person enters does not go out with your form.</p>
+<div class="k-code"><div class="k-ch"><h3>contextmenu.tsx</h3><button type="button" class="k-btn" data-k-copy aria-label="Copy contextmenu.tsx">Copy</button></div><pre tabindex="0" role="region" aria-label="contextmenu.tsx"><code>// Context menu, from kindofui: https://kindofui.vercel.app/patterns/contextmenu
+// SPDX-License-Identifier: MIT-0
+'use client';
+import { useEffect, useRef, useState } from 'react';
+import type { ComponentProps, KeyboardEvent, MouseEvent, ReactNode, TouchEvent } from 'react';
+import './contextmenu.css';
+
+const TEXTS = { menu: (name: string) =&gt; `Actions for ${name}` };
+
+export type MenuItem = { id: string; name: string; note?: ReactNode };
+export type MenuAction&lt;T extends MenuItem&gt; = { label: string; onSelect: (item: T) =&gt; void; /** Red text, for an action that takes something away. */ danger?: boolean };
+
+export type ContextMenuListProps&lt;T extends MenuItem&gt; = Omit&lt;ComponentProps&lt;'div'&gt;, 'children'&gt; &amp; {
+  /** The name of the list for a screen reader, for example &quot;Scans&quot;. */
+  label: string;
+  items: readonly T[];
+  /** The same actions for each item. */
+  actions: readonly MenuAction&lt;T&gt;[];
+  /** Your own words, for example for another language. */
+  texts?: Partial&lt;typeof TEXTS&gt;;
+};
+
+type Open = { id: string; x: number; y: number; last: boolean };
+
+/** Each item has a menu. A right-click, a long press, the menu key, Shift and F10 or the button with three dots opens it. */
+export function ContextMenuList&lt;T extends MenuItem&gt;({ label, items, actions, texts, className = '', ...rest }: ContextMenuListProps&lt;T&gt;) {
+  const t = { ...TEXTS, ...texts }, [menu, setMenu] = useState&lt;Open | null&gt;(null), item = items.find(x =&gt; x.id === menu?.id);
+  const root = useRef&lt;HTMLDivElement&gt;(null), box = useRef&lt;HTMLDivElement&gt;(null), hold = useRef(0), held = useRef&lt;string&gt;(undefined), order = useRef&lt;string[]&gt;([]);
+  const dots = (id?: string) =&gt; [...root.current?.querySelectorAll&lt;HTMLElement&gt;('.mo') ?? []].find(b =&gt; b.dataset.id === id);
+  const choices = () =&gt; [...box.current?.querySelectorAll('button') ?? []];
+  const close = () =&gt; { const back = dots(menu?.id); setMenu(null); back?.focus(); };
+  const under = (id: string, last = false) =&gt; { const b = dots(id)?.getBoundingClientRect(); if (b) setMenu({ id, x: b.right - 150, y: b.bottom + 2, last }); };
+
+  // The menu stays inside the window. A press outside it closes it.
+  useEffect(() =&gt; {
+    const m = box.current;
+    if (!menu || !m) return;
+    const place = () =&gt; {
+      const area = m.parentElement!.getBoundingClientRect();
+      m.style.left = `${Math.max(8, Math.min(menu.x, document.documentElement.clientWidth - m.offsetWidth - 8)) - area.left}px`;
+      m.style.top = `${Math.max(8, Math.min(menu.y, window.innerHeight - m.offsetHeight - 8)) - area.top}px`;
+    };
+    place();
+    const list = m.querySelectorAll('button');
+    list[menu.last ? list.length - 1 : 0]?.focus({ preventScroll: true });
+    const press = (e: Event) =&gt; { const at = e.target as Element; if (!m.contains(at) &amp;&amp; !at.closest('.kui-contextmenu [aria-expanded=&quot;true&quot;]')) setMenu(null); };
+    document.addEventListener('pointerdown', press);
+    window.addEventListener('resize', place);
+    return () =&gt; { document.removeEventListener('pointerdown', press); window.removeEventListener('resize', place); };
+  }, [menu]);
+  useEffect(() =&gt; () =&gt; clearTimeout(hold.current), []);
+
+  // When the item with the focus goes away, the focus goes to the next one.
+  useEffect(() =&gt; {
+    const was = order.current, id = held.current, now = items.map(x =&gt; x.id);
+    order.current = now;
+    if (id === undefined || now.includes(id)) return;
+    held.current = undefined;
+    const i = was.indexOf(id), near = [...was.slice(i + 1), ...was.slice(0, Math.max(i, 0)).reverse()].find(x =&gt; now.includes(x));
+    (dots(near) ?? root.current?.querySelector('ul'))?.focus();
+  }, [items]);
+
+  const row = (id: string) =&gt; ({
+    onContextMenu: (e: MouseEvent) =&gt; { e.preventDefault(); clearTimeout(hold.current); if (e.clientX || e.clientY) setMenu({ id, x: e.clientX, y: e.clientY, last: false }); else under(id); },
+    onTouchStart: (e: TouchEvent) =&gt; { const p = e.touches[0]; clearTimeout(hold.current); if (p &amp;&amp; !(e.target as Element).closest('button')) { const x = p.clientX, y = p.clientY; hold.current = window.setTimeout(() =&gt; setMenu({ id, x, y, last: false }), 550); } },
+    onTouchMove: () =&gt; clearTimeout(hold.current), onTouchEnd: () =&gt; clearTimeout(hold.current), onTouchCancel: () =&gt; clearTimeout(hold.current),
+    onKeyDown: (e: KeyboardEvent) =&gt; { if (e.key === 'ContextMenu' || e.key === 'F10' &amp;&amp; e.shiftKey || e.key === 'ArrowDown' || e.key === 'ArrowUp') { e.preventDefault(); under(id, e.key === 'ArrowUp'); } }
+  });
+  const onMenuKey = (e: KeyboardEvent) =&gt; {
+    const all = choices(), i = all.indexOf(document.activeElement as HTMLButtonElement), keys: Record&lt;string, number&gt; = { ArrowDown: (i + 1) % all.length, ArrowUp: (i + all.length - 1) % all.length, Home: 0, End: all.length - 1 }, to = keys[e.key];
+    if (to !== undefined) { e.preventDefault(); all[to]?.focus(); }
+    else if (e.key === 'Escape') { e.preventDefault(); e.stopPropagation(); close(); }
+    else if (e.key === 'Tab') close();
+  };
+
+  return (
+    &lt;div {...rest} ref={root} className={`kui-contextmenu ${className}`.trim()}&gt;
+      &lt;ul aria-label={label} tabIndex={-1} onFocus={e =&gt; { held.current = (e.target as HTMLElement).dataset.id; }} onBlur={e =&gt; { if (e.relatedTarget &amp;&amp; !box.current?.contains(e.relatedTarget)) held.current = undefined; }}&gt;
+        {items.map(x =&gt; &lt;li key={x.id} className={x.id === item?.id ? 'on' : undefined} {...row(x.id)}&gt;
+          &lt;span&gt;&lt;b&gt;{x.name}&lt;/b&gt;{x.note &amp;&amp; &lt;small&gt;{x.note}&lt;/small&gt;}&lt;/span&gt;
+          &lt;button type=&quot;button&quot; className=&quot;mo&quot; data-id={x.id} aria-haspopup=&quot;menu&quot; aria-expanded={x.id === item?.id} aria-label={t.menu(x.name)} onClick={() =&gt; x.id === item?.id ? close() : under(x.id)}&gt;&lt;svg viewBox=&quot;0 0 16 16&quot; aria-hidden=&quot;true&quot;&gt;&lt;path d=&quot;M8 3v.01M8 8v.01M8 13v.01&quot; stroke=&quot;currentColor&quot; strokeWidth=&quot;2.6&quot; strokeLinecap=&quot;round&quot; /&gt;&lt;/svg&gt;&lt;/button&gt;
+        &lt;/li&gt;)}
+      &lt;/ul&gt;
+      {item &amp;&amp; &lt;div className=&quot;mn&quot; role=&quot;menu&quot; ref={box} aria-label={t.menu(item.name)} onKeyDown={onMenuKey} onContextMenu={e =&gt; e.preventDefault()}&gt;
+        {actions.map(a =&gt; &lt;button key={a.label} type=&quot;button&quot; role=&quot;menuitem&quot; tabIndex={-1} className={a.danger ? 'del' : undefined} onClick={() =&gt; { close(); a.onSelect(item); }}&gt;{a.label}&lt;/button&gt;)}
+      &lt;/div&gt;}
+    &lt;/div&gt;
+  );
+}</code></pre></div>
+<div class="k-code"><div class="k-ch"><h3>contextmenu.css</h3><button type="button" class="k-btn" data-k-copy aria-label="Copy contextmenu.css">Copy</button></div><pre tabindex="0" role="region" aria-label="contextmenu.css"><code>/* Context menu, from kindofui: https://kindofui.vercel.app/patterns/contextmenu
+   SPDX-License-Identifier: MIT-0 */
+.kui-contextmenu { --body: &quot;Figtree&quot;,system-ui,sans-serif; position: relative; font: 15px/1.55 system-ui, sans-serif; color-scheme: light; height: auto; background: #fff; color: #1f2430; font-size: 13px; overflow-wrap: anywhere; }
+/* fonts used (all on Google Fonts): Figtree */
+.kui-contextmenu, .kui-contextmenu *, .kui-contextmenu *::before, .kui-contextmenu *::after { box-sizing: border-box; }
+.kui-contextmenu button { font: inherit; cursor: pointer; }
+.kui-contextmenu [hidden] { display: none !important; }
+.kui-contextmenu ul { border-block: 1px solid #d6dae1; margin: 0; padding: 0; list-style: none; -webkit-touch-callout: none; }
+.kui-contextmenu li { display: flex; align-items: center; gap: 8px; padding: 7px 4px 7px 8px; }
+.kui-contextmenu li+li { border-top: 1px solid #e3e6ec; }
+.kui-contextmenu li.on { background: #eef1f6; }
+.kui-contextmenu li span { flex: 1; min-width: 0; display: grid; }
+.kui-contextmenu small { font-size: 12px; color: #5b6475; }
+.kui-contextmenu .mo { flex: none; width: 32px; height: 32px; padding: 0; display: grid; place-items: center; border: 0; border-radius: 6px; background: none; color: #475063; cursor: pointer; }
+.kui-contextmenu .mo:hover { background: #e3e7ee; }
+.kui-contextmenu .mo svg { width: 16px; height: 16px; }
+.kui-contextmenu .mn { position: absolute; z-index: 2; width: max-content; padding: 4px; border: 1px solid #c3c9d5; border-radius: 8px; background: #fff; box-shadow: 0 8px 20px rgba(16,24,40,.16); max-width: min(300px, 100vw - 16px); }
+.kui-contextmenu .mn button { display: block; width: 100%; min-height: 32px; padding: 5px 24px 5px 10px; border: 0; border-radius: 5px; background: none; color: #1f2430; font: 13px var(--body); text-align: left; cursor: pointer; }
+.kui-contextmenu .mn button:hover, .kui-contextmenu .mn button:focus { background: #eef1f6; }
+.kui-contextmenu .mn .del { color: #b42318; }</code></pre></div>
+<p>This is a React 19 component with TypeScript types. It uses only React and plain CSS. The files are yours, so you can change them.</p>
 </div>
 <div data-k-fw="Vue" hidden>
 <div class="k-code"><div class="k-ch"><h3>Install</h3><button type="button" class="k-btn" data-k-copy aria-label="Copy Install">Copy</button></div><pre tabindex="0" role="region" aria-label="Install" class="k-wrap"><code>npx shadcn add https://kindofui.vercel.app/r/contextmenu.json</code></pre></div>
@@ -338,8 +466,9 @@ document.querySelectorAll('.s-ctx:not([data-started])').forEach(demo => {
   // context menu: right-click, a long press, the menu key, Shift and F10 or the button with three dots open the same menu
   (() => { const s = demo; const ul = $('ul', s), mn = $('.mn', s), st = $('[role=status]', s), un = $('.un', s), it = $$('button', mn); let li = null, back = null, hold = 0;
     const btn = x => $('.mo', x), name = x => $('b', x).textContent;
-    const close = focus => { if (mn.hidden) return; mn.hidden = true; li.classList.remove('on'); btn(li).setAttribute('aria-expanded', 'false'); if (focus) btn(li).focus(); };
-    const open = (row, x, y, last) => { close(); li = row; li.classList.add('on'); btn(li).setAttribute('aria-expanded', 'true'); mn.setAttribute('aria-label', 'Actions for ' + name(li)); mn.hidden = false; const r = s.getBoundingClientRect(); mn.style.left = Math.max(8, Math.min(x - r.left, s.clientWidth - mn.offsetWidth - 8)) + 'px'; mn.style.top = Math.max(8, Math.min(y - r.top, s.clientHeight - mn.offsetHeight - 8)) + s.scrollTop + 'px'; it[last ? it.length - 1 : 0].focus({ preventScroll: true }); };
+    const away = e => { const at = e.composedPath()[0]; if (!mn.contains(at) && !(s.contains(at) && at.closest('.mo'))) close(); };   // a press on any place outside the menu closes it
+      const close = focus => { if (mn.hidden) return; mn.hidden = true; document.removeEventListener('pointerdown', away); li.classList.remove('on'); btn(li).setAttribute('aria-expanded', 'false'); if (focus) btn(li).focus(); };
+    const open = (row, x, y, last) => { close(); li = row; li.classList.add('on'); btn(li).setAttribute('aria-expanded', 'true'); mn.setAttribute('aria-label', 'Actions for ' + name(li)); mn.hidden = false; document.addEventListener('pointerdown', away); const r = s.getBoundingClientRect(); mn.style.left = Math.max(8, Math.min(x - r.left, s.clientWidth - mn.offsetWidth - 8)) + 'px'; mn.style.top = Math.max(8, Math.min(y - r.top, s.clientHeight - mn.offsetHeight - 8)) + s.scrollTop + 'px'; it[last ? it.length - 1 : 0].focus({ preventScroll: true }); };
     const under = (row, last) => { const r = btn(row).getBoundingClientRect(); open(row, r.right - 150, r.bottom + 2, last); };
     const wire = row => { btn(row).addEventListener('click', () => !mn.hidden && li === row ? close(true) : under(row)); };
     $$('li', ul).forEach(wire);
@@ -350,7 +479,7 @@ document.querySelectorAll('.s-ctx:not([data-started])').forEach(demo => {
     const act = [() => { keep(`${name(li)} is at the top.`); ul.prepend(li); btn(li).focus(); }, () => { const c = li.cloneNode(true), n = name(li).replace(/(\.\w+)?$/, ' copy$1'); keep(`Made ${n}.`); c.classList.remove('on'); $('b', c).textContent = n; btn(c).setAttribute('aria-label', 'Actions for ' + n); wire(c); li.after(c); btn(c).focus(); }, () => { const n = li.nextElementSibling || li.previousElementSibling; keep(`Deleted ${name(li)}.`); li.remove(); (n ? btn(n) : un).focus(); }];
     it.forEach((b, i) => b.addEventListener('click', () => { close(); act[i](); })); un.addEventListener('click', () => { back(); st.textContent = 'Undone.'; un.hidden = true; btn(li).focus(); });
     mn.addEventListener('keydown', e => { const i = it.indexOf(document.activeElement), n = { ArrowDown: (i + 1) % it.length, ArrowUp: (i + it.length - 1) % it.length, Home: 0, End: it.length - 1 }[e.key]; if (n !== undefined) { e.preventDefault(); it[n].focus(); } else if (e.key === 'Escape') { e.preventDefault(); e.stopPropagation(); close(true); } else if (e.key === 'Tab') close(true); });
-    s.addEventListener('pointerdown', e => { if (!mn.contains(e.target) && !e.target.closest('.mo')) close(); }); s.addEventListener('focusout', e => { if (e.relatedTarget && !mn.contains(e.relatedTarget) && !(li && btn(li) === e.relatedTarget)) close(); });
+     s.addEventListener('focusout', e => { if (e.relatedTarget && !mn.contains(e.relatedTarget) && !(li && btn(li) === e.relatedTarget)) close(); });
   })();
 });
 </script>
@@ -363,7 +492,7 @@ function breakBar(stage, id, code) {
   const root = document.createElement('div'); root.className = 'brk'; root.innerHTML = '<div class="brk-bar"><button type="button" class="brk-open" aria-expanded="false">Break it</button></div><p class="brk-say" role="status">Put this demo under stress. The result is measured here, in your browser.</p>';
   const open = root.querySelector('button'), line = root.querySelector('p'); let tool = null, menu = null;
   const load = () => window.kuiBreakIt ? 0 : new Promise((ok, no) => { const s = document.createElement('script'); s.src = '/patterns/break-it.js'; s.onload = ok; s.onerror = () => { s.remove(); no(); }; document.head.append(s); });
-  open.addEventListener('click', async () => { if (!tool) { try { await load(); } catch (_) { root.classList.remove('brk-two'); line.textContent = 'This tool did not load. Check the network, then press the button again.'; return; } root.classList.toggle('brk-two', !!menu); tool = tool || window.kuiBreakIt(stage, id, code, root); } tool(open.ariaExpanded !== 'true'); });
+  open.addEventListener('click', async () => { if (!tool) { try { await load(); } catch (_) { root.classList.remove('brk-two'); line.textContent = 'This tool did not load. Check the network, then press the button again.'; return; } root.classList.toggle('brk-two', !!menu); tool = tool || window.kuiBreakIt(stage, id, () => { const c = code(); return { ...c, css: c.css.replace(/@media \(prefers-reduced-transparency:[^{]*\{[\s\S]*?\n\}\n?/g, '') }; }, root); } tool(open.ariaExpanded !== 'true'); });
   return on => { if (!on) { if (tool) tool(false); if (menu) stage.after(menu); root.remove(); return; }
     menu = stage.parentNode.querySelector('.state-menu'); stage.after(root); if (!menu) return; root.prepend(menu); root.classList.add('brk-two');
     /* "Long text" is in this bar, where it works together with the other stresses. The State menu keeps it in the code and in the prompt */

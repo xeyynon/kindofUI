@@ -1,0 +1,17 @@
+/* Action sheet, from kindofui: https://kindofui.vercel.app/patterns/actionsheet
+   SPDX-License-Identifier: MIT-0 */
+.kui-actionsheet { --body: "Figtree",system-ui,sans-serif; font: 15px/1.55 system-ui, sans-serif; color-scheme: light; height: auto; color: #1f2430; font-size: 13px; overflow-wrap: anywhere; }
+/* fonts used (all on Google Fonts): Figtree */
+.kui-actionsheet, .kui-actionsheet *, .kui-actionsheet *::before, .kui-actionsheet *::after { box-sizing: border-box; }
+.kui-actionsheet button { font: inherit; cursor: pointer; }
+.kui-actionsheet [hidden] { display: none !important; }
+.kui-actionsheet .sh { position: absolute; inset: auto 0 0; max-height: 100%; overflow: auto; padding: 8px; display: grid; gap: 8px; max-width: 480px; margin: 0 auto; }
+.kui-actionsheet .g { display: grid; border-radius: 12px; background: #fff; overflow: hidden; }
+.kui-actionsheet .g b { padding: 10px 12px; font-size: 12.5px; text-align: center; color: #475063; }
+.kui-actionsheet .sh button { min-height: 42px; padding: 6px 12px; border: 0; border-top: 1px solid #e3e6ec; background: #fff; color: #1d4ed8; font: 15px var(--body); cursor: pointer; }
+.kui-actionsheet .sh button:hover { background: #f3f5f8; }
+.kui-actionsheet .sh button:focus-visible { outline-offset: -3px; border-radius: 12px; }
+.kui-actionsheet .sh .del { color: #b42318; }
+.kui-actionsheet .sh .no { border: 0; border-radius: 12px; font-weight: 600; }
+.kui-actionsheet .ov { position: fixed; inset: 0; width: 100%; height: 100%; max-width: none; max-height: none; margin: 0; padding: 0; border: 0; overflow: hidden; background: rgba(17,24,39,.5); color: inherit; }
+.kui-actionsheet .ov::backdrop { background: none; }

@@ -12,7 +12,8 @@ Objects with real depth, lighting and reflections that tilt as you move.
   - One good photo shows the product well enough: [Image](image.md)
   - The page has many small elements: [Flat design](flat.md)
 - **Make it work for everyone:**
-  - Turn off the tilt for people who ask for less motion. The demo does not do this yet.
+  - Turn off the tilt for people who ask for less motion. The demo does this.
+- **Lowest text contrast in this demo:** 2.9 to 1 (rule: 4.5). This text is under the rule: "09/29" (2.9 to 1). Measured with nothing pressed, at 1280 and 390 px, in Chromium 158 on Windows, 25 December 2026.
 - **Seen in:** credit card sites, Apple product pages, Spline scenes
 - **Source:** Our opinion. We found no study.
 - **Browser support:** Works in all major browsers (Baseline Widely available). Browsers support every web feature that the site found in this code.
@@ -28,7 +29,8 @@ Use something else when:
 - One good photo shows the product well enough: Image
 - The page has many small elements: Flat design
 Make it work for everyone:
-- Turn off the tilt for people who ask for less motion. The demo does not do this yet.
+- Turn off the tilt for people who ask for less motion. The demo does this.
+Lowest text contrast in this demo: 2.9 to 1 (rule: 4.5). This text is under the rule: "09/29" (2.9 to 1). Measured with nothing pressed, at 1280 and 390 px, in Chromium 158 on Windows, 25 December 2026.
 Seen in: credit card sites, Apple product pages, Spline scenes
 Source: Our opinion. We found no study.
 Browser support: Works in all major browsers (Baseline Widely available). Browsers support every web feature that the site found in this code.
@@ -83,8 +85,8 @@ document.querySelectorAll('.s-3d:not([data-started])').forEach(demo => {
   const $ = (s, r = demo) => r.querySelector(s), $$ = (s, r = demo) => [...r.querySelectorAll(s)];
 
   // 3D card tilt
-  (() => { const st = demo, cd = $('.s-3d .cd');
-    st.addEventListener('pointermove', e => { const r = st.getBoundingClientRect(), x = (e.clientX - r.left) / r.width - .5, y = (e.clientY - r.top) / r.height - .5;
+  (() => { const st = demo, cd = $('.s-3d .cd'), calm = matchMedia('(prefers-reduced-motion:reduce)');
+    st.addEventListener('pointermove', e => { if (calm.matches) return; const r = st.getBoundingClientRect(), x = (e.clientX - r.left) / r.width - .5, y = (e.clientY - r.top) / r.height - .5;
       cd.style.transform = `rotateX(${(-y * 34).toFixed(1)}deg) rotateY(${(x * 40).toFixed(1)}deg)`; cd.style.setProperty('--gx', ((x + .5) * 100).toFixed(0) + '%'); });
     st.addEventListener('pointerleave', () => { cd.style.transform = ''; cd.style.removeProperty('--gx'); });
   })();

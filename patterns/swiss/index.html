@@ -141,11 +141,11 @@ body{margin:0;background:var(--k-bg);color:var(--k-fg);font:400 16px/1.6 Figtree
 <p class="k-lead">A strict grid, sans-serif type, flush-left text, and bold geometric shapes in red, black and white.</p>
 <div class="k-demo" role="group" aria-label="Live demo: Swiss / International style">
 <div class="stage s-swiss">
-    <span class="no">Nº 47 · Zürich</span>
+    <span class="no" lang="de">Nº 47 · Zürich</span>
     <div class="red"></div>
-    <h4 role="none">Form<br>folgt<br>Funktion.</h4>
+    <h4 role="none" lang="de">Form<br>folgt<br>Funktion.</h4>
     <span class="circ"></span>
-    <div class="small">Kunstgewerbe­museum. Ausstellung vom 4. bis 28. November. Täglich geöffnet 10 to 18 Uhr. Eintritt frei.</div>
+    <div class="small" lang="de">Kunstgewerbe­museum. Ausstellung vom 4. bis 28. November. Täglich geöffnet 10 to 18 Uhr. Eintritt frei.</div>
   </div>
 
 </div>
@@ -153,7 +153,8 @@ body{margin:0;background:var(--k-bg);color:var(--k-fg);font:400 16px/1.6 Figtree
 <div><dt>Good for</dt><dd>Posters, museums, agencies, information-heavy sites.</dd></div>
 <div><dt>Watch out</dt><dd>Playful consumer brands that need warmth.</dd></div>
 <div><dt>Use something else when</dt><dd><ul><li>The brand must feel warm: <a href="/patterns/organic">Organic / biophilic</a></li><li>The page must be wild and loud: <a href="/patterns/memphis">Memphis</a></li></ul></dd></div>
-<div><dt>Make it work for everyone</dt><dd><ul><li>Mark words in another language in the code. German text needs lang=&quot;de&quot;. WCAG 2.2, Language of Parts (3.1.2). The demo does not do this yet.</li></ul></dd></div>
+<div><dt>Make it work for everyone</dt><dd><ul><li>Mark words in another language in the code. German text needs lang=&quot;de&quot;. WCAG 2.2, Language of Parts (3.1.2). The demo does this.</li></ul></dd></div>
+<div><dt>Lowest text contrast in this demo</dt><dd>21 to 1 (rule: 4.5).</dd></div>
 <div><dt>Seen in</dt><dd>museum posters, Swiss railway signage, many design agency sites.</dd></div>
 <div><dt>Source</dt><dd>Origin, <a href="https://opentextbc.ca/graphicdesign/chapter/1-6-its/#:~:text=through%20the%20use%20of%20compositional%20grids%20and%20sans%20serif%20typography">BCcampus, 1.6 International Typographic Style</a>: “through the use of compositional grids and sans serif typography”. It backs: “A strict grid, sans-serif type, flush-left text”. Quote found on 24 Dec 2026.<br>The source tells where this comes from. The advice is our opinion.</dd></div>
 <div><dt>Browser support</dt><dd>Works in all major browsers (Baseline Widely available). Browsers support every web feature that the site found in this code.</dd></div>
@@ -168,7 +169,8 @@ Use something else when:
 - The brand must feel warm: Organic / biophilic
 - The page must be wild and loud: Memphis
 Make it work for everyone:
-- Mark words in another language in the code. German text needs lang=&quot;de&quot;. WCAG 2.2, Language of Parts (3.1.2). The demo does not do this yet.
+- Mark words in another language in the code. German text needs lang=&quot;de&quot;. WCAG 2.2, Language of Parts (3.1.2). The demo does this.
+Lowest text contrast in this demo: 21 to 1 (rule: 4.5). Measured with nothing pressed, at 1280 and 390 px, in Chromium 158 on Windows, 25 December 2026.
 Seen in: museum posters, Swiss railway signage, many design agency sites
 Source: Origin, BCcampus, &quot;1.6 International Typographic Style&quot;: &quot;through the use of compositional grids and sans serif typography&quot;. It backs: &quot;A strict grid, sans-serif type, flush-left text&quot;. https://opentextbc.ca/graphicdesign/chapter/1-6-its/ (quote found on 24 Dec 2026) The source tells where this comes from. The advice is our opinion.
 Browser support: Works in all major browsers (Baseline Widely available). Browsers support every web feature that the site found in this code.
@@ -187,11 +189,11 @@ Use the kindofui reference code below for the look and behaviour. Adapt it to my
 <fieldset class="k-pick" id="k-pick" hidden><legend>Code for</legend><label><input type="radio" name="k-fw" value="HTML" checked><span>HTML</span></label><label><input type="radio" name="k-fw" value="React"><span>React</span></label><label><input type="radio" name="k-fw" value="Vue"><span>Vue</span></label></fieldset>
 <div data-k-fw="HTML">
 <div class="k-code"><div class="k-ch"><h3>HTML</h3><button type="button" class="k-btn" data-k-copy aria-label="Copy HTML">Copy</button></div><pre tabindex="0" role="region" aria-label="HTML"><code>&lt;div class=&quot;stage s-swiss&quot;&gt;
-    &lt;span class=&quot;no&quot;&gt;Nº 47 · Zürich&lt;/span&gt;
+    &lt;span class=&quot;no&quot; lang=&quot;de&quot;&gt;Nº 47 · Zürich&lt;/span&gt;
     &lt;div class=&quot;red&quot;&gt;&lt;/div&gt;
-    &lt;h4 role=&quot;none&quot;&gt;Form&lt;br&gt;folgt&lt;br&gt;Funktion.&lt;/h4&gt;
+    &lt;h4 lang=&quot;de&quot;&gt;Form&lt;br&gt;folgt&lt;br&gt;Funktion.&lt;/h4&gt;
     &lt;span class=&quot;circ&quot;&gt;&lt;/span&gt;
-    &lt;div class=&quot;small&quot;&gt;Kunstgewerbe­museum. Ausstellung vom 4. bis 28. November. Täglich geöffnet 10 to 18 Uhr. Eintritt frei.&lt;/div&gt;
+    &lt;div class=&quot;small&quot; lang=&quot;de&quot;&gt;Kunstgewerbe­museum. Ausstellung vom 4. bis 28. November. Täglich geöffnet 10 to 18 Uhr. Eintritt frei.&lt;/div&gt;
   &lt;/div&gt;</code></pre></div>
 <div class="k-code"><div class="k-ch"><h3>CSS</h3><button type="button" class="k-btn" data-k-copy aria-label="Copy CSS">Copy</button></div><pre tabindex="0" role="region" aria-label="CSS"><code>/* the tag styles of your page do not change this demo */
 .s-swiss :where(h4) { all: revert; }
@@ -233,7 +235,7 @@ function breakBar(stage, id, code) {
   const root = document.createElement('div'); root.className = 'brk'; root.innerHTML = '<div class="brk-bar"><button type="button" class="brk-open" aria-expanded="false">Break it</button></div><p class="brk-say" role="status">Put this demo under stress. The result is measured here, in your browser.</p>';
   const open = root.querySelector('button'), line = root.querySelector('p'); let tool = null, menu = null;
   const load = () => window.kuiBreakIt ? 0 : new Promise((ok, no) => { const s = document.createElement('script'); s.src = '/patterns/break-it.js'; s.onload = ok; s.onerror = () => { s.remove(); no(); }; document.head.append(s); });
-  open.addEventListener('click', async () => { if (!tool) { try { await load(); } catch (_) { root.classList.remove('brk-two'); line.textContent = 'This tool did not load. Check the network, then press the button again.'; return; } root.classList.toggle('brk-two', !!menu); tool = tool || window.kuiBreakIt(stage, id, code, root); } tool(open.ariaExpanded !== 'true'); });
+  open.addEventListener('click', async () => { if (!tool) { try { await load(); } catch (_) { root.classList.remove('brk-two'); line.textContent = 'This tool did not load. Check the network, then press the button again.'; return; } root.classList.toggle('brk-two', !!menu); tool = tool || window.kuiBreakIt(stage, id, () => { const c = code(); return { ...c, css: c.css.replace(/@media \(prefers-reduced-transparency:[^{]*\{[\s\S]*?\n\}\n?/g, '') }; }, root); } tool(open.ariaExpanded !== 'true'); });
   return on => { if (!on) { if (tool) tool(false); if (menu) stage.after(menu); root.remove(); return; }
     menu = stage.parentNode.querySelector('.state-menu'); stage.after(root); if (!menu) return; root.prepend(menu); root.classList.add('brk-two');
     /* "Long text" is in this bar, where it works together with the other stresses. The State menu keeps it in the code and in the prompt */

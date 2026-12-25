@@ -10,6 +10,7 @@ const html = `
     </div>
     <div class="col" id="skel-r"></div>
     <button class="rp" id="skel-btn">Reload</button>
+    <span class="vh" role="status"></span>
   </div>
 `;
 
@@ -34,6 +35,10 @@ const css = `
 .s-skel .av { width: 24px; height: 24px; border-radius: 50%; flex: none; }
 .s-skel .ph { height: 44px; border-radius: 6px; }
 .s-skel .rp { position: absolute; right: 12px; bottom: 10px; border: 1px solid #d6dae1; background: #fff; border-radius: 6px; padding: 4px 10px; font-size: 11px; }
+.s-skel .vh { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+@media (prefers-reduced-motion:reduce) {
+  .s-skel .sk::after { animation: none; }
+}
 @keyframes shim {
   from{transform:translateX(-100%)}to{transform:translateX(100%)}
 }
@@ -57,7 +62,8 @@ document.querySelectorAll('.s-skel:not([data-started])').forEach(demo => {
     <div class="post"><div class="row"><span class="av" style="background:#10b981;border-radius:50%;width:24px;height:24px"></span><b>Kabir Sen</b></div><span class="ph" style="background:linear-gradient(135deg,#fbbf24,#f87171)"></span></div>`;
   const skel=$('.s-skel .col').innerHTML.replace('Loading','Loading…');
   sr.innerHTML=loaded;
-  $('#skel-btn').addEventListener('click',()=>{sr.innerHTML=skel;setTimeout(()=>sr.innerHTML=loaded,1500)});
+  const skSay=$('.s-skel [role=status]');let skT;
+  $('#skel-btn').addEventListener('click',()=>{sr.innerHTML=skel;skSay.textContent='Loading';clearTimeout(skT);skT=setTimeout(()=>{sr.innerHTML=loaded;skSay.textContent='2 posts loaded'},1500)});
 });
 }
 

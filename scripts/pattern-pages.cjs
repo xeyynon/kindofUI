@@ -230,15 +230,15 @@ function page(p) {
   const pair = PAIRS[p.id], states = statesOf(p);
   const url = `${SITE}/patterns/${p.id}`, sec = secs.find(s => s.id === p.section), i = sec.items.indexOf(p);
   const near = Array.from({ length: Math.min(5, sec.items.length - 1) }, (_, k) => sec.items[(i + 1 + k) % sec.items.length]);
-  const facts = [['Also called', p.alsoCalled], ['Good for', p.goodFor], ['Watch out', p.watchOut], ['Limits and misuse', p.limits], ['Does it hold?', p.holds && `${p.holds.verdict}. ${p.holds.study}${p.limits ? '' : ' Limit: ' + p.holds.limit}`, p.holds && p.holds.doi], ['Use something else when', listHtml(p.useInstead.map(x => `${esc(x.when)}: <a href="/patterns/${x.pattern}">${esc(x.title)}</a>`))], ['Compared side by side', guides.of(p.id).length && { html: guides.of(p.id).map(x => `<a href="/guides/${x.id}">${esc(x.t)}</a>`).join(', ') }], ['Make it work for everyone', listHtml(p.forEveryone.map(esc))], ['Seen in', p.seenIn], ['Based on', p.basedOn], ['Use it in a real product', p.realProduct], ['A picture from a real product', shotHtml(SHOTS.pictures[p.id])], ['Source', sourceHtml(p)], ['Browser support', p.browserSupport]].filter(f => f[1]);
+  const facts = [['Also called', p.alsoCalled], ['Good for', p.goodFor], ['Watch out', p.watchOut], ['Limits and misuse', p.limits], ['Does it hold?', p.holds && `${p.holds.verdict}. ${p.holds.study}${p.limits ? '' : ' Limit: ' + p.holds.limit}`, p.holds && p.holds.doi], ['Use something else when', listHtml(p.useInstead.map(x => `${esc(x.when)}: <a href="/patterns/${x.pattern}">${esc(x.title)}</a>`))], ['Compared side by side', guides.of(p.id).length && { html: guides.of(p.id).map(x => `<a href="/guides/${x.id}">${esc(x.t)}</a>`).join(', ') }], ['Make it work for everyone', listHtml(p.forEveryone.map(esc))], ['Lowest text contrast in this demo', p.textContrast && p.textContrast.text], ['Seen in', p.seenIn], ['Based on', p.basedOn], ['Use it in a real product', p.realProduct], ['A picture from a real product', shotHtml(SHOTS.pictures[p.id])], ['Source', sourceHtml(p)], ['Browser support', p.browserSupport]].filter(f => f[1]);
   return head(`${p.title}: live demo, when to use it and code | kindofui`, summary(p.description), url, p.code.css) +
-    `<style>\n${p.code.css}\n</style>\n${pair ? `<style>\n${src('runner.css')}\n${pair.css}\n</style>\n` : ''}${states ? `<style>\n${states.css}\n</style>\n` : ''}<style>\n${BRK_CSS}\n</style>\n</head>\n<body>\n` + top() +
+    `<style>\n${require('./parts.cjs').onSite(p.code.css)}\n</style>\n${pair ? `<style>\n${src('runner.css')}\n${pair.css}\n</style>\n` : ''}${states ? `<style>\n${states.css}\n</style>\n` : ''}<style>\n${BRK_CSS}\n</style>\n</head>\n<body>\n` + top() +
     `<main>
 <p class="k-sec">${esc(p.sectionName)}</p>
 <h1>${esc(p.title)}</h1>
 <p class="k-lead">${esc(p.description)}</p>
 <div class="k-demo" role="group" aria-label="Live demo: ${esc(p.title)}">
-${p.code.html}
+${require('./parts.cjs').noHeads(p.code.html)}
 </div>
 ${pair ? pairHtml(pair) : ''}<dl class="k-facts">
 ${facts.map(([k, v, link]) => `<div><dt>${k}</dt><dd>${v.html || (v.url ? realLink(v) : esc(stop(v)))}${link ? ` <a href="${esc(link)}">${esc(link.replace('https://', ''))}</a>` : ''}</dd></div>`).join('\n')}
@@ -255,7 +255,7 @@ ${near.map(n => `<li><a href="/patterns/${n.id}">${esc(n.title)}</a><span>${esc(
 <footer class="k-foot"><a href="/#${p.id}">See this pattern in the full library</a></footer>
 <div id="k-say" role="status" style="position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)"></div>
 </div>
-${p.code.js ? `<script>\n${p.code.js}\n</script>\n` : ''}${states ? `<script>\n${states.js}\n</script>\n` : ''}<script>\n${BRK_JS.replace('@id', p.id)}\n</script>\n${pair ? `<script>\n(() => {\n${pair.js}\n${src('runner.js')}\n})();\n</script>\n` : ''}<script>
+${p.code.js ? `<script>\n${require('./parts.cjs').noHeads(p.code.js)}\n</script>\n` : ''}${states ? `<script>\n${states.js}\n</script>\n` : ''}<script>\n${BRK_JS.replace('@id', p.id)}\n</script>\n${pair ? `<script>\n(() => {\n${pair.js}\n${src('runner.js')}\n})();\n</script>\n` : ''}<script>
 ${COPY}
 ${PICK}${SHOTS.pictures[p.id] ? '\n' + LOST : ''}
 </script>
@@ -280,14 +280,14 @@ ${secs.map(s => `<h2 class="k-h" id="${s.id}">${esc(s.name)}</h2>\n<ul class="k-
 /* One page for the names that have no demo; each name has its own anchor */
 const N = require('./names.cjs')(P);
 function namesPage() {
-  return head(`Names of ${N.count} more interface parts | kindofui`, `${N.count} names of interface parts, each with one sentence and a link to the closest live demo.`, `${SITE}/names/`, '') + `<style>.k-names{margin:0}.k-names dt{margin-top:20px;font-weight:600;scroll-margin-top:16px}.k-names dt:target{text-decoration:underline;text-underline-offset:4px}.k-names dd{margin:0}.k-names .k-by{font-size:14px;color:var(--k-muted)}</style>\n</head>\n<body>\n` + top() +
+  return head(`Names of ${N.count} more interface parts | kindofui`, `${N.count} names of interface parts, each with one sentence and a link to a live demo.`, `${SITE}/names/`, '') + `<style>.k-names{margin:0}.k-names dt{margin-top:20px;font-weight:600;scroll-margin-top:16px}.k-names dt:target{text-decoration:underline;text-underline-offset:4px}.k-names dd{margin:0}.k-names .k-by{font-size:14px;color:var(--k-muted)}</style>\n</head>\n<body>\n` + top() +
     `<main>
 <h1>More names</h1>
-<p class="k-lead">We have no demo of these ${N.count} parts. Each one has a sentence and a link to our closest demo. The names come from public standards, platform guides, government design systems and Wikipedia.</p>
+<p class="k-lead">These ${N.count} names have no demo of their own. Each one has a sentence and a link: to the closest demo, to the demo that shows the state, or to the pattern that the part belongs to. The names come from public standards, platform guides, government design systems and Wikipedia.</p>
 <nav aria-label="Groups"><ul class="k-links">
 ${N.groups.map((g, i) => `<li><a href="#group-${i + 1}">${esc(g.name)}</a></li>`).join('\n')}
 </ul></nav>
-${N.groups.map((g, i) => `<h2 class="k-h" id="group-${i + 1}">${esc(g.name)}</h2>\n<dl class="k-names">\n${g.items.map(e => `<dt id="${e.id}">${esc(e.name)}</dt><dd>${esc(e.def)}</dd>${e.aka ? `<dd class="k-by">Also called: ${esc(e.aka)}</dd>` : ''}<dd class="k-by">Closest demo: <a href="/patterns/${e.closest.id}">${esc(e.closest.title)}</a>. Source: ${esc(e.sources)}.</dd>`).join('\n')}\n</dl>`).join('\n')}
+${N.groups.map((g, i) => `<h2 class="k-h" id="group-${i + 1}">${esc(g.name)}</h2>\n<dl class="k-names">\n${g.items.map(e => `<dt id="${e.id}">${esc(e.name)}</dt><dd>${esc(e.def)}</dd>${e.aka ? `<dd class="k-by">Also called: ${esc(e.aka)}</dd>` : ''}<dd class="k-by">${e.line}: <a href="/patterns/${e.closest.id}">${esc(e.closest.title)}</a>. Source: ${esc(e.sources)}.</dd>`).join('\n')}\n</dl>`).join('\n')}
 </main>
 </div>
 </body>
@@ -322,6 +322,9 @@ const gdir = path.join(ROOT, 'guides'), goneGuides = fs.existsSync(gdir) ? fs.re
 const KD = JSON.parse(/id="kui-keys">([\s\S]*?)<\/script>/.exec(fs.readFileSync(path.join(ROOT, 'src/data/kui-keys.html'), 'utf8'))[1]), hash = p => require('crypto').createHash('sha256').update(p.code.html + '\n' + p.code.css + '\n' + p.code.js).digest('hex').slice(0, 10);
 const untested = Object.keys(KD.patterns).filter(id => { const p = P.find(x => x.id === id); return !p || hash(p) !== KD.patterns[id].code; });
 if (untested.length) { console.error('The code changed after the key test: ' + untested.join(', ') + '. Run node scripts/keys/run.cjs, then build again.'); if (process.argv.includes('--check')) process.exitCode = 1; }
+/* The measured contrast belongs to one version of the code too, and every visual style needs one. */
+const con = require('./style-contrast.cjs'), CD = JSON.parse(con.RE.exec(fs.readFileSync(path.join(ROOT, 'src/data/kui-contrast.html'), 'utf8'))[1]).cards, unmeasured = P.filter(p => p.section === 'styles' && (!CD[p.id] || CD[p.id].code !== con.codeHash(p))).map(p => p.id).concat(Object.keys(CD).filter(id => !P.some(p => p.id === id && p.section === 'styles')));
+if (unmeasured.length) { console.error('The code changed after the contrast was measured: ' + unmeasured.join(', ') + '. Run node scripts/style-contrast.cjs, then build again.'); if (process.argv.includes('--check')) process.exitCode = 1; }
 if (process.argv.includes('--check')) {
   if (goneGuides.length) { console.error('No longer in src/guides: guides/' + goneGuides.join(', guides/')); process.exitCode = 1; }
   if (stale.length || extra.length) { console.error(`Pattern pages are out of date: ${stale.length} differ, ${extra.length} no longer in patterns.json.\n` + [...stale, ...extra.map(e => 'patterns/' + e)].slice(0, 20).join('\n')); process.exit(1); }

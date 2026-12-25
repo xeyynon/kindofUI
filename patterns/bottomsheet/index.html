@@ -120,6 +120,7 @@ body{margin:0;background:var(--k-bg);color:var(--k-fg);font:400 16px/1.6 Figtree
 .s-bsh .hd { flex: none; display: grid; grid-template-columns: 1fr auto; align-items: center; gap: 0 10px; padding: 0 10px 8px 16px; border-bottom: 1px solid #e3e6ec; touch-action: none; }
 .s-bsh .gr { grid-column: 1/-1; justify-self: center; width: 72px; height: 24px; padding: 0; border: 0; background: none; cursor: pointer; }
 .s-bsh .gr i { display: block; width: 36px; height: 4px; margin: auto; border-radius: 2px; background: #868e9c; }
+.s-bsh .gr:focus-visible { outline: 2px solid #3557e0; outline-offset: -2px; }
 .s-bsh .hd>b { font-size: 15px; }
 .s-bsh .sh ul { flex: 1; min-height: 0; overflow: auto; list-style: none; margin: 0; padding: 4px 8px 8px; }
 .s-bsh li button { position: relative; display: grid; width: 100%; padding: 7px 34px 7px 8px; border: 0; border-radius: 7px; background: none; color: #1f2430; font: 13px/1.4 var(--body); text-align: left; cursor: pointer; }
@@ -267,6 +268,7 @@ Real key presses in Chromium 158 on Windows, 25 December 2026. Not tested: other
 .s-bsh .hd { flex: none; display: grid; grid-template-columns: 1fr auto; align-items: center; gap: 0 10px; padding: 0 10px 8px 16px; border-bottom: 1px solid #e3e6ec; touch-action: none; }
 .s-bsh .gr { grid-column: 1/-1; justify-self: center; width: 72px; height: 24px; padding: 0; border: 0; background: none; cursor: pointer; }
 .s-bsh .gr i { display: block; width: 36px; height: 4px; margin: auto; border-radius: 2px; background: #868e9c; }
+.s-bsh .gr:focus-visible { outline: 2px solid #3557e0; outline-offset: -2px; }
 .s-bsh .hd&gt;b { font-size: 15px; }
 .s-bsh .sh ul { flex: 1; min-height: 0; overflow: auto; list-style: none; margin: 0; padding: 4px 8px 8px; }
 .s-bsh li button { position: relative; display: grid; width: 100%; padding: 7px 34px 7px 8px; border: 0; border-radius: 7px; background: none; color: #1f2430; font: 13px/1.4 var(--body); text-align: left; cursor: pointer; }
@@ -304,15 +306,162 @@ Real key presses in Chromium 158 on Windows, 25 December 2026. Not tested: other
 });</code></pre></div>
 </div>
 <div data-k-fw="React" hidden>
-<p>This card has no React component yet. The file below is a custom element, and you can use it in a React app.</p>
-<div class="k-code"><div class="k-ch"><h3>Install</h3><button type="button" class="k-btn" data-k-copy aria-label="Copy Install">Copy</button></div><pre tabindex="0" role="region" aria-label="Install" class="k-wrap"><code>npx shadcn add https://kindofui.vercel.app/r/bottomsheet.json</code></pre></div>
-<p>Run the command in the folder of your project. It adds one file: <code>src/kindofui/bottomsheet.js</code>. <a href="/parts/bottomsheet.js" download>Or download the file.</a></p>
-<div class="k-code"><div class="k-ch"><h3>Use in React</h3><button type="button" class="k-btn" data-k-copy aria-label="Copy Use in React">Copy</button></div><pre tabindex="0" role="region" aria-label="Use in React" class="k-wrap"><code>import './kindofui/bottomsheet.js';
+<div class="k-code"><div class="k-ch"><h3>Install</h3><button type="button" class="k-btn" data-k-copy aria-label="Copy Install">Copy</button></div><pre tabindex="0" role="region" aria-label="Install" class="k-wrap"><code>npx shadcn add https://kindofui.vercel.app/r/react-bottomsheet.json</code></pre></div>
+<p>Run the command in the folder of your project. It adds two files to src/kindofui/react: bottomsheet.tsx and bottomsheet.css.</p>
+<div class="k-code"><div class="k-ch"><h3>Example</h3><button type="button" class="k-btn" data-k-copy aria-label="Copy Example">Copy</button></div><pre tabindex="0" role="region" aria-label="Example"><code>import { useState } from 'react';
+import { BottomSheet, SheetChoices } from './kindofui/react/bottomsheet';
+
+const shops = [
+  { value: 'station', label: 'Station Road shop', note: '400 m, open until 9 PM' }, { value: 'lake', label: 'Lake View market', note: '1.2 km, open until 8 PM' },
+  { value: 'mill', label: 'Old Mill Lane', note: '2 km, open until 10 PM' }, { value: 'temple', label: 'Temple Street corner', note: '3.5 km, open until 7 PM' }
+];
 
 export default function App() {
-  return &lt;kui-bottomsheet /&gt;;
+  const [open, setOpen] = useState(false);
+  const [shop, setShop] = useState('station');
+
+  return (
+    &lt;&gt;
+      &lt;h2&gt;Order 4821&lt;/h2&gt;
+      &lt;p&gt;2 kg mangoes, 1 jar of pickle&lt;/p&gt;
+      &lt;p&gt;Pick up at: &lt;strong&gt;{shops.find(s =&gt; s.value === shop)?.label}&lt;/strong&gt;&lt;/p&gt;
+      &lt;button type=&quot;button&quot; aria-haspopup=&quot;dialog&quot; onClick={() =&gt; setOpen(true)}&gt;Change the shop&lt;/button&gt;
+      &lt;BottomSheet open={open} onClose={() =&gt; setOpen(false)} title=&quot;Pick up at&quot;&gt;
+        &lt;SheetChoices options={shops} value={shop} onChoose={value =&gt; { setShop(value); setOpen(false); }} /&gt;
+      &lt;/BottomSheet&gt;
+    &lt;/&gt;
+  );
 }</code></pre></div>
-<p>This is a custom element: one file that makes a new HTML tag. The text and data are fixed until you edit the file. The CSS of your page does not style the parts inside it. A value that a person enters does not go out with your form.</p>
+<div class="k-code"><div class="k-ch"><h3>bottomsheet.tsx</h3><button type="button" class="k-btn" data-k-copy aria-label="Copy bottomsheet.tsx">Copy</button></div><pre tabindex="0" role="region" aria-label="bottomsheet.tsx"><code>// Bottom sheet, from kindofui: https://kindofui.vercel.app/patterns/bottomsheet
+// SPDX-License-Identifier: MIT-0
+'use client';
+import { useEffect, useId, useRef, useState } from 'react';
+import type { ComponentProps, KeyboardEvent, PointerEvent, ReactNode, SyntheticEvent } from 'react';
+import './bottomsheet.css';
+
+const TEXTS = { close: 'Close', full: 'Full height' };
+
+export type BottomSheetProps = Omit&lt;ComponentProps&lt;'dialog'&gt;, 'title' | 'open' | 'onClose' | 'ref'&gt; &amp; {
+  open: boolean;
+  /** Runs on Close, on Escape, on a press on the dark page and on a drag down. */
+  onClose: () =&gt; void;
+  title: ReactNode;
+  children: ReactNode;
+  /** Your own words, for example for another language. */
+  texts?: Partial&lt;typeof TEXTS&gt;;
+};
+
+/** A dialog over the page. The Tab key stays in it, and the browser gives the focus back when it closes. &quot;data-first&quot; marks the part that gets the focus. */
+function useDialog(open: boolean, onClose: () =&gt; void) {
+  const ref = useRef&lt;HTMLDialogElement&gt;(null);
+  useEffect(() =&gt; {
+    const dialog = ref.current;
+    if (!open || !dialog) return;
+    dialog.showModal();
+    dialog.querySelector&lt;HTMLElement&gt;('[data-first]')?.focus({ preventScroll: true });
+    return () =&gt; dialog.close();
+  }, [open]);
+  const onKeyDown = (e: KeyboardEvent&lt;HTMLDialogElement&gt;) =&gt; {
+    if (e.key !== 'Tab') return;
+    const all = [...e.currentTarget.querySelectorAll&lt;HTMLElement&gt;('a[href], button, input, select, textarea, [tabindex]')].filter(x =&gt; x.tabIndex &gt;= 0 &amp;&amp; !x.matches(':disabled') &amp;&amp; x.getClientRects().length &gt; 0);
+    const end = e.shiftKey ? all[0] : all.at(-1);
+    if (document.activeElement !== end &amp;&amp; all.length) return;
+    e.preventDefault();
+    (e.shiftKey ? all.at(-1) : all[0])?.focus();
+  };
+  return { ref, onKeyDown, onCancel: (e: SyntheticEvent) =&gt; { e.preventDefault(); onClose(); }, onClose: (e: SyntheticEvent&lt;HTMLDialogElement&gt;) =&gt; { if (open &amp;&amp; !e.currentTarget.open) onClose(); } };
+}
+
+/** Starts at half height. The short line makes it taller. A drag on the top does the same, but nobody needs to drag. */
+export function BottomSheet({ open, onClose, title, children, texts, className = '', ...rest }: BottomSheetProps) {
+  const t = { ...TEXTS, ...texts }, id = useId(), dialog = useDialog(open, onClose), sheet = useRef&lt;HTMLDivElement&gt;(null), [full, setFull] = useState(false);
+  const drag = useRef&lt;AbortController&gt;(undefined), dragged = useRef(false);
+  const [was, setWas] = useState(open);
+  if (was !== open) { setWas(open); setFull(false); }
+  useEffect(() =&gt; () =&gt; drag.current?.abort(), []);
+
+  const start = (e: PointerEvent&lt;HTMLDivElement&gt;) =&gt; {
+    const box = sheet.current, from = e.clientY;
+    dragged.current = false;
+    if (!box || e.button || (e.target as Element).closest('.cl')) return;
+    const height = box.offsetHeight, most = (box.parentElement?.clientHeight ?? height) * 0.94, stop = new AbortController(), id = e.pointerId;
+    drag.current?.abort();
+    drag.current = stop;
+    window.addEventListener('pointermove', m =&gt; {
+      const way = m.clientY - from;
+      if (m.pointerId !== id || !dragged.current &amp;&amp; Math.abs(way) &lt; 5) return;
+      dragged.current = true;
+      box.classList.add('pull');
+      box.style.height = way &lt; 0 ? `${Math.min(height - way, most)}px` : '';
+      box.style.transform = way &gt; 0 ? `translateY(${way}px)` : '';
+    }, { signal: stop.signal });
+    const end = (u: globalThis.PointerEvent) =&gt; {
+      if (u.pointerId !== id) return;
+      const way = u.clientY - from;
+      stop.abort();
+      box.classList.remove('pull');
+      box.style.height = box.style.transform = '';
+      if (!dragged.current || u.type === 'pointercancel') return;
+      if (way &lt; -30) setFull(true);
+      else if (way &gt; 50) { if (full &amp;&amp; way &lt; 130) setFull(false); else onClose(); }
+    };
+    window.addEventListener('pointerup', end, { signal: stop.signal });
+    window.addEventListener('pointercancel', end, { signal: stop.signal });
+  };
+
+  return (
+    &lt;div className=&quot;kui-bottomsheet&quot;&gt;
+      &lt;dialog aria-labelledby={id} {...rest} {...dialog} className={`ov ${className}`.trim()} onClick={e =&gt; { if (e.target === e.currentTarget) onClose(); }}&gt;
+        &lt;div ref={sheet} className={full ? 'sh full' : 'sh'}&gt;
+          &lt;div className=&quot;hd&quot; onPointerDown={start}&gt;
+            &lt;button type=&quot;button&quot; className=&quot;gr&quot; aria-expanded={full} aria-label={t.full} onClick={() =&gt; { if (!dragged.current) setFull(!full); dragged.current = false; }}&gt;&lt;i /&gt;&lt;/button&gt;
+            &lt;b id={id}&gt;{title}&lt;/b&gt;&lt;button type=&quot;button&quot; className=&quot;cl&quot; onClick={onClose}&gt;{t.close}&lt;/button&gt;
+          &lt;/div&gt;
+          &lt;div className=&quot;in&quot;&gt;{children}&lt;/div&gt;
+        &lt;/div&gt;
+      &lt;/dialog&gt;
+    &lt;/div&gt;
+  );
+}
+
+export type SheetChoicesProps = {
+  /** Each value one time. */
+  options: readonly { value: string; label: string; note?: string }[];
+  value?: string;
+  onChoose: (value: string) =&gt; void;
+};
+
+/** A list of choices for the sheet. The chosen one has a check mark and gets the focus when the sheet opens. */
+export function SheetChoices({ options, value, onChoose }: SheetChoicesProps) {
+  return &lt;ul&gt;{options.map(o =&gt; &lt;li key={o.value}&gt;&lt;button type=&quot;button&quot; aria-pressed={o.value === value} data-first={o.value === value || undefined} onClick={() =&gt; onChoose(o.value)}&gt;&lt;b&gt;{o.label}&lt;/b&gt;{o.note &amp;&amp; &lt;small&gt;{o.note}&lt;/small&gt;}&lt;/button&gt;&lt;/li&gt;)}&lt;/ul&gt;;
+}</code></pre></div>
+<div class="k-code"><div class="k-ch"><h3>bottomsheet.css</h3><button type="button" class="k-btn" data-k-copy aria-label="Copy bottomsheet.css">Copy</button></div><pre tabindex="0" role="region" aria-label="bottomsheet.css"><code>/* Bottom sheet, from kindofui: https://kindofui.vercel.app/patterns/bottomsheet
+   SPDX-License-Identifier: MIT-0 */
+.kui-bottomsheet { --body: &quot;Figtree&quot;,system-ui,sans-serif; font: 15px/1.55 system-ui, sans-serif; color-scheme: light; height: auto; color: #1f2430; font-size: 13px; overflow-wrap: anywhere; }
+/* fonts used (all on Google Fonts): Figtree */
+.kui-bottomsheet, .kui-bottomsheet *, .kui-bottomsheet *::before, .kui-bottomsheet *::after { box-sizing: border-box; }
+.kui-bottomsheet button { font: inherit; cursor: pointer; }
+.kui-bottomsheet [hidden] { display: none !important; }
+.kui-bottomsheet .cl { border: 1px solid #868e9c; border-radius: 7px; background: #fff; color: #1f2430; font: 600 12.5px var(--body); min-height: 32px; padding: 3px 11px; cursor: pointer; }
+.kui-bottomsheet .cl:hover { background: #eef1f6; }
+.kui-bottomsheet .sh { position: absolute; inset: auto 0 0; height: 63%; display: flex; flex-direction: column; border-radius: 14px 14px 0 0; background: #fff; overflow: hidden; transition: height .2s,transform .2s; max-width: 480px; margin: 0 auto; }
+.kui-bottomsheet .sh.full { height: 94%; }
+.kui-bottomsheet .sh.pull { transition: none; }
+.kui-bottomsheet .hd { flex: none; display: grid; grid-template-columns: 1fr auto; align-items: center; gap: 0 10px; padding: 0 10px 8px 16px; border-bottom: 1px solid #e3e6ec; touch-action: none; user-select: none; -webkit-user-select: none; }
+.kui-bottomsheet .gr { grid-column: 1/-1; justify-self: center; width: 72px; height: 24px; padding: 0; border: 0; background: none; cursor: pointer; }
+.kui-bottomsheet .gr i { display: block; width: 36px; height: 4px; margin: auto; border-radius: 2px; background: #868e9c; }
+.kui-bottomsheet .gr:focus-visible { outline: 2px solid #3557e0; outline-offset: -2px; }
+.kui-bottomsheet .hd&gt;b { font-size: 15px; }
+.kui-bottomsheet .sh ul { flex: 1; min-height: 0; overflow: auto; list-style: none; margin: 0; padding: 4px 8px 8px; }
+.kui-bottomsheet li button { position: relative; display: grid; width: 100%; padding: 7px 34px 7px 8px; border: 0; border-radius: 7px; background: none; color: #1f2430; font: 13px/1.4 var(--body); text-align: left; cursor: pointer; }
+.kui-bottomsheet li small { font-size: 12px; color: #5b6475; }
+.kui-bottomsheet li button:hover { background: #f3f5f8; }
+.kui-bottomsheet li button:focus-visible { outline-offset: -2px; }
+.kui-bottomsheet li [aria-pressed=&quot;true&quot;]::after { content: &quot;&quot;; position: absolute; right: 14px; top: 12px; width: 6px; height: 11px; border: solid #1d4ed8; border-width: 0 2px 2px 0; transform: rotate(45deg); }
+.kui-bottomsheet .ov { position: fixed; inset: 0; width: 100%; height: 100%; max-width: none; max-height: none; margin: 0; padding: 0; border: 0; overflow: hidden; background: rgba(17,24,39,.5); color: inherit; }
+.kui-bottomsheet .ov::backdrop { background: none; }
+.kui-bottomsheet .in { flex: 1; min-height: 0; overflow: auto; }</code></pre></div>
+<p>This is a React 19 component with TypeScript types. It uses only React and plain CSS. The files are yours, so you can change them.</p>
 </div>
 <div data-k-fw="Vue" hidden>
 <div class="k-code"><div class="k-ch"><h3>Install</h3><button type="button" class="k-btn" data-k-copy aria-label="Copy Install">Copy</button></div><pre tabindex="0" role="region" aria-label="Install" class="k-wrap"><code>npx shadcn add https://kindofui.vercel.app/r/bottomsheet.json</code></pre></div>
@@ -377,7 +526,7 @@ function breakBar(stage, id, code) {
   const root = document.createElement('div'); root.className = 'brk'; root.innerHTML = '<div class="brk-bar"><button type="button" class="brk-open" aria-expanded="false">Break it</button></div><p class="brk-say" role="status">Put this demo under stress. The result is measured here, in your browser.</p>';
   const open = root.querySelector('button'), line = root.querySelector('p'); let tool = null, menu = null;
   const load = () => window.kuiBreakIt ? 0 : new Promise((ok, no) => { const s = document.createElement('script'); s.src = '/patterns/break-it.js'; s.onload = ok; s.onerror = () => { s.remove(); no(); }; document.head.append(s); });
-  open.addEventListener('click', async () => { if (!tool) { try { await load(); } catch (_) { root.classList.remove('brk-two'); line.textContent = 'This tool did not load. Check the network, then press the button again.'; return; } root.classList.toggle('brk-two', !!menu); tool = tool || window.kuiBreakIt(stage, id, code, root); } tool(open.ariaExpanded !== 'true'); });
+  open.addEventListener('click', async () => { if (!tool) { try { await load(); } catch (_) { root.classList.remove('brk-two'); line.textContent = 'This tool did not load. Check the network, then press the button again.'; return; } root.classList.toggle('brk-two', !!menu); tool = tool || window.kuiBreakIt(stage, id, () => { const c = code(); return { ...c, css: c.css.replace(/@media \(prefers-reduced-transparency:[^{]*\{[\s\S]*?\n\}\n?/g, '') }; }, root); } tool(open.ariaExpanded !== 'true'); });
   return on => { if (!on) { if (tool) tool(false); if (menu) stage.after(menu); root.remove(); return; }
     menu = stage.parentNode.querySelector('.state-menu'); stage.after(root); if (!menu) return; root.prepend(menu); root.classList.add('brk-two');
     /* "Long text" is in this bar, where it works together with the other stresses. The State menu keeps it in the code and in the prompt */

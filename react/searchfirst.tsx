@@ -26,10 +26,12 @@ export type SearchHomeProps = Omit<ComponentProps<'div'>, 'children' | 'onSubmit
   recent?: { title: ReactNode; words: readonly string[] };
   /** Shows when nothing is found. */
   empty?: ReactNode;
+  /** The text for the status line that the eye does not see: how many places are found. */
+  countText?: (count: number) => string;
 };
 
 /** A large search box as the start of a site. Down Arrow and Up Arrow go through the list, and Enter opens a place. */
-export function SearchHome({ brand, label, placeholder, query, onQueryChange, places, listTitle, onOpen, recent, empty, className = '', ...rest }: SearchHomeProps) {
+export function SearchHome({ brand, label, placeholder, query, onQueryChange, places, listTitle, onOpen, recent, empty, countText = n => n === 1 ? '1 result' : `${n} results`, className = '', ...rest }: SearchHomeProps) {
   const id = useId();
   const field = useRef<HTMLInputElement>(null);
   const [mark, setMark] = useState(-1);
@@ -65,7 +67,7 @@ export function SearchHome({ brand, label, placeholder, query, onQueryChange, pl
             <li key={p.id} id={`${id}-${i}`} role="option" aria-selected={i === at} onMouseDown={e => e.preventDefault()} onClick={() => onOpen(p)}><b>{p.name}</b>{p.kind && <span>{p.kind}</span>}</li>
           ))}
         </ul>
-        <div role="status">{!places.length && empty}</div>
+        <div role="status">{places.length ? query.trim() && <span className="vh">{countText(places.length)}</span> : empty}</div>
       </div>
     </div>
   );

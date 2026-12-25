@@ -72,7 +72,8 @@ const dialogLines = (opens, address) => [
 /* ---------- date picker ---------- */
 const MON = ['january', 'february', 'march', 'april', 'may', 'june', 'july', 'august', 'september', 'october', 'november', 'december'], DP = 'dialog-modal/examples/datepicker-dialog/';
 const cal = {
-  async day(d) { const a = await d.active(), g = (await d.find({ role: 'grid' }))[0]; if (!a || !g || !await d.contains(g.ref, a.ref) || !/^\d{1,2}$/.test(a.name)) return null; const m = g.name.toLowerCase().match(/([a-z]+) (\d{4})/); return m && { t: new Date(+m[2], MON.indexOf(m[1]), +a.name), a }; },
+  /* the name of a day is its number, or the full date: "Friday 25 December 2026" */
+  async day(d) { const a = await d.active(), g = (await d.find({ role: 'grid' }))[0]; if (!a || !g || !await d.contains(g.ref, a.ref)) return null; const n = /^(?:[a-z]+,? )?(\d{1,2})(?: ([a-z]+) (\d{4}))?$/i.exec(a.name), m = g.name.toLowerCase().match(/([a-z]+) (\d{4})/); if (!n || !m || n[2] && `${n[2]} ${n[3]}`.toLowerCase() !== m[0]) return null; return { t: new Date(+m[2], MON.indexOf(m[1]), +n[1]), a }; },
   async open(d, o) { await dlg.open(d, o); return until(d, () => cal.day(d), 'The focus must be on a day in the calendar'); },
   month: (t, n) => { const x = new Date(t.getFullYear(), t.getMonth() + n, 1); return new Date(x.getFullYear(), x.getMonth(), Math.min(t.getDate(), new Date(x.getFullYear(), x.getMonth() + 1, 0).getDate())); },
   plus: (t, n) => new Date(t.getFullYear(), t.getMonth(), t.getDate() + n),
@@ -345,6 +346,12 @@ KINDS['edit-place'] = { name: '', lines: [
 KINDS.answer = { name: '', lines: [
   { id: 'open', keys: ['Enter', 'Space'], when: 'on Reply', result: 'Opens the field below the comment and puts the focus in it.', rule: 'own', async run(d, k, o) { const b = (await all(d, o.edit, 'reply button'))[0]; await onto(d, b.ref, 'Reply'); await d.press(k); await until(d, () => field(d), `${k} must open the field`); await d.press('Escape'); await goes(d, b, 'Reply'); } },
   { id: 'escape', keys: ['Escape'], when: 'in the field', result: 'Closes the field and keeps the words. The focus goes back to Reply.', rule: 'own', async run(d, k, o) { const { b } = await spotEdit(d, o, 0); await d.type('Later'); await d.press(k); await until(d, async () => !(await field(d)), 'Escape must close the field'); await goes(d, b, 'Reply'); await d.press('Enter'); const f = await until(d, () => field(d), 'The field must open again'); if ((await d.state(f.ref)).value !== 'Later') fail('The words are gone'); } }] };
+/* a feed: a list that loads more items while a person reads it */
+const inFeed = async (d, i) => { const f = await one(d, { role: 'feed' }, 'feed'), l = await all(d, { role: 'article', within: f.ref }, 'item in the feed'); await onto(d, l[i].ref, 'an item'); return { f, l }; };
+KINDS.feed = { name: 'Feed', at: 'feed/', lines: [
+  { id: 'next', keys: ['PageDown'], result: 'Goes to the next item.', rule: 'optional', says: 'Page Down: Move focus to next article.', async run(d, k) { const { l } = await inFeed(d, 0); for (const x of l.slice(1)) { await d.press(k); await goes(d, x, 'the next item'); } } },
+  { id: 'previous', keys: ['PageUp'], result: 'Goes to the item before it.', rule: 'optional', says: 'Page Up: Move focus to previous article.', async run(d, k) { const { l } = await inFeed(d, 3); for (const x of l.slice(0, 3).reverse()) { await d.press(k); await goes(d, x, 'the item before it'); } } },
+  { id: 'leave', keys: ['Control+End'], result: 'Leaves the list, so the next Tab goes on after it.', rule: 'optional', says: 'Control + End: Move focus to the first focusable element after the feed.', async run(d, k) { const { f } = await inFeed(d, 0); await d.press(k); await until(d, async () => { const a = await d.active(); return a && !await d.contains(f.ref, a.ref); }, 'Control and End must put the focus after the list'); } }] };
 /* card sorting: the same keys as a board, with groups in place of columns */
 KINDS.groups = { name: '', lines: KINDS.board.lines.map(l => ({ ...l, result: l.result.replace('column', 'group') })) };
 

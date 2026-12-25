@@ -3,7 +3,7 @@
 // Use it as <kui-grain></kui-grain>. To change the text or the look, edit "html" and "css" below, then reload the page.
 {
 const html = `
-<div class="stage s-grain"><div class="tx"><h4 role="none">Golden hour</h4><p>Left half: flat gradient. Right half: the same gradient with grain.</p></div><span class="lb a">no grain</span><span class="lb b">grain</span></div>
+<div class="stage s-grain"><div class="tx"><h4>Golden hour</h4><p>Left half: flat gradient. Right half: the same gradient with grain.</p></div><span class="lb a">no grain</span><span class="lb b">grain</span></div>
 `;
 
 const css = `

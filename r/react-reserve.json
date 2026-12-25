@@ -1,0 +1,25 @@
+{
+ "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+ "name": "react-reserve",
+ "type": "registry:item",
+ "title": "Reserve space (no layout shift) for React",
+ "description": "Give images, ads, banners and anything that loads late a fixed slot, so the page never jumps. A jump right before a tap sends the finger to the wrong button.",
+ "categories": [
+  "interaction"
+ ],
+ "files": [
+  {
+   "path": "react/reserve.tsx",
+   "type": "registry:file",
+   "target": "~/src/kindofui/react/reserve.tsx",
+   "content": "// Reserve space (no layout shift), from kindofui: https://kindofui.vercel.app/patterns/reserve\n// SPDX-License-Identifier: MIT-0\nimport type { ComponentProps, CSSProperties } from 'react';\nimport './reserve.css';\n\nexport type ReservedSlotProps = ComponentProps<'div'> & {\n  /** The height in pixels, for text and banners. Take the height of the largest content. */\n  height?: number;\n  /** The shape of a picture or a video, for example \"16 / 9\". */\n  ratio?: string;\n};\n\n/** Keeps the room for something that comes late, such as a banner or a picture. The parts below it never move. Put the content in when it is there. */\nexport function ReservedSlot({ height, ratio, children, className = '', style, ...rest }: ReservedSlotProps) {\n  const room: CSSProperties = { minHeight: height, aspectRatio: ratio, ...style };\n  return <div {...rest} className={`kui-reserve ${className}`.trim()}><div className=\"slot keep\" style={room}>{children}</div></div>;\n}\n"
+  },
+  {
+   "path": "react/reserve.css",
+   "type": "registry:file",
+   "target": "~/src/kindofui/react/reserve.css",
+   "content": "/* Reserve space (no layout shift), from kindofui: https://kindofui.vercel.app/patterns/reserve\n   SPDX-License-Identifier: MIT-0 */\n.kui-reserve { --body: \"Figtree\",system-ui,sans-serif; position: relative; overflow-wrap: break-word; font: 15px/1.55 system-ui, sans-serif; color-scheme: light; font-size: 12px; display: block; }\n/* fonts used (all on Google Fonts): Figtree */\n.kui-reserve, .kui-reserve *, .kui-reserve *::before, .kui-reserve *::after { box-sizing: border-box; }\n.kui-reserve button { font: inherit; cursor: pointer; }\n.kui-reserve [hidden] { display: none !important; }\n.kui-reserve .slot { height: 0; border-radius: 6px; overflow: hidden; }\n.kui-reserve .slot.keep { height: auto; background: #eef0f3; }\n.kui-reserve .ban { min-height: 34px; border-radius: 6px; background: #1f2430; color: #fff; display: grid; place-items: center; font: 600 11px var(--body); }\n.kui-reserve .slot img, .kui-reserve .slot video, .kui-reserve .slot iframe { display: block; width: 100%; height: 100%; border: 0; object-fit: cover; }\n"
+  }
+ ],
+ "docs": "React 19 and TypeScript. Import from ./kindofui/react/reserve. Help: https://kindofui.vercel.app/patterns/reserve"
+}

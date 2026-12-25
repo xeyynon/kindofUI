@@ -5,7 +5,7 @@
 const html = `
 <div class="stage s-neon">
     <span class="sun"></span><span class="floor"></span>
-    <div class="in"><h4 role="none">NIGHT CITY</h4><button>ENTER</button></div>
+    <div class="in"><h4>NIGHT CITY</h4><button>ENTER</button></div>
   </div>
 `;
 

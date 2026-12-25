@@ -3,13 +3,14 @@
 .kui-shelf, .kui-shelf *, .kui-shelf *::before, .kui-shelf *::after { box-sizing: border-box; }
 .kui-shelf { position: relative; overflow-wrap: break-word; font: 15px/1.55 system-ui, sans-serif; color-scheme: light; background: #141414; color: #fff; padding: 12px 0 4px 14px; display: grid; grid-template-columns: minmax(0,1fr); align-content: start; font-size: 12px; gap: 0; }
 .kui-shelf .rh { display: flex; justify-content: space-between; padding-right: 14px; margin-bottom: 6px; }
-.kui-shelf .rh span { color: #aaa; font-size: 11px; }
+.kui-shelf .rh a { text-decoration: none; color: #aaa; font-size: 11px; }
 .kui-shelf .tk { display: flex; gap: 8px; overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none; padding-right: 14px; list-style: none; margin: 0; padding: 0 14px 8px 0; }
 .kui-shelf .tk::-webkit-scrollbar { display: none; }
 .kui-shelf .tk:focus-visible { outline: 2px solid #8aa2ff; outline-offset: -2px; }
 .kui-shelf .t { flex: 0 0 132px; aspect-ratio: 16/9; border-radius: 6px; scroll-snap-align: start; position: relative; display: flex; align-items: flex-end; padding: 6px; font-weight: 700; font-size: 11px; max-width: 100%; overflow: clip; overflow-wrap: anywhere; color: #fff; text-decoration: none; }
 .kui-shelf .t i { position: absolute; left: 0; bottom: 0; height: 3px; background: #e50914; }
 .kui-shelf .tk.p .t { flex-basis: 92px; aspect-ratio: 2/3; }
-.kui-shelf .rh a { color: inherit; text-decoration: none; }
+.kui-shelf .vh { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
 .kui-shelf .rh a:hover { text-decoration: underline; }
 .kui-shelf a.t:focus-visible { outline: 2px solid #fff; outline-offset: -3px; }
+.kui-shelf .rh span { font-size: 11px; }

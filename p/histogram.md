@@ -174,8 +174,9 @@ document.querySelectorAll('.s-chhist:not([data-started])').forEach(demo => {
       const to = { ArrowRight: now + 1, ArrowLeft: now - 1, ArrowDown: now + row, ArrowUp: now - row, Home: 0, End: marks().length - 1 }[e.key];
       if (to === undefined || e.ctrlKey || e.metaKey || e.altKey) return; e.preventDefault(); if (to >= 0 && to < marks().length) go(to, true);
     });
-    new ResizeObserver(([e]) => { const w = Math.round(e.contentRect.width), z = parseFloat(getComputedStyle(box).fontSize) / 12; if (w && (w !== wide || z !== scale)) { wide = w; scale = z; paint(); } }).observe(box);
-    paint(); return paint;
+    /* the first drawing already has the right width. Later ones wait for the next frame, because a chart that changes its height inside the observer gives a warning */
+    const fit = () => { const w = box.clientWidth, z = parseFloat(getComputedStyle(box).fontSize) / 12; if (!w || w === wide && z === scale) return false; wide = w; scale = z; return true; };
+    fit(); paint(); new ResizeObserver(() => requestAnimationFrame(() => { if (fit()) paint(); })).observe(box); return paint;
   }
 
   function chartTicks(max, parts = 5) {

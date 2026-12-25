@@ -12,7 +12,7 @@ Sidebar navigation, a top bar with filters, summary numbers first and charts bel
   - People look for single records: [Sortable data table](datatable.md)
   - The numbers tell one story, from start to end: [Scrollytelling](scrolly.md)
 - **Make it work for everyone:**
-  - Give the chart a short text or a table with the same numbers. WCAG 2.2, Non-text Content (1.1.1). The demo does not do this yet.
+  - Give the chart a short text or a table with the same numbers. WCAG 2.2, Non-text Content (1.1.1). The demo does this.
   - Show up and down with an arrow or a sign, not only with green and red. WCAG 2.2, Use of Color (1.4.1). The demo does this.
 - **Seen in:** Stripe Dashboard, Google Analytics, Shopify admin
 - **Use it in a real product:** [Plausible Analytics](https://plausible.io/plausible.io). Press Google in the list of sources: every number and chart follows. Checked on 2026-12-24.
@@ -41,7 +41,7 @@ Use something else when:
 - People look for single records: Sortable data table
 - The numbers tell one story, from start to end: Scrollytelling
 Make it work for everyone:
-- Give the chart a short text or a table with the same numbers. WCAG 2.2, Non-text Content (1.1.1). The demo does not do this yet.
+- Give the chart a short text or a table with the same numbers. WCAG 2.2, Non-text Content (1.1.1). The demo does this.
 - Show up and down with an arrow or a sign, not only with green and red. WCAG 2.2, Use of Color (1.4.1). The demo does this.
 Seen in: Stripe Dashboard, Google Analytics, Shopify admin
 Source: Expert advice, Stephen Few, in UXmatters, "Book Review: Information Dashboard Design": "single-screen display of the most important information people need to do a job". It backs this warning: "Every metric on one screen, instead of the few that matter". https://www.uxmatters.com/mt/archives/2007/04/book-review-information-dashboard-design.php (quote found on 24 Dec 2026)
@@ -84,7 +84,7 @@ Copy and adapt the code. Most of the CSS applies only to this demo. Your page sh
         <div class="kpi bx"><span style="color:#6e6e6e">Orders</span><strong>1,284</strong><span class="up">▲ 4%</span></div>
         <div class="kpi bx"><span style="color:#6e6e6e">Refunds</span><strong>0.8%</strong><span class="dn">▲ 0.2%</span></div>
       </div>
-      <div class="chart bx"><i style="height:35%"></i><i style="height:50%"></i><i style="height:42%"></i><i style="height:60%"></i><i style="height:55%"></i><i style="height:72%"></i><i style="height:66%"></i><i style="height:80%"></i><i style="height:74%"></i><i style="height:92%"></i></div>
+      <div class="chart bx" role="img" aria-label="Bars for the last 30 days, in percent of the full height: 35, 50, 42, 60, 55, 72, 66, 80, 74, 92"><i style="height:35%"></i><i style="height:50%"></i><i style="height:42%"></i><i style="height:60%"></i><i style="height:55%"></i><i style="height:72%"></i><i style="height:66%"></i><i style="height:80%"></i><i style="height:74%"></i><i style="height:92%"></i></div>
     </div>
   </div>
 ```

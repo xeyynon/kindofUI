@@ -371,8 +371,9 @@ Real key presses in Chromium 158 on Windows, 25 December 2026. Not tested: other
       const to = { ArrowRight: now + 1, ArrowLeft: now - 1, ArrowDown: now + row, ArrowUp: now - row, Home: 0, End: marks().length - 1 }[e.key];
       if (to === undefined || e.ctrlKey || e.metaKey || e.altKey) return; e.preventDefault(); if (to &gt;= 0 &amp;&amp; to &lt; marks().length) go(to, true);
     });
-    new ResizeObserver(([e]) =&gt; { const w = Math.round(e.contentRect.width), z = parseFloat(getComputedStyle(box).fontSize) / 12; if (w &amp;&amp; (w !== wide || z !== scale)) { wide = w; scale = z; paint(); } }).observe(box);
-    paint(); return paint;
+    /* the first drawing already has the right width. Later ones wait for the next frame, because a chart that changes its height inside the observer gives a warning */
+    const fit = () =&gt; { const w = box.clientWidth, z = parseFloat(getComputedStyle(box).fontSize) / 12; if (!w || w === wide &amp;&amp; z === scale) return false; wide = w; scale = z; return true; };
+    fit(); paint(); new ResizeObserver(() =&gt; requestAnimationFrame(() =&gt; { if (fit()) paint(); })).observe(box); return paint;
   }
 
   function chartTicks(max, parts = 5) {
@@ -403,15 +404,227 @@ Real key presses in Chromium 158 on Windows, 25 December 2026. Not tested: other
 });</code></pre></div>
 </div>
 <div data-k-fw="React" hidden>
-<p>This card has no React component yet. The file below is a custom element, and you can use it in a React app.</p>
-<div class="k-code"><div class="k-ch"><h3>Install</h3><button type="button" class="k-btn" data-k-copy aria-label="Copy Install">Copy</button></div><pre tabindex="0" role="region" aria-label="Install" class="k-wrap"><code>npx shadcn add https://kindofui.vercel.app/r/barchart.json</code></pre></div>
-<p>Run the command in the folder of your project. It adds one file: <code>src/kindofui/barchart.js</code>. <a href="/parts/barchart.js" download>Or download the file.</a></p>
-<div class="k-code"><div class="k-ch"><h3>Use in React</h3><button type="button" class="k-btn" data-k-copy aria-label="Copy Use in React">Copy</button></div><pre tabindex="0" role="region" aria-label="Use in React" class="k-wrap"><code>import './kindofui/barchart.js';
+<div class="k-code"><div class="k-ch"><h3>Install</h3><button type="button" class="k-btn" data-k-copy aria-label="Copy Install">Copy</button></div><pre tabindex="0" role="region" aria-label="Install" class="k-wrap"><code>npx shadcn add https://kindofui.vercel.app/r/react-barchart.json</code></pre></div>
+<p>Run the command in the folder of your project. It adds two files to src/kindofui/react: barchart.tsx and barchart.css.</p>
+<div class="k-code"><div class="k-ch"><h3>Example</h3><button type="button" class="k-btn" data-k-copy aria-label="Copy Example">Copy</button></div><pre tabindex="0" role="region" aria-label="Example"><code>import { useState } from 'react';
+import { BarChart } from './kindofui/react/barchart';
+import type { BarChartProps } from './kindofui/react/barchart';
+
+const views: Record&lt;string, BarChartProps&gt; = {
+  Products: {
+    title: 'Cups sold in November', finding: 'Filter coffee is the highest, with 420 cups.',
+    bars: [{ label: 'Filter coffee', value: 420 }, { label: 'Masala chai', value: 380 }, { label: 'Green tea', value: 210 }, { label: 'Cold brew', value: 160 }, { label: 'Hot chocolate', value: 90 }]
+  },
+  Months: {
+    title: 'Cups sold in each month', finding: 'Nov is the highest, with 1,260 cups.', direction: 'up',
+    bars: [{ label: 'Jun', value: 900 }, { label: 'Jul', value: 940 }, { label: 'Aug', value: 980 }, { label: 'Sep', value: 1050 }, { label: 'Oct', value: 1130 }, { label: 'Nov', value: 1260 }]
+  },
+  'Two years': {
+    title: 'Cups sold in November of two years', finding: 'Filter coffee grew most: from 310 to 420 cups.', names: ['This year', 'Last year'],
+    bars: [{ label: 'Filter coffee', value: 420, other: 310 }, { label: 'Masala chai', value: 380, other: 390 }, { label: 'Green tea', value: 210, other: 150 }, { label: 'Cold brew', value: 160, other: 60 }, { label: 'Hot chocolate', value: 90, other: 90 }]
+  }
+};
 
 export default function App() {
-  return &lt;kui-barchart /&gt;;
+  const [view, setView] = useState('Products');
+
+  return (
+    &lt;BarChart {...views[view]!} unit=&quot;cups&quot; note=&quot;Example data&quot; controls={
+      &lt;form onSubmit={e =&gt; e.preventDefault()}&gt;&lt;div className=&quot;sw&quot; role=&quot;radiogroup&quot; aria-label=&quot;What to compare&quot;&gt;
+        {Object.keys(views).map(name =&gt; &lt;label key={name}&gt;&lt;input type=&quot;radio&quot; name=&quot;view&quot; checked={view === name} onChange={() =&gt; setView(name)} /&gt;&lt;span&gt;{name}&lt;/span&gt;&lt;/label&gt;)}
+      &lt;/div&gt;&lt;/form&gt;
+    } /&gt;
+  );
 }</code></pre></div>
-<p>This is a custom element: one file that makes a new HTML tag. The text and data are fixed until you edit the file. The CSS of your page does not style the parts inside it. A value that a person enters does not go out with your form.</p>
+<div class="k-code"><div class="k-ch"><h3>barchart.tsx</h3><button type="button" class="k-btn" data-k-copy aria-label="Copy barchart.tsx">Copy</button></div><pre tabindex="0" role="region" aria-label="barchart.tsx"><code>// Bar chart, from kindofui: https://kindofui.vercel.app/patterns/barchart
+// SPDX-License-Identifier: MIT-0
+'use client';
+import { useEffect, useId, useRef, useState } from 'react';
+import type { ComponentProps, CSSProperties, FocusEvent, KeyboardEvent, PointerEvent, ReactNode } from 'react';
+import './barchart.css';
+
+/** A value that nobody knows is null, never 0. */
+export type Bar = { label: string; value: number | null; /** The second bar of a pair, for example the year before. */ other?: number | null };
+
+export type BarChartProps = Omit&lt;ComponentProps&lt;'div'&gt;, 'title' | 'children'&gt; &amp; {
+  title: ReactNode;
+  /** Small text next to the title, for example the source. */
+  note?: ReactNode;
+  /** One sentence that says what the chart shows. */
+  finding?: ReactNode;
+  /** Your own fields above the chart. */
+  controls?: ReactNode;
+  bars: readonly Bar[];
+  /** The names of the two bars in a pair. With names, each row also shows &quot;other&quot;. A pair always goes to the right. */
+  names?: readonly [value: string, other: string];
+  /** &quot;up&quot; suits a few short labels, such as months. */
+  direction?: 'right' | 'up';
+  /** The label of the bar that matters. Leave it out for the largest value, or for the largest growth in pairs. */
+  highlight?: string;
+  /** Comes after each number that people read, for example &quot;cups&quot;. */
+  unit?: string;
+  format?: (value: number) =&gt; string;
+  /** The words for a value of null. */
+  missing?: string;
+  hint?: ReactNode;
+};
+
+/** Round numbers that hold all values and 0, for example 0, 100, 200. */
+function ticks(values: readonly number[], parts = 5) {
+  const low = Math.min(0, ...values), high = Math.max(0, ...values) || (low ? 0 : 1), size = 10 ** Math.floor(Math.log10((high - low) / parts));
+  const step = size * ([1, 2, 5].find(k =&gt; k * size * parts &gt;= high - low) ?? 10), first = Math.floor(low / step + 1e-9), last = Math.ceil(high / step - 1e-9);
+  return Array.from({ length: last - first + 1 }, (_, i) =&gt; Number(((first + i) * step).toPrecision(12)));
+}
+
+/** The width of the box, in units of a twelfth of its text size. The server does not know it, so it starts with a guess. */
+function useWidth() {
+  const ref = useRef&lt;HTMLDivElement&gt;(null), [width, setWidth] = useState(340);
+  useEffect(() =&gt; {
+    const box = ref.current;
+    if (!box) return;
+    const watch = new ResizeObserver(() =&gt; { if (box.clientWidth) setWidth(Math.round(box.clientWidth * 12 / parseFloat(getComputedStyle(box).fontSize))); });
+    watch.observe(box);
+    return () =&gt; watch.disconnect();
+  }, []);
+  return [ref, width] as const;
+}
+
+/** One Tab stop for all marks. The arrow keys, Home and End go from mark to mark. Escape hides the words of a mark. */
+function useMarks(words: readonly string[], row = 1) {
+  const [stop, setStop] = useState(0), [on, setOn] = useState(-1), tab = Math.min(stop, words.length - 1);
+  const find = (e: Element | null) =&gt; Number(e?.closest('[data-mark]')?.getAttribute('data-mark') ?? -1);
+  const held = (box: Element) =&gt; find(box.querySelector('[data-mark]:focus'));
+  const box = {
+    onPointerOver: (e: PointerEvent&lt;HTMLDivElement&gt;) =&gt; { const i = find(e.target as Element); setOn(i &lt; 0 ? held(e.currentTarget) : i); },
+    onPointerLeave: (e: PointerEvent&lt;HTMLDivElement&gt;) =&gt; setOn(held(e.currentTarget)),
+    onFocus: (e: FocusEvent&lt;HTMLDivElement&gt;) =&gt; { const i = find(e.target); if (i &gt;= 0) { setStop(i); setOn(i); } },
+    onBlur: () =&gt; setOn(-1),
+    onKeyDown: (e: KeyboardEvent&lt;HTMLDivElement&gt;) =&gt; {
+      if (e.key === 'Escape') setOn(-1);
+      const keys: Record&lt;string, number&gt; = { ArrowRight: tab + 1, ArrowLeft: tab - 1, ArrowDown: tab + row, ArrowUp: tab - row, Home: 0, End: words.length - 1 }, to = keys[e.key];
+      if (to === undefined || e.ctrlKey || e.metaKey || e.altKey) return;
+      e.preventDefault();
+      e.currentTarget.querySelector&lt;HTMLElement&gt;(`[data-mark=&quot;${to}&quot;]`)?.focus();
+    }
+  };
+  return { on, box, mark: (i: number) =&gt; ({ 'data-mark': i, role: 'img', 'aria-label': words[i], tabIndex: i === tab ? 0 : -1 }) };
+}
+
+/** People compare the lengths of the bars, so the axis always has 0. */
+export function BarChart({ title, note, finding, controls, bars, names, direction = 'right', highlight, unit = '', format = n =&gt; n.toLocaleString('en'), missing = 'No value', hint = 'Point at a bar or tap it to read it. With the keyboard, use the arrow keys.', className = '', ...rest }: BarChartProps) {
+  const id = useId(), [ref, width] = useWidth(), up = direction === 'up' &amp;&amp; !names;
+  const say = (v: number | null | undefined) =&gt; v == null ? missing : `${format(v)} ${unit}`.trim();
+  const { on, box, mark } = useMarks(bars.map(b =&gt; `${b.label}: ${names ? `${names[0]} ${say(b.value)}, ${names[1]} ${say(b.other)}` : say(b.value)}`));
+
+  const axis = ticks(bars.flatMap(b =&gt; names ? [b.value, b.other] : [b.value]).filter((v): v is number =&gt; v != null)), low = axis[0] ?? 0, span = (axis.at(-1) ?? 1) - low;
+  const at = (v: number) =&gt; `${(v - low) / span * 100}%`, long = Math.max(...axis.map(v =&gt; format(v).length));
+  const score = (b: Bar) =&gt; b.value == null || names &amp;&amp; b.other == null ? -Infinity : b.value - (names &amp;&amp; b.other || 0);
+  const best = highlight === undefined ? bars.reduce&lt;Bar | undefined&gt;((a, b) =&gt; score(b) &gt; (a ? score(a) : -Infinity) ? b : a, undefined) : bars.find(b =&gt; b.label === highlight);
+  // Labels that would touch are left out: every second one, every third one, and so on.
+  const each = Math.ceil(Math.max(32, long * 6.6 + 8) / ((width - 92 - long * 7.4) / (axis.length - 1)));
+  const left = Math.max(2.8, long * 0.56), plot = width - left * 12, column = plot / bars.length, every = Math.min(Math.ceil(bars.length / 4), Math.ceil((Math.max(...bars.map(b =&gt; b.label.length)) * 7 + 4) / column));
+  // The number above a bar stays inside the plot.
+  const shift = (i: number, text: string) =&gt; { const middle = (i + 0.5) * column, half = text.length * 3.7; return `calc(-50% + ${Math.max(half - middle, 0) - Math.max(middle + half - plot, 0)}px)`; };
+  const lines = &lt;div className=&quot;gr&quot; aria-hidden=&quot;true&quot;&gt;{axis.map((v, i) =&gt; &lt;i key={v} className={v === 0 &amp;&amp; low &lt; 0 ? 'zero' : undefined} style={{ [up ? 'bottom' : 'left']: at(v) }}&gt;{(up || i % each === 0) &amp;&amp; &lt;b&gt;{format(v)}&lt;/b&gt;}&lt;/i&gt;)}&lt;/div&gt;;
+
+  return (
+    &lt;div {...rest} className={`kui-barchart ${className}`.trim()}&gt;
+      {controls &amp;&amp; &lt;div className=&quot;ct&quot;&gt;{controls}&lt;/div&gt;}
+      &lt;div className=&quot;tt&quot;&gt;&lt;p className=&quot;cp&quot; id={id}&gt;{title}&lt;/p&gt;{note &amp;&amp; &lt;p className=&quot;sub&quot;&gt;{note}&lt;/p&gt;}&lt;/div&gt;
+      {names &amp;&amp; &lt;div className=&quot;lg&quot;&gt;&lt;span&gt;&lt;i className=&quot;ky c1&quot; /&gt;{names[0]}&lt;/span&gt;&lt;span&gt;&lt;i className=&quot;ky c2&quot; /&gt;{names[1]}&lt;/span&gt;&lt;/div&gt;}
+      {finding &amp;&amp; &lt;p className=&quot;fi&quot; role=&quot;status&quot;&gt;{finding}&lt;/p&gt;}
+      &lt;div ref={ref} className=&quot;pl&quot; role=&quot;group&quot; aria-labelledby={id} {...box}&gt;
+        {!bars.length ? &lt;p className=&quot;no&quot;&gt;{missing}&lt;/p&gt; : up ? (
+          &lt;div className=&quot;up&quot; style={{ '--left': `${left}em` } as CSSProperties}&gt;{lines}&lt;div className=&quot;cs&quot;&gt;{bars.map((b, i) =&gt; (
+            &lt;div key={b.label} {...mark(i)} className={on === i ? 'mk on' : 'mk'}&gt;
+              &lt;span className=&quot;co&quot;&gt;
+                {b.value == null ? &lt;b className=&quot;no&quot; style={{ bottom: at(0) }}&gt;–&lt;/b&gt; : &lt;i className={`${b === best ? 'c1' : 'c0'}${b.value &lt; 0 ? ' neg' : ''}`} style={{ bottom: at(Math.min(b.value, 0)), height: `${Math.abs(b.value) / span * 100}%` }} /&gt;}
+                {b.value != null &amp;&amp; b === best &amp;&amp; &lt;b style={{ bottom: at(Math.max(b.value, 0)), translate: shift(i, format(b.value)) }}&gt;{format(b.value)}&lt;/b&gt;}
+              &lt;/span&gt;
+              &lt;span className=&quot;nm&quot;&gt;{i % every === 0 &amp;&amp; &lt;span style={{ maxWidth: every * column - 2 }}&gt;{b.label}&lt;/span&gt;}&lt;/span&gt;
+            &lt;/div&gt;))}&lt;/div&gt;&lt;/div&gt;
+        ) : (
+          &lt;div className={names ? 'fl two' : 'fl'} style={{ '--right': `${Math.max(2.6, long * 0.62 + 0.5)}em` } as CSSProperties}&gt;{lines}{bars.map((b, i) =&gt; (
+            &lt;div key={b.label} {...mark(i)} className={on === i ? 'mk rw on' : 'mk rw'}&gt;
+              &lt;span className=&quot;nm&quot;&gt;{b.label}&lt;/span&gt;
+              &lt;span className=&quot;bs&quot;&gt;{(names ? [b.value, b.other] : [b.value]).map((v, k) =&gt; (
+                &lt;span key={k} className=&quot;br&quot;&gt;
+                  &lt;i className={`${k ? 'c2' : names || b === best ? 'c1' : 'c0'}${v != null &amp;&amp; v &lt; 0 ? ' neg' : ''}`} style={{ marginLeft: at(Math.min(v ?? 0, 0)), width: `${Math.abs(v ?? 0) / span * 100}%` }} /&gt;
+                  {v == null ? &lt;span className=&quot;no&quot;&gt;{missing}&lt;/span&gt; : b === best &amp;&amp; &lt;b&gt;{format(v)}&lt;/b&gt;}
+                &lt;/span&gt;))}&lt;/span&gt;
+            &lt;/div&gt;))}&lt;/div&gt;
+        )}
+      &lt;/div&gt;
+      &lt;p className=&quot;rd&quot;&gt;{mark(on)['aria-label'] ?? hint}&lt;/p&gt;
+    &lt;/div&gt;
+  );
+}</code></pre></div>
+<div class="k-code"><div class="k-ch"><h3>barchart.css</h3><button type="button" class="k-btn" data-k-copy aria-label="Copy barchart.css">Copy</button></div><pre tabindex="0" role="region" aria-label="barchart.css"><code>/* Bar chart, from kindofui: https://kindofui.vercel.app/patterns/barchart
+   SPDX-License-Identifier: MIT-0 */
+.kui-barchart { --body: &quot;Figtree&quot;,system-ui,sans-serif; position: relative; overflow-wrap: break-word; color-scheme: light; --c1: #3b62cc; --c2: #d1621f; --c3: #0c8f79; --rest: #a3abb8; --ink: #1f2430; --soft: #5b6475; --grid: #e3e6ec; height: auto; background: #fff; color: var(--ink); font: 13px/1.4 var(--body); display: flex; flex-direction: column; gap: 8px; }
+/* fonts used (all on Google Fonts): Figtree */
+.kui-barchart, .kui-barchart *, .kui-barchart *::before, .kui-barchart *::after { box-sizing: border-box; }
+.kui-barchart [hidden] { display: none !important; }
+.kui-barchart p { margin: 0; }
+.kui-barchart .cp { font-weight: 600; font-size: 14px; }
+.kui-barchart .sub { font-size: 12px; color: var(--soft); }
+.kui-barchart form { display: contents; }
+.kui-barchart .ct { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 14px; }
+.kui-barchart .sw { display: flex; flex-wrap: wrap; border: 1px solid #868e9c; border-radius: 8px; overflow: hidden; }
+.kui-barchart .sw label { position: relative; display: flex; }
+.kui-barchart .sw input { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: pointer; }
+.kui-barchart .sw span { min-height: 30px; display: flex; align-items: center; padding: 0 8px; font-size: 12.5px; font-weight: 500; }
+.kui-barchart .sw :checked+span { background: #1f2430; color: #fff; forced-color-adjust: none; }
+.kui-barchart .sw :focus-visible+span { outline: 2px solid #1d4ed8; outline-offset: -4px; box-shadow: inset 0 0 0 2px #fff; }
+.kui-barchart .tt { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: 0 12px; }
+.kui-barchart .fi { font-size: 13px; }
+.kui-barchart .rd { margin-top: auto; padding-top: 6px; border-top: 1px solid var(--grid); font-size: 12px; color: var(--soft); min-height: calc(2.8em + 7px); }
+.kui-barchart .lg { display: flex; flex-wrap: wrap; gap: 2px 14px; font-size: 12px; }
+.kui-barchart .lg span { display: inline-flex; align-items: center; gap: 6px; }
+.kui-barchart .ky { flex: none; width: 12px; height: 12px; border-radius: 2px; background: var(--c1); }
+.kui-barchart .c1 { background: var(--c1); }
+.kui-barchart .c2 { background: var(--c2); }
+.kui-barchart .c0 { background: var(--rest); }
+.kui-barchart .pl { font-size: 12px; line-height: 1.3; min-height: 10em; }
+.kui-barchart .pl .nm { fill: var(--ink); }
+.kui-barchart .mk { cursor: default; }
+.kui-barchart .mk:focus-visible { outline: 2px solid #1d4ed8; outline-offset: 1px; border-radius: 3px; }
+.kui-barchart .fl { position: relative; --n: 7.4em; padding: 0 var(--right) 1.6em 0; }
+.kui-barchart .fl .gr { position: absolute; inset: 0 var(--right) 1.6em var(--n); }
+.kui-barchart .fl .gr i { position: absolute; top: 0; bottom: 0; border-left: 1px solid var(--grid); }
+.kui-barchart .gr b { font-style: normal; }
+.kui-barchart .fl .gr b { position: absolute; top: 100%; margin-top: 3px; font-weight: 400; color: var(--soft); transform: translateX(-50%); }
+.kui-barchart .fl .rw { position: relative; display: flex; align-items: center; min-height: 28px; }
+.kui-barchart .fl .nm { flex: none; width: var(--n); padding-right: 8px; overflow-wrap: anywhere; }
+.kui-barchart .fl .bs { flex: 1; min-width: 0; }
+.kui-barchart .fl .br { display: flex; align-items: center; }
+.kui-barchart .fl .br i { flex: none; height: 16px; border-radius: 0 4px 4px 0; }
+.kui-barchart .fl .br b { margin-left: 5px; font-weight: 600; font-variant-numeric: tabular-nums; }
+.kui-barchart .fl .on .nm { font-weight: 600; }
+.kui-barchart .up { position: relative; height: 172px; margin: 1.4em 0 0 var(--left); }
+.kui-barchart .up .gr { position: absolute; inset: 0 0 1.6em; }
+.kui-barchart .up .gr i { position: absolute; left: 0; right: 0; border-top: 1px solid var(--grid); }
+.kui-barchart .up .gr b { position: absolute; right: 100%; margin-right: 6px; font-weight: 400; color: var(--soft); transform: translateY(-50%); }
+.kui-barchart .up .cs { position: absolute; display: flex; inset: 0; }
+.kui-barchart .up .mk { flex: 1; min-width: 0; display: flex; flex-direction: column; align-items: center; }
+.kui-barchart .up .co { flex: 1; width: 100%; flex-direction: column; justify-content: flex-end; align-items: center; position: relative; display: block; }
+.kui-barchart .up .co i { width: min(24px,64%); border-radius: 4px 4px 0 0; position: absolute; left: 50%; translate: -50%; }
+.kui-barchart .up .co b { font-weight: 600; position: absolute; left: 50%; translate: -50%; line-height: 1.3; }
+.kui-barchart .up .nm { height: 1.6em; padding-top: .2em; }
+.kui-barchart .up .on .nm { font-weight: 600; }
+.kui-barchart .two .rw { min-height: 34px; }
+.kui-barchart .two .br i { height: 12px; }
+.kui-barchart .two .br+.br { margin-top: 2px; }
+.kui-barchart .two .br b { line-height: 12px; }
+.kui-barchart:has(.mk.on) .rd { color: var(--ink); }
+.kui-barchart .fl .br .neg { border-radius: 4px 0 0 4px; }
+.kui-barchart .fl .br .no { margin-left: 5px; white-space: nowrap; }
+.kui-barchart .no { color: var(--soft); }
+.kui-barchart .fl .gr .zero, .kui-barchart .up .gr .zero { border-color: #868e9c; }
+.kui-barchart .up .co .neg { border-radius: 0 0 4px 4px; }
+.kui-barchart .up .co .no { font-weight: 400; }
+.kui-barchart .up .nm span { display: block; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }</code></pre></div>
+<p>This is a React 19 component with TypeScript types. It uses only React and plain CSS. The files are yours, so you can change them.</p>
 </div>
 <div data-k-fw="Vue" hidden>
 <div class="k-code"><div class="k-ch"><h3>Install</h3><button type="button" class="k-btn" data-k-copy aria-label="Copy Install">Copy</button></div><pre tabindex="0" role="region" aria-label="Install" class="k-wrap"><code>npx shadcn add https://kindofui.vercel.app/r/barchart.json</code></pre></div>
@@ -456,8 +669,9 @@ document.querySelectorAll('.s-chbar:not([data-started])').forEach(demo => {
       const to = { ArrowRight: now + 1, ArrowLeft: now - 1, ArrowDown: now + row, ArrowUp: now - row, Home: 0, End: marks().length - 1 }[e.key];
       if (to === undefined || e.ctrlKey || e.metaKey || e.altKey) return; e.preventDefault(); if (to >= 0 && to < marks().length) go(to, true);
     });
-    new ResizeObserver(([e]) => { const w = Math.round(e.contentRect.width), z = parseFloat(getComputedStyle(box).fontSize) / 12; if (w && (w !== wide || z !== scale)) { wide = w; scale = z; paint(); } }).observe(box);
-    paint(); return paint;
+    /* the first drawing already has the right width. Later ones wait for the next frame, because a chart that changes its height inside the observer gives a warning */
+    const fit = () => { const w = box.clientWidth, z = parseFloat(getComputedStyle(box).fontSize) / 12; if (!w || w === wide && z === scale) return false; wide = w; scale = z; return true; };
+    fit(); paint(); new ResizeObserver(() => requestAnimationFrame(() => { if (fit()) paint(); })).observe(box); return paint;
   }
 
   function chartTicks(max, parts = 5) {
@@ -496,7 +710,7 @@ function breakBar(stage, id, code) {
   const root = document.createElement('div'); root.className = 'brk'; root.innerHTML = '<div class="brk-bar"><button type="button" class="brk-open" aria-expanded="false">Break it</button></div><p class="brk-say" role="status">Put this demo under stress. The result is measured here, in your browser.</p>';
   const open = root.querySelector('button'), line = root.querySelector('p'); let tool = null, menu = null;
   const load = () => window.kuiBreakIt ? 0 : new Promise((ok, no) => { const s = document.createElement('script'); s.src = '/patterns/break-it.js'; s.onload = ok; s.onerror = () => { s.remove(); no(); }; document.head.append(s); });
-  open.addEventListener('click', async () => { if (!tool) { try { await load(); } catch (_) { root.classList.remove('brk-two'); line.textContent = 'This tool did not load. Check the network, then press the button again.'; return; } root.classList.toggle('brk-two', !!menu); tool = tool || window.kuiBreakIt(stage, id, code, root); } tool(open.ariaExpanded !== 'true'); });
+  open.addEventListener('click', async () => { if (!tool) { try { await load(); } catch (_) { root.classList.remove('brk-two'); line.textContent = 'This tool did not load. Check the network, then press the button again.'; return; } root.classList.toggle('brk-two', !!menu); tool = tool || window.kuiBreakIt(stage, id, () => { const c = code(); return { ...c, css: c.css.replace(/@media \(prefers-reduced-transparency:[^{]*\{[\s\S]*?\n\}\n?/g, '') }; }, root); } tool(open.ariaExpanded !== 'true'); });
   return on => { if (!on) { if (tool) tool(false); if (menu) stage.after(menu); root.remove(); return; }
     menu = stage.parentNode.querySelector('.state-menu'); stage.after(root); if (!menu) return; root.prepend(menu); root.classList.add('brk-two');
     /* "Long text" is in this bar, where it works together with the other stresses. The State menu keeps it in the code and in the prompt */

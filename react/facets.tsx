@@ -1,7 +1,7 @@
 // Faceted search & filters, from kindofui: https://kindofui.vercel.app/patterns/facets
 // SPDX-License-Identifier: MIT-0
 'use client';
-import { useId, useRef, useState } from 'react';
+import { useRef, useState } from 'react';
 import type { ComponentProps, ReactNode } from 'react';
 import './facets.css';
 
@@ -21,7 +21,6 @@ export type FacetsProps = Omit<ComponentProps<'div'>, 'defaultValue'> & {
 
 /** Filters on the left, results on the right. Each filter that is on shows as a chip that takes it off. */
 export function Facets({ groups, value, defaultValue = [], onValueChange, count, children, className = '', ...rest }: FacetsProps) {
-  const id = useId();
   const [own, setOwn] = useState(defaultValue);
   const chips = useRef<HTMLDivElement>(null);
   const clear = useRef<HTMLButtonElement>(null);
@@ -44,15 +43,15 @@ export function Facets({ groups, value, defaultValue = [], onValueChange, count,
   return (
     <div {...rest} className={`kui-facets ${className}`.trim()}>
       <div className="fl">
-        {groups.map((g, k) => (
-          <div key={g.label} role="group" aria-labelledby={`${id}-${k}`}>
-            <b id={`${id}-${k}`}>{g.label}</b>
+        {groups.map(g => (
+          <fieldset key={g.label}>
+            <legend>{g.label}</legend>
             {g.options.map(o => (
               <label key={o.value}>
                 <input type="checkbox" checked={now.includes(o.value)} onChange={e => set(e.target.checked ? [...now, o.value] : without(o.value))} />{o.label}
               </label>
             ))}
-          </div>
+          </fieldset>
         ))}
       </div>
       <div className="rs">

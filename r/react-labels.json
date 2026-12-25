@@ -1,0 +1,25 @@
+{
+ "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+ "name": "react-labels",
+ "type": "registry:item",
+ "title": "Label placement for React",
+ "description": "Three common places for a field's name are a placeholder, a floating label and a label above the field. A placeholder disappears as soon as there is text, so people can't check filled and autofilled forms. A floating label stays but is tiny. A label above the field is always readable.",
+ "categories": [
+  "interaction"
+ ],
+ "files": [
+  {
+   "path": "react/labels.tsx",
+   "type": "registry:file",
+   "target": "~/src/kindofui/react/labels.tsx",
+   "content": "// Label placement, from kindofui: https://kindofui.vercel.app/patterns/labels\n// SPDX-License-Identifier: MIT-0\n'use client';\nimport { useId } from 'react';\nimport type { ComponentProps, ReactNode } from 'react';\nimport './labels.css';\n\n/** All attributes of an <input> work here: type, value, onChange, name, required, ref. */\nexport type LabelledFieldProps = ComponentProps<'input'> & {\n  /** Always stands above the field, also when there is text in it. */\n  label: ReactNode;\n  /** Help that people need before they type. Do not put it in the placeholder. */\n  hint?: ReactNode;\n  /** What is wrong and how to repair it. A screen reader reads it with the field. */\n  error?: ReactNode;\n};\n\n/** The label, the value and the error are all visible at the same time. */\nexport function LabelledField({ label, hint, error, id, className = '', ...rest }: LabelledFieldProps) {\n  const own = useId(), field = id ?? own, help = [rest['aria-describedby'], hint && `${field}-h`, error && `${field}-e`].filter(Boolean).join(' ');\n\n  return (\n    <div className={`kui-labels ${className}`.trim()}>\n      <div className=\"f\">\n        <label htmlFor={field}>{label}</label>\n        {hint && <small className=\"note\" id={`${field}-h`}>{hint}</small>}\n        <input {...rest} id={field} aria-invalid={error ? true : rest['aria-invalid']} aria-describedby={help || undefined} />\n        {error && <span className=\"err\" id={`${field}-e`}>{error}</span>}\n      </div>\n    </div>\n  );\n}\n"
+  },
+  {
+   "path": "react/labels.css",
+   "type": "registry:file",
+   "target": "~/src/kindofui/react/labels.css",
+   "content": "/* Label placement, from kindofui: https://kindofui.vercel.app/patterns/labels\n   SPDX-License-Identifier: MIT-0 */\n.kui-labels { --body: \"Figtree\",system-ui,sans-serif; position: relative; overflow-wrap: break-word; font: 15px/1.55 system-ui, sans-serif; color-scheme: light; background: #fff; color: #1f2430; font-size: 12px; display: block; }\n/* fonts used (all on Google Fonts): Figtree */\n.kui-labels, .kui-labels *, .kui-labels *::before, .kui-labels *::after { box-sizing: border-box; }\n.kui-labels button { font: inherit; cursor: pointer; }\n.kui-labels .f { position: relative; display: grid; gap: 4px; grid-template-columns: minmax(0, 1fr); }\n.kui-labels .f > label { font: 600 11.5px var(--body); color: #1f2430; }\n.kui-labels input { border: 1px solid #8a919e; border-radius: 6px; padding: 8px 9px; font: 13px var(--body); color: #1f2430; width: 100%; }\n.kui-labels input::placeholder { color: #8a919e; }\n.kui-labels .err { color: #b3261e; font-size: 11px; font-weight: 600; }\n.kui-labels .note { color: #5f6672; font-size: 11px; }\n.kui-labels label { font: 600 11.5px var(--body); color: #1f2430; }\n.kui-labels [aria-invalid=\"true\"] { border-color: #b3261e; }\n.kui-labels .f > .err { color: #b3261e; font: 600 11.5px var(--body); }\n"
+  }
+ ],
+ "docs": "React 19 and TypeScript. Import from ./kindofui/react/labels. Help: https://kindofui.vercel.app/patterns/labels"
+}

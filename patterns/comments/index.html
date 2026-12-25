@@ -123,6 +123,7 @@ body{margin:0;background:var(--k-bg);color:var(--k-fg);font:400 16px/1.6 Figtree
 .s-cmt .fm .go { border-color: #1d4ed8; background: #1d4ed8; color: #fff; }
 .s-cmt .fm .go:hover { background: #1e40af; }
 .s-cmt .st { margin-top: 10px; color: #475063; }
+.s-cmt .fm [aria-invalid] { border-color: #b42318; }
 
 </style>
 <style>
@@ -166,7 +167,7 @@ body{margin:0;background:var(--k-bg);color:var(--k-fg);font:400 16px/1.6 Figtree
         <ul><li><i aria-hidden="true">SO</i><div><b>Samuel Okoro, city council</b> <time>1 hour ago</time><p>Thank you. The bench comes in week 9.</p></div></li></ul></div></li>
       <li><i aria-hidden="true">NB</i><div><b>Nadia Benali</b> <time>40 minutes ago</time><p>Does line 4 stop there too?</p><button type="button" class="re" aria-expanded="false">Reply</button><ul></ul></div></li>
     </ul>
-    <p class="st" role="status"></p>
+    <p class="st" id="cmt-s" role="status"></p>
   </div>
 
 </div>
@@ -232,7 +233,7 @@ Real key presses in Chromium 158 on Windows, 25 December 2026. Not tested: other
         &lt;ul&gt;&lt;li&gt;&lt;i aria-hidden=&quot;true&quot;&gt;SO&lt;/i&gt;&lt;div&gt;&lt;b&gt;Samuel Okoro, city council&lt;/b&gt; &lt;time&gt;1 hour ago&lt;/time&gt;&lt;p&gt;Thank you. The bench comes in week 9.&lt;/p&gt;&lt;/div&gt;&lt;/li&gt;&lt;/ul&gt;&lt;/div&gt;&lt;/li&gt;
       &lt;li&gt;&lt;i aria-hidden=&quot;true&quot;&gt;NB&lt;/i&gt;&lt;div&gt;&lt;b&gt;Nadia Benali&lt;/b&gt; &lt;time&gt;40 minutes ago&lt;/time&gt;&lt;p&gt;Does line 4 stop there too?&lt;/p&gt;&lt;button type=&quot;button&quot; class=&quot;re&quot; aria-expanded=&quot;false&quot;&gt;Reply&lt;/button&gt;&lt;ul&gt;&lt;/ul&gt;&lt;/div&gt;&lt;/li&gt;
     &lt;/ul&gt;
-    &lt;p class=&quot;st&quot; role=&quot;status&quot;&gt;&lt;/p&gt;
+    &lt;p class=&quot;st&quot; id=&quot;cmt-s&quot; role=&quot;status&quot;&gt;&lt;/p&gt;
   &lt;/div&gt;</code></pre></div>
 <div class="k-code"><div class="k-ch"><h3>CSS</h3><button type="button" class="k-btn" data-k-copy aria-label="Copy CSS">Copy</button></div><pre tabindex="0" role="region" aria-label="CSS"><code>:root { --body: &quot;Figtree&quot;,system-ui,sans-serif; }
 /* fonts used (all on Google Fonts): Figtree */
@@ -263,32 +264,153 @@ Real key presses in Chromium 158 on Windows, 25 December 2026. Not tested: other
 .s-cmt .fm div { display: flex; flex-wrap: wrap; gap: 8px; }
 .s-cmt .fm .go { border-color: #1d4ed8; background: #1d4ed8; color: #fff; }
 .s-cmt .fm .go:hover { background: #1e40af; }
-.s-cmt .st { margin-top: 10px; color: #475063; }</code></pre></div>
+.s-cmt .st { margin-top: 10px; color: #475063; }
+.s-cmt .fm [aria-invalid] { border-color: #b42318; }</code></pre></div>
 <div class="k-code"><div class="k-ch"><h3>JavaScript</h3><button type="button" class="k-btn" data-k-copy aria-label="Copy JavaScript">Copy</button></div><pre tabindex="0" role="region" aria-label="JavaScript"><code>document.querySelectorAll('.s-cmt:not([data-started])').forEach(demo =&gt; {
-  demo.dataset.started = '';
-  const $ = (s, r = demo) =&gt; r.querySelector(s), $$ = (s, r = demo) =&gt; [...r.querySelectorAll(s)];
+  // An id can be on a page only one time. The second copy gets &quot;-copy2&quot; after each id, the third &quot;-copy3&quot;.
+  let copy = 1; while (document.querySelector(`.s-cmt[data-started=&quot;${copy}&quot;]`)) copy++;
+  demo.dataset.started = copy;
+  const end = copy &gt; 1 ? '-copy' + copy : '';
+  const own = id =&gt; id.endsWith(end) ? id : id + end;
+  demo.querySelectorAll('[id]').forEach(el =&gt; { el.id = own(el.id); });
+  const $ = (s, r = demo) =&gt; r.querySelector(s.replace(/#[\w-]+/g, own)), $$ = (s, r = demo) =&gt; [...r.querySelectorAll(s.replace(/#[\w-]+/g, own))];
 
   // comments thread: one field to answer at a time, right below the comment; unsent words stay when it closes
   (() =&gt; { const s = demo; const st = $('.st', s);
     const shut = b =&gt; { const f = b.nextElementSibling; if (f.matches('.fm')) f.hidden = true; b.setAttribute('aria-expanded', 'false'); };
     $$('.re', s).forEach(b =&gt; { const who = $('b', b.parentNode).textContent.split(',')[0]; b.setAttribute('aria-label', 'Reply to ' + who); b.addEventListener('click', () =&gt; { const was = b.ariaExpanded === 'true'; $$('.re', s).forEach(shut); if (was) return; let f = b.nextElementSibling;
       if (!f.matches('.fm')) { f = document.createElement('form'); f.className = 'fm'; f.noValidate = true; f.innerHTML = `&lt;label&gt;&lt;span&gt;&lt;/span&gt;&lt;textarea&gt;&lt;/textarea&gt;&lt;/label&gt;&lt;div&gt;&lt;button class=&quot;go&quot;&gt;Send&lt;/button&gt;&lt;button type=&quot;button&quot; class=&quot;no&quot;&gt;Cancel&lt;/button&gt;&lt;/div&gt;`; $('span', f).textContent = 'Your answer to ' + who; b.after(f); const t = $('textarea', f), end = () =&gt; { shut(b); b.focus(); };
-        $('.no', f).addEventListener('click', end); f.addEventListener('keydown', e =&gt; { if (e.key === 'Escape') { e.preventDefault(); e.stopPropagation(); end(); } });
-        f.addEventListener('submit', e =&gt; { e.preventDefault(); const x = t.value.trim(); if (!x) { st.textContent = 'Write something first.'; return t.focus(); } const li = document.createElement('li'); li.innerHTML = '&lt;i aria-hidden=&quot;true&quot;&gt;You&lt;/i&gt;&lt;div&gt;&lt;b&gt;You&lt;/b&gt; &lt;time&gt;now&lt;/time&gt;&lt;p&gt;&lt;/p&gt;&lt;/div&gt;'; $('p', li).textContent = x; $('ul', b.parentNode).append(li); t.value = ''; end(); st.textContent = 'Your answer is under the comment.'; }); }
+        $('.no', f).addEventListener('click', end); t.addEventListener('input', () =&gt; { t.removeAttribute('aria-invalid'); t.removeAttribute('aria-describedby'); }); f.addEventListener('keydown', e =&gt; { if (e.key === 'Escape') { e.preventDefault(); e.stopPropagation(); end(); } });
+        f.addEventListener('submit', e =&gt; { e.preventDefault(); const x = t.value.trim(); if (!x) { t.setAttribute('aria-invalid', 'true'); t.setAttribute('aria-describedby', st.id); st.textContent = 'Write something first.'; return t.focus(); } const li = document.createElement('li'); li.innerHTML = '&lt;i aria-hidden=&quot;true&quot;&gt;You&lt;/i&gt;&lt;div&gt;&lt;b&gt;You&lt;/b&gt; &lt;time&gt;now&lt;/time&gt;&lt;p&gt;&lt;/p&gt;&lt;/div&gt;'; $('p', li).textContent = x; $('ul', b.parentNode).append(li); t.value = ''; end(); st.textContent = 'Your answer is under the comment.'; }); }
       f.hidden = false; b.setAttribute('aria-expanded', 'true'); st.textContent = ''; $('textarea', f).focus(); }); });
   })();
 });</code></pre></div>
 </div>
 <div data-k-fw="React" hidden>
-<p>This card has no React component yet. The file below is a custom element, and you can use it in a React app.</p>
-<div class="k-code"><div class="k-ch"><h3>Install</h3><button type="button" class="k-btn" data-k-copy aria-label="Copy Install">Copy</button></div><pre tabindex="0" role="region" aria-label="Install" class="k-wrap"><code>npx shadcn add https://kindofui.vercel.app/r/comments.json</code></pre></div>
-<p>Run the command in the folder of your project. It adds one file: <code>src/kindofui/comments.js</code>. <a href="/parts/comments.js" download>Or download the file.</a></p>
-<div class="k-code"><div class="k-ch"><h3>Use in React</h3><button type="button" class="k-btn" data-k-copy aria-label="Copy Use in React">Copy</button></div><pre tabindex="0" role="region" aria-label="Use in React" class="k-wrap"><code>import './kindofui/comments.js';
+<div class="k-code"><div class="k-ch"><h3>Install</h3><button type="button" class="k-btn" data-k-copy aria-label="Copy Install">Copy</button></div><pre tabindex="0" role="region" aria-label="Install" class="k-wrap"><code>npx shadcn add https://kindofui.vercel.app/r/react-comments.json</code></pre></div>
+<p>Run the command in the folder of your project. It adds two files to src/kindofui/react: comments.tsx and comments.css.</p>
+<div class="k-code"><div class="k-ch"><h3>Example</h3><button type="button" class="k-btn" data-k-copy aria-label="Copy Example">Copy</button></div><pre tabindex="0" role="region" aria-label="Example"><code>import { useState } from 'react';
+import { Comments } from './kindofui/react/comments';
+import type { Comment } from './kindofui/react/comments';
+
+const start: Comment[] = [
+  { id: 'greta', author: 'Greta Paulsen', time: '2 hours ago', text: 'The new stop has no bench. My father cannot stand for ten minutes.', replies: [{ id: 'council', author: 'Samuel Okoro', role: 'city council', time: '1 hour ago', text: 'Thank you. The bench comes in week 9.' }] },
+  { id: 'nadia', author: 'Nadia Benali', time: '40 minutes ago', text: 'Does line 4 stop there too?' }
+];
 
 export default function App() {
-  return &lt;kui-comments /&gt;;
+  const [comments, setComments] = useState(start);
+  // In your app, send the answer to your server here.
+  const reply = (id: string, text: string) =&gt; setComments(all =&gt; all.map(c =&gt; c.id === id ? { ...c, replies: [...c.replies ?? [], { id: `${id}-${c.replies?.length ?? 0}`, author: 'You', initials: 'You', time: 'now', text }] } : c));
+
+  return (
+    &lt;&gt;
+      &lt;h2&gt;Comments on “Bus stop moves to Mill Lane”&lt;/h2&gt;
+      &lt;Comments label=&quot;Comments&quot; comments={comments} onReply={reply} /&gt;
+    &lt;/&gt;
+  );
 }</code></pre></div>
-<p>This is a custom element: one file that makes a new HTML tag. The text and data are fixed until you edit the file. The CSS of your page does not style the parts inside it. A value that a person enters does not go out with your form.</p>
+<div class="k-code"><div class="k-ch"><h3>comments.tsx</h3><button type="button" class="k-btn" data-k-copy aria-label="Copy comments.tsx">Copy</button></div><pre tabindex="0" role="region" aria-label="comments.tsx"><code>// Comments thread, from kindofui: https://kindofui.vercel.app/patterns/comments
+// SPDX-License-Identifier: MIT-0
+'use client';
+import { useId, useRef, useState } from 'react';
+import type { ComponentProps, FormEvent, ReactNode } from 'react';
+import './comments.css';
+
+const TEXTS = {
+  reply: 'Reply', replyTo: (name: string) =&gt; `Reply to ${name}`, answer: (name: string) =&gt; `Your answer to ${name}`, send: 'Send', cancel: 'Cancel',
+  empty: 'Write something first.', sent: 'Your answer is under the comment.', failed: 'We could not send your answer. Your words are still here.'
+};
+
+export type Comment = {
+  id: string;
+  author: string;
+  /** Stands after the name, for example &quot;city council&quot;. */
+  role?: string;
+  /** In the circle. Leave it out, and the first letters of the name stand there. */
+  initials?: string;
+  /** For example &quot;2 hours ago&quot;. */
+  time: ReactNode;
+  text: ReactNode;
+  replies?: readonly Omit&lt;Comment, 'replies'&gt;[];
+};
+
+export type CommentsProps = Omit&lt;ComponentProps&lt;'div'&gt;, 'children'&gt; &amp; {
+  /** The name of the list for a screen reader. */
+  label: string;
+  comments: readonly Comment[];
+  /** Add the answer to your list here. Give back a promise, and the words stay in the field until it is done, or when it fails. */
+  onReply: (id: string, text: string) =&gt; unknown;
+  /** Your own words, for example for another language. */
+  texts?: Partial&lt;typeof TEXTS&gt;;
+};
+
+const letters = (name: string) =&gt; { const w = name.trim().split(/\s+/); return [w[0], w.length &gt; 1 ? w.at(-1) : ''].map(x =&gt; [...x ?? ''][0] ?? '').join('').toUpperCase(); };
+
+function Words({ of: c, children }: { of: Omit&lt;Comment, 'replies'&gt;; children?: ReactNode }) {
+  return &lt;li&gt;&lt;i aria-hidden=&quot;true&quot;&gt;{c.initials ?? letters(c.author)}&lt;/i&gt;&lt;div&gt;&lt;b&gt;{c.author}{c.role &amp;&amp; `, ${c.role}`}&lt;/b&gt; &lt;time&gt;{c.time}&lt;/time&gt;&lt;p&gt;{c.text}&lt;/p&gt;{children}&lt;/div&gt;&lt;/li&gt;;
+}
+
+/** One field to answer at a time, right below the comment. Words that people did not send stay when the field closes. Escape closes it. */
+export function Comments({ label, comments, onReply, texts, className = '', ...rest }: CommentsProps) {
+  const t = { ...TEXTS, ...texts }, id = useId(), root = useRef&lt;HTMLDivElement&gt;(null), busy = useRef(false);
+  const [open, setOpen] = useState&lt;string&gt;(), [drafts, setDrafts] = useState&lt;Record&lt;string, string&gt;&gt;({}), [said, setSaid] = useState(''), [empty, setEmpty] = useState(false);
+  const say = (words: string, wrong = false) =&gt; { setSaid(words); setEmpty(wrong); };
+  const shut = (c: Comment) =&gt; { setOpen(undefined); setEmpty(false); [...root.current?.querySelectorAll&lt;HTMLElement&gt;('.re') ?? []].find(b =&gt; b.dataset.id === c.id)?.focus(); };
+
+  const send = async (e: FormEvent, c: Comment) =&gt; {
+    e.preventDefault();
+    const text = (drafts[c.id] ?? '').trim();
+    if (!text) { say(t.empty, true); root.current?.querySelector('textarea')?.focus(); return; }
+    if (busy.current) return;
+    busy.current = true;
+    try { await onReply(c.id, text); setDrafts(d =&gt; ({ ...d, [c.id]: '' })); shut(c); say(t.sent); }
+    catch { say(t.failed); }
+    finally { busy.current = false; }
+  };
+
+  return (
+    &lt;div {...rest} ref={root} className={`kui-comments ${className}`.trim()}&gt;
+      &lt;ul aria-label={label}&gt;{comments.map(c =&gt; &lt;Words key={c.id} of={c}&gt;
+        &lt;button type=&quot;button&quot; className=&quot;re&quot; data-id={c.id} aria-expanded={open === c.id} aria-label={t.replyTo(c.author)} onClick={() =&gt; { setOpen(open === c.id ? undefined : c.id); say(''); }}&gt;{t.reply}&lt;/button&gt;
+        {open === c.id &amp;&amp; &lt;form className=&quot;fm&quot; noValidate onSubmit={e =&gt; void send(e, c)} onKeyDown={e =&gt; { if (e.key === 'Escape') { e.preventDefault(); e.stopPropagation(); shut(c); } }}&gt;
+          &lt;label&gt;&lt;span&gt;{t.answer(c.author)}&lt;/span&gt;&lt;textarea autoFocus aria-invalid={empty || undefined} aria-describedby={empty ? id : undefined} value={drafts[c.id] ?? ''} onChange={e =&gt; { setDrafts({ ...drafts, [c.id]: e.target.value }); setEmpty(false); }} /&gt;&lt;/label&gt;
+          &lt;div&gt;&lt;button className=&quot;go&quot;&gt;{t.send}&lt;/button&gt;&lt;button type=&quot;button&quot; onClick={() =&gt; shut(c)}&gt;{t.cancel}&lt;/button&gt;&lt;/div&gt;
+        &lt;/form&gt;}
+        {!!c.replies?.length &amp;&amp; &lt;ul&gt;{c.replies.map(r =&gt; &lt;Words key={r.id} of={r} /&gt;)}&lt;/ul&gt;}
+      &lt;/Words&gt;)}&lt;/ul&gt;
+      &lt;p className=&quot;st&quot; id={id} role=&quot;status&quot;&gt;{said}&lt;/p&gt;
+    &lt;/div&gt;
+  );
+}</code></pre></div>
+<div class="k-code"><div class="k-ch"><h3>comments.css</h3><button type="button" class="k-btn" data-k-copy aria-label="Copy comments.css">Copy</button></div><pre tabindex="0" role="region" aria-label="comments.css"><code>/* Comments thread, from kindofui: https://kindofui.vercel.app/patterns/comments
+   SPDX-License-Identifier: MIT-0 */
+.kui-comments { --body: &quot;Figtree&quot;,system-ui,sans-serif; position: relative; font: 15px/1.55 system-ui, sans-serif; color-scheme: light; height: auto; background: #fff; color: #1f2430; font-size: 13px; overflow-wrap: anywhere; }
+/* fonts used (all on Google Fonts): Figtree */
+.kui-comments, .kui-comments *, .kui-comments *::before, .kui-comments *::after { box-sizing: border-box; }
+.kui-comments button { font: inherit; cursor: pointer; }
+.kui-comments [hidden] { display: none !important; }
+.kui-comments .fm button { border: 1px solid #868e9c; border-radius: 7px; background: #fff; color: #1f2430; font: 600 12.5px var(--body); min-height: 32px; padding: 3px 11px; cursor: pointer; }
+.kui-comments .fm button:hover { background: #eef1f6; }
+.kui-comments li { display: flex; gap: 9px; margin-top: 12px; }
+.kui-comments li&gt;div { flex: 1; min-width: 0; }
+.kui-comments li&gt;i { flex: none; white-space: nowrap; width: 30px; height: 30px; display: grid; place-items: center; border-radius: 50%; background: #dfe4ec; font: 600 11px var(--body); font-style: normal; }
+.kui-comments time { font-size: 12px; color: #5b6475; }
+.kui-comments li p { margin-top: 2px; line-height: 1.45; margin: 2px 0 0; }
+.kui-comments .re { min-height: 28px; margin-left: -4px; padding: 0 4px; border: 0; background: none; color: #1d4ed8; font: 600 12.5px var(--body); cursor: pointer; }
+.kui-comments .re:hover { text-decoration: underline; }
+.kui-comments li li { margin-top: 6px; }
+.kui-comments .fm { display: grid; gap: 6px; margin-top: 4px; }
+.kui-comments .fm label { display: grid; gap: 6px; }
+.kui-comments .fm textarea { width: 100%; height: 4.4em; padding: 7px 9px; resize: vertical; border: 1px solid #868e9c; border-radius: 7px; background: #fff; color: #1f2430; font: 13px/1.45 var(--body); }
+.kui-comments .fm div { display: flex; flex-wrap: wrap; gap: 8px; }
+.kui-comments .fm .go { border-color: #1d4ed8; background: #1d4ed8; color: #fff; }
+.kui-comments .fm .go:hover { background: #1e40af; }
+.kui-comments .st { margin-top: 10px; color: #475063; min-height: 1.55em; }
+.kui-comments .fm [aria-invalid] { border-color: #b42318; }
+.kui-comments ul, .kui-comments p { margin: 0; padding: 0; list-style: none; }
+.kui-comments li ul li { margin-top: 6px; }</code></pre></div>
+<p>This is a React 19 component with TypeScript types. It uses only React and plain CSS. The files are yours, so you can change them.</p>
 </div>
 <div data-k-fw="Vue" hidden>
 <div class="k-code"><div class="k-ch"><h3>Install</h3><button type="button" class="k-btn" data-k-copy aria-label="Copy Install">Copy</button></div><pre tabindex="0" role="region" aria-label="Install" class="k-wrap"><code>npx shadcn add https://kindofui.vercel.app/r/comments.json</code></pre></div>
@@ -316,16 +438,21 @@ import './kindofui/comments.js';
 </div>
 <script>
 document.querySelectorAll('.s-cmt:not([data-started])').forEach(demo => {
-  demo.dataset.started = '';
-  const $ = (s, r = demo) => r.querySelector(s), $$ = (s, r = demo) => [...r.querySelectorAll(s)];
+  // An id can be on a page only one time. The second copy gets "-copy2" after each id, the third "-copy3".
+  let copy = 1; while (document.querySelector(`.s-cmt[data-started="${copy}"]`)) copy++;
+  demo.dataset.started = copy;
+  const end = copy > 1 ? '-copy' + copy : '';
+  const own = id => id.endsWith(end) ? id : id + end;
+  demo.querySelectorAll('[id]').forEach(el => { el.id = own(el.id); });
+  const $ = (s, r = demo) => r.querySelector(s.replace(/#[\w-]+/g, own)), $$ = (s, r = demo) => [...r.querySelectorAll(s.replace(/#[\w-]+/g, own))];
 
   // comments thread: one field to answer at a time, right below the comment; unsent words stay when it closes
   (() => { const s = demo; const st = $('.st', s);
     const shut = b => { const f = b.nextElementSibling; if (f.matches('.fm')) f.hidden = true; b.setAttribute('aria-expanded', 'false'); };
     $$('.re', s).forEach(b => { const who = $('b', b.parentNode).textContent.split(',')[0]; b.setAttribute('aria-label', 'Reply to ' + who); b.addEventListener('click', () => { const was = b.ariaExpanded === 'true'; $$('.re', s).forEach(shut); if (was) return; let f = b.nextElementSibling;
       if (!f.matches('.fm')) { f = document.createElement('form'); f.className = 'fm'; f.noValidate = true; f.innerHTML = `<label><span></span><textarea></textarea></label><div><button class="go">Send</button><button type="button" class="no">Cancel</button></div>`; $('span', f).textContent = 'Your answer to ' + who; b.after(f); const t = $('textarea', f), end = () => { shut(b); b.focus(); };
-        $('.no', f).addEventListener('click', end); f.addEventListener('keydown', e => { if (e.key === 'Escape') { e.preventDefault(); e.stopPropagation(); end(); } });
-        f.addEventListener('submit', e => { e.preventDefault(); const x = t.value.trim(); if (!x) { st.textContent = 'Write something first.'; return t.focus(); } const li = document.createElement('li'); li.innerHTML = '<i aria-hidden="true">You</i><div><b>You</b> <time>now</time><p></p></div>'; $('p', li).textContent = x; $('ul', b.parentNode).append(li); t.value = ''; end(); st.textContent = 'Your answer is under the comment.'; }); }
+        $('.no', f).addEventListener('click', end); t.addEventListener('input', () => { t.removeAttribute('aria-invalid'); t.removeAttribute('aria-describedby'); }); f.addEventListener('keydown', e => { if (e.key === 'Escape') { e.preventDefault(); e.stopPropagation(); end(); } });
+        f.addEventListener('submit', e => { e.preventDefault(); const x = t.value.trim(); if (!x) { t.setAttribute('aria-invalid', 'true'); t.setAttribute('aria-describedby', st.id); st.textContent = 'Write something first.'; return t.focus(); } const li = document.createElement('li'); li.innerHTML = '<i aria-hidden="true">You</i><div><b>You</b> <time>now</time><p></p></div>'; $('p', li).textContent = x; $('ul', b.parentNode).append(li); t.value = ''; end(); st.textContent = 'Your answer is under the comment.'; }); }
       f.hidden = false; b.setAttribute('aria-expanded', 'true'); st.textContent = ''; $('textarea', f).focus(); }); });
   })();
 });
@@ -339,7 +466,7 @@ function breakBar(stage, id, code) {
   const root = document.createElement('div'); root.className = 'brk'; root.innerHTML = '<div class="brk-bar"><button type="button" class="brk-open" aria-expanded="false">Break it</button></div><p class="brk-say" role="status">Put this demo under stress. The result is measured here, in your browser.</p>';
   const open = root.querySelector('button'), line = root.querySelector('p'); let tool = null, menu = null;
   const load = () => window.kuiBreakIt ? 0 : new Promise((ok, no) => { const s = document.createElement('script'); s.src = '/patterns/break-it.js'; s.onload = ok; s.onerror = () => { s.remove(); no(); }; document.head.append(s); });
-  open.addEventListener('click', async () => { if (!tool) { try { await load(); } catch (_) { root.classList.remove('brk-two'); line.textContent = 'This tool did not load. Check the network, then press the button again.'; return; } root.classList.toggle('brk-two', !!menu); tool = tool || window.kuiBreakIt(stage, id, code, root); } tool(open.ariaExpanded !== 'true'); });
+  open.addEventListener('click', async () => { if (!tool) { try { await load(); } catch (_) { root.classList.remove('brk-two'); line.textContent = 'This tool did not load. Check the network, then press the button again.'; return; } root.classList.toggle('brk-two', !!menu); tool = tool || window.kuiBreakIt(stage, id, () => { const c = code(); return { ...c, css: c.css.replace(/@media \(prefers-reduced-transparency:[^{]*\{[\s\S]*?\n\}\n?/g, '') }; }, root); } tool(open.ariaExpanded !== 'true'); });
   return on => { if (!on) { if (tool) tool(false); if (menu) stage.after(menu); root.remove(); return; }
     menu = stage.parentNode.querySelector('.state-menu'); stage.after(root); if (!menu) return; root.prepend(menu); root.classList.add('brk-two');
     /* "Long text" is in this bar, where it works together with the other stresses. The State menu keeps it in the code and in the prompt */

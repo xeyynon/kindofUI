@@ -36,6 +36,9 @@ const css = `
   .s-genz .burst { width: 62px; height: 62px; right: 10px; top: 52px; font-size: 11px; }
 }
 .s-genz .cta { position: absolute; right: 18px; bottom: 18px; border: 2px solid #111; background: #111; color: #c6ff00; font: 800 12px var(--mono); padding: 9px 12px; box-shadow: 4px 4px 0 #ff3ea5; }
+@media (prefers-reduced-motion:reduce) {
+  .s-genz .strip span,.s-genz .burst { animation: none; }
+}
 @keyframes spin {
   to{transform:rotate(1turn)}
 }

@@ -117,6 +117,9 @@ body{margin:0;background:var(--k-bg);color:var(--k-fg);font:400 16px/1.6 Figtree
   .s-genz .burst { width: 62px; height: 62px; right: 10px; top: 52px; font-size: 11px; }
 }
 .s-genz .cta { position: absolute; right: 18px; bottom: 18px; border: 2px solid #111; background: #111; color: #c6ff00; font: 800 12px var(--mono); padding: 9px 12px; box-shadow: 4px 4px 0 #ff3ea5; }
+@media (prefers-reduced-motion:reduce) {
+  .s-genz .strip span,.s-genz .burst { animation: none; }
+}
 @keyframes spin {
   to{transform:rotate(1turn)}
 }
@@ -168,7 +171,8 @@ body{margin:0;background:var(--k-bg);color:var(--k-fg);font:400 16px/1.6 Figtree
 <div><dt>Good for</dt><dd>Fashion drops, youth brands, social campaigns.</dd></div>
 <div><dt>Watch out</dt><dd>Checkout, forms and accessibility-critical flows.</dd></div>
 <div><dt>Use something else when</dt><dd><ul><li>People pay or fill in a form: <a href="/patterns/minimal">Minimalism</a></li><li>You want loud, but in clear order: <a href="/patterns/neobrutal">Neo-brutalism</a></li></ul></dd></div>
-<div><dt>Make it work for everyone</dt><dd><ul><li>Stop the strip of words when people ask for less motion. WCAG 2.2, Pause, Stop, Hide (2.2.2). This site does it for the demo, but the copied code does not.</li><li>Keep stickers off the main button and its focus ring. WCAG 2.2, Focus Not Obscured (Minimum) (2.4.11). The demo does this.</li></ul></dd></div>
+<div><dt>Make it work for everyone</dt><dd><ul><li>Stop the strip of words when people ask for less motion. WCAG 2.2, Pause, Stop, Hide (2.2.2). The demo does this.</li><li>Keep stickers off the main button and its focus ring. WCAG 2.2, Focus Not Obscured (Minimum) (2.4.11). The demo does this.</li></ul></dd></div>
+<div><dt>Lowest text contrast in this demo</dt><dd>3 to 1 (rule for large text: 3).</dd></div>
 <div><dt>Seen in</dt><dd>Charli XCX's Brat, Youthforia, Adidas Yung-1 site.</dd></div>
 <div><dt>Source</dt><dd>Expert advice, <a href="https://www.nngroup.com/articles/brutalism-antidesign/#:~:text=antidesign%20should%20be%20avoided%20for%20most%20products">Nielsen Norman Group, Brutalism and Antidesign</a>: “antidesign should be avoided for most products”. It backs this warning: “Checkout, forms and accessibility-critical flows”. The page allows it for entertainment, and for an audience of designers. Quote found on 24 Dec 2026.</dd></div>
 <div><dt>Browser support</dt><dd>Works in all major browsers (Baseline Widely available). Browsers support every web feature that the site found in this code.</dd></div>
@@ -183,8 +187,9 @@ Use something else when:
 - People pay or fill in a form: Minimalism
 - You want loud, but in clear order: Neo-brutalism
 Make it work for everyone:
-- Stop the strip of words when people ask for less motion. WCAG 2.2, Pause, Stop, Hide (2.2.2). This site does it for the demo, but the copied code does not.
+- Stop the strip of words when people ask for less motion. WCAG 2.2, Pause, Stop, Hide (2.2.2). The demo does this.
 - Keep stickers off the main button and its focus ring. WCAG 2.2, Focus Not Obscured (Minimum) (2.4.11). The demo does this.
+Lowest text contrast in this demo: 3 to 1 (rule for large text: 3). Measured with nothing pressed, at 1280 and 390 px, in Chromium 158 on Windows, 25 December 2026.
 Seen in: Charli XCX's Brat, Youthforia, Adidas Yung-1 site
 Source: Expert advice, Nielsen Norman Group, &quot;Brutalism and Antidesign&quot;: &quot;antidesign should be avoided for most products&quot;. It backs this warning: &quot;Checkout, forms and accessibility-critical flows&quot;. The page allows it for entertainment, and for an audience of designers. https://www.nngroup.com/articles/brutalism-antidesign/ (quote found on 24 Dec 2026)
 Browser support: Works in all major browsers (Baseline Widely available). Browsers support every web feature that the site found in this code.
@@ -230,6 +235,9 @@ Use the kindofui reference code below for the look and behaviour. Adapt it to my
   .s-genz .burst { width: 62px; height: 62px; right: 10px; top: 52px; font-size: 11px; }
 }
 .s-genz .cta { position: absolute; right: 18px; bottom: 18px; border: 2px solid #111; background: #111; color: #c6ff00; font: 800 12px var(--mono); padding: 9px 12px; box-shadow: 4px 4px 0 #ff3ea5; }
+@media (prefers-reduced-motion:reduce) {
+  .s-genz .strip span,.s-genz .burst { animation: none; }
+}
 @keyframes spin {
   to{transform:rotate(1turn)}
 }
@@ -264,7 +272,7 @@ function breakBar(stage, id, code) {
   const root = document.createElement('div'); root.className = 'brk'; root.innerHTML = '<div class="brk-bar"><button type="button" class="brk-open" aria-expanded="false">Break it</button></div><p class="brk-say" role="status">Put this demo under stress. The result is measured here, in your browser.</p>';
   const open = root.querySelector('button'), line = root.querySelector('p'); let tool = null, menu = null;
   const load = () => window.kuiBreakIt ? 0 : new Promise((ok, no) => { const s = document.createElement('script'); s.src = '/patterns/break-it.js'; s.onload = ok; s.onerror = () => { s.remove(); no(); }; document.head.append(s); });
-  open.addEventListener('click', async () => { if (!tool) { try { await load(); } catch (_) { root.classList.remove('brk-two'); line.textContent = 'This tool did not load. Check the network, then press the button again.'; return; } root.classList.toggle('brk-two', !!menu); tool = tool || window.kuiBreakIt(stage, id, code, root); } tool(open.ariaExpanded !== 'true'); });
+  open.addEventListener('click', async () => { if (!tool) { try { await load(); } catch (_) { root.classList.remove('brk-two'); line.textContent = 'This tool did not load. Check the network, then press the button again.'; return; } root.classList.toggle('brk-two', !!menu); tool = tool || window.kuiBreakIt(stage, id, () => { const c = code(); return { ...c, css: c.css.replace(/@media \(prefers-reduced-transparency:[^{]*\{[\s\S]*?\n\}\n?/g, '') }; }, root); } tool(open.ariaExpanded !== 'true'); });
   return on => { if (!on) { if (tool) tool(false); if (menu) stage.after(menu); root.remove(); return; }
     menu = stage.parentNode.querySelector('.state-menu'); stage.after(root); if (!menu) return; root.prepend(menu); root.classList.add('brk-two');
     /* "Long text" is in this bar, where it works together with the other stresses. The State menu keeps it in the code and in the prompt */

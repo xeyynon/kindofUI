@@ -1,0 +1,4 @@
+.kui-actionsheet { min-height: drop; padding: drop; background: drop; position: drop; }
+.kui-actionsheet .ov { position: fixed; inset: 0; width: 100%; height: 100%; max-width: none; max-height: none; margin: 0; padding: 0; border: 0; overflow: hidden; background: rgba(17,24,39,.5); color: inherit; }
+.kui-actionsheet .ov::backdrop { background: none; }
+.kui-actionsheet .sh { max-width: 480px; margin: 0 auto; }

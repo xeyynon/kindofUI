@@ -112,6 +112,7 @@ body{margin:0;background:var(--k-bg);color:var(--k-fg);font:400 16px/1.6 Figtree
 .s-ac li.on,.s-ac li:hover { background: #eef1ff; }
 .s-ac mark { background: none; color: #3557e0; font-weight: 700; }
 .s-ac small { color: #6e6e6e; }
+.s-ac .vh { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
 
 </style>
 <style>
@@ -176,7 +177,7 @@ div.state-bones i:first-child{width:52%}div.state-bones i{width:18%}
 <h1>Autocomplete</h1>
 <p class="k-lead">Suggestions appear as you type, with the matching letters highlighted and keyboard support.</p>
 <div class="k-demo" role="group" aria-label="Live demo: Autocomplete">
-<div class="stage s-ac"><label for="ac-in">Deliver to city</label><div><input id="ac-in" value="Ba" autocomplete="off" role="combobox" aria-expanded="true" aria-controls="ac-list" aria-autocomplete="list"><ul id="ac-list" role="listbox" aria-label="City suggestions"></ul></div><small>Type to search · ↑ ↓ to move · Enter to pick</small></div>
+<div class="stage s-ac"><label for="ac-in">Deliver to city</label><div><input id="ac-in" value="Ba" autocomplete="off" role="combobox" aria-expanded="true" aria-controls="ac-list" aria-autocomplete="list"><ul id="ac-list" role="listbox" aria-label="City suggestions"></ul></div><span class="vh" role="status"></span><small>Type to search · ↑ ↓ to move · Enter to pick</small></div>
 
 </div>
 <dl class="k-facts">
@@ -184,7 +185,7 @@ div.state-bones i:first-child{width:52%}div.state-bones i{width:18%}
 <div><dt>Good for</dt><dd>Cities, addresses, products, people.</dd></div>
 <div><dt>Watch out</dt><dd>Fields with few options, where radio buttons or a select work better.</dd></div>
 <div><dt>Use something else when</dt><dd><ul><li>All the answers fit on the screen: <a href="/patterns/radio">Radio buttons</a></li><li>People do not know the possible answers: <a href="/patterns/select">Select</a></li><li>People search with free words, not for one known answer: <a href="/patterns/debounce">Search as you type, done right</a></li></ul></dd></div>
-<div><dt>Make it work for everyone</dt><dd><ul><li>Give the field role=&quot;combobox&quot;, and connect it with its list. ARIA APG, Combobox. The demo does this.</li><li>Tell screen readers how many suggestions there are. WCAG 2.2, Status Messages (4.1.3). The demo does not do this yet.</li></ul></dd></div>
+<div><dt>Make it work for everyone</dt><dd><ul><li>Give the field role=&quot;combobox&quot;, and connect it with its list. ARIA APG, Combobox. The demo does this.</li><li>Tell screen readers how many suggestions there are. WCAG 2.2, Status Messages (4.1.3). The demo does this.</li></ul></dd></div>
 <div><dt>Seen in</dt><dd>Google Maps, food delivery address fields, Uber.</dd></div>
 <div><dt>Use it in a real product</dt><dd><a href="https://www.weather.gov/" target="_blank" rel="noopener noreferrer">National Weather Service<span class="k-sr"> (opens in a new tab)</span></a>. Type a city in the forecast box at the top left. Checked on 2026-12-24.</dd></div>
 <div><dt>A picture from a real product</dt><dd><figure class="k-shot"><a href="/pictures/autocomplete-cyberchef.webp"><img src="/pictures/autocomplete-cyberchef.webp" width="243" height="506" loading="lazy" decoding="async" alt="CyberChef: A search field with the word sort. Ten results show below it, and the letters s, o, r and t are bold in each name."><span class="k-sr"> Open the picture at full size</span></a><p data-k-lost hidden>The picture of CyberChef did not load. You may be offline.</p>
@@ -216,7 +217,7 @@ Use something else when:
 - People search with free words, not for one known answer: Search as you type, done right
 Make it work for everyone:
 - Give the field role=&quot;combobox&quot;, and connect it with its list. ARIA APG, Combobox. The demo does this.
-- Tell screen readers how many suggestions there are. WCAG 2.2, Status Messages (4.1.3). The demo does not do this yet.
+- Tell screen readers how many suggestions there are. WCAG 2.2, Status Messages (4.1.3). The demo does this.
 Seen in: Google Maps, food delivery address fields, Uber
 Source: Platform guide, U.S. Web Design System, &quot;Combo box&quot;: &quot;When the number of options is small, you can continue to use a select or radio element.&quot; It backs this warning: &quot;Fields with few options, where radio buttons or a select work better&quot;. https://designsystem.digital.gov/components/combo-box/ (quote found on 24 Dec 2026)
 Browser support: Works in all major browsers (Baseline Widely available). Browsers support every web feature that the site found in this code.
@@ -250,7 +251,7 @@ States to build. In each one, the first part must stay on the screen, and the se
 <h2 class="k-h">Code</h2>
 <fieldset class="k-pick" id="k-pick" hidden><legend>Code for</legend><label><input type="radio" name="k-fw" value="HTML" checked><span>HTML</span></label><label><input type="radio" name="k-fw" value="React"><span>React</span></label><label><input type="radio" name="k-fw" value="Vue"><span>Vue</span></label></fieldset>
 <div data-k-fw="HTML">
-<div class="k-code"><div class="k-ch"><h3>HTML</h3><button type="button" class="k-btn" data-k-copy aria-label="Copy HTML">Copy</button></div><pre tabindex="0" role="region" aria-label="HTML"><code>&lt;div class=&quot;stage s-ac&quot;&gt;&lt;label for=&quot;ac-in&quot;&gt;Deliver to city&lt;/label&gt;&lt;div&gt;&lt;input id=&quot;ac-in&quot; value=&quot;Ba&quot; autocomplete=&quot;off&quot; role=&quot;combobox&quot; aria-expanded=&quot;true&quot; aria-controls=&quot;ac-list&quot; aria-autocomplete=&quot;list&quot;&gt;&lt;ul id=&quot;ac-list&quot; role=&quot;listbox&quot; aria-label=&quot;City suggestions&quot;&gt;&lt;/ul&gt;&lt;/div&gt;&lt;small&gt;Type to search · ↑ ↓ to move · Enter to pick&lt;/small&gt;&lt;/div&gt;</code></pre></div>
+<div class="k-code"><div class="k-ch"><h3>HTML</h3><button type="button" class="k-btn" data-k-copy aria-label="Copy HTML">Copy</button></div><pre tabindex="0" role="region" aria-label="HTML"><code>&lt;div class=&quot;stage s-ac&quot;&gt;&lt;label for=&quot;ac-in&quot;&gt;Deliver to city&lt;/label&gt;&lt;div&gt;&lt;input id=&quot;ac-in&quot; value=&quot;Ba&quot; autocomplete=&quot;off&quot; role=&quot;combobox&quot; aria-expanded=&quot;true&quot; aria-controls=&quot;ac-list&quot; aria-autocomplete=&quot;list&quot;&gt;&lt;ul id=&quot;ac-list&quot; role=&quot;listbox&quot; aria-label=&quot;City suggestions&quot;&gt;&lt;/ul&gt;&lt;/div&gt;&lt;span class=&quot;vh&quot; role=&quot;status&quot;&gt;&lt;/span&gt;&lt;small&gt;Type to search · ↑ ↓ to move · Enter to pick&lt;/small&gt;&lt;/div&gt;</code></pre></div>
 <div class="k-code"><div class="k-ch"><h3>CSS</h3><button type="button" class="k-btn" data-k-copy aria-label="Copy CSS">Copy</button></div><pre tabindex="0" role="region" aria-label="CSS"><code>:root { --body: &quot;Figtree&quot;,system-ui,sans-serif; }
 /* fonts used (all on Google Fonts): Figtree */
 /* the tag styles of your page do not change this demo */
@@ -269,7 +270,8 @@ States to build. In each one, the first part must stay on the screen, and the se
 .s-ac li span { color: #6e6e6e; font-size: 10px; }
 .s-ac li.on,.s-ac li:hover { background: #eef1ff; }
 .s-ac mark { background: none; color: #3557e0; font-weight: 700; }
-.s-ac small { color: #6e6e6e; }</code></pre></div>
+.s-ac small { color: #6e6e6e; }
+.s-ac .vh { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }</code></pre></div>
 <div class="k-code"><div class="k-ch"><h3>JavaScript</h3><button type="button" class="k-btn" data-k-copy aria-label="Copy JavaScript">Copy</button></div><pre tabindex="0" role="region" aria-label="JavaScript"><code>document.querySelectorAll('.s-ac:not([data-started])').forEach(demo =&gt; {
   // An id can be on a page only one time. The second copy gets &quot;-copy2&quot; after each id, the third &quot;-copy3&quot;.
   let copy = 1; while (document.querySelector(`.s-ac[data-started=&quot;${copy}&quot;]`)) copy++;
@@ -299,7 +301,7 @@ States to build. In each one, the first part must stay on the screen, and the se
     i.addEventListener('keydown', e =&gt; {
       if (e.key === 'ArrowDown' || e.key === 'ArrowUp') { e.preventDefault(); if (!f.length) return; if (ul.hidden) ul.hidden = false; else k = (k + (e.key === 'ArrowDown' ? 1 : -1) + f.length) % f.length; mark(); }
       else if (e.key === 'Enter') { e.preventDefault(); if (!ul.hidden) pick(k); } else if (e.key === 'Escape' &amp;&amp; !ul.hidden) { e.preventDefault(); e.stopPropagation(); ul.hidden = true; mark(); } });
-    i.addEventListener('input', r); r();
+    i.addEventListener('input',()=&gt;{r();$('.s-ac [role=status]').textContent=!i.value.trim()?'':f.length===1?'1 city found':(f.length||'No')+' cities found'});r();
   })();
 });</code></pre></div>
 <details class="k-more"><summary>Add the states</summary>
@@ -400,7 +402,7 @@ const cities = [
 export default function App() {
   return (
     &lt;Autocomplete label=&quot;Deliver to city&quot; name=&quot;city&quot; options={cities} defaultValue=&quot;Ba&quot;
-      empty=&quot;No city found. Check the spelling.&quot; hint=&quot;Type to search · ↑ ↓ to move · Enter to pick&quot; /&gt;
+      countText={n =&gt; n === 1 ? '1 city found' : `${n} cities found`} empty=&quot;No city found. Check the spelling.&quot; hint=&quot;Type to search · ↑ ↓ to move · Enter to pick&quot; /&gt;
   );
 }</code></pre></div>
 <div class="k-code"><div class="k-ch"><h3>autocomplete.tsx</h3><button type="button" class="k-btn" data-k-copy aria-label="Copy autocomplete.tsx">Copy</button></div><pre tabindex="0" role="region" aria-label="autocomplete.tsx"><code>// Autocomplete, from kindofui: https://kindofui.vercel.app/patterns/autocomplete
@@ -424,11 +426,13 @@ export type AutocompleteProps = Omit&lt;ComponentProps&lt;'input'&gt;, 'value' |
   onPick?: (option: AutocompleteOption) =&gt; void;
   /** Shows when nothing fits. */
   empty?: string;
+  /** The text for the status line that the eye does not see: how many options are in the list. */
+  countText?: (count: number) =&gt; string;
   hint?: ReactNode;
 };
 
 /** The focus stays in the field. aria-activedescendant tells a screen reader which option is marked. */
-export function Autocomplete({ label, options, value, defaultValue = '', onValueChange, onPick, empty = 'Nothing found. Check the spelling.', hint, id, className = '', ...rest }: AutocompleteProps) {
+export function Autocomplete({ label, options, value, defaultValue = '', onValueChange, onPick, empty = 'Nothing found. Check the spelling.', countText = n =&gt; n === 1 ? '1 suggestion' : `${n} suggestions`, hint, id, className = '', ...rest }: AutocompleteProps) {
   const own = useId();
   const field = id ?? own;
   const [text, setText] = useState(defaultValue);
@@ -484,6 +488,7 @@ export function Autocomplete({ label, options, value, defaultValue = '', onValue
           {!found.length &amp;&amp; &lt;li role=&quot;option&quot; aria-disabled=&quot;true&quot; aria-selected=&quot;false&quot;&gt;{empty}&lt;/li&gt;}
         &lt;/ul&gt;
       &lt;/div&gt;
+      &lt;span className=&quot;vh&quot; role=&quot;status&quot;&gt;{shown &amp;&amp; (found.length ? countText(found.length) : empty)}&lt;/span&gt;
       {hint &amp;&amp; &lt;small&gt;{hint}&lt;/small&gt;}
     &lt;/div&gt;
   );
@@ -503,6 +508,7 @@ export function Autocomplete({ label, options, value, defaultValue = '', onValue
 .kui-autocomplete li.on, .kui-autocomplete li:hover { background: #eef1ff; }
 .kui-autocomplete mark { background: none; color: #3557e0; font-weight: 700; }
 .kui-autocomplete small { color: #6e6e6e; }
+.kui-autocomplete .vh { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
 .kui-autocomplete div { position: relative; }</code></pre></div>
 <p>This is a React 19 component with TypeScript types. It uses only React and plain CSS. The files are yours, so you can change them.</p>
 </div>
@@ -560,7 +566,7 @@ document.querySelectorAll('.s-ac:not([data-started])').forEach(demo => {
     i.addEventListener('keydown', e => {
       if (e.key === 'ArrowDown' || e.key === 'ArrowUp') { e.preventDefault(); if (!f.length) return; if (ul.hidden) ul.hidden = false; else k = (k + (e.key === 'ArrowDown' ? 1 : -1) + f.length) % f.length; mark(); }
       else if (e.key === 'Enter') { e.preventDefault(); if (!ul.hidden) pick(k); } else if (e.key === 'Escape' && !ul.hidden) { e.preventDefault(); e.stopPropagation(); ul.hidden = true; mark(); } });
-    i.addEventListener('input', r); r();
+    i.addEventListener('input',()=>{r();$('.s-ac [role=status]').textContent=!i.value.trim()?'':f.length===1?'1 city found':(f.length||'No')+' cities found'});r();
   })();
 });
 </script>
@@ -629,7 +635,7 @@ function breakBar(stage, id, code) {
   const root = document.createElement('div'); root.className = 'brk'; root.innerHTML = '<div class="brk-bar"><button type="button" class="brk-open" aria-expanded="false">Break it</button></div><p class="brk-say" role="status">Put this demo under stress. The result is measured here, in your browser.</p>';
   const open = root.querySelector('button'), line = root.querySelector('p'); let tool = null, menu = null;
   const load = () => window.kuiBreakIt ? 0 : new Promise((ok, no) => { const s = document.createElement('script'); s.src = '/patterns/break-it.js'; s.onload = ok; s.onerror = () => { s.remove(); no(); }; document.head.append(s); });
-  open.addEventListener('click', async () => { if (!tool) { try { await load(); } catch (_) { root.classList.remove('brk-two'); line.textContent = 'This tool did not load. Check the network, then press the button again.'; return; } root.classList.toggle('brk-two', !!menu); tool = tool || window.kuiBreakIt(stage, id, code, root); } tool(open.ariaExpanded !== 'true'); });
+  open.addEventListener('click', async () => { if (!tool) { try { await load(); } catch (_) { root.classList.remove('brk-two'); line.textContent = 'This tool did not load. Check the network, then press the button again.'; return; } root.classList.toggle('brk-two', !!menu); tool = tool || window.kuiBreakIt(stage, id, () => { const c = code(); return { ...c, css: c.css.replace(/@media \(prefers-reduced-transparency:[^{]*\{[\s\S]*?\n\}\n?/g, '') }; }, root); } tool(open.ariaExpanded !== 'true'); });
   return on => { if (!on) { if (tool) tool(false); if (menu) stage.after(menu); root.remove(); return; }
     menu = stage.parentNode.querySelector('.state-menu'); stage.after(root); if (!menu) return; root.prepend(menu); root.classList.add('brk-two');
     /* "Long text" is in this bar, where it works together with the other stresses. The State menu keeps it in the code and in the prompt */

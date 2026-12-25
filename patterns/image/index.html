@@ -160,7 +160,7 @@ body{margin:0;background:var(--k-bg);color:var(--k-fg);font:400 16px/1.6 Figtree
 
 </div>
 <dl class="k-facts">
-<div><dt>Also called</dt><dd>picture, figure.</dd></div>
+<div><dt>Also called</dt><dd>picture.</dd></div>
 <div><dt>Good for</dt><dd>Pictures that show something that words cannot.</dd></div>
 <div><dt>Watch out</dt><dd>Text inside pictures, and alt text for a picture that is only decoration.</dd></div>
 <div><dt>Use something else when</dt><dd><ul><li>Many pictures are below the first screen: <a href="/patterns/lazyload">Lazy loading (blur-up)</a></li><li>People look at a few pictures one by one: <a href="/patterns/carousel">Carousel / slider</a></li></ul></dd></div>
@@ -174,7 +174,7 @@ body{margin:0;background:var(--k-bg);color:var(--k-fg);font:400 16px/1.6 Figtree
 <div class="k-code"><div class="k-ch"><h3>Prompt</h3><button type="button" class="k-btn" data-k-copy aria-label="Copy Prompt">Copy</button></div><pre tabindex="0" role="region" aria-label="Prompt" class="k-wrap"><code>Build this UI pattern for my app: Image.
 
 What it is: A picture in the page. Its alt text says what people need to know from it, for people who cannot see it. The same words appear when the picture does not load. A caption is different: everyone reads it, so it does not repeat the alt text. The page keeps the space of the picture free, so nothing moves when it arrives.
-Also called: picture, figure
+Also called: picture
 Good for: Pictures that show something that words cannot.
 Watch out: Text inside pictures, and alt text for a picture that is only decoration.
 Use something else when:
@@ -359,7 +359,7 @@ function breakBar(stage, id, code) {
   const root = document.createElement('div'); root.className = 'brk'; root.innerHTML = '<div class="brk-bar"><button type="button" class="brk-open" aria-expanded="false">Break it</button></div><p class="brk-say" role="status">Put this demo under stress. The result is measured here, in your browser.</p>';
   const open = root.querySelector('button'), line = root.querySelector('p'); let tool = null, menu = null;
   const load = () => window.kuiBreakIt ? 0 : new Promise((ok, no) => { const s = document.createElement('script'); s.src = '/patterns/break-it.js'; s.onload = ok; s.onerror = () => { s.remove(); no(); }; document.head.append(s); });
-  open.addEventListener('click', async () => { if (!tool) { try { await load(); } catch (_) { root.classList.remove('brk-two'); line.textContent = 'This tool did not load. Check the network, then press the button again.'; return; } root.classList.toggle('brk-two', !!menu); tool = tool || window.kuiBreakIt(stage, id, code, root); } tool(open.ariaExpanded !== 'true'); });
+  open.addEventListener('click', async () => { if (!tool) { try { await load(); } catch (_) { root.classList.remove('brk-two'); line.textContent = 'This tool did not load. Check the network, then press the button again.'; return; } root.classList.toggle('brk-two', !!menu); tool = tool || window.kuiBreakIt(stage, id, () => { const c = code(); return { ...c, css: c.css.replace(/@media \(prefers-reduced-transparency:[^{]*\{[\s\S]*?\n\}\n?/g, '') }; }, root); } tool(open.ariaExpanded !== 'true'); });
   return on => { if (!on) { if (tool) tool(false); if (menu) stage.after(menu); root.remove(); return; }
     menu = stage.parentNode.querySelector('.state-menu'); stage.after(root); if (!menu) return; root.prepend(menu); root.classList.add('brk-two');
     /* "Long text" is in this bar, where it works together with the other stresses. The State menu keeps it in the code and in the prompt */

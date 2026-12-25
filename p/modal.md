@@ -14,7 +14,7 @@ A modal blocks the page to ask for a decision. A toast is a short message at the
   - The task has several steps or a long form: [Stepper / wizard](stepper.md)
 - **Make it work for everyone:**
   - The title of the dialog is also its name in the code. ARIA APG, Dialog (Modal). The demo does this.
-  - Show Undo long enough for slow readers, and give it role="status". Ten seconds is short for some people. WCAG 2.2, Timing Adjustable (2.2.1) and Status Messages (4.1.3). The demo does only part of this.
+  - Show Undo long enough for slow readers, and give it role="status". Ten seconds is short for some people. WCAG 2.2, Timing Adjustable (2.2.1) and Status Messages (4.1.3). The demo does this.
 - **Seen in:** GitHub delete dialogs, Gmail "Message sent · Undo"
 - **Source (expert advice):** [Nielsen Norman Group, Modal & Nonmodal Dialogs: When (& When Not) to Use Them](https://www.nngroup.com/articles/modal-nonmodal-dialog/#:~:text=Do%20not%20use%20modal%20dialogs%20for%20nonessential%20information): "Do not use modal dialogs for nonessential information". It backs this warning: "Interruptions for things that can wait". Quote found on 2026-12-24.
 - **Source (platform guide):** [Apple, Alerts](https://developer.apple.com/design/human-interface-guidelines/alerts): "Avoid displaying alerts for common, undoable actions, even when they’re destructive." It backs: "For a common action, act at once and offer Undo in the toast". Quote found on 2026-12-24.
@@ -42,7 +42,7 @@ Use something else when:
 - The task has several steps or a long form: Stepper / wizard
 Make it work for everyone:
 - The title of the dialog is also its name in the code. ARIA APG, Dialog (Modal). The demo does this.
-- Show Undo long enough for slow readers, and give it role="status". Ten seconds is short for some people. WCAG 2.2, Timing Adjustable (2.2.1) and Status Messages (4.1.3). The demo does only part of this.
+- Show Undo long enough for slow readers, and give it role="status". Ten seconds is short for some people. WCAG 2.2, Timing Adjustable (2.2.1) and Status Messages (4.1.3). The demo does this.
 Seen in: GitHub delete dialogs, Gmail "Message sent · Undo"
 Source: Expert advice, Nielsen Norman Group, "Modal & Nonmodal Dialogs: When (& When Not) to Use Them": "Do not use modal dialogs for nonessential information". It backs this warning: "Interruptions for things that can wait". https://www.nngroup.com/articles/modal-nonmodal-dialog/ (quote found on 24 Dec 2026) Platform guide, Apple, "Alerts": "Avoid displaying alerts for common, undoable actions, even when they’re destructive." It backs: "For a common action, act at once and offer Undo in the toast". https://developer.apple.com/design/human-interface-guidelines/alerts (quote found on 24 Dec 2026)
 Browser support: Works in all major browsers (Baseline Widely available). Browsers support every web feature that the site found in this code.
@@ -131,6 +131,9 @@ document.querySelectorAll('.s-modal:not([data-started])').forEach(demo => {
     if(e.key==='Tab'){const f=[...moDlg.querySelectorAll('button')],i=f.indexOf(document.activeElement);if(e.shiftKey&&i<=0){e.preventDefault();f[f.length-1].focus()}else if(!e.shiftKey&&i===f.length-1){e.preventDefault();f[0].focus()}}});
   const moHide=()=>{clearTimeout(tt);const had=toast.contains(document.activeElement);toast.hidden=true;if(had)moOpen.focus()};
   const moUndo=$('#mo-undo'),moMsg=toast.firstChild;
-  $('#mo-del').addEventListener('click',()=>{ov.hidden=true;moDlg.removeAttribute('aria-modal');moMsg.nodeValue='Project deleted';moUndo.hidden=false;toast.hidden=false;moUndo.focus();clearTimeout(tt);tt=setTimeout(moHide,10000)});
+  $('#mo-del').addEventListener('click',()=>{ov.hidden=true;moDlg.removeAttribute('aria-modal');moMsg.nodeValue='Project deleted';moUndo.hidden=false;toast.hidden=false;moUndo.focus()});
+  const moWait=()=>{if(moUndo.hidden)return;clearTimeout(tt);if(!toast.hidden&&!toast.matches(':hover')&&!toast.contains(document.activeElement))tt=setTimeout(moHide,10000)};   // the 10 seconds stand still while the focus or the pointer is on the message
+  toast.addEventListener('pointerenter',()=>{if(!moUndo.hidden)clearTimeout(tt)});toast.addEventListener('pointerleave',moWait);toast.addEventListener('focusout',()=>setTimeout(moWait));
+  moUndo.addEventListener('click',()=>{clearTimeout(tt);moMsg.nodeValue='Project restored';moOpen.focus();moUndo.hidden=true;tt=setTimeout(()=>{toast.hidden=true},4000)});   // R-12: Undo says what happened in the same status toast, then focus returns to the button that started it
 });
 ```

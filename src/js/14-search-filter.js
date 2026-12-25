@@ -15,7 +15,7 @@ const qi = $('#q'), res = $('#res'), nores = $('#nores'); let filt = 'all';
 /* The ranking code between the "ranking: start" and "ranking: end" comments also runs in skills/kindofui/scripts/kindofui.cjs (scripts/agent-tool.cjs copies it).
    It must not touch the page: it uses only IDX, AKA_KEYS, SAY and the names list. 26-names-search.js has two more such parts. */
 /* ranking: start */
-const SYN = { 'bottom sheet': ['drawer'], 'side sheet': ['drawer'], sheet: ['drawer'], spinner: ['loader', 'spinner'], loading: ['loading', 'loader', 'skeleton'], 'dark mode': ['dark'], select: ['dropdown', 'select'], toggle: ['switch', 'toggle'], wizard: ['stepper'], slider: ['carousel', 'slider'], 'command palette': ['command'], otp: ['otp'], '2fa': ['verification'], login: ['login', 'sign'], signin: ['login', 'sign'], 'sign in': ['login', 'sign in'], a11y: ['accessibility'], swr: ['last known'], 'stale while revalidate': ['last known'], cls: ['layout shift'], 'layout shift': ['reserve space', 'layout shift'] };
+const SYN = { __proto__: null,   /* a visitor may type "constructor" */ 'bottom sheet': ['drawer'], 'side sheet': ['drawer'], sheet: ['drawer'], spinner: ['loader', 'spinner'], loading: ['loading', 'loader', 'skeleton'], 'dark mode': ['dark'], select: ['dropdown', 'select'], toggle: ['switch', 'toggle'], wizard: ['stepper'], slider: ['carousel', 'slider'], 'command palette': ['command'], otp: ['otp'], '2fa': ['verification'], login: ['login', 'sign'], signin: ['login', 'sign'], 'sign in': ['login', 'sign in'], a11y: ['accessibility'], swr: ['last known'], 'stale while revalidate': ['last known'], cls: ['layout shift'], 'layout shift': ['reserve space', 'layout shift'] };
 const norm = t => String(t).toLowerCase().normalize('NFKD').replace(/[\u0300-\u036f]/g, '').replace(/&amp;|&/g, ' and ');
 /* "Also called": other names in common use for a card's pattern (research T4: people know the look, not the name). Card id: { pattern: [its other names] }.
    One list for the visible line and for search, so they cannot disagree: a name here is searched as strongly as the card's title, "pop-up", "popup" and "pop up"
@@ -46,8 +46,8 @@ const AKA = {
   badge: { badge: ['status label', 'notification count', 'lozenge'] },
   avatar: { avatar: ['profile picture', 'user icon'] },
   list: { list: ['list group'], divider: ['separator', 'horizontal rule'] },
-  image: { image: ['picture', 'figure'] },
-  treeview: { 'tree view': ['file tree', 'folder tree', 'outline view'] },
+  image: { image: ['picture'] },
+  treeview: { 'tree view': ['file tree', 'folder tree'] },
   toolbar: { toolbar: ['action bar', 'tool strip'] },
   splitbtn: { 'split button': ['combo button'] },
   numstep: { 'number stepper': ['number input', 'spinbutton', 'quantity selector'] },
@@ -106,6 +106,9 @@ const AKA = {
   staledata: { 'stale data mark': ['out-of-date data', 'data freshness', 'last updated time'] },
   zerobase: { 'bar chart from zero': ['zero baseline', 'truncated axis', 'broken axis'] },
   /* Charts A */
+  aero: { 'windows aero': ['aero glass'] },
+  frutiger: { 'frutiger aero': ['web 2.0 gloss'] },
+  vernacular: { 'vernacular web': ['amateur web'] },
   barchart: { 'bar chart': ['bar graph', 'column chart', 'clustered bar chart', 'grouped bar chart'] },
   linechart: { 'line chart': ['line graph'] },
   stackedbar: { 'stacked bar chart': ['stacked column chart'] },

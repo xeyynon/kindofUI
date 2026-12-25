@@ -5,9 +5,11 @@
 .kui-sidebar.sb { background: #3f0e40; color: #d7c6d8; display: grid; align-content: start; gap: 3px; padding: 12px 10px; overflow-y: auto; --ring: #fff; }
 .kui-sidebar.sb b { color: #fff; font-size: 13px; margin-bottom: 8px; }
 .kui-sidebar.sb small { font-size: 10px; text-transform: uppercase; letter-spacing: .08em; opacity: .7; margin-top: 8px; }
+.kui-sidebar.sb ul, .kui-sidebar.sb li { display: grid; gap: 3px; margin: 0; padding: 0; list-style: none; }
+.kui-sidebar.sb a { color: inherit; text-decoration: none; padding: 3px 6px; border-radius: 4px; display: block; }
+.kui-sidebar.sb a.on { background: #1164a3; color: #fff; }
+.kui-sidebar.sb { --ring: #fff; }
 .kui-sidebar small { display: block; padding: 0 6px; }
-.kui-sidebar ul { display: grid; gap: 3px; margin: 3px 0 0; padding: 0; list-style: none; }
-.kui-sidebar a { display: block; padding: 3px 6px; border-radius: 4px; color: inherit; text-decoration: none; }
-.kui-sidebar a:hover { background: rgba(255,255,255,.12); }
-.kui-sidebar a:focus-visible { outline: 2px solid #fff; outline-offset: -2px; }
-.kui-sidebar a.on { background: #1164a3; color: #fff; }
+.kui-sidebar.sb ul { margin: 3px 0 0; }
+.kui-sidebar.sb a:hover { background: rgba(255,255,255,.12); }
+.kui-sidebar.sb a:focus-visible { outline: 2px solid #fff; outline-offset: -2px; }

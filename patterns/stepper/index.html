@@ -112,6 +112,7 @@ body{margin:0;background:var(--k-bg);color:var(--k-fg);font:400 16px/1.6 Figtree
 .s-step .acts button { border: 1px solid #cfd5de; background: #fff; border-radius: 6px; padding: 6px 14px; }
 .s-step .acts button.pri { background: #3557e0; border-color: #3557e0; color: #fff; }
 .s-step .acts button:disabled { opacity: .4; cursor: default; }
+.s-step .vh { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
 
 </style>
 <style>
@@ -151,6 +152,7 @@ body{margin:0;background:var(--k-bg);color:var(--k-fg);font:400 16px/1.6 Figtree
 <div class="stage s-step" id="stp">
     <ol><li><i>1</i>Cart</li><li><i>2</i>Address</li><li><i>3</i>Payment</li><li><i>4</i>Done</li></ol>
     <div class="pane" id="stp-pane"></div>
+    <span class="vh" id="stp-say" role="status"></span>
     <div class="acts"><button id="stp-back">Back</button><button class="pri" id="stp-next">Next</button></div>
   </div>
 
@@ -160,7 +162,7 @@ body{margin:0;background:var(--k-bg);color:var(--k-fg);font:400 16px/1.6 Figtree
 <div><dt>Watch out</dt><dd>Short forms that fit on one screen.</dd></div>
 <div><dt>Use something else when</dt><dd><ul><li>The form fits on one screen: <a href="/patterns/formlayout">Form layout</a></li><li>People can take the parts in any order: <a href="/patterns/tabs">Tabs &amp; segmented control</a></li><li>The steps happened already: <a href="/patterns/timeline">Timeline</a></li></ul></dd></div>
 <div><dt>Compared side by side</dt><dd><a href="/guides/breadcrumbs-or-stepper">Breadcrumbs or stepper?</a>, <a href="/guides/stepper-or-timeline">Stepper or timeline?</a>, <a href="/guides/show-more-settings-or-a-step-by-step-wizard">Show more settings or a step-by-step wizard?</a></dd></div>
-<div><dt>Make it work for everyone</dt><dd><ul><li>Move the focus to the new step, or tell screen readers its name and number. WCAG 2.2, Focus Order (2.4.3) and Status Messages (4.1.3). The demo does not do this yet.</li><li>Do not ask again for something that people entered in an earlier step. WCAG 2.2, Redundant Entry (3.3.7).</li></ul></dd></div>
+<div><dt>Make it work for everyone</dt><dd><ul><li>Move the focus to the new step, or tell screen readers its name and number. WCAG 2.2, Focus Order (2.4.3) and Status Messages (4.1.3). The demo does this.</li><li>Do not ask again for something that people entered in an earlier step. WCAG 2.2, Redundant Entry (3.3.7).</li></ul></dd></div>
 <div><dt>Based on</dt><dd>Baymard, progress indicators in checkout; NN/g on wizards.</dd></div>
 <div><dt>Source</dt><dd>Platform guide, <a href="https://designsystem.digital.gov/components/step-indicator/#:~:text=If%20a%20form%20or%20process%20has%20fewer%20than%20three%20sections">U.S. Web Design System, Step indicator</a>: “If a form or process has fewer than three sections, don’t use a step indicator.” It backs this warning: “Short forms that fit on one screen”. Quote found on 24 Dec 2026.</dd></div>
 <div><dt>Browser support</dt><dd>Works in all major browsers (Baseline Widely available). Browsers support every web feature that the site found in this code.</dd></div>
@@ -176,7 +178,7 @@ Use something else when:
 - People can take the parts in any order: Tabs &amp; segmented control
 - The steps happened already: Timeline
 Make it work for everyone:
-- Move the focus to the new step, or tell screen readers its name and number. WCAG 2.2, Focus Order (2.4.3) and Status Messages (4.1.3). The demo does not do this yet.
+- Move the focus to the new step, or tell screen readers its name and number. WCAG 2.2, Focus Order (2.4.3) and Status Messages (4.1.3). The demo does this.
 - Do not ask again for something that people entered in an earlier step. WCAG 2.2, Redundant Entry (3.3.7).
 Based on: Baymard, progress indicators in checkout; NN/g on wizards
 Source: Platform guide, U.S. Web Design System, &quot;Step indicator&quot;: &quot;If a form or process has fewer than three sections, don’t use a step indicator.&quot; It backs this warning: &quot;Short forms that fit on one screen&quot;. https://designsystem.digital.gov/components/step-indicator/ (quote found on 24 Dec 2026)
@@ -198,6 +200,7 @@ Use the kindofui reference code below for the look and behaviour. Adapt it to my
 <div class="k-code"><div class="k-ch"><h3>HTML</h3><button type="button" class="k-btn" data-k-copy aria-label="Copy HTML">Copy</button></div><pre tabindex="0" role="region" aria-label="HTML"><code>&lt;div class=&quot;stage s-step&quot; id=&quot;stp&quot;&gt;
     &lt;ol&gt;&lt;li&gt;&lt;i&gt;1&lt;/i&gt;Cart&lt;/li&gt;&lt;li&gt;&lt;i&gt;2&lt;/i&gt;Address&lt;/li&gt;&lt;li&gt;&lt;i&gt;3&lt;/i&gt;Payment&lt;/li&gt;&lt;li&gt;&lt;i&gt;4&lt;/i&gt;Done&lt;/li&gt;&lt;/ol&gt;
     &lt;div class=&quot;pane&quot; id=&quot;stp-pane&quot;&gt;&lt;/div&gt;
+    &lt;span class=&quot;vh&quot; id=&quot;stp-say&quot; role=&quot;status&quot;&gt;&lt;/span&gt;
     &lt;div class=&quot;acts&quot;&gt;&lt;button id=&quot;stp-back&quot;&gt;Back&lt;/button&gt;&lt;button class=&quot;pri&quot; id=&quot;stp-next&quot;&gt;Next&lt;/button&gt;&lt;/div&gt;
   &lt;/div&gt;</code></pre></div>
 <div class="k-code"><div class="k-ch"><h3>CSS</h3><button type="button" class="k-btn" data-k-copy aria-label="Copy CSS">Copy</button></div><pre tabindex="0" role="region" aria-label="CSS"><code>/* the tag styles of your page do not change this demo */
@@ -218,7 +221,8 @@ Use the kindofui reference code below for the look and behaviour. Adapt it to my
 .s-step .acts { display: flex; justify-content: space-between; }
 .s-step .acts button { border: 1px solid #cfd5de; background: #fff; border-radius: 6px; padding: 6px 14px; }
 .s-step .acts button.pri { background: #3557e0; border-color: #3557e0; color: #fff; }
-.s-step .acts button:disabled { opacity: .4; cursor: default; }</code></pre></div>
+.s-step .acts button:disabled { opacity: .4; cursor: default; }
+.s-step .vh { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }</code></pre></div>
 <div class="k-code"><div class="k-ch"><h3>JavaScript</h3><button type="button" class="k-btn" data-k-copy aria-label="Copy JavaScript">Copy</button></div><pre tabindex="0" role="region" aria-label="JavaScript"><code>document.querySelectorAll('.s-step:not([data-started])').forEach(demo =&gt; {
   // An id can be on a page only one time. The second copy gets &quot;-copy2&quot; after each id, the third &quot;-copy3&quot;.
   let copy = 1; while (document.querySelector(`.s-step[data-started=&quot;${copy}&quot;]`)) copy++;
@@ -231,8 +235,8 @@ Use the kindofui reference code below for the look and behaviour. Adapt it to my
   // stepper
   const sp=['Cart: 2 items · ₹1,840','Deliver to: 14 MG Road, Pune 411001','Pay with: UPI · name@okbank','Order placed. Arriving Thursday.'];
   let si=1;const sli=$$('#stp li'),pane=$('#stp-pane'),bk=$('#stp-back'),nx=$('#stp-next');
-  function rs(){sli.forEach((l,i)=&gt;{l.className=i&lt;si?'done':i===si?'cur':'';l.querySelector('i').textContent=i&lt;si?'✓':i+1});pane.textContent=sp[si];bk.disabled=si===0;nx.textContent=si===3?'Start over':si===2?'Place order':'Next'}
-  nx.addEventListener('click',e=&gt;{if(e.detail&gt;1)return;si=si===3?0:si+1;rs()});bk.addEventListener('click',e=&gt;{if(e.detail&gt;1)return;if(si&gt;0){si--;rs();if(!si)nx.focus()}});rs();
+  function rs(say){sli.forEach((l,i)=&gt;{l.className=i&lt;si?'done':i===si?'cur':'';if(i===si)l.setAttribute('aria-current','step');else l.removeAttribute('aria-current');l.querySelector('i').textContent=i&lt;si?'✓':i+1});pane.textContent=sp[si];if(say)$('#stp-say').textContent=`Step ${si+1} of ${sp.length}, ${sli[si].lastChild.textContent}. ${sp[si]}`;bk.disabled=si===0;nx.textContent=si===3?'Start over':si===2?'Place order':'Next'}
+  nx.addEventListener('click',e=&gt;{if(e.detail&gt;1)return;si=si===3?0:si+1;rs(true)});bk.addEventListener('click',e=&gt;{if(e.detail&gt;1)return;if(si&gt;0){si--;rs(true);if(!si)nx.focus()}});rs();
 });</code></pre></div>
 </div>
 <div data-k-fw="React" hidden>
@@ -373,8 +377,8 @@ document.querySelectorAll('.s-step:not([data-started])').forEach(demo => {
   // stepper
   const sp=['Cart: 2 items · ₹1,840','Deliver to: 14 MG Road, Pune 411001','Pay with: UPI · name@okbank','Order placed. Arriving Thursday.'];
   let si=1;const sli=$$('#stp li'),pane=$('#stp-pane'),bk=$('#stp-back'),nx=$('#stp-next');
-  function rs(){sli.forEach((l,i)=>{l.className=i<si?'done':i===si?'cur':'';l.querySelector('i').textContent=i<si?'✓':i+1});pane.textContent=sp[si];bk.disabled=si===0;nx.textContent=si===3?'Start over':si===2?'Place order':'Next'}
-  nx.addEventListener('click',e=>{if(e.detail>1)return;si=si===3?0:si+1;rs()});bk.addEventListener('click',e=>{if(e.detail>1)return;if(si>0){si--;rs();if(!si)nx.focus()}});rs();
+  function rs(say){sli.forEach((l,i)=>{l.className=i<si?'done':i===si?'cur':'';if(i===si)l.setAttribute('aria-current','step');else l.removeAttribute('aria-current');l.querySelector('i').textContent=i<si?'✓':i+1});pane.textContent=sp[si];if(say)$('#stp-say').textContent=`Step ${si+1} of ${sp.length}, ${sli[si].lastChild.textContent}. ${sp[si]}`;bk.disabled=si===0;nx.textContent=si===3?'Start over':si===2?'Place order':'Next'}
+  nx.addEventListener('click',e=>{if(e.detail>1)return;si=si===3?0:si+1;rs(true)});bk.addEventListener('click',e=>{if(e.detail>1)return;if(si>0){si--;rs(true);if(!si)nx.focus()}});rs();
 });
 </script>
 <script>
@@ -386,7 +390,7 @@ function breakBar(stage, id, code) {
   const root = document.createElement('div'); root.className = 'brk'; root.innerHTML = '<div class="brk-bar"><button type="button" class="brk-open" aria-expanded="false">Break it</button></div><p class="brk-say" role="status">Put this demo under stress. The result is measured here, in your browser.</p>';
   const open = root.querySelector('button'), line = root.querySelector('p'); let tool = null, menu = null;
   const load = () => window.kuiBreakIt ? 0 : new Promise((ok, no) => { const s = document.createElement('script'); s.src = '/patterns/break-it.js'; s.onload = ok; s.onerror = () => { s.remove(); no(); }; document.head.append(s); });
-  open.addEventListener('click', async () => { if (!tool) { try { await load(); } catch (_) { root.classList.remove('brk-two'); line.textContent = 'This tool did not load. Check the network, then press the button again.'; return; } root.classList.toggle('brk-two', !!menu); tool = tool || window.kuiBreakIt(stage, id, code, root); } tool(open.ariaExpanded !== 'true'); });
+  open.addEventListener('click', async () => { if (!tool) { try { await load(); } catch (_) { root.classList.remove('brk-two'); line.textContent = 'This tool did not load. Check the network, then press the button again.'; return; } root.classList.toggle('brk-two', !!menu); tool = tool || window.kuiBreakIt(stage, id, () => { const c = code(); return { ...c, css: c.css.replace(/@media \(prefers-reduced-transparency:[^{]*\{[\s\S]*?\n\}\n?/g, '') }; }, root); } tool(open.ariaExpanded !== 'true'); });
   return on => { if (!on) { if (tool) tool(false); if (menu) stage.after(menu); root.remove(); return; }
     menu = stage.parentNode.querySelector('.state-menu'); stage.after(root); if (!menu) return; root.prepend(menu); root.classList.add('brk-two');
     /* "Long text" is in this bar, where it works together with the other stresses. The State menu keeps it in the code and in the prompt */

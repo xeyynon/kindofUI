@@ -34,8 +34,8 @@ document.querySelectorAll('.s-3d:not([data-started])').forEach(demo => {
   const $ = (s, r = demo) => r.querySelector(s), $$ = (s, r = demo) => [...r.querySelectorAll(s)];
 
   // 3D card tilt
-  (() => { const st = demo, cd = $('.s-3d .cd');
-    st.addEventListener('pointermove', e => { const r = st.getBoundingClientRect(), x = (e.clientX - r.left) / r.width - .5, y = (e.clientY - r.top) / r.height - .5;
+  (() => { const st = demo, cd = $('.s-3d .cd'), calm = matchMedia('(prefers-reduced-motion:reduce)');
+    st.addEventListener('pointermove', e => { if (calm.matches) return; const r = st.getBoundingClientRect(), x = (e.clientX - r.left) / r.width - .5, y = (e.clientY - r.top) / r.height - .5;
       cd.style.transform = `rotateX(${(-y * 34).toFixed(1)}deg) rotateY(${(x * 40).toFixed(1)}deg)`; cd.style.setProperty('--gx', ((x + .5) * 100).toFixed(0) + '%'); });
     st.addEventListener('pointerleave', () => { cd.style.transform = ''; cd.style.removeProperty('--gx'); });
   })();

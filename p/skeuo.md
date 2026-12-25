@@ -13,6 +13,7 @@ Digital objects copy real materials: leather, wood, paper, brushed metal. The sw
   - You want soft shapes, with no leather or wood: [Claymorphism](clay.md)
 - **Make it work for everyone:**
   - Build a drawn switch as a real button with a name and a state. WCAG 2.2, Name, Role, Value (4.1.2). The demo does this.
+- **Lowest text contrast in this demo:** 4 to 1 (rule: 4.5). This text is under the rule: "Wi‑Fi" (4 to 1). Measured with nothing pressed, at 1280 and 390 px, in Chromium 158 on Windows, 25 December 2026.
 - **Seen in:** iOS 1 to 6, old Notes and Calendar apps, audio plugins
 - **Use it in a real product:** [Webamp](https://webamp.org/). Press Play, then drag the volume bar. Checked on 2026-12-24.
 - **Source (expert advice):** [Nielsen Norman Group, Skeuomorphism](https://www.nngroup.com/articles/skeuomorphism/#:~:text=these%20detailed%20skeuomorphic%20designs%20began%20to%20feel%20outdated%20and%20cumbersome): "these detailed skeuomorphic designs began to feel outdated and cumbersome". It backs this warning: "it dates quickly and adds noise". Quote found on 2026-12-24.
@@ -30,6 +31,7 @@ Use something else when:
 - You want soft shapes, with no leather or wood: Claymorphism
 Make it work for everyone:
 - Build a drawn switch as a real button with a name and a state. WCAG 2.2, Name, Role, Value (4.1.2). The demo does this.
+Lowest text contrast in this demo: 4 to 1 (rule: 4.5). This text is under the rule: "Wi‑Fi" (4 to 1). Measured with nothing pressed, at 1280 and 390 px, in Chromium 158 on Windows, 25 December 2026.
 Seen in: iOS 1 to 6, old Notes and Calendar apps, audio plugins
 Source: Expert advice, Nielsen Norman Group, "Skeuomorphism": "these detailed skeuomorphic designs began to feel outdated and cumbersome". It backs this warning: "it dates quickly and adds noise". https://www.nngroup.com/articles/skeuomorphism/ (quote found on 24 Dec 2026)
 Browser support: Works in all major browsers (Baseline Widely available). Browsers support every web feature that the site found in this code.

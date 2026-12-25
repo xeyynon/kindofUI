@@ -12,8 +12,8 @@
 .kui-aurora .ti { font: 800 32px/1 var(--display); margin: 0; letter-spacing: -.02em; }
 .kui-aurora p { margin: 0; font-size: 13px; opacity: .8; }
 .kui-aurora button { border: 0; background: #fff; color: #070b1a; padding: 9px 18px; border-radius: 999px; font-weight: 700; }
-@keyframes kui-aurora-drift { to{transform:translate(40px,30px) scale(1.15)} }
-.kui-aurora button:focus-visible { outline: 3px solid #8aa2ff; outline-offset: 2px; }
-@media (prefers-reduced-motion: reduce) {
+@media (prefers-reduced-motion:reduce) {
   .kui-aurora .blob { animation: none; }
 }
+@keyframes kui-aurora-drift { to{transform:translate(40px,30px) scale(1.15)} }
+.kui-aurora button:focus-visible { outline: 3px solid #8aa2ff; outline-offset: 2px; }

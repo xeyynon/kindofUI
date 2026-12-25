@@ -122,13 +122,13 @@ body{margin:0;background:var(--k-bg);color:var(--k-fg);font:400 16px/1.6 Figtree
 <h2 class="k-h" id="k-a">Glassmorphism</h2>
 <div class="k-demo" role="group" aria-label="Live demo: Glassmorphism"><kui-glass></kui-glass></div>
 <p class="k-to"><a href="/patterns/glass">Code and full advice: Glassmorphism</a></p>
-<p class="k-only">The field, the button and the switch under the picture are only on this page. The copied code leaves this out.</p>
+<p class="k-only">The ball and its slider are only on this page. The copied code leaves this out.</p>
 </section>
 <section aria-labelledby="k-b">
 <h2 class="k-h" id="k-b">Liquid Glass</h2>
 <div class="k-demo" role="group" aria-label="Live demo: Liquid Glass"><kui-liquidglass></kui-liquidglass></div>
 <p class="k-to"><a href="/patterns/liquidglass">Code and full advice: Liquid Glass</a></p>
-<p class="k-only">The field, the button and the switch under the picture are only on this page. The copied code leaves this out.</p>
+<p class="k-only">The ball, its slider and the bend in the glass are only on this page. The copied code leaves this out.</p>
 </section>
 </div>
 <noscript><p>The two demos need JavaScript.</p></noscript>
@@ -187,7 +187,7 @@ body{margin:0;background:var(--k-bg);color:var(--k-fg);font:400 16px/1.6 Figtree
 {
 const html = `
 <div class="stage s-glass center">
-    <span class="orb o1"></span><span class="orb o2"></span>
+    <span class="orb o1"></span><span class="orb o2"></span><i class="ball3"></i>
     <div class="card">
       <div style="font-size:12px;opacity:.85">Mumbai</div>
       <div class="temp">29°</div>
@@ -196,12 +196,7 @@ const html = `
     </div>
   </div>
 
-<form class="lk" novalidate>
-  <div class="f"><label for="lk-n">Your name</label><input id="lk-n" autocomplete="off" aria-describedby="lk-s"></div>
-  <button type="submit" class="go">Save</button>
-  <button type="button" class="sw" role="switch" aria-checked="false"><i></i>Reminders</button>
-  <p id="lk-s" role="status">Nothing is saved yet.</p>
-</form>
+<div class="bar3"><label>Move the ball<input type="range" min="0" max="100" value="40"></label><p role="status">Where the glass covers the ball, its stripes turn into soft color. No sharp line runs through the words.</p></div>
 `;
 
 const css = `
@@ -230,47 +225,51 @@ const css = `
 @supports not ((backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px))) {
   .s-glass .card { background: rgba(255,255,255,.3); }
 }
-.lk, .lk * { box-sizing: border-box; }
-.lk { --bg: #fff; --ink: #1f2430; --line: #767d8a; --fill: #1f2430; --on: #fff; --r: 6px; --ring: #3557e0; margin: 0; padding: 16px; display: flex; flex-wrap: wrap; align-items: end; gap: 12px; background: var(--bg); color: var(--ink); font: 14px/1.4 system-ui, sans-serif; }
-.lk .f { flex: 1 1 150px; min-width: 0; display: grid; gap: 4px; }
-.lk label { font-size: 13px; }
-.lk input { width: 100%; min-height: 40px; padding: 6px 10px; border: 1px solid var(--line); border-radius: var(--r); background: var(--field, var(--bg)); color: var(--ink); font: inherit; }
-.lk button { min-height: 40px; padding: 6px 14px; border: 0; border-radius: var(--r); background: var(--fill); color: var(--on); font: inherit; font-weight: 600; cursor: pointer; }
-.lk .sw { display: inline-flex; align-items: center; gap: 8px; padding: 6px 2px; background: none; color: var(--ink); font-weight: 400; box-shadow: none; }
-.lk .sw i { width: 40px; height: 24px; flex: none; border: 2px solid var(--ink); border-radius: 12px; display: flex; align-items: center; padding: 0 3px; }
-.lk .sw i::before { content: ""; width: 14px; height: 14px; border-radius: 50%; background: var(--ink); }
-.lk .sw[aria-checked="true"] i { justify-content: flex-end; background: var(--fill); border-color: var(--fill); }
-.lk .sw[aria-checked="true"] i::before { background: var(--on); }
-.lk :focus-visible { outline: 2px solid var(--ring); outline-offset: 2px; }
-.lk p { flex-basis: 100%; margin: 0; font-size: 13px; }
-.lk { --bg: #191d3a; --ink: #fff; --line: rgba(255,255,255,.6); --fill: rgba(255,255,255,.22); --ring: #fff; --r: 12px; --field: rgba(255,255,255,.12); }
-.lk input, .lk .go { border: 1px solid var(--line); backdrop-filter: blur(16px); -webkit-backdrop-filter: blur(16px); }
-.lk .go:hover { background: rgba(255,255,255,.3); }
-.lk .go:active { background: rgba(255,255,255,.12); }
+.bar3, .bar3 * { box-sizing: border-box; }
+.bar3 { padding: 12px 16px 14px; border-top: 1px solid #dfe3ea; background: #fff; color: #1f2430; font: 13px/1.45 system-ui, sans-serif; display: grid; gap: 8px; }
+.bar3 div { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+.bar3 b { font-weight: 600; margin-right: 4px; }
+.bar3 button { min-height: 36px; padding: 6px 12px; border: 1px solid #767d8a; border-radius: 6px; background: #fff; color: #1f2430; font: inherit; cursor: pointer; }
+.bar3 button:hover { background: #f3f4f7; }
+.bar3 button[aria-pressed="true"] { background: #1f2430; border-color: #1f2430; color: #fff; }
+.bar3 button:focus-visible { outline: 2px solid #3557e0; outline-offset: 2px; }
+.bar3 p { margin: 0; min-height: 38px; }
+
+.bar3 label { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 12px; font-weight: 600; }
+.bar3 input { flex: 1 1 150px; min-width: 0; min-height: 28px; margin: 0; accent-color: #1f2430; }
+.bar3 input:focus-visible { outline: 2px solid #3557e0; outline-offset: 2px; }
+.ball3 { position: absolute; left: 0; top: 0; width: 72px; height: 72px; margin: -36px 0 0 -36px; border-radius: 50%; background: repeating-linear-gradient(90deg, #14104a 0 8px, #ffe14d 8px 16px); }
+
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}}
 `;
 
 // The script of the pattern, the same as on its page. Here, "document" is only this copy.
-function start(document) {
+function start(document, ResizeObserver) {
 
 (() => {
-  const form = document.querySelector('.lk'), field = document.querySelector('#lk-n'), say = document.querySelector('#lk-s'), sw = document.querySelector('.lk .sw'), stage = document.querySelector('.stage');
-  const on = () => sw.getAttribute('aria-checked') === 'true';
-  form.addEventListener('submit', e => { e.preventDefault(); const n = field.value.trim();
-    if (!n) { field.setAttribute('aria-invalid', 'true'); say.textContent = 'Type a name first.'; field.focus(); return; }
-    field.removeAttribute('aria-invalid'); say.textContent = 'Saved for ' + n + '. Reminders are ' + (on() ? 'on.' : 'off.'); });
-  sw.addEventListener('click', () => { sw.setAttribute('aria-checked', String(!on())); say.textContent = 'Reminders are ' + (on() ? 'on.' : 'off.'); });
-  // the buttons and links in the picture above belong to an example page
-  stage.addEventListener('click', e => { const b = e.target.closest('button:not([data-toggle]):not([role=switch]), a'); if (b) say.textContent = 'This is a part of the picture. Press the controls here.'; });
+  const all = s => [...document.querySelectorAll(s)], bs = all('.bar3 button'), say = document.querySelector('.bar3 p'), one = b => bs.forEach(x => x.setAttribute('aria-pressed', String(x === b)));
+  // a part that scrolls on a phone also scrolls with the arrow keys
+  const keys = (e, name) => { if (e.scrollWidth > e.clientWidth + 1 || e.scrollHeight > e.clientHeight + 1) { e.tabIndex = 0; e.setAttribute('role', 'region'); e.setAttribute('aria-label', name); } };
+  const st = document.querySelector('.s-glass'), panel = st.querySelector('.card'), range = document.querySelector('.bar3 input'), text = ["Where the glass covers the ball, its stripes turn into soft color. No sharp line runs through the words.","The ball is not behind the glass now. Here it has sharp stripes."];
+  const move = () => { const p = panel.getBoundingClientRect(), s = st.getBoundingClientRect(), x = -20 + (s.width + 40) * range.value / 100, y = p.top - s.top + st.scrollTop + p.height / 2;
+    all('.ball3').forEach(b => { b.style.left = x + 'px'; b.style.top = y + 'px'; }); lens(p, s);
+    const under = x + 36 > p.left - s.left && x - 36 < p.right - s.left, t = text[under ? 0 : 1]; if (say.textContent !== t) say.textContent = t; };
+
+  const lens = () => {}, p = panel.getBoundingClientRect(), s = st.getBoundingClientRect();
+  range.value = Math.round((p.right - s.left + 20) / (s.width + 40) * 100); /* the ball starts half behind the glass */
+  range.addEventListener('input', move); new ResizeObserver(move).observe(st); move();
 })();
 }
 
 // What the script gets. All of it stops when "signal" stops.
 function own(root, signal) {
+  const watchers = new Set(); signal.addEventListener('abort', () => watchers.forEach(w => w.disconnect()));
   return [
     {
-      querySelector: s => root.querySelector(s)
-    }
+      querySelector: s => root.querySelector(s),
+      querySelectorAll: s => root.querySelectorAll(s)
+    },
+    function (run, options) { const w = new ResizeObserver(run, options); watchers.add(w); return w; }
   ];
 }
 
@@ -295,19 +294,14 @@ if (globalThis.customElements && !customElements.get('kui-glass')) customElement
 // Use it as <kui-liquidglass></kui-liquidglass>. To change the text or the look, edit "html" and "css" below, then reload the page.
 {
 const html = `
-<div class="stage s-lg">
+<div class="stage s-lg"><i class="ball3"></i>
     <div class="hd"><small>Lisbon · 6:42 PM</small><b>Golden hour at the Miradouro</b></div>
-    <div class="gl np"><i class="art"></i><span class="ti"><b>Harbour Lights</b><small>The Tram Line</small></span><span>❚❚</span></div>
+    <div class="gl np"><span class="lens3" aria-hidden="true"><span class="s-lg"><i class="ball3"></i></span></span><i class="art"></i><span class="ti"><b>Harbour Lights</b><small>The Tram Line</small></span><span role="img" aria-label="Pause">❚❚</span></div>
     <div class="gl bar2"><span class="on">⌂<small>Home</small></span><span>♫<small>Library</small></span><span>◎<small>Radio</small></span></div>
-    <div class="gl srch">⌕</div>
+    <div class="gl srch" role="img" aria-label="Search">⌕</div>
   </div>
 
-<form class="lk" novalidate>
-  <div class="f"><label for="lk-n">Your name</label><input id="lk-n" autocomplete="off" aria-describedby="lk-s"></div>
-  <button type="submit" class="go">Save</button>
-  <button type="button" class="sw" role="switch" aria-checked="false"><i></i>Reminders</button>
-  <p id="lk-s" role="status">Nothing is saved yet.</p>
-</form>
+<div class="bar3"><label>Move the ball<input type="range" min="0" max="100" value="40"></label><p role="status">The stripes stay sharp and get wider in the glass. The words on them are harder to read.</p></div>
 `;
 
 const css = `
@@ -336,49 +330,55 @@ const css = `
 @supports not ((backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px))) {
   .s-lg .gl { background: rgba(255,255,255,.28); }
 }
-.lk, .lk * { box-sizing: border-box; }
-.lk { --bg: #fff; --ink: #1f2430; --line: #767d8a; --fill: #1f2430; --on: #fff; --r: 6px; --ring: #3557e0; margin: 0; padding: 16px; display: flex; flex-wrap: wrap; align-items: end; gap: 12px; background: var(--bg); color: var(--ink); font: 14px/1.4 system-ui, sans-serif; }
-.lk .f { flex: 1 1 150px; min-width: 0; display: grid; gap: 4px; }
-.lk label { font-size: 13px; }
-.lk input { width: 100%; min-height: 40px; padding: 6px 10px; border: 1px solid var(--line); border-radius: var(--r); background: var(--field, var(--bg)); color: var(--ink); font: inherit; }
-.lk button { min-height: 40px; padding: 6px 14px; border: 0; border-radius: var(--r); background: var(--fill); color: var(--on); font: inherit; font-weight: 600; cursor: pointer; }
-.lk .sw { display: inline-flex; align-items: center; gap: 8px; padding: 6px 2px; background: none; color: var(--ink); font-weight: 400; box-shadow: none; }
-.lk .sw i { width: 40px; height: 24px; flex: none; border: 2px solid var(--ink); border-radius: 12px; display: flex; align-items: center; padding: 0 3px; }
-.lk .sw i::before { content: ""; width: 14px; height: 14px; border-radius: 50%; background: var(--ink); }
-.lk .sw[aria-checked="true"] i { justify-content: flex-end; background: var(--fill); border-color: var(--fill); }
-.lk .sw[aria-checked="true"] i::before { background: var(--on); }
-.lk :focus-visible { outline: 2px solid var(--ring); outline-offset: 2px; }
-.lk p { flex-basis: 100%; margin: 0; font-size: 13px; }
-.lk { --bg: #4a1d86; --ink: #fff; --line: rgba(255,255,255,.55); --fill: rgba(255,255,255,.16); --ring: #fff; --r: 20px; --field: rgba(255,255,255,.08); }
-.lk input { padding: 6px 16px; }
-.lk input, .lk .go { box-shadow: inset 1.5px 1.5px 0 rgba(255,255,255,.7), inset -1px -1px 0 rgba(255,255,255,.3); }
-.lk .go { padding: 6px 22px; transition: transform .15s; }
-.lk .go:hover { background: rgba(255,255,255,.26); }
-.lk .go:active { transform: scale(1.08); }
+.bar3, .bar3 * { box-sizing: border-box; }
+.bar3 { padding: 12px 16px 14px; border-top: 1px solid #dfe3ea; background: #fff; color: #1f2430; font: 13px/1.45 system-ui, sans-serif; display: grid; gap: 8px; }
+.bar3 div { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+.bar3 b { font-weight: 600; margin-right: 4px; }
+.bar3 button { min-height: 36px; padding: 6px 12px; border: 1px solid #767d8a; border-radius: 6px; background: #fff; color: #1f2430; font: inherit; cursor: pointer; }
+.bar3 button:hover { background: #f3f4f7; }
+.bar3 button[aria-pressed="true"] { background: #1f2430; border-color: #1f2430; color: #fff; }
+.bar3 button:focus-visible { outline: 2px solid #3557e0; outline-offset: 2px; }
+.bar3 p { margin: 0; min-height: 38px; }
+
+.bar3 label { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 12px; font-weight: 600; }
+.bar3 input { flex: 1 1 150px; min-width: 0; min-height: 28px; margin: 0; accent-color: #1f2430; }
+.bar3 input:focus-visible { outline: 2px solid #3557e0; outline-offset: 2px; }
+.ball3 { position: absolute; left: 0; top: 0; width: 72px; height: 72px; margin: -36px 0 0 -36px; border-radius: 50%; background: repeating-linear-gradient(90deg, #14104a 0 8px, #ffe14d 8px 16px); }
+
+.s-lg .np > * { position: relative; }
+.s-lg .np > .lens3 { position: absolute; inset: 1px; border-radius: inherit; overflow: hidden; }
+.lens3 > .s-lg { position: absolute; display: block; padding: 0; }
+.s-lg .np::after { content: ""; position: absolute; inset: 0; border-radius: inherit; pointer-events: none; box-shadow: inset 1.5px 1.5px 0 rgba(255,255,255,.8), inset -1px -1px 0 rgba(255,255,255,.4), inset 0 0 14px rgba(255,255,255,.35); }
+
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}}
 `;
 
 // The script of the pattern, the same as on its page. Here, "document" is only this copy.
-function start(document) {
+function start(document, ResizeObserver) {
 
 (() => {
-  const form = document.querySelector('.lk'), field = document.querySelector('#lk-n'), say = document.querySelector('#lk-s'), sw = document.querySelector('.lk .sw'), stage = document.querySelector('.stage');
-  const on = () => sw.getAttribute('aria-checked') === 'true';
-  form.addEventListener('submit', e => { e.preventDefault(); const n = field.value.trim();
-    if (!n) { field.setAttribute('aria-invalid', 'true'); say.textContent = 'Type a name first.'; field.focus(); return; }
-    field.removeAttribute('aria-invalid'); say.textContent = 'Saved for ' + n + '. Reminders are ' + (on() ? 'on.' : 'off.'); });
-  sw.addEventListener('click', () => { sw.setAttribute('aria-checked', String(!on())); say.textContent = 'Reminders are ' + (on() ? 'on.' : 'off.'); });
-  // the buttons and links in the picture above belong to an example page
-  stage.addEventListener('click', e => { const b = e.target.closest('button:not([data-toggle]):not([role=switch]), a'); if (b) say.textContent = 'This is a part of the picture. Press the controls here.'; });
+  const all = s => [...document.querySelectorAll(s)], bs = all('.bar3 button'), say = document.querySelector('.bar3 p'), one = b => bs.forEach(x => x.setAttribute('aria-pressed', String(x === b)));
+  // a part that scrolls on a phone also scrolls with the arrow keys
+  const keys = (e, name) => { if (e.scrollWidth > e.clientWidth + 1 || e.scrollHeight > e.clientHeight + 1) { e.tabIndex = 0; e.setAttribute('role', 'region'); e.setAttribute('aria-label', name); } };
+  const st = document.querySelector('.stage'), panel = st.querySelector('.np'), range = document.querySelector('.bar3 input'), text = ["The stripes stay sharp and get wider in the glass. The words on them are harder to read.","The ball is not behind the glass now. Here the stripes have their normal width."];
+  const move = () => { const p = panel.getBoundingClientRect(), s = st.getBoundingClientRect(), x = -20 + (s.width + 40) * range.value / 100, y = p.top - s.top + st.scrollTop + p.height / 2;
+    all('.ball3').forEach(b => { b.style.left = x + 'px'; b.style.top = y + 'px'; }); lens(p, s);
+    const under = x + 36 > p.left - s.left && x - 36 < p.right - s.left, t = text[under ? 0 : 1]; if (say.textContent !== t) say.textContent = t; };
+
+  const copy = document.querySelector('.lens3 > .s-lg'), lens = (p, s) => { const x = p.left - s.left + 1, y = p.top - s.top + st.scrollTop + 1; Object.assign(copy.style, { width: s.width + 'px', height: st.clientHeight + 'px', left: -x + 'px', top: -y + 'px', transformOrigin: (x + p.width / 2) + 'px ' + (y + p.height / 2) + 'px', transform: 'scale(1.35)' }); };
+  range.addEventListener('input', move); new ResizeObserver(move).observe(st); move();
 })();
 }
 
 // What the script gets. All of it stops when "signal" stops.
 function own(root, signal) {
+  const watchers = new Set(); signal.addEventListener('abort', () => watchers.forEach(w => w.disconnect()));
   return [
     {
-      querySelector: s => root.querySelector(s)
-    }
+      querySelector: s => root.querySelector(s),
+      querySelectorAll: s => root.querySelectorAll(s)
+    },
+    function (run, options) { const w = new ResizeObserver(run, options); watchers.add(w); return w; }
   ];
 }
 

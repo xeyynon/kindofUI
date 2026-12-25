@@ -1,0 +1,6 @@
+.kui-bottomsheet { min-height: drop; padding: drop; background: drop; position: drop; }
+.kui-bottomsheet .ov { position: fixed; inset: 0; width: 100%; height: 100%; max-width: none; max-height: none; margin: 0; padding: 0; border: 0; overflow: hidden; background: rgba(17,24,39,.5); color: inherit; }
+.kui-bottomsheet .ov::backdrop { background: none; }
+.kui-bottomsheet .sh { max-width: 480px; margin: 0 auto; }
+.kui-bottomsheet .in { flex: 1; min-height: 0; overflow: auto; }
+.kui-bottomsheet .hd { user-select: none; -webkit-user-select: none; }

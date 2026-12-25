@@ -1,0 +1,23 @@
+/* Time picker, from kindofui: https://kindofui.vercel.app/patterns/timepicker
+   SPDX-License-Identifier: MIT-0 */
+.kui-timepicker { --body: "Figtree",system-ui,sans-serif; position: relative; font: 15px/1.55 system-ui, sans-serif; color-scheme: light; height: auto; background: #fff; color: #1f2430; font-size: 13px; overflow-wrap: anywhere; display: grid; gap: 6px; align-content: start; }
+/* fonts used (all on Google Fonts): Figtree */
+.kui-timepicker, .kui-timepicker *, .kui-timepicker *::before, .kui-timepicker *::after { box-sizing: border-box; }
+.kui-timepicker button { font: inherit; cursor: pointer; }
+.kui-timepicker [hidden] { display: none !important; }
+.kui-timepicker label { font-size: 15px; font-weight: 600; }
+.kui-timepicker .hi, .kui-timepicker .m { color: #475063; }
+.kui-timepicker .f { position: relative; width: 190px; max-width: 100%; display: flex; border: 1px solid #868e9c; border-radius: 8px; background: #fff; }
+.kui-timepicker .f:focus-within { outline: 2px solid #3557e0; outline-offset: 1px; }
+.kui-timepicker .f.bad { border-color: #b42318; }
+.kui-timepicker input { flex: 1; min-width: 0; height: 2.6em; padding: 0 12px; border: 0; border-radius: 8px; outline: 0; background: none; color: #1f2430; font: 15px var(--body); font-variant-numeric: tabular-nums; }
+.kui-timepicker .op { flex: none; width: 38px; padding: 0; display: grid; place-items: center; border: 0; background: none; color: #475063; cursor: pointer; }
+.kui-timepicker .op svg { width: 20px; height: 20px; }
+.kui-timepicker .f ul { position: absolute; z-index: 2; inset: calc(100% + 4px) 0 auto; max-height: 148px; padding: 4px; overflow: auto; border: 1px solid #c3c9d5; border-radius: 8px; background: #fff; box-shadow: 0 8px 20px rgba(16,24,40,.14); }
+.kui-timepicker li { padding: 4px 9px; border-radius: 5px; font-size: 14px; font-variant-numeric: tabular-nums; cursor: pointer; }
+.kui-timepicker li:hover { background: #eef1f6; }
+.kui-timepicker li[aria-selected="true"] { background: #1f2430; color: #fff; }
+.kui-timepicker .bad~.m, .kui-timepicker .bad+.m { color: #b42318; }
+.kui-timepicker p { margin: 0; }
+.kui-timepicker ul { margin: 0; list-style: none; }
+.kui-timepicker .m { min-height: 1.55em; }

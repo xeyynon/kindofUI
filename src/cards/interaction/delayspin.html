@@ -2,8 +2,8 @@
   <div class="stage s-dly">
     <label class="ctl">Response time <input type="range" min="100" max="3000" step="50" value="150" aria-label="Response time in milliseconds"><output>150 ms</output></label>
     <div class="two">
-      <div class="pane"><span class="cap">Spinner at once<small>shown for every request</small></span><div class="box" data-k="now"><b>Orders</b><i style="width:80%"></i><i style="width:60%"></i><i style="width:70%"></i><div class="ov" hidden><span class="ring"></span></div></div><span class="cnt">flashes: <b>0</b></span></div>
-      <div class="pane"><span class="cap">Delayed spinner<small>after 300 ms, kept 500 ms</small></span><div class="box" data-k="late"><b>Orders</b><i style="width:80%"></i><i style="width:60%"></i><i style="width:70%"></i><div class="ov" hidden><span class="ring"></span></div></div><span class="cnt">flashes: <b>0</b></span></div>
+      <div class="pane"><span class="cap">Spinner at once<small>shown for every request</small></span><div class="box" data-k="now"><b>Orders</b><i style="width:80%"></i><i style="width:60%"></i><i style="width:70%"></i><div class="ov" hidden><span class="ring" aria-hidden="true"></span></div></div><span class="vh" role="status"></span><span class="cnt">flashes: <b>0</b></span></div>
+      <div class="pane"><span class="cap">Delayed spinner<small>after 300 ms, kept 500 ms</small></span><div class="box" data-k="late"><b>Orders</b><i style="width:80%"></i><i style="width:60%"></i><i style="width:70%"></i><div class="ov" hidden><span class="ring" aria-hidden="true"></span></div></div><span class="vh" role="status"></span><span class="cnt">flashes: <b>0</b></span></div>
     </div>
     <div class="bar"><span>A flash is a spinner seen for under 300 ms</span><button class="act" type="button">Refresh</button></div>
   </div>

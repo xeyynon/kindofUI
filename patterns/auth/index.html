@@ -217,8 +217,8 @@ div.state-bones i:first-child{width:52%}div.state-bones i{width:18%}
 <div class="k-demo" role="group" aria-label="Live demo: Login &amp; OTP verification">
 <div class="stage s-auth">
     <b>Verify it's you</b><span class="sub">We sent a 6-digit code to +91 98•••• 4210</span>
-    <div class="otp" id="otp"><input id="otp1" inputmode="numeric" maxlength="1" aria-label="Digit 1" value="4" autocomplete="one-time-code"><input id="otp2" inputmode="numeric" maxlength="1" aria-label="Digit 2" value="8"><input id="otp3" inputmode="numeric" maxlength="1" aria-label="Digit 3"><input id="otp4" inputmode="numeric" maxlength="1" aria-label="Digit 4"><input id="otp5" inputmode="numeric" maxlength="1" aria-label="Digit 5"><input id="otp6" inputmode="numeric" maxlength="1" aria-label="Digit 6"></div>
-    <span class="st" id="otp-s">Resend code in 0:24</span>
+    <div class="otp" id="otp" role="group" aria-label="6-digit code"><input id="otp1" inputmode="numeric" maxlength="1" aria-label="Digit 1" value="4" autocomplete="one-time-code"><input id="otp2" inputmode="numeric" maxlength="1" aria-label="Digit 2" value="8"><input id="otp3" inputmode="numeric" maxlength="1" aria-label="Digit 3"><input id="otp4" inputmode="numeric" maxlength="1" aria-label="Digit 4"><input id="otp5" inputmode="numeric" maxlength="1" aria-label="Digit 5"><input id="otp6" inputmode="numeric" maxlength="1" aria-label="Digit 6"></div>
+    <span class="st" id="otp-s" role="status">Resend code in 0:24</span>
     <div class="or">or</div>
     <button class="alt">Use a passkey instead</button><button class="alt">Email me a sign-in link</button>
   </div>
@@ -234,7 +234,7 @@ div.state-bones i:first-child{width:52%}div.state-bones i{width:18%}
 <div><dt>Good for</dt><dd>Sign-in and two-step verification.</dd></div>
 <div><dt>Watch out</dt><dd>Code fields that block paste.</dd></div>
 <div><dt>Use something else when</dt><dd><ul><li>People make a new password: <a href="/patterns/password">Password field done right</a></li><li>People are signed in already, and only confirm one big action: <a href="/patterns/modal">Modals &amp; toasts</a></li></ul></dd></div>
-<div><dt>Make it work for everyone</dt><dd><ul><li>Let people paste the code, and set autocomplete=&quot;one-time-code&quot;. Do not make people copy it by hand. WCAG 2.2, Accessible Authentication (Minimum) (3.3.8). The demo does this.</li><li>Name each box, such as &quot;Digit 1&quot;, and give the row of boxes a name too. WCAG 2.2, Info and Relationships (1.3.1) and Labels or Instructions (3.3.2). The demo does only part of this.</li></ul></dd></div>
+<div><dt>Make it work for everyone</dt><dd><ul><li>Let people paste the code, and set autocomplete=&quot;one-time-code&quot;. Do not make people copy it by hand. WCAG 2.2, Accessible Authentication (Minimum) (3.3.8). The demo does this.</li><li>Name each box, such as &quot;Digit 1&quot;, and give the row of boxes a name too. WCAG 2.2, Info and Relationships (1.3.1) and Labels or Instructions (3.3.2). The demo does this.</li></ul></dd></div>
 <div><dt>Seen in</dt><dd>banking apps, WhatsApp, Google 2-step verification.</dd></div>
 <div><dt>Source</dt><dd>Standard, <a href="https://www.w3.org/WAI/WCAG22/Understanding/accessible-authentication-minimum.html#:~:text=users%20are%20prevented%20from%20copy%20and%20paste%20operations">W3C, Understanding WCAG 2.2: Accessible Authentication</a>: “users are prevented from copy and paste operations”. It backs this warning: “Code fields that block paste”. W3C lists this as a way to fail the rule. Quote found on 24 Dec 2026.</dd></div>
 <div><dt>Browser support</dt><dd>Works in all major browsers (Baseline Widely available). Browsers support every web feature that the site found in this code.</dd></div>
@@ -250,7 +250,7 @@ Use something else when:
 - People are signed in already, and only confirm one big action: Modals &amp; toasts
 Make it work for everyone:
 - Let people paste the code, and set autocomplete=&quot;one-time-code&quot;. Do not make people copy it by hand. WCAG 2.2, Accessible Authentication (Minimum) (3.3.8). The demo does this.
-- Name each box, such as &quot;Digit 1&quot;, and give the row of boxes a name too. WCAG 2.2, Info and Relationships (1.3.1) and Labels or Instructions (3.3.2). The demo does only part of this.
+- Name each box, such as &quot;Digit 1&quot;, and give the row of boxes a name too. WCAG 2.2, Info and Relationships (1.3.1) and Labels or Instructions (3.3.2). The demo does this.
 Seen in: banking apps, WhatsApp, Google 2-step verification
 Source: Standard, W3C, &quot;Understanding WCAG 2.2: Accessible Authentication&quot;: &quot;users are prevented from copy and paste operations&quot;. It backs this warning: &quot;Code fields that block paste&quot;. W3C lists this as a way to fail the rule. https://www.w3.org/WAI/WCAG22/Understanding/accessible-authentication-minimum.html (quote found on 24 Dec 2026)
 Browser support: Works in all major browsers (Baseline Widely available). Browsers support every web feature that the site found in this code.
@@ -278,8 +278,8 @@ States to build. In each one, the first part must stay on the screen, and the se
 <div data-k-fw="HTML">
 <div class="k-code"><div class="k-ch"><h3>HTML</h3><button type="button" class="k-btn" data-k-copy aria-label="Copy HTML">Copy</button></div><pre tabindex="0" role="region" aria-label="HTML"><code>&lt;div class=&quot;stage s-auth&quot;&gt;
     &lt;b&gt;Verify it's you&lt;/b&gt;&lt;span class=&quot;sub&quot;&gt;We sent a 6-digit code to +91 98•••• 4210&lt;/span&gt;
-    &lt;div class=&quot;otp&quot; id=&quot;otp&quot;&gt;&lt;input id=&quot;otp1&quot; inputmode=&quot;numeric&quot; maxlength=&quot;1&quot; aria-label=&quot;Digit 1&quot; value=&quot;4&quot; autocomplete=&quot;one-time-code&quot;&gt;&lt;input id=&quot;otp2&quot; inputmode=&quot;numeric&quot; maxlength=&quot;1&quot; aria-label=&quot;Digit 2&quot; value=&quot;8&quot;&gt;&lt;input id=&quot;otp3&quot; inputmode=&quot;numeric&quot; maxlength=&quot;1&quot; aria-label=&quot;Digit 3&quot;&gt;&lt;input id=&quot;otp4&quot; inputmode=&quot;numeric&quot; maxlength=&quot;1&quot; aria-label=&quot;Digit 4&quot;&gt;&lt;input id=&quot;otp5&quot; inputmode=&quot;numeric&quot; maxlength=&quot;1&quot; aria-label=&quot;Digit 5&quot;&gt;&lt;input id=&quot;otp6&quot; inputmode=&quot;numeric&quot; maxlength=&quot;1&quot; aria-label=&quot;Digit 6&quot;&gt;&lt;/div&gt;
-    &lt;span class=&quot;st&quot; id=&quot;otp-s&quot;&gt;Resend code in 0:24&lt;/span&gt;
+    &lt;div class=&quot;otp&quot; id=&quot;otp&quot; role=&quot;group&quot; aria-label=&quot;6-digit code&quot;&gt;&lt;input id=&quot;otp1&quot; inputmode=&quot;numeric&quot; maxlength=&quot;1&quot; aria-label=&quot;Digit 1&quot; value=&quot;4&quot; autocomplete=&quot;one-time-code&quot;&gt;&lt;input id=&quot;otp2&quot; inputmode=&quot;numeric&quot; maxlength=&quot;1&quot; aria-label=&quot;Digit 2&quot; value=&quot;8&quot;&gt;&lt;input id=&quot;otp3&quot; inputmode=&quot;numeric&quot; maxlength=&quot;1&quot; aria-label=&quot;Digit 3&quot;&gt;&lt;input id=&quot;otp4&quot; inputmode=&quot;numeric&quot; maxlength=&quot;1&quot; aria-label=&quot;Digit 4&quot;&gt;&lt;input id=&quot;otp5&quot; inputmode=&quot;numeric&quot; maxlength=&quot;1&quot; aria-label=&quot;Digit 5&quot;&gt;&lt;input id=&quot;otp6&quot; inputmode=&quot;numeric&quot; maxlength=&quot;1&quot; aria-label=&quot;Digit 6&quot;&gt;&lt;/div&gt;
+    &lt;span class=&quot;st&quot; id=&quot;otp-s&quot; role=&quot;status&quot;&gt;Resend code in 0:24&lt;/span&gt;
     &lt;div class=&quot;or&quot;&gt;or&lt;/div&gt;
     &lt;button class=&quot;alt&quot;&gt;Use a passkey instead&lt;/button&gt;&lt;button class=&quot;alt&quot;&gt;Email me a sign-in link&lt;/button&gt;
   &lt;/div&gt;</code></pre></div>
@@ -655,7 +655,7 @@ function breakBar(stage, id, code) {
   const root = document.createElement('div'); root.className = 'brk'; root.innerHTML = '<div class="brk-bar"><button type="button" class="brk-open" aria-expanded="false">Break it</button></div><p class="brk-say" role="status">Put this demo under stress. The result is measured here, in your browser.</p>';
   const open = root.querySelector('button'), line = root.querySelector('p'); let tool = null, menu = null;
   const load = () => window.kuiBreakIt ? 0 : new Promise((ok, no) => { const s = document.createElement('script'); s.src = '/patterns/break-it.js'; s.onload = ok; s.onerror = () => { s.remove(); no(); }; document.head.append(s); });
-  open.addEventListener('click', async () => { if (!tool) { try { await load(); } catch (_) { root.classList.remove('brk-two'); line.textContent = 'This tool did not load. Check the network, then press the button again.'; return; } root.classList.toggle('brk-two', !!menu); tool = tool || window.kuiBreakIt(stage, id, code, root); } tool(open.ariaExpanded !== 'true'); });
+  open.addEventListener('click', async () => { if (!tool) { try { await load(); } catch (_) { root.classList.remove('brk-two'); line.textContent = 'This tool did not load. Check the network, then press the button again.'; return; } root.classList.toggle('brk-two', !!menu); tool = tool || window.kuiBreakIt(stage, id, () => { const c = code(); return { ...c, css: c.css.replace(/@media \(prefers-reduced-transparency:[^{]*\{[\s\S]*?\n\}\n?/g, '') }; }, root); } tool(open.ariaExpanded !== 'true'); });
   return on => { if (!on) { if (tool) tool(false); if (menu) stage.after(menu); root.remove(); return; }
     menu = stage.parentNode.querySelector('.state-menu'); stage.after(root); if (!menu) return; root.prepend(menu); root.classList.add('brk-two');
     /* "Long text" is in this bar, where it works together with the other stresses. The State menu keeps it in the code and in the prompt */

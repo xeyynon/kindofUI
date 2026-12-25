@@ -17,12 +17,14 @@ export type CommandPaletteProps = Omit<ComponentProps<'div'>, 'children'> & {
   placeholder?: string;
   /** Shows when nothing fits. */
   empty?: ReactNode;
+  /** The text for the status line that the eye does not see: how many commands are left. */
+  countText?: (count: number) => string;
   /** The line at the bottom. A screen reader reads it when it changes. */
   note?: ReactNode;
 };
 
 /** The focus stays in the field. aria-activedescendant tells a screen reader which command is marked. */
-export function CommandPalette({ commands, placeholder = 'Type a command or search…', empty = 'No commands match', note, className = '', ...rest }: CommandPaletteProps) {
+export function CommandPalette({ commands, placeholder = 'Type a command or search…', empty = 'No commands match', countText = n => n === 1 ? '1 command' : `${n} commands`, note, className = '', ...rest }: CommandPaletteProps) {
   const id = useId();
   const [text, setText] = useState('');
   const [open, setOpen] = useState(true);
@@ -60,6 +62,7 @@ export function CommandPalette({ commands, placeholder = 'Type a command or sear
         {!found.length && <li className="empty" role="option" aria-disabled="true" aria-selected="false">{empty}</li>}
       </ul>
       {note && <p className="ran" role="status">{note}</p>}
+      <span className="vh" role="status">{open && text.trim() && (found.length ? countText(found.length) : empty)}</span>
     </div>
   );
 }

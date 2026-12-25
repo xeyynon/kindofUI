@@ -12,7 +12,7 @@ Events in order along a line. Here it is the history of one parcel. The filled d
   - Work moves between stages: [Kanban board](kanban.md)
   - People must do the steps now: [Stepper / wizard](stepper.md)
 - **Make it work for everyone:**
-  - Write "done" and "now" in words. The filled dots say it only to people who see them. WCAG 2.2, Info and Relationships (1.3.1). The demo does not do this yet.
+  - Write "done" and "now" in words. The filled dots say it only to people who see them. WCAG 2.2, Info and Relationships (1.3.1). The demo does this.
   - Use an ordered list, because the order has a meaning. WCAG 2.2, Info and Relationships (1.3.1). The demo does this.
 - **Seen in:** GitHub commit history, Linear changelog
 - **Source (platform guide):** [UK Ministry of Justice, Timeline](https://design-patterns.service.justice.gov.uk/components/timeline/#:~:text=Use%20the%20timeline%20component%20to%20show%20a%20record%20of%20events%20in%20date%20order): "Use the timeline component to show a record of events in date order." It backs: "Events in order along a line". The page also says not to use a timeline as a progress indicator. Quote found on 2026-12-24.
@@ -39,7 +39,7 @@ Use something else when:
 - Work moves between stages: Kanban board
 - People must do the steps now: Stepper / wizard
 Make it work for everyone:
-- Write "done" and "now" in words. The filled dots say it only to people who see them. WCAG 2.2, Info and Relationships (1.3.1). The demo does not do this yet.
+- Write "done" and "now" in words. The filled dots say it only to people who see them. WCAG 2.2, Info and Relationships (1.3.1). The demo does this.
 - Use an ordered list, because the order has a meaning. WCAG 2.2, Info and Relationships (1.3.1). The demo does this.
 Seen in: GitHub commit history, Linear changelog
 Source: Platform guide, UK Ministry of Justice, "Timeline": "Use the timeline component to show a record of events in date order." It backs: "Events in order along a line". The page also says not to use a timeline as a progress indicator. https://design-patterns.service.justice.gov.uk/components/timeline/ (quote found on 24 Dec 2026)
@@ -72,7 +72,7 @@ Copy and adapt the code. The CSS applies only to this demo. It does not change t
 ### HTML
 
 ```html
-<div class="stage s-tl"><ol><li class="done"><b>Order placed</b><span>Mon 3 Nov, 10:14 AM</span></li><li class="done"><b>Packed at warehouse</b><span>Mon 3 Nov, 6:40 PM</span></li><li class="done"><b>Shipped</b><span>Tue 4 Nov, 9:05 AM · Tracking 7731 0042</span></li><li class="cur"><b>Out for delivery</b><span>Today, 8:12 AM</span></li><li><b>Delivered</b><span>Expected by 7 PM</span></li></ol></div>
+<div class="stage s-tl"><ol><li class="done"><b><span class="vh">Done: </span>Order placed</b><span>Mon 3 Nov, 10:14 AM</span></li><li class="done"><b><span class="vh">Done: </span>Packed at warehouse</b><span>Mon 3 Nov, 6:40 PM</span></li><li class="done"><b><span class="vh">Done: </span>Shipped</b><span>Tue 4 Nov, 9:05 AM · Tracking 7731 0042</span></li><li class="cur" aria-current="step"><b><span class="vh">Now: </span>Out for delivery</b><span>Today, 8:12 AM</span></li><li><b>Delivered</b><span>Expected by 7 PM</span></li></ol></div>
 ```
 
 ### CSS
@@ -93,6 +93,7 @@ Copy and adapt the code. The CSS applies only to this demo. It does not change t
 .s-tl li.done::before { background: #16a34a; border-color: #16a34a; }
 .s-tl li.cur::before { border-color: #3557e0; box-shadow: 0 0 0 4px rgba(53,87,224,.2); }
 .s-tl li span { font-size: 11px; color: #6e6e6e; }
+.s-tl .vh { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
 ```
 
 No JavaScript needed.

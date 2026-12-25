@@ -104,11 +104,15 @@ body{margin:0;background:var(--k-bg);color:var(--k-fg);font:400 16px/1.6 Figtree
 .s-scrolly .vis { display: grid; place-items: center; border-right: 1px solid #1e293b; }
 .s-scrolly .dot { width: 70px; height: 70px; border-radius: 50%; background: #38bdf8; transition: all .5s; display: grid; place-items: center; font: 700 12px var(--mono); color: #0f172a; }
 .s-scrolly .steps { overflow-y: auto; padding: 0 14px; }
+.s-scrolly .steps:focus-visible { outline: 2px solid #8aa2ff; outline-offset: -6px; }
 .s-scrolly .step { min-height: 200px; display: flex; align-items: center; font-size: 13px; color: #718199; transition: color .3s; }
 .s-scrolly .step.on { color: #fff; }
 .s-scrolly .step:first-child { min-height: 150px; }
 .s-scrolly .step:last-child { min-height: 240px; }
 .s-scrolly .hint { position: absolute; bottom: 8px; left: 0; width: 50%; text-align: center; font: 9.5px var(--mono); color: #718199; }
+@media (prefers-reduced-motion:reduce) {
+  .s-scrolly .dot,.s-scrolly .step { transition: none; }
+}
 
 </style>
 <style>
@@ -161,7 +165,7 @@ body{margin:0;background:var(--k-bg);color:var(--k-fg);font:400 16px/1.6 Figtree
 <div><dt>Watch out</dt><dd>Reference content people scan or revisit.</dd></div>
 <div><dt>Use something else when</dt><dd><ul><li>People come back to look up facts: <a href="/patterns/toc">Table of contents (scroll spy)</a></li><li>Each point needs its own full screen: <a href="/patterns/fullscreen">Full-screen sections (scroll snap)</a></li></ul></dd></div>
 <div><dt>Compared side by side</dt><dd><a href="/guides/parallax-or-scrollytelling">Parallax or scrollytelling?</a></dd></div>
-<div><dt>Make it work for everyone</dt><dd><ul><li>Tell the whole story in the text. The picture only helps. WCAG 2.2, Non-text Content (1.1.1). The demo does this.</li><li>Change the picture at once, with no movement, for people who ask for less motion. This site does it for the demo, but the copied code does not.</li></ul></dd></div>
+<div><dt>Make it work for everyone</dt><dd><ul><li>Tell the whole story in the text. The picture only helps. WCAG 2.2, Non-text Content (1.1.1). The demo does this.</li><li>Change the picture at once, with no movement, for people who ask for less motion. The demo does this.</li></ul></dd></div>
 <div><dt>Seen in</dt><dd>NYT and Guardian data stories, Apple AirPods pages.</dd></div>
 <div><dt>Use it in a real product</dt><dd><a href="https://pudding.cool/2017/05/song-repetition/" target="_blank" rel="noopener noreferrer">The Pudding<span class="k-sr"> (opens in a new tab)</span></a>. On a wide screen, scroll slowly past the first chart. Checked on 2026-12-24.</dd></div>
 <div><dt>Source</dt><dd>Study, <a href="https://arxiv.org/abs/2603.04367#:~:text=yielding%20higher%20engagement%2C%20lower%20cognitive%20load">Méndez and Such, 2026, Scrollytelling as an Alternative Format for Privacy Policies</a>: “yielding higher engagement, lower cognitive load”. It backs this use: “Data stories, product launches, explainers”. The test compared it with plain text, for a privacy policy, with 454 people. People did not understand more. Quote found on 24 Dec 2026.</dd></div>
@@ -178,7 +182,7 @@ Use something else when:
 - Each point needs its own full screen: Full-screen sections (scroll snap)
 Make it work for everyone:
 - Tell the whole story in the text. The picture only helps. WCAG 2.2, Non-text Content (1.1.1). The demo does this.
-- Change the picture at once, with no movement, for people who ask for less motion. This site does it for the demo, but the copied code does not.
+- Change the picture at once, with no movement, for people who ask for less motion. The demo does this.
 Seen in: NYT and Guardian data stories, Apple AirPods pages
 Source: Study, Méndez and Such, 2026, &quot;Scrollytelling as an Alternative Format for Privacy Policies&quot;: &quot;yielding higher engagement, lower cognitive load&quot;. It backs this use: &quot;Data stories, product launches, explainers&quot;. The test compared it with plain text, for a privacy policy, with 454 people. People did not understand more. https://arxiv.org/abs/2603.04367 (quote found on 24 Dec 2026)
 Browser support: Works in all major browsers (Baseline Widely available). Browsers support every web feature that the site found in this code.
@@ -216,11 +220,15 @@ Use the kindofui reference code below for the look and behaviour. Adapt it to my
 .s-scrolly .vis { display: grid; place-items: center; border-right: 1px solid #1e293b; }
 .s-scrolly .dot { width: 70px; height: 70px; border-radius: 50%; background: #38bdf8; transition: all .5s; display: grid; place-items: center; font: 700 12px var(--mono); color: #0f172a; }
 .s-scrolly .steps { overflow-y: auto; padding: 0 14px; }
+.s-scrolly .steps:focus-visible { outline: 2px solid #8aa2ff; outline-offset: -6px; }
 .s-scrolly .step { min-height: 200px; display: flex; align-items: center; font-size: 13px; color: #718199; transition: color .3s; }
 .s-scrolly .step.on { color: #fff; }
 .s-scrolly .step:first-child { min-height: 150px; }
 .s-scrolly .step:last-child { min-height: 240px; }
-.s-scrolly .hint { position: absolute; bottom: 8px; left: 0; width: 50%; text-align: center; font: 9.5px var(--mono); color: #718199; }</code></pre></div>
+.s-scrolly .hint { position: absolute; bottom: 8px; left: 0; width: 50%; text-align: center; font: 9.5px var(--mono); color: #718199; }
+@media (prefers-reduced-motion:reduce) {
+  .s-scrolly .dot,.s-scrolly .step { transition: none; }
+}</code></pre></div>
 <div class="k-code"><div class="k-ch"><h3>JavaScript</h3><button type="button" class="k-btn" data-k-copy aria-label="Copy JavaScript">Copy</button></div><pre tabindex="0" role="region" aria-label="JavaScript"><code>document.querySelectorAll('.s-scrolly:not([data-started])').forEach(demo =&gt; {
   // An id can be on a page only one time. The second copy gets &quot;-copy2&quot; after each id, the third &quot;-copy3&quot;.
   let copy = 1; while (document.querySelector(`.s-scrolly[data-started=&quot;${copy}&quot;]`)) copy++;
@@ -311,11 +319,15 @@ export function ScrollStory({ steps, label = 'Story steps', hint, className = ''
 .kui-scrolly .vis { display: grid; place-items: center; border-right: 1px solid #1e293b; min-width: 0; }
 .kui-scrolly .dot { width: 70px; height: 70px; border-radius: 50%; background: #38bdf8; transition: all .5s; display: grid; place-items: center; font: 700 12px var(--mono); color: #0f172a; }
 .kui-scrolly .steps { overflow-y: auto; padding: 0 14px; }
+.kui-scrolly .steps:focus-visible { outline: 2px solid #8aa2ff; outline-offset: -6px; }
 .kui-scrolly .step { min-height: 200px; display: flex; align-items: center; font-size: 13px; color: #718199; transition: color .3s; overflow-wrap: anywhere; }
 .kui-scrolly .step.on { color: #fff; }
 .kui-scrolly .step:first-child { min-height: 150px; }
 .kui-scrolly .step:last-child { min-height: 240px; }
 .kui-scrolly .hint { position: absolute; bottom: 8px; left: 0; width: 50%; text-align: center; font: 9.5px var(--mono); color: #718199; }
+@media (prefers-reduced-motion:reduce) {
+  .kui-scrolly .dot, .kui-scrolly .step { transition: none; }
+}
 @media (prefers-reduced-motion: reduce) {
   .kui-scrolly .dot, .kui-scrolly .step { transition: none; }
 }</code></pre></div>
@@ -366,7 +378,7 @@ function breakBar(stage, id, code) {
   const root = document.createElement('div'); root.className = 'brk'; root.innerHTML = '<div class="brk-bar"><button type="button" class="brk-open" aria-expanded="false">Break it</button></div><p class="brk-say" role="status">Put this demo under stress. The result is measured here, in your browser.</p>';
   const open = root.querySelector('button'), line = root.querySelector('p'); let tool = null, menu = null;
   const load = () => window.kuiBreakIt ? 0 : new Promise((ok, no) => { const s = document.createElement('script'); s.src = '/patterns/break-it.js'; s.onload = ok; s.onerror = () => { s.remove(); no(); }; document.head.append(s); });
-  open.addEventListener('click', async () => { if (!tool) { try { await load(); } catch (_) { root.classList.remove('brk-two'); line.textContent = 'This tool did not load. Check the network, then press the button again.'; return; } root.classList.toggle('brk-two', !!menu); tool = tool || window.kuiBreakIt(stage, id, code, root); } tool(open.ariaExpanded !== 'true'); });
+  open.addEventListener('click', async () => { if (!tool) { try { await load(); } catch (_) { root.classList.remove('brk-two'); line.textContent = 'This tool did not load. Check the network, then press the button again.'; return; } root.classList.toggle('brk-two', !!menu); tool = tool || window.kuiBreakIt(stage, id, () => { const c = code(); return { ...c, css: c.css.replace(/@media \(prefers-reduced-transparency:[^{]*\{[\s\S]*?\n\}\n?/g, '') }; }, root); } tool(open.ariaExpanded !== 'true'); });
   return on => { if (!on) { if (tool) tool(false); if (menu) stage.after(menu); root.remove(); return; }
     menu = stage.parentNode.querySelector('.state-menu'); stage.after(root); if (!menu) return; root.prepend(menu); root.classList.add('brk-two');
     /* "Long text" is in this bar, where it works together with the other stresses. The State menu keeps it in the code and in the prompt */

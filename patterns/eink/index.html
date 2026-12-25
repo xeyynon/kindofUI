@@ -150,6 +150,7 @@ body{margin:0;background:var(--k-bg);color:var(--k-fg);font:400 16px/1.6 Figtree
 <div><dt>Watch out</dt><dd>Animated or color-coded interfaces.</dd></div>
 <div><dt>Use something else when</dt><dd><ul><li>Color tells people something: <a href="/patterns/material">Material Design</a></li><li>People read in a dark room: <a href="/patterns/darkui">Dark UI</a></li></ul></dd></div>
 <div><dt>Make it work for everyone</dt><dd><ul><li>Keep the text almost black. Grey text on grey paper gets too pale quickly. WCAG 2.2, Contrast (Minimum) (1.4.3). The demo does this.</li><li>Let readers make the text larger, and let the page count change with it. WCAG 2.2, Resize Text (1.4.4). The demo does not do this yet.</li></ul></dd></div>
+<div><dt>Lowest text contrast in this demo</dt><dd>5.9 to 1 (rule: 4.5).</dd></div>
 <div><dt>Seen in</dt><dd>Kindle, Kobo, reading and focus modes.</dd></div>
 <div><dt>Source</dt><dd>Study, <a href="https://doi.org/10.1371/journal.pone.0083676">Benedetto and others, 2013, E-Readers and Visual Fatigue</a>: “reading on the LCD (Kindle Fire HD) triggers higher visual fatigue”. It backs: “Real e-ink screens tire the eyes less than an ordinary screen”. The study compared e-ink readers with a tablet. It did not test the e-ink look on an ordinary screen. Quote found on 24 Dec 2026.</dd></div>
 <div><dt>Browser support</dt><dd>Works in all major browsers (Baseline Widely available). Browsers support every web feature that the site found in this code.</dd></div>
@@ -166,6 +167,7 @@ Use something else when:
 Make it work for everyone:
 - Keep the text almost black. Grey text on grey paper gets too pale quickly. WCAG 2.2, Contrast (Minimum) (1.4.3). The demo does this.
 - Let readers make the text larger, and let the page count change with it. WCAG 2.2, Resize Text (1.4.4). The demo does not do this yet.
+Lowest text contrast in this demo: 5.9 to 1 (rule: 4.5). Measured with nothing pressed, at 1280 and 390 px, in Chromium 158 on Windows, 25 December 2026.
 Seen in: Kindle, Kobo, reading and focus modes
 Source: Study, Benedetto and others, 2013, &quot;E-Readers and Visual Fatigue&quot;: &quot;reading on the LCD (Kindle Fire HD) triggers higher visual fatigue&quot;. It backs: &quot;Real e-ink screens tire the eyes less than an ordinary screen&quot;. The study compared e-ink readers with a tablet. It did not test the e-ink look on an ordinary screen. https://doi.org/10.1371/journal.pone.0083676 (quote found on 24 Dec 2026)
 Browser support: Works in all major browsers (Baseline Widely available). Browsers support every web feature that the site found in this code.
@@ -257,9 +259,9 @@ export function ReadingPage({ title, battery, batteryLabel = 'Battery', page, le
 <ul class="k-links">
 <li><a href="/patterns/ios">Apple HIG (iOS style)</a><span>Apple's Human Interface Guidelines: large titles, grouped rounded lists, colored icon squares, chevrons and green switches.</span></li>
 <li><a href="/patterns/fluent">Fluent (Windows style)</a><span>Microsoft's design system: soft tinted backgrounds, light cards, a blue accent bar on the selected item and rounded toggles.</span></li>
-<li><a href="/patterns/bento">Bento grid</a><span>Rounded tiles of different sizes packed into one grid. The biggest tile holds the headline feature and small tiles hold single facts.</span></li>
-<li><a href="/patterns/glass">Glassmorphism</a><span>Frosted, semi-transparent panels that blur what sits behind them, with a thin light border. It needs a colorful background to work.</span></li>
-<li><a href="/patterns/neu">Neumorphism</a><span>Elements look pushed out of, or pressed into, the same-colored surface. One light and one dark shadow make the effect.</span></li>
+<li><a href="/patterns/aqua">Aqua</a><span>The look of the first Mac OS X: buttons like drops of blue gel, fine stripes in the windows and soft shadows. The main button pulses.</span></li>
+<li><a href="/patterns/aero">Windows Aero</a><span>The look of Windows Vista and Windows 7: the frame of each window is tinted glass, and the picture behind it shows through, blurred.</span></li>
+<li><a href="/patterns/frutiger">Frutiger Aero</a><span>Glossy buttons and clear glass in front of a blue sky, green grass and water. Technology looks clean, friendly and close to nature.</span></li>
 </ul>
 </main>
 <footer class="k-foot"><a href="/#eink">See this pattern in the full library</a></footer>
@@ -274,7 +276,7 @@ function breakBar(stage, id, code) {
   const root = document.createElement('div'); root.className = 'brk'; root.innerHTML = '<div class="brk-bar"><button type="button" class="brk-open" aria-expanded="false">Break it</button></div><p class="brk-say" role="status">Put this demo under stress. The result is measured here, in your browser.</p>';
   const open = root.querySelector('button'), line = root.querySelector('p'); let tool = null, menu = null;
   const load = () => window.kuiBreakIt ? 0 : new Promise((ok, no) => { const s = document.createElement('script'); s.src = '/patterns/break-it.js'; s.onload = ok; s.onerror = () => { s.remove(); no(); }; document.head.append(s); });
-  open.addEventListener('click', async () => { if (!tool) { try { await load(); } catch (_) { root.classList.remove('brk-two'); line.textContent = 'This tool did not load. Check the network, then press the button again.'; return; } root.classList.toggle('brk-two', !!menu); tool = tool || window.kuiBreakIt(stage, id, code, root); } tool(open.ariaExpanded !== 'true'); });
+  open.addEventListener('click', async () => { if (!tool) { try { await load(); } catch (_) { root.classList.remove('brk-two'); line.textContent = 'This tool did not load. Check the network, then press the button again.'; return; } root.classList.toggle('brk-two', !!menu); tool = tool || window.kuiBreakIt(stage, id, () => { const c = code(); return { ...c, css: c.css.replace(/@media \(prefers-reduced-transparency:[^{]*\{[\s\S]*?\n\}\n?/g, '') }; }, root); } tool(open.ariaExpanded !== 'true'); });
   return on => { if (!on) { if (tool) tool(false); if (menu) stage.after(menu); root.remove(); return; }
     menu = stage.parentNode.querySelector('.state-menu'); stage.after(root); if (!menu) return; root.prepend(menu); root.classList.add('brk-two');
     /* "Long text" is in this bar, where it works together with the other stresses. The State menu keeps it in the code and in the prompt */

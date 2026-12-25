@@ -159,6 +159,7 @@ body{margin:0;background:var(--k-bg);color:var(--k-fg);font:400 16px/1.6 Figtree
 <div><dt>Watch out</dt><dd>Technical tools that need precise grids.</dd></div>
 <div><dt>Use something else when</dt><dd><ul><li>The tool needs an exact grid: <a href="/patterns/swiss">Swiss / International style</a></li><li>The look must be puffy and playful: <a href="/patterns/clay">Claymorphism</a></li></ul></dd></div>
 <div><dt>Make it work for everyone</dt><dd><ul><li>Check the brown and green text on cream. Soft earth colors are often too close to each other. WCAG 2.2, Contrast (Minimum) (1.4.3). The demo does this.</li></ul></dd></div>
+<div><dt>Lowest text contrast in this demo</dt><dd>4.5 to 1 (rule: 4.5).</dd></div>
 <div><dt>Seen in</dt><dd>Sproutl and Good Flower Farm brand identities.</dd></div>
 <div><dt>Source</dt><dd>Origin, <a href="https://www.tate.org.uk/art/art-terms/b/biomorphic#:~:text=refer%20to%2C%20or%20evoke%2C%20living%20forms%20such%20as%20plants%20and%20the%20human%20body">Tate, Art terms: Biomorphic</a>: “refer to, or evoke, living forms such as plants and the human body”. It backs: “inspired by plants and nature”. Quote found on 24 Dec 2026.<br>The source tells where this comes from. The advice is our opinion.</dd></div>
 <div><dt>Browser support</dt><dd>Works in all major browsers (Baseline Widely available). Browsers support every web feature that the site found in this code.</dd></div>
@@ -174,6 +175,7 @@ Use something else when:
 - The look must be puffy and playful: Claymorphism
 Make it work for everyone:
 - Check the brown and green text on cream. Soft earth colors are often too close to each other. WCAG 2.2, Contrast (Minimum) (1.4.3). The demo does this.
+Lowest text contrast in this demo: 4.5 to 1 (rule: 4.5). Measured with nothing pressed, at 1280 and 390 px, in Chromium 158 on Windows, 25 December 2026.
 Seen in: Sproutl and Good Flower Farm brand identities
 Source: Origin, Tate, &quot;Art terms: Biomorphic&quot;: &quot;refer to, or evoke, living forms such as plants and the human body&quot;. It backs: &quot;inspired by plants and nature&quot;. https://www.tate.org.uk/art/art-terms/b/biomorphic (quote found on 24 Dec 2026) The source tells where this comes from. The advice is our opinion.
 Browser support: Works in all major browsers (Baseline Widely available). Browsers support every web feature that the site found in this code.
@@ -193,7 +195,7 @@ Use the kindofui reference code below for the look and behaviour. Adapt it to my
 <div data-k-fw="HTML">
 <div class="k-code"><div class="k-ch"><h3>HTML</h3><button type="button" class="k-btn" data-k-copy aria-label="Copy HTML">Copy</button></div><pre tabindex="0" role="region" aria-label="HTML"><code>&lt;div class=&quot;stage s-org&quot;&gt;
     &lt;div class=&quot;blob&quot;&gt;&lt;svg viewBox=&quot;0 0 100 100&quot; aria-hidden=&quot;true&quot;&gt;&lt;path d=&quot;M50 92 C50 62 50 40 50 14&quot; stroke=&quot;#2f5d3a&quot; stroke-width=&quot;3&quot; fill=&quot;none&quot;&gt;&lt;/path&gt;&lt;path d=&quot;M50 56 C30 51 20 36 22 22 C38 24 48 38 50 56Z&quot; fill=&quot;#3e7c4f&quot;&gt;&lt;/path&gt;&lt;path d=&quot;M50 42 C68 38 78 24 76 12 C60 14 52 26 50 42Z&quot; fill=&quot;#4f9461&quot;&gt;&lt;/path&gt;&lt;path d=&quot;M50 72 C70 70 82 58 82 46 C66 46 54 56 50 72Z&quot; fill=&quot;#3e7c4f&quot;&gt;&lt;/path&gt;&lt;/svg&gt;&lt;/div&gt;
-    &lt;div&gt;&lt;small&gt;Indoor plants&lt;/small&gt;&lt;h4 role=&quot;none&quot;&gt;Monstera Deliciosa&lt;/h4&gt;&lt;p&gt;Loves bright, indirect light. Water once a week.&lt;/p&gt;&lt;span class=&quot;row&quot;&gt;&lt;b&gt;₹1,249&lt;/b&gt;&lt;button&gt;Add to basket&lt;/button&gt;&lt;/span&gt;&lt;/div&gt;
+    &lt;div&gt;&lt;small&gt;Indoor plants&lt;/small&gt;&lt;h4&gt;Monstera Deliciosa&lt;/h4&gt;&lt;p&gt;Loves bright, indirect light. Water once a week.&lt;/p&gt;&lt;span class=&quot;row&quot;&gt;&lt;b&gt;₹1,249&lt;/b&gt;&lt;button&gt;Add to basket&lt;/button&gt;&lt;/span&gt;&lt;/div&gt;
   &lt;/div&gt;</code></pre></div>
 <div class="k-code"><div class="k-ch"><h3>CSS</h3><button type="button" class="k-btn" data-k-copy aria-label="Copy CSS">Copy</button></div><pre tabindex="0" role="region" aria-label="CSS"><code>:root { --body: &quot;Figtree&quot;,system-ui,sans-serif; }
 /* fonts used (all on Google Fonts): Figtree, DM Serif Display */
@@ -308,7 +310,7 @@ function breakBar(stage, id, code) {
   const root = document.createElement('div'); root.className = 'brk'; root.innerHTML = '<div class="brk-bar"><button type="button" class="brk-open" aria-expanded="false">Break it</button></div><p class="brk-say" role="status">Put this demo under stress. The result is measured here, in your browser.</p>';
   const open = root.querySelector('button'), line = root.querySelector('p'); let tool = null, menu = null;
   const load = () => window.kuiBreakIt ? 0 : new Promise((ok, no) => { const s = document.createElement('script'); s.src = '/patterns/break-it.js'; s.onload = ok; s.onerror = () => { s.remove(); no(); }; document.head.append(s); });
-  open.addEventListener('click', async () => { if (!tool) { try { await load(); } catch (_) { root.classList.remove('brk-two'); line.textContent = 'This tool did not load. Check the network, then press the button again.'; return; } root.classList.toggle('brk-two', !!menu); tool = tool || window.kuiBreakIt(stage, id, code, root); } tool(open.ariaExpanded !== 'true'); });
+  open.addEventListener('click', async () => { if (!tool) { try { await load(); } catch (_) { root.classList.remove('brk-two'); line.textContent = 'This tool did not load. Check the network, then press the button again.'; return; } root.classList.toggle('brk-two', !!menu); tool = tool || window.kuiBreakIt(stage, id, () => { const c = code(); return { ...c, css: c.css.replace(/@media \(prefers-reduced-transparency:[^{]*\{[\s\S]*?\n\}\n?/g, '') }; }, root); } tool(open.ariaExpanded !== 'true'); });
   return on => { if (!on) { if (tool) tool(false); if (menu) stage.after(menu); root.remove(); return; }
     menu = stage.parentNode.querySelector('.state-menu'); stage.after(root); if (!menu) return; root.prepend(menu); root.classList.add('brk-two');
     /* "Long text" is in this bar, where it works together with the other stresses. The State menu keeps it in the code and in the prompt */

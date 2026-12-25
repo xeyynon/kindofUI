@@ -5,7 +5,7 @@
 const html = `
 <div class="stage s-dock">
     <div class="mb"><b>Files</b><span>File</span><span>Edit</span><span>View</span></div>
-    <div class="dk"><button type="button" class="run" data-n="Home" aria-label="Home" style="background:linear-gradient(#5ac8fa,#007aff)">⌂</button><button type="button" class="run" data-n="Mail" aria-label="Mail" style="background:linear-gradient(#64d2ff,#0a84ff)">✉</button><button type="button" data-n="Music" aria-label="Music" style="background:linear-gradient(#ff6b8b,#ff2d55)">♫</button><button type="button" class="run" data-n="Photos" aria-label="Photos" style="background:linear-gradient(#ffd60a,#ff9f0a)">✿</button><button type="button" data-n="Notes" aria-label="Notes" style="background:linear-gradient(#ffe082,#ffc107)">✎</button><button type="button" data-n="Settings" aria-label="Settings" style="background:linear-gradient(#a1a1aa,#52525b)">⚙</button></div>
+    <div class="dk"><button type="button" class="run" data-n="Home" aria-label="Home, running" style="background:linear-gradient(#5ac8fa,#007aff)">⌂</button><button type="button" class="run" data-n="Mail" aria-label="Mail, running" style="background:linear-gradient(#64d2ff,#0a84ff)">✉</button><button type="button" data-n="Music" aria-label="Music" style="background:linear-gradient(#ff6b8b,#ff2d55)">♫</button><button type="button" class="run" data-n="Photos" aria-label="Photos, running" style="background:linear-gradient(#ffd60a,#ff9f0a)">✿</button><button type="button" data-n="Notes" aria-label="Notes" style="background:linear-gradient(#ffe082,#ffc107)">✎</button><button type="button" data-n="Settings" aria-label="Settings" style="background:linear-gradient(#a1a1aa,#52525b)">⚙</button></div>
   </div>
 `;
 

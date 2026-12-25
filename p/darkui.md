@@ -14,6 +14,7 @@ Light text on near-black surfaces. Depth comes from slightly lighter layers inst
 - **Make it work for everyone:**
   - Let people choose the light look too. Some people read dark letters on white more easily. The demo does not do this yet.
   - Give each player icon a name, such as "Pause". WCAG 2.2, Name, Role, Value (4.1.2). The demo does this.
+- **Lowest text contrast in this demo:** 6 to 1 (rule: 4.5). Measured with nothing pressed, at 1280 and 390 px, in Chromium 158 on Windows, 25 December 2026.
 - **Seen in:** Spotify, Discord, Netflix, VS Code
 - **Source (study):** [Nielsen Norman Group, Dark Mode vs. Light Mode: Which Is Better?](https://www.nngroup.com/articles/dark-mode/#:~:text=some%20people%20with%20low%20vision%20prefer%20dark%20mode): "some people with low vision prefer dark mode". It backs this use: "people who prefer a dark screen". The same page says that people with normal vision tend to read better on a light screen. Quote found on 2026-12-24.
 - **Source (platform guide):** [Material Design, Dark theme](https://github.com/material-components/material-components-android/blob/master/docs/theming/Dark.md): "Material surfaces become lighter and more colorful at higher elevations". It backs: "Depth comes from slightly lighter layers instead of shadows". Quote found on 2026-12-24.
@@ -33,6 +34,7 @@ Use something else when:
 Make it work for everyone:
 - Let people choose the light look too. Some people read dark letters on white more easily. The demo does not do this yet.
 - Give each player icon a name, such as "Pause". WCAG 2.2, Name, Role, Value (4.1.2). The demo does this.
+Lowest text contrast in this demo: 6 to 1 (rule: 4.5). Measured with nothing pressed, at 1280 and 390 px, in Chromium 158 on Windows, 25 December 2026.
 Seen in: Spotify, Discord, Netflix, VS Code
 Source: Study, Nielsen Norman Group, "Dark Mode vs. Light Mode: Which Is Better?": "some people with low vision prefer dark mode". It backs this use: "people who prefer a dark screen". The same page says that people with normal vision tend to read better on a light screen. https://www.nngroup.com/articles/dark-mode/ (quote found on 24 Dec 2026) Platform guide, Material Design, "Dark theme": "Material surfaces become lighter and more colorful at higher elevations". It backs: "Depth comes from slightly lighter layers instead of shadows". https://github.com/material-components/material-components-android/blob/master/docs/theming/Dark.md (quote found on 24 Dec 2026) Platform guide, Red Hat Design System, "Color usage": "it can cause visual vibrations when used in large quantities or when set in contrast to pure white". It backs this warning: "Pure white text on pure black". https://ux.redhat.com/foundations/color/usage/ (quote found on 24 Dec 2026)
 Browser support: Works in all major browsers (Baseline Widely available). Browsers support every web feature that the site found in this code.

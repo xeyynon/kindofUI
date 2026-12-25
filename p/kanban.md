@@ -93,9 +93,9 @@ Copy and adapt the code. Most of the CSS applies only to this demo. Your page sh
 
 ```html
 <div class="stage s-kb">
-    <div class="col"><h5 role="none">To do <em>3</em></h5><div class="cards"><div class="kc" role="button" tabindex="0" aria-pressed="false" aria-describedby="kb-how">Write onboarding copy<span class="tg2 y">Content</span></div><div class="kc" role="button" tabindex="0" aria-pressed="false" aria-describedby="kb-how">Fix login timeout<span class="tg2 r">Bug</span></div><div class="kc" role="button" tabindex="0" aria-pressed="false" aria-describedby="kb-how">Plan Q1 survey<span class="tg2 b">Research</span></div></div></div>
-    <div class="col"><h5 role="none">Doing <em>2</em></h5><div class="cards"><div class="kc" role="button" tabindex="0" aria-pressed="false" aria-describedby="kb-how">Pricing page design<span class="tg2 p">Design</span></div><div class="kc" role="button" tabindex="0" aria-pressed="false" aria-describedby="kb-how">Dark mode tokens<span class="tg2 p">Design</span></div></div></div>
-    <div class="col"><h5 role="none">Done <em>1</em></h5><div class="cards"><div class="kc" role="button" tabindex="0" aria-pressed="false" aria-describedby="kb-how">Logo refresh<span class="tg2 g">Brand</span></div></div></div>
+    <div class="col"><h5>To do <em>3</em></h5><div class="cards"><div class="kc" role="button" tabindex="0" aria-pressed="false" aria-describedby="kb-how">Write onboarding copy<span class="tg2 y">Content</span></div><div class="kc" role="button" tabindex="0" aria-pressed="false" aria-describedby="kb-how">Fix login timeout<span class="tg2 r">Bug</span></div><div class="kc" role="button" tabindex="0" aria-pressed="false" aria-describedby="kb-how">Plan Q1 survey<span class="tg2 b">Research</span></div></div></div>
+    <div class="col"><h5>Doing <em>2</em></h5><div class="cards"><div class="kc" role="button" tabindex="0" aria-pressed="false" aria-describedby="kb-how">Pricing page design<span class="tg2 p">Design</span></div><div class="kc" role="button" tabindex="0" aria-pressed="false" aria-describedby="kb-how">Dark mode tokens<span class="tg2 p">Design</span></div></div></div>
+    <div class="col"><h5>Done <em>1</em></h5><div class="cards"><div class="kc" role="button" tabindex="0" aria-pressed="false" aria-describedby="kb-how">Logo refresh<span class="tg2 g">Brand</span></div></div></div>
     <span class="sr" id="kb-how">Move the card with the arrow keys, or press it and then press the new place.</span><span class="sr" id="kb-say" role="status"></span>
   </div>
 ```

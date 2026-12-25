@@ -1,0 +1,486 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script>try{var kt=localStorage.getItem("kui-theme");if(kt==="light"||kt==="dark")document.documentElement.setAttribute("data-theme",kt)}catch(e){}</script>
+<script>window.va=window.va||function(){(window.vaq=window.vaq||[]).push(arguments)};</script>
+<script defer src="/_vercel/insights/script.js"></script>
+<script>addEventListener("load",function(){try{navigator.serviceWorker.register("/sw.js").catch(function(){})}catch(e){}})</script>
+<title>Windows Aero: live demo, when to use it and code | kindofui</title>
+<meta name="description" content="The look of Windows Vista and Windows 7: the frame of each window is tinted glass, and the picture behind it shows through, blurred.">
+<link rel="canonical" href="https://kindofui.vercel.app/patterns/aero">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="kindofui">
+<meta property="og:title" content="Windows Aero: live demo, when to use it and code | kindofui">
+<meta property="og:description" content="The look of Windows Vista and Windows 7: the frame of each window is tinted glass, and the picture behind it shows through, blurred.">
+<meta property="og:url" content="https://kindofui.vercel.app/patterns/aero">
+<meta property="og:image" content="https://kindofui.vercel.app/docs/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" type="image/png" href="/patterns/icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&amp;family=Figtree:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@400;600&amp;display=swap">
+<style>
+:root{--k-bg:#eceff3;--k-surface:#fff;--k-fg:#151821;--k-muted:#596273;--k-line:#d5dae2;--k-field:#6f7888;--k-accent:#3557e0}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--k-bg:#0e1015;--k-surface:#171a21;--k-fg:#e7e9ee;--k-muted:#9aa3b2;--k-line:#2a2f3a;--k-field:#68717f;--k-accent:#8aa2ff;color-scheme:dark}}
+:root[data-theme="dark"]{--k-bg:#0e1015;--k-surface:#171a21;--k-fg:#e7e9ee;--k-muted:#9aa3b2;--k-line:#2a2f3a;--k-field:#68717f;--k-accent:#8aa2ff;color-scheme:dark}
+body{margin:0;background:var(--k-bg);color:var(--k-fg);font:400 16px/1.6 Figtree,system-ui,sans-serif}
+.k-page{max-width:760px;margin:0 auto;padding:0 max(16px,env(safe-area-inset-right,0px)) 64px max(16px,env(safe-area-inset-left,0px))}
+.k-page.k-wide{max-width:1240px}
+.k-top{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:4px 20px;min-height:68px;border-bottom:1px solid var(--k-line);margin-bottom:32px}
+.k-brand{font:700 25px/1.2 "Bricolage Grotesque",system-ui,sans-serif;color:var(--k-fg);text-decoration:none}
+.k-top nav{display:flex;gap:20px}
+.k-top a,.k-links a{display:inline-flex;align-items:center;min-height:44px}
+.k-page a{color:var(--k-fg);text-underline-offset:3px}
+.k-top nav a{font-size:14px;font-weight:500;text-decoration:none}
+.k-page a:hover{text-decoration:underline}
+.k-page a:focus-visible,.k-btn:focus-visible,.k-code pre:focus-visible,.k-add pre:focus-visible{outline:2px solid var(--k-accent);outline-offset:2px}
+.k-sec{margin:0 0 4px;font-size:14px;color:var(--k-muted)}
+.k-page h1{margin:0 0 12px;font:700 39px/1.12 "Bricolage Grotesque",system-ui,sans-serif;letter-spacing:-.02em;overflow-wrap:anywhere}
+.k-page h2.k-h{margin:40px 0 12px;font:700 25px/1.15 "Bricolage Grotesque",system-ui,sans-serif;letter-spacing:-.01em}
+.k-lead{margin:0 0 24px;font-size:20px;line-height:1.5}
+.k-demo{border:1px solid var(--k-line);border-radius:14px;overflow:hidden;background:var(--k-surface)}
+.k-facts{margin:24px 0 0}
+.k-facts div{padding:12px 0;border-bottom:1px solid var(--k-line)}
+.k-facts dt{font-weight:600}
+.k-facts dd{margin:0;color:var(--k-muted);overflow-wrap:anywhere}
+.k-facts ul{margin:0;padding:0 0 0 20px}
+.k-facts li{margin:2px 0}
+.k-sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.k-code,.k-add{margin:0 0 20px}
+.k-ch{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:8px}
+.k-ch h3{margin:0;font:600 16px/1.4 Figtree,system-ui,sans-serif}
+.k-code pre,.k-add pre{margin:0;max-height:360px;overflow:auto;padding:14px;border:1px solid var(--k-line);border-radius:10px;background:var(--k-surface);color:var(--k-fg);font:13px/1.55 "JetBrains Mono",ui-monospace,monospace;tab-size:2}
+.k-code pre.k-wrap{white-space:pre-wrap;overflow-wrap:anywhere}
+.k-more summary{display:list-item;padding:10px 0;font-weight:600;cursor:pointer}
+.k-more p{margin:0 0 12px;color:var(--k-muted)}
+.k-btn{min-height:36px;padding:0 12px;border:1px solid var(--k-line);border-radius:10px;background:var(--k-surface);color:var(--k-fg);font:500 14px/1.2 Figtree,system-ui,sans-serif;cursor:pointer}
+.k-btn:hover{border-color:var(--k-field)}
+.k-pick{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin:0 0 20px;padding:0;border:0;min-width:0}
+.k-pick[hidden],[data-k-fw][hidden]{display:none}
+.k-pick legend{float:left;margin-right:4px;padding:0;color:var(--k-muted)}
+.k-pick label{position:relative}
+.k-pick input{position:absolute;opacity:0;width:1px;height:1px}
+.k-pick span{display:inline-flex;align-items:center;min-height:36px;padding:0 14px;border:1px solid var(--k-line);border-radius:10px;background:var(--k-surface);font:500 14px/1.2 Figtree,system-ui,sans-serif;cursor:pointer}
+.k-pick input:checked+span{background:var(--k-fg);border-color:var(--k-fg);color:var(--k-bg)}
+.k-pick input:focus-visible+span{outline:2px solid var(--k-accent);outline-offset:2px}
+[data-k-fw]>p{margin:0 0 20px}
+[data-k-fw]>p code{font:14px/1.5 "JetBrains Mono",ui-monospace,monospace;overflow-wrap:anywhere}
+.k-shot{margin:6px 0 4px}
+.k-shot>a{display:block;width:fit-content;max-width:100%}
+.k-shot>a[hidden]{display:none}
+.k-shot img{display:block;max-width:100%;height:auto;border:1px solid var(--k-line);border-radius:8px;box-sizing:border-box}
+.k-shot figcaption{margin-top:10px}
+.k-shot figcaption p{margin:0 0 4px}
+.k-shot .k-small{font-size:14px}
+.k-shot b{font-weight:600;color:var(--k-fg)}
+.k-links{list-style:none;margin:0;padding:0}
+.k-links li{border-bottom:1px solid var(--k-line);padding:4px 0 10px}
+.k-links span{display:block;font-size:14px;color:var(--k-muted)}
+.k-wide .k-links{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,340px),1fr));gap:0 32px}
+.k-keys dl{margin:0}
+.k-keys dl>div{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2fr);gap:0 20px;padding:8px 0;border-bottom:1px solid var(--k-line)}
+.k-keys dd{margin:0;color:var(--k-muted)}
+.k-keys h3{margin:20px 0 4px;font:600 16px/1.4 Figtree,system-ui,sans-serif}
+.k-keys kbd{display:inline-block;padding:0 7px;border:1px solid var(--k-line);border-radius:6px;background:var(--k-surface);font:500 14px/1.6 Figtree,system-ui,sans-serif;white-space:nowrap}
+.k-keys p{margin:12px 0 0;font-size:14px;color:var(--k-muted)}
+.k-foot{margin-top:48px;font-size:14px;color:var(--k-muted)}
+@media (max-width:640px){.k-page h1{font-size:31px}.k-lead{font-size:16px}}
+@media (max-width:430px){.k-keys dl>div{grid-template-columns:minmax(0,1fr)}}
+@media (pointer:coarse){.k-btn,.k-pick span{min-height:44px}}
+@media (forced-colors:active){.k-pick input:checked+span{forced-color-adjust:none;background:Highlight;color:HighlightText}}
+@media (prefers-reduced-motion:reduce){.k-demo *,.k-demo *::before,.k-demo *::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}}
+</style>
+<style>
+/* the tag styles of your page do not change this demo */
+.s-aero :where(input, label, fieldset, legend, form, b, i) { all: revert; }
+/* base styles the site gives every demo (scoped to this demo) */
+.s-aero, .s-aero *, .s-aero *::before, .s-aero *::after { box-sizing: border-box; }
+.s-aero { position: relative; height: 290px; border-bottom: 1px solid transparent; overflow: hidden auto; overflow-wrap: break-word; font: 15px/1.55 system-ui, sans-serif; color: #1f2430; color-scheme: light; }
+.s-aero button { font: inherit; cursor: pointer; }
+.s-aero { background: #0a3f6b; color: #1a1a1a; font: 13px/1.4 "Segoe UI",system-ui,sans-serif; display: grid; place-items: center; padding: 14px; }
+.s-aero .wall { position: absolute; inset: 0; width: 100%; height: 100%; }
+.s-aero .win { position: relative; width: min(100%,340px); padding: 0 7px 7px; border-radius: 8px; border: 1px solid rgba(0,0,0,.65); background: linear-gradient(100deg,rgba(255,255,255,.55),rgba(255,255,255,.08) 30%,rgba(255,255,255,.4) 46%,rgba(255,255,255,.08) 62%),hsl(var(--h) var(--s) 55%/var(--k)); backdrop-filter: blur(7px); -webkit-backdrop-filter: blur(7px); box-shadow: inset 0 0 0 1px rgba(255,255,255,.65),0 10px 26px rgba(0,0,0,.55); }
+.s-aero .solid { background: linear-gradient(rgba(255,255,255,.45),rgba(255,255,255,.25)),hsl(var(--h) var(--s) 72%); backdrop-filter: none; -webkit-backdrop-filter: none; }
+.s-aero .tb { display: flex; justify-content: space-between; align-items: center; gap: 8px; min-height: 32px; padding-left: 5px; }
+.s-aero .tb b { margin-left: 3px; font-weight: 400; color: #000; background: rgba(255,255,255,.66); border-radius: 6px; box-shadow: 0 0 7px 5px rgba(255,255,255,.66); }
+.s-aero .cap { align-self: start; display: flex; border: 1px solid rgba(0,0,0,.55); border-top: 0; border-radius: 0 0 5px 5px; overflow: hidden; box-shadow: 0 0 0 1px rgba(255,255,255,.45); }
+.s-aero .cap i { position: relative; width: 27px; height: 18px; background: linear-gradient(rgba(255,255,255,.6),rgba(255,255,255,.2) 48%,rgba(0,0,0,.12) 50%,rgba(255,255,255,.25)); border-right: 1px solid rgba(0,0,0,.4); }
+.s-aero .cap .x { width: 44px; border: 0; background: linear-gradient(#e9a99c,#cc5a44 48%,#a8230b 50%,#dd6a4a); }
+.s-aero .cap i::before,.s-aero .cap .x::after { content: ""; position: absolute; left: 50%; top: 50%; width: 10px; height: 3px; margin: -1px 0 0 -5px; background: #fff; box-shadow: 0 0 2px rgba(0,0,0,.8); }
+.s-aero .cap .ma::before { height: 8px; margin-top: -5px; background: none; border: 2px solid #fff; box-sizing: border-box; }
+.s-aero .cap .x::before { transform: rotate(45deg); }
+.s-aero .cap .x::after { transform: rotate(-45deg); }
+.s-aero .bd { padding: 12px 14px 14px; background: #fff; border: 1px solid rgba(0,0,0,.55); display: grid; gap: 10px; }
+.s-aero fieldset { margin: 0; padding: 0; border: 0; min-width: 0; display: grid; grid-template-columns: repeat(4,minmax(0,1fr)); gap: 6px; }
+.s-aero legend { padding: 0 0 6px; color: #003399; font-size: 15px; }
+.s-aero fieldset label { position: relative; display: grid; justify-items: center; gap: 3px; padding: 5px 2px; border: 1px solid transparent; border-radius: 3px; font-size: 12px; cursor: pointer; }
+.s-aero fieldset label:hover { border-color: #b8d6fb; background: linear-gradient(#fafcff,#ebf4fe); }
+.s-aero fieldset label:has(:checked) { border-color: #7da2ce; background: linear-gradient(#e4effd,#c5dcfa); }
+.s-aero fieldset input { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: pointer; }
+.s-aero fieldset label:focus-within { outline: 2px solid #1a56bd; outline-offset: 1px; }
+.s-aero fieldset i { width: 38px; height: 30px; border-radius: 4px; border: 1px solid rgba(0,0,0,.5); background: linear-gradient(140deg,rgba(255,255,255,.85),rgba(255,255,255,.1) 48%,transparent 50%),var(--c); box-shadow: inset 0 0 0 1px rgba(255,255,255,.7); }
+.s-aero .rg { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 12px; }
+.s-aero .rg input { flex: 1 1 110px; min-width: 0; margin: 0; min-height: 24px; accent-color: #2f78c4; }
+.s-aero .ck { display: flex; align-items: center; gap: 8px; min-height: 24px; }
+.s-aero .ck input { flex: none; width: 15px; height: 15px; margin: 0; accent-color: #2f78c4; }
+
+</style>
+<style>
+/* ---------- Break it: the bar under the open demo, in the look of the State menu (src/js/30-break-it.js) ---------- */
+.brk{display:flex;flex-wrap:wrap;gap:6px 16px;align-items:center;padding:10px 20px;border-bottom:1px solid var(--k-line,var(--line,#d5dae2));background:var(--k-surface,var(--surface,#fff));color:var(--k-muted,var(--muted,#596273));font:400 14px/1.5 system-ui,sans-serif;font-family:var(--body,Figtree,system-ui,sans-serif)}
+.brk .state-menu{flex:1 1 420px;padding:0;border:0;background:none}
+.brk-bar,.brk-set{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+.brk-set[hidden],.brk-set [hidden],.brk-in .state-menu,.brk-two:not(.brk-in) .brk-say{display:none}
+.brk button{min-height:36px;padding:0 12px;border:1px solid var(--k-field,var(--field-line,#6f7888));border-radius:8px;background:var(--k-surface,var(--surface,#fff));color:var(--k-fg,var(--fg,#151821));font:inherit;font-weight:500;cursor:pointer}
+.brk button[aria-pressed="true"]{border-color:var(--k-fg,var(--fg,#151821));background:var(--k-fg,var(--fg,#151821));color:var(--k-surface,var(--surface,#fff))}
+.brk .brk-reset{padding:0 4px;border-color:transparent;text-decoration:underline;text-underline-offset:3px}
+.brk .brk-reset[aria-disabled="true"]{color:var(--k-muted,var(--muted,#596273));text-decoration:none;cursor:default}
+.brk button:focus-visible{outline:2px solid var(--k-accent,var(--accent,#3557e0));outline-offset:2px}
+.brk-say{flex:1 1 300px;min-width:0;margin:0;font:inherit;overflow-wrap:anywhere}
+.brk-in .brk-bar{flex:1 1 100%}
+.brk-in .brk-say{min-height:42px;color:var(--k-fg,var(--fg,#151821))}
+.brk-away{display:none!important}
+.brk-box{position:relative;border-bottom:1px solid var(--k-line,var(--line,#d5dae2))}
+.brk-frame{position:absolute;top:0;left:0;display:block;width:100%;height:290px;margin:0 auto;border:0;visibility:hidden;background:#fff;color-scheme:light}
+.brk-frame.brk-on{position:static;visibility:visible}
+.brk-frame.brk-off{pointer-events:none}
+@media (pointer:coarse){.brk button{min-height:44px}}
+@media (forced-colors:active){.brk button[aria-pressed="true"]{forced-color-adjust:none;background:Highlight;color:HighlightText}}
+/* ---------- The focus ring of a demo that scrolls can be seen: inside the frame, or around a row in it (src/js/31-scroll-keys.js) ---------- */
+[data-roll]:focus-visible{outline:2px solid var(--ring,#3557e0);outline-offset:2px}
+.stage[data-roll]:focus-visible{outline-offset:-3px}
+</style>
+</head>
+<body>
+<div class="k-page">
+<header class="k-top"><a class="k-brand" href="/">kindofui</a><nav aria-label="Site"><a href="/patterns/">All patterns</a><a href="/guides/">Guides</a><a href="https://github.com/xeyynon/kindofUI">GitHub</a></nav></header>
+<main>
+<p class="k-sec">Visual styles</p>
+<h1>Windows Aero</h1>
+<p class="k-lead">The look of Windows Vista and Windows 7: the frame of each window is tinted glass, and the picture behind it shows through, blurred. Text sits on a plain white part.</p>
+<div class="k-demo" role="group" aria-label="Live demo: Windows Aero">
+<div class="stage s-aero" style="--h:205;--s:75%;--k:.4">
+    <svg class="wall" viewBox="0 0 400 290" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><defs><linearGradient id="aero-g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#0a3f6b"></stop><stop offset=".55" stop-color="#1492a6"></stop><stop offset="1" stop-color="#7cc84a"></stop></linearGradient></defs><rect width="400" height="290" fill="url(#aero-g)"></rect><path d="M-20 230C90 90 210 250 420 40v60C240 270 110 140-20 280z" fill="#fff" opacity=".28"></path><path d="M-20 120C110 40 230 170 420 130v26C240 200 110 80-20 150z" fill="#e8ff9a" opacity=".35"></path><path d="M60 300C130 190 260 220 330 -10h40C310 230 190 230 120 300z" fill="#fff" opacity=".16"></path></svg>
+    <div class="win">
+      <div class="tb"><b>Window color</b><span class="cap" aria-hidden="true"><i class="mi"></i><i class="ma"></i><i class="x"></i></span></div>
+      <form class="bd">
+        <fieldset><legend>Color of the glass</legend>
+          <label><input type="radio" name="aero-c" value="205 75%" checked=""><i style="--c:#4aa8e0"></i>Sky</label><label><input type="radio" name="aero-c" value="150 55%"><i style="--c:#4fb585"></i>Leaf</label><label><input type="radio" name="aero-c" value="350 70%"><i style="--c:#e0697d"></i>Rose</label><label><input type="radio" name="aero-c" value="220 8%"><i style="--c:#8f969f"></i>Slate</label>
+        </fieldset>
+        <label class="rg" for="aero-k">Strength<input type="range" id="aero-k" min="10" max="80" value="40"></label>
+        <label class="ck"><input type="checkbox" checked="">See through the frame</label>
+      </form>
+    </div>
+  </div>
+
+</div>
+<dl class="k-facts">
+<div><dt>Also called</dt><dd>aero glass.</dd></div>
+<div><dt>Good for</dt><dd>Retro desktops and campaigns that look back to 2007.</dd></div>
+<div><dt>Watch out</dt><dd>Text directly on the glass, because the picture behind it changes.</dd></div>
+<div><dt>Use something else when</dt><dd><ul><li>You build a Windows app for today: <a href="/patterns/fluent">Fluent (Windows style)</a></li><li>The panel itself is glass, and it holds a few words: <a href="/patterns/glass">Glassmorphism</a></li><li>You want grey windows and square corners: <a href="/patterns/retro">Retro / Y2K / pixel</a></li></ul></dd></div>
+<div><dt>Make it work for everyone</dt><dd><ul><li>Put a light glow or a plain strip behind a title on glass. WCAG 2.2, Contrast (Minimum) (1.4.3). The demo does this.</li><li>Let people turn the see-through effect off. The demo does this.</li></ul></dd></div>
+<div><dt>Lowest text contrast in this demo</dt><dd>10.8 to 1 (rule: 4.5).</dd></div>
+<div><dt>Seen in</dt><dd>Windows Vista, Windows 7, Office 2010.</dd></div>
+<div><dt>Source</dt><dd>Platform guide, <a href="https://learn.microsoft.com/en-us/windows/win32/uxguide/win-window-frames#:~:text=These%20translucent%20frames%20give%20windows%20an%20open%2C%20less%20intrusive%20appearance">Microsoft, Window Frames</a>: “These translucent frames give windows an open, less intrusive appearance”. It backs: “the frame of each window is tinted glass, and the picture behind it shows through”. Quote found on 25 Dec 2026.<br>Platform guide, <a href="https://learn.microsoft.com/en-us/windows/win32/uxguide/win-window-frames#:~:text=Consider%20using%20glass%20strategically%20in%20small%20regions%20touching%20the%20window%20frame%20without%20text">Microsoft, Window Frames</a>: “Consider using glass strategically in small regions touching the window frame without text.” It backs this warning: “Text directly on the glass”. Microsoft wrote this guide for Windows 7. The reason that we give is our own. Quote found on 25 Dec 2026.</dd></div>
+<div><dt>Browser support</dt><dd>backdrop-filter (since Sep 2024) is fine in current major browsers but not older ones (Baseline Newly available). accent-color is not in every major browser yet (web-features). Keep a fallback.</dd></div>
+</dl>
+<section class="k-keys" aria-labelledby="k-keys">
+<h2 class="k-h" id="k-keys">Keys, tested</h2>
+<dl>
+<div><dt><kbd>Space</kbd></dt><dd>Chooses the radio button that has the focus.</dd></div>
+<div><dt><kbd>Down Arrow</kbd> or <kbd>Right Arrow</kbd></dt><dd>Goes to the next choice and chooses it. After the last one comes the first.</dd></div>
+<div><dt><kbd>Up Arrow</kbd> or <kbd>Left Arrow</kbd></dt><dd>Goes to the choice before it and chooses it. Before the first one comes the last.</dd></div>
+<div><dt><kbd>Tab</kbd></dt><dd>Goes to the chosen radio button. The next Tab leaves the group.</dd></div>
+<div><dt><kbd>Right Arrow</kbd> or <kbd>Up Arrow</kbd></dt><dd>Makes the value one step higher.</dd></div>
+<div><dt><kbd>Left Arrow</kbd> or <kbd>Down Arrow</kbd></dt><dd>Makes the value one step lower.</dd></div>
+<div><dt><kbd>Home</kbd></dt><dd>Goes to the smallest allowed value.</dd></div>
+<div><dt><kbd>End</kbd></dt><dd>Goes to the largest allowed value.</dd></div>
+<div><dt><kbd>Page Up</kbd> or <kbd>Page Down</kbd></dt><dd>Changes the value by a larger step. (W3C: optional)</dd></div>
+<div><dt><kbd>Space</kbd></dt><dd>Ticks the box. The same key clears it.</dd></div>
+</dl>
+<p>Real key presses in Chromium 158 on Windows, 25 December 2026. Not tested: other browsers and screen readers. W3C guide: <a href="https://www.w3.org/WAI/ARIA/apg/patterns/radio/">Radio group</a>, <a href="https://www.w3.org/WAI/ARIA/apg/patterns/slider/">Slider</a>, <a href="https://www.w3.org/WAI/ARIA/apg/patterns/checkbox/">Checkbox</a>.</p>
+</section>
+<h2 class="k-h">Prompt for an AI assistant</h2>
+<div class="k-code"><div class="k-ch"><h3>Prompt</h3><button type="button" class="k-btn" data-k-copy aria-label="Copy Prompt">Copy</button></div><pre tabindex="0" role="region" aria-label="Prompt" class="k-wrap"><code>Design this interface in the Windows Aero visual style.
+
+What it is: The look of Windows Vista and Windows 7: the frame of each window is tinted glass, and the picture behind it shows through, blurred. Text sits on a plain white part.
+Also called: aero glass
+Good for: Retro desktops and campaigns that look back to 2007.
+Watch out: Text directly on the glass, because the picture behind it changes.
+Use something else when:
+- You build a Windows app for today: Fluent (Windows style)
+- The panel itself is glass, and it holds a few words: Glassmorphism
+- You want grey windows and square corners: Retro / Y2K / pixel
+Make it work for everyone:
+- Put a light glow or a plain strip behind a title on glass. WCAG 2.2, Contrast (Minimum) (1.4.3). The demo does this.
+- Let people turn the see-through effect off. The demo does this.
+Lowest text contrast in this demo: 10.8 to 1 (rule: 4.5). Measured with nothing pressed, at 1280 and 390 px, in Chromium 158 on Windows, 25 December 2026.
+Seen in: Windows Vista, Windows 7, Office 2010
+Source: Platform guide, Microsoft, &quot;Window Frames&quot;: &quot;These translucent frames give windows an open, less intrusive appearance&quot;. It backs: &quot;the frame of each window is tinted glass, and the picture behind it shows through&quot;. https://learn.microsoft.com/en-us/windows/win32/uxguide/win-window-frames (quote found on 25 Dec 2026) Platform guide, Microsoft, &quot;Window Frames&quot;: &quot;Consider using glass strategically in small regions touching the window frame without text.&quot; It backs this warning: &quot;Text directly on the glass&quot;. Microsoft wrote this guide for Windows 7. The reason that we give is our own. https://learn.microsoft.com/en-us/windows/win32/uxguide/win-window-frames (quote found on 25 Dec 2026)
+Browser support: backdrop-filter (since Sep 2024) is fine in current major browsers but not older ones (Baseline Newly available). accent-color is not in every major browser yet (web-features). Keep a fallback.
+
+Requirements:
+1. Match my existing stack, components and design tokens. If I have none, use semantic HTML, CSS and a little vanilla JavaScript.
+2. Every control must work with the keyboard and show a visible focus ring.
+3. Keep text contrast at WCAG AA or better (4.5:1 for body text, 3:1 for large text and icons).
+4. Respect prefers-reduced-motion. Keep any motion calm and short.
+5. Make it work from 320px wide to large desktops, with no sideways scroll.
+6. Use realistic content instead of lorem ipsum. Do not add features that I did not ask for.
+7. Target browsers: use web features that are Baseline Widely available. If you use newer ones (see Browser support), add a fallback.
+
+Use the kindofui reference code below for the look and behaviour. Adapt it to my project. Do not paste it as is.
+
+Must do with the keyboard:
+- Space: Chooses the radio button that has the focus.
+- Down Arrow or Right Arrow: Goes to the next choice and chooses it. After the last one comes the first.
+- Up Arrow or Left Arrow: Goes to the choice before it and chooses it. Before the first one comes the last.
+- Tab: Goes to the chosen radio button. The next Tab leaves the group.
+- Right Arrow or Up Arrow: Makes the value one step higher.
+- Left Arrow or Down Arrow: Makes the value one step lower.
+- Home: Goes to the smallest allowed value.
+- End: Goes to the largest allowed value.
+- Page Up or Page Down: Changes the value by a larger step. (W3C: optional)
+- Space: Ticks the box. The same key clears it.
+Real key presses in Chromium 158 on Windows, 25 December 2026. Not tested: other browsers and screen readers.</code></pre></div>
+<h2 class="k-h">Code</h2>
+<fieldset class="k-pick" id="k-pick" hidden><legend>Code for</legend><label><input type="radio" name="k-fw" value="HTML" checked><span>HTML</span></label><label><input type="radio" name="k-fw" value="React"><span>React</span></label><label><input type="radio" name="k-fw" value="Vue"><span>Vue</span></label></fieldset>
+<div data-k-fw="HTML">
+<div class="k-code"><div class="k-ch"><h3>HTML</h3><button type="button" class="k-btn" data-k-copy aria-label="Copy HTML">Copy</button></div><pre tabindex="0" role="region" aria-label="HTML"><code>&lt;div class=&quot;stage s-aero&quot; style=&quot;--h:205;--s:75%;--k:.4&quot;&gt;
+    &lt;svg class=&quot;wall&quot; viewBox=&quot;0 0 400 290&quot; preserveAspectRatio=&quot;xMidYMid slice&quot; aria-hidden=&quot;true&quot;&gt;&lt;defs&gt;&lt;linearGradient id=&quot;aero-g&quot; x1=&quot;0&quot; y1=&quot;0&quot; x2=&quot;1&quot; y2=&quot;1&quot;&gt;&lt;stop offset=&quot;0&quot; stop-color=&quot;#0a3f6b&quot;&gt;&lt;/stop&gt;&lt;stop offset=&quot;.55&quot; stop-color=&quot;#1492a6&quot;&gt;&lt;/stop&gt;&lt;stop offset=&quot;1&quot; stop-color=&quot;#7cc84a&quot;&gt;&lt;/stop&gt;&lt;/linearGradient&gt;&lt;/defs&gt;&lt;rect width=&quot;400&quot; height=&quot;290&quot; fill=&quot;url(#aero-g)&quot;&gt;&lt;/rect&gt;&lt;path d=&quot;M-20 230C90 90 210 250 420 40v60C240 270 110 140-20 280z&quot; fill=&quot;#fff&quot; opacity=&quot;.28&quot;&gt;&lt;/path&gt;&lt;path d=&quot;M-20 120C110 40 230 170 420 130v26C240 200 110 80-20 150z&quot; fill=&quot;#e8ff9a&quot; opacity=&quot;.35&quot;&gt;&lt;/path&gt;&lt;path d=&quot;M60 300C130 190 260 220 330 -10h40C310 230 190 230 120 300z&quot; fill=&quot;#fff&quot; opacity=&quot;.16&quot;&gt;&lt;/path&gt;&lt;/svg&gt;
+    &lt;div class=&quot;win&quot;&gt;
+      &lt;div class=&quot;tb&quot;&gt;&lt;b&gt;Window color&lt;/b&gt;&lt;span class=&quot;cap&quot; aria-hidden=&quot;true&quot;&gt;&lt;i class=&quot;mi&quot;&gt;&lt;/i&gt;&lt;i class=&quot;ma&quot;&gt;&lt;/i&gt;&lt;i class=&quot;x&quot;&gt;&lt;/i&gt;&lt;/span&gt;&lt;/div&gt;
+      &lt;form class=&quot;bd&quot;&gt;
+        &lt;fieldset&gt;&lt;legend&gt;Color of the glass&lt;/legend&gt;
+          &lt;label&gt;&lt;input type=&quot;radio&quot; name=&quot;aero-c&quot; value=&quot;205 75%&quot; checked=&quot;&quot;&gt;&lt;i style=&quot;--c:#4aa8e0&quot;&gt;&lt;/i&gt;Sky&lt;/label&gt;&lt;label&gt;&lt;input type=&quot;radio&quot; name=&quot;aero-c&quot; value=&quot;150 55%&quot;&gt;&lt;i style=&quot;--c:#4fb585&quot;&gt;&lt;/i&gt;Leaf&lt;/label&gt;&lt;label&gt;&lt;input type=&quot;radio&quot; name=&quot;aero-c&quot; value=&quot;350 70%&quot;&gt;&lt;i style=&quot;--c:#e0697d&quot;&gt;&lt;/i&gt;Rose&lt;/label&gt;&lt;label&gt;&lt;input type=&quot;radio&quot; name=&quot;aero-c&quot; value=&quot;220 8%&quot;&gt;&lt;i style=&quot;--c:#8f969f&quot;&gt;&lt;/i&gt;Slate&lt;/label&gt;
+        &lt;/fieldset&gt;
+        &lt;label class=&quot;rg&quot; for=&quot;aero-k&quot;&gt;Strength&lt;input type=&quot;range&quot; id=&quot;aero-k&quot; min=&quot;10&quot; max=&quot;80&quot; value=&quot;40&quot;&gt;&lt;/label&gt;
+        &lt;label class=&quot;ck&quot;&gt;&lt;input type=&quot;checkbox&quot; checked=&quot;&quot;&gt;See through the frame&lt;/label&gt;
+      &lt;/form&gt;
+    &lt;/div&gt;
+  &lt;/div&gt;</code></pre></div>
+<div class="k-code"><div class="k-ch"><h3>CSS</h3><button type="button" class="k-btn" data-k-copy aria-label="Copy CSS">Copy</button></div><pre tabindex="0" role="region" aria-label="CSS"><code>/* the tag styles of your page do not change this demo */
+.s-aero :where(input, label, fieldset, legend, form, b, i) { all: revert; }
+/* base styles the site gives every demo (scoped to this demo) */
+.s-aero, .s-aero *, .s-aero *::before, .s-aero *::after { box-sizing: border-box; }
+.s-aero { position: relative; height: 290px; border-bottom: 1px solid transparent; overflow: hidden auto; overflow-wrap: break-word; font: 15px/1.55 system-ui, sans-serif; color: #1f2430; color-scheme: light; }
+.s-aero button { font: inherit; cursor: pointer; }
+.s-aero { background: #0a3f6b; color: #1a1a1a; font: 13px/1.4 &quot;Segoe UI&quot;,system-ui,sans-serif; display: grid; place-items: center; padding: 14px; }
+.s-aero .wall { position: absolute; inset: 0; width: 100%; height: 100%; }
+.s-aero .win { position: relative; width: min(100%,340px); padding: 0 7px 7px; border-radius: 8px; border: 1px solid rgba(0,0,0,.65); background: linear-gradient(100deg,rgba(255,255,255,.55),rgba(255,255,255,.08) 30%,rgba(255,255,255,.4) 46%,rgba(255,255,255,.08) 62%),hsl(var(--h) var(--s) 55%/var(--k)); backdrop-filter: blur(7px); -webkit-backdrop-filter: blur(7px); box-shadow: inset 0 0 0 1px rgba(255,255,255,.65),0 10px 26px rgba(0,0,0,.55); }
+.s-aero .solid { background: linear-gradient(rgba(255,255,255,.45),rgba(255,255,255,.25)),hsl(var(--h) var(--s) 72%); backdrop-filter: none; -webkit-backdrop-filter: none; }
+.s-aero .tb { display: flex; justify-content: space-between; align-items: center; gap: 8px; min-height: 32px; padding-left: 5px; }
+.s-aero .tb b { margin-left: 3px; font-weight: 400; color: #000; background: rgba(255,255,255,.66); border-radius: 6px; box-shadow: 0 0 7px 5px rgba(255,255,255,.66); }
+.s-aero .cap { align-self: start; display: flex; border: 1px solid rgba(0,0,0,.55); border-top: 0; border-radius: 0 0 5px 5px; overflow: hidden; box-shadow: 0 0 0 1px rgba(255,255,255,.45); }
+.s-aero .cap i { position: relative; width: 27px; height: 18px; background: linear-gradient(rgba(255,255,255,.6),rgba(255,255,255,.2) 48%,rgba(0,0,0,.12) 50%,rgba(255,255,255,.25)); border-right: 1px solid rgba(0,0,0,.4); }
+.s-aero .cap .x { width: 44px; border: 0; background: linear-gradient(#e9a99c,#cc5a44 48%,#a8230b 50%,#dd6a4a); }
+.s-aero .cap i::before,.s-aero .cap .x::after { content: &quot;&quot;; position: absolute; left: 50%; top: 50%; width: 10px; height: 3px; margin: -1px 0 0 -5px; background: #fff; box-shadow: 0 0 2px rgba(0,0,0,.8); }
+.s-aero .cap .ma::before { height: 8px; margin-top: -5px; background: none; border: 2px solid #fff; box-sizing: border-box; }
+.s-aero .cap .x::before { transform: rotate(45deg); }
+.s-aero .cap .x::after { transform: rotate(-45deg); }
+.s-aero .bd { padding: 12px 14px 14px; background: #fff; border: 1px solid rgba(0,0,0,.55); display: grid; gap: 10px; }
+.s-aero fieldset { margin: 0; padding: 0; border: 0; min-width: 0; display: grid; grid-template-columns: repeat(4,minmax(0,1fr)); gap: 6px; }
+.s-aero legend { padding: 0 0 6px; color: #003399; font-size: 15px; }
+.s-aero fieldset label { position: relative; display: grid; justify-items: center; gap: 3px; padding: 5px 2px; border: 1px solid transparent; border-radius: 3px; font-size: 12px; cursor: pointer; }
+.s-aero fieldset label:hover { border-color: #b8d6fb; background: linear-gradient(#fafcff,#ebf4fe); }
+.s-aero fieldset label:has(:checked) { border-color: #7da2ce; background: linear-gradient(#e4effd,#c5dcfa); }
+.s-aero fieldset input { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: pointer; }
+.s-aero fieldset label:focus-within { outline: 2px solid #1a56bd; outline-offset: 1px; }
+.s-aero fieldset i { width: 38px; height: 30px; border-radius: 4px; border: 1px solid rgba(0,0,0,.5); background: linear-gradient(140deg,rgba(255,255,255,.85),rgba(255,255,255,.1) 48%,transparent 50%),var(--c); box-shadow: inset 0 0 0 1px rgba(255,255,255,.7); }
+.s-aero .rg { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 12px; }
+.s-aero .rg input { flex: 1 1 110px; min-width: 0; margin: 0; min-height: 24px; accent-color: #2f78c4; }
+.s-aero .ck { display: flex; align-items: center; gap: 8px; min-height: 24px; }
+.s-aero .ck input { flex: none; width: 15px; height: 15px; margin: 0; accent-color: #2f78c4; }</code></pre></div>
+<div class="k-code"><div class="k-ch"><h3>JavaScript</h3><button type="button" class="k-btn" data-k-copy aria-label="Copy JavaScript">Copy</button></div><pre tabindex="0" role="region" aria-label="JavaScript"><code>document.querySelectorAll('.s-aero:not([data-started])').forEach(demo =&gt; {
+  // An id can be on a page only one time. The second copy gets &quot;-copy2&quot; after each id, the third &quot;-copy3&quot;.
+  let copy = 1; while (document.querySelector(`.s-aero[data-started=&quot;${copy}&quot;]`)) copy++;
+  demo.dataset.started = copy;
+  const end = copy &gt; 1 ? '-copy' + copy : '';
+  const own = id =&gt; id.endsWith(end) ? id : id + end;
+  demo.querySelectorAll('[id], [for]').forEach(el =&gt; {
+    for (const name of ['id', 'for']) if (el.hasAttribute(name)) el.setAttribute(name, el.getAttribute(name).split(' ').map(own).join(' '));
+  });
+  const $ = (s, r = demo) =&gt; r.querySelector(s.replace(/#[\w-]+/g, own)), $$ = (s, r = demo) =&gt; [...r.querySelectorAll(s.replace(/#[\w-]+/g, own))];
+
+  // Windows Aero: the settings change the glass of their own window
+  (() =&gt; { const st = demo; const win = st.querySelector('.win'), range = st.querySelector('[type=range]'), see = st.querySelector('[type=checkbox]');
+    const draw = () =&gt; { const [h, s] = st.querySelector('[type=radio]:checked').value.split(' '); st.style.setProperty('--h', h); st.style.setProperty('--s', s); st.style.setProperty('--k', range.value / 100); win.classList.toggle('solid', !see.checked); range.disabled = !see.checked; };
+    st.addEventListener('input', draw); st.querySelector('form').addEventListener('submit', e =&gt; e.preventDefault());
+  })();
+});</code></pre></div>
+</div>
+<div data-k-fw="React" hidden>
+<div class="k-code"><div class="k-ch"><h3>Install</h3><button type="button" class="k-btn" data-k-copy aria-label="Copy Install">Copy</button></div><pre tabindex="0" role="region" aria-label="Install" class="k-wrap"><code>npx shadcn add https://kindofui.vercel.app/r/react-aero.json</code></pre></div>
+<p>Run the command in the folder of your project. It adds two files to src/kindofui/react: aero.tsx and aero.css.</p>
+<div class="k-code"><div class="k-ch"><h3>Example</h3><button type="button" class="k-btn" data-k-copy aria-label="Copy Example">Copy</button></div><pre tabindex="0" role="region" aria-label="Example"><code>import { useState } from 'react';
+import { AeroWindow } from './kindofui/react/aero';
+
+const colors = [{ name: 'Sky', hue: 205, saturation: 75 }, { name: 'Leaf', hue: 150, saturation: 55 }, { name: 'Rose', hue: 350, saturation: 70 }, { name: 'Slate', hue: 220, saturation: 8 }];
+
+export default function App() {
+  const [name, setName] = useState('Sky');
+  const [strength, setStrength] = useState(40);
+  const [glass, setGlass] = useState(true);
+  const color = colors.find(c =&gt; c.name === name);
+
+  return (
+    &lt;div style={{ display: 'grid', placeItems: 'center', minHeight: 290, padding: 14, background: 'radial-gradient(circle at 80% 20%,#b9e35a,transparent 45%),linear-gradient(135deg,#0a3f6b,#1492a6 60%,#7cc84a)' }}&gt;
+      &lt;AeroWindow title=&quot;Window color&quot; hue={color?.hue} saturation={color?.saturation} strength={strength} solid={!glass}&gt;
+        &lt;label&gt;Color of the glass &lt;select value={name} onChange={e =&gt; setName(e.target.value)}&gt;{colors.map(c =&gt; &lt;option key={c.name}&gt;{c.name}&lt;/option&gt;)}&lt;/select&gt;&lt;/label&gt;
+        &lt;label className=&quot;rg&quot;&gt;Strength&lt;input type=&quot;range&quot; min={10} max={80} value={strength} disabled={!glass} onChange={e =&gt; setStrength(e.target.valueAsNumber)} /&gt;&lt;/label&gt;
+        &lt;label className=&quot;ck&quot;&gt;&lt;input type=&quot;checkbox&quot; checked={glass} onChange={e =&gt; setGlass(e.target.checked)} /&gt;See through the frame&lt;/label&gt;
+      &lt;/AeroWindow&gt;
+    &lt;/div&gt;
+  );
+}</code></pre></div>
+<div class="k-code"><div class="k-ch"><h3>aero.tsx</h3><button type="button" class="k-btn" data-k-copy aria-label="Copy aero.tsx">Copy</button></div><pre tabindex="0" role="region" aria-label="aero.tsx"><code>// Windows Aero, from kindofui: https://kindofui.vercel.app/patterns/aero
+// SPDX-License-Identifier: MIT-0
+'use client';
+import type { ComponentProps, CSSProperties } from 'react';
+import './aero.css';
+
+export type AeroWindowProps = Omit&lt;ComponentProps&lt;'section'&gt;, 'title'&gt; &amp; {
+  title: string;
+  /** The color of the glass, from 0 to 360. */
+  hue?: number;
+  /** From 0 to 100. */
+  saturation?: number;
+  /** How much color the glass has, from 0 to 100. */
+  strength?: number;
+  /** A plain frame, for people who do not want to see through it. */
+  solid?: boolean;
+  /** With this, the window has a red close button. */
+  onClose?: () =&gt; void;
+  closeLabel?: string;
+};
+
+/** A window with a frame of tinted glass. The text stands on a white part. Put it over a picture, because glass over a plain color shows nothing. */
+export function AeroWindow({ title, hue = 205, saturation = 75, strength = 40, solid = false, onClose, closeLabel = 'Close', style, className = '', children, ...rest }: AeroWindowProps) {
+  return (
+    &lt;section aria-label={title} {...rest} className={`kui-aero win ${solid ? 'solid ' : ''}${className}`.trim()} style={{ '--h': hue, '--s': `${saturation}%`, '--k': strength / 100, ...style } as CSSProperties}&gt;
+      &lt;div className=&quot;tb&quot;&gt;&lt;b&gt;{title}&lt;/b&gt;{onClose &amp;&amp; &lt;button type=&quot;button&quot; className=&quot;x&quot; aria-label={closeLabel} onClick={onClose} /&gt;}&lt;/div&gt;
+      &lt;div className=&quot;bd&quot;&gt;{children}&lt;/div&gt;
+    &lt;/section&gt;
+  );
+}</code></pre></div>
+<div class="k-code"><div class="k-ch"><h3>aero.css</h3><button type="button" class="k-btn" data-k-copy aria-label="Copy aero.css">Copy</button></div><pre tabindex="0" role="region" aria-label="aero.css"><code>/* Windows Aero, from kindofui: https://kindofui.vercel.app/patterns/aero
+   SPDX-License-Identifier: MIT-0 */
+.kui-aero, .kui-aero *, .kui-aero *::before, .kui-aero *::after { box-sizing: border-box; }
+.kui-aero { position: relative; overflow-wrap: break-word; color-scheme: light; background: #0a3f6b; color: #1a1a1a; font: 13px/1.4 &quot;Segoe UI&quot;,system-ui,sans-serif; padding: 14px; }
+.kui-aero button { font: inherit; cursor: pointer; }
+.kui-aero.win { position: relative; width: min(100%,340px); padding: 0 7px 7px; border-radius: 8px; border: 1px solid rgba(0,0,0,.65); background: linear-gradient(100deg,rgba(255,255,255,.55),rgba(255,255,255,.08) 30%,rgba(255,255,255,.4) 46%,rgba(255,255,255,.08) 62%),hsl(var(--h) var(--s) 55%/var(--k)); backdrop-filter: blur(7px); -webkit-backdrop-filter: blur(7px); box-shadow: inset 0 0 0 1px rgba(255,255,255,.65),0 10px 26px rgba(0,0,0,.55); }
+.kui-aero.solid { background: linear-gradient(rgba(255,255,255,.45),rgba(255,255,255,.25)),hsl(var(--h) var(--s) 72%); backdrop-filter: none; -webkit-backdrop-filter: none; }
+.kui-aero .tb { display: flex; justify-content: space-between; align-items: center; gap: 8px; min-height: 32px; padding-left: 5px; }
+.kui-aero .tb b { margin-left: 3px; font-weight: 400; color: #000; background: rgba(255,255,255,.66); border-radius: 6px; box-shadow: 0 0 7px 5px rgba(255,255,255,.66); }
+.kui-aero .bd { padding: 12px 14px 14px; background: #fff; border: 1px solid rgba(0,0,0,.55); display: grid; gap: 10px; }
+.kui-aero .rg { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 12px; }
+.kui-aero .rg input { flex: 1 1 110px; min-width: 0; margin: 0; min-height: 24px; accent-color: #2f78c4; }
+.kui-aero .ck { display: flex; align-items: center; gap: 8px; min-height: 24px; }
+.kui-aero .ck input { flex: none; width: 15px; height: 15px; margin: 0; accent-color: #2f78c4; }
+.kui-aero .x { position: relative; align-self: start; width: 44px; height: 24px; padding: 0; border: 1px solid rgba(0,0,0,.55); border-top: 0; border-radius: 0 0 5px 5px; background: linear-gradient(#e9a99c,#cc5a44 48%,#a8230b 50%,#dd6a4a); cursor: pointer; }
+.kui-aero .x::before, .kui-aero .x::after { content: &quot;&quot;; position: absolute; left: 50%; top: 50%; width: 12px; height: 3px; margin: -2px 0 0 -6px; background: #fff; transform: rotate(45deg); }
+.kui-aero .x::after { transform: rotate(-45deg); }
+.kui-aero button:focus-visible { outline: 2px solid #fff; outline-offset: -4px; }
+.kui-aero input:focus-visible { outline: 2px solid #1a56bd; outline-offset: 2px; }</code></pre></div>
+<p>This is a React 19 component with TypeScript types. It uses only React and plain CSS. The files are yours, so you can change them.</p>
+</div>
+<div data-k-fw="Vue" hidden>
+<p>An element makes no sense for a visual style. A style is for all of your app, and an element keeps its CSS to itself. Copy the CSS from the HTML choice.</p>
+</div>
+<h2 class="k-h">More in Visual styles</h2>
+<ul class="k-links">
+<li><a href="/patterns/frutiger">Frutiger Aero</a><span>Glossy buttons and clear glass in front of a blue sky, green grass and water. Technology looks clean, friendly and close to nature.</span></li>
+<li><a href="/patterns/vernacular">Vernacular web</a><span>The home page that people made by themselves in the 1990s: a tiled star background, a road sign, a visitor counter, a guestbook and bright colors.</span></li>
+<li><a href="/patterns/bento">Bento grid</a><span>Rounded tiles of different sizes packed into one grid. The biggest tile holds the headline feature and small tiles hold single facts.</span></li>
+<li><a href="/patterns/glass">Glassmorphism</a><span>Frosted, semi-transparent panels that blur what sits behind them, with a thin light border. It needs a colorful background to work.</span></li>
+<li><a href="/patterns/neu">Neumorphism</a><span>Elements look pushed out of, or pressed into, the same-colored surface. One light and one dark shadow make the effect.</span></li>
+</ul>
+</main>
+<footer class="k-foot"><a href="/#aero">See this pattern in the full library</a></footer>
+<div id="k-say" role="status" style="position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)"></div>
+</div>
+<script>
+document.querySelectorAll('.s-aero:not([data-started])').forEach(demo => {
+  // An id can be on a page only one time. The second copy gets "-copy2" after each id, the third "-copy3".
+  let copy = 1; while (document.querySelector(`.s-aero[data-started="${copy}"]`)) copy++;
+  demo.dataset.started = copy;
+  const end = copy > 1 ? '-copy' + copy : '';
+  const own = id => id.endsWith(end) ? id : id + end;
+  demo.querySelectorAll('[id], [for]').forEach(el => {
+    for (const name of ['id', 'for']) if (el.hasAttribute(name)) el.setAttribute(name, el.getAttribute(name).split(' ').map(own).join(' '));
+  });
+  const $ = (s, r = demo) => r.querySelector(s.replace(/#[\w-]+/g, own)), $$ = (s, r = demo) => [...r.querySelectorAll(s.replace(/#[\w-]+/g, own))];
+
+  // Windows Aero: the settings change the glass of their own window
+  (() => { const st = demo; const win = st.querySelector('.win'), range = st.querySelector('[type=range]'), see = st.querySelector('[type=checkbox]');
+    const draw = () => { const [h, s] = st.querySelector('[type=radio]:checked').value.split(' '); st.style.setProperty('--h', h); st.style.setProperty('--s', s); st.style.setProperty('--k', range.value / 100); win.classList.toggle('solid', !see.checked); range.disabled = !see.checked; };
+    st.addEventListener('input', draw); st.querySelector('form').addEventListener('submit', e => e.preventDefault());
+  })();
+});
+</script>
+<script>
+(() => {
+/* ---------- Break it, the button: only the open card and the pattern page have it. The first press loads the tool (src/break/break-it.js) ---------- */
+/* stands under the demo, in one bar with the State menu. code() gives the html, css and js that visitors copy. Returns a switch: true puts the bar in, false takes it out */
+function breakBar(stage, id, code) {
+  if (/^(kinetic|genz)$/.test(id)) return () => {};   /* a moving band of words and a collage: nothing to press, and their words run over the edges on purpose */
+  const root = document.createElement('div'); root.className = 'brk'; root.innerHTML = '<div class="brk-bar"><button type="button" class="brk-open" aria-expanded="false">Break it</button></div><p class="brk-say" role="status">Put this demo under stress. The result is measured here, in your browser.</p>';
+  const open = root.querySelector('button'), line = root.querySelector('p'); let tool = null, menu = null;
+  const load = () => window.kuiBreakIt ? 0 : new Promise((ok, no) => { const s = document.createElement('script'); s.src = '/patterns/break-it.js'; s.onload = ok; s.onerror = () => { s.remove(); no(); }; document.head.append(s); });
+  open.addEventListener('click', async () => { if (!tool) { try { await load(); } catch (_) { root.classList.remove('brk-two'); line.textContent = 'This tool did not load. Check the network, then press the button again.'; return; } root.classList.toggle('brk-two', !!menu); tool = tool || window.kuiBreakIt(stage, id, () => { const c = code(); return { ...c, css: c.css.replace(/@media \(prefers-reduced-transparency:[^{]*\{[\s\S]*?\n\}\n?/g, '') }; }, root); } tool(open.ariaExpanded !== 'true'); });
+  return on => { if (!on) { if (tool) tool(false); if (menu) stage.after(menu); root.remove(); return; }
+    menu = stage.parentNode.querySelector('.state-menu'); stage.after(root); if (!menu) return; root.prepend(menu); root.classList.add('brk-two');
+    /* "Long text" is in this bar, where it works together with the other stresses. The State menu keeps it in the code and in the prompt */
+    const o = [...menu.querySelectorAll('option')].find(x => x.textContent === 'Long text'); if (o) o.remove(); };
+}
+const st = document.querySelector('.k-demo .stage'), c = n => { const p = document.querySelector('[data-k-fw="HTML"] pre[aria-label="' + n + '"]'); return p ? p.textContent : ''; };
+breakBar(st, 'aero', () => ({ html: c('HTML'), css: c('CSS'), js: c('JavaScript') }))(true);
+/* ---------- A demo that scrolls and holds nothing to focus: its frame takes the focus, so the arrow keys scroll it in every browser ---------- */
+/* Also on the pattern pages. Only while it scrolls. Copied code does not have it. A card is measured when it comes near the screen, not when the page loads */
+function rollKeys(stages) {
+  const FOC = 'a[href],button,input,select,textarea,summary,[tabindex],[contenteditable=true]', mine = new WeakMap();
+  const rolls = e => { const h = e.scrollHeight > e.clientHeight + 1, w = e.scrollWidth > e.clientWidth + 1; if ((!h && !w) || !e.clientWidth) return false; const c = e.ownerDocument.defaultView.getComputedStyle(e); return (h && /auto|scroll/.test(c.overflowY)) || (w && /auto|scroll/.test(c.overflowX)); };
+  const holds = e => [...e.querySelectorAll(FOC)].some(x => !mine.has(x) && x.tabIndex >= 0 && !x.disabled && x.checkVisibility({ visibilityProperty: true }));
+  function check(st) {
+    /* the keys of a list box or a menu come from its own control */
+    const all = [st, ...st.querySelectorAll('*')], on = all.filter(e => rolls(e) && (mine.has(e) || !e.matches('[tabindex="0"],input,select,textarea,[role=listbox],[role=menu]')) && !e.closest('[aria-hidden=true],[inert]') && !holds(e));
+    for (const e of all) {
+      if (on.includes(e)) { const add = mine.get(e) || {}; mine.set(e, add);
+        if (!e.hasAttribute('role') && /^(DIV|SPAN|PRE|FIGURE)$/.test(e.tagName)) add.role = 'group';
+        if (!e.hasAttribute('aria-label') && !e.hasAttribute('aria-labelledby')) add['aria-label'] = e === st ? 'Demo, scrolls' : 'Part of the demo, scrolls';
+        Object.assign(add, { tabindex: '0', 'data-roll': '' }); for (const k in add) if (e.getAttribute(k) !== add[k]) e.setAttribute(k, add[k]);
+      } else if (mine.has(e) && e !== e.ownerDocument.activeElement) { for (const k in mine.get(e)) e.removeAttribute(k); mine.delete(e); }
+    }
+  }
+  const wait = new Set(), soon = st => { if (!st || wait.has(st)) return; wait.add(st); setTimeout(() => { wait.delete(st); check(st); }, 300); };
+  const size = new ResizeObserver(es => es.forEach(x => soon(x.target)));
+  const words = new MutationObserver(ms => ms.forEach(m => soon((m.target.closest ? m.target : m.target.parentElement).closest('.stage'))));
+  const near = new IntersectionObserver(es => es.forEach(x => { if (!x.isIntersecting) return; near.unobserve(x.target); check(x.target); size.observe(x.target); words.observe(x.target, { childList: true, subtree: true, attributes: true, attributeFilter: ['hidden', 'data-state'] }); }), { rootMargin: '200px 0px' });
+  stages.forEach(st => near.observe(st));
+  return check;
+}
+window.kuiRolls = rollKeys([st]);
+})();
+</script>
+<script>
+(() => {
+  const say = document.getElementById('k-say');
+  document.querySelectorAll('[data-k-copy]').forEach(b => b.addEventListener('click', async () => {
+    const pre = b.closest('.k-code,.k-add').querySelector('pre'); let ok = true;
+    try { await navigator.clipboard.writeText(pre.textContent); } catch (_) { ok = false; const r = document.createRange(); r.selectNodeContents(pre); const s = getSelection(); s.removeAllRanges(); s.addRange(r); }
+    b.textContent = ok ? 'Copied' : 'Press Ctrl+C'; say.textContent = ok ? 'Copied' : 'The text is selected. Press Ctrl+C to copy it.';
+    setTimeout(() => { b.textContent = 'Copy'; say.textContent = ''; }, 2000);
+  }));
+})();
+(() => {
+  const pick = document.getElementById('k-pick'), show = v => document.querySelectorAll('[data-k-fw]').forEach(e => { e.hidden = e.dataset.kFw !== v; });
+  pick.hidden = false; let v = null; try { v = localStorage.getItem('kui-code'); } catch (_) {}
+  const old = [...pick.querySelectorAll('input')].find(i => i.value === v); if (old) old.checked = true;
+  show(pick.querySelector('input:checked').value);
+  pick.addEventListener('change', e => { show(e.target.value); try { localStorage.setItem('kui-code', e.target.value); } catch (_) {} });
+})();
+</script>
+</body>
+</html>

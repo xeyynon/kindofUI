@@ -30,6 +30,9 @@ const css = `
 .s-ease .tk3 i::after { content: ""; position: absolute; left: 3px; top: 3px; width: 20px; height: 20px; border-radius: 50%; background: #3557e0; }
 .s-ease.go .tk3 i::after { animation: slide 1.2s var(--e) forwards; }
 .s-ease button { justify-self: start; border: 1px solid #cfd5dd; background: #fff; border-radius: 6px; padding: 5px 12px; color: #1f2430; }
+@media (prefers-reduced-motion:reduce) {
+  .s-ease.go .tk3 i::after { animation: none; left: calc(100% - 23px); }
+}
 @keyframes slide {
   to{left:calc(100% - 23px)}
 }

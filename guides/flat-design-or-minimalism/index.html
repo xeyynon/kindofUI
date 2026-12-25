@@ -122,13 +122,13 @@ body{margin:0;background:var(--k-bg);color:var(--k-fg);font:400 16px/1.6 Figtree
 <h2 class="k-h" id="k-a">Flat design</h2>
 <div class="k-demo" role="group" aria-label="Live demo: Flat design"><kui-flat></kui-flat></div>
 <p class="k-to"><a href="/patterns/flat">Code and full advice: Flat design</a></p>
-<p class="k-only">The field, the button and the switch under the picture are only on this page. The copied code leaves this out.</p>
+<p class="k-only">The buttons under &quot;Look&quot; are only on this page. The copied code leaves this out.</p>
 </section>
 <section aria-labelledby="k-b">
 <h2 class="k-h" id="k-b">Minimalism</h2>
 <div class="k-demo" role="group" aria-label="Live demo: Minimalism"><kui-minimal></kui-minimal></div>
 <p class="k-to"><a href="/patterns/minimal">Code and full advice: Minimalism</a></p>
-<p class="k-only">The field, the button and the switch under the picture are only on this page. The copied code leaves this out.</p>
+<p class="k-only">The buttons under &quot;Look&quot; are only on this page. The copied code leaves this out.</p>
 </section>
 </div>
 <noscript><p>The two demos need JavaScript.</p></noscript>
@@ -196,12 +196,7 @@ const html = `
     <div class="w2" style="background:#3949ab"><i>☷</i><span>Calendar</span></div>
   </div>
 
-<form class="lk" novalidate>
-  <div class="f"><label for="lk-n">Your name</label><input id="lk-n" autocomplete="off" aria-describedby="lk-s"></div>
-  <button type="submit" class="go">Save</button>
-  <button type="button" class="sw" role="switch" aria-checked="false"><i></i>Reminders</button>
-  <p id="lk-s" role="status">Nothing is saved yet.</p>
-</form>
+<div class="bar3"><div role="group" aria-label="Look"><b>Look</b><button type="button" aria-pressed="true">Flat</button><button type="button" aria-pressed="false">With depth</button></div><p role="status">Seven tiles, each in one solid color.</p></div>
 `;
 
 const css = `
@@ -218,23 +213,18 @@ const css = `
 .s-flat i { font-style: normal; font-size: 22px; line-height: 1; }
 .s-flat .w2 { grid-column: span 2; }
 .s-flat .h2 { grid-row: span 2; }
-.lk, .lk * { box-sizing: border-box; }
-.lk { --bg: #fff; --ink: #1f2430; --line: #767d8a; --fill: #1f2430; --on: #fff; --r: 6px; --ring: #3557e0; margin: 0; padding: 16px; display: flex; flex-wrap: wrap; align-items: end; gap: 12px; background: var(--bg); color: var(--ink); font: 14px/1.4 system-ui, sans-serif; }
-.lk .f { flex: 1 1 150px; min-width: 0; display: grid; gap: 4px; }
-.lk label { font-size: 13px; }
-.lk input { width: 100%; min-height: 40px; padding: 6px 10px; border: 1px solid var(--line); border-radius: var(--r); background: var(--field, var(--bg)); color: var(--ink); font: inherit; }
-.lk button { min-height: 40px; padding: 6px 14px; border: 0; border-radius: var(--r); background: var(--fill); color: var(--on); font: inherit; font-weight: 600; cursor: pointer; }
-.lk .sw { display: inline-flex; align-items: center; gap: 8px; padding: 6px 2px; background: none; color: var(--ink); font-weight: 400; box-shadow: none; }
-.lk .sw i { width: 40px; height: 24px; flex: none; border: 2px solid var(--ink); border-radius: 12px; display: flex; align-items: center; padding: 0 3px; }
-.lk .sw i::before { content: ""; width: 14px; height: 14px; border-radius: 50%; background: var(--ink); }
-.lk .sw[aria-checked="true"] i { justify-content: flex-end; background: var(--fill); border-color: var(--fill); }
-.lk .sw[aria-checked="true"] i::before { background: var(--on); }
-.lk :focus-visible { outline: 2px solid var(--ring); outline-offset: 2px; }
-.lk p { flex-basis: 100%; margin: 0; font-size: 13px; }
-.lk { --bg: #263238; --ink: #fff; --line: #fff; --fill: #fb8c00; --on: #151821; --r: 0; --ring: #fff; --field: #37474f; }
-.lk input { border-width: 0 0 2px; }
-.lk .go:hover { background: #ffa726; }
-.lk .go:active { background: #ffcc80; }
+.bar3, .bar3 * { box-sizing: border-box; }
+.bar3 { padding: 12px 16px 14px; border-top: 1px solid #dfe3ea; background: #fff; color: #1f2430; font: 13px/1.45 system-ui, sans-serif; display: grid; gap: 8px; }
+.bar3 div { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+.bar3 b { font-weight: 600; margin-right: 4px; }
+.bar3 button { min-height: 36px; padding: 6px 12px; border: 1px solid #767d8a; border-radius: 6px; background: #fff; color: #1f2430; font: inherit; cursor: pointer; }
+.bar3 button:hover { background: #f3f4f7; }
+.bar3 button[aria-pressed="true"] { background: #1f2430; border-color: #1f2430; color: #fff; }
+.bar3 button:focus-visible { outline: 2px solid #3557e0; outline-offset: 2px; }
+.bar3 p { margin: 0; min-height: 38px; }
+
+.s-flat[data-own] > div { border-radius: 8px; background-image: linear-gradient(transparent, rgba(0,0,0,.16)); box-shadow: 0 4px 8px rgba(0,0,0,.55), inset 0 1px 0 rgba(255,255,255,.5); }
+
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}}
 `;
 
@@ -242,14 +232,11 @@ const css = `
 function start(document) {
 
 (() => {
-  const form = document.querySelector('.lk'), field = document.querySelector('#lk-n'), say = document.querySelector('#lk-s'), sw = document.querySelector('.lk .sw'), stage = document.querySelector('.stage');
-  const on = () => sw.getAttribute('aria-checked') === 'true';
-  form.addEventListener('submit', e => { e.preventDefault(); const n = field.value.trim();
-    if (!n) { field.setAttribute('aria-invalid', 'true'); say.textContent = 'Type a name first.'; field.focus(); return; }
-    field.removeAttribute('aria-invalid'); say.textContent = 'Saved for ' + n + '. Reminders are ' + (on() ? 'on.' : 'off.'); });
-  sw.addEventListener('click', () => { sw.setAttribute('aria-checked', String(!on())); say.textContent = 'Reminders are ' + (on() ? 'on.' : 'off.'); });
-  // the buttons and links in the picture above belong to an example page
-  stage.addEventListener('click', e => { const b = e.target.closest('button:not([data-toggle]):not([role=switch]), a'); if (b) say.textContent = 'This is a part of the picture. Press the controls here.'; });
+  const all = s => [...document.querySelectorAll(s)], bs = all('.bar3 button'), say = document.querySelector('.bar3 p'), one = b => bs.forEach(x => x.setAttribute('aria-pressed', String(x === b)));
+  // a part that scrolls on a phone also scrolls with the arrow keys
+  const keys = (e, name) => { if (e.scrollWidth > e.clientWidth + 1 || e.scrollHeight > e.clientHeight + 1) { e.tabIndex = 0; e.setAttribute('role', 'region'); e.setAttribute('aria-label', name); } };
+  const st = document.querySelector('.s-flat'), lines = ["Seven tiles, each in one solid color.","There are still seven tiles. Only shadows, gradients and round corners came back."];
+  bs.forEach((b, i) => b.addEventListener('click', () => { one(b); if (i) st.dataset.own = i; else delete st.dataset.own; say.textContent = lines[i]; }));
 })();
 }
 
@@ -257,7 +244,8 @@ function start(document) {
 function own(root, signal) {
   return [
     {
-      querySelector: s => root.querySelector(s)
+      querySelector: s => root.querySelector(s),
+      querySelectorAll: s => root.querySelectorAll(s)
     }
   ];
 }
@@ -283,19 +271,14 @@ if (globalThis.customElements && !customElements.get('kui-flat')) customElements
 // Use it as <kui-minimal></kui-minimal>. To change the text or the look, edit "html" and "css" below, then reload the page.
 {
 const html = `
-<div class="stage s-min">
+<div class="stage s-min"><ul class="tools3"><li>Bold</li><li>List</li><li>Share</li><li>Export</li><li>Print</li></ul>
     <small>Notes</small>
     <h4 role="none">Write less.<br>Mean more.</h4>
     <p>A blank page, a blinking cursor and nothing else in your way.</p>
     <a href="#minimal">Start writing →</a>
-  </div>
+  <ul class="foot3"><li>128 words</li><li>Tip: try a template</li></ul></div>
 
-<form class="lk" novalidate>
-  <div class="f"><label for="lk-n">Your name</label><input id="lk-n" autocomplete="off" aria-describedby="lk-s"></div>
-  <button type="submit" class="go">Save</button>
-  <button type="button" class="sw" role="switch" aria-checked="false"><i></i>Reminders</button>
-  <p id="lk-s" role="status">Nothing is saved yet.</p>
-</form>
+<div class="bar3"><div role="group" aria-label="Look"><b>Look</b><button type="button" aria-pressed="true">Minimal</button><button type="button" aria-pressed="false">With extras</button></div><p role="status">Four things: a name, a title, one line and one link.</p></div>
 `;
 
 const css = `
@@ -314,24 +297,22 @@ const css = `
 .s-min h4 { font: 500 30px/1.1 var(--body); margin: 0; letter-spacing: -.02em; }
 .s-min p { margin: 0; color: #6e6e6e; font-size: 13px; max-width: 30ch; }
 .s-min a { color: #111; font-size: 13px; }
-.lk, .lk * { box-sizing: border-box; }
-.lk { --bg: #fff; --ink: #1f2430; --line: #767d8a; --fill: #1f2430; --on: #fff; --r: 6px; --ring: #3557e0; margin: 0; padding: 16px; display: flex; flex-wrap: wrap; align-items: end; gap: 12px; background: var(--bg); color: var(--ink); font: 14px/1.4 system-ui, sans-serif; }
-.lk .f { flex: 1 1 150px; min-width: 0; display: grid; gap: 4px; }
-.lk label { font-size: 13px; }
-.lk input { width: 100%; min-height: 40px; padding: 6px 10px; border: 1px solid var(--line); border-radius: var(--r); background: var(--field, var(--bg)); color: var(--ink); font: inherit; }
-.lk button { min-height: 40px; padding: 6px 14px; border: 0; border-radius: var(--r); background: var(--fill); color: var(--on); font: inherit; font-weight: 600; cursor: pointer; }
-.lk .sw { display: inline-flex; align-items: center; gap: 8px; padding: 6px 2px; background: none; color: var(--ink); font-weight: 400; box-shadow: none; }
-.lk .sw i { width: 40px; height: 24px; flex: none; border: 2px solid var(--ink); border-radius: 12px; display: flex; align-items: center; padding: 0 3px; }
-.lk .sw i::before { content: ""; width: 14px; height: 14px; border-radius: 50%; background: var(--ink); }
-.lk .sw[aria-checked="true"] i { justify-content: flex-end; background: var(--fill); border-color: var(--fill); }
-.lk .sw[aria-checked="true"] i::before { background: var(--on); }
-.lk :focus-visible { outline: 2px solid var(--ring); outline-offset: 2px; }
-.lk p { flex-basis: 100%; margin: 0; font-size: 13px; }
-.lk { --ink: #111; --fill: #111; --ring: #111; --r: 0; padding: 16px 34px; font-family: "Figtree", system-ui, sans-serif; }
-.lk input { border-width: 0 0 1px; padding-left: 0; }
-.lk .go { background: none; color: #111; text-decoration: underline; text-underline-offset: 4px; font-weight: 500; }
-.lk .go:hover { text-decoration-thickness: 2px; }
-.lk .go:active { background: #eee; }
+.bar3, .bar3 * { box-sizing: border-box; }
+.bar3 { padding: 12px 16px 14px; border-top: 1px solid #dfe3ea; background: #fff; color: #1f2430; font: 13px/1.45 system-ui, sans-serif; display: grid; gap: 8px; }
+.bar3 div { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+.bar3 b { font-weight: 600; margin-right: 4px; }
+.bar3 button { min-height: 36px; padding: 6px 12px; border: 1px solid #767d8a; border-radius: 6px; background: #fff; color: #1f2430; font: inherit; cursor: pointer; }
+.bar3 button:hover { background: #f3f4f7; }
+.bar3 button[aria-pressed="true"] { background: #1f2430; border-color: #1f2430; color: #fff; }
+.bar3 button:focus-visible { outline: 2px solid #3557e0; outline-offset: 2px; }
+.bar3 p { margin: 0; min-height: 38px; }
+
+.s-min[data-own] { padding-block: 14px; gap: 9px; }
+.s-min:not([data-own]) :is(.tools3, .foot3) { display: none; }
+.s-min .tools3, .s-min .foot3 { display: flex; flex-wrap: wrap; gap: 6px; margin: 0; padding: 0; list-style: none; font-size: 12px; }
+.s-min .tools3 li { padding: 3px 9px; background: #e8eefc; color: #1c3f94; }
+.s-min .foot3 { justify-content: space-between; color: #5f5f5f; }
+
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}}
 `;
 
@@ -339,14 +320,11 @@ const css = `
 function start(document) {
 
 (() => {
-  const form = document.querySelector('.lk'), field = document.querySelector('#lk-n'), say = document.querySelector('#lk-s'), sw = document.querySelector('.lk .sw'), stage = document.querySelector('.stage');
-  const on = () => sw.getAttribute('aria-checked') === 'true';
-  form.addEventListener('submit', e => { e.preventDefault(); const n = field.value.trim();
-    if (!n) { field.setAttribute('aria-invalid', 'true'); say.textContent = 'Type a name first.'; field.focus(); return; }
-    field.removeAttribute('aria-invalid'); say.textContent = 'Saved for ' + n + '. Reminders are ' + (on() ? 'on.' : 'off.'); });
-  sw.addEventListener('click', () => { sw.setAttribute('aria-checked', String(!on())); say.textContent = 'Reminders are ' + (on() ? 'on.' : 'off.'); });
-  // the buttons and links in the picture above belong to an example page
-  stage.addEventListener('click', e => { const b = e.target.closest('button:not([data-toggle]):not([role=switch]), a'); if (b) say.textContent = 'This is a part of the picture. Press the controls here.'; });
+  const all = s => [...document.querySelectorAll(s)], bs = all('.bar3 button'), say = document.querySelector('.bar3 p'), one = b => bs.forEach(x => x.setAttribute('aria-pressed', String(x === b)));
+  // a part that scrolls on a phone also scrolls with the arrow keys
+  const keys = (e, name) => { if (e.scrollWidth > e.clientWidth + 1 || e.scrollHeight > e.clientHeight + 1) { e.tabIndex = 0; e.setAttribute('role', 'region'); e.setAttribute('aria-label', name); } };
+  const st = document.querySelector('.s-min'), lines = ["Four things: a name, a title, one line and one link.","Now there are eleven things, and all of them are flat. The link that starts the work is harder to find."];
+  bs.forEach((b, i) => b.addEventListener('click', () => { one(b); if (i) st.dataset.own = i; else delete st.dataset.own; say.textContent = lines[i]; }));
 })();
 }
 
@@ -354,7 +332,8 @@ function start(document) {
 function own(root, signal) {
   return [
     {
-      querySelector: s => root.querySelector(s)
+      querySelector: s => root.querySelector(s),
+      querySelectorAll: s => root.querySelectorAll(s)
     }
   ];
 }

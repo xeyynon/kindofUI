@@ -71,6 +71,7 @@
 .s-doh .out i{aspect-ratio:1;border-radius:4px;max-width:100%}
 .s-doh .out span{grid-column:1/-1;font:10px var(--mono);color:#666}
 .s-doh .out .sp4{grid-column:1/-1;justify-self:center;width:18px;height:18px;border-radius:50%;border:2px solid #cfd5dd;border-top-color:#3557e0;animation:spin .7s linear infinite;margin-top:10px}
+.s-doh .vh{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
 
 .s-aes .ug{display:grid;gap:3px;font:11px "Times New Roman",serif;background:#ddd;padding:6px;border:2px ridge #aaa}
 .s-aes .ug input{border:2px inset #999;font:11px "Comic Sans MS",cursive;padding:1px;min-width:0;background:#fff;color:#000}

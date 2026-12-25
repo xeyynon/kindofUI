@@ -96,7 +96,7 @@ body{margin:0;background:var(--k-bg);color:var(--k-fg);font:400 16px/1.6 Figtree
 :root { --display: "Bricolage Grotesque",system-ui,sans-serif; }
 /* fonts used (all on Google Fonts): Bricolage Grotesque */
 /* the tag styles of your page do not change this demo */
-.s-hero :where(button, b) { all: revert; }
+.s-hero :where(button, h2, h3, b) { all: revert; }
 /* base styles the site gives every demo (scoped to this demo) */
 .s-hero, .s-hero *, .s-hero *::before, .s-hero *::after { box-sizing: border-box; }
 .s-hero { position: relative; height: 290px; border-bottom: 1px solid transparent; overflow: hidden auto; overflow-wrap: break-word; font: 15px/1.55 system-ui, sans-serif; color: #1f2430; color-scheme: light; }
@@ -112,6 +112,8 @@ body{margin:0;background:var(--k-bg);color:var(--k-fg);font:400 16px/1.6 Figtree
 .s-hero .h button { border: 0; background: #3557e0; color: #fff; border-radius: 6px; padding: 6px 14px; font-size: 12px; font-weight: 600; }
 .s-hero .feat { display: grid; grid-template-columns: repeat(3,1fr); gap: 8px; }
 .s-hero .feat div { padding: 8px; display: grid; gap: 5px; font-size: 10px; }
+.s-hero .ti { margin: 0; font: inherit; display: grid; }
+.s-hero h2.ti { justify-items: center; }
 </style>
 <style>
 /* ---------- Break it: the bar under the open demo, in the look of the State menu (src/js/30-break-it.js) ---------- */
@@ -149,8 +151,8 @@ body{margin:0;background:var(--k-bg);color:var(--k-fg);font:400 16px/1.6 Figtree
 <div class="k-demo" role="group" aria-label="Live demo: Hero + sections">
 <div class="stage wf s-hero">
     <div class="nav"><b style="font-family:var(--display)">Taskly</b><span><span>Features</span><span>Pricing</span><span>Docs</span></span></div>
-    <div class="h"><b>Plan your week in five minutes</b><span style="font-size:11px;color:#666">Tasks, calendar and notes in one place.</span><button>Start free</button></div>
-    <div class="feat"><div class="bx"><b>Smart lists</b><div class="ln"></div><div class="ln" style="width:70%"></div></div><div class="bx"><b>Calendar sync</b><div class="ln"></div><div class="ln" style="width:60%"></div></div><div class="bx"><b>Reminders</b><div class="ln"></div><div class="ln" style="width:80%"></div></div></div>
+    <div class="h"><h2 role="none" class="ti"><b>Plan your week in five minutes</b></h2><span style="font-size:11px;color:#666">Tasks, calendar and notes in one place.</span><button>Start free</button></div>
+    <div class="feat"><div class="bx"><h3 role="none" class="ti"><b>Smart lists</b></h3><div class="ln"></div><div class="ln" style="width:70%"></div></div><div class="bx"><h3 role="none" class="ti"><b>Calendar sync</b></h3><div class="ln"></div><div class="ln" style="width:60%"></div></div><div class="bx"><h3 role="none" class="ti"><b>Reminders</b></h3><div class="ln"></div><div class="ln" style="width:80%"></div></div></div>
   </div>
 
 </div>
@@ -158,7 +160,7 @@ body{margin:0;background:var(--k-bg);color:var(--k-fg);font:400 16px/1.6 Figtree
 <div><dt>Good for</dt><dd>Marketing and landing pages.</dd></div>
 <div><dt>Watch out</dt><dd>Logged-in apps where people come to work.</dd></div>
 <div><dt>Use something else when</dt><dd><ul><li>People come to work, not to learn about the product: <a href="/patterns/dashboard">Dashboard</a></li><li>The message is a story with several steps: <a href="/patterns/scrolly">Scrollytelling</a></li></ul></dd></div>
-<div><dt>Make it work for everyone</dt><dd><ul><li>Make the headline the h1 of the page, and give each block its own heading. WCAG 2.2, Info and Relationships (1.3.1). The demo does not do this yet.</li></ul></dd></div>
+<div><dt>Make it work for everyone</dt><dd><ul><li>Make the headline the h1 of the page, and give each block its own heading. WCAG 2.2, Info and Relationships (1.3.1). The demo does only part of this.</li></ul></dd></div>
 <div><dt>Seen in</dt><dd>Stripe, Linear.</dd></div>
 <div><dt>Use it in a real product</dt><dd><a href="https://godotengine.org/" target="_blank" rel="noopener noreferrer">Godot Engine<span class="k-sr"> (opens in a new tab)</span></a>. Look at the first screen, then scroll through the blocks below it. Checked on 2026-12-24.</dd></div>
 <div><dt>Source</dt><dd>Expert advice, <a href="https://www.nngroup.com/articles/page-fold-manifesto/#:~:text=above%20the%20fold%20is%20promising%20enough">Nielsen Norman Group, The Fold Manifesto: Why the Page Fold Still Matters</a>: “Users do scroll, but only if what’s above the fold is promising enough.” It backs: “a big headline with one call to action, then feature blocks as you scroll”. It backs the weight on the top of the page. Quote found on 24 Dec 2026.</dd></div>
@@ -174,7 +176,7 @@ Use something else when:
 - People come to work, not to learn about the product: Dashboard
 - The message is a story with several steps: Scrollytelling
 Make it work for everyone:
-- Make the headline the h1 of the page, and give each block its own heading. WCAG 2.2, Info and Relationships (1.3.1). The demo does not do this yet.
+- Make the headline the h1 of the page, and give each block its own heading. WCAG 2.2, Info and Relationships (1.3.1). The demo does only part of this.
 Seen in: Stripe, Linear
 Source: Expert advice, Nielsen Norman Group, &quot;The Fold Manifesto: Why the Page Fold Still Matters&quot;: &quot;Users do scroll, but only if what’s above the fold is promising enough.&quot; It backs: &quot;a big headline with one call to action, then feature blocks as you scroll&quot;. It backs the weight on the top of the page. https://www.nngroup.com/articles/page-fold-manifesto/ (quote found on 24 Dec 2026)
 Browser support: Works in all major browsers (Baseline Widely available). Browsers support every web feature that the site found in this code.
@@ -194,13 +196,13 @@ Use the kindofui reference code below for the look and behaviour. Adapt it to my
 <div data-k-fw="HTML">
 <div class="k-code"><div class="k-ch"><h3>HTML</h3><button type="button" class="k-btn" data-k-copy aria-label="Copy HTML">Copy</button></div><pre tabindex="0" role="region" aria-label="HTML"><code>&lt;div class=&quot;stage wf s-hero&quot;&gt;
     &lt;div class=&quot;nav&quot;&gt;&lt;b style=&quot;font-family:var(--display)&quot;&gt;Taskly&lt;/b&gt;&lt;span&gt;&lt;span&gt;Features&lt;/span&gt;&lt;span&gt;Pricing&lt;/span&gt;&lt;span&gt;Docs&lt;/span&gt;&lt;/span&gt;&lt;/div&gt;
-    &lt;div class=&quot;h&quot;&gt;&lt;b&gt;Plan your week in five minutes&lt;/b&gt;&lt;span style=&quot;font-size:11px;color:#666&quot;&gt;Tasks, calendar and notes in one place.&lt;/span&gt;&lt;button&gt;Start free&lt;/button&gt;&lt;/div&gt;
-    &lt;div class=&quot;feat&quot;&gt;&lt;div class=&quot;bx&quot;&gt;&lt;b&gt;Smart lists&lt;/b&gt;&lt;div class=&quot;ln&quot;&gt;&lt;/div&gt;&lt;div class=&quot;ln&quot; style=&quot;width:70%&quot;&gt;&lt;/div&gt;&lt;/div&gt;&lt;div class=&quot;bx&quot;&gt;&lt;b&gt;Calendar sync&lt;/b&gt;&lt;div class=&quot;ln&quot;&gt;&lt;/div&gt;&lt;div class=&quot;ln&quot; style=&quot;width:60%&quot;&gt;&lt;/div&gt;&lt;/div&gt;&lt;div class=&quot;bx&quot;&gt;&lt;b&gt;Reminders&lt;/b&gt;&lt;div class=&quot;ln&quot;&gt;&lt;/div&gt;&lt;div class=&quot;ln&quot; style=&quot;width:80%&quot;&gt;&lt;/div&gt;&lt;/div&gt;&lt;/div&gt;
+    &lt;div class=&quot;h&quot;&gt;&lt;h2 class=&quot;ti&quot;&gt;&lt;b&gt;Plan your week in five minutes&lt;/b&gt;&lt;/h2&gt;&lt;span style=&quot;font-size:11px;color:#666&quot;&gt;Tasks, calendar and notes in one place.&lt;/span&gt;&lt;button&gt;Start free&lt;/button&gt;&lt;/div&gt;
+    &lt;div class=&quot;feat&quot;&gt;&lt;div class=&quot;bx&quot;&gt;&lt;h3 class=&quot;ti&quot;&gt;&lt;b&gt;Smart lists&lt;/b&gt;&lt;/h3&gt;&lt;div class=&quot;ln&quot;&gt;&lt;/div&gt;&lt;div class=&quot;ln&quot; style=&quot;width:70%&quot;&gt;&lt;/div&gt;&lt;/div&gt;&lt;div class=&quot;bx&quot;&gt;&lt;h3 class=&quot;ti&quot;&gt;&lt;b&gt;Calendar sync&lt;/b&gt;&lt;/h3&gt;&lt;div class=&quot;ln&quot;&gt;&lt;/div&gt;&lt;div class=&quot;ln&quot; style=&quot;width:60%&quot;&gt;&lt;/div&gt;&lt;/div&gt;&lt;div class=&quot;bx&quot;&gt;&lt;h3 class=&quot;ti&quot;&gt;&lt;b&gt;Reminders&lt;/b&gt;&lt;/h3&gt;&lt;div class=&quot;ln&quot;&gt;&lt;/div&gt;&lt;div class=&quot;ln&quot; style=&quot;width:80%&quot;&gt;&lt;/div&gt;&lt;/div&gt;&lt;/div&gt;
   &lt;/div&gt;</code></pre></div>
 <div class="k-code"><div class="k-ch"><h3>CSS</h3><button type="button" class="k-btn" data-k-copy aria-label="Copy CSS">Copy</button></div><pre tabindex="0" role="region" aria-label="CSS"><code>:root { --display: &quot;Bricolage Grotesque&quot;,system-ui,sans-serif; }
 /* fonts used (all on Google Fonts): Bricolage Grotesque */
 /* the tag styles of your page do not change this demo */
-.s-hero :where(button, b) { all: revert; }
+.s-hero :where(button, h2, h3, b) { all: revert; }
 /* base styles the site gives every demo (scoped to this demo) */
 .s-hero, .s-hero *, .s-hero *::before, .s-hero *::after { box-sizing: border-box; }
 .s-hero { position: relative; height: 290px; border-bottom: 1px solid transparent; overflow: hidden auto; overflow-wrap: break-word; font: 15px/1.55 system-ui, sans-serif; color: #1f2430; color-scheme: light; }
@@ -215,7 +217,9 @@ Use the kindofui reference code below for the look and behaviour. Adapt it to my
 .s-hero .h b { font: 800 22px/1.05 var(--display); max-width: 22ch; }
 .s-hero .h button { border: 0; background: #3557e0; color: #fff; border-radius: 6px; padding: 6px 14px; font-size: 12px; font-weight: 600; }
 .s-hero .feat { display: grid; grid-template-columns: repeat(3,1fr); gap: 8px; }
-.s-hero .feat div { padding: 8px; display: grid; gap: 5px; font-size: 10px; }</code></pre></div>
+.s-hero .feat div { padding: 8px; display: grid; gap: 5px; font-size: 10px; }
+.s-hero .ti { margin: 0; font: inherit; display: grid; }
+.s-hero h2.ti { justify-items: center; }</code></pre></div>
 </div>
 <div data-k-fw="React" hidden>
 <div class="k-code"><div class="k-ch"><h3>Install</h3><button type="button" class="k-btn" data-k-copy aria-label="Copy Install">Copy</button></div><pre tabindex="0" role="region" aria-label="Install" class="k-wrap"><code>npx shadcn add https://kindofui.vercel.app/r/react-hero.json</code></pre></div>
@@ -270,10 +274,14 @@ export function Hero({ brand, links = [], navLabel = 'Main', title, titleAs: Tit
   );
 }
 
-export type FeatureProps = Omit&lt;ComponentProps&lt;'div'&gt;, 'title'&gt; &amp; { title: ReactNode };
+export type FeatureProps = Omit&lt;ComponentProps&lt;'div'&gt;, 'title'&gt; &amp; {
+  title: ReactNode;
+  /** One level under the title of the hero. */
+  titleAs?: 'h2' | 'h3';
+};
 
-export function Feature({ title, className = '', children, ...rest }: FeatureProps) {
-  return &lt;div {...rest} className={`bx ${className}`.trim()}&gt;&lt;b&gt;{title}&lt;/b&gt;{children}&lt;/div&gt;;
+export function Feature({ title, titleAs: Title = 'h2', className = '', children, ...rest }: FeatureProps) {
+  return &lt;div {...rest} className={`bx ${className}`.trim()}&gt;&lt;Title className=&quot;ti&quot;&gt;&lt;b&gt;{title}&lt;/b&gt;&lt;/Title&gt;{children}&lt;/div&gt;;
 }</code></pre></div>
 <div class="k-code"><div class="k-ch"><h3>hero.css</h3><button type="button" class="k-btn" data-k-copy aria-label="Copy hero.css">Copy</button></div><pre tabindex="0" role="region" aria-label="hero.css"><code>/* Hero + sections, from kindofui: https://kindofui.vercel.app/patterns/hero
    SPDX-License-Identifier: MIT-0 */
@@ -289,11 +297,12 @@ export function Feature({ title, className = '', children, ...rest }: FeaturePro
 .kui-hero .h button { border: 0; background: #3557e0; color: #fff; border-radius: 6px; padding: 6px 14px; font-size: 12px; font-weight: 600; }
 .kui-hero .feat { display: grid; grid-template-columns: repeat(3,1fr); gap: 8px; }
 .kui-hero .feat div { padding: 8px; display: grid; gap: 5px; font-size: 10px; align-content: start; }
+.kui-hero .ti { display: grid; justify-items: center; margin: 0; font: inherit; }
 .kui-hero .nav b { font-family: var(--display); }
 .kui-hero .nav a { color: inherit; text-decoration: none; }
 .kui-hero .nav a:hover { text-decoration: underline; }
-.kui-hero .ti { display: grid; justify-items: center; margin: 0; font: inherit; }
-.kui-hero .h p { margin: 0; font-size: 11px; color: #666; }</code></pre></div>
+.kui-hero .h p { margin: 0; font-size: 11px; color: #666; }
+.kui-hero .feat .ti { justify-items: stretch; }</code></pre></div>
 <p>This is a React 19 component with TypeScript types. It uses only React and plain CSS. The files are yours, so you can change them.</p>
 </div>
 <div data-k-fw="Vue" hidden>
@@ -320,7 +329,7 @@ function breakBar(stage, id, code) {
   const root = document.createElement('div'); root.className = 'brk'; root.innerHTML = '<div class="brk-bar"><button type="button" class="brk-open" aria-expanded="false">Break it</button></div><p class="brk-say" role="status">Put this demo under stress. The result is measured here, in your browser.</p>';
   const open = root.querySelector('button'), line = root.querySelector('p'); let tool = null, menu = null;
   const load = () => window.kuiBreakIt ? 0 : new Promise((ok, no) => { const s = document.createElement('script'); s.src = '/patterns/break-it.js'; s.onload = ok; s.onerror = () => { s.remove(); no(); }; document.head.append(s); });
-  open.addEventListener('click', async () => { if (!tool) { try { await load(); } catch (_) { root.classList.remove('brk-two'); line.textContent = 'This tool did not load. Check the network, then press the button again.'; return; } root.classList.toggle('brk-two', !!menu); tool = tool || window.kuiBreakIt(stage, id, code, root); } tool(open.ariaExpanded !== 'true'); });
+  open.addEventListener('click', async () => { if (!tool) { try { await load(); } catch (_) { root.classList.remove('brk-two'); line.textContent = 'This tool did not load. Check the network, then press the button again.'; return; } root.classList.toggle('brk-two', !!menu); tool = tool || window.kuiBreakIt(stage, id, () => { const c = code(); return { ...c, css: c.css.replace(/@media \(prefers-reduced-transparency:[^{]*\{[\s\S]*?\n\}\n?/g, '') }; }, root); } tool(open.ariaExpanded !== 'true'); });
   return on => { if (!on) { if (tool) tool(false); if (menu) stage.after(menu); root.remove(); return; }
     menu = stage.parentNode.querySelector('.state-menu'); stage.after(root); if (!menu) return; root.prepend(menu); root.classList.add('brk-two');
     /* "Long text" is in this bar, where it works together with the other stresses. The State menu keeps it in the code and in the prompt */

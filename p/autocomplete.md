@@ -15,7 +15,7 @@ Suggestions appear as you type, with the matching letters highlighted and keyboa
   - People search with free words, not for one known answer: [Search as you type, done right](debounce.md)
 - **Make it work for everyone:**
   - Give the field role="combobox", and connect it with its list. ARIA APG, Combobox. The demo does this.
-  - Tell screen readers how many suggestions there are. WCAG 2.2, Status Messages (4.1.3). The demo does not do this yet.
+  - Tell screen readers how many suggestions there are. WCAG 2.2, Status Messages (4.1.3). The demo does this.
 - **Seen in:** Google Maps, food delivery address fields, Uber
 - **Use it in a real product:** [National Weather Service](https://www.weather.gov/). Type a city in the forecast box at the top left. Checked on 2026-12-24.
 - **Source (platform guide):** [U.S. Web Design System, Combo box](https://designsystem.digital.gov/components/combo-box/#:~:text=When%20the%20number%20of%20options%20is%20small%2C%20you%20can%20continue%20to%20use%20a%20select%20or%20radio%20element): "When the number of options is small, you can continue to use a select or radio element." It backs this warning: "Fields with few options, where radio buttons or a select work better". Quote found on 2026-12-24.
@@ -54,7 +54,7 @@ Use something else when:
 - People search with free words, not for one known answer: Search as you type, done right
 Make it work for everyone:
 - Give the field role="combobox", and connect it with its list. ARIA APG, Combobox. The demo does this.
-- Tell screen readers how many suggestions there are. WCAG 2.2, Status Messages (4.1.3). The demo does not do this yet.
+- Tell screen readers how many suggestions there are. WCAG 2.2, Status Messages (4.1.3). The demo does this.
 Seen in: Google Maps, food delivery address fields, Uber
 Source: Platform guide, U.S. Web Design System, "Combo box": "When the number of options is small, you can continue to use a select or radio element." It backs this warning: "Fields with few options, where radio buttons or a select work better". https://designsystem.digital.gov/components/combo-box/ (quote found on 24 Dec 2026)
 Browser support: Works in all major browsers (Baseline Widely available). Browsers support every web feature that the site found in this code.
@@ -93,7 +93,7 @@ Copy and adapt the code. Most of the CSS applies only to this demo. Your page sh
 ### HTML
 
 ```html
-<div class="stage s-ac"><label for="ac-in">Deliver to city</label><div><input id="ac-in" value="Ba" autocomplete="off" role="combobox" aria-expanded="true" aria-controls="ac-list" aria-autocomplete="list"><ul id="ac-list" role="listbox" aria-label="City suggestions"></ul></div><small>Type to search · ↑ ↓ to move · Enter to pick</small></div>
+<div class="stage s-ac"><label for="ac-in">Deliver to city</label><div><input id="ac-in" value="Ba" autocomplete="off" role="combobox" aria-expanded="true" aria-controls="ac-list" aria-autocomplete="list"><ul id="ac-list" role="listbox" aria-label="City suggestions"></ul></div><span class="vh" role="status"></span><small>Type to search · ↑ ↓ to move · Enter to pick</small></div>
 ```
 
 ### CSS
@@ -118,6 +118,7 @@ Copy and adapt the code. Most of the CSS applies only to this demo. Your page sh
 .s-ac li.on,.s-ac li:hover { background: #eef1ff; }
 .s-ac mark { background: none; color: #3557e0; font-weight: 700; }
 .s-ac small { color: #6e6e6e; }
+.s-ac .vh { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
 ```
 
 ### JavaScript
@@ -152,7 +153,7 @@ document.querySelectorAll('.s-ac:not([data-started])').forEach(demo => {
     i.addEventListener('keydown', e => {
       if (e.key === 'ArrowDown' || e.key === 'ArrowUp') { e.preventDefault(); if (!f.length) return; if (ul.hidden) ul.hidden = false; else k = (k + (e.key === 'ArrowDown' ? 1 : -1) + f.length) % f.length; mark(); }
       else if (e.key === 'Enter') { e.preventDefault(); if (!ul.hidden) pick(k); } else if (e.key === 'Escape' && !ul.hidden) { e.preventDefault(); e.stopPropagation(); ul.hidden = true; mark(); } });
-    i.addEventListener('input', r); r();
+    i.addEventListener('input',()=>{r();$('.s-ac [role=status]').textContent=!i.value.trim()?'':f.length===1?'1 city found':(f.length||'No')+' cities found'});r();
   })();
 });
 ```

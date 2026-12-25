@@ -373,15 +373,126 @@ Real key presses in Chromium 158 on Windows, 25 December 2026. Not tested: other
 });</code></pre></div>
 </div>
 <div data-k-fw="React" hidden>
-<p>This card has no React component yet. The file below is a custom element, and you can use it in a React app.</p>
-<div class="k-code"><div class="k-ch"><h3>Install</h3><button type="button" class="k-btn" data-k-copy aria-label="Copy Install">Copy</button></div><pre tabindex="0" role="region" aria-label="Install" class="k-wrap"><code>npx shadcn add https://kindofui.vercel.app/r/funnel.json</code></pre></div>
-<p>Run the command in the folder of your project. It adds one file: <code>src/kindofui/funnel.js</code>. <a href="/parts/funnel.js" download>Or download the file.</a></p>
-<div class="k-code"><div class="k-ch"><h3>Use in React</h3><button type="button" class="k-btn" data-k-copy aria-label="Copy Use in React">Copy</button></div><pre tabindex="0" role="region" aria-label="Use in React" class="k-wrap"><code>import './kindofui/funnel.js';
+<div class="k-code"><div class="k-ch"><h3>Install</h3><button type="button" class="k-btn" data-k-copy aria-label="Copy Install">Copy</button></div><pre tabindex="0" role="region" aria-label="Install" class="k-wrap"><code>npx shadcn add https://kindofui.vercel.app/r/react-funnel.json</code></pre></div>
+<p>Run the command in the folder of your project. It adds two files to src/kindofui/react: funnel.tsx and funnel.css.</p>
+<div class="k-code"><div class="k-ch"><h3>Example</h3><button type="button" class="k-btn" data-k-copy aria-label="Copy Example">Copy</button></div><pre tabindex="0" role="region" aria-label="Example"><code>import { useState } from 'react';
+import { FunnelChart } from './kindofui/react/funnel';
+import type { LargestLoss } from './kindofui/react/funnel';
+
+const steps = ['Basket', 'Address', 'Payment', 'Order placed'];
+const people = { All: [5000, 3600, 3030, 1971], Phone: [3000, 2100, 1680, 756], Computer: [2000, 1500, 1350, 1215] };
+const start = { All: 'The largest share is lost', Phone: 'On a phone, the largest share is lost', Computer: 'On a computer, the largest share is lost' };
+const devices = ['All', 'Phone', 'Computer'] as const;
 
 export default function App() {
-  return &lt;kui-funnel /&gt;;
+  const [device, setDevice] = useState&lt;(typeof devices)[number]&gt;('All');
+  const sentence = (loss: LargestLoss | null) =&gt; loss &amp;&amp; `${start[device]} between ${loss.from.toLowerCase()} and ${loss.to.toLowerCase()}. ${Math.round((loss.kept ?? 0) * 100)}% of all baskets become an order.`;
+
+  return (
+    &lt;FunnelChart title=&quot;From basket to order, in one week&quot; note=&quot;Example data&quot; finding={sentence} steps={steps.map((label, i) =&gt; ({ label, value: people[device][i] ?? null }))} controls={
+      &lt;form onSubmit={e =&gt; e.preventDefault()}&gt;&lt;div className=&quot;sw&quot; role=&quot;radiogroup&quot; aria-label=&quot;Device&quot;&gt;
+        {devices.map(name =&gt; &lt;label key={name}&gt;&lt;input type=&quot;radio&quot; name=&quot;device&quot; checked={device === name} onChange={() =&gt; setDevice(name)} /&gt;&lt;span&gt;{name}&lt;/span&gt;&lt;/label&gt;)}
+      &lt;/div&gt;&lt;/form&gt;
+    } /&gt;
+  );
 }</code></pre></div>
-<p>This is a custom element: one file that makes a new HTML tag. The text and data are fixed until you edit the file. The CSS of your page does not style the parts inside it. A value that a person enters does not go out with your form.</p>
+<div class="k-code"><div class="k-ch"><h3>funnel.tsx</h3><button type="button" class="k-btn" data-k-copy aria-label="Copy funnel.tsx">Copy</button></div><pre tabindex="0" role="region" aria-label="funnel.tsx"><code>// Funnel chart, from kindofui: https://kindofui.vercel.app/patterns/funnel
+// SPDX-License-Identifier: MIT-0
+import { useId } from 'react';
+import type { ComponentProps, ReactNode } from 'react';
+import './funnel.css';
+
+const TEXTS = {
+  lost: (count: string, things: string, percent: number) =&gt; `${count} ${things} stopped before this step, ${percent}%`,
+  more: (count: string, things: string) =&gt; `${count} more ${things} than at the step before`
+};
+
+/** A number that nobody knows is null, never 0. */
+export type FunnelStep = { label: string; value: number | null };
+/** The step that loses the largest share. &quot;kept&quot; is the last step as a part of the first one, from 0 to 1. */
+export type LargestLoss = { from: string; to: string; share: number; kept: number | null };
+
+export type FunnelChartProps = Omit&lt;ComponentProps&lt;'div'&gt;, 'title' | 'children'&gt; &amp; {
+  title: ReactNode;
+  /** Small text next to the title, for example the source. */
+  note?: ReactNode;
+  /** One sentence that says what the chart shows. The function gets the largest loss, or null when there is no loss. */
+  finding?: ReactNode | ((loss: LargestLoss | null) =&gt; ReactNode);
+  /** Your own fields above the chart. */
+  controls?: ReactNode;
+  /** From the first step to the last. Numbers of 0 or more. */
+  steps: readonly FunnelStep[];
+  /** What you count, for example &quot;people&quot;. */
+  things?: string;
+  format?: (value: number) =&gt; string;
+  /** The words for a value of null. */
+  missing?: string;
+  /** Your own words, for example for another language. */
+  texts?: Partial&lt;typeof TEXTS&gt;;
+};
+
+/** All bars start on one line, so people compare their lengths. The step with the largest loss has a color and a bold line of text. */
+export function FunnelChart({ title, note, finding, controls, steps, things = 'people', format = n =&gt; n.toLocaleString('en'), missing = 'No value', texts, className = '', ...rest }: FunnelChartProps) {
+  const t = { ...TEXTS, ...texts }, id = useId(), top = Math.max(0, ...steps.map(s =&gt; s.value ?? 0)) || 1;
+  // A loss needs two numbers that stand next to each other.
+  const rows = steps.map((s, i) =&gt; { const before = steps[i - 1]?.value ?? null; return { ...s, before, share: s.value !== null &amp;&amp; before ? 1 - s.value / before : 0 }; });
+  const largest = rows.reduce((a, r, i) =&gt; r.share &gt; (rows[a]?.share ?? 0) ? i : a, -1), main = rows[largest], first = steps[0]?.value, last = steps.at(-1)?.value;
+  const loss = main ? { from: steps[largest - 1]?.label ?? '', to: main.label, share: main.share, kept: first &amp;&amp; last != null ? last / first : null } : null;
+
+  return (
+    &lt;div {...rest} className={`kui-funnel ${className}`.trim()}&gt;
+      {controls}
+      &lt;div className=&quot;tt&quot;&gt;&lt;p className=&quot;cp&quot; id={id}&gt;{title}&lt;/p&gt;{note &amp;&amp; &lt;p className=&quot;sub&quot;&gt;{note}&lt;/p&gt;}&lt;/div&gt;
+      &lt;ol className=&quot;fn&quot; aria-labelledby={id}&gt;
+        {rows.map((r, i) =&gt; (
+          &lt;li key={r.label} className={i === largest ? 'big' : undefined}&gt;
+            &lt;span&gt;{r.label}&lt;/span&gt;&lt;b className={r.value === null ? 'no' : undefined}&gt;{r.value === null ? missing : format(r.value)}&lt;/b&gt;
+            &lt;span className=&quot;t&quot;&gt;{r.value !== null &amp;&amp; &lt;i style={{ width: `${Math.max(r.value, 0) / top * 100}%` }} /&gt;}&lt;/span&gt;
+            {r.value !== null &amp;&amp; r.before !== null &amp;&amp; &lt;small&gt;{r.value &gt; r.before ? t.more(format(r.value - r.before), things) : t.lost(format(r.before - r.value), things, Math.round(r.share * 100))}&lt;/small&gt;}
+          &lt;/li&gt;))}
+      &lt;/ol&gt;
+      {finding &amp;&amp; &lt;p className=&quot;say&quot; role=&quot;status&quot;&gt;{typeof finding === 'function' ? finding(loss) : finding}&lt;/p&gt;}
+    &lt;/div&gt;
+  );
+}</code></pre></div>
+<div class="k-code"><div class="k-ch"><h3>funnel.css</h3><button type="button" class="k-btn" data-k-copy aria-label="Copy funnel.css">Copy</button></div><pre tabindex="0" role="region" aria-label="funnel.css"><code>/* Funnel chart, from kindofui: https://kindofui.vercel.app/patterns/funnel
+   SPDX-License-Identifier: MIT-0 */
+.kui-funnel { --body: &quot;Figtree&quot;,system-ui,sans-serif; position: relative; overflow-wrap: break-word; color-scheme: light; --c1: #3b62cc; --c2: #d1621f; --c3: #0c8f79; --rest: #a3abb8; --ink: #1f2430; --soft: #5b6475; --grid: #e3e6ec; height: auto; background: #fff; color: var(--ink); font: 13px/1.4 var(--body); display: flex; flex-direction: column; gap: 8px; container-type: inline-size; width: 100%; }
+/* fonts used (all on Google Fonts): Figtree */
+.kui-funnel, .kui-funnel *, .kui-funnel *::before, .kui-funnel *::after { box-sizing: border-box; }
+.kui-funnel p { margin: 0; }
+.kui-funnel .cp { font-weight: 600; font-size: 14px; }
+.kui-funnel .sub { font-size: 12px; color: var(--soft); }
+.kui-funnel form { display: contents; }
+.kui-funnel .sw { display: flex; flex-wrap: wrap; align-self: flex-start; border: 1px solid #868e9c; border-radius: 8px; overflow: hidden; }
+.kui-funnel .sw label { position: relative; display: flex; }
+.kui-funnel .sw input { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: pointer; }
+.kui-funnel .sw span { min-height: 30px; display: flex; align-items: center; padding: 0 12px; font-weight: 500; }
+.kui-funnel .sw :checked+span { background: var(--ink); color: #fff; forced-color-adjust: none; }
+.kui-funnel .sw :focus-visible+span { outline: 2px solid #1d4ed8; outline-offset: -4px; box-shadow: inset 0 0 0 2px #fff; }
+.kui-funnel i { font-style: normal; }
+.kui-funnel .tt { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: 0 12px; }
+.kui-funnel .say { margin-top: auto; font-size: 12.5px; }
+.kui-funnel .key { display: flex; flex-wrap: wrap; gap: 2px 14px; font-size: 12px; }
+.kui-funnel .key li { display: flex; align-items: center; gap: 6px; }
+.kui-funnel .key i { width: 12px; height: 12px; border-radius: 3px; background: var(--rest); forced-color-adjust: none; }
+.kui-funnel .key :is(.a,.b) { height: 3px; border-radius: 0; }
+.kui-funnel .n { position: absolute; font-size: 12px; line-height: 1.3; white-space: nowrap; }
+.kui-funnel .at { position: absolute; inset: -6px -.7em; width: auto; height: auto; margin: 0; appearance: none; -webkit-appearance: none; background: none; border-radius: 4px; pointer-events: none; z-index: 2; }
+.kui-funnel .at::-webkit-slider-thumb { -webkit-appearance: none; width: 1px; height: 1px; }
+.kui-funnel .at::-moz-range-thumb { width: 1px; height: 1px; border: 0; background: none; }
+.kui-funnel .at::-moz-range-track { background: none; }
+.kui-funnel .at:focus-visible { outline: 2px solid #1d4ed8; outline-offset: 1px; }
+.kui-funnel li { overflow-wrap: anywhere; display: grid; grid-template-columns: minmax(0,1fr) auto; gap: 0 10px; padding: 3px 0; }
+.kui-funnel b { font-weight: 600; font-variant-numeric: tabular-nums; }
+.kui-funnel .t { grid-column: 1/-1; height: 14px; background: var(--grid); }
+.kui-funnel .t i { display: block; height: 100%; border-radius: 0 4px 4px 0; background: var(--rest); }
+.kui-funnel .big .t i { background: var(--c1); }
+.kui-funnel small { grid-column: 1/-1; font-size: 12px; color: var(--soft); }
+.kui-funnel .big small { font-weight: 600; color: var(--ink); }
+.kui-funnel .no { font-weight: 400; color: var(--soft); }
+.kui-funnel ol { margin: 0; padding: 0; list-style: none; }</code></pre></div>
+<p>This is a React 19 component with TypeScript types. It uses only React and plain CSS. The files are yours, so you can change them.</p>
 </div>
 <div data-k-fw="Vue" hidden>
 <div class="k-code"><div class="k-ch"><h3>Install</h3><button type="button" class="k-btn" data-k-copy aria-label="Copy Install">Copy</button></div><pre tabindex="0" role="region" aria-label="Install" class="k-wrap"><code>npx shadcn add https://kindofui.vercel.app/r/funnel.json</code></pre></div>
@@ -432,7 +543,7 @@ function breakBar(stage, id, code) {
   const root = document.createElement('div'); root.className = 'brk'; root.innerHTML = '<div class="brk-bar"><button type="button" class="brk-open" aria-expanded="false">Break it</button></div><p class="brk-say" role="status">Put this demo under stress. The result is measured here, in your browser.</p>';
   const open = root.querySelector('button'), line = root.querySelector('p'); let tool = null, menu = null;
   const load = () => window.kuiBreakIt ? 0 : new Promise((ok, no) => { const s = document.createElement('script'); s.src = '/patterns/break-it.js'; s.onload = ok; s.onerror = () => { s.remove(); no(); }; document.head.append(s); });
-  open.addEventListener('click', async () => { if (!tool) { try { await load(); } catch (_) { root.classList.remove('brk-two'); line.textContent = 'This tool did not load. Check the network, then press the button again.'; return; } root.classList.toggle('brk-two', !!menu); tool = tool || window.kuiBreakIt(stage, id, code, root); } tool(open.ariaExpanded !== 'true'); });
+  open.addEventListener('click', async () => { if (!tool) { try { await load(); } catch (_) { root.classList.remove('brk-two'); line.textContent = 'This tool did not load. Check the network, then press the button again.'; return; } root.classList.toggle('brk-two', !!menu); tool = tool || window.kuiBreakIt(stage, id, () => { const c = code(); return { ...c, css: c.css.replace(/@media \(prefers-reduced-transparency:[^{]*\{[\s\S]*?\n\}\n?/g, '') }; }, root); } tool(open.ariaExpanded !== 'true'); });
   return on => { if (!on) { if (tool) tool(false); if (menu) stage.after(menu); root.remove(); return; }
     menu = stage.parentNode.querySelector('.state-menu'); stage.after(root); if (!menu) return; root.prepend(menu); root.classList.add('brk-two');
     /* "Long text" is in this bar, where it works together with the other stresses. The State menu keeps it in the code and in the prompt */

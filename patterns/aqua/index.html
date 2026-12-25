@@ -1,0 +1,506 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script>try{var kt=localStorage.getItem("kui-theme");if(kt==="light"||kt==="dark")document.documentElement.setAttribute("data-theme",kt)}catch(e){}</script>
+<script>window.va=window.va||function(){(window.vaq=window.vaq||[]).push(arguments)};</script>
+<script defer src="/_vercel/insights/script.js"></script>
+<script>addEventListener("load",function(){try{navigator.serviceWorker.register("/sw.js").catch(function(){})}catch(e){}})</script>
+<title>Aqua: live demo, when to use it and code | kindofui</title>
+<meta name="description" content="The look of the first Mac OS X: buttons like drops of blue gel, fine stripes in the windows and soft shadows. The main button pulses.">
+<link rel="canonical" href="https://kindofui.vercel.app/patterns/aqua">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="kindofui">
+<meta property="og:title" content="Aqua: live demo, when to use it and code | kindofui">
+<meta property="og:description" content="The look of the first Mac OS X: buttons like drops of blue gel, fine stripes in the windows and soft shadows. The main button pulses.">
+<meta property="og:url" content="https://kindofui.vercel.app/patterns/aqua">
+<meta property="og:image" content="https://kindofui.vercel.app/docs/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" type="image/png" href="/patterns/icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&amp;family=Figtree:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@400;600&amp;display=swap">
+<style>
+:root{--k-bg:#eceff3;--k-surface:#fff;--k-fg:#151821;--k-muted:#596273;--k-line:#d5dae2;--k-field:#6f7888;--k-accent:#3557e0}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--k-bg:#0e1015;--k-surface:#171a21;--k-fg:#e7e9ee;--k-muted:#9aa3b2;--k-line:#2a2f3a;--k-field:#68717f;--k-accent:#8aa2ff;color-scheme:dark}}
+:root[data-theme="dark"]{--k-bg:#0e1015;--k-surface:#171a21;--k-fg:#e7e9ee;--k-muted:#9aa3b2;--k-line:#2a2f3a;--k-field:#68717f;--k-accent:#8aa2ff;color-scheme:dark}
+body{margin:0;background:var(--k-bg);color:var(--k-fg);font:400 16px/1.6 Figtree,system-ui,sans-serif}
+.k-page{max-width:760px;margin:0 auto;padding:0 max(16px,env(safe-area-inset-right,0px)) 64px max(16px,env(safe-area-inset-left,0px))}
+.k-page.k-wide{max-width:1240px}
+.k-top{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:4px 20px;min-height:68px;border-bottom:1px solid var(--k-line);margin-bottom:32px}
+.k-brand{font:700 25px/1.2 "Bricolage Grotesque",system-ui,sans-serif;color:var(--k-fg);text-decoration:none}
+.k-top nav{display:flex;gap:20px}
+.k-top a,.k-links a{display:inline-flex;align-items:center;min-height:44px}
+.k-page a{color:var(--k-fg);text-underline-offset:3px}
+.k-top nav a{font-size:14px;font-weight:500;text-decoration:none}
+.k-page a:hover{text-decoration:underline}
+.k-page a:focus-visible,.k-btn:focus-visible,.k-code pre:focus-visible,.k-add pre:focus-visible{outline:2px solid var(--k-accent);outline-offset:2px}
+.k-sec{margin:0 0 4px;font-size:14px;color:var(--k-muted)}
+.k-page h1{margin:0 0 12px;font:700 39px/1.12 "Bricolage Grotesque",system-ui,sans-serif;letter-spacing:-.02em;overflow-wrap:anywhere}
+.k-page h2.k-h{margin:40px 0 12px;font:700 25px/1.15 "Bricolage Grotesque",system-ui,sans-serif;letter-spacing:-.01em}
+.k-lead{margin:0 0 24px;font-size:20px;line-height:1.5}
+.k-demo{border:1px solid var(--k-line);border-radius:14px;overflow:hidden;background:var(--k-surface)}
+.k-facts{margin:24px 0 0}
+.k-facts div{padding:12px 0;border-bottom:1px solid var(--k-line)}
+.k-facts dt{font-weight:600}
+.k-facts dd{margin:0;color:var(--k-muted);overflow-wrap:anywhere}
+.k-facts ul{margin:0;padding:0 0 0 20px}
+.k-facts li{margin:2px 0}
+.k-sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.k-code,.k-add{margin:0 0 20px}
+.k-ch{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:8px}
+.k-ch h3{margin:0;font:600 16px/1.4 Figtree,system-ui,sans-serif}
+.k-code pre,.k-add pre{margin:0;max-height:360px;overflow:auto;padding:14px;border:1px solid var(--k-line);border-radius:10px;background:var(--k-surface);color:var(--k-fg);font:13px/1.55 "JetBrains Mono",ui-monospace,monospace;tab-size:2}
+.k-code pre.k-wrap{white-space:pre-wrap;overflow-wrap:anywhere}
+.k-more summary{display:list-item;padding:10px 0;font-weight:600;cursor:pointer}
+.k-more p{margin:0 0 12px;color:var(--k-muted)}
+.k-btn{min-height:36px;padding:0 12px;border:1px solid var(--k-line);border-radius:10px;background:var(--k-surface);color:var(--k-fg);font:500 14px/1.2 Figtree,system-ui,sans-serif;cursor:pointer}
+.k-btn:hover{border-color:var(--k-field)}
+.k-pick{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin:0 0 20px;padding:0;border:0;min-width:0}
+.k-pick[hidden],[data-k-fw][hidden]{display:none}
+.k-pick legend{float:left;margin-right:4px;padding:0;color:var(--k-muted)}
+.k-pick label{position:relative}
+.k-pick input{position:absolute;opacity:0;width:1px;height:1px}
+.k-pick span{display:inline-flex;align-items:center;min-height:36px;padding:0 14px;border:1px solid var(--k-line);border-radius:10px;background:var(--k-surface);font:500 14px/1.2 Figtree,system-ui,sans-serif;cursor:pointer}
+.k-pick input:checked+span{background:var(--k-fg);border-color:var(--k-fg);color:var(--k-bg)}
+.k-pick input:focus-visible+span{outline:2px solid var(--k-accent);outline-offset:2px}
+[data-k-fw]>p{margin:0 0 20px}
+[data-k-fw]>p code{font:14px/1.5 "JetBrains Mono",ui-monospace,monospace;overflow-wrap:anywhere}
+.k-shot{margin:6px 0 4px}
+.k-shot>a{display:block;width:fit-content;max-width:100%}
+.k-shot>a[hidden]{display:none}
+.k-shot img{display:block;max-width:100%;height:auto;border:1px solid var(--k-line);border-radius:8px;box-sizing:border-box}
+.k-shot figcaption{margin-top:10px}
+.k-shot figcaption p{margin:0 0 4px}
+.k-shot .k-small{font-size:14px}
+.k-shot b{font-weight:600;color:var(--k-fg)}
+.k-links{list-style:none;margin:0;padding:0}
+.k-links li{border-bottom:1px solid var(--k-line);padding:4px 0 10px}
+.k-links span{display:block;font-size:14px;color:var(--k-muted)}
+.k-wide .k-links{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,340px),1fr));gap:0 32px}
+.k-keys dl{margin:0}
+.k-keys dl>div{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2fr);gap:0 20px;padding:8px 0;border-bottom:1px solid var(--k-line)}
+.k-keys dd{margin:0;color:var(--k-muted)}
+.k-keys h3{margin:20px 0 4px;font:600 16px/1.4 Figtree,system-ui,sans-serif}
+.k-keys kbd{display:inline-block;padding:0 7px;border:1px solid var(--k-line);border-radius:6px;background:var(--k-surface);font:500 14px/1.6 Figtree,system-ui,sans-serif;white-space:nowrap}
+.k-keys p{margin:12px 0 0;font-size:14px;color:var(--k-muted)}
+.k-foot{margin-top:48px;font-size:14px;color:var(--k-muted)}
+@media (max-width:640px){.k-page h1{font-size:31px}.k-lead{font-size:16px}}
+@media (max-width:430px){.k-keys dl>div{grid-template-columns:minmax(0,1fr)}}
+@media (pointer:coarse){.k-btn,.k-pick span{min-height:44px}}
+@media (forced-colors:active){.k-pick input:checked+span{forced-color-adjust:none;background:Highlight;color:HighlightText}}
+@media (prefers-reduced-motion:reduce){.k-demo *,.k-demo *::before,.k-demo *::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}}
+</style>
+<style>
+/* the tag styles of your page do not change this demo */
+.s-aqua :where(button, input, label, p, b, i) { all: revert; }
+/* base styles the site gives every demo (scoped to this demo) */
+.s-aqua, .s-aqua *, .s-aqua *::before, .s-aqua *::after { box-sizing: border-box; }
+.s-aqua { position: relative; height: 290px; border-bottom: 1px solid transparent; overflow: hidden auto; overflow-wrap: break-word; font: 15px/1.55 system-ui, sans-serif; color: #1f2430; color-scheme: light; }
+.s-aqua button { font: inherit; cursor: pointer; }
+.s-aqua { background: linear-gradient(160deg,#2c5fa8,#6fa3dc 60%,#a9cbee); color: #1a1a1a; font: 13px/1.4 "Lucida Grande","Lucida Sans Unicode","Lucida Sans",Verdana,sans-serif; display: flex; padding: 10px; }
+.s-aqua .win { width: min(100%,350px); border-radius: 9px 9px 4px 4px; overflow: hidden; background: #ececec repeating-linear-gradient(#f6f6f6 0 2px,#ececec 2px 4px); box-shadow: 0 0 0 1px rgba(0,0,0,.28),0 14px 30px rgba(0,16,50,.5); }
+.s-aqua>.win { margin: auto; }
+.s-aqua .tb { display: flex; align-items: center; gap: 7px; min-height: 26px; padding: 3px 10px; background: repeating-linear-gradient(rgba(255,255,255,.35) 0 2px,transparent 2px 4px),linear-gradient(#fdfdfd,#d8d8d8); border-bottom: 1px solid #a8a8a8; }
+.s-aqua .tb i { width: 13px; height: 13px; flex: none; border-radius: 50%; background: radial-gradient(70% 38% at 50% 20%,rgba(255,255,255,.95),transparent),radial-gradient(circle at 50% 95%,#fff,transparent 60%),var(--c); box-shadow: inset 0 0 2px rgba(0,0,0,.65),0 1px 0 rgba(255,255,255,.8); }
+.s-aqua .tb b { flex: 1; min-width: 0; padding-right: 40px; text-align: center; font-weight: 400; }
+.s-aqua .bd { padding: 14px 16px 16px; display: grid; gap: 9px; }
+.s-aqua .ph { display: flex; gap: 6px; }
+.s-aqua .ph i { width: 46px; height: 34px; border: 3px solid #fff; box-shadow: 0 1px 4px rgba(0,0,0,.45); background: linear-gradient(#8cc5f2 52%,#e9d6a4 53%); }
+.s-aqua .ph i:nth-child(2) { background: radial-gradient(circle at 50% 72%,#ffdf6b 22%,transparent 24%),linear-gradient(#f59a57,#b9476b 70%,#4b2d57 71%); }
+.s-aqua .ph i:nth-child(3) { background: linear-gradient(160deg,#cfe8ff 40%,#fff 41% 56%,#5e7f63 57%); }
+.s-aqua p { margin: 0; }
+.s-aqua .bar { height: 14px; border-radius: 7px; overflow: hidden; background: linear-gradient(#bdbdbd,#fafafa); box-shadow: inset 0 1px 3px rgba(0,0,0,.5); }
+.s-aqua .bar i { display: block; width: 0; height: 100%; border-radius: 7px; background: linear-gradient(rgba(255,255,255,.8),rgba(255,255,255,.12) 48%,transparent 52%,rgba(255,255,255,.55)),repeating-linear-gradient(115deg,#2f7fe0 0 10px,#6db1f7 10px 20px); }
+.s-aqua .say { font-size: 12px; color: #444; }
+.s-aqua .ft { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px; }
+.s-aqua label { flex: 1 1 130px; display: flex; align-items: center; gap: 8px; font-size: 12px; min-height: 24px; }
+.s-aqua input { flex: none; width: 16px; height: 16px; margin: 0; accent-color: #2a6fd0; }
+.s-aqua button { min-width: 96px; min-height: 30px; padding: 4px 20px; border: 1px solid #2c4f8c; border-radius: 15px; font: inherit; color: #001a3d; cursor: pointer; background: radial-gradient(90% 45% at 50% 6%,rgba(255,255,255,.95),rgba(255,255,255,.35) 70%,transparent 72%),linear-gradient(#7db9f5,#58a4f0 45%,#9fdcff); box-shadow: 0 2px 4px rgba(0,30,90,.4),inset 0 -3px 6px rgba(255,255,255,.7); animation: aqpulse 1.6s ease-in-out infinite alternate; }
+.s-aqua button:hover { border-color: #0a2c66; }
+.s-aqua button:active { background: linear-gradient(#5b9fe8,#8fcdf9); animation: none; }
+.s-aqua .busy button { background: linear-gradient(#fff,#e2e2e2 50%,#f7f7f7); border-color: #7a7a7a; color: #1a1a1a; animation: none; }
+@media (prefers-reduced-motion:reduce) {
+  .s-aqua button { animation: none; }
+}
+@keyframes aqpulse {
+  to{box-shadow:0 2px 4px rgba(0,30,90,.4),inset 0 -3px 6px rgba(255,255,255,.7),0 0 0 3px rgba(150,210,255,.75)}
+}
+
+</style>
+<style>
+/* ---------- Break it: the bar under the open demo, in the look of the State menu (src/js/30-break-it.js) ---------- */
+.brk{display:flex;flex-wrap:wrap;gap:6px 16px;align-items:center;padding:10px 20px;border-bottom:1px solid var(--k-line,var(--line,#d5dae2));background:var(--k-surface,var(--surface,#fff));color:var(--k-muted,var(--muted,#596273));font:400 14px/1.5 system-ui,sans-serif;font-family:var(--body,Figtree,system-ui,sans-serif)}
+.brk .state-menu{flex:1 1 420px;padding:0;border:0;background:none}
+.brk-bar,.brk-set{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+.brk-set[hidden],.brk-set [hidden],.brk-in .state-menu,.brk-two:not(.brk-in) .brk-say{display:none}
+.brk button{min-height:36px;padding:0 12px;border:1px solid var(--k-field,var(--field-line,#6f7888));border-radius:8px;background:var(--k-surface,var(--surface,#fff));color:var(--k-fg,var(--fg,#151821));font:inherit;font-weight:500;cursor:pointer}
+.brk button[aria-pressed="true"]{border-color:var(--k-fg,var(--fg,#151821));background:var(--k-fg,var(--fg,#151821));color:var(--k-surface,var(--surface,#fff))}
+.brk .brk-reset{padding:0 4px;border-color:transparent;text-decoration:underline;text-underline-offset:3px}
+.brk .brk-reset[aria-disabled="true"]{color:var(--k-muted,var(--muted,#596273));text-decoration:none;cursor:default}
+.brk button:focus-visible{outline:2px solid var(--k-accent,var(--accent,#3557e0));outline-offset:2px}
+.brk-say{flex:1 1 300px;min-width:0;margin:0;font:inherit;overflow-wrap:anywhere}
+.brk-in .brk-bar{flex:1 1 100%}
+.brk-in .brk-say{min-height:42px;color:var(--k-fg,var(--fg,#151821))}
+.brk-away{display:none!important}
+.brk-box{position:relative;border-bottom:1px solid var(--k-line,var(--line,#d5dae2))}
+.brk-frame{position:absolute;top:0;left:0;display:block;width:100%;height:290px;margin:0 auto;border:0;visibility:hidden;background:#fff;color-scheme:light}
+.brk-frame.brk-on{position:static;visibility:visible}
+.brk-frame.brk-off{pointer-events:none}
+@media (pointer:coarse){.brk button{min-height:44px}}
+@media (forced-colors:active){.brk button[aria-pressed="true"]{forced-color-adjust:none;background:Highlight;color:HighlightText}}
+/* ---------- The focus ring of a demo that scrolls can be seen: inside the frame, or around a row in it (src/js/31-scroll-keys.js) ---------- */
+[data-roll]:focus-visible{outline:2px solid var(--ring,#3557e0);outline-offset:2px}
+.stage[data-roll]:focus-visible{outline-offset:-3px}
+</style>
+</head>
+<body>
+<div class="k-page">
+<header class="k-top"><a class="k-brand" href="/">kindofui</a><nav aria-label="Site"><a href="/patterns/">All patterns</a><a href="/guides/">Guides</a><a href="https://github.com/xeyynon/kindofUI">GitHub</a></nav></header>
+<main>
+<p class="k-sec">Visual styles</p>
+<h1>Aqua</h1>
+<p class="k-lead">The look of the first Mac OS X: buttons like drops of blue gel, fine stripes in the windows and soft shadows. The main button pulses.</p>
+<div class="k-demo" role="group" aria-label="Live demo: Aqua">
+<div class="stage s-aqua">
+    <div class="win">
+      <div class="tb"><i style="--c:#ff5f52"></i><i style="--c:#ffc02e"></i><i style="--c:#35c33f"></i><b>Camera</b></div>
+      <div class="bd">
+        <div class="ph" aria-hidden="true"><i></i><i></i><i></i></div>
+        <p id="aqua-l"><b>48 photos</b> on the memory card, 212 MB</p>
+        <div class="bar" role="progressbar" aria-labelledby="aqua-l" aria-valuemin="0" aria-valuemax="48" aria-valuenow="0"><i></i></div>
+        <p class="say" role="status">Ready to import.</p>
+        <div class="ft"><label><input type="checkbox">Delete them from the card after the import</label><button class="go">Import</button></div>
+      </div>
+    </div>
+  </div>
+
+</div>
+<dl class="k-facts">
+<div><dt>Good for</dt><dd>Pages about old computers, games and music apps that look back to 2001.</dd></div>
+<div><dt>Watch out</dt><dd>A present Mac app, because the system no longer looks like this.</dd></div>
+<div><dt>Use something else when</dt><dd><ul><li>You build a Mac or iPhone app for today: <a href="/patterns/liquidglass">Liquid Glass</a></li><li>The gel, the grass and the sky are what you want: <a href="/patterns/frutiger">Frutiger Aero</a></li><li>You want leather, wood and paper: <a href="/patterns/skeuo">Skeuomorphism</a></li></ul></dd></div>
+<div><dt>Make it work for everyone</dt><dd><ul><li>Say in words when a job starts, stops and ends. A bar that fills is silent. WCAG 2.2, Status Messages (4.1.3). The demo does this.</li><li>Stop the pulse of the main button for people who ask for less motion. The demo does this.</li></ul></dd></div>
+<div><dt>Lowest text contrast in this demo</dt><dd>6.6 to 1 (rule: 4.5).</dd></div>
+<div><dt>Seen in</dt><dd>Mac OS X from 2001 on, iTunes and iPhoto of those years.</dd></div>
+<div><dt>Source</dt><dd>Origin, <a href="https://www.apple.com/newsroom/2000/01/05Apple-Unveils-Mac-OS-X/#:~:text=luminous%20and%20semi%2Dtransparent%20elements%20such%20as%20buttons%2C%20scroll%20bars%20and%20windows">Apple, Apple Unveils Mac OS X</a>: “luminous and semi-transparent elements such as buttons, scroll bars and windows”. It backs: “buttons like drops of blue gel”. Quote found on 25 Dec 2026.<br>Origin, <a href="https://en.wikipedia.org/wiki/Aqua_(user_interface)#:~:text=window%20backgrounds%20were%20originally%20pinstriped">Wikipedia, Aqua (user interface)</a>: “window backgrounds were originally pinstriped”. It backs: “fine stripes in the windows”. Quote found on 25 Dec 2026.<br>The source tells where this comes from. The advice is our opinion.</dd></div>
+<div><dt>Browser support</dt><dd>accent-color is not in every major browser yet (web-features). Keep a fallback.</dd></div>
+</dl>
+<section class="k-keys" aria-labelledby="k-keys">
+<h2 class="k-h" id="k-keys">Keys, tested</h2>
+<dl>
+<div><dt><kbd>Space</kbd></dt><dd>Ticks the box. The same key clears it.</dd></div>
+</dl>
+<p>Real key presses in Chromium 158 on Windows, 25 December 2026. Not tested: other browsers and screen readers. W3C guide: <a href="https://www.w3.org/WAI/ARIA/apg/patterns/checkbox/">Checkbox</a>.</p>
+</section>
+<h2 class="k-h">Prompt for an AI assistant</h2>
+<div class="k-code"><div class="k-ch"><h3>Prompt</h3><button type="button" class="k-btn" data-k-copy aria-label="Copy Prompt">Copy</button></div><pre tabindex="0" role="region" aria-label="Prompt" class="k-wrap"><code>Design this interface in the Aqua visual style.
+
+What it is: The look of the first Mac OS X: buttons like drops of blue gel, fine stripes in the windows and soft shadows. The main button pulses.
+Good for: Pages about old computers, games and music apps that look back to 2001.
+Watch out: A present Mac app, because the system no longer looks like this.
+Use something else when:
+- You build a Mac or iPhone app for today: Liquid Glass
+- The gel, the grass and the sky are what you want: Frutiger Aero
+- You want leather, wood and paper: Skeuomorphism
+Make it work for everyone:
+- Say in words when a job starts, stops and ends. A bar that fills is silent. WCAG 2.2, Status Messages (4.1.3). The demo does this.
+- Stop the pulse of the main button for people who ask for less motion. The demo does this.
+Lowest text contrast in this demo: 6.6 to 1 (rule: 4.5). Measured with nothing pressed, at 1280 and 390 px, in Chromium 158 on Windows, 25 December 2026.
+Seen in: Mac OS X from 2001 on, iTunes and iPhoto of those years
+Source: Origin, Apple, &quot;Apple Unveils Mac OS X&quot;: &quot;luminous and semi-transparent elements such as buttons, scroll bars and windows&quot;. It backs: &quot;buttons like drops of blue gel&quot;. https://www.apple.com/newsroom/2000/01/05Apple-Unveils-Mac-OS-X/ (quote found on 25 Dec 2026) Origin, Wikipedia, &quot;Aqua (user interface)&quot;: &quot;window backgrounds were originally pinstriped&quot;. It backs: &quot;fine stripes in the windows&quot;. https://en.wikipedia.org/wiki/Aqua_(user_interface) (quote found on 25 Dec 2026) The source tells where this comes from. The advice is our opinion.
+Browser support: accent-color is not in every major browser yet (web-features). Keep a fallback.
+
+Requirements:
+1. Match my existing stack, components and design tokens. If I have none, use semantic HTML, CSS and a little vanilla JavaScript.
+2. Every control must work with the keyboard and show a visible focus ring.
+3. Keep text contrast at WCAG AA or better (4.5:1 for body text, 3:1 for large text and icons).
+4. Respect prefers-reduced-motion. Keep any motion calm and short.
+5. Make it work from 320px wide to large desktops, with no sideways scroll.
+6. Use realistic content instead of lorem ipsum. Do not add features that I did not ask for.
+7. Target browsers: use web features that are Baseline Widely available. If you use newer ones (see Browser support), add a fallback.
+
+Use the kindofui reference code below for the look and behaviour. Adapt it to my project. Do not paste it as is.
+
+Must do with the keyboard:
+- Space: Ticks the box. The same key clears it.
+Real key presses in Chromium 158 on Windows, 25 December 2026. Not tested: other browsers and screen readers.</code></pre></div>
+<h2 class="k-h">Code</h2>
+<fieldset class="k-pick" id="k-pick" hidden><legend>Code for</legend><label><input type="radio" name="k-fw" value="HTML" checked><span>HTML</span></label><label><input type="radio" name="k-fw" value="React"><span>React</span></label><label><input type="radio" name="k-fw" value="Vue"><span>Vue</span></label></fieldset>
+<div data-k-fw="HTML">
+<div class="k-code"><div class="k-ch"><h3>HTML</h3><button type="button" class="k-btn" data-k-copy aria-label="Copy HTML">Copy</button></div><pre tabindex="0" role="region" aria-label="HTML"><code>&lt;div class=&quot;stage s-aqua&quot;&gt;
+    &lt;div class=&quot;win&quot;&gt;
+      &lt;div class=&quot;tb&quot;&gt;&lt;i style=&quot;--c:#ff5f52&quot;&gt;&lt;/i&gt;&lt;i style=&quot;--c:#ffc02e&quot;&gt;&lt;/i&gt;&lt;i style=&quot;--c:#35c33f&quot;&gt;&lt;/i&gt;&lt;b&gt;Camera&lt;/b&gt;&lt;/div&gt;
+      &lt;div class=&quot;bd&quot;&gt;
+        &lt;div class=&quot;ph&quot; aria-hidden=&quot;true&quot;&gt;&lt;i&gt;&lt;/i&gt;&lt;i&gt;&lt;/i&gt;&lt;i&gt;&lt;/i&gt;&lt;/div&gt;
+        &lt;p id=&quot;aqua-l&quot;&gt;&lt;b&gt;48 photos&lt;/b&gt; on the memory card, 212 MB&lt;/p&gt;
+        &lt;div class=&quot;bar&quot; role=&quot;progressbar&quot; aria-labelledby=&quot;aqua-l&quot; aria-valuemin=&quot;0&quot; aria-valuemax=&quot;48&quot; aria-valuenow=&quot;0&quot;&gt;&lt;i&gt;&lt;/i&gt;&lt;/div&gt;
+        &lt;p class=&quot;say&quot; role=&quot;status&quot;&gt;Ready to import.&lt;/p&gt;
+        &lt;div class=&quot;ft&quot;&gt;&lt;label&gt;&lt;input type=&quot;checkbox&quot;&gt;Delete them from the card after the import&lt;/label&gt;&lt;button class=&quot;go&quot;&gt;Import&lt;/button&gt;&lt;/div&gt;
+      &lt;/div&gt;
+    &lt;/div&gt;
+  &lt;/div&gt;</code></pre></div>
+<div class="k-code"><div class="k-ch"><h3>CSS</h3><button type="button" class="k-btn" data-k-copy aria-label="Copy CSS">Copy</button></div><pre tabindex="0" role="region" aria-label="CSS"><code>/* the tag styles of your page do not change this demo */
+.s-aqua :where(button, input, label, p, b, i) { all: revert; }
+/* base styles the site gives every demo (scoped to this demo) */
+.s-aqua, .s-aqua *, .s-aqua *::before, .s-aqua *::after { box-sizing: border-box; }
+.s-aqua { position: relative; height: 290px; border-bottom: 1px solid transparent; overflow: hidden auto; overflow-wrap: break-word; font: 15px/1.55 system-ui, sans-serif; color: #1f2430; color-scheme: light; }
+.s-aqua button { font: inherit; cursor: pointer; }
+.s-aqua { background: linear-gradient(160deg,#2c5fa8,#6fa3dc 60%,#a9cbee); color: #1a1a1a; font: 13px/1.4 &quot;Lucida Grande&quot;,&quot;Lucida Sans Unicode&quot;,&quot;Lucida Sans&quot;,Verdana,sans-serif; display: flex; padding: 10px; }
+.s-aqua .win { width: min(100%,350px); border-radius: 9px 9px 4px 4px; overflow: hidden; background: #ececec repeating-linear-gradient(#f6f6f6 0 2px,#ececec 2px 4px); box-shadow: 0 0 0 1px rgba(0,0,0,.28),0 14px 30px rgba(0,16,50,.5); }
+.s-aqua&gt;.win { margin: auto; }
+.s-aqua .tb { display: flex; align-items: center; gap: 7px; min-height: 26px; padding: 3px 10px; background: repeating-linear-gradient(rgba(255,255,255,.35) 0 2px,transparent 2px 4px),linear-gradient(#fdfdfd,#d8d8d8); border-bottom: 1px solid #a8a8a8; }
+.s-aqua .tb i { width: 13px; height: 13px; flex: none; border-radius: 50%; background: radial-gradient(70% 38% at 50% 20%,rgba(255,255,255,.95),transparent),radial-gradient(circle at 50% 95%,#fff,transparent 60%),var(--c); box-shadow: inset 0 0 2px rgba(0,0,0,.65),0 1px 0 rgba(255,255,255,.8); }
+.s-aqua .tb b { flex: 1; min-width: 0; padding-right: 40px; text-align: center; font-weight: 400; }
+.s-aqua .bd { padding: 14px 16px 16px; display: grid; gap: 9px; }
+.s-aqua .ph { display: flex; gap: 6px; }
+.s-aqua .ph i { width: 46px; height: 34px; border: 3px solid #fff; box-shadow: 0 1px 4px rgba(0,0,0,.45); background: linear-gradient(#8cc5f2 52%,#e9d6a4 53%); }
+.s-aqua .ph i:nth-child(2) { background: radial-gradient(circle at 50% 72%,#ffdf6b 22%,transparent 24%),linear-gradient(#f59a57,#b9476b 70%,#4b2d57 71%); }
+.s-aqua .ph i:nth-child(3) { background: linear-gradient(160deg,#cfe8ff 40%,#fff 41% 56%,#5e7f63 57%); }
+.s-aqua p { margin: 0; }
+.s-aqua .bar { height: 14px; border-radius: 7px; overflow: hidden; background: linear-gradient(#bdbdbd,#fafafa); box-shadow: inset 0 1px 3px rgba(0,0,0,.5); }
+.s-aqua .bar i { display: block; width: 0; height: 100%; border-radius: 7px; background: linear-gradient(rgba(255,255,255,.8),rgba(255,255,255,.12) 48%,transparent 52%,rgba(255,255,255,.55)),repeating-linear-gradient(115deg,#2f7fe0 0 10px,#6db1f7 10px 20px); }
+.s-aqua .say { font-size: 12px; color: #444; }
+.s-aqua .ft { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px; }
+.s-aqua label { flex: 1 1 130px; display: flex; align-items: center; gap: 8px; font-size: 12px; min-height: 24px; }
+.s-aqua input { flex: none; width: 16px; height: 16px; margin: 0; accent-color: #2a6fd0; }
+.s-aqua button { min-width: 96px; min-height: 30px; padding: 4px 20px; border: 1px solid #2c4f8c; border-radius: 15px; font: inherit; color: #001a3d; cursor: pointer; background: radial-gradient(90% 45% at 50% 6%,rgba(255,255,255,.95),rgba(255,255,255,.35) 70%,transparent 72%),linear-gradient(#7db9f5,#58a4f0 45%,#9fdcff); box-shadow: 0 2px 4px rgba(0,30,90,.4),inset 0 -3px 6px rgba(255,255,255,.7); animation: aqpulse 1.6s ease-in-out infinite alternate; }
+.s-aqua button:hover { border-color: #0a2c66; }
+.s-aqua button:active { background: linear-gradient(#5b9fe8,#8fcdf9); animation: none; }
+.s-aqua .busy button { background: linear-gradient(#fff,#e2e2e2 50%,#f7f7f7); border-color: #7a7a7a; color: #1a1a1a; animation: none; }
+@media (prefers-reduced-motion:reduce) {
+  .s-aqua button { animation: none; }
+}
+@keyframes aqpulse {
+  to{box-shadow:0 2px 4px rgba(0,30,90,.4),inset 0 -3px 6px rgba(255,255,255,.7),0 0 0 3px rgba(150,210,255,.75)}
+}</code></pre></div>
+<div class="k-code"><div class="k-ch"><h3>JavaScript</h3><button type="button" class="k-btn" data-k-copy aria-label="Copy JavaScript">Copy</button></div><pre tabindex="0" role="region" aria-label="JavaScript"><code>document.querySelectorAll('.s-aqua:not([data-started])').forEach(demo =&gt; {
+  // An id can be on a page only one time. The second copy gets &quot;-copy2&quot; after each id, the third &quot;-copy3&quot;.
+  let copy = 1; while (document.querySelector(`.s-aqua[data-started=&quot;${copy}&quot;]`)) copy++;
+  demo.dataset.started = copy;
+  const end = copy &gt; 1 ? '-copy' + copy : '';
+  const own = id =&gt; id.endsWith(end) ? id : id + end;
+  demo.querySelectorAll('[id], [aria-labelledby]').forEach(el =&gt; {
+    for (const name of ['id', 'aria-labelledby']) if (el.hasAttribute(name)) el.setAttribute(name, el.getAttribute(name).split(' ').map(own).join(' '));
+  });
+  const $ = (s, r = demo) =&gt; r.querySelector(s.replace(/#[\w-]+/g, own)), $$ = (s, r = demo) =&gt; [...r.querySelectorAll(s.replace(/#[\w-]+/g, own))];
+
+  // Aqua: the import runs, and the same button stops it
+  (() =&gt; { const st = demo; const go = st.querySelector('.go'), bar = st.querySelector('.bar'), say = st.querySelector('.say'), box = st.querySelector('input'); let n = 0, timer = 0;
+    const show = (text, label) =&gt; { bar.setAttribute('aria-valuenow', n); bar.firstElementChild.style.width = n / 48 * 100 + '%'; if (text) say.textContent = text; go.textContent = label; st.querySelector('.bd').classList.toggle('busy', !!timer); };
+    const stop = () =&gt; { clearInterval(timer); timer = 0; };
+    go.addEventListener('click', () =&gt; {
+      if (timer) { stop(); return show(`Stopped after ${n} of 48 photos.`, 'Go on'); }
+      if (n === 48) { n = 0; return show('Ready to import.', 'Import'); }
+      timer = setInterval(() =&gt; { n++; if (n &lt; 48) return show('', 'Stop'); stop(); show('All 48 photos are imported.' + (box.checked ? ' The card is empty.' : ' They are still on the card.'), 'Start over'); }, 60);
+      show('Importing 48 photos.', 'Stop');
+    });
+  })();
+});</code></pre></div>
+</div>
+<div data-k-fw="React" hidden>
+<div class="k-code"><div class="k-ch"><h3>Install</h3><button type="button" class="k-btn" data-k-copy aria-label="Copy Install">Copy</button></div><pre tabindex="0" role="region" aria-label="Install" class="k-wrap"><code>npx shadcn add https://kindofui.vercel.app/r/react-aqua.json</code></pre></div>
+<p>Run the command in the folder of your project. It adds two files to src/kindofui/react: aqua.tsx and aqua.css.</p>
+<div class="k-code"><div class="k-ch"><h3>Example</h3><button type="button" class="k-btn" data-k-copy aria-label="Copy Example">Copy</button></div><pre tabindex="0" role="region" aria-label="Example"><code>import { useEffect, useState } from 'react';
+import { AquaButton, AquaProgress, AquaWindow } from './kindofui/react/aqua';
+
+export default function App() {
+  const [n, setN] = useState(0);
+  const [runs, setRuns] = useState(false);
+  const [remove, setRemove] = useState(false);
+  const done = n === 48, busy = runs &amp;&amp; !done;
+
+  useEffect(() =&gt; {
+    if (!busy) return;
+    const timer = setInterval(() =&gt; setN(x =&gt; Math.min(48, x + 1)), 60);
+    return () =&gt; clearInterval(timer);
+  }, [busy]);
+
+  const press = () =&gt; { if (done) { setN(0); setRuns(false); } else setRuns(!runs); };
+  const say = done ? `All 48 photos are imported.${remove ? ' The card is empty.' : ' They are still on the card.'}` : busy ? 'Importing 48 photos.' : n ? `Stopped after ${n} of 48 photos.` : 'Ready to import.';
+
+  return (
+    &lt;div style={{ display: 'grid', placeItems: 'center', minHeight: 290, padding: 14, background: 'linear-gradient(160deg,#2c5fa8,#6fa3dc 60%,#a9cbee)' }}&gt;
+      &lt;AquaWindow title=&quot;Camera&quot; busy={busy}&gt;
+        &lt;div className=&quot;ph&quot; aria-hidden=&quot;true&quot;&gt;&lt;i /&gt;&lt;i /&gt;&lt;i /&gt;&lt;/div&gt;
+        &lt;p&gt;&lt;b&gt;48 photos&lt;/b&gt; on the memory card, 212 MB&lt;/p&gt;
+        &lt;AquaProgress label=&quot;Import&quot; value={n} max={48} /&gt;
+        &lt;p className=&quot;say&quot; role=&quot;status&quot;&gt;{say}&lt;/p&gt;
+        &lt;div className=&quot;ft&quot;&gt;
+          &lt;label&gt;&lt;input type=&quot;checkbox&quot; checked={remove} onChange={e =&gt; setRemove(e.target.checked)} /&gt;Delete them from the card after the import&lt;/label&gt;
+          &lt;AquaButton onClick={press}&gt;{done ? 'Start over' : busy ? 'Stop' : n ? 'Go on' : 'Import'}&lt;/AquaButton&gt;
+        &lt;/div&gt;
+      &lt;/AquaWindow&gt;
+    &lt;/div&gt;
+  );
+}</code></pre></div>
+<div class="k-code"><div class="k-ch"><h3>aqua.tsx</h3><button type="button" class="k-btn" data-k-copy aria-label="Copy aqua.tsx">Copy</button></div><pre tabindex="0" role="region" aria-label="aqua.tsx"><code>// Aqua, from kindofui: https://kindofui.vercel.app/patterns/aqua
+// SPDX-License-Identifier: MIT-0
+'use client';
+import type { ComponentProps, CSSProperties } from 'react';
+import './aqua.css';
+
+export type AquaWindowProps = Omit&lt;ComponentProps&lt;'section'&gt;, 'title'&gt; &amp; {
+  title: string;
+  /** True while the window works: its button is grey then. */
+  busy?: boolean;
+};
+
+/** A window with fine stripes and three drops of gel in the title bar. The drops are only a picture. */
+export function AquaWindow({ title, busy = false, className = '', children, ...rest }: AquaWindowProps) {
+  return (
+    &lt;section aria-label={title} {...rest} className={`kui-aqua win ${className}`.trim()}&gt;
+      &lt;div className=&quot;tb&quot;&gt;{['#ff5f52', '#ffc02e', '#35c33f'].map(c =&gt; &lt;i key={c} style={{ '--c': c } as CSSProperties} /&gt;)}&lt;b&gt;{title}&lt;/b&gt;&lt;/div&gt;
+      &lt;div className={busy ? 'bd busy' : 'bd'}&gt;{children}&lt;/div&gt;
+    &lt;/section&gt;
+  );
+}
+
+/** The blue gel button for the main action. It pulses, and it stands still for people who ask for less motion. */
+export function AquaButton({ className = '', ...rest }: ComponentProps&lt;'button'&gt;) {
+  return &lt;button type=&quot;button&quot; {...rest} className={`go ${className}`.trim()} /&gt;;
+}
+
+export function AquaProgress({ value, max, label }: { value: number; max: number; label: string }) {
+  return &lt;div className=&quot;bar&quot; role=&quot;progressbar&quot; aria-label={label} aria-valuemin={0} aria-valuemax={max} aria-valuenow={value}&gt;&lt;i style={{ width: `${value / max * 100}%` }} /&gt;&lt;/div&gt;;
+}</code></pre></div>
+<div class="k-code"><div class="k-ch"><h3>aqua.css</h3><button type="button" class="k-btn" data-k-copy aria-label="Copy aqua.css">Copy</button></div><pre tabindex="0" role="region" aria-label="aqua.css"><code>/* Aqua, from kindofui: https://kindofui.vercel.app/patterns/aqua
+   SPDX-License-Identifier: MIT-0 */
+.kui-aqua, .kui-aqua *, .kui-aqua *::before, .kui-aqua *::after { box-sizing: border-box; }
+.kui-aqua { position: relative; overflow-wrap: break-word; color-scheme: light; background: linear-gradient(160deg,#2c5fa8,#6fa3dc 60%,#a9cbee); color: #1a1a1a; font: 13px/1.4 &quot;Lucida Grande&quot;,&quot;Lucida Sans Unicode&quot;,&quot;Lucida Sans&quot;,Verdana,sans-serif; }
+.kui-aqua button { font: inherit; cursor: pointer; }
+.kui-aqua.win { width: min(100%,350px); border-radius: 9px 9px 4px 4px; overflow: hidden; background: #ececec repeating-linear-gradient(#f6f6f6 0 2px,#ececec 2px 4px); box-shadow: 0 0 0 1px rgba(0,0,0,.28),0 14px 30px rgba(0,16,50,.5); }
+.kui-aqua .tb { display: flex; align-items: center; gap: 7px; min-height: 26px; padding: 3px 10px; background: repeating-linear-gradient(rgba(255,255,255,.35) 0 2px,transparent 2px 4px),linear-gradient(#fdfdfd,#d8d8d8); border-bottom: 1px solid #a8a8a8; }
+.kui-aqua .tb i { width: 13px; height: 13px; flex: none; border-radius: 50%; background: radial-gradient(70% 38% at 50% 20%,rgba(255,255,255,.95),transparent),radial-gradient(circle at 50% 95%,#fff,transparent 60%),var(--c); box-shadow: inset 0 0 2px rgba(0,0,0,.65),0 1px 0 rgba(255,255,255,.8); }
+.kui-aqua .tb b { flex: 1; min-width: 0; padding-right: 40px; text-align: center; font-weight: 400; }
+.kui-aqua .bd { padding: 14px 16px 16px; display: grid; gap: 9px; }
+.kui-aqua .ph { display: flex; gap: 6px; }
+.kui-aqua .ph i { width: 46px; height: 34px; border: 3px solid #fff; box-shadow: 0 1px 4px rgba(0,0,0,.45); background: linear-gradient(#8cc5f2 52%,#e9d6a4 53%); }
+.kui-aqua .ph i:nth-child(2) { background: radial-gradient(circle at 50% 72%,#ffdf6b 22%,transparent 24%),linear-gradient(#f59a57,#b9476b 70%,#4b2d57 71%); }
+.kui-aqua .ph i:nth-child(3) { background: linear-gradient(160deg,#cfe8ff 40%,#fff 41% 56%,#5e7f63 57%); }
+.kui-aqua p { margin: 0; }
+.kui-aqua .bar { height: 14px; border-radius: 7px; overflow: hidden; background: linear-gradient(#bdbdbd,#fafafa); box-shadow: inset 0 1px 3px rgba(0,0,0,.5); }
+.kui-aqua .bar i { display: block; width: 0; height: 100%; border-radius: 7px; background: linear-gradient(rgba(255,255,255,.8),rgba(255,255,255,.12) 48%,transparent 52%,rgba(255,255,255,.55)),repeating-linear-gradient(115deg,#2f7fe0 0 10px,#6db1f7 10px 20px); }
+.kui-aqua .say { font-size: 12px; color: #444; }
+.kui-aqua .ft { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px; }
+.kui-aqua label { flex: 1 1 130px; display: flex; align-items: center; gap: 8px; font-size: 12px; min-height: 24px; }
+.kui-aqua input { flex: none; width: 16px; height: 16px; margin: 0; accent-color: #2a6fd0; }
+.kui-aqua button { min-width: 96px; min-height: 30px; padding: 4px 20px; border: 1px solid #2c4f8c; border-radius: 15px; font: inherit; color: #001a3d; cursor: pointer; background: radial-gradient(90% 45% at 50% 6%,rgba(255,255,255,.95),rgba(255,255,255,.35) 70%,transparent 72%),linear-gradient(#7db9f5,#58a4f0 45%,#9fdcff); box-shadow: 0 2px 4px rgba(0,30,90,.4),inset 0 -3px 6px rgba(255,255,255,.7); animation: kui-aqua-aqpulse 1.6s ease-in-out infinite alternate; }
+.kui-aqua button:hover { border-color: #0a2c66; }
+.kui-aqua button:active { background: linear-gradient(#5b9fe8,#8fcdf9); animation: none; }
+.kui-aqua .busy button { background: linear-gradient(#fff,#e2e2e2 50%,#f7f7f7); border-color: #7a7a7a; color: #1a1a1a; animation: none; }
+@media (prefers-reduced-motion:reduce) {
+  .kui-aqua button { animation: none; }
+}
+@keyframes kui-aqua-aqpulse { to{box-shadow:0 2px 4px rgba(0,30,90,.4),inset 0 -3px 6px rgba(255,255,255,.7),0 0 0 3px rgba(150,210,255,.75)} }
+.kui-aqua button:focus-visible, .kui-aqua input:focus-visible { outline: 3px solid #1c5fc4; outline-offset: 2px; }
+@media (prefers-reduced-motion: reduce) {
+  .kui-aqua button { animation: none; }
+}</code></pre></div>
+<p>This is a React 19 component with TypeScript types. It uses only React and plain CSS. The files are yours, so you can change them.</p>
+</div>
+<div data-k-fw="Vue" hidden>
+<p>An element makes no sense for a visual style. A style is for all of your app, and an element keeps its CSS to itself. Copy the CSS from the HTML choice.</p>
+</div>
+<h2 class="k-h">More in Visual styles</h2>
+<ul class="k-links">
+<li><a href="/patterns/aero">Windows Aero</a><span>The look of Windows Vista and Windows 7: the frame of each window is tinted glass, and the picture behind it shows through, blurred.</span></li>
+<li><a href="/patterns/frutiger">Frutiger Aero</a><span>Glossy buttons and clear glass in front of a blue sky, green grass and water. Technology looks clean, friendly and close to nature.</span></li>
+<li><a href="/patterns/vernacular">Vernacular web</a><span>The home page that people made by themselves in the 1990s: a tiled star background, a road sign, a visitor counter, a guestbook and bright colors.</span></li>
+<li><a href="/patterns/bento">Bento grid</a><span>Rounded tiles of different sizes packed into one grid. The biggest tile holds the headline feature and small tiles hold single facts.</span></li>
+<li><a href="/patterns/glass">Glassmorphism</a><span>Frosted, semi-transparent panels that blur what sits behind them, with a thin light border. It needs a colorful background to work.</span></li>
+</ul>
+</main>
+<footer class="k-foot"><a href="/#aqua">See this pattern in the full library</a></footer>
+<div id="k-say" role="status" style="position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)"></div>
+</div>
+<script>
+document.querySelectorAll('.s-aqua:not([data-started])').forEach(demo => {
+  // An id can be on a page only one time. The second copy gets "-copy2" after each id, the third "-copy3".
+  let copy = 1; while (document.querySelector(`.s-aqua[data-started="${copy}"]`)) copy++;
+  demo.dataset.started = copy;
+  const end = copy > 1 ? '-copy' + copy : '';
+  const own = id => id.endsWith(end) ? id : id + end;
+  demo.querySelectorAll('[id], [aria-labelledby]').forEach(el => {
+    for (const name of ['id', 'aria-labelledby']) if (el.hasAttribute(name)) el.setAttribute(name, el.getAttribute(name).split(' ').map(own).join(' '));
+  });
+  const $ = (s, r = demo) => r.querySelector(s.replace(/#[\w-]+/g, own)), $$ = (s, r = demo) => [...r.querySelectorAll(s.replace(/#[\w-]+/g, own))];
+
+  // Aqua: the import runs, and the same button stops it
+  (() => { const st = demo; const go = st.querySelector('.go'), bar = st.querySelector('.bar'), say = st.querySelector('.say'), box = st.querySelector('input'); let n = 0, timer = 0;
+    const show = (text, label) => { bar.setAttribute('aria-valuenow', n); bar.firstElementChild.style.width = n / 48 * 100 + '%'; if (text) say.textContent = text; go.textContent = label; st.querySelector('.bd').classList.toggle('busy', !!timer); };
+    const stop = () => { clearInterval(timer); timer = 0; };
+    go.addEventListener('click', () => {
+      if (timer) { stop(); return show(`Stopped after ${n} of 48 photos.`, 'Go on'); }
+      if (n === 48) { n = 0; return show('Ready to import.', 'Import'); }
+      timer = setInterval(() => { n++; if (n < 48) return show('', 'Stop'); stop(); show('All 48 photos are imported.' + (box.checked ? ' The card is empty.' : ' They are still on the card.'), 'Start over'); }, 60);
+      show('Importing 48 photos.', 'Stop');
+    });
+  })();
+});
+</script>
+<script>
+(() => {
+/* ---------- Break it, the button: only the open card and the pattern page have it. The first press loads the tool (src/break/break-it.js) ---------- */
+/* stands under the demo, in one bar with the State menu. code() gives the html, css and js that visitors copy. Returns a switch: true puts the bar in, false takes it out */
+function breakBar(stage, id, code) {
+  if (/^(kinetic|genz)$/.test(id)) return () => {};   /* a moving band of words and a collage: nothing to press, and their words run over the edges on purpose */
+  const root = document.createElement('div'); root.className = 'brk'; root.innerHTML = '<div class="brk-bar"><button type="button" class="brk-open" aria-expanded="false">Break it</button></div><p class="brk-say" role="status">Put this demo under stress. The result is measured here, in your browser.</p>';
+  const open = root.querySelector('button'), line = root.querySelector('p'); let tool = null, menu = null;
+  const load = () => window.kuiBreakIt ? 0 : new Promise((ok, no) => { const s = document.createElement('script'); s.src = '/patterns/break-it.js'; s.onload = ok; s.onerror = () => { s.remove(); no(); }; document.head.append(s); });
+  open.addEventListener('click', async () => { if (!tool) { try { await load(); } catch (_) { root.classList.remove('brk-two'); line.textContent = 'This tool did not load. Check the network, then press the button again.'; return; } root.classList.toggle('brk-two', !!menu); tool = tool || window.kuiBreakIt(stage, id, () => { const c = code(); return { ...c, css: c.css.replace(/@media \(prefers-reduced-transparency:[^{]*\{[\s\S]*?\n\}\n?/g, '') }; }, root); } tool(open.ariaExpanded !== 'true'); });
+  return on => { if (!on) { if (tool) tool(false); if (menu) stage.after(menu); root.remove(); return; }
+    menu = stage.parentNode.querySelector('.state-menu'); stage.after(root); if (!menu) return; root.prepend(menu); root.classList.add('brk-two');
+    /* "Long text" is in this bar, where it works together with the other stresses. The State menu keeps it in the code and in the prompt */
+    const o = [...menu.querySelectorAll('option')].find(x => x.textContent === 'Long text'); if (o) o.remove(); };
+}
+const st = document.querySelector('.k-demo .stage'), c = n => { const p = document.querySelector('[data-k-fw="HTML"] pre[aria-label="' + n + '"]'); return p ? p.textContent : ''; };
+breakBar(st, 'aqua', () => ({ html: c('HTML'), css: c('CSS'), js: c('JavaScript') }))(true);
+/* ---------- A demo that scrolls and holds nothing to focus: its frame takes the focus, so the arrow keys scroll it in every browser ---------- */
+/* Also on the pattern pages. Only while it scrolls. Copied code does not have it. A card is measured when it comes near the screen, not when the page loads */
+function rollKeys(stages) {
+  const FOC = 'a[href],button,input,select,textarea,summary,[tabindex],[contenteditable=true]', mine = new WeakMap();
+  const rolls = e => { const h = e.scrollHeight > e.clientHeight + 1, w = e.scrollWidth > e.clientWidth + 1; if ((!h && !w) || !e.clientWidth) return false; const c = e.ownerDocument.defaultView.getComputedStyle(e); return (h && /auto|scroll/.test(c.overflowY)) || (w && /auto|scroll/.test(c.overflowX)); };
+  const holds = e => [...e.querySelectorAll(FOC)].some(x => !mine.has(x) && x.tabIndex >= 0 && !x.disabled && x.checkVisibility({ visibilityProperty: true }));
+  function check(st) {
+    /* the keys of a list box or a menu come from its own control */
+    const all = [st, ...st.querySelectorAll('*')], on = all.filter(e => rolls(e) && (mine.has(e) || !e.matches('[tabindex="0"],input,select,textarea,[role=listbox],[role=menu]')) && !e.closest('[aria-hidden=true],[inert]') && !holds(e));
+    for (const e of all) {
+      if (on.includes(e)) { const add = mine.get(e) || {}; mine.set(e, add);
+        if (!e.hasAttribute('role') && /^(DIV|SPAN|PRE|FIGURE)$/.test(e.tagName)) add.role = 'group';
+        if (!e.hasAttribute('aria-label') && !e.hasAttribute('aria-labelledby')) add['aria-label'] = e === st ? 'Demo, scrolls' : 'Part of the demo, scrolls';
+        Object.assign(add, { tabindex: '0', 'data-roll': '' }); for (const k in add) if (e.getAttribute(k) !== add[k]) e.setAttribute(k, add[k]);
+      } else if (mine.has(e) && e !== e.ownerDocument.activeElement) { for (const k in mine.get(e)) e.removeAttribute(k); mine.delete(e); }
+    }
+  }
+  const wait = new Set(), soon = st => { if (!st || wait.has(st)) return; wait.add(st); setTimeout(() => { wait.delete(st); check(st); }, 300); };
+  const size = new ResizeObserver(es => es.forEach(x => soon(x.target)));
+  const words = new MutationObserver(ms => ms.forEach(m => soon((m.target.closest ? m.target : m.target.parentElement).closest('.stage'))));
+  const near = new IntersectionObserver(es => es.forEach(x => { if (!x.isIntersecting) return; near.unobserve(x.target); check(x.target); size.observe(x.target); words.observe(x.target, { childList: true, subtree: true, attributes: true, attributeFilter: ['hidden', 'data-state'] }); }), { rootMargin: '200px 0px' });
+  stages.forEach(st => near.observe(st));
+  return check;
+}
+window.kuiRolls = rollKeys([st]);
+})();
+</script>
+<script>
+(() => {
+  const say = document.getElementById('k-say');
+  document.querySelectorAll('[data-k-copy]').forEach(b => b.addEventListener('click', async () => {
+    const pre = b.closest('.k-code,.k-add').querySelector('pre'); let ok = true;
+    try { await navigator.clipboard.writeText(pre.textContent); } catch (_) { ok = false; const r = document.createRange(); r.selectNodeContents(pre); const s = getSelection(); s.removeAllRanges(); s.addRange(r); }
+    b.textContent = ok ? 'Copied' : 'Press Ctrl+C'; say.textContent = ok ? 'Copied' : 'The text is selected. Press Ctrl+C to copy it.';
+    setTimeout(() => { b.textContent = 'Copy'; say.textContent = ''; }, 2000);
+  }));
+})();
+(() => {
+  const pick = document.getElementById('k-pick'), show = v => document.querySelectorAll('[data-k-fw]').forEach(e => { e.hidden = e.dataset.kFw !== v; });
+  pick.hidden = false; let v = null; try { v = localStorage.getItem('kui-code'); } catch (_) {}
+  const old = [...pick.querySelectorAll('input')].find(i => i.value === v); if (old) old.checked = true;
+  show(pick.querySelector('input:checked').value);
+  pick.addEventListener('change', e => { show(e.target.value); try { localStorage.setItem('kui-code', e.target.value); } catch (_) {} });
+})();
+</script>
+</body>
+</html>

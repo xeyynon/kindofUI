@@ -12,7 +12,7 @@ A large footer with grouped links, a newsletter box and legal info. It acts as a
   - People need the links while they work: [Sidebar / drawer](sidebar.md)
   - People use the links on each visit: [Top navbar (sticky header)](stickynav.md)
 - **Make it work for everyone:**
-  - Make each heading a real heading and each group a list, so people can jump to "Help". WCAG 2.2, Info and Relationships (1.3.1). The demo does not do this yet.
+  - Make each heading a real heading and each group a list, so people can jump to "Help". WCAG 2.2, Info and Relationships (1.3.1). The demo does this.
   - Keep the help link in the same place on all pages. WCAG 2.2, Consistent Help (3.2.6).
 - **Seen in:** Apple, Amazon, large retail and news sites
 - **Use it in a real product:** [Canada.ca](https://www.canada.ca/en.html). Go to the end of the page and press a topic. Checked on 2026-12-24.
@@ -30,7 +30,7 @@ Use something else when:
 - People need the links while they work: Sidebar / drawer
 - People use the links on each visit: Top navbar (sticky header)
 Make it work for everyone:
-- Make each heading a real heading and each group a list, so people can jump to "Help". WCAG 2.2, Info and Relationships (1.3.1). The demo does not do this yet.
+- Make each heading a real heading and each group a list, so people can jump to "Help". WCAG 2.2, Info and Relationships (1.3.1). The demo does this.
 - Keep the help link in the same place on all pages. WCAG 2.2, Consistent Help (3.2.6).
 Seen in: Apple, Amazon, large retail and news sites
 Source: Expert advice, Nielsen Norman Group, "Footers 101: Design Patterns and When to Use Each": "large sites with multiple levels of information or subdomains". It backs this use: "Large sites: sitemap". https://www.nngroup.com/articles/footers/ (quote found on 24 Dec 2026)
@@ -57,9 +57,9 @@ Copy and adapt the code. Most of the CSS applies only to this demo. Your page sh
 <div class="stage s-ff">
     <div class="cols5">
       <div class="brand"><b>Brewly</b><p>Fresh coffee, roasted in Pune every Monday.</p><form onsubmit="event.preventDefault()"><input id="ff-mail" placeholder="Email for offers" aria-label="Email for offers"><button>Join</button></form></div>
-      <div><h5 role="none">Shop</h5><span>Beans</span><span>Gear</span><span>Gift cards</span><span>Subscriptions</span></div>
-      <div><h5 role="none">Learn</h5><span>Brew guides</span><span>Origins</span><span>Blog</span></div>
-      <div><h5 role="none">Help</h5><span>Shipping</span><span>Returns</span><span>Contact</span></div>
+      <div><h5>Shop</h5><ul><li>Beans</li><li>Gear</li><li>Gift cards</li><li>Subscriptions</li></ul></div>
+      <div><h5>Learn</h5><ul><li>Brew guides</li><li>Origins</li><li>Blog</li></ul></div>
+      <div><h5>Help</h5><ul><li>Shipping</li><li>Returns</li><li>Contact</li></ul></div>
     </div>
     <div class="legal"><span>© 2026 Brewly</span><span>Privacy · Terms · Cookies</span></div>
   </div>
@@ -71,7 +71,7 @@ Copy and adapt the code. Most of the CSS applies only to this demo. Your page sh
 :root { --display: "Bricolage Grotesque",system-ui,sans-serif; }
 /* fonts used (all on Google Fonts): Bricolage Grotesque */
 /* the tag styles of your page do not change this demo */
-.s-ff :where(button, input, form, h5, p, b) { all: revert; }
+.s-ff :where(button, input, form, h5, p, ul, li, b) { all: revert; }
 /* base styles the site gives every demo (scoped to this demo) */
 .s-ff, .s-ff *, .s-ff *::before, .s-ff *::after { box-sizing: border-box; }
 .s-ff { position: relative; height: 290px; border-bottom: 1px solid transparent; overflow: hidden auto; overflow-wrap: break-word; font: 15px/1.55 system-ui, sans-serif; color: #1f2430; color-scheme: light; }
@@ -91,6 +91,7 @@ Copy and adapt the code. Most of the CSS applies only to this demo. Your page sh
 .s-ff form button { border: 0; background: #fbbf24; color: #111; border-radius: 5px; padding: 0 8px; font-weight: 700; font-size: 11px; }
 .s-ff h5 { margin: 0 0 3px; color: #fff; font-size: 11px; }
 .s-ff .legal { border-top: 1px solid #1f2937; padding-top: 8px; display: flex; justify-content: space-between; flex-wrap: wrap; gap: 4px; }
+.s-ff ul { display: grid; gap: 5px; margin: 0; padding: 0; list-style: none; }
 ```
 
 No JavaScript needed.

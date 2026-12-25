@@ -30,6 +30,7 @@ module.exports = {
   rangeslider: [['slider', {}]],
   radio: [['radio', {}]],
   missingvalue: [['radio', {}]], cutlist: [['radio', {}]], tabletotal: [['radio', {}]], emptyreason: [['radio', {}]], smallbase: [['radio', {}]], estimate: [['radio', {}]], staledata: [['radio', {}]], zerobase: [['radio', {}]],
+  aqua: [['checkbox', {}]], aero: [['radio', {}], ['slider', {}], ['checkbox', {}]],
   /* Charts A */
   barchart: [['radio', {}]], stackedbar: [['radio', {}]], piechart: [['radio', { group: { role: 'radiogroup', name: 'Data' } }]], sparkline: [['radio', {}]], smallmultiples: [['radio', {}]],
   linechart: [['checkbox', {}]], scatter: [['radio', {}], ['checkbox', {}]],
@@ -57,6 +58,7 @@ module.exports = {
   cardsort: [['groups', { columns: { sel: '.cl2' } }]],
   dragdrop: [['reorder', { handles: { sel: '.h' } }]],
   taginput: [['tags', {}]],
+  infinite: [['feed', {}]],
   listbuilder: [['listbox-many', {}]],
   bottomsheet: [['dialog', { opener: btn('Change the shop') }]],
   actionsheet: [['dialog', { opener: btn('Cancel') }]],

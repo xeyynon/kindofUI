@@ -270,14 +270,14 @@ if (globalThis.customElements && !customElements.get('kui-listdetail')) customEl
 // Use it as <kui-datatable></kui-datatable>. To change the text or the look, edit "html" and "css" below, then reload the page.
 {
 const html = `
-<div class="stage s-tbl"><div class="wrap2"><table id="tbl"><thead><tr><th><button>Name</button></th><th><button>Team</button></th><th class="n"><button>Tasks</button></th><th class="n"><button>On time</button></th></tr></thead><tbody></tbody></table></div></div>
+<div class="stage s-tbl"><div class="wrap2"><table id="tbl"><caption class="vh">Team members, their tasks and how many are on time</caption><thead><tr><th><button>Name</button></th><th><button>Team</button></th><th class="n"><button>Tasks</button></th><th class="n"><button>On time</button></th></tr></thead><tbody></tbody></table></div></div>
 `;
 
 const css = `
 :host { display: block; }
 :host([hidden]) { display: none; }
 /* the tag styles of your page do not change this demo */
-.s-tbl :where(button, table, thead, tbody, tr, th, td) { all: revert; }
+.s-tbl :where(button, table, caption, thead, tbody, tr, th, td) { all: revert; }
 /* base styles the site gives every demo (scoped to this demo) */
 .s-tbl, .s-tbl *, .s-tbl *::before, .s-tbl *::after { box-sizing: border-box; }
 .s-tbl { position: relative; height: 290px; border-bottom: 1px solid transparent; overflow: hidden auto; overflow-wrap: break-word; font: 15px/1.55 system-ui, sans-serif; color: #1f2430; color-scheme: light; }
@@ -293,6 +293,7 @@ const css = `
 .s-tbl th[aria-sort="descending"] button::after { content: " ▼"; color: #3557e0; }
 .s-tbl td { padding: 7px 10px; border-bottom: 1px solid #f1f2f5; white-space: nowrap; }
 .s-tbl tr:hover td { background: #fafbff; }
+.s-tbl .vh { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
 
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}}
 `;

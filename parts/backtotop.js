@@ -4,7 +4,7 @@
 {
 const html = `
 <div class="stage s-btt">
-    <div class="scr" id="btt-s" tabindex="0" role="region" aria-label="Product list"><h5 role="none">All products</h5><div class="gr" id="btt-l"></div></div>
+    <div class="scr" id="btt-s" tabindex="0" role="region" aria-label="Product list"><h5>All products</h5><div class="gr" id="btt-l"></div></div>
     <button class="up" id="btt" hidden="" aria-label="Back to top">↑</button><span class="hint">scroll down ↓</span>
   </div>
 `;
@@ -25,6 +25,8 @@ const css = `
 .s-btt .scr { position: absolute; inset: 0; overflow-y: auto; padding: 14px; }
 .s-btt h5 { margin: 0 0 10px; font: 700 15px var(--display); }
 .s-btt .gr { display: grid; grid-template-columns: repeat(3,1fr); gap: 8px; }
+.s-btt .scr:focus-visible { outline: 2px solid #1f2430; outline-offset: -6px; }
+.s-btt:has(.scr:focus-visible)::after { content: ""; position: absolute; inset: 4px; border: 2px solid #1f2430; box-shadow: inset 0 0 0 2px #fff; pointer-events: none; }
 .s-btt .gr div { aspect-ratio: 1; border-radius: 8px; display: flex; align-items: flex-end; padding: 5px; font-size: 10px; color: #fff; font-weight: 600; max-width: 100%; }
 .s-btt .up { position: absolute; right: 14px; bottom: 14px; width: 40px; height: 40px; border-radius: 50%; border: 0; background: #111827; color: #fff; font-size: 16px; box-shadow: 0 4px 10px rgba(0,0,0,.3); }
 .s-btt .hint { position: absolute; right: 12px; bottom: 10px; font: 10px var(--mono); color: #555; background: #fff; padding: 3px 7px; border-radius: 4px; box-shadow: 0 1px 4px rgba(0,0,0,.15); }
@@ -46,7 +48,7 @@ document.querySelectorAll('.s-btt:not([data-started])').forEach(demo => {
     const n = ['Kurta', 'Sneakers', 'Tote', 'Watch', 'Scarf', 'Jeans', 'Shirt', 'Cap', 'Wallet', 'Sandals', 'Jacket', 'Saree', 'Belt', 'Mug', 'Lamp', 'Rug', 'Vase', 'Pillow', 'Bottle', 'Backpack', 'Hoodie', 'Socks', 'Earrings', 'Planter'];
     l.innerHTML = n.map((x, i) => `<div style="background:hsl(${i * 37 % 360} 50% 33%)">${x}</div>`).join('');
     s.addEventListener('scroll', () => { b.hidden = s.scrollTop < 120; h.hidden = s.scrollTop >= 120; }, { passive: true });
-    b.addEventListener('click', () => s.scrollTo({ top: 0, behavior: 'smooth' }));
+    b.addEventListener('click', () => { s.scrollTo({ top: 0, behavior: matchMedia('(prefers-reduced-motion:reduce)').matches ? 'auto' : 'smooth' }); s.focus({ preventScroll: true }); });
   })();
 });
 }

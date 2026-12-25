@@ -114,6 +114,7 @@ body{margin:0;background:var(--k-bg);color:var(--k-fg);font:400 16px/1.6 Figtree
 .s-deb .shown.stale b { color: #b3261e; }
 .s-deb .log { margin: 0; padding: 6px 8px; border: 1px solid #e3e6ec; border-radius: 7px; font: 10.5px/1.5 var(--mono); color: #4a5160; overflow: auto; min-height: 0; list-style: none; }
 .s-deb .log .x { text-decoration: line-through; color: #8a919e; }
+.s-deb .vh { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
 
 </style>
 <style>
@@ -186,6 +187,7 @@ div.state-bones i:first-child{width:52%}div.state-bones i{width:18%}
       <div class="pane"><span class="cap">A request per key<small>slow replies can arrive last</small></span><span class="shown">Showing: <b>nothing yet</b></span><ul class="log" aria-label="Requests, every key"></ul></div>
       <div class="pane"><span class="cap">Wait for a pause<small>older requests cancelled</small></span><span class="shown">Showing: <b>nothing yet</b></span><ul class="log" aria-label="Requests, after a pause"></ul></div>
     </div>
+    <span class="vh" role="status"></span>
   </div>
 
 </div>
@@ -193,7 +195,7 @@ div.state-bones i:first-child{width:52%}div.state-bones i{width:18%}
 <div><dt>Good for</dt><dd>Search boxes, autocomplete and live filters.</dd></div>
 <div><dt>Watch out</dt><dd>An Enter key that does not search, and result counts with no announcement.</dd></div>
 <div><dt>Use something else when</dt><dd><ul><li>People already know the answer, such as a city: <a href="/patterns/autocomplete">Autocomplete</a></li><li>People narrow a list by price, size or other facts: <a href="/patterns/facets">Faceted search &amp; filters</a></li></ul></dd></div>
-<div><dt>Make it work for everyone</dt><dd><ul><li>Tell screen readers the number of results after the pause, not after each letter. WCAG 2.2, Status Messages (4.1.3). The demo does not do this yet.</li></ul></dd></div>
+<div><dt>Make it work for everyone</dt><dd><ul><li>Tell screen readers the number of results after the pause, not after each letter. WCAG 2.2, Status Messages (4.1.3). The demo does this.</li></ul></dd></div>
 <div><dt>Based on</dt><dd>MDN on debouncing and AbortController; NN/g on search suggestions (2018). The pause length is convention, not research.</dd></div>
 <div><dt>Source</dt><dd>Platform guide, <a href="https://developer.mozilla.org/en-US/docs/Glossary/Debounce#:~:text=When%20the%20user%20pauses%20typing%2C%20we%20can%20start%20processing%20the%20input">MDN, Debounce</a>: “When the user pauses typing, we can start processing the input”. It backs: “Wait for a short pause after each key before you search”. Quote found on 24 Dec 2026.</dd></div>
 <div><dt>Browser support</dt><dd>Works in all major browsers (Baseline Widely available). Browsers support every web feature that the site found in this code.</dd></div>
@@ -208,7 +210,7 @@ Use something else when:
 - People already know the answer, such as a city: Autocomplete
 - People narrow a list by price, size or other facts: Faceted search &amp; filters
 Make it work for everyone:
-- Tell screen readers the number of results after the pause, not after each letter. WCAG 2.2, Status Messages (4.1.3). The demo does not do this yet.
+- Tell screen readers the number of results after the pause, not after each letter. WCAG 2.2, Status Messages (4.1.3). The demo does this.
 Based on: MDN on debouncing and AbortController; NN/g on search suggestions (2018). The pause length is convention, not research.
 Source: Platform guide, MDN, &quot;Debounce&quot;: &quot;When the user pauses typing, we can start processing the input&quot;. It backs: &quot;Wait for a short pause after each key before you search&quot;. https://developer.mozilla.org/en-US/docs/Glossary/Debounce (quote found on 24 Dec 2026)
 Browser support: Works in all major browsers (Baseline Widely available). Browsers support every web feature that the site found in this code.
@@ -243,6 +245,7 @@ Important: This code shows different versions to compare. Build &quot;Wait for a
       &lt;div class=&quot;pane&quot;&gt;&lt;span class=&quot;cap&quot;&gt;A request per key&lt;small&gt;slow replies can arrive last&lt;/small&gt;&lt;/span&gt;&lt;span class=&quot;shown&quot;&gt;Showing: &lt;b&gt;nothing yet&lt;/b&gt;&lt;/span&gt;&lt;ul class=&quot;log&quot; aria-label=&quot;Requests, every key&quot;&gt;&lt;/ul&gt;&lt;/div&gt;
       &lt;div class=&quot;pane&quot;&gt;&lt;span class=&quot;cap&quot;&gt;Wait for a pause&lt;small&gt;older requests cancelled&lt;/small&gt;&lt;/span&gt;&lt;span class=&quot;shown&quot;&gt;Showing: &lt;b&gt;nothing yet&lt;/b&gt;&lt;/span&gt;&lt;ul class=&quot;log&quot; aria-label=&quot;Requests, after a pause&quot;&gt;&lt;/ul&gt;&lt;/div&gt;
     &lt;/div&gt;
+    &lt;span class=&quot;vh&quot; role=&quot;status&quot;&gt;&lt;/span&gt;
   &lt;/div&gt;</code></pre></div>
 <div class="k-code"><div class="k-ch"><h3>CSS</h3><button type="button" class="k-btn" data-k-copy aria-label="Copy CSS">Copy</button></div><pre tabindex="0" role="region" aria-label="CSS"><code>:root { --body: &quot;Figtree&quot;,system-ui,sans-serif; --mono: &quot;JetBrains Mono&quot;,ui-monospace,monospace; }
 /* fonts used (all on Google Fonts): Figtree, JetBrains Mono */
@@ -264,7 +267,8 @@ Important: This code shows different versions to compare. Build &quot;Wait for a
 .s-deb .shown b { font-family: var(--mono); }
 .s-deb .shown.stale b { color: #b3261e; }
 .s-deb .log { margin: 0; padding: 6px 8px; border: 1px solid #e3e6ec; border-radius: 7px; font: 10.5px/1.5 var(--mono); color: #4a5160; overflow: auto; min-height: 0; list-style: none; }
-.s-deb .log .x { text-decoration: line-through; color: #8a919e; }</code></pre></div>
+.s-deb .log .x { text-decoration: line-through; color: #8a919e; }
+.s-deb .vh { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }</code></pre></div>
 <div class="k-code"><div class="k-ch"><h3>JavaScript</h3><button type="button" class="k-btn" data-k-copy aria-label="Copy JavaScript">Copy</button></div><pre tabindex="0" role="region" aria-label="JavaScript"><code>document.querySelectorAll('.s-deb:not([data-started])').forEach(demo =&gt; {
   demo.dataset.started = '';
   const $ = (s, r = demo) =&gt; r.querySelector(s), $$ = (s, r = demo) =&gt; [...r.querySelectorAll(s)];
@@ -273,6 +277,8 @@ Important: This code shows different versions to compare. Build &quot;Wait for a
   (() =&gt; {
     const st = demo;
     const inp = $('input', st), panes = $$('.pane', st); let timer = 0, latest = 0, seq = 0;
+    const SHOP = ['Desk lamp', 'Floor lamp', 'Table lamp', 'Clip lamp', 'Lamp shade', 'Lampstand', 'Ladder', 'Large plate', 'Lunch box'];
+    const count = q =&gt; { const n = SHOP.filter(x =&gt; x.toLowerCase().includes(q.toLowerCase())).length; $('[role=status]', st).textContent = `${n || 'No'} ${n === 1 ? 'product' : 'products'} for ${q}`; };   // after the pause only
     const fake = q =&gt; new Promise(res =&gt; setTimeout(() =&gt; res(q), Math.max(120, 900 - q.length * 170)));   // shorter queries are slower here, like a busy index
     const log = (pane, txt, cls) =&gt; { const li = document.createElement('li'); li.textContent = txt; if (cls) li.className = cls; $('.log', pane).append(li); $('.log', pane).scrollTop = 1e6; return li; };
     const show = (pane, q) =&gt; { const s = $('.shown', pane), b = document.createElement('b'); b.textContent = q || 'nothing'; s.replaceChildren('Showing: ', b); s.classList.toggle('stale', q !== inp.value.trim()); };
@@ -280,7 +286,7 @@ Important: This code shows different versions to compare. Build &quot;Wait for a
       const q = inp.value.trim(); if (!q) return;
       const li = log(panes[0], 'GET ?q=' + q); fake(q).then(r =&gt; { li.textContent += '  done'; show(panes[0], r); });
       clearTimeout(timer); timer = setTimeout(() =&gt; { const id = ++seq; latest = id; $$('.log li', panes[1]).forEach(x =&gt; { if (/pending/.test(x.textContent)) { x.textContent = x.textContent.replace('pending', 'cancelled'); x.className = 'x'; } });
-        const l2 = log(panes[1], 'GET ?q=' + q + '  pending'); fake(q).then(r =&gt; { if (id !== latest) return; l2.textContent = 'GET ?q=' + q + '  done'; show(panes[1], r); }); }, 300);
+        const l2 = log(panes[1], 'GET ?q=' + q + '  pending'); fake(q).then(r =&gt; { if (id !== latest) return; l2.textContent = 'GET ?q=' + q + '  done'; show(panes[1], r); count(r); }); }, 300);
     });
     inp.addEventListener('input', () =&gt; panes.forEach(p =&gt; { const s = $('.shown', p); s.classList.toggle('stale', !!$('b', s) &amp;&amp; $('b', s).textContent !== 'nothing yet' &amp;&amp; $('b', s).textContent !== inp.value.trim()); }));
   })();
@@ -491,6 +497,8 @@ document.querySelectorAll('.s-deb:not([data-started])').forEach(demo => {
   (() => {
     const st = demo;
     const inp = $('input', st), panes = $$('.pane', st); let timer = 0, latest = 0, seq = 0;
+    const SHOP = ['Desk lamp', 'Floor lamp', 'Table lamp', 'Clip lamp', 'Lamp shade', 'Lampstand', 'Ladder', 'Large plate', 'Lunch box'];
+    const count = q => { const n = SHOP.filter(x => x.toLowerCase().includes(q.toLowerCase())).length; $('[role=status]', st).textContent = `${n || 'No'} ${n === 1 ? 'product' : 'products'} for ${q}`; };   // after the pause only
     const fake = q => new Promise(res => setTimeout(() => res(q), Math.max(120, 900 - q.length * 170)));   // shorter queries are slower here, like a busy index
     const log = (pane, txt, cls) => { const li = document.createElement('li'); li.textContent = txt; if (cls) li.className = cls; $('.log', pane).append(li); $('.log', pane).scrollTop = 1e6; return li; };
     const show = (pane, q) => { const s = $('.shown', pane), b = document.createElement('b'); b.textContent = q || 'nothing'; s.replaceChildren('Showing: ', b); s.classList.toggle('stale', q !== inp.value.trim()); };
@@ -498,7 +506,7 @@ document.querySelectorAll('.s-deb:not([data-started])').forEach(demo => {
       const q = inp.value.trim(); if (!q) return;
       const li = log(panes[0], 'GET ?q=' + q); fake(q).then(r => { li.textContent += '  done'; show(panes[0], r); });
       clearTimeout(timer); timer = setTimeout(() => { const id = ++seq; latest = id; $$('.log li', panes[1]).forEach(x => { if (/pending/.test(x.textContent)) { x.textContent = x.textContent.replace('pending', 'cancelled'); x.className = 'x'; } });
-        const l2 = log(panes[1], 'GET ?q=' + q + '  pending'); fake(q).then(r => { if (id !== latest) return; l2.textContent = 'GET ?q=' + q + '  done'; show(panes[1], r); }); }, 300);
+        const l2 = log(panes[1], 'GET ?q=' + q + '  pending'); fake(q).then(r => { if (id !== latest) return; l2.textContent = 'GET ?q=' + q + '  done'; show(panes[1], r); count(r); }); }, 300);
     });
     inp.addEventListener('input', () => panes.forEach(p => { const s = $('.shown', p); s.classList.toggle('stale', !!$('b', s) && $('b', s).textContent !== 'nothing yet' && $('b', s).textContent !== inp.value.trim()); }));
   })();
@@ -574,7 +582,7 @@ function breakBar(stage, id, code) {
   const root = document.createElement('div'); root.className = 'brk'; root.innerHTML = '<div class="brk-bar"><button type="button" class="brk-open" aria-expanded="false">Break it</button></div><p class="brk-say" role="status">Put this demo under stress. The result is measured here, in your browser.</p>';
   const open = root.querySelector('button'), line = root.querySelector('p'); let tool = null, menu = null;
   const load = () => window.kuiBreakIt ? 0 : new Promise((ok, no) => { const s = document.createElement('script'); s.src = '/patterns/break-it.js'; s.onload = ok; s.onerror = () => { s.remove(); no(); }; document.head.append(s); });
-  open.addEventListener('click', async () => { if (!tool) { try { await load(); } catch (_) { root.classList.remove('brk-two'); line.textContent = 'This tool did not load. Check the network, then press the button again.'; return; } root.classList.toggle('brk-two', !!menu); tool = tool || window.kuiBreakIt(stage, id, code, root); } tool(open.ariaExpanded !== 'true'); });
+  open.addEventListener('click', async () => { if (!tool) { try { await load(); } catch (_) { root.classList.remove('brk-two'); line.textContent = 'This tool did not load. Check the network, then press the button again.'; return; } root.classList.toggle('brk-two', !!menu); tool = tool || window.kuiBreakIt(stage, id, () => { const c = code(); return { ...c, css: c.css.replace(/@media \(prefers-reduced-transparency:[^{]*\{[\s\S]*?\n\}\n?/g, '') }; }, root); } tool(open.ariaExpanded !== 'true'); });
   return on => { if (!on) { if (tool) tool(false); if (menu) stage.after(menu); root.remove(); return; }
     menu = stage.parentNode.querySelector('.state-menu'); stage.after(root); if (!menu) return; root.prepend(menu); root.classList.add('brk-two');
     /* "Long text" is in this bar, where it works together with the other stresses. The State menu keeps it in the code and in the prompt */

@@ -1,0 +1,462 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script>try{var kt=localStorage.getItem("kui-theme");if(kt==="light"||kt==="dark")document.documentElement.setAttribute("data-theme",kt)}catch(e){}</script>
+<script>window.va=window.va||function(){(window.vaq=window.vaq||[]).push(arguments)};</script>
+<script defer src="/_vercel/insights/script.js"></script>
+<script>addEventListener("load",function(){try{navigator.serviceWorker.register("/sw.js").catch(function(){})}catch(e){}})</script>
+<title>Vernacular web: live demo, when to use it and code | kindofui</title>
+<meta name="description" content="The home page that people made by themselves in the 1990s: a tiled star background, a road sign, a visitor counter, a guestbook and bright colors.">
+<link rel="canonical" href="https://kindofui.vercel.app/patterns/vernacular">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="kindofui">
+<meta property="og:title" content="Vernacular web: live demo, when to use it and code | kindofui">
+<meta property="og:description" content="The home page that people made by themselves in the 1990s: a tiled star background, a road sign, a visitor counter, a guestbook and bright colors.">
+<meta property="og:url" content="https://kindofui.vercel.app/patterns/vernacular">
+<meta property="og:image" content="https://kindofui.vercel.app/docs/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" type="image/png" href="/patterns/icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&amp;family=Figtree:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@400;600&amp;display=swap">
+<style>
+:root{--k-bg:#eceff3;--k-surface:#fff;--k-fg:#151821;--k-muted:#596273;--k-line:#d5dae2;--k-field:#6f7888;--k-accent:#3557e0}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--k-bg:#0e1015;--k-surface:#171a21;--k-fg:#e7e9ee;--k-muted:#9aa3b2;--k-line:#2a2f3a;--k-field:#68717f;--k-accent:#8aa2ff;color-scheme:dark}}
+:root[data-theme="dark"]{--k-bg:#0e1015;--k-surface:#171a21;--k-fg:#e7e9ee;--k-muted:#9aa3b2;--k-line:#2a2f3a;--k-field:#68717f;--k-accent:#8aa2ff;color-scheme:dark}
+body{margin:0;background:var(--k-bg);color:var(--k-fg);font:400 16px/1.6 Figtree,system-ui,sans-serif}
+.k-page{max-width:760px;margin:0 auto;padding:0 max(16px,env(safe-area-inset-right,0px)) 64px max(16px,env(safe-area-inset-left,0px))}
+.k-page.k-wide{max-width:1240px}
+.k-top{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:4px 20px;min-height:68px;border-bottom:1px solid var(--k-line);margin-bottom:32px}
+.k-brand{font:700 25px/1.2 "Bricolage Grotesque",system-ui,sans-serif;color:var(--k-fg);text-decoration:none}
+.k-top nav{display:flex;gap:20px}
+.k-top a,.k-links a{display:inline-flex;align-items:center;min-height:44px}
+.k-page a{color:var(--k-fg);text-underline-offset:3px}
+.k-top nav a{font-size:14px;font-weight:500;text-decoration:none}
+.k-page a:hover{text-decoration:underline}
+.k-page a:focus-visible,.k-btn:focus-visible,.k-code pre:focus-visible,.k-add pre:focus-visible{outline:2px solid var(--k-accent);outline-offset:2px}
+.k-sec{margin:0 0 4px;font-size:14px;color:var(--k-muted)}
+.k-page h1{margin:0 0 12px;font:700 39px/1.12 "Bricolage Grotesque",system-ui,sans-serif;letter-spacing:-.02em;overflow-wrap:anywhere}
+.k-page h2.k-h{margin:40px 0 12px;font:700 25px/1.15 "Bricolage Grotesque",system-ui,sans-serif;letter-spacing:-.01em}
+.k-lead{margin:0 0 24px;font-size:20px;line-height:1.5}
+.k-demo{border:1px solid var(--k-line);border-radius:14px;overflow:hidden;background:var(--k-surface)}
+.k-facts{margin:24px 0 0}
+.k-facts div{padding:12px 0;border-bottom:1px solid var(--k-line)}
+.k-facts dt{font-weight:600}
+.k-facts dd{margin:0;color:var(--k-muted);overflow-wrap:anywhere}
+.k-facts ul{margin:0;padding:0 0 0 20px}
+.k-facts li{margin:2px 0}
+.k-sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.k-code,.k-add{margin:0 0 20px}
+.k-ch{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:8px}
+.k-ch h3{margin:0;font:600 16px/1.4 Figtree,system-ui,sans-serif}
+.k-code pre,.k-add pre{margin:0;max-height:360px;overflow:auto;padding:14px;border:1px solid var(--k-line);border-radius:10px;background:var(--k-surface);color:var(--k-fg);font:13px/1.55 "JetBrains Mono",ui-monospace,monospace;tab-size:2}
+.k-code pre.k-wrap{white-space:pre-wrap;overflow-wrap:anywhere}
+.k-more summary{display:list-item;padding:10px 0;font-weight:600;cursor:pointer}
+.k-more p{margin:0 0 12px;color:var(--k-muted)}
+.k-btn{min-height:36px;padding:0 12px;border:1px solid var(--k-line);border-radius:10px;background:var(--k-surface);color:var(--k-fg);font:500 14px/1.2 Figtree,system-ui,sans-serif;cursor:pointer}
+.k-btn:hover{border-color:var(--k-field)}
+.k-pick{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin:0 0 20px;padding:0;border:0;min-width:0}
+.k-pick[hidden],[data-k-fw][hidden]{display:none}
+.k-pick legend{float:left;margin-right:4px;padding:0;color:var(--k-muted)}
+.k-pick label{position:relative}
+.k-pick input{position:absolute;opacity:0;width:1px;height:1px}
+.k-pick span{display:inline-flex;align-items:center;min-height:36px;padding:0 14px;border:1px solid var(--k-line);border-radius:10px;background:var(--k-surface);font:500 14px/1.2 Figtree,system-ui,sans-serif;cursor:pointer}
+.k-pick input:checked+span{background:var(--k-fg);border-color:var(--k-fg);color:var(--k-bg)}
+.k-pick input:focus-visible+span{outline:2px solid var(--k-accent);outline-offset:2px}
+[data-k-fw]>p{margin:0 0 20px}
+[data-k-fw]>p code{font:14px/1.5 "JetBrains Mono",ui-monospace,monospace;overflow-wrap:anywhere}
+.k-shot{margin:6px 0 4px}
+.k-shot>a{display:block;width:fit-content;max-width:100%}
+.k-shot>a[hidden]{display:none}
+.k-shot img{display:block;max-width:100%;height:auto;border:1px solid var(--k-line);border-radius:8px;box-sizing:border-box}
+.k-shot figcaption{margin-top:10px}
+.k-shot figcaption p{margin:0 0 4px}
+.k-shot .k-small{font-size:14px}
+.k-shot b{font-weight:600;color:var(--k-fg)}
+.k-links{list-style:none;margin:0;padding:0}
+.k-links li{border-bottom:1px solid var(--k-line);padding:4px 0 10px}
+.k-links span{display:block;font-size:14px;color:var(--k-muted)}
+.k-wide .k-links{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,340px),1fr));gap:0 32px}
+.k-keys dl{margin:0}
+.k-keys dl>div{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2fr);gap:0 20px;padding:8px 0;border-bottom:1px solid var(--k-line)}
+.k-keys dd{margin:0;color:var(--k-muted)}
+.k-keys h3{margin:20px 0 4px;font:600 16px/1.4 Figtree,system-ui,sans-serif}
+.k-keys kbd{display:inline-block;padding:0 7px;border:1px solid var(--k-line);border-radius:6px;background:var(--k-surface);font:500 14px/1.6 Figtree,system-ui,sans-serif;white-space:nowrap}
+.k-keys p{margin:12px 0 0;font-size:14px;color:var(--k-muted)}
+.k-foot{margin-top:48px;font-size:14px;color:var(--k-muted)}
+@media (max-width:640px){.k-page h1{font-size:31px}.k-lead{font-size:16px}}
+@media (max-width:430px){.k-keys dl>div{grid-template-columns:minmax(0,1fr)}}
+@media (pointer:coarse){.k-btn,.k-pick span{min-height:44px}}
+@media (forced-colors:active){.k-pick input:checked+span{forced-color-adjust:none;background:Highlight;color:HighlightText}}
+@media (prefers-reduced-motion:reduce){.k-demo *,.k-demo *::before,.k-demo *::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}}
+</style>
+<style>
+/* the tag styles of your page do not change this demo */
+.s-vern :where(a, button, input, label, form, h4, p, ul, li, table, tbody, tr, td, b, em, hr) { all: revert; }
+/* base styles the site gives every demo (scoped to this demo) */
+.s-vern, .s-vern *, .s-vern *::before, .s-vern *::after { box-sizing: border-box; }
+.s-vern { position: relative; height: 290px; border-bottom: 1px solid transparent; overflow: hidden auto; overflow-wrap: break-word; font: 15px/1.55 system-ui, sans-serif; color: #1f2430; color-scheme: light; }
+.s-vern button { font: inherit; cursor: pointer; }
+.s-vern { background: #000033 radial-gradient(circle at 12px 18px,#fff 1px,transparent 1.6px) 0 0/70px 64px; background-image: radial-gradient(circle at 12px 18px,#fff 1px,transparent 1.6px),radial-gradient(circle at 50px 9px,#9fb6ff 1px,transparent 1.6px),radial-gradient(circle at 35px 50px,#ffe9a0 .8px,transparent 1.4px); background-size: 70px 64px,96px 82px,58px 90px; color: #fff; font: 14px/1.35 "Times New Roman",Times,serif; padding: 10px 10px 8px; text-align: center; }
+.s-vern h4 { margin: 0 0 8px; font: 700 22px/1.15 "Comic Sans MS","Comic Neue","Chalkboard SE",cursive; color: #ffff00; }
+.s-vern .uc { width: min(100%,250px); margin: 0 auto 10px; padding: 7px 0; background: repeating-linear-gradient(-45deg,#ffcc00 0 12px,#111 12px 24px); }
+.s-vern .uc b { display: block; padding: 2px 6px; background: #ffcc00; color: #000; font: 700 12px/1.3 Arial,Helvetica,sans-serif; letter-spacing: .06em; }
+.s-vern table { width: min(100%,460px); margin: 0 auto; border: 3px outset #c0c0c0; border-collapse: separate; border-spacing: 2px; background: #c0c0c0; color: #000; text-align: left; }
+.s-vern td { border: 1px inset #c0c0c0; padding: 7px 9px; vertical-align: top; background: #ffffcc; }
+.s-vern .lk { width: 80px; background: #ccffff; }
+.s-vern .lk b,.s-vern .lk a { display: block; }
+.s-vern .lk a { color: #0000ee; margin-top: 2px; padding: 3px 0; }
+.s-vern em { font: 700 11px/1 Arial,Helvetica,sans-serif; color: #c40000; background: #ffff00; padding: 1px 3px; }
+.s-vern td p { margin: 0; }
+.s-vern hr { height: 4px; border: 0; margin: 8px 0; background: linear-gradient(90deg,#f00,#ff0,#0c0,#0cf,#00f,#f0f); }
+.s-vern form { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 6px; }
+.s-vern label { flex-basis: 100%; color: #990066; }
+.s-vern input { flex: 1 1 50px; min-width: 0; width: 50px; min-height: 26px; border: 2px inset #c0c0c0; background: #fff; color: #000; font: 13px "Courier New",Courier,monospace; padding: 2px 4px; }
+.s-vern input::placeholder { color: #595959; opacity: 1; }
+.s-vern button { min-height: 28px; padding: 2px 10px; border: 2px outset #e4e4e4; background: #c0c0c0; color: #000; font: 13px Arial,Helvetica,sans-serif; cursor: pointer; }
+.s-vern button:active { border-style: inset; }
+.s-vern .gb { margin: 7px 0 0; padding: 0 0 0 16px; list-style: square; }
+.s-vern .hit { margin: 10px 0 0; font-size: 13px; }
+.s-vern .hit span { padding: 0 4px; background: #000033; }
+.s-vern .hit .n { padding: 2px 5px; border: 2px inset #888; background: #000; color: #66ff66; font: 700 14px "Courier New",Courier,monospace; letter-spacing: .18em; }
+
+</style>
+<style>
+/* ---------- Break it: the bar under the open demo, in the look of the State menu (src/js/30-break-it.js) ---------- */
+.brk{display:flex;flex-wrap:wrap;gap:6px 16px;align-items:center;padding:10px 20px;border-bottom:1px solid var(--k-line,var(--line,#d5dae2));background:var(--k-surface,var(--surface,#fff));color:var(--k-muted,var(--muted,#596273));font:400 14px/1.5 system-ui,sans-serif;font-family:var(--body,Figtree,system-ui,sans-serif)}
+.brk .state-menu{flex:1 1 420px;padding:0;border:0;background:none}
+.brk-bar,.brk-set{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+.brk-set[hidden],.brk-set [hidden],.brk-in .state-menu,.brk-two:not(.brk-in) .brk-say{display:none}
+.brk button{min-height:36px;padding:0 12px;border:1px solid var(--k-field,var(--field-line,#6f7888));border-radius:8px;background:var(--k-surface,var(--surface,#fff));color:var(--k-fg,var(--fg,#151821));font:inherit;font-weight:500;cursor:pointer}
+.brk button[aria-pressed="true"]{border-color:var(--k-fg,var(--fg,#151821));background:var(--k-fg,var(--fg,#151821));color:var(--k-surface,var(--surface,#fff))}
+.brk .brk-reset{padding:0 4px;border-color:transparent;text-decoration:underline;text-underline-offset:3px}
+.brk .brk-reset[aria-disabled="true"]{color:var(--k-muted,var(--muted,#596273));text-decoration:none;cursor:default}
+.brk button:focus-visible{outline:2px solid var(--k-accent,var(--accent,#3557e0));outline-offset:2px}
+.brk-say{flex:1 1 300px;min-width:0;margin:0;font:inherit;overflow-wrap:anywhere}
+.brk-in .brk-bar{flex:1 1 100%}
+.brk-in .brk-say{min-height:42px;color:var(--k-fg,var(--fg,#151821))}
+.brk-away{display:none!important}
+.brk-box{position:relative;border-bottom:1px solid var(--k-line,var(--line,#d5dae2))}
+.brk-frame{position:absolute;top:0;left:0;display:block;width:100%;height:290px;margin:0 auto;border:0;visibility:hidden;background:#fff;color-scheme:light}
+.brk-frame.brk-on{position:static;visibility:visible}
+.brk-frame.brk-off{pointer-events:none}
+@media (pointer:coarse){.brk button{min-height:44px}}
+@media (forced-colors:active){.brk button[aria-pressed="true"]{forced-color-adjust:none;background:Highlight;color:HighlightText}}
+/* ---------- The focus ring of a demo that scrolls can be seen: inside the frame, or around a row in it (src/js/31-scroll-keys.js) ---------- */
+[data-roll]:focus-visible{outline:2px solid var(--ring,#3557e0);outline-offset:2px}
+.stage[data-roll]:focus-visible{outline-offset:-3px}
+</style>
+</head>
+<body>
+<div class="k-page">
+<header class="k-top"><a class="k-brand" href="/">kindofui</a><nav aria-label="Site"><a href="/patterns/">All patterns</a><a href="/guides/">Guides</a><a href="https://github.com/xeyynon/kindofUI">GitHub</a></nav></header>
+<main>
+<p class="k-sec">Visual styles</p>
+<h1>Vernacular web</h1>
+<p class="k-lead">The home page that people made by themselves in the 1990s: a tiled star background, a road sign, a visitor counter, a guestbook and bright colors. Sign the guestbook.</p>
+<div class="k-demo" role="group" aria-label="Live demo: Vernacular web">
+<div class="stage s-vern">
+    <h4 role="none">Heike's Model Trains!!</h4>
+    <div class="uc"><b>UNDER CONSTRUCTION</b></div>
+    <table role="none"><tbody><tr>
+      <td class="lk"><b>MENU</b><a href="#vernacular">My layout</a><a href="#vernacular">Photos</a> <em>NEW!</em><a href="#vernacular">Cool links</a></td>
+      <td><p>My <b>N gauge trains</b>. New photos weekly!</p><hr>
+        <form><label for="vern-n"><b>Sign my guestbook!</b></label><input id="vern-n" maxlength="24" placeholder="Your name"><button>Sign it</button></form>
+        <ul class="gb" aria-live="polite"><li><b>Uwe</b>: Great tunnel!</li></ul></td>
+    </tr></tbody></table>
+    <p class="hit"><span>You are visitor</span> <span class="n">0004127</span></p>
+  </div>
+
+</div>
+<dl class="k-facts">
+<div><dt>Also called</dt><dd>amateur web.</dd></div>
+<div><dt>Good for</dt><dd>Personal pages, art, zines and jokes about the early web.</dd></div>
+<div><dt>Watch out</dt><dd>Text directly on the stars, and pages that people must trust with money.</dd></div>
+<div><dt>Use something else when</dt><dd><ul><li>You want grey windows and pixel letters: <a href="/patterns/retro">Retro / Y2K / pixel</a></li><li>You want loud colors and stickers of today: <a href="/patterns/genz">Gen Z maximalism / anti-design</a></li><li>You want a raw page with almost no style: <a href="/patterns/brutal">Brutalism</a></li></ul></dd></div>
+<div><dt>Make it work for everyone</dt><dd><ul><li>Use a table only for its look with role=&quot;none&quot;, so that screen readers do not count rows and columns. WCAG 2.2, Info and Relationships (1.3.1). The demo does this.</li><li>Do not let words blink. Some people cannot read them, and the blinking draws the eye all the time. WCAG 2.2, Pause, Stop, Hide (2.2.2). The demo does this.</li></ul></dd></div>
+<div><dt>Lowest text contrast in this demo</dt><dd>5.8 to 1 (rule: 4.5).</dd></div>
+<div><dt>Seen in</dt><dd>GeoCities, Angelfire and Tripod home pages, the Space Jam site of 1996.</dd></div>
+<div><dt>Source</dt><dd>Origin, <a href="https://art.teleportacia.org/observation/vernacular/#:~:text=it%20was%20a%20web%20of%20amateurs">Olia Lialina, A Vernacular Web</a>: “it was a web of amateurs”. It backs: “The home page that people made by themselves in the 1990s”. Quote found on 25 Dec 2026.<br>Expert advice, <a href="https://art.teleportacia.org/observation/vernacular/stars/#:~:text=an%20outer%20space%20background%20only%20looks%20good%20if%20nothing%20else%20is%20placed%20on%20it">Olia Lialina, A Vernacular Web: The Starry Night Background</a>: “an outer space background only looks good if nothing else is placed on it”. It backs this warning: “Text directly on the stars”. Quote found on 25 Dec 2026.</dd></div>
+<div><dt>Browser support</dt><dd>Works in all major browsers (Baseline Widely available). Browsers support every web feature that the site found in this code.</dd></div>
+</dl>
+<h2 class="k-h">Prompt for an AI assistant</h2>
+<div class="k-code"><div class="k-ch"><h3>Prompt</h3><button type="button" class="k-btn" data-k-copy aria-label="Copy Prompt">Copy</button></div><pre tabindex="0" role="region" aria-label="Prompt" class="k-wrap"><code>Design this interface in the Vernacular web visual style.
+
+What it is: The home page that people made by themselves in the 1990s: a tiled star background, a road sign, a visitor counter, a guestbook and bright colors. Sign the guestbook.
+Also called: amateur web
+Good for: Personal pages, art, zines and jokes about the early web.
+Watch out: Text directly on the stars, and pages that people must trust with money.
+Use something else when:
+- You want grey windows and pixel letters: Retro / Y2K / pixel
+- You want loud colors and stickers of today: Gen Z maximalism / anti-design
+- You want a raw page with almost no style: Brutalism
+Make it work for everyone:
+- Use a table only for its look with role=&quot;none&quot;, so that screen readers do not count rows and columns. WCAG 2.2, Info and Relationships (1.3.1). The demo does this.
+- Do not let words blink. Some people cannot read them, and the blinking draws the eye all the time. WCAG 2.2, Pause, Stop, Hide (2.2.2). The demo does this.
+Lowest text contrast in this demo: 5.8 to 1 (rule: 4.5). Measured with nothing pressed, at 1280 and 390 px, in Chromium 158 on Windows, 25 December 2026.
+Seen in: GeoCities, Angelfire and Tripod home pages, the Space Jam site of 1996
+Source: Origin, Olia Lialina, &quot;A Vernacular Web&quot;: &quot;it was a web of amateurs&quot;. It backs: &quot;The home page that people made by themselves in the 1990s&quot;. https://art.teleportacia.org/observation/vernacular/ (quote found on 25 Dec 2026) Expert advice, Olia Lialina, &quot;A Vernacular Web: The Starry Night Background&quot;: &quot;an outer space background only looks good if nothing else is placed on it&quot;. It backs this warning: &quot;Text directly on the stars&quot;. https://art.teleportacia.org/observation/vernacular/stars/ (quote found on 25 Dec 2026)
+Browser support: Works in all major browsers (Baseline Widely available). Browsers support every web feature that the site found in this code.
+
+Requirements:
+1. Match my existing stack, components and design tokens. If I have none, use semantic HTML, CSS and a little vanilla JavaScript.
+2. Every control must work with the keyboard and show a visible focus ring.
+3. Keep text contrast at WCAG AA or better (4.5:1 for body text, 3:1 for large text and icons).
+4. Respect prefers-reduced-motion. Keep any motion calm and short.
+5. Make it work from 320px wide to large desktops, with no sideways scroll.
+6. Use realistic content instead of lorem ipsum. Do not add features that I did not ask for.
+7. Target browsers: use web features that are Baseline Widely available. If you use newer ones (see Browser support), add a fallback.
+
+Use the kindofui reference code below for the look and behaviour. Adapt it to my project. Do not paste it as is.</code></pre></div>
+<h2 class="k-h">Code</h2>
+<fieldset class="k-pick" id="k-pick" hidden><legend>Code for</legend><label><input type="radio" name="k-fw" value="HTML" checked><span>HTML</span></label><label><input type="radio" name="k-fw" value="React"><span>React</span></label><label><input type="radio" name="k-fw" value="Vue"><span>Vue</span></label></fieldset>
+<div data-k-fw="HTML">
+<div class="k-code"><div class="k-ch"><h3>HTML</h3><button type="button" class="k-btn" data-k-copy aria-label="Copy HTML">Copy</button></div><pre tabindex="0" role="region" aria-label="HTML"><code>&lt;div class=&quot;stage s-vern&quot;&gt;
+    &lt;h4&gt;Heike's Model Trains!!&lt;/h4&gt;
+    &lt;div class=&quot;uc&quot;&gt;&lt;b&gt;UNDER CONSTRUCTION&lt;/b&gt;&lt;/div&gt;
+    &lt;table role=&quot;none&quot;&gt;&lt;tbody&gt;&lt;tr&gt;
+      &lt;td class=&quot;lk&quot;&gt;&lt;b&gt;MENU&lt;/b&gt;&lt;a href=&quot;#vernacular&quot;&gt;My layout&lt;/a&gt;&lt;a href=&quot;#vernacular&quot;&gt;Photos&lt;/a&gt; &lt;em&gt;NEW!&lt;/em&gt;&lt;a href=&quot;#vernacular&quot;&gt;Cool links&lt;/a&gt;&lt;/td&gt;
+      &lt;td&gt;&lt;p&gt;My &lt;b&gt;N gauge trains&lt;/b&gt;. New photos weekly!&lt;/p&gt;&lt;hr&gt;
+        &lt;form&gt;&lt;label for=&quot;vern-n&quot;&gt;&lt;b&gt;Sign my guestbook!&lt;/b&gt;&lt;/label&gt;&lt;input id=&quot;vern-n&quot; maxlength=&quot;24&quot; placeholder=&quot;Your name&quot;&gt;&lt;button&gt;Sign it&lt;/button&gt;&lt;/form&gt;
+        &lt;ul class=&quot;gb&quot; aria-live=&quot;polite&quot;&gt;&lt;li&gt;&lt;b&gt;Uwe&lt;/b&gt;: Great tunnel!&lt;/li&gt;&lt;/ul&gt;&lt;/td&gt;
+    &lt;/tr&gt;&lt;/tbody&gt;&lt;/table&gt;
+    &lt;p class=&quot;hit&quot;&gt;&lt;span&gt;You are visitor&lt;/span&gt; &lt;span class=&quot;n&quot;&gt;0004127&lt;/span&gt;&lt;/p&gt;
+  &lt;/div&gt;</code></pre></div>
+<div class="k-code"><div class="k-ch"><h3>CSS</h3><button type="button" class="k-btn" data-k-copy aria-label="Copy CSS">Copy</button></div><pre tabindex="0" role="region" aria-label="CSS"><code>/* the tag styles of your page do not change this demo */
+.s-vern :where(a, button, input, label, form, h4, p, ul, li, table, tbody, tr, td, b, em, hr) { all: revert; }
+/* base styles the site gives every demo (scoped to this demo) */
+.s-vern, .s-vern *, .s-vern *::before, .s-vern *::after { box-sizing: border-box; }
+.s-vern { position: relative; height: 290px; border-bottom: 1px solid transparent; overflow: hidden auto; overflow-wrap: break-word; font: 15px/1.55 system-ui, sans-serif; color: #1f2430; color-scheme: light; }
+.s-vern button { font: inherit; cursor: pointer; }
+.s-vern { background: #000033 radial-gradient(circle at 12px 18px,#fff 1px,transparent 1.6px) 0 0/70px 64px; background-image: radial-gradient(circle at 12px 18px,#fff 1px,transparent 1.6px),radial-gradient(circle at 50px 9px,#9fb6ff 1px,transparent 1.6px),radial-gradient(circle at 35px 50px,#ffe9a0 .8px,transparent 1.4px); background-size: 70px 64px,96px 82px,58px 90px; color: #fff; font: 14px/1.35 &quot;Times New Roman&quot;,Times,serif; padding: 10px 10px 8px; text-align: center; }
+.s-vern h4 { margin: 0 0 8px; font: 700 22px/1.15 &quot;Comic Sans MS&quot;,&quot;Comic Neue&quot;,&quot;Chalkboard SE&quot;,cursive; color: #ffff00; }
+.s-vern .uc { width: min(100%,250px); margin: 0 auto 10px; padding: 7px 0; background: repeating-linear-gradient(-45deg,#ffcc00 0 12px,#111 12px 24px); }
+.s-vern .uc b { display: block; padding: 2px 6px; background: #ffcc00; color: #000; font: 700 12px/1.3 Arial,Helvetica,sans-serif; letter-spacing: .06em; }
+.s-vern table { width: min(100%,460px); margin: 0 auto; border: 3px outset #c0c0c0; border-collapse: separate; border-spacing: 2px; background: #c0c0c0; color: #000; text-align: left; }
+.s-vern td { border: 1px inset #c0c0c0; padding: 7px 9px; vertical-align: top; background: #ffffcc; }
+.s-vern .lk { width: 80px; background: #ccffff; }
+.s-vern .lk b,.s-vern .lk a { display: block; }
+.s-vern .lk a { color: #0000ee; margin-top: 2px; padding: 3px 0; }
+.s-vern em { font: 700 11px/1 Arial,Helvetica,sans-serif; color: #c40000; background: #ffff00; padding: 1px 3px; }
+.s-vern td p { margin: 0; }
+.s-vern hr { height: 4px; border: 0; margin: 8px 0; background: linear-gradient(90deg,#f00,#ff0,#0c0,#0cf,#00f,#f0f); }
+.s-vern form { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 6px; }
+.s-vern label { flex-basis: 100%; color: #990066; }
+.s-vern input { flex: 1 1 50px; min-width: 0; width: 50px; min-height: 26px; border: 2px inset #c0c0c0; background: #fff; color: #000; font: 13px &quot;Courier New&quot;,Courier,monospace; padding: 2px 4px; }
+.s-vern input::placeholder { color: #595959; opacity: 1; }
+.s-vern button { min-height: 28px; padding: 2px 10px; border: 2px outset #e4e4e4; background: #c0c0c0; color: #000; font: 13px Arial,Helvetica,sans-serif; cursor: pointer; }
+.s-vern button:active { border-style: inset; }
+.s-vern .gb { margin: 7px 0 0; padding: 0 0 0 16px; list-style: square; }
+.s-vern .hit { margin: 10px 0 0; font-size: 13px; }
+.s-vern .hit span { padding: 0 4px; background: #000033; }
+.s-vern .hit .n { padding: 2px 5px; border: 2px inset #888; background: #000; color: #66ff66; font: 700 14px &quot;Courier New&quot;,Courier,monospace; letter-spacing: .18em; }</code></pre></div>
+<div class="k-code"><div class="k-ch"><h3>JavaScript</h3><button type="button" class="k-btn" data-k-copy aria-label="Copy JavaScript">Copy</button></div><pre tabindex="0" role="region" aria-label="JavaScript"><code>document.querySelectorAll('.s-vern:not([data-started])').forEach(demo =&gt; {
+  // An id can be on a page only one time. The second copy gets &quot;-copy2&quot; after each id, the third &quot;-copy3&quot;.
+  let copy = 1; while (document.querySelector(`.s-vern[data-started=&quot;${copy}&quot;]`)) copy++;
+  demo.dataset.started = copy;
+  const end = copy &gt; 1 ? '-copy' + copy : '';
+  const own = id =&gt; id.endsWith(end) ? id : id + end;
+  demo.querySelectorAll('[id], [for]').forEach(el =&gt; {
+    for (const name of ['id', 'for']) if (el.hasAttribute(name)) el.setAttribute(name, el.getAttribute(name).split(' ').map(own).join(' '));
+  });
+  const $ = (s, r = demo) =&gt; r.querySelector(s.replace(/#[\w-]+/g, own)), $$ = (s, r = demo) =&gt; [...r.querySelectorAll(s.replace(/#[\w-]+/g, own))];
+
+  // Vernacular web: a guestbook that people can sign
+  (() =&gt; { const st = demo; const field = st.querySelector('input'), book = st.querySelector('.gb');
+    st.querySelector('form').addEventListener('submit', e =&gt; { e.preventDefault(); const name = field.value.trim(); if (!name) return field.focus();
+      const li = document.createElement('li'), b = document.createElement('b'); b.textContent = name; li.append(b, ': I was here!'); book.prepend(li); while (book.children.length &gt; 3) book.lastElementChild.remove(); field.value = ''; });
+    st.addEventListener('click', e =&gt; { if (e.target.closest('.lk a')) e.preventDefault(); });
+  })();
+});</code></pre></div>
+</div>
+<div data-k-fw="React" hidden>
+<div class="k-code"><div class="k-ch"><h3>Install</h3><button type="button" class="k-btn" data-k-copy aria-label="Copy Install">Copy</button></div><pre tabindex="0" role="region" aria-label="Install" class="k-wrap"><code>npx shadcn add https://kindofui.vercel.app/r/react-vernacular.json</code></pre></div>
+<p>Run the command in the folder of your project. It adds two files to src/kindofui/react: vernacular.tsx and vernacular.css.</p>
+<div class="k-code"><div class="k-ch"><h3>Example</h3><button type="button" class="k-btn" data-k-copy aria-label="Copy Example">Copy</button></div><pre tabindex="0" role="region" aria-label="Example"><code>import { useId, useState } from 'react';
+import type { FormEvent } from 'react';
+import { PageTable, StarPage } from './kindofui/react/vernacular';
+
+export default function App() {
+  const id = useId();
+  const [name, setName] = useState('');
+  const [book, setBook] = useState([{ id: 0, name: 'Uwe', text: 'Great tunnel!' }]);
+  const sign = (e: FormEvent) =&gt; { e.preventDefault(); if (!name.trim()) return; setBook(b =&gt; [{ id: (b[0]?.id ?? 0) + 1, name: name.trim(), text: 'I was here!' }, ...b].slice(0, 3)); setName(''); };
+
+  return (
+    &lt;StarPage title=&quot;Heike's Model Trains!!&quot; sign=&quot;UNDER CONSTRUCTION&quot; visitors={4127}&gt;
+      &lt;PageTable menuTitle=&quot;MENU&quot; links={[{ label: 'My layout', href: '#layout' }, { label: 'Photos', href: '#photos', isNew: true }, { label: 'Cool links', href: '#links' }]}&gt;
+        &lt;p&gt;My &lt;b&gt;N gauge trains&lt;/b&gt;. New photos weekly!&lt;/p&gt;&lt;hr /&gt;
+        &lt;form onSubmit={sign}&gt;&lt;label htmlFor={id}&gt;&lt;b&gt;Sign my guestbook!&lt;/b&gt;&lt;/label&gt;&lt;input id={id} maxLength={24} placeholder=&quot;Your name&quot; value={name} onChange={e =&gt; setName(e.target.value)} /&gt;&lt;button type=&quot;submit&quot;&gt;Sign it&lt;/button&gt;&lt;/form&gt;
+        &lt;ul className=&quot;gb&quot; aria-live=&quot;polite&quot;&gt;{book.map(b =&gt; &lt;li key={b.id}&gt;&lt;b&gt;{b.name}&lt;/b&gt;: {b.text}&lt;/li&gt;)}&lt;/ul&gt;
+      &lt;/PageTable&gt;
+    &lt;/StarPage&gt;
+  );
+}</code></pre></div>
+<div class="k-code"><div class="k-ch"><h3>vernacular.tsx</h3><button type="button" class="k-btn" data-k-copy aria-label="Copy vernacular.tsx">Copy</button></div><pre tabindex="0" role="region" aria-label="vernacular.tsx"><code>// Vernacular web, from kindofui: https://kindofui.vercel.app/patterns/vernacular
+// SPDX-License-Identifier: MIT-0
+'use client';
+import type { ComponentProps, ReactNode } from 'react';
+import './vernacular.css';
+
+export type StarPageProps = Omit&lt;ComponentProps&lt;'div'&gt;, 'title'&gt; &amp; {
+  title: ReactNode;
+  titleAs?: 'h1' | 'h2' | 'h3';
+  /** The words on the road sign. Without them there is no sign. */
+  sign?: ReactNode;
+  /** The number of visitors. It is only a number that you give. */
+  visitors?: number;
+};
+
+/** A page on a tiled background of stars. Put the text in &lt;PageTable&gt;, because letters on stars are hard to read. */
+export function StarPage({ title, titleAs: Title = 'h2', sign, visitors, className = '', children, ...rest }: StarPageProps) {
+  return (
+    &lt;div {...rest} className={`kui-vernacular ${className}`.trim()}&gt;
+      &lt;Title className=&quot;ti&quot;&gt;{title}&lt;/Title&gt;
+      {sign &amp;&amp; &lt;div className=&quot;uc&quot;&gt;&lt;b&gt;{sign}&lt;/b&gt;&lt;/div&gt;}
+      {children}
+      {visitors !== undefined &amp;&amp; &lt;p className=&quot;hit&quot;&gt;&lt;span&gt;You are visitor&lt;/span&gt; &lt;span className=&quot;n&quot;&gt;{String(visitors).padStart(7, '0')}&lt;/span&gt;&lt;/p&gt;}
+    &lt;/div&gt;
+  );
+}
+
+export type PageTableProps = { menuTitle: ReactNode; links: readonly { label: ReactNode; href: string; isNew?: boolean }[]; children: ReactNode };
+
+/** The menu on the left and the text on the right, in a table with a thick border, as in 1996. */
+export function PageTable({ menuTitle, links, children }: PageTableProps) {
+  return (
+    &lt;table role=&quot;none&quot;&gt;&lt;tbody&gt;&lt;tr&gt;
+      &lt;td className=&quot;lk&quot;&gt;&lt;b&gt;{menuTitle}&lt;/b&gt;{links.map(l =&gt; &lt;span key={l.href}&gt;&lt;a href={l.href}&gt;{l.label}&lt;/a&gt;{l.isNew &amp;&amp; &lt;em&gt;NEW!&lt;/em&gt;}&lt;/span&gt;)}&lt;/td&gt;
+      &lt;td&gt;{children}&lt;/td&gt;
+    &lt;/tr&gt;&lt;/tbody&gt;&lt;/table&gt;
+  );
+}</code></pre></div>
+<div class="k-code"><div class="k-ch"><h3>vernacular.css</h3><button type="button" class="k-btn" data-k-copy aria-label="Copy vernacular.css">Copy</button></div><pre tabindex="0" role="region" aria-label="vernacular.css"><code>/* Vernacular web, from kindofui: https://kindofui.vercel.app/patterns/vernacular
+   SPDX-License-Identifier: MIT-0 */
+.kui-vernacular, .kui-vernacular *, .kui-vernacular *::before, .kui-vernacular *::after { box-sizing: border-box; }
+.kui-vernacular { position: relative; overflow-wrap: break-word; color-scheme: light; background: #000033 radial-gradient(circle at 12px 18px,#fff 1px,transparent 1.6px) 0 0/70px 64px; background-image: radial-gradient(circle at 12px 18px,#fff 1px,transparent 1.6px),radial-gradient(circle at 50px 9px,#9fb6ff 1px,transparent 1.6px),radial-gradient(circle at 35px 50px,#ffe9a0 .8px,transparent 1.4px); background-size: 70px 64px,96px 82px,58px 90px; color: #fff; font: 14px/1.35 &quot;Times New Roman&quot;,Times,serif; padding: 10px 10px 8px; text-align: center; min-height: 290px; }
+.kui-vernacular button { font: inherit; cursor: pointer; }
+.kui-vernacular .ti { margin: 0 0 8px; font: 700 22px/1.15 &quot;Comic Sans MS&quot;,&quot;Comic Neue&quot;,&quot;Chalkboard SE&quot;,cursive; color: #ffff00; }
+.kui-vernacular .uc { width: min(100%,250px); margin: 0 auto 10px; padding: 7px 0; background: repeating-linear-gradient(-45deg,#ffcc00 0 12px,#111 12px 24px); }
+.kui-vernacular .uc b { display: block; padding: 2px 6px; background: #ffcc00; color: #000; font: 700 12px/1.3 Arial,Helvetica,sans-serif; letter-spacing: .06em; }
+.kui-vernacular table { width: min(100%,460px); margin: 0 auto; border: 3px outset #c0c0c0; border-collapse: separate; border-spacing: 2px; background: #c0c0c0; color: #000; text-align: left; }
+.kui-vernacular td { border: 1px inset #c0c0c0; padding: 7px 9px; vertical-align: top; background: #ffffcc; }
+.kui-vernacular .lk { width: 80px; background: #ccffff; }
+.kui-vernacular .lk b, .kui-vernacular .lk a { display: block; }
+.kui-vernacular .lk a { color: #0000ee; margin-top: 2px; padding: 3px 0; }
+.kui-vernacular em { font: 700 11px/1 Arial,Helvetica,sans-serif; color: #c40000; background: #ffff00; padding: 1px 3px; }
+.kui-vernacular td p { margin: 0; }
+.kui-vernacular hr { height: 4px; border: 0; margin: 8px 0; background: linear-gradient(90deg,#f00,#ff0,#0c0,#0cf,#00f,#f0f); }
+.kui-vernacular form { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 6px; }
+.kui-vernacular label { flex-basis: 100%; color: #990066; }
+.kui-vernacular input { flex: 1 1 50px; min-width: 0; width: 50px; min-height: 26px; border: 2px inset #c0c0c0; background: #fff; color: #000; font: 13px &quot;Courier New&quot;,Courier,monospace; padding: 2px 4px; }
+.kui-vernacular input::placeholder { color: #595959; opacity: 1; }
+.kui-vernacular button { min-height: 28px; padding: 2px 10px; border: 2px outset #e4e4e4; background: #c0c0c0; color: #000; font: 13px Arial,Helvetica,sans-serif; cursor: pointer; }
+.kui-vernacular button:active { border-style: inset; }
+.kui-vernacular .gb { margin: 7px 0 0; padding: 0 0 0 16px; list-style: square; }
+.kui-vernacular .hit { margin: 10px 0 0; font-size: 13px; }
+.kui-vernacular .hit span { padding: 0 4px; background: #000033; }
+.kui-vernacular .hit .n { padding: 2px 5px; border: 2px inset #888; background: #000; color: #66ff66; font: 700 14px &quot;Courier New&quot;,Courier,monospace; letter-spacing: .18em; }
+.kui-vernacular a:focus-visible, .kui-vernacular button:focus-visible, .kui-vernacular input:focus-visible { outline: 2px solid #00e; outline-offset: 1px; }</code></pre></div>
+<p>This is a React 19 component with TypeScript types. It uses only React and plain CSS. The files are yours, so you can change them.</p>
+</div>
+<div data-k-fw="Vue" hidden>
+<p>An element makes no sense for a visual style. A style is for all of your app, and an element keeps its CSS to itself. Copy the CSS from the HTML choice.</p>
+</div>
+<h2 class="k-h">More in Visual styles</h2>
+<ul class="k-links">
+<li><a href="/patterns/bento">Bento grid</a><span>Rounded tiles of different sizes packed into one grid. The biggest tile holds the headline feature and small tiles hold single facts.</span></li>
+<li><a href="/patterns/glass">Glassmorphism</a><span>Frosted, semi-transparent panels that blur what sits behind them, with a thin light border. It needs a colorful background to work.</span></li>
+<li><a href="/patterns/neu">Neumorphism</a><span>Elements look pushed out of, or pressed into, the same-colored surface. One light and one dark shadow make the effect.</span></li>
+<li><a href="/patterns/minimal">Minimalism</a><span>Lots of white space, one or two colors and only the elements the task needs. Hierarchy comes from size and spacing instead of decoration.</span></li>
+<li><a href="/patterns/material">Material Design</a><span>Google's system: layered surfaces with elevation shadows, a top app bar, chips, and a floating action button for the main action.</span></li>
+</ul>
+</main>
+<footer class="k-foot"><a href="/#vernacular">See this pattern in the full library</a></footer>
+<div id="k-say" role="status" style="position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)"></div>
+</div>
+<script>
+document.querySelectorAll('.s-vern:not([data-started])').forEach(demo => {
+  // An id can be on a page only one time. The second copy gets "-copy2" after each id, the third "-copy3".
+  let copy = 1; while (document.querySelector(`.s-vern[data-started="${copy}"]`)) copy++;
+  demo.dataset.started = copy;
+  const end = copy > 1 ? '-copy' + copy : '';
+  const own = id => id.endsWith(end) ? id : id + end;
+  demo.querySelectorAll('[id], [for]').forEach(el => {
+    for (const name of ['id', 'for']) if (el.hasAttribute(name)) el.setAttribute(name, el.getAttribute(name).split(' ').map(own).join(' '));
+  });
+  const $ = (s, r = demo) => r.querySelector(s.replace(/#[\w-]+/g, own)), $$ = (s, r = demo) => [...r.querySelectorAll(s.replace(/#[\w-]+/g, own))];
+
+  // Vernacular web: a guestbook that people can sign
+  (() => { const st = demo; const field = st.querySelector('input'), book = st.querySelector('.gb');
+    st.querySelector('form').addEventListener('submit', e => { e.preventDefault(); const name = field.value.trim(); if (!name) return field.focus();
+      const li = document.createElement('li'), b = document.createElement('b'); b.textContent = name; li.append(b, ': I was here!'); book.prepend(li); while (book.children.length > 3) book.lastElementChild.remove(); field.value = ''; });
+    st.addEventListener('click', e => { if (e.target.closest('.lk a')) e.preventDefault(); });
+  })();
+});
+</script>
+<script>
+(() => {
+/* ---------- Break it, the button: only the open card and the pattern page have it. The first press loads the tool (src/break/break-it.js) ---------- */
+/* stands under the demo, in one bar with the State menu. code() gives the html, css and js that visitors copy. Returns a switch: true puts the bar in, false takes it out */
+function breakBar(stage, id, code) {
+  if (/^(kinetic|genz)$/.test(id)) return () => {};   /* a moving band of words and a collage: nothing to press, and their words run over the edges on purpose */
+  const root = document.createElement('div'); root.className = 'brk'; root.innerHTML = '<div class="brk-bar"><button type="button" class="brk-open" aria-expanded="false">Break it</button></div><p class="brk-say" role="status">Put this demo under stress. The result is measured here, in your browser.</p>';
+  const open = root.querySelector('button'), line = root.querySelector('p'); let tool = null, menu = null;
+  const load = () => window.kuiBreakIt ? 0 : new Promise((ok, no) => { const s = document.createElement('script'); s.src = '/patterns/break-it.js'; s.onload = ok; s.onerror = () => { s.remove(); no(); }; document.head.append(s); });
+  open.addEventListener('click', async () => { if (!tool) { try { await load(); } catch (_) { root.classList.remove('brk-two'); line.textContent = 'This tool did not load. Check the network, then press the button again.'; return; } root.classList.toggle('brk-two', !!menu); tool = tool || window.kuiBreakIt(stage, id, () => { const c = code(); return { ...c, css: c.css.replace(/@media \(prefers-reduced-transparency:[^{]*\{[\s\S]*?\n\}\n?/g, '') }; }, root); } tool(open.ariaExpanded !== 'true'); });
+  return on => { if (!on) { if (tool) tool(false); if (menu) stage.after(menu); root.remove(); return; }
+    menu = stage.parentNode.querySelector('.state-menu'); stage.after(root); if (!menu) return; root.prepend(menu); root.classList.add('brk-two');
+    /* "Long text" is in this bar, where it works together with the other stresses. The State menu keeps it in the code and in the prompt */
+    const o = [...menu.querySelectorAll('option')].find(x => x.textContent === 'Long text'); if (o) o.remove(); };
+}
+const st = document.querySelector('.k-demo .stage'), c = n => { const p = document.querySelector('[data-k-fw="HTML"] pre[aria-label="' + n + '"]'); return p ? p.textContent : ''; };
+breakBar(st, 'vernacular', () => ({ html: c('HTML'), css: c('CSS'), js: c('JavaScript') }))(true);
+/* ---------- A demo that scrolls and holds nothing to focus: its frame takes the focus, so the arrow keys scroll it in every browser ---------- */
+/* Also on the pattern pages. Only while it scrolls. Copied code does not have it. A card is measured when it comes near the screen, not when the page loads */
+function rollKeys(stages) {
+  const FOC = 'a[href],button,input,select,textarea,summary,[tabindex],[contenteditable=true]', mine = new WeakMap();
+  const rolls = e => { const h = e.scrollHeight > e.clientHeight + 1, w = e.scrollWidth > e.clientWidth + 1; if ((!h && !w) || !e.clientWidth) return false; const c = e.ownerDocument.defaultView.getComputedStyle(e); return (h && /auto|scroll/.test(c.overflowY)) || (w && /auto|scroll/.test(c.overflowX)); };
+  const holds = e => [...e.querySelectorAll(FOC)].some(x => !mine.has(x) && x.tabIndex >= 0 && !x.disabled && x.checkVisibility({ visibilityProperty: true }));
+  function check(st) {
+    /* the keys of a list box or a menu come from its own control */
+    const all = [st, ...st.querySelectorAll('*')], on = all.filter(e => rolls(e) && (mine.has(e) || !e.matches('[tabindex="0"],input,select,textarea,[role=listbox],[role=menu]')) && !e.closest('[aria-hidden=true],[inert]') && !holds(e));
+    for (const e of all) {
+      if (on.includes(e)) { const add = mine.get(e) || {}; mine.set(e, add);
+        if (!e.hasAttribute('role') && /^(DIV|SPAN|PRE|FIGURE)$/.test(e.tagName)) add.role = 'group';
+        if (!e.hasAttribute('aria-label') && !e.hasAttribute('aria-labelledby')) add['aria-label'] = e === st ? 'Demo, scrolls' : 'Part of the demo, scrolls';
+        Object.assign(add, { tabindex: '0', 'data-roll': '' }); for (const k in add) if (e.getAttribute(k) !== add[k]) e.setAttribute(k, add[k]);
+      } else if (mine.has(e) && e !== e.ownerDocument.activeElement) { for (const k in mine.get(e)) e.removeAttribute(k); mine.delete(e); }
+    }
+  }
+  const wait = new Set(), soon = st => { if (!st || wait.has(st)) return; wait.add(st); setTimeout(() => { wait.delete(st); check(st); }, 300); };
+  const size = new ResizeObserver(es => es.forEach(x => soon(x.target)));
+  const words = new MutationObserver(ms => ms.forEach(m => soon((m.target.closest ? m.target : m.target.parentElement).closest('.stage'))));
+  const near = new IntersectionObserver(es => es.forEach(x => { if (!x.isIntersecting) return; near.unobserve(x.target); check(x.target); size.observe(x.target); words.observe(x.target, { childList: true, subtree: true, attributes: true, attributeFilter: ['hidden', 'data-state'] }); }), { rootMargin: '200px 0px' });
+  stages.forEach(st => near.observe(st));
+  return check;
+}
+window.kuiRolls = rollKeys([st]);
+})();
+</script>
+<script>
+(() => {
+  const say = document.getElementById('k-say');
+  document.querySelectorAll('[data-k-copy]').forEach(b => b.addEventListener('click', async () => {
+    const pre = b.closest('.k-code,.k-add').querySelector('pre'); let ok = true;
+    try { await navigator.clipboard.writeText(pre.textContent); } catch (_) { ok = false; const r = document.createRange(); r.selectNodeContents(pre); const s = getSelection(); s.removeAllRanges(); s.addRange(r); }
+    b.textContent = ok ? 'Copied' : 'Press Ctrl+C'; say.textContent = ok ? 'Copied' : 'The text is selected. Press Ctrl+C to copy it.';
+    setTimeout(() => { b.textContent = 'Copy'; say.textContent = ''; }, 2000);
+  }));
+})();
+(() => {
+  const pick = document.getElementById('k-pick'), show = v => document.querySelectorAll('[data-k-fw]').forEach(e => { e.hidden = e.dataset.kFw !== v; });
+  pick.hidden = false; let v = null; try { v = localStorage.getItem('kui-code'); } catch (_) {}
+  const old = [...pick.querySelectorAll('input')].find(i => i.value === v); if (old) old.checked = true;
+  show(pick.querySelector('input:checked').value);
+  pick.addEventListener('change', e => { show(e.target.value); try { localStorage.setItem('kui-code', e.target.value); } catch (_) {} });
+})();
+</script>
+</body>
+</html>

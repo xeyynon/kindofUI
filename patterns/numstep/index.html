@@ -114,6 +114,7 @@ body{margin:0;background:var(--k-bg);color:var(--k-fg);font:400 16px/1.6 Figtree
 .s-num .ns button:disabled { color: #a3aab8; background: #f8f9fb; cursor: default; }
 .s-num .ns input { width: 46px; border: 0; border-inline: 1px solid #d6dae1; text-align: center; font: 600 15px var(--body); color: #1f2430; background: #fff; font-variant-numeric: tabular-nums; }
 .s-num .ns input:focus { outline: 2px solid #3557e0; outline-offset: -2px; }
+.s-num .ns button:focus-visible { outline: 2px solid #3557e0; outline-offset: -4px; }
 .s-num .msg { margin: -6px 0 0; min-height: 18px; font-size: 12px; color: #5b6475; text-align: right; }
 .s-num .tot { border-top: 1px solid #e3e6ec; padding-top: 12px; }
 .s-num .tot b { font-size: 17px; font-variant-numeric: tabular-nums; }
@@ -192,7 +193,7 @@ body{margin:0;background:var(--k-bg);color:var(--k-fg);font:400 16px/1.6 Figtree
 <div class="k-demo" role="group" aria-label="Live demo: Number stepper">
 <div class="stage s-num">
     <div class="it"><i aria-hidden="true"></i><div><b>Filter coffee, 250 g</b><span>₹320 each</span></div></div>
-    <div class="ln2"><label for="ns-q">Quantity</label><div class="ns"><button type="button" data-d="-1" aria-label="One less" tabindex="-1">−</button><input id="ns-q" value="2" inputmode="numeric" autocomplete="off" role="spinbutton" aria-valuemin="1" aria-valuemax="10" aria-valuenow="2"><button type="button" data-d="1" aria-label="One more" tabindex="-1">+</button></div></div>
+    <div class="ln2"><label for="ns-q">Quantity</label><div class="ns"><button type="button" data-d="-1" aria-label="One pack fewer" tabindex="-1">−</button><input id="ns-q" value="2" inputmode="numeric" autocomplete="off" role="spinbutton" aria-valuemin="1" aria-valuemax="10" aria-valuenow="2"><button type="button" data-d="1" aria-label="One more pack" tabindex="-1">+</button></div></div>
     <p class="msg" role="status"></p>
     <div class="tot"><span>Total</span><b></b></div>
   </div>
@@ -210,7 +211,7 @@ body{margin:0;background:var(--k-bg);color:var(--k-fg);font:400 16px/1.6 Figtree
 <div><dt>Watch out</dt><dd>Large numbers, phone numbers and years, where people type faster.</dd></div>
 <div><dt>Use something else when</dt><dd><ul><li>The number is large, or people know it by heart: <a href="/patterns/textinput">Text input</a></li><li>A rough value is enough: <a href="/patterns/rangeslider">Range slider</a></li></ul></dd></div>
 <div><dt>Compared side by side</dt><dd><a href="/guides/number-stepper-or-text-input">Number stepper or text input?</a>, <a href="/guides/number-stepper-or-slider">Number stepper or slider?</a>, <a href="/guides/number-stepper-or-dropdown">Number stepper or dropdown?</a></dd></div>
-<div><dt>Make it work for everyone</dt><dd><ul><li>Name the buttons after the thing that they change, such as &quot;One more guest&quot;. WCAG 2.2, Headings and Labels (2.4.6). The demo does not do this yet.</li><li>Say why the number stops at its limit. A grey button alone gives no reason. WCAG 2.2, Status Messages (4.1.3). The demo does this.</li></ul></dd></div>
+<div><dt>Make it work for everyone</dt><dd><ul><li>Name the buttons after the thing that they change, such as &quot;One more guest&quot;. WCAG 2.2, Headings and Labels (2.4.6). The demo does this.</li><li>Say why the number stops at its limit. A grey button alone gives no reason. WCAG 2.2, Status Messages (4.1.3). The demo does this.</li></ul></dd></div>
 <div><dt>Seen in</dt><dd>shopping carts, print dialogs, iOS Stepper. Based on: WAI-ARIA spinbutton pattern.</dd></div>
 <div><dt>Use it in a real product</dt><dd><a href="https://demo.home-assistant.io/" target="_blank" rel="noopener noreferrer">Home Assistant<span class="k-sr"> (opens in a new tab)</span></a>. Press plus or minus on a room temperature in the Climate group. Checked on 2026-12-24.</dd></div>
 <div><dt>A picture from a real product</dt><dd><figure class="k-shot"><a href="/pictures/numstep-home-assistant.webp"><img src="/pictures/numstep-home-assistant.webp" width="350" height="240" loading="lazy" decoding="async" alt="Home Assistant: Two cards, Downstairs and Upstairs. Each one has a temperature between a minus and a plus button."><span class="k-sr"> Open the picture at full size</span></a><p data-k-lost hidden>The picture of Home Assistant did not load. You may be offline.</p>
@@ -239,7 +240,7 @@ Use something else when:
 - The number is large, or people know it by heart: Text input
 - A rough value is enough: Range slider
 Make it work for everyone:
-- Name the buttons after the thing that they change, such as &quot;One more guest&quot;. WCAG 2.2, Headings and Labels (2.4.6). The demo does not do this yet.
+- Name the buttons after the thing that they change, such as &quot;One more guest&quot;. WCAG 2.2, Headings and Labels (2.4.6). The demo does this.
 - Say why the number stops at its limit. A grey button alone gives no reason. WCAG 2.2, Status Messages (4.1.3). The demo does this.
 Seen in: shopping carts, print dialogs, iOS Stepper. Based on: WAI-ARIA spinbutton pattern
 Source: Platform guide, Apple, &quot;Steppers&quot;: &quot;Steppers work well by themselves for making small changes that require a few taps or clicks.&quot; It backs: &quot;It is good for small changes to a small number&quot;. https://developer.apple.com/design/human-interface-guidelines/steppers (quote found on 24 Dec 2026)
@@ -267,7 +268,7 @@ Real key presses in Chromium 158 on Windows, 25 December 2026. Not tested: other
 <div data-k-fw="HTML">
 <div class="k-code"><div class="k-ch"><h3>HTML</h3><button type="button" class="k-btn" data-k-copy aria-label="Copy HTML">Copy</button></div><pre tabindex="0" role="region" aria-label="HTML"><code>&lt;div class=&quot;stage s-num&quot;&gt;
     &lt;div class=&quot;it&quot;&gt;&lt;i aria-hidden=&quot;true&quot;&gt;&lt;/i&gt;&lt;div&gt;&lt;b&gt;Filter coffee, 250 g&lt;/b&gt;&lt;span&gt;₹320 each&lt;/span&gt;&lt;/div&gt;&lt;/div&gt;
-    &lt;div class=&quot;ln2&quot;&gt;&lt;label for=&quot;ns-q&quot;&gt;Quantity&lt;/label&gt;&lt;div class=&quot;ns&quot;&gt;&lt;button type=&quot;button&quot; data-d=&quot;-1&quot; aria-label=&quot;One less&quot; tabindex=&quot;-1&quot;&gt;−&lt;/button&gt;&lt;input id=&quot;ns-q&quot; value=&quot;2&quot; inputmode=&quot;numeric&quot; autocomplete=&quot;off&quot; role=&quot;spinbutton&quot; aria-valuemin=&quot;1&quot; aria-valuemax=&quot;10&quot; aria-valuenow=&quot;2&quot;&gt;&lt;button type=&quot;button&quot; data-d=&quot;1&quot; aria-label=&quot;One more&quot; tabindex=&quot;-1&quot;&gt;+&lt;/button&gt;&lt;/div&gt;&lt;/div&gt;
+    &lt;div class=&quot;ln2&quot;&gt;&lt;label for=&quot;ns-q&quot;&gt;Quantity&lt;/label&gt;&lt;div class=&quot;ns&quot;&gt;&lt;button type=&quot;button&quot; data-d=&quot;-1&quot; aria-label=&quot;One pack fewer&quot; tabindex=&quot;-1&quot;&gt;−&lt;/button&gt;&lt;input id=&quot;ns-q&quot; value=&quot;2&quot; inputmode=&quot;numeric&quot; autocomplete=&quot;off&quot; role=&quot;spinbutton&quot; aria-valuemin=&quot;1&quot; aria-valuemax=&quot;10&quot; aria-valuenow=&quot;2&quot;&gt;&lt;button type=&quot;button&quot; data-d=&quot;1&quot; aria-label=&quot;One more pack&quot; tabindex=&quot;-1&quot;&gt;+&lt;/button&gt;&lt;/div&gt;&lt;/div&gt;
     &lt;p class=&quot;msg&quot; role=&quot;status&quot;&gt;&lt;/p&gt;
     &lt;div class=&quot;tot&quot;&gt;&lt;span&gt;Total&lt;/span&gt;&lt;b&gt;&lt;/b&gt;&lt;/div&gt;
   &lt;/div&gt;</code></pre></div>
@@ -292,6 +293,7 @@ Real key presses in Chromium 158 on Windows, 25 December 2026. Not tested: other
 .s-num .ns button:disabled { color: #a3aab8; background: #f8f9fb; cursor: default; }
 .s-num .ns input { width: 46px; border: 0; border-inline: 1px solid #d6dae1; text-align: center; font: 600 15px var(--body); color: #1f2430; background: #fff; font-variant-numeric: tabular-nums; }
 .s-num .ns input:focus { outline: 2px solid #3557e0; outline-offset: -2px; }
+.s-num .ns button:focus-visible { outline: 2px solid #3557e0; outline-offset: -4px; }
 .s-num .msg { margin: -6px 0 0; min-height: 18px; font-size: 12px; color: #5b6475; text-align: right; }
 .s-num .tot { border-top: 1px solid #e3e6ec; padding-top: 12px; }
 .s-num .tot b { font-size: 17px; font-variant-numeric: tabular-nums; }</code></pre></div>
@@ -330,7 +332,7 @@ export default function App() {
     &lt;&gt;
       &lt;p&gt;&lt;b&gt;Filter coffee, 250 g&lt;/b&gt;&lt;br /&gt;₹320 each&lt;/p&gt;
       &lt;NumberStepper label=&quot;Quantity&quot; min={1} max={10} value={bags} onValueChange={setBags}
-        tooLow=&quot;The smallest order is 1.&quot; tooHigh=&quot;The limit is 10 per order.&quot; /&gt;
+        tooLow=&quot;The smallest order is 1.&quot; tooHigh=&quot;The limit is 10 per order.&quot; lessLabel=&quot;One pack fewer&quot; moreLabel=&quot;One more pack&quot; /&gt;
       &lt;p&gt;Total &lt;b&gt;₹{(bags * 320).toLocaleString('en-IN')}&lt;/b&gt;&lt;/p&gt;
     &lt;/&gt;
   );
@@ -354,15 +356,19 @@ export type NumberStepperProps = Omit&lt;ComponentProps&lt;'input'&gt;, 'value' 
   /** Says why the number was changed to the smallest or the largest one. */
   tooLow?: string;
   tooHigh?: string;
+  /** The names of the two buttons. Say what they change, for example &quot;One pack fewer&quot;. */
+  lessLabel?: string;
+  moreLabel?: string;
 };
 
-export function NumberStepper({ label, min, max, value, defaultValue = min, onValueChange, tooLow = `The smallest number is ${min}.`, tooHigh = `The largest number is ${max}.`, disabled, id, className = '', ...rest }: NumberStepperProps) {
+export function NumberStepper({ label, min, max, value, defaultValue = min, onValueChange, tooLow = `The smallest number is ${min}.`, tooHigh = `The largest number is ${max}.`, lessLabel, moreLabel, disabled, id, className = '', ...rest }: NumberStepperProps) {
   const own = useId();
   const field = id ?? own;
   const [kept, setKept] = useState(defaultValue);
   const [draft, setDraft] = useState&lt;string | null&gt;(null);
   const [why, setWhy] = useState('');
   const now = value ?? kept;
+  const what = typeof label === 'string' ? `${label}: ` : '';
 
   // Buttons, typing and arrow keys share this check.
   const set = (wanted: number) =&gt; {
@@ -392,10 +398,10 @@ export function NumberStepper({ label, min, max, value, defaultValue = min, onVa
       &lt;div className=&quot;ln2&quot;&gt;
         &lt;label htmlFor={field}&gt;{label}&lt;/label&gt;
         &lt;div className=&quot;ns&quot;&gt;
-          &lt;button type=&quot;button&quot; aria-label=&quot;One less&quot; tabIndex={-1} disabled={disabled || now &lt;= min} onClick={() =&gt; set(now - 1)}&gt;−&lt;/button&gt;
+          &lt;button type=&quot;button&quot; aria-label={lessLabel ?? `${what}one less`} tabIndex={-1} disabled={disabled || now &lt;= min} onClick={() =&gt; set(now - 1)}&gt;−&lt;/button&gt;
           &lt;input {...rest} id={field} disabled={disabled} inputMode=&quot;numeric&quot; autoComplete=&quot;off&quot; role=&quot;spinbutton&quot; aria-valuemin={min} aria-valuemax={max} aria-valuenow={now}
             aria-describedby={`${field}-m`} value={draft ?? now} onChange={e =&gt; setDraft(e.target.value)} onBlur={e =&gt; { check(); rest.onBlur?.(e); }} onKeyDown={onKeyDown} /&gt;
-          &lt;button type=&quot;button&quot; aria-label=&quot;One more&quot; tabIndex={-1} disabled={disabled || now &gt;= max} onClick={() =&gt; set(now + 1)}&gt;+&lt;/button&gt;
+          &lt;button type=&quot;button&quot; aria-label={moreLabel ?? `${what}one more`} tabIndex={-1} disabled={disabled || now &gt;= max} onClick={() =&gt; set(now + 1)}&gt;+&lt;/button&gt;
         &lt;/div&gt;
       &lt;/div&gt;
       &lt;p className=&quot;msg&quot; id={`${field}-m`} role=&quot;status&quot;&gt;{why || (now &gt;= max ? tooHigh : '')}&lt;/p&gt;
@@ -416,6 +422,7 @@ export function NumberStepper({ label, min, max, value, defaultValue = min, onVa
 .kui-numstep .ns button:disabled { color: #a3aab8; background: #f8f9fb; cursor: default; }
 .kui-numstep .ns input { width: 46px; border: 0; border-inline: 1px solid #d6dae1; text-align: center; font: 600 15px var(--body); color: #1f2430; background: #fff; font-variant-numeric: tabular-nums; }
 .kui-numstep .ns input:focus { outline: 2px solid #3557e0; outline-offset: -2px; }
+.kui-numstep .ns button:focus-visible { outline: 2px solid #3557e0; outline-offset: -4px; }
 .kui-numstep .msg { margin: -6px 0 0; min-height: 18px; font-size: 12px; color: #5b6475; text-align: right; }</code></pre></div>
 <p>This is a React 19 component with TypeScript types. It uses only React and plain CSS. The files are yours, so you can change them.</p>
 </div>
@@ -475,7 +482,7 @@ function breakBar(stage, id, code) {
   const root = document.createElement('div'); root.className = 'brk'; root.innerHTML = '<div class="brk-bar"><button type="button" class="brk-open" aria-expanded="false">Break it</button></div><p class="brk-say" role="status">Put this demo under stress. The result is measured here, in your browser.</p>';
   const open = root.querySelector('button'), line = root.querySelector('p'); let tool = null, menu = null;
   const load = () => window.kuiBreakIt ? 0 : new Promise((ok, no) => { const s = document.createElement('script'); s.src = '/patterns/break-it.js'; s.onload = ok; s.onerror = () => { s.remove(); no(); }; document.head.append(s); });
-  open.addEventListener('click', async () => { if (!tool) { try { await load(); } catch (_) { root.classList.remove('brk-two'); line.textContent = 'This tool did not load. Check the network, then press the button again.'; return; } root.classList.toggle('brk-two', !!menu); tool = tool || window.kuiBreakIt(stage, id, code, root); } tool(open.ariaExpanded !== 'true'); });
+  open.addEventListener('click', async () => { if (!tool) { try { await load(); } catch (_) { root.classList.remove('brk-two'); line.textContent = 'This tool did not load. Check the network, then press the button again.'; return; } root.classList.toggle('brk-two', !!menu); tool = tool || window.kuiBreakIt(stage, id, () => { const c = code(); return { ...c, css: c.css.replace(/@media \(prefers-reduced-transparency:[^{]*\{[\s\S]*?\n\}\n?/g, '') }; }, root); } tool(open.ariaExpanded !== 'true'); });
   return on => { if (!on) { if (tool) tool(false); if (menu) stage.after(menu); root.remove(); return; }
     menu = stage.parentNode.querySelector('.state-menu'); stage.after(root); if (!menu) return; root.prepend(menu); root.classList.add('brk-two');
     /* "Long text" is in this bar, where it works together with the other stresses. The State menu keeps it in the code and in the prompt */

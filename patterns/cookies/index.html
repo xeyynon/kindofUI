@@ -255,15 +255,99 @@ Real key presses in Chromium 158 on Windows, 25 December 2026. Not tested: other
 });</code></pre></div>
 </div>
 <div data-k-fw="React" hidden>
-<p>This card has no React component yet. The file below is a custom element, and you can use it in a React app.</p>
-<div class="k-code"><div class="k-ch"><h3>Install</h3><button type="button" class="k-btn" data-k-copy aria-label="Copy Install">Copy</button></div><pre tabindex="0" role="region" aria-label="Install" class="k-wrap"><code>npx shadcn add https://kindofui.vercel.app/r/cookies.json</code></pre></div>
-<p>Run the command in the folder of your project. It adds one file: <code>src/kindofui/cookies.js</code>. <a href="/parts/cookies.js" download>Or download the file.</a></p>
-<div class="k-code"><div class="k-ch"><h3>Use in React</h3><button type="button" class="k-btn" data-k-copy aria-label="Copy Use in React">Copy</button></div><pre tabindex="0" role="region" aria-label="Use in React" class="k-wrap"><code>import './kindofui/cookies.js';
+<div class="k-code"><div class="k-ch"><h3>Install</h3><button type="button" class="k-btn" data-k-copy aria-label="Copy Install">Copy</button></div><pre tabindex="0" role="region" aria-label="Install" class="k-wrap"><code>npx shadcn add https://kindofui.vercel.app/r/react-cookies.json</code></pre></div>
+<p>Run the command in the folder of your project. It adds two files to src/kindofui/react: cookies.tsx and cookies.css.</p>
+<div class="k-code"><div class="k-ch"><h3>Example</h3><button type="button" class="k-btn" data-k-copy aria-label="Copy Example">Copy</button></div><pre tabindex="0" role="region" aria-label="Example"><code>import { useRef, useState } from 'react';
+import { CookieBanner } from './kindofui/react/cookies';
 
 export default function App() {
-  return &lt;kui-cookies /&gt;;
+  const [open, setOpen] = useState(true);
+  const settings = useRef&lt;HTMLButtonElement&gt;(null);
+  // In your app, keep the answer here, and count visits only after a yes.
+  const keep = (accepted: boolean) =&gt; console.info(accepted ? 'Count visits' : 'Count nothing');
+
+  return (
+    &lt;&gt;
+      &lt;CookieBanner open={open} title=&quot;Cookies on this site&quot; onAnswer={keep} onClose={() =&gt; setOpen(false)} returnTo={settings} texts={{
+        accept: 'Accept counting', reject: 'Reject counting',
+        accepted: 'You accepted the counting of visits. You can change this at the end of each page, under Cookie settings.',
+        rejected: 'You rejected the counting of visits. We set only the cookie for the basket. You can change this at the end of each page, under Cookie settings.'
+      }}&gt;We need one cookie for your basket. May we also count visits? The numbers show us which pages are hard to use.&lt;/CookieBanner&gt;
+      &lt;h2&gt;Ladder Street Bakery&lt;/h2&gt;
+      &lt;p&gt;Rye bread, baked at 5 AM. Order by 8 PM and collect it the next morning.&lt;/p&gt;
+      &lt;button type=&quot;button&quot; ref={settings} onClick={() =&gt; setOpen(true)}&gt;Cookie settings&lt;/button&gt;
+    &lt;/&gt;
+  );
 }</code></pre></div>
-<p>This is a custom element: one file that makes a new HTML tag. The text and data are fixed until you edit the file. The CSS of your page does not style the parts inside it. A value that a person enters does not go out with your form.</p>
+<div class="k-code"><div class="k-ch"><h3>cookies.tsx</h3><button type="button" class="k-btn" data-k-copy aria-label="Copy cookies.tsx">Copy</button></div><pre tabindex="0" role="region" aria-label="cookies.tsx"><code>// Cookie banner, from kindofui: https://kindofui.vercel.app/patterns/cookies
+// SPDX-License-Identifier: MIT-0
+'use client';
+import { useEffect, useRef, useState } from 'react';
+import type { ComponentProps, ReactNode, RefObject } from 'react';
+import './cookies.css';
+
+const TEXTS = { accept: 'Accept', reject: 'Reject', accepted: 'You accepted.', rejected: 'You rejected.', hide: 'Hide this message' };
+
+export type CookieBannerProps = Omit&lt;ComponentProps&lt;'div'&gt;, 'title'&gt; &amp; {
+  /** Open it until people have an answer in your store, and again from the cookie settings. */
+  open: boolean;
+  title: string;
+  /** What you want to do, and why. */
+  children: ReactNode;
+  /** Runs at once when people press a button. Keep the answer, and set no other cookie before it. */
+  onAnswer: (accepted: boolean) =&gt; void;
+  /** Runs when people hide the message after their answer. */
+  onClose: () =&gt; void;
+  /** The button for the cookie settings. It gets the focus when the message closes. */
+  returnTo?: RefObject&lt;HTMLElement | null&gt;;
+  /** Your own words. Say exactly what people accept, and where they can change it later. */
+  texts?: Partial&lt;typeof TEXTS&gt;;
+};
+
+/** Two equal buttons, and nothing is chosen in advance. The page stays free. After the answer, a message says what happens now. */
+export function CookieBanner({ open, title, children, onAnswer, onClose, returnTo, texts, className = '', ...rest }: CookieBannerProps) {
+  const t = { ...TEXTS, ...texts }, [answer, setAnswer] = useState&lt;boolean&gt;(), message = useRef&lt;HTMLParagraphElement&gt;(null), accept = useRef&lt;HTMLButtonElement&gt;(null), again = useRef(false);
+
+  useEffect(() =&gt; { if (answer !== undefined) message.current?.focus({ preventScroll: true }); }, [answer]);
+  // The focus moves only when people open the question again, not when the page loads.
+  useEffect(() =&gt; { if (open &amp;&amp; again.current) accept.current?.focus(); }, [open]);
+
+  if (!open) return null;
+  const choose = (yes: boolean) =&gt; { setAnswer(yes); onAnswer(yes); };
+  const hide = () =&gt; { again.current = true; setAnswer(undefined); onClose(); returnTo?.current?.focus(); };
+
+  return (
+    &lt;div {...rest} className={`kui-cookies ${className}`.trim()}&gt;
+      &lt;div className=&quot;bn&quot; role=&quot;region&quot; aria-label={title}&gt;
+        {answer === undefined ? &lt;&gt;
+          &lt;b&gt;{title}&lt;/b&gt;&lt;div className=&quot;tx&quot;&gt;{children}&lt;/div&gt;
+          &lt;div className=&quot;r&quot;&gt;&lt;button type=&quot;button&quot; ref={accept} onClick={() =&gt; choose(true)}&gt;{t.accept}&lt;/button&gt;&lt;button type=&quot;button&quot; onClick={() =&gt; choose(false)}&gt;{t.reject}&lt;/button&gt;&lt;/div&gt;
+        &lt;/&gt; : &lt;&gt;
+          &lt;p tabIndex={-1} ref={message}&gt;{answer ? t.accepted : t.rejected}&lt;/p&gt;
+          &lt;div className=&quot;r&quot;&gt;&lt;button type=&quot;button&quot; onClick={hide}&gt;{t.hide}&lt;/button&gt;&lt;/div&gt;
+        &lt;/&gt;}
+      &lt;/div&gt;
+    &lt;/div&gt;
+  );
+}</code></pre></div>
+<div class="k-code"><div class="k-ch"><h3>cookies.css</h3><button type="button" class="k-btn" data-k-copy aria-label="Copy cookies.css">Copy</button></div><pre tabindex="0" role="region" aria-label="cookies.css"><code>/* Cookie banner, from kindofui: https://kindofui.vercel.app/patterns/cookies
+   SPDX-License-Identifier: MIT-0 */
+.kui-cookies { --body: &quot;Figtree&quot;,system-ui,sans-serif; position: relative; font: 15px/1.55 system-ui, sans-serif; color-scheme: light; height: auto; background: #fff; color: #1f2430; font-size: 13px; overflow-wrap: anywhere; display: block; }
+/* fonts used (all on Google Fonts): Figtree */
+.kui-cookies, .kui-cookies *, .kui-cookies *::before, .kui-cookies *::after { box-sizing: border-box; }
+.kui-cookies button { font: inherit; cursor: pointer; }
+.kui-cookies [hidden] { display: none !important; }
+.kui-cookies button { border: 1px solid #868e9c; border-radius: 7px; background: #fff; color: #1f2430; font: 600 12.5px var(--body); min-height: 32px; padding: 3px 11px; cursor: pointer; }
+.kui-cookies button:hover { background: #eef1f6; }
+.kui-cookies .bn { padding: 14px 18px; border-bottom: 1px solid #c3c9d5; background: #f1f3f6; }
+.kui-cookies .bn b { font-size: 15px; }
+.kui-cookies .bn p { max-width: 60ch; margin: 4px 0 10px; line-height: 1.5; }
+.kui-cookies .r { display: flex; flex-wrap: wrap; gap: 8px; }
+.kui-cookies .r button { flex: 0 1 auto; min-height: 36px; padding: 5px 14px; border-color: #1f2430; }
+.kui-cookies .set { min-height: 28px; margin-top: 6px; padding: 0; border: 0; background: none; font-weight: 400; text-decoration: underline; text-underline-offset: 2px; }
+.kui-cookies .set:hover { background: none; text-decoration-thickness: 2px; }
+.kui-cookies .tx { max-width: 60ch; margin: 4px 0 10px; line-height: 1.5; }</code></pre></div>
+<p>This is a React 19 component with TypeScript types. It uses only React and plain CSS. The files are yours, so you can change them.</p>
 </div>
 <div data-k-fw="Vue" hidden>
 <div class="k-code"><div class="k-ch"><h3>Install</h3><button type="button" class="k-btn" data-k-copy aria-label="Copy Install">Copy</button></div><pre tabindex="0" role="region" aria-label="Install" class="k-wrap"><code>npx shadcn add https://kindofui.vercel.app/r/cookies.json</code></pre></div>
@@ -311,7 +395,7 @@ function breakBar(stage, id, code) {
   const root = document.createElement('div'); root.className = 'brk'; root.innerHTML = '<div class="brk-bar"><button type="button" class="brk-open" aria-expanded="false">Break it</button></div><p class="brk-say" role="status">Put this demo under stress. The result is measured here, in your browser.</p>';
   const open = root.querySelector('button'), line = root.querySelector('p'); let tool = null, menu = null;
   const load = () => window.kuiBreakIt ? 0 : new Promise((ok, no) => { const s = document.createElement('script'); s.src = '/patterns/break-it.js'; s.onload = ok; s.onerror = () => { s.remove(); no(); }; document.head.append(s); });
-  open.addEventListener('click', async () => { if (!tool) { try { await load(); } catch (_) { root.classList.remove('brk-two'); line.textContent = 'This tool did not load. Check the network, then press the button again.'; return; } root.classList.toggle('brk-two', !!menu); tool = tool || window.kuiBreakIt(stage, id, code, root); } tool(open.ariaExpanded !== 'true'); });
+  open.addEventListener('click', async () => { if (!tool) { try { await load(); } catch (_) { root.classList.remove('brk-two'); line.textContent = 'This tool did not load. Check the network, then press the button again.'; return; } root.classList.toggle('brk-two', !!menu); tool = tool || window.kuiBreakIt(stage, id, () => { const c = code(); return { ...c, css: c.css.replace(/@media \(prefers-reduced-transparency:[^{]*\{[\s\S]*?\n\}\n?/g, '') }; }, root); } tool(open.ariaExpanded !== 'true'); });
   return on => { if (!on) { if (tool) tool(false); if (menu) stage.after(menu); root.remove(); return; }
     menu = stage.parentNode.querySelector('.state-menu'); stage.after(root); if (!menu) return; root.prepend(menu); root.classList.add('brk-two');
     /* "Long text" is in this bar, where it works together with the other stresses. The State menu keeps it in the code and in the prompt */

@@ -210,7 +210,7 @@ body{margin:0;background:var(--k-bg);color:var(--k-fg);font:400 16px/1.6 Figtree
 <div><dt>Watch out</dt><dd>Interruptions for things that can wait.</dd></div>
 <div><dt>Use something else when</dt><dd><ul><li>The message can wait: <a href="/patterns/inlinestatus">Inline message vs toast</a></li><li>The task has several steps or a long form: <a href="/patterns/stepper">Stepper / wizard</a></li></ul></dd></div>
 <div><dt>Compared side by side</dt><dd><a href="/guides/ai-approval-or-confirm-dialog">AI approval or confirm dialog?</a></dd></div>
-<div><dt>Make it work for everyone</dt><dd><ul><li>The title of the dialog is also its name in the code. ARIA APG, Dialog (Modal). The demo does this.</li><li>Show Undo long enough for slow readers, and give it role=&quot;status&quot;. Ten seconds is short for some people. WCAG 2.2, Timing Adjustable (2.2.1) and Status Messages (4.1.3). The demo does only part of this.</li></ul></dd></div>
+<div><dt>Make it work for everyone</dt><dd><ul><li>The title of the dialog is also its name in the code. ARIA APG, Dialog (Modal). The demo does this.</li><li>Show Undo long enough for slow readers, and give it role=&quot;status&quot;. Ten seconds is short for some people. WCAG 2.2, Timing Adjustable (2.2.1) and Status Messages (4.1.3). The demo does this.</li></ul></dd></div>
 <div><dt>Seen in</dt><dd>GitHub delete dialogs, Gmail &quot;Message sent · Undo&quot;.</dd></div>
 <div><dt>A picture from a real product</dt><dd><figure class="k-shot"><a href="/pictures/modal-actual.webp"><img src="/pictures/modal-actual.webp" width="700" height="320" loading="lazy" decoding="async" alt="Actual Budget: A small message at the bottom right of a budget table: Welcome to Actual! It has a button, Take the tour, and a cross."><span class="k-sr"> Open the picture at full size</span></a><p data-k-lost hidden>The picture of Actual Budget did not load. You may be offline.</p>
 <figcaption><p><b>Actual Budget 26.12.0.</b> This is the small kind of message: the page around it stays in full color.</p><p class="k-small">We took this picture on 24 Dec 2026 and cropped it. <a href="https://demo.actualbudget.org/" target="_blank" rel="noopener noreferrer">Open Actual Budget<span class="k-sr"> (opens in a new tab)</span></a>. Licence of the code: <a href="https://github.com/actualbudget/actual/blob/master/LICENSE.txt" target="_blank" rel="noopener noreferrer">MIT<span class="k-sr"> (opens in a new tab)</span></a>. Actual Budget has no connection with kindofui.</p></figcaption></figure></dd></div>
@@ -239,7 +239,7 @@ Use something else when:
 - The task has several steps or a long form: Stepper / wizard
 Make it work for everyone:
 - The title of the dialog is also its name in the code. ARIA APG, Dialog (Modal). The demo does this.
-- Show Undo long enough for slow readers, and give it role=&quot;status&quot;. Ten seconds is short for some people. WCAG 2.2, Timing Adjustable (2.2.1) and Status Messages (4.1.3). The demo does only part of this.
+- Show Undo long enough for slow readers, and give it role=&quot;status&quot;. Ten seconds is short for some people. WCAG 2.2, Timing Adjustable (2.2.1) and Status Messages (4.1.3). The demo does this.
 Seen in: GitHub delete dialogs, Gmail &quot;Message sent · Undo&quot;
 Source: Expert advice, Nielsen Norman Group, &quot;Modal &amp; Nonmodal Dialogs: When (&amp; When Not) to Use Them&quot;: &quot;Do not use modal dialogs for nonessential information&quot;. It backs this warning: &quot;Interruptions for things that can wait&quot;. https://www.nngroup.com/articles/modal-nonmodal-dialog/ (quote found on 24 Dec 2026) Platform guide, Apple, &quot;Alerts&quot;: &quot;Avoid displaying alerts for common, undoable actions, even when they’re destructive.&quot; It backs: &quot;For a common action, act at once and offer Undo in the toast&quot;. https://developer.apple.com/design/human-interface-guidelines/alerts (quote found on 24 Dec 2026)
 Browser support: Works in all major browsers (Baseline Widely available). Browsers support every web feature that the site found in this code.
@@ -313,7 +313,10 @@ Real key presses in Chromium 158 on Windows, 25 December 2026. Not tested: other
     if(e.key==='Tab'){const f=[...moDlg.querySelectorAll('button')],i=f.indexOf(document.activeElement);if(e.shiftKey&amp;&amp;i&lt;=0){e.preventDefault();f[f.length-1].focus()}else if(!e.shiftKey&amp;&amp;i===f.length-1){e.preventDefault();f[0].focus()}}});
   const moHide=()=&gt;{clearTimeout(tt);const had=toast.contains(document.activeElement);toast.hidden=true;if(had)moOpen.focus()};
   const moUndo=$('#mo-undo'),moMsg=toast.firstChild;
-  $('#mo-del').addEventListener('click',()=&gt;{ov.hidden=true;moDlg.removeAttribute('aria-modal');moMsg.nodeValue='Project deleted';moUndo.hidden=false;toast.hidden=false;moUndo.focus();clearTimeout(tt);tt=setTimeout(moHide,10000)});
+  $('#mo-del').addEventListener('click',()=&gt;{ov.hidden=true;moDlg.removeAttribute('aria-modal');moMsg.nodeValue='Project deleted';moUndo.hidden=false;toast.hidden=false;moUndo.focus()});
+  const moWait=()=&gt;{if(moUndo.hidden)return;clearTimeout(tt);if(!toast.hidden&amp;&amp;!toast.matches(':hover')&amp;&amp;!toast.contains(document.activeElement))tt=setTimeout(moHide,10000)};   // the 10 seconds stand still while the focus or the pointer is on the message
+  toast.addEventListener('pointerenter',()=&gt;{if(!moUndo.hidden)clearTimeout(tt)});toast.addEventListener('pointerleave',moWait);toast.addEventListener('focusout',()=&gt;setTimeout(moWait));
+  moUndo.addEventListener('click',()=&gt;{clearTimeout(tt);moMsg.nodeValue='Project restored';moOpen.focus();moUndo.hidden=true;tt=setTimeout(()=&gt;{toast.hidden=true},4000)});   // R-12: Undo says what happened in the same status toast, then focus returns to the button that started it
 });</code></pre></div>
 </div>
 <div data-k-fw="React" hidden>
@@ -498,7 +501,10 @@ document.querySelectorAll('.s-modal:not([data-started])').forEach(demo => {
     if(e.key==='Tab'){const f=[...moDlg.querySelectorAll('button')],i=f.indexOf(document.activeElement);if(e.shiftKey&&i<=0){e.preventDefault();f[f.length-1].focus()}else if(!e.shiftKey&&i===f.length-1){e.preventDefault();f[0].focus()}}});
   const moHide=()=>{clearTimeout(tt);const had=toast.contains(document.activeElement);toast.hidden=true;if(had)moOpen.focus()};
   const moUndo=$('#mo-undo'),moMsg=toast.firstChild;
-  $('#mo-del').addEventListener('click',()=>{ov.hidden=true;moDlg.removeAttribute('aria-modal');moMsg.nodeValue='Project deleted';moUndo.hidden=false;toast.hidden=false;moUndo.focus();clearTimeout(tt);tt=setTimeout(moHide,10000)});
+  $('#mo-del').addEventListener('click',()=>{ov.hidden=true;moDlg.removeAttribute('aria-modal');moMsg.nodeValue='Project deleted';moUndo.hidden=false;toast.hidden=false;moUndo.focus()});
+  const moWait=()=>{if(moUndo.hidden)return;clearTimeout(tt);if(!toast.hidden&&!toast.matches(':hover')&&!toast.contains(document.activeElement))tt=setTimeout(moHide,10000)};   // the 10 seconds stand still while the focus or the pointer is on the message
+  toast.addEventListener('pointerenter',()=>{if(!moUndo.hidden)clearTimeout(tt)});toast.addEventListener('pointerleave',moWait);toast.addEventListener('focusout',()=>setTimeout(moWait));
+  moUndo.addEventListener('click',()=>{clearTimeout(tt);moMsg.nodeValue='Project restored';moOpen.focus();moUndo.hidden=true;tt=setTimeout(()=>{toast.hidden=true},4000)});   // R-12: Undo says what happened in the same status toast, then focus returns to the button that started it
 });
 </script>
 <script>
@@ -510,7 +516,7 @@ function breakBar(stage, id, code) {
   const root = document.createElement('div'); root.className = 'brk'; root.innerHTML = '<div class="brk-bar"><button type="button" class="brk-open" aria-expanded="false">Break it</button></div><p class="brk-say" role="status">Put this demo under stress. The result is measured here, in your browser.</p>';
   const open = root.querySelector('button'), line = root.querySelector('p'); let tool = null, menu = null;
   const load = () => window.kuiBreakIt ? 0 : new Promise((ok, no) => { const s = document.createElement('script'); s.src = '/patterns/break-it.js'; s.onload = ok; s.onerror = () => { s.remove(); no(); }; document.head.append(s); });
-  open.addEventListener('click', async () => { if (!tool) { try { await load(); } catch (_) { root.classList.remove('brk-two'); line.textContent = 'This tool did not load. Check the network, then press the button again.'; return; } root.classList.toggle('brk-two', !!menu); tool = tool || window.kuiBreakIt(stage, id, code, root); } tool(open.ariaExpanded !== 'true'); });
+  open.addEventListener('click', async () => { if (!tool) { try { await load(); } catch (_) { root.classList.remove('brk-two'); line.textContent = 'This tool did not load. Check the network, then press the button again.'; return; } root.classList.toggle('brk-two', !!menu); tool = tool || window.kuiBreakIt(stage, id, () => { const c = code(); return { ...c, css: c.css.replace(/@media \(prefers-reduced-transparency:[^{]*\{[\s\S]*?\n\}\n?/g, '') }; }, root); } tool(open.ariaExpanded !== 'true'); });
   return on => { if (!on) { if (tool) tool(false); if (menu) stage.after(menu); root.remove(); return; }
     menu = stage.parentNode.querySelector('.state-menu'); stage.after(root); if (!menu) return; root.prepend(menu); root.classList.add('brk-two');
     /* "Long text" is in this bar, where it works together with the other stresses. The State menu keeps it in the code and in the prompt */

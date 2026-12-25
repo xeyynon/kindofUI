@@ -27,6 +27,7 @@
 .s-num .ns button:disabled{color:#a3aab8;background:#f8f9fb;cursor:default}
 .s-num .ns input{width:46px;border:0;border-inline:1px solid #d6dae1;text-align:center;font:600 15px var(--body);color:#1f2430;background:#fff;font-variant-numeric:tabular-nums}
 .s-num .ns input:focus{outline:2px solid #3557e0;outline-offset:-2px}
+.s-num .ns button:focus-visible{outline:2px solid #3557e0;outline-offset:-4px}
 .s-num .msg{margin:-6px 0 0;min-height:18px;font-size:12px;color:#5b6475;text-align:right}
 .s-num .tot{border-top:1px solid #e3e6ec;padding-top:12px}
 .s-num .tot b{font-size:17px;font-variant-numeric:tabular-nums}
@@ -99,6 +100,7 @@
 .s-tour .ft .skp{margin-right:auto;border-color:transparent;padding-inline:0}
 .s-tour .ft .nx{background:#1f2430;border-color:#1f2430;color:#fff}
 .s-tour .again{position:absolute;right:14px;bottom:12px}
+.s-tour .vh{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
 @media (prefers-reduced-motion:reduce){.s-tour .hole{transition:none}}
 
 .s-scrim{overflow-wrap:anywhere;background:#f2f3f7;color:#1f2430;padding:12px 16px;font-size:13px}

@@ -120,10 +120,12 @@ document.querySelectorAll('.s-hov:not([data-started])').forEach(demo => {
 
   // hover card: a short wait before it opens and before it closes, so the pointer can move onto it
   (() => { const s = demo; const all = $$('.w', s), st = $('.st', s); let timer;
-    const show = w => { clearTimeout(timer); all.forEach(x => { $('.cd', x).hidden = x !== w; }); };
+    const esc = e => { if (e.key === 'Escape' && all.some(w => !$('.cd', w).hidden)) { e.preventDefault(); e.stopPropagation(); show(null); } };
+      /* the focus can be anywhere while the pointer holds a card open, so the whole page listens then */
+      const show = w => { clearTimeout(timer); all.forEach(x => { $('.cd', x).hidden = x !== w; }); document[w ? 'addEventListener' : 'removeEventListener']('keydown', esc, true); };
     all.forEach(w => { const a = $('a', w); w.addEventListener('mouseenter', () => { clearTimeout(timer); if ($('.cd', w).hidden) timer = setTimeout(() => show(w), 350); }); w.addEventListener('mouseleave', () => { clearTimeout(timer); if (document.activeElement !== a) timer = setTimeout(() => show(null), 300); });
       a.addEventListener('focus', () => show(w)); a.addEventListener('blur', () => show(null)); a.addEventListener('click', e => { e.preventDefault(); st.textContent = `This opens the page of ${a.textContent}.`; }); });
-    s.addEventListener('keydown', e => { if (e.key === 'Escape' && all.some(w => !$('.cd', w).hidden)) { e.preventDefault(); e.stopPropagation(); show(null); } });
+    s.addEventListener('keydown', esc);
   })();
 });
 ```

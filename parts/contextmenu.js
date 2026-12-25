@@ -53,8 +53,9 @@ document.querySelectorAll('.s-ctx:not([data-started])').forEach(demo => {
   // context menu: right-click, a long press, the menu key, Shift and F10 or the button with three dots open the same menu
   (() => { const s = demo; const ul = $('ul', s), mn = $('.mn', s), st = $('[role=status]', s), un = $('.un', s), it = $$('button', mn); let li = null, back = null, hold = 0;
     const btn = x => $('.mo', x), name = x => $('b', x).textContent;
-    const close = focus => { if (mn.hidden) return; mn.hidden = true; li.classList.remove('on'); btn(li).setAttribute('aria-expanded', 'false'); if (focus) btn(li).focus(); };
-    const open = (row, x, y, last) => { close(); li = row; li.classList.add('on'); btn(li).setAttribute('aria-expanded', 'true'); mn.setAttribute('aria-label', 'Actions for ' + name(li)); mn.hidden = false; const r = s.getBoundingClientRect(); mn.style.left = Math.max(8, Math.min(x - r.left, s.clientWidth - mn.offsetWidth - 8)) + 'px'; mn.style.top = Math.max(8, Math.min(y - r.top, s.clientHeight - mn.offsetHeight - 8)) + s.scrollTop + 'px'; it[last ? it.length - 1 : 0].focus({ preventScroll: true }); };
+    const away = e => { const at = e.composedPath()[0]; if (!mn.contains(at) && !(s.contains(at) && at.closest('.mo'))) close(); };   // a press on any place outside the menu closes it
+      const close = focus => { if (mn.hidden) return; mn.hidden = true; document.removeEventListener('pointerdown', away); li.classList.remove('on'); btn(li).setAttribute('aria-expanded', 'false'); if (focus) btn(li).focus(); };
+    const open = (row, x, y, last) => { close(); li = row; li.classList.add('on'); btn(li).setAttribute('aria-expanded', 'true'); mn.setAttribute('aria-label', 'Actions for ' + name(li)); mn.hidden = false; document.addEventListener('pointerdown', away); const r = s.getBoundingClientRect(); mn.style.left = Math.max(8, Math.min(x - r.left, s.clientWidth - mn.offsetWidth - 8)) + 'px'; mn.style.top = Math.max(8, Math.min(y - r.top, s.clientHeight - mn.offsetHeight - 8)) + s.scrollTop + 'px'; it[last ? it.length - 1 : 0].focus({ preventScroll: true }); };
     const under = (row, last) => { const r = btn(row).getBoundingClientRect(); open(row, r.right - 150, r.bottom + 2, last); };
     const wire = row => { btn(row).addEventListener('click', () => !mn.hidden && li === row ? close(true) : under(row)); };
     $$('li', ul).forEach(wire);
@@ -65,7 +66,7 @@ document.querySelectorAll('.s-ctx:not([data-started])').forEach(demo => {
     const act = [() => { keep(`${name(li)} is at the top.`); ul.prepend(li); btn(li).focus(); }, () => { const c = li.cloneNode(true), n = name(li).replace(/(\.\w+)?$/, ' copy$1'); keep(`Made ${n}.`); c.classList.remove('on'); $('b', c).textContent = n; btn(c).setAttribute('aria-label', 'Actions for ' + n); wire(c); li.after(c); btn(c).focus(); }, () => { const n = li.nextElementSibling || li.previousElementSibling; keep(`Deleted ${name(li)}.`); li.remove(); (n ? btn(n) : un).focus(); }];
     it.forEach((b, i) => b.addEventListener('click', () => { close(); act[i](); })); un.addEventListener('click', () => { back(); st.textContent = 'Undone.'; un.hidden = true; btn(li).focus(); });
     mn.addEventListener('keydown', e => { const i = it.indexOf(document.activeElement), n = { ArrowDown: (i + 1) % it.length, ArrowUp: (i + it.length - 1) % it.length, Home: 0, End: it.length - 1 }[e.key]; if (n !== undefined) { e.preventDefault(); it[n].focus(); } else if (e.key === 'Escape') { e.preventDefault(); e.stopPropagation(); close(true); } else if (e.key === 'Tab') close(true); });
-    s.addEventListener('pointerdown', e => { if (!mn.contains(e.target) && !e.target.closest('.mo')) close(); }); s.addEventListener('focusout', e => { if (e.relatedTarget && !mn.contains(e.relatedTarget) && !(li && btn(li) === e.relatedTarget)) close(); });
+     s.addEventListener('focusout', e => { if (e.relatedTarget && !mn.contains(e.relatedTarget) && !(li && btn(li) === e.relatedTarget)) close(); });
   })();
 });
 }
@@ -76,7 +77,9 @@ function own(root, signal) {
   return [
     {
       querySelectorAll: s => root.querySelectorAll(s),
-      get activeElement() { return root.activeElement || document.activeElement; }
+      get activeElement() { return root.activeElement || document.activeElement; },
+      addEventListener: (type, run, options) => document.addEventListener(type, run, { ...(options === true ? { capture: true } : options), signal }),
+      removeEventListener: (type, run, options) => document.removeEventListener(type, run, options)
     },
     (...a) => { const id = signal.aborted ? 0 : setTimeout(...a); timeouts.add(id); return id; }
   ];

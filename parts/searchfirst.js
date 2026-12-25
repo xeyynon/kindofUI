@@ -8,6 +8,7 @@ const html = `
     <div class="sb"><span>⌕</span><input id="sf-in" placeholder="Search recipes, chefs, ingredients" aria-label="Search recipes" autocomplete="off"></div>
     <div class="rc"><small>Recent:</small><button>paneer</button><button>dal makhani</button><button>chai</button></div>
     <ul id="sf-list"></ul>
+    <span class="vh" role="status"></span>
   </div>
 `;
 
@@ -35,6 +36,7 @@ const css = `
 .s-sf li { padding: 5px 10px; border-radius: 6px; display: flex; flex-wrap: wrap; gap: 0 8px; justify-content: space-between; }
 .s-sf li span { color: #6e6e6e; font-size: 10px; }
 .s-sf li:hover { background: #f3f4f7; }
+.s-sf .vh { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
 `;
 
 // The script of the pattern, the same as on its page. Here, "document" is only this copy.
@@ -52,8 +54,9 @@ document.querySelectorAll('.s-sf:not([data-started])').forEach(demo => {
   (() => { const d = [['Paneer butter masala', 'Recipe'], ['Palak paneer', 'Recipe'], ['Paneer', 'Ingredient'], ['Pav bhaji', 'Recipe'], ['Poha', 'Recipe'], ['Masala chai', 'Recipe'], ['Chef Anita Rao', 'Chef'], ['Dal makhani', 'Recipe'], ['Dosa batter', 'Recipe'], ['Chef Rohan Iyer', 'Chef'], ['Peas', 'Ingredient'], ['Quick breakfast ideas', 'Collection']];
     const i = $('#sf-in'), ul = $('#sf-list'); if (!i) return;
     const r = () => { const q = i.value.trim().toLowerCase(); const f = q ? d.filter(x => x[0].toLowerCase().includes(q)).slice(0, 4) : d.slice(0, 3);
-      ul.innerHTML = (q ? '' : '<li style="color:#6e6e6e;font-size:10px">Trending</li>') + (f.length ? f.map(x => `<li><b style="font-weight:500">${x[0]}</b><span>${x[1]}</span></li>`).join('') : '<li style="color:#6e6e6e">No results. Try "paneer" or "chai".</li>'); };
-    i.addEventListener('input', r); $$('.s-sf .rc button').forEach(b => b.addEventListener('click', () => { i.value = b.textContent; r(); i.focus(); })); r();
+      ul.innerHTML = (q ? '' : '<li style="color:#6e6e6e;font-size:10px">Trending</li>') + (f.length ? f.map(x => `<li><b style="font-weight:500">${x[0]}</b><span>${x[1]}</span></li>`).join('') : '<li style="color:#6e6e6e">No results. Try "paneer" or "chai".</li>'); return q ? f.length === 1 ? '1 result' : (f.length || 'No') + ' results' : ''; };
+      const say = $('.s-sf [role=status]'), go = () => { say.textContent = r(); };
+    i.addEventListener('input', go); $$('.s-sf .rc button').forEach(b => b.addEventListener('click', () => { i.value = b.textContent; go(); i.focus(); })); r();
   })();
 });
 }

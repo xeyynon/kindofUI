@@ -1,0 +1,6 @@
+@root { .s-cht: gone; .s-cha: gone; }
+.kui-histogram { min-height: drop; padding: drop; }
+.kui-histogram .up { margin: .6em 0 0 var(--left); }
+.kui-histogram .up .gr b { white-space: nowrap; }
+.kui-histogram .xs b { white-space: nowrap; }
+.kui-histogram .no { font-size: 12px; color: var(--soft); }

@@ -351,8 +351,9 @@ Real key presses in Chromium 158 on Windows, 25 December 2026. Not tested: other
       const to = { ArrowRight: now + 1, ArrowLeft: now - 1, ArrowDown: now + row, ArrowUp: now - row, Home: 0, End: marks().length - 1 }[e.key];
       if (to === undefined || e.ctrlKey || e.metaKey || e.altKey) return; e.preventDefault(); if (to &gt;= 0 &amp;&amp; to &lt; marks().length) go(to, true);
     });
-    new ResizeObserver(([e]) =&gt; { const w = Math.round(e.contentRect.width), z = parseFloat(getComputedStyle(box).fontSize) / 12; if (w &amp;&amp; (w !== wide || z !== scale)) { wide = w; scale = z; paint(); } }).observe(box);
-    paint(); return paint;
+    /* the first drawing already has the right width. Later ones wait for the next frame, because a chart that changes its height inside the observer gives a warning */
+    const fit = () =&gt; { const w = box.clientWidth, z = parseFloat(getComputedStyle(box).fontSize) / 12; if (!w || w === wide &amp;&amp; z === scale) return false; wide = w; scale = z; return true; };
+    fit(); paint(); new ResizeObserver(() =&gt; requestAnimationFrame(() =&gt; { if (fit()) paint(); })).observe(box); return paint;
   }
 
   function chartTicks(max, parts = 5) {
@@ -380,15 +381,191 @@ Real key presses in Chromium 158 on Windows, 25 December 2026. Not tested: other
 });</code></pre></div>
 </div>
 <div data-k-fw="React" hidden>
-<p>This card has no React component yet. The file below is a custom element, and you can use it in a React app.</p>
-<div class="k-code"><div class="k-ch"><h3>Install</h3><button type="button" class="k-btn" data-k-copy aria-label="Copy Install">Copy</button></div><pre tabindex="0" role="region" aria-label="Install" class="k-wrap"><code>npx shadcn add https://kindofui.vercel.app/r/linechart.json</code></pre></div>
-<p>Run the command in the folder of your project. It adds one file: <code>src/kindofui/linechart.js</code>. <a href="/parts/linechart.js" download>Or download the file.</a></p>
-<div class="k-code"><div class="k-ch"><h3>Use in React</h3><button type="button" class="k-btn" data-k-copy aria-label="Copy Use in React">Copy</button></div><pre tabindex="0" role="region" aria-label="Use in React" class="k-wrap"><code>import './kindofui/linechart.js';
+<div class="k-code"><div class="k-ch"><h3>Install</h3><button type="button" class="k-btn" data-k-copy aria-label="Copy Install">Copy</button></div><pre tabindex="0" role="region" aria-label="Install" class="k-wrap"><code>npx shadcn add https://kindofui.vercel.app/r/react-linechart.json</code></pre></div>
+<p>Run the command in the folder of your project. It adds two files to src/kindofui/react: linechart.tsx and linechart.css.</p>
+<div class="k-code"><div class="k-ch"><h3>Example</h3><button type="button" class="k-btn" data-k-copy aria-label="Copy Example">Copy</button></div><pre tabindex="0" role="region" aria-label="Example"><code>import { LineChart } from './kindofui/react/linechart';
+import type { Line } from './kindofui/react/linechart';
+
+const months = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+const libraries = [
+  { name: 'Central', values: [3100, 2950, 3200, 3350, 3400, 3600, 3900, 4100, 3700, 3500, 3450, 3300] },
+  { name: 'Harbour', values: [1200, 1300, 1500, 1750, 2000, 2300, 2600, 2900, 3000, 3150, 3300, 3450] },
+  { name: 'Hill', values: [900, 880, 920, 900, 940, 960, 1000, 980, 950, 930, 940, 920] }
+];
+
+function sentence(shown: Line[]) {
+  const changes = shown.map(l =&gt; ({ name: l.name, first: l.values[0] ?? 0, last: l.values.at(-1) ?? 0 })).sort((a, b) =&gt; Math.abs(b.last - b.first) - Math.abs(a.last - a.first)), most = changes[0];
+  return most ? `${most.name} changed most: from ${most.first.toLocaleString('en')} visits in Jan to ${most.last.toLocaleString('en')} in Dec.` : 'Turn on at least one library.';
+}
 
 export default function App() {
-  return &lt;kui-linechart /&gt;;
+  return (
+    &lt;LineChart title=&quot;Visits to three libraries, per month&quot; note=&quot;Example data&quot; finding={sentence} lines={libraries} times={months} choose=&quot;Libraries in the chart&quot;
+      hint=&quot;Point at a month or tap it to read it. With the keyboard, use the arrow keys.&quot; /&gt;
+  );
 }</code></pre></div>
-<p>This is a custom element: one file that makes a new HTML tag. The text and data are fixed until you edit the file. The CSS of your page does not style the parts inside it. A value that a person enters does not go out with your form.</p>
+<div class="k-code"><div class="k-ch"><h3>linechart.tsx</h3><button type="button" class="k-btn" data-k-copy aria-label="Copy linechart.tsx">Copy</button></div><pre tabindex="0" role="region" aria-label="linechart.tsx"><code>// Line chart, from kindofui: https://kindofui.vercel.app/patterns/linechart
+// SPDX-License-Identifier: MIT-0
+'use client';
+import { useEffect, useId, useRef, useState } from 'react';
+import type { ComponentProps, FocusEvent, KeyboardEvent, PointerEvent, ReactNode } from 'react';
+import './linechart.css';
+
+/** One value for each time. A value that nobody knows is null, never 0. The line has a gap there. */
+export type Line = { name: string; values: readonly (number | null)[] };
+
+export type LineChartProps = Omit&lt;ComponentProps&lt;'div'&gt;, 'title' | 'children'&gt; &amp; {
+  title: ReactNode;
+  /** Small text next to the title, for example the source. */
+  note?: ReactNode;
+  /** One sentence that says what the chart shows. It can depend on the lines that are on. */
+  finding?: ReactNode | ((shown: Line[]) =&gt; ReactNode);
+  /** Your own fields above the chart. */
+  controls?: ReactNode;
+  /** Lines 1 to 3 have a color. More lines have the same colors with dashes. */
+  lines: readonly Line[];
+  /** The names of the times, from left to right. */
+  times: readonly string[];
+  /** The name of the group of checkboxes that turn lines on and off. Without it there are no checkboxes. */
+  choose?: string;
+  /** The axis has 0. Turn this off for values that never come near 0, such as a body temperature. */
+  fromZero?: boolean;
+  /** Comes after each number that people read, for example &quot;visits&quot;. */
+  unit?: string;
+  format?: (value: number) =&gt; string;
+  /** The words for a value of null. */
+  missing?: string;
+  /** The words when all lines are off. */
+  empty?: string;
+  hint?: ReactNode;
+};
+
+const COLORS = ['--c1', '--c2', '--c3'], DASHES = [undefined, '7 5', '2 5'];
+
+/** Round numbers that hold all values, for example 0, 100, 200. */
+function ticks(values: readonly number[], fromZero: boolean, parts = 5) {
+  const most = Math.max(...values), least = Math.min(...values), flat = most === least &amp;&amp; !fromZero ? Math.abs(most) * 0.1 || 1 : 0;
+  const low = fromZero ? Math.min(0, least) : least - flat, high = fromZero ? Math.max(0, most) || (low ? 0 : 1) : most + flat, size = 10 ** Math.floor(Math.log10((high - low) / parts));
+  const step = size * ([1, 2, 5].find(k =&gt; k * size * parts &gt;= high - low) ?? 10), first = Math.floor(low / step + 1e-9), last = Math.ceil(high / step - 1e-9);
+  return Array.from({ length: last - first + 1 }, (_, i) =&gt; Number(((first + i) * step).toPrecision(12)));
+}
+
+/** The width of the box, in units of a twelfth of its text size. The server does not know it, so it starts with a guess. */
+function useWidth() {
+  const ref = useRef&lt;HTMLDivElement&gt;(null), [width, setWidth] = useState(340);
+  useEffect(() =&gt; {
+    const box = ref.current;
+    if (!box) return;
+    const watch = new ResizeObserver(() =&gt; { if (box.clientWidth) setWidth(Math.round(box.clientWidth * 12 / parseFloat(getComputedStyle(box).fontSize))); });
+    watch.observe(box);
+    return () =&gt; watch.disconnect();
+  }, []);
+  return [ref, width] as const;
+}
+
+/** One Tab stop for all marks. The arrow keys, Home and End go from mark to mark. Escape hides the words of a mark. */
+function useMarks(words: readonly string[], row = 1) {
+  const [stop, setStop] = useState(0), [on, setOn] = useState(-1), tab = Math.min(stop, words.length - 1);
+  const find = (e: Element | null) =&gt; Number(e?.closest('[data-mark]')?.getAttribute('data-mark') ?? -1);
+  const held = (box: Element) =&gt; find(box.querySelector('[data-mark]:focus'));
+  const box = {
+    onPointerOver: (e: PointerEvent&lt;HTMLDivElement&gt;) =&gt; { const i = find(e.target as Element); setOn(i &lt; 0 ? held(e.currentTarget) : i); },
+    onPointerLeave: (e: PointerEvent&lt;HTMLDivElement&gt;) =&gt; setOn(held(e.currentTarget)),
+    onFocus: (e: FocusEvent&lt;HTMLDivElement&gt;) =&gt; { const i = find(e.target); if (i &gt;= 0) { setStop(i); setOn(i); } },
+    onBlur: () =&gt; setOn(-1),
+    onKeyDown: (e: KeyboardEvent&lt;HTMLDivElement&gt;) =&gt; {
+      if (e.key === 'Escape') setOn(-1);
+      const keys: Record&lt;string, number&gt; = { ArrowRight: tab + 1, ArrowLeft: tab - 1, ArrowDown: tab + row, ArrowUp: tab - row, Home: 0, End: words.length - 1 }, to = keys[e.key];
+      if (to === undefined || e.ctrlKey || e.metaKey || e.altKey) return;
+      e.preventDefault();
+      e.currentTarget.querySelector&lt;HTMLElement&gt;(`[data-mark=&quot;${to}&quot;]`)?.focus();
+    }
+  };
+  return { on, box, mark: (i: number) =&gt; ({ 'data-mark': i, role: 'img', 'aria-label': words[i], tabIndex: i === tab ? 0 : -1 }) };
+}
+
+/** Each line has its name at its end. A line keeps its color and its scale when another line is off. */
+export function LineChart({ title, note, finding, controls, lines, times, choose, fromZero = true, unit = '', format = n =&gt; n.toLocaleString('en'), missing = 'No value', empty = 'No line is on', hint = 'Point at the chart or tap it to read one time. With the keyboard, use the arrow keys.', className = '', ...rest }: LineChartProps) {
+  const id = useId(), [ref, width] = useWidth(), [off, setOff] = useState&lt;readonly string[]&gt;([]);
+  const all = lines.map((l, i) =&gt; ({ ...l, color: `var(${COLORS[i % 3]})`, dash: DASHES[Math.floor(i / 3) % 3], values: times.map((_, k) =&gt; l.values[k] ?? null) })), shown = all.filter(l =&gt; !off.includes(l.name));
+  const known = all.flatMap(l =&gt; l.values.filter((v): v is number =&gt; v !== null));
+  const { on, box, mark } = useMarks(shown.length &amp;&amp; known.length ? times.map((time, i) =&gt; `${time}: ${shown.map(l =&gt; { const v = l.values[i] ?? null; return `${l.name} ${v === null ? missing : `${format(v)} ${unit}`.trim()}`; }).join(', ')}`) : []);
+
+  const axis = ticks(known.length ? known : [0], fromZero), low = axis[0] ?? 0, high = axis.at(-1) ?? 1;
+  const nameWidth = Math.min(width * 0.35, Math.max(...lines.map(l =&gt; l.name.length), 0) * 6 + 11), cut = (s: string) =&gt; { const room = Math.floor((nameWidth - 8) / 6); return s.length &gt; room ? s.slice(0, room - 1) + '…' : s; };
+  const height = 192, left = Math.max(24, ...axis.map(v =&gt; format(v).length * 6.6 + 7)), right = width - nameWidth, bottom = height - 20, top = 8, gap = times.length &gt; 1 ? (right - left) / (times.length - 1) : right - left;
+  const x = (i: number) =&gt; times.length &gt; 1 ? left + gap * i : (left + right) / 2, y = (v: number) =&gt; bottom - (bottom - top) * (v - low) / (high - low);
+  const draw = (values: Line['values']) =&gt; values.map((v, i) =&gt; v === null ? '' : i &amp;&amp; values[i - 1] != null ? `L${x(i).toFixed(1)} ${y(v).toFixed(1)}` : `M${x(i).toFixed(1)} ${y(v).toFixed(1)}`).join('');
+  const long = Math.max(...times.map(t =&gt; t.length), 0) * 6.4, each = Math.ceil(Math.max(30, long + 8) / gap);
+  // Names that would touch move apart, first down and then up from the bottom.
+  const names = shown.flatMap(l =&gt; { const last = l.values.filter((v): v is number =&gt; v !== null).at(-1); return last === undefined ? [] : [{ name: l.name, y: y(last) }]; }).sort((a, b) =&gt; a.y - b.y);
+  names.forEach((n, i) =&gt; { n.y = Math.max(n.y, (names[i - 1]?.y ?? -Infinity) + 15); });
+  names.reverse().forEach((n, i) =&gt; { n.y = Math.min(n.y, (names[i - 1]?.y ?? height + 7) - 15); });
+
+  return (
+    &lt;div {...rest} className={`kui-linechart ${className}`.trim()}&gt;
+      {controls &amp;&amp; &lt;div className=&quot;ct&quot;&gt;{controls}&lt;/div&gt;}
+      {choose &amp;&amp; &lt;div className=&quot;ct&quot; role=&quot;group&quot; aria-label={choose}&gt;{all.map(l =&gt; (
+        &lt;label key={l.name} className=&quot;ck&quot;&gt;
+          &lt;input type=&quot;checkbox&quot; checked={!off.includes(l.name)} onChange={e =&gt; setOff(e.target.checked ? off.filter(n =&gt; n !== l.name) : [...off, l.name])} /&gt;
+          &lt;svg className=&quot;key&quot; viewBox=&quot;0 0 16 4&quot; aria-hidden=&quot;true&quot;&gt;&lt;path className=&quot;ln&quot; d=&quot;M0 2H16&quot; style={{ stroke: l.color }} strokeDasharray={l.dash} /&gt;&lt;/svg&gt;{l.name}
+        &lt;/label&gt;))}&lt;/div&gt;}
+      &lt;div className=&quot;tt&quot;&gt;&lt;p className=&quot;cp&quot; id={id}&gt;{title}&lt;/p&gt;{note &amp;&amp; &lt;p className=&quot;sub&quot;&gt;{note}&lt;/p&gt;}&lt;/div&gt;
+      {finding &amp;&amp; &lt;p className=&quot;fi&quot; role=&quot;status&quot;&gt;{typeof finding === 'function' ? finding(lines.filter(l =&gt; !off.includes(l.name))) : finding}&lt;/p&gt;}
+      &lt;div ref={ref} className=&quot;pl&quot; role=&quot;group&quot; aria-labelledby={id} {...box}&gt;
+        &lt;svg viewBox={`0 0 ${width} ${height}`}&gt;
+          &lt;g aria-hidden=&quot;true&quot;&gt;
+            {axis.map(v =&gt; &lt;g key={v}&gt;&lt;path className={v === 0 &amp;&amp; low &lt; 0 ? 'gl zero' : 'gl'} d={`M${left} ${y(v)}H${right}`} /&gt;&lt;text x={left - 6} y={y(v) + 4} textAnchor=&quot;end&quot;&gt;{format(v)}&lt;/text&gt;&lt;/g&gt;)}
+            {times.map((t, i) =&gt; i % each === 0 &amp;&amp; &lt;text key={i} x={x(i)} y={height - 3} textAnchor={x(i) &lt; long / 2 ? 'start' : x(i) + long / 2 &gt; width ? 'end' : 'middle'}&gt;{t}&lt;/text&gt;)}
+            {shown.map(l =&gt; &lt;path key={l.name} className=&quot;ln&quot; d={draw(l.values)} style={{ stroke: l.color }} strokeDasharray={l.dash} /&gt;)}
+            {/* A value with no neighbor is a dot, because a line needs two values. */}
+            {shown.flatMap(l =&gt; l.values.map((v, i) =&gt; v !== null &amp;&amp; l.values[i - 1] == null &amp;&amp; l.values[i + 1] == null &amp;&amp; &lt;circle key={l.name + i} r=&quot;3&quot; cx={x(i)} cy={y(v)} style={{ fill: l.color }} /&gt;))}
+            {names.map(n =&gt; &lt;text key={n.name} className=&quot;nm&quot; x={right + 7} y={n.y + 4}&gt;{cut(n.name)}&lt;/text&gt;)}
+          &lt;/g&gt;
+          {shown.length &gt; 0 &amp;&amp; known.length &gt; 0 ? times.map((_, i) =&gt; (
+            &lt;g key={i} {...mark(i)} className={on === i ? 'mk on' : 'mk'}&gt;
+              &lt;rect x={Math.max(x(i) - gap / 2, 0)} y={top} width={Math.min(gap, gap / 2 + left, gap / 2 + nameWidth)} height={bottom - top} fill=&quot;transparent&quot; /&gt;
+              &lt;path className=&quot;cr&quot; d={`M${x(i)} ${top}V${bottom}`} /&gt;
+              {shown.map(l =&gt; { const v = l.values[i] ?? null; return v !== null &amp;&amp; &lt;circle key={l.name} className=&quot;dt&quot; r=&quot;5&quot; cx={x(i)} cy={y(v)} style={{ fill: l.color }} /&gt;; })}
+            &lt;/g&gt;)) : &lt;text x={(left + right) / 2} y={height / 2} textAnchor=&quot;middle&quot;&gt;{all.length &gt; shown.length ? empty : missing}&lt;/text&gt;}
+        &lt;/svg&gt;
+      &lt;/div&gt;
+      &lt;p className=&quot;rd&quot;&gt;{mark(on)['aria-label'] ?? hint}&lt;/p&gt;
+    &lt;/div&gt;
+  );
+}</code></pre></div>
+<div class="k-code"><div class="k-ch"><h3>linechart.css</h3><button type="button" class="k-btn" data-k-copy aria-label="Copy linechart.css">Copy</button></div><pre tabindex="0" role="region" aria-label="linechart.css"><code>/* Line chart, from kindofui: https://kindofui.vercel.app/patterns/linechart
+   SPDX-License-Identifier: MIT-0 */
+.kui-linechart { --body: &quot;Figtree&quot;,system-ui,sans-serif; position: relative; overflow-wrap: break-word; color-scheme: light; --c1: #3b62cc; --c2: #d1621f; --c3: #0c8f79; --rest: #a3abb8; --ink: #1f2430; --soft: #5b6475; --grid: #e3e6ec; height: auto; background: #fff; color: var(--ink); font: 13px/1.4 var(--body); display: flex; flex-direction: column; gap: 8px; }
+/* fonts used (all on Google Fonts): Figtree */
+.kui-linechart, .kui-linechart *, .kui-linechart *::before, .kui-linechart *::after { box-sizing: border-box; }
+.kui-linechart p { margin: 0; }
+.kui-linechart svg { display: block; width: 100%; height: auto; overflow: visible; }
+.kui-linechart .cp { font-weight: 600; font-size: 14px; }
+.kui-linechart .sub { font-size: 12px; color: var(--soft); }
+.kui-linechart .ct { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 14px; }
+.kui-linechart .ck { display: flex; align-items: center; gap: 6px; min-height: 28px; }
+.kui-linechart .ck input { width: 16px; height: 16px; margin: 0; accent-color: #1f2430; }
+.kui-linechart .tt { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: 0 12px; }
+.kui-linechart .fi { font-size: 13px; }
+.kui-linechart .rd { margin-top: auto; padding-top: 6px; border-top: 1px solid var(--grid); font-size: 12px; color: var(--soft); min-height: calc(2.8em + 7px); }
+.kui-linechart .pl { font-size: 12px; line-height: 1.3; min-height: 10em; }
+.kui-linechart .pl text { fill: var(--soft); font-size: 12px; }
+.kui-linechart .pl .nm { fill: var(--ink); }
+.kui-linechart .pl .gl { stroke: var(--grid); stroke-width: 1; }
+.kui-linechart .pl .ln { fill: none; stroke: var(--c1); stroke-width: 2; stroke-linejoin: round; stroke-linecap: round; }
+.kui-linechart .mk { cursor: default; }
+.kui-linechart .mk:focus-visible { outline: 2px solid #1d4ed8; outline-offset: 1px; border-radius: 3px; }
+.kui-linechart .pl { min-height: calc(180px + 1em); }
+.kui-linechart .on .cr { stroke: #868e9c; }
+.kui-linechart .mk .dt, .kui-linechart .mk .cr { opacity: 0; }
+.kui-linechart .mk.on .dt, .kui-linechart .mk.on .cr { opacity: 1; }
+.kui-linechart .dt { stroke: #fff; stroke-width: 2; }
+.kui-linechart:has(.mk.on) .rd { color: var(--ink); }
+.kui-linechart .pl .zero { stroke: #868e9c; }
+.kui-linechart .key { flex: none; width: 16px; height: 4px; }
+.kui-linechart .key .ln { stroke-width: 3; }</code></pre></div>
+<p>This is a React 19 component with TypeScript types. It uses only React and plain CSS. The files are yours, so you can change them.</p>
 </div>
 <div data-k-fw="Vue" hidden>
 <div class="k-code"><div class="k-ch"><h3>Install</h3><button type="button" class="k-btn" data-k-copy aria-label="Copy Install">Copy</button></div><pre tabindex="0" role="region" aria-label="Install" class="k-wrap"><code>npx shadcn add https://kindofui.vercel.app/r/linechart.json</code></pre></div>
@@ -433,8 +610,9 @@ document.querySelectorAll('.s-chline:not([data-started])').forEach(demo => {
       const to = { ArrowRight: now + 1, ArrowLeft: now - 1, ArrowDown: now + row, ArrowUp: now - row, Home: 0, End: marks().length - 1 }[e.key];
       if (to === undefined || e.ctrlKey || e.metaKey || e.altKey) return; e.preventDefault(); if (to >= 0 && to < marks().length) go(to, true);
     });
-    new ResizeObserver(([e]) => { const w = Math.round(e.contentRect.width), z = parseFloat(getComputedStyle(box).fontSize) / 12; if (w && (w !== wide || z !== scale)) { wide = w; scale = z; paint(); } }).observe(box);
-    paint(); return paint;
+    /* the first drawing already has the right width. Later ones wait for the next frame, because a chart that changes its height inside the observer gives a warning */
+    const fit = () => { const w = box.clientWidth, z = parseFloat(getComputedStyle(box).fontSize) / 12; if (!w || w === wide && z === scale) return false; wide = w; scale = z; return true; };
+    fit(); paint(); new ResizeObserver(() => requestAnimationFrame(() => { if (fit()) paint(); })).observe(box); return paint;
   }
 
   function chartTicks(max, parts = 5) {
@@ -470,7 +648,7 @@ function breakBar(stage, id, code) {
   const root = document.createElement('div'); root.className = 'brk'; root.innerHTML = '<div class="brk-bar"><button type="button" class="brk-open" aria-expanded="false">Break it</button></div><p class="brk-say" role="status">Put this demo under stress. The result is measured here, in your browser.</p>';
   const open = root.querySelector('button'), line = root.querySelector('p'); let tool = null, menu = null;
   const load = () => window.kuiBreakIt ? 0 : new Promise((ok, no) => { const s = document.createElement('script'); s.src = '/patterns/break-it.js'; s.onload = ok; s.onerror = () => { s.remove(); no(); }; document.head.append(s); });
-  open.addEventListener('click', async () => { if (!tool) { try { await load(); } catch (_) { root.classList.remove('brk-two'); line.textContent = 'This tool did not load. Check the network, then press the button again.'; return; } root.classList.toggle('brk-two', !!menu); tool = tool || window.kuiBreakIt(stage, id, code, root); } tool(open.ariaExpanded !== 'true'); });
+  open.addEventListener('click', async () => { if (!tool) { try { await load(); } catch (_) { root.classList.remove('brk-two'); line.textContent = 'This tool did not load. Check the network, then press the button again.'; return; } root.classList.toggle('brk-two', !!menu); tool = tool || window.kuiBreakIt(stage, id, () => { const c = code(); return { ...c, css: c.css.replace(/@media \(prefers-reduced-transparency:[^{]*\{[\s\S]*?\n\}\n?/g, '') }; }, root); } tool(open.ariaExpanded !== 'true'); });
   return on => { if (!on) { if (tool) tool(false); if (menu) stage.after(menu); root.remove(); return; }
     menu = stage.parentNode.querySelector('.state-menu'); stage.after(root); if (!menu) return; root.prepend(menu); root.classList.add('brk-two');
     /* "Long text" is in this bar, where it works together with the other stresses. The State menu keeps it in the code and in the prompt */

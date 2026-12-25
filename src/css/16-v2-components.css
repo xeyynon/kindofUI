@@ -23,7 +23,8 @@
 
 .s-fac{overflow-wrap:anywhere;background:#fff;color:#1f2430;display:grid;grid-template-columns:minmax(120px,min-content) minmax(0,1fr);font-size:12px}
 .s-fac .fl{padding:12px;border-right:1px solid #eef0f3;display:grid;grid-auto-rows:max-content;gap:4px;align-content:start}
-.s-fac .fl b{font-size:10px;text-transform:uppercase;letter-spacing:.08em;color:#6e6e6e;margin-top:6px}
+.s-fac fieldset{display:grid;gap:4px;border:0;margin:0;padding:0;min-width:0}
+.s-fac legend{padding:6px 0 0;margin-bottom:4px;font-weight:700;font-size:10px;text-transform:uppercase;letter-spacing:.08em;color:#6e6e6e}
 .s-fac label{display:flex;gap:6px;align-items:center;min-height:20px}
 .s-fac .rs{padding:12px;display:grid;gap:8px;align-content:start;min-width:0}
 .s-fac .ct{display:flex;gap:4px;align-items:center}
@@ -33,6 +34,7 @@
 .s-fac ul{list-style:none;margin:0;padding:0;display:grid;gap:5px}
 .s-fac li{display:flex;flex-wrap:wrap;justify-content:space-between;gap:6px;border:1px solid #eef0f3;border-radius:6px;padding:6px 8px}
 .s-fac li span{color:#6e6e6e;white-space:nowrap}
+.s-fac .ct span{display:flex;gap:4px;align-items:center}
 
 .s-ac{overflow-wrap:anywhere;background:#fff;color:#1f2430;padding:20px;display:grid;gap:6px;align-content:start;font-size:12px}
 .s-ac label{font-weight:600}
@@ -44,6 +46,7 @@
 .s-ac li.on,.s-ac li:hover{background:#eef1ff}
 .s-ac mark{background:none;color:#3557e0;font-weight:700}
 .s-ac small{color:#6e6e6e}
+.s-ac .vh{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
 
 .s-tbl{background:#fff;color:#1f2430;padding:12px;font-size:12px}
 .s-tbl .wrap2{overflow:auto;height:100%;border:1px solid #e9ebf0;border-radius:8px}
@@ -56,6 +59,7 @@
 .s-tbl th[aria-sort="descending"] button::after{content:" ▼";color:#3557e0}
 .s-tbl td{padding:7px 10px;border-bottom:1px solid #f1f2f5;white-space:nowrap}
 .s-tbl tr:hover td{background:#fafbff}
+.s-tbl .vh{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
 
 .s-dnd{overflow-wrap:anywhere;background:#f3f4f7;color:#1f2430;padding:10px 18px 6px;display:grid;gap:6px;align-content:start;font-size:12px}
 .s-dnd ol{list-style:none;margin:0;padding:0;display:grid;gap:4px;counter-reset:n}
@@ -81,6 +85,7 @@
 .s-opt li.pend{color:#6e6e6e}.s-opt li.pend em{color:#6e6e6e}
 .s-opt li.err{border-color:#fecaca;background:#fef2f2}.s-opt li.err em{color:#b91c1c}
 .s-opt li em button{border:0;background:none;color:#3557e0;font-weight:600;font-size:11px;padding:0;margin-left:6px}
+.s-opt .vh{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
 @keyframes fadeIn{from{opacity:0;transform:translateY(-4px)}}
 
 .s-ntf{background:#f3f4f7;color:#1f2430;font-size:12px}
@@ -96,6 +101,7 @@
 .s-ntf .nt i{width:26px;height:26px;border-radius:50%;flex:none;color:#fff;font:700 9px var(--body);font-style:normal;display:grid;place-items:center}
 .s-ntf .nt>span{display:grid;padding-right:14px;min-width:0;overflow-wrap:anywhere}
 .s-ntf small{color:#6e6e6e;font-size:10px}
+.s-ntf .vh{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
 
 .s-tip{background:#fff;color:#1f2430;padding:16px;font-size:12px}
 .s-tip .row{display:flex;gap:4px;align-items:center;border:1px solid #e3e6ec;border-radius:8px;padding:5px;width:max-content;max-width:100%}
@@ -135,6 +141,9 @@
 .s-lazy .im{aspect-ratio:4/3;border-radius:8px;background:#e5e7eb;position:relative;overflow:clip;max-width:100%;display:grid;align-items:end;justify-items:start;padding:5px 6px}
 .s-lazy .im::before{content:"";position:absolute;inset:-12px;background:var(--bg2);filter:blur(12px);opacity:.45;transition:filter .6s,opacity .6s}
 .s-lazy .im.ld::before{filter:blur(0);opacity:1}
+/* two colors, because pictures move under the ring. It is drawn again on top, because the pictures cover the ring of the scroll area */
+.s-lazy .scr:focus-visible{outline:2px solid #1f2430;outline-offset:-6px}
+.s-lazy:has(.scr:focus-visible)::after{content:"";position:absolute;inset:4px;border:2px solid #1f2430;box-shadow:inset 0 0 0 2px #fff;pointer-events:none}
 .s-lazy .im span{position:relative;max-width:100%;overflow-wrap:anywhere;font:10px var(--mono);color:#fff;background:rgba(0,0,0,.65);padding:1px 5px;border-radius:3px}
 .s-lazy .rp{position:absolute;right:12px;bottom:10px;border:1px solid #d6dae1;background:#fff;border-radius:6px;padding:4px 10px;font-size:11px;color:#1f2430}
 
@@ -205,6 +214,7 @@
 .s-set .sw3[aria-pressed="true"]{background:#3557e0}
 .s-set .sw3[aria-pressed="true"]::after{left:18px}
 .s-set .del{border:1px solid #dc2626;background:#fff;color:#dc2626;border-radius:6px;padding:5px 10px;font-weight:600;font-size:11px}
+.s-set .vh{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
 
 .s-rate{overflow-wrap:anywhere;background:#fff;color:#1f2430;padding:16px 18px;display:grid;grid-template-columns:auto 1fr;gap:10px 18px;align-content:safe center;font-size:11px}
 .s-rate .sum{display:grid;justify-items:center;gap:2px}

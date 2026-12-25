@@ -13,6 +13,7 @@ Raw, default-browser look: system serif fonts, blue underlined links, plain tabl
   - You want loud colors and hard shadows: [Neo-brutalism](neobrutal.md)
 - **Make it work for everyone:**
   - Even a plain table needs real header cells, as here. WCAG 2.2, Info and Relationships (1.3.1). The demo does this.
+- **Lowest text contrast in this demo:** 9.3 to 1 (rule: 4.5). Measured with nothing pressed, at 1280 and 390 px, in Chromium 158 on Windows, 25 December 2026.
 - **Seen in:** Craigslist, Hacker News, Berkshire Hathaway, art portfolios
 - **Source (origin):** [Brutalist Websites, Brutalist Websites](https://brutalistwebsites.com/#:~:text=In%20its%20ruggedness%20and%20lack%20of%20concern%20to%20look%20comfortable%20or%20easy%2C%20Brutalism%20can%20be%20seen%20as%20a%20reaction): "In its ruggedness and lack of concern to look comfortable or easy, Brutalism can be seen as a reaction".  Quote found on 2026-12-24.
 - **About the source:** The source tells where this comes from. The advice is our opinion.
@@ -30,6 +31,7 @@ Use something else when:
 - You want loud colors and hard shadows: Neo-brutalism
 Make it work for everyone:
 - Even a plain table needs real header cells, as here. WCAG 2.2, Info and Relationships (1.3.1). The demo does this.
+Lowest text contrast in this demo: 9.3 to 1 (rule: 4.5). Measured with nothing pressed, at 1280 and 390 px, in Chromium 158 on Windows, 25 December 2026.
 Seen in: Craigslist, Hacker News, Berkshire Hathaway, art portfolios
 Source: Origin, Brutalist Websites, "Brutalist Websites": "In its ruggedness and lack of concern to look comfortable or easy, Brutalism can be seen as a reaction". https://brutalistwebsites.com/ (quote found on 24 Dec 2026) The source tells where this comes from. The advice is our opinion.
 Browser support: Works in all major browsers (Baseline Widely available). Browsers support every web feature that the site found in this code.
@@ -53,7 +55,7 @@ Copy and adapt the code. The CSS applies only to this demo. It does not change t
 
 ```html
 <div class="stage s-bru">
-    <h4 role="none">RAW DATA ARCHIVE</h4>
+    <h4>RAW DATA ARCHIVE</h4>
     <a href="#brutal">index</a> | <a href="#brutal">about</a> | <a href="#brutal">contact</a>
     <hr>
     <table><tbody><tr><th>file</th><th>size</th><th>date</th></tr><tr><td><a href="#brutal">report_q3.txt</a></td><td>12 KB</td><td>2026-10-02</td></tr><tr><td><a href="#brutal">notes.txt</a></td><td>3 KB</td><td>2026-09-14</td></tr><tr><td><a href="#brutal">photos/</a></td><td>-</td><td>2026-08-30</td></tr></tbody></table>

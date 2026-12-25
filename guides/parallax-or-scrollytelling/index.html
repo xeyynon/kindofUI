@@ -216,6 +216,8 @@ const css = `
 .s-plx .tx b { font: 800 26px var(--display); text-shadow: 0 2px 8px rgba(0,0,0,.25); }
 .s-plx .tx span { font: 11px var(--mono); }
 .s-plx .sp { height: 520px; }
+.s-plx .scr:focus-visible { outline: 2px solid #1f2430; outline-offset: -6px; }
+.s-plx:has(.scr:focus-visible)::after { content: ""; position: absolute; inset: 4px; border: 2px solid #1f2430; box-shadow: inset 0 0 0 2px #fff; pointer-events: none; }
 
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}}
 `;
@@ -232,8 +234,8 @@ document.querySelectorAll('.s-plx:not([data-started])').forEach(demo => {
   const $ = (s, r = demo) => r.querySelector(s.replace(/#[\w-]+/g, own)), $$ = (s, r = demo) => [...r.querySelectorAll(s.replace(/#[\w-]+/g, own))];
 
   // parallax
-  (() => { const s = $('#plx'); if (!s) return; const ly = $$('#plx [data-f]');
-    s.addEventListener('scroll', () => { const t = s.scrollTop; ly.forEach(l => l.style.transform = `translateY(${t * l.dataset.f}px)`); }, { passive: true });
+  (() => { const s = $('#plx'); if (!s) return; const ly = $$('#plx [data-f]'), calm = matchMedia('(prefers-reduced-motion:reduce)');
+    s.addEventListener('scroll', () => { const t = calm.matches ? 0 : s.scrollTop; ly.forEach(l => l.style.transform = `translateY(${t * l.dataset.f}px)`); }, { passive: true });
   })();
 });
 }
@@ -294,11 +296,15 @@ const css = `
 .s-scrolly .vis { display: grid; place-items: center; border-right: 1px solid #1e293b; }
 .s-scrolly .dot { width: 70px; height: 70px; border-radius: 50%; background: #38bdf8; transition: all .5s; display: grid; place-items: center; font: 700 12px var(--mono); color: #0f172a; }
 .s-scrolly .steps { overflow-y: auto; padding: 0 14px; }
+.s-scrolly .steps:focus-visible { outline: 2px solid #8aa2ff; outline-offset: -6px; }
 .s-scrolly .step { min-height: 200px; display: flex; align-items: center; font-size: 13px; color: #718199; transition: color .3s; }
 .s-scrolly .step.on { color: #fff; }
 .s-scrolly .step:first-child { min-height: 150px; }
 .s-scrolly .step:last-child { min-height: 240px; }
 .s-scrolly .hint { position: absolute; bottom: 8px; left: 0; width: 50%; text-align: center; font: 9.5px var(--mono); color: #718199; }
+@media (prefers-reduced-motion:reduce) {
+  .s-scrolly .dot,.s-scrolly .step { transition: none; }
+}
 
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}}
 `;

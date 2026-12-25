@@ -13,6 +13,7 @@ Solid colors, no shadows, no gradients, no textures. Simple icons and crisp shap
   - The brand must feel soft and playful: [Claymorphism](clay.md)
 - **Make it work for everyone:**
   - Mark what people can press with a border, an underline or a word. There is no shadow to show it. The demo does not do this yet.
+- **Lowest text contrast in this demo:** 4.6 to 1 (rule: 4.5). Measured with nothing pressed, at 1280 and 390 px, in Chromium 158 on Windows, 25 December 2026.
 - **Seen in:** Windows 8 Metro, early iOS 7, Microsoft Office icons
 - **Source (study):** [Nielsen Norman Group, Flat UI Elements Attract Less Attention and Cause Uncertainty](https://www.nngroup.com/articles/flat-ui-less-attention-cause-uncertainty/#:~:text=UIs%20with%20weak%20signifiers%20required%20more%20user%20effort%20than%20strong%20ones): "UIs with weak signifiers required more user effort than strong ones". It backs this warning: "Controls that do not look clickable". Quote found on 2026-12-24.
 - **Browser support:** Works in all major browsers (Baseline Widely available). Browsers support every web feature that the site found in this code.
@@ -29,6 +30,7 @@ Use something else when:
 - The brand must feel soft and playful: Claymorphism
 Make it work for everyone:
 - Mark what people can press with a border, an underline or a word. There is no shadow to show it. The demo does not do this yet.
+Lowest text contrast in this demo: 4.6 to 1 (rule: 4.5). Measured with nothing pressed, at 1280 and 390 px, in Chromium 158 on Windows, 25 December 2026.
 Seen in: Windows 8 Metro, early iOS 7, Microsoft Office icons
 Source: Study, Nielsen Norman Group, "Flat UI Elements Attract Less Attention and Cause Uncertainty": "UIs with weak signifiers required more user effort than strong ones". It backs this warning: "Controls that do not look clickable". https://www.nngroup.com/articles/flat-ui-less-attention-cause-uncertainty/ (quote found on 24 Dec 2026)
 Browser support: Works in all major browsers (Baseline Widely available). Browsers support every web feature that the site found in this code.

@@ -5,7 +5,7 @@
 const html = `
 <div class="stage s-aur">
     <span class="blob b1"></span><span class="blob b2"></span><span class="blob b3"></span>
-    <div class="in"><h4 role="none">Ship faster.</h4><p>Deploy from git in seconds, on every push.</p><button>Get started</button></div>
+    <div class="in"><h4>Ship faster.</h4><p>Deploy from git in seconds, on every push.</p><button>Get started</button></div>
   </div>
 `;
 
@@ -31,6 +31,9 @@ const css = `
 .s-aur h4 { font: 800 32px/1 var(--display); margin: 0; letter-spacing: -.02em; }
 .s-aur p { margin: 0; font-size: 13px; opacity: .8; }
 .s-aur button { border: 0; background: #fff; color: #070b1a; padding: 9px 18px; border-radius: 999px; font-weight: 700; }
+@media (prefers-reduced-motion:reduce) {
+  .s-aur .blob { animation: none; }
+}
 @keyframes drift {
   to{transform:translate(40px,30px) scale(1.15)}
 }

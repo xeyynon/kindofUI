@@ -8,7 +8,7 @@ const html = `
     <p class="tip" style="margin:0">Click Pay three times quickly on each side.</p>
     <div class="two">
       <div class="pane"><span class="cap">Unprotected<small>every click sends an order</small></span><button class="act" type="button" data-k="no">Pay ₹499</button><ol aria-label="Orders created, unprotected"></ol></div>
-      <div class="pane"><span class="cap">Protected<small>pressed at once, repeats ignored</small></span><button class="act" type="button" data-k="yes">Pay ₹499</button><ol aria-label="Orders created, protected"></ol></div>
+      <div class="pane"><span class="cap">Protected<small>pressed at once, repeats ignored</small></span><button class="act" type="button" data-k="yes">Pay ₹499</button><ol aria-label="Orders created, protected"></ol><span class="vh" role="status"></span></div>
     </div>
   </div>
 `;
@@ -36,6 +36,7 @@ const css = `
 .s-dbl ol { margin: 0; padding: 6px 8px 6px 24px; border: 1px solid #e3e6ec; border-radius: 7px; font: 11px/1.5 var(--mono); overflow: auto; min-height: 0; }
 .s-dbl .n { font: 600 11.5px var(--body); }
 .s-dbl .n.bad { color: #b3261e; }
+.s-dbl .vh { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
 `;
 
 // The script of the pattern, the same as on its page. Here, "document" is only this copy.
@@ -47,11 +48,11 @@ document.querySelectorAll('.s-dbl:not([data-started])').forEach(demo => {
   // double submit: three quick clicks on each side, a ledger of orders
   (() => {
     const st = demo;
-    $$('.act', st).forEach(btn => { const ol = btn.nextElementSibling, safe = btn.dataset.k === 'yes'; let n = 0, busy = false;
+    $$('.act', st).forEach(btn => { const ol = btn.nextElementSibling, safe = btn.dataset.k === 'yes'; let n = 0, busy = false; const say = $('[role=status]', st);
       btn.addEventListener('click', () => {
-        if (safe) { if (busy) return; busy = true; btn.setAttribute('aria-disabled', 'true'); btn.textContent = 'Paying…'; }
+        if (safe) { if (busy) return; busy = true; btn.setAttribute('aria-disabled', 'true'); btn.textContent = 'Paying…'; say.textContent = 'Paying'; }
         setTimeout(() => { n++; const li = document.createElement('li'); li.textContent = `Order ${1040 + n}, ₹499 charged`; ol.append(li); ol.setAttribute('aria-label', `${n} orders created`);
-          if (safe) { busy = false; btn.removeAttribute('aria-disabled'); btn.textContent = 'Pay ₹499'; } }, 1500); }); });
+          if (safe) { busy = false; btn.removeAttribute('aria-disabled'); btn.textContent = 'Pay ₹499'; say.textContent = 'Paid. ' + li.textContent; } }, 1500); }); });
   })();
 });
 }

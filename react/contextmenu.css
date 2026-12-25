@@ -1,0 +1,20 @@
+/* Context menu, from kindofui: https://kindofui.vercel.app/patterns/contextmenu
+   SPDX-License-Identifier: MIT-0 */
+.kui-contextmenu { --body: "Figtree",system-ui,sans-serif; position: relative; font: 15px/1.55 system-ui, sans-serif; color-scheme: light; height: auto; background: #fff; color: #1f2430; font-size: 13px; overflow-wrap: anywhere; }
+/* fonts used (all on Google Fonts): Figtree */
+.kui-contextmenu, .kui-contextmenu *, .kui-contextmenu *::before, .kui-contextmenu *::after { box-sizing: border-box; }
+.kui-contextmenu button { font: inherit; cursor: pointer; }
+.kui-contextmenu [hidden] { display: none !important; }
+.kui-contextmenu ul { border-block: 1px solid #d6dae1; margin: 0; padding: 0; list-style: none; -webkit-touch-callout: none; }
+.kui-contextmenu li { display: flex; align-items: center; gap: 8px; padding: 7px 4px 7px 8px; }
+.kui-contextmenu li+li { border-top: 1px solid #e3e6ec; }
+.kui-contextmenu li.on { background: #eef1f6; }
+.kui-contextmenu li span { flex: 1; min-width: 0; display: grid; }
+.kui-contextmenu small { font-size: 12px; color: #5b6475; }
+.kui-contextmenu .mo { flex: none; width: 32px; height: 32px; padding: 0; display: grid; place-items: center; border: 0; border-radius: 6px; background: none; color: #475063; cursor: pointer; }
+.kui-contextmenu .mo:hover { background: #e3e7ee; }
+.kui-contextmenu .mo svg { width: 16px; height: 16px; }
+.kui-contextmenu .mn { position: absolute; z-index: 2; width: max-content; padding: 4px; border: 1px solid #c3c9d5; border-radius: 8px; background: #fff; box-shadow: 0 8px 20px rgba(16,24,40,.16); max-width: min(300px, 100vw - 16px); }
+.kui-contextmenu .mn button { display: block; width: 100%; min-height: 32px; padding: 5px 24px 5px 10px; border: 0; border-radius: 5px; background: none; color: #1f2430; font: 13px var(--body); text-align: left; cursor: pointer; }
+.kui-contextmenu .mn button:hover, .kui-contextmenu .mn button:focus { background: #eef1f6; }
+.kui-contextmenu .mn .del { color: #b42318; }

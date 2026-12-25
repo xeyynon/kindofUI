@@ -1,0 +1,17 @@
+/* Cookie banner, from kindofui: https://kindofui.vercel.app/patterns/cookies
+   SPDX-License-Identifier: MIT-0 */
+.kui-cookies { --body: "Figtree",system-ui,sans-serif; position: relative; font: 15px/1.55 system-ui, sans-serif; color-scheme: light; height: auto; background: #fff; color: #1f2430; font-size: 13px; overflow-wrap: anywhere; display: block; }
+/* fonts used (all on Google Fonts): Figtree */
+.kui-cookies, .kui-cookies *, .kui-cookies *::before, .kui-cookies *::after { box-sizing: border-box; }
+.kui-cookies button { font: inherit; cursor: pointer; }
+.kui-cookies [hidden] { display: none !important; }
+.kui-cookies button { border: 1px solid #868e9c; border-radius: 7px; background: #fff; color: #1f2430; font: 600 12.5px var(--body); min-height: 32px; padding: 3px 11px; cursor: pointer; }
+.kui-cookies button:hover { background: #eef1f6; }
+.kui-cookies .bn { padding: 14px 18px; border-bottom: 1px solid #c3c9d5; background: #f1f3f6; }
+.kui-cookies .bn b { font-size: 15px; }
+.kui-cookies .bn p { max-width: 60ch; margin: 4px 0 10px; line-height: 1.5; }
+.kui-cookies .r { display: flex; flex-wrap: wrap; gap: 8px; }
+.kui-cookies .r button { flex: 0 1 auto; min-height: 36px; padding: 5px 14px; border-color: #1f2430; }
+.kui-cookies .set { min-height: 28px; margin-top: 6px; padding: 0; border: 0; background: none; font-weight: 400; text-decoration: underline; text-underline-offset: 2px; }
+.kui-cookies .set:hover { background: none; text-decoration-thickness: 2px; }
+.kui-cookies .tx { max-width: 60ch; margin: 4px 0 10px; line-height: 1.5; }

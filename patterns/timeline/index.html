@@ -108,6 +108,7 @@ body{margin:0;background:var(--k-bg);color:var(--k-fg);font:400 16px/1.6 Figtree
 .s-tl li.done::before { background: #16a34a; border-color: #16a34a; }
 .s-tl li.cur::before { border-color: #3557e0; box-shadow: 0 0 0 4px rgba(53,87,224,.2); }
 .s-tl li span { font-size: 11px; color: #6e6e6e; }
+.s-tl .vh { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
 </style>
 <style>
 /* ---------- State menu (outside the demo, in the colours of the page) and the parts that a state puts in a demo ---------- */
@@ -176,7 +177,7 @@ div.state-bones i:first-child{width:52%}div.state-bones i{width:18%}
 <h1>Timeline</h1>
 <p class="k-lead">Events in order along a line. Here it is the history of one parcel. The filled dots are events that happened, and the last event is still to come. The design system of the UK Ministry of Justice says not to use a timeline as a progress indicator.</p>
 <div class="k-demo" role="group" aria-label="Live demo: Timeline">
-<div class="stage s-tl"><ol><li class="done"><b>Order placed</b><span>Mon 3 Nov, 10:14 AM</span></li><li class="done"><b>Packed at warehouse</b><span>Mon 3 Nov, 6:40 PM</span></li><li class="done"><b>Shipped</b><span>Tue 4 Nov, 9:05 AM · Tracking 7731 0042</span></li><li class="cur"><b>Out for delivery</b><span>Today, 8:12 AM</span></li><li><b>Delivered</b><span>Expected by 7 PM</span></li></ol></div>
+<div class="stage s-tl"><ol><li class="done"><b><span class="vh">Done: </span>Order placed</b><span>Mon 3 Nov, 10:14 AM</span></li><li class="done"><b><span class="vh">Done: </span>Packed at warehouse</b><span>Mon 3 Nov, 6:40 PM</span></li><li class="done"><b><span class="vh">Done: </span>Shipped</b><span>Tue 4 Nov, 9:05 AM · Tracking 7731 0042</span></li><li class="cur" aria-current="step"><b><span class="vh">Now: </span>Out for delivery</b><span>Today, 8:12 AM</span></li><li><b>Delivered</b><span>Expected by 7 PM</span></li></ol></div>
 
 </div>
 <dl class="k-facts">
@@ -184,7 +185,7 @@ div.state-bones i:first-child{width:52%}div.state-bones i{width:18%}
 <div><dt>Watch out</dt><dd>Steps that people must do now, and things with no date order.</dd></div>
 <div><dt>Use something else when</dt><dd><ul><li>Work moves between stages: <a href="/patterns/kanban">Kanban board</a></li><li>People must do the steps now: <a href="/patterns/stepper">Stepper / wizard</a></li></ul></dd></div>
 <div><dt>Compared side by side</dt><dd><a href="/guides/stepper-or-timeline">Stepper or timeline?</a></dd></div>
-<div><dt>Make it work for everyone</dt><dd><ul><li>Write &quot;done&quot; and &quot;now&quot; in words. The filled dots say it only to people who see them. WCAG 2.2, Info and Relationships (1.3.1). The demo does not do this yet.</li><li>Use an ordered list, because the order has a meaning. WCAG 2.2, Info and Relationships (1.3.1). The demo does this.</li></ul></dd></div>
+<div><dt>Make it work for everyone</dt><dd><ul><li>Write &quot;done&quot; and &quot;now&quot; in words. The filled dots say it only to people who see them. WCAG 2.2, Info and Relationships (1.3.1). The demo does this.</li><li>Use an ordered list, because the order has a meaning. WCAG 2.2, Info and Relationships (1.3.1). The demo does this.</li></ul></dd></div>
 <div><dt>Seen in</dt><dd>GitHub commit history, Linear changelog.</dd></div>
 <div><dt>Source</dt><dd>Platform guide, <a href="https://design-patterns.service.justice.gov.uk/components/timeline/#:~:text=Use%20the%20timeline%20component%20to%20show%20a%20record%20of%20events%20in%20date%20order">UK Ministry of Justice, Timeline</a>: “Use the timeline component to show a record of events in date order.” It backs: “Events in order along a line”. The page also says not to use a timeline as a progress indicator. Quote found on 24 Dec 2026.</dd></div>
 <div><dt>Browser support</dt><dd>Works in all major browsers (Baseline Widely available). Browsers support every web feature that the site found in this code.</dd></div>
@@ -199,7 +200,7 @@ Use something else when:
 - Work moves between stages: Kanban board
 - People must do the steps now: Stepper / wizard
 Make it work for everyone:
-- Write &quot;done&quot; and &quot;now&quot; in words. The filled dots say it only to people who see them. WCAG 2.2, Info and Relationships (1.3.1). The demo does not do this yet.
+- Write &quot;done&quot; and &quot;now&quot; in words. The filled dots say it only to people who see them. WCAG 2.2, Info and Relationships (1.3.1). The demo does this.
 - Use an ordered list, because the order has a meaning. WCAG 2.2, Info and Relationships (1.3.1). The demo does this.
 Seen in: GitHub commit history, Linear changelog
 Source: Platform guide, UK Ministry of Justice, &quot;Timeline&quot;: &quot;Use the timeline component to show a record of events in date order.&quot; It backs: &quot;Events in order along a line&quot;. The page also says not to use a timeline as a progress indicator. https://design-patterns.service.justice.gov.uk/components/timeline/ (quote found on 24 Dec 2026)
@@ -227,7 +228,7 @@ States to build. In each one, the first part must stay on the screen, and the se
 <h2 class="k-h">Code</h2>
 <fieldset class="k-pick" id="k-pick" hidden><legend>Code for</legend><label><input type="radio" name="k-fw" value="HTML" checked><span>HTML</span></label><label><input type="radio" name="k-fw" value="React"><span>React</span></label><label><input type="radio" name="k-fw" value="Vue"><span>Vue</span></label></fieldset>
 <div data-k-fw="HTML">
-<div class="k-code"><div class="k-ch"><h3>HTML</h3><button type="button" class="k-btn" data-k-copy aria-label="Copy HTML">Copy</button></div><pre tabindex="0" role="region" aria-label="HTML"><code>&lt;div class=&quot;stage s-tl&quot;&gt;&lt;ol&gt;&lt;li class=&quot;done&quot;&gt;&lt;b&gt;Order placed&lt;/b&gt;&lt;span&gt;Mon 3 Nov, 10:14 AM&lt;/span&gt;&lt;/li&gt;&lt;li class=&quot;done&quot;&gt;&lt;b&gt;Packed at warehouse&lt;/b&gt;&lt;span&gt;Mon 3 Nov, 6:40 PM&lt;/span&gt;&lt;/li&gt;&lt;li class=&quot;done&quot;&gt;&lt;b&gt;Shipped&lt;/b&gt;&lt;span&gt;Tue 4 Nov, 9:05 AM · Tracking 7731 0042&lt;/span&gt;&lt;/li&gt;&lt;li class=&quot;cur&quot;&gt;&lt;b&gt;Out for delivery&lt;/b&gt;&lt;span&gt;Today, 8:12 AM&lt;/span&gt;&lt;/li&gt;&lt;li&gt;&lt;b&gt;Delivered&lt;/b&gt;&lt;span&gt;Expected by 7 PM&lt;/span&gt;&lt;/li&gt;&lt;/ol&gt;&lt;/div&gt;</code></pre></div>
+<div class="k-code"><div class="k-ch"><h3>HTML</h3><button type="button" class="k-btn" data-k-copy aria-label="Copy HTML">Copy</button></div><pre tabindex="0" role="region" aria-label="HTML"><code>&lt;div class=&quot;stage s-tl&quot;&gt;&lt;ol&gt;&lt;li class=&quot;done&quot;&gt;&lt;b&gt;&lt;span class=&quot;vh&quot;&gt;Done: &lt;/span&gt;Order placed&lt;/b&gt;&lt;span&gt;Mon 3 Nov, 10:14 AM&lt;/span&gt;&lt;/li&gt;&lt;li class=&quot;done&quot;&gt;&lt;b&gt;&lt;span class=&quot;vh&quot;&gt;Done: &lt;/span&gt;Packed at warehouse&lt;/b&gt;&lt;span&gt;Mon 3 Nov, 6:40 PM&lt;/span&gt;&lt;/li&gt;&lt;li class=&quot;done&quot;&gt;&lt;b&gt;&lt;span class=&quot;vh&quot;&gt;Done: &lt;/span&gt;Shipped&lt;/b&gt;&lt;span&gt;Tue 4 Nov, 9:05 AM · Tracking 7731 0042&lt;/span&gt;&lt;/li&gt;&lt;li class=&quot;cur&quot; aria-current=&quot;step&quot;&gt;&lt;b&gt;&lt;span class=&quot;vh&quot;&gt;Now: &lt;/span&gt;Out for delivery&lt;/b&gt;&lt;span&gt;Today, 8:12 AM&lt;/span&gt;&lt;/li&gt;&lt;li&gt;&lt;b&gt;Delivered&lt;/b&gt;&lt;span&gt;Expected by 7 PM&lt;/span&gt;&lt;/li&gt;&lt;/ol&gt;&lt;/div&gt;</code></pre></div>
 <div class="k-code"><div class="k-ch"><h3>CSS</h3><button type="button" class="k-btn" data-k-copy aria-label="Copy CSS">Copy</button></div><pre tabindex="0" role="region" aria-label="CSS"><code>/* the tag styles of your page do not change this demo */
 .s-tl :where(ol, li, b) { all: revert; }
 /* base styles the site gives every demo (scoped to this demo) */
@@ -242,7 +243,8 @@ States to build. In each one, the first part must stay on the screen, and the se
 .s-tl li.done,.s-tl li.cur { color: #1f2430; }
 .s-tl li.done::before { background: #16a34a; border-color: #16a34a; }
 .s-tl li.cur::before { border-color: #3557e0; box-shadow: 0 0 0 4px rgba(53,87,224,.2); }
-.s-tl li span { font-size: 11px; color: #6e6e6e; }</code></pre></div>
+.s-tl li span { font-size: 11px; color: #6e6e6e; }
+.s-tl .vh { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }</code></pre></div>
 <details class="k-more"><summary>Add the states</summary>
 <p>The code above is the normal version. Put this code after it to get the State menu and all its states.</p>
 <div class="k-add"><div class="k-ch"><h3>CSS for the states</h3><button type="button" class="k-btn" data-k-copy aria-label="Copy CSS for the states">Copy</button></div><pre tabindex="0" role="region" aria-label="CSS for the states"><code>/* ---------- State menu (outside the demo, in the colours of the page) and the parts that a state puts in a demo ---------- */
@@ -363,16 +365,18 @@ export type TimelineProps = Omit&lt;ComponentProps&lt;'div'&gt;, 'children'&gt; 
   current: number;
   /** What a screen reader says for a step that is done. The eye sees a green dot. */
   doneLabel?: string;
+  /** The same for the step that runs now. */
+  nowLabel?: string;
 };
 
 /** The steps of one thing in time, from top to bottom. */
-export function Timeline({ steps, current, doneLabel = 'Done', className = '', ...rest }: TimelineProps) {
+export function Timeline({ steps, current, doneLabel = 'Done', nowLabel = 'Now', className = '', ...rest }: TimelineProps) {
   return (
     &lt;div {...rest} className={`kui-timeline ${className}`.trim()}&gt;
       &lt;ol&gt;
         {steps.map((s, i) =&gt; (
           &lt;li key={i} className={i &lt; current ? 'done' : i === current ? 'cur' : undefined} aria-current={i === current ? 'step' : undefined}&gt;
-            &lt;b&gt;{s.title}{i &lt; current &amp;&amp; &lt;em className=&quot;sr&quot;&gt;, {doneLabel}&lt;/em&gt;}&lt;/b&gt;
+            &lt;b&gt;{s.title}{i &lt;= current &amp;&amp; &lt;em className=&quot;sr&quot;&gt;, {i &lt; current ? doneLabel : nowLabel}&lt;/em&gt;}&lt;/b&gt;
             {s.detail &amp;&amp; &lt;span&gt;{s.detail}&lt;/span&gt;}
           &lt;/li&gt;
         ))}
@@ -485,7 +489,7 @@ function breakBar(stage, id, code) {
   const root = document.createElement('div'); root.className = 'brk'; root.innerHTML = '<div class="brk-bar"><button type="button" class="brk-open" aria-expanded="false">Break it</button></div><p class="brk-say" role="status">Put this demo under stress. The result is measured here, in your browser.</p>';
   const open = root.querySelector('button'), line = root.querySelector('p'); let tool = null, menu = null;
   const load = () => window.kuiBreakIt ? 0 : new Promise((ok, no) => { const s = document.createElement('script'); s.src = '/patterns/break-it.js'; s.onload = ok; s.onerror = () => { s.remove(); no(); }; document.head.append(s); });
-  open.addEventListener('click', async () => { if (!tool) { try { await load(); } catch (_) { root.classList.remove('brk-two'); line.textContent = 'This tool did not load. Check the network, then press the button again.'; return; } root.classList.toggle('brk-two', !!menu); tool = tool || window.kuiBreakIt(stage, id, code, root); } tool(open.ariaExpanded !== 'true'); });
+  open.addEventListener('click', async () => { if (!tool) { try { await load(); } catch (_) { root.classList.remove('brk-two'); line.textContent = 'This tool did not load. Check the network, then press the button again.'; return; } root.classList.toggle('brk-two', !!menu); tool = tool || window.kuiBreakIt(stage, id, () => { const c = code(); return { ...c, css: c.css.replace(/@media \(prefers-reduced-transparency:[^{]*\{[\s\S]*?\n\}\n?/g, '') }; }, root); } tool(open.ariaExpanded !== 'true'); });
   return on => { if (!on) { if (tool) tool(false); if (menu) stage.after(menu); root.remove(); return; }
     menu = stage.parentNode.querySelector('.state-menu'); stage.after(root); if (!menu) return; root.prepend(menu); root.classList.add('brk-two');
     /* "Long text" is in this bar, where it works together with the other stresses. The State menu keeps it in the code and in the prompt */

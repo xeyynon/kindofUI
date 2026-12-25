@@ -1,0 +1,25 @@
+{
+ "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+ "name": "react-pullquote",
+ "type": "registry:item",
+ "title": "Pull quote for React",
+ "description": "One strong sentence from the article, shown again in large type. It catches the eye of people who only skim, and it gives a long text a break. The words also stand in the article, close to the large copy. A block quote is different: it is a part of the text, and it stands there only once.",
+ "categories": [
+  "interaction"
+ ],
+ "files": [
+  {
+   "path": "react/pullquote.tsx",
+   "type": "registry:file",
+   "target": "~/src/kindofui/react/pullquote.tsx",
+   "content": "// Pull quote, from kindofui: https://kindofui.vercel.app/patterns/pullquote\n// SPDX-License-Identifier: MIT-0\nimport type { ComponentProps } from 'react';\nimport './pullquote.css';\n\nexport type PullQuoteProps = ComponentProps<'blockquote'> & {\n  /** Set this when the sentence is not in the article itself. Then a screen reader reads it here. */\n  onlyHere?: boolean;\n};\n\n/** One strong sentence from the article, large. It is in the text already, so a screen reader does not read it a second time. Put only text in it, no links. */\nexport function PullQuote({ onlyHere = false, className = '', ...rest }: PullQuoteProps) {\n  return <blockquote aria-hidden={onlyHere ? undefined : true} {...rest} className={`kui-pullquote ${className}`.trim()} />;\n}\n"
+  },
+  {
+   "path": "react/pullquote.css",
+   "type": "registry:file",
+   "target": "~/src/kindofui/react/pullquote.css",
+   "content": "/* Pull quote, from kindofui: https://kindofui.vercel.app/patterns/pullquote\n   SPDX-License-Identifier: MIT-0 */\n.kui-pullquote { --body: \"Figtree\",system-ui,sans-serif; color-scheme: light; font-size: 13px; overflow-wrap: anywhere; margin: 16px 0; padding: 12px 0; border-block: 1px solid #b9b09c; font: italic 23px/1.3 Georgia, serif; color: #7a2e1d; text-wrap: balance; }\n/* fonts used (all on Google Fonts): Figtree */\n.kui-pullquote, .kui-pullquote *, .kui-pullquote *::before, .kui-pullquote *::after { box-sizing: border-box; }\n"
+  }
+ ],
+ "docs": "React 19 and TypeScript. Import from ./kindofui/react/pullquote. Help: https://kindofui.vercel.app/patterns/pullquote"
+}

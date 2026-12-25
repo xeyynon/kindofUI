@@ -12,7 +12,8 @@ The future as people imagined it in the 1950s and 60s: atoms, starbursts, boomer
   - The app is a daily tool: [Flat design](flat.md)
   - You want gold and luxury: [Art Deco](artdeco.md)
 - **Make it work for everyone:**
-  - Stop the atom that turns when people ask for less motion. WCAG 2.2, Pause, Stop, Hide (2.2.2). This site does it for the demo, but the copied code does not.
+  - Stop the atom that turns when people ask for less motion. WCAG 2.2, Pause, Stop, Hide (2.2.2). The demo does this.
+- **Lowest text contrast in this demo:** 4.5 to 1 (rule: 4.5). Measured with nothing pressed, at 1280 and 390 px, in Chromium 158 on Windows, 25 December 2026.
 - **Seen in:** NASA JPL Visions of the Future posters, Fallout, Disneyland Tomorrowland
 - **Source (origin):** [Smithsonian Magazine, Googie: Architecture of the Space Age](https://www.smithsonianmag.com/history/googie-architecture-of-the-space-age-122837470/#:~:text=the%20super%2Daesthetic%20of%201950s%20and): "the super-aesthetic of 1950s and ’60s American retro-futurism". It backs: "The future as people imagined it in the 1950s and 60s". The article is about Googie, a style of buildings. Quote found on 2026-12-24.
 - **About the source:** The source tells where this comes from. The advice is our opinion.
@@ -29,7 +30,8 @@ Use something else when:
 - The app is a daily tool: Flat design
 - You want gold and luxury: Art Deco
 Make it work for everyone:
-- Stop the atom that turns when people ask for less motion. WCAG 2.2, Pause, Stop, Hide (2.2.2). This site does it for the demo, but the copied code does not.
+- Stop the atom that turns when people ask for less motion. WCAG 2.2, Pause, Stop, Hide (2.2.2). The demo does this.
+Lowest text contrast in this demo: 4.5 to 1 (rule: 4.5). Measured with nothing pressed, at 1280 and 390 px, in Chromium 158 on Windows, 25 December 2026.
 Seen in: NASA JPL Visions of the Future posters, Fallout, Disneyland Tomorrowland
 Source: Origin, Smithsonian Magazine, "Googie: Architecture of the Space Age": "the super-aesthetic of 1950s and ’60s American retro-futurism". It backs: "The future as people imagined it in the 1950s and 60s". The article is about Googie, a style of buildings. https://www.smithsonianmag.com/history/googie-architecture-of-the-space-age-122837470/ (quote found on 24 Dec 2026) The source tells where this comes from. The advice is our opinion.
 Browser support: Works in all major browsers (Baseline Widely available). Browsers support every web feature that the site found in this code.
@@ -54,7 +56,7 @@ Copy and adapt the code. Most of the CSS applies only to this demo. Your page sh
 ```html
 <div class="stage s-rf">
     <svg class="atom" viewBox="0 0 120 120" aria-hidden="true"><g fill="none" stroke="#1d3c45" stroke-width="3"><ellipse cx="60" cy="60" rx="54" ry="18"></ellipse><ellipse cx="60" cy="60" rx="54" ry="18" transform="rotate(60 60 60)"></ellipse><ellipse cx="60" cy="60" rx="54" ry="18" transform="rotate(120 60 60)"></ellipse></g><circle cx="60" cy="60" r="10" fill="#e8743b"></circle></svg>
-    <div><small>WORLD'S FAIR · 1962</small><h4 role="none">The Home of Tomorrow</h4><p>Push-button kitchens. Rocket-speed travel. Living, made modern.</p><button>Book a tour</button></div>
+    <div><small>WORLD'S FAIR · 1962</small><h4>The Home of Tomorrow</h4><p>Push-button kitchens. Rocket-speed travel. Living, made modern.</p><button>Book a tour</button></div>
     <span class="star"></span>
   </div>
 ```
@@ -78,6 +80,9 @@ Copy and adapt the code. Most of the CSS applies only to this demo. Your page sh
 .s-rf p { margin: 0 0 10px; font-size: 12px; }
 .s-rf button { border: 0; background: #1f766b; color: #fff; font-weight: 700; padding: 8px 16px; border-radius: 999px 999px 999px 4px; }
 .s-rf .star { position: absolute; right: 18px; top: 18px; width: 40px; height: 40px; background: #e8743b; clip-path: polygon(50% 0,58% 40%,100% 50%,58% 60%,50% 100%,42% 60%,0 50%,42% 40%); }
+@media (prefers-reduced-motion:reduce) {
+  .s-rf .atom { animation: none; }
+}
 @keyframes spin {
   to{transform:rotate(1turn)}
 }

@@ -13,3 +13,4 @@
 .kui-cmdk li { cursor: pointer; }
 .kui-cmdk .ran { margin: 0; min-height: 30px; padding: 6px 14px; border-top: 1px solid #eee; font-size: 12px; color: #5b6475; }
 .kui-cmdk .empty { cursor: default; padding: 10px 14px; color: #6e6e6e; }
+.kui-cmdk .vh { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }

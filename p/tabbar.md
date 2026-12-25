@@ -15,7 +15,7 @@ Three to five main sections pinned to the bottom of a phone screen, within easy 
   - People change the view inside one page: [Tabs & segmented control](tabs.md)
 - **Make it work for everyone:**
   - Write a word under each icon. Many icons mean something else in another app. The demo does this.
-  - Mark the current section with aria-current, not only with color. WCAG 2.2, Use of Color (1.4.1) and Name, Role, Value (4.1.2). The demo does not do this yet.
+  - Mark the current section with aria-current, not only with color. WCAG 2.2, Use of Color (1.4.1) and Name, Role, Value (4.1.2). The demo does this.
 - **Seen in:** Instagram, YouTube, WhatsApp, most iOS apps
 - **Use it in a real product:** [Voyager](https://vger.app/settings). Open it on a phone and press Search in the bar at the bottom. Checked on 2026-12-24.
 - **Source (platform guide):** [Material Design, Navigation bar](https://github.com/material-components/material-components-android/blob/master/docs/components/BottomNavigation.md): "Navigation bars can have three to five destinations." It backs this use: "3 to 5 top-level sections on mobile". Quote found on 2026-12-24.
@@ -35,7 +35,7 @@ Use something else when:
 - People change the view inside one page: Tabs & segmented control
 Make it work for everyone:
 - Write a word under each icon. Many icons mean something else in another app. The demo does this.
-- Mark the current section with aria-current, not only with color. WCAG 2.2, Use of Color (1.4.1) and Name, Role, Value (4.1.2). The demo does not do this yet.
+- Mark the current section with aria-current, not only with color. WCAG 2.2, Use of Color (1.4.1) and Name, Role, Value (4.1.2). The demo does this.
 Seen in: Instagram, YouTube, WhatsApp, most iOS apps
 Source: Platform guide, Material Design, "Navigation bar": "Navigation bars can have three to five destinations." It backs this use: "3 to 5 top-level sections on mobile". https://github.com/material-components/material-components-android/blob/master/docs/components/BottomNavigation.md (quote found on 24 Dec 2026)
 Browser support: Works in all major browsers (Baseline Widely available). Browsers support every web feature that the site found in this code.
@@ -60,11 +60,11 @@ Copy and adapt the code. Most of the CSS applies only to this demo. Your page sh
 ```html
 <div class="stage s-tabbar center">
     <div class="phone" data-tabs="">
-      <div class="scr" data-panel="home"><h5 role="none">Home</h5><div style="height:90px;border-radius:8px;background:linear-gradient(135deg,#f58529,#dd2a7b,#8134af)"></div><div class="ln" style="width:70%"></div></div>
-      <div class="scr" data-panel="search" hidden=""><h5 role="none">Search</h5><div style="border:1px solid #ddd;border-radius:8px;padding:6px;color:#999">Search</div><div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:3px"><div style="aspect-ratio:1;background:#fbcfe8"></div><div style="aspect-ratio:1;background:#bfdbfe"></div><div style="aspect-ratio:1;background:#bbf7d0"></div><div style="aspect-ratio:1;background:#fde68a"></div><div style="aspect-ratio:1;background:#ddd6fe"></div><div style="aspect-ratio:1;background:#fecaca"></div></div></div>
-      <div class="scr" data-panel="add" hidden=""><h5 role="none">New post</h5><div style="height:110px;border:2px dashed #ccc;border-radius:8px;display:grid;place-items:center;color:#999">Add photo</div></div>
-      <div class="scr" data-panel="likes" hidden=""><h5 role="none">Activity</h5><span>Priya liked your photo</span><span>Arjun followed you</span></div>
-      <div class="scr" data-panel="me" hidden=""><h5 role="none">Profile</h5><div style="width:50px;height:50px;border-radius:50%;background:#ddd"></div><span>128 posts · 2.4k followers</span></div>
+      <div class="scr" data-panel="home"><h5>Home</h5><div style="height:90px;border-radius:8px;background:linear-gradient(135deg,#f58529,#dd2a7b,#8134af)"></div><div class="ln" style="width:70%"></div></div>
+      <div class="scr" data-panel="search" hidden=""><h5>Search</h5><div style="border:1px solid #ddd;border-radius:8px;padding:6px;color:#999">Search</div><div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:3px"><div style="aspect-ratio:1;background:#fbcfe8"></div><div style="aspect-ratio:1;background:#bfdbfe"></div><div style="aspect-ratio:1;background:#bbf7d0"></div><div style="aspect-ratio:1;background:#fde68a"></div><div style="aspect-ratio:1;background:#ddd6fe"></div><div style="aspect-ratio:1;background:#fecaca"></div></div></div>
+      <div class="scr" data-panel="add" hidden=""><h5>New post</h5><div style="height:110px;border:2px dashed #ccc;border-radius:8px;display:grid;place-items:center;color:#999">Add photo</div></div>
+      <div class="scr" data-panel="likes" hidden=""><h5>Activity</h5><span>Priya liked your photo</span><span>Arjun followed you</span></div>
+      <div class="scr" data-panel="me" hidden=""><h5>Profile</h5><div style="width:50px;height:50px;border-radius:50%;background:#ddd"></div><span>128 posts · 2.4k followers</span></div>
       <div class="tb">
         <button class="on" data-tab="home" aria-current="true"><span>⌂</span>Home</button><button data-tab="search" aria-current="false"><span>⌕</span>Search</button><button data-tab="add" aria-current="false"><span>＋</span>Post</button><button data-tab="likes" aria-current="false"><span>♡</span>Activity</button><button data-tab="me" aria-current="false"><span>◯</span>Profile</button>
       </div>
@@ -94,6 +94,7 @@ Copy and adapt the code. Most of the CSS applies only to this demo. Your page sh
 .s-tabbar .tb button { flex: 1; min-width: min-content; padding: 0 1px; border: 0; background: none; display: grid; justify-items: center; gap: 1px; font-size: 9px; color: #6b7280; }
 .s-tabbar .tb button span { font-size: 16px; line-height: 1; }
 .s-tabbar .tb button.on { color: #dd2c69; }
+.s-tabbar .tb button:focus-visible { outline: 2px solid #3557e0; outline-offset: -2px; }
 ```
 
 ### JavaScript

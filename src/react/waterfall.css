@@ -1,0 +1,6 @@
+@root { .s-cht: gone; .s-chb: gone; }
+.kui-waterfall { min-height: drop; padding: drop; width: 100%; }
+.kui-waterfall .below .t { border-left: 0; }
+.kui-waterfall .t .zero { top: 0; height: 22px; }
+.kui-waterfall .wf2 small { display: block; font-size: 11px; font-weight: 400; color: var(--soft); }
+.kui-waterfall .ck input:focus-visible { outline: 2px solid #1d4ed8; outline-offset: 2px; }

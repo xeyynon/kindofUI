@@ -387,15 +387,194 @@ Real key presses in Chromium 158 on Windows, 25 December 2026. Not tested: other
 });</code></pre></div>
 </div>
 <div data-k-fw="React" hidden>
-<p>This card has no React component yet. The file below is a custom element, and you can use it in a React app.</p>
-<div class="k-code"><div class="k-ch"><h3>Install</h3><button type="button" class="k-btn" data-k-copy aria-label="Copy Install">Copy</button></div><pre tabindex="0" role="region" aria-label="Install" class="k-wrap"><code>npx shadcn add https://kindofui.vercel.app/r/forecast.json</code></pre></div>
-<p>Run the command in the folder of your project. It adds one file: <code>src/kindofui/forecast.js</code>. <a href="/parts/forecast.js" download>Or download the file.</a></p>
-<div class="k-code"><div class="k-ch"><h3>Use in React</h3><button type="button" class="k-btn" data-k-copy aria-label="Copy Use in React">Copy</button></div><pre tabindex="0" role="region" aria-label="Use in React" class="k-wrap"><code>import './kindofui/forecast.js';
+<div class="k-code"><div class="k-ch"><h3>Install</h3><button type="button" class="k-btn" data-k-copy aria-label="Copy Install">Copy</button></div><pre tabindex="0" role="region" aria-label="Install" class="k-wrap"><code>npx shadcn add https://kindofui.vercel.app/r/react-forecast.json</code></pre></div>
+<p>Run the command in the folder of your project. It adds two files to src/kindofui/react: forecast.tsx and forecast.css.</p>
+<div class="k-code"><div class="k-ch"><h3>Example</h3><button type="button" class="k-btn" data-k-copy aria-label="Copy Example">Copy</button></div><pre tabindex="0" role="region" aria-label="Example"><code>import { useState } from 'react';
+import { ForecastChart } from './kindofui/react/forecast';
+
+const known = [410, 430, 425, 450, 470, 465, 490, 500].map((value, i) =&gt; ({ time: ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug'][i]!, value }));
+const middles = [{ time: 'Sep', middle: 512 }, { time: 'Oct', middle: 524 }, { time: 'Nov', middle: 536 }, { time: 'Dec', middle: 548 }];
+// A simple model: one month ahead, the forecast is wrong by about 15 orders (one standard deviation). That grows with the square root of the months ahead.
+const deviation = 15;
+const choices = [{ sure: 50, times: 0.674, words: '5 of 10' }, { sure: 80, times: 1.282, words: '8 of 10' }, { sure: 95, times: 1.96, words: '19 of 20' }];
 
 export default function App() {
-  return &lt;kui-forecast /&gt;;
+  const [sure, setSure] = useState(80);
+  const choice = choices.find(c =&gt; c.sure === sure)!;
+  const next = middles.map(({ time, middle }, i) =&gt; { const half = choice.times * deviation * Math.sqrt(i + 1); return { time, middle, low: Math.round(middle - half), high: Math.round(middle + half) }; });
+  const last = next.at(-1)!;
+
+  return (
+    &lt;ForecastChart title=&quot;Orders per month&quot; note=&quot;Example data&quot; known={known} next={next} unit=&quot;orders&quot; axis={[350, 450, 550, 650]} labels={4} texts={{ read: 'Read the chart month by month' }}
+      finding={`Plan for ${last.low} to ${last.high} orders in December. If the model is right, ${choice.words} such ranges hold the real number.`} controls={
+        &lt;form onSubmit={e =&gt; e.preventDefault()}&gt;&lt;div className=&quot;lb&quot;&gt;&lt;span aria-hidden=&quot;true&quot;&gt;How sure:&lt;/span&gt;&lt;div className=&quot;sw&quot; role=&quot;radiogroup&quot; aria-label=&quot;How sure the range must be&quot;&gt;
+          {choices.map(c =&gt; &lt;label key={c.sure}&gt;&lt;input type=&quot;radio&quot; name=&quot;sure&quot; checked={sure === c.sure} onChange={() =&gt; setSure(c.sure)} /&gt;&lt;span&gt;{c.sure}%&lt;/span&gt;&lt;/label&gt;)}
+        &lt;/div&gt;&lt;/div&gt;&lt;/form&gt;
+      } /&gt;
+  );
 }</code></pre></div>
-<p>This is a custom element: one file that makes a new HTML tag. The text and data are fixed until you edit the file. The CSS of your page does not style the parts inside it. A value that a person enters does not go out with your form.</p>
+<div class="k-code"><div class="k-ch"><h3>forecast.tsx</h3><button type="button" class="k-btn" data-k-copy aria-label="Copy forecast.tsx">Copy</button></div><pre tabindex="0" role="region" aria-label="forecast.tsx"><code>// Forecast with a range, from kindofui: https://kindofui.vercel.app/patterns/forecast
+// SPDX-License-Identifier: MIT-0
+'use client';
+import { useId, useState } from 'react';
+import type { ChangeEvent, ComponentProps, CSSProperties, PointerEvent, ReactNode } from 'react';
+import './forecast.css';
+
+const TEXTS = {
+  counted: 'Counted', forecast: 'Forecast', /** The name of the slider that reads the chart. */ read: 'Read the chart point by point',
+  known: (time: string, value: string) =&gt; `${time}: ${value}, counted.`,
+  next: (time: string, low: string, high: string, middle: string) =&gt; `${time}: ${low} to ${high}, forecast. Middle: ${middle}.`
+};
+
+export type ForecastChartProps = Omit&lt;ComponentProps&lt;'div'&gt;, 'title' | 'children'&gt; &amp; {
+  title: ReactNode;
+  /** Small text next to the title, for example the source. */
+  note?: ReactNode;
+  /** One sentence that says what the chart shows. */
+  finding?: ReactNode;
+  /** Your own fields above the chart. */
+  controls?: ReactNode;
+  /** What you counted, from the oldest to the newest. Null when nobody knows. */
+  known: readonly { time: string; value: number | null }[];
+  /** What you expect after that. The chart does not work it out. It draws the range that your model gives. */
+  next: readonly { time: string; low: number; middle: number; high: number }[];
+  /** The words after a value, for example &quot;orders&quot;. */
+  unit?: string;
+  /** Your own numbers for the axis, from low to high. The chart takes others when a value does not fit. */
+  axis?: readonly number[];
+  /** How many times stand under the axis. */
+  labels?: number;
+  format?: (value: number) =&gt; string;
+  /** The words for a value of null. */
+  missing?: string;
+  /** Your own words, for example for another language. */
+  texts?: Partial&lt;typeof TEXTS&gt;;
+};
+
+/** Round numbers that hold all values, for example 0, 300, 600, 900. */
+function ticks(values: readonly number[], fromZero = true, parts = 3) {
+  if (!values.length) return [0, 1];
+  const least = Math.min(...values), most = Math.max(...values), flat = most === least &amp;&amp; !fromZero ? Math.abs(most) * 0.1 || 1 : 0;
+  const low = fromZero ? Math.min(0, least) : least - flat, high = fromZero ? Math.max(0, most) || (low ? 0 : 1) : most + flat, size = 10 ** Math.floor(Math.log10((high - low) / parts));
+  const step = size * ([1, 2, 3, 5].find(k =&gt; k * size * parts &gt;= high - low) ?? 10), first = Math.floor(low / step + 1e-9), last = Math.ceil(high / step - 1e-9);
+  return Array.from({ length: last - first + 1 }, (_, i) =&gt; Number(((first + i) * step).toPrecision(12)));
+}
+
+/** One Tab stop: a range input over the plot. The arrow keys, Home, End, the mouse and a finger go from point to point. */
+function useReader(count: number) {
+  const last = Math.max(count - 1, 0), [part, setPart] = useState(1), now = Math.round(part * last), go = (i: number) =&gt; setPart(i / (last || 1));
+  const near = (e: PointerEvent&lt;HTMLDivElement&gt;) =&gt; { const box = e.currentTarget.getBoundingClientRect(); if (box.width) go(Math.max(0, Math.min(last, Math.round((e.clientX - box.left) / box.width * last)))); };
+  const x = (i: number) =&gt; last ? i / last * 100 : 50;
+  return { now, x, plot: { onPointerMove: near, onPointerDown: near }, input: { min: 0, max: last, value: now, onChange: (e: ChangeEvent&lt;HTMLInputElement&gt;) =&gt; go(e.target.valueAsNumber) } };
+}
+
+/** The line, with a gap where a value is missing. */
+const path = (values: readonly (number | null)[], x: (i: number) =&gt; number, y: (v: number) =&gt; number) =&gt; values.map((v, i) =&gt; v === null ? '' : `${i &amp;&amp; values[i - 1] != null ? 'L' : 'M'}${x(i)} ${y(v)}`).join('');
+/** A value with no neighbor is a dot, because a line needs two values. */
+const alone = (values: readonly (number | null)[]) =&gt; values.flatMap((v, i) =&gt; v !== null &amp;&amp; values[i - 1] == null &amp;&amp; values[i + 1] == null ? [[i, v] as const] : []);
+
+/** The places of a few names under the axis, always with the first and the last one. */
+function few(names: readonly string[], most?: number) {
+  const fit = Math.max(2, most ?? Math.min(6, Math.floor(240 / (Math.max(...names.map(n =&gt; n.length), 0) * 6.2 + 10))));
+  return names.length &lt;= fit ? names.map((_, i) =&gt; i) : Array.from({ length: fit }, (_, k) =&gt; Math.floor(k * (names.length - 1) / (fit - 1)));
+}
+/** A long name at an end of the axis stays inside the chart. A very long one ends with dots, and the line below the chart has all of it. */
+const shift = (name: string, i: number, count: number) =&gt; {
+  const cut = name.length &gt; 16 &amp;&amp; count &gt; 1 ? { maxWidth: '48%', overflow: 'hidden', textOverflow: 'ellipsis' } : {};
+  return count &gt; 1 &amp;&amp; i === count - 1 &amp;&amp; name.length &gt; 5 ? { ...cut, transform: 'translateX(calc(-100% + 1em))' } : i === 0 &amp;&amp; count &gt; 1 &amp;&amp; name.length &gt; 10 ? { ...cut, transform: 'translateX(-2.5em)' } : undefined;
+};
+
+/** The room for the numbers next to the plot. */
+const room = (names: readonly string[], least: number) =&gt; `${Math.max(least, 1 + 0.44 * Math.max(0, ...names.map(n =&gt; n.length)))}em`;
+
+export function ForecastChart({ title, note, finding, controls, known, next, unit = '', axis: wish, labels, format = n =&gt; n.toLocaleString('en'), missing = 'No value', texts, className = '', ...rest }: ForecastChartProps) {
+  const t = { ...TEXTS, ...texts }, id = useId(), n = known.length - 1, names = [...known, ...next].map(p =&gt; p.time), { now, x, plot, input } = useReader(names.length);
+  const counted = known.map(p =&gt; p.value), values = [...counted.filter(v =&gt; v !== null), ...next.flatMap(p =&gt; [p.low, p.middle, p.high])], own = wish &amp;&amp; wish.length &gt; 1 &amp;&amp; values.every(v =&gt; v &gt;= wish[0]! &amp;&amp; v &lt;= wish.at(-1)!);
+  const axis = own ? wish : ticks(values, false), low = axis[0] ?? 0, high = axis.at(-1) ?? 1, y = (v: number) =&gt; (high - v) / (high - low) * 100;
+  // The range starts at the last counted value, if there is one.
+  const last = counted[n] ?? null, start = last === null ? [] : [{ i: n, low: last, middle: last, high: last }], range = [...start, ...next.map((p, k) =&gt; ({ i: n + 1 + k, ...p }))];
+  const line = (l: [number, number][]) =&gt; l.map(([i, v], k) =&gt; `${k ? 'L' : 'M'}${x(i)} ${y(v)}`).join(''), area = line([...range.map(p =&gt; [p.i, p.high] as [number, number]), ...range.map(p =&gt; [p.i, p.low] as [number, number]).reverse()]);
+  const amount = (v: string) =&gt; unit ? `${v} ${unit}` : v, say = (i: number) =&gt; {
+    const old = known[i], p = next[i - n - 1];
+    return old ? old.value === null ? `${old.time}: ${missing}` : t.known(old.time, amount(format(old.value))) : p ? t.next(p.time, format(p.low), amount(format(p.high)), format(p.middle)) : missing;
+  }, words = say(now), edge = Math.max(22, Math.min(78, x(n)));
+
+  return (
+    &lt;div {...rest} className={`kui-forecast ${className}`.trim()}&gt;
+      {controls}
+      &lt;div className=&quot;tt&quot;&gt;&lt;p className=&quot;cp&quot; id={id}&gt;{title}&lt;/p&gt;{note &amp;&amp; &lt;p className=&quot;sub&quot;&gt;{note}&lt;/p&gt;}&lt;/div&gt;
+      &lt;div className=&quot;plot&quot; {...plot} style={{ '--at': `${x(now)}%`, '--side': room(axis.map(format), 2.9) } as CSSProperties}&gt;
+        &lt;div className=&quot;dr&quot; aria-hidden=&quot;true&quot;&gt;
+          {axis.map(v =&gt; &lt;i key={v} className=&quot;g&quot; style={{ top: `${y(v)}%` }}&gt;&lt;b&gt;{format(v)}&lt;/b&gt;&lt;/i&gt;)}
+          &lt;svg viewBox=&quot;0 0 100 100&quot; preserveAspectRatio=&quot;none&quot;&gt;{range.length &gt; 1 &amp;&amp; &lt;&gt;&lt;path className=&quot;ar&quot; d={`${area}Z`} /&gt;&lt;path className=&quot;fu&quot; d={line(range.map(p =&gt; [p.i, p.middle]))} /&gt;&lt;/&gt;}&lt;path d={path(counted, x, y)} /&gt;&lt;/svg&gt;
+          {known.length &gt; 0 &amp;&amp; next.length &gt; 0 &amp;&amp; &lt;&gt;&lt;i className={edge === x(n) ? 'now' : 'now in'} style={{ left: `${x(n)}%` }} /&gt;&lt;span className=&quot;n&quot; style={{ right: `${100 - edge}%`, marginRight: 6 }}&gt;{t.counted}&lt;/span&gt;&lt;span className=&quot;n f&quot; style={{ left: `${edge}%`, marginLeft: 6 }}&gt;{t.forecast}&lt;/span&gt;&lt;/&gt;}
+          {range.length === 1 &amp;&amp; last === null &amp;&amp; range.map(p =&gt; &lt;i key={p.i} className=&quot;ra&quot; style={{ left: `${x(p.i)}%`, top: `${y(p.high)}%`, height: `${y(p.low) - y(p.high)}%` }} /&gt;)}
+          {[...alone(counted).filter(([i]) =&gt; i !== n), ...(last === null ? range.slice(0, 1).map(p =&gt; [p.i, p.middle] as const) : [[n, last] as const])].map(([i, v]) =&gt; &lt;i key={i} className=&quot;d&quot; style={{ left: `${x(i)}%`, top: `${y(v)}%` }} /&gt;)}
+          {few(names, labels).map(i =&gt; &lt;span key={i} className={i &amp;&amp; i &lt; names.length - 1 ? 'x o' : 'x'} style={{ left: `${x(i)}%`, ...shift(names[i]!, i, names.length) }}&gt;{names[i]}&lt;/span&gt;)}
+        &lt;/div&gt;
+        {names.length &gt; 0 &amp;&amp; &lt;i className=&quot;cur&quot; /&gt;}
+        &lt;input type=&quot;range&quot; className=&quot;at&quot; aria-label={t.read} aria-describedby={id} aria-valuetext={words} {...input} /&gt;
+      &lt;/div&gt;
+      &lt;p className=&quot;rd&quot;&gt;{words}&lt;/p&gt;
+      {finding &amp;&amp; &lt;p className=&quot;say&quot; role=&quot;status&quot;&gt;{finding}&lt;/p&gt;}
+    &lt;/div&gt;
+  );
+}</code></pre></div>
+<div class="k-code"><div class="k-ch"><h3>forecast.css</h3><button type="button" class="k-btn" data-k-copy aria-label="Copy forecast.css">Copy</button></div><pre tabindex="0" role="region" aria-label="forecast.css"><code>/* Forecast with a range, from kindofui: https://kindofui.vercel.app/patterns/forecast
+   SPDX-License-Identifier: MIT-0 */
+.kui-forecast { --body: &quot;Figtree&quot;,system-ui,sans-serif; position: relative; overflow-wrap: break-word; color-scheme: light; --c1: #3b62cc; --c2: #d1621f; --c3: #0c8f79; --rest: #a3abb8; --ink: #1f2430; --soft: #5b6475; --grid: #e3e6ec; height: auto; background: #fff; color: var(--ink); font: 13px/1.4 var(--body); display: flex; flex-direction: column; gap: 8px; container-type: inline-size; width: 100%; }
+/* fonts used (all on Google Fonts): Figtree */
+.kui-forecast, .kui-forecast *, .kui-forecast *::before, .kui-forecast *::after { box-sizing: border-box; }
+.kui-forecast p { margin: 0; }
+.kui-forecast svg { display: block; width: 100%; height: auto; overflow: visible; }
+.kui-forecast .cp { font-weight: 600; font-size: 14px; }
+.kui-forecast .sub { font-size: 12px; color: var(--soft); }
+.kui-forecast form { display: contents; }
+.kui-forecast .sw { display: flex; flex-wrap: wrap; align-self: flex-start; border: 1px solid #868e9c; border-radius: 8px; overflow: hidden; }
+.kui-forecast .sw label { position: relative; display: flex; }
+.kui-forecast .sw input { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: pointer; }
+.kui-forecast .sw span { min-height: 30px; display: flex; align-items: center; padding: 0 12px; font-weight: 500; }
+.kui-forecast .sw :checked+span { background: var(--ink); color: #fff; forced-color-adjust: none; }
+.kui-forecast .sw :focus-visible+span { outline: 2px solid #1d4ed8; outline-offset: -4px; box-shadow: inset 0 0 0 2px #fff; }
+.kui-forecast i { font-style: normal; }
+.kui-forecast .lb { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 10px; }
+.kui-forecast .tt { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: 0 12px; }
+.kui-forecast .say { margin-top: auto; font-size: 12.5px; }
+.kui-forecast .key { display: flex; flex-wrap: wrap; gap: 2px 14px; font-size: 12px; }
+.kui-forecast .key i { width: 12px; height: 12px; border-radius: 3px; background: var(--rest); forced-color-adjust: none; }
+.kui-forecast .plot { position: relative; isolation: isolate; height: 9.5em; margin: .5em 1em 1.7em 2.9em; touch-action: pan-y; margin-left: var(--side); }
+.kui-forecast .dr, .kui-forecast .dr svg { position: absolute; inset: 0; width: 100%; height: 100%; }
+.kui-forecast .plot .dr { z-index: 1; }
+.kui-forecast .dr path { fill: none; stroke-width: 2px; stroke-linejoin: round; vector-effect: non-scaling-stroke; }
+.kui-forecast .g { position: absolute; left: -.7em; right: -.7em; border-top: 1px solid var(--grid); }
+.kui-forecast :is(.g b,.x) { position: absolute; font-weight: 400; font-size: 11px; line-height: 1.4; color: var(--soft); white-space: nowrap; }
+.kui-forecast .g b { right: 100%; top: -.75em; padding-right: 4px; }
+.kui-forecast .x { top: calc(100% + .6em); transform: translateX(-50%); }
+.kui-forecast .d { position: absolute; width: 12px; height: 12px; margin: -6px; border: 2px solid #fff; border-radius: 50%; }
+.kui-forecast .n { position: absolute; font-size: 12px; line-height: 1.3; white-space: nowrap; }
+.kui-forecast .cur { position: absolute; top: 0; bottom: 0; left: var(--at); border-left: 1px solid var(--soft); pointer-events: none; }
+.kui-forecast .at { position: absolute; inset: -6px -.7em; width: auto; height: auto; margin: 0; appearance: none; -webkit-appearance: none; background: none; border-radius: 4px; pointer-events: none; z-index: 2; }
+.kui-forecast .at::-webkit-slider-thumb { -webkit-appearance: none; width: 1px; height: 1px; }
+.kui-forecast .at::-moz-range-thumb { width: 1px; height: 1px; border: 0; background: none; }
+.kui-forecast .at::-moz-range-track { background: none; }
+.kui-forecast .at:focus-visible { outline: 2px solid #1d4ed8; outline-offset: 1px; }
+.kui-forecast .rd { min-height: 1.4em; font-size: 12.5px; font-variant-numeric: tabular-nums; }
+.kui-forecast .plot { margin-top: 1.4em; }
+.kui-forecast .n { bottom: 100%; }
+.kui-forecast .now { top: -1.2em!important; }
+.kui-forecast .dr .ar { stroke: none; fill: var(--c1); fill-opacity: .2; }
+.kui-forecast .dr path { stroke: var(--c1); }
+.kui-forecast .dr .fu { stroke-opacity: .55; }
+.kui-forecast .now { position: absolute; top: 0; bottom: 0; border-left: 1px solid var(--soft); }
+.kui-forecast .d { background: var(--c1); }
+@container (max-width:14em) {
+  .kui-forecast .o { display: none; }
+  .kui-forecast .n:not(.f) { display: none; }
+  .kui-forecast .f { left: auto!important; right: -1em; }
+}
+.kui-forecast .ra { position: absolute; width: 14px; margin-left: -7px; background: var(--c1); opacity: .2; }
+.kui-forecast .dr .now.in { top: 0!important; }</code></pre></div>
+<p>This is a React 19 component with TypeScript types. It uses only React and plain CSS. The files are yours, so you can change them.</p>
 </div>
 <div data-k-fw="Vue" hidden>
 <div class="k-code"><div class="k-ch"><h3>Install</h3><button type="button" class="k-btn" data-k-copy aria-label="Copy Install">Copy</button></div><pre tabindex="0" role="region" aria-label="Install" class="k-wrap"><code>npx shadcn add https://kindofui.vercel.app/r/forecast.json</code></pre></div>
@@ -454,7 +633,7 @@ function breakBar(stage, id, code) {
   const root = document.createElement('div'); root.className = 'brk'; root.innerHTML = '<div class="brk-bar"><button type="button" class="brk-open" aria-expanded="false">Break it</button></div><p class="brk-say" role="status">Put this demo under stress. The result is measured here, in your browser.</p>';
   const open = root.querySelector('button'), line = root.querySelector('p'); let tool = null, menu = null;
   const load = () => window.kuiBreakIt ? 0 : new Promise((ok, no) => { const s = document.createElement('script'); s.src = '/patterns/break-it.js'; s.onload = ok; s.onerror = () => { s.remove(); no(); }; document.head.append(s); });
-  open.addEventListener('click', async () => { if (!tool) { try { await load(); } catch (_) { root.classList.remove('brk-two'); line.textContent = 'This tool did not load. Check the network, then press the button again.'; return; } root.classList.toggle('brk-two', !!menu); tool = tool || window.kuiBreakIt(stage, id, code, root); } tool(open.ariaExpanded !== 'true'); });
+  open.addEventListener('click', async () => { if (!tool) { try { await load(); } catch (_) { root.classList.remove('brk-two'); line.textContent = 'This tool did not load. Check the network, then press the button again.'; return; } root.classList.toggle('brk-two', !!menu); tool = tool || window.kuiBreakIt(stage, id, () => { const c = code(); return { ...c, css: c.css.replace(/@media \(prefers-reduced-transparency:[^{]*\{[\s\S]*?\n\}\n?/g, '') }; }, root); } tool(open.ariaExpanded !== 'true'); });
   return on => { if (!on) { if (tool) tool(false); if (menu) stage.after(menu); root.remove(); return; }
     menu = stage.parentNode.querySelector('.state-menu'); stage.after(root); if (!menu) return; root.prepend(menu); root.classList.add('brk-two');
     /* "Long text" is in this bar, where it works together with the other stresses. The State menu keeps it in the code and in the prompt */

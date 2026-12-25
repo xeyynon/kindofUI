@@ -4,7 +4,7 @@
 {
 const html = `
 <div class="stage s-illus">
-    <div><h4 role="none">Send emails people actually open</h4><p>Templates, scheduling and reports in one place.</p><button>Try it free</button></div>
+    <div><h4>Send emails people actually open</h4><p>Templates, scheduling and reports in one place.</p><button>Try it free</button></div>
     <svg viewBox="0 0 200 160" aria-hidden="true">
       <circle cx="160" cy="34" r="18" fill="#ffc94d"></circle>
       <path d="M0 130 Q50 95 100 120 T200 110 V160 H0Z" fill="#8fd3a8"></path>

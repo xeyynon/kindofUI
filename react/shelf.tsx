@@ -7,7 +7,7 @@ import './shelf.css';
 
 export type ShelfProps = Omit<ComponentProps<'section'>, 'title'> & {
   title: ReactNode;
-  /** On the right of the title, for example a link to all items. */
+  /** On the right of the title, for example a link to all items. Name the row in the link, because each row has one. */
   action?: ReactNode;
   /** High posters in place of wide pictures. */
   poster?: boolean;

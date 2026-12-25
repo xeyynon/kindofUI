@@ -13,4 +13,5 @@
 .kui-autocomplete li.on, .kui-autocomplete li:hover { background: #eef1ff; }
 .kui-autocomplete mark { background: none; color: #3557e0; font-weight: 700; }
 .kui-autocomplete small { color: #6e6e6e; }
+.kui-autocomplete .vh { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
 .kui-autocomplete div { position: relative; }

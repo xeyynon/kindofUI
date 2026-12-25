@@ -384,15 +384,190 @@ Real key presses in Chromium 158 on Windows, 25 December 2026. Not tested: other
 });</code></pre></div>
 </div>
 <div data-k-fw="React" hidden>
-<p>This card has no React component yet. The file below is a custom element, and you can use it in a React app.</p>
-<div class="k-code"><div class="k-ch"><h3>Install</h3><button type="button" class="k-btn" data-k-copy aria-label="Copy Install">Copy</button></div><pre tabindex="0" role="region" aria-label="Install" class="k-wrap"><code>npx shadcn add https://kindofui.vercel.app/r/candlestick.json</code></pre></div>
-<p>Run the command in the folder of your project. It adds one file: <code>src/kindofui/candlestick.js</code>. <a href="/parts/candlestick.js" download>Or download the file.</a></p>
-<div class="k-code"><div class="k-ch"><h3>Use in React</h3><button type="button" class="k-btn" data-k-copy aria-label="Copy Use in React">Copy</button></div><pre tabindex="0" role="region" aria-label="Use in React" class="k-wrap"><code>import './kindofui/candlestick.js';
+<div class="k-code"><div class="k-ch"><h3>Install</h3><button type="button" class="k-btn" data-k-copy aria-label="Copy Install">Copy</button></div><pre tabindex="0" role="region" aria-label="Install" class="k-wrap"><code>npx shadcn add https://kindofui.vercel.app/r/react-candlestick.json</code></pre></div>
+<p>Run the command in the folder of your project. It adds two files to src/kindofui/react: candlestick.tsx and candlestick.css.</p>
+<div class="k-code"><div class="k-ch"><h3>Example</h3><button type="button" class="k-btn" data-k-copy aria-label="Copy Example">Copy</button></div><pre tabindex="0" role="region" aria-label="Example"><code>import { useState } from 'react';
+import { CandlestickChart } from './kindofui/react/candlestick';
+import type { Candle } from './kindofui/react/candlestick';
+
+// First, highest, lowest and last price of each working day.
+const prices: [number, number, number, number][] = [[100, 103, 99, 102], [102, 104, 101, 103], [103, 104, 98, 99], [99, 101, 97, 100], [100, 105, 100, 104], [104, 107, 103, 106], [106, 108, 104, 105], [105, 106, 101, 102], [102, 103, 98, 99], [99, 102, 98, 101], [101, 103, 100, 102], [102, 106, 101, 105], [105, 109, 104, 108], [108, 109, 105, 106], [106, 110, 106, 109]];
+const day = (i: number) =&gt; 4 + i + 2 * Math.floor(i / 5);
+const days: Candle[] = prices.map((p, i) =&gt; ({ name: `${['Mon', 'Tue', 'Wed', 'Thu', 'Fri'][i % 5]} ${day(i)} May`, label: i % 5 ? undefined : `${day(i)} May`, prices: p }));
+// A week takes the first price of its first day and the last price of its last day.
+const weeks: Candle[] = [0, 5, 10].map(i =&gt; {
+  const week = prices.slice(i, i + 5), name = `${day(i)} to ${day(i + 4)}`;
+  return { name: `${name} May`, label: name, prices: [week[0]![0], Math.max(...week.map(p =&gt; p[1])), Math.min(...week.map(p =&gt; p[2])), week[4]![3]] };
+});
 
 export default function App() {
-  return &lt;kui-candlestick /&gt;;
+  const [size, setSize] = useState&lt;'day' | 'week'&gt;('day');
+  const candles = size === 'day' ? days : weeks;
+  const rose = candles.filter(c =&gt; c.prices &amp;&amp; c.prices[3] &gt;= c.prices[0]).length;
+
+  return (
+    &lt;CandlestickChart title=&quot;Price of one share, three weeks in May&quot; note=&quot;Example data&quot; candles={candles} finding={`${rose} of ${candles.length} ${size}s rose. The price went from ${prices[0]![0]} to ${prices.at(-1)![3]}.`} controls={
+      &lt;form onSubmit={e =&gt; e.preventDefault()}&gt;&lt;div className=&quot;sw&quot; role=&quot;radiogroup&quot; aria-label=&quot;One candle for each&quot;&gt;
+        &lt;label&gt;&lt;input type=&quot;radio&quot; name=&quot;size&quot; checked={size === 'day'} onChange={() =&gt; setSize('day')} /&gt;&lt;span&gt;Days&lt;/span&gt;&lt;/label&gt;
+        &lt;label&gt;&lt;input type=&quot;radio&quot; name=&quot;size&quot; checked={size === 'week'} onChange={() =&gt; setSize('week')} /&gt;&lt;span&gt;Weeks&lt;/span&gt;&lt;/label&gt;
+      &lt;/div&gt;&lt;/form&gt;
+    } /&gt;
+  );
 }</code></pre></div>
-<p>This is a custom element: one file that makes a new HTML tag. The text and data are fixed until you edit the file. The CSS of your page does not style the parts inside it. A value that a person enters does not go out with your form.</p>
+<div class="k-code"><div class="k-ch"><h3>candlestick.tsx</h3><button type="button" class="k-btn" data-k-copy aria-label="Copy candlestick.tsx">Copy</button></div><pre tabindex="0" role="region" aria-label="candlestick.tsx"><code>// Candlestick chart, from kindofui: https://kindofui.vercel.app/patterns/candlestick
+// SPDX-License-Identifier: MIT-0
+'use client';
+import { useId, useState } from 'react';
+import type { ChangeEvent, ComponentProps, CSSProperties, PointerEvent, ReactNode } from 'react';
+import './candlestick.css';
+
+const TEXTS = {
+  rose: 'Rose', fell: 'Fell', /** The name of the slider that reads the chart. */ read: 'Read the chart candle by candle',
+  candle: (name: string, first: string, highest: string, lowest: string, last: string) =&gt; `${name}: first ${first}, highest ${highest}, lowest ${lowest}, last ${last}.`,
+  up: (by: string) =&gt; `It rose by ${by}.`, down: (by: string) =&gt; `It fell by ${by}.`, same: 'It did not change.'
+};
+
+export type Candle = {
+  /** The day or the week, for example &quot;4 May&quot;. */
+  name: string;
+  /** The words under the axis. Give them to a few candles. Without any, the chart takes a few names. */
+  label?: string;
+  /** The first, the highest, the lowest and the last price. Null when there was no trade. */
+  prices: readonly [first: number, highest: number, lowest: number, last: number] | null;
+};
+
+export type CandlestickChartProps = Omit&lt;ComponentProps&lt;'div'&gt;, 'title' | 'children'&gt; &amp; {
+  title: ReactNode;
+  /** Small text next to the title, for example the source. */
+  note?: ReactNode;
+  /** One sentence that says what the chart shows. */
+  finding?: ReactNode;
+  /** Your own fields above the chart. */
+  controls?: ReactNode;
+  /** From the oldest to the newest. */
+  candles: readonly Candle[];
+  format?: (value: number) =&gt; string;
+  /** The words for a value of null. */
+  missing?: string;
+  /** Your own words, for example for another language. */
+  texts?: Partial&lt;typeof TEXTS&gt;;
+};
+
+/** Round numbers that hold all values, for example 0, 300, 600, 900. */
+function ticks(values: readonly number[], fromZero = true, parts = 3) {
+  if (!values.length) return [0, 1];
+  const least = Math.min(...values), most = Math.max(...values), flat = most === least &amp;&amp; !fromZero ? Math.abs(most) * 0.1 || 1 : 0;
+  const low = fromZero ? Math.min(0, least) : least - flat, high = fromZero ? Math.max(0, most) || (low ? 0 : 1) : most + flat, size = 10 ** Math.floor(Math.log10((high - low) / parts));
+  const step = size * ([1, 2, 3, 5].find(k =&gt; k * size * parts &gt;= high - low) ?? 10), first = Math.floor(low / step + 1e-9), last = Math.ceil(high / step - 1e-9);
+  return Array.from({ length: last - first + 1 }, (_, i) =&gt; Number(((first + i) * step).toPrecision(12)));
+}
+
+/** One Tab stop: a range input over the plot. The arrow keys, Home, End, the mouse and a finger go from point to point. */
+function useReader(count: number) {
+  const last = Math.max(count - 1, 0), [part, setPart] = useState(1), now = Math.round(part * last), go = (i: number) =&gt; setPart(i / (last || 1));
+  const near = (e: PointerEvent&lt;HTMLDivElement&gt;) =&gt; { const box = e.currentTarget.getBoundingClientRect(); if (box.width) go(Math.max(0, Math.min(last, Math.round((e.clientX - box.left) / box.width * last)))); };
+  const x = (i: number) =&gt; last ? i / last * 100 : 50;
+  return { now, x, plot: { onPointerMove: near, onPointerDown: near }, input: { min: 0, max: last, value: now, onChange: (e: ChangeEvent&lt;HTMLInputElement&gt;) =&gt; go(e.target.valueAsNumber) } };
+}
+
+/** The places of a few names under the axis, always with the first and the last one. */
+function few(names: readonly string[], most?: number) {
+  const fit = Math.max(2, most ?? Math.min(6, Math.floor(240 / (Math.max(...names.map(n =&gt; n.length), 0) * 6.2 + 10))));
+  return names.length &lt;= fit ? names.map((_, i) =&gt; i) : Array.from({ length: fit }, (_, k) =&gt; Math.floor(k * (names.length - 1) / (fit - 1)));
+}
+/** A long name at an end of the axis stays inside the chart. A very long one ends with dots, and the line below the chart has all of it. */
+const shift = (name: string, i: number, count: number) =&gt; {
+  const cut = name.length &gt; 16 &amp;&amp; count &gt; 1 ? { maxWidth: '48%', overflow: 'hidden', textOverflow: 'ellipsis' } : {};
+  return count &gt; 1 &amp;&amp; i === count - 1 &amp;&amp; name.length &gt; 5 ? { ...cut, transform: 'translateX(calc(-100% + 1em))' } : i === 0 &amp;&amp; count &gt; 1 &amp;&amp; name.length &gt; 10 ? { ...cut, transform: 'translateX(-2.5em)' } : undefined;
+};
+
+/** The room for the numbers next to the plot. */
+const room = (names: readonly string[], least: number) =&gt; `${Math.max(least, 1 + 0.44 * Math.max(0, ...names.map(n =&gt; n.length)))}em`;
+
+/** The thin line goes from the lowest to the highest price, and the body from the first to the last. A hollow body rose, a full body fell. */
+export function CandlestickChart({ title, note, finding, controls, candles, format = n =&gt; n.toLocaleString('en'), missing = 'No value', texts, className = '', ...rest }: CandlestickChartProps) {
+  const t = { ...TEXTS, ...texts }, id = useId(), { now, x, plot, input } = useReader(candles.length), end = candles.length - 1;
+  const axis = ticks(candles.flatMap(c =&gt; c.prices ?? []), false), low = axis[0] ?? 0, high = axis.at(-1) ?? 1, y = (v: number) =&gt; (high - v) / (high - low) * 100;
+  const names = candles.map(c =&gt; c.name), auto = candles.some(c =&gt; c.label) ? [] : few(names);
+  const say = (c?: Candle) =&gt; {
+    if (!c?.prices) return c ? `${c.name}: ${missing}` : missing;
+    const [first, , , last] = c.prices, by = format(Number(Math.abs(last - first).toPrecision(12))), words = c.prices.map(format) as [string, string, string, string];
+    return `${t.candle(c.name, ...words)} ${last &gt; first ? t.up(by) : last &lt; first ? t.down(by) : t.same}`;
+  }, words = say(candles[now]);
+
+  return (
+    &lt;div {...rest} className={`kui-candlestick ${className}`.trim()}&gt;
+      {controls}
+      &lt;div className=&quot;tt&quot;&gt;&lt;p className=&quot;cp&quot; id={id}&gt;{title}&lt;/p&gt;{note &amp;&amp; &lt;p className=&quot;sub&quot;&gt;{note}&lt;/p&gt;}&lt;/div&gt;
+      &lt;ul className=&quot;key&quot;&gt;&lt;li&gt;&lt;i className=&quot;up&quot; /&gt;{t.rose}&lt;/li&gt;&lt;li&gt;&lt;i className=&quot;dn&quot; /&gt;{t.fell}&lt;/li&gt;&lt;/ul&gt;
+      &lt;div className=&quot;plot&quot; {...plot} style={{ '--at': `${x(now)}%`, '--side': room(axis.map(format), 2.9), '--n': Math.max(end, 1) } as CSSProperties}&gt;
+        &lt;div className=&quot;dr&quot; aria-hidden=&quot;true&quot;&gt;
+          {axis.map(v =&gt; &lt;i key={v} className=&quot;g&quot; style={{ top: `${y(v)}%` }}&gt;&lt;b&gt;{format(v)}&lt;/b&gt;&lt;/i&gt;)}
+          {candles.map((c, i) =&gt; {
+            if (!c.prices) return null;
+            const [first, , , last] = c.prices, up = last &gt;= first ? 'up' : '', top = y(Math.max(...c.prices)), body = y(Math.max(first, last)), left = `${x(i)}%`;
+            return [&lt;i key={`w${i}`} className={`w ${up}`} style={{ left, top: `${top}%`, height: `${y(Math.min(...c.prices)) - top}%` }} /&gt;, &lt;i key={`b${i}`} className={`b ${up}`} style={{ left, top: `${body}%`, height: `${Math.max(1, y(Math.min(first, last)) - body)}%` }} /&gt;];
+          })}
+          {candles.map((c, i) =&gt; { const label = c.label ?? (auto.includes(i) ? c.name : ''); return label &amp;&amp; &lt;span key={i} className={i === end ? 'x z' : i &amp;&amp; i &lt; end * 0.7 ? 'x o' : 'x'} style={{ left: `${x(i)}%`, ...shift(label, i, candles.length) }}&gt;{label}&lt;/span&gt;; })}
+        &lt;/div&gt;
+        {candles.length &gt; 0 &amp;&amp; &lt;i className=&quot;cur&quot; /&gt;}
+        &lt;input type=&quot;range&quot; className=&quot;at&quot; aria-label={t.read} aria-describedby={id} aria-valuetext={words} {...input} /&gt;
+      &lt;/div&gt;
+      &lt;p className=&quot;rd&quot;&gt;{words}&lt;/p&gt;
+      {finding &amp;&amp; &lt;p className=&quot;say&quot; role=&quot;status&quot;&gt;{finding}&lt;/p&gt;}
+    &lt;/div&gt;
+  );
+}</code></pre></div>
+<div class="k-code"><div class="k-ch"><h3>candlestick.css</h3><button type="button" class="k-btn" data-k-copy aria-label="Copy candlestick.css">Copy</button></div><pre tabindex="0" role="region" aria-label="candlestick.css"><code>/* Candlestick chart, from kindofui: https://kindofui.vercel.app/patterns/candlestick
+   SPDX-License-Identifier: MIT-0 */
+.kui-candlestick { --body: &quot;Figtree&quot;,system-ui,sans-serif; position: relative; overflow-wrap: break-word; color-scheme: light; --c1: #3b62cc; --c2: #d1621f; --c3: #0c8f79; --rest: #a3abb8; --ink: #1f2430; --soft: #5b6475; --grid: #e3e6ec; height: auto; background: #fff; color: var(--ink); font: 13px/1.4 var(--body); display: flex; flex-direction: column; gap: 8px; container-type: inline-size; width: 100%; }
+/* fonts used (all on Google Fonts): Figtree */
+.kui-candlestick, .kui-candlestick *, .kui-candlestick *::before, .kui-candlestick *::after { box-sizing: border-box; }
+.kui-candlestick p { margin: 0; }
+.kui-candlestick .cp { font-weight: 600; font-size: 14px; }
+.kui-candlestick .sub { font-size: 12px; color: var(--soft); }
+.kui-candlestick form { display: contents; }
+.kui-candlestick .sw { display: flex; flex-wrap: wrap; align-self: flex-start; border: 1px solid #868e9c; border-radius: 8px; overflow: hidden; }
+.kui-candlestick .sw label { position: relative; display: flex; }
+.kui-candlestick .sw input { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: pointer; }
+.kui-candlestick .sw span { min-height: 30px; display: flex; align-items: center; padding: 0 12px; font-weight: 500; }
+.kui-candlestick .sw :checked+span { background: var(--ink); color: #fff; forced-color-adjust: none; }
+.kui-candlestick .sw :focus-visible+span { outline: 2px solid #1d4ed8; outline-offset: -4px; box-shadow: inset 0 0 0 2px #fff; }
+.kui-candlestick i { font-style: normal; }
+.kui-candlestick .tt { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: 0 12px; }
+.kui-candlestick .say { margin-top: auto; font-size: 12.5px; }
+.kui-candlestick .key { display: flex; flex-wrap: wrap; gap: 2px 14px; font-size: 12px; }
+.kui-candlestick .key li { display: flex; align-items: center; gap: 6px; }
+.kui-candlestick .key i { width: 12px; height: 12px; border-radius: 3px; background: var(--rest); forced-color-adjust: none; }
+.kui-candlestick .key :is(.dn,.b) { background: var(--c2); }
+.kui-candlestick .plot { position: relative; isolation: isolate; height: 9.5em; margin: .5em 1em 1.7em 2.9em; touch-action: pan-y; margin-left: var(--side); }
+.kui-candlestick .dr { position: absolute; inset: 0; width: 100%; height: 100%; }
+.kui-candlestick .plot .dr { z-index: 1; }
+.kui-candlestick .g { position: absolute; left: -.7em; right: -.7em; border-top: 1px solid var(--grid); }
+.kui-candlestick :is(.g b,.x) { position: absolute; font-weight: 400; font-size: 11px; line-height: 1.4; color: var(--soft); white-space: nowrap; }
+.kui-candlestick .g b { right: 100%; top: -.75em; padding-right: 4px; }
+.kui-candlestick .x { top: calc(100% + .6em); transform: translateX(-50%); }
+.kui-candlestick .n { position: absolute; font-size: 12px; line-height: 1.3; white-space: nowrap; }
+.kui-candlestick .cur { position: absolute; top: 0; bottom: 0; left: var(--at); border-left: 1px solid var(--soft); pointer-events: none; }
+.kui-candlestick .at { position: absolute; inset: -6px -.7em; width: auto; height: auto; margin: 0; appearance: none; -webkit-appearance: none; background: none; border-radius: 4px; pointer-events: none; z-index: 2; }
+.kui-candlestick .at::-webkit-slider-thumb { -webkit-appearance: none; width: 1px; height: 1px; }
+.kui-candlestick .at::-moz-range-thumb { width: 1px; height: 1px; border: 0; background: none; }
+.kui-candlestick .at::-moz-range-track { background: none; }
+.kui-candlestick .at:focus-visible { outline: 2px solid #1d4ed8; outline-offset: 1px; }
+.kui-candlestick .rd { min-height: 1.4em; font-size: 12.5px; font-variant-numeric: tabular-nums; }
+.kui-candlestick .rd { min-height: 2.8em; }
+.kui-candlestick .key .up { border: 2px solid var(--c1); background: #fff; }
+.kui-candlestick .dr i:not(.g) { position: absolute; }
+.kui-candlestick .dr .w { width: 2px; margin-left: -1px; background: var(--c2); }
+.kui-candlestick .dr .b { width: min(18px,calc(60% / var(--n))); transform: translateX(-50%); border-radius: 2px; background: var(--c2); }
+.kui-candlestick .dr .w.up { background: var(--c1); }
+.kui-candlestick .dr .b.up { border: 2px solid var(--c1); background: #fff; }
+@container (max-width:14em) {
+  .kui-candlestick .o { display: none; }
+  .kui-candlestick .z { transform: translateX(-80%); }
+}
+.kui-candlestick ul { margin: 0; padding: 0; list-style: none; }</code></pre></div>
+<p>This is a React 19 component with TypeScript types. It uses only React and plain CSS. The files are yours, so you can change them.</p>
 </div>
 <div data-k-fw="Vue" hidden>
 <div class="k-code"><div class="k-ch"><h3>Install</h3><button type="button" class="k-btn" data-k-copy aria-label="Copy Install">Copy</button></div><pre tabindex="0" role="region" aria-label="Install" class="k-wrap"><code>npx shadcn add https://kindofui.vercel.app/r/candlestick.json</code></pre></div>
@@ -451,7 +626,7 @@ function breakBar(stage, id, code) {
   const root = document.createElement('div'); root.className = 'brk'; root.innerHTML = '<div class="brk-bar"><button type="button" class="brk-open" aria-expanded="false">Break it</button></div><p class="brk-say" role="status">Put this demo under stress. The result is measured here, in your browser.</p>';
   const open = root.querySelector('button'), line = root.querySelector('p'); let tool = null, menu = null;
   const load = () => window.kuiBreakIt ? 0 : new Promise((ok, no) => { const s = document.createElement('script'); s.src = '/patterns/break-it.js'; s.onload = ok; s.onerror = () => { s.remove(); no(); }; document.head.append(s); });
-  open.addEventListener('click', async () => { if (!tool) { try { await load(); } catch (_) { root.classList.remove('brk-two'); line.textContent = 'This tool did not load. Check the network, then press the button again.'; return; } root.classList.toggle('brk-two', !!menu); tool = tool || window.kuiBreakIt(stage, id, code, root); } tool(open.ariaExpanded !== 'true'); });
+  open.addEventListener('click', async () => { if (!tool) { try { await load(); } catch (_) { root.classList.remove('brk-two'); line.textContent = 'This tool did not load. Check the network, then press the button again.'; return; } root.classList.toggle('brk-two', !!menu); tool = tool || window.kuiBreakIt(stage, id, () => { const c = code(); return { ...c, css: c.css.replace(/@media \(prefers-reduced-transparency:[^{]*\{[\s\S]*?\n\}\n?/g, '') }; }, root); } tool(open.ariaExpanded !== 'true'); });
   return on => { if (!on) { if (tool) tool(false); if (menu) stage.after(menu); root.remove(); return; }
     menu = stage.parentNode.querySelector('.state-menu'); stage.after(root); if (!menu) return; root.prepend(menu); root.classList.add('brk-two');
     /* "Long text" is in this bar, where it works together with the other stresses. The State menu keeps it in the code and in the prompt */

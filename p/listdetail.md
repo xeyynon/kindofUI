@@ -12,7 +12,7 @@ A list on one side and the selected item's full content on the other.
   - People compare the items with each other: [Sortable data table](datatable.md)
   - A picture helps people choose: [Card layout](cards.md)
 - **Make it work for everyone:**
-  - Mark the open item with aria-current, not only with a tint. WCAG 2.2, Use of Color (1.4.1) and Name, Role, Value (4.1.2). The demo does not do this yet.
+  - Mark the open item with aria-current, not only with a tint. WCAG 2.2, Use of Color (1.4.1) and Name, Role, Value (4.1.2). The demo does this.
 - **Seen in:** Gmail, Outlook, Apple Mail, Finder
 - **Use it in a real product:** [DevDocs](https://devdocs.io/css/). On a wide screen, open a group in the list and press a name. Checked on 2026-12-24.
 - **Source (platform guide):** [Android Developers, Canonical layouts](https://developer.android.com/develop/ui/compose/layouts/adaptive/canonical-layouts#:~:text=List%2Ddetail%20is%20ideal%20for%20messaging%20apps%2C%20contact%20managers%2C%20interactive%20media%20browsers): "List-detail is ideal for messaging apps, contact managers, interactive media browsers". It backs this use: "Email, chat, files, settings on wide screens". Quote found on 2026-12-24.
@@ -39,7 +39,7 @@ Use something else when:
 - People compare the items with each other: Sortable data table
 - A picture helps people choose: Card layout
 Make it work for everyone:
-- Mark the open item with aria-current, not only with a tint. WCAG 2.2, Use of Color (1.4.1) and Name, Role, Value (4.1.2). The demo does not do this yet.
+- Mark the open item with aria-current, not only with a tint. WCAG 2.2, Use of Color (1.4.1) and Name, Role, Value (4.1.2). The demo does this.
 Seen in: Gmail, Outlook, Apple Mail, Finder
 Source: Platform guide, Android Developers, "Canonical layouts": "List-detail is ideal for messaging apps, contact managers, interactive media browsers". It backs this use: "Email, chat, files, settings on wide screens". https://developer.android.com/develop/ui/compose/layouts/adaptive/canonical-layouts (quote found on 24 Dec 2026)
 Browser support: Works in all major browsers (Baseline Widely available). Browsers support every web feature that the site found in this code.
@@ -119,7 +119,7 @@ document.querySelectorAll('.s-ld:not([data-started])').forEach(demo => {
     const ul = $('#ld-list'), dt = $('#ld-dt'); if (!ul) return;
     ul.innerHTML = m.map(x => `<li><button><b>${x[0]}</b><span>${x[1]}</span></button></li>`).join('');
     const show = i => { [...ul.children].forEach((li, j) => { li.classList.toggle('on', i === j); li.firstChild.setAttribute('aria-current', i === j); }); const x = m[i];
-      dt.innerHTML = `<small>${x[3]}</small><h5 role="none">${x[1]}</h5><b>${x[0]}</b><p>${x[2]}</p>`; };
+      dt.innerHTML = `<small>${x[3]}</small><h5>${x[1]}</h5><b>${x[0]}</b><p>${x[2]}</p>`; };
     [...ul.children].forEach((li, i) => li.firstChild.addEventListener('click', () => show(i))); show(0);
   })();
 });

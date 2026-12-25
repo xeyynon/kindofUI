@@ -1,0 +1,14 @@
+@root { .s-cht: gone; .s-cha: gone; }
+.kui-bulletchart { min-height: drop; padding: drop; }
+.kui-bulletchart .ax span { white-space: nowrap; }
+.kui-bulletchart { container-type: inline-size; width: 100%; }
+@container (max-width: 17em) {
+  .kui-bulletchart table, .kui-bulletchart thead, .kui-bulletchart tbody { display: block; }
+  .kui-bulletchart tfoot { display: none; }
+  .kui-bulletchart tr { display: grid; grid-template-columns: 1fr auto; gap: 0 8px; padding-bottom: 10px; }
+  .kui-bulletchart :is(th, td):first-child, .kui-bulletchart :is(th, td):last-child { width: auto; }
+  .kui-bulletchart tr>:nth-child(2) { grid-column: 1/-1; order: 1; }
+  .kui-bulletchart tbody td { height: auto; }
+  .kui-bulletchart .hd { height: auto; }
+  .kui-bulletchart .hd span { position: static; }
+}

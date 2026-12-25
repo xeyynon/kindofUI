@@ -96,7 +96,7 @@ body{margin:0;background:var(--k-bg);color:var(--k-fg);font:400 16px/1.6 Figtree
 :root { --display: "Bricolage Grotesque",system-ui,sans-serif; }
 /* fonts used (all on Google Fonts): Bricolage Grotesque */
 /* the tag styles of your page do not change this demo */
-.s-ff :where(button, input, form, h5, p, b) { all: revert; }
+.s-ff :where(button, input, form, h5, p, ul, li, b) { all: revert; }
 /* base styles the site gives every demo (scoped to this demo) */
 .s-ff, .s-ff *, .s-ff *::before, .s-ff *::after { box-sizing: border-box; }
 .s-ff { position: relative; height: 290px; border-bottom: 1px solid transparent; overflow: hidden auto; overflow-wrap: break-word; font: 15px/1.55 system-ui, sans-serif; color: #1f2430; color-scheme: light; }
@@ -116,6 +116,7 @@ body{margin:0;background:var(--k-bg);color:var(--k-fg);font:400 16px/1.6 Figtree
 .s-ff form button { border: 0; background: #fbbf24; color: #111; border-radius: 5px; padding: 0 8px; font-weight: 700; font-size: 11px; }
 .s-ff h5 { margin: 0 0 3px; color: #fff; font-size: 11px; }
 .s-ff .legal { border-top: 1px solid #1f2937; padding-top: 8px; display: flex; justify-content: space-between; flex-wrap: wrap; gap: 4px; }
+.s-ff ul { display: grid; gap: 5px; margin: 0; padding: 0; list-style: none; }
 </style>
 <style>
 /* ---------- Break it: the bar under the open demo, in the look of the State menu (src/js/30-break-it.js) ---------- */
@@ -154,9 +155,9 @@ body{margin:0;background:var(--k-bg);color:var(--k-fg);font:400 16px/1.6 Figtree
 <div class="stage s-ff">
     <div class="cols5">
       <div class="brand"><b>Brewly</b><p>Fresh coffee, roasted in Pune every Monday.</p><form onsubmit="event.preventDefault()"><input id="ff-mail" placeholder="Email for offers" aria-label="Email for offers"><button>Join</button></form></div>
-      <div><h5 role="none">Shop</h5><span>Beans</span><span>Gear</span><span>Gift cards</span><span>Subscriptions</span></div>
-      <div><h5 role="none">Learn</h5><span>Brew guides</span><span>Origins</span><span>Blog</span></div>
-      <div><h5 role="none">Help</h5><span>Shipping</span><span>Returns</span><span>Contact</span></div>
+      <div><h5 role="none">Shop</h5><ul><li>Beans</li><li>Gear</li><li>Gift cards</li><li>Subscriptions</li></ul></div>
+      <div><h5 role="none">Learn</h5><ul><li>Brew guides</li><li>Origins</li><li>Blog</li></ul></div>
+      <div><h5 role="none">Help</h5><ul><li>Shipping</li><li>Returns</li><li>Contact</li></ul></div>
     </div>
     <div class="legal"><span>© 2026 Brewly</span><span>Privacy · Terms · Cookies</span></div>
   </div>
@@ -166,7 +167,7 @@ body{margin:0;background:var(--k-bg);color:var(--k-fg);font:400 16px/1.6 Figtree
 <div><dt>Good for</dt><dd>Large sites: sitemap, help, legal, newsletter.</dd></div>
 <div><dt>Watch out</dt><dd>Apps where nobody reaches the footer.</dd></div>
 <div><dt>Use something else when</dt><dd><ul><li>People need the links while they work: <a href="/patterns/sidebar">Sidebar / drawer</a></li><li>People use the links on each visit: <a href="/patterns/stickynav">Top navbar (sticky header)</a></li></ul></dd></div>
-<div><dt>Make it work for everyone</dt><dd><ul><li>Make each heading a real heading and each group a list, so people can jump to &quot;Help&quot;. WCAG 2.2, Info and Relationships (1.3.1). The demo does not do this yet.</li><li>Keep the help link in the same place on all pages. WCAG 2.2, Consistent Help (3.2.6).</li></ul></dd></div>
+<div><dt>Make it work for everyone</dt><dd><ul><li>Make each heading a real heading and each group a list, so people can jump to &quot;Help&quot;. WCAG 2.2, Info and Relationships (1.3.1). The demo does this.</li><li>Keep the help link in the same place on all pages. WCAG 2.2, Consistent Help (3.2.6).</li></ul></dd></div>
 <div><dt>Seen in</dt><dd>Apple, Amazon, large retail and news sites.</dd></div>
 <div><dt>Use it in a real product</dt><dd><a href="https://www.canada.ca/en.html" target="_blank" rel="noopener noreferrer">Canada.ca<span class="k-sr"> (opens in a new tab)</span></a>. Go to the end of the page and press a topic. Checked on 2026-12-24.</dd></div>
 <div><dt>Source</dt><dd>Expert advice, <a href="https://www.nngroup.com/articles/footers/#:~:text=large%20sites%20with%20multiple%20levels%20of%20information%20or%20subdomains">Nielsen Norman Group, Footers 101: Design Patterns and When to Use Each</a>: “large sites with multiple levels of information or subdomains”. It backs this use: “Large sites: sitemap”. Quote found on 24 Dec 2026.</dd></div>
@@ -182,7 +183,7 @@ Use something else when:
 - People need the links while they work: Sidebar / drawer
 - People use the links on each visit: Top navbar (sticky header)
 Make it work for everyone:
-- Make each heading a real heading and each group a list, so people can jump to &quot;Help&quot;. WCAG 2.2, Info and Relationships (1.3.1). The demo does not do this yet.
+- Make each heading a real heading and each group a list, so people can jump to &quot;Help&quot;. WCAG 2.2, Info and Relationships (1.3.1). The demo does this.
 - Keep the help link in the same place on all pages. WCAG 2.2, Consistent Help (3.2.6).
 Seen in: Apple, Amazon, large retail and news sites
 Source: Expert advice, Nielsen Norman Group, &quot;Footers 101: Design Patterns and When to Use Each&quot;: &quot;large sites with multiple levels of information or subdomains&quot;. It backs this use: &quot;Large sites: sitemap&quot;. https://www.nngroup.com/articles/footers/ (quote found on 24 Dec 2026)
@@ -204,16 +205,16 @@ Use the kindofui reference code below for the look and behaviour. Adapt it to my
 <div class="k-code"><div class="k-ch"><h3>HTML</h3><button type="button" class="k-btn" data-k-copy aria-label="Copy HTML">Copy</button></div><pre tabindex="0" role="region" aria-label="HTML"><code>&lt;div class=&quot;stage s-ff&quot;&gt;
     &lt;div class=&quot;cols5&quot;&gt;
       &lt;div class=&quot;brand&quot;&gt;&lt;b&gt;Brewly&lt;/b&gt;&lt;p&gt;Fresh coffee, roasted in Pune every Monday.&lt;/p&gt;&lt;form onsubmit=&quot;event.preventDefault()&quot;&gt;&lt;input id=&quot;ff-mail&quot; placeholder=&quot;Email for offers&quot; aria-label=&quot;Email for offers&quot;&gt;&lt;button&gt;Join&lt;/button&gt;&lt;/form&gt;&lt;/div&gt;
-      &lt;div&gt;&lt;h5 role=&quot;none&quot;&gt;Shop&lt;/h5&gt;&lt;span&gt;Beans&lt;/span&gt;&lt;span&gt;Gear&lt;/span&gt;&lt;span&gt;Gift cards&lt;/span&gt;&lt;span&gt;Subscriptions&lt;/span&gt;&lt;/div&gt;
-      &lt;div&gt;&lt;h5 role=&quot;none&quot;&gt;Learn&lt;/h5&gt;&lt;span&gt;Brew guides&lt;/span&gt;&lt;span&gt;Origins&lt;/span&gt;&lt;span&gt;Blog&lt;/span&gt;&lt;/div&gt;
-      &lt;div&gt;&lt;h5 role=&quot;none&quot;&gt;Help&lt;/h5&gt;&lt;span&gt;Shipping&lt;/span&gt;&lt;span&gt;Returns&lt;/span&gt;&lt;span&gt;Contact&lt;/span&gt;&lt;/div&gt;
+      &lt;div&gt;&lt;h5&gt;Shop&lt;/h5&gt;&lt;ul&gt;&lt;li&gt;Beans&lt;/li&gt;&lt;li&gt;Gear&lt;/li&gt;&lt;li&gt;Gift cards&lt;/li&gt;&lt;li&gt;Subscriptions&lt;/li&gt;&lt;/ul&gt;&lt;/div&gt;
+      &lt;div&gt;&lt;h5&gt;Learn&lt;/h5&gt;&lt;ul&gt;&lt;li&gt;Brew guides&lt;/li&gt;&lt;li&gt;Origins&lt;/li&gt;&lt;li&gt;Blog&lt;/li&gt;&lt;/ul&gt;&lt;/div&gt;
+      &lt;div&gt;&lt;h5&gt;Help&lt;/h5&gt;&lt;ul&gt;&lt;li&gt;Shipping&lt;/li&gt;&lt;li&gt;Returns&lt;/li&gt;&lt;li&gt;Contact&lt;/li&gt;&lt;/ul&gt;&lt;/div&gt;
     &lt;/div&gt;
     &lt;div class=&quot;legal&quot;&gt;&lt;span&gt;© 2026 Brewly&lt;/span&gt;&lt;span&gt;Privacy · Terms · Cookies&lt;/span&gt;&lt;/div&gt;
   &lt;/div&gt;</code></pre></div>
 <div class="k-code"><div class="k-ch"><h3>CSS</h3><button type="button" class="k-btn" data-k-copy aria-label="Copy CSS">Copy</button></div><pre tabindex="0" role="region" aria-label="CSS"><code>:root { --display: &quot;Bricolage Grotesque&quot;,system-ui,sans-serif; }
 /* fonts used (all on Google Fonts): Bricolage Grotesque */
 /* the tag styles of your page do not change this demo */
-.s-ff :where(button, input, form, h5, p, b) { all: revert; }
+.s-ff :where(button, input, form, h5, p, ul, li, b) { all: revert; }
 /* base styles the site gives every demo (scoped to this demo) */
 .s-ff, .s-ff *, .s-ff *::before, .s-ff *::after { box-sizing: border-box; }
 .s-ff { position: relative; height: 290px; border-bottom: 1px solid transparent; overflow: hidden auto; overflow-wrap: break-word; font: 15px/1.55 system-ui, sans-serif; color: #1f2430; color-scheme: light; }
@@ -232,7 +233,8 @@ Use the kindofui reference code below for the look and behaviour. Adapt it to my
 .s-ff input { flex: 1; min-width: 0; background: #1f2937; border: 1px solid #374151; border-radius: 5px; color: #fff; padding: 5px 7px; font-size: 11px; }
 .s-ff form button { border: 0; background: #fbbf24; color: #111; border-radius: 5px; padding: 0 8px; font-weight: 700; font-size: 11px; }
 .s-ff h5 { margin: 0 0 3px; color: #fff; font-size: 11px; }
-.s-ff .legal { border-top: 1px solid #1f2937; padding-top: 8px; display: flex; justify-content: space-between; flex-wrap: wrap; gap: 4px; }</code></pre></div>
+.s-ff .legal { border-top: 1px solid #1f2937; padding-top: 8px; display: flex; justify-content: space-between; flex-wrap: wrap; gap: 4px; }
+.s-ff ul { display: grid; gap: 5px; margin: 0; padding: 0; list-style: none; }</code></pre></div>
 </div>
 <div data-k-fw="React" hidden>
 <div class="k-code"><div class="k-ch"><h3>Install</h3><button type="button" class="k-btn" data-k-copy aria-label="Copy Install">Copy</button></div><pre tabindex="0" role="region" aria-label="Install" class="k-wrap"><code>npx shadcn add https://kindofui.vercel.app/r/react-fatfooter.json</code></pre></div>
@@ -294,7 +296,7 @@ export function FatFooter({ brand, text, groups, newsletter, legal, legalLinks =
           {newsletter &amp;&amp; &lt;span role=&quot;status&quot;&gt;{said}&lt;/span&gt;}
         &lt;/div&gt;
         {groups.map((g, i) =&gt; (
-          &lt;nav key={g.title} aria-labelledby={`${id}-${i}`}&gt;&lt;h2 id={`${id}-${i}`}&gt;{g.title}&lt;/h2&gt;{g.links.map(link)}&lt;/nav&gt;
+          &lt;nav key={g.title} aria-labelledby={`${id}-${i}`}&gt;&lt;h2 id={`${id}-${i}`}&gt;{g.title}&lt;/h2&gt;&lt;ul role=&quot;list&quot;&gt;{g.links.map(l =&gt; &lt;li key={l.href}&gt;{link(l)}&lt;/li&gt;)}&lt;/ul&gt;&lt;/nav&gt;
         ))}
       &lt;/div&gt;
       &lt;div className=&quot;legal&quot;&gt;&lt;span&gt;{legal}&lt;/span&gt;{legalLinks.length &gt; 0 &amp;&amp; &lt;span&gt;{legalLinks.map(link)}&lt;/span&gt;}&lt;/div&gt;
@@ -319,13 +321,15 @@ export function FatFooter({ brand, text, groups, newsletter, legal, legalLinks =
 .kui-fatfooter input { flex: 1; min-width: 0; background: #1f2937; border: 1px solid #374151; border-radius: 5px; color: #fff; padding: 5px 7px; font-size: 11px; }
 .kui-fatfooter form button { border: 0; background: #fbbf24; color: #111; border-radius: 5px; padding: 0 8px; font-weight: 700; font-size: 11px; }
 .kui-fatfooter .legal { border-top: 1px solid #1f2937; padding-top: 8px; display: flex; justify-content: space-between; flex-wrap: wrap; gap: 4px; }
+.kui-fatfooter ul { display: grid; margin: 0; padding: 0; list-style: none; gap: 0; }
 .kui-fatfooter .cols5 &gt; nav { display: grid; grid-template-columns: minmax(0,1fr); align-content: start; gap: 0; min-width: 0; }
 .kui-fatfooter h2 { margin: 0 0 3px; color: #fff; font: 700 11px/1.55 system-ui,sans-serif; }
 .kui-fatfooter a { padding: 4px 0; color: inherit; text-decoration: none; }
 .kui-fatfooter a:hover { color: #fff; text-decoration: underline; }
 .kui-fatfooter :focus-visible { outline: 2px solid var(--ring); outline-offset: 2px; }
 .kui-fatfooter input::placeholder { color: #9ca3af; }
-.kui-fatfooter .legal span { display: flex; flex-wrap: wrap; align-items: center; gap: 0 12px; }</code></pre></div>
+.kui-fatfooter .legal span { display: flex; flex-wrap: wrap; align-items: center; gap: 0 12px; }
+.kui-fatfooter li a { display: block; }</code></pre></div>
 <p>This is a React 19 component with TypeScript types. It uses only React and plain CSS. The files are yours, so you can change them.</p>
 </div>
 <div data-k-fw="Vue" hidden>
@@ -361,7 +365,7 @@ function breakBar(stage, id, code) {
   const root = document.createElement('div'); root.className = 'brk'; root.innerHTML = '<div class="brk-bar"><button type="button" class="brk-open" aria-expanded="false">Break it</button></div><p class="brk-say" role="status">Put this demo under stress. The result is measured here, in your browser.</p>';
   const open = root.querySelector('button'), line = root.querySelector('p'); let tool = null, menu = null;
   const load = () => window.kuiBreakIt ? 0 : new Promise((ok, no) => { const s = document.createElement('script'); s.src = '/patterns/break-it.js'; s.onload = ok; s.onerror = () => { s.remove(); no(); }; document.head.append(s); });
-  open.addEventListener('click', async () => { if (!tool) { try { await load(); } catch (_) { root.classList.remove('brk-two'); line.textContent = 'This tool did not load. Check the network, then press the button again.'; return; } root.classList.toggle('brk-two', !!menu); tool = tool || window.kuiBreakIt(stage, id, code, root); } tool(open.ariaExpanded !== 'true'); });
+  open.addEventListener('click', async () => { if (!tool) { try { await load(); } catch (_) { root.classList.remove('brk-two'); line.textContent = 'This tool did not load. Check the network, then press the button again.'; return; } root.classList.toggle('brk-two', !!menu); tool = tool || window.kuiBreakIt(stage, id, () => { const c = code(); return { ...c, css: c.css.replace(/@media \(prefers-reduced-transparency:[^{]*\{[\s\S]*?\n\}\n?/g, '') }; }, root); } tool(open.ariaExpanded !== 'true'); });
   return on => { if (!on) { if (tool) tool(false); if (menu) stage.after(menu); root.remove(); return; }
     menu = stage.parentNode.querySelector('.state-menu'); stage.after(root); if (!menu) return; root.prepend(menu); root.classList.add('brk-two');
     /* "Long text" is in this bar, where it works together with the other stresses. The State menu keeps it in the code and in the prompt */

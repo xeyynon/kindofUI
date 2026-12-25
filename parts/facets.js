@@ -4,8 +4,8 @@
 {
 const html = `
 <div class="stage s-fac">
-    <div class="fl"><b>Brand</b><label for="fac-b1"><input type="checkbox" id="fac-b1" value="Aero" data-k="brand">Aero</label><label for="fac-b2"><input type="checkbox" id="fac-b2" value="Stride" data-k="brand">Stride</label><label for="fac-b3"><input type="checkbox" id="fac-b3" value="Kora" data-k="brand">Kora</label><b>Price</b><label for="fac-p"><input type="checkbox" id="fac-p">Under ₹3,000</label><b>Rating</b><label for="fac-r"><input type="checkbox" id="fac-r" checked="">4★ &amp; up</label></div>
-    <div class="rs"><div class="ct"><b id="fac-n">4</b> results <button id="fac-clr">Clear all</button></div><div class="chips" id="fac-chips"></div><ul id="fac-list"></ul></div>
+    <div class="fl"><fieldset><legend>Brand</legend><label for="fac-b1"><input type="checkbox" id="fac-b1" value="Aero" data-k="brand">Aero</label><label for="fac-b2"><input type="checkbox" id="fac-b2" value="Stride" data-k="brand">Stride</label><label for="fac-b3"><input type="checkbox" id="fac-b3" value="Kora" data-k="brand">Kora</label></fieldset><fieldset><legend>Price</legend><label for="fac-p"><input type="checkbox" id="fac-p">Under ₹3,000</label></fieldset><fieldset><legend>Rating</legend><label for="fac-r"><input type="checkbox" id="fac-r" checked="">4★ &amp; up</label></fieldset></div>
+    <div class="rs"><div class="ct"><span role="status"><b id="fac-n">4</b> results</span> <button id="fac-clr">Clear all</button></div><div class="chips" id="fac-chips"></div><ul id="fac-list"></ul></div>
   </div>
 `;
 
@@ -13,14 +13,15 @@ const css = `
 :host { display: block; }
 :host([hidden]) { display: none; }
 /* the tag styles of your page do not change this demo */
-.s-fac :where(button, input, label, ul, li, b) { all: revert; }
+.s-fac :where(button, input, label, fieldset, legend, ul, li, b) { all: revert; }
 /* base styles the site gives every demo (scoped to this demo) */
 .s-fac, .s-fac *, .s-fac *::before, .s-fac *::after { box-sizing: border-box; }
 .s-fac { position: relative; height: 290px; border-bottom: 1px solid transparent; overflow: hidden auto; overflow-wrap: break-word; font: 15px/1.55 system-ui, sans-serif; color: #1f2430; color-scheme: light; }
 .s-fac button { font: inherit; cursor: pointer; }
 .s-fac { overflow-wrap: anywhere; background: #fff; color: #1f2430; display: grid; grid-template-columns: minmax(120px,min-content) minmax(0,1fr); font-size: 12px; }
 .s-fac .fl { padding: 12px; border-right: 1px solid #eef0f3; display: grid; grid-auto-rows: max-content; gap: 4px; align-content: start; }
-.s-fac .fl b { font-size: 10px; text-transform: uppercase; letter-spacing: .08em; color: #6e6e6e; margin-top: 6px; }
+.s-fac fieldset { display: grid; gap: 4px; border: 0; margin: 0; padding: 0; min-width: 0; }
+.s-fac legend { padding: 6px 0 0; margin-bottom: 4px; font-weight: 700; font-size: 10px; text-transform: uppercase; letter-spacing: .08em; color: #6e6e6e; }
 .s-fac label { display: flex; gap: 6px; align-items: center; min-height: 20px; }
 .s-fac .rs { padding: 12px; display: grid; gap: 8px; align-content: start; min-width: 0; }
 .s-fac .ct { display: flex; gap: 4px; align-items: center; }
@@ -30,6 +31,7 @@ const css = `
 .s-fac ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 5px; }
 .s-fac li { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 6px; border: 1px solid #eef0f3; border-radius: 6px; padding: 6px 8px; }
 .s-fac li span { color: #6e6e6e; white-space: nowrap; }
+.s-fac .ct span { display: flex; gap: 4px; align-items: center; }
 `;
 
 // The script of the pattern, the same as on its page. Here, "document" is only this copy.

@@ -1,0 +1,33 @@
+/* Scatter plot, from kindofui: https://kindofui.vercel.app/patterns/scatter
+   SPDX-License-Identifier: MIT-0 */
+.kui-scatter { --body: "Figtree",system-ui,sans-serif; position: relative; overflow-wrap: break-word; color-scheme: light; --c1: #3b62cc; --c2: #d1621f; --c3: #0c8f79; --rest: #a3abb8; --ink: #1f2430; --soft: #5b6475; --grid: #e3e6ec; height: auto; background: #fff; color: var(--ink); font: 13px/1.4 var(--body); display: flex; flex-direction: column; gap: 8px; }
+/* fonts used (all on Google Fonts): Figtree */
+.kui-scatter, .kui-scatter *, .kui-scatter *::before, .kui-scatter *::after { box-sizing: border-box; }
+.kui-scatter p { margin: 0; }
+.kui-scatter svg { display: block; width: 100%; height: auto; overflow: visible; }
+.kui-scatter .cp { font-weight: 600; font-size: 14px; }
+.kui-scatter .sub { font-size: 12px; color: var(--soft); }
+.kui-scatter form { display: contents; }
+.kui-scatter .ct { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 14px; }
+.kui-scatter .sw { display: flex; flex-wrap: wrap; border: 1px solid #868e9c; border-radius: 8px; overflow: hidden; }
+.kui-scatter .sw label { position: relative; display: flex; }
+.kui-scatter .sw input { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: pointer; }
+.kui-scatter .sw span { min-height: 30px; display: flex; align-items: center; padding: 0 8px; font-size: 12.5px; font-weight: 500; }
+.kui-scatter .sw :checked+span { background: #1f2430; color: #fff; forced-color-adjust: none; }
+.kui-scatter .sw :focus-visible+span { outline: 2px solid #1d4ed8; outline-offset: -4px; box-shadow: inset 0 0 0 2px #fff; }
+.kui-scatter .ck { display: flex; align-items: center; gap: 6px; min-height: 28px; }
+.kui-scatter .ck input { width: 16px; height: 16px; margin: 0; accent-color: #1f2430; }
+.kui-scatter .tt { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: 0 12px; }
+.kui-scatter .fi { font-size: 13px; }
+.kui-scatter .rd { margin-top: auto; padding-top: 6px; border-top: 1px solid var(--grid); font-size: 12px; color: var(--soft); min-height: calc(2.8em + 7px); }
+.kui-scatter .pl { font-size: 12px; line-height: 1.3; min-height: 10em; }
+.kui-scatter .pl text { fill: var(--soft); font-size: 12px; }
+.kui-scatter .pl .gl { stroke: var(--grid); stroke-width: 1; }
+.kui-scatter .mk { cursor: default; }
+.kui-scatter .mk:focus-visible { outline: 2px solid #1d4ed8; outline-offset: 1px; border-radius: 3px; }
+.kui-scatter .pl { min-height: calc(190px + 2em); }
+.kui-scatter .dt { fill: var(--c1); stroke: #fff; stroke-width: 2; }
+.kui-scatter .on .dt { fill: var(--ink); }
+.kui-scatter:has(.mk.on) .rd { color: var(--ink); }
+.kui-scatter .open { fill: #fff; stroke: var(--c1); stroke-dasharray: 3 2; }
+.kui-scatter .no { font-size: 12px; color: var(--soft); }

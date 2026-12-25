@@ -6,10 +6,10 @@ const html = `
 <div class="stage s-rail" data-tabs="">
     <div class="rl"><button class="fb" aria-label="Compose">✎</button><button class="on" data-tab="m" aria-current="true"><i>✉</i>Mail</button><button data-tab="c" aria-current="false"><i>☷</i>Chat</button><button data-tab="s" aria-current="false"><i>◫</i>Spaces</button><button data-tab="v" aria-current="false"><i>◉</i>Meet</button></div>
     <div class="pn">
-      <div data-panel="m"><h5 role="none">Inbox</h5><div class="it3"><b>Ravi Menon</b><span>Invoice for October</span></div><div class="it3"><b>Design team</b><span>Crit notes from Thursday</span></div><div class="it3"><b>Neha</b><span>Coffee on Friday?</span></div></div>
-      <div data-panel="c" hidden=""><h5 role="none">Chat</h5><div class="it3"><b>Arjun</b><span>Pushed the fix 👍</span></div><div class="it3"><b>Zoya</b><span>Can you review my PR?</span></div></div>
-      <div data-panel="s" hidden=""><h5 role="none">Spaces</h5><div class="it3"><b># launch</b><span>12 new messages</span></div><div class="it3"><b># research</b><span>3 new messages</span></div></div>
-      <div data-panel="v" hidden=""><h5 role="none">Meet</h5><div class="it3"><b>Start a meeting</b><span>Get a link to share</span></div><div class="it3"><b>Join with a code</b><span>abc-defg-hij</span></div></div>
+      <div data-panel="m"><h5>Inbox</h5><div class="it3"><b>Ravi Menon</b><span>Invoice for October</span></div><div class="it3"><b>Design team</b><span>Crit notes from Thursday</span></div><div class="it3"><b>Neha</b><span>Coffee on Friday?</span></div></div>
+      <div data-panel="c" hidden=""><h5>Chat</h5><div class="it3"><b>Arjun</b><span>Pushed the fix 👍</span></div><div class="it3"><b>Zoya</b><span>Can you review my PR?</span></div></div>
+      <div data-panel="s" hidden=""><h5>Spaces</h5><div class="it3"><b># launch</b><span>12 new messages</span></div><div class="it3"><b># research</b><span>3 new messages</span></div></div>
+      <div data-panel="v" hidden=""><h5>Meet</h5><div class="it3"><b>Start a meeting</b><span>Get a link to share</span></div><div class="it3"><b>Join with a code</b><span>abc-defg-hij</span></div></div>
     </div>
   </div>
 `;

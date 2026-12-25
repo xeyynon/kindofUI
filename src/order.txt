@@ -168,6 +168,10 @@ cards/styles/holographic.html
 cards/styles/eink.html
 cards/styles/ios.html
 cards/styles/fluent.html
+cards/styles/aqua.html
+cards/styles/aero.html
+cards/styles/frutiger.html
+cards/styles/vernacular.html
 sections/styles-close.html
 sections/layouts-open.html
 cards/layouts/cards.html
@@ -326,6 +330,7 @@ data/kui-sources.html
 data/kui-builds.html
 data/kui-products.html
 data/kui-keys.html
+data/kui-contrast.html
 js/00-start.js
 js/01-v2-demos.js
 js/02-small-helpers.js
@@ -365,6 +370,7 @@ js/30-break-it-bar.js
 js/31-scroll-keys.js
 js/25-real-products.js
 js/14-tested-keys.js
+js/14-contrast-line.js
 js/24-catalogue.js
 js/25-pair-links.js
 js/25-deeper-line.js

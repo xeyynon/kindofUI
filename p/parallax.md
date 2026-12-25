@@ -12,7 +12,7 @@ Background layers move slower than the foreground, which gives a sense of depth.
   - People must read or do something there: [Hero + sections](hero.md)
   - The story has clear steps: [Scrollytelling](scrolly.md)
 - **Make it work for everyone:**
-  - Turn the effect off for people who ask for less motion. WCAG 2.2, Animation from Interactions (2.3.3, level AAA). The demo does not do this yet.
+  - Turn the effect off for people who ask for less motion. WCAG 2.2, Animation from Interactions (2.3.3, level AAA). The demo does this.
 - **Seen in:** travel and brand stories, Apple product pages, game sites
 - **Source (standard):** [W3C, Understanding WCAG 2.2: Animation from Interactions](https://www.w3.org/WAI/WCAG22/Understanding/animation-from-interactions.html#:~:text=it%20can%20trigger%20vestibular%20disorders): "it can trigger vestibular disorders". It backs this warning: "Every page, because it can cause motion sickness and lag". It backs the part about motion sickness. Quote found on 2026-12-24.
 - **Browser support:** scrollbar-width (since Dec 2024) is fine in current major browsers but not older ones (Baseline Newly available).
@@ -28,7 +28,7 @@ Use something else when:
 - People must read or do something there: Hero + sections
 - The story has clear steps: Scrollytelling
 Make it work for everyone:
-- Turn the effect off for people who ask for less motion. WCAG 2.2, Animation from Interactions (2.3.3, level AAA). The demo does not do this yet.
+- Turn the effect off for people who ask for less motion. WCAG 2.2, Animation from Interactions (2.3.3, level AAA). The demo does this.
 Seen in: travel and brand stories, Apple product pages, game sites
 Source: Standard, W3C, "Understanding WCAG 2.2: Animation from Interactions": "it can trigger vestibular disorders". It backs this warning: "Every page, because it can cause motion sickness and lag". It backs the part about motion sickness. https://www.w3.org/WAI/WCAG22/Understanding/animation-from-interactions.html (quote found on 24 Dec 2026)
 Browser support: scrollbar-width (since Dec 2024) is fine in current major browsers but not older ones (Baseline Newly available).
@@ -83,6 +83,8 @@ Copy and adapt the code. Most of the CSS applies only to this demo. Your page sh
 .s-plx .tx b { font: 800 26px var(--display); text-shadow: 0 2px 8px rgba(0,0,0,.25); }
 .s-plx .tx span { font: 11px var(--mono); }
 .s-plx .sp { height: 520px; }
+.s-plx .scr:focus-visible { outline: 2px solid #1f2430; outline-offset: -6px; }
+.s-plx:has(.scr:focus-visible)::after { content: ""; position: absolute; inset: 4px; border: 2px solid #1f2430; box-shadow: inset 0 0 0 2px #fff; pointer-events: none; }
 ```
 
 ### JavaScript
@@ -98,8 +100,8 @@ document.querySelectorAll('.s-plx:not([data-started])').forEach(demo => {
   const $ = (s, r = demo) => r.querySelector(s.replace(/#[\w-]+/g, own)), $$ = (s, r = demo) => [...r.querySelectorAll(s.replace(/#[\w-]+/g, own))];
 
   // parallax
-  (() => { const s = $('#plx'); if (!s) return; const ly = $$('#plx [data-f]');
-    s.addEventListener('scroll', () => { const t = s.scrollTop; ly.forEach(l => l.style.transform = `translateY(${t * l.dataset.f}px)`); }, { passive: true });
+  (() => { const s = $('#plx'); if (!s) return; const ly = $$('#plx [data-f]'), calm = matchMedia('(prefers-reduced-motion:reduce)');
+    s.addEventListener('scroll', () => { const t = calm.matches ? 0 : s.scrollTop; ly.forEach(l => l.style.transform = `translateY(${t * l.dataset.f}px)`); }, { passive: true });
   })();
 });
 ```

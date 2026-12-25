@@ -1,0 +1,27 @@
+/* Vernacular web, from kindofui: https://kindofui.vercel.app/patterns/vernacular
+   SPDX-License-Identifier: MIT-0 */
+.kui-vernacular, .kui-vernacular *, .kui-vernacular *::before, .kui-vernacular *::after { box-sizing: border-box; }
+.kui-vernacular { position: relative; overflow-wrap: break-word; color-scheme: light; background: #000033 radial-gradient(circle at 12px 18px,#fff 1px,transparent 1.6px) 0 0/70px 64px; background-image: radial-gradient(circle at 12px 18px,#fff 1px,transparent 1.6px),radial-gradient(circle at 50px 9px,#9fb6ff 1px,transparent 1.6px),radial-gradient(circle at 35px 50px,#ffe9a0 .8px,transparent 1.4px); background-size: 70px 64px,96px 82px,58px 90px; color: #fff; font: 14px/1.35 "Times New Roman",Times,serif; padding: 10px 10px 8px; text-align: center; min-height: 290px; }
+.kui-vernacular button { font: inherit; cursor: pointer; }
+.kui-vernacular .ti { margin: 0 0 8px; font: 700 22px/1.15 "Comic Sans MS","Comic Neue","Chalkboard SE",cursive; color: #ffff00; }
+.kui-vernacular .uc { width: min(100%,250px); margin: 0 auto 10px; padding: 7px 0; background: repeating-linear-gradient(-45deg,#ffcc00 0 12px,#111 12px 24px); }
+.kui-vernacular .uc b { display: block; padding: 2px 6px; background: #ffcc00; color: #000; font: 700 12px/1.3 Arial,Helvetica,sans-serif; letter-spacing: .06em; }
+.kui-vernacular table { width: min(100%,460px); margin: 0 auto; border: 3px outset #c0c0c0; border-collapse: separate; border-spacing: 2px; background: #c0c0c0; color: #000; text-align: left; }
+.kui-vernacular td { border: 1px inset #c0c0c0; padding: 7px 9px; vertical-align: top; background: #ffffcc; }
+.kui-vernacular .lk { width: 80px; background: #ccffff; }
+.kui-vernacular .lk b, .kui-vernacular .lk a { display: block; }
+.kui-vernacular .lk a { color: #0000ee; margin-top: 2px; padding: 3px 0; }
+.kui-vernacular em { font: 700 11px/1 Arial,Helvetica,sans-serif; color: #c40000; background: #ffff00; padding: 1px 3px; }
+.kui-vernacular td p { margin: 0; }
+.kui-vernacular hr { height: 4px; border: 0; margin: 8px 0; background: linear-gradient(90deg,#f00,#ff0,#0c0,#0cf,#00f,#f0f); }
+.kui-vernacular form { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 6px; }
+.kui-vernacular label { flex-basis: 100%; color: #990066; }
+.kui-vernacular input { flex: 1 1 50px; min-width: 0; width: 50px; min-height: 26px; border: 2px inset #c0c0c0; background: #fff; color: #000; font: 13px "Courier New",Courier,monospace; padding: 2px 4px; }
+.kui-vernacular input::placeholder { color: #595959; opacity: 1; }
+.kui-vernacular button { min-height: 28px; padding: 2px 10px; border: 2px outset #e4e4e4; background: #c0c0c0; color: #000; font: 13px Arial,Helvetica,sans-serif; cursor: pointer; }
+.kui-vernacular button:active { border-style: inset; }
+.kui-vernacular .gb { margin: 7px 0 0; padding: 0 0 0 16px; list-style: square; }
+.kui-vernacular .hit { margin: 10px 0 0; font-size: 13px; }
+.kui-vernacular .hit span { padding: 0 4px; background: #000033; }
+.kui-vernacular .hit .n { padding: 2px 5px; border: 2px inset #888; background: #000; color: #66ff66; font: 700 14px "Courier New",Courier,monospace; letter-spacing: .18em; }
+.kui-vernacular a:focus-visible, .kui-vernacular button:focus-visible, .kui-vernacular input:focus-visible { outline: 2px solid #00e; outline-offset: 1px; }

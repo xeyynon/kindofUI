@@ -2,3 +2,4 @@
 .kui-split .r { grid-template-columns: minmax(0,1fr); }
 .kui-split form { display: grid; gap: 8px; }
 .kui-split .l, .kui-split .r { min-width: 0; }
+.kui-split { grid-template-columns: var(--aside) minmax(0, 1fr); }

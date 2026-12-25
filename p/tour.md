@@ -13,7 +13,7 @@ A short set of tips points at real parts of the screen, one after the other. Eac
   - The screen is empty and people need a first step: [Empty states & onboarding](empty.md)
   - One control needs a short hint each time: [Tooltips & popovers](tooltip.md)
 - **Make it work for everyone:**
-  - Move the focus to each new tip, or tell screen readers its text. WCAG 2.2, Focus Order (2.4.3) and Status Messages (4.1.3). The demo does not do this yet.
+  - Move the focus to each new tip, or tell screen readers its text. WCAG 2.2, Focus Order (2.4.3) and Status Messages (4.1.3). The demo does this.
   - Let people decide when the next tip comes. Do not change it after a set time. WCAG 2.2, Timing Adjustable (2.2.1). The demo does this.
 - **Based on:** NN/g on onboarding tutorials and contextual help. Seen in: many web apps at the first login
 - **Use it in a real product:** [iD map editor](https://ideditor-release.netlify.app/). On a wide screen, press Start the Walkthrough. Checked on 2026-12-24.
@@ -40,7 +40,7 @@ Use something else when:
 - The screen is empty and people need a first step: Empty states & onboarding
 - One control needs a short hint each time: Tooltips & popovers
 Make it work for everyone:
-- Move the focus to each new tip, or tell screen readers its text. WCAG 2.2, Focus Order (2.4.3) and Status Messages (4.1.3). The demo does not do this yet.
+- Move the focus to each new tip, or tell screen readers its text. WCAG 2.2, Focus Order (2.4.3) and Status Messages (4.1.3). The demo does this.
 - Let people decide when the next tip comes. Do not change it after a set time. WCAG 2.2, Timing Adjustable (2.2.1). The demo does this.
 Based on: NN/g on onboarding tutorials and contextual help. Seen in: many web apps at the first login
 Source: Expert advice, Nielsen Norman Group, "Onboarding Tutorials vs. Contextual Help": "Tutorials interrupt users, don’t necessarily improve task performance, and are quickly forgotten." It backs this warning: "Long tours before the first task". https://www.nngroup.com/articles/onboarding-tutorials/ (quote found on 24 Dec 2026) Platform guide, Apple, "Onboarding": "If it makes sense to offer a separate tutorial, consider making it optional." It backs this warning: "tours with no Skip button". https://developer.apple.com/design/human-interface-guidelines/onboarding (quote found on 24 Dec 2026)
@@ -73,6 +73,7 @@ Copy and adapt the code. Most of the CSS applies only to this demo. Your page sh
     <div class="app"><div class="tb"><b>Boards</b><span data-t="1">Search</span><span data-t="2">Share</span></div><div class="bd"><span class="nw" data-t="0">+ New board</span><i></i><i></i><i></i></div></div>
     <div class="hole" aria-hidden="true"></div>
     <div class="tip" role="group" aria-label="Product tour"><small></small><b></b><p></p><div class="ft"><button type="button" class="skp">Skip</button><button type="button" class="bk">Back</button><button type="button" class="nx">Next</button></div></div>
+    <p class="vh" role="status"></p>
     <button type="button" class="again" hidden="">Start the tour again</button>
   </div>
 ```
@@ -108,6 +109,7 @@ Copy and adapt the code. Most of the CSS applies only to this demo. Your page sh
 .s-tour .ft .skp { margin-right: auto; border-color: transparent; padding-inline: 0; }
 .s-tour .ft .nx { background: #1f2430; border-color: #1f2430; color: #fff; }
 .s-tour .again { position: absolute; right: 14px; bottom: 12px; }
+.s-tour .vh { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
 @media (prefers-reduced-motion:reduce) {
   .s-tour .hole { transition: none; }
 }
@@ -131,10 +133,10 @@ document.querySelectorAll('.s-tour:not([data-started])').forEach(demo => {
     const place = () => { if (tip.hidden || !s.offsetWidth) return; const t = $(`[data-t="${i}"]`, s), p = 4; let x = 0, y = 0; for (let e = t; e && e !== s; e = e.offsetParent) { x += e.offsetLeft; y += e.offsetTop; }
       Object.assign(hole.style, { left: x - p + 'px', top: y - p + 'px', width: t.offsetWidth + p * 2 + 'px', height: t.offsetHeight + p * 2 + 'px' });
       tip.style.left = Math.max(10, Math.min(s.clientWidth - tip.offsetWidth - 10, x)) + 'px'; tip.style.top = Math.min(s.clientHeight - tip.offsetHeight - 8, y + t.offsetHeight + 14) + 'px'; };
-    const show = n => { i = n; tip.hidden = hole.hidden = false; again.hidden = true; $('small', tip).textContent = `${i + 1} of ${T.length}`; $('b', tip).textContent = T[i][0]; $('p', tip).textContent = T[i][1]; $('.bk', tip).hidden = !i; $('.nx', tip).textContent = i === T.length - 1 ? 'Done' : 'Next'; place(); };
+    const show=(n,say)=>{i=n;tip.hidden=hole.hidden=false;if(say)$('[role=status]',s).textContent=`${n+1} of ${T.length}. ${T[n][0]}. ${T[n][1]}`; again.hidden = true; $('small', tip).textContent = `${i + 1} of ${T.length}`; $('b', tip).textContent = T[i][0]; $('p', tip).textContent = T[i][1]; $('.bk', tip).hidden = !i; $('.nx', tip).textContent = i === T.length - 1 ? 'Done' : 'Next'; place(); };
     const end = () => { tip.hidden = hole.hidden = true; again.hidden = false; again.focus(); };
-    $('.nx', tip).addEventListener('click', () => i === T.length - 1 ? end() : show(i + 1)); $('.bk', tip).addEventListener('click', () => { show(i - 1); if (!i) $('.nx', tip).focus(); }); $('.skp', tip).addEventListener('click', end);
-    tip.addEventListener('keydown', e => { if (e.key === 'Escape') { e.preventDefault(); e.stopPropagation(); end(); } }); again.addEventListener('click', () => { show(0); $('.nx', tip).focus(); });
+    $('.nx', tip).addEventListener('click', () => i === T.length - 1 ? end():show(i+1,true)); $('.bk', tip).addEventListener('click', () => { show(i-1,true);if(!i) $('.nx', tip).focus(); }); $('.skp', tip).addEventListener('click', end);
+    tip.addEventListener('keydown', e => { if (e.key === 'Escape') { e.preventDefault(); e.stopPropagation(); end(); } }); again.addEventListener('click', () => {show(0,true);$('.nx',tip).focus(); });
     new ResizeObserver(place).observe(s); show(0);
   })();
 });

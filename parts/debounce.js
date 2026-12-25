@@ -10,6 +10,7 @@ const html = `
       <div class="pane"><span class="cap">A request per key<small>slow replies can arrive last</small></span><span class="shown">Showing: <b>nothing yet</b></span><ul class="log" aria-label="Requests, every key"></ul></div>
       <div class="pane"><span class="cap">Wait for a pause<small>older requests cancelled</small></span><span class="shown">Showing: <b>nothing yet</b></span><ul class="log" aria-label="Requests, after a pause"></ul></div>
     </div>
+    <span class="vh" role="status"></span>
   </div>
 `;
 
@@ -37,6 +38,7 @@ const css = `
 .s-deb .shown.stale b { color: #b3261e; }
 .s-deb .log { margin: 0; padding: 6px 8px; border: 1px solid #e3e6ec; border-radius: 7px; font: 10.5px/1.5 var(--mono); color: #4a5160; overflow: auto; min-height: 0; list-style: none; }
 .s-deb .log .x { text-decoration: line-through; color: #8a919e; }
+.s-deb .vh { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
 `;
 
 // The script of the pattern, the same as on its page. Here, "document" is only this copy.
@@ -49,6 +51,8 @@ document.querySelectorAll('.s-deb:not([data-started])').forEach(demo => {
   (() => {
     const st = demo;
     const inp = $('input', st), panes = $$('.pane', st); let timer = 0, latest = 0, seq = 0;
+    const SHOP = ['Desk lamp', 'Floor lamp', 'Table lamp', 'Clip lamp', 'Lamp shade', 'Lampstand', 'Ladder', 'Large plate', 'Lunch box'];
+    const count = q => { const n = SHOP.filter(x => x.toLowerCase().includes(q.toLowerCase())).length; $('[role=status]', st).textContent = `${n || 'No'} ${n === 1 ? 'product' : 'products'} for ${q}`; };   // after the pause only
     const fake = q => new Promise(res => setTimeout(() => res(q), Math.max(120, 900 - q.length * 170)));   // shorter queries are slower here, like a busy index
     const log = (pane, txt, cls) => { const li = document.createElement('li'); li.textContent = txt; if (cls) li.className = cls; $('.log', pane).append(li); $('.log', pane).scrollTop = 1e6; return li; };
     const show = (pane, q) => { const s = $('.shown', pane), b = document.createElement('b'); b.textContent = q || 'nothing'; s.replaceChildren('Showing: ', b); s.classList.toggle('stale', q !== inp.value.trim()); };
@@ -56,7 +60,7 @@ document.querySelectorAll('.s-deb:not([data-started])').forEach(demo => {
       const q = inp.value.trim(); if (!q) return;
       const li = log(panes[0], 'GET ?q=' + q); fake(q).then(r => { li.textContent += '  done'; show(panes[0], r); });
       clearTimeout(timer); timer = setTimeout(() => { const id = ++seq; latest = id; $$('.log li', panes[1]).forEach(x => { if (/pending/.test(x.textContent)) { x.textContent = x.textContent.replace('pending', 'cancelled'); x.className = 'x'; } });
-        const l2 = log(panes[1], 'GET ?q=' + q + '  pending'); fake(q).then(r => { if (id !== latest) return; l2.textContent = 'GET ?q=' + q + '  done'; show(panes[1], r); }); }, 300);
+        const l2 = log(panes[1], 'GET ?q=' + q + '  pending'); fake(q).then(r => { if (id !== latest) return; l2.textContent = 'GET ?q=' + q + '  done'; show(panes[1], r); count(r); }); }, 300);
     });
     inp.addEventListener('input', () => panes.forEach(p => { const s = $('.shown', p); s.classList.toggle('stale', !!$('b', s) && $('b', s).textContent !== 'nothing yet' && $('b', s).textContent !== inp.value.trim()); }));
   })();

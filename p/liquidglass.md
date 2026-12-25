@@ -12,8 +12,9 @@ Apple's newer take on glass: clear, lens-like controls with bright edge highligh
   - The background is busy: [Flat design](flat.md)
   - You want frosted panels that hold content: [Glassmorphism](glass.md)
 - **Make it work for everyone:**
-  - Write a word under each icon, or give the icon a name. WCAG 2.2, Non-text Content (1.1.1). The demo does only part of this.
+  - Write a word under each icon, or give the icon a name. WCAG 2.2, Non-text Content (1.1.1). The demo does this.
   - Check the controls over the lightest and the darkest content that can pass under them. WCAG 2.2, Contrast (Minimum) (1.4.3) and Non-text Contrast (1.4.11).
+- **Lowest text contrast in this demo:** 1.8 to 1 (rule: 4.5). These texts are under the rule: "Lisbon · 6:42 PM" (1.8 to 1), "Home" (1.9 to 1), "The Tram Line" (2.3 to 1) and 4 more. Measured with nothing pressed, at 1280 and 390 px, in Chromium 158 on Windows, 25 December 2026.
 - **Seen in:** iOS 26, macOS Tahoe, Apple Music
 - **Source (platform guide):** [Apple, Materials](https://developer.apple.com/design/human-interface-guidelines/materials): "Don’t use Liquid Glass in the content layer". It backs: "Controls float above the content". Quote found on 2026-12-24.
 - **Browser support:** backdrop-filter (since Sep 2024) is fine in current major browsers but not older ones (Baseline Newly available).
@@ -29,8 +30,9 @@ Use something else when:
 - The background is busy: Flat design
 - You want frosted panels that hold content: Glassmorphism
 Make it work for everyone:
-- Write a word under each icon, or give the icon a name. WCAG 2.2, Non-text Content (1.1.1). The demo does only part of this.
+- Write a word under each icon, or give the icon a name. WCAG 2.2, Non-text Content (1.1.1). The demo does this.
 - Check the controls over the lightest and the darkest content that can pass under them. WCAG 2.2, Contrast (Minimum) (1.4.3) and Non-text Contrast (1.4.11).
+Lowest text contrast in this demo: 1.8 to 1 (rule: 4.5). These texts are under the rule: "Lisbon · 6:42 PM" (1.8 to 1), "Home" (1.9 to 1), "The Tram Line" (2.3 to 1) and 4 more. Measured with nothing pressed, at 1280 and 390 px, in Chromium 158 on Windows, 25 December 2026.
 Seen in: iOS 26, macOS Tahoe, Apple Music
 Source: Platform guide, Apple, "Materials": "Don’t use Liquid Glass in the content layer". It backs: "Controls float above the content". https://developer.apple.com/design/human-interface-guidelines/materials (quote found on 24 Dec 2026)
 Browser support: backdrop-filter (since Sep 2024) is fine in current major browsers but not older ones (Baseline Newly available).
@@ -55,9 +57,9 @@ Copy and adapt the code. Most of the CSS applies only to this demo. Your page sh
 ```html
 <div class="stage s-lg">
     <div class="hd"><small>Lisbon · 6:42 PM</small><b>Golden hour at the Miradouro</b></div>
-    <div class="gl np"><i class="art"></i><span class="ti"><b>Harbour Lights</b><small>The Tram Line</small></span><span>❚❚</span></div>
+    <div class="gl np"><i class="art"></i><span class="ti"><b>Harbour Lights</b><small>The Tram Line</small></span><span role="img" aria-label="Pause">❚❚</span></div>
     <div class="gl bar2"><span class="on">⌂<small>Home</small></span><span>♫<small>Library</small></span><span>◎<small>Radio</small></span></div>
-    <div class="gl srch">⌕</div>
+    <div class="gl srch" role="img" aria-label="Search">⌕</div>
   </div>
 ```
 

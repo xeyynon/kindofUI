@@ -1,0 +1,19 @@
+/* Time limit warning, from kindofui: https://kindofui.vercel.app/patterns/timelimit
+   SPDX-License-Identifier: MIT-0 */
+.kui-timelimit { --body: "Figtree",system-ui,sans-serif; font: 15px/1.55 system-ui, sans-serif; color-scheme: light; height: auto; color: #1f2430; font-size: 13px; overflow-wrap: anywhere; }
+/* fonts used (all on Google Fonts): Figtree */
+.kui-timelimit, .kui-timelimit *, .kui-timelimit *::before, .kui-timelimit *::after { box-sizing: border-box; }
+.kui-timelimit button { font: inherit; cursor: pointer; }
+.kui-timelimit [hidden] { display: none !important; }
+.kui-timelimit button { border: 1px solid #868e9c; border-radius: 7px; background: #fff; color: #1f2430; font: 600 12.5px var(--body); min-height: 32px; padding: 3px 11px; cursor: pointer; }
+.kui-timelimit button:hover { background: #eef1f6; }
+.kui-timelimit .dg { position: absolute; z-index: 1; left: 50%; top: 50%; transform: translate(-50%,-50%); width: min(330px,calc(100% - 24px)); max-height: calc(100% - 16px); overflow: auto; padding: 18px; border-radius: 12px; background: #fff; }
+.kui-timelimit .dg>b { font-size: 16px; }
+.kui-timelimit .dg p { margin: 6px 0 14px; line-height: 1.5; }
+.kui-timelimit .s { font-weight: 600; font-variant-numeric: tabular-nums; }
+.kui-timelimit .r { display: flex; flex-wrap: wrap; gap: 8px; }
+.kui-timelimit .yes { border-color: #1d4ed8; background: #1d4ed8; color: #fff; }
+.kui-timelimit .yes:hover { background: #1e40af; }
+.kui-timelimit .vh { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+.kui-timelimit .ov { position: fixed; inset: 0; width: 100%; height: 100%; max-width: none; max-height: none; margin: 0; padding: 0; border: 0; overflow: hidden; background: rgba(17,24,39,.5); color: inherit; }
+.kui-timelimit .ov::backdrop { background: none; }

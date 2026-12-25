@@ -94,14 +94,15 @@ body{margin:0;background:var(--k-bg);color:var(--k-fg);font:400 16px/1.6 Figtree
 </style>
 <style>
 /* the tag styles of your page do not change this demo */
-.s-fac :where(button, input, label, ul, li, b) { all: revert; }
+.s-fac :where(button, input, label, fieldset, legend, ul, li, b) { all: revert; }
 /* base styles the site gives every demo (scoped to this demo) */
 .s-fac, .s-fac *, .s-fac *::before, .s-fac *::after { box-sizing: border-box; }
 .s-fac { position: relative; height: 290px; border-bottom: 1px solid transparent; overflow: hidden auto; overflow-wrap: break-word; font: 15px/1.55 system-ui, sans-serif; color: #1f2430; color-scheme: light; }
 .s-fac button { font: inherit; cursor: pointer; }
 .s-fac { overflow-wrap: anywhere; background: #fff; color: #1f2430; display: grid; grid-template-columns: minmax(120px,min-content) minmax(0,1fr); font-size: 12px; }
 .s-fac .fl { padding: 12px; border-right: 1px solid #eef0f3; display: grid; grid-auto-rows: max-content; gap: 4px; align-content: start; }
-.s-fac .fl b { font-size: 10px; text-transform: uppercase; letter-spacing: .08em; color: #6e6e6e; margin-top: 6px; }
+.s-fac fieldset { display: grid; gap: 4px; border: 0; margin: 0; padding: 0; min-width: 0; }
+.s-fac legend { padding: 6px 0 0; margin-bottom: 4px; font-weight: 700; font-size: 10px; text-transform: uppercase; letter-spacing: .08em; color: #6e6e6e; }
 .s-fac label { display: flex; gap: 6px; align-items: center; min-height: 20px; }
 .s-fac .rs { padding: 12px; display: grid; gap: 8px; align-content: start; min-width: 0; }
 .s-fac .ct { display: flex; gap: 4px; align-items: center; }
@@ -111,6 +112,7 @@ body{margin:0;background:var(--k-bg);color:var(--k-fg);font:400 16px/1.6 Figtree
 .s-fac ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 5px; }
 .s-fac li { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 6px; border: 1px solid #eef0f3; border-radius: 6px; padding: 6px 8px; }
 .s-fac li span { color: #6e6e6e; white-space: nowrap; }
+.s-fac .ct span { display: flex; gap: 4px; align-items: center; }
 
 </style>
 <style>
@@ -181,8 +183,8 @@ div.state-bones i:first-child{width:52%}div.state-bones i{width:18%}
 <p class="k-lead">Checkboxes narrow a list by several attributes at once, with a live result count and removable filter chips.</p>
 <div class="k-demo" role="group" aria-label="Live demo: Faceted search &amp; filters">
 <div class="stage s-fac">
-    <div class="fl"><b>Brand</b><label for="fac-b1"><input type="checkbox" id="fac-b1" value="Aero" data-k="brand">Aero</label><label for="fac-b2"><input type="checkbox" id="fac-b2" value="Stride" data-k="brand">Stride</label><label for="fac-b3"><input type="checkbox" id="fac-b3" value="Kora" data-k="brand">Kora</label><b>Price</b><label for="fac-p"><input type="checkbox" id="fac-p">Under ₹3,000</label><b>Rating</b><label for="fac-r"><input type="checkbox" id="fac-r" checked="">4★ &amp; up</label></div>
-    <div class="rs"><div class="ct"><b id="fac-n">4</b> results <button id="fac-clr">Clear all</button></div><div class="chips" id="fac-chips"></div><ul id="fac-list"></ul></div>
+    <div class="fl"><fieldset><legend>Brand</legend><label for="fac-b1"><input type="checkbox" id="fac-b1" value="Aero" data-k="brand">Aero</label><label for="fac-b2"><input type="checkbox" id="fac-b2" value="Stride" data-k="brand">Stride</label><label for="fac-b3"><input type="checkbox" id="fac-b3" value="Kora" data-k="brand">Kora</label></fieldset><fieldset><legend>Price</legend><label for="fac-p"><input type="checkbox" id="fac-p">Under ₹3,000</label></fieldset><fieldset><legend>Rating</legend><label for="fac-r"><input type="checkbox" id="fac-r" checked="">4★ &amp; up</label></fieldset></div>
+    <div class="rs"><div class="ct"><span role="status"><b id="fac-n">4</b> results</span> <button id="fac-clr">Clear all</button></div><div class="chips" id="fac-chips"></div><ul id="fac-list"></ul></div>
   </div>
 
 </div>
@@ -191,7 +193,7 @@ div.state-bones i:first-child{width:52%}div.state-bones i{width:18%}
 <div><dt>Watch out</dt><dd>Small lists that fit on one screen.</dd></div>
 <div><dt>Use something else when</dt><dd><ul><li>People know the name of the item: <a href="/patterns/searchfirst">Search-first navigation</a></li><li>The list is short, and one topic is enough to filter it: <a href="/patterns/tagchip">Tag and chip</a></li></ul></dd></div>
 <div><dt>Compared side by side</dt><dd><a href="/guides/search-or-filters">Search or filters?</a>, <a href="/guides/tabs-or-filters">Tabs or filters?</a></dd></div>
-<div><dt>Make it work for everyone</dt><dd><ul><li>Put each group of boxes in a fieldset with a legend. Bold text alone does not name the group. WCAG 2.2, Info and Relationships (1.3.1). The demo does not do this yet.</li><li>Tell screen readers the new number of results after each change. WCAG 2.2, Status Messages (4.1.3). The demo does not do this yet.</li></ul></dd></div>
+<div><dt>Make it work for everyone</dt><dd><ul><li>Put each group of boxes in a fieldset with a legend. Bold text alone does not name the group. WCAG 2.2, Info and Relationships (1.3.1). The demo does this.</li><li>Tell screen readers the new number of results after each change. WCAG 2.2, Status Messages (4.1.3). The demo does this.</li></ul></dd></div>
 <div><dt>Seen in</dt><dd>Amazon, Flipkart, Myntra, Airbnb.</dd></div>
 <div><dt>Use it in a real product</dt><dd><a href="https://catalog.data.gov/" target="_blank" rel="noopener noreferrer">Data.gov<span class="k-sr"> (opens in a new tab)</span></a>. On a wide screen, open Organization Type and choose City Government. Checked on 2026-12-24.</dd></div>
 <div><dt>Source</dt><dd>Expert advice, <a href="https://www.nngroup.com/articles/filters-vs-facets/#:~:text=faceted%20navigation%20provides%20multiple%20filters%2C%20one%20for%20each%20different%20aspect%20of%20the%20content">Nielsen Norman Group, Filters vs. Facets: Definitions</a>: “faceted navigation provides multiple filters, one for each different aspect of the content”. It backs: “Checkboxes narrow a list by several attributes at once”. Quote found on 24 Dec 2026.</dd></div>
@@ -214,8 +216,8 @@ Use something else when:
 - People know the name of the item: Search-first navigation
 - The list is short, and one topic is enough to filter it: Tag and chip
 Make it work for everyone:
-- Put each group of boxes in a fieldset with a legend. Bold text alone does not name the group. WCAG 2.2, Info and Relationships (1.3.1). The demo does not do this yet.
-- Tell screen readers the new number of results after each change. WCAG 2.2, Status Messages (4.1.3). The demo does not do this yet.
+- Put each group of boxes in a fieldset with a legend. Bold text alone does not name the group. WCAG 2.2, Info and Relationships (1.3.1). The demo does this.
+- Tell screen readers the new number of results after each change. WCAG 2.2, Status Messages (4.1.3). The demo does this.
 Seen in: Amazon, Flipkart, Myntra, Airbnb
 Source: Expert advice, Nielsen Norman Group, &quot;Filters vs. Facets: Definitions&quot;: &quot;faceted navigation provides multiple filters, one for each different aspect of the content&quot;. It backs: &quot;Checkboxes narrow a list by several attributes at once&quot;. https://www.nngroup.com/articles/filters-vs-facets/ (quote found on 24 Dec 2026)
 Browser support: Works in all major browsers (Baseline Widely available). Browsers support every web feature that the site found in this code.
@@ -246,18 +248,19 @@ States to build. In each one, the first part must stay on the screen, and the se
 <fieldset class="k-pick" id="k-pick" hidden><legend>Code for</legend><label><input type="radio" name="k-fw" value="HTML" checked><span>HTML</span></label><label><input type="radio" name="k-fw" value="React"><span>React</span></label><label><input type="radio" name="k-fw" value="Vue"><span>Vue</span></label></fieldset>
 <div data-k-fw="HTML">
 <div class="k-code"><div class="k-ch"><h3>HTML</h3><button type="button" class="k-btn" data-k-copy aria-label="Copy HTML">Copy</button></div><pre tabindex="0" role="region" aria-label="HTML"><code>&lt;div class=&quot;stage s-fac&quot;&gt;
-    &lt;div class=&quot;fl&quot;&gt;&lt;b&gt;Brand&lt;/b&gt;&lt;label for=&quot;fac-b1&quot;&gt;&lt;input type=&quot;checkbox&quot; id=&quot;fac-b1&quot; value=&quot;Aero&quot; data-k=&quot;brand&quot;&gt;Aero&lt;/label&gt;&lt;label for=&quot;fac-b2&quot;&gt;&lt;input type=&quot;checkbox&quot; id=&quot;fac-b2&quot; value=&quot;Stride&quot; data-k=&quot;brand&quot;&gt;Stride&lt;/label&gt;&lt;label for=&quot;fac-b3&quot;&gt;&lt;input type=&quot;checkbox&quot; id=&quot;fac-b3&quot; value=&quot;Kora&quot; data-k=&quot;brand&quot;&gt;Kora&lt;/label&gt;&lt;b&gt;Price&lt;/b&gt;&lt;label for=&quot;fac-p&quot;&gt;&lt;input type=&quot;checkbox&quot; id=&quot;fac-p&quot;&gt;Under ₹3,000&lt;/label&gt;&lt;b&gt;Rating&lt;/b&gt;&lt;label for=&quot;fac-r&quot;&gt;&lt;input type=&quot;checkbox&quot; id=&quot;fac-r&quot; checked=&quot;&quot;&gt;4★ &amp;amp; up&lt;/label&gt;&lt;/div&gt;
-    &lt;div class=&quot;rs&quot;&gt;&lt;div class=&quot;ct&quot;&gt;&lt;b id=&quot;fac-n&quot;&gt;4&lt;/b&gt; results &lt;button id=&quot;fac-clr&quot;&gt;Clear all&lt;/button&gt;&lt;/div&gt;&lt;div class=&quot;chips&quot; id=&quot;fac-chips&quot;&gt;&lt;/div&gt;&lt;ul id=&quot;fac-list&quot;&gt;&lt;/ul&gt;&lt;/div&gt;
+    &lt;div class=&quot;fl&quot;&gt;&lt;fieldset&gt;&lt;legend&gt;Brand&lt;/legend&gt;&lt;label for=&quot;fac-b1&quot;&gt;&lt;input type=&quot;checkbox&quot; id=&quot;fac-b1&quot; value=&quot;Aero&quot; data-k=&quot;brand&quot;&gt;Aero&lt;/label&gt;&lt;label for=&quot;fac-b2&quot;&gt;&lt;input type=&quot;checkbox&quot; id=&quot;fac-b2&quot; value=&quot;Stride&quot; data-k=&quot;brand&quot;&gt;Stride&lt;/label&gt;&lt;label for=&quot;fac-b3&quot;&gt;&lt;input type=&quot;checkbox&quot; id=&quot;fac-b3&quot; value=&quot;Kora&quot; data-k=&quot;brand&quot;&gt;Kora&lt;/label&gt;&lt;/fieldset&gt;&lt;fieldset&gt;&lt;legend&gt;Price&lt;/legend&gt;&lt;label for=&quot;fac-p&quot;&gt;&lt;input type=&quot;checkbox&quot; id=&quot;fac-p&quot;&gt;Under ₹3,000&lt;/label&gt;&lt;/fieldset&gt;&lt;fieldset&gt;&lt;legend&gt;Rating&lt;/legend&gt;&lt;label for=&quot;fac-r&quot;&gt;&lt;input type=&quot;checkbox&quot; id=&quot;fac-r&quot; checked=&quot;&quot;&gt;4★ &amp;amp; up&lt;/label&gt;&lt;/fieldset&gt;&lt;/div&gt;
+    &lt;div class=&quot;rs&quot;&gt;&lt;div class=&quot;ct&quot;&gt;&lt;span role=&quot;status&quot;&gt;&lt;b id=&quot;fac-n&quot;&gt;4&lt;/b&gt; results&lt;/span&gt; &lt;button id=&quot;fac-clr&quot;&gt;Clear all&lt;/button&gt;&lt;/div&gt;&lt;div class=&quot;chips&quot; id=&quot;fac-chips&quot;&gt;&lt;/div&gt;&lt;ul id=&quot;fac-list&quot;&gt;&lt;/ul&gt;&lt;/div&gt;
   &lt;/div&gt;</code></pre></div>
 <div class="k-code"><div class="k-ch"><h3>CSS</h3><button type="button" class="k-btn" data-k-copy aria-label="Copy CSS">Copy</button></div><pre tabindex="0" role="region" aria-label="CSS"><code>/* the tag styles of your page do not change this demo */
-.s-fac :where(button, input, label, ul, li, b) { all: revert; }
+.s-fac :where(button, input, label, fieldset, legend, ul, li, b) { all: revert; }
 /* base styles the site gives every demo (scoped to this demo) */
 .s-fac, .s-fac *, .s-fac *::before, .s-fac *::after { box-sizing: border-box; }
 .s-fac { position: relative; height: 290px; border-bottom: 1px solid transparent; overflow: hidden auto; overflow-wrap: break-word; font: 15px/1.55 system-ui, sans-serif; color: #1f2430; color-scheme: light; }
 .s-fac button { font: inherit; cursor: pointer; }
 .s-fac { overflow-wrap: anywhere; background: #fff; color: #1f2430; display: grid; grid-template-columns: minmax(120px,min-content) minmax(0,1fr); font-size: 12px; }
 .s-fac .fl { padding: 12px; border-right: 1px solid #eef0f3; display: grid; grid-auto-rows: max-content; gap: 4px; align-content: start; }
-.s-fac .fl b { font-size: 10px; text-transform: uppercase; letter-spacing: .08em; color: #6e6e6e; margin-top: 6px; }
+.s-fac fieldset { display: grid; gap: 4px; border: 0; margin: 0; padding: 0; min-width: 0; }
+.s-fac legend { padding: 6px 0 0; margin-bottom: 4px; font-weight: 700; font-size: 10px; text-transform: uppercase; letter-spacing: .08em; color: #6e6e6e; }
 .s-fac label { display: flex; gap: 6px; align-items: center; min-height: 20px; }
 .s-fac .rs { padding: 12px; display: grid; gap: 8px; align-content: start; min-width: 0; }
 .s-fac .ct { display: flex; gap: 4px; align-items: center; }
@@ -266,7 +269,8 @@ States to build. In each one, the first part must stay on the screen, and the se
 .s-fac .chips button { background: #eef1ff; color: #3557e0; border: 0; border-radius: 999px; padding: 2px 8px; font: inherit; font-size: 10px; cursor: pointer; }
 .s-fac ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 5px; }
 .s-fac li { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 6px; border: 1px solid #eef0f3; border-radius: 6px; padding: 6px 8px; }
-.s-fac li span { color: #6e6e6e; white-space: nowrap; }</code></pre></div>
+.s-fac li span { color: #6e6e6e; white-space: nowrap; }
+.s-fac .ct span { display: flex; gap: 4px; align-items: center; }</code></pre></div>
 <div class="k-code"><div class="k-ch"><h3>JavaScript</h3><button type="button" class="k-btn" data-k-copy aria-label="Copy JavaScript">Copy</button></div><pre tabindex="0" role="region" aria-label="JavaScript"><code>document.querySelectorAll('.s-fac:not([data-started])').forEach(demo =&gt; {
   // An id can be on a page only one time. The second copy gets &quot;-copy2&quot; after each id, the third &quot;-copy3&quot;.
   let copy = 1; while (document.querySelector(`.s-fac[data-started=&quot;${copy}&quot;]`)) copy++;
@@ -418,7 +422,7 @@ export default function App() {
 <div class="k-code"><div class="k-ch"><h3>facets.tsx</h3><button type="button" class="k-btn" data-k-copy aria-label="Copy facets.tsx">Copy</button></div><pre tabindex="0" role="region" aria-label="facets.tsx"><code>// Faceted search &amp; filters, from kindofui: https://kindofui.vercel.app/patterns/facets
 // SPDX-License-Identifier: MIT-0
 'use client';
-import { useId, useRef, useState } from 'react';
+import { useRef, useState } from 'react';
 import type { ComponentProps, ReactNode } from 'react';
 import './facets.css';
 
@@ -438,7 +442,6 @@ export type FacetsProps = Omit&lt;ComponentProps&lt;'div'&gt;, 'defaultValue'&gt
 
 /** Filters on the left, results on the right. Each filter that is on shows as a chip that takes it off. */
 export function Facets({ groups, value, defaultValue = [], onValueChange, count, children, className = '', ...rest }: FacetsProps) {
-  const id = useId();
   const [own, setOwn] = useState(defaultValue);
   const chips = useRef&lt;HTMLDivElement&gt;(null);
   const clear = useRef&lt;HTMLButtonElement&gt;(null);
@@ -461,15 +464,15 @@ export function Facets({ groups, value, defaultValue = [], onValueChange, count,
   return (
     &lt;div {...rest} className={`kui-facets ${className}`.trim()}&gt;
       &lt;div className=&quot;fl&quot;&gt;
-        {groups.map((g, k) =&gt; (
-          &lt;div key={g.label} role=&quot;group&quot; aria-labelledby={`${id}-${k}`}&gt;
-            &lt;b id={`${id}-${k}`}&gt;{g.label}&lt;/b&gt;
+        {groups.map(g =&gt; (
+          &lt;fieldset key={g.label}&gt;
+            &lt;legend&gt;{g.label}&lt;/legend&gt;
             {g.options.map(o =&gt; (
               &lt;label key={o.value}&gt;
                 &lt;input type=&quot;checkbox&quot; checked={now.includes(o.value)} onChange={e =&gt; set(e.target.checked ? [...now, o.value] : without(o.value))} /&gt;{o.label}
               &lt;/label&gt;
             ))}
-          &lt;/div&gt;
+          &lt;/fieldset&gt;
         ))}
       &lt;/div&gt;
       &lt;div className=&quot;rs&quot;&gt;
@@ -488,7 +491,8 @@ export function Facets({ groups, value, defaultValue = [], onValueChange, count,
 .kui-facets { position: relative; font: 15px/1.55 system-ui, sans-serif; color-scheme: light; overflow-wrap: anywhere; color: #1f2430; display: grid; grid-template-columns: minmax(120px,min-content) minmax(0,1fr); font-size: 12px; }
 .kui-facets button { font: inherit; cursor: pointer; }
 .kui-facets .fl { border-right: 1px solid #eef0f3; display: grid; grid-auto-rows: max-content; gap: 4px; align-content: start; padding: 0 12px 0 0; }
-.kui-facets .fl b { font-size: 10px; text-transform: uppercase; letter-spacing: .08em; color: #6e6e6e; margin-top: 6px; }
+.kui-facets fieldset { display: grid; gap: 4px; border: 0; margin: 0; padding: 0; min-width: 0; }
+.kui-facets legend { padding: 6px 0 0; margin-bottom: 4px; font-weight: 700; font-size: 10px; text-transform: uppercase; letter-spacing: .08em; color: #6e6e6e; }
 .kui-facets label { display: flex; gap: 6px; align-items: center; min-height: 20px; }
 .kui-facets .rs { display: grid; gap: 8px; align-content: start; min-width: 0; padding: 0 0 0 12px; }
 .kui-facets .ct { display: flex; gap: 4px; align-items: center; }
@@ -497,8 +501,7 @@ export function Facets({ groups, value, defaultValue = [], onValueChange, count,
 .kui-facets .chips button { background: #eef1ff; color: #3557e0; border: 0; border-radius: 999px; padding: 2px 8px; font: inherit; font-size: 10px; cursor: pointer; }
 .kui-facets ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 5px; }
 .kui-facets li { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 6px; border: 1px solid #eef0f3; border-radius: 6px; padding: 6px 8px; }
-.kui-facets li span { color: #6e6e6e; white-space: nowrap; }
-.kui-facets [role=&quot;group&quot;] { display: grid; gap: 4px; }</code></pre></div>
+.kui-facets li span { color: #6e6e6e; white-space: nowrap; }</code></pre></div>
 <p>This is a React 19 component with TypeScript types. It uses only React and plain CSS. The files are yours, so you can change them.</p>
 </div>
 <div data-k-fw="Vue" hidden>
@@ -618,7 +621,7 @@ function breakBar(stage, id, code) {
   const root = document.createElement('div'); root.className = 'brk'; root.innerHTML = '<div class="brk-bar"><button type="button" class="brk-open" aria-expanded="false">Break it</button></div><p class="brk-say" role="status">Put this demo under stress. The result is measured here, in your browser.</p>';
   const open = root.querySelector('button'), line = root.querySelector('p'); let tool = null, menu = null;
   const load = () => window.kuiBreakIt ? 0 : new Promise((ok, no) => { const s = document.createElement('script'); s.src = '/patterns/break-it.js'; s.onload = ok; s.onerror = () => { s.remove(); no(); }; document.head.append(s); });
-  open.addEventListener('click', async () => { if (!tool) { try { await load(); } catch (_) { root.classList.remove('brk-two'); line.textContent = 'This tool did not load. Check the network, then press the button again.'; return; } root.classList.toggle('brk-two', !!menu); tool = tool || window.kuiBreakIt(stage, id, code, root); } tool(open.ariaExpanded !== 'true'); });
+  open.addEventListener('click', async () => { if (!tool) { try { await load(); } catch (_) { root.classList.remove('brk-two'); line.textContent = 'This tool did not load. Check the network, then press the button again.'; return; } root.classList.toggle('brk-two', !!menu); tool = tool || window.kuiBreakIt(stage, id, () => { const c = code(); return { ...c, css: c.css.replace(/@media \(prefers-reduced-transparency:[^{]*\{[\s\S]*?\n\}\n?/g, '') }; }, root); } tool(open.ariaExpanded !== 'true'); });
   return on => { if (!on) { if (tool) tool(false); if (menu) stage.after(menu); root.remove(); return; }
     menu = stage.parentNode.querySelector('.state-menu'); stage.after(root); if (!menu) return; root.prepend(menu); root.classList.add('brk-two');
     /* "Long text" is in this bar, where it works together with the other stresses. The State menu keeps it in the code and in the prompt */

@@ -1,0 +1,6 @@
+@root { .s-cht: gone; .s-cha: gone; }
+.kui-linechart { min-height: drop; padding: drop; }
+.kui-linechart .pl text { font-size: 12px; }
+.kui-linechart .pl .zero { stroke: #868e9c; }
+.kui-linechart .key { flex: none; width: 16px; height: 4px; }
+.kui-linechart .key .ln { stroke-width: 3; }

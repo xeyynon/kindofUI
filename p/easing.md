@@ -12,7 +12,7 @@ Easing controls how motion gets faster and slower. Ease-out feels natural for th
   - Some people get sick from the motion: [Reduced motion](reducedmotion.md)
   - The whole screen changes: [Page transitions](transitions.md)
 - **Make it work for everyone:**
-  - For people who ask for less motion, leave out the overshoot. WCAG 2.2, Animation from Interactions (2.3.3, level AAA). This site does it for the demo, but the copied code does not.
+  - For people who ask for less motion, leave out the overshoot. WCAG 2.2, Animation from Interactions (2.3.3, level AAA). The demo does this.
 - **Seen in:** Material motion, Apple spring animations
 - **Source (expert advice):** [Nielsen Norman Group, Executing UX Animations: Duration and Motion Characteristics](https://www.nngroup.com/articles/animation-duration/#:~:text=Completely%20linear%20motion%20looks%20weird%20and%20unnatural%20to%20users): "Completely linear motion looks weird and unnatural to users." It backs this warning: "Linear motion for UI, which feels mechanical". Quote found on 2026-12-24.
 - **Browser support:** Works in all major browsers (Baseline Widely available). Browsers support every web feature that the site found in this code.
@@ -28,7 +28,7 @@ Use something else when:
 - Some people get sick from the motion: Reduced motion
 - The whole screen changes: Page transitions
 Make it work for everyone:
-- For people who ask for less motion, leave out the overshoot. WCAG 2.2, Animation from Interactions (2.3.3, level AAA). This site does it for the demo, but the copied code does not.
+- For people who ask for less motion, leave out the overshoot. WCAG 2.2, Animation from Interactions (2.3.3, level AAA). The demo does this.
 Seen in: Material motion, Apple spring animations
 Source: Expert advice, Nielsen Norman Group, "Executing UX Animations: Duration and Motion Characteristics": "Completely linear motion looks weird and unnatural to users." It backs this warning: "Linear motion for UI, which feels mechanical". https://www.nngroup.com/articles/animation-duration/ (quote found on 24 Dec 2026)
 Browser support: Works in all major browsers (Baseline Widely available). Browsers support every web feature that the site found in this code.
@@ -75,6 +75,9 @@ Copy and adapt the code. Most of the CSS applies only to this demo. Your page sh
 .s-ease .tk3 i::after { content: ""; position: absolute; left: 3px; top: 3px; width: 20px; height: 20px; border-radius: 50%; background: #3557e0; }
 .s-ease.go .tk3 i::after { animation: slide 1.2s var(--e) forwards; }
 .s-ease button { justify-self: start; border: 1px solid #cfd5dd; background: #fff; border-radius: 6px; padding: 5px 12px; color: #1f2430; }
+@media (prefers-reduced-motion:reduce) {
+  .s-ease.go .tk3 i::after { animation: none; left: calc(100% - 23px); }
+}
 @keyframes slide {
   to{left:calc(100% - 23px)}
 }

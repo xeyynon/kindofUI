@@ -383,15 +383,169 @@ Real key presses in Chromium 158 on Windows, 25 December 2026. Not tested: other
 });</code></pre></div>
 </div>
 <div data-k-fw="React" hidden>
-<p>This card has no React component yet. The file below is a custom element, and you can use it in a React app.</p>
-<div class="k-code"><div class="k-ch"><h3>Install</h3><button type="button" class="k-btn" data-k-copy aria-label="Copy Install">Copy</button></div><pre tabindex="0" role="region" aria-label="Install" class="k-wrap"><code>npx shadcn add https://kindofui.vercel.app/r/heatmap.json</code></pre></div>
-<p>Run the command in the folder of your project. It adds one file: <code>src/kindofui/heatmap.js</code>. <a href="/parts/heatmap.js" download>Or download the file.</a></p>
-<div class="k-code"><div class="k-ch"><h3>Use in React</h3><button type="button" class="k-btn" data-k-copy aria-label="Copy Use in React">Copy</button></div><pre tabindex="0" role="region" aria-label="Use in React" class="k-wrap"><code>import './kindofui/heatmap.js';
+<div class="k-code"><div class="k-ch"><h3>Install</h3><button type="button" class="k-btn" data-k-copy aria-label="Copy Install">Copy</button></div><pre tabindex="0" role="region" aria-label="Install" class="k-wrap"><code>npx shadcn add https://kindofui.vercel.app/r/react-heatmap.json</code></pre></div>
+<p>Run the command in the folder of your project. It adds two files to src/kindofui/react: heatmap.tsx and heatmap.css.</p>
+<div class="k-code"><div class="k-ch"><h3>Example</h3><button type="button" class="k-btn" data-k-copy aria-label="Copy Example">Copy</button></div><pre tabindex="0" role="region" aria-label="Example"><code>import { useState } from 'react';
+import { HeatMap } from './kindofui/react/heatmap';
+
+const hours = Array.from({ length: 9 }, (_, i) =&gt; ({ label: `${i + 10}:00`, short: String(i + 10) }));
+const days = [
+  { label: 'Monday', short: 'Mon', values: [8, 11, 19, 24, 17, 14, 18, 26, 21] },
+  { label: 'Tuesday', short: 'Tue', values: [7, 12, 18, 22, 16, 13, 19, 27, 20] },
+  { label: 'Wednesday', short: 'Wed', values: [9, 13, 21, 26, 18, 15, 21, 29, 23] },
+  { label: 'Thursday', short: 'Thu', values: [8, 14, 22, 27, 19, 17, 24, 33, 28] },
+  { label: 'Friday', short: 'Fri', values: [11, 16, 27, 34, 26, 25, 36, 48, 44] },
+  { label: 'Saturday', short: 'Sat', values: [22, 34, 47, 58, 64, 61, 55, 49, 38] },
+  { label: 'Sunday', short: 'Sun', values: [18, 29, 43, 52, 56, 51, 42, 31, 19] }
+];
 
 export default function App() {
-  return &lt;kui-heatmap /&gt;;
+  const [limit, setLimit] = useState(40);
+  const [numbers, setNumbers] = useState(false);
+  const all = days.flatMap(d =&gt; d.values), busy = all.filter(v =&gt; v &gt; limit).length;
+
+  return (
+    &lt;HeatMap title=&quot;Visitors per hour, usual week&quot; note=&quot;Example data&quot; columns={hours} rows={days} steps={[15, 30, 45, 60]} markOver={limit} numbers={numbers} unit=&quot;visitors&quot;
+      finding={`${busy} of ${all.length} hours have more than ${limit} visitors. The busiest is Saturday, 14:00, with 64 visitors.`} controls={&lt;&gt;
+        &lt;label className=&quot;rg&quot;&gt;&lt;span&gt;Mark more than&lt;/span&gt;&lt;input type=&quot;range&quot; min={10} max={60} step={5} value={limit} onChange={e =&gt; setLimit(e.target.valueAsNumber)} /&gt;&lt;output&gt;{limit}&lt;/output&gt;&lt;/label&gt;
+        &lt;label className=&quot;ck&quot;&gt;&lt;input type=&quot;checkbox&quot; checked={numbers} onChange={e =&gt; setNumbers(e.target.checked)} /&gt;Show every number&lt;/label&gt;
+      &lt;/&gt;} /&gt;
+  );
 }</code></pre></div>
-<p>This is a custom element: one file that makes a new HTML tag. The text and data are fixed until you edit the file. The CSS of your page does not style the parts inside it. A value that a person enters does not go out with your form.</p>
+<div class="k-code"><div class="k-ch"><h3>heatmap.tsx</h3><button type="button" class="k-btn" data-k-copy aria-label="Copy heatmap.tsx">Copy</button></div><pre tabindex="0" role="region" aria-label="heatmap.tsx"><code>// Heat map, from kindofui: https://kindofui.vercel.app/patterns/heatmap
+// SPDX-License-Identifier: MIT-0
+'use client';
+import { useId, useState } from 'react';
+import type { ComponentProps, CSSProperties, PointerEvent, ReactNode } from 'react';
+import './heatmap.css';
+
+const TEXTS = {
+  under: (to: string) =&gt; `Under ${to}`, between: (from: string, to: string) =&gt; `${from} to under ${to}`, more: (from: string) =&gt; `${from} or more`,
+  /** For whole numbers. The second number is in the step. */
+  whole: (from: string, to: string) =&gt; `${from} to ${to}`
+};
+
+/** The full name, and a short one for the picture. A screen reader gets the full name. */
+export type HeatName = { label: string; short?: string };
+
+export type HeatMapProps = Omit&lt;ComponentProps&lt;'div'&gt;, 'title' | 'children'&gt; &amp; {
+  title: ReactNode;
+  /** Small text next to the title, for example the source. */
+  note?: ReactNode;
+  /** One sentence that says what the chart shows. */
+  finding?: ReactNode;
+  /** Your own fields above the chart. */
+  controls?: ReactNode;
+  columns: readonly HeatName[];
+  /** One value for each column. A value that nobody knows is null, never 0. */
+  rows: readonly (HeatName &amp; { values: readonly (number | null)[] })[];
+  /** Where a darker color starts, from low to high: up to 4 numbers. Leave it out for round numbers. */
+  steps?: readonly number[];
+  /** Puts a frame around each value above this number, and shows the number. */
+  markOver?: number;
+  /** Shows every number, because a color does not give an exact value. */
+  numbers?: boolean;
+  /** Comes after each number that people read, for example &quot;visitors&quot;. */
+  unit?: string;
+  format?: (value: number) =&gt; string;
+  /** The words for a value of null. */
+  missing?: string;
+  hint?: ReactNode;
+  /** Your own words, for example for another language. */
+  texts?: Partial&lt;typeof TEXTS&gt;;
+};
+
+const SHADES = ['h0', 'h1', 'h2', 'h3', 'h4'];
+
+/** Up to 4 round numbers between the lowest and the highest value. */
+function roundSteps(low: number, high: number) {
+  if (!(high &gt; low)) return [];
+  const size = 10 ** Math.floor(Math.log10((high - low) / 4)), inside = (step: number) =&gt; Math.floor(high / step) - Math.floor(low / step);
+  const step = size * ([1, 2, 5].find(k =&gt; inside(k * size) &lt;= 4) ?? 10), first = Math.floor(low / step) + 1;
+  return Array.from({ length: 4 }, (_, i) =&gt; Number(((first + i) * step).toPrecision(12))).filter(s =&gt; s &lt;= high);
+}
+
+/** A real table, so a screen reader reads each value with its row and its column. */
+export function HeatMap({ title, note, finding, controls, columns, rows, steps, markOver = Infinity, numbers = false, unit = '', format = n =&gt; n.toLocaleString('en'), missing = 'No value', hint = 'Point at a square or tap it to read it.', texts, className = '', ...rest }: HeatMapProps) {
+  const t = { ...TEXTS, ...texts };
+  const id = useId(), [over, setOver] = useState&lt;readonly [row: number, column: number]&gt;();
+  const known = rows.flatMap(r =&gt; r.values.filter((v): v is number =&gt; v != null)), low = Math.min(...known), from = (steps ?? roundSteps(low, Math.max(...known))).slice(0, 4);
+  const shade = (v: number) =&gt; SHADES[Math.round(from.filter(s =&gt; v &gt;= s).length * 4 / (from.length || 1))];
+  // Whole numbers read as &quot;15 to 29&quot;. Other numbers read as &quot;1.5 to under 3&quot;.
+  const whole = [...from, ...known].every(Number.isInteger), between = (a: number, b: number) =&gt; whole ? t.whole(format(a), format(b - 1)) : t.between(format(a), format(b));
+  const names = from.length ? [!steps || low &lt; 0 ? t.under(format(from[0]!)) : between(0, from[0]!), ...from.map((s, i) =&gt; { const next = from[i + 1]; return next === undefined ? t.more(format(s)) : between(s, next); })] : [];
+
+  const row = over &amp;&amp; rows[over[0]], column = over &amp;&amp; columns[over[1]], value = row &amp;&amp; over ? row.values[over[1]] ?? null : null;
+  const point = (e: PointerEvent) =&gt; { const td = (e.target as Element).closest('td'); setOver(td ? [(td.parentElement as HTMLTableRowElement).rowIndex - 1, td.cellIndex - 1] : undefined); };
+  // The width that the table needs, in its text size. A wide table can scroll to the side, so the keyboard can reach it.
+  const first = Math.min(8, Math.max(...rows.map(r =&gt; (r.short ?? r.label).length), 1) * 0.6 + 0.7), cell = Math.max(1.9, ...known.map(v =&gt; format(v).length * 0.6 + 0.3)), needs = first + columns.length * cell, wide = needs &gt; 23;
+
+  return (
+    &lt;div {...rest} className={`kui-heatmap ${className}`.trim()}&gt;
+      {controls &amp;&amp; &lt;div className=&quot;ct&quot;&gt;{controls}&lt;/div&gt;}
+      &lt;div className=&quot;tt&quot;&gt;&lt;p className=&quot;cp&quot; id={id}&gt;{title}&lt;/p&gt;{note &amp;&amp; &lt;p className=&quot;sub&quot;&gt;{note}&lt;/p&gt;}&lt;/div&gt;
+      {finding &amp;&amp; &lt;p className=&quot;fi&quot; role=&quot;status&quot;&gt;{finding}&lt;/p&gt;}
+      &lt;div className={wide ? 'scroll' : undefined} {...wide &amp;&amp; { tabIndex: 0, role: 'region', 'aria-labelledby': id }}&gt;
+        &lt;table aria-labelledby={id} className={numbers ? 'nu' : undefined} style={{ '--name': `${first}em`, minWidth: `${needs}em` } as CSSProperties}&gt;
+          &lt;thead&gt;&lt;tr&gt;&lt;td /&gt;{columns.map(c =&gt; &lt;th key={c.label} scope=&quot;col&quot; aria-label={c.label}&gt;{c.short ?? c.label}&lt;/th&gt;)}&lt;/tr&gt;&lt;/thead&gt;
+          &lt;tbody onPointerOver={point} onPointerLeave={e =&gt; { if (e.pointerType !== 'touch') setOver(undefined); }}&gt;{rows.map(r =&gt; (
+            &lt;tr key={r.label}&gt;
+              &lt;th scope=&quot;row&quot; aria-label={r.label}&gt;{r.short ?? r.label}&lt;/th&gt;
+              {columns.map((c, i) =&gt; { const v = r.values[i] ?? null; return v === null
+                ? &lt;td key={c.label} className=&quot;no&quot;&gt;&lt;i aria-hidden=&quot;true&quot;&gt;–&lt;/i&gt;&lt;span&gt;{missing}&lt;/span&gt;&lt;/td&gt;
+                : &lt;td key={c.label} className={`${shade(v)}${v &gt; markOver ? ' ov' : ''}`}&gt;&lt;span&gt;{format(v)}&lt;/span&gt;&lt;/td&gt;; })}
+            &lt;/tr&gt;))}&lt;/tbody&gt;
+        &lt;/table&gt;
+      &lt;/div&gt;
+      &lt;div className=&quot;lg&quot;&gt;{names.map((n, i) =&gt; &lt;span key={n}&gt;&lt;i className={`ky ${SHADES[Math.round(i * 4 / from.length)]}`} /&gt;{n}&lt;/span&gt;)}{rows.some(r =&gt; columns.some((_, i) =&gt; r.values[i] == null)) &amp;&amp; &lt;span&gt;&lt;i className=&quot;ky no&quot; /&gt;{missing}&lt;/span&gt;}&lt;/div&gt;
+      &lt;p className=&quot;rd&quot;&gt;{row &amp;&amp; column ? `${row.label}, ${column.label}: ${value === null ? missing : `${format(value)} ${unit}`.trim()}` : hint}&lt;/p&gt;
+    &lt;/div&gt;
+  );
+}</code></pre></div>
+<div class="k-code"><div class="k-ch"><h3>heatmap.css</h3><button type="button" class="k-btn" data-k-copy aria-label="Copy heatmap.css">Copy</button></div><pre tabindex="0" role="region" aria-label="heatmap.css"><code>/* Heat map, from kindofui: https://kindofui.vercel.app/patterns/heatmap
+   SPDX-License-Identifier: MIT-0 */
+.kui-heatmap { --body: &quot;Figtree&quot;,system-ui,sans-serif; position: relative; overflow-wrap: break-word; color-scheme: light; --c1: #3b62cc; --c2: #d1621f; --c3: #0c8f79; --rest: #a3abb8; --ink: #1f2430; --soft: #5b6475; --grid: #e3e6ec; height: auto; background: #fff; color: var(--ink); font: 13px/1.4 var(--body); display: flex; flex-direction: column; gap: 8px; }
+/* fonts used (all on Google Fonts): Figtree */
+.kui-heatmap, .kui-heatmap *, .kui-heatmap *::before, .kui-heatmap *::after { box-sizing: border-box; }
+.kui-heatmap p { margin: 0; }
+.kui-heatmap .cp { font-weight: 600; font-size: 14px; }
+.kui-heatmap .sub { font-size: 12px; color: var(--soft); }
+.kui-heatmap .ct { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 14px; }
+.kui-heatmap .ck { display: flex; align-items: center; gap: 6px; min-height: 28px; }
+.kui-heatmap .ck input { width: 16px; height: 16px; margin: 0; accent-color: #1f2430; }
+.kui-heatmap .rg { display: flex; flex-wrap: wrap; align-items: center; gap: 2px 10px; flex: 1 1 180px; }
+.kui-heatmap .rg span, .kui-heatmap .rg output { white-space: nowrap; }
+.kui-heatmap .rg input { flex: 1 1 80px; min-width: 0; height: 28px; margin: 0; accent-color: #1f2430; }
+.kui-heatmap .rg output { font-weight: 600; font-variant-numeric: tabular-nums; }
+.kui-heatmap .tt { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: 0 12px; }
+.kui-heatmap .fi { font-size: 13px; }
+.kui-heatmap .rd { margin-top: auto; padding-top: 6px; border-top: 1px solid var(--grid); font-size: 12px; color: var(--soft); min-height: calc(2.8em + 7px); }
+.kui-heatmap .lg { display: flex; flex-wrap: wrap; gap: 2px 14px; font-size: 12px; }
+.kui-heatmap .lg span { display: inline-flex; align-items: center; gap: 6px; }
+.kui-heatmap .ky { flex: none; width: 12px; height: 12px; border-radius: 2px; background: var(--c1); }
+.kui-heatmap table { width: 100%; border-collapse: separate; border-spacing: 1px; table-layout: fixed; font-size: 11.5px; line-height: 1; }
+.kui-heatmap th { padding: 0; font-weight: 400; color: var(--soft); text-align: left; }
+.kui-heatmap tr&gt;:first-child { width: var(--name); }
+.kui-heatmap thead th { height: 18px; text-align: center; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.kui-heatmap td { position: relative; height: 24px; padding: 0; text-align: center; font-variant-numeric: tabular-nums; }
+.kui-heatmap td span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+.kui-heatmap .nu td span, .kui-heatmap td.ov span { position: static; width: auto; height: auto; overflow: visible; clip-path: none; }
+.kui-heatmap td.ov { outline: 1.5px solid var(--ink); outline-offset: -1.5px; font-weight: 600; }
+.kui-heatmap .h0 { background: #edf1fb; }
+.kui-heatmap .h1 { background: #cfd9f4; }
+.kui-heatmap .h2 { background: #a3b6ea; }
+.kui-heatmap .h3 { background: #4a6ace; color: #fff; }
+.kui-heatmap .h4 { background: #263f8c; color: #fff; }
+.kui-heatmap .lg { gap: 2px 10px; }
+.kui-heatmap .ky { width: 16px; }
+.kui-heatmap .rd { min-height: 0; }
+.kui-heatmap .scroll { overflow-x: auto; }
+.kui-heatmap .scroll:focus-visible { outline: 2px solid #1d4ed8; outline-offset: 1px; }
+.kui-heatmap tbody th { overflow-wrap: anywhere; }
+.kui-heatmap .no { background: repeating-linear-gradient(135deg, #fff 0 3px, #d3d8e0 3px 4px); }
+.kui-heatmap td.no span, .kui-heatmap .nu td.no span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+.kui-heatmap td.no i { font-style: normal; }</code></pre></div>
+<p>This is a React 19 component with TypeScript types. It uses only React and plain CSS. The files are yours, so you can change them.</p>
 </div>
 <div data-k-fw="Vue" hidden>
 <div class="k-code"><div class="k-ch"><h3>Install</h3><button type="button" class="k-btn" data-k-copy aria-label="Copy Install">Copy</button></div><pre tabindex="0" role="region" aria-label="Install" class="k-wrap"><code>npx shadcn add https://kindofui.vercel.app/r/heatmap.json</code></pre></div>
@@ -446,7 +600,7 @@ function breakBar(stage, id, code) {
   const root = document.createElement('div'); root.className = 'brk'; root.innerHTML = '<div class="brk-bar"><button type="button" class="brk-open" aria-expanded="false">Break it</button></div><p class="brk-say" role="status">Put this demo under stress. The result is measured here, in your browser.</p>';
   const open = root.querySelector('button'), line = root.querySelector('p'); let tool = null, menu = null;
   const load = () => window.kuiBreakIt ? 0 : new Promise((ok, no) => { const s = document.createElement('script'); s.src = '/patterns/break-it.js'; s.onload = ok; s.onerror = () => { s.remove(); no(); }; document.head.append(s); });
-  open.addEventListener('click', async () => { if (!tool) { try { await load(); } catch (_) { root.classList.remove('brk-two'); line.textContent = 'This tool did not load. Check the network, then press the button again.'; return; } root.classList.toggle('brk-two', !!menu); tool = tool || window.kuiBreakIt(stage, id, code, root); } tool(open.ariaExpanded !== 'true'); });
+  open.addEventListener('click', async () => { if (!tool) { try { await load(); } catch (_) { root.classList.remove('brk-two'); line.textContent = 'This tool did not load. Check the network, then press the button again.'; return; } root.classList.toggle('brk-two', !!menu); tool = tool || window.kuiBreakIt(stage, id, () => { const c = code(); return { ...c, css: c.css.replace(/@media \(prefers-reduced-transparency:[^{]*\{[\s\S]*?\n\}\n?/g, '') }; }, root); } tool(open.ariaExpanded !== 'true'); });
   return on => { if (!on) { if (tool) tool(false); if (menu) stage.after(menu); root.remove(); return; }
     menu = stage.parentNode.querySelector('.state-menu'); stage.after(root); if (!menu) return; root.prepend(menu); root.classList.add('brk-two');
     /* "Long text" is in this bar, where it works together with the other stresses. The State menu keeps it in the code and in the prompt */

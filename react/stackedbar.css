@@ -1,0 +1,56 @@
+/* Stacked bar chart, from kindofui: https://kindofui.vercel.app/patterns/stackedbar
+   SPDX-License-Identifier: MIT-0 */
+.kui-stackedbar { --body: "Figtree",system-ui,sans-serif; position: relative; overflow-wrap: break-word; color-scheme: light; --c1: #3b62cc; --c2: #d1621f; --c3: #0c8f79; --rest: #a3abb8; --ink: #1f2430; --soft: #5b6475; --grid: #e3e6ec; height: auto; background: #fff; color: var(--ink); font: 13px/1.4 var(--body); display: flex; flex-direction: column; gap: 8px; }
+/* fonts used (all on Google Fonts): Figtree */
+.kui-stackedbar, .kui-stackedbar *, .kui-stackedbar *::before, .kui-stackedbar *::after { box-sizing: border-box; }
+.kui-stackedbar p { margin: 0; }
+.kui-stackedbar .cp { font-weight: 600; font-size: 14px; }
+.kui-stackedbar .sub { font-size: 12px; color: var(--soft); }
+.kui-stackedbar form { display: contents; }
+.kui-stackedbar .ct { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 14px; }
+.kui-stackedbar .sw { display: flex; flex-wrap: wrap; border: 1px solid #868e9c; border-radius: 8px; overflow: hidden; }
+.kui-stackedbar .sw label { position: relative; display: flex; }
+.kui-stackedbar .sw input { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: pointer; }
+.kui-stackedbar .sw span { min-height: 30px; display: flex; align-items: center; padding: 0 8px; font-size: 12.5px; font-weight: 500; }
+.kui-stackedbar .sw :checked+span { background: #1f2430; color: #fff; forced-color-adjust: none; }
+.kui-stackedbar .sw :focus-visible+span { outline: 2px solid #1d4ed8; outline-offset: -4px; box-shadow: inset 0 0 0 2px #fff; }
+.kui-stackedbar .tt { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: 0 12px; }
+.kui-stackedbar .fi { font-size: 13px; }
+.kui-stackedbar .rd { margin-top: auto; padding-top: 6px; border-top: 1px solid var(--grid); font-size: 12px; color: var(--soft); min-height: calc(2.8em + 7px); }
+.kui-stackedbar .lg { display: flex; flex-wrap: wrap; gap: 2px 14px; font-size: 12px; }
+.kui-stackedbar .lg span { display: inline-flex; align-items: center; gap: 6px; }
+.kui-stackedbar .ky { flex: none; width: 12px; height: 12px; border-radius: 2px; background: var(--c1); }
+.kui-stackedbar .c1 { background: var(--c1); }
+.kui-stackedbar .c2 { background: var(--c2); }
+.kui-stackedbar .c3 { background: var(--c3); }
+.kui-stackedbar .pl { font-size: 12px; line-height: 1.3; min-height: 10em; }
+.kui-stackedbar .pl .nm { fill: var(--ink); }
+.kui-stackedbar .mk { cursor: default; }
+.kui-stackedbar .mk:focus-visible { outline: 2px solid #1d4ed8; outline-offset: 1px; border-radius: 3px; }
+.kui-stackedbar .fl { position: relative; --n: 7.4em; padding: 0 var(--right) 1.6em 0; }
+.kui-stackedbar .fl .gr { position: absolute; inset: 0 var(--right) 1.6em var(--n); }
+.kui-stackedbar .fl .gr i { position: absolute; top: 0; bottom: 0; border-left: 1px solid var(--grid); }
+.kui-stackedbar .gr b { font-style: normal; }
+.kui-stackedbar .fl .gr b { position: absolute; top: 100%; margin-top: 3px; font-weight: 400; color: var(--soft); transform: translateX(-50%); }
+.kui-stackedbar .fl .rw { position: relative; display: flex; align-items: center; min-height: 28px; }
+.kui-stackedbar .fl .nm { flex: none; width: var(--n); padding-right: 8px; overflow-wrap: anywhere; }
+.kui-stackedbar .fl .bs { flex: 1; min-width: 0; }
+.kui-stackedbar .fl .br { display: flex; align-items: center; }
+.kui-stackedbar .fl .br i { flex: none; height: 16px; border-radius: 0 4px 4px 0; }
+.kui-stackedbar .fl .br b { margin-left: 5px; font-weight: 600; font-variant-numeric: tabular-nums; }
+.kui-stackedbar .fl .on .nm { font-weight: 600; }
+.kui-stackedbar .fl { --n: 6em; }
+.kui-stackedbar .fl .rw { min-height: 32px; }
+.kui-stackedbar .br .mk { flex: none; display: flex; align-items: center; height: 24px; border-right: 2px solid #fff; padding: 0; overflow: visible; }
+.kui-stackedbar .br .mk i { width: 100%; height: 22px; border-radius: 0; display: flex; align-items: center; }
+.kui-stackedbar .br .mk em { padding-left: 5px; font-style: normal; font-weight: 600; color: #fff; }
+.kui-stackedbar .br .mk.on i { box-shadow: 0 0 0 2px var(--ink); }
+.kui-stackedbar:has(.mk.on) .rd { color: var(--ink); }
+.kui-stackedbar .br .mk:last-of-type { border-right: 0; }
+.kui-stackedbar .br .mk:last-of-type i { border-radius: 0 4px 4px 0; }
+.kui-stackedbar .br .nil { border-right: 0; }
+.kui-stackedbar .br b { white-space: nowrap; }
+.kui-stackedbar .no { color: var(--soft); }
+.kui-stackedbar small { display: block; font-size: 11px; }
+.kui-stackedbar .stripes { background-image: repeating-linear-gradient(135deg, transparent 0 4px, #fff 4px 6px); }
+.kui-stackedbar .dots { background-image: radial-gradient(#fff 1.5px, transparent 2px); background-size: 6px 6px; }

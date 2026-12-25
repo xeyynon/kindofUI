@@ -116,6 +116,7 @@ body{margin:0;background:var(--k-bg);color:var(--k-fg);font:400 16px/1.6 Figtree
 .s-set .sw3[aria-pressed="true"] { background: #3557e0; }
 .s-set .sw3[aria-pressed="true"]::after { left: 18px; }
 .s-set .del { border: 1px solid #dc2626; background: #fff; color: #dc2626; border-radius: 6px; padding: 5px 10px; font-weight: 600; font-size: 11px; }
+.s-set .vh { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
 
 </style>
 <style>
@@ -232,7 +233,7 @@ div.state-bones i:first-child{width:52%}div.state-bones i{width:18%}
     <h5 role="none">Notifications</h5>
     <div class="grp"><div class="rw"><span><b>Email digest</b><small>A summary every Monday</small></span><button class="sw3" aria-pressed="true" data-toggle aria-label="Email digest"></button></div><div class="rw"><span><b>Push notifications</b><small>Mentions and replies only</small></span><button class="sw3" aria-pressed="false" data-toggle aria-label="Push notifications"></button></div><div class="rw"><span><b>Language</b></span><select id="set-lang" aria-label="Language"><option>English</option><option>हिन्दी</option><option>தமிழ்</option><option>বাংলা</option></select></div></div>
     <h5 role="none" class="dz">Danger zone</h5>
-    <div class="grp dz"><div class="rw"><span><b>Delete account</b><small>This can't be undone</small></span><button class="del">Delete</button></div></div>
+    <div class="grp dz"><div class="rw"><span><b>Delete account</b><small>This can't be undone</small></span><button class="del">Delete<span class="vh"> account</span></button></div></div>
   </div>
 
 </div>
@@ -246,7 +247,7 @@ div.state-bones i:first-child{width:52%}div.state-bones i{width:18%}
 <div><dt>Good for</dt><dd>Preferences people change rarely.</dd></div>
 <div><dt>Watch out</dt><dd>Core features hidden in settings.</dd></div>
 <div><dt>Use something else when</dt><dd><ul><li>People fill in all the answers and then send them once: <a href="/patterns/formlayout">Form layout</a></li><li>People change the tools many times while they work: <a href="/patterns/toolbar">Toolbar</a></li></ul></dd></div>
-<div><dt>Make it work for everyone</dt><dd><ul><li>Say in the danger button what it deletes, such as &quot;Delete account&quot;. WCAG 2.2, Headings and Labels (2.4.6). The demo does not do this yet.</li><li>Keep the name of each switch the same. Only its state changes. ARIA APG, Switch. The demo does this.</li><li>Use real headings for the groups, so people can jump from group to group. WCAG 2.2, Info and Relationships (1.3.1). The demo does not do this yet.</li></ul></dd></div>
+<div><dt>Make it work for everyone</dt><dd><ul><li>Say in the danger button what it deletes, such as &quot;Delete account&quot;. WCAG 2.2, Headings and Labels (2.4.6). The demo does this.</li><li>Keep the name of each switch the same. Only its state changes. ARIA APG, Switch. The demo does this.</li><li>Use real headings for the groups, so people can jump from group to group. WCAG 2.2, Info and Relationships (1.3.1). The demo does this.</li></ul></dd></div>
 <div><dt>Seen in</dt><dd>GitHub, Slack, iOS Settings.</dd></div>
 <div><dt>Use it in a real product</dt><dd><a href="https://hoppscotch.io/settings" target="_blank" rel="noopener noreferrer">Hoppscotch<span class="k-sr"> (opens in a new tab)</span></a>. On a wide screen, turn on &quot;Expand navigation&quot;: the menu at the left changes at once. Checked on 2026-12-24.</dd></div>
 <div><dt>A picture from a real product</dt><dd><figure class="k-shot"><a href="/pictures/settings-hoppscotch.webp"><img src="/pictures/settings-hoppscotch.webp" width="680" height="690" loading="lazy" decoding="async" alt="Hoppscotch: A page of settings in groups: Language, Query Parameters Encoding and Experiments, with radio buttons, switches and a menu."><span class="k-sr"> Open the picture at full size</span></a><p data-k-lost hidden>The picture of Hoppscotch did not load. You may be offline.</p>
@@ -271,9 +272,9 @@ Use something else when:
 - People fill in all the answers and then send them once: Form layout
 - People change the tools many times while they work: Toolbar
 Make it work for everyone:
-- Say in the danger button what it deletes, such as &quot;Delete account&quot;. WCAG 2.2, Headings and Labels (2.4.6). The demo does not do this yet.
+- Say in the danger button what it deletes, such as &quot;Delete account&quot;. WCAG 2.2, Headings and Labels (2.4.6). The demo does this.
 - Keep the name of each switch the same. Only its state changes. ARIA APG, Switch. The demo does this.
-- Use real headings for the groups, so people can jump from group to group. WCAG 2.2, Info and Relationships (1.3.1). The demo does not do this yet.
+- Use real headings for the groups, so people can jump from group to group. WCAG 2.2, Info and Relationships (1.3.1). The demo does this.
 Seen in: GitHub, Slack, iOS Settings
 Source: Platform guide, Apple, &quot;Settings&quot;: &quot;Put general, infrequently changed settings in your custom settings area&quot;. It backs this use: &quot;Preferences people change rarely&quot;. https://developer.apple.com/design/human-interface-guidelines/settings (quote found on 24 Dec 2026)
 Browser support: Works in all major browsers (Baseline Widely available). Browsers support every web feature that the site found in this code.
@@ -304,10 +305,10 @@ States to build. In each one, the first part must stay on the screen, and the se
 <fieldset class="k-pick" id="k-pick" hidden><legend>Code for</legend><label><input type="radio" name="k-fw" value="HTML" checked><span>HTML</span></label><label><input type="radio" name="k-fw" value="React"><span>React</span></label><label><input type="radio" name="k-fw" value="Vue"><span>Vue</span></label></fieldset>
 <div data-k-fw="HTML">
 <div class="k-code"><div class="k-ch"><h3>HTML</h3><button type="button" class="k-btn" data-k-copy aria-label="Copy HTML">Copy</button></div><pre tabindex="0" role="region" aria-label="HTML"><code>&lt;div class=&quot;stage s-set&quot;&gt;
-    &lt;h5 role=&quot;none&quot;&gt;Notifications&lt;/h5&gt;
+    &lt;h5&gt;Notifications&lt;/h5&gt;
     &lt;div class=&quot;grp&quot;&gt;&lt;div class=&quot;rw&quot;&gt;&lt;span&gt;&lt;b&gt;Email digest&lt;/b&gt;&lt;small&gt;A summary every Monday&lt;/small&gt;&lt;/span&gt;&lt;button class=&quot;sw3&quot; aria-pressed=&quot;true&quot; data-toggle aria-label=&quot;Email digest&quot;&gt;&lt;/button&gt;&lt;/div&gt;&lt;div class=&quot;rw&quot;&gt;&lt;span&gt;&lt;b&gt;Push notifications&lt;/b&gt;&lt;small&gt;Mentions and replies only&lt;/small&gt;&lt;/span&gt;&lt;button class=&quot;sw3&quot; aria-pressed=&quot;false&quot; data-toggle aria-label=&quot;Push notifications&quot;&gt;&lt;/button&gt;&lt;/div&gt;&lt;div class=&quot;rw&quot;&gt;&lt;span&gt;&lt;b&gt;Language&lt;/b&gt;&lt;/span&gt;&lt;select id=&quot;set-lang&quot; aria-label=&quot;Language&quot;&gt;&lt;option&gt;English&lt;/option&gt;&lt;option&gt;हिन्दी&lt;/option&gt;&lt;option&gt;தமிழ்&lt;/option&gt;&lt;option&gt;বাংলা&lt;/option&gt;&lt;/select&gt;&lt;/div&gt;&lt;/div&gt;
-    &lt;h5 role=&quot;none&quot; class=&quot;dz&quot;&gt;Danger zone&lt;/h5&gt;
-    &lt;div class=&quot;grp dz&quot;&gt;&lt;div class=&quot;rw&quot;&gt;&lt;span&gt;&lt;b&gt;Delete account&lt;/b&gt;&lt;small&gt;This can't be undone&lt;/small&gt;&lt;/span&gt;&lt;button class=&quot;del&quot;&gt;Delete&lt;/button&gt;&lt;/div&gt;&lt;/div&gt;
+    &lt;h5 class=&quot;dz&quot;&gt;Danger zone&lt;/h5&gt;
+    &lt;div class=&quot;grp dz&quot;&gt;&lt;div class=&quot;rw&quot;&gt;&lt;span&gt;&lt;b&gt;Delete account&lt;/b&gt;&lt;small&gt;This can't be undone&lt;/small&gt;&lt;/span&gt;&lt;button class=&quot;del&quot;&gt;Delete&lt;span class=&quot;vh&quot;&gt; account&lt;/span&gt;&lt;/button&gt;&lt;/div&gt;&lt;/div&gt;
   &lt;/div&gt;</code></pre></div>
 <div class="k-code"><div class="k-ch"><h3>CSS</h3><button type="button" class="k-btn" data-k-copy aria-label="Copy CSS">Copy</button></div><pre tabindex="0" role="region" aria-label="CSS"><code>:root { --body: &quot;Figtree&quot;,system-ui,sans-serif; }
 /* fonts used (all on Google Fonts): Figtree */
@@ -331,7 +332,8 @@ States to build. In each one, the first part must stay on the screen, and the se
 .s-set .sw3::after { content: &quot;&quot;; position: absolute; top: 2px; left: 2px; width: 18px; height: 18px; border-radius: 50%; background: #fff; box-shadow: 0 1px 2px rgba(0,0,0,.3); transition: left .2s; }
 .s-set .sw3[aria-pressed=&quot;true&quot;] { background: #3557e0; }
 .s-set .sw3[aria-pressed=&quot;true&quot;]::after { left: 18px; }
-.s-set .del { border: 1px solid #dc2626; background: #fff; color: #dc2626; border-radius: 6px; padding: 5px 10px; font-weight: 600; font-size: 11px; }</code></pre></div>
+.s-set .del { border: 1px solid #dc2626; background: #fff; color: #dc2626; border-radius: 6px; padding: 5px 10px; font-weight: 600; font-size: 11px; }
+.s-set .vh { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }</code></pre></div>
 <div class="k-code"><div class="k-ch"><h3>JavaScript</h3><button type="button" class="k-btn" data-k-copy aria-label="Copy JavaScript">Copy</button></div><pre tabindex="0" role="region" aria-label="JavaScript"><code>document.querySelectorAll('.s-set:not([data-started])').forEach(demo =&gt; {
   // An id can be on a page only one time. The second copy gets &quot;-copy2&quot; after each id, the third &quot;-copy3&quot;.
   let copy = 1; while (document.querySelector(`.s-set[data-started=&quot;${copy}&quot;]`)) copy++;
@@ -632,7 +634,7 @@ function breakBar(stage, id, code) {
   const root = document.createElement('div'); root.className = 'brk'; root.innerHTML = '<div class="brk-bar"><button type="button" class="brk-open" aria-expanded="false">Break it</button></div><p class="brk-say" role="status">Put this demo under stress. The result is measured here, in your browser.</p>';
   const open = root.querySelector('button'), line = root.querySelector('p'); let tool = null, menu = null;
   const load = () => window.kuiBreakIt ? 0 : new Promise((ok, no) => { const s = document.createElement('script'); s.src = '/patterns/break-it.js'; s.onload = ok; s.onerror = () => { s.remove(); no(); }; document.head.append(s); });
-  open.addEventListener('click', async () => { if (!tool) { try { await load(); } catch (_) { root.classList.remove('brk-two'); line.textContent = 'This tool did not load. Check the network, then press the button again.'; return; } root.classList.toggle('brk-two', !!menu); tool = tool || window.kuiBreakIt(stage, id, code, root); } tool(open.ariaExpanded !== 'true'); });
+  open.addEventListener('click', async () => { if (!tool) { try { await load(); } catch (_) { root.classList.remove('brk-two'); line.textContent = 'This tool did not load. Check the network, then press the button again.'; return; } root.classList.toggle('brk-two', !!menu); tool = tool || window.kuiBreakIt(stage, id, () => { const c = code(); return { ...c, css: c.css.replace(/@media \(prefers-reduced-transparency:[^{]*\{[\s\S]*?\n\}\n?/g, '') }; }, root); } tool(open.ariaExpanded !== 'true'); });
   return on => { if (!on) { if (tool) tool(false); if (menu) stage.after(menu); root.remove(); return; }
     menu = stage.parentNode.querySelector('.state-menu'); stage.after(root); if (!menu) return; root.prepend(menu); root.classList.add('brk-two');
     /* "Long text" is in this bar, where it works together with the other stresses. The State menu keeps it in the code and in the prompt */

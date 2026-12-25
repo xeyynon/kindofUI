@@ -14,6 +14,7 @@ Elements look pushed out of, or pressed into, the same-colored surface. One ligh
 - **Make it work for everyone:**
   - Give each control an edge with a contrast of at least 3:1. The soft shadows here are too pale. WCAG 2.2, Non-text Contrast (1.4.11). The demo does not do this yet.
   - Show a pressed button with a color or an icon too, because the shadow is hard to see. The demo does this.
+- **Lowest text contrast in this demo:** 4.4 to 1 (rule: 4.5). This text is under the rule: "Bass boost" (4.4 to 1). Measured with nothing pressed, at 1280 and 390 px, in Chromium 158 on Windows, 25 December 2026.
 - **Seen in:** Dribbble concepts, smart-home and calculator apps
 - **Source (standard):** [W3C, Understanding WCAG 2.2: Non-text Contrast](https://www.w3.org/WAI/WCAG22/Understanding/non-text-contrast.html#:~:text=have%20a%20contrast%20ratio%20of%20at%20least%203%3A1%20against%20adjacent%20color%28s%29): "have a contrast ratio of at least 3:1 against adjacent color(s)". It backs this warning: "Real products, where low contrast fails accessibility". The rule is about controls in general. It does not name this style. Quote found on 2026-12-24.
 - **Browser support:** Works in all major browsers (Baseline Widely available). Browsers support every web feature that the site found in this code.
@@ -31,6 +32,7 @@ Use something else when:
 Make it work for everyone:
 - Give each control an edge with a contrast of at least 3:1. The soft shadows here are too pale. WCAG 2.2, Non-text Contrast (1.4.11). The demo does not do this yet.
 - Show a pressed button with a color or an icon too, because the shadow is hard to see. The demo does this.
+Lowest text contrast in this demo: 4.4 to 1 (rule: 4.5). This text is under the rule: "Bass boost" (4.4 to 1). Measured with nothing pressed, at 1280 and 390 px, in Chromium 158 on Windows, 25 December 2026.
 Seen in: Dribbble concepts, smart-home and calculator apps
 Source: Standard, W3C, "Understanding WCAG 2.2: Non-text Contrast": "have a contrast ratio of at least 3:1 against adjacent color(s)". It backs this warning: "Real products, where low contrast fails accessibility". The rule is about controls in general. It does not name this style. https://www.w3.org/WAI/WCAG22/Understanding/non-text-contrast.html (quote found on 24 Dec 2026)
 Browser support: Works in all major browsers (Baseline Widely available). Browsers support every web feature that the site found in this code.

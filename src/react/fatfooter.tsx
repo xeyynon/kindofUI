@@ -39,7 +39,7 @@ export function FatFooter({ brand, text, groups, newsletter, legal, legalLinks =
           {newsletter && <span role="status">{said}</span>}
         </div>
         {groups.map((g, i) => (
-          <nav key={g.title} aria-labelledby={`${id}-${i}`}><h2 id={`${id}-${i}`}>{g.title}</h2>{g.links.map(link)}</nav>
+          <nav key={g.title} aria-labelledby={`${id}-${i}`}><h2 id={`${id}-${i}`}>{g.title}</h2><ul role="list">{g.links.map(l => <li key={l.href}>{link(l)}</li>)}</ul></nav>
         ))}
       </div>
       <div className="legal"><span>{legal}</span>{legalLinks.length > 0 && <span>{legalLinks.map(link)}</span>}</div>

@@ -17,5 +17,5 @@ export default function App() {
     setTimeout(() => add('other', 'Thanks! I have passed that to the delivery team.'), 600); // your server answers here
   };
 
-  return <Chat title="Support assistant" messages={messages} onSend={send} quickReplies={messages.length === start.length ? ['Track package', 'Change address'] : []} />;
+  return <Chat title="Support assistant" names={{ me: 'You', other: 'Assistant' }} messages={messages} onSend={send} quickReplies={messages.length === start.length ? ['Track package', 'Change address'] : []} />;
 }

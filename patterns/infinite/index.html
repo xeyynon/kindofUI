@@ -110,6 +110,7 @@ body{margin:0;background:var(--k-bg);color:var(--k-fg);font:400 16px/1.6 Figtree
 .s-inf .pg { display: flex; gap: 4px; justify-content: center; }
 .s-inf .pg button { border: 1px solid #d6dae1; background: #fff; border-radius: 5px; min-width: 24px; height: 24px; font-size: 11px; }
 .s-inf .pg button.on { background: #3557e0; color: #fff; border-color: #3557e0; }
+.s-inf .it:focus-visible { outline: 2px solid #3557e0; outline-offset: -2px; }
 
 </style>
 <style>
@@ -177,7 +178,7 @@ div.state-bones i:first-child{width:52%}div.state-bones i{width:18%}
 <p class="k-lead">Infinite scroll loads more items when you reach the bottom. It is good when people browse. Pagination splits results into numbered pages. It is good when people look for an item and return to it later.</p>
 <div class="k-demo" role="group" aria-label="Live demo: Infinite scroll vs pagination">
 <div class="stage s-inf">
-    <div class="col"><span class="lbl">Infinite scroll</span><div class="feed" id="inf-feed" tabindex="0" role="region" aria-label="Feed"></div><span class="ld">↓ scroll for more</span></div>
+    <div class="col"><span class="lbl">Infinite scroll</span><div class="feed" id="inf-feed" role="feed" aria-label="Notes"></div><span class="ld">↓ scroll for more</span></div>
     <div class="col"><span class="lbl">Pagination</span><div class="feed" id="pg-feed"></div><div class="pg" id="pg-btns"></div></div>
   </div>
 
@@ -187,12 +188,21 @@ div.state-bones i:first-child{width:52%}div.state-bones i{width:18%}
 <div><dt>Good for</dt><dd>Casual feeds that people browse.</dd></div>
 <div><dt>Watch out</dt><dd>Search results or anything people return to.</dd></div>
 <div><dt>Use something else when</dt><dd><ul><li>People look for one item that they know: <a href="/patterns/searchfirst">Search-first navigation</a></li><li>People narrow a large set of results: <a href="/patterns/facets">Faceted search &amp; filters</a></li></ul></dd></div>
-<div><dt>Make it work for everyone</dt><dd><ul><li>Mark the current page number with aria-current. Name the arrows &quot;Previous page&quot; and &quot;Next page&quot;. WCAG 2.2, Name, Role, Value (4.1.2). The demo does not do this yet.</li><li>In an endless feed, give each item its place in the feed with aria-posinset. ARIA APG, Feed. The demo does not do this yet.</li><li>Put important links above an endless list, not only in the footer. People may never reach the footer.</li></ul></dd></div>
+<div><dt>Make it work for everyone</dt><dd><ul><li>Mark the current page number with aria-current. Name the arrows &quot;Previous page&quot; and &quot;Next page&quot;. WCAG 2.2, Name, Role, Value (4.1.2). The demo does this.</li><li>In an endless feed, give each item its place in the feed with aria-posinset. ARIA APG, Feed. The demo does this.</li><li>Put important links above an endless list, not only in the footer. People may never reach the footer.</li></ul></dd></div>
 <div><dt>Seen in</dt><dd>Instagram and X feeds (infinite), Google results and Amazon (pages).</dd></div>
 <div><dt>Use it in a real product</dt><dd><a href="https://meta.discourse.org/latest" target="_blank" rel="noopener noreferrer">Discourse Meta<span class="k-sr"> (opens in a new tab)</span></a>. Scroll to the end of the topic list and wait a moment. Checked on 2026-12-24.</dd></div>
 <div><dt>Source</dt><dd>Expert advice, <a href="https://www.nngroup.com/articles/infinite-scrolling-tips/#:~:text=it%20is%20hard%20to%20remember%20the%20location%20of%20any%20specific%20item%20and%20return%20to%20it">Nielsen Norman Group, Infinite Scrolling: When to Use It, When to Avoid It</a>: “it is hard to remember the location of any specific item and return to it”. It backs this warning: “anything people return to”. Quote found on 24 Dec 2026.</dd></div>
 <div><dt>Browser support</dt><dd>Works in all major browsers (Baseline Widely available). Browsers support every web feature that the site found in this code.</dd></div>
 </dl>
+<section class="k-keys" aria-labelledby="k-keys">
+<h2 class="k-h" id="k-keys">Keys, tested</h2>
+<dl>
+<div><dt><kbd>Page Down</kbd></dt><dd>Goes to the next item. (W3C: optional)</dd></div>
+<div><dt><kbd>Page Up</kbd></dt><dd>Goes to the item before it. (W3C: optional)</dd></div>
+<div><dt><kbd>Control</kbd>+<kbd>End</kbd></dt><dd>Leaves the list, so the next Tab goes on after it. (W3C: optional)</dd></div>
+</dl>
+<p>Real key presses in Chromium 158 on Windows, 25 December 2026. Not tested: other browsers and screen readers. W3C guide: <a href="https://www.w3.org/WAI/ARIA/apg/patterns/feed/">Feed</a>.</p>
+</section>
 <h2 class="k-h">Prompt for an AI assistant</h2>
 <div class="k-code"><div class="k-ch"><h3>Prompt</h3><button type="button" class="k-btn" data-k-copy aria-label="Copy Prompt">Copy</button></div><pre tabindex="0" role="region" aria-label="Prompt" class="k-wrap"><code>Build this UI pattern for my app: Infinite scroll vs pagination.
 
@@ -204,8 +214,8 @@ Use something else when:
 - People look for one item that they know: Search-first navigation
 - People narrow a large set of results: Faceted search &amp; filters
 Make it work for everyone:
-- Mark the current page number with aria-current. Name the arrows &quot;Previous page&quot; and &quot;Next page&quot;. WCAG 2.2, Name, Role, Value (4.1.2). The demo does not do this yet.
-- In an endless feed, give each item its place in the feed with aria-posinset. ARIA APG, Feed. The demo does not do this yet.
+- Mark the current page number with aria-current. Name the arrows &quot;Previous page&quot; and &quot;Next page&quot;. WCAG 2.2, Name, Role, Value (4.1.2). The demo does this.
+- In an endless feed, give each item its place in the feed with aria-posinset. ARIA APG, Feed. The demo does this.
 - Put important links above an endless list, not only in the footer. People may never reach the footer.
 Seen in: Instagram and X feeds (infinite), Google results and Amazon (pages)
 Source: Expert advice, Nielsen Norman Group, &quot;Infinite Scrolling: When to Use It, When to Avoid It&quot;: &quot;it is hard to remember the location of any specific item and return to it&quot;. It backs this warning: &quot;anything people return to&quot;. https://www.nngroup.com/articles/infinite-scrolling-tips/ (quote found on 24 Dec 2026)
@@ -222,6 +232,12 @@ Requirements:
 
 Use the kindofui reference code below for the look and behaviour. Adapt it to my project. Do not paste it as is.
 
+Must do with the keyboard:
+- Page Down: Goes to the next item. (W3C: optional)
+- Page Up: Goes to the item before it. (W3C: optional)
+- Control+End: Leaves the list, so the next Tab goes on after it. (W3C: optional)
+Real key presses in Chromium 158 on Windows, 25 December 2026. Not tested: other browsers and screen readers.
+
 States to build. In each one, the first part must stay on the screen, and the second part is what the person can do next:
 - Empty: the items. The end of the list is clear. Next: go back to the top. Example text: &quot;You have seen all the items.&quot; Button: &quot;Back to the top&quot;.
 - Loading: the place in the list. Next: read the items that are here. Example text: &quot;Loading more…&quot;
@@ -233,7 +249,7 @@ States to build. In each one, the first part must stay on the screen, and the se
 <fieldset class="k-pick" id="k-pick" hidden><legend>Code for</legend><label><input type="radio" name="k-fw" value="HTML" checked><span>HTML</span></label><label><input type="radio" name="k-fw" value="React"><span>React</span></label><label><input type="radio" name="k-fw" value="Vue"><span>Vue</span></label></fieldset>
 <div data-k-fw="HTML">
 <div class="k-code"><div class="k-ch"><h3>HTML</h3><button type="button" class="k-btn" data-k-copy aria-label="Copy HTML">Copy</button></div><pre tabindex="0" role="region" aria-label="HTML"><code>&lt;div class=&quot;stage s-inf&quot;&gt;
-    &lt;div class=&quot;col&quot;&gt;&lt;span class=&quot;lbl&quot;&gt;Infinite scroll&lt;/span&gt;&lt;div class=&quot;feed&quot; id=&quot;inf-feed&quot; tabindex=&quot;0&quot; role=&quot;region&quot; aria-label=&quot;Feed&quot;&gt;&lt;/div&gt;&lt;span class=&quot;ld&quot;&gt;↓ scroll for more&lt;/span&gt;&lt;/div&gt;
+    &lt;div class=&quot;col&quot;&gt;&lt;span class=&quot;lbl&quot;&gt;Infinite scroll&lt;/span&gt;&lt;div class=&quot;feed&quot; id=&quot;inf-feed&quot; role=&quot;feed&quot; aria-label=&quot;Notes&quot;&gt;&lt;/div&gt;&lt;span class=&quot;ld&quot;&gt;↓ scroll for more&lt;/span&gt;&lt;/div&gt;
     &lt;div class=&quot;col&quot;&gt;&lt;span class=&quot;lbl&quot;&gt;Pagination&lt;/span&gt;&lt;div class=&quot;feed&quot; id=&quot;pg-feed&quot;&gt;&lt;/div&gt;&lt;div class=&quot;pg&quot; id=&quot;pg-btns&quot;&gt;&lt;/div&gt;&lt;/div&gt;
   &lt;/div&gt;</code></pre></div>
 <div class="k-code"><div class="k-ch"><h3>CSS</h3><button type="button" class="k-btn" data-k-copy aria-label="Copy CSS">Copy</button></div><pre tabindex="0" role="region" aria-label="CSS"><code>:root { --mono: &quot;JetBrains Mono&quot;,ui-monospace,monospace; }
@@ -252,7 +268,8 @@ States to build. In each one, the first part must stay on the screen, and the se
 .s-inf .ld { text-align: center; color: #6e6e6e; padding: 4px; }
 .s-inf .pg { display: flex; gap: 4px; justify-content: center; }
 .s-inf .pg button { border: 1px solid #d6dae1; background: #fff; border-radius: 5px; min-width: 24px; height: 24px; font-size: 11px; }
-.s-inf .pg button.on { background: #3557e0; color: #fff; border-color: #3557e0; }</code></pre></div>
+.s-inf .pg button.on { background: #3557e0; color: #fff; border-color: #3557e0; }
+.s-inf .it:focus-visible { outline: 2px solid #3557e0; outline-offset: -2px; }</code></pre></div>
 <div class="k-code"><div class="k-ch"><h3>JavaScript</h3><button type="button" class="k-btn" data-k-copy aria-label="Copy JavaScript">Copy</button></div><pre tabindex="0" role="region" aria-label="JavaScript"><code>document.querySelectorAll('.s-inf:not([data-started])').forEach(demo =&gt; {
   // An id can be on a page only one time. The second copy gets &quot;-copy2&quot; after each id, the third &quot;-copy3&quot;.
   let copy = 1; while (document.querySelector(`.s-inf[data-started=&quot;${copy}&quot;]`)) copy++;
@@ -265,8 +282,13 @@ States to build. In each one, the first part must stay on the screen, and the se
   // infinite + pagination
   const titles=['Morning standup notes','Hiring plan for Q1','Logo feedback round','Pricing page draft','Customer interview #12','Sprint retro','Bug: login timeout','Launch checklist','Holiday calendar','API rate limits','Design crit recap','Onboarding emails'];
   const feed=$('#inf-feed');let n=0;
-  function more(k){for(let i=0;i&lt;k&amp;&amp;n&lt;60;i++,n++){const d=document.createElement('div');d.className='it';d.textContent=`#${n+1} ${titles[n%titles.length]}`;feed.appendChild(d)}}
+  function more(k){for(let i=0;i&lt;k&amp;&amp;n&lt;60;i++,n++){const d=document.createElement('div');d.className='it';d.textContent=`#${n+1} ${titles[n%titles.length]}`;d.setAttribute('role','article');d.setAttribute('aria-label',d.textContent);d.setAttribute('aria-posinset',n+1);d.setAttribute('aria-setsize',60);d.tabIndex=n?-1:0;feed.appendChild(d)}}
   more(8);feed.addEventListener('scroll',()=&gt;{if(feed.scrollTop+feed.clientHeight&gt;feed.scrollHeight-20)more(5)},{passive:true});
+
+  // keys of a feed: Page Down and Page Up go to the next and the previous item, Control+End leaves the list
+  const toItem=d=&gt;{if(!d||d.className!=='it')return;[...feed.children].forEach(x=&gt;{x.tabIndex=x===d?0:-1});d.focus()};
+  feed.addEventListener('focusin',e=&gt;{if(e.target.tabIndex&lt;0)toItem(e.target)});
+  feed.addEventListener('keydown',e=&gt;{const d=document.activeElement;if(e.key==='PageDown'){e.preventDefault();if(!d.nextElementSibling)more(5);toItem(d.nextElementSibling)}else if(e.key==='PageUp'){e.preventDefault();toItem(d.previousElementSibling)}else if(e.key==='End'&amp;&amp;e.ctrlKey){e.preventDefault();$('#pg-btns button').focus()}});
   const pf=$('#pg-feed'),pb=$('#pg-btns');let pgi=0;
   function rp(){pf.innerHTML=Array.from({length:5},(_,i)=&gt;{const k=pgi*5+i;return `&lt;div class=&quot;it&quot;&gt;#${k+1} ${titles[k%titles.length]}&lt;/div&gt;`}).join('');
     pb.innerHTML=['‹',1,2,3,'›'].map(x=&gt;`&lt;button class=&quot;${x===pgi+1?'on':''}&quot;${x===pgi+1?' aria-current=&quot;page&quot;':''} data-p=&quot;${x}&quot;${x==='‹'?' aria-label=&quot;Previous page&quot;':x==='›'?' aria-label=&quot;Next page&quot;':''}&gt;${x}&lt;/button&gt;`).join('')}
@@ -345,7 +367,8 @@ function stateMenu(st, card) {
   st.after(bar); show('Normal');
   return on =&gt; { show('Normal'); if (!on) delete st.dataset.state; };
 }
-const stEnd = () =&gt; st =&gt; { const f = st.querySelector('#inf-feed'), hold = e =&gt; e.stopImmediatePropagation(); st.addEventListener('scroll', hold, true); f.scrollTop = 1e6; return () =&gt; st.removeEventListener('scroll', hold, true); };
+const stEnd = () =&gt; st =&gt; { const f = st.querySelector('#inf-feed'), hold = e =&gt; e.stopImmediatePropagation(); st.addEventListener('scroll', hold, true); f.scrollTop = 1e6; f.setAttribute('role', 'region');   /* a feed can hold only its items, and a state adds a button */
+  return () =&gt; { st.removeEventListener('scroll', hold, true); f.setAttribute('role', 'feed'); }; };
 const states = {
   at: '#inf-feed', run: stEnd(), act: st =&gt; st.querySelector('#inf-feed').dispatchEvent(new Event('scroll')),
   Empty: ['the items. The end of the list is clear', 'go back to the top', 'You have seen all the items.', 'Back to the top', { act: st =&gt; { st.querySelector('#inf-feed').scrollTop = 0; } }],
@@ -382,7 +405,7 @@ export default function App() {
 
   return (
     &lt;&gt;
-      &lt;InfiniteList label=&quot;Notes&quot; style={{ height: 200 }} items={notes.slice(0, count)} itemKey={n =&gt; n.id} loading={loading} end={count === notes.length} onMore={() =&gt; setLoading(true)}
+      &lt;InfiniteList label=&quot;Notes&quot; style={{ height: 200 }} items={notes.slice(0, count)} itemKey={n =&gt; n.id} total={notes.length} loading={loading} end={count === notes.length} onMore={() =&gt; setLoading(true)}
         note={loading ? 'Loading…' : count === notes.length ? 'All 30 notes are here' : '↓ scroll for more'}&gt;{n =&gt; `#${n.id} ${n.title}`}&lt;/InfiniteList&gt;
       &lt;br /&gt;
       &lt;ul style={{ margin: 0, paddingLeft: 18, fontSize: 12 }}&gt;{notes.slice(page * 5 - 5, page * 5).map(n =&gt; &lt;li key={n.id}&gt;{n.title}&lt;/li&gt;)}&lt;/ul&gt;
@@ -393,8 +416,8 @@ export default function App() {
 <div class="k-code"><div class="k-ch"><h3>infinite.tsx</h3><button type="button" class="k-btn" data-k-copy aria-label="Copy infinite.tsx">Copy</button></div><pre tabindex="0" role="region" aria-label="infinite.tsx"><code>// Infinite scroll vs pagination, from kindofui: https://kindofui.vercel.app/patterns/infinite
 // SPDX-License-Identifier: MIT-0
 'use client';
-import { useEffect, useRef } from 'react';
-import type { ComponentProps, ReactNode } from 'react';
+import { useEffect, useId, useRef, useState } from 'react';
+import type { ComponentProps, KeyboardEvent, ReactNode } from 'react';
 import './infinite.css';
 
 export type InfiniteListProps&lt;T&gt; = Omit&lt;ComponentProps&lt;'div'&gt;, 'children'&gt; &amp; {
@@ -402,6 +425,8 @@ export type InfiniteListProps&lt;T&gt; = Omit&lt;ComponentProps&lt;'div'&gt;, 'c
   label: string;
   items: readonly T[];
   itemKey: (item: T) =&gt; string | number;
+  /** How many items there are in all, when you know it. */
+  total?: number;
   children: (item: T) =&gt; ReactNode;
   /** Loads the next items. It runs when the end of the list is near. */
   onMore: () =&gt; void;
@@ -413,10 +438,17 @@ export type InfiniteListProps&lt;T&gt; = Omit&lt;ComponentProps&lt;'div'&gt;, 'c
   note?: ReactNode;
 };
 
-/** A list with its own scroll. Give it a height with style or a class. */
-export function InfiniteList&lt;T&gt;({ label, items, itemKey, children, onMore, loading = false, end = false, note, className = '', ...rest }: InfiniteListProps&lt;T&gt;) {
+/**
+ * A list with its own scroll. Give it a height with style or a class.
+ * Page Down and Page Up go to the next and the previous item. Control and End leave the list: the next Tab stop is then the one after it.
+ */
+export function InfiniteList&lt;T&gt;({ label, items, itemKey, total = -1, children, onMore, loading = false, end = false, note, className = '', ...rest }: InfiniteListProps&lt;T&gt;) {
+  const id = useId();
   const box = useRef&lt;HTMLDivElement&gt;(null);
   const last = useRef&lt;HTMLDivElement&gt;(null);
+  const out = useRef&lt;HTMLSpanElement&gt;(null);
+  // The one item that Tab stops at.
+  const [at, setAt] = useState(0);
   const more = useRef(onMore);
   useEffect(() =&gt; { more.current = onMore; });
 
@@ -428,13 +460,24 @@ export function InfiniteList&lt;T&gt;({ label, items, itemKey, children, onMore,
     return () =&gt; watch.disconnect();
   }, [loading, end, items.length]);
 
+  const onKeyDown = (e: KeyboardEvent&lt;HTMLDivElement&gt;) =&gt; {
+    const now = e.target instanceof HTMLElement ? e.target.closest('[role=&quot;article&quot;]') : null;
+    const move = { PageDown: now?.nextElementSibling, PageUp: now?.previousElementSibling }[e.key];
+    if (e.key === 'PageDown' || e.key === 'PageUp') { e.preventDefault(); if (move instanceof HTMLElement &amp;&amp; move.role === 'article') move.focus(); }
+    else if (e.key === 'End' &amp;&amp; (e.ctrlKey || e.metaKey)) { e.preventDefault(); out.current?.focus(); }
+  };
+
   return (
     &lt;div {...rest} className={`kui-infinite col ${className}`.trim()}&gt;
-      &lt;div ref={box} className=&quot;feed&quot; role=&quot;region&quot; aria-label={label} tabIndex={0} aria-busy={loading}&gt;
-        {items.map(x =&gt; &lt;div key={itemKey(x)} className=&quot;it&quot;&gt;{children(x)}&lt;/div&gt;)}
+      &lt;div ref={box} className=&quot;feed&quot; role=&quot;feed&quot; aria-label={label} aria-busy={loading} onKeyDown={onKeyDown}&gt;
+        {items.map((x, i) =&gt; (
+          &lt;div key={itemKey(x)} className=&quot;it&quot; role=&quot;article&quot; aria-labelledby={`${id}-${i}`} aria-posinset={i + 1} aria-setsize={total} tabIndex={i === Math.min(at, items.length - 1) ? 0 : -1} onFocus={() =&gt; setAt(i)}&gt;
+            &lt;span id={`${id}-${i}`}&gt;{children(x)}&lt;/span&gt;
+          &lt;/div&gt;
+        ))}
         &lt;div ref={last} /&gt;
       &lt;/div&gt;
-      &lt;span className=&quot;ld&quot; role=&quot;status&quot;&gt;{note}&lt;/span&gt;
+      &lt;span ref={out} className=&quot;ld&quot; role=&quot;status&quot; tabIndex={-1}&gt;{note}&lt;/span&gt;
     &lt;/div&gt;
   );
 }
@@ -483,6 +526,7 @@ export function Pagination({ label, page, pages, onPageChange, texts, className 
 .kui-infinite.pg { display: flex; gap: 4px; justify-content: center; flex-wrap: wrap; align-items: center; margin-top: 8px; }
 .kui-infinite.pg button { border: 1px solid #d6dae1; background: #fff; border-radius: 5px; min-width: 24px; height: 24px; font-size: 11px; padding: 1px 6px; color: inherit; }
 .kui-infinite.pg button.on { background: #3557e0; color: #fff; border-color: #3557e0; }
+.kui-infinite .it:focus-visible { outline: 2px solid #3557e0; outline-offset: -2px; }
 .kui-infinite.pg button[aria-disabled=&quot;true&quot;] { color: #6e6e6e; cursor: default; }</code></pre></div>
 <p>This is a React 19 component with TypeScript types. It uses only React and plain CSS. The files are yours, so you can change them.</p>
 </div>
@@ -523,8 +567,13 @@ document.querySelectorAll('.s-inf:not([data-started])').forEach(demo => {
   // infinite + pagination
   const titles=['Morning standup notes','Hiring plan for Q1','Logo feedback round','Pricing page draft','Customer interview #12','Sprint retro','Bug: login timeout','Launch checklist','Holiday calendar','API rate limits','Design crit recap','Onboarding emails'];
   const feed=$('#inf-feed');let n=0;
-  function more(k){for(let i=0;i<k&&n<60;i++,n++){const d=document.createElement('div');d.className='it';d.textContent=`#${n+1} ${titles[n%titles.length]}`;feed.appendChild(d)}}
+  function more(k){for(let i=0;i<k&&n<60;i++,n++){const d=document.createElement('div');d.className='it';d.textContent=`#${n+1} ${titles[n%titles.length]}`;d.setAttribute('role','article');d.setAttribute('aria-label',d.textContent);d.setAttribute('aria-posinset',n+1);d.setAttribute('aria-setsize',60);d.tabIndex=n?-1:0;feed.appendChild(d)}}
   more(8);feed.addEventListener('scroll',()=>{if(feed.scrollTop+feed.clientHeight>feed.scrollHeight-20)more(5)},{passive:true});
+
+  // keys of a feed: Page Down and Page Up go to the next and the previous item, Control+End leaves the list
+  const toItem=d=>{if(!d||d.className!=='it')return;[...feed.children].forEach(x=>{x.tabIndex=x===d?0:-1});d.focus()};
+  feed.addEventListener('focusin',e=>{if(e.target.tabIndex<0)toItem(e.target)});
+  feed.addEventListener('keydown',e=>{const d=document.activeElement;if(e.key==='PageDown'){e.preventDefault();if(!d.nextElementSibling)more(5);toItem(d.nextElementSibling)}else if(e.key==='PageUp'){e.preventDefault();toItem(d.previousElementSibling)}else if(e.key==='End'&&e.ctrlKey){e.preventDefault();$('#pg-btns button').focus()}});
   const pf=$('#pg-feed'),pb=$('#pg-btns');let pgi=0;
   function rp(){pf.innerHTML=Array.from({length:5},(_,i)=>{const k=pgi*5+i;return `<div class="it">#${k+1} ${titles[k%titles.length]}</div>`}).join('');
     pb.innerHTML=['‹',1,2,3,'›'].map(x=>`<button class="${x===pgi+1?'on':''}"${x===pgi+1?' aria-current="page"':''} data-p="${x}"${x==='‹'?' aria-label="Previous page"':x==='›'?' aria-label="Next page"':''}>${x}</button>`).join('')}
@@ -575,7 +624,8 @@ function stateMenu(st, card) {
   st.after(bar); show('Normal');
   return on => { show('Normal'); if (!on) delete st.dataset.state; };
 }
-const stEnd = () => st => { const f = st.querySelector('#inf-feed'), hold = e => e.stopImmediatePropagation(); st.addEventListener('scroll', hold, true); f.scrollTop = 1e6; return () => st.removeEventListener('scroll', hold, true); };
+const stEnd = () => st => { const f = st.querySelector('#inf-feed'), hold = e => e.stopImmediatePropagation(); st.addEventListener('scroll', hold, true); f.scrollTop = 1e6; f.setAttribute('role', 'region');   /* a feed can hold only its items, and a state adds a button */
+  return () => { st.removeEventListener('scroll', hold, true); f.setAttribute('role', 'feed'); }; };
 const states = {
   at: '#inf-feed', run: stEnd(), act: st => st.querySelector('#inf-feed').dispatchEvent(new Event('scroll')),
   Empty: ['the items. The end of the list is clear', 'go back to the top', 'You have seen all the items.', 'Back to the top', { act: st => { st.querySelector('#inf-feed').scrollTop = 0; } }],
@@ -597,7 +647,7 @@ function breakBar(stage, id, code) {
   const root = document.createElement('div'); root.className = 'brk'; root.innerHTML = '<div class="brk-bar"><button type="button" class="brk-open" aria-expanded="false">Break it</button></div><p class="brk-say" role="status">Put this demo under stress. The result is measured here, in your browser.</p>';
   const open = root.querySelector('button'), line = root.querySelector('p'); let tool = null, menu = null;
   const load = () => window.kuiBreakIt ? 0 : new Promise((ok, no) => { const s = document.createElement('script'); s.src = '/patterns/break-it.js'; s.onload = ok; s.onerror = () => { s.remove(); no(); }; document.head.append(s); });
-  open.addEventListener('click', async () => { if (!tool) { try { await load(); } catch (_) { root.classList.remove('brk-two'); line.textContent = 'This tool did not load. Check the network, then press the button again.'; return; } root.classList.toggle('brk-two', !!menu); tool = tool || window.kuiBreakIt(stage, id, code, root); } tool(open.ariaExpanded !== 'true'); });
+  open.addEventListener('click', async () => { if (!tool) { try { await load(); } catch (_) { root.classList.remove('brk-two'); line.textContent = 'This tool did not load. Check the network, then press the button again.'; return; } root.classList.toggle('brk-two', !!menu); tool = tool || window.kuiBreakIt(stage, id, () => { const c = code(); return { ...c, css: c.css.replace(/@media \(prefers-reduced-transparency:[^{]*\{[\s\S]*?\n\}\n?/g, '') }; }, root); } tool(open.ariaExpanded !== 'true'); });
   return on => { if (!on) { if (tool) tool(false); if (menu) stage.after(menu); root.remove(); return; }
     menu = stage.parentNode.querySelector('.state-menu'); stage.after(root); if (!menu) return; root.prepend(menu); root.classList.add('brk-two');
     /* "Long text" is in this bar, where it works together with the other stresses. The State menu keeps it in the code and in the prompt */

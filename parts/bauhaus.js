@@ -3,7 +3,7 @@
 // Use it as <kui-bauhaus></kui-bauhaus>. To change the text or the look, edit "html" and "css" below, then reload the page.
 {
 const html = `
-<div class="stage s-bau"><span class="sq"></span><span class="ci"></span><span class="tr"></span><span class="bk"></span><div class="tx">bauhaus<br>ausstellung<small>weimar · juli bis sept 1923</small></div></div>
+<div class="stage s-bau"><span class="sq"></span><span class="ci"></span><span class="tr"></span><span class="bk"></span><div class="tx" lang="de">bauhaus<br>ausstellung<small>weimar · juli bis sept 1923</small></div></div>
 `;
 
 const css = `

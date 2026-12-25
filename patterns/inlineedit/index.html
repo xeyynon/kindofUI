@@ -156,7 +156,7 @@ body{margin:0;background:var(--k-bg);color:var(--k-fg);font:400 16px/1.6 Figtree
     <div class="rw"><span class="k" id="ied-n">Name</span><span class="v">Asha Flour Mill</span><button type="button" class="ed" aria-label="Edit name">Edit</button></div>
     <div class="rw"><span class="k" id="ied-p">Phone</span><span class="v">0484 555 0127</span><button type="button" class="ed" aria-label="Edit phone">Edit</button></div>
     <div class="rw"><span class="k" id="ied-o">Note</span><span class="v">Delivers on Tuesday. Ring twice.</span><button type="button" class="ed" aria-label="Edit note">Edit</button></div>
-    <p class="st" role="status"></p>
+    <p class="st" id="ied-s" role="status"></p>
   </div>
 
 </div>
@@ -220,7 +220,7 @@ Real key presses in Chromium 158 on Windows, 25 December 2026. Not tested: other
     &lt;div class=&quot;rw&quot;&gt;&lt;span class=&quot;k&quot; id=&quot;ied-n&quot;&gt;Name&lt;/span&gt;&lt;span class=&quot;v&quot;&gt;Asha Flour Mill&lt;/span&gt;&lt;button type=&quot;button&quot; class=&quot;ed&quot; aria-label=&quot;Edit name&quot;&gt;Edit&lt;/button&gt;&lt;/div&gt;
     &lt;div class=&quot;rw&quot;&gt;&lt;span class=&quot;k&quot; id=&quot;ied-p&quot;&gt;Phone&lt;/span&gt;&lt;span class=&quot;v&quot;&gt;0484 555 0127&lt;/span&gt;&lt;button type=&quot;button&quot; class=&quot;ed&quot; aria-label=&quot;Edit phone&quot;&gt;Edit&lt;/button&gt;&lt;/div&gt;
     &lt;div class=&quot;rw&quot;&gt;&lt;span class=&quot;k&quot; id=&quot;ied-o&quot;&gt;Note&lt;/span&gt;&lt;span class=&quot;v&quot;&gt;Delivers on Tuesday. Ring twice.&lt;/span&gt;&lt;button type=&quot;button&quot; class=&quot;ed&quot; aria-label=&quot;Edit note&quot;&gt;Edit&lt;/button&gt;&lt;/div&gt;
-    &lt;p class=&quot;st&quot; role=&quot;status&quot;&gt;&lt;/p&gt;
+    &lt;p class=&quot;st&quot; id=&quot;ied-s&quot; role=&quot;status&quot;&gt;&lt;/p&gt;
   &lt;/div&gt;</code></pre></div>
 <div class="k-code"><div class="k-ch"><h3>CSS</h3><button type="button" class="k-btn" data-k-copy aria-label="Copy CSS">Copy</button></div><pre tabindex="0" role="region" aria-label="CSS"><code>:root { --body: &quot;Figtree&quot;,system-ui,sans-serif; }
 /* fonts used (all on Google Fonts): Figtree */
@@ -256,21 +256,122 @@ Real key presses in Chromium 158 on Windows, 25 December 2026. Not tested: other
   // inline edit: the value turns into a field; Enter and Save keep the text, Escape and Cancel bring back the old one
   (() =&gt; { const s = demo; const st = $('.st', s);
     $$('.rw', s).forEach(rw =&gt; { const k = $('.k', rw), v = $('.v', rw), ed = $('.ed', rw), name = k.textContent; ed.addEventListener('click', () =&gt; { const f = document.createElement('form'); f.className = 'fm'; f.noValidate = true; f.innerHTML = `&lt;input aria-labelledby=&quot;${k.id}&quot; autocomplete=&quot;off&quot;&gt;&lt;button&gt;Save&lt;/button&gt;&lt;button type=&quot;button&quot;&gt;Cancel&lt;/button&gt;`; const i = $('input', f); i.value = v.textContent;
-        const end = t =&gt; { f.remove(); v.hidden = ed.hidden = false; ed.focus(); st.textContent = t; }; v.hidden = ed.hidden = true; rw.append(f); st.textContent = ''; i.focus(); i.select(); const since = Date.now(); $$('button', f)[1].addEventListener('click', () =&gt; { if (Date.now() - since &gt; 400) end('Nothing changed.'); }); f.addEventListener('keydown', e =&gt; { if (e.key === 'Escape') { e.preventDefault(); e.stopPropagation(); end('Nothing changed.'); } });
-        f.addEventListener('submit', e =&gt; { e.preventDefault(); const t = i.value.trim(); if (!t &amp;&amp; name !== 'Note') { i.setAttribute('aria-invalid', 'true'); st.textContent = `Enter a ${name.toLowerCase()}, or press Cancel.`; return i.focus(); } const same = t === v.textContent; v.textContent = t; end(same ? 'Nothing changed.' : name + ' saved.'); }); }); });
+        const end = t =&gt; { f.remove(); v.hidden = ed.hidden = false; ed.focus(); st.textContent = t; }; v.hidden = ed.hidden = true; rw.append(f); st.textContent = ''; i.focus(); i.select(); const since = Date.now(); $$('button', f)[1].addEventListener('click', () =&gt; { if (Date.now() - since &gt; 400) end('Nothing changed.'); }); /* the second press of a double press on Edit lands on a button of the field: the focus stays in the field */ f.addEventListener('mousedown', e =&gt; { if (Date.now() - since &lt;= 400 &amp;&amp; e.target !== i) e.preventDefault(); }); i.addEventListener('input', () =&gt; { i.removeAttribute('aria-invalid'); i.removeAttribute('aria-describedby'); }); f.addEventListener('keydown', e =&gt; { if (e.key === 'Escape') { e.preventDefault(); e.stopPropagation(); end('Nothing changed.'); } });
+        f.addEventListener('submit', e =&gt; { e.preventDefault(); const t = i.value.trim(); if (!t &amp;&amp; name !== 'Note') { i.setAttribute('aria-invalid', 'true'); i.setAttribute('aria-describedby', st.id); st.textContent = `Enter a ${name.toLowerCase()}, or press Cancel.`; return i.focus(); } const same = t === v.textContent; v.textContent = t; end(same ? 'Nothing changed.' : name + ' saved.'); }); }); });
   })();
 });</code></pre></div>
 </div>
 <div data-k-fw="React" hidden>
-<p>This card has no React component yet. The file below is a custom element, and you can use it in a React app.</p>
-<div class="k-code"><div class="k-ch"><h3>Install</h3><button type="button" class="k-btn" data-k-copy aria-label="Copy Install">Copy</button></div><pre tabindex="0" role="region" aria-label="Install" class="k-wrap"><code>npx shadcn add https://kindofui.vercel.app/r/inlineedit.json</code></pre></div>
-<p>Run the command in the folder of your project. It adds one file: <code>src/kindofui/inlineedit.js</code>. <a href="/parts/inlineedit.js" download>Or download the file.</a></p>
-<div class="k-code"><div class="k-ch"><h3>Use in React</h3><button type="button" class="k-btn" data-k-copy aria-label="Copy Use in React">Copy</button></div><pre tabindex="0" role="region" aria-label="Use in React" class="k-wrap"><code>import './kindofui/inlineedit.js';
+<div class="k-code"><div class="k-ch"><h3>Install</h3><button type="button" class="k-btn" data-k-copy aria-label="Copy Install">Copy</button></div><pre tabindex="0" role="region" aria-label="Install" class="k-wrap"><code>npx shadcn add https://kindofui.vercel.app/r/react-inlineedit.json</code></pre></div>
+<p>Run the command in the folder of your project. It adds two files to src/kindofui/react: inlineedit.tsx and inlineedit.css.</p>
+<div class="k-code"><div class="k-ch"><h3>Example</h3><button type="button" class="k-btn" data-k-copy aria-label="Copy Example">Copy</button></div><pre tabindex="0" role="region" aria-label="Example"><code>import { useState } from 'react';
+import { EditableFields } from './kindofui/react/inlineedit';
 
 export default function App() {
-  return &lt;kui-inlineedit /&gt;;
+  const [rows, setRows] = useState([
+    { id: 'name', label: 'Name', value: 'Asha Flour Mill' },
+    { id: 'phone', label: 'Phone', value: '0484 555 0127' },
+    { id: 'note', label: 'Note', value: 'Delivers on Tuesday. Ring twice.', optional: true }
+  ]);
+
+  const save = (id: string, value: string) =&gt; {
+    if (id === 'phone' &amp;&amp; !/^[\d +()-]{6,}$/.test(value)) return 'Enter a phone number with at least 6 digits.';
+    setRows(rows.map(r =&gt; r.id === id ? { ...r, value } : r));
+    return '';
+  };
+
+  return (
+    &lt;&gt;
+      &lt;h2&gt;Supplier&lt;/h2&gt;
+      &lt;EditableFields rows={rows} onSave={save} /&gt;
+    &lt;/&gt;
+  );
 }</code></pre></div>
-<p>This is a custom element: one file that makes a new HTML tag. The text and data are fixed until you edit the file. The CSS of your page does not style the parts inside it. A value that a person enters does not go out with your form.</p>
+<div class="k-code"><div class="k-ch"><h3>inlineedit.tsx</h3><button type="button" class="k-btn" data-k-copy aria-label="Copy inlineedit.tsx">Copy</button></div><pre tabindex="0" role="region" aria-label="inlineedit.tsx"><code>// Inline edit, from kindofui: https://kindofui.vercel.app/patterns/inlineedit
+// SPDX-License-Identifier: MIT-0
+'use client';
+import { useEffect, useId, useRef, useState } from 'react';
+import type { ComponentProps, FormEvent, MouseEvent } from 'react';
+import './inlineedit.css';
+
+const TEXTS = {
+  edit: 'Edit', editLabel: (label: string) =&gt; `Edit ${label.toLowerCase()}`, save: 'Save', cancel: 'Cancel', none: 'Empty',
+  empty: (label: string) =&gt; `Enter a ${label.toLowerCase()}, or press Cancel.`, saved: (label: string) =&gt; `${label} saved.`, same: 'Nothing changed.'
+};
+
+export type EditableRow = { id: string; label: string; value: string; /** This value can be empty. */ optional?: boolean };
+export type EditableFieldsProps = Omit&lt;ComponentProps&lt;'div'&gt;, 'children'&gt; &amp; {
+  rows: readonly EditableRow[];
+  /** Keep the new value in your list here. When the value is wrong, give back a sentence that says why. Then the field stays open. */
+  onSave: (id: string, value: string) =&gt; string | void;
+  /** Your own words, for example for another language. */
+  texts?: Partial&lt;typeof TEXTS&gt;;
+};
+
+function Row({ row, t, onSave, say }: { row: EditableRow; t: typeof TEXTS; onSave: EditableFieldsProps['onSave']; say: (words: string) =&gt; void }) {
+  const id = useId(), [text, setText] = useState&lt;string&gt;(), [error, setError] = useState(''), editing = text !== undefined;
+  const input = useRef&lt;HTMLInputElement&gt;(null), edit = useRef&lt;HTMLButtonElement&gt;(null), was = useRef(false);
+
+  useEffect(() =&gt; {
+    if (editing) input.current?.select();
+    else if (was.current) edit.current?.focus();
+    was.current = editing;
+  }, [editing]);
+
+  const end = (words: string) =&gt; { setText(undefined); setError(''); say(words); };
+  const save = (e: FormEvent) =&gt; {
+    e.preventDefault();
+    const next = (text ?? '').trim(), wrong = !next &amp;&amp; !row.optional ? t.empty(row.label) : next === row.value ? '' : onSave(row.id, next);
+    if (wrong) { setError(wrong); input.current?.focus(); } else end(next === row.value ? t.same : t.saved(row.label));
+  };
+
+  const second = (e: MouseEvent) =&gt; { if (e.detail &gt; 1 &amp;&amp; (e.target as Element).matches('button')) { e.preventDefault(); e.stopPropagation(); } };
+
+  return (
+    &lt;div className=&quot;rw&quot;&gt;
+      &lt;span className=&quot;k&quot; id={id}&gt;{row.label}&lt;/span&gt;
+      &lt;span className=&quot;v&quot; hidden={editing}&gt;{row.value || &lt;i&gt;{t.none}&lt;/i&gt;}&lt;/span&gt;&lt;button type=&quot;button&quot; className=&quot;ed&quot; ref={edit} hidden={editing} aria-label={t.editLabel(row.label)} onClick={() =&gt; { setText(row.value); say(''); }}&gt;{t.edit}&lt;/button&gt;
+      {/* A button of the field comes to the place of the Edit button, so the second press of a double press does nothing. */}
+      {editing &amp;&amp; &lt;form className=&quot;fm&quot; noValidate onSubmit={save} onMouseDown={second} onClickCapture={second} onKeyDown={e =&gt; { if (e.key === 'Escape') { e.preventDefault(); e.stopPropagation(); end(t.same); } }}&gt;
+        &lt;input ref={input} aria-labelledby={id} aria-invalid={error ? true : undefined} aria-describedby={error ? `${id}-e` : undefined} autoComplete=&quot;off&quot; value={text} onChange={e =&gt; setText(e.target.value)} /&gt;
+        &lt;button&gt;{t.save}&lt;/button&gt;&lt;button type=&quot;button&quot; onClick={() =&gt; end(t.same)}&gt;{t.cancel}&lt;/button&gt;
+        &lt;p className=&quot;er&quot; id={`${id}-e`} role=&quot;alert&quot;&gt;{error}&lt;/p&gt;
+      &lt;/form&gt;}
+    &lt;/div&gt;
+  );
+}
+
+/** Each value turns into a field when people press Edit. Enter and Save keep the new text. Escape and Cancel bring back the old one. */
+export function EditableFields({ rows, onSave, texts, className = '', ...rest }: EditableFieldsProps) {
+  const t = { ...TEXTS, ...texts }, [said, setSaid] = useState('');
+
+  return (
+    &lt;div {...rest} className={`kui-inlineedit ${className}`.trim()}&gt;
+      {rows.map(r =&gt; &lt;Row key={r.id} row={r} t={t} onSave={onSave} say={setSaid} /&gt;)}
+      &lt;p className=&quot;st&quot; role=&quot;status&quot;&gt;{said}&lt;/p&gt;
+    &lt;/div&gt;
+  );
+}</code></pre></div>
+<div class="k-code"><div class="k-ch"><h3>inlineedit.css</h3><button type="button" class="k-btn" data-k-copy aria-label="Copy inlineedit.css">Copy</button></div><pre tabindex="0" role="region" aria-label="inlineedit.css"><code>/* Inline edit, from kindofui: https://kindofui.vercel.app/patterns/inlineedit
+   SPDX-License-Identifier: MIT-0 */
+.kui-inlineedit { --body: &quot;Figtree&quot;,system-ui,sans-serif; position: relative; font: 15px/1.55 system-ui, sans-serif; color-scheme: light; height: auto; background: #fff; color: #1f2430; font-size: 13px; overflow-wrap: anywhere; }
+/* fonts used (all on Google Fonts): Figtree */
+.kui-inlineedit, .kui-inlineedit *, .kui-inlineedit *::before, .kui-inlineedit *::after { box-sizing: border-box; }
+.kui-inlineedit button { font: inherit; cursor: pointer; }
+.kui-inlineedit [hidden] { display: none !important; }
+.kui-inlineedit button { border: 1px solid #868e9c; border-radius: 7px; background: #fff; color: #1f2430; font: 600 12.5px var(--body); min-height: 32px; padding: 3px 11px; cursor: pointer; }
+.kui-inlineedit button:hover { background: #eef1f6; }
+.kui-inlineedit .rw { display: grid; grid-template-columns: minmax(0,1fr) auto; gap: 0 10px; align-items: center; padding: 10px 0; border-bottom: 1px solid #e3e6ec; }
+.kui-inlineedit .k { grid-column: 1/-1; font-size: 12px; color: #5b6475; }
+.kui-inlineedit .v { font-size: 14.5px; }
+.kui-inlineedit .fm { grid-column: 1/-1; display: flex; flex-wrap: wrap; gap: 8px; }
+.kui-inlineedit input { flex: 1 1 150px; min-width: 0; height: 2.35em; padding: 0 9px; border: 1px solid #868e9c; border-radius: 7px; background: #fff; color: #1f2430; font: 14.5px var(--body); }
+.kui-inlineedit [aria-invalid] { border-color: #b42318; }
+.kui-inlineedit .st { min-height: 22px; margin-top: 9px; color: #475063; margin: 9px 0 0; }
+.kui-inlineedit .er { flex-basis: 100%; margin: 0; color: #b42318; }
+.kui-inlineedit .er:empty { display: none; }
+.kui-inlineedit .v i { color: #5b6475; }</code></pre></div>
+<p>This is a React 19 component with TypeScript types. It uses only React and plain CSS. The files are yours, so you can change them.</p>
 </div>
 <div data-k-fw="Vue" hidden>
 <div class="k-code"><div class="k-ch"><h3>Install</h3><button type="button" class="k-btn" data-k-copy aria-label="Copy Install">Copy</button></div><pre tabindex="0" role="region" aria-label="Install" class="k-wrap"><code>npx shadcn add https://kindofui.vercel.app/r/inlineedit.json</code></pre></div>
@@ -309,8 +410,8 @@ document.querySelectorAll('.s-ied:not([data-started])').forEach(demo => {
   // inline edit: the value turns into a field; Enter and Save keep the text, Escape and Cancel bring back the old one
   (() => { const s = demo; const st = $('.st', s);
     $$('.rw', s).forEach(rw => { const k = $('.k', rw), v = $('.v', rw), ed = $('.ed', rw), name = k.textContent; ed.addEventListener('click', () => { const f = document.createElement('form'); f.className = 'fm'; f.noValidate = true; f.innerHTML = `<input aria-labelledby="${k.id}" autocomplete="off"><button>Save</button><button type="button">Cancel</button>`; const i = $('input', f); i.value = v.textContent;
-        const end = t => { f.remove(); v.hidden = ed.hidden = false; ed.focus(); st.textContent = t; }; v.hidden = ed.hidden = true; rw.append(f); st.textContent = ''; i.focus(); i.select(); const since = Date.now(); $$('button', f)[1].addEventListener('click', () => { if (Date.now() - since > 400) end('Nothing changed.'); }); f.addEventListener('keydown', e => { if (e.key === 'Escape') { e.preventDefault(); e.stopPropagation(); end('Nothing changed.'); } });
-        f.addEventListener('submit', e => { e.preventDefault(); const t = i.value.trim(); if (!t && name !== 'Note') { i.setAttribute('aria-invalid', 'true'); st.textContent = `Enter a ${name.toLowerCase()}, or press Cancel.`; return i.focus(); } const same = t === v.textContent; v.textContent = t; end(same ? 'Nothing changed.' : name + ' saved.'); }); }); });
+        const end = t => { f.remove(); v.hidden = ed.hidden = false; ed.focus(); st.textContent = t; }; v.hidden = ed.hidden = true; rw.append(f); st.textContent = ''; i.focus(); i.select(); const since = Date.now(); $$('button', f)[1].addEventListener('click', () => { if (Date.now() - since > 400) end('Nothing changed.'); }); /* the second press of a double press on Edit lands on a button of the field: the focus stays in the field */ f.addEventListener('mousedown', e => { if (Date.now() - since <= 400 && e.target !== i) e.preventDefault(); }); i.addEventListener('input', () => { i.removeAttribute('aria-invalid'); i.removeAttribute('aria-describedby'); }); f.addEventListener('keydown', e => { if (e.key === 'Escape') { e.preventDefault(); e.stopPropagation(); end('Nothing changed.'); } });
+        f.addEventListener('submit', e => { e.preventDefault(); const t = i.value.trim(); if (!t && name !== 'Note') { i.setAttribute('aria-invalid', 'true'); i.setAttribute('aria-describedby', st.id); st.textContent = `Enter a ${name.toLowerCase()}, or press Cancel.`; return i.focus(); } const same = t === v.textContent; v.textContent = t; end(same ? 'Nothing changed.' : name + ' saved.'); }); }); });
   })();
 });
 </script>
@@ -323,7 +424,7 @@ function breakBar(stage, id, code) {
   const root = document.createElement('div'); root.className = 'brk'; root.innerHTML = '<div class="brk-bar"><button type="button" class="brk-open" aria-expanded="false">Break it</button></div><p class="brk-say" role="status">Put this demo under stress. The result is measured here, in your browser.</p>';
   const open = root.querySelector('button'), line = root.querySelector('p'); let tool = null, menu = null;
   const load = () => window.kuiBreakIt ? 0 : new Promise((ok, no) => { const s = document.createElement('script'); s.src = '/patterns/break-it.js'; s.onload = ok; s.onerror = () => { s.remove(); no(); }; document.head.append(s); });
-  open.addEventListener('click', async () => { if (!tool) { try { await load(); } catch (_) { root.classList.remove('brk-two'); line.textContent = 'This tool did not load. Check the network, then press the button again.'; return; } root.classList.toggle('brk-two', !!menu); tool = tool || window.kuiBreakIt(stage, id, code, root); } tool(open.ariaExpanded !== 'true'); });
+  open.addEventListener('click', async () => { if (!tool) { try { await load(); } catch (_) { root.classList.remove('brk-two'); line.textContent = 'This tool did not load. Check the network, then press the button again.'; return; } root.classList.toggle('brk-two', !!menu); tool = tool || window.kuiBreakIt(stage, id, () => { const c = code(); return { ...c, css: c.css.replace(/@media \(prefers-reduced-transparency:[^{]*\{[\s\S]*?\n\}\n?/g, '') }; }, root); } tool(open.ariaExpanded !== 'true'); });
   return on => { if (!on) { if (tool) tool(false); if (menu) stage.after(menu); root.remove(); return; }
     menu = stage.parentNode.querySelector('.state-menu'); stage.after(root); if (!menu) return; root.prepend(menu); root.classList.add('brk-two');
     /* "Long text" is in this bar, where it works together with the other stresses. The State menu keeps it in the code and in the prompt */

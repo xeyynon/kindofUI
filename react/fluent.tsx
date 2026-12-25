@@ -18,7 +18,7 @@ export type FluentPageProps = Omit<ComponentProps<'div'>, 'title'> & {
 export function FluentPage({ links, current, navLabel = 'Settings', title, titleAs: Title = 'h2', className = '', children, ...rest }: FluentPageProps) {
   return (
     <div {...rest} className={`kui-fluent ${className}`.trim()}>
-      <nav className="nv" aria-label={navLabel}>{links.map(l => <a key={l.href} href={l.href} aria-current={l.href === current ? 'page' : undefined}><span className={l.href === current ? 'on' : undefined}>{l.label}</span></a>)}</nav>
+      <nav className="nv" aria-label={navLabel}>{links.map(l => <a key={l.href} href={l.href} className={l.href === current ? 'on' : undefined} aria-current={l.href === current ? 'page' : undefined}>{l.label}</a>)}</nav>
       <div className="mn"><Title className="ti">{title}</Title>{children}</div>
     </div>
   );

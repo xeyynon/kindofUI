@@ -61,6 +61,7 @@
 .s-ease.go .tk3 i::after{animation:slide 1.2s var(--e) forwards}
 @keyframes slide{to{left:calc(100% - 23px)}}
 .s-ease button{justify-self:start;border:1px solid #cfd5dd;background:#fff;border-radius:6px;padding:5px 12px;color:#1f2430}
+@media (prefers-reduced-motion:reduce){.s-ease.go .tk3 i::after{animation:none;left:calc(100% - 23px)}}
 
 .s-pt{background:#f3f4f7;color:#1f2430;padding:12px;display:grid;grid-template-rows:auto 1fr;gap:8px;font-size:12px}
 .s-pt .mode{display:flex;gap:4px;align-items:center;flex-wrap:wrap}
@@ -72,13 +73,14 @@
 .s-pt .ls button{display:flex;gap:10px;align-items:center;border:1px solid #eef0f3;background:#fff;border-radius:8px;padding:6px;font-weight:600;text-align:left;color:#1f2430;width:100%}
 .s-pt .ls i{width:40px;height:30px;border-radius:5px;flex:none}
 .s-pt .det i{display:block;height:90px;border-radius:8px}
-.s-pt .det b{font:700 18px var(--display)}
+.s-pt .det h5{margin:0;font:700 18px var(--display)}
 .s-pt .det span{color:#666}
 .s-pt .bk{justify-self:start;border:0;background:none;color:#3557e0;font-weight:600;padding:0}
 .s-pt .anim-slide{animation:ptin .35s cubic-bezier(.2,.8,.2,1)}
 .s-pt .anim-back{animation:ptback .35s cubic-bezier(.2,.8,.2,1)}
 .s-pt .anim-fade{animation:ptfade .3s ease}
 .s-pt .anim-scale{animation:ptzoom .3s cubic-bezier(.2,.8,.2,1)}
+@media (prefers-reduced-motion:reduce){.s-pt .pg2{animation:none}}
 @keyframes ptin{from{transform:translateX(100%)}}
 @keyframes ptback{from{transform:translateX(-100%)}}
 @keyframes ptfade{from{opacity:0}}

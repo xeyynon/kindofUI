@@ -6,7 +6,7 @@ const html = `
 <div class="stage s-micro">
     <figure><button class="like" id="like" aria-pressed="false"><svg viewBox="0 0 24 24" role="img" aria-label="Like"><path d="M12 21s-7-4.5-9.5-9A5.5 5.5 0 0 1 12 6a5.5 5.5 0 0 1 9.5 6c-2.5 4.5-9.5 9-9.5 9z"></path></svg><span id="like-n">128</span></button><figcaption>Like</figcaption></figure>
     <figure><button class="tg" aria-pressed="false" aria-label="Notifications" data-toggle></button><figcaption>Toggle</figcaption></figure>
-    <figure><button class="cp" id="copy">Copy link</button><figcaption>Feedback</figcaption></figure>
+    <figure><button class="cp" id="copy">Copy link</button><span class="vh" role="status"></span><figcaption>Feedback</figcaption></figure>
   </div>
 `;
 
@@ -32,6 +32,7 @@ const css = `
 .s-micro .cp { border: 0; background: #111827; color: #fff; border-radius: 8px; padding: 9px 16px; min-width: 110px; transition: background .2s; }
 .s-micro .cp.ok { background: #15803d; }
 .s-micro figure { margin: 0; display: grid; gap: 8px; justify-items: center; font: 11px var(--mono); color: #6e6e6e; }
+.s-micro .vh { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
 @keyframes pop {
   40%{transform:scale(1.45)}
 }
@@ -55,7 +56,7 @@ document.querySelectorAll('.s-micro:not([data-started])').forEach(demo => {
   const like=$('#like'),ln=$('#like-n');
   like.addEventListener('click',()=>{const on=!like.classList.contains('on');like.classList.toggle('on',on);like.setAttribute('aria-pressed',on);ln.textContent=128+(on?1:0)});
   const cp=$('#copy');
-  cp.addEventListener('click',()=>{try{navigator.clipboard&&navigator.clipboard.writeText('https://suryapratik.vercel.app/').catch(()=>{})}catch(e){}cp.textContent='Copied ✓';cp.classList.add('ok');setTimeout(()=>{cp.textContent='Copy link';cp.classList.remove('ok')},1500)});
+  cp.addEventListener('click',()=>{try{navigator.clipboard&&navigator.clipboard.writeText('https://suryapratik.vercel.app/').catch(()=>{})}catch(e){}cp.textContent='Copied ✓';cp.nextElementSibling.textContent='Link copied';cp.classList.add('ok');setTimeout(()=>{cp.textContent='Copy link';cp.nextElementSibling.textContent='';cp.classList.remove('ok')},1500)});
 });
 }
 

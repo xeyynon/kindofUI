@@ -48,7 +48,7 @@ const DATA = [
 {"id":"doublesubmit","title":"Double-submit protection","text":"Make Pay and Submit safe to click twice. Show the pressed state at once. Ignore repeat clicks while the request runs. Let the server drop duplicates with an idempotency key. Without these steps, slow networks and double-click habits create two orders and two charges.","goodFor":"Payments, orders, messages that people send, new records","watchOut":"A click block in the browser alone, with no check for duplicates on the server","seenIn":"Stripe API (idempotency keys), GOV.UK Design System (prevent double click)"},
 {"id":"debounce","title":"Search as you type, done right","text":"Wait for a short pause after each key before you search. Cancel or ignore older requests. Otherwise every key sends a request, and a slow reply for \"la\" can arrive after the one for \"lamp\" and replace the right results.","more":" Type quickly to compare the two sides.","goodFor":"Search boxes, autocomplete and live filters","watchOut":"An Enter key that does not search, and result counts with no announcement","basedOn":"MDN on debouncing and AbortController; NN/g on search suggestions (2018). The pause length is convention, not research."},
 {"id":"inlinestatus","title":"Inline message vs toast","text":"Put errors and results next to where the person acted. Keep them on screen until the person fixes the problem. A toast that appears at the edge and then disappears is easy to miss and impossible to reread. Keep toasts for small, undoable confirmations.","goodFor":"Save results, form errors, anything people must act on","watchOut":"Toasts for errors or anything that cannot be undone","basedOn":"NN/g on indicators, validations and notifications (2024); WCAG 2.2 Status Messages (4.1.3) and Timing Adjustable (2.2.1); GitHub Primer's saving pattern"},
-{"id":"infinite","title":"Infinite scroll vs pagination","text":"Infinite scroll loads more items when you reach the bottom. It is good when people browse. Pagination splits results into numbered pages. It is good when people look for an item and return to it later.","goodFor":"Casual feeds that people browse","watchOut":"Search results or anything people return to","alsoCalled":"endless scroll","seenIn":"Instagram and X feeds (infinite), Google results and Amazon (pages)"},
+{"id":"infinite","title":"Infinite scroll vs pagination","text":"Infinite scroll loads more items when you reach the bottom. It is good when people browse. Pagination splits results into numbered pages. It is good when people look for an item and return to it later.","goodFor":"Casual feeds that people browse","watchOut":"Search results or anything people return to","alsoCalled":"endless scroll","seenIn":"Instagram and X feeds (infinite), Google results and Amazon (pages)","keys":["Page Down: Goes to the next item. (W3C: optional)","Page Up: Goes to the item before it. (W3C: optional)","Control+End: Leaves the list, so the next Tab goes on after it. (W3C: optional)"]},
 {"id":"disclosure","title":"Progressive disclosure","text":"Show the few options most people need. Hide the rest behind \"Advanced\" or \"Show more\" until someone asks for them.","goodFor":"Advanced settings and long forms","watchOut":"Hidden options that most people need","seenIn":"Vercel and Netlify setup, print dialogs, FAQ accordions","keys":["Enter or Space on the button: Shows the content. The same key hides it again."]},
 {"id":"empty","title":"Empty states & onboarding","text":"Left: an empty screen that explains what will appear and how to start. Right: a coach mark that highlights one button during a first-time tour.","goodFor":"First-time screens and zero-results states","watchOut":"Long forced tours that people cannot skip","seenIn":"Gmail empty inbox, Duolingo, Notion, Asana onboarding"},
 {"id":"swipe","title":"Gesture-based UI","text":"Gestures such as swipe, drag, pinch, long-press and pull-to-refresh replace buttons.","more":" Drag the card or use the buttons.","goodFor":"Fast yes/no choices and list actions on touch","watchOut":"Swipe as the only way to act, with no buttons","seenIn":"Tinder, Bumble, iOS mail swipe actions, Google Photos pinch zoom"},
@@ -92,8 +92,8 @@ const DATA = [
 {"id":"badge","title":"Badge","text":"A small label that adds one fact to something else: a status or a number. The word says what the status is, so color is only extra help. A count stops at 99+ so that it stays small, and at zero it goes away. The name of the inbox button says the number too, for people who listen to the page. A badge is not a button.","more":" Press New message two times.","goodFor":"A status or a count next to the thing that it is about","watchOut":"A color with no word, and a badge on every item","alsoCalled":"status label, notification count, lozenge","basedOn":"WCAG 2.2 Use of Color (1.4.1) and Status Messages (4.1.3); GOV.UK Design System on tag, its name for a status label"},
 {"id":"avatar","title":"Avatar","text":"A small picture that stands for a person. It always has something to show: the picture, then the initials, then an icon. The name stands next to it, because many people have no picture and some have the same initials. A long row shows four people and a button for the others.","more":" Press the button with the number.","goodFor":"Comments, teams and shared documents, where people look for a person","watchOut":"A picture with no name next to it, and initials as the only way to tell people apart","alsoCalled":"profile picture, user icon","basedOn":"WCAG 2.2 Non-text Content (1.1.1)","keys":["Enter or Space on the button: Shows the content. The same key hides it again."]},
 {"id":"list","title":"List and divider","text":"A list shows items of one kind, one below the other. The part that people look for, here the time, stands in the same place in each row. A divider is a thin line between groups. Space can often do its job. A line after each item adds noise when the rows are short.","more":" Click the box to compare.","goodFor":"Items of one kind that people scan from top to bottom","watchOut":"Data that people compare across columns, and a line after every short row","alsoCalled":"list group (list); separator, horizontal rule (divider)","basedOn":"the HTML list and hr elements"},
-{"id":"image","title":"Image","text":"A picture in the page. Its alt text says what people need to know from it, for people who cannot see it. The same words appear when the picture does not load. A caption is different: everyone reads it, so it does not repeat the alt text. The page keeps the space of the picture free, so nothing moves when it arrives.","more":" Press Break the picture.","goodFor":"Pictures that show something that words cannot","watchOut":"Text inside pictures, and alt text for a picture that is only decoration","alsoCalled":"picture, figure","basedOn":"the HTML figure and img elements; WCAG 2.2 Non-text Content (1.1.1)"},
-{"id":"treeview","title":"Tree view","text":"A list with levels, such as files in folders. People open a branch to see what is inside it. The whole tree is one stop for the Tab key, and the up and down arrow keys move through it. The right arrow key opens a folder and the left arrow key closes it. Home, End, the first letters of a name and the star key save time in a long tree.","more":" Open Invoices to see a folder that loads.","goodFor":"Files, folders and other levels inside levels, for people who use them often","watchOut":"Website menus, and lists with only one or two levels","alsoCalled":"file tree, folder tree, outline view","basedOn":"WAI-ARIA tree view pattern","keys":["Down Arrow: Goes to the next item that is in view.","Up Arrow: Goes to the item before it.","Right Arrow on a closed folder: Opens the folder. Press it again to go to the first item in it.","Left Arrow on an open folder: Closes the folder. On an item in a folder, it goes to the folder.","Home: Goes to the first item.","End: Goes to the last item that is in view.","Enter: Opens the item.","A to Z: Goes to the next item that starts with the letter. (W3C: optional)","*: Opens all folders on the same level. (W3C: optional)"]},
+{"id":"image","title":"Image","text":"A picture in the page. Its alt text says what people need to know from it, for people who cannot see it. The same words appear when the picture does not load. A caption is different: everyone reads it, so it does not repeat the alt text. The page keeps the space of the picture free, so nothing moves when it arrives.","more":" Press Break the picture.","goodFor":"Pictures that show something that words cannot","watchOut":"Text inside pictures, and alt text for a picture that is only decoration","alsoCalled":"picture","basedOn":"the HTML figure and img elements; WCAG 2.2 Non-text Content (1.1.1)"},
+{"id":"treeview","title":"Tree view","text":"A list with levels, such as files in folders. People open a branch to see what is inside it. The whole tree is one stop for the Tab key, and the up and down arrow keys move through it. The right arrow key opens a folder and the left arrow key closes it. Home, End, the first letters of a name and the star key save time in a long tree.","more":" Open Invoices to see a folder that loads.","goodFor":"Files, folders and other levels inside levels, for people who use them often","watchOut":"Website menus, and lists with only one or two levels","alsoCalled":"file tree, folder tree","basedOn":"WAI-ARIA tree view pattern","keys":["Down Arrow: Goes to the next item that is in view.","Up Arrow: Goes to the item before it.","Right Arrow on a closed folder: Opens the folder. Press it again to go to the first item in it.","Left Arrow on an open folder: Closes the folder. On an item in a folder, it goes to the folder.","Home: Goes to the first item.","End: Goes to the last item that is in view.","Enter: Opens the item.","A to Z: Goes to the next item that starts with the letter. (W3C: optional)","*: Opens all folders on the same level. (W3C: optional)"]},
 {"id":"tour","title":"Product tour","text":"A short set of tips points at real parts of the screen, one after the other. Each tip shows how many are left. People can always skip.","more":" Click Next.","goodFor":"One or two new things that the screen cannot explain by itself","watchOut":"Long tours before the first task, and tours with no Skip button","alsoCalled":"walkthrough, guided tour","basedOn":"NN/g on onboarding tutorials and contextual help. Seen in: many web apps at the first login","keys":["Enter or Space on Next: Shows the next tip. (our rule)","Escape: Closes the tour. The focus goes to the button that starts it again. (our rule)"]},
 {"id":"scrim","title":"Backdrop (scrim)","text":"A layer between the page and an open dialog. It makes the page darker or blurs it, so the eye goes to the dialog. A click on it usually closes the dialog.","more":" Change the backdrop, then click outside the sheet.","goodFor":"Dialogs and sheets that need an answer first","watchOut":"Small menus and tooltips, and a backdrop so light that the page still looks active","alsoCalled":"overlay","seenIn":"dialogs and sheets on iOS, Android and the web. Based on: the HTML dialog element and its ::backdrop","keys":["Enter or Space on the button: Opens the dialog. The focus goes into the dialog.","Tab: Goes to the next control in the dialog. After the last one comes the first.","Shift+Tab: Goes back one control. Before the first one comes the last.","Escape: Closes the dialog. The focus goes back to the button that opened it."]},
 {"id":"bubblemenu","title":"Selection toolbar","text":"A small toolbar appears next to the text that a person selects. The tools are close to the work and leave when the selection ends. Select some words, then press Bold.","goodFor":"Editors where people format or comment on short parts of text","watchOut":"Tools that exist only here, because keyboard and touch users can miss them","alsoCalled":"bubble menu, floating toolbar, mini toolbar","seenIn":"Medium, Notion, text selection on phones","keys":["Toolbar, Right Arrow: Goes to the next control.","Toolbar, Left Arrow: Goes to the control before it.","Toolbar, Home: Goes to the first control. (W3C: optional)","Toolbar, End: Goes to the last control. (W3C: optional)","Toolbar, Tab: Leaves the toolbar. It does not stop on each control.","Format buttons, Enter or Space: Turns the button on. The same key turns it off."]},
@@ -154,6 +154,10 @@ const DATA = [
 {"id":"eink","title":"E-ink / paper","text":"Grey paper, black serif text, no color and no animation. It looks calm. Real e-ink screens tire the eyes less than an ordinary screen. The same look on an ordinary screen may not.","goodFor":"Reading apps, focus modes, low-power devices","watchOut":"Animated or color-coded interfaces","seenIn":"Kindle, Kobo, reading and focus modes"},
 {"id":"ios","title":"Apple HIG (iOS style)","text":"Apple's Human Interface Guidelines: large titles, grouped rounded lists, colored icon squares, chevrons and green switches.","goodFor":"Native iPhone and iPad apps","watchOut":"Android apps, where Material feels more at home","seenIn":"iPhone Settings, Apple's own apps, most native iOS apps"},
 {"id":"fluent","title":"Fluent (Windows style)","text":"Microsoft's design system: soft tinted backgrounds, light cards, a blue accent bar on the selected item and rounded toggles.","goodFor":"Windows apps and Microsoft-ecosystem tools","watchOut":"Brands that need their own identity","seenIn":"Windows 11 Settings, Microsoft 365, Teams"},
+{"id":"aqua","title":"Aqua","text":"The look of the first Mac OS X: buttons like drops of blue gel, fine stripes in the windows and soft shadows. The main button pulses.","more":" Press Import.","goodFor":"Pages about old computers, games and music apps that look back to 2001","watchOut":"A present Mac app, because the system no longer looks like this","seenIn":"Mac OS X from 2001 on, iTunes and iPhoto of those years","keys":["Space: Ticks the box. The same key clears it."]},
+{"id":"aero","title":"Windows Aero","text":"The look of Windows Vista and Windows 7: the frame of each window is tinted glass, and the picture behind it shows through, blurred. Text sits on a plain white part.","more":" Change the color of the glass.","goodFor":"Retro desktops and campaigns that look back to 2007","watchOut":"Text directly on the glass, because the picture behind it changes","alsoCalled":"aero glass","seenIn":"Windows Vista, Windows 7, Office 2010","keys":["Space: Chooses the radio button that has the focus.","Down Arrow or Right Arrow: Goes to the next choice and chooses it. After the last one comes the first.","Up Arrow or Left Arrow: Goes to the choice before it and chooses it. Before the first one comes the last.","Tab: Goes to the chosen radio button. The next Tab leaves the group.","Right Arrow or Up Arrow: Makes the value one step higher.","Left Arrow or Down Arrow: Makes the value one step lower.","Home: Goes to the smallest allowed value.","End: Goes to the largest allowed value.","Page Up or Page Down: Changes the value by a larger step. (W3C: optional)","Space: Ticks the box. The same key clears it."]},
+{"id":"frutiger","title":"Frutiger Aero","text":"Glossy buttons and clear glass in front of a blue sky, green grass and water. Technology looks clean, friendly and close to nature.","more":" Press Sun, Water or Air.","goodFor":"Campaigns, music and apps that look back to 2005 to 2013, and friendly themes about nature","watchOut":"Tools with many buttons, because each glossy button asks for attention","alsoCalled":"web 2.0 gloss","seenIn":"Windows Vista wallpapers, KDE Plasma 4, Nintendo Wii menus"},
+{"id":"vernacular","title":"Vernacular web","text":"The home page that people made by themselves in the 1990s: a tiled star background, a road sign, a visitor counter, a guestbook and bright colors. Sign the guestbook.","goodFor":"Personal pages, art, zines and jokes about the early web","watchOut":"Text directly on the stars, and pages that people must trust with money","alsoCalled":"amateur web","seenIn":"GeoCities, Angelfire and Tripod home pages, the Space Jam site of 1996"},
 {"id":"cards","title":"Card layout","text":"Equal cards in a grid, each a self-contained preview with image, title and key facts. Good for browsing.","goodFor":"Items that people browse, each with a picture and a few facts","watchOut":"Items that people compare closely, where a table or a list is easier to scan","seenIn":"Airbnb, Netflix, Trello, Dribbble"},
 {"id":"masonry","title":"Masonry grid","text":"Columns of items with different heights that stack tightly with no gaps, like a brick wall.","goodFor":"Image-led pages to browse: photos, recipes, inspiration","watchOut":"Content where order matters","seenIn":"Pinterest, Unsplash, Behance"},
 {"id":"dashboard","title":"Dashboard","text":"Sidebar navigation, a top bar with filters, summary numbers first and charts below them.","goodFor":"Numbers that people monitor and act on","watchOut":"Every metric on one screen, instead of the few that matter","seenIn":"Stripe Dashboard, Google Analytics, Shopify admin"},
@@ -480,6 +484,10 @@ const SAY = {
   eink: 'looks like kindle|ebook reader screen|black text on paper grey|book page look on screen|reader mode without distractions|remarkable tablet style|electronic paper display|looks like printed book|no colours calm reading|reduce eye strain while reading|kobo and boox style screen|static grayscale page|+ dull quiet',
   flat: 'simple coloured squares without shadows|windows phone tiles|no gradients or 3d effects|metro ui live tiles|two dimensional icons|plain solid colour buttons|clean vector icon style|flat 2.0|opposite of realistic textures|modern ui from windows 8|bright blocks of single colour|2010s app look|crisp shapes with no depth|+ shiny',
   fluent: 'windows 11 look|microsoft office style interface|settings app in windows|winui design language|mica and acrylic background|blue line beside selected menu item|desktop pc app style|microsoft teams look|fluent ui react components|make my app feel native on windows|personalisation and display settings screen|successor to metro design|+ laptop',
+  aqua: 'old mac look from 2001|buttons like blue jelly|gel buttons that pulse|lickable buttons|striped window background|red yellow green dots in the title bar|candy colored interface|mac os x cheetah look|water drop buttons|striped blue progress bar|early 2000s apple style|+ pinstripes translucent droplet',
+  aero: 'see through window frame|windows 7 look|windows vista style|glass title bar|blurred desktop behind the window border|red glowing close button|choose the color of window borders|transparent taskbar look|frosted window edges|2007 pc desktop|+ tinted translucency',
+  frutiger: 'glossy buttons with grass and blue sky|2000s tech nostalgia|shiny bubbles and water drops|bright green hills wallpaper look|optimistic future with nature|web 2.0 shiny look|wii menu look|early smartphone wallpaper style|fish and bubbles aesthetic|clean technology and nature|glass orbs|+ bokeh lens flare hopeful',
+  vernacular: '90s homepage|geocities page|under construction sign|star background website|visitor counter at the bottom|sign my guestbook|comic sans personal page|old internet amateur website|blinking new sign|rainbow divider line|fan page from 1996|web ring page|space jam website look|+ hobby homemade tiled wallpaper',
   genz: 'messy chaotic website on purpose|stickers and clashing fonts everywhere|brat green style|neon colors on fashion drop page|scrolling text strip and starbursts|tiktok generation look|maximalist collage design|ugly cool aesthetic|too much of everything design|streetwear brand website|rave flyer look with loud colours|random rotated badges|rebellious youth brand style|teen brand looks too corporate|+ mess tilted shouts',
   glass: 'frosted glass panel|see through blurry card|translucent box over photo|backdrop-filter blur|weather app card over gradient|milky transparent window|windows vista aero look|acrylic material effect|blurred background behind menu|semi transparent white panel with thin border|control center look on iphone|foggy window effect|hazy card on colourful background|+ pane steamed shower door smeared',
   grain: 'film grain over gradient|sandy speckled texture|gritty background|noisy gradient|old photo dust look|risograph print feel|gradient shows ugly stripes|color banding fix|digital image looks too clean|svg turbulence filter noise|tactile paper like surface|subtle dots like analogue film|sunset gradient with texture|+ sprinkled smooth rough fade',
@@ -621,7 +629,7 @@ background backdrop behind
 long endless infinite continuous
 animate animation motion moving
 `;
-const SYN = { 'bottom sheet': ['drawer'], 'side sheet': ['drawer'], sheet: ['drawer'], spinner: ['loader', 'spinner'], loading: ['loading', 'loader', 'skeleton'], 'dark mode': ['dark'], select: ['dropdown', 'select'], toggle: ['switch', 'toggle'], wizard: ['stepper'], slider: ['carousel', 'slider'], 'command palette': ['command'], otp: ['otp'], '2fa': ['verification'], login: ['login', 'sign'], signin: ['login', 'sign'], 'sign in': ['login', 'sign in'], a11y: ['accessibility'], swr: ['last known'], 'stale while revalidate': ['last known'], cls: ['layout shift'], 'layout shift': ['reserve space', 'layout shift'] };
+const SYN = { __proto__: null,   /* a visitor may type "constructor" */ 'bottom sheet': ['drawer'], 'side sheet': ['drawer'], sheet: ['drawer'], spinner: ['loader', 'spinner'], loading: ['loading', 'loader', 'skeleton'], 'dark mode': ['dark'], select: ['dropdown', 'select'], toggle: ['switch', 'toggle'], wizard: ['stepper'], slider: ['carousel', 'slider'], 'command palette': ['command'], otp: ['otp'], '2fa': ['verification'], login: ['login', 'sign'], signin: ['login', 'sign'], 'sign in': ['login', 'sign in'], a11y: ['accessibility'], swr: ['last known'], 'stale while revalidate': ['last known'], cls: ['layout shift'], 'layout shift': ['reserve space', 'layout shift'] };
 const norm = t => String(t).toLowerCase().normalize('NFKD').replace(/[\u0300-\u036f]/g, '').replace(/&amp;|&/g, ' and ');
 /* "Also called": other names in common use for a card's pattern (research T4: people know the look, not the name). Card id: { pattern: [its other names] }.
    One list for the visible line and for search, so they cannot disagree: a name here is searched as strongly as the card's title, "pop-up", "popup" and "pop up"
@@ -652,8 +660,8 @@ const AKA = {
   badge: { badge: ['status label', 'notification count', 'lozenge'] },
   avatar: { avatar: ['profile picture', 'user icon'] },
   list: { list: ['list group'], divider: ['separator', 'horizontal rule'] },
-  image: { image: ['picture', 'figure'] },
-  treeview: { 'tree view': ['file tree', 'folder tree', 'outline view'] },
+  image: { image: ['picture'] },
+  treeview: { 'tree view': ['file tree', 'folder tree'] },
   toolbar: { toolbar: ['action bar', 'tool strip'] },
   splitbtn: { 'split button': ['combo button'] },
   numstep: { 'number stepper': ['number input', 'spinbutton', 'quantity selector'] },
@@ -712,6 +720,9 @@ const AKA = {
   staledata: { 'stale data mark': ['out-of-date data', 'data freshness', 'last updated time'] },
   zerobase: { 'bar chart from zero': ['zero baseline', 'truncated axis', 'broken axis'] },
   /* Charts A */
+  aero: { 'windows aero': ['aero glass'] },
+  frutiger: { 'frutiger aero': ['web 2.0 gloss'] },
+  vernacular: { 'vernacular web': ['amateur web'] },
   barchart: { 'bar chart': ['bar graph', 'column chart', 'clustered bar chart', 'grouped bar chart'] },
   linechart: { 'line chart': ['line graph'] },
   stackedbar: { 'stacked bar chart': ['stacked column chart'] },
@@ -810,12 +821,15 @@ function findCards(v, pool) { const key = norm(v).trim(); if (lastFind && lastFi
   lastFind = { key, pool, out }; return out; }
 /* ---------- Names of interface parts that have no demo here. One line per name: name | other names | closest card | what it is | everyday phrases (search only) | where the name was found.
    After "+" the everyday phrases go on with single words from three more descriptions of each part (its look, its movement, its purpose). Only words that eight entries or fewer have are kept.
-   Every name and other name was found in a public standard, a platform guide, a government design system or an encyclopedia. The letters are in NAME_SRC (26-names-search.js).
+   Every name and other name was found in a public standard, a platform guide, a government design system or an encyclopedia. The letters are in SOURCES (scripts/names.cjs).
+   For some states and parts the source has only the short word, such as "handle"; then the name of the component, or the word "state", was added.
+   For some HTML elements the source has only the tag, such as "dt"; then the name says in plain words what the source says about that tag, and the tag is an other name.
+   A line under "# States" whose card starts with "=" is a state that the demo of that card shows. A line under "# Parts of a component" is a part of its card.
    These are not patterns: they do not count as cards and they are not in patterns.json. scripts/names.cjs reads this file for p/names.md and names/. ---------- */
 const NAME_LIST = `
 # Buttons and actions
 Button|push button, command button|button|A control that starts an action when people press it, such as Save or Send.|thing you press to do something; clickable box with a word on it|wmagc
-Icon button||button|A button that shows only an icon, such as a heart or a bin.|button with a picture and no words; small round button with a symbol; + pictogram lone|g
+Icon button|icon-only button|button|A button that shows only an icon, such as a heart or a bin.|button with a picture and no words; small round button with a symbol; + pictogram lone|gb
 Toggle button||button|A button that stays on after one press and goes off after the next press.|button that stays pressed in; bold button that stays lit; + sunk active mute favourite|wmcp
 Button group||splitbtn|A row of related buttons that people see as one set.|button bar; several buttons joined together; row of buttons stuck side by side; + segments week|gs
 Cycle button||button|A button that moves to the next value in a short list each time people press it.|press again to change to the next option; button that goes round the options; + mode playback|p
@@ -824,47 +838,47 @@ Copy button||button|A button that puts a text or a code on the clipboard.|click 
 Close button||scrim|A button that closes a window, a panel or a message.|x in the corner; cross to dismiss a box; + disappears|n
 Share icon||dropdown|A button that sends the page or the item to another person or app.|send this to a friend button; box with an arrow going up; share page; + whatsapp|p
 Like button||button|A button that shows that people like a post, often with a count.|heart or thumbs up under a post; tap to show you enjoyed it; + fans love|p
-Call to action|CTA|button|The button or the link that a page most wants people to use.|big main button on a landing page; get started button at the top|np
-Command link||button|A large button with a main label and a line that explains it.|big button with a title and a small description; choice button in an old installer; + clickable smaller route wizard|c
+Call to action|CTA, primary button|button|The button or the link that a page most wants people to use.|big main button on a landing page; get started button at the top|npba
+Command link|compound button|button|A large button with a main label and a line that explains it.|big button with a title and a small description; choice button in an old installer; + clickable smaller route wizard|c
 Action link||link|A link that stands out because it starts the main task of the page.|link with an arrow in a circle; bold link that starts something; + begins|u
 Undo|undo and redo|modal|A command that takes back the last change.|go back one step after a mistake; reverse what I just did; + editor rescue erased accident|ap
 Exit this page|quick exit, hide this page|micro|A button that leaves a sensitive page fast and opens a harmless one.|leave the site quickly if someone walks in; safety button on an abuse help page; + swaps weather protect partner|un
 Add another||button|A button that adds one more copy of the same fields to a form.|add a second person to the form; plus button that repeats the fields; + identical parent children|u
 Sort||datatable|A control that changes the order of a list, such as newest first or lowest price.|order the products by price; choose newest or oldest first; + cheapest rearrange bestsellers rated|s
+Destructive button|danger button|approve|A button for an action that removes something or cannot be undone, often in red.|red delete button; button that wipes everything|ab
 # Forms and input
 Checkbox|tick box|checkbox|A small square that people tick to choose an option. They can tick more than one.|square you tick; box with a check mark; agree to the terms square|wgcus
-Tri-state checkbox||checkbox|A checkbox with a third state for a group in which only some options are ticked.|checkbox with a dash; half ticked box above a list; + parent minus children|w
 Radio button|radio, radio group|radio|A round control in a group. People can choose only one option.|circles where you pick one; round dot choice in a form; choose only one answer|gcsup
 Switch|toggle, toggle switch|switch|A control that turns one setting on or off at once.|slide it to turn something on; on and off slider in phone settings; green when it is on|wgacp
 Select menu|select, drop-down list, pop-up button|select|A field that shows one value and opens a list to choose another.|pick your country from a list; box with a small down arrow in a form; choose one from a closed list|dmwus
-Multi-select||checkbox|A field that lets people choose more than one value from a list.|dropdown where you can pick several; choose many options in one box; + removable students subjects|u
+Multi-select|multiselect dropdown|checkbox|A field that lets people choose more than one value from a list.|dropdown where you can pick several; choose many options in one box; + removable students subjects|ub
 Listbox||select|A list of options that stays open, from which people choose one or more.|box that shows many choices at once; scrolling box of options to pick from|wcp
 List builder||dragdrop|Two lists side by side, with buttons that move items from one list to the other.|move items from the left list to the right list; available and chosen columns with arrows; + twin assign staff everyone|p
 Text field|text input, text box|textinput|A box in which people type one line of text.|box to type in; empty line for your name; where I write my answer|agemu
 Text area||textarea|A larger box in which people type more than one line of text.|big box for a long message; comment box with many lines|munds
 Rich text editor|WYSIWYG, rich edit box|bubblemenu|A text box with controls for bold text, lists, links and other formatting.|write with bold and italic buttons above; editor like a word processor in a web page; + b u heavy slanted blog html|pc
-Search field|search box, search bar, search input|textinput|A text box in which people type words to find something.|box with a magnifying glass; type here to find things; + lens suggestions shoppers|awcpg
+Search field|search box, search bar, search input, search|textinput|A text box in which people type words to find something.|box with a magnifying glass; type here to find things; + lens suggestions shoppers|awcpgb
 Voice search||voice|A search that people start with spoken words.|speak instead of type to find something; microphone in the search box; + mic lookup busy|p
 Reverse image search||searchfirst|A search that starts from a picture instead of words.|find where a photo comes from; search with a picture; + camera lookup upload snap shoppers similar shoes|p
 Date picker|calendar date picker|datepicker|A control that opens a small calendar in which people choose a date.|pick a day from a little calendar; choose your travel date; calendar that pops up in a form|gcsun
 Date range picker||datepicker|A control in which people choose a start date and an end date.|choose check in and check out; pick two dates in one calendar; + arrival departure guests hotel nights|s
 Date input|memorable date|datepicker|Separate boxes for the day, the month and the year of a date that people know.|type your birthday in three boxes; day month year fields; + dd mm yyyy calendar birth passport expiry|munds
 Time picker||wheelpick|A control in which people choose an hour and a minute.|choose the hour for an alarm; clock to set a time; + dial spinning pm reserve seven|gcs
-Color picker||rangeslider|A control in which people choose a color from a field, a slider or a code.|square full of colours to click on; choose any shade; rainbow box in a drawing app; + hue theme hex rgb|cp
+Color picker|color input|rangeslider|A control in which people choose a color from a field, a slider or a code.|square full of colours to click on; choose any shade; rainbow box in a drawing app; + hue theme hex rgb|cpm
 Color well||rangeslider|A small box that shows the current color and opens a color picker.|little square that shows the chosen colour; click the colour box to change it; + swatch formatting paint|a
 File upload|file input, file uploader|fileupload|A control that lets people choose files from a device and send them.|attach a document; choose a file from my computer; drop your files here|unems
 Image well||fileupload|A box that shows an image and lets people replace it.|drag a new photo onto the old one; frame where I can paste a picture; + sunken present swaps|a
 Input mask||textinput|A field that adds spaces, dashes or slashes while people type a number in a fixed format.|dashes appear while I type my phone number; card number splits into groups of four by itself; + brackets laid punctuation inserts wrongly|sp
-Input prefix and suffix||textinput|A fixed sign before or after the text in a field, such as a currency or a unit.|dollar sign inside the box; kg at the end of the field; + stuck euros|s
-Hint text||textinput|A short text near a field that helps people give the right answer.|small grey help under a form field; example of what to type; + faded even students id|u
+Input prefix and suffix|input group|textinput|A fixed sign before or after the text in a field, such as a currency or a unit.|dollar sign inside the box; kg at the end of the field; + stuck euros|sh
+Hint text|helper text, supporting text|textinput|A short text near a field that helps people give the right answer.|small grey help under a form field; example of what to type; + faded even students id|ubg
 Placeholder text||textinput|Light text in an empty field that goes away when people type.|grey words in the box before you type; example inside an empty field; + faint sample vanishes|mw
 Character count||textarea|A text that shows how many characters people can still type.|140 letters left; number under the box that counts down while I type; + tally 20 160 beneath tweets sms enough|us
 Fieldset||formlayout|A group of related fields in a form, with one title for the group.|frame around a group of form questions; section of a form with a heading; + wrapping legend delivery|mud
 Label||labels|The text that names a field or a control.|name next to a form box; words that say what the field is for; + wants|mwacu
-Required field||formlayout|A field that people must fill in before they can send the form.|red star next to a field; must answer this one; + asterisk force|w
+Required field|required, required state|formlayout|A field that people must fill in before they can send the form.|red star next to a field; must answer this one; + asterisk force|wmbg
 Form||formlayout|A group of fields that people fill in and send.|page with boxes to fill in; fill in your details and send; + types owner collect signups|mwcsn
-Error message||validation|A text that says what went wrong and how to correct it.|red text under the box; it tells me my email is wrong; + crimson password|udp
-Digit entry view||textinput|A full screen that asks for a short code, such as a PIN.|enter your four digit pin; number pad for a secret code; + numerals passcode tv parental|a
+Error message|error text|validation|A text that says what went wrong and how to correct it.|red text under the box; it tells me my email is wrong; + crimson password|udpb
+Digit entry view|digit entry|textinput|A full screen that asks for a short code, such as a PIN.|enter your four digit pin; number pad for a secret code; + numerals passcode tv parental|a
 Virtual keyboard|on-screen keyboard|promptbox|A keyboard that shows on the screen of a phone or a tablet.|keyboard that slides up on my phone; type on the glass; + lower physical attached|ap
 CAPTCHA||auth|A test that checks that the visitor is a person and not a program.|click all the traffic lights; prove you are not a robot; wobbly letters to copy; + puzzle blurry spam signups|w
 Signature||promptbox|A field in which people sign with a finger, a pen or a mouse.|draw my name on the screen; sign here box; + x ink trail client approve contract online|dmp
@@ -875,15 +889,30 @@ Likert scale||radio|A row of answers from strongly disagree to strongly agree.|a
 Quiz||suggestions|A set of questions with answers that the page checks.|multiple choice test on a website; answer questions and get a score; + students learned lesson|e
 Mutually exclusive option||radio|An option, such as None of these, that clears all the other options.|none of the above clears the rest; tick this and the others go off; + lone unticks patients allergies|u
 Address input||formlayout|A field that finds a full address from a few words or a postcode.|address lookup; type postcode and pick my house; finds my street while I type; + suggestion city zip correct delivery locations|u
+Form field|field, input field|formlayout|A label, a control and its help text that belong together.|one question with its box and hint|cgba
+Swatch picker|color swatch|radio|A small set of color squares from which people choose one.|pick a color from little squares; choose the color of the shoes|c
+Email field|email input|textinput|A text field for an email address, for which phones show a keyboard with the @ sign.||m
+Phone number field|tel|textinput|A text field for a phone number, for which phones show large number keys.|telephone input|m
+Web address field|URL input|textinput|A text field for the address of a web page.|URL field|m
+Date and time field|datetime-local|datepicker|One field for a day and a time on that day.||m
+Month field|month input|datepicker|A field for a month and a year, without a day.||m
+Week field|week input|datepicker|A field for one week of a year.||m
+Reset button||button|A button that sets all the fields of a form back to their first values.||m
+Image button||button|A picture that sends a form when people press it.||m
+Output||numstep|The place where a page shows the result of a calculation or an action.|calculation result|m
+Location button|geolocation|button|A button with which people share where they are with the page.||m
+Toggle group|toggle button group|tabs|A set of buttons that stay pressed, of which people turn on one or more.|bold, italic and underline buttons together|gh
+Questionnaire||stepper|Several questions that people answer one after the other.||h
 # Menus and commands
 Menu bar||dropdown|A row of menus at the top of an app or a screen, such as File, Edit and View.|file edit view row at the top; menus across the top of a program; + desktop|wacp
 Context menu|shortcut menu, right-click menu|dropdown|A menu for one item that opens on a right-click or a long press.|menu when I right click; hold a photo and options appear; + secondary brings rename|acp
-Kebab menu|kebab button|dropdown|A button with three dots, one above the other, that opens a menu with more commands.|three dots button at the end of a row; more options dots; + ellipsis tuck|p
+Kebab menu|kebab button, overflow menu|dropdown|A button with three dots, one above the other, that opens a menu with more commands.|three dots button at the end of a row; more options dots; + ellipsis tuck|pb
 Edit menu||bubblemenu|A menu with commands for selected text, such as Cut, Copy and Paste.|cut copy paste bubble; options when I select words on a phone; + clipboard duplicate replace|ap
 Submenu||mega|A menu that opens from an item in another menu.|menu that opens out of a menu; arrow at the side opens more choices; + hanging parent flies nest|w
 Pie menu|radial menu|fab|A round menu with the options around the pointer.|options in a circle around my mouse; wheel of choices in a game; + wedges sliced pizza flick toward weapons emotes quickly joystick|p
 Toolbar||toolbar|A row or a column of buttons for the most used commands.|strip of icons at the top of an editor; buttons for tools in a line|wagp
 Command bar||toolbar|A bar with the main commands of a page and a button for more commands.|bar with add edit delete and three dots; row of commands above a list; + upload ellipsis admin|c
+Bottom app bar|docked toolbar|toolbar|A bar at the bottom of a phone screen with the actions for this screen.|row of icons at the bottom that do things, not go places|g
 Ribbon||toolbar|A wide toolbar with tabs. Each tab holds groups of commands.|big toolbar with tabs in an office program; icons grouped under home and insert; + labelled clusters swaps organize hundreds excel|p
 Palette window|utility window|toolbar|A small window with tools that stays on top of the main window.|floating box of brushes and tools; small tool window in a drawing program; + swatches artwork anywhere|p
 Inspector window||settings|A panel that shows the properties of the selected item, and lets people change them.|side panel that changes the size and colour of what I select; details of the selected object; + height whatever adjust exact|p
@@ -894,14 +923,14 @@ Share sheet|activity view|bottomsheet|A panel with the apps and the actions to w
 Keyboard shortcut||cmdk|A set of keys that starts a command without the mouse.|ctrl and a letter to save; press keys to do it faster; + combo written faintly quicker|wp
 Keyboard mnemonic|access key|cmdk|A letter in a label that people press on the keyboard to use that control.|underlined letter in a menu; press alt and the letter; + beneath desktop|p
 # Messages and windows
-Alert|in-page alert|inlinestatus|A short, important message that shows on the page and does not stop the work.|coloured box with a warning on the page; message that says something went wrong; + payment|wasud
+Alert|in-page alert, inline notification|inlinestatus|A short, important message that shows on the page and does not stop the work.|coloured box with a warning on the page; message that says something went wrong; + payment|wasudb
 Alert dialog|alert dialog box, message dialog|modal|A window that stops the work and asks for an answer to an important message.|box that makes me press ok; warning that blocks the screen until I answer; + centerd dimmed else respond force serious|wp
 Confirmation dialog||modal|A window that asks people to confirm an action before it happens.|are you sure you want to delete; yes or no box before removing something; + cancel erased agree prevent cancelling mistake|p
 File dialog|open and save dialog|modal|A window in which people choose a file to open, or a place to save one.|window with my folders when I press open; save as window; + filename stored|p
-Speech bubble|speech balloon|chat|A rounded shape with a tail that shows what a person says.|message shape in a chat; talking cloud from a comic; + oval tip aimed mouth testimonial cartoon speaking|wp
+Speech bubble|speech balloon, message bubble, chat bubble, bubble|chat|A rounded shape with a tail that shows what a person says.|message shape in a chat; talking cloud from a comic; + oval tip aimed mouth testimonial cartoon speaking|wph
 Action sheet||modal|A panel with choices about the action that people just started, often at the bottom of a phone.|delete or cancel choices sliding up on an iphone; list of buttons at the bottom after a tap|a
 Bottom sheet|partial bottom sheet|scrim|A panel that slides up from the bottom edge and holds extra content.|panel that comes up from the bottom; pull up card over a map; + grab higher|g
-Side sheet||sidebar|A panel at the side edge that holds extra content or controls.|panel that slides in from the right; details open at the side of the page; + glides cart|g
+Side sheet|standard side sheet, modal side sheet|sidebar|A panel at the side edge that holds extra content or controls.|panel that slides in from the right; details open at the side of the page; + glides cart|g
 Sheet||bottomsheet|A panel over the page for one short task.|page that slides over the page I was on; card that covers most of the screen; + peeking throw|a
 Panel||modal|A box that holds one group of content or controls, in a page or above a window.|boxed area with its own title; floating box with options; + dashboard tidy|aup
 Hover card|hoverbox|tooltip|A small card with a preview that opens when the pointer stays on a link or a name.|preview when I put my mouse on a username; small profile card on hover; + mini bio fades moment peek wrote|p
@@ -915,16 +944,16 @@ Notification banner|notification message|banner|A box at the top of a page that 
 Site alert|global alert, announcement banner|notifications|A strip on every page of a site for urgent news.|storm warning on top of every page; whole site notice about an outage; + everywhere wherever snow|snu
 Phase banner||banner|A strip that says that a service is new and still in test.|beta label at the top; this is a new service strip; + alpha carries opinions yet|u
 Outage banner|maintenance banner|banner|A strip that says that a service is down, or when it will be down.|sorry we are down tonight; planned work on the site message; + orange sunday repairs offline|u
-Info bar||inlinestatus|A bar inside a window with a message and sometimes a button. It does not stop the work.|thin bar under the browser tabs that asks something; yellow bar inside the app; + slim tool restore password|cp
+Info bar|message bar|inlinestatus|A bar inside a window with a message and sometimes a button. It does not stop the work.|thin bar under the browser tabs that asks something; yellow bar inside the app; + slim tool restore password|cp
 Callout|summary box, highlight box|inlinestatus|A box in the text that makes an important point easy to see.|boxed note inside an article; tip box between paragraphs; + amid stress lesson|npse
 Inset text||editorial|Text that is set apart from the other text by a line or an indent.|paragraph with a line on the left; indented part of the page; + quote passage thick slightly normal|u
 Warning text|warning callout|inlinestatus|A short text with a warning sign about something that can have serious results.|exclamation mark with bold words; you can be fined text; + needs penalty legal risk|u
-Teaching tip||tour|A small box that points at a control and explains it.|bubble that points to a new button; tip that shows how a feature works|c
+Teaching tip|teaching popover|tour|A small box that points at a control and explains it.|bubble that points to a new button; tip that shows how a feature works|c
 Balloon||tooltip|A small speech bubble that points at an item and shows a message.|bubble from the corner of the screen; yellow bubble with a pointer; + rising briefly fades usb printer ready|c
-Infotip||tooltip|A tooltip that describes an item in more detail than its name.|longer text when I point at a file; details box on hover|c
+Infotip|info label|tooltip|A tooltip that describes an item in more detail than its name.|longer text when I point at a file; details box on hover|c
 Timeout warning|timeout modal|modal|A message that says that the session will end soon, with a way to stay.|you will be signed out in two minutes; are you still there box; + logs ignored bank losing|u
 Live region||inlinestatus|A part of the page that a screen reader announces when it changes.|make the screen reader say new text; tell blind users that something changed; + invisible aria html spoken|w
-Status message||inlinestatus|A message about a result or progress that people get without a move of focus.|says five results found after a search; item added text; + 3 cart quietly everyone|w
+Status message|status|inlinestatus|A message about a result or progress that people get without a move of focus.|says five results found after a search; item added text; + 3 cart quietly everyone|w
 Splash screen||loaders|A screen with a logo that shows while an app starts.|logo when I open the app; first picture before the program is ready; + centerd launch fades|p
 Loading screen||splash|A full screen that shows while content loads.|wait screen in a game; whole page with a spinner; + maybe tips ready disappears players entertained download|p
 Lock screen||fullscreen|The screen that a device shows before people unlock it.|clock and photo before I enter my code; screen when the phone is locked; + wallpaper fingerprint strangers|p
@@ -955,11 +984,12 @@ Status tag|status label|tagchip|A small label that shows the state of a thing, s
 Taskbar||dock|A bar at the edge of the screen that shows open programs and starts new ones.|strip at the bottom of windows with open programs; bar with the start button; + bring forward pin favourite launch|p
 Mini-map||toc|A small map in a corner that shows where people are in a large area.|tiny map in a video game corner; small overview of a big drawing; + travel players designers getting lost|p
 Landmarks|landmark regions, HTML landmarks|aria|Named parts of a page, such as header, main and footer, to which a screen reader can jump.|jump around a page with a screen reader; mark the main part of the page; + invisible coded nav aside hop easier|wp
+Aside|complementary|holygrail|A part next to the main content with related information.|extra information at the side of the text|wm
 # Content and lists
 List||list|Items one below the other, in a set order or in no order.|rows under each other on a phone; bullet points or numbers; + downward ingredients|wagcs
 List view|grid view, items view, items repeater|list|A set of items that people scroll and select, as rows or as tiles.|rows of files that I can select; icons in a grid that I can click; + pane filenames swap thumbnails|cp
-List item||list|One row in a list, often with a title, a second line and an icon.|single line in a settings list; one row with an icon and text; + build contact inbox|wn
-Description list|summary list|list|Pairs of a name and its value, one below the other.|label on the left and answer on the right; check my details list; + aligned terms specs weight material|u
+List item|li|list|One row in a list, often with a title, a second line and an icon.|single line in a settings list; one row with an icon and text; + build contact inbox|wn
+Description list|summary list, dl|list|Pairs of a name and its value, one below the other.|label on the left and answer on the right; check my details list; + aligned terms specs weight material|um
 Check answers||errsummary|A page that shows all answers before people send them, with a link to change each one.|look over my form before I send it; change link next to each answer; + review paying|u
 Task list||stepper|A list of the tasks that make up a long job, each with its status.|sections of an application marked done or not started; to do list with statuses; + chapters completed incomplete smaller chunks|u
 Process list||timeline|A numbered list that explains the steps of a process in order.|what happens first second and third; big numbers next to each step; + stage delivery|s
@@ -975,24 +1005,29 @@ Comments section||chat|The part of a page where readers write about its content.
 Conversation threading||chat|Messages grouped with their replies.|threaded comments; replies indented under a comment; messages grouped by subject; + nested originals expand forum discussions easy|p
 Story||carousel|Short photos or videos that go away after a set time.|round pictures at the top that open full screen; posts gone after a day; + clip disappears tomorrow daily moments instagram|p
 Avatar|person picture|avatar|A small picture or initials that stand for a person.|round photo of the user; circle with my initials|pc
+Avatar group||avatar|A few small photos in a row that overlap, often with a number for the rest.|round photos on top of each other; plus three more people|c
+Presence badge||avatar|A small mark on a photo that says if a person is there, busy or away.|green dot on a profile photo; shows who is on now|c
 Badge|info badge, notification badge|badge|A small mark on an icon that shows a count or something new.|red dot with a number; little number on the app icon|gupc
+AI label|AI indicator|aisure|A small mark that says that AI made this content. It can open an explanation.|small ai sign next to a text; made by a machine mark|b
 Chip||tagchip|A small, rounded item for a choice, a filter or a contact.|small rounded buttons under a search box; rounded label with an x; + optional shoppers|gp
 Divider|separator, horizontal rule|cards|A thin line between two groups of content.|line across the page; thin grey line between rows|gsewn
+Typography||editorial|The letters, sizes and spaces that a text uses.|style of the letters; sizes for titles and text|gbam
 Heading||aria|A title for a part of a page.|big words above a section; title of a paragraph; + bolder begins essay h2|wd
-Block quote|block quotation|pullquote|A long quote that is set apart from the other text.|words of someone else moved to the right; long quote in an article; + indented passage italics source flow cite essay|mwnep
+Block quote|block quotation, quotation|pullquote|A long quote that is set apart from the other text.|words of someone else moved to the right; long quote in an article; + indented passage italics source flow cite essay|mwnep
+Inserted and deleted text|insertion, deletion, inserted text, ins, del|suggestedit|Text with a mark that shows what was added and what was removed.|red line through old words and new words in green; deleted text|wm
 Pull quote||editorial|A line from the article that is repeated in large type to catch the eye.|big sentence from the text in the middle of a magazine page; large quote between columns; + oversized phrase juicy skimmers interview exciting|p
 Initial|drop cap|editorial|A large first letter at the start of a text.|huge first letter like in old books; first letter that is three lines tall; + giant capital wrapping decorates react story begin fairy tale|p
 Byline||editorial|A line that gives the name of the writer of an article.|by and the author name; who wrote this line; + reporter credit journalist blog|p
-Caption||image|A short text that explains a picture, a table or a video.|words under a photo; small text that says what the image shows; + italic directly illustration wherever|mwp
+Caption|figure caption, figcaption|image|A short text that explains a picture, a table or a video.|words under a photo; small text that says what the image shows; table caption; + italic directly illustration wherever|mwp
 Footnote||citations|A short text at the end that gives a source or a detail for a point in the main text.|tiny number that leads to text at the bottom; small star with extra details below; note; + reference cite essay|p
-Code||streaming|Text that shows computer code in a fixed-width font.|code block; grey box with program text; code sample in a help page; + typewriter exactly written html tutorial|mw
+Code|code snippet, code block|streaming|Text that shows computer code in a fixed-width font.|code block; grey box with program text; code sample in a help page; + typewriter exactly written html tutorial|mwbh
 Syntax highlighting||streaming|Different colors for the different parts of computer code.|code with coloured words; keywords in blue and text in green; + editor purple orange role snippets easier|p
 Keyboard input|kbd|cmdk|A small box with the name of a key on the keyboard.|picture of a key like ctrl; small square with a letter for a shortcut; + cap clickable instructions|wgm
-Text highlight||citations|Text with a color behind it to show that it matters now.|yellow marker behind words; found words in colour on the page; mark; + neon exam revision|u
+Text highlight|mark|citations|Text with a color behind it to show that it matters now.|yellow marker behind words; found words in colour on the page; mark; + neon exam revision|um
 Page number|page numbering|infinite|A number that shows the place of a page in a document.|page three of ten; number at the bottom of a paper page; + increases students refer spot|cp
 Related content||shelf|Links to other pages about the same subject.|you may also like list; more articles like this one; + suggested stories blog longer|u
 FAQ|frequently asked questions|accordion|A list of common questions with their answers.|answers to things people always ask; help page with questions that open; + unfolds delivery|p
-Contact details|contact page|formlayout|The ways in which people can reach an organization.|phone and email of the company; how to get in touch page; + street telephone hours|up
+Contact details|contact page, address|formlayout|The ways in which people can reach an organization.|phone and email of the company; how to get in touch page; + street telephone hours|upm
 Feedback|feedback banner|ratings|A short question that asks if the page was useful.|was this page helpful yes or no; tell us what is wrong with this page; + comment learn|ua
 Wish list||cards|A list of products that a person wants to keep for later.|save things I may buy; heart list in a shop; + kept gifts birthday|p
 Icon||micro|A small picture that stands for an action or a thing.|tiny drawing of a bin or a gear; small symbol next to a word; + pictogram basket|csdea
@@ -1017,16 +1052,42 @@ Calendar view|calendar|datepicker|A page or a control that shows the days of a m
 Question page||formlayout|A page in a form that asks for one thing.|one question on each screen; form that asks step after step; + scary|u
 Step by step navigation||stepper|Links to all the pages that people need for a long process, in order.|guide with numbered steps at the side; everything I must do to learn to drive; + trail expand lead business|u
 Cover Flow||carousel|A row of covers in 3D that people move through to choose one.|album covers that I flip through; record sleeves that turn; + tilted either flat flick swings music flashy|p
+Paragraph||editorial|A block of sentences about one thought.||wm
+Preformatted text|pre|streaming|Text that keeps its spaces and line breaks as the writer typed them.||m
+Abbreviation|abbr, acronym|tooltip|A short form of a longer term, such as WCAG.||m
+Defined term|dfn, definition term|list|A word at the place where the page explains it.||m
+Definition|dd|list|The text that explains a term.|description details|wm
+Description term|term, dt|list|The name in a pair of a name and its value.||wm
+Emphasis|em|editorial|A word that people must stress when they read, often in italic letters.|emphasized text; italic text|wm
+Strong text|strong, bold text|editorial|Important or urgent words, often in bold letters.||wm
+Small print|small text, small|editorial|Side notes in small letters, such as copyright and legal text.||m
+Strikethrough|strike|suggestedit|Text with a line through it, because it is not right or not needed any more.|struck-through text|m
+Subscript|sub|editorial|Small characters below the line, as the 2 in H2O.||wm
+Superscript|sup|editorial|Small characters above the line, as in a power or a footnote mark.||wm
+Inline quote|inline quotation, q|pullquote|A short quote inside a sentence.||m
+Title of a work|cite|citations|The name of a book, a film or another work inside a text.||m
+Ruby text|ruby, ruby annotation, rt|editorial|Small characters next to a text in an East Asian language that show how to say it.||m
+Sample output|samp|streaming|Text that shows what a computer program printed.||m
+Date or time in a text|time|editorial|A day or an hour in a text, also written in a form that a computer can read.||wm
+Variable|var|editorial|The name of a value in a formula or in code, often in italic letters.||m
+Line break|br|editorial|A new line inside the same paragraph, as in a poem or an address.||m
+Formula|math, mathematical expression|editorial|A mathematical expression with its signs in the right places.||wm
+Heading group|hgroup|editorial|A heading together with its second line.||m
+Note||inlinestatus|Text that adds something to the main content but is not a part of it.||w
+Structured list||list|A simple list in rows and columns, for terms and their explanations.||b
+Person details|persona|avatar|A photo or initials with the name of a person, and often the role or state.||c
+Chat message|message|chat|One text in a conversation, with the name or picture of its writer.||h
+Message log|log, message scroller|chat|A list in which new messages come at the end and old ones go away.||wh
 # Layout and structure
-Header|page header, site header, masthead, generic header|stickynav|The top part of a page, with the logo, the name and the main links.|top strip of every page; part with the logo and menu; + cart|musnd
+Header|page header, site header, masthead, generic header, UI shell header|stickynav|The top part of a page, with the logo, the name and the main links.|top strip of every page; part with the logo and menu; + cart|musndb
 Section||hero|A part of a page about one subject, often with its own heading.|block of a page with a title; one part of a long page; + divide|mwn
 Container||grid12|A box that holds content and limits its width.|keeps the text in the middle on wide screens; wrapper around the page content; + centerd invisible max monitor|d
-Group box|box|cards|A border around controls that belong together.|line around some options with a title in the border; frame in an old settings window; frame; + etched caption surrounds printer visually|ca
+Group box|box, group|cards|A border around controls that belong together.|line around some options with a title in the border; frame in an old settings window; frame; + etched caption surrounds printer visually|caw
 Aspect box|aspect ratio|reserve|A box that keeps the same relation between its width and its height.|video frame that never gets too tall; box that stays wide screen; + 16 9 scales squashing youtube embeds|ugm
-Disclosure widget|disclosure, expander, details, collapsible panel|accordion|A control that shows or hides one block of content.|small arrow that opens hidden text; click to see more about this; + triangle wants|pwcum
+Disclosure widget|disclosure, expander, details, collapsible panel, collapsible, disclosure control|accordion|A control that shows or hides one block of content.|small arrow that opens hidden text; click to see more about this; + triangle wants|pwcum
 Split view|two-pane view|listdetail|A window with two or more panes side by side.|two parts of an app next to each other; screen cut in two; + tablet|ac
 Window splitter|paned window|listdetail|A bar between two panes that people move to change their size.|drag the line to make one side bigger; bar between the code and the preview; + grab becomes double resize widen|wp
-Scroll view|scrollable pane|shelf|An area that moves its content because the content is larger than the area.|box with its own scrolling; part of the page that scrolls alone; + height|au
+Scroll view|scrollable pane, scroll area|shelf|An area that moves its content because the content is larger than the area.|box with its own scrolling; part of the page that scrolls alone; + height|auh
 Scrollbar||toc|A bar at the edge that shows the place in the content and moves it.|bar on the right that I pull down; grey strip that moves when I scroll|wp
 Annotated scrollbar||toc|A scrollbar with labels, such as dates, that help people jump to a place.|scroll bar with years beside it; jump to a month in my photos; + holiday 2019 quickly|c
 Semantic zoom||ia|A view that changes from single items to groups when people zoom out.|zoom out and see only the letters; pinch to go from photos to months; + overview leap contact|c
@@ -1039,6 +1100,8 @@ Notification area|system tray|notifications|The part of the taskbar that shows s
 Adjustment handle||splitter|A small box on the edge of a selected item that people drag to change its size.|resize handle; little squares around a picture; pull the corner to make it bigger; + crop scale|p
 Marching ants||dragdrop|A moving dashed line around a selected area.|dotted line that moves around my selection; dashes that crawl around a cut out part; + animated region travelling deselect cells pixels copied|p
 Drop shadow||neu|A dark, soft shape below an item that makes it look raised.|shadow under a card; makes a box look like it floats; + blurry seems flat depth|p
+Elevation||material|How far a surface seems to stand above the one below it.|looks higher than the rest; levels of depth|ga
+Ripple||material|A circle that spreads from the point that people press.|wave from my finger on a button|g
 White space||minimal|The empty area around and between items.|empty room between things; air around the text; + breathing calm fewer crowded clean premium|m
 Column||grid12|A vertical block of content next to other blocks.|text in two strips like a newspaper; vertical part of a page; + neighbour|p
 Gutter||grid12|The space between columns.|gap between two columns; empty strip in a grid; + lane neighbouring equal resize|mp
@@ -1049,6 +1112,14 @@ CSS grid|CSS grid layout, layout grid|grid12|A CSS layout that puts items in row
 Above the fold||hero|The part of a page that people see before they scroll.|what shows first without scrolling; top part of the page on opening; + screenful needs best everyone sees|p
 Visual hierarchy||gestalt|The order in which the eye sees the parts of a page, from size, color and place.|make the main thing look most important; what people notice first; + medium travel largest smallest shouts|p
 Z-index||scrim|A CSS value that sets which item is in front when items overlap.|my menu hides behind the picture; which layer is on top; stacking context; + forward|n
+Main content|main|holygrail|The part of a page that holds what the page is about.|main region|wm
+Article|post|editorial|A piece of content that makes sense alone, such as a news story or a comment.||wm
+Region||aria|A part of a page with its own name, so that people can jump to it with a screen reader.|named region|w
+Search region||aria|The part of a page that holds everything people need for a search.||wm
+Application region|application|aria|A part of a page that works as a program and handles the keys itself.||w
+Document region|document|aria|A part of an application that people read as a page.||w
+Scaffold||holygrail|The basic frame of a screen, with places for the bars, the content and the main button.||g
+Header panel|UI shell right panel|sidebar|A panel that opens at the right from an icon in the header.||b
 # Media
 Image|image view, picture|image|A picture on a page or in an app.|photo on a website; show a picture in my app|wcuam
 Figure||image|A picture, a chart or a code sample together with its caption.|photo with words under it as one block; picture number one in a report|mwue
@@ -1061,10 +1132,15 @@ Audio description||a11y|A voice that tells what happens in the picture of a vide
 Text alternative|alternative text, alt text|image|A text that says what a picture shows, for people who cannot see it.|words read aloud instead of a photo; describe an image for blind users; + img spoken sight|w
 Thumbnail||image|A small version of a picture or a video.|tiny pictures to choose from; small preview of a film; + stamp sized viewers|p
 Progress countdown||loaders|A display that shows how much time or work is left.|ring that empties with the seconds; time left until it starts; + episode event begins build excitement soon|u
+Timer||timelimit|A clock that shows how much time is left or has gone.|seconds that go down; clock that counts|wa
 Gauge|meter|loaders|A bar or a dial that shows a value in a known range, such as the space on a disk.|dial like in a car; bar that shows how full the disk is; + needle swings measured battery password strength|awm
 Activity rings||loaders|Rings that show how close people are to their daily goals for movement.|three coloured circles on a watch; circles that close when I exercise; + nested loops walk train motivate fitness targets|a
 Mouse pointer|pointer, cursor|caret|The small arrow on the screen that moves with the mouse.|arrow I move with the mouse; white arrow on the computer screen; + slanted become clickable custom|wmp
 Shape||organic|A circle, a rectangle or another simple outline that a page or an app draws.|circle or square drawn by the app; draw a triangle with code; + geometric rotated recoloured star svg|c
+Image map|map|image|A picture with areas that people can press, each with its own link.||m
+Embedded content|embed|cards|Content from another source inside a page, such as a file or a player.|embedded object|m
+Vector graphic|svg|image|A drawing made of lines and shapes that stays sharp at each size.||m
+Text track|timed text track|mediaplayer|Words that a player shows at the right moment, such as subtitles.||m
 # Charts and diagrams
 Chart|data visualization|barchart|A picture of data, such as bars, lines or parts of a circle.|show numbers as a picture; graph on a report page; + plot axes legend exact|acsp
 Area chart|area graph|linechart|A line chart with color below the line.|filled mountain shape graph; line graph coloured in underneath; + region axis swells traffic built|ucp
@@ -1099,10 +1175,7 @@ Top Shelf||shelf|The large area at the top of a TV home screen that shows conten
 Ornament||spatial|A set of controls that floats next to a window in a headset.|buttons that hover in the air by the window; floating bar in a headset app; + glassy vision pro playback outside 3d|a
 Haptics|playing haptics|micro|Small movements of the device that people feel as a response.|phone buzzes when I press; little shake in my hand; + felt skin vibrates briefly success password physical|a
 # States, input and access
-Focus indicator||focus|The outline that shows which control the keyboard is on.|focus ring; blue border around the selected button; line that moves when I press tab; + drawn active hops|w
-Mouseover|hover effect, rollover|micro|The change in an item when the pointer is over it.|hover state; button turns darker under my mouse; something changes when I point at it; + beneath|p
-Pressed state|pressed|button|The change in a button while people press it.|button looks pushed for a moment; colour spreads from my finger; + darker slightly smaller dips held springs release registered|w
-Disabled state|disabled|button|A control that people can see but cannot use now.|grey button that does nothing; cannot click it yet; + faded washed ignores completed terms accepted|wm
+Focus indicator|focus ring|focus|The outline that shows which control the keyboard is on.|focus ring; blue border around the selected button; line that moves when I press tab; + drawn active hops|wam
 Focus order|tab order|focus|The order in which the Tab key moves through the controls.|tab jumps to the wrong place; next field when I press tab; + invisible route randomly|w
 Roving tabindex||tabs|A method that makes Tab reach a group once and lets the arrow keys move inside it.|arrow keys move between buttons in a group; tab goes in once and out again; + 0 active toolbar support|w
 Keyboard trap||focus|A fault that keeps the keyboard focus in one part of a page.|cannot get out with the tab key; stuck in a box without a mouse; + loops forever escape embedded player|w
@@ -1126,35 +1199,180 @@ Confirmation page||stepper|The page after a finished task. It says that all went
 Landing page|squeeze page|hero|A page that visitors reach from an advert or a link, made for one goal.|page after I click an ad; single page that sells one thing; + pitch hardly campaign collect launch|p
 User profile||settings|A page or a set of data about one person.|my account page with photo and name; page about a user; + bio followers owner members introduce themselves|p
 Changelog|release notes|timeline|A list of the changes in each version of a product.|what is new in this version; list of fixes by date; + bugs repaired|pn
+# States
+Mouseover|hover state, hover, hovered, hover effect, rollover|=button|The change in an item when the pointer is over it.|hover state; button turns darker under my mouse; something changes when I point at it; + beneath|pbg
+Pressed state|pressed, active state|=button|The change in a button while people press it.|button looks pushed for a moment; colour spreads from my finger; + darker slightly smaller dips held springs release registered|wgb
+Disabled state|disabled, unavailable|=button|A control that people can see but cannot use now.|grey button that does nothing; cannot click it yet; + faded washed ignores completed terms accepted|wmba
+Enabled state|enabled, default state|button|A control that is ready for use, with nothing on or near it.|how it looks before anyone touches it|mbg
+Read-only state|read only, read-only field|=textinput|A field that people can read and copy but not change.|text in a box that will not let me edit; value is locked|wmb
+Invalid state|invalid, invalid field|=validation|A field with an answer that is not right yet.|field turns red after a wrong answer; box marked as wrong|wmb
+Valid state|valid, success state|textinput|A field with an answer that passed the check.|green tick next to the field; the answer is accepted|wmb
+Warning state||validation|A field whose answer can stay but may cause a problem.|yellow sign on a field that still lets me go on|b
+Optional field|optional|=formlayout|A field that people can leave empty.|may skip this question; not needed to send the form|mbg
+Out of range||numstep|A number that is lower or higher than the field accepts.|number is too big for the box; over the highest value|wm
+Autofilled state|autofilled|autocomplete|A field that the browser filled in for the person.|my address appeared by itself; field changes color after the browser fills it|m
+Visited link|visited|=link|A link to a page that the person opened before.|link changes color after I open it; purple link|mb
+Tri-state checkbox|indeterminate state, indeterminate checkbox, indeterminate, mixed state|=checkbox|A checkbox with a third state for a group in which only some options are ticked.|checkbox with a dash; half ticked box above a list; + parent minus children|wmba
+Checked state|checked, on state|=checkbox|A checkbox, radio button or switch that is on.|the box has a tick in it; already turned on|wmgb
+Unchecked state|unchecked, off state|=checkbox|A checkbox, radio button or switch that is off.|the box has no tick; turned off|wgb
+Selected state|selected|=treeview|The item that people picked, in a list, a set of tabs or a table.|the row I picked has another color; which one is chosen now|wgba
+Current item|current, current page, current step|=tabbar|The one item in a set that shows where people are now.|the page I am on is marked in the menu; you are here|wmba
+Expanded state|expanded, open state|=accordion|A part that is open and shows its content.|arrow points down and the text shows|wmgba
+Collapsed state|collapsed, closed state|=accordion|A part that is closed and hides its content.|arrow points right and the text is hidden; folded in|wgba
+Busy state|busy, loading state|=button|A part that is still at work, so people must wait for it.|button spins after I press it; it is still working on it|wba
+Offline state|offline|=optimistic|What people see and can still do when there is no connection.|no internet message; wifi is gone; works without a network|a
+Dragged state|dragged, grabbed|=dragdrop|An item that people hold and move.|card lifts up while I move it; stuck to my finger|wgab
+Sorted column|sorted, ascending, descending|=datatable|A column whose order the table follows, from low to high or from high to low.|small arrow next to the column name; a to z order is on|wb
+Full-screen mode|full screen, fullscreen|gallery|One part of the page fills the whole screen.|video covers everything; hide the bars around it|mga
+Muted state|muted|=mediaplayer|A video or a sound that plays with no sound.|speaker with a line through it; silent until I tap|m
+Paused state|paused|=mediaplayer|A video, a sound or a movement that stopped and can go on.|stopped in the middle; two upright lines button|m
+Buffering|stalled|loaders|A video that waits for more data before it can go on.|film stops and a circle turns; waits to load the rest|m
+Unread state|unread|=notifications|A message that the person did not open yet.|bold line for a new message; dot next to things I did not read|ab
+# Parts of a component
+Slider handle|slider thumb|rangeslider|The piece that people drag along the line.|round thing on the line that I drag; volume bar knob|gbm
+Slider track||rangeslider|The line on which the handle moves.|bar behind the handle; line that fills with color|ab
+Value indicator||rangeslider|A small label that shows the value while people drag.|number above the handle while it moves|g
+Tick marks|stop indicators|rangeslider|Small marks at the values where the handle can stop.|little lines under the slider; steps on a ruler|ag
+Switch handle|switch thumb|switch|The round piece that moves from one side of a switch to the other.|circle inside the on and off control|g
+Switch track||switch|The long rounded shape in which the handle of a switch moves.|pill shape behind the circle|g
+Tooltip arrow|caret tip, popover arrow, popover tip|tooltip|The small point of a tooltip or popover that shows what it belongs to.|little triangle on the edge of a bubble; beak that points at the button|ab
+Tooltip trigger|UI trigger, popover trigger|tooltip|The item that opens a tooltip or a popover.|the word or icon that I point at to get the box|bh
+Tab list|tablist|tabs|The row that holds all the tabs.|line of tab names on top|wb
+Tab panel|tabpanel|tabs|The content that belongs to one tab.|area under the tabs that changes|wb
+Selected tab|active tab|tabs|The tab whose content shows now.|the tab that is in front|wgb
+Active indicator|tab indicator|tabs|The line or shape that marks the selected tab or menu item.|line under the tab that slides; pill behind the icon in the bar|g
+Dialog title|modal title, dialog header|modal|The words at the top of a dialog that say what it is about.|heading of the pop up|gb
+Dialog body|modal body, dialog content|modal|The part of a dialog between its title and its buttons.|text in the middle of the pop up|b
+Dialog footer|modal footer|modal|The row at the bottom of a dialog with its buttons.|cancel and save at the end of the pop up|b
+Sheet handle|grabber, sheet drag handle|bottomsheet|The short line at the top of a sheet. People drag it to make the sheet larger or smaller.|small grey line on top of the panel; pull here|ag
+Sheet detent|detent|bottomsheet|A height at which a sheet stops, such as half of the screen.|panel stops half way up|a
+Menu item|menuitem|dropdown|One command in a menu.|a line in the menu that I can press|wgba
+Checkable menu item|menuitemcheckbox, menuitemradio, menu item checkbox, menu item radio|dropdown|A line in a menu that turns something on or off.|tick next to a line in the menu|w
+Menu divider|menu separator|dropdown|A thin line between two groups of commands in a menu.|line that splits the menu|b
+Submenu indicator||dropdown|The small arrow on a menu item that opens one more menu.|arrow at the right end of a menu line|b
+Option|select option, listbox option|select|One choice in a list.|one line of the list that I can pick|wmb
+Option group|optgroup|select|A set of choices with a title inside a longer list.|headings inside a drop down list|m
+Picker icon||select|The small arrow on a closed field that opens a list.|arrow at the end of the field|m
+Check mark|checkmark|checkbox|The tick in a checkbox, or next to a chosen line in a list.|the little v in the box|ma
+Column header|columnheader, table header, column heading, th|datatable|The cell at the top of a column that names it.|title above the numbers; bold top row of the table|wbm
+Row header|rowheader|datatable|The cell at the start of a row that names it.|name at the left of each line in the table|wb
+Table row|row, tr|datatable|One line of a table.|a line from left to right with all facts of one thing|wmb
+Table cell|cell, gridcell, grid cell, td|datatable|One box of a table, where a row meets a column.|single square with one value|wmb
+Table toolbar||datatable|The bar above a table with its search, filters and actions.|buttons on top of the table|b
+Sort icon|sort button|datatable|The arrow in a column title that shows or changes the order.|up and down arrow next to the column name|b
+Tree item|treeitem, tree node|treeview|One line in a tree.|a folder or a file in the list|w
+Branch node|parent node|treeview|A line in a tree that holds other lines.|folder that I can open|b
+Leaf node||treeview|A line in a tree that holds no other lines.|file at the end of the folders|bw
+Disclosure triangle|disclosure indicator|treeview|The small arrow that opens or closes a line or a part.|triangle that turns when the folder opens|a
+Accordion header|accordion trigger|accordion|The line that people press to open one part of an accordion.|question that I press to read the answer|b
+Accordion panel|accordion content|accordion|The content that an accordion shows below its header.|answer that slides open|b
+Leading icon||textinput|A small picture at the start of a field, a button or a line.|picture before the words|g
+Trailing icon||textinput|A small picture or button at the end of a field, a button or a line.|picture after the words; eye at the end of the field|g
+Clear button|search cancel button|debounce|The small x that empties a field.|cross in the search box; wipe what I typed|am
+Search icon|magnifying glass|debounce|The small picture of a lens that marks a search field.|lens picture|bag
+Scope bar||facets|A row of buttons that limits a search to one kind of result.|search only in photos or only in mail|a
+Fieldset legend|group label|radio|The question or title above a set of checkboxes or radio buttons.|question above the circles|b
+Progress track||loaders|The empty line that a progress bar fills.|pale line that shows how much is still to come|ag
+Bar indicator||loaders|The filled part of a progress bar.|colored part that grows|b
+Card header|card title|cards|The top of a card with its title.|name on top of the box|c
+Card footer||cards|The bottom of a card with its buttons or links.|buttons at the end of the box|c
+Month and year controls|month selection, year selection|datepicker|The buttons that move a calendar to another month or year.|arrows next to the month name|bg
+Weekday labels|weekdays, week day|datepicker|The row with the short names of the days above a calendar.|m t w t f s on top of the dates|gb
+Today's date|today|datepicker|The mark on the present day in a calendar.|circle around the day that it is now|g
+Clock dial||timepicker|The round clock on which people pick an hour or a minute.|clock face where I tap the hour|g
+Period selector||timepicker|The two buttons for morning and afternoon in a 12-hour clock.|am and pm buttons|g
+Page link|breadcrumb item, breadcrumb link|crumbs|One step in a breadcrumb trail.|one word of the path|b
+Breadcrumb separator||crumbs|The small sign between two steps of a breadcrumb trail.|slash or arrow between the links|b
+Items per page|page size|infinite|The control that sets how many rows one page shows.|show 10 or 50 rows|b
+Previous and next buttons|next button, previous button|infinite|The two buttons that go one page back or forward.|arrows at both ends of the page numbers|b
+Slide|carousel item|carousel|One picture or card in a carousel.|one of the pictures that move past|wg
+Page control|page indicator, pips pager|carousel|The row of dots that shows how many slides there are and which one is in view.|small dots under the pictures|ac
+Avatar initials|avatar fallback|avatar|The letters or icon that stand in for a photo that is missing.|circle with my initials|cah
+Button label||button|The words on a button.|text inside the button|bma
+Leading button||splitbtn|The main half of a split button. It does the usual action.|left part of the double button|g
+Trailing button||splitbtn|The half of a split button with the arrow. It opens the other actions.|small arrow part of the double button|g
+Snackbar action||modal|The one button in a short message, such as Undo.|undo word in the small message at the bottom|g
+Step line|active step line, inactive step line|stepper|The line that joins two steps of a stepper.|line between the numbered circles|b
+Add icon||numstep|The plus button that makes a number one higher.|press plus for one more|b
+Subtract icon||numstep|The minus button that makes a number one lower.|press minus for one less|b
+Chart legend|legend|stackedbar|The key that says which color belongs to which group in a chart.|colored squares with names next to the graph|a
+Axis|x-axis, y-axis|linechart|The line with the scale along the edge of a chart.|numbers at the side of the graph; bottom line with the months|am
+Grid lines||linechart|Thin lines behind a chart that make its values easier to read.|pale lines across the graph|a
+Data point|chart mark|scatter|One dot, bar or part of a line that stands for one value.|single dot on the graph|a
+Plot area||linechart|The part of a chart where the data is drawn.|space inside the lines of the graph|a
+File selector button||fileupload|The button that opens the files of the device.|browse button next to no file chosen|m
+Uploaded file||fileupload|The line that shows a file that people added, with its state.|name of my file with a cross|b
+Scroll indicator||toc|The bar that shows which part of a long area is in view.|small bar at the side that moves as I scroll|a
+Playback controls|play button, transport controls|mediaplayer|The buttons that play, pause and move a video or a sound.|play and pause under the film|a
+Scrubber||mediaplayer|The line of a player that people drag to go to another moment.|drag to a later part of the film; time line of a video|a
+Badge label||badge|The number or word inside a badge.|number in the red circle|g
+Small badge||badge|A badge with no text: only a dot that says that something is new.|tiny red dot on an icon|g
+Switch icon||switch|A small sign on the handle of a switch, such as a tick when it is on.|tick inside the round piece|g
+Tooltip content|popover content|tooltip|The words or controls inside a tooltip or a popover.|text in the small box|b
+Checkbox label||checkbox|The words next to a checkbox. A press on them also ticks the box.|text beside the tick box|b
+Checkbox group||checkbox|A set of checkboxes under one question.|list of boxes to tick|b
+Radio button input||radio|The circle that shows if a choice is picked.|circle with a dot in it|b
+Radio button label||radio|The words next to a radio button.|text beside the circle|b
+Accordion icon||accordion|The small arrow or plus on the header of an accordion.|plus that turns into a minus|b
+Progress stop indicator||loaders|The small dot at the end of a progress bar that marks the goal.|dot where the bar will end|g
+Card image|card preview|cards|The picture on a card, often at its top.|photo at the top of the box|cb
+Time selector||timepicker|The boxes that show the hour and the minute. People press one to change it.|big hour and minute numbers above the clock|g
+Range of items||infinite|The text that says which rows are in view and how many there are.|1 to 10 of 200|b
+Carousel previous and next|carousel previous, carousel next|carousel|The two buttons that go to the slide before or after.|arrows on both sides of a big picture|h
+Avatar image||avatar|The photo inside an avatar.|face in the circle|h
+Avatar badge||avatar|A small sign on the edge of an avatar.|dot on the corner of a profile photo|hc
+Button icon||button|The small picture before or after the words on a button.|picture on a button next to its text|g
+Button container||button|The filled or outlined shape behind the words of a button.|colored area of the button|b
+Step label||stepper|The name of one step of a stepper.|word under the numbered circle|b
+Step status|status indicator|stepper|The circle that says if a step is done, active or still to come.|tick in the circle of a finished step|b
+Numeric value||numstep|The number between the plus and minus buttons.|how many i chose, in the middle|b
+Badge container|large badge container|badge|The colored shape behind the number of a badge.|red circle behind the number|g
+Sidebar trigger||sidebar|The button that opens and closes a sidebar.|icon that hides the left menu|h
+Sidebar group||sidebar|A set of links in a sidebar under one title.|links with a small heading in the side menu|h
+Sidebar header||sidebar|The top of a sidebar, often with a name or a logo.|first line of the side menu|h
+List title|list header|list|The words above a list that say what it holds.|name of the list|b
+List supporting text||list|The second, smaller line of a list item.|grey text under the name in a list|g
+Navigation icon||stickynav|The icon at the start of a top bar. It opens the menu or goes back.|first icon at the top left|g
+Header name||stickynav|The name of the product or site in the header.|brand name in the top bar|b
+Header utilities||stickynav|The icons at the end of a header, such as search and account.|small icons at the top right|b
+Command input||cmdk|The field at the top of a command palette.|type a command here|h
+Command list||cmdk|The commands that fit what people typed.|results under the command box|h
+Command group||cmdk|A set of commands under one title.|headings between the commands|h
+Table head|thead|datatable|The rows at the top of a table that hold the column headers.||m
+Table body|tbody, row group|datatable|The rows of a table that hold the data.||wm
+Table foot|tfoot|tabletotal|The rows at the end of a table, often with totals.|table footer|m
+Column group|colgroup|datatable|Two or more columns that belong together.||m
+Disclosure summary|summary|accordion|The line that stays in view and opens the rest.||m
+Drag handle||dragdrop|The mark that people hold to move an item.|grip; six dots at the start of a line|g
 `;
 /* Other names for our cards, for search only ("Also called" on the card is AKA in 14-search-filter.js) */
 const CARD_NAMES = `
 crumbs|breadcrumb, breadcrumb navigation, breadcrumb bar
-carousel|slide show, image rotator, flip view, card carousel, page control, pips pager
-modal|modal dialog, modal window, dialog box, pop-up window, popup, pop-up notification
-rangeslider|slider, track bar, multi-thumb slider
-numstep|stepper, number box, spin control, numeric updown, spinner
+carousel|slide show, image rotator, flip view, card carousel
+modal|modal dialog, modal window, dialog box, pop-up window, popup, pop-up notification, dialog, toast
+rangeslider|slider, track bar, multi-thumb slider, range input
+numstep|stepper, number box, spin control, numeric updown, spinner, number input, spin button
 stepper|step indicator, progress tracker, steps, wizard
-tabs|segmented control, tab, tab view, pivot, selector bar, segmented button
-tooltip|popover, flyout, tooltip
-sidebar|side navigation, navigation view, sidenav
+tabs|segmented control, tab, tab view, pivot, selector bar, segmented button, content switcher
+tooltip|popover, flyout, tooltip, toggletip, plain tooltip, rich tooltip
+sidebar|navigation, side navigation, navigation view, sidenav, nav, navigation drawer, drawer, UI shell left panel
 tabbar|navigation bar
-stickynav|navigation bar, main navigation, site navigation, service navigation, top navigation
-taginput|token field
-ratings|rating control, rating indicator, rating field, star rating, ratings and reviews
-loaders|progress indicator, progress, progress bar, loading indicator, throbber, loading spinner, loader, spinner
+stickynav|navigation bar, main navigation, site navigation, service navigation, top navigation, navigation menu, navigation, nav
+taginput|token field, tag picker
+ratings|rating control, rating indicator, rating field, star rating, ratings and reviews, rating, rating display
+loaders|progress indicator, progress, progress bar, loading indicator, throbber, loading spinner, loader, spinner, loading, inline loading, circular progress indicator, linear progress indicator, activity indicator, indeterminate progress
 wheelpick|picker, scroll field
-dropdown|button menu, menu button, pull-down button, drop-down menu, menu flyout, dropdown menu
+dropdown|dropdown, button menu, menu button, pull-down button, drop-down menu, menu flyout, dropdown menu, menu, menu buttons
 bubblemenu|floating toolbar, command bar flyout
-fab|floating action button, extended FAB, FAB menu
-autocomplete|combo box, auto-suggest box, autosuggest, typeahead, search suggest drop-down list
+fab|FAB, floating action button, extended FAB, FAB menu, extended floating action button, floating action button menu
+autocomplete|combo box, auto-suggest box, autosuggest, typeahead, search suggest drop-down list, data list, datalist
 password|password box, password input
 validation|validation, form validation
 errsummary|error summary
-fatfooter|footer, page footer, site footer, website footer
+fatfooter|footer, page footer, site footer, website footer, contentinfo
 hero|hero, hero banner
 toc|in-page navigation, on this page, contents list, table of contents
-cards|card
+cards|card, tile
 infinite|pagination, infinite scrolling
 pulltorefresh|pull-to-refresh
 swipe|gestures, swipe
@@ -1163,13 +1381,13 @@ notifications|notification
 timeline|timeline
 backtotop|back to top
 facets|filter, search filter, faceted search
-datatable|sortable table
+datatable|sortable table, data table
 dock|dock
-cmdk|command palette
+cmdk|command palette, command, command menu
 chat|online chat
 hamburger|hamburger button
 mega|mega menu
-dragdrop|drag and drop, drag handle, grip
+dragdrop|drag and drop
 navrail|navigation rail
 splitbtn|split button
 disclosure|progressive disclosure
@@ -1181,27 +1399,93 @@ persona|user persona
 responsive|responsive web design
 darkui|dark mode
 darkpat|dark pattern
+splitter|resizable, resizable panels, resizable handle
+auth|input OTP, one-time password
+aicontext|attachment, attachments
+empty|empty, empty state
+select|native select, dropdown
+treeview|tree
+badge|counter badge, large badge
+gallery|image list
+focus|focus state, focused, focus visible
+tagchip|assist chip, input chip, suggestion chip, interaction tag, dismissible tag
+button|filled button, outlined button, text button, tonal button, elevated button, secondary button, ghost button, common button
+textinput|input, text entry field
+list|ordered list, unordered list, bulleted list, numbered list, contained list, ol, ul, hr, thematic break
+errors|error state
+datepicker|docked date picker, modal date picker
+bottomsheet|standard bottom sheet
+aisteps|trace
+citations|citation, citations
+skeleton|skeleton
+image|img
+mediaplayer|audio
+timepicker|time input
 `;
-const every = NAME_LIST.trim().split(/\r?\n/).filter(l => l && l[0] !== '#').map(l => { const [name, aka, to, def, say] = l.split('|'); return { name, aka: aka ? aka.split(', ') : [], to, def, say }; });
-  /* one key for a name: small letters, no punctuation, singular, without "a" and "the", "colour" as "color" */
-  const keyOf = t => norm(String(t).replace(/['\u2019]/g, '')).replace(/colour/g, 'color').split(/[^a-z0-9]+/).filter(w => w && w !== 'the' && w !== 'a').map(w => w.length < 4 ? w : w.replace(/(ss|x|ch|sh)es$/, '$1').replace(/ies$/, 'y').replace(/([^su])s$/, '$1').replace(/^menus$/, 'menu')).join('');
+/* One name that the public lists use for more than one thing. The things after the name (a card id or a name of the list) join the ones that have this name already */
+const MANY_NAMES = `
+banner|Header
+legend|Fieldset legend
+drawer|bottomsheet
+toggle|Toggle button
+progress indicator|stepper
+notification|inlinestatus, modal
+calendar|datepicker
+grid|CSS grid
+floating toolbar|toolbar
+error state|Invalid state
+drag handle|Sheet handle
+persona|persona
+time|timepicker
+search|Search region
+row group|Table head, Table foot
+track|Slider track, Switch track, Progress track, Text track
+handle|Slider handle, Switch handle, Sheet handle, Drag handle
+`;
+/* kind: "part" of the card "to", "state", or nothing. seen: the demo of that card shows the state */
+  let kind = ''; const every = NAME_LIST.trim().split(/\r?\n/).flatMap(l => { if (!l) return []; if (l[0] === '#') { kind = /^# Parts/.test(l) ? 'part' : /^# States$/.test(l) ? 'state' : ''; return []; }
+    const [name, aka, to, def, say] = l.split('|'); return [{ name, aka: aka ? aka.split(', ') : [], to: to.replace('=', ''), seen: to[0] === '=', kind, def, say }]; });
+  const lineOf = e => e.kind === 'part' ? 'Part of: ' : e.seen ? 'The demo that shows it: ' : 'We have no demo of this. Closest: ';
+  /* one key for a name: small letters, no punctuation, singular, "colour" as "color". No word is left out: "N/A" is not "N" */
+  const keyOf = t => norm(String(t).replace(/['\u2019]/g, '')).replace(/colour/g, 'color').split(/[^a-z0-9]+/).filter(Boolean).map(w => w.length < 4 ? w : w.replace(/^axes$/, 'axis').replace(/(canvas|tus|cus|ss|x|ch|sh)es$/, '$1').replace(/zzes$/, 'z').replace(/ies?$/, 'y').replace(/([^su])s$/, '$1').replace(/menus$/, 'menu')).join('');
+  const joinOf = t => keyOf(norm(t).replace(/[^a-z0-9]+/g, ''));
 /* a name that has a card of its own is not a "name with no demo": the entry is left out, and the card gets all its names */
-  const own = new Map(); cards.forEach(a => own.set(keyOf(title(a)), a)); cards.forEach(a => akaNames(a.id).forEach(n => own.has(keyOf(n)) || own.set(keyOf(n), a)));
+  const own = new Map(); cards.forEach(a => own.set(keyOf(title(a)), a)); cards.forEach(a => [...(Object.keys(AKA[a.id] || {}).length > 1 ? Object.keys(AKA[a.id]) : []), ...akaNames(a.id)].forEach(n => own.has(keyOf(n)) || own.set(keyOf(n), a)));
   const cardOf = e => { if (e.name === 'Task list') return; /* a form's list of tasks, not the card for an AI plan */ const n = [e.name, ...e.aka].find(n => own.has(keyOf(n))); return n && own.get(keyOf(n)); };
   const list = every.filter(e => !cardOf(e)), carded = every.filter(cardOf);
   const extra = new Map(CARD_NAMES.trim().split(/\r?\n/).map(l => { const [id, n] = l.split('|'); return [id, n.split(', ')]; }));
   carded.forEach(e => { const id = cardOf(e).id; extra.set(id, [...new Set([...(extra.get(id) || []), e.name, ...e.aka])]); });
   /* the names of a card: its whole title, each part of the title, "Also called", and the other names in CARD_NAMES */
-  const parts = t => [t, t.replace(/\s*\(.*/, ''), ...t.replace(/[()]/g, '/').split(/\s*\/\s*|\s+(?:&|vs)\s+/)];
+  const parts = t => [t, t.replace(/\s*\(.*/, ''), ...t.replace(/[()]/g, ' / ').split(/\s+\/\s+|\s+(?:&|vs)\s+/).map(x => x.trim())];
+  /* and the title without a word that only says what sort of thing it is: "Holy grail layout" is also "Holy grail", "Sortable data table" is also "Data table".
+     Not when that short name already belongs to something else */
+  const SORT_AFTER = /\s+(layout|grid|board|scrolling|effect|law|rule|threshold)$/i, SORT_BEFORE = /^(sortable|top|bottom)\s+/i;
+  const short = t => { const s = t.replace(/\s*\(.*/, ''), b = s.replace(SORT_AFTER, '').replace(SORT_BEFORE, ''); return b !== s && b; };
   const exact = new Map(), put = (n, x) => { const k = keyOf(n); if (!k) return; const s = exact.get(k) || exact.set(k, new Set()).get(k); s.add(x); };
   list.forEach(e => [e.name, ...e.aka].forEach(n => put(n, e)));
   extra.forEach((ns, id) => ns.forEach(n => byId.has(id) && put(n, byId.get(id))));
   cards.forEach(a => [...parts(title(a)), ...akaNames(a.id)].forEach(n => put(n, a)));
+  cards.forEach(a => [short(title(a)), ...Object.keys(AKA[a.id] || {}).filter(k => k.includes(' ') || norm(title(a)).startsWith(k))].forEach(n => n && !exact.has(keyOf(n)) && put(n, a)));
+
+  MANY_NAMES.trim().split(/\r?\n/).forEach(l => { const [n, to] = l.split('|'); to.split(', ').forEach(x => put(n, byId.get(x) || list.find(e => e.name === x))); });
+  /* Names as people write them in code: DatePicker, Date.Picker, date-picker, date_picker, date/picker, datepicker, <DatePicker>. The claim "This is it" needs the whole name:
+     hitsOf looks for the words, then for the words without a first "a" or "the", then for all the letters together. asName gives the words that the ranking reads */
+  const joined = new Map(), plainName = new Map(), known = (n, x) => [n, norm(n).replace(/ and /g, ' ')].forEach(m => { const j = joinOf(m); (joined.get(j) || joined.set(j, new Set()).get(j)).add(x); if (!plainName.has(j)) plainName.set(j, n); });
+  list.forEach(e => [e.name, ...e.aka].forEach(n => known(n, e))); extra.forEach((ns, id) => byId.has(id) && ns.forEach(n => known(n, byId.get(id))));
+  cards.forEach(a => [...parts(title(a)), short(title(a)), ...Object.keys(AKA[a.id] || {}), ...akaNames(a.id)].forEach(n => n && (exact.get(keyOf(n)) || new Set()).has(a) && known(n, a)));
+  const uncode = v => String(v).trim().replace(/^<\/?|\s*\/?>$/g, '').replace(/([a-z0-9])([A-Z])/g, '$1 $2').replace(/([A-Z])([A-Z][a-z])/g, '$1 $2').replace(/[._\/\\:-]+/g, ' ').trim();
+  const hitsOf = v => { const noArticle = String(v).trim().replace(/^(a|an|the)\s+/i, ''); for (const n of [v, noArticle, uncode(v)]) { const s = exact.get(keyOf(n)); if (s) return s; } return joined.get(joinOf(noArticle)) || new Set(); };
+  const asName = once(v => { const t = String(v).trim(); if (/\s/.test(t) || !/[a-z]/i.test(t)) return t; const c = uncode(t), n = plainName.get(joinOf(t)); return n && !exact.has(keyOf(c.includes(' ') ? c : '')) && joinOf(n) === joinOf(t) ? n : c || t; });
 
   /* One ranking for cards and names. A title or other name counts twice, a sentence and the everyday phrases once, the notes of a card a little (BM25).
      Next to that, one phrase that holds many of the words beats words spread over the entry. "pop up" and "popup" are one word, and a word of the same meaning
      (SAME_WORDS) counts as half a match. */
   let ix = null;
+  /* A word that names a state or a part ("disabled", "handle") says more about the question than a general word such as "button" or "grey", so it counts UP times
+     for the state or part with that word in its name. Words of the card that it belongs to, words of other names and words that many entries have do not count more.
+     A part stands above its whole card only if it fits clearly better: its own score counts PART times.
+     When the question has only words of the card, such as "accordian", the answer is the card: the state or part counts half. */
+  const UP = 1.5, PART = .85, STATE = .9, LIMIT = .7, TYPO = .8;
   const JOIN = /\b(pop|drop|pull|roll|mouse|scroll|tool|side|check|text|tick|slide|place|key|short|pick)[\s-]+(ups?|downs?|over|bars?|tips?|box|boxes|shows?|holders?|boards?|cuts?|lists?)\b/g;
   const words = t => toks(norm(t).replace(JOIN, '$& $1$2')).filter(w => !FILL.has(w)).map(stem);
   const same = new Map(); SAME_WORDS.trim().split(/\r?\n/).forEach(l => { const g = l.split(' ').map(stem); g.forEach(w => same.set(w, new Set([...(same.get(w) || []), ...g.filter(x => x !== w)]))); });
@@ -1212,50 +1496,56 @@ const every = NAME_LIST.trim().split(/\r?\n/).filter(l => l && l[0] !== '#').map
       const i = docs.push({ it, n, ph }) - 1; sum += n; tf.forEach((f, w) => (post.get(w) || post.set(w, []).get(w)).push([i, f])); };
     cards.forEach(a => add(a, [title(a), ...akaNames(a.id), ...(extra.get(a.id) || [])], IDX.get(a)[1].t, IDX.get(a)[2].t, (SAY[a.id] || '').split('|')));
     list.forEach(e => add(e, [e.name, ...e.aka], e.def, '', e.say.split('; ')));
+    const names = x => new Set((x.nodeType ? [title(x), ...akaNames(x.id)] : [x.name, ...x.aka]).flatMap(words)), many = new Map();
+    docs.forEach(d => { if (!d.it.kind) names(d.it).forEach(w => many.set(w, (many.get(w) || 0) + 1)); });
+    docs.forEach(d => { const e = d.it; if (e.kind) { const its = names(byId.get(e.to)); d.whole = its; d.key = new Set(); names(e).forEach(w => { if (!its.has(w) && (many.get(w) || 0) < 2 && (post.get(w) || []).length < 25) d.key.add(w); }); } });
     return ix = { docs, post, avg: sum / docs.length, vocab: [...post.keys()] }; }
   /* the index words that a query word can stand for: the same word, a longer word that it starts, one wrong letter if we do not know it, a word of the same meaning */
-  const stands = once(w => { const { post, vocab } = index(), hit = new Map(), put = (x, k) => hit.has(x) || hit.set(x, k); if (post.has(w)) put(w, 1);
+  const stands = once(w => { const { post, vocab } = index(), hit = new Map(); let typo = false; const put = (x, k) => hit.has(x) || hit.set(x, k); if (post.has(w)) put(w, 1);
     if (w.length >= 4) vocab.forEach(x => { if (x.startsWith(w) && x.length - w.length <= 4) put(x, .5); }); else if (!hit.size && w.length === 3) vocab.forEach(x => { if (x.startsWith(w)) put(x, .5); });
-    if (!hit.size && w.length >= 5) vocab.forEach(x => { if (x.length >= 4 && near(x, w)) put(x, x.length === w.length ? .45 : .6); });
-    const has = new Set([...hit.keys()].flatMap(x => post.get(x).map(y => y[0]))).size; (same.get(w) || []).forEach(x => { if (post.has(x)) put(x, .5); }); return { hit, has }; });
-  function rank(v) { const { docs, post, avg } = index(), q = [...new Set(words(v))].filter(w => w.length > 1 || /\d/.test(w)), score = new Map(), cov = new Map(), phr = new Map(), num = new Map(); let mass = 0;
-    q.forEach(w => { const { hit, has } = stands(w), best = new Map(); if (!hit.size) return;
-      hit.forEach((k, x) => post.get(x).forEach(([i, f]) => { const s = k * f * 2.2 / (f + 1.2 * (.3 + .7 * docs[i].n / avg)), b = best.get(i); if (!b || s > b[0]) best.set(i, [s, k]); }));
-      const m = has || best.size, idf = Math.log(1 + (docs.length - m + .5) / (m + .5)); mass += idf;
-      best.forEach(([s, k], i) => { score.set(i, (score.get(i) || 0) + idf * s); cov.set(i, (cov.get(i) || 0) + k * idf); num.set(i, (num.get(i) || 0) + 1);
+    if (!hit.size && w.length >= 5) vocab.forEach(x => { if (x.length >= 4 && near(x, w)) { put(x, x.length === w.length ? .45 : .6); typo = true; } });
+    const has = new Set([...hit.keys()].flatMap(x => post.get(x).map(y => y[0]))).size; (same.get(w) || []).forEach(x => { if (post.has(x)) put(x, .5); }); return { hit, has, typo }; });
+  function rank(v) { const { docs, post, avg } = index(), q = [...new Set(words(v))].filter(w => w.length > 1 || /\d/.test(w)), score = new Map(), cov = new Map(), phr = new Map(), num = new Map(), own = new Set(); let mass = 0, top = 0, none = false;
+    /* none: the strongest word of the question is in no title, name or phrase */
+    const seen = (idf, known) => { mass += idf; if (idf > top) { top = idf; none = !known; } };
+    q.forEach(w => { const { hit, has, typo } = stands(w), best = new Map(); if (!hit.size) { seen(Math.log(1 + (docs.length + .5) / .5), false); return; }
+      hit.forEach((k, x) => post.get(x).forEach(([i, f]) => { const s = k * f * 2.2 / (f + 1.2 * (.3 + .7 * docs[i].n / avg)), b = best.get(i); if (!b || s > b[0]) best.set(i, [s, k, x]); }));
+      const m = has || best.size, idf = Math.log(1 + (docs.length - m + .5) / (m + .5)); seen(idf, [...hit.keys()].some(x => post.get(x).some(([i]) => docs[i].ph.has(x))));
+      best.forEach(([s, k, x], i) => { const d = docs[i]; if (d.whole && !d.whole.has(x)) own.add(i); if (k > .5 && d.key && d.key.has(w)) s *= UP; score.set(i, (score.get(i) || 0) + idf * s); cov.set(i, (cov.get(i) || 0) + (typo ? Math.max(k, TYPO) : k) * idf); num.set(i, (num.get(i) || 0) + 1);
         const p = phr.get(i) || phr.set(i, new Map()).get(i), one = new Map(); hit.forEach((k, x) => (docs[i].ph.get(x) || []).forEach(j => one.set(j, Math.max(one.get(j) || 0, k)))); one.forEach((k, j) => p.set(j, (p.get(j) || 0) + k * idf)); }); });
-    const all = [...score].map(([i, s]) => { const one = Math.max(0, ...phr.get(i).values()); return { i, it: docs[i].it, s: (s + .8 * one) * (docs[i].it.nodeType ? 1 : .9), cov: cov.get(i) / mass, one: one / mass, two: num.get(i) > 1 }; }).sort((a, b) => b.s - a.s || a.i - b.i); all.words = q.length; return all; }
+    const all = [...score].map(([i, s]) => { const one = Math.max(0, ...phr.get(i).values()); return { i, it: docs[i].it, s: (s + .8 * one) * (docs[i].it.nodeType ? 1 : (docs[i].it.kind === 'part' ? PART : STATE) * (docs[i].whole && !own.has(i) ? .5 : 1)), cov: cov.get(i) / mass, one: one / mass, two: num.get(i) > 1 }; }).sort((a, b) => b.s - a.s || a.i - b.i); all.words = q.length; all.none = none; return all; }
 
   /* what the search knows about the words v: { same: exact names, own: exact cards, names: other names worth a look, lead: the best answer of all, if it is a name.
      Only that one stands above the cards, because the demos must stay in sight. weak: we are not sure }. The other names stay in one short line */
   let last = null;
   function look(v, f) { if (last && last.v === v && last.f === f) return last;
-    const hits = [...(exact.get(keyOf(v)) || [])], same = hits.filter(x => !x.nodeType), own = hits.filter(x => x.nodeType), r = rank(v), top = r[0];
+    const hits = [...hitsOf(v)], same = hits.filter(x => !x.nodeType), own = hits.filter(x => x.nodeType), r = rank(asName(v)), top = r[0];
     const names = same.length ? [] : r.filter((x, i) => !x.it.nodeType && (i < 3 || x.s >= top.s * .5 && x.cov >= .3)).slice(0, 3), titled = r.words < 3 && f.titled;
-    /* how good the best answer is: the share of the words that it holds, the share that one of its phrases holds, and how far it stands above the next answer.
-       One word out of three or more is never enough. The limit comes from old searches: under 1, the right thing was among the best three in about 2 of 10.
-       Above it, in 6 of 10 of the searches that set the limit, but only in 3 of 10 of others. So the line above the results never says more than "Closest matches" */
-    const fit = top ? top.cov + top.one + Math.min(1, r[1] ? top.s / r[1].s - 1 : 1) : 0;
-    return last = { v, f, r, same, own, names: names.map(x => x.it), lead: own.length || titled || !names.length || names[0] !== top ? [] : [top.it], weak: !hits.length && !(top && fit >= 1 && (r.words < 3 || top.two)) }; }
-  /* the card with that exact name comes first; so does the closest card of a name with no demo, which also makes sure that there is something to see.
+    /* how good the best answer is: the share of the words that it holds (a word that we do not know at all counts too), and how far it stands above the fourth answer.
+       Less when the strongest word of the question is in no title, name or phrase. One word out of three or more is never enough. The limit comes from old searches,
+       so the line above the results never says more than "Closest matches" */
+    const fit = top ? top.cov + .5 * Math.min(1, r[3] ? top.s / r[3].s - 1 : 1) - (r.none ? .2 : 0) : 0;
+    return last = { v, f, r, hits, same, own, names: names.map(x => x.it), lead: own.length || titled || !names.length || names[0] !== top ? [] : [top.it], weak: !hits.length && !(top && fit >= LIMIT && (r.words < 3 || top.two)) }; }
+  /* the card with that exact name comes first; so does the closest card of an exact name with no demo, and the card of a state or part that leads, which also makes sure that there is something to see.
      Then the cards stand in the order of the one ranking. A card among its best three is always there. Only one or two words that a card has in its name keep the order of findCards */
   const plain = findCards;
-  findCards = function (v, pool) { const f = plain(v, pool); if (f.named) return f; f.named = true; f.found = f.rank.size; const q = words(v); f.titled = q.length > 0 && [...f.rank.keys()].slice(0, 3).some(a => { const t = words([title(a), ...akaNames(a.id)].join(' ')); return q.every(w => t.includes(w)); }); if (pool) return f;
-    const k = look(v, f), first = [...(k.own.length ? k.own : k.same.map(e => byId.get(e.to)))], place = new Map(k.r.map((x, i) => [x.it, i]));
+  findCards = function (v, pool) { const f = plain(asName(v), pool); if (f.named) return f; f.named = true; f.found = f.rank.size; const q = words(asName(v)); f.titled = q.length > 0 && [...f.rank.keys()].slice(0, 3).some(a => { const t = words([title(a), ...akaNames(a.id)].join(' ')); return q.every(w => t.includes(w)); }); if (pool) return f;
+    const k = look(v, f), first = [...(k.own.length ? k.own : [...k.same, ...k.lead.filter(e => e.kind)].map(e => byId.get(e.to)))], place = new Map(k.r.map((x, i) => [x.it, i]));
     const old = k.r.words < 3 && f.titled, best = old ? [] : k.r.filter(x => x.it.nodeType).slice(0, 3).map(x => x.it), at = a => old ? 0 : place.has(a) ? place.get(a) : 9999;
     const order = [...new Set([...best, ...[...f.rank.keys()].map((a, i) => [a, at(a), i]).sort((x, y) => x[1] - y[1] || x[2] - y[2]).map(x => x[0])])];
     if (!first.length && !order.length) k.names.forEach(e => first.push(byId.get(e.to)));
     if (first.length || order.length) f.rank = new Map([...new Set([...first, ...order])].map((a, i) => [a, i + 1]));
     return f; };
   /* the one name with a full row above the cards, and the names for the short line */
-  const rows = k => { const row = [...k.same, ...k.lead].slice(0, 1); return { row, rest: [...k.same, ...k.names].filter(e => !row.includes(e)) }; };
+  const rows = k => { const row = k.hits.length && k.hits[0].nodeType ? [] : [...k.same, ...k.lead].slice(0, 1); return { row, rest: [...k.same, ...k.names].filter(e => !row.includes(e)) }; };
+  const restOf = l => l.some(e => e.kind) ? 'Other names: ' : 'Names with no demo: ';
   /* the line above the results; hit: the cards and names that have exactly these words as a name */
   const both = a => a.length < 3 ? a.join(' and ') : a.slice(0, -1).join(', ') + ' and ' + a[a.length - 1];
   const headOf = (hit, weak) => hit.length === 1 ? 'This is it' + (hit[0].nodeType ? ': ' + title(hit[0]) : '') : hit.length ? 'More than one thing has this name: ' + both(hit.map(x => x.nodeType ? title(x) : x.name)) : weak ? 'We may not have this. These are the closest.' : 'Closest matches';
 /* the same answer as the page gives for these words: the line above the results, names without a demo, and the cards in order */
 function answer(words) {
-  const v = String(words).trim(), f = findCards(v), k = look(v, f), ids = [...f.rank.keys()].map(a => a.id), { row: names, rest } = rows(k), hit = [...k.same, ...k.own];
-  return { ids, head: ids.length ? headOf(hit, k.weak) : 'We may not have this.', sure: ids.length > 0 && !k.weak, names: names.map(e => ({ name: e.name, aka: e.aka, def: e.def, closest: e.to })), also: rest.map(e => e.name), why: id => f.why(byId.get(id)) };
+  const v = String(words).trim(), f = findCards(v), k = look(v, f), ids = [...f.rank.keys()].map(a => a.id), { row: names, rest } = rows(k), hit = k.hits;
+  return { ids, head: ids.length ? headOf(hit, k.weak) : 'We may not have this.', sure: ids.length > 0 && !k.weak, names: names.map(e => ({ name: e.name, aka: e.aka, def: e.def, closest: e.to, line: lineOf(e), kind: e.kind })), also: rest.map(e => e.name), rest: restOf(rest), why: id => f.why(byId.get(id)) };
 }
 return answer;
 })();
@@ -1336,7 +1626,8 @@ const dialogLines = (opens, address) => [
 /* ---------- date picker ---------- */
 const MON = ['january', 'february', 'march', 'april', 'may', 'june', 'july', 'august', 'september', 'october', 'november', 'december'], DP = 'dialog-modal/examples/datepicker-dialog/';
 const cal = {
-  async day(d) { const a = await d.active(), g = (await d.find({ role: 'grid' }))[0]; if (!a || !g || !await d.contains(g.ref, a.ref) || !/^\d{1,2}$/.test(a.name)) return null; const m = g.name.toLowerCase().match(/([a-z]+) (\d{4})/); return m && { t: new Date(+m[2], MON.indexOf(m[1]), +a.name), a }; },
+  /* the name of a day is its number, or the full date: "Friday 25 December 2026" */
+  async day(d) { const a = await d.active(), g = (await d.find({ role: 'grid' }))[0]; if (!a || !g || !await d.contains(g.ref, a.ref)) return null; const n = /^(?:[a-z]+,? )?(\d{1,2})(?: ([a-z]+) (\d{4}))?$/i.exec(a.name), m = g.name.toLowerCase().match(/([a-z]+) (\d{4})/); if (!n || !m || n[2] && `${n[2]} ${n[3]}`.toLowerCase() !== m[0]) return null; return { t: new Date(+m[2], MON.indexOf(m[1]), +n[1]), a }; },
   async open(d, o) { await dlg.open(d, o); return until(d, () => cal.day(d), 'The focus must be on a day in the calendar'); },
   month: (t, n) => { const x = new Date(t.getFullYear(), t.getMonth() + n, 1); return new Date(x.getFullYear(), x.getMonth(), Math.min(t.getDate(), new Date(x.getFullYear(), x.getMonth() + 1, 0).getDate())); },
   plus: (t, n) => new Date(t.getFullYear(), t.getMonth(), t.getDate() + n),
@@ -1609,6 +1900,12 @@ KINDS['edit-place'] = { name: '', lines: [
 KINDS.answer = { name: '', lines: [
   { id: 'open', keys: ['Enter', 'Space'], when: 'on Reply', result: 'Opens the field below the comment and puts the focus in it.', rule: 'own', async run(d, k, o) { const b = (await all(d, o.edit, 'reply button'))[0]; await onto(d, b.ref, 'Reply'); await d.press(k); await until(d, () => field(d), `${k} must open the field`); await d.press('Escape'); await goes(d, b, 'Reply'); } },
   { id: 'escape', keys: ['Escape'], when: 'in the field', result: 'Closes the field and keeps the words. The focus goes back to Reply.', rule: 'own', async run(d, k, o) { const { b } = await spotEdit(d, o, 0); await d.type('Later'); await d.press(k); await until(d, async () => !(await field(d)), 'Escape must close the field'); await goes(d, b, 'Reply'); await d.press('Enter'); const f = await until(d, () => field(d), 'The field must open again'); if ((await d.state(f.ref)).value !== 'Later') fail('The words are gone'); } }] };
+/* a feed: a list that loads more items while a person reads it */
+const inFeed = async (d, i) => { const f = await one(d, { role: 'feed' }, 'feed'), l = await all(d, { role: 'article', within: f.ref }, 'item in the feed'); await onto(d, l[i].ref, 'an item'); return { f, l }; };
+KINDS.feed = { name: 'Feed', at: 'feed/', lines: [
+  { id: 'next', keys: ['PageDown'], result: 'Goes to the next item.', rule: 'optional', says: 'Page Down: Move focus to next article.', async run(d, k) { const { l } = await inFeed(d, 0); for (const x of l.slice(1)) { await d.press(k); await goes(d, x, 'the next item'); } } },
+  { id: 'previous', keys: ['PageUp'], result: 'Goes to the item before it.', rule: 'optional', says: 'Page Up: Move focus to previous article.', async run(d, k) { const { l } = await inFeed(d, 3); for (const x of l.slice(0, 3).reverse()) { await d.press(k); await goes(d, x, 'the item before it'); } } },
+  { id: 'leave', keys: ['Control+End'], result: 'Leaves the list, so the next Tab goes on after it.', rule: 'optional', says: 'Control + End: Move focus to the first focusable element after the feed.', async run(d, k) { const { f } = await inFeed(d, 0); await d.press(k); await until(d, async () => { const a = await d.active(); return a && !await d.contains(f.ref, a.ref); }, 'Control and End must put the focus after the list'); } }] };
 /* card sorting: the same keys as a board, with groups in place of columns */
 KINDS.groups = { name: '', lines: KINDS.board.lines.map(l => ({ ...l, result: l.result.replace('column', 'group') })) };
 
@@ -2010,7 +2307,7 @@ Exit codes of check: 0 no fault found, 1 a line that the W3C guide asks for fail
 
 function findText(words, get = id => `${ME} get ${id}`) {
   const f = finder(words), l = f.ids.slice(0, 5).map(id => byId.get(id)); if (!l.length) return { ok: false, text: 'Nothing found. We may not have this. Use other words, for example what the part looks like or what it does.' };
-  const names = f.names.slice(0, 4).map(e => `Name without a demo: ${e.name}${e.aka.length ? ` (also called ${e.aka.join(', ')})` : ''}. ${e.def} Closest demo: ${e.closest}.`); if (f.also.length) names.push(`${names.length ? 'Also' : 'Names without a demo'}: ${f.also.join(', ')}.`);
+  const names = f.names.slice(0, 4).map(e => `${e.kind ? 'Name' : 'Name without a demo'}: ${e.name}${e.aka.length ? ` (also called ${e.aka.join(', ')})` : ''}. ${e.def} ${e.kind === 'part' ? 'Part of' : e.line.startsWith('We') ? 'Closest demo' : 'The demo that shows it'}: ${e.closest}.`); if (f.also.length) names.push(`${names.length ? 'Also: ' : f.rest === 'Other names: ' ? f.rest : 'Names without a demo: '}${f.also.join(', ')}.`);
   const one = (p, i) => `${i + 1}. ${p.title} (${p.id}): ${p.text}${f.why(p.id).length ? `\n   Matches: ${f.why(p.id).join(', ')}` : ''}`;
   return { ok: true, text: `${f.sure ? sentence(f.head) : 'Not sure. ' + f.head}\n\n${names.length ? names.join('\n') + '\n\n' : ''}${l.map(one).join('\n')}\n\nGood for: ${l[0].goodFor || '-'}\nWatch out: ${l[0].watchOut || '-'}\nFacts and code of the first one: ${get(l[0].id)}` };
 }

@@ -13,7 +13,8 @@ Type that moves: letters stretch, squash and scroll so the words themselves beco
   - Only the background needs to move: [Parallax scrolling](parallax.md)
 - **Make it work for everyone:**
   - Add a Pause button. These words move for more than five seconds. WCAG 2.2, Pause, Stop, Hide (2.2.2). The demo does not do this yet.
-  - Hide the copies of the line from screen readers, so people hear it once. The demo does not do this yet.
+  - Hide the copies of the line from screen readers, so people hear it once. The demo does this.
+- **Lowest text contrast in this demo:** 6.6 to 1 (rule for large text: 3). Measured with nothing pressed, at 1280 and 390 px, in Chromium 158 on Windows, 25 December 2026.
 - **Seen in:** Saul Bass titles for Psycho and North by Northwest, the Se7en titles
 - **Source (origin):** [Art of the Title, North by Northwest](https://www.artofthetitle.com/title/north-by-northwest/#:~:text=is%20often%20credited%20as%20being%20the%20first%20sequence%20to%20use%20kinetic%20type): "is often credited as being the first sequence to use kinetic type".  The film is from 1959. Saul Bass designed the titles. Quote found on 2026-12-24.
 - **About the source:** The source tells where this comes from. The advice is our opinion.
@@ -31,7 +32,8 @@ Use something else when:
 - Only the background needs to move: Parallax scrolling
 Make it work for everyone:
 - Add a Pause button. These words move for more than five seconds. WCAG 2.2, Pause, Stop, Hide (2.2.2). The demo does not do this yet.
-- Hide the copies of the line from screen readers, so people hear it once. The demo does not do this yet.
+- Hide the copies of the line from screen readers, so people hear it once. The demo does this.
+Lowest text contrast in this demo: 6.6 to 1 (rule for large text: 3). Measured with nothing pressed, at 1280 and 390 px, in Chromium 158 on Windows, 25 December 2026.
 Seen in: Saul Bass titles for Psycho and North by Northwest, the Se7en titles
 Source: Origin, Art of the Title, "North by Northwest": "is often credited as being the first sequence to use kinetic type". The film is from 1959. Saul Bass designed the titles. https://www.artofthetitle.com/title/north-by-northwest/ (quote found on 24 Dec 2026) The source tells where this comes from. The advice is our opinion.
 Browser support: Works in all major browsers (Baseline Widely available). Browsers support every web feature that the site found in this code.
@@ -55,9 +57,9 @@ Copy and adapt the code. Most of the CSS applies only to this demo. Your page sh
 
 ```html
 <div class="stage s-kin">
-    <div class="mq"><span>NEW SEASON · NEW SOUND · NEW SEASON · NEW SOUND ·&nbsp;</span><span>NEW SEASON · NEW SOUND · NEW SEASON · NEW SOUND ·&nbsp;</span></div>
-    <div class="w"><span style="--d:0s">M</span><span style="--d:.1s">O</span><span style="--d:.2s">V</span><span style="--d:.3s">E</span></div>
-    <div class="mq r"><span>LIVE 14 NOV · TICKETS OUT NOW · LIVE 14 NOV · TICKETS OUT NOW ·&nbsp;</span><span>LIVE 14 NOV · TICKETS OUT NOW · LIVE 14 NOV · TICKETS OUT NOW ·&nbsp;</span></div>
+    <div class="mq"><span>NEW SEASON · NEW SOUND · <span aria-hidden="true">NEW SEASON · NEW SOUND ·&nbsp;</span></span><span aria-hidden="true">NEW SEASON · NEW SOUND · NEW SEASON · NEW SOUND ·&nbsp;</span></div>
+    <div class="w" role="img" aria-label="Move"><span style="--d:0s">M</span><span style="--d:.1s">O</span><span style="--d:.2s">V</span><span style="--d:.3s">E</span></div>
+    <div class="mq r"><span>LIVE 14 NOV · TICKETS OUT NOW · <span aria-hidden="true">LIVE 14 NOV · TICKETS OUT NOW ·&nbsp;</span></span><span aria-hidden="true">LIVE 14 NOV · TICKETS OUT NOW · LIVE 14 NOV · TICKETS OUT NOW ·&nbsp;</span></div>
   </div>
 ```
 
@@ -76,6 +78,9 @@ Copy and adapt the code. Most of the CSS applies only to this demo. Your page sh
 .s-kin .mq.r { animation-direction: reverse; color: #ff5ca8; }
 .s-kin .w { display: flex; justify-content: center; font: 800 88px/1 var(--display); letter-spacing: -.03em; }
 .s-kin .w span { display: inline-block; transform-origin: 50% 100%; animation: kin 1.4s cubic-bezier(.6,0,.4,1) infinite; animation-delay: var(--d); }
+@media (prefers-reduced-motion:reduce) {
+  .s-kin .mq,.s-kin .w span { animation: none; }
+}
 @keyframes mq {
   to{transform:translateX(-50%)}
 }

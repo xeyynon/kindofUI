@@ -1,0 +1,10 @@
+@root { .s-cht: gone; .s-cha: gone; }
+.kui-heatmap { min-height: drop; padding: drop; }
+.kui-heatmap .scroll { overflow-x: auto; }
+.kui-heatmap .scroll:focus-visible { outline: 2px solid #1d4ed8; outline-offset: 1px; }
+.kui-heatmap tr>:first-child { width: var(--name); }
+.kui-heatmap thead th { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.kui-heatmap tbody th { overflow-wrap: anywhere; }
+.kui-heatmap .no { background: repeating-linear-gradient(135deg, #fff 0 3px, #d3d8e0 3px 4px); }
+.kui-heatmap td.no span, .kui-heatmap .nu td.no span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+.kui-heatmap td.no i { font-style: normal; }

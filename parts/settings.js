@@ -4,10 +4,10 @@
 {
 const html = `
 <div class="stage s-set">
-    <h5 role="none">Notifications</h5>
+    <h5>Notifications</h5>
     <div class="grp"><div class="rw"><span><b>Email digest</b><small>A summary every Monday</small></span><button class="sw3" aria-pressed="true" data-toggle aria-label="Email digest"></button></div><div class="rw"><span><b>Push notifications</b><small>Mentions and replies only</small></span><button class="sw3" aria-pressed="false" data-toggle aria-label="Push notifications"></button></div><div class="rw"><span><b>Language</b></span><select id="set-lang" aria-label="Language"><option>English</option><option>हिन्दी</option><option>தமிழ்</option><option>বাংলা</option></select></div></div>
-    <h5 role="none" class="dz">Danger zone</h5>
-    <div class="grp dz"><div class="rw"><span><b>Delete account</b><small>This can't be undone</small></span><button class="del">Delete</button></div></div>
+    <h5 class="dz">Danger zone</h5>
+    <div class="grp dz"><div class="rw"><span><b>Delete account</b><small>This can't be undone</small></span><button class="del">Delete<span class="vh"> account</span></button></div></div>
   </div>
 `;
 
@@ -37,6 +37,7 @@ const css = `
 .s-set .sw3[aria-pressed="true"] { background: #3557e0; }
 .s-set .sw3[aria-pressed="true"]::after { left: 18px; }
 .s-set .del { border: 1px solid #dc2626; background: #fff; color: #dc2626; border-radius: 6px; padding: 5px 10px; font-weight: 600; font-size: 11px; }
+.s-set .vh { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
 `;
 
 // The script of the pattern, the same as on its page. Here, "document" is only this copy.

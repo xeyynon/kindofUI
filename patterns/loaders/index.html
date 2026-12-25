@@ -162,8 +162,8 @@ body{margin:0;background:var(--k-bg);color:var(--k-fg);font:400 16px/1.6 Figtree
 <div class="stage s-load">
     <figure><span class="sp1"></span><figcaption>Spinner</figcaption></figure>
     <figure><span class="dts"><i></i><i></i><i></i></span><figcaption>Typing dots</figcaption></figure>
-    <figure><span class="ring" id="ld-ring"><b id="ld-pct">0%</b></span><figcaption>Circular progress</figcaption></figure>
-    <figure class="wide"><span class="pbar"><i id="ld-bar"></i></span><figcaption id="ld-txt">Uploading report.pdf · 0.0 of 4.2 MB</figcaption></figure>
+    <figure><span class="ring" id="ld-ring" role="progressbar" aria-label="Circular progress" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><b id="ld-pct">0%</b></span><figcaption>Circular progress</figcaption></figure>
+    <figure class="wide"><span class="pbar" role="progressbar" aria-label="Upload of report.pdf" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><i id="ld-bar"></i></span><figcaption id="ld-txt">Uploading report.pdf · 0.0 of 4.2 MB</figcaption></figure>
     <figure class="wide"><button class="lb" id="ld-btn">Save changes</button><figcaption>Button loading state (click it)</figcaption></figure>
   </div>
 
@@ -173,7 +173,7 @@ body{margin:0;background:var(--k-bg);color:var(--k-fg);font:400 16px/1.6 Figtree
 <div><dt>Watch out</dt><dd>Spinners for long tasks, instead of real progress.</dd></div>
 <div><dt>Use something else when</dt><dd><ul><li>You load a page or a list, and you know its layout: <a href="/patterns/skeleton">Skeleton loading</a></li><li>Old data is already on the screen: <a href="/patterns/lastknown">Last known value (stale-while-revalidate)</a></li><li>Most requests end before people notice a wait: <a href="/patterns/delayspin">Delayed spinner (no flash of loading)</a></li></ul></dd></div>
 <div><dt>Compared side by side</dt><dd><a href="/guides/stream-the-answer-or-show-a-spinner">Stream the answer or show a spinner?</a></dd></div>
-<div><dt>Make it work for everyone</dt><dd><ul><li>Give a progress bar role=&quot;progressbar&quot;, a name and its value. Then people can ask how far it is. WCAG 2.2, Name, Role, Value (4.1.2). The demo does not do this yet.</li><li>Write &quot;Loading&quot; next to the spinner. For people who ask for less motion, that word stays when the spinner stops. The demo does not do this yet.</li></ul></dd></div>
+<div><dt>Make it work for everyone</dt><dd><ul><li>Give a progress bar role=&quot;progressbar&quot;, a name and its value. Then people can ask how far it is. WCAG 2.2, Name, Role, Value (4.1.2). The demo does this.</li><li>Write &quot;Loading&quot; next to the spinner. For people who ask for less motion, that word stays when the spinner stops. The demo does not do this yet.</li></ul></dd></div>
 <div><dt>Seen in</dt><dd>Google Drive uploads, YouTube, every form submit.</dd></div>
 <div><dt>Source</dt><dd>Expert advice, <a href="https://www.nngroup.com/articles/progress-indicators/#:~:text=recommend%20looped%20animation%20for%20actions%20that%20take%20longer%20than%2010%20seconds">Nielsen Norman Group, Progress Indicators Make a Slow System Less Insufferable</a>: “we don’t recommend looped animation for actions that take longer than 10 seconds”. It backs this warning: “Spinners for long tasks, instead of real progress”. Quote found on 24 Dec 2026.</dd></div>
 <div><dt>Browser support</dt><dd>Works in all major browsers (Baseline Widely available). Browsers support every web feature that the site found in this code.</dd></div>
@@ -189,7 +189,7 @@ Use something else when:
 - Old data is already on the screen: Last known value (stale-while-revalidate)
 - Most requests end before people notice a wait: Delayed spinner (no flash of loading)
 Make it work for everyone:
-- Give a progress bar role=&quot;progressbar&quot;, a name and its value. Then people can ask how far it is. WCAG 2.2, Name, Role, Value (4.1.2). The demo does not do this yet.
+- Give a progress bar role=&quot;progressbar&quot;, a name and its value. Then people can ask how far it is. WCAG 2.2, Name, Role, Value (4.1.2). The demo does this.
 - Write &quot;Loading&quot; next to the spinner. For people who ask for less motion, that word stays when the spinner stops. The demo does not do this yet.
 Seen in: Google Drive uploads, YouTube, every form submit
 Source: Expert advice, Nielsen Norman Group, &quot;Progress Indicators Make a Slow System Less Insufferable&quot;: &quot;we don’t recommend looped animation for actions that take longer than 10 seconds&quot;. It backs this warning: &quot;Spinners for long tasks, instead of real progress&quot;. https://www.nngroup.com/articles/progress-indicators/ (quote found on 24 Dec 2026)
@@ -211,8 +211,8 @@ Use the kindofui reference code below for the look and behaviour. Adapt it to my
 <div class="k-code"><div class="k-ch"><h3>HTML</h3><button type="button" class="k-btn" data-k-copy aria-label="Copy HTML">Copy</button></div><pre tabindex="0" role="region" aria-label="HTML"><code>&lt;div class=&quot;stage s-load&quot;&gt;
     &lt;figure&gt;&lt;span class=&quot;sp1&quot;&gt;&lt;/span&gt;&lt;figcaption&gt;Spinner&lt;/figcaption&gt;&lt;/figure&gt;
     &lt;figure&gt;&lt;span class=&quot;dts&quot;&gt;&lt;i&gt;&lt;/i&gt;&lt;i&gt;&lt;/i&gt;&lt;i&gt;&lt;/i&gt;&lt;/span&gt;&lt;figcaption&gt;Typing dots&lt;/figcaption&gt;&lt;/figure&gt;
-    &lt;figure&gt;&lt;span class=&quot;ring&quot; id=&quot;ld-ring&quot;&gt;&lt;b id=&quot;ld-pct&quot;&gt;0%&lt;/b&gt;&lt;/span&gt;&lt;figcaption&gt;Circular progress&lt;/figcaption&gt;&lt;/figure&gt;
-    &lt;figure class=&quot;wide&quot;&gt;&lt;span class=&quot;pbar&quot;&gt;&lt;i id=&quot;ld-bar&quot;&gt;&lt;/i&gt;&lt;/span&gt;&lt;figcaption id=&quot;ld-txt&quot;&gt;Uploading report.pdf · 0.0 of 4.2 MB&lt;/figcaption&gt;&lt;/figure&gt;
+    &lt;figure&gt;&lt;span class=&quot;ring&quot; id=&quot;ld-ring&quot; role=&quot;progressbar&quot; aria-label=&quot;Circular progress&quot; aria-valuemin=&quot;0&quot; aria-valuemax=&quot;100&quot; aria-valuenow=&quot;0&quot;&gt;&lt;b id=&quot;ld-pct&quot;&gt;0%&lt;/b&gt;&lt;/span&gt;&lt;figcaption&gt;Circular progress&lt;/figcaption&gt;&lt;/figure&gt;
+    &lt;figure class=&quot;wide&quot;&gt;&lt;span class=&quot;pbar&quot; role=&quot;progressbar&quot; aria-label=&quot;Upload of report.pdf&quot; aria-valuemin=&quot;0&quot; aria-valuemax=&quot;100&quot; aria-valuenow=&quot;0&quot;&gt;&lt;i id=&quot;ld-bar&quot;&gt;&lt;/i&gt;&lt;/span&gt;&lt;figcaption id=&quot;ld-txt&quot;&gt;Uploading report.pdf · 0.0 of 4.2 MB&lt;/figcaption&gt;&lt;/figure&gt;
     &lt;figure class=&quot;wide&quot;&gt;&lt;button class=&quot;lb&quot; id=&quot;ld-btn&quot;&gt;Save changes&lt;/button&gt;&lt;figcaption&gt;Button loading state (click it)&lt;/figcaption&gt;&lt;/figure&gt;
   &lt;/div&gt;</code></pre></div>
 <div class="k-code"><div class="k-ch"><h3>CSS</h3><button type="button" class="k-btn" data-k-copy aria-label="Copy CSS">Copy</button></div><pre tabindex="0" role="region" aria-label="CSS"><code>:root { --mono: &quot;JetBrains Mono&quot;,ui-monospace,monospace; }
@@ -258,7 +258,7 @@ Use the kindofui reference code below for the look and behaviour. Adapt it to my
 
   // loaders
   (() =&gt; { const ring = $('#ld-ring'), pct = $('#ld-pct'), bar = $('#ld-bar'), txt = $('#ld-txt'); if (!ring) return; let p = 0;
-    setInterval(() =&gt; { p = p &gt;= 100 ? 0 : p + 2; ring.style.setProperty('--p', p); pct.textContent = p + '%'; bar.style.width = p + '%'; txt.textContent = p &gt;= 100 ? 'Upload complete ✓' : `Uploading report.pdf · ${(p * 4.2 / 100).toFixed(1)} of 4.2 MB`; }, 120);
+    setInterval(() =&gt; { p = p &gt;= 100 ? 0 : p + 2; ring.style.setProperty('--p', p); pct.textContent = p + '%'; bar.style.width=p+'%';[ring,bar.parentNode].forEach(x=&gt;x.setAttribute('aria-valuenow',p)); txt.textContent = p &gt;= 100 ? 'Upload complete ✓' : `Uploading report.pdf · ${(p * 4.2 / 100).toFixed(1)} of 4.2 MB`; }, 120);
     on('#ld-btn', 'click', e =&gt; { const b = e.currentTarget; if (b.classList.contains('busy')) return; b.classList.add('busy'); b.textContent = 'Saving…';
       setTimeout(() =&gt; { b.classList.remove('busy'); b.textContent = 'Saved ✓'; setTimeout(() =&gt; b.textContent = 'Save changes', 1500); }, 1600); });
   })();
@@ -419,7 +419,7 @@ document.querySelectorAll('.s-load:not([data-started])').forEach(demo => {
 
   // loaders
   (() => { const ring = $('#ld-ring'), pct = $('#ld-pct'), bar = $('#ld-bar'), txt = $('#ld-txt'); if (!ring) return; let p = 0;
-    setInterval(() => { p = p >= 100 ? 0 : p + 2; ring.style.setProperty('--p', p); pct.textContent = p + '%'; bar.style.width = p + '%'; txt.textContent = p >= 100 ? 'Upload complete ✓' : `Uploading report.pdf · ${(p * 4.2 / 100).toFixed(1)} of 4.2 MB`; }, 120);
+    setInterval(() => { p = p >= 100 ? 0 : p + 2; ring.style.setProperty('--p', p); pct.textContent = p + '%'; bar.style.width=p+'%';[ring,bar.parentNode].forEach(x=>x.setAttribute('aria-valuenow',p)); txt.textContent = p >= 100 ? 'Upload complete ✓' : `Uploading report.pdf · ${(p * 4.2 / 100).toFixed(1)} of 4.2 MB`; }, 120);
     on('#ld-btn', 'click', e => { const b = e.currentTarget; if (b.classList.contains('busy')) return; b.classList.add('busy'); b.textContent = 'Saving…';
       setTimeout(() => { b.classList.remove('busy'); b.textContent = 'Saved ✓'; setTimeout(() => b.textContent = 'Save changes', 1500); }, 1600); });
   })();
@@ -434,7 +434,7 @@ function breakBar(stage, id, code) {
   const root = document.createElement('div'); root.className = 'brk'; root.innerHTML = '<div class="brk-bar"><button type="button" class="brk-open" aria-expanded="false">Break it</button></div><p class="brk-say" role="status">Put this demo under stress. The result is measured here, in your browser.</p>';
   const open = root.querySelector('button'), line = root.querySelector('p'); let tool = null, menu = null;
   const load = () => window.kuiBreakIt ? 0 : new Promise((ok, no) => { const s = document.createElement('script'); s.src = '/patterns/break-it.js'; s.onload = ok; s.onerror = () => { s.remove(); no(); }; document.head.append(s); });
-  open.addEventListener('click', async () => { if (!tool) { try { await load(); } catch (_) { root.classList.remove('brk-two'); line.textContent = 'This tool did not load. Check the network, then press the button again.'; return; } root.classList.toggle('brk-two', !!menu); tool = tool || window.kuiBreakIt(stage, id, code, root); } tool(open.ariaExpanded !== 'true'); });
+  open.addEventListener('click', async () => { if (!tool) { try { await load(); } catch (_) { root.classList.remove('brk-two'); line.textContent = 'This tool did not load. Check the network, then press the button again.'; return; } root.classList.toggle('brk-two', !!menu); tool = tool || window.kuiBreakIt(stage, id, () => { const c = code(); return { ...c, css: c.css.replace(/@media \(prefers-reduced-transparency:[^{]*\{[\s\S]*?\n\}\n?/g, '') }; }, root); } tool(open.ariaExpanded !== 'true'); });
   return on => { if (!on) { if (tool) tool(false); if (menu) stage.after(menu); root.remove(); return; }
     menu = stage.parentNode.querySelector('.state-menu'); stage.after(root); if (!menu) return; root.prepend(menu); root.classList.add('brk-two');
     /* "Long text" is in this bar, where it works together with the other stresses. The State menu keeps it in the code and in the prompt */

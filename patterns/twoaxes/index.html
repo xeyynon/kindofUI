@@ -159,6 +159,8 @@ body{margin:0;background:var(--k-bg);color:var(--k-fg);font:400 16px/1.6 Figtree
 .s-twoaxes .d.a { background: var(--c1); }
 .s-twoaxes .d.b { background: var(--c2); }
 .s-twoaxes .sl.off { visibility: hidden; }
+.s-twoaxes .dr .b { stroke-dasharray: 6 4; }
+.s-twoaxes .key .b { background: linear-gradient(90deg,var(--c2) 5px,transparent 0 7px,var(--c2) 0); }
 .s-chb button[aria-pressed=true] { border-color: var(--ink); background: var(--ink); color: #fff; }
 @container (max-width:14em) {
   .s-chb .o { display: none; }
@@ -349,6 +351,8 @@ Real key presses in Chromium 158 on Windows, 25 December 2026. Not tested: other
 .s-twoaxes .d.a { background: var(--c1); }
 .s-twoaxes .d.b { background: var(--c2); }
 .s-twoaxes .sl.off { visibility: hidden; }
+.s-twoaxes .dr .b { stroke-dasharray: 6 4; }
+.s-twoaxes .key .b { background: linear-gradient(90deg,var(--c2) 5px,transparent 0 7px,var(--c2) 0); }
 .s-chb button[aria-pressed=true] { border-color: var(--ink); background: var(--ink); color: #fff; }
 @container (max-width:14em) {
   .s-chb .o { display: none; }
@@ -384,15 +388,223 @@ Real key presses in Chromium 158 on Windows, 25 December 2026. Not tested: other
 });</code></pre></div>
 </div>
 <div data-k-fw="React" hidden>
-<p>This card has no React component yet. The file below is a custom element, and you can use it in a React app.</p>
-<div class="k-code"><div class="k-ch"><h3>Install</h3><button type="button" class="k-btn" data-k-copy aria-label="Copy Install">Copy</button></div><pre tabindex="0" role="region" aria-label="Install" class="k-wrap"><code>npx shadcn add https://kindofui.vercel.app/r/twoaxes.json</code></pre></div>
-<p>Run the command in the folder of your project. It adds one file: <code>src/kindofui/twoaxes.js</code>. <a href="/parts/twoaxes.js" download>Or download the file.</a></p>
-<div class="k-code"><div class="k-ch"><h3>Use in React</h3><button type="button" class="k-btn" data-k-copy aria-label="Copy Use in React">Copy</button></div><pre tabindex="0" role="region" aria-label="Use in React" class="k-wrap"><code>import './kindofui/twoaxes.js';
+<div class="k-code"><div class="k-ch"><h3>Install</h3><button type="button" class="k-btn" data-k-copy aria-label="Copy Install">Copy</button></div><pre tabindex="0" role="region" aria-label="Install" class="k-wrap"><code>npx shadcn add https://kindofui.vercel.app/r/react-twoaxes.json</code></pre></div>
+<p>Run the command in the folder of your project. It adds two files to src/kindofui/react: twoaxes.tsx and twoaxes.css.</p>
+<div class="k-code"><div class="k-ch"><h3>Example</h3><button type="button" class="k-btn" data-k-copy aria-label="Copy Example">Copy</button></div><pre tabindex="0" role="region" aria-label="Example"><code>import { useState } from 'react';
+import { TwoMeasures } from './kindofui/react/twoaxes';
+import type { TwoFacts } from './kindofui/react/twoaxes';
+
+const months = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug'];
+const orders = { name: 'Orders', values: [200, 210, 205, 220, 230, 228, 240, 250] };
+const visits = { name: 'App visits', values: [4000, 4600, 5200, 5600, 6400, 7000, 7900, 8800] };
+const views = {
+  scales: { label: 'Two scales', say: ({ crossing }: TwoFacts) =&gt; crossing ? `The lines cross between ${crossing[0]} and ${crossing[1]}. That comes from the scales, not from the data.` : 'Now the lines do not meet. The data did not change, only the right scale.' },
+  charts: { label: 'Two charts', say: () =&gt; 'Each measure has its own chart and its own scale from zero. Nothing can cross.' },
+  index: { label: 'Index', say: ({ growth }: TwoFacts) =&gt; `Since January, orders grew by ${growth[0]}% and app visits by ${growth[1]}%. January is 100.` }
+};
+const names = ['scales', 'charts', 'index'] as const;
 
 export default function App() {
-  return &lt;kui-twoaxes /&gt;;
+  const [view, setView] = useState&lt;(typeof names)[number]&gt;('scales');
+  const [end, setEnd] = useState(9000);
+
+  return (
+    &lt;TwoMeasures note=&quot;Example data&quot; times={months} measures={[orders, visits]} view={view} rightEnd={end} labels={4} finding={views[view].say} texts={{ read: 'Read the chart month by month' }} controls={
+      &lt;form onSubmit={e =&gt; e.preventDefault()}&gt;&lt;div className=&quot;sw&quot; role=&quot;radiogroup&quot; aria-label=&quot;Way to show two measures&quot;&gt;
+        {names.map(name =&gt; &lt;label key={name}&gt;&lt;input type=&quot;radio&quot; name=&quot;view&quot; checked={view === name} onChange={() =&gt; setView(name)} /&gt;&lt;span&gt;{views[name].label}&lt;/span&gt;&lt;/label&gt;)}
+      &lt;/div&gt;&lt;/form&gt;
+    }&gt;
+      &lt;label className={view === 'scales' ? 'sl' : 'sl off'}&gt;&lt;span&gt;Right scale ends at&lt;/span&gt;&lt;input type=&quot;range&quot; min={9000} max={18000} step={3000} value={end} onChange={e =&gt; setEnd(e.target.valueAsNumber)} /&gt;&lt;output&gt;{end.toLocaleString('en')}&lt;/output&gt;&lt;/label&gt;
+    &lt;/TwoMeasures&gt;
+  );
 }</code></pre></div>
-<p>This is a custom element: one file that makes a new HTML tag. The text and data are fixed until you edit the file. The CSS of your page does not style the parts inside it. A value that a person enters does not go out with your form.</p>
+<div class="k-code"><div class="k-ch"><h3>twoaxes.tsx</h3><button type="button" class="k-btn" data-k-copy aria-label="Copy twoaxes.tsx">Copy</button></div><pre tabindex="0" role="region" aria-label="twoaxes.tsx"><code>// Two measures, one time line, from kindofui: https://kindofui.vercel.app/patterns/twoaxes
+// SPDX-License-Identifier: MIT-0
+'use client';
+import { useId, useState } from 'react';
+import type { ChangeEvent, ComponentProps, CSSProperties, PointerEvent, ReactNode } from 'react';
+import './twoaxes.css';
+
+const TEXTS = { /** The name of the slider that reads the chart. */ read: 'Read the chart point by point', index: (name: string, value: string) =&gt; `${name} ${value}` };
+
+export type Measure = {
+  name: string;
+  /** One value for each time. Null when nobody knows. */
+  values: readonly (number | null)[];
+  /** The words after a value. Without it, the name in small letters. */
+  unit?: string;
+  format?: (value: number) =&gt; string;
+};
+/** &quot;crossing&quot; has the two times between which the lines cross, only with two scales. &quot;growth&quot; is in percent since the first time. */
+export type TwoFacts = { crossing: [string, string] | null; growth: [number | null, number | null] };
+
+export type TwoMeasuresProps = Omit&lt;ComponentProps&lt;'div'&gt;, 'title' | 'children'&gt; &amp; {
+  title?: ReactNode;
+  /** Small text next to the names, for example the source. */
+  note?: ReactNode;
+  /** One sentence that says what the chart shows. */
+  finding?: ReactNode | ((facts: TwoFacts) =&gt; ReactNode);
+  /** Your own fields above the chart. */
+  controls?: ReactNode;
+  /** More fields, below the chart. */
+  children?: ReactNode;
+  times: readonly string[];
+  measures: readonly [Measure, Measure];
+  /** Two scales in one chart, two charts with a scale each, or both as an index where the first time is 100. */
+  view?: 'scales' | 'charts' | 'index';
+  /** Where the right scale ends. It never ends below the largest value. */
+  rightEnd?: number;
+  /** How many times stand under the axis. */
+  labels?: number;
+  /** The words for a value of null. */
+  missing?: string;
+  /** Your own words, for example for another language. */
+  texts?: Partial&lt;typeof TEXTS&gt;;
+};
+
+/** Round numbers that hold all values, for example 0, 300, 600, 900. */
+function ticks(values: readonly number[], fromZero = true, parts = 3) {
+  if (!values.length) return [0, 1];
+  const least = Math.min(...values), most = Math.max(...values), flat = most === least &amp;&amp; !fromZero ? Math.abs(most) * 0.1 || 1 : 0;
+  const low = fromZero ? Math.min(0, least) : least - flat, high = fromZero ? Math.max(0, most) || (low ? 0 : 1) : most + flat, size = 10 ** Math.floor(Math.log10((high - low) / parts));
+  const step = size * ([1, 2, 3, 5].find(k =&gt; k * size * parts &gt;= high - low) ?? 10), first = Math.floor(low / step + 1e-9), last = Math.ceil(high / step - 1e-9);
+  return Array.from({ length: last - first + 1 }, (_, i) =&gt; Number(((first + i) * step).toPrecision(12)));
+}
+
+/** One Tab stop: a range input over the plot. The arrow keys, Home, End, the mouse and a finger go from point to point. */
+function useReader(count: number) {
+  const last = Math.max(count - 1, 0), [part, setPart] = useState(1), now = Math.round(part * last), go = (i: number) =&gt; setPart(i / (last || 1));
+  const near = (e: PointerEvent&lt;HTMLDivElement&gt;) =&gt; { const box = e.currentTarget.getBoundingClientRect(); if (box.width) go(Math.max(0, Math.min(last, Math.round((e.clientX - box.left) / box.width * last)))); };
+  const x = (i: number) =&gt; last ? i / last * 100 : 50;
+  return { now, x, plot: { onPointerMove: near, onPointerDown: near }, input: { min: 0, max: last, value: now, onChange: (e: ChangeEvent&lt;HTMLInputElement&gt;) =&gt; go(e.target.valueAsNumber) } };
+}
+
+/** The line, with a gap where a value is missing. */
+const path = (values: readonly (number | null)[], x: (i: number) =&gt; number, y: (v: number) =&gt; number) =&gt; values.map((v, i) =&gt; v === null ? '' : `${i &amp;&amp; values[i - 1] != null ? 'L' : 'M'}${x(i)} ${y(v)}`).join('');
+/** A value with no neighbor is a dot, because a line needs two values. */
+const alone = (values: readonly (number | null)[]) =&gt; values.flatMap((v, i) =&gt; v !== null &amp;&amp; values[i - 1] == null &amp;&amp; values[i + 1] == null ? [[i, v] as const] : []);
+
+/** The places of a few names under the axis, always with the first and the last one. */
+function few(names: readonly string[], most?: number) {
+  const fit = Math.max(2, most ?? Math.min(6, Math.floor(240 / (Math.max(...names.map(n =&gt; n.length), 0) * 6.2 + 10))));
+  return names.length &lt;= fit ? names.map((_, i) =&gt; i) : Array.from({ length: fit }, (_, k) =&gt; Math.floor(k * (names.length - 1) / (fit - 1)));
+}
+/** A long name at an end of the axis stays inside the chart. A very long one ends with dots, and the line below the chart has all of it. */
+const shift = (name: string, i: number, count: number) =&gt; {
+  const cut = name.length &gt; 16 &amp;&amp; count &gt; 1 ? { maxWidth: '48%', overflow: 'hidden', textOverflow: 'ellipsis' } : {};
+  return count &gt; 1 &amp;&amp; i === count - 1 &amp;&amp; name.length &gt; 5 ? { ...cut, transform: 'translateX(calc(-100% + 1em))' } : i === 0 &amp;&amp; count &gt; 1 &amp;&amp; name.length &gt; 10 ? { ...cut, transform: 'translateX(-2.5em)' } : undefined;
+};
+
+/** The room for the numbers next to the plot. */
+const room = (names: readonly string[], least: number) =&gt; `${Math.max(least, 1 + 0.44 * Math.max(0, ...names.map(n =&gt; n.length)))}em`;
+
+/** Each line has a color and a dash, so people can tell the lines apart without the color. */
+const LOOKS = ['a', 'b', 'c'] as const, DASHES = [undefined, '6 4', '2 3', '10 3 2 3'], look = (i: number) =&gt; LOOKS[i % 3]!, dash = (i: number) =&gt; DASHES[i % 4];
+const Key = ({ i }: { i: number }) =&gt; &lt;svg className={`ln ${look(i)}`} viewBox=&quot;0 0 22 3&quot; aria-hidden=&quot;true&quot;&gt;&lt;path d=&quot;M0 1.5H22&quot; strokeDasharray={dash(i)} /&gt;&lt;/svg&gt;;
+const whole = (n: number) =&gt; n.toLocaleString('en');
+/** Where two lines cross means nothing: it comes from the scales. &quot;charts&quot; and &quot;index&quot; are the safe views. */
+export function TwoMeasures({ title, note, finding, controls, children, times, measures, view = 'charts', rightEnd, labels, missing = 'No value', texts, className = '', ...rest }: TwoMeasuresProps) {
+  const t = { ...TEXTS, ...texts }, id = useId(), { now, x, plot, input } = useReader(times.length), n = times.length - 1;
+  // An index needs a first value above 0.
+  const both = measures.map(m =&gt; { const values = times.map((_, i) =&gt; m.values[i] ?? null), first = values[0] ?? 0; return { format: whole, unit: m.name.toLowerCase(), ...m, values, index: values.map(v =&gt; v === null || first &lt;= 0 ? null : v / first * 100) }; });
+  const known = (l: readonly (number | null)[]) =&gt; l.filter((v): v is number =&gt; v !== null), axes = both.map(m =&gt; ticks(known(m.values))), size = Math.max(...axes.map(a =&gt; a.length)), indexes = ticks(known(both.flatMap(m =&gt; m.index)), true, 5);
+  // Both scales have the same number of lines, so one set of lines is right for both.
+  const same = axes.map((a, k) =&gt; { const from = a[0]!, end = k &amp;&amp; rightEnd !== undefined &amp;&amp; rightEnd &gt;= Math.max(...known(both[k]!.values), from) &amp;&amp; rightEnd &gt; from ? rightEnd : 0, step = end ? (end - from) / (size - 1) : a[1]! - from; return Array.from({ length: size }, (_, i) =&gt; Number((from + i * step).toPrecision(12))); });
+  const lines = both.map((m, k) =&gt; {
+    const axis = view === 'index' ? indexes : view === 'charts' ? axes[k]! : same[k]!, low = axis[0]!, high = axis.at(-1)!, room = view === 'charts' ? 42 : 100, top = view === 'charts' &amp;&amp; k ? 58 : 0;
+    return { ...m, axis, look: look(k), k, shown: view === 'index' ? m.index : m.values, y: (v: number) =&gt; top + (high - v) / (high - low) * room };
+  }), [a, b] = lines as [(typeof lines)[number], (typeof lines)[number]];
+  const grid = view === 'scales' ? a.axis.map((v, i) =&gt; ({ y: a.y(v), left: a.format(v), right: b.format(b.axis[i]!) })) : view === 'index' ? indexes.map(v =&gt; ({ y: a.y(v), left: whole(v), right: '' })) : lines.flatMap(m =&gt; [m.axis[0]!, m.axis.at(-1)!].map(v =&gt; ({ y: m.y(v), left: m.format(v), right: '' })));
+  const apart = times.map((_, i) =&gt; { const p = a.shown[i], q = b.shown[i]; return p == null || q == null ? null : a.y(p) - b.y(q); }), k = view === 'scales' ? apart.findIndex((d, i) =&gt; { const before = apart[i - 1]; return d !== null &amp;&amp; before != null &amp;&amp; d * before &lt;= 0; }) : -1;
+  const facts: TwoFacts = { crossing: k &gt; 0 ? [times[k - 1]!, times[k]!] : null, growth: both.map(m =&gt; { const last = m.index[n]; return last == null ? null : Math.round(last) - 100; }) as [number | null, number | null] };
+  const words = times.length ? `${times[now]}: ${lines.map(m =&gt; { const v = m.shown[now]; return view === 'index' ? t.index(m.unit, v == null ? missing : whole(Math.round(v))) : v == null ? `${m.name} ${missing}` : `${m.format(v)} ${m.unit}`; }).join(', ')}.` : missing;
+
+  return (
+    &lt;div {...rest} className={`kui-twoaxes ${className}`.trim()}&gt;
+      {controls}
+      {title &amp;&amp; &lt;p className=&quot;cp&quot;&gt;{title}&lt;/p&gt;}
+      &lt;div className=&quot;tt&quot;&gt;&lt;ul className=&quot;key&quot; id={id}&gt;{lines.map(m =&gt; &lt;li key={m.look}&gt;&lt;Key i={m.k} /&gt;{m.name}&lt;/li&gt;)}&lt;/ul&gt;{note &amp;&amp; &lt;p className=&quot;sub&quot;&gt;{note}&lt;/p&gt;}&lt;/div&gt;
+      &lt;div className=&quot;plot&quot; {...plot} style={{ '--at': `${x(now)}%`, '--side': room([...grid.map(g =&gt; g.left), ...grid.map(g =&gt; g.right)], 3.2) } as CSSProperties}&gt;
+        &lt;div className=&quot;dr&quot; aria-hidden=&quot;true&quot;&gt;
+          {grid.map((g, i) =&gt; &lt;i key={i} className=&quot;g&quot; style={{ top: `${g.y}%` }}&gt;&lt;b&gt;{g.left}&lt;/b&gt;{g.right &amp;&amp; &lt;b className=&quot;r&quot;&gt;{g.right}&lt;/b&gt;}&lt;/i&gt;)}
+          &lt;svg viewBox=&quot;0 0 100 100&quot; preserveAspectRatio=&quot;none&quot;&gt;{lines.map(m =&gt; &lt;path key={m.look} className={m.look} strokeDasharray={dash(m.k)} d={path(m.shown, x, m.y)} /&gt;)}&lt;/svg&gt;
+          {lines.flatMap(m =&gt; [...alone(m.shown).filter(([i]) =&gt; i !== n), ...(m.shown[n] == null ? [] : [[n, m.shown[n]] as const])].map(([i, v]) =&gt; &lt;i key={`${m.look}${i}`} className={`d ${m.look}`} style={{ left: `${x(i)}%`, top: `${m.y(v)}%` }} /&gt;))}
+          {few(times, labels).map(i =&gt; &lt;span key={i} className={i &amp;&amp; i &lt; n ? 'x o' : 'x'} style={{ left: `${x(i)}%`, ...shift(times[i]!, i, times.length) }}&gt;{times[i]}&lt;/span&gt;)}
+        &lt;/div&gt;
+        {times.length &gt; 0 &amp;&amp; &lt;i className=&quot;cur&quot; /&gt;}
+        &lt;input type=&quot;range&quot; className=&quot;at&quot; aria-label={t.read} aria-describedby={id} aria-valuetext={words} {...input} /&gt;
+      &lt;/div&gt;
+      &lt;p className=&quot;rd&quot;&gt;{words}&lt;/p&gt;
+      {children}
+      {finding &amp;&amp; &lt;p className=&quot;say&quot; role=&quot;status&quot;&gt;{typeof finding === 'function' ? finding(facts) : finding}&lt;/p&gt;}
+    &lt;/div&gt;
+  );
+}</code></pre></div>
+<div class="k-code"><div class="k-ch"><h3>twoaxes.css</h3><button type="button" class="k-btn" data-k-copy aria-label="Copy twoaxes.css">Copy</button></div><pre tabindex="0" role="region" aria-label="twoaxes.css"><code>/* Two measures, one time line, from kindofui: https://kindofui.vercel.app/patterns/twoaxes
+   SPDX-License-Identifier: MIT-0 */
+.kui-twoaxes { --body: &quot;Figtree&quot;,system-ui,sans-serif; position: relative; overflow-wrap: break-word; color-scheme: light; --c1: #3b62cc; --c2: #d1621f; --c3: #0c8f79; --rest: #a3abb8; --ink: #1f2430; --soft: #5b6475; --grid: #e3e6ec; height: auto; background: #fff; color: var(--ink); font: 13px/1.4 var(--body); display: flex; flex-direction: column; gap: 8px; container-type: inline-size; width: 100%; }
+/* fonts used (all on Google Fonts): Figtree */
+.kui-twoaxes, .kui-twoaxes *, .kui-twoaxes *::before, .kui-twoaxes *::after { box-sizing: border-box; }
+.kui-twoaxes p { margin: 0; }
+.kui-twoaxes svg { display: block; width: 100%; height: auto; overflow: visible; }
+.kui-twoaxes .cp { font-weight: 600; font-size: 14px; }
+.kui-twoaxes .sub { font-size: 12px; color: var(--soft); }
+.kui-twoaxes form { display: contents; }
+.kui-twoaxes .sw { display: flex; flex-wrap: wrap; align-self: flex-start; border: 1px solid #868e9c; border-radius: 8px; overflow: hidden; }
+.kui-twoaxes .sw label { position: relative; display: flex; }
+.kui-twoaxes .sw input { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: pointer; }
+.kui-twoaxes .sw span { min-height: 30px; display: flex; align-items: center; padding: 0 12px; font-weight: 500; }
+.kui-twoaxes .sw :checked+span { background: var(--ink); color: #fff; forced-color-adjust: none; }
+.kui-twoaxes .sw :focus-visible+span { outline: 2px solid #1d4ed8; outline-offset: -4px; box-shadow: inset 0 0 0 2px #fff; }
+.kui-twoaxes i { font-style: normal; }
+.kui-twoaxes .tt { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: 0 12px; }
+.kui-twoaxes .say { margin-top: auto; font-size: 12.5px; }
+.kui-twoaxes .key { display: flex; flex-wrap: wrap; gap: 2px 14px; font-size: 12px; }
+.kui-twoaxes .key li { display: flex; align-items: center; gap: 6px; }
+.kui-twoaxes .key i { width: 12px; height: 12px; border-radius: 3px; background: var(--rest); forced-color-adjust: none; }
+.kui-twoaxes .key :is(.a,.b) { height: 3px; border-radius: 0; }
+.kui-twoaxes .sl { display: flex; align-items: center; gap: 8px; min-height: 26px; }
+.kui-twoaxes .sl input { flex: 1; min-width: 0; height: 24px; margin: 0; accent-color: #1f2430; cursor: pointer; }
+.kui-twoaxes .sl output { min-width: 1.2em; font-weight: 600; text-align: right; font-variant-numeric: tabular-nums; }
+.kui-twoaxes .plot { position: relative; isolation: isolate; height: 9.5em; margin: .5em 1em 1.7em 2.9em; touch-action: pan-y; }
+.kui-twoaxes .dr, .kui-twoaxes .dr svg { position: absolute; inset: 0; width: 100%; height: 100%; }
+.kui-twoaxes .plot .dr { z-index: 1; }
+.kui-twoaxes .dr path { fill: none; stroke-width: 2px; stroke-linejoin: round; vector-effect: non-scaling-stroke; }
+.kui-twoaxes .g { position: absolute; left: -.7em; right: -.7em; border-top: 1px solid var(--grid); }
+.kui-twoaxes :is(.g b,.x) { position: absolute; font-weight: 400; font-size: 11px; line-height: 1.4; color: var(--soft); white-space: nowrap; }
+.kui-twoaxes .g b { right: 100%; top: -.75em; padding-right: 4px; }
+.kui-twoaxes .g b.r { right: auto; left: 100%; padding: 0 0 0 4px; }
+.kui-twoaxes .x { top: calc(100% + .6em); transform: translateX(-50%); }
+.kui-twoaxes .d { position: absolute; width: 12px; height: 12px; margin: -6px; border: 2px solid #fff; border-radius: 50%; }
+.kui-twoaxes .n { position: absolute; font-size: 12px; line-height: 1.3; white-space: nowrap; }
+.kui-twoaxes .cur { position: absolute; top: 0; bottom: 0; left: var(--at); border-left: 1px solid var(--soft); pointer-events: none; }
+.kui-twoaxes .at { position: absolute; inset: -6px -.7em; width: auto; height: auto; margin: 0; appearance: none; -webkit-appearance: none; background: none; border-radius: 4px; pointer-events: none; z-index: 2; }
+.kui-twoaxes .at::-webkit-slider-thumb { -webkit-appearance: none; width: 1px; height: 1px; }
+.kui-twoaxes .at::-moz-range-thumb { width: 1px; height: 1px; border: 0; background: none; }
+.kui-twoaxes .at::-moz-range-track { background: none; }
+.kui-twoaxes .at:focus-visible { outline: 2px solid #1d4ed8; outline-offset: 1px; }
+.kui-twoaxes .rd { min-height: 1.4em; font-size: 12.5px; font-variant-numeric: tabular-nums; }
+.kui-twoaxes .plot { margin-inline: 3.2em; }
+.kui-twoaxes .dr .a { stroke: var(--c1); }
+.kui-twoaxes .dr .b { stroke: var(--c2); }
+.kui-twoaxes .d.a { background: var(--c1); }
+.kui-twoaxes .d.b { background: var(--c2); }
+.kui-twoaxes .sl.off { visibility: hidden; }
+.kui-twoaxes .dr .b { stroke-dasharray: 6 4; }
+@container (max-width:14em) {
+  .kui-twoaxes .o { display: none; }
+  .kui-twoaxes .sl { flex-wrap: wrap; }
+  .kui-twoaxes .sl input { order: 1; flex: 0 0 100%; }
+  .kui-twoaxes .sl output { margin-left: auto; }
+}
+.kui-twoaxes ul { margin: 0; padding: 0; list-style: none; }
+.kui-twoaxes div.plot { margin-inline: var(--side); }
+.kui-twoaxes .sl input:focus-visible { outline: 2px solid #1d4ed8; outline-offset: 2px; }
+.kui-twoaxes .ln { flex: none; width: 22px; height: 3px; fill: none; stroke-width: 3px; }
+.kui-twoaxes .ln.a { stroke: var(--c1); }
+.kui-twoaxes .ln.b { stroke: var(--c2); }
+.kui-twoaxes .ln.c { stroke: var(--c3); }</code></pre></div>
+<p>This is a React 19 component with TypeScript types. It uses only React and plain CSS. The files are yours, so you can change them.</p>
 </div>
 <div data-k-fw="Vue" hidden>
 <div class="k-code"><div class="k-ch"><h3>Install</h3><button type="button" class="k-btn" data-k-copy aria-label="Copy Install">Copy</button></div><pre tabindex="0" role="region" aria-label="Install" class="k-wrap"><code>npx shadcn add https://kindofui.vercel.app/r/twoaxes.json</code></pre></div>
@@ -454,7 +666,7 @@ function breakBar(stage, id, code) {
   const root = document.createElement('div'); root.className = 'brk'; root.innerHTML = '<div class="brk-bar"><button type="button" class="brk-open" aria-expanded="false">Break it</button></div><p class="brk-say" role="status">Put this demo under stress. The result is measured here, in your browser.</p>';
   const open = root.querySelector('button'), line = root.querySelector('p'); let tool = null, menu = null;
   const load = () => window.kuiBreakIt ? 0 : new Promise((ok, no) => { const s = document.createElement('script'); s.src = '/patterns/break-it.js'; s.onload = ok; s.onerror = () => { s.remove(); no(); }; document.head.append(s); });
-  open.addEventListener('click', async () => { if (!tool) { try { await load(); } catch (_) { root.classList.remove('brk-two'); line.textContent = 'This tool did not load. Check the network, then press the button again.'; return; } root.classList.toggle('brk-two', !!menu); tool = tool || window.kuiBreakIt(stage, id, code, root); } tool(open.ariaExpanded !== 'true'); });
+  open.addEventListener('click', async () => { if (!tool) { try { await load(); } catch (_) { root.classList.remove('brk-two'); line.textContent = 'This tool did not load. Check the network, then press the button again.'; return; } root.classList.toggle('brk-two', !!menu); tool = tool || window.kuiBreakIt(stage, id, () => { const c = code(); return { ...c, css: c.css.replace(/@media \(prefers-reduced-transparency:[^{]*\{[\s\S]*?\n\}\n?/g, '') }; }, root); } tool(open.ariaExpanded !== 'true'); });
   return on => { if (!on) { if (tool) tool(false); if (menu) stage.after(menu); root.remove(); return; }
     menu = stage.parentNode.querySelector('.state-menu'); stage.after(root); if (!menu) return; root.prepend(menu); root.classList.add('brk-two');
     /* "Long text" is in this bar, where it works together with the other stresses. The State menu keeps it in the code and in the prompt */

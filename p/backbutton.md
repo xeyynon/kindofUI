@@ -12,7 +12,7 @@ People expect Back to undo what looks like a new page: a photo opened full scree
   - The views are steps of one task: [Stepper / wizard](stepper.md)
   - The change is small, such as one part that opens: [Progressive disclosure](disclosure.md)
 - **Make it work for everyone:**
-  - When Back closes the photo, put the focus back on its small picture. WCAG 2.2, Focus Order (2.4.3). The demo does not do this yet.
+  - When Back closes the photo, put the focus back on its small picture. WCAG 2.2, Focus Order (2.4.3). The demo does this.
   - Give each new view its own page title. WCAG 2.2, Page Titled (2.4.2). The demo does not do this yet.
 - **Based on:** Baymard on Back button expectations (2020): 59% of e-commerce sites break at least one; 37% get overlays wrong
 - **Use it in a real product:** [Wikipedia](https://en.wikipedia.org/wiki/Cat). Press a picture to open it full screen, then press Back. Checked on 2026-12-24.
@@ -31,7 +31,7 @@ Use something else when:
 - The views are steps of one task: Stepper / wizard
 - The change is small, such as one part that opens: Progressive disclosure
 Make it work for everyone:
-- When Back closes the photo, put the focus back on its small picture. WCAG 2.2, Focus Order (2.4.3). The demo does not do this yet.
+- When Back closes the photo, put the focus back on its small picture. WCAG 2.2, Focus Order (2.4.3). The demo does this.
 - Give each new view its own page title. WCAG 2.2, Page Titled (2.4.2). The demo does not do this yet.
 Based on: Baymard on Back button expectations (2020): 59% of e-commerce sites break at least one; 37% get overlays wrong
 Source: Study, Baymard Institute, "4 Design Patterns That Violate “Back” Button UX Expectations": "if a new view conceptually feels like a new page, it will be perceived as one". It backs: "People expect Back to undo what looks like a new page". https://baymard.com/blog/back-button-expectations (quote found on 24 Dec 2026)
@@ -82,6 +82,8 @@ Copy and adapt the code. Most of the CSS applies only to this demo. Your page sh
 .s-esum .seg button,.s-lbl .seg button,.s-pwd .seg button,.s-fcs .seg button,.s-back .seg button { flex: 1; border: 0; border-left: 1px solid #c9ced8; background: #fff; color: #4a5160; padding: 5px 6px; font: 600 11px var(--body); }
 .s-esum .seg button:first-child,.s-lbl .seg button:first-child,.s-pwd .seg button:first-child,.s-fcs .seg button:first-child,.s-back .seg button:first-child { border-left: 0; }
 .s-esum .seg [aria-pressed="true"],.s-lbl .seg [aria-pressed="true"],.s-pwd .seg [aria-pressed="true"],.s-fcs .seg [aria-pressed="true"],.s-back .seg [aria-pressed="true"] { background: #1f2430; color: #fff; }
+.s-esum .seg button:focus-visible,.s-lbl .seg button:focus-visible,.s-pwd .seg button:focus-visible,.s-fcs .seg button:focus-visible,.s-back .seg button:focus-visible { outline: 2px solid #3557e0; outline-offset: -4px; }
+.s-esum .seg [aria-pressed="true"]:focus-visible,.s-lbl .seg [aria-pressed="true"]:focus-visible,.s-pwd .seg [aria-pressed="true"]:focus-visible,.s-fcs .seg [aria-pressed="true"]:focus-visible,.s-back .seg [aria-pressed="true"]:focus-visible { outline-color: #fff; }
 .s-dly .act,.s-rsv .act,.s-esum .act,.s-lbl .act,.s-pwd .act,.s-dbl .act,.s-inl .act,.s-fcs .act,.s-back .act { border: 1px solid #1f2430; background: #1f2430; color: #fff; border-radius: 6px; padding: 6px 12px; font: 600 12px var(--body); }
 .s-dly .ghost,.s-rsv .ghost,.s-fcs .ghost,.s-back .ghost { border: 1px solid #c9ced8; background: #fff; color: #1f2430; border-radius: 6px; padding: 5px 10px; font: 600 11px var(--body); }
 .s-back { display: grid; grid-template-rows: auto 1fr auto; gap: 0; }
@@ -113,13 +115,13 @@ document.querySelectorAll('.s-back:not([data-started])').forEach(demo => {
   // back button: a mini browser with its own history
   (() => {
     const st = demo;
-    const page = $('.page', st), url = $('.url', st), res = $('.res', st); let mode = 'no', stack = [];
+    const page = $('.page', st), url = $('.url', st), res = $('.res', st); let mode = 'no', stack = [], from;
     const shop = () => { page.innerHTML = '<p class="hd">Desk lamps</p>' + [1, 2, 3, 4, 5, 6].map(i => `<button class="th" type="button" aria-label="Open photo ${i}"></button>`).join('') + '<div class="lb" hidden><div></div></div>'; url.textContent = 'shop.example/lamps'; };
     const away = () => { page.innerHTML = '<div class="away"><b style="color:#1f2430">Search results</b><i style="width:90%"></i><i style="width:70%"></i><i style="width:80%"></i></div>'; url.textContent = 'shop.example/search?q=lamp'; };
     const reset = () => { stack = ['search']; shop(); res.textContent = 'Open a photo, then press the Back arrow.'; };
-    page.addEventListener('click', e => { const t = e.target.closest('.th'); if (!t) return; $('.lb', page).hidden = false; if (mode === 'yes') { stack.push('photo'); url.textContent = 'shop.example/lamps#photo'; } res.textContent = 'Photo open. Now press the Back arrow.'; });
+    page.addEventListener('click', e => { const t = e.target.closest('.th'); if (!t) return; from = t; $('.lb', page).hidden = false; if (mode === 'yes') { stack.push('photo'); url.textContent = 'shop.example/lamps#photo'; } res.textContent = 'Photo open. Now press the Back arrow.'; });
     $('.bk', st).addEventListener('click', () => { const lb = $('.lb', page);
-      if (mode === 'yes' && stack[stack.length - 1] === 'photo') { stack.pop(); lb.hidden = true; url.textContent = 'shop.example/lamps'; res.innerHTML = 'Back <b>closed the photo</b>. You are still on the lamps page.'; }
+      if (mode === 'yes' && stack[stack.length - 1] === 'photo') { stack.pop(); lb.hidden = true; from.focus(); url.textContent = 'shop.example/lamps'; res.innerHTML = 'Back <b>closed the photo</b>. You are still on the lamps page.'; }
       else if (page.querySelector('.th')) { away(); res.innerHTML = 'Back <b>left the page</b>. The lamps and your place are gone.'; setTimeout(reset, 2600); } });
     $$('.seg button', st).forEach(b => b.addEventListener('click', () => { mode = b.dataset.m; $$('.seg button', st).forEach(x => x.setAttribute('aria-pressed', x === b)); reset(); }));
     reset();

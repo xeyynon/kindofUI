@@ -6,13 +6,13 @@
 .kui-fullscreen button { font: inherit; cursor: pointer; }
 .kui-fullscreen .scr { position: absolute; inset: 0; overflow-y: auto; scroll-snap-type: y mandatory; scrollbar-width: none; }
 .kui-fullscreen .scr::-webkit-scrollbar { display: none; }
+.kui-fullscreen .scr:focus-visible { background: #0f172a; outline: 2px solid #fff; outline-offset: -4px; }
 .kui-fullscreen .scr > div { height: 100%; scroll-snap-align: start; display: grid; place-content: center; justify-items: center; gap: 4px; text-align: center; }
 .kui-fullscreen .scr b { font: 800 34px var(--display); }
 .kui-fullscreen .scr span { font-size: 13px; opacity: .85; }
 .kui-fullscreen .dots { position: absolute; right: 12px; top: 50%; transform: translateY(-50%); display: grid; gap: 18px; }
 .kui-fullscreen .dots button { width: 8px; height: 8px; border-radius: 4px; border: 0; padding: 0; background: rgba(255,255,255,.45); transition: height .2s; }
 .kui-fullscreen .dots button.on { background: #fff; height: 20px; }
-.kui-fullscreen .scr:focus-visible { outline: 2px solid #fff; outline-offset: -4px; }
 .kui-fullscreen .dots button:focus-visible { outline: 2px solid #fff; outline-offset: 3px; }
 @media (prefers-reduced-motion: reduce) {
   .kui-fullscreen .dots button { transition: none; }

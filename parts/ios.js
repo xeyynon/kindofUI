@@ -4,7 +4,7 @@
 {
 const html = `
 <div class="stage s-ios">
-    <h4 role="none">Settings</h4><div class="sr">⌕ Search</div>
+    <h4>Settings</h4><div class="sr">⌕ Search</div>
     <div class="grp"><div class="row"><i style="background:#ff9500">✈</i><span>Airplane Mode</span><button class="isw" aria-pressed="false" aria-label="Airplane Mode" data-toggle></button></div><div class="row"><i style="background:#007aff">≋</i><span>Wi‑Fi</span><em>Home_5G</em><b>›</b></div><div class="row"><i style="background:#34c759">◉</i><span>Mobile Data</span><b>›</b></div></div>
     <div class="grp"><div class="row"><i style="background:#ff3b30">◔</i><span>Notifications</span><b>›</b></div></div>
   </div>

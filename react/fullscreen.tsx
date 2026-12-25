@@ -7,7 +7,7 @@ import './fullscreen.css';
 
 export type SnapSectionsProps = ComponentProps<'div'> & {
   label?: string;
-  /** The name of each dot. The number starts at 1. */
+  /** The name of each dot. The number starts at 1. Give the title of the section when it has one. */
   dotLabel?: (number: number) => string;
 };
 

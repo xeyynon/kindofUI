@@ -288,15 +288,108 @@ Real key presses in Chromium 158 on Windows, 25 December 2026. Not tested: other
 });</code></pre></div>
 </div>
 <div data-k-fw="React" hidden>
-<p>This card has no React component yet. The file below is a custom element, and you can use it in a React app.</p>
-<div class="k-code"><div class="k-ch"><h3>Install</h3><button type="button" class="k-btn" data-k-copy aria-label="Copy Install">Copy</button></div><pre tabindex="0" role="region" aria-label="Install" class="k-wrap"><code>npx shadcn add https://kindofui.vercel.app/r/actionsheet.json</code></pre></div>
-<p>Run the command in the folder of your project. It adds one file: <code>src/kindofui/actionsheet.js</code>. <a href="/parts/actionsheet.js" download>Or download the file.</a></p>
-<div class="k-code"><div class="k-ch"><h3>Use in React</h3><button type="button" class="k-btn" data-k-copy aria-label="Copy Use in React">Copy</button></div><pre tabindex="0" role="region" aria-label="Use in React" class="k-wrap"><code>import './kindofui/actionsheet.js';
+<div class="k-code"><div class="k-ch"><h3>Install</h3><button type="button" class="k-btn" data-k-copy aria-label="Copy Install">Copy</button></div><pre tabindex="0" role="region" aria-label="Install" class="k-wrap"><code>npx shadcn add https://kindofui.vercel.app/r/react-actionsheet.json</code></pre></div>
+<p>Run the command in the folder of your project. It adds two files to src/kindofui/react: actionsheet.tsx and actionsheet.css.</p>
+<div class="k-code"><div class="k-ch"><h3>Example</h3><button type="button" class="k-btn" data-k-copy aria-label="Copy Example">Copy</button></div><pre tabindex="0" role="region" aria-label="Example"><code>import { useState } from 'react';
+import { ActionSheet } from './kindofui/react/actionsheet';
+
+const draft = 'Hi Farida, the hall is free on 14 February from 4 PM. I can hold it for you until Friday.';
 
 export default function App() {
-  return &lt;kui-actionsheet /&gt;;
+  const [asking, setAsking] = useState(false);
+  const [text, setText] = useState(draft);
+  const [said, setSaid] = useState('');
+  const end = (words: string) =&gt; { setText(''); setSaid(words); };
+
+  return (
+    &lt;&gt;
+      {text ? &lt;button type=&quot;button&quot; aria-haspopup=&quot;dialog&quot; onClick={() =&gt; { setAsking(true); setSaid(''); }}&gt;Cancel&lt;/button&gt;
+        : &lt;button type=&quot;button&quot; onClick={() =&gt; { setText(draft); setSaid(''); }}&gt;Write again&lt;/button&gt;}
+      &lt;h2&gt;Reply&lt;/h2&gt;
+      &lt;p&gt;To: Farida Khan&lt;/p&gt;
+      &lt;p&gt;{text}&lt;/p&gt;
+      &lt;p role=&quot;status&quot;&gt;{said}&lt;/p&gt;
+      &lt;ActionSheet open={asking} onClose={() =&gt; setAsking(false)} title=&quot;Keep this draft?&quot; cancelLabel=&quot;Keep writing&quot; actions={[
+        { label: 'Delete draft', danger: true, onSelect: () =&gt; end('Draft deleted.') },
+        { label: 'Save draft', onSelect: () =&gt; end('Draft saved.') }
+      ]} /&gt;
+    &lt;/&gt;
+  );
 }</code></pre></div>
-<p>This is a custom element: one file that makes a new HTML tag. The text and data are fixed until you edit the file. The CSS of your page does not style the parts inside it. A value that a person enters does not go out with your form.</p>
+<div class="k-code"><div class="k-ch"><h3>actionsheet.tsx</h3><button type="button" class="k-btn" data-k-copy aria-label="Copy actionsheet.tsx">Copy</button></div><pre tabindex="0" role="region" aria-label="actionsheet.tsx"><code>// Action sheet, from kindofui: https://kindofui.vercel.app/patterns/actionsheet
+// SPDX-License-Identifier: MIT-0
+'use client';
+import { useEffect, useId, useRef } from 'react';
+import type { ComponentProps, KeyboardEvent, ReactNode, SyntheticEvent } from 'react';
+import './actionsheet.css';
+
+export type SheetAction = { /** Says what happens, for example &quot;Delete draft&quot;, not &quot;Yes&quot;. */ label: string; onSelect: () =&gt; void; /** Red text, for a choice that takes something away. */ danger?: boolean };
+
+export type ActionSheetProps = Omit&lt;ComponentProps&lt;'dialog'&gt;, 'title' | 'open' | 'onClose' | 'ref' | 'children'&gt; &amp; {
+  open: boolean;
+  /** Runs after each choice, on the safe button, on Escape and on a press on the dark page. */
+  onClose: () =&gt; void;
+  /** A short question, for example &quot;Keep this draft?&quot;. */
+  title: ReactNode;
+  /** Two or three choices. */
+  actions: readonly SheetAction[];
+  /** The safe choice. It changes nothing and gets the focus first. */
+  cancelLabel?: string;
+};
+
+/** A dialog over the page. The Tab key stays in it, and the browser gives the focus back when it closes. &quot;data-first&quot; marks the part that gets the focus. */
+function useDialog(open: boolean, onClose: () =&gt; void) {
+  const ref = useRef&lt;HTMLDialogElement&gt;(null);
+  useEffect(() =&gt; {
+    const dialog = ref.current;
+    if (!open || !dialog) return;
+    dialog.showModal();
+    dialog.querySelector&lt;HTMLElement&gt;('[data-first]')?.focus({ preventScroll: true });
+    return () =&gt; dialog.close();
+  }, [open]);
+  const onKeyDown = (e: KeyboardEvent&lt;HTMLDialogElement&gt;) =&gt; {
+    if (e.key !== 'Tab') return;
+    const all = [...e.currentTarget.querySelectorAll&lt;HTMLElement&gt;('a[href], button, input, select, textarea, [tabindex]')].filter(x =&gt; x.tabIndex &gt;= 0 &amp;&amp; !x.matches(':disabled') &amp;&amp; x.getClientRects().length &gt; 0);
+    const end = e.shiftKey ? all[0] : all.at(-1);
+    if (document.activeElement !== end &amp;&amp; all.length) return;
+    e.preventDefault();
+    (e.shiftKey ? all.at(-1) : all[0])?.focus();
+  };
+  return { ref, onKeyDown, onCancel: (e: SyntheticEvent) =&gt; { e.preventDefault(); onClose(); }, onClose: (e: SyntheticEvent&lt;HTMLDialogElement&gt;) =&gt; { if (open &amp;&amp; !e.currentTarget.open) onClose(); } };
+}
+
+export function ActionSheet({ open, onClose, title, actions, cancelLabel = 'Cancel', className = '', ...rest }: ActionSheetProps) {
+  const id = useId(), dialog = useDialog(open, onClose);
+
+  return (
+    &lt;div className=&quot;kui-actionsheet&quot;&gt;
+      &lt;dialog aria-labelledby={id} {...rest} {...dialog} className={`ov ${className}`.trim()} onClick={e =&gt; { if (e.target === e.currentTarget || (e.target as Element).matches('.sh')) onClose(); }}&gt;
+        &lt;div className=&quot;sh&quot;&gt;
+          &lt;div className=&quot;g&quot;&gt;&lt;b id={id}&gt;{title}&lt;/b&gt;{actions.map(a =&gt; &lt;button key={a.label} type=&quot;button&quot; className={a.danger ? 'del' : undefined} onClick={() =&gt; { onClose(); a.onSelect(); }}&gt;{a.label}&lt;/button&gt;)}&lt;/div&gt;
+          &lt;button type=&quot;button&quot; className=&quot;no&quot; data-first onClick={onClose}&gt;{cancelLabel}&lt;/button&gt;
+        &lt;/div&gt;
+      &lt;/dialog&gt;
+    &lt;/div&gt;
+  );
+}</code></pre></div>
+<div class="k-code"><div class="k-ch"><h3>actionsheet.css</h3><button type="button" class="k-btn" data-k-copy aria-label="Copy actionsheet.css">Copy</button></div><pre tabindex="0" role="region" aria-label="actionsheet.css"><code>/* Action sheet, from kindofui: https://kindofui.vercel.app/patterns/actionsheet
+   SPDX-License-Identifier: MIT-0 */
+.kui-actionsheet { --body: &quot;Figtree&quot;,system-ui,sans-serif; font: 15px/1.55 system-ui, sans-serif; color-scheme: light; height: auto; color: #1f2430; font-size: 13px; overflow-wrap: anywhere; }
+/* fonts used (all on Google Fonts): Figtree */
+.kui-actionsheet, .kui-actionsheet *, .kui-actionsheet *::before, .kui-actionsheet *::after { box-sizing: border-box; }
+.kui-actionsheet button { font: inherit; cursor: pointer; }
+.kui-actionsheet [hidden] { display: none !important; }
+.kui-actionsheet .sh { position: absolute; inset: auto 0 0; max-height: 100%; overflow: auto; padding: 8px; display: grid; gap: 8px; max-width: 480px; margin: 0 auto; }
+.kui-actionsheet .g { display: grid; border-radius: 12px; background: #fff; overflow: hidden; }
+.kui-actionsheet .g b { padding: 10px 12px; font-size: 12.5px; text-align: center; color: #475063; }
+.kui-actionsheet .sh button { min-height: 42px; padding: 6px 12px; border: 0; border-top: 1px solid #e3e6ec; background: #fff; color: #1d4ed8; font: 15px var(--body); cursor: pointer; }
+.kui-actionsheet .sh button:hover { background: #f3f5f8; }
+.kui-actionsheet .sh button:focus-visible { outline-offset: -3px; border-radius: 12px; }
+.kui-actionsheet .sh .del { color: #b42318; }
+.kui-actionsheet .sh .no { border: 0; border-radius: 12px; font-weight: 600; }
+.kui-actionsheet .ov { position: fixed; inset: 0; width: 100%; height: 100%; max-width: none; max-height: none; margin: 0; padding: 0; border: 0; overflow: hidden; background: rgba(17,24,39,.5); color: inherit; }
+.kui-actionsheet .ov::backdrop { background: none; }</code></pre></div>
+<p>This is a React 19 component with TypeScript types. It uses only React and plain CSS. The files are yours, so you can change them.</p>
 </div>
 <div data-k-fw="Vue" hidden>
 <div class="k-code"><div class="k-ch"><h3>Install</h3><button type="button" class="k-btn" data-k-copy aria-label="Copy Install">Copy</button></div><pre tabindex="0" role="region" aria-label="Install" class="k-wrap"><code>npx shadcn add https://kindofui.vercel.app/r/actionsheet.json</code></pre></div>
@@ -358,7 +451,7 @@ function breakBar(stage, id, code) {
   const root = document.createElement('div'); root.className = 'brk'; root.innerHTML = '<div class="brk-bar"><button type="button" class="brk-open" aria-expanded="false">Break it</button></div><p class="brk-say" role="status">Put this demo under stress. The result is measured here, in your browser.</p>';
   const open = root.querySelector('button'), line = root.querySelector('p'); let tool = null, menu = null;
   const load = () => window.kuiBreakIt ? 0 : new Promise((ok, no) => { const s = document.createElement('script'); s.src = '/patterns/break-it.js'; s.onload = ok; s.onerror = () => { s.remove(); no(); }; document.head.append(s); });
-  open.addEventListener('click', async () => { if (!tool) { try { await load(); } catch (_) { root.classList.remove('brk-two'); line.textContent = 'This tool did not load. Check the network, then press the button again.'; return; } root.classList.toggle('brk-two', !!menu); tool = tool || window.kuiBreakIt(stage, id, code, root); } tool(open.ariaExpanded !== 'true'); });
+  open.addEventListener('click', async () => { if (!tool) { try { await load(); } catch (_) { root.classList.remove('brk-two'); line.textContent = 'This tool did not load. Check the network, then press the button again.'; return; } root.classList.toggle('brk-two', !!menu); tool = tool || window.kuiBreakIt(stage, id, () => { const c = code(); return { ...c, css: c.css.replace(/@media \(prefers-reduced-transparency:[^{]*\{[\s\S]*?\n\}\n?/g, '') }; }, root); } tool(open.ariaExpanded !== 'true'); });
   return on => { if (!on) { if (tool) tool(false); if (menu) stage.after(menu); root.remove(); return; }
     menu = stage.parentNode.querySelector('.state-menu'); stage.after(root); if (!menu) return; root.prepend(menu); root.classList.add('brk-two');
     /* "Long text" is in this bar, where it works together with the other stresses. The State menu keeps it in the code and in the prompt */

@@ -290,15 +290,119 @@ Real key presses in Chromium 158 on Windows, 25 December 2026. Not tested: other
 });</code></pre></div>
 </div>
 <div data-k-fw="React" hidden>
-<p>This card has no React component yet. The file below is a custom element, and you can use it in a React app.</p>
-<div class="k-code"><div class="k-ch"><h3>Install</h3><button type="button" class="k-btn" data-k-copy aria-label="Copy Install">Copy</button></div><pre tabindex="0" role="region" aria-label="Install" class="k-wrap"><code>npx shadcn add https://kindofui.vercel.app/r/calendar.json</code></pre></div>
-<p>Run the command in the folder of your project. It adds one file: <code>src/kindofui/calendar.js</code>. <a href="/parts/calendar.js" download>Or download the file.</a></p>
-<div class="k-code"><div class="k-ch"><h3>Use in React</h3><button type="button" class="k-btn" data-k-copy aria-label="Copy Use in React">Copy</button></div><pre tabindex="0" role="region" aria-label="Use in React" class="k-wrap"><code>import './kindofui/calendar.js';
+<div class="k-code"><div class="k-ch"><h3>Install</h3><button type="button" class="k-btn" data-k-copy aria-label="Copy Install">Copy</button></div><pre tabindex="0" role="region" aria-label="Install" class="k-wrap"><code>npx shadcn add https://kindofui.vercel.app/r/react-calendar.json</code></pre></div>
+<p>Run the command in the folder of your project. It adds two files to src/kindofui/react: calendar.tsx and calendar.css.</p>
+<div class="k-code"><div class="k-ch"><h3>Example</h3><button type="button" class="k-btn" data-k-copy aria-label="Copy Example">Copy</button></div><pre tabindex="0" role="region" aria-label="Example"><code>import { EventCalendar } from './kindofui/react/calendar';
+
+// Rowing each Tuesday, a race on the second Saturday and repairs on the first Monday. In your app, this reads your own list.
+function plans(day: Date) {
+  const week = day.getDay(), date = day.getDate();
+  if (week === 2) return [{ time: '18:30', name: 'Rowing practice' }];
+  if (week === 6 &amp;&amp; date &gt; 7 &amp;&amp; date &lt; 15) return [{ time: '07:00', name: 'Race on Lake Moor' }, { time: '13:00', name: 'Lunch at the boat house' }];
+  if (week === 1 &amp;&amp; date &lt; 8) return [{ time: '17:00', name: 'Boat repair, bring gloves' }];
+  return [];
+}
 
 export default function App() {
-  return &lt;kui-calendar /&gt;;
+  return &lt;EventCalendar events={plans} defaultValue={new Date(2026, 0, 6)} /&gt;;
 }</code></pre></div>
-<p>This is a custom element: one file that makes a new HTML tag. The text and data are fixed until you edit the file. The CSS of your page does not style the parts inside it. A value that a person enters does not go out with your form.</p>
+<div class="k-code"><div class="k-ch"><h3>calendar.tsx</h3><button type="button" class="k-btn" data-k-copy aria-label="Copy calendar.tsx">Copy</button></div><pre tabindex="0" role="region" aria-label="calendar.tsx"><code>// Calendar view, from kindofui: https://kindofui.vercel.app/patterns/calendar
+// SPDX-License-Identifier: MIT-0
+'use client';
+import { useEffect, useId, useRef, useState } from 'react';
+import type { ComponentProps, KeyboardEvent } from 'react';
+import './calendar.css';
+
+const TEXTS = { previous: 'Previous month', next: 'Next month', nothing: 'Nothing planned', events: (n: number) =&gt; `${n} ${n === 1 ? 'event' : 'events'}`, /** The short name of a day of the week. */ day: (name: string) =&gt; name.slice(0, 2) };
+
+export type CalendarEvent = { name: string; /** For example &quot;18:30&quot;. */ time?: string };
+export type EventCalendarProps = Omit&lt;ComponentProps&lt;'div'&gt;, 'defaultValue' | 'children'&gt; &amp; {
+  /** Gives the events of one day, in their order. */
+  events: (day: Date) =&gt; readonly CalendarEvent[];
+  /** The chosen day. Leave both out, and the calendar starts today. Give one when a server draws the page, because its day can be another one. */
+  value?: Date;
+  defaultValue?: Date;
+  onValueChange?: (day: Date) =&gt; void;
+  /** The first day of the week: 1 is Monday, 0 is Sunday, 6 is Saturday. */
+  weekStart?: 0 | 1 | 6;
+  /** For the names of the days and months. */
+  locale?: string;
+  /** Your own words, for example for another language. */
+  texts?: Partial&lt;typeof TEXTS&gt;;
+};
+
+const plus = (d: Date, days: number) =&gt; new Date(d.getFullYear(), d.getMonth(), d.getDate() + days);
+/** The same day in another month. The 31st becomes the last day of a shorter month. */
+const month = (d: Date, months: number) =&gt; { const last = new Date(d.getFullYear(), d.getMonth() + months + 1, 0); return new Date(last.getFullYear(), last.getMonth(), Math.min(d.getDate(), last.getDate())); };
+
+/** A month with a mark on each day that has events, and the events of the chosen day. The arrow keys, Home, End, Page Up and Page Down go through the days. */
+export function EventCalendar({ events, value, defaultValue, onValueChange, weekStart = 1, locale = 'en-GB', texts, className = '', ...rest }: EventCalendarProps) {
+  const t = { ...TEXTS, ...texts }, id = useId(), body = useRef&lt;HTMLTableSectionElement&gt;(null), move = useRef(false), [today, setToday] = useState('');
+  const [kept, setKept] = useState(() =&gt; defaultValue ?? new Date()), day = value ?? kept, y = day.getFullYear(), m = day.getMonth();
+  const inWeek = (d: Date) =&gt; (d.getDay() - weekStart + 7) % 7, gap = inWeek(new Date(y, m, 1)), count = new Date(y, m + 1, 0).getDate();
+  const write = (d: Date, o: Intl.DateTimeFormatOptions) =&gt; d.toLocaleDateString(locale, o), full = (d: Date) =&gt; write(d, { weekday: 'long', day: 'numeric', month: 'long' });
+  const go = (next: Date, focus = false) =&gt; { move.current = focus; if (!value) setKept(next); onValueChange?.(next); };
+
+  // The server can be in another time zone, so only the browser marks today.
+  useEffect(() =&gt; setToday(new Date().toDateString()), []);
+  useEffect(() =&gt; { if (move.current) body.current?.querySelector&lt;HTMLElement&gt;('[tabindex=&quot;0&quot;]')?.focus({ preventScroll: true }); move.current = false; }, [day]);
+
+  const onKeyDown = (e: KeyboardEvent) =&gt; {
+    if (e.ctrlKey || e.metaKey || e.altKey) return;
+    const page = e.shiftKey ? 12 : 1, keys: Record&lt;string, () =&gt; Date&gt; = {
+      ArrowLeft: () =&gt; plus(day, -1), ArrowRight: () =&gt; plus(day, 1), ArrowUp: () =&gt; plus(day, -7), ArrowDown: () =&gt; plus(day, 7),
+      Home: () =&gt; plus(day, -inWeek(day)), End: () =&gt; plus(day, 6 - inWeek(day)), PageUp: () =&gt; month(day, -page), PageDown: () =&gt; month(day, page)
+    }, to = keys[e.key];
+    if (!to) return;
+    e.preventDefault();
+    go(to(), true);
+  };
+  const cell = (n: number) =&gt; {
+    if (n &lt; 1 || n &gt; count) return &lt;td key={n} /&gt;;
+    const d = new Date(y, m, n), on = n === day.getDate(), all = events(d).length;
+    return &lt;td key={n} tabIndex={on ? 0 : -1} aria-selected={on} aria-label={full(d) + (all ? `, ${t.events(all)}` : '')} aria-current={d.toDateString() === today ? 'date' : undefined} onClick={() =&gt; go(d, true)}&gt;{n}{all &gt; 0 &amp;&amp; &lt;i /&gt;}&lt;/td&gt;;
+  };
+  const plans = events(day), arrow = (name: string, path: string, way: number) =&gt; &lt;button type=&quot;button&quot; aria-label={name} onClick={() =&gt; go(month(day, way))}&gt;&lt;svg viewBox=&quot;0 0 16 16&quot; aria-hidden=&quot;true&quot;&gt;&lt;path d={path} fill=&quot;none&quot; stroke=&quot;currentColor&quot; strokeWidth=&quot;1.8&quot; /&gt;&lt;/svg&gt;&lt;/button&gt;;
+
+  return (
+    &lt;div {...rest} className={`kui-calendar ${className}`.trim()}&gt;
+      &lt;div className=&quot;mo&quot;&gt;
+        &lt;div className=&quot;hd&quot;&gt;&lt;b id={id} aria-live=&quot;polite&quot;&gt;{write(day, { month: 'long', year: 'numeric' })}&lt;/b&gt;{arrow(t.previous, 'M10 3 5 8l5 5', -1)}{arrow(t.next, 'm6 3 5 5-5 5', 1)}&lt;/div&gt;
+        &lt;table role=&quot;grid&quot; aria-labelledby={id}&gt;
+          &lt;thead&gt;&lt;tr&gt;{[0, 1, 2, 3, 4, 5, 6].map(i =&gt; { const name = write(new Date(2024, 0, 7 + weekStart + i), { weekday: 'long' }); return &lt;th key={i} abbr={name}&gt;{t.day(name)}&lt;/th&gt;; })}&lt;/tr&gt;&lt;/thead&gt;
+          &lt;tbody ref={body} onKeyDown={onKeyDown}&gt;{Array.from({ length: Math.ceil((gap + count) / 7) }, (_, w) =&gt; &lt;tr key={w}&gt;{[1, 2, 3, 4, 5, 6, 7].map(i =&gt; cell(w * 7 + i - gap))}&lt;/tr&gt;)}&lt;/tbody&gt;
+        &lt;/table&gt;
+      &lt;/div&gt;
+      &lt;div className=&quot;ag&quot;&gt;&lt;b&gt;{full(day)}&lt;/b&gt;&lt;ul&gt;{plans.length ? plans.map((p, i) =&gt; &lt;li key={i}&gt;{p.time &amp;&amp; &lt;time&gt;{p.time}&lt;/time&gt;}&lt;span&gt;{p.name}&lt;/span&gt;&lt;/li&gt;) : &lt;li&gt;&lt;span&gt;{t.nothing}&lt;/span&gt;&lt;/li&gt;}&lt;/ul&gt;&lt;/div&gt;
+    &lt;/div&gt;
+  );
+}</code></pre></div>
+<div class="k-code"><div class="k-ch"><h3>calendar.css</h3><button type="button" class="k-btn" data-k-copy aria-label="Copy calendar.css">Copy</button></div><pre tabindex="0" role="region" aria-label="calendar.css"><code>/* Calendar view, from kindofui: https://kindofui.vercel.app/patterns/calendar
+   SPDX-License-Identifier: MIT-0 */
+.kui-calendar, .kui-calendar *, .kui-calendar *::before, .kui-calendar *::after { box-sizing: border-box; }
+.kui-calendar { position: relative; font: 15px/1.55 system-ui, sans-serif; color-scheme: light; height: auto; background: #fff; color: #1f2430; font-size: 13px; overflow-wrap: anywhere; display: flex; flex-wrap: wrap; align-content: flex-start; gap: 8px 20px; }
+.kui-calendar button { font: inherit; cursor: pointer; }
+.kui-calendar .mo { flex: 1 1 260px; max-width: 340px; }
+.kui-calendar .mo .hd { display: flex; align-items: center; gap: 4px; }
+.kui-calendar .hd b { flex: 1; font-size: 15px; }
+.kui-calendar .hd button { width: 30px; height: 30px; padding: 0; display: grid; place-items: center; border: 0; border-radius: 6px; background: none; color: #1f2430; cursor: pointer; }
+.kui-calendar .hd button:hover { background: #eef1f6; }
+.kui-calendar .hd svg { width: 16px; height: 16px; }
+.kui-calendar table { width: 100%; border-collapse: collapse; table-layout: fixed; text-align: center; }
+.kui-calendar th { padding: 2px 0; font-size: 12px; font-weight: 500; color: #5b6475; }
+.kui-calendar td { position: relative; height: 29px; padding: 0 0 5px; border-radius: 6px; font-variant-numeric: tabular-nums; overflow-wrap: normal; }
+.kui-calendar td[tabindex] { cursor: pointer; }
+.kui-calendar td[tabindex]:hover { background: #eef1f6; }
+.kui-calendar td[aria-selected=&quot;true&quot;], .kui-calendar td[aria-selected=&quot;true&quot;]:hover { background: #1f2430; color: #fff; }
+.kui-calendar td:focus-visible { outline-offset: 1px; }
+.kui-calendar td[aria-current] { font-weight: 700; text-decoration: underline; text-underline-offset: 2px; }
+.kui-calendar td i { position: absolute; bottom: 3px; left: calc(50% - 7px); width: 14px; height: 3px; border-radius: 2px; background: #0f766e; }
+.kui-calendar td[aria-selected=&quot;true&quot;] i { background: #7fd6cb; }
+.kui-calendar .ag { flex: 1 1 150px; min-height: 50px; padding-top: 5px; }
+.kui-calendar .ag li { display: flex; flex-wrap: wrap; gap: 0 10px; margin-top: 6px; }
+.kui-calendar .ag time { color: #475063; font-variant-numeric: tabular-nums; }
+.kui-calendar ul { margin: 0; padding: 0; list-style: none; }</code></pre></div>
+<p>This is a React 19 component with TypeScript types. It uses only React and plain CSS. The files are yours, so you can change them.</p>
 </div>
 <div data-k-fw="Vue" hidden>
 <div class="k-code"><div class="k-ch"><h3>Install</h3><button type="button" class="k-btn" data-k-copy aria-label="Copy Install">Copy</button></div><pre tabindex="0" role="region" aria-label="Install" class="k-wrap"><code>npx shadcn add https://kindofui.vercel.app/r/calendar.json</code></pre></div>
@@ -359,7 +463,7 @@ function breakBar(stage, id, code) {
   const root = document.createElement('div'); root.className = 'brk'; root.innerHTML = '<div class="brk-bar"><button type="button" class="brk-open" aria-expanded="false">Break it</button></div><p class="brk-say" role="status">Put this demo under stress. The result is measured here, in your browser.</p>';
   const open = root.querySelector('button'), line = root.querySelector('p'); let tool = null, menu = null;
   const load = () => window.kuiBreakIt ? 0 : new Promise((ok, no) => { const s = document.createElement('script'); s.src = '/patterns/break-it.js'; s.onload = ok; s.onerror = () => { s.remove(); no(); }; document.head.append(s); });
-  open.addEventListener('click', async () => { if (!tool) { try { await load(); } catch (_) { root.classList.remove('brk-two'); line.textContent = 'This tool did not load. Check the network, then press the button again.'; return; } root.classList.toggle('brk-two', !!menu); tool = tool || window.kuiBreakIt(stage, id, code, root); } tool(open.ariaExpanded !== 'true'); });
+  open.addEventListener('click', async () => { if (!tool) { try { await load(); } catch (_) { root.classList.remove('brk-two'); line.textContent = 'This tool did not load. Check the network, then press the button again.'; return; } root.classList.toggle('brk-two', !!menu); tool = tool || window.kuiBreakIt(stage, id, () => { const c = code(); return { ...c, css: c.css.replace(/@media \(prefers-reduced-transparency:[^{]*\{[\s\S]*?\n\}\n?/g, '') }; }, root); } tool(open.ariaExpanded !== 'true'); });
   return on => { if (!on) { if (tool) tool(false); if (menu) stage.after(menu); root.remove(); return; }
     menu = stage.parentNode.querySelector('.state-menu'); stage.after(root); if (!menu) return; root.prepend(menu); root.classList.add('brk-two');
     /* "Long text" is in this bar, where it works together with the other stresses. The State menu keeps it in the code and in the prompt */

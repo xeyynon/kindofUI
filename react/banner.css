@@ -1,0 +1,19 @@
+/* Banner, from kindofui: https://kindofui.vercel.app/patterns/banner
+   SPDX-License-Identifier: MIT-0 */
+.kui-banner { --body: "Figtree",system-ui,sans-serif; position: relative; font: 15px/1.55 system-ui, sans-serif; color-scheme: light; height: auto; background: #fff; color: #1f2430; font-size: 13px; overflow-wrap: anywhere; }
+/* fonts used (all on Google Fonts): Figtree */
+.kui-banner, .kui-banner *, .kui-banner *::before, .kui-banner *::after { box-sizing: border-box; }
+.kui-banner button { font: inherit; cursor: pointer; }
+.kui-banner [hidden] { display: none !important; }
+.kui-banner .nt { border: 1px solid #868e9c; border-radius: 7px; background: #fff; color: #1f2430; font: 600 12.5px var(--body); min-height: 32px; padding: 3px 11px; cursor: pointer; }
+.kui-banner .nt:hover { background: #eef1f6; }
+.kui-banner .bn { display: flex; align-items: flex-start; gap: 8px; padding: 9px 8px 9px 16px; background: #1f3a5f; color: #fff; }
+.kui-banner .bn p { flex: 1; margin: 5px 0; line-height: 1.45; }
+.kui-banner .bn a { color: #fff; text-underline-offset: 2px; }
+.kui-banner .x { flex: none; width: 32px; height: 32px; padding: 0; display: grid; place-items: center; border: 0; border-radius: 6px; background: none; color: #fff; cursor: pointer; }
+.kui-banner .x:hover { background: rgba(255,255,255,.16); }
+.kui-banner .bn :focus-visible { outline-color: #fff; }
+.kui-banner .x svg { width: 16px; height: 16px; }
+.kui-banner .hd { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 16px; min-height: 50px; padding: 8px 16px; border-bottom: 1px solid #e3e6ec; }
+.kui-banner .hd b { font-size: 16px; }
+.kui-banner .tx { flex: 1; min-width: 0; margin: 5px 0; line-height: 1.45; }

@@ -1,0 +1,5 @@
+@root { .s-cht: gone; .s-chb: gone; }
+.kui-forecast { min-height: drop; padding: drop; width: 100%; }
+.kui-forecast .plot { margin-left: var(--side); }
+.kui-forecast .ra { position: absolute; width: 14px; margin-left: -7px; background: var(--c1); opacity: .2; }
+.kui-forecast .dr .now.in { top: 0!important; }

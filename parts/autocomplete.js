@@ -3,7 +3,7 @@
 // Use it as <kui-autocomplete></kui-autocomplete>. To change the text or the look, edit "html" and "css" below, then reload the page.
 {
 const html = `
-<div class="stage s-ac"><label for="ac-in">Deliver to city</label><div><input id="ac-in" value="Ba" autocomplete="off" role="combobox" aria-expanded="true" aria-controls="ac-list" aria-autocomplete="list"><ul id="ac-list" role="listbox" aria-label="City suggestions"></ul></div><small>Type to search · ↑ ↓ to move · Enter to pick</small></div>
+<div class="stage s-ac"><label for="ac-in">Deliver to city</label><div><input id="ac-in" value="Ba" autocomplete="off" role="combobox" aria-expanded="true" aria-controls="ac-list" aria-autocomplete="list"><ul id="ac-list" role="listbox" aria-label="City suggestions"></ul></div><span class="vh" role="status"></span><small>Type to search · ↑ ↓ to move · Enter to pick</small></div>
 `;
 
 const css = `
@@ -28,6 +28,7 @@ const css = `
 .s-ac li.on,.s-ac li:hover { background: #eef1ff; }
 .s-ac mark { background: none; color: #3557e0; font-weight: 700; }
 .s-ac small { color: #6e6e6e; }
+.s-ac .vh { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
 `;
 
 // The script of the pattern, the same as on its page. Here, "document" is only this copy.
@@ -61,7 +62,7 @@ document.querySelectorAll('.s-ac:not([data-started])').forEach(demo => {
     i.addEventListener('keydown', e => {
       if (e.key === 'ArrowDown' || e.key === 'ArrowUp') { e.preventDefault(); if (!f.length) return; if (ul.hidden) ul.hidden = false; else k = (k + (e.key === 'ArrowDown' ? 1 : -1) + f.length) % f.length; mark(); }
       else if (e.key === 'Enter') { e.preventDefault(); if (!ul.hidden) pick(k); } else if (e.key === 'Escape' && !ul.hidden) { e.preventDefault(); e.stopPropagation(); ul.hidden = true; mark(); } });
-    i.addEventListener('input', r); r();
+    i.addEventListener('input',()=>{r();$('.s-ac [role=status]').textContent=!i.value.trim()?'':f.length===1?'1 city found':(f.length||'No')+' cities found'});r();
   })();
 });
 }

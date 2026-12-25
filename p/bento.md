@@ -13,7 +13,8 @@ Rounded tiles of different sizes packed into one grid. The biggest tile holds th
   - The items are all of one kind, such as products: [Card layout](cards.md)
 - **Make it work for everyone:**
   - Put the tiles in the code in the order in which people must read them. WCAG 2.2, Meaningful Sequence (1.3.2). The demo does this.
-  - Let a tile grow with its text. Text at 200% must not disappear. WCAG 2.2, Resize Text (1.4.4). The demo does not do this yet.
+  - Let a tile grow with its text. Text at 200% must not disappear. WCAG 2.2, Resize Text (1.4.4). The demo does this.
+- **Lowest text contrast in this demo:** 10.3 to 1 (rule for large text: 3). Measured with nothing pressed, at 1280 and 390 px, in Chromium 158 on Windows, 25 December 2026.
 - **Seen in:** Apple product pages, Linear, Vercel, portfolio sites
 - **Source (origin):** [Web Designer Depot, What is the Bento UI Trend, and How Can You Get Started?](https://webdesignerdepot.com/what-is-the-bento-ui-trend-and-how-can-you-get-started#:~:text=the%20origin%20is%20disputed.%20Some%20say%20Bento%20UI%20took%20off%20thanks%20to%20Apple): "the origin is disputed. Some say Bento UI took off thanks to Apple".  The article also names Microsoft's Metro as an earlier form. Quote found on 2026-12-24.
 - **About the source:** The source tells where this comes from. The advice is our opinion.
@@ -31,7 +32,8 @@ Use something else when:
 - The items are all of one kind, such as products: Card layout
 Make it work for everyone:
 - Put the tiles in the code in the order in which people must read them. WCAG 2.2, Meaningful Sequence (1.3.2). The demo does this.
-- Let a tile grow with its text. Text at 200% must not disappear. WCAG 2.2, Resize Text (1.4.4). The demo does not do this yet.
+- Let a tile grow with its text. Text at 200% must not disappear. WCAG 2.2, Resize Text (1.4.4). The demo does this.
+Lowest text contrast in this demo: 10.3 to 1 (rule for large text: 3). Measured with nothing pressed, at 1280 and 390 px, in Chromium 158 on Windows, 25 December 2026.
 Seen in: Apple product pages, Linear, Vercel, portfolio sites
 Source: Origin, Web Designer Depot, "What is the Bento UI Trend, and How Can You Get Started?": "the origin is disputed. Some say Bento UI took off thanks to Apple". The article also names Microsoft's Metro as an earlier form. https://webdesignerdepot.com/what-is-the-bento-ui-trend-and-how-can-you-get-started (quote found on 24 Dec 2026) The source tells where this comes from. The advice is our opinion.
 Browser support: Works in all major browsers (Baseline Widely available). Browsers support every web feature that the site found in this code.

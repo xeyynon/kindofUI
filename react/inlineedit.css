@@ -1,0 +1,19 @@
+/* Inline edit, from kindofui: https://kindofui.vercel.app/patterns/inlineedit
+   SPDX-License-Identifier: MIT-0 */
+.kui-inlineedit { --body: "Figtree",system-ui,sans-serif; position: relative; font: 15px/1.55 system-ui, sans-serif; color-scheme: light; height: auto; background: #fff; color: #1f2430; font-size: 13px; overflow-wrap: anywhere; }
+/* fonts used (all on Google Fonts): Figtree */
+.kui-inlineedit, .kui-inlineedit *, .kui-inlineedit *::before, .kui-inlineedit *::after { box-sizing: border-box; }
+.kui-inlineedit button { font: inherit; cursor: pointer; }
+.kui-inlineedit [hidden] { display: none !important; }
+.kui-inlineedit button { border: 1px solid #868e9c; border-radius: 7px; background: #fff; color: #1f2430; font: 600 12.5px var(--body); min-height: 32px; padding: 3px 11px; cursor: pointer; }
+.kui-inlineedit button:hover { background: #eef1f6; }
+.kui-inlineedit .rw { display: grid; grid-template-columns: minmax(0,1fr) auto; gap: 0 10px; align-items: center; padding: 10px 0; border-bottom: 1px solid #e3e6ec; }
+.kui-inlineedit .k { grid-column: 1/-1; font-size: 12px; color: #5b6475; }
+.kui-inlineedit .v { font-size: 14.5px; }
+.kui-inlineedit .fm { grid-column: 1/-1; display: flex; flex-wrap: wrap; gap: 8px; }
+.kui-inlineedit input { flex: 1 1 150px; min-width: 0; height: 2.35em; padding: 0 9px; border: 1px solid #868e9c; border-radius: 7px; background: #fff; color: #1f2430; font: 14.5px var(--body); }
+.kui-inlineedit [aria-invalid] { border-color: #b42318; }
+.kui-inlineedit .st { min-height: 22px; margin-top: 9px; color: #475063; margin: 9px 0 0; }
+.kui-inlineedit .er { flex-basis: 100%; margin: 0; color: #b42318; }
+.kui-inlineedit .er:empty { display: none; }
+.kui-inlineedit .v i { color: #5b6475; }

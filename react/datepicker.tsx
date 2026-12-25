@@ -155,7 +155,7 @@ export function DatePicker({ label, value, defaultValue = null, onValueChange, r
               {weeksOf(day).map((week, w) => (
                 <tr key={w}>
                   {week.map((d, i) => d
-                    ? <td key={i} tabIndex={same(day, d) ? 0 : -1} aria-selected={same(now, d) || undefined} aria-current={same(new Date(), d) ? 'date' : undefined}
+                    ? <td key={i} tabIndex={same(day, d) ? 0 : -1} aria-selected={same(now, d) || undefined} aria-current={same(new Date(), d) ? 'date' : undefined} aria-label={longDate(d)}
                         aria-disabled={refuse?.(d) ? true : undefined} onClick={() => pick(d)}>{d.getDate()}</td>
                     : <td key={i} />)}
                 </tr>

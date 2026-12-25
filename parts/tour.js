@@ -7,6 +7,7 @@ const html = `
     <div class="app"><div class="tb"><b>Boards</b><span data-t="1">Search</span><span data-t="2">Share</span></div><div class="bd"><span class="nw" data-t="0">+ New board</span><i></i><i></i><i></i></div></div>
     <div class="hole" aria-hidden="true"></div>
     <div class="tip" role="group" aria-label="Product tour"><small></small><b></b><p></p><div class="ft"><button type="button" class="skp">Skip</button><button type="button" class="bk">Back</button><button type="button" class="nx">Next</button></div></div>
+    <p class="vh" role="status"></p>
     <button type="button" class="again" hidden="">Start the tour again</button>
   </div>
 `;
@@ -42,6 +43,7 @@ const css = `
 .s-tour .ft .skp { margin-right: auto; border-color: transparent; padding-inline: 0; }
 .s-tour .ft .nx { background: #1f2430; border-color: #1f2430; color: #fff; }
 .s-tour .again { position: absolute; right: 14px; bottom: 12px; }
+.s-tour .vh { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
 @media (prefers-reduced-motion:reduce) {
   .s-tour .hole { transition: none; }
 }
@@ -64,10 +66,10 @@ document.querySelectorAll('.s-tour:not([data-started])').forEach(demo => {
     const place = () => { if (tip.hidden || !s.offsetWidth) return; const t = $(`[data-t="${i}"]`, s), p = 4; let x = 0, y = 0; for (let e = t; e && e !== s; e = e.offsetParent) { x += e.offsetLeft; y += e.offsetTop; }
       Object.assign(hole.style, { left: x - p + 'px', top: y - p + 'px', width: t.offsetWidth + p * 2 + 'px', height: t.offsetHeight + p * 2 + 'px' });
       tip.style.left = Math.max(10, Math.min(s.clientWidth - tip.offsetWidth - 10, x)) + 'px'; tip.style.top = Math.min(s.clientHeight - tip.offsetHeight - 8, y + t.offsetHeight + 14) + 'px'; };
-    const show = n => { i = n; tip.hidden = hole.hidden = false; again.hidden = true; $('small', tip).textContent = `${i + 1} of ${T.length}`; $('b', tip).textContent = T[i][0]; $('p', tip).textContent = T[i][1]; $('.bk', tip).hidden = !i; $('.nx', tip).textContent = i === T.length - 1 ? 'Done' : 'Next'; place(); };
+    const show=(n,say)=>{i=n;tip.hidden=hole.hidden=false;if(say)$('[role=status]',s).textContent=`${n+1} of ${T.length}. ${T[n][0]}. ${T[n][1]}`; again.hidden = true; $('small', tip).textContent = `${i + 1} of ${T.length}`; $('b', tip).textContent = T[i][0]; $('p', tip).textContent = T[i][1]; $('.bk', tip).hidden = !i; $('.nx', tip).textContent = i === T.length - 1 ? 'Done' : 'Next'; place(); };
     const end = () => { tip.hidden = hole.hidden = true; again.hidden = false; again.focus(); };
-    $('.nx', tip).addEventListener('click', () => i === T.length - 1 ? end() : show(i + 1)); $('.bk', tip).addEventListener('click', () => { show(i - 1); if (!i) $('.nx', tip).focus(); }); $('.skp', tip).addEventListener('click', end);
-    tip.addEventListener('keydown', e => { if (e.key === 'Escape') { e.preventDefault(); e.stopPropagation(); end(); } }); again.addEventListener('click', () => { show(0); $('.nx', tip).focus(); });
+    $('.nx', tip).addEventListener('click', () => i === T.length - 1 ? end():show(i+1,true)); $('.bk', tip).addEventListener('click', () => { show(i-1,true);if(!i) $('.nx', tip).focus(); }); $('.skp', tip).addEventListener('click', end);
+    tip.addEventListener('keydown', e => { if (e.key === 'Escape') { e.preventDefault(); e.stopPropagation(); end(); } }); again.addEventListener('click', () => {show(0,true);$('.nx',tip).focus(); });
     new ResizeObserver(place).observe(s); show(0);
   })();
 });

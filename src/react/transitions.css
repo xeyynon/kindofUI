@@ -1,5 +1,3 @@
 .kui-transitions { padding: 0; background: #fff; display: block; min-height: 220px; overflow: clip; border-radius: 10px; }
 .kui-transitions .pg2 { position: relative; inset: drop; }
-@media (prefers-reduced-motion: reduce) {
-  .kui-transitions .pg2 { animation: none; }
-}
+@root { h5: as .ti; }

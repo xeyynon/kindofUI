@@ -12,8 +12,8 @@ Make Pay and Submit safe to click twice. Show the pressed state at once. Ignore 
   - People can undo the action, and it rarely fails: [Optimistic UI](optimistic.md)
   - The loss is big, and people must check the facts first: [Modals & toasts](modal.md)
 - **Make it work for everyone:**
-  - Keep the focus on the button while it works. A button that you disable can lose the focus. The demo does not do this yet.
-  - Tell screen readers that the payment runs, and when it ends. WCAG 2.2, Status Messages (4.1.3). The demo does not do this yet.
+  - Keep the focus on the button while it works. A button that you disable can lose the focus. The demo does this.
+  - Tell screen readers that the payment runs, and when it ends. WCAG 2.2, Status Messages (4.1.3). The demo does this.
 - **Seen in:** Stripe API (idempotency keys), GOV.UK Design System (prevent double click)
 - **Source (platform guide):** [Stripe, Idempotent requests](https://docs.stripe.com/api/idempotent_requests#:~:text=safely%20retrying%20requests%20without%20accidentally%20performing%20the%20same%20operation%20twice): "safely retrying requests without accidentally performing the same operation twice". It backs: "Let the server drop duplicates with an idempotency key". Quote found on 2026-12-24.
 - **Source (platform guide):** [GOV.UK Design System, Button](https://design-system.service.gov.uk/components/button/#:~:text=you%20can%20configure%20the%20button%20to%20ignore%20the%20second%20click): "you can configure the button to ignore the second click". It backs: "Ignore repeat clicks while the request runs". Quote found on 2026-12-24.
@@ -31,8 +31,8 @@ Use something else when:
 - People can undo the action, and it rarely fails: Optimistic UI
 - The loss is big, and people must check the facts first: Modals & toasts
 Make it work for everyone:
-- Keep the focus on the button while it works. A button that you disable can lose the focus. The demo does not do this yet.
-- Tell screen readers that the payment runs, and when it ends. WCAG 2.2, Status Messages (4.1.3). The demo does not do this yet.
+- Keep the focus on the button while it works. A button that you disable can lose the focus. The demo does this.
+- Tell screen readers that the payment runs, and when it ends. WCAG 2.2, Status Messages (4.1.3). The demo does this.
 Seen in: Stripe API (idempotency keys), GOV.UK Design System (prevent double click)
 Source: Platform guide, Stripe, "Idempotent requests": "safely retrying requests without accidentally performing the same operation twice". It backs: "Let the server drop duplicates with an idempotency key". https://docs.stripe.com/api/idempotent_requests (quote found on 24 Dec 2026) Platform guide, GOV.UK Design System, "Button": "you can configure the button to ignore the second click". It backs: "Ignore repeat clicks while the request runs". https://design-system.service.gov.uk/components/button/ (quote found on 24 Dec 2026)
 Browser support: Works in all major browsers (Baseline Widely available). Browsers support every web feature that the site found in this code.
@@ -62,7 +62,7 @@ Copy and adapt the code. Most of the CSS applies only to this demo. Your page sh
     <p class="tip" style="margin:0">Click Pay three times quickly on each side.</p>
     <div class="two">
       <div class="pane"><span class="cap">Unprotected<small>every click sends an order</small></span><button class="act" type="button" data-k="no">Pay ₹499</button><ol aria-label="Orders created, unprotected"></ol></div>
-      <div class="pane"><span class="cap">Protected<small>pressed at once, repeats ignored</small></span><button class="act" type="button" data-k="yes">Pay ₹499</button><ol aria-label="Orders created, protected"></ol></div>
+      <div class="pane"><span class="cap">Protected<small>pressed at once, repeats ignored</small></span><button class="act" type="button" data-k="yes">Pay ₹499</button><ol aria-label="Orders created, protected"></ol><span class="vh" role="status"></span></div>
     </div>
   </div>
 ```
@@ -90,6 +90,7 @@ Copy and adapt the code. Most of the CSS applies only to this demo. Your page sh
 .s-dbl ol { margin: 0; padding: 6px 8px 6px 24px; border: 1px solid #e3e6ec; border-radius: 7px; font: 11px/1.5 var(--mono); overflow: auto; min-height: 0; }
 .s-dbl .n { font: 600 11.5px var(--body); }
 .s-dbl .n.bad { color: #b3261e; }
+.s-dbl .vh { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
 ```
 
 ### JavaScript
@@ -102,11 +103,11 @@ document.querySelectorAll('.s-dbl:not([data-started])').forEach(demo => {
   // double submit: three quick clicks on each side, a ledger of orders
   (() => {
     const st = demo;
-    $$('.act', st).forEach(btn => { const ol = btn.nextElementSibling, safe = btn.dataset.k === 'yes'; let n = 0, busy = false;
+    $$('.act', st).forEach(btn => { const ol = btn.nextElementSibling, safe = btn.dataset.k === 'yes'; let n = 0, busy = false; const say = $('[role=status]', st);
       btn.addEventListener('click', () => {
-        if (safe) { if (busy) return; busy = true; btn.setAttribute('aria-disabled', 'true'); btn.textContent = 'Paying…'; }
+        if (safe) { if (busy) return; busy = true; btn.setAttribute('aria-disabled', 'true'); btn.textContent = 'Paying…'; say.textContent = 'Paying'; }
         setTimeout(() => { n++; const li = document.createElement('li'); li.textContent = `Order ${1040 + n}, ₹499 charged`; ol.append(li); ol.setAttribute('aria-label', `${n} orders created`);
-          if (safe) { busy = false; btn.removeAttribute('aria-disabled'); btn.textContent = 'Pay ₹499'; } }, 1500); }); });
+          if (safe) { busy = false; btn.removeAttribute('aria-disabled'); btn.textContent = 'Pay ₹499'; say.textContent = 'Paid. ' + li.textContent; } }, 1500); }); });
   })();
 });
 ```

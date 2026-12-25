@@ -251,23 +251,85 @@ Real key presses in Chromium 158 on Windows, 25 December 2026. Not tested: other
 
   // hover card: a short wait before it opens and before it closes, so the pointer can move onto it
   (() =&gt; { const s = demo; const all = $$('.w', s), st = $('.st', s); let timer;
-    const show = w =&gt; { clearTimeout(timer); all.forEach(x =&gt; { $('.cd', x).hidden = x !== w; }); };
+    const esc = e =&gt; { if (e.key === 'Escape' &amp;&amp; all.some(w =&gt; !$('.cd', w).hidden)) { e.preventDefault(); e.stopPropagation(); show(null); } };
+      /* the focus can be anywhere while the pointer holds a card open, so the whole page listens then */
+      const show = w =&gt; { clearTimeout(timer); all.forEach(x =&gt; { $('.cd', x).hidden = x !== w; }); document[w ? 'addEventListener' : 'removeEventListener']('keydown', esc, true); };
     all.forEach(w =&gt; { const a = $('a', w); w.addEventListener('mouseenter', () =&gt; { clearTimeout(timer); if ($('.cd', w).hidden) timer = setTimeout(() =&gt; show(w), 350); }); w.addEventListener('mouseleave', () =&gt; { clearTimeout(timer); if (document.activeElement !== a) timer = setTimeout(() =&gt; show(null), 300); });
       a.addEventListener('focus', () =&gt; show(w)); a.addEventListener('blur', () =&gt; show(null)); a.addEventListener('click', e =&gt; { e.preventDefault(); st.textContent = `This opens the page of ${a.textContent}.`; }); });
-    s.addEventListener('keydown', e =&gt; { if (e.key === 'Escape' &amp;&amp; all.some(w =&gt; !$('.cd', w).hidden)) { e.preventDefault(); e.stopPropagation(); show(null); } });
+    s.addEventListener('keydown', esc);
   })();
 });</code></pre></div>
 </div>
 <div data-k-fw="React" hidden>
-<p>This card has no React component yet. The file below is a custom element, and you can use it in a React app.</p>
-<div class="k-code"><div class="k-ch"><h3>Install</h3><button type="button" class="k-btn" data-k-copy aria-label="Copy Install">Copy</button></div><pre tabindex="0" role="region" aria-label="Install" class="k-wrap"><code>npx shadcn add https://kindofui.vercel.app/r/hovercard.json</code></pre></div>
-<p>Run the command in the folder of your project. It adds one file: <code>src/kindofui/hovercard.js</code>. <a href="/parts/hovercard.js" download>Or download the file.</a></p>
-<div class="k-code"><div class="k-ch"><h3>Use in React</h3><button type="button" class="k-btn" data-k-copy aria-label="Copy Use in React">Copy</button></div><pre tabindex="0" role="region" aria-label="Use in React" class="k-wrap"><code>import './kindofui/hovercard.js';
+<div class="k-code"><div class="k-ch"><h3>Install</h3><button type="button" class="k-btn" data-k-copy aria-label="Copy Install">Copy</button></div><pre tabindex="0" role="region" aria-label="Install" class="k-wrap"><code>npx shadcn add https://kindofui.vercel.app/r/react-hovercard.json</code></pre></div>
+<p>Run the command in the folder of your project. It adds two files to src/kindofui/react: hovercard.tsx and hovercard.css.</p>
+<div class="k-code"><div class="k-ch"><h3>Example</h3><button type="button" class="k-btn" data-k-copy aria-label="Copy Example">Copy</button></div><pre tabindex="0" role="region" aria-label="Example"><code>import { HoverCard } from './kindofui/react/hovercard';
 
 export default function App() {
-  return &lt;kui-hovercard /&gt;;
+  return (
+    &lt;&gt;
+      &lt;h2&gt;Notes from the site visit&lt;/h2&gt;
+      &lt;p&gt;Present: &lt;HoverCard card={&lt;&gt;&lt;i aria-hidden=&quot;true&quot;&gt;ID&lt;/i&gt;&lt;b&gt;Ines Duarte&lt;/b&gt;&lt;small&gt;Structural engineer, Porto office&lt;/small&gt;&lt;small&gt;In a meeting until 3 PM&lt;/small&gt;&lt;/&gt;}&gt;&lt;a href=&quot;#ines&quot;&gt;Ines Duarte&lt;/a&gt;&lt;/HoverCard&gt; and &lt;HoverCard card={&lt;&gt;&lt;i aria-hidden=&quot;true&quot;&gt;TA&lt;/i&gt;&lt;b&gt;Tariq Aziz&lt;/b&gt;&lt;small&gt;Site manager, Harbour Street&lt;/small&gt;&lt;small&gt;Answers calls from 8 AM to 4 PM&lt;/small&gt;&lt;/&gt;}&gt;&lt;a href=&quot;#tariq&quot;&gt;Tariq Aziz&lt;/a&gt;&lt;/HoverCard&gt;.&lt;/p&gt;
+      &lt;p&gt;The stairs on the north side need a second handrail. We check them again on Thursday.&lt;/p&gt;
+    &lt;/&gt;
+  );
 }</code></pre></div>
-<p>This is a custom element: one file that makes a new HTML tag. The text and data are fixed until you edit the file. The CSS of your page does not style the parts inside it. A value that a person enters does not go out with your form.</p>
+<div class="k-code"><div class="k-ch"><h3>hovercard.tsx</h3><button type="button" class="k-btn" data-k-copy aria-label="Copy hovercard.tsx">Copy</button></div><pre tabindex="0" role="region" aria-label="hovercard.tsx"><code>// Hover card, from kindofui: https://kindofui.vercel.app/patterns/hovercard
+// SPDX-License-Identifier: MIT-0
+'use client';
+import { cloneElement, useEffect, useId, useRef, useState } from 'react';
+import type { ComponentProps, ReactElement, ReactNode } from 'react';
+import './hovercard.css';
+
+export type HoverCardProps = Omit&lt;ComponentProps&lt;'span'&gt;, 'children'&gt; &amp; {
+  /** Short facts. Use &lt;i&gt; for initials, &lt;b&gt; for the name and &lt;small&gt; for each line. Put no links or buttons here, because the keyboard cannot reach them. */
+  card: ReactNode;
+  /** One link. It must also work without the card. */
+  children: ReactElement&lt;{ 'aria-describedby'?: string }&gt;;
+};
+
+/** A small card about a link. It opens when the pointer stays on the link, or with the focus. The pointer can move onto the card. Escape closes it. */
+export function HoverCard({ card, children, className = '', ...rest }: HoverCardProps) {
+  const id = useId(), root = useRef&lt;HTMLSpanElement&gt;(null), box = useRef&lt;HTMLSpanElement&gt;(null), timer = useRef(0), [open, setOpen] = useState(false);
+  const later = (next: boolean, wait: number) =&gt; { clearTimeout(timer.current); timer.current = window.setTimeout(() =&gt; setOpen(next), wait); };
+  const now = (next: boolean) =&gt; { clearTimeout(timer.current); setOpen(next); };
+
+  useEffect(() =&gt; () =&gt; clearTimeout(timer.current), []);
+  useEffect(() =&gt; {
+    const c = box.current, link = root.current?.firstElementChild?.getBoundingClientRect();
+    if (!open || !c || !link) return;
+    // The card stands under the link. It stays inside the window, and goes above the link when there is no room below.
+    c.style.margin = '0';
+    const at = c.getBoundingClientRect(), up = at.bottom &gt; window.innerHeight &amp;&amp; link.top &gt;= at.height;
+    c.style.marginLeft = `${Math.max(8, Math.min(link.left, document.documentElement.clientWidth - at.width - 8)) - at.left}px`;
+    c.style.marginTop = `${(up ? link.top - at.height : link.bottom) - at.top}px`;
+    // The focus can be anywhere when the pointer opens the card, so the whole page listens.
+    const onKey = (e: KeyboardEvent) =&gt; { if (e.key === 'Escape') { e.preventDefault(); e.stopPropagation(); now(false); } };
+    document.addEventListener('keydown', onKey, true);
+    return () =&gt; document.removeEventListener('keydown', onKey, true);
+  }, [open]);
+
+  return (
+    &lt;span {...rest} ref={root} className={`kui-hovercard ${className}`.trim()} onFocus={() =&gt; now(true)} onBlur={() =&gt; now(false)}
+      onMouseEnter={() =&gt; { if (open) clearTimeout(timer.current); else later(true, 350); }} onMouseLeave={() =&gt; { if (root.current?.contains(document.activeElement)) clearTimeout(timer.current); else later(false, 300); }}&gt;
+      {cloneElement(children, { 'aria-describedby': id })}
+      &lt;span className=&quot;cd&quot; role=&quot;tooltip&quot; id={id} ref={box} hidden={!open}&gt;{card}&lt;/span&gt;
+    &lt;/span&gt;
+  );
+}</code></pre></div>
+<div class="k-code"><div class="k-ch"><h3>hovercard.css</h3><button type="button" class="k-btn" data-k-copy aria-label="Copy hovercard.css">Copy</button></div><pre tabindex="0" role="region" aria-label="hovercard.css"><code>/* Hover card, from kindofui: https://kindofui.vercel.app/patterns/hovercard
+   SPDX-License-Identifier: MIT-0 */
+.kui-hovercard { --body: &quot;Figtree&quot;,system-ui,sans-serif; color-scheme: light; overflow-wrap: anywhere; }
+/* fonts used (all on Google Fonts): Figtree */
+.kui-hovercard, .kui-hovercard *, .kui-hovercard *::before, .kui-hovercard *::after { box-sizing: border-box; }
+.kui-hovercard [hidden] { display: none !important; }
+.kui-hovercard p { position: relative; margin-top: 8px; }
+.kui-hovercard a { color: #1d4ed8; text-underline-offset: 2px; }
+.kui-hovercard .cd { position: absolute; z-index: 2; width: 232px; display: grid; grid-template-columns: 38px minmax(0,1fr); gap: 0 11px; padding: 12px; border: 1px solid #c3c9d5; border-radius: 10px; background: #fff; box-shadow: 0 8px 20px rgba(16,24,40,.16); line-height: 1.4; max-width: calc(100vw - 16px); color: #1f2430; font: 14px/1.4 var(--body); text-align: left; }
+.kui-hovercard .cd::before { content: &quot;&quot;; position: absolute; inset: -8px 0; height: auto; z-index: -1; }
+.kui-hovercard .cd i { white-space: nowrap; grid-row: 1/9; width: 38px; height: 38px; display: grid; place-items: center; border-radius: 50%; background: #dfe4ec; font: 600 13px var(--body); font-style: normal; }
+.kui-hovercard small { font-size: 12.5px; color: #475063; }</code></pre></div>
+<p>This is a React 19 component with TypeScript types. It uses only React and plain CSS. The files are yours, so you can change them.</p>
 </div>
 <div data-k-fw="Vue" hidden>
 <div class="k-code"><div class="k-ch"><h3>Install</h3><button type="button" class="k-btn" data-k-copy aria-label="Copy Install">Copy</button></div><pre tabindex="0" role="region" aria-label="Install" class="k-wrap"><code>npx shadcn add https://kindofui.vercel.app/r/hovercard.json</code></pre></div>
@@ -307,10 +369,12 @@ document.querySelectorAll('.s-hov:not([data-started])').forEach(demo => {
 
   // hover card: a short wait before it opens and before it closes, so the pointer can move onto it
   (() => { const s = demo; const all = $$('.w', s), st = $('.st', s); let timer;
-    const show = w => { clearTimeout(timer); all.forEach(x => { $('.cd', x).hidden = x !== w; }); };
+    const esc = e => { if (e.key === 'Escape' && all.some(w => !$('.cd', w).hidden)) { e.preventDefault(); e.stopPropagation(); show(null); } };
+      /* the focus can be anywhere while the pointer holds a card open, so the whole page listens then */
+      const show = w => { clearTimeout(timer); all.forEach(x => { $('.cd', x).hidden = x !== w; }); document[w ? 'addEventListener' : 'removeEventListener']('keydown', esc, true); };
     all.forEach(w => { const a = $('a', w); w.addEventListener('mouseenter', () => { clearTimeout(timer); if ($('.cd', w).hidden) timer = setTimeout(() => show(w), 350); }); w.addEventListener('mouseleave', () => { clearTimeout(timer); if (document.activeElement !== a) timer = setTimeout(() => show(null), 300); });
       a.addEventListener('focus', () => show(w)); a.addEventListener('blur', () => show(null)); a.addEventListener('click', e => { e.preventDefault(); st.textContent = `This opens the page of ${a.textContent}.`; }); });
-    s.addEventListener('keydown', e => { if (e.key === 'Escape' && all.some(w => !$('.cd', w).hidden)) { e.preventDefault(); e.stopPropagation(); show(null); } });
+    s.addEventListener('keydown', esc);
   })();
 });
 </script>
@@ -323,7 +387,7 @@ function breakBar(stage, id, code) {
   const root = document.createElement('div'); root.className = 'brk'; root.innerHTML = '<div class="brk-bar"><button type="button" class="brk-open" aria-expanded="false">Break it</button></div><p class="brk-say" role="status">Put this demo under stress. The result is measured here, in your browser.</p>';
   const open = root.querySelector('button'), line = root.querySelector('p'); let tool = null, menu = null;
   const load = () => window.kuiBreakIt ? 0 : new Promise((ok, no) => { const s = document.createElement('script'); s.src = '/patterns/break-it.js'; s.onload = ok; s.onerror = () => { s.remove(); no(); }; document.head.append(s); });
-  open.addEventListener('click', async () => { if (!tool) { try { await load(); } catch (_) { root.classList.remove('brk-two'); line.textContent = 'This tool did not load. Check the network, then press the button again.'; return; } root.classList.toggle('brk-two', !!menu); tool = tool || window.kuiBreakIt(stage, id, code, root); } tool(open.ariaExpanded !== 'true'); });
+  open.addEventListener('click', async () => { if (!tool) { try { await load(); } catch (_) { root.classList.remove('brk-two'); line.textContent = 'This tool did not load. Check the network, then press the button again.'; return; } root.classList.toggle('brk-two', !!menu); tool = tool || window.kuiBreakIt(stage, id, () => { const c = code(); return { ...c, css: c.css.replace(/@media \(prefers-reduced-transparency:[^{]*\{[\s\S]*?\n\}\n?/g, '') }; }, root); } tool(open.ariaExpanded !== 'true'); });
   return on => { if (!on) { if (tool) tool(false); if (menu) stage.after(menu); root.remove(); return; }
     menu = stage.parentNode.querySelector('.state-menu'); stage.after(root); if (!menu) return; root.prepend(menu); root.classList.add('brk-two');
     /* "Long text" is in this bar, where it works together with the other stresses. The State menu keeps it in the code and in the prompt */

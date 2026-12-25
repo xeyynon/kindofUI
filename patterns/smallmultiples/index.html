@@ -363,8 +363,9 @@ Real key presses in Chromium 158 on Windows, 25 December 2026. Not tested: other
       const to = { ArrowRight: now + 1, ArrowLeft: now - 1, ArrowDown: now + row, ArrowUp: now - row, Home: 0, End: marks().length - 1 }[e.key];
       if (to === undefined || e.ctrlKey || e.metaKey || e.altKey) return; e.preventDefault(); if (to &gt;= 0 &amp;&amp; to &lt; marks().length) go(to, true);
     });
-    new ResizeObserver(([e]) =&gt; { const w = Math.round(e.contentRect.width), z = parseFloat(getComputedStyle(box).fontSize) / 12; if (w &amp;&amp; (w !== wide || z !== scale)) { wide = w; scale = z; paint(); } }).observe(box);
-    paint(); return paint;
+    /* the first drawing already has the right width. Later ones wait for the next frame, because a chart that changes its height inside the observer gives a warning */
+    const fit = () =&gt; { const w = box.clientWidth, z = parseFloat(getComputedStyle(box).fontSize) / 12; if (!w || w === wide &amp;&amp; z === scale) return false; wide = w; scale = z; return true; };
+    fit(); paint(); new ResizeObserver(() =&gt; requestAnimationFrame(() =&gt; { if (fit()) paint(); })).observe(box); return paint;
   }
 
   function chartTicks(max, parts = 5) {
@@ -392,15 +393,187 @@ Real key presses in Chromium 158 on Windows, 25 December 2026. Not tested: other
 });</code></pre></div>
 </div>
 <div data-k-fw="React" hidden>
-<p>This card has no React component yet. The file below is a custom element, and you can use it in a React app.</p>
-<div class="k-code"><div class="k-ch"><h3>Install</h3><button type="button" class="k-btn" data-k-copy aria-label="Copy Install">Copy</button></div><pre tabindex="0" role="region" aria-label="Install" class="k-wrap"><code>npx shadcn add https://kindofui.vercel.app/r/smallmultiples.json</code></pre></div>
-<p>Run the command in the folder of your project. It adds one file: <code>src/kindofui/smallmultiples.js</code>. <a href="/parts/smallmultiples.js" download>Or download the file.</a></p>
-<div class="k-code"><div class="k-ch"><h3>Use in React</h3><button type="button" class="k-btn" data-k-copy aria-label="Copy Use in React">Copy</button></div><pre tabindex="0" role="region" aria-label="Use in React" class="k-wrap"><code>import './kindofui/smallmultiples.js';
+<div class="k-code"><div class="k-ch"><h3>Install</h3><button type="button" class="k-btn" data-k-copy aria-label="Copy Install">Copy</button></div><pre tabindex="0" role="region" aria-label="Install" class="k-wrap"><code>npx shadcn add https://kindofui.vercel.app/r/react-smallmultiples.json</code></pre></div>
+<p>Run the command in the folder of your project. It adds two files to src/kindofui/react: smallmultiples.tsx and smallmultiples.css.</p>
+<div class="k-code"><div class="k-ch"><h3>Example</h3><button type="button" class="k-btn" data-k-copy aria-label="Copy Example">Copy</button></div><pre tabindex="0" role="region" aria-label="Example"><code>import { useState } from 'react';
+import { SmallMultiples } from './kindofui/react/smallmultiples';
+
+const stores = [
+  { name: 'Central', values: [82, 84, 83, 88, 91, 96] },
+  { name: 'Harbour', values: [60, 64, 70, 77, 81, 88] },
+  { name: 'Station', values: [45, 43, 40, 36, 33, 30] },
+  { name: 'Market', values: [25, 24, 26, 25, 27, 26] },
+  { name: 'Hill Road', values: [12, 13, 12, 14, 13, 14] },
+  { name: 'Airport', values: [8, 9, 11, 12, 14, 16] }
+];
 
 export default function App() {
-  return &lt;kui-smallmultiples /&gt;;
+  const [scale, setScale] = useState&lt;'same' | 'own'&gt;('same');
+
+  return (
+    &lt;SmallMultiples title=&quot;Orders a day in six stores&quot; note=&quot;Example data&quot; charts={stores} times={['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun']} scale={scale} hint=&quot;Point at a store or tap it to read it. With the keyboard, use the arrow keys.&quot;
+      finding={scale === 'same' ? 'Harbour gained most: from 60 to 88 orders a day.' : 'Now Hill Road looks as large as Central. But it sells 14 a day, not 96.'} controls={
+        &lt;form onSubmit={e =&gt; e.preventDefault()}&gt;&lt;div className=&quot;sw&quot; role=&quot;radiogroup&quot; aria-label=&quot;Draw six stores with&quot;&gt;
+          &lt;label&gt;&lt;input type=&quot;radio&quot; name=&quot;scale&quot; checked={scale === 'same'} onChange={() =&gt; setScale('same')} /&gt;&lt;span&gt;Same scale&lt;/span&gt;&lt;/label&gt;
+          &lt;label&gt;&lt;input type=&quot;radio&quot; name=&quot;scale&quot; checked={scale === 'own'} onChange={() =&gt; setScale('own')} /&gt;&lt;span&gt;Own scales&lt;/span&gt;&lt;/label&gt;
+        &lt;/div&gt;&lt;/form&gt;
+      } /&gt;
+  );
 }</code></pre></div>
-<p>This is a custom element: one file that makes a new HTML tag. The text and data are fixed until you edit the file. The CSS of your page does not style the parts inside it. A value that a person enters does not go out with your form.</p>
+<div class="k-code"><div class="k-ch"><h3>smallmultiples.tsx</h3><button type="button" class="k-btn" data-k-copy aria-label="Copy smallmultiples.tsx">Copy</button></div><pre tabindex="0" role="region" aria-label="smallmultiples.tsx"><code>// Small multiples, from kindofui: https://kindofui.vercel.app/patterns/smallmultiples
+// SPDX-License-Identifier: MIT-0
+'use client';
+import { useEffect, useId, useRef, useState } from 'react';
+import type { ComponentProps, FocusEvent, KeyboardEvent, PointerEvent, ReactNode } from 'react';
+import './smallmultiples.css';
+
+const TEXTS = { range: (low: string, high: string) =&gt; `${low} to ${high}` };
+
+export type SmallMultiplesProps = Omit&lt;ComponentProps&lt;'div'&gt;, 'title' | 'children'&gt; &amp; {
+  title: ReactNode;
+  /** Small text next to the title, for example the source. */
+  note?: ReactNode;
+  /** One sentence that says what the charts show. */
+  finding?: ReactNode;
+  /** Your own fields above the charts. */
+  controls?: ReactNode;
+  /** One small chart for each. A value that nobody knows is null, never 0. The line has a gap there. */
+  charts: readonly { name: string; values: readonly (number | null)[] }[];
+  /** The names of the times, from left to right. */
+  times: readonly string[];
+  /** &quot;same&quot; lets people compare the heights. With &quot;own&quot;, each chart has the numbers of its scale, and people compare only the shapes. */
+  scale?: 'same' | 'own';
+  /** Comes after each number that people read. */
+  unit?: string;
+  format?: (value: number) =&gt; string;
+  /** The words for a value of null. */
+  missing?: string;
+  hint?: ReactNode;
+  /** Your own words, for example for another language. */
+  texts?: Partial&lt;typeof TEXTS&gt;;
+};
+
+/** Round numbers that hold all values and 0, for example 0, 100, 200. */
+function ticks(values: readonly number[], parts = 5) {
+  const low = Math.min(0, ...values), high = Math.max(0, ...values) || (low ? 0 : 1), size = 10 ** Math.floor(Math.log10((high - low) / parts));
+  const step = size * ([1, 2, 5].find(k =&gt; k * size * parts &gt;= high - low) ?? 10), first = Math.floor(low / step + 1e-9), last = Math.ceil(high / step - 1e-9);
+  return Array.from({ length: last - first + 1 }, (_, i) =&gt; Number(((first + i) * step).toPrecision(12)));
+}
+
+/** The width of the box, in units of a twelfth of its text size. The server does not know it, so it starts with a guess. */
+function useWidth() {
+  const ref = useRef&lt;HTMLDivElement&gt;(null), [width, setWidth] = useState(340);
+  useEffect(() =&gt; {
+    const box = ref.current;
+    if (!box) return;
+    const watch = new ResizeObserver(() =&gt; { if (box.clientWidth) setWidth(Math.round(box.clientWidth * 12 / parseFloat(getComputedStyle(box).fontSize))); });
+    watch.observe(box);
+    return () =&gt; watch.disconnect();
+  }, []);
+  return [ref, width] as const;
+}
+
+/** One Tab stop for all marks. The arrow keys, Home and End go from mark to mark. Escape hides the words of a mark. */
+function useMarks(words: readonly string[], row = 1) {
+  const [stop, setStop] = useState(0), [on, setOn] = useState(-1), tab = Math.min(stop, words.length - 1);
+  const find = (e: Element | null) =&gt; Number(e?.closest('[data-mark]')?.getAttribute('data-mark') ?? -1);
+  const held = (box: Element) =&gt; find(box.querySelector('[data-mark]:focus'));
+  const box = {
+    onPointerOver: (e: PointerEvent&lt;HTMLDivElement&gt;) =&gt; { const i = find(e.target as Element); setOn(i &lt; 0 ? held(e.currentTarget) : i); },
+    onPointerLeave: (e: PointerEvent&lt;HTMLDivElement&gt;) =&gt; setOn(held(e.currentTarget)),
+    onFocus: (e: FocusEvent&lt;HTMLDivElement&gt;) =&gt; { const i = find(e.target); if (i &gt;= 0) { setStop(i); setOn(i); } },
+    onBlur: () =&gt; setOn(-1),
+    onKeyDown: (e: KeyboardEvent&lt;HTMLDivElement&gt;) =&gt; {
+      if (e.key === 'Escape') setOn(-1);
+      const keys: Record&lt;string, number&gt; = { ArrowRight: tab + 1, ArrowLeft: tab - 1, ArrowDown: tab + row, ArrowUp: tab - row, Home: 0, End: words.length - 1 }, to = keys[e.key];
+      if (to === undefined || e.ctrlKey || e.metaKey || e.altKey) return;
+      e.preventDefault();
+      e.currentTarget.querySelector&lt;HTMLElement&gt;(`[data-mark=&quot;${to}&quot;]`)?.focus();
+    }
+  };
+  return { on, box, mark: (i: number) =&gt; ({ 'data-mark': i, role: 'img', 'aria-label': words[i], tabIndex: i === tab ? 0 : -1 }) };
+}
+
+/** All charts have the same axes. Each one shows its own line in color, and the other lines in light gray. */
+export function SmallMultiples({ title, note, finding, controls, charts, times, scale = 'same', unit = '', format = n =&gt; n.toLocaleString('en'), missing = 'No value', hint = 'Point at a chart or tap it to read it. With the keyboard, use the arrow keys.', texts, className = '', ...rest }: SmallMultiplesProps) {
+  const t = { ...TEXTS, ...texts };
+  const id = useId(), [ref, width] = useWidth(), rows = charts.map(c =&gt; ({ name: c.name, values: times.map((_, i) =&gt; c.values[i] ?? null) }));
+  const numbers = (values: readonly (number | null)[]) =&gt; values.filter((v): v is number =&gt; v !== null), edges = (values: readonly (number | null)[]) =&gt; { const l = ticks(numbers(values), 4); return [l[0] ?? 0, l.at(-1) ?? 1] as const; };
+  const all = edges(rows.flatMap(r =&gt; r.values)), own = scale === 'own';
+
+  const most = width &gt; 420 ? 3 : 2, columns = Math.max(1, Math.min(most, charts.length)), left = Math.max(26, ...own ? [] : all.map(v =&gt; format(v).length * 6.6 + 8)), gap = 14, wide = (width - left - gap * (columns - 1)) / columns, high = most &gt; 2 ? 62 : 46;
+  const line = high + 30, height = Math.ceil(charts.length / columns) * line + 16, cut = (s: string, space: number) =&gt; { const room = Math.max(2, Math.floor(space / 6.3)); return s.length &gt; room ? s.slice(0, room - 1) + '…' : s; };
+  const { on, box, mark } = useMarks(rows.map(r =&gt; `${r.name}: ${times.map((time, i) =&gt; { const v = r.values[i] ?? null; return `${time} ${v === null ? missing : `${format(v)} ${unit}`.trim()}`; }).join(', ')}`), columns);
+
+  return (
+    &lt;div {...rest} className={`kui-smallmultiples ${className}`.trim()}&gt;
+      {controls &amp;&amp; &lt;div className=&quot;ct&quot;&gt;{controls}&lt;/div&gt;}
+      &lt;div className=&quot;tt&quot;&gt;&lt;p className=&quot;cp&quot; id={id}&gt;{title}&lt;/p&gt;{note &amp;&amp; &lt;p className=&quot;sub&quot;&gt;{note}&lt;/p&gt;}&lt;/div&gt;
+      {finding &amp;&amp; &lt;p className=&quot;fi&quot; role=&quot;status&quot;&gt;{finding}&lt;/p&gt;}
+      &lt;div ref={ref} className=&quot;pl&quot; role=&quot;group&quot; aria-labelledby={id} {...box}&gt;
+        {!charts.length ? &lt;p&gt;{missing}&lt;/p&gt; : &lt;svg viewBox={`0 0 ${width} ${height}`}&gt;{rows.map((r, k) =&gt; {
+          const column = k % columns, x0 = left + column * (wide + gap), y0 = Math.floor(k / columns) * line + 18, [low, top] = own ? edges(r.values) : all, end = x0 + wide - 6, range = own ? t.range(format(low), format(top)) : '';
+          const x = (i: number) =&gt; times.length &gt; 1 ? x0 + (wide - 6) * i / (times.length - 1) : end, y = (v: number) =&gt; y0 + high - high * (v - low) / (top - low);
+          const draw = (values: readonly (number | null)[]) =&gt; values.map((v, i) =&gt; v === null ? '' : i &amp;&amp; values[i - 1] != null ? `L${x(i).toFixed(1)} ${y(v).toFixed(1)}` : `M${x(i).toFixed(1)} ${y(v).toFixed(1)}`).join('');
+          const last = r.values.at(-1), known = numbers(r.values);
+          return (
+            &lt;g key={r.name} {...mark(k)} className={on === k ? 'mk on' : 'mk'}&gt;
+              &lt;rect x={x0} y={y0 - 16} width={wide} height={high + 16} fill=&quot;transparent&quot; /&gt;
+              &lt;text className=&quot;nm&quot; x={x0} y={y0 - 5}&gt;{cut(r.name, wide - range.length * 6.3 - 8)}&lt;/text&gt;
+              {own &amp;&amp; &lt;text x={end} y={y0 - 5} textAnchor=&quot;end&quot;&gt;{range}&lt;/text&gt;}
+              &lt;path className=&quot;gl&quot; d={`M${x0} ${y0}H${x0 + wide}M${x0} ${y0 + high}H${x0 + wide}`} /&gt;
+              {low &lt; 0 &amp;&amp; top &gt; 0 &amp;&amp; &lt;path className=&quot;gl zero&quot; d={`M${x0} ${y(0)}H${x0 + wide}`} /&gt;}
+              {!own &amp;&amp; known.length &gt; 0 &amp;&amp; rows.map(o =&gt; o !== r &amp;&amp; &lt;path key={o.name} className=&quot;bk&quot; d={draw(o.values)} /&gt;)}
+              {known.length ? &lt;path className=&quot;ln&quot; d={draw(r.values)} /&gt; : &lt;text x={x0 + wide / 2} y={y0 + 15} textAnchor=&quot;middle&quot;&gt;{missing}&lt;/text&gt;}
+              {/* A value with no neighbor is a dot, because a line needs two values. */}
+              {r.values.map((v, i) =&gt; v !== null &amp;&amp; r.values[i - 1] == null &amp;&amp; r.values[i + 1] == null &amp;&amp; &lt;circle key={i} className=&quot;lone&quot; r=&quot;3&quot; cx={x(i)} cy={y(v)} /&gt;)}
+              {last != null &amp;&amp; &lt;circle className=&quot;dt&quot; r=&quot;5&quot; cx={end} cy={y(last)} /&gt;}
+              {!own &amp;&amp; column === 0 &amp;&amp; &lt;&gt;&lt;text x={left - 6} y={y0 + 4} textAnchor=&quot;end&quot;&gt;{format(top)}&lt;/text&gt;&lt;text x={left - 6} y={y0 + high + 4} textAnchor=&quot;end&quot;&gt;{format(low)}&lt;/text&gt;&lt;/&gt;}
+              {k + columns &gt;= rows.length &amp;&amp; &lt;&gt;&lt;text x={x0} y={y0 + high + 14}&gt;{cut(times[0] ?? '', wide / 2 - 6)}&lt;/text&gt;{times.length &gt; 1 &amp;&amp; &lt;text x={end} y={y0 + high + 14} textAnchor=&quot;end&quot;&gt;{cut(times.at(-1) ?? '', wide / 2 - 6)}&lt;/text&gt;}&lt;/&gt;}
+            &lt;/g&gt;);
+        })}&lt;/svg&gt;}
+      &lt;/div&gt;
+      &lt;p className=&quot;rd&quot;&gt;{mark(on)['aria-label'] ?? hint}&lt;/p&gt;
+    &lt;/div&gt;
+  );
+}</code></pre></div>
+<div class="k-code"><div class="k-ch"><h3>smallmultiples.css</h3><button type="button" class="k-btn" data-k-copy aria-label="Copy smallmultiples.css">Copy</button></div><pre tabindex="0" role="region" aria-label="smallmultiples.css"><code>/* Small multiples, from kindofui: https://kindofui.vercel.app/patterns/smallmultiples
+   SPDX-License-Identifier: MIT-0 */
+.kui-smallmultiples { --body: &quot;Figtree&quot;,system-ui,sans-serif; position: relative; overflow-wrap: break-word; color-scheme: light; --c1: #3b62cc; --c2: #d1621f; --c3: #0c8f79; --rest: #a3abb8; --ink: #1f2430; --soft: #5b6475; --grid: #e3e6ec; height: auto; background: #fff; color: var(--ink); font: 13px/1.4 var(--body); display: flex; flex-direction: column; gap: 8px; }
+/* fonts used (all on Google Fonts): Figtree */
+.kui-smallmultiples, .kui-smallmultiples *, .kui-smallmultiples *::before, .kui-smallmultiples *::after { box-sizing: border-box; }
+.kui-smallmultiples p { margin: 0; }
+.kui-smallmultiples svg { display: block; width: 100%; height: auto; overflow: visible; }
+.kui-smallmultiples .cp { font-weight: 600; font-size: 14px; }
+.kui-smallmultiples .sub { font-size: 12px; color: var(--soft); }
+.kui-smallmultiples form { display: contents; }
+.kui-smallmultiples .ct { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 14px; }
+.kui-smallmultiples .sw { display: flex; flex-wrap: wrap; border: 1px solid #868e9c; border-radius: 8px; overflow: hidden; }
+.kui-smallmultiples .sw label { position: relative; display: flex; }
+.kui-smallmultiples .sw input { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: pointer; }
+.kui-smallmultiples .sw span { min-height: 30px; display: flex; align-items: center; padding: 0 8px; font-size: 12.5px; font-weight: 500; }
+.kui-smallmultiples .sw :checked+span { background: #1f2430; color: #fff; forced-color-adjust: none; }
+.kui-smallmultiples .sw :focus-visible+span { outline: 2px solid #1d4ed8; outline-offset: -4px; box-shadow: inset 0 0 0 2px #fff; }
+.kui-smallmultiples .tt { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: 0 12px; }
+.kui-smallmultiples .fi { font-size: 13px; }
+.kui-smallmultiples .rd { margin-top: auto; padding-top: 6px; border-top: 1px solid var(--grid); font-size: 12px; color: var(--soft); min-height: calc(2.8em + 7px); }
+.kui-smallmultiples .pl { font-size: 12px; line-height: 1.3; min-height: 10em; }
+.kui-smallmultiples .pl text { fill: var(--soft); font-size: 12px; }
+.kui-smallmultiples .pl .nm { fill: var(--ink); }
+.kui-smallmultiples .pl .gl { stroke: var(--grid); stroke-width: 1; }
+.kui-smallmultiples .pl .ln { fill: none; stroke: var(--c1); stroke-width: 2; stroke-linejoin: round; stroke-linecap: round; }
+.kui-smallmultiples .mk { cursor: default; }
+.kui-smallmultiples .mk:focus-visible { outline: 2px solid #1d4ed8; outline-offset: 1px; border-radius: 3px; }
+.kui-smallmultiples .pl { min-height: 216px; }
+.kui-smallmultiples .mk .bk { fill: none; stroke: #d3d8e0; stroke-width: 1; }
+.kui-smallmultiples .on .ln { stroke: var(--c1); }
+.kui-smallmultiples .on .nm { font-weight: 600; }
+.kui-smallmultiples .dt { fill: var(--c1); stroke: #fff; stroke-width: 2; }
+.kui-smallmultiples .on .dt { fill: var(--c1); }
+.kui-smallmultiples:has(.mk.on) .rd { color: var(--ink); }
+.kui-smallmultiples .lone { fill: var(--c1); }
+.kui-smallmultiples .pl .zero { stroke: #868e9c; }</code></pre></div>
+<p>This is a React 19 component with TypeScript types. It uses only React and plain CSS. The files are yours, so you can change them.</p>
 </div>
 <div data-k-fw="Vue" hidden>
 <div class="k-code"><div class="k-ch"><h3>Install</h3><button type="button" class="k-btn" data-k-copy aria-label="Copy Install">Copy</button></div><pre tabindex="0" role="region" aria-label="Install" class="k-wrap"><code>npx shadcn add https://kindofui.vercel.app/r/smallmultiples.json</code></pre></div>
@@ -445,8 +618,9 @@ document.querySelectorAll('.s-chmult:not([data-started])').forEach(demo => {
       const to = { ArrowRight: now + 1, ArrowLeft: now - 1, ArrowDown: now + row, ArrowUp: now - row, Home: 0, End: marks().length - 1 }[e.key];
       if (to === undefined || e.ctrlKey || e.metaKey || e.altKey) return; e.preventDefault(); if (to >= 0 && to < marks().length) go(to, true);
     });
-    new ResizeObserver(([e]) => { const w = Math.round(e.contentRect.width), z = parseFloat(getComputedStyle(box).fontSize) / 12; if (w && (w !== wide || z !== scale)) { wide = w; scale = z; paint(); } }).observe(box);
-    paint(); return paint;
+    /* the first drawing already has the right width. Later ones wait for the next frame, because a chart that changes its height inside the observer gives a warning */
+    const fit = () => { const w = box.clientWidth, z = parseFloat(getComputedStyle(box).fontSize) / 12; if (!w || w === wide && z === scale) return false; wide = w; scale = z; return true; };
+    fit(); paint(); new ResizeObserver(() => requestAnimationFrame(() => { if (fit()) paint(); })).observe(box); return paint;
   }
 
   function chartTicks(max, parts = 5) {
@@ -482,7 +656,7 @@ function breakBar(stage, id, code) {
   const root = document.createElement('div'); root.className = 'brk'; root.innerHTML = '<div class="brk-bar"><button type="button" class="brk-open" aria-expanded="false">Break it</button></div><p class="brk-say" role="status">Put this demo under stress. The result is measured here, in your browser.</p>';
   const open = root.querySelector('button'), line = root.querySelector('p'); let tool = null, menu = null;
   const load = () => window.kuiBreakIt ? 0 : new Promise((ok, no) => { const s = document.createElement('script'); s.src = '/patterns/break-it.js'; s.onload = ok; s.onerror = () => { s.remove(); no(); }; document.head.append(s); });
-  open.addEventListener('click', async () => { if (!tool) { try { await load(); } catch (_) { root.classList.remove('brk-two'); line.textContent = 'This tool did not load. Check the network, then press the button again.'; return; } root.classList.toggle('brk-two', !!menu); tool = tool || window.kuiBreakIt(stage, id, code, root); } tool(open.ariaExpanded !== 'true'); });
+  open.addEventListener('click', async () => { if (!tool) { try { await load(); } catch (_) { root.classList.remove('brk-two'); line.textContent = 'This tool did not load. Check the network, then press the button again.'; return; } root.classList.toggle('brk-two', !!menu); tool = tool || window.kuiBreakIt(stage, id, () => { const c = code(); return { ...c, css: c.css.replace(/@media \(prefers-reduced-transparency:[^{]*\{[\s\S]*?\n\}\n?/g, '') }; }, root); } tool(open.ariaExpanded !== 'true'); });
   return on => { if (!on) { if (tool) tool(false); if (menu) stage.after(menu); root.remove(); return; }
     menu = stage.parentNode.querySelector('.state-menu'); stage.after(root); if (!menu) return; root.prepend(menu); root.classList.add('brk-two');
     /* "Long text" is in this bar, where it works together with the other stresses. The State menu keeps it in the code and in the prompt */

@@ -163,6 +163,7 @@ body{margin:0;background:var(--k-bg);color:var(--k-fg);font:400 16px/1.6 Figtree
 <div><dt>Use something else when</dt><dd><ul><li>The app runs on Android: <a href="/patterns/material">Material Design</a></li><li>The app runs on Windows: <a href="/patterns/fluent">Fluent (Windows style)</a></li></ul></dd></div>
 <div><dt>Compared side by side</dt><dd><a href="/guides/ios-style-or-material-design">iOS style or Material Design?</a></dd></div>
 <div><dt>Make it work for everyone</dt><dd><ul><li>Give each green switch the name of its row, such as &quot;Airplane Mode&quot;. WCAG 2.2, Name, Role, Value (4.1.2). The demo does this.</li><li>Follow the text size that people choose on their phone.</li></ul></dd></div>
+<div><dt>Lowest text contrast in this demo</dt><dd>4.5 to 1 (rule: 4.5).</dd></div>
 <div><dt>Seen in</dt><dd>iPhone Settings, Apple's own apps, most native iOS apps.</dd></div>
 <div><dt>Use it in a real product</dt><dd><a href="https://vger.app/settings/appearance" target="_blank" rel="noopener noreferrer">Voyager<span class="k-sr"> (opens in a new tab)</span></a>. On an iPhone or a computer, press a switch. Checked on 2026-12-24.</dd></div>
 <div><dt>A picture from a real product</dt><dd><figure class="k-shot"><a href="/pictures/ios-voyager.webp"><img src="/pictures/ios-voyager.webp" width="390" height="590" loading="lazy" decoding="async" alt="Voyager: A settings screen on a phone with the large title Settings. White groups of rows each have a round colored icon, a name and an arrow."><span class="k-sr"> Open the picture at full size</span></a><p data-k-lost hidden>The picture of Voyager did not load. You may be offline.</p>
@@ -182,6 +183,7 @@ Use something else when:
 Make it work for everyone:
 - Give each green switch the name of its row, such as &quot;Airplane Mode&quot;. WCAG 2.2, Name, Role, Value (4.1.2). The demo does this.
 - Follow the text size that people choose on their phone.
+Lowest text contrast in this demo: 4.5 to 1 (rule: 4.5). Measured with nothing pressed, at 1280 and 390 px, in Chromium 158 on Windows, 25 December 2026.
 Seen in: iPhone Settings, Apple's own apps, most native iOS apps
 Source: Platform guide, Apple, &quot;Lists and tables&quot;: &quot;the grouped style uses headers, footers, and additional space to separate groups of data&quot;. It backs: &quot;grouped rounded lists&quot;. https://developer.apple.com/design/human-interface-guidelines/lists-and-tables (quote found on 24 Dec 2026)
 Browser support: Works in all major browsers (Baseline Widely available). Browsers support every web feature that the site found in this code.
@@ -200,7 +202,7 @@ Use the kindofui reference code below for the look and behaviour. Adapt it to my
 <fieldset class="k-pick" id="k-pick" hidden><legend>Code for</legend><label><input type="radio" name="k-fw" value="HTML" checked><span>HTML</span></label><label><input type="radio" name="k-fw" value="React"><span>React</span></label><label><input type="radio" name="k-fw" value="Vue"><span>Vue</span></label></fieldset>
 <div data-k-fw="HTML">
 <div class="k-code"><div class="k-ch"><h3>HTML</h3><button type="button" class="k-btn" data-k-copy aria-label="Copy HTML">Copy</button></div><pre tabindex="0" role="region" aria-label="HTML"><code>&lt;div class=&quot;stage s-ios&quot;&gt;
-    &lt;h4 role=&quot;none&quot;&gt;Settings&lt;/h4&gt;&lt;div class=&quot;sr&quot;&gt;⌕ Search&lt;/div&gt;
+    &lt;h4&gt;Settings&lt;/h4&gt;&lt;div class=&quot;sr&quot;&gt;⌕ Search&lt;/div&gt;
     &lt;div class=&quot;grp&quot;&gt;&lt;div class=&quot;row&quot;&gt;&lt;i style=&quot;background:#ff9500&quot;&gt;✈&lt;/i&gt;&lt;span&gt;Airplane Mode&lt;/span&gt;&lt;button class=&quot;isw&quot; aria-pressed=&quot;false&quot; aria-label=&quot;Airplane Mode&quot; data-toggle&gt;&lt;/button&gt;&lt;/div&gt;&lt;div class=&quot;row&quot;&gt;&lt;i style=&quot;background:#007aff&quot;&gt;≋&lt;/i&gt;&lt;span&gt;Wi‑Fi&lt;/span&gt;&lt;em&gt;Home_5G&lt;/em&gt;&lt;b&gt;›&lt;/b&gt;&lt;/div&gt;&lt;div class=&quot;row&quot;&gt;&lt;i style=&quot;background:#34c759&quot;&gt;◉&lt;/i&gt;&lt;span&gt;Mobile Data&lt;/span&gt;&lt;b&gt;›&lt;/b&gt;&lt;/div&gt;&lt;/div&gt;
     &lt;div class=&quot;grp&quot;&gt;&lt;div class=&quot;row&quot;&gt;&lt;i style=&quot;background:#ff3b30&quot;&gt;◔&lt;/i&gt;&lt;span&gt;Notifications&lt;/span&gt;&lt;b&gt;›&lt;/b&gt;&lt;/div&gt;&lt;/div&gt;
   &lt;/div&gt;</code></pre></div>
@@ -328,10 +330,10 @@ export function SwitchRow({ on, defaultOn = false, onChangeOn, ...row }: SwitchR
 <h2 class="k-h">More in Visual styles</h2>
 <ul class="k-links">
 <li><a href="/patterns/fluent">Fluent (Windows style)</a><span>Microsoft's design system: soft tinted backgrounds, light cards, a blue accent bar on the selected item and rounded toggles.</span></li>
-<li><a href="/patterns/bento">Bento grid</a><span>Rounded tiles of different sizes packed into one grid. The biggest tile holds the headline feature and small tiles hold single facts.</span></li>
-<li><a href="/patterns/glass">Glassmorphism</a><span>Frosted, semi-transparent panels that blur what sits behind them, with a thin light border. It needs a colorful background to work.</span></li>
-<li><a href="/patterns/neu">Neumorphism</a><span>Elements look pushed out of, or pressed into, the same-colored surface. One light and one dark shadow make the effect.</span></li>
-<li><a href="/patterns/minimal">Minimalism</a><span>Lots of white space, one or two colors and only the elements the task needs. Hierarchy comes from size and spacing instead of decoration.</span></li>
+<li><a href="/patterns/aqua">Aqua</a><span>The look of the first Mac OS X: buttons like drops of blue gel, fine stripes in the windows and soft shadows. The main button pulses.</span></li>
+<li><a href="/patterns/aero">Windows Aero</a><span>The look of Windows Vista and Windows 7: the frame of each window is tinted glass, and the picture behind it shows through, blurred.</span></li>
+<li><a href="/patterns/frutiger">Frutiger Aero</a><span>Glossy buttons and clear glass in front of a blue sky, green grass and water. Technology looks clean, friendly and close to nature.</span></li>
+<li><a href="/patterns/vernacular">Vernacular web</a><span>The home page that people made by themselves in the 1990s: a tiled star background, a road sign, a visitor counter, a guestbook and bright colors.</span></li>
 </ul>
 </main>
 <footer class="k-foot"><a href="/#ios">See this pattern in the full library</a></footer>
@@ -355,7 +357,7 @@ function breakBar(stage, id, code) {
   const root = document.createElement('div'); root.className = 'brk'; root.innerHTML = '<div class="brk-bar"><button type="button" class="brk-open" aria-expanded="false">Break it</button></div><p class="brk-say" role="status">Put this demo under stress. The result is measured here, in your browser.</p>';
   const open = root.querySelector('button'), line = root.querySelector('p'); let tool = null, menu = null;
   const load = () => window.kuiBreakIt ? 0 : new Promise((ok, no) => { const s = document.createElement('script'); s.src = '/patterns/break-it.js'; s.onload = ok; s.onerror = () => { s.remove(); no(); }; document.head.append(s); });
-  open.addEventListener('click', async () => { if (!tool) { try { await load(); } catch (_) { root.classList.remove('brk-two'); line.textContent = 'This tool did not load. Check the network, then press the button again.'; return; } root.classList.toggle('brk-two', !!menu); tool = tool || window.kuiBreakIt(stage, id, code, root); } tool(open.ariaExpanded !== 'true'); });
+  open.addEventListener('click', async () => { if (!tool) { try { await load(); } catch (_) { root.classList.remove('brk-two'); line.textContent = 'This tool did not load. Check the network, then press the button again.'; return; } root.classList.toggle('brk-two', !!menu); tool = tool || window.kuiBreakIt(stage, id, () => { const c = code(); return { ...c, css: c.css.replace(/@media \(prefers-reduced-transparency:[^{]*\{[\s\S]*?\n\}\n?/g, '') }; }, root); } tool(open.ariaExpanded !== 'true'); });
   return on => { if (!on) { if (tool) tool(false); if (menu) stage.after(menu); root.remove(); return; }
     menu = stage.parentNode.querySelector('.state-menu'); stage.after(root); if (!menu) return; root.prepend(menu); root.classList.add('brk-two');
     /* "Long text" is in this bar, where it works together with the other stresses. The State menu keeps it in the code and in the prompt */

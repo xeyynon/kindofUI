@@ -114,6 +114,7 @@ body{margin:0;background:var(--k-bg);color:var(--k-fg);font:400 16px/1.6 Figtree
 .s-sf li { padding: 5px 10px; border-radius: 6px; display: flex; flex-wrap: wrap; gap: 0 8px; justify-content: space-between; }
 .s-sf li span { color: #6e6e6e; font-size: 10px; }
 .s-sf li:hover { background: #f3f4f7; }
+.s-sf .vh { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
 
 </style>
 <style>
@@ -185,6 +186,7 @@ div.state-bones i:first-child{width:52%}div.state-bones i{width:18%}
     <div class="sb"><span>⌕</span><input id="sf-in" placeholder="Search recipes, chefs, ingredients" aria-label="Search recipes" autocomplete="off"></div>
     <div class="rc"><small>Recent:</small><button>paneer</button><button>dal makhani</button><button>chai</button></div>
     <ul id="sf-list"></ul>
+    <span class="vh" role="status"></span>
   </div>
 
 </div>
@@ -193,7 +195,7 @@ div.state-bones i:first-child{width:52%}div.state-bones i{width:18%}
 <div><dt>Watch out</dt><dd>Small sites, where people browse faster than they search.</dd></div>
 <div><dt>Use something else when</dt><dd><ul><li>The site is small: <a href="/patterns/stickynav">Top navbar (sticky header)</a></li><li>People want to run an action, not find content: <a href="/patterns/cmdk">Command palette</a></li><li>People do not know the name, only the facts: <a href="/patterns/facets">Faceted search &amp; filters</a></li></ul></dd></div>
 <div><dt>Compared side by side</dt><dd><a href="/guides/search-or-filters">Search or filters?</a>, <a href="/guides/command-palette-or-search-box">Command palette or search box?</a>, <a href="/guides/mega-menu-or-search">Mega menu or search?</a></dd></div>
-<div><dt>Make it work for everyone</dt><dd><ul><li>Give the box a name in the code when it has no visible label. WCAG 2.2, Name, Role, Value (4.1.2). The demo does this.</li><li>Say how many results there are when the list changes. WCAG 2.2, Status Messages (4.1.3). The demo does not do this yet.</li></ul></dd></div>
+<div><dt>Make it work for everyone</dt><dd><ul><li>Give the box a name in the code when it has no visible label. WCAG 2.2, Name, Role, Value (4.1.2). The demo does this.</li><li>Say how many results there are when the list changes. WCAG 2.2, Status Messages (4.1.3). The demo does this.</li></ul></dd></div>
 <div><dt>Seen in</dt><dd>Google, Airbnb, Spotlight, recipe and help sites.</dd></div>
 <div><dt>Use it in a real product</dt><dd><a href="https://devdocs.io/" target="_blank" rel="noopener noreferrer">DevDocs<span class="k-sr"> (opens in a new tab)</span></a>. On a computer, type flex and press Enter. Checked on 2026-12-24.</dd></div>
 <div><dt>Source</dt><dd>Expert advice, <a href="https://www.nngroup.com/articles/search-visible-and-simple/#:~:text=On%20homepages%2C%20search%20should%20be%20a%20type%2Din%20field%20and%20not%20a%20link">Nielsen Norman Group, Search: Visible and Simple</a>: “On homepages, search should be a type-in field and not a link.” It backs: “A big search box is the main way to navigate”. It backs the visible box. That search can lead the whole site is our opinion. Quote found on 24 Dec 2026.</dd></div>
@@ -211,7 +213,7 @@ Use something else when:
 - People do not know the name, only the facts: Faceted search &amp; filters
 Make it work for everyone:
 - Give the box a name in the code when it has no visible label. WCAG 2.2, Name, Role, Value (4.1.2). The demo does this.
-- Say how many results there are when the list changes. WCAG 2.2, Status Messages (4.1.3). The demo does not do this yet.
+- Say how many results there are when the list changes. WCAG 2.2, Status Messages (4.1.3). The demo does this.
 Seen in: Google, Airbnb, Spotlight, recipe and help sites
 Source: Expert advice, Nielsen Norman Group, &quot;Search: Visible and Simple&quot;: &quot;On homepages, search should be a type-in field and not a link.&quot; It backs: &quot;A big search box is the main way to navigate&quot;. It backs the visible box. That search can lead the whole site is our opinion. https://www.nngroup.com/articles/search-visible-and-simple/ (quote found on 24 Dec 2026)
 Browser support: Works in all major browsers (Baseline Widely available). Browsers support every web feature that the site found in this code.
@@ -242,6 +244,7 @@ States to build. In each one, the first part must stay on the screen, and the se
     &lt;div class=&quot;sb&quot;&gt;&lt;span&gt;⌕&lt;/span&gt;&lt;input id=&quot;sf-in&quot; placeholder=&quot;Search recipes, chefs, ingredients&quot; aria-label=&quot;Search recipes&quot; autocomplete=&quot;off&quot;&gt;&lt;/div&gt;
     &lt;div class=&quot;rc&quot;&gt;&lt;small&gt;Recent:&lt;/small&gt;&lt;button&gt;paneer&lt;/button&gt;&lt;button&gt;dal makhani&lt;/button&gt;&lt;button&gt;chai&lt;/button&gt;&lt;/div&gt;
     &lt;ul id=&quot;sf-list&quot;&gt;&lt;/ul&gt;
+    &lt;span class=&quot;vh&quot; role=&quot;status&quot;&gt;&lt;/span&gt;
   &lt;/div&gt;</code></pre></div>
 <div class="k-code"><div class="k-ch"><h3>CSS</h3><button type="button" class="k-btn" data-k-copy aria-label="Copy CSS">Copy</button></div><pre tabindex="0" role="region" aria-label="CSS"><code>:root { --display: &quot;Bricolage Grotesque&quot;,system-ui,sans-serif; --body: &quot;Figtree&quot;,system-ui,sans-serif; }
 /* fonts used (all on Google Fonts): Bricolage Grotesque, Figtree */
@@ -263,7 +266,8 @@ States to build. In each one, the first part must stay on the screen, and the se
 .s-sf ul { list-style: none; margin: 0; padding: 0; width: 100%; display: grid; gap: 2px; }
 .s-sf li { padding: 5px 10px; border-radius: 6px; display: flex; flex-wrap: wrap; gap: 0 8px; justify-content: space-between; }
 .s-sf li span { color: #6e6e6e; font-size: 10px; }
-.s-sf li:hover { background: #f3f4f7; }</code></pre></div>
+.s-sf li:hover { background: #f3f4f7; }
+.s-sf .vh { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }</code></pre></div>
 <div class="k-code"><div class="k-ch"><h3>JavaScript</h3><button type="button" class="k-btn" data-k-copy aria-label="Copy JavaScript">Copy</button></div><pre tabindex="0" role="region" aria-label="JavaScript"><code>document.querySelectorAll('.s-sf:not([data-started])').forEach(demo =&gt; {
   // An id can be on a page only one time. The second copy gets &quot;-copy2&quot; after each id, the third &quot;-copy3&quot;.
   let copy = 1; while (document.querySelector(`.s-sf[data-started=&quot;${copy}&quot;]`)) copy++;
@@ -277,8 +281,9 @@ States to build. In each one, the first part must stay on the screen, and the se
   (() =&gt; { const d = [['Paneer butter masala', 'Recipe'], ['Palak paneer', 'Recipe'], ['Paneer', 'Ingredient'], ['Pav bhaji', 'Recipe'], ['Poha', 'Recipe'], ['Masala chai', 'Recipe'], ['Chef Anita Rao', 'Chef'], ['Dal makhani', 'Recipe'], ['Dosa batter', 'Recipe'], ['Chef Rohan Iyer', 'Chef'], ['Peas', 'Ingredient'], ['Quick breakfast ideas', 'Collection']];
     const i = $('#sf-in'), ul = $('#sf-list'); if (!i) return;
     const r = () =&gt; { const q = i.value.trim().toLowerCase(); const f = q ? d.filter(x =&gt; x[0].toLowerCase().includes(q)).slice(0, 4) : d.slice(0, 3);
-      ul.innerHTML = (q ? '' : '&lt;li style=&quot;color:#6e6e6e;font-size:10px&quot;&gt;Trending&lt;/li&gt;') + (f.length ? f.map(x =&gt; `&lt;li&gt;&lt;b style=&quot;font-weight:500&quot;&gt;${x[0]}&lt;/b&gt;&lt;span&gt;${x[1]}&lt;/span&gt;&lt;/li&gt;`).join('') : '&lt;li style=&quot;color:#6e6e6e&quot;&gt;No results. Try &quot;paneer&quot; or &quot;chai&quot;.&lt;/li&gt;'); };
-    i.addEventListener('input', r); $$('.s-sf .rc button').forEach(b =&gt; b.addEventListener('click', () =&gt; { i.value = b.textContent; r(); i.focus(); })); r();
+      ul.innerHTML = (q ? '' : '&lt;li style=&quot;color:#6e6e6e;font-size:10px&quot;&gt;Trending&lt;/li&gt;') + (f.length ? f.map(x =&gt; `&lt;li&gt;&lt;b style=&quot;font-weight:500&quot;&gt;${x[0]}&lt;/b&gt;&lt;span&gt;${x[1]}&lt;/span&gt;&lt;/li&gt;`).join('') : '&lt;li style=&quot;color:#6e6e6e&quot;&gt;No results. Try &quot;paneer&quot; or &quot;chai&quot;.&lt;/li&gt;'); return q ? f.length === 1 ? '1 result' : (f.length || 'No') + ' results' : ''; };
+      const say = $('.s-sf [role=status]'), go = () =&gt; { say.textContent = r(); };
+    i.addEventListener('input', go); $$('.s-sf .rc button').forEach(b =&gt; b.addEventListener('click', () =&gt; { i.value = b.textContent; go(); i.focus(); })); r();
   })();
 });</code></pre></div>
 <details class="k-more"><summary>Add the states</summary>
@@ -418,10 +423,12 @@ export type SearchHomeProps = Omit&lt;ComponentProps&lt;'div'&gt;, 'children' | 
   recent?: { title: ReactNode; words: readonly string[] };
   /** Shows when nothing is found. */
   empty?: ReactNode;
+  /** The text for the status line that the eye does not see: how many places are found. */
+  countText?: (count: number) =&gt; string;
 };
 
 /** A large search box as the start of a site. Down Arrow and Up Arrow go through the list, and Enter opens a place. */
-export function SearchHome({ brand, label, placeholder, query, onQueryChange, places, listTitle, onOpen, recent, empty, className = '', ...rest }: SearchHomeProps) {
+export function SearchHome({ brand, label, placeholder, query, onQueryChange, places, listTitle, onOpen, recent, empty, countText = n =&gt; n === 1 ? '1 result' : `${n} results`, className = '', ...rest }: SearchHomeProps) {
   const id = useId();
   const field = useRef&lt;HTMLInputElement&gt;(null);
   const [mark, setMark] = useState(-1);
@@ -457,7 +464,7 @@ export function SearchHome({ brand, label, placeholder, query, onQueryChange, pl
             &lt;li key={p.id} id={`${id}-${i}`} role=&quot;option&quot; aria-selected={i === at} onMouseDown={e =&gt; e.preventDefault()} onClick={() =&gt; onOpen(p)}&gt;&lt;b&gt;{p.name}&lt;/b&gt;{p.kind &amp;&amp; &lt;span&gt;{p.kind}&lt;/span&gt;}&lt;/li&gt;
           ))}
         &lt;/ul&gt;
-        &lt;div role=&quot;status&quot;&gt;{!places.length &amp;&amp; empty}&lt;/div&gt;
+        &lt;div role=&quot;status&quot;&gt;{places.length ? query.trim() &amp;&amp; &lt;span className=&quot;vh&quot;&gt;{countText(places.length)}&lt;/span&gt; : empty}&lt;/div&gt;
       &lt;/div&gt;
     &lt;/div&gt;
   );
@@ -480,6 +487,7 @@ export function SearchHome({ brand, label, placeholder, query, onQueryChange, pl
 .kui-searchfirst li { padding: 5px 10px; border-radius: 6px; display: flex; flex-wrap: wrap; gap: 0 8px; justify-content: space-between; cursor: pointer; }
 .kui-searchfirst li span { color: #6e6e6e; font-size: 10px; }
 .kui-searchfirst li:hover { background: #f3f4f7; }
+.kui-searchfirst .vh { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
 .kui-searchfirst .list { width: 100%; }
 .kui-searchfirst .list small { display: block; padding: 5px 10px; color: #6e6e6e; font-size: 10px; }
 .kui-searchfirst li b { font-weight: 500; }
@@ -526,8 +534,9 @@ document.querySelectorAll('.s-sf:not([data-started])').forEach(demo => {
   (() => { const d = [['Paneer butter masala', 'Recipe'], ['Palak paneer', 'Recipe'], ['Paneer', 'Ingredient'], ['Pav bhaji', 'Recipe'], ['Poha', 'Recipe'], ['Masala chai', 'Recipe'], ['Chef Anita Rao', 'Chef'], ['Dal makhani', 'Recipe'], ['Dosa batter', 'Recipe'], ['Chef Rohan Iyer', 'Chef'], ['Peas', 'Ingredient'], ['Quick breakfast ideas', 'Collection']];
     const i = $('#sf-in'), ul = $('#sf-list'); if (!i) return;
     const r = () => { const q = i.value.trim().toLowerCase(); const f = q ? d.filter(x => x[0].toLowerCase().includes(q)).slice(0, 4) : d.slice(0, 3);
-      ul.innerHTML = (q ? '' : '<li style="color:#6e6e6e;font-size:10px">Trending</li>') + (f.length ? f.map(x => `<li><b style="font-weight:500">${x[0]}</b><span>${x[1]}</span></li>`).join('') : '<li style="color:#6e6e6e">No results. Try "paneer" or "chai".</li>'); };
-    i.addEventListener('input', r); $$('.s-sf .rc button').forEach(b => b.addEventListener('click', () => { i.value = b.textContent; r(); i.focus(); })); r();
+      ul.innerHTML = (q ? '' : '<li style="color:#6e6e6e;font-size:10px">Trending</li>') + (f.length ? f.map(x => `<li><b style="font-weight:500">${x[0]}</b><span>${x[1]}</span></li>`).join('') : '<li style="color:#6e6e6e">No results. Try "paneer" or "chai".</li>'); return q ? f.length === 1 ? '1 result' : (f.length || 'No') + ' results' : ''; };
+      const say = $('.s-sf [role=status]'), go = () => { say.textContent = r(); };
+    i.addEventListener('input', go); $$('.s-sf .rc button').forEach(b => b.addEventListener('click', () => { i.value = b.textContent; go(); i.focus(); })); r();
   })();
 });
 </script>
@@ -596,7 +605,7 @@ function breakBar(stage, id, code) {
   const root = document.createElement('div'); root.className = 'brk'; root.innerHTML = '<div class="brk-bar"><button type="button" class="brk-open" aria-expanded="false">Break it</button></div><p class="brk-say" role="status">Put this demo under stress. The result is measured here, in your browser.</p>';
   const open = root.querySelector('button'), line = root.querySelector('p'); let tool = null, menu = null;
   const load = () => window.kuiBreakIt ? 0 : new Promise((ok, no) => { const s = document.createElement('script'); s.src = '/patterns/break-it.js'; s.onload = ok; s.onerror = () => { s.remove(); no(); }; document.head.append(s); });
-  open.addEventListener('click', async () => { if (!tool) { try { await load(); } catch (_) { root.classList.remove('brk-two'); line.textContent = 'This tool did not load. Check the network, then press the button again.'; return; } root.classList.toggle('brk-two', !!menu); tool = tool || window.kuiBreakIt(stage, id, code, root); } tool(open.ariaExpanded !== 'true'); });
+  open.addEventListener('click', async () => { if (!tool) { try { await load(); } catch (_) { root.classList.remove('brk-two'); line.textContent = 'This tool did not load. Check the network, then press the button again.'; return; } root.classList.toggle('brk-two', !!menu); tool = tool || window.kuiBreakIt(stage, id, () => { const c = code(); return { ...c, css: c.css.replace(/@media \(prefers-reduced-transparency:[^{]*\{[\s\S]*?\n\}\n?/g, '') }; }, root); } tool(open.ariaExpanded !== 'true'); });
   return on => { if (!on) { if (tool) tool(false); if (menu) stage.after(menu); root.remove(); return; }
     menu = stage.parentNode.querySelector('.state-menu'); stage.after(root); if (!menu) return; root.prepend(menu); root.classList.add('brk-two');
     /* "Long text" is in this bar, where it works together with the other stresses. The State menu keeps it in the code and in the prompt */

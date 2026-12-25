@@ -6,7 +6,7 @@ Components and UX patterns · kindofui build 1020 · Live demo: https://kindofui
 
 A picture in the page. Its alt text says what people need to know from it, for people who cannot see it. The same words appear when the picture does not load. A caption is different: everyone reads it, so it does not repeat the alt text. The page keeps the space of the picture free, so nothing moves when it arrives.
 
-- **Also called:** picture, figure
+- **Also called:** picture
 - **Good for:** Pictures that show something that words cannot
 - **Watch out:** Text inside pictures, and alt text for a picture that is only decoration
 - **Use something else when:**
@@ -24,7 +24,7 @@ A picture in the page. Its alt text says what people need to know from it, for p
 Build this UI pattern for my app: Image.
 
 What it is: A picture in the page. Its alt text says what people need to know from it, for people who cannot see it. The same words appear when the picture does not load. A caption is different: everyone reads it, so it does not repeat the alt text. The page keeps the space of the picture free, so nothing moves when it arrives.
-Also called: picture, figure
+Also called: picture
 Good for: Pictures that show something that words cannot.
 Watch out: Text inside pictures, and alt text for a picture that is only decoration.
 Use something else when:

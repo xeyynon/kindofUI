@@ -12,7 +12,7 @@ A slim vertical bar of icons with labels. It suits tablets and desktop. The sele
   - People use a phone: [Bottom tab bar](tabbar.md)
   - There are more than 7 places, or places inside places: [Sidebar / drawer](sidebar.md)
 - **Make it work for everyone:**
-  - The pill marks the current place only for the eye. Add aria-current="page". WCAG 2.2, Name, Role, Value (4.1.2). The demo does not do this yet.
+  - The pill marks the current place only for the eye. Say it in the code too, with aria-current. WCAG 2.2, Name, Role, Value (4.1.2). The demo does this.
 - **Seen in:** Gmail on tablets, Google Drive, Android tablet apps
 - **Use it in a real product:** [Angular docs](https://angular.dev/overview). On a wide screen, press Tutorials in the narrow bar at the left. Checked on 2026-12-24.
 - **Source (platform guide):** [Material Design, Navigation rail](https://github.com/material-components/material-components-android/blob/master/docs/components/NavigationRail.md): "displays three to no more than seven app destinations". It backs this use: "Tablets and desktop apps with 3 to 7 destinations". Quote found on 2026-12-24.
@@ -29,7 +29,7 @@ Use something else when:
 - People use a phone: Bottom tab bar
 - There are more than 7 places, or places inside places: Sidebar / drawer
 Make it work for everyone:
-- The pill marks the current place only for the eye. Add aria-current="page". WCAG 2.2, Name, Role, Value (4.1.2). The demo does not do this yet.
+- The pill marks the current place only for the eye. Say it in the code too, with aria-current. WCAG 2.2, Name, Role, Value (4.1.2). The demo does this.
 Seen in: Gmail on tablets, Google Drive, Android tablet apps
 Source: Platform guide, Material Design, "Navigation rail": "displays three to no more than seven app destinations". It backs this use: "Tablets and desktop apps with 3 to 7 destinations". https://github.com/material-components/material-components-android/blob/master/docs/components/NavigationRail.md (quote found on 24 Dec 2026)
 Browser support: Works in all major browsers (Baseline Widely available). Browsers support every web feature that the site found in this code.
@@ -55,10 +55,10 @@ Copy and adapt the code. Most of the CSS applies only to this demo. Your page sh
 <div class="stage s-rail" data-tabs="">
     <div class="rl"><button class="fb" aria-label="Compose">✎</button><button class="on" data-tab="m" aria-current="true"><i>✉</i>Mail</button><button data-tab="c" aria-current="false"><i>☷</i>Chat</button><button data-tab="s" aria-current="false"><i>◫</i>Spaces</button><button data-tab="v" aria-current="false"><i>◉</i>Meet</button></div>
     <div class="pn">
-      <div data-panel="m"><h5 role="none">Inbox</h5><div class="it3"><b>Ravi Menon</b><span>Invoice for October</span></div><div class="it3"><b>Design team</b><span>Crit notes from Thursday</span></div><div class="it3"><b>Neha</b><span>Coffee on Friday?</span></div></div>
-      <div data-panel="c" hidden=""><h5 role="none">Chat</h5><div class="it3"><b>Arjun</b><span>Pushed the fix 👍</span></div><div class="it3"><b>Zoya</b><span>Can you review my PR?</span></div></div>
-      <div data-panel="s" hidden=""><h5 role="none">Spaces</h5><div class="it3"><b># launch</b><span>12 new messages</span></div><div class="it3"><b># research</b><span>3 new messages</span></div></div>
-      <div data-panel="v" hidden=""><h5 role="none">Meet</h5><div class="it3"><b>Start a meeting</b><span>Get a link to share</span></div><div class="it3"><b>Join with a code</b><span>abc-defg-hij</span></div></div>
+      <div data-panel="m"><h5>Inbox</h5><div class="it3"><b>Ravi Menon</b><span>Invoice for October</span></div><div class="it3"><b>Design team</b><span>Crit notes from Thursday</span></div><div class="it3"><b>Neha</b><span>Coffee on Friday?</span></div></div>
+      <div data-panel="c" hidden=""><h5>Chat</h5><div class="it3"><b>Arjun</b><span>Pushed the fix 👍</span></div><div class="it3"><b>Zoya</b><span>Can you review my PR?</span></div></div>
+      <div data-panel="s" hidden=""><h5>Spaces</h5><div class="it3"><b># launch</b><span>12 new messages</span></div><div class="it3"><b># research</b><span>3 new messages</span></div></div>
+      <div data-panel="v" hidden=""><h5>Meet</h5><div class="it3"><b>Start a meeting</b><span>Get a link to share</span></div><div class="it3"><b>Join with a code</b><span>abc-defg-hij</span></div></div>
     </div>
   </div>
 ```

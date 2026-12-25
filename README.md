@@ -7,9 +7,9 @@
 
 **Do not just look at screenshots of interfaces. Touch them.**
 
-252 live, clickable, copyable examples of how interfaces are designed, on one page, each with a ready prompt for your AI assistant.
+256 live, clickable, copyable examples of how interfaces are designed, on one page, each with a ready prompt for your AI assistant.
 
-[**Open the live site**](https://kindofui.vercel.app) &nbsp;·&nbsp; [All 252 patterns](#all-252-patterns) &nbsp;·&nbsp; [Why it exists](#why-this-exists) &nbsp;·&nbsp; [What is inside](#what-is-inside) &nbsp;·&nbsp; [Use it from an AI agent](#use-it-from-an-ai-agent) &nbsp;·&nbsp; [Run it](#run-it) &nbsp;·&nbsp; [Add an entry](#add-an-entry)
+[**Open the live site**](https://kindofui.vercel.app) &nbsp;·&nbsp; [All 256 patterns](#all-256-patterns) &nbsp;·&nbsp; [Why it exists](#why-this-exists) &nbsp;·&nbsp; [What is inside](#what-is-inside) &nbsp;·&nbsp; [Use it from an AI agent](#use-it-from-an-ai-agent) &nbsp;·&nbsp; [Run it](#run-it) &nbsp;·&nbsp; [Add an entry](#add-an-entry)
 
 </div>
 
@@ -22,7 +22,7 @@
 
 <br>
 
-## All 252 patterns
+## All 256 patterns
 
 Each link opens one page: the live demo, when to use it, when it hurts, the source, a ready prompt and the code.
 
@@ -115,7 +115,7 @@ Each link opens one page: the live demo, when to use it, when it hurts, the sour
 </details>
 
 <details>
-<summary><b>Visual styles</b> (38)</summary>
+<summary><b>Visual styles</b> (42)</summary>
 
 | Pattern | Good for |
 |---|---|
@@ -157,6 +157,10 @@ Each link opens one page: the live demo, when to use it, when it hurts, the sour
 | [E-ink / paper](https://kindofui.vercel.app/patterns/eink) | Reading apps, focus modes, low-power devices |
 | [Apple HIG (iOS style)](https://kindofui.vercel.app/patterns/ios) | Native iPhone and iPad apps |
 | [Fluent (Windows style)](https://kindofui.vercel.app/patterns/fluent) | Windows apps and Microsoft-ecosystem tools |
+| [Aqua](https://kindofui.vercel.app/patterns/aqua) | Pages about old computers, games and music apps that look back to 2001 |
+| [Windows Aero](https://kindofui.vercel.app/patterns/aero) | Retro desktops and campaigns that look back to 2007 |
+| [Frutiger Aero](https://kindofui.vercel.app/patterns/frutiger) | Campaigns, music and apps that look back to 2005 to 2013, and friendly themes about nature |
+| [Vernacular web](https://kindofui.vercel.app/patterns/vernacular) | Personal pages, art, zines and jokes about the early web |
 
 </details>
 
@@ -389,7 +393,7 @@ It is for people who design or build interfaces and learn by seeing and trying: 
 
 | Collection | Entries | A taste of it |
 |---|---:|---|
-| **Visual styles** | 38 | Bento, glassmorphism, neumorphism, neo-brutalism, aurora, vaporwave, liquid glass, 3D tilt, e-ink, Apple and Windows design languages |
+| **Visual styles** | 42 | Bento, glassmorphism, neumorphism, neo-brutalism, aurora, vaporwave, liquid glass, 3D tilt, e-ink, Apple and Windows design languages |
 | **Layouts** | 19 | Masonry, dashboard, holy grail, 12-column grid, kanban you can drag, carousel, scrollytelling, parallax, scroll-snap sections |
 | **Navigation** | 20 | Command palette, mega menu, magnifying dock, speed-dial button, scroll-spy contents, bottom tab bar, a Back button that closes overlays |
 | **Components & UX patterns** | 79 | Skeleton loaders, last known value, delayed spinner, error summary, double-submit protection, password field, drag-to-reorder, OTP input, pull to refresh, optimistic updates, faceted search |
@@ -431,7 +435,7 @@ Getting around:
 
 ## The anatomy of an entry
 
-Every one of the 252 follows the same five-part shape:
+Every one of the 256 follows the same five-part shape:
 
 <table>
 <tr>

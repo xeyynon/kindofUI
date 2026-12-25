@@ -96,7 +96,7 @@ body{margin:0;background:var(--k-bg);color:var(--k-fg);font:400 16px/1.6 Figtree
 :root { --body: "Figtree",system-ui,sans-serif; }
 /* fonts used (all on Google Fonts): Figtree */
 /* the tag styles of your page do not change this demo */
-.s-opt :where(button, input, label, form, ul, li, em) { all: revert; }
+.s-opt :where(button, input, label, form, p, ul, li, em) { all: revert; }
 /* base styles the site gives every demo (scoped to this demo) */
 .s-opt, .s-opt *, .s-opt *::before, .s-opt *::after { box-sizing: border-box; }
 .s-opt { position: relative; height: 290px; border-bottom: 1px solid transparent; overflow: hidden auto; overflow-wrap: break-word; font: 15px/1.55 system-ui, sans-serif; color: #1f2430; color-scheme: light; }
@@ -114,6 +114,7 @@ body{margin:0;background:var(--k-bg);color:var(--k-fg);font:400 16px/1.6 Figtree
 .s-opt li.err { border-color: #fecaca; background: #fef2f2; }
 .s-opt li.err em { color: #b91c1c; }
 .s-opt li em button { border: 0; background: none; color: #3557e0; font-weight: 600; font-size: 11px; padding: 0; margin-left: 6px; }
+.s-opt .vh { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
 @keyframes fadeIn {
   from{opacity:0;transform:translateY(-4px)}
 }
@@ -220,6 +221,7 @@ div.state-bones i:first-child{width:52%}div.state-bones i{width:18%}
     <form id="opt-f"><input id="opt-in" value="Book flight to Kochi" aria-label="New task"><button>Add</button></form>
     <label class="fail" for="opt-fail"><input type="checkbox" id="opt-fail"> Simulate network failure</label>
     <ul id="opt-l"><li><span>Send invoice to client</span><em>Saved ✓</em></li><li><span>Renew domain</span><em>Saved ✓</em></li></ul>
+    <p class="vh" role="status"></p>
   </div>
 
 </div>
@@ -234,7 +236,7 @@ div.state-bones i:first-child{width:52%}div.state-bones i{width:18%}
 <div><dt>Watch out</dt><dd>Payments, actions that need a confirmation, and failures without a message.</dd></div>
 <div><dt>Use something else when</dt><dd><ul><li>A mistake costs money or reaches other people at once: <a href="/patterns/doublesubmit">Double-submit protection</a></li><li>People cannot undo the action, and the loss is big: <a href="/patterns/modal">Modals &amp; toasts</a></li></ul></dd></div>
 <div><dt>Compared side by side</dt><dd><a href="/guides/show-success-at-once-or-wait-for-the-server">Show success at once or wait for the server?</a></dd></div>
-<div><dt>Make it work for everyone</dt><dd><ul><li>Write &quot;Saving&quot; and &quot;Not saved&quot; as words, not only as a paler color. WCAG 2.2, Use of Color (1.4.1). The demo does this.</li><li>Tell screen readers when a save fails. People have often left the field by then. WCAG 2.2, Status Messages (4.1.3). The demo does not do this yet.</li></ul></dd></div>
+<div><dt>Make it work for everyone</dt><dd><ul><li>Write &quot;Saving&quot; and &quot;Not saved&quot; as words, not only as a paler color. WCAG 2.2, Use of Color (1.4.1). The demo does this.</li><li>Tell screen readers when a save fails. People have often left the field by then. WCAG 2.2, Status Messages (4.1.3). The demo does this.</li></ul></dd></div>
 <div><dt>Seen in</dt><dd>WhatsApp messages, Instagram likes, Linear, Todoist.</dd></div>
 <div><dt>Source</dt><dd>Platform guide, <a href="https://www.apollographql.com/docs/react/performance/optimistic-ui#:~:text=to%20update%20your%20UI%20optimistically%2C%20making%20your%20app%20feel%20more%20responsive%20to%20the%20user">Apollo, Optimistic mutation results</a>: “to update your UI optimistically, making your app feel more responsive to the user”. It backs: “The change appears at once while it saves in the background”. Quote found on 24 Dec 2026.</dd></div>
 <div><dt>Browser support</dt><dd>Works in all major browsers (Baseline Widely available). Browsers support every web feature that the site found in this code.</dd></div>
@@ -250,7 +252,7 @@ Use something else when:
 - People cannot undo the action, and the loss is big: Modals &amp; toasts
 Make it work for everyone:
 - Write &quot;Saving&quot; and &quot;Not saved&quot; as words, not only as a paler color. WCAG 2.2, Use of Color (1.4.1). The demo does this.
-- Tell screen readers when a save fails. People have often left the field by then. WCAG 2.2, Status Messages (4.1.3). The demo does not do this yet.
+- Tell screen readers when a save fails. People have often left the field by then. WCAG 2.2, Status Messages (4.1.3). The demo does this.
 Seen in: WhatsApp messages, Instagram likes, Linear, Todoist
 Source: Platform guide, Apollo, &quot;Optimistic mutation results&quot;: &quot;to update your UI optimistically, making your app feel more responsive to the user&quot;. It backs: &quot;The change appears at once while it saves in the background&quot;. https://www.apollographql.com/docs/react/performance/optimistic-ui (quote found on 24 Dec 2026)
 Browser support: Works in all major browsers (Baseline Widely available). Browsers support every web feature that the site found in this code.
@@ -281,11 +283,12 @@ States to build. In each one, the first part must stay on the screen, and the se
     &lt;form id=&quot;opt-f&quot;&gt;&lt;input id=&quot;opt-in&quot; value=&quot;Book flight to Kochi&quot; aria-label=&quot;New task&quot;&gt;&lt;button&gt;Add&lt;/button&gt;&lt;/form&gt;
     &lt;label class=&quot;fail&quot; for=&quot;opt-fail&quot;&gt;&lt;input type=&quot;checkbox&quot; id=&quot;opt-fail&quot;&gt; Simulate network failure&lt;/label&gt;
     &lt;ul id=&quot;opt-l&quot;&gt;&lt;li&gt;&lt;span&gt;Send invoice to client&lt;/span&gt;&lt;em&gt;Saved ✓&lt;/em&gt;&lt;/li&gt;&lt;li&gt;&lt;span&gt;Renew domain&lt;/span&gt;&lt;em&gt;Saved ✓&lt;/em&gt;&lt;/li&gt;&lt;/ul&gt;
+    &lt;p class=&quot;vh&quot; role=&quot;status&quot;&gt;&lt;/p&gt;
   &lt;/div&gt;</code></pre></div>
 <div class="k-code"><div class="k-ch"><h3>CSS</h3><button type="button" class="k-btn" data-k-copy aria-label="Copy CSS">Copy</button></div><pre tabindex="0" role="region" aria-label="CSS"><code>:root { --body: &quot;Figtree&quot;,system-ui,sans-serif; }
 /* fonts used (all on Google Fonts): Figtree */
 /* the tag styles of your page do not change this demo */
-.s-opt :where(button, input, label, form, ul, li, em) { all: revert; }
+.s-opt :where(button, input, label, form, p, ul, li, em) { all: revert; }
 /* base styles the site gives every demo (scoped to this demo) */
 .s-opt, .s-opt *, .s-opt *::before, .s-opt *::after { box-sizing: border-box; }
 .s-opt { position: relative; height: 290px; border-bottom: 1px solid transparent; overflow: hidden auto; overflow-wrap: break-word; font: 15px/1.55 system-ui, sans-serif; color: #1f2430; color-scheme: light; }
@@ -303,6 +306,7 @@ States to build. In each one, the first part must stay on the screen, and the se
 .s-opt li.err { border-color: #fecaca; background: #fef2f2; }
 .s-opt li.err em { color: #b91c1c; }
 .s-opt li em button { border: 0; background: none; color: #3557e0; font-weight: 600; font-size: 11px; padding: 0; margin-left: 6px; }
+.s-opt .vh { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
 @keyframes fadeIn {
   from{opacity:0;transform:translateY(-4px)}
 }</code></pre></div>
@@ -319,8 +323,9 @@ States to build. In each one, the first part must stay on the screen, and the se
 
   // optimistic UI
   (() =&gt; { const f = $('#opt-f'), i = $('#opt-in'), l = $('#opt-l'), fail = $('#opt-fail'); if (!f) return;
-    const save = li =&gt; { li.className = 'pend'; $('em', li).textContent = 'Saving…';
-      setTimeout(() =&gt; { if (fail.checked) { li.className = 'err'; $('em', li).innerHTML = 'Not saved&lt;button type=&quot;button&quot;&gt;Retry&lt;/button&gt;'; $('em button', li).addEventListener('click', () =&gt; save(li)); }
+    const said=$('.s-opt [role=status]');
+      const save=li=&gt;{li.className='pend';said.textContent=''; $('em', li).textContent = 'Saving…';
+      setTimeout(() =&gt; { if (fail.checked) { li.className='err';said.textContent='Not saved: '+li.firstChild.textContent;$('em',li).innerHTML='Not saved&lt;button type=&quot;button&quot;&gt;Retry&lt;/button&gt;'; $('em button', li).addEventListener('click', () =&gt; save(li)); }
         else { li.className = ''; $('em', li).textContent = 'Saved ✓'; } }, 900); };
     f.addEventListener('submit', e =&gt; { e.preventDefault(); const t = i.value.trim(); if (!t) return; const li = document.createElement('li'); li.innerHTML = '&lt;span&gt;&lt;/span&gt;&lt;em&gt;&lt;/em&gt;'; li.firstChild.textContent = t; l.prepend(li); save(li); i.value = ''; });
   })();
@@ -561,8 +566,9 @@ document.querySelectorAll('.s-opt:not([data-started])').forEach(demo => {
 
   // optimistic UI
   (() => { const f = $('#opt-f'), i = $('#opt-in'), l = $('#opt-l'), fail = $('#opt-fail'); if (!f) return;
-    const save = li => { li.className = 'pend'; $('em', li).textContent = 'Saving…';
-      setTimeout(() => { if (fail.checked) { li.className = 'err'; $('em', li).innerHTML = 'Not saved<button type="button">Retry</button>'; $('em button', li).addEventListener('click', () => save(li)); }
+    const said=$('.s-opt [role=status]');
+      const save=li=>{li.className='pend';said.textContent=''; $('em', li).textContent = 'Saving…';
+      setTimeout(() => { if (fail.checked) { li.className='err';said.textContent='Not saved: '+li.firstChild.textContent;$('em',li).innerHTML='Not saved<button type="button">Retry</button>'; $('em button', li).addEventListener('click', () => save(li)); }
         else { li.className = ''; $('em', li).textContent = 'Saved ✓'; } }, 900); };
     f.addEventListener('submit', e => { e.preventDefault(); const t = i.value.trim(); if (!t) return; const li = document.createElement('li'); li.innerHTML = '<span></span><em></em>'; li.firstChild.textContent = t; l.prepend(li); save(li); i.value = ''; });
   })();
@@ -638,7 +644,7 @@ function breakBar(stage, id, code) {
   const root = document.createElement('div'); root.className = 'brk'; root.innerHTML = '<div class="brk-bar"><button type="button" class="brk-open" aria-expanded="false">Break it</button></div><p class="brk-say" role="status">Put this demo under stress. The result is measured here, in your browser.</p>';
   const open = root.querySelector('button'), line = root.querySelector('p'); let tool = null, menu = null;
   const load = () => window.kuiBreakIt ? 0 : new Promise((ok, no) => { const s = document.createElement('script'); s.src = '/patterns/break-it.js'; s.onload = ok; s.onerror = () => { s.remove(); no(); }; document.head.append(s); });
-  open.addEventListener('click', async () => { if (!tool) { try { await load(); } catch (_) { root.classList.remove('brk-two'); line.textContent = 'This tool did not load. Check the network, then press the button again.'; return; } root.classList.toggle('brk-two', !!menu); tool = tool || window.kuiBreakIt(stage, id, code, root); } tool(open.ariaExpanded !== 'true'); });
+  open.addEventListener('click', async () => { if (!tool) { try { await load(); } catch (_) { root.classList.remove('brk-two'); line.textContent = 'This tool did not load. Check the network, then press the button again.'; return; } root.classList.toggle('brk-two', !!menu); tool = tool || window.kuiBreakIt(stage, id, () => { const c = code(); return { ...c, css: c.css.replace(/@media \(prefers-reduced-transparency:[^{]*\{[\s\S]*?\n\}\n?/g, '') }; }, root); } tool(open.ariaExpanded !== 'true'); });
   return on => { if (!on) { if (tool) tool(false); if (menu) stage.after(menu); root.remove(); return; }
     menu = stage.parentNode.querySelector('.state-menu'); stage.after(root); if (!menu) return; root.prepend(menu); root.classList.add('brk-two');
     /* "Long text" is in this bar, where it works together with the other stresses. The State menu keeps it in the code and in the prompt */

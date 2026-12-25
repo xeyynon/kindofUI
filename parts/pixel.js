@@ -4,7 +4,7 @@
 {
 const html = `
 <div class="stage s-pix">
-    <div class="hud"><span><i class="ht"></i><i class="ht"></i><i class="ht e"></i></span><span>◉ ×042</span></div>
+    <div class="hud"><span role="img" aria-label="2 of 3 lives"><i class="ht"></i><i class="ht"></i><i class="ht e"></i></span><span>◉ ×042</span></div>
     <b class="ttl">WORLD 1-2</b>
     <div class="menu"><button class="pb on">▶ CONTINUE</button><button class="pb">NEW GAME</button><button class="pb">OPTIONS</button></div>
   </div>

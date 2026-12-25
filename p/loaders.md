@@ -13,7 +13,7 @@ Spinners for short unknown waits, progress bars and rings when you know how far 
   - Old data is already on the screen: [Last known value (stale-while-revalidate)](lastknown.md)
   - Most requests end before people notice a wait: [Delayed spinner (no flash of loading)](delayspin.md)
 - **Make it work for everyone:**
-  - Give a progress bar role="progressbar", a name and its value. Then people can ask how far it is. WCAG 2.2, Name, Role, Value (4.1.2). The demo does not do this yet.
+  - Give a progress bar role="progressbar", a name and its value. Then people can ask how far it is. WCAG 2.2, Name, Role, Value (4.1.2). The demo does this.
   - Write "Loading" next to the spinner. For people who ask for less motion, that word stays when the spinner stops. The demo does not do this yet.
 - **Seen in:** Google Drive uploads, YouTube, every form submit
 - **Source (expert advice):** [Nielsen Norman Group, Progress Indicators Make a Slow System Less Insufferable](https://www.nngroup.com/articles/progress-indicators/#:~:text=recommend%20looped%20animation%20for%20actions%20that%20take%20longer%20than%2010%20seconds): "we don’t recommend looped animation for actions that take longer than 10 seconds". It backs this warning: "Spinners for long tasks, instead of real progress". Quote found on 2026-12-24.
@@ -31,7 +31,7 @@ Use something else when:
 - Old data is already on the screen: Last known value (stale-while-revalidate)
 - Most requests end before people notice a wait: Delayed spinner (no flash of loading)
 Make it work for everyone:
-- Give a progress bar role="progressbar", a name and its value. Then people can ask how far it is. WCAG 2.2, Name, Role, Value (4.1.2). The demo does not do this yet.
+- Give a progress bar role="progressbar", a name and its value. Then people can ask how far it is. WCAG 2.2, Name, Role, Value (4.1.2). The demo does this.
 - Write "Loading" next to the spinner. For people who ask for less motion, that word stays when the spinner stops. The demo does not do this yet.
 Seen in: Google Drive uploads, YouTube, every form submit
 Source: Expert advice, Nielsen Norman Group, "Progress Indicators Make a Slow System Less Insufferable": "we don’t recommend looped animation for actions that take longer than 10 seconds". It backs this warning: "Spinners for long tasks, instead of real progress". https://www.nngroup.com/articles/progress-indicators/ (quote found on 24 Dec 2026)
@@ -58,8 +58,8 @@ Copy and adapt the code. Most of the CSS applies only to this demo. Your page sh
 <div class="stage s-load">
     <figure><span class="sp1"></span><figcaption>Spinner</figcaption></figure>
     <figure><span class="dts"><i></i><i></i><i></i></span><figcaption>Typing dots</figcaption></figure>
-    <figure><span class="ring" id="ld-ring"><b id="ld-pct">0%</b></span><figcaption>Circular progress</figcaption></figure>
-    <figure class="wide"><span class="pbar"><i id="ld-bar"></i></span><figcaption id="ld-txt">Uploading report.pdf · 0.0 of 4.2 MB</figcaption></figure>
+    <figure><span class="ring" id="ld-ring" role="progressbar" aria-label="Circular progress" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><b id="ld-pct">0%</b></span><figcaption>Circular progress</figcaption></figure>
+    <figure class="wide"><span class="pbar" role="progressbar" aria-label="Upload of report.pdf" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><i id="ld-bar"></i></span><figcaption id="ld-txt">Uploading report.pdf · 0.0 of 4.2 MB</figcaption></figure>
     <figure class="wide"><button class="lb" id="ld-btn">Save changes</button><figcaption>Button loading state (click it)</figcaption></figure>
   </div>
 ```
@@ -115,7 +115,7 @@ document.querySelectorAll('.s-load:not([data-started])').forEach(demo => {
 
   // loaders
   (() => { const ring = $('#ld-ring'), pct = $('#ld-pct'), bar = $('#ld-bar'), txt = $('#ld-txt'); if (!ring) return; let p = 0;
-    setInterval(() => { p = p >= 100 ? 0 : p + 2; ring.style.setProperty('--p', p); pct.textContent = p + '%'; bar.style.width = p + '%'; txt.textContent = p >= 100 ? 'Upload complete ✓' : `Uploading report.pdf · ${(p * 4.2 / 100).toFixed(1)} of 4.2 MB`; }, 120);
+    setInterval(() => { p = p >= 100 ? 0 : p + 2; ring.style.setProperty('--p', p); pct.textContent = p + '%'; bar.style.width=p+'%';[ring,bar.parentNode].forEach(x=>x.setAttribute('aria-valuenow',p)); txt.textContent = p >= 100 ? 'Upload complete ✓' : `Uploading report.pdf · ${(p * 4.2 / 100).toFixed(1)} of 4.2 MB`; }, 120);
     on('#ld-btn', 'click', e => { const b = e.currentTarget; if (b.classList.contains('busy')) return; b.classList.add('busy'); b.textContent = 'Saving…';
       setTimeout(() => { b.classList.remove('busy'); b.textContent = 'Saved ✓'; setTimeout(() => b.textContent = 'Save changes', 1500); }, 1600); });
   })();

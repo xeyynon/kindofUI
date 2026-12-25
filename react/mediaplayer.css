@@ -1,0 +1,27 @@
+/* Media player, from kindofui: https://kindofui.vercel.app/patterns/mediaplayer
+   SPDX-License-Identifier: MIT-0 */
+.kui-mediaplayer { --body: "Figtree",system-ui,sans-serif; position: relative; font: 15px/1.55 system-ui, sans-serif; color-scheme: light; height: auto; background: #fff; color: #1f2430; font-size: 13px; overflow-wrap: anywhere; }
+/* fonts used (all on Google Fonts): Figtree */
+.kui-mediaplayer, .kui-mediaplayer *, .kui-mediaplayer *::before, .kui-mediaplayer *::after { box-sizing: border-box; }
+.kui-mediaplayer button { font: inherit; cursor: pointer; }
+.kui-mediaplayer .r button { border: 1px solid #868e9c; border-radius: 7px; background: #fff; color: #1f2430; font: 600 12.5px var(--body); min-height: 32px; padding: 3px 11px; cursor: pointer; }
+.kui-mediaplayer .r button:hover { background: #eef1f6; }
+.kui-mediaplayer .t { font-size: 16px; }
+.kui-mediaplayer .by, .kui-mediaplayer .tm { color: #475063; }
+.kui-mediaplayer .seekbar { display: flex; flex-wrap: wrap; align-items: center; gap: 2px 12px; margin: 10px 0; }
+.kui-mediaplayer .pos { flex: 1 1 150px; min-width: 0; height: 24px; margin: 0; accent-color: #1d4ed8; cursor: pointer; }
+.kui-mediaplayer .tm { font-variant-numeric: tabular-nums; }
+.kui-mediaplayer .r { display: flex; flex-wrap: wrap; align-items: center; gap: 7px; }
+.kui-mediaplayer .r .play { display: flex; align-items: center; justify-content: center; gap: 6px; min-width: 84px; border-color: #1f2430; background: #1f2430; color: #fff; }
+.kui-mediaplayer .r .play:hover { background: #3a4152; }
+.kui-mediaplayer .play svg { width: 14px; height: 14px; }
+.kui-mediaplayer .r [aria-pressed="true"] { background: #dfe4ec; border-color: #1f2430; }
+.kui-mediaplayer label { display: flex; align-items: center; gap: 6px; }
+.kui-mediaplayer select { height: 2.5em; border: 1px solid #868e9c; border-radius: 7px; background: #fff; color: #1f2430; font: 13px var(--body); }
+.kui-mediaplayer .tx { margin-top: 12px; border-top: 1px solid #e3e6ec; }
+.kui-mediaplayer .tx li { display: flex; gap: 10px; align-items: baseline; padding: 3px 0; }
+.kui-mediaplayer .tx button { min-height: 26px; padding: 0 3px; border: 0; background: none; color: #1d4ed8; font: 13px var(--body); font-variant-numeric: tabular-nums; text-decoration: underline; text-underline-offset: 2px; white-space: nowrap; flex: none; cursor: pointer; }
+.kui-mediaplayer .tx .now span { font-weight: 600; }
+.kui-mediaplayer p, .kui-mediaplayer ol { margin: 0; padding: 0; list-style: none; }
+.kui-mediaplayer .r [aria-pressed="true"]:hover { background: #dfe4ec; }
+.kui-mediaplayer ol.tx { margin-top: 12px; }

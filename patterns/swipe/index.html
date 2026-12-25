@@ -110,6 +110,7 @@ body{margin:0;background:var(--k-bg);color:var(--k-fg);font:400 16px/1.6 Figtree
 .s-swipe .acts { position: absolute; bottom: 10px; left: 0; right: 0; display: flex; justify-content: center; gap: 14px; }
 .s-swipe .acts button { width: 38px; height: 38px; border-radius: 50%; border: 0; background: #fff; box-shadow: 0 3px 8px rgba(0,0,0,.15); font-size: 16px; }
 .s-swipe .hint { position: absolute; top: 8px; left: 0; right: 0; text-align: center; font: 10px var(--mono); color: #9f1239; }
+.s-swipe .vh { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
 
 </style>
 <style>
@@ -150,6 +151,7 @@ body{margin:0;background:var(--k-bg);color:var(--k-fg);font:400 16px/1.6 Figtree
     <span class="hint">drag a card left or right</span>
     <div class="deck" id="deck"></div>
     <div class="acts"><button id="sw-no" aria-label="Skip">✕</button><button id="sw-yes" aria-label="Like" style="color:#e11d48">♥</button></div>
+    <span class="vh" role="status"></span>
   </div>
 
 </div>
@@ -157,7 +159,7 @@ body{margin:0;background:var(--k-bg);color:var(--k-fg);font:400 16px/1.6 Figtree
 <div><dt>Good for</dt><dd>Fast yes/no choices and list actions on touch.</dd></div>
 <div><dt>Watch out</dt><dd>Swipe as the only way to act, with no buttons.</dd></div>
 <div><dt>Use something else when</dt><dd><ul><li>People want to see all the items before they choose: <a href="/patterns/list">List and divider</a></li><li>People change the order of the items: <a href="/patterns/dragdrop">Drag and drop reorder</a></li></ul></dd></div>
-<div><dt>Make it work for everyone</dt><dd><ul><li>For each swipe, give a button that does the same. WCAG 2.2, Pointer Gestures (2.5.1). The demo does this.</li><li>Say what happened and which card is next. The movement tells it only to people who see it. WCAG 2.2, Status Messages (4.1.3). The demo does not do this yet.</li></ul></dd></div>
+<div><dt>Make it work for everyone</dt><dd><ul><li>For each swipe, give a button that does the same. WCAG 2.2, Pointer Gestures (2.5.1). The demo does this.</li><li>Say what happened and which card is next. The movement tells it only to people who see it. WCAG 2.2, Status Messages (4.1.3). The demo does this.</li></ul></dd></div>
 <div><dt>Seen in</dt><dd>Tinder, Bumble, iOS mail swipe actions, Google Photos pinch zoom.</dd></div>
 <div><dt>Use it in a real product</dt><dd><a href="https://www.openstreetmap.org/#map=6/54.9/-3.4" target="_blank" rel="noopener noreferrer">OpenStreetMap<span class="k-sr"> (opens in a new tab)</span></a>. On a phone, drag the map with one finger and pinch it with two. Checked on 2026-12-24.</dd></div>
 <div><dt>Source</dt><dd>Standard, <a href="https://www.w3.org/WAI/WCAG22/Understanding/pointer-gestures.html#:~:text=can%20be%20operated%20with%20a%20single%20pointer%20without%20a%20path%2Dbased%20gesture">W3C, Understanding WCAG 2.2: Pointer Gestures</a>: “can be operated with a single pointer without a path-based gesture”. It backs this warning: “Swipe as the only way to act, with no buttons”. Quote found on 24 Dec 2026.</dd></div>
@@ -174,7 +176,7 @@ Use something else when:
 - People change the order of the items: Drag and drop reorder
 Make it work for everyone:
 - For each swipe, give a button that does the same. WCAG 2.2, Pointer Gestures (2.5.1). The demo does this.
-- Say what happened and which card is next. The movement tells it only to people who see it. WCAG 2.2, Status Messages (4.1.3). The demo does not do this yet.
+- Say what happened and which card is next. The movement tells it only to people who see it. WCAG 2.2, Status Messages (4.1.3). The demo does this.
 Seen in: Tinder, Bumble, iOS mail swipe actions, Google Photos pinch zoom
 Source: Standard, W3C, &quot;Understanding WCAG 2.2: Pointer Gestures&quot;: &quot;can be operated with a single pointer without a path-based gesture&quot;. It backs this warning: &quot;Swipe as the only way to act, with no buttons&quot;. https://www.w3.org/WAI/WCAG22/Understanding/pointer-gestures.html (quote found on 24 Dec 2026)
 Browser support: scrollbar-width (since Dec 2024) is fine in current major browsers but not older ones (Baseline Newly available). user-select is not in every major browser yet (web-features). Keep a fallback.
@@ -196,6 +198,7 @@ Use the kindofui reference code below for the look and behaviour. Adapt it to my
     &lt;span class=&quot;hint&quot;&gt;drag a card left or right&lt;/span&gt;
     &lt;div class=&quot;deck&quot; id=&quot;deck&quot;&gt;&lt;/div&gt;
     &lt;div class=&quot;acts&quot;&gt;&lt;button id=&quot;sw-no&quot; aria-label=&quot;Skip&quot;&gt;✕&lt;/button&gt;&lt;button id=&quot;sw-yes&quot; aria-label=&quot;Like&quot; style=&quot;color:#e11d48&quot;&gt;♥&lt;/button&gt;&lt;/div&gt;
+    &lt;span class=&quot;vh&quot; role=&quot;status&quot;&gt;&lt;/span&gt;
   &lt;/div&gt;</code></pre></div>
 <div class="k-code"><div class="k-ch"><h3>CSS</h3><button type="button" class="k-btn" data-k-copy aria-label="Copy CSS">Copy</button></div><pre tabindex="0" role="region" aria-label="CSS"><code>:root { --body: &quot;Figtree&quot;,system-ui,sans-serif; --mono: &quot;JetBrains Mono&quot;,ui-monospace,monospace; --accent: #3557e0; }
 /* fonts used (all on Google Fonts): Figtree, JetBrains Mono */
@@ -213,7 +216,8 @@ Use the kindofui reference code below for the look and behaviour. Adapt it to my
 .s-swipe .sc.drag { transition: none; cursor: grabbing; }
 .s-swipe .acts { position: absolute; bottom: 10px; left: 0; right: 0; display: flex; justify-content: center; gap: 14px; }
 .s-swipe .acts button { width: 38px; height: 38px; border-radius: 50%; border: 0; background: #fff; box-shadow: 0 3px 8px rgba(0,0,0,.15); font-size: 16px; }
-.s-swipe .hint { position: absolute; top: 8px; left: 0; right: 0; text-align: center; font: 10px var(--mono); color: #9f1239; }</code></pre></div>
+.s-swipe .hint { position: absolute; top: 8px; left: 0; right: 0; text-align: center; font: 10px var(--mono); color: #9f1239; }
+.s-swipe .vh { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }</code></pre></div>
 <div class="k-code"><div class="k-ch"><h3>JavaScript</h3><button type="button" class="k-btn" data-k-copy aria-label="Copy JavaScript">Copy</button></div><pre tabindex="0" role="region" aria-label="JavaScript"><code>document.querySelectorAll('.s-swipe:not([data-started])').forEach(demo =&gt; {
   // An id can be on a page only one time. The second copy gets &quot;-copy2&quot; after each id, the third &quot;-copy3&quot;.
   let copy = 1; while (document.querySelector(`.s-swipe[data-started=&quot;${copy}&quot;]`)) copy++;
@@ -226,9 +230,10 @@ Use the kindofui reference code below for the look and behaviour. Adapt it to my
   // swipe deck
   const people=[['Ishita, 26','Loves trekking',&quot;#f472b6,#be185d&quot;],['Aarav, 28','Coffee and code',&quot;#60a5fa,#1d4ed8&quot;],['Zoya, 25','Painter',&quot;#fbbf24,#ea580c&quot;],['Vikram, 29','Plays the tabla',&quot;#34d399,#047857&quot;]];
   const deck=$('#deck');
-  function fill(){deck.innerHTML='';people.slice().reverse().forEach(p=&gt;{const c=document.createElement('div');c.className='sc';c.style.background=`linear-gradient(160deg,${p[2]})`;c.innerHTML=`${p[0]}&lt;small&gt;${p[1]}&lt;/small&gt;`;deck.appendChild(c);drag(c)})}
+  function fill(){deck.innerHTML='';people.slice().reverse().forEach(p=&gt;{const c=document.createElement('div');c.className='sc';c.style.background=`linear-gradient(160deg,${p[2]})`;c.innerHTML=`${p[0]}&lt;small&gt;${p[1]}&lt;/small&gt;`;deck.appendChild(c);drag(c)});front()}
+  function front(){[...deck.children].forEach(c=&gt;c.setAttribute('aria-hidden',c!==top()))}   // the cards under the top one are hidden
   function top(){return deck.lastElementChild}
-  function fly(c,dir){c.style.transform=`translateX(${dir*260}px) rotate(${dir*25}deg)`;c.style.opacity='0';setTimeout(()=&gt;{c.remove();if(!deck.children.length)setTimeout(fill,400)},300)}
+  function fly(c,dir){if(c.dataset.gone)return;c.dataset.gone='';const next=c.previousElementSibling,name=x=&gt;x.firstChild.data;$('.s-swipe [role=status]').textContent=`${dir&gt;0?'Liked':'Skipped'} ${name(c)}. ${next?'Next: '+name(next)+', '+next.lastChild.textContent:'That was the last card. The first one comes again'}.`;c.style.transform=`translateX(${dir*260}px) rotate(${dir*25}deg)`;c.style.opacity='0';setTimeout(()=&gt;{c.remove();front();if(!deck.children.length)setTimeout(fill,400)},300)}
   function drag(c){let x0=null,dx=0;
     c.addEventListener('pointerdown',e=&gt;{if(c!==top())return;x0=e.clientX;c.classList.add('drag');c.setPointerCapture(e.pointerId)});
     c.addEventListener('pointermove',e=&gt;{if(x0===null)return;dx=e.clientX-x0;c.style.transform=`translateX(${dx}px) rotate(${dx/12}deg)`});
@@ -397,9 +402,10 @@ document.querySelectorAll('.s-swipe:not([data-started])').forEach(demo => {
   // swipe deck
   const people=[['Ishita, 26','Loves trekking',"#f472b6,#be185d"],['Aarav, 28','Coffee and code',"#60a5fa,#1d4ed8"],['Zoya, 25','Painter',"#fbbf24,#ea580c"],['Vikram, 29','Plays the tabla',"#34d399,#047857"]];
   const deck=$('#deck');
-  function fill(){deck.innerHTML='';people.slice().reverse().forEach(p=>{const c=document.createElement('div');c.className='sc';c.style.background=`linear-gradient(160deg,${p[2]})`;c.innerHTML=`${p[0]}<small>${p[1]}</small>`;deck.appendChild(c);drag(c)})}
+  function fill(){deck.innerHTML='';people.slice().reverse().forEach(p=>{const c=document.createElement('div');c.className='sc';c.style.background=`linear-gradient(160deg,${p[2]})`;c.innerHTML=`${p[0]}<small>${p[1]}</small>`;deck.appendChild(c);drag(c)});front()}
+  function front(){[...deck.children].forEach(c=>c.setAttribute('aria-hidden',c!==top()))}   // the cards under the top one are hidden
   function top(){return deck.lastElementChild}
-  function fly(c,dir){c.style.transform=`translateX(${dir*260}px) rotate(${dir*25}deg)`;c.style.opacity='0';setTimeout(()=>{c.remove();if(!deck.children.length)setTimeout(fill,400)},300)}
+  function fly(c,dir){if(c.dataset.gone)return;c.dataset.gone='';const next=c.previousElementSibling,name=x=>x.firstChild.data;$('.s-swipe [role=status]').textContent=`${dir>0?'Liked':'Skipped'} ${name(c)}. ${next?'Next: '+name(next)+', '+next.lastChild.textContent:'That was the last card. The first one comes again'}.`;c.style.transform=`translateX(${dir*260}px) rotate(${dir*25}deg)`;c.style.opacity='0';setTimeout(()=>{c.remove();front();if(!deck.children.length)setTimeout(fill,400)},300)}
   function drag(c){let x0=null,dx=0;
     c.addEventListener('pointerdown',e=>{if(c!==top())return;x0=e.clientX;c.classList.add('drag');c.setPointerCapture(e.pointerId)});
     c.addEventListener('pointermove',e=>{if(x0===null)return;dx=e.clientX-x0;c.style.transform=`translateX(${dx}px) rotate(${dx/12}deg)`});
@@ -417,7 +423,7 @@ function breakBar(stage, id, code) {
   const root = document.createElement('div'); root.className = 'brk'; root.innerHTML = '<div class="brk-bar"><button type="button" class="brk-open" aria-expanded="false">Break it</button></div><p class="brk-say" role="status">Put this demo under stress. The result is measured here, in your browser.</p>';
   const open = root.querySelector('button'), line = root.querySelector('p'); let tool = null, menu = null;
   const load = () => window.kuiBreakIt ? 0 : new Promise((ok, no) => { const s = document.createElement('script'); s.src = '/patterns/break-it.js'; s.onload = ok; s.onerror = () => { s.remove(); no(); }; document.head.append(s); });
-  open.addEventListener('click', async () => { if (!tool) { try { await load(); } catch (_) { root.classList.remove('brk-two'); line.textContent = 'This tool did not load. Check the network, then press the button again.'; return; } root.classList.toggle('brk-two', !!menu); tool = tool || window.kuiBreakIt(stage, id, code, root); } tool(open.ariaExpanded !== 'true'); });
+  open.addEventListener('click', async () => { if (!tool) { try { await load(); } catch (_) { root.classList.remove('brk-two'); line.textContent = 'This tool did not load. Check the network, then press the button again.'; return; } root.classList.toggle('brk-two', !!menu); tool = tool || window.kuiBreakIt(stage, id, () => { const c = code(); return { ...c, css: c.css.replace(/@media \(prefers-reduced-transparency:[^{]*\{[\s\S]*?\n\}\n?/g, '') }; }, root); } tool(open.ariaExpanded !== 'true'); });
   return on => { if (!on) { if (tool) tool(false); if (menu) stage.after(menu); root.remove(); return; }
     menu = stage.parentNode.querySelector('.state-menu'); stage.after(root); if (!menu) return; root.prepend(menu); root.classList.add('brk-two');
     /* "Long text" is in this bar, where it works together with the other stresses. The State menu keeps it in the code and in the prompt */

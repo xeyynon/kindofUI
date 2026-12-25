@@ -13,6 +13,7 @@ Shifting rainbow pastels with shiny streaks, like a hologram sticker or foil car
   - The card must tilt in space: [3D / hyperrealism](threed.md)
 - **Make it work for everyone:**
   - Use dark text that stays clear on each color of the rainbow. WCAG 2.2, Contrast (Minimum) (1.4.3). The demo does this.
+- **Lowest text contrast in this demo:** 8.5 to 1 (rule for large text: 3). Measured with nothing pressed, at 1280 and 390 px, in Chromium 158 on Windows, 25 December 2026.
 - **Seen in:** Hologram Sciences by Pentagram, Obé, Scandy packaging
 - **Source (origin):** [AIGA Eye on Design, The Y2K Aesthetic is Fully Back, but Can It Stick Around?](https://eyeondesign.aiga.org/the-y2k-aesthetic-is-fully-back-but-can-it-stick-around/#:~:text=glossy%20holographic%20gradients%2C%20watery%20iridescent%20colors%2C%20and%20shiny%20silvers): "glossy holographic gradients, watery iridescent colors, and shiny silvers". It backs: "Shifting rainbow pastels with shiny streaks". The article describes the look of the late 1990s and early 2000s. Quote found on 2026-12-24.
 - **About the source:** The source tells where this comes from. The advice is our opinion.
@@ -30,6 +31,7 @@ Use something else when:
 - The card must tilt in space: 3D / hyperrealism
 Make it work for everyone:
 - Use dark text that stays clear on each color of the rainbow. WCAG 2.2, Contrast (Minimum) (1.4.3). The demo does this.
+Lowest text contrast in this demo: 8.5 to 1 (rule for large text: 3). Measured with nothing pressed, at 1280 and 390 px, in Chromium 158 on Windows, 25 December 2026.
 Seen in: Hologram Sciences by Pentagram, Obé, Scandy packaging
 Source: Origin, AIGA Eye on Design, "The Y2K Aesthetic is Fully Back, but Can It Stick Around?": "glossy holographic gradients, watery iridescent colors, and shiny silvers". It backs: "Shifting rainbow pastels with shiny streaks". The article describes the look of the late 1990s and early 2000s. https://eyeondesign.aiga.org/the-y2k-aesthetic-is-fully-back-but-can-it-stick-around/ (quote found on 24 Dec 2026) The source tells where this comes from. The advice is our opinion.
 Browser support: Works in all major browsers (Baseline Widely available). Browsers support every web feature that the site found in this code.

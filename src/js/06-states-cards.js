@@ -89,7 +89,8 @@ CARD_STATES.debounce = {
   Offline: ['the old results and the words in the box', 'go on typing, or try again', 'You are offline. The words wait here.', 'Try again', { run: stAsk('waits') }]
 };
 /* the end of the list on the left. The list does not load more while a state is on */
-const stEnd = () => st => { const f = st.querySelector('#inf-feed'), hold = e => e.stopImmediatePropagation(); st.addEventListener('scroll', hold, true); f.scrollTop = 1e6; return () => st.removeEventListener('scroll', hold, true); };
+const stEnd = () => st => { const f = st.querySelector('#inf-feed'), hold = e => e.stopImmediatePropagation(); st.addEventListener('scroll', hold, true); f.scrollTop = 1e6; f.setAttribute('role', 'region');   /* a feed can hold only its items, and a state adds a button */
+  return () => { st.removeEventListener('scroll', hold, true); f.setAttribute('role', 'feed'); }; };
 CARD_STATES.infinite = {
   at: '#inf-feed', run: stEnd(), act: st => st.querySelector('#inf-feed').dispatchEvent(new Event('scroll')),
   Empty: ['the items. The end of the list is clear', 'go back to the top', 'You have seen all the items.', 'Back to the top', { act: st => { st.querySelector('#inf-feed').scrollTop = 0; } }],

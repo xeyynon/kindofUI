@@ -13,6 +13,7 @@ Thick black borders, hard offset shadows with no blur, loud flat colors and chun
   - You want a raw page with almost no style: [Brutalism](brutal.md)
 - **Make it work for everyone:**
   - Make the focus ring different from the thick black border. Else people do not see where they are. WCAG 2.2, Focus Visible (2.4.7).
+- **Lowest text contrast in this demo:** 7.8 to 1 (rule: 4.5). Measured with nothing pressed, at 1280 and 390 px, in Chromium 158 on Windows, 25 December 2026.
 - **Based on:** NN/g, Neobrutalism (2025)
 - **Source (expert advice):** [Nielsen Norman Group, Neobrutalism: Definition and Best Practices](https://www.nngroup.com/articles/neobrutalism/#:~:text=It%20incorporates%20solid%2C%20single%2Dcolor%20shadows): "It incorporates solid, single-color shadows". It backs: "hard offset shadows with no blur". It describes the look. The advice is our opinion. Quote found on 2026-12-24.
 - **Browser support:** Works in all major browsers (Baseline Widely available). Browsers support every web feature that the site found in this code.
@@ -29,6 +30,7 @@ Use something else when:
 - You want a raw page with almost no style: Brutalism
 Make it work for everyone:
 - Make the focus ring different from the thick black border. Else people do not see where they are. WCAG 2.2, Focus Visible (2.4.7).
+Lowest text contrast in this demo: 7.8 to 1 (rule: 4.5). Measured with nothing pressed, at 1280 and 390 px, in Chromium 158 on Windows, 25 December 2026.
 Based on: NN/g, Neobrutalism (2025)
 Source: Expert advice, Nielsen Norman Group, "Neobrutalism: Definition and Best Practices": "It incorporates solid, single-color shadows". It backs: "hard offset shadows with no blur". It describes the look. The advice is our opinion. https://www.nngroup.com/articles/neobrutalism/ (quote found on 24 Dec 2026)
 Browser support: Works in all major browsers (Baseline Widely available). Browsers support every web feature that the site found in this code.
@@ -53,7 +55,7 @@ Copy and adapt the code. Most of the CSS applies only to this demo. Your page sh
 ```html
 <div class="stage s-nb">
     <div class="card">
-      <h4 role="none">Sell your stuff online.</h4>
+      <h4>Sell your stuff online.</h4>
       <div class="row"><span class="tag">No code</span><span class="tag" style="background:#7cf5c8">0% setup fee</span></div>
     </div>
     <div class="row"><button>Start selling</button><button class="alt">See pricing</button></div>

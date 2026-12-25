@@ -1,0 +1,42 @@
+/* Treemap, from kindofui: https://kindofui.vercel.app/patterns/treemap
+   SPDX-License-Identifier: MIT-0 */
+.kui-treemap { --body: "Figtree",system-ui,sans-serif; position: relative; overflow-wrap: break-word; color-scheme: light; --c1: #3b62cc; --c2: #d1621f; --c3: #0c8f79; --rest: #a3abb8; --ink: #1f2430; --soft: #5b6475; --grid: #e3e6ec; height: auto; background: #fff; color: var(--ink); font: 13px/1.4 var(--body); display: flex; flex-direction: column; gap: 8px; container-type: inline-size; width: 100%; }
+/* fonts used (all on Google Fonts): Figtree */
+.kui-treemap, .kui-treemap *, .kui-treemap *::before, .kui-treemap *::after { box-sizing: border-box; }
+.kui-treemap button { font: inherit; cursor: pointer; }
+.kui-treemap [hidden] { display: none !important; }
+.kui-treemap p { margin: 0; }
+.kui-treemap svg { display: block; width: 100%; height: auto; overflow: visible; }
+.kui-treemap .cp { font-weight: 600; font-size: 14px; }
+.kui-treemap .sub { font-size: 12px; color: var(--soft); }
+.kui-treemap .say { margin-top: auto; font-size: 12.5px; }
+.kui-treemap .key { display: flex; flex-wrap: wrap; gap: 2px 14px; font-size: 12px; }
+.kui-treemap .key li { display: flex; align-items: center; gap: 6px; }
+.kui-treemap .key :is(.a,.b) { height: 3px; border-radius: 0; }
+.kui-treemap .hd { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 4px 10px; }
+.kui-treemap button { white-space: nowrap; min-height: 30px; padding: 0 10px; border: 1px solid #868e9c; border-radius: 7px; background: #fff; color: var(--ink); font-weight: 500; }
+.kui-treemap .x { top: calc(100% + .6em); transform: translateX(-50%); }
+.kui-treemap .d { position: absolute; width: 12px; height: 12px; margin: -6px; border: 2px solid #fff; border-radius: 50%; }
+.kui-treemap .n { position: absolute; font-size: 12px; line-height: 1.3; white-space: nowrap; }
+.kui-treemap .at { position: absolute; inset: -6px -.7em; width: auto; height: auto; margin: 0; appearance: none; -webkit-appearance: none; background: none; border-radius: 4px; pointer-events: none; z-index: 2; }
+.kui-treemap .at::-webkit-slider-thumb { -webkit-appearance: none; width: 1px; height: 1px; }
+.kui-treemap .at::-moz-range-thumb { width: 1px; height: 1px; border: 0; background: none; }
+.kui-treemap .at::-moz-range-track { background: none; }
+.kui-treemap .at:focus-visible { outline: 2px solid #1d4ed8; outline-offset: 1px; }
+.kui-treemap .hd { justify-content: flex-start; min-height: 30px; }
+.kui-treemap .bk { display: flex; align-items: center; gap: 4px; padding-left: 6px; }
+.kui-treemap .bk svg { width: 14px; height: 14px; }
+.kui-treemap .tm { position: relative; height: 12.5em; }
+.kui-treemap :is(.tm,.tm *) { transition: none; }
+.kui-treemap .tm li { position: absolute; padding: 1px; }
+.kui-treemap .bo { display: flex; flex-direction: column; align-items: flex-start; white-space: normal; width: 100%; height: 100%; min-height: 0; padding: 5px; overflow: hidden; border: 0; border-radius: 3px; color: var(--ink); font: 500 12.5px/1.3 var(--body); text-align: left; overflow-wrap: normal; }
+.kui-treemap .bo span { display: block; }
+.kui-treemap .bo b { font-weight: 400; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.kui-treemap .bo svg { display: inline-block; width: 9px; height: 9px; margin-left: 1px; vertical-align: -1px; }
+.kui-treemap button.bo:hover { box-shadow: inset 0 0 0 2px var(--c1); }
+.kui-treemap button.bo:focus-visible { outline-offset: -3px; }
+.kui-treemap .no>* { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+.kui-treemap .sm:empty { display: none; }
+.kui-treemap button[aria-pressed=true] { border-color: var(--ink); background: var(--ink); color: #fff; }
+.kui-treemap ul { margin: 0; padding: 0; list-style: none; }
+.kui-treemap button:focus-visible { outline: 2px solid #1d4ed8; outline-offset: 2px; }

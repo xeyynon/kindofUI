@@ -34,8 +34,12 @@ export function Hero({ brand, links = [], navLabel = 'Main', title, titleAs: Tit
   );
 }
 
-export type FeatureProps = Omit<ComponentProps<'div'>, 'title'> & { title: ReactNode };
+export type FeatureProps = Omit<ComponentProps<'div'>, 'title'> & {
+  title: ReactNode;
+  /** One level under the title of the hero. */
+  titleAs?: 'h2' | 'h3';
+};
 
-export function Feature({ title, className = '', children, ...rest }: FeatureProps) {
-  return <div {...rest} className={`bx ${className}`.trim()}><b>{title}</b>{children}</div>;
+export function Feature({ title, titleAs: Title = 'h2', className = '', children, ...rest }: FeatureProps) {
+  return <div {...rest} className={`bx ${className}`.trim()}><Title className="ti"><b>{title}</b></Title>{children}</div>;
 }

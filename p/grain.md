@@ -13,6 +13,7 @@ A fine film-like noise over gradients and flat colors. It removes the "too digit
   - You want color that moves: [Aurora / mesh gradient](aurora.md)
 - **Make it work for everyone:**
   - Put the grain behind the text, not over it. The demo does not do this yet.
+- **Lowest text contrast in this demo:** 7.2 to 1 (rule: 4.5). Measured with nothing pressed, at 1280 and 390 px, in Chromium 158 on Windows, 25 December 2026.
 - **Based on:** Jimmy Chion, Grainy Gradients, CSS-Tricks (2021)
 - **Source (expert advice):** [CSS-Tricks, Grainy Gradients](https://css-tricks.com/grainy-gradients/#:~:text=Adding%20noise%20makes%20otherwise%20solid%20colors%20or%20smooth%20gradients%2C%20such%20as%20shadows%2C%20more%20realistic): "Adding noise makes otherwise solid colors or smooth gradients, such as shadows, more realistic." It backs: "It removes the "too digital" look and hides color banding". It backs the first part of the sentence, not the part about banding. Quote found on 2026-12-24.
 - **Browser support:** Works in all major browsers (Baseline Widely available). Browsers support every web feature that the site found in this code.
@@ -29,6 +30,7 @@ Use something else when:
 - You want color that moves: Aurora / mesh gradient
 Make it work for everyone:
 - Put the grain behind the text, not over it. The demo does not do this yet.
+Lowest text contrast in this demo: 7.2 to 1 (rule: 4.5). Measured with nothing pressed, at 1280 and 390 px, in Chromium 158 on Windows, 25 December 2026.
 Based on: Jimmy Chion, Grainy Gradients, CSS-Tricks (2021)
 Source: Expert advice, CSS-Tricks, "Grainy Gradients": "Adding noise makes otherwise solid colors or smooth gradients, such as shadows, more realistic." It backs: "It removes the "too digital" look and hides color banding". It backs the first part of the sentence, not the part about banding. https://css-tricks.com/grainy-gradients/ (quote found on 24 Dec 2026)
 Browser support: Works in all major browsers (Baseline Widely available). Browsers support every web feature that the site found in this code.
@@ -51,7 +53,7 @@ Copy and adapt the code. Most of the CSS applies only to this demo. Your page sh
 ### HTML
 
 ```html
-<div class="stage s-grain"><div class="tx"><h4 role="none">Golden hour</h4><p>Left half: flat gradient. Right half: the same gradient with grain.</p></div><span class="lb a">no grain</span><span class="lb b">grain</span></div>
+<div class="stage s-grain"><div class="tx"><h4>Golden hour</h4><p>Left half: flat gradient. Right half: the same gradient with grain.</p></div><span class="lb a">no grain</span><span class="lb b">grain</span></div>
 ```
 
 ### CSS

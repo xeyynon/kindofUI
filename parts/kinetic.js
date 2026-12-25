@@ -4,9 +4,9 @@
 {
 const html = `
 <div class="stage s-kin">
-    <div class="mq"><span>NEW SEASON · NEW SOUND · NEW SEASON · NEW SOUND ·&nbsp;</span><span>NEW SEASON · NEW SOUND · NEW SEASON · NEW SOUND ·&nbsp;</span></div>
-    <div class="w"><span style="--d:0s">M</span><span style="--d:.1s">O</span><span style="--d:.2s">V</span><span style="--d:.3s">E</span></div>
-    <div class="mq r"><span>LIVE 14 NOV · TICKETS OUT NOW · LIVE 14 NOV · TICKETS OUT NOW ·&nbsp;</span><span>LIVE 14 NOV · TICKETS OUT NOW · LIVE 14 NOV · TICKETS OUT NOW ·&nbsp;</span></div>
+    <div class="mq"><span>NEW SEASON · NEW SOUND · <span aria-hidden="true">NEW SEASON · NEW SOUND ·&nbsp;</span></span><span aria-hidden="true">NEW SEASON · NEW SOUND · NEW SEASON · NEW SOUND ·&nbsp;</span></div>
+    <div class="w" role="img" aria-label="Move"><span style="--d:0s">M</span><span style="--d:.1s">O</span><span style="--d:.2s">V</span><span style="--d:.3s">E</span></div>
+    <div class="mq r"><span>LIVE 14 NOV · TICKETS OUT NOW · <span aria-hidden="true">LIVE 14 NOV · TICKETS OUT NOW ·&nbsp;</span></span><span aria-hidden="true">LIVE 14 NOV · TICKETS OUT NOW · LIVE 14 NOV · TICKETS OUT NOW ·&nbsp;</span></div>
   </div>
 `;
 
@@ -25,6 +25,9 @@ const css = `
 .s-kin .mq.r { animation-direction: reverse; color: #ff5ca8; }
 .s-kin .w { display: flex; justify-content: center; font: 800 88px/1 var(--display); letter-spacing: -.03em; }
 .s-kin .w span { display: inline-block; transform-origin: 50% 100%; animation: kin 1.4s cubic-bezier(.6,0,.4,1) infinite; animation-delay: var(--d); }
+@media (prefers-reduced-motion:reduce) {
+  .s-kin .mq,.s-kin .w span { animation: none; }
+}
 @keyframes mq {
   to{transform:translateX(-50%)}
 }

@@ -3,7 +3,7 @@
 // Use it as <kui-vaporwave></kui-vaporwave>. To change the text or the look, edit "html" and "css" below, then reload the page.
 {
 const html = `
-<div class="stage s-vap"><span class="sky"></span><span class="sun"></span><span class="fl"></span><h4 role="none">ＶＡＰＯＲＷＡＶＥ</h4><span class="sub">ｍａｌｌ ｓｏｆｔ ９５</span></div>
+<div class="stage s-vap"><span class="sky"></span><span class="sun"></span><span class="fl"></span><h4>ＶＡＰＯＲＷＡＶＥ</h4><span class="sub">ｍａｌｌ ｓｏｆｔ ９５</span></div>
 `;
 
 const css = `

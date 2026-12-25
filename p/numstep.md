@@ -13,7 +13,7 @@ A number field with a minus and a plus button. It is good for small changes to a
   - The number is large, or people know it by heart: [Text input](textinput.md)
   - A rough value is enough: [Range slider](rangeslider.md)
 - **Make it work for everyone:**
-  - Name the buttons after the thing that they change, such as "One more guest". WCAG 2.2, Headings and Labels (2.4.6). The demo does not do this yet.
+  - Name the buttons after the thing that they change, such as "One more guest". WCAG 2.2, Headings and Labels (2.4.6). The demo does this.
   - Say why the number stops at its limit. A grey button alone gives no reason. WCAG 2.2, Status Messages (4.1.3). The demo does this.
 - **Seen in:** shopping carts, print dialogs, iOS Stepper. Based on: WAI-ARIA spinbutton pattern
 - **Use it in a real product:** [Home Assistant](https://demo.home-assistant.io/). Press plus or minus on a room temperature in the Climate group. Checked on 2026-12-24.
@@ -41,7 +41,7 @@ Use something else when:
 - The number is large, or people know it by heart: Text input
 - A rough value is enough: Range slider
 Make it work for everyone:
-- Name the buttons after the thing that they change, such as "One more guest". WCAG 2.2, Headings and Labels (2.4.6). The demo does not do this yet.
+- Name the buttons after the thing that they change, such as "One more guest". WCAG 2.2, Headings and Labels (2.4.6). The demo does this.
 - Say why the number stops at its limit. A grey button alone gives no reason. WCAG 2.2, Status Messages (4.1.3). The demo does this.
 Seen in: shopping carts, print dialogs, iOS Stepper. Based on: WAI-ARIA spinbutton pattern
 Source: Platform guide, Apple, "Steppers": "Steppers work well by themselves for making small changes that require a few taps or clicks." It backs: "It is good for small changes to a small number". https://developer.apple.com/design/human-interface-guidelines/steppers (quote found on 24 Dec 2026)
@@ -74,7 +74,7 @@ Copy and adapt the code. Most of the CSS applies only to this demo. Your page sh
 ```html
 <div class="stage s-num">
     <div class="it"><i aria-hidden="true"></i><div><b>Filter coffee, 250 g</b><span>₹320 each</span></div></div>
-    <div class="ln2"><label for="ns-q">Quantity</label><div class="ns"><button type="button" data-d="-1" aria-label="One less" tabindex="-1">−</button><input id="ns-q" value="2" inputmode="numeric" autocomplete="off" role="spinbutton" aria-valuemin="1" aria-valuemax="10" aria-valuenow="2"><button type="button" data-d="1" aria-label="One more" tabindex="-1">+</button></div></div>
+    <div class="ln2"><label for="ns-q">Quantity</label><div class="ns"><button type="button" data-d="-1" aria-label="One pack fewer" tabindex="-1">−</button><input id="ns-q" value="2" inputmode="numeric" autocomplete="off" role="spinbutton" aria-valuemin="1" aria-valuemax="10" aria-valuenow="2"><button type="button" data-d="1" aria-label="One more pack" tabindex="-1">+</button></div></div>
     <p class="msg" role="status"></p>
     <div class="tot"><span>Total</span><b></b></div>
   </div>
@@ -104,6 +104,7 @@ Copy and adapt the code. Most of the CSS applies only to this demo. Your page sh
 .s-num .ns button:disabled { color: #a3aab8; background: #f8f9fb; cursor: default; }
 .s-num .ns input { width: 46px; border: 0; border-inline: 1px solid #d6dae1; text-align: center; font: 600 15px var(--body); color: #1f2430; background: #fff; font-variant-numeric: tabular-nums; }
 .s-num .ns input:focus { outline: 2px solid #3557e0; outline-offset: -2px; }
+.s-num .ns button:focus-visible { outline: 2px solid #3557e0; outline-offset: -4px; }
 .s-num .msg { margin: -6px 0 0; min-height: 18px; font-size: 12px; color: #5b6475; text-align: right; }
 .s-num .tot { border-top: 1px solid #e3e6ec; padding-top: 12px; }
 .s-num .tot b { font-size: 17px; font-variant-numeric: tabular-nums; }

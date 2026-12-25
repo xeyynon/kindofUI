@@ -121,6 +121,7 @@ body{margin:0;background:var(--k-bg);color:var(--k-fg);font:400 16px/1.6 Figtree
 .s-tour .ft .skp { margin-right: auto; border-color: transparent; padding-inline: 0; }
 .s-tour .ft .nx { background: #1f2430; border-color: #1f2430; color: #fff; }
 .s-tour .again { position: absolute; right: 14px; bottom: 12px; }
+.s-tour .vh { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
 @media (prefers-reduced-motion:reduce) {
   .s-tour .hole { transition: none; }
 }
@@ -204,6 +205,7 @@ body{margin:0;background:var(--k-bg);color:var(--k-fg);font:400 16px/1.6 Figtree
     <div class="app"><div class="tb"><b>Boards</b><span data-t="1">Search</span><span data-t="2">Share</span></div><div class="bd"><span class="nw" data-t="0">+ New board</span><i></i><i></i><i></i></div></div>
     <div class="hole" aria-hidden="true"></div>
     <div class="tip" role="group" aria-label="Product tour"><small></small><b></b><p></p><div class="ft"><button type="button" class="skp">Skip</button><button type="button" class="bk">Back</button><button type="button" class="nx">Next</button></div></div>
+    <p class="vh" role="status"></p>
     <button type="button" class="again" hidden="">Start the tour again</button>
   </div>
 
@@ -220,7 +222,7 @@ body{margin:0;background:var(--k-bg);color:var(--k-fg);font:400 16px/1.6 Figtree
 <div><dt>Watch out</dt><dd>Long tours before the first task, and tours with no Skip button.</dd></div>
 <div><dt>Use something else when</dt><dd><ul><li>The screen is empty and people need a first step: <a href="/patterns/empty">Empty states &amp; onboarding</a></li><li>One control needs a short hint each time: <a href="/patterns/tooltip">Tooltips &amp; popovers</a></li></ul></dd></div>
 <div><dt>Compared side by side</dt><dd><a href="/guides/product-tour-or-tooltip">Product tour or tooltip?</a></dd></div>
-<div><dt>Make it work for everyone</dt><dd><ul><li>Move the focus to each new tip, or tell screen readers its text. WCAG 2.2, Focus Order (2.4.3) and Status Messages (4.1.3). The demo does not do this yet.</li><li>Let people decide when the next tip comes. Do not change it after a set time. WCAG 2.2, Timing Adjustable (2.2.1). The demo does this.</li></ul></dd></div>
+<div><dt>Make it work for everyone</dt><dd><ul><li>Move the focus to each new tip, or tell screen readers its text. WCAG 2.2, Focus Order (2.4.3) and Status Messages (4.1.3). The demo does this.</li><li>Let people decide when the next tip comes. Do not change it after a set time. WCAG 2.2, Timing Adjustable (2.2.1). The demo does this.</li></ul></dd></div>
 <div><dt>Based on</dt><dd>NN/g on onboarding tutorials and contextual help. Seen in: many web apps at the first login.</dd></div>
 <div><dt>Use it in a real product</dt><dd><a href="https://ideditor-release.netlify.app/" target="_blank" rel="noopener noreferrer">iD map editor<span class="k-sr"> (opens in a new tab)</span></a>. On a wide screen, press Start the Walkthrough. Checked on 2026-12-24.</dd></div>
 <div><dt>A picture from a real product</dt><dd><figure class="k-shot"><a href="/pictures/tour-actual.webp"><img src="/pictures/tour-actual.webp" width="600" height="340" loading="lazy" decoding="async" alt="Actual Budget: A small window with the title Welcome to Actual!, the text 1 of 8, and two buttons, Skip tour and Next."><span class="k-sr"> Open the picture at full size</span></a><p data-k-lost hidden>The picture of Actual Budget did not load. You may be offline.</p>
@@ -247,7 +249,7 @@ Use something else when:
 - The screen is empty and people need a first step: Empty states &amp; onboarding
 - One control needs a short hint each time: Tooltips &amp; popovers
 Make it work for everyone:
-- Move the focus to each new tip, or tell screen readers its text. WCAG 2.2, Focus Order (2.4.3) and Status Messages (4.1.3). The demo does not do this yet.
+- Move the focus to each new tip, or tell screen readers its text. WCAG 2.2, Focus Order (2.4.3) and Status Messages (4.1.3). The demo does this.
 - Let people decide when the next tip comes. Do not change it after a set time. WCAG 2.2, Timing Adjustable (2.2.1). The demo does this.
 Based on: NN/g on onboarding tutorials and contextual help. Seen in: many web apps at the first login
 Source: Expert advice, Nielsen Norman Group, &quot;Onboarding Tutorials vs. Contextual Help&quot;: &quot;Tutorials interrupt users, don’t necessarily improve task performance, and are quickly forgotten.&quot; It backs this warning: &quot;Long tours before the first task&quot;. https://www.nngroup.com/articles/onboarding-tutorials/ (quote found on 24 Dec 2026) Platform guide, Apple, &quot;Onboarding&quot;: &quot;If it makes sense to offer a separate tutorial, consider making it optional.&quot; It backs this warning: &quot;tours with no Skip button&quot;. https://developer.apple.com/design/human-interface-guidelines/onboarding (quote found on 24 Dec 2026)
@@ -275,6 +277,7 @@ Real key presses in Chromium 158 on Windows, 25 December 2026. Not tested: other
     &lt;div class=&quot;app&quot;&gt;&lt;div class=&quot;tb&quot;&gt;&lt;b&gt;Boards&lt;/b&gt;&lt;span data-t=&quot;1&quot;&gt;Search&lt;/span&gt;&lt;span data-t=&quot;2&quot;&gt;Share&lt;/span&gt;&lt;/div&gt;&lt;div class=&quot;bd&quot;&gt;&lt;span class=&quot;nw&quot; data-t=&quot;0&quot;&gt;+ New board&lt;/span&gt;&lt;i&gt;&lt;/i&gt;&lt;i&gt;&lt;/i&gt;&lt;i&gt;&lt;/i&gt;&lt;/div&gt;&lt;/div&gt;
     &lt;div class=&quot;hole&quot; aria-hidden=&quot;true&quot;&gt;&lt;/div&gt;
     &lt;div class=&quot;tip&quot; role=&quot;group&quot; aria-label=&quot;Product tour&quot;&gt;&lt;small&gt;&lt;/small&gt;&lt;b&gt;&lt;/b&gt;&lt;p&gt;&lt;/p&gt;&lt;div class=&quot;ft&quot;&gt;&lt;button type=&quot;button&quot; class=&quot;skp&quot;&gt;Skip&lt;/button&gt;&lt;button type=&quot;button&quot; class=&quot;bk&quot;&gt;Back&lt;/button&gt;&lt;button type=&quot;button&quot; class=&quot;nx&quot;&gt;Next&lt;/button&gt;&lt;/div&gt;&lt;/div&gt;
+    &lt;p class=&quot;vh&quot; role=&quot;status&quot;&gt;&lt;/p&gt;
     &lt;button type=&quot;button&quot; class=&quot;again&quot; hidden=&quot;&quot;&gt;Start the tour again&lt;/button&gt;
   &lt;/div&gt;</code></pre></div>
 <div class="k-code"><div class="k-ch"><h3>CSS</h3><button type="button" class="k-btn" data-k-copy aria-label="Copy CSS">Copy</button></div><pre tabindex="0" role="region" aria-label="CSS"><code>:root { --body: &quot;Figtree&quot;,system-ui,sans-serif; }
@@ -305,6 +308,7 @@ Real key presses in Chromium 158 on Windows, 25 December 2026. Not tested: other
 .s-tour .ft .skp { margin-right: auto; border-color: transparent; padding-inline: 0; }
 .s-tour .ft .nx { background: #1f2430; border-color: #1f2430; color: #fff; }
 .s-tour .again { position: absolute; right: 14px; bottom: 12px; }
+.s-tour .vh { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
 @media (prefers-reduced-motion:reduce) {
   .s-tour .hole { transition: none; }
 }</code></pre></div>
@@ -323,10 +327,10 @@ Real key presses in Chromium 158 on Windows, 25 December 2026. Not tested: other
     const place = () =&gt; { if (tip.hidden || !s.offsetWidth) return; const t = $(`[data-t=&quot;${i}&quot;]`, s), p = 4; let x = 0, y = 0; for (let e = t; e &amp;&amp; e !== s; e = e.offsetParent) { x += e.offsetLeft; y += e.offsetTop; }
       Object.assign(hole.style, { left: x - p + 'px', top: y - p + 'px', width: t.offsetWidth + p * 2 + 'px', height: t.offsetHeight + p * 2 + 'px' });
       tip.style.left = Math.max(10, Math.min(s.clientWidth - tip.offsetWidth - 10, x)) + 'px'; tip.style.top = Math.min(s.clientHeight - tip.offsetHeight - 8, y + t.offsetHeight + 14) + 'px'; };
-    const show = n =&gt; { i = n; tip.hidden = hole.hidden = false; again.hidden = true; $('small', tip).textContent = `${i + 1} of ${T.length}`; $('b', tip).textContent = T[i][0]; $('p', tip).textContent = T[i][1]; $('.bk', tip).hidden = !i; $('.nx', tip).textContent = i === T.length - 1 ? 'Done' : 'Next'; place(); };
+    const show=(n,say)=&gt;{i=n;tip.hidden=hole.hidden=false;if(say)$('[role=status]',s).textContent=`${n+1} of ${T.length}. ${T[n][0]}. ${T[n][1]}`; again.hidden = true; $('small', tip).textContent = `${i + 1} of ${T.length}`; $('b', tip).textContent = T[i][0]; $('p', tip).textContent = T[i][1]; $('.bk', tip).hidden = !i; $('.nx', tip).textContent = i === T.length - 1 ? 'Done' : 'Next'; place(); };
     const end = () =&gt; { tip.hidden = hole.hidden = true; again.hidden = false; again.focus(); };
-    $('.nx', tip).addEventListener('click', () =&gt; i === T.length - 1 ? end() : show(i + 1)); $('.bk', tip).addEventListener('click', () =&gt; { show(i - 1); if (!i) $('.nx', tip).focus(); }); $('.skp', tip).addEventListener('click', end);
-    tip.addEventListener('keydown', e =&gt; { if (e.key === 'Escape') { e.preventDefault(); e.stopPropagation(); end(); } }); again.addEventListener('click', () =&gt; { show(0); $('.nx', tip).focus(); });
+    $('.nx', tip).addEventListener('click', () =&gt; i === T.length - 1 ? end():show(i+1,true)); $('.bk', tip).addEventListener('click', () =&gt; { show(i-1,true);if(!i) $('.nx', tip).focus(); }); $('.skp', tip).addEventListener('click', end);
+    tip.addEventListener('keydown', e =&gt; { if (e.key === 'Escape') { e.preventDefault(); e.stopPropagation(); end(); } }); again.addEventListener('click', () =&gt; {show(0,true);$('.nx',tip).focus(); });
     new ResizeObserver(place).observe(s); show(0);
   })();
 });</code></pre></div>
@@ -500,10 +504,10 @@ document.querySelectorAll('.s-tour:not([data-started])').forEach(demo => {
     const place = () => { if (tip.hidden || !s.offsetWidth) return; const t = $(`[data-t="${i}"]`, s), p = 4; let x = 0, y = 0; for (let e = t; e && e !== s; e = e.offsetParent) { x += e.offsetLeft; y += e.offsetTop; }
       Object.assign(hole.style, { left: x - p + 'px', top: y - p + 'px', width: t.offsetWidth + p * 2 + 'px', height: t.offsetHeight + p * 2 + 'px' });
       tip.style.left = Math.max(10, Math.min(s.clientWidth - tip.offsetWidth - 10, x)) + 'px'; tip.style.top = Math.min(s.clientHeight - tip.offsetHeight - 8, y + t.offsetHeight + 14) + 'px'; };
-    const show = n => { i = n; tip.hidden = hole.hidden = false; again.hidden = true; $('small', tip).textContent = `${i + 1} of ${T.length}`; $('b', tip).textContent = T[i][0]; $('p', tip).textContent = T[i][1]; $('.bk', tip).hidden = !i; $('.nx', tip).textContent = i === T.length - 1 ? 'Done' : 'Next'; place(); };
+    const show=(n,say)=>{i=n;tip.hidden=hole.hidden=false;if(say)$('[role=status]',s).textContent=`${n+1} of ${T.length}. ${T[n][0]}. ${T[n][1]}`; again.hidden = true; $('small', tip).textContent = `${i + 1} of ${T.length}`; $('b', tip).textContent = T[i][0]; $('p', tip).textContent = T[i][1]; $('.bk', tip).hidden = !i; $('.nx', tip).textContent = i === T.length - 1 ? 'Done' : 'Next'; place(); };
     const end = () => { tip.hidden = hole.hidden = true; again.hidden = false; again.focus(); };
-    $('.nx', tip).addEventListener('click', () => i === T.length - 1 ? end() : show(i + 1)); $('.bk', tip).addEventListener('click', () => { show(i - 1); if (!i) $('.nx', tip).focus(); }); $('.skp', tip).addEventListener('click', end);
-    tip.addEventListener('keydown', e => { if (e.key === 'Escape') { e.preventDefault(); e.stopPropagation(); end(); } }); again.addEventListener('click', () => { show(0); $('.nx', tip).focus(); });
+    $('.nx', tip).addEventListener('click', () => i === T.length - 1 ? end():show(i+1,true)); $('.bk', tip).addEventListener('click', () => { show(i-1,true);if(!i) $('.nx', tip).focus(); }); $('.skp', tip).addEventListener('click', end);
+    tip.addEventListener('keydown', e => { if (e.key === 'Escape') { e.preventDefault(); e.stopPropagation(); end(); } }); again.addEventListener('click', () => {show(0,true);$('.nx',tip).focus(); });
     new ResizeObserver(place).observe(s); show(0);
   })();
 });
@@ -517,7 +521,7 @@ function breakBar(stage, id, code) {
   const root = document.createElement('div'); root.className = 'brk'; root.innerHTML = '<div class="brk-bar"><button type="button" class="brk-open" aria-expanded="false">Break it</button></div><p class="brk-say" role="status">Put this demo under stress. The result is measured here, in your browser.</p>';
   const open = root.querySelector('button'), line = root.querySelector('p'); let tool = null, menu = null;
   const load = () => window.kuiBreakIt ? 0 : new Promise((ok, no) => { const s = document.createElement('script'); s.src = '/patterns/break-it.js'; s.onload = ok; s.onerror = () => { s.remove(); no(); }; document.head.append(s); });
-  open.addEventListener('click', async () => { if (!tool) { try { await load(); } catch (_) { root.classList.remove('brk-two'); line.textContent = 'This tool did not load. Check the network, then press the button again.'; return; } root.classList.toggle('brk-two', !!menu); tool = tool || window.kuiBreakIt(stage, id, code, root); } tool(open.ariaExpanded !== 'true'); });
+  open.addEventListener('click', async () => { if (!tool) { try { await load(); } catch (_) { root.classList.remove('brk-two'); line.textContent = 'This tool did not load. Check the network, then press the button again.'; return; } root.classList.toggle('brk-two', !!menu); tool = tool || window.kuiBreakIt(stage, id, () => { const c = code(); return { ...c, css: c.css.replace(/@media \(prefers-reduced-transparency:[^{]*\{[\s\S]*?\n\}\n?/g, '') }; }, root); } tool(open.ariaExpanded !== 'true'); });
   return on => { if (!on) { if (tool) tool(false); if (menu) stage.after(menu); root.remove(); return; }
     menu = stage.parentNode.querySelector('.state-menu'); stage.after(root); if (!menu) return; root.prepend(menu); root.classList.add('brk-two');
     /* "Long text" is in this bar, where it works together with the other stresses. The State menu keeps it in the code and in the prompt */

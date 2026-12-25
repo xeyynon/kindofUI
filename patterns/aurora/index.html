@@ -112,6 +112,9 @@ body{margin:0;background:var(--k-bg);color:var(--k-fg);font:400 16px/1.6 Figtree
 .s-aur h4 { font: 800 32px/1 var(--display); margin: 0; letter-spacing: -.02em; }
 .s-aur p { margin: 0; font-size: 13px; opacity: .8; }
 .s-aur button { border: 0; background: #fff; color: #070b1a; padding: 9px 18px; border-radius: 999px; font-weight: 700; }
+@media (prefers-reduced-motion:reduce) {
+  .s-aur .blob { animation: none; }
+}
 @keyframes drift {
   to{transform:translate(40px,30px) scale(1.15)}
 }
@@ -160,7 +163,8 @@ body{margin:0;background:var(--k-bg);color:var(--k-fg);font:400 16px/1.6 Figtree
 <div><dt>Good for</dt><dd>Landing page heroes and launch moments.</dd></div>
 <div><dt>Watch out</dt><dd>Dense text on top of it, and motion that ignores the reduced motion setting.</dd></div>
 <div><dt>Use something else when</dt><dd><ul><li>People read a lot of text there: <a href="/patterns/minimal">Minimalism</a></li><li>You want warm color with no motion: <a href="/patterns/grain">Grain / noise texture</a></li></ul></dd></div>
-<div><dt>Make it work for everyone</dt><dd><ul><li>Stop the drift for people who ask for less motion. WCAG 2.2, Pause, Stop, Hide (2.2.2). This site does it for the demo, but the copied code does not.</li><li>Check the headline while the colors move, because the contrast changes with them. WCAG 2.2, Contrast (Minimum) (1.4.3).</li></ul></dd></div>
+<div><dt>Make it work for everyone</dt><dd><ul><li>Stop the drift for people who ask for less motion. WCAG 2.2, Pause, Stop, Hide (2.2.2). The demo does this.</li><li>Check the headline while the colors move, because the contrast changes with them. WCAG 2.2, Contrast (Minimum) (1.4.3).</li></ul></dd></div>
+<div><dt>Lowest text contrast in this demo</dt><dd>3.2 to 1 (rule: 4.5). This text is under the rule: &quot;Deploy from git in seconds, on every push.&quot; (3.2 to 1). It is under the rule only at some moments of the movement.</dd></div>
 <div><dt>Seen in</dt><dd>Stripe, Vercel, Linear, Arc browser.</dd></div>
 <div><dt>Source</dt><dd>Origin, <a href="https://dev.to/albertwalicki/aurora-ui-how-to-create-with-css-4b6g#:~:text=another%20trend%20named%20by%20my%20friend%20Michal%20Malewicz">Albert Walicki, 2021, Aurora UI: how to create with CSS</a>: “another trend named by my friend Michal Malewicz”.  Quote found on 24 Dec 2026.<br>The source tells where this comes from. The advice is our opinion.</dd></div>
 <div><dt>Browser support</dt><dd>Works in all major browsers (Baseline Widely available). Browsers support every web feature that the site found in this code.</dd></div>
@@ -175,8 +179,9 @@ Use something else when:
 - People read a lot of text there: Minimalism
 - You want warm color with no motion: Grain / noise texture
 Make it work for everyone:
-- Stop the drift for people who ask for less motion. WCAG 2.2, Pause, Stop, Hide (2.2.2). This site does it for the demo, but the copied code does not.
+- Stop the drift for people who ask for less motion. WCAG 2.2, Pause, Stop, Hide (2.2.2). The demo does this.
 - Check the headline while the colors move, because the contrast changes with them. WCAG 2.2, Contrast (Minimum) (1.4.3).
+Lowest text contrast in this demo: 3.2 to 1 (rule: 4.5). This text is under the rule: &quot;Deploy from git in seconds, on every push.&quot; (3.2 to 1). It is under the rule only at some moments of the movement. Measured with nothing pressed, at 1280 and 390 px, in Chromium 158 on Windows, 25 December 2026.
 Seen in: Stripe, Vercel, Linear, Arc browser
 Source: Origin, Albert Walicki, 2021, &quot;Aurora UI: how to create with CSS&quot;: &quot;another trend named by my friend Michal Malewicz&quot;. https://dev.to/albertwalicki/aurora-ui-how-to-create-with-css-4b6g (quote found on 24 Dec 2026) The source tells where this comes from. The advice is our opinion.
 Browser support: Works in all major browsers (Baseline Widely available). Browsers support every web feature that the site found in this code.
@@ -196,7 +201,7 @@ Use the kindofui reference code below for the look and behaviour. Adapt it to my
 <div data-k-fw="HTML">
 <div class="k-code"><div class="k-ch"><h3>HTML</h3><button type="button" class="k-btn" data-k-copy aria-label="Copy HTML">Copy</button></div><pre tabindex="0" role="region" aria-label="HTML"><code>&lt;div class=&quot;stage s-aur&quot;&gt;
     &lt;span class=&quot;blob b1&quot;&gt;&lt;/span&gt;&lt;span class=&quot;blob b2&quot;&gt;&lt;/span&gt;&lt;span class=&quot;blob b3&quot;&gt;&lt;/span&gt;
-    &lt;div class=&quot;in&quot;&gt;&lt;h4 role=&quot;none&quot;&gt;Ship faster.&lt;/h4&gt;&lt;p&gt;Deploy from git in seconds, on every push.&lt;/p&gt;&lt;button&gt;Get started&lt;/button&gt;&lt;/div&gt;
+    &lt;div class=&quot;in&quot;&gt;&lt;h4&gt;Ship faster.&lt;/h4&gt;&lt;p&gt;Deploy from git in seconds, on every push.&lt;/p&gt;&lt;button&gt;Get started&lt;/button&gt;&lt;/div&gt;
   &lt;/div&gt;</code></pre></div>
 <div class="k-code"><div class="k-ch"><h3>CSS</h3><button type="button" class="k-btn" data-k-copy aria-label="Copy CSS">Copy</button></div><pre tabindex="0" role="region" aria-label="CSS"><code>:root { --display: &quot;Bricolage Grotesque&quot;,system-ui,sans-serif; }
 /* fonts used (all on Google Fonts): Bricolage Grotesque */
@@ -217,6 +222,9 @@ Use the kindofui reference code below for the look and behaviour. Adapt it to my
 .s-aur h4 { font: 800 32px/1 var(--display); margin: 0; letter-spacing: -.02em; }
 .s-aur p { margin: 0; font-size: 13px; opacity: .8; }
 .s-aur button { border: 0; background: #fff; color: #070b1a; padding: 9px 18px; border-radius: 999px; font-weight: 700; }
+@media (prefers-reduced-motion:reduce) {
+  .s-aur .blob { animation: none; }
+}
 @keyframes drift {
   to{transform:translate(40px,30px) scale(1.15)}
 }</code></pre></div>
@@ -268,11 +276,11 @@ export function AuroraPanel({ title, titleAs: Title = 'h2', className = '', chil
 .kui-aurora .ti { font: 800 32px/1 var(--display); margin: 0; letter-spacing: -.02em; }
 .kui-aurora p { margin: 0; font-size: 13px; opacity: .8; }
 .kui-aurora button { border: 0; background: #fff; color: #070b1a; padding: 9px 18px; border-radius: 999px; font-weight: 700; }
-@keyframes kui-aurora-drift { to{transform:translate(40px,30px) scale(1.15)} }
-.kui-aurora button:focus-visible { outline: 3px solid #8aa2ff; outline-offset: 2px; }
-@media (prefers-reduced-motion: reduce) {
+@media (prefers-reduced-motion:reduce) {
   .kui-aurora .blob { animation: none; }
-}</code></pre></div>
+}
+@keyframes kui-aurora-drift { to{transform:translate(40px,30px) scale(1.15)} }
+.kui-aurora button:focus-visible { outline: 3px solid #8aa2ff; outline-offset: 2px; }</code></pre></div>
 <p>This is a React 19 component with TypeScript types. It uses only React and plain CSS. The files are yours, so you can change them.</p>
 </div>
 <div data-k-fw="Vue" hidden>
@@ -299,7 +307,7 @@ function breakBar(stage, id, code) {
   const root = document.createElement('div'); root.className = 'brk'; root.innerHTML = '<div class="brk-bar"><button type="button" class="brk-open" aria-expanded="false">Break it</button></div><p class="brk-say" role="status">Put this demo under stress. The result is measured here, in your browser.</p>';
   const open = root.querySelector('button'), line = root.querySelector('p'); let tool = null, menu = null;
   const load = () => window.kuiBreakIt ? 0 : new Promise((ok, no) => { const s = document.createElement('script'); s.src = '/patterns/break-it.js'; s.onload = ok; s.onerror = () => { s.remove(); no(); }; document.head.append(s); });
-  open.addEventListener('click', async () => { if (!tool) { try { await load(); } catch (_) { root.classList.remove('brk-two'); line.textContent = 'This tool did not load. Check the network, then press the button again.'; return; } root.classList.toggle('brk-two', !!menu); tool = tool || window.kuiBreakIt(stage, id, code, root); } tool(open.ariaExpanded !== 'true'); });
+  open.addEventListener('click', async () => { if (!tool) { try { await load(); } catch (_) { root.classList.remove('brk-two'); line.textContent = 'This tool did not load. Check the network, then press the button again.'; return; } root.classList.toggle('brk-two', !!menu); tool = tool || window.kuiBreakIt(stage, id, () => { const c = code(); return { ...c, css: c.css.replace(/@media \(prefers-reduced-transparency:[^{]*\{[\s\S]*?\n\}\n?/g, '') }; }, root); } tool(open.ariaExpanded !== 'true'); });
   return on => { if (!on) { if (tool) tool(false); if (menu) stage.after(menu); root.remove(); return; }
     menu = stage.parentNode.querySelector('.state-menu'); stage.after(root); if (!menu) return; root.prepend(menu); root.classList.add('brk-two');
     /* "Long text" is in this bar, where it works together with the other stresses. The State menu keeps it in the code and in the prompt */

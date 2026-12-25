@@ -1,0 +1,25 @@
+{
+ "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+ "name": "react-anchorpick",
+ "type": "registry:item",
+ "title": "Anchor selector for React",
+ "description": "A small grid of nine points: the corners, the sides and the center. People click one point to say where something sits, or which point stays still when its size changes. The grid has the same shape as the picture, so nobody has to read a list. The chosen point also stands in words.",
+ "categories": [
+  "interaction"
+ ],
+ "files": [
+  {
+   "path": "react/anchorpick.tsx",
+   "type": "registry:file",
+   "target": "~/src/kindofui/react/anchorpick.tsx",
+   "content": "// Anchor selector, from kindofui: https://kindofui.vercel.app/patterns/anchorpick\n// SPDX-License-Identifier: MIT-0\n'use client';\nimport { useId, useState } from 'react';\nimport type { ComponentProps, KeyboardEvent, ReactNode } from 'react';\nimport './anchorpick.css';\n\n/** The nine places. Each one is also a value for \"place-self\" in CSS: first up or down, then left or right. */\nexport const PLACES = ['start start', 'start center', 'start end', 'center start', 'center center', 'center end', 'end start', 'end center', 'end end'] as const;\nexport type Place = (typeof PLACES)[number];\n\nconst NAMES = ['Top left', 'Top center', 'Top right', 'Middle left', 'Center', 'Middle right', 'Bottom left', 'Bottom center', 'Bottom right'];\n\nexport type AnchorPickerProps = Omit<ComponentProps<'div'>, 'defaultValue' | 'children'> & {\n  /** What people place, for example \"Place of the name\". */\n  label: ReactNode;\n  /** Leave it out, and the component keeps the place itself. */\n  value?: Place;\n  defaultValue?: Place;\n  onValueChange?: (place: Place) => void;\n  /** The name of the field in a form. */\n  name?: string;\n  /** Nine names, row by row, for example for another language. */\n  names?: readonly string[];\n};\n\n/** Nine radio buttons in three rows. One Tab stop. The up and down arrow keys move by a row. */\nexport function AnchorPicker({ label, value, defaultValue = 'center center', onValueChange, name, names = NAMES, className = '', ...rest }: AnchorPickerProps) {\n  const own = useId(), [kept, setKept] = useState(defaultValue), now = value ?? kept;\n  const set = (place: Place) => { if (value === undefined) setKept(place); onValueChange?.(place); };\n  const onKeyDown = (e: KeyboardEvent<HTMLInputElement>, i: number) => {\n    if (e.ctrlKey || e.metaKey || e.altKey) return;\n    const x = i % 3, keys: Record<string, number> = { ArrowLeft: x ? i - 1 : i, ArrowRight: x < 2 ? i + 1 : i, ArrowUp: i > 2 ? i - 3 : i, ArrowDown: i < 6 ? i + 3 : i }, to = keys[e.key];\n    if (to === undefined) return;\n    e.preventDefault();\n    if (to === i) return;\n    set(PLACES[to]!);\n    e.currentTarget.closest('.g')?.querySelectorAll('input')[to]?.focus();\n  };\n\n  return (\n    <div {...rest} className={`kui-anchorpick ${className}`.trim()}>\n      <fieldset>\n        <legend>{label}</legend>\n        <div className=\"g\">{PLACES.map((place, i) => <label key={place}><input type=\"radio\" name={name ?? own} value={place} aria-label={names[i]} checked={place === now} onChange={() => set(place)} onKeyDown={e => onKeyDown(e, i)} /><i /></label>)}</div>\n        <span aria-hidden=\"true\">{names[PLACES.indexOf(now)]}</span>\n      </fieldset>\n    </div>\n  );\n}\n"
+  },
+  {
+   "path": "react/anchorpick.css",
+   "type": "registry:file",
+   "target": "~/src/kindofui/react/anchorpick.css",
+   "content": "/* Anchor selector, from kindofui: https://kindofui.vercel.app/patterns/anchorpick\n   SPDX-License-Identifier: MIT-0 */\n.kui-anchorpick, .kui-anchorpick *, .kui-anchorpick *::before, .kui-anchorpick *::after { box-sizing: border-box; }\n.kui-anchorpick { position: relative; font: 15px/1.55 system-ui, sans-serif; color-scheme: light; height: auto; background: #fff; color: #1f2430; font-size: 13px; overflow-wrap: anywhere; display: block; }\n.kui-anchorpick fieldset { min-width: 0; margin: 0; padding: 0; border: 0; display: grid; gap: 8px; justify-items: start; }\n.kui-anchorpick legend { padding: 0; margin-bottom: 8px; font-weight: 600; }\n.kui-anchorpick .g { display: grid; grid-template-columns: repeat(3,36px); border: 1px solid #868e9c; border-radius: 6px; overflow: hidden; }\n.kui-anchorpick .g label { position: relative; height: 36px; display: grid; place-items: center; }\n.kui-anchorpick .g input { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: pointer; }\n.kui-anchorpick .g i { width: 8px; height: 8px; border-radius: 50%; background: #868e9c; pointer-events: none; }\n.kui-anchorpick .g label:hover { background: #eef1f6; }\n.kui-anchorpick .g :checked+i { width: 22px; height: 22px; border-radius: 4px; background: #1d4ed8; forced-color-adjust: none; }\n.kui-anchorpick .g :focus-visible+i { outline: 2px solid #1f2430; outline-offset: 3px; }\n"
+  }
+ ],
+ "docs": "React 19 and TypeScript. Import from ./kindofui/react/anchorpick. Help: https://kindofui.vercel.app/patterns/anchorpick"
+}

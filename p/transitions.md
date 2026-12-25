@@ -12,8 +12,8 @@ Motion between screens shows where you came from and where you went.
   - Only one small element moves: [Easing curves](easing.md)
   - The next screen is slow to load: [Skeleton loading](skeleton.md)
 - **Make it work for everyone:**
-  - Move the focus to the title of the new screen. The motion does not tell screen readers that the page changed. WCAG 2.2, Focus Order (2.4.3). The demo does not do this yet.
-  - For people who ask for less motion, change the screen at once. WCAG 2.2, Animation from Interactions (2.3.3, level AAA). This site does it for the demo, but the copied code does not.
+  - Move the focus to the title of the new screen. The motion does not tell screen readers that the page changed. WCAG 2.2, Focus Order (2.4.3). The demo does this.
+  - For people who ask for less motion, change the screen at once. WCAG 2.2, Animation from Interactions (2.3.3, level AAA). The demo does this.
 - **Seen in:** iOS navigation, Material container transform
 - **Source (expert advice):** [Nielsen Norman Group, Executing UX Animations: Duration and Motion Characteristics](https://www.nngroup.com/articles/animation-duration/#:~:text=too%20slow%2C%20and%20it%20becomes%20intrusive%20and%20feels%20like%20a%20delay%20to%20the%20user): "too slow, and it becomes intrusive and feels like a delay to the user". It backs this warning: "Slow transitions that delay every tap". Quote found on 2026-12-24.
 - **Browser support:** Works in all major browsers (Baseline Widely available). Browsers support every web feature that the site found in this code.
@@ -29,8 +29,8 @@ Use something else when:
 - Only one small element moves: Easing curves
 - The next screen is slow to load: Skeleton loading
 Make it work for everyone:
-- Move the focus to the title of the new screen. The motion does not tell screen readers that the page changed. WCAG 2.2, Focus Order (2.4.3). The demo does not do this yet.
-- For people who ask for less motion, change the screen at once. WCAG 2.2, Animation from Interactions (2.3.3, level AAA). This site does it for the demo, but the copied code does not.
+- Move the focus to the title of the new screen. The motion does not tell screen readers that the page changed. WCAG 2.2, Focus Order (2.4.3). The demo does this.
+- For people who ask for less motion, change the screen at once. WCAG 2.2, Animation from Interactions (2.3.3, level AAA). The demo does this.
 Seen in: iOS navigation, Material container transform
 Source: Expert advice, Nielsen Norman Group, "Executing UX Animations: Duration and Motion Characteristics": "too slow, and it becomes intrusive and feels like a delay to the user". It backs this warning: "Slow transitions that delay every tap". https://www.nngroup.com/articles/animation-duration/ (quote found on 24 Dec 2026)
 Browser support: Works in all major browsers (Baseline Widely available). Browsers support every web feature that the site found in this code.
@@ -52,7 +52,7 @@ Copy and adapt the code. Most of the CSS applies only to this demo. Your page sh
 ```html
 <div class="stage s-pt">
     <div class="mode"><span>Transition:</span><button class="on" data-m="slide" aria-pressed="true">Slide</button><button data-m="fade" aria-pressed="false">Fade</button><button data-m="scale" aria-pressed="false">Zoom</button></div>
-    <div class="vw"><div class="pg2 ls" id="pt-list"><button data-i="0"><i style="background:linear-gradient(135deg,#f6d365,#fda085)"></i>Goa</button><button data-i="1"><i style="background:linear-gradient(135deg,#84fab0,#8fd3f4)"></i>Munnar</button><button data-i="2"><i style="background:linear-gradient(135deg,#a18cd1,#fbc2eb)"></i>Jaipur</button></div><div class="pg2 det" id="pt-det" hidden=""><button class="bk" id="pt-bk">‹ Back</button><i id="pt-img"></i><b id="pt-tt">Goa</b><span>3 nights · from ₹12,400</span></div></div>
+    <div class="vw"><div class="pg2 ls" id="pt-list"><button data-i="0"><i style="background:linear-gradient(135deg,#f6d365,#fda085)"></i>Goa</button><button data-i="1"><i style="background:linear-gradient(135deg,#84fab0,#8fd3f4)"></i>Munnar</button><button data-i="2"><i style="background:linear-gradient(135deg,#a18cd1,#fbc2eb)"></i>Jaipur</button></div><div class="pg2 det" id="pt-det" hidden=""><button class="bk" id="pt-bk">‹ Back</button><i id="pt-img"></i><h5 id="pt-tt" tabindex="-1">Goa</h5><span>3 nights · from ₹12,400</span></div></div>
   </div>
 ```
 
@@ -62,7 +62,7 @@ Copy and adapt the code. Most of the CSS applies only to this demo. Your page sh
 :root { --display: "Bricolage Grotesque",system-ui,sans-serif; }
 /* fonts used (all on Google Fonts): Bricolage Grotesque */
 /* the tag styles of your page do not change this demo */
-.s-pt :where(button, b, i) { all: revert; }
+.s-pt :where(button, h5, i) { all: revert; }
 /* base styles the site gives every demo (scoped to this demo) */
 .s-pt, .s-pt *, .s-pt *::before, .s-pt *::after { box-sizing: border-box; }
 .s-pt { position: relative; height: 290px; border-bottom: 1px solid transparent; overflow: hidden auto; overflow-wrap: break-word; font: 15px/1.55 system-ui, sans-serif; color: #1f2430; color-scheme: light; }
@@ -78,13 +78,16 @@ Copy and adapt the code. Most of the CSS applies only to this demo. Your page sh
 .s-pt .ls button { display: flex; gap: 10px; align-items: center; border: 1px solid #eef0f3; background: #fff; border-radius: 8px; padding: 6px; font-weight: 600; text-align: left; color: #1f2430; width: 100%; }
 .s-pt .ls i { width: 40px; height: 30px; border-radius: 5px; flex: none; }
 .s-pt .det i { display: block; height: 90px; border-radius: 8px; }
-.s-pt .det b { font: 700 18px var(--display); }
+.s-pt .det h5 { margin: 0; font: 700 18px var(--display); }
 .s-pt .det span { color: #666; }
 .s-pt .bk { justify-self: start; border: 0; background: none; color: #3557e0; font-weight: 600; padding: 0; }
 .s-pt .anim-slide { animation: ptin .35s cubic-bezier(.2,.8,.2,1); }
 .s-pt .anim-back { animation: ptback .35s cubic-bezier(.2,.8,.2,1); }
 .s-pt .anim-fade { animation: ptfade .3s ease; }
 .s-pt .anim-scale { animation: ptzoom .3s cubic-bezier(.2,.8,.2,1); }
+@media (prefers-reduced-motion:reduce) {
+  .s-pt .pg2 { animation: none; }
+}
 @keyframes ptin {
   from{transform:translateX(100%)}
 }
@@ -116,7 +119,7 @@ document.querySelectorAll('.s-pt:not([data-started])').forEach(demo => {
   (() => { let mode = 'slide', at; const L = $('#pt-list'), D = $('#pt-det'); if (!L) return; const T = ['Goa', 'Munnar', 'Jaipur'], G = ['#f6d365,#fda085', '#84fab0,#8fd3f4', '#a18cd1,#fbc2eb'];
     const mb = $$('.s-pt .mode button'); mb.forEach(b => b.addEventListener('click', () => { mode = b.dataset.m; mb.forEach(x => { x.classList.toggle('on', x === b); x.setAttribute('aria-pressed', x === b); }); }));
     const anim = (el, c) => { el.classList.remove('anim-slide', 'anim-back', 'anim-fade', 'anim-scale'); void el.offsetWidth; el.classList.add(c); };
-    $$('#pt-list button').forEach(b => b.addEventListener('click', () => { const i = +b.dataset.i; $('#pt-tt').textContent = T[i]; $('#pt-img').style.background = `linear-gradient(135deg,${G[i]})`; L.hidden = true; D.hidden = false; at = b; $('#pt-bk').focus({ preventScroll: true }); anim(D, 'anim-' + mode); }));
+    $$('#pt-list button').forEach(b => b.addEventListener('click', () => { const i = +b.dataset.i; $('#pt-tt').textContent = T[i]; $('#pt-img').style.background = `linear-gradient(135deg,${G[i]})`; L.hidden = true; D.hidden = false; at = b; $('#pt-tt').focus({ preventScroll: true }); anim(D, 'anim-' + mode); }));
     on('#pt-bk', 'click', () => { D.hidden = true; L.hidden = false; if (at) at.focus({ preventScroll: true }); anim(L, mode === 'slide' ? 'anim-back' : 'anim-' + mode); });
   })();
 });

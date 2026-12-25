@@ -139,6 +139,8 @@
 .s-twoaxes .d.a{background:var(--c1)}
 .s-twoaxes .d.b{background:var(--c2)}
 .s-twoaxes .sl.off{visibility:hidden}
+.s-twoaxes .dr .b{stroke-dasharray:6 4}
+.s-twoaxes .key .b{background:linear-gradient(90deg,var(--c2) 5px,transparent 0 7px,var(--c2) 0)}
 .s-charttable .dr .a{stroke:var(--c1)}
 .s-charttable .dr .b{stroke:var(--c2)}
 .s-charttable .d.a{background:var(--c1)}
@@ -150,5 +152,7 @@
 .s-charttable :is(th,td){padding:4px 0;border-top:1px solid var(--grid);font-weight:400;text-align:right;font-variant-numeric:tabular-nums}
 .s-charttable tr>:first-child{text-align:left}
 .s-charttable thead th{border:0;font-size:12px;color:var(--soft)}
+.s-charttable .dr .b{stroke-dasharray:6 4}
+.s-charttable .key .b{background:linear-gradient(90deg,var(--c2) 5px,transparent 0 7px,var(--c2) 0)}
 /* large text in a narrow card: fewer axis labels, the waterfall bars get their own line, and the slope chart becomes a list */
 @container (max-width:14em){.s-chb .o{display:none}.s-chb .z{transform:translateX(-80%)}.s-chb .sl{flex-wrap:wrap}.s-chb .sl input{order:1;flex:0 0 100%}.s-chb .sl output{margin-left:auto}.s-waterfall .wf2{grid-template-columns:1fr auto}.s-waterfall .t{grid-column:1/-1;order:1}.s-forecast .n:not(.f){display:none}.s-forecast .f{left:auto!important;right:-1em}.s-slope :is(.hd,.dr){display:none}.s-slope .sp{height:auto;margin:0}.s-slope li span{position:static;transform:none;white-space:normal}.s-slope .nm{display:inline;overflow-wrap:anywhere}.s-slope li .vh{position:static;clip-path:none;white-space:normal}}

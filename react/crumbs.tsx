@@ -1,6 +1,5 @@
 // Breadcrumbs, from kindofui: https://kindofui.vercel.app/patterns/crumbs
 // SPDX-License-Identifier: MIT-0
-import { Fragment } from 'react';
 import type { ComponentProps, MouseEvent, ReactNode } from 'react';
 import './crumbs.css';
 
@@ -22,12 +21,9 @@ export function Breadcrumbs({ label = 'Breadcrumb', items, look = 'slash', onLin
         {items.map((x, i) => {
           const href = x.href;
           return (
-            <Fragment key={i}>
-              {i > 0 && look === 'slash' && <li aria-hidden="true">/</li>}
-              <li className={i === last ? 'on' : undefined}>
-                {href !== undefined && i < last ? <a href={href} onClick={e => onLink?.(href, e)}>{x.label}</a> : <span aria-current={i === last ? 'page' : undefined}>{x.label}</span>}
-              </li>
-            </Fragment>
+            <li key={i} className={i === last ? 'on' : undefined}>
+              {href !== undefined && i < last ? <a href={href} onClick={e => onLink?.(href, e)}>{x.label}</a> : <span aria-current={i === last ? 'page' : undefined}>{x.label}</span>}
+            </li>
           );
         })}
       </ol>

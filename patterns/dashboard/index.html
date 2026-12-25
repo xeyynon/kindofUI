@@ -193,7 +193,7 @@ div.state-bones i:first-child{width:52%}div.state-bones i{width:18%}
         <div class="kpi bx"><span style="color:#6e6e6e">Orders</span><strong>1,284</strong><span class="up">▲ 4%</span></div>
         <div class="kpi bx"><span style="color:#6e6e6e">Refunds</span><strong>0.8%</strong><span class="dn">▲ 0.2%</span></div>
       </div>
-      <div class="chart bx"><i style="height:35%"></i><i style="height:50%"></i><i style="height:42%"></i><i style="height:60%"></i><i style="height:55%"></i><i style="height:72%"></i><i style="height:66%"></i><i style="height:80%"></i><i style="height:74%"></i><i style="height:92%"></i></div>
+      <div class="chart bx" role="img" aria-label="Bars for the last 30 days, in percent of the full height: 35, 50, 42, 60, 55, 72, 66, 80, 74, 92"><i style="height:35%"></i><i style="height:50%"></i><i style="height:42%"></i><i style="height:60%"></i><i style="height:55%"></i><i style="height:72%"></i><i style="height:66%"></i><i style="height:80%"></i><i style="height:74%"></i><i style="height:92%"></i></div>
     </div>
   </div>
 
@@ -202,7 +202,7 @@ div.state-bones i:first-child{width:52%}div.state-bones i{width:18%}
 <div><dt>Good for</dt><dd>Numbers that people monitor and act on.</dd></div>
 <div><dt>Watch out</dt><dd>Every metric on one screen, instead of the few that matter.</dd></div>
 <div><dt>Use something else when</dt><dd><ul><li>People look for single records: <a href="/patterns/datatable">Sortable data table</a></li><li>The numbers tell one story, from start to end: <a href="/patterns/scrolly">Scrollytelling</a></li></ul></dd></div>
-<div><dt>Make it work for everyone</dt><dd><ul><li>Give the chart a short text or a table with the same numbers. WCAG 2.2, Non-text Content (1.1.1). The demo does not do this yet.</li><li>Show up and down with an arrow or a sign, not only with green and red. WCAG 2.2, Use of Color (1.4.1). The demo does this.</li></ul></dd></div>
+<div><dt>Make it work for everyone</dt><dd><ul><li>Give the chart a short text or a table with the same numbers. WCAG 2.2, Non-text Content (1.1.1). The demo does this.</li><li>Show up and down with an arrow or a sign, not only with green and red. WCAG 2.2, Use of Color (1.4.1). The demo does this.</li></ul></dd></div>
 <div><dt>Seen in</dt><dd>Stripe Dashboard, Google Analytics, Shopify admin.</dd></div>
 <div><dt>Use it in a real product</dt><dd><a href="https://plausible.io/plausible.io" target="_blank" rel="noopener noreferrer">Plausible Analytics<span class="k-sr"> (opens in a new tab)</span></a>. Press Google in the list of sources: every number and chart follows. Checked on 2026-12-24.</dd></div>
 <div><dt>A picture from a real product</dt><dd><figure class="k-shot"><a href="/pictures/dashboard-actual.webp"><img src="/pictures/dashboard-actual.webp" width="800" height="596" loading="lazy" decoding="async" alt="Actual Budget: Four large numbers in a row, for example Total Income 11,591.27. Below them are five charts."><span class="k-sr"> Open the picture at full size</span></a><p data-k-lost hidden>The picture of Actual Budget did not load. You may be offline.</p>
@@ -220,7 +220,7 @@ Use something else when:
 - People look for single records: Sortable data table
 - The numbers tell one story, from start to end: Scrollytelling
 Make it work for everyone:
-- Give the chart a short text or a table with the same numbers. WCAG 2.2, Non-text Content (1.1.1). The demo does not do this yet.
+- Give the chart a short text or a table with the same numbers. WCAG 2.2, Non-text Content (1.1.1). The demo does this.
 - Show up and down with an arrow or a sign, not only with green and red. WCAG 2.2, Use of Color (1.4.1). The demo does this.
 Seen in: Stripe Dashboard, Google Analytics, Shopify admin
 Source: Expert advice, Stephen Few, in UXmatters, &quot;Book Review: Information Dashboard Design&quot;: &quot;single-screen display of the most important information people need to do a job&quot;. It backs this warning: &quot;Every metric on one screen, instead of the few that matter&quot;. https://www.uxmatters.com/mt/archives/2007/04/book-review-information-dashboard-design.php (quote found on 24 Dec 2026)
@@ -258,7 +258,7 @@ States to build. In each one, the first part must stay on the screen, and the se
         &lt;div class=&quot;kpi bx&quot;&gt;&lt;span style=&quot;color:#6e6e6e&quot;&gt;Orders&lt;/span&gt;&lt;strong&gt;1,284&lt;/strong&gt;&lt;span class=&quot;up&quot;&gt;▲ 4%&lt;/span&gt;&lt;/div&gt;
         &lt;div class=&quot;kpi bx&quot;&gt;&lt;span style=&quot;color:#6e6e6e&quot;&gt;Refunds&lt;/span&gt;&lt;strong&gt;0.8%&lt;/strong&gt;&lt;span class=&quot;dn&quot;&gt;▲ 0.2%&lt;/span&gt;&lt;/div&gt;
       &lt;/div&gt;
-      &lt;div class=&quot;chart bx&quot;&gt;&lt;i style=&quot;height:35%&quot;&gt;&lt;/i&gt;&lt;i style=&quot;height:50%&quot;&gt;&lt;/i&gt;&lt;i style=&quot;height:42%&quot;&gt;&lt;/i&gt;&lt;i style=&quot;height:60%&quot;&gt;&lt;/i&gt;&lt;i style=&quot;height:55%&quot;&gt;&lt;/i&gt;&lt;i style=&quot;height:72%&quot;&gt;&lt;/i&gt;&lt;i style=&quot;height:66%&quot;&gt;&lt;/i&gt;&lt;i style=&quot;height:80%&quot;&gt;&lt;/i&gt;&lt;i style=&quot;height:74%&quot;&gt;&lt;/i&gt;&lt;i style=&quot;height:92%&quot;&gt;&lt;/i&gt;&lt;/div&gt;
+      &lt;div class=&quot;chart bx&quot; role=&quot;img&quot; aria-label=&quot;Bars for the last 30 days, in percent of the full height: 35, 50, 42, 60, 55, 72, 66, 80, 74, 92&quot;&gt;&lt;i style=&quot;height:35%&quot;&gt;&lt;/i&gt;&lt;i style=&quot;height:50%&quot;&gt;&lt;/i&gt;&lt;i style=&quot;height:42%&quot;&gt;&lt;/i&gt;&lt;i style=&quot;height:60%&quot;&gt;&lt;/i&gt;&lt;i style=&quot;height:55%&quot;&gt;&lt;/i&gt;&lt;i style=&quot;height:72%&quot;&gt;&lt;/i&gt;&lt;i style=&quot;height:66%&quot;&gt;&lt;/i&gt;&lt;i style=&quot;height:80%&quot;&gt;&lt;/i&gt;&lt;i style=&quot;height:74%&quot;&gt;&lt;/i&gt;&lt;i style=&quot;height:92%&quot;&gt;&lt;/i&gt;&lt;/div&gt;
     &lt;/div&gt;
   &lt;/div&gt;</code></pre></div>
 <div class="k-code"><div class="k-ch"><h3>CSS</h3><button type="button" class="k-btn" data-k-copy aria-label="Copy CSS">Copy</button></div><pre tabindex="0" role="region" aria-label="CSS"><code>:root { --body: &quot;Figtree&quot;,system-ui,sans-serif; }
@@ -588,7 +588,7 @@ function breakBar(stage, id, code) {
   const root = document.createElement('div'); root.className = 'brk'; root.innerHTML = '<div class="brk-bar"><button type="button" class="brk-open" aria-expanded="false">Break it</button></div><p class="brk-say" role="status">Put this demo under stress. The result is measured here, in your browser.</p>';
   const open = root.querySelector('button'), line = root.querySelector('p'); let tool = null, menu = null;
   const load = () => window.kuiBreakIt ? 0 : new Promise((ok, no) => { const s = document.createElement('script'); s.src = '/patterns/break-it.js'; s.onload = ok; s.onerror = () => { s.remove(); no(); }; document.head.append(s); });
-  open.addEventListener('click', async () => { if (!tool) { try { await load(); } catch (_) { root.classList.remove('brk-two'); line.textContent = 'This tool did not load. Check the network, then press the button again.'; return; } root.classList.toggle('brk-two', !!menu); tool = tool || window.kuiBreakIt(stage, id, code, root); } tool(open.ariaExpanded !== 'true'); });
+  open.addEventListener('click', async () => { if (!tool) { try { await load(); } catch (_) { root.classList.remove('brk-two'); line.textContent = 'This tool did not load. Check the network, then press the button again.'; return; } root.classList.toggle('brk-two', !!menu); tool = tool || window.kuiBreakIt(stage, id, () => { const c = code(); return { ...c, css: c.css.replace(/@media \(prefers-reduced-transparency:[^{]*\{[\s\S]*?\n\}\n?/g, '') }; }, root); } tool(open.ariaExpanded !== 'true'); });
   return on => { if (!on) { if (tool) tool(false); if (menu) stage.after(menu); root.remove(); return; }
     menu = stage.parentNode.querySelector('.state-menu'); stage.after(root); if (!menu) return; root.prepend(menu); root.classList.add('brk-two');
     /* "Long text" is in this bar, where it works together with the other stresses. The State menu keeps it in the code and in the prompt */

@@ -13,6 +13,7 @@ Floating glass windows placed in a real room, with side "ornaments" for tabs and
   - People write and fill in forms on a computer: [Fluent (Windows style)](fluent.md)
 - **Make it work for everyone:**
   - Let people do each task without a large move of the head or the arms.
+- **Lowest text contrast in this demo:** 1.4 to 1 (rule: 4.5). This text is under the rule: "Photos" (1.4 to 1). Measured with nothing pressed, at 1280 and 390 px, in Chromium 158 on Windows, 25 December 2026.
 - **Seen in:** Apple visionOS, Meta Quest apps
 - **Source (platform guide):** [Apple, Ornaments](https://developer.apple.com/design/human-interface-guidelines/ornaments): "An ornament floats in a plane that’s parallel to its associated window and slightly in front of it". It backs: "side "ornaments" for tabs". Quote found on 2026-12-24.
 - **Browser support:** backdrop-filter (since Sep 2024) is fine in current major browsers but not older ones (Baseline Newly available).
@@ -29,6 +30,7 @@ Use something else when:
 - People write and fill in forms on a computer: Fluent (Windows style)
 Make it work for everyone:
 - Let people do each task without a large move of the head or the arms.
+Lowest text contrast in this demo: 1.4 to 1 (rule: 4.5). This text is under the rule: "Photos" (1.4 to 1). Measured with nothing pressed, at 1280 and 390 px, in Chromium 158 on Windows, 25 December 2026.
 Seen in: Apple visionOS, Meta Quest apps
 Source: Platform guide, Apple, "Ornaments": "An ornament floats in a plane that’s parallel to its associated window and slightly in front of it". It backs: "side "ornaments" for tabs". https://developer.apple.com/design/human-interface-guidelines/ornaments (quote found on 24 Dec 2026)
 Browser support: backdrop-filter (since Sep 2024) is fine in current major browsers but not older ones (Baseline Newly available).

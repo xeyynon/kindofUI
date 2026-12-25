@@ -8,7 +8,7 @@ const html = `
       <div class="tb"><span>Copying files…</span><span><b>_</b> <b>×</b></span></div>
       <div class="bd">
         <span>From 'C:\\MUSIC' to 'A:\\'</span>
-        <div class="pb"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+        <div class="pb" role="progressbar" aria-label="Copying files" aria-valuemin="0" aria-valuemax="100" aria-valuenow="45"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
         <span>3 minutes remaining</span>
         <div class="btns"><button>Cancel</button></div>
       </div>

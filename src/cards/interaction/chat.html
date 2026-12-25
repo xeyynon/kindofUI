@@ -2,10 +2,10 @@
 <article class="demo" id="chat">
   <div class="stage s-chat">
     <div class="hd"><i></i>Support assistant</div>
-    <div class="log" id="chat-log">
-      <div class="m b">Hi! What can I help you with today?</div>
-      <div class="m u">Where is my order?</div>
-      <div class="m b">Order #48213 left the warehouse today and should arrive Monday.</div>
+    <div class="log" id="chat-log" role="log" aria-label="Messages" tabindex="0">
+      <div class="m b"><span class="vh">Assistant: </span>Hi! What can I help you with today?</div>
+      <div class="m u"><span class="vh">You: </span>Where is my order?</div>
+      <div class="m b"><span class="vh">Assistant: </span>Order #48213 left the warehouse today and should arrive Monday.</div>
       <div class="qr"><button>Track package</button><button>Change address</button></div>
     </div>
     <form id="chat-form"><input id="chat-in" placeholder="Type a message" aria-label="Message"><button type="submit">Send</button></form>

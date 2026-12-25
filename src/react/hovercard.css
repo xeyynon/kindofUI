@@ -1,0 +1,4 @@
+.kui-hovercard { position: drop; font: drop; font-size: drop; line-height: drop; color: drop; background: drop; padding: drop; overflow: drop; height: drop; min-height: drop; }
+.kui-hovercard .cd { left: drop; max-width: calc(100vw - 16px); color: #1f2430; font: 14px/1.4 var(--body); text-align: left; }
+.kui-hovercard .cd::before { inset: -8px 0; height: auto; z-index: -1; }
+.kui-hovercard .cd i { font-style: normal; }

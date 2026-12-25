@@ -108,6 +108,9 @@ body{margin:0;background:var(--k-bg);color:var(--k-fg);font:400 16px/1.6 Figtree
 .s-ease .tk3 i::after { content: ""; position: absolute; left: 3px; top: 3px; width: 20px; height: 20px; border-radius: 50%; background: #3557e0; }
 .s-ease.go .tk3 i::after { animation: slide 1.2s var(--e) forwards; }
 .s-ease button { justify-self: start; border: 1px solid #cfd5dd; background: #fff; border-radius: 6px; padding: 5px 12px; color: #1f2430; }
+@media (prefers-reduced-motion:reduce) {
+  .s-ease.go .tk3 i::after { animation: none; left: calc(100% - 23px); }
+}
 @keyframes slide {
   to{left:calc(100% - 23px)}
 }
@@ -160,7 +163,7 @@ body{margin:0;background:var(--k-bg);color:var(--k-fg);font:400 16px/1.6 Figtree
 <div><dt>Good for</dt><dd>Natural motion: ease-out to enter, ease-in to leave.</dd></div>
 <div><dt>Watch out</dt><dd>Linear motion for UI, which feels mechanical.</dd></div>
 <div><dt>Use something else when</dt><dd><ul><li>Some people get sick from the motion: <a href="/patterns/reducedmotion">Reduced motion</a></li><li>The whole screen changes: <a href="/patterns/transitions">Page transitions</a></li></ul></dd></div>
-<div><dt>Make it work for everyone</dt><dd><ul><li>For people who ask for less motion, leave out the overshoot. WCAG 2.2, Animation from Interactions (2.3.3, level AAA). This site does it for the demo, but the copied code does not.</li></ul></dd></div>
+<div><dt>Make it work for everyone</dt><dd><ul><li>For people who ask for less motion, leave out the overshoot. WCAG 2.2, Animation from Interactions (2.3.3, level AAA). The demo does this.</li></ul></dd></div>
 <div><dt>Seen in</dt><dd>Material motion, Apple spring animations.</dd></div>
 <div><dt>Source</dt><dd>Expert advice, <a href="https://www.nngroup.com/articles/animation-duration/#:~:text=Completely%20linear%20motion%20looks%20weird%20and%20unnatural%20to%20users">Nielsen Norman Group, Executing UX Animations: Duration and Motion Characteristics</a>: “Completely linear motion looks weird and unnatural to users.” It backs this warning: “Linear motion for UI, which feels mechanical”. Quote found on 24 Dec 2026.</dd></div>
 <div><dt>Browser support</dt><dd>Works in all major browsers (Baseline Widely available). Browsers support every web feature that the site found in this code.</dd></div>
@@ -175,7 +178,7 @@ Use something else when:
 - Some people get sick from the motion: Reduced motion
 - The whole screen changes: Page transitions
 Make it work for everyone:
-- For people who ask for less motion, leave out the overshoot. WCAG 2.2, Animation from Interactions (2.3.3, level AAA). This site does it for the demo, but the copied code does not.
+- For people who ask for less motion, leave out the overshoot. WCAG 2.2, Animation from Interactions (2.3.3, level AAA). The demo does this.
 Seen in: Material motion, Apple spring animations
 Source: Expert advice, Nielsen Norman Group, &quot;Executing UX Animations: Duration and Motion Characteristics&quot;: &quot;Completely linear motion looks weird and unnatural to users.&quot; It backs this warning: &quot;Linear motion for UI, which feels mechanical&quot;. https://www.nngroup.com/articles/animation-duration/ (quote found on 24 Dec 2026)
 Browser support: Works in all major browsers (Baseline Widely available). Browsers support every web feature that the site found in this code.
@@ -212,6 +215,9 @@ The kindofui code below is a small working demo of the practice.</code></pre></d
 .s-ease .tk3 i::after { content: &quot;&quot;; position: absolute; left: 3px; top: 3px; width: 20px; height: 20px; border-radius: 50%; background: #3557e0; }
 .s-ease.go .tk3 i::after { animation: slide 1.2s var(--e) forwards; }
 .s-ease button { justify-self: start; border: 1px solid #cfd5dd; background: #fff; border-radius: 6px; padding: 5px 12px; color: #1f2430; }
+@media (prefers-reduced-motion:reduce) {
+  .s-ease.go .tk3 i::after { animation: none; left: calc(100% - 23px); }
+}
 @keyframes slide {
   to{left:calc(100% - 23px)}
 }</code></pre></div>
@@ -271,7 +277,7 @@ function breakBar(stage, id, code) {
   const root = document.createElement('div'); root.className = 'brk'; root.innerHTML = '<div class="brk-bar"><button type="button" class="brk-open" aria-expanded="false">Break it</button></div><p class="brk-say" role="status">Put this demo under stress. The result is measured here, in your browser.</p>';
   const open = root.querySelector('button'), line = root.querySelector('p'); let tool = null, menu = null;
   const load = () => window.kuiBreakIt ? 0 : new Promise((ok, no) => { const s = document.createElement('script'); s.src = '/patterns/break-it.js'; s.onload = ok; s.onerror = () => { s.remove(); no(); }; document.head.append(s); });
-  open.addEventListener('click', async () => { if (!tool) { try { await load(); } catch (_) { root.classList.remove('brk-two'); line.textContent = 'This tool did not load. Check the network, then press the button again.'; return; } root.classList.toggle('brk-two', !!menu); tool = tool || window.kuiBreakIt(stage, id, code, root); } tool(open.ariaExpanded !== 'true'); });
+  open.addEventListener('click', async () => { if (!tool) { try { await load(); } catch (_) { root.classList.remove('brk-two'); line.textContent = 'This tool did not load. Check the network, then press the button again.'; return; } root.classList.toggle('brk-two', !!menu); tool = tool || window.kuiBreakIt(stage, id, () => { const c = code(); return { ...c, css: c.css.replace(/@media \(prefers-reduced-transparency:[^{]*\{[\s\S]*?\n\}\n?/g, '') }; }, root); } tool(open.ariaExpanded !== 'true'); });
   return on => { if (!on) { if (tool) tool(false); if (menu) stage.after(menu); root.remove(); return; }
     menu = stage.parentNode.querySelector('.state-menu'); stage.after(root); if (!menu) return; root.prepend(menu); root.classList.add('brk-two');
     /* "Long text" is in this bar, where it works together with the other stresses. The State menu keeps it in the code and in the prompt */

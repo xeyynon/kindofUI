@@ -265,15 +265,92 @@ Real key presses in Chromium 158 on Windows, 25 December 2026. Not tested: other
 });</code></pre></div>
 </div>
 <div data-k-fw="React" hidden>
-<p>This card has no React component yet. The file below is a custom element, and you can use it in a React app.</p>
-<div class="k-code"><div class="k-ch"><h3>Install</h3><button type="button" class="k-btn" data-k-copy aria-label="Copy Install">Copy</button></div><pre tabindex="0" role="region" aria-label="Install" class="k-wrap"><code>npx shadcn add https://kindofui.vercel.app/r/banner.json</code></pre></div>
-<p>Run the command in the folder of your project. It adds one file: <code>src/kindofui/banner.js</code>. <a href="/parts/banner.js" download>Or download the file.</a></p>
-<div class="k-code"><div class="k-ch"><h3>Use in React</h3><button type="button" class="k-btn" data-k-copy aria-label="Copy Use in React">Copy</button></div><pre tabindex="0" role="region" aria-label="Use in React" class="k-wrap"><code>import './kindofui/banner.js';
+<div class="k-code"><div class="k-ch"><h3>Install</h3><button type="button" class="k-btn" data-k-copy aria-label="Copy Install">Copy</button></div><pre tabindex="0" role="region" aria-label="Install" class="k-wrap"><code>npx shadcn add https://kindofui.vercel.app/r/react-banner.json</code></pre></div>
+<p>Run the command in the folder of your project. It adds two files to src/kindofui/react: banner.tsx and banner.css.</p>
+<div class="k-code"><div class="k-ch"><h3>Example</h3><button type="button" class="k-btn" data-k-copy aria-label="Copy Example">Copy</button></div><pre tabindex="0" role="region" aria-label="Example"><code>import { useId } from 'react';
+import { Banner } from './kindofui/react/banner';
 
 export default function App() {
-  return &lt;kui-banner /&gt;;
+  const hours = useId();
+
+  return (
+    &lt;&gt;
+      &lt;Banner label=&quot;Library notice&quot; reopen=&quot;Notice about 2 January&quot; header={&lt;b&gt;Millpond Library&lt;/b&gt;}&gt;
+        &lt;b&gt;All branches are closed on Friday, 2 January.&lt;/b&gt; Books due that day are now due on Monday. &lt;a href={`#${hours}`}&gt;Opening hours&lt;/a&gt;
+      &lt;/Banner&gt;
+      &lt;h2 id={hours} tabIndex={-1}&gt;Opening hours&lt;/h2&gt;
+      &lt;p&gt;Monday to Friday, 9 AM to 7 PM&lt;/p&gt;
+      &lt;p&gt;Saturday, 10 AM to 4 PM&lt;/p&gt;
+    &lt;/&gt;
+  );
 }</code></pre></div>
-<p>This is a custom element: one file that makes a new HTML tag. The text and data are fixed until you edit the file. The CSS of your page does not style the parts inside it. A value that a person enters does not go out with your form.</p>
+<div class="k-code"><div class="k-ch"><h3>banner.tsx</h3><button type="button" class="k-btn" data-k-copy aria-label="Copy banner.tsx">Copy</button></div><pre tabindex="0" role="region" aria-label="banner.tsx"><code>// Banner, from kindofui: https://kindofui.vercel.app/patterns/banner
+// SPDX-License-Identifier: MIT-0
+'use client';
+import { useEffect, useRef, useState } from 'react';
+import type { ComponentProps, ReactNode } from 'react';
+import './banner.css';
+
+const TEXTS = { close: 'Close the notice' };
+
+export type BannerProps = ComponentProps&lt;'div'&gt; &amp; {
+  /** The name of the notice for a screen reader, for example &quot;Library notice&quot;. */
+  label: string;
+  /** The words on the small button that brings the notice back. */
+  reopen: string;
+  /** What stands in the row below the notice, for example the name of your site. */
+  header: ReactNode;
+  /** Leave it out, and the component keeps this itself. */
+  open?: boolean;
+  defaultOpen?: boolean;
+  onOpenChange?: (open: boolean) =&gt; void;
+  /** Your own words, for example for another language. */
+  texts?: Partial&lt;typeof TEXTS&gt;;
+};
+
+/** A notice over the page. When people close it, a small button in the header brings it back, and the focus goes there. */
+export function Banner({ label, reopen, header, open, defaultOpen = true, onOpenChange, texts, children, className = '', ...rest }: BannerProps) {
+  const t = { ...TEXTS, ...texts }, [kept, setKept] = useState(defaultOpen), shown = open ?? kept;
+  const close = useRef&lt;HTMLButtonElement&gt;(null), back = useRef&lt;HTMLButtonElement&gt;(null), pressed = useRef(false);
+
+  // The button that people pressed goes away, so the focus goes to the other one.
+  useEffect(() =&gt; {
+    if (pressed.current) (shown ? close : back).current?.focus();
+    pressed.current = false;
+  }, [shown]);
+
+  const show = (next: boolean) =&gt; { pressed.current = true; if (open === undefined) setKept(next); onOpenChange?.(next); };
+
+  return (
+    &lt;div {...rest} className={`kui-banner ${className}`.trim()}&gt;
+      {shown &amp;&amp; &lt;div className=&quot;bn&quot; role=&quot;region&quot; aria-label={label}&gt;
+        &lt;div className=&quot;tx&quot;&gt;{children}&lt;/div&gt;
+        &lt;button type=&quot;button&quot; className=&quot;x&quot; ref={close} aria-label={t.close} onClick={() =&gt; show(false)}&gt;&lt;svg viewBox=&quot;0 0 16 16&quot; aria-hidden=&quot;true&quot;&gt;&lt;path d=&quot;m4 4 8 8M12 4l-8 8&quot; fill=&quot;none&quot; stroke=&quot;currentColor&quot; strokeWidth=&quot;1.8&quot; strokeLinecap=&quot;round&quot; /&gt;&lt;/svg&gt;&lt;/button&gt;
+      &lt;/div&gt;}
+      &lt;div className=&quot;hd&quot;&gt;{header}{!shown &amp;&amp; &lt;button type=&quot;button&quot; className=&quot;nt&quot; ref={back} onClick={() =&gt; show(true)}&gt;{reopen}&lt;/button&gt;}&lt;/div&gt;
+    &lt;/div&gt;
+  );
+}</code></pre></div>
+<div class="k-code"><div class="k-ch"><h3>banner.css</h3><button type="button" class="k-btn" data-k-copy aria-label="Copy banner.css">Copy</button></div><pre tabindex="0" role="region" aria-label="banner.css"><code>/* Banner, from kindofui: https://kindofui.vercel.app/patterns/banner
+   SPDX-License-Identifier: MIT-0 */
+.kui-banner { --body: &quot;Figtree&quot;,system-ui,sans-serif; position: relative; font: 15px/1.55 system-ui, sans-serif; color-scheme: light; height: auto; background: #fff; color: #1f2430; font-size: 13px; overflow-wrap: anywhere; }
+/* fonts used (all on Google Fonts): Figtree */
+.kui-banner, .kui-banner *, .kui-banner *::before, .kui-banner *::after { box-sizing: border-box; }
+.kui-banner button { font: inherit; cursor: pointer; }
+.kui-banner [hidden] { display: none !important; }
+.kui-banner .nt { border: 1px solid #868e9c; border-radius: 7px; background: #fff; color: #1f2430; font: 600 12.5px var(--body); min-height: 32px; padding: 3px 11px; cursor: pointer; }
+.kui-banner .nt:hover { background: #eef1f6; }
+.kui-banner .bn { display: flex; align-items: flex-start; gap: 8px; padding: 9px 8px 9px 16px; background: #1f3a5f; color: #fff; }
+.kui-banner .bn p { flex: 1; margin: 5px 0; line-height: 1.45; }
+.kui-banner .bn a { color: #fff; text-underline-offset: 2px; }
+.kui-banner .x { flex: none; width: 32px; height: 32px; padding: 0; display: grid; place-items: center; border: 0; border-radius: 6px; background: none; color: #fff; cursor: pointer; }
+.kui-banner .x:hover { background: rgba(255,255,255,.16); }
+.kui-banner .bn :focus-visible { outline-color: #fff; }
+.kui-banner .x svg { width: 16px; height: 16px; }
+.kui-banner .hd { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 16px; min-height: 50px; padding: 8px 16px; border-bottom: 1px solid #e3e6ec; }
+.kui-banner .hd b { font-size: 16px; }
+.kui-banner .tx { flex: 1; min-width: 0; margin: 5px 0; line-height: 1.45; }</code></pre></div>
+<p>This is a React 19 component with TypeScript types. It uses only React and plain CSS. The files are yours, so you can change them.</p>
 </div>
 <div data-k-fw="Vue" hidden>
 <div class="k-code"><div class="k-ch"><h3>Install</h3><button type="button" class="k-btn" data-k-copy aria-label="Copy Install">Copy</button></div><pre tabindex="0" role="region" aria-label="Install" class="k-wrap"><code>npx shadcn add https://kindofui.vercel.app/r/banner.json</code></pre></div>
@@ -326,7 +403,7 @@ function breakBar(stage, id, code) {
   const root = document.createElement('div'); root.className = 'brk'; root.innerHTML = '<div class="brk-bar"><button type="button" class="brk-open" aria-expanded="false">Break it</button></div><p class="brk-say" role="status">Put this demo under stress. The result is measured here, in your browser.</p>';
   const open = root.querySelector('button'), line = root.querySelector('p'); let tool = null, menu = null;
   const load = () => window.kuiBreakIt ? 0 : new Promise((ok, no) => { const s = document.createElement('script'); s.src = '/patterns/break-it.js'; s.onload = ok; s.onerror = () => { s.remove(); no(); }; document.head.append(s); });
-  open.addEventListener('click', async () => { if (!tool) { try { await load(); } catch (_) { root.classList.remove('brk-two'); line.textContent = 'This tool did not load. Check the network, then press the button again.'; return; } root.classList.toggle('brk-two', !!menu); tool = tool || window.kuiBreakIt(stage, id, code, root); } tool(open.ariaExpanded !== 'true'); });
+  open.addEventListener('click', async () => { if (!tool) { try { await load(); } catch (_) { root.classList.remove('brk-two'); line.textContent = 'This tool did not load. Check the network, then press the button again.'; return; } root.classList.toggle('brk-two', !!menu); tool = tool || window.kuiBreakIt(stage, id, () => { const c = code(); return { ...c, css: c.css.replace(/@media \(prefers-reduced-transparency:[^{]*\{[\s\S]*?\n\}\n?/g, '') }; }, root); } tool(open.ariaExpanded !== 'true'); });
   return on => { if (!on) { if (tool) tool(false); if (menu) stage.after(menu); root.remove(); return; }
     menu = stage.parentNode.querySelector('.state-menu'); stage.after(root); if (!menu) return; root.prepend(menu); root.classList.add('brk-two');
     /* "Long text" is in this bar, where it works together with the other stresses. The State menu keeps it in the code and in the prompt */

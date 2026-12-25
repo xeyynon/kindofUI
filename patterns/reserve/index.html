@@ -260,7 +260,62 @@ Important: This code shows different versions to compare. Build &quot;Space rese
 });</code></pre></div>
 </div>
 <div data-k-fw="React" hidden>
-<p>An element makes no sense for this card. The demo shows a mistake next to the good version. Copy only the good version from the HTML choice.</p>
+<div class="k-code"><div class="k-ch"><h3>Install</h3><button type="button" class="k-btn" data-k-copy aria-label="Copy Install">Copy</button></div><pre tabindex="0" role="region" aria-label="Install" class="k-wrap"><code>npx shadcn add https://kindofui.vercel.app/r/react-reserve.json</code></pre></div>
+<p>Run the command in the folder of your project. It adds two files to src/kindofui/react: reserve.tsx and reserve.css.</p>
+<div class="k-code"><div class="k-ch"><h3>Example</h3><button type="button" class="k-btn" data-k-copy aria-label="Copy Example">Copy</button></div><pre tabindex="0" role="region" aria-label="Example"><code>import { useEffect, useState } from 'react';
+import { ReservedSlot } from './kindofui/react/reserve';
+
+export default function App() {
+  const [loading, setLoading] = useState(false);
+  const [banner, setBanner] = useState('');
+  const [said, setSaid] = useState('');
+
+  // The banner comes late. In your app, this is a request to a server.
+  useEffect(() =&gt; {
+    if (!loading) return;
+    const timer = setTimeout(() =&gt; { setBanner('Free delivery this week'); setLoading(false); }, 900);
+    return () =&gt; clearTimeout(timer);
+  }, [loading]);
+
+  return (
+    &lt;div style={{ display: 'grid', gap: 8 }}&gt;
+      &lt;ReservedSlot height={34}&gt;{banner &amp;&amp; &lt;div className=&quot;ban&quot;&gt;{banner}&lt;/div&gt;}&lt;/ReservedSlot&gt;
+      &lt;button type=&quot;button&quot; onClick={() =&gt; setSaid('You tapped Buy again.')}&gt;Buy again&lt;/button&gt;
+      &lt;button type=&quot;button&quot; onClick={() =&gt; setSaid('You tapped Cancel order.')}&gt;Cancel order&lt;/button&gt;
+      &lt;button type=&quot;button&quot; onClick={() =&gt; { setBanner(''); setSaid(''); setLoading(true); }}&gt;Load the page&lt;/button&gt;
+      &lt;p role=&quot;status&quot;&gt;{said}&lt;/p&gt;
+    &lt;/div&gt;
+  );
+}</code></pre></div>
+<div class="k-code"><div class="k-ch"><h3>reserve.tsx</h3><button type="button" class="k-btn" data-k-copy aria-label="Copy reserve.tsx">Copy</button></div><pre tabindex="0" role="region" aria-label="reserve.tsx"><code>// Reserve space (no layout shift), from kindofui: https://kindofui.vercel.app/patterns/reserve
+// SPDX-License-Identifier: MIT-0
+import type { ComponentProps, CSSProperties } from 'react';
+import './reserve.css';
+
+export type ReservedSlotProps = ComponentProps&lt;'div'&gt; &amp; {
+  /** The height in pixels, for text and banners. Take the height of the largest content. */
+  height?: number;
+  /** The shape of a picture or a video, for example &quot;16 / 9&quot;. */
+  ratio?: string;
+};
+
+/** Keeps the room for something that comes late, such as a banner or a picture. The parts below it never move. Put the content in when it is there. */
+export function ReservedSlot({ height, ratio, children, className = '', style, ...rest }: ReservedSlotProps) {
+  const room: CSSProperties = { minHeight: height, aspectRatio: ratio, ...style };
+  return &lt;div {...rest} className={`kui-reserve ${className}`.trim()}&gt;&lt;div className=&quot;slot keep&quot; style={room}&gt;{children}&lt;/div&gt;&lt;/div&gt;;
+}</code></pre></div>
+<div class="k-code"><div class="k-ch"><h3>reserve.css</h3><button type="button" class="k-btn" data-k-copy aria-label="Copy reserve.css">Copy</button></div><pre tabindex="0" role="region" aria-label="reserve.css"><code>/* Reserve space (no layout shift), from kindofui: https://kindofui.vercel.app/patterns/reserve
+   SPDX-License-Identifier: MIT-0 */
+.kui-reserve { --body: &quot;Figtree&quot;,system-ui,sans-serif; position: relative; overflow-wrap: break-word; font: 15px/1.55 system-ui, sans-serif; color-scheme: light; font-size: 12px; display: block; }
+/* fonts used (all on Google Fonts): Figtree */
+.kui-reserve, .kui-reserve *, .kui-reserve *::before, .kui-reserve *::after { box-sizing: border-box; }
+.kui-reserve button { font: inherit; cursor: pointer; }
+.kui-reserve [hidden] { display: none !important; }
+.kui-reserve .slot { height: 0; border-radius: 6px; overflow: hidden; }
+.kui-reserve .slot.keep { height: auto; background: #eef0f3; }
+.kui-reserve .ban { min-height: 34px; border-radius: 6px; background: #1f2430; color: #fff; display: grid; place-items: center; font: 600 11px var(--body); }
+.kui-reserve .slot img, .kui-reserve .slot video, .kui-reserve .slot iframe { display: block; width: 100%; height: 100%; border: 0; object-fit: cover; }</code></pre></div>
+<p>This is a React 19 component with TypeScript types. It uses only React and plain CSS. The files are yours, so you can change them.</p>
 </div>
 <div data-k-fw="Vue" hidden>
 <p>An element makes no sense for this card. The demo shows a mistake next to the good version. Copy only the good version from the HTML choice.</p>
@@ -308,7 +363,7 @@ function breakBar(stage, id, code) {
   const root = document.createElement('div'); root.className = 'brk'; root.innerHTML = '<div class="brk-bar"><button type="button" class="brk-open" aria-expanded="false">Break it</button></div><p class="brk-say" role="status">Put this demo under stress. The result is measured here, in your browser.</p>';
   const open = root.querySelector('button'), line = root.querySelector('p'); let tool = null, menu = null;
   const load = () => window.kuiBreakIt ? 0 : new Promise((ok, no) => { const s = document.createElement('script'); s.src = '/patterns/break-it.js'; s.onload = ok; s.onerror = () => { s.remove(); no(); }; document.head.append(s); });
-  open.addEventListener('click', async () => { if (!tool) { try { await load(); } catch (_) { root.classList.remove('brk-two'); line.textContent = 'This tool did not load. Check the network, then press the button again.'; return; } root.classList.toggle('brk-two', !!menu); tool = tool || window.kuiBreakIt(stage, id, code, root); } tool(open.ariaExpanded !== 'true'); });
+  open.addEventListener('click', async () => { if (!tool) { try { await load(); } catch (_) { root.classList.remove('brk-two'); line.textContent = 'This tool did not load. Check the network, then press the button again.'; return; } root.classList.toggle('brk-two', !!menu); tool = tool || window.kuiBreakIt(stage, id, () => { const c = code(); return { ...c, css: c.css.replace(/@media \(prefers-reduced-transparency:[^{]*\{[\s\S]*?\n\}\n?/g, '') }; }, root); } tool(open.ariaExpanded !== 'true'); });
   return on => { if (!on) { if (tool) tool(false); if (menu) stage.after(menu); root.remove(); return; }
     menu = stage.parentNode.querySelector('.state-menu'); stage.after(root); if (!menu) return; root.prepend(menu); root.classList.add('brk-two');
     /* "Long text" is in this bar, where it works together with the other stresses. The State menu keeps it in the code and in the prompt */

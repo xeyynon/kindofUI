@@ -13,7 +13,7 @@ export type PageTransitionProps = ComponentProps<'div'> & {
   back?: boolean;
 };
 
-/** Put autoFocus on the first control of the new page, so the keyboard does not start from the top again. With reduced motion, the page changes at once. */
+/** Put the focus on the title of the new page, so the keyboard does not start from the top again. With reduced motion, the page changes at once. */
 export function PageTransition({ page, kind = 'slide', back = false, className = '', children, ...rest }: PageTransitionProps) {
   // The first page is there without a movement.
   const [seen, setSeen] = useState({ page, moved: false });

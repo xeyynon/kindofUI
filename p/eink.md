@@ -14,6 +14,7 @@ Grey paper, black serif text, no color and no animation. It looks calm. Real e-i
 - **Make it work for everyone:**
   - Keep the text almost black. Grey text on grey paper gets too pale quickly. WCAG 2.2, Contrast (Minimum) (1.4.3). The demo does this.
   - Let readers make the text larger, and let the page count change with it. WCAG 2.2, Resize Text (1.4.4). The demo does not do this yet.
+- **Lowest text contrast in this demo:** 5.9 to 1 (rule: 4.5). Measured with nothing pressed, at 1280 and 390 px, in Chromium 158 on Windows, 25 December 2026.
 - **Seen in:** Kindle, Kobo, reading and focus modes
 - **Source (study):** [Benedetto and others, 2013, E-Readers and Visual Fatigue](https://doi.org/10.1371/journal.pone.0083676): "reading on the LCD (Kindle Fire HD) triggers higher visual fatigue". It backs: "Real e-ink screens tire the eyes less than an ordinary screen". The study compared e-ink readers with a tablet. It did not test the e-ink look on an ordinary screen. Quote found on 2026-12-24.
 - **Browser support:** Works in all major browsers (Baseline Widely available). Browsers support every web feature that the site found in this code.
@@ -31,6 +32,7 @@ Use something else when:
 Make it work for everyone:
 - Keep the text almost black. Grey text on grey paper gets too pale quickly. WCAG 2.2, Contrast (Minimum) (1.4.3). The demo does this.
 - Let readers make the text larger, and let the page count change with it. WCAG 2.2, Resize Text (1.4.4). The demo does not do this yet.
+Lowest text contrast in this demo: 5.9 to 1 (rule: 4.5). Measured with nothing pressed, at 1280 and 390 px, in Chromium 158 on Windows, 25 December 2026.
 Seen in: Kindle, Kobo, reading and focus modes
 Source: Study, Benedetto and others, 2013, "E-Readers and Visual Fatigue": "reading on the LCD (Kindle Fire HD) triggers higher visual fatigue". It backs: "Real e-ink screens tire the eyes less than an ordinary screen". The study compared e-ink readers with a tablet. It did not test the e-ink look on an ordinary screen. https://doi.org/10.1371/journal.pone.0083676 (quote found on 24 Dec 2026)
 Browser support: Works in all major browsers (Baseline Widely available). Browsers support every web feature that the site found in this code.

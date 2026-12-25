@@ -17,15 +17,19 @@ export type NumberStepperProps = Omit<ComponentProps<'input'>, 'value' | 'defaul
   /** Says why the number was changed to the smallest or the largest one. */
   tooLow?: string;
   tooHigh?: string;
+  /** The names of the two buttons. Say what they change, for example "One pack fewer". */
+  lessLabel?: string;
+  moreLabel?: string;
 };
 
-export function NumberStepper({ label, min, max, value, defaultValue = min, onValueChange, tooLow = `The smallest number is ${min}.`, tooHigh = `The largest number is ${max}.`, disabled, id, className = '', ...rest }: NumberStepperProps) {
+export function NumberStepper({ label, min, max, value, defaultValue = min, onValueChange, tooLow = `The smallest number is ${min}.`, tooHigh = `The largest number is ${max}.`, lessLabel, moreLabel, disabled, id, className = '', ...rest }: NumberStepperProps) {
   const own = useId();
   const field = id ?? own;
   const [kept, setKept] = useState(defaultValue);
   const [draft, setDraft] = useState<string | null>(null);
   const [why, setWhy] = useState('');
   const now = value ?? kept;
+  const what = typeof label === 'string' ? `${label}: ` : '';
 
   // Buttons, typing and arrow keys share this check.
   const set = (wanted: number) => {
@@ -55,10 +59,10 @@ export function NumberStepper({ label, min, max, value, defaultValue = min, onVa
       <div className="ln2">
         <label htmlFor={field}>{label}</label>
         <div className="ns">
-          <button type="button" aria-label="One less" tabIndex={-1} disabled={disabled || now <= min} onClick={() => set(now - 1)}>−</button>
+          <button type="button" aria-label={lessLabel ?? `${what}one less`} tabIndex={-1} disabled={disabled || now <= min} onClick={() => set(now - 1)}>−</button>
           <input {...rest} id={field} disabled={disabled} inputMode="numeric" autoComplete="off" role="spinbutton" aria-valuemin={min} aria-valuemax={max} aria-valuenow={now}
             aria-describedby={`${field}-m`} value={draft ?? now} onChange={e => setDraft(e.target.value)} onBlur={e => { check(); rest.onBlur?.(e); }} onKeyDown={onKeyDown} />
-          <button type="button" aria-label="One more" tabIndex={-1} disabled={disabled || now >= max} onClick={() => set(now + 1)}>+</button>
+          <button type="button" aria-label={moreLabel ?? `${what}one more`} tabIndex={-1} disabled={disabled || now >= max} onClick={() => set(now + 1)}>+</button>
         </div>
       </div>
       <p className="msg" id={`${field}-m`} role="status">{why || (now >= max ? tooHigh : '')}</p>

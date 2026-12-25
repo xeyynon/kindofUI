@@ -1,0 +1,11 @@
+@root { .s-cht: gone; .s-chb: gone; }
+.kui-twoaxes { min-height: drop; padding: drop; width: 100%; }
+.kui-twoaxes ul { margin: 0; padding: 0; list-style: none; }
+.kui-twoaxes div.plot { margin-inline: var(--side); }
+.kui-twoaxes .sl input:focus-visible { outline: 2px solid #1d4ed8; outline-offset: 2px; }
+.kui-twoaxes .ln { flex: none; width: 22px; height: 3px; fill: none; stroke-width: 3px; }
+.kui-twoaxes .ln.a { stroke: var(--c1); }
+.kui-twoaxes .ln.b { stroke: var(--c2); }
+.kui-twoaxes .ln.c { stroke: var(--c3); }
+.kui-twoaxes .dr .b { stroke-dasharray: drop; }
+.kui-twoaxes .key .b { background: drop; }

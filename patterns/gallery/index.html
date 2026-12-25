@@ -114,10 +114,11 @@ body{margin:0;background:var(--k-bg);color:var(--k-fg);font:400 16px/1.6 Figtree
 .s-gal .pg button:hover img { opacity: .85; }
 .s-gal .fv { position: absolute; inset: 0; z-index: 2; display: grid; grid-template-rows: auto minmax(110px,1fr) auto; gap: 8px; padding: 9px 12px; overflow: auto; background: #16181d; color: #fff; }
 .s-gal .tp { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 12px; }
-.s-gal .n { flex: 1; color: #c3c9d5; }
+.s-gal .tp [role=status] { flex: 1; color: #c3c9d5; }
 .s-gal .fv>img { width: 100%; height: 100%; min-height: 0; object-fit: contain; touch-action: pan-y; }
 .s-gal .bt { display: flex; flex-wrap: wrap; gap: 8px; justify-content: center; }
 .s-gal .fv button:focus-visible { outline-color: #fff; }
+.s-gal .vh { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
 
 </style>
 <style>
@@ -156,7 +157,7 @@ body{margin:0;background:var(--k-bg);color:var(--k-fg);font:400 16px/1.6 Figtree
 <div class="k-demo" role="group" aria-label="Live demo: Image gallery">
 <div class="stage s-gal">
     <div class="pg"><b class="hd">Floor tiles from the workshop</b><ul></ul></div>
-    <div class="fv" role="dialog" aria-modal="true" aria-labelledby="gal-t" hidden=""><div class="tp"><b id="gal-t"></b><span class="n" role="status"></span><button type="button" class="cl">Close</button></div><img alt=""><div class="bt"><button type="button" class="pv">Previous</button><button type="button" class="nx">Next</button></div></div>
+    <div class="fv" role="dialog" aria-modal="true" aria-labelledby="gal-t" hidden=""><div class="tp"><b id="gal-t"></b><span role="status"><span class="n"></span><span class="vh"></span></span><button type="button" class="cl">Close</button></div><img alt=""><div class="bt"><button type="button" class="pv">Previous</button><button type="button" class="nx">Next</button></div></div>
   </div>
 
 </div>
@@ -225,7 +226,7 @@ Real key presses in Chromium 158 on Windows, 25 December 2026. Not tested: other
 <div data-k-fw="HTML">
 <div class="k-code"><div class="k-ch"><h3>HTML</h3><button type="button" class="k-btn" data-k-copy aria-label="Copy HTML">Copy</button></div><pre tabindex="0" role="region" aria-label="HTML"><code>&lt;div class=&quot;stage s-gal&quot;&gt;
     &lt;div class=&quot;pg&quot;&gt;&lt;b class=&quot;hd&quot;&gt;Floor tiles from the workshop&lt;/b&gt;&lt;ul&gt;&lt;/ul&gt;&lt;/div&gt;
-    &lt;div class=&quot;fv&quot; role=&quot;dialog&quot; aria-modal=&quot;true&quot; aria-labelledby=&quot;gal-t&quot; hidden=&quot;&quot;&gt;&lt;div class=&quot;tp&quot;&gt;&lt;b id=&quot;gal-t&quot;&gt;&lt;/b&gt;&lt;span class=&quot;n&quot; role=&quot;status&quot;&gt;&lt;/span&gt;&lt;button type=&quot;button&quot; class=&quot;cl&quot;&gt;Close&lt;/button&gt;&lt;/div&gt;&lt;img alt=&quot;&quot;&gt;&lt;div class=&quot;bt&quot;&gt;&lt;button type=&quot;button&quot; class=&quot;pv&quot;&gt;Previous&lt;/button&gt;&lt;button type=&quot;button&quot; class=&quot;nx&quot;&gt;Next&lt;/button&gt;&lt;/div&gt;&lt;/div&gt;
+    &lt;div class=&quot;fv&quot; role=&quot;dialog&quot; aria-modal=&quot;true&quot; aria-labelledby=&quot;gal-t&quot; hidden=&quot;&quot;&gt;&lt;div class=&quot;tp&quot;&gt;&lt;b id=&quot;gal-t&quot;&gt;&lt;/b&gt;&lt;span role=&quot;status&quot;&gt;&lt;span class=&quot;n&quot;&gt;&lt;/span&gt;&lt;span class=&quot;vh&quot;&gt;&lt;/span&gt;&lt;/span&gt;&lt;button type=&quot;button&quot; class=&quot;cl&quot;&gt;Close&lt;/button&gt;&lt;/div&gt;&lt;img alt=&quot;&quot;&gt;&lt;div class=&quot;bt&quot;&gt;&lt;button type=&quot;button&quot; class=&quot;pv&quot;&gt;Previous&lt;/button&gt;&lt;button type=&quot;button&quot; class=&quot;nx&quot;&gt;Next&lt;/button&gt;&lt;/div&gt;&lt;/div&gt;
   &lt;/div&gt;</code></pre></div>
 <div class="k-code"><div class="k-ch"><h3>CSS</h3><button type="button" class="k-btn" data-k-copy aria-label="Copy CSS">Copy</button></div><pre tabindex="0" role="region" aria-label="CSS"><code>:root { --body: &quot;Figtree&quot;,system-ui,sans-serif; }
 /* fonts used (all on Google Fonts): Figtree */
@@ -248,10 +249,11 @@ Real key presses in Chromium 158 on Windows, 25 December 2026. Not tested: other
 .s-gal .pg button:hover img { opacity: .85; }
 .s-gal .fv { position: absolute; inset: 0; z-index: 2; display: grid; grid-template-rows: auto minmax(110px,1fr) auto; gap: 8px; padding: 9px 12px; overflow: auto; background: #16181d; color: #fff; }
 .s-gal .tp { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 12px; }
-.s-gal .n { flex: 1; color: #c3c9d5; }
+.s-gal .tp [role=status] { flex: 1; color: #c3c9d5; }
 .s-gal .fv&gt;img { width: 100%; height: 100%; min-height: 0; object-fit: contain; touch-action: pan-y; }
 .s-gal .bt { display: flex; flex-wrap: wrap; gap: 8px; justify-content: center; }
-.s-gal .fv button:focus-visible { outline-color: #fff; }</code></pre></div>
+.s-gal .fv button:focus-visible { outline-color: #fff; }
+.s-gal .vh { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }</code></pre></div>
 <div class="k-code"><div class="k-ch"><h3>JavaScript</h3><button type="button" class="k-btn" data-k-copy aria-label="Copy JavaScript">Copy</button></div><pre tabindex="0" role="region" aria-label="JavaScript"><code>document.querySelectorAll('.s-gal:not([data-started])').forEach(demo =&gt; {
   // An id can be on a page only one time. The second copy gets &quot;-copy2&quot; after each id, the third &quot;-copy3&quot;.
   let copy = 1; while (document.querySelector(`.s-gal[data-started=&quot;${copy}&quot;]`)) copy++;
@@ -272,7 +274,7 @@ Real key presses in Chromium 158 on Windows, 25 December 2026. Not tested: other
   (() =&gt; { const s = demo; const ul = $('ul', s), pg = $('.pg', s), fv = $('.fv', s), big = $('img', fv); let at = 0, x0 = null;
     const tiles = [['Harbour', 'Blue and white quarter circles in a wave', '#e9eef2', '&lt;path d=&quot;M0 0a20 20 0 0 1 20 20H0zM40 40a20 20 0 0 1-20-20h20z&quot; fill=&quot;#27567d&quot;/&gt;'], ['Orchard', 'Green leaves that meet in the middle', '#f3efe2', '&lt;path d=&quot;M0 20C0 9 9 0 20 0c0 11-9 20-20 20zM40 20c0 11-9 20-20 20 0-11 9-20 20-20z&quot; fill=&quot;#4c6b3c&quot;/&gt;'], ['Brick lane', 'Red bricks in rows with light lines', '#e6d9cc', '&lt;path d=&quot;M1 1h38v18H1zM-19 21h38v18h-38zM21 21h38v18H21z&quot; fill=&quot;#a4513a&quot;/&gt;'], ['Night market', 'Yellow diamonds on a dark ground', '#22283a', '&lt;path d=&quot;m20 6 14 14-14 14L6 20z&quot; fill=&quot;#e0ab45&quot;/&gt;&lt;path d=&quot;M0-5 5 0 0 5-5 0zM40 35l5 5-5 5-5-5zM40-5l5 5-5 5-5-5zM0 35l5 5-5 5-5-5z&quot; fill=&quot;#c8573f&quot;/&gt;'], ['Chess club', 'Grey and cream squares', '#efe9dc', '&lt;path d=&quot;M0 0h20v20H0zM20 20h20v20H20z&quot; fill=&quot;#6c7076&quot;/&gt;'], ['Rain', 'Thin slanted lines on pale grey', '#e8ebec', '&lt;path d=&quot;M-10 30 30-10M10 50 50 10&quot; stroke=&quot;#3f7480&quot; stroke-width=&quot;5&quot;/&gt;']];
     const src = i =&gt; 'data:image/svg+xml,' + encodeURIComponent(`&lt;svg xmlns=&quot;http://www.w3.org/2000/svg&quot; width=&quot;320&quot; height=&quot;240&quot;&gt;&lt;pattern id=&quot;p&quot; width=&quot;40&quot; height=&quot;40&quot; patternUnits=&quot;userSpaceOnUse&quot;&gt;${tiles[i][3]}&lt;/pattern&gt;&lt;path fill=&quot;${tiles[i][2]}&quot; d=&quot;M0 0h320v240H0z&quot;/&gt;&lt;path fill=&quot;url(#p)&quot; d=&quot;M0 0h320v240H0z&quot;/&gt;&lt;/svg&gt;`);
-    const show = i =&gt; { at = (i + tiles.length) % tiles.length; big.src = src(at); big.alt = tiles[at][1]; $('#gal-t', s).textContent = tiles[at][0]; $('.n', s).textContent = `${at + 1} of ${tiles.length}`; };
+    const show = i =&gt; { at = (i + tiles.length) % tiles.length; big.src = src(at); big.alt = tiles[at][1]; $('#gal-t', s).textContent = tiles[at][0]; $('.n', s).textContent = `${at + 1} of ${tiles.length}`; $('.tp .vh', s).textContent = `. ${tiles[at][0]}: ${tiles[at][1]}`; };
     const open = i =&gt; { show(i); fv.hidden = false; pg.inert = true; $('.cl', s).focus({ preventScroll: true }); }, close = () =&gt; { fv.hidden = true; pg.inert = false; $$('button', ul)[at].focus({ preventScroll: true }); };
     tiles.forEach(([n, a], i) =&gt; { const li = document.createElement('li'), b = document.createElement('button'), im = document.createElement('img'); b.type = 'button'; b.setAttribute('aria-label', `${n}: ${a}. Open large`); im.src = src(i); im.alt = ''; b.append(im); li.append(b); ul.append(li); b.addEventListener('click', () =&gt; open(i)); });
     $('.pv', s).addEventListener('click', () =&gt; show(at - 1)); $('.nx', s).addEventListener('click', () =&gt; show(at + 1)); $('.cl', s).addEventListener('click', close); holdKeys(fv, () =&gt; !fv.hidden, close);
@@ -281,15 +283,122 @@ Real key presses in Chromium 158 on Windows, 25 December 2026. Not tested: other
 });</code></pre></div>
 </div>
 <div data-k-fw="React" hidden>
-<p>This card has no React component yet. The file below is a custom element, and you can use it in a React app.</p>
-<div class="k-code"><div class="k-ch"><h3>Install</h3><button type="button" class="k-btn" data-k-copy aria-label="Copy Install">Copy</button></div><pre tabindex="0" role="region" aria-label="Install" class="k-wrap"><code>npx shadcn add https://kindofui.vercel.app/r/gallery.json</code></pre></div>
-<p>Run the command in the folder of your project. It adds one file: <code>src/kindofui/gallery.js</code>. <a href="/parts/gallery.js" download>Or download the file.</a></p>
-<div class="k-code"><div class="k-ch"><h3>Use in React</h3><button type="button" class="k-btn" data-k-copy aria-label="Copy Use in React">Copy</button></div><pre tabindex="0" role="region" aria-label="Use in React" class="k-wrap"><code>import './kindofui/gallery.js';
+<div class="k-code"><div class="k-ch"><h3>Install</h3><button type="button" class="k-btn" data-k-copy aria-label="Copy Install">Copy</button></div><pre tabindex="0" role="region" aria-label="Install" class="k-wrap"><code>npx shadcn add https://kindofui.vercel.app/r/react-gallery.json</code></pre></div>
+<p>Run the command in the folder of your project. It adds two files to src/kindofui/react: gallery.tsx and gallery.css.</p>
+<div class="k-code"><div class="k-ch"><h3>Example</h3><button type="button" class="k-btn" data-k-copy aria-label="Copy Example">Copy</button></div><pre tabindex="0" role="region" aria-label="Example"><code>import { Gallery } from './kindofui/react/gallery';
+
+// Tile patterns, drawn here. In your app, &quot;src&quot; is the address of a photo.
+const tile = (ground: string, shape: string) =&gt; 'data:image/svg+xml,' + encodeURIComponent(`&lt;svg xmlns=&quot;http://www.w3.org/2000/svg&quot; width=&quot;320&quot; height=&quot;240&quot;&gt;&lt;pattern id=&quot;p&quot; width=&quot;40&quot; height=&quot;40&quot; patternUnits=&quot;userSpaceOnUse&quot;&gt;${shape}&lt;/pattern&gt;&lt;path fill=&quot;${ground}&quot; d=&quot;M0 0h320v240H0z&quot;/&gt;&lt;path fill=&quot;url(#p)&quot; d=&quot;M0 0h320v240H0z&quot;/&gt;&lt;/svg&gt;`);
+const tiles = [
+  { name: 'Harbour', alt: 'Blue and white quarter circles in a wave', src: tile('#e9eef2', '&lt;path d=&quot;M0 0a20 20 0 0 1 20 20H0zM40 40a20 20 0 0 1-20-20h20z&quot; fill=&quot;#27567d&quot;/&gt;') },
+  { name: 'Orchard', alt: 'Green leaves that meet in the middle', src: tile('#f3efe2', '&lt;path d=&quot;M0 20C0 9 9 0 20 0c0 11-9 20-20 20zM40 20c0 11-9 20-20 20 0-11 9-20 20-20z&quot; fill=&quot;#4c6b3c&quot;/&gt;') },
+  { name: 'Brick lane', alt: 'Red bricks in rows with light lines', src: tile('#e6d9cc', '&lt;path d=&quot;M1 1h38v18H1zM-19 21h38v18h-38zM21 21h38v18H21z&quot; fill=&quot;#a4513a&quot;/&gt;') },
+  { name: 'Night market', alt: 'Yellow diamonds on a dark ground', src: tile('#22283a', '&lt;path d=&quot;m20 6 14 14-14 14L6 20z&quot; fill=&quot;#e0ab45&quot;/&gt;&lt;path d=&quot;M0-5 5 0 0 5-5 0zM40 35l5 5-5 5-5-5zM40-5l5 5-5 5-5-5zM0 35l5 5-5 5-5-5z&quot; fill=&quot;#c8573f&quot;/&gt;') },
+  { name: 'Chess club', alt: 'Grey and cream squares', src: tile('#efe9dc', '&lt;path d=&quot;M0 0h20v20H0zM20 20h20v20H20z&quot; fill=&quot;#6c7076&quot;/&gt;') },
+  { name: 'Rain', alt: 'Thin slanted lines on pale grey', src: tile('#e8ebec', '&lt;path d=&quot;M-10 30 30-10M10 50 50 10&quot; stroke=&quot;#3f7480&quot; stroke-width=&quot;5&quot;/&gt;') }
+];
 
 export default function App() {
-  return &lt;kui-gallery /&gt;;
+  return (
+    &lt;&gt;
+      &lt;h2&gt;Floor tiles from the workshop&lt;/h2&gt;
+      &lt;Gallery label=&quot;Floor tiles from the workshop&quot; pictures={tiles} /&gt;
+    &lt;/&gt;
+  );
 }</code></pre></div>
-<p>This is a custom element: one file that makes a new HTML tag. The text and data are fixed until you edit the file. The CSS of your page does not style the parts inside it. A value that a person enters does not go out with your form.</p>
+<div class="k-code"><div class="k-ch"><h3>gallery.tsx</h3><button type="button" class="k-btn" data-k-copy aria-label="Copy gallery.tsx">Copy</button></div><pre tabindex="0" role="region" aria-label="gallery.tsx"><code>// Image gallery, from kindofui: https://kindofui.vercel.app/patterns/gallery
+// SPDX-License-Identifier: MIT-0
+'use client';
+import { useEffect, useId, useRef, useState } from 'react';
+import type { ComponentProps, KeyboardEvent, SyntheticEvent } from 'react';
+import './gallery.css';
+
+const TEXTS = { open: (name: string, alt: string) =&gt; `${name}: ${alt}. Open large`, count: (n: number, all: number) =&gt; `${n} of ${all}`, close: 'Close', previous: 'Previous', next: 'Next' };
+
+export type Picture = { src: string; /** A larger file for the large view. */ large?: string; name: string; /** What the picture shows. */ alt: string };
+export type GalleryProps = Omit&lt;ComponentProps&lt;'div'&gt;, 'children'&gt; &amp; {
+  /** The name of the list for a screen reader. */
+  label: string;
+  /** Each name one time. */
+  pictures: readonly Picture[];
+  /** Your own words, for example for another language. */
+  texts?: Partial&lt;typeof TEXTS&gt;;
+};
+
+/** A dialog over the page. The Tab key stays in it, and the browser gives the focus back when it closes. &quot;data-first&quot; marks the part that gets the focus. */
+function useDialog(open: boolean, onClose: () =&gt; void) {
+  const ref = useRef&lt;HTMLDialogElement&gt;(null);
+  useEffect(() =&gt; {
+    const dialog = ref.current;
+    if (!open || !dialog) return;
+    dialog.showModal();
+    dialog.querySelector&lt;HTMLElement&gt;('[data-first]')?.focus({ preventScroll: true });
+    return () =&gt; dialog.close();
+  }, [open]);
+  const onKeyDown = (e: KeyboardEvent&lt;HTMLDialogElement&gt;) =&gt; {
+    if (e.key !== 'Tab') return;
+    const all = [...e.currentTarget.querySelectorAll&lt;HTMLElement&gt;('a[href], button, input, select, textarea, [tabindex]')].filter(x =&gt; x.tabIndex &gt;= 0 &amp;&amp; !x.matches(':disabled') &amp;&amp; x.getClientRects().length &gt; 0);
+    const end = e.shiftKey ? all[0] : all.at(-1);
+    if (document.activeElement !== end &amp;&amp; all.length) return;
+    e.preventDefault();
+    (e.shiftKey ? all.at(-1) : all[0])?.focus();
+  };
+  return { ref, onKeyDown, onCancel: (e: SyntheticEvent) =&gt; { e.preventDefault(); onClose(); }, onClose: (e: SyntheticEvent&lt;HTMLDialogElement&gt;) =&gt; { if (open &amp;&amp; !e.currentTarget.open) onClose(); } };
+}
+
+/** Small pictures. A press opens a large view, and the arrow keys or a swipe go to the next picture. When it closes, the focus is on the last picture that people saw. */
+export function Gallery({ label, pictures, texts, className = '', ...rest }: GalleryProps) {
+  const t = { ...TEXTS, ...texts }, id = useId(), list = useRef&lt;HTMLUListElement&gt;(null), from = useRef&lt;number&gt;(undefined), seen = useRef(false);
+  const [open, setOpen] = useState(false), [place, setPlace] = useState(0), all = pictures.length, at = Math.min(place, all - 1), now = pictures[at], shown = open &amp;&amp; !!now;
+  const dialog = useDialog(shown, () =&gt; setOpen(false)), go = (step: number) =&gt; setPlace((at + step + all) % all);
+
+  useEffect(() =&gt; {
+    if (seen.current &amp;&amp; !shown) list.current?.querySelectorAll('button')[at]?.focus({ preventScroll: true });
+    seen.current = shown;
+  }, [shown, at]);
+
+  const onKeyDown = (e: KeyboardEvent&lt;HTMLDialogElement&gt;) =&gt; {
+    dialog.onKeyDown(e);
+    if (e.key !== 'ArrowLeft' &amp;&amp; e.key !== 'ArrowRight') return;
+    e.preventDefault();
+    go(e.key === 'ArrowLeft' ? -1 : 1);
+  };
+
+  return (
+    &lt;div {...rest} className={`kui-gallery ${className}`.trim()}&gt;
+      &lt;div className=&quot;pg&quot;&gt;&lt;ul ref={list} aria-label={label}&gt;{pictures.map((p, i) =&gt; &lt;li key={p.name}&gt;&lt;button type=&quot;button&quot; aria-label={t.open(p.name, p.alt)} onClick={() =&gt; { setPlace(i); setOpen(true); }}&gt;&lt;img src={p.src} alt=&quot;&quot; /&gt;&lt;/button&gt;&lt;/li&gt;)}&lt;/ul&gt;&lt;/div&gt;
+      &lt;dialog className=&quot;ov&quot; aria-labelledby={id} {...dialog} onKeyDown={onKeyDown}&gt;
+        {now &amp;&amp; &lt;div className=&quot;fv&quot;&gt;
+          &lt;div className=&quot;tp&quot;&gt;&lt;b id={id}&gt;{now.name}&lt;/b&gt;&lt;span role=&quot;status&quot;&gt;&lt;span className=&quot;n&quot;&gt;{t.count(at + 1, all)}&lt;/span&gt;&lt;span className=&quot;vh&quot;&gt;. {now.name}: {now.alt}&lt;/span&gt;&lt;/span&gt;&lt;button type=&quot;button&quot; className=&quot;cl&quot; data-first onClick={() =&gt; setOpen(false)}&gt;{t.close}&lt;/button&gt;&lt;/div&gt;
+          &lt;img src={now.large ?? now.src} alt={now.alt} draggable={false} onPointerDown={e =&gt; { from.current = e.clientX; e.currentTarget.setPointerCapture(e.pointerId); }} onPointerUp={e =&gt; { const way = e.clientX - (from.current ?? e.clientX); from.current = undefined; if (Math.abs(way) &gt; 40) go(way &lt; 0 ? 1 : -1); }} /&gt;
+          &lt;div className=&quot;bt&quot;&gt;&lt;button type=&quot;button&quot; onClick={() =&gt; go(-1)}&gt;{t.previous}&lt;/button&gt;&lt;button type=&quot;button&quot; onClick={() =&gt; go(1)}&gt;{t.next}&lt;/button&gt;&lt;/div&gt;
+        &lt;/div&gt;}
+      &lt;/dialog&gt;
+    &lt;/div&gt;
+  );
+}</code></pre></div>
+<div class="k-code"><div class="k-ch"><h3>gallery.css</h3><button type="button" class="k-btn" data-k-copy aria-label="Copy gallery.css">Copy</button></div><pre tabindex="0" role="region" aria-label="gallery.css"><code>/* Image gallery, from kindofui: https://kindofui.vercel.app/patterns/gallery
+   SPDX-License-Identifier: MIT-0 */
+.kui-gallery { --body: &quot;Figtree&quot;,system-ui,sans-serif; font: 15px/1.55 system-ui, sans-serif; color-scheme: light; height: auto; color: #1f2430; font-size: 13px; overflow-wrap: anywhere; }
+/* fonts used (all on Google Fonts): Figtree */
+.kui-gallery, .kui-gallery *, .kui-gallery *::before, .kui-gallery *::after { box-sizing: border-box; }
+.kui-gallery button { font: inherit; cursor: pointer; }
+.kui-gallery [hidden] { display: none !important; }
+.kui-gallery .cl, .kui-gallery .bt button { border: 1px solid #868e9c; border-radius: 7px; background: #fff; color: #1f2430; font: 600 12.5px var(--body); min-height: 32px; padding: 3px 11px; cursor: pointer; }
+.kui-gallery .cl:hover, .kui-gallery .bt button:hover { background: #eef1f6; }
+.kui-gallery ul { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: 8px; margin-top: 10px; margin: 0; padding: 0; list-style: none; }
+.kui-gallery .pg button { display: block; width: 100%; padding: 0; border: 0; background: none; cursor: zoom-in; }
+.kui-gallery .pg img { display: block; width: 100%; aspect-ratio: 4/3; object-fit: cover; }
+.kui-gallery .pg button:hover img { opacity: .85; }
+.kui-gallery .fv { position: absolute; inset: 0; z-index: 2; display: grid; grid-template-rows: auto minmax(110px,1fr) auto; gap: 8px; padding: 9px 12px; overflow: auto; background: #16181d; color: #fff; }
+.kui-gallery .tp { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 12px; }
+.kui-gallery .tp [role=status] { flex: 1; color: #c3c9d5; }
+.kui-gallery .fv&gt;img { width: 100%; height: 100%; min-height: 0; object-fit: contain; touch-action: pan-y; }
+.kui-gallery .bt { display: flex; flex-wrap: wrap; gap: 8px; justify-content: center; }
+.kui-gallery .fv button:focus-visible { outline-color: #fff; }
+.kui-gallery .vh { position: absolute; width: 1px; height: 1px; margin: -1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+.kui-gallery .ov { position: fixed; inset: 0; width: 100%; height: 100%; max-width: none; max-height: none; margin: 0; padding: 0; border: 0; overflow: hidden; background: #16181d; }</code></pre></div>
+<p>This is a React 19 component with TypeScript types. It uses only React and plain CSS. The files are yours, so you can change them.</p>
 </div>
 <div data-k-fw="Vue" hidden>
 <div class="k-code"><div class="k-ch"><h3>Install</h3><button type="button" class="k-btn" data-k-copy aria-label="Copy Install">Copy</button></div><pre tabindex="0" role="region" aria-label="Install" class="k-wrap"><code>npx shadcn add https://kindofui.vercel.app/r/gallery.json</code></pre></div>
@@ -336,7 +445,7 @@ document.querySelectorAll('.s-gal:not([data-started])').forEach(demo => {
   (() => { const s = demo; const ul = $('ul', s), pg = $('.pg', s), fv = $('.fv', s), big = $('img', fv); let at = 0, x0 = null;
     const tiles = [['Harbour', 'Blue and white quarter circles in a wave', '#e9eef2', '<path d="M0 0a20 20 0 0 1 20 20H0zM40 40a20 20 0 0 1-20-20h20z" fill="#27567d"/>'], ['Orchard', 'Green leaves that meet in the middle', '#f3efe2', '<path d="M0 20C0 9 9 0 20 0c0 11-9 20-20 20zM40 20c0 11-9 20-20 20 0-11 9-20 20-20z" fill="#4c6b3c"/>'], ['Brick lane', 'Red bricks in rows with light lines', '#e6d9cc', '<path d="M1 1h38v18H1zM-19 21h38v18h-38zM21 21h38v18H21z" fill="#a4513a"/>'], ['Night market', 'Yellow diamonds on a dark ground', '#22283a', '<path d="m20 6 14 14-14 14L6 20z" fill="#e0ab45"/><path d="M0-5 5 0 0 5-5 0zM40 35l5 5-5 5-5-5zM40-5l5 5-5 5-5-5zM0 35l5 5-5 5-5-5z" fill="#c8573f"/>'], ['Chess club', 'Grey and cream squares', '#efe9dc', '<path d="M0 0h20v20H0zM20 20h20v20H20z" fill="#6c7076"/>'], ['Rain', 'Thin slanted lines on pale grey', '#e8ebec', '<path d="M-10 30 30-10M10 50 50 10" stroke="#3f7480" stroke-width="5"/>']];
     const src = i => 'data:image/svg+xml,' + encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" width="320" height="240"><pattern id="p" width="40" height="40" patternUnits="userSpaceOnUse">${tiles[i][3]}</pattern><path fill="${tiles[i][2]}" d="M0 0h320v240H0z"/><path fill="url(#p)" d="M0 0h320v240H0z"/></svg>`);
-    const show = i => { at = (i + tiles.length) % tiles.length; big.src = src(at); big.alt = tiles[at][1]; $('#gal-t', s).textContent = tiles[at][0]; $('.n', s).textContent = `${at + 1} of ${tiles.length}`; };
+    const show = i => { at = (i + tiles.length) % tiles.length; big.src = src(at); big.alt = tiles[at][1]; $('#gal-t', s).textContent = tiles[at][0]; $('.n', s).textContent = `${at + 1} of ${tiles.length}`; $('.tp .vh', s).textContent = `. ${tiles[at][0]}: ${tiles[at][1]}`; };
     const open = i => { show(i); fv.hidden = false; pg.inert = true; $('.cl', s).focus({ preventScroll: true }); }, close = () => { fv.hidden = true; pg.inert = false; $$('button', ul)[at].focus({ preventScroll: true }); };
     tiles.forEach(([n, a], i) => { const li = document.createElement('li'), b = document.createElement('button'), im = document.createElement('img'); b.type = 'button'; b.setAttribute('aria-label', `${n}: ${a}. Open large`); im.src = src(i); im.alt = ''; b.append(im); li.append(b); ul.append(li); b.addEventListener('click', () => open(i)); });
     $('.pv', s).addEventListener('click', () => show(at - 1)); $('.nx', s).addEventListener('click', () => show(at + 1)); $('.cl', s).addEventListener('click', close); holdKeys(fv, () => !fv.hidden, close);
@@ -353,7 +462,7 @@ function breakBar(stage, id, code) {
   const root = document.createElement('div'); root.className = 'brk'; root.innerHTML = '<div class="brk-bar"><button type="button" class="brk-open" aria-expanded="false">Break it</button></div><p class="brk-say" role="status">Put this demo under stress. The result is measured here, in your browser.</p>';
   const open = root.querySelector('button'), line = root.querySelector('p'); let tool = null, menu = null;
   const load = () => window.kuiBreakIt ? 0 : new Promise((ok, no) => { const s = document.createElement('script'); s.src = '/patterns/break-it.js'; s.onload = ok; s.onerror = () => { s.remove(); no(); }; document.head.append(s); });
-  open.addEventListener('click', async () => { if (!tool) { try { await load(); } catch (_) { root.classList.remove('brk-two'); line.textContent = 'This tool did not load. Check the network, then press the button again.'; return; } root.classList.toggle('brk-two', !!menu); tool = tool || window.kuiBreakIt(stage, id, code, root); } tool(open.ariaExpanded !== 'true'); });
+  open.addEventListener('click', async () => { if (!tool) { try { await load(); } catch (_) { root.classList.remove('brk-two'); line.textContent = 'This tool did not load. Check the network, then press the button again.'; return; } root.classList.toggle('brk-two', !!menu); tool = tool || window.kuiBreakIt(stage, id, () => { const c = code(); return { ...c, css: c.css.replace(/@media \(prefers-reduced-transparency:[^{]*\{[\s\S]*?\n\}\n?/g, '') }; }, root); } tool(open.ariaExpanded !== 'true'); });
   return on => { if (!on) { if (tool) tool(false); if (menu) stage.after(menu); root.remove(); return; }
     menu = stage.parentNode.querySelector('.state-menu'); stage.after(root); if (!menu) return; root.prepend(menu); root.classList.add('brk-two');
     /* "Long text" is in this bar, where it works together with the other stresses. The State menu keeps it in the code and in the prompt */

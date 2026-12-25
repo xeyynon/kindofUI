@@ -203,11 +203,11 @@ body{margin:0;background:var(--k-bg);color:var(--k-fg);font:400 16px/1.6 Figtree
     <form novalidate="">
       <div class="sc" tabindex="0" role="region" aria-label="Address form">
         <fieldset><legend>Where to deliver</legend>
-          <div class="f"><label for="fl-a">Street and house number</label><input id="fl-a" value="14 Lake View Road" autocomplete="off"><p id="fl-ae"></p></div>
-          <div class="two"><div class="f"><label for="fl-p">PIN code</label><input id="fl-p" inputmode="numeric" value="5600" size="6" autocomplete="off"><p id="fl-pe"></p></div><div class="f"><label for="fl-t">Town or city</label><input id="fl-t" value="Bengaluru" autocomplete="off"><p id="fl-te"></p></div></div>
+          <div class="f"><label for="fl-a">Street and house number</label><input id="fl-a" value="14 Lake View Road" autocomplete="address-line1"><p id="fl-ae"></p></div>
+          <div class="two"><div class="f"><label for="fl-p">PIN code</label><input id="fl-p" inputmode="numeric" value="5600" size="6" autocomplete="postal-code"><p id="fl-pe"></p></div><div class="f"><label for="fl-t">Town or city</label><input id="fl-t" value="Bengaluru" autocomplete="address-level2"><p id="fl-te"></p></div></div>
         </fieldset>
         <fieldset><legend>Who receives it</legend>
-          <div class="f"><label for="fl-n">Full name</label><input id="fl-n" autocomplete="off"><p id="fl-ne"></p></div>
+          <div class="f"><label for="fl-n">Full name</label><input id="fl-n" autocomplete="name"><p id="fl-ne"></p></div>
           <div class="f"><label for="fl-o">Note for the driver (optional)</label><input id="fl-o" autocomplete="off"></div>
         </fieldset>
       </div>
@@ -228,7 +228,7 @@ body{margin:0;background:var(--k-bg);color:var(--k-fg);font:400 16px/1.6 Figtree
 <div><dt>Watch out</dt><dd>Two columns of questions that are not related, and fields that are all the same width.</dd></div>
 <div><dt>Use something else when</dt><dd><ul><li>The form has many groups of questions: <a href="/patterns/stepper">Stepper / wizard</a></li><li>Each change saves itself: <a href="/patterns/settings">Settings page</a></li></ul></dd></div>
 <div><dt>Compared side by side</dt><dd><a href="/guides/chat-or-form">Chat or form?</a></dd></div>
-<div><dt>Make it work for everyone</dt><dd><ul><li>Give each group of questions a legend, not only bold text. WCAG 2.2, Info and Relationships (1.3.1). The demo does this.</li><li>Set autocomplete for the name, the address and the phone number. Then the browser can fill them. WCAG 2.2, Identify Input Purpose (1.3.5). The demo does not do this yet.</li></ul></dd></div>
+<div><dt>Make it work for everyone</dt><dd><ul><li>Give each group of questions a legend, not only bold text. WCAG 2.2, Info and Relationships (1.3.1). The demo does this.</li><li>Set autocomplete for the name, the address and the phone number. Then the browser can fill them. WCAG 2.2, Identify Input Purpose (1.3.5). The demo does this.</li></ul></dd></div>
 <div><dt>Based on</dt><dd>GOV.UK Design System on fieldset, text input and buttons.</dd></div>
 <div><dt>A picture from a real product</dt><dd><figure class="k-shot"><a href="/pictures/formlayout-wordpress.webp"><img src="/pictures/formlayout-wordpress.webp" width="360" height="660" loading="lazy" decoding="async" alt="WordPress: A form in one column with four fields: Name, Slug, Parent Category and Description. A help text stands below each field."><span class="k-sr"> Open the picture at full size</span></a><p data-k-lost hidden>The picture of WordPress did not load. You may be offline.</p>
 <figcaption><p><b>WordPress 7.2.</b> One column, with a label above each field and help below it.</p><p class="k-small">We took this picture on 24 Dec 2026 and cropped it. <a href="https://playground.wordpress.net/?url=/wp-admin/edit-tags.php?taxonomy=category" target="_blank" rel="noopener noreferrer">Open WordPress<span class="k-sr"> (opens in a new tab)</span></a>. Licence of the code: <a href="https://github.com/WordPress/WordPress/blob/master/license.txt" target="_blank" rel="noopener noreferrer">GPL-2.0 or later<span class="k-sr"> (opens in a new tab)</span></a>. WordPress has no connection with kindofui.</p></figcaption></figure></dd></div>
@@ -247,7 +247,7 @@ Use something else when:
 - Each change saves itself: Settings page
 Make it work for everyone:
 - Give each group of questions a legend, not only bold text. WCAG 2.2, Info and Relationships (1.3.1). The demo does this.
-- Set autocomplete for the name, the address and the phone number. Then the browser can fill them. WCAG 2.2, Identify Input Purpose (1.3.5). The demo does not do this yet.
+- Set autocomplete for the name, the address and the phone number. Then the browser can fill them. WCAG 2.2, Identify Input Purpose (1.3.5). The demo does this.
 Based on: GOV.UK Design System on fieldset, text input and buttons
 Source: Platform guide, U.S. Web Design System, &quot;Form&quot;: &quot;Keep your form blocks in a vertical pattern.&quot; It backs: &quot;One column, from top to bottom&quot;. https://designsystem.digital.gov/components/form/ (quote found on 24 Dec 2026)
 Browser support: Works in all major browsers (Baseline Widely available). Browsers support every web feature that the site found in this code.
@@ -269,11 +269,11 @@ Use the kindofui reference code below for the look and behaviour. Adapt it to my
     &lt;form novalidate=&quot;&quot;&gt;
       &lt;div class=&quot;sc&quot; tabindex=&quot;0&quot; role=&quot;region&quot; aria-label=&quot;Address form&quot;&gt;
         &lt;fieldset&gt;&lt;legend&gt;Where to deliver&lt;/legend&gt;
-          &lt;div class=&quot;f&quot;&gt;&lt;label for=&quot;fl-a&quot;&gt;Street and house number&lt;/label&gt;&lt;input id=&quot;fl-a&quot; value=&quot;14 Lake View Road&quot; autocomplete=&quot;off&quot;&gt;&lt;p id=&quot;fl-ae&quot;&gt;&lt;/p&gt;&lt;/div&gt;
-          &lt;div class=&quot;two&quot;&gt;&lt;div class=&quot;f&quot;&gt;&lt;label for=&quot;fl-p&quot;&gt;PIN code&lt;/label&gt;&lt;input id=&quot;fl-p&quot; inputmode=&quot;numeric&quot; value=&quot;5600&quot; size=&quot;6&quot; autocomplete=&quot;off&quot;&gt;&lt;p id=&quot;fl-pe&quot;&gt;&lt;/p&gt;&lt;/div&gt;&lt;div class=&quot;f&quot;&gt;&lt;label for=&quot;fl-t&quot;&gt;Town or city&lt;/label&gt;&lt;input id=&quot;fl-t&quot; value=&quot;Bengaluru&quot; autocomplete=&quot;off&quot;&gt;&lt;p id=&quot;fl-te&quot;&gt;&lt;/p&gt;&lt;/div&gt;&lt;/div&gt;
+          &lt;div class=&quot;f&quot;&gt;&lt;label for=&quot;fl-a&quot;&gt;Street and house number&lt;/label&gt;&lt;input id=&quot;fl-a&quot; value=&quot;14 Lake View Road&quot; autocomplete=&quot;address-line1&quot;&gt;&lt;p id=&quot;fl-ae&quot;&gt;&lt;/p&gt;&lt;/div&gt;
+          &lt;div class=&quot;two&quot;&gt;&lt;div class=&quot;f&quot;&gt;&lt;label for=&quot;fl-p&quot;&gt;PIN code&lt;/label&gt;&lt;input id=&quot;fl-p&quot; inputmode=&quot;numeric&quot; value=&quot;5600&quot; size=&quot;6&quot; autocomplete=&quot;postal-code&quot;&gt;&lt;p id=&quot;fl-pe&quot;&gt;&lt;/p&gt;&lt;/div&gt;&lt;div class=&quot;f&quot;&gt;&lt;label for=&quot;fl-t&quot;&gt;Town or city&lt;/label&gt;&lt;input id=&quot;fl-t&quot; value=&quot;Bengaluru&quot; autocomplete=&quot;address-level2&quot;&gt;&lt;p id=&quot;fl-te&quot;&gt;&lt;/p&gt;&lt;/div&gt;&lt;/div&gt;
         &lt;/fieldset&gt;
         &lt;fieldset&gt;&lt;legend&gt;Who receives it&lt;/legend&gt;
-          &lt;div class=&quot;f&quot;&gt;&lt;label for=&quot;fl-n&quot;&gt;Full name&lt;/label&gt;&lt;input id=&quot;fl-n&quot; autocomplete=&quot;off&quot;&gt;&lt;p id=&quot;fl-ne&quot;&gt;&lt;/p&gt;&lt;/div&gt;
+          &lt;div class=&quot;f&quot;&gt;&lt;label for=&quot;fl-n&quot;&gt;Full name&lt;/label&gt;&lt;input id=&quot;fl-n&quot; autocomplete=&quot;name&quot;&gt;&lt;p id=&quot;fl-ne&quot;&gt;&lt;/p&gt;&lt;/div&gt;
           &lt;div class=&quot;f&quot;&gt;&lt;label for=&quot;fl-o&quot;&gt;Note for the driver (optional)&lt;/label&gt;&lt;input id=&quot;fl-o&quot; autocomplete=&quot;off&quot;&gt;&lt;/div&gt;
         &lt;/fieldset&gt;
       &lt;/div&gt;
@@ -530,7 +530,7 @@ function breakBar(stage, id, code) {
   const root = document.createElement('div'); root.className = 'brk'; root.innerHTML = '<div class="brk-bar"><button type="button" class="brk-open" aria-expanded="false">Break it</button></div><p class="brk-say" role="status">Put this demo under stress. The result is measured here, in your browser.</p>';
   const open = root.querySelector('button'), line = root.querySelector('p'); let tool = null, menu = null;
   const load = () => window.kuiBreakIt ? 0 : new Promise((ok, no) => { const s = document.createElement('script'); s.src = '/patterns/break-it.js'; s.onload = ok; s.onerror = () => { s.remove(); no(); }; document.head.append(s); });
-  open.addEventListener('click', async () => { if (!tool) { try { await load(); } catch (_) { root.classList.remove('brk-two'); line.textContent = 'This tool did not load. Check the network, then press the button again.'; return; } root.classList.toggle('brk-two', !!menu); tool = tool || window.kuiBreakIt(stage, id, code, root); } tool(open.ariaExpanded !== 'true'); });
+  open.addEventListener('click', async () => { if (!tool) { try { await load(); } catch (_) { root.classList.remove('brk-two'); line.textContent = 'This tool did not load. Check the network, then press the button again.'; return; } root.classList.toggle('brk-two', !!menu); tool = tool || window.kuiBreakIt(stage, id, () => { const c = code(); return { ...c, css: c.css.replace(/@media \(prefers-reduced-transparency:[^{]*\{[\s\S]*?\n\}\n?/g, '') }; }, root); } tool(open.ariaExpanded !== 'true'); });
   return on => { if (!on) { if (tool) tool(false); if (menu) stage.after(menu); root.remove(); return; }
     menu = stage.parentNode.querySelector('.state-menu'); stage.after(root); if (!menu) return; root.prepend(menu); root.classList.add('brk-two');
     /* "Long text" is in this bar, where it works together with the other stresses. The State menu keeps it in the code and in the prompt */

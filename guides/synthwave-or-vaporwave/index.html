@@ -122,13 +122,13 @@ body{margin:0;background:var(--k-bg);color:var(--k-fg);font:400 16px/1.6 Figtree
 <h2 class="k-h" id="k-a">Synthwave</h2>
 <div class="k-demo" role="group" aria-label="Live demo: Cyberpunk / synthwave neon"><kui-neon></kui-neon></div>
 <p class="k-to"><a href="/patterns/neon">Code and full advice: Cyberpunk / synthwave neon</a></p>
-<p class="k-only">The field, the button and the switch under the picture are only on this page. The copied code leaves this out.</p>
+<p class="k-only">The buttons under &quot;Glow&quot; are only on this page. The copied code leaves this out.</p>
 </section>
 <section aria-labelledby="k-b">
 <h2 class="k-h" id="k-b">Vaporwave</h2>
 <div class="k-demo" role="group" aria-label="Live demo: Vaporwave"><kui-vaporwave></kui-vaporwave></div>
 <p class="k-to"><a href="/patterns/vaporwave">Code and full advice: Vaporwave</a></p>
-<p class="k-only">The field, the button and the switch under the picture are only on this page. The copied code leaves this out.</p>
+<p class="k-only">The buttons under &quot;Glow&quot; are only on this page. The copied code leaves this out.</p>
 </section>
 </div>
 <noscript><p>The two demos need JavaScript.</p></noscript>
@@ -191,12 +191,7 @@ const html = `
     <div class="in"><h4 role="none">NIGHT CITY</h4><button>ENTER</button></div>
   </div>
 
-<form class="lk" novalidate>
-  <div class="f"><label for="lk-n">Your name</label><input id="lk-n" autocomplete="off" aria-describedby="lk-s"></div>
-  <button type="submit" class="go">Save</button>
-  <button type="button" class="sw" role="switch" aria-checked="false"><i></i>Reminders</button>
-  <p id="lk-s" role="status">Nothing is saved yet.</p>
-</form>
+<div class="bar3"><div role="group" aria-label="Glow"><b>Glow</b><button type="button" aria-pressed="true">On</button><button type="button" aria-pressed="false">Off</button></div><p role="status">The letters look like light tubes in the dark.</p></div>
 `;
 
 const css = `
@@ -218,24 +213,18 @@ const css = `
 .s-neon .in { position: relative; display: grid; gap: 10px; justify-items: center; margin-top: -30px; }
 .s-neon h4 { margin: 0; font-size: 34px; font-weight: 800; letter-spacing: .08em; color: #e8fdff; text-shadow: 0 0 6px #00f0ff,0 0 18px #00f0ff,0 0 36px #00a2ff; }
 .s-neon button { background: transparent; color: #ff7ae9; border: 2px solid #ff2bd6; padding: 7px 18px; border-radius: 4px; font: 700 12px var(--mono); letter-spacing: .15em; box-shadow: 0 0 12px #ff2bd6,inset 0 0 10px #ff2bd6; text-shadow: 0 0 6px #ff2bd6; }
-.lk, .lk * { box-sizing: border-box; }
-.lk { --bg: #fff; --ink: #1f2430; --line: #767d8a; --fill: #1f2430; --on: #fff; --r: 6px; --ring: #3557e0; margin: 0; padding: 16px; display: flex; flex-wrap: wrap; align-items: end; gap: 12px; background: var(--bg); color: var(--ink); font: 14px/1.4 system-ui, sans-serif; }
-.lk .f { flex: 1 1 150px; min-width: 0; display: grid; gap: 4px; }
-.lk label { font-size: 13px; }
-.lk input { width: 100%; min-height: 40px; padding: 6px 10px; border: 1px solid var(--line); border-radius: var(--r); background: var(--field, var(--bg)); color: var(--ink); font: inherit; }
-.lk button { min-height: 40px; padding: 6px 14px; border: 0; border-radius: var(--r); background: var(--fill); color: var(--on); font: inherit; font-weight: 600; cursor: pointer; }
-.lk .sw { display: inline-flex; align-items: center; gap: 8px; padding: 6px 2px; background: none; color: var(--ink); font-weight: 400; box-shadow: none; }
-.lk .sw i { width: 40px; height: 24px; flex: none; border: 2px solid var(--ink); border-radius: 12px; display: flex; align-items: center; padding: 0 3px; }
-.lk .sw i::before { content: ""; width: 14px; height: 14px; border-radius: 50%; background: var(--ink); }
-.lk .sw[aria-checked="true"] i { justify-content: flex-end; background: var(--fill); border-color: var(--fill); }
-.lk .sw[aria-checked="true"] i::before { background: var(--on); }
-.lk :focus-visible { outline: 2px solid var(--ring); outline-offset: 2px; }
-.lk p { flex-basis: 100%; margin: 0; font-size: 13px; }
-.lk { --bg: #08000f; --ink: #fff; --line: #00f0ff; --fill: #ff2bd6; --on: #08000f; --ring: #00f0ff; --r: 4px; font-family: "JetBrains Mono", ui-monospace, monospace; }
-.lk input { box-shadow: 0 0 8px #00f0ff; }
-.lk .go { background: transparent; color: #ff7ae9; border: 2px solid #ff2bd6; box-shadow: 0 0 12px #ff2bd6, inset 0 0 10px #ff2bd6; }
-.lk .go:hover { color: #fff; }
-.lk .go:active { background: #ff2bd6; color: #08000f; }
+.bar3, .bar3 * { box-sizing: border-box; }
+.bar3 { padding: 12px 16px 14px; border-top: 1px solid #dfe3ea; background: #fff; color: #1f2430; font: 13px/1.45 system-ui, sans-serif; display: grid; gap: 8px; }
+.bar3 div { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+.bar3 b { font-weight: 600; margin-right: 4px; }
+.bar3 button { min-height: 36px; padding: 6px 12px; border: 1px solid #767d8a; border-radius: 6px; background: #fff; color: #1f2430; font: inherit; cursor: pointer; }
+.bar3 button:hover { background: #f3f4f7; }
+.bar3 button[aria-pressed="true"] { background: #1f2430; border-color: #1f2430; color: #fff; }
+.bar3 button:focus-visible { outline: 2px solid #3557e0; outline-offset: 2px; }
+.bar3 p { margin: 0; min-height: 38px; }
+
+.s-neon[data-own] :is(h4, button) { text-shadow: none; box-shadow: none; }
+
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}}
 `;
 
@@ -243,14 +232,11 @@ const css = `
 function start(document) {
 
 (() => {
-  const form = document.querySelector('.lk'), field = document.querySelector('#lk-n'), say = document.querySelector('#lk-s'), sw = document.querySelector('.lk .sw'), stage = document.querySelector('.stage');
-  const on = () => sw.getAttribute('aria-checked') === 'true';
-  form.addEventListener('submit', e => { e.preventDefault(); const n = field.value.trim();
-    if (!n) { field.setAttribute('aria-invalid', 'true'); say.textContent = 'Type a name first.'; field.focus(); return; }
-    field.removeAttribute('aria-invalid'); say.textContent = 'Saved for ' + n + '. Reminders are ' + (on() ? 'on.' : 'off.'); });
-  sw.addEventListener('click', () => { sw.setAttribute('aria-checked', String(!on())); say.textContent = 'Reminders are ' + (on() ? 'on.' : 'off.'); });
-  // the buttons and links in the picture above belong to an example page
-  stage.addEventListener('click', e => { const b = e.target.closest('button:not([data-toggle]):not([role=switch]), a'); if (b) say.textContent = 'This is a part of the picture. Press the controls here.'; });
+  const all = s => [...document.querySelectorAll(s)], bs = all('.bar3 button'), say = document.querySelector('.bar3 p'), one = b => bs.forEach(x => x.setAttribute('aria-pressed', String(x === b)));
+  // a part that scrolls on a phone also scrolls with the arrow keys
+  const keys = (e, name) => { if (e.scrollWidth > e.clientWidth + 1 || e.scrollHeight > e.clientHeight + 1) { e.tabIndex = 0; e.setAttribute('role', 'region'); e.setAttribute('aria-label', name); } };
+  const st = document.querySelector('.s-neon'), lines = ["The letters look like light tubes in the dark.","Without the glow, the city at night is only pale words and thin lines."];
+  bs.forEach((b, i) => b.addEventListener('click', () => { one(b); if (i) st.dataset.own = i; else delete st.dataset.own; say.textContent = lines[i]; }));
 })();
 }
 
@@ -258,7 +244,8 @@ function start(document) {
 function own(root, signal) {
   return [
     {
-      querySelector: s => root.querySelector(s)
+      querySelector: s => root.querySelector(s),
+      querySelectorAll: s => root.querySelectorAll(s)
     }
   ];
 }
@@ -286,12 +273,7 @@ if (globalThis.customElements && !customElements.get('kui-neon')) customElements
 const html = `
 <div class="stage s-vap"><span class="sky"></span><span class="sun"></span><span class="fl"></span><h4 role="none">ＶＡＰＯＲＷＡＶＥ</h4><span class="sub">ｍａｌｌ ｓｏｆｔ ９５</span></div>
 
-<form class="lk" novalidate>
-  <div class="f"><label for="lk-n">Your name</label><input id="lk-n" autocomplete="off" aria-describedby="lk-s"></div>
-  <button type="submit" class="go">Save</button>
-  <button type="button" class="sw" role="switch" aria-checked="false"><i></i>Reminders</button>
-  <p id="lk-s" role="status">Nothing is saved yet.</p>
-</form>
+<div class="bar3"><div role="group" aria-label="Glow"><b>Glow</b><button type="button" aria-pressed="true">Off</button><button type="button" aria-pressed="false">On</button></div><p role="status">Soft color and a hard edge behind the letters, as on an old tape.</p></div>
 `;
 
 const css = `
@@ -311,25 +293,20 @@ const css = `
 .s-vap .fl { position: absolute; left: -40%; right: -40%; top: 60%; bottom: -20%; background: repeating-conic-gradient(#ff71ce 0 25%,#1a0933 0 50%) 0 0/36px 36px; transform: perspective(140px) rotateX(50deg); transform-origin: top; }
 .s-vap h4 { position: absolute; left: 0; right: 0; top: 47%; margin: 0; text-align: center; font: 400 30px/1 "VT323",monospace; letter-spacing: .04em; color: #fff; text-shadow: 3px 3px 0 #01cdfe,-2px -2px 0 #ff71ce; }
 .s-vap .sub { position: absolute; left: 0; right: 0; bottom: 16px; text-align: center; font: 400 18px "VT323",monospace; color: #fffb96; text-shadow: 0 0 6px #ff71ce; }
-.lk, .lk * { box-sizing: border-box; }
-.lk { --bg: #fff; --ink: #1f2430; --line: #767d8a; --fill: #1f2430; --on: #fff; --r: 6px; --ring: #3557e0; margin: 0; padding: 16px; display: flex; flex-wrap: wrap; align-items: end; gap: 12px; background: var(--bg); color: var(--ink); font: 14px/1.4 system-ui, sans-serif; }
-.lk .f { flex: 1 1 150px; min-width: 0; display: grid; gap: 4px; }
-.lk label { font-size: 13px; }
-.lk input { width: 100%; min-height: 40px; padding: 6px 10px; border: 1px solid var(--line); border-radius: var(--r); background: var(--field, var(--bg)); color: var(--ink); font: inherit; }
-.lk button { min-height: 40px; padding: 6px 14px; border: 0; border-radius: var(--r); background: var(--fill); color: var(--on); font: inherit; font-weight: 600; cursor: pointer; }
-.lk .sw { display: inline-flex; align-items: center; gap: 8px; padding: 6px 2px; background: none; color: var(--ink); font-weight: 400; box-shadow: none; }
-.lk .sw i { width: 40px; height: 24px; flex: none; border: 2px solid var(--ink); border-radius: 12px; display: flex; align-items: center; padding: 0 3px; }
-.lk .sw i::before { content: ""; width: 14px; height: 14px; border-radius: 50%; background: var(--ink); }
-.lk .sw[aria-checked="true"] i { justify-content: flex-end; background: var(--fill); border-color: var(--fill); }
-.lk .sw[aria-checked="true"] i::before { background: var(--on); }
-.lk :focus-visible { outline: 2px solid var(--ring); outline-offset: 2px; }
-.lk p { flex-basis: 100%; margin: 0; font-size: 13px; }
-.lk { --bg: #1a0933; --ink: #fffb96; --line: #01cdfe; --fill: #ff71ce; --on: #1a0933; --ring: #fff; --r: 0; font: 18px/1.3 "VT323", monospace; }
-.lk label, .lk p { font-size: 17px; }
-.lk .go { border: 2px solid; border-color: #ffd6f1 #9c2f78 #9c2f78 #ffd6f1; font-weight: 400; }
-.lk .go:active { border-color: #9c2f78 #ffd6f1 #ffd6f1 #9c2f78; }
-.lk .sw i { border-radius: 0; }
-.lk .sw i::before { border-radius: 0; }
+.bar3, .bar3 * { box-sizing: border-box; }
+.bar3 { padding: 12px 16px 14px; border-top: 1px solid #dfe3ea; background: #fff; color: #1f2430; font: 13px/1.45 system-ui, sans-serif; display: grid; gap: 8px; }
+.bar3 div { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+.bar3 b { font-weight: 600; margin-right: 4px; }
+.bar3 button { min-height: 36px; padding: 6px 12px; border: 1px solid #767d8a; border-radius: 6px; background: #fff; color: #1f2430; font: inherit; cursor: pointer; }
+.bar3 button:hover { background: #f3f4f7; }
+.bar3 button[aria-pressed="true"] { background: #1f2430; border-color: #1f2430; color: #fff; }
+.bar3 button:focus-visible { outline: 2px solid #3557e0; outline-offset: 2px; }
+.bar3 p { margin: 0; min-height: 38px; }
+
+.s-vap[data-own] h4 { text-shadow: 0 0 6px #ff2bd6, 0 0 18px #ff2bd6, 0 0 34px #ff2bd6; }
+.s-vap[data-own] .sky { background: linear-gradient(#08000f, #2b0a4d 70%, #7a1b7c); }
+.s-vap[data-own] .sun { filter: drop-shadow(0 0 16px #ff71ce); }
+
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}}
 `;
 
@@ -337,14 +314,11 @@ const css = `
 function start(document) {
 
 (() => {
-  const form = document.querySelector('.lk'), field = document.querySelector('#lk-n'), say = document.querySelector('#lk-s'), sw = document.querySelector('.lk .sw'), stage = document.querySelector('.stage');
-  const on = () => sw.getAttribute('aria-checked') === 'true';
-  form.addEventListener('submit', e => { e.preventDefault(); const n = field.value.trim();
-    if (!n) { field.setAttribute('aria-invalid', 'true'); say.textContent = 'Type a name first.'; field.focus(); return; }
-    field.removeAttribute('aria-invalid'); say.textContent = 'Saved for ' + n + '. Reminders are ' + (on() ? 'on.' : 'off.'); });
-  sw.addEventListener('click', () => { sw.setAttribute('aria-checked', String(!on())); say.textContent = 'Reminders are ' + (on() ? 'on.' : 'off.'); });
-  // the buttons and links in the picture above belong to an example page
-  stage.addEventListener('click', e => { const b = e.target.closest('button:not([data-toggle]):not([role=switch]), a'); if (b) say.textContent = 'This is a part of the picture. Press the controls here.'; });
+  const all = s => [...document.querySelectorAll(s)], bs = all('.bar3 button'), say = document.querySelector('.bar3 p'), one = b => bs.forEach(x => x.setAttribute('aria-pressed', String(x === b)));
+  // a part that scrolls on a phone also scrolls with the arrow keys
+  const keys = (e, name) => { if (e.scrollWidth > e.clientWidth + 1 || e.scrollHeight > e.clientHeight + 1) { e.tabIndex = 0; e.setAttribute('role', 'region'); e.setAttribute('aria-label', name); } };
+  const st = document.querySelector('.s-vap'), lines = ["Soft color and a hard edge behind the letters, as on an old tape.","With a glow on black, it is no longer calm and starts to look like synthwave."];
+  bs.forEach((b, i) => b.addEventListener('click', () => { one(b); if (i) st.dataset.own = i; else delete st.dataset.own; say.textContent = lines[i]; }));
 })();
 }
 
@@ -352,7 +326,8 @@ function start(document) {
 function own(root, signal) {
   return [
     {
-      querySelector: s => root.querySelector(s)
+      querySelector: s => root.querySelector(s),
+      querySelectorAll: s => root.querySelectorAll(s)
     }
   ];
 }

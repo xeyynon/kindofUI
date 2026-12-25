@@ -150,7 +150,7 @@ body{margin:0;background:var(--k-bg);color:var(--k-fg);font:400 16px/1.6 Figtree
       <div class="tb"><span>Copying files…</span><span><b>_</b> <b>×</b></span></div>
       <div class="bd">
         <span>From 'C:\MUSIC' to 'A:\'</span>
-        <div class="pb"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+        <div class="pb" role="progressbar" aria-label="Copying files" aria-valuemin="0" aria-valuemax="100" aria-valuenow="45"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
         <span>3 minutes remaining</span>
         <div class="btns"><button>Cancel</button></div>
       </div>
@@ -162,7 +162,8 @@ body{margin:0;background:var(--k-bg);color:var(--k-fg);font:400 16px/1.6 Figtree
 <div><dt>Good for</dt><dd>Games, music, nostalgia campaigns.</dd></div>
 <div><dt>Watch out</dt><dd>Core workflows where speed and clarity matter.</dd></div>
 <div><dt>Use something else when</dt><dd><ul><li>You want a game look with square pixels: <a href="/patterns/pixel">Pixel art</a></li><li>You want pink sunsets and mall music: <a href="/patterns/vaporwave">Vaporwave</a></li></ul></dd></div>
-<div><dt>Make it work for everyone</dt><dd><ul><li>The blocks of the progress bar say nothing to screen readers. Add role=&quot;progressbar&quot; and a value. WCAG 2.2, Name, Role, Value (4.1.2). The demo does not do this yet.</li></ul></dd></div>
+<div><dt>Make it work for everyone</dt><dd><ul><li>The blocks of the progress bar say nothing to screen readers. Add role=&quot;progressbar&quot; and a value. WCAG 2.2, Name, Role, Value (4.1.2). The demo does this.</li></ul></dd></div>
+<div><dt>Lowest text contrast in this demo</dt><dd>11.5 to 1 (rule: 4.5).</dd></div>
 <div><dt>Seen in</dt><dd>Poolsuite FM, retro game sites, Gen Z fashion brands.</dd></div>
 <div><dt>Source</dt><dd>Origin, <a href="https://devblogs.microsoft.com/oldnewthing/20040728-00/?p=38313#:~:text=Come%20Windows%2095%2C%20even%20more%20of%20the%20system%20had%20a%203D%20look">Microsoft, The Old New Thing, The evolution of mascara in Windows UI</a>: “Come Windows 95, even more of the system had a 3D look.” It backs: “beveled grey windows”. Quote found on 24 Dec 2026.<br>The source tells where this comes from. The advice is our opinion.</dd></div>
 <div><dt>Browser support</dt><dd>Works in all major browsers (Baseline Widely available). Browsers support every web feature that the site found in this code.</dd></div>
@@ -177,7 +178,8 @@ Use something else when:
 - You want a game look with square pixels: Pixel art
 - You want pink sunsets and mall music: Vaporwave
 Make it work for everyone:
-- The blocks of the progress bar say nothing to screen readers. Add role=&quot;progressbar&quot; and a value. WCAG 2.2, Name, Role, Value (4.1.2). The demo does not do this yet.
+- The blocks of the progress bar say nothing to screen readers. Add role=&quot;progressbar&quot; and a value. WCAG 2.2, Name, Role, Value (4.1.2). The demo does this.
+Lowest text contrast in this demo: 11.5 to 1 (rule: 4.5). Measured with nothing pressed, at 1280 and 390 px, in Chromium 158 on Windows, 25 December 2026.
 Seen in: Poolsuite FM, retro game sites, Gen Z fashion brands
 Source: Origin, Microsoft, The Old New Thing, &quot;The evolution of mascara in Windows UI&quot;: &quot;Come Windows 95, even more of the system had a 3D look.&quot; It backs: &quot;beveled grey windows&quot;. https://devblogs.microsoft.com/oldnewthing/20040728-00/?p=38313 (quote found on 24 Dec 2026) The source tells where this comes from. The advice is our opinion.
 Browser support: Works in all major browsers (Baseline Widely available). Browsers support every web feature that the site found in this code.
@@ -200,7 +202,7 @@ Use the kindofui reference code below for the look and behaviour. Adapt it to my
       &lt;div class=&quot;tb&quot;&gt;&lt;span&gt;Copying files…&lt;/span&gt;&lt;span&gt;&lt;b&gt;_&lt;/b&gt; &lt;b&gt;×&lt;/b&gt;&lt;/span&gt;&lt;/div&gt;
       &lt;div class=&quot;bd&quot;&gt;
         &lt;span&gt;From 'C:\MUSIC' to 'A:\'&lt;/span&gt;
-        &lt;div class=&quot;pb&quot;&gt;&lt;i&gt;&lt;/i&gt;&lt;i&gt;&lt;/i&gt;&lt;i&gt;&lt;/i&gt;&lt;i&gt;&lt;/i&gt;&lt;i&gt;&lt;/i&gt;&lt;i&gt;&lt;/i&gt;&lt;i&gt;&lt;/i&gt;&lt;i&gt;&lt;/i&gt;&lt;i&gt;&lt;/i&gt;&lt;i&gt;&lt;/i&gt;&lt;/div&gt;
+        &lt;div class=&quot;pb&quot; role=&quot;progressbar&quot; aria-label=&quot;Copying files&quot; aria-valuemin=&quot;0&quot; aria-valuemax=&quot;100&quot; aria-valuenow=&quot;45&quot;&gt;&lt;i&gt;&lt;/i&gt;&lt;i&gt;&lt;/i&gt;&lt;i&gt;&lt;/i&gt;&lt;i&gt;&lt;/i&gt;&lt;i&gt;&lt;/i&gt;&lt;i&gt;&lt;/i&gt;&lt;i&gt;&lt;/i&gt;&lt;i&gt;&lt;/i&gt;&lt;i&gt;&lt;/i&gt;&lt;i&gt;&lt;/i&gt;&lt;/div&gt;
         &lt;span&gt;3 minutes remaining&lt;/span&gt;
         &lt;div class=&quot;btns&quot;&gt;&lt;button&gt;Cancel&lt;/button&gt;&lt;/div&gt;
       &lt;/div&gt;
@@ -315,7 +317,7 @@ function breakBar(stage, id, code) {
   const root = document.createElement('div'); root.className = 'brk'; root.innerHTML = '<div class="brk-bar"><button type="button" class="brk-open" aria-expanded="false">Break it</button></div><p class="brk-say" role="status">Put this demo under stress. The result is measured here, in your browser.</p>';
   const open = root.querySelector('button'), line = root.querySelector('p'); let tool = null, menu = null;
   const load = () => window.kuiBreakIt ? 0 : new Promise((ok, no) => { const s = document.createElement('script'); s.src = '/patterns/break-it.js'; s.onload = ok; s.onerror = () => { s.remove(); no(); }; document.head.append(s); });
-  open.addEventListener('click', async () => { if (!tool) { try { await load(); } catch (_) { root.classList.remove('brk-two'); line.textContent = 'This tool did not load. Check the network, then press the button again.'; return; } root.classList.toggle('brk-two', !!menu); tool = tool || window.kuiBreakIt(stage, id, code, root); } tool(open.ariaExpanded !== 'true'); });
+  open.addEventListener('click', async () => { if (!tool) { try { await load(); } catch (_) { root.classList.remove('brk-two'); line.textContent = 'This tool did not load. Check the network, then press the button again.'; return; } root.classList.toggle('brk-two', !!menu); tool = tool || window.kuiBreakIt(stage, id, () => { const c = code(); return { ...c, css: c.css.replace(/@media \(prefers-reduced-transparency:[^{]*\{[\s\S]*?\n\}\n?/g, '') }; }, root); } tool(open.ariaExpanded !== 'true'); });
   return on => { if (!on) { if (tool) tool(false); if (menu) stage.after(menu); root.remove(); return; }
     menu = stage.parentNode.querySelector('.state-menu'); stage.after(root); if (!menu) return; root.prepend(menu); root.classList.add('brk-two');
     /* "Long text" is in this bar, where it works together with the other stresses. The State menu keeps it in the code and in the prompt */

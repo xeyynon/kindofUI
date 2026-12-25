@@ -122,13 +122,13 @@ body{margin:0;background:var(--k-bg);color:var(--k-fg);font:400 16px/1.6 Figtree
 <h2 class="k-h" id="k-a">Glassmorphism</h2>
 <div class="k-demo" role="group" aria-label="Live demo: Glassmorphism"><kui-glass></kui-glass></div>
 <p class="k-to"><a href="/patterns/glass">Code and full advice: Glassmorphism</a></p>
-<p class="k-only">The field, the button and the switch under the picture are only on this page. The copied code leaves this out.</p>
+<p class="k-only">The buttons under &quot;Behind it&quot; are only on this page. The copied code leaves this out.</p>
 </section>
 <section aria-labelledby="k-b">
 <h2 class="k-h" id="k-b">Neumorphism</h2>
 <div class="k-demo" role="group" aria-label="Live demo: Neumorphism"><kui-neu></kui-neu></div>
 <p class="k-to"><a href="/patterns/neu">Code and full advice: Neumorphism</a></p>
-<p class="k-only">The field, the button and the switch under the picture are only on this page. The copied code leaves this out.</p>
+<p class="k-only">The buttons under &quot;Behind it&quot; are only on this page. The copied code leaves this out.</p>
 </section>
 </div>
 <noscript><p>The two demos need JavaScript.</p></noscript>
@@ -201,12 +201,7 @@ const html = `
     </div>
   </div>
 
-<form class="lk" novalidate>
-  <div class="f"><label for="lk-n">Your name</label><input id="lk-n" autocomplete="off" aria-describedby="lk-s"></div>
-  <button type="submit" class="go">Save</button>
-  <button type="button" class="sw" role="switch" aria-checked="false"><i></i>Reminders</button>
-  <p id="lk-s" role="status">Nothing is saved yet.</p>
-</form>
+<div class="bar3"><div role="group" aria-label="Behind it"><b>Behind it</b><button type="button" aria-pressed="true">Strong colors</button><button type="button" aria-pressed="false">One plain color</button></div><p role="status">The colors shine through, so the panel looks like glass.</p></div>
 `;
 
 const css = `
@@ -235,23 +230,19 @@ const css = `
 @supports not ((backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px))) {
   .s-glass .card { background: rgba(255,255,255,.3); }
 }
-.lk, .lk * { box-sizing: border-box; }
-.lk { --bg: #fff; --ink: #1f2430; --line: #767d8a; --fill: #1f2430; --on: #fff; --r: 6px; --ring: #3557e0; margin: 0; padding: 16px; display: flex; flex-wrap: wrap; align-items: end; gap: 12px; background: var(--bg); color: var(--ink); font: 14px/1.4 system-ui, sans-serif; }
-.lk .f { flex: 1 1 150px; min-width: 0; display: grid; gap: 4px; }
-.lk label { font-size: 13px; }
-.lk input { width: 100%; min-height: 40px; padding: 6px 10px; border: 1px solid var(--line); border-radius: var(--r); background: var(--field, var(--bg)); color: var(--ink); font: inherit; }
-.lk button { min-height: 40px; padding: 6px 14px; border: 0; border-radius: var(--r); background: var(--fill); color: var(--on); font: inherit; font-weight: 600; cursor: pointer; }
-.lk .sw { display: inline-flex; align-items: center; gap: 8px; padding: 6px 2px; background: none; color: var(--ink); font-weight: 400; box-shadow: none; }
-.lk .sw i { width: 40px; height: 24px; flex: none; border: 2px solid var(--ink); border-radius: 12px; display: flex; align-items: center; padding: 0 3px; }
-.lk .sw i::before { content: ""; width: 14px; height: 14px; border-radius: 50%; background: var(--ink); }
-.lk .sw[aria-checked="true"] i { justify-content: flex-end; background: var(--fill); border-color: var(--fill); }
-.lk .sw[aria-checked="true"] i::before { background: var(--on); }
-.lk :focus-visible { outline: 2px solid var(--ring); outline-offset: 2px; }
-.lk p { flex-basis: 100%; margin: 0; font-size: 13px; }
-.lk { --bg: #191d3a; --ink: #fff; --line: rgba(255,255,255,.6); --fill: rgba(255,255,255,.22); --ring: #fff; --r: 12px; --field: rgba(255,255,255,.12); }
-.lk input, .lk .go { border: 1px solid var(--line); backdrop-filter: blur(16px); -webkit-backdrop-filter: blur(16px); }
-.lk .go:hover { background: rgba(255,255,255,.3); }
-.lk .go:active { background: rgba(255,255,255,.12); }
+.bar3, .bar3 * { box-sizing: border-box; }
+.bar3 { padding: 12px 16px 14px; border-top: 1px solid #dfe3ea; background: #fff; color: #1f2430; font: 13px/1.45 system-ui, sans-serif; display: grid; gap: 8px; }
+.bar3 div { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+.bar3 b { font-weight: 600; margin-right: 4px; }
+.bar3 button { min-height: 36px; padding: 6px 12px; border: 1px solid #767d8a; border-radius: 6px; background: #fff; color: #1f2430; font: inherit; cursor: pointer; }
+.bar3 button:hover { background: #f3f4f7; }
+.bar3 button[aria-pressed="true"] { background: #1f2430; border-color: #1f2430; color: #fff; }
+.bar3 button:focus-visible { outline: 2px solid #3557e0; outline-offset: 2px; }
+.bar3 p { margin: 0; min-height: 38px; }
+
+.s-glass[data-own] { background: #30344a; }
+.s-glass[data-own] .orb { display: none; }
+
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}}
 `;
 
@@ -259,14 +250,11 @@ const css = `
 function start(document) {
 
 (() => {
-  const form = document.querySelector('.lk'), field = document.querySelector('#lk-n'), say = document.querySelector('#lk-s'), sw = document.querySelector('.lk .sw'), stage = document.querySelector('.stage');
-  const on = () => sw.getAttribute('aria-checked') === 'true';
-  form.addEventListener('submit', e => { e.preventDefault(); const n = field.value.trim();
-    if (!n) { field.setAttribute('aria-invalid', 'true'); say.textContent = 'Type a name first.'; field.focus(); return; }
-    field.removeAttribute('aria-invalid'); say.textContent = 'Saved for ' + n + '. Reminders are ' + (on() ? 'on.' : 'off.'); });
-  sw.addEventListener('click', () => { sw.setAttribute('aria-checked', String(!on())); say.textContent = 'Reminders are ' + (on() ? 'on.' : 'off.'); });
-  // the buttons and links in the picture above belong to an example page
-  stage.addEventListener('click', e => { const b = e.target.closest('button:not([data-toggle]):not([role=switch]), a'); if (b) say.textContent = 'This is a part of the picture. Press the controls here.'; });
+  const all = s => [...document.querySelectorAll(s)], bs = all('.bar3 button'), say = document.querySelector('.bar3 p'), one = b => bs.forEach(x => x.setAttribute('aria-pressed', String(x === b)));
+  // a part that scrolls on a phone also scrolls with the arrow keys
+  const keys = (e, name) => { if (e.scrollWidth > e.clientWidth + 1 || e.scrollHeight > e.clientHeight + 1) { e.tabIndex = 0; e.setAttribute('role', 'region'); e.setAttribute('aria-label', name); } };
+  const st = document.querySelector('.s-glass'), lines = ["The colors shine through, so the panel looks like glass.","There is nothing to shine through. The glass is only a grey box."];
+  bs.forEach((b, i) => b.addEventListener('click', () => { one(b); if (i) st.dataset.own = i; else delete st.dataset.own; say.textContent = lines[i]; }));
 })();
 }
 
@@ -274,7 +262,8 @@ function start(document) {
 function own(root, signal) {
   return [
     {
-      querySelector: s => root.querySelector(s)
+      querySelector: s => root.querySelector(s),
+      querySelectorAll: s => root.querySelectorAll(s)
     }
   ];
 }
@@ -309,12 +298,7 @@ const html = `
     </div>
   </div>
 
-<form class="lk" novalidate>
-  <div class="f"><label for="lk-n">Your name</label><input id="lk-n" autocomplete="off" aria-describedby="lk-s"></div>
-  <button type="submit" class="go">Save</button>
-  <button type="button" class="sw" role="switch" aria-checked="false"><i></i>Reminders</button>
-  <p id="lk-s" role="status">Nothing is saved yet.</p>
-</form>
+<div class="bar3"><div role="group" aria-label="Behind it"><b>Behind it</b><button type="button" aria-pressed="true">One plain color</button><button type="button" aria-pressed="false">Strong colors</button></div><p role="status">The buttons have the color of the page, and the shadows give them a shape.</p></div>
 `;
 
 const css = `
@@ -335,26 +319,20 @@ const css = `
 .s-neu .nb { border: 0; background: #e2e7ee; color: #5e6878; min-width: 110px; min-height: 40px; border-radius: 12px; box-shadow: 6px 6px 12px #c3c9d3,-6px -6px 12px #fff; font-weight: 600; }
 .s-neu .nb[aria-pressed="true"] { box-shadow: inset 5px 5px 10px #c3c9d3,inset -5px -5px 10px #fff; color: #1a62d3; }
 
-.lk, .lk * { box-sizing: border-box; }
-.lk { --bg: #fff; --ink: #1f2430; --line: #767d8a; --fill: #1f2430; --on: #fff; --r: 6px; --ring: #3557e0; margin: 0; padding: 16px; display: flex; flex-wrap: wrap; align-items: end; gap: 12px; background: var(--bg); color: var(--ink); font: 14px/1.4 system-ui, sans-serif; }
-.lk .f { flex: 1 1 150px; min-width: 0; display: grid; gap: 4px; }
-.lk label { font-size: 13px; }
-.lk input { width: 100%; min-height: 40px; padding: 6px 10px; border: 1px solid var(--line); border-radius: var(--r); background: var(--field, var(--bg)); color: var(--ink); font: inherit; }
-.lk button { min-height: 40px; padding: 6px 14px; border: 0; border-radius: var(--r); background: var(--fill); color: var(--on); font: inherit; font-weight: 600; cursor: pointer; }
-.lk .sw { display: inline-flex; align-items: center; gap: 8px; padding: 6px 2px; background: none; color: var(--ink); font-weight: 400; box-shadow: none; }
-.lk .sw i { width: 40px; height: 24px; flex: none; border: 2px solid var(--ink); border-radius: 12px; display: flex; align-items: center; padding: 0 3px; }
-.lk .sw i::before { content: ""; width: 14px; height: 14px; border-radius: 50%; background: var(--ink); }
-.lk .sw[aria-checked="true"] i { justify-content: flex-end; background: var(--fill); border-color: var(--fill); }
-.lk .sw[aria-checked="true"] i::before { background: var(--on); }
-.lk :focus-visible { outline: 2px solid var(--ring); outline-offset: 2px; }
-.lk p { flex-basis: 100%; margin: 0; font-size: 13px; }
-.lk { --bg: #e2e7ee; --ink: #4a5363; --r: 12px; --fill: #e2e7ee; --on: #4a5363; --ring: #1a62d3; }
-.lk input { border: 0; box-shadow: inset 4px 4px 8px #c3c9d3, inset -4px -4px 8px #fff; }
-.lk .go { padding: 6px 20px; box-shadow: 5px 5px 10px #c3c9d3, -5px -5px 10px #fff; }
-.lk .go:active { box-shadow: inset 4px 4px 8px #c3c9d3, inset -4px -4px 8px #fff; color: #1a56bd; }
-.lk .sw i { border-color: transparent; box-shadow: inset 3px 3px 6px #c3c9d3, inset -3px -3px 6px #fff; }
-.lk .sw[aria-checked="true"] i { background: none; border-color: transparent; }
-.lk .sw[aria-checked="true"] i::before { background: #1a62d3; }
+.bar3, .bar3 * { box-sizing: border-box; }
+.bar3 { padding: 12px 16px 14px; border-top: 1px solid #dfe3ea; background: #fff; color: #1f2430; font: 13px/1.45 system-ui, sans-serif; display: grid; gap: 8px; }
+.bar3 div { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+.bar3 b { font-weight: 600; margin-right: 4px; }
+.bar3 button { min-height: 36px; padding: 6px 12px; border: 1px solid #767d8a; border-radius: 6px; background: #fff; color: #1f2430; font: inherit; cursor: pointer; }
+.bar3 button:hover { background: #f3f4f7; }
+.bar3 button[aria-pressed="true"] { background: #1f2430; border-color: #1f2430; color: #fff; }
+.bar3 button:focus-visible { outline: 2px solid #3557e0; outline-offset: 2px; }
+.bar3 p { margin: 0; min-height: 38px; }
+
+.s-neu[data-own] { background: radial-gradient(circle at 18% 28%, #ff9ec8 0, transparent 40%), radial-gradient(circle at 82% 18%, #9db1ff 0, transparent 45%), radial-gradient(circle at 62% 88%, #ffdc8a 0, transparent 40%), #c5b8e8; }
+.s-neu[data-own] .nb { background: none; }
+.s-neu[data-own] :is(.nb, .knob, .knob div) { color: #2c3340; }
+
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}}
 `;
 
@@ -369,14 +347,11 @@ document.querySelectorAll('.s-neu:not([data-started])').forEach(demo => {
 });
 
 (() => {
-  const form = document.querySelector('.lk'), field = document.querySelector('#lk-n'), say = document.querySelector('#lk-s'), sw = document.querySelector('.lk .sw'), stage = document.querySelector('.stage');
-  const on = () => sw.getAttribute('aria-checked') === 'true';
-  form.addEventListener('submit', e => { e.preventDefault(); const n = field.value.trim();
-    if (!n) { field.setAttribute('aria-invalid', 'true'); say.textContent = 'Type a name first.'; field.focus(); return; }
-    field.removeAttribute('aria-invalid'); say.textContent = 'Saved for ' + n + '. Reminders are ' + (on() ? 'on.' : 'off.'); });
-  sw.addEventListener('click', () => { sw.setAttribute('aria-checked', String(!on())); say.textContent = 'Reminders are ' + (on() ? 'on.' : 'off.'); });
-  // the buttons and links in the picture above belong to an example page
-  stage.addEventListener('click', e => { const b = e.target.closest('button:not([data-toggle]):not([role=switch]), a'); if (b) say.textContent = 'This is a part of the picture. Press the controls here.'; });
+  const all = s => [...document.querySelectorAll(s)], bs = all('.bar3 button'), say = document.querySelector('.bar3 p'), one = b => bs.forEach(x => x.setAttribute('aria-pressed', String(x === b)));
+  // a part that scrolls on a phone also scrolls with the arrow keys
+  const keys = (e, name) => { if (e.scrollWidth > e.clientWidth + 1 || e.scrollHeight > e.clientHeight + 1) { e.tabIndex = 0; e.setAttribute('role', 'region'); e.setAttribute('aria-label', name); } };
+  const st = document.querySelector('.s-neu'), lines = ["The buttons have the color of the page, and the shadows give them a shape.","The shadows no longer match the page. They look like white and grey smudges around the buttons."];
+  bs.forEach((b, i) => b.addEventListener('click', () => { one(b); if (i) st.dataset.own = i; else delete st.dataset.own; say.textContent = lines[i]; }));
 })();
 }
 

@@ -106,6 +106,8 @@ body{margin:0;background:var(--k-bg);color:var(--k-fg);font:400 16px/1.6 Figtree
 .s-esum .seg button,.s-lbl .seg button,.s-pwd .seg button,.s-fcs .seg button,.s-back .seg button { flex: 1; border: 0; border-left: 1px solid #c9ced8; background: #fff; color: #4a5160; padding: 5px 6px; font: 600 11px var(--body); }
 .s-esum .seg button:first-child,.s-lbl .seg button:first-child,.s-pwd .seg button:first-child,.s-fcs .seg button:first-child,.s-back .seg button:first-child { border-left: 0; }
 .s-esum .seg [aria-pressed="true"],.s-lbl .seg [aria-pressed="true"],.s-pwd .seg [aria-pressed="true"],.s-fcs .seg [aria-pressed="true"],.s-back .seg [aria-pressed="true"] { background: #1f2430; color: #fff; }
+.s-esum .seg button:focus-visible,.s-lbl .seg button:focus-visible,.s-pwd .seg button:focus-visible,.s-fcs .seg button:focus-visible,.s-back .seg button:focus-visible { outline: 2px solid #3557e0; outline-offset: -4px; }
+.s-esum .seg [aria-pressed="true"]:focus-visible,.s-lbl .seg [aria-pressed="true"]:focus-visible,.s-pwd .seg [aria-pressed="true"]:focus-visible,.s-fcs .seg [aria-pressed="true"]:focus-visible,.s-back .seg [aria-pressed="true"]:focus-visible { outline-color: #fff; }
 .s-dly .act,.s-rsv .act,.s-esum .act,.s-lbl .act,.s-pwd .act,.s-dbl .act,.s-inl .act,.s-fcs .act,.s-back .act { border: 1px solid #1f2430; background: #1f2430; color: #fff; border-radius: 6px; padding: 6px 12px; font: 600 12px var(--body); }
 .s-dly .ghost,.s-rsv .ghost,.s-fcs .ghost,.s-back .ghost { border: 1px solid #c9ced8; background: #fff; color: #1f2430; border-radius: 6px; padding: 5px 10px; font: 600 11px var(--body); }
 .s-fcs { display: grid; grid-template-rows: auto auto 1fr auto; gap: 0; }
@@ -118,6 +120,7 @@ body{margin:0;background:var(--k-bg);color:var(--k-fg);font:400 16px/1.6 Figtree
 .s-fcs .now { display: flex; justify-content: space-between; align-items: center; gap: 8px; padding-top: 8px; font-size: 11px; color: #5f6672; }
 .s-fcs .now b { color: #1f2430; }
 .s-fcs .now b.lost { color: #b3261e; }
+.s-fcs .vh { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
 
 </style>
 <style>
@@ -160,6 +163,7 @@ body{margin:0;background:var(--k-bg);color:var(--k-fg);font:400 16px/1.6 Figtree
     <p class="tip">Use Tab to reach a Delete button and press Enter.</p>
     <ul></ul>
     <div class="now"><span>Focus is on: <b>nothing yet</b></span><button class="ghost" type="button">Reset</button></div>
+    <span class="vh" role="status"></span>
   </div>
 
 </div>
@@ -167,7 +171,7 @@ body{margin:0;background:var(--k-bg);color:var(--k-fg);font:400 16px/1.6 Figtree
 <div><dt>Good for</dt><dd>Deletes, dialogs, inline edits and single-page apps.</dd></div>
 <div><dt>Watch out</dt><dd>Focus that moves on every update, instead of only after the person acts.</dd></div>
 <div><dt>Use something else when</dt><dd><ul><li>You only tell people something, and they stay where they are: <a href="/patterns/inlinestatus">Inline message vs toast</a></li><li>People cannot see the focus at all: <a href="/patterns/focus">Visible focus states</a></li></ul></dd></div>
-<div><dt>Make it work for everyone</dt><dd><ul><li>Say in text what happened, such as &quot;Invoice 1042 deleted&quot;. The new focus does not tell it. WCAG 2.2, Status Messages (4.1.3). The demo does not do this yet.</li></ul></dd></div>
+<div><dt>Make it work for everyone</dt><dd><ul><li>Say in text what happened, such as &quot;Invoice 1042 deleted&quot;. The new focus does not tell it. WCAG 2.2, Status Messages (4.1.3). The demo does this.</li></ul></dd></div>
 <div><dt>Based on</dt><dd>WAI-ARIA Authoring Practices, modal dialog pattern; Gatsby and Fable user testing of client-side routing (2019).</dd></div>
 <div><dt>Source</dt><dd>Platform guide, <a href="https://www.w3.org/WAI/ARIA/apg/patterns/dialog-modal/#:~:text=When%20a%20dialog%20closes%2C%20focus%20returns%20to%20the%20element%20that%20invoked%20the%20dialog">W3C, ARIA Authoring Practices, Dialog (Modal) Pattern</a>: “When a dialog closes, focus returns to the element that invoked the dialog”. It backs: “Good places are the next item or the button that opened the dialog”. Quote found on 24 Dec 2026.</dd></div>
 <div><dt>Browser support</dt><dd>Works in all major browsers (Baseline Widely available). Browsers support every web feature that the site found in this code.</dd></div>
@@ -189,7 +193,7 @@ Use something else when:
 - You only tell people something, and they stay where they are: Inline message vs toast
 - People cannot see the focus at all: Visible focus states
 Make it work for everyone:
-- Say in text what happened, such as &quot;Invoice 1042 deleted&quot;. The new focus does not tell it. WCAG 2.2, Status Messages (4.1.3). The demo does not do this yet.
+- Say in text what happened, such as &quot;Invoice 1042 deleted&quot;. The new focus does not tell it. WCAG 2.2, Status Messages (4.1.3). The demo does this.
 Based on: WAI-ARIA Authoring Practices, modal dialog pattern; Gatsby and Fable user testing of client-side routing (2019)
 Source: Platform guide, W3C, &quot;ARIA Authoring Practices, Dialog (Modal) Pattern&quot;: &quot;When a dialog closes, focus returns to the element that invoked the dialog&quot;. It backs: &quot;Good places are the next item or the button that opened the dialog&quot;. https://www.w3.org/WAI/ARIA/apg/patterns/dialog-modal/ (quote found on 24 Dec 2026)
 Browser support: Works in all major browsers (Baseline Widely available). Browsers support every web feature that the site found in this code.
@@ -216,6 +220,7 @@ Important: This code shows different versions to compare. Build &quot;Focus move
     &lt;p class=&quot;tip&quot;&gt;Use Tab to reach a Delete button and press Enter.&lt;/p&gt;
     &lt;ul&gt;&lt;/ul&gt;
     &lt;div class=&quot;now&quot;&gt;&lt;span&gt;Focus is on: &lt;b&gt;nothing yet&lt;/b&gt;&lt;/span&gt;&lt;button class=&quot;ghost&quot; type=&quot;button&quot;&gt;Reset&lt;/button&gt;&lt;/div&gt;
+    &lt;span class=&quot;vh&quot; role=&quot;status&quot;&gt;&lt;/span&gt;
   &lt;/div&gt;</code></pre></div>
 <div class="k-code"><div class="k-ch"><h3>CSS</h3><button type="button" class="k-btn" data-k-copy aria-label="Copy CSS">Copy</button></div><pre tabindex="0" role="region" aria-label="CSS"><code>:root { --body: &quot;Figtree&quot;,system-ui,sans-serif; }
 /* fonts used (all on Google Fonts): Figtree */
@@ -230,6 +235,8 @@ Important: This code shows different versions to compare. Build &quot;Focus move
 .s-esum .seg button,.s-lbl .seg button,.s-pwd .seg button,.s-fcs .seg button,.s-back .seg button { flex: 1; border: 0; border-left: 1px solid #c9ced8; background: #fff; color: #4a5160; padding: 5px 6px; font: 600 11px var(--body); }
 .s-esum .seg button:first-child,.s-lbl .seg button:first-child,.s-pwd .seg button:first-child,.s-fcs .seg button:first-child,.s-back .seg button:first-child { border-left: 0; }
 .s-esum .seg [aria-pressed=&quot;true&quot;],.s-lbl .seg [aria-pressed=&quot;true&quot;],.s-pwd .seg [aria-pressed=&quot;true&quot;],.s-fcs .seg [aria-pressed=&quot;true&quot;],.s-back .seg [aria-pressed=&quot;true&quot;] { background: #1f2430; color: #fff; }
+.s-esum .seg button:focus-visible,.s-lbl .seg button:focus-visible,.s-pwd .seg button:focus-visible,.s-fcs .seg button:focus-visible,.s-back .seg button:focus-visible { outline: 2px solid #3557e0; outline-offset: -4px; }
+.s-esum .seg [aria-pressed=&quot;true&quot;]:focus-visible,.s-lbl .seg [aria-pressed=&quot;true&quot;]:focus-visible,.s-pwd .seg [aria-pressed=&quot;true&quot;]:focus-visible,.s-fcs .seg [aria-pressed=&quot;true&quot;]:focus-visible,.s-back .seg [aria-pressed=&quot;true&quot;]:focus-visible { outline-color: #fff; }
 .s-dly .act,.s-rsv .act,.s-esum .act,.s-lbl .act,.s-pwd .act,.s-dbl .act,.s-inl .act,.s-fcs .act,.s-back .act { border: 1px solid #1f2430; background: #1f2430; color: #fff; border-radius: 6px; padding: 6px 12px; font: 600 12px var(--body); }
 .s-dly .ghost,.s-rsv .ghost,.s-fcs .ghost,.s-back .ghost { border: 1px solid #c9ced8; background: #fff; color: #1f2430; border-radius: 6px; padding: 5px 10px; font: 600 11px var(--body); }
 .s-fcs { display: grid; grid-template-rows: auto auto 1fr auto; gap: 0; }
@@ -241,7 +248,8 @@ Important: This code shows different versions to compare. Build &quot;Focus move
 .s-fcs .ghost:focus-visible,.s-fcs .act:focus-visible { outline: 3px solid #3557e0; outline-offset: 2px; }
 .s-fcs .now { display: flex; justify-content: space-between; align-items: center; gap: 8px; padding-top: 8px; font-size: 11px; color: #5f6672; }
 .s-fcs .now b { color: #1f2430; }
-.s-fcs .now b.lost { color: #b3261e; }</code></pre></div>
+.s-fcs .now b.lost { color: #b3261e; }
+.s-fcs .vh { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }</code></pre></div>
 <div class="k-code"><div class="k-ch"><h3>JavaScript</h3><button type="button" class="k-btn" data-k-copy aria-label="Copy JavaScript">Copy</button></div><pre tabindex="0" role="region" aria-label="JavaScript"><code>document.querySelectorAll('.s-fcs:not([data-started])').forEach(demo =&gt; {
   demo.dataset.started = '';
   const $ = (s, r = demo) =&gt; r.querySelector(s), $$ = (s, r = demo) =&gt; [...r.querySelectorAll(s)];
@@ -252,7 +260,7 @@ Important: This code shows different versions to compare. Build &quot;Focus move
     const ul = $('ul', st), now = $('.now b', st); let mode = 'lost';
     const reset = () =&gt; { ul.innerHTML = ['Invoice 1042', 'Invoice 1041', 'Invoice 1040', 'Invoice 1039'].map(n =&gt; `&lt;li&gt;&lt;span&gt;${n}&lt;/span&gt;&lt;button class=&quot;ghost&quot; type=&quot;button&quot; aria-label=&quot;Delete ${n}&quot;&gt;Delete&lt;/button&gt;&lt;/li&gt;`).join(''); now.textContent = 'nothing yet'; now.className = ''; };
     const where = () =&gt; { const a = document.activeElement; if (a &amp;&amp; st.contains(a)) { now.textContent = a.getAttribute('aria-label') || a.textContent; now.className = ''; } else { now.textContent = 'the page (lost)'; now.className = 'lost'; } };
-    ul.addEventListener('click', e =&gt; { const b = e.target.closest('button'); if (!b || e.detail &gt; 1) return; const li = b.closest('li'), next = li.nextElementSibling || li.previousElementSibling; li.remove();
+    ul.addEventListener('click', e =&gt; { const b = e.target.closest('button'); if (!b || e.detail &gt; 1) return; const li = b.closest('li'), next = li.nextElementSibling || li.previousElementSibling; $('[role=status]', st).textContent = $('span', li).textContent + ' deleted'; li.remove();
       if (mode === 'kept' &amp;&amp; next) $('button', next).focus(); else b.blur(); setTimeout(where, 30); });
     st.addEventListener('focusin', where);
     $$('.seg button', st).forEach(b =&gt; b.addEventListener('click', () =&gt; { mode = b.dataset.m; $$('.seg button', st).forEach(x =&gt; x.setAttribute('aria-pressed', x === b)); reset(); }));
@@ -274,7 +282,7 @@ export default function App() {
 <div class="k-code"><div class="k-ch"><h3>focusafter.tsx</h3><button type="button" class="k-btn" data-k-copy aria-label="Copy focusafter.tsx">Copy</button></div><pre tabindex="0" role="region" aria-label="focusafter.tsx"><code>// Focus after actions, from kindofui: https://kindofui.vercel.app/patterns/focusafter
 // SPDX-License-Identifier: MIT-0
 'use client';
-import { useEffect, useRef } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import type { ComponentProps, ReactNode } from 'react';
 import './focusafter.css';
 
@@ -287,22 +295,26 @@ export type DeletableListProps = Omit&lt;ComponentProps&lt;'div'&gt;, 'children'
   deleteLabel?: string;
   /** Stands in the place of the list when nothing is left, and then gets the focus. */
   empty?: ReactNode;
+  /** The text for the status line that the eye does not see. */
+  deletedText?: (item: DeletableItem) =&gt; string;
 };
 
 /** A list with a Delete button on each line. After a delete, the focus goes to the next Delete button and not to the top of the page. */
-export function DeletableList({ items, onDelete, deleteLabel = 'Delete', empty = 'Nothing is left.', className = '', ...rest }: DeletableListProps) {
+export function DeletableList({ items, onDelete, deleteLabel = 'Delete', empty = 'Nothing is left.', deletedText = x =&gt; `${x.name} deleted`, className = '', ...rest }: DeletableListProps) {
   const box = useRef&lt;HTMLDivElement&gt;(null);
-  const deleted = useRef&lt;{ id: string; at: number } | null&gt;(null);
+  const deleted = useRef&lt;{ item: DeletableItem; at: number } | null&gt;(null);
+  const [said, setSaid] = useState('');
 
   useEffect(() =&gt; {
     const was = deleted.current;
-    if (!was || items.some(x =&gt; x.id === was.id)) return;
+    if (!was || items.some(x =&gt; x.id === was.item.id)) return;
     deleted.current = null;
+    setSaid(deletedText(was.item));
     // A person who went to another place in the meantime stays there.
     if (document.activeElement !== document.body &amp;&amp; !box.current?.contains(document.activeElement)) return;
     const buttons = box.current?.querySelectorAll&lt;HTMLElement&gt;('li button');
     (buttons?.[Math.min(was.at, buttons.length - 1)] ?? box.current?.querySelector&lt;HTMLElement&gt;('.none'))?.focus();
-  }, [items]);
+  }, [items, deletedText]);
 
   return (
     &lt;div {...rest} ref={box} className={`kui-focusafter ${className}`.trim()}&gt;
@@ -312,11 +324,12 @@ export function DeletableList({ items, onDelete, deleteLabel = 'Delete', empty =
             &lt;li key={x.id}&gt;
               &lt;span&gt;{x.name}&lt;/span&gt;
               {/* The second press of a double click must not delete the next line. */}
-              &lt;button type=&quot;button&quot; className=&quot;ghost&quot; aria-label={`${deleteLabel} ${x.name}`} onClick={e =&gt; { if (e.detail &gt; 1) return; deleted.current = { id: x.id, at }; onDelete(x); }}&gt;{deleteLabel}&lt;/button&gt;
+              &lt;button type=&quot;button&quot; className=&quot;ghost&quot; aria-label={`${deleteLabel} ${x.name}`} onClick={e =&gt; { if (e.detail &gt; 1) return; deleted.current = { item: x, at }; onDelete(x); }}&gt;{deleteLabel}&lt;/button&gt;
             &lt;/li&gt;
           ))}
         &lt;/ul&gt;
       )}
+      &lt;span className=&quot;vh&quot; role=&quot;status&quot;&gt;{said}&lt;/span&gt;
     &lt;/div&gt;
   );
 }</code></pre></div>
@@ -332,6 +345,7 @@ export function DeletableList({ items, onDelete, deleteLabel = 'Delete', empty =
 .kui-focusafter li { display: flex; justify-content: space-between; align-items: center; gap: 8px; padding: 6px 9px; border-top: 1px solid #eef0f3; font-size: 12px; }
 .kui-focusafter li:first-child { border-top: 0; }
 .kui-focusafter .ghost:focus-visible { outline: 3px solid #3557e0; outline-offset: 2px; }
+.kui-focusafter .vh { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
 .kui-focusafter .none { margin: 0; color: #5f6672; }
 .kui-focusafter .none:focus-visible { outline: 3px solid #3557e0; outline-offset: 2px; }</code></pre></div>
 <p>This is a React 19 component with TypeScript types. It uses only React and plain CSS. The files are yours, so you can change them.</p>
@@ -362,7 +376,7 @@ document.querySelectorAll('.s-fcs:not([data-started])').forEach(demo => {
     const ul = $('ul', st), now = $('.now b', st); let mode = 'lost';
     const reset = () => { ul.innerHTML = ['Invoice 1042', 'Invoice 1041', 'Invoice 1040', 'Invoice 1039'].map(n => `<li><span>${n}</span><button class="ghost" type="button" aria-label="Delete ${n}">Delete</button></li>`).join(''); now.textContent = 'nothing yet'; now.className = ''; };
     const where = () => { const a = document.activeElement; if (a && st.contains(a)) { now.textContent = a.getAttribute('aria-label') || a.textContent; now.className = ''; } else { now.textContent = 'the page (lost)'; now.className = 'lost'; } };
-    ul.addEventListener('click', e => { const b = e.target.closest('button'); if (!b || e.detail > 1) return; const li = b.closest('li'), next = li.nextElementSibling || li.previousElementSibling; li.remove();
+    ul.addEventListener('click', e => { const b = e.target.closest('button'); if (!b || e.detail > 1) return; const li = b.closest('li'), next = li.nextElementSibling || li.previousElementSibling; $('[role=status]', st).textContent = $('span', li).textContent + ' deleted'; li.remove();
       if (mode === 'kept' && next) $('button', next).focus(); else b.blur(); setTimeout(where, 30); });
     st.addEventListener('focusin', where);
     $$('.seg button', st).forEach(b => b.addEventListener('click', () => { mode = b.dataset.m; $$('.seg button', st).forEach(x => x.setAttribute('aria-pressed', x === b)); reset(); }));
@@ -379,7 +393,7 @@ function breakBar(stage, id, code) {
   const root = document.createElement('div'); root.className = 'brk'; root.innerHTML = '<div class="brk-bar"><button type="button" class="brk-open" aria-expanded="false">Break it</button></div><p class="brk-say" role="status">Put this demo under stress. The result is measured here, in your browser.</p>';
   const open = root.querySelector('button'), line = root.querySelector('p'); let tool = null, menu = null;
   const load = () => window.kuiBreakIt ? 0 : new Promise((ok, no) => { const s = document.createElement('script'); s.src = '/patterns/break-it.js'; s.onload = ok; s.onerror = () => { s.remove(); no(); }; document.head.append(s); });
-  open.addEventListener('click', async () => { if (!tool) { try { await load(); } catch (_) { root.classList.remove('brk-two'); line.textContent = 'This tool did not load. Check the network, then press the button again.'; return; } root.classList.toggle('brk-two', !!menu); tool = tool || window.kuiBreakIt(stage, id, code, root); } tool(open.ariaExpanded !== 'true'); });
+  open.addEventListener('click', async () => { if (!tool) { try { await load(); } catch (_) { root.classList.remove('brk-two'); line.textContent = 'This tool did not load. Check the network, then press the button again.'; return; } root.classList.toggle('brk-two', !!menu); tool = tool || window.kuiBreakIt(stage, id, () => { const c = code(); return { ...c, css: c.css.replace(/@media \(prefers-reduced-transparency:[^{]*\{[\s\S]*?\n\}\n?/g, '') }; }, root); } tool(open.ariaExpanded !== 'true'); });
   return on => { if (!on) { if (tool) tool(false); if (menu) stage.after(menu); root.remove(); return; }
     menu = stage.parentNode.querySelector('.state-menu'); stage.after(root); if (!menu) return; root.prepend(menu); root.classList.add('brk-two');
     /* "Long text" is in this bar, where it works together with the other stresses. The State menu keeps it in the code and in the prompt */

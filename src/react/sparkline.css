@@ -1,0 +1,5 @@
+@root { .s-cht: gone; .s-cha: gone; }
+.kui-sparkline { min-height: drop; padding: drop; }
+.kui-sparkline .sp path { stroke-linecap: round; }
+.kui-sparkline .ti .none { font-size: 14px; font-weight: 400; color: var(--soft); }
+.kui-sparkline .all .n { white-space: normal; }

@@ -18,7 +18,7 @@ export default function App() {
 
   return (
     <>
-      <InfiniteList label="Notes" style={{ height: 200 }} items={notes.slice(0, count)} itemKey={n => n.id} loading={loading} end={count === notes.length} onMore={() => setLoading(true)}
+      <InfiniteList label="Notes" style={{ height: 200 }} items={notes.slice(0, count)} itemKey={n => n.id} total={notes.length} loading={loading} end={count === notes.length} onMore={() => setLoading(true)}
         note={loading ? 'Loading…' : count === notes.length ? 'All 30 notes are here' : '↓ scroll for more'}>{n => `#${n.id} ${n.title}`}</InfiniteList>
       <br />
       <ul style={{ margin: 0, paddingLeft: 18, fontSize: 12 }}>{notes.slice(page * 5 - 5, page * 5).map(n => <li key={n.id}>{n.title}</li>)}</ul>

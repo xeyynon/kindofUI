@@ -166,6 +166,8 @@ Copy and adapt the code. Most of the CSS applies only to this demo. Your page sh
 .s-charttable :is(th,td) { padding: 4px 0; border-top: 1px solid var(--grid); font-weight: 400; text-align: right; font-variant-numeric: tabular-nums; }
 .s-charttable tr>:first-child { text-align: left; }
 .s-charttable thead th { border: 0; font-size: 12px; color: var(--soft); }
+.s-charttable .dr .b { stroke-dasharray: 6 4; }
+.s-charttable .key .b { background: linear-gradient(90deg,var(--c2) 5px,transparent 0 7px,var(--c2) 0); }
 @container (max-width:14em) {
   .s-chb .o { display: none; }
   .s-chb .z { transform: translateX(-80%); }

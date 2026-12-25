@@ -13,6 +13,7 @@ Lots of white space, one or two colors and only the elements the task needs. Hie
   - The brand must be loud: [Neo-brutalism](neobrutal.md)
 - **Make it work for everyone:**
   - Keep the underline or another clear sign on links, because the page has little else to show them. WCAG 2.2, Use of Color (1.4.1). The demo does this.
+- **Lowest text contrast in this demo:** 5 to 1 (rule: 4.5). Measured with nothing pressed, at 1280 and 390 px, in Chromium 158 on Windows, 25 December 2026.
 - **Seen in:** Google Search, Notion, Apple, Muji
 - **Source (study):** [Nielsen Norman Group, The Characteristics of Minimalism in Web Design](https://www.nngroup.com/articles/characteristics-minimalism/#:~:text=flat%20design%2C%20limited%20color%20schemes%2C%20few%20UI%20elements%2C%20use%20of%20negative%20space): "flat design, limited color schemes, few UI elements, use of negative space". It backs: "Lots of white space, one or two colors and only the elements the task needs". It comes from a review of 112 minimalist websites. It describes the look. The advice is our opinion. Quote found on 2026-12-24.
 - **Browser support:** Works in all major browsers (Baseline Widely available). Browsers support every web feature that the site found in this code.
@@ -29,6 +30,7 @@ Use something else when:
 - The brand must be loud: Neo-brutalism
 Make it work for everyone:
 - Keep the underline or another clear sign on links, because the page has little else to show them. WCAG 2.2, Use of Color (1.4.1). The demo does this.
+Lowest text contrast in this demo: 5 to 1 (rule: 4.5). Measured with nothing pressed, at 1280 and 390 px, in Chromium 158 on Windows, 25 December 2026.
 Seen in: Google Search, Notion, Apple, Muji
 Source: Study, Nielsen Norman Group, "The Characteristics of Minimalism in Web Design": "flat design, limited color schemes, few UI elements, use of negative space". It backs: "Lots of white space, one or two colors and only the elements the task needs". It comes from a review of 112 minimalist websites. It describes the look. The advice is our opinion. https://www.nngroup.com/articles/characteristics-minimalism/ (quote found on 24 Dec 2026)
 Browser support: Works in all major browsers (Baseline Widely available). Browsers support every web feature that the site found in this code.
@@ -53,7 +55,7 @@ Copy and adapt the code. Most of the CSS applies only to this demo. Your page sh
 ```html
 <div class="stage s-min">
     <small>Notes</small>
-    <h4 role="none">Write less.<br>Mean more.</h4>
+    <h4>Write less.<br>Mean more.</h4>
     <p>A blank page, a blinking cursor and nothing else in your way.</p>
     <a href="#minimal">Start writing →</a>
   </div>

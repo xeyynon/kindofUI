@@ -112,6 +112,7 @@ body{margin:0;background:var(--k-bg);color:var(--k-fg);font:400 16px/1.6 Figtree
 .s-micro .cp { border: 0; background: #111827; color: #fff; border-radius: 8px; padding: 9px 16px; min-width: 110px; transition: background .2s; }
 .s-micro .cp.ok { background: #15803d; }
 .s-micro figure { margin: 0; display: grid; gap: 8px; justify-items: center; font: 11px var(--mono); color: #6e6e6e; }
+.s-micro .vh { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
 @keyframes pop {
   40%{transform:scale(1.45)}
 }
@@ -154,7 +155,7 @@ body{margin:0;background:var(--k-bg);color:var(--k-fg);font:400 16px/1.6 Figtree
 <div class="stage s-micro">
     <figure><button class="like" id="like" aria-pressed="false"><svg viewBox="0 0 24 24" role="img" aria-label="Like"><path d="M12 21s-7-4.5-9.5-9A5.5 5.5 0 0 1 12 6a5.5 5.5 0 0 1 9.5 6c-2.5 4.5-9.5 9-9.5 9z"></path></svg><span id="like-n">128</span></button><figcaption>Like</figcaption></figure>
     <figure><button class="tg" aria-pressed="false" aria-label="Notifications" data-toggle></button><figcaption>Toggle</figcaption></figure>
-    <figure><button class="cp" id="copy">Copy link</button><figcaption>Feedback</figcaption></figure>
+    <figure><button class="cp" id="copy">Copy link</button><span class="vh" role="status"></span><figcaption>Feedback</figcaption></figure>
   </div>
 
 </div>
@@ -162,7 +163,7 @@ body{margin:0;background:var(--k-bg);color:var(--k-fg);font:400 16px/1.6 Figtree
 <div><dt>Good for</dt><dd>Confirmation of actions, and a little delight.</dd></div>
 <div><dt>Watch out</dt><dd>Slow or flashy effects that delay the task.</dd></div>
 <div><dt>Use something else when</dt><dd><ul><li>The action can fail, or the result needs words: <a href="/patterns/inlinestatus">Inline message vs toast</a></li><li>The wait is longer than about one second: <a href="/patterns/loaders">Loaders &amp; progress</a></li></ul></dd></div>
-<div><dt>Make it work for everyone</dt><dd><ul><li>When the text changes to &quot;Copied&quot;, tell screen readers too. WCAG 2.2, Status Messages (4.1.3). The demo does not do this yet.</li><li>Give the heart a name, such as &quot;Like&quot;. A number alone does not say what the button does. WCAG 2.2, Name, Role, Value (4.1.2). The demo does not do this yet.</li></ul></dd></div>
+<div><dt>Make it work for everyone</dt><dd><ul><li>When the text changes to &quot;Copied&quot;, tell screen readers too. WCAG 2.2, Status Messages (4.1.3). The demo does this.</li><li>Give the heart a name, such as &quot;Like&quot;. A number alone does not say what the button does. WCAG 2.2, Name, Role, Value (4.1.2). The demo does this.</li></ul></dd></div>
 <div><dt>Seen in</dt><dd>Twitter/X like, iOS switches, Stripe copy buttons.</dd></div>
 <div><dt>Use it in a real product</dt><dd><a href="https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Properties/position" target="_blank" rel="noopener noreferrer">MDN Web Docs<span class="k-sr"> (opens in a new tab)</span></a>. Press Copy on a code example. Checked on 2026-12-24.</dd></div>
 <div><dt>Source</dt><dd>Expert advice, <a href="https://www.nngroup.com/articles/microinteractions/#:~:text=Microinteractions%20provide%20feedback%20to%20the%20user">Nielsen Norman Group, Microinteractions in User Experience</a>: “Microinteractions provide feedback to the user”. It backs: “Small animations that confirm an action happened”. Quote found on 24 Dec 2026.</dd></div>
@@ -178,8 +179,8 @@ Use something else when:
 - The action can fail, or the result needs words: Inline message vs toast
 - The wait is longer than about one second: Loaders &amp; progress
 Make it work for everyone:
-- When the text changes to &quot;Copied&quot;, tell screen readers too. WCAG 2.2, Status Messages (4.1.3). The demo does not do this yet.
-- Give the heart a name, such as &quot;Like&quot;. A number alone does not say what the button does. WCAG 2.2, Name, Role, Value (4.1.2). The demo does not do this yet.
+- When the text changes to &quot;Copied&quot;, tell screen readers too. WCAG 2.2, Status Messages (4.1.3). The demo does this.
+- Give the heart a name, such as &quot;Like&quot;. A number alone does not say what the button does. WCAG 2.2, Name, Role, Value (4.1.2). The demo does this.
 Seen in: Twitter/X like, iOS switches, Stripe copy buttons
 Source: Expert advice, Nielsen Norman Group, &quot;Microinteractions in User Experience&quot;: &quot;Microinteractions provide feedback to the user&quot;. It backs: &quot;Small animations that confirm an action happened&quot;. https://www.nngroup.com/articles/microinteractions/ (quote found on 24 Dec 2026)
 Browser support: Works in all major browsers (Baseline Widely available). Browsers support every web feature that the site found in this code.
@@ -200,7 +201,7 @@ Use the kindofui reference code below for the look and behaviour. Adapt it to my
 <div class="k-code"><div class="k-ch"><h3>HTML</h3><button type="button" class="k-btn" data-k-copy aria-label="Copy HTML">Copy</button></div><pre tabindex="0" role="region" aria-label="HTML"><code>&lt;div class=&quot;stage s-micro&quot;&gt;
     &lt;figure&gt;&lt;button class=&quot;like&quot; id=&quot;like&quot; aria-pressed=&quot;false&quot;&gt;&lt;svg viewBox=&quot;0 0 24 24&quot; role=&quot;img&quot; aria-label=&quot;Like&quot;&gt;&lt;path d=&quot;M12 21s-7-4.5-9.5-9A5.5 5.5 0 0 1 12 6a5.5 5.5 0 0 1 9.5 6c-2.5 4.5-9.5 9-9.5 9z&quot;&gt;&lt;/path&gt;&lt;/svg&gt;&lt;span id=&quot;like-n&quot;&gt;128&lt;/span&gt;&lt;/button&gt;&lt;figcaption&gt;Like&lt;/figcaption&gt;&lt;/figure&gt;
     &lt;figure&gt;&lt;button class=&quot;tg&quot; aria-pressed=&quot;false&quot; aria-label=&quot;Notifications&quot; data-toggle&gt;&lt;/button&gt;&lt;figcaption&gt;Toggle&lt;/figcaption&gt;&lt;/figure&gt;
-    &lt;figure&gt;&lt;button class=&quot;cp&quot; id=&quot;copy&quot;&gt;Copy link&lt;/button&gt;&lt;figcaption&gt;Feedback&lt;/figcaption&gt;&lt;/figure&gt;
+    &lt;figure&gt;&lt;button class=&quot;cp&quot; id=&quot;copy&quot;&gt;Copy link&lt;/button&gt;&lt;span class=&quot;vh&quot; role=&quot;status&quot;&gt;&lt;/span&gt;&lt;figcaption&gt;Feedback&lt;/figcaption&gt;&lt;/figure&gt;
   &lt;/div&gt;</code></pre></div>
 <div class="k-code"><div class="k-ch"><h3>CSS</h3><button type="button" class="k-btn" data-k-copy aria-label="Copy CSS">Copy</button></div><pre tabindex="0" role="region" aria-label="CSS"><code>:root { --mono: &quot;JetBrains Mono&quot;,ui-monospace,monospace; }
 /* fonts used (all on Google Fonts): JetBrains Mono */
@@ -221,6 +222,7 @@ Use the kindofui reference code below for the look and behaviour. Adapt it to my
 .s-micro .cp { border: 0; background: #111827; color: #fff; border-radius: 8px; padding: 9px 16px; min-width: 110px; transition: background .2s; }
 .s-micro .cp.ok { background: #15803d; }
 .s-micro figure { margin: 0; display: grid; gap: 8px; justify-items: center; font: 11px var(--mono); color: #6e6e6e; }
+.s-micro .vh { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
 @keyframes pop {
   40%{transform:scale(1.45)}
 }</code></pre></div>
@@ -240,7 +242,7 @@ Use the kindofui reference code below for the look and behaviour. Adapt it to my
   const like=$('#like'),ln=$('#like-n');
   like.addEventListener('click',()=&gt;{const on=!like.classList.contains('on');like.classList.toggle('on',on);like.setAttribute('aria-pressed',on);ln.textContent=128+(on?1:0)});
   const cp=$('#copy');
-  cp.addEventListener('click',()=&gt;{try{navigator.clipboard&amp;&amp;navigator.clipboard.writeText('https://suryapratik.vercel.app/').catch(()=&gt;{})}catch(e){}cp.textContent='Copied ✓';cp.classList.add('ok');setTimeout(()=&gt;{cp.textContent='Copy link';cp.classList.remove('ok')},1500)});
+  cp.addEventListener('click',()=&gt;{try{navigator.clipboard&amp;&amp;navigator.clipboard.writeText('https://suryapratik.vercel.app/').catch(()=&gt;{})}catch(e){}cp.textContent='Copied ✓';cp.nextElementSibling.textContent='Link copied';cp.classList.add('ok');setTimeout(()=&gt;{cp.textContent='Copy link';cp.nextElementSibling.textContent='';cp.classList.remove('ok')},1500)});
 });</code></pre></div>
 </div>
 <div data-k-fw="React" hidden>
@@ -383,7 +385,7 @@ document.querySelectorAll('.s-micro:not([data-started])').forEach(demo => {
   const like=$('#like'),ln=$('#like-n');
   like.addEventListener('click',()=>{const on=!like.classList.contains('on');like.classList.toggle('on',on);like.setAttribute('aria-pressed',on);ln.textContent=128+(on?1:0)});
   const cp=$('#copy');
-  cp.addEventListener('click',()=>{try{navigator.clipboard&&navigator.clipboard.writeText('https://suryapratik.vercel.app/').catch(()=>{})}catch(e){}cp.textContent='Copied ✓';cp.classList.add('ok');setTimeout(()=>{cp.textContent='Copy link';cp.classList.remove('ok')},1500)});
+  cp.addEventListener('click',()=>{try{navigator.clipboard&&navigator.clipboard.writeText('https://suryapratik.vercel.app/').catch(()=>{})}catch(e){}cp.textContent='Copied ✓';cp.nextElementSibling.textContent='Link copied';cp.classList.add('ok');setTimeout(()=>{cp.textContent='Copy link';cp.nextElementSibling.textContent='';cp.classList.remove('ok')},1500)});
 });
 </script>
 <script>
@@ -395,7 +397,7 @@ function breakBar(stage, id, code) {
   const root = document.createElement('div'); root.className = 'brk'; root.innerHTML = '<div class="brk-bar"><button type="button" class="brk-open" aria-expanded="false">Break it</button></div><p class="brk-say" role="status">Put this demo under stress. The result is measured here, in your browser.</p>';
   const open = root.querySelector('button'), line = root.querySelector('p'); let tool = null, menu = null;
   const load = () => window.kuiBreakIt ? 0 : new Promise((ok, no) => { const s = document.createElement('script'); s.src = '/patterns/break-it.js'; s.onload = ok; s.onerror = () => { s.remove(); no(); }; document.head.append(s); });
-  open.addEventListener('click', async () => { if (!tool) { try { await load(); } catch (_) { root.classList.remove('brk-two'); line.textContent = 'This tool did not load. Check the network, then press the button again.'; return; } root.classList.toggle('brk-two', !!menu); tool = tool || window.kuiBreakIt(stage, id, code, root); } tool(open.ariaExpanded !== 'true'); });
+  open.addEventListener('click', async () => { if (!tool) { try { await load(); } catch (_) { root.classList.remove('brk-two'); line.textContent = 'This tool did not load. Check the network, then press the button again.'; return; } root.classList.toggle('brk-two', !!menu); tool = tool || window.kuiBreakIt(stage, id, () => { const c = code(); return { ...c, css: c.css.replace(/@media \(prefers-reduced-transparency:[^{]*\{[\s\S]*?\n\}\n?/g, '') }; }, root); } tool(open.ariaExpanded !== 'true'); });
   return on => { if (!on) { if (tool) tool(false); if (menu) stage.after(menu); root.remove(); return; }
     menu = stage.parentNode.querySelector('.state-menu'); stage.after(root); if (!menu) return; root.prepend(menu); root.classList.add('brk-two');
     /* "Long text" is in this bar, where it works together with the other stresses. The State menu keeps it in the code and in the prompt */

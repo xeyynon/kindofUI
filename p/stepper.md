@@ -13,7 +13,7 @@ A stepper breaks a long task into ordered steps and shows progress.
   - People can take the parts in any order: [Tabs & segmented control](tabs.md)
   - The steps happened already: [Timeline](timeline.md)
 - **Make it work for everyone:**
-  - Move the focus to the new step, or tell screen readers its name and number. WCAG 2.2, Focus Order (2.4.3) and Status Messages (4.1.3). The demo does not do this yet.
+  - Move the focus to the new step, or tell screen readers its name and number. WCAG 2.2, Focus Order (2.4.3) and Status Messages (4.1.3). The demo does this.
   - Do not ask again for something that people entered in an earlier step. WCAG 2.2, Redundant Entry (3.3.7).
 - **Based on:** Baymard, progress indicators in checkout; NN/g on wizards
 - **Source (platform guide):** [U.S. Web Design System, Step indicator](https://designsystem.digital.gov/components/step-indicator/#:~:text=If%20a%20form%20or%20process%20has%20fewer%20than%20three%20sections): "If a form or process has fewer than three sections, don’t use a step indicator." It backs this warning: "Short forms that fit on one screen". Quote found on 2026-12-24.
@@ -31,7 +31,7 @@ Use something else when:
 - People can take the parts in any order: Tabs & segmented control
 - The steps happened already: Timeline
 Make it work for everyone:
-- Move the focus to the new step, or tell screen readers its name and number. WCAG 2.2, Focus Order (2.4.3) and Status Messages (4.1.3). The demo does not do this yet.
+- Move the focus to the new step, or tell screen readers its name and number. WCAG 2.2, Focus Order (2.4.3) and Status Messages (4.1.3). The demo does this.
 - Do not ask again for something that people entered in an earlier step. WCAG 2.2, Redundant Entry (3.3.7).
 Based on: Baymard, progress indicators in checkout; NN/g on wizards
 Source: Platform guide, U.S. Web Design System, "Step indicator": "If a form or process has fewer than three sections, don’t use a step indicator." It backs this warning: "Short forms that fit on one screen". https://designsystem.digital.gov/components/step-indicator/ (quote found on 24 Dec 2026)
@@ -58,6 +58,7 @@ Copy and adapt the code. The CSS applies only to this demo. It does not change t
 <div class="stage s-step" id="stp">
     <ol><li><i>1</i>Cart</li><li><i>2</i>Address</li><li><i>3</i>Payment</li><li><i>4</i>Done</li></ol>
     <div class="pane" id="stp-pane"></div>
+    <span class="vh" id="stp-say" role="status"></span>
     <div class="acts"><button id="stp-back">Back</button><button class="pri" id="stp-next">Next</button></div>
   </div>
 ```
@@ -84,6 +85,7 @@ Copy and adapt the code. The CSS applies only to this demo. It does not change t
 .s-step .acts button { border: 1px solid #cfd5de; background: #fff; border-radius: 6px; padding: 6px 14px; }
 .s-step .acts button.pri { background: #3557e0; border-color: #3557e0; color: #fff; }
 .s-step .acts button:disabled { opacity: .4; cursor: default; }
+.s-step .vh { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
 ```
 
 ### JavaScript
@@ -101,7 +103,7 @@ document.querySelectorAll('.s-step:not([data-started])').forEach(demo => {
   // stepper
   const sp=['Cart: 2 items · ₹1,840','Deliver to: 14 MG Road, Pune 411001','Pay with: UPI · name@okbank','Order placed. Arriving Thursday.'];
   let si=1;const sli=$$('#stp li'),pane=$('#stp-pane'),bk=$('#stp-back'),nx=$('#stp-next');
-  function rs(){sli.forEach((l,i)=>{l.className=i<si?'done':i===si?'cur':'';l.querySelector('i').textContent=i<si?'✓':i+1});pane.textContent=sp[si];bk.disabled=si===0;nx.textContent=si===3?'Start over':si===2?'Place order':'Next'}
-  nx.addEventListener('click',e=>{if(e.detail>1)return;si=si===3?0:si+1;rs()});bk.addEventListener('click',e=>{if(e.detail>1)return;if(si>0){si--;rs();if(!si)nx.focus()}});rs();
+  function rs(say){sli.forEach((l,i)=>{l.className=i<si?'done':i===si?'cur':'';if(i===si)l.setAttribute('aria-current','step');else l.removeAttribute('aria-current');l.querySelector('i').textContent=i<si?'✓':i+1});pane.textContent=sp[si];if(say)$('#stp-say').textContent=`Step ${si+1} of ${sp.length}, ${sli[si].lastChild.textContent}. ${sp[si]}`;bk.disabled=si===0;nx.textContent=si===3?'Start over':si===2?'Place order':'Next'}
+  nx.addEventListener('click',e=>{if(e.detail>1)return;si=si===3?0:si+1;rs(true)});bk.addEventListener('click',e=>{if(e.detail>1)return;if(si>0){si--;rs(true);if(!si)nx.focus()}});rs();
 });
 ```

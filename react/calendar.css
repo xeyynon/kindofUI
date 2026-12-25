@@ -1,0 +1,25 @@
+/* Calendar view, from kindofui: https://kindofui.vercel.app/patterns/calendar
+   SPDX-License-Identifier: MIT-0 */
+.kui-calendar, .kui-calendar *, .kui-calendar *::before, .kui-calendar *::after { box-sizing: border-box; }
+.kui-calendar { position: relative; font: 15px/1.55 system-ui, sans-serif; color-scheme: light; height: auto; background: #fff; color: #1f2430; font-size: 13px; overflow-wrap: anywhere; display: flex; flex-wrap: wrap; align-content: flex-start; gap: 8px 20px; }
+.kui-calendar button { font: inherit; cursor: pointer; }
+.kui-calendar .mo { flex: 1 1 260px; max-width: 340px; }
+.kui-calendar .mo .hd { display: flex; align-items: center; gap: 4px; }
+.kui-calendar .hd b { flex: 1; font-size: 15px; }
+.kui-calendar .hd button { width: 30px; height: 30px; padding: 0; display: grid; place-items: center; border: 0; border-radius: 6px; background: none; color: #1f2430; cursor: pointer; }
+.kui-calendar .hd button:hover { background: #eef1f6; }
+.kui-calendar .hd svg { width: 16px; height: 16px; }
+.kui-calendar table { width: 100%; border-collapse: collapse; table-layout: fixed; text-align: center; }
+.kui-calendar th { padding: 2px 0; font-size: 12px; font-weight: 500; color: #5b6475; }
+.kui-calendar td { position: relative; height: 29px; padding: 0 0 5px; border-radius: 6px; font-variant-numeric: tabular-nums; overflow-wrap: normal; }
+.kui-calendar td[tabindex] { cursor: pointer; }
+.kui-calendar td[tabindex]:hover { background: #eef1f6; }
+.kui-calendar td[aria-selected="true"], .kui-calendar td[aria-selected="true"]:hover { background: #1f2430; color: #fff; }
+.kui-calendar td:focus-visible { outline-offset: 1px; }
+.kui-calendar td[aria-current] { font-weight: 700; text-decoration: underline; text-underline-offset: 2px; }
+.kui-calendar td i { position: absolute; bottom: 3px; left: calc(50% - 7px); width: 14px; height: 3px; border-radius: 2px; background: #0f766e; }
+.kui-calendar td[aria-selected="true"] i { background: #7fd6cb; }
+.kui-calendar .ag { flex: 1 1 150px; min-height: 50px; padding-top: 5px; }
+.kui-calendar .ag li { display: flex; flex-wrap: wrap; gap: 0 10px; margin-top: 6px; }
+.kui-calendar .ag time { color: #475063; font-variant-numeric: tabular-nums; }
+.kui-calendar ul { margin: 0; padding: 0; list-style: none; }

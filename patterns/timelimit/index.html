@@ -283,15 +283,127 @@ Real key presses in Chromium 158 on Windows, 25 December 2026. Not tested: other
 });</code></pre></div>
 </div>
 <div data-k-fw="React" hidden>
-<p>This card has no React component yet. The file below is a custom element, and you can use it in a React app.</p>
-<div class="k-code"><div class="k-ch"><h3>Install</h3><button type="button" class="k-btn" data-k-copy aria-label="Copy Install">Copy</button></div><pre tabindex="0" role="region" aria-label="Install" class="k-wrap"><code>npx shadcn add https://kindofui.vercel.app/r/timelimit.json</code></pre></div>
-<p>Run the command in the folder of your project. It adds one file: <code>src/kindofui/timelimit.js</code>. <a href="/parts/timelimit.js" download>Or download the file.</a></p>
-<div class="k-code"><div class="k-ch"><h3>Use in React</h3><button type="button" class="k-btn" data-k-copy aria-label="Copy Use in React">Copy</button></div><pre tabindex="0" role="region" aria-label="Use in React" class="k-wrap"><code>import './kindofui/timelimit.js';
+<div class="k-code"><div class="k-ch"><h3>Install</h3><button type="button" class="k-btn" data-k-copy aria-label="Copy Install">Copy</button></div><pre tabindex="0" role="region" aria-label="Install" class="k-wrap"><code>npx shadcn add https://kindofui.vercel.app/r/react-timelimit.json</code></pre></div>
+<p>Run the command in the folder of your project. It adds two files to src/kindofui/react: timelimit.tsx and timelimit.css.</p>
+<div class="k-code"><div class="k-ch"><h3>Example</h3><button type="button" class="k-btn" data-k-copy aria-label="Copy Example">Copy</button></div><pre tabindex="0" role="region" aria-label="Example"><code>import { useState } from 'react';
+import { TimeLimit } from './kindofui/react/timelimit';
 
 export default function App() {
-  return &lt;kui-timelimit /&gt;;
+  const [asking, setAsking] = useState(false);
+  const [said, setSaid] = useState('We hold these seats for 10 minutes.');
+  const end = (words: string) =&gt; { setAsking(false); setSaid(words); };
+
+  // In your app, a timer opens the question one minute before the end.
+  return (
+    &lt;&gt;
+      &lt;h2&gt;Garden concert, 6 June&lt;/h2&gt;
+      &lt;p&gt;Row F, seats 14 and 15. To pay: ₹1,800&lt;/p&gt;
+      &lt;p role=&quot;status&quot;&gt;{said}&lt;/p&gt;
+      &lt;button type=&quot;button&quot; aria-haspopup=&quot;dialog&quot; onClick={() =&gt; setAsking(true)}&gt;Go to the last minute&lt;/button&gt;
+      &lt;TimeLimit open={asking} title=&quot;Do you need more time?&quot; texts={{ more: 'Give me 10 more minutes', leave: 'Let the seats go' }}
+        onMore={() =&gt; end('We hold these seats for 10 more minutes.')} onLeave={() =&gt; end('The seats are free for other people. Your choice is still here.')} onTimeUp={() =&gt; end('The time is up. We do not hold the seats any more. Your choice is still here.')}&gt;
+        {left =&gt; &lt;&gt;We can hold your seats for &lt;span className=&quot;s&quot;&gt;{left}&lt;/span&gt; more seconds. After that, other people can buy them.&lt;/&gt;}
+      &lt;/TimeLimit&gt;
+    &lt;/&gt;
+  );
 }</code></pre></div>
-<p>This is a custom element: one file that makes a new HTML tag. The text and data are fixed until you edit the file. The CSS of your page does not style the parts inside it. A value that a person enters does not go out with your form.</p>
+<div class="k-code"><div class="k-ch"><h3>timelimit.tsx</h3><button type="button" class="k-btn" data-k-copy aria-label="Copy timelimit.tsx">Copy</button></div><pre tabindex="0" role="region" aria-label="timelimit.tsx"><code>// Time limit warning, from kindofui: https://kindofui.vercel.app/patterns/timelimit
+// SPDX-License-Identifier: MIT-0
+'use client';
+import { useEffect, useId, useRef, useState } from 'react';
+import type { ComponentProps, KeyboardEvent, ReactNode, SyntheticEvent } from 'react';
+import './timelimit.css';
+
+const TEXTS = { more: 'Give me more time', leave: 'Stop here', left: (n: number) =&gt; `${n} seconds left` };
+
+export type TimeLimitProps = Omit&lt;ComponentProps&lt;'dialog'&gt;, 'title' | 'open' | 'children' | 'ref'&gt; &amp; {
+  /** Open it when the time is almost over. */
+  open: boolean;
+  /** The seconds that people still have. Give at least 20. */
+  seconds?: number;
+  title: ReactNode;
+  /** What happens at the end. It gets the seconds that are left. */
+  children: (left: number) =&gt; ReactNode;
+  /** Close the warning here and give more time. Escape does the same. */
+  onMore: () =&gt; void;
+  /** Close it here. People do not want more time. */
+  onLeave: () =&gt; void;
+  /** Close it here. The time is over. Keep what people wrote or chose. */
+  onTimeUp: () =&gt; void;
+  /** Your own words, for example for another language. */
+  texts?: Partial&lt;typeof TEXTS&gt;;
+};
+
+/** A dialog over the page. The Tab key stays in it, and the browser gives the focus back when it closes. &quot;data-first&quot; marks the part that gets the focus. */
+function useDialog(open: boolean, onClose: () =&gt; void) {
+  const ref = useRef&lt;HTMLDialogElement&gt;(null);
+  useEffect(() =&gt; {
+    const dialog = ref.current;
+    if (!open || !dialog) return;
+    dialog.showModal();
+    dialog.querySelector&lt;HTMLElement&gt;('[data-first]')?.focus({ preventScroll: true });
+    return () =&gt; dialog.close();
+  }, [open]);
+  const onKeyDown = (e: KeyboardEvent&lt;HTMLDialogElement&gt;) =&gt; {
+    if (e.key !== 'Tab') return;
+    const all = [...e.currentTarget.querySelectorAll&lt;HTMLElement&gt;('a[href], button, input, select, textarea, [tabindex]')].filter(x =&gt; x.tabIndex &gt;= 0 &amp;&amp; !x.matches(':disabled') &amp;&amp; x.getClientRects().length &gt; 0);
+    const end = e.shiftKey ? all[0] : all.at(-1);
+    if (document.activeElement !== end &amp;&amp; all.length) return;
+    e.preventDefault();
+    (e.shiftKey ? all.at(-1) : all[0])?.focus();
+  };
+  return { ref, onKeyDown, onCancel: (e: SyntheticEvent) =&gt; { e.preventDefault(); onClose(); }, onClose: (e: SyntheticEvent&lt;HTMLDialogElement&gt;) =&gt; { if (open &amp;&amp; !e.currentTarget.open) onClose(); } };
+}
+
+/** A question before the time is over. The clock is always right, also when the page was asleep. A screen reader hears the time only at 30 and at 10 seconds. */
+export function TimeLimit({ open, seconds = 60, title, children, onMore, onLeave, onTimeUp, texts, className = '', ...rest }: TimeLimitProps) {
+  const t = { ...TEXTS, ...texts }, id = useId(), dialog = useDialog(open, onMore), [left, setLeft] = useState(seconds), [was, setWas] = useState(open), up = useRef(onTimeUp);
+  if (was !== open) { setWas(open); setLeft(seconds); }
+  useEffect(() =&gt; { up.current = onTimeUp; });
+
+  useEffect(() =&gt; {
+    if (!open) return;
+    const end = Date.now() + seconds * 1000, timer = setInterval(() =&gt; {
+      const now = Math.max(0, Math.ceil((end - Date.now()) / 1000));
+      setLeft(now);
+      if (!now) { clearInterval(timer); up.current(); }
+    }, 250);
+    return () =&gt; clearInterval(timer);
+  }, [open, seconds]);
+
+  const spoken = left &lt;= 10 ? 10 : left &lt;= 30 ? 30 : 0;
+  return (
+    &lt;div className=&quot;kui-timelimit&quot;&gt;
+      &lt;dialog role=&quot;alertdialog&quot; aria-labelledby={id} aria-describedby={`${id}-d`} {...rest} {...dialog} className={`ov ${className}`.trim()}&gt;
+        &lt;div className=&quot;dg&quot;&gt;
+          &lt;b id={id}&gt;{title}&lt;/b&gt;&lt;p id={`${id}-d`}&gt;{children(left)}&lt;/p&gt;
+          &lt;div className=&quot;r&quot;&gt;&lt;button type=&quot;button&quot; className=&quot;yes&quot; data-first onClick={onMore}&gt;{t.more}&lt;/button&gt;&lt;button type=&quot;button&quot; onClick={onLeave}&gt;{t.leave}&lt;/button&gt;&lt;/div&gt;
+          &lt;span className=&quot;vh&quot; role=&quot;status&quot;&gt;{spoken &gt; 0 &amp;&amp; spoken &lt; seconds &amp;&amp; t.left(spoken)}&lt;/span&gt;
+        &lt;/div&gt;
+      &lt;/dialog&gt;
+    &lt;/div&gt;
+  );
+}</code></pre></div>
+<div class="k-code"><div class="k-ch"><h3>timelimit.css</h3><button type="button" class="k-btn" data-k-copy aria-label="Copy timelimit.css">Copy</button></div><pre tabindex="0" role="region" aria-label="timelimit.css"><code>/* Time limit warning, from kindofui: https://kindofui.vercel.app/patterns/timelimit
+   SPDX-License-Identifier: MIT-0 */
+.kui-timelimit { --body: &quot;Figtree&quot;,system-ui,sans-serif; font: 15px/1.55 system-ui, sans-serif; color-scheme: light; height: auto; color: #1f2430; font-size: 13px; overflow-wrap: anywhere; }
+/* fonts used (all on Google Fonts): Figtree */
+.kui-timelimit, .kui-timelimit *, .kui-timelimit *::before, .kui-timelimit *::after { box-sizing: border-box; }
+.kui-timelimit button { font: inherit; cursor: pointer; }
+.kui-timelimit [hidden] { display: none !important; }
+.kui-timelimit button { border: 1px solid #868e9c; border-radius: 7px; background: #fff; color: #1f2430; font: 600 12.5px var(--body); min-height: 32px; padding: 3px 11px; cursor: pointer; }
+.kui-timelimit button:hover { background: #eef1f6; }
+.kui-timelimit .dg { position: absolute; z-index: 1; left: 50%; top: 50%; transform: translate(-50%,-50%); width: min(330px,calc(100% - 24px)); max-height: calc(100% - 16px); overflow: auto; padding: 18px; border-radius: 12px; background: #fff; }
+.kui-timelimit .dg&gt;b { font-size: 16px; }
+.kui-timelimit .dg p { margin: 6px 0 14px; line-height: 1.5; }
+.kui-timelimit .s { font-weight: 600; font-variant-numeric: tabular-nums; }
+.kui-timelimit .r { display: flex; flex-wrap: wrap; gap: 8px; }
+.kui-timelimit .yes { border-color: #1d4ed8; background: #1d4ed8; color: #fff; }
+.kui-timelimit .yes:hover { background: #1e40af; }
+.kui-timelimit .vh { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+.kui-timelimit .ov { position: fixed; inset: 0; width: 100%; height: 100%; max-width: none; max-height: none; margin: 0; padding: 0; border: 0; overflow: hidden; background: rgba(17,24,39,.5); color: inherit; }
+.kui-timelimit .ov::backdrop { background: none; }</code></pre></div>
+<p>This is a React 19 component with TypeScript types. It uses only React and plain CSS. The files are yours, so you can change them.</p>
 </div>
 <div data-k-fw="Vue" hidden>
 <div class="k-code"><div class="k-ch"><h3>Install</h3><button type="button" class="k-btn" data-k-copy aria-label="Copy Install">Copy</button></div><pre tabindex="0" role="region" aria-label="Install" class="k-wrap"><code>npx shadcn add https://kindofui.vercel.app/r/timelimit.json</code></pre></div>
@@ -353,7 +465,7 @@ function breakBar(stage, id, code) {
   const root = document.createElement('div'); root.className = 'brk'; root.innerHTML = '<div class="brk-bar"><button type="button" class="brk-open" aria-expanded="false">Break it</button></div><p class="brk-say" role="status">Put this demo under stress. The result is measured here, in your browser.</p>';
   const open = root.querySelector('button'), line = root.querySelector('p'); let tool = null, menu = null;
   const load = () => window.kuiBreakIt ? 0 : new Promise((ok, no) => { const s = document.createElement('script'); s.src = '/patterns/break-it.js'; s.onload = ok; s.onerror = () => { s.remove(); no(); }; document.head.append(s); });
-  open.addEventListener('click', async () => { if (!tool) { try { await load(); } catch (_) { root.classList.remove('brk-two'); line.textContent = 'This tool did not load. Check the network, then press the button again.'; return; } root.classList.toggle('brk-two', !!menu); tool = tool || window.kuiBreakIt(stage, id, code, root); } tool(open.ariaExpanded !== 'true'); });
+  open.addEventListener('click', async () => { if (!tool) { try { await load(); } catch (_) { root.classList.remove('brk-two'); line.textContent = 'This tool did not load. Check the network, then press the button again.'; return; } root.classList.toggle('brk-two', !!menu); tool = tool || window.kuiBreakIt(stage, id, () => { const c = code(); return { ...c, css: c.css.replace(/@media \(prefers-reduced-transparency:[^{]*\{[\s\S]*?\n\}\n?/g, '') }; }, root); } tool(open.ariaExpanded !== 'true'); });
   return on => { if (!on) { if (tool) tool(false); if (menu) stage.after(menu); root.remove(); return; }
     menu = stage.parentNode.querySelector('.state-menu'); stage.after(root); if (!menu) return; root.prepend(menu); root.classList.add('brk-two');
     /* "Long text" is in this bar, where it works together with the other stresses. The State menu keeps it in the code and in the prompt */

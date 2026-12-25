@@ -89,7 +89,7 @@ const css = `
 `;
 
 // The script of the pattern, the same as on its page. Here, "document" is only this copy.
-function start(document, ResizeObserver) {
+function start(document, requestAnimationFrame, ResizeObserver) {
 document.querySelectorAll('.s-chstack:not([data-started])').forEach(demo => {
   demo.dataset.started = '';
   const $ = (s, r = demo) => r.querySelector(s), $$ = (s, r = demo) => [...r.querySelectorAll(s)];
@@ -108,8 +108,9 @@ document.querySelectorAll('.s-chstack:not([data-started])').forEach(demo => {
       const to = { ArrowRight: now + 1, ArrowLeft: now - 1, ArrowDown: now + row, ArrowUp: now - row, Home: 0, End: marks().length - 1 }[e.key];
       if (to === undefined || e.ctrlKey || e.metaKey || e.altKey) return; e.preventDefault(); if (to >= 0 && to < marks().length) go(to, true);
     });
-    new ResizeObserver(([e]) => { const w = Math.round(e.contentRect.width), z = parseFloat(getComputedStyle(box).fontSize) / 12; if (w && (w !== wide || z !== scale)) { wide = w; scale = z; paint(); } }).observe(box);
-    paint(); return paint;
+    /* the first drawing already has the right width. Later ones wait for the next frame, because a chart that changes its height inside the observer gives a warning */
+    const fit = () => { const w = box.clientWidth, z = parseFloat(getComputedStyle(box).fontSize) / 12; if (!w || w === wide && z === scale) return false; wide = w; scale = z; return true; };
+    fit(); paint(); new ResizeObserver(() => requestAnimationFrame(() => { if (fit()) paint(); })).observe(box); return paint;
   }
 
   function chartTicks(max, parts = 5) {
@@ -137,11 +138,13 @@ document.querySelectorAll('.s-chstack:not([data-started])').forEach(demo => {
 
 // What the script gets. All of it stops when "signal" stops.
 function own(root, signal) {
+  const frames = new Set(); signal.addEventListener('abort', () => frames.forEach(cancelAnimationFrame));
   const watchers = new Set(); signal.addEventListener('abort', () => watchers.forEach(w => w.disconnect()));
   return [
     {
       querySelectorAll: s => root.querySelectorAll(s)
     },
+    (...a) => { const id = signal.aborted ? 0 : requestAnimationFrame(...a); frames.add(id); return id; },
     function (run, options) { const w = new ResizeObserver(run, options); watchers.add(w); return w; }
   ];
 }

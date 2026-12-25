@@ -111,6 +111,8 @@ body{margin:0;background:var(--k-bg);color:var(--k-fg);font:400 16px/1.6 Figtree
 .s-plx .tx b { font: 800 26px var(--display); text-shadow: 0 2px 8px rgba(0,0,0,.25); }
 .s-plx .tx span { font: 11px var(--mono); }
 .s-plx .sp { height: 520px; }
+.s-plx .scr:focus-visible { outline: 2px solid #1f2430; outline-offset: -6px; }
+.s-plx:has(.scr:focus-visible)::after { content: ""; position: absolute; inset: 4px; border: 2px solid #1f2430; box-shadow: inset 0 0 0 2px #fff; pointer-events: none; }
 
 </style>
 <style>
@@ -163,7 +165,7 @@ body{margin:0;background:var(--k-bg);color:var(--k-fg);font:400 16px/1.6 Figtree
 <div><dt>Watch out</dt><dd>Every page, because it can cause motion sickness and lag.</dd></div>
 <div><dt>Use something else when</dt><dd><ul><li>People must read or do something there: <a href="/patterns/hero">Hero + sections</a></li><li>The story has clear steps: <a href="/patterns/scrolly">Scrollytelling</a></li></ul></dd></div>
 <div><dt>Compared side by side</dt><dd><a href="/guides/parallax-or-scrollytelling">Parallax or scrollytelling?</a></dd></div>
-<div><dt>Make it work for everyone</dt><dd><ul><li>Turn the effect off for people who ask for less motion. WCAG 2.2, Animation from Interactions (2.3.3, level AAA). The demo does not do this yet.</li></ul></dd></div>
+<div><dt>Make it work for everyone</dt><dd><ul><li>Turn the effect off for people who ask for less motion. WCAG 2.2, Animation from Interactions (2.3.3, level AAA). The demo does this.</li></ul></dd></div>
 <div><dt>Seen in</dt><dd>travel and brand stories, Apple product pages, game sites.</dd></div>
 <div><dt>Source</dt><dd>Standard, <a href="https://www.w3.org/WAI/WCAG22/Understanding/animation-from-interactions.html#:~:text=it%20can%20trigger%20vestibular%20disorders">W3C, Understanding WCAG 2.2: Animation from Interactions</a>: “it can trigger vestibular disorders”. It backs this warning: “Every page, because it can cause motion sickness and lag”. It backs the part about motion sickness. Quote found on 24 Dec 2026.</dd></div>
 <div><dt>Browser support</dt><dd>scrollbar-width (since Dec 2024) is fine in current major browsers but not older ones (Baseline Newly available).</dd></div>
@@ -178,7 +180,7 @@ Use something else when:
 - People must read or do something there: Hero + sections
 - The story has clear steps: Scrollytelling
 Make it work for everyone:
-- Turn the effect off for people who ask for less motion. WCAG 2.2, Animation from Interactions (2.3.3, level AAA). The demo does not do this yet.
+- Turn the effect off for people who ask for less motion. WCAG 2.2, Animation from Interactions (2.3.3, level AAA). The demo does this.
 Seen in: travel and brand stories, Apple product pages, game sites
 Source: Standard, W3C, &quot;Understanding WCAG 2.2: Animation from Interactions&quot;: &quot;it can trigger vestibular disorders&quot;. It backs this warning: &quot;Every page, because it can cause motion sickness and lag&quot;. It backs the part about motion sickness. https://www.w3.org/WAI/WCAG22/Understanding/animation-from-interactions.html (quote found on 24 Dec 2026)
 Browser support: scrollbar-width (since Dec 2024) is fine in current major browsers but not older ones (Baseline Newly available).
@@ -222,7 +224,9 @@ Use the kindofui reference code below for the look and behaviour. Adapt it to my
 .s-plx .tx { top: 56px; display: grid; justify-items: center; gap: 4px; text-align: center; }
 .s-plx .tx b { font: 800 26px var(--display); text-shadow: 0 2px 8px rgba(0,0,0,.25); }
 .s-plx .tx span { font: 11px var(--mono); }
-.s-plx .sp { height: 520px; }</code></pre></div>
+.s-plx .sp { height: 520px; }
+.s-plx .scr:focus-visible { outline: 2px solid #1f2430; outline-offset: -6px; }
+.s-plx:has(.scr:focus-visible)::after { content: &quot;&quot;; position: absolute; inset: 4px; border: 2px solid #1f2430; box-shadow: inset 0 0 0 2px #fff; pointer-events: none; }</code></pre></div>
 <div class="k-code"><div class="k-ch"><h3>JavaScript</h3><button type="button" class="k-btn" data-k-copy aria-label="Copy JavaScript">Copy</button></div><pre tabindex="0" role="region" aria-label="JavaScript"><code>document.querySelectorAll('.s-plx:not([data-started])').forEach(demo =&gt; {
   // An id can be on a page only one time. The second copy gets &quot;-copy2&quot; after each id, the third &quot;-copy3&quot;.
   let copy = 1; while (document.querySelector(`.s-plx[data-started=&quot;${copy}&quot;]`)) copy++;
@@ -233,8 +237,8 @@ Use the kindofui reference code below for the look and behaviour. Adapt it to my
   const $ = (s, r = demo) =&gt; r.querySelector(s.replace(/#[\w-]+/g, own)), $$ = (s, r = demo) =&gt; [...r.querySelectorAll(s.replace(/#[\w-]+/g, own))];
 
   // parallax
-  (() =&gt; { const s = $('#plx'); if (!s) return; const ly = $$('#plx [data-f]');
-    s.addEventListener('scroll', () =&gt; { const t = s.scrollTop; ly.forEach(l =&gt; l.style.transform = `translateY(${t * l.dataset.f}px)`); }, { passive: true });
+  (() =&gt; { const s = $('#plx'); if (!s) return; const ly = $$('#plx [data-f]'), calm = matchMedia('(prefers-reduced-motion:reduce)');
+    s.addEventListener('scroll', () =&gt; { const t = calm.matches ? 0 : s.scrollTop; ly.forEach(l =&gt; l.style.transform = `translateY(${t * l.dataset.f}px)`); }, { passive: true });
   })();
 });</code></pre></div>
 </div>
@@ -303,6 +307,8 @@ export function ParallaxLayer({ speed = 0, className = '', style, ...rest }: Par
 .kui-parallax .tx { top: 56px; display: grid; justify-items: center; gap: 4px; text-align: center; height: auto; }
 .kui-parallax .tx b { font: 800 26px var(--display); text-shadow: 0 2px 8px rgba(0,0,0,.25); }
 .kui-parallax .tx span { font: 11px var(--mono); }
+.kui-parallax .scr:focus-visible { outline: 2px solid #1f2430; outline-offset: -6px; }
+.kui-parallax:has(.scr:focus-visible)::after { content: &quot;&quot;; position: absolute; inset: 4px; border: 2px solid #1f2430; box-shadow: inset 0 0 0 2px #fff; pointer-events: none; }
 .kui-parallax .ly &gt; svg { position: absolute; left: 0; bottom: 0; width: 100%; height: 200px; }
 @media (prefers-reduced-motion: reduce) {
   .kui-parallax .ly { transform: none; }
@@ -335,8 +341,8 @@ document.querySelectorAll('.s-plx:not([data-started])').forEach(demo => {
   const $ = (s, r = demo) => r.querySelector(s.replace(/#[\w-]+/g, own)), $$ = (s, r = demo) => [...r.querySelectorAll(s.replace(/#[\w-]+/g, own))];
 
   // parallax
-  (() => { const s = $('#plx'); if (!s) return; const ly = $$('#plx [data-f]');
-    s.addEventListener('scroll', () => { const t = s.scrollTop; ly.forEach(l => l.style.transform = `translateY(${t * l.dataset.f}px)`); }, { passive: true });
+  (() => { const s = $('#plx'); if (!s) return; const ly = $$('#plx [data-f]'), calm = matchMedia('(prefers-reduced-motion:reduce)');
+    s.addEventListener('scroll', () => { const t = calm.matches ? 0 : s.scrollTop; ly.forEach(l => l.style.transform = `translateY(${t * l.dataset.f}px)`); }, { passive: true });
   })();
 });
 </script>
@@ -349,7 +355,7 @@ function breakBar(stage, id, code) {
   const root = document.createElement('div'); root.className = 'brk'; root.innerHTML = '<div class="brk-bar"><button type="button" class="brk-open" aria-expanded="false">Break it</button></div><p class="brk-say" role="status">Put this demo under stress. The result is measured here, in your browser.</p>';
   const open = root.querySelector('button'), line = root.querySelector('p'); let tool = null, menu = null;
   const load = () => window.kuiBreakIt ? 0 : new Promise((ok, no) => { const s = document.createElement('script'); s.src = '/patterns/break-it.js'; s.onload = ok; s.onerror = () => { s.remove(); no(); }; document.head.append(s); });
-  open.addEventListener('click', async () => { if (!tool) { try { await load(); } catch (_) { root.classList.remove('brk-two'); line.textContent = 'This tool did not load. Check the network, then press the button again.'; return; } root.classList.toggle('brk-two', !!menu); tool = tool || window.kuiBreakIt(stage, id, code, root); } tool(open.ariaExpanded !== 'true'); });
+  open.addEventListener('click', async () => { if (!tool) { try { await load(); } catch (_) { root.classList.remove('brk-two'); line.textContent = 'This tool did not load. Check the network, then press the button again.'; return; } root.classList.toggle('brk-two', !!menu); tool = tool || window.kuiBreakIt(stage, id, () => { const c = code(); return { ...c, css: c.css.replace(/@media \(prefers-reduced-transparency:[^{]*\{[\s\S]*?\n\}\n?/g, '') }; }, root); } tool(open.ariaExpanded !== 'true'); });
   return on => { if (!on) { if (tool) tool(false); if (menu) stage.after(menu); root.remove(); return; }
     menu = stage.parentNode.querySelector('.state-menu'); stage.after(root); if (!menu) return; root.prepend(menu); root.classList.add('brk-two');
     /* "Long text" is in this bar, where it works together with the other stresses. The State menu keeps it in the code and in the prompt */

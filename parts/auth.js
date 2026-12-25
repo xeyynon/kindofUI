@@ -5,8 +5,8 @@
 const html = `
 <div class="stage s-auth">
     <b>Verify it's you</b><span class="sub">We sent a 6-digit code to +91 98•••• 4210</span>
-    <div class="otp" id="otp"><input id="otp1" inputmode="numeric" maxlength="1" aria-label="Digit 1" value="4" autocomplete="one-time-code"><input id="otp2" inputmode="numeric" maxlength="1" aria-label="Digit 2" value="8"><input id="otp3" inputmode="numeric" maxlength="1" aria-label="Digit 3"><input id="otp4" inputmode="numeric" maxlength="1" aria-label="Digit 4"><input id="otp5" inputmode="numeric" maxlength="1" aria-label="Digit 5"><input id="otp6" inputmode="numeric" maxlength="1" aria-label="Digit 6"></div>
-    <span class="st" id="otp-s">Resend code in 0:24</span>
+    <div class="otp" id="otp" role="group" aria-label="6-digit code"><input id="otp1" inputmode="numeric" maxlength="1" aria-label="Digit 1" value="4" autocomplete="one-time-code"><input id="otp2" inputmode="numeric" maxlength="1" aria-label="Digit 2" value="8"><input id="otp3" inputmode="numeric" maxlength="1" aria-label="Digit 3"><input id="otp4" inputmode="numeric" maxlength="1" aria-label="Digit 4"><input id="otp5" inputmode="numeric" maxlength="1" aria-label="Digit 5"><input id="otp6" inputmode="numeric" maxlength="1" aria-label="Digit 6"></div>
+    <span class="st" id="otp-s" role="status">Resend code in 0:24</span>
     <div class="or">or</div>
     <button class="alt">Use a passkey instead</button><button class="alt">Email me a sign-in link</button>
   </div>

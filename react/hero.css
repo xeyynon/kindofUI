@@ -12,8 +12,9 @@
 .kui-hero .h button { border: 0; background: #3557e0; color: #fff; border-radius: 6px; padding: 6px 14px; font-size: 12px; font-weight: 600; }
 .kui-hero .feat { display: grid; grid-template-columns: repeat(3,1fr); gap: 8px; }
 .kui-hero .feat div { padding: 8px; display: grid; gap: 5px; font-size: 10px; align-content: start; }
+.kui-hero .ti { display: grid; justify-items: center; margin: 0; font: inherit; }
 .kui-hero .nav b { font-family: var(--display); }
 .kui-hero .nav a { color: inherit; text-decoration: none; }
 .kui-hero .nav a:hover { text-decoration: underline; }
-.kui-hero .ti { display: grid; justify-items: center; margin: 0; font: inherit; }
 .kui-hero .h p { margin: 0; font-size: 11px; color: #666; }
+.kui-hero .feat .ti { justify-items: stretch; }

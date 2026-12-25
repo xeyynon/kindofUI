@@ -12,8 +12,8 @@ Plans side by side with the recommended one raised and highlighted.
   - People compare many facts across the plans: [Sortable data table](datatable.md)
   - There is only one plan: [Hero + sections](hero.md)
 - **Make it work for everyone:**
-  - Say with aria-pressed which period is on, monthly or yearly. WCAG 2.2, Name, Role, Value (4.1.2). The demo does not do this yet.
-  - Name the plan in each button, such as "Upgrade to Pro". WCAG 2.2, Headings and Labels (2.4.6). The demo does not do this yet.
+  - Say with aria-pressed which period is on, monthly or yearly. WCAG 2.2, Name, Role, Value (4.1.2). The demo does this.
+  - Name the plan in each button, such as "Upgrade to Pro". WCAG 2.2, Headings and Labels (2.4.6). The demo does this.
   - Write "Most popular" as text. A color or a larger card alone does not say it. WCAG 2.2, Use of Color (1.4.1). The demo does this.
 - **Seen in:** Notion, Slack, Linear
 - **Use it in a real product:** [Plausible Analytics](https://plausible.io/#pricing). Move the page view slider, then choose Yearly. Checked on 2026-12-24.
@@ -31,8 +31,8 @@ Use something else when:
 - People compare many facts across the plans: Sortable data table
 - There is only one plan: Hero + sections
 Make it work for everyone:
-- Say with aria-pressed which period is on, monthly or yearly. WCAG 2.2, Name, Role, Value (4.1.2). The demo does not do this yet.
-- Name the plan in each button, such as "Upgrade to Pro". WCAG 2.2, Headings and Labels (2.4.6). The demo does not do this yet.
+- Say with aria-pressed which period is on, monthly or yearly. WCAG 2.2, Name, Role, Value (4.1.2). The demo does this.
+- Name the plan in each button, such as "Upgrade to Pro". WCAG 2.2, Headings and Labels (2.4.6). The demo does this.
 - Write "Most popular" as text. A color or a larger card alone does not say it. WCAG 2.2, Use of Color (1.4.1). The demo does this.
 Seen in: Notion, Slack, Linear
 Source: Expert advice, Nielsen Norman Group, "Comparison Tables for Products, Services, and Features": "When more than 5 items need to be compared, add other mechanisms". It backs this warning: "More than five plans". https://www.nngroup.com/articles/comparison-tables/ (quote found on 24 Dec 2026)
@@ -59,9 +59,9 @@ Copy and adapt the code. Most of the CSS applies only to this demo. Your page sh
 <div class="stage s-price">
     <div class="bill"><button class="on" data-b="m" aria-pressed="true">Monthly</button><button data-b="y" aria-pressed="false">Yearly <em>−20%</em></button></div>
     <div class="tiers">
-      <div class="tr"><b>Free</b><strong data-m="₹0" data-y="₹0">₹0</strong><small>/ month</small><span>1 project</span><button>Start</button></div>
-      <div class="tr pop"><em class="bd">Most popular</em><b>Pro</b><strong data-m="₹499" data-y="₹399">₹499</strong><small data-m="/ month" data-y="/ month, ₹4,788 a year">/ month</small><span>Unlimited projects</span><button>Upgrade</button></div>
-      <div class="tr"><b>Team</b><strong data-m="₹1,299" data-y="₹1,039">₹1,299</strong><small data-m="/ month" data-y="/ month, ₹12,468 a year">/ month</small><span>10 seats, SSO</span><button>Contact</button></div>
+      <div class="tr"><b>Free</b><strong data-m="₹0" data-y="₹0">₹0</strong><small>/ month</small><span>1 project</span><button aria-label="Start with Free">Start</button></div>
+      <div class="tr pop"><em class="bd">Most popular</em><b>Pro</b><strong data-m="₹499" data-y="₹399">₹499</strong><small data-m="/ month" data-y="/ month, ₹4,788 a year">/ month</small><span>Unlimited projects</span><button aria-label="Upgrade to Pro">Upgrade</button></div>
+      <div class="tr"><b>Team</b><strong data-m="₹1,299" data-y="₹1,039">₹1,299</strong><small data-m="/ month" data-y="/ month, ₹12,468 a year">/ month</small><span>10 seats, SSO</span><button aria-label="Contact us about Team">Contact</button></div>
     </div>
   </div>
 ```

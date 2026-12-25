@@ -151,6 +151,7 @@ body{margin:0;background:var(--k-bg);color:var(--k-fg);font:400 16px/1.6 Figtree
 <div><dt>Watch out</dt><dd>Product photos where true color matters.</dd></div>
 <div><dt>Use something else when</dt><dd><ul><li>People must see the true colors: <a href="/patterns/image">Image</a></li><li>There is no photo: <a href="/patterns/aurora">Aurora / mesh gradient</a></li></ul></dd></div>
 <div><dt>Make it work for everyone</dt><dd><ul><li>Check the title on the lightest part of the photo, not on the average color. WCAG 2.2, Contrast (Minimum) (1.4.3).</li></ul></dd></div>
+<div><dt>Lowest text contrast in this demo</dt><dd>4.1 to 1 (rule for large text: 3).</dd></div>
 <div><dt>Seen in</dt><dd>Spotify's brand photography (2015 identity).</dd></div>
 <div><dt>Source</dt><dd>Origin, <a href="https://wearecollins.com/case-studies/spotify#:~:text=draws%20from%20the%20duotone%20screen%2Dprinting%20used%20throughout">Collins, Spotify case study</a>: “draws from the duotone screen-printing used throughout music's history”.  Quote found on 24 Dec 2026.<br>The source tells where this comes from. The advice is our opinion.</dd></div>
 <div><dt>Browser support</dt><dd>Works in all major browsers (Baseline Widely available). Browsers support every web feature that the site found in this code.</dd></div>
@@ -166,6 +167,7 @@ Use something else when:
 - There is no photo: Aurora / mesh gradient
 Make it work for everyone:
 - Check the title on the lightest part of the photo, not on the average color. WCAG 2.2, Contrast (Minimum) (1.4.3).
+Lowest text contrast in this demo: 4.1 to 1 (rule for large text: 3). Measured with nothing pressed, at 1280 and 390 px, in Chromium 158 on Windows, 25 December 2026.
 Seen in: Spotify's brand photography (2015 identity)
 Source: Origin, Collins, &quot;Spotify case study&quot;: &quot;draws from the duotone screen-printing used throughout music's history&quot;. https://wearecollins.com/case-studies/spotify (quote found on 24 Dec 2026) The source tells where this comes from. The advice is our opinion.
 Browser support: Works in all major browsers (Baseline Widely available). Browsers support every web feature that the site found in this code.
@@ -183,7 +185,7 @@ Use the kindofui reference code below for the look and behaviour. Adapt it to my
 <h2 class="k-h">Code</h2>
 <fieldset class="k-pick" id="k-pick" hidden><legend>Code for</legend><label><input type="radio" name="k-fw" value="HTML" checked><span>HTML</span></label><label><input type="radio" name="k-fw" value="React"><span>React</span></label><label><input type="radio" name="k-fw" value="Vue"><span>Vue</span></label></fieldset>
 <div data-k-fw="HTML">
-<div class="k-code"><div class="k-ch"><h3>HTML</h3><button type="button" class="k-btn" data-k-copy aria-label="Copy HTML">Copy</button></div><pre tabindex="0" role="region" aria-label="HTML"><code>&lt;div class=&quot;stage s-duo&quot;&gt;&lt;span class=&quot;ph&quot;&gt;&lt;/span&gt;&lt;span class=&quot;o1&quot;&gt;&lt;/span&gt;&lt;span class=&quot;o2&quot;&gt;&lt;/span&gt;&lt;div class=&quot;tx&quot;&gt;&lt;small&gt;YOUR 2026&lt;/small&gt;&lt;h4 role=&quot;none&quot;&gt;412 hours&lt;br&gt;of music&lt;/h4&gt;&lt;/div&gt;&lt;/div&gt;</code></pre></div>
+<div class="k-code"><div class="k-ch"><h3>HTML</h3><button type="button" class="k-btn" data-k-copy aria-label="Copy HTML">Copy</button></div><pre tabindex="0" role="region" aria-label="HTML"><code>&lt;div class=&quot;stage s-duo&quot;&gt;&lt;span class=&quot;ph&quot;&gt;&lt;/span&gt;&lt;span class=&quot;o1&quot;&gt;&lt;/span&gt;&lt;span class=&quot;o2&quot;&gt;&lt;/span&gt;&lt;div class=&quot;tx&quot;&gt;&lt;small&gt;YOUR 2026&lt;/small&gt;&lt;h4&gt;412 hours&lt;br&gt;of music&lt;/h4&gt;&lt;/div&gt;&lt;/div&gt;</code></pre></div>
 <div class="k-code"><div class="k-ch"><h3>CSS</h3><button type="button" class="k-btn" data-k-copy aria-label="Copy CSS">Copy</button></div><pre tabindex="0" role="region" aria-label="CSS"><code>:root { --display: &quot;Bricolage Grotesque&quot;,system-ui,sans-serif; --mono: &quot;JetBrains Mono&quot;,ui-monospace,monospace; }
 /* fonts used (all on Google Fonts): Bricolage Grotesque, JetBrains Mono */
 /* the tag styles of your page do not change this demo */
@@ -279,7 +281,7 @@ function breakBar(stage, id, code) {
   const root = document.createElement('div'); root.className = 'brk'; root.innerHTML = '<div class="brk-bar"><button type="button" class="brk-open" aria-expanded="false">Break it</button></div><p class="brk-say" role="status">Put this demo under stress. The result is measured here, in your browser.</p>';
   const open = root.querySelector('button'), line = root.querySelector('p'); let tool = null, menu = null;
   const load = () => window.kuiBreakIt ? 0 : new Promise((ok, no) => { const s = document.createElement('script'); s.src = '/patterns/break-it.js'; s.onload = ok; s.onerror = () => { s.remove(); no(); }; document.head.append(s); });
-  open.addEventListener('click', async () => { if (!tool) { try { await load(); } catch (_) { root.classList.remove('brk-two'); line.textContent = 'This tool did not load. Check the network, then press the button again.'; return; } root.classList.toggle('brk-two', !!menu); tool = tool || window.kuiBreakIt(stage, id, code, root); } tool(open.ariaExpanded !== 'true'); });
+  open.addEventListener('click', async () => { if (!tool) { try { await load(); } catch (_) { root.classList.remove('brk-two'); line.textContent = 'This tool did not load. Check the network, then press the button again.'; return; } root.classList.toggle('brk-two', !!menu); tool = tool || window.kuiBreakIt(stage, id, () => { const c = code(); return { ...c, css: c.css.replace(/@media \(prefers-reduced-transparency:[^{]*\{[\s\S]*?\n\}\n?/g, '') }; }, root); } tool(open.ariaExpanded !== 'true'); });
   return on => { if (!on) { if (tool) tool(false); if (menu) stage.after(menu); root.remove(); return; }
     menu = stage.parentNode.querySelector('.state-menu'); stage.after(root); if (!menu) return; root.prepend(menu); root.classList.add('brk-two');
     /* "Long text" is in this bar, where it works together with the other stresses. The State menu keeps it in the code and in the prompt */

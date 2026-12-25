@@ -5,7 +5,7 @@
 const html = `
 <div class="stage s-edit">
     <span class="kick">THE WEEKEND ESSAY</span>
-    <h4 role="none">The slow return of the printed page</h4>
+    <h4>The slow return of the printed page</h4>
     <div class="by">By Meera Iyer · 8 min read</div>
     <div class="cols">Independent bookshops reported their best year in a decade, and readers say the reason is simple. A book asks for nothing back: no alerts, no feeds, no streaks to protect.</div>
   </div>
@@ -26,7 +26,7 @@ const css = `
 .s-edit .kick { font: 700 10px var(--body); letter-spacing: .2em; color: #c0262d; }
 .s-edit h4 { font: 400 36px/.98 "DM Serif Display",Georgia,serif; margin: 0; letter-spacing: -.01em; }
 .s-edit .by { font: 11px var(--body); color: #666; border-top: 1px solid #111; border-bottom: 1px solid #ddd; padding: 5px 0; }
-.s-edit .cols { columns: 2; column-gap: 16px; font: 12px/1.5 Georgia,serif; color: #333; }
+.s-edit .cols { columns: 2 8em; column-gap: 16px; font: 12px/1.5 Georgia,serif; color: #333; }
 .s-edit .cols::first-letter { float: left; font: 400 40px/.8 "DM Serif Display",serif; margin: 4px 6px 0 0; color: #111; }
 `;
 

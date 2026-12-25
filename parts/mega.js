@@ -6,8 +6,8 @@ const html = `
 <div class="stage s-mega">
     <div class="nv"><b>Studio</b><button type="button" class="on" id="mg-btn" aria-expanded="true" aria-controls="mg-p">Products ▾</button><a href="#mega">Solutions</a><a href="#mega">Pricing</a></div>
     <div class="panel" id="mg-p">
-      <div><h5 role="none">Create</h5><ul><li><a href="#mega">Photo editor</a></li><li><a href="#mega">Video editor</a></li><li><a href="#mega">Illustration</a></li><li><a href="#mega">3D</a></li></ul></div>
-      <div><h5 role="none">Share</h5><ul><li><a href="#mega">Portfolio</a></li><li><a href="#mega">Stock</a></li><li><a href="#mega">Fonts</a></li><li><a href="#mega">Libraries</a></li></ul></div>
+      <div><h5>Create</h5><ul><li><a href="#mega">Photo editor</a></li><li><a href="#mega">Video editor</a></li><li><a href="#mega">Illustration</a></li><li><a href="#mega">3D</a></li></ul></div>
+      <div><h5>Share</h5><ul><li><a href="#mega">Portfolio</a></li><li><a href="#mega">Stock</a></li><li><a href="#mega">Fonts</a></li><li><a href="#mega">Libraries</a></li></ul></div>
       <div class="promo"><b>New: AI fill</b><a href="#mega">Remove objects in one click →</a></div>
     </div>
   </div>

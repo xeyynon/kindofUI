@@ -121,6 +121,7 @@ body{margin:0;background:var(--k-bg);color:var(--k-fg);font:400 16px/1.6 Figtree
 .s-dly .ring { width: 18px; height: 18px; border: 2px solid #d3d7df; border-top-color: #3557e0; border-radius: 50%; animation: s2spin .8s linear infinite; }
 .s-dly .cnt { font: 11px var(--mono); color: #5f6672; }
 .s-dly .bar { display: flex; justify-content: space-between; align-items: center; gap: 8px; color: #5f6672; font-size: 11px; }
+.s-dly .vh { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
 @media (prefers-reduced-motion:reduce) {
   .s-dly .ring { animation: none; }
 }
@@ -167,8 +168,8 @@ body{margin:0;background:var(--k-bg);color:var(--k-fg);font:400 16px/1.6 Figtree
 <div class="stage s-dly">
     <label class="ctl">Response time <input type="range" min="100" max="3000" step="50" value="150" aria-label="Response time in milliseconds"><output>150 ms</output></label>
     <div class="two">
-      <div class="pane"><span class="cap">Spinner at once<small>shown for every request</small></span><div class="box" data-k="now"><b>Orders</b><i style="width:80%"></i><i style="width:60%"></i><i style="width:70%"></i><div class="ov" hidden=""><span class="ring"></span></div></div><span class="cnt">flashes: <b>0</b></span></div>
-      <div class="pane"><span class="cap">Delayed spinner<small>after 300 ms, kept 500 ms</small></span><div class="box" data-k="late"><b>Orders</b><i style="width:80%"></i><i style="width:60%"></i><i style="width:70%"></i><div class="ov" hidden=""><span class="ring"></span></div></div><span class="cnt">flashes: <b>0</b></span></div>
+      <div class="pane"><span class="cap">Spinner at once<small>shown for every request</small></span><div class="box" data-k="now"><b>Orders</b><i style="width:80%"></i><i style="width:60%"></i><i style="width:70%"></i><div class="ov" hidden=""><span class="ring" aria-hidden="true"></span></div></div><span class="vh" role="status"></span><span class="cnt">flashes: <b>0</b></span></div>
+      <div class="pane"><span class="cap">Delayed spinner<small>after 300 ms, kept 500 ms</small></span><div class="box" data-k="late"><b>Orders</b><i style="width:80%"></i><i style="width:60%"></i><i style="width:70%"></i><div class="ov" hidden=""><span class="ring" aria-hidden="true"></span></div></div><span class="vh" role="status"></span><span class="cnt">flashes: <b>0</b></span></div>
     </div>
     <div class="bar"><span>A flash is a spinner seen for under 300 ms</span><button class="act" type="button">Refresh</button></div>
   </div>
@@ -178,7 +179,7 @@ body{margin:0;background:var(--k-bg);color:var(--k-fg);font:400 16px/1.6 Figtree
 <div><dt>Good for</dt><dd>Buttons, refreshes and requests that are usually fast.</dd></div>
 <div><dt>Watch out</dt><dd>Extra wait from a delay plus a minimum display time, and the two set apart instead of together.</dd></div>
 <div><dt>Use something else when</dt><dd><ul><li>You load a page or a list, and you know its layout: <a href="/patterns/skeleton">Skeleton loading</a></li><li>Old data is already on the screen: <a href="/patterns/lastknown">Last known value (stale-while-revalidate)</a></li></ul></dd></div>
-<div><dt>Make it work for everyone</dt><dd><ul><li>Give the spinner a text, such as &quot;Loading&quot;. Tell screen readers when it shows. WCAG 2.2, Status Messages (4.1.3). The demo does not do this yet.</li></ul></dd></div>
+<div><dt>Make it work for everyone</dt><dd><ul><li>Give the spinner a text, such as &quot;Loading&quot;. Tell screen readers when it shows. WCAG 2.2, Status Messages (4.1.3). The demo does this.</li></ul></dd></div>
 <div><dt>Based on</dt><dd>NN/g on progress indicators (no looped animation under 1 second); the spin-delay library's defaults. The exact numbers are common practice, not research.</dd></div>
 <div><dt>Use it in a real product</dt><dd><a href="https://squoosh.app/" target="_blank" rel="noopener noreferrer">Squoosh<span class="k-sr"> (opens in a new tab)</span></a>. Open the largest sample picture, move the quality slider, then do the same with the smallest one. Checked on 2026-12-24.</dd></div>
 <div><dt>Source</dt><dd>Expert advice, <a href="https://www.nngroup.com/articles/progress-indicators/#:~:text=For%20anything%20that%20takes%20less%20than%201%20second%20to%20load%2C%20it%20is%20distracting%20to%20use%20a%20looped%20animation">Nielsen Norman Group, Progress Indicators Make a Slow System Less Insufferable</a>: “For anything that takes less than 1 second to load, it is distracting to use a looped animation”. It backs: “Fast requests show no loader at all”. Quote found on 24 Dec 2026.</dd></div>
@@ -194,7 +195,7 @@ Use something else when:
 - You load a page or a list, and you know its layout: Skeleton loading
 - Old data is already on the screen: Last known value (stale-while-revalidate)
 Make it work for everyone:
-- Give the spinner a text, such as &quot;Loading&quot;. Tell screen readers when it shows. WCAG 2.2, Status Messages (4.1.3). The demo does not do this yet.
+- Give the spinner a text, such as &quot;Loading&quot;. Tell screen readers when it shows. WCAG 2.2, Status Messages (4.1.3). The demo does this.
 Based on: NN/g on progress indicators (no looped animation under 1 second); the spin-delay library's defaults. The exact numbers are common practice, not research.
 Source: Expert advice, Nielsen Norman Group, &quot;Progress Indicators Make a Slow System Less Insufferable&quot;: &quot;For anything that takes less than 1 second to load, it is distracting to use a looped animation&quot;. It backs: &quot;Fast requests show no loader at all&quot;. https://www.nngroup.com/articles/progress-indicators/ (quote found on 24 Dec 2026)
 Browser support: accent-color is not in every major browser yet (web-features). Keep a fallback.
@@ -218,8 +219,8 @@ Important: This code shows different versions to compare. Build &quot;Delayed sp
 &lt;div class=&quot;stage s-dly&quot;&gt;
     &lt;label class=&quot;ctl&quot;&gt;Response time &lt;input type=&quot;range&quot; min=&quot;100&quot; max=&quot;3000&quot; step=&quot;50&quot; value=&quot;150&quot; aria-label=&quot;Response time in milliseconds&quot;&gt;&lt;output&gt;150 ms&lt;/output&gt;&lt;/label&gt;
     &lt;div class=&quot;two&quot;&gt;
-      &lt;div class=&quot;pane&quot;&gt;&lt;span class=&quot;cap&quot;&gt;Spinner at once&lt;small&gt;shown for every request&lt;/small&gt;&lt;/span&gt;&lt;div class=&quot;box&quot; data-k=&quot;now&quot;&gt;&lt;b&gt;Orders&lt;/b&gt;&lt;i style=&quot;width:80%&quot;&gt;&lt;/i&gt;&lt;i style=&quot;width:60%&quot;&gt;&lt;/i&gt;&lt;i style=&quot;width:70%&quot;&gt;&lt;/i&gt;&lt;div class=&quot;ov&quot; hidden=&quot;&quot;&gt;&lt;span class=&quot;ring&quot;&gt;&lt;/span&gt;&lt;/div&gt;&lt;/div&gt;&lt;span class=&quot;cnt&quot;&gt;flashes: &lt;b&gt;0&lt;/b&gt;&lt;/span&gt;&lt;/div&gt;
-      &lt;div class=&quot;pane&quot;&gt;&lt;span class=&quot;cap&quot;&gt;Delayed spinner&lt;small&gt;after 300 ms, kept 500 ms&lt;/small&gt;&lt;/span&gt;&lt;div class=&quot;box&quot; data-k=&quot;late&quot;&gt;&lt;b&gt;Orders&lt;/b&gt;&lt;i style=&quot;width:80%&quot;&gt;&lt;/i&gt;&lt;i style=&quot;width:60%&quot;&gt;&lt;/i&gt;&lt;i style=&quot;width:70%&quot;&gt;&lt;/i&gt;&lt;div class=&quot;ov&quot; hidden=&quot;&quot;&gt;&lt;span class=&quot;ring&quot;&gt;&lt;/span&gt;&lt;/div&gt;&lt;/div&gt;&lt;span class=&quot;cnt&quot;&gt;flashes: &lt;b&gt;0&lt;/b&gt;&lt;/span&gt;&lt;/div&gt;
+      &lt;div class=&quot;pane&quot;&gt;&lt;span class=&quot;cap&quot;&gt;Spinner at once&lt;small&gt;shown for every request&lt;/small&gt;&lt;/span&gt;&lt;div class=&quot;box&quot; data-k=&quot;now&quot;&gt;&lt;b&gt;Orders&lt;/b&gt;&lt;i style=&quot;width:80%&quot;&gt;&lt;/i&gt;&lt;i style=&quot;width:60%&quot;&gt;&lt;/i&gt;&lt;i style=&quot;width:70%&quot;&gt;&lt;/i&gt;&lt;div class=&quot;ov&quot; hidden=&quot;&quot;&gt;&lt;span class=&quot;ring&quot; aria-hidden=&quot;true&quot;&gt;&lt;/span&gt;&lt;/div&gt;&lt;/div&gt;&lt;span class=&quot;vh&quot; role=&quot;status&quot;&gt;&lt;/span&gt;&lt;span class=&quot;cnt&quot;&gt;flashes: &lt;b&gt;0&lt;/b&gt;&lt;/span&gt;&lt;/div&gt;
+      &lt;div class=&quot;pane&quot;&gt;&lt;span class=&quot;cap&quot;&gt;Delayed spinner&lt;small&gt;after 300 ms, kept 500 ms&lt;/small&gt;&lt;/span&gt;&lt;div class=&quot;box&quot; data-k=&quot;late&quot;&gt;&lt;b&gt;Orders&lt;/b&gt;&lt;i style=&quot;width:80%&quot;&gt;&lt;/i&gt;&lt;i style=&quot;width:60%&quot;&gt;&lt;/i&gt;&lt;i style=&quot;width:70%&quot;&gt;&lt;/i&gt;&lt;div class=&quot;ov&quot; hidden=&quot;&quot;&gt;&lt;span class=&quot;ring&quot; aria-hidden=&quot;true&quot;&gt;&lt;/span&gt;&lt;/div&gt;&lt;/div&gt;&lt;span class=&quot;vh&quot; role=&quot;status&quot;&gt;&lt;/span&gt;&lt;span class=&quot;cnt&quot;&gt;flashes: &lt;b&gt;0&lt;/b&gt;&lt;/span&gt;&lt;/div&gt;
     &lt;/div&gt;
     &lt;div class=&quot;bar&quot;&gt;&lt;span&gt;A flash is a spinner seen for under 300 ms&lt;/span&gt;&lt;button class=&quot;act&quot; type=&quot;button&quot;&gt;Refresh&lt;/button&gt;&lt;/div&gt;
   &lt;/div&gt;</code></pre></div>
@@ -251,6 +252,7 @@ Important: This code shows different versions to compare. Build &quot;Delayed sp
 .s-dly .ring { width: 18px; height: 18px; border: 2px solid #d3d7df; border-top-color: #3557e0; border-radius: 50%; animation: s2spin .8s linear infinite; }
 .s-dly .cnt { font: 11px var(--mono); color: #5f6672; }
 .s-dly .bar { display: flex; justify-content: space-between; align-items: center; gap: 8px; color: #5f6672; font-size: 11px; }
+.s-dly .vh { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
 @media (prefers-reduced-motion:reduce) {
   .s-dly .ring { animation: none; }
 }
@@ -264,13 +266,14 @@ Important: This code shows different versions to compare. Build &quot;Delayed sp
   // delayed spinner: same response time, two loading policies, real flash count
   (() =&gt; {
     const st = demo;
-    const range = $('input', st), out = $('output', st), go = $('.act', st), boxes = $$('.box', st), cnt = $$('.cnt b', st), flashes = [0, 0];
+    const range = $('input', st), out = $('output', st), go = $('.act', st), boxes = $$('.box', st), cnt = $$('.cnt b', st), says = $$('[role=status]', st), flashes = [0, 0];
+    const spin = (i, on) =&gt; { $('.ov', boxes[i]).hidden = !on; says[i].textContent = on ? 'Loading' : ''; };
     range.addEventListener('input', () =&gt; { out.textContent = range.value + ' ms'; });
     go.addEventListener('click', () =&gt; {
       if (go.hasAttribute('aria-disabled')) return; const d = +range.value; go.setAttribute('aria-disabled', 'true');
-      boxes.forEach((box, i) =&gt; { const ov = $('.ov', box), t0 = performance.now();
-        if (i === 0) { ov.hidden = false; setTimeout(() =&gt; { ov.hidden = true; if (performance.now() - t0 &lt; 300) cnt[0].textContent = ++flashes[0]; }, d); }
-        else if (d &gt; 300) { setTimeout(() =&gt; { ov.hidden = false; const shownAt = performance.now(); setTimeout(() =&gt; { ov.hidden = true; if (performance.now() - shownAt &lt; 300) cnt[1].textContent = ++flashes[1]; }, Math.max(d - 300, 500)); }, 300); } });
+      boxes.forEach((box, i) =&gt; { const t0 = performance.now();
+        if (i === 0) { spin(i, true); setTimeout(() =&gt; { spin(i, false); if (performance.now() - t0 &lt; 300) cnt[0].textContent = ++flashes[0]; }, d); }
+        else if (d &gt; 300) { setTimeout(() =&gt; { spin(i, true); const shownAt = performance.now(); setTimeout(() =&gt; { spin(i, false); if (performance.now() - shownAt &lt; 300) cnt[1].textContent = ++flashes[1]; }, Math.max(d - 300, 500)); }, 300); } });
       setTimeout(() =&gt; { go.removeAttribute('aria-disabled'); }, Math.max(d, d &gt; 300 ? 800 : 0) + 50);
     });
   })();
@@ -385,13 +388,14 @@ document.querySelectorAll('.s-dly:not([data-started])').forEach(demo => {
   // delayed spinner: same response time, two loading policies, real flash count
   (() => {
     const st = demo;
-    const range = $('input', st), out = $('output', st), go = $('.act', st), boxes = $$('.box', st), cnt = $$('.cnt b', st), flashes = [0, 0];
+    const range = $('input', st), out = $('output', st), go = $('.act', st), boxes = $$('.box', st), cnt = $$('.cnt b', st), says = $$('[role=status]', st), flashes = [0, 0];
+    const spin = (i, on) => { $('.ov', boxes[i]).hidden = !on; says[i].textContent = on ? 'Loading' : ''; };
     range.addEventListener('input', () => { out.textContent = range.value + ' ms'; });
     go.addEventListener('click', () => {
       if (go.hasAttribute('aria-disabled')) return; const d = +range.value; go.setAttribute('aria-disabled', 'true');
-      boxes.forEach((box, i) => { const ov = $('.ov', box), t0 = performance.now();
-        if (i === 0) { ov.hidden = false; setTimeout(() => { ov.hidden = true; if (performance.now() - t0 < 300) cnt[0].textContent = ++flashes[0]; }, d); }
-        else if (d > 300) { setTimeout(() => { ov.hidden = false; const shownAt = performance.now(); setTimeout(() => { ov.hidden = true; if (performance.now() - shownAt < 300) cnt[1].textContent = ++flashes[1]; }, Math.max(d - 300, 500)); }, 300); } });
+      boxes.forEach((box, i) => { const t0 = performance.now();
+        if (i === 0) { spin(i, true); setTimeout(() => { spin(i, false); if (performance.now() - t0 < 300) cnt[0].textContent = ++flashes[0]; }, d); }
+        else if (d > 300) { setTimeout(() => { spin(i, true); const shownAt = performance.now(); setTimeout(() => { spin(i, false); if (performance.now() - shownAt < 300) cnt[1].textContent = ++flashes[1]; }, Math.max(d - 300, 500)); }, 300); } });
       setTimeout(() => { go.removeAttribute('aria-disabled'); }, Math.max(d, d > 300 ? 800 : 0) + 50);
     });
   })();
@@ -406,7 +410,7 @@ function breakBar(stage, id, code) {
   const root = document.createElement('div'); root.className = 'brk'; root.innerHTML = '<div class="brk-bar"><button type="button" class="brk-open" aria-expanded="false">Break it</button></div><p class="brk-say" role="status">Put this demo under stress. The result is measured here, in your browser.</p>';
   const open = root.querySelector('button'), line = root.querySelector('p'); let tool = null, menu = null;
   const load = () => window.kuiBreakIt ? 0 : new Promise((ok, no) => { const s = document.createElement('script'); s.src = '/patterns/break-it.js'; s.onload = ok; s.onerror = () => { s.remove(); no(); }; document.head.append(s); });
-  open.addEventListener('click', async () => { if (!tool) { try { await load(); } catch (_) { root.classList.remove('brk-two'); line.textContent = 'This tool did not load. Check the network, then press the button again.'; return; } root.classList.toggle('brk-two', !!menu); tool = tool || window.kuiBreakIt(stage, id, code, root); } tool(open.ariaExpanded !== 'true'); });
+  open.addEventListener('click', async () => { if (!tool) { try { await load(); } catch (_) { root.classList.remove('brk-two'); line.textContent = 'This tool did not load. Check the network, then press the button again.'; return; } root.classList.toggle('brk-two', !!menu); tool = tool || window.kuiBreakIt(stage, id, () => { const c = code(); return { ...c, css: c.css.replace(/@media \(prefers-reduced-transparency:[^{]*\{[\s\S]*?\n\}\n?/g, '') }; }, root); } tool(open.ariaExpanded !== 'true'); });
   return on => { if (!on) { if (tool) tool(false); if (menu) stage.after(menu); root.remove(); return; }
     menu = stage.parentNode.querySelector('.state-menu'); stage.after(root); if (!menu) return; root.prepend(menu); root.classList.add('brk-two');
     /* "Long text" is in this bar, where it works together with the other stresses. The State menu keeps it in the code and in the prompt */

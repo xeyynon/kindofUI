@@ -13,7 +13,7 @@ While fresh data loads, keep the data from last time on screen. Add a small "Upd
   - An old value can do harm, such as a price that people pay now: [Loaders & progress](loaders.md)
 - **Make it work for everyone:**
   - Say "Updating" and the time in words. A color or a small ring alone is not enough. The demo does this.
-  - Tell screen readers once that the numbers are new. Do not read out each number. WCAG 2.2, Status Messages (4.1.3). The demo does not do this yet.
+  - Tell screen readers once that the numbers are new. Do not read out each number. WCAG 2.2, Status Messages (4.1.3). The demo does this.
 - **Seen in:** email inboxes, analytics dashboards, apps built with SWR or TanStack Query
 - **Source (platform guide):** [web.dev, Keeping things fresh with stale-while-revalidate](https://web.dev/articles/stale-while-revalidate#:~:text=loading%20cached%20content%20right%20away): "loading cached content right away". It backs: "While fresh data loads, keep the data from last time on screen". The article is about the browser cache. It does not test what people see on screen. Quote found on 2026-12-24.
 - **Browser support:** Works in all major browsers (Baseline Widely available). Browsers support every web feature that the site found in this code.
@@ -30,7 +30,7 @@ Use something else when:
 - An old value can do harm, such as a price that people pay now: Loaders & progress
 Make it work for everyone:
 - Say "Updating" and the time in words. A color or a small ring alone is not enough. The demo does this.
-- Tell screen readers once that the numbers are new. Do not read out each number. WCAG 2.2, Status Messages (4.1.3). The demo does not do this yet.
+- Tell screen readers once that the numbers are new. Do not read out each number. WCAG 2.2, Status Messages (4.1.3). The demo does this.
 Seen in: email inboxes, analytics dashboards, apps built with SWR or TanStack Query
 Source: Platform guide, web.dev, "Keeping things fresh with stale-while-revalidate": "loading cached content right away". It backs: "While fresh data loads, keep the data from last time on screen". The article is about the browser cache. It does not test what people see on screen. https://web.dev/articles/stale-while-revalidate (quote found on 24 Dec 2026)
 Browser support: Works in all major browsers (Baseline Widely available). Browsers support every web feature that the site found in this code.
@@ -58,6 +58,7 @@ Copy and adapt the code. Most of the CSS applies only to this demo. Your page sh
     <div class="lk-row" data-lk="skel"><span class="lk-lbl">Skeleton<small>nothing to read<b>0 s</b></small></span><div class="lk-tile"><div class="lk-top"><span>Orders today</span><span class="lk-when"></span></div><div class="lk-num">1,284</div><div class="lk-sub">₹4.21L revenue</div></div></div>
     <div class="lk-row" data-lk="last"><span class="lk-lbl">Last known value<small>nothing to read<b>0 s</b></small></span><div class="lk-tile"><div class="lk-top"><span>Orders today</span><span class="lk-when">2 min ago</span></div><div class="lk-num">1,284</div><div class="lk-sub">₹4.21L revenue</div></div></div>
     <div class="lk-bar"><span>Slow network: each refresh takes 1.6 s</span><button class="lk-btn" type="button">Refresh</button></div>
+    <span class="vh" role="status"></span>
   </div>
 ```
 
@@ -94,6 +95,7 @@ Copy and adapt the code. Most of the CSS applies only to this demo. Your page sh
 .s-lkv .lk-bar { display: flex; justify-content: space-between; align-items: center; gap: 10px; color: #5f6672; font-size: 10.5px; }
 .s-lkv .lk-btn { border: 1px solid #c9ced8; background: #fff; color: #1f2430; border-radius: 6px; padding: 5px 12px; font: 600 12px var(--body); flex: none; }
 .s-lkv .lk-btn[aria-disabled] { opacity: .55; cursor: progress; }
+.s-lkv .vh { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
 @media (prefers-reduced-motion:reduce) {
   .s-lkv .lk-ring,.s-lkv .lk-sk { animation: none; }
   .s-lkv .lk-num { transition: none; }
@@ -130,7 +132,7 @@ document.querySelectorAll('.s-lkv:not([data-started])').forEach(demo => {
         if (k === 'spin') t.innerHTML = '<div class="lk-mid"><span class="lk-ring" role="img" aria-label="Loading"></span></div>';
         if (k === 'skel') t.innerHTML = '<span class="lk-sk" style="width:40%"></span><span class="lk-sk" style="width:55%;height:14px"></span><span class="lk-sk" style="width:35%"></span>';
         if (k === 'last') $('.lk-when', r).innerHTML = '<span class="lk-ring" aria-hidden="true"></span>Updating';
-      });
+      }); $('[role=status]', st).textContent = 'Updating';
       setTimeout(() => {
         const ms = performance.now() - t0; [orders, rev] = next;
         rows.forEach(r => {
@@ -141,6 +143,7 @@ document.querySelectorAll('.s-lkv:not([data-started])').forEach(demo => {
             blank(r, 0);
           } else { tile(r, orders, rev, ''); blank(r, ms); }
         });
+        $('[role=status]', st).textContent = 'The numbers are new';   // one short line, not each number
         busy = false; btn.removeAttribute('aria-disabled'); btn.textContent = 'Refresh';
       }, DELAY);
     });

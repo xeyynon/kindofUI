@@ -3,7 +3,7 @@
 // Use it as <kui-timeline></kui-timeline>. To change the text or the look, edit "html" and "css" below, then reload the page.
 {
 const html = `
-<div class="stage s-tl"><ol><li class="done"><b>Order placed</b><span>Mon 3 Nov, 10:14 AM</span></li><li class="done"><b>Packed at warehouse</b><span>Mon 3 Nov, 6:40 PM</span></li><li class="done"><b>Shipped</b><span>Tue 4 Nov, 9:05 AM · Tracking 7731 0042</span></li><li class="cur"><b>Out for delivery</b><span>Today, 8:12 AM</span></li><li><b>Delivered</b><span>Expected by 7 PM</span></li></ol></div>
+<div class="stage s-tl"><ol><li class="done"><b><span class="vh">Done: </span>Order placed</b><span>Mon 3 Nov, 10:14 AM</span></li><li class="done"><b><span class="vh">Done: </span>Packed at warehouse</b><span>Mon 3 Nov, 6:40 PM</span></li><li class="done"><b><span class="vh">Done: </span>Shipped</b><span>Tue 4 Nov, 9:05 AM · Tracking 7731 0042</span></li><li class="cur" aria-current="step"><b><span class="vh">Now: </span>Out for delivery</b><span>Today, 8:12 AM</span></li><li><b>Delivered</b><span>Expected by 7 PM</span></li></ol></div>
 `;
 
 const css = `
@@ -24,6 +24,7 @@ const css = `
 .s-tl li.done::before { background: #16a34a; border-color: #16a34a; }
 .s-tl li.cur::before { border-color: #3557e0; box-shadow: 0 0 0 4px rgba(53,87,224,.2); }
 .s-tl li span { font-size: 11px; color: #6e6e6e; }
+.s-tl .vh { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
 `;
 
 class KuiTimeline extends (globalThis.HTMLElement || class {}) {

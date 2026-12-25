@@ -13,8 +13,8 @@ Grey shimmering shapes show where content will be while it loads, so people see 
   - You know how much is done, such as a percentage: [Loaders & progress](loaders.md)
   - The load takes less than about one second: [Doherty threshold](doherty.md)
 - **Make it work for everyone:**
-  - Tell screen readers when the content is ready. They cannot see that the grey shapes went away. WCAG 2.2, Status Messages (4.1.3). The demo does not do this yet.
-  - Stop the shimmer for people who ask for less motion. WCAG 2.2, Pause, Stop, Hide (2.2.2). This site does it for the demo, but the copied code does not.
+  - Tell screen readers when the content is ready. They cannot see that the grey shapes went away. WCAG 2.2, Status Messages (4.1.3). The demo does this.
+  - Stop the shimmer for people who ask for less motion. WCAG 2.2, Pause, Stop, Hide (2.2.2). The demo does this.
 - **Seen in:** YouTube, Facebook, LinkedIn, Swiggy
 - **Source (expert advice):** [Nielsen Norman Group, Skeleton Screens 101](https://www.nngroup.com/articles/skeleton-screens/#:~:text=skeleton%20screens%20should%20be%20used%20with%20a%20wait%20time): "skeleton screens should be used with a wait time that’s under 10 seconds". It backs this use: "Content that loads within a few seconds". Quote found on 2026-12-24.
 - **Browser support:** Works in all major browsers (Baseline Widely available). Browsers support every web feature that the site found in this code.
@@ -31,8 +31,8 @@ Use something else when:
 - You know how much is done, such as a percentage: Loaders & progress
 - The load takes less than about one second: Doherty threshold
 Make it work for everyone:
-- Tell screen readers when the content is ready. They cannot see that the grey shapes went away. WCAG 2.2, Status Messages (4.1.3). The demo does not do this yet.
-- Stop the shimmer for people who ask for less motion. WCAG 2.2, Pause, Stop, Hide (2.2.2). This site does it for the demo, but the copied code does not.
+- Tell screen readers when the content is ready. They cannot see that the grey shapes went away. WCAG 2.2, Status Messages (4.1.3). The demo does this.
+- Stop the shimmer for people who ask for less motion. WCAG 2.2, Pause, Stop, Hide (2.2.2). The demo does this.
 Seen in: YouTube, Facebook, LinkedIn, Swiggy
 Source: Expert advice, Nielsen Norman Group, "Skeleton Screens 101": "skeleton screens should be used with a wait time that’s under 10 seconds". It backs this use: "Content that loads within a few seconds". https://www.nngroup.com/articles/skeleton-screens/ (quote found on 24 Dec 2026)
 Browser support: Works in all major browsers (Baseline Widely available). Browsers support every web feature that the site found in this code.
@@ -62,6 +62,7 @@ Copy and adapt the code. Most of the CSS applies only to this demo. Your page sh
     </div>
     <div class="col" id="skel-r"></div>
     <button class="rp" id="skel-btn">Reload</button>
+    <span class="vh" role="status"></span>
   </div>
 ```
 
@@ -86,6 +87,10 @@ Copy and adapt the code. Most of the CSS applies only to this demo. Your page sh
 .s-skel .av { width: 24px; height: 24px; border-radius: 50%; flex: none; }
 .s-skel .ph { height: 44px; border-radius: 6px; }
 .s-skel .rp { position: absolute; right: 12px; bottom: 10px; border: 1px solid #d6dae1; background: #fff; border-radius: 6px; padding: 4px 10px; font-size: 11px; }
+.s-skel .vh { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+@media (prefers-reduced-motion:reduce) {
+  .s-skel .sk::after { animation: none; }
+}
 @keyframes shim {
   from{transform:translateX(-100%)}to{transform:translateX(100%)}
 }
@@ -110,6 +115,7 @@ document.querySelectorAll('.s-skel:not([data-started])').forEach(demo => {
     <div class="post"><div class="row"><span class="av" style="background:#10b981;border-radius:50%;width:24px;height:24px"></span><b>Kabir Sen</b></div><span class="ph" style="background:linear-gradient(135deg,#fbbf24,#f87171)"></span></div>`;
   const skel=$('.s-skel .col').innerHTML.replace('Loading','Loading…');
   sr.innerHTML=loaded;
-  $('#skel-btn').addEventListener('click',()=>{sr.innerHTML=skel;setTimeout(()=>sr.innerHTML=loaded,1500)});
+  const skSay=$('.s-skel [role=status]');let skT;
+  $('#skel-btn').addEventListener('click',()=>{sr.innerHTML=skel;skSay.textContent='Loading';clearTimeout(skT);skT=setTimeout(()=>{sr.innerHTML=loaded;skSay.textContent='2 posts loaded'},1500)});
 });
 ```

@@ -122,13 +122,13 @@ body{margin:0;background:var(--k-bg);color:var(--k-fg);font:400 16px/1.6 Figtree
 <h2 class="k-h" id="k-a">Flat design</h2>
 <div class="k-demo" role="group" aria-label="Live demo: Flat design"><kui-flat></kui-flat></div>
 <p class="k-to"><a href="/patterns/flat">Code and full advice: Flat design</a></p>
-<p class="k-only">The field, the button and the switch under the picture are only on this page. The copied code leaves this out.</p>
+<p class="k-only">The buttons under &quot;Menu&quot; are only on this page. The copied code leaves this out.</p>
 </section>
 <section aria-labelledby="k-b">
 <h2 class="k-h" id="k-b">Material Design</h2>
 <div class="k-demo" role="group" aria-label="Live demo: Material Design"><kui-material></kui-material></div>
 <p class="k-to"><a href="/patterns/material">Code and full advice: Material Design</a></p>
-<p class="k-only">The field, the button and the switch under the picture are only on this page. The copied code leaves this out.</p>
+<p class="k-only">The buttons under &quot;Menu&quot; are only on this page. The copied code leaves this out.</p>
 </section>
 </div>
 <noscript><p>The two demos need JavaScript.</p></noscript>
@@ -193,14 +193,9 @@ const html = `
     <div style="background:#d32f2f"><i>⌂</i><span>Home</span></div>
     <div style="background:#00796b"><i>✎</i><span>Notes</span></div>
     <div class="w2" style="background:#3949ab"><i>☷</i><span>Calendar</span></div>
-  </div>
+  <ul><li>Pin to start</li><li>Make larger</li><li>Remove</li></ul></div>
 
-<form class="lk" novalidate>
-  <div class="f"><label for="lk-n">Your name</label><input id="lk-n" autocomplete="off" aria-describedby="lk-s"></div>
-  <button type="submit" class="go">Save</button>
-  <button type="button" class="sw" role="switch" aria-checked="false"><i></i>Reminders</button>
-  <p id="lk-s" role="status">Nothing is saved yet.</p>
-</form>
+<div class="bar3"><div role="group" aria-label="Menu"><b>Menu</b><button type="button" aria-pressed="true">Closed</button><button type="button" aria-pressed="false">Open</button></div><p role="status">All the tiles lie on one level.</p></div>
 `;
 
 const css = `
@@ -217,23 +212,20 @@ const css = `
 .s-flat i { font-style: normal; font-size: 22px; line-height: 1; }
 .s-flat .w2 { grid-column: span 2; }
 .s-flat .h2 { grid-row: span 2; }
-.lk, .lk * { box-sizing: border-box; }
-.lk { --bg: #fff; --ink: #1f2430; --line: #767d8a; --fill: #1f2430; --on: #fff; --r: 6px; --ring: #3557e0; margin: 0; padding: 16px; display: flex; flex-wrap: wrap; align-items: end; gap: 12px; background: var(--bg); color: var(--ink); font: 14px/1.4 system-ui, sans-serif; }
-.lk .f { flex: 1 1 150px; min-width: 0; display: grid; gap: 4px; }
-.lk label { font-size: 13px; }
-.lk input { width: 100%; min-height: 40px; padding: 6px 10px; border: 1px solid var(--line); border-radius: var(--r); background: var(--field, var(--bg)); color: var(--ink); font: inherit; }
-.lk button { min-height: 40px; padding: 6px 14px; border: 0; border-radius: var(--r); background: var(--fill); color: var(--on); font: inherit; font-weight: 600; cursor: pointer; }
-.lk .sw { display: inline-flex; align-items: center; gap: 8px; padding: 6px 2px; background: none; color: var(--ink); font-weight: 400; box-shadow: none; }
-.lk .sw i { width: 40px; height: 24px; flex: none; border: 2px solid var(--ink); border-radius: 12px; display: flex; align-items: center; padding: 0 3px; }
-.lk .sw i::before { content: ""; width: 14px; height: 14px; border-radius: 50%; background: var(--ink); }
-.lk .sw[aria-checked="true"] i { justify-content: flex-end; background: var(--fill); border-color: var(--fill); }
-.lk .sw[aria-checked="true"] i::before { background: var(--on); }
-.lk :focus-visible { outline: 2px solid var(--ring); outline-offset: 2px; }
-.lk p { flex-basis: 100%; margin: 0; font-size: 13px; }
-.lk { --bg: #263238; --ink: #fff; --line: #fff; --fill: #fb8c00; --on: #151821; --r: 0; --ring: #fff; --field: #37474f; }
-.lk input { border-width: 0 0 2px; }
-.lk .go:hover { background: #ffa726; }
-.lk .go:active { background: #ffcc80; }
+.bar3, .bar3 * { box-sizing: border-box; }
+.bar3 { padding: 12px 16px 14px; border-top: 1px solid #dfe3ea; background: #fff; color: #1f2430; font: 13px/1.45 system-ui, sans-serif; display: grid; gap: 8px; }
+.bar3 div { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+.bar3 b { font-weight: 600; margin-right: 4px; }
+.bar3 button { min-height: 36px; padding: 6px 12px; border: 1px solid #767d8a; border-radius: 6px; background: #fff; color: #1f2430; font: inherit; cursor: pointer; }
+.bar3 button:hover { background: #f3f4f7; }
+.bar3 button[aria-pressed="true"] { background: #1f2430; border-color: #1f2430; color: #fff; }
+.bar3 button:focus-visible { outline: 2px solid #3557e0; outline-offset: 2px; }
+.bar3 p { margin: 0; min-height: 38px; }
+
+.s-flat ul { position: absolute; left: 25%; top: 20%; width: 42%; margin: 0; padding: 6px 0; list-style: none; background: #37474f; font-size: 13px; }
+.s-flat:not([data-own]) ul { display: none; }
+.s-flat li { padding: 8px 14px; }
+
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}}
 `;
 
@@ -241,14 +233,11 @@ const css = `
 function start(document) {
 
 (() => {
-  const form = document.querySelector('.lk'), field = document.querySelector('#lk-n'), say = document.querySelector('#lk-s'), sw = document.querySelector('.lk .sw'), stage = document.querySelector('.stage');
-  const on = () => sw.getAttribute('aria-checked') === 'true';
-  form.addEventListener('submit', e => { e.preventDefault(); const n = field.value.trim();
-    if (!n) { field.setAttribute('aria-invalid', 'true'); say.textContent = 'Type a name first.'; field.focus(); return; }
-    field.removeAttribute('aria-invalid'); say.textContent = 'Saved for ' + n + '. Reminders are ' + (on() ? 'on.' : 'off.'); });
-  sw.addEventListener('click', () => { sw.setAttribute('aria-checked', String(!on())); say.textContent = 'Reminders are ' + (on() ? 'on.' : 'off.'); });
-  // the buttons and links in the picture above belong to an example page
-  stage.addEventListener('click', e => { const b = e.target.closest('button:not([data-toggle]):not([role=switch]), a'); if (b) say.textContent = 'This is a part of the picture. Press the controls here.'; });
+  const all = s => [...document.querySelectorAll(s)], bs = all('.bar3 button'), say = document.querySelector('.bar3 p'), one = b => bs.forEach(x => x.setAttribute('aria-pressed', String(x === b)));
+  // a part that scrolls on a phone also scrolls with the arrow keys
+  const keys = (e, name) => { if (e.scrollWidth > e.clientWidth + 1 || e.scrollHeight > e.clientHeight + 1) { e.tabIndex = 0; e.setAttribute('role', 'region'); e.setAttribute('aria-label', name); } };
+  const st = document.querySelector('.s-flat'), lines = ["All the tiles lie on one level.","The menu has no shadow. It looks like one more tile, not like a part on top."];
+  bs.forEach((b, i) => b.addEventListener('click', () => { one(b); if (i) st.dataset.own = i; else delete st.dataset.own; say.textContent = lines[i]; }));
 })();
 }
 
@@ -256,7 +245,8 @@ function start(document) {
 function own(root, signal) {
   return [
     {
-      querySelector: s => root.querySelector(s)
+      querySelector: s => root.querySelector(s),
+      querySelectorAll: s => root.querySelectorAll(s)
     }
   ];
 }
@@ -288,14 +278,9 @@ const html = `
     <div class="item"><span class="av">AK</span><div><b>Ananya Kapoor</b><br><span style="color:#666">Design review moved to 4 PM</span></div></div>
     <div class="item"><span class="av" style="background:#386a20">RS</span><div><b>Rohan Shah</b><br><span style="color:#666">Here are the final icons</span></div></div>
     <button class="fab" aria-label="Compose">+</button>
-  </div>
+  <ul><li>Mark as read</li><li>Move to a folder</li><li>Delete</li></ul></div>
 
-<form class="lk" novalidate>
-  <div class="f"><label for="lk-n">Your name</label><input id="lk-n" autocomplete="off" aria-describedby="lk-s"></div>
-  <button type="submit" class="go">Save</button>
-  <button type="button" class="sw" role="switch" aria-checked="false"><i></i>Reminders</button>
-  <p id="lk-s" role="status">Nothing is saved yet.</p>
-</form>
+<div class="bar3"><div role="group" aria-label="Menu"><b>Menu</b><button type="button" aria-pressed="true">Closed</button><button type="button" aria-pressed="false">Open</button></div><p role="status">The cards lie a little above the page. The round button lies higher.</p></div>
 `;
 
 const css = `
@@ -315,24 +300,20 @@ const css = `
 .s-mat .item { margin: 8px 14px; background: #fff; border-radius: 12px; padding: 10px 12px; display: flex; gap: 10px; align-items: center; box-shadow: 0 1px 3px rgba(0,0,0,.18),0 1px 2px rgba(0,0,0,.1); font-size: 12px; }
 .s-mat .av { width: 32px; height: 32px; border-radius: 50%; background: #7d5260; color: #fff; display: grid; place-items: center; font-weight: 600; flex: none; }
 .s-mat .fab { position: absolute; right: 16px; bottom: 16px; width: 54px; height: 54px; border-radius: 16px; background: #eaddff; color: #21005d; border: 0; font-size: 26px; line-height: 1; box-shadow: 0 3px 6px rgba(0,0,0,.25); }
-.lk, .lk * { box-sizing: border-box; }
-.lk { --bg: #fff; --ink: #1f2430; --line: #767d8a; --fill: #1f2430; --on: #fff; --r: 6px; --ring: #3557e0; margin: 0; padding: 16px; display: flex; flex-wrap: wrap; align-items: end; gap: 12px; background: var(--bg); color: var(--ink); font: 14px/1.4 system-ui, sans-serif; }
-.lk .f { flex: 1 1 150px; min-width: 0; display: grid; gap: 4px; }
-.lk label { font-size: 13px; }
-.lk input { width: 100%; min-height: 40px; padding: 6px 10px; border: 1px solid var(--line); border-radius: var(--r); background: var(--field, var(--bg)); color: var(--ink); font: inherit; }
-.lk button { min-height: 40px; padding: 6px 14px; border: 0; border-radius: var(--r); background: var(--fill); color: var(--on); font: inherit; font-weight: 600; cursor: pointer; }
-.lk .sw { display: inline-flex; align-items: center; gap: 8px; padding: 6px 2px; background: none; color: var(--ink); font-weight: 400; box-shadow: none; }
-.lk .sw i { width: 40px; height: 24px; flex: none; border: 2px solid var(--ink); border-radius: 12px; display: flex; align-items: center; padding: 0 3px; }
-.lk .sw i::before { content: ""; width: 14px; height: 14px; border-radius: 50%; background: var(--ink); }
-.lk .sw[aria-checked="true"] i { justify-content: flex-end; background: var(--fill); border-color: var(--fill); }
-.lk .sw[aria-checked="true"] i::before { background: var(--on); }
-.lk :focus-visible { outline: 2px solid var(--ring); outline-offset: 2px; }
-.lk p { flex-basis: 100%; margin: 0; font-size: 13px; }
-.lk { --bg: #fdf7ff; --ink: #1d1b20; --line: #79747e; --fill: #6750a4; --ring: #6750a4; font-family: Roboto, system-ui, sans-serif; }
-.lk input { --r: 4px; }
-.lk .go { --r: 20px; padding: 6px 22px; box-shadow: 0 1px 2px rgba(0,0,0,.3), 0 1px 3px 1px rgba(0,0,0,.15); transition: box-shadow .15s; }
-.lk .go:hover { box-shadow: 0 1px 2px rgba(0,0,0,.3), 0 2px 6px 2px rgba(0,0,0,.15); }
-.lk .go:active { background: #4f378b; box-shadow: none; }
+.bar3, .bar3 * { box-sizing: border-box; }
+.bar3 { padding: 12px 16px 14px; border-top: 1px solid #dfe3ea; background: #fff; color: #1f2430; font: 13px/1.45 system-ui, sans-serif; display: grid; gap: 8px; }
+.bar3 div { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+.bar3 b { font-weight: 600; margin-right: 4px; }
+.bar3 button { min-height: 36px; padding: 6px 12px; border: 1px solid #767d8a; border-radius: 6px; background: #fff; color: #1f2430; font: inherit; cursor: pointer; }
+.bar3 button:hover { background: #f3f4f7; }
+.bar3 button[aria-pressed="true"] { background: #1f2430; border-color: #1f2430; color: #fff; }
+.bar3 button:focus-visible { outline: 2px solid #3557e0; outline-offset: 2px; }
+.bar3 p { margin: 0; min-height: 38px; }
+
+.s-mat ul { position: absolute; left: 25%; top: 20%; width: 42%; min-width: 130px; margin: 0; padding: 8px 0; list-style: none; border-radius: 4px; background: #f3edf7; font-size: 13px; box-shadow: 0 8px 10px 1px rgba(0,0,0,.2), 0 3px 14px 2px rgba(0,0,0,.16), 0 5px 5px -3px rgba(0,0,0,.24); }
+.s-mat:not([data-own]) ul { display: none; }
+.s-mat li { padding: 8px 14px; }
+
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}}
 `;
 
@@ -340,14 +321,11 @@ const css = `
 function start(document) {
 
 (() => {
-  const form = document.querySelector('.lk'), field = document.querySelector('#lk-n'), say = document.querySelector('#lk-s'), sw = document.querySelector('.lk .sw'), stage = document.querySelector('.stage');
-  const on = () => sw.getAttribute('aria-checked') === 'true';
-  form.addEventListener('submit', e => { e.preventDefault(); const n = field.value.trim();
-    if (!n) { field.setAttribute('aria-invalid', 'true'); say.textContent = 'Type a name first.'; field.focus(); return; }
-    field.removeAttribute('aria-invalid'); say.textContent = 'Saved for ' + n + '. Reminders are ' + (on() ? 'on.' : 'off.'); });
-  sw.addEventListener('click', () => { sw.setAttribute('aria-checked', String(!on())); say.textContent = 'Reminders are ' + (on() ? 'on.' : 'off.'); });
-  // the buttons and links in the picture above belong to an example page
-  stage.addEventListener('click', e => { const b = e.target.closest('button:not([data-toggle]):not([role=switch]), a'); if (b) say.textContent = 'This is a part of the picture. Press the controls here.'; });
+  const all = s => [...document.querySelectorAll(s)], bs = all('.bar3 button'), say = document.querySelector('.bar3 p'), one = b => bs.forEach(x => x.setAttribute('aria-pressed', String(x === b)));
+  // a part that scrolls on a phone also scrolls with the arrow keys
+  const keys = (e, name) => { if (e.scrollWidth > e.clientWidth + 1 || e.scrollHeight > e.clientHeight + 1) { e.tabIndex = 0; e.setAttribute('role', 'region'); e.setAttribute('aria-label', name); } };
+  const st = document.querySelector('.s-mat'), lines = ["The cards lie a little above the page. The round button lies higher.","The large shadow says that the menu lies on top of all the rest."];
+  bs.forEach((b, i) => b.addEventListener('click', () => { one(b); if (i) st.dataset.own = i; else delete st.dataset.own; say.textContent = lines[i]; }));
 })();
 }
 
@@ -355,7 +333,8 @@ function start(document) {
 function own(root, signal) {
   return [
     {
-      querySelector: s => root.querySelector(s)
+      querySelector: s => root.querySelector(s),
+      querySelectorAll: s => root.querySelectorAll(s)
     }
   ];
 }

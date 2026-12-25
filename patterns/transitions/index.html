@@ -96,7 +96,7 @@ body{margin:0;background:var(--k-bg);color:var(--k-fg);font:400 16px/1.6 Figtree
 :root { --display: "Bricolage Grotesque",system-ui,sans-serif; }
 /* fonts used (all on Google Fonts): Bricolage Grotesque */
 /* the tag styles of your page do not change this demo */
-.s-pt :where(button, b, i) { all: revert; }
+.s-pt :where(button, h5, i) { all: revert; }
 /* base styles the site gives every demo (scoped to this demo) */
 .s-pt, .s-pt *, .s-pt *::before, .s-pt *::after { box-sizing: border-box; }
 .s-pt { position: relative; height: 290px; border-bottom: 1px solid transparent; overflow: hidden auto; overflow-wrap: break-word; font: 15px/1.55 system-ui, sans-serif; color: #1f2430; color-scheme: light; }
@@ -112,13 +112,16 @@ body{margin:0;background:var(--k-bg);color:var(--k-fg);font:400 16px/1.6 Figtree
 .s-pt .ls button { display: flex; gap: 10px; align-items: center; border: 1px solid #eef0f3; background: #fff; border-radius: 8px; padding: 6px; font-weight: 600; text-align: left; color: #1f2430; width: 100%; }
 .s-pt .ls i { width: 40px; height: 30px; border-radius: 5px; flex: none; }
 .s-pt .det i { display: block; height: 90px; border-radius: 8px; }
-.s-pt .det b { font: 700 18px var(--display); }
+.s-pt .det h5 { margin: 0; font: 700 18px var(--display); }
 .s-pt .det span { color: #666; }
 .s-pt .bk { justify-self: start; border: 0; background: none; color: #3557e0; font-weight: 600; padding: 0; }
 .s-pt .anim-slide { animation: ptin .35s cubic-bezier(.2,.8,.2,1); }
 .s-pt .anim-back { animation: ptback .35s cubic-bezier(.2,.8,.2,1); }
 .s-pt .anim-fade { animation: ptfade .3s ease; }
 .s-pt .anim-scale { animation: ptzoom .3s cubic-bezier(.2,.8,.2,1); }
+@media (prefers-reduced-motion:reduce) {
+  .s-pt .pg2 { animation: none; }
+}
 @keyframes ptin {
   from{transform:translateX(100%)}
 }
@@ -209,7 +212,7 @@ body{margin:0;background:var(--k-bg);color:var(--k-fg);font:400 16px/1.6 Figtree
 <div class="k-demo" role="group" aria-label="Live demo: Page transitions">
 <div class="stage s-pt">
     <div class="mode"><span>Transition:</span><button class="on" data-m="slide" aria-pressed="true">Slide</button><button data-m="fade" aria-pressed="false">Fade</button><button data-m="scale" aria-pressed="false">Zoom</button></div>
-    <div class="vw"><div class="pg2 ls" id="pt-list"><button data-i="0"><i style="background:linear-gradient(135deg,#f6d365,#fda085)"></i>Goa</button><button data-i="1"><i style="background:linear-gradient(135deg,#84fab0,#8fd3f4)"></i>Munnar</button><button data-i="2"><i style="background:linear-gradient(135deg,#a18cd1,#fbc2eb)"></i>Jaipur</button></div><div class="pg2 det" id="pt-det" hidden=""><button class="bk" id="pt-bk">‹ Back</button><i id="pt-img"></i><b id="pt-tt">Goa</b><span>3 nights · from ₹12,400</span></div></div>
+    <div class="vw"><div class="pg2 ls" id="pt-list"><button data-i="0"><i style="background:linear-gradient(135deg,#f6d365,#fda085)"></i>Goa</button><button data-i="1"><i style="background:linear-gradient(135deg,#84fab0,#8fd3f4)"></i>Munnar</button><button data-i="2"><i style="background:linear-gradient(135deg,#a18cd1,#fbc2eb)"></i>Jaipur</button></div><div class="pg2 det" id="pt-det" hidden=""><button class="bk" id="pt-bk">‹ Back</button><i id="pt-img"></i><h5 role="none" id="pt-tt" tabindex="-1">Goa</h5><span>3 nights · from ₹12,400</span></div></div>
   </div>
 
 </div>
@@ -223,7 +226,7 @@ body{margin:0;background:var(--k-bg);color:var(--k-fg);font:400 16px/1.6 Figtree
 <div><dt>Good for</dt><dd>Motion that shows where content came from and went.</dd></div>
 <div><dt>Watch out</dt><dd>Slow transitions that delay every tap.</dd></div>
 <div><dt>Use something else when</dt><dd><ul><li>Only one small element moves: <a href="/patterns/easing">Easing curves</a></li><li>The next screen is slow to load: <a href="/patterns/skeleton">Skeleton loading</a></li></ul></dd></div>
-<div><dt>Make it work for everyone</dt><dd><ul><li>Move the focus to the title of the new screen. The motion does not tell screen readers that the page changed. WCAG 2.2, Focus Order (2.4.3). The demo does not do this yet.</li><li>For people who ask for less motion, change the screen at once. WCAG 2.2, Animation from Interactions (2.3.3, level AAA). This site does it for the demo, but the copied code does not.</li></ul></dd></div>
+<div><dt>Make it work for everyone</dt><dd><ul><li>Move the focus to the title of the new screen. The motion does not tell screen readers that the page changed. WCAG 2.2, Focus Order (2.4.3). The demo does this.</li><li>For people who ask for less motion, change the screen at once. WCAG 2.2, Animation from Interactions (2.3.3, level AAA). The demo does this.</li></ul></dd></div>
 <div><dt>Seen in</dt><dd>iOS navigation, Material container transform.</dd></div>
 <div><dt>Source</dt><dd>Expert advice, <a href="https://www.nngroup.com/articles/animation-duration/#:~:text=too%20slow%2C%20and%20it%20becomes%20intrusive%20and%20feels%20like%20a%20delay%20to%20the%20user">Nielsen Norman Group, Executing UX Animations: Duration and Motion Characteristics</a>: “too slow, and it becomes intrusive and feels like a delay to the user”. It backs this warning: “Slow transitions that delay every tap”. Quote found on 24 Dec 2026.</dd></div>
 <div><dt>Browser support</dt><dd>Works in all major browsers (Baseline Widely available). Browsers support every web feature that the site found in this code.</dd></div>
@@ -238,8 +241,8 @@ Use something else when:
 - Only one small element moves: Easing curves
 - The next screen is slow to load: Skeleton loading
 Make it work for everyone:
-- Move the focus to the title of the new screen. The motion does not tell screen readers that the page changed. WCAG 2.2, Focus Order (2.4.3). The demo does not do this yet.
-- For people who ask for less motion, change the screen at once. WCAG 2.2, Animation from Interactions (2.3.3, level AAA). This site does it for the demo, but the copied code does not.
+- Move the focus to the title of the new screen. The motion does not tell screen readers that the page changed. WCAG 2.2, Focus Order (2.4.3). The demo does this.
+- For people who ask for less motion, change the screen at once. WCAG 2.2, Animation from Interactions (2.3.3, level AAA). The demo does this.
 Seen in: iOS navigation, Material container transform
 Source: Expert advice, Nielsen Norman Group, &quot;Executing UX Animations: Duration and Motion Characteristics&quot;: &quot;too slow, and it becomes intrusive and feels like a delay to the user&quot;. It backs this warning: &quot;Slow transitions that delay every tap&quot;. https://www.nngroup.com/articles/animation-duration/ (quote found on 24 Dec 2026)
 Browser support: Works in all major browsers (Baseline Widely available). Browsers support every web feature that the site found in this code.
@@ -256,12 +259,12 @@ The kindofui code below is a small working demo of the practice.</code></pre></d
 <div data-k-fw="HTML">
 <div class="k-code"><div class="k-ch"><h3>HTML</h3><button type="button" class="k-btn" data-k-copy aria-label="Copy HTML">Copy</button></div><pre tabindex="0" role="region" aria-label="HTML"><code>&lt;div class=&quot;stage s-pt&quot;&gt;
     &lt;div class=&quot;mode&quot;&gt;&lt;span&gt;Transition:&lt;/span&gt;&lt;button class=&quot;on&quot; data-m=&quot;slide&quot; aria-pressed=&quot;true&quot;&gt;Slide&lt;/button&gt;&lt;button data-m=&quot;fade&quot; aria-pressed=&quot;false&quot;&gt;Fade&lt;/button&gt;&lt;button data-m=&quot;scale&quot; aria-pressed=&quot;false&quot;&gt;Zoom&lt;/button&gt;&lt;/div&gt;
-    &lt;div class=&quot;vw&quot;&gt;&lt;div class=&quot;pg2 ls&quot; id=&quot;pt-list&quot;&gt;&lt;button data-i=&quot;0&quot;&gt;&lt;i style=&quot;background:linear-gradient(135deg,#f6d365,#fda085)&quot;&gt;&lt;/i&gt;Goa&lt;/button&gt;&lt;button data-i=&quot;1&quot;&gt;&lt;i style=&quot;background:linear-gradient(135deg,#84fab0,#8fd3f4)&quot;&gt;&lt;/i&gt;Munnar&lt;/button&gt;&lt;button data-i=&quot;2&quot;&gt;&lt;i style=&quot;background:linear-gradient(135deg,#a18cd1,#fbc2eb)&quot;&gt;&lt;/i&gt;Jaipur&lt;/button&gt;&lt;/div&gt;&lt;div class=&quot;pg2 det&quot; id=&quot;pt-det&quot; hidden=&quot;&quot;&gt;&lt;button class=&quot;bk&quot; id=&quot;pt-bk&quot;&gt;‹ Back&lt;/button&gt;&lt;i id=&quot;pt-img&quot;&gt;&lt;/i&gt;&lt;b id=&quot;pt-tt&quot;&gt;Goa&lt;/b&gt;&lt;span&gt;3 nights · from ₹12,400&lt;/span&gt;&lt;/div&gt;&lt;/div&gt;
+    &lt;div class=&quot;vw&quot;&gt;&lt;div class=&quot;pg2 ls&quot; id=&quot;pt-list&quot;&gt;&lt;button data-i=&quot;0&quot;&gt;&lt;i style=&quot;background:linear-gradient(135deg,#f6d365,#fda085)&quot;&gt;&lt;/i&gt;Goa&lt;/button&gt;&lt;button data-i=&quot;1&quot;&gt;&lt;i style=&quot;background:linear-gradient(135deg,#84fab0,#8fd3f4)&quot;&gt;&lt;/i&gt;Munnar&lt;/button&gt;&lt;button data-i=&quot;2&quot;&gt;&lt;i style=&quot;background:linear-gradient(135deg,#a18cd1,#fbc2eb)&quot;&gt;&lt;/i&gt;Jaipur&lt;/button&gt;&lt;/div&gt;&lt;div class=&quot;pg2 det&quot; id=&quot;pt-det&quot; hidden=&quot;&quot;&gt;&lt;button class=&quot;bk&quot; id=&quot;pt-bk&quot;&gt;‹ Back&lt;/button&gt;&lt;i id=&quot;pt-img&quot;&gt;&lt;/i&gt;&lt;h5 id=&quot;pt-tt&quot; tabindex=&quot;-1&quot;&gt;Goa&lt;/h5&gt;&lt;span&gt;3 nights · from ₹12,400&lt;/span&gt;&lt;/div&gt;&lt;/div&gt;
   &lt;/div&gt;</code></pre></div>
 <div class="k-code"><div class="k-ch"><h3>CSS</h3><button type="button" class="k-btn" data-k-copy aria-label="Copy CSS">Copy</button></div><pre tabindex="0" role="region" aria-label="CSS"><code>:root { --display: &quot;Bricolage Grotesque&quot;,system-ui,sans-serif; }
 /* fonts used (all on Google Fonts): Bricolage Grotesque */
 /* the tag styles of your page do not change this demo */
-.s-pt :where(button, b, i) { all: revert; }
+.s-pt :where(button, h5, i) { all: revert; }
 /* base styles the site gives every demo (scoped to this demo) */
 .s-pt, .s-pt *, .s-pt *::before, .s-pt *::after { box-sizing: border-box; }
 .s-pt { position: relative; height: 290px; border-bottom: 1px solid transparent; overflow: hidden auto; overflow-wrap: break-word; font: 15px/1.55 system-ui, sans-serif; color: #1f2430; color-scheme: light; }
@@ -277,13 +280,16 @@ The kindofui code below is a small working demo of the practice.</code></pre></d
 .s-pt .ls button { display: flex; gap: 10px; align-items: center; border: 1px solid #eef0f3; background: #fff; border-radius: 8px; padding: 6px; font-weight: 600; text-align: left; color: #1f2430; width: 100%; }
 .s-pt .ls i { width: 40px; height: 30px; border-radius: 5px; flex: none; }
 .s-pt .det i { display: block; height: 90px; border-radius: 8px; }
-.s-pt .det b { font: 700 18px var(--display); }
+.s-pt .det h5 { margin: 0; font: 700 18px var(--display); }
 .s-pt .det span { color: #666; }
 .s-pt .bk { justify-self: start; border: 0; background: none; color: #3557e0; font-weight: 600; padding: 0; }
 .s-pt .anim-slide { animation: ptin .35s cubic-bezier(.2,.8,.2,1); }
 .s-pt .anim-back { animation: ptback .35s cubic-bezier(.2,.8,.2,1); }
 .s-pt .anim-fade { animation: ptfade .3s ease; }
 .s-pt .anim-scale { animation: ptzoom .3s cubic-bezier(.2,.8,.2,1); }
+@media (prefers-reduced-motion:reduce) {
+  .s-pt .pg2 { animation: none; }
+}
 @keyframes ptin {
   from{transform:translateX(100%)}
 }
@@ -310,7 +316,7 @@ The kindofui code below is a small working demo of the practice.</code></pre></d
   (() =&gt; { let mode = 'slide', at; const L = $('#pt-list'), D = $('#pt-det'); if (!L) return; const T = ['Goa', 'Munnar', 'Jaipur'], G = ['#f6d365,#fda085', '#84fab0,#8fd3f4', '#a18cd1,#fbc2eb'];
     const mb = $$('.s-pt .mode button'); mb.forEach(b =&gt; b.addEventListener('click', () =&gt; { mode = b.dataset.m; mb.forEach(x =&gt; { x.classList.toggle('on', x === b); x.setAttribute('aria-pressed', x === b); }); }));
     const anim = (el, c) =&gt; { el.classList.remove('anim-slide', 'anim-back', 'anim-fade', 'anim-scale'); void el.offsetWidth; el.classList.add(c); };
-    $$('#pt-list button').forEach(b =&gt; b.addEventListener('click', () =&gt; { const i = +b.dataset.i; $('#pt-tt').textContent = T[i]; $('#pt-img').style.background = `linear-gradient(135deg,${G[i]})`; L.hidden = true; D.hidden = false; at = b; $('#pt-bk').focus({ preventScroll: true }); anim(D, 'anim-' + mode); }));
+    $$('#pt-list button').forEach(b =&gt; b.addEventListener('click', () =&gt; { const i = +b.dataset.i; $('#pt-tt').textContent = T[i]; $('#pt-img').style.background = `linear-gradient(135deg,${G[i]})`; L.hidden = true; D.hidden = false; at = b; $('#pt-tt').focus({ preventScroll: true }); anim(D, 'anim-' + mode); }));
     on('#pt-bk', 'click', () =&gt; { D.hidden = true; L.hidden = false; if (at) at.focus({ preventScroll: true }); anim(L, mode === 'slide' ? 'anim-back' : 'anim-' + mode); });
   })();
 });</code></pre></div>
@@ -318,7 +324,7 @@ The kindofui code below is a small working demo of the practice.</code></pre></d
 <div data-k-fw="React" hidden>
 <div class="k-code"><div class="k-ch"><h3>Install</h3><button type="button" class="k-btn" data-k-copy aria-label="Copy Install">Copy</button></div><pre tabindex="0" role="region" aria-label="Install" class="k-wrap"><code>npx shadcn add https://kindofui.vercel.app/r/react-transitions.json</code></pre></div>
 <p>Run the command in the folder of your project. It adds two files to src/kindofui/react: transitions.tsx and transitions.css.</p>
-<div class="k-code"><div class="k-ch"><h3>Example</h3><button type="button" class="k-btn" data-k-copy aria-label="Copy Example">Copy</button></div><pre tabindex="0" role="region" aria-label="Example"><code>import { useState } from 'react';
+<div class="k-code"><div class="k-ch"><h3>Example</h3><button type="button" class="k-btn" data-k-copy aria-label="Copy Example">Copy</button></div><pre tabindex="0" role="region" aria-label="Example"><code>import { useEffect, useRef, useState } from 'react';
 import { PageTransition } from './kindofui/react/transitions';
 
 const places = [['Goa', '#f6d365,#fda085'], ['Munnar', '#84fab0,#8fd3f4'], ['Jaipur', '#a18cd1,#fbc2eb']] as const;
@@ -326,14 +332,16 @@ const places = [['Goa', '#f6d365,#fda085'], ['Munnar', '#84fab0,#8fd3f4'], ['Jai
 export default function App() {
   const [open, setOpen] = useState('');
   const [last, setLast] = useState('');
+  const title = useRef&lt;HTMLHeadingElement&gt;(null);
+  useEffect(() =&gt; title.current?.focus({ preventScroll: true }), [open]);
   const colors = places.find(p =&gt; p[0] === open)?.[1];
 
   return (
     &lt;PageTransition page={open || 'list'} kind=&quot;slide&quot; back={!open}&gt;
       {open ? (
         &lt;div className=&quot;det&quot; style={{ display: 'grid', gap: 8 }}&gt;
-          &lt;button type=&quot;button&quot; className=&quot;bk&quot; autoFocus onClick={() =&gt; { setLast(open); setOpen(''); }}&gt;‹ Back&lt;/button&gt;
-          &lt;i style={{ background: `linear-gradient(135deg,${colors})` }} /&gt;&lt;b&gt;{open}&lt;/b&gt;&lt;span&gt;3 nights · from ₹12,400&lt;/span&gt;
+          &lt;button type=&quot;button&quot; className=&quot;bk&quot; onClick={() =&gt; { setLast(open); setOpen(''); }}&gt;‹ Back&lt;/button&gt;
+          &lt;i style={{ background: `linear-gradient(135deg,${colors})` }} /&gt;&lt;h2 className=&quot;ti&quot; tabIndex={-1} ref={title}&gt;{open}&lt;/h2&gt;&lt;span&gt;3 nights · from ₹12,400&lt;/span&gt;
         &lt;/div&gt;
       ) : (
         &lt;div className=&quot;ls&quot; style={{ display: 'grid', gap: 8 }}&gt;
@@ -360,7 +368,7 @@ export type PageTransitionProps = ComponentProps&lt;'div'&gt; &amp; {
   back?: boolean;
 };
 
-/** Put autoFocus on the first control of the new page, so the keyboard does not start from the top again. With reduced motion, the page changes at once. */
+/** Put the focus on the title of the new page, so the keyboard does not start from the top again. With reduced motion, the page changes at once. */
 export function PageTransition({ page, kind = 'slide', back = false, className = '', children, ...rest }: PageTransitionProps) {
   // The first page is there without a movement.
   const [seen, setSeen] = useState({ page, moved: false });
@@ -384,20 +392,20 @@ export function PageTransition({ page, kind = 'slide', back = false, className =
 .kui-transitions .ls button { display: flex; gap: 10px; align-items: center; border: 1px solid #eef0f3; background: #fff; border-radius: 8px; padding: 6px; font-weight: 600; text-align: left; color: #1f2430; width: 100%; }
 .kui-transitions .ls i { width: 40px; height: 30px; border-radius: 5px; flex: none; }
 .kui-transitions .det i { display: block; height: 90px; border-radius: 8px; }
-.kui-transitions .det b { font: 700 18px var(--display); }
+.kui-transitions .det .ti { margin: 0; font: 700 18px var(--display); }
 .kui-transitions .det span { color: #666; }
 .kui-transitions .bk { justify-self: start; border: 0; background: none; color: #3557e0; font-weight: 600; padding: 0; }
 .kui-transitions .anim-slide { animation: kui-transitions-ptin .35s cubic-bezier(.2,.8,.2,1); }
 .kui-transitions .anim-back { animation: kui-transitions-ptback .35s cubic-bezier(.2,.8,.2,1); }
 .kui-transitions .anim-fade { animation: kui-transitions-ptfade .3s ease; }
 .kui-transitions .anim-scale { animation: kui-transitions-ptzoom .3s cubic-bezier(.2,.8,.2,1); }
+@media (prefers-reduced-motion:reduce) {
+  .kui-transitions .pg2 { animation: none; }
+}
 @keyframes kui-transitions-ptin { from{transform:translateX(100%)} }
 @keyframes kui-transitions-ptback { from{transform:translateX(-100%)} }
 @keyframes kui-transitions-ptfade { from{opacity:0} }
-@keyframes kui-transitions-ptzoom { from{transform:scale(.85);opacity:0} }
-@media (prefers-reduced-motion: reduce) {
-  .kui-transitions .pg2 { animation: none; }
-}</code></pre></div>
+@keyframes kui-transitions-ptzoom { from{transform:scale(.85);opacity:0} }</code></pre></div>
 <p>This is a React 19 component with TypeScript types. It uses only React and plain CSS. The files are yours, so you can change them.</p>
 </div>
 <div data-k-fw="Vue" hidden>
@@ -430,7 +438,7 @@ document.querySelectorAll('.s-pt:not([data-started])').forEach(demo => {
   (() => { let mode = 'slide', at; const L = $('#pt-list'), D = $('#pt-det'); if (!L) return; const T = ['Goa', 'Munnar', 'Jaipur'], G = ['#f6d365,#fda085', '#84fab0,#8fd3f4', '#a18cd1,#fbc2eb'];
     const mb = $$('.s-pt .mode button'); mb.forEach(b => b.addEventListener('click', () => { mode = b.dataset.m; mb.forEach(x => { x.classList.toggle('on', x === b); x.setAttribute('aria-pressed', x === b); }); }));
     const anim = (el, c) => { el.classList.remove('anim-slide', 'anim-back', 'anim-fade', 'anim-scale'); void el.offsetWidth; el.classList.add(c); };
-    $$('#pt-list button').forEach(b => b.addEventListener('click', () => { const i = +b.dataset.i; $('#pt-tt').textContent = T[i]; $('#pt-img').style.background = `linear-gradient(135deg,${G[i]})`; L.hidden = true; D.hidden = false; at = b; $('#pt-bk').focus({ preventScroll: true }); anim(D, 'anim-' + mode); }));
+    $$('#pt-list button').forEach(b => b.addEventListener('click', () => { const i = +b.dataset.i; $('#pt-tt').textContent = T[i]; $('#pt-img').style.background = `linear-gradient(135deg,${G[i]})`; L.hidden = true; D.hidden = false; at = b; $('#pt-tt').focus({ preventScroll: true }); anim(D, 'anim-' + mode); }));
     on('#pt-bk', 'click', () => { D.hidden = true; L.hidden = false; if (at) at.focus({ preventScroll: true }); anim(L, mode === 'slide' ? 'anim-back' : 'anim-' + mode); });
   })();
 });
@@ -444,7 +452,7 @@ function breakBar(stage, id, code) {
   const root = document.createElement('div'); root.className = 'brk'; root.innerHTML = '<div class="brk-bar"><button type="button" class="brk-open" aria-expanded="false">Break it</button></div><p class="brk-say" role="status">Put this demo under stress. The result is measured here, in your browser.</p>';
   const open = root.querySelector('button'), line = root.querySelector('p'); let tool = null, menu = null;
   const load = () => window.kuiBreakIt ? 0 : new Promise((ok, no) => { const s = document.createElement('script'); s.src = '/patterns/break-it.js'; s.onload = ok; s.onerror = () => { s.remove(); no(); }; document.head.append(s); });
-  open.addEventListener('click', async () => { if (!tool) { try { await load(); } catch (_) { root.classList.remove('brk-two'); line.textContent = 'This tool did not load. Check the network, then press the button again.'; return; } root.classList.toggle('brk-two', !!menu); tool = tool || window.kuiBreakIt(stage, id, code, root); } tool(open.ariaExpanded !== 'true'); });
+  open.addEventListener('click', async () => { if (!tool) { try { await load(); } catch (_) { root.classList.remove('brk-two'); line.textContent = 'This tool did not load. Check the network, then press the button again.'; return; } root.classList.toggle('brk-two', !!menu); tool = tool || window.kuiBreakIt(stage, id, () => { const c = code(); return { ...c, css: c.css.replace(/@media \(prefers-reduced-transparency:[^{]*\{[\s\S]*?\n\}\n?/g, '') }; }, root); } tool(open.ariaExpanded !== 'true'); });
   return on => { if (!on) { if (tool) tool(false); if (menu) stage.after(menu); root.remove(); return; }
     menu = stage.parentNode.querySelector('.state-menu'); stage.after(root); if (!menu) return; root.prepend(menu); root.classList.add('brk-two');
     /* "Long text" is in this bar, where it works together with the other stresses. The State menu keeps it in the code and in the prompt */

@@ -1,0 +1,43 @@
+/* Heat map, from kindofui: https://kindofui.vercel.app/patterns/heatmap
+   SPDX-License-Identifier: MIT-0 */
+.kui-heatmap { --body: "Figtree",system-ui,sans-serif; position: relative; overflow-wrap: break-word; color-scheme: light; --c1: #3b62cc; --c2: #d1621f; --c3: #0c8f79; --rest: #a3abb8; --ink: #1f2430; --soft: #5b6475; --grid: #e3e6ec; height: auto; background: #fff; color: var(--ink); font: 13px/1.4 var(--body); display: flex; flex-direction: column; gap: 8px; }
+/* fonts used (all on Google Fonts): Figtree */
+.kui-heatmap, .kui-heatmap *, .kui-heatmap *::before, .kui-heatmap *::after { box-sizing: border-box; }
+.kui-heatmap p { margin: 0; }
+.kui-heatmap .cp { font-weight: 600; font-size: 14px; }
+.kui-heatmap .sub { font-size: 12px; color: var(--soft); }
+.kui-heatmap .ct { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 14px; }
+.kui-heatmap .ck { display: flex; align-items: center; gap: 6px; min-height: 28px; }
+.kui-heatmap .ck input { width: 16px; height: 16px; margin: 0; accent-color: #1f2430; }
+.kui-heatmap .rg { display: flex; flex-wrap: wrap; align-items: center; gap: 2px 10px; flex: 1 1 180px; }
+.kui-heatmap .rg span, .kui-heatmap .rg output { white-space: nowrap; }
+.kui-heatmap .rg input { flex: 1 1 80px; min-width: 0; height: 28px; margin: 0; accent-color: #1f2430; }
+.kui-heatmap .rg output { font-weight: 600; font-variant-numeric: tabular-nums; }
+.kui-heatmap .tt { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: 0 12px; }
+.kui-heatmap .fi { font-size: 13px; }
+.kui-heatmap .rd { margin-top: auto; padding-top: 6px; border-top: 1px solid var(--grid); font-size: 12px; color: var(--soft); min-height: calc(2.8em + 7px); }
+.kui-heatmap .lg { display: flex; flex-wrap: wrap; gap: 2px 14px; font-size: 12px; }
+.kui-heatmap .lg span { display: inline-flex; align-items: center; gap: 6px; }
+.kui-heatmap .ky { flex: none; width: 12px; height: 12px; border-radius: 2px; background: var(--c1); }
+.kui-heatmap table { width: 100%; border-collapse: separate; border-spacing: 1px; table-layout: fixed; font-size: 11.5px; line-height: 1; }
+.kui-heatmap th { padding: 0; font-weight: 400; color: var(--soft); text-align: left; }
+.kui-heatmap tr>:first-child { width: var(--name); }
+.kui-heatmap thead th { height: 18px; text-align: center; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.kui-heatmap td { position: relative; height: 24px; padding: 0; text-align: center; font-variant-numeric: tabular-nums; }
+.kui-heatmap td span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+.kui-heatmap .nu td span, .kui-heatmap td.ov span { position: static; width: auto; height: auto; overflow: visible; clip-path: none; }
+.kui-heatmap td.ov { outline: 1.5px solid var(--ink); outline-offset: -1.5px; font-weight: 600; }
+.kui-heatmap .h0 { background: #edf1fb; }
+.kui-heatmap .h1 { background: #cfd9f4; }
+.kui-heatmap .h2 { background: #a3b6ea; }
+.kui-heatmap .h3 { background: #4a6ace; color: #fff; }
+.kui-heatmap .h4 { background: #263f8c; color: #fff; }
+.kui-heatmap .lg { gap: 2px 10px; }
+.kui-heatmap .ky { width: 16px; }
+.kui-heatmap .rd { min-height: 0; }
+.kui-heatmap .scroll { overflow-x: auto; }
+.kui-heatmap .scroll:focus-visible { outline: 2px solid #1d4ed8; outline-offset: 1px; }
+.kui-heatmap tbody th { overflow-wrap: anywhere; }
+.kui-heatmap .no { background: repeating-linear-gradient(135deg, #fff 0 3px, #d3d8e0 3px 4px); }
+.kui-heatmap td.no span, .kui-heatmap .nu td.no span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+.kui-heatmap td.no i { font-style: normal; }

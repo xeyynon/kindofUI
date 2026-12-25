@@ -1,0 +1,14 @@
+@root { .s-cht: gone; .s-cha: gone; }
+.kui-stackedbar { min-height: drop; padding: drop; }
+.kui-stackedbar .fl { padding: 0 var(--right) 1.6em 0; }
+.kui-stackedbar .fl .gr { inset: 0 var(--right) 1.6em var(--n); }
+.kui-stackedbar .br .mk:nth-of-type(3) { border-right: drop; }
+.kui-stackedbar .br .mk:nth-of-type(3) i { border-radius: drop; }
+.kui-stackedbar .br .mk:last-of-type { border-right: 0; }
+.kui-stackedbar .br .mk:last-of-type i { border-radius: 0 4px 4px 0; }
+.kui-stackedbar .br .nil { border-right: 0; }
+.kui-stackedbar .br b { white-space: nowrap; }
+.kui-stackedbar .no { color: var(--soft); }
+.kui-stackedbar small { display: block; font-size: 11px; }
+.kui-stackedbar .stripes { background-image: repeating-linear-gradient(135deg, transparent 0 4px, #fff 4px 6px); }
+.kui-stackedbar .dots { background-image: radial-gradient(#fff 1.5px, transparent 2px); background-size: 6px 6px; }

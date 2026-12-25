@@ -90,6 +90,7 @@ div.state-bones i:first-child{width:52%}div.state-bones i{width:18%}
 .s-cmd[data-state]:not([data-state="Normal"],[data-state="Long text"]) ul{max-height:124px}
 .s-cmd[data-state="Long text"] li{align-items:center;gap:10px}
 .s-cmd .state-line{border-top:1px solid #eee;padding-inline:14px}
+.s-cmd[data-state]:not([data-state="Normal"],[data-state="Long text"]) .vh{display:none}
 .s-strm[data-state],.s-cite[data-state]{padding-bottom:16px}
 .s-strm:is([data-state="Loading"],[data-state="Slow"],[data-state="Error"]) .ft{visibility:hidden}
 .s-strm:is([data-state="Offline"],[data-state="No permission"]) :is(#st-go,#st-co){display:none}

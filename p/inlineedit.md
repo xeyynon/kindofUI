@@ -76,7 +76,7 @@ Copy and adapt the code. Most of the CSS applies only to this demo. Your page sh
     <div class="rw"><span class="k" id="ied-n">Name</span><span class="v">Asha Flour Mill</span><button type="button" class="ed" aria-label="Edit name">Edit</button></div>
     <div class="rw"><span class="k" id="ied-p">Phone</span><span class="v">0484 555 0127</span><button type="button" class="ed" aria-label="Edit phone">Edit</button></div>
     <div class="rw"><span class="k" id="ied-o">Note</span><span class="v">Delivers on Tuesday. Ring twice.</span><button type="button" class="ed" aria-label="Edit note">Edit</button></div>
-    <p class="st" role="status"></p>
+    <p class="st" id="ied-s" role="status"></p>
   </div>
 ```
 
@@ -122,8 +122,8 @@ document.querySelectorAll('.s-ied:not([data-started])').forEach(demo => {
   // inline edit: the value turns into a field; Enter and Save keep the text, Escape and Cancel bring back the old one
   (() => { const s = demo; const st = $('.st', s);
     $$('.rw', s).forEach(rw => { const k = $('.k', rw), v = $('.v', rw), ed = $('.ed', rw), name = k.textContent; ed.addEventListener('click', () => { const f = document.createElement('form'); f.className = 'fm'; f.noValidate = true; f.innerHTML = `<input aria-labelledby="${k.id}" autocomplete="off"><button>Save</button><button type="button">Cancel</button>`; const i = $('input', f); i.value = v.textContent;
-        const end = t => { f.remove(); v.hidden = ed.hidden = false; ed.focus(); st.textContent = t; }; v.hidden = ed.hidden = true; rw.append(f); st.textContent = ''; i.focus(); i.select(); const since = Date.now(); $$('button', f)[1].addEventListener('click', () => { if (Date.now() - since > 400) end('Nothing changed.'); }); f.addEventListener('keydown', e => { if (e.key === 'Escape') { e.preventDefault(); e.stopPropagation(); end('Nothing changed.'); } });
-        f.addEventListener('submit', e => { e.preventDefault(); const t = i.value.trim(); if (!t && name !== 'Note') { i.setAttribute('aria-invalid', 'true'); st.textContent = `Enter a ${name.toLowerCase()}, or press Cancel.`; return i.focus(); } const same = t === v.textContent; v.textContent = t; end(same ? 'Nothing changed.' : name + ' saved.'); }); }); });
+        const end = t => { f.remove(); v.hidden = ed.hidden = false; ed.focus(); st.textContent = t; }; v.hidden = ed.hidden = true; rw.append(f); st.textContent = ''; i.focus(); i.select(); const since = Date.now(); $$('button', f)[1].addEventListener('click', () => { if (Date.now() - since > 400) end('Nothing changed.'); }); /* the second press of a double press on Edit lands on a button of the field: the focus stays in the field */ f.addEventListener('mousedown', e => { if (Date.now() - since <= 400 && e.target !== i) e.preventDefault(); }); i.addEventListener('input', () => { i.removeAttribute('aria-invalid'); i.removeAttribute('aria-describedby'); }); f.addEventListener('keydown', e => { if (e.key === 'Escape') { e.preventDefault(); e.stopPropagation(); end('Nothing changed.'); } });
+        f.addEventListener('submit', e => { e.preventDefault(); const t = i.value.trim(); if (!t && name !== 'Note') { i.setAttribute('aria-invalid', 'true'); i.setAttribute('aria-describedby', st.id); st.textContent = `Enter a ${name.toLowerCase()}, or press Cancel.`; return i.focus(); } const same = t === v.textContent; v.textContent = t; end(same ? 'Nothing changed.' : name + ' saved.'); }); }); });
   })();
 });
 ```

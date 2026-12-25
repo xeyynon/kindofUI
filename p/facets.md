@@ -12,8 +12,8 @@ Checkboxes narrow a list by several attributes at once, with a live result count
   - People know the name of the item: [Search-first navigation](searchfirst.md)
   - The list is short, and one topic is enough to filter it: [Tag and chip](tagchip.md)
 - **Make it work for everyone:**
-  - Put each group of boxes in a fieldset with a legend. Bold text alone does not name the group. WCAG 2.2, Info and Relationships (1.3.1). The demo does not do this yet.
-  - Tell screen readers the new number of results after each change. WCAG 2.2, Status Messages (4.1.3). The demo does not do this yet.
+  - Put each group of boxes in a fieldset with a legend. Bold text alone does not name the group. WCAG 2.2, Info and Relationships (1.3.1). The demo does this.
+  - Tell screen readers the new number of results after each change. WCAG 2.2, Status Messages (4.1.3). The demo does this.
 - **Seen in:** Amazon, Flipkart, Myntra, Airbnb
 - **Use it in a real product:** [Data.gov](https://catalog.data.gov/). On a wide screen, open Organization Type and choose City Government. Checked on 2026-12-24.
 - **Source (expert advice):** [Nielsen Norman Group, Filters vs. Facets: Definitions](https://www.nngroup.com/articles/filters-vs-facets/#:~:text=faceted%20navigation%20provides%20multiple%20filters%2C%20one%20for%20each%20different%20aspect%20of%20the%20content): "faceted navigation provides multiple filters, one for each different aspect of the content". It backs: "Checkboxes narrow a list by several attributes at once". Quote found on 2026-12-24.
@@ -45,8 +45,8 @@ Use something else when:
 - People know the name of the item: Search-first navigation
 - The list is short, and one topic is enough to filter it: Tag and chip
 Make it work for everyone:
-- Put each group of boxes in a fieldset with a legend. Bold text alone does not name the group. WCAG 2.2, Info and Relationships (1.3.1). The demo does not do this yet.
-- Tell screen readers the new number of results after each change. WCAG 2.2, Status Messages (4.1.3). The demo does not do this yet.
+- Put each group of boxes in a fieldset with a legend. Bold text alone does not name the group. WCAG 2.2, Info and Relationships (1.3.1). The demo does this.
+- Tell screen readers the new number of results after each change. WCAG 2.2, Status Messages (4.1.3). The demo does this.
 Seen in: Amazon, Flipkart, Myntra, Airbnb
 Source: Expert advice, Nielsen Norman Group, "Filters vs. Facets: Definitions": "faceted navigation provides multiple filters, one for each different aspect of the content". It backs: "Checkboxes narrow a list by several attributes at once". https://www.nngroup.com/articles/filters-vs-facets/ (quote found on 24 Dec 2026)
 Browser support: Works in all major browsers (Baseline Widely available). Browsers support every web feature that the site found in this code.
@@ -82,8 +82,8 @@ Copy and adapt the code. The CSS applies only to this demo. It does not change t
 
 ```html
 <div class="stage s-fac">
-    <div class="fl"><b>Brand</b><label for="fac-b1"><input type="checkbox" id="fac-b1" value="Aero" data-k="brand">Aero</label><label for="fac-b2"><input type="checkbox" id="fac-b2" value="Stride" data-k="brand">Stride</label><label for="fac-b3"><input type="checkbox" id="fac-b3" value="Kora" data-k="brand">Kora</label><b>Price</b><label for="fac-p"><input type="checkbox" id="fac-p">Under ₹3,000</label><b>Rating</b><label for="fac-r"><input type="checkbox" id="fac-r" checked="">4★ &amp; up</label></div>
-    <div class="rs"><div class="ct"><b id="fac-n">4</b> results <button id="fac-clr">Clear all</button></div><div class="chips" id="fac-chips"></div><ul id="fac-list"></ul></div>
+    <div class="fl"><fieldset><legend>Brand</legend><label for="fac-b1"><input type="checkbox" id="fac-b1" value="Aero" data-k="brand">Aero</label><label for="fac-b2"><input type="checkbox" id="fac-b2" value="Stride" data-k="brand">Stride</label><label for="fac-b3"><input type="checkbox" id="fac-b3" value="Kora" data-k="brand">Kora</label></fieldset><fieldset><legend>Price</legend><label for="fac-p"><input type="checkbox" id="fac-p">Under ₹3,000</label></fieldset><fieldset><legend>Rating</legend><label for="fac-r"><input type="checkbox" id="fac-r" checked="">4★ &amp; up</label></fieldset></div>
+    <div class="rs"><div class="ct"><span role="status"><b id="fac-n">4</b> results</span> <button id="fac-clr">Clear all</button></div><div class="chips" id="fac-chips"></div><ul id="fac-list"></ul></div>
   </div>
 ```
 
@@ -91,14 +91,15 @@ Copy and adapt the code. The CSS applies only to this demo. It does not change t
 
 ```css
 /* the tag styles of your page do not change this demo */
-.s-fac :where(button, input, label, ul, li, b) { all: revert; }
+.s-fac :where(button, input, label, fieldset, legend, ul, li, b) { all: revert; }
 /* base styles the site gives every demo (scoped to this demo) */
 .s-fac, .s-fac *, .s-fac *::before, .s-fac *::after { box-sizing: border-box; }
 .s-fac { position: relative; height: 290px; border-bottom: 1px solid transparent; overflow: hidden auto; overflow-wrap: break-word; font: 15px/1.55 system-ui, sans-serif; color: #1f2430; color-scheme: light; }
 .s-fac button { font: inherit; cursor: pointer; }
 .s-fac { overflow-wrap: anywhere; background: #fff; color: #1f2430; display: grid; grid-template-columns: minmax(120px,min-content) minmax(0,1fr); font-size: 12px; }
 .s-fac .fl { padding: 12px; border-right: 1px solid #eef0f3; display: grid; grid-auto-rows: max-content; gap: 4px; align-content: start; }
-.s-fac .fl b { font-size: 10px; text-transform: uppercase; letter-spacing: .08em; color: #6e6e6e; margin-top: 6px; }
+.s-fac fieldset { display: grid; gap: 4px; border: 0; margin: 0; padding: 0; min-width: 0; }
+.s-fac legend { padding: 6px 0 0; margin-bottom: 4px; font-weight: 700; font-size: 10px; text-transform: uppercase; letter-spacing: .08em; color: #6e6e6e; }
 .s-fac label { display: flex; gap: 6px; align-items: center; min-height: 20px; }
 .s-fac .rs { padding: 12px; display: grid; gap: 8px; align-content: start; min-width: 0; }
 .s-fac .ct { display: flex; gap: 4px; align-items: center; }
@@ -108,6 +109,7 @@ Copy and adapt the code. The CSS applies only to this demo. It does not change t
 .s-fac ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 5px; }
 .s-fac li { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 6px; border: 1px solid #eef0f3; border-radius: 6px; padding: 6px 8px; }
 .s-fac li span { color: #6e6e6e; white-space: nowrap; }
+.s-fac .ct span { display: flex; gap: 4px; align-items: center; }
 ```
 
 ### JavaScript

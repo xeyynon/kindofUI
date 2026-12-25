@@ -58,14 +58,14 @@ monochrome|h4
 organic|h4
 threed|.nm
 holographic|.nm
-cards|.tx b
+cards|.tx a
 listdetail|button b,button span,#ld-dt h5,#ld-dt b
 kanban|.kc
 carousel|.sl b
 shelf|.tk .t
-sidebar|.sb span,.msg b,.msg div
+sidebar|.sb a,.msg b,.msg div
 tabbar|.scr span
-crumbs|nav>a,nav>span,h5
+crumbs|nav a,nav li>span,h5
 stepper|#stp-pane
 dropdown|.who b,.who small
 navrail|.it3 b,.it3 span
@@ -157,7 +157,7 @@ onepage|section p`;
     settings: ['text', '.s-set .rw{height:46px;overflow:hidden}', 0, 'each row has a fixed height', 'min-height: 46px in place of height'],
     modal: ['text', '.s-modal .dlg{height:138px;overflow:hidden}', 0, 'the dialog has a fixed height and hides the rest', 'no height, and overflow-y: auto on the layer around the dialog'],
     datatable: ['long', '.s-tbl table{table-layout:fixed}.s-tbl td{overflow:hidden;text-overflow:ellipsis}', 0, 'long names end in three dots, and nothing shows the rest', 'no text-overflow: ellipsis. Let the table scroll in its own box'],
-    cards: ['narrow', '.s-cards{grid-template-columns:repeat(3,200px)}', 0, 'three columns with a fixed width', 'grid-template-columns: repeat(3, minmax(0, 1fr))'],
+    cards: ['narrow', '.s-cards ul{grid-template-columns:repeat(3,200px)}', 0, 'three columns with a fixed width', 'grid-template-columns: repeat(3, minmax(0, 1fr))'],
     chat: ['double', '', ['if(e.detail>1)return;', ''], 'the button acts on each click', 'if (event.detail > 1) return; as the first line of the click handler'],
     splitbtn: ['keys', '.s-sbtn .go{line-height:36px}', ['<button type="button" class="go">Send</button>', '<div class="go">Send</div>'], 'Send is a div with a click handler', 'a button element. The Tab key and Enter then work without more code']
   };

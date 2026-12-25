@@ -3,7 +3,7 @@
 // Use it as <kui-artdeco></kui-artdeco>. To change the text or the look, edit "html" and "css" below, then reload the page.
 {
 const html = `
-<div class="stage s-deco"><span class="fan"></span><div class="box"><small>EST. 1928</small><h4 role="none">THE GRAND</h4><span>BALLROOM · BAR · SUPPER CLUB</span><button>RESERVE A TABLE</button></div></div>
+<div class="stage s-deco"><span class="fan"></span><div class="box"><small>EST. 1928</small><h4>THE GRAND</h4><span>BALLROOM · BAR · SUPPER CLUB</span><button>RESERVE A TABLE</button></div></div>
 `;
 
 const css = `

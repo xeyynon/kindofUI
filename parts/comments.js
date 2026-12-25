@@ -10,7 +10,7 @@ const html = `
         <ul><li><i aria-hidden="true">SO</i><div><b>Samuel Okoro, city council</b> <time>1 hour ago</time><p>Thank you. The bench comes in week 9.</p></div></li></ul></div></li>
       <li><i aria-hidden="true">NB</i><div><b>Nadia Benali</b> <time>40 minutes ago</time><p>Does line 4 stop there too?</p><button type="button" class="re" aria-expanded="false">Reply</button><ul></ul></div></li>
     </ul>
-    <p class="st" role="status"></p>
+    <p class="st" id="cmt-s" role="status"></p>
   </div>
 `;
 
@@ -47,21 +47,27 @@ const css = `
 .s-cmt .fm .go { border-color: #1d4ed8; background: #1d4ed8; color: #fff; }
 .s-cmt .fm .go:hover { background: #1e40af; }
 .s-cmt .st { margin-top: 10px; color: #475063; }
+.s-cmt .fm [aria-invalid] { border-color: #b42318; }
 `;
 
 // The script of the pattern, the same as on its page. Here, "document" is only this copy.
 function start(document) {
 document.querySelectorAll('.s-cmt:not([data-started])').forEach(demo => {
-  demo.dataset.started = '';
-  const $ = (s, r = demo) => r.querySelector(s), $$ = (s, r = demo) => [...r.querySelectorAll(s)];
+  // An id can be on a page only one time. The second copy gets "-copy2" after each id, the third "-copy3".
+  let copy = 1; while (document.querySelector(`.s-cmt[data-started="${copy}"]`)) copy++;
+  demo.dataset.started = copy;
+  const end = copy > 1 ? '-copy' + copy : '';
+  const own = id => id.endsWith(end) ? id : id + end;
+  demo.querySelectorAll('[id]').forEach(el => { el.id = own(el.id); });
+  const $ = (s, r = demo) => r.querySelector(s.replace(/#[\w-]+/g, own)), $$ = (s, r = demo) => [...r.querySelectorAll(s.replace(/#[\w-]+/g, own))];
 
   // comments thread: one field to answer at a time, right below the comment; unsent words stay when it closes
   (() => { const s = demo; const st = $('.st', s);
     const shut = b => { const f = b.nextElementSibling; if (f.matches('.fm')) f.hidden = true; b.setAttribute('aria-expanded', 'false'); };
     $$('.re', s).forEach(b => { const who = $('b', b.parentNode).textContent.split(',')[0]; b.setAttribute('aria-label', 'Reply to ' + who); b.addEventListener('click', () => { const was = b.ariaExpanded === 'true'; $$('.re', s).forEach(shut); if (was) return; let f = b.nextElementSibling;
       if (!f.matches('.fm')) { f = document.createElement('form'); f.className = 'fm'; f.noValidate = true; f.innerHTML = `<label><span></span><textarea></textarea></label><div><button class="go">Send</button><button type="button" class="no">Cancel</button></div>`; $('span', f).textContent = 'Your answer to ' + who; b.after(f); const t = $('textarea', f), end = () => { shut(b); b.focus(); };
-        $('.no', f).addEventListener('click', end); f.addEventListener('keydown', e => { if (e.key === 'Escape') { e.preventDefault(); e.stopPropagation(); end(); } });
-        f.addEventListener('submit', e => { e.preventDefault(); const x = t.value.trim(); if (!x) { st.textContent = 'Write something first.'; return t.focus(); } const li = document.createElement('li'); li.innerHTML = '<i aria-hidden="true">You</i><div><b>You</b> <time>now</time><p></p></div>'; $('p', li).textContent = x; $('ul', b.parentNode).append(li); t.value = ''; end(); st.textContent = 'Your answer is under the comment.'; }); }
+        $('.no', f).addEventListener('click', end); t.addEventListener('input', () => { t.removeAttribute('aria-invalid'); t.removeAttribute('aria-describedby'); }); f.addEventListener('keydown', e => { if (e.key === 'Escape') { e.preventDefault(); e.stopPropagation(); end(); } });
+        f.addEventListener('submit', e => { e.preventDefault(); const x = t.value.trim(); if (!x) { t.setAttribute('aria-invalid', 'true'); t.setAttribute('aria-describedby', st.id); st.textContent = 'Write something first.'; return t.focus(); } const li = document.createElement('li'); li.innerHTML = '<i aria-hidden="true">You</i><div><b>You</b> <time>now</time><p></p></div>'; $('p', li).textContent = x; $('ul', b.parentNode).append(li); t.value = ''; end(); st.textContent = 'Your answer is under the comment.'; }); }
       f.hidden = false; b.setAttribute('aria-expanded', 'true'); st.textContent = ''; $('textarea', f).focus(); }); });
   })();
 });
@@ -71,6 +77,7 @@ document.querySelectorAll('.s-cmt:not([data-started])').forEach(demo => {
 function own(root, signal) {
   return [
     {
+      querySelector: s => root.querySelector(s),
       querySelectorAll: s => root.querySelectorAll(s),
       createElement: tag => document.createElement(tag)
     }

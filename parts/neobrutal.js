@@ -5,7 +5,7 @@
 const html = `
 <div class="stage s-nb">
     <div class="card">
-      <h4 role="none">Sell your stuff online.</h4>
+      <h4>Sell your stuff online.</h4>
       <div class="row"><span class="tag">No code</span><span class="tag" style="background:#7cf5c8">0% setup fee</span></div>
     </div>
     <div class="row"><button>Start selling</button><button class="alt">See pricing</button></div>

@@ -1,8 +1,8 @@
 // Infinite scroll vs pagination, from kindofui: https://kindofui.vercel.app/patterns/infinite
 // SPDX-License-Identifier: MIT-0
 'use client';
-import { useEffect, useRef } from 'react';
-import type { ComponentProps, ReactNode } from 'react';
+import { useEffect, useId, useRef, useState } from 'react';
+import type { ComponentProps, KeyboardEvent, ReactNode } from 'react';
 import './infinite.css';
 
 export type InfiniteListProps<T> = Omit<ComponentProps<'div'>, 'children'> & {
@@ -10,6 +10,8 @@ export type InfiniteListProps<T> = Omit<ComponentProps<'div'>, 'children'> & {
   label: string;
   items: readonly T[];
   itemKey: (item: T) => string | number;
+  /** How many items there are in all, when you know it. */
+  total?: number;
   children: (item: T) => ReactNode;
   /** Loads the next items. It runs when the end of the list is near. */
   onMore: () => void;
@@ -21,10 +23,17 @@ export type InfiniteListProps<T> = Omit<ComponentProps<'div'>, 'children'> & {
   note?: ReactNode;
 };
 
-/** A list with its own scroll. Give it a height with style or a class. */
-export function InfiniteList<T>({ label, items, itemKey, children, onMore, loading = false, end = false, note, className = '', ...rest }: InfiniteListProps<T>) {
+/**
+ * A list with its own scroll. Give it a height with style or a class.
+ * Page Down and Page Up go to the next and the previous item. Control and End leave the list: the next Tab stop is then the one after it.
+ */
+export function InfiniteList<T>({ label, items, itemKey, total = -1, children, onMore, loading = false, end = false, note, className = '', ...rest }: InfiniteListProps<T>) {
+  const id = useId();
   const box = useRef<HTMLDivElement>(null);
   const last = useRef<HTMLDivElement>(null);
+  const out = useRef<HTMLSpanElement>(null);
+  // The one item that Tab stops at.
+  const [at, setAt] = useState(0);
   const more = useRef(onMore);
   useEffect(() => { more.current = onMore; });
 
@@ -36,13 +45,24 @@ export function InfiniteList<T>({ label, items, itemKey, children, onMore, loadi
     return () => watch.disconnect();
   }, [loading, end, items.length]);
 
+  const onKeyDown = (e: KeyboardEvent<HTMLDivElement>) => {
+    const now = e.target instanceof HTMLElement ? e.target.closest('[role="article"]') : null;
+    const move = { PageDown: now?.nextElementSibling, PageUp: now?.previousElementSibling }[e.key];
+    if (e.key === 'PageDown' || e.key === 'PageUp') { e.preventDefault(); if (move instanceof HTMLElement && move.role === 'article') move.focus(); }
+    else if (e.key === 'End' && (e.ctrlKey || e.metaKey)) { e.preventDefault(); out.current?.focus(); }
+  };
+
   return (
     <div {...rest} className={`kui-infinite col ${className}`.trim()}>
-      <div ref={box} className="feed" role="region" aria-label={label} tabIndex={0} aria-busy={loading}>
-        {items.map(x => <div key={itemKey(x)} className="it">{children(x)}</div>)}
+      <div ref={box} className="feed" role="feed" aria-label={label} aria-busy={loading} onKeyDown={onKeyDown}>
+        {items.map((x, i) => (
+          <div key={itemKey(x)} className="it" role="article" aria-labelledby={`${id}-${i}`} aria-posinset={i + 1} aria-setsize={total} tabIndex={i === Math.min(at, items.length - 1) ? 0 : -1} onFocus={() => setAt(i)}>
+            <span id={`${id}-${i}`}>{children(x)}</span>
+          </div>
+        ))}
         <div ref={last} />
       </div>
-      <span className="ld" role="status">{note}</span>
+      <span ref={out} className="ld" role="status" tabIndex={-1}>{note}</span>
     </div>
   );
 }

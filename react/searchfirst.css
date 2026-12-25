@@ -16,6 +16,7 @@
 .kui-searchfirst li { padding: 5px 10px; border-radius: 6px; display: flex; flex-wrap: wrap; gap: 0 8px; justify-content: space-between; cursor: pointer; }
 .kui-searchfirst li span { color: #6e6e6e; font-size: 10px; }
 .kui-searchfirst li:hover { background: #f3f4f7; }
+.kui-searchfirst .vh { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
 .kui-searchfirst .list { width: 100%; }
 .kui-searchfirst .list small { display: block; padding: 5px 10px; color: #6e6e6e; font-size: 10px; }
 .kui-searchfirst li b { font-weight: 500; }

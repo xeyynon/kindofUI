@@ -11,4 +11,5 @@
 .kui-infinite.pg { display: flex; gap: 4px; justify-content: center; flex-wrap: wrap; align-items: center; margin-top: 8px; }
 .kui-infinite.pg button { border: 1px solid #d6dae1; background: #fff; border-radius: 5px; min-width: 24px; height: 24px; font-size: 11px; padding: 1px 6px; color: inherit; }
 .kui-infinite.pg button.on { background: #3557e0; color: #fff; border-color: #3557e0; }
+.kui-infinite .it:focus-visible { outline: 2px solid #3557e0; outline-offset: -2px; }
 .kui-infinite.pg button[aria-disabled="true"] { color: #6e6e6e; cursor: default; }

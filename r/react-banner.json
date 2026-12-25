@@ -1,0 +1,25 @@
+{
+ "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+ "name": "react-banner",
+ "type": "registry:item",
+ "title": "Banner for React",
+ "description": "A strip at the top of every page, for one piece of news that concerns the whole site. It is not an advertisement. It says what happens, when, and what people can do. It pushes the page down and covers nothing. After people close it, a small button in the header brings it back.",
+ "categories": [
+  "interaction"
+ ],
+ "files": [
+  {
+   "path": "react/banner.tsx",
+   "type": "registry:file",
+   "target": "~/src/kindofui/react/banner.tsx",
+   "content": "// Banner, from kindofui: https://kindofui.vercel.app/patterns/banner\n// SPDX-License-Identifier: MIT-0\n'use client';\nimport { useEffect, useRef, useState } from 'react';\nimport type { ComponentProps, ReactNode } from 'react';\nimport './banner.css';\n\nconst TEXTS = { close: 'Close the notice' };\n\nexport type BannerProps = ComponentProps<'div'> & {\n  /** The name of the notice for a screen reader, for example \"Library notice\". */\n  label: string;\n  /** The words on the small button that brings the notice back. */\n  reopen: string;\n  /** What stands in the row below the notice, for example the name of your site. */\n  header: ReactNode;\n  /** Leave it out, and the component keeps this itself. */\n  open?: boolean;\n  defaultOpen?: boolean;\n  onOpenChange?: (open: boolean) => void;\n  /** Your own words, for example for another language. */\n  texts?: Partial<typeof TEXTS>;\n};\n\n/** A notice over the page. When people close it, a small button in the header brings it back, and the focus goes there. */\nexport function Banner({ label, reopen, header, open, defaultOpen = true, onOpenChange, texts, children, className = '', ...rest }: BannerProps) {\n  const t = { ...TEXTS, ...texts }, [kept, setKept] = useState(defaultOpen), shown = open ?? kept;\n  const close = useRef<HTMLButtonElement>(null), back = useRef<HTMLButtonElement>(null), pressed = useRef(false);\n\n  // The button that people pressed goes away, so the focus goes to the other one.\n  useEffect(() => {\n    if (pressed.current) (shown ? close : back).current?.focus();\n    pressed.current = false;\n  }, [shown]);\n\n  const show = (next: boolean) => { pressed.current = true; if (open === undefined) setKept(next); onOpenChange?.(next); };\n\n  return (\n    <div {...rest} className={`kui-banner ${className}`.trim()}>\n      {shown && <div className=\"bn\" role=\"region\" aria-label={label}>\n        <div className=\"tx\">{children}</div>\n        <button type=\"button\" className=\"x\" ref={close} aria-label={t.close} onClick={() => show(false)}><svg viewBox=\"0 0 16 16\" aria-hidden=\"true\"><path d=\"m4 4 8 8M12 4l-8 8\" fill=\"none\" stroke=\"currentColor\" strokeWidth=\"1.8\" strokeLinecap=\"round\" /></svg></button>\n      </div>}\n      <div className=\"hd\">{header}{!shown && <button type=\"button\" className=\"nt\" ref={back} onClick={() => show(true)}>{reopen}</button>}</div>\n    </div>\n  );\n}\n"
+  },
+  {
+   "path": "react/banner.css",
+   "type": "registry:file",
+   "target": "~/src/kindofui/react/banner.css",
+   "content": "/* Banner, from kindofui: https://kindofui.vercel.app/patterns/banner\n   SPDX-License-Identifier: MIT-0 */\n.kui-banner { --body: \"Figtree\",system-ui,sans-serif; position: relative; font: 15px/1.55 system-ui, sans-serif; color-scheme: light; height: auto; background: #fff; color: #1f2430; font-size: 13px; overflow-wrap: anywhere; }\n/* fonts used (all on Google Fonts): Figtree */\n.kui-banner, .kui-banner *, .kui-banner *::before, .kui-banner *::after { box-sizing: border-box; }\n.kui-banner button { font: inherit; cursor: pointer; }\n.kui-banner [hidden] { display: none !important; }\n.kui-banner .nt { border: 1px solid #868e9c; border-radius: 7px; background: #fff; color: #1f2430; font: 600 12.5px var(--body); min-height: 32px; padding: 3px 11px; cursor: pointer; }\n.kui-banner .nt:hover { background: #eef1f6; }\n.kui-banner .bn { display: flex; align-items: flex-start; gap: 8px; padding: 9px 8px 9px 16px; background: #1f3a5f; color: #fff; }\n.kui-banner .bn p { flex: 1; margin: 5px 0; line-height: 1.45; }\n.kui-banner .bn a { color: #fff; text-underline-offset: 2px; }\n.kui-banner .x { flex: none; width: 32px; height: 32px; padding: 0; display: grid; place-items: center; border: 0; border-radius: 6px; background: none; color: #fff; cursor: pointer; }\n.kui-banner .x:hover { background: rgba(255,255,255,.16); }\n.kui-banner .bn :focus-visible { outline-color: #fff; }\n.kui-banner .x svg { width: 16px; height: 16px; }\n.kui-banner .hd { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 16px; min-height: 50px; padding: 8px 16px; border-bottom: 1px solid #e3e6ec; }\n.kui-banner .hd b { font-size: 16px; }\n.kui-banner .tx { flex: 1; min-width: 0; margin: 5px 0; line-height: 1.45; }\n"
+  }
+ ],
+ "docs": "React 19 and TypeScript. Import from ./kindofui/react/banner. Help: https://kindofui.vercel.app/patterns/banner"
+}

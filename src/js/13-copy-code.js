@@ -93,7 +93,7 @@ function jsFor(st) {
      $$('[data-x]') looks inside a copy only, so a demo that has the attribute itself is added */
   const self = st.id ? `(?:\\.${S}|#${st.id})` : '\\.' + S, onSelf = [...new Set([...html.matchAll(/^\s*<div class="stage[^>]*>/g)].flatMap(m => [...m[0].matchAll(/\s(data-[\w-]+)/g)].map(x => x[1])))].join('|') || '-';
   const code = [...helpers, ...hit].map(dedent).join('\n\n').replace(new RegExp(`\\$\\('${self}'\\)`, 'g'), 'demo').replace(new RegExp(`\\$\\$\\('\\[(?:${onSelf})\\]'\\)`, 'g'), '[demo, ...$&]').replace(/const (\w+) = demo([^;\n]*); if \(!\1\) return;/g, 'const $1 = demo$2;');
-  return eachCopy(S, 'started', idsOf(html, S) + '\n\n' + code);
+  return eachCopy(S, 'started', idsOf(html, S) + '\n\n' + code.replace(NO_HEAD, '$1'));
 }
 const stageClass = st => [...st.classList].find(c => /^s-/.test(c));
 /* The copied script runs once for each copy of the demo, so a page can hold the same demo more than once. */
@@ -123,8 +123,10 @@ function statesJs(st) {
   const helpers = all.filter(c => { const m = /^\s*(?:\/\*[\s\S]*?\*\/\s*)?const (st[A-Z]\w*) = /.exec(c); return m && new RegExp('\\b' + m[1] + '\\(').test(own); });
   return '/* The State menu under the demo. Use it to look at each state, then show the same states in your product when the data is late or missing. */\n' + eachCopy(stageClass(st), 'menu', [body, ...helpers, own.replace(/^CARD_STATES\.\w+ = /, 'const states = '), 'stateMenu(demo, states);'].map(dedent).join('\n\n').replace(/#([a-z][\w-]*)/g, (m, i) => ids.has(i) ? `:is(#${i}, [id^="${i}-copy"])` : m));
 }
+/* on this page the titles inside a demo are no headings, so they do not fill the list of headings; in your page they are */
+const NO_HEAD = /(<h[1-6]\b[^>]*) role="none"/g;
 function codeFor(st, states) {
-  const html = (PRISTINE.get(st.closest('article').id) || st.outerHTML).replace(/ data-toggle=""/g, ' data-toggle');
+  const html = (PRISTINE.get(st.closest('article').id) || st.outerHTML).replace(/ data-toggle=""/g, ' data-toggle').replace(NO_HEAD, '$1');
   const cls = [...st.classList].filter(c => /^s-/.test(c)).map(c => new RegExp('\\.' + c + '(?![\\w-])'));
   const hs = HELP.filter(h => new RegExp('class="([^"]* )?' + h + '( [^"]*)?"').test(html)).map(h => new RegExp('^\\.' + h + '(?![\\w-])'));
   const mine = sel => sel.split(',').some(p => cls.some(x => x.test(p)) || hs.some(x => x.test(p.trim())));
@@ -141,7 +143,7 @@ function codeFor(st, states) {
   const css = tree.map(take).filter(Boolean);
   tree.forEach(r => { const m = r.raw !== undefined && /^@keyframes\s+([\w-]+)/.exec(r.head); if (m && anims.has(m[1])) css.push(r.head + ' {\n  ' + r.raw + '\n}'); });
   const js = [jsFor(st), states && statesJs(st)].filter(Boolean).join('\n\n');   /* a script that sets .hidden needs the rule too: a display value in the demo's CSS would keep the part on screen */
-  if (/\shidden(?=[\s>=])/.test(html) || /\.hidden\s*=[^=]|\.toggleAttribute\('hidden'/.test(js)) css.unshift('[hidden] { display: none !important; }'); let out = css.join('\n');
+  if (/\shidden(?=[\s>=])/.test(html) || /\.hidden\s*=[^=]|\.toggleAttribute\('hidden'/.test(js)) css.unshift('[hidden] { display: none !important; }'); let out = css.join('\n').replaceAll('.copy-only ', '');   /* .copy-only: a rule for the copied code that the demo on this site does not follow */
   /* what the page gives every demo for free, scoped to this demo so it cannot touch the page it is pasted into */
   const S = stageClass(st);
   /* the styles that a page gives to plain tags must not change the demo: put them back to what the browser gives. :where keeps this weaker than the demo's own rules */
@@ -183,7 +185,7 @@ function factsFor(a) {
   const about = (desc.trim().match(/[^.!?]+[.!?]+(\s|$)/g) || [desc]).filter((x, i) => !i || !/^\s*(Try|Click|Tap|Scroll|Hover|Press|Drag|Type|Open|Toggle|Switch|Resize|Pick|Change|Move|Fix both|Add a task|Rate it|Swipe|Look away)\b|to try it/i.test(x)).join('').trim();
   const bl = baselineText(a.id);
   const aka = (($('.kx-aka', m) || {}).textContent || '').replace(/^Also called:\s*/, '').trim();
-  return [about && 'What it is: ' + about, aka && 'Also called: ' + aka, u && 'Good for: ' + u[0] + '.', u && 'Watch out: ' + u[1] + '.', u && u[2] && 'Limits and misuse: ' + u[2] + '.', holdsText(a.id) && 'Does it hold? ' + holdsText(a.id), deeperText(a.id), seen && lab + ': ' + seen.trim(), sourceText(a.id) && 'Source: ' + sourceText(a.id), bl && 'Browser support: ' + bl].filter(Boolean).join('\n');
+  return [about && 'What it is: ' + about, aka && 'Also called: ' + aka, u && 'Good for: ' + u[0] + '.', u && 'Watch out: ' + u[1] + '.', u && u[2] && 'Limits and misuse: ' + u[2] + '.', holdsText(a.id) && 'Does it hold? ' + holdsText(a.id), deeperText(a.id), contrastFor(a.id) && CON_LABEL + ': ' + contrastFor(a.id).text + ' ' + contrastFor(a.id).measured, seen && lab + ': ' + seen.trim(), sourceText(a.id) && 'Source: ' + sourceText(a.id), bl && 'Browser support: ' + bl].filter(Boolean).join('\n');
 }
 const promptFor = a => { const n = codeNote(a.id); return promptBody(a) + keysPrompt(a.id) + stateText(a.id) + (n ? '\n\nImportant: ' + n : ''); };
 function promptBody(a) {

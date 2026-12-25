@@ -155,6 +155,8 @@ Copy and adapt the code. Most of the CSS applies only to this demo. Your page sh
 .s-twoaxes .d.a { background: var(--c1); }
 .s-twoaxes .d.b { background: var(--c2); }
 .s-twoaxes .sl.off { visibility: hidden; }
+.s-twoaxes .dr .b { stroke-dasharray: 6 4; }
+.s-twoaxes .key .b { background: linear-gradient(90deg,var(--c2) 5px,transparent 0 7px,var(--c2) 0); }
 .s-chb button[aria-pressed=true] { border-color: var(--ink); background: var(--ink); color: #fff; }
 @container (max-width:14em) {
   .s-chb .o { display: none; }

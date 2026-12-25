@@ -1,7 +1,7 @@
 // Pricing table, from kindofui: https://kindofui.vercel.app/patterns/pricing
 // SPDX-License-Identifier: MIT-0
 'use client';
-import { useState } from 'react';
+import { useId, useState } from 'react';
 import type { ComponentProps, ReactNode } from 'react';
 import './pricing.css';
 
@@ -34,6 +34,7 @@ export type PricingTableProps = Omit<ComponentProps<'div'>, 'children'> & {
 };
 
 export function PricingTable({ plans, onChoose, billing, defaultBilling = 'monthly', onBillingChange, monthlyLabel = 'Monthly', yearlyLabel = 'Yearly', billingLabel = 'Billing', className = '', ...rest }: PricingTableProps) {
+  const id = useId();
   const [own, setOwn] = useState(defaultBilling);
   const now = billing ?? own;
 
@@ -51,11 +52,12 @@ export function PricingTable({ plans, onChoose, billing, defaultBilling = 'month
         ))}
       </div>
       <div className="tiers">
-        {plans.map(p => (
+        {plans.map((p, i) => (
           <div key={p.id} className={p.badge ? 'tr pop' : 'tr'}>
             {p.badge && <em className="bd">{p.badge}</em>}
-            <b>{p.name}</b><strong>{p.price[now]}</strong><small>{p.note[now]}</small>{p.text && <span>{p.text}</span>}
-            <button type="button" onClick={() => onChoose(p, now)}>{p.action}</button>
+            <b id={`${id}-n${i}`}>{p.name}</b><strong>{p.price[now]}</strong><small>{p.note[now]}</small>{p.text && <span>{p.text}</span>}
+            {/* The name of the button has the name of the plan too: "Upgrade Pro". */}
+            <button type="button" id={`${id}-b${i}`} aria-labelledby={`${id}-b${i} ${id}-n${i}`} onClick={() => onChoose(p, now)}>{p.action}</button>
           </div>
         ))}
       </div>

@@ -6,3 +6,6 @@
 .kx-deep li{margin:2px 0;overflow-wrap:anywhere}
 .kx-deep a{color:inherit;text-decoration:underline;text-underline-offset:3px}
 @media (pointer:coarse){.kx-deep a{display:inline-block;padding-block:4px}}
+/* the measured contrast of a visual style */
+.meta .kx-con{font:var(--t-meta)/1.5 var(--body);color:var(--muted);overflow-wrap:anywhere}
+.kx-con b{color:var(--fg);font-weight:600}

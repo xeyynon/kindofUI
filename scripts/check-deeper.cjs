@@ -24,7 +24,7 @@ module.exports = src => {
       if (rules.has(rule)) say(`the same rule is on the card ${rules.get(rule)}: "${rule}"`);
       rules.set(rule, id);
       if (!/\.$/.test(rule)) say(`the rule has no full stop at the end: "${rule}"`);
-      if (demo && !'ypns'.includes(demo)) say(`unknown answer "${demo}"`);
+      if (demo && !'ypnsc'.includes(demo)) say(`unknown answer "${demo}"`);
       if (/^\d/.test(from || '')) from.split(' ').forEach(n => { if (!WCAG_NAME[n]) say(`no name for WCAG ${n}`); });
     });
   }

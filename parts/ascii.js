@@ -4,7 +4,7 @@
 {
 const html = `
 <div class="stage s-asc">
-<pre aria-label="ASCII art of a sun over mountains">     \\   |   /
+<pre role="img" aria-label="ASCII art of a sun over mountains">     \\   |   /
    --  .---.  --
       (     )
    --  '---'  --

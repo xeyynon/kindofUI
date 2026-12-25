@@ -14,7 +14,7 @@ People stay engaged when the system answers in well under a second. The usual ru
   - The change rarely fails: [Optimistic UI](optimistic.md)
   - You load a page, and you know its layout: [Skeleton loading](skeleton.md)
 - **Make it work for everyone:**
-  - Tell screen readers too that the work started. A change of color is silent. WCAG 2.2, Status Messages (4.1.3). The demo does not do this yet.
+  - Tell screen readers too that the work started. A change of color is silent. WCAG 2.2, Status Messages (4.1.3). The demo does this.
 - **Based on:** Walter Doherty and Arvind Thadhani, 1982, IBM, The Economic Value of Rapid Response Time
 - **Before you copy:** This code shows different versions to compare. Build "Under 400 ms". "1.5 s response" shows the mistake: do not copy it.
 - **Browser support:** Works in all major browsers (Baseline Widely available). Browsers support every web feature that the site found in this code.
@@ -32,7 +32,7 @@ Use something else when:
 - The change rarely fails: Optimistic UI
 - You load a page, and you know its layout: Skeleton loading
 Make it work for everyone:
-- Tell screen readers too that the work started. A change of color is silent. WCAG 2.2, Status Messages (4.1.3). The demo does not do this yet.
+- Tell screen readers too that the work started. A change of color is silent. WCAG 2.2, Status Messages (4.1.3). The demo does this.
 Based on: Walter Doherty and Arvind Thadhani, 1982, IBM, The Economic Value of Rapid Response Time
 Browser support: Works in all major browsers (Baseline Widely available). Browsers support every web feature that the site found in this code.
 
@@ -55,8 +55,8 @@ Copy and adapt the code. Most of the CSS applies only to this demo. Your page sh
 ```html
 <!-- This code shows different versions to compare. Build "Under 400 ms". "1.5 s response" shows the mistake: do not copy it. -->
 <div class="stage s-doh"><div class="vs2">
-    <div><span class="lb2 b">1.5 s response</span><button class="ld2" data-ms="1500">Load photos</button><div class="out"><span>Click to feel the wait</span></div></div>
-    <div><span class="lb2 g">Under 400 ms</span><button class="ld2" data-ms="120">Load photos</button><div class="out"><span>Click to compare</span></div></div>
+    <div><span class="lb2 b">1.5 s response</span><button class="ld2" data-ms="1500">Load photos</button><div class="out"><span>Click to feel the wait</span></div><span class="vh" role="status"></span></div>
+    <div><span class="lb2 g">Under 400 ms</span><button class="ld2" data-ms="120">Load photos</button><div class="out"><span>Click to compare</span></div><span class="vh" role="status"></span></div>
   </div></div>
 ```
 
@@ -83,6 +83,7 @@ Copy and adapt the code. Most of the CSS applies only to this demo. Your page sh
 .s-doh .out i { aspect-ratio: 1; border-radius: 4px; max-width: 100%; }
 .s-doh .out span { grid-column: 1/-1; font: 10px var(--mono); color: #666; }
 .s-doh .out .sp4 { grid-column: 1/-1; justify-self: center; width: 18px; height: 18px; border-radius: 50%; border: 2px solid #cfd5dd; border-top-color: #3557e0; animation: spin .7s linear infinite; margin-top: 10px; }
+.s-doh .vh { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
 @keyframes spin {
   to{transform:rotate(1turn)}
 }
@@ -95,7 +96,7 @@ document.querySelectorAll('.s-doh:not([data-started])').forEach(demo => {
   demo.dataset.started = '';
   const $ = (s, r = demo) => r.querySelector(s), $$ = (s, r = demo) => [...r.querySelectorAll(s)];
 
-  $$('.s-doh .ld2').forEach(b => b.addEventListener('click', () => { const o = b.nextElementSibling, ms = +b.dataset.ms, t = performance.now(); o.innerHTML = '<span class="sp4"></span>';
-    setTimeout(() => { o.innerHTML = Array.from({ length: 6 }, (_, i) => `<i style="background:hsl(${200 + i * 25} 70% 70%)"></i>`).join('') + `<span>Loaded in ${Math.round(performance.now() - t).toLocaleString()} ms</span>`; }, ms); }));
+  $$('.s-doh .ld2').forEach(b => b.addEventListener('click', () => { const o = b.nextElementSibling, ms = +b.dataset.ms, t = performance.now(), say = o.nextElementSibling; o.innerHTML = '<span class="sp4"></span>'; say.textContent = 'Loading photos';
+    setTimeout(() => { o.innerHTML = Array.from({ length: 6 }, (_, i) => `<i style="background:hsl(${200 + i * 25} 70% 70%)"></i>`).join('') + `<span>Loaded in ${Math.round(performance.now() - t).toLocaleString()} ms</span>`; say.textContent = 'Photos loaded'; }, ms); }));
 });
 ```

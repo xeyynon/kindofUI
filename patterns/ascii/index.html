@@ -146,7 +146,7 @@ body{margin:0;background:var(--k-bg);color:var(--k-fg);font:400 16px/1.6 Figtree
 <p class="k-lead">Pictures made of text characters and dot patterns, monospaced type and terminal colors. Dithering fakes shades with patterns of dots.</p>
 <div class="k-demo" role="group" aria-label="Live demo: ASCII / dithering">
 <div class="stage s-asc">
-<pre aria-label="ASCII art of a sun over mountains">     \   |   /
+<pre role="img" aria-label="ASCII art of a sun over mountains">     \   |   /
    --  .---.  --
       (     )
    --  '---'  --
@@ -165,7 +165,8 @@ body{margin:0;background:var(--k-bg);color:var(--k-fg);font:400 16px/1.6 Figtree
 <div><dt>Good for</dt><dd>Developer tools, terminals, retro tech brands.</dd></div>
 <div><dt>Watch out</dt><dd>Mass-market consumer apps.</dd></div>
 <div><dt>Use something else when</dt><dd><ul><li>The readers are not technical: <a href="/patterns/flat">Flat design</a></li><li>You want pictures from square pixels: <a href="/patterns/pixel">Pixel art</a></li></ul></dd></div>
-<div><dt>Make it work for everyone</dt><dd><ul><li>Give the picture role=&quot;img&quot; and a name. Else screen readers can read out each character. WCAG 2.2, Non-text Content (1.1.1). The demo does only part of this.</li></ul></dd></div>
+<div><dt>Make it work for everyone</dt><dd><ul><li>Give the picture role=&quot;img&quot; and a name. Else screen readers can read out each character. WCAG 2.2, Non-text Content (1.1.1). The demo does this.</li></ul></dd></div>
+<div><dt>Lowest text contrast in this demo</dt><dd>16 to 1 (rule: 4.5).</dd></div>
 <div><dt>Seen in</dt><dd>Return of the Obra Dinn, Playdate, Dwarf Fortress.</dd></div>
 <div><dt>Use it in a real product</dt><dd><a href="https://asciiflow.com/" target="_blank" rel="noopener noreferrer">ASCIIFlow<span class="k-sr"> (opens in a new tab)</span></a>. On a computer, choose box and drag on the grid. Checked on 2026-12-24.</dd></div>
 <div><dt>A picture from a real product</dt><dd><figure class="k-shot"><a href="/pictures/ascii-asciiflow.webp"><img src="/pictures/ascii-asciiflow.webp" width="800" height="485" loading="lazy" decoding="async" alt="ASCIIFlow: A light grid with three boxes, draft, review and publish, joined by arrows. The menu is one line of fixed-width text."><span class="k-sr"> Open the picture at full size</span></a><p data-k-lost hidden>The picture of ASCIIFlow did not load. You may be offline.</p>
@@ -183,7 +184,8 @@ Use something else when:
 - The readers are not technical: Flat design
 - You want pictures from square pixels: Pixel art
 Make it work for everyone:
-- Give the picture role=&quot;img&quot; and a name. Else screen readers can read out each character. WCAG 2.2, Non-text Content (1.1.1). The demo does only part of this.
+- Give the picture role=&quot;img&quot; and a name. Else screen readers can read out each character. WCAG 2.2, Non-text Content (1.1.1). The demo does this.
+Lowest text contrast in this demo: 16 to 1 (rule: 4.5). Measured with nothing pressed, at 1280 and 390 px, in Chromium 158 on Windows, 25 December 2026.
 Seen in: Return of the Obra Dinn, Playdate, Dwarf Fortress
 Source: Origin, Lucas Pope, PlayStation Blog, &quot;Return of the Obra Dinn: Adventures in One Bit, Out Tomorrow&quot;: &quot;using dithering techniques to make the high-contrast black &amp; white pixels look like more gradual shades of gray&quot;. It backs: &quot;Dithering fakes shades with patterns of dots&quot;. He wanted the look of old Macintosh games. https://blog.playstation.com/2019/10/17/return-of-the-obra-dinn-adventures-in-one-bit-out-tomorrow/ (quote found on 24 Dec 2026) The source tells where this comes from. The advice is our opinion.
 Browser support: Works in all major browsers (Baseline Widely available). Browsers support every web feature that the site found in this code.
@@ -202,7 +204,7 @@ Use the kindofui reference code below for the look and behaviour. Adapt it to my
 <fieldset class="k-pick" id="k-pick" hidden><legend>Code for</legend><label><input type="radio" name="k-fw" value="HTML" checked><span>HTML</span></label><label><input type="radio" name="k-fw" value="React"><span>React</span></label><label><input type="radio" name="k-fw" value="Vue"><span>Vue</span></label></fieldset>
 <div data-k-fw="HTML">
 <div class="k-code"><div class="k-ch"><h3>HTML</h3><button type="button" class="k-btn" data-k-copy aria-label="Copy HTML">Copy</button></div><pre tabindex="0" role="region" aria-label="HTML"><code>&lt;div class=&quot;stage s-asc&quot;&gt;
-&lt;pre aria-label=&quot;ASCII art of a sun over mountains&quot;&gt;     \   |   /
+&lt;pre role=&quot;img&quot; aria-label=&quot;ASCII art of a sun over mountains&quot;&gt;     \   |   /
    --  .---.  --
       (     )
    --  '---'  --
@@ -323,7 +325,7 @@ function breakBar(stage, id, code) {
   const root = document.createElement('div'); root.className = 'brk'; root.innerHTML = '<div class="brk-bar"><button type="button" class="brk-open" aria-expanded="false">Break it</button></div><p class="brk-say" role="status">Put this demo under stress. The result is measured here, in your browser.</p>';
   const open = root.querySelector('button'), line = root.querySelector('p'); let tool = null, menu = null;
   const load = () => window.kuiBreakIt ? 0 : new Promise((ok, no) => { const s = document.createElement('script'); s.src = '/patterns/break-it.js'; s.onload = ok; s.onerror = () => { s.remove(); no(); }; document.head.append(s); });
-  open.addEventListener('click', async () => { if (!tool) { try { await load(); } catch (_) { root.classList.remove('brk-two'); line.textContent = 'This tool did not load. Check the network, then press the button again.'; return; } root.classList.toggle('brk-two', !!menu); tool = tool || window.kuiBreakIt(stage, id, code, root); } tool(open.ariaExpanded !== 'true'); });
+  open.addEventListener('click', async () => { if (!tool) { try { await load(); } catch (_) { root.classList.remove('brk-two'); line.textContent = 'This tool did not load. Check the network, then press the button again.'; return; } root.classList.toggle('brk-two', !!menu); tool = tool || window.kuiBreakIt(stage, id, () => { const c = code(); return { ...c, css: c.css.replace(/@media \(prefers-reduced-transparency:[^{]*\{[\s\S]*?\n\}\n?/g, '') }; }, root); } tool(open.ariaExpanded !== 'true'); });
   return on => { if (!on) { if (tool) tool(false); if (menu) stage.after(menu); root.remove(); return; }
     menu = stage.parentNode.querySelector('.state-menu'); stage.after(root); if (!menu) return; root.prepend(menu); root.classList.add('brk-two');
     /* "Long text" is in this bar, where it works together with the other stresses. The State menu keeps it in the code and in the prompt */

@@ -1,0 +1,41 @@
+/* Sparkline, from kindofui: https://kindofui.vercel.app/patterns/sparkline
+   SPDX-License-Identifier: MIT-0 */
+.kui-sparkline { --body: "Figtree",system-ui,sans-serif; position: relative; overflow-wrap: break-word; color-scheme: light; --c1: #3b62cc; --c2: #d1621f; --c3: #0c8f79; --rest: #a3abb8; --ink: #1f2430; --soft: #5b6475; --grid: #e3e6ec; height: auto; background: #fff; color: var(--ink); font: 13px/1.4 var(--body); display: flex; flex-direction: column; gap: 8px; }
+/* fonts used (all on Google Fonts): Figtree */
+.kui-sparkline, .kui-sparkline *, .kui-sparkline *::before, .kui-sparkline *::after { box-sizing: border-box; }
+.kui-sparkline p { margin: 0; }
+.kui-sparkline svg { display: block; width: 100%; height: auto; overflow: visible; }
+.kui-sparkline .cp { font-weight: 600; font-size: 14px; }
+.kui-sparkline .sub { font-size: 12px; color: var(--soft); }
+.kui-sparkline form { display: contents; }
+.kui-sparkline .ct { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 14px; }
+.kui-sparkline .sw { display: flex; flex-wrap: wrap; border: 1px solid #868e9c; border-radius: 8px; overflow: hidden; }
+.kui-sparkline .sw label { position: relative; display: flex; }
+.kui-sparkline .sw input { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: pointer; }
+.kui-sparkline .sw span { min-height: 30px; display: flex; align-items: center; padding: 0 8px; font-size: 12.5px; font-weight: 500; }
+.kui-sparkline .sw :checked+span { background: #1f2430; color: #fff; forced-color-adjust: none; }
+.kui-sparkline .sw :focus-visible+span { outline: 2px solid #1d4ed8; outline-offset: -4px; box-shadow: inset 0 0 0 2px #fff; }
+.kui-sparkline .tt { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: 0 12px; }
+.kui-sparkline .rd { margin-top: auto; padding-top: 6px; border-top: 1px solid var(--grid); font-size: 12px; color: var(--soft); min-height: calc(2.8em + 7px); }
+.kui-sparkline .up { position: relative; height: 172px; margin: .6em 0 0 2.8em; }
+.kui-sparkline .ti { display: grid; grid-template-columns: repeat(auto-fit,minmax(200px,1fr)); gap: 0 24px; margin: 0; padding: 0; list-style: none; }
+.kui-sparkline .ti li { display: grid; grid-template-columns: 1fr minmax(0,110px); gap: 0 12px; align-items: center; padding: 9px 0; border-top: 1px solid var(--grid); }
+.kui-sparkline .ti .nm { overflow-wrap: anywhere; }
+.kui-sparkline .ti .no { font-size: 22px; line-height: 1.25; font-weight: 600; font-variant-numeric: tabular-nums; }
+.kui-sparkline .ti small { font-size: 12px; color: var(--soft); }
+.kui-sparkline .ti .sp { grid-column: 2; grid-row: 1/span 3; height: 42px; }
+.kui-sparkline .sp { position: relative; display: block; margin: 4px 5px 4px 0; }
+.kui-sparkline .sp svg { width: 100%; height: 100%; }
+.kui-sparkline .sp path { fill: none; stroke: var(--rest); stroke-width: 2; stroke-linejoin: round; vector-effect: non-scaling-stroke; stroke-linecap: round; }
+.kui-sparkline .sp i { position: absolute; width: 12px; height: 12px; margin: -6px; border: 2px solid #fff; border-radius: 50%; background: var(--c1); }
+.kui-sparkline table { width: 100%; border-collapse: collapse; font-size: 13px; }
+.kui-sparkline :is(th,td) { padding: 5px 0; border-top: 1px solid var(--grid); font-weight: 400; text-align: left; vertical-align: middle; }
+.kui-sparkline thead th { border: 0; padding: 0 0 3px; font-size: 12px; color: var(--soft); vertical-align: bottom; }
+.kui-sparkline tbody th { overflow-wrap: anywhere; }
+.kui-sparkline :is(th,td):not(:first-child) { padding-left: 10px; }
+.kui-sparkline td.n { white-space: nowrap; }
+.kui-sparkline :is(th,td).n { text-align: right; font-variant-numeric: tabular-nums; }
+.kui-sparkline td .sp { width: clamp(44px,22vw - 22px,90px); height: 26px; }
+.kui-sparkline .all :is(th,td) { padding-block: 1px; }
+.kui-sparkline .ti .none { font-size: 14px; font-weight: 400; color: var(--soft); }
+.kui-sparkline .all .n { white-space: normal; }

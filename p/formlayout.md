@@ -14,7 +14,7 @@ One column, from top to bottom, in the order in which people think of the answer
   - Each change saves itself: [Settings page](settings.md)
 - **Make it work for everyone:**
   - Give each group of questions a legend, not only bold text. WCAG 2.2, Info and Relationships (1.3.1). The demo does this.
-  - Set autocomplete for the name, the address and the phone number. Then the browser can fill them. WCAG 2.2, Identify Input Purpose (1.3.5). The demo does not do this yet.
+  - Set autocomplete for the name, the address and the phone number. Then the browser can fill them. WCAG 2.2, Identify Input Purpose (1.3.5). The demo does this.
 - **Based on:** GOV.UK Design System on fieldset, text input and buttons
 - **Source (platform guide):** [U.S. Web Design System, Form](https://designsystem.digital.gov/components/form/#:~:text=Keep%20your%20form%20blocks%20in%20a%20vertical%20pattern): "Keep your form blocks in a vertical pattern." It backs: "One column, from top to bottom". Quote found on 2026-12-24.
 - **Browser support:** Works in all major browsers (Baseline Widely available). Browsers support every web feature that the site found in this code.
@@ -32,7 +32,7 @@ Use something else when:
 - Each change saves itself: Settings page
 Make it work for everyone:
 - Give each group of questions a legend, not only bold text. WCAG 2.2, Info and Relationships (1.3.1). The demo does this.
-- Set autocomplete for the name, the address and the phone number. Then the browser can fill them. WCAG 2.2, Identify Input Purpose (1.3.5). The demo does not do this yet.
+- Set autocomplete for the name, the address and the phone number. Then the browser can fill them. WCAG 2.2, Identify Input Purpose (1.3.5). The demo does this.
 Based on: GOV.UK Design System on fieldset, text input and buttons
 Source: Platform guide, U.S. Web Design System, "Form": "Keep your form blocks in a vertical pattern." It backs: "One column, from top to bottom". https://designsystem.digital.gov/components/form/ (quote found on 24 Dec 2026)
 Browser support: Works in all major browsers (Baseline Widely available). Browsers support every web feature that the site found in this code.
@@ -59,11 +59,11 @@ Copy and adapt the code. Most of the CSS applies only to this demo. Your page sh
     <form novalidate="">
       <div class="sc" tabindex="0" role="region" aria-label="Address form">
         <fieldset><legend>Where to deliver</legend>
-          <div class="f"><label for="fl-a">Street and house number</label><input id="fl-a" value="14 Lake View Road" autocomplete="off"><p id="fl-ae"></p></div>
-          <div class="two"><div class="f"><label for="fl-p">PIN code</label><input id="fl-p" inputmode="numeric" value="5600" size="6" autocomplete="off"><p id="fl-pe"></p></div><div class="f"><label for="fl-t">Town or city</label><input id="fl-t" value="Bengaluru" autocomplete="off"><p id="fl-te"></p></div></div>
+          <div class="f"><label for="fl-a">Street and house number</label><input id="fl-a" value="14 Lake View Road" autocomplete="address-line1"><p id="fl-ae"></p></div>
+          <div class="two"><div class="f"><label for="fl-p">PIN code</label><input id="fl-p" inputmode="numeric" value="5600" size="6" autocomplete="postal-code"><p id="fl-pe"></p></div><div class="f"><label for="fl-t">Town or city</label><input id="fl-t" value="Bengaluru" autocomplete="address-level2"><p id="fl-te"></p></div></div>
         </fieldset>
         <fieldset><legend>Who receives it</legend>
-          <div class="f"><label for="fl-n">Full name</label><input id="fl-n" autocomplete="off"><p id="fl-ne"></p></div>
+          <div class="f"><label for="fl-n">Full name</label><input id="fl-n" autocomplete="name"><p id="fl-ne"></p></div>
           <div class="f"><label for="fl-o">Note for the driver (optional)</label><input id="fl-o" autocomplete="off"></div>
         </fieldset>
       </div>

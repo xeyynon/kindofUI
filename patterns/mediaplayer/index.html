@@ -285,15 +285,126 @@ Real key presses in Chromium 158 on Windows, 25 December 2026. Not tested: other
 });</code></pre></div>
 </div>
 <div data-k-fw="React" hidden>
-<p>This card has no React component yet. The file below is a custom element, and you can use it in a React app.</p>
-<div class="k-code"><div class="k-ch"><h3>Install</h3><button type="button" class="k-btn" data-k-copy aria-label="Copy Install">Copy</button></div><pre tabindex="0" role="region" aria-label="Install" class="k-wrap"><code>npx shadcn add https://kindofui.vercel.app/r/mediaplayer.json</code></pre></div>
-<p>Run the command in the folder of your project. It adds one file: <code>src/kindofui/mediaplayer.js</code>. <a href="/parts/mediaplayer.js" download>Or download the file.</a></p>
-<div class="k-code"><div class="k-ch"><h3>Use in React</h3><button type="button" class="k-btn" data-k-copy aria-label="Copy Use in React">Copy</button></div><pre tabindex="0" role="region" aria-label="Use in React" class="k-wrap"><code>import './kindofui/mediaplayer.js';
+<div class="k-code"><div class="k-ch"><h3>Install</h3><button type="button" class="k-btn" data-k-copy aria-label="Copy Install">Copy</button></div><pre tabindex="0" role="region" aria-label="Install" class="k-wrap"><code>npx shadcn add https://kindofui.vercel.app/r/react-mediaplayer.json</code></pre></div>
+<p>Run the command in the folder of your project. It adds two files to src/kindofui/react: mediaplayer.tsx and mediaplayer.css.</p>
+<div class="k-code"><div class="k-ch"><h3>Example</h3><button type="button" class="k-btn" data-k-copy aria-label="Copy Example">Copy</button></div><pre tabindex="0" role="region" aria-label="Example"><code>import { useEffect, useState } from 'react';
+import { MediaPlayer } from './kindofui/react/mediaplayer';
+
+/** Eleven bells, written into a sound file here. In your app, &quot;src&quot; is the address of an mp3 file. */
+function tune() {
+  const rate = 8000, seconds = 24, file = new Uint8Array(44 + rate * seconds).fill(128), head = new DataView(file.buffer);
+  const word = (at: number, text: string) =&gt; [...text].forEach((c, i) =&gt; { file[at + i] = c.charCodeAt(0); });
+  word(0, 'RIFF'); head.setUint32(4, 36 + rate * seconds, true); word(8, 'WAVEfmt '); head.setUint32(16, 16, true); head.setUint16(20, 1, true); head.setUint16(22, 1, true);
+  head.setUint32(24, rate, true); head.setUint32(28, rate, true); head.setUint16(32, 1, true); head.setUint16(34, 8, true); word(36, 'data'); head.setUint32(40, rate * seconds, true);
+  const bells = [[0, 196], [2.6, 196], [5.2, 196], [8, 262], [9.5, 294], [11, 330], [12.5, 392], [16, 392], [17.5, 330], [19, 294], [20.5, 262]] as const;
+  for (const [start, hz] of bells) for (let i = 0; i &lt; rate * 3 &amp;&amp; start * rate + i &lt; rate * seconds; i++) {
+    const x = i / rate, at = 44 + Math.round(start * rate) + i;
+    file[at] = file[at]! + 30 * Math.exp(-1.6 * x) * Math.min(1, x * 200) * (Math.sin(6.2832 * hz * x) + 0.5 * Math.sin(6.2832 * hz * 2.76 * x));
+  }
+  return URL.createObjectURL(new Blob([file], { type: 'audio/wav' }));
+}
 
 export default function App() {
-  return &lt;kui-mediaplayer /&gt;;
+  const [src, setSrc] = useState('');
+  useEffect(() =&gt; { const url = tune(); setSrc(url); return () =&gt; URL.revokeObjectURL(url); }, []);
+
+  return &lt;MediaPlayer src={src} title=&quot;Bells of Hill Street&quot; note=&quot;A short tune, 24 seconds&quot; length={24} parts={[{ at: 0, text: 'Three low bells, slow' }, { at: 8, text: 'A tune that goes up' }, { at: 16, text: 'The same tune, down again' }]} /&gt;;
 }</code></pre></div>
-<p>This is a custom element: one file that makes a new HTML tag. The text and data are fixed until you edit the file. The CSS of your page does not style the parts inside it. A value that a person enters does not go out with your form.</p>
+<div class="k-code"><div class="k-ch"><h3>mediaplayer.tsx</h3><button type="button" class="k-btn" data-k-copy aria-label="Copy mediaplayer.tsx">Copy</button></div><pre tabindex="0" role="region" aria-label="mediaplayer.tsx"><code>// Media player, from kindofui: https://kindofui.vercel.app/patterns/mediaplayer
+// SPDX-License-Identifier: MIT-0
+'use client';
+import { useEffect, useRef, useState } from 'react';
+import type { ComponentProps, ReactNode } from 'react';
+import './mediaplayer.css';
+
+const clock = (s: number) =&gt; `${Math.floor(s / 60)}:${String(Math.floor(s % 60)).padStart(2, '0')}`;
+const TEXTS = {
+  play: 'Play', pause: 'Pause', back: (s: number) =&gt; `Back ${s} s`, forward: (s: number) =&gt; `Forward ${s} s`, mute: 'Mute', speed: 'Speed', normal: 'Normal', position: 'Position', parts: 'What you hear',
+  at: (now: number, all: number) =&gt; all &lt; 60 ? `${now} seconds of ${all}` : `${clock(now)} of ${clock(all)}`, failed: 'This browser did not start the sound. Press Play again.'
+};
+
+export type MediaPlayerProps = Omit&lt;ComponentProps&lt;'div'&gt;, 'title' | 'children'&gt; &amp; {
+  /** The address of the sound file. */
+  src: string;
+  title: ReactNode;
+  note?: ReactNode;
+  /** The length in seconds, until the browser has read the file. */
+  length?: number;
+  /** What people hear, with the second where it starts. It is also for people who cannot hear the sound, so write down all words. */
+  parts?: readonly { at: number; text: ReactNode }[];
+  /** 1 is the normal speed. */
+  speeds?: readonly number[];
+  /** The seconds for Back and Forward. */
+  step?: number;
+  /** Your own words, for example for another language. */
+  texts?: Partial&lt;typeof TEXTS&gt;;
+};
+
+/** A sound with its text. It never starts by itself. All controls are ordinary buttons and fields. */
+export function MediaPlayer({ src, title, note, length = 0, parts = [], speeds = [0.75, 1, 1.5], step = 5, texts, className = '', ...rest }: MediaPlayerProps) {
+  const t = { ...TEXTS, ...texts }, sound = useRef&lt;HTMLAudioElement&gt;(null);
+  const [time, setTime] = useState(0), [read, setRead] = useState(0), [playing, setPlaying] = useState(false), [muted, setMuted] = useState(false), [said, setSaid] = useState('');
+  const all = Math.floor(read || length), now = Math.min(all, Math.floor(time)), part = now &gt; 0 || playing ? parts.findLastIndex(p =&gt; p.at &lt;= now) : -1;
+
+  // The file can be ready before React listens.
+  useEffect(() =&gt; { const s = sound.current; setRead(s &amp;&amp; Number.isFinite(s.duration) ? s.duration : 0); setTime(s?.currentTime ?? 0); }, [src]);
+
+  const go = (to: number) =&gt; { const next = Math.max(0, Math.min(all, to)); if (sound.current) sound.current.currentTime = next; setTime(next); };
+  const press = () =&gt; {
+    const s = sound.current;
+    if (!s) return;
+    setSaid('');
+    if (!src) setSaid(t.failed);
+    else if (!s.paused) s.pause();
+    else { if (all &amp;&amp; now &gt;= all) go(0); s.play().catch((e: unknown) =&gt; { if (!(e instanceof DOMException &amp;&amp; e.name === 'AbortError')) setSaid(t.failed); }); }
+  };
+  const speed = (value: number) =&gt; { if (sound.current) sound.current.defaultPlaybackRate = sound.current.playbackRate = value; };
+
+  return (
+    &lt;div {...rest} className={`kui-mediaplayer ${className}`.trim()}&gt;
+      &lt;audio ref={sound} src={src || undefined} muted={muted} preload=&quot;metadata&quot; onPlay={() =&gt; setPlaying(true)} onPause={() =&gt; setPlaying(false)} onEnded={() =&gt; setPlaying(false)}
+        onTimeUpdate={e =&gt; setTime(e.currentTarget.currentTime)} onDurationChange={e =&gt; { const d = e.currentTarget.duration; if (Number.isFinite(d)) setRead(d); }} /&gt;
+      &lt;b className=&quot;t&quot;&gt;{title}&lt;/b&gt;{note &amp;&amp; &lt;p className=&quot;by&quot;&gt;{note}&lt;/p&gt;}
+      &lt;div className=&quot;seekbar&quot;&gt;&lt;input type=&quot;range&quot; className=&quot;pos&quot; min={0} max={all} step={1} value={now} aria-label={t.position} aria-valuetext={t.at(now, all)} onChange={e =&gt; go(e.target.valueAsNumber)} /&gt;&lt;span className=&quot;tm&quot;&gt;{clock(now)} / {clock(all)}&lt;/span&gt;&lt;/div&gt;
+      &lt;div className=&quot;r&quot;&gt;
+        &lt;button type=&quot;button&quot; className=&quot;play&quot; onClick={press}&gt;&lt;svg viewBox=&quot;0 0 16 16&quot; aria-hidden=&quot;true&quot;&gt;&lt;path d={playing ? 'M4 2.5h3v11H4zM9 2.5h3v11H9z' : 'M4 2.5v11l9-5.5z'} fill=&quot;currentColor&quot; /&gt;&lt;/svg&gt;&lt;span&gt;{playing ? t.pause : t.play}&lt;/span&gt;&lt;/button&gt;
+        &lt;button type=&quot;button&quot; onClick={() =&gt; go(now - step)}&gt;{t.back(step)}&lt;/button&gt;&lt;button type=&quot;button&quot; onClick={() =&gt; go(now + step)}&gt;{t.forward(step)}&lt;/button&gt;
+        &lt;button type=&quot;button&quot; aria-pressed={muted} onClick={() =&gt; setMuted(!muted)}&gt;{t.mute}&lt;/button&gt;
+        {speeds.length &gt; 1 &amp;&amp; &lt;label&gt;{t.speed} &lt;select defaultValue={1} onChange={e =&gt; speed(Number(e.target.value))}&gt;{speeds.map(s =&gt; &lt;option key={s} value={s}&gt;{s === 1 ? t.normal : s}&lt;/option&gt;)}&lt;/select&gt;&lt;/label&gt;}
+      &lt;/div&gt;
+      {parts.length &gt; 0 &amp;&amp; &lt;ol className=&quot;tx&quot; aria-label={t.parts}&gt;{parts.map((p, i) =&gt; &lt;li key={p.at} className={i === part ? 'now' : undefined} aria-current={i === part || undefined}&gt;&lt;button type=&quot;button&quot; onClick={() =&gt; go(p.at)}&gt;{clock(p.at)}&lt;/button&gt;&lt;span&gt;{p.text}&lt;/span&gt;&lt;/li&gt;)}&lt;/ol&gt;}
+      &lt;p role=&quot;status&quot;&gt;{said}&lt;/p&gt;
+    &lt;/div&gt;
+  );
+}</code></pre></div>
+<div class="k-code"><div class="k-ch"><h3>mediaplayer.css</h3><button type="button" class="k-btn" data-k-copy aria-label="Copy mediaplayer.css">Copy</button></div><pre tabindex="0" role="region" aria-label="mediaplayer.css"><code>/* Media player, from kindofui: https://kindofui.vercel.app/patterns/mediaplayer
+   SPDX-License-Identifier: MIT-0 */
+.kui-mediaplayer { --body: &quot;Figtree&quot;,system-ui,sans-serif; position: relative; font: 15px/1.55 system-ui, sans-serif; color-scheme: light; height: auto; background: #fff; color: #1f2430; font-size: 13px; overflow-wrap: anywhere; }
+/* fonts used (all on Google Fonts): Figtree */
+.kui-mediaplayer, .kui-mediaplayer *, .kui-mediaplayer *::before, .kui-mediaplayer *::after { box-sizing: border-box; }
+.kui-mediaplayer button { font: inherit; cursor: pointer; }
+.kui-mediaplayer .r button { border: 1px solid #868e9c; border-radius: 7px; background: #fff; color: #1f2430; font: 600 12.5px var(--body); min-height: 32px; padding: 3px 11px; cursor: pointer; }
+.kui-mediaplayer .r button:hover { background: #eef1f6; }
+.kui-mediaplayer .t { font-size: 16px; }
+.kui-mediaplayer .by, .kui-mediaplayer .tm { color: #475063; }
+.kui-mediaplayer .seekbar { display: flex; flex-wrap: wrap; align-items: center; gap: 2px 12px; margin: 10px 0; }
+.kui-mediaplayer .pos { flex: 1 1 150px; min-width: 0; height: 24px; margin: 0; accent-color: #1d4ed8; cursor: pointer; }
+.kui-mediaplayer .tm { font-variant-numeric: tabular-nums; }
+.kui-mediaplayer .r { display: flex; flex-wrap: wrap; align-items: center; gap: 7px; }
+.kui-mediaplayer .r .play { display: flex; align-items: center; justify-content: center; gap: 6px; min-width: 84px; border-color: #1f2430; background: #1f2430; color: #fff; }
+.kui-mediaplayer .r .play:hover { background: #3a4152; }
+.kui-mediaplayer .play svg { width: 14px; height: 14px; }
+.kui-mediaplayer .r [aria-pressed=&quot;true&quot;] { background: #dfe4ec; border-color: #1f2430; }
+.kui-mediaplayer label { display: flex; align-items: center; gap: 6px; }
+.kui-mediaplayer select { height: 2.5em; border: 1px solid #868e9c; border-radius: 7px; background: #fff; color: #1f2430; font: 13px var(--body); }
+.kui-mediaplayer .tx { margin-top: 12px; border-top: 1px solid #e3e6ec; }
+.kui-mediaplayer .tx li { display: flex; gap: 10px; align-items: baseline; padding: 3px 0; }
+.kui-mediaplayer .tx button { min-height: 26px; padding: 0 3px; border: 0; background: none; color: #1d4ed8; font: 13px var(--body); font-variant-numeric: tabular-nums; text-decoration: underline; text-underline-offset: 2px; white-space: nowrap; flex: none; cursor: pointer; }
+.kui-mediaplayer .tx .now span { font-weight: 600; }
+.kui-mediaplayer p, .kui-mediaplayer ol { margin: 0; padding: 0; list-style: none; }
+.kui-mediaplayer .r [aria-pressed=&quot;true&quot;]:hover { background: #dfe4ec; }
+.kui-mediaplayer ol.tx { margin-top: 12px; }</code></pre></div>
+<p>This is a React 19 component with TypeScript types. It uses only React and plain CSS. The files are yours, so you can change them.</p>
 </div>
 <div data-k-fw="Vue" hidden>
 <div class="k-code"><div class="k-ch"><h3>Install</h3><button type="button" class="k-btn" data-k-copy aria-label="Copy Install">Copy</button></div><pre tabindex="0" role="region" aria-label="Install" class="k-wrap"><code>npx shadcn add https://kindofui.vercel.app/r/mediaplayer.json</code></pre></div>
@@ -347,7 +458,7 @@ function breakBar(stage, id, code) {
   const root = document.createElement('div'); root.className = 'brk'; root.innerHTML = '<div class="brk-bar"><button type="button" class="brk-open" aria-expanded="false">Break it</button></div><p class="brk-say" role="status">Put this demo under stress. The result is measured here, in your browser.</p>';
   const open = root.querySelector('button'), line = root.querySelector('p'); let tool = null, menu = null;
   const load = () => window.kuiBreakIt ? 0 : new Promise((ok, no) => { const s = document.createElement('script'); s.src = '/patterns/break-it.js'; s.onload = ok; s.onerror = () => { s.remove(); no(); }; document.head.append(s); });
-  open.addEventListener('click', async () => { if (!tool) { try { await load(); } catch (_) { root.classList.remove('brk-two'); line.textContent = 'This tool did not load. Check the network, then press the button again.'; return; } root.classList.toggle('brk-two', !!menu); tool = tool || window.kuiBreakIt(stage, id, code, root); } tool(open.ariaExpanded !== 'true'); });
+  open.addEventListener('click', async () => { if (!tool) { try { await load(); } catch (_) { root.classList.remove('brk-two'); line.textContent = 'This tool did not load. Check the network, then press the button again.'; return; } root.classList.toggle('brk-two', !!menu); tool = tool || window.kuiBreakIt(stage, id, () => { const c = code(); return { ...c, css: c.css.replace(/@media \(prefers-reduced-transparency:[^{]*\{[\s\S]*?\n\}\n?/g, '') }; }, root); } tool(open.ariaExpanded !== 'true'); });
   return on => { if (!on) { if (tool) tool(false); if (menu) stage.after(menu); root.remove(); return; }
     menu = stage.parentNode.querySelector('.state-menu'); stage.after(root); if (!menu) return; root.prepend(menu); root.classList.add('brk-two');
     /* "Long text" is in this bar, where it works together with the other stresses. The State menu keeps it in the code and in the prompt */

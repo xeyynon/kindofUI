@@ -9,6 +9,6 @@ const cities = [
 export default function App() {
   return (
     <Autocomplete label="Deliver to city" name="city" options={cities} defaultValue="Ba"
-      empty="No city found. Check the spelling." hint="Type to search · ↑ ↓ to move · Enter to pick" />
+      countText={n => n === 1 ? '1 city found' : `${n} cities found`} empty="No city found. Check the spelling." hint="Type to search · ↑ ↓ to move · Enter to pick" />
   );
 }

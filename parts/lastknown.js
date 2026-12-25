@@ -8,6 +8,7 @@ const html = `
     <div class="lk-row" data-lk="skel"><span class="lk-lbl">Skeleton<small>nothing to read<b>0 s</b></small></span><div class="lk-tile"><div class="lk-top"><span>Orders today</span><span class="lk-when"></span></div><div class="lk-num">1,284</div><div class="lk-sub">₹4.21L revenue</div></div></div>
     <div class="lk-row" data-lk="last"><span class="lk-lbl">Last known value<small>nothing to read<b>0 s</b></small></span><div class="lk-tile"><div class="lk-top"><span>Orders today</span><span class="lk-when">2 min ago</span></div><div class="lk-num">1,284</div><div class="lk-sub">₹4.21L revenue</div></div></div>
     <div class="lk-bar"><span>Slow network: each refresh takes 1.6 s</span><button class="lk-btn" type="button">Refresh</button></div>
+    <span class="vh" role="status"></span>
   </div>
 `;
 
@@ -44,6 +45,7 @@ const css = `
 .s-lkv .lk-bar { display: flex; justify-content: space-between; align-items: center; gap: 10px; color: #5f6672; font-size: 10.5px; }
 .s-lkv .lk-btn { border: 1px solid #c9ced8; background: #fff; color: #1f2430; border-radius: 6px; padding: 5px 12px; font: 600 12px var(--body); flex: none; }
 .s-lkv .lk-btn[aria-disabled] { opacity: .55; cursor: progress; }
+.s-lkv .vh { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
 @media (prefers-reduced-motion:reduce) {
   .s-lkv .lk-ring,.s-lkv .lk-sk { animation: none; }
   .s-lkv .lk-num { transition: none; }
@@ -79,7 +81,7 @@ document.querySelectorAll('.s-lkv:not([data-started])').forEach(demo => {
         if (k === 'spin') t.innerHTML = '<div class="lk-mid"><span class="lk-ring" role="img" aria-label="Loading"></span></div>';
         if (k === 'skel') t.innerHTML = '<span class="lk-sk" style="width:40%"></span><span class="lk-sk" style="width:55%;height:14px"></span><span class="lk-sk" style="width:35%"></span>';
         if (k === 'last') $('.lk-when', r).innerHTML = '<span class="lk-ring" aria-hidden="true"></span>Updating';
-      });
+      }); $('[role=status]', st).textContent = 'Updating';
       setTimeout(() => {
         const ms = performance.now() - t0; [orders, rev] = next;
         rows.forEach(r => {
@@ -90,6 +92,7 @@ document.querySelectorAll('.s-lkv:not([data-started])').forEach(demo => {
             blank(r, 0);
           } else { tile(r, orders, rev, ''); blank(r, ms); }
         });
+        $('[role=status]', st).textContent = 'The numbers are new';   // one short line, not each number
         busy = false; btn.removeAttribute('aria-disabled'); btn.textContent = 'Refresh';
       }, DELAY);
     });

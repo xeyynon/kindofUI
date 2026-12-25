@@ -4,8 +4,8 @@
 {
 const html = `
 <div class="stage s-crumb">
-    <nav aria-label="Breadcrumb"><a href="#crumbs">Home</a>/<a href="#crumbs">Electronics</a>/<a href="#crumbs">Laptops</a>/<span aria-current="page">ThinkPad X1 Carbon</span></nav>
-    <h5 role="none">ThinkPad X1 Carbon</h5>
+    <nav aria-label="Breadcrumb"><ol><li><a href="#crumbs">Home</a></li><li><a href="#crumbs">Electronics</a></li><li><a href="#crumbs">Laptops</a></li><li><span aria-current="page">ThinkPad X1 Carbon</span></li></ol></nav>
+    <h5>ThinkPad X1 Carbon</h5>
     <div class="chev"><span>Account</span><span>Settings</span><span class="on">Privacy</span></div>
   </div>
 `;
@@ -16,13 +16,16 @@ const css = `
 :host { --display: "Bricolage Grotesque",system-ui,sans-serif; }
 /* fonts used (all on Google Fonts): Bricolage Grotesque */
 /* the tag styles of your page do not change this demo */
-.s-crumb :where(a, h5, nav) { all: revert; }
+.s-crumb :where(a, h5, ol, li, nav) { all: revert; }
 /* base styles the site gives every demo (scoped to this demo) */
 .s-crumb, .s-crumb *, .s-crumb *::before, .s-crumb *::after { box-sizing: border-box; }
 .s-crumb { position: relative; height: 290px; border-bottom: 1px solid transparent; overflow: hidden auto; overflow-wrap: break-word; font: 15px/1.55 system-ui, sans-serif; color: #1f2430; color-scheme: light; }
 .s-crumb button { font: inherit; cursor: pointer; }
 .s-crumb { background: #fff; color: #1f2430; padding: 22px; display: grid; grid-template-columns: minmax(0,1fr); gap: 22px; align-content: safe center; font-size: 13px; }
-.s-crumb nav { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; color: #666; }
+.s-crumb nav { color: #666; }
+.s-crumb ol,.s-crumb li { display: flex; gap: 6px; align-items: center; min-width: 0; margin: 0; padding: 0; list-style: none; }
+.s-crumb ol { flex-wrap: wrap; }
+.s-crumb li:not(:last-child)::after { content: "/"; content: "/" / ""; }
 .s-crumb nav a,.s-crumb nav span { min-width: 0; overflow-wrap: anywhere; }
 .s-crumb nav a { color: #3557e0; text-decoration: none; }
 .s-crumb nav a:hover { text-decoration: underline; }

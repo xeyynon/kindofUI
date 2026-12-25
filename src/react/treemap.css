@@ -1,0 +1,5 @@
+@root { .s-cht: gone; .s-chb: gone; }
+.kui-treemap { min-height: drop; padding: drop; width: 100%; }
+.kui-treemap .bo b { white-space: nowrap; }
+.kui-treemap ul { margin: 0; padding: 0; list-style: none; }
+.kui-treemap button:focus-visible { outline: 2px solid #1d4ed8; outline-offset: 2px; }

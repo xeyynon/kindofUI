@@ -13,7 +13,7 @@ The change appears at once while it saves in the background. The app asks you to
   - People cannot undo the action, and the loss is big: [Modals & toasts](modal.md)
 - **Make it work for everyone:**
   - Write "Saving" and "Not saved" as words, not only as a paler color. WCAG 2.2, Use of Color (1.4.1). The demo does this.
-  - Tell screen readers when a save fails. People have often left the field by then. WCAG 2.2, Status Messages (4.1.3). The demo does not do this yet.
+  - Tell screen readers when a save fails. People have often left the field by then. WCAG 2.2, Status Messages (4.1.3). The demo does this.
 - **Seen in:** WhatsApp messages, Instagram likes, Linear, Todoist
 - **Source (platform guide):** [Apollo, Optimistic mutation results](https://www.apollographql.com/docs/react/performance/optimistic-ui#:~:text=to%20update%20your%20UI%20optimistically%2C%20making%20your%20app%20feel%20more%20responsive%20to%20the%20user): "to update your UI optimistically, making your app feel more responsive to the user". It backs: "The change appears at once while it saves in the background". Quote found on 2026-12-24.
 - **Browser support:** Works in all major browsers (Baseline Widely available). Browsers support every web feature that the site found in this code.
@@ -40,7 +40,7 @@ Use something else when:
 - People cannot undo the action, and the loss is big: Modals & toasts
 Make it work for everyone:
 - Write "Saving" and "Not saved" as words, not only as a paler color. WCAG 2.2, Use of Color (1.4.1). The demo does this.
-- Tell screen readers when a save fails. People have often left the field by then. WCAG 2.2, Status Messages (4.1.3). The demo does not do this yet.
+- Tell screen readers when a save fails. People have often left the field by then. WCAG 2.2, Status Messages (4.1.3). The demo does this.
 Seen in: WhatsApp messages, Instagram likes, Linear, Todoist
 Source: Platform guide, Apollo, "Optimistic mutation results": "to update your UI optimistically, making your app feel more responsive to the user". It backs: "The change appears at once while it saves in the background". https://www.apollographql.com/docs/react/performance/optimistic-ui (quote found on 24 Dec 2026)
 Browser support: Works in all major browsers (Baseline Widely available). Browsers support every web feature that the site found in this code.
@@ -76,6 +76,7 @@ Copy and adapt the code. Most of the CSS applies only to this demo. Your page sh
     <form id="opt-f"><input id="opt-in" value="Book flight to Kochi" aria-label="New task"><button>Add</button></form>
     <label class="fail" for="opt-fail"><input type="checkbox" id="opt-fail"> Simulate network failure</label>
     <ul id="opt-l"><li><span>Send invoice to client</span><em>Saved ✓</em></li><li><span>Renew domain</span><em>Saved ✓</em></li></ul>
+    <p class="vh" role="status"></p>
   </div>
 ```
 
@@ -85,7 +86,7 @@ Copy and adapt the code. Most of the CSS applies only to this demo. Your page sh
 :root { --body: "Figtree",system-ui,sans-serif; }
 /* fonts used (all on Google Fonts): Figtree */
 /* the tag styles of your page do not change this demo */
-.s-opt :where(button, input, label, form, ul, li, em) { all: revert; }
+.s-opt :where(button, input, label, form, p, ul, li, em) { all: revert; }
 /* base styles the site gives every demo (scoped to this demo) */
 .s-opt, .s-opt *, .s-opt *::before, .s-opt *::after { box-sizing: border-box; }
 .s-opt { position: relative; height: 290px; border-bottom: 1px solid transparent; overflow: hidden auto; overflow-wrap: break-word; font: 15px/1.55 system-ui, sans-serif; color: #1f2430; color-scheme: light; }
@@ -103,6 +104,7 @@ Copy and adapt the code. Most of the CSS applies only to this demo. Your page sh
 .s-opt li.err { border-color: #fecaca; background: #fef2f2; }
 .s-opt li.err em { color: #b91c1c; }
 .s-opt li em button { border: 0; background: none; color: #3557e0; font-weight: 600; font-size: 11px; padding: 0; margin-left: 6px; }
+.s-opt .vh { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
 @keyframes fadeIn {
   from{opacity:0;transform:translateY(-4px)}
 }
@@ -124,8 +126,9 @@ document.querySelectorAll('.s-opt:not([data-started])').forEach(demo => {
 
   // optimistic UI
   (() => { const f = $('#opt-f'), i = $('#opt-in'), l = $('#opt-l'), fail = $('#opt-fail'); if (!f) return;
-    const save = li => { li.className = 'pend'; $('em', li).textContent = 'Saving…';
-      setTimeout(() => { if (fail.checked) { li.className = 'err'; $('em', li).innerHTML = 'Not saved<button type="button">Retry</button>'; $('em button', li).addEventListener('click', () => save(li)); }
+    const said=$('.s-opt [role=status]');
+      const save=li=>{li.className='pend';said.textContent=''; $('em', li).textContent = 'Saving…';
+      setTimeout(() => { if (fail.checked) { li.className='err';said.textContent='Not saved: '+li.firstChild.textContent;$('em',li).innerHTML='Not saved<button type="button">Retry</button>'; $('em button', li).addEventListener('click', () => save(li)); }
         else { li.className = ''; $('em', li).textContent = 'Saved ✓'; } }, 900); };
     f.addEventListener('submit', e => { e.preventDefault(); const t = i.value.trim(); if (!t) return; const li = document.createElement('li'); li.innerHTML = '<span></span><em></em>'; li.firstChild.textContent = t; l.prepend(li); save(li); i.value = ''; });
   })();

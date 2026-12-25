@@ -1,0 +1,5 @@
+@root { .win: same; }
+.kui-aqua { display: drop; padding: drop; }
+.kui-aqua button:focus-visible, .kui-aqua input:focus-visible { outline: 3px solid #1c5fc4; outline-offset: 2px; }
+@media (prefers-reduced-motion: reduce) { .kui-aqua button { animation: none; } }
+.kui-aqua>.win { margin: drop; }

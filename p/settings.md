@@ -12,9 +12,9 @@ Preferences grouped under clear headings, with switches that act at once. Risky 
   - People fill in all the answers and then send them once: [Form layout](formlayout.md)
   - People change the tools many times while they work: [Toolbar](toolbar.md)
 - **Make it work for everyone:**
-  - Say in the danger button what it deletes, such as "Delete account". WCAG 2.2, Headings and Labels (2.4.6). The demo does not do this yet.
+  - Say in the danger button what it deletes, such as "Delete account". WCAG 2.2, Headings and Labels (2.4.6). The demo does this.
   - Keep the name of each switch the same. Only its state changes. ARIA APG, Switch. The demo does this.
-  - Use real headings for the groups, so people can jump from group to group. WCAG 2.2, Info and Relationships (1.3.1). The demo does not do this yet.
+  - Use real headings for the groups, so people can jump from group to group. WCAG 2.2, Info and Relationships (1.3.1). The demo does this.
 - **Seen in:** GitHub, Slack, iOS Settings
 - **Use it in a real product:** [Hoppscotch](https://hoppscotch.io/settings). On a wide screen, turn on "Expand navigation": the menu at the left changes at once. Checked on 2026-12-24.
 - **Source (platform guide):** [Apple, Settings](https://developer.apple.com/design/human-interface-guidelines/settings): "Put general, infrequently changed settings in your custom settings area". It backs this use: "Preferences people change rarely". Quote found on 2026-12-24.
@@ -46,9 +46,9 @@ Use something else when:
 - People fill in all the answers and then send them once: Form layout
 - People change the tools many times while they work: Toolbar
 Make it work for everyone:
-- Say in the danger button what it deletes, such as "Delete account". WCAG 2.2, Headings and Labels (2.4.6). The demo does not do this yet.
+- Say in the danger button what it deletes, such as "Delete account". WCAG 2.2, Headings and Labels (2.4.6). The demo does this.
 - Keep the name of each switch the same. Only its state changes. ARIA APG, Switch. The demo does this.
-- Use real headings for the groups, so people can jump from group to group. WCAG 2.2, Info and Relationships (1.3.1). The demo does not do this yet.
+- Use real headings for the groups, so people can jump from group to group. WCAG 2.2, Info and Relationships (1.3.1). The demo does this.
 Seen in: GitHub, Slack, iOS Settings
 Source: Platform guide, Apple, "Settings": "Put general, infrequently changed settings in your custom settings area". It backs this use: "Preferences people change rarely". https://developer.apple.com/design/human-interface-guidelines/settings (quote found on 24 Dec 2026)
 Browser support: Works in all major browsers (Baseline Widely available). Browsers support every web feature that the site found in this code.
@@ -84,10 +84,10 @@ Copy and adapt the code. Most of the CSS applies only to this demo. Your page sh
 
 ```html
 <div class="stage s-set">
-    <h5 role="none">Notifications</h5>
+    <h5>Notifications</h5>
     <div class="grp"><div class="rw"><span><b>Email digest</b><small>A summary every Monday</small></span><button class="sw3" aria-pressed="true" data-toggle aria-label="Email digest"></button></div><div class="rw"><span><b>Push notifications</b><small>Mentions and replies only</small></span><button class="sw3" aria-pressed="false" data-toggle aria-label="Push notifications"></button></div><div class="rw"><span><b>Language</b></span><select id="set-lang" aria-label="Language"><option>English</option><option>हिन्दी</option><option>தமிழ்</option><option>বাংলা</option></select></div></div>
-    <h5 role="none" class="dz">Danger zone</h5>
-    <div class="grp dz"><div class="rw"><span><b>Delete account</b><small>This can't be undone</small></span><button class="del">Delete</button></div></div>
+    <h5 class="dz">Danger zone</h5>
+    <div class="grp dz"><div class="rw"><span><b>Delete account</b><small>This can't be undone</small></span><button class="del">Delete<span class="vh"> account</span></button></div></div>
   </div>
 ```
 
@@ -117,6 +117,7 @@ Copy and adapt the code. Most of the CSS applies only to this demo. Your page sh
 .s-set .sw3[aria-pressed="true"] { background: #3557e0; }
 .s-set .sw3[aria-pressed="true"]::after { left: 18px; }
 .s-set .del { border: 1px solid #dc2626; background: #fff; color: #dc2626; border-radius: 6px; padding: 5px 10px; font-weight: 600; font-size: 11px; }
+.s-set .vh { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
 ```
 
 ### JavaScript

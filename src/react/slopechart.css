@@ -1,0 +1,17 @@
+@root { .s-cht: gone; .s-chb: gone; }
+.kui-slopechart { min-height: drop; padding: drop; width: 100%; }
+.kui-slopechart ul { margin: 0; padding: 0; list-style: none; }
+.kui-slopechart .hd { margin-bottom: 8px; }
+.kui-slopechart .sp { height: var(--high); margin: 0 var(--right) 0 calc(var(--left) + min(var(--name), max(4.4em, 28cqw))); }
+.kui-slopechart .nm { max-width: min(var(--name), max(4.4em, 28cqw)); }
+@container (max-width: 14em) {
+  .kui-slopechart .nm { vertical-align: baseline; }
+}
+/* long numbers in a narrow place: a list, as with large text */
+@container (max-width: 34em) {
+  .kui-slopechart .long :is(.hd,.dr) { display: none; }
+  .kui-slopechart .long .sp { height: auto; margin: 0; }
+  .kui-slopechart .long li span { position: static; transform: none; white-space: normal; }
+  .kui-slopechart .long .nm { display: inline; vertical-align: baseline; overflow-wrap: anywhere; }
+  .kui-slopechart .long li .vh { position: static; clip-path: none; white-space: normal; }
+}

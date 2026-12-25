@@ -1,0 +1,31 @@
+/* Line chart, from kindofui: https://kindofui.vercel.app/patterns/linechart
+   SPDX-License-Identifier: MIT-0 */
+.kui-linechart { --body: "Figtree",system-ui,sans-serif; position: relative; overflow-wrap: break-word; color-scheme: light; --c1: #3b62cc; --c2: #d1621f; --c3: #0c8f79; --rest: #a3abb8; --ink: #1f2430; --soft: #5b6475; --grid: #e3e6ec; height: auto; background: #fff; color: var(--ink); font: 13px/1.4 var(--body); display: flex; flex-direction: column; gap: 8px; }
+/* fonts used (all on Google Fonts): Figtree */
+.kui-linechart, .kui-linechart *, .kui-linechart *::before, .kui-linechart *::after { box-sizing: border-box; }
+.kui-linechart p { margin: 0; }
+.kui-linechart svg { display: block; width: 100%; height: auto; overflow: visible; }
+.kui-linechart .cp { font-weight: 600; font-size: 14px; }
+.kui-linechart .sub { font-size: 12px; color: var(--soft); }
+.kui-linechart .ct { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 14px; }
+.kui-linechart .ck { display: flex; align-items: center; gap: 6px; min-height: 28px; }
+.kui-linechart .ck input { width: 16px; height: 16px; margin: 0; accent-color: #1f2430; }
+.kui-linechart .tt { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: 0 12px; }
+.kui-linechart .fi { font-size: 13px; }
+.kui-linechart .rd { margin-top: auto; padding-top: 6px; border-top: 1px solid var(--grid); font-size: 12px; color: var(--soft); min-height: calc(2.8em + 7px); }
+.kui-linechart .pl { font-size: 12px; line-height: 1.3; min-height: 10em; }
+.kui-linechart .pl text { fill: var(--soft); font-size: 12px; }
+.kui-linechart .pl .nm { fill: var(--ink); }
+.kui-linechart .pl .gl { stroke: var(--grid); stroke-width: 1; }
+.kui-linechart .pl .ln { fill: none; stroke: var(--c1); stroke-width: 2; stroke-linejoin: round; stroke-linecap: round; }
+.kui-linechart .mk { cursor: default; }
+.kui-linechart .mk:focus-visible { outline: 2px solid #1d4ed8; outline-offset: 1px; border-radius: 3px; }
+.kui-linechart .pl { min-height: calc(180px + 1em); }
+.kui-linechart .on .cr { stroke: #868e9c; }
+.kui-linechart .mk .dt, .kui-linechart .mk .cr { opacity: 0; }
+.kui-linechart .mk.on .dt, .kui-linechart .mk.on .cr { opacity: 1; }
+.kui-linechart .dt { stroke: #fff; stroke-width: 2; }
+.kui-linechart:has(.mk.on) .rd { color: var(--ink); }
+.kui-linechart .pl .zero { stroke: #868e9c; }
+.kui-linechart .key { flex: none; width: 16px; height: 4px; }
+.kui-linechart .key .ln { stroke-width: 3; }

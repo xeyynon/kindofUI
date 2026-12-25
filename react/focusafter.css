@@ -10,5 +10,6 @@
 .kui-focusafter li { display: flex; justify-content: space-between; align-items: center; gap: 8px; padding: 6px 9px; border-top: 1px solid #eef0f3; font-size: 12px; }
 .kui-focusafter li:first-child { border-top: 0; }
 .kui-focusafter .ghost:focus-visible { outline: 3px solid #3557e0; outline-offset: 2px; }
+.kui-focusafter .vh { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
 .kui-focusafter .none { margin: 0; color: #5f6672; }
 .kui-focusafter .none:focus-visible { outline: 3px solid #3557e0; outline-offset: 2px; }

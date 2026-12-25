@@ -385,15 +385,128 @@ Real key presses in Chromium 158 on Windows, 25 December 2026. Not tested: other
 });</code></pre></div>
 </div>
 <div data-k-fw="React" hidden>
-<p>This card has no React component yet. The file below is a custom element, and you can use it in a React app.</p>
-<div class="k-code"><div class="k-ch"><h3>Install</h3><button type="button" class="k-btn" data-k-copy aria-label="Copy Install">Copy</button></div><pre tabindex="0" role="region" aria-label="Install" class="k-wrap"><code>npx shadcn add https://kindofui.vercel.app/r/waterfall.json</code></pre></div>
-<p>Run the command in the folder of your project. It adds one file: <code>src/kindofui/waterfall.js</code>. <a href="/parts/waterfall.js" download>Or download the file.</a></p>
-<div class="k-code"><div class="k-ch"><h3>Use in React</h3><button type="button" class="k-btn" data-k-copy aria-label="Copy Use in React">Copy</button></div><pre tabindex="0" role="region" aria-label="Use in React" class="k-wrap"><code>import './kindofui/waterfall.js';
+<div class="k-code"><div class="k-ch"><h3>Install</h3><button type="button" class="k-btn" data-k-copy aria-label="Copy Install">Copy</button></div><pre tabindex="0" role="region" aria-label="Install" class="k-wrap"><code>npx shadcn add https://kindofui.vercel.app/r/react-waterfall.json</code></pre></div>
+<p>Run the command in the folder of your project. It adds two files to src/kindofui/react: waterfall.tsx and waterfall.css.</p>
+<div class="k-code"><div class="k-ch"><h3>Example</h3><button type="button" class="k-btn" data-k-copy aria-label="Copy Example">Copy</button></div><pre tabindex="0" role="region" aria-label="Example"><code>import { useState } from 'react';
+import { WaterfallChart } from './kindofui/react/waterfall';
+
+const START = 40000;
+const rupees = (n: number) =&gt; `₹${n.toLocaleString('en')}`;
 
 export default function App() {
-  return &lt;kui-waterfall /&gt;;
+  const [skip, setSkip] = useState(false);
+  const moves = [{ label: 'Sales', value: 92000 }, { label: 'Rent', value: -18000 }, { label: 'Wages', value: -35000 }, { label: 'Supplies', value: -21000 }, { label: 'New oven', value: -30000, leaveOut: skip }];
+
+  return (
+    &lt;WaterfallChart title=&quot;Money of a small café in May&quot; note=&quot;Example data&quot; start={START} moves={moves} format={rupees}
+      finding={end =&gt; `The café ends the month with ${rupees(end)}. That is ${rupees(Math.abs(end - START))} ${end &lt; START ? 'less' : 'more'} than at the start${skip ? ', without the oven' : ''}.`}&gt;
+      &lt;label className=&quot;ck&quot;&gt;&lt;input type=&quot;checkbox&quot; checked={skip} onChange={e =&gt; setSkip(e.target.checked)} /&gt;&lt;span&gt;Leave out the oven, because it is paid once&lt;/span&gt;&lt;/label&gt;
+    &lt;/WaterfallChart&gt;
+  );
 }</code></pre></div>
-<p>This is a custom element: one file that makes a new HTML tag. The text and data are fixed until you edit the file. The CSS of your page does not style the parts inside it. A value that a person enters does not go out with your form.</p>
+<div class="k-code"><div class="k-ch"><h3>waterfall.tsx</h3><button type="button" class="k-btn" data-k-copy aria-label="Copy waterfall.tsx">Copy</button></div><pre tabindex="0" role="region" aria-label="waterfall.tsx"><code>// Waterfall chart, from kindofui: https://kindofui.vercel.app/patterns/waterfall
+// SPDX-License-Identifier: MIT-0
+import { useId } from 'react';
+import type { ComponentProps, ReactNode } from 'react';
+import './waterfall.css';
+
+const TEXTS = { start: 'Start', end: 'End', adds: 'Adds', takes: 'Takes away', balance: 'Balance', leftOut: 'left out', incomplete: 'without the missing values' };
+
+/** Above 0 adds, and below 0 takes away. A value that nobody knows is null, never 0. */
+export type Move = { label: string; value: number | null; /** Keeps the row, but does not count it. */ leaveOut?: boolean };
+
+export type WaterfallChartProps = Omit&lt;ComponentProps&lt;'div'&gt;, 'title' | 'children'&gt; &amp; {
+  title: ReactNode;
+  /** Small text next to the title, for example the source. */
+  note?: ReactNode;
+  /** One sentence that says what the chart shows. The function gets the total at the end. */
+  finding?: ReactNode | ((end: number) =&gt; ReactNode);
+  /** Your own fields below the chart. */
+  children?: ReactNode;
+  /** The total at the start. The component works out the total at the end. */
+  start: number;
+  moves: readonly Move[];
+  /** Writes a number without its sign, for example n =&gt; `₹${n}`. */
+  format?: (value: number) =&gt; string;
+  /** The words for a value of null. */
+  missing?: string;
+  /** Your own words, for example for another language. */
+  texts?: Partial&lt;typeof TEXTS&gt;;
+};
+
+/** Each bar starts where the bar before it ends. The first and the last bar start at 0, because they are totals. */
+export function WaterfallChart({ title, note, finding, children, start, moves, format = n =&gt; n.toLocaleString('en'), missing = 'No value', texts, className = '', ...rest }: WaterfallChartProps) {
+  const t = { ...TEXTS, ...texts }, id = useId();
+  let sum = start;
+  const rows = moves.map(m =&gt; { const from = sum, value = m.leaveOut ? 0 : m.value ?? 0; sum = Number((sum + value).toPrecision(12)); return { ...m, from, to: sum }; });
+  const all = [0, start, ...rows.map(r =&gt; r.to)], low = Math.min(...all), span = Math.max(...all) - low || 1, at = (v: number) =&gt; `${(v - low) / span * 100}%`;
+  const total = (v: number) =&gt; (v &lt; 0 ? '−' : '') + format(Math.abs(v)), link = (v: number) =&gt; &lt;u style={{ left: `calc(${at(v)} - 1px)` }} /&gt;, zero = low &lt; 0 &amp;&amp; &lt;u className=&quot;zero&quot; style={{ left: at(0) }} /&gt;;
+  const bar = (from: number, to: number, look?: string) =&gt; &lt;i className={look} style={{ left: at(Math.min(from, to)), width: `${Math.abs(to - from) / span * 100}%` }} /&gt;;
+
+  return (
+    &lt;div {...rest} className={`kui-waterfall ${className}`.trim()}&gt;
+      &lt;div className=&quot;tt&quot;&gt;&lt;p className=&quot;cp&quot; id={id}&gt;{title}&lt;/p&gt;{note &amp;&amp; &lt;p className=&quot;sub&quot;&gt;{note}&lt;/p&gt;}&lt;/div&gt;
+      &lt;ul className=&quot;key&quot;&gt;&lt;li&gt;&lt;i className=&quot;up&quot; /&gt;{t.adds}&lt;/li&gt;&lt;li&gt;&lt;i className=&quot;dn&quot; /&gt;{t.takes}&lt;/li&gt;&lt;li&gt;&lt;i /&gt;{t.balance}&lt;/li&gt;&lt;/ul&gt;
+      &lt;ol className={low &lt; 0 ? 'wf2 below' : 'wf2'} aria-labelledby={id}&gt;
+        &lt;li className=&quot;sum&quot;&gt;&lt;span&gt;{t.start}&lt;/span&gt;&lt;span className=&quot;t&quot;&gt;{zero}{bar(0, start)}{link(start)}&lt;/span&gt;&lt;b&gt;{total(start)}&lt;/b&gt;&lt;/li&gt;
+        {rows.map(r =&gt; (
+          &lt;li key={r.label}&gt;
+            &lt;span&gt;{r.label}&lt;/span&gt;
+            &lt;span className=&quot;t&quot;&gt;{zero}{r.to !== r.from &amp;&amp; bar(r.from, r.to, r.to &gt; r.from ? 'up' : 'dn')}{link(r.to)}&lt;/span&gt;
+            &lt;b&gt;{r.leaveOut ? t.leftOut : r.value === null ? missing : (r.value &gt; 0 ? '+' : r.value &lt; 0 ? '−' : '') + format(Math.abs(r.value))}&lt;/b&gt;
+          &lt;/li&gt;))}
+        &lt;li className=&quot;sum&quot;&gt;&lt;span&gt;{t.end}{rows.some(r =&gt; r.value === null &amp;&amp; !r.leaveOut) &amp;&amp; &lt;small&gt;{t.incomplete}&lt;/small&gt;}&lt;/span&gt;&lt;span className=&quot;t&quot;&gt;{zero}{bar(0, sum)}&lt;/span&gt;&lt;b&gt;{total(sum)}&lt;/b&gt;&lt;/li&gt;
+      &lt;/ol&gt;
+      {children}
+      {finding &amp;&amp; &lt;p className=&quot;say&quot; role=&quot;status&quot;&gt;{typeof finding === 'function' ? finding(sum) : finding}&lt;/p&gt;}
+    &lt;/div&gt;
+  );
+}</code></pre></div>
+<div class="k-code"><div class="k-ch"><h3>waterfall.css</h3><button type="button" class="k-btn" data-k-copy aria-label="Copy waterfall.css">Copy</button></div><pre tabindex="0" role="region" aria-label="waterfall.css"><code>/* Waterfall chart, from kindofui: https://kindofui.vercel.app/patterns/waterfall
+   SPDX-License-Identifier: MIT-0 */
+.kui-waterfall { --body: &quot;Figtree&quot;,system-ui,sans-serif; position: relative; overflow-wrap: break-word; color-scheme: light; --c1: #3b62cc; --c2: #d1621f; --c3: #0c8f79; --rest: #a3abb8; --ink: #1f2430; --soft: #5b6475; --grid: #e3e6ec; height: auto; background: #fff; color: var(--ink); font: 13px/1.4 var(--body); display: flex; flex-direction: column; gap: 8px; container-type: inline-size; width: 100%; }
+/* fonts used (all on Google Fonts): Figtree */
+.kui-waterfall, .kui-waterfall *, .kui-waterfall *::before, .kui-waterfall *::after { box-sizing: border-box; }
+.kui-waterfall p { margin: 0; }
+.kui-waterfall .cp { font-weight: 600; font-size: 14px; }
+.kui-waterfall .sub { font-size: 12px; color: var(--soft); }
+.kui-waterfall :is(ul,ol) { margin: 0; padding: 0; list-style: none; }
+.kui-waterfall i { font-style: normal; }
+.kui-waterfall .tt { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: 0 12px; }
+.kui-waterfall .say { margin-top: auto; font-size: 12.5px; }
+.kui-waterfall .ck { display: flex; align-items: center; gap: 8px; min-height: 24px; cursor: pointer; }
+.kui-waterfall .ck input { flex: none; width: 18px; height: 18px; margin: 0; accent-color: #1f2430; }
+.kui-waterfall .key { display: flex; flex-wrap: wrap; gap: 2px 14px; font-size: 12px; }
+.kui-waterfall .key li { display: flex; align-items: center; gap: 6px; }
+.kui-waterfall .key i { width: 12px; height: 12px; border-radius: 3px; background: var(--rest); forced-color-adjust: none; }
+.kui-waterfall .key :is(.a,.b) { height: 3px; border-radius: 0; }
+.kui-waterfall .key :is(.up,.a) { background: var(--c1); }
+.kui-waterfall .key :is(.dn,.b) { background: var(--c2); }
+.kui-waterfall .n { position: absolute; font-size: 12px; line-height: 1.3; white-space: nowrap; }
+.kui-waterfall .at { position: absolute; inset: -6px -.7em; width: auto; height: auto; margin: 0; appearance: none; -webkit-appearance: none; background: none; border-radius: 4px; pointer-events: none; z-index: 2; }
+.kui-waterfall .at::-webkit-slider-thumb { -webkit-appearance: none; width: 1px; height: 1px; }
+.kui-waterfall .at::-moz-range-thumb { width: 1px; height: 1px; border: 0; background: none; }
+.kui-waterfall .at::-moz-range-track { background: none; }
+.kui-waterfall .at:focus-visible { outline: 2px solid #1d4ed8; outline-offset: 1px; }
+.kui-waterfall .wf2 { display: grid; grid-template-columns: fit-content(8em) 1fr auto; overflow-wrap: anywhere; gap: 0 8px; }
+.kui-waterfall .wf2 li { display: grid; grid-column: 1/-1; grid-template-columns: subgrid; align-items: center; }
+.kui-waterfall .t { position: relative; height: 22px; border-left: 1px solid var(--soft); }
+.kui-waterfall .t i { position: absolute; top: 4px; height: 14px; background: var(--rest); border-radius: 0 4px 4px 0; }
+.kui-waterfall .t .up { background: var(--c1); }
+.kui-waterfall .t .dn { background: var(--c2); border-radius: 4px 0 0 4px; }
+.kui-waterfall .t u { position: absolute; top: 18px; height: 8px; border-left: 1px solid var(--soft); }
+.kui-waterfall .wf2 b { font-weight: 400; white-space: nowrap; text-align: right; font-variant-numeric: tabular-nums; }
+.kui-waterfall .sum { font-weight: 600; }
+.kui-waterfall .sum b { font-weight: 600; }
+@container (max-width:14em) {
+  .kui-waterfall .wf2 { grid-template-columns: 1fr auto; }
+  .kui-waterfall .t { grid-column: 1/-1; order: 1; }
+}
+.kui-waterfall .below .t { border-left: 0; }
+.kui-waterfall .t .zero { top: 0; height: 22px; }
+.kui-waterfall .wf2 small { display: block; font-size: 11px; font-weight: 400; color: var(--soft); }
+.kui-waterfall .ck input:focus-visible { outline: 2px solid #1d4ed8; outline-offset: 2px; }</code></pre></div>
+<p>This is a React 19 component with TypeScript types. It uses only React and plain CSS. The files are yours, so you can change them.</p>
 </div>
 <div data-k-fw="Vue" hidden>
 <div class="k-code"><div class="k-ch"><h3>Install</h3><button type="button" class="k-btn" data-k-copy aria-label="Copy Install">Copy</button></div><pre tabindex="0" role="region" aria-label="Install" class="k-wrap"><code>npx shadcn add https://kindofui.vercel.app/r/waterfall.json</code></pre></div>
@@ -444,7 +557,7 @@ function breakBar(stage, id, code) {
   const root = document.createElement('div'); root.className = 'brk'; root.innerHTML = '<div class="brk-bar"><button type="button" class="brk-open" aria-expanded="false">Break it</button></div><p class="brk-say" role="status">Put this demo under stress. The result is measured here, in your browser.</p>';
   const open = root.querySelector('button'), line = root.querySelector('p'); let tool = null, menu = null;
   const load = () => window.kuiBreakIt ? 0 : new Promise((ok, no) => { const s = document.createElement('script'); s.src = '/patterns/break-it.js'; s.onload = ok; s.onerror = () => { s.remove(); no(); }; document.head.append(s); });
-  open.addEventListener('click', async () => { if (!tool) { try { await load(); } catch (_) { root.classList.remove('brk-two'); line.textContent = 'This tool did not load. Check the network, then press the button again.'; return; } root.classList.toggle('brk-two', !!menu); tool = tool || window.kuiBreakIt(stage, id, code, root); } tool(open.ariaExpanded !== 'true'); });
+  open.addEventListener('click', async () => { if (!tool) { try { await load(); } catch (_) { root.classList.remove('brk-two'); line.textContent = 'This tool did not load. Check the network, then press the button again.'; return; } root.classList.toggle('brk-two', !!menu); tool = tool || window.kuiBreakIt(stage, id, () => { const c = code(); return { ...c, css: c.css.replace(/@media \(prefers-reduced-transparency:[^{]*\{[\s\S]*?\n\}\n?/g, '') }; }, root); } tool(open.ariaExpanded !== 'true'); });
   return on => { if (!on) { if (tool) tool(false); if (menu) stage.after(menu); root.remove(); return; }
     menu = stage.parentNode.querySelector('.state-menu'); stage.after(root); if (!menu) return; root.prepend(menu); root.classList.add('brk-two');
     /* "Long text" is in this bar, where it works together with the other stresses. The State menu keeps it in the code and in the prompt */

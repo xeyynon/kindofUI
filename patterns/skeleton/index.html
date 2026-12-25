@@ -111,6 +111,10 @@ body{margin:0;background:var(--k-bg);color:var(--k-fg);font:400 16px/1.6 Figtree
 .s-skel .av { width: 24px; height: 24px; border-radius: 50%; flex: none; }
 .s-skel .ph { height: 44px; border-radius: 6px; }
 .s-skel .rp { position: absolute; right: 12px; bottom: 10px; border: 1px solid #d6dae1; background: #fff; border-radius: 6px; padding: 4px 10px; font-size: 11px; }
+.s-skel .vh { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+@media (prefers-reduced-motion:reduce) {
+  .s-skel .sk::after { animation: none; }
+}
 @keyframes shim {
   from{transform:translateX(-100%)}to{transform:translateX(100%)}
 }
@@ -157,6 +161,7 @@ body{margin:0;background:var(--k-bg);color:var(--k-fg);font:400 16px/1.6 Figtree
     </div>
     <div class="col" id="skel-r"></div>
     <button class="rp" id="skel-btn">Reload</button>
+    <span class="vh" role="status"></span>
   </div>
 
 </div>
@@ -165,7 +170,7 @@ body{margin:0;background:var(--k-bg);color:var(--k-fg);font:400 16px/1.6 Figtree
 <div><dt>Watch out</dt><dd>Very short loads, and screens that already show data, where the last known value is better.</dd></div>
 <div><dt>Use something else when</dt><dd><ul><li>Old data is already on the screen: <a href="/patterns/lastknown">Last known value (stale-while-revalidate)</a></li><li>You know how much is done, such as a percentage: <a href="/patterns/loaders">Loaders &amp; progress</a></li><li>The load takes less than about one second: <a href="/patterns/doherty">Doherty threshold</a></li></ul></dd></div>
 <div><dt>Compared side by side</dt><dd><a href="/guides/blurred-preview-or-skeleton">Blurred preview or skeleton?</a></dd></div>
-<div><dt>Make it work for everyone</dt><dd><ul><li>Tell screen readers when the content is ready. They cannot see that the grey shapes went away. WCAG 2.2, Status Messages (4.1.3). The demo does not do this yet.</li><li>Stop the shimmer for people who ask for less motion. WCAG 2.2, Pause, Stop, Hide (2.2.2). This site does it for the demo, but the copied code does not.</li></ul></dd></div>
+<div><dt>Make it work for everyone</dt><dd><ul><li>Tell screen readers when the content is ready. They cannot see that the grey shapes went away. WCAG 2.2, Status Messages (4.1.3). The demo does this.</li><li>Stop the shimmer for people who ask for less motion. WCAG 2.2, Pause, Stop, Hide (2.2.2). The demo does this.</li></ul></dd></div>
 <div><dt>Seen in</dt><dd>YouTube, Facebook, LinkedIn, Swiggy.</dd></div>
 <div><dt>Source</dt><dd>Expert advice, <a href="https://www.nngroup.com/articles/skeleton-screens/#:~:text=skeleton%20screens%20should%20be%20used%20with%20a%20wait%20time">Nielsen Norman Group, Skeleton Screens 101</a>: “skeleton screens should be used with a wait time that’s under 10 seconds”. It backs this use: “Content that loads within a few seconds”. Quote found on 24 Dec 2026.</dd></div>
 <div><dt>Browser support</dt><dd>Works in all major browsers (Baseline Widely available). Browsers support every web feature that the site found in this code.</dd></div>
@@ -181,8 +186,8 @@ Use something else when:
 - You know how much is done, such as a percentage: Loaders &amp; progress
 - The load takes less than about one second: Doherty threshold
 Make it work for everyone:
-- Tell screen readers when the content is ready. They cannot see that the grey shapes went away. WCAG 2.2, Status Messages (4.1.3). The demo does not do this yet.
-- Stop the shimmer for people who ask for less motion. WCAG 2.2, Pause, Stop, Hide (2.2.2). This site does it for the demo, but the copied code does not.
+- Tell screen readers when the content is ready. They cannot see that the grey shapes went away. WCAG 2.2, Status Messages (4.1.3). The demo does this.
+- Stop the shimmer for people who ask for less motion. WCAG 2.2, Pause, Stop, Hide (2.2.2). The demo does this.
 Seen in: YouTube, Facebook, LinkedIn, Swiggy
 Source: Expert advice, Nielsen Norman Group, &quot;Skeleton Screens 101&quot;: &quot;skeleton screens should be used with a wait time that’s under 10 seconds&quot;. It backs this use: &quot;Content that loads within a few seconds&quot;. https://www.nngroup.com/articles/skeleton-screens/ (quote found on 24 Dec 2026)
 Browser support: Works in all major browsers (Baseline Widely available). Browsers support every web feature that the site found in this code.
@@ -207,6 +212,7 @@ Use the kindofui reference code below for the look and behaviour. Adapt it to my
     &lt;/div&gt;
     &lt;div class=&quot;col&quot; id=&quot;skel-r&quot;&gt;&lt;/div&gt;
     &lt;button class=&quot;rp&quot; id=&quot;skel-btn&quot;&gt;Reload&lt;/button&gt;
+    &lt;span class=&quot;vh&quot; role=&quot;status&quot;&gt;&lt;/span&gt;
   &lt;/div&gt;</code></pre></div>
 <div class="k-code"><div class="k-ch"><h3>CSS</h3><button type="button" class="k-btn" data-k-copy aria-label="Copy CSS">Copy</button></div><pre tabindex="0" role="region" aria-label="CSS"><code>:root { --mono: &quot;JetBrains Mono&quot;,ui-monospace,monospace; }
 /* fonts used (all on Google Fonts): JetBrains Mono */
@@ -226,6 +232,10 @@ Use the kindofui reference code below for the look and behaviour. Adapt it to my
 .s-skel .av { width: 24px; height: 24px; border-radius: 50%; flex: none; }
 .s-skel .ph { height: 44px; border-radius: 6px; }
 .s-skel .rp { position: absolute; right: 12px; bottom: 10px; border: 1px solid #d6dae1; background: #fff; border-radius: 6px; padding: 4px 10px; font-size: 11px; }
+.s-skel .vh { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+@media (prefers-reduced-motion:reduce) {
+  .s-skel .sk::after { animation: none; }
+}
 @keyframes shim {
   from{transform:translateX(-100%)}to{transform:translateX(100%)}
 }</code></pre></div>
@@ -245,7 +255,8 @@ Use the kindofui reference code below for the look and behaviour. Adapt it to my
     &lt;div class=&quot;post&quot;&gt;&lt;div class=&quot;row&quot;&gt;&lt;span class=&quot;av&quot; style=&quot;background:#10b981;border-radius:50%;width:24px;height:24px&quot;&gt;&lt;/span&gt;&lt;b&gt;Kabir Sen&lt;/b&gt;&lt;/div&gt;&lt;span class=&quot;ph&quot; style=&quot;background:linear-gradient(135deg,#fbbf24,#f87171)&quot;&gt;&lt;/span&gt;&lt;/div&gt;`;
   const skel=$('.s-skel .col').innerHTML.replace('Loading','Loading…');
   sr.innerHTML=loaded;
-  $('#skel-btn').addEventListener('click',()=&gt;{sr.innerHTML=skel;setTimeout(()=&gt;sr.innerHTML=loaded,1500)});
+  const skSay=$('.s-skel [role=status]');let skT;
+  $('#skel-btn').addEventListener('click',()=&gt;{sr.innerHTML=skel;skSay.textContent='Loading';clearTimeout(skT);skT=setTimeout(()=&gt;{sr.innerHTML=loaded;skSay.textContent='2 posts loaded'},1500)});
 });</code></pre></div>
 </div>
 <div data-k-fw="React" hidden>
@@ -330,6 +341,9 @@ export function SkeletonArea({ loading, label, placeholder, children, ...rest }:
 .kui-skeleton .row { display: flex; gap: 6px; align-items: center; }
 .kui-skeleton.sk { position: relative; overflow: hidden; background: #eceef2; border-radius: 4px; flex: none; max-width: 100%; }
 .kui-skeleton.sk::after { content: &quot;&quot;; position: absolute; inset: 0; background: linear-gradient(90deg,rgba(247,248,250,0) 20%,#f7f8fa 50%,rgba(247,248,250,0) 80%); animation: kui-skeleton-shim 1.3s linear infinite; }
+@media (prefers-reduced-motion:reduce) {
+  .kui-skeleton.sk::after { animation: none; }
+}
 @keyframes kui-skeleton-shim { from{transform:translateX(-100%)}to{transform:translateX(100%)} }
 .kui-skeleton.sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
 @media (prefers-reduced-motion:reduce) {
@@ -378,7 +392,8 @@ document.querySelectorAll('.s-skel:not([data-started])').forEach(demo => {
     <div class="post"><div class="row"><span class="av" style="background:#10b981;border-radius:50%;width:24px;height:24px"></span><b>Kabir Sen</b></div><span class="ph" style="background:linear-gradient(135deg,#fbbf24,#f87171)"></span></div>`;
   const skel=$('.s-skel .col').innerHTML.replace('Loading','Loading…');
   sr.innerHTML=loaded;
-  $('#skel-btn').addEventListener('click',()=>{sr.innerHTML=skel;setTimeout(()=>sr.innerHTML=loaded,1500)});
+  const skSay=$('.s-skel [role=status]');let skT;
+  $('#skel-btn').addEventListener('click',()=>{sr.innerHTML=skel;skSay.textContent='Loading';clearTimeout(skT);skT=setTimeout(()=>{sr.innerHTML=loaded;skSay.textContent='2 posts loaded'},1500)});
 });
 </script>
 <script>
@@ -390,7 +405,7 @@ function breakBar(stage, id, code) {
   const root = document.createElement('div'); root.className = 'brk'; root.innerHTML = '<div class="brk-bar"><button type="button" class="brk-open" aria-expanded="false">Break it</button></div><p class="brk-say" role="status">Put this demo under stress. The result is measured here, in your browser.</p>';
   const open = root.querySelector('button'), line = root.querySelector('p'); let tool = null, menu = null;
   const load = () => window.kuiBreakIt ? 0 : new Promise((ok, no) => { const s = document.createElement('script'); s.src = '/patterns/break-it.js'; s.onload = ok; s.onerror = () => { s.remove(); no(); }; document.head.append(s); });
-  open.addEventListener('click', async () => { if (!tool) { try { await load(); } catch (_) { root.classList.remove('brk-two'); line.textContent = 'This tool did not load. Check the network, then press the button again.'; return; } root.classList.toggle('brk-two', !!menu); tool = tool || window.kuiBreakIt(stage, id, code, root); } tool(open.ariaExpanded !== 'true'); });
+  open.addEventListener('click', async () => { if (!tool) { try { await load(); } catch (_) { root.classList.remove('brk-two'); line.textContent = 'This tool did not load. Check the network, then press the button again.'; return; } root.classList.toggle('brk-two', !!menu); tool = tool || window.kuiBreakIt(stage, id, () => { const c = code(); return { ...c, css: c.css.replace(/@media \(prefers-reduced-transparency:[^{]*\{[\s\S]*?\n\}\n?/g, '') }; }, root); } tool(open.ariaExpanded !== 'true'); });
   return on => { if (!on) { if (tool) tool(false); if (menu) stage.after(menu); root.remove(); return; }
     menu = stage.parentNode.querySelector('.state-menu'); stage.after(root); if (!menu) return; root.prepend(menu); root.classList.add('brk-two');
     /* "Long text" is in this bar, where it works together with the other stresses. The State menu keeps it in the code and in the prompt */

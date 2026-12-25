@@ -6,7 +6,7 @@
 .kui-editorial .kick { font: 700 10px var(--body); letter-spacing: .2em; color: #c0262d; }
 .kui-editorial .ti { font: 400 36px/.98 "DM Serif Display",Georgia,serif; margin: 0; letter-spacing: -.01em; }
 .kui-editorial .by { font: 11px var(--body); color: #666; border-top: 1px solid #111; border-bottom: 1px solid #ddd; padding: 5px 0; }
-.kui-editorial .cols { columns: 2; column-gap: 16px; font: 12px/1.5 Georgia,serif; color: #333; }
+.kui-editorial .cols { columns: 2 8em; column-gap: 16px; font: 12px/1.5 Georgia,serif; color: #333; }
 .kui-editorial .cols::first-letter { float: left; font: 400 40px/.8 "DM Serif Display",serif; margin: 4px 6px 0 0; color: #111; }
 .kui-editorial .cols p { margin: 0; }
 .kui-editorial .cols p + p { text-indent: 1.2em; }

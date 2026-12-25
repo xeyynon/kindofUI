@@ -13,6 +13,7 @@ Custom drawings give the brand its personality and explain the product before th
   - The page must be light and quick: [Minimalism](minimal.md)
 - **Make it work for everyone:**
   - Hide a drawing from screen readers when it adds nothing to the text. WCAG 2.2, Non-text Content (1.1.1). The demo does this.
+- **Lowest text contrast in this demo:** 5 to 1 (rule: 4.5). Measured with nothing pressed, at 1280 and 390 px, in Chromium 158 on Windows, 25 December 2026.
 - **Seen in:** Mailchimp, Slack (older site), Notion, Headspace
 - **Source (expert advice):** [Nielsen Norman Group, Using Imagery in Visual Design](https://www.nngroup.com/articles/imagery-in-visual-design/#:~:text=Decorative%20images%2C%20such%20as%20stock%20photos%2C%20take%20up%20space%20and%20bring%20little%20additional%20value%20to%20the%20site%20content): "Decorative images, such as stock photos, take up space and bring little additional value to the site content." It backs this warning: "Every screen". It is about all decorative images, not only drawings. Quote found on 2026-12-24.
 - **Browser support:** Works in all major browsers (Baseline Widely available). Browsers support every web feature that the site found in this code.
@@ -29,6 +30,7 @@ Use something else when:
 - The page must be light and quick: Minimalism
 Make it work for everyone:
 - Hide a drawing from screen readers when it adds nothing to the text. WCAG 2.2, Non-text Content (1.1.1). The demo does this.
+Lowest text contrast in this demo: 5 to 1 (rule: 4.5). Measured with nothing pressed, at 1280 and 390 px, in Chromium 158 on Windows, 25 December 2026.
 Seen in: Mailchimp, Slack (older site), Notion, Headspace
 Source: Expert advice, Nielsen Norman Group, "Using Imagery in Visual Design": "Decorative images, such as stock photos, take up space and bring little additional value to the site content." It backs this warning: "Every screen". It is about all decorative images, not only drawings. https://www.nngroup.com/articles/imagery-in-visual-design/ (quote found on 24 Dec 2026)
 Browser support: Works in all major browsers (Baseline Widely available). Browsers support every web feature that the site found in this code.
@@ -52,7 +54,7 @@ Copy and adapt the code. Most of the CSS applies only to this demo. Your page sh
 
 ```html
 <div class="stage s-illus">
-    <div><h4 role="none">Send emails people actually open</h4><p>Templates, scheduling and reports in one place.</p><button>Try it free</button></div>
+    <div><h4>Send emails people actually open</h4><p>Templates, scheduling and reports in one place.</p><button>Try it free</button></div>
     <svg viewBox="0 0 200 160" aria-hidden="true">
       <circle cx="160" cy="34" r="18" fill="#ffc94d"></circle>
       <path d="M0 130 Q50 95 100 120 T200 110 V160 H0Z" fill="#8fd3a8"></path>
