@@ -41,7 +41,7 @@ export function Toolbar({ label, tools, hint = '', className = '', ...rest }: To
     if (e.ctrlKey || e.metaKey || e.altKey) return;
     const all = [...(bar.current?.querySelectorAll('button') ?? [])], n = all.length, i = all.findIndex(b => b === e.target);
     const steps: Record<string, number> = { ArrowRight: (i + 1) % n, ArrowLeft: (i + n - 1) % n, Home: 0, End: n - 1 };
-    let next = all[steps[e.key] ?? -1];
+    let next: HTMLButtonElement | undefined = all[steps[e.key] ?? -1];
     const choice = [...(all[i]?.closest('[role=radiogroup]')?.querySelectorAll('button') ?? [])], at = choice.findIndex(b => b === e.target);
     if (at >= 0 && e.key === 'ArrowDown') next = choice[(at + 1) % choice.length];
     if (at >= 0 && e.key === 'ArrowUp') next = choice.at(at - 1);

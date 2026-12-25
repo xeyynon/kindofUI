@@ -16,7 +16,7 @@ export type TableOfContentsProps = Omit<ComponentProps<'nav'>, 'title' | 'childr
 /** Marks the section that people read now, and jumps to a section. */
 export function TableOfContents({ title, sections, box, offset = 14, className = '', ...rest }: TableOfContentsProps) {
   const titleId = useId();
-  const [now, setNow] = useState(sections[0]?.id);
+  const [now, setNow] = useState<string | undefined>(sections[0]?.id);
   const list = sections.map(s => s.id).join(' ');
 
   useEffect(() => {
