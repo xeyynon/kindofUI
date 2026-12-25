@@ -65,7 +65,7 @@ function splitChunks(src) {
 const NOT_DEMO = /\b(CARD_STATES|breakBar|breakOn|breakCode|rollKeys|stateMenu|st[A-Z]\w*|parseCss|declsOf|CSS_TREE|TOKENS|FONTS|dedent|TOK|HELPERS|NOT_DEMO|APP_SRC|splitChunks|CHUNKS|CHUNK_CACHE|PRISTINE|tokensOf|stageHits|jsFor|codeFor|applyFilter|RULES|HELP|LBL|secs|qi|TXT)\b|const UA\s*=|nav\.index/;
 let CHUNK_CACHE = null;   // the script is only cut into chunks the first time someone opens a code panel, not on every page load
 const CHUNKS = () => CHUNK_CACHE || (CHUNK_CACHE = splitChunks(APP_SRC).filter(c => !NOT_DEMO.test(c)));
-const HELPERS = [[/\bholdKeys\(/, /^\s*(?:(?:\/\*[\s\S]*?\*\/|\/\/[^\n]*)\s*)*const holdKeys\b/], [/\bon\(/, /^\s*(?:\/\*[\s\S]*?\*\/\s*)?const on\b/], [/\bdragItems\(/, /^\s*(?:\/\*[\s\S]*?\*\/\s*)?function dragItems\b/], [/\bkbCount\b/, /^\s*(?:\/\*[\s\S]*?\*\/\s*)?function kbCount\b/]];
+const HELPERS = [[/\bchartRead\(/, /^\s*(?:\/\*[\s\S]*?\*\/\s*)*function chartRead\b/], [/\bholdKeys\(/, /^\s*(?:(?:\/\*[\s\S]*?\*\/|\/\/[^\n]*)\s*)*const holdKeys\b/], [/\bon\(/, /^\s*(?:\/\*[\s\S]*?\*\/\s*)?const on\b/], [/\bdragItems\(/, /^\s*(?:\/\*[\s\S]*?\*\/\s*)?function dragItems\b/], [/\bchartBox\(/, /^\s*(?:\/\*[\s\S]*?\*\/\s*)?function chartBox\b/], [/\bchartTicks\(/, /^\s*(?:\/\*[\s\S]*?\*\/\s*)?function chartTicks\b/], [/\bkbCount\b/, /^\s*(?:\/\*[\s\S]*?\*\/\s*)?function kbCount\b/]];
 const TOK = new Map();
 function tokensOf(c) {
   let t = TOK.get(c); if (t) return t;
@@ -156,7 +156,7 @@ function codeFor(st, states) {
 }
 
 /* A prompt per card, written only from what the card itself says: its name, description, good for / watch out, and where it is seen. */
-const KIND = { styles: 'Design this interface in the {t} visual style.', layouts: 'Build this layout for my page: {t}.', navigation: 'Build this navigation pattern for my app: {t}.', interaction: 'Build this UI pattern for my app: {t}.', ai: 'Build this AI interface pattern for my app: {t}.', honest: 'Show data honestly in my app with this pattern: {t}.' };
+const KIND = { styles: 'Design this interface in the {t} visual style.', layouts: 'Build this layout for my page: {t}.', navigation: 'Build this navigation pattern for my app: {t}.', interaction: 'Build this UI pattern for my app: {t}.', ai: 'Build this AI interface pattern for my app: {t}.', honest: 'Show data honestly in my app with this pattern: {t}.', charts: 'Build this chart for my app: {t}.' };
 /* Browser support, from web-features (Baseline). Which features each card uses is found by scanning the card's own copied code
    (scripts/agent-files.cjs writes the result into #kui-baseline); the status and dates are web-features' own. */
 const BL = (() => { try { return JSON.parse(document.getElementById('kui-baseline').textContent); } catch (_) { return {}; } })();

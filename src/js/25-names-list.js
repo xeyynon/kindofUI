@@ -256,42 +256,22 @@ Activity rings||loaders|Rings that show how close people are to their daily goal
 Mouse pointer|pointer, cursor|caret|The small arrow on the screen that moves with the mouse.|arrow I move with the mouse; white arrow on the computer screen; + slanted become clickable custom|wmp
 Shape||organic|A circle, a rectangle or another simple outline that a page or an app draws.|circle or square drawn by the app; draw a triangle with code; + geometric rotated recoloured star svg|c
 # Charts and diagrams
-Chart|data visualization|dashboard|A picture of data, such as bars, lines or parts of a circle.|show numbers as a picture; graph on a report page; + plot axes legend exact|acsp
-Bar chart|bar graph|dashboard|Bars that show values. The length of a bar shows the size of the value.|sideways bars to compare things; longest bar is the biggest; + horizontal longer rank sold|ucp
-Column chart||dashboard|A chart with upright bars that compare values.|standing bars side by side; towers of different heights; + rising axis taller monthly income|uc
-Stacked bar chart||dashboard|Bars that are cut into parts. Each bar shows a total and what is in it.|bar in several colours on top of each other; parts of a total in one bar; + divided segments length online store|u
-Clustered bar chart|grouped bar chart|dashboard|Groups of bars that compare two or more series for each category.|bars in pairs for this year and last year; sets of bars next to each other; + neighbouring bunches boys girls scores|u
-Line chart|line graph|dashboard|A line that shows how a value changes, most often over time.|line that goes up and down over months; price over time drawing; + zigzag stroke climbs falls visits|ucp
-Area chart|area graph|dashboard|A line chart with color below the line.|filled mountain shape graph; line graph coloured in underneath; + region axis swells traffic built|ucp
-Pie chart||dashboard|A circle that is cut into parts. Each part shows a share of the total.|round graph with slices; circle cut like a cake; + disc divided wedges percentage spend monthly budget|cp
-Doughnut chart||dashboard|A pie chart with a hole in the middle.|donut chart; ring in different colours that shows shares; round graph with an empty center; + hoop written arcs lengthen percentage storage|uc
-Scatter chart|scatter plot|dashboard|Points on two axes that show if two values go together.|cloud of dots on a graph; dots that show a link between two things; + loose specks sprinkled x y drift upward study hours affect exam|ucp
-Bubble chart||dashboard|Points on two axes. The size of each point shows a third value.|graph with big and small circles; dots of different sizes; + blobs mixed x y countries income health population|c
-Histogram|histogram chart|dashboard|Bars that show how many values are in each range.|how many people are in each age group; bars without gaps between them; + hill piles bin exam spread class|cp
-Heat map||dashboard|A grid or a map in which the color shows how large each value is.|squares from light to dark colour; red where it is busy and blue where it is quiet; + going intense stronger busiest hour week|p
-Treemap|treemap chart|dashboard|Rectangles inside rectangles. The size of each one shows its value.|boxes of different sizes that fill a square; what takes space on my disk drawing; + packed nested earns|c
-Sunburst chart||dashboard|Rings around a center that show levels of a total.|circle with rings of slices; pie with more pies around it; + layered circular spreading arc children|c
-Funnel chart||dashboard|Bars that get smaller and show how many people stay at each stage.|how many visitors buy in the end; shape that gets narrow at the bottom; + tapering base layer shoppers quit paying|cp
+Chart|data visualization|barchart|A picture of data, such as bars, lines or parts of a circle.|show numbers as a picture; graph on a report page; + plot axes legend exact|acsp
+Area chart|area graph|linechart|A line chart with color below the line.|filled mountain shape graph; line graph coloured in underneath; + region axis swells traffic built|ucp
+Doughnut chart||piechart|A pie chart with a hole in the middle.|donut chart; ring in different colours that shows shares; round graph with an empty center; + hoop written arcs lengthen percentage storage|uc
+Sunburst chart||piechart|Rings around a center that show levels of a total.|circle with rings of slices; pie with more pies around it; + layered circular spreading arc children|c
 Radar chart|spider chart|dashboard|A chart with one axis for each value, all from the same center.|web shape that compares skills; star shaped graph for players; + polygon spokes outward scores strong athletes qualities|cp
-Waterfall chart||dashboard|Bars that show how each gain and loss changes a total.|floating bars from start to end of a budget; steps up and down to a total; + hanging stairs begins revenue became profit costs|c
-Box plot|box and whisker chart|dashboard|A box with lines that shows the middle and the spread of a set of values.|box with thin lines at both ends; shows the median and the extremes; + stroke far outside outliers classes|pc
-Candlestick chart|stock chart|dashboard|A chart that shows the first, last, highest and lowest price of a period.|red and green sticks for shares; trading price graph; + wicks bodies fall bitcoin|pc
 Combo chart||dashboard|Two chart types in one chart, such as columns and a line.|bars and a line in the same graph; two kinds of chart together; + overlaid scales profit|c
-Sparkline||dashboard|A very small line chart without axes, often in a line of text or a table.|tiny graph next to a number; little line in a table cell; + sized squiggle trend glance mini dashboard|p
-Bullet graph||dashboard|A bar with a mark that shows the target.|one bar with a goal line; bar that shows if I reached the target; + slim toward actual|p
-Pareto chart||dashboard|Bars from largest to smallest, with a line that shows the running total.|sorted bars with a rising line; shows the few causes of most problems; + descending climbing flattens 80 20 complaints|cp
+Pareto chart||barchart|Bars from largest to smallest, with a line that shows the running total.|sorted bars with a rising line; shows the few causes of most problems; + descending climbing flattens 80 20 complaints|cp
 Population pyramid||dashboard|Two sets of bars, back to back, that show the ages of men and women.|bars to the left and right by age; pyramid of how old people are; + mirrored horizontal central axis base children young country geography|up
-Slope chart||dashboard|Lines that connect two values and show the change between them.|lines from before to after; two columns of numbers joined by lines; + slanted strokes scale steep rankings 2010 2020|p
-Dot plot||dashboard|Dots on one axis that show and compare values.|dots on a line for each country; simple graph with only dots; + scale further wages heavy|p
-Violin plot||dashboard|A shape that shows where most values of a set are.|graph that looks like a vase; box plot with curves; + mirrored bulging musical instrument widen gather spread|p
-Streamgraph||dashboard|Colored bands around a center line that show how parts change over time.|flowing river of colours; wavy bands over the years; + smooth layers stream swell popularity music genres rising falling decades|p
-Small multiples|trellis chart|dashboard|Many small charts with the same axes, side by side.|same graph repeated for every country; grid of tiny charts; + mini plots scan spot odd crowding|p
+Dot plot||barchart|Dots on one axis that show and compare values.|dots on a line for each country; simple graph with only dots; + scale further wages heavy|p
+Violin plot||histogram|A shape that shows where most values of a set are.|graph that looks like a vase; box plot with curves; + mirrored bulging musical instrument widen gather spread|p
+Streamgraph||stackedbar|Colored bands around a center line that show how parts change over time.|flowing river of colours; wavy bands over the years; + smooth layers stream swell popularity music genres rising falling decades|p
 Choropleth map|filled map|dashboard|A map in which the color of each area shows its value.|countries in darker or lighter colours; map coloured by votes; + regions deep atlas rate unemployment district|up
 Cartogram||dashboard|A map in which the size of each area shows its value and not its land.|map with countries stretched by population; strange shaped map of the world; + distorted atlas swollen shrunken nations statistic|p
 Sankey diagram||journey|Bands that show how an amount moves from one stage to the next.|thick and thin streams between boxes; where the money goes drawing; + flowing ribbons equals quantity merge income rent food|p
 Chord diagram||dashboard|A circle with bands inside it that show the links between groups.|ring with ribbons across; circle that shows who trades with whom; + arcs migration continents|p
 Venn diagram||dashboard|Circles that overlap to show what groups have in common.|two circles that share a middle; what is in both groups; + school project|p
-Gantt chart||timeline|Bars on a time line that show when each task of a project starts and ends.|project plan with bars across the weeks; who does what until when chart; + horizontal staggered longer final schedule|p
 Flowchart||journey|Boxes and arrows that show the steps and the decisions of a process.|boxes with arrows and yes or no; drawing of how a process works; + diamonds logic coding|p
 Swimlane|swimlane diagram|kanban|A flowchart with one lane for each person or team.|process drawing with a row for each department; who does which step in lanes; + parallel warehouse|p
 Decision tree||journey|A drawing that splits at each question until it gets to a result.|answer yes or no and follow the branch; tree of choices; + diagram suits|p

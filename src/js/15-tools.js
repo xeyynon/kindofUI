@@ -4,7 +4,7 @@
   const card = id => document.getElementById(id);
   const title = id => { const a = card(id); return a ? $('h3', a).firstChild.textContent.trim() : id; };
   const esc = t => String(t).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
-  const SECN = { styles: 'Visual style', layouts: 'Layout', navigation: 'Navigation', interaction: 'Component', ai: 'AI pattern', honest: 'Honest data', laws: 'UX law', access: 'Accessibility', approaches: 'Process' };
+  const SECN = { styles: 'Visual style', layouts: 'Layout', navigation: 'Navigation', interaction: 'Component', ai: 'AI pattern', honest: 'Honest data', charts: 'Chart', laws: 'UX law', access: 'Accessibility', approaches: 'Process' };
   const kind = id => SECN[secOf(card(id)).id];
   const copy = (b, text, label) => { const done = () => { b.textContent = 'Copied'; announce('Copied'); setTimeout(() => { b.textContent = label; }, 1500); };
     try { navigator.clipboard.writeText(text).then(done, () => { b.textContent = 'Copy failed'; announce('Copy failed'); setTimeout(() => { b.textContent = label; }, 1500); }); } catch (_) { b.textContent = 'Copy failed'; } };
@@ -200,7 +200,7 @@
      their four levels, so they follow as rules for every level. */
   const LEVELS = [['1. Product', 'What it is for and who uses it.', []], ['2. Design system', 'The look every screen shares.', [['styles', 'Visual style']]],
     ['3. Features', 'The layout of each screen and how people move between screens.', [['layouts', 'Layout'], ['navigation', 'Navigation']]],
-    ['4. Components', 'Each part: what it does when people use it, its states and its content.', [['interaction', 'Components and patterns'], ['ai', 'AI patterns'], ['honest', 'Honest data']]]];
+    ['4. Components', 'Each part: what it does when people use it, its states and its content.', [['interaction', 'Components and patterns'], ['ai', 'AI patterns'], ['honest', 'Honest data'], ['charts', 'Charts']]]];
   const RULES = [['laws', 'UX laws to respect'], ['access', 'Accessibility and motion'], ['approaches', 'Process']];
   const STATES = 'States to specify: normal, hover, focus, disabled, loading, empty, error. Build the ones that apply to this component. Tell me which ones you did not build, and why.';
   const brief = () => {

@@ -22,7 +22,7 @@
   let tick = 0; const spy = () => { tick = 0; if (qi.value.trim()) return mark(null); const line = Math.max(barBottom() + 40, innerHeight * 0.35); let id = null; for (const g of groups) { if (g.hidden) continue; if (g.getBoundingClientRect().top <= line) id = g.id; } mark(id); };
   addEventListener('scroll', () => { if (!tick) tick = requestAnimationFrame(spy); }, { passive: true }); spy();
   // phones: each chip list folds behind one button
-  $$('section.group .jump').forEach(j => { const sec = j.closest('section'), n = $$('article.demo', sec).length, name = ({ styles: 'visual styles', layouts: 'layouts', navigation: 'navigation patterns', interaction: 'components', ai: 'AI patterns', honest: 'honest data patterns', laws: 'UX laws', access: 'accessibility topics', approaches: 'methods' })[sec.id] || 'entries';
+  $$('section.group .jump').forEach(j => { const sec = j.closest('section'), n = $$('article.demo', sec).length, name = ({ styles: 'visual styles', layouts: 'layouts', navigation: 'navigation patterns', interaction: 'components', ai: 'AI patterns', honest: 'honest data patterns', charts: 'charts', laws: 'UX laws', access: 'accessibility topics', approaches: 'methods' })[sec.id] || 'entries';
     if (!n) return; const b = document.createElement('button'); b.type = 'button'; b.className = 'jump-more'; b.setAttribute('aria-expanded', 'false');
     b.innerHTML = `All ${n} ${name}<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m4 6 4 4 4-4"/></svg>`; j.before(b);
     b.addEventListener('click', () => { const open = !j.classList.contains('open'); j.classList.toggle('open', open); b.setAttribute('aria-expanded', open); }); });

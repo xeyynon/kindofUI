@@ -1,0 +1,11 @@
+<article class="demo" id="twoaxes">
+  <div class="stage s-twoaxes s-chb s-cht">
+    <form onsubmit="return false"><div class="sw" role="radiogroup" aria-label="Way to show two measures"><label><input type="radio" name="two-v" value="dual" checked><span>Two scales</span></label><label><input type="radio" name="two-v" value="split"><span>Two charts</span></label><label><input type="radio" name="two-v" value="index"><span>Index</span></label></div></form>
+    <div class="tt"><ul class="key"><li><i class="a"></i>Orders</li><li><i class="b"></i>App visits</li></ul><p class="sub">Example data</p></div>
+    <div class="plot"><div class="dr" aria-hidden="true"></div><i class="cur"></i><input type="range" class="at" min="0" max="7" value="7" aria-label="Read the chart month by month"></div>
+    <p class="rd"></p>
+    <label class="sl"><span>Right scale ends at</span><input type="range" min="9000" max="18000" step="3000" value="9000"><output></output></label>
+    <p class="say" role="status"></p>
+  </div>
+  <div class="meta"><h3>Two measures, one time line</h3><p>Two scales in one chart can make almost any two lines meet. Move the end of the right scale: the data stays the same, but the lines cross or stay apart. Two charts below each other do not have this problem. An index sets both measures to 100 at the start, so people compare growth.</p><p class="seen" hidden></p></div>
+</article>

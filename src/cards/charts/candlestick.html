@@ -1,0 +1,11 @@
+<article class="demo" id="candlestick">
+  <div class="stage s-candle s-chb s-cht">
+    <form onsubmit="return false"><div class="sw" role="radiogroup" aria-label="One candle for each"><label><input type="radio" name="can-v" value="day" checked><span>Days</span></label><label><input type="radio" name="can-v" value="week"><span>Weeks</span></label></div></form>
+    <div class="tt"><p class="cp">Price of one share, three weeks in May</p><p class="sub">Example data</p></div>
+    <ul class="key"><li><i class="up"></i>Rose</li><li><i class="dn"></i>Fell</li></ul>
+    <div class="plot"><div class="dr" aria-hidden="true"></div><i class="cur"></i><input type="range" class="at" min="0" max="14" value="14" aria-label="Read the chart candle by candle"></div>
+    <p class="rd"></p>
+    <p class="say" role="status"></p>
+  </div>
+  <div class="meta"><h3>Candlestick chart</h3><p>Shows four prices for each day: the first, the last, the highest and the lowest. The thick part goes from the first price to the last price. The thin line goes to the highest and the lowest. An empty candle rose and a full one fell, so color is not needed. Switch to weeks to put five days in one candle.</p><p class="seen" hidden></p></div>
+</article>

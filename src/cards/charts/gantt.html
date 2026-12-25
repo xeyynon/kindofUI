@@ -1,0 +1,12 @@
+<article class="demo" id="gantt">
+  <div class="stage s-gantt s-chb s-cht">
+    <form onsubmit="return false"><div class="sw" role="radiogroup" aria-label="Task that is late"><label><input type="radio" name="gan-v" value="paint" checked><span>Painting is late</span></label><label><input type="radio" name="gan-v" value="stock"><span>Stock is late</span></label></div></form>
+    <div class="tt"><p class="cp">Plan to open a shop</p><p class="sub">Example data</p></div>
+    <label class="sl"><span>Days late</span><input type="range" min="0" max="6" value="0"><output>0</output></label>
+    <ul class="key"><li><i></i>As planned</li><li><i class="up"></i>Moved</li><li><i class="dn"></i>Days late</li><li><u></u><span class="pl"></span></li></ul>
+    <ol class="gn"></ol>
+    <div class="ax" aria-hidden="true"></div>
+    <p class="say" role="status"></p>
+  </div>
+  <div class="meta"><h3>Gantt chart</h3><p>Shows when each task runs, how long it takes and what it waits for. Make one task late and see which other tasks move. Late paint moves the opening at once. Late stock does not, as long as the shelves are not ready either.</p><p class="seen" hidden></p></div>
+</article>

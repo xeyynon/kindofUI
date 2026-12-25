@@ -1,0 +1,553 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script>try{var kt=localStorage.getItem("kui-theme");if(kt==="light"||kt==="dark")document.documentElement.setAttribute("data-theme",kt)}catch(e){}</script>
+<script>window.va=window.va||function(){(window.vaq=window.vaq||[]).push(arguments)};</script>
+<script defer src="/_vercel/insights/script.js"></script>
+<script>addEventListener("load",function(){try{navigator.serviceWorker.register("/sw.js").catch(function(){})}catch(e){}})</script>
+<title>Bar chart: live demo, when to use it and code | kindofui</title>
+<meta name="description" content="A bar chart shows which value is larger. People compare the lengths, so all bars start at zero. Bars that go to the right leave room for long names.">
+<link rel="canonical" href="https://kindofui.vercel.app/patterns/barchart">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="kindofui">
+<meta property="og:title" content="Bar chart: live demo, when to use it and code | kindofui">
+<meta property="og:description" content="A bar chart shows which value is larger. People compare the lengths, so all bars start at zero. Bars that go to the right leave room for long names.">
+<meta property="og:url" content="https://kindofui.vercel.app/patterns/barchart">
+<meta property="og:image" content="https://kindofui.vercel.app/docs/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" type="image/png" href="/patterns/icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&amp;family=Figtree:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@400;600&amp;display=swap">
+<style>
+:root{--k-bg:#eceff3;--k-surface:#fff;--k-fg:#151821;--k-muted:#596273;--k-line:#d5dae2;--k-field:#6f7888;--k-accent:#3557e0}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--k-bg:#0e1015;--k-surface:#171a21;--k-fg:#e7e9ee;--k-muted:#9aa3b2;--k-line:#2a2f3a;--k-field:#68717f;--k-accent:#8aa2ff;color-scheme:dark}}
+:root[data-theme="dark"]{--k-bg:#0e1015;--k-surface:#171a21;--k-fg:#e7e9ee;--k-muted:#9aa3b2;--k-line:#2a2f3a;--k-field:#68717f;--k-accent:#8aa2ff;color-scheme:dark}
+body{margin:0;background:var(--k-bg);color:var(--k-fg);font:400 16px/1.6 Figtree,system-ui,sans-serif}
+.k-page{max-width:760px;margin:0 auto;padding:0 max(16px,env(safe-area-inset-right,0px)) 64px max(16px,env(safe-area-inset-left,0px))}
+.k-page.k-wide{max-width:1240px}
+.k-top{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:4px 20px;min-height:68px;border-bottom:1px solid var(--k-line);margin-bottom:32px}
+.k-brand{font:700 25px/1.2 "Bricolage Grotesque",system-ui,sans-serif;color:var(--k-fg);text-decoration:none}
+.k-top nav{display:flex;gap:20px}
+.k-top a,.k-links a{display:inline-flex;align-items:center;min-height:44px}
+.k-page a{color:var(--k-fg);text-underline-offset:3px}
+.k-top nav a{font-size:14px;font-weight:500;text-decoration:none}
+.k-page a:hover{text-decoration:underline}
+.k-page a:focus-visible,.k-btn:focus-visible,.k-code pre:focus-visible,.k-add pre:focus-visible{outline:2px solid var(--k-accent);outline-offset:2px}
+.k-sec{margin:0 0 4px;font-size:14px;color:var(--k-muted)}
+.k-page h1{margin:0 0 12px;font:700 39px/1.12 "Bricolage Grotesque",system-ui,sans-serif;letter-spacing:-.02em;overflow-wrap:anywhere}
+.k-page h2.k-h{margin:40px 0 12px;font:700 25px/1.15 "Bricolage Grotesque",system-ui,sans-serif;letter-spacing:-.01em}
+.k-lead{margin:0 0 24px;font-size:20px;line-height:1.5}
+.k-demo{border:1px solid var(--k-line);border-radius:14px;overflow:hidden;background:var(--k-surface)}
+.k-facts{margin:24px 0 0}
+.k-facts div{padding:12px 0;border-bottom:1px solid var(--k-line)}
+.k-facts dt{font-weight:600}
+.k-facts dd{margin:0;color:var(--k-muted);overflow-wrap:anywhere}
+.k-facts ul{margin:0;padding:0 0 0 20px}
+.k-facts li{margin:2px 0}
+.k-sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.k-code,.k-add{margin:0 0 20px}
+.k-ch{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:8px}
+.k-ch h3{margin:0;font:600 16px/1.4 Figtree,system-ui,sans-serif}
+.k-code pre,.k-add pre{margin:0;max-height:360px;overflow:auto;padding:14px;border:1px solid var(--k-line);border-radius:10px;background:var(--k-surface);color:var(--k-fg);font:13px/1.55 "JetBrains Mono",ui-monospace,monospace;tab-size:2}
+.k-code pre.k-wrap{white-space:pre-wrap;overflow-wrap:anywhere}
+.k-more summary{display:list-item;padding:10px 0;font-weight:600;cursor:pointer}
+.k-more p{margin:0 0 12px;color:var(--k-muted)}
+.k-btn{min-height:36px;padding:0 12px;border:1px solid var(--k-line);border-radius:10px;background:var(--k-surface);color:var(--k-fg);font:500 14px/1.2 Figtree,system-ui,sans-serif;cursor:pointer}
+.k-btn:hover{border-color:var(--k-field)}
+.k-pick{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin:0 0 20px;padding:0;border:0;min-width:0}
+.k-pick[hidden],[data-k-fw][hidden]{display:none}
+.k-pick legend{float:left;margin-right:4px;padding:0;color:var(--k-muted)}
+.k-pick label{position:relative}
+.k-pick input{position:absolute;opacity:0;width:1px;height:1px}
+.k-pick span{display:inline-flex;align-items:center;min-height:36px;padding:0 14px;border:1px solid var(--k-line);border-radius:10px;background:var(--k-surface);font:500 14px/1.2 Figtree,system-ui,sans-serif;cursor:pointer}
+.k-pick input:checked+span{background:var(--k-fg);border-color:var(--k-fg);color:var(--k-bg)}
+.k-pick input:focus-visible+span{outline:2px solid var(--k-accent);outline-offset:2px}
+[data-k-fw]>p{margin:0 0 20px}
+[data-k-fw]>p code{font:14px/1.5 "JetBrains Mono",ui-monospace,monospace;overflow-wrap:anywhere}
+.k-shot{margin:6px 0 4px}
+.k-shot>a{display:block;width:fit-content;max-width:100%}
+.k-shot>a[hidden]{display:none}
+.k-shot img{display:block;max-width:100%;height:auto;border:1px solid var(--k-line);border-radius:8px;box-sizing:border-box}
+.k-shot figcaption{margin-top:10px}
+.k-shot figcaption p{margin:0 0 4px}
+.k-shot .k-small{font-size:14px}
+.k-shot b{font-weight:600;color:var(--k-fg)}
+.k-links{list-style:none;margin:0;padding:0}
+.k-links li{border-bottom:1px solid var(--k-line);padding:4px 0 10px}
+.k-links span{display:block;font-size:14px;color:var(--k-muted)}
+.k-wide .k-links{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,340px),1fr));gap:0 32px}
+.k-keys dl{margin:0}
+.k-keys dl>div{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2fr);gap:0 20px;padding:8px 0;border-bottom:1px solid var(--k-line)}
+.k-keys dd{margin:0;color:var(--k-muted)}
+.k-keys h3{margin:20px 0 4px;font:600 16px/1.4 Figtree,system-ui,sans-serif}
+.k-keys kbd{display:inline-block;padding:0 7px;border:1px solid var(--k-line);border-radius:6px;background:var(--k-surface);font:500 14px/1.6 Figtree,system-ui,sans-serif;white-space:nowrap}
+.k-keys p{margin:12px 0 0;font-size:14px;color:var(--k-muted)}
+.k-foot{margin-top:48px;font-size:14px;color:var(--k-muted)}
+@media (max-width:640px){.k-page h1{font-size:31px}.k-lead{font-size:16px}}
+@media (max-width:430px){.k-keys dl>div{grid-template-columns:minmax(0,1fr)}}
+@media (pointer:coarse){.k-btn,.k-pick span{min-height:44px}}
+@media (forced-colors:active){.k-pick input:checked+span{forced-color-adjust:none;background:Highlight;color:HighlightText}}
+@media (prefers-reduced-motion:reduce){.k-demo *,.k-demo *::before,.k-demo *::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}}
+</style>
+<style>
+:root { --body: "Figtree",system-ui,sans-serif; }
+/* fonts used (all on Google Fonts): Figtree */
+/* the tag styles of your page do not change this demo */
+.s-chbar :where(input, label, form, p, b, i) { all: revert; }
+/* base styles the site gives every demo (scoped to this demo) */
+.s-chbar, .s-chbar *, .s-chbar *::before, .s-chbar *::after { box-sizing: border-box; }
+.s-chbar { position: relative; height: 290px; border-bottom: 1px solid transparent; overflow: hidden auto; overflow-wrap: break-word; font: 15px/1.55 system-ui, sans-serif; color: #1f2430; color-scheme: light; }
+.s-chbar button { font: inherit; cursor: pointer; }
+[hidden] { display: none !important; }
+.s-cht { --c1: #3b62cc; --c2: #d1621f; --c3: #0c8f79; --rest: #a3abb8; --ink: #1f2430; --soft: #5b6475; --grid: #e3e6ec; height: auto; min-height: 290px; background: #fff; color: var(--ink); padding: 12px 16px; font: 13px/1.4 var(--body); display: flex; flex-direction: column; gap: 8px; }
+.s-cht p { margin: 0; }
+.s-cht svg { display: block; width: 100%; height: auto; overflow: visible; }
+.s-cht .cp { font-weight: 600; font-size: 14px; }
+.s-cht .sub { font-size: 12px; color: var(--soft); }
+.s-cha form { display: contents; }
+.s-cha .ct { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 14px; }
+.s-cha .sw { display: flex; flex-wrap: wrap; border: 1px solid #868e9c; border-radius: 8px; overflow: hidden; }
+.s-cha .sw label { position: relative; display: flex; }
+.s-cha .sw input { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: pointer; }
+.s-cha .sw span { min-height: 30px; display: flex; align-items: center; padding: 0 8px; font-size: 12.5px; font-weight: 500; }
+.s-cha .sw :checked+span { background: #1f2430; color: #fff; forced-color-adjust: none; }
+.s-cha .sw :focus-visible+span { outline: 2px solid #1d4ed8; outline-offset: -4px; box-shadow: inset 0 0 0 2px #fff; }
+.s-cha .ck { display: flex; align-items: center; gap: 6px; min-height: 28px; }
+.s-cha .ck input { width: 16px; height: 16px; margin: 0; accent-color: #1f2430; }
+.s-cha .rg { display: flex; flex-wrap: wrap; align-items: center; gap: 2px 10px; flex: 1 1 180px; }
+.s-cha .rg span,.s-cha .rg output { white-space: nowrap; }
+.s-cha .rg input { flex: 1 1 80px; min-width: 0; height: 28px; margin: 0; accent-color: #1f2430; }
+.s-cha .rg output { font-weight: 600; font-variant-numeric: tabular-nums; }
+.s-cha .tt { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: 0 12px; }
+.s-cha .fi { font-size: 13px; }
+.s-cha .rd { margin-top: auto; padding-top: 6px; border-top: 1px solid var(--grid); font-size: 12px; color: var(--soft); min-height: calc(2.8em + 7px); }
+.s-cha .lg { display: flex; flex-wrap: wrap; gap: 2px 14px; font-size: 12px; }
+.s-cha .lg span { display: inline-flex; align-items: center; gap: 6px; }
+.s-cha .ky { flex: none; width: 12px; height: 12px; border-radius: 2px; background: var(--c1); }
+.s-cha .c1 { background: var(--c1); }
+.s-cha .c2 { background: var(--c2); }
+.s-cha .c3 { background: var(--c3); }
+.s-cha .c0 { background: var(--rest); }
+.s-cha .pl { font-size: 12px; line-height: 1.3; min-height: 10em; }
+.s-cha .pl text { font-size: 1em; fill: var(--soft); }
+.s-cha .pl .nm { fill: var(--ink); }
+.s-cha .pl .hi { fill: var(--ink); font-weight: 600; }
+.s-cha .pl .gl { stroke: var(--grid); stroke-width: 1; }
+.s-cha .pl .ln { fill: none; stroke: var(--c1); stroke-width: 2; stroke-linejoin: round; stroke-linecap: round; }
+.s-cha .mk { cursor: default; }
+.s-cha .mk:focus-visible { outline: 2px solid #1d4ed8; outline-offset: 1px; border-radius: 3px; }
+.s-cha .fl { position: relative; padding: 0 2.6em 1.6em 0; --n: 7.4em; }
+.s-cha .fl .gr { position: absolute; inset: 0 2.6em 1.6em var(--n); }
+.s-cha .fl .gr i { position: absolute; top: 0; bottom: 0; border-left: 1px solid var(--grid); }
+.s-cha .gr b { font-style: normal; }
+.s-cha .fl .gr b { position: absolute; top: 100%; margin-top: 3px; font-weight: 400; color: var(--soft); transform: translateX(-50%); }
+.s-cha .fl .rw { position: relative; display: flex; align-items: center; min-height: 28px; }
+.s-cha .fl .nm { flex: none; width: var(--n); padding-right: 8px; overflow-wrap: anywhere; }
+.s-cha .fl .bs { flex: 1; min-width: 0; }
+.s-cha .fl .br { display: flex; align-items: center; }
+.s-cha .fl .br i { flex: none; height: 16px; border-radius: 0 4px 4px 0; }
+.s-cha .fl .br b { margin-left: 5px; font-weight: 600; font-variant-numeric: tabular-nums; }
+.s-cha .fl .on .nm { font-weight: 600; }
+.s-cha .up { position: relative; height: 172px; margin: .6em 0 0 2.8em; }
+.s-cha .up .gr { position: absolute; inset: 0 0 1.6em; }
+.s-cha .up .gr i { position: absolute; left: 0; right: 0; border-top: 1px solid var(--grid); }
+.s-cha .up .gr b { position: absolute; right: 100%; margin-right: 6px; font-weight: 400; color: var(--soft); transform: translateY(-50%); }
+.s-chbar .up .cs { position: absolute; inset: 0; display: flex; }
+.s-chbar .up .mk { flex: 1; min-width: 0; display: flex; flex-direction: column; align-items: center; }
+.s-chbar .up .co { flex: 1; width: 100%; display: flex; flex-direction: column; justify-content: flex-end; align-items: center; }
+.s-chbar .up .co i { width: min(24px,64%); border-radius: 4px 4px 0 0; }
+.s-chbar .up .co b { font-weight: 600; }
+.s-chbar .up .nm { height: 1.6em; padding-top: .2em; }
+.s-chbar .up .on .nm { font-weight: 600; }
+.s-chbar .two .rw { min-height: 34px; }
+.s-chbar .two .br i { height: 12px; }
+.s-chbar .two .br+.br { margin-top: 2px; }
+.s-chbar .two .br b { line-height: 12px; }
+.s-cha:has(.mk.on) .rd { color: var(--ink); }
+
+</style>
+<style>
+/* ---------- Break it: the bar under the open demo, in the look of the State menu (src/js/30-break-it.js) ---------- */
+.brk{display:flex;flex-wrap:wrap;gap:6px 16px;align-items:center;padding:10px 20px;border-bottom:1px solid var(--k-line,var(--line,#d5dae2));background:var(--k-surface,var(--surface,#fff));color:var(--k-muted,var(--muted,#596273));font:400 14px/1.5 system-ui,sans-serif;font-family:var(--body,Figtree,system-ui,sans-serif)}
+.brk .state-menu{flex:1 1 420px;padding:0;border:0;background:none}
+.brk-bar,.brk-set{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+.brk-set[hidden],.brk-set [hidden],.brk-in .state-menu,.brk-two:not(.brk-in) .brk-say{display:none}
+.brk button{min-height:36px;padding:0 12px;border:1px solid var(--k-field,var(--field-line,#6f7888));border-radius:8px;background:var(--k-surface,var(--surface,#fff));color:var(--k-fg,var(--fg,#151821));font:inherit;font-weight:500;cursor:pointer}
+.brk button[aria-pressed="true"]{border-color:var(--k-fg,var(--fg,#151821));background:var(--k-fg,var(--fg,#151821));color:var(--k-surface,var(--surface,#fff))}
+.brk .brk-reset{padding:0 4px;border-color:transparent;text-decoration:underline;text-underline-offset:3px}
+.brk .brk-reset[aria-disabled="true"]{color:var(--k-muted,var(--muted,#596273));text-decoration:none;cursor:default}
+.brk button:focus-visible{outline:2px solid var(--k-accent,var(--accent,#3557e0));outline-offset:2px}
+.brk-say{flex:1 1 300px;min-width:0;margin:0;font:inherit;overflow-wrap:anywhere}
+.brk-in .brk-bar{flex:1 1 100%}
+.brk-in .brk-say{min-height:42px;color:var(--k-fg,var(--fg,#151821))}
+.brk-away{display:none!important}
+.brk-box{position:relative;border-bottom:1px solid var(--k-line,var(--line,#d5dae2))}
+.brk-frame{position:absolute;top:0;left:0;display:block;width:100%;height:290px;margin:0 auto;border:0;visibility:hidden;background:#fff;color-scheme:light}
+.brk-frame.brk-on{position:static;visibility:visible}
+.brk-frame.brk-off{pointer-events:none}
+@media (pointer:coarse){.brk button{min-height:44px}}
+@media (forced-colors:active){.brk button[aria-pressed="true"]{forced-color-adjust:none;background:Highlight;color:HighlightText}}
+/* ---------- The focus ring of a demo that scrolls can be seen: inside the frame, or around a row in it (src/js/31-scroll-keys.js) ---------- */
+[data-roll]:focus-visible{outline:2px solid var(--ring,#3557e0);outline-offset:2px}
+.stage[data-roll]:focus-visible{outline-offset:-3px}
+</style>
+</head>
+<body>
+<div class="k-page">
+<header class="k-top"><a class="k-brand" href="/">kindofui</a><nav aria-label="Site"><a href="/patterns/">All patterns</a><a href="/guides/">Guides</a><a href="https://github.com/xeyynon/kindofUI">GitHub</a></nav></header>
+<main>
+<p class="k-sec">Charts</p>
+<h1>Bar chart</h1>
+<p class="k-lead">A bar chart shows which value is larger. People compare the lengths, so all bars start at zero. Bars that go to the right leave room for long names. Bars that go up suit a few months or years. Put the largest bar first when the order has no other meaning.</p>
+<div class="k-demo" role="group" aria-label="Live demo: Bar chart">
+<div class="stage s-chbar s-cht s-cha">
+    <form class="ct" onsubmit="return false"><div class="sw" role="radiogroup" aria-label="What to compare"><label><input type="radio" name="bar-q" value="items" checked=""><span>Products</span></label><label><input type="radio" name="bar-q" value="months"><span>Months</span></label><label><input type="radio" name="bar-q" value="years"><span>Two years</span></label></div></form>
+    <div class="tt"><p class="cp"></p><p class="sub">Example data</p></div>
+    <div class="lg" hidden=""><span><i class="ky c1"></i>This year</span><span><i class="ky c2"></i>Last year</span></div>
+    <p class="fi" role="status"></p>
+    <div class="pl" role="group"></div>
+    <p class="rd">Point at a bar or tap it to read it. With the keyboard, use the arrow keys.</p>
+  </div>
+
+</div>
+<dl class="k-facts">
+<div><dt>Also called</dt><dd>bar graph, column chart, clustered bar chart, grouped bar chart.</dd></div>
+<div><dt>Good for</dt><dd>Amounts of a few things, such as products, teams or months.</dd></div>
+<div><dt>Watch out</dt><dd>Bars that do not start at zero, and a long list in no order.</dd></div>
+<div><dt>Use something else when</dt><dd><ul><li>The values change over time, and there are many dates: <a href="/patterns/linechart">Line chart</a></li><li>The parts of a total matter too: <a href="/patterns/stackedbar">Stacked bar chart</a></li><li>People need the exact numbers: <a href="/patterns/datatable">Sortable data table</a></li></ul></dd></div>
+<div><dt>Make it work for everyone</dt><dd><ul><li>Give each bar a name with its value, so that screen readers read &quot;Green tea: 210 cups&quot;. WCAG 2.2, Non-text Content (1.1.1). The demo does this.</li><li>Let people go from bar to bar with the arrow keys. A value that shows only under the mouse is lost for others. WCAG 2.2, Keyboard (2.1.1). The demo does this.</li></ul></dd></div>
+<div><dt>Seen in</dt><dd>reports, shop dashboards, survey results.</dd></div>
+<div><dt>Source</dt><dd>Platform guide, <a href="https://analysisfunction.civilservice.gov.uk/policy-store/data-visualisation-charts/#:~:text=Use%20horizontal%20bar%20charts%20when%20you%20have%20lots%20of%20categories%20or%20long%20category%20names%20that%20do%20not%20fit%20under%20vertical%20bars">UK Government Analysis Function, Data visualisation: charts</a>: “Use horizontal bar charts when you have lots of categories or long category names that do not fit under vertical bars.” It backs: “Bars that go to the right leave room for long names”. Quote found on 25 Dec 2026.</dd></div>
+<div><dt>Browser support</dt><dd>accent-color is not in every major browser yet (web-features). Keep a fallback.</dd></div>
+</dl>
+<section class="k-keys" aria-labelledby="k-keys">
+<h2 class="k-h" id="k-keys">Keys, tested</h2>
+<dl>
+<div><dt><kbd>Space</kbd></dt><dd>Chooses the radio button that has the focus.</dd></div>
+<div><dt><kbd>Down Arrow</kbd> or <kbd>Right Arrow</kbd></dt><dd>Goes to the next choice and chooses it. After the last one comes the first.</dd></div>
+<div><dt><kbd>Up Arrow</kbd> or <kbd>Left Arrow</kbd></dt><dd>Goes to the choice before it and chooses it. Before the first one comes the last.</dd></div>
+<div><dt><kbd>Tab</kbd></dt><dd>Goes to the chosen radio button. The next Tab leaves the group.</dd></div>
+</dl>
+<p>Real key presses in Chromium 158 on Windows, 25 December 2026. Not tested: other browsers and screen readers. W3C guide: <a href="https://www.w3.org/WAI/ARIA/apg/patterns/radio/">Radio group</a>.</p>
+</section>
+<h2 class="k-h">Prompt for an AI assistant</h2>
+<div class="k-code"><div class="k-ch"><h3>Prompt</h3><button type="button" class="k-btn" data-k-copy aria-label="Copy Prompt">Copy</button></div><pre tabindex="0" role="region" aria-label="Prompt" class="k-wrap"><code>Build this chart for my app: Bar chart.
+
+What it is: A bar chart shows which value is larger. People compare the lengths, so all bars start at zero. Bars that go to the right leave room for long names. Bars that go up suit a few months or years. Put the largest bar first when the order has no other meaning.
+Also called: bar graph, column chart, clustered bar chart, grouped bar chart
+Good for: Amounts of a few things, such as products, teams or months.
+Watch out: Bars that do not start at zero, and a long list in no order.
+Use something else when:
+- The values change over time, and there are many dates: Line chart
+- The parts of a total matter too: Stacked bar chart
+- People need the exact numbers: Sortable data table
+Make it work for everyone:
+- Give each bar a name with its value, so that screen readers read &quot;Green tea: 210 cups&quot;. WCAG 2.2, Non-text Content (1.1.1). The demo does this.
+- Let people go from bar to bar with the arrow keys. A value that shows only under the mouse is lost for others. WCAG 2.2, Keyboard (2.1.1). The demo does this.
+Seen in: reports, shop dashboards, survey results
+Source: Platform guide, UK Government Analysis Function, &quot;Data visualisation: charts&quot;: &quot;Use horizontal bar charts when you have lots of categories or long category names that do not fit under vertical bars.&quot; It backs: &quot;Bars that go to the right leave room for long names&quot;. https://analysisfunction.civilservice.gov.uk/policy-store/data-visualisation-charts/ (quote found on 25 Dec 2026)
+Browser support: accent-color is not in every major browser yet (web-features). Keep a fallback.
+
+Requirements:
+1. Match my existing stack, components and design tokens. If I have none, use semantic HTML, CSS and a little vanilla JavaScript.
+2. Every control must work with the keyboard and show a visible focus ring.
+3. Keep text contrast at WCAG AA or better (4.5:1 for body text, 3:1 for large text and icons).
+4. Respect prefers-reduced-motion. Keep any motion calm and short.
+5. Make it work from 320px wide to large desktops, with no sideways scroll.
+6. Use realistic content instead of lorem ipsum. Do not add features that I did not ask for.
+7. Target browsers: use web features that are Baseline Widely available. If you use newer ones (see Browser support), add a fallback.
+
+Use the kindofui reference code below for the look and behaviour. Adapt it to my project. Do not paste it as is.
+
+Must do with the keyboard:
+- Space: Chooses the radio button that has the focus.
+- Down Arrow or Right Arrow: Goes to the next choice and chooses it. After the last one comes the first.
+- Up Arrow or Left Arrow: Goes to the choice before it and chooses it. Before the first one comes the last.
+- Tab: Goes to the chosen radio button. The next Tab leaves the group.
+Real key presses in Chromium 158 on Windows, 25 December 2026. Not tested: other browsers and screen readers.</code></pre></div>
+<h2 class="k-h">Code</h2>
+<fieldset class="k-pick" id="k-pick" hidden><legend>Code for</legend><label><input type="radio" name="k-fw" value="HTML" checked><span>HTML</span></label><label><input type="radio" name="k-fw" value="React"><span>React</span></label><label><input type="radio" name="k-fw" value="Vue"><span>Vue</span></label></fieldset>
+<div data-k-fw="HTML">
+<div class="k-code"><div class="k-ch"><h3>HTML</h3><button type="button" class="k-btn" data-k-copy aria-label="Copy HTML">Copy</button></div><pre tabindex="0" role="region" aria-label="HTML"><code>&lt;div class=&quot;stage s-chbar s-cht s-cha&quot;&gt;
+    &lt;form class=&quot;ct&quot; onsubmit=&quot;return false&quot;&gt;&lt;div class=&quot;sw&quot; role=&quot;radiogroup&quot; aria-label=&quot;What to compare&quot;&gt;&lt;label&gt;&lt;input type=&quot;radio&quot; name=&quot;bar-q&quot; value=&quot;items&quot; checked=&quot;&quot;&gt;&lt;span&gt;Products&lt;/span&gt;&lt;/label&gt;&lt;label&gt;&lt;input type=&quot;radio&quot; name=&quot;bar-q&quot; value=&quot;months&quot;&gt;&lt;span&gt;Months&lt;/span&gt;&lt;/label&gt;&lt;label&gt;&lt;input type=&quot;radio&quot; name=&quot;bar-q&quot; value=&quot;years&quot;&gt;&lt;span&gt;Two years&lt;/span&gt;&lt;/label&gt;&lt;/div&gt;&lt;/form&gt;
+    &lt;div class=&quot;tt&quot;&gt;&lt;p class=&quot;cp&quot;&gt;&lt;/p&gt;&lt;p class=&quot;sub&quot;&gt;Example data&lt;/p&gt;&lt;/div&gt;
+    &lt;div class=&quot;lg&quot; hidden=&quot;&quot;&gt;&lt;span&gt;&lt;i class=&quot;ky c1&quot;&gt;&lt;/i&gt;This year&lt;/span&gt;&lt;span&gt;&lt;i class=&quot;ky c2&quot;&gt;&lt;/i&gt;Last year&lt;/span&gt;&lt;/div&gt;
+    &lt;p class=&quot;fi&quot; role=&quot;status&quot;&gt;&lt;/p&gt;
+    &lt;div class=&quot;pl&quot; role=&quot;group&quot;&gt;&lt;/div&gt;
+    &lt;p class=&quot;rd&quot;&gt;Point at a bar or tap it to read it. With the keyboard, use the arrow keys.&lt;/p&gt;
+  &lt;/div&gt;</code></pre></div>
+<div class="k-code"><div class="k-ch"><h3>CSS</h3><button type="button" class="k-btn" data-k-copy aria-label="Copy CSS">Copy</button></div><pre tabindex="0" role="region" aria-label="CSS"><code>:root { --body: &quot;Figtree&quot;,system-ui,sans-serif; }
+/* fonts used (all on Google Fonts): Figtree */
+/* the tag styles of your page do not change this demo */
+.s-chbar :where(input, label, form, p, b, i) { all: revert; }
+/* base styles the site gives every demo (scoped to this demo) */
+.s-chbar, .s-chbar *, .s-chbar *::before, .s-chbar *::after { box-sizing: border-box; }
+.s-chbar { position: relative; height: 290px; border-bottom: 1px solid transparent; overflow: hidden auto; overflow-wrap: break-word; font: 15px/1.55 system-ui, sans-serif; color: #1f2430; color-scheme: light; }
+.s-chbar button { font: inherit; cursor: pointer; }
+[hidden] { display: none !important; }
+.s-cht { --c1: #3b62cc; --c2: #d1621f; --c3: #0c8f79; --rest: #a3abb8; --ink: #1f2430; --soft: #5b6475; --grid: #e3e6ec; height: auto; min-height: 290px; background: #fff; color: var(--ink); padding: 12px 16px; font: 13px/1.4 var(--body); display: flex; flex-direction: column; gap: 8px; }
+.s-cht p { margin: 0; }
+.s-cht svg { display: block; width: 100%; height: auto; overflow: visible; }
+.s-cht .cp { font-weight: 600; font-size: 14px; }
+.s-cht .sub { font-size: 12px; color: var(--soft); }
+.s-cha form { display: contents; }
+.s-cha .ct { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 14px; }
+.s-cha .sw { display: flex; flex-wrap: wrap; border: 1px solid #868e9c; border-radius: 8px; overflow: hidden; }
+.s-cha .sw label { position: relative; display: flex; }
+.s-cha .sw input { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: pointer; }
+.s-cha .sw span { min-height: 30px; display: flex; align-items: center; padding: 0 8px; font-size: 12.5px; font-weight: 500; }
+.s-cha .sw :checked+span { background: #1f2430; color: #fff; forced-color-adjust: none; }
+.s-cha .sw :focus-visible+span { outline: 2px solid #1d4ed8; outline-offset: -4px; box-shadow: inset 0 0 0 2px #fff; }
+.s-cha .ck { display: flex; align-items: center; gap: 6px; min-height: 28px; }
+.s-cha .ck input { width: 16px; height: 16px; margin: 0; accent-color: #1f2430; }
+.s-cha .rg { display: flex; flex-wrap: wrap; align-items: center; gap: 2px 10px; flex: 1 1 180px; }
+.s-cha .rg span,.s-cha .rg output { white-space: nowrap; }
+.s-cha .rg input { flex: 1 1 80px; min-width: 0; height: 28px; margin: 0; accent-color: #1f2430; }
+.s-cha .rg output { font-weight: 600; font-variant-numeric: tabular-nums; }
+.s-cha .tt { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: 0 12px; }
+.s-cha .fi { font-size: 13px; }
+.s-cha .rd { margin-top: auto; padding-top: 6px; border-top: 1px solid var(--grid); font-size: 12px; color: var(--soft); min-height: calc(2.8em + 7px); }
+.s-cha .lg { display: flex; flex-wrap: wrap; gap: 2px 14px; font-size: 12px; }
+.s-cha .lg span { display: inline-flex; align-items: center; gap: 6px; }
+.s-cha .ky { flex: none; width: 12px; height: 12px; border-radius: 2px; background: var(--c1); }
+.s-cha .c1 { background: var(--c1); }
+.s-cha .c2 { background: var(--c2); }
+.s-cha .c3 { background: var(--c3); }
+.s-cha .c0 { background: var(--rest); }
+.s-cha .pl { font-size: 12px; line-height: 1.3; min-height: 10em; }
+.s-cha .pl text { font-size: 1em; fill: var(--soft); }
+.s-cha .pl .nm { fill: var(--ink); }
+.s-cha .pl .hi { fill: var(--ink); font-weight: 600; }
+.s-cha .pl .gl { stroke: var(--grid); stroke-width: 1; }
+.s-cha .pl .ln { fill: none; stroke: var(--c1); stroke-width: 2; stroke-linejoin: round; stroke-linecap: round; }
+.s-cha .mk { cursor: default; }
+.s-cha .mk:focus-visible { outline: 2px solid #1d4ed8; outline-offset: 1px; border-radius: 3px; }
+.s-cha .fl { position: relative; padding: 0 2.6em 1.6em 0; --n: 7.4em; }
+.s-cha .fl .gr { position: absolute; inset: 0 2.6em 1.6em var(--n); }
+.s-cha .fl .gr i { position: absolute; top: 0; bottom: 0; border-left: 1px solid var(--grid); }
+.s-cha .gr b { font-style: normal; }
+.s-cha .fl .gr b { position: absolute; top: 100%; margin-top: 3px; font-weight: 400; color: var(--soft); transform: translateX(-50%); }
+.s-cha .fl .rw { position: relative; display: flex; align-items: center; min-height: 28px; }
+.s-cha .fl .nm { flex: none; width: var(--n); padding-right: 8px; overflow-wrap: anywhere; }
+.s-cha .fl .bs { flex: 1; min-width: 0; }
+.s-cha .fl .br { display: flex; align-items: center; }
+.s-cha .fl .br i { flex: none; height: 16px; border-radius: 0 4px 4px 0; }
+.s-cha .fl .br b { margin-left: 5px; font-weight: 600; font-variant-numeric: tabular-nums; }
+.s-cha .fl .on .nm { font-weight: 600; }
+.s-cha .up { position: relative; height: 172px; margin: .6em 0 0 2.8em; }
+.s-cha .up .gr { position: absolute; inset: 0 0 1.6em; }
+.s-cha .up .gr i { position: absolute; left: 0; right: 0; border-top: 1px solid var(--grid); }
+.s-cha .up .gr b { position: absolute; right: 100%; margin-right: 6px; font-weight: 400; color: var(--soft); transform: translateY(-50%); }
+.s-chbar .up .cs { position: absolute; inset: 0; display: flex; }
+.s-chbar .up .mk { flex: 1; min-width: 0; display: flex; flex-direction: column; align-items: center; }
+.s-chbar .up .co { flex: 1; width: 100%; display: flex; flex-direction: column; justify-content: flex-end; align-items: center; }
+.s-chbar .up .co i { width: min(24px,64%); border-radius: 4px 4px 0 0; }
+.s-chbar .up .co b { font-weight: 600; }
+.s-chbar .up .nm { height: 1.6em; padding-top: .2em; }
+.s-chbar .up .on .nm { font-weight: 600; }
+.s-chbar .two .rw { min-height: 34px; }
+.s-chbar .two .br i { height: 12px; }
+.s-chbar .two .br+.br { margin-top: 2px; }
+.s-chbar .two .br b { line-height: 12px; }
+.s-cha:has(.mk.on) .rd { color: var(--ink); }</code></pre></div>
+<div class="k-code"><div class="k-ch"><h3>JavaScript</h3><button type="button" class="k-btn" data-k-copy aria-label="Copy JavaScript">Copy</button></div><pre tabindex="0" role="region" aria-label="JavaScript"><code>document.querySelectorAll('.s-chbar:not([data-started])').forEach(demo =&gt; {
+  demo.dataset.started = '';
+  const $ = (s, r = demo) =&gt; r.querySelector(s), $$ = (s, r = demo) =&gt; [...r.querySelectorAll(s)];
+
+  function chartBox(box, say, draw, row = 1) {
+    const rest = say.textContent, marks = () =&gt; [...box.querySelectorAll('.mk')]; let wide = 300, scale = 1, now = 0;
+    const show = m =&gt; { marks().forEach(x =&gt; x.classList.toggle('on', x === m)); say.textContent = m ? m.getAttribute('aria-label') : rest; };
+    const go = (i, focus) =&gt; { const l = marks(); if (!l.length) return; now = Math.max(0, Math.min(i, l.length - 1)); l.forEach((m, k) =&gt; m.setAttribute('tabindex', k === now ? 0 : -1)); if (focus) l[now].focus({ preventScroll: true }); };
+    const held = () =&gt; box.querySelector('.mk:focus');
+    const paint = () =&gt; { const h = !!held(); box.innerHTML = draw(wide, scale); go(now, h); if (!h) show(null); };
+    box.addEventListener('pointerover', e =&gt; show(e.target.closest('.mk') || held()));
+    box.addEventListener('pointerleave', () =&gt; show(held()));
+    box.addEventListener('focusin', e =&gt; { const m = e.target.closest('.mk'); if (m) { go(marks().indexOf(m)); show(m); } });
+    box.addEventListener('focusout', () =&gt; show(null));
+    box.addEventListener('keydown', e =&gt; {
+      const to = { ArrowRight: now + 1, ArrowLeft: now - 1, ArrowDown: now + row, ArrowUp: now - row, Home: 0, End: marks().length - 1 }[e.key];
+      if (to === undefined || e.ctrlKey || e.metaKey || e.altKey) return; e.preventDefault(); if (to &gt;= 0 &amp;&amp; to &lt; marks().length) go(to, true);
+    });
+    new ResizeObserver(([e]) =&gt; { const w = Math.round(e.contentRect.width), z = parseFloat(getComputedStyle(box).fontSize) / 12; if (w &amp;&amp; (w !== wide || z !== scale)) { wide = w; scale = z; paint(); } }).observe(box);
+    paint(); return paint;
+  }
+
+  function chartTicks(max, parts = 5) {
+    const p = 10 ** Math.floor(Math.log10(max / parts)), step = [1, 2, 5, 10].map(k =&gt; k * p).find(x =&gt; x * parts &gt;= max);
+    return Array.from({ length: Math.ceil(max / step - 1e-9) + 1 }, (_, i) =&gt; +(i * step).toPrecision(12));
+  }
+
+  // bar chart: put your own rows in DATA. One number in a row draws one bar, two numbers draw a pair
+  (() =&gt; { const s = demo;
+    const DATA = {
+      items: { title: 'Cups sold in November', rows: [['Filter coffee', 420], ['Masala chai', 380], ['Green tea', 210], ['Cold brew', 160], ['Hot chocolate', 90]] },
+      months: { title: 'Cups sold in each month', up: true, rows: [['Jun', 900], ['Jul', 940], ['Aug', 980], ['Sep', 1050], ['Oct', 1130], ['Nov', 1260]] },
+      years: { title: 'Cups sold in November of two years', names: ['This year', 'Last year'], rows: [['Filter coffee', 420, 310], ['Masala chai', 380, 390], ['Green tea', 210, 150], ['Cold brew', 160, 60], ['Hot chocolate', 90, 90]] }
+    };
+    const box = $('.pl', s), n = v =&gt; v.toLocaleString('en'), get = () =&gt; DATA[$(':checked', s).value];
+    /* the row that matters: the largest value, or the largest change between two years */
+    const main = d =&gt; d.rows.reduce((a, r) =&gt; (d.names ? r[1] - r[2] &gt; a[1] - a[2] : r[1] &gt; a[1]) ? r : a);
+    const draw = chartBox(box, $('.rd', s), (w, z) =&gt; {
+      const d = get(), t = chartTicks(Math.max(...d.rows.flatMap(r =&gt; r.slice(1)))), each = d.up ? 1 : Math.ceil(32 * z / ((w - 120 * z) / (t.length - 1))), top = t[t.length - 1], best = main(d), pc = v =&gt; v / top * 100 + '%';
+      const mark = (r, inner, c) =&gt; `&lt;div class=&quot;mk${c}&quot; role=&quot;img&quot; aria-label=&quot;${r[0]}: ${d.names ? r.slice(1).map((v, i) =&gt; `${n(v)} ${d.names[i].toLowerCase()}`).join(', ') : n(r[1]) + ' cups'}&quot;&gt;${inner}&lt;/div&gt;`;
+      const lines = `&lt;div class=&quot;gr&quot; aria-hidden=&quot;true&quot;&gt;${t.map((v, i) =&gt; `&lt;i style=&quot;${d.up ? 'bottom' : 'left'}:${pc(v)}&quot;&gt;${i % each ? '' : `&lt;b&gt;${n(v)}&lt;/b&gt;`}&lt;/i&gt;`).join('')}&lt;/div&gt;`;
+      if (d.up) return `&lt;div class=&quot;up&quot;&gt;${lines}&lt;div class=&quot;cs&quot;&gt;${d.rows.map(r =&gt; mark(r, `&lt;span class=&quot;co&quot;&gt;${r === best ? `&lt;b&gt;${n(r[1])}&lt;/b&gt;` : ''}&lt;i class=&quot;${r === best ? 'c1' : 'c0'}&quot; style=&quot;height:${pc(r[1])}&quot;&gt;&lt;/i&gt;&lt;/span&gt;&lt;span class=&quot;nm&quot;&gt;${r[0]}&lt;/span&gt;`, '')).join('')}&lt;/div&gt;&lt;/div&gt;`;
+      return `&lt;div class=&quot;fl${d.names ? ' two' : ''}&quot;&gt;${lines}${d.rows.map(r =&gt; mark(r, `&lt;span class=&quot;nm&quot;&gt;${r[0]}&lt;/span&gt;&lt;span class=&quot;bs&quot;&gt;${r.slice(1).map((v, i) =&gt; `&lt;span class=&quot;br&quot;&gt;&lt;i class=&quot;${d.names ? 'c' + (i + 1) : r === best ? 'c1' : 'c0'}&quot; style=&quot;width:${pc(v)}&quot;&gt;&lt;/i&gt;${r === best ? `&lt;b&gt;${n(v)}&lt;/b&gt;` : ''}&lt;/span&gt;`).join('')}&lt;/span&gt;`, ' rw')).join('')}&lt;/div&gt;`;
+    });
+    const update = () =&gt; { const d = get(), b = main(d); $('.cp', s).textContent = d.title; $('.lg', s).hidden = !d.names;
+      $('.fi', s).textContent = d.names ? `${b[0]} grew most: from ${n(b[2])} to ${n(b[1])} cups.` : `${b[0]} is the highest, with ${n(b[1])} cups.`; box.setAttribute('aria-label', d.title); draw(); };
+    s.addEventListener('change', update); update(); })();
+});</code></pre></div>
+</div>
+<div data-k-fw="React" hidden>
+<p>This card has no React component yet. The file below is a custom element, and you can use it in a React app.</p>
+<div class="k-code"><div class="k-ch"><h3>Install</h3><button type="button" class="k-btn" data-k-copy aria-label="Copy Install">Copy</button></div><pre tabindex="0" role="region" aria-label="Install" class="k-wrap"><code>npx shadcn add https://kindofui.vercel.app/r/barchart.json</code></pre></div>
+<p>Run the command in the folder of your project. It adds one file: <code>src/kindofui/barchart.js</code>. <a href="/parts/barchart.js" download>Or download the file.</a></p>
+<div class="k-code"><div class="k-ch"><h3>Use in React</h3><button type="button" class="k-btn" data-k-copy aria-label="Copy Use in React">Copy</button></div><pre tabindex="0" role="region" aria-label="Use in React" class="k-wrap"><code>import './kindofui/barchart.js';
+
+export default function App() {
+  return &lt;kui-barchart /&gt;;
+}</code></pre></div>
+<p>This is a custom element: one file that makes a new HTML tag. The text and data are fixed until you edit the file. The CSS of your page does not style the parts inside it. A value that a person enters does not go out with your form.</p>
+</div>
+<div data-k-fw="Vue" hidden>
+<div class="k-code"><div class="k-ch"><h3>Install</h3><button type="button" class="k-btn" data-k-copy aria-label="Copy Install">Copy</button></div><pre tabindex="0" role="region" aria-label="Install" class="k-wrap"><code>npx shadcn add https://kindofui.vercel.app/r/barchart.json</code></pre></div>
+<p>Run the command in the folder of your project. It adds one file: <code>src/kindofui/barchart.js</code>. <a href="/parts/barchart.js" download>Or download the file.</a></p>
+<div class="k-code"><div class="k-ch"><h3>Use in Vue</h3><button type="button" class="k-btn" data-k-copy aria-label="Copy Use in Vue">Copy</button></div><pre tabindex="0" role="region" aria-label="Use in Vue" class="k-wrap"><code>&lt;script setup&gt;
+import './kindofui/barchart.js';
+&lt;/script&gt;
+
+&lt;template&gt;
+  &lt;component is=&quot;kui-barchart&quot; /&gt;
+&lt;/template&gt;</code></pre></div>
+<p>This is a custom element: one file that makes a new HTML tag. The text and data are fixed until you edit the file. The CSS of your page does not style the parts inside it. A value that a person enters does not go out with your form.</p>
+</div>
+<h2 class="k-h">More in Charts</h2>
+<ul class="k-links">
+<li><a href="/patterns/linechart">Line chart</a><span>A line chart shows how values change over time. Time goes from left to right. Each line has its name at its end, so nobody has to match colors with a list.</span></li>
+<li><a href="/patterns/stackedbar">Stacked bar chart</a><span>A stacked bar shows what is in a total. The length of the whole bar is the total, and each part has its own color.</span></li>
+<li><a href="/patterns/piechart">Pie chart</a><span>A pie shows the parts of one whole. It works when there are few parts and one of them is clearly the largest.</span></li>
+<li><a href="/patterns/scatter">Scatter plot</a><span>A scatter plot shows if two values go together. Each dot is one thing, with one value on each axis.</span></li>
+<li><a href="/patterns/histogram">Histogram</a><span>A histogram shows how values are spread. It cuts the range into bins of equal width and counts the values in each bin.</span></li>
+</ul>
+</main>
+<footer class="k-foot"><a href="/#barchart">See this pattern in the full library</a></footer>
+<div id="k-say" role="status" style="position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)"></div>
+</div>
+<script>
+document.querySelectorAll('.s-chbar:not([data-started])').forEach(demo => {
+  demo.dataset.started = '';
+  const $ = (s, r = demo) => r.querySelector(s), $$ = (s, r = demo) => [...r.querySelectorAll(s)];
+
+  function chartBox(box, say, draw, row = 1) {
+    const rest = say.textContent, marks = () => [...box.querySelectorAll('.mk')]; let wide = 300, scale = 1, now = 0;
+    const show = m => { marks().forEach(x => x.classList.toggle('on', x === m)); say.textContent = m ? m.getAttribute('aria-label') : rest; };
+    const go = (i, focus) => { const l = marks(); if (!l.length) return; now = Math.max(0, Math.min(i, l.length - 1)); l.forEach((m, k) => m.setAttribute('tabindex', k === now ? 0 : -1)); if (focus) l[now].focus({ preventScroll: true }); };
+    const held = () => box.querySelector('.mk:focus');
+    const paint = () => { const h = !!held(); box.innerHTML = draw(wide, scale); go(now, h); if (!h) show(null); };
+    box.addEventListener('pointerover', e => show(e.target.closest('.mk') || held()));
+    box.addEventListener('pointerleave', () => show(held()));
+    box.addEventListener('focusin', e => { const m = e.target.closest('.mk'); if (m) { go(marks().indexOf(m)); show(m); } });
+    box.addEventListener('focusout', () => show(null));
+    box.addEventListener('keydown', e => {
+      const to = { ArrowRight: now + 1, ArrowLeft: now - 1, ArrowDown: now + row, ArrowUp: now - row, Home: 0, End: marks().length - 1 }[e.key];
+      if (to === undefined || e.ctrlKey || e.metaKey || e.altKey) return; e.preventDefault(); if (to >= 0 && to < marks().length) go(to, true);
+    });
+    new ResizeObserver(([e]) => { const w = Math.round(e.contentRect.width), z = parseFloat(getComputedStyle(box).fontSize) / 12; if (w && (w !== wide || z !== scale)) { wide = w; scale = z; paint(); } }).observe(box);
+    paint(); return paint;
+  }
+
+  function chartTicks(max, parts = 5) {
+    const p = 10 ** Math.floor(Math.log10(max / parts)), step = [1, 2, 5, 10].map(k => k * p).find(x => x * parts >= max);
+    return Array.from({ length: Math.ceil(max / step - 1e-9) + 1 }, (_, i) => +(i * step).toPrecision(12));
+  }
+
+  // bar chart: put your own rows in DATA. One number in a row draws one bar, two numbers draw a pair
+  (() => { const s = demo;
+    const DATA = {
+      items: { title: 'Cups sold in November', rows: [['Filter coffee', 420], ['Masala chai', 380], ['Green tea', 210], ['Cold brew', 160], ['Hot chocolate', 90]] },
+      months: { title: 'Cups sold in each month', up: true, rows: [['Jun', 900], ['Jul', 940], ['Aug', 980], ['Sep', 1050], ['Oct', 1130], ['Nov', 1260]] },
+      years: { title: 'Cups sold in November of two years', names: ['This year', 'Last year'], rows: [['Filter coffee', 420, 310], ['Masala chai', 380, 390], ['Green tea', 210, 150], ['Cold brew', 160, 60], ['Hot chocolate', 90, 90]] }
+    };
+    const box = $('.pl', s), n = v => v.toLocaleString('en'), get = () => DATA[$(':checked', s).value];
+    /* the row that matters: the largest value, or the largest change between two years */
+    const main = d => d.rows.reduce((a, r) => (d.names ? r[1] - r[2] > a[1] - a[2] : r[1] > a[1]) ? r : a);
+    const draw = chartBox(box, $('.rd', s), (w, z) => {
+      const d = get(), t = chartTicks(Math.max(...d.rows.flatMap(r => r.slice(1)))), each = d.up ? 1 : Math.ceil(32 * z / ((w - 120 * z) / (t.length - 1))), top = t[t.length - 1], best = main(d), pc = v => v / top * 100 + '%';
+      const mark = (r, inner, c) => `<div class="mk${c}" role="img" aria-label="${r[0]}: ${d.names ? r.slice(1).map((v, i) => `${n(v)} ${d.names[i].toLowerCase()}`).join(', ') : n(r[1]) + ' cups'}">${inner}</div>`;
+      const lines = `<div class="gr" aria-hidden="true">${t.map((v, i) => `<i style="${d.up ? 'bottom' : 'left'}:${pc(v)}">${i % each ? '' : `<b>${n(v)}</b>`}</i>`).join('')}</div>`;
+      if (d.up) return `<div class="up">${lines}<div class="cs">${d.rows.map(r => mark(r, `<span class="co">${r === best ? `<b>${n(r[1])}</b>` : ''}<i class="${r === best ? 'c1' : 'c0'}" style="height:${pc(r[1])}"></i></span><span class="nm">${r[0]}</span>`, '')).join('')}</div></div>`;
+      return `<div class="fl${d.names ? ' two' : ''}">${lines}${d.rows.map(r => mark(r, `<span class="nm">${r[0]}</span><span class="bs">${r.slice(1).map((v, i) => `<span class="br"><i class="${d.names ? 'c' + (i + 1) : r === best ? 'c1' : 'c0'}" style="width:${pc(v)}"></i>${r === best ? `<b>${n(v)}</b>` : ''}</span>`).join('')}</span>`, ' rw')).join('')}</div>`;
+    });
+    const update = () => { const d = get(), b = main(d); $('.cp', s).textContent = d.title; $('.lg', s).hidden = !d.names;
+      $('.fi', s).textContent = d.names ? `${b[0]} grew most: from ${n(b[2])} to ${n(b[1])} cups.` : `${b[0]} is the highest, with ${n(b[1])} cups.`; box.setAttribute('aria-label', d.title); draw(); };
+    s.addEventListener('change', update); update(); })();
+});
+</script>
+<script>
+(() => {
+/* ---------- Break it, the button: only the open card and the pattern page have it. The first press loads the tool (src/break/break-it.js) ---------- */
+/* stands under the demo, in one bar with the State menu. code() gives the html, css and js that visitors copy. Returns a switch: true puts the bar in, false takes it out */
+function breakBar(stage, id, code) {
+  if (/^(kinetic|genz)$/.test(id)) return () => {};   /* a moving band of words and a collage: nothing to press, and their words run over the edges on purpose */
+  const root = document.createElement('div'); root.className = 'brk'; root.innerHTML = '<div class="brk-bar"><button type="button" class="brk-open" aria-expanded="false">Break it</button></div><p class="brk-say" role="status">Put this demo under stress. The result is measured here, in your browser.</p>';
+  const open = root.querySelector('button'), line = root.querySelector('p'); let tool = null, menu = null;
+  const load = () => window.kuiBreakIt ? 0 : new Promise((ok, no) => { const s = document.createElement('script'); s.src = '/patterns/break-it.js'; s.onload = ok; s.onerror = () => { s.remove(); no(); }; document.head.append(s); });
+  open.addEventListener('click', async () => { if (!tool) { try { await load(); } catch (_) { root.classList.remove('brk-two'); line.textContent = 'This tool did not load. Check the network, then press the button again.'; return; } root.classList.toggle('brk-two', !!menu); tool = tool || window.kuiBreakIt(stage, id, code, root); } tool(open.ariaExpanded !== 'true'); });
+  return on => { if (!on) { if (tool) tool(false); if (menu) stage.after(menu); root.remove(); return; }
+    menu = stage.parentNode.querySelector('.state-menu'); stage.after(root); if (!menu) return; root.prepend(menu); root.classList.add('brk-two');
+    /* "Long text" is in this bar, where it works together with the other stresses. The State menu keeps it in the code and in the prompt */
+    const o = [...menu.querySelectorAll('option')].find(x => x.textContent === 'Long text'); if (o) o.remove(); };
+}
+const st = document.querySelector('.k-demo .stage'), c = n => { const p = document.querySelector('[data-k-fw="HTML"] pre[aria-label="' + n + '"]'); return p ? p.textContent : ''; };
+breakBar(st, 'barchart', () => ({ html: c('HTML'), css: c('CSS'), js: c('JavaScript') }))(true);
+/* ---------- A demo that scrolls and holds nothing to focus: its frame takes the focus, so the arrow keys scroll it in every browser ---------- */
+/* Also on the pattern pages. Only while it scrolls. Copied code does not have it. A card is measured when it comes near the screen, not when the page loads */
+function rollKeys(stages) {
+  const FOC = 'a[href],button,input,select,textarea,summary,[tabindex],[contenteditable=true]', mine = new WeakMap();
+  const rolls = e => { const h = e.scrollHeight > e.clientHeight + 1, w = e.scrollWidth > e.clientWidth + 1; if ((!h && !w) || !e.clientWidth) return false; const c = e.ownerDocument.defaultView.getComputedStyle(e); return (h && /auto|scroll/.test(c.overflowY)) || (w && /auto|scroll/.test(c.overflowX)); };
+  const holds = e => [...e.querySelectorAll(FOC)].some(x => !mine.has(x) && x.tabIndex >= 0 && !x.disabled && x.checkVisibility({ visibilityProperty: true }));
+  function check(st) {
+    /* the keys of a list box or a menu come from its own control */
+    const all = [st, ...st.querySelectorAll('*')], on = all.filter(e => rolls(e) && (mine.has(e) || !e.matches('[tabindex="0"],input,select,textarea,[role=listbox],[role=menu]')) && !e.closest('[aria-hidden=true],[inert]') && !holds(e));
+    for (const e of all) {
+      if (on.includes(e)) { const add = mine.get(e) || {}; mine.set(e, add);
+        if (!e.hasAttribute('role') && /^(DIV|SPAN|PRE|FIGURE)$/.test(e.tagName)) add.role = 'group';
+        if (!e.hasAttribute('aria-label') && !e.hasAttribute('aria-labelledby')) add['aria-label'] = e === st ? 'Demo, scrolls' : 'Part of the demo, scrolls';
+        Object.assign(add, { tabindex: '0', 'data-roll': '' }); for (const k in add) if (e.getAttribute(k) !== add[k]) e.setAttribute(k, add[k]);
+      } else if (mine.has(e) && e !== e.ownerDocument.activeElement) { for (const k in mine.get(e)) e.removeAttribute(k); mine.delete(e); }
+    }
+  }
+  const wait = new Set(), soon = st => { if (!st || wait.has(st)) return; wait.add(st); setTimeout(() => { wait.delete(st); check(st); }, 300); };
+  const size = new ResizeObserver(es => es.forEach(x => soon(x.target)));
+  const words = new MutationObserver(ms => ms.forEach(m => soon((m.target.closest ? m.target : m.target.parentElement).closest('.stage'))));
+  const near = new IntersectionObserver(es => es.forEach(x => { if (!x.isIntersecting) return; near.unobserve(x.target); check(x.target); size.observe(x.target); words.observe(x.target, { childList: true, subtree: true, attributes: true, attributeFilter: ['hidden', 'data-state'] }); }), { rootMargin: '200px 0px' });
+  stages.forEach(st => near.observe(st));
+  return check;
+}
+window.kuiRolls = rollKeys([st]);
+})();
+</script>
+<script>
+(() => {
+  const say = document.getElementById('k-say');
+  document.querySelectorAll('[data-k-copy]').forEach(b => b.addEventListener('click', async () => {
+    const pre = b.closest('.k-code,.k-add').querySelector('pre'); let ok = true;
+    try { await navigator.clipboard.writeText(pre.textContent); } catch (_) { ok = false; const r = document.createRange(); r.selectNodeContents(pre); const s = getSelection(); s.removeAllRanges(); s.addRange(r); }
+    b.textContent = ok ? 'Copied' : 'Press Ctrl+C'; say.textContent = ok ? 'Copied' : 'The text is selected. Press Ctrl+C to copy it.';
+    setTimeout(() => { b.textContent = 'Copy'; say.textContent = ''; }, 2000);
+  }));
+})();
+(() => {
+  const pick = document.getElementById('k-pick'), show = v => document.querySelectorAll('[data-k-fw]').forEach(e => { e.hidden = e.dataset.kFw !== v; });
+  pick.hidden = false; let v = null; try { v = localStorage.getItem('kui-code'); } catch (_) {}
+  const old = [...pick.querySelectorAll('input')].find(i => i.value === v); if (old) old.checked = true;
+  show(pick.querySelector('input:checked').value);
+  pick.addEventListener('change', e => { show(e.target.value); try { localStorage.setItem('kui-code', e.target.value); } catch (_) {} });
+})();
+</script>
+</body>
+</html>

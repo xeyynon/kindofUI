@@ -3,7 +3,7 @@
 const CAT = true;
 /* the section of a card, also while the card is open in the dialog */
 const SEC_OF = new Map($$('article.demo').map(a => [a, a.closest('section')])), secOf = a => SEC_OF.get(a);
-const LBL = { styles: 'visual styles', layouts: 'layouts', navigation: 'navigation patterns', interaction: 'components & UX patterns', ai: 'AI patterns', honest: 'honest data', laws: 'UX laws', access: 'accessibility & motion', approaches: 'process & methods' };
+const LBL = { styles: 'visual styles', layouts: 'layouts', navigation: 'navigation patterns', interaction: 'components & UX patterns', ai: 'AI patterns', honest: 'honest data', charts: 'charts', laws: 'UX laws', access: 'accessibility & motion', approaches: 'process & methods' };
 const secs = $$('section.group'); let total = 0;
 const collections = secs.filter(s => LBL[s.id]); collections.forEach(s => { total += $$('article.demo', s).length; });
 $$('nav.index button[data-f]').forEach(b => { const s = collections.find(x => x.id === b.dataset.f); if (s) b.insertAdjacentHTML('beforeend', `<span class="kn">${$$('article.demo', s).length}</span>`); });
@@ -105,6 +105,25 @@ const AKA = {
   estimate: { 'estimated value': ['approximate value', 'estimated reading'] },
   staledata: { 'stale data mark': ['out-of-date data', 'data freshness', 'last updated time'] },
   zerobase: { 'bar chart from zero': ['zero baseline', 'truncated axis', 'broken axis'] },
+  /* Charts A */
+  barchart: { 'bar chart': ['bar graph', 'column chart', 'clustered bar chart', 'grouped bar chart'] },
+  linechart: { 'line chart': ['line graph'] },
+  stackedbar: { 'stacked bar chart': ['stacked column chart'] },
+  scatter: { 'scatter plot': ['scatter chart', 'bubble chart'] },
+  histogram: { histogram: ['histogram chart'] },
+  bulletchart: { 'bullet chart': ['bullet graph'] },
+  heatmap: { 'heat map': ['heatmap'] },
+  smallmultiples: { 'small multiples': ['trellis chart', 'panel chart'] },
+  /* Charts B */
+  boxplot: { 'box plot': ['box and whisker chart'] },
+  funnel: { 'funnel chart': ['conversion funnel'] },
+  waterfall: { 'waterfall chart': ['bridge chart'] },
+  treemap: { treemap: ['treemap chart'] },
+  candlestick: { 'candlestick chart': ['stock chart', 'OHLC chart'] },
+  slopechart: { 'slope chart': ['slope graph'] },
+  forecast: { 'forecast with a range': ['fan chart', 'prediction interval'] },
+  twoaxes: { 'two measures, one time line': ['dual-axis chart', 'secondary axis', 'indexed chart'] },
+  charttable: { 'chart with a table view': ['accessible chart'] },
   cogload: { 'cognitive load': ['cognitive load theory'] },
   choiceoverload: { 'choice overload': ['overchoice'] },
   peakend: { 'peak-end rule': ['peak-end effect'] },

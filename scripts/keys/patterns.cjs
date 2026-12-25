@@ -2,7 +2,7 @@
    Each entry: [kind, options, left out, extra lines, name of the part when a demo has two]. "left out" names a line that this demo does not have, with the reason. It is allowed only for
    a line that the W3C guide does not ask for, for a line that cannot apply, or when an extra line proves the other way that the guide allows. scripts/keys/run.cjs stops when that is not so.
    Patterns that are not here: demos to look at, demos where every control is a plain button or field. */
-const NO_AUTO = { press: 'The tab opens as soon as it gets the focus.' }, btn = (name, x) => ({ role: 'button', name, ...x }), seg = name => ({ role: 'group', name });
+const FEW = { page: 'The slider has few steps, so Page Up moves one step.' }, NO_AUTO = { press: 'The tab opens as soon as it gets the focus.' }, btn = (name, x) => ({ role: 'button', name, ...x }), seg = name => ({ role: 'group', name });
 module.exports = {
   tabs: [['tabs', {}, NO_AUTO]],
   hci: [['tabs', {}, NO_AUTO]],
@@ -30,6 +30,13 @@ module.exports = {
   rangeslider: [['slider', {}]],
   radio: [['radio', {}]],
   missingvalue: [['radio', {}]], cutlist: [['radio', {}]], tabletotal: [['radio', {}]], emptyreason: [['radio', {}]], smallbase: [['radio', {}]], estimate: [['radio', {}]], staledata: [['radio', {}]], zerobase: [['radio', {}]],
+  /* Charts A */
+  barchart: [['radio', {}]], stackedbar: [['radio', {}]], piechart: [['radio', { group: { role: 'radiogroup', name: 'Data' } }]], sparkline: [['radio', {}]], smallmultiples: [['radio', {}]],
+  linechart: [['checkbox', {}]], scatter: [['radio', {}], ['checkbox', {}]],
+  histogram: [['slider', {}, FEW]], bulletchart: [['radio', {}], ['slider', {}, FEW]], heatmap: [['slider', {}, FEW], ['checkbox', {}]],
+  /* Charts B */
+  boxplot: [['radio', {}], ['checkbox', {}, {}, []]], funnel: [['radio', {}]], waterfall: [['checkbox', {}]], slopechart: [['radio', {}]],
+  gantt: [['radio', {}], ['slider', {}, FEW]], candlestick: [['radio', {}], ['slider', {}, FEW]], forecast: [['radio', {}], ['slider', {}, FEW]], twoaxes: [['radio', {}], ['slider', {}, FEW]], charttable: [['toggle', {}], ['slider', {}, FEW]],
   checkbox: [['checkbox', { all: { role: 'checkbox', name: 'Everything' } }, {}, ['all']]],
   facets: [['checkbox', {}]],
   switch: [['switch', { part: { role: 'switch', name: 'Hall light' } }, { enter: 'The browser gives a checkbox switch only the Space key.' }]]   /* the other switches show a slow and a failed device on purpose */,

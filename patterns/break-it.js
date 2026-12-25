@@ -108,6 +108,11 @@ missingvalue|tbody th
 emptyreason|tbody th
 staledata|tbody th
 estimate|caption
+boxplot|.rows li>span:first-child
+funnel|li>span:first-child
+waterfall|.wf2 li:not(.sum)>span:first-child
+gantt|.gn li>span:first-child
+slopechart|.nm
 smallbase|tbody th
 tabletotal|tbody th
 debounce|input
@@ -126,6 +131,10 @@ inlineedit|.v
 cookies|.ask p,.pg p
 mediaplayer|.t,.tx span
 timelimit|.pg>b,.pg>p:first-of-type
+barchart|.nm
+stackedbar|.nm
+sparkline|.nm
+bulletchart|th[scope=row],.ga span
 listbuilder|li
 bottomsheet|.sh li b,.pg p
 actionsheet|.tx,.to
@@ -201,8 +210,9 @@ onepage|section p`;
     return { F, texts: T.length, controls: C.length, ...rolls(S) }; }
 
   /* ---- the stresses ---- */
-  const big = S => { const old = new Map(); return () => { for (const [e, v] of old) e.style.setProperty('font-size', ...v); old.clear();
-    const L = [S, ...S.querySelectorAll('*')].filter(e => !e.ownerSVGElement).map(e => [e, parseFloat(cs(e).fontSize)]); for (const [e, s] of L) { old.set(e, [e.style.getPropertyValue('font-size'), e.style.getPropertyPriority('font-size')]); e.style.setProperty('font-size', s * 2 + 'px', 'important'); } }; };
+  /* no transition while the sizes change: during one, the browser still gives the old size, and each new part would double it again */
+  const big = S => { const old = new Map(), still = S.ownerDocument.createElement('style'); still.textContent = '*,::before,::after{transition-duration:0s!important;transition-delay:0s!important}'; return () => { S.ownerDocument.body.append(still); for (const [e, v] of old) e.style.setProperty('font-size', ...v); old.clear();
+    const L = [S, ...S.querySelectorAll('*')].filter(e => !e.ownerSVGElement).map(e => [e, parseFloat(cs(e).fontSize)]); for (const [e, s] of L) { old.set(e, [e.style.getPropertyValue('font-size'), e.style.getPropertyPriority('font-size')]); e.style.setProperty('font-size', s * 2 + 'px', 'important'); } cs(S).fontSize; still.remove(); }; };
   const lengthen = (S, again) => { for (const e of S.querySelectorAll(long)) { if (/^(INPUT|TEXTAREA)$/.test(e.tagName)) { if (!again) { e.value = longer(e.value.trim()); e.dispatchEvent(new Event('input', { bubbles: true })); } continue; }
     if (e.textContent.includes(FILE)) continue; const t = [...e.childNodes].find(x => x.nodeType === 3 && x.data.trim()); if (!t) { if (!e.children.length) e.textContent = longer(''); continue; }
     const was = t.data.trim(); for (const x of [e, ...(e.closest('li,tr') || e).querySelectorAll('[title],[aria-label]')]) for (const k of ['title', 'aria-label']) if ((x.getAttribute(k) || '').includes(was)) x.setAttribute(k, x.getAttribute(k).replace(was, () => longer(was))); t.data = longer(was); } };

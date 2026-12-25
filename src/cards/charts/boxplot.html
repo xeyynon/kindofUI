@@ -1,0 +1,12 @@
+<article class="demo" id="boxplot">
+  <div class="stage s-boxplot s-chb s-cht">
+    <form onsubmit="return false"><div class="sw" role="radiogroup" aria-label="What to compare"><label><input type="radio" name="box-v" value="mid" checked><span>Middle</span></label><label><input type="radio" name="box-v" value="half"><span>Middle half</span></label><label><input type="radio" name="box-v" value="all"><span>All</span></label></div></form>
+    <div class="tt"><p class="cp">Wait in minutes, 11 visits each</p><p class="sub">Example data</p></div>
+    <ul class="rows"></ul>
+    <div class="ax" aria-hidden="true"></div>
+    <label class="ck"><input type="checkbox"><span>Show each visit</span></label>
+    <p class="sub">The box holds the middle half of the visits. The line in it is the middle visit. The thin lines go to the lowest and the highest.</p>
+    <p class="say" role="status"></p>
+  </div>
+  <div class="meta"><h3>Box plot</h3><p>Compares groups by their middle value and by their spread. One average cannot show that one clinic is quick on most days and very slow on some. Choose what to compare. The chart then marks the clinic that answers the question and writes the numbers next to each box. Show each visit to see which values the box stands for.</p><p class="seen" hidden></p></div>
+</article>

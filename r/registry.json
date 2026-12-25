@@ -3092,6 +3092,326 @@
    ]
   },
   {
+   "name": "barchart",
+   "type": "registry:item",
+   "title": "Bar chart",
+   "description": "A bar chart shows which value is larger. People compare the lengths, so all bars start at zero. Bars that go to the right leave room for long names. Bars that go up suit a few months or years. Put the largest bar first when the order has no other meaning.",
+   "categories": [
+    "charts"
+   ],
+   "files": [
+    {
+     "path": "parts/barchart.js",
+     "type": "registry:file",
+     "target": "~/src/kindofui/barchart.js"
+    }
+   ]
+  },
+  {
+   "name": "linechart",
+   "type": "registry:item",
+   "title": "Line chart",
+   "description": "A line chart shows how values change over time. Time goes from left to right. Each line has its name at its end, so nobody has to match colors with a list. One line of text reads the month for all lines at once. A line keeps its color and its scale when you turn another line off.",
+   "categories": [
+    "charts"
+   ],
+   "files": [
+    {
+     "path": "parts/linechart.js",
+     "type": "registry:file",
+     "target": "~/src/kindofui/linechart.js"
+    }
+   ]
+  },
+  {
+   "name": "stackedbar",
+   "type": "registry:item",
+   "title": "Stacked bar chart",
+   "description": "A stacked bar shows what is in a total. The length of the whole bar is the total, and each part has its own color. Shares make all bars equally long, so that people compare the mix. Only the first part starts at the same line in every bar, so put the most important part first.",
+   "categories": [
+    "charts"
+   ],
+   "files": [
+    {
+     "path": "parts/stackedbar.js",
+     "type": "registry:file",
+     "target": "~/src/kindofui/stackedbar.js"
+    }
+   ]
+  },
+  {
+   "name": "piechart",
+   "type": "registry:item",
+   "title": "Pie chart",
+   "description": "A pie shows the parts of one whole. It works when there are few parts and one of them is clearly the largest. When the parts have a similar size, bars show the order better.",
+   "categories": [
+    "charts"
+   ],
+   "files": [
+    {
+     "path": "parts/piechart.js",
+     "type": "registry:file",
+     "target": "~/src/kindofui/piechart.js"
+    }
+   ]
+  },
+  {
+   "name": "scatter",
+   "type": "registry:item",
+   "title": "Scatter plot",
+   "description": "A scatter plot shows if two values go together. Each dot is one thing, with one value on each axis. When the dots lie close to a line, the values go together. The number r says how closely: 1 or −1 is a straight line, and 0 is no line. The size of a dot can show a third value.",
+   "categories": [
+    "charts"
+   ],
+   "files": [
+    {
+     "path": "parts/scatter.js",
+     "type": "registry:file",
+     "target": "~/src/kindofui/scatter.js"
+    }
+   ]
+  },
+  {
+   "name": "histogram",
+   "type": "registry:item",
+   "title": "Histogram",
+   "description": "A histogram shows how values are spread. It cuts the range into bins of equal width and counts the values in each bin. The width of the bins changes the picture. Narrow bins show noise, and wide bins hide a second peak.",
+   "categories": [
+    "charts"
+   ],
+   "files": [
+    {
+     "path": "parts/histogram.js",
+     "type": "registry:file",
+     "target": "~/src/kindofui/histogram.js"
+    }
+   ]
+  },
+  {
+   "name": "sparkline",
+   "type": "registry:item",
+   "title": "Sparkline",
+   "description": "A sparkline is a very small line without axes. It stands next to a number and shows how that number changed. The number gives the exact value, and the line gives the direction. It works in a tile and in the row of a table.",
+   "categories": [
+    "charts"
+   ],
+   "files": [
+    {
+     "path": "parts/sparkline.js",
+     "type": "registry:file",
+     "target": "~/src/kindofui/sparkline.js"
+    }
+   ]
+  },
+  {
+   "name": "bulletchart",
+   "type": "registry:item",
+   "title": "Bullet chart",
+   "description": "A bullet chart shows how far a value is from its target. A bar shows the value, and a dark line shows the target. Many of them fit below each other, and all bars start at the same line. Gauges need more room, and people cannot compare them as easily.",
+   "categories": [
+    "charts"
+   ],
+   "files": [
+    {
+     "path": "parts/bulletchart.js",
+     "type": "registry:file",
+     "target": "~/src/kindofui/bulletchart.js"
+    }
+   ]
+  },
+  {
+   "name": "heatmap",
+   "type": "registry:item",
+   "title": "Heat map",
+   "description": "A heat map shows where the large values are, such as the busy hours of a week. Each square is one hour of one day, and a darker color is a larger value. One color from light to dark has a clear order. A color does not give an exact number, so let people turn on the numbers too.",
+   "categories": [
+    "charts"
+   ],
+   "files": [
+    {
+     "path": "parts/heatmap.js",
+     "type": "registry:file",
+     "target": "~/src/kindofui/heatmap.js"
+    }
+   ]
+  },
+  {
+   "name": "smallmultiples",
+   "type": "registry:item",
+   "title": "Small multiples",
+   "description": "Small multiples show many series as many small charts. Every chart has the same axes, so people can compare the shapes and the heights. One chart with all the lines gets hard to follow.",
+   "categories": [
+    "charts"
+   ],
+   "files": [
+    {
+     "path": "parts/smallmultiples.js",
+     "type": "registry:file",
+     "target": "~/src/kindofui/smallmultiples.js"
+    }
+   ]
+  },
+  {
+   "name": "boxplot",
+   "type": "registry:item",
+   "title": "Box plot",
+   "description": "Compares groups by their middle value and by their spread. One average cannot show that one clinic is quick on most days and very slow on some. Choose what to compare. The chart then marks the clinic that answers the question and writes the numbers next to each box. Show each visit to see which values the box stands for.",
+   "categories": [
+    "charts"
+   ],
+   "files": [
+    {
+     "path": "parts/boxplot.js",
+     "type": "registry:file",
+     "target": "~/src/kindofui/boxplot.js"
+    }
+   ]
+  },
+  {
+   "name": "funnel",
+   "type": "registry:item",
+   "title": "Funnel chart",
+   "description": "Shows how many people go on at each step of a task, and where they stop. All bars start on the same line, so people can compare their lengths. Each step also shows how many people were lost before it. Choose a device: the step that loses the largest share is not the same on a phone and on a computer.",
+   "categories": [
+    "charts"
+   ],
+   "files": [
+    {
+     "path": "parts/funnel.js",
+     "type": "registry:file",
+     "target": "~/src/kindofui/funnel.js"
+    }
+   ]
+  },
+  {
+   "name": "waterfall",
+   "type": "registry:item",
+   "title": "Waterfall chart",
+   "description": "Shows which gains and losses turn one total into the next one. Each bar starts where the bar before it ends. The first and the last bar start at zero, because they are totals. Leave out the cost that is paid only once, and the end of the month tells another story.",
+   "categories": [
+    "charts"
+   ],
+   "files": [
+    {
+     "path": "parts/waterfall.js",
+     "type": "registry:file",
+     "target": "~/src/kindofui/waterfall.js"
+    }
+   ]
+  },
+  {
+   "name": "treemap",
+   "type": "registry:item",
+   "title": "Treemap",
+   "description": "Fills one area with boxes. A larger box takes a larger part of the total. It suits a total with parts inside parts, such as folders on a phone. A name that does not fit in its box is written under the chart.",
+   "categories": [
+    "charts"
+   ],
+   "files": [
+    {
+     "path": "parts/treemap.js",
+     "type": "registry:file",
+     "target": "~/src/kindofui/treemap.js"
+    }
+   ]
+  },
+  {
+   "name": "gantt",
+   "type": "registry:item",
+   "title": "Gantt chart",
+   "description": "Shows when each task runs, how long it takes and what it waits for. Make one task late and see which other tasks move. Late paint moves the opening at once. Late stock does not, as long as the shelves are not ready either.",
+   "categories": [
+    "charts"
+   ],
+   "files": [
+    {
+     "path": "parts/gantt.js",
+     "type": "registry:file",
+     "target": "~/src/kindofui/gantt.js"
+    }
+   ]
+  },
+  {
+   "name": "candlestick",
+   "type": "registry:item",
+   "title": "Candlestick chart",
+   "description": "Shows four prices for each day: the first, the last, the highest and the lowest. The thick part goes from the first price to the last price. The thin line goes to the highest and the lowest. An empty candle rose and a full one fell, so color is not needed.",
+   "categories": [
+    "charts"
+   ],
+   "files": [
+    {
+     "path": "parts/candlestick.js",
+     "type": "registry:file",
+     "target": "~/src/kindofui/candlestick.js"
+    }
+   ]
+  },
+  {
+   "name": "slopechart",
+   "type": "registry:item",
+   "title": "Slope chart",
+   "description": "Connects two values of each item with one line: before and after. Lines that go up got better. A line that goes the other way is easy to see. Every line has its name and both numbers, so no axis is needed. Choose which shops to mark, and the others turn grey.",
+   "categories": [
+    "charts"
+   ],
+   "files": [
+    {
+     "path": "parts/slopechart.js",
+     "type": "registry:file",
+     "target": "~/src/kindofui/slopechart.js"
+    }
+   ]
+  },
+  {
+   "name": "forecast",
+   "type": "registry:item",
+   "title": "Forecast with a range",
+   "description": "Shows what happened, and then a range of what can happen. The range gets wider with time, because later months are less certain. One line into the future looks like a fact. Choose how sure the range must be: a surer range is a wider one.",
+   "categories": [
+    "charts"
+   ],
+   "files": [
+    {
+     "path": "parts/forecast.js",
+     "type": "registry:file",
+     "target": "~/src/kindofui/forecast.js"
+    }
+   ]
+  },
+  {
+   "name": "twoaxes",
+   "type": "registry:item",
+   "title": "Two measures, one time line",
+   "description": "Two scales in one chart can make almost any two lines meet. Two charts below each other do not have this problem. An index sets both measures to 100 at the start, so people compare growth.",
+   "categories": [
+    "charts"
+   ],
+   "files": [
+    {
+     "path": "parts/twoaxes.js",
+     "type": "registry:file",
+     "target": "~/src/kindofui/twoaxes.js"
+    }
+   ]
+  },
+  {
+   "name": "charttable",
+   "type": "registry:item",
+   "title": "Chart with a table view",
+   "description": "One set of numbers in three forms: a sentence that says the main point, a chart for the shape and a table for the exact values. The table has the same numbers, for people who cannot see the chart and for people who want to copy a value.",
+   "categories": [
+    "charts"
+   ],
+   "files": [
+    {
+     "path": "parts/charttable.js",
+     "type": "registry:file",
+     "target": "~/src/kindofui/charttable.js"
+    }
+   ]
+  },
+  {
    "name": "fitts",
    "type": "registry:item",
    "title": "Fitts's law",

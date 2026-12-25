@@ -7,9 +7,9 @@
 
 **Do not just look at screenshots of interfaces. Touch them.**
 
-232 live, clickable, copyable examples of how interfaces are designed, on one page, each with a ready prompt for your AI assistant.
+252 live, clickable, copyable examples of how interfaces are designed, on one page, each with a ready prompt for your AI assistant.
 
-[**Open the live site**](https://kindofui.vercel.app) &nbsp;·&nbsp; [All 232 patterns](#all-232-patterns) &nbsp;·&nbsp; [Why it exists](#why-this-exists) &nbsp;·&nbsp; [What is inside](#what-is-inside) &nbsp;·&nbsp; [Use it from an AI agent](#use-it-from-an-ai-agent) &nbsp;·&nbsp; [Run it](#run-it) &nbsp;·&nbsp; [Add an entry](#add-an-entry)
+[**Open the live site**](https://kindofui.vercel.app) &nbsp;·&nbsp; [All 252 patterns](#all-252-patterns) &nbsp;·&nbsp; [Why it exists](#why-this-exists) &nbsp;·&nbsp; [What is inside](#what-is-inside) &nbsp;·&nbsp; [Use it from an AI agent](#use-it-from-an-ai-agent) &nbsp;·&nbsp; [Run it](#run-it) &nbsp;·&nbsp; [Add an entry](#add-an-entry)
 
 </div>
 
@@ -22,7 +22,7 @@
 
 <br>
 
-## All 232 patterns
+## All 252 patterns
 
 Each link opens one page: the live demo, when to use it, when it hurts, the source, a ready prompt and the code.
 
@@ -269,6 +269,34 @@ Each link opens one page: the live demo, when to use it, when it hurts, the sour
 </details>
 
 <details>
+<summary><b>Charts</b> (20)</summary>
+
+| Pattern | Good for |
+|---|---|
+| [Bar chart](https://kindofui.vercel.app/patterns/barchart) | Amounts of a few things, such as products, teams or months |
+| [Line chart](https://kindofui.vercel.app/patterns/linechart) | Values that change over time, for one to four things |
+| [Stacked bar chart](https://kindofui.vercel.app/patterns/stackedbar) | Totals and their parts, for two or more groups |
+| [Pie chart](https://kindofui.vercel.app/patterns/piechart) | The parts of one whole, when one part is clearly the largest |
+| [Scatter plot](https://kindofui.vercel.app/patterns/scatter) | Two values of many things, such as size and price |
+| [Histogram](https://kindofui.vercel.app/patterns/histogram) | Times, ages, prices and other values with a wide range |
+| [Sparkline](https://kindofui.vercel.app/patterns/sparkline) | Many numbers in one view, when the direction matters more than each value |
+| [Bullet chart](https://kindofui.vercel.app/patterns/bulletchart) | Sales, budgets and other values with a target, many in one view |
+| [Heat map](https://kindofui.vercel.app/patterns/heatmap) | Busy hours, load of machines and other values with two sides, such as day and hour |
+| [Small multiples](https://kindofui.vercel.app/patterns/smallmultiples) | Five to twelve series that share one time and one unit |
+| [Box plot](https://kindofui.vercel.app/patterns/boxplot) | Waiting times, test scores and prices in several groups |
+| [Funnel chart](https://kindofui.vercel.app/patterns/funnel) | Sign-ups, checkouts and forms with fixed steps |
+| [Waterfall chart](https://kindofui.vercel.app/patterns/waterfall) | Budgets, profit and changes in stock or staff |
+| [Treemap](https://kindofui.vercel.app/patterns/treemap) | Storage, budgets and other totals with parts inside parts |
+| [Gantt chart](https://kindofui.vercel.app/patterns/gantt) | Projects with a fixed end date and tasks that wait for each other |
+| [Candlestick chart](https://kindofui.vercel.app/patterns/candlestick) | Prices of shares and currencies, for people who know this chart |
+| [Slope chart](https://kindofui.vercel.app/patterns/slopechart) | Before and after for up to about ten items |
+| [Forecast with a range](https://kindofui.vercel.app/patterns/forecast) | Sales plans, budgets and stock orders |
+| [Two measures, one time line](https://kindofui.vercel.app/patterns/twoaxes) | Reports that put two different measures next to each other |
+| [Chart with a table view](https://kindofui.vercel.app/patterns/charttable) | Public reports and dashboards with a mixed group of readers |
+
+</details>
+
+<details>
 <summary><b>UX laws</b> (18)</summary>
 
 | Pattern | Good for |
@@ -362,12 +390,13 @@ It is for people who design or build interfaces and learn by seeing and trying: 
 | Collection | Entries | A taste of it |
 |---|---:|---|
 | **Visual styles** | 38 | Bento, glassmorphism, neumorphism, neo-brutalism, aurora, vaporwave, liquid glass, 3D tilt, e-ink, Apple and Windows design languages |
-| **Layouts** | 18 | Masonry, dashboard, holy grail, 12-column grid, kanban you can drag, carousel, scrollytelling, parallax, scroll-snap sections |
-| **Navigation** | 19 | Command palette, mega menu, magnifying dock, speed-dial button, scroll-spy contents, bottom tab bar, a Back button that closes overlays |
-| **Components & UX patterns** | 34 | Skeleton loaders, last known value, delayed spinner, error summary, double-submit protection, password field, drag-to-reorder, OTP input, pull to refresh, optimistic updates, faceted search |
-| **AI patterns** | 5 | Prompt box, streaming answer with a stop button, suggestions, citations, voice input |
+| **Layouts** | 19 | Masonry, dashboard, holy grail, 12-column grid, kanban you can drag, carousel, scrollytelling, parallax, scroll-snap sections |
+| **Navigation** | 20 | Command palette, mega menu, magnifying dock, speed-dial button, scroll-spy contents, bottom tab bar, a Back button that closes overlays |
+| **Components & UX patterns** | 79 | Skeleton loaders, last known value, delayed spinner, error summary, double-submit protection, password field, drag-to-reorder, OTP input, pull to refresh, optimistic updates, faceted search |
+| **AI patterns** | 29 | Prompt box, streaming answer with a stop button, suggestions, citations, voice input |
 | **Honest data** | 8 | Missing value, results count for a cut list, table total, percentage with its base, stale data mark, a bar chart from zero |
-| **UX laws** | 10 | Fitts's law as a timing game, Hick's law, the Doherty threshold, felt as a 1.5 s response next to one under 400 ms |
+| **Charts** | 20 | Bar, line, pie and scatter charts, box plot, funnel, treemap, Gantt, a forecast with a range, a chart that is also a table |
+| **UX laws** | 18 | Fitts's law as a timing game, Hick's law, the Doherty threshold, felt as a 1.5 s response next to one under 400 ms |
 | **Accessibility & motion** | 9 | A colour-blindness simulator, focus rings, focus after actions, ARIA, reduced motion, easing curves |
 | **Process & methods** | 12 | Personas, journey maps, card sorting, A/B test statistics, design tokens you can switch live |
 
@@ -402,7 +431,7 @@ Getting around:
 
 ## The anatomy of an entry
 
-Every one of the 232 follows the same five-part shape:
+Every one of the 252 follows the same five-part shape:
 
 <table>
 <tr>

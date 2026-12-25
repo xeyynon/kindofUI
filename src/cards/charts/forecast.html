@@ -1,0 +1,10 @@
+<article class="demo" id="forecast">
+  <div class="stage s-forecast s-chb s-cht">
+    <form onsubmit="return false"><div class="lb"><span aria-hidden="true">How sure:</span><div class="sw" role="radiogroup" aria-label="How sure the range must be"><label><input type="radio" name="for-v" value="50"><span>50%</span></label><label><input type="radio" name="for-v" value="80" checked><span>80%</span></label><label><input type="radio" name="for-v" value="95"><span>95%</span></label></div></div></form>
+    <div class="tt"><p class="cp">Orders per month</p><p class="sub">Example data</p></div>
+    <div class="plot"><div class="dr" aria-hidden="true"></div><i class="cur"></i><input type="range" class="at" min="0" max="11" value="11" aria-label="Read the chart month by month"></div>
+    <p class="rd"></p>
+    <p class="say" role="status"></p>
+  </div>
+  <div class="meta"><h3>Forecast with a range</h3><p>Shows what happened, and then a range of what can happen. The range gets wider with time, because later months are less certain. One line into the future looks like a fact. Choose how sure the range must be: a surer range is a wider one.</p><p class="seen" hidden></p></div>
+</article>
