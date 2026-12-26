@@ -8,6 +8,8 @@ The first picture that people see while an app starts, often only a logo and a n
 
 - **Good for:** Apps that need a second or two before they can show anything
 - **Watch out:** A fixed waiting time that only shows the logo
+- **When not to use it:**
+  - The app opens quickly. The logo stays on the screen when the content is already there. People wait for nothing. Use instead: [Skeleton loading](skeleton.md). See it happen: https://kindofui.vercel.app/patterns/splash#k-wrong
 - **Use something else when:**
   - You know the layout of the first screen: [Skeleton loading](skeleton.md)
   - A part of the app loads later: [Loaders & progress](loaders.md)

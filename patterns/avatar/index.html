@@ -47,6 +47,7 @@ body{margin:0;background:var(--k-bg);color:var(--k-fg);font:400 16px/1.6 Figtree
 .k-facts dd{margin:0;color:var(--k-muted);overflow-wrap:anywhere}
 .k-facts ul{margin:0;padding:0 0 0 20px}
 .k-facts li{margin:2px 0}
+.k-facts .k-not{margin:0 0 6px}
 .k-sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
 .k-code,.k-add{margin:0 0 20px}
 .k-ch{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:8px}
@@ -183,6 +184,10 @@ body{margin:0;background:var(--k-bg);color:var(--k-fg);font:400 16px/1.6 Figtree
 [data-roll]:focus-visible{outline:2px solid var(--ring,#3557e0);outline-offset:2px}
 .stage[data-roll]:focus-visible{outline-offset:-3px}
 </style>
+<style>
+.k-demo,.kp{scroll-margin-top:12px}
+.k-page .kw-seen{min-height:48px;margin:12px 0 0;font-weight:500}
+</style>
 </head>
 <body>
 <div class="k-page">
@@ -213,6 +218,7 @@ body{margin:0;background:var(--k-bg);color:var(--k-fg);font:400 16px/1.6 Figtree
 <div><dt>Also called</dt><dd>profile picture, user icon.</dd></div>
 <div><dt>Good for</dt><dd>Comments, teams and shared documents, where people look for a person.</dd></div>
 <div><dt>Watch out</dt><dd>A picture with no name next to it, and initials as the only way to tell people apart.</dd></div>
+<div><dt>When not to use it</dt><dd><p class="k-not">People must pick one person from a group. Two people can have the same initials, so a press can send the job to the wrong person. Use instead: <a href="/patterns/list">List and divider</a>. <a class="kw-see" href="/patterns/avatar#k-see" aria-label="See it happen: People must pick one person from a group">See it happen</a></p></dd></div>
 <div><dt>Use something else when</dt><dd><ul><li>Each row must show more facts, such as a date: <a href="/patterns/list">List and divider</a></li><li>People work in the same file at the same time: <a href="/patterns/collab">Live collaboration</a></li></ul></dd></div>
 <div><dt>Make it work for everyone</dt><dd><ul><li>When the name stands next to the picture, leave the alt text empty. Then people hear the name once. WCAG 2.2, Non-text Content (1.1.1). The demo does this.</li><li>When the picture stands alone, make the name its text for screen readers. WCAG 2.2, Non-text Content (1.1.1). The demo does this.</li></ul></dd></div>
 <div><dt>Based on</dt><dd>WCAG 2.2 Non-text Content (1.1.1).</dd></div>
@@ -556,6 +562,24 @@ kp('.kp-bar').addEventListener('click', e => { const b = e.target.closest('butto
 next.addEventListener('click', () => { draw(next.dataset.to); st.focus({ preventScroll: true }); st.scrollIntoView({ block: 'nearest' }); });
 kp('.kp-show').addEventListener('click', () => { why(); draw(goodV); kp('.kp-say').textContent = `This is version ${goodV}, the better one. You can still do the task in both versions.`; kp('.kp-why').focus({ preventScroll: true }); });
 draw('A');
+})();
+</script>
+<script>
+(() => {
+const SEE = { at: 'pair', go(S, say) { const L = S.all('.kp-c').map(x => x.textContent), n = L.filter(x => x === 'RM').length; say(`${n} of the ${L.length} people have the initials RM. One of them is Ravi Menon.`); } };
+const land = {}, newTab = e => e.ctrlKey || e.metaKey || e.shiftKey, fonts = document.fonts.ready;
+land['k-see'] = () => {
+if (SEE.at === 'pair') { const s = document.querySelector('[data-pair]'), st = s.querySelector('.kp-st'), line = s.querySelector('.kp-say');
+const bad = [...s.querySelectorAll('[data-v]')].find(b => { b.click(); return st.hasAttribute('data-bad'); }); if (!bad) return [s, st];
+SEE.go({ q: x => st.querySelector(x), all: x => [...st.querySelectorAll(x)] }, t => { line.textContent = t; }); return [s, st]; }
+const d = document.querySelector('.k-demo'), st = d.querySelector('.stage'); let line = document.querySelector('.kw-seen');
+if (!line) { line = document.createElement('p'); line.className = 'kw-seen'; line.setAttribute('role', 'status'); d.after(line); }
+const later = SEE.go({ q: x => st.querySelector(x), all: x => [...st.querySelectorAll(x)] }, t => { line.textContent = t; }); if (later) setTimeout(later[1], later[0]); return [d, null];
+};
+const go = () => { const f = land[location.hash.slice(1)]; if (!f) return; const [to, st] = f(); let mine = true; ['wheel', 'keydown', 'pointerdown'].forEach(t => addEventListener(t, () => { mine = false; }));
+const move = () => { if (mine) to.scrollIntoView({ behavior: 'instant' }); }, twice = () => { move(); requestAnimationFrame(move); }; move(); if (st) st.focus({ preventScroll: true }); addEventListener('load', twice); fonts.then(twice); };
+go(); addEventListener('hashchange', go);
+document.querySelector('.k-facts').addEventListener('click', e => { if (e.target.href === location.href && !newTab(e)) { e.preventDefault(); go(); } });
 })();
 </script>
 <script>

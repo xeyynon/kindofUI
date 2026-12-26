@@ -9,7 +9,7 @@
 .kui-pulltorefresh .ind.go .spin { animation: kui-pulltorefresh-spin .7s linear infinite; }
 .kui-pulltorefresh .lst { touch-action: pan-y; cursor: grab; background: #fff; position: absolute; inset: 0; overflow-y: auto; overflow-wrap: anywhere; user-select: none; -webkit-user-select: none; transition: transform .25s; }
 .kui-pulltorefresh .hd2 { padding: 10px 12px; font: 700 15px var(--display); display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; }
-.kui-pulltorefresh .hd2 button { min-height: 24px; margin: -3px -6px -3px 0; padding: 0 6px; border: 0; border-radius: 4px; background: none; color: #3557e0; font: 600 11px var(--body); cursor: pointer; }
+.kui-pulltorefresh .hd2 button { min-height: 24px; margin: -3px 0; margin-inline-end: -6px; padding: 0 6px; border: 0; border-radius: 4px; background: none; color: #3557e0; font: 600 11px var(--body); cursor: pointer; }
 .kui-pulltorefresh .hd2 button:focus-visible { outline: 2px solid #3557e0; }
 .kui-pulltorefresh .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
 .kui-pulltorefresh .it4 { padding: 7px 12px; border-bottom: 1px solid #f1f2f5; display: grid; }

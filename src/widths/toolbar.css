@@ -1,0 +1,20 @@
+/* Phone: the tools are at the bottom, near the thumb. Tablet and computer: they are on top, and the photo gets larger. */
+.s-tbr { height: 568px; grid-template-rows: minmax(0,1fr) auto auto; }
+.s-tbr .bar { order: 2; gap: 3px; padding: 12px 4px; }
+.s-tbr .bar button { height: 44px; }
+.s-tbr .ph { zoom: 1.35; }
+.s-tbr .nm { font-size: 14px; }
+@media (min-width:700px) {
+  .s-tbr { height: 560px; grid-template-rows: auto minmax(0,1fr) auto; }
+  .s-tbr .bar { order: 0; gap: 8px; padding: 10px; }
+  .s-tbr .bar button { min-width: 44px; padding: 0 12px; font-size: 15px; }
+  .s-tbr .g { gap: 6px; margin: 0 14px; padding: 0 20px; }
+  .s-tbr .ph { zoom: 2.2; }
+  .s-tbr .nm { padding: 10px 12px 18px; }
+}
+@media (min-width:1100px) {
+  .s-tbr { height: 680px; }
+  .s-tbr .bar { justify-content: start; padding: 12px 32px; }
+  .s-tbr .ph { zoom: 2.9; }
+  .s-tbr .nm { font-size: 15px; }
+}

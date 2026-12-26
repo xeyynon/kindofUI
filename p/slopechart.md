@@ -9,6 +9,8 @@ Connects two values of each item with one line: before and after. Lines that go 
 - **Also called:** slope graph
 - **Good for:** Before and after for up to about ten items
 - **Watch out:** Values between the two dates, because the straight lines hide them
+- **When not to use it:**
+  - Something important can happen between the two dates. The straight line hides it. People see the start and the end only. Use instead: [Line chart](linechart.md). See it happen: https://kindofui.vercel.app/patterns/slopechart#k-wrong
 - **Use something else when:**
   - There are many items: [Sortable data table](datatable.md)
   - Only one value for each item matters: [Bar chart from zero](zerobase.md)

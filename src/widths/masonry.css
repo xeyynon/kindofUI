@@ -1,0 +1,11 @@
+/* Two columns on a phone, three on a tablet, six on a computer */
+.s-mason { height: auto; padding: 12px; }
+.s-mason .w { columns: 2; }
+@media (min-width:700px) {
+  .s-mason { padding: 24px; }
+  .s-mason .w { columns: 3; column-gap: 16px; }
+  .s-mason .w div { margin-bottom: 16px; }
+}
+@media (min-width:1100px) {
+  .s-mason .w { columns: 6; }
+}

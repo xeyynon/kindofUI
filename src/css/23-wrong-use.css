@@ -1,0 +1,10 @@
+/* ---------- "When not to use it" in the open card ---------- */
+.kx-wrong{display:none}
+.kx-detail .kx-wrong{display:block}
+.meta .kx-wrong{font:var(--t-meta)/1.5 var(--body);color:var(--muted)}
+.kx-wrong b{display:block;color:var(--fg);font-weight:600}
+.kx-wrong ul{margin:0;padding:0 0 0 18px;list-style:disc}
+.kx-wrong li{margin:2px 0;overflow-wrap:anywhere}
+.kx-wrong strong{color:var(--fg);font-weight:500}
+.kx-wrong a{color:inherit;text-decoration:underline;text-underline-offset:3px}
+@media (pointer:coarse){.kx-wrong a{display:inline-block;padding-block:4px}}

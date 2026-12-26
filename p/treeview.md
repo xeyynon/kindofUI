@@ -9,6 +9,8 @@ A list with levels, such as files in folders. People open a branch to see what i
 - **Also called:** file tree, folder tree
 - **Good for:** Files, folders and other levels inside levels, for people who use them often
 - **Watch out:** Website menus, and lists with only one or two levels
+- **When not to use it:**
+  - It is the menu of a website. The Tab key reaches only one link. The others need the arrow keys, and nothing on the page says so. Use instead: [Accordion](accordion.md). See it happen: https://kindofui.vercel.app/patterns/treeview#k-wrong
 - **Use something else when:**
   - The list has only one or two levels: [Accordion](accordion.md)
   - It is the menu of a large website: [Mega menu](mega.md)
@@ -113,12 +115,13 @@ Copy and adapt the code. The CSS applies only to this demo. It does not change t
 .s-tree .tv { min-height: 0; overflow-y: auto; padding: 1px 8px; }
 .s-tree ul { list-style: none; margin: 0; padding: 0; }
 .s-tree li { margin: 0; outline: 0; }
-.s-tree .r { position: relative; display: block; min-height: 26px; line-height: 1.23077em; padding: 4px 8px 4px 24px; border-radius: 5px; overflow-wrap: anywhere; cursor: pointer; }
-.s-tree li li .r { padding-left: 44px; }
-.s-tree li li li .r { padding-left: 64px; }
+.s-tree .r { position: relative; display: block; min-height: 26px; line-height: 1.23077em; padding: 4px 8px; padding-inline-start: 24px; border-radius: 5px; overflow-wrap: anywhere; cursor: pointer; }
+.s-tree li li .r { padding-inline-start: 44px; }
+.s-tree li li li .r { padding-inline-start: 64px; }
 .s-tree li[aria-expanded]>.r { font-weight: 600; }
-.s-tree li[aria-expanded]>.r::before { content: ""; position: absolute; left: 8px; top: 9px; width: 6px; height: 6px; border: solid #5f584a; border-width: 0 2px 2px 0; transform: rotate(-45deg); }
-.s-tree li li[aria-expanded]>.r::before { left: 28px; }
+.s-tree li[aria-expanded]>.r::before { content: ""; position: absolute; inset-inline-start: 8px; top: 9px; width: 6px; height: 6px; border: solid #5f584a; border-width: 0 2px 2px 0; transform: rotate(-45deg); }
+.s-tree li li[aria-expanded]>.r::before { inset-inline-start: 28px; }
+.s-tree li[aria-expanded="false"]>.r:dir(rtl)::before { transform: rotate(135deg); }
 .s-tree li[aria-expanded="true"]>.r::before { transform: translateY(-2px) rotate(45deg); }
 .s-tree li[aria-expanded="false"]>ul { display: none; }
 .s-tree li[aria-selected="true"]>.r { background: #e6e0d2; }
@@ -158,7 +161,7 @@ document.querySelectorAll('.s-tree:not([data-started])').forEach(demo => {
         setTimeout(() => { const at = n.contains(document.activeElement) && document.activeElement !== n; n.removeAttribute('aria-busy'); add(n, ['Paint and brushes.pdf', 'Plumber, March.pdf', 'Tiles.pdf']); st.textContent = '3 files in ' + name(n) + '.'; if (at) go($('li', n)); }, 900); } };
     const act = n => { if (n.getAttribute('aria-disabled')) return; if (isOpen(n)) return open(n, isOpen(n) === 'false'); $$('[aria-selected]', tree).forEach(x => x.setAttribute('aria-selected', x === n)); st.textContent = 'Open file: ' + name(n); };
     tree.addEventListener('click', e => { const r = e.target.closest('.r'); if (r) { go(r.parentElement); act(r.parentElement); } });
-    tree.addEventListener('keydown', e => { const n = e.target.closest('li'); if (!n || e.ctrlKey || e.metaKey || e.altKey) return; const v = seen(), i = v.indexOf(n), k = e.key; let to;
+    tree.addEventListener('keydown', e => { const n = e.target.closest('li'); if (!n || e.ctrlKey || e.metaKey || e.altKey) return; const v = seen(), i = v.indexOf(n), k = getComputedStyle(tree).direction === 'rtl' && { ArrowLeft: 'ArrowRight', ArrowRight: 'ArrowLeft' }[e.key] || e.key; let to;
       if (k === 'ArrowDown') to = v[i + 1]; else if (k === 'ArrowUp') to = v[i - 1]; else if (k === 'Home') to = v[0]; else if (k === 'End') to = v[v.length - 1];
       else if (k === 'ArrowRight') { if (isOpen(n) === 'false') open(n, true); else if (isOpen(n)) to = $('li', n); }
       else if (k === 'ArrowLeft') { if (isOpen(n) === 'true') open(n, false); else to = up(n); }

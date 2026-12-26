@@ -8,6 +8,8 @@ Make Pay and Submit safe to click twice. Show the pressed state at once. Ignore 
 
 - **Good for:** Payments, orders, messages that people send, new records
 - **Watch out:** A click block in the browser alone, with no check for duplicates on the server
+- **When not to use it:**
+  - Each press counts, such as one more ticket. The lock takes quick presses for a mistake, so people get fewer than they asked for. Use instead: [Number stepper](numstep.md). See it happen: https://kindofui.vercel.app/patterns/doublesubmit#k-wrong
 - **Use something else when:**
   - People can undo the action, and it rarely fails: [Optimistic UI](optimistic.md)
   - The loss is big, and people must check the facts first: [Modals & toasts](modal.md)

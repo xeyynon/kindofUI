@@ -8,6 +8,8 @@ One round button floats above the content for the main action. It can open a sho
 
 - **Good for:** One primary action on a mobile screen
 - **Watch out:** Several equal actions, or a button that covers content
+- **When not to use it:**
+  - Several actions are used equally often. All of them are behind one button, so each one needs a second press. Use instead: [Toolbar](toolbar.md). See it happen: https://kindofui.vercel.app/patterns/fab#k-wrong
 - **Use something else when:**
   - The app has several main sections: [Bottom tab bar](tabbar.md)
   - Several actions have the same weight: [Toolbar](toolbar.md)

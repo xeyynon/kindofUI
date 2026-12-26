@@ -47,6 +47,7 @@ body{margin:0;background:var(--k-bg);color:var(--k-fg);font:400 16px/1.6 Figtree
 .k-facts dd{margin:0;color:var(--k-muted);overflow-wrap:anywhere}
 .k-facts ul{margin:0;padding:0 0 0 20px}
 .k-facts li{margin:2px 0}
+.k-facts .k-not{margin:0 0 6px}
 .k-sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
 .k-code,.k-add{margin:0 0 20px}
 .k-ch{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:8px}
@@ -151,6 +152,30 @@ body{margin:0;background:var(--k-bg);color:var(--k-fg);font:400 16px/1.6 Figtree
 [data-roll]:focus-visible{outline:2px solid var(--ring,#3557e0);outline-offset:2px}
 .stage[data-roll]:focus-visible{outline-offset:-3px}
 </style>
+<style>
+.k-page .kw[hidden]{display:none}
+.kw>p{margin:0 0 12px}
+.kw,.k-demo,.kp{scroll-margin-top:12px}
+.kw-bar{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:12px}
+.kw-bar [aria-pressed="true"]{border-color:var(--k-fg);background:var(--k-fg);color:var(--k-bg)}
+.kw-st{box-sizing:border-box;max-width:380px;padding:16px;border:1px solid var(--k-line);border-radius:14px;background:var(--k-surface);font-size:15px;line-height:1.5;overflow-wrap:anywhere}
+.kw .kw-say{min-height:48px;margin:12px 0 0;font-weight:500}
+.kw-st *,.kw-st *::before{box-sizing:border-box}
+.kw-st h3,.kw-st p{min-width:0;margin:0;padding:0;border:0;list-style:none}
+.kw-st h3{margin:0 0 8px;font:600 17px/1.4 Figtree,system-ui,sans-serif}
+.kw-st p{margin:0 0 10px}
+.kw-st button{font:inherit;color:inherit}
+.kw-b{min-height:44px;padding:0 14px;border:1px solid var(--k-field);border-radius:8px;background:var(--k-surface);font-weight:500;cursor:pointer}
+.kw-st :focus-visible,.kw-st:focus-visible{outline:2px solid var(--k-accent);outline-offset:2px}
+.kw-card{display:grid;gap:2px;margin-bottom:14px;padding-bottom:12px;border:1px solid var(--k-line);border-radius:10px;overflow:hidden}
+.kw-card i{display:grid;place-items:end center;height:92px;margin-bottom:8px;overflow:hidden}
+.kw-card i::before{content:"";width:52px;height:74px;border:5px solid #23272f;border-bottom:0;border-radius:11px 11px 0 0;background:#eef1f5}
+.kw-card b,.kw-card span{padding:0 12px}
+.kw-note{padding:12px 0}
+.kw-st ins{font-weight:600}
+@media (pointer:coarse){.kw-bar .k-btn{min-height:44px}}
+@media (forced-colors:active){.kw-bar [aria-pressed="true"]{forced-color-adjust:none;background:Highlight;color:HighlightText}}
+</style>
 </head>
 <body>
 <div class="k-page">
@@ -171,10 +196,18 @@ body{margin:0;background:var(--k-bg);color:var(--k-fg);font:400 16px/1.6 Figtree
   </div>
 
 </div>
+<section class="kw" id="k-wrong" aria-labelledby="k-wrong-h" hidden>
+<h2 class="k-h" id="k-wrong-h">See it go wrong</h2>
+<p>The remark is only a small change of the words.</p>
+<div class="kw-bar" role="group" aria-label="Version"><button type="button" class="k-btn" aria-pressed="true">Comment</button><button type="button" class="k-btn" aria-pressed="false">Suggested change</button></div>
+<div class="kw-st" role="group" tabindex="-1" aria-label="Example"></div>
+<p class="kw-say" role="status"></p>
+</section>
 <dl class="k-facts">
 <div><dt>Also called</dt><dd>comments section, conversation threading, threaded comments.</dd></div>
 <div><dt>Good for</dt><dd>Articles, documents and pages where readers ask and others answer.</dd></div>
 <div><dt>Watch out</dt><dd>Pages where nobody has the time to read and answer.</dd></div>
+<div><dt>When not to use it</dt><dd><p class="k-not">The remark is only a small change of the words. The comment talks about the change and does not make it. The text stays wrong until somebody types it. Use instead: <a href="/patterns/suggestedit">Suggested changes in the text</a>. <a class="kw-see" href="/patterns/comments#k-wrong" aria-label="See it happen: The remark is only a small change of the words">See it happen</a></p></dd></div>
 <div><dt>Use something else when</dt><dd><ul><li>Two people write to each other now: <a href="/patterns/chat">Conversational UI</a></li><li>People give stars and a short review: <a href="/patterns/ratings">Ratings &amp; reviews</a></li><li>The answer changes the text itself: <a href="/patterns/suggestedit">Suggested changes in the text</a></li></ul></dd></div>
 <div><dt>Make it work for everyone</dt><dd><ul><li>Build the answers as a list inside the list, so a screen reader says how deep they are. WCAG 2.2, Info and Relationships (1.3.1). The demo does this.</li><li>Give each Reply button the name of the person, such as &quot;Reply to Nadia Benali&quot;. WCAG 2.2, Headings and Labels (2.4.6). The demo does this.</li><li>Keep the unsent words when the field closes. The demo does this.</li></ul></dd></div>
 <div><dt>Seen in</dt><dd>news sites, blogs, shared documents. Based on: the HTML article element for comments.</dd></div>
@@ -499,6 +532,33 @@ function rollKeys(stages) {
   return check;
 }
 window.kuiRolls = rollKeys([st]);
+})();
+</script>
+<script>
+(() => {
+const SCENE = { run(st, bad, H) {
+let done = false; const p = (a, b = '') => `<p class="kw-t">Bring the keys to the office before ${a}${b} on Friday.</p>`;
+st.innerHTML = `<h3>Moving out</h3>${bad ? p('5 PM') + '<div class="kw-card kw-note"><b>Asha</b><span>It must be 6 PM and not 5 PM.</span></div>' : p('<del>5 PM</del> ', '<ins>6 PM</ins>')}<button type="button" class="kw-b">${bad ? 'Mark as done' : 'Accept'}</button>`;
+H.q('button').onclick = e => { done = true; if (bad) H.q('.kw-note').remove(); else H.q('.kw-t').outerHTML = p('6 PM'); e.target.remove(); st.focus({ preventScroll: true }); };
+return () => { const old = H.q('.kw-t').textContent.includes('5 PM'); return bad ? done ? `The comment is done and gone, and the text still says ${old ? '5' : '6'} PM.` : 'The comment says 6 PM, and the text says 5 PM. Somebody must read it, find the place and type the change.' : done ? 'The text says 6 PM now.' : 'The change stands in the text. One press makes it.'; };
+} };
+const land = {}, newTab = e => e.ctrlKey || e.metaKey || e.shiftKey, fonts = document.fonts.ready;
+{
+const sec = document.getElementById('k-wrong'), st = sec.querySelector('.kw-st'), line = sec.querySelector('.kw-say'), B = [...sec.querySelectorAll('.kw-bar button')]; let H, say;
+const tell = () => { const t = say?.(); if (t && line.textContent !== t) line.textContent = t; };
+const draw = bad => { H?.stop?.(); st.onclick = st.oninput = null; B.forEach((b, i) => { b.ariaPressed = !i === bad; });
+H = { q: s => st.querySelector(s), all: s => [...st.querySelectorAll(s)], say: tell,
+vis: (list, box = st) => { const b = box.getBoundingClientRect(); return list.filter(e => { const r = e.getBoundingClientRect(); return r.width && r.height && e.checkVisibility() && Math.max(b.top - r.top, r.bottom - b.bottom, b.left - r.left, r.right - b.right) <= 1; }).length; } };
+say = SCENE.run(st, bad, H); tell(); };
+sec.hidden = false; B.forEach((b, i) => b.addEventListener('click', () => draw(!i)));
+let wait = 0; const soon = () => { cancelAnimationFrame(wait); wait = requestAnimationFrame(tell); };
+['click', 'input', 'change', 'submit', 'keyup', 'scroll', 'toggle'].forEach(t => st.addEventListener(t, soon, true)); addEventListener('resize', soon); fonts.then(soon);
+draw(true); land['k-wrong'] = () => { draw(true); return [sec, st]; };
+}
+const go = () => { const f = land[location.hash.slice(1)]; if (!f) return; const [to, st] = f(); let mine = true; ['wheel', 'keydown', 'pointerdown'].forEach(t => addEventListener(t, () => { mine = false; }));
+const move = () => { if (mine) to.scrollIntoView({ behavior: 'instant' }); }, twice = () => { move(); requestAnimationFrame(move); }; move(); if (st) st.focus({ preventScroll: true }); addEventListener('load', twice); fonts.then(twice); };
+go(); addEventListener('hashchange', go);
+document.querySelector('.k-facts').addEventListener('click', e => { if (e.target.href === location.href && !newTab(e)) { e.preventDefault(); go(); } });
 })();
 </script>
 <script>

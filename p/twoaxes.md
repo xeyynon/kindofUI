@@ -9,6 +9,8 @@ Two scales in one chart can make almost any two lines meet. Two charts below eac
 - **Also called:** dual-axis chart, secondary axis, indexed chart
 - **Good for:** Reports that put two different measures next to each other
 - **Watch out:** Two scales in one chart, because the person who draws it chooses where the lines meet
+- **When not to use it:**
+  - People will look for the point where the lines meet. The point moves when somebody changes a scale. People take it for a fact, and it is not one. Use instead: [Small multiples](smallmultiples.md). See it happen: https://kindofui.vercel.app/patterns/twoaxes#k-wrong
 - **Use something else when:**
   - People need the exact numbers: [Sortable data table](datatable.md)
   - The measures do not share a time line: [Dashboard](dashboard.md)

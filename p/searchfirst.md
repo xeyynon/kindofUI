@@ -8,6 +8,8 @@ A big search box is the main way to navigate, with recent searches and live sugg
 
 - **Good for:** Large catalogs: recipes, products, help centers
 - **Watch out:** Small sites, where people browse faster than they search
+- **When not to use it:**
+  - The site is small. People see an empty field and no pages. They must guess a word that the site knows. Use instead: [Top navbar (sticky header)](stickynav.md). See it happen: https://kindofui.vercel.app/patterns/searchfirst#k-wrong
 - **Use something else when:**
   - The site is small: [Top navbar (sticky header)](stickynav.md)
   - People want to run an action, not find content: [Command palette](cmdk.md)

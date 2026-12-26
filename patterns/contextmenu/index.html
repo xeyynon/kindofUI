@@ -47,6 +47,7 @@ body{margin:0;background:var(--k-bg);color:var(--k-fg);font:400 16px/1.6 Figtree
 .k-facts dd{margin:0;color:var(--k-muted);overflow-wrap:anywhere}
 .k-facts ul{margin:0;padding:0 0 0 20px}
 .k-facts li{margin:2px 0}
+.k-facts .k-not{margin:0 0 6px}
 .k-sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
 .k-code,.k-add{margin:0 0 20px}
 .k-ch{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:8px}
@@ -107,7 +108,7 @@ body{margin:0;background:var(--k-bg);color:var(--k-fg);font:400 16px/1.6 Figtree
 :is(.s-ctx,.s-cmt,.s-ied,.s-gal) .hd { display: block; font-size: 15px; }
 .s-ctx { padding: 16px; }
 .s-ctx ul { margin: 8px 0; border-block: 1px solid #d6dae1; }
-.s-ctx li { display: flex; align-items: center; gap: 8px; padding: 7px 4px 7px 8px; }
+.s-ctx li { display: flex; align-items: center; gap: 8px; padding: 7px 4px; padding-inline-start: 8px; }
 .s-ctx li+li { border-top: 1px solid #e3e6ec; }
 .s-ctx li.on { background: #eef1f6; }
 .s-ctx li span { flex: 1; min-width: 0; display: grid; }
@@ -116,7 +117,7 @@ body{margin:0;background:var(--k-bg);color:var(--k-fg);font:400 16px/1.6 Figtree
 .s-ctx .mo:hover { background: #e3e7ee; }
 .s-ctx .mo svg { width: 16px; height: 16px; }
 .s-ctx .mn { position: absolute; z-index: 2; width: max-content; max-width: calc(100% - 16px); padding: 4px; border: 1px solid #c3c9d5; border-radius: 8px; background: #fff; box-shadow: 0 8px 20px rgba(16,24,40,.16); }
-.s-ctx .mn button { display: block; width: 100%; min-height: 32px; padding: 5px 24px 5px 10px; border: 0; border-radius: 5px; background: none; color: #1f2430; font: 13px var(--body); text-align: left; cursor: pointer; }
+.s-ctx .mn button { display: block; width: 100%; min-height: 32px; padding: 5px 10px; padding-inline-end: 24px; border: 0; border-radius: 5px; background: none; color: #1f2430; font: 13px var(--body); text-align: start; cursor: pointer; }
 .s-ctx .mn button:hover,.s-ctx .mn button:focus { background: #eef1f6; }
 .s-ctx .mn .del { color: #b42318; }
 .s-ctx .st { display: flex; flex-wrap: wrap; gap: 4px 10px; align-items: center; min-height: 30px; color: #475063; }
@@ -148,6 +149,50 @@ body{margin:0;background:var(--k-bg);color:var(--k-fg);font:400 16px/1.6 Figtree
 [data-roll]:focus-visible{outline:2px solid var(--ring,#3557e0);outline-offset:2px}
 .stage[data-roll]:focus-visible{outline-offset:-3px}
 </style>
+<style>
+.k-wd[hidden],.k-wd [hidden]{display:none}
+.k-wd p{margin:0 0 16px;color:var(--k-muted)}
+.k-wd .k-pick{margin-bottom:12px}
+.k-wd figure{margin:0 0 24px}
+.k-wd figcaption{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:4px 12px;min-height:36px;margin-bottom:8px;font-size:14px;color:var(--k-muted)}
+.k-wd b{font-weight:600;color:var(--k-fg)}
+.k-wd .k-btn[aria-pressed="true"]{background:var(--k-fg);border-color:var(--k-fg);color:var(--k-bg)}
+.k-box{box-sizing:border-box;width:fit-content;max-width:100%;overflow:hidden;border:1px solid var(--k-line);border-radius:10px;background:var(--k-surface)}
+.k-box[tabindex="0"]{overflow-x:auto}
+.k-box:focus-visible{outline:2px solid var(--k-accent);outline-offset:2px}
+.k-box div{overflow:hidden}
+.k-box iframe{display:block;border:0;background:#fff;color-scheme:light;transform-origin:0 0}
+@media (min-width:800px){.k-wd figure:nth-of-type(2){margin-inline:-5px}.k-wd figure:nth-of-type(2) figcaption{margin-inline:5px}}
+@media (max-width:360px){.k-wd figure{margin-inline:-16px}.k-wd figcaption{margin-inline:16px}.k-box{border-inline:0;border-radius:0}}
+</style>
+<style>
+.k-page .kw[hidden]{display:none}
+.kw>p{margin:0 0 12px}
+.kw,.k-demo,.kp{scroll-margin-top:12px}
+.kw-bar{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:12px}
+.kw-bar [aria-pressed="true"]{border-color:var(--k-fg);background:var(--k-fg);color:var(--k-bg)}
+.kw-st{box-sizing:border-box;max-width:380px;padding:16px;border:1px solid var(--k-line);border-radius:14px;background:var(--k-surface);font-size:15px;line-height:1.5;overflow-wrap:anywhere}
+.kw .kw-say{min-height:48px;margin:12px 0 0;font-weight:500}
+.kw-st *,.kw-st *::before{box-sizing:border-box}
+.kw-st h3,.kw-st p,.kw-st ul{min-width:0;margin:0;padding:0;border:0;list-style:none}
+.kw-st h3{margin:0 0 8px;font:600 17px/1.4 Figtree,system-ui,sans-serif}
+.kw-st p{margin:0 0 10px}
+.kw-st button{font:inherit;color:inherit}
+.kw-b{min-height:44px;padding:0 14px;border:1px solid var(--k-field);border-radius:8px;background:var(--k-surface);font-weight:500;cursor:pointer}
+.kw-st :focus-visible,.kw-st:focus-visible{outline:2px solid var(--k-accent);outline-offset:2px}
+.kw-line li{padding:9px 0;border-bottom:1px solid var(--k-line)}
+.kw-line:empty{display:none}
+.kw-row{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:0 0 10px}
+.kw-line .kw-row{margin:0}
+.kw-line+.kw-row{margin-top:12px}
+.kw-acts{display:flex;gap:8px}
+.kw-acts+p{margin-top:12px}
+.kw-row h3{margin:0}
+.kw-acts[hidden]{display:none}
+.kw-row .kw-b{flex:none}
+@media (pointer:coarse){.kw-bar .k-btn{min-height:44px}}
+@media (forced-colors:active){.kw-bar [aria-pressed="true"]{forced-color-adjust:none;background:Highlight;color:HighlightText}}
+</style>
 </head>
 <body>
 <div class="k-page">
@@ -165,9 +210,23 @@ body{margin:0;background:var(--k-bg);color:var(--k-fg);font:400 16px/1.6 Figtree
   </div>
 
 </div>
+<section class="k-wd" id="k-wd" aria-labelledby="k-wd-h" hidden>
+<h2 class="k-h" id="k-wd-h">At three widths</h2>
+<p>The working demo in three frames. Each frame is a real window, so the width rules of the code act as on a phone, a tablet and a computer. The frames also use the <a href="#k-wd-css">CSS for each screen size</a>.</p>
+<fieldset class="k-pick"><legend>Direction</legend><label><input type="radio" name="k-dir" value="ltr" autocomplete="off" checked><span>Left to right</span></label><label><input type="radio" name="k-dir" value="rtl" autocomplete="off"><span>Right to left</span></label></fieldset>
+<p class="k-turn" role="status" hidden>The words stay English. Only the direction changes. Each English line keeps its reading order here. On your own page, put English lines in a bdi element for that.</p>
+</section>
+<section class="kw" id="k-wrong" aria-labelledby="k-wrong-h" hidden>
+<h2 class="k-h" id="k-wrong-h">See it go wrong</h2>
+<p>People must find the actions by themselves.</p>
+<div class="kw-bar" role="group" aria-label="Version"><button type="button" class="k-btn" aria-pressed="true">Context menu</button><button type="button" class="k-btn" aria-pressed="false">Button with a menu</button></div>
+<div class="kw-st" role="group" tabindex="-1" aria-label="Example"></div>
+<p class="kw-say" role="status"></p>
+</section>
 <dl class="k-facts">
 <div><dt>Good for</dt><dd>File lists, tables and drawings that people work in for hours.</dd></div>
 <div><dt>Watch out</dt><dd>Actions that people find only there, with no button for them on the page.</dd></div>
+<div><dt>When not to use it</dt><dd><p class="k-not">People must find the actions by themselves. Nothing on the page shows that the menu is there. People who do not try a right-click never see it. Use instead: <a href="/patterns/dropdown">Dropdown menu</a>. <a class="kw-see" href="/patterns/contextmenu#k-wrong" aria-label="See it happen: People must find the actions by themselves">See it happen</a></p></dd></div>
 <div><dt>Use something else when</dt><dd><ul><li>The menu belongs to one button, not to an item in a list: <a href="/patterns/dropdown">Dropdown menu</a></li><li>There are only one or two actions for each item: <a href="/patterns/swipe">Gesture-based UI</a></li><li>The tools act on selected text: <a href="/patterns/bubblemenu">Selection toolbar</a></li></ul></dd></div>
 <div><dt>Make it work for everyone</dt><dd><ul><li>Give each item a visible button that opens the same menu. Not everyone can press the right button or hold a finger still. ARIA APG, Menu and Menubar. The demo does this.</li><li>Put the focus in the menu when it opens, and back on the button when it closes. WCAG 2.2, Focus Order (2.4.3). The demo does this.</li><li>Offer Undo after a deletion, because it is easy to press the wrong line in a small menu. The demo does this.</li></ul></dd></div>
 <div><dt>Seen in</dt><dd>file managers, mail programs, spreadsheets. Based on: WAI-ARIA menu button pattern; Apple Human Interface Guidelines on context menus.</dd></div>
@@ -258,7 +317,7 @@ Real key presses in Chromium 158 on Windows, 25 December 2026. Not tested: other
 :is(.s-ctx,.s-cmt,.s-ied,.s-gal) .hd { display: block; font-size: 15px; }
 .s-ctx { padding: 16px; }
 .s-ctx ul { margin: 8px 0; border-block: 1px solid #d6dae1; }
-.s-ctx li { display: flex; align-items: center; gap: 8px; padding: 7px 4px 7px 8px; }
+.s-ctx li { display: flex; align-items: center; gap: 8px; padding: 7px 4px; padding-inline-start: 8px; }
 .s-ctx li+li { border-top: 1px solid #e3e6ec; }
 .s-ctx li.on { background: #eef1f6; }
 .s-ctx li span { flex: 1; min-width: 0; display: grid; }
@@ -267,7 +326,7 @@ Real key presses in Chromium 158 on Windows, 25 December 2026. Not tested: other
 .s-ctx .mo:hover { background: #e3e7ee; }
 .s-ctx .mo svg { width: 16px; height: 16px; }
 .s-ctx .mn { position: absolute; z-index: 2; width: max-content; max-width: calc(100% - 16px); padding: 4px; border: 1px solid #c3c9d5; border-radius: 8px; background: #fff; box-shadow: 0 8px 20px rgba(16,24,40,.16); }
-.s-ctx .mn button { display: block; width: 100%; min-height: 32px; padding: 5px 24px 5px 10px; border: 0; border-radius: 5px; background: none; color: #1f2430; font: 13px var(--body); text-align: left; cursor: pointer; }
+.s-ctx .mn button { display: block; width: 100%; min-height: 32px; padding: 5px 10px; padding-inline-end: 24px; border: 0; border-radius: 5px; background: none; color: #1f2430; font: 13px var(--body); text-align: start; cursor: pointer; }
 .s-ctx .mn button:hover,.s-ctx .mn button:focus { background: #eef1f6; }
 .s-ctx .mn .del { color: #b42318; }
 .s-ctx .st { display: flex; flex-wrap: wrap; gap: 4px 10px; align-items: center; min-height: 30px; color: #475063; }
@@ -282,7 +341,7 @@ Real key presses in Chromium 158 on Windows, 25 December 2026. Not tested: other
     const away = e =&gt; { const at = e.composedPath()[0]; if (!mn.contains(at) &amp;&amp; !(s.contains(at) &amp;&amp; at.closest('.mo'))) close(); };   // a press on any place outside the menu closes it
       const close = focus =&gt; { if (mn.hidden) return; mn.hidden = true; document.removeEventListener('pointerdown', away); li.classList.remove('on'); btn(li).setAttribute('aria-expanded', 'false'); if (focus) btn(li).focus(); };
     const open = (row, x, y, last) =&gt; { close(); li = row; li.classList.add('on'); btn(li).setAttribute('aria-expanded', 'true'); mn.setAttribute('aria-label', 'Actions for ' + name(li)); mn.hidden = false; document.addEventListener('pointerdown', away); const r = s.getBoundingClientRect(); mn.style.left = Math.max(8, Math.min(x - r.left, s.clientWidth - mn.offsetWidth - 8)) + 'px'; mn.style.top = Math.max(8, Math.min(y - r.top, s.clientHeight - mn.offsetHeight - 8)) + s.scrollTop + 'px'; it[last ? it.length - 1 : 0].focus({ preventScroll: true }); };
-    const under = (row, last) =&gt; { const r = btn(row).getBoundingClientRect(); open(row, r.right - 150, r.bottom + 2, last); };
+    const under = (row, last) =&gt; { const r = btn(row).getBoundingClientRect(); open(row, getComputedStyle(s).direction === 'rtl' ? r.left : r.right - 150, r.bottom + 2, last); };
     const wire = row =&gt; { btn(row).addEventListener('click', () =&gt; !mn.hidden &amp;&amp; li === row ? close(true) : under(row)); };
     $$('li', ul).forEach(wire);
     ul.addEventListener('contextmenu', e =&gt; { const row = e.target.closest('li'); if (!row) return; e.preventDefault(); clearTimeout(hold); if (e.clientX || e.clientY) open(row, e.clientX, e.clientY); else under(row); });
@@ -295,6 +354,31 @@ Real key presses in Chromium 158 on Windows, 25 December 2026. Not tested: other
      s.addEventListener('focusout', e =&gt; { if (e.relatedTarget &amp;&amp; !mn.contains(e.relatedTarget) &amp;&amp; !(li &amp;&amp; btn(li) === e.relatedTarget)) close(); });
   })();
 });</code></pre></div>
+<details class="k-more" id="k-wd-css"><summary>Add the layout for each screen size</summary>
+<p>The code above shows the demo in a small box. Put this after the CSS, and the demo fills a phone, a tablet or a computer, as in the three frames.</p>
+<div class="k-add"><div class="k-ch"><h3>CSS for each screen size</h3><button type="button" class="k-btn" data-k-copy aria-label="Copy CSS for each screen size">Copy</button></div><pre tabindex="0" role="region" aria-label="CSS for each screen size"><code>/* Phone and tablet: a list of files. Computer: the files stand side by side. */
+.s-ctx { min-height: 420px; padding: 20px 16px; font-size: 16px; }
+.s-ctx .hd { font-size: 24px; }
+.s-ctx ul { margin: 14px 0; }
+.s-ctx li { padding: 14px 6px; }
+.s-ctx small { font-size: 14px; }
+.s-ctx .mo { width: 44px; height: 44px; }
+.s-ctx .mo svg { width: 20px; height: 20px; }
+.s-ctx .mn button { min-height: 40px; font-size: 15px; }
+.s-ctx .st { font-size: 14px; }
+@media (min-width:700px) {
+  .s-ctx { padding: 32px; }
+  .s-ctx .hd { font-size: 30px; }
+  .s-ctx li span { grid-template-columns: minmax(0,1fr) 160px; align-items: center; }
+}
+@media (min-width:1100px) {
+  .s-ctx { min-height: 480px; padding: 48px 64px; }
+  .s-ctx ul { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: 20px; margin: 24px 0; border: 0; }
+  .s-ctx li,.s-ctx li+li { padding: 16px; border: 1px solid #d6dae1; border-radius: 10px; }
+  .s-ctx li span { grid-template-columns: minmax(0,1fr); }
+  .s-ctx li b { font-size: 18px; }
+}</code></pre></div>
+</details>
 </div>
 <div data-k-fw="React" hidden>
 <div class="k-code"><div class="k-ch"><h3>Install</h3><button type="button" class="k-btn" data-k-copy aria-label="Copy Install">Copy</button></div><pre tabindex="0" role="region" aria-label="Install" class="k-wrap"><code>npx shadcn add https://kindofui.vercel.app/r/react-contextmenu.json</code></pre></div>
@@ -354,7 +438,7 @@ export function ContextMenuList&lt;T extends MenuItem&gt;({ label, items, action
   const dots = (id?: string) =&gt; [...root.current?.querySelectorAll&lt;HTMLElement&gt;('.mo') ?? []].find(b =&gt; b.dataset.id === id);
   const choices = () =&gt; [...box.current?.querySelectorAll('button') ?? []];
   const close = () =&gt; { const back = dots(menu?.id); setMenu(null); back?.focus(); };
-  const under = (id: string, last = false) =&gt; { const b = dots(id)?.getBoundingClientRect(); if (b) setMenu({ id, x: b.right - 150, y: b.bottom + 2, last }); };
+  const under = (id: string, last = false) =&gt; { const d = dots(id), b = d?.getBoundingClientRect(); if (d &amp;&amp; b) setMenu({ id, x: getComputedStyle(d).direction === 'rtl' ? b.left : b.right - 150, y: b.bottom + 2, last }); };
 
   // The menu stays inside the window. A press outside it closes it.
   useEffect(() =&gt; {
@@ -420,7 +504,7 @@ export function ContextMenuList&lt;T extends MenuItem&gt;({ label, items, action
 .kui-contextmenu button { font: inherit; cursor: pointer; }
 .kui-contextmenu [hidden] { display: none !important; }
 .kui-contextmenu ul { border-block: 1px solid #d6dae1; margin: 0; padding: 0; list-style: none; -webkit-touch-callout: none; }
-.kui-contextmenu li { display: flex; align-items: center; gap: 8px; padding: 7px 4px 7px 8px; }
+.kui-contextmenu li { display: flex; align-items: center; gap: 8px; padding: 7px 4px; padding-inline-start: 8px; }
 .kui-contextmenu li+li { border-top: 1px solid #e3e6ec; }
 .kui-contextmenu li.on { background: #eef1f6; }
 .kui-contextmenu li span { flex: 1; min-width: 0; display: grid; }
@@ -429,7 +513,7 @@ export function ContextMenuList&lt;T extends MenuItem&gt;({ label, items, action
 .kui-contextmenu .mo:hover { background: #e3e7ee; }
 .kui-contextmenu .mo svg { width: 16px; height: 16px; }
 .kui-contextmenu .mn { position: absolute; z-index: 2; width: max-content; padding: 4px; border: 1px solid #c3c9d5; border-radius: 8px; background: #fff; box-shadow: 0 8px 20px rgba(16,24,40,.16); max-width: min(300px, 100vw - 16px); }
-.kui-contextmenu .mn button { display: block; width: 100%; min-height: 32px; padding: 5px 24px 5px 10px; border: 0; border-radius: 5px; background: none; color: #1f2430; font: 13px var(--body); text-align: left; cursor: pointer; }
+.kui-contextmenu .mn button { display: block; width: 100%; min-height: 32px; padding: 5px 10px; padding-inline-end: 24px; border: 0; border-radius: 5px; background: none; color: #1f2430; font: 13px var(--body); text-align: start; cursor: pointer; }
 .kui-contextmenu .mn button:hover, .kui-contextmenu .mn button:focus { background: #eef1f6; }
 .kui-contextmenu .mn .del { color: #b42318; }</code></pre></div>
 <p>This is a React 19 component with TypeScript types. It uses only React and plain CSS. The files are yours, so you can change them.</p>
@@ -469,7 +553,7 @@ document.querySelectorAll('.s-ctx:not([data-started])').forEach(demo => {
     const away = e => { const at = e.composedPath()[0]; if (!mn.contains(at) && !(s.contains(at) && at.closest('.mo'))) close(); };   // a press on any place outside the menu closes it
       const close = focus => { if (mn.hidden) return; mn.hidden = true; document.removeEventListener('pointerdown', away); li.classList.remove('on'); btn(li).setAttribute('aria-expanded', 'false'); if (focus) btn(li).focus(); };
     const open = (row, x, y, last) => { close(); li = row; li.classList.add('on'); btn(li).setAttribute('aria-expanded', 'true'); mn.setAttribute('aria-label', 'Actions for ' + name(li)); mn.hidden = false; document.addEventListener('pointerdown', away); const r = s.getBoundingClientRect(); mn.style.left = Math.max(8, Math.min(x - r.left, s.clientWidth - mn.offsetWidth - 8)) + 'px'; mn.style.top = Math.max(8, Math.min(y - r.top, s.clientHeight - mn.offsetHeight - 8)) + s.scrollTop + 'px'; it[last ? it.length - 1 : 0].focus({ preventScroll: true }); };
-    const under = (row, last) => { const r = btn(row).getBoundingClientRect(); open(row, r.right - 150, r.bottom + 2, last); };
+    const under = (row, last) => { const r = btn(row).getBoundingClientRect(); open(row, getComputedStyle(s).direction === 'rtl' ? r.left : r.right - 150, r.bottom + 2, last); };
     const wire = row => { btn(row).addEventListener('click', () => !mn.hidden && li === row ? close(true) : under(row)); };
     $$('li', ul).forEach(wire);
     ul.addEventListener('contextmenu', e => { const row = e.target.closest('li'); if (!row) return; e.preventDefault(); clearTimeout(hold); if (e.clientX || e.clientY) open(row, e.clientX, e.clientY); else under(row); });
@@ -525,6 +609,35 @@ function rollKeys(stages) {
   return check;
 }
 window.kuiRolls = rollKeys([st]);
+})();
+</script>
+<script src="/patterns/widths.js" defer></script>
+<script>
+(() => {
+const SCENE = { run(st, bad, H) {
+const F = ['Lease 2027', 'Passport', 'Power bill'], A = ['Copy', 'Move', 'Delete'];
+st.innerHTML = `<h3>Files</h3><ul class="kw-line">${F.map(f => `<li><div class="kw-row"><span>${f}</span>${bad ? '' : `<button type="button" class="kw-b" aria-expanded="false" aria-label="Actions for ${f}">Actions</button>`}</div><div class="kw-acts" hidden>${A.map(a => `<button type="button" class="kw-b">${a}</button>`).join('')}</div></li>`).join('')}</ul>`;
+const open = l => H.all('li').forEach(x => { const m = x.lastChild; m.hidden = x !== l || !m.hidden; if (!bad) x.querySelector('[aria-expanded]').ariaExpanded = !m.hidden; });
+if (bad) H.q('ul').oncontextmenu = e => { e.preventDefault(); open(e.target.closest('li')); }; else H.all('[aria-expanded]').forEach(b => { b.onclick = () => open(b.closest('li')); });
+return () => H.vis(H.all('.kw-acts .kw-b')) ? bad ? 'A right-click opened the menu. People must know this before they try it.' : 'The button opened the menu.' : bad ? `0 of the ${A.length} actions are in view, and the page has no button or word that leads to them.` : `${F.length} buttons say that there are actions.`;
+} };
+const land = {}, newTab = e => e.ctrlKey || e.metaKey || e.shiftKey, fonts = document.fonts.ready;
+{
+const sec = document.getElementById('k-wrong'), st = sec.querySelector('.kw-st'), line = sec.querySelector('.kw-say'), B = [...sec.querySelectorAll('.kw-bar button')]; let H, say;
+const tell = () => { const t = say?.(); if (t && line.textContent !== t) line.textContent = t; };
+const draw = bad => { H?.stop?.(); st.onclick = st.oninput = null; B.forEach((b, i) => { b.ariaPressed = !i === bad; });
+H = { q: s => st.querySelector(s), all: s => [...st.querySelectorAll(s)], say: tell,
+vis: (list, box = st) => { const b = box.getBoundingClientRect(); return list.filter(e => { const r = e.getBoundingClientRect(); return r.width && r.height && e.checkVisibility() && Math.max(b.top - r.top, r.bottom - b.bottom, b.left - r.left, r.right - b.right) <= 1; }).length; } };
+say = SCENE.run(st, bad, H); tell(); };
+sec.hidden = false; B.forEach((b, i) => b.addEventListener('click', () => draw(!i)));
+let wait = 0; const soon = () => { cancelAnimationFrame(wait); wait = requestAnimationFrame(tell); };
+['click', 'input', 'change', 'submit', 'keyup', 'scroll', 'toggle'].forEach(t => st.addEventListener(t, soon, true)); addEventListener('resize', soon); fonts.then(soon);
+draw(true); land['k-wrong'] = () => { draw(true); return [sec, st]; };
+}
+const go = () => { const f = land[location.hash.slice(1)]; if (!f) return; const [to, st] = f(); let mine = true; ['wheel', 'keydown', 'pointerdown'].forEach(t => addEventListener(t, () => { mine = false; }));
+const move = () => { if (mine) to.scrollIntoView({ behavior: 'instant' }); }, twice = () => { move(); requestAnimationFrame(move); }; move(); if (st) st.focus({ preventScroll: true }); addEventListener('load', twice); fonts.then(twice); };
+go(); addEventListener('hashchange', go);
+document.querySelector('.k-facts').addEventListener('click', e => { if (e.target.href === location.href && !newTab(e)) { e.preventDefault(); go(); } });
 })();
 </script>
 <script>

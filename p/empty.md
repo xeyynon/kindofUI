@@ -8,6 +8,8 @@ Left: an empty screen that explains what will appear and how to start. Right: a 
 
 - **Good for:** First-time screens and zero-results states
 - **Watch out:** Long forced tours that people cannot skip
+- **When not to use it:**
+  - The list is empty because the load failed. The page says that there is nothing. People think that their things are gone, and nothing lets them try again. Use instead: [Error states](errors.md). See it happen: https://kindofui.vercel.app/patterns/empty#k-wrong
 - **Use something else when:**
   - The screen is empty because something failed: [Error states](errors.md)
   - The data is still on its way: [Skeleton loading](skeleton.md)

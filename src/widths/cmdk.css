@@ -1,0 +1,22 @@
+/* Phone: the search takes the whole screen. Tablet and computer: a window near the top. */
+.s-cmd { height: 520px; padding: 0; }
+.s-cmd .bgui { padding: 32px; gap: 16px; }
+.s-cmd .bgui .ln { height: 10px; }
+.s-cmd .pal { display: grid; grid-template: auto minmax(0,1fr) auto/minmax(0,1fr); width: 100%; height: 100%; border-radius: 0; font-size: 16px; }
+.s-cmd input { padding: 18px 16px; }
+.s-cmd ul { max-height: none; }
+.s-cmd li { align-items: center; padding: 12px 10px; }
+.s-cmd .ran { padding: 12px 16px; font-size: 14px; }
+@media (min-width:700px) {
+  .s-cmd { height: 640px; place-items: start center; padding-top: 64px; }
+  .s-cmd .pal { width: 520px; height: auto; border-radius: 12px; }
+}
+@media (min-width:1100px) {
+  .s-cmd { height: 720px; padding-top: 80px; }
+  .s-cmd .bgui { padding: 48px; }
+  .s-cmd .pal { width: 680px; font-size: 17px; }
+  .s-cmd input { padding: 22px 20px; font-size: 20px; }
+  .s-cmd li { padding: 13px 14px; }
+  .s-cmd kbd { font-size: 13px; }
+  .s-cmd .ran { padding: 14px 20px; }
+}

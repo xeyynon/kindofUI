@@ -9,6 +9,8 @@ A line chart shows how values change over time. Time goes from left to right. Ea
 - **Also called:** line graph
 - **Good for:** Values that change over time, for one to four things
 - **Watch out:** More than four lines in one chart, and names only in a list of colors
+- **When not to use it:**
+  - There are more than four lines. The lines cross again and again. People lose the one that they follow. Use instead: [Small multiples](smallmultiples.md). See it happen: https://kindofui.vercel.app/patterns/linechart#k-wrong
 - **Use something else when:**
   - There are more than four lines: [Small multiples](smallmultiples.md)
   - There are only two or three dates: [Bar chart](barchart.md)

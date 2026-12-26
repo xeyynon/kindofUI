@@ -1,0 +1,26 @@
+/* Phone: the filters stand above the results. Tablet: beside them. Computer: the results get two columns. */
+.s-fac { height: auto; grid-template-columns: minmax(0,1fr); font-size: 15px; }
+.s-fac .fl { gap: 10px; padding: 16px; border-inline-end: 0; border-bottom: 1px solid #dfe3ea; }
+.s-fac fieldset { display: flex; flex-wrap: wrap; gap: 4px 20px; }
+.s-fac legend { font-size: 12px; }
+.s-fac label { gap: 8px; min-height: 28px; }
+.s-fac .rs { gap: 12px; padding: 16px; }
+.s-fac .ct button { font-size: 14px; }
+.s-fac .ct span { display: block; }
+.s-fac .chips button { padding: 4px 12px; font-size: 13px; }
+.s-fac ul { gap: 10px; }
+.s-fac li { padding: 14px; }
+@media (min-width:700px) {
+  .s-fac { min-height: 480px; grid-template-columns: 190px minmax(0,1fr); }
+  .s-fac .fl { gap: 18px; padding: 24px 20px; border-inline-end: 1px solid #eef0f3; border-bottom: 0; }
+  .s-fac fieldset { display: grid; }
+  .s-fac .rs { padding: 24px; }
+  .s-fac li { padding: 20px; }
+}
+@media (min-width:1100px) {
+  .s-fac { min-height: 560px; grid-template-columns: 280px minmax(0,1fr); font-size: 16px; }
+  .s-fac .fl { padding: 40px 32px; }
+  .s-fac .rs { gap: 18px; padding: 40px 48px; }
+  .s-fac ul { grid-template-columns: 1fr 1fr; gap: 20px; }
+  .s-fac li { flex-direction: column; min-height: 120px; padding: 24px; font-size: 18px; }
+}

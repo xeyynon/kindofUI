@@ -47,6 +47,7 @@ body{margin:0;background:var(--k-bg);color:var(--k-fg);font:400 16px/1.6 Figtree
 .k-facts dd{margin:0;color:var(--k-muted);overflow-wrap:anywhere}
 .k-facts ul{margin:0;padding:0 0 0 20px}
 .k-facts li{margin:2px 0}
+.k-facts .k-not{margin:0 0 6px}
 .k-sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
 .k-code,.k-add{margin:0 0 20px}
 .k-ch{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:8px}
@@ -152,6 +153,37 @@ body{margin:0;background:var(--k-bg);color:var(--k-fg);font:400 16px/1.6 Figtree
 [data-roll]:focus-visible{outline:2px solid var(--ring,#3557e0);outline-offset:2px}
 .stage[data-roll]:focus-visible{outline-offset:-3px}
 </style>
+<style>
+.k-page .kw[hidden]{display:none}
+.kw>p{margin:0 0 12px}
+.kw,.k-demo,.kp{scroll-margin-top:12px}
+.kw-bar{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:12px}
+.kw-bar [aria-pressed="true"]{border-color:var(--k-fg);background:var(--k-fg);color:var(--k-bg)}
+.kw-st{box-sizing:border-box;max-width:380px;padding:16px;border:1px solid var(--k-line);border-radius:14px;background:var(--k-surface);font-size:15px;line-height:1.5;overflow-wrap:anywhere}
+.kw .kw-say{min-height:48px;margin:12px 0 0;font-weight:500}
+.kw-st *,.kw-st *::before{box-sizing:border-box}
+.kw-st h3,.kw-st p{min-width:0;margin:0;padding:0;border:0;list-style:none}
+.kw-st h3{margin:0 0 8px;font:600 17px/1.4 Figtree,system-ui,sans-serif}
+.kw-st p{margin:0 0 10px}
+.kw-st button,.kw-st input{font:inherit;color:inherit}
+.kw-go{min-height:44px;padding:0 14px;border:1px solid var(--k-field);border-radius:8px;background:var(--k-surface);font-weight:500;cursor:pointer}
+.kw-st .kw-go{border-color:var(--k-fg);background:var(--k-fg);color:var(--k-surface);font-weight:600}
+.kw-st .kw-go+p{margin-top:12px}
+.kw-st :focus-visible,.kw-st:focus-visible{outline:2px solid var(--k-accent);outline-offset:2px}
+.kw-pick{display:flex;align-items:center;gap:10px;min-height:44px}
+.kw-pick input{flex:none;width:20px;height:20px;margin:0;accent-color:var(--k-fg)}
+.kw-row{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:0 0 10px}
+.kw-sw{display:inline-flex;flex:none;align-items:center;gap:8px;min-height:44px;padding:0;border:0;background:none;cursor:pointer}
+.kw-sw i{position:relative;width:40px;height:24px;border:1px solid var(--k-field);border-radius:12px}
+.kw-sw i::before{content:"";position:absolute;top:3px;left:3px;width:16px;height:16px;border-radius:50%;background:var(--k-field)}
+.kw-sw[aria-checked="true"] i{border-color:var(--k-fg);background:var(--k-fg)}
+.kw-sw[aria-checked="true"] i::before{left:19px;background:var(--k-surface)}
+.kw-sw span{min-width:24px}
+.kw-row h3{margin:0}
+.kw-go[disabled]{opacity:.55;cursor:default}
+@media (pointer:coarse){.kw-bar .k-btn{min-height:44px}}
+@media (forced-colors:active){.kw-bar [aria-pressed="true"]{forced-color-adjust:none;background:Highlight;color:HighlightText}}
+</style>
 </head>
 <body>
 <div class="k-page">
@@ -172,10 +204,18 @@ body{margin:0;background:var(--k-bg);color:var(--k-fg);font:400 16px/1.6 Figtree
   </div>
 
 </div>
+<section class="kw" id="k-wrong" aria-labelledby="k-wrong-h" hidden>
+<h2 class="k-h" id="k-wrong-h">See it go wrong</h2>
+<p>The form has a Save button.</p>
+<div class="kw-bar" role="group" aria-label="Version"><button type="button" class="k-btn" aria-pressed="true">Switch</button><button type="button" class="k-btn" aria-pressed="false">Checkbox</button></div>
+<div class="kw-st" role="group" tabindex="-1" aria-label="Example"></div>
+<p class="kw-say" role="status"></p>
+</section>
 <dl class="k-facts">
 <div><dt>Also called</dt><dd>toggle switch.</dd></div>
 <div><dt>Good for</dt><dd>Settings that act at once: light, sound, alerts.</dd></div>
 <div><dt>Watch out</dt><dd>Forms with a Save button, and a color as the only sign of on or off.</dd></div>
+<div><dt>When not to use it</dt><dd><p class="k-not">The form has a Save button. The switch says On before anything is saved. People who leave then lose the change. Use instead: <a href="/patterns/checkbox">Checkbox</a>. <a class="kw-see" href="/patterns/switch#k-wrong" aria-label="See it happen: The form has a Save button">See it happen</a></p></dd></div>
 <div><dt>Use something else when</dt><dd><ul><li>The change waits for a Save button: <a href="/patterns/checkbox">Checkbox</a></li><li>The action happens once, such as &quot;Send&quot;: <a href="/patterns/button">Button</a></li></ul></dd></div>
 <div><dt>Compared side by side</dt><dd><a href="/guides/switch-or-button">Switch or button?</a></dd></div>
 <div><dt>Make it work for everyone</dt><dd><ul><li>Keep the name the same for on and off. The state says the rest. ARIA APG, Switch. The demo does this.</li><li>When a change fails, tell screen readers that the switch went back. WCAG 2.2, Status Messages (4.1.3). The demo does this.</li></ul></dd></div>
@@ -509,6 +549,34 @@ function rollKeys(stages) {
   return check;
 }
 window.kuiRolls = rollKeys([st]);
+})();
+</script>
+<script>
+(() => {
+const SCENE = { run(st, bad, H) {
+let saved = false; st.innerHTML = `<h3>Alerts</h3>${bad ? '<div class="kw-row"><span id="kw-sw">Email me about new jobs</span><button type="button" role="switch" class="kw-sw" aria-checked="true" aria-labelledby="kw-sw"><i></i><span>On</span></button></div>' : '<label class="kw-pick"><input type="checkbox" checked> Email me about new jobs</label>'}<button type="button" class="kw-go">Save</button><p>Saved setting: <b class="kw-saved">Off</b></p>`;
+const s = H.q('[role=switch]'), on = () => s ? s.getAttribute('aria-checked') === 'true' : H.q('input').checked;
+if (s) s.addEventListener('click', () => { s.setAttribute('aria-checked', !on()); s.lastChild.textContent = on() ? 'On' : 'Off'; });
+H.q('.kw-go').addEventListener('click', () => { saved = on(); H.q('.kw-saved').textContent = saved ? 'On' : 'Off'; });
+return () => { const a = on() ? 'On' : 'Off', b = saved ? 'On' : 'Off'; return bad ? a === b ? `The switch and the saved setting both say ${a}.` : `The switch says ${a}, but the saved setting is still ${b}. People who leave now lose the change.` : `The box is ${on() ? 'ticked' : 'empty'}, and the saved setting is ${b}. A box in a form is an answer, and Save sends it.`; };
+} };
+const land = {}, newTab = e => e.ctrlKey || e.metaKey || e.shiftKey, fonts = document.fonts.ready;
+{
+const sec = document.getElementById('k-wrong'), st = sec.querySelector('.kw-st'), line = sec.querySelector('.kw-say'), B = [...sec.querySelectorAll('.kw-bar button')]; let H, say;
+const tell = () => { const t = say?.(); if (t && line.textContent !== t) line.textContent = t; };
+const draw = bad => { H?.stop?.(); st.onclick = st.oninput = null; B.forEach((b, i) => { b.ariaPressed = !i === bad; });
+H = { q: s => st.querySelector(s), all: s => [...st.querySelectorAll(s)], say: tell,
+vis: (list, box = st) => { const b = box.getBoundingClientRect(); return list.filter(e => { const r = e.getBoundingClientRect(); return r.width && r.height && e.checkVisibility() && Math.max(b.top - r.top, r.bottom - b.bottom, b.left - r.left, r.right - b.right) <= 1; }).length; } };
+say = SCENE.run(st, bad, H); tell(); };
+sec.hidden = false; B.forEach((b, i) => b.addEventListener('click', () => draw(!i)));
+let wait = 0; const soon = () => { cancelAnimationFrame(wait); wait = requestAnimationFrame(tell); };
+['click', 'input', 'change', 'submit', 'keyup', 'scroll', 'toggle'].forEach(t => st.addEventListener(t, soon, true)); addEventListener('resize', soon); fonts.then(soon);
+draw(true); land['k-wrong'] = () => { draw(true); return [sec, st]; };
+}
+const go = () => { const f = land[location.hash.slice(1)]; if (!f) return; const [to, st] = f(); let mine = true; ['wheel', 'keydown', 'pointerdown'].forEach(t => addEventListener(t, () => { mine = false; }));
+const move = () => { if (mine) to.scrollIntoView({ behavior: 'instant' }); }, twice = () => { move(); requestAnimationFrame(move); }; move(); if (st) st.focus({ preventScroll: true }); addEventListener('load', twice); fonts.then(twice); };
+go(); addEventListener('hashchange', go);
+document.querySelector('.k-facts').addEventListener('click', e => { if (e.target.href === location.href && !newTab(e)) { e.preventDefault(); go(); } });
 })();
 </script>
 <script>

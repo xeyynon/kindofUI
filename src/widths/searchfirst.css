@@ -1,0 +1,20 @@
+/* Phone: the search goes over the full width. Tablet and computer: a line in the middle of the page. */
+.s-sf { height: 520px; gap: 16px; padding: 28px 16px; font-size: 15px; }
+.s-sf .lg { font-size: 44px; line-height: 1.2; }
+.s-sf .sb { padding: 12px 14px; }
+.s-sf .sb input { font-size: 14px; }
+.s-sf .rc button { padding: 6px 14px; font-size: 14px; }
+.s-sf li { padding: 10px 12px; }
+.s-sf li span { font-size: 13px; }
+@media (min-width:700px) {
+  .s-sf { grid-template-columns: minmax(0,540px); justify-content: center; padding-top: 48px; }
+  .s-sf .lg { font-size: 60px; }
+  .s-sf .sb { padding: 13px 18px; }
+  .s-sf .sb input { font-size: 16px; }
+}
+@media (min-width:1100px) {
+  .s-sf { height: 600px; grid-template-columns: minmax(0,660px); gap: 20px; padding-top: 64px; }
+  .s-sf .lg { font-size: 76px; }
+  .s-sf .sb { padding: 17px 24px; }
+  .s-sf .sb input { font-size: 19px; }
+}

@@ -1,0 +1,23 @@
+/* Phone: from top to bottom. Tablet: the time stands before the step. Computer: from side to side. */
+.s-tl { height: auto; padding: 24px 20px; font-size: 16px; }
+.s-tl ol { gap: 24px; }
+.s-tl li::before { top: 4px; }
+.s-tl li span { font-size: 14px; }
+@media (min-width:700px) {
+  .s-tl { padding: 40px 48px; }
+  .s-tl ol { gap: 32px; }
+  .s-tl ol::before { inset-inline-start: 247px; }
+  .s-tl li { grid-template-columns: 220px minmax(0,1fr); gap: 0 48px; padding-inline-start: 0; }
+  .s-tl li::before { inset-inline-start: 240px; }
+  .s-tl li>b { order: 2; }
+  .s-tl li>span { text-align: end; }
+}
+@media (min-width:1100px) {
+  .s-tl { padding: 72px 48px; }
+  .s-tl ol { grid-template-columns: repeat(5,minmax(0,1fr)); gap: 24px; }
+  .s-tl ol::before { inset-inline: 0 18%; top: 11px; bottom: auto; width: auto; height: 2px; }
+  .s-tl li { grid-template-columns: minmax(0,1fr); gap: 4px; align-content: start; padding-top: 40px; font-size: 18px; }
+  .s-tl li::before { inset-inline-start: 0; }
+  .s-tl li>b { order: 0; }
+  .s-tl li>span { font-size: 15px; text-align: start; }
+}

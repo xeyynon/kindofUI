@@ -13,7 +13,7 @@
     + '<li><b>Claude Code:</b> unzip it into your skills folder, so that the file is at <code>~/.claude/skills/kindofui/SKILL.md</code>. Then start a new session.</li>'
     + '<li><b>claude.ai:</b> upload the zip in your Skills settings. Code execution must be on.</li>'
     + '<li><b>Any other agent:</b> give it <a href="/skills/kindofui/SKILL.md" target="_blank" rel="noopener">SKILL.md</a> as instructions. Or give it /llms.txt.</li></ol>'
-    + '<h3>Check the keys of your own page</h3><p>The skill has one file for the terminal. It opens your page in Chrome or Edge, presses the keys, and compares the result with the W3C guide. It needs Node 20 or newer and no packages. Your page stays on your computer. Open a terminal in the folder of the skill:</p>'
+    + '<h3>Check the keys of your own page</h3><p>The skill has one file for the terminal. It opens your page in Chrome or Edge, presses the keys, and compares the result with the W3C guide. It also walks the page with Tab and lists controls out of reach, controls with no visible focus, and parts that Tab cannot leave. It needs Node 20 or newer and no packages. Your page stays on your computer. Open a terminal in the folder of the skill:</p>'
     + '<div class="ag-ex"><code>node scripts/kindofui.cjs check path/to/page.html</code></div>'
     + '<p class="ag-mcp">The same file is also a local MCP server. It has the key test, which the online one does not have. Give the agent this command, with the full path of the file:</p><div class="ag-ex"><code>node scripts/kindofui.cjs mcp</code></div>'
     + `<h3>The files</h3><ul>${FILES.map(([f, d]) => `<li><a href="${f}" target="_blank" rel="noopener">${f}</a><span>${d}</span></li>`).join('')}</ul>`

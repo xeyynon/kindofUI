@@ -8,6 +8,8 @@ A bell with an unread count opens a panel of recent activity. Unread items have 
 
 - **Good for:** Updates people need to act on
 - **Watch out:** Marketing noise, and alerts during quiet hours
+- **When not to use it:**
+  - The message is about the thing that people do at this moment. It waits in a list that is closed. At the button, nothing says that the save failed. Use instead: [Inline message vs toast](inlinestatus.md). See it happen: https://kindofui.vercel.app/patterns/notifications#k-wrong
 - **Use something else when:**
   - The message is about the thing that people do now: [Inline message vs toast](inlinestatus.md)
   - A number or a status is enough: [Badge](badge.md)

@@ -1,0 +1,24 @@
+/* The bar stays on top at every size. On a wide screen the text keeps a width that people can read. */
+.s-sticky { height: 520px; }
+.s-sticky .hd { padding: 14px 16px; font-size: 14px; }
+.s-sticky .hd b { font-size: 19px; }
+.s-sticky .body { gap: 12px; padding: 20px 16px; }
+.s-sticky .body>b { font-size: 26px !important; line-height: 1.2 !important; }
+.s-sticky .body>div:not(.ln) { height: 140px !important; }
+@media (min-width:700px) {
+  .s-sticky { height: 540px; }
+  .s-sticky .hd { padding: 16px 32px; font-size: 15px; }
+  .s-sticky .hd span { gap: 24px; }
+  .s-sticky .body { gap: 14px; padding: 36px 32px; }
+  .s-sticky .body>b { font-size: 36px !important; }
+  .s-sticky .body>div:not(.ln) { height: 220px !important; }
+}
+@media (min-width:1100px) {
+  .s-sticky { height: 640px; }
+  .s-sticky .hd { padding: 20px 64px; font-size: 16px; }
+  .s-sticky .hd span { gap: 36px; }
+  .s-sticky .hd b { font-size: 24px; }
+  .s-sticky .body { max-width: 760px; margin: 0 auto; padding: 56px 0; }
+  .s-sticky .body>b { margin-bottom: 8px; font-size: 48px !important; }
+  .s-sticky .body>div:not(.ln) { height: 300px !important; }
+}

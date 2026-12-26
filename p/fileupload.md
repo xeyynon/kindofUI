@@ -9,6 +9,8 @@ People give the page a file from their device. The rules for type and size come 
 - **Also called:** file picker, drop zone
 - **Good for:** Documents and photos that the task cannot do without
 - **Watch out:** Limits that people learn only after the upload, and a drop area with no button
+- **When not to use it:**
+  - People can write the answer in a few words. People must make a file first, and they cannot read or correct their answer on the page. Use instead: [Textarea](textarea.md). See it happen: https://kindofui.vercel.app/patterns/fileupload#k-wrong
 - **Use something else when:**
   - People can write the answer as text: [Textarea](textarea.md)
   - An AI must read the file: [Attachments and context](aicontext.md)

@@ -8,6 +8,8 @@ Equal cards in a grid, each a self-contained preview with image, title and key f
 
 - **Good for:** Items that people browse, each with a picture and a few facts
 - **Watch out:** Items that people compare closely, where a table or a list is easier to scan
+- **When not to use it:**
+  - People compare the same fact, such as the price. Only a few cards fit on the screen. People scroll and must remember the other prices. Use instead: [Sortable data table](datatable.md). See it happen: https://kindofui.vercel.app/patterns/cards#k-wrong
 - **Use something else when:**
   - People compare the same facts, such as price or date: [Sortable data table](datatable.md)
   - No picture helps people choose: [List and divider](list.md)

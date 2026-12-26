@@ -9,6 +9,8 @@ A short list where people choose exactly one item, and a new choice clears the o
 - **Also called:** option buttons, radio group
 - **Good for:** One choice from a short list, with all the choices in view
 - **Watch out:** Long lists, more than one answer, and a group with no way to say "I do not know"
+- **When not to use it:**
+  - More than one answer can be true. Each new choice clears the one before it, so an answer goes missing. Use instead: [Checkbox](checkbox.md). See it happen: https://kindofui.vercel.app/patterns/radio#k-wrong
 - **Use something else when:**
   - People can choose more than one: [Checkbox](checkbox.md)
   - The choices do not all fit on the screen: [Select](select.md)

@@ -8,6 +8,8 @@ A large footer with grouped links, a newsletter box and legal info. It acts as a
 
 - **Good for:** Large sites: sitemap, help, legal, newsletter
 - **Watch out:** Apps where nobody reaches the footer
+- **When not to use it:**
+  - People need the links while they work. The links are at the end of the page. People scroll past all of it to reach them. Use instead: [Sidebar / drawer](sidebar.md). See it happen: https://kindofui.vercel.app/patterns/fatfooter#k-wrong
 - **Use something else when:**
   - People need the links while they work: [Sidebar / drawer](sidebar.md)
   - People use the links on each visit: [Top navbar (sticky header)](stickynav.md)

@@ -11,7 +11,7 @@ Read these files. Do not scrape the page. Every pattern has its own Markdown pag
 - [UX audit checklist](https://kindofui.vercel.app/p/ux-audit.md): 33 checks to review an interface, most linked to a pattern
 - [Names of interface parts](https://kindofui.vercel.app/p/names.md): use it when a person describes a part and does not know its name. It has every pattern and 464 more names (parts, states and things with no demo here), each with its closest pattern
 - [kindofui skill](https://kindofui.vercel.app/skills/kindofui/SKILL.md): an Agent Skill that tells an agent when and how to use these files. For claude.ai, upload the zip from https://kindofui.vercel.app/kindofui-skill.zip
-- [kindofui.cjs](https://kindofui.vercel.app/skills/kindofui/scripts/kindofui.cjs): one file for Node 20 or newer. It finds a pattern, gets its code, says which keys a control needs, and presses the keys of your own page in a real browser. It is also a local MCP server
+- [kindofui.cjs](https://kindofui.vercel.app/skills/kindofui/scripts/kindofui.cjs): one file for Node 20 or newer. It finds a pattern, gets its code, says which keys a control needs, and tests your own page in a real browser: the keys of its controls, the Tab order and the visible focus. It is also a local MCP server
 - [MCP server](https://kindofui.vercel.app/mcp): the address for an agent that takes a remote MCP server (Streamable HTTP, no sign-in). It finds, lists and compares patterns and gives their code. Its tool key_rules says which keys a control in your own code needs. It takes POST requests, so do not open it as a page
 
 ## Components and UX patterns

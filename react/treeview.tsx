@@ -100,13 +100,13 @@ export function TreeView({ label, items, value, defaultValue = null, onValueChan
     if (e.ctrlKey || e.metaKey || e.altKey) return;
     const i = rows.findIndex(r => r.item.id === stop), row = rows[i];
     if (!row) return;
-    const { item, parent } = row, isOpen = open.has(item.id);
+    const { item, parent } = row, isOpen = open.has(item.id), rtl = getComputedStyle(e.currentTarget).direction === 'rtl';   // the arrows follow the direction of the page
     if (e.key === 'ArrowDown') focus(rows[i + 1]?.item);
     else if (e.key === 'ArrowUp') focus(rows[i - 1]?.item);
     else if (e.key === 'Home') focus(rows[0]?.item);
     else if (e.key === 'End') focus(rows.at(-1)?.item);
-    else if (e.key === 'ArrowRight') { if (isFolder(item)) { if (isOpen) focus(inside(item)[0]); else fold([item], true); } }
-    else if (e.key === 'ArrowLeft') { if (isOpen) fold([item], false); else focus(parent); }
+    else if (e.key === (rtl ? 'ArrowLeft' : 'ArrowRight')) { if (isFolder(item)) { if (isOpen) focus(inside(item)[0]); else fold([item], true); } }
+    else if (e.key === (rtl ? 'ArrowRight' : 'ArrowLeft')) { if (isOpen) fold([item], false); else focus(parent); }
     else if (e.key === 'Enter' || e.key === ' ') act(item);
     else if (e.key === '*') fold((parent ? inside(parent) : items).filter(isFolder), true);
     else if (e.key.length === 1) {

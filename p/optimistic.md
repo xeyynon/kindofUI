@@ -8,6 +8,8 @@ The change appears at once while it saves in the background. The app asks you to
 
 - **Good for:** Likes, messages, small edits that rarely fail
 - **Watch out:** Payments, actions that need a confirmation, and failures without a message
+- **When not to use it:**
+  - The action often fails, such as the last free seat. The page says Booked before it knows. Then it takes the seat away again. Use instead: [Double-submit protection](doublesubmit.md). See it happen: https://kindofui.vercel.app/patterns/optimistic#k-wrong
 - **Use something else when:**
   - A mistake costs money or reaches other people at once: [Double-submit protection](doublesubmit.md)
   - People cannot undo the action, and the loss is big: [Modals & toasts](modal.md)

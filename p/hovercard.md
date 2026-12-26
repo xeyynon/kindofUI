@@ -9,6 +9,8 @@ A small card shows more about a person or a link when the pointer rests on it. P
 - **Also called:** hoverbox, preview card
 - **Good for:** Names, places and links that people see many times in a text
 - **Watch out:** Buttons and forms inside the card, because the card closes when the pointer leaves
+- **When not to use it:**
+  - People compare the facts of several people or things. Only one card is open at a time, so people must remember the others. Use instead: [List and divider](list.md). See it happen: https://kindofui.vercel.app/patterns/hovercard#k-wrong
 - **Use something else when:**
   - It is a few words about an icon or a button: [Tooltips & popovers](tooltip.md)
   - People press something and then read more: [Progressive disclosure](disclosure.md)

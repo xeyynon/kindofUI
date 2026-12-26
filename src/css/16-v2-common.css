@@ -7,7 +7,7 @@
 
 .s-ctx{padding:16px}
 .s-ctx ul{margin:8px 0;border-block:1px solid #d6dae1}
-.s-ctx li{display:flex;align-items:center;gap:8px;padding:7px 4px 7px 8px}
+.s-ctx li{display:flex;align-items:center;gap:8px;padding:7px 4px;padding-inline-start:8px}
 .s-ctx li+li{border-top:1px solid #e3e6ec}
 .s-ctx li.on{background:#eef1f6}
 .s-ctx li span{flex:1;min-width:0;display:grid}
@@ -16,7 +16,7 @@
 .s-ctx .mo:hover{background:#e3e7ee}
 .s-ctx .mo svg{width:16px;height:16px}
 .s-ctx .mn{position:absolute;z-index:2;width:max-content;max-width:calc(100% - 16px);padding:4px;border:1px solid #c3c9d5;border-radius:8px;background:#fff;box-shadow:0 8px 20px rgba(16,24,40,.16)}
-.s-ctx .mn button{display:block;width:100%;min-height:32px;padding:5px 24px 5px 10px;border:0;border-radius:5px;background:none;color:#1f2430;font:13px var(--body);text-align:left;cursor:pointer}
+.s-ctx .mn button{display:block;width:100%;min-height:32px;padding:5px 10px;padding-inline-end:24px;border:0;border-radius:5px;background:none;color:#1f2430;font:13px var(--body);text-align:start;cursor:pointer}
 .s-ctx .mn button:hover,.s-ctx .mn button:focus{background:#eef1f6}
 .s-ctx .mn .del{color:#b42318}
 .s-ctx .st{display:flex;flex-wrap:wrap;gap:4px 10px;align-items:center;min-height:30px;color:#475063}

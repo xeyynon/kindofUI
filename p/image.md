@@ -9,6 +9,8 @@ A picture in the page. Its alt text says what people need to know from it, for p
 - **Also called:** picture
 - **Good for:** Pictures that show something that words cannot
 - **Watch out:** Text inside pictures, and alt text for a picture that is only decoration
+- **When not to use it:**
+  - The picture is mostly words, such as opening hours. On a small screen the words shrink with the picture until they are too small to read. Use instead: [List and divider](list.md). See it happen: https://kindofui.vercel.app/patterns/image#k-wrong
 - **Use something else when:**
   - Many pictures are below the first screen: [Lazy loading (blur-up)](lazyload.md)
   - People look at a few pictures one by one: [Carousel / slider](carousel.md)

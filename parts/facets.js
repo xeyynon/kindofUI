@@ -19,13 +19,13 @@ const css = `
 .s-fac { position: relative; height: 290px; border-bottom: 1px solid transparent; overflow: hidden auto; overflow-wrap: break-word; font: 15px/1.55 system-ui, sans-serif; color: #1f2430; color-scheme: light; }
 .s-fac button { font: inherit; cursor: pointer; }
 .s-fac { overflow-wrap: anywhere; background: #fff; color: #1f2430; display: grid; grid-template-columns: minmax(120px,min-content) minmax(0,1fr); font-size: 12px; }
-.s-fac .fl { padding: 12px; border-right: 1px solid #eef0f3; display: grid; grid-auto-rows: max-content; gap: 4px; align-content: start; }
+.s-fac .fl { padding: 12px; border-inline-end: 1px solid #eef0f3; display: grid; grid-auto-rows: max-content; gap: 4px; align-content: start; }
 .s-fac fieldset { display: grid; gap: 4px; border: 0; margin: 0; padding: 0; min-width: 0; }
 .s-fac legend { padding: 6px 0 0; margin-bottom: 4px; font-weight: 700; font-size: 10px; text-transform: uppercase; letter-spacing: .08em; color: #6e6e6e; }
 .s-fac label { display: flex; gap: 6px; align-items: center; min-height: 20px; }
 .s-fac .rs { padding: 12px; display: grid; gap: 8px; align-content: start; min-width: 0; }
 .s-fac .ct { display: flex; gap: 4px; align-items: center; }
-.s-fac .ct button { margin-left: auto; border: 0; background: none; color: #3557e0; font-size: 11px; font-weight: 600; }
+.s-fac .ct button { margin-inline-start: auto; border: 0; background: none; color: #3557e0; font-size: 11px; font-weight: 600; }
 .s-fac .chips { display: flex; flex-wrap: wrap; gap: 8px 4px; }
 .s-fac .chips button { background: #eef1ff; color: #3557e0; border: 0; border-radius: 999px; padding: 2px 8px; font: inherit; font-size: 10px; cursor: pointer; }
 .s-fac ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 5px; }

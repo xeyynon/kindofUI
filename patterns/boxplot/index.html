@@ -47,6 +47,7 @@ body{margin:0;background:var(--k-bg);color:var(--k-fg);font:400 16px/1.6 Figtree
 .k-facts dd{margin:0;color:var(--k-muted);overflow-wrap:anywhere}
 .k-facts ul{margin:0;padding:0 0 0 20px}
 .k-facts li{margin:2px 0}
+.k-facts .k-not{margin:0 0 6px}
 .k-sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
 .k-code,.k-add{margin:0 0 20px}
 .k-ch{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:8px}
@@ -204,6 +205,26 @@ body{margin:0;background:var(--k-bg);color:var(--k-fg);font:400 16px/1.6 Figtree
 [data-roll]:focus-visible{outline:2px solid var(--ring,#3557e0);outline-offset:2px}
 .stage[data-roll]:focus-visible{outline-offset:-3px}
 </style>
+<style>
+.k-page .kw[hidden]{display:none}
+.kw>p{margin:0 0 12px}
+.kw,.k-demo,.kp{scroll-margin-top:12px}
+.kw-bar{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:12px}
+.kw-bar [aria-pressed="true"]{border-color:var(--k-fg);background:var(--k-fg);color:var(--k-bg)}
+.kw-st{box-sizing:border-box;max-width:380px;padding:16px;border:1px solid var(--k-line);border-radius:14px;background:var(--k-surface);font-size:15px;line-height:1.5;overflow-wrap:anywhere}
+.kw .kw-say{min-height:48px;margin:12px 0 0;font-weight:500}
+.kw-st *,.kw-st *::before{box-sizing:border-box}
+.kw-st h3,.kw-st p{min-width:0;margin:0;padding:0;border:0;list-style:none}
+.kw-st h3{margin:0 0 8px;font:600 17px/1.4 Figtree,system-ui,sans-serif}
+.kw-st p{margin:0 0 10px}
+.kw-st button{font:inherit;color:inherit}
+.kw-st :focus-visible,.kw-st:focus-visible{outline:2px solid var(--k-accent);outline-offset:2px}
+.kw-st svg[role=img]{display:block;border-radius:6px}
+.kw-st .kw-ch{display:block;width:100%;height:auto;border-radius:0;overflow:visible;font-size:13px;fill:currentColor}
+.kw-ends{display:flex;justify-content:space-between;font-size:14px}
+@media (pointer:coarse){.kw-bar .k-btn{min-height:44px}}
+@media (forced-colors:active){.kw-bar [aria-pressed="true"]{forced-color-adjust:none;background:Highlight;color:HighlightText}}
+</style>
 </head>
 <body>
 <div class="k-page">
@@ -224,10 +245,18 @@ body{margin:0;background:var(--k-bg);color:var(--k-fg);font:400 16px/1.6 Figtree
   </div>
 
 </div>
+<section class="kw" id="k-wrong" aria-labelledby="k-wrong-h" hidden>
+<h2 class="k-h" id="k-wrong-h">See it go wrong</h2>
+<p>The values can gather at two places.</p>
+<div class="kw-bar" role="group" aria-label="Version"><button type="button" class="k-btn" aria-pressed="true">Box plot</button><button type="button" class="k-btn" aria-pressed="false">Histogram</button></div>
+<div class="kw-st" role="group" tabindex="-1" aria-label="Example"></div>
+<p class="kw-say" role="status"></p>
+</section>
 <dl class="k-facts">
 <div><dt>Also called</dt><dd>box and whisker chart.</dd></div>
 <div><dt>Good for</dt><dd>Waiting times, test scores and prices in several groups.</dd></div>
 <div><dt>Watch out</dt><dd>Groups with fewer than about ten values, because the dots themselves say more.</dd></div>
+<div><dt>When not to use it</dt><dd><p class="k-not">The values can gather at two places. The box hides it. Two very different groups can have the same box. Use instead: <a href="/patterns/histogram">Histogram</a>. <a class="kw-see" href="/patterns/boxplot#k-wrong" aria-label="See it happen: The values can gather at two places">See it happen</a></p></dd></div>
 <div><dt>Use something else when</dt><dd><ul><li>You compare one number for each group: <a href="/patterns/zerobase">Bar chart from zero</a></li><li>People need every value: <a href="/patterns/datatable">Sortable data table</a></li></ul></dd></div>
 <div><dt>Make it work for everyone</dt><dd><ul><li>Write the numbers next to each box. A screen reader cannot read the box. WCAG 2.2, Non-text Content (1.1.1). The demo does this.</li><li>Explain the box, the line and the thin lines. Many people never learned this chart. The demo does this.</li></ul></dd></div>
 <div><dt>Source</dt><dd>Platform guide, <a href="https://www.itl.nist.gov/div898/handbook/eda/section3/boxplot.htm#:~:text=an%20excellent%20tool%20for%20conveying%20location%20and%20variation%20information%20in%20data%20sets">NIST, Engineering Statistics Handbook: Box Plot</a>: “an excellent tool for conveying location and variation information in data sets”. It backs: “Compares groups by their middle value and by their spread”. Location is the middle value and variation is the spread. Its boxes also use the middle 50% of the data. Quote found on 25 Dec 2026.</dd></div>
@@ -682,6 +711,33 @@ function rollKeys(stages) {
   return check;
 }
 window.kuiRolls = rollKeys([st]);
+})();
+</script>
+<script>
+(() => {
+const SCENE = { run(st, bad, H) {
+const G = { 'Clinic A': [10, 15, 20, 25, 30, 35, 40, 45, 50], 'Clinic B': [10, 20, 20, 20, 30, 40, 40, 40, 50] }, x = v => 10 + (v - 10) * 7.5, box = L => { const [a, b, c, d, e] = [0, 2, 4, 6, 8].map(i => x(L[i])); return `<path d="M${a} 14v16M${e} 14v16M${a} 22H${b}M${d} 22H${e}M${b} 8H${d}V36H${b}ZM${c} 8v28" fill="none" stroke="currentColor" stroke-width="2"/>`; };
+const dots = L => L.map((v, i) => `<circle cx="${x(v)}" cy="${34 - 13 * L.slice(0, i).filter(w => w === v).length}" r="5.5" fill="currentColor"/>`).join('');
+st.innerHTML = `<h3>Minutes that people waited</h3>${Object.entries(G).map(([k, L]) => `<p>${k}</p><svg viewBox="0 0 320 42" class="kw-ch kw-g" role="img" aria-label="${k}, 10 to 50 minutes">${bad ? box(L) : dots(L)}</svg>`).join('')}<p class="kw-ends"><span>10</span><span>30</span><span>50</span></p>`;
+return () => { const [a, b] = H.all('.kw-g').map(s => s.innerHTML); return a === b ? 'The two boxes are the same, and the clinics are not. At clinic B, most people wait 20 or 40 minutes.' : 'Each dot is one person. At clinic B, they gather at 20 and at 40 minutes.'; };
+} };
+const land = {}, newTab = e => e.ctrlKey || e.metaKey || e.shiftKey, fonts = document.fonts.ready;
+{
+const sec = document.getElementById('k-wrong'), st = sec.querySelector('.kw-st'), line = sec.querySelector('.kw-say'), B = [...sec.querySelectorAll('.kw-bar button')]; let H, say;
+const tell = () => { const t = say?.(); if (t && line.textContent !== t) line.textContent = t; };
+const draw = bad => { H?.stop?.(); st.onclick = st.oninput = null; B.forEach((b, i) => { b.ariaPressed = !i === bad; });
+H = { q: s => st.querySelector(s), all: s => [...st.querySelectorAll(s)], say: tell,
+vis: (list, box = st) => { const b = box.getBoundingClientRect(); return list.filter(e => { const r = e.getBoundingClientRect(); return r.width && r.height && e.checkVisibility() && Math.max(b.top - r.top, r.bottom - b.bottom, b.left - r.left, r.right - b.right) <= 1; }).length; } };
+say = SCENE.run(st, bad, H); tell(); };
+sec.hidden = false; B.forEach((b, i) => b.addEventListener('click', () => draw(!i)));
+let wait = 0; const soon = () => { cancelAnimationFrame(wait); wait = requestAnimationFrame(tell); };
+['click', 'input', 'change', 'submit', 'keyup', 'scroll', 'toggle'].forEach(t => st.addEventListener(t, soon, true)); addEventListener('resize', soon); fonts.then(soon);
+draw(true); land['k-wrong'] = () => { draw(true); return [sec, st]; };
+}
+const go = () => { const f = land[location.hash.slice(1)]; if (!f) return; const [to, st] = f(); let mine = true; ['wheel', 'keydown', 'pointerdown'].forEach(t => addEventListener(t, () => { mine = false; }));
+const move = () => { if (mine) to.scrollIntoView({ behavior: 'instant' }); }, twice = () => { move(); requestAnimationFrame(move); }; move(); if (st) st.focus({ preventScroll: true }); addEventListener('load', twice); fonts.then(twice); };
+go(); addEventListener('hashchange', go);
+document.querySelector('.k-facts').addEventListener('click', e => { if (e.target.href === location.href && !newTab(e)) { e.preventDefault(); go(); } });
 })();
 </script>
 <script>

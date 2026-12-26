@@ -9,6 +9,8 @@ Both are short words in a small box. A tag only describes an item, so nothing ha
 - **Also called:** keyword label (tag); filter chip, pill (chip)
 - **Good for:** Short filters, topics and labels
 - **Watch out:** Tags that look like buttons, and long sentences in a chip
+- **When not to use it:**
+  - There are many filters of different kinds. The chips become a wall that pushes the results out of view. Use instead: [Faceted search & filters](facets.md). See it happen: https://kindofui.vercel.app/patterns/tagchip#k-wrong
 - **Use something else when:**
   - People write their own labels: [Tag input](taginput.md)
   - The label shows a status or a number: [Badge](badge.md)

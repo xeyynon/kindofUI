@@ -47,6 +47,7 @@ body{margin:0;background:var(--k-bg);color:var(--k-fg);font:400 16px/1.6 Figtree
 .k-facts dd{margin:0;color:var(--k-muted);overflow-wrap:anywhere}
 .k-facts ul{margin:0;padding:0 0 0 20px}
 .k-facts li{margin:2px 0}
+.k-facts .k-not{margin:0 0 6px}
 .k-sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
 .k-code,.k-add{margin:0 0 20px}
 .k-ch{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:8px}
@@ -181,6 +182,30 @@ body{margin:0;background:var(--k-bg);color:var(--k-fg);font:400 16px/1.6 Figtree
 [data-roll]:focus-visible{outline:2px solid var(--ring,#3557e0);outline-offset:2px}
 .stage[data-roll]:focus-visible{outline-offset:-3px}
 </style>
+<style>
+.k-page .kw[hidden]{display:none}
+.kw>p{margin:0 0 12px}
+.kw,.k-demo,.kp{scroll-margin-top:12px}
+.kw-bar{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:12px}
+.kw-bar [aria-pressed="true"]{border-color:var(--k-fg);background:var(--k-fg);color:var(--k-bg)}
+.kw-st{box-sizing:border-box;max-width:380px;padding:16px;border:1px solid var(--k-line);border-radius:14px;background:var(--k-surface);font-size:15px;line-height:1.5;overflow-wrap:anywhere}
+.kw .kw-say{min-height:48px;margin:12px 0 0;font-weight:500}
+.kw-st *,.kw-st *::before{box-sizing:border-box}
+.kw-st h3,.kw-st p{min-width:0;margin:0;padding:0;border:0;list-style:none}
+.kw-st h3{margin:0 0 8px;font:600 17px/1.4 Figtree,system-ui,sans-serif}
+.kw-st p{margin:0 0 10px}
+.kw-l{padding:0;font-weight:500}
+.kw-l{display:block;margin:0 0 12px}
+.kw-st button,.kw-st input{font:inherit;color:inherit}
+.kw-l input{display:block;width:100%;min-height:44px;margin-top:4px;padding:9px 12px;border:1px solid var(--k-field);border-radius:8px;background:var(--k-surface);font-weight:400;font-size:16px}
+.kw-go{min-height:44px;padding:0 14px;border:1px solid var(--k-field);border-radius:8px;background:var(--k-surface);font-weight:500;cursor:pointer}
+.kw-st .kw-go{border-color:var(--k-fg);background:var(--k-fg);color:var(--k-surface);font-weight:600}
+.kw-st .kw-go+p{margin-top:12px}
+.kw-st :focus-visible,.kw-st:focus-visible{outline:2px solid var(--k-accent);outline-offset:2px}
+.kw-go[disabled]{opacity:.55;cursor:default}
+@media (pointer:coarse){.kw-bar .k-btn{min-height:44px}}
+@media (forced-colors:active){.kw-bar [aria-pressed="true"]{forced-color-adjust:none;background:Highlight;color:HighlightText}}
+</style>
 </head>
 <body>
 <div class="k-page">
@@ -202,9 +227,17 @@ body{margin:0;background:var(--k-bg);color:var(--k-fg);font:400 16px/1.6 Figtree
 <p class="kp-note">Do the task in version A and in version B. The page counts the characters that you must write again.</p>
 <div id="kp-box"></div>
 </section>
+<section class="kw" id="k-wrong" aria-labelledby="k-wrong-h" hidden>
+<h2 class="k-h" id="k-wrong-h">See it go wrong</h2>
+<p>There is nothing yet, and nothing failed.</p>
+<div class="kw-bar" role="group" aria-label="Version"><button type="button" class="k-btn" aria-pressed="true">Error</button><button type="button" class="k-btn" aria-pressed="false">Empty state</button></div>
+<div class="kw-st" role="group" tabindex="-1" aria-label="Example"></div>
+<p class="kw-say" role="status"></p>
+</section>
 <dl class="k-facts">
 <div><dt>Good for</dt><dd>Messages that say what went wrong and how to fix it.</dd></div>
 <div><dt>Watch out</dt><dd>Messages that blame the user, &quot;Something went wrong&quot;, and forms that lose the text after a failure.</dd></div>
+<div><dt>When not to use it</dt><dd><p class="k-not">There is nothing yet, and nothing failed. People press Try again, and it never helps. The page does not say how to start. Use instead: <a href="/patterns/empty">Empty states &amp; onboarding</a>. <a class="kw-see" href="/patterns/errors#k-wrong" aria-label="See it happen: There is nothing yet, and nothing failed">See it happen</a></p></dd></div>
 <div><dt>Use something else when</dt><dd><ul><li>One field is wrong, and people are still on the form: <a href="/patterns/validation">Inline form validation</a></li><li>People sent a long form, and several fields are wrong: <a href="/patterns/errsummary">Error summary on submit</a></li><li>There is nothing to show yet, and nothing failed: <a href="/patterns/empty">Empty states &amp; onboarding</a></li></ul></dd></div>
 <div><dt>Compared side by side</dt><dd><a href="/guides/empty-state-or-error">Empty state or error?</a></dd></div>
 <div><dt>Make it work for everyone</dt><dd><ul><li>Say in words what is wrong. A red border alone is not enough. WCAG 2.2, Use of Color (1.4.1) and Error Identification (3.3.1). The demo does this.</li><li>Use role=&quot;alert&quot; when people must act now, and role=&quot;status&quot; for a notice that can wait. WCAG 2.2, Status Messages (4.1.3). The demo does this.</li></ul></dd></div>
@@ -534,6 +567,32 @@ kp('.kp-bar').addEventListener('click', e => { const b = e.target.closest('butto
 next.addEventListener('click', () => { draw(next.dataset.to); st.focus({ preventScroll: true }); st.scrollIntoView({ block: 'nearest' }); });
 kp('.kp-show').addEventListener('click', () => { why(); draw(goodV); kp('.kp-say').textContent = `This is version ${goodV}, the better one. You can still do the task in both versions.`; kp('.kp-why').focus({ preventScroll: true }); });
 draw('A');
+})();
+</script>
+<script>
+(() => {
+const SCENE = { run(st, bad, H) {
+let n = 0; st.innerHTML = `<h3>Projects</h3>${bad ? '<p>We could not find any projects.</p><button type="button" class="kw-go">Try again</button>' : '<p>Here you keep the plans, photos and bills of each project.</p><button type="button" class="kw-go">Make your first project</button>'}`;
+H.q('button').onclick = () => { if (bad) n++; else { st.innerHTML = '<h3>New project</h3><label class="kw-l">Name<input autocomplete="off"></label>'; H.q('input').focus({ preventScroll: true }); } }; if (bad) H.q('button').click();
+return () => bad ? `You tried again ${n} ${n === 1 ? 'time' : 'times'}, and nothing changed. This person is new and has no projects, so nothing failed.` : H.q('input') ? 'One press, and the first project starts.' : 'The page says what comes here and how to start.';
+} };
+const land = {}, newTab = e => e.ctrlKey || e.metaKey || e.shiftKey, fonts = document.fonts.ready;
+{
+const sec = document.getElementById('k-wrong'), st = sec.querySelector('.kw-st'), line = sec.querySelector('.kw-say'), B = [...sec.querySelectorAll('.kw-bar button')]; let H, say;
+const tell = () => { const t = say?.(); if (t && line.textContent !== t) line.textContent = t; };
+const draw = bad => { H?.stop?.(); st.onclick = st.oninput = null; B.forEach((b, i) => { b.ariaPressed = !i === bad; });
+H = { q: s => st.querySelector(s), all: s => [...st.querySelectorAll(s)], say: tell,
+vis: (list, box = st) => { const b = box.getBoundingClientRect(); return list.filter(e => { const r = e.getBoundingClientRect(); return r.width && r.height && e.checkVisibility() && Math.max(b.top - r.top, r.bottom - b.bottom, b.left - r.left, r.right - b.right) <= 1; }).length; } };
+say = SCENE.run(st, bad, H); tell(); };
+sec.hidden = false; B.forEach((b, i) => b.addEventListener('click', () => draw(!i)));
+let wait = 0; const soon = () => { cancelAnimationFrame(wait); wait = requestAnimationFrame(tell); };
+['click', 'input', 'change', 'submit', 'keyup', 'scroll', 'toggle'].forEach(t => st.addEventListener(t, soon, true)); addEventListener('resize', soon); fonts.then(soon);
+draw(true); land['k-wrong'] = () => { draw(true); return [sec, st]; };
+}
+const go = () => { const f = land[location.hash.slice(1)]; if (!f) return; const [to, st] = f(); let mine = true; ['wheel', 'keydown', 'pointerdown'].forEach(t => addEventListener(t, () => { mine = false; }));
+const move = () => { if (mine) to.scrollIntoView({ behavior: 'instant' }); }, twice = () => { move(); requestAnimationFrame(move); }; move(); if (st) st.focus({ preventScroll: true }); addEventListener('load', twice); fonts.then(twice); };
+go(); addEventListener('hashchange', go);
+document.querySelector('.k-facts').addEventListener('click', e => { if (e.target.href === location.href && !newTab(e)) { e.preventDefault(); go(); } });
 })();
 </script>
 <script>

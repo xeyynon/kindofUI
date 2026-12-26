@@ -9,6 +9,8 @@ Compares groups by their middle value and by their spread. One average cannot sh
 - **Also called:** box and whisker chart
 - **Good for:** Waiting times, test scores and prices in several groups
 - **Watch out:** Groups with fewer than about ten values, because the dots themselves say more
+- **When not to use it:**
+  - The values can gather at two places. The box hides it. Two very different groups can have the same box. Use instead: [Histogram](histogram.md). See it happen: https://kindofui.vercel.app/patterns/boxplot#k-wrong
 - **Use something else when:**
   - You compare one number for each group: [Bar chart from zero](zerobase.md)
   - People need every value: [Sortable data table](datatable.md)

@@ -9,6 +9,8 @@ Three lines that open a hidden menu. This saves space on small screens. The demo
 - **Also called:** burger menu
 - **Good for:** Secondary links on small screens
 - **Watch out:** Main sections in the hidden menu, on phones and on desktop
+- **When not to use it:**
+  - There are only three to five main sections. They stay hidden until people press Menu, so each visit to a section needs one more press. Use instead: [Bottom tab bar](tabbar.md). See it happen: https://kindofui.vercel.app/patterns/hamburger#k-see
 - **Use something else when:**
   - There are 3 to 5 main sections that people use often: [Bottom tab bar](tabbar.md)
   - The screen has room for the links: [Top navbar (sticky header)](stickynav.md)

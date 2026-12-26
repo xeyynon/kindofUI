@@ -9,6 +9,8 @@ A small toolbar appears next to the text that a person selects. The tools are cl
 - **Also called:** bubble menu, floating toolbar, mini toolbar
 - **Good for:** Editors where people format or comment on short parts of text
 - **Watch out:** Tools that exist only here, because keyboard and touch users can miss them
+- **When not to use it:**
+  - People use the tools all the time. The tools are hidden until people select words, and they go away after each use. Use instead: [Toolbar](toolbar.md). See it happen: https://kindofui.vercel.app/patterns/bubblemenu#k-wrong
 - **Use something else when:**
   - People use the same tools all the time: [Toolbar](toolbar.md)
   - The action is for the whole page, not for some words: [Button](button.md)

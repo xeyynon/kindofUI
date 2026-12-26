@@ -1,0 +1,18 @@
+/* Two products in a row on a phone, three on a tablet, five on a computer */
+.s-btt { height: 540px; }
+.s-btt .scr { padding: 20px 16px; }
+.s-btt h5 { margin-bottom: 16px; font-size: 24px; }
+.s-btt .gr { grid-template-columns: 1fr 1fr; gap: 12px; }
+.s-btt .gr div { padding: 12px; font-size: 14px; }
+.s-btt .up { width: 48px; height: 48px; font-size: 20px; }
+.s-btt .hint { font-size: 12px; }
+@media (min-width:700px) {
+  .s-btt .scr { padding: 28px; }
+  .s-btt .gr { grid-template-columns: repeat(3,1fr); gap: 16px; }
+}
+@media (min-width:1100px) {
+  .s-btt { height: 600px; }
+  .s-btt .scr { padding: 40px 56px; }
+  .s-btt h5 { font-size: 32px; }
+  .s-btt .gr { grid-template-columns: repeat(5,1fr); gap: 20px; }
+}

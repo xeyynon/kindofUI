@@ -47,6 +47,7 @@ body{margin:0;background:var(--k-bg);color:var(--k-fg);font:400 16px/1.6 Figtree
 .k-facts dd{margin:0;color:var(--k-muted);overflow-wrap:anywhere}
 .k-facts ul{margin:0;padding:0 0 0 20px}
 .k-facts li{margin:2px 0}
+.k-facts .k-not{margin:0 0 6px}
 .k-sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
 .k-code,.k-add{margin:0 0 20px}
 .k-ch{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:8px}
@@ -194,6 +195,33 @@ body{margin:0;background:var(--k-bg);color:var(--k-fg);font:400 16px/1.6 Figtree
 [data-roll]:focus-visible{outline:2px solid var(--ring,#3557e0);outline-offset:2px}
 .stage[data-roll]:focus-visible{outline-offset:-3px}
 </style>
+<style>
+.k-page .kw[hidden]{display:none}
+.kw>p{margin:0 0 12px}
+.kw,.k-demo,.kp{scroll-margin-top:12px}
+.kw-bar{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:12px}
+.kw-bar [aria-pressed="true"]{border-color:var(--k-fg);background:var(--k-fg);color:var(--k-bg)}
+.kw-st{box-sizing:border-box;max-width:380px;padding:16px;border:1px solid var(--k-line);border-radius:14px;background:var(--k-surface);font-size:15px;line-height:1.5;overflow-wrap:anywhere}
+.kw .kw-say{min-height:48px;margin:12px 0 0;font-weight:500}
+.kw-st *,.kw-st *::before{box-sizing:border-box}
+.kw-st h3,.kw-st p{min-width:0;margin:0;padding:0;border:0;list-style:none}
+.kw-st h3{margin:0 0 8px;font:600 17px/1.4 Figtree,system-ui,sans-serif}
+.kw-st p{margin:0 0 10px}
+.kw-st button{font:inherit;color:inherit}
+.kw-st :focus-visible,.kw-st:focus-visible{outline:2px solid var(--k-accent);outline-offset:2px}
+.kw-st table{width:100%;border-collapse:collapse;text-align:left}
+.kw-st th,.kw-st td{padding:9px 8px 9px 0;border-bottom:1px solid var(--k-line);font-weight:400;overflow-wrap:normal}
+.kw-st thead th{font-size:14px;color:var(--k-muted)}
+.kw-b1{display:block;background:var(--k-fg)}
+.kw-hb{display:flex;align-items:center;gap:0;height:40px;white-space:nowrap}
+.kw-hb span{flex:none;width:64px}
+.kw-hb i{flex:none;height:22px}
+.kw-hb .kw-b1:nth-child(2){margin-right:8px}
+.kw-ends{display:flex;justify-content:space-between;font-size:14px}
+.kw-hb+.kw-ends{margin-left:64px;padding-right:20px}
+@media (pointer:coarse){.kw-bar .k-btn{min-height:44px}}
+@media (forced-colors:active){.kw-bar [aria-pressed="true"]{forced-color-adjust:none;background:Highlight;color:HighlightText}}
+</style>
 </head>
 <body>
 <div class="k-page">
@@ -213,10 +241,18 @@ body{margin:0;background:var(--k-bg);color:var(--k-fg);font:400 16px/1.6 Figtree
   </div>
 
 </div>
+<section class="kw" id="k-wrong" aria-labelledby="k-wrong-h" hidden>
+<h2 class="k-h" id="k-wrong-h">See it go wrong</h2>
+<p>People need the exact numbers, such as amounts to pay.</p>
+<div class="kw-bar" role="group" aria-label="Version"><button type="button" class="k-btn" aria-pressed="true">Bar chart</button><button type="button" class="k-btn" aria-pressed="false">Table</button></div>
+<div class="kw-st" role="group" tabindex="-1" aria-label="Example"></div>
+<p class="kw-say" role="status"></p>
+</section>
 <dl class="k-facts">
 <div><dt>Also called</dt><dd>bar graph, column chart, clustered bar chart, grouped bar chart.</dd></div>
 <div><dt>Good for</dt><dd>Amounts of a few things, such as products, teams or months.</dd></div>
 <div><dt>Watch out</dt><dd>Bars that do not start at zero, and a long list in no order.</dd></div>
+<div><dt>When not to use it</dt><dd><p class="k-not">People need the exact numbers, such as amounts to pay. The bars look almost the same, and nobody can read an exact amount from them. Use instead: <a href="/patterns/datatable">Sortable data table</a>. <a class="kw-see" href="/patterns/barchart#k-wrong" aria-label="See it happen: People need the exact numbers, such as amounts to pay">See it happen</a></p></dd></div>
 <div><dt>Use something else when</dt><dd><ul><li>The values change over time, and there are many dates: <a href="/patterns/linechart">Line chart</a></li><li>The parts of a total matter too: <a href="/patterns/stackedbar">Stacked bar chart</a></li><li>People need the exact numbers: <a href="/patterns/datatable">Sortable data table</a></li></ul></dd></div>
 <div><dt>Make it work for everyone</dt><dd><ul><li>Give each bar a name with its value, so that screen readers read &quot;Green tea: 210 cups&quot;. WCAG 2.2, Non-text Content (1.1.1). The demo does this.</li><li>Let people go from bar to bar with the arrow keys. A value that shows only under the mouse is lost for others. WCAG 2.2, Keyboard (2.1.1). The demo does this.</li></ul></dd></div>
 <div><dt>Seen in</dt><dd>reports, shop dashboards, survey results.</dd></div>
@@ -743,6 +779,32 @@ function rollKeys(stages) {
   return check;
 }
 window.kuiRolls = rollKeys([st]);
+})();
+</script>
+<script>
+(() => {
+const SCENE = { run(st, bad, H) {
+const V = [['Asha', 11840], ['Ravi', 11790], ['Meera', 11865], ['Imran', 11810]], rs = n => '₹' + n.toLocaleString('en');
+st.innerHTML = `<h3>What do we pay each person?</h3>${bad ? V.map(v => `<div class="kw-hb"><span>${v[0]}</span><i class="kw-b1" style="width:${v[1] / 160}%"></i></div>`).join('') + '<p class="kw-ends"><span>₹0</span><span>₹12,000</span></p>' : `<table><thead><tr><th scope="col">Name</th><th scope="col">Pay</th></tr></thead><tbody>${V.map(v => `<tr><td>${v[0]}</td><td>${rs(v[1])}</td></tr>`).join('')}</tbody></table>`}`;
+return () => { if (!bad) return `${V.length} exact amounts are in view.`; const w = H.all('.kw-b1').map(x => x.getBoundingClientRect().width); return `The bars differ by ${(Math.max(...w) - Math.min(...w)).toFixed(1)} pixels, and 0 of the ${V.length} amounts can be read. Nobody can pay from this.`; };
+} };
+const land = {}, newTab = e => e.ctrlKey || e.metaKey || e.shiftKey, fonts = document.fonts.ready;
+{
+const sec = document.getElementById('k-wrong'), st = sec.querySelector('.kw-st'), line = sec.querySelector('.kw-say'), B = [...sec.querySelectorAll('.kw-bar button')]; let H, say;
+const tell = () => { const t = say?.(); if (t && line.textContent !== t) line.textContent = t; };
+const draw = bad => { H?.stop?.(); st.onclick = st.oninput = null; B.forEach((b, i) => { b.ariaPressed = !i === bad; });
+H = { q: s => st.querySelector(s), all: s => [...st.querySelectorAll(s)], say: tell,
+vis: (list, box = st) => { const b = box.getBoundingClientRect(); return list.filter(e => { const r = e.getBoundingClientRect(); return r.width && r.height && e.checkVisibility() && Math.max(b.top - r.top, r.bottom - b.bottom, b.left - r.left, r.right - b.right) <= 1; }).length; } };
+say = SCENE.run(st, bad, H); tell(); };
+sec.hidden = false; B.forEach((b, i) => b.addEventListener('click', () => draw(!i)));
+let wait = 0; const soon = () => { cancelAnimationFrame(wait); wait = requestAnimationFrame(tell); };
+['click', 'input', 'change', 'submit', 'keyup', 'scroll', 'toggle'].forEach(t => st.addEventListener(t, soon, true)); addEventListener('resize', soon); fonts.then(soon);
+draw(true); land['k-wrong'] = () => { draw(true); return [sec, st]; };
+}
+const go = () => { const f = land[location.hash.slice(1)]; if (!f) return; const [to, st] = f(); let mine = true; ['wheel', 'keydown', 'pointerdown'].forEach(t => addEventListener(t, () => { mine = false; }));
+const move = () => { if (mine) to.scrollIntoView({ behavior: 'instant' }); }, twice = () => { move(); requestAnimationFrame(move); }; move(); if (st) st.focus({ preventScroll: true }); addEventListener('load', twice); fonts.then(twice); };
+go(); addEventListener('hashchange', go);
+document.querySelector('.k-facts').addEventListener('click', e => { if (e.target.href === location.href && !newTab(e)) { e.preventDefault(); go(); } });
 })();
 </script>
 <script>

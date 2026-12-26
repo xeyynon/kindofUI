@@ -1,0 +1,23 @@
+/* Phone: the menu covers most of the page. Tablet: it covers one side. Computer: there is room for all links, so the button goes and the links stand in the bar. */
+.s-ham { height: 568px; }
+.s-ham .phone { width: 100%; height: 100%; border: 0; border-radius: 0; font-size: 16px; }
+.s-ham .top { height: 57px; padding: 0 14px; }
+.s-ham .drawer { top: 57px; gap: 22px; padding: 24px; font-size: 18px; }
+.s-ham .cnt { gap: 14px; padding: 20px; }
+.s-ham .cnt .ln { height: 10px; }
+.s-ham .cnt>div:not(.ln) { height: 200px !important; }
+@media (min-width:700px) {
+  .s-ham { height: 560px; }
+  .s-ham .top { padding: 0 24px; }
+  .s-ham .drawer { width: 300px; }
+  .s-ham .cnt { padding: 32px 24px; }
+  .s-ham .cnt>div:not(.ln) { height: 280px !important; }
+}
+@media (min-width:1100px) {
+  .s-ham { height: 600px; }
+  .s-ham .top { height: 72px; padding: 0 64px; }
+  .s-ham .top b { font-size: 22px; }
+  .s-ham .hb { display: none; }
+  .s-ham .drawer,.s-ham .drawer:dir(rtl) { --ring: #3557e0; inset: 0 auto auto; inset-inline-end: 64px; display: flex; align-items: center; gap: 36px; width: auto; height: 72px; padding: 0; background: none; color: #1b1d22; font-size: 16px; transform: none; visibility: visible; }
+  .s-ham .cnt { max-width: 860px; margin: 0 auto; padding: 56px 0; }
+}

@@ -20,7 +20,7 @@
 .kui-sidedoc .hd { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
 .kui-sidedoc textarea { height: 32px; min-width: 0; border: 1px solid #868e9c; border-radius: 7px; padding: 0 10px; font: 13px var(--body); color: #1f2430; background: #fff; width: 100%; }
 .kui-sidedoc .ch { display: grid; gap: 8px; align-content: start; justify-items: start; overflow-wrap: anywhere; }
-.kui-sidedoc .b { white-space: normal; text-align: left; }
+.kui-sidedoc .b { white-space: normal; text-align: start; }
 .kui-sidedoc .hd { min-height: 30px; margin-bottom: 6px; font-weight: 600; }
 .kui-sidedoc textarea { height: 176px; padding: 8px 10px; resize: none; font: 12.5px/1.5 var(--body); }
 .kui-sidedoc.ask textarea { height: 102px; }

@@ -8,6 +8,8 @@ A row of app icons with a mark under running apps. On macOS, the icons can grow 
 
 - **Good for:** Quick launch of favorite apps or tools
 - **Watch out:** Deep navigation with many levels
+- **When not to use it:**
+  - People do not know the pictures yet. The names only show when people point at a picture, so they must try one after the other. Use instead: [Navigation rail](navrail.md). See it happen: https://kindofui.vercel.app/patterns/dock#k-wrong
 - **Use something else when:**
   - People move through many levels: [Sidebar / drawer](sidebar.md)
   - People need words to know the places: [Navigation rail](navrail.md)

@@ -9,6 +9,8 @@ It asks if the site can use cookies that it does not need to work. Accept and Re
 - **Also called:** cookie consent, cookie notice
 - **Good for:** Sites that count visits or show ads with cookies
 - **Watch out:** Sites that only set cookies they need to work, because a page about cookies is enough
+- **When not to use it:**
+  - The site only sets cookies that it needs to work. The question covers a part of the page, and both answers do the same. Use instead: [Banner](banner.md). See it happen: https://kindofui.vercel.app/patterns/cookies#k-wrong
 - **Use something else when:**
   - The message is about the site, and nobody must choose: [Banner](banner.md)
   - People set many options: [Settings page](settings.md)

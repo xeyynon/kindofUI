@@ -63,7 +63,7 @@
 .s-aidc{display:grid;grid-template:auto 1fr auto/minmax(0,2fr) minmax(0,3fr);gap:8px 12px}
 .s-aidc .bad{grid-area:3/1/auto/-1}
 .s-aidc .ch{display:grid;gap:8px;align-content:start;justify-items:start;overflow-wrap:anywhere}
-.s-aidc .b{white-space:normal;text-align:left}
+.s-aidc .b{white-space:normal;text-align:start}
 .s-aidc .hd{min-height:30px;margin-bottom:6px;font-weight:600}
 .s-aidc textarea{height:176px;padding:8px 10px;resize:none;font:12.5px/1.5 var(--body)}
 .s-aidc.ask textarea{height:102px}

@@ -47,6 +47,7 @@ body{margin:0;background:var(--k-bg);color:var(--k-fg);font:400 16px/1.6 Figtree
 .k-facts dd{margin:0;color:var(--k-muted);overflow-wrap:anywhere}
 .k-facts ul{margin:0;padding:0 0 0 20px}
 .k-facts li{margin:2px 0}
+.k-facts .k-not{margin:0 0 6px}
 .k-sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
 .k-code,.k-add{margin:0 0 20px}
 .k-ch{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:8px}
@@ -173,6 +174,42 @@ div.state-bones i:first-child{width:52%}div.state-bones i{width:18%}
 [data-roll]:focus-visible{outline:2px solid var(--ring,#3557e0);outline-offset:2px}
 .stage[data-roll]:focus-visible{outline-offset:-3px}
 </style>
+<style>
+.k-page .kw[hidden]{display:none}
+.kw>p{margin:0 0 12px}
+.kw,.k-demo,.kp{scroll-margin-top:12px}
+.kw-bar{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:12px}
+.kw-bar [aria-pressed="true"]{border-color:var(--k-fg);background:var(--k-fg);color:var(--k-bg)}
+.kw-st{box-sizing:border-box;max-width:380px;padding:16px;border:1px solid var(--k-line);border-radius:14px;background:var(--k-surface);font-size:15px;line-height:1.5;overflow-wrap:anywhere}
+.kw .kw-say{min-height:48px;margin:12px 0 0;font-weight:500}
+.kw-st *,.kw-st *::before{box-sizing:border-box}
+.kw-st h3,.kw-st p,.kw-st ul{min-width:0;margin:0;padding:0;border:0;list-style:none}
+.kw-st h3{margin:0 0 8px;font:600 17px/1.4 Figtree,system-ui,sans-serif}
+.kw-st p{margin:0 0 10px}
+.kw-l{padding:0;font-weight:500}
+.kw-l{display:block;margin:0 0 12px}
+.kw-st button,.kw-st textarea{font:inherit;color:inherit}
+.kw-l textarea{display:block;width:100%;min-height:44px;margin-top:4px;padding:9px 12px;border:1px solid var(--k-field);border-radius:8px;background:var(--k-surface);font-weight:400;font-size:16px}
+.kw-l textarea{resize:vertical}
+.kw-st .kw-err{margin:-8px 0 12px;font-size:14px;color:light-dark(#b42318,#ff9d92)}
+.kw-b,.kw-go{min-height:44px;padding:0 14px;border:1px solid var(--k-field);border-radius:8px;background:var(--k-surface);font-weight:500;cursor:pointer}
+.kw-st .kw-go{border-color:var(--k-fg);background:var(--k-fg);color:var(--k-surface);font-weight:600}
+.kw-st .kw-go+p{margin-top:12px}
+.kw-st :focus-visible,.kw-st:focus-visible{outline:2px solid var(--k-accent);outline-offset:2px}
+.kw-line li{padding:9px 0;border-bottom:1px solid var(--k-line)}
+.kw-line:empty{display:none}
+.kw-row{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:0 0 10px}
+.kw-line .kw-row{margin:0}
+.kw-line+.kw-row,.kw-line+.kw-go{margin-top:12px}
+.kw-row .kw-l{flex:1;margin:0}
+.kw-l+.kw-b{align-self:end}
+.kw-row h3{margin:0}
+.kw-go[disabled]{opacity:.55;cursor:default}
+.kw-go+.kw-m{min-height:24px}
+.kw-row .kw-b{flex:none}
+@media (pointer:coarse){.kw-bar .k-btn{min-height:44px}}
+@media (forced-colors:active){.kw-bar [aria-pressed="true"]{forced-color-adjust:none;background:Highlight;color:HighlightText}}
+</style>
 </head>
 <body>
 <div class="k-page">
@@ -194,9 +231,17 @@ div.state-bones i:first-child{width:52%}div.state-bones i{width:18%}
   </div>
 
 </div>
+<section class="kw" id="k-wrong" aria-labelledby="k-wrong-h" hidden>
+<h2 class="k-h" id="k-wrong-h">See it go wrong</h2>
+<p>The message is about the thing that people do at this moment.</p>
+<div class="kw-bar" role="group" aria-label="Version"><button type="button" class="k-btn" aria-pressed="true">Notification list</button><button type="button" class="k-btn" aria-pressed="false">Inline message</button></div>
+<div class="kw-st" role="group" tabindex="-1" aria-label="Example"></div>
+<p class="kw-say" role="status"></p>
+</section>
 <dl class="k-facts">
 <div><dt>Good for</dt><dd>Updates people need to act on.</dd></div>
 <div><dt>Watch out</dt><dd>Marketing noise, and alerts during quiet hours.</dd></div>
+<div><dt>When not to use it</dt><dd><p class="k-not">The message is about the thing that people do at this moment. It waits in a list that is closed. At the button, nothing says that the save failed. Use instead: <a href="/patterns/inlinestatus">Inline message vs toast</a>. <a class="kw-see" href="/patterns/notifications#k-wrong" aria-label="See it happen: The message is about the thing that people do at this moment">See it happen</a></p></dd></div>
 <div><dt>Use something else when</dt><dd><ul><li>The message is about the thing that people do now: <a href="/patterns/inlinestatus">Inline message vs toast</a></li><li>A number or a status is enough: <a href="/patterns/badge">Badge</a></li></ul></dd></div>
 <div><dt>Compared side by side</dt><dd><a href="/guides/notification-center-or-badge">Notification center or badge?</a>, <a href="/guides/toast-or-notification-center">Toast or notification center?</a></dd></div>
 <div><dt>Make it work for everyone</dt><dd><ul><li>Put the number of unread messages in the name of the bell. WCAG 2.2, Name, Role, Value (4.1.2). The demo does this.</li><li>Mark each unread message with a word too. A tint and a dot say nothing to screen readers. WCAG 2.2, Info and Relationships (1.3.1). The demo does this.</li></ul></dd></div>
@@ -648,6 +693,33 @@ function rollKeys(stages) {
   return check;
 }
 window.kuiRolls = rollKeys([st]);
+})();
+</script>
+<script>
+(() => {
+const SCENE = { run(st, bad, H) {
+const m = 'Your note is not saved. The connection is down.';
+st.innerHTML = `<div class="kw-row"><h3>Note for the painter</h3>${bad ? '<button type="button" class="kw-b" aria-expanded="false">Messages (1)</button>' : ''}</div>${bad ? `<ul class="kw-line" hidden><li class="kw-m">${m}</li></ul>` : ''}<label class="kw-l">Your note<textarea rows="3">Use the white paint from the blue shelf.</textarea></label>${bad ? '' : `<p class="kw-err kw-m">${m}</p>`}<button type="button" class="kw-go">Save</button>`;
+if (bad) H.q('button').onclick = e => { const u = H.q('ul'); u.hidden = !u.hidden; e.currentTarget.ariaExpanded = !u.hidden; };
+return () => H.vis([H.q('.kw-m')]) ? bad ? 'It took a press on Messages to learn that the note is not saved.' : 'Save failed, and the button has the message next to it.' : 'Save was pressed, and it failed. Nothing near the button says so.';
+} };
+const land = {}, newTab = e => e.ctrlKey || e.metaKey || e.shiftKey, fonts = document.fonts.ready;
+{
+const sec = document.getElementById('k-wrong'), st = sec.querySelector('.kw-st'), line = sec.querySelector('.kw-say'), B = [...sec.querySelectorAll('.kw-bar button')]; let H, say;
+const tell = () => { const t = say?.(); if (t && line.textContent !== t) line.textContent = t; };
+const draw = bad => { H?.stop?.(); st.onclick = st.oninput = null; B.forEach((b, i) => { b.ariaPressed = !i === bad; });
+H = { q: s => st.querySelector(s), all: s => [...st.querySelectorAll(s)], say: tell,
+vis: (list, box = st) => { const b = box.getBoundingClientRect(); return list.filter(e => { const r = e.getBoundingClientRect(); return r.width && r.height && e.checkVisibility() && Math.max(b.top - r.top, r.bottom - b.bottom, b.left - r.left, r.right - b.right) <= 1; }).length; } };
+say = SCENE.run(st, bad, H); tell(); };
+sec.hidden = false; B.forEach((b, i) => b.addEventListener('click', () => draw(!i)));
+let wait = 0; const soon = () => { cancelAnimationFrame(wait); wait = requestAnimationFrame(tell); };
+['click', 'input', 'change', 'submit', 'keyup', 'scroll', 'toggle'].forEach(t => st.addEventListener(t, soon, true)); addEventListener('resize', soon); fonts.then(soon);
+draw(true); land['k-wrong'] = () => { draw(true); return [sec, st]; };
+}
+const go = () => { const f = land[location.hash.slice(1)]; if (!f) return; const [to, st] = f(); let mine = true; ['wheel', 'keydown', 'pointerdown'].forEach(t => addEventListener(t, () => { mine = false; }));
+const move = () => { if (mine) to.scrollIntoView({ behavior: 'instant' }); }, twice = () => { move(); requestAnimationFrame(move); }; move(); if (st) st.focus({ preventScroll: true }); addEventListener('load', twice); fonts.then(twice); };
+go(); addEventListener('hashchange', go);
+document.querySelector('.k-facts').addEventListener('click', e => { if (e.target.href === location.href && !newTab(e)) { e.preventDefault(); go(); } });
 })();
 </script>
 <script>

@@ -47,6 +47,7 @@ body{margin:0;background:var(--k-bg);color:var(--k-fg);font:400 16px/1.6 Figtree
 .k-facts dd{margin:0;color:var(--k-muted);overflow-wrap:anywhere}
 .k-facts ul{margin:0;padding:0 0 0 20px}
 .k-facts li{margin:2px 0}
+.k-facts .k-not{margin:0 0 6px}
 .k-sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
 .k-code,.k-add{margin:0 0 20px}
 .k-ch{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:8px}
@@ -104,7 +105,7 @@ body{margin:0;background:var(--k-bg);color:var(--k-fg);font:400 16px/1.6 Figtree
 .s-inf { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; padding: 12px; background: #f3f4f7; font-size: 11px; color: #2b3040; }
 .s-inf .col { display: grid; grid-template-rows: auto 1fr auto; gap: 6px; min-height: 0; }
 .s-inf .lbl { font: 10px var(--mono); color: #6e6e6e; text-transform: uppercase; }
-.s-inf .feed { overflow-y: auto; display: grid; gap: 5px; align-content: start; padding-right: 2px; }
+.s-inf .feed { overflow-y: auto; display: grid; gap: 5px; align-content: start; padding-inline-end: 2px; }
 .s-inf .it { background: #fff; border: 1px solid #e3e6ec; border-radius: 6px; padding: 7px 8px; }
 .s-inf .ld { text-align: center; color: #6e6e6e; padding: 4px; }
 .s-inf .pg { display: flex; gap: 4px; justify-content: center; }
@@ -168,6 +169,52 @@ div.state-bones i:first-child{width:52%}div.state-bones i{width:18%}
 [data-roll]:focus-visible{outline:2px solid var(--ring,#3557e0);outline-offset:2px}
 .stage[data-roll]:focus-visible{outline-offset:-3px}
 </style>
+<style>
+.k-wd[hidden],.k-wd [hidden]{display:none}
+.k-wd p{margin:0 0 16px;color:var(--k-muted)}
+.k-wd .k-pick{margin-bottom:12px}
+.k-wd figure{margin:0 0 24px}
+.k-wd figcaption{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:4px 12px;min-height:36px;margin-bottom:8px;font-size:14px;color:var(--k-muted)}
+.k-wd b{font-weight:600;color:var(--k-fg)}
+.k-wd .k-btn[aria-pressed="true"]{background:var(--k-fg);border-color:var(--k-fg);color:var(--k-bg)}
+.k-box{box-sizing:border-box;width:fit-content;max-width:100%;overflow:hidden;border:1px solid var(--k-line);border-radius:10px;background:var(--k-surface)}
+.k-box[tabindex="0"]{overflow-x:auto}
+.k-box:focus-visible{outline:2px solid var(--k-accent);outline-offset:2px}
+.k-box div{overflow:hidden}
+.k-box iframe{display:block;border:0;background:#fff;color-scheme:light;transform-origin:0 0}
+@media (min-width:800px){.k-wd figure:nth-of-type(2){margin-inline:-5px}.k-wd figure:nth-of-type(2) figcaption{margin-inline:5px}}
+@media (max-width:360px){.k-wd figure{margin-inline:-16px}.k-wd figcaption{margin-inline:16px}.k-box{border-inline:0;border-radius:0}}
+</style>
+<style>
+.k-page .kw[hidden]{display:none}
+.kw>p{margin:0 0 12px}
+.kw,.k-demo,.kp{scroll-margin-top:12px}
+.kw-bar{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:12px}
+.kw-bar [aria-pressed="true"]{border-color:var(--k-fg);background:var(--k-fg);color:var(--k-bg)}
+.kw-st{box-sizing:border-box;max-width:380px;padding:16px;border:1px solid var(--k-line);border-radius:14px;background:var(--k-surface);font-size:15px;line-height:1.5;overflow-wrap:anywhere}
+.kw .kw-say{min-height:48px;margin:12px 0 0;font-weight:500}
+.kw-st *,.kw-st *::before{box-sizing:border-box}
+.kw-st h3,.kw-st p,.kw-st ul{min-width:0;margin:0;padding:0;border:0;list-style:none}
+.kw-st h3{margin:0 0 8px;font:600 17px/1.4 Figtree,system-ui,sans-serif}
+.kw-st p{margin:0 0 10px}
+.kw-l{padding:0;font-weight:500}
+.kw-l{display:block;margin:0 0 12px}
+.kw-st button,.kw-st input{font:inherit;color:inherit}
+.kw-l input{display:block;width:100%;min-height:44px;margin-top:4px;padding:9px 12px;border:1px solid var(--k-field);border-radius:8px;background:var(--k-surface);font-weight:400;font-size:16px}
+.kw-b{min-height:44px;padding:0 14px;border:1px solid var(--k-field);border-radius:8px;background:var(--k-surface);font-weight:500;cursor:pointer}
+.kw-st :focus-visible,.kw-st:focus-visible{outline:2px solid var(--k-accent);outline-offset:2px}
+.kw-line li{padding:9px 0;border-bottom:1px solid var(--k-line)}
+.kw-line:empty{display:none}
+.kw-row{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:0 0 10px}
+.kw-line .kw-row{margin:0}
+.kw-line+.kw-row{margin-top:12px}
+.kw-row .kw-l{flex:1;margin:0}
+.kw-l+.kw-b{align-self:end}
+.kw-row h3{margin:0}
+.kw-row .kw-b{flex:none}
+@media (pointer:coarse){.kw-bar .k-btn{min-height:44px}}
+@media (forced-colors:active){.kw-bar [aria-pressed="true"]{forced-color-adjust:none;background:Highlight;color:HighlightText}}
+</style>
 </head>
 <body>
 <div class="k-page">
@@ -183,10 +230,24 @@ div.state-bones i:first-child{width:52%}div.state-bones i{width:18%}
   </div>
 
 </div>
+<section class="k-wd" id="k-wd" aria-labelledby="k-wd-h" hidden>
+<h2 class="k-h" id="k-wd-h">At three widths</h2>
+<p>The working demo in three frames. Each frame is a real window, so the width rules of the code act as on a phone, a tablet and a computer. The frames also use the <a href="#k-wd-css">CSS for each screen size</a>.</p>
+<fieldset class="k-pick"><legend>Direction</legend><label><input type="radio" name="k-dir" value="ltr" autocomplete="off" checked><span>Left to right</span></label><label><input type="radio" name="k-dir" value="rtl" autocomplete="off"><span>Right to left</span></label></fieldset>
+<p class="k-turn" role="status" hidden>The words stay English. Only the direction changes. Each English line keeps its reading order here. On your own page, put English lines in a bdi element for that.</p>
+</section>
+<section class="kw" id="k-wrong" aria-labelledby="k-wrong-h" hidden>
+<h2 class="k-h" id="k-wrong-h">See it go wrong: pagination</h2>
+<p>People look for one item that they know.</p>
+<div class="kw-bar" role="group" aria-label="Version"><button type="button" class="k-btn" aria-pressed="true">Pagination</button><button type="button" class="k-btn" aria-pressed="false">Search</button></div>
+<div class="kw-st" role="group" tabindex="-1" aria-label="Example"></div>
+<p class="kw-say" role="status"></p>
+</section>
 <dl class="k-facts">
 <div><dt>Also called</dt><dd>endless scroll.</dd></div>
 <div><dt>Good for</dt><dd>Casual feeds that people browse.</dd></div>
 <div><dt>Watch out</dt><dd>Search results or anything people return to.</dd></div>
+<div><dt>When not to use it</dt><dd><p class="k-not">Pagination: People look for one item that they know. Nothing says on which page it is. People press Next again and again. Use instead: <a href="/patterns/searchfirst">Search-first navigation</a>. <a class="kw-see" href="/patterns/infinite#k-wrong" aria-label="See it happen: People look for one item that they know">See it happen</a></p></dd></div>
 <div><dt>Use something else when</dt><dd><ul><li>People look for one item that they know: <a href="/patterns/searchfirst">Search-first navigation</a></li><li>People narrow a large set of results: <a href="/patterns/facets">Faceted search &amp; filters</a></li></ul></dd></div>
 <div><dt>Make it work for everyone</dt><dd><ul><li>Mark the current page number with aria-current. Name the arrows &quot;Previous page&quot; and &quot;Next page&quot;. WCAG 2.2, Name, Role, Value (4.1.2). The demo does this.</li><li>In an endless feed, give each item its place in the feed with aria-posinset. ARIA APG, Feed. The demo does this.</li><li>Put important links above an endless list, not only in the footer. People may never reach the footer.</li></ul></dd></div>
 <div><dt>Seen in</dt><dd>Instagram and X feeds (infinite), Google results and Amazon (pages).</dd></div>
@@ -263,7 +324,7 @@ States to build. In each one, the first part must stay on the screen, and the se
 .s-inf { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; padding: 12px; background: #f3f4f7; font-size: 11px; color: #2b3040; }
 .s-inf .col { display: grid; grid-template-rows: auto 1fr auto; gap: 6px; min-height: 0; }
 .s-inf .lbl { font: 10px var(--mono); color: #6e6e6e; text-transform: uppercase; }
-.s-inf .feed { overflow-y: auto; display: grid; gap: 5px; align-content: start; padding-right: 2px; }
+.s-inf .feed { overflow-y: auto; display: grid; gap: 5px; align-content: start; padding-inline-end: 2px; }
 .s-inf .it { background: #fff; border: 1px solid #e3e6ec; border-radius: 6px; padding: 7px 8px; }
 .s-inf .ld { text-align: center; color: #6e6e6e; padding: 4px; }
 .s-inf .pg { display: flex; gap: 4px; justify-content: center; }
@@ -380,6 +441,29 @@ const states = {
 };
 stateMenu(document.querySelector('.s-inf'), states);
 })();</code></pre></div>
+</details>
+<details class="k-more" id="k-wd-css"><summary>Add the layout for each screen size</summary>
+<p>The code above shows the demo in a small box. Put this after the CSS, and the demo fills a phone, a tablet or a computer, as in the three frames.</p>
+<div class="k-add"><div class="k-ch"><h3>CSS for each screen size</h3><button type="button" class="k-btn" data-k-copy aria-label="Copy CSS for each screen size">Copy</button></div><pre tabindex="0" role="region" aria-label="CSS for each screen size"><code>/* Phone: one list under the other. Tablet and computer: side by side. */
+.s-inf { height: auto; grid-template-columns: minmax(0,1fr); gap: 28px; padding: 16px; font-size: 15px; }
+.s-inf .col { gap: 10px; }
+.s-inf .lbl { font-size: 13px; }
+.s-inf .feed { gap: 8px; }
+.s-inf #inf-feed { height: 250px; }
+.s-inf .it { padding: 12px 14px; }
+.s-inf .pg { gap: 8px; }
+.s-inf .pg button { min-width: 40px; height: 40px; font-size: 15px; }
+@media (min-width:700px) {
+  .s-inf { grid-template-columns: 1fr 1fr; padding: 24px; }
+  .s-inf #inf-feed { height: 330px; }
+  .s-inf .it { padding: 18px 16px; }
+}
+@media (min-width:1100px) {
+  .s-inf { gap: 48px; padding: 48px 80px; font-size: 17px; }
+  .s-inf .lbl { font-size: 14px; }
+  .s-inf #inf-feed { height: 440px; }
+  .s-inf .it { padding: 24px; }
+}</code></pre></div>
 </details>
 </div>
 <div data-k-fw="React" hidden>
@@ -520,7 +604,7 @@ export function Pagination({ label, page, pages, onPageChange, texts, className 
 .kui-infinite, .kui-infinite *, .kui-infinite *::before, .kui-infinite *::after { box-sizing: border-box; }
 .kui-infinite button { font: inherit; cursor: pointer; }
 .kui-infinite.col { display: grid; gap: 6px; min-height: 0; grid-template-rows: 1fr auto; }
-.kui-infinite .feed { overflow-y: auto; display: grid; gap: 5px; align-content: start; padding-right: 2px; }
+.kui-infinite .feed { overflow-y: auto; display: grid; gap: 5px; align-content: start; padding-inline-end: 2px; }
 .kui-infinite .it { border: 1px solid #e3e6ec; border-radius: 6px; padding: 7px 8px; background: #fff; }
 .kui-infinite .ld { text-align: center; color: #6e6e6e; padding: 4px; }
 .kui-infinite.pg { display: flex; gap: 4px; justify-content: center; flex-wrap: wrap; align-items: center; margin-top: 8px; }
@@ -680,6 +764,35 @@ function rollKeys(stages) {
   return check;
 }
 window.kuiRolls = rollKeys([st]);
+})();
+</script>
+<script src="/patterns/widths.js" defer></script>
+<script>
+(() => {
+const SCENE = { run(st, bad, H) {
+const top = 4640, want = 4417, per = 5, last = 60, home = Math.floor((top - want) / per) + 1; let at = 1;
+st.innerHTML = `<h3>Find order ${want}</h3>${bad ? '' : `<label class="kw-l">Order number<input inputmode="numeric" autocomplete="off" value="${want}"></label>`}<ul class="kw-line kw-res"></ul>${bad ? '<div class="kw-row"><button type="button" class="kw-b" data-go="-1">Back</button><span class="kw-at"></span><button type="button" class="kw-b" data-go="1">Next</button></div>' : ''}`;
+const x = H.q('input'), draw = () => { const l = bad ? Array.from({ length: per }, (_, i) => top - (at - 1) * per - i) : Array.from({ length: per * last }, (_, i) => top - i).filter(n => x.value && String(n).includes(x.value.trim())).slice(0, per); H.q('ul').innerHTML = l.map(n => `<li>Order ${n}</li>`).join(''); if (bad) H.q('.kw-at').textContent = `Page ${at} of ${last}`; };
+draw(); if (x) x.addEventListener('input', draw); H.all('[data-go]').forEach(b => b.addEventListener('click', () => { at = Math.min(last, Math.max(1, at + +b.dataset.go)); draw(); }));
+return () => { const here = H.all('li').some(l => l.textContent === 'Order ' + want), n = Math.abs(home - at); return here ? `Order ${want} is in view.` : bad ? `Order ${want} is not on this page. It is on page ${home}: ${n} more ${n === 1 ? 'press' : 'presses'} on ${home > at ? 'Next' : 'Back'}.` : 'No order in view has the number that you need.'; };
+} };
+const land = {}, newTab = e => e.ctrlKey || e.metaKey || e.shiftKey, fonts = document.fonts.ready;
+{
+const sec = document.getElementById('k-wrong'), st = sec.querySelector('.kw-st'), line = sec.querySelector('.kw-say'), B = [...sec.querySelectorAll('.kw-bar button')]; let H, say;
+const tell = () => { const t = say?.(); if (t && line.textContent !== t) line.textContent = t; };
+const draw = bad => { H?.stop?.(); st.onclick = st.oninput = null; B.forEach((b, i) => { b.ariaPressed = !i === bad; });
+H = { q: s => st.querySelector(s), all: s => [...st.querySelectorAll(s)], say: tell,
+vis: (list, box = st) => { const b = box.getBoundingClientRect(); return list.filter(e => { const r = e.getBoundingClientRect(); return r.width && r.height && e.checkVisibility() && Math.max(b.top - r.top, r.bottom - b.bottom, b.left - r.left, r.right - b.right) <= 1; }).length; } };
+say = SCENE.run(st, bad, H); tell(); };
+sec.hidden = false; B.forEach((b, i) => b.addEventListener('click', () => draw(!i)));
+let wait = 0; const soon = () => { cancelAnimationFrame(wait); wait = requestAnimationFrame(tell); };
+['click', 'input', 'change', 'submit', 'keyup', 'scroll', 'toggle'].forEach(t => st.addEventListener(t, soon, true)); addEventListener('resize', soon); fonts.then(soon);
+draw(true); land['k-wrong'] = () => { draw(true); return [sec, st]; };
+}
+const go = () => { const f = land[location.hash.slice(1)]; if (!f) return; const [to, st] = f(); let mine = true; ['wheel', 'keydown', 'pointerdown'].forEach(t => addEventListener(t, () => { mine = false; }));
+const move = () => { if (mine) to.scrollIntoView({ behavior: 'instant' }); }, twice = () => { move(); requestAnimationFrame(move); }; move(); if (st) st.focus({ preventScroll: true }); addEventListener('load', twice); fonts.then(twice); };
+go(); addEventListener('hashchange', go);
+document.querySelector('.k-facts').addEventListener('click', e => { if (e.target.href === location.href && !newTab(e)) { e.preventDefault(); go(); } });
 })();
 </script>
 <script>

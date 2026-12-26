@@ -8,6 +8,8 @@ A pie shows the parts of one whole. It works when there are few parts and one of
 
 - **Good for:** The parts of one whole, when one part is clearly the largest
 - **Watch out:** Parts of a similar size, more than five parts, and two pies next to each other
+- **When not to use it:**
+  - The parts have almost the same size. People cannot see which part is the smallest, because the angles are so close. Use instead: [Bar chart](barchart.md). See it happen: https://kindofui.vercel.app/patterns/piechart#k-wrong
 - **Use something else when:**
   - The parts have a similar size, or there are more than five: [Bar chart](barchart.md)
   - People compare the parts of two or more totals: [Stacked bar chart](stackedbar.md)

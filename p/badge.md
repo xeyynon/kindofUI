@@ -9,6 +9,8 @@ A small label that adds one fact to something else: a status or a number. The wo
 - **Also called:** status label, notification count, lozenge
 - **Good for:** A status or a count next to the thing that it is about
 - **Watch out:** A color with no word, and a badge on every item
+- **When not to use it:**
+  - People must act on what happened. The number says how many, but not what. People must open the page to learn if it is urgent. Use instead: [Notification center](notifications.md). See it happen: https://kindofui.vercel.app/patterns/badge#k-wrong
 - **Use something else when:**
   - People press it to filter a list: [Tag and chip](tagchip.md)
   - People want to read what happened: [Notification center](notifications.md)

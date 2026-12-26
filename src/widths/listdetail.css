@@ -1,0 +1,19 @@
+/* Phone: the list, and the open message below it. Tablet and computer: side by side, and the lines of the message do not get too long. */
+.s-ld { height: auto; grid-template-columns: minmax(0,1fr); font-size: 15px; }
+.s-ld ul { border-inline-end: 0; border-bottom: 1px solid #dfe3ea; }
+.s-ld li button { padding: 12px 16px; }
+.s-ld li span { font-size: 14px; }
+.s-ld .dt { min-height: 230px; padding: 20px 16px; }
+.s-ld .dt h5 { font-size: 21px; }
+@media (min-width:700px) {
+  .s-ld { height: 520px; grid-template-columns: 290px minmax(0,1fr); }
+  .s-ld ul { border-inline-end: 1px solid #eef0f3; border-bottom: 0; }
+  .s-ld li button { padding: 16px 20px; }
+  .s-ld .dt { padding: 28px; }
+}
+@media (min-width:1100px) {
+  .s-ld { height: 600px; grid-template-columns: 380px minmax(0,1fr); }
+  .s-ld .dt { gap: 12px; padding: 44px 56px; font-size: 17px; }
+  .s-ld .dt h5 { font-size: 30px; }
+  .s-ld .dt p { max-width: 60ch; line-height: 1.6; }
+}

@@ -9,6 +9,8 @@ A bar chart shows which value is larger. People compare the lengths, so all bars
 - **Also called:** bar graph, column chart, clustered bar chart, grouped bar chart
 - **Good for:** Amounts of a few things, such as products, teams or months
 - **Watch out:** Bars that do not start at zero, and a long list in no order
+- **When not to use it:**
+  - People need the exact numbers, such as amounts to pay. The bars look almost the same, and nobody can read an exact amount from them. Use instead: [Sortable data table](datatable.md). See it happen: https://kindofui.vercel.app/patterns/barchart#k-wrong
 - **Use something else when:**
   - The values change over time, and there are many dates: [Line chart](linechart.md)
   - The parts of a total matter too: [Stacked bar chart](stackedbar.md)

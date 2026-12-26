@@ -9,6 +9,8 @@ A date field with a calendar next to it. The calendar helps people who need the 
 - **Also called:** calendar picker, date field
 - **Good for:** Appointments, bookings and other days close to today
 - **Watch out:** Birthdays and other dates far away, and a calendar as the only way in
+- **When not to use it:**
+  - The date is far away, such as a birthday. The calendar opens at this month. With the calendar alone, people press the back button hundreds of times. Use instead: [Text input](textinput.md). See it happen: https://kindofui.vercel.app/patterns/datepicker#k-wrong
 - **Use something else when:**
   - People know the date by heart, such as a birthday: [Text input](textinput.md)
   - People choose only an hour and a minute, by touch: [Wheel picker](wheelpick.md)

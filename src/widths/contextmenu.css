@@ -1,0 +1,22 @@
+/* Phone and tablet: a list of files. Computer: the files stand side by side. */
+.s-ctx { min-height: 420px; padding: 20px 16px; font-size: 16px; }
+.s-ctx .hd { font-size: 24px; }
+.s-ctx ul { margin: 14px 0; }
+.s-ctx li { padding: 14px 6px; }
+.s-ctx small { font-size: 14px; }
+.s-ctx .mo { width: 44px; height: 44px; }
+.s-ctx .mo svg { width: 20px; height: 20px; }
+.s-ctx .mn button { min-height: 40px; font-size: 15px; }
+.s-ctx .st { font-size: 14px; }
+@media (min-width:700px) {
+  .s-ctx { padding: 32px; }
+  .s-ctx .hd { font-size: 30px; }
+  .s-ctx li span { grid-template-columns: minmax(0,1fr) 160px; align-items: center; }
+}
+@media (min-width:1100px) {
+  .s-ctx { min-height: 480px; padding: 48px 64px; }
+  .s-ctx ul { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: 20px; margin: 24px 0; border: 0; }
+  .s-ctx li,.s-ctx li+li { padding: 16px; border: 1px solid #d6dae1; border-radius: 10px; }
+  .s-ctx li span { grid-template-columns: minmax(0,1fr); }
+  .s-ctx li b { font-size: 18px; }
+}

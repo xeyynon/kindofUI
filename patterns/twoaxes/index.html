@@ -47,6 +47,7 @@ body{margin:0;background:var(--k-bg);color:var(--k-fg);font:400 16px/1.6 Figtree
 .k-facts dd{margin:0;color:var(--k-muted);overflow-wrap:anywhere}
 .k-facts ul{margin:0;padding:0 0 0 20px}
 .k-facts li{margin:2px 0}
+.k-facts .k-not{margin:0 0 6px}
 .k-sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
 .k-code,.k-add{margin:0 0 20px}
 .k-ch{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:8px}
@@ -196,6 +197,29 @@ body{margin:0;background:var(--k-bg);color:var(--k-fg);font:400 16px/1.6 Figtree
 [data-roll]:focus-visible{outline:2px solid var(--ring,#3557e0);outline-offset:2px}
 .stage[data-roll]:focus-visible{outline-offset:-3px}
 </style>
+<style>
+.k-page .kw[hidden]{display:none}
+.kw>p{margin:0 0 12px}
+.kw,.k-demo,.kp{scroll-margin-top:12px}
+.kw-bar{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:12px}
+.kw-bar [aria-pressed="true"]{border-color:var(--k-fg);background:var(--k-fg);color:var(--k-bg)}
+.kw-st{box-sizing:border-box;max-width:380px;padding:16px;border:1px solid var(--k-line);border-radius:14px;background:var(--k-surface);font-size:15px;line-height:1.5;overflow-wrap:anywhere}
+.kw .kw-say{min-height:48px;margin:12px 0 0;font-weight:500}
+.kw-st *,.kw-st *::before{box-sizing:border-box}
+.kw-st h3,.kw-st p{min-width:0;margin:0;padding:0;border:0;list-style:none}
+.kw-st h3{margin:0 0 8px;font:600 17px/1.4 Figtree,system-ui,sans-serif}
+.kw-st p{margin:0 0 10px}
+.kw-st button{font:inherit;color:inherit}
+.kw-b{min-height:44px;padding:0 14px;border:1px solid var(--k-field);border-radius:8px;background:var(--k-surface);font-weight:500;cursor:pointer}
+.kw-st :focus-visible,.kw-st:focus-visible{outline:2px solid var(--k-accent);outline-offset:2px}
+.kw-st svg[role=img]{display:block;border-radius:6px}
+.kw-st .kw-ch{display:block;width:100%;height:auto;border-radius:0;overflow:visible;font-size:13px;fill:currentColor}
+.kw-ln{fill:none;stroke:currentColor;stroke-width:3}
+.kw-ln.kw-l2{stroke-width:1.5}
+.kw-in svg{margin:0 0 10px}
+@media (pointer:coarse){.kw-bar .k-btn{min-height:44px}}
+@media (forced-colors:active){.kw-bar [aria-pressed="true"]{forced-color-adjust:none;background:Highlight;color:HighlightText}}
+</style>
 </head>
 <body>
 <div class="k-page">
@@ -215,10 +239,18 @@ body{margin:0;background:var(--k-bg);color:var(--k-fg);font:400 16px/1.6 Figtree
   </div>
 
 </div>
+<section class="kw" id="k-wrong" aria-labelledby="k-wrong-h" hidden>
+<h2 class="k-h" id="k-wrong-h">See it go wrong</h2>
+<p>People will look for the point where the lines meet.</p>
+<div class="kw-bar" role="group" aria-label="Version"><button type="button" class="k-btn" aria-pressed="true">Two scales in one chart</button><button type="button" class="k-btn" aria-pressed="false">Two charts</button></div>
+<div class="kw-st" role="group" tabindex="-1" aria-label="Example"></div>
+<p class="kw-say" role="status"></p>
+</section>
 <dl class="k-facts">
 <div><dt>Also called</dt><dd>dual-axis chart, secondary axis, indexed chart.</dd></div>
 <div><dt>Good for</dt><dd>Reports that put two different measures next to each other.</dd></div>
 <div><dt>Watch out</dt><dd>Two scales in one chart, because the person who draws it chooses where the lines meet.</dd></div>
+<div><dt>When not to use it</dt><dd><p class="k-not">People will look for the point where the lines meet. The point moves when somebody changes a scale. People take it for a fact, and it is not one. Use instead: <a href="/patterns/smallmultiples">Small multiples</a>. <a class="kw-see" href="/patterns/twoaxes#k-wrong" aria-label="See it happen: People will look for the point where the lines meet">See it happen</a></p></dd></div>
 <div><dt>Use something else when</dt><dd><ul><li>People need the exact numbers: <a href="/patterns/datatable">Sortable data table</a></li><li>The measures do not share a time line: <a href="/patterns/dashboard">Dashboard</a></li></ul></dd></div>
 <div><dt>Make it work for everyone</dt><dd><ul><li>Name each line and give its values in text. Two scales are hard to match by color. WCAG 2.2, Use of Color (1.4.1). The demo does this.</li></ul></dd></div>
 <div><dt>Source</dt><dd>Platform guide, <a href="https://analysisfunction.civilservice.gov.uk/policy-store/data-visualisation-charts/#:~:text=Dual%20axis%20line%20charts%20can%20be%20manipulated%20to%20show%20almost%20any%20relationship">UK Government Analysis Function, Data visualisation: charts</a>: “Dual axis line charts can be manipulated to show almost any relationship.” It backs: “Two scales in one chart can make almost any two lines meet”. Quote found on 25 Dec 2026.<br>Platform guide, <a href="https://analysisfunction.civilservice.gov.uk/policy-store/data-visualisation-charts/#:~:text=It%20is%20best%20practice%20to%20separate%20the%20datasets%20and%20present%20them%20with%20their%20own%20y%2Daxis">UK Government Analysis Function, Data visualisation: charts</a>: “It is best practice to separate the datasets and present them with their own y-axis.” It backs: “Two charts below each other do not have this problem”. It does not speak of an index. That part is our opinion. Quote found on 25 Dec 2026.</dd></div>
@@ -700,6 +732,34 @@ function rollKeys(stages) {
   return check;
 }
 window.kuiRolls = rollKeys([st]);
+})();
+</script>
+<script>
+(() => {
+const SCENE = { run(st, bad, H) {
+const A = [20, 30, 45, 60, 80], B = [12, 13, 14, 15, 16], M = ['Jan', 'Feb', 'Mar', 'Apr', 'May']; let top = 24;
+const l = (V, hi, c) => `<path class="kw-ln${c}" d="M${V.map((v, i) => `${i * 80} ${100 - v / hi * 100}`).join('L')}"/>`, ch = (s, t) => `<svg viewBox="0 0 320 100" class="kw-ch" role="img" aria-label="${t}">${s}</svg>`;
+const draw = () => { H.q('.kw-in').innerHTML = bad ? ch(l(A, 100, '') + l(B, top, ' kw-l2'), 'Rain and guests, two lines') + `<p>Thick: rain, 0 to 100 mm. Thin: guests, 0 to ${top}.</p>` : `<p>Rain, 0 to 100 mm</p>${ch(l(A, 100, ''), 'Rain')}<p>Guests, 0 to 20</p>${ch(l(B, 20, ' kw-l2'), 'Guests')}`; };
+st.innerHTML = `<h3>Rain and guests in the hotel</h3><div class="kw-in"></div>${bad ? '<button type="button" class="kw-b">Change the scale for guests</button>' : ''}`; draw(); if (bad) H.q('button').onclick = () => { top = { 24: 30, 30: 50, 50: 24 }[top]; draw(); };
+return () => { const i = A.findIndex((a, k) => k && a / 100 > B[k] / top && A[k - 1] / 100 <= B[k - 1] / top); return bad ? `With this scale, the lines cross between ${M[i - 1]} and ${M[i]}. The scale decides it, and not the rain or the guests.` : 'Each measure has its own chart, so no crossing says something that is not true.'; };
+} };
+const land = {}, newTab = e => e.ctrlKey || e.metaKey || e.shiftKey, fonts = document.fonts.ready;
+{
+const sec = document.getElementById('k-wrong'), st = sec.querySelector('.kw-st'), line = sec.querySelector('.kw-say'), B = [...sec.querySelectorAll('.kw-bar button')]; let H, say;
+const tell = () => { const t = say?.(); if (t && line.textContent !== t) line.textContent = t; };
+const draw = bad => { H?.stop?.(); st.onclick = st.oninput = null; B.forEach((b, i) => { b.ariaPressed = !i === bad; });
+H = { q: s => st.querySelector(s), all: s => [...st.querySelectorAll(s)], say: tell,
+vis: (list, box = st) => { const b = box.getBoundingClientRect(); return list.filter(e => { const r = e.getBoundingClientRect(); return r.width && r.height && e.checkVisibility() && Math.max(b.top - r.top, r.bottom - b.bottom, b.left - r.left, r.right - b.right) <= 1; }).length; } };
+say = SCENE.run(st, bad, H); tell(); };
+sec.hidden = false; B.forEach((b, i) => b.addEventListener('click', () => draw(!i)));
+let wait = 0; const soon = () => { cancelAnimationFrame(wait); wait = requestAnimationFrame(tell); };
+['click', 'input', 'change', 'submit', 'keyup', 'scroll', 'toggle'].forEach(t => st.addEventListener(t, soon, true)); addEventListener('resize', soon); fonts.then(soon);
+draw(true); land['k-wrong'] = () => { draw(true); return [sec, st]; };
+}
+const go = () => { const f = land[location.hash.slice(1)]; if (!f) return; const [to, st] = f(); let mine = true; ['wheel', 'keydown', 'pointerdown'].forEach(t => addEventListener(t, () => { mine = false; }));
+const move = () => { if (mine) to.scrollIntoView({ behavior: 'instant' }); }, twice = () => { move(); requestAnimationFrame(move); }; move(); if (st) st.focus({ preventScroll: true }); addEventListener('load', twice); fonts.then(twice); };
+go(); addEventListener('hashchange', go);
+document.querySelector('.k-facts').addEventListener('click', e => { if (e.target.href === location.href && !newTab(e)) { e.preventDefault(); go(); } });
 })();
 </script>
 <script>

@@ -8,6 +8,8 @@ A stepper breaks a long task into ordered steps and shows progress.
 
 - **Good for:** Long tasks split into steps: checkout, sign-up
 - **Watch out:** Short forms that fit on one screen
+- **When not to use it:**
+  - The form fits on one screen. People press Next after each question and do not see their answers together. Use instead: [Form layout](formlayout.md). See it happen: https://kindofui.vercel.app/patterns/stepper#k-wrong
 - **Use something else when:**
   - The form fits on one screen: [Form layout](formlayout.md)
   - People can take the parts in any order: [Tabs & segmented control](tabs.md)

@@ -1,0 +1,27 @@
+/* The three drawings become the page itself: one column on a phone, two on a tablet, three on a computer */
+.s-resp { height: auto; display: block; padding: 0; background: #fff; }
+.s-resp figure { display: none; gap: 0; font-size: 13px; }
+.s-resp figure:nth-child(1) { display: grid; }
+.s-resp figcaption { order: -1; width: 100%; padding: 14px 16px; border-bottom: 1px solid #dfe3ea; }
+.s-resp .dv.dv { width: 100%; height: auto; gap: 16px; padding: 24px 16px; border: 0; border-radius: 0; }
+.s-resp .ln { height: 14px; }
+.s-resp .g { gap: 12px; }
+.s-resp .dv.dv .c { height: 130px; border-radius: 8px; }
+@media (min-width:700px) {
+  .s-resp figure:nth-child(1) { display: none; }
+  .s-resp figure:nth-child(2) { display: grid; }
+  .s-resp figcaption { padding: 16px 32px; }
+  .s-resp .dv.dv { gap: 24px; padding: 32px; }
+  .s-resp .ln { height: 18px; }
+  .s-resp .g { gap: 20px; }
+  .s-resp .dv.dv .c { height: 180px; }
+}
+@media (min-width:1100px) {
+  .s-resp figure:nth-child(2) { display: none; }
+  .s-resp figure:nth-child(3) { display: grid; }
+  .s-resp figcaption { padding: 18px 64px; font-size: 14px; }
+  .s-resp .dv.dv { gap: 32px; padding: 48px 64px; }
+  .s-resp .ln { height: 24px; }
+  .s-resp .g { gap: 28px; }
+  .s-resp .dv.dv .c { height: 210px; border-radius: 12px; }
+}

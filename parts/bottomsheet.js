@@ -40,17 +40,17 @@ const css = `
 .s-bsh .sh { position: absolute; inset: auto 0 0; height: 63%; display: flex; flex-direction: column; border-radius: 14px 14px 0 0; background: #fff; overflow: hidden; transition: height .2s,transform .2s; }
 .s-bsh .sh.full { height: 94%; }
 .s-bsh .sh.pull { transition: none; }
-.s-bsh .hd { flex: none; display: grid; grid-template-columns: 1fr auto; align-items: center; gap: 0 10px; padding: 0 10px 8px 16px; border-bottom: 1px solid #e3e6ec; touch-action: none; }
+.s-bsh .hd { flex: none; display: grid; grid-template-columns: 1fr auto; align-items: center; gap: 0 10px; padding: 0 10px 8px; padding-inline-start: 16px; border-bottom: 1px solid #e3e6ec; touch-action: none; }
 .s-bsh .gr { grid-column: 1/-1; justify-self: center; width: 72px; height: 24px; padding: 0; border: 0; background: none; cursor: pointer; }
 .s-bsh .gr i { display: block; width: 36px; height: 4px; margin: auto; border-radius: 2px; background: #868e9c; }
 .s-bsh .gr:focus-visible { outline: 2px solid #3557e0; outline-offset: -2px; }
 .s-bsh .hd>b { font-size: 15px; }
 .s-bsh .sh ul { flex: 1; min-height: 0; overflow: auto; list-style: none; margin: 0; padding: 4px 8px 8px; }
-.s-bsh li button { position: relative; display: grid; width: 100%; padding: 7px 34px 7px 8px; border: 0; border-radius: 7px; background: none; color: #1f2430; font: 13px/1.4 var(--body); text-align: left; cursor: pointer; }
+.s-bsh li button { position: relative; display: grid; width: 100%; padding: 7px 8px; padding-inline-end: 34px; border: 0; border-radius: 7px; background: none; color: #1f2430; font: 13px/1.4 var(--body); text-align: start; cursor: pointer; }
 .s-bsh li small { font-size: 12px; color: #5b6475; }
 .s-bsh li button:hover { background: #f3f5f8; }
 .s-bsh li button:focus-visible { outline-offset: -2px; }
-.s-bsh li [aria-pressed="true"]::after { content: ""; position: absolute; right: 14px; top: 12px; width: 6px; height: 11px; border: solid #1d4ed8; border-width: 0 2px 2px 0; transform: rotate(45deg); }
+.s-bsh li [aria-pressed="true"]::after { content: ""; position: absolute; inset-inline-end: 14px; top: 12px; width: 6px; height: 11px; border: solid #1d4ed8; border-width: 0 2px 2px 0; transform: rotate(45deg); }
 /* people who ask for less motion get none */
 @media (prefers-reduced-motion:reduce) {
   .s-bsh, .s-bsh *, .s-bsh *::before, .s-bsh *::after { animation: none !important; transition: none !important; }

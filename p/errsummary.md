@@ -8,6 +8,8 @@ When a form fails, a box at the top lists every problem. Each problem links to i
 
 - **Good for:** Long forms, checkout, government and business forms
 - **Watch out:** Summary wording that does not match the messages at the fields
+- **When not to use it:**
+  - The form has only one field. The same message stands there two times, and the box pushes the form down. Use instead: [Inline message vs toast](inlinestatus.md). See it happen: https://kindofui.vercel.app/patterns/errsummary#k-wrong
 - **Use something else when:**
   - People are still on the form and leave one field: [Inline form validation](validation.md)
   - The form has only one field: [Inline message vs toast](inlinestatus.md)

@@ -1,0 +1,23 @@
+/* Phone: the picture stays on top and the text runs below it. Tablet and computer: side by side. */
+.s-scrolly { height: 568px; grid-template: 210px minmax(0,1fr)/minmax(0,1fr); }
+.s-scrolly .vis { border-inline-end: 0; border-bottom: 1px solid #1e293b; }
+.s-scrolly .steps { padding: 0 24px; }
+.s-scrolly .step { font-size: 20px; line-height: 1.4; }
+.s-scrolly .hint { display: none; }
+@media (min-width:700px) {
+  .s-scrolly { height: 520px; grid-template: minmax(0,1fr)/1fr 1fr; }
+  .s-scrolly .vis { border-inline-end: 1px solid #1e293b; border-bottom: 0; }
+  .s-scrolly .dot { zoom: 1.6; }
+  .s-scrolly .steps { padding: 0 40px; }
+  .s-scrolly .step { min-height: 360px; font-size: 24px; }
+  .s-scrolly .step:first-child { min-height: 300px; }
+  .s-scrolly .step:last-child { min-height: 440px; }
+  .s-scrolly .hint { display: block; bottom: 20px; font-size: 13px; }
+}
+@media (min-width:1100px) {
+  .s-scrolly { height: 640px; grid-template-columns: 3fr 2fr; }
+  .s-scrolly .dot { zoom: 2.4; }
+  .s-scrolly .steps { padding: 0 64px; }
+  .s-scrolly .step { font-size: 30px; }
+  .s-scrolly .hint { width: 60%; }
+}

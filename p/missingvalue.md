@@ -9,6 +9,8 @@ A value that nobody measured is not zero. Leave the number out, and write the re
 - **Also called:** missing data, null value, data gap
 - **Good for:** Sensor lists, health records and reports with gaps
 - **Watch out:** A dash with no words, because people cannot tell why the value is missing
+- **When not to use it:**
+  - The empty cells have different reasons. All of them say the same. People cannot see which value is only late and which one never comes. Use instead: [None, unknown or not applicable](emptyreason.md). See it happen: https://kindofui.vercel.app/patterns/missingvalue#k-wrong
 - **Use something else when:**
   - Each empty cell can have a different reason: [None, unknown or not applicable](emptyreason.md)
   - An older value is there, but no new one comes: [Stale data mark](staledata.md)

@@ -47,6 +47,7 @@ body{margin:0;background:var(--k-bg);color:var(--k-fg);font:400 16px/1.6 Figtree
 .k-facts dd{margin:0;color:var(--k-muted);overflow-wrap:anywhere}
 .k-facts ul{margin:0;padding:0 0 0 20px}
 .k-facts li{margin:2px 0}
+.k-facts .k-not{margin:0 0 6px}
 .k-sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
 .k-code,.k-add{margin:0 0 20px}
 .k-ch{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:8px}
@@ -177,6 +178,30 @@ div.state-bones i:first-child{width:52%}div.state-bones i{width:18%}
 [data-roll]:focus-visible{outline:2px solid var(--ring,#3557e0);outline-offset:2px}
 .stage[data-roll]:focus-visible{outline-offset:-3px}
 </style>
+<style>
+.k-page .kw[hidden]{display:none}
+.kw>p{margin:0 0 12px}
+.kw,.k-demo,.kp{scroll-margin-top:12px}
+.kw-bar{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:12px}
+.kw-bar [aria-pressed="true"]{border-color:var(--k-fg);background:var(--k-fg);color:var(--k-bg)}
+.kw-st{box-sizing:border-box;max-width:380px;padding:16px;border:1px solid var(--k-line);border-radius:14px;background:var(--k-surface);font-size:15px;line-height:1.5;overflow-wrap:anywhere}
+.kw .kw-say{min-height:48px;margin:12px 0 0;font-weight:500}
+.kw-st *,.kw-st *::before{box-sizing:border-box}
+.kw-st p,.kw-st fieldset{min-width:0;margin:0;padding:0;border:0;list-style:none}
+.kw-st p{margin:0 0 10px}
+.kw-st legend,.kw-l{padding:0;font-weight:500}
+.kw-l{display:block;margin:0 0 12px}
+.kw-st button,.kw-st input,.kw-st textarea{font:inherit;color:inherit}
+.kw-l input,.kw-l textarea{display:block;width:100%;min-height:44px;margin-top:4px;padding:9px 12px;border:1px solid var(--k-field);border-radius:8px;background:var(--k-surface);font-weight:400;font-size:16px}
+.kw-l textarea{resize:vertical}
+.kw-st :focus-visible,.kw-st:focus-visible{outline:2px solid var(--k-accent);outline-offset:2px}
+.kw-pick{display:flex;align-items:center;gap:10px;min-height:44px}
+.kw-pick input{flex:none;width:20px;height:20px;margin:0;accent-color:var(--k-fg)}
+.kw-seg5{display:flex;justify-content:space-between;max-width:260px}
+.kw-st fieldset{margin-bottom:12px}
+@media (pointer:coarse){.kw-bar .k-btn{min-height:44px}}
+@media (forced-colors:active){.kw-bar [aria-pressed="true"]{forced-color-adjust:none;background:Highlight;color:HighlightText}}
+</style>
 </head>
 <body>
 <div class="k-page">
@@ -193,9 +218,17 @@ div.state-bones i:first-child{width:52%}div.state-bones i{width:18%}
   </div>
 
 </div>
+<section class="kw" id="k-wrong" aria-labelledby="k-wrong-h" hidden>
+<h2 class="k-h" id="k-wrong-h">See it go wrong</h2>
+<p>You want to know what you must repair.</p>
+<div class="kw-bar" role="group" aria-label="Version"><button type="button" class="k-btn" aria-pressed="true">Stars</button><button type="button" class="k-btn" aria-pressed="false">Textarea</button></div>
+<div class="kw-st" role="group" tabindex="-1" aria-label="Example"></div>
+<p class="kw-say" role="status"></p>
+</section>
 <dl class="k-facts">
 <div><dt>Good for</dt><dd>Product reviews and quick feedback.</dd></div>
 <div><dt>Watch out</dt><dd>Requests to rate it before people have used it.</dd></div>
+<div><dt>When not to use it</dt><dd><p class="k-not">You want to know what you must repair. A number of stars has no reason in it. It says that something is bad, but not what. Use instead: <a href="/patterns/textarea">Textarea</a>. <a class="kw-see" href="/patterns/ratings#k-wrong" aria-label="See it happen: You want to know what you must repair">See it happen</a></p></dd></div>
 <div><dt>Use something else when</dt><dd><ul><li>You want to know the reason, in the words of the person: <a href="/patterns/textarea">Textarea</a></li><li>People judge one answer of an AI: <a href="/patterns/aifeedback">Feedback on an answer</a></li></ul></dd></div>
 <div><dt>Compared side by side</dt><dd><a href="/guides/stars-or-thumbs-up-and-down">Stars or thumbs up and down?</a></dd></div>
 <div><dt>Make it work for everyone</dt><dd><ul><li>Write the score as a number too, such as &quot;4.3&quot;. WCAG 2.2, Non-text Content (1.1.1). The demo does this.</li><li>Name each star button, such as &quot;3 stars&quot;. WCAG 2.2, Name, Role, Value (4.1.2). The demo does this.</li></ul></dd></div>
@@ -657,6 +690,31 @@ function rollKeys(stages) {
   return check;
 }
 window.kuiRolls = rollKeys([st]);
+})();
+</script>
+<script>
+(() => {
+const SCENE = { run(st, bad, H) {
+st.innerHTML = bad ? `<fieldset><legend>How was your room?</legend><div class="kw-seg5">${[1, 2, 3, 4, 5].map(n => `<label class="kw-pick"><input type="radio" name="kw-r" value="${n}"${n === 2 ? ' checked' : ''}> ${n}</label>`).join('')}</div><p>1 is bad, 5 is very good</p></fieldset>` : '<label class="kw-l">What must we change in your room?<textarea rows="3">The shower was cold, and the window does not close.</textarea></label>';
+return () => { if (bad) return `The hotel gets the number ${H.q('input:checked').value} and 0 words. Nobody there knows what to repair.`; const n = H.q('textarea').value.split(/\s+/).filter(Boolean).length; return `The hotel gets ${n} words${n > 5 ? ', and knows what to repair' : ''}.`; };
+} };
+const land = {}, newTab = e => e.ctrlKey || e.metaKey || e.shiftKey, fonts = document.fonts.ready;
+{
+const sec = document.getElementById('k-wrong'), st = sec.querySelector('.kw-st'), line = sec.querySelector('.kw-say'), B = [...sec.querySelectorAll('.kw-bar button')]; let H, say;
+const tell = () => { const t = say?.(); if (t && line.textContent !== t) line.textContent = t; };
+const draw = bad => { H?.stop?.(); st.onclick = st.oninput = null; B.forEach((b, i) => { b.ariaPressed = !i === bad; });
+H = { q: s => st.querySelector(s), all: s => [...st.querySelectorAll(s)], say: tell,
+vis: (list, box = st) => { const b = box.getBoundingClientRect(); return list.filter(e => { const r = e.getBoundingClientRect(); return r.width && r.height && e.checkVisibility() && Math.max(b.top - r.top, r.bottom - b.bottom, b.left - r.left, r.right - b.right) <= 1; }).length; } };
+say = SCENE.run(st, bad, H); tell(); };
+sec.hidden = false; B.forEach((b, i) => b.addEventListener('click', () => draw(!i)));
+let wait = 0; const soon = () => { cancelAnimationFrame(wait); wait = requestAnimationFrame(tell); };
+['click', 'input', 'change', 'submit', 'keyup', 'scroll', 'toggle'].forEach(t => st.addEventListener(t, soon, true)); addEventListener('resize', soon); fonts.then(soon);
+draw(true); land['k-wrong'] = () => { draw(true); return [sec, st]; };
+}
+const go = () => { const f = land[location.hash.slice(1)]; if (!f) return; const [to, st] = f(); let mine = true; ['wheel', 'keydown', 'pointerdown'].forEach(t => addEventListener(t, () => { mine = false; }));
+const move = () => { if (mine) to.scrollIntoView({ behavior: 'instant' }); }, twice = () => { move(); requestAnimationFrame(move); }; move(); if (st) st.focus({ preventScroll: true }); addEventListener('load', twice); fonts.then(twice); };
+go(); addEventListener('hashchange', go);
+document.querySelector('.k-facts').addEventListener('click', e => { if (e.target.href === location.href && !newTab(e)) { e.preventDefault(); go(); } });
 })();
 </script>
 <script>

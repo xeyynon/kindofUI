@@ -9,6 +9,8 @@ Two small buttons under an answer say good or bad. After a bad vote, people can 
 - **Also called:** response rating, thumbs up and thumbs down
 - **Good for:** Answers that a team reads and improves later
 - **Watch out:** A thank-you message that promises a change that will not happen
+- **When not to use it:**
+  - People need a better answer now. The page says thank you, and the bad answer stays. Use instead: [Regenerate and refine](regenerate.md). See it happen: https://kindofui.vercel.app/patterns/aifeedback#k-wrong
 - **Use something else when:**
   - People rate a product or a visit: [Ratings & reviews](ratings.md)
   - People want a better answer now: [Regenerate and refine](regenerate.md)
@@ -97,7 +99,7 @@ Copy and adapt the code. Most of the CSS applies only to this demo. Your page sh
 .s-ai { height: 340px; display: flex; flex-direction: column; padding-bottom: 0; }
 .s-ai>* { flex: none; }
 .s-ai .bad { align-self: stretch; margin: auto -18px 0; min-height: 36px; padding: 0 16px; display: flex; align-items: center; justify-content: space-between; gap: 10px; border-top: 1px solid #e3e6ec; background: #fff; font-size: 12px; color: #5b6475; }
-.s-ai .bad .fail { border: 0; background: none; padding: 4px 0; min-height: 28px; font: 500 12px var(--body); color: #3c4454; text-align: left; text-decoration: underline; text-decoration-color: #a3aab8; text-underline-offset: 3px; }
+.s-ai .bad .fail { border: 0; background: none; padding: 4px 0; min-height: 28px; font: 500 12px var(--body); color: #3c4454; text-align: start; text-decoration: underline; text-decoration-color: #a3aab8; text-underline-offset: 3px; }
 .s-ai .bad .fail:hover { text-decoration-color: currentColor; }
 .s-ai .bad span { white-space: nowrap; }
 .s-ai .b { min-height: 30px; padding: 4px 11px; border: 1px solid #b9c0cc; border-radius: 7px; background: #fff; color: #1f2430; font: 500 12.5px/1.3 var(--body); white-space: nowrap; }

@@ -4,5 +4,5 @@ Object.keys(DEEPER).forEach(id => { const a = document.getElementById(id), m = $
   part('Use something else when', useInstead(id).map(x => { const l = document.createElement('a'); l.href = '#' + x.pattern; l.textContent = x.title; return [x.when + ': ', l]; }));
   part('Make it work for everyone', forEveryone(id).map(x => [x])); after.after(box); });
 /* in the open card a link opens the other card in the same place, like Next; Close then goes back to the grid */
-if (CAT) detail.addEventListener('click', e => { const l = e.target.closest('.kx-deep a'); if (!l || e.ctrlKey || e.metaKey || e.shiftKey || e.altKey) return; e.preventDefault();
+if (CAT) detail.addEventListener('click', e => { const l = e.target.closest('.kx-deep a, .kx-wrong a[href^="#"]'); if (!l || e.ctrlKey || e.metaKey || e.shiftKey || e.altKey) return; e.preventDefault();
   const a = document.getElementById(l.getAttribute('href').slice(1)); openCard(a); const h = $('h3', a); h.tabIndex = -1; h.focus({ preventScroll: true }); });

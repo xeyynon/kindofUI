@@ -9,6 +9,8 @@ A link takes people to another place: a page, a file or a part of the same page.
 - **Also called:** hyperlink, anchor
 - **Good for:** Any move to another page, a file or a part of the page
 - **Watch out:** Actions that change data, and link words such as "click here"
+- **When not to use it:**
+  - The click changes data, such as Delete. The browser offers a new tab, as for each link. The new tab shows the same page, and nothing is deleted. Use instead: [Button](button.md). See it happen: https://kindofui.vercel.app/patterns/link#k-wrong
 - **Use something else when:**
   - The click changes data: [Button](button.md)
   - The click opens a list of actions: [Dropdown menu](dropdown.md)

@@ -1,20 +1,20 @@
 /* Opens the site without a network. The network always goes first, so a new build wins at once; the saved page is only for a failed request.
-   It reads and keeps pages of this site, and the script of the "Break it" button. An error page, a file of another site and /_vercel/ are never kept.
+   It reads and keeps pages of this site, and the scripts of the "Break it" button and of the three widths. An error page, a file of another site and /_vercel/ are never kept.
    To turn it off for all visitors, see sw-off.js. */
-const PAGES = 'kui-pages', HOME = new URL('/', location).href, TOOL = new URL('/patterns/break-it.js', location).href;   /* the one script that a page loads: the "Break it" button */
+const PAGES = 'kui-pages', HOME = new URL('/', location).href, TOOLS = ['break-it', 'widths'].map(n => new URL(`/patterns/${n}.js`, location).href);   /* the scripts that a page loads: the "Break it" button and "At three widths" */
 /* one name for each page: /patterns/x, /patterns/x/ and /patterns/x?a=1 are the same page. src/js/28-offline.js uses the same names */
 const nameOf = url => { const u = new URL(url), p = u.pathname.replace(/\/(index|ui-style-atlas)\.html$/, '/'); return u.origin + (p.length > 1 ? p.replace(/\/$/, '') : p); };
 const good = r => r.status === 200 && r.type === 'basic' && !r.redirected && /^text\/html/.test(r.headers.get('content-type'));
 
-self.addEventListener('install', e => { self.skipWaiting(); e.waitUntil((async () => { try { const r = await fetch(HOME); if (good(r)) await (await caches.open(PAGES)).put(HOME, r); await tool(); } catch (_) { /* no room or no network: the page works without the copy */ } })()); });
+self.addEventListener('install', e => { self.skipWaiting(); e.waitUntil((async () => { try { const r = await fetch(HOME); if (good(r)) await (await caches.open(PAGES)).put(HOME, r); await Promise.all(TOOLS.map(tool)); } catch (_) { /* no room or no network: the page works without the copy */ } })()); });
 self.addEventListener('activate', e => e.waitUntil((async () => { try { await self.registration.navigationPreload.enable(); } catch (_) { /* older browser */ } })()));
 self.addEventListener('fetch', e => { const r = e.request, u = new URL(r.url);
   if (r.method === 'GET' && r.mode === 'navigate' && u.origin === location.origin && !u.pathname.startsWith('/_vercel/')) e.respondWith(answer(e));
-  else if (r.method === 'GET' && u.href === TOOL) e.respondWith(tool()); });
+  else if (r.method === 'GET' && TOOLS.includes(u.href)) e.respondWith(tool(u.href)); });
 
 /* from the network, and the kept copy when that fails */
-async function tool() { const c = await caches.open(PAGES);
-  try { const r = await fetch(TOOL); if (r.status === 200 && /javascript/.test(r.headers.get('content-type'))) await c.put(TOOL, r.clone()).catch(() => {}); return r; } catch (err) { const old = await c.match(TOOL, { ignoreVary: true }); if (old) return old; throw err; } }
+async function tool(url) { const c = await caches.open(PAGES);
+  try { const r = await fetch(url); if (r.status === 200 && /javascript/.test(r.headers.get('content-type'))) await c.put(url, r.clone()).catch(() => {}); return r; } catch (err) { const old = await c.match(url, { ignoreVary: true }); if (old) return old; throw err; } }
 
 async function answer(e) {
   let r = null;

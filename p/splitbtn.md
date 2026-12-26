@@ -9,6 +9,8 @@ One button does the usual action. A small arrow next to it opens the other ways 
 - **Also called:** combo button
 - **Good for:** One main action with a few less common versions of it
 - **Watch out:** Actions that are not related, or a main action that people use as often as the others
+- **When not to use it:**
+  - People need both actions equally often. One of the two is hidden behind the arrow and needs an extra press each time. Use instead: [Button](button.md). See it happen: https://kindofui.vercel.app/patterns/splitbtn#k-wrong
 - **Use something else when:**
   - The actions have the same weight: [Button](button.md)
   - There is no usual action, only a list: [Dropdown menu](dropdown.md)

@@ -28,7 +28,7 @@ const css = `
 :is(.s-ctx,.s-cmt,.s-ied,.s-gal) .hd { display: block; font-size: 15px; }
 .s-ctx { padding: 16px; }
 .s-ctx ul { margin: 8px 0; border-block: 1px solid #d6dae1; }
-.s-ctx li { display: flex; align-items: center; gap: 8px; padding: 7px 4px 7px 8px; }
+.s-ctx li { display: flex; align-items: center; gap: 8px; padding: 7px 4px; padding-inline-start: 8px; }
 .s-ctx li+li { border-top: 1px solid #e3e6ec; }
 .s-ctx li.on { background: #eef1f6; }
 .s-ctx li span { flex: 1; min-width: 0; display: grid; }
@@ -37,7 +37,7 @@ const css = `
 .s-ctx .mo:hover { background: #e3e7ee; }
 .s-ctx .mo svg { width: 16px; height: 16px; }
 .s-ctx .mn { position: absolute; z-index: 2; width: max-content; max-width: calc(100% - 16px); padding: 4px; border: 1px solid #c3c9d5; border-radius: 8px; background: #fff; box-shadow: 0 8px 20px rgba(16,24,40,.16); }
-.s-ctx .mn button { display: block; width: 100%; min-height: 32px; padding: 5px 24px 5px 10px; border: 0; border-radius: 5px; background: none; color: #1f2430; font: 13px var(--body); text-align: left; cursor: pointer; }
+.s-ctx .mn button { display: block; width: 100%; min-height: 32px; padding: 5px 10px; padding-inline-end: 24px; border: 0; border-radius: 5px; background: none; color: #1f2430; font: 13px var(--body); text-align: start; cursor: pointer; }
 .s-ctx .mn button:hover,.s-ctx .mn button:focus { background: #eef1f6; }
 .s-ctx .mn .del { color: #b42318; }
 .s-ctx .st { display: flex; flex-wrap: wrap; gap: 4px 10px; align-items: center; min-height: 30px; color: #475063; }
@@ -56,7 +56,7 @@ document.querySelectorAll('.s-ctx:not([data-started])').forEach(demo => {
     const away = e => { const at = e.composedPath()[0]; if (!mn.contains(at) && !(s.contains(at) && at.closest('.mo'))) close(); };   // a press on any place outside the menu closes it
       const close = focus => { if (mn.hidden) return; mn.hidden = true; document.removeEventListener('pointerdown', away); li.classList.remove('on'); btn(li).setAttribute('aria-expanded', 'false'); if (focus) btn(li).focus(); };
     const open = (row, x, y, last) => { close(); li = row; li.classList.add('on'); btn(li).setAttribute('aria-expanded', 'true'); mn.setAttribute('aria-label', 'Actions for ' + name(li)); mn.hidden = false; document.addEventListener('pointerdown', away); const r = s.getBoundingClientRect(); mn.style.left = Math.max(8, Math.min(x - r.left, s.clientWidth - mn.offsetWidth - 8)) + 'px'; mn.style.top = Math.max(8, Math.min(y - r.top, s.clientHeight - mn.offsetHeight - 8)) + s.scrollTop + 'px'; it[last ? it.length - 1 : 0].focus({ preventScroll: true }); };
-    const under = (row, last) => { const r = btn(row).getBoundingClientRect(); open(row, r.right - 150, r.bottom + 2, last); };
+    const under = (row, last) => { const r = btn(row).getBoundingClientRect(); open(row, getComputedStyle(s).direction === 'rtl' ? r.left : r.right - 150, r.bottom + 2, last); };
     const wire = row => { btn(row).addEventListener('click', () => !mn.hidden && li === row ? close(true) : under(row)); };
     $$('li', ul).forEach(wire);
     ul.addEventListener('contextmenu', e => { const row = e.target.closest('li'); if (!row) return; e.preventDefault(); clearTimeout(hold); if (e.clientX || e.clientY) open(row, e.clientX, e.clientY); else under(row); });

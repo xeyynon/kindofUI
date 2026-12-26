@@ -9,6 +9,8 @@ A small picture that stands for a person. It always has something to show: the p
 - **Also called:** profile picture, user icon
 - **Good for:** Comments, teams and shared documents, where people look for a person
 - **Watch out:** A picture with no name next to it, and initials as the only way to tell people apart
+- **When not to use it:**
+  - People must pick one person from a group. Two people can have the same initials, so a press can send the job to the wrong person. Use instead: [List and divider](list.md). See it happen: https://kindofui.vercel.app/patterns/avatar#k-see
 - **Use something else when:**
   - Each row must show more facts, such as a date: [List and divider](list.md)
   - People work in the same file at the same time: [Live collaboration](collab.md)

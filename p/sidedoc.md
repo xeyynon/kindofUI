@@ -85,7 +85,7 @@ Copy and adapt the code. Most of the CSS applies only to this demo. Your page sh
 .s-ai { height: 340px; display: flex; flex-direction: column; padding-bottom: 0; }
 .s-ai>* { flex: none; }
 .s-ai .bad { align-self: stretch; margin: auto -18px 0; min-height: 36px; padding: 0 16px; display: flex; align-items: center; justify-content: space-between; gap: 10px; border-top: 1px solid #e3e6ec; background: #fff; font-size: 12px; color: #5b6475; }
-.s-ai .bad .fail { border: 0; background: none; padding: 4px 0; min-height: 28px; font: 500 12px var(--body); color: #3c4454; text-align: left; text-decoration: underline; text-decoration-color: #a3aab8; text-underline-offset: 3px; }
+.s-ai .bad .fail { border: 0; background: none; padding: 4px 0; min-height: 28px; font: 500 12px var(--body); color: #3c4454; text-align: start; text-decoration: underline; text-decoration-color: #a3aab8; text-underline-offset: 3px; }
 .s-ai .bad .fail:hover { text-decoration-color: currentColor; }
 .s-ai .bad span { white-space: nowrap; }
 .s-ai .b { min-height: 30px; padding: 4px 11px; border: 1px solid #b9c0cc; border-radius: 7px; background: #fff; color: #1f2430; font: 500 12.5px/1.3 var(--body); white-space: nowrap; }
@@ -116,7 +116,7 @@ Copy and adapt the code. Most of the CSS applies only to this demo. Your page sh
 .s-aidc { display: grid; grid-template: auto 1fr auto/minmax(0,2fr) minmax(0,3fr); gap: 8px 12px; }
 .s-aidc .bad { grid-area: 3/1/auto/-1; }
 .s-aidc .ch { display: grid; gap: 8px; align-content: start; justify-items: start; overflow-wrap: anywhere; }
-.s-aidc .b { white-space: normal; text-align: left; }
+.s-aidc .b { white-space: normal; text-align: start; }
 .s-aidc .hd { min-height: 30px; margin-bottom: 6px; font-weight: 600; }
 .s-aidc textarea { height: 176px; padding: 8px 10px; resize: none; font: 12.5px/1.5 var(--body); }
 .s-aidc.ask textarea { height: 102px; }

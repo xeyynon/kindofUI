@@ -8,6 +8,8 @@ Three common places for a field's name are a placeholder, a floating label and a
 
 - **Good for:** Every form, and labels above fields on phones, where they work best
 - **Watch out:** Floating labels with no check of their error states, contrast and autofill
+- **When not to use it:**
+  - The field can already hold text, such as a saved email. A label inside the field goes away when there is text. People cannot see what the field asks for. Use instead: [Text input](textinput.md). See it happen: https://kindofui.vercel.app/patterns/labels#k-see
 - **Use something else when:**
   - The page has one search box with a Search button: [Search-first navigation](searchfirst.md)
   - People choose from a few answers that fit on the screen: [Radio buttons](radio.md)

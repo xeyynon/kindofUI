@@ -47,6 +47,7 @@ body{margin:0;background:var(--k-bg);color:var(--k-fg);font:400 16px/1.6 Figtree
 .k-facts dd{margin:0;color:var(--k-muted);overflow-wrap:anywhere}
 .k-facts ul{margin:0;padding:0 0 0 20px}
 .k-facts li{margin:2px 0}
+.k-facts .k-not{margin:0 0 6px}
 .k-sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
 .k-code,.k-add{margin:0 0 20px}
 .k-ch{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:8px}
@@ -143,6 +144,33 @@ body{margin:0;background:var(--k-bg);color:var(--k-fg);font:400 16px/1.6 Figtree
 [data-roll]:focus-visible{outline:2px solid var(--ring,#3557e0);outline-offset:2px}
 .stage[data-roll]:focus-visible{outline-offset:-3px}
 </style>
+<style>
+.k-page .kw[hidden]{display:none}
+.kw>p{margin:0 0 12px}
+.kw,.k-demo,.kp{scroll-margin-top:12px}
+.kw-bar{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:12px}
+.kw-bar [aria-pressed="true"]{border-color:var(--k-fg);background:var(--k-fg);color:var(--k-bg)}
+.kw-st{box-sizing:border-box;max-width:380px;padding:16px;border:1px solid var(--k-line);border-radius:14px;background:var(--k-surface);font-size:15px;line-height:1.5;overflow-wrap:anywhere}
+.kw .kw-say{min-height:48px;margin:12px 0 0;font-weight:500}
+.kw-st *,.kw-st *::before{box-sizing:border-box}
+.kw-st h3,.kw-st p{min-width:0;margin:0;padding:0;border:0;list-style:none}
+.kw-st h3{margin:0 0 8px;font:600 17px/1.4 Figtree,system-ui,sans-serif}
+.kw-st p{margin:0 0 10px}
+.kw-st button{font:inherit;color:inherit}
+.kw-b{min-height:44px;padding:0 14px;border:1px solid var(--k-field);border-radius:8px;background:var(--k-surface);font-weight:500;cursor:pointer}
+.kw-st :focus-visible,.kw-st:focus-visible{outline:2px solid var(--k-accent);outline-offset:2px}
+.kw-acts{display:flex;gap:8px}
+.kw-acts+p{margin-top:12px}
+.kw-split{display:flex}
+.kw-split .kw-b:first-child{border-radius:8px 0 0 8px}
+.kw-split .kw-b+.kw-b{border-left:0;border-radius:0 8px 8px 0}
+.kw-split svg{display:block}
+.kw-more{margin-top:8px}
+.kw-acts[hidden]{display:none}
+.kw-st svg[role=img]{display:block;border-radius:6px}
+@media (pointer:coarse){.kw-bar .k-btn{min-height:44px}}
+@media (forced-colors:active){.kw-bar [aria-pressed="true"]{forced-color-adjust:none;background:Highlight;color:HighlightText}}
+</style>
 </head>
 <body>
 <div class="k-page">
@@ -161,10 +189,18 @@ body{margin:0;background:var(--k-bg);color:var(--k-fg);font:400 16px/1.6 Figtree
   </div>
 
 </div>
+<section class="kw" id="k-wrong" aria-labelledby="k-wrong-h" hidden>
+<h2 class="k-h" id="k-wrong-h">See it go wrong</h2>
+<p>People need both actions equally often.</p>
+<div class="kw-bar" role="group" aria-label="Version"><button type="button" class="k-btn" aria-pressed="true">Split button</button><button type="button" class="k-btn" aria-pressed="false">Two buttons</button></div>
+<div class="kw-st" role="group" tabindex="-1" aria-label="Example"></div>
+<p class="kw-say" role="status"></p>
+</section>
 <dl class="k-facts">
 <div><dt>Also called</dt><dd>combo button.</dd></div>
 <div><dt>Good for</dt><dd>One main action with a few less common versions of it.</dd></div>
 <div><dt>Watch out</dt><dd>Actions that are not related, or a main action that people use as often as the others.</dd></div>
+<div><dt>When not to use it</dt><dd><p class="k-not">People need both actions equally often. One of the two is hidden behind the arrow and needs an extra press each time. Use instead: <a href="/patterns/button">Button</a>. <a class="kw-see" href="/patterns/splitbtn#k-wrong" aria-label="See it happen: People need both actions equally often">See it happen</a></p></dd></div>
 <div><dt>Use something else when</dt><dd><ul><li>The actions have the same weight: <a href="/patterns/button">Button</a></li><li>There is no usual action, only a list: <a href="/patterns/dropdown">Dropdown menu</a></li></ul></dd></div>
 <div><dt>Compared side by side</dt><dd><a href="/guides/split-button-or-dropdown-menu">Split button or dropdown menu?</a></dd></div>
 <div><dt>Make it work for everyone</dt><dd><ul><li>Give the small arrow its own name, such as &quot;More ways to send&quot;. WCAG 2.2, Name, Role, Value (4.1.2). The demo does this.</li><li>Make both parts at least 24 by 24 pixels. A narrow arrow is easy to miss. WCAG 2.2, Target Size (Minimum) (2.5.8). The demo does this.</li></ul></dd></div>
@@ -479,6 +515,33 @@ function rollKeys(stages) {
   return check;
 }
 window.kuiRolls = rollKeys([st]);
+})();
+</script>
+<script>
+(() => {
+const SCENE = { run(st, bad, H) {
+let done = '', n = 0; const two = '<button type="button" class="kw-b" data-a="Approved">Approve</button>', no = '<button type="button" class="kw-b" data-a="Rejected">Reject</button>';
+st.innerHTML = `<h3>Days off</h3><p>Asha Kumar, 4 to 6 March</p>${bad ? `<div class="kw-split">${two}<button type="button" class="kw-b" aria-expanded="false" aria-label="More answers"><svg viewBox="0 0 16 16" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="m3 6 5 5 5-5"/></svg></button></div><div class="kw-more" hidden>${no}</div>` : `<div class="kw-acts">${two}${no}</div>`}`;
+st.onclick = e => { const b = e.target.closest('button'); if (!b) return; n++; if (b.dataset.a) done = b.dataset.a; else { const m = H.q('.kw-more'); m.hidden = !m.hidden; b.setAttribute('aria-expanded', !m.hidden); } };
+return () => { const v = H.vis(H.all('[data-a]')); return done ? `${done} after ${n} ${n === 1 ? 'press' : 'presses'}.` : v < 2 ? 'One of the 2 answers is in view. Reject needs one more press each time.' : 'Both answers are in view.' + (n ? ' That took a press.' : ' Each one needs one press.'); };
+} };
+const land = {}, newTab = e => e.ctrlKey || e.metaKey || e.shiftKey, fonts = document.fonts.ready;
+{
+const sec = document.getElementById('k-wrong'), st = sec.querySelector('.kw-st'), line = sec.querySelector('.kw-say'), B = [...sec.querySelectorAll('.kw-bar button')]; let H, say;
+const tell = () => { const t = say?.(); if (t && line.textContent !== t) line.textContent = t; };
+const draw = bad => { H?.stop?.(); st.onclick = st.oninput = null; B.forEach((b, i) => { b.ariaPressed = !i === bad; });
+H = { q: s => st.querySelector(s), all: s => [...st.querySelectorAll(s)], say: tell,
+vis: (list, box = st) => { const b = box.getBoundingClientRect(); return list.filter(e => { const r = e.getBoundingClientRect(); return r.width && r.height && e.checkVisibility() && Math.max(b.top - r.top, r.bottom - b.bottom, b.left - r.left, r.right - b.right) <= 1; }).length; } };
+say = SCENE.run(st, bad, H); tell(); };
+sec.hidden = false; B.forEach((b, i) => b.addEventListener('click', () => draw(!i)));
+let wait = 0; const soon = () => { cancelAnimationFrame(wait); wait = requestAnimationFrame(tell); };
+['click', 'input', 'change', 'submit', 'keyup', 'scroll', 'toggle'].forEach(t => st.addEventListener(t, soon, true)); addEventListener('resize', soon); fonts.then(soon);
+draw(true); land['k-wrong'] = () => { draw(true); return [sec, st]; };
+}
+const go = () => { const f = land[location.hash.slice(1)]; if (!f) return; const [to, st] = f(); let mine = true; ['wheel', 'keydown', 'pointerdown'].forEach(t => addEventListener(t, () => { mine = false; }));
+const move = () => { if (mine) to.scrollIntoView({ behavior: 'instant' }); }, twice = () => { move(); requestAnimationFrame(move); }; move(); if (st) st.focus({ preventScroll: true }); addEventListener('load', twice); fonts.then(twice); };
+go(); addEventListener('hashchange', go);
+document.querySelector('.k-facts').addEventListener('click', e => { if (e.target.href === location.href && !newTab(e)) { e.preventDefault(); go(); } });
 })();
 </script>
 <script>

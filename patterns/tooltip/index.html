@@ -47,6 +47,7 @@ body{margin:0;background:var(--k-bg);color:var(--k-fg);font:400 16px/1.6 Figtree
 .k-facts dd{margin:0;color:var(--k-muted);overflow-wrap:anywhere}
 .k-facts ul{margin:0;padding:0 0 0 20px}
 .k-facts li{margin:2px 0}
+.k-facts .k-not{margin:0 0 6px}
 .k-sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
 .k-code,.k-add{margin:0 0 20px}
 .k-ch{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:8px}
@@ -188,6 +189,38 @@ body{margin:0;background:var(--k-bg);color:var(--k-fg);font:400 16px/1.6 Figtree
 [data-roll]:focus-visible{outline:2px solid var(--ring,#3557e0);outline-offset:2px}
 .stage[data-roll]:focus-visible{outline-offset:-3px}
 </style>
+<style>
+.k-page .kw[hidden]{display:none}
+.kw>p{margin:0 0 12px}
+.kw,.k-demo,.kp{scroll-margin-top:12px}
+.kw-bar{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:12px}
+.kw-bar [aria-pressed="true"]{border-color:var(--k-fg);background:var(--k-fg);color:var(--k-bg)}
+.kw-st{box-sizing:border-box;max-width:380px;padding:16px;border:1px solid var(--k-line);border-radius:14px;background:var(--k-surface);font-size:15px;line-height:1.5;overflow-wrap:anywhere}
+.kw .kw-say,.k-page .kw-seen{min-height:48px;margin:12px 0 0;font-weight:500}
+.kw-st *,.kw-st *::before{box-sizing:border-box}
+.kw-st h3,.kw-st p,.kw-st ul,.kw-st fieldset{min-width:0;margin:0;padding:0;border:0;list-style:none}
+.kw-st h3{margin:0 0 8px;font:600 17px/1.4 Figtree,system-ui,sans-serif}
+.kw-st p{margin:0 0 10px}
+.kw-st legend{padding:0;font-weight:500}
+.kw-st button,.kw-st input{font:inherit;color:inherit}
+.kw-b{min-height:44px;padding:0 14px;border:1px solid var(--k-field);border-radius:8px;background:var(--k-surface);font-weight:500;cursor:pointer}
+.kw-st :focus-visible,.kw-st:focus-visible{outline:2px solid var(--k-accent);outline-offset:2px}
+.kw-pick{display:flex;align-items:center;gap:10px;min-height:44px}
+.kw-pick input{flex:none;width:20px;height:20px;margin:0;accent-color:var(--k-fg)}
+.kw-line li{padding:9px 0;border-bottom:1px solid var(--k-line)}
+.kw-line:empty{display:none}
+.kw-pop{position:relative}
+.kw-over{position:absolute;top:84px;left:0;right:0;z-index:1}
+.kw-st fieldset.kw-over{padding:12px 14px;border:1px solid var(--k-field);border-radius:10px;background:var(--k-surface);box-shadow:0 8px 24px rgb(0 0 0/.18)}
+.kw-over[hidden]{display:none}
+.kw-over legend{float:left;width:100%}
+.kw-over legend+*{clear:both}
+.kw-over p{margin:0}
+.kw-pop .kw-res{min-height:190px;margin-top:8px}
+.kw-st fieldset{margin-bottom:12px}
+@media (pointer:coarse){.kw-bar .k-btn{min-height:44px}}
+@media (forced-colors:active){.kw-bar [aria-pressed="true"]{forced-color-adjust:none;background:Highlight;color:HighlightText}}
+</style>
 </head>
 <body>
 <div class="k-page">
@@ -214,9 +247,17 @@ body{margin:0;background:var(--k-bg);color:var(--k-fg);font:400 16px/1.6 Figtree
 <p class="kp-note">Do the task in version A and in version B. The page counts the info boxes that you open first.</p>
 <div id="kp-box"></div>
 </section>
+<section class="kw" id="k-wrong" aria-labelledby="k-wrong-h" hidden>
+<h2 class="k-h" id="k-wrong-h">See it go wrong: popover</h2>
+<p>People must see the page change while they work in the panel.</p>
+<div class="kw-bar" role="group" aria-label="Version"><button type="button" class="k-btn" aria-pressed="true">Popover</button><button type="button" class="k-btn" aria-pressed="false">Filters on the page</button></div>
+<div class="kw-st" role="group" tabindex="-1" aria-label="Example"></div>
+<p class="kw-say" role="status"></p>
+</section>
 <dl class="k-facts">
 <div><dt>Good for</dt><dd>Labels for icon buttons and short hints.</dd></div>
 <div><dt>Watch out</dt><dd>Essential info, or touch-only screens.</dd></div>
+<div><dt>When not to use it</dt><dd><p class="k-not">Tooltip: People need the text to make a choice. The text is hidden. People open each box and must remember what it said. Keep it on the page, like a label. Use instead: <a href="/patterns/labels">Label placement</a>. <a class="kw-see" href="/patterns/tooltip#k-see" aria-label="See it happen: People need the text to make a choice">See it happen</a></p><p class="k-not">Popover: People must see the page change while they work in the panel. The panel lies on top of the things that it changes. Use instead: <a href="/patterns/facets">Faceted search &amp; filters</a>. <a class="kw-see" href="/patterns/tooltip#k-wrong" aria-label="See it happen: People must see the page change while they work in the panel">See it happen</a></p></dd></div>
 <div><dt>Use something else when</dt><dd><ul><li>People need the text to complete the task: <a href="/patterns/labels">Label placement</a></li><li>The button opens a list of actions: <a href="/patterns/dropdown">Dropdown menu</a></li></ul></dd></div>
 <div><dt>Compared side by side</dt><dd><a href="/guides/tooltip-or-a-show-more-part">Tooltip or a &quot;show more&quot; part?</a>, <a href="/guides/product-tour-or-tooltip">Product tour or tooltip?</a></dd></div>
 <div><dt>Make it work for everyone</dt><dd><ul><li>Let people move the pointer onto the tooltip, and keep it open there. WCAG 2.2, Content on Hover or Focus (1.4.13). The demo does this.</li><li>Give an icon button its own name too. Do not use the tooltip as its only name. WCAG 2.2, Name, Role, Value (4.1.2). The demo does this.</li></ul></dd></div>
@@ -630,6 +671,42 @@ kp('.kp-bar').addEventListener('click', e => { const b = e.target.closest('butto
 next.addEventListener('click', () => { draw(next.dataset.to); st.focus({ preventScroll: true }); st.scrollIntoView({ block: 'nearest' }); });
 kp('.kp-show').addEventListener('click', () => { why(); draw(goodV); kp('.kp-say').textContent = `This is version ${goodV}, the better one. You can still do the task in both versions.`; kp('.kp-why').focus({ preventScroll: true }); });
 draw('A');
+})();
+</script>
+<script>
+(() => {
+const SCENE = { run(st, bad, H) {
+const R = [['Harbour room', 1450, 'p'], ['Garden house', 2200, 'gp'], ['Attic', 900, ''], ['Beach hut', 1700, 'g']], O = [['g', 'Garden'], ['p', 'Parking']];
+st.innerHTML = `<div class="kw-pop"><h3>Rooms</h3>${bad ? '<button type="button" class="kw-b" aria-expanded="true">Filters</button>' : ''}<fieldset class="${bad ? 'kw-over' : 'kw-flow'}"><legend>Show only rooms with</legend>${O.map(([v, t]) => `<label class="kw-pick"><input type="checkbox" value="${v}"> ${t}</label>`).join('')}${bad ? '<p>Change as many as you like. The list changes at once.</p>' : ''}</fieldset><ul class="kw-line kw-res"></ul></div>`;
+const ul = H.q('.kw-res'), box = H.q('fieldset'), b = H.q('button'), draw = () => { const on = H.all('input:checked').map(x => x.value); ul.innerHTML = R.filter(r => on.every(o => r[2].includes(o))).map(r => `<li>${r[0]}, ₹${r[1].toLocaleString('en')}</li>`).join(''); };
+box.addEventListener('change', draw); draw(); if (b) b.addEventListener('click', () => { box.hidden = !box.hidden; b.setAttribute('aria-expanded', !box.hidden); });
+return () => { const p = box.getBoundingClientRect(), L = H.all('.kw-res li'), n = bad && !box.hidden ? L.filter(l => { const r = l.getBoundingClientRect(); return r.bottom > p.top + 2 && r.top < p.bottom - 2; }).length : 0; return bad && box.hidden ? `The panel is closed. ${L.length} rooms are in view, and the filters are not.` : `The filters cover ${n} of ${L.length} rooms.` + (n ? ' People cannot see what a tick changes.' : ' People see the list change with each tick.'); };
+} }, SEE = { at: 'pair', go(S, say) { S.q('.kp-inf').click(); const n = S.all('.kp-tip').filter(x => !x.hidden).length; say(`One info box is open. People can read the day of ${n} of the ${S.all('.kp-tip').length} deliveries.`); } };
+const land = {}, newTab = e => e.ctrlKey || e.metaKey || e.shiftKey, fonts = document.fonts.ready;
+{
+const sec = document.getElementById('k-wrong'), st = sec.querySelector('.kw-st'), line = sec.querySelector('.kw-say'), B = [...sec.querySelectorAll('.kw-bar button')]; let H, say;
+const tell = () => { const t = say?.(); if (t && line.textContent !== t) line.textContent = t; };
+const draw = bad => { H?.stop?.(); st.onclick = st.oninput = null; B.forEach((b, i) => { b.ariaPressed = !i === bad; });
+H = { q: s => st.querySelector(s), all: s => [...st.querySelectorAll(s)], say: tell,
+vis: (list, box = st) => { const b = box.getBoundingClientRect(); return list.filter(e => { const r = e.getBoundingClientRect(); return r.width && r.height && e.checkVisibility() && Math.max(b.top - r.top, r.bottom - b.bottom, b.left - r.left, r.right - b.right) <= 1; }).length; } };
+say = SCENE.run(st, bad, H); tell(); };
+sec.hidden = false; B.forEach((b, i) => b.addEventListener('click', () => draw(!i)));
+let wait = 0; const soon = () => { cancelAnimationFrame(wait); wait = requestAnimationFrame(tell); };
+['click', 'input', 'change', 'submit', 'keyup', 'scroll', 'toggle'].forEach(t => st.addEventListener(t, soon, true)); addEventListener('resize', soon); fonts.then(soon);
+draw(true); land['k-wrong'] = () => { draw(true); return [sec, st]; };
+}
+land['k-see'] = () => {
+if (SEE.at === 'pair') { const s = document.querySelector('[data-pair]'), st = s.querySelector('.kp-st'), line = s.querySelector('.kp-say');
+const bad = [...s.querySelectorAll('[data-v]')].find(b => { b.click(); return st.hasAttribute('data-bad'); }); if (!bad) return [s, st];
+SEE.go({ q: x => st.querySelector(x), all: x => [...st.querySelectorAll(x)] }, t => { line.textContent = t; }); return [s, st]; }
+const d = document.querySelector('.k-demo'), st = d.querySelector('.stage'); let line = document.querySelector('.kw-seen');
+if (!line) { line = document.createElement('p'); line.className = 'kw-seen'; line.setAttribute('role', 'status'); d.after(line); }
+const later = SEE.go({ q: x => st.querySelector(x), all: x => [...st.querySelectorAll(x)] }, t => { line.textContent = t; }); if (later) setTimeout(later[1], later[0]); return [d, null];
+};
+const go = () => { const f = land[location.hash.slice(1)]; if (!f) return; const [to, st] = f(); let mine = true; ['wheel', 'keydown', 'pointerdown'].forEach(t => addEventListener(t, () => { mine = false; }));
+const move = () => { if (mine) to.scrollIntoView({ behavior: 'instant' }); }, twice = () => { move(); requestAnimationFrame(move); }; move(); if (st) st.focus({ preventScroll: true }); addEventListener('load', twice); fonts.then(twice); };
+go(); addEventListener('hashchange', go);
+document.querySelector('.k-facts').addEventListener('click', e => { if (e.target.href === location.href && !newTab(e)) { e.preventDefault(); go(); } });
 })();
 </script>
 <script>

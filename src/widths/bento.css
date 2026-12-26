@@ -1,0 +1,24 @@
+/* Phone: two columns. Tablet: four. Computer: six, with more room for the headline. */
+.s-bento { height: auto; padding: 12px; grid-template: auto/repeat(2,minmax(0,1fr)); grid-auto-flow: dense; grid-auto-rows: minmax(120px,auto); gap: 10px; }
+.s-bento>div { padding: 16px; font-size: 13px; }
+.s-bento big { font-size: 26px; }
+.s-bento .b1 { grid-row: auto; min-height: 220px; }
+.s-bento .b1 big { font-size: 36px; }
+.s-bento .bars { gap: 6px; height: 56px; }
+@media (min-width:700px) {
+  .s-bento { height: 560px; padding: 20px; grid-template: repeat(3,minmax(0,1fr))/repeat(4,minmax(0,1fr)); gap: 14px; }
+  .s-bento>div { padding: 20px; font-size: 14px; }
+  .s-bento big { font-size: 34px; }
+  .s-bento .b1 { grid-row: span 2; }
+  .s-bento .b1 big { font-size: 48px; }
+}
+@media (min-width:1100px) {
+  .s-bento { height: 680px; padding: 32px; grid-template-columns: repeat(6,minmax(0,1fr)); gap: 18px; }
+  .s-bento>div { border-radius: 20px; padding: 26px; font-size: 16px; }
+  .s-bento big { font-size: 48px; }
+  .s-bento .b1 { grid-column: span 3; }
+  .s-bento .b1 big { font-size: 72px; }
+  .s-bento .b3 { grid-column: span 2; }
+  .s-bento .b4,.s-bento .b6 { grid-column: span 3; }
+  .s-bento .b5 { grid-column: span 2; }
+}

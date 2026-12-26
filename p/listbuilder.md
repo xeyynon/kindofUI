@@ -9,6 +9,8 @@ Two lists next to each other. The left one holds what people can choose, and the
 - **Also called:** dual list, dual listbox, transfer list, shuttle
 - **Good for:** Columns of a report, members of a team, and other choices whose order matters
 - **Watch out:** Short lists, because a few checkboxes take less room
+- **When not to use it:**
+  - There are only a few options, and their order does not matter. Each choice needs two presses: one on the item and one on Add. Use instead: [Checkbox](checkbox.md). See it happen: https://kindofui.vercel.app/patterns/listbuilder#k-wrong
 - **Use something else when:**
   - There are only a few options, and their order does not matter: [Checkbox](checkbox.md)
   - People only change the order of one list: [Drag and drop reorder](dragdrop.md)

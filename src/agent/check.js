@@ -1,6 +1,7 @@
 /* ---------- check: press the keys of the contracts on one page and say what happened ---------- */
 const KEY_WORDS = { ArrowUp: 'Up Arrow', ArrowDown: 'Down Arrow', ArrowLeft: 'Left Arrow', ArrowRight: 'Right Arrow', PageUp: 'Page Up', PageDown: 'Page Down', ',': 'Comma', '*': 'Star' };
 const KIND_NAMES = { 'menu-choice': 'Menu button, with one item chosen', 'disclosure-menu': 'Disclosure with links', toggle: 'Toggle button', choice: 'Buttons, one is on', sort: 'Table that sorts', select: 'Select', tags: 'Tag input', send: 'Message field', 'form-errors': 'Form with a list of mistakes' };
+const PAGE_KIND = 'page';   /* no control, but the check of the whole page: whole-page.js */
 const NOT_BY_NAME = ['reorder', 'tour', 'focus-moves'];   /* these need details of our own demos */
 const kindName = k => KIND_NAMES[k] || KINDS[k].name, KIND_LIST = Object.keys(KINDS).filter(k => !NOT_BY_NAME.includes(k));
 const RULE = { guide: 'The W3C guide asks for this', optional: 'The guide calls this optional', own: 'Our own rule, not a rule of the guide' };
@@ -17,7 +18,7 @@ function placeOf(page, allowRemote) {
 }
 
 /* Text from the page is cut to 40 characters and marked, because an agent can read this result. */
-const cut = s => { const t = s.replace(/[\u0000-\u001f\u007f-\u009f\u200b-\u200f\u2028-\u202e\u2066-\u2069]+/g, ' ').replace(/[[\]"]/g, "'").trim(); return `[page text: "${t.length > 40 ? t.slice(0, 40) + '...' : t}"]`; };
+const cut = (s, max = 40) => { const t = s.replace(/[\u0000-\u001f\u007f-\u009f\u200b-\u200f\u2028-\u202e\u2066-\u2069]+/g, ' ').replace(/[[\]"]/g, "'").trim(); return `[page text: "${t.length > max ? t.slice(0, max) + '...' : t}"]`; };
 function mark(message, heard, own = []) {
   const known = [...new Set([...heard].flatMap(s => [s, s.slice(0, 40)]))].filter(Boolean).sort((a, b) => b.length - a.length); let out = '';
   const m = /^(Expected )([\s\S]*)(, got )([\s\S]*)$/.exec(message), n = /^(The next button must show three different slides: )([\s\S]*)$/.exec(message); if (m && !message.startsWith('Expected the focus')) return m[1] + cut(m[2]) + m[3] + cut(m[4]); if (n) return n[1] + cut(n[2]);
@@ -56,15 +57,16 @@ const TURNED = { ArrowRight: 'ArrowDown', ArrowLeft: 'ArrowUp' };
 
 /* page: a file or an address; html: text of a page. plan: for our own tests, the exact lines to press: [{ kind, l, o, part }] */
 async function check({ page, html, kind, inside, opener, browser, allowRemote, plan, total = 60000, perLine = 10000, signal }) {
-  const end = Date.now() + total, left = () => end - Date.now(); if (kind && !KIND_LIST.includes(kind)) throw new Stop(`There is no kind "${String(kind).slice(0, 40)}". The kinds are: ${KIND_LIST.join(', ')}.`); if (!html) placeOf(page, allowRemote);
+  const end = Date.now() + total, left = () => end - Date.now(); if (kind && kind !== PAGE_KIND && !KIND_LIST.includes(kind)) throw new Stop(`There is no kind "${String(kind).slice(0, 40)}". The kinds are: ${PAGE_KIND}, ${KIND_LIST.join(', ')}.`); if (kind === PAGE_KIND && (inside || opener)) throw new Stop('--kind page looks at the whole page. It takes no --in and no --opener.'); if (!html) placeOf(page, allowRemote);
   const b = await startBrowser({ browser, allowRemote }), stop = () => { b.close(); }; if (signal) { if (signal.aborted) stop(); signal.addEventListener('abort', stop); }
-  const res = { build: BUILD, browser: b.name, found: [], hints: [], lines: [], unfinished: null, blocked: [], scriptErrors: 0 };
+  const res = { build: BUILD, browser: b.name, found: [], hints: [], lines: [], page: null, unfinished: null, blocked: [], scriptErrors: 0 };
   try {
     let url; if (html) { const f = path.join(b.dir, 'page.html'); fs.writeFileSync(f, '\ufeff' + html); url = pathToFileURL(f).href; } else url = placeOf(page, allowRemote);
     const p = await openPage(b, { url, root: inside, allowRemote }), late = 'The check took longer than ' + total / 1000 + ' seconds.'; await within(p.go(), left(), late);
     if (inside) { const n = await p.evaluate(`(s => { try { const l = document.querySelectorAll(s); return l.length ? { n: l.length, self: l[0].matches('button,summary,input,select,textarea,[role=button],[role=tablist],[role=toolbar],[role=tree],[role=radiogroup],[role=combobox],[role=slider],[role=spinbutton],[role=switch],[role=checkbox],[role=group]') } : { n: 0 }; } catch (_) { return null; } })(${JSON.stringify(inside)})`);
       if (!n) throw new Stop('The selector of --in is not a correct CSS selector.'); if (!n.n) throw new Stop('No part of the page fits the selector of --in.'); if (n.self && n.n === 1) p.setRoot(inside = `:has(> :is(${inside}))`); }
     let parts; if (plan) { parts = [{ kind: null, o: {}, lines: plan, count: 1, notes: [] }]; await nap(200); }
+    else if (kind === PAGE_KIND) parts = [];
     else { const f = await within(p.evaluate(`globalThis.__parts(${JSON.stringify(inside || null)}, ${JSON.stringify(kind || null)}, ${JSON.stringify(opener || null)})`), left(), late); parts = f.parts; res.hints = f.hints; }
     let dirty = false; const home = await p.d.url();
     const fresh = async () => { if (!dirty && await p.d.url() === home) return; await p.go(); dirty = false; };
@@ -85,10 +87,13 @@ async function check({ page, html, kind, inside, opener, browser, allowRemote, p
       }
       if (res.unfinished) break;
     }
+    /* the whole page comes last, so that it takes no time from the keys of the controls */
+    if (!plan && !inside && !opener && (!kind || kind === PAGE_KIND)) { const slow = 'The page did not answer, or the time was over', none = why => ({ lines: Object.keys(PAGE_RULES).map(rule => ({ rule, result: 'not tested', what: why + '.' })), stops: 0, measured: 0, unmeasured: 0, done: false, why });
+      if (res.unfinished || left() < 4000) res.page = none(res.unfinished ? 'The check stopped before this' : 'The time was over. Use --kind page for this part alone'); else { p.setRoot(null); const ms = Math.min(left() - 3000, kind ? Infinity : 25000); try { await within(p.go(), left(), slow); res.page = await within(wholePage(p, ms), ms + 2500, slow); } catch (e) { res.page = none(e instanceof Stop ? sentence(e.message).slice(0, -1) : 'The page could not be read'); } } res.page.alone = kind === PAGE_KIND; }
     res.blocked = [...p.blocked].filter(h => /^[\w.:[\]-]{1,100}$/.test(h)).slice(0, 5); res.scriptErrors = p.errors();
   } finally { if (signal) signal.removeEventListener('abort', stop); await b.close(); }
-  const n = w => res.lines.filter(w).length; res.pressed = n(r => ['ok', 'fault', 'missing'].includes(r.result)); res.faults = n(r => r.result === 'fault'); res.notTested = n(r => r.result === 'not tested' && r.rule === 'guide');
-  res.exit = res.faults ? 1 : res.unfinished || !res.pressed || res.notTested ? 2 : 0; res.notCovered = LIMITS; return res;
+  const n = w => res.lines.filter(w).length; res.pressed = n(r => ['ok', 'fault', 'missing'].includes(r.result)); const pg = res.page || { lines: [], stops: 0, done: true }; res.keyFaults = n(r => r.result === 'fault'); res.pageFaults = pg.lines.filter(l => l.result === 'fault').length; res.faults = res.keyFaults + res.pageFaults; res.notTested = n(r => r.result === 'not tested' && r.rule === 'guide');
+  const any = res.pressed || pg.stops; res.exit = res.faults ? 1 : res.unfinished || !any || !pg.done || res.notTested ? 2 : 0; res.notCovered = LIMITS + (res.page ? ' ' + PAGE_LIMITS : ''); return res;
 }
 
 const sentence = s => /[.!?]$/.test(s) ? s : s + '.';
@@ -96,12 +101,15 @@ const keysText = r => (r.part ? r.part + ', ' : '') + r.keys.join(` ${r.join} `)
 function report(res) {
   const out = [`kindofui key check, build ${res.build}`, ''], WORD = { ok: 'ok', fault: 'FAULT', missing: 'no', 'not tested': 'not tested', 'does not apply': 'does not apply', 'not finished': 'NOT FINISHED' };
   if (res.found.length) out.push('Found: ' + res.found.map(f => `${f.name} (--kind ${f.kind})${f.count > f.tested && f.tested ? `, ${f.count} on the page, ${f.tested === 1 ? 'the first one' : 'the first ' + f.tested} tested` : ''}`).join('; ') + '.');
-  res.found.forEach(f => f.notes.forEach(t => out.push(`${f.name}: ${t}`))); out.push(...res.hints); if (!res.found.length && !res.lines.length) out.push('The page declares no control of a kind that this check knows (role, aria-expanded, aria-haspopup, aria-pressed). Name the kind with --kind, or list the kinds with: check --kinds');
+  res.found.forEach(f => f.notes.forEach(t => out.push(`${f.name}: ${t}`))); out.push(...res.hints); if (!res.found.length && !res.lines.length && !(res.page && res.page.alone)) out.push('The page declares no control of a kind that this check knows (role, aria-expanded, aria-haspopup, aria-pressed). Name the kind with --kind, or list the kinds with: check --kinds');
   let kind = null; for (const r of res.lines) { if (r.kind !== kind) { kind = r.kind; out.push('', kindName(kind)); }
     out.push(`- ${WORD[r.result]} | ${keysText(r)}: ${r.must} ${r.rule === 'optional' && r.result === 'missing' ? 'The guide calls this optional, so it is not a fault' : RULE[r.rule]}${r.source ? ': ' + r.source : '.'}`); if (r.happened) out.push(`  What happened: ${sentence(r.happened)}`); if (r.note) out.push(`  Note: ${sentence(r.note)}`); }
+  if (res.page) out.push(...(res.page.alone ? [] : ['']), 'The whole page', ...(res.page.lines.length ? pageReport(res.page) : ['- does not apply | Tab came to no control.']));
   out.push(''); if (res.unfinished) out.push(`The check stopped. This line did not finish: ${keysText(res.unfinished)} (${kindName(res.unfinished.kind)}).`);
-  out.push(`${res.pressed} ${res.pressed === 1 ? 'line' : 'lines'} pressed in ${res.browser}. ` + (res.faults ? `${res.faults} ${res.faults === 1 ? 'line' : 'lines'} that the W3C guide asks for failed.` : res.exit === 0 ? 'No fault found by this check.' : res.pressed ? 'No fault found in those lines, but the check is not complete.' : 'Nothing was pressed.')); if (res.notTested) out.push(`${res.notTested} ${res.notTested === 1 ? 'line that the guide asks for was' : 'lines that the guide asks for were'} not tested.`);
+  if (res.page && res.page.alone) out.push(`Walked in ${res.browser}.` + (res.exit === 0 ? ' No fault found by this check.' : res.page.done ? '' : ' The check is not complete.'));
+  else out.push(`${res.pressed} ${res.pressed === 1 ? 'line' : 'lines'} pressed in ${res.browser}. ` + (res.keyFaults ? `${res.keyFaults} ${res.keyFaults === 1 ? 'line' : 'lines'} that the W3C guide asks for failed.` : res.exit === 0 ? 'No fault found by this check.' : res.faults ? '' : res.pressed || (res.page && res.page.stops) ? 'No fault found in what was tested, but the check is not complete.' : 'Nothing was pressed.').trim());
+  if (res.page) { const look = res.page.lines.filter(l => l.result === 'look').length; out.push(`The whole page: ${res.page.stops} Tab ${res.page.stops === 1 ? 'stop' : 'stops'}, ${res.pageFaults} clear ${res.pageFaults === 1 ? 'fault' : 'faults'}, ${look} ${look === 1 ? 'place' : 'places'} to look at.`); } if (res.notTested) out.push(`${res.notTested} ${res.notTested === 1 ? 'line that the guide asks for was' : 'lines that the guide asks for were'} not tested.`);
   if (res.scriptErrors) out.push(`The page had ${res.scriptErrors} script ${res.scriptErrors === 1 ? 'error' : 'errors'}.`); if (res.blocked.length) out.push(`The page asked for files from ${res.blocked.join(', ')}. This check did not load them. A person can allow that with --allow-remote.`);
   if (/Edge/.test(res.browser)) out.push('Microsoft Edge connects to Microsoft by itself when it starts. This tool cannot turn that off. Use Chrome or Chromium with --browser if you do not want that.');
-  out.push(res.notCovered); if (!res.pressed) out.push('Nothing was tested. This is not a pass.'); return out.join('\n');
+  out.push(res.notCovered); if (!res.pressed && !(res.page && (res.page.stops || res.page.lines.length))) out.push('Nothing was tested. This is not a pass.'); return out.join('\n');
 }

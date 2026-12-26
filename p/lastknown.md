@@ -8,6 +8,8 @@ While fresh data loads, keep the data from last time on screen. Add a small "Upd
 
 - **Good for:** Dashboards, inboxes and lists that refresh data people already see
 - **Watch out:** First load, when there is nothing to show yet and a skeleton is better
+- **When not to use it:**
+  - An old value can do harm, such as a price that people pay now. People decide with the old price and pay the new one. Use instead: [Loaders & progress](loaders.md). See it happen: https://kindofui.vercel.app/patterns/lastknown#k-wrong
 - **Use something else when:**
   - There is nothing to show yet: [Skeleton loading](skeleton.md)
   - An old value can do harm, such as a price that people pay now: [Loaders & progress](loaders.md)

@@ -47,6 +47,7 @@ body{margin:0;background:var(--k-bg);color:var(--k-fg);font:400 16px/1.6 Figtree
 .k-facts dd{margin:0;color:var(--k-muted);overflow-wrap:anywhere}
 .k-facts ul{margin:0;padding:0 0 0 20px}
 .k-facts li{margin:2px 0}
+.k-facts .k-not{margin:0 0 6px}
 .k-sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
 .k-code,.k-add{margin:0 0 20px}
 .k-ch{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:8px}
@@ -190,6 +191,52 @@ body{margin:0;background:var(--k-bg);color:var(--k-fg);font:400 16px/1.6 Figtree
 [data-roll]:focus-visible{outline:2px solid var(--ring,#3557e0);outline-offset:2px}
 .stage[data-roll]:focus-visible{outline-offset:-3px}
 </style>
+<style>
+.k-wd[hidden],.k-wd [hidden]{display:none}
+.k-wd p{margin:0 0 16px;color:var(--k-muted)}
+.k-wd .k-pick{margin-bottom:12px}
+.k-wd figure{margin:0 0 24px}
+.k-wd figcaption{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:4px 12px;min-height:36px;margin-bottom:8px;font-size:14px;color:var(--k-muted)}
+.k-wd b{font-weight:600;color:var(--k-fg)}
+.k-wd .k-btn[aria-pressed="true"]{background:var(--k-fg);border-color:var(--k-fg);color:var(--k-bg)}
+.k-box{box-sizing:border-box;width:fit-content;max-width:100%;overflow:hidden;border:1px solid var(--k-line);border-radius:10px;background:var(--k-surface)}
+.k-box[tabindex="0"]{overflow-x:auto}
+.k-box:focus-visible{outline:2px solid var(--k-accent);outline-offset:2px}
+.k-box div{overflow:hidden}
+.k-box iframe{display:block;border:0;background:#fff;color-scheme:light;transform-origin:0 0}
+@media (min-width:800px){.k-wd figure:nth-of-type(2){margin-inline:-5px}.k-wd figure:nth-of-type(2) figcaption{margin-inline:5px}}
+@media (max-width:360px){.k-wd figure{margin-inline:-16px}.k-wd figcaption{margin-inline:16px}.k-box{border-inline:0;border-radius:0}}
+</style>
+<style>
+.k-page .kw[hidden]{display:none}
+.kw>p{margin:0 0 12px}
+.kw,.k-demo,.kp{scroll-margin-top:12px}
+.kw-bar{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:12px}
+.kw-bar [aria-pressed="true"]{border-color:var(--k-fg);background:var(--k-fg);color:var(--k-bg)}
+.kw-st{box-sizing:border-box;max-width:380px;padding:16px;border:1px solid var(--k-line);border-radius:14px;background:var(--k-surface);font-size:15px;line-height:1.5;overflow-wrap:anywhere}
+.kw .kw-say{min-height:48px;margin:12px 0 0;font-weight:500}
+.kw-st *,.kw-st *::before{box-sizing:border-box}
+.kw-st h3,.kw-st p{min-width:0;margin:0;padding:0;border:0;list-style:none}
+.kw-st h3{margin:0 0 8px;font:600 17px/1.4 Figtree,system-ui,sans-serif}
+.kw-st p{margin:0 0 10px}
+.kw-l{padding:0;font-weight:500}
+.kw-l{display:block;margin:0 0 12px}
+.kw-st button,.kw-st input{font:inherit;color:inherit}
+.kw-l input{display:block;width:100%;min-height:44px;margin-top:4px;padding:9px 12px;border:1px solid var(--k-field);border-radius:8px;background:var(--k-surface);font-weight:400;font-size:16px}
+.kw-b,.kw-go{min-height:44px;padding:0 14px;border:1px solid var(--k-field);border-radius:8px;background:var(--k-surface);font-weight:500;cursor:pointer}
+.kw-st .kw-go{border-color:var(--k-fg);background:var(--k-fg);color:var(--k-surface);font-weight:600}
+.kw-st .kw-go+p{margin-top:12px}
+.kw-st :focus-visible,.kw-st:focus-visible{outline:2px solid var(--k-accent);outline-offset:2px}
+.kw-box{height:270px;margin:-16px;padding:16px;border-radius:13px;overflow:auto}
+.kw-box:focus-visible{outline-offset:-3px!important}
+.kw-acts{display:flex;gap:8px}
+.kw-acts+p{margin-top:12px}
+.kw-l+.kw-b{align-self:end}
+.kw-acts[hidden]{display:none}
+.kw-go[disabled]{opacity:.55;cursor:default}
+@media (pointer:coarse){.kw-bar .k-btn{min-height:44px}}
+@media (forced-colors:active){.kw-bar [aria-pressed="true"]{forced-color-adjust:none;background:Highlight;color:HighlightText}}
+</style>
 </head>
 <body>
 <div class="k-page">
@@ -216,16 +263,30 @@ body{margin:0;background:var(--k-bg);color:var(--k-fg);font:400 16px/1.6 Figtree
   </div>
 
 </div>
+<section class="k-wd" id="k-wd" aria-labelledby="k-wd-h" hidden>
+<h2 class="k-h" id="k-wd-h">At three widths</h2>
+<p>The working demo in three frames. Each frame is a real window, so the width rules of the code act as on a phone, a tablet and a computer. The frames also use the <a href="#k-wd-css">CSS for each screen size</a>.</p>
+<fieldset class="k-pick"><legend>Direction</legend><label><input type="radio" name="k-dir" value="ltr" autocomplete="off" checked><span>Left to right</span></label><label><input type="radio" name="k-dir" value="rtl" autocomplete="off"><span>Right to left</span></label></fieldset>
+<p class="k-turn" role="status" hidden>The words stay English. Only the direction changes. Each English line keeps its reading order here. On your own page, put English lines in a bdi element for that.</p>
+</section>
 <section class="kp" data-pair aria-labelledby="k-try">
 <h2 class="k-h" id="k-try">Try both versions</h2>
 <p class="kp-task">The bill goes to the same address as the parcel. Fill in the rest of the form and press Continue.</p>
 <p class="kp-note">Do the task in version A and in version B. The page counts the fields that you type again.</p>
 <div id="kp-box"></div>
 </section>
+<section class="kw" id="k-wrong" aria-labelledby="k-wrong-h" hidden>
+<h2 class="k-h" id="k-wrong-h">See it go wrong</h2>
+<p>The form has many groups of questions.</p>
+<div class="kw-bar" role="group" aria-label="Version"><button type="button" class="k-btn" aria-pressed="true">One long form</button><button type="button" class="k-btn" aria-pressed="false">Steps</button></div>
+<div class="kw-st" role="group" tabindex="-1" aria-label="Example"></div>
+<p class="kw-say" role="status"></p>
+</section>
 <dl class="k-facts">
 <div><dt>Also called</dt><dd>form design, field group.</dd></div>
 <div><dt>Good for</dt><dd>Any form with more than two or three questions.</dd></div>
 <div><dt>Watch out</dt><dd>Two columns of questions that are not related, and fields that are all the same width.</dd></div>
+<div><dt>When not to use it</dt><dd><p class="k-not">The form has many groups of questions. Most questions and the Send button are far below the screen, so people cannot see how much is left. Use instead: <a href="/patterns/stepper">Stepper / wizard</a>. <a class="kw-see" href="/patterns/formlayout#k-wrong" aria-label="See it happen: The form has many groups of questions">See it happen</a></p></dd></div>
 <div><dt>Use something else when</dt><dd><ul><li>The form has many groups of questions: <a href="/patterns/stepper">Stepper / wizard</a></li><li>Each change saves itself: <a href="/patterns/settings">Settings page</a></li></ul></dd></div>
 <div><dt>Compared side by side</dt><dd><a href="/guides/chat-or-form">Chat or form?</a></dd></div>
 <div><dt>Make it work for everyone</dt><dd><ul><li>Give each group of questions a legend, not only bold text. WCAG 2.2, Info and Relationships (1.3.1). The demo does this.</li><li>Set autocomplete for the name, the address and the phone number. Then the browser can fill them. WCAG 2.2, Identify Input Purpose (1.3.5). The demo does this.</li></ul></dd></div>
@@ -330,6 +391,31 @@ Use the kindofui reference code below for the look and behaviour. Adapt it to my
       go.ariaBusy = 'true'; st.textContent = 'Saving…'; setTimeout(() =&gt; { go.ariaBusy = null; st.textContent = 'Address saved.'; }, 900); });
   })();
 });</code></pre></div>
+<details class="k-more" id="k-wd-css"><summary>Add the layout for each screen size</summary>
+<p>The code above shows the demo in a small box. Put this after the CSS, and the demo fills a phone, a tablet or a computer, as in the three frames.</p>
+<div class="k-add"><div class="k-ch"><h3>CSS for each screen size</h3><button type="button" class="k-btn" data-k-copy aria-label="Copy CSS for each screen size">Copy</button></div><pre tabindex="0" role="region" aria-label="CSS for each screen size"><code>/* The form stays one column at every size. Tablet: it does not get wider than its answers. Computer: the title of each part stands beside its fields. */
+.s-fml { height: 560px; font-size: 15px; }
+.s-fml .sc { padding: 20px 16px; }
+.s-fml legend { margin-bottom: 14px; font-size: 20px; }
+.s-fml .f { margin-bottom: 16px; }
+.s-fml input { height: 44px; padding: 0 12px; font-size: 16px; }
+.s-fml .two .f:first-child { width: 112px; }
+.s-fml .ft { padding: 12px 16px; }
+.s-fml button { min-height: 44px; padding: 8px 22px; font-size: 15px; }
+@media (min-width:700px) {
+  .s-fml { height: 640px; }
+  .s-fml .sc,.s-fml .ft { padding-inline: calc(50% - 240px); }
+  .s-fml .sc { padding-top: 32px; }
+}
+@media (min-width:1100px) {
+  .s-fml .sc,.s-fml .ft { padding-inline: calc(50% - 440px); }
+  .s-fml .sc { padding-top: 48px; }
+  .s-fml fieldset { padding-inline-start: 360px; }
+  .s-fml fieldset+fieldset { margin-top: 28px; padding-top: 32px; border-top: 1px solid #dcdfe4; }
+  .s-fml legend { float: inline-start; width: 320px; margin-inline-start: -360px; font-size: 22px; }
+  .s-fml .ft { padding-block: 16px; }
+}</code></pre></div>
+</details>
 </div>
 <div data-k-fw="React" hidden>
 <div class="k-code"><div class="k-ch"><h3>Install</h3><button type="button" class="k-btn" data-k-copy aria-label="Copy Install">Copy</button></div><pre tabindex="0" role="region" aria-label="Install" class="k-wrap"><code>npx shadcn add https://kindofui.vercel.app/r/react-formlayout.json</code></pre></div>
@@ -565,6 +651,7 @@ function rollKeys(stages) {
 window.kuiRolls = rollKeys([st]);
 })();
 </script>
+<script src="/patterns/widths.js" defer></script>
 <script>
 (() => {
 /* Count: the fields of the bill address that you type in. A tick fills them in and costs none. */
@@ -628,6 +715,33 @@ kp('.kp-bar').addEventListener('click', e => { const b = e.target.closest('butto
 next.addEventListener('click', () => { draw(next.dataset.to); st.focus({ preventScroll: true }); st.scrollIntoView({ block: 'nearest' }); });
 kp('.kp-show').addEventListener('click', () => { why(); draw(goodV); kp('.kp-say').textContent = `This is version ${goodV}, the better one. You can still do the task in both versions.`; kp('.kp-why').focus({ preventScroll: true }); });
 draw('A');
+})();
+</script>
+<script>
+(() => {
+const SCENE = { run(st, bad, H) {
+const G = { You: ['Name', 'Date of birth', 'Phone'], Home: ['Street', 'Town', 'PIN code', 'Since when'], Work: ['Employer', 'Job', 'Income'], Loan: ['Amount', 'Reason', 'Months', 'First payment'] }, K = Object.keys(G), n = Object.values(G).flat().length, field = f => `<label class="kw-l">${f}<input autocomplete="off"></label>`; let at = 0;
+const draw = () => { st.innerHTML = `<div class="kw-box" tabindex="0" role="region" aria-label="Ask for a loan">${bad ? K.map(k => `<h3>${k}</h3>${G[k].map(field).join('')}`).join('') + '<button type="button" class="kw-go">Send</button>' : `<p>Step ${at + 1} of ${K.length}</p><h3>${K[at]}</h3>${G[K[at]].map(field).join('')}<div class="kw-acts">${at ? '<button type="button" class="kw-b" data-go="-1">Back</button>' : ''}${at < K.length - 1 ? '<button type="button" class="kw-go" data-go="1">Next</button>' : '<button type="button" class="kw-go">Send</button>'}</div>`}</div>`; };
+draw(); st.onclick = e => { const b = e.target.closest('[data-go]'); if (b) { at += +b.dataset.go; draw(); H.q('.kw-box').focus({ preventScroll: true }); } };
+return () => { const box = H.q('.kw-box'), L = H.all('.kw-l'), v = H.vis(L, box), far = Math.round(H.q('.kw-go').getBoundingClientRect().bottom - box.getBoundingClientRect().bottom); return bad ? `${v} of ${n} questions are in view.${far > 0 ? ` The Send button is ${far.toLocaleString('en')} pixels further down.` : ''}` : `Step ${at + 1} of ${K.length} asks ${L.length} questions, and ${v} of them are in view.`; };
+} };
+const land = {}, newTab = e => e.ctrlKey || e.metaKey || e.shiftKey, fonts = document.fonts.ready;
+{
+const sec = document.getElementById('k-wrong'), st = sec.querySelector('.kw-st'), line = sec.querySelector('.kw-say'), B = [...sec.querySelectorAll('.kw-bar button')]; let H, say;
+const tell = () => { const t = say?.(); if (t && line.textContent !== t) line.textContent = t; };
+const draw = bad => { H?.stop?.(); st.onclick = st.oninput = null; B.forEach((b, i) => { b.ariaPressed = !i === bad; });
+H = { q: s => st.querySelector(s), all: s => [...st.querySelectorAll(s)], say: tell,
+vis: (list, box = st) => { const b = box.getBoundingClientRect(); return list.filter(e => { const r = e.getBoundingClientRect(); return r.width && r.height && e.checkVisibility() && Math.max(b.top - r.top, r.bottom - b.bottom, b.left - r.left, r.right - b.right) <= 1; }).length; } };
+say = SCENE.run(st, bad, H); tell(); };
+sec.hidden = false; B.forEach((b, i) => b.addEventListener('click', () => draw(!i)));
+let wait = 0; const soon = () => { cancelAnimationFrame(wait); wait = requestAnimationFrame(tell); };
+['click', 'input', 'change', 'submit', 'keyup', 'scroll', 'toggle'].forEach(t => st.addEventListener(t, soon, true)); addEventListener('resize', soon); fonts.then(soon);
+draw(true); land['k-wrong'] = () => { draw(true); return [sec, st]; };
+}
+const go = () => { const f = land[location.hash.slice(1)]; if (!f) return; const [to, st] = f(); let mine = true; ['wheel', 'keydown', 'pointerdown'].forEach(t => addEventListener(t, () => { mine = false; }));
+const move = () => { if (mine) to.scrollIntoView({ behavior: 'instant' }); }, twice = () => { move(); requestAnimationFrame(move); }; move(); if (st) st.focus({ preventScroll: true }); addEventListener('load', twice); fonts.then(twice); };
+go(); addEventListener('hashchange', go);
+document.querySelector('.k-facts').addEventListener('click', e => { if (e.target.href === location.href && !newTab(e)) { e.preventDefault(); go(); } });
 })();
 </script>
 <script>

@@ -47,6 +47,7 @@ body{margin:0;background:var(--k-bg);color:var(--k-fg);font:400 16px/1.6 Figtree
 .k-facts dd{margin:0;color:var(--k-muted);overflow-wrap:anywhere}
 .k-facts ul{margin:0;padding:0 0 0 20px}
 .k-facts li{margin:2px 0}
+.k-facts .k-not{margin:0 0 6px}
 .k-sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
 .k-code,.k-add{margin:0 0 20px}
 .k-ch{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:8px}
@@ -182,6 +183,26 @@ body{margin:0;background:var(--k-bg);color:var(--k-fg);font:400 16px/1.6 Figtree
 [data-roll]:focus-visible{outline:2px solid var(--ring,#3557e0);outline-offset:2px}
 .stage[data-roll]:focus-visible{outline-offset:-3px}
 </style>
+<style>
+.k-wd[hidden],.k-wd [hidden]{display:none}
+.k-wd p{margin:0 0 16px;color:var(--k-muted)}
+.k-wd .k-pick{margin-bottom:12px}
+.k-wd figure{margin:0 0 24px}
+.k-wd figcaption{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:4px 12px;min-height:36px;margin-bottom:8px;font-size:14px;color:var(--k-muted)}
+.k-wd b{font-weight:600;color:var(--k-fg)}
+.k-wd .k-btn[aria-pressed="true"]{background:var(--k-fg);border-color:var(--k-fg);color:var(--k-bg)}
+.k-box{box-sizing:border-box;width:fit-content;max-width:100%;overflow:hidden;border:1px solid var(--k-line);border-radius:10px;background:var(--k-surface)}
+.k-box[tabindex="0"]{overflow-x:auto}
+.k-box:focus-visible{outline:2px solid var(--k-accent);outline-offset:2px}
+.k-box div{overflow:hidden}
+.k-box iframe{display:block;border:0;background:#fff;color-scheme:light;transform-origin:0 0}
+@media (min-width:800px){.k-wd figure:nth-of-type(2){margin-inline:-5px}.k-wd figure:nth-of-type(2) figcaption{margin-inline:5px}}
+@media (max-width:360px){.k-wd figure{margin-inline:-16px}.k-wd figcaption{margin-inline:16px}.k-box{border-inline:0;border-radius:0}}
+</style>
+<style>
+.k-demo,.kp{scroll-margin-top:12px}
+.k-page .kw-seen{min-height:48px;margin:12px 0 0;font-weight:500}
+</style>
 </head>
 <body>
 <div class="k-page">
@@ -202,6 +223,12 @@ body{margin:0;background:var(--k-bg);color:var(--k-fg);font:400 16px/1.6 Figtree
   </div>
 
 </div>
+<section class="k-wd" id="k-wd" aria-labelledby="k-wd-h" hidden>
+<h2 class="k-h" id="k-wd-h">At three widths</h2>
+<p>The working demo in three frames. Each frame is a real window, so the width rules of the code act as on a phone, a tablet and a computer. The frames also use the <a href="#k-wd-css">CSS for each screen size</a>.</p>
+<fieldset class="k-pick"><legend>Direction</legend><label><input type="radio" name="k-dir" value="ltr" autocomplete="off" checked><span>Left to right</span></label><label><input type="radio" name="k-dir" value="rtl" autocomplete="off"><span>Right to left</span></label></fieldset>
+<p class="k-turn" role="status" hidden>The words stay English. Only the direction changes. Each English line keeps its reading order here. On your own page, put English lines in a bdi element for that.</p>
+</section>
 <section class="kp" data-pair aria-labelledby="k-try">
 <h2 class="k-h" id="k-try">Try both versions</h2>
 <p class="kp-task">Archive the message. Then mark it as unread. Then remind yourself of it later.</p>
@@ -212,6 +239,7 @@ body{margin:0;background:var(--k-bg);color:var(--k-fg);font:400 16px/1.6 Figtree
 <div><dt>Also called</dt><dd>action bar, tool strip.</dd></div>
 <div><dt>Good for</dt><dd>Three or more controls that change the same thing.</dd></div>
 <div><dt>Watch out</dt><dd>Icons with no name, and tools that people can reach only here.</dd></div>
+<div><dt>When not to use it</dt><dd><p class="k-not">People use the tools only now and then. They do not know the pictures, so they guess. A wrong guess can do something that they did not want. A button with a word on it leaves no doubt. Use instead: <a href="/patterns/button">Button</a>. <a class="kw-see" href="/patterns/toolbar#k-see" aria-label="See it happen: People use the tools only now and then">See it happen</a></p></dd></div>
 <div><dt>Use something else when</dt><dd><ul><li>The tools change only the text that people select: <a href="/patterns/bubblemenu">Selection toolbar</a></li><li>There are only one or two actions: <a href="/patterns/button">Button</a></li></ul></dd></div>
 <div><dt>Compared side by side</dt><dd><a href="/guides/toolbar-or-selection-toolbar">Toolbar or selection toolbar?</a></dd></div>
 <div><dt>Make it work for everyone</dt><dd><ul><li>Give each icon a name, and give the whole row a name too. ARIA APG, Toolbar. The demo does this.</li><li>The words that people see must be in the name. A button that shows &quot;1:1&quot; needs &quot;1:1&quot; in its name. WCAG 2.2, Label in Name (2.5.3). The demo does this.</li></ul></dd></div>
@@ -319,11 +347,34 @@ Real key presses in Chromium 158 on Windows, 25 December 2026. Not tested: other
     const stop = b =&gt; B.forEach(x =&gt; { x.tabIndex = x === b ? 0 : -1; });
     B.forEach(b =&gt; { b.addEventListener('click', () =&gt; { stop(b); const i = R.indexOf(b); if (i &lt; 0) nm.textContent = act[b.className](); else { if (i !== now.shape) change({ shape: i }); nm.textContent = label(b); } });
       b.addEventListener('focus', () =&gt; { stop(b); nm.textContent = label(b); }); b.addEventListener('pointerenter', () =&gt; { nm.textContent = label(b); }); });
-    bar.addEventListener('keydown', e =&gt; { const n = B.length, i = B.indexOf(e.target), r = R.indexOf(e.target), k = e.key; if (i &lt; 0 || e.ctrlKey || e.metaKey || e.altKey) return; let to = { ArrowRight: B[(i + 1) % n], ArrowLeft: B[(i + n - 1) % n], Home: B[0], End: B[n - 1] }[k];
+    bar.addEventListener('keydown', e =&gt; { const n = B.length, i = B.indexOf(e.target), r = R.indexOf(e.target), k = getComputedStyle(bar).direction === 'rtl' &amp;&amp; { ArrowLeft: 'ArrowRight', ArrowRight: 'ArrowLeft' }[e.key] || e.key; if (i &lt; 0 || e.ctrlKey || e.metaKey || e.altKey) return; let to = { ArrowRight: B[(i + 1) % n], ArrowLeft: B[(i + n - 1) % n], Home: B[0], End: B[n - 1] }[k];
       if (r &gt;= 0 &amp;&amp; k === 'ArrowDown') to = R[(r + 1) % R.length]; if (r &gt;= 0 &amp;&amp; k === 'ArrowUp') to = R[(r + R.length - 1) % R.length]; if (!to) return; e.preventDefault(); e.stopPropagation(); to.focus(); });
     stop(B[0]); nm.textContent = 'Point at a tool to see its name'; draw();
   })();
 });</code></pre></div>
+<details class="k-more" id="k-wd-css"><summary>Add the layout for each screen size</summary>
+<p>The code above shows the demo in a small box. Put this after the CSS, and the demo fills a phone, a tablet or a computer, as in the three frames.</p>
+<div class="k-add"><div class="k-ch"><h3>CSS for each screen size</h3><button type="button" class="k-btn" data-k-copy aria-label="Copy CSS for each screen size">Copy</button></div><pre tabindex="0" role="region" aria-label="CSS for each screen size"><code>/* Phone: the tools are at the bottom, near the thumb. Tablet and computer: they are on top, and the photo gets larger. */
+.s-tbr { height: 568px; grid-template-rows: minmax(0,1fr) auto auto; }
+.s-tbr .bar { order: 2; gap: 3px; padding: 12px 4px; }
+.s-tbr .bar button { height: 44px; }
+.s-tbr .ph { zoom: 1.35; }
+.s-tbr .nm { font-size: 14px; }
+@media (min-width:700px) {
+  .s-tbr { height: 560px; grid-template-rows: auto minmax(0,1fr) auto; }
+  .s-tbr .bar { order: 0; gap: 8px; padding: 10px; }
+  .s-tbr .bar button { min-width: 44px; padding: 0 12px; font-size: 15px; }
+  .s-tbr .g { gap: 6px; margin: 0 14px; padding: 0 20px; }
+  .s-tbr .ph { zoom: 2.2; }
+  .s-tbr .nm { padding: 10px 12px 18px; }
+}
+@media (min-width:1100px) {
+  .s-tbr { height: 680px; }
+  .s-tbr .bar { justify-content: start; padding: 12px 32px; }
+  .s-tbr .ph { zoom: 2.9; }
+  .s-tbr .nm { font-size: 15px; }
+}</code></pre></div>
+</details>
 </div>
 <div data-k-fw="React" hidden>
 <div class="k-code"><div class="k-ch"><h3>Install</h3><button type="button" class="k-btn" data-k-copy aria-label="Copy Install">Copy</button></div><pre tabindex="0" role="region" aria-label="Install" class="k-wrap"><code>npx shadcn add https://kindofui.vercel.app/r/react-toolbar.json</code></pre></div>
@@ -397,7 +448,8 @@ export function Toolbar({ label, tools, hint = '', className = '', ...rest }: To
   const onKeyDown = (e: KeyboardEvent) =&gt; {
     if (e.ctrlKey || e.metaKey || e.altKey) return;
     const all = [...(bar.current?.querySelectorAll('button') ?? [])], n = all.length, i = all.findIndex(b =&gt; b === e.target);
-    const steps: Record&lt;string, number&gt; = { ArrowRight: (i + 1) % n, ArrowLeft: (i + n - 1) % n, Home: 0, End: n - 1 };
+    const d = getComputedStyle(e.currentTarget).direction === 'rtl' ? n - 1 : 1;   // the arrows follow the direction of the page
+    const steps: Record&lt;string, number&gt; = { ArrowRight: (i + d) % n, ArrowLeft: (i + n - d) % n, Home: 0, End: n - 1 };
     let next: HTMLButtonElement | undefined = all[steps[e.key] ?? -1];
     const choice = [...(all[i]?.closest('[role=radiogroup]')?.querySelectorAll('button') ?? [])], at = choice.findIndex(b =&gt; b === e.target);
     if (at &gt;= 0 &amp;&amp; e.key === 'ArrowDown') next = choice[(at + 1) % choice.length];
@@ -484,7 +536,7 @@ document.querySelectorAll('.s-tbr:not([data-started])').forEach(demo => {
     const stop = b => B.forEach(x => { x.tabIndex = x === b ? 0 : -1; });
     B.forEach(b => { b.addEventListener('click', () => { stop(b); const i = R.indexOf(b); if (i < 0) nm.textContent = act[b.className](); else { if (i !== now.shape) change({ shape: i }); nm.textContent = label(b); } });
       b.addEventListener('focus', () => { stop(b); nm.textContent = label(b); }); b.addEventListener('pointerenter', () => { nm.textContent = label(b); }); });
-    bar.addEventListener('keydown', e => { const n = B.length, i = B.indexOf(e.target), r = R.indexOf(e.target), k = e.key; if (i < 0 || e.ctrlKey || e.metaKey || e.altKey) return; let to = { ArrowRight: B[(i + 1) % n], ArrowLeft: B[(i + n - 1) % n], Home: B[0], End: B[n - 1] }[k];
+    bar.addEventListener('keydown', e => { const n = B.length, i = B.indexOf(e.target), r = R.indexOf(e.target), k = getComputedStyle(bar).direction === 'rtl' && { ArrowLeft: 'ArrowRight', ArrowRight: 'ArrowLeft' }[e.key] || e.key; if (i < 0 || e.ctrlKey || e.metaKey || e.altKey) return; let to = { ArrowRight: B[(i + 1) % n], ArrowLeft: B[(i + n - 1) % n], Home: B[0], End: B[n - 1] }[k];
       if (r >= 0 && k === 'ArrowDown') to = R[(r + 1) % R.length]; if (r >= 0 && k === 'ArrowUp') to = R[(r + R.length - 1) % R.length]; if (!to) return; e.preventDefault(); e.stopPropagation(); to.focus(); });
     stop(B[0]); nm.textContent = 'Point at a tool to see its name'; draw();
   })();
@@ -534,6 +586,7 @@ function rollKeys(stages) {
 window.kuiRolls = rollKeys([st]);
 })();
 </script>
+<script src="/patterns/widths.js" defer></script>
 <script>
 (() => {
 /* Count: every press of a tool that is not the next one in the task. */
@@ -594,6 +647,24 @@ kp('.kp-bar').addEventListener('click', e => { const b = e.target.closest('butto
 next.addEventListener('click', () => { draw(next.dataset.to); st.focus({ preventScroll: true }); st.scrollIntoView({ block: 'nearest' }); });
 kp('.kp-show').addEventListener('click', () => { why(); draw(goodV); kp('.kp-say').textContent = `This is version ${goodV}, the better one. You can still do the task in both versions.`; kp('.kp-why').focus({ preventScroll: true }); });
 draw('A');
+})();
+</script>
+<script>
+(() => {
+const SEE = { at: 'pair', go(S, say) { const B = S.all('[data-t]'); say(`${B.filter(b => b.textContent.trim()).length} of the ${B.length} tools show a name. Which one is Archive?`); } };
+const land = {}, newTab = e => e.ctrlKey || e.metaKey || e.shiftKey, fonts = document.fonts.ready;
+land['k-see'] = () => {
+if (SEE.at === 'pair') { const s = document.querySelector('[data-pair]'), st = s.querySelector('.kp-st'), line = s.querySelector('.kp-say');
+const bad = [...s.querySelectorAll('[data-v]')].find(b => { b.click(); return st.hasAttribute('data-bad'); }); if (!bad) return [s, st];
+SEE.go({ q: x => st.querySelector(x), all: x => [...st.querySelectorAll(x)] }, t => { line.textContent = t; }); return [s, st]; }
+const d = document.querySelector('.k-demo'), st = d.querySelector('.stage'); let line = document.querySelector('.kw-seen');
+if (!line) { line = document.createElement('p'); line.className = 'kw-seen'; line.setAttribute('role', 'status'); d.after(line); }
+const later = SEE.go({ q: x => st.querySelector(x), all: x => [...st.querySelectorAll(x)] }, t => { line.textContent = t; }); if (later) setTimeout(later[1], later[0]); return [d, null];
+};
+const go = () => { const f = land[location.hash.slice(1)]; if (!f) return; const [to, st] = f(); let mine = true; ['wheel', 'keydown', 'pointerdown'].forEach(t => addEventListener(t, () => { mine = false; }));
+const move = () => { if (mine) to.scrollIntoView({ behavior: 'instant' }); }, twice = () => { move(); requestAnimationFrame(move); }; move(); if (st) st.focus({ preventScroll: true }); addEventListener('load', twice); fonts.then(twice); };
+go(); addEventListener('hashchange', go);
+document.querySelector('.k-facts').addEventListener('click', e => { if (e.target.href === location.href && !newTab(e)) { e.preventDefault(); go(); } });
 })();
 </script>
 <script>

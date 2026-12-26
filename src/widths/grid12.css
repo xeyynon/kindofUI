@@ -1,0 +1,20 @@
+/* The twelve columns stay. The space between them and the edge of the page grow with the screen. */
+.s-g12 { height: auto; padding: 16px 12px 60px; }
+.s-g12 .cols,.s-g12 .g { gap: 6px; }
+.s-g12 .cols { inset: 16px 12px 60px; }
+.s-g12 .g .bx { min-height: 64px; }
+.s-g12 .tgl { padding: 7px 12px; font-size: 13px; }
+@media (min-width:700px) {
+  .s-g12 { padding: 24px 32px 72px; }
+  .s-g12 .cols,.s-g12 .g { gap: 16px; }
+  .s-g12 .cols { inset: 24px 32px 72px; }
+  .s-g12 .g .bx { min-height: 72px; padding: 12px; font-size: 13px; }
+  .s-g12 .tgl { inset-inline-end: 32px; bottom: 20px; }
+}
+@media (min-width:1100px) {
+  .s-g12 { padding: 32px max(80px,50% - 560px) 80px; }
+  .s-g12 .cols,.s-g12 .g { gap: 24px; }
+  .s-g12 .cols { inset: 32px max(80px,50% - 560px) 80px; }
+  .s-g12 .g .bx { min-height: 84px; padding: 16px; font-size: 14px; }
+  .s-g12 .tgl { inset-inline-end: 80px; }
+}

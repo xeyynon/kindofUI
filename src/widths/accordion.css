@@ -1,0 +1,15 @@
+/* Phone and tablet: one column. Computer: the title stands beside the questions. */
+.s-acc { height: auto; padding: 24px 16px; font-size: 16px; }
+.s-acc h5 { margin-bottom: 12px; font-size: 26px; line-height: 1.2; }
+.s-acc summary { align-items: center; padding: 16px 0; }
+.s-acc summary::after { font-size: 24px; }
+.s-acc details p { margin-bottom: 18px; }
+@media (min-width:700px) {
+  .s-acc { padding: 48px 56px; }
+  .s-acc h5 { font-size: 34px; }
+}
+@media (min-width:1100px) {
+  .s-acc { grid-template-columns: 360px minmax(0,1fr); column-gap: 80px; padding: 72px 80px; font-size: 18px; }
+  .s-acc h5 { grid-row: 1/5; font-size: 48px; line-height: 1.1; }
+  .s-acc details { grid-column: 2; }
+}

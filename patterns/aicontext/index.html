@@ -47,6 +47,7 @@ body{margin:0;background:var(--k-bg);color:var(--k-fg);font:400 16px/1.6 Figtree
 .k-facts dd{margin:0;color:var(--k-muted);overflow-wrap:anywhere}
 .k-facts ul{margin:0;padding:0 0 0 20px}
 .k-facts li{margin:2px 0}
+.k-facts .k-not{margin:0 0 6px}
 .k-sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
 .k-code,.k-add{margin:0 0 20px}
 .k-ch{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:8px}
@@ -106,7 +107,7 @@ body{margin:0;background:var(--k-bg);color:var(--k-fg);font:400 16px/1.6 Figtree
 .s-ai { height: 340px; display: flex; flex-direction: column; padding-bottom: 0; }
 .s-ai>* { flex: none; }
 .s-ai .bad { align-self: stretch; margin: auto -18px 0; min-height: 36px; padding: 0 16px; display: flex; align-items: center; justify-content: space-between; gap: 10px; border-top: 1px solid #e3e6ec; background: #fff; font-size: 12px; color: #5b6475; }
-.s-ai .bad .fail { border: 0; background: none; padding: 4px 0; min-height: 28px; font: 500 12px var(--body); color: #3c4454; text-align: left; text-decoration: underline; text-decoration-color: #a3aab8; text-underline-offset: 3px; }
+.s-ai .bad .fail { border: 0; background: none; padding: 4px 0; min-height: 28px; font: 500 12px var(--body); color: #3c4454; text-align: start; text-decoration: underline; text-decoration-color: #a3aab8; text-underline-offset: 3px; }
 .s-ai .bad .fail:hover { text-decoration-color: currentColor; }
 .s-ai .bad span { white-space: nowrap; }
 .s-ai .b { min-height: 30px; padding: 4px 11px; border: 1px solid #b9c0cc; border-radius: 7px; background: #fff; color: #1f2430; font: 500 12.5px/1.3 var(--body); white-space: nowrap; }
@@ -171,6 +172,29 @@ body{margin:0;background:var(--k-bg);color:var(--k-fg);font:400 16px/1.6 Figtree
 [data-roll]:focus-visible{outline:2px solid var(--ring,#3557e0);outline-offset:2px}
 .stage[data-roll]:focus-visible{outline-offset:-3px}
 </style>
+<style>
+.k-page .kw[hidden]{display:none}
+.kw>p{margin:0 0 12px}
+.kw,.k-demo,.kp{scroll-margin-top:12px}
+.kw-bar{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:12px}
+.kw-bar [aria-pressed="true"]{border-color:var(--k-fg);background:var(--k-fg);color:var(--k-bg)}
+.kw-st{box-sizing:border-box;max-width:380px;padding:16px;border:1px solid var(--k-line);border-radius:14px;background:var(--k-surface);font-size:15px;line-height:1.5;overflow-wrap:anywhere}
+.kw .kw-say{min-height:48px;margin:12px 0 0;font-weight:500}
+.kw-st *,.kw-st *::before{box-sizing:border-box}
+.kw-st h3,.kw-st p{min-width:0;margin:0;padding:0;border:0;list-style:none}
+.kw-st h3{margin:0 0 8px;font:600 17px/1.4 Figtree,system-ui,sans-serif}
+.kw-st p{margin:0 0 10px}
+.kw-st button{font:inherit;color:inherit}
+.kw-b{min-height:44px;padding:0 14px;border:1px solid var(--k-field);border-radius:8px;background:var(--k-surface);font-weight:500;cursor:pointer}
+.kw-st :focus-visible,.kw-st:focus-visible{outline:2px solid var(--k-accent);outline-offset:2px}
+.kw-row{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:0 0 10px}
+.kw-row h3{margin:0}
+.kw-st .kw-me{width:fit-content;padding:8px 12px;border:1px solid var(--k-line);border-radius:10px}
+.kw-st .kw-me{margin-left:auto;background:var(--k-bg)}
+.kw-row .kw-b{flex:none}
+@media (pointer:coarse){.kw-bar .k-btn{min-height:44px}}
+@media (forced-colors:active){.kw-bar [aria-pressed="true"]{forced-color-adjust:none;background:Highlight;color:HighlightText}}
+</style>
 </head>
 <body>
 <div class="k-page">
@@ -191,10 +215,18 @@ body{margin:0;background:var(--k-bg);color:var(--k-fg);font:400 16px/1.6 Figtree
   </div>
 
 </div>
+<section class="kw" id="k-wrong" aria-labelledby="k-wrong-h" hidden>
+<h2 class="k-h" id="k-wrong-h">See it go wrong</h2>
+<p>The assistant must know the fact in later chats too.</p>
+<div class="kw-bar" role="group" aria-label="Version"><button type="button" class="k-btn" aria-pressed="true">File in one chat</button><button type="button" class="k-btn" aria-pressed="false">Memory</button></div>
+<div class="kw-st" role="group" tabindex="-1" aria-label="Example"></div>
+<p class="kw-say" role="status"></p>
+</section>
 <dl class="k-facts">
 <div><dt>Also called</dt><dd>context window.</dd></div>
 <div><dt>Good for</dt><dd>Answers that depend on files, notes or a long chat.</dd></div>
 <div><dt>Watch out</dt><dd>A file that the AI could not read, with no message about it.</dd></div>
+<div><dt>When not to use it</dt><dd><p class="k-not">The assistant must know the fact in later chats too. The file stays in one chat. In the next chat, the assistant does not know it. Use instead: <a href="/patterns/aimemory">What the assistant remembers</a>. <a class="kw-see" href="/patterns/aicontext#k-wrong" aria-label="See it happen: The assistant must know the fact in later chats too">See it happen</a></p></dd></div>
 <div><dt>Use something else when</dt><dd><ul><li>The file is for a person, not for an AI: <a href="/patterns/fileupload">File upload</a></li><li>People want to see where a claim comes from: <a href="/patterns/citations">Inline citations</a></li><li>The fact must stay for later chats: <a href="/patterns/aimemory">What the assistant remembers</a></li></ul></dd></div>
 <div><dt>Make it work for everyone</dt><dd><ul><li>Write in words that the AI could not read a file. Red text alone is not enough. WCAG 2.2, Use of Color (1.4.1). The demo does this.</li><li>Write next to the bar how much space is used. WCAG 2.2, Non-text Content (1.1.1). The demo does this.</li></ul></dd></div>
 <div><dt>Seen in</dt><dd>file uploads in Claude.</dd></div>
@@ -256,7 +288,7 @@ Important: The line with &quot;Make it fail&quot; and &quot;Scripted demo&quot; 
 .s-ai { height: 340px; display: flex; flex-direction: column; padding-bottom: 0; }
 .s-ai&gt;* { flex: none; }
 .s-ai .bad { align-self: stretch; margin: auto -18px 0; min-height: 36px; padding: 0 16px; display: flex; align-items: center; justify-content: space-between; gap: 10px; border-top: 1px solid #e3e6ec; background: #fff; font-size: 12px; color: #5b6475; }
-.s-ai .bad .fail { border: 0; background: none; padding: 4px 0; min-height: 28px; font: 500 12px var(--body); color: #3c4454; text-align: left; text-decoration: underline; text-decoration-color: #a3aab8; text-underline-offset: 3px; }
+.s-ai .bad .fail { border: 0; background: none; padding: 4px 0; min-height: 28px; font: 500 12px var(--body); color: #3c4454; text-align: start; text-decoration: underline; text-decoration-color: #a3aab8; text-underline-offset: 3px; }
 .s-ai .bad .fail:hover { text-decoration-color: currentColor; }
 .s-ai .bad span { white-space: nowrap; }
 .s-ai .b { min-height: 30px; padding: 4px 11px; border: 1px solid #b9c0cc; border-radius: 7px; background: #fff; color: #1f2430; font: 500 12.5px/1.3 var(--body); white-space: nowrap; }
@@ -543,6 +575,32 @@ function rollKeys(stages) {
   return check;
 }
 window.kuiRolls = rollKeys([st]);
+})();
+</script>
+<script>
+(() => {
+const SCENE = { run(st, bad, H) {
+const f = 'I cannot eat nuts'; let chat = 1; const draw = () => { st.innerHTML = `<div class="kw-row"><h3>Chat ${chat}</h3><button type="button" class="kw-b">New chat</button></div>${bad ? chat === 1 ? '<p class="kw-f">File: my-food-notes.pdf</p>' : '<p>No files</p>' : `<p class="kw-f">Remembered: ${f}</p>`}<p class="kw-me">What can I cook today?</p><p>${bad && chat > 1 ? 'Rice with peanuts and lemon.' : 'Rice with lemon and peas, without nuts.'}</p>`; };
+draw(); st.onclick = e => { if (e.target.tagName === 'BUTTON') { chat++; draw(); H.q('button').focus({ preventScroll: true }); } }; H.q('button').click();
+return () => { const on = !!H.q('.kw-f'); return `This is chat ${chat}. ${on ? 'The assistant has the fact about nuts.' : 'The file stayed in chat 1, so the assistant does not know that you cannot eat nuts.'}`; };
+} };
+const land = {}, newTab = e => e.ctrlKey || e.metaKey || e.shiftKey, fonts = document.fonts.ready;
+{
+const sec = document.getElementById('k-wrong'), st = sec.querySelector('.kw-st'), line = sec.querySelector('.kw-say'), B = [...sec.querySelectorAll('.kw-bar button')]; let H, say;
+const tell = () => { const t = say?.(); if (t && line.textContent !== t) line.textContent = t; };
+const draw = bad => { H?.stop?.(); st.onclick = st.oninput = null; B.forEach((b, i) => { b.ariaPressed = !i === bad; });
+H = { q: s => st.querySelector(s), all: s => [...st.querySelectorAll(s)], say: tell,
+vis: (list, box = st) => { const b = box.getBoundingClientRect(); return list.filter(e => { const r = e.getBoundingClientRect(); return r.width && r.height && e.checkVisibility() && Math.max(b.top - r.top, r.bottom - b.bottom, b.left - r.left, r.right - b.right) <= 1; }).length; } };
+say = SCENE.run(st, bad, H); tell(); };
+sec.hidden = false; B.forEach((b, i) => b.addEventListener('click', () => draw(!i)));
+let wait = 0; const soon = () => { cancelAnimationFrame(wait); wait = requestAnimationFrame(tell); };
+['click', 'input', 'change', 'submit', 'keyup', 'scroll', 'toggle'].forEach(t => st.addEventListener(t, soon, true)); addEventListener('resize', soon); fonts.then(soon);
+draw(true); land['k-wrong'] = () => { draw(true); return [sec, st]; };
+}
+const go = () => { const f = land[location.hash.slice(1)]; if (!f) return; const [to, st] = f(); let mine = true; ['wheel', 'keydown', 'pointerdown'].forEach(t => addEventListener(t, () => { mine = false; }));
+const move = () => { if (mine) to.scrollIntoView({ behavior: 'instant' }); }, twice = () => { move(); requestAnimationFrame(move); }; move(); if (st) st.focus({ preventScroll: true }); addEventListener('load', twice); fonts.then(twice); };
+go(); addEventListener('hashchange', go);
+document.querySelector('.k-facts').addEventListener('click', e => { if (e.target.href === location.href && !newTab(e)) { e.preventDefault(); go(); } });
 })();
 </script>
 <script>

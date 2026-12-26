@@ -8,6 +8,8 @@ The form checks a field when you leave it. After a field shows an error, the for
 
 - **Good for:** Sign-up, checkout, any important form
 - **Watch out:** Errors that show while someone still types
+- **When not to use it:**
+  - People press Send at the end of a long form, and fields far above are wrong. The messages stand next to those fields, out of view. Nothing near the button says why the form did not go. Use instead: [Error summary on submit](errsummary.md). See it happen: https://kindofui.vercel.app/patterns/inlinestatus#k-wrong
 - **Use something else when:**
   - People already sent a long form: [Error summary on submit](errsummary.md)
   - The field has rules that are hard to guess: [Password field done right](password.md)

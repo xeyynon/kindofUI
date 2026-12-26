@@ -47,6 +47,7 @@ body{margin:0;background:var(--k-bg);color:var(--k-fg);font:400 16px/1.6 Figtree
 .k-facts dd{margin:0;color:var(--k-muted);overflow-wrap:anywhere}
 .k-facts ul{margin:0;padding:0 0 0 20px}
 .k-facts li{margin:2px 0}
+.k-facts .k-not{margin:0 0 6px}
 .k-sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
 .k-code,.k-add{margin:0 0 20px}
 .k-ch{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:8px}
@@ -154,6 +155,10 @@ body{margin:0;background:var(--k-bg);color:var(--k-fg);font:400 16px/1.6 Figtree
 /* ---------- The focus ring of a demo that scrolls can be seen: inside the frame, or around a row in it (src/js/31-scroll-keys.js) ---------- */
 [data-roll]:focus-visible{outline:2px solid var(--ring,#3557e0);outline-offset:2px}
 .stage[data-roll]:focus-visible{outline-offset:-3px}
+</style>
+<style>
+.k-demo,.kp{scroll-margin-top:12px}
+.k-page .kw-seen{min-height:48px;margin:12px 0 0;font-weight:500}
 </style>
 </head>
 <body>
@@ -443,6 +448,22 @@ function rollKeys(stages) {
   return check;
 }
 window.kuiRolls = rollKeys([st]);
+})();
+</script>
+<script>
+(() => {
+const SEE = { at: 'demo', go(S, say) { const r = S.q('input'); r.value = 150; r.dispatchEvent(new Event('input', { bubbles: true })); S.q('.act').click(); say('The wait is 150 ms.');
+return [700, () => { const [a, b] = S.all('.cnt b').map(x => +x.textContent); say(`The wait was 150 ms. The spinner on the left came and went: ${a} ${a === 1 ? 'flash' : 'flashes'}. On the right: ${b}. Press Refresh to see it again.`); }]; } };
+const land = {}, newTab = e => e.ctrlKey || e.metaKey || e.shiftKey, fonts = document.fonts.ready;
+land['k-see'] = () => {
+const d = document.querySelector('.k-demo'), st = d.querySelector('.stage'); let line = document.querySelector('.kw-seen');
+if (!line) { line = document.createElement('p'); line.className = 'kw-seen'; line.setAttribute('role', 'status'); d.after(line); }
+const later = SEE.go({ q: x => st.querySelector(x), all: x => [...st.querySelectorAll(x)] }, t => { line.textContent = t; }); if (later) setTimeout(later[1], later[0]); return [d, null];
+};
+const go = () => { const f = land[location.hash.slice(1)]; if (!f) return; const [to, st] = f(); let mine = true; ['wheel', 'keydown', 'pointerdown'].forEach(t => addEventListener(t, () => { mine = false; }));
+const move = () => { if (mine) to.scrollIntoView({ behavior: 'instant' }); }, twice = () => { move(); requestAnimationFrame(move); }; move(); if (st) st.focus({ preventScroll: true }); addEventListener('load', twice); fonts.then(twice); };
+go(); addEventListener('hashchange', go);
+document.querySelector('.k-facts').addEventListener('click', e => { if (e.target.href === location.href && !newTab(e)) { e.preventDefault(); go(); } });
 })();
 </script>
 <script>

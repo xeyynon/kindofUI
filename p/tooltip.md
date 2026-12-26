@@ -8,6 +8,9 @@ A tooltip is a short label that appears on hover or focus. A popover is a small 
 
 - **Good for:** Labels for icon buttons and short hints
 - **Watch out:** Essential info, or touch-only screens
+- **When not to use it:**
+  - Tooltip: People need the text to make a choice. The text is hidden. People open each box and must remember what it said. Keep it on the page, like a label. Use instead: [Label placement](labels.md). See it happen: https://kindofui.vercel.app/patterns/tooltip#k-see
+  - Popover: People must see the page change while they work in the panel. The panel lies on top of the things that it changes. Use instead: [Faceted search & filters](facets.md). See it happen: https://kindofui.vercel.app/patterns/tooltip#k-wrong
 - **Use something else when:**
   - People need the text to complete the task: [Label placement](labels.md)
   - The button opens a list of actions: [Dropdown menu](dropdown.md)

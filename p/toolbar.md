@@ -9,6 +9,8 @@ A row of controls for one thing, here a photo. For the Tab key the whole row is 
 - **Also called:** action bar, tool strip
 - **Good for:** Three or more controls that change the same thing
 - **Watch out:** Icons with no name, and tools that people can reach only here
+- **When not to use it:**
+  - People use the tools only now and then. They do not know the pictures, so they guess. A wrong guess can do something that they did not want. A button with a word on it leaves no doubt. Use instead: [Button](button.md). See it happen: https://kindofui.vercel.app/patterns/toolbar#k-see
 - **Use something else when:**
   - The tools change only the text that people select: [Selection toolbar](bubblemenu.md)
   - There are only one or two actions: [Button](button.md)
@@ -132,7 +134,7 @@ document.querySelectorAll('.s-tbr:not([data-started])').forEach(demo => {
     const stop = b => B.forEach(x => { x.tabIndex = x === b ? 0 : -1; });
     B.forEach(b => { b.addEventListener('click', () => { stop(b); const i = R.indexOf(b); if (i < 0) nm.textContent = act[b.className](); else { if (i !== now.shape) change({ shape: i }); nm.textContent = label(b); } });
       b.addEventListener('focus', () => { stop(b); nm.textContent = label(b); }); b.addEventListener('pointerenter', () => { nm.textContent = label(b); }); });
-    bar.addEventListener('keydown', e => { const n = B.length, i = B.indexOf(e.target), r = R.indexOf(e.target), k = e.key; if (i < 0 || e.ctrlKey || e.metaKey || e.altKey) return; let to = { ArrowRight: B[(i + 1) % n], ArrowLeft: B[(i + n - 1) % n], Home: B[0], End: B[n - 1] }[k];
+    bar.addEventListener('keydown', e => { const n = B.length, i = B.indexOf(e.target), r = R.indexOf(e.target), k = getComputedStyle(bar).direction === 'rtl' && { ArrowLeft: 'ArrowRight', ArrowRight: 'ArrowLeft' }[e.key] || e.key; if (i < 0 || e.ctrlKey || e.metaKey || e.altKey) return; let to = { ArrowRight: B[(i + 1) % n], ArrowLeft: B[(i + n - 1) % n], Home: B[0], End: B[n - 1] }[k];
       if (r >= 0 && k === 'ArrowDown') to = R[(r + 1) % R.length]; if (r >= 0 && k === 'ArrowUp') to = R[(r + R.length - 1) % R.length]; if (!to) return; e.preventDefault(); e.stopPropagation(); to.focus(); });
     stop(B[0]); nm.textContent = 'Point at a tool to see its name'; draw();
   })();

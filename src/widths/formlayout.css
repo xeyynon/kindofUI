@@ -1,0 +1,22 @@
+/* The form stays one column at every size. Tablet: it does not get wider than its answers. Computer: the title of each part stands beside its fields. */
+.s-fml { height: 560px; font-size: 15px; }
+.s-fml .sc { padding: 20px 16px; }
+.s-fml legend { margin-bottom: 14px; font-size: 20px; }
+.s-fml .f { margin-bottom: 16px; }
+.s-fml input { height: 44px; padding: 0 12px; font-size: 16px; }
+.s-fml .two .f:first-child { width: 112px; }
+.s-fml .ft { padding: 12px 16px; }
+.s-fml button { min-height: 44px; padding: 8px 22px; font-size: 15px; }
+@media (min-width:700px) {
+  .s-fml { height: 640px; }
+  .s-fml .sc,.s-fml .ft { padding-inline: calc(50% - 240px); }
+  .s-fml .sc { padding-top: 32px; }
+}
+@media (min-width:1100px) {
+  .s-fml .sc,.s-fml .ft { padding-inline: calc(50% - 440px); }
+  .s-fml .sc { padding-top: 48px; }
+  .s-fml fieldset { padding-inline-start: 360px; }
+  .s-fml fieldset+fieldset { margin-top: 28px; padding-top: 32px; border-top: 1px solid #dcdfe4; }
+  .s-fml legend { float: inline-start; width: 320px; margin-inline-start: -360px; font-size: 22px; }
+  .s-fml .ft { padding-block: 16px; }
+}

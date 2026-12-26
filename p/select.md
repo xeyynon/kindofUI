@@ -9,6 +9,8 @@ A closed field that opens a list. People choose one item from it. It saves space
 - **Also called:** drop-down list, picklist
 - **Good for:** Settings with a list of medium length and little space
 - **Watch out:** Two to five choices, where radio buttons are easier, and very long lists, where people type faster
+- **When not to use it:**
+  - There are only a few choices. The closed field hides them. People must open it to see what they can choose. Use instead: [Radio buttons](radio.md). See it happen: https://kindofui.vercel.app/patterns/select#k-wrong
 - **Use something else when:**
   - All the choices fit on the screen: [Radio buttons](radio.md)
   - People already know the answer, such as their city: [Autocomplete](autocomplete.md)

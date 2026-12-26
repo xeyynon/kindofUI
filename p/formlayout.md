@@ -9,6 +9,8 @@ One column, from top to bottom, in the order in which people think of the answer
 - **Also called:** form design, field group
 - **Good for:** Any form with more than two or three questions
 - **Watch out:** Two columns of questions that are not related, and fields that are all the same width
+- **When not to use it:**
+  - The form has many groups of questions. Most questions and the Send button are far below the screen, so people cannot see how much is left. Use instead: [Stepper / wizard](stepper.md). See it happen: https://kindofui.vercel.app/patterns/formlayout#k-wrong
 - **Use something else when:**
   - The form has many groups of questions: [Stepper / wizard](stepper.md)
   - Each change saves itself: [Settings page](settings.md)

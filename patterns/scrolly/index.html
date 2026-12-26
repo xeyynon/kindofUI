@@ -47,6 +47,7 @@ body{margin:0;background:var(--k-bg);color:var(--k-fg);font:400 16px/1.6 Figtree
 .k-facts dd{margin:0;color:var(--k-muted);overflow-wrap:anywhere}
 .k-facts ul{margin:0;padding:0 0 0 20px}
 .k-facts li{margin:2px 0}
+.k-facts .k-not{margin:0 0 6px}
 .k-sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
 .k-code,.k-add{margin:0 0 20px}
 .k-ch{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:8px}
@@ -156,6 +157,32 @@ body{margin:0;background:var(--k-bg);color:var(--k-fg);font:400 16px/1.6 Figtree
 @media (min-width:800px){.k-wd figure:nth-of-type(2){margin-inline:-5px}.k-wd figure:nth-of-type(2) figcaption{margin-inline:5px}}
 @media (max-width:360px){.k-wd figure{margin-inline:-16px}.k-wd figcaption{margin-inline:16px}.k-box{border-inline:0;border-radius:0}}
 </style>
+<style>
+.k-page .kw[hidden]{display:none}
+.kw>p{margin:0 0 12px}
+.kw,.k-demo,.kp{scroll-margin-top:12px}
+.kw-bar{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:12px}
+.kw-bar [aria-pressed="true"]{border-color:var(--k-fg);background:var(--k-fg);color:var(--k-bg)}
+.kw-st{box-sizing:border-box;max-width:380px;padding:16px;border:1px solid var(--k-line);border-radius:14px;background:var(--k-surface);font-size:15px;line-height:1.5;overflow-wrap:anywhere}
+.kw .kw-say{min-height:48px;margin:12px 0 0;font-weight:500}
+.kw-st *,.kw-st *::before{box-sizing:border-box}
+.kw-st h3,.kw-st p{min-width:0;margin:0;padding:0;border:0;list-style:none}
+.kw-st h3{margin:0 0 8px;font:600 17px/1.4 Figtree,system-ui,sans-serif}
+.kw-st p{margin:0 0 10px}
+.kw-st button{font:inherit;color:inherit}
+.kw-st :focus-visible,.kw-st:focus-visible{outline:2px solid var(--k-accent);outline-offset:2px}
+.kw-box{height:270px;margin:-16px;padding:16px;border-radius:13px;overflow:auto}
+.kw-box:focus-visible{outline-offset:-3px!important}
+.kw-col a{display:inline-flex;align-items:center;min-height:44px}
+.kw-st nav a{text-decoration:none}
+.kw-st nav a:hover{text-decoration:underline}
+.kw-col{display:grid}
+.kw-col[hidden]{display:none}
+.kw-tale section{min-height:230px}
+.kw-tale i{display:block;height:140px;margin-bottom:10px;border-radius:8px}
+@media (pointer:coarse){.kw-bar .k-btn{min-height:44px}}
+@media (forced-colors:active){.kw-bar [aria-pressed="true"]{forced-color-adjust:none;background:Highlight;color:HighlightText}}
+</style>
 </head>
 <body>
 <div class="k-page">
@@ -178,13 +205,21 @@ body{margin:0;background:var(--k-bg);color:var(--k-fg);font:400 16px/1.6 Figtree
 </div>
 <section class="k-wd" id="k-wd" aria-labelledby="k-wd-h" hidden>
 <h2 class="k-h" id="k-wd-h">At three widths</h2>
-<p>The working demo in three frames. Each frame is a real window, so the width rules of the code act as on a phone, a tablet and a computer.</p>
+<p>The working demo in three frames. Each frame is a real window, so the width rules of the code act as on a phone, a tablet and a computer. The frames also use the <a href="#k-wd-css">CSS for each screen size</a>.</p>
 <fieldset class="k-pick"><legend>Direction</legend><label><input type="radio" name="k-dir" value="ltr" autocomplete="off" checked><span>Left to right</span></label><label><input type="radio" name="k-dir" value="rtl" autocomplete="off"><span>Right to left</span></label></fieldset>
 <p class="k-turn" role="status" hidden>The words stay English. Only the direction changes. Each English line keeps its reading order here. On your own page, put English lines in a bdi element for that.</p>
+</section>
+<section class="kw" id="k-wrong" aria-labelledby="k-wrong-h" hidden>
+<h2 class="k-h" id="k-wrong-h">See it go wrong</h2>
+<p>People come back to look up one fact.</p>
+<div class="kw-bar" role="group" aria-label="Version"><button type="button" class="k-btn" aria-pressed="true">Story that scrolls</button><button type="button" class="k-btn" aria-pressed="false">Table of contents</button></div>
+<div class="kw-st" role="group" tabindex="-1" aria-label="Example"></div>
+<p class="kw-say" role="status"></p>
 </section>
 <dl class="k-facts">
 <div><dt>Good for</dt><dd>Data stories, product launches, explainers.</dd></div>
 <div><dt>Watch out</dt><dd>Reference content people scan or revisit.</dd></div>
+<div><dt>When not to use it</dt><dd><p class="k-not">People come back to look up one fact. They must scroll through the whole story again to reach it. Use instead: <a href="/patterns/toc">Table of contents (scroll spy)</a>. <a class="kw-see" href="/patterns/scrolly#k-wrong" aria-label="See it happen: People come back to look up one fact">See it happen</a></p></dd></div>
 <div><dt>Use something else when</dt><dd><ul><li>People come back to look up facts: <a href="/patterns/toc">Table of contents (scroll spy)</a></li><li>Each point needs its own full screen: <a href="/patterns/fullscreen">Full-screen sections (scroll snap)</a></li></ul></dd></div>
 <div><dt>Compared side by side</dt><dd><a href="/guides/parallax-or-scrollytelling">Parallax or scrollytelling?</a></dd></div>
 <div><dt>Make it work for everyone</dt><dd><ul><li>Tell the whole story in the text. The picture only helps. WCAG 2.2, Non-text Content (1.1.1). The demo does this.</li><li>Change the picture at once, with no movement, for people who ask for less motion. The demo does this.</li></ul></dd></div>
@@ -271,6 +306,32 @@ Use the kindofui reference code below for the look and behaviour. Adapt it to my
   box.addEventListener('scroll',upd,{passive:true});
   if(getComputedStyle(box).direction==='rtl')$('.s-scrolly .hint').textContent='scroll the left side ←';
 });</code></pre></div>
+<details class="k-more" id="k-wd-css"><summary>Add the layout for each screen size</summary>
+<p>The code above shows the demo in a small box. Put this after the CSS, and the demo fills a phone, a tablet or a computer, as in the three frames.</p>
+<div class="k-add"><div class="k-ch"><h3>CSS for each screen size</h3><button type="button" class="k-btn" data-k-copy aria-label="Copy CSS for each screen size">Copy</button></div><pre tabindex="0" role="region" aria-label="CSS for each screen size"><code>/* Phone: the picture stays on top and the text runs below it. Tablet and computer: side by side. */
+.s-scrolly { height: 568px; grid-template: 210px minmax(0,1fr)/minmax(0,1fr); }
+.s-scrolly .vis { border-inline-end: 0; border-bottom: 1px solid #1e293b; }
+.s-scrolly .steps { padding: 0 24px; }
+.s-scrolly .step { font-size: 20px; line-height: 1.4; }
+.s-scrolly .hint { display: none; }
+@media (min-width:700px) {
+  .s-scrolly { height: 520px; grid-template: minmax(0,1fr)/1fr 1fr; }
+  .s-scrolly .vis { border-inline-end: 1px solid #1e293b; border-bottom: 0; }
+  .s-scrolly .dot { zoom: 1.6; }
+  .s-scrolly .steps { padding: 0 40px; }
+  .s-scrolly .step { min-height: 360px; font-size: 24px; }
+  .s-scrolly .step:first-child { min-height: 300px; }
+  .s-scrolly .step:last-child { min-height: 440px; }
+  .s-scrolly .hint { display: block; bottom: 20px; font-size: 13px; }
+}
+@media (min-width:1100px) {
+  .s-scrolly { height: 640px; grid-template-columns: 3fr 2fr; }
+  .s-scrolly .dot { zoom: 2.4; }
+  .s-scrolly .steps { padding: 0 64px; }
+  .s-scrolly .step { font-size: 30px; }
+  .s-scrolly .hint { width: 60%; }
+}</code></pre></div>
+</details>
 </div>
 <div data-k-fw="React" hidden>
 <div class="k-code"><div class="k-ch"><h3>Install</h3><button type="button" class="k-btn" data-k-copy aria-label="Copy Install">Copy</button></div><pre tabindex="0" role="region" aria-label="Install" class="k-wrap"><code>npx shadcn add https://kindofui.vercel.app/r/react-scrolly.json</code></pre></div>
@@ -437,37 +498,32 @@ function rollKeys(stages) {
 window.kuiRolls = rollKeys([st]);
 })();
 </script>
+<script src="/patterns/widths.js" defer></script>
 <script>
-(()=>{
-const get=(s, e=document)=>e.querySelector(s), make=t=>document.createElement(t), root=get('#k-wd'), pick=get('.k-pick', root), note=get('.k-turn', root);
-const code=n=>get(`[data-k-fw="HTML"] pre[aria-label="${n}"]`)?.textContent||'';
-const fonts=[...document.querySelectorAll('link[rel=stylesheet][href*="fonts.g"]')].map(l=>l.outerHTML).join('');
-const rtl=()=>get('input:checked', pick).value==='rtl';
-const lines=S=>{for (const e of S.querySelectorAll('*')) {if (e.closest('bdi,svg,script,style')||get(':scope>bdi', e)) continue;
-const row=/flex|grid/.test(getComputedStyle(e).display), L=[[]];for (const n of e.childNodes) if (n.tagName==='BR'||(row&&n.nodeType!==3)) L.push([]);else L.at(-1).push(n);
-for (const r of L) {while (r.length&&/^[\s←↑→↓▲▾★]*$/.test(r.at(-1).textContent)) r.pop();if (!r.some(n=>n.nodeType===3&&n.data.trim())) continue;
-const a=r[0], z=r.at(-1), at=a.nodeType===3?/^[\s▲★]*/.exec(a.data)[0].length:0;if (z.nodeType===3) z.splitText(z.data.replace(/[\s→↓▾]+$/, '').length);
-if (at) r[0]=a.splitText(at);const b=make('bdi');b.dir='ltr';r[0].before(b);b.append(...r);}}};
-const frames=[320, 768, 1280].map(w=>{
-const fig=make('figure');fig.innerHTML=`<figcaption><span><b>${w} px</b> <span></span></span><button type="button" class="k-btn" aria-pressed="false" aria-label="Full size, ${w} px" hidden>Full size</button></figcaption><div class="k-box" role="group" aria-label="Frame of ${w} px"><div></div></div>`;root.append(fig);
-const box=get('.k-box', fig), fit=box.firstChild, say=get('b+span', fig), full=get('button', fig);let f=null, high=291;
-const size=()=>{const s=Math.min(1, (fig.clientWidth-2)/w), one=s===1||full.ariaPressed==='true', now=one?1:s;
-full.hidden=s===1;say.textContent=one?'at full size':`wide, shown at ${Math.round(s*100)}%`;fit.style.cssText=`width:${w*now}px;height:${Math.ceil(high*now)}px`;
-box.tabIndex=s<1&&one?0:-1;
-if (f) f.style.cssText=`width:${w}px;height:${high}px;transform:scale(${now})`;if (rtl()&&one) box.scrollLeft=w;};
-const load=()=>{const g=f=make('iframe'), turned=rtl();high=291;g.title=`Demo at ${w} px, ${turned?'right to left':'left to right'}`;
-g.srcdoc=`<!doctype html><html lang="en" dir="${turned?'rtl':'ltr'}"><title>Demo</title>${fonts}<style>[data-roll]:focus-visible{outline:2px solid #3557e0;outline-offset:-3px}[dir=rtl] q{direction:ltr;unicode-bidi:isolate;text-align:end}body{margin:0;font:400 16px/1.6 Figtree,system-ui,sans-serif}\n${code('CSS')}</style><body>${code('HTML')}<script>${code('JavaScript')}<\/script></html>`;
-g.onload=()=>{const d=g.contentDocument, S=get('.stage', d);
-d.onclick=e=>{if (e.target.closest('a[href]')) e.preventDefault();};d.onsubmit=()=>false;
-const see=()=>{if (turned) lines(S);if (S.scrollHeight>S.clientHeight+1) S.style.height=S.scrollHeight+S.offsetHeight-S.clientHeight+'px';if (g===f&&S.offsetHeight!==high) {high=S.offsetHeight;size();}};
-if (turned) d.querySelectorAll('[placeholder]').forEach(i=>{i.placeholder+='\u200e';});new g.contentWindow.MutationObserver(see).observe(S, {childList:1, subtree:1, characterData:1, attributes:1});new g.contentWindow.ResizeObserver(see).observe(S);see();d.fonts.ready.then(see);window.kuiRolls?.(S);g.dataset.ready='';};
-fit.replaceChildren(g);size();};
-full.onclick=()=>{full.ariaPressed=full.ariaPressed!=='true';size();};new ResizeObserver(size).observe(fig);size();
-new IntersectionObserver((es, o)=>{if (es.some(x=>x.isIntersecting)) {o.disconnect();load();}}, {rootMargin:'300px 0px'}).observe(fig);
-return ()=>f&&load();
-});
-pick.onchange=()=>{note.hidden=!rtl();frames.forEach(again=>again());};
-root.hidden=false;
+(() => {
+const SCENE = { run(st, bad, H) {
+const P = [['The valley', 'Fog fills the valley until ten in the morning.'], ['The harvest', 'From December on, people pick the red berries by hand.'], ['The drying', 'The berries lie in the sun for twelve days.'], ['The price', 'A bag of 250 g costs ₹420.']];
+st.innerHTML = `<div class="kw-box${bad ? ' kw-tale' : ''}" tabindex="0" role="region" aria-label="Coffee">${bad ? '' : `<nav class="kw-col" aria-label="On this page">${P.map((p, i) => `<a href="#kw-p${i}">${p[0]}</a>`).join('')}</nav>`}${P.map((p, i) => `<section id="kw-p${i}">${bad ? `<i style="background:${['#b9d3e6', '#c7a5a0', '#d9c08f', '#a9c3a1'][i]}"></i>` : ''}<h3>${p[0]}</h3><p>${p[1]}</p></section>`).join('')}</div>`;
+const b = H.q('.kw-box'), at = i => H.q('#kw-p' + i).getBoundingClientRect().top - b.getBoundingClientRect().top; H.all('a').forEach((a, i) => { a.onclick = e => { e.preventDefault(); b.scrollTop += at(i) - 12; }; });
+return () => { const n = Math.round(at(3) + 60 - b.clientHeight); return n > 0 ? bad ? `You came back for the price. It is ${n} pixels further down, after ${P.length - 1} parts of the story.` : 'You came back for the price. One press on its name opens it.' : 'The price is in view.'; };
+} };
+const land = {}, newTab = e => e.ctrlKey || e.metaKey || e.shiftKey, fonts = document.fonts.ready;
+{
+const sec = document.getElementById('k-wrong'), st = sec.querySelector('.kw-st'), line = sec.querySelector('.kw-say'), B = [...sec.querySelectorAll('.kw-bar button')]; let H, say;
+const tell = () => { const t = say?.(); if (t && line.textContent !== t) line.textContent = t; };
+const draw = bad => { H?.stop?.(); st.onclick = st.oninput = null; B.forEach((b, i) => { b.ariaPressed = !i === bad; });
+H = { q: s => st.querySelector(s), all: s => [...st.querySelectorAll(s)], say: tell,
+vis: (list, box = st) => { const b = box.getBoundingClientRect(); return list.filter(e => { const r = e.getBoundingClientRect(); return r.width && r.height && e.checkVisibility() && Math.max(b.top - r.top, r.bottom - b.bottom, b.left - r.left, r.right - b.right) <= 1; }).length; } };
+say = SCENE.run(st, bad, H); tell(); };
+sec.hidden = false; B.forEach((b, i) => b.addEventListener('click', () => draw(!i)));
+let wait = 0; const soon = () => { cancelAnimationFrame(wait); wait = requestAnimationFrame(tell); };
+['click', 'input', 'change', 'submit', 'keyup', 'scroll', 'toggle'].forEach(t => st.addEventListener(t, soon, true)); addEventListener('resize', soon); fonts.then(soon);
+draw(true); land['k-wrong'] = () => { draw(true); return [sec, st]; };
+}
+const go = () => { const f = land[location.hash.slice(1)]; if (!f) return; const [to, st] = f(); let mine = true; ['wheel', 'keydown', 'pointerdown'].forEach(t => addEventListener(t, () => { mine = false; }));
+const move = () => { if (mine) to.scrollIntoView({ behavior: 'instant' }); }, twice = () => { move(); requestAnimationFrame(move); }; move(); if (st) st.focus({ preventScroll: true }); addEventListener('load', twice); fonts.then(twice); };
+go(); addEventListener('hashchange', go);
+document.querySelector('.k-facts').addEventListener('click', e => { if (e.target.href === location.href && !newTab(e)) { e.preventDefault(); go(); } });
 })();
 </script>
 <script>

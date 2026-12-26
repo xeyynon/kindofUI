@@ -9,6 +9,9 @@ A vertical panel on the left that lists sections or channels. It is good when th
 - **Also called:** side navigation, navigation drawer
 - **Good for:** Apps with many sections or channels
 - **Watch out:** Simple sites with only a few pages
+- **When not to use it:**
+  - Drawer: There are only three to five main sections. The closed drawer hides all of them. Each visit to a section needs one more press. Use instead: [Bottom tab bar](tabbar.md). See it happen: https://kindofui.vercel.app/patterns/hamburger#k-see
+  - Side navigation: It is a website for reading, with only a few pages. The menu takes a part of the width all the time, and the text gets a narrow column. Use instead: [Top navbar (sticky header)](stickynav.md). See it happen: https://kindofui.vercel.app/patterns/sidebar#k-wrong
 - **Use something else when:**
   - The app has 3 to 7 places to go: [Navigation rail](navrail.md)
   - It is a website that people read: [Top navbar (sticky header)](stickynav.md)

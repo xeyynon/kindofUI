@@ -39,7 +39,8 @@ export function Splitter({ first, second, labels, defaultSize = 40, min = 10, ma
   };
   const onKeyDown = (e: KeyboardEvent) => {
     if (e.ctrlKey || e.metaKey || e.altKey) return;
-    const keys: Record<string, number> = { ArrowLeft: size <= min ? 0 : size - 5, ArrowRight: size ? size + 5 : min, Home: 0, End: max, Enter: size ? 0 : last.current }, n = keys[e.key];
+    const less = size <= min ? 0 : size - 5, more = size ? size + 5 : min, rtl = getComputedStyle(e.currentTarget).direction === 'rtl';   // the arrows follow the direction of the page
+    const keys: Record<string, number> = { ArrowLeft: rtl ? more : less, ArrowRight: rtl ? less : more, Home: 0, End: max, Enter: size ? 0 : last.current }, n = keys[e.key];
     if (n === undefined) return;
     e.preventDefault();
     set(n);
@@ -52,7 +53,7 @@ export function Splitter({ first, second, labels, defaultSize = 40, min = 10, ma
   };
   const onPointerMove = (e: PointerEvent<HTMLDivElement>) => {
     const area = box.current?.getBoundingClientRect();
-    if (area?.width && e.currentTarget.hasPointerCapture(e.pointerId)) set((e.clientX - area.left - 5) / area.width * 100);
+    if (area?.width && e.currentTarget.hasPointerCapture(e.pointerId)) set(((getComputedStyle(e.currentTarget).direction === 'rtl' ? area.right - e.clientX : e.clientX - area.left) - 5) / area.width * 100);
   };
 
   return (

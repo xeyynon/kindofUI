@@ -8,6 +8,8 @@ A short list of choices comes up from the bottom, right after people start an ac
 
 - **Good for:** Two or three choices about the thing that people just started on a phone
 - **Watch out:** Choices that need an explanation, and more than four buttons
+- **When not to use it:**
+  - People need some facts before they choose, such as a price. The buttons only have room for a name. People choose without the facts. Use instead: [Bottom sheet](bottomsheet.md). See it happen: https://kindofui.vercel.app/patterns/actionsheet#k-wrong
 - **Use something else when:**
   - People read or fill in something: [Bottom sheet](bottomsheet.md)
   - The action needs only yes or no: [Modals & toasts](modal.md)

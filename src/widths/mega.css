@@ -1,0 +1,23 @@
+/* Phone: the panel is a full page of links. Tablet: it goes over the full width. Computer: it hangs under the menu bar and is only as wide as its links. */
+.s-mega { height: 520px; font-size: 15px; }
+.s-mega .nv { gap: 4px 14px; padding: 14px 16px; }
+.s-mega .nv b { flex: 1 0 100%; font-size: 18px; }
+.s-mega .panel { grid-template-columns: 1fr 1fr; gap: 24px 16px; margin: 0; padding: 20px 16px; border: 0; border-radius: 0; box-shadow: none; }
+.s-mega .panel h5 { margin-bottom: 10px; font-size: 12px; }
+.s-mega .panel ul { gap: 12px; }
+.s-mega .promo { grid-column: 1/-1; min-height: 130px; padding: 16px; }
+.s-mega .promo a { font-size: 14px; }
+@media (min-width:700px) {
+  .s-mega { height: 440px; }
+  .s-mega .nv { gap: 0 28px; padding: 18px 24px; }
+  .s-mega .nv b { flex: none; }
+  .s-mega .panel { grid-template-columns: 1fr 1fr 1.3fr; gap: 24px; padding: 28px 24px; box-shadow: 0 14px 30px rgba(0,0,0,.08); }
+  .s-mega .promo { grid-column: auto; min-height: 0; }
+}
+@media (min-width:1100px) {
+  .s-mega { height: 520px; font-size: 16px; }
+  .s-mega .nv { gap: 0 36px; padding: 22px 48px; }
+  .s-mega .nv b { font-size: 21px; }
+  .s-mega .panel { grid-template-columns: 170px 170px 320px; justify-content: space-between; width: 840px; margin-inline-start: 110px; padding: 32px; border: 1px solid #e5e7eb; border-top: 0; border-radius: 0 0 12px 12px; }
+  .s-mega .promo { min-height: 190px; padding: 20px; }
+}

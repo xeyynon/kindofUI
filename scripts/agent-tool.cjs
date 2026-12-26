@@ -54,7 +54,7 @@ function make(data) {
      find    finds a UI pattern from plain words, with the same ranking as the search on the site
      get     reads the facts and the code of one pattern from the site
      keys    says which keys a control needs, for your own code
-     check   opens your page in the Chrome, Edge or Chromium of this computer and presses the keys of its controls
+     check   opens your page in the Chrome, Edge or Chromium of this computer, presses the keys of its controls, and walks the page with Tab
      mcp     gives find, get and check to an AI agent as an MCP server on stdin and stdout
    What it does not do
      It sends nothing about you or your page. Its only request goes to kindofui.vercel.app/p/<id>.md, and only for "get".
@@ -67,7 +67,7 @@ function make(data) {
 
 ${read('LICENSE').split('\n').map(l => l ? '   ' + l : '').join('\n')} */
 'use strict';
-const fs = require('fs'), os = require('os'), path = require('path'), net = require('net'), { spawn, spawnSync } = require('child_process'), { fileURLToPath, pathToFileURL } = require('url');
+const fs = require('fs'), os = require('os'), path = require('path'), net = require('net'), zlib = require('zlib'), { spawn, spawnSync } = require('child_process'), { fileURLToPath, pathToFileURL } = require('url');
 const BUILD = ${JSON.stringify(data.build)};
 const DATA = [
 ${rows.map(r => JSON.stringify(r)).join(',\n')}
@@ -82,7 +82,7 @@ const makeReader = ${own('scripts/keys/page.js')};
 
 ${keyNotes(data, require('./keys/contracts.js').KINDS)}
 
-${['parts.js', 'browser.js', 'check.js', 'keys.js', 'mcp.js', 'cli.js'].map(part).join('\n\n')}
+${['parts.js', 'browser.js', 'whole-page.js', 'check.js', 'keys.js', 'mcp.js', 'cli.js'].map(part).join('\n\n')}
 `;
 }
 module.exports = { make, core, keyNotes, OUT };

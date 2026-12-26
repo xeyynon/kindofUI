@@ -1,0 +1,21 @@
+/* Phone: the quote stands above the form. Tablet and computer: side by side, and the form keeps the width of a form. */
+.s-split .l { padding: 28px 20px; }
+.s-split .l q { font-size: 22px; }
+.s-split .r { gap: 14px; padding: 28px 20px; font-size: 15px; }
+.s-split .r>b { font-size: 24px !important; }
+.s-split input { padding: 11px 12px; }
+.s-split button { padding: 12px; }
+@media (min-width:700px) {
+  .s-split { height: 540px; }
+  .s-split .l { padding: 32px; }
+  .s-split .l q { font-size: 28px; }
+  .s-split .r { padding: 32px; }
+}
+@media (min-width:1100px) {
+  .s-split { height: 640px; grid-template-columns: 3fr 2fr; }
+  .s-split .l { padding: 48px 56px; }
+  .s-split .l>b { font-size: 20px; }
+  .s-split .l q { max-width: 17em; font-size: 40px; }
+  .s-split .r { grid-template-columns: minmax(0,360px); justify-content: center; gap: 18px; }
+  .s-split .r>b { font-size: 32px !important; }
+}

@@ -8,6 +8,8 @@ Put errors and results next to where the person acted. Keep them on screen until
 
 - **Good for:** Save results, form errors, anything people must act on
 - **Watch out:** Toasts for errors or anything that cannot be undone
+- **When not to use it:**
+  - People send a long form, and several fields are wrong. The messages stand next to fields that are out of view. At the Send button nothing seems to happen. Use instead: [Error summary on submit](errsummary.md). See it happen: https://kindofui.vercel.app/patterns/inlinestatus#k-wrong
 - **Use something else when:**
   - The page must stop until people decide: [Modals & toasts](modal.md)
   - People sent a long form, and it has several errors: [Error summary on submit](errsummary.md)

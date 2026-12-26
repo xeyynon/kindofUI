@@ -8,6 +8,8 @@ People expect Back to undo what looks like a new page: a photo opened full scree
 
 - **Good for:** Photo viewers, filters, multi-step flows, single-page apps
 - **Watch out:** History entries for tiny toggles, which make Back feel stuck
+- **When not to use it:**
+  - The change is small, such as a part that opens. Each change is one more step for Back. People press it several times before they leave the page. Use instead: [Progressive disclosure](disclosure.md). See it happen: https://kindofui.vercel.app/patterns/backbutton#k-wrong
 - **Use something else when:**
   - The views are steps of one task: [Stepper / wizard](stepper.md)
   - The change is small, such as one part that opens: [Progressive disclosure](disclosure.md)

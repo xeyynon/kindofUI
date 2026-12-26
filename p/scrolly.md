@@ -8,6 +8,8 @@ A visual stays pinned while text scrolls past it, and the visual changes with ea
 
 - **Good for:** Data stories, product launches, explainers
 - **Watch out:** Reference content people scan or revisit
+- **When not to use it:**
+  - People come back to look up one fact. They must scroll through the whole story again to reach it. Use instead: [Table of contents (scroll spy)](toc.md). See it happen: https://kindofui.vercel.app/patterns/scrolly#k-wrong
 - **Use something else when:**
   - People come back to look up facts: [Table of contents (scroll spy)](toc.md)
   - Each point needs its own full screen: [Full-screen sections (scroll snap)](fullscreen.md)

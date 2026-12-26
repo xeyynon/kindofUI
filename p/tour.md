@@ -9,6 +9,8 @@ A short set of tips points at real parts of the screen, one after the other. Eac
 - **Also called:** walkthrough, guided tour
 - **Good for:** One or two new things that the screen cannot explain by itself
 - **Watch out:** Long tours before the first task, and tours with no Skip button
+- **When not to use it:**
+  - People already know the app. The tour stands before the work and tells them what they know. Use instead: [Tooltips & popovers](tooltip.md). See it happen: https://kindofui.vercel.app/patterns/tour#k-wrong
 - **Use something else when:**
   - The screen is empty and people need a first step: [Empty states & onboarding](empty.md)
   - One control needs a short hint each time: [Tooltips & popovers](tooltip.md)

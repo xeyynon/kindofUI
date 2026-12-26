@@ -8,6 +8,8 @@ One slide at a time with arrows and dots.
 
 - **Good for:** A few equally important visual items
 - **Watch out:** Key content in later slides, because some people never see every slide
+- **When not to use it:**
+  - People must see all the items. Only one item is in view, and each of the others needs a press. Use instead: [Card layout](cards.md). See it happen: https://kindofui.vercel.app/patterns/carousel#k-wrong
 - **Use something else when:**
   - People must see all the items: [Card layout](cards.md)
   - There are many items in several categories: [Horizontal scroll rows (shelves)](shelf.md)

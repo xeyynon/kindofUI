@@ -1,0 +1,15 @@
+/* Phone: one list under the other. Tablet: three lists that share the width. Computer: lists of one fixed width, as on a wide board. */
+.s-kb { height: auto; grid-template-columns: minmax(0,1fr); gap: 12px; padding: 12px; font-size: 14px; }
+.s-kb .col { padding: 10px; }
+.s-kb h5 { margin: 2px 4px 4px; font-size: 14px; }
+.s-kb .cards { gap: 8px; }
+.s-kb .kc { padding: 12px; }
+.s-kb .tg2 { font-size: 12px; }
+@media (min-width:700px) {
+  .s-kb { height: 520px; grid-template-columns: repeat(3,minmax(0,1fr)); padding: 20px; }
+}
+@media (min-width:1100px) {
+  .s-kb { height: 600px; grid-template-columns: repeat(3,320px); gap: 16px; padding: 28px; font-size: 15px; }
+  .s-kb .col { align-self: start; padding: 12px; }
+  .s-kb .kc { gap: 10px; padding: 14px; }
+}

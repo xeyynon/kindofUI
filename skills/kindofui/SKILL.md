@@ -35,10 +35,13 @@ node SCRIPT check page.html --kind tabs
 
 It takes an HTML file or a localhost address. `check --kinds` lists the kinds. Without `--kind` it tests the kinds that the page declares. Add `--opener "Delete project"` for a dialog, and `--in "#main"` for one part of the page.
 
-- Exit code 1: a key does not do what the W3C guide asks for. Fix it and run the check again, until the code is 0.
+Without these options it also walks the whole page with Tab. It finds controls that Tab does not reach, a wrong order, controls with no visible focus, and parts that Tab cannot leave. For the walk alone, use `--kind page`.
+
+- Exit code 1: a key does not do what the W3C guide asks for, or the walk found a clear fault. Fix it and run the check again, until the code is 0.
 - Exit code 2: the check did not run or is not complete. Read the reason. Do not report it as a success.
+- "please look" marks a place that can be right. Look at it, and tell the user what you decided.
 - The check activates what it presses. Use a page with test data.
-- It covers keys only, in one browser. Do not say that the page is accessible because the check found no fault.
+- It covers keys and the focus only, in one browser, and the walk covers only what is on the page when it opens. Do not say that the page is accessible because the check found no fault.
 
 ## 3. Review and report
 

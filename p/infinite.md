@@ -9,6 +9,8 @@ Infinite scroll loads more items when you reach the bottom. It is good when peop
 - **Also called:** endless scroll
 - **Good for:** Casual feeds that people browse
 - **Watch out:** Search results or anything people return to
+- **When not to use it:**
+  - Pagination: People look for one item that they know. Nothing says on which page it is. People press Next again and again. Use instead: [Search-first navigation](searchfirst.md). See it happen: https://kindofui.vercel.app/patterns/infinite#k-wrong
 - **Use something else when:**
   - People look for one item that they know: [Search-first navigation](searchfirst.md)
   - People narrow a large set of results: [Faceted search & filters](facets.md)
@@ -109,7 +111,7 @@ Copy and adapt the code. Most of the CSS applies only to this demo. Your page sh
 .s-inf { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; padding: 12px; background: #f3f4f7; font-size: 11px; color: #2b3040; }
 .s-inf .col { display: grid; grid-template-rows: auto 1fr auto; gap: 6px; min-height: 0; }
 .s-inf .lbl { font: 10px var(--mono); color: #6e6e6e; text-transform: uppercase; }
-.s-inf .feed { overflow-y: auto; display: grid; gap: 5px; align-content: start; padding-right: 2px; }
+.s-inf .feed { overflow-y: auto; display: grid; gap: 5px; align-content: start; padding-inline-end: 2px; }
 .s-inf .it { background: #fff; border: 1px solid #e3e6ec; border-radius: 6px; padding: 7px 8px; }
 .s-inf .ld { text-align: center; color: #6e6e6e; padding: 4px; }
 .s-inf .pg { display: flex; gap: 4px; justify-content: center; }

@@ -1,0 +1,18 @@
+/* The scene fills the screen */
+.s-plx { height: 568px; }
+.s-plx .pin { height: 567px; }
+.s-plx .sp { height: 900px; }
+.s-plx svg.ly { height: 330px; }
+.s-plx .tx { top: 110px; }
+.s-plx .tx b { font-size: 34px; }
+.s-plx .tx span { font-size: 13px; }
+@media (min-width:700px) {
+  .s-plx .tx b { font-size: 60px; }
+}
+@media (min-width:1100px) {
+  .s-plx { height: 660px; }
+  .s-plx .pin { height: 659px; }
+  .s-plx svg.ly { height: 420px; }
+  .s-plx .tx { top: 96px; }
+  .s-plx .tx b { font-size: 88px; }
+}

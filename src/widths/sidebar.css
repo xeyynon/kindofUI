@@ -1,0 +1,21 @@
+/* Phone: the list of channels, and the open channel below it. Tablet and computer: side by side. */
+.s-side { height: auto; grid-template-columns: minmax(0,1fr); font-size: 15px; }
+.s-side .sb { gap: 4px; padding: 16px 12px; }
+.s-side .sb b { font-size: 18px; }
+.s-side .sb small { margin: 12px 8px 0; font-size: 12px; }
+.s-side .sb a { padding: 6px 8px; }
+.s-side .mn { min-height: 180px; padding: 16px 20px; }
+.s-side .mn>b { font-size: 17px; }
+.s-side .msg { gap: 12px; }
+.s-side .msg i { width: 36px; height: 36px; }
+.s-side .msg span { font-size: 13px !important; }
+@media (min-width:700px) {
+  .s-side { height: 520px; grid-template-columns: 220px minmax(0,1fr); }
+  .s-side .mn { gap: 20px; }
+}
+@media (min-width:1100px) {
+  .s-side { height: 600px; grid-template-columns: 280px minmax(0,1fr); font-size: 16px; }
+  .s-side .sb { padding: 24px 16px; }
+  .s-side .mn { gap: 24px; padding: 24px 32px; }
+  .s-side .mn>b { padding-bottom: 20px; border-bottom: 1px solid #e3e6ec; font-size: 20px; }
+}

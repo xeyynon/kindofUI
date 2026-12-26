@@ -1,0 +1,18 @@
+/* Phone: the card fills the screen. Tablet: it keeps the shape of a photo. Computer: the buttons stand at its two sides. */
+.s-swipe { height: 568px; align-content: center; }
+.s-swipe .deck { width: 280px; height: 440px; margin-top: -40px; }
+.s-swipe .sc { padding: 24px; font-size: 26px; }
+.s-swipe .sc small { font-size: 16px; }
+.s-swipe .acts { bottom: 22px; gap: 28px; }
+.s-swipe .acts button { width: 60px; height: 60px; font-size: 24px; }
+.s-swipe .hint { top: 12px; font-size: 12px; }
+@media (min-width:700px) {
+  .s-swipe { height: 640px; }
+  .s-swipe .deck { width: 360px; height: 480px; }
+  .s-swipe .hint { top: 20px; font-size: 13px; }
+}
+@media (min-width:1100px) {
+  .s-swipe .deck { width: 400px; height: 520px; margin-top: 16px; }
+  .s-swipe .acts { bottom: calc(50% - 40px); gap: 520px; }
+  .s-swipe .acts button { width: 72px; height: 72px; font-size: 28px; }
+}

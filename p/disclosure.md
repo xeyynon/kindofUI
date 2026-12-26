@@ -8,6 +8,8 @@ Show the few options most people need. Hide the rest behind "Advanced" or "Show 
 
 - **Good for:** Advanced settings and long forms
 - **Watch out:** Hidden options that most people need
+- **When not to use it:**
+  - Most people need the hidden part. People do not see the question, so they send the form without the answer. Use instead: [Form layout](formlayout.md). See it happen: https://kindofui.vercel.app/patterns/disclosure#k-wrong
 - **Use something else when:**
   - There are several parts of the same weight, such as questions and answers: [Accordion](accordion.md)
   - People must do the parts in a fixed order: [Stepper / wizard](stepper.md)

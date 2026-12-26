@@ -1,0 +1,28 @@
+/* Phone: the menu goes under the name. Tablet: one bar. Computer: the titles stand beside the text. */
+.s-onep { font-size: 16px; }
+.s-onep .tp { padding: 8px 16px; }
+.s-onep .tp>b { padding: 6px 0; }
+.s-onep nav { gap: 0 20px; }
+.s-onep .sc { height: 480px; }
+.s-onep .in { min-height: 230px; padding: 24px 16px; }
+.s-onep .in b { font-size: 34px; }
+.s-onep section { min-height: 230px; padding: 28px 16px; }
+.s-onep section:last-child { min-height: 480px; }
+.s-onep section b { font-size: 22px; }
+@media (min-width:700px) {
+  .s-onep .tp { padding: 8px 32px; }
+  .s-onep .in { min-height: 260px; padding: 40px 32px; }
+  .s-onep .in b { font-size: 48px; }
+  .s-onep section { padding: 36px 32px; }
+}
+@media (min-width:1100px) {
+  .s-onep .tp { padding: 14px 80px; }
+  .s-onep nav { gap: 0 36px; }
+  .s-onep .sc { height: 580px; }
+  .s-onep .in { min-height: 330px; padding: 56px 80px; font-size: 20px; }
+  .s-onep .in b { font-size: 72px; }
+  .s-onep section { display: grid; grid-template-columns: 340px minmax(0,1fr); align-content: start; padding: 48px 80px; font-size: 18px; }
+  .s-onep section b { grid-row: 1/9; font-size: 30px; }
+  .s-onep section p { grid-column: 2; }
+  .s-onep section:last-child { min-height: 580px; }
+}

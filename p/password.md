@@ -8,6 +8,8 @@ Show the rules before people type. Tick each rule live when the password meets i
 
 - **Good for:** Sign up, password change, any new credential
 - **Watch out:** Paste that the site blocks, or forced symbol rules
+- **When not to use it:**
+  - People sign in with a password that they already have. The rules for a new password call an old one wrong, although it is right. Use instead: [Login & OTP verification](auth.md). See it happen: https://kindofui.vercel.app/patterns/password#k-wrong
 - **Use something else when:**
   - People sign in with a password that they already have: [Login & OTP verification](auth.md)
   - The field is easy to get right the first time: [Inline form validation](validation.md)

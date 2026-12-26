@@ -1,0 +1,20 @@
+/* Phone: the list stands above the text. Tablet: beside it. Computer: the text comes first, and the list stands after it. */
+.s-toc { height: 568px; grid-template: auto minmax(0,1fr)/minmax(0,1fr); font-size: 15px; }
+.s-toc .tc { gap: 0; padding: 16px; border-inline-end: 0; border-bottom: 1px solid #e3e6ec; }
+.s-toc .tc b { font-size: 12px; }
+.s-toc .tc button { padding: 6px 12px; font-size: 15px; }
+.s-toc .ct { padding: 20px 16px 260px; }
+.s-toc h5 { font-size: 21px; }
+.s-toc code { font-size: 13px; }
+@media (min-width:700px) {
+  .s-toc { height: 520px; grid-template: minmax(0,1fr)/200px minmax(0,1fr); }
+  .s-toc .tc { padding: 28px 20px; border-bottom: 0; border-inline-end: 1px solid #eef0f3; }
+  .s-toc .ct { padding: 28px 32px 360px; }
+}
+@media (min-width:1100px) {
+  .s-toc { height: 560px; grid-template-columns: minmax(0,1fr) 280px; font-size: 17px; }
+  .s-toc .tc { order: 2; padding: 48px 32px; border-inline-end: 0; }
+  .s-toc .ct { padding: 48px max(32px,50% - 340px) 400px; }
+  .s-toc h5 { font-size: 28px; }
+  .s-toc .ct p { margin-bottom: 32px; }
+}

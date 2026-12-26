@@ -9,6 +9,8 @@ A month in a grid, with a mark on each day that has something planned. A click o
 - **Also called:** month view, event calendar
 - **Good for:** Bookings, classes, shifts and other plans that people look at by day
 - **Watch out:** One date in a form, and days with more than three or four events
+- **When not to use it:**
+  - One day has many events. The box of the day has room for one or two. The others hide behind a number, and empty days take the same room. Use instead: [Timeline](timeline.md). See it happen: https://kindofui.vercel.app/patterns/calendar#k-wrong
 - **Use something else when:**
   - People only choose a date for a form: [Date picker](datepicker.md)
   - The order of the events matters more than the day: [Timeline](timeline.md)

@@ -9,6 +9,8 @@ People change one value in the place where they read it. No other page opens, an
 - **Also called:** edit in place, click to edit
 - **Good for:** Names, notes and single values that people change now and then
 - **Watch out:** Several values that must change together, and values that are costly to get wrong
+- **When not to use it:**
+  - People change many values at once, such as a new address. Each value has its own Edit and its own Save, so the presses add up. Use instead: [Form layout](formlayout.md). See it happen: https://kindofui.vercel.app/patterns/inlineedit#k-wrong
 - **Use something else when:**
   - People change many values at once: [Form layout](formlayout.md)
   - It is a long text with styles: [Selection toolbar](bubblemenu.md)

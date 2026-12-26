@@ -8,6 +8,8 @@ Stacked headers that expand to show their content. In some versions, a section t
 
 - **Good for:** FAQs and optional details
 - **Watch out:** Content most people need, because it hides that content, and headings that jump when another section closes
+- **When not to use it:**
+  - Most people need all of the text. All of it is hidden. People press each heading to read what they came for. Use instead: [Table of contents (scroll spy)](toc.md). See it happen: https://kindofui.vercel.app/patterns/accordion#k-wrong
 - **Use something else when:**
   - People must do the parts in a fixed order: [Stepper / wizard](stepper.md)
   - The screen is wide, and people see one view at a time: [Tabs & segmented control](tabs.md)

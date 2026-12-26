@@ -8,6 +8,8 @@ Switch between views of the same thing without leaving the page. In the tab cont
 
 - **Good for:** Different views of the same item
 - **Watch out:** Steps in a sequence, where a stepper is better, and tabs that lose typed text
+- **When not to use it:**
+  - People must compare what is in two tabs. Only one tab is open. People go back and forth and must remember the other one. Use instead: [Accordion](accordion.md). See it happen: https://kindofui.vercel.app/patterns/tabs#k-wrong
 - **Use something else when:**
   - People must do the parts in a fixed order: [Stepper / wizard](stepper.md)
   - People need more than one part open: [Accordion](accordion.md)

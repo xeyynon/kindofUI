@@ -9,7 +9,7 @@ window.kindofui = {
       const m = $('.meta', a), sl = (($('.seen', m) || {}).textContent || '').trim(), u = UA[a.id] || [];
       const o = { id: a.id, title: $('h3', m).firstChild.textContent.trim(), section: secOf(a).id, sectionName: SEC[secOf(a).id], description: ((factsFor(a).match(/^What it is: (.*)$/m) || [])[1] || (($('p:not(.seen):not(.ua)', m) || {}).textContent || '')).trim(), goodFor: u[0] || null, watchOut: u[1] || null, limits: u[2] || null, alsoCalled: (($('.kx-aka', m) || {}).textContent || '').replace(/^Also called:\s*/, '').trim() || null };
       o[/^Based on:/.test(sl) ? 'basedOn' : 'seenIn'] = sl.replace(/^(Seen in|Based on):\s*/, '');
-      o.useInstead = useInstead(a.id); o.forEveryone = forEveryone(a.id);
+      if (WRONG_USE[a.id]) o.wrongUse = wrongUse(a.id); o.useInstead = useInstead(a.id); o.forEveryone = forEveryone(a.id);
       o.sources = sourceData(a.id); o.sourceNote = srcNote(a.id) || null;
       o.realProduct = REAL[a.id] || null;
       o.browserSupport = baselineText(a.id) || null; o.webFeatures = (BL.cards || {})[a.id] || [];

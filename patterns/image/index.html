@@ -47,6 +47,7 @@ body{margin:0;background:var(--k-bg);color:var(--k-fg);font:400 16px/1.6 Figtree
 .k-facts dd{margin:0;color:var(--k-muted);overflow-wrap:anywhere}
 .k-facts ul{margin:0;padding:0 0 0 20px}
 .k-facts li{margin:2px 0}
+.k-facts .k-not{margin:0 0 6px}
 .k-sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
 .k-code,.k-add{margin:0 0 20px}
 .k-ch{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:8px}
@@ -142,6 +143,26 @@ body{margin:0;background:var(--k-bg);color:var(--k-fg);font:400 16px/1.6 Figtree
 [data-roll]:focus-visible{outline:2px solid var(--ring,#3557e0);outline-offset:2px}
 .stage[data-roll]:focus-visible{outline-offset:-3px}
 </style>
+<style>
+.k-page .kw[hidden]{display:none}
+.kw>p{margin:0 0 12px}
+.kw,.k-demo,.kp{scroll-margin-top:12px}
+.kw-bar{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:12px}
+.kw-bar [aria-pressed="true"]{border-color:var(--k-fg);background:var(--k-fg);color:var(--k-bg)}
+.kw-st{box-sizing:border-box;max-width:380px;padding:16px;border:1px solid var(--k-line);border-radius:14px;background:var(--k-surface);font-size:15px;line-height:1.5;overflow-wrap:anywhere}
+.kw .kw-say{min-height:48px;margin:12px 0 0;font-weight:500}
+.kw-st *,.kw-st *::before{box-sizing:border-box}
+.kw-st h3,.kw-st p,.kw-st ul{min-width:0;margin:0;padding:0;border:0;list-style:none}
+.kw-st h3{margin:0 0 8px;font:600 17px/1.4 Figtree,system-ui,sans-serif}
+.kw-st p{margin:0 0 10px}
+.kw-st button{font:inherit;color:inherit}
+.kw-st :focus-visible,.kw-st:focus-visible{outline:2px solid var(--k-accent);outline-offset:2px}
+.kw-rows li{display:flex;flex-wrap:wrap;justify-content:space-between;gap:0 12px;padding:9px 0;border-bottom:1px solid var(--k-line)}
+.kw-img{display:block;width:100%;height:auto;border-radius:6px}
+.kw-st svg[role=img]{display:block;border-radius:6px}
+@media (pointer:coarse){.kw-bar .k-btn{min-height:44px}}
+@media (forced-colors:active){.kw-bar [aria-pressed="true"]{forced-color-adjust:none;background:Highlight;color:HighlightText}}
+</style>
 </head>
 <body>
 <div class="k-page">
@@ -159,10 +180,18 @@ body{margin:0;background:var(--k-bg);color:var(--k-fg);font:400 16px/1.6 Figtree
   </div>
 
 </div>
+<section class="kw" id="k-wrong" aria-labelledby="k-wrong-h" hidden>
+<h2 class="k-h" id="k-wrong-h">See it go wrong</h2>
+<p>The picture is mostly words, such as opening hours.</p>
+<div class="kw-bar" role="group" aria-label="Version"><button type="button" class="k-btn" aria-pressed="true">Picture of the text</button><button type="button" class="k-btn" aria-pressed="false">Real text</button></div>
+<div class="kw-st" role="group" tabindex="-1" aria-label="Example"></div>
+<p class="kw-say" role="status"></p>
+</section>
 <dl class="k-facts">
 <div><dt>Also called</dt><dd>picture.</dd></div>
 <div><dt>Good for</dt><dd>Pictures that show something that words cannot.</dd></div>
 <div><dt>Watch out</dt><dd>Text inside pictures, and alt text for a picture that is only decoration.</dd></div>
+<div><dt>When not to use it</dt><dd><p class="k-not">The picture is mostly words, such as opening hours. On a small screen the words shrink with the picture until they are too small to read. Use instead: <a href="/patterns/list">List and divider</a>. <a class="kw-see" href="/patterns/image#k-wrong" aria-label="See it happen: The picture is mostly words, such as opening hours">See it happen</a></p></dd></div>
 <div><dt>Use something else when</dt><dd><ul><li>Many pictures are below the first screen: <a href="/patterns/lazyload">Lazy loading (blur-up)</a></li><li>People look at a few pictures one by one: <a href="/patterns/carousel">Carousel / slider</a></li></ul></dd></div>
 <div><dt>Compared side by side</dt><dd><a href="/guides/lazy-loading-or-a-normal-image">Lazy loading or a normal image?</a></dd></div>
 <div><dt>Make it work for everyone</dt><dd><ul><li>Write in the alt text what people must know from the picture on this page. WCAG 2.2, Non-text Content (1.1.1). The demo does this.</li><li>Keep words out of the picture. Real text can grow and change its color for the reader. WCAG 2.2, Images of Text (1.4.5). The demo does this.</li></ul></dd></div>
@@ -392,6 +421,33 @@ function rollKeys(stages) {
   return check;
 }
 window.kuiRolls = rollKeys([st]);
+})();
+</script>
+<script>
+(() => {
+const SCENE = { run(st, bad, H) {
+const D = [['Monday to Friday', '8:00 to 20:00'], ['Saturday', '9:00 to 18:00'], ['Sunday', '10:00 to 14:00'], ['Public holidays', 'Closed']], W = 1200, F = 24;
+const svg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${W} 560" width="${W}" height="560" font-family="Georgia,serif"><path fill="#f3ead9" d="M0 0h1200v560H0z"/><path fill="#7a3b2a" d="M0 0h1200v170H0z"/><path fill="#f3ead9" d="M80 170a60 60 0 0 1-60 0zM250 105h130v20H250zM820 105h130v20H820z"/><text x="600" y="125" font-size="64" fill="#f3ead9" text-anchor="middle">Lake Library</text>${D.map((d, i) => `<text x="330" y="${260 + i * 70}" font-size="${F}" fill="#3a2a22">${d[0]}</text><text x="700" y="${260 + i * 70}" font-size="${F}" fill="#3a2a22">${d[1]}</text>`).join('')}</svg>`;
+st.innerHTML = '<h3>Opening hours</h3>' + (bad ? `<img class="kw-img" width="${W}" height="560" src="data:image/svg+xml,${encodeURIComponent(svg)}" alt="${D.map(d => d.join(', ')).join('. ')}.">` : `<ul class="kw-rows">${D.map(d => `<li><span>${d[0]}</span><b>${d[1]}</b></li>`).join('')}</ul>`);
+return () => { const px = bad ? F * H.q('img').clientWidth / W : parseFloat(getComputedStyle(H.q('li')).fontSize), page = parseFloat(getComputedStyle(H.q('h3')).fontSize); return bad ? `The picture is ${H.q('img').clientWidth} pixels wide here, so its hours are ${px.toFixed(1)} pixels in size. The heading above it is ${page}.` : `The hours are ${px} pixels in size on each screen, and people can copy them.`; };
+} };
+const land = {}, newTab = e => e.ctrlKey || e.metaKey || e.shiftKey, fonts = document.fonts.ready;
+{
+const sec = document.getElementById('k-wrong'), st = sec.querySelector('.kw-st'), line = sec.querySelector('.kw-say'), B = [...sec.querySelectorAll('.kw-bar button')]; let H, say;
+const tell = () => { const t = say?.(); if (t && line.textContent !== t) line.textContent = t; };
+const draw = bad => { H?.stop?.(); st.onclick = st.oninput = null; B.forEach((b, i) => { b.ariaPressed = !i === bad; });
+H = { q: s => st.querySelector(s), all: s => [...st.querySelectorAll(s)], say: tell,
+vis: (list, box = st) => { const b = box.getBoundingClientRect(); return list.filter(e => { const r = e.getBoundingClientRect(); return r.width && r.height && e.checkVisibility() && Math.max(b.top - r.top, r.bottom - b.bottom, b.left - r.left, r.right - b.right) <= 1; }).length; } };
+say = SCENE.run(st, bad, H); tell(); };
+sec.hidden = false; B.forEach((b, i) => b.addEventListener('click', () => draw(!i)));
+let wait = 0; const soon = () => { cancelAnimationFrame(wait); wait = requestAnimationFrame(tell); };
+['click', 'input', 'change', 'submit', 'keyup', 'scroll', 'toggle'].forEach(t => st.addEventListener(t, soon, true)); addEventListener('resize', soon); fonts.then(soon);
+draw(true); land['k-wrong'] = () => { draw(true); return [sec, st]; };
+}
+const go = () => { const f = land[location.hash.slice(1)]; if (!f) return; const [to, st] = f(); let mine = true; ['wheel', 'keydown', 'pointerdown'].forEach(t => addEventListener(t, () => { mine = false; }));
+const move = () => { if (mine) to.scrollIntoView({ behavior: 'instant' }); }, twice = () => { move(); requestAnimationFrame(move); }; move(); if (st) st.focus({ preventScroll: true }); addEventListener('load', twice); fonts.then(twice); };
+go(); addEventListener('hashchange', go);
+document.querySelector('.k-facts').addEventListener('click', e => { if (e.target.href === location.href && !newTab(e)) { e.preventDefault(); go(); } });
 })();
 </script>
 <script>

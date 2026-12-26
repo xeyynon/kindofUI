@@ -8,6 +8,8 @@ A slim vertical bar of icons with labels. It suits tablets and desktop. The sele
 
 - **Good for:** Tablets and desktop apps with 3 to 7 destinations
 - **Watch out:** Phones, where a bottom tab bar is better
+- **When not to use it:**
+  - The app has more than about seven places. The rail is one long column. The last places are below the edge of the screen. Use instead: [Sidebar / drawer](sidebar.md). See it happen: https://kindofui.vercel.app/patterns/navrail#k-wrong
 - **Use something else when:**
   - People use a phone: [Bottom tab bar](tabbar.md)
   - There are more than 7 places, or places inside places: [Sidebar / drawer](sidebar.md)

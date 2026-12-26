@@ -3,13 +3,13 @@
 .kui-facets, .kui-facets *, .kui-facets *::before, .kui-facets *::after { box-sizing: border-box; }
 .kui-facets { position: relative; font: 15px/1.55 system-ui, sans-serif; color-scheme: light; overflow-wrap: anywhere; color: #1f2430; display: grid; grid-template-columns: minmax(120px,min-content) minmax(0,1fr); font-size: 12px; }
 .kui-facets button { font: inherit; cursor: pointer; }
-.kui-facets .fl { border-right: 1px solid #eef0f3; display: grid; grid-auto-rows: max-content; gap: 4px; align-content: start; padding: 0 12px 0 0; }
+.kui-facets .fl { border-inline-end: 1px solid #eef0f3; display: grid; grid-auto-rows: max-content; gap: 4px; align-content: start; padding: 0 12px 0 0; }
 .kui-facets fieldset { display: grid; gap: 4px; border: 0; margin: 0; padding: 0; min-width: 0; }
 .kui-facets legend { padding: 6px 0 0; margin-bottom: 4px; font-weight: 700; font-size: 10px; text-transform: uppercase; letter-spacing: .08em; color: #6e6e6e; }
 .kui-facets label { display: flex; gap: 6px; align-items: center; min-height: 20px; }
 .kui-facets .rs { display: grid; gap: 8px; align-content: start; min-width: 0; padding: 0 0 0 12px; }
 .kui-facets .ct { display: flex; gap: 4px; align-items: center; }
-.kui-facets .ct button { margin-left: auto; border: 0; background: none; color: #3557e0; font-size: 11px; font-weight: 600; }
+.kui-facets .ct button { margin-inline-start: auto; border: 0; background: none; color: #3557e0; font-size: 11px; font-weight: 600; }
 .kui-facets .chips { display: flex; flex-wrap: wrap; gap: 8px 4px; }
 .kui-facets .chips button { background: #eef1ff; color: #3557e0; border: 0; border-radius: 999px; padding: 2px 8px; font: inherit; font-size: 10px; cursor: pointer; }
 .kui-facets ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 5px; }

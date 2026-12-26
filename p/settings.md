@@ -8,6 +8,8 @@ Preferences grouped under clear headings, with switches that act at once. Risky 
 
 - **Good for:** Preferences people change rarely
 - **Watch out:** Core features hidden in settings
+- **When not to use it:**
+  - Several answers belong together, such as a street and a town. Each field is saved by itself. In between, the saved address is half old and half new. Use instead: [Form layout](formlayout.md). See it happen: https://kindofui.vercel.app/patterns/settings#k-wrong
 - **Use something else when:**
   - People fill in all the answers and then send them once: [Form layout](formlayout.md)
   - People change the tools many times while they work: [Toolbar](toolbar.md)

@@ -47,6 +47,7 @@ body{margin:0;background:var(--k-bg);color:var(--k-fg);font:400 16px/1.6 Figtree
 .k-facts dd{margin:0;color:var(--k-muted);overflow-wrap:anywhere}
 .k-facts ul{margin:0;padding:0 0 0 20px}
 .k-facts li{margin:2px 0}
+.k-facts .k-not{margin:0 0 6px}
 .k-sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
 .k-code,.k-add{margin:0 0 20px}
 .k-ch{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:8px}
@@ -220,6 +221,7 @@ body{margin:0;background:var(--k-bg);color:var(--k-fg);font:400 16px/1.6 Figtree
 <dl class="k-facts">
 <div><dt>Good for</dt><dd>Sign-up, checkout, any important form.</dd></div>
 <div><dt>Watch out</dt><dd>Errors that show while someone still types.</dd></div>
+<div><dt>When not to use it</dt><dd><p class="k-not">People press Send at the end of a long form, and fields far above are wrong. The messages stand next to those fields, out of view. Nothing near the button says why the form did not go. Use instead: <a href="/patterns/errsummary">Error summary on submit</a>. <a class="kw-see" href="/patterns/inlinestatus#k-wrong" aria-label="See it happen: People press Send at the end of a long form, and fields far above are wrong">See it happen</a></p></dd></div>
 <div><dt>Use something else when</dt><dd><ul><li>People already sent a long form: <a href="/patterns/errsummary">Error summary on submit</a></li><li>The field has rules that are hard to guess: <a href="/patterns/password">Password field done right</a></li><li>The value is right, only written in another way: <a href="/patterns/postel">Postel's law</a></li></ul></dd></div>
 <div><dt>Make it work for everyone</dt><dd><ul><li>Mark the wrong field with aria-invalid, and connect its message with the field. WCAG 2.2, Error Identification (3.3.1). The demo does this.</li><li>Say how to fix the value, such as &quot;Email needs an @&quot;. WCAG 2.2, Error Suggestion (3.3.3). The demo does this.</li></ul></dd></div>
 <div><dt>Seen in</dt><dd>Stripe checkout, Google account sign-up.</dd></div>

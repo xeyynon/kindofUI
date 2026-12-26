@@ -1,0 +1,19 @@
+/* The films grow with the screen: two in view on a phone, four on a tablet, six on a computer */
+.s-shelf { height: auto; gap: 24px; padding-block: 20px; padding-inline-start: 16px; font-size: 16px; }
+.s-shelf .rh { margin-bottom: 10px; padding-inline-end: 16px; }
+.s-shelf .rh a { font-size: 14px; }
+.s-shelf .t { flex-basis: 150px; font-size: 13px; }
+.s-shelf .tk.p .t { flex-basis: 126px; }
+@media (min-width:700px) {
+  .s-shelf { padding-inline-start: 28px; font-size: 18px; }
+  .s-shelf .tk { gap: 12px; }
+  .s-shelf .t { flex-basis: 210px; padding: 12px; font-size: 16px; }
+  .s-shelf .tk.p .t { flex-basis: 160px; }
+}
+@media (min-width:1100px) {
+  .s-shelf { gap: 32px; padding-block: 32px; padding-inline-start: 48px; font-size: 21px; }
+  .s-shelf .rh { padding-inline-end: 48px; }
+  .s-shelf .tk { gap: 16px; }
+  .s-shelf .t { flex-basis: 260px; font-size: 18px; }
+  .s-shelf .tk.p .t { flex-basis: 194px; }
+}

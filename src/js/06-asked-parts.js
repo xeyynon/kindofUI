@@ -48,12 +48,12 @@ const holdKeys = (box, live, close) => { box.addEventListener('mousedown', e => 
 })();
 
 // window splitter: the bar holds the width of the first part in percent; arrows, Home, End and Enter as in the W3C pattern
-(() => { const s = $('.s-spl'); if (!s) return; const bar = $('.bar', s), ps = $('.ps', s), a = $('.a', s), pre = $$('.tb button', s); let now = 40, last = 40;
+(() => { const s = $('.s-spl'); if (!s) return; const bar = $('.bar', s), ps = $('.ps', s), a = $('.a', s), pre = $$('.tb button', s), rtl = () => getComputedStyle(ps).direction === 'rtl'; let now = 40, last = 40;
   const set = n => { now = n < 5 ? 0 : Math.max(10, Math.min(70, Math.round(n))); if (now) last = now; ps.style.setProperty('--w', now + '%'); a.hidden = !now; bar.setAttribute('aria-valuenow', now); bar.setAttribute('aria-valuetext', now ? now + ' percent' : 'Closed'); pre.forEach(b => b.setAttribute('aria-pressed', +b.dataset.w === now)); };
   pre.forEach(b => b.addEventListener('click', () => set(+b.dataset.w)));
-  bar.addEventListener('keydown', e => { const n = { ArrowLeft: now <= 10 ? 0 : now - 5, ArrowRight: now ? now + 5 : 10, Home: 0, End: 70, Enter: now ? 0 : last }[e.key]; if (n === undefined) return; e.preventDefault(); set(n); });
+  bar.addEventListener('keydown', e => { const n = { ArrowLeft: now <= 10 ? 0 : now - 5, ArrowRight: now ? now + 5 : 10, Home: 0, End: 70, Enter: now ? 0 : last }[rtl() && { ArrowLeft: 'ArrowRight', ArrowRight: 'ArrowLeft' }[e.key] || e.key]; if (n === undefined) return; e.preventDefault(); set(n); });
   bar.addEventListener('pointerdown', e => { if (e.button) return; bar.setPointerCapture(e.pointerId); bar.focus(); e.preventDefault(); });
-  bar.addEventListener('pointermove', e => { if (!bar.hasPointerCapture(e.pointerId)) return; const r = ps.getBoundingClientRect(); set((e.clientX - r.left - 5) / r.width * 100); }); set(40);
+  bar.addEventListener('pointermove', e => { if (!bar.hasPointerCapture(e.pointerId)) return; const r = ps.getBoundingClientRect(); set(((rtl() ? r.right - e.clientX : e.clientX - r.left) - 5) / r.width * 100); }); set(40);
 })();
 
 // splash screen: a cold start shows it until the data is there; an app that is still in memory does not

@@ -9,6 +9,8 @@ Three to five main sections pinned to the bottom of a phone screen, within easy 
 - **Also called:** bottom navigation
 - **Good for:** 3 to 5 top-level sections on mobile
 - **Watch out:** More than five items or rarely used pages
+- **When not to use it:**
+  - The app has more than five main places. Each tab gets so little room that its name is cut off. Use instead: [Sidebar / drawer](sidebar.md). See it happen: https://kindofui.vercel.app/patterns/tabbar#k-wrong
 - **Use something else when:**
   - People rarely need the sections: [Hamburger menu](hamburger.md)
   - The screen is wide: [Navigation rail](navrail.md)

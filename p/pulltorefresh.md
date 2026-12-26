@@ -9,6 +9,8 @@ People drag a list down past the top and release it to load new items. A spinner
 - **Also called:** swipe to refresh
 - **Good for:** Feeds and inboxes on mobile
 - **Watch out:** Desktop, or content that updates by itself
+- **When not to use it:**
+  - People use a mouse or a keyboard. They have nothing to pull, and no button on the page gets the new items. Use instead: [Button](button.md). See it happen: https://kindofui.vercel.app/patterns/pulltorefresh#k-wrong
 - **Use something else when:**
   - The page can update by itself: [Last known value (stale-while-revalidate)](lastknown.md)
   - People use a mouse or a keyboard: [Button](button.md)
@@ -83,13 +85,13 @@ Copy and adapt the code. Most of the CSS applies only to this demo. Your page sh
 .s-ptr .ind.go .spin { animation: spin .7s linear infinite; }
 .s-ptr .lst { touch-action: pan-y; cursor: grab; background: #fff; position: absolute; inset: 0; overflow-y: auto; overflow-wrap: anywhere; user-select: none; -webkit-user-select: none; }
 .s-ptr .hd2 { padding: 10px 12px; font: 700 15px var(--display); display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; }
-.s-ptr .hd2 button { min-height: 24px; margin: -3px -6px -3px 0; padding: 0 6px; border: 0; border-radius: 4px; background: none; color: #3557e0; font: 600 11px var(--body); cursor: pointer; }
+.s-ptr .hd2 button { min-height: 24px; margin: -3px 0; margin-inline-end: -6px; padding: 0 6px; border: 0; border-radius: 4px; background: none; color: #3557e0; font: 600 11px var(--body); cursor: pointer; }
 .s-ptr .hd2 button:focus-visible { outline: 2px solid #3557e0; }
 .s-ptr .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
 .s-ptr .it4 { padding: 7px 12px; border-bottom: 1px solid #f1f2f5; display: grid; }
 .s-ptr .it4 span { color: #6e6e6e; font-size: 10px; }
 .s-ptr .it4.new { background: #eef1ff; }
-.s-ptr .hint { position: absolute; right: 10px; bottom: 10px; max-width: 72px; font: 10px/1.3 var(--mono); color: #555; text-align: right; }
+.s-ptr .hint { position: absolute; inset-inline-end: 10px; bottom: 10px; max-width: 72px; font: 10px/1.3 var(--mono); color: #555; text-align: end; }
 @keyframes spin {
   to{transform:rotate(1turn)}
 }

@@ -9,6 +9,8 @@ A field for more than one line. Its height at the start tells people how much to
 - **Also called:** multi-line text field, comment box
 - **Good for:** Messages, reasons and notes of a few sentences
 - **Watch out:** Short answers, and a limit that shortens the text that people paste
+- **When not to use it:**
+  - The answer fits on one line, such as a code. Enter starts a new line and does not send the form. Use instead: [Text input](textinput.md). See it happen: https://kindofui.vercel.app/patterns/textarea#k-wrong
 - **Use something else when:**
   - The answer fits on one line: [Text input](textinput.md)
   - People give many short values, such as skills: [Tag input](taginput.md)

@@ -9,6 +9,8 @@ A bar between two parts of a window. People move it to give one part more room. 
 - **Also called:** paned window, resize handle
 - **Good for:** Mail, code and file programs that people use for hours on a large screen
 - **Watch out:** Phones, where two parts next to each other are too narrow
+- **When not to use it:**
+  - The screen is as narrow as a phone. Each of the two parts gets about half of the width, so only a few words fit in a line. Use instead: [List-detail (master-detail)](listdetail.md). See it happen: https://kindofui.vercel.app/patterns/splitter#k-wrong
 - **Use something else when:**
   - People choose an item and read it, and the sizes can stay fixed: [List-detail (master-detail)](listdetail.md)
   - The list only has to open and close: [Sidebar / drawer](sidebar.md)
@@ -137,12 +139,12 @@ document.querySelectorAll('.s-spl:not([data-started])').forEach(demo => {
   const $ = (s, r = demo) => r.querySelector(s.replace(/#[\w-]+/g, own)), $$ = (s, r = demo) => [...r.querySelectorAll(s.replace(/#[\w-]+/g, own))];
 
   // window splitter: the bar holds the width of the first part in percent; arrows, Home, End and Enter as in the W3C pattern
-  (() => { const s = demo; const bar = $('.bar', s), ps = $('.ps', s), a = $('.a', s), pre = $$('.tb button', s); let now = 40, last = 40;
+  (() => { const s = demo; const bar = $('.bar', s), ps = $('.ps', s), a = $('.a', s), pre = $$('.tb button', s), rtl = () => getComputedStyle(ps).direction === 'rtl'; let now = 40, last = 40;
     const set = n => { now = n < 5 ? 0 : Math.max(10, Math.min(70, Math.round(n))); if (now) last = now; ps.style.setProperty('--w', now + '%'); a.hidden = !now; bar.setAttribute('aria-valuenow', now); bar.setAttribute('aria-valuetext', now ? now + ' percent' : 'Closed'); pre.forEach(b => b.setAttribute('aria-pressed', +b.dataset.w === now)); };
     pre.forEach(b => b.addEventListener('click', () => set(+b.dataset.w)));
-    bar.addEventListener('keydown', e => { const n = { ArrowLeft: now <= 10 ? 0 : now - 5, ArrowRight: now ? now + 5 : 10, Home: 0, End: 70, Enter: now ? 0 : last }[e.key]; if (n === undefined) return; e.preventDefault(); set(n); });
+    bar.addEventListener('keydown', e => { const n = { ArrowLeft: now <= 10 ? 0 : now - 5, ArrowRight: now ? now + 5 : 10, Home: 0, End: 70, Enter: now ? 0 : last }[rtl() && { ArrowLeft: 'ArrowRight', ArrowRight: 'ArrowLeft' }[e.key] || e.key]; if (n === undefined) return; e.preventDefault(); set(n); });
     bar.addEventListener('pointerdown', e => { if (e.button) return; bar.setPointerCapture(e.pointerId); bar.focus(); e.preventDefault(); });
-    bar.addEventListener('pointermove', e => { if (!bar.hasPointerCapture(e.pointerId)) return; const r = ps.getBoundingClientRect(); set((e.clientX - r.left - 5) / r.width * 100); }); set(40);
+    bar.addEventListener('pointermove', e => { if (!bar.hasPointerCapture(e.pointerId)) return; const r = ps.getBoundingClientRect(); set(((rtl() ? r.right - e.clientX : e.clientX - r.left) - 5) / r.width * 100); }); set(40);
   })();
 });
 ```

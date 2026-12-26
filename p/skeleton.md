@@ -8,6 +8,8 @@ Grey shimmering shapes show where content will be while it loads, so people see 
 
 - **Good for:** Content that loads within a few seconds
 - **Watch out:** Very short loads, and screens that already show data, where the last known value is better
+- **When not to use it:**
+  - The screen already shows data, and it only needs a refresh. The grey shapes take away numbers that people could still read. Use instead: [Last known value (stale-while-revalidate)](lastknown.md). See it happen: https://kindofui.vercel.app/patterns/skeleton#k-wrong
 - **Use something else when:**
   - Old data is already on the screen: [Last known value (stale-while-revalidate)](lastknown.md)
   - You know how much is done, such as a percentage: [Loaders & progress](loaders.md)

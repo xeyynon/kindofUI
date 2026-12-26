@@ -9,6 +9,8 @@ People press a button to do something. The text on it is a verb that says what h
 - **Also called:** push button, call to action
 - **Good for:** One clear action: save, send, pay, delete
 - **Watch out:** Two filled buttons on one screen, and a grey button that gives no reason
+- **When not to use it:**
+  - The click only takes people to another page. A button has no address. People cannot open it in a new tab or copy it. Use instead: [Link](link.md). See it happen: https://kindofui.vercel.app/patterns/button#k-wrong
 - **Use something else when:**
   - The click takes people to another page: [Link](link.md)
   - The setting goes on or off at once: [Switch](switch.md)

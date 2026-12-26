@@ -9,6 +9,8 @@ What readers write about a page, with each answer under the comment that it belo
 - **Also called:** comments section, conversation threading, threaded comments
 - **Good for:** Articles, documents and pages where readers ask and others answer
 - **Watch out:** Pages where nobody has the time to read and answer
+- **When not to use it:**
+  - The remark is only a small change of the words. The comment talks about the change and does not make it. The text stays wrong until somebody types it. Use instead: [Suggested changes in the text](suggestedit.md). See it happen: https://kindofui.vercel.app/patterns/comments#k-wrong
 - **Use something else when:**
   - Two people write to each other now: [Conversational UI](chat.md)
   - People give stars and a short review: [Ratings & reviews](ratings.md)

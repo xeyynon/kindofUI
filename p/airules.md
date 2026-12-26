@@ -9,6 +9,8 @@ People write once how the AI must answer, in their own words. The instructions a
 - **Also called:** personal instructions, system prompt, response preferences
 - **Good for:** People who use one assistant often and always want the same tone, length or units
 - **Watch out:** Many long instructions, because they can work against each other
+- **When not to use it:**
+  - The wish is for one answer only. The rule stays on, so the next answers follow it too. Use instead: [Prompt box](promptbox.md). See it happen: https://kindofui.vercel.app/patterns/airules#k-wrong
 - **Use something else when:**
   - The assistant must know a fact about the person: [What the assistant remembers](aimemory.md)
   - The rule is for one answer only: [Prompt box](promptbox.md)
@@ -90,7 +92,7 @@ Copy and adapt the code. Most of the CSS applies only to this demo. Your page sh
 .s-ai { height: 340px; display: flex; flex-direction: column; padding-bottom: 0; }
 .s-ai>* { flex: none; }
 .s-ai .bad { align-self: stretch; margin: auto -18px 0; min-height: 36px; padding: 0 16px; display: flex; align-items: center; justify-content: space-between; gap: 10px; border-top: 1px solid #e3e6ec; background: #fff; font-size: 12px; color: #5b6475; }
-.s-ai .bad .fail { border: 0; background: none; padding: 4px 0; min-height: 28px; font: 500 12px var(--body); color: #3c4454; text-align: left; text-decoration: underline; text-decoration-color: #a3aab8; text-underline-offset: 3px; }
+.s-ai .bad .fail { border: 0; background: none; padding: 4px 0; min-height: 28px; font: 500 12px var(--body); color: #3c4454; text-align: start; text-decoration: underline; text-decoration-color: #a3aab8; text-underline-offset: 3px; }
 .s-ai .bad .fail:hover { text-decoration-color: currentColor; }
 .s-ai .bad span { white-space: nowrap; }
 .s-ai .b { min-height: 30px; padding: 4px 11px; border: 1px solid #b9c0cc; border-radius: 7px; background: #fff; color: #1f2430; font: 500 12.5px/1.3 var(--body); white-space: nowrap; }

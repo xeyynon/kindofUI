@@ -9,6 +9,8 @@ One strong sentence from the article, shown again in large type. It catches the 
 - **Also called:** lift-out pull quote
 - **Good for:** Long articles, interviews and reports with few pictures
 - **Watch out:** Short texts, where people read the same sentence twice in a row
+- **When not to use it:**
+  - The text is short. People read the same sentence two times in a row. Use instead: [Editorial / typography-led](editorial.md). See it happen: https://kindofui.vercel.app/patterns/pullquote#k-wrong
 - **Use something else when:**
   - The words of a person stand only once in the text: [Editorial / typography-led](editorial.md)
   - You quote a source and link to it: [Inline citations](citations.md)

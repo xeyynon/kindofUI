@@ -38,6 +38,9 @@ function useDialog(open: boolean, onClose: () => void) {
   return { ref, onKeyDown, onCancel: (e: SyntheticEvent) => { e.preventDefault(); onClose(); }, onClose: (e: SyntheticEvent<HTMLDialogElement>) => { if (open && !e.currentTarget.open) onClose(); } };
 }
 
+/* the arrow keys and a swipe follow the direction of the page */
+const way = (e: Element) => getComputedStyle(e).direction === 'rtl' ? -1 : 1;
+
 /** Small pictures. A press opens a large view, and the arrow keys or a swipe go to the next picture. When it closes, the focus is on the last picture that people saw. */
 export function Gallery({ label, pictures, texts, className = '', ...rest }: GalleryProps) {
   const t = { ...TEXTS, ...texts }, id = useId(), list = useRef<HTMLUListElement>(null), from = useRef<number>(undefined), seen = useRef(false);
@@ -53,7 +56,7 @@ export function Gallery({ label, pictures, texts, className = '', ...rest }: Gal
     dialog.onKeyDown(e);
     if (e.key !== 'ArrowLeft' && e.key !== 'ArrowRight') return;
     e.preventDefault();
-    go(e.key === 'ArrowLeft' ? -1 : 1);
+    go((e.key === 'ArrowLeft' ? -1 : 1) * way(e.currentTarget));
   };
 
   return (
@@ -62,7 +65,7 @@ export function Gallery({ label, pictures, texts, className = '', ...rest }: Gal
       <dialog className="ov" aria-labelledby={id} {...dialog} onKeyDown={onKeyDown}>
         {now && <div className="fv">
           <div className="tp"><b id={id}>{now.name}</b><span role="status"><span className="n">{t.count(at + 1, all)}</span><span className="vh">. {now.name}: {now.alt}</span></span><button type="button" className="cl" data-first onClick={() => setOpen(false)}>{t.close}</button></div>
-          <img src={now.large ?? now.src} alt={now.alt} draggable={false} onPointerDown={e => { from.current = e.clientX; e.currentTarget.setPointerCapture(e.pointerId); }} onPointerUp={e => { const way = e.clientX - (from.current ?? e.clientX); from.current = undefined; if (Math.abs(way) > 40) go(way < 0 ? 1 : -1); }} />
+          <img src={now.large ?? now.src} alt={now.alt} draggable={false} onPointerDown={e => { from.current = e.clientX; e.currentTarget.setPointerCapture(e.pointerId); }} onPointerUp={e => { const moved = e.clientX - (from.current ?? e.clientX); from.current = undefined; if (Math.abs(moved) > 40) go((moved < 0 ? 1 : -1) * way(e.currentTarget)); }} />
           <div className="bt"><button type="button" onClick={() => go(-1)}>{t.previous}</button><button type="button" onClick={() => go(1)}>{t.next}</button></div>
         </div>}
       </dialog>

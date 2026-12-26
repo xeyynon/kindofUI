@@ -8,6 +8,8 @@ Columns for each stage of work, with cards that move left to right.
 
 - **Good for:** Tasks that move through stages
 - **Watch out:** Data with no clear stages, or hundreds of items
+- **When not to use it:**
+  - The items have no stages. All items stand in the first column. The other columns are empty and take their room. Use instead: [List and divider](list.md). See it happen: https://kindofui.vercel.app/patterns/kanban#k-wrong
 - **Use something else when:**
   - The items have no stages: [List and divider](list.md)
   - People sort and compare many tasks: [Sortable data table](datatable.md)

@@ -8,6 +8,8 @@ Gestures such as swipe, drag, pinch, long-press and pull-to-refresh replace butt
 
 - **Good for:** Fast yes/no choices and list actions on touch
 - **Watch out:** Swipe as the only way to act, with no buttons
+- **When not to use it:**
+  - People want to see all the items before they choose. Only one item is in view. People must say yes or no before they know the others. Use instead: [List and divider](list.md). See it happen: https://kindofui.vercel.app/patterns/swipe#k-wrong
 - **Use something else when:**
   - People want to see all the items before they choose: [List and divider](list.md)
   - People change the order of the items: [Drag and drop reorder](dragdrop.md)
@@ -79,7 +81,7 @@ Copy and adapt the code. Most of the CSS applies only to this demo. Your page sh
 .s-swipe .sc { position: absolute; inset: 0; border-radius: 16px; box-shadow: 0 8px 20px rgba(0,0,0,.18); display: flex; flex-direction: column; justify-content: safe flex-end; overflow: hidden auto; scrollbar-width: none; padding: 12px; color: #fff; font: 700 16px var(--body); touch-action: pan-y; -webkit-user-select: none; user-select: none; cursor: grab; transition: transform .3s; }
 .s-swipe .sc small { font-weight: 500; font-size: 11px; opacity: .9; }
 .s-swipe .sc.drag { transition: none; cursor: grabbing; }
-.s-swipe .acts { position: absolute; bottom: 10px; left: 0; right: 0; display: flex; justify-content: center; gap: 14px; }
+.s-swipe .acts { direction: ltr; position: absolute; bottom: 10px; left: 0; right: 0; display: flex; justify-content: center; gap: 14px; }
 .s-swipe .acts button { width: 38px; height: 38px; border-radius: 50%; border: 0; background: #fff; box-shadow: 0 3px 8px rgba(0,0,0,.15); font-size: 16px; }
 .s-swipe .hint { position: absolute; top: 8px; left: 0; right: 0; text-align: center; font: 10px var(--mono); color: #9f1239; }
 .s-swipe .vh { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }

@@ -8,6 +8,8 @@ A list on one side and the selected item's full content on the other.
 
 - **Good for:** Email, chat, files, settings on wide screens
 - **Watch out:** Phones, unless list and detail become separate screens and Back keeps the place in the list
+- **When not to use it:**
+  - People compare the items with each other. Only one item is open. People must remember the facts of the others. Use instead: [Sortable data table](datatable.md). See it happen: https://kindofui.vercel.app/patterns/listdetail#k-wrong
 - **Use something else when:**
   - People compare the items with each other: [Sortable data table](datatable.md)
   - A picture helps people choose: [Card layout](cards.md)

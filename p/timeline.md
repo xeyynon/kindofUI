@@ -8,6 +8,8 @@ Events in order along a line. Here it is the history of one parcel. The filled d
 
 - **Good for:** The history of an order or a case, changelogs, events in date order
 - **Watch out:** Steps that people must do now, and things with no date order
+- **When not to use it:**
+  - People must do the steps now. The page only tells them the steps. It has no field and no button to do one. Use instead: [Stepper / wizard](stepper.md). See it happen: https://kindofui.vercel.app/patterns/timeline#k-wrong
 - **Use something else when:**
   - Work moves between stages: [Kanban board](kanban.md)
   - People must do the steps now: [Stepper / wizard](stepper.md)

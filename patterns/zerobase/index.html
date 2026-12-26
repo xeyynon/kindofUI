@@ -47,6 +47,7 @@ body{margin:0;background:var(--k-bg);color:var(--k-fg);font:400 16px/1.6 Figtree
 .k-facts dd{margin:0;color:var(--k-muted);overflow-wrap:anywhere}
 .k-facts ul{margin:0;padding:0 0 0 20px}
 .k-facts li{margin:2px 0}
+.k-facts .k-not{margin:0 0 6px}
 .k-sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
 .k-code,.k-add{margin:0 0 20px}
 .k-ch{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:8px}
@@ -157,6 +158,28 @@ body{margin:0;background:var(--k-bg);color:var(--k-fg);font:400 16px/1.6 Figtree
 [data-roll]:focus-visible{outline:2px solid var(--ring,#3557e0);outline-offset:2px}
 .stage[data-roll]:focus-visible{outline-offset:-3px}
 </style>
+<style>
+.k-page .kw[hidden]{display:none}
+.kw>p{margin:0 0 12px}
+.kw,.k-demo,.kp{scroll-margin-top:12px}
+.kw-bar{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:12px}
+.kw-bar [aria-pressed="true"]{border-color:var(--k-fg);background:var(--k-fg);color:var(--k-bg)}
+.kw-st{box-sizing:border-box;max-width:380px;padding:16px;border:1px solid var(--k-line);border-radius:14px;background:var(--k-surface);font-size:15px;line-height:1.5;overflow-wrap:anywhere}
+.kw .kw-say{min-height:48px;margin:12px 0 0;font-weight:500}
+.kw-st *,.kw-st *::before{box-sizing:border-box}
+.kw-st h3,.kw-st p{min-width:0;margin:0;padding:0;border:0;list-style:none}
+.kw-st h3{margin:0 0 8px;font:600 17px/1.4 Figtree,system-ui,sans-serif}
+.kw-st p{margin:0 0 10px}
+.kw-st button{font:inherit;color:inherit}
+.kw-st :focus-visible,.kw-st:focus-visible{outline:2px solid var(--k-accent);outline-offset:2px}
+.kw-st svg[role=img]{display:block;border-radius:6px}
+.kw-st .kw-ch{display:block;width:100%;height:auto;border-radius:0;overflow:visible;font-size:13px;fill:currentColor}
+.kw-ln{fill:none;stroke:currentColor;stroke-width:3}
+.kw-b1{display:block;background:var(--k-fg)}
+.kw-cols4{display:grid;align-items:end;grid-template-columns:repeat(4,1fr);gap:20px;text-align:center}
+@media (pointer:coarse){.kw-bar .k-btn{min-height:44px}}
+@media (forced-colors:active){.kw-bar [aria-pressed="true"]{forced-color-adjust:none;background:Highlight;color:HighlightText}}
+</style>
 </head>
 <body>
 <div class="k-page">
@@ -175,10 +198,18 @@ body{margin:0;background:var(--k-bg);color:var(--k-fg);font:400 16px/1.6 Figtree
   </div>
 
 </div>
+<section class="kw" id="k-wrong" aria-labelledby="k-wrong-h" hidden>
+<h2 class="k-h" id="k-wrong-h">See it go wrong</h2>
+<p>A small change of a big number matters, such as the water in a lake.</p>
+<div class="kw-bar" role="group" aria-label="Version"><button type="button" class="k-btn" aria-pressed="true">Bars from zero</button><button type="button" class="k-btn" aria-pressed="false">Line with its own axis</button></div>
+<div class="kw-st" role="group" tabindex="-1" aria-label="Example"></div>
+<p class="kw-say" role="status"></p>
+</section>
 <dl class="k-facts">
 <div><dt>Also called</dt><dd>zero baseline, truncated axis, broken axis.</dd></div>
 <div><dt>Good for</dt><dd>Bar and column charts that compare amounts.</dd></div>
 <div><dt>Watch out</dt><dd>The same rule for every line chart, because a line chart can start above zero when its axis says so clearly.</dd></div>
+<div><dt>When not to use it</dt><dd><p class="k-not">A small change of a big number matters, such as the water in a lake. The bars look the same, so people think that nothing changed. Use instead: <a href="/patterns/linechart">Line chart</a>. <a class="kw-see" href="/patterns/zerobase#k-wrong" aria-label="See it happen: A small change of a big number matters, such as the water in a lake">See it happen</a></p></dd></div>
 <div><dt>Use something else when</dt><dd><ul><li>People need the exact numbers: <a href="/patterns/datatable">Sortable data table</a></li><li>The screen shows several numbers and charts: <a href="/patterns/dashboard">Dashboard</a></li></ul></dd></div>
 <div><dt>Compared side by side</dt><dd><a href="/guides/table-or-bar-chart">Table or bar chart?</a></dd></div>
 <div><dt>Make it work for everyone</dt><dd><ul><li>Write the value on each bar, so nobody has to read it from the axis. WCAG 2.2, Non-text Content (1.1.1). The demo does this.</li></ul></dd></div>
@@ -401,6 +432,32 @@ function rollKeys(stages) {
   return check;
 }
 window.kuiRolls = rollKeys([st]);
+})();
+</script>
+<script>
+(() => {
+const SCENE = { run(st, bad, H) {
+const V = [980, 984, 991, 996], M = ['Jan', 'Feb', 'Mar', 'Apr'], y = v => 130 - (v - 970) * 4;
+st.innerHTML = `<h3>Water in the lake, in cm</h3>${bad ? `<div class="kw-cols4">${V.map((v, i) => `<div><i class="kw-b1" style="height:${v * .15}px"></i>${M[i]}</div>`).join('')}</div>` : `<svg viewBox="0 0 320 160" class="kw-ch" role="img" aria-label="A line that goes up from ${V[0]} to ${V[3]}"><path d="M40 10h280M40 130h280" stroke="var(--k-line)"/><text x="0" y="14">1000</text><text x="6" y="134">970</text><path class="kw-ln" d="M${V.map((v, i) => `${60 + i * 80} ${y(v)}`).join('L')}"/>${M.map((m, i) => `<text x="${48 + i * 80}" y="154">${m}</text>`).join('')}</svg>`}`;
+return () => { const h = bad ? H.all('.kw-b1').map(x => x.getBoundingClientRect().height) : [0, H.q('.kw-ln').getBoundingClientRect().height], d = Math.max(...h) - Math.min(...h); return `The water rose by ${V[3] - V[0]} cm. On the screen this is ${d < 10 ? d.toFixed(1) : Math.round(d)} pixels.` + (bad ? ' The bars look the same.' : ' The axis starts at 970 and says so.'); };
+} };
+const land = {}, newTab = e => e.ctrlKey || e.metaKey || e.shiftKey, fonts = document.fonts.ready;
+{
+const sec = document.getElementById('k-wrong'), st = sec.querySelector('.kw-st'), line = sec.querySelector('.kw-say'), B = [...sec.querySelectorAll('.kw-bar button')]; let H, say;
+const tell = () => { const t = say?.(); if (t && line.textContent !== t) line.textContent = t; };
+const draw = bad => { H?.stop?.(); st.onclick = st.oninput = null; B.forEach((b, i) => { b.ariaPressed = !i === bad; });
+H = { q: s => st.querySelector(s), all: s => [...st.querySelectorAll(s)], say: tell,
+vis: (list, box = st) => { const b = box.getBoundingClientRect(); return list.filter(e => { const r = e.getBoundingClientRect(); return r.width && r.height && e.checkVisibility() && Math.max(b.top - r.top, r.bottom - b.bottom, b.left - r.left, r.right - b.right) <= 1; }).length; } };
+say = SCENE.run(st, bad, H); tell(); };
+sec.hidden = false; B.forEach((b, i) => b.addEventListener('click', () => draw(!i)));
+let wait = 0; const soon = () => { cancelAnimationFrame(wait); wait = requestAnimationFrame(tell); };
+['click', 'input', 'change', 'submit', 'keyup', 'scroll', 'toggle'].forEach(t => st.addEventListener(t, soon, true)); addEventListener('resize', soon); fonts.then(soon);
+draw(true); land['k-wrong'] = () => { draw(true); return [sec, st]; };
+}
+const go = () => { const f = land[location.hash.slice(1)]; if (!f) return; const [to, st] = f(); let mine = true; ['wheel', 'keydown', 'pointerdown'].forEach(t => addEventListener(t, () => { mine = false; }));
+const move = () => { if (mine) to.scrollIntoView({ behavior: 'instant' }); }, twice = () => { move(); requestAnimationFrame(move); }; move(); if (st) st.focus({ preventScroll: true }); addEventListener('load', twice); fonts.then(twice); };
+go(); addEventListener('hashchange', go);
+document.querySelector('.k-facts').addEventListener('click', e => { if (e.target.href === location.href && !newTab(e)) { e.preventDefault(); go(); } });
 })();
 </script>
 <script>

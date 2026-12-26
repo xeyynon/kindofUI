@@ -9,6 +9,8 @@ A small grid of nine points: the corners, the sides and the center. People click
 - **Also called:** position picker, reference point locator
 - **Good for:** Logos, watermarks, images and labels that stick to one side
 - **Watch out:** Exact positions, because nine points are too few
+- **When not to use it:**
+  - The exact place matters, such as a face in a photo. The nine points jump over the right place, so a part of the face is cut off. Use instead: [Range slider](rangeslider.md). See it happen: https://kindofui.vercel.app/patterns/anchorpick#k-wrong
 - **Use something else when:**
   - People need any position between two values: [Range slider](rangeslider.md)
   - The options are words and have no shape: [Radio buttons](radio.md)

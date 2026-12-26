@@ -47,6 +47,7 @@ body{margin:0;background:var(--k-bg);color:var(--k-fg);font:400 16px/1.6 Figtree
 .k-facts dd{margin:0;color:var(--k-muted);overflow-wrap:anywhere}
 .k-facts ul{margin:0;padding:0 0 0 20px}
 .k-facts li{margin:2px 0}
+.k-facts .k-not{margin:0 0 6px}
 .k-sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
 .k-code,.k-add{margin:0 0 20px}
 .k-ch{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:8px}
@@ -204,6 +205,10 @@ body{margin:0;background:var(--k-bg);color:var(--k-fg);font:400 16px/1.6 Figtree
 @media (min-width:800px){.k-wd figure:nth-of-type(2){margin-inline:-5px}.k-wd figure:nth-of-type(2) figcaption{margin-inline:5px}}
 @media (max-width:360px){.k-wd figure{margin-inline:-16px}.k-wd figcaption{margin-inline:16px}.k-box{border-inline:0;border-radius:0}}
 </style>
+<style>
+.k-demo,.kp{scroll-margin-top:12px}
+.k-page .kw-seen{min-height:48px;margin:12px 0 0;font-weight:500}
+</style>
 </head>
 <body>
 <div class="k-page">
@@ -224,7 +229,7 @@ body{margin:0;background:var(--k-bg);color:var(--k-fg);font:400 16px/1.6 Figtree
 </div>
 <section class="k-wd" id="k-wd" aria-labelledby="k-wd-h" hidden>
 <h2 class="k-h" id="k-wd-h">At three widths</h2>
-<p>The working demo in three frames. Each frame is a real window, so the width rules of the code act as on a phone, a tablet and a computer.</p>
+<p>The working demo in three frames. Each frame is a real window, so the width rules of the code act as on a phone, a tablet and a computer. The frames also use the <a href="#k-wd-css">CSS for each screen size</a>.</p>
 <fieldset class="k-pick"><legend>Direction</legend><label><input type="radio" name="k-dir" value="ltr" autocomplete="off" checked><span>Left to right</span></label><label><input type="radio" name="k-dir" value="rtl" autocomplete="off"><span>Right to left</span></label></fieldset>
 <p class="k-turn" role="status" hidden>The words stay English. Only the direction changes. Each English line keeps its reading order here. On your own page, put English lines in a bdi element for that.</p>
 </section>
@@ -238,6 +243,7 @@ body{margin:0;background:var(--k-bg);color:var(--k-fg);font:400 16px/1.6 Figtree
 <div><dt>Also called</dt><dd>burger menu.</dd></div>
 <div><dt>Good for</dt><dd>Secondary links on small screens.</dd></div>
 <div><dt>Watch out</dt><dd>Main sections in the hidden menu, on phones and on desktop.</dd></div>
+<div><dt>When not to use it</dt><dd><p class="k-not">There are only three to five main sections. They stay hidden until people press Menu, so each visit to a section needs one more press. Use instead: <a href="/patterns/tabbar">Bottom tab bar</a>. <a class="kw-see" href="/patterns/hamburger#k-see" aria-label="See it happen: There are only three to five main sections">See it happen</a></p></dd></div>
 <div><dt>Use something else when</dt><dd><ul><li>There are 3 to 5 main sections that people use often: <a href="/patterns/tabbar">Bottom tab bar</a></li><li>The screen has room for the links: <a href="/patterns/stickynav">Top navbar (sticky header)</a></li><li>The phone app has one main action: <a href="/patterns/fab">Floating action button (speed dial)</a></li></ul></dd></div>
 <div><dt>Make it work for everyone</dt><dd><ul><li>Give the three lines a name, such as &quot;Menu&quot;. WCAG 2.2, Name, Role, Value (4.1.2). The demo does this.</li><li>Hide the closed links from the focus too, not only from the eye. WCAG 2.2, Focus Order (2.4.3). The demo does this.</li></ul></dd></div>
 <div><dt>Seen in</dt><dd>mobile websites, Gmail mobile, many apps.</dd></div>
@@ -345,6 +351,32 @@ Real key presses in Chromium 158 on Windows, 25 December 2026. Not tested: other
   ham.addEventListener('keydown',e=&gt;{if(e.key==='Escape'&amp;&amp;ham.classList.contains('open')){e.preventDefault();e.stopPropagation();hamOpen(false,true)}});
   $$('.drawer a',ham).forEach((a,i,all)=&gt;a.addEventListener('click',e=&gt;{e.preventDefault();all.forEach(x=&gt;x.removeAttribute('aria-current'));a.setAttribute('aria-current','page');hamOpen(false,true)}));
 });</code></pre></div>
+<details class="k-more" id="k-wd-css"><summary>Add the layout for each screen size</summary>
+<p>The code above shows the demo in a small box. Put this after the CSS, and the demo fills a phone, a tablet or a computer, as in the three frames.</p>
+<div class="k-add"><div class="k-ch"><h3>CSS for each screen size</h3><button type="button" class="k-btn" data-k-copy aria-label="Copy CSS for each screen size">Copy</button></div><pre tabindex="0" role="region" aria-label="CSS for each screen size"><code>/* Phone: the menu covers most of the page. Tablet: it covers one side. Computer: there is room for all links, so the button goes and the links stand in the bar. */
+.s-ham { height: 568px; }
+.s-ham .phone { width: 100%; height: 100%; border: 0; border-radius: 0; font-size: 16px; }
+.s-ham .top { height: 57px; padding: 0 14px; }
+.s-ham .drawer { top: 57px; gap: 22px; padding: 24px; font-size: 18px; }
+.s-ham .cnt { gap: 14px; padding: 20px; }
+.s-ham .cnt .ln { height: 10px; }
+.s-ham .cnt&gt;div:not(.ln) { height: 200px !important; }
+@media (min-width:700px) {
+  .s-ham { height: 560px; }
+  .s-ham .top { padding: 0 24px; }
+  .s-ham .drawer { width: 300px; }
+  .s-ham .cnt { padding: 32px 24px; }
+  .s-ham .cnt&gt;div:not(.ln) { height: 280px !important; }
+}
+@media (min-width:1100px) {
+  .s-ham { height: 600px; }
+  .s-ham .top { height: 72px; padding: 0 64px; }
+  .s-ham .top b { font-size: 22px; }
+  .s-ham .hb { display: none; }
+  .s-ham .drawer,.s-ham .drawer:dir(rtl) { --ring: #3557e0; inset: 0 auto auto; inset-inline-end: 64px; display: flex; align-items: center; gap: 36px; width: auto; height: 72px; padding: 0; background: none; color: #1b1d22; font-size: 16px; transform: none; visibility: visible; }
+  .s-ham .cnt { max-width: 860px; margin: 0 auto; padding: 56px 0; }
+}</code></pre></div>
+</details>
 </div>
 <div data-k-fw="React" hidden>
 <div class="k-code"><div class="k-ch"><h3>Install</h3><button type="button" class="k-btn" data-k-copy aria-label="Copy Install">Copy</button></div><pre tabindex="0" role="region" aria-label="Install" class="k-wrap"><code>npx shadcn add https://kindofui.vercel.app/r/react-hamburger.json</code></pre></div>
@@ -520,39 +552,7 @@ function rollKeys(stages) {
 window.kuiRolls = rollKeys([st]);
 })();
 </script>
-<script>
-(()=>{
-const get=(s, e=document)=>e.querySelector(s), make=t=>document.createElement(t), root=get('#k-wd'), pick=get('.k-pick', root), note=get('.k-turn', root);
-const code=n=>get(`[data-k-fw="HTML"] pre[aria-label="${n}"]`)?.textContent||'';
-const fonts=[...document.querySelectorAll('link[rel=stylesheet][href*="fonts.g"]')].map(l=>l.outerHTML).join('');
-const rtl=()=>get('input:checked', pick).value==='rtl';
-const lines=S=>{for (const e of S.querySelectorAll('*')) {if (e.closest('bdi,svg,script,style')||get(':scope>bdi', e)) continue;
-const row=/flex|grid/.test(getComputedStyle(e).display), L=[[]];for (const n of e.childNodes) if (n.tagName==='BR'||(row&&n.nodeType!==3)) L.push([]);else L.at(-1).push(n);
-for (const r of L) {while (r.length&&/^[\s←↑→↓▲▾★]*$/.test(r.at(-1).textContent)) r.pop();if (!r.some(n=>n.nodeType===3&&n.data.trim())) continue;
-const a=r[0], z=r.at(-1), at=a.nodeType===3?/^[\s▲★]*/.exec(a.data)[0].length:0;if (z.nodeType===3) z.splitText(z.data.replace(/[\s→↓▾]+$/, '').length);
-if (at) r[0]=a.splitText(at);const b=make('bdi');b.dir='ltr';r[0].before(b);b.append(...r);}}};
-const frames=[320, 768, 1280].map(w=>{
-const fig=make('figure');fig.innerHTML=`<figcaption><span><b>${w} px</b> <span></span></span><button type="button" class="k-btn" aria-pressed="false" aria-label="Full size, ${w} px" hidden>Full size</button></figcaption><div class="k-box" role="group" aria-label="Frame of ${w} px"><div></div></div>`;root.append(fig);
-const box=get('.k-box', fig), fit=box.firstChild, say=get('b+span', fig), full=get('button', fig);let f=null, high=291;
-const size=()=>{const s=Math.min(1, (fig.clientWidth-2)/w), one=s===1||full.ariaPressed==='true', now=one?1:s;
-full.hidden=s===1;say.textContent=one?'at full size':`wide, shown at ${Math.round(s*100)}%`;fit.style.cssText=`width:${w*now}px;height:${Math.ceil(high*now)}px`;
-box.tabIndex=s<1&&one?0:-1;
-if (f) f.style.cssText=`width:${w}px;height:${high}px;transform:scale(${now})`;if (rtl()&&one) box.scrollLeft=w;};
-const load=()=>{const g=f=make('iframe'), turned=rtl();high=291;g.title=`Demo at ${w} px, ${turned?'right to left':'left to right'}`;
-g.srcdoc=`<!doctype html><html lang="en" dir="${turned?'rtl':'ltr'}"><title>Demo</title>${fonts}<style>[data-roll]:focus-visible{outline:2px solid #3557e0;outline-offset:-3px}[dir=rtl] q{direction:ltr;unicode-bidi:isolate;text-align:end}body{margin:0;font:400 16px/1.6 Figtree,system-ui,sans-serif}\n${code('CSS')}</style><body>${code('HTML')}<script>${code('JavaScript')}<\/script></html>`;
-g.onload=()=>{const d=g.contentDocument, S=get('.stage', d);
-d.onclick=e=>{if (e.target.closest('a[href]')) e.preventDefault();};d.onsubmit=()=>false;
-const see=()=>{if (turned) lines(S);if (S.scrollHeight>S.clientHeight+1) S.style.height=S.scrollHeight+S.offsetHeight-S.clientHeight+'px';if (g===f&&S.offsetHeight!==high) {high=S.offsetHeight;size();}};
-if (turned) d.querySelectorAll('[placeholder]').forEach(i=>{i.placeholder+='\u200e';});new g.contentWindow.MutationObserver(see).observe(S, {childList:1, subtree:1, characterData:1, attributes:1});new g.contentWindow.ResizeObserver(see).observe(S);see();d.fonts.ready.then(see);window.kuiRolls?.(S);g.dataset.ready='';};
-fit.replaceChildren(g);size();};
-full.onclick=()=>{full.ariaPressed=full.ariaPressed!=='true';size();};new ResizeObserver(size).observe(fig);size();
-new IntersectionObserver((es, o)=>{if (es.some(x=>x.isIntersecting)) {o.disconnect();load();}}, {rootMargin:'300px 0px'}).observe(fig);
-return ()=>f&&load();
-});
-pick.onchange=()=>{note.hidden=!rtl();frames.forEach(again=>again());};
-root.hidden=false;
-})();
-</script>
+<script src="/patterns/widths.js" defer></script>
 <script>
 (() => {
 /* Count: every press of a button in the app until Orders, Returns and Account were opened in this order. */
@@ -617,6 +617,24 @@ kp('.kp-bar').addEventListener('click', e => { const b = e.target.closest('butto
 next.addEventListener('click', () => { draw(next.dataset.to); st.focus({ preventScroll: true }); st.scrollIntoView({ block: 'nearest' }); });
 kp('.kp-show').addEventListener('click', () => { why(); draw(goodV); kp('.kp-say').textContent = `This is version ${goodV}, the better one. You can still do the task in both versions.`; kp('.kp-why').focus({ preventScroll: true }); });
 draw('A');
+})();
+</script>
+<script>
+(() => {
+const SEE = { at: 'pair', go(S, say) { const L = S.all('nav [data-to]'); say(`${L.filter(b => b.checkVisibility()).length} of the ${L.length} sections are in view. Press Menu to see them.`); } };
+const land = {}, newTab = e => e.ctrlKey || e.metaKey || e.shiftKey, fonts = document.fonts.ready;
+land['k-see'] = () => {
+if (SEE.at === 'pair') { const s = document.querySelector('[data-pair]'), st = s.querySelector('.kp-st'), line = s.querySelector('.kp-say');
+const bad = [...s.querySelectorAll('[data-v]')].find(b => { b.click(); return st.hasAttribute('data-bad'); }); if (!bad) return [s, st];
+SEE.go({ q: x => st.querySelector(x), all: x => [...st.querySelectorAll(x)] }, t => { line.textContent = t; }); return [s, st]; }
+const d = document.querySelector('.k-demo'), st = d.querySelector('.stage'); let line = document.querySelector('.kw-seen');
+if (!line) { line = document.createElement('p'); line.className = 'kw-seen'; line.setAttribute('role', 'status'); d.after(line); }
+const later = SEE.go({ q: x => st.querySelector(x), all: x => [...st.querySelectorAll(x)] }, t => { line.textContent = t; }); if (later) setTimeout(later[1], later[0]); return [d, null];
+};
+const go = () => { const f = land[location.hash.slice(1)]; if (!f) return; const [to, st] = f(); let mine = true; ['wheel', 'keydown', 'pointerdown'].forEach(t => addEventListener(t, () => { mine = false; }));
+const move = () => { if (mine) to.scrollIntoView({ behavior: 'instant' }); }, twice = () => { move(); requestAnimationFrame(move); }; move(); if (st) st.focus({ preventScroll: true }); addEventListener('load', twice); fonts.then(twice); };
+go(); addEventListener('hashchange', go);
+document.querySelector('.k-facts').addEventListener('click', e => { if (e.target.href === location.href && !newTab(e)) { e.preventDefault(); go(); } });
 })();
 </script>
 <script>

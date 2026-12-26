@@ -8,6 +8,8 @@ Users chat to complete tasks, with quick-reply buttons for common answers.
 
 - **Good for:** Support, open questions, AI assistants
 - **Watch out:** Tasks a simple form does faster
+- **When not to use it:**
+  - You need the same few facts from everybody. The questions come one by one. People cannot see how many there are or correct an earlier answer. Use instead: [Form layout](formlayout.md). See it happen: https://kindofui.vercel.app/patterns/chat#k-wrong
 - **Use something else when:**
   - You need the same few facts from everybody: [Form layout](formlayout.md)
   - People write long requests to an AI: [Prompt box](promptbox.md)

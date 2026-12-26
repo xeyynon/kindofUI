@@ -9,6 +9,8 @@ A layer between the page and an open dialog. It makes the page darker or blurs i
 - **Also called:** overlay
 - **Good for:** Dialogs and sheets that need an answer first
 - **Watch out:** Small menus and tooltips, and a backdrop so light that the page still looks active
+- **When not to use it:**
+  - The message is a small tip that people can ignore. The backdrop stops the whole page until people answer. Use instead: [Tooltips & popovers](tooltip.md). See it happen: https://kindofui.vercel.app/patterns/scrim#k-wrong
 - **Use something else when:**
   - The panel is small, and people may ignore it: [Tooltips & popovers](tooltip.md)
   - The message needs no answer: [Inline message vs toast](inlinestatus.md)

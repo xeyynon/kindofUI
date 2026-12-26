@@ -47,6 +47,7 @@ body{margin:0;background:var(--k-bg);color:var(--k-fg);font:400 16px/1.6 Figtree
 .k-facts dd{margin:0;color:var(--k-muted);overflow-wrap:anywhere}
 .k-facts ul{margin:0;padding:0 0 0 20px}
 .k-facts li{margin:2px 0}
+.k-facts .k-not{margin:0 0 6px}
 .k-sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
 .k-code,.k-add{margin:0 0 20px}
 .k-ch{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:8px}
@@ -141,6 +142,36 @@ body{margin:0;background:var(--k-bg);color:var(--k-fg);font:400 16px/1.6 Figtree
 [data-roll]:focus-visible{outline:2px solid var(--ring,#3557e0);outline-offset:2px}
 .stage[data-roll]:focus-visible{outline-offset:-3px}
 </style>
+<style>
+.k-page .kw[hidden]{display:none}
+.kw>p{margin:0 0 12px}
+.kw,.k-demo,.kp{scroll-margin-top:12px}
+.kw-bar{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:12px}
+.kw-bar [aria-pressed="true"]{border-color:var(--k-fg);background:var(--k-fg);color:var(--k-bg)}
+.kw-st{box-sizing:border-box;max-width:380px;padding:16px;border:1px solid var(--k-line);border-radius:14px;background:var(--k-surface);font-size:15px;line-height:1.5;overflow-wrap:anywhere}
+.kw .kw-say{min-height:48px;margin:12px 0 0;font-weight:500}
+.kw-st *,.kw-st *::before{box-sizing:border-box}
+.kw-st h3,.kw-st p{min-width:0;margin:0;padding:0;border:0;list-style:none}
+.kw-st h3{margin:0 0 8px;font:600 17px/1.4 Figtree,system-ui,sans-serif}
+.kw-st p{margin:0 0 10px}
+.kw-l{padding:0;font-weight:500}
+.kw-l{display:block;margin:0 0 12px}
+.kw-st button,.kw-st input{font:inherit;color:inherit}
+.kw-l input{display:block;width:100%;min-height:44px;margin-top:4px;padding:9px 12px;border:1px solid var(--k-field);border-radius:8px;background:var(--k-surface);font-weight:400;font-size:16px}
+.kw-l input[type=range]{padding:0;border:0;accent-color:var(--k-fg)}
+.kw-b{min-height:44px;padding:0 14px;border:1px solid var(--k-field);border-radius:8px;background:var(--k-surface);font-weight:500;cursor:pointer}
+.kw-st :focus-visible,.kw-st:focus-visible{outline:2px solid var(--k-accent);outline-offset:2px}
+.kw-tg[aria-pressed="true"]{background:var(--k-fg);color:var(--k-surface)}
+.kw-two{display:flex;flex-wrap:wrap;gap:16px}
+.kw-two .kw-l{flex:1}
+.kw-crop{width:150px;height:150px;border-radius:8px;overflow:hidden}
+.kw-crop svg{display:block}
+.kw-nine{display:grid;grid-template-columns:repeat(3,44px);gap:6px}
+.kw-l+.kw-b{align-self:end}
+.kw-st svg[role=img]{display:block;border-radius:6px}
+@media (pointer:coarse){.kw-bar .k-btn{min-height:44px}}
+@media (forced-colors:active){.kw-bar [aria-pressed="true"],.kw-tg[aria-pressed="true"]{forced-color-adjust:none;background:Highlight;color:HighlightText}}
+</style>
 </head>
 <body>
 <div class="k-page">
@@ -156,10 +187,18 @@ body{margin:0;background:var(--k-bg);color:var(--k-fg);font:400 16px/1.6 Figtree
   </div>
 
 </div>
+<section class="kw" id="k-wrong" aria-labelledby="k-wrong-h" hidden>
+<h2 class="k-h" id="k-wrong-h">See it go wrong</h2>
+<p>The exact place matters, such as a face in a photo.</p>
+<div class="kw-bar" role="group" aria-label="Version"><button type="button" class="k-btn" aria-pressed="true">Nine points</button><button type="button" class="k-btn" aria-pressed="false">Slider</button></div>
+<div class="kw-st" role="group" tabindex="-1" aria-label="Example"></div>
+<p class="kw-say" role="status"></p>
+</section>
 <dl class="k-facts">
 <div><dt>Also called</dt><dd>position picker, reference point locator.</dd></div>
 <div><dt>Good for</dt><dd>Logos, watermarks, images and labels that stick to one side.</dd></div>
 <div><dt>Watch out</dt><dd>Exact positions, because nine points are too few.</dd></div>
+<div><dt>When not to use it</dt><dd><p class="k-not">The exact place matters, such as a face in a photo. The nine points jump over the right place, so a part of the face is cut off. Use instead: <a href="/patterns/rangeslider">Range slider</a>. <a class="kw-see" href="/patterns/anchorpick#k-wrong" aria-label="See it happen: The exact place matters, such as a face in a photo">See it happen</a></p></dd></div>
 <div><dt>Use something else when</dt><dd><ul><li>People need any position between two values: <a href="/patterns/rangeslider">Range slider</a></li><li>The options are words and have no shape: <a href="/patterns/radio">Radio buttons</a></li></ul></dd></div>
 <div><dt>Make it work for everyone</dt><dd><ul><li>Let the arrow keys move the way that the grid looks. Down goes one row down. WCAG 2.2, Keyboard (2.1.1). The demo does this.</li><li>Give each point a name, such as &quot;Bottom right&quot;. People who cannot see the grid need it. WCAG 2.2, Name, Role, Value (4.1.2). The demo does this.</li></ul></dd></div>
 <div><dt>Seen in</dt><dd>photo editors, drawing programs, slide editors.</dd></div>
@@ -411,6 +450,33 @@ function rollKeys(stages) {
   return check;
 }
 window.kuiRolls = rollKeys([st]);
+})();
+</script>
+<script>
+(() => {
+const SCENE = { run(st, bad, H) {
+st.innerHTML = `<h3>What must stay in the picture?</h3><div class="kw-two"><div class="kw-crop"><svg width="560" height="150" aria-hidden="true"><path fill="#b9d3e6" d="M0 0h560v150H0z"/><path fill="#8c3f35" d="M118 150q0-44 52-44t52 44z"/><circle cx="170" cy="66" r="40" fill="#d9a27c"/><path fill="#321" d="M129 60a41 41 0 0 1 82 0z"/><path d="M156 72v4m28-4v4m-24 11h20" stroke="#321"/></svg></div>${bad ? `<div class="kw-nine">${[...'123456789'].map(i => `<button type="button" class="kw-b kw-tg" aria-label="Point ${i}" aria-pressed="${i < 2}"></button>`).join('')}</div>` : '<label class="kw-l">Place<input type="range" value="23"></label>'}</div>`;
+const B = H.all('button'), put = p => { H.q('svg').style.marginLeft = -4.1 * p + 'px'; }; put(bad ? 0 : 23);
+st.oninput = e => put(e.target.value); B.forEach((b, i) => { b.onclick = () => { put(i % 3 * 50); B.forEach(x => { x.ariaPressed = x === b; }); }; });
+return () => { const [c, f] = ['.kw-crop', 'circle'].map(q => H.q(q).getBoundingClientRect()), p = Math.round(Math.max(0, Math.min(c.right, f.right) - Math.max(c.left, f.left)) / f.width * 100); return `${p}% of the face is in the picture.`; };
+} };
+const land = {}, newTab = e => e.ctrlKey || e.metaKey || e.shiftKey, fonts = document.fonts.ready;
+{
+const sec = document.getElementById('k-wrong'), st = sec.querySelector('.kw-st'), line = sec.querySelector('.kw-say'), B = [...sec.querySelectorAll('.kw-bar button')]; let H, say;
+const tell = () => { const t = say?.(); if (t && line.textContent !== t) line.textContent = t; };
+const draw = bad => { H?.stop?.(); st.onclick = st.oninput = null; B.forEach((b, i) => { b.ariaPressed = !i === bad; });
+H = { q: s => st.querySelector(s), all: s => [...st.querySelectorAll(s)], say: tell,
+vis: (list, box = st) => { const b = box.getBoundingClientRect(); return list.filter(e => { const r = e.getBoundingClientRect(); return r.width && r.height && e.checkVisibility() && Math.max(b.top - r.top, r.bottom - b.bottom, b.left - r.left, r.right - b.right) <= 1; }).length; } };
+say = SCENE.run(st, bad, H); tell(); };
+sec.hidden = false; B.forEach((b, i) => b.addEventListener('click', () => draw(!i)));
+let wait = 0; const soon = () => { cancelAnimationFrame(wait); wait = requestAnimationFrame(tell); };
+['click', 'input', 'change', 'submit', 'keyup', 'scroll', 'toggle'].forEach(t => st.addEventListener(t, soon, true)); addEventListener('resize', soon); fonts.then(soon);
+draw(true); land['k-wrong'] = () => { draw(true); return [sec, st]; };
+}
+const go = () => { const f = land[location.hash.slice(1)]; if (!f) return; const [to, st] = f(); let mine = true; ['wheel', 'keydown', 'pointerdown'].forEach(t => addEventListener(t, () => { mine = false; }));
+const move = () => { if (mine) to.scrollIntoView({ behavior: 'instant' }); }, twice = () => { move(); requestAnimationFrame(move); }; move(); if (st) st.focus({ preventScroll: true }); addEventListener('load', twice); fonts.then(twice); };
+go(); addEventListener('hashchange', go);
+document.querySelector('.k-facts').addEventListener('click', e => { if (e.target.href === location.href && !newTab(e)) { e.preventDefault(); go(); } });
 })();
 </script>
 <script>

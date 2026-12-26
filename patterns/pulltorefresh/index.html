@@ -47,6 +47,7 @@ body{margin:0;background:var(--k-bg);color:var(--k-fg);font:400 16px/1.6 Figtree
 .k-facts dd{margin:0;color:var(--k-muted);overflow-wrap:anywhere}
 .k-facts ul{margin:0;padding:0 0 0 20px}
 .k-facts li{margin:2px 0}
+.k-facts .k-not{margin:0 0 6px}
 .k-sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
 .k-code,.k-add{margin:0 0 20px}
 .k-ch{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:8px}
@@ -109,13 +110,13 @@ body{margin:0;background:var(--k-bg);color:var(--k-fg);font:400 16px/1.6 Figtree
 .s-ptr .ind.go .spin { animation: spin .7s linear infinite; }
 .s-ptr .lst { touch-action: pan-y; cursor: grab; background: #fff; position: absolute; inset: 0; overflow-y: auto; overflow-wrap: anywhere; user-select: none; -webkit-user-select: none; }
 .s-ptr .hd2 { padding: 10px 12px; font: 700 15px var(--display); display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; }
-.s-ptr .hd2 button { min-height: 24px; margin: -3px -6px -3px 0; padding: 0 6px; border: 0; border-radius: 4px; background: none; color: #3557e0; font: 600 11px var(--body); cursor: pointer; }
+.s-ptr .hd2 button { min-height: 24px; margin: -3px 0; margin-inline-end: -6px; padding: 0 6px; border: 0; border-radius: 4px; background: none; color: #3557e0; font: 600 11px var(--body); cursor: pointer; }
 .s-ptr .hd2 button:focus-visible { outline: 2px solid #3557e0; }
 .s-ptr .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
 .s-ptr .it4 { padding: 7px 12px; border-bottom: 1px solid #f1f2f5; display: grid; }
 .s-ptr .it4 span { color: #6e6e6e; font-size: 10px; }
 .s-ptr .it4.new { background: #eef1ff; }
-.s-ptr .hint { position: absolute; right: 10px; bottom: 10px; max-width: 72px; font: 10px/1.3 var(--mono); color: #555; text-align: right; }
+.s-ptr .hint { position: absolute; inset-inline-end: 10px; bottom: 10px; max-width: 72px; font: 10px/1.3 var(--mono); color: #555; text-align: end; }
 @keyframes spin {
   to{transform:rotate(1turn)}
 }
@@ -150,6 +151,47 @@ body{margin:0;background:var(--k-bg);color:var(--k-fg);font:400 16px/1.6 Figtree
 [data-roll]:focus-visible{outline:2px solid var(--ring,#3557e0);outline-offset:2px}
 .stage[data-roll]:focus-visible{outline-offset:-3px}
 </style>
+<style>
+.k-wd[hidden],.k-wd [hidden]{display:none}
+.k-wd p{margin:0 0 16px;color:var(--k-muted)}
+.k-wd .k-pick{margin-bottom:12px}
+.k-wd figure{margin:0 0 24px}
+.k-wd figcaption{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:4px 12px;min-height:36px;margin-bottom:8px;font-size:14px;color:var(--k-muted)}
+.k-wd b{font-weight:600;color:var(--k-fg)}
+.k-wd .k-btn[aria-pressed="true"]{background:var(--k-fg);border-color:var(--k-fg);color:var(--k-bg)}
+.k-box{box-sizing:border-box;width:fit-content;max-width:100%;overflow:hidden;border:1px solid var(--k-line);border-radius:10px;background:var(--k-surface)}
+.k-box[tabindex="0"]{overflow-x:auto}
+.k-box:focus-visible{outline:2px solid var(--k-accent);outline-offset:2px}
+.k-box div{overflow:hidden}
+.k-box iframe{display:block;border:0;background:#fff;color-scheme:light;transform-origin:0 0}
+@media (min-width:800px){.k-wd figure:nth-of-type(2){margin-inline:-5px}.k-wd figure:nth-of-type(2) figcaption{margin-inline:5px}}
+@media (max-width:360px){.k-wd figure{margin-inline:-16px}.k-wd figcaption{margin-inline:16px}.k-box{border-inline:0;border-radius:0}}
+</style>
+<style>
+.k-page .kw[hidden]{display:none}
+.kw>p{margin:0 0 12px}
+.kw,.k-demo,.kp{scroll-margin-top:12px}
+.kw-bar{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:12px}
+.kw-bar [aria-pressed="true"]{border-color:var(--k-fg);background:var(--k-fg);color:var(--k-bg)}
+.kw-st{box-sizing:border-box;max-width:380px;padding:16px;border:1px solid var(--k-line);border-radius:14px;background:var(--k-surface);font-size:15px;line-height:1.5;overflow-wrap:anywhere}
+.kw .kw-say{min-height:48px;margin:12px 0 0;font-weight:500}
+.kw-st *,.kw-st *::before{box-sizing:border-box}
+.kw-st h3,.kw-st p,.kw-st ul{min-width:0;margin:0;padding:0;border:0;list-style:none}
+.kw-st h3{margin:0 0 8px;font:600 17px/1.4 Figtree,system-ui,sans-serif}
+.kw-st p{margin:0 0 10px}
+.kw-st button{font:inherit;color:inherit}
+.kw-b{min-height:44px;padding:0 14px;border:1px solid var(--k-field);border-radius:8px;background:var(--k-surface);font-weight:500;cursor:pointer}
+.kw-st :focus-visible,.kw-st:focus-visible{outline:2px solid var(--k-accent);outline-offset:2px}
+.kw-line li{padding:9px 0;border-bottom:1px solid var(--k-line)}
+.kw-line:empty{display:none}
+.kw-row{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:0 0 10px}
+.kw-line .kw-row{margin:0}
+.kw-line+.kw-row{margin-top:12px}
+.kw-row h3{margin:0}
+.kw-row .kw-b{flex:none}
+@media (pointer:coarse){.kw-bar .k-btn{min-height:44px}}
+@media (forced-colors:active){.kw-bar [aria-pressed="true"]{forced-color-adjust:none;background:Highlight;color:HighlightText}}
+</style>
 </head>
 <body>
 <div class="k-page">
@@ -167,10 +209,24 @@ body{margin:0;background:var(--k-bg);color:var(--k-fg);font:400 16px/1.6 Figtree
   </div>
 
 </div>
+<section class="k-wd" id="k-wd" aria-labelledby="k-wd-h" hidden>
+<h2 class="k-h" id="k-wd-h">At three widths</h2>
+<p>The working demo in three frames. Each frame is a real window, so the width rules of the code act as on a phone, a tablet and a computer. The frames also use the <a href="#k-wd-css">CSS for each screen size</a>.</p>
+<fieldset class="k-pick"><legend>Direction</legend><label><input type="radio" name="k-dir" value="ltr" autocomplete="off" checked><span>Left to right</span></label><label><input type="radio" name="k-dir" value="rtl" autocomplete="off"><span>Right to left</span></label></fieldset>
+<p class="k-turn" role="status" hidden>The words stay English. Only the direction changes. Each English line keeps its reading order here. On your own page, put English lines in a bdi element for that.</p>
+</section>
+<section class="kw" id="k-wrong" aria-labelledby="k-wrong-h" hidden>
+<h2 class="k-h" id="k-wrong-h">See it go wrong</h2>
+<p>People use a mouse or a keyboard.</p>
+<div class="kw-bar" role="group" aria-label="Version"><button type="button" class="k-btn" aria-pressed="true">Pull to refresh</button><button type="button" class="k-btn" aria-pressed="false">Button</button></div>
+<div class="kw-st" role="group" tabindex="-1" aria-label="Example"></div>
+<p class="kw-say" role="status"></p>
+</section>
 <dl class="k-facts">
 <div><dt>Also called</dt><dd>swipe to refresh.</dd></div>
 <div><dt>Good for</dt><dd>Feeds and inboxes on mobile.</dd></div>
 <div><dt>Watch out</dt><dd>Desktop, or content that updates by itself.</dd></div>
+<div><dt>When not to use it</dt><dd><p class="k-not">People use a mouse or a keyboard. They have nothing to pull, and no button on the page gets the new items. Use instead: <a href="/patterns/button">Button</a>. <a class="kw-see" href="/patterns/pulltorefresh#k-wrong" aria-label="See it happen: People use a mouse or a keyboard">See it happen</a></p></dd></div>
 <div><dt>Use something else when</dt><dd><ul><li>The page can update by itself: <a href="/patterns/lastknown">Last known value (stale-while-revalidate)</a></li><li>People use a mouse or a keyboard: <a href="/patterns/button">Button</a></li></ul></dd></div>
 <div><dt>Make it work for everyone</dt><dd><ul><li>Add a Refresh button. Some people cannot drag. WCAG 2.2, Dragging Movements (2.5.7) and Keyboard (2.1.1). The demo does this.</li><li>Say when new messages came, and how many. WCAG 2.2, Status Messages (4.1.3). The demo does this.</li></ul></dd></div>
 <div><dt>Seen in</dt><dd>Instagram, Gmail mobile, X, most feeds.</dd></div>
@@ -230,13 +286,13 @@ Use the kindofui reference code below for the look and behaviour. Adapt it to my
 .s-ptr .ind.go .spin { animation: spin .7s linear infinite; }
 .s-ptr .lst { touch-action: pan-y; cursor: grab; background: #fff; position: absolute; inset: 0; overflow-y: auto; overflow-wrap: anywhere; user-select: none; -webkit-user-select: none; }
 .s-ptr .hd2 { padding: 10px 12px; font: 700 15px var(--display); display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; }
-.s-ptr .hd2 button { min-height: 24px; margin: -3px -6px -3px 0; padding: 0 6px; border: 0; border-radius: 4px; background: none; color: #3557e0; font: 600 11px var(--body); cursor: pointer; }
+.s-ptr .hd2 button { min-height: 24px; margin: -3px 0; margin-inline-end: -6px; padding: 0 6px; border: 0; border-radius: 4px; background: none; color: #3557e0; font: 600 11px var(--body); cursor: pointer; }
 .s-ptr .hd2 button:focus-visible { outline: 2px solid #3557e0; }
 .s-ptr .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
 .s-ptr .it4 { padding: 7px 12px; border-bottom: 1px solid #f1f2f5; display: grid; }
 .s-ptr .it4 span { color: #6e6e6e; font-size: 10px; }
 .s-ptr .it4.new { background: #eef1ff; }
-.s-ptr .hint { position: absolute; right: 10px; bottom: 10px; max-width: 72px; font: 10px/1.3 var(--mono); color: #555; text-align: right; }
+.s-ptr .hint { position: absolute; inset-inline-end: 10px; bottom: 10px; max-width: 72px; font: 10px/1.3 var(--mono); color: #555; text-align: end; }
 @keyframes spin {
   to{transform:rotate(1turn)}
 }
@@ -276,6 +332,28 @@ Use the kindofui reference code below for the look and behaviour. Adapt it to my
     l.addEventListener('touchend', end); l.addEventListener('touchcancel', end);
   })();
 });</code></pre></div>
+<details class="k-more" id="k-wd-css"><summary>Add the layout for each screen size</summary>
+<p>The code above shows the demo in a small box. Put this after the CSS, and the demo fills a phone, a tablet or a computer, as in the three frames.</p>
+<div class="k-add"><div class="k-ch"><h3>CSS for each screen size</h3><button type="button" class="k-btn" data-k-copy aria-label="Copy CSS for each screen size">Copy</button></div><pre tabindex="0" role="region" aria-label="CSS for each screen size"><code>/* Phone: the list fills the screen. Tablet: its lines get more room. Computer: the name stands before the message, and people use the Refresh button. */
+.s-ptr { height: 568px; }
+.s-ptr .phone { width: 100%; height: 100%; border: 0; border-radius: 0; font-size: 16px; }
+.s-ptr .hd2 { padding: 20px 16px 14px; font-size: 26px; }
+.s-ptr .hd2 button { min-height: 40px; font-size: 15px; }
+.s-ptr .it4 { gap: 2px; padding: 14px 16px; }
+.s-ptr .it4 span { font-size: 14px; }
+.s-ptr .hint { max-width: none; bottom: 16px; font-size: 12px; }
+@media (min-width:700px) {
+  .s-ptr .hd2 { padding: 28px 32px 18px; }
+  .s-ptr .it4 { padding: 20px 32px; }
+  .s-ptr .hint { inset-inline-end: 32px; }
+}
+@media (min-width:1100px) {
+  .s-ptr .hd2 { padding: 36px 72px 24px; font-size: 32px; }
+  .s-ptr .it4 { grid-template-columns: 260px minmax(0,1fr); align-items: center; padding: 22px 72px; }
+  .s-ptr .it4 span { font-size: 16px; }
+  .s-ptr .hint { display: none; }
+}</code></pre></div>
+</details>
 </div>
 <div data-k-fw="React" hidden>
 <div class="k-code"><div class="k-ch"><h3>Install</h3><button type="button" class="k-btn" data-k-copy aria-label="Copy Install">Copy</button></div><pre tabindex="0" role="region" aria-label="Install" class="k-wrap"><code>npx shadcn add https://kindofui.vercel.app/r/react-pulltorefresh.json</code></pre></div>
@@ -389,7 +467,7 @@ export function PullToRefresh({ title, onRefresh, buttonLabel, loadingText, fail
 .kui-pulltorefresh .ind.go .spin { animation: kui-pulltorefresh-spin .7s linear infinite; }
 .kui-pulltorefresh .lst { touch-action: pan-y; cursor: grab; background: #fff; position: absolute; inset: 0; overflow-y: auto; overflow-wrap: anywhere; user-select: none; -webkit-user-select: none; transition: transform .25s; }
 .kui-pulltorefresh .hd2 { padding: 10px 12px; font: 700 15px var(--display); display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; }
-.kui-pulltorefresh .hd2 button { min-height: 24px; margin: -3px -6px -3px 0; padding: 0 6px; border: 0; border-radius: 4px; background: none; color: #3557e0; font: 600 11px var(--body); cursor: pointer; }
+.kui-pulltorefresh .hd2 button { min-height: 24px; margin: -3px 0; margin-inline-end: -6px; padding: 0 6px; border: 0; border-radius: 4px; background: none; color: #3557e0; font: 600 11px var(--body); cursor: pointer; }
 .kui-pulltorefresh .hd2 button:focus-visible { outline: 2px solid #3557e0; }
 .kui-pulltorefresh .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
 .kui-pulltorefresh .it4 { padding: 7px 12px; border-bottom: 1px solid #f1f2f5; display: grid; }
@@ -505,6 +583,34 @@ function rollKeys(stages) {
   return check;
 }
 window.kuiRolls = rollKeys([st]);
+})();
+</script>
+<script src="/patterns/widths.js" defer></script>
+<script>
+(() => {
+const SCENE = { run(st, bad, H) {
+let n = 0, y = 0; st.innerHTML = `<div class="kw-row"><h3>Mail</h3>${bad ? '' : '<button type="button" class="kw-b">Refresh</button>'}</div><ul class="kw-line"><li>Rent for May, from Ravi</li><li>Photos of the wall, from Meera</li></ul>`;
+const get = () => { n++; const l = document.createElement('li'); l.textContent = `New mail ${n}, from Asha`; H.q('ul').prepend(l); }, u = H.q('ul');
+if (bad) { u.ontouchstart = e => { y = e.touches[0].clientY; }; u.ontouchend = e => { if (e.changedTouches[0].clientY - y > 50) get(); }; } else H.q('button').onclick = get;
+return () => bad ? `This page has ${H.all('button').length} buttons and ${n || 'no'} new mail. People with a mouse or a keyboard have nothing to pull, and the page does not say what to do.` : n ? `${n} new mail came, with a mouse, a finger or a key.` : 'The button works with a mouse, a finger and a key.';
+} };
+const land = {}, newTab = e => e.ctrlKey || e.metaKey || e.shiftKey, fonts = document.fonts.ready;
+{
+const sec = document.getElementById('k-wrong'), st = sec.querySelector('.kw-st'), line = sec.querySelector('.kw-say'), B = [...sec.querySelectorAll('.kw-bar button')]; let H, say;
+const tell = () => { const t = say?.(); if (t && line.textContent !== t) line.textContent = t; };
+const draw = bad => { H?.stop?.(); st.onclick = st.oninput = null; B.forEach((b, i) => { b.ariaPressed = !i === bad; });
+H = { q: s => st.querySelector(s), all: s => [...st.querySelectorAll(s)], say: tell,
+vis: (list, box = st) => { const b = box.getBoundingClientRect(); return list.filter(e => { const r = e.getBoundingClientRect(); return r.width && r.height && e.checkVisibility() && Math.max(b.top - r.top, r.bottom - b.bottom, b.left - r.left, r.right - b.right) <= 1; }).length; } };
+say = SCENE.run(st, bad, H); tell(); };
+sec.hidden = false; B.forEach((b, i) => b.addEventListener('click', () => draw(!i)));
+let wait = 0; const soon = () => { cancelAnimationFrame(wait); wait = requestAnimationFrame(tell); };
+['click', 'input', 'change', 'submit', 'keyup', 'scroll', 'toggle'].forEach(t => st.addEventListener(t, soon, true)); addEventListener('resize', soon); fonts.then(soon);
+draw(true); land['k-wrong'] = () => { draw(true); return [sec, st]; };
+}
+const go = () => { const f = land[location.hash.slice(1)]; if (!f) return; const [to, st] = f(); let mine = true; ['wheel', 'keydown', 'pointerdown'].forEach(t => addEventListener(t, () => { mine = false; }));
+const move = () => { if (mine) to.scrollIntoView({ behavior: 'instant' }); }, twice = () => { move(); requestAnimationFrame(move); }; move(); if (st) st.focus({ preventScroll: true }); addEventListener('load', twice); fonts.then(twice); };
+go(); addEventListener('hashchange', go);
+document.querySelector('.k-facts').addEventListener('click', e => { if (e.target.href === location.href && !newTab(e)) { e.preventDefault(); go(); } });
 })();
 </script>
 <script>

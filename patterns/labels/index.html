@@ -47,6 +47,7 @@ body{margin:0;background:var(--k-bg);color:var(--k-fg);font:400 16px/1.6 Figtree
 .k-facts dd{margin:0;color:var(--k-muted);overflow-wrap:anywhere}
 .k-facts ul{margin:0;padding:0 0 0 20px}
 .k-facts li{margin:2px 0}
+.k-facts .k-not{margin:0 0 6px}
 .k-sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
 .k-code,.k-add{margin:0 0 20px}
 .k-ch{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:8px}
@@ -146,6 +147,10 @@ body{margin:0;background:var(--k-bg);color:var(--k-fg);font:400 16px/1.6 Figtree
 [data-roll]:focus-visible{outline:2px solid var(--ring,#3557e0);outline-offset:2px}
 .stage[data-roll]:focus-visible{outline-offset:-3px}
 </style>
+<style>
+.k-demo,.kp{scroll-margin-top:12px}
+.k-page .kw-seen{min-height:48px;margin:12px 0 0;font-weight:500}
+</style>
 </head>
 <body>
 <div class="k-page">
@@ -165,6 +170,7 @@ body{margin:0;background:var(--k-bg);color:var(--k-fg);font:400 16px/1.6 Figtree
 <dl class="k-facts">
 <div><dt>Good for</dt><dd>Every form, and labels above fields on phones, where they work best.</dd></div>
 <div><dt>Watch out</dt><dd>Floating labels with no check of their error states, contrast and autofill.</dd></div>
+<div><dt>When not to use it</dt><dd><p class="k-not">The field can already hold text, such as a saved email. A label inside the field goes away when there is text. People cannot see what the field asks for. Use instead: <a href="/patterns/textinput">Text input</a>. <a class="kw-see" href="/patterns/labels#k-see" aria-label="See it happen: The field can already hold text, such as a saved email">See it happen</a></p></dd></div>
 <div><dt>Use something else when</dt><dd><ul><li>The page has one search box with a Search button: <a href="/patterns/searchfirst">Search-first navigation</a></li><li>People choose from a few answers that fit on the screen: <a href="/patterns/radio">Radio buttons</a></li></ul></dd></div>
 <div><dt>Make it work for everyone</dt><dd><ul><li>Use a real label element for each field. Then a click on the words also goes to the field. WCAG 2.2, Info and Relationships (1.3.1) and Labels or Instructions (3.3.2). The demo does this.</li><li>Connect the error text with its field, so screen readers read both. WCAG 2.2, Info and Relationships (1.3.1). The demo does this.</li></ul></dd></div>
 <div><dt>Based on</dt><dd>NN/g on placeholders (2014); Baymard on inline labels (2013); Google research on form guidelines (Seckler et al., CHI 2014).</dd></div>
@@ -418,6 +424,21 @@ function rollKeys(stages) {
   return check;
 }
 window.kuiRolls = rollKeys([st]);
+})();
+</script>
+<script>
+(() => {
+const SEE = { at: 'demo', go(S, say) { S.q('[data-m=ph]').click(); S.q('.act').click(); const f = S.q('input'); say(`The first field holds "${f.value}", and its label is gone. Compare it with "Above the field".`); } };
+const land = {}, newTab = e => e.ctrlKey || e.metaKey || e.shiftKey, fonts = document.fonts.ready;
+land['k-see'] = () => {
+const d = document.querySelector('.k-demo'), st = d.querySelector('.stage'); let line = document.querySelector('.kw-seen');
+if (!line) { line = document.createElement('p'); line.className = 'kw-seen'; line.setAttribute('role', 'status'); d.after(line); }
+const later = SEE.go({ q: x => st.querySelector(x), all: x => [...st.querySelectorAll(x)] }, t => { line.textContent = t; }); if (later) setTimeout(later[1], later[0]); return [d, null];
+};
+const go = () => { const f = land[location.hash.slice(1)]; if (!f) return; const [to, st] = f(); let mine = true; ['wheel', 'keydown', 'pointerdown'].forEach(t => addEventListener(t, () => { mine = false; }));
+const move = () => { if (mine) to.scrollIntoView({ behavior: 'instant' }); }, twice = () => { move(); requestAnimationFrame(move); }; move(); if (st) st.focus({ preventScroll: true }); addEventListener('load', twice); fonts.then(twice); };
+go(); addEventListener('hashchange', go);
+document.querySelector('.k-facts').addEventListener('click', e => { if (e.target.href === location.href && !newTab(e)) { e.preventDefault(); go(); } });
 })();
 </script>
 <script>

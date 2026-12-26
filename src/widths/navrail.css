@@ -1,0 +1,25 @@
+/* Phone: a bar at the bottom. Tablet: a rail at the side. Computer: a wide rail, with the words beside the icons. */
+.s-rail { height: 568px; grid-template: minmax(0,1fr) auto/minmax(0,1fr); font-size: 15px; }
+.s-rail .rl { order: 2; position: relative; grid-auto-flow: column; justify-content: space-around; padding: 10px 0 14px; border-inline-end: 0; border-top: 1px solid #ece6f0; }
+.s-rail .rl button[data-tab] { font-size: 12px; }
+.s-rail .rl button i { width: 60px; height: 32px; border-radius: 16px; font-size: 18px; }
+.s-rail .fb { position: absolute; inset-inline-end: 16px; bottom: calc(100% + 16px); width: 56px; height: 56px; margin: 0; font-size: 24px; }
+.s-rail .pn { padding: 20px 16px; }
+.s-rail .pn>div { gap: 10px; }
+.s-rail h5 { font-size: 26px; }
+.s-rail .it3 { gap: 4px; padding: 14px 16px; }
+@media (min-width:700px) {
+  .s-rail { height: 560px; grid-template: minmax(0,1fr)/92px minmax(0,1fr); }
+  .s-rail .rl { order: 0; grid-auto-flow: row; justify-content: normal; gap: 14px; padding: 16px 0; border-top: 0; border-inline-end: 1px solid #ece6f0; }
+  .s-rail .fb { position: static; margin-bottom: 12px; }
+  .s-rail .pn { padding: 28px; }
+}
+@media (min-width:1100px) {
+  .s-rail { height: 600px; grid-template-columns: 240px minmax(0,1fr); font-size: 16px; }
+  .s-rail .rl { justify-items: stretch; gap: 6px; padding: 24px 16px; }
+  .s-rail .fb { justify-self: start; }
+  .s-rail .rl button[data-tab] { grid-template-columns: 56px auto; justify-content: start; align-items: center; gap: 12px; font-size: 15px; }
+  .s-rail .rl button i { width: 56px; height: 44px; border-radius: 22px; }
+  .s-rail .pn { padding: 36px 48px; }
+  .s-rail .it3 { grid-template-columns: 220px minmax(0,1fr); padding: 18px 24px; }
+}

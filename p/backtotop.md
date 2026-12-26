@@ -8,6 +8,8 @@ A small button that appears once you leave the top of the page and returns you t
 
 - **Good for:** Very long pages and feeds
 - **Watch out:** Short pages, where it only adds clutter
+- **When not to use it:**
+  - People want one part of the page, and not the top. The button takes them to the start, and they must scroll down again to find the part. Use instead: [Table of contents (scroll spy)](toc.md). See it happen: https://kindofui.vercel.app/patterns/backtotop#k-wrong
 - **Use something else when:**
   - People want one section, not the top: [Table of contents (scroll spy)](toc.md)
   - People need the menu at each point of the page: [Top navbar (sticky header)](stickynav.md)

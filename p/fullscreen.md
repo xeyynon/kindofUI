@@ -8,6 +8,8 @@ Each section fills the screen. When you scroll, the view snaps from one section 
 
 - **Good for:** Short product pages, presentations, app intros
 - **Watch out:** Long content, where scroll snap fights free scroll
+- **When not to use it:**
+  - Each part has only a line or two. Each short fact takes a whole screen, so people scroll through empty space. Use instead: [List and divider](list.md). See it happen: https://kindofui.vercel.app/patterns/fullscreen#k-wrong
 - **Use something else when:**
   - The text is long: [Table of contents (scroll spy)](toc.md)
   - One picture must stay in view while the text moves: [Scrollytelling](scrolly.md)

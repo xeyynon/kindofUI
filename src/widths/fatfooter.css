@@ -1,0 +1,22 @@
+/* Phone: two columns of links. Tablet: three, under the name. Computer: all in one row. */
+.s-ff { height: auto; gap: 28px; padding: 32px 20px 20px; font-size: 15px; }
+.s-ff .cols5 { grid-template-columns: repeat(2,minmax(0,1fr)); gap: 32px 16px; }
+.s-ff .cols5>div { gap: 12px; }
+.s-ff .brand { grid-column: 1/-1; }
+.s-ff .brand b { font-size: 24px; }
+.s-ff input { padding: 10px 12px; font-size: 15px; }
+.s-ff form { gap: 8px; }
+.s-ff form button { padding: 0 18px; font-size: 15px; }
+.s-ff h5 { font-size: 15px; }
+.s-ff ul { gap: 12px; }
+.s-ff .legal { padding-top: 18px; font-size: 13px; }
+@media (min-width:700px) {
+  .s-ff { gap: 40px; padding: 48px 40px 28px; }
+  .s-ff .cols5 { grid-template-columns: repeat(3,minmax(0,1fr)); }
+  .s-ff .brand p,.s-ff .brand form { max-width: 420px; }
+}
+@media (min-width:1100px) {
+  .s-ff { gap: 64px; padding: 72px 80px 32px; }
+  .s-ff .cols5 { grid-template-columns: 2fr repeat(3,1fr); gap: 64px; }
+  .s-ff .brand { grid-column: auto; }
+}

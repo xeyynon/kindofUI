@@ -9,6 +9,9 @@ A list shows items of one kind, one below the other. The part that people look f
 - **Also called:** list group (list); separator, horizontal rule (divider)
 - **Good for:** Items of one kind that people scan from top to bottom
 - **Watch out:** Data that people compare across columns, and a line after every short row
+- **When not to use it:**
+  - List: People compare the same fact in each item. The prices stand in different places in the lines, so the eye must search each line. Use instead: [Sortable data table](datatable.md). See it happen: https://kindofui.vercel.app/patterns/list#k-wrong
+  - Divider: The items are short, and space already keeps them apart. The lines after the items look like the lines between the groups, so the groups are harder to see. Space alone is enough here. Use instead: [Gestalt principles](gestalt.md). See it happen: https://kindofui.vercel.app/patterns/list#k-see
 - **Use something else when:**
   - People compare the same facts across the items: [Sortable data table](datatable.md)
   - A picture helps people choose: [Card layout](cards.md)

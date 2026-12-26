@@ -482,7 +482,7 @@ An agent doesn't need to scrape the page. The site publishes plain files made fo
 | [`/p/decisions.md`](https://kindofui.vercel.app/p/decisions.md) | The 12 "Which should I use?" guides as question trees |
 | [`/p/ux-audit.md`](https://kindofui.vercel.app/p/ux-audit.md) | The 33 audit checks as a checklist, most linked to a pattern |
 | [`/skills/kindofui/SKILL.md`](https://kindofui.vercel.app/skills/kindofui/SKILL.md) | An Agent Skill that tells an agent when and how to use these files ([zip for claude.ai](https://kindofui.vercel.app/kindofui-skill.zip)) |
-| [`/skills/kindofui/scripts/kindofui.cjs`](https://kindofui.vercel.app/skills/kindofui/scripts/kindofui.cjs) | One file for the terminal: find a pattern, get its code, read the key rules of a control, check the keys of your own page |
+| [`/skills/kindofui/scripts/kindofui.cjs`](https://kindofui.vercel.app/skills/kindofui/scripts/kindofui.cjs) | One file for the terminal: find a pattern, get its code, read the key rules of a control, check the keys and the Tab order of your own page |
 
 Paste something like this into Claude Code or any agent that can read the web:
 
@@ -520,13 +520,19 @@ To read the rules before you build, name the control:
 node skills/kindofui/scripts/kindofui.cjs keys "date picker"
 ```
 
+Without `--kind`, it also walks the whole page with Tab, in the state in which the page opens. It lists controls that Tab does not reach, an order that jumps, controls with no visible focus, and parts that Tab cannot leave. A doubtful place is marked "please look" and does not change the exit code. The walk presses only Tab, Shift+Tab and Escape. For the walk alone:
+
+```text
+node skills/kindofui/scripts/kindofui.cjs check page.html --kind page
+```
+
 The same file is a local MCP server, for agents that use one. Give the agent this command, with the full path of the file:
 
 ```text
 node skills/kindofui/scripts/kindofui.cjs mcp
 ```
 
-The check covers keys only. It does not cover screen readers, touch, contrast or other browsers.
+The check covers keys and the focus only. It does not cover screen readers, touch, contrast, other browsers, frames, or what opens after a click.
 
 The files are generated from the page, so they say exactly what the site says. After changing the page, run `node scripts/agent-files.cjs` to write them again. `node scripts/agent-files.cjs --check` fails if any of them has drifted from the page. After it, run `node scripts/online-mcp.cjs` to write `api/mcp.mjs`, the MCP server that the host runs. The script needs Playwright with Chromium. Then run `node scripts/pattern-pages.cjs`: it writes the page for each pattern, the list in this README, `sitemap.xml` and `robots.txt` with plain Node.
 

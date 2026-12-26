@@ -8,6 +8,8 @@ Sidebar navigation, a top bar with filters, summary numbers first and charts bel
 
 - **Good for:** Numbers that people monitor and act on
 - **Watch out:** Every metric on one screen, instead of the few that matter
+- **When not to use it:**
+  - People look for one record, such as one order. The page shows totals. None of them says what happened to this one order. Use instead: [Sortable data table](datatable.md). See it happen: https://kindofui.vercel.app/patterns/dashboard#k-wrong
 - **Use something else when:**
   - People look for single records: [Sortable data table](datatable.md)
   - The numbers tell one story, from start to end: [Scrollytelling](scrolly.md)

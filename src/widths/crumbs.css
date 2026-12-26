@@ -1,0 +1,19 @@
+/* Phone: only the two levels above this page, because the title says the page. Tablet and computer: the whole way. */
+.s-crumb { height: 340px; padding: 24px 16px; font-size: 15px; }
+.s-crumb li:first-child,.s-crumb li:last-child { display: none; }
+.s-crumb li:nth-last-child(2)::after { display: none; }
+.s-crumb h5 { font-size: 30px; line-height: 1.15; }
+.s-crumb .chev span { padding-block: 9px; font-size: 14px; }
+@media (min-width:700px) {
+  .s-crumb { padding: 32px; }
+  .s-crumb li:first-child,.s-crumb li:last-child { display: flex; }
+  .s-crumb li:nth-last-child(2)::after { display: block; }
+  .s-crumb h5 { font-size: 44px; }
+}
+@media (min-width:1100px) {
+  .s-crumb { height: 420px; gap: 32px; padding: 48px 80px; font-size: 17px; }
+  .s-crumb ol { gap: 12px; }
+  .s-crumb li { gap: 12px; }
+  .s-crumb h5 { font-size: 64px; }
+  .s-crumb .chev span { padding: 12px 28px; font-size: 16px; }
+}

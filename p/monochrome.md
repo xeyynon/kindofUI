@@ -8,6 +8,8 @@ Only black, white and greys. Contrast, size and space do all the work, which mak
 
 - **Good for:** Fashion, photography, premium minimal products
 - **Watch out:** Status-heavy UIs that need color for errors
+- **When not to use it:**
+  - People must find a problem fast, such as a pump that is too hot. The box with the problem has the same grey as the others. People must read them all. Use instead: [Color-blind safe design](colorblind.md). See it happen: https://kindofui.vercel.app/patterns/monochrome#k-wrong
 - **Use something else when:**
   - Status colors carry meaning: [Material Design](material.md)
   - You want one or two strong colors on a photo: [Duotone](duotone.md)

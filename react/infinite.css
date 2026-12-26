@@ -5,7 +5,7 @@
 .kui-infinite, .kui-infinite *, .kui-infinite *::before, .kui-infinite *::after { box-sizing: border-box; }
 .kui-infinite button { font: inherit; cursor: pointer; }
 .kui-infinite.col { display: grid; gap: 6px; min-height: 0; grid-template-rows: 1fr auto; }
-.kui-infinite .feed { overflow-y: auto; display: grid; gap: 5px; align-content: start; padding-right: 2px; }
+.kui-infinite .feed { overflow-y: auto; display: grid; gap: 5px; align-content: start; padding-inline-end: 2px; }
 .kui-infinite .it { border: 1px solid #e3e6ec; border-radius: 6px; padding: 7px 8px; background: #fff; }
 .kui-infinite .ld { text-align: center; color: #6e6e6e; padding: 4px; }
 .kui-infinite.pg { display: flex; gap: 4px; justify-content: center; flex-wrap: wrap; align-items: center; margin-top: 8px; }

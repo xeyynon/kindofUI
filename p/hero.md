@@ -8,6 +8,8 @@ The classic landing page: navigation, a big headline with one call to action, th
 
 - **Good for:** Marketing and landing pages
 - **Watch out:** Logged-in apps where people come to work
+- **When not to use it:**
+  - People come to the page each day to work. The big welcome takes the screen, and the work starts below it. Use instead: [Dashboard](dashboard.md). See it happen: https://kindofui.vercel.app/patterns/hero#k-wrong
 - **Use something else when:**
   - People come to work, not to learn about the product: [Dashboard](dashboard.md)
   - The message is a story with several steps: [Scrollytelling](scrolly.md)

@@ -8,6 +8,8 @@ Rounded tiles of different sizes packed into one grid. The biggest tile holds th
 
 - **Good for:** Feature overviews, portfolios, product pages
 - **Watch out:** Long reading or strict step-by-step flows
+- **When not to use it:**
+  - All the items are of one kind, such as products. The boxes have different sizes, so one item looks more important than the others and is not. Use instead: [Card layout](cards.md). See it happen: https://kindofui.vercel.app/patterns/bento#k-wrong
 - **Use something else when:**
   - People read the page from top to bottom: [Editorial / typography-led](editorial.md)
   - The items are all of one kind, such as products: [Card layout](cards.md)

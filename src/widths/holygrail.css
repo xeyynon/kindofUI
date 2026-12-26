@@ -1,0 +1,8 @@
+/* Phone: one column. Tablet: the menu stands beside the text. Computer: all three columns. */
+.s-hg { height: 568px; padding: 12px; gap: 8px; grid-template: "h" 56px "n" 48px "m" 1fr "a" 110px "f" 64px/minmax(0,1fr); font-size: 14px; }
+@media (min-width:700px) {
+  .s-hg { height: 560px; padding: 16px; gap: 12px; grid-template: "h h" 64px "n m" 1fr "n a" 120px "f f" 64px/180px minmax(0,1fr); }
+}
+@media (min-width:1100px) {
+  .s-hg { height: 640px; grid-template: "h h h" 72px "n m a" 1fr "f f f" 80px/220px minmax(0,1fr) 260px; font-size: 16px; }
+}

@@ -1,0 +1,20 @@
+/* Two lamps in a row on a phone, three on a tablet and on a computer, where the browser window is only as wide as it needs to be */
+.s-back { height: 520px; padding: 16px; font-size: 15px; }
+.s-back .seg button { padding: 9px 6px; font-size: 13px; }
+.s-back .chrome { gap: 10px; padding: 9px 10px; font-size: 13px; }
+.s-back .chrome button { width: 36px; height: 30px; }
+.s-back .page { grid-template-columns: 1fr 1fr; gap: 12px; padding: 14px; }
+.s-back .page .hd { font-size: 19px; }
+.s-back .th { height: 90px; }
+.s-back .lb { font-size: 16px; }
+.s-back .res { padding-top: 12px; font-size: 14px; }
+@media (min-width:700px) {
+  .s-back { padding: 28px; }
+  .s-back .page { grid-template-columns: repeat(3,1fr); gap: 16px; padding: 24px; }
+  .s-back .th { height: 130px; }
+  .s-back .lb div { width: 46%; }
+}
+@media (min-width:1100px) {
+  .s-back { height: 640px; grid-template-columns: minmax(0,960px); justify-content: center; }
+  .s-back .th { height: 180px; }
+}

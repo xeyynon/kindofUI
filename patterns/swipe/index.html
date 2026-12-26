@@ -47,6 +47,7 @@ body{margin:0;background:var(--k-bg);color:var(--k-fg);font:400 16px/1.6 Figtree
 .k-facts dd{margin:0;color:var(--k-muted);overflow-wrap:anywhere}
 .k-facts ul{margin:0;padding:0 0 0 20px}
 .k-facts li{margin:2px 0}
+.k-facts .k-not{margin:0 0 6px}
 .k-sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
 .k-code,.k-add{margin:0 0 20px}
 .k-ch{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:8px}
@@ -107,7 +108,7 @@ body{margin:0;background:var(--k-bg);color:var(--k-fg);font:400 16px/1.6 Figtree
 .s-swipe .sc { position: absolute; inset: 0; border-radius: 16px; box-shadow: 0 8px 20px rgba(0,0,0,.18); display: flex; flex-direction: column; justify-content: safe flex-end; overflow: hidden auto; scrollbar-width: none; padding: 12px; color: #fff; font: 700 16px var(--body); touch-action: pan-y; -webkit-user-select: none; user-select: none; cursor: grab; transition: transform .3s; }
 .s-swipe .sc small { font-weight: 500; font-size: 11px; opacity: .9; }
 .s-swipe .sc.drag { transition: none; cursor: grabbing; }
-.s-swipe .acts { position: absolute; bottom: 10px; left: 0; right: 0; display: flex; justify-content: center; gap: 14px; }
+.s-swipe .acts { direction: ltr; position: absolute; bottom: 10px; left: 0; right: 0; display: flex; justify-content: center; gap: 14px; }
 .s-swipe .acts button { width: 38px; height: 38px; border-radius: 50%; border: 0; background: #fff; box-shadow: 0 3px 8px rgba(0,0,0,.15); font-size: 16px; }
 .s-swipe .hint { position: absolute; top: 8px; left: 0; right: 0; text-align: center; font: 10px var(--mono); color: #9f1239; }
 .s-swipe .vh { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
@@ -142,6 +143,52 @@ body{margin:0;background:var(--k-bg);color:var(--k-fg);font:400 16px/1.6 Figtree
 [data-roll]:focus-visible{outline:2px solid var(--ring,#3557e0);outline-offset:2px}
 .stage[data-roll]:focus-visible{outline-offset:-3px}
 </style>
+<style>
+.k-wd[hidden],.k-wd [hidden]{display:none}
+.k-wd p{margin:0 0 16px;color:var(--k-muted)}
+.k-wd .k-pick{margin-bottom:12px}
+.k-wd figure{margin:0 0 24px}
+.k-wd figcaption{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:4px 12px;min-height:36px;margin-bottom:8px;font-size:14px;color:var(--k-muted)}
+.k-wd b{font-weight:600;color:var(--k-fg)}
+.k-wd .k-btn[aria-pressed="true"]{background:var(--k-fg);border-color:var(--k-fg);color:var(--k-bg)}
+.k-box{box-sizing:border-box;width:fit-content;max-width:100%;overflow:hidden;border:1px solid var(--k-line);border-radius:10px;background:var(--k-surface)}
+.k-box[tabindex="0"]{overflow-x:auto}
+.k-box:focus-visible{outline:2px solid var(--k-accent);outline-offset:2px}
+.k-box div{overflow:hidden}
+.k-box iframe{display:block;border:0;background:#fff;color-scheme:light;transform-origin:0 0}
+@media (min-width:800px){.k-wd figure:nth-of-type(2){margin-inline:-5px}.k-wd figure:nth-of-type(2) figcaption{margin-inline:5px}}
+@media (max-width:360px){.k-wd figure{margin-inline:-16px}.k-wd figcaption{margin-inline:16px}.k-box{border-inline:0;border-radius:0}}
+</style>
+<style>
+.k-page .kw[hidden]{display:none}
+.kw>p{margin:0 0 12px}
+.kw,.k-demo,.kp{scroll-margin-top:12px}
+.kw-bar{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:12px}
+.kw-bar [aria-pressed="true"]{border-color:var(--k-fg);background:var(--k-fg);color:var(--k-bg)}
+.kw-st{box-sizing:border-box;max-width:380px;padding:16px;border:1px solid var(--k-line);border-radius:14px;background:var(--k-surface);font-size:15px;line-height:1.5;overflow-wrap:anywhere}
+.kw .kw-say{min-height:48px;margin:12px 0 0;font-weight:500}
+.kw-st *,.kw-st *::before{box-sizing:border-box}
+.kw-st h3,.kw-st p,.kw-st ul{min-width:0;margin:0;padding:0;border:0;list-style:none}
+.kw-st h3{margin:0 0 8px;font:600 17px/1.4 Figtree,system-ui,sans-serif}
+.kw-st p{margin:0 0 10px}
+.kw-st button{font:inherit;color:inherit}
+.kw-b,.kw-go{min-height:44px;padding:0 14px;border:1px solid var(--k-field);border-radius:8px;background:var(--k-surface);font-weight:500;cursor:pointer}
+.kw-st .kw-go{border-color:var(--k-fg);background:var(--k-fg);color:var(--k-surface);font-weight:600}
+.kw-st .kw-go+p{margin-top:12px}
+.kw-st :focus-visible,.kw-st:focus-visible{outline:2px solid var(--k-accent);outline-offset:2px}
+.kw-rows li{display:flex;flex-wrap:wrap;justify-content:space-between;gap:0 12px;padding:9px 0;border-bottom:1px solid var(--k-line)}
+.kw-acts{display:flex;gap:8px}
+.kw-acts+p{margin-top:12px}
+.kw-card{display:grid;gap:2px;margin-bottom:14px;padding-bottom:12px;border:1px solid var(--k-line);border-radius:10px;overflow:hidden}
+.kw-card b,.kw-card span{padding:0 12px}
+.kw-one{margin-bottom:12px;padding-top:14px}
+.kw-one svg{margin:0 auto 10px}
+.kw-acts[hidden]{display:none}
+.kw-st svg[role=img]{display:block;border-radius:6px}
+.kw-go[disabled]{opacity:.55;cursor:default}
+@media (pointer:coarse){.kw-bar .k-btn{min-height:44px}}
+@media (forced-colors:active){.kw-bar [aria-pressed="true"]{forced-color-adjust:none;background:Highlight;color:HighlightText}}
+</style>
 </head>
 <body>
 <div class="k-page">
@@ -159,9 +206,23 @@ body{margin:0;background:var(--k-bg);color:var(--k-fg);font:400 16px/1.6 Figtree
   </div>
 
 </div>
+<section class="k-wd" id="k-wd" aria-labelledby="k-wd-h" hidden>
+<h2 class="k-h" id="k-wd-h">At three widths</h2>
+<p>The working demo in three frames. Each frame is a real window, so the width rules of the code act as on a phone, a tablet and a computer. The frames also use the <a href="#k-wd-css">CSS for each screen size</a>.</p>
+<fieldset class="k-pick"><legend>Direction</legend><label><input type="radio" name="k-dir" value="ltr" autocomplete="off" checked><span>Left to right</span></label><label><input type="radio" name="k-dir" value="rtl" autocomplete="off"><span>Right to left</span></label></fieldset>
+<p class="k-turn" role="status" hidden>The words stay English. Only the direction changes. The two buttons do not turn, because the card goes to the side of its button. Each English line keeps its reading order here. On your own page, put English lines in a bdi element for that.</p>
+</section>
+<section class="kw" id="k-wrong" aria-labelledby="k-wrong-h" hidden>
+<h2 class="k-h" id="k-wrong-h">See it go wrong</h2>
+<p>People want to see all the items before they choose.</p>
+<div class="kw-bar" role="group" aria-label="Version"><button type="button" class="k-btn" aria-pressed="true">Swipe cards</button><button type="button" class="k-btn" aria-pressed="false">List</button></div>
+<div class="kw-st" role="group" tabindex="-1" aria-label="Example"></div>
+<p class="kw-say" role="status"></p>
+</section>
 <dl class="k-facts">
 <div><dt>Good for</dt><dd>Fast yes/no choices and list actions on touch.</dd></div>
 <div><dt>Watch out</dt><dd>Swipe as the only way to act, with no buttons.</dd></div>
+<div><dt>When not to use it</dt><dd><p class="k-not">People want to see all the items before they choose. Only one item is in view. People must say yes or no before they know the others. Use instead: <a href="/patterns/list">List and divider</a>. <a class="kw-see" href="/patterns/swipe#k-wrong" aria-label="See it happen: People want to see all the items before they choose">See it happen</a></p></dd></div>
 <div><dt>Use something else when</dt><dd><ul><li>People want to see all the items before they choose: <a href="/patterns/list">List and divider</a></li><li>People change the order of the items: <a href="/patterns/dragdrop">Drag and drop reorder</a></li></ul></dd></div>
 <div><dt>Make it work for everyone</dt><dd><ul><li>For each swipe, give a button that does the same. WCAG 2.2, Pointer Gestures (2.5.1). The demo does this.</li><li>Say what happened and which card is next. The movement tells it only to people who see it. WCAG 2.2, Status Messages (4.1.3). The demo does this.</li></ul></dd></div>
 <div><dt>Seen in</dt><dd>Tinder, Bumble, iOS mail swipe actions, Google Photos pinch zoom.</dd></div>
@@ -218,7 +279,7 @@ Use the kindofui reference code below for the look and behaviour. Adapt it to my
 .s-swipe .sc { position: absolute; inset: 0; border-radius: 16px; box-shadow: 0 8px 20px rgba(0,0,0,.18); display: flex; flex-direction: column; justify-content: safe flex-end; overflow: hidden auto; scrollbar-width: none; padding: 12px; color: #fff; font: 700 16px var(--body); touch-action: pan-y; -webkit-user-select: none; user-select: none; cursor: grab; transition: transform .3s; }
 .s-swipe .sc small { font-weight: 500; font-size: 11px; opacity: .9; }
 .s-swipe .sc.drag { transition: none; cursor: grabbing; }
-.s-swipe .acts { position: absolute; bottom: 10px; left: 0; right: 0; display: flex; justify-content: center; gap: 14px; }
+.s-swipe .acts { direction: ltr; position: absolute; bottom: 10px; left: 0; right: 0; display: flex; justify-content: center; gap: 14px; }
 .s-swipe .acts button { width: 38px; height: 38px; border-radius: 50%; border: 0; background: #fff; box-shadow: 0 3px 8px rgba(0,0,0,.15); font-size: 16px; }
 .s-swipe .hint { position: absolute; top: 8px; left: 0; right: 0; text-align: center; font: 10px var(--mono); color: #9f1239; }
 .s-swipe .vh { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
@@ -249,6 +310,27 @@ Use the kindofui reference code below for the look and behaviour. Adapt it to my
     c.addEventListener('pointerup',end);c.addEventListener('pointercancel',end)}
   $('#sw-no').addEventListener('click',()=&gt;top()&amp;&amp;fly(top(),-1));$('#sw-yes').addEventListener('click',()=&gt;top()&amp;&amp;fly(top(),1));fill();
 });</code></pre></div>
+<details class="k-more" id="k-wd-css"><summary>Add the layout for each screen size</summary>
+<p>The code above shows the demo in a small box. Put this after the CSS, and the demo fills a phone, a tablet or a computer, as in the three frames.</p>
+<div class="k-add"><div class="k-ch"><h3>CSS for each screen size</h3><button type="button" class="k-btn" data-k-copy aria-label="Copy CSS for each screen size">Copy</button></div><pre tabindex="0" role="region" aria-label="CSS for each screen size"><code>/* Phone: the card fills the screen. Tablet: it keeps the shape of a photo. Computer: the buttons stand at its two sides. */
+.s-swipe { height: 568px; align-content: center; }
+.s-swipe .deck { width: 280px; height: 440px; margin-top: -40px; }
+.s-swipe .sc { padding: 24px; font-size: 26px; }
+.s-swipe .sc small { font-size: 16px; }
+.s-swipe .acts { bottom: 22px; gap: 28px; }
+.s-swipe .acts button { width: 60px; height: 60px; font-size: 24px; }
+.s-swipe .hint { top: 12px; font-size: 12px; }
+@media (min-width:700px) {
+  .s-swipe { height: 640px; }
+  .s-swipe .deck { width: 360px; height: 480px; }
+  .s-swipe .hint { top: 20px; font-size: 13px; }
+}
+@media (min-width:1100px) {
+  .s-swipe .deck { width: 400px; height: 520px; margin-top: 16px; }
+  .s-swipe .acts { bottom: calc(50% - 40px); gap: 520px; }
+  .s-swipe .acts button { width: 72px; height: 72px; font-size: 28px; }
+}</code></pre></div>
+</details>
 </div>
 <div data-k-fw="React" hidden>
 <div class="k-code"><div class="k-ch"><h3>Install</h3><button type="button" class="k-btn" data-k-copy aria-label="Copy Install">Copy</button></div><pre tabindex="0" role="region" aria-label="Install" class="k-wrap"><code>npx shadcn add https://kindofui.vercel.app/r/react-swipe.json</code></pre></div>
@@ -364,7 +446,7 @@ export function SwipeDeck({ cards, onSwipe, left, right, empty, className = '', 
 .kui-swipe .sc { position: absolute; inset: 0; border-radius: 16px; box-shadow: 0 8px 20px rgba(0,0,0,.18); display: flex; flex-direction: column; justify-content: safe flex-end; overflow: hidden auto; scrollbar-width: none; padding: 12px; color: #fff; font: 700 16px var(--body); touch-action: pan-y; -webkit-user-select: none; user-select: none; cursor: grab; transition: transform .3s,opacity .3s; }
 .kui-swipe .sc small { font-weight: 500; font-size: 11px; opacity: .9; }
 .kui-swipe .sc.drag { transition: none; cursor: grabbing; }
-.kui-swipe .acts { display: flex; justify-content: center; gap: 14px; }
+.kui-swipe .acts { direction: ltr; display: flex; justify-content: center; gap: 14px; }
 .kui-swipe .acts button { width: 38px; height: 38px; border-radius: 50%; border: 0; background: #fff; box-shadow: 0 3px 8px rgba(0,0,0,.15); font-size: 16px; }
 @media (prefers-reduced-motion:reduce) {
   .kui-swipe, .kui-swipe *, .kui-swipe *::before, .kui-swipe *::after { animation: none !important; transition: none !important; }
@@ -467,6 +549,34 @@ function rollKeys(stages) {
   return check;
 }
 window.kuiRolls = rollKeys([st]);
+})();
+</script>
+<script src="/patterns/widths.js" defer></script>
+<script>
+(() => {
+const SCENE = { run(st, bad, H) {
+const R = [['Harbour room', 1450], ['Garden house', 2200], ['Attic near the station', 900], ['Beach hut', 1700], ['Old mill', 1950]]; let i = 0;
+const row = r => `<b>${r[0]}</b><span>₹${r[1].toLocaleString('en')} a night</span>`, draw = () => { st.innerHTML = '<h3>Rooms in Goa</h3>' + (bad ? i < R.length ? `<div class="kw-card kw-one"><svg viewBox="0 0 60 40" height="70" fill="none" stroke="currentColor" aria-hidden="true"><path d="M10 18v20h40V18M4 21 30 4l26 17M26 38V26h8v12"/></svg>${row(R[i])}</div><div class="kw-acts"><button type="button" class="kw-b" data-go="1">No</button><button type="button" class="kw-go" data-go="1">Yes</button></div>` : '<p>No more rooms</p>' : `<ul class="kw-rows">${R.map(r => `<li>${row(r)}</li>`).join('')}</ul>`); };
+draw(); st.onclick = e => { if (e.target.dataset.go) { i++; draw(); (H.q('button') || st).focus({ preventScroll: true }); } };
+return () => { const n = H.vis(H.all('.kw-one,li')); return bad ? i < R.length ? `${n} of the ${R.length} rooms is in view. People answer yes or no before they see the other ${R.length - i - 1}.` : 'No room is in view, and nobody can go back to compare them.' : `${n} rooms are in view. People can compare them.`; };
+} };
+const land = {}, newTab = e => e.ctrlKey || e.metaKey || e.shiftKey, fonts = document.fonts.ready;
+{
+const sec = document.getElementById('k-wrong'), st = sec.querySelector('.kw-st'), line = sec.querySelector('.kw-say'), B = [...sec.querySelectorAll('.kw-bar button')]; let H, say;
+const tell = () => { const t = say?.(); if (t && line.textContent !== t) line.textContent = t; };
+const draw = bad => { H?.stop?.(); st.onclick = st.oninput = null; B.forEach((b, i) => { b.ariaPressed = !i === bad; });
+H = { q: s => st.querySelector(s), all: s => [...st.querySelectorAll(s)], say: tell,
+vis: (list, box = st) => { const b = box.getBoundingClientRect(); return list.filter(e => { const r = e.getBoundingClientRect(); return r.width && r.height && e.checkVisibility() && Math.max(b.top - r.top, r.bottom - b.bottom, b.left - r.left, r.right - b.right) <= 1; }).length; } };
+say = SCENE.run(st, bad, H); tell(); };
+sec.hidden = false; B.forEach((b, i) => b.addEventListener('click', () => draw(!i)));
+let wait = 0; const soon = () => { cancelAnimationFrame(wait); wait = requestAnimationFrame(tell); };
+['click', 'input', 'change', 'submit', 'keyup', 'scroll', 'toggle'].forEach(t => st.addEventListener(t, soon, true)); addEventListener('resize', soon); fonts.then(soon);
+draw(true); land['k-wrong'] = () => { draw(true); return [sec, st]; };
+}
+const go = () => { const f = land[location.hash.slice(1)]; if (!f) return; const [to, st] = f(); let mine = true; ['wheel', 'keydown', 'pointerdown'].forEach(t => addEventListener(t, () => { mine = false; }));
+const move = () => { if (mine) to.scrollIntoView({ behavior: 'instant' }); }, twice = () => { move(); requestAnimationFrame(move); }; move(); if (st) st.focus({ preventScroll: true }); addEventListener('load', twice); fonts.then(twice); };
+go(); addEventListener('hashchange', go);
+document.querySelector('.k-facts').addEventListener('click', e => { if (e.target.href === location.href && !newTab(e)) { e.preventDefault(); go(); } });
 })();
 </script>
 <script>

@@ -1,0 +1,22 @@
+/* Phone: one page above the other. Tablet and computer: side by side. */
+.s-fz { height: auto; grid-template-columns: minmax(0,1fr); padding: 16px; }
+.s-fz .pg { height: 230px; gap: 9px; padding: 14px 16px; }
+.s-fz .lbl { font-size: 13px; }
+.s-fz .pg:last-child .lbl { margin-bottom: 11px; }
+.s-fz .pg:last-child>:nth-child(3) { height: 100px !important; }
+.s-fz .ln { height: 8px; }
+@media (min-width:700px) {
+  .s-fz { grid-template-columns: 1fr 1fr; gap: 20px; padding: 24px; }
+  .s-fz .pg { height: 420px; gap: 23px; padding: 24px; }
+  .s-fz .lbl { margin-bottom: 16px; }
+  .s-fz .pg:last-child .lbl { margin-bottom: 33px; }
+  .s-fz .pg:last-child>:nth-child(3) { height: 180px !important; }
+}
+@media (min-width:1100px) {
+  .s-fz { gap: 32px; padding: 40px; }
+  .s-fz .pg { height: 560px; gap: 29px; padding: 32px; }
+  .s-fz .lbl { margin-bottom: 25px; font-size: 15px; }
+  .s-fz .pg:last-child .lbl { margin-bottom: 47px; }
+  .s-fz .pg:last-child>:nth-child(3) { height: 248px !important; }
+  .s-fz .ln { height: 12px; }
+}

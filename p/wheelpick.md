@@ -8,6 +8,8 @@ Columns of values turn like wheels. The value in the middle is the choice. It wo
 
 - **Good for:** Lists in a known order, by touch: hours, minutes, dates
 - **Watch out:** Two or three choices, very long lists such as a birth year, and pages with a mouse as the main tool
+- **When not to use it:**
+  - The list is long, such as a year of birth. Only a few years are in view, and the right one is a long way down. Use instead: [Text input](textinput.md). See it happen: https://kindofui.vercel.app/patterns/wheelpick#k-wrong
 - **Use something else when:**
   - There are only two or three choices: [Radio buttons](radio.md)
   - The list is very long, such as a birth year: [Text input](textinput.md)

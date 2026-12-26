@@ -9,6 +9,8 @@ A field for a time, with a list of usual times. People choose one from the list 
 - **Also called:** time field
 - **Good for:** Appointments and meetings that start each half hour
 - **Watch out:** A time from the past, such as a time of birth, because a plain field is enough
+- **When not to use it:**
+  - The time is an exact one from the past, such as a time of birth. The list goes in steps of half an hour. The exact time is not in it. Use instead: [Text input](textinput.md). See it happen: https://kindofui.vercel.app/patterns/timepicker#k-wrong
 - **Use something else when:**
   - People choose a day: [Date picker](datepicker.md)
   - A phone app has room for turning wheels: [Wheel picker](wheelpick.md)

@@ -8,6 +8,8 @@ The page has 12 equal columns with gutters. Blocks span 12, 8, 6, 4 or 3 columns
 
 - **Good for:** Almost any responsive page layout
 - **Watch out:** Tiny components forced onto it
+- **When not to use it:**
+  - The items have different heights and no order. Each row is as high as its highest item, so empty space stays below the others. Use instead: [Masonry grid](masonry.md). See it happen: https://kindofui.vercel.app/patterns/grid12#k-wrong
 - **Use something else when:**
   - The items have different heights and no order: [Masonry grid](masonry.md)
   - The page must feel free and surprising: [Asymmetric / broken grid](asym.md)

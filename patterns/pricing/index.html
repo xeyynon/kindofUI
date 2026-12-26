@@ -47,6 +47,7 @@ body{margin:0;background:var(--k-bg);color:var(--k-fg);font:400 16px/1.6 Figtree
 .k-facts dd{margin:0;color:var(--k-muted);overflow-wrap:anywhere}
 .k-facts ul{margin:0;padding:0 0 0 20px}
 .k-facts li{margin:2px 0}
+.k-facts .k-not{margin:0 0 6px}
 .k-sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
 .k-code,.k-add{margin:0 0 20px}
 .k-ch{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:8px}
@@ -194,6 +195,30 @@ body{margin:0;background:var(--k-bg);color:var(--k-fg);font:400 16px/1.6 Figtree
 @media (min-width:800px){.k-wd figure:nth-of-type(2){margin-inline:-5px}.k-wd figure:nth-of-type(2) figcaption{margin-inline:5px}}
 @media (max-width:360px){.k-wd figure{margin-inline:-16px}.k-wd figcaption{margin-inline:16px}.k-box{border-inline:0;border-radius:0}}
 </style>
+<style>
+.k-page .kw[hidden]{display:none}
+.kw>p{margin:0 0 12px}
+.kw,.k-demo,.kp{scroll-margin-top:12px}
+.kw-bar{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:12px}
+.kw-bar [aria-pressed="true"]{border-color:var(--k-fg);background:var(--k-fg);color:var(--k-bg)}
+.kw-st{box-sizing:border-box;max-width:380px;padding:16px;border:1px solid var(--k-line);border-radius:14px;background:var(--k-surface);font-size:15px;line-height:1.5;overflow-wrap:anywhere}
+.kw .kw-say{min-height:48px;margin:12px 0 0;font-weight:500}
+.kw-st *,.kw-st *::before{box-sizing:border-box}
+.kw-st p{min-width:0;margin:0;padding:0;border:0;list-style:none}
+.kw-st p{margin:0 0 10px}
+.kw-st button{font:inherit;color:inherit}
+.kw-st :focus-visible,.kw-st:focus-visible{outline:2px solid var(--k-accent);outline-offset:2px}
+.kw-box{height:270px;margin:-16px;padding:16px;border-radius:13px;overflow:auto}
+.kw-box:focus-visible{outline-offset:-3px!important}
+.kw-st table{width:100%;border-collapse:collapse;text-align:left}
+.kw-st th,.kw-st td{padding:9px 8px 9px 0;border-bottom:1px solid var(--k-line);font-weight:400;overflow-wrap:normal}
+.kw-st thead th{font-size:14px;color:var(--k-muted)}
+.kw-card{display:grid;gap:2px;margin-bottom:14px;padding-bottom:12px;border:1px solid var(--k-line);border-radius:10px;overflow:hidden}
+.kw-card b,.kw-card span{padding:0 12px}
+.kw-box>.kw-card{padding-top:12px}
+@media (pointer:coarse){.kw-bar .k-btn{min-height:44px}}
+@media (forced-colors:active){.kw-bar [aria-pressed="true"]{forced-color-adjust:none;background:Highlight;color:HighlightText}}
+</style>
 </head>
 <body>
 <div class="k-page">
@@ -215,7 +240,7 @@ body{margin:0;background:var(--k-bg);color:var(--k-fg);font:400 16px/1.6 Figtree
 </div>
 <section class="k-wd" id="k-wd" aria-labelledby="k-wd-h" hidden>
 <h2 class="k-h" id="k-wd-h">At three widths</h2>
-<p>The working demo in three frames. Each frame is a real window, so the width rules of the code act as on a phone, a tablet and a computer.</p>
+<p>The working demo in three frames. Each frame is a real window, so the width rules of the code act as on a phone, a tablet and a computer. The frames also use the <a href="#k-wd-css">CSS for each screen size</a>.</p>
 <fieldset class="k-pick"><legend>Direction</legend><label><input type="radio" name="k-dir" value="ltr" autocomplete="off" checked><span>Left to right</span></label><label><input type="radio" name="k-dir" value="rtl" autocomplete="off"><span>Right to left</span></label></fieldset>
 <p class="k-turn" role="status" hidden>The words stay English. Only the direction changes. The prices do not turn. Each English line keeps its reading order here. On your own page, put English lines in a bdi element for that.</p>
 </section>
@@ -225,9 +250,17 @@ body{margin:0;background:var(--k-bg);color:var(--k-fg);font:400 16px/1.6 Figtree
 <p class="kp-note">Do the task in version A and in version B. The page counts the rupees that you pay today above the price on the plan.</p>
 <div id="kp-box"></div>
 </section>
+<section class="kw" id="k-wrong" aria-labelledby="k-wrong-h" hidden>
+<h2 class="k-h" id="k-wrong-h">See it go wrong</h2>
+<p>People compare many facts of the plans.</p>
+<div class="kw-bar" role="group" aria-label="Version"><button type="button" class="k-btn" aria-pressed="true">Plan cards</button><button type="button" class="k-btn" aria-pressed="false">Table</button></div>
+<div class="kw-st" role="group" tabindex="-1" aria-label="Example"></div>
+<p class="kw-say" role="status"></p>
+</section>
 <dl class="k-facts">
 <div><dt>Good for</dt><dd>A quick comparison of 2 to 5 plans.</dd></div>
 <div><dt>Watch out</dt><dd>More than five plans, or hidden fees, such as a yearly charge that only a monthly price shows.</dd></div>
+<div><dt>When not to use it</dt><dd><p class="k-not">People compare many facts of the plans. The same fact stands in another box for each plan. On a phone, people scroll from plan to plan. Use instead: <a href="/patterns/datatable">Sortable data table</a>. <a class="kw-see" href="/patterns/pricing#k-wrong" aria-label="See it happen: People compare many facts of the plans">See it happen</a></p></dd></div>
 <div><dt>Use something else when</dt><dd><ul><li>People compare many facts across the plans: <a href="/patterns/datatable">Sortable data table</a></li><li>There is only one plan: <a href="/patterns/hero">Hero + sections</a></li></ul></dd></div>
 <div><dt>Compared side by side</dt><dd><a href="/guides/pricing-cards-or-comparison-table">Pricing cards or comparison table?</a></dd></div>
 <div><dt>Make it work for everyone</dt><dd><ul><li>Say with aria-pressed which period is on, monthly or yearly. WCAG 2.2, Name, Role, Value (4.1.2). The demo does this.</li><li>Name the plan in each button, such as &quot;Upgrade to Pro&quot;. WCAG 2.2, Headings and Labels (2.4.6). The demo does this.</li><li>Write &quot;Most popular&quot; as text. A color or a larger card alone does not say it. WCAG 2.2, Use of Color (1.4.1). The demo does this.</li></ul></dd></div>
@@ -304,6 +337,31 @@ Use the kindofui reference code below for the look and behaviour. Adapt it to my
     b.forEach(x =&gt; x.addEventListener('click', () =&gt; { b.forEach(y =&gt; { y.classList.toggle('on', y === x); y.setAttribute('aria-pressed', y === x); }); $$('.s-price [data-m]').forEach(s =&gt; s.textContent = s.dataset[x.dataset.b]); }));
   })();
 });</code></pre></div>
+<details class="k-more" id="k-wd-css"><summary>Add the layout for each screen size</summary>
+<p>The code above shows the demo in a small box. Put this after the CSS, and the demo fills a phone, a tablet or a computer, as in the three frames.</p>
+<div class="k-add"><div class="k-ch"><h3>CSS for each screen size</h3><button type="button" class="k-btn" data-k-copy aria-label="Copy CSS for each screen size">Copy</button></div><pre tabindex="0" role="region" aria-label="CSS for each screen size"><code>/* Phone: the plans stand under each other. Tablet and computer: side by side, to compare them. */
+.s-price { height: auto; gap: 24px; padding: 20px 16px; font-size: 15px; }
+.s-price .bill button { padding: 8px 18px; font-size: 14px; }
+.s-price .tiers { flex-direction: column; align-items: stretch; gap: 16px; }
+.s-price .tr { padding: 20px; }
+.s-price .tr strong { font-size: 32px; }
+.s-price .tr button { margin-top: 4px; padding: 10px 28px; font-size: 15px; }
+.s-price .pop { padding: 26px 20px 20px; }
+.s-price .bd { top: -12px; padding: 3px 12px; font-size: 12px; }
+@media (min-width:700px) {
+  .s-price { padding: 40px 24px 48px; }
+  .s-price .tiers { flex-direction: row; align-items: center; gap: 12px; }
+  .s-price .tr { padding: 28px 12px; }
+  .s-price .pop { padding: 44px 12px; }
+}
+@media (min-width:1100px) {
+  .s-price { gap: 36px; padding: 56px 24px 72px; font-size: 17px; }
+  .s-price .tiers { justify-self: center; gap: 24px; width: 1040px; }
+  .s-price .tr { gap: 10px; padding: 40px 24px; }
+  .s-price .pop { padding: 60px 24px; }
+  .s-price .tr strong { font-size: 48px; }
+}</code></pre></div>
+</details>
 </div>
 <div data-k-fw="React" hidden>
 <div class="k-code"><div class="k-ch"><h3>Install</h3><button type="button" class="k-btn" data-k-copy aria-label="Copy Install">Copy</button></div><pre tabindex="0" role="region" aria-label="Install" class="k-wrap"><code>npx shadcn add https://kindofui.vercel.app/r/react-pricing.json</code></pre></div>
@@ -493,39 +551,7 @@ function rollKeys(stages) {
 window.kuiRolls = rollKeys([st]);
 })();
 </script>
-<script>
-(()=>{
-const get=(s, e=document)=>e.querySelector(s), make=t=>document.createElement(t), root=get('#k-wd'), pick=get('.k-pick', root), note=get('.k-turn', root);
-const code=n=>get(`[data-k-fw="HTML"] pre[aria-label="${n}"]`)?.textContent||'';
-const fonts=[...document.querySelectorAll('link[rel=stylesheet][href*="fonts.g"]')].map(l=>l.outerHTML).join('');
-const rtl=()=>get('input:checked', pick).value==='rtl';
-const lines=S=>{for (const e of S.querySelectorAll('*')) {if (e.closest('bdi,svg,script,style')||get(':scope>bdi', e)) continue;
-const row=/flex|grid/.test(getComputedStyle(e).display), L=[[]];for (const n of e.childNodes) if (n.tagName==='BR'||(row&&n.nodeType!==3)) L.push([]);else L.at(-1).push(n);
-for (const r of L) {while (r.length&&/^[\s←↑→↓▲▾★]*$/.test(r.at(-1).textContent)) r.pop();if (!r.some(n=>n.nodeType===3&&n.data.trim())) continue;
-const a=r[0], z=r.at(-1), at=a.nodeType===3?/^[\s▲★]*/.exec(a.data)[0].length:0;if (z.nodeType===3) z.splitText(z.data.replace(/[\s→↓▾]+$/, '').length);
-if (at) r[0]=a.splitText(at);const b=make('bdi');b.dir='ltr';r[0].before(b);b.append(...r);}}};
-const frames=[320, 768, 1280].map(w=>{
-const fig=make('figure');fig.innerHTML=`<figcaption><span><b>${w} px</b> <span></span></span><button type="button" class="k-btn" aria-pressed="false" aria-label="Full size, ${w} px" hidden>Full size</button></figcaption><div class="k-box" role="group" aria-label="Frame of ${w} px"><div></div></div>`;root.append(fig);
-const box=get('.k-box', fig), fit=box.firstChild, say=get('b+span', fig), full=get('button', fig);let f=null, high=291;
-const size=()=>{const s=Math.min(1, (fig.clientWidth-2)/w), one=s===1||full.ariaPressed==='true', now=one?1:s;
-full.hidden=s===1;say.textContent=one?'at full size':`wide, shown at ${Math.round(s*100)}%`;fit.style.cssText=`width:${w*now}px;height:${Math.ceil(high*now)}px`;
-box.tabIndex=s<1&&one?0:-1;
-if (f) f.style.cssText=`width:${w}px;height:${high}px;transform:scale(${now})`;if (rtl()&&one) box.scrollLeft=w;};
-const load=()=>{const g=f=make('iframe'), turned=rtl();high=291;g.title=`Demo at ${w} px, ${turned?'right to left':'left to right'}`;
-g.srcdoc=`<!doctype html><html lang="en" dir="${turned?'rtl':'ltr'}"><title>Demo</title>${fonts}<style>[data-roll]:focus-visible{outline:2px solid #3557e0;outline-offset:-3px}[dir=rtl] q{direction:ltr;unicode-bidi:isolate;text-align:end}body{margin:0;font:400 16px/1.6 Figtree,system-ui,sans-serif}\n${code('CSS')}</style><body>${code('HTML')}<script>${code('JavaScript')}<\/script></html>`;
-g.onload=()=>{const d=g.contentDocument, S=get('.stage', d);
-d.onclick=e=>{if (e.target.closest('a[href]')) e.preventDefault();};d.onsubmit=()=>false;
-const see=()=>{if (turned) lines(S);if (S.scrollHeight>S.clientHeight+1) S.style.height=S.scrollHeight+S.offsetHeight-S.clientHeight+'px';if (g===f&&S.offsetHeight!==high) {high=S.offsetHeight;size();}};
-if (turned) d.querySelectorAll('[placeholder]').forEach(i=>{i.placeholder+='\u200e';});new g.contentWindow.MutationObserver(see).observe(S, {childList:1, subtree:1, characterData:1, attributes:1});new g.contentWindow.ResizeObserver(see).observe(S);see();d.fonts.ready.then(see);window.kuiRolls?.(S);g.dataset.ready='';};
-fit.replaceChildren(g);size();};
-full.onclick=()=>{full.ariaPressed=full.ariaPressed!=='true';size();};new ResizeObserver(size).observe(fig);size();
-new IntersectionObserver((es, o)=>{if (es.some(x=>x.isIntersecting)) {o.disconnect();load();}}, {rootMargin:'300px 0px'}).observe(fig);
-return ()=>f&&load();
-});
-pick.onchange=()=>{note.hidden=!rtl();frames.forEach(again=>again());};
-root.hidden=false;
-})();
-</script>
+<script src="/patterns/widths.js" defer></script>
 <script>
 (() => {
 /* Count: the amount charged minus the largest amount that the plan showed, both read from the text on the page. No real payment. */
@@ -587,6 +613,32 @@ kp('.kp-bar').addEventListener('click', e => { const b = e.target.closest('butto
 next.addEventListener('click', () => { draw(next.dataset.to); st.focus({ preventScroll: true }); st.scrollIntoView({ block: 'nearest' }); });
 kp('.kp-show').addEventListener('click', () => { why(); draw(goodV); kp('.kp-say').textContent = `This is version ${goodV}, the better one. You can still do the task in both versions.`; kp('.kp-why').focus({ preventScroll: true }); });
 draw('A');
+})();
+</script>
+<script>
+(() => {
+const SCENE = { run(st, bad, H) {
+const F = ['Price', 'Space', 'People', 'Backup', 'Help'], P = [['Basic', '₹199', '50 GB', '1', 'No', 'Email'], ['Family', '₹349', '200 GB', '5', 'Yes', 'Email'], ['School', '₹900', '2 TB', '40', 'Yes', 'Phone']];
+st.innerHTML = `<div class="kw-box" tabindex="0" role="region" aria-label="Plans">${bad ? P.map(p => `<div class="kw-card"><b>${p[0]}</b>${F.map((f, i) => `<span class="${i < 4 ? '' : 'kw-x'}">${f}: ${p[i + 1]}</span>`).join('')}</div>`).join('') : `<table><thead><tr><td></td>${P.map(p => `<th scope="col">${p[0]}</th>`).join('')}</tr></thead><tbody>${F.map((f, i) => `<tr><th scope="row">${f}</th>${P.map(p => `<td class="${i < 4 ? '' : 'kw-x'}">${p[i + 1]}</td>`).join('')}</tr>`).join('')}</tbody></table>`}</div>`;
+return () => { const n = H.vis(H.all('.kw-x'), H.q('.kw-box')); return `The page says who gets help by phone. That line is in view for ${n} of the ${P.length} plans.` + (n < P.length ? ' For each fact, people scroll from plan to plan.' : ' Each fact has one line for all plans.'); };
+} };
+const land = {}, newTab = e => e.ctrlKey || e.metaKey || e.shiftKey, fonts = document.fonts.ready;
+{
+const sec = document.getElementById('k-wrong'), st = sec.querySelector('.kw-st'), line = sec.querySelector('.kw-say'), B = [...sec.querySelectorAll('.kw-bar button')]; let H, say;
+const tell = () => { const t = say?.(); if (t && line.textContent !== t) line.textContent = t; };
+const draw = bad => { H?.stop?.(); st.onclick = st.oninput = null; B.forEach((b, i) => { b.ariaPressed = !i === bad; });
+H = { q: s => st.querySelector(s), all: s => [...st.querySelectorAll(s)], say: tell,
+vis: (list, box = st) => { const b = box.getBoundingClientRect(); return list.filter(e => { const r = e.getBoundingClientRect(); return r.width && r.height && e.checkVisibility() && Math.max(b.top - r.top, r.bottom - b.bottom, b.left - r.left, r.right - b.right) <= 1; }).length; } };
+say = SCENE.run(st, bad, H); tell(); };
+sec.hidden = false; B.forEach((b, i) => b.addEventListener('click', () => draw(!i)));
+let wait = 0; const soon = () => { cancelAnimationFrame(wait); wait = requestAnimationFrame(tell); };
+['click', 'input', 'change', 'submit', 'keyup', 'scroll', 'toggle'].forEach(t => st.addEventListener(t, soon, true)); addEventListener('resize', soon); fonts.then(soon);
+draw(true); land['k-wrong'] = () => { draw(true); return [sec, st]; };
+}
+const go = () => { const f = land[location.hash.slice(1)]; if (!f) return; const [to, st] = f(); let mine = true; ['wheel', 'keydown', 'pointerdown'].forEach(t => addEventListener(t, () => { mine = false; }));
+const move = () => { if (mine) to.scrollIntoView({ behavior: 'instant' }); }, twice = () => { move(); requestAnimationFrame(move); }; move(); if (st) st.focus({ preventScroll: true }); addEventListener('load', twice); fonts.then(twice); };
+go(); addEventListener('hashchange', go);
+document.querySelector('.k-facts').addEventListener('click', e => { if (e.target.href === location.href && !newTab(e)) { e.preventDefault(); go(); } });
 })();
 </script>
 <script>

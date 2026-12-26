@@ -5,8 +5,9 @@ const HELP = `kindofui, build ${BUILD}: find a UI pattern, get its facts and cod
   find "<words>"            the pattern that fits the words, and up to four more
   get <id>                  the facts, keys, sources and code of one pattern
   keys "<control>"          the keys that a control needs: tabs, date picker, a menu that opens from a button
-  check <file or address>   press the keys of the controls on your page
-    --kind <kind>           only this kind (list: check --kinds)
+  check <file or address>   press the keys of the controls on your page, and walk the page with Tab:
+                            the order, the visible focus, controls that Tab never reaches, parts that hold the focus
+    --kind <kind>           only this kind (list: check --kinds); --kind page is only the walk
     --in "<css selector>"   only this part of the page; it must hold the control and what it opens
     --opener "<name>"       the name of the button that opens the dialog or menu
     --json                  the result as JSON
@@ -15,7 +16,8 @@ const HELP = `kindofui, build ${BUILD}: find a UI pattern, get its facts and cod
   mcp                       run as an MCP server on stdin and stdout (takes --browser and --allow-remote)
 
 check presses real keys, and a menu item that it chooses does its work. Use a page with test data.
-Exit codes of check: 0 no fault found, 1 a line that the W3C guide asks for fails, 2 the check could not run or is not complete.`;
+The walk presses only Tab, Shift+Tab and Escape. "please look" marks a place that can be right, and it does not change the exit code.
+Exit codes of check: 0 no fault found, 1 a line that the W3C guide asks for fails or the walk found a clear fault, 2 the check could not run or is not complete.`;
 
 function findText(words, get = id => `${ME} get ${id}`) {
   const f = finder(words), l = f.ids.slice(0, 5).map(id => byId.get(id)); if (!l.length) return { ok: false, text: 'Nothing found. We may not have this. Use other words, for example what the part looks like or what it does.' };
@@ -30,7 +32,7 @@ async function getText(id) {
   catch (_) { return { ok: true, offline: true, text: `The site did not answer, so the code and the sources are missing. These are the short facts in this file (build ${BUILD}).\n\n${shortFacts(p)}` }; }
 }
 const KEY_TO = { ask: k => `keys ${k}`, get: id => `${ME} get ${id}`, before: 'Then press the keys of your page:', check: k => `${ME} check page.html --kind ${k}` };
-const kindsText = () => 'Kinds that check can test:\n' + KIND_LIST.map(k => `  ${k.padEnd(16)} ${kindName(k)}${KINDS[k].lines.every(l => l.rule === 'own') ? ' (our own rules, only with --kind)' : ['button', 'link'].includes(k) ? ' (only with --kind)' : ''}`).join('\n');
+const kindsText = () => 'Kinds that check can test:\n  ' + PAGE_KIND.padEnd(16) + ' The whole page: Tab order, visible focus, controls out of reach, focus traps\n' + KIND_LIST.map(k => `  ${k.padEnd(16)} ${kindName(k)}${KINDS[k].lines.every(l => l.rule === 'own') ? ' (our own rules, only with --kind)' : ['button', 'link'].includes(k) ? ' (only with --kind)' : ''}`).join('\n');
 
 function argsOf(list, flags) { const o = { _: [] }; for (let i = 0; i < list.length; i++) { const a = list[i], m = /^--([a-z-]+)(?:=([\s\S]*))?$/.exec(a); if (!m) { o._.push(a); continue; } const t = flags[m[1]]; if (!t) throw new Stop(`There is no option --${m[1]} for this command.`);
     if (t === 'yes') { if (m[2] !== undefined) throw new Stop(`--${m[1]} takes no value.`); o[m[1]] = true; } else { const v = m[2] !== undefined ? m[2] : list[++i]; if (v === undefined || v === '') throw new Stop(`--${m[1]} needs a value.`); o[m[1]] = v; } } return o; }

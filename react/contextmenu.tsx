@@ -29,7 +29,7 @@ export function ContextMenuList<T extends MenuItem>({ label, items, actions, tex
   const dots = (id?: string) => [...root.current?.querySelectorAll<HTMLElement>('.mo') ?? []].find(b => b.dataset.id === id);
   const choices = () => [...box.current?.querySelectorAll('button') ?? []];
   const close = () => { const back = dots(menu?.id); setMenu(null); back?.focus(); };
-  const under = (id: string, last = false) => { const b = dots(id)?.getBoundingClientRect(); if (b) setMenu({ id, x: b.right - 150, y: b.bottom + 2, last }); };
+  const under = (id: string, last = false) => { const d = dots(id), b = d?.getBoundingClientRect(); if (d && b) setMenu({ id, x: getComputedStyle(d).direction === 'rtl' ? b.left : b.right - 150, y: b.bottom + 2, last }); };
 
   // The menu stays inside the window. A press outside it closes it.
   useEffect(() => {

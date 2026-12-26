@@ -1,0 +1,18 @@
+/* Phone: two columns fit, and people scroll to the next one. Tablet and computer: all columns fit and share the width. */
+.s-cvw { font-size: 15px; }
+.s-cvw .cols { height: 420px; }
+.s-cvw [role=listbox] { flex: 0 0 50%; max-width: none; }
+.s-cvw .inf { flex: 0 0 50%; }
+.s-cvw li { padding-block: 10px; }
+.s-cvw .st { padding: 11px 14px; }
+@media (min-width:700px) {
+  .s-cvw .cols { height: 460px; }
+  .s-cvw [role=listbox],.s-cvw .inf { flex: 1 1 0; }
+}
+@media (min-width:1100px) {
+  .s-cvw { font-size: 16px; }
+  .s-cvw .cols { height: 540px; }
+  .s-cvw [role=listbox] { flex: 0 0 280px; padding: 10px; }
+  .s-cvw .inf { padding: 40px; }
+  .s-cvw .inf svg { width: 88px; height: 108px; }
+}

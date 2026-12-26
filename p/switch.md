@@ -9,6 +9,8 @@ A control with two states, on and off. It acts at once, like a switch on a wall,
 - **Also called:** toggle switch
 - **Good for:** Settings that act at once: light, sound, alerts
 - **Watch out:** Forms with a Save button, and a color as the only sign of on or off
+- **When not to use it:**
+  - The form has a Save button. The switch says On before anything is saved. People who leave then lose the change. Use instead: [Checkbox](checkbox.md). See it happen: https://kindofui.vercel.app/patterns/switch#k-wrong
 - **Use something else when:**
   - The change waits for a Save button: [Checkbox](checkbox.md)
   - The action happens once, such as "Send": [Button](button.md)
