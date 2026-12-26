@@ -9,7 +9,7 @@ const ROOT = path.join(__dirname, '..'), SRC = path.join(ROOT, 'src'), OUT = pat
 const order = fs.readFileSync(path.join(SRC, 'order.txt'), 'utf8').split(/\r?\n/).map(s => s.trim()).filter(s => s && !s.startsWith('#'));
 const listed = new Set(order);
 const walk = d => fs.readdirSync(d, { withFileTypes: true }).flatMap(e => e.isDirectory() ? walk(path.join(d, e.name)) : [path.relative(SRC, path.join(d, e.name)).split(path.sep).join('/')]);
-const stray = walk(SRC).filter(f => f !== 'order.txt' && !listed.has(f) && !/^(pairs|agent|pictures|react|guides|break|widths|wrong)\//.test(f));   // pairs/ and pictures/ are only for scripts/pattern-pages.cjs, agent/ only for scripts/agent-tool.cjs, react/ only for scripts/react.cjs, guides/ only for scripts/guide-pages.cjs, break/, widths/ and wrong/ only for scripts/pattern-pages.cjs
+const stray = walk(SRC).filter(f => f !== 'order.txt' && !listed.has(f) && !/^(pairs|agent|pictures|react|guides|break|widths|wrong|decide)\//.test(f));   // pairs/ and pictures/ are only for scripts/pattern-pages.cjs, agent/ only for scripts/agent-tool.cjs, react/ only for scripts/react.cjs, guides/ only for scripts/guide-pages.cjs, break/, widths/, wrong/ and decide/ only for scripts/pattern-pages.cjs
 const missing = order.filter(f => !fs.existsSync(path.join(SRC, f)));
 const dup = order.filter((f, i) => order.indexOf(f) !== i);
 if (missing.length || stray.length || dup.length) {

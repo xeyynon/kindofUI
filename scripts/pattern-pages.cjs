@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 // Writes one HTML page per pattern, so each pattern has its own address, title and description:
-//   patterns/<id>/index.html, patterns/index.html (the list), patterns/icon.png, patterns/break-it.js, patterns/widths.js, patterns/offline.json, sitemap.xml, robots.txt,
+//   patterns/<id>/index.html, patterns/index.html (the list), patterns/icon.png, patterns/break-it.js, patterns/widths.js, patterns/guide-demos.js, patterns/offline.json, sitemap.xml, robots.txt,
 //   names/index.html (names without a demo, from src/js/25-names-list.js),
 //   guides/ (the comparison pages, made by scripts/guide-pages.cjs from src/guides/),
 //   and the pattern list in README.md between the two pattern-list comments.
@@ -348,6 +348,7 @@ if (!icon) throw new Error('No icon found in src/head.html');
 files['patterns/icon.png'] = Buffer.from(icon[1], 'base64');
 files['patterns/break-it.js'] = cut('break/break-it.js') + '\n';
 files['patterns/widths.js'] = cut('widths/three-widths.js') + '\n';
+files['patterns/guide-demos.js'] = require('./guide-demos.cjs')(data.decisions, { cut, NARROW });
 /* what "Keep offline" saves (src/js/28-offline.js): the pages, and their size in MB */
 const zlib = require('zlib'), saved = { '': fs.readFileSync(path.join(ROOT, 'ui-style-atlas.html'), 'utf8').replace(/\r\n/g, '\n'), 'patterns/': files['patterns/index.html'], 'names/': files['names/index.html'] }, mb = n => +(n / 1e6).toFixed(1);
 Object.keys(GUIDES).forEach(f => { saved[f.replace('index.html', '')] = GUIDES[f]; });
@@ -359,7 +360,7 @@ files['README.md'] = rm.replace(RE, (m, a, b) => a + readmeList() + b);
 
 const same = (f, t) => { const fp = path.join(ROOT, f); return fs.existsSync(fp) && (Buffer.isBuffer(t) ? fs.readFileSync(fp).equals(t) : fs.readFileSync(fp, 'utf8').replace(/\r\n/g, '\n') === t.replace(/\r\n/g, '\n')); };
 const stale = Object.keys(files).filter(f => !same(f, files[f]));
-const dir = path.join(ROOT, 'patterns'), extra = fs.existsSync(dir) ? fs.readdirSync(dir).filter(d => !['index.html', 'icon.png', 'offline.json', 'break-it.js', 'widths.js'].includes(d) && !P.some(p => p.id === d)) : [];
+const dir = path.join(ROOT, 'patterns'), extra = fs.existsSync(dir) ? fs.readdirSync(dir).filter(d => !['index.html', 'icon.png', 'offline.json', 'break-it.js', 'widths.js', 'guide-demos.js'].includes(d) && !P.some(p => p.id === d)) : [];
 const gdir = path.join(ROOT, 'guides'), goneGuides = fs.existsSync(gdir) ? fs.readdirSync(gdir).filter(d => d !== 'index.html' && !guides.all.some(x => x.id === d)) : [];
 /* The tested lines belong to one version of the code. When a demo changes, press its keys again. */
 const KD = JSON.parse(/id="kui-keys">([\s\S]*?)<\/script>/.exec(fs.readFileSync(path.join(ROOT, 'src/data/kui-keys.html'), 'utf8'))[1]), hash = p => require('crypto').createHash('sha256').update(p.code.html + '\n' + p.code.css + '\n' + p.code.js).digest('hex').slice(0, 10);

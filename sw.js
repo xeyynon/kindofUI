@@ -1,7 +1,7 @@
 /* Opens the site without a network. The network always goes first, so a new build wins at once; the saved page is only for a failed request.
    It reads and keeps pages of this site, and the scripts of the "Break it" button and of the three widths. An error page, a file of another site and /_vercel/ are never kept.
    To turn it off for all visitors, see sw-off.js. */
-const PAGES = 'kui-pages', HOME = new URL('/', location).href, TOOLS = ['break-it', 'widths'].map(n => new URL(`/patterns/${n}.js`, location).href);   /* the scripts that a page loads: the "Break it" button and "At three widths" */
+const PAGES = 'kui-pages', HOME = new URL('/', location).href, TOOLS = ['break-it', 'widths', 'guide-demos'].map(n => new URL(`/patterns/${n}.js`, location).href);   /* the scripts that a page loads: the "Break it" button, "At three widths" and the demo of a guide */
 /* one name for each page: /patterns/x, /patterns/x/ and /patterns/x?a=1 are the same page. src/js/28-offline.js uses the same names */
 const nameOf = url => { const u = new URL(url), p = u.pathname.replace(/\/(index|ui-style-atlas)\.html$/, '/'); return u.origin + (p.length > 1 ? p.replace(/\/$/, '') : p); };
 const good = r => r.status === 200 && r.type === 'basic' && !r.redirected && /^text\/html/.test(r.headers.get('content-type'));

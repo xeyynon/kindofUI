@@ -1,0 +1,62 @@
+/* The demo under three guides on the home page. The look of the example (kp-) comes from src/pairs/runner.css and src/pairs/modal.css. */
+.gd{--k-line:var(--line);--k-field:var(--field-line);--k-surface:var(--surface);--k-fg:var(--fg);--k-bg:var(--bg);--k-muted:var(--muted);--k-accent:var(--accent);margin-top:20px;padding-top:16px;border-top:1px solid var(--line)}
+.gd [hidden]{display:none!important}
+.tl-side:has(.gd:not([hidden])){position:static}
+.gd .gd-try{display:grid;gap:12px;min-width:0}
+.gd-try>p{margin:0}
+.gd-task{font-weight:600}
+.gd-say{min-height:48px;font-weight:500}
+.gd-mark{max-width:62ch}
+.gd-mark a{color:inherit;text-underline-offset:3px}
+.gd-again{justify-self:start}
+.gd .kp-st{width:100%;max-width:560px;min-height:0;margin:0}
+.gd .kp-st h3{margin:0 0 8px}
+.gd .kp-st h4{font:600 15px/1.5 var(--body)}
+.gd .kp-st p{margin:0 0 10px}
+.gd .kp-st [role=status]{min-height:24px;margin:8px 0 0}
+.gd .kp-st button{padding:0 14px;border:1px solid var(--field-line);border-radius:8px;background:var(--surface);font-weight:500}
+.gd .kp-st .kp-go{border-color:var(--fg);background:var(--fg);color:var(--surface);font-weight:600}
+.gd .kp-st .kp-undo{padding:0 10px;border:0;text-decoration:underline}
+.gd .kp-st button{overflow-wrap:normal}
+.gd .kp-st button:disabled{border-color:var(--line);color:var(--muted);cursor:not-allowed}
+.gd .kp-st [aria-pressed=true]{background:var(--fg);color:var(--surface)}
+.gd .kp-ask{align-items:stretch;padding:12px}
+.gd .kp-ask>div{align-self:center;max-width:none}
+.gd-win{display:grid;margin:-16px;border-radius:13px;container-type:inline-size}
+.gd .kp-ls button,.gd .gd-ls button,.gd-row button{flex:none}
+.gd .kp-two{flex-wrap:wrap}
+.gd .kp-two button{flex:none;max-width:100%}
+.gd-app,.gd-win>.kp-ask{position:relative;grid-area:1/1;min-width:0}
+.gd-app{min-height:240px;padding:16px}
+.gd-tall .gd-app{min-height:350px}
+.gd .kp-st .gd-f{display:block;margin:0 0 12px;font-weight:500}
+.gd .kp-st .gd-f input{display:block;width:100%;min-height:44px;margin-top:4px;font-weight:400}
+.gd-f input:read-only{background:var(--bg)!important}
+.gd-f input:disabled{color:var(--muted)!important}
+.gd-f [aria-invalid]{border-color:var(--warn)!important}
+.gd .kp-st .gd-err{margin:-6px 0 12px;color:var(--warn);font-size:14px}
+.gd-dl{margin:0 0 12px}
+.gd-dl div{display:flex;justify-content:space-between;gap:12px;padding:8px 0;border-bottom:1px solid var(--line)}
+.gd-dl dt{color:var(--muted)}
+.gd-dl dd{margin:0;font-weight:600}
+.gd .kp-st .gd-ls{margin:0 0 12px}
+.gd-ls li{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:44px;padding:4px 0;border-bottom:1px solid var(--line)}
+.gd .kp-st .gd-ls label{display:flex;align-items:center;gap:10px;flex:1;min-height:36px;margin:0;font-weight:400}
+.gd-ls [type=checkbox]{flex:none;width:20px;height:20px;margin:0;accent-color:var(--fg)}
+.gd .kp-st .gd-row h3{margin:0}
+.gd .kp-st .gd-files{position:relative;height:220px;padding:0 10px 0 2px;overflow:auto}
+.gd-row{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.gd-side{display:grid;gap:16px}
+.gd-side>*{min-width:0}
+.gd-side section{padding-top:12px;border-top:1px solid var(--line)}
+@container (min-width:440px){.gd-side.gd-two{grid-template-columns:1fr 1fr}.gd-side section{padding:0 0 0 16px;border:0;border-left:1px solid var(--line)}.gd-cols{display:grid;grid-template-columns:1fr 1fr;gap:0 16px}}
+.gd-scroll{height:176px;padding:2px 10px 0 2px;overflow:auto}
+.gd .kp-st .gd-url{margin:0 0 16px;padding:7px 12px;border:1px solid var(--line);border-radius:8px;background:var(--bg);font-size:14px}
+.gd .kp-st .gd-url+.gd-win{margin:0 -16px}
+.gd-url+.gd-win .kp-ask{border-radius:0}
+.gd-far{padding-top:16px;border-top:1px solid var(--line)}
+.gd-far>div{margin-top:12px}
+.gd .kp-st .gd-far p{margin:0}
+.gd-acts,.gd-move{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-bottom:12px}
+.gd .kp-st .gd-move h4{flex-basis:100%}
+.gd-move:empty{display:none}

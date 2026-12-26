@@ -1,0 +1,103 @@
+/* The scenes of src/decide/table.js. Key: the guide, then the replies that lead to the situation.
+   A scene draws one choice c in st. It returns say(): a sentence that counts what is on the screen now, so that no sentence can claim a loss that is not there.
+   H.q and H.all find parts, H.n is the number of presses, H.clear(list) counts the parts that people can see in full, H.after waits and stops with the scene.
+   Names, files and prices are examples. The mailbox is the one of "Try both versions" on the page of the dialog: src/pairs/modal.js. */
+const many = (n, one, more) => `${n} ${n === 1 ? one : more || one + 's'}`;
+const field = (name, label, value = '', more = '') => `<label class="gd-f">${label}<input name="${name}" value="${value}" autocomplete="off"${more}></label>`;
+const btn = (what, text, main) => `<button type="button" data-do="${what}"${main ? ' class="kp-go"' : ''}>${text}</button>`;
+/* on(what, act): a press on a button with that name. It works for parts that come later too */
+const app = (st, html) => { st.innerHTML = `<div class="gd-win"><div class="gd-app">${html}</div></div>`; const win = st.firstChild, main = win.firstChild, acts = {};
+  win.addEventListener('click', e => { const b = e.target.closest('[data-do]'); if (b && acts[b.dataset.do]) acts[b.dataset.do](b); });
+  win.addEventListener('submit', e => { e.preventDefault(); if (acts.submit) acts.submit(e.target); });
+  const X = { main, on: (what, act) => { acts[what] = act; return X; }, open: null,
+    focus: s => { const x = win.querySelector(s); if (x) x.focus({ preventScroll: true }); },
+    /* a dialog over this part of the page. The dark area and Escape close it */
+    dialog(name, html, shut) { const d = document.createElement('div'), from = document.activeElement; d.className = 'kp-ask'; d.innerHTML = `<div role="dialog" aria-modal="true" aria-label="${name}"><h3>${name}</h3>${html}</div>`; main.inert = true; win.append(d);
+      const close = () => { if (!d.isConnected) return; d.remove(); main.inert = false; X.open = null; if (from && from.isConnected) from.focus({ preventScroll: true }); if (shut) shut(); };
+      d.addEventListener('click', e => { if (e.target === d) close(); }); d.addEventListener('keydown', e => { if (e.key === 'Escape') { e.preventDefault(); close(); } });
+      X.open = close; d.querySelector('input,button').focus({ preventScroll: true }); } };
+  return X; };
+const two = (a, b) => `<div class="kp-two">${a}${b}</div>`;
+
+const SCENES = {
+  confirm: {
+    0(st, c, H) { PAIR.run(st, c === 'ask', () => {});
+      return () => { const n = 3 - H.all('.kp-ls .kp-sub').filter(x => x.textContent.startsWith('Advert')).length;
+        return H.n ? `${n} of 3 adverts deleted with ${many(H.n, 'press', 'presses')}.` + (n === 3 && H.n > 3 && c === 'ask' ? ` ${H.n - 3} of them only answered the question.` : '') : 'Nothing is deleted yet.'; }; },
+    10(st, c, H) { let files = 24, was = 0;
+      const X = app(st, ''), draw = () => { X.main.innerHTML = files ? `<h3>Northwind</h3><p class="kp-sub">Workspace settings</p><dl class="gd-dl"><div><dt>Files</dt><dd>${files}</dd></div><div><dt>Members</dt><dd>3</dd></div></dl>${btn('del', 'Delete workspace')}` : `<h3 tabindex="-1">Your workspaces</h3><p>You have no workspaces.</p><p class="gd-note" role="status"></p>`; };
+      const wipe = () => { was = files; files = 0; draw(); X.focus('h3'); if (c === 'ask') return; X.main.querySelector('.gd-note').innerHTML = 'Northwind is deleted. ' + btn('undo', 'Undo');
+        H.after(4000, () => { const p = H.q('.gd-note'); if (!p) return; const had = p.contains(document.activeElement); p.remove(); if (had) X.focus('h3'); }); };
+      X.on('del', () => c === 'ask' ? X.dialog('Delete Northwind and its 24 files?', '<p>Nobody can bring them back.</p>' + two(btn('no', 'Cancel'), btn('yes', 'Delete 24 files', 1))) : wipe()).on('no', () => X.open()).on('yes', () => { X.open(); wipe(); }).on('undo', () => { files = was; draw(); X.focus('button'); });
+      draw(); return () => files ? X.open ? 'Nothing is deleted yet. The question names the 24 files.' : `All ${files} files are there.` : H.q('[data-do=undo]') ? 'All 24 files are gone. The message with Undo stays for 4 seconds.'
+        : c === 'ask' ? '0 of 24 files are left. The question said so before the press.' : '0 of 24 files are left. The message is gone, and no button brings them back.'; },
+    11(st, c, H) { let L = ['blue raincoat', 'umbrella', 'rubber boots', 'wool socks'], done = '';
+      const X = app(st, `<form>${field('q', 'Search the shop')}</form><div class="gd-old"></div>`), draw = () => { X.main.querySelector('.gd-old').innerHTML = (L.length ? `<div class="gd-row"><h3>Recent searches</h3>${btn('clear', 'Clear')}</div><ul class="gd-ls">${L.map(x => `<li>${x}</li>`).join('')}</ul>` : '') + `<p role="status">${done}</p>`; };
+      const wipe = () => { done = `${many(L.length, 'search', 'searches')} cleared.`; L = []; draw(); X.focus('input'); };
+      X.on('submit', f => { const v = f.q.value.trim().replace(/[<&]/g, ''); if (!v) return; L = [v, ...L].slice(0, 6); f.q.value = done = ''; draw(); })
+        .on('clear', () => c === 'ask' ? X.dialog(`Clear ${many(L.length, 'search', 'searches')}?`, '<p>This removes the list from this device.</p>' + two(btn('no', 'Cancel'), btn('yes', 'Clear', 1))) : wipe()).on('no', () => X.open()).on('yes', () => { X.open(); wipe(); });
+      draw(); return () => !H.n ? `The list has ${many(L.length, 'old search', 'old searches')}.` : `${many(H.n, 'press', 'presses')}, and ${many(L.length, 'search is', 'searches are')} left.` + (c === 'ask' ? L.length ? ' The question stops people for a list that they can fill again.' : ' One press only answered the question.' : ''); }
+  },
+  modalpage: {
+    0(st, c, H) { const D = { paid: '', day: '' }; let open = 0, sent = '';
+      const facts = '<h3>Order 2048</h3><dl class="gd-dl"><div><dt>Paid</dt><dd>₹2,400</dd></div><div><dt>Delivered</dt><dd>12 March</dd></div><div><dt>Size</dt><dd>M</dd></div></dl><p class="gd-ask">Asha asks: How much did I pay, and when did it come?</p>';
+      const form = () => `<form>${field('paid', 'Amount paid', D.paid)}${field('day', 'Delivery day', D.day)}${two(btn('back', c === 'page' ? 'Back to the order' : 'Close'), '<button class="kp-go">Send</button>')}</form>`;
+      const X = app(st, ''), draw = on => { X.main.innerHTML = c === 'page' && on ? '<h3>Answer Asha</h3>' + form() : `<div class="gd-side${c === 'panel' && on ? ' gd-two' : ''}"><div>${facts}${c === 'panel' && on ? '' : btn('go', 'Answer')}<p role="status">${sent}</p></div>${c === 'panel' && on ? `<section aria-label="Answer Asha"><h4>Answer Asha</h4>${form()}</section>` : ''}</div>`; };
+      X.on('go', () => { open++; sent = ''; if (c === 'modal') { H.q('.gd-app [role=status]').textContent = ''; X.dialog('Answer Asha', form()); } else { draw(1); X.focus('input'); } })
+        .on('back', () => { if (c === 'modal') X.open(); else { draw(); X.focus('[data-do=go]'); } })
+        .on('submit', () => { const ok = D.paid.replace(/\D/g, '') === '2400' && /(^|\D)12(\D|$)/.test(D.day); sent = ok ? 'Sent. Both facts are right.' : 'Sent, but a fact is wrong or missing.'; if (X.open) X.open(); draw(); X.focus('[data-do=go]'); });
+      st.firstChild.addEventListener('input', e => { D[e.target.name] = e.target.value; });
+      draw(); return () => H.q('form') ? `${H.clear(H.all('.gd-dl dd'))} of 3 facts are in view while you write.` + (open > 1 ? ` You opened the form ${open} times.` : '') : sent ? `You opened the form ${many(open, 'time')} for one answer.` : 'All facts are in view. Press Answer.'; },
+    10(st, c, H) { const Q = [['name', 'Full name'], ['mail', 'Email'], ['tel', 'Phone'], ['work', 'Employer'], ['pay', 'Income each month'], ['day', 'Day to move in']]; let D = { name: 'Asha Rao', mail: 'asha@example.com', tel: '020 5550 0142', work: 'City Library' }, lost = 0, sent = false;
+      const form = () => `<form><div class="${c === 'page' ? 'gd-cols' : 'gd-scroll'}">${Q.map(([k, l]) => field(k, l, D[k])).join('')}</div>${two(btn('back', c === 'page' ? 'Back to the flat' : 'Close'), '<button class="kp-go">Send</button>')}</form>`, flat = '<h3>Flat in Mill Lane</h3><p>Two rooms and a balcony, ₹18,000 a month.</p>';
+      const X = app(st, ''), filled = () => Q.filter(([k]) => D[k]).length, draw = on => { X.main.innerHTML = c === 'page' && on ? '<h3>Apply for the flat</h3>' + form() : `<div class="gd-side${c === 'panel' && on ? ' gd-two' : ''}"><div>${flat}${on ? '' : btn('go', 'Apply')}</div>${c === 'panel' && on ? `<section aria-label="Apply for the flat"><h4>Apply for the flat</h4>${form()}</section>` : ''}</div>`; };
+      if (c === 'modal') st.firstChild.classList.add('gd-tall');
+      X.on('go', () => { sent = false; if (c === 'modal') X.dialog('Apply for the flat', form(), () => { if (!sent) { lost = filled(); D = {}; } }); else { draw(1); X.focus('input'); } })
+        .on('back', () => { if (c === 'modal') X.open(); else { draw(); X.focus('[data-do=go]'); } }).on('submit', () => { sent = true; if (X.open) X.open(); draw(); X.focus('[data-do=go]'); });
+      st.firstChild.addEventListener('input', e => { D[e.target.name] = e.target.value; });
+      draw(); return () => { if (sent) return `Sent with ${filled()} of 6 answers.`; if (!H.q('form')) return lost ? `The dialog closed. ${many(lost, 'answer is', 'answers are')} gone.` : `${many(filled(), 'answer is', 'answers are')} ready. Press Apply.`;
+        const n = H.clear(H.all('.gd-f')); return c === 'page' ? `${n} of 6 questions are open on the page, with ${many(filled(), 'answer')}. A press beside the form closes nothing.` : `${n} of 6 questions fit in the ${c === 'modal' ? 'dialog' : 'panel'}, and ${many(filled(), 'answer is', 'answers are')} filled in.`; }; },
+    110(st, c, H) { const R = [['attic', 'Attic room', '₹900', 'A small room under the roof, with one bed.'], ['garden', 'Garden room', '₹1,450', 'A door to the garden, and two beds.'], ['harbour', 'Harbour room', '₹2,200', 'A balcony with a view of the boats.']]; let at = null, far = '';
+      const HOME = 'rooms.example/list', url = () => c === 'page' && at ? 'rooms.example/' + at[0] : HOME, one = r => `<p>${r[2]} a night. ${r[3]}</p>`, list = `<h3>Rooms</h3><ul class="gd-ls">${R.map((r, i) => `<li><span>${r[1]}</span><button type="button" data-do="open" data-i="${i}" aria-label="Open ${r[1]}">Open</button></li>`).join('')}</ul>`;
+      const X = app(st, ''), bar = document.createElement('p'), foot = document.createElement('div'); bar.className = 'gd-url'; foot.className = 'gd-far'; st.prepend(bar); st.append(foot);
+      const draw = () => { bar.textContent = url(); if (c !== 'modal') X.main.innerHTML = at && c === 'page' ? `<h3 tabindex="-1">${at[1]}</h3>${one(at)}${btn('back', 'Back to all rooms')}` : `<div class="gd-side${at ? ' gd-two' : ''}"><div>${list}</div>${at ? `<section aria-label="${at[1]}"><h4 tabindex="-1">${at[1]}</h4>${one(at)}${btn('back', 'Close')}</section>` : ''}</div>`; };
+      X.on('open', b => { at = R[b.dataset.i]; far = ''; tail(); draw(); if (c === 'modal') X.dialog(at[1], one(at) + btn('back', 'Close'), () => { at = null; }); else X.focus('[tabindex="-1"]'); }).on('back', () => { if (c === 'modal') return X.open(); const i = R.indexOf(at); at = null; draw(); X.focus(`[data-i="${i}"]`); });
+      /* what the other phone shows comes only from the address */
+      const tail = () => { const r = R.find(x => far === 'rooms.example/' + x[0]); foot.innerHTML = '<button type="button">Send the link to Ravi</button>' + (far ? `<div><p class="kp-sub">Ravi opens ${far}</p><h4>${r ? r[1] : 'Rooms'}</h4>${r ? one(r) : `<p>${R.map(x => x[1]).join(', ')}</p>`}</div>` : ''); foot.firstChild.addEventListener('click', () => { far = url(); tail(); foot.firstChild.focus({ preventScroll: true }); }); };
+      if (c === 'modal') X.main.innerHTML = list; draw(); tail(); return () => { const you = at ? at[1] : 'the list', his = H.q('.gd-far h4'); return his ? `You see ${you}. Ravi sees ${his.textContent === 'Rooms' ? 'the list' : his.textContent}.` : at ? `You see ${you}. The address is ${bar.textContent}.` : 'Three rooms are in the list.'; }; },
+    111(st, c, H) { const L = Array.from({ length: 24 }, (_, i) => 'Invoice ' + String(i + 1).padStart(2, '0')), old = [...L]; let at = -1, last = 16, lost = 0, saved = false;
+      const form = () => `<form>${field('name', 'New name of ' + old[at], L[at])}${two(btn('back', 'Cancel'), '<button class="kp-go">Save</button>')}</form>`, row = (n, i) => `<li><span>${n}</span><button type="button" data-do="go" data-i="${i}" aria-label="Rename ${n}">Rename</button></li>`;
+      const X = app(st, ''), box = () => X.main.querySelector('.gd-files'), draw = keep => { const y = box() && box().scrollTop; X.main.innerHTML = c === 'page' && at >= 0 ? '<h3>Rename a file</h3>' + form() : `<div class="gd-side${c === 'panel' && at >= 0 ? ' gd-two' : ''}"><div><h3>Invoices</h3><ul class="gd-ls gd-files" tabindex="0" aria-label="Invoices">${L.map(row).join('')}</ul></div>${c === 'panel' && at >= 0 ? `<section aria-label="Rename a file"><h4>Rename a file</h4>${form()}</section>` : ''}</div>`; if (keep && y && box()) box().scrollTop = y; };
+      const typed = () => { const i = H.q('[name=name]'); return i && i.value.trim(); }, back = () => { if (X.open) return X.open(); at = -1; draw(c === 'panel'); if (c === 'page') X.focus('.gd-files'); else X.focus(`[data-i="${last}"]`); };
+      X.on('go', b => { if (c === 'panel' && at >= 0 && typed() !== L[at]) lost++; at = last = +b.dataset.i; saved = false; if (c === 'modal') X.dialog('Rename a file', form(), () => { at = -1; }); else { draw(1); X.focus('input'); } }).on('back', back)
+        .on('submit', () => { const v = typed().replace(/[<&"]/g, ''), i = at; if (v) L[i] = v; saved = true; back(); if (c === 'modal') { const li = H.all('.gd-files li')[i]; li.outerHTML = row(L[i], i); X.focus(`[data-i="${i}"]`); } });
+      draw(); const li = H.all('.gd-files li')[14]; box().scrollTop = li.offsetTop - box().offsetTop;
+      return () => { const b = box(), r = b && H.all('.gd-files li')[last], see = r && H.clear([r], b);
+        return c === 'page' ? !b ? 'The list is gone while you type.' : saved ? `The name is saved. The list is at the top again, and the file is ${see ? 'in' : 'out of'} view.` : 'The list is open at Invoice 17.'
+          : c === 'panel' ? lost ? `${many(lost, 'new name is', 'new names are')} lost. The other file took the panel.` : at >= 0 ? `The panel waits for ${old[at]}. Type a name, then press Rename on another file.` : saved ? 'The name is saved.' : 'The list is open at Invoice 17.'
+            : X.open ? `The list waits until you save or cancel the name of ${old[at]}.` : saved ? `The name is saved, and the file is ${see ? 'still in' : 'out of'} view.` : 'The list is open at Invoice 17.'; }; }
+  },
+  hide: {
+    0(st, c, H) { let sent = false; const good = () => /^\S+@\S+\.\S+$/.test(H.q('[name=mail]').value.trim());
+      const X = app(st, `<h3>Write to the clinic</h3><form novalidate>${field('name', 'Name', 'Asha Rao')}${field('mail', 'Email', 'asha@studio', ' aria-describedby="gd-e"')}<p class="gd-err" id="gd-e" hidden>Write the full address, like name@example.com.</p>${field('text', 'Message', 'Can I come on Tuesday?')}<button class="kp-go">Send</button><p role="status"></p></form>`), go = H.q('.kp-go'), err = H.q('.gd-err'), mail = H.q('[name=mail]');
+      const mark = on => { err.hidden = !on; if (on) mail.setAttribute('aria-invalid', 'true'); else mail.removeAttribute('aria-invalid'); }, sync = () => { if (c === 'disable') go.disabled = !good(); if (c === 'hide') go.hidden = !good(); if (good()) mark(false); };
+      X.on('submit', () => { if (c !== 'use' && !good()) return; if (!good()) { mark(true); mail.focus({ preventScroll: true }); return; } sent = true; H.q('[role=status]').textContent = 'Your message is sent.'; });
+      st.firstChild.addEventListener('input', () => { sent = false; H.q('[role=status]').textContent = ''; sync(); });
+      sync(); return () => { const n = H.all('.gd-err').filter(x => !x.hidden).length; return sent ? 'Sent.' : n ? '1 message says what is wrong, and the field has the focus.' : good() || c === 'use' ? 'The button works. Press Send.' : c === 'hide' ? 'All 3 fields have text. There is no Send button, and no message says why.' : 'All 3 fields have text. Send does not work, and no message says why.'; }; },
+    10(st, c, H) { let sent = null;
+      const X = app(st, `<h3>Your details</h3><form>${c === 'hide' ? '' : field('number', 'Customer number', 'KF 2048 71', c === 'use' ? ' readonly' : ' disabled')}${field('phone', 'Phone', '020 5550 0142')}<button class="kp-go">Save</button><p role="status"></p></form>`);
+      X.on('submit', f => { sent = [...new FormData(f).keys()]; H.q('[role=status]').textContent = 'Saved.'; });
+      return () => { const n = H.q('[name=number]'); return sent ? sent.includes('number') ? 'The form sent the phone and the customer number.' : 'The form sent the phone only. The customer number did not go with it.' : !n ? 'The customer number is not on the page.' : n.disabled ? 'The number is in view, but the Tab key jumps over it.' : 'The number is in view. People can reach it, select it and copy it.'; }; },
+    110(st, c, H) { let L = ['Budget', 'Floor plan', 'Guest list'], step = false, note = '';
+      const X = app(st, '<h3>Files</h3><ul class="gd-ls"></ul><div class="gd-move"></div><p role="status"></p>'), sel = () => H.all('.gd-ls :checked').map(x => x.value), list = () => { H.q('.gd-ls').innerHTML = L.map(f => `<li><label><input type="checkbox" value="${f}"> ${f}</label></li>`).join(''); };
+      const draw = () => { const n = sel().length, off = c === 'disable' && !n; H.q('.gd-move').innerHTML = step ? `<h4>Move to</h4>${btn('to', 'Reports')} ${btn('to', 'Archive')}` : c === 'hide' && !n ? '' : `<button type="button" data-do="move"${off ? ' disabled aria-describedby="gd-w"' : ''}>Move</button>${off ? ' <span id="gd-w">Select a file first</span>' : ''}`; H.q('[role=status]').textContent = note; };
+      X.on('move', () => { step = true; note = ''; draw(); X.focus('[data-do=to]'); }).on('to', b => { const s = sel(); step = false; L = L.filter(f => !s.includes(f)); if (!L.length) L = [...s]; list(); note = s.length ? `${many(s.length, 'file')} moved to ${b.textContent}.` : 'No file moved. Select a file first.'; draw(); X.focus('.gd-ls input'); });
+      st.firstChild.addEventListener('change', () => { note = ''; draw(); });
+      list(); draw(); return () => { const n = sel().length, b = H.q('[data-do=move]'); return note.startsWith('No') ? `${many(H.n, 'press', 'presses')}, and 0 files moved.` : note ? 'The files are in the new folder.' : step ? `Move wants a folder now. ${many(n, 'file is', 'files are')} selected.` : !b ? 'No Move button is in view, and nothing says that files can move.' : b.disabled ? 'Move is in its place, and the words next to it say what to do.' : `${many(n, 'file is', 'files are')} selected. Move works.`; }; },
+    111(st, c, H) { let tries = 0, follow = false, people = false, note = '';
+      const X = app(st, ''), draw = () => { X.main.innerHTML = `<h3>Northwind</h3><p class="kp-sub">You are a guest in this project.</p><div class="gd-acts"><button type="button" data-do="follow" aria-pressed="${follow}">Follow</button><button type="button" data-do="people" aria-expanded="${people}">Members</button>${c === 'hide' ? '' : `<button type="button" data-do="del"${c === 'disable' ? ' disabled' : ''}>Delete project</button>`}</div>${people ? '<p>Maya Iyer, owner. Ravi Menon, editor.</p>' : ''}<p role="status">${note}</p>`; };
+      X.on('follow', () => { follow = !follow; note = follow ? 'You get the news of this project.' : ''; draw(); X.focus('[data-do=follow]'); }).on('people', () => { people = !people; draw(); X.focus('[data-do=people]'); })
+        .on('del', () => X.dialog('Delete Northwind?', '<p>This removes the project for everyone.</p>' + two(btn('no', 'Cancel'), btn('yes', 'Delete', 1)))).on('no', () => X.open()).on('yes', () => { X.open(); tries++; note = 'You cannot delete this project. Only the owner can.'; draw(); X.focus('[data-do=del]'); });
+      draw(); return () => { const B = H.all('.gd-acts button'), off = B.filter(b => b.disabled).length; return tries ? `${many(tries, 'try', 'tries')} to delete, and the project is still there.` : off ? `${off} of ${B.length} buttons never works for a guest, and nothing says why.` : c === 'use' ? `${B.length} buttons look as if they work. Press Delete project.` : `Both of the ${B.length} buttons work for a guest.`; }; }
+  }
+};

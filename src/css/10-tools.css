@@ -97,6 +97,9 @@
 .tl-answer .tl-loss{margin-top:12px}
 .tl-answer .tl-near{margin-top:12px}
 .tl-near a{color:inherit;text-underline-offset:3px}
+.tl-answer .tl-from{margin-top:12px}
+.tl-cite{color:inherit;text-decoration:underline;text-decoration-color:var(--field-line);text-underline-offset:3px}
+@media (hover:hover){.tl-cite:hover{text-decoration-color:currentColor}}
 @media (min-width:901px){
   .tl-which:not([hidden]){display:grid;grid-template-columns:minmax(260px,320px) minmax(0,1fr);gap:0 32px;align-items:start}
   .tl-which .tl-guides>summary{display:none}

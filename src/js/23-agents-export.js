@@ -20,7 +20,7 @@ window.kindofui = {
       if (pairNote(a.id)) o.compareNote = pairNote(a.id); o.prompt = promptFor(a); o.code = split(codeFor($('.stage', a))); return o;
     });
     const tools = ($('#tools') || {})._agent || {}, cmp = ($('#compare') || {})._agent || {};
-    const tree = n => n.q ? { question: n.q, answers: n.a.map(([label, next]) => ({ label, then: tree(next) })) } : { use: n.pick, why: n.why, pattern: n.id || null, ...(n.near && { closestPattern: n.near }), other: n.alt || null, ifYouPickTheOther: n.loss || null, pickTheOtherIf: n.when || null };
+    const tree = n => n.q ? { question: n.q, answers: n.a.map(([label, next]) => ({ label, then: tree(next) })) } : { use: n.pick, why: n.why, pattern: n.id || null, ...(n.near && { closestPattern: n.near }), other: n.alt || null, ifYouPickTheOther: n.loss || null, pickTheOtherIf: n.when || null, sources: n.src.map(s => ({ name: s.name, url: s.url })) };
     return {
       name: 'kindofui', url: 'https://kindofui.vercel.app/', build: this.build, baseline: { source: 'web-features', version: BL.version || null, released: BL.released || null }, patterns,
       decisions: (tools.topics || []).map(([id, title, node]) => ({ id, title, start: tree(node) })),

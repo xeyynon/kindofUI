@@ -24085,7 +24085,8 @@
           "pattern": "modal",
           "other": "a toast",
           "ifYouPickTheOther": "The toast goes away before people decide. Something important happens, or does not happen, and nobody chose it.",
-          "pickTheOtherIf": "people can undo the action, so that you do not need to ask."
+          "pickTheOtherIf": "people can undo the action, so that you do not need to ask.",
+          "sources": []
          }
         },
         {
@@ -24096,7 +24097,8 @@
           "pattern": "sidebar",
           "other": "a modal dialog",
           "ifYouPickTheOther": "The dialog covers the page that people need for their answers.",
-          "pickTheOtherIf": "the form has only one or two fields."
+          "pickTheOtherIf": "the form has only one or two fields.",
+          "sources": []
          }
         }
        ]
@@ -24115,7 +24117,8 @@
           "pattern": "modal",
           "other": "a modal dialog",
           "ifYouPickTheOther": "People must close a window after every small action. They soon close it and do not read it.",
-          "pickTheOtherIf": "people must answer before they can continue."
+          "pickTheOtherIf": "people must answer before they can continue.",
+          "sources": []
          }
         },
         {
@@ -24136,7 +24139,8 @@
                 "pattern": "tooltip",
                 "other": "a tooltip",
                 "ifYouPickTheOther": "The tooltip can close when the pointer moves to the link inside it. On a touch screen it may not open.",
-                "pickTheOtherIf": "it holds only a few words, and people click nothing in it."
+                "pickTheOtherIf": "it holds only a few words, and people click nothing in it.",
+                "sources": []
                }
               },
               {
@@ -24147,7 +24151,8 @@
                 "pattern": "tooltip",
                 "other": "a popover",
                 "ifYouPickTheOther": "People must click to read two words. Then they must click again to close the panel.",
-                "pickTheOtherIf": "the content has a link, a button or more than one line."
+                "pickTheOtherIf": "the content has a link, a button or more than one line.",
+                "sources": []
                }
               }
              ]
@@ -24161,7 +24166,8 @@
              "pattern": "errors",
              "other": "a toast",
              "ifYouPickTheOther": "The message goes away while the problem is still there. People cannot read it again.",
-             "pickTheOtherIf": "nothing is wrong, and people do not have to do anything."
+             "pickTheOtherIf": "nothing is wrong, and people do not have to do anything.",
+             "sources": []
             }
            }
           ]
@@ -24187,7 +24193,8 @@
        "pattern": "stepper",
        "other": "tabs",
        "ifYouPickTheOther": "People can open the last part first. They learn about the missing part only at the end.",
-       "pickTheOtherIf": "people can complete the parts in any order."
+       "pickTheOtherIf": "people can complete the parts in any order.",
+       "sources": []
       }
      },
      {
@@ -24203,7 +24210,8 @@
           "pattern": "accordion",
           "other": "tabs",
           "ifYouPickTheOther": "Only one part shows at a time. People must remember what they saw on the other tab.",
-          "pickTheOtherIf": "people read one part at a time on a wide screen."
+          "pickTheOtherIf": "people read one part at a time on a wide screen.",
+          "sources": []
          }
         },
         {
@@ -24219,7 +24227,8 @@
              "pattern": "tabs",
              "other": "tabs",
              "ifYouPickTheOther": "People expect new content behind each tab. They check every tab for items that they think they missed.",
-             "pickTheOtherIf": "each part has its own content."
+             "pickTheOtherIf": "each part has its own content.",
+             "sources": []
             }
            },
            {
@@ -24230,7 +24239,8 @@
              "pattern": "tabs",
              "other": "an accordion",
              "ifYouPickTheOther": "An open section pushes the other headings down the page. People must scroll to find the next one.",
-             "pickTheOtherIf": "people compare two parts, or most of them use phones."
+             "pickTheOtherIf": "people compare two parts, or most of them use phones.",
+             "sources": []
             }
            }
           ]
@@ -24256,7 +24266,8 @@
        "pattern": "infinite",
        "other": "infinite scroll",
        "ifYouPickTheOther": "People see an item, leave the page and cannot find the item again. They have no page number to return to.",
-       "pickTheOtherIf": "people browse with no goal."
+       "pickTheOtherIf": "people browse with no goal.",
+       "sources": []
       }
      },
      {
@@ -24272,7 +24283,8 @@
           "pattern": "infinite",
           "other": "pagination",
           "ifYouPickTheOther": "Each page ends with a stop. People must find the Next button before they see one more photo.",
-          "pickTheOtherIf": "people look for one item or want to return to it."
+          "pickTheOtherIf": "people look for one item or want to return to it.",
+          "sources": []
          }
         },
         {
@@ -24284,7 +24296,8 @@
           "closestPattern": "infinite",
           "other": "infinite scroll",
           "ifYouPickTheOther": "New items push the footer away each time that people get near it.",
-          "pickTheOtherIf": "the page is a casual feed, and people need nothing in the footer."
+          "pickTheOtherIf": "the page is a casual feed, and people need nothing in the footer.",
+          "sources": []
          }
         }
        ]
@@ -24312,7 +24325,8 @@
           "pattern": "tabbar",
           "other": "a hamburger menu",
           "ifYouPickTheOther": "The sections are out of sight. People who do not open the menu do not know that the sections exist.",
-          "pickTheOtherIf": "there are more than five sections, or people change section rarely."
+          "pickTheOtherIf": "there are more than five sections, or people change section rarely.",
+          "sources": []
          }
         },
         {
@@ -24328,7 +24342,13 @@
              "pattern": "fab",
              "other": "a hamburger menu",
              "ifYouPickTheOther": "The most common action needs two taps. People must also know that it is in the menu.",
-             "pickTheOtherIf": "no action is more common than the others."
+             "pickTheOtherIf": "no action is more common than the others.",
+             "sources": [
+              {
+               "name": "Material Design, FAB menus",
+               "url": "https://github.com/material-components/material-components-android/blob/master/docs/components/FloatingActionButtonMenu.md"
+              }
+             ]
             }
            },
            {
@@ -24339,7 +24359,13 @@
              "pattern": "hamburger",
              "other": "a bottom tab bar",
              "ifYouPickTheOther": "The bar fills part of a small screen with links that people rarely use.",
-             "pickTheOtherIf": "people change between three to five sections often."
+             "pickTheOtherIf": "people change between three to five sections often.",
+             "sources": [
+              {
+               "name": "NN/g on hidden navigation (2016)",
+               "url": "https://www.nngroup.com/articles/hamburger-menus/"
+              }
+             ]
             }
            }
           ]
@@ -24366,7 +24392,8 @@
              "pattern": "mega",
              "other": "a short top navbar",
              "ifYouPickTheOther": "People must guess which word leads to their category. They open page after page to find it.",
-             "pickTheOtherIf": "all the links fit on one line."
+             "pickTheOtherIf": "all the links fit on one line.",
+             "sources": []
             }
            },
            {
@@ -24377,7 +24404,8 @@
              "pattern": "stickynav",
              "other": "a mega menu",
              "ifYouPickTheOther": "A large panel covers the page to show only a few links.",
-             "pickTheOtherIf": "the site has hundreds of categories in clear groups."
+             "pickTheOtherIf": "the site has hundreds of categories in clear groups.",
+             "sources": []
             }
            }
           ]
@@ -24396,7 +24424,8 @@
              "pattern": "sidebar",
              "other": "a navigation rail",
              "ifYouPickTheOther": "A narrow bar has no room for sections inside sections. People open one icon after another to find a page.",
-             "pickTheOtherIf": "the app has three to seven places to go and no nested sections."
+             "pickTheOtherIf": "the app has three to seven places to go and no nested sections.",
+             "sources": []
             }
            },
            {
@@ -24407,7 +24436,8 @@
              "pattern": "navrail",
              "other": "a sidebar",
              "ifYouPickTheOther": "A wide panel takes space from the work and shows only a few links.",
-             "pickTheOtherIf": "the app has nested sections or more than seven places to go."
+             "pickTheOtherIf": "the app has nested sections or more than seven places to go.",
+             "sources": []
             }
            }
           ]
@@ -24429,11 +24459,17 @@
       "label": "Yes",
       "then": {
        "use": "Keep the last known value",
-       "why": "Leave the old data on screen. Add a small \"Updating\" note and the time of the last update. Then change the values in place, with no movement on the screen. People can read all the time, and a wait that keeps you busy feels shorter than an empty one. Only the very first load, when there is nothing to show yet, needs a skeleton.",
+       "why": "Leave the old data on screen. Add a small \"Updating\" note and the time of the last update. Then change the values in place, with no movement on the screen. People can read all the time, and a wait that keeps you busy feels shorter than an empty one. Only the very first load, when there is nothing to show yet, needs a skeleton. Source for the wait: NN/g on progress indicators (2014).",
        "pattern": "lastknown",
        "other": "a skeleton",
        "ifYouPickTheOther": "The numbers that people read go away at every update. People must wait and then find their place again.",
-       "pickTheOtherIf": "there is nothing to show yet, as on the first load."
+       "pickTheOtherIf": "there is nothing to show yet, as on the first load.",
+       "sources": [
+        {
+         "name": "NN/g on progress indicators (2014)",
+         "url": "https://www.nngroup.com/articles/progress-indicators/"
+        }
+       ]
       }
      },
      {
@@ -24449,7 +24485,13 @@
           "pattern": "doherty",
           "other": "a spinner",
           "ifYouPickTheOther": "A shape flashes and is gone before people can see what it was.",
-          "pickTheOtherIf": "the wait is often longer than one second."
+          "pickTheOtherIf": "the wait is often longer than one second.",
+          "sources": [
+           {
+            "name": "NN/g on progress indicators (2014)",
+            "url": "https://www.nngroup.com/articles/progress-indicators/"
+           }
+          ]
          }
         },
         {
@@ -24465,7 +24507,13 @@
              "pattern": "loaders",
              "other": "a spinner",
              "ifYouPickTheOther": "People cannot tell a slow upload from a stuck one. They may close the page just before the end.",
-             "pickTheOtherIf": "you cannot measure the progress."
+             "pickTheOtherIf": "you cannot measure the progress.",
+             "sources": [
+              {
+               "name": "NN/g on progress indicators (2014)",
+               "url": "https://www.nngroup.com/articles/progress-indicators/"
+              }
+             ]
             }
            },
            {
@@ -24477,11 +24525,17 @@
                "label": "Yes",
                "then": {
                 "use": "Skeleton screen",
-                "why": "Grey shapes in the final layout show what will come and stop jumps when content arrives. They may make the wait feel shorter, but tests do not agree on this. A common rule of thumb: wait about 300 ms before you show it. After it appears, keep it about 500 ms, so fast loads never flash.",
+                "why": "Grey shapes in the final layout show what will come and stop jumps when content arrives. They may make the wait feel shorter, but tests do not agree on this. A common rule of thumb: wait about 300 ms before you show it. After it appears, keep it about 500 ms, so fast loads never flash. Source for the layout: NN/g on skeleton screens (2023).",
                 "pattern": "skeleton",
                 "other": "a spinner",
                 "ifYouPickTheOther": "The page jumps when the content arrives. People can tap the wrong thing.",
-                "pickTheOtherIf": "you do not know the layout of the result."
+                "pickTheOtherIf": "you do not know the layout of the result.",
+                "sources": [
+                 {
+                  "name": "NN/g on skeleton screens (2023)",
+                  "url": "https://www.nngroup.com/articles/skeleton-screens/"
+                 }
+                ]
                }
               },
               {
@@ -24492,7 +24546,13 @@
                 "pattern": "loaders",
                 "other": "a skeleton",
                 "ifYouPickTheOther": "Grey shapes promise a layout that does not come. The real result then moves everything.",
-                "pickTheOtherIf": "you know the layout of the page or list that comes."
+                "pickTheOtherIf": "you know the layout of the page or list that comes.",
+                "sources": [
+                 {
+                  "name": "NN/g on progress indicators (2014)",
+                  "url": "https://www.nngroup.com/articles/progress-indicators/"
+                 }
+                ]
                }
               }
              ]
@@ -24521,7 +24581,17 @@
        "pattern": "modal",
        "other": "a confirm dialog",
        "ifYouPickTheOther": "People must answer a question after every action. When a question is important, they click Yes from habit. Source: NN/g on confirmation dialogs (2018).",
-       "pickTheOtherIf": "people cannot undo the action and the loss is big."
+       "pickTheOtherIf": "people cannot undo the action and the loss is big.",
+       "sources": [
+        {
+         "name": "Apple HIG, Alerts",
+         "url": "https://developer.apple.com/design/human-interface-guidelines/alerts"
+        },
+        {
+         "name": "NN/g on confirmation dialogs (2018)",
+         "url": "https://www.nngroup.com/articles/confirmation-dialog/"
+        }
+       ]
       }
      },
      {
@@ -24537,7 +24607,13 @@
           "pattern": "modal",
           "other": "only an undo message",
           "ifYouPickTheOther": "People can miss the message. Then the account or the money is gone.",
-          "pickTheOtherIf": "the action is common and people can undo it."
+          "pickTheOtherIf": "the action is common and people can undo it.",
+          "sources": [
+           {
+            "name": "NN/g on confirmation dialogs (2018)",
+            "url": "https://www.nngroup.com/articles/confirmation-dialog/"
+           }
+          ]
          }
         },
         {
@@ -24548,7 +24624,8 @@
           "pattern": "inlinestatus",
           "other": "a confirm dialog",
           "ifYouPickTheOther": "People stop and read a question about a loss that does not matter to them.",
-          "pickTheOtherIf": "the loss costs people money, work or data."
+          "pickTheOtherIf": "the loss costs people money, work or data.",
+          "sources": []
          }
         }
        ]
@@ -24571,7 +24648,13 @@
        "pattern": "password",
        "other": "a check on Submit only",
        "ifYouPickTheOther": "People complete the form, learn that the password is too short, and must invent a new one.",
-       "pickTheOtherIf": "the field has no rules that people must guess."
+       "pickTheOtherIf": "the field has no rules that people must guess.",
+       "sources": [
+        {
+         "name": "Baymard on inline validation (2024)",
+         "url": "https://baymard.com/research-articles/inline-form-validation"
+        }
+       ]
       }
      },
      {
@@ -24583,11 +24666,17 @@
          "label": "Yes, they pressed Submit",
          "then": {
           "use": "Error summary on top plus a message at each field",
-          "why": "List every problem at the top. Link each one to its field. Move focus to the list. Keep the message next to each field too. Source: GOV.UK Design System.",
+          "why": "List every problem at the top. Link each one to its field. Move focus to the list. Keep the message next to each field too. Source: GOV.UK Design System, Error summary.",
           "pattern": "errsummary",
           "other": "messages at the fields only",
           "ifYouPickTheOther": "An error outside the screen stays out of sight. People press Submit again, and nothing seems to happen.",
-          "pickTheOtherIf": "the form is short and always in view."
+          "pickTheOtherIf": "the form is short and always in view.",
+          "sources": [
+           {
+            "name": "GOV.UK Design System, Error summary",
+            "url": "https://design-system.service.gov.uk/components/error-summary/"
+           }
+          ]
          }
         },
         {
@@ -24598,7 +24687,17 @@
           "pattern": "validation",
           "other": "a check on Submit only",
           "ifYouPickTheOther": "People learn about an early mistake after they complete the whole form.",
-          "pickTheOtherIf": "your tests show that messages in the middle of the form distract people."
+          "pickTheOtherIf": "your tests show that messages in the middle of the form distract people.",
+          "sources": [
+           {
+            "name": "Wroblewski (2009)",
+            "url": "https://alistapart.com/article/inline-validation-in-web-forms/"
+           },
+           {
+            "name": "Bargas-Avila et al. (2007)",
+            "url": "https://doi.org/10.1016/j.intcom.2007.01.003"
+           }
+          ]
          }
         }
        ]
@@ -24621,7 +24720,13 @@
        "pattern": "switch",
        "other": "a checkbox",
        "ifYouPickTheOther": "A tick looks like part of a form. People look for a Save button that does not exist.",
-       "pickTheOtherIf": "the change waits for a Save or Submit button."
+       "pickTheOtherIf": "the change waits for a Save or Submit button.",
+       "sources": [
+        {
+         "name": "NN/g on toggle switches (2018)",
+         "url": "https://www.nngroup.com/articles/toggle-switch-guidelines/"
+        }
+       ]
       }
      },
      {
@@ -24637,7 +24742,17 @@
           "pattern": "checkbox",
           "other": "a switch",
           "ifYouPickTheOther": "People cannot be sure whether the change is already active. They may leave without Submit and lose it. Source: NN/g on toggle switches (2018).",
-          "pickTheOtherIf": "the change applies at once."
+          "pickTheOtherIf": "the change applies at once.",
+          "sources": [
+           {
+            "name": "NN/g on checkboxes and radio buttons (2004)",
+            "url": "https://www.nngroup.com/articles/checkboxes-vs-radio-buttons/"
+           },
+           {
+            "name": "NN/g on toggle switches (2018)",
+            "url": "https://www.nngroup.com/articles/toggle-switch-guidelines/"
+           }
+          ]
          }
         },
         {
@@ -24649,22 +24764,38 @@
             "label": "Yes, any number",
             "then": {
              "use": "Checkboxes",
-             "why": "Each option is independent, like filters. Show all of them. People can tick any number. Source: NN/g (2004).",
+             "why": "Each option is independent, like filters. Show all of them. People can tick any number. Source: NN/g on checkboxes and radio buttons (2004).",
              "pattern": "checkbox",
              "other": "radio buttons",
              "ifYouPickTheOther": "People can keep only one choice. The second filter removes the first.",
-             "pickTheOtherIf": "people must choose exactly one option."
+             "pickTheOtherIf": "people must choose exactly one option.",
+             "sources": [
+              {
+               "name": "NN/g on checkboxes and radio buttons (2004)",
+               "url": "https://www.nngroup.com/articles/checkboxes-vs-radio-buttons/"
+              }
+             ]
             }
            },
            {
             "label": "No, exactly one",
             "then": {
              "use": "Radio buttons",
-             "why": "Exactly one choice from a short list. Show every option. In a form with questions, preselect nothing, because people can miss the question or send the wrong answer. People cannot clear a radio button, so offer \"None of the above\" when that is a valid answer. Sources: GOV.UK Design System, Radios; NN/g (2004), which prefers one preselected option.",
+             "why": "Exactly one choice from a short list. Show every option. In a form with questions, preselect nothing, because people can miss the question or send the wrong answer. People cannot clear a radio button, so offer \"None of the above\" when that is a valid answer. Sources: GOV.UK Design System, Radios; NN/g on checkboxes and radio buttons (2004), which prefers one preselected option.",
              "pattern": "radio",
              "other": "checkboxes",
              "ifYouPickTheOther": "People tick two answers when you can use only one. Then they see an error for a mistake that the form allowed.",
-             "pickTheOtherIf": "more than one answer can be right."
+             "pickTheOtherIf": "more than one answer can be right.",
+             "sources": [
+              {
+               "name": "GOV.UK Design System, Radios",
+               "url": "https://design-system.service.gov.uk/components/radios/"
+              },
+              {
+               "name": "NN/g on checkboxes and radio buttons (2004)",
+               "url": "https://www.nngroup.com/articles/checkboxes-vs-radio-buttons/"
+              }
+             ]
             }
            }
           ]
@@ -24690,7 +24821,13 @@
        "pattern": null,
        "other": "a long list",
        "ifYouPickTheOther": "Every person reads options that do not apply to them.",
-       "pickTheOtherIf": "you need the exact answer and cannot find it in another way."
+       "pickTheOtherIf": "you need the exact answer and cannot find it in another way.",
+       "sources": [
+        {
+         "name": "GOV.UK Design System, Select",
+         "url": "https://design-system.service.gov.uk/components/select/"
+        }
+       ]
       }
      },
      {
@@ -24706,7 +24843,8 @@
           "pattern": "autocomplete",
           "other": "a dropdown",
           "ifYouPickTheOther": "People scroll through the whole list to find a word that they already know.",
-          "pickTheOtherIf": "the list is short, and people do not know the words in it."
+          "pickTheOtherIf": "the list is short, and people do not know the words in it.",
+          "sources": []
          }
         },
         {
@@ -24718,11 +24856,17 @@
             "label": "Yes",
             "then": {
              "use": "Radio buttons",
-             "why": "Every choice is visible at once, easy to compare and easy to tap. Source: NN/g (2004).",
+             "why": "Every choice is visible at once, easy to compare and easy to tap. Source: NN/g on checkboxes and radio buttons (2004).",
              "pattern": "radio",
              "other": "a dropdown",
              "ifYouPickTheOther": "The options stay hidden until people open the list. People cannot compare them at a glance.",
-             "pickTheOtherIf": "there is no room to show all the options."
+             "pickTheOtherIf": "there is no room to show all the options.",
+             "sources": [
+              {
+               "name": "NN/g on checkboxes and radio buttons (2004)",
+               "url": "https://www.nngroup.com/articles/checkboxes-vs-radio-buttons/"
+              }
+             ]
             }
            },
            {
@@ -24733,7 +24877,13 @@
              "pattern": "select",
              "other": "radio buttons",
              "ifYouPickTheOther": "A long list of buttons pushes the rest of the form off the screen.",
-             "pickTheOtherIf": "all the options fit on the screen."
+             "pickTheOtherIf": "all the options fit on the screen.",
+             "sources": [
+              {
+               "name": "GOV.UK Design System, Select",
+               "url": "https://design-system.service.gov.uk/components/select/"
+              }
+             ]
             }
            }
           ]
@@ -24760,7 +24910,13 @@
        "closestPattern": "facets",
        "other": "live updates",
        "ifYouPickTheOther": "The list changes after each tap. People must find their place again before they set the next filter.",
-       "pickTheOtherIf": "the results stay in view next to the filters."
+       "pickTheOtherIf": "the results stay in view next to the filters.",
+       "sources": [
+        {
+         "name": "NN/g on applying filters (2016)",
+         "url": "https://www.nngroup.com/articles/applying-filters/"
+        }
+       ]
       }
      },
      {
@@ -24777,23 +24933,35 @@
             "label": "They explore",
             "then": {
              "use": "Update live",
-             "why": "Results that update at once let people see what each filter does and explore. Dim the results briefly while they update. Source: NN/g (2016).",
+             "why": "Results that update at once let people see what each filter does and explore. Dim the results briefly while they update. Source: NN/g on applying filters (2016).",
              "pattern": "facets",
              "other": "an Apply button",
              "ifYouPickTheOther": "People see the effect only at the end. When no results are left, they do not know which filter was the cause.",
-             "pickTheOtherIf": "people know all their filters before they start."
+             "pickTheOtherIf": "people know all their filters before they start.",
+             "sources": [
+              {
+               "name": "NN/g on applying filters (2016)",
+               "url": "https://www.nngroup.com/articles/applying-filters/"
+              }
+             ]
             }
            },
            {
             "label": "They know what they want",
             "then": {
              "use": "Apply button",
-             "why": "When people know several criteria at the start, one Apply means that they do not watch the page reload after every tick. Source: NN/g (2016).",
+             "why": "When people know several criteria at the start, one Apply means that they do not watch the page reload after every tick. Source: NN/g on applying filters (2016).",
              "pattern": null,
              "closestPattern": "facets",
              "other": "live updates",
              "ifYouPickTheOther": "The list changes after every tick, but people read it only once, at the end.",
-             "pickTheOtherIf": "people try filters to see what is there."
+             "pickTheOtherIf": "people try filters to see what is there.",
+             "sources": [
+              {
+               "name": "NN/g on applying filters (2016)",
+               "url": "https://www.nngroup.com/articles/applying-filters/"
+              }
+             ]
             }
            }
           ]
@@ -24803,12 +24971,18 @@
          "label": "No",
          "then": {
           "use": "Apply button",
-          "why": "When results take a while, live filters freeze the page between every tick. Let people set all of them before one Apply. Source: NN/g (2016).",
+          "why": "When results take a while, live filters freeze the page between every tick. Let people set all of them before one Apply. Source: NN/g on applying filters (2016).",
           "pattern": null,
           "closestPattern": "facets",
           "other": "live updates",
           "ifYouPickTheOther": "People wait after each tick. Five filters mean five waits.",
-          "pickTheOtherIf": "the results arrive in well under a second."
+          "pickTheOtherIf": "the results arrive in well under a second.",
+          "sources": [
+           {
+            "name": "NN/g on applying filters (2016)",
+            "url": "https://www.nngroup.com/articles/applying-filters/"
+           }
+          ]
          }
         }
        ]
@@ -24827,11 +25001,21 @@
       "label": "Yes",
       "then": {
        "use": "Inline message",
-       "why": "Put it next to the field or button that it is about. Keep it until the person fixes the problem. Never use a toast for errors. Sources: NN/g (2024); WCAG 2.2 Status Messages.",
+       "why": "Put it next to the field or button that it is about. Keep it until the person fixes the problem. Never use a toast for errors. Screen readers must announce the message. Sources: NN/g on notifications (2024); WCAG 2.2 Status Messages, for screen readers.",
        "pattern": "inlinestatus",
        "other": "a toast",
        "ifYouPickTheOther": "The message goes away before people correct the field. They must remember what it said.",
-       "pickTheOtherIf": "nothing is wrong, and people have nothing to correct."
+       "pickTheOtherIf": "nothing is wrong, and people have nothing to correct.",
+       "sources": [
+        {
+         "name": "NN/g on notifications (2024)",
+         "url": "https://www.nngroup.com/articles/indicators-validations-notifications/"
+        },
+        {
+         "name": "WCAG 2.2 Status Messages",
+         "url": "https://www.w3.org/WAI/WCAG22/Understanding/status-messages.html"
+        }
+       ]
       }
      },
      {
@@ -24847,7 +25031,8 @@
           "pattern": "modal",
           "other": "a banner",
           "ifYouPickTheOther": "People can miss the bar and continue. The question gets no answer.",
-          "pickTheOtherIf": "people can continue now and decide later."
+          "pickTheOtherIf": "people can continue now and decide later.",
+          "sources": []
          }
         },
         {
@@ -24863,7 +25048,8 @@
              "pattern": "errors",
              "other": "a toast",
              "ifYouPickTheOther": "There is still no connection, but the message is gone. People continue to work and do not know.",
-             "pickTheOtherIf": "the event is short and already over."
+             "pickTheOtherIf": "the event is short and already over.",
+             "sources": []
             }
            },
            {
@@ -24874,7 +25060,13 @@
              "pattern": "modal",
              "other": "a banner",
              "ifYouPickTheOther": "A bar for every small success pushes the page down. People must close each one.",
-             "pickTheOtherIf": "the situation continues and affects the whole page."
+             "pickTheOtherIf": "the situation continues and affects the whole page.",
+             "sources": [
+              {
+               "name": "Adrian Roselli on toast messages (2020)",
+               "url": "https://adrianroselli.com/2020/01/defining-toast-messages.html"
+              }
+             ]
             }
            }
           ]
@@ -24900,7 +25092,17 @@
        "pattern": "datepicker",
        "other": "a text field only",
        "ifYouPickTheOther": "People need another calendar to see which day is a Saturday. They can also type a date that you do not offer.",
-       "pickTheOtherIf": "people already know the date."
+       "pickTheOtherIf": "people already know the date.",
+       "sources": [
+        {
+         "name": "GOV.UK Design System, Dates pattern",
+         "url": "https://design-system.service.gov.uk/patterns/dates/"
+        },
+        {
+         "name": "GOV.UK Discussion #2375",
+         "url": "https://github.com/alphagov/govuk-design-system/discussions/2375"
+        }
+       ]
       }
      },
      {
@@ -24922,7 +25124,13 @@
              "closestPattern": "datepicker",
              "other": "one fixed order",
              "ifYouPickTheOther": "People must change the order of the date as they copy it. Then 04/05 can become the wrong month.",
-             "pickTheOtherIf": "the date does not come from a document."
+             "pickTheOtherIf": "the date does not come from a document.",
+             "sources": [
+              {
+               "name": "GOV.UK Design System, Dates pattern",
+               "url": "https://design-system.service.gov.uk/patterns/dates/"
+              }
+             ]
             }
            },
            {
@@ -24934,7 +25142,17 @@
              "closestPattern": "datepicker",
              "other": "a calendar picker",
              "ifYouPickTheOther": "People click through years of months to reach the year in which they were born.",
-             "pickTheOtherIf": "the date is near today, or the day of the week is important."
+             "pickTheOtherIf": "the date is near today, or the day of the week is important.",
+             "sources": [
+              {
+               "name": "GOV.UK Design System, Date input",
+               "url": "https://design-system.service.gov.uk/components/date-input/"
+              },
+              {
+               "name": "GDS blog on input type number (2020)",
+               "url": "https://technology.blog.gov.uk/2020/02/24/why-the-gov-uk-design-system-team-changed-the-input-type-for-numbers/"
+              }
+             ]
             }
            }
           ]
@@ -24954,7 +25172,13 @@
              "closestPattern": "datepicker",
              "other": "exact date fields",
              "ifYouPickTheOther": "People must count the days to find a date that they can describe in two words.",
-             "pickTheOtherIf": "you need the exact day, as for a contract."
+             "pickTheOtherIf": "you need the exact day, as for a contract.",
+             "sources": [
+              {
+               "name": "GOV.UK Design System, Dates pattern",
+               "url": "https://design-system.service.gov.uk/patterns/dates/"
+              }
+             ]
             }
            },
            {
@@ -24966,7 +25190,17 @@
              "closestPattern": "datepicker",
              "other": "a required exact date",
              "ifYouPickTheOther": "People guess a day or stop. You keep a date that looks exact and is not.",
-             "pickTheOtherIf": "you cannot help people without the exact day."
+             "pickTheOtherIf": "you cannot help people without the exact day.",
+             "sources": [
+              {
+               "name": "GOV.UK Design System, Dates pattern",
+               "url": "https://design-system.service.gov.uk/patterns/dates/"
+              },
+              {
+               "name": "GOV.UK Discussion #2375",
+               "url": "https://github.com/alphagov/govuk-design-system/discussions/2375"
+              }
+             ]
             }
            }
           ]
@@ -24992,7 +25226,17 @@
        "pattern": "switch",
        "other": "words that change",
        "ifYouPickTheOther": "A switch in the on position with the words \"Turn off\" says two opposite things. People cannot tell what is on now.",
-       "pickTheOtherIf": "it is a button and not a switch."
+       "pickTheOtherIf": "it is a button and not a switch.",
+       "sources": [
+        {
+         "name": "NN/g on toggle switches (2018)",
+         "url": "https://www.nngroup.com/articles/toggle-switch-guidelines/"
+        },
+        {
+         "name": "W3C APG, Switch pattern",
+         "url": "https://www.w3.org/WAI/ARIA/apg/patterns/switch/"
+        }
+       ]
       }
      },
      {
@@ -25008,7 +25252,17 @@
           "pattern": "agentplan",
           "other": "a name for the state",
           "ifYouPickTheOther": "A button with the word \"Playing\" does not say what a click does. People must try it to learn.",
-          "pickTheOtherIf": "nothing else on the screen shows the state."
+          "pickTheOtherIf": "nothing else on the screen shows the state.",
+          "sources": [
+           {
+            "name": "NN/g on state-switch buttons (2020)",
+            "url": "https://www.nngroup.com/articles/state-switch-buttons/"
+           },
+           {
+            "name": "W3C APG, Button pattern",
+            "url": "https://www.w3.org/WAI/ARIA/apg/patterns/button/"
+           }
+          ]
          }
         },
         {
@@ -25024,7 +25278,13 @@
              "pattern": "agentplan",
              "other": "one word on one button",
              "ifYouPickTheOther": "The word \"Mute\" can mean \"you are muted\" or \"click to mute\". People can speak to a call that does not hear them.",
-             "pickTheOtherIf": "a second sign, like sound or movement, already shows the state."
+             "pickTheOtherIf": "a second sign, like sound or movement, already shows the state.",
+             "sources": [
+              {
+               "name": "NN/g on state-switch buttons (2020)",
+               "url": "https://www.nngroup.com/articles/state-switch-buttons/"
+              }
+             ]
             }
            },
            {
@@ -25035,7 +25295,17 @@
              "pattern": "bubblemenu",
              "other": "words that change",
              "ifYouPickTheOther": "A screen reader can say \"Not bold, pressed\". Two signals change at once, and people cannot tell what is true.",
-             "pickTheOtherIf": "you remove aria-pressed, so that only the words show the state."
+             "pickTheOtherIf": "you remove aria-pressed, so that only the words show the state.",
+             "sources": [
+              {
+               "name": "W3C APG, Button pattern",
+               "url": "https://www.w3.org/WAI/ARIA/apg/patterns/button/"
+              },
+              {
+               "name": "NN/g on state-switch buttons (2020)",
+               "url": "https://www.nngroup.com/articles/state-switch-buttons/"
+              }
+             ]
             }
            }
           ]
@@ -25066,7 +25336,21 @@
           "pattern": "modal",
           "other": "OK and Cancel",
           "ifYouPickTheOther": "OK can mean \"do it\" or only \"I understand\". People who read only the buttons can delete the file by mistake. Source: Apple HIG, Alerts.",
-          "pickTheOtherIf": "people change a group of settings, and no single verb fits."
+          "pickTheOtherIf": "people change a group of settings, and no single verb fits.",
+          "sources": [
+           {
+            "name": "Apple HIG, Alerts",
+            "url": "https://developer.apple.com/design/human-interface-guidelines/alerts"
+           },
+           {
+            "name": "Microsoft, Windows dialog boxes",
+            "url": "https://learn.microsoft.com/en-us/windows/win32/uxguide/win-dialog-box"
+           },
+           {
+            "name": "GOV.UK Design System, Button",
+            "url": "https://design-system.service.gov.uk/components/button/"
+           }
+          ]
          }
         },
         {
@@ -25078,12 +25362,18 @@
             "label": "Yes",
             "then": {
              "use": "OK and Cancel, plus Apply if they need a preview",
-             "why": "OK keeps all the changes and closes the dialog. Cancel closes it and keeps nothing. Add Apply only when people want to see the result while the dialog stays open. Source: Microsoft, Windows dialog boxes.",
+             "why": "OK keeps all the changes and closes the dialog. Cancel closes it and keeps nothing. Microsoft keeps Apply for windows with properties or settings, where people want to see the result before they close the window. Source: Microsoft, Windows dialog boxes.",
              "pattern": null,
              "closestPattern": "modal",
              "other": "Yes and No",
              "ifYouPickTheOther": "Yes does not answer anything here, because nobody asked a question. People cannot tell whether No keeps their changes.",
-             "pickTheOtherIf": "the dialog asks one real yes or no question."
+             "pickTheOtherIf": "the dialog asks one real yes or no question.",
+             "sources": [
+              {
+               "name": "Microsoft, Windows dialog boxes",
+               "url": "https://learn.microsoft.com/en-us/windows/win32/uxguide/win-dialog-box"
+              }
+             ]
             }
            },
            {
@@ -25095,7 +25385,17 @@
              "closestPattern": "modal",
              "other": "OK and Cancel",
              "ifYouPickTheOther": "Cancel can mean \"no\" or \"go back\". People cannot tell whether they gave an answer.",
-             "pickTheOtherIf": "the dialog holds options and not a question."
+             "pickTheOtherIf": "the dialog holds options and not a question.",
+             "sources": [
+              {
+               "name": "Microsoft, Windows dialog boxes",
+               "url": "https://learn.microsoft.com/en-us/windows/win32/uxguide/win-dialog-box"
+              },
+              {
+               "name": "Apple HIG, Alerts",
+               "url": "https://developer.apple.com/design/human-interface-guidelines/alerts"
+              }
+             ]
             }
            }
           ]
@@ -25113,7 +25413,17 @@
        "closestPattern": "modal",
        "other": "two buttons",
        "ifYouPickTheOther": "People look for a difference between the two buttons, and there is none.",
-       "pickTheOtherIf": "one of the buttons does something else, like \"View report\"."
+       "pickTheOtherIf": "one of the buttons does something else, like \"View report\".",
+       "sources": [
+        {
+         "name": "Microsoft, Windows dialog boxes",
+         "url": "https://learn.microsoft.com/en-us/windows/win32/uxguide/win-dialog-box"
+        },
+        {
+         "name": "Apple HIG, Alerts",
+         "url": "https://developer.apple.com/design/human-interface-guidelines/alerts"
+        }
+       ]
       }
      }
     ]
@@ -25134,7 +25444,13 @@
        "closestPattern": "listdetail",
        "other": "a modal dialog",
        "ifYouPickTheOther": "The dialog covers the facts. People must close it, read the page and open it again.",
-       "pickTheOtherIf": "all the facts fit inside the dialog."
+       "pickTheOtherIf": "all the facts fit inside the dialog.",
+       "sources": [
+        {
+         "name": "NN/g on modal and nonmodal dialogs (2017)",
+         "url": "https://www.nngroup.com/articles/modal-nonmodal-dialog/"
+        }
+       ]
       }
      },
      {
@@ -25150,7 +25466,13 @@
           "pattern": "stepper",
           "other": "a modal dialog",
           "ifYouPickTheOther": "People spend a long time away from their first task and can forget it. One wrong click can close the dialog and lose the form.",
-          "pickTheOtherIf": "the task has one or two fields."
+          "pickTheOtherIf": "the task has one or two fields.",
+          "sources": [
+           {
+            "name": "NN/g on modal and nonmodal dialogs (2017)",
+            "url": "https://www.nngroup.com/articles/modal-nonmodal-dialog/"
+           }
+          ]
          }
         },
         {
@@ -25166,7 +25488,8 @@
              "pattern": "backbutton",
              "other": "a modal dialog",
              "ifYouPickTheOther": "The link that people send opens the page behind the dialog. The other person sees something else.",
-             "pickTheOtherIf": "nobody returns to it after they close it."
+             "pickTheOtherIf": "nobody returns to it after they close it.",
+             "sources": []
             }
            },
            {
@@ -25177,7 +25500,17 @@
              "pattern": "modal",
              "other": "a new page",
              "ifYouPickTheOther": "People leave the list for one small answer. Then they must return and find their place again.",
-             "pickTheOtherIf": "the task grows to several steps or needs its own link."
+             "pickTheOtherIf": "the task grows to several steps or needs its own link.",
+             "sources": [
+              {
+               "name": "Apple HIG, Modality",
+               "url": "https://developer.apple.com/design/human-interface-guidelines/modality"
+              },
+              {
+               "name": "NN/g on modal and nonmodal dialogs (2017)",
+               "url": "https://www.nngroup.com/articles/modal-nonmodal-dialog/"
+              }
+             ]
             }
            }
           ]
@@ -25203,7 +25536,13 @@
        "pattern": "errsummary",
        "other": "a disabled button",
        "ifYouPickTheOther": "People see a grey button and do not know which field is missing. Keyboard users cannot reach it at all.",
-       "pickTheOtherIf": "your own research shows that it is easier to understand. GOV.UK sets this condition."
+       "pickTheOtherIf": "your own research shows that it is easier to understand. GOV.UK sets this condition.",
+       "sources": [
+        {
+         "name": "GOV.UK Design System, Button",
+         "url": "https://design-system.service.gov.uk/components/button/"
+        }
+       ]
       }
      },
      {
@@ -25219,7 +25558,17 @@
           "pattern": "textinput",
           "other": "a disabled field",
           "ifYouPickTheOther": "Keyboard focus skips the field, and the form does not send its value. Source: MDN, disabled attribute.",
-          "pickTheOtherIf": "the field does not apply now, and you do not want its value."
+          "pickTheOtherIf": "the field does not apply now, and you do not want its value.",
+          "sources": [
+           {
+            "name": "MDN, readonly attribute",
+            "url": "https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Attributes/readonly"
+           },
+           {
+            "name": "MDN, disabled attribute",
+            "url": "https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Attributes/disabled"
+           }
+          ]
          }
         },
         {
@@ -25235,7 +25584,17 @@
              "pattern": "select",
              "other": "a hidden control",
              "ifYouPickTheOther": "The control comes and goes. People who used it yesterday look for it and think that it is gone.",
-             "pickTheOtherIf": "this person will never be able to use it."
+             "pickTheOtherIf": "this person will never be able to use it.",
+             "sources": [
+              {
+               "name": "Apple HIG, Menus",
+               "url": "https://developer.apple.com/design/human-interface-guidelines/menus"
+              },
+              {
+               "name": "W3C APG, keyboard interface",
+               "url": "https://www.w3.org/WAI/ARIA/apg/practices/keyboard-interface/"
+              }
+             ]
             }
            },
            {
@@ -25247,7 +25606,8 @@
              "closestPattern": "disclosure",
              "other": "a disabled control",
              "ifYouPickTheOther": "People read it and try it, but nothing that they do makes it work.",
-             "pickTheOtherIf": "people can ask for access. Then name the person who can give it."
+             "pickTheOtherIf": "people can ask for access. Then name the person who can give it.",
+             "sources": []
             }
            }
           ]
@@ -25273,7 +25633,17 @@
        "pattern": "tabbar",
        "other": "an icon alone",
        "ifYouPickTheOther": "People must open a section to learn what the icon means. In one NN/g test, nobody clicked an unclear clock icon. Source: NN/g on icon usability (2014).",
-       "pickTheOtherIf": "the bar holds tools that people use all day, and each has a tooltip."
+       "pickTheOtherIf": "the bar holds tools that people use all day, and each has a tooltip.",
+       "sources": [
+        {
+         "name": "NN/g on icon usability (2014)",
+         "url": "https://www.nngroup.com/articles/icon-usability/"
+        },
+        {
+         "name": "Apple HIG, Tab bars",
+         "url": "https://developer.apple.com/design/human-interface-guidelines/tab-bars"
+        }
+       ]
       }
      },
      {
@@ -25294,7 +25664,8 @@
              "pattern": "tooltip",
              "other": "icon and text",
              "ifYouPickTheOther": "The words fill the toolbar. Some tools move to a second row or into a menu.",
-             "pickTheOtherIf": "there is room for the words."
+             "pickTheOtherIf": "there is room for the words.",
+             "sources": []
             }
            },
            {
@@ -25306,7 +25677,13 @@
              "closestPattern": "navrail",
              "other": "an icon alone",
              "ifYouPickTheOther": "People who do not know the icon must guess or skip the button.",
-             "pickTheOtherIf": "the toolbar has no room, and people know the icon well."
+             "pickTheOtherIf": "the toolbar has no room, and people know the icon well.",
+             "sources": [
+              {
+               "name": "NN/g on icon usability (2014)",
+               "url": "https://www.nngroup.com/articles/icon-usability/"
+              }
+             ]
             }
            }
           ]
@@ -25320,7 +25697,17 @@
           "pattern": "button",
           "other": "an icon alone",
           "ifYouPickTheOther": "Each person reads the icon in a different way. The button works, but people do not find it.",
-          "pickTheOtherIf": "the icon is standard for people in this field, and you tested it."
+          "pickTheOtherIf": "the icon is standard for people in this field, and you tested it.",
+          "sources": [
+           {
+            "name": "NN/g on icon usability (2014)",
+            "url": "https://www.nngroup.com/articles/icon-usability/"
+           },
+           {
+            "name": "Apple HIG, Buttons",
+            "url": "https://developer.apple.com/design/human-interface-guidelines/buttons"
+           }
+          ]
          }
         }
        ]
@@ -25349,7 +25736,13 @@
           "closestPattern": "modal",
           "other": "an edit in place",
           "ifYouPickTheOther": "One wrong key and one click elsewhere can publish the wrong price.",
-          "pickTheOtherIf": "people can undo the change before it reaches anyone."
+          "pickTheOtherIf": "people can undo the change before it reaches anyone.",
+          "sources": [
+           {
+            "name": "Apple HIG, Sheets",
+            "url": "https://developer.apple.com/design/human-interface-guidelines/sheets"
+           }
+          ]
          }
         },
         {
@@ -25361,7 +25754,8 @@
           "closestPattern": "optimistic",
           "other": "a dialog",
           "ifYouPickTheOther": "A window opens and closes for every small change. Ten changes mean ten windows.",
-          "pickTheOtherIf": "the change needs a check before it takes effect."
+          "pickTheOtherIf": "the change needs a check before it takes effect.",
+          "sources": []
          }
         }
        ]
@@ -25380,7 +25774,8 @@
           "pattern": "listdetail",
           "other": "a page",
           "ifYouPickTheOther": "People lose the list each time. After each item, they must return and find the next one.",
-          "pickTheOtherIf": "the form is long and people edit one item at a time."
+          "pickTheOtherIf": "the form is long and people edit one item at a time.",
+          "sources": []
          }
         },
         {
@@ -25391,7 +25786,13 @@
           "pattern": "formlayout",
           "other": "a dialog",
           "ifYouPickTheOther": "The form scrolls inside a small window, and errors move out of sight. A wrong click can close it.",
-          "pickTheOtherIf": "the form has only a few fields."
+          "pickTheOtherIf": "the form has only a few fields.",
+          "sources": [
+           {
+            "name": "GOV.UK Design System, Summary list",
+            "url": "https://design-system.service.gov.uk/components/summary-list/"
+           }
+          ]
          }
         }
        ]
@@ -25419,7 +25820,13 @@
           "pattern": "datatable",
           "other": "cards",
           "ifYouPickTheOther": "Each price sits at a different height. People must remember one card while they scroll to the next.",
-          "pickTheOtherIf": "people choose by picture, not by numbers."
+          "pickTheOtherIf": "people choose by picture, not by numbers.",
+          "sources": [
+           {
+            "name": "USWDS, Table",
+            "url": "https://designsystem.digital.gov/components/table/"
+           }
+          ]
          }
         },
         {
@@ -25430,7 +25837,17 @@
           "pattern": "datatable",
           "other": "cards",
           "ifYouPickTheOther": "The same fact is in a different place for every item. People cannot sort, and they compare from memory.",
-          "pickTheOtherIf": "every item has different facts, or a picture matters most."
+          "pickTheOtherIf": "every item has different facts, or a picture matters most.",
+          "sources": [
+           {
+            "name": "GOV.UK Design System, Table",
+            "url": "https://design-system.service.gov.uk/components/table/"
+           },
+           {
+            "name": "USWDS, Card",
+            "url": "https://designsystem.digital.gov/components/card/"
+           }
+          ]
          }
         }
        ]
@@ -25449,7 +25866,17 @@
           "pattern": "cards",
           "other": "a list",
           "ifYouPickTheOther": "Small pictures in rows hide the detail that people choose by.",
-          "pickTheOtherIf": "people look for a name that they already know."
+          "pickTheOtherIf": "people look for a name that they already know.",
+          "sources": [
+           {
+            "name": "USWDS, Card",
+            "url": "https://designsystem.digital.gov/components/card/"
+           },
+           {
+            "name": "NN/g on cards (2016)",
+            "url": "https://www.nngroup.com/articles/cards-component/"
+           }
+          ]
          }
         },
         {
@@ -25460,7 +25887,17 @@
           "pattern": "list",
           "other": "cards",
           "ifYouPickTheOther": "Fewer items fit on the screen. People scroll more to find one name.",
-          "pickTheOtherIf": "pictures help people choose."
+          "pickTheOtherIf": "pictures help people choose.",
+          "sources": [
+           {
+            "name": "Apple HIG, Lists and tables",
+            "url": "https://developer.apple.com/design/human-interface-guidelines/lists-and-tables"
+           },
+           {
+            "name": "NN/g on cards (2016)",
+            "url": "https://www.nngroup.com/articles/cards-component/"
+           }
+          ]
          }
         }
        ]
@@ -25488,7 +25925,17 @@
           "pattern": "mega",
           "other": "a click with no hover",
           "ifYouPickTheOther": "Mouse users must click each menu in turn to look for one link.",
-          "pickTheOtherIf": "the menu opens by accident, or most visitors use touch."
+          "pickTheOtherIf": "the menu opens by accident, or most visitors use touch.",
+          "sources": [
+           {
+            "name": "W3C WAI, fly-out menus",
+            "url": "https://www.w3.org/WAI/tutorials/menus/flyout/"
+           },
+           {
+            "name": "NN/g on hover timing (2015)",
+            "url": "https://www.nngroup.com/articles/timing-exposing-content/"
+           }
+          ]
          }
         },
         {
@@ -25499,7 +25946,13 @@
           "pattern": "dropdown",
           "other": "hover",
           "ifYouPickTheOther": "The panel closes when the pointer leaves it for a moment. On a touch screen it may not open. Source for touch: MDN, the :hover pseudo-class.",
-          "pickTheOtherIf": "the content is a short hint with nothing to click."
+          "pickTheOtherIf": "the content is a short hint with nothing to click.",
+          "sources": [
+           {
+            "name": "MDN, the :hover pseudo-class",
+            "url": "https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Selectors/:hover"
+           }
+          ]
          }
         }
        ]
@@ -25518,7 +25971,13 @@
           "pattern": "labels",
           "other": "a hint on hover",
           "ifYouPickTheOther": "People on phones do not see the rule. They learn it from an error.",
-          "pickTheOtherIf": "the task works well without the text."
+          "pickTheOtherIf": "the task works well without the text.",
+          "sources": [
+           {
+            "name": "GOV.UK Design System, Text input",
+            "url": "https://design-system.service.gov.uk/components/text-input/"
+           }
+          ]
          }
         },
         {
@@ -25529,7 +25988,13 @@
           "pattern": "tooltip",
           "other": "a click",
           "ifYouPickTheOther": "People must click once to read two words and once more to close them.",
-          "pickTheOtherIf": "the hint grows to more than a line, or most people use touch."
+          "pickTheOtherIf": "the hint grows to more than a line, or most people use touch.",
+          "sources": [
+           {
+            "name": "WCAG 2.2, Content on Hover or Focus (1.4.13)",
+            "url": "https://www.w3.org/WAI/WCAG22/Understanding/content-on-hover-or-focus.html"
+           }
+          ]
          }
         }
        ]
@@ -25557,7 +26022,17 @@
           "pattern": "modal",
           "other": "an X alone",
           "ifYouPickTheOther": "An X can mean \"close\" or \"cancel\". People close a filter view and lose what they selected. Source: NN/g on Cancel and Close (2019).",
-          "pickTheOtherIf": "the X keeps the work, and a separate Cancel button removes it."
+          "pickTheOtherIf": "the X keeps the work, and a separate Cancel button removes it.",
+          "sources": [
+           {
+            "name": "Apple HIG, Sheets",
+            "url": "https://developer.apple.com/design/human-interface-guidelines/sheets"
+           },
+           {
+            "name": "NN/g on Cancel and Close (2019)",
+            "url": "https://www.nngroup.com/articles/cancel-vs-close/"
+           }
+          ]
          }
         },
         {
@@ -25569,7 +26044,13 @@
           "closestPattern": "modal",
           "other": "Close",
           "ifYouPickTheOther": "Close does not say whether the changes stay. People open the view again to check.",
-          "pickTheOtherIf": "the page saves every change at once."
+          "pickTheOtherIf": "the page saves every change at once.",
+          "sources": [
+           {
+            "name": "Apple HIG, Sheets",
+            "url": "https://developer.apple.com/design/human-interface-guidelines/sheets"
+           }
+          ]
          }
         }
        ]
@@ -25588,7 +26069,17 @@
           "pattern": "stepper",
           "other": "Cancel",
           "ifYouPickTheOther": "People who want to correct one answer fear that Cancel ends the whole task.",
-          "pickTheOtherIf": "the button leaves the flow and keeps nothing."
+          "pickTheOtherIf": "the button leaves the flow and keeps nothing.",
+          "sources": [
+           {
+            "name": "GOV.UK Design System, Back link",
+            "url": "https://design-system.service.gov.uk/components/back-link/"
+           },
+           {
+            "name": "GOV.UK Design System, Question pages",
+            "url": "https://design-system.service.gov.uk/patterns/question-pages/"
+           }
+          ]
          }
         },
         {
@@ -25599,7 +26090,17 @@
           "pattern": "backbutton",
           "other": "Cancel",
           "ifYouPickTheOther": "People look for the thing that they cancel. A finished payment with a Cancel button looks as if it can stop.",
-          "pickTheOtherIf": "something still runs, and the button stops it."
+          "pickTheOtherIf": "something still runs, and the button stops it.",
+          "sources": [
+           {
+            "name": "Microsoft, Windows dialog boxes",
+            "url": "https://learn.microsoft.com/en-us/windows/win32/uxguide/win-dialog-box"
+           },
+           {
+            "name": "Apple HIG, Toolbars",
+            "url": "https://developer.apple.com/design/human-interface-guidelines/toolbars"
+           }
+          ]
          }
         }
        ]
@@ -25622,7 +26123,13 @@
        "pattern": "doublesubmit",
        "other": "autosave",
        "ifYouPickTheOther": "Half a sentence goes live while people still type. Customers see the wrong price.",
-       "pickTheOtherIf": "you save a draft and publish it only on a click."
+       "pickTheOtherIf": "you save a draft and publish it only on a click.",
+       "sources": [
+        {
+         "name": "WCAG 2.2, Error Prevention (3.3.4)",
+         "url": "https://www.w3.org/WAI/WCAG22/Understanding/error-prevention-legal-financial-data.html"
+        }
+       ]
       }
      },
      {
@@ -25638,7 +26145,13 @@
           "pattern": "settings",
           "other": "a Save button",
           "ifYouPickTheOther": "People move a switch to on and leave the page. The switch is off again when they return.",
-          "pickTheOtherIf": "the settings depend on each other and must change together."
+          "pickTheOtherIf": "the settings depend on each other and must change together.",
+          "sources": [
+           {
+            "name": "NN/g on toggle switches (2018)",
+            "url": "https://www.nngroup.com/articles/toggle-switch-guidelines/"
+           }
+          ]
          }
         },
         {
@@ -25654,7 +26167,13 @@
              "pattern": "optimistic",
              "other": "a Save button",
              "ifYouPickTheOther": "The browser closes, and an hour of work is gone.",
-             "pickTheOtherIf": "people often try things that they do not want to keep."
+             "pickTheOtherIf": "people often try things that they do not want to keep.",
+             "sources": [
+              {
+               "name": "Apple HIG, File management",
+               "url": "https://developer.apple.com/design/human-interface-guidelines/file-management"
+              }
+             ]
             }
            },
            {
@@ -25665,7 +26184,8 @@
              "pattern": "formlayout",
              "other": "autosave",
              "ifYouPickTheOther": "The record is half old and half new while people type. Nobody can tell which version is right.",
-             "pickTheOtherIf": "the form is long. Then save a draft, and still ask for a final Submit."
+             "pickTheOtherIf": "the form is long. Then save a draft, and still ask for a final Submit.",
+             "sources": []
             }
            }
           ]
@@ -25691,7 +26211,17 @@
        "pattern": "formlayout",
        "other": "several steps",
        "ifYouPickTheOther": "People click through every step again and again, although they know the form by heart. Source: NN/g on wizards (2017).",
-       "pickTheOtherIf": "the people are new or do the task only once."
+       "pickTheOtherIf": "the people are new or do the task only once.",
+       "sources": [
+        {
+         "name": "GOV.UK Service Manual, form structure",
+         "url": "https://www.gov.uk/service-manual/design/form-structure"
+        },
+        {
+         "name": "NN/g on wizards (2017)",
+         "url": "https://www.nngroup.com/articles/wizards/"
+        }
+       ]
       }
      },
      {
@@ -25707,7 +26237,17 @@
           "pattern": "formlayout",
           "other": "several steps",
           "ifYouPickTheOther": "People click Next to see two more fields. They do not know how much is still to come.",
-          "pickTheOtherIf": "one answer decides which question comes next."
+          "pickTheOtherIf": "one answer decides which question comes next.",
+          "sources": [
+           {
+            "name": "USWDS, Step indicator",
+            "url": "https://designsystem.digital.gov/components/step-indicator/"
+           },
+           {
+            "name": "GOV.UK Design System, Question pages",
+            "url": "https://design-system.service.gov.uk/patterns/question-pages/"
+           }
+          ]
          }
         },
         {
@@ -25724,7 +26264,17 @@
              "closestPattern": "stepper",
              "other": "one page",
              "ifYouPickTheOther": "People read questions that are not for them, or fields appear and move the page.",
-             "pickTheOtherIf": "everyone answers the same questions."
+             "pickTheOtherIf": "everyone answers the same questions.",
+             "sources": [
+              {
+               "name": "GOV.UK Service Manual, form structure",
+               "url": "https://www.gov.uk/service-manual/design/form-structure"
+              },
+              {
+               "name": "USWDS, Step indicator",
+               "url": "https://designsystem.digital.gov/components/step-indicator/"
+              }
+             ]
             }
            },
            {
@@ -25735,7 +26285,13 @@
              "pattern": "stepper",
              "other": "one page",
              "ifYouPickTheOther": "People see a very long form and may leave. After Submit, the errors are far apart.",
-             "pickTheOtherIf": "the form gets short enough to see at once."
+             "pickTheOtherIf": "the form gets short enough to see at once.",
+             "sources": [
+              {
+               "name": "W3C WAI, multi-page forms",
+               "url": "https://www.w3.org/WAI/tutorials/forms/multi-page/"
+              }
+             ]
             }
            }
           ]
@@ -25762,7 +26318,17 @@
        "closestPattern": "auth",
        "other": "a login screen first",
        "ifYouPickTheOther": "People meet a form before they see what you offer, and some leave. Source: GOV.UK Design System, Create accounts.",
-       "pickTheOtherIf": "the task needs private data from the start."
+       "pickTheOtherIf": "the task needs private data from the start.",
+       "sources": [
+        {
+         "name": "GOV.UK Design System, Create accounts",
+         "url": "https://design-system.service.gov.uk/patterns/create-accounts/"
+        },
+        {
+         "name": "web.dev on sign-up forms",
+         "url": "https://web.dev/articles/sign-up-form-best-practices"
+        }
+       ]
       }
      },
      {
@@ -25778,7 +26344,8 @@
           "pattern": "auth",
           "other": "two screens",
           "ifYouPickTheOther": "People sign up again with an address that already has an account. They get an error and must start again.",
-          "pickTheOtherIf": "new people must give more details than an email address."
+          "pickTheOtherIf": "new people must give more details than an email address.",
+          "sources": []
          }
         },
         {
@@ -25790,7 +26357,13 @@
           "closestPattern": "auth",
           "other": "both forms on one screen",
           "ifYouPickTheOther": "People type their password into the wrong form. They see two email fields and do not know which one is for them.",
-          "pickTheOtherIf": "one field can serve both groups, as with an email code."
+          "pickTheOtherIf": "one field can serve both groups, as with an email code.",
+          "sources": [
+           {
+            "name": "web.dev on sign-up forms",
+            "url": "https://web.dev/articles/sign-up-form-best-practices"
+           }
+          ]
          }
         }
        ]
@@ -25813,7 +26386,17 @@
        "pattern": "searchfirst",
        "other": "a visible label",
        "ifYouPickTheOther": "The header needs one more line for a word that the button already says.",
-       "pickTheOtherIf": "the field searches only one part of the site, like orders."
+       "pickTheOtherIf": "the field searches only one part of the site, like orders.",
+       "sources": [
+        {
+         "name": "W3C WAI, form labels",
+         "url": "https://www.w3.org/WAI/tutorials/forms/labels/"
+        },
+        {
+         "name": "W3C WAI, form instructions",
+         "url": "https://www.w3.org/WAI/tutorials/forms/instructions/"
+        }
+       ]
       }
      },
      {
@@ -25829,7 +26412,17 @@
           "pattern": "labels",
           "other": "a placeholder for the example",
           "ifYouPickTheOther": "People start to type, and the example is gone. They must delete their text to read it again.",
-          "pickTheOtherIf": "the example only gives ideas, and people can answer without it."
+          "pickTheOtherIf": "the example only gives ideas, and people can answer without it.",
+          "sources": [
+           {
+            "name": "GOV.UK Design System, Text input",
+            "url": "https://design-system.service.gov.uk/components/text-input/"
+           },
+           {
+            "name": "W3C WAI, form instructions",
+            "url": "https://www.w3.org/WAI/tutorials/forms/instructions/"
+           }
+          ]
          }
         },
         {
@@ -25841,22 +26434,34 @@
             "label": "Yes",
             "then": {
              "use": "Floating label, with care",
-             "why": "The label starts inside the field and moves up when people type, so it stays in view. Check its size, contrast, autofill and error state. Do not use a placeholder alone: a filled form then shows only values. Source: NN/g on placeholders in form fields (2014).",
+             "why": "The label starts inside the field and moves up when people type, so it stays in view. Check its size, contrast, autofill and error state. Do not use a placeholder alone: a filled form then shows only values. Source for the label that stays in view: NN/g on placeholders in form fields (2014).",
              "pattern": "labels",
              "other": "a label above",
              "ifYouPickTheOther": "The form gets longer. People must scroll through a screen that they could see at once.",
-             "pickTheOtherIf": "you can remove fields, or a longer form does no harm."
+             "pickTheOtherIf": "you can remove fields, or a longer form does no harm.",
+             "sources": [
+              {
+               "name": "NN/g on placeholders in form fields (2014)",
+               "url": "https://www.nngroup.com/articles/form-design-placeholders/"
+              }
+             ]
             }
            },
            {
             "label": "No",
             "then": {
              "use": "Label above the field",
-             "why": "It is always in view and never mixes with the answer. It also has room for long words and translations. Source: GOV.UK Design System, Text input.",
+             "why": "It is always in view and never mixes with the answer. It also has room for long words and translations. Source for the place: GOV.UK Design System, Text input.",
              "pattern": "labels",
              "other": "a floating label",
              "ifYouPickTheOther": "The label becomes small as soon as people type. Long labels do not fit in the field.",
-             "pickTheOtherIf": "you must save height and you tested the small text."
+             "pickTheOtherIf": "you must save height and you tested the small text.",
+             "sources": [
+              {
+               "name": "GOV.UK Design System, Text input",
+               "url": "https://design-system.service.gov.uk/components/text-input/"
+              }
+             ]
             }
            }
           ]
@@ -25882,7 +26487,17 @@
        "pattern": "link",
        "other": "the same tab",
        "ifYouPickTheOther": "People read the help page and return. The form can be empty.",
-       "pickTheOtherIf": "the form keeps its answers when people return."
+       "pickTheOtherIf": "the form keeps its answers when people return.",
+       "sources": [
+        {
+         "name": "GOV.UK Design System, Links",
+         "url": "https://design-system.service.gov.uk/styles/links/"
+        },
+        {
+         "name": "WCAG Technique G200",
+         "url": "https://www.w3.org/WAI/WCAG22/Techniques/general/G200"
+        }
+       ]
       }
      },
      {
@@ -25898,7 +26513,13 @@
           "pattern": "link",
           "other": "the same tab",
           "ifYouPickTheOther": "People switch between the pages and must remember the first page while they read the second.",
-          "pickTheOtherIf": "people use phones. There, the other tab is out of sight. Source: NN/g on new windows and tabs (2020)."
+          "pickTheOtherIf": "people use phones. There, the other tab is out of sight. Source: NN/g on new windows and tabs (2020).",
+          "sources": [
+           {
+            "name": "NN/g on new windows and tabs (2020)",
+            "url": "https://www.nngroup.com/articles/new-browser-windows-and-tabs/"
+           }
+          ]
          }
         },
         {
@@ -25909,7 +26530,17 @@
           "pattern": "link",
           "other": "a new tab",
           "ifYouPickTheOther": "Back does nothing in the new tab. People can think that the site does not work. They also have more and more open tabs. Source: NN/g on new windows and tabs (2020).",
-          "pickTheOtherIf": "people need both pages at the same time."
+          "pickTheOtherIf": "people need both pages at the same time.",
+          "sources": [
+           {
+            "name": "GOV.UK Design System, Links",
+            "url": "https://design-system.service.gov.uk/styles/links/"
+           },
+           {
+            "name": "NN/g on new windows and tabs (2020)",
+            "url": "https://www.nngroup.com/articles/new-browser-windows-and-tabs/"
+           }
+          ]
          }
         }
        ]
