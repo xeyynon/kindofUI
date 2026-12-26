@@ -25,7 +25,7 @@ A small picture that stands for a person. It always has something to show: the p
 
 - **Enter or Space on the button:** Shows the content. The same key hides it again.
 
-Real key presses in Chromium 158 on Windows, 25 December 2026. Not tested: other browsers and screen readers. W3C guide: [Disclosure](https://www.w3.org/WAI/ARIA/apg/patterns/disclosure/).
+Real key presses in Chromium 158 on Windows, 26 December 2026. Not tested: other browsers and screen readers. W3C guide: [Disclosure](https://www.w3.org/WAI/ARIA/apg/patterns/disclosure/).
 
 ## Prompt for an AI assistant
 
@@ -58,7 +58,7 @@ Use the kindofui reference code below for the look and behaviour. Adapt it to my
 
 Must do with the keyboard:
 - Enter or Space on the button: Shows the content. The same key hides it again.
-Real key presses in Chromium 158 on Windows, 25 December 2026. Not tested: other browsers and screen readers.
+Real key presses in Chromium 158 on Windows, 26 December 2026. Not tested: other browsers and screen readers.
 
 ## Code
 

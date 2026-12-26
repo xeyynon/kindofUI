@@ -38,7 +38,7 @@ A search box where you type to run any action. It is fast for power users. The a
 - **Enter:** Runs the marked command.
 - **Escape:** Closes the list. The focus stays in the field.
 
-Real key presses in Chromium 158 on Windows, 25 December 2026. Not tested: other browsers and screen readers. W3C guide: [Combobox](https://www.w3.org/WAI/ARIA/apg/patterns/combobox/).
+Real key presses in Chromium 158 on Windows, 26 December 2026. Not tested: other browsers and screen readers. W3C guide: [Combobox](https://www.w3.org/WAI/ARIA/apg/patterns/combobox/).
 
 ## Prompt for an AI assistant
 
@@ -74,7 +74,7 @@ Must do with the keyboard:
 - Up Arrow: Goes to the option before it.
 - Enter: Runs the marked command.
 - Escape: Closes the list. The focus stays in the field.
-Real key presses in Chromium 158 on Windows, 25 December 2026. Not tested: other browsers and screen readers.
+Real key presses in Chromium 158 on Windows, 26 December 2026. Not tested: other browsers and screen readers.
 
 States to build. In each one, the first part must stay on the screen, and the second part is what the person can do next:
 - Empty: the words in the box. Next: change the words, or see all commands. Example text: "No command matches “the words”." Button: "Show all commands".

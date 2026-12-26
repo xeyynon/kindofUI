@@ -40,7 +40,7 @@ Suggestions appear as you type, with the matching letters highlighted and keyboa
 - **Enter:** Puts the marked option in the field and closes the list.
 - **Escape:** Closes the list. The focus stays in the field.
 
-Real key presses in Chromium 158 on Windows, 25 December 2026. Not tested: other browsers and screen readers. W3C guide: [Combobox](https://www.w3.org/WAI/ARIA/apg/patterns/combobox/).
+Real key presses in Chromium 158 on Windows, 26 December 2026. Not tested: other browsers and screen readers. W3C guide: [Combobox](https://www.w3.org/WAI/ARIA/apg/patterns/combobox/).
 
 ## Prompt for an AI assistant
 
@@ -78,7 +78,7 @@ Must do with the keyboard:
 - Up Arrow: Goes to the option before it.
 - Enter: Puts the marked option in the field and closes the list.
 - Escape: Closes the list. The focus stays in the field.
-Real key presses in Chromium 158 on Windows, 25 December 2026. Not tested: other browsers and screen readers.
+Real key presses in Chromium 158 on Windows, 26 December 2026. Not tested: other browsers and screen readers.
 
 States to build. In each one, the first part must stay on the screen, and the second part is what the person can do next:
 - Empty: the words in the field. Next: take the closest city, or fix the spelling. Example text: "No city matches “the words”. Did you mean Bathinda?" Button: "Use Bathinda".

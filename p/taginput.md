@@ -37,7 +37,7 @@ A text field that turns each entry into a small tag. People can see, check and r
 - **Backspace in the empty field:** Removes the last tag. (our rule)
 - **Enter or Space on the cross of a tag:** Removes the tag. The focus goes to the field. (our rule)
 
-Real key presses in Chromium 158 on Windows, 25 December 2026. Not tested: other browsers and screen readers.
+Real key presses in Chromium 158 on Windows, 26 December 2026. Not tested: other browsers and screen readers.
 
 ## Prompt for an AI assistant
 
@@ -72,7 +72,7 @@ Must do with the keyboard:
 - Enter or Comma: Adds the text in the field as a tag. (our rule)
 - Backspace in the empty field: Removes the last tag. (our rule)
 - Enter or Space on the cross of a tag: Removes the tag. The focus goes to the field. (our rule)
-Real key presses in Chromium 158 on Windows, 25 December 2026. Not tested: other browsers and screen readers.
+Real key presses in Chromium 158 on Windows, 26 December 2026. Not tested: other browsers and screen readers.
 
 States to build. In each one, the first part must stay on the screen, and the second part is what the person can do next:
 - Empty: the field and its label. Next: type the first skill. Example text: "No skills yet. Type one, then press Enter."

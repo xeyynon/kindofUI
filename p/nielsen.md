@@ -19,7 +19,7 @@ These are Jakob Nielsen's ten rules of thumb for usable interfaces. Teams use th
 
 - **Space:** Ticks the box. The same key clears it.
 
-Real key presses in Chromium 158 on Windows, 25 December 2026. Not tested: other browsers and screen readers. W3C guide: [Checkbox](https://www.w3.org/WAI/ARIA/apg/patterns/checkbox/).
+Real key presses in Chromium 158 on Windows, 26 December 2026. Not tested: other browsers and screen readers. W3C guide: [Checkbox](https://www.w3.org/WAI/ARIA/apg/patterns/checkbox/).
 
 ## Prompt for an AI assistant
 
@@ -45,7 +45,7 @@ The kindofui code below is a small working demo of the law.
 
 Must do with the keyboard:
 - Space: Ticks the box. The same key clears it.
-Real key presses in Chromium 158 on Windows, 25 December 2026. Not tested: other browsers and screen readers.
+Real key presses in Chromium 158 on Windows, 26 December 2026. Not tested: other browsers and screen readers.
 
 ## Code
 

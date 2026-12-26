@@ -275,7 +275,7 @@ body{margin:0;background:var(--k-bg);color:var(--k-fg);font:400 16px/1.6 Figtree
 <div><dt><kbd>Enter</kbd> or <kbd>Space</kbd> on Next</dt><dd>Shows the next tip. (our rule)</dd></div>
 <div><dt><kbd>Escape</kbd></dt><dd>Closes the tour. The focus goes to the button that starts it again. (our rule)</dd></div>
 </dl>
-<p>Real key presses in Chromium 158 on Windows, 25 December 2026. Not tested: other browsers and screen readers.</p>
+<p>Real key presses in Chromium 158 on Windows, 26 December 2026. Not tested: other browsers and screen readers.</p>
 </section>
 <h2 class="k-h">Prompt for an AI assistant</h2>
 <div class="k-code"><div class="k-ch"><h3>Prompt</h3><button type="button" class="k-btn" data-k-copy aria-label="Copy Prompt">Copy</button></div><pre tabindex="0" role="region" aria-label="Prompt" class="k-wrap"><code>Build this UI pattern for my app: Product tour.
@@ -308,7 +308,7 @@ Use the kindofui reference code below for the look and behaviour. Adapt it to my
 Must do with the keyboard:
 - Enter or Space on Next: Shows the next tip. (our rule)
 - Escape: Closes the tour. The focus goes to the button that starts it again. (our rule)
-Real key presses in Chromium 158 on Windows, 25 December 2026. Not tested: other browsers and screen readers.</code></pre></div>
+Real key presses in Chromium 158 on Windows, 26 December 2026. Not tested: other browsers and screen readers.</code></pre></div>
 <h2 class="k-h">Code</h2>
 <fieldset class="k-pick" id="k-pick" hidden><legend>Code for</legend><label><input type="radio" name="k-fw" value="HTML" checked><span>HTML</span></label><label><input type="radio" name="k-fw" value="React"><span>React</span></label><label><input type="radio" name="k-fw" value="Vue"><span>Vue</span></label></fieldset>
 <div data-k-fw="HTML">
@@ -613,12 +613,16 @@ const PAIR = {
   src: ['Apple, Human Interface Guidelines: Onboarding', 'https://developer.apple.com/design/human-interface-guidelines/onboarding'],
   run(st, bad, report) {
     const tips = ['Welcome to Fern Notes.', 'Find a note with Search.', 'Put notes in folders.', 'Share a note with your team.', 'Your notes are on all your devices.']; let i = 0, n = 0;
-    st.innerHTML = '<div class="kp-app" inert><div class="kp-hd"><b>Fern Notes</b><button type="button" class="kp-go">New note</button></div><ul class="kp-ls"><li>Shopping for Sunday</li><li>Questions for the dentist</li><li>Names for the cat</li></ul></div><div class="kp-ask"><div role="dialog" aria-modal="true" aria-label="Tour"><p class="kp-sub"></p><p class="kp-tx" aria-live="polite"></p><div class="kp-two">' + (bad ? '' : '<button type="button" class="kp-sk">Skip</button>') + '<button type="button" class="kp-go">Next</button></div></div></div>';
+    st.innerHTML = '<div class="kp-app" inert><div class="kp-hd"><b>Fern Notes</b><button type="button" class="kp-go">New note</button></div><ul class="kp-ls"><li>Shopping for Sunday</li><li>Questions for the dentist</li><li>Names for the cat</li></ul></div><div class="kp-ask"><div role="dialog" aria-label="Tour"><p class="kp-sub"></p><p class="kp-tx" aria-live="polite"></p><div class="kp-two">' + (bad ? '' : '<button type="button" class="kp-sk">Skip</button>') + '<button type="button" class="kp-go">Next</button></div></div></div>';
     const app = st.querySelector('.kp-app'), dlg = st.querySelector('.kp-ask'), next = dlg.querySelector('.kp-go'), skip = dlg.querySelector('.kp-sk'), add = app.querySelector('button');
     const show = () => { dlg.querySelector('.kp-sub').textContent = `Step ${i + 1} of ${tips.length}`; dlg.querySelector('.kp-tx').textContent = tips[i]; next.textContent = i === tips.length - 1 ? 'Done' : 'Next'; }, end = () => { dlg.remove(); app.inert = false; add.focus({ preventScroll: true }); };
     next.addEventListener('click', () => { n++; if (++i === tips.length) end(); else show(); });
     if (skip) skip.addEventListener('click', () => { n++; end(); });
     add.addEventListener('click', () => { n++; st.innerHTML = '<h3>New note</h3><label>Your note<textarea rows="4"></textarea></label>'; st.querySelector('textarea').focus({ preventScroll: true }); report(n); });
+    /* the tour is open from the start, so it holds the focus only after people start to use it. Else nobody could pass this part of the page with Tab */
+    const box = dlg.firstChild; dlg.addEventListener('click', () => { if (dlg.isConnected) box.setAttribute('aria-modal', 'true'); });
+    dlg.addEventListener('keydown', e => { if (e.key === 'Escape' && skip) { e.preventDefault(); n++; end(); } const f = [skip, next].filter(Boolean);
+      if (e.key === 'Tab' && box.ariaModal && document.activeElement === f[e.shiftKey ? 0 : f.length - 1]) { e.preventDefault(); f[e.shiftKey ? f.length - 1 : 0].focus(); } });
     show();
   }
 };

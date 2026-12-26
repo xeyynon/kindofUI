@@ -24,7 +24,7 @@ The more choices people see at once, the longer they can take to decide. Group o
 - **Enter or Space on a header:** Opens the section. The same key closes it again.
 - **Tab:** Goes to the next header, or to a control in the open section.
 
-Real key presses in Chromium 158 on Windows, 25 December 2026. Not tested: other browsers and screen readers. W3C guide: [Accordion](https://www.w3.org/WAI/ARIA/apg/patterns/accordion/).
+Real key presses in Chromium 158 on Windows, 26 December 2026. Not tested: other browsers and screen readers. W3C guide: [Accordion](https://www.w3.org/WAI/ARIA/apg/patterns/accordion/).
 
 ## Prompt for an AI assistant
 
@@ -54,7 +54,7 @@ The kindofui code below is a small working demo of the law.
 Must do with the keyboard:
 - Enter or Space on a header: Opens the section. The same key closes it again.
 - Tab: Goes to the next header, or to a control in the open section.
-Real key presses in Chromium 158 on Windows, 25 December 2026. Not tested: other browsers and screen readers.
+Real key presses in Chromium 158 on Windows, 26 December 2026. Not tested: other browsers and screen readers.
 
 Important: This code shows different versions to compare. Build "Grouped into 4". "16 choices at once" shows the mistake: do not copy it.
 

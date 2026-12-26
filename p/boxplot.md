@@ -28,7 +28,7 @@ Compares groups by their middle value and by their spread. One average cannot sh
 - **Tab:** Goes to the chosen radio button. The next Tab leaves the group.
 - **Space:** Ticks the box. The same key clears it.
 
-Real key presses in Chromium 158 on Windows, 25 December 2026. Not tested: other browsers and screen readers. W3C guide: [Radio group](https://www.w3.org/WAI/ARIA/apg/patterns/radio/), [Checkbox](https://www.w3.org/WAI/ARIA/apg/patterns/checkbox/).
+Real key presses in Chromium 158 on Windows, 26 December 2026. Not tested: other browsers and screen readers. W3C guide: [Radio group](https://www.w3.org/WAI/ARIA/apg/patterns/radio/), [Checkbox](https://www.w3.org/WAI/ARIA/apg/patterns/checkbox/).
 
 ## Prompt for an AI assistant
 
@@ -64,7 +64,7 @@ Must do with the keyboard:
 - Up Arrow or Left Arrow: Goes to the choice before it and chooses it. Before the first one comes the last.
 - Tab: Goes to the chosen radio button. The next Tab leaves the group.
 - Space: Ticks the box. The same key clears it.
-Real key presses in Chromium 158 on Windows, 25 December 2026. Not tested: other browsers and screen readers.
+Real key presses in Chromium 158 on Windows, 26 December 2026. Not tested: other browsers and screen readers.
 
 ## Code
 

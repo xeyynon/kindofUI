@@ -52,6 +52,7 @@ document.querySelectorAll('.s-scrim:not([data-started])').forEach(demo => {
     const open = (o, focus) => { bk.hidden = sh.hidden = !o; pg.inert = o; if (o && focus) sh.setAttribute('aria-modal', 'true'); else sh.removeAttribute('aria-modal'); if (focus) (o ? $('button', sh) : op).focus(); };
     $$('.seg button', s).forEach(b => b.addEventListener('click', () => { v.dataset.m = b.dataset.m; $$('.seg button', s).forEach(x => x.setAttribute('aria-pressed', x === b)); open(true); }));
     bk.addEventListener('click', () => open(false, true)); op.addEventListener('click', () => open(true, true)); $$('button', sh).forEach(b => b.addEventListener('click', () => open(false, true)));
+    sh.addEventListener('mousedown', e => { if (!e.target.closest('button')) e.preventDefault(); });   // a click on the words keeps the focus, so Escape still works
     sh.addEventListener('keydown', e => { const b = $$('button', sh), z = b.length - 1;   // Tab stays in the sheet; Escape is the way out
         if (e.key === 'Escape') { e.preventDefault(); e.stopPropagation(); open(false, true); }
         else if (e.key === 'Tab' && document.activeElement === b[e.shiftKey ? 0 : z]) { e.preventDefault(); b[e.shiftKey ? z : 0].focus(); } }); open(true);

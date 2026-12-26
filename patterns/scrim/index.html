@@ -216,7 +216,7 @@ body{margin:0;background:var(--k-bg);color:var(--k-fg);font:400 16px/1.6 Figtree
 <div><dt><kbd>Shift</kbd>+<kbd>Tab</kbd></dt><dd>Goes back one control. Before the first one comes the last.</dd></div>
 <div><dt><kbd>Escape</kbd></dt><dd>Closes the dialog. The focus goes back to the button that opened it.</dd></div>
 </dl>
-<p>Real key presses in Chromium 158 on Windows, 25 December 2026. Not tested: other browsers and screen readers. W3C guide: <a href="https://www.w3.org/WAI/ARIA/apg/patterns/dialog-modal/">Modal dialog</a>.</p>
+<p>Real key presses in Chromium 158 on Windows, 26 December 2026. Not tested: other browsers and screen readers. W3C guide: <a href="https://www.w3.org/WAI/ARIA/apg/patterns/dialog-modal/">Modal dialog</a>.</p>
 </section>
 <h2 class="k-h">Prompt for an AI assistant</h2>
 <div class="k-code"><div class="k-ch"><h3>Prompt</h3><button type="button" class="k-btn" data-k-copy aria-label="Copy Prompt">Copy</button></div><pre tabindex="0" role="region" aria-label="Prompt" class="k-wrap"><code>Build this UI pattern for my app: Backdrop (scrim).
@@ -251,7 +251,7 @@ Must do with the keyboard:
 - Tab: Goes to the next control in the dialog. After the last one comes the first.
 - Shift+Tab: Goes back one control. Before the first one comes the last.
 - Escape: Closes the dialog. The focus goes back to the button that opened it.
-Real key presses in Chromium 158 on Windows, 25 December 2026. Not tested: other browsers and screen readers.</code></pre></div>
+Real key presses in Chromium 158 on Windows, 26 December 2026. Not tested: other browsers and screen readers.</code></pre></div>
 <h2 class="k-h">Code</h2>
 <fieldset class="k-pick" id="k-pick" hidden><legend>Code for</legend><label><input type="radio" name="k-fw" value="HTML" checked><span>HTML</span></label><label><input type="radio" name="k-fw" value="React"><span>React</span></label><label><input type="radio" name="k-fw" value="Vue"><span>Vue</span></label></fieldset>
 <div data-k-fw="HTML">
@@ -295,6 +295,7 @@ Real key presses in Chromium 158 on Windows, 25 December 2026. Not tested: other
     const open = (o, focus) =&gt; { bk.hidden = sh.hidden = !o; pg.inert = o; if (o &amp;&amp; focus) sh.setAttribute('aria-modal', 'true'); else sh.removeAttribute('aria-modal'); if (focus) (o ? $('button', sh) : op).focus(); };
     $$('.seg button', s).forEach(b =&gt; b.addEventListener('click', () =&gt; { v.dataset.m = b.dataset.m; $$('.seg button', s).forEach(x =&gt; x.setAttribute('aria-pressed', x === b)); open(true); }));
     bk.addEventListener('click', () =&gt; open(false, true)); op.addEventListener('click', () =&gt; open(true, true)); $$('button', sh).forEach(b =&gt; b.addEventListener('click', () =&gt; open(false, true)));
+    sh.addEventListener('mousedown', e =&gt; { if (!e.target.closest('button')) e.preventDefault(); });   // a click on the words keeps the focus, so Escape still works
     sh.addEventListener('keydown', e =&gt; { const b = $$('button', sh), z = b.length - 1;   // Tab stays in the sheet; Escape is the way out
         if (e.key === 'Escape') { e.preventDefault(); e.stopPropagation(); open(false, true); }
         else if (e.key === 'Tab' &amp;&amp; document.activeElement === b[e.shiftKey ? 0 : z]) { e.preventDefault(); b[e.shiftKey ? z : 0].focus(); } }); open(true);
@@ -424,6 +425,7 @@ document.querySelectorAll('.s-scrim:not([data-started])').forEach(demo => {
     const open = (o, focus) => { bk.hidden = sh.hidden = !o; pg.inert = o; if (o && focus) sh.setAttribute('aria-modal', 'true'); else sh.removeAttribute('aria-modal'); if (focus) (o ? $('button', sh) : op).focus(); };
     $$('.seg button', s).forEach(b => b.addEventListener('click', () => { v.dataset.m = b.dataset.m; $$('.seg button', s).forEach(x => x.setAttribute('aria-pressed', x === b)); open(true); }));
     bk.addEventListener('click', () => open(false, true)); op.addEventListener('click', () => open(true, true)); $$('button', sh).forEach(b => b.addEventListener('click', () => open(false, true)));
+    sh.addEventListener('mousedown', e => { if (!e.target.closest('button')) e.preventDefault(); });   // a click on the words keeps the focus, so Escape still works
     sh.addEventListener('keydown', e => { const b = $$('button', sh), z = b.length - 1;   // Tab stays in the sheet; Escape is the way out
         if (e.key === 'Escape') { e.preventDefault(); e.stopPropagation(); open(false, true); }
         else if (e.key === 'Tab' && document.activeElement === b[e.shiftKey ? 0 : z]) { e.preventDefault(); b[e.shiftKey ? z : 0].focus(); } }); open(true);

@@ -38,7 +38,7 @@ Infinite scroll loads more items when you reach the bottom. It is good when peop
 - **Page Up:** Goes to the item before it. (W3C: optional)
 - **Control+End:** Leaves the list, so the next Tab goes on after it. (W3C: optional)
 
-Real key presses in Chromium 158 on Windows, 25 December 2026. Not tested: other browsers and screen readers. W3C guide: [Feed](https://www.w3.org/WAI/ARIA/apg/patterns/feed/).
+Real key presses in Chromium 158 on Windows, 26 December 2026. Not tested: other browsers and screen readers. W3C guide: [Feed](https://www.w3.org/WAI/ARIA/apg/patterns/feed/).
 
 ## Prompt for an AI assistant
 
@@ -74,7 +74,7 @@ Must do with the keyboard:
 - Page Down: Goes to the next item. (W3C: optional)
 - Page Up: Goes to the item before it. (W3C: optional)
 - Control+End: Leaves the list, so the next Tab goes on after it. (W3C: optional)
-Real key presses in Chromium 158 on Windows, 25 December 2026. Not tested: other browsers and screen readers.
+Real key presses in Chromium 158 on Windows, 26 December 2026. Not tested: other browsers and screen readers.
 
 States to build. In each one, the first part must stay on the screen, and the second part is what the person can do next:
 - Empty: the items. The end of the list is clear. Next: go back to the top. Example text: "You have seen all the items." Button: "Back to the top".

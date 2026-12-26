@@ -35,7 +35,7 @@ Preferences grouped under clear headings, with switches that act at once. Risky 
 
 - **Enter or Space:** Turns the button on. The same key turns it off.
 
-Real key presses in Chromium 158 on Windows, 25 December 2026. Not tested: other browsers and screen readers. W3C guide: [Button](https://www.w3.org/WAI/ARIA/apg/patterns/button/).
+Real key presses in Chromium 158 on Windows, 26 December 2026. Not tested: other browsers and screen readers. W3C guide: [Button](https://www.w3.org/WAI/ARIA/apg/patterns/button/).
 
 ## Prompt for an AI assistant
 
@@ -68,7 +68,7 @@ Use the kindofui reference code below for the look and behaviour. Adapt it to my
 
 Must do with the keyboard:
 - Enter or Space: Turns the button on. The same key turns it off.
-Real key presses in Chromium 158 on Windows, 25 December 2026. Not tested: other browsers and screen readers.
+Real key presses in Chromium 158 on Windows, 26 December 2026. Not tested: other browsers and screen readers.
 
 States to build. In each one, the first part must stay on the screen, and the second part is what the person can do next:
 - Loading: the name of each setting. Next: read them. No switch shows a wrong value. Example text: "Loading your choices…"

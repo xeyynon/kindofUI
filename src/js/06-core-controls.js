@@ -130,6 +130,7 @@
   op.addEventListener('click', () => dlg.hidden ? show() : hide(true)); $('.cl', s).addEventListener('click', () => hide(true));
   $('.pv', s).addEventListener('click', () => { cur = month(cur, -1); draw(); }); $('.nx', s).addEventListener('click', () => { cur = month(cur, 1); draw(); });
   body.addEventListener('click', e => { const td = e.target.closest('td'); if (td && td._d) pick(td._d); });
+  dlg.addEventListener('mousedown', e => { if (!e.target.closest('button,td[tabindex]')) e.preventDefault(); });   // a click on the words keeps the focus, so Escape still works
   dlg.addEventListener('keydown', e => { const k = e.key, stop = () => { e.preventDefault(); e.stopPropagation(); };
     if (k === 'Escape') { stop(); return hide(true); }
     if (k === 'Tab') { const t = [...$$('button', dlg), $('td[tabindex="0"]', dlg)], i = t.indexOf(document.activeElement); stop(); return t[(i + (e.shiftKey ? t.length - 1 : 1)) % t.length].focus(); }

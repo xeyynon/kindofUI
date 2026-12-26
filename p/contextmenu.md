@@ -38,7 +38,7 @@ A short menu for one item. It opens at the mouse pointer after a right-click, or
 - **Escape:** Closes the menu. The focus goes back to the button.
 - **Tab:** Leaves the menu and closes it.
 
-Real key presses in Chromium 158 on Windows, 25 December 2026. Not tested: other browsers and screen readers. W3C guide: [Menu and Menubar](https://www.w3.org/WAI/ARIA/apg/patterns/menubar/), [Menu button](https://www.w3.org/WAI/ARIA/apg/patterns/menu-button/).
+Real key presses in Chromium 158 on Windows, 26 December 2026. Not tested: other browsers and screen readers. W3C guide: [Menu and Menubar](https://www.w3.org/WAI/ARIA/apg/patterns/menubar/), [Menu button](https://www.w3.org/WAI/ARIA/apg/patterns/menu-button/).
 
 ## Prompt for an AI assistant
 
@@ -83,7 +83,7 @@ Must do with the keyboard:
 - Enter on an item: Chooses the item and closes the menu.
 - Escape: Closes the menu. The focus goes back to the button.
 - Tab: Leaves the menu and closes it.
-Real key presses in Chromium 158 on Windows, 25 December 2026. Not tested: other browsers and screen readers.
+Real key presses in Chromium 158 on Windows, 26 December 2026. Not tested: other browsers and screen readers.
 
 ## Code
 

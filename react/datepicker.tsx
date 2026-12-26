@@ -156,7 +156,8 @@ export function DatePicker({ label, value, defaultValue = null, onValueChange, r
       <p className="m" id={`${field}-m`} role="status">{error || (now && message ? message(now) : hint)}</p>
 
       {day && (
-        <div ref={dialog} className="dlg" role="dialog" aria-modal="true" aria-label={t.choose} onKeyDown={onDialogKey}>
+        <div ref={dialog} className="dlg" role="dialog" aria-modal="true" aria-label={t.choose} onKeyDown={onDialogKey}
+          onMouseDown={e => { if (!(e.target as Element).closest('button, td[tabindex]')) e.preventDefault(); }}>{/* a click on the words keeps the focus, so Escape still works */}
           <div className="hd">
             <button type="button" aria-label={t.previous} onClick={() => setDay(plusMonths(day, -1))}>
               <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M10 3 5 8l5 5" fill="none" stroke="currentColor" strokeWidth="1.8" /></svg>

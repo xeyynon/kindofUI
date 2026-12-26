@@ -26,7 +26,7 @@ A box that people tick to say yes. In a group, people can tick any number of box
 - **Space:** Ticks the box. The same key clears it.
 - **Space on the top box:** Ticks all the boxes. The same key clears them all. (our rule)
 
-Real key presses in Chromium 158 on Windows, 25 December 2026. Not tested: other browsers and screen readers. W3C guide: [Checkbox](https://www.w3.org/WAI/ARIA/apg/patterns/checkbox/).
+Real key presses in Chromium 158 on Windows, 26 December 2026. Not tested: other browsers and screen readers. W3C guide: [Checkbox](https://www.w3.org/WAI/ARIA/apg/patterns/checkbox/).
 
 ## Prompt for an AI assistant
 
@@ -60,7 +60,7 @@ Use the kindofui reference code below for the look and behaviour. Adapt it to my
 Must do with the keyboard:
 - Space: Ticks the box. The same key clears it.
 - Space on the top box: Ticks all the boxes. The same key clears them all. (our rule)
-Real key presses in Chromium 158 on Windows, 25 December 2026. Not tested: other browsers and screen readers.
+Real key presses in Chromium 158 on Windows, 26 December 2026. Not tested: other browsers and screen readers.
 
 ## Code
 

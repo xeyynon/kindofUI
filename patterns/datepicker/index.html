@@ -292,7 +292,7 @@ body{margin:0;background:var(--k-bg);color:var(--k-fg);font:400 16px/1.6 Figtree
 <div><dt><kbd>Shift</kbd>+<kbd>Tab</kbd></dt><dd>Goes back one control. Before the first one comes the last.</dd></div>
 <div><dt><kbd>Escape</kbd></dt><dd>Closes the dialog. The focus goes back to the button that opened it.</dd></div>
 </dl>
-<p>Real key presses in Chromium 158 on Windows, 25 December 2026. Not tested: other browsers and screen readers. W3C guide: <a href="https://www.w3.org/WAI/ARIA/apg/patterns/dialog-modal/examples/datepicker-dialog/">Date picker dialog</a>.</p>
+<p>Real key presses in Chromium 158 on Windows, 26 December 2026. Not tested: other browsers and screen readers. W3C guide: <a href="https://www.w3.org/WAI/ARIA/apg/patterns/dialog-modal/examples/datepicker-dialog/">Date picker dialog</a>.</p>
 </section>
 <h2 class="k-h">Prompt for an AI assistant</h2>
 <div class="k-code"><div class="k-ch"><h3>Prompt</h3><button type="button" class="k-btn" data-k-copy aria-label="Copy Prompt">Copy</button></div><pre tabindex="0" role="region" aria-label="Prompt" class="k-wrap"><code>Build this UI pattern for my app: Date picker.
@@ -338,7 +338,7 @@ Must do with the keyboard:
 - Tab: Goes to the next control in the dialog. After the last one comes the first.
 - Shift+Tab: Goes back one control. Before the first one comes the last.
 - Escape: Closes the dialog. The focus goes back to the button that opened it.
-Real key presses in Chromium 158 on Windows, 25 December 2026. Not tested: other browsers and screen readers.</code></pre></div>
+Real key presses in Chromium 158 on Windows, 26 December 2026. Not tested: other browsers and screen readers.</code></pre></div>
 <h2 class="k-h">Code</h2>
 <fieldset class="k-pick" id="k-pick" hidden><legend>Code for</legend><label><input type="radio" name="k-fw" value="HTML" checked><span>HTML</span></label><label><input type="radio" name="k-fw" value="React"><span>React</span></label><label><input type="radio" name="k-fw" value="Vue"><span>Vue</span></label></fieldset>
 <div data-k-fw="HTML">
@@ -423,6 +423,7 @@ Real key presses in Chromium 158 on Windows, 25 December 2026. Not tested: other
     op.addEventListener('click', () =&gt; dlg.hidden ? show() : hide(true)); $('.cl', s).addEventListener('click', () =&gt; hide(true));
     $('.pv', s).addEventListener('click', () =&gt; { cur = month(cur, -1); draw(); }); $('.nx', s).addEventListener('click', () =&gt; { cur = month(cur, 1); draw(); });
     body.addEventListener('click', e =&gt; { const td = e.target.closest('td'); if (td &amp;&amp; td._d) pick(td._d); });
+    dlg.addEventListener('mousedown', e =&gt; { if (!e.target.closest('button,td[tabindex]')) e.preventDefault(); });   // a click on the words keeps the focus, so Escape still works
     dlg.addEventListener('keydown', e =&gt; { const k = e.key, stop = () =&gt; { e.preventDefault(); e.stopPropagation(); };
       if (k === 'Escape') { stop(); return hide(true); }
       if (k === 'Tab') { const t = [...$$('button', dlg), $('td[tabindex=&quot;0&quot;]', dlg)], i = t.indexOf(document.activeElement); stop(); return t[(i + (e.shiftKey ? t.length - 1 : 1)) % t.length].focus(); }
@@ -615,7 +616,8 @@ export function DatePicker({ label, value, defaultValue = null, onValueChange, r
       &lt;p className=&quot;m&quot; id={`${field}-m`} role=&quot;status&quot;&gt;{error || (now &amp;&amp; message ? message(now) : hint)}&lt;/p&gt;
 
       {day &amp;&amp; (
-        &lt;div ref={dialog} className=&quot;dlg&quot; role=&quot;dialog&quot; aria-modal=&quot;true&quot; aria-label={t.choose} onKeyDown={onDialogKey}&gt;
+        &lt;div ref={dialog} className=&quot;dlg&quot; role=&quot;dialog&quot; aria-modal=&quot;true&quot; aria-label={t.choose} onKeyDown={onDialogKey}
+          onMouseDown={e =&gt; { if (!(e.target as Element).closest('button, td[tabindex]')) e.preventDefault(); }}&gt;{/* a click on the words keeps the focus, so Escape still works */}
           &lt;div className=&quot;hd&quot;&gt;
             &lt;button type=&quot;button&quot; aria-label={t.previous} onClick={() =&gt; setDay(plusMonths(day, -1))}&gt;
               &lt;svg viewBox=&quot;0 0 16 16&quot; aria-hidden=&quot;true&quot;&gt;&lt;path d=&quot;M10 3 5 8l5 5&quot; fill=&quot;none&quot; stroke=&quot;currentColor&quot; strokeWidth=&quot;1.8&quot; /&gt;&lt;/svg&gt;
@@ -745,6 +747,7 @@ document.querySelectorAll('.s-date:not([data-started])').forEach(demo => {
     op.addEventListener('click', () => dlg.hidden ? show() : hide(true)); $('.cl', s).addEventListener('click', () => hide(true));
     $('.pv', s).addEventListener('click', () => { cur = month(cur, -1); draw(); }); $('.nx', s).addEventListener('click', () => { cur = month(cur, 1); draw(); });
     body.addEventListener('click', e => { const td = e.target.closest('td'); if (td && td._d) pick(td._d); });
+    dlg.addEventListener('mousedown', e => { if (!e.target.closest('button,td[tabindex]')) e.preventDefault(); });   // a click on the words keeps the focus, so Escape still works
     dlg.addEventListener('keydown', e => { const k = e.key, stop = () => { e.preventDefault(); e.stopPropagation(); };
       if (k === 'Escape') { stop(); return hide(true); }
       if (k === 'Tab') { const t = [...$$('button', dlg), $('td[tabindex="0"]', dlg)], i = t.indexOf(document.activeElement); stop(); return t[(i + (e.shiftKey ? t.length - 1 : 1)) % t.length].focus(); }

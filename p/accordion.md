@@ -26,7 +26,7 @@ Stacked headers that expand to show their content. In some versions, a section t
 - **Enter or Space on a header:** Opens the section. The same key closes it again.
 - **Tab:** Goes to the next header, or to a control in the open section.
 
-Real key presses in Chromium 158 on Windows, 25 December 2026. Not tested: other browsers and screen readers. W3C guide: [Accordion](https://www.w3.org/WAI/ARIA/apg/patterns/accordion/).
+Real key presses in Chromium 158 on Windows, 26 December 2026. Not tested: other browsers and screen readers. W3C guide: [Accordion](https://www.w3.org/WAI/ARIA/apg/patterns/accordion/).
 
 ## Prompt for an AI assistant
 
@@ -59,7 +59,7 @@ Use the kindofui reference code below for the look and behaviour. Adapt it to my
 Must do with the keyboard:
 - Enter or Space on a header: Opens the section. The same key closes it again.
 - Tab: Goes to the next header, or to a control in the open section.
-Real key presses in Chromium 158 on Windows, 25 December 2026. Not tested: other browsers and screen readers.
+Real key presses in Chromium 158 on Windows, 26 December 2026. Not tested: other browsers and screen readers.
 
 Important: The same name on each details element makes a group: only one part is open at a time, on the whole page. A second list on the page needs a name of its own.
 

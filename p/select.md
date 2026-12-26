@@ -28,7 +28,7 @@ A closed field that opens a list. People choose one item from it. It saves space
 - **Up Arrow:** Chooses the item before it. (our rule)
 - **A to Z:** Chooses the next item that starts with the letter. (our rule)
 
-Real key presses in Chromium 158 on Windows, 25 December 2026. Not tested: other browsers and screen readers.
+Real key presses in Chromium 158 on Windows, 26 December 2026. Not tested: other browsers and screen readers.
 
 ## Prompt for an AI assistant
 
@@ -64,7 +64,7 @@ Must do with the keyboard:
 - Down Arrow: Chooses the next item in the list. (our rule)
 - Up Arrow: Chooses the item before it. (our rule)
 - A to Z: Chooses the next item that starts with the letter. (our rule)
-Real key presses in Chromium 158 on Windows, 25 December 2026. Not tested: other browsers and screen readers.
+Real key presses in Chromium 158 on Windows, 26 December 2026. Not tested: other browsers and screen readers.
 
 ## Code
 

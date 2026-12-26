@@ -31,7 +31,7 @@ Switch between views of the same thing without leaving the page. In the tab cont
 - **Right Arrow or Left Arrow:** Shows the panel of the tab at once. (W3C: optional)
 - **Tab:** Leaves the tab list. It does not stop on each tab.
 
-Real key presses in Chromium 158 on Windows, 25 December 2026. Not tested: other browsers and screen readers. W3C guide: [Tabs](https://www.w3.org/WAI/ARIA/apg/patterns/tabs/).
+Real key presses in Chromium 158 on Windows, 26 December 2026. Not tested: other browsers and screen readers. W3C guide: [Tabs](https://www.w3.org/WAI/ARIA/apg/patterns/tabs/).
 
 ## Prompt for an AI assistant
 
@@ -69,7 +69,7 @@ Must do with the keyboard:
 - End: Goes to the last tab. (W3C: optional)
 - Right Arrow or Left Arrow: Shows the panel of the tab at once. (W3C: optional)
 - Tab: Leaves the tab list. It does not stop on each tab.
-Real key presses in Chromium 158 on Windows, 25 December 2026. Not tested: other browsers and screen readers.
+Real key presses in Chromium 158 on Windows, 26 December 2026. Not tested: other browsers and screen readers.
 
 ## Code
 

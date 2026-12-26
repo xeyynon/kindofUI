@@ -39,7 +39,7 @@ Rows of records with a sticky header. Each column header sorts the rows when you
 
 - **Enter or Space on a column name:** Sorts the rows by this column. The same key turns the order round.
 
-Real key presses in Chromium 158 on Windows, 25 December 2026. Not tested: other browsers and screen readers. W3C guide: [Button](https://www.w3.org/WAI/ARIA/apg/patterns/button/).
+Real key presses in Chromium 158 on Windows, 26 December 2026. Not tested: other browsers and screen readers. W3C guide: [Button](https://www.w3.org/WAI/ARIA/apg/patterns/button/).
 
 ## Prompt for an AI assistant
 
@@ -73,7 +73,7 @@ Use the kindofui reference code below for the look and behaviour. Adapt it to my
 
 Must do with the keyboard:
 - Enter or Space on a column name: Sorts the rows by this column. The same key turns the order round.
-Real key presses in Chromium 158 on Windows, 25 December 2026. Not tested: other browsers and screen readers.
+Real key presses in Chromium 158 on Windows, 26 December 2026. Not tested: other browsers and screen readers.
 
 States to build. In each one, the first part must stay on the screen, and the second part is what the person can do next:
 - Empty: the column names and the filter that hides the rows. Next: clear the filter. Example text: "Nobody on the Legal team." Button: "Show all teams".

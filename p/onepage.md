@@ -24,7 +24,7 @@ The whole site is one long page. The links at the top do not open other pages. T
 
 - **Enter:** Follows the link. The focus goes to its target.
 
-Real key presses in Chromium 158 on Windows, 25 December 2026. Not tested: other browsers and screen readers. W3C guide: [Link](https://www.w3.org/WAI/ARIA/apg/patterns/link/).
+Real key presses in Chromium 158 on Windows, 26 December 2026. Not tested: other browsers and screen readers. W3C guide: [Link](https://www.w3.org/WAI/ARIA/apg/patterns/link/).
 
 ## Prompt for an AI assistant
 
@@ -58,7 +58,7 @@ Use the kindofui reference code below for the look and behaviour. Adapt it to my
 
 Must do with the keyboard:
 - Enter: Follows the link. The focus goes to its target.
-Real key presses in Chromium 158 on Windows, 25 December 2026. Not tested: other browsers and screen readers.
+Real key presses in Chromium 158 on Windows, 26 December 2026. Not tested: other browsers and screen readers.
 
 ## Code
 

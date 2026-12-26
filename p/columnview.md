@@ -32,7 +32,7 @@ Each level of a file system gets its own column. A choice in one column opens it
 - **Home or End:** Goes to the first or the last item in the column. (our rule)
 - **A to Z:** Goes to the next item that starts with the letter. (our rule)
 
-Real key presses in Chromium 158 on Windows, 25 December 2026. Not tested: other browsers and screen readers.
+Real key presses in Chromium 158 on Windows, 26 December 2026. Not tested: other browsers and screen readers.
 
 ## Prompt for an AI assistant
 
@@ -71,7 +71,7 @@ Must do with the keyboard:
 - Left Arrow: Goes back to the folder in the column before it. (our rule)
 - Home or End: Goes to the first or the last item in the column. (our rule)
 - A to Z: Goes to the next item that starts with the letter. (our rule)
-Real key presses in Chromium 158 on Windows, 25 December 2026. Not tested: other browsers and screen readers.
+Real key presses in Chromium 158 on Windows, 26 December 2026. Not tested: other browsers and screen readers.
 
 ## Code
 

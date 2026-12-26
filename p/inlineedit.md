@@ -28,7 +28,7 @@ People change one value in the place where they read it. No other page opens, an
 - **Enter in the field:** Saves the new text. The focus goes back to the button. (our rule)
 - **Escape in the field:** Closes the field and brings back the old text. The focus goes back to the button. (our rule)
 
-Real key presses in Chromium 158 on Windows, 25 December 2026. Not tested: other browsers and screen readers.
+Real key presses in Chromium 158 on Windows, 26 December 2026. Not tested: other browsers and screen readers.
 
 ## Prompt for an AI assistant
 
@@ -64,7 +64,7 @@ Use the kindofui reference code below for the look and behaviour. Adapt it to my
 Must do with the keyboard:
 - Enter in the field: Saves the new text. The focus goes back to the button. (our rule)
 - Escape in the field: Closes the field and brings back the old text. The focus goes back to the button. (our rule)
-Real key presses in Chromium 158 on Windows, 25 December 2026. Not tested: other browsers and screen readers.
+Real key presses in Chromium 158 on Windows, 26 December 2026. Not tested: other browsers and screen readers.
 
 ## Code
 

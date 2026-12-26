@@ -30,7 +30,7 @@ A modal blocks the page to ask for a decision. A toast is a short message at the
 - **Shift+Tab:** Goes back one control. Before the first one comes the last.
 - **Escape:** Closes the dialog. The focus goes back to the button that opened it.
 
-Real key presses in Chromium 158 on Windows, 25 December 2026. Not tested: other browsers and screen readers. W3C guide: [Modal dialog](https://www.w3.org/WAI/ARIA/apg/patterns/dialog-modal/).
+Real key presses in Chromium 158 on Windows, 26 December 2026. Not tested: other browsers and screen readers. W3C guide: [Modal dialog](https://www.w3.org/WAI/ARIA/apg/patterns/dialog-modal/).
 
 ## Prompt for an AI assistant
 
@@ -66,7 +66,7 @@ Must do with the keyboard:
 - Tab: Goes to the next control in the dialog. After the last one comes the first.
 - Shift+Tab: Goes back one control. Before the first one comes the last.
 - Escape: Closes the dialog. The focus goes back to the button that opened it.
-Real key presses in Chromium 158 on Windows, 25 December 2026. Not tested: other browsers and screen readers.
+Real key presses in Chromium 158 on Windows, 26 December 2026. Not tested: other browsers and screen readers.
 
 ## Code
 
@@ -130,6 +130,7 @@ document.querySelectorAll('.s-modal:not([data-started])').forEach(demo => {
   const moClose=()=>{ov.hidden=true;moDlg.removeAttribute('aria-modal');moOpen.focus()};
   moOpen.addEventListener('click',()=>{ov.hidden=false;moDlg.setAttribute('aria-modal','true');clearTimeout(tt);toast.hidden=true;$('#mo-cancel').focus()});
   $('#mo-cancel').addEventListener('click',moClose);
+  ov.addEventListener('mousedown',e=>{if(!e.target.closest('button'))e.preventDefault()});   // a click on the words keeps the focus, so Escape still works
   ov.addEventListener('keydown',e=>{if(e.key==='Escape'){e.stopPropagation();moClose();return}
     if(e.key==='Tab'){const f=[...moDlg.querySelectorAll('button')],i=f.indexOf(document.activeElement);if(e.shiftKey&&i<=0){e.preventDefault();f[f.length-1].focus()}else if(!e.shiftKey&&i===f.length-1){e.preventDefault();f[0].focus()}}});
   const moHide=()=>{clearTimeout(tt);const had=toast.contains(document.activeElement);toast.hidden=true;if(had)moOpen.focus()};

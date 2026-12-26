@@ -28,7 +28,7 @@ What readers write about a page, with each answer under the comment that it belo
 - **Enter or Space on Reply:** Opens the field below the comment and puts the focus in it. (our rule)
 - **Escape in the field:** Closes the field and keeps the words. The focus goes back to Reply. (our rule)
 
-Real key presses in Chromium 158 on Windows, 25 December 2026. Not tested: other browsers and screen readers.
+Real key presses in Chromium 158 on Windows, 26 December 2026. Not tested: other browsers and screen readers.
 
 ## Prompt for an AI assistant
 
@@ -64,7 +64,7 @@ Use the kindofui reference code below for the look and behaviour. Adapt it to my
 Must do with the keyboard:
 - Enter or Space on Reply: Opens the field below the comment and puts the focus in it. (our rule)
 - Escape in the field: Closes the field and keeps the words. The focus goes back to Reply. (our rule)
-Real key presses in Chromium 158 on Windows, 25 December 2026. Not tested: other browsers and screen readers.
+Real key presses in Chromium 158 on Windows, 26 December 2026. Not tested: other browsers and screen readers.
 
 ## Code
 

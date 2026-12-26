@@ -31,7 +31,7 @@ A bar between two parts of a window. People move it to give one part more room. 
 - **Home:** Makes the first part as small as it can be. Here that closes it. (W3C: optional)
 - **End:** Makes the first part as large as it can be. (W3C: optional)
 
-Real key presses in Chromium 158 on Windows, 25 December 2026. Not tested: other browsers and screen readers. W3C guide: [Window splitter](https://www.w3.org/WAI/ARIA/apg/patterns/windowsplitter/).
+Real key presses in Chromium 158 on Windows, 26 December 2026. Not tested: other browsers and screen readers. W3C guide: [Window splitter](https://www.w3.org/WAI/ARIA/apg/patterns/windowsplitter/).
 
 ## Prompt for an AI assistant
 
@@ -70,7 +70,7 @@ Must do with the keyboard:
 - Enter: Closes the first part. The same key opens it again at the same width.
 - Home: Makes the first part as small as it can be. Here that closes it. (W3C: optional)
 - End: Makes the first part as large as it can be. (W3C: optional)
-Real key presses in Chromium 158 on Windows, 25 December 2026. Not tested: other browsers and screen readers.
+Real key presses in Chromium 158 on Windows, 26 December 2026. Not tested: other browsers and screen readers.
 
 ## Code
 

@@ -28,7 +28,7 @@ The form checks a field when you leave it. After a field shows an error, the for
 - **Enter in a field with a mistake:** Checks the form. The focus goes to the list of mistakes. (our rule)
 - **Enter on a mistake in the list:** Goes to the field that has the mistake. (our rule)
 
-Real key presses in Chromium 158 on Windows, 25 December 2026. Not tested: other browsers and screen readers.
+Real key presses in Chromium 158 on Windows, 26 December 2026. Not tested: other browsers and screen readers.
 
 ## Prompt for an AI assistant
 
@@ -62,7 +62,7 @@ Use the kindofui reference code below for the look and behaviour. Adapt it to my
 Must do with the keyboard:
 - Enter in a field with a mistake: Checks the form. The focus goes to the list of mistakes. (our rule)
 - Enter on a mistake in the list: Goes to the field that has the mistake. (our rule)
-Real key presses in Chromium 158 on Windows, 25 December 2026. Not tested: other browsers and screen readers.
+Real key presses in Chromium 158 on Windows, 26 December 2026. Not tested: other browsers and screen readers.
 
 ## Code
 

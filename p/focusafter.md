@@ -22,7 +22,7 @@ After a delete, a closed dialog or a new view, put keyboard focus in a sensible 
 
 - **Enter or Space on Delete:** Deletes the item. The focus goes to the next Delete button. (our rule)
 
-Real key presses in Chromium 158 on Windows, 25 December 2026. Not tested: other browsers and screen readers.
+Real key presses in Chromium 158 on Windows, 26 December 2026. Not tested: other browsers and screen readers.
 
 ## Prompt for an AI assistant
 
@@ -50,7 +50,7 @@ The kindofui code below is a small working demo of the practice.
 
 Must do with the keyboard:
 - Enter or Space on Delete: Deletes the item. The focus goes to the next Delete button. (our rule)
-Real key presses in Chromium 158 on Windows, 25 December 2026. Not tested: other browsers and screen readers.
+Real key presses in Chromium 158 on Windows, 26 December 2026. Not tested: other browsers and screen readers.
 
 Important: This code shows different versions to compare. Build "Focus moves on". "Focus is lost" shows the mistake: do not copy it.
 

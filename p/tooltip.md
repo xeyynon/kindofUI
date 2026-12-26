@@ -29,7 +29,7 @@ A tooltip is a short label that appears on hover or focus. A popover is a small 
 - **Popover, Tab:** Goes to each link or control in the open part. (W3C: optional)
 - **Popover, Escape:** Hides the open part. The focus goes back to the button. (W3C: optional)
 
-Real key presses in Chromium 158 on Windows, 25 December 2026. Not tested: other browsers and screen readers. W3C guide: [Tooltip](https://www.w3.org/WAI/ARIA/apg/patterns/tooltip/), [Disclosure](https://www.w3.org/WAI/ARIA/apg/patterns/disclosure/).
+Real key presses in Chromium 158 on Windows, 26 December 2026. Not tested: other browsers and screen readers. W3C guide: [Tooltip](https://www.w3.org/WAI/ARIA/apg/patterns/tooltip/), [Disclosure](https://www.w3.org/WAI/ARIA/apg/patterns/disclosure/).
 
 ## Prompt for an AI assistant
 
@@ -65,7 +65,7 @@ Must do with the keyboard:
 - Popover, Enter or Space on the button: Shows the content. The same key hides it again.
 - Popover, Tab: Goes to each link or control in the open part. (W3C: optional)
 - Popover, Escape: Hides the open part. The focus goes back to the button. (W3C: optional)
-Real key presses in Chromium 158 on Windows, 25 December 2026. Not tested: other browsers and screen readers.
+Real key presses in Chromium 158 on Windows, 26 December 2026. Not tested: other browsers and screen readers.
 
 ## Code
 

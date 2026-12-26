@@ -34,7 +34,7 @@ Checkboxes narrow a list by several attributes at once, with a live result count
 
 - **Space:** Ticks the box. The same key clears it.
 
-Real key presses in Chromium 158 on Windows, 25 December 2026. Not tested: other browsers and screen readers. W3C guide: [Checkbox](https://www.w3.org/WAI/ARIA/apg/patterns/checkbox/).
+Real key presses in Chromium 158 on Windows, 26 December 2026. Not tested: other browsers and screen readers. W3C guide: [Checkbox](https://www.w3.org/WAI/ARIA/apg/patterns/checkbox/).
 
 ## Prompt for an AI assistant
 
@@ -66,7 +66,7 @@ Use the kindofui reference code below for the look and behaviour. Adapt it to my
 
 Must do with the keyboard:
 - Space: Ticks the box. The same key clears it.
-Real key presses in Chromium 158 on Windows, 25 December 2026. Not tested: other browsers and screen readers.
+Real key presses in Chromium 158 on Windows, 26 December 2026. Not tested: other browsers and screen readers.
 
 States to build. In each one, the first part must stay on the screen, and the second part is what the person can do next:
 - Empty: the filters that are on, so the person sees why. Next: clear them, or take one away. Example text: "No shoe matches these three filters." Button: "Clear all filters".

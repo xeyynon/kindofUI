@@ -30,7 +30,7 @@ A small toolbar appears next to the text that a person selects. The tools are cl
 - **Toolbar, Tab:** Leaves the toolbar. It does not stop on each control.
 - **Format buttons, Enter or Space:** Turns the button on. The same key turns it off.
 
-Real key presses in Chromium 158 on Windows, 25 December 2026. Not tested: other browsers and screen readers. W3C guide: [Toolbar](https://www.w3.org/WAI/ARIA/apg/patterns/toolbar/), [Button](https://www.w3.org/WAI/ARIA/apg/patterns/button/).
+Real key presses in Chromium 158 on Windows, 26 December 2026. Not tested: other browsers and screen readers. W3C guide: [Toolbar](https://www.w3.org/WAI/ARIA/apg/patterns/toolbar/), [Button](https://www.w3.org/WAI/ARIA/apg/patterns/button/).
 
 ## Prompt for an AI assistant
 
@@ -68,7 +68,7 @@ Must do with the keyboard:
 - Toolbar, End: Goes to the last control. (W3C: optional)
 - Toolbar, Tab: Leaves the toolbar. It does not stop on each control.
 - Format buttons, Enter or Space: Turns the button on. The same key turns it off.
-Real key presses in Chromium 158 on Windows, 25 December 2026. Not tested: other browsers and screen readers.
+Real key presses in Chromium 158 on Windows, 26 December 2026. Not tested: other browsers and screen readers.
 
 ## Code
 

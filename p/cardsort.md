@@ -26,7 +26,7 @@ Users sort topics into groups that make sense to them. The result shows how to s
 - **Enter or Space on a card:** Picks the card up. The same key on another card puts it there. (our rule)
 - **Escape after a card is picked up:** Puts the card back. (our rule)
 
-Real key presses in Chromium 158 on Windows, 25 December 2026. Not tested: other browsers and screen readers.
+Real key presses in Chromium 158 on Windows, 26 December 2026. Not tested: other browsers and screen readers.
 
 ## Prompt for an AI assistant
 
@@ -59,7 +59,7 @@ Must do with the keyboard:
 - Left Arrow on a card: Moves the card to the group before it. The focus stays on the card. (our rule)
 - Enter or Space on a card: Picks the card up. The same key on another card puts it there. (our rule)
 - Escape after a card is picked up: Puts the card back. (our rule)
-Real key presses in Chromium 158 on Windows, 25 December 2026. Not tested: other browsers and screen readers.
+Real key presses in Chromium 158 on Windows, 26 December 2026. Not tested: other browsers and screen readers.
 
 ## Code
 

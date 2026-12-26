@@ -26,7 +26,7 @@ Both are short words in a small box. A tag only describes an item, so nothing ha
 
 - **Enter or Space:** Turns the button on. The same key turns it off.
 
-Real key presses in Chromium 158 on Windows, 25 December 2026. Not tested: other browsers and screen readers. W3C guide: [Button](https://www.w3.org/WAI/ARIA/apg/patterns/button/).
+Real key presses in Chromium 158 on Windows, 26 December 2026. Not tested: other browsers and screen readers. W3C guide: [Button](https://www.w3.org/WAI/ARIA/apg/patterns/button/).
 
 ## Prompt for an AI assistant
 
@@ -60,7 +60,7 @@ Use the kindofui reference code below for the look and behaviour. Adapt it to my
 
 Must do with the keyboard:
 - Enter or Space: Turns the button on. The same key turns it off.
-Real key presses in Chromium 158 on Windows, 25 December 2026. Not tested: other browsers and screen readers.
+Real key presses in Chromium 158 on Windows, 26 December 2026. Not tested: other browsers and screen readers.
 
 ## Code
 

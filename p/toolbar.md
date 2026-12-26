@@ -29,7 +29,7 @@ A row of controls for one thing, here a photo. For the Tab key the whole row is 
 - **End:** Goes to the last control. (W3C: optional)
 - **Tab:** Leaves the toolbar. It does not stop on each control.
 
-Real key presses in Chromium 158 on Windows, 25 December 2026. Not tested: other browsers and screen readers. W3C guide: [Toolbar](https://www.w3.org/WAI/ARIA/apg/patterns/toolbar/).
+Real key presses in Chromium 158 on Windows, 26 December 2026. Not tested: other browsers and screen readers. W3C guide: [Toolbar](https://www.w3.org/WAI/ARIA/apg/patterns/toolbar/).
 
 ## Prompt for an AI assistant
 
@@ -66,7 +66,7 @@ Must do with the keyboard:
 - Home: Goes to the first control. (W3C: optional)
 - End: Goes to the last control. (W3C: optional)
 - Tab: Leaves the toolbar. It does not stop on each control.
-Real key presses in Chromium 158 on Windows, 25 December 2026. Not tested: other browsers and screen readers.
+Real key presses in Chromium 158 on Windows, 26 December 2026. Not tested: other browsers and screen readers.
 
 ## Code
 

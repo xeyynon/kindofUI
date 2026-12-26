@@ -29,7 +29,7 @@ A number field with a minus and a plus button. It is good for small changes to a
 - **Home:** Goes to the smallest value.
 - **End:** Goes to the largest value.
 
-Real key presses in Chromium 158 on Windows, 25 December 2026. Not tested: other browsers and screen readers. W3C guide: [Spinbutton](https://www.w3.org/WAI/ARIA/apg/patterns/spinbutton/).
+Real key presses in Chromium 158 on Windows, 26 December 2026. Not tested: other browsers and screen readers. W3C guide: [Spinbutton](https://www.w3.org/WAI/ARIA/apg/patterns/spinbutton/).
 
 ## Prompt for an AI assistant
 
@@ -65,7 +65,7 @@ Must do with the keyboard:
 - Down Arrow: Makes the value lower.
 - Home: Goes to the smallest value.
 - End: Goes to the largest value.
-Real key presses in Chromium 158 on Windows, 25 December 2026. Not tested: other browsers and screen readers.
+Real key presses in Chromium 158 on Windows, 26 December 2026. Not tested: other browsers and screen readers.
 
 ## Code
 

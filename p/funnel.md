@@ -24,7 +24,7 @@ Shows how many people go on at each step of a task, and where they stop. All bar
 - **Up Arrow or Left Arrow:** Goes to the choice before it and chooses it. Before the first one comes the last.
 - **Tab:** Goes to the chosen radio button. The next Tab leaves the group.
 
-Real key presses in Chromium 158 on Windows, 25 December 2026. Not tested: other browsers and screen readers. W3C guide: [Radio group](https://www.w3.org/WAI/ARIA/apg/patterns/radio/).
+Real key presses in Chromium 158 on Windows, 26 December 2026. Not tested: other browsers and screen readers. W3C guide: [Radio group](https://www.w3.org/WAI/ARIA/apg/patterns/radio/).
 
 ## Prompt for an AI assistant
 
@@ -58,7 +58,7 @@ Must do with the keyboard:
 - Down Arrow or Right Arrow: Goes to the next choice and chooses it. After the last one comes the first.
 - Up Arrow or Left Arrow: Goes to the choice before it and chooses it. Before the first one comes the last.
 - Tab: Goes to the chosen radio button. The next Tab leaves the group.
-Real key presses in Chromium 158 on Windows, 25 December 2026. Not tested: other browsers and screen readers.
+Real key presses in Chromium 158 on Windows, 26 December 2026. Not tested: other browsers and screen readers.
 
 ## Code
 

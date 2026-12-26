@@ -28,7 +28,7 @@ A small grid of nine points: the corners, the sides and the center. People click
 - **Down Arrow:** Goes one row down and chooses the point. (our rule)
 - **Up Arrow:** Goes one row up and chooses the point. (our rule)
 
-Real key presses in Chromium 158 on Windows, 25 December 2026. Not tested: other browsers and screen readers.
+Real key presses in Chromium 158 on Windows, 26 December 2026. Not tested: other browsers and screen readers.
 
 ## Prompt for an AI assistant
 
@@ -64,7 +64,7 @@ Must do with the keyboard:
 - Left Arrow: Goes one point to the left and chooses it. (our rule)
 - Down Arrow: Goes one row down and chooses the point. (our rule)
 - Up Arrow: Goes one row up and chooses the point. (our rule)
-Real key presses in Chromium 158 on Windows, 25 December 2026. Not tested: other browsers and screen readers.
+Real key presses in Chromium 158 on Windows, 26 December 2026. Not tested: other browsers and screen readers.
 
 ## Code
 

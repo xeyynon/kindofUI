@@ -27,7 +27,7 @@ A wide dropdown that shows many grouped links at once, often with a promo tile. 
 - **Tab:** Goes to each link or control in the open part. (W3C: optional)
 - **Escape:** Hides the open part. The focus goes back to the button. (W3C: optional)
 
-Real key presses in Chromium 158 on Windows, 25 December 2026. Not tested: other browsers and screen readers. W3C guide: [Disclosure](https://www.w3.org/WAI/ARIA/apg/patterns/disclosure/).
+Real key presses in Chromium 158 on Windows, 26 December 2026. Not tested: other browsers and screen readers. W3C guide: [Disclosure](https://www.w3.org/WAI/ARIA/apg/patterns/disclosure/).
 
 ## Prompt for an AI assistant
 
@@ -61,7 +61,7 @@ Must do with the keyboard:
 - Enter or Space on the button: Shows the content. The same key hides it again.
 - Tab: Goes to each link or control in the open part. (W3C: optional)
 - Escape: Hides the open part. The focus goes back to the button. (W3C: optional)
-Real key presses in Chromium 158 on Windows, 25 December 2026. Not tested: other browsers and screen readers.
+Real key presses in Chromium 158 on Windows, 26 December 2026. Not tested: other browsers and screen readers.
 
 ## Code
 

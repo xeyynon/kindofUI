@@ -31,7 +31,7 @@ A small menu lets people choose how the AI works: fast, careful, or on this devi
 - **Escape:** Closes the menu. The focus goes back to the button.
 - **Tab:** Leaves the menu and closes it.
 
-Real key presses in Chromium 158 on Windows, 25 December 2026. Not tested: other browsers and screen readers. W3C guide: [Menu button](https://www.w3.org/WAI/ARIA/apg/patterns/menu-button/).
+Real key presses in Chromium 158 on Windows, 26 December 2026. Not tested: other browsers and screen readers. W3C guide: [Menu button](https://www.w3.org/WAI/ARIA/apg/patterns/menu-button/).
 
 ## Prompt for an AI assistant
 
@@ -71,7 +71,7 @@ Must do with the keyboard:
 - Enter on an item: Chooses the item and closes the menu.
 - Escape: Closes the menu. The focus goes back to the button.
 - Tab: Leaves the menu and closes it.
-Real key presses in Chromium 158 on Windows, 25 December 2026. Not tested: other browsers and screen readers.
+Real key presses in Chromium 158 on Windows, 26 December 2026. Not tested: other browsers and screen readers.
 
 Important: The line with "Make it fail" and "Scripted demo" is only for this demo. Leave it out of the product, and keep the way back that it shows.
 

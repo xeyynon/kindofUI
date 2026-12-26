@@ -38,7 +38,7 @@ People grab a handle and drag items into a new order. The numbers update after e
 - **Enter or Space on a handle:** Picks the item up. The same key on another handle puts it there. (our rule)
 - **Escape:** Puts the item back. (our rule)
 
-Real key presses in Chromium 158 on Windows, 25 December 2026. Not tested: other browsers and screen readers.
+Real key presses in Chromium 158 on Windows, 26 December 2026. Not tested: other browsers and screen readers.
 
 ## Prompt for an AI assistant
 
@@ -73,7 +73,7 @@ Must do with the keyboard:
 - Up Arrow on a handle: Moves the item one place up. The focus stays on the handle. (our rule)
 - Enter or Space on a handle: Picks the item up. The same key on another handle puts it there. (our rule)
 - Escape: Puts the item back. (our rule)
-Real key presses in Chromium 158 on Windows, 25 December 2026. Not tested: other browsers and screen readers.
+Real key presses in Chromium 158 on Windows, 26 December 2026. Not tested: other browsers and screen readers.
 
 States to build. In each one, the first part must stay on the screen, and the second part is what the person can do next:
 - Empty: the title of the list. Next: add the first songs. Example text: "No songs yet. Your songs show here." Button: "Add songs".

@@ -31,7 +31,7 @@ A panel slides up from the bottom edge and covers part of the screen. People sti
 - **Shift+Tab:** Goes back one control. Before the first one comes the last.
 - **Escape:** Closes the dialog. The focus goes back to the button that opened it.
 
-Real key presses in Chromium 158 on Windows, 25 December 2026. Not tested: other browsers and screen readers. W3C guide: [Modal dialog](https://www.w3.org/WAI/ARIA/apg/patterns/dialog-modal/).
+Real key presses in Chromium 158 on Windows, 26 December 2026. Not tested: other browsers and screen readers. W3C guide: [Modal dialog](https://www.w3.org/WAI/ARIA/apg/patterns/dialog-modal/).
 
 ## Prompt for an AI assistant
 
@@ -69,7 +69,7 @@ Must do with the keyboard:
 - Tab: Goes to the next control in the dialog. After the last one comes the first.
 - Shift+Tab: Goes back one control. Before the first one comes the last.
 - Escape: Closes the dialog. The focus goes back to the button that opened it.
-Real key presses in Chromium 158 on Windows, 25 December 2026. Not tested: other browsers and screen readers.
+Real key presses in Chromium 158 on Windows, 26 December 2026. Not tested: other browsers and screen readers.
 
 ## Code
 

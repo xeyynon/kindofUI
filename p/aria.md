@@ -23,7 +23,7 @@ Use real buttons, labels and alt text so screen readers can announce what things
 
 - **Enter or Space:** Turns the button on. The same key turns it off.
 
-Real key presses in Chromium 158 on Windows, 25 December 2026. Not tested: other browsers and screen readers. W3C guide: [Button](https://www.w3.org/WAI/ARIA/apg/patterns/button/).
+Real key presses in Chromium 158 on Windows, 26 December 2026. Not tested: other browsers and screen readers. W3C guide: [Button](https://www.w3.org/WAI/ARIA/apg/patterns/button/).
 
 ## Prompt for an AI assistant
 
@@ -52,7 +52,7 @@ The kindofui code below is a small working demo of the practice.
 
 Must do with the keyboard:
 - Enter or Space: Turns the button on. The same key turns it off.
-Real key presses in Chromium 158 on Windows, 25 December 2026. Not tested: other browsers and screen readers.
+Real key presses in Chromium 158 on Windows, 26 December 2026. Not tested: other browsers and screen readers.
 
 Important: This code shows different versions to compare. Build "Real meaning". "No meaning" shows the mistake: do not copy it.
 

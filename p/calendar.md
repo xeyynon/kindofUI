@@ -34,7 +34,7 @@ A month in a grid, with a mark on each day that has something planned. A click o
 - **Page Up:** Goes to the same day in the month before.
 - **Page Down:** Goes to the same day in the next month.
 
-Real key presses in Chromium 158 on Windows, 25 December 2026. Not tested: other browsers and screen readers. W3C guide: [Date grid](https://www.w3.org/WAI/ARIA/apg/patterns/dialog-modal/examples/datepicker-dialog/).
+Real key presses in Chromium 158 on Windows, 26 December 2026. Not tested: other browsers and screen readers. W3C guide: [Date grid](https://www.w3.org/WAI/ARIA/apg/patterns/dialog-modal/examples/datepicker-dialog/).
 
 ## Prompt for an AI assistant
 
@@ -76,7 +76,7 @@ Must do with the keyboard:
 - End: Goes to the last day of the week.
 - Page Up: Goes to the same day in the month before.
 - Page Down: Goes to the same day in the next month.
-Real key presses in Chromium 158 on Windows, 25 December 2026. Not tested: other browsers and screen readers.
+Real key presses in Chromium 158 on Windows, 26 December 2026. Not tested: other browsers and screen readers.
 
 ## Code
 

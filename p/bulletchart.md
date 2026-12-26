@@ -31,7 +31,7 @@ A bullet chart shows how far a value is from its target. A bar shows the value, 
 - **Home:** Goes to the smallest allowed value.
 - **End:** Goes to the largest allowed value.
 
-Real key presses in Chromium 158 on Windows, 25 December 2026. Not tested: other browsers and screen readers. W3C guide: [Radio group](https://www.w3.org/WAI/ARIA/apg/patterns/radio/), [Slider](https://www.w3.org/WAI/ARIA/apg/patterns/slider/).
+Real key presses in Chromium 158 on Windows, 26 December 2026. Not tested: other browsers and screen readers. W3C guide: [Radio group](https://www.w3.org/WAI/ARIA/apg/patterns/radio/), [Slider](https://www.w3.org/WAI/ARIA/apg/patterns/slider/).
 
 ## Prompt for an AI assistant
 
@@ -72,7 +72,7 @@ Must do with the keyboard:
 - Left Arrow or Down Arrow: Makes the value one step lower.
 - Home: Goes to the smallest allowed value.
 - End: Goes to the largest allowed value.
-Real key presses in Chromium 158 on Windows, 25 December 2026. Not tested: other browsers and screen readers.
+Real key presses in Chromium 158 on Windows, 26 December 2026. Not tested: other browsers and screen readers.
 
 ## Code
 

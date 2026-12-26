@@ -26,7 +26,7 @@ One slide at a time with arrows and dots.
 - **Enter or Space on the next button:** Shows the next slide. The focus stays on the button.
 - **Enter or Space on the previous button:** Shows the slide before it. The focus stays on the button.
 
-Real key presses in Chromium 158 on Windows, 25 December 2026. Not tested: other browsers and screen readers. W3C guide: [Carousel](https://www.w3.org/WAI/ARIA/apg/patterns/carousel/).
+Real key presses in Chromium 158 on Windows, 26 December 2026. Not tested: other browsers and screen readers. W3C guide: [Carousel](https://www.w3.org/WAI/ARIA/apg/patterns/carousel/).
 
 ## Prompt for an AI assistant
 
@@ -60,7 +60,7 @@ Use the kindofui reference code below for the look and behaviour. Adapt it to my
 Must do with the keyboard:
 - Enter or Space on the next button: Shows the next slide. The focus stays on the button.
 - Enter or Space on the previous button: Shows the slide before it. The focus stays on the button.
-Real key presses in Chromium 158 on Windows, 25 December 2026. Not tested: other browsers and screen readers.
+Real key presses in Chromium 158 on Windows, 26 December 2026. Not tested: other browsers and screen readers.
 
 ## Code
 

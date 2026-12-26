@@ -33,7 +33,7 @@ Two lists next to each other. The left one holds what people can choose, and the
 - **Space:** Chooses the option. The same key takes the choice back.
 - **A to Z:** Goes to the next option that starts with the letter. (W3C: optional)
 
-Real key presses in Chromium 158 on Windows, 25 December 2026. Not tested: other browsers and screen readers. W3C guide: [Listbox](https://www.w3.org/WAI/ARIA/apg/patterns/listbox/).
+Real key presses in Chromium 158 on Windows, 26 December 2026. Not tested: other browsers and screen readers. W3C guide: [Listbox](https://www.w3.org/WAI/ARIA/apg/patterns/listbox/).
 
 ## Prompt for an AI assistant
 
@@ -73,7 +73,7 @@ Must do with the keyboard:
 - End: Goes to the last option. (W3C: optional)
 - Space: Chooses the option. The same key takes the choice back.
 - A to Z: Goes to the next option that starts with the letter. (W3C: optional)
-Real key presses in Chromium 158 on Windows, 25 December 2026. Not tested: other browsers and screen readers.
+Real key presses in Chromium 158 on Windows, 26 December 2026. Not tested: other browsers and screen readers.
 
 ## Code
 

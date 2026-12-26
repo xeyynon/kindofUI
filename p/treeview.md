@@ -33,7 +33,7 @@ A list with levels, such as files in folders. People open a branch to see what i
 - **A to Z:** Goes to the next item that starts with the letter. (W3C: optional)
 - ***:** Opens all folders on the same level. (W3C: optional)
 
-Real key presses in Chromium 158 on Windows, 25 December 2026. Not tested: other browsers and screen readers. W3C guide: [Tree view](https://www.w3.org/WAI/ARIA/apg/patterns/treeview/).
+Real key presses in Chromium 158 on Windows, 26 December 2026. Not tested: other browsers and screen readers. W3C guide: [Tree view](https://www.w3.org/WAI/ARIA/apg/patterns/treeview/).
 
 ## Prompt for an AI assistant
 
@@ -74,7 +74,7 @@ Must do with the keyboard:
 - Enter: Opens the item.
 - A to Z: Goes to the next item that starts with the letter. (W3C: optional)
 - *: Opens all folders on the same level. (W3C: optional)
-Real key presses in Chromium 158 on Windows, 25 December 2026. Not tested: other browsers and screen readers.
+Real key presses in Chromium 158 on Windows, 26 December 2026. Not tested: other browsers and screen readers.
 
 ## Code
 

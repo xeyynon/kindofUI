@@ -30,7 +30,7 @@ The controls for sound or video: play and pause, a line to move to another place
 - **Page Up or Page Down:** Changes the value by a larger step. (W3C: optional)
 - **Enter or Space:** Turns the button on. The same key turns it off.
 
-Real key presses in Chromium 158 on Windows, 25 December 2026. Not tested: other browsers and screen readers. W3C guide: [Slider](https://www.w3.org/WAI/ARIA/apg/patterns/slider/), [Button](https://www.w3.org/WAI/ARIA/apg/patterns/button/).
+Real key presses in Chromium 158 on Windows, 26 December 2026. Not tested: other browsers and screen readers. W3C guide: [Slider](https://www.w3.org/WAI/ARIA/apg/patterns/slider/), [Button](https://www.w3.org/WAI/ARIA/apg/patterns/button/).
 
 ## Prompt for an AI assistant
 
@@ -70,7 +70,7 @@ Must do with the keyboard:
 - End: Goes to the largest allowed value.
 - Page Up or Page Down: Changes the value by a larger step. (W3C: optional)
 - Enter or Space: Turns the button on. The same key turns it off.
-Real key presses in Chromium 158 on Windows, 25 December 2026. Not tested: other browsers and screen readers.
+Real key presses in Chromium 158 on Windows, 26 December 2026. Not tested: other browsers and screen readers.
 
 ## Code
 

@@ -35,7 +35,7 @@ The look of Windows Vista and Windows 7: the frame of each window is tinted glas
 - **Page Up or Page Down:** Changes the value by a larger step. (W3C: optional)
 - **Space:** Ticks the box. The same key clears it.
 
-Real key presses in Chromium 158 on Windows, 25 December 2026. Not tested: other browsers and screen readers. W3C guide: [Radio group](https://www.w3.org/WAI/ARIA/apg/patterns/radio/), [Slider](https://www.w3.org/WAI/ARIA/apg/patterns/slider/), [Checkbox](https://www.w3.org/WAI/ARIA/apg/patterns/checkbox/).
+Real key presses in Chromium 158 on Windows, 26 December 2026. Not tested: other browsers and screen readers. W3C guide: [Radio group](https://www.w3.org/WAI/ARIA/apg/patterns/radio/), [Slider](https://www.w3.org/WAI/ARIA/apg/patterns/slider/), [Checkbox](https://www.w3.org/WAI/ARIA/apg/patterns/checkbox/).
 
 ## Prompt for an AI assistant
 
@@ -79,7 +79,7 @@ Must do with the keyboard:
 - End: Goes to the largest allowed value.
 - Page Up or Page Down: Changes the value by a larger step. (W3C: optional)
 - Space: Ticks the box. The same key clears it.
-Real key presses in Chromium 158 on Windows, 25 December 2026. Not tested: other browsers and screen readers.
+Real key presses in Chromium 158 on Windows, 26 December 2026. Not tested: other browsers and screen readers.
 
 ## Code
 

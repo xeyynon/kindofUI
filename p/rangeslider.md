@@ -29,7 +29,7 @@ People drag a handle along a line to choose a value. Two handles choose a range.
 - **End:** Goes to the largest allowed value.
 - **Page Up or Page Down:** Changes the value by a larger step. (W3C: optional)
 
-Real key presses in Chromium 158 on Windows, 25 December 2026. Not tested: other browsers and screen readers. W3C guide: [Slider](https://www.w3.org/WAI/ARIA/apg/patterns/slider/).
+Real key presses in Chromium 158 on Windows, 26 December 2026. Not tested: other browsers and screen readers. W3C guide: [Slider](https://www.w3.org/WAI/ARIA/apg/patterns/slider/).
 
 ## Prompt for an AI assistant
 
@@ -65,7 +65,7 @@ Must do with the keyboard:
 - Home: Goes to the smallest allowed value.
 - End: Goes to the largest allowed value.
 - Page Up or Page Down: Changes the value by a larger step. (W3C: optional)
-Real key presses in Chromium 158 on Windows, 25 December 2026. Not tested: other browsers and screen readers.
+Real key presses in Chromium 158 on Windows, 26 December 2026. Not tested: other browsers and screen readers.
 
 ## Code
 
