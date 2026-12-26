@@ -1,6 +1,6 @@
 /* ---------- The pages behind the answers of "Which should I use?" ----------
    PAGE: code, address, words that become the link (none: made from the address; more: other forms). The first letter of the code is the site in SITE: [start, end, publisher].
-   USED: guide, then the path of each answer as in 15-guides.js, then its codes. List a page only after you read it and it backs the text. */
+   USED: guide, then the path of each answer as in 15-guides.js, then its codes. List a page only after you read it and it backs the text, or when the text says that it disagrees. */
 (() => {
   const root = $('#tools'); if (!root) return;
   const SITE = { n: ['www.nngroup.com/articles/', '/', 'NN/g on '], g: ['design-system.service.gov.uk/', '/', 'GOV.UK Design System, '], a: ['developer.apple.com/design/human-interface-guidelines/', '', 'Apple HIG, '], p: ['www.w3.org/WAI/ARIA/apg/', '/', 'W3C APG, '], t: ['www.w3.org/WAI/tutorials/', '/', 'W3C WAI, '], c: ['www.w3.org/WAI/WCAG22/', '', 'WCAG '], u: ['designsystem.digital.gov/components/', '/', 'USWDS, '], m: ['developer.mozilla.org/en-US/docs/Web/', '', 'MDN, '], x: ['', '', ''] };
@@ -15,6 +15,7 @@ nfi applying-filters|applying filters (2016)
 nno indicators-validations-notifications|notifications (2024)
 nst state-switch-buttons|state-switch buttons (2020)
 nmo modal-nonmodal-dialog|modal and nonmodal dialogs (2017)
+nov overuse-of-overlays|overlays (2015)
 nic icon-usability|icon usability (2014)
 nca cards-component|cards (2016)
 nho timing-exposing-content|hover timing (2015)
@@ -70,11 +71,17 @@ xwr alistapart.com/article/inline-validation-in-web-forms/|Wroblewski (2009)|Wro
 xbr doi.org/10.1016/j.intcom.2007.01.003|Bargas-Avila et al. (2007)|Bargas-Avila et al.
 xta github.com/alphagov/govuk-design-system/discussions/2375|GOV.UK Discussion #2375|Discussion #2375
 xnu technology.blog.gov.uk/2020/02/24/why-the-gov-uk-design-system-team-changed-the-input-type-for-numbers/|GDS blog on input type number (2020)
-xfo www.gov.uk/service-manual/design/form-structure|GOV.UK Service Manual, form structure`;
+xfo www.gov.uk/service-manual/design/form-structure|GOV.UK Service Manual, form structure
+xpr primer.style/product/components/confirmation-dialog/guidelines|Primer, ConfirmationDialog
+xmc learn.microsoft.com/en-us/windows/win32/uxguide/mess-confirm|Microsoft, Confirmations
+xcd carbondesignsystem.com/patterns/disabled-states/|Carbon, Disabled states
+xcl cloudscape.design/patterns/general/disabled-and-read-only-states/|Cloudscape, Disabled and read-only states
+xsb spark.staffbase.com/patterns/disabling-elements|Staffbase, Avoid disabling elements
+xsd spark.staffbase.com/patterns/disabling-elements|Staffbase disagrees`;
   const USED = `
 nav 010 xfa 011 nhi
 loading 0 npr 10 npr 110 npr 1110 nsk 1111 npr
-confirm 0 aal nco 10 nco
+confirm 0 aal nco 10 nco 11 xpr xmc
 errtime 0 xba 10 gsu 11 xwr xbr
 choice 0 nsw 10 nra nsw 110 nra 111 gra nra
 pick 0 gse 110 nra 111 gse
@@ -83,8 +90,8 @@ message 0 nno cst 111 xto
 date 0 gda xta 100 gda 101 gin xnu 110 gda 111 gda xta
 togglelabel 0 nsw psw 10 nst pbu 110 nst 111 pbu nst
 btnwords 00 aal xdi gbu 010 xdi 011 xdi aal 1 xdi aal
-modalpage 0 nmo 10 nmo 111 amo nmo
-hide 0 gbu 10 mre mdi 110 ame pke
+modalpage 0 nmo 10 nmo 110 nov 111 amo nmo
+hide 0 gbu 10 mre mdi 110 xcd xcl ame pke xsd 111 xcd xsb
 icontext 0 nic ata 101 nic 11 nic abu
 editwhere 00 ash 11 gli
 tablecards 00 uta 01 gta uca 10 uca nca 11 ali nca

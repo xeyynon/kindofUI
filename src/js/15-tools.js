@@ -113,7 +113,7 @@
     ['confirm', 'Confirm dialog or Undo?', N('Is the action common, and can people undo it?',
       R('Do it, then offer Undo', 'modal', 'If you ask "Are you sure?" for every action, people learn to click Yes and not read the question. Act at once and show a toast with Undo. Source: Apple HIG, Alerts.'),
       N('Is the loss big, like the deletion of an account, a payment, or a message to many people?', R('Confirm dialog that names the thing', 'modal', 'Say exactly what will happen ("Delete Northwind and its 24 files?"). Label the button with the action, not OK. For the biggest losses, ask them to type the name. If you can keep the data for a short time, offer Undo too, and say for how long.'),
-        R('Do it, then say what happened', 'inlinestatus', 'For a small loss, a question only makes people slower. Do it at once. Show a short message near the button that says what changed. If you can add an Undo later, that is better still.')))],    ['errtime', 'When should a form show errors?', N('Is the field hard to get right the first time, like a new password or a username that someone may already have?',
+        R('Do it, then say what happened', 'inlinestatus', 'For a small loss, a question only makes people slower. Do it at once. Show a short message near the button that says what changed. If you can add an Undo later, that is better still. Sources for the question: Primer, ConfirmationDialog; Microsoft, Confirmations.')))],    ['errtime', 'When should a form show errors?', N('Is the field hard to get right the first time, like a new password or a username that someone may already have?',
       R('Show progress as they type, errors after they leave', 'password', 'Mark each rule as done when the input meets it. Do not show errors while people still type. Show a real error only after they leave the field. Source: Baymard on inline validation (2024).'),
       N('Did the person just submit the whole form?', R('Error summary on top plus a message at each field', 'errsummary', 'List every problem at the top. Link each one to its field. Move focus to the list. Keep the message next to each field too. Source: GOV.UK Design System, Error summary.'),
         R('Check each field when they leave it', 'validation', 'After the person leaves the field, say what is wrong. Remove the message on the keystroke that fixes the problem. The research is mixed. A 2009 test (Wroblewski) favoured a check after each field. A 2007 study (Bargas-Avila et al.) favoured a check at the end of the form. Test with your own users.'), 'Yes, they pressed Submit', 'No, they are still on the form'))],
@@ -168,8 +168,9 @@
       ? `<p class="tl-q">${esc(node.q)}</p>${was ? `<p class="tl-src">Before, you said <b>${esc(was[1])}</b>.</p>` : ''}<div class="tl-actions">${node.a.map((x, i) => `<button type="button" class="tl-btn" data-ans="${i}">${esc(x[0])}</button>`).join('')}</div>`
       : `<div class="tl-answer"><p class="tl-pick" tabindex="-1">Use: <b>${esc(node.pick)}</b></p>${diff ? `<p class="tl-diff">${past.pick === node.pick ? 'The answer is the same as before.' : `Before, the answer was <b>${esc(past.pick)}</b>.`} ${diff}</p>` : ''}<p>${why}</p>${node.alt ? `<p class="tl-loss"><b>If you pick ${esc(node.alt)} instead:</b> ${loss}</p><p class="tl-flip"><b>Pick ${esc(node.alt)} if</b> ${when}</p>` : ''}${cite ? `<p class="tl-src tl-from">${cite}</p>` : ''}${node.near ? `<p class="tl-near">We have no demo of this. Closest: <a href="#${node.near}">${esc(title(node.near))}</a></p>` : ''}<div class="tl-actions">${node.id ? `<a class="tl-btn tl-primary" href="#${node.id}">See ${esc(title(node.id))}</a>` : ''}<button type="button" class="tl-btn" data-back="0" data-fresh>Start over</button></div></div>`);
   };
+  const open = i => { topic = i; path = []; past = null; $$('.tl-topic', wh).forEach((b, k) => b.setAttribute('aria-pressed', k === i)); drawWhich(); fold(); };
   wh.addEventListener('click', e => {
-    const t = e.target.closest('.tl-topic'); if (t) { topic = +t.dataset.i; path = []; past = null; $$('.tl-topic', wh).forEach(b => b.setAttribute('aria-pressed', b === t)); drawWhich(); fold(); $('.tl-flow [data-ans]', wh).focus({ preventScroll: true }); if (!wide.matches) wh.scrollIntoView({ block: 'start' }); return; }
+    const t = e.target.closest('.tl-topic'); if (t) { open(+t.dataset.i); $('.tl-flow [data-ans]', wh).focus({ preventScroll: true }); if (!wide.matches) wh.scrollIntoView({ block: 'start' }); return; }
     /* R-05: focus goes to the next question, the answer's card link, or (no card) the answer line, so it never drops to the page */
     const a = e.target.closest('[data-ans]'); if (a) {
       path.push(+a.dataset.ans);
@@ -180,7 +181,9 @@
       path = path.slice(0, +b.dataset.back); drawWhich(); const f = $('.tl-flow [data-ans]', wh); if (f) f.focus(); }
   });
   /* for the demo of a guide (25-guide-demos.js): the open guide with its replies, the answer that they lead to, and a way to give all the replies at once */
-  root._which = { at: () => [TOPICS[topic][0], path], node: () => walk().node, go: p => { const w = walk(); if (!w.node.q) past = { pick: w.node.pick, trail: w.trail }; path = p; drawWhich(); } };
+  root._which = { at: () => [TOPICS[topic][0], path], node: () => walk().node, go: p => { const w = walk(); if (!w.node.q) past = { pick: w.node.pick, trail: w.trail }; path = p; drawWhich(); },
+    /* for a link to a guide: opens it, and the focus stays where it is */
+    open: id => { const i = TOPICS.findIndex(t => t[0] === id); if (i >= 0) open(i); } };
   drawWhich();
 
   /* ===== 3. Brief builder: Saved cards become one brief for Claude ===== */

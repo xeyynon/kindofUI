@@ -24620,12 +24620,21 @@
          "label": "No",
          "then": {
           "use": "Do it, then say what happened",
-          "why": "For a small loss, a question only makes people slower. Do it at once. Show a short message near the button that says what changed. If you can add an Undo later, that is better still.",
+          "why": "For a small loss, a question only makes people slower. Do it at once. Show a short message near the button that says what changed. If you can add an Undo later, that is better still. Sources for the question: Primer, ConfirmationDialog; Microsoft, Confirmations.",
           "pattern": "inlinestatus",
           "other": "a confirm dialog",
           "ifYouPickTheOther": "People stop and read a question about a loss that does not matter to them.",
-          "pickTheOtherIf": "the loss costs people money, work or data.",
-          "sources": []
+          "pickTheOtherIf": "the loss costs people money, work or data, or you are not sure how big it is.",
+          "sources": [
+           {
+            "name": "Primer, ConfirmationDialog",
+            "url": "https://primer.style/product/components/confirmation-dialog/guidelines"
+           },
+           {
+            "name": "Microsoft, Confirmations",
+            "url": "https://learn.microsoft.com/en-us/windows/win32/uxguide/mess-confirm"
+           }
+          ]
          }
         }
        ]
@@ -25484,12 +25493,17 @@
             "label": "Yes",
             "then": {
              "use": "A new page with its own address",
-             "why": "A page has a link that people can send, save and reload. The Back button also works as people expect.",
+             "why": "A page has a link that people can send, save and reload. The Back button also works as people expect. Source: NN/g on overlays (2015).",
              "pattern": "backbutton",
              "other": "a modal dialog",
-             "ifYouPickTheOther": "The link that people send opens the page behind the dialog. The other person sees something else.",
+             "ifYouPickTheOther": "If the dialog has no address of its own, the link that people send opens the page behind it. The other person sees something else.",
              "pickTheOtherIf": "nobody returns to it after they close it.",
-             "sources": []
+             "sources": [
+              {
+               "name": "NN/g on overlays (2015)",
+               "url": "https://www.nngroup.com/articles/overuse-of-overlays/"
+              }
+             ]
             }
            },
            {
@@ -25580,12 +25594,20 @@
             "label": "Yes",
             "then": {
              "use": "Disabled, with the reason",
-             "why": "Leave the control in its place. Next to it, write the reason: \"Select a file first\". In a menu, dim the item and let keyboard users reach it. Sources: Apple HIG, Menus; W3C APG, keyboard interface, both for menus.",
+             "why": "Leave the control in its place. Next to it, write the reason: \"Select a file first\". In a menu, dim the item and let keyboard users reach it. Staffbase disagrees: it keeps the control active and explains what is missing. Sources: Carbon, Disabled states; Cloudscape, Disabled and read-only states. For menus: Apple HIG, Menus; W3C APG, keyboard interface.",
              "pattern": "select",
              "other": "a hidden control",
              "ifYouPickTheOther": "The control comes and goes. People who used it yesterday look for it and think that it is gone.",
              "pickTheOtherIf": "this person will never be able to use it.",
              "sources": [
+              {
+               "name": "Carbon, Disabled states",
+               "url": "https://carbondesignsystem.com/patterns/disabled-states/"
+              },
+              {
+               "name": "Cloudscape, Disabled and read-only states",
+               "url": "https://cloudscape.design/patterns/general/disabled-and-read-only-states/"
+              },
               {
                "name": "Apple HIG, Menus",
                "url": "https://developer.apple.com/design/human-interface-guidelines/menus"
@@ -25593,6 +25615,10 @@
               {
                "name": "W3C APG, keyboard interface",
                "url": "https://www.w3.org/WAI/ARIA/apg/practices/keyboard-interface/"
+              },
+              {
+               "name": "Staffbase disagrees",
+               "url": "https://spark.staffbase.com/patterns/disabling-elements"
               }
              ]
             }
@@ -25607,7 +25633,16 @@
              "other": "a disabled control",
              "ifYouPickTheOther": "People read it and try it, but nothing that they do makes it work.",
              "pickTheOtherIf": "people can ask for access. Then name the person who can give it.",
-             "sources": []
+             "sources": [
+              {
+               "name": "Carbon, Disabled states",
+               "url": "https://carbondesignsystem.com/patterns/disabled-states/"
+              },
+              {
+               "name": "Staffbase, Avoid disabling elements",
+               "url": "https://spark.staffbase.com/patterns/disabling-elements"
+              }
+             ]
             }
            }
           ]

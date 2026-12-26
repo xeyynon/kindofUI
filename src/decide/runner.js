@@ -24,13 +24,13 @@ window.kuiGuideDemos = (box, which) => {
   sit.addEventListener('change', e => { const y = sit.getBoundingClientRect().top; which.go([...e.target.value].map(Number)); draw(); 
     /* a longer answer above does not push the situations away, and the demo comes into view under them */
     const now = sit.getBoundingClientRect().top, room = now - (parseFloat(getComputedStyle(document.documentElement).scrollPaddingTop) || 0) - 40, low = st.getBoundingClientRect().bottom + 90 - (now - y) - innerHeight; scrollBy({ top: now - y + Math.max(0, Math.min(low, room - (now - y))), behavior: 'instant' }); });
-  pick.addEventListener('change', e => { choice = e.target.value; scene(); });
+  pick.addEventListener('change', e => { choice = which.pick = e.target.value; scene(); which.save(); });
   $('.gd-again').addEventListener('click', scene);
-  function draw() { const [guide, path] = which.at(), G = TABLE[guide]; if (!G) { stop(); id = ''; way = null; return; }
-    if (guide !== id) { stop(); id = guide; way = null; choice = ''; radios(sit, 'gd-s', G.list.map(x => [x.way, x.name]), ''); }
+  function draw() { const [guide, path] = which.at(), G = TABLE[guide]; if (!G) { stop(); id = way = which.pick = ''; return; }
+    if (guide !== id) { stop(); choice = !id && Object.hasOwn(G.choices, which.pick || '') ? which.pick : ''; id = guide; way = null; radios(sit, 'gd-s', G.list.map(x => [x.way, x.name]), ''); }
     const near = box.parentNode.querySelector('.tl-near'); if (near) near.firstChild.data = 'Closest pattern: ';   /* the guide says that we have no demo of this answer, and here is one */
     const now = path.join(''), row = G.list.find(x => x.way === now); sit.querySelectorAll('input').forEach(i => { i.checked = !!row && i.value === now; }); $('legend').textContent = row ? 'Try it. The situation' : 'Or start with an example'; $('.gd-try').hidden = !row;
-    if (!row) { stop(); way = null; return; } if (way === now) return;
-    way = now; choice = choice || row.best; radios(pick, 'gd-c', Object.entries(G.choices).map(([k, t]) => [k, (row.named || {})[k] || t]), choice); $('.gd-task').textContent = row.task; scene(); }
+    which.pick = row ? choice = choice || row.best : ''; if (!row) { stop(); way = null; return; } if (way === now) return;
+    way = now; radios(pick, 'gd-c', Object.entries(G.choices).map(([k, t]) => [k, (row.named || {})[k] || t]), choice); $('.gd-task').textContent = row.task; scene(); }
   return draw;
 };

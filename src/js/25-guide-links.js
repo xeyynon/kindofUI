@@ -81,7 +81,7 @@ missingvalue emptyreason No data or not applicable?
   $$('article.demo').forEach(a => { const xs = all.filter(x => x.a === a.id || x.b === a.id), after = $('.kx-deep', a) || $('.ua', a); if (xs.length && after) after.after(line('kx-vs', 'Compared side by side:', xs)); });
   /* the list of guides, and a link to one guide: /?tool=which&guide=overlay */
   const topics = $('.tl-topics'); if (topics) { const p = document.createElement('p'), l = document.createElement('a'); p.className = 'tl-vs'; l.href = '/guides/'; l.textContent = `${all.length} more guides compare two patterns side by side`; p.append(l); topics.after(p); }
-  const one = new URLSearchParams(location.search).get('guide'), t = one && $(`.tl-topic[data-g="${CSS.escape(one)}"]`); if (t) t.click();
+  const which = ($('#tools') || {})._which; if (which) which.open(new URLSearchParams(location.search).get('guide'));
   /* the search: "button or link", "link vs button", "button link". The words must name both sides */
   const key = t => toks(t).filter(w => !FILL.has(w)).map(stem), side = (id, t) => new Set(key([t, $('h3', document.getElementById(id)).firstChild.textContent, ...akaNames(id)].join(' ')));
   let sides = null; const found = v => { sides = sides || all.map(x => { const p = x.t.split(' or '), l = p.pop(); return [x, side(x.a, p.join(' ')), side(x.b, l)]; });

@@ -55,6 +55,7 @@
     const p = new URLSearchParams(), v = qi.value.trim(); if (v) p.set('q', v); if (filt !== 'all') p.set('s', filt);
     const c = cmpState(); if (c.cmp && c.cmp !== CMP_DEF) p.set('cmp', c.cmp); if (c.ma) p.set('ma', c.ma); if (c.mb) p.set('mb', c.mb); if (c.sa) p.set('sa', c.sa); if (c.sb) p.set('sb', c.sb);
     const tl = $('#tools-tabs button[aria-pressed="true"]'); if (tl && tl.dataset.tool !== 'finder') p.set('tool', tl.dataset.tool);
+    const at = $('#tools')._at; if (at && p.get('tool') === 'which') Object.entries(at()).forEach(([k, v]) => { if (v) p.set(k, v); });   /* the open guide, its replies and the choice in its demo: 25-guide-demos.js */
     const qs = p.toString(); history.replaceState(null, '', location.pathname + (qs ? '?' + qs : '') + (keepHash ? location.hash : ''));
   };
   const setSel = (el, v) => { if (el && [...el.options].some(o => o.value === v) && el.value !== v) { el.value = v; el.dispatchEvent(new Event('change')); } };
@@ -75,6 +76,7 @@
   qi.addEventListener('input', () => writeURL(false));
   $$('nav.index button').forEach(b => b.addEventListener('click', () => writeURL(false)));
   const tt = $('#tools-tabs'); if (tt) tt.addEventListener('click', () => writeURL(true));
+  if ($('#tools')) $('#tools')._save = () => writeURL(true);
   const cmp = $('#compare'); if (cmp) { cmp.addEventListener('change', () => writeURL(true)); $('#cmp-tabs').addEventListener('click', () => writeURL(true)); }
   if (location.hash.length > 1) { const a = byId(location.hash.slice(1)); if (a) requestAnimationFrame(() => land(a, false)); }
 
