@@ -31,6 +31,9 @@
 .kui-voice .fx input { flex: 1; min-width: 0; height: 34px; border: 1px solid #7d8798; border-radius: 7px; padding: 0 10px; font: 13px var(--body); background: #fff; color: #1f2430; }
 @keyframes kui-voice-wv { 50%{height:36px} }
 @keyframes kui-voice-pulse { to{transform:scale(1.4);opacity:0} }
+@media (prefers-reduced-motion:reduce) {
+  .kui-voice, .kui-voice *, .kui-voice *::before, .kui-voice *::after { animation: none !important; transition: none !important; }
+}
 .kui-voice .mic:focus-visible { outline: 2px solid #fff; outline-offset: 3px; }
 @media (prefers-reduced-motion:reduce) {
   .kui-voice .wave.on i, .kui-voice .mic[aria-pressed="true"]::before { animation: none; }

@@ -38,6 +38,10 @@ const css = `
 .s-set .sw3[aria-pressed="true"]::after { left: 18px; }
 .s-set .del { border: 1px solid #dc2626; background: #fff; color: #dc2626; border-radius: 6px; padding: 5px 10px; font-weight: 600; font-size: 11px; }
 .s-set .vh { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+/* people who ask for less motion get none */
+@media (prefers-reduced-motion:reduce) {
+  .s-set, .s-set *, .s-set *::before, .s-set *::after { animation: none !important; transition: none !important; }
+}
 `;
 
 // The script of the pattern, the same as on its page. Here, "document" is only this copy.

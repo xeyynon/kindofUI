@@ -94,11 +94,12 @@ body{margin:0;background:var(--k-bg);color:var(--k-fg);font:400 16px/1.6 Figtree
 </style>
 <style>
 /* the tag styles of your page do not change this demo */
-.s-mat :where(button, b) { all: revert; }
+.s-mat :where(button, input, label, form, p, b) { all: revert; }
 /* base styles the site gives every demo (scoped to this demo) */
 .s-mat, .s-mat *, .s-mat *::before, .s-mat *::after { box-sizing: border-box; }
 .s-mat { position: relative; height: 290px; border-bottom: 1px solid transparent; overflow: hidden auto; overflow-wrap: break-word; font: 15px/1.55 system-ui, sans-serif; color: #1f2430; color-scheme: light; }
 .s-mat button { font: inherit; cursor: pointer; }
+[hidden] { display: none !important; }
 .s-mat { overflow-wrap: anywhere; background: #fdf7ff; color: #1d1b20; font-family: Roboto,system-ui,sans-serif; }
 .s-mat .bar { background: #6750a4; color: #fff; min-height: 52px; display: flex; align-items: center; gap: 14px; padding: 0 16px; font-size: 17px; box-shadow: 0 2px 4px rgba(0,0,0,.2); }
 .s-mat .chips { display: flex; gap: 6px; padding: 12px 14px 4px; }
@@ -107,6 +108,17 @@ body{margin:0;background:var(--k-bg);color:var(--k-fg);font:400 16px/1.6 Figtree
 .s-mat .item { margin: 8px 14px; background: #fff; border-radius: 12px; padding: 10px 12px; display: flex; gap: 10px; align-items: center; box-shadow: 0 1px 3px rgba(0,0,0,.18),0 1px 2px rgba(0,0,0,.1); font-size: 12px; }
 .s-mat .av { width: 32px; height: 32px; border-radius: 50%; background: #7d5260; color: #fff; display: grid; place-items: center; font-weight: 600; flex: none; }
 .s-mat .fab { position: absolute; right: 16px; bottom: 16px; width: 54px; height: 54px; border-radius: 16px; background: #eaddff; color: #21005d; border: 0; font-size: 26px; line-height: 1; box-shadow: 0 3px 6px rgba(0,0,0,.25); }
+.s-mat .cmp { margin: 14px; display: grid; gap: 10px; font-size: 12px; }
+.s-mat .cmp label { display: grid; gap: 3px; color: #49454f; }
+.s-mat .cmp input { width: 100%; min-width: 0; border: 1px solid #79747e; border-radius: 4px; background: #fff; color: #1d1b20; padding: 8px 10px; font: 14px Roboto,system-ui,sans-serif; }
+.s-mat .cmp p { margin: 0; color: #b3261e; }
+.s-mat .cmp div { display: flex; justify-content: flex-end; gap: 8px; }
+.s-mat .cmp button { min-height: 36px; border: 0; border-radius: 18px; padding: 0 18px; font: 500 13px Roboto,system-ui,sans-serif; background: none; color: #6750a4; }
+.s-mat .cmp .yes { background: #6750a4; color: #fff; }
+.s-mat .snk { margin: 0; }
+.s-mat .snk:not(:empty) { margin: 8px 86px 10px 14px; background: #322f35; color: #f5eff7; border-radius: 4px; padding: 12px 14px; font-size: 12px; box-shadow: 0 3px 6px rgba(0,0,0,.25); }
+.s-mat :focus-visible { outline: 2px solid #6750a4; outline-offset: 2px; }
+
 </style>
 <style>
 /* ---------- Break it: the bar under the open demo, in the look of the State menu (src/js/30-break-it.js) ---------- */
@@ -147,7 +159,9 @@ body{margin:0;background:var(--k-bg);color:var(--k-fg);font:400 16px/1.6 Figtree
     <div class="chips"><span class="on">Primary</span><span>Updates</span><span>Promotions</span></div>
     <div class="item"><span class="av">AK</span><div><b>Ananya Kapoor</b><br><span style="color:#666">Design review moved to 4 PM</span></div></div>
     <div class="item"><span class="av" style="background:#386a20">RS</span><div><b>Rohan Shah</b><br><span style="color:#666">Here are the final icons</span></div></div>
-    <button class="fab" aria-label="Compose">+</button>
+    <form class="cmp" hidden="" novalidate=""><label>To<input autocomplete="off"></label><label>Message<input autocomplete="off"></label><p class="er" role="status"></p><div><button type="button" class="no">Cancel</button><button class="yes">Send</button></div></form>
+    <p class="snk" role="status"></p>
+    <button type="button" class="fab" aria-label="Compose">+</button>
   </div>
 
 </div>
@@ -196,14 +210,17 @@ Use the kindofui reference code below for the look and behaviour. Adapt it to my
     &lt;div class=&quot;chips&quot;&gt;&lt;span class=&quot;on&quot;&gt;Primary&lt;/span&gt;&lt;span&gt;Updates&lt;/span&gt;&lt;span&gt;Promotions&lt;/span&gt;&lt;/div&gt;
     &lt;div class=&quot;item&quot;&gt;&lt;span class=&quot;av&quot;&gt;AK&lt;/span&gt;&lt;div&gt;&lt;b&gt;Ananya Kapoor&lt;/b&gt;&lt;br&gt;&lt;span style=&quot;color:#666&quot;&gt;Design review moved to 4 PM&lt;/span&gt;&lt;/div&gt;&lt;/div&gt;
     &lt;div class=&quot;item&quot;&gt;&lt;span class=&quot;av&quot; style=&quot;background:#386a20&quot;&gt;RS&lt;/span&gt;&lt;div&gt;&lt;b&gt;Rohan Shah&lt;/b&gt;&lt;br&gt;&lt;span style=&quot;color:#666&quot;&gt;Here are the final icons&lt;/span&gt;&lt;/div&gt;&lt;/div&gt;
-    &lt;button class=&quot;fab&quot; aria-label=&quot;Compose&quot;&gt;+&lt;/button&gt;
+    &lt;form class=&quot;cmp&quot; hidden=&quot;&quot; novalidate=&quot;&quot;&gt;&lt;label&gt;To&lt;input autocomplete=&quot;off&quot;&gt;&lt;/label&gt;&lt;label&gt;Message&lt;input autocomplete=&quot;off&quot;&gt;&lt;/label&gt;&lt;p class=&quot;er&quot; role=&quot;status&quot;&gt;&lt;/p&gt;&lt;div&gt;&lt;button type=&quot;button&quot; class=&quot;no&quot;&gt;Cancel&lt;/button&gt;&lt;button class=&quot;yes&quot;&gt;Send&lt;/button&gt;&lt;/div&gt;&lt;/form&gt;
+    &lt;p class=&quot;snk&quot; role=&quot;status&quot;&gt;&lt;/p&gt;
+    &lt;button type=&quot;button&quot; class=&quot;fab&quot; aria-label=&quot;Compose&quot;&gt;+&lt;/button&gt;
   &lt;/div&gt;</code></pre></div>
 <div class="k-code"><div class="k-ch"><h3>CSS</h3><button type="button" class="k-btn" data-k-copy aria-label="Copy CSS">Copy</button></div><pre tabindex="0" role="region" aria-label="CSS"><code>/* the tag styles of your page do not change this demo */
-.s-mat :where(button, b) { all: revert; }
+.s-mat :where(button, input, label, form, p, b) { all: revert; }
 /* base styles the site gives every demo (scoped to this demo) */
 .s-mat, .s-mat *, .s-mat *::before, .s-mat *::after { box-sizing: border-box; }
 .s-mat { position: relative; height: 290px; border-bottom: 1px solid transparent; overflow: hidden auto; overflow-wrap: break-word; font: 15px/1.55 system-ui, sans-serif; color: #1f2430; color-scheme: light; }
 .s-mat button { font: inherit; cursor: pointer; }
+[hidden] { display: none !important; }
 .s-mat { overflow-wrap: anywhere; background: #fdf7ff; color: #1d1b20; font-family: Roboto,system-ui,sans-serif; }
 .s-mat .bar { background: #6750a4; color: #fff; min-height: 52px; display: flex; align-items: center; gap: 14px; padding: 0 16px; font-size: 17px; box-shadow: 0 2px 4px rgba(0,0,0,.2); }
 .s-mat .chips { display: flex; gap: 6px; padding: 12px 14px 4px; }
@@ -211,7 +228,30 @@ Use the kindofui reference code below for the look and behaviour. Adapt it to my
 .s-mat .chips span.on { background: #e8def8; border-color: #e8def8; }
 .s-mat .item { margin: 8px 14px; background: #fff; border-radius: 12px; padding: 10px 12px; display: flex; gap: 10px; align-items: center; box-shadow: 0 1px 3px rgba(0,0,0,.18),0 1px 2px rgba(0,0,0,.1); font-size: 12px; }
 .s-mat .av { width: 32px; height: 32px; border-radius: 50%; background: #7d5260; color: #fff; display: grid; place-items: center; font-weight: 600; flex: none; }
-.s-mat .fab { position: absolute; right: 16px; bottom: 16px; width: 54px; height: 54px; border-radius: 16px; background: #eaddff; color: #21005d; border: 0; font-size: 26px; line-height: 1; box-shadow: 0 3px 6px rgba(0,0,0,.25); }</code></pre></div>
+.s-mat .fab { position: absolute; right: 16px; bottom: 16px; width: 54px; height: 54px; border-radius: 16px; background: #eaddff; color: #21005d; border: 0; font-size: 26px; line-height: 1; box-shadow: 0 3px 6px rgba(0,0,0,.25); }
+.s-mat .cmp { margin: 14px; display: grid; gap: 10px; font-size: 12px; }
+.s-mat .cmp label { display: grid; gap: 3px; color: #49454f; }
+.s-mat .cmp input { width: 100%; min-width: 0; border: 1px solid #79747e; border-radius: 4px; background: #fff; color: #1d1b20; padding: 8px 10px; font: 14px Roboto,system-ui,sans-serif; }
+.s-mat .cmp p { margin: 0; color: #b3261e; }
+.s-mat .cmp div { display: flex; justify-content: flex-end; gap: 8px; }
+.s-mat .cmp button { min-height: 36px; border: 0; border-radius: 18px; padding: 0 18px; font: 500 13px Roboto,system-ui,sans-serif; background: none; color: #6750a4; }
+.s-mat .cmp .yes { background: #6750a4; color: #fff; }
+.s-mat .snk { margin: 0; }
+.s-mat .snk:not(:empty) { margin: 8px 86px 10px 14px; background: #322f35; color: #f5eff7; border-radius: 4px; padding: 12px 14px; font-size: 12px; box-shadow: 0 3px 6px rgba(0,0,0,.25); }
+.s-mat :focus-visible { outline: 2px solid #6750a4; outline-offset: 2px; }</code></pre></div>
+<div class="k-code"><div class="k-ch"><h3>JavaScript</h3><button type="button" class="k-btn" data-k-copy aria-label="Copy JavaScript">Copy</button></div><pre tabindex="0" role="region" aria-label="JavaScript"><code>document.querySelectorAll('.s-mat:not([data-started])').forEach(demo =&gt; {
+  demo.dataset.started = '';
+  const $ = (s, r = demo) =&gt; r.querySelector(s), $$ = (s, r = demo) =&gt; [...r.querySelectorAll(s)];
+
+  // Material: the round button opens a new message, and a short bar says that it went
+  (() =&gt; { const st = demo; const fab = $('.fab', st), form = $('.cmp', st), [to, text] = $$('input', form), er = $('.er', form), snk = $('.snk', st), title = $('.bar span', st), rest = $$('.chips, .item, .fab', st);
+    const show = open =&gt; { rest.forEach(e =&gt; { e.hidden = open; }); form.hidden = !open; title.textContent = open ? 'New message' : 'Inbox'; er.textContent = ''; st.scrollTop = 0; (open ? to : fab).focus({ preventScroll: true }); };
+    fab.addEventListener('click', () =&gt; { form.reset(); snk.textContent = ''; show(true); });
+    $('.yes', form).addEventListener('click', e =&gt; { if (e.detail &gt; 1) e.preventDefault(); });   // Send comes where the round button was: the second click of a double click must not press it
+    $('.no', form).addEventListener('click', () =&gt; show(false));
+    form.addEventListener('submit', e =&gt; { e.preventDefault(); const miss = [to, text].find(f =&gt; !f.value.trim()); if (miss) { er.textContent = miss === to ? 'Enter a name.' : 'Write a message.'; return miss.focus(); } const who = to.value.trim(); show(false); snk.textContent = 'Message to ' + who + ' sent'; });
+  })();
+});</code></pre></div>
 </div>
 <div data-k-fw="React" hidden>
 <div class="k-code"><div class="k-ch"><h3>Install</h3><button type="button" class="k-btn" data-k-copy aria-label="Copy Install">Copy</button></div><pre tabindex="0" role="region" aria-label="Install" class="k-wrap"><code>npx shadcn add https://kindofui.vercel.app/r/react-material.json</code></pre></div>
@@ -276,9 +316,11 @@ export function ElevatedItem({ title, avatar, avatarColor, className = '', child
 .kui-material, .kui-material *, .kui-material *::before, .kui-material *::after { box-sizing: border-box; }
 .kui-material { position: relative; font: 15px/1.55 system-ui, sans-serif; color-scheme: light; overflow-wrap: anywhere; color: #1d1b20; font-family: Roboto,system-ui,sans-serif; }
 .kui-material button { font: inherit; cursor: pointer; }
+.kui-material [hidden] { display: none !important; }
 .kui-material.bar { background: #6750a4; color: #fff; min-height: 52px; display: flex; align-items: center; gap: 14px; padding: 0 16px; font-size: 17px; box-shadow: 0 2px 4px rgba(0,0,0,.2); }
 .kui-material.item { background: #fff; border-radius: 12px; padding: 10px 12px; display: flex; gap: 10px; align-items: center; box-shadow: 0 1px 3px rgba(0,0,0,.18),0 1px 2px rgba(0,0,0,.1); font-size: 12px; margin: 0; }
 .kui-material .av { width: 32px; height: 32px; border-radius: 50%; background: #7d5260; color: #fff; display: grid; place-items: center; font-weight: 600; flex: none; }
+.kui-material :focus-visible { outline: 2px solid #6750a4; outline-offset: 2px; }
 .kui-material.bar button { min-width: 40px; min-height: 40px; margin: 0 -12px; border: 0; border-radius: 50%; padding: 0; background: none; color: inherit; }
 .kui-material.bar button:hover { background: rgba(255,255,255,.12); }
 .kui-material.bar button:focus-visible { outline: 2px solid #fff; outline-offset: -3px; }
@@ -302,11 +344,26 @@ export function ElevatedItem({ title, avatar, avatarColor, className = '', child
 <div id="k-say" role="status" style="position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)"></div>
 </div>
 <script>
+document.querySelectorAll('.s-mat:not([data-started])').forEach(demo => {
+  demo.dataset.started = '';
+  const $ = (s, r = demo) => r.querySelector(s), $$ = (s, r = demo) => [...r.querySelectorAll(s)];
+
+  // Material: the round button opens a new message, and a short bar says that it went
+  (() => { const st = demo; const fab = $('.fab', st), form = $('.cmp', st), [to, text] = $$('input', form), er = $('.er', form), snk = $('.snk', st), title = $('.bar span', st), rest = $$('.chips, .item, .fab', st);
+    const show = open => { rest.forEach(e => { e.hidden = open; }); form.hidden = !open; title.textContent = open ? 'New message' : 'Inbox'; er.textContent = ''; st.scrollTop = 0; (open ? to : fab).focus({ preventScroll: true }); };
+    fab.addEventListener('click', () => { form.reset(); snk.textContent = ''; show(true); });
+    $('.yes', form).addEventListener('click', e => { if (e.detail > 1) e.preventDefault(); });   // Send comes where the round button was: the second click of a double click must not press it
+    $('.no', form).addEventListener('click', () => show(false));
+    form.addEventListener('submit', e => { e.preventDefault(); const miss = [to, text].find(f => !f.value.trim()); if (miss) { er.textContent = miss === to ? 'Enter a name.' : 'Write a message.'; return miss.focus(); } const who = to.value.trim(); show(false); snk.textContent = 'Message to ' + who + ' sent'; });
+  })();
+});
+</script>
+<script>
 (() => {
 /* ---------- Break it, the button: only the open card and the pattern page have it. The first press loads the tool (src/break/break-it.js) ---------- */
 /* stands under the demo, in one bar with the State menu. code() gives the html, css and js that visitors copy. Returns a switch: true puts the bar in, false takes it out */
 function breakBar(stage, id, code) {
-  if (/^(kinetic|genz)$/.test(id)) return () => {};   /* a moving band of words and a collage: nothing to press, and their words run over the edges on purpose */
+  if (/^(kinetic|genz)$/.test(id)) return () => {};   /* a moving band of words, with nothing to press, and a collage with one button. Their words run over the edges on purpose */
   const root = document.createElement('div'); root.className = 'brk'; root.innerHTML = '<div class="brk-bar"><button type="button" class="brk-open" aria-expanded="false">Break it</button></div><p class="brk-say" role="status">Put this demo under stress. The result is measured here, in your browser.</p>';
   const open = root.querySelector('button'), line = root.querySelector('p'); let tool = null, menu = null;
   const load = () => window.kuiBreakIt ? 0 : new Promise((ok, no) => { const s = document.createElement('script'); s.src = '/patterns/break-it.js'; s.onload = ok; s.onerror = () => { s.remove(); no(); }; document.head.append(s); });

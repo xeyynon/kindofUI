@@ -115,6 +115,10 @@ body{margin:0;background:var(--k-bg);color:var(--k-fg);font:400 16px/1.6 Figtree
 .s-rate .stars button { border: 0; background: none; font-size: 28px; line-height: 1; color: #d1d5db; padding: 0 2px; transition: transform .1s; }
 .s-rate .stars button.on { color: #f59e0b; }
 .s-rate .stars button:hover { transform: scale(1.15); }
+/* people who ask for less motion get none */
+@media (prefers-reduced-motion:reduce) {
+  .s-rate, .s-rate *, .s-rate *::before, .s-rate *::after { animation: none !important; transition: none !important; }
+}
 
 </style>
 <style>
@@ -275,7 +279,11 @@ States to build. In each one, the first part must stay on the screen, and the se
 .s-rate .stars { display: flex; gap: 2px; }
 .s-rate .stars button { border: 0; background: none; font-size: 28px; line-height: 1; color: #d1d5db; padding: 0 2px; transition: transform .1s; }
 .s-rate .stars button.on { color: #f59e0b; }
-.s-rate .stars button:hover { transform: scale(1.15); }</code></pre></div>
+.s-rate .stars button:hover { transform: scale(1.15); }
+/* people who ask for less motion get none */
+@media (prefers-reduced-motion:reduce) {
+  .s-rate, .s-rate *, .s-rate *::before, .s-rate *::after { animation: none !important; transition: none !important; }
+}</code></pre></div>
 <div class="k-code"><div class="k-ch"><h3>JavaScript</h3><button type="button" class="k-btn" data-k-copy aria-label="Copy JavaScript">Copy</button></div><pre tabindex="0" role="region" aria-label="JavaScript"><code>document.querySelectorAll('.s-rate:not([data-started])').forEach(demo =&gt; {
   // An id can be on a page only one time. The second copy gets &quot;-copy2&quot; after each id, the third &quot;-copy3&quot;.
   let copy = 1; while (document.querySelector(`.s-rate[data-started=&quot;${copy}&quot;]`)) copy++;
@@ -449,9 +457,11 @@ export type RatingInputProps = Omit&lt;ComponentProps&lt;'div'&gt;, 'defaultValu
   message?: ReactNode;
   /** The name of the group of stars, for a screen reader. */
   groupLabel?: string;
+  /** The name of each star, for a screen reader. */
+  starLabel?: (stars: number) =&gt; string;
 };
 
-export function RatingInput({ label, value, defaultValue = 0, onValueChange, message, groupLabel = 'Your rating', className = '', ...rest }: RatingInputProps) {
+export function RatingInput({ label, value, defaultValue = 0, onValueChange, message, groupLabel = 'Your rating', starLabel = n =&gt; n === 1 ? '1 star' : `${n} stars`, className = '', ...rest }: RatingInputProps) {
   const [own, setOwn] = useState(defaultValue);
   const [preview, setPreview] = useState(0);
   const now = value ?? own;
@@ -468,7 +478,7 @@ export function RatingInput({ label, value, defaultValue = 0, onValueChange, mes
         &lt;span&gt;{label}&lt;/span&gt;
         &lt;div className=&quot;stars&quot; role=&quot;group&quot; aria-label={groupLabel} onMouseLeave={() =&gt; setPreview(0)} onBlur={() =&gt; setPreview(0)}&gt;
           {STARS.map(n =&gt; (
-            &lt;button key={n} type=&quot;button&quot; aria-label={n === 1 ? '1 star' : `${n} stars`} aria-pressed={n === now} className={n &lt;= (preview || now) ? 'on' : undefined}
+            &lt;button key={n} type=&quot;button&quot; aria-label={starLabel(n)} aria-pressed={n === now} className={n &lt;= (preview || now) ? 'on' : undefined}
               onMouseEnter={() =&gt; setPreview(n)} onFocus={() =&gt; setPreview(n)} onClick={() =&gt; pick(n)}&gt;★&lt;/button&gt;
           ))}
         &lt;/div&gt;
@@ -495,7 +505,13 @@ export function RatingInput({ label, value, defaultValue = 0, onValueChange, mes
 .kui-ratings .stars { display: flex; gap: 2px; }
 .kui-ratings .stars button { border: 0; background: none; font-size: 28px; line-height: 1; color: #d1d5db; padding: 0 2px; transition: transform .1s; }
 .kui-ratings .stars button.on { color: #f59e0b; }
-.kui-ratings .stars button:hover { transform: scale(1.15); }</code></pre></div>
+.kui-ratings .stars button:hover { transform: scale(1.15); }
+@media (prefers-reduced-motion:reduce) {
+  .kui-ratings, .kui-ratings *, .kui-ratings *::before, .kui-ratings *::after { animation: none !important; transition: none !important; }
+}
+@media (prefers-reduced-motion:reduce) {
+  .kui-ratings, .kui-ratings *, .kui-ratings *::before, .kui-ratings *::after { transition: none !important; animation: none !important; }
+}</code></pre></div>
 <p>This is a React 19 component with TypeScript types. It uses only React and plain CSS. The files are yours, so you can change them.</p>
 </div>
 <div data-k-fw="Vue" hidden>
@@ -604,7 +620,7 @@ stateMenu(document.querySelector('.s-rate'), states);
 /* ---------- Break it, the button: only the open card and the pattern page have it. The first press loads the tool (src/break/break-it.js) ---------- */
 /* stands under the demo, in one bar with the State menu. code() gives the html, css and js that visitors copy. Returns a switch: true puts the bar in, false takes it out */
 function breakBar(stage, id, code) {
-  if (/^(kinetic|genz)$/.test(id)) return () => {};   /* a moving band of words and a collage: nothing to press, and their words run over the edges on purpose */
+  if (/^(kinetic|genz)$/.test(id)) return () => {};   /* a moving band of words, with nothing to press, and a collage with one button. Their words run over the edges on purpose */
   const root = document.createElement('div'); root.className = 'brk'; root.innerHTML = '<div class="brk-bar"><button type="button" class="brk-open" aria-expanded="false">Break it</button></div><p class="brk-say" role="status">Put this demo under stress. The result is measured here, in your browser.</p>';
   const open = root.querySelector('button'), line = root.querySelector('p'); let tool = null, menu = null;
   const load = () => window.kuiBreakIt ? 0 : new Promise((ok, no) => { const s = document.createElement('script'); s.src = '/patterns/break-it.js'; s.onload = ok; s.onerror = () => { s.remove(); no(); }; document.head.append(s); });

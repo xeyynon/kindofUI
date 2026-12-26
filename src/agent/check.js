@@ -51,7 +51,7 @@ const ALSO = { 'menu-button.open': 'menu-choice', 'choice.press': 'toggle', 'com
 async function pressLine(d, l, o) { for (const k of l.letters ? [l.keys[0]] : l.keys) { try { if (await l.run(d, k, o) === NA) return NA; } catch (e) { if (e instanceof Stop) throw e; return `${l.letters || l.keys.length < 2 ? '' : (KEY_WORDS[k] || k) + ': '}${e.message.split('\n')[0]}`; } } return ''; }
 /* "the test cannot start" is a fault of the line when it is the key of the line itself that did nothing */
 const ownKey = (w, l) => /so the test cannot start/.test(w) && l.keys.some(k => w.startsWith((KEY_WORDS[k] || k) + ' must '));
-const NO_START = /^([\w ]+: )?(Found no |Found fewer than two)|so the test cannot start|before the test\b/, NOT_HERE = /^(Found no closed folder|The toolbar has fewer than two controls)/;
+const NO_START = /^([\w ]+: )?(Found no |Found fewer than two)|so the test cannot start|before the test\b|The page could not be read$/, NOT_HERE = /^(Found no closed folder|The toolbar has fewer than two controls)/;
 const TURNED = { ArrowRight: 'ArrowDown', ArrowLeft: 'ArrowUp' };
 
 /* page: a file or an address; html: text of a page. plan: for our own tests, the exact lines to press: [{ kind, l, o, part }] */
@@ -100,8 +100,8 @@ function report(res) {
   let kind = null; for (const r of res.lines) { if (r.kind !== kind) { kind = r.kind; out.push('', kindName(kind)); }
     out.push(`- ${WORD[r.result]} | ${keysText(r)}: ${r.must} ${r.rule === 'optional' && r.result === 'missing' ? 'The guide calls this optional, so it is not a fault' : RULE[r.rule]}${r.source ? ': ' + r.source : '.'}`); if (r.happened) out.push(`  What happened: ${sentence(r.happened)}`); if (r.note) out.push(`  Note: ${sentence(r.note)}`); }
   out.push(''); if (res.unfinished) out.push(`The check stopped. This line did not finish: ${keysText(res.unfinished)} (${kindName(res.unfinished.kind)}).`);
-  out.push(`${res.pressed} ${res.pressed === 1 ? 'line' : 'lines'} pressed in ${res.browser}. ` + (res.faults ? `${res.faults} ${res.faults === 1 ? 'line' : 'lines'} that the W3C guide asks for failed.` : res.exit === 0 ? 'No fault found by this check.' : res.pressed ? 'No fault found in those lines, but the check is not complete.' : 'The check could not run.')); if (res.notTested) out.push(`${res.notTested} ${res.notTested === 1 ? 'line that the guide asks for was' : 'lines that the guide asks for were'} not tested.`);
+  out.push(`${res.pressed} ${res.pressed === 1 ? 'line' : 'lines'} pressed in ${res.browser}. ` + (res.faults ? `${res.faults} ${res.faults === 1 ? 'line' : 'lines'} that the W3C guide asks for failed.` : res.exit === 0 ? 'No fault found by this check.' : res.pressed ? 'No fault found in those lines, but the check is not complete.' : 'Nothing was pressed.')); if (res.notTested) out.push(`${res.notTested} ${res.notTested === 1 ? 'line that the guide asks for was' : 'lines that the guide asks for were'} not tested.`);
   if (res.scriptErrors) out.push(`The page had ${res.scriptErrors} script ${res.scriptErrors === 1 ? 'error' : 'errors'}.`); if (res.blocked.length) out.push(`The page asked for files from ${res.blocked.join(', ')}. This check did not load them. A person can allow that with --allow-remote.`);
   if (/Edge/.test(res.browser)) out.push('Microsoft Edge connects to Microsoft by itself when it starts. This tool cannot turn that off. Use Chrome or Chromium with --browser if you do not want that.');
-  out.push(res.notCovered); return out.join('\n');
+  out.push(res.notCovered); if (!res.pressed) out.push('Nothing was tested. This is not a pass.'); return out.join('\n');
 }

@@ -23,12 +23,13 @@ const css = `
 .s-asym { position: relative; height: 290px; border-bottom: 1px solid transparent; overflow: hidden auto; overflow-wrap: break-word; font: 15px/1.55 system-ui, sans-serif; color: #1f2430; color-scheme: light; }
 .s-asym button { font: inherit; cursor: pointer; }
 .s-asym { background: #f0ede6; color: #1a1a1a; }
-.s-asym .img { position: absolute; left: 8%; top: 12%; width: 46%; height: 68%; background: linear-gradient(150deg,#c2410c,#7c2d12); transform: rotate(-4deg); }
-.s-asym .txt { position: absolute; right: 6%; top: 30%; width: 52%; background: #fff; padding: 14px; box-shadow: 0 10px 30px rgba(0,0,0,.12); }
+.s-asym .img { position: absolute; inset-inline-start: 8%; top: 12%; width: 46%; height: 68%; background: linear-gradient(150deg,#c2410c,#7c2d12); transform: rotate(-4deg); }
+.s-asym .img:dir(rtl) { transform: rotate(4deg); }
+.s-asym .txt { position: absolute; inset-inline-end: 6%; top: 30%; width: 52%; background: #fff; padding: 14px; box-shadow: 0 10px 30px rgba(0,0,0,.12); }
 .s-asym .txt b { font: 800 24px/1 var(--display); display: block; margin-bottom: 6px; }
 .s-asym .txt span { font-size: 11px; color: #555; }
-.s-asym .big { position: absolute; right: 8%; top: 2%; font: 800 70px/1 var(--display); color: transparent; -webkit-text-stroke: 1.5px #1a1a1a; }
-.s-asym .strip { position: absolute; left: 0; bottom: 12%; width: 60%; height: 12px; background: #1a1a1a; }
+.s-asym .big { position: absolute; inset-inline-end: 8%; top: 2%; font: 800 70px/1 var(--display); color: transparent; -webkit-text-stroke: 1.5px #1a1a1a; }
+.s-asym .strip { position: absolute; inset-inline-start: 0; bottom: 12%; width: 60%; height: 12px; background: #1a1a1a; }
 `;
 
 class KuiAsym extends (globalThis.HTMLElement || class {}) {

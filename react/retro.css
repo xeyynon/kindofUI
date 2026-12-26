@@ -11,6 +11,9 @@
 .kui-retro .btns { display: flex; justify-content: flex-end; gap: 8px; }
 .kui-retro .btns button { font: inherit; background: #c0c0c0; border: 2px solid; border-color: #fff #404040 #404040 #fff; padding: 0 14px; }
 .kui-retro .btns button:active { border-color: #404040 #fff #fff #404040; }
+.kui-retro .btns button { min-height: 24px; }
+.kui-retro .bd { grid-template-columns: minmax(0,1fr); }
+.kui-retro :focus-visible { outline: 2px solid #000; outline-offset: 2px; }
 .kui-retro .tb button { display: inline-grid; place-items: center; width: 18px; height: 16px; padding: 0; background: #c0c0c0; color: #000; border: 2px solid; border-color: #fff #404040 #404040 #fff; font-size: 14px; line-height: 1; }
 .kui-retro .tb button:active { border-color: #404040 #fff #fff #404040; }
 .kui-retro .pb div { height: 100%; background: repeating-linear-gradient(90deg,#000080 0 10px,transparent 10px 12px); }

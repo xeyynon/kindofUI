@@ -1,0 +1,25 @@
+{
+ "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+ "name": "react-monochrome",
+ "type": "registry:item",
+ "title": "Monochrome for React",
+ "description": "Only black, white and greys. Contrast, size and space do all the work, which makes the product the hero.",
+ "categories": [
+  "styles"
+ ],
+ "files": [
+  {
+   "path": "react/monochrome.tsx",
+   "type": "registry:file",
+   "target": "~/src/kindofui/react/monochrome.tsx",
+   "content": "// Monochrome, from kindofui: https://kindofui.vercel.app/patterns/monochrome\n// SPDX-License-Identifier: MIT-0\n'use client';\nimport type { ComponentProps, ReactNode } from 'react';\nimport './monochrome.css';\n\nexport type MonoProductProps = Omit<ComponentProps<'section'>, 'title'> & {\n  /** Stands on the black half. Use a white drawing, or a photo without colors. */\n  picture: ReactNode;\n  /** The small line over the title. */\n  label?: ReactNode;\n  title: ReactNode;\n  titleAs?: 'h1' | 'h2' | 'h3';\n};\n\n/** A product in black, white and grey. A <p>, a <b> for the price and a <button> in it get the look. The fonts are Bricolage Grotesque and JetBrains Mono: load them on your page, or the fonts of the system show. */\nexport function MonoProduct({ picture, label, title, titleAs: Title = 'h2', className = '', children, ...rest }: MonoProductProps) {\n  return (\n    <section {...rest} className={`kui-monochrome ${className}`.trim()}>\n      <div className=\"l\">{picture}</div>\n      <div className=\"r\">{label && <small>{label}</small>}<Title className=\"ti\">{title}</Title>{children}</div>\n    </section>\n  );\n}\n"
+  },
+  {
+   "path": "react/monochrome.css",
+   "type": "registry:file",
+   "target": "~/src/kindofui/react/monochrome.css",
+   "content": "/* Monochrome, from kindofui: https://kindofui.vercel.app/patterns/monochrome\n   SPDX-License-Identifier: MIT-0 */\n.kui-monochrome { --display: \"Bricolage Grotesque\",system-ui,sans-serif; --mono: \"JetBrains Mono\",ui-monospace,monospace; position: relative; font: 15px/1.55 system-ui, sans-serif; color-scheme: light; background: #fff; color: #000; display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); overflow-wrap: anywhere; container-type: inline-size; min-height: 290px; }\n/* fonts used (all on Google Fonts): Bricolage Grotesque, JetBrains Mono */\n.kui-monochrome, .kui-monochrome *, .kui-monochrome *::before, .kui-monochrome *::after { box-sizing: border-box; }\n.kui-monochrome button { font: inherit; cursor: pointer; }\n.kui-monochrome .l { background: #000; display: grid; place-items: center; padding: 16px; }\n.kui-monochrome .l svg { width: 100%; max-width: 150px; }\n.kui-monochrome .r { padding: 18px; display: grid; gap: 6px; align-content: center; }\n.kui-monochrome small { font: 600 10px var(--mono); letter-spacing: .2em; }\n.kui-monochrome .ti { margin: 0; font: 800 24px/1 var(--display); }\n.kui-monochrome p { margin: 0; font-size: 12px; color: #555; }\n.kui-monochrome button { justify-self: start; background: #000; color: #fff; border: 0; padding: 8px 16px; font-weight: 600; }\n@container (max-width:270px) {\n  .kui-monochrome .r { padding: 18px 10px; }\n  .kui-monochrome .ti { font-size: 19px; }\n  .kui-monochrome button { padding-inline: 12px; }\n}\n.kui-monochrome :focus-visible { outline: 2px solid #000; outline-offset: 2px; }\n.kui-monochrome .l img { width: 100%; height: 100%; object-fit: cover; }\n.kui-monochrome button:focus-visible { outline: 2px solid #000; outline-offset: 2px; }\n"
+  }
+ ],
+ "docs": "React 19 and TypeScript. Import from ./kindofui/react/monochrome. Help: https://kindofui.vercel.app/patterns/monochrome"
+}

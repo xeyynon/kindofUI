@@ -19,5 +19,8 @@
 .kui-streaming .ctl button { min-height: 28px; }
 @keyframes kui-streaming-blink { 50%{opacity:.25} }
 @media (prefers-reduced-motion:reduce) {
+  .kui-streaming, .kui-streaming *, .kui-streaming *::before, .kui-streaming *::after { animation: none !important; transition: none !important; }
+}
+@media (prefers-reduced-motion:reduce) {
   .kui-streaming .crt { animation: none; }
 }

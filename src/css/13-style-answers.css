@@ -1,0 +1,78 @@
+/* ================= what the buttons of the visual styles do (added 2026-12-25). Nothing here shows before a press ================= */
+.s-bru a{padding-block:5px}
+.s-bru td{padding-block:2.5px}
+.s-bru .pg p{margin:0 0 8px}
+
+.s-min .ed{flex:1;display:flex;flex-direction:column;gap:10px;min-height:0}
+.s-min textarea{flex:1;min-height:90px;width:100%;border:0;padding:4px;resize:none;background:#fff;color:#111;font:400 18px/1.5 var(--body);caret-color:#111}
+.s-min .ed p{display:flex;justify-content:space-between;align-items:center;max-width:none}
+.s-min .ed button{min-height:28px;border:0;background:none;padding:0 2px;color:#111;font:13px var(--body);text-decoration:underline}
+
+.s-genz .got:not(:empty){position:absolute;left:22px;top:144px;padding:4px 10px;background:#fff;border:2px solid #111;color:#111;font:800 15px/1.2 var(--display);transform:rotate(-5deg)}
+
+.s-mat .cmp{margin:14px;display:grid;gap:10px;font-size:12px}
+.s-mat .cmp label{display:grid;gap:3px;color:#49454f}
+.s-mat .cmp input{width:100%;min-width:0;border:1px solid #79747e;border-radius:4px;background:#fff;color:#1d1b20;padding:8px 10px;font:14px Roboto,system-ui,sans-serif}
+.s-mat .cmp p{margin:0;color:#b3261e}
+.s-mat .cmp div{display:flex;justify-content:flex-end;gap:8px}
+.s-mat .cmp button{min-height:36px;border:0;border-radius:18px;padding:0 18px;font:500 13px Roboto,system-ui,sans-serif;background:none;color:#6750a4}
+.s-mat .cmp .yes{background:#6750a4;color:#fff}
+.s-mat .snk{margin:0}
+.s-mat .snk:not(:empty){margin:8px 86px 10px 14px;background:#322f35;color:#f5eff7;border-radius:4px;padding:12px 14px;font-size:12px;box-shadow:0 3px 6px rgba(0,0,0,.25)}
+
+.s-nb form{display:flex;flex-wrap:wrap;gap:8px;align-items:end;margin-top:10px}
+.s-nb label{flex:1 1 130px;display:grid;gap:4px;font:700 12px var(--body)}
+.s-nb input{width:100%;min-width:0;border:3px solid #000;border-radius:8px;background:#fff;color:#000;padding:7px 9px;font:600 14px var(--body)}
+.s-nb .say{margin:0}
+.s-nb .say:not(:empty){margin-top:8px;font:600 13px/1.35 var(--body)}
+
+.s-dark .ctl button{min-width:24px;min-height:24px}
+.s-dark .vh{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+
+.s-aur form{display:flex;flex-wrap:wrap;gap:8px;align-items:end;justify-content:center}
+.s-aur label{display:grid;gap:4px;text-align:left;font-size:12px}
+.s-aur input{width:180px;max-width:100%;border:1px solid #fff;border-radius:8px;background:#070b1a;color:#fff;padding:8px 10px;font:14px var(--mono)}
+.s-aur input::placeholder{color:#b8bfd6;opacity:1}
+
+.s-retro .btns button{min-height:24px}
+.s-retro .bd{grid-template-columns:minmax(0,1fr)}
+
+.s-illus .mail{transition:transform .45s ease-in,opacity .15s .4s}
+.s-illus .sent .mail{transform:translate(9px,14px) scale(.98);opacity:0}
+@media (prefers-reduced-motion:reduce){.s-illus .mail{transition:none}}
+
+.s-neon .say{margin:0}
+.s-neon .say:empty{position:absolute}
+.s-neon .say:not(:empty){font:600 13px/1.4 var(--body);color:#e8fdff;background:#08000f;padding:4px 10px}
+.s-neon.in2 button{background:#08000f}
+.s-neon.in2 .sun{transform:translateY(56px)}
+.s-neon.in2 .floor{animation:neon-road 1.2s linear infinite}
+@keyframes neon-road{to{background-position:0 30px}}
+@media (prefers-reduced-motion:reduce){.s-neon.in2 .floor{animation:none}}
+
+.s-pix .vh{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+
+.s-deco .tm{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin-top:6px}
+.s-deco .box{grid-template-columns:minmax(0,1fr)}
+.s-deco .box button{min-height:26px}
+.s-deco .tm button{margin:0;background:#0f1b2d;color:#d4af37;border:1px solid #d4af37;letter-spacing:.1em}
+
+.s-mono .r .say:empty{position:absolute}
+.s-mono .r .say{color:#000}
+
+/* the focus ring, 3 to 1 or more against the ground of each style */
+.s-bru :focus-visible,.s-bru a:focus-visible{outline:2px solid #000;outline-offset:1px}
+.s-min :focus-visible,.s-min a:focus-visible{outline:2px solid #111;outline-offset:2px}
+.s-genz :focus-visible{outline:2px solid #111;outline-offset:6px}
+.s-mat :focus-visible{outline:2px solid #6750a4;outline-offset:2px}
+.s-nb :focus-visible{outline:2px solid #000;outline-offset:4px}
+.s-dark :focus-visible{outline:2px solid #e8eaf0;outline-offset:2px}
+.s-aur :focus-visible{outline:2px solid #fff;outline-offset:3px}
+.s-retro :focus-visible{outline:2px solid #000;outline-offset:2px}
+.s-illus :focus-visible{outline:2px solid #16324f;outline-offset:2px}
+.s-neon :focus-visible{outline:2px solid #e8fdff;outline-offset:4px}
+.s-pix :focus-visible{outline:2px solid #73eff7;outline-offset:5px}
+.s-deco :focus-visible{outline:2px solid #f0d98a;outline-offset:3px}
+.s-mono :focus-visible{outline:2px solid #000;outline-offset:2px}
+.s-min textarea:focus-visible{outline-offset:0}
+.s-bru .pg:focus-visible{outline-offset:3px}

@@ -4,5 +4,6 @@
 .kui-loaders .txt { display: block; }
 .kui-loaders .lb.busy { background: #4a63c4; }
 @media (prefers-reduced-motion:reduce) {
+  .kui-loaders, .kui-loaders *, .kui-loaders::before, .kui-loaders *::before, .kui-loaders *::after { transition: none !important; }
   .kui-loaders .sp1, .kui-loaders .dts i, .kui-loaders .lb.busy::before { animation-duration: 3s; }
 }

@@ -17,5 +17,9 @@
 .kui-pulltorefresh .it4.new { background: #eef1ff; }
 @keyframes kui-pulltorefresh-spin { to{transform:rotate(1turn)} }
 @media (prefers-reduced-motion:reduce) {
+  .kui-pulltorefresh, .kui-pulltorefresh *, .kui-pulltorefresh *::before, .kui-pulltorefresh *::after { animation: none !important; transition: none !important; }
+}
+@media (prefers-reduced-motion:reduce) {
+  .kui-pulltorefresh, .kui-pulltorefresh *, .kui-pulltorefresh::before, .kui-pulltorefresh *::before, .kui-pulltorefresh *::after { transition: none !important; }
   .kui-pulltorefresh .ind.go .spin { animation: none; }
 }

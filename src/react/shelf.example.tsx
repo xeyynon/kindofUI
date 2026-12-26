@@ -10,7 +10,7 @@ export default function App() {
         {shows.map(([name, done, colors]) => <ShelfItem key={name} title={name} href="#show" progress={done} background={`linear-gradient(135deg,${colors})`} />)}
       </Shelf>
       <Shelf title="Top picks for you" action={<a href="#picks">See all<span className="vh"> of Top picks for you</span></a>} poster>
-        {shows.toReversed().map(([name, , colors]) => <ShelfItem key={name} title={name} href="#show" background={`linear-gradient(160deg,${colors})`} />)}
+        {[...shows].reverse().map(([name, , colors]) => <ShelfItem key={name} title={name} href="#show" background={`linear-gradient(160deg,${colors})`} />)}
       </Shelf>
     </>
   );

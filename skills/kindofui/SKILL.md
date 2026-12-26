@@ -18,6 +18,7 @@ A free library of UI patterns with working demos. `SCRIPT` below means `scripts/
 |---|---|
 | A pattern from plain words | `node SCRIPT find "small box that opens on hover"` |
 | Its facts, prompt and code | `node SCRIPT get tooltip`, or https://kindofui.vercel.app/p/tooltip.md |
+| The keys that a control needs, for the user's own code | `node SCRIPT keys "date picker"`, or the tool `key_rules` of the online MCP server |
 | All patterns, one line each | https://kindofui.vercel.app/llms.txt |
 | The name of a part, also without a demo | https://kindofui.vercel.app/p/names.md |
 | A choice between look-alikes | https://kindofui.vercel.app/p/decisions.md |

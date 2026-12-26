@@ -253,6 +253,10 @@ const css = `
 @keyframes blink {
   50%{opacity:.25}
 }
+/* people who ask for less motion get none */
+@media (prefers-reduced-motion:reduce) {
+  .s-strm, .s-strm *, .s-strm *::before, .s-strm *::after { animation: none !important; transition: none !important; }
+}
 
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}}
 `;
@@ -362,6 +366,10 @@ const css = `
 }
 @keyframes bnc {
   0%,60%,100%{transform:none;opacity:.4}30%{transform:translateY(-6px);opacity:1}
+}
+/* people who ask for less motion get none */
+@media (prefers-reduced-motion:reduce) {
+  .s-load, .s-load *, .s-load *::before, .s-load *::after { animation: none !important; transition: none !important; }
 }
 
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}}

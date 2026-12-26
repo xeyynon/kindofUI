@@ -1,0 +1,25 @@
+{
+ "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+ "name": "react-brutal",
+ "type": "registry:item",
+ "title": "Brutalism for React",
+ "description": "Raw, default-browser look: system serif fonts, blue underlined links, plain tables, no polish on purpose.",
+ "categories": [
+  "styles"
+ ],
+ "files": [
+  {
+   "path": "react/brutal.tsx",
+   "type": "registry:file",
+   "target": "~/src/kindofui/react/brutal.tsx",
+   "content": "// Brutalism, from kindofui: https://kindofui.vercel.app/patterns/brutal\n// SPDX-License-Identifier: MIT-0\n'use client';\nimport { Fragment } from 'react';\nimport type { ComponentProps, ReactNode } from 'react';\nimport './brutal.css';\n\nexport type RawPageProps = Omit<ComponentProps<'section'>, 'title'> & {\n  title: ReactNode;\n  titleAs?: 'h1' | 'h2' | 'h3';\n  /** The line of links under the title. */\n  links?: readonly { label: ReactNode; href: string }[];\n  /** The name of the line of links, for a screen reader. */\n  linksLabel?: string;\n  /** The last line of the page. */\n  note?: ReactNode;\n};\n\n/** A page that looks as if it has no design: a serif font, blue links and plain lines. A <table> and an <a> in it get the look too. */\nexport function RawPage({ title, titleAs: Title = 'h2', links = [], linksLabel = 'Pages', note, className = '', children, ...rest }: RawPageProps) {\n  return (\n    <section {...rest} className={`kui-brutal ${className}`.trim()}>\n      <Title className=\"ti\">{title}</Title>\n      {links.length > 0 && <nav aria-label={linksLabel}>{links.map((l, i) => <Fragment key={l.href}>{i > 0 && <span aria-hidden=\"true\"> | </span>}<a href={l.href}>{l.label}</a></Fragment>)}</nav>}\n      <hr />\n      {children}\n      {note && <><hr /><code>{note}</code></>}\n    </section>\n  );\n}\n"
+  },
+  {
+   "path": "react/brutal.css",
+   "type": "registry:file",
+   "target": "~/src/kindofui/react/brutal.css",
+   "content": "/* Brutalism, from kindofui: https://kindofui.vercel.app/patterns/brutal\n   SPDX-License-Identifier: MIT-0 */\n.kui-brutal, .kui-brutal *, .kui-brutal *::before, .kui-brutal *::after { box-sizing: border-box; }\n.kui-brutal { position: relative; overflow-wrap: break-word; font: 15px/1.55 system-ui, sans-serif; color-scheme: light; background: #fff; color: #000; font-family: \"Times New Roman\",Times,serif; padding: 14px 16px; font-size: 14px; overflow: auto; min-height: 290px; }\n.kui-brutal .ti { font-size: 26px; margin: 0 0 4px; font-weight: 700; font-family: inherit; line-height: inherit; }\n.kui-brutal a { color: #00e; }\n.kui-brutal hr { border: 0; border-top: 1px solid #000; margin: 8px 0; }\n.kui-brutal table { border-collapse: collapse; font-size: 12px; width: 100%; }\n.kui-brutal td, .kui-brutal th { border: 1px solid #000; padding: 2px 5px; text-align: left; }\n.kui-brutal code { font-family: \"Courier New\",monospace; }\n.kui-brutal a { padding-block: 5px; }\n.kui-brutal td { padding-block: 2.5px; padding: 0 5px; }\n.kui-brutal :focus-visible, .kui-brutal a:focus-visible { outline: 2px solid #000; outline-offset: 1px; }\n.kui-brutal td a { display: inline-block; min-width: 24px; line-height: 24px; }\n.kui-brutal a:focus-visible { outline: 2px solid #000; outline-offset: 1px; }\n"
+  }
+ ],
+ "docs": "React 19 and TypeScript. Import from ./kindofui/react/brutal. Help: https://kindofui.vercel.app/patterns/brutal"
+}

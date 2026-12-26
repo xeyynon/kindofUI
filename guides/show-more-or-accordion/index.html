@@ -270,6 +270,10 @@ const css = `
 .s-acc details[open] summary::after { transform: rotate(45deg); }
 .s-acc details p { margin: 0 0 10px; color: #555; }
 .s-acc summary h6 { margin: 0; font: inherit; }
+/* people who ask for less motion get none */
+@media (prefers-reduced-motion:reduce) {
+  .s-acc, .s-acc *, .s-acc *::before, .s-acc *::after { animation: none !important; transition: none !important; }
+}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}}
 `;
 

@@ -30,8 +30,9 @@ const css = `
 .s-crumb nav a { color: #3557e0; text-decoration: none; }
 .s-crumb nav a:hover { text-decoration: underline; }
 .s-crumb .chev { display: flex; flex-wrap: wrap; }
-.s-crumb .chev span { background: #e8ecf4; padding: 6px 14px 6px 18px; clip-path: polygon(0 0,calc(100% - 10px) 0,100% 50%,calc(100% - 10px) 100%,0 100%,10px 50%); margin-right: -6px; font-size: 12px; }
-.s-crumb .chev span:first-child { clip-path: polygon(0 0,calc(100% - 10px) 0,100% 50%,calc(100% - 10px) 100%,0 100%); padding-left: 12px; }
+.s-crumb .chev span { background: #e8ecf4; padding: 6px 14px; padding-inline-start: 18px; clip-path: polygon(0 0,calc(100% - 10px) 0,100% 50%,calc(100% - 10px) 100%,0 100%,var(--cut,10px) 50%); margin-inline-end: -6px; font-size: 12px; }
+.s-crumb .chev span:first-child { --cut: 0px; padding-inline-start: 12px; }
+.s-crumb .chev span:dir(rtl) { clip-path: polygon(10px 0,100% 0,calc(100% - var(--cut,10px)) 50%,100% 100%,10px 100%,0 50%); }
 .s-crumb .chev span.on { background: #3557e0; color: #fff; }
 .s-crumb h5 { margin: 0; font: 700 20px var(--display); }
 `;

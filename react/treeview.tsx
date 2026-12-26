@@ -5,6 +5,12 @@ import { useEffect, useId, useRef, useState } from 'react';
 import type { ComponentProps, KeyboardEvent, ReactNode } from 'react';
 import './treeview.css';
 
+const TEXTS = {
+  loading: 'Loading…', empty: 'This folder is empty',
+  /** These three are said under the tree. */
+  opening: (folder: string) => `Loading ${folder}…`, loaded: (count: number, folder: string) => `${count} files in ${folder}.`, failed: (folder: string) => `${folder} did not load. Try again.`
+};
+
 export type TreeItem = {
   id: string;
   label: string;
@@ -25,12 +31,15 @@ export type TreeViewProps = Omit<ComponentProps<'div'>, 'children' | 'defaultVal
   defaultOpen?: readonly string[];
   /** Text under the tree, for example the name of the open file. */
   note?: ReactNode;
+  /** Your own words, for example in another language. */
+  texts?: Partial<typeof TEXTS>;
 };
 
 type Row = { item: TreeItem; parent?: TreeItem };
 
 /** One Tab stop. Arrow keys, Home, End, * and letters move, Enter opens a file or a folder. */
-export function TreeView({ label, items, value, defaultValue = null, onValueChange, defaultOpen = [], note, className = '', ...rest }: TreeViewProps) {
+export function TreeView({ label, items, value, defaultValue = null, onValueChange, defaultOpen = [], note, texts, className = '', ...rest }: TreeViewProps) {
+  const words = { ...TEXTS, ...texts };
   const id = useId();
   const tree = useRef<HTMLUListElement>(null);
   const [own, setOwn] = useState(defaultValue);
@@ -68,12 +77,12 @@ export function TreeView({ label, items, value, defaultValue = null, onValueChan
   const load = async (item: TreeItem) => {
     if (!item.load || loaded[item.id] || loading.has(item.id)) return;
     setLoading(s => new Set(s).add(item.id));
-    setMessage(`Loading ${item.label}…`);
+    setMessage(words.opening(item.label));
     const list = await item.load().catch(() => null);
     if (!here.current) return;
     setLoading(s => { const next = new Set(s); next.delete(item.id); return next; });
-    if (list) { setLoaded(l => ({ ...l, [item.id]: list })); setMessage(`${list.length} files in ${item.label}.`); }
-    else { setOpen(s => { const next = new Set(s); next.delete(item.id); return next; }); setMessage(`${item.label} did not load. Try again.`); }
+    if (list) { setLoaded(l => ({ ...l, [item.id]: list })); setMessage(words.loaded(list.length, item.label)); }
+    else { setOpen(s => { const next = new Set(s); next.delete(item.id); return next; }); setMessage(words.failed(item.label)); }
   };
   const fold = (list: readonly TreeItem[], show: boolean) => {
     setMessage('');
@@ -120,7 +129,7 @@ export function TreeView({ label, items, value, defaultValue = null, onValueChan
         {folder && isOpen && (
           <ul role="group">
             {inside(item).length ? branch(inside(item), level + 1)
-              : <li role="treeitem" aria-disabled="true" aria-selected="false" aria-level={level + 1}><span className="r">{loading.has(item.id) ? 'Loading…' : 'This folder is empty'}</span></li>}
+              : <li role="treeitem" aria-disabled="true" aria-selected="false" aria-level={level + 1}><span className="r">{loading.has(item.id) ? words.loading : words.empty}</span></li>}
           </ul>
         )}
       </li>

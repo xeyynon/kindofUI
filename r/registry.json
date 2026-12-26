@@ -4793,6 +4793,27 @@
    ]
   },
   {
+   "name": "react-bauhaus",
+   "type": "registry:item",
+   "title": "Bauhaus for React",
+   "description": "Primary colors, pure circles, squares and triangles, bold sans-serif type and strong asymmetric balance.",
+   "categories": [
+    "styles"
+   ],
+   "files": [
+    {
+     "path": "react/bauhaus.tsx",
+     "type": "registry:file",
+     "target": "~/src/kindofui/react/bauhaus.tsx"
+    },
+    {
+     "path": "react/bauhaus.css",
+     "type": "registry:file",
+     "target": "~/src/kindofui/react/bauhaus.css"
+    }
+   ]
+  },
+  {
    "name": "react-bento",
    "type": "registry:item",
    "title": "Bento grid for React",
@@ -4852,6 +4873,27 @@
      "path": "react/boxplot.css",
      "type": "registry:file",
      "target": "~/src/kindofui/react/boxplot.css"
+    }
+   ]
+  },
+  {
+   "name": "react-brutal",
+   "type": "registry:item",
+   "title": "Brutalism for React",
+   "description": "Raw, default-browser look: system serif fonts, blue underlined links, plain tables, no polish on purpose.",
+   "categories": [
+    "styles"
+   ],
+   "files": [
+    {
+     "path": "react/brutal.tsx",
+     "type": "registry:file",
+     "target": "~/src/kindofui/react/brutal.tsx"
+    },
+    {
+     "path": "react/brutal.css",
+     "type": "registry:file",
+     "target": "~/src/kindofui/react/brutal.css"
     }
    ]
   },
@@ -5167,6 +5209,27 @@
      "path": "react/colorblind.css",
      "type": "registry:file",
      "target": "~/src/kindofui/react/colorblind.css"
+    }
+   ]
+  },
+  {
+   "name": "react-columnview",
+   "type": "registry:item",
+   "title": "Column view for React",
+   "description": "Each level of a file system gets its own column. A choice in one column opens its content in the next column to the right. The columns on the left stay, so people see the whole way and can go back to any level. The up and down arrow keys move in a column. The right arrow key goes one level in, and the left one goes back.",
+   "categories": [
+    "navigation"
+   ],
+   "files": [
+    {
+     "path": "react/columnview.tsx",
+     "type": "registry:file",
+     "target": "~/src/kindofui/react/columnview.tsx"
+    },
+    {
+     "path": "react/columnview.css",
+     "type": "registry:file",
+     "target": "~/src/kindofui/react/columnview.css"
     }
    ]
   },
@@ -6809,6 +6872,27 @@
    ]
   },
   {
+   "name": "react-minimal",
+   "type": "registry:item",
+   "title": "Minimalism for React",
+   "description": "Lots of white space, one or two colors and only the elements the task needs. Hierarchy comes from size and spacing instead of decoration.",
+   "categories": [
+    "styles"
+   ],
+   "files": [
+    {
+     "path": "react/minimal.tsx",
+     "type": "registry:file",
+     "target": "~/src/kindofui/react/minimal.tsx"
+    },
+    {
+     "path": "react/minimal.css",
+     "type": "registry:file",
+     "target": "~/src/kindofui/react/minimal.css"
+    }
+   ]
+  },
+  {
    "name": "react-missingvalue",
    "type": "registry:item",
    "title": "Missing value, not zero for React",
@@ -6868,6 +6952,27 @@
      "path": "react/modelpicker.css",
      "type": "registry:file",
      "target": "~/src/kindofui/react/modelpicker.css"
+    }
+   ]
+  },
+  {
+   "name": "react-monochrome",
+   "type": "registry:item",
+   "title": "Monochrome for React",
+   "description": "Only black, white and greys. Contrast, size and space do all the work, which makes the product the hero.",
+   "categories": [
+    "styles"
+   ],
+   "files": [
+    {
+     "path": "react/monochrome.tsx",
+     "type": "registry:file",
+     "target": "~/src/kindofui/react/monochrome.tsx"
+    },
+    {
+     "path": "react/monochrome.css",
+     "type": "registry:file",
+     "target": "~/src/kindofui/react/monochrome.css"
     }
    ]
   },
@@ -6994,6 +7099,27 @@
      "path": "react/numstep.css",
      "type": "registry:file",
      "target": "~/src/kindofui/react/numstep.css"
+    }
+   ]
+  },
+  {
+   "name": "react-onepage",
+   "type": "registry:item",
+   "title": "One-page site for React",
+   "description": "The whole site is one long page. The links at the top do not open other pages. They jump to a part of this page. The bar stays in view and marks the part that people read now. It fits a small site with one story.",
+   "categories": [
+    "layouts"
+   ],
+   "files": [
+    {
+     "path": "react/onepage.tsx",
+     "type": "registry:file",
+     "target": "~/src/kindofui/react/onepage.tsx"
+    },
+    {
+     "path": "react/onepage.css",
+     "type": "registry:file",
+     "target": "~/src/kindofui/react/onepage.css"
     }
    ]
   },
@@ -7985,6 +8111,27 @@
    ]
   },
   {
+   "name": "react-swiss",
+   "type": "registry:item",
+   "title": "Swiss / International style for React",
+   "description": "A strict grid, sans-serif type, flush-left text, and bold geometric shapes in red, black and white.",
+   "categories": [
+    "styles"
+   ],
+   "files": [
+    {
+     "path": "react/swiss.tsx",
+     "type": "registry:file",
+     "target": "~/src/kindofui/react/swiss.tsx"
+    },
+    {
+     "path": "react/swiss.css",
+     "type": "registry:file",
+     "target": "~/src/kindofui/react/swiss.css"
+    }
+   ]
+  },
+  {
    "name": "react-switch",
    "type": "registry:item",
    "title": "Switch for React",
@@ -8443,6 +8590,27 @@
      "path": "react/validation.css",
      "type": "registry:file",
      "target": "~/src/kindofui/react/validation.css"
+    }
+   ]
+  },
+  {
+   "name": "react-vaporwave",
+   "type": "registry:item",
+   "title": "Vaporwave for React",
+   "description": "Pink and teal sunsets, striped suns, checkerboard floors, wide-spaced letters and 90s computer nostalgia.",
+   "categories": [
+    "styles"
+   ],
+   "files": [
+    {
+     "path": "react/vaporwave.tsx",
+     "type": "registry:file",
+     "target": "~/src/kindofui/react/vaporwave.tsx"
+    },
+    {
+     "path": "react/vaporwave.css",
+     "type": "registry:file",
+     "target": "~/src/kindofui/react/vaporwave.css"
     }
    ]
   },

@@ -28,8 +28,8 @@ const css = `
 .s-btt .scr:focus-visible { outline: 2px solid #1f2430; outline-offset: -6px; }
 .s-btt:has(.scr:focus-visible)::after { content: ""; position: absolute; inset: 4px; border: 2px solid #1f2430; box-shadow: inset 0 0 0 2px #fff; pointer-events: none; }
 .s-btt .gr div { aspect-ratio: 1; border-radius: 8px; display: flex; align-items: flex-end; padding: 5px; font-size: 10px; color: #fff; font-weight: 600; max-width: 100%; }
-.s-btt .up { position: absolute; right: 14px; bottom: 14px; width: 40px; height: 40px; border-radius: 50%; border: 0; background: #111827; color: #fff; font-size: 16px; box-shadow: 0 4px 10px rgba(0,0,0,.3); }
-.s-btt .hint { position: absolute; right: 12px; bottom: 10px; font: 10px var(--mono); color: #555; background: #fff; padding: 3px 7px; border-radius: 4px; box-shadow: 0 1px 4px rgba(0,0,0,.15); }
+.s-btt .up { position: absolute; inset-inline-end: 14px; bottom: 14px; width: 40px; height: 40px; border-radius: 50%; border: 0; background: #111827; color: #fff; font-size: 16px; box-shadow: 0 4px 10px rgba(0,0,0,.3); }
+.s-btt .hint { position: absolute; inset-inline-end: 12px; bottom: 10px; font: 10px var(--mono); color: #555; background: #fff; padding: 3px 7px; border-radius: 4px; box-shadow: 0 1px 4px rgba(0,0,0,.15); }
 `;
 
 // The script of the pattern, the same as on its page. Here, "document" is only this copy.

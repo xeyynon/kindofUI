@@ -45,6 +45,10 @@ const css = `
 @keyframes bnc {
   0%,60%,100%{transform:none;opacity:.4}30%{transform:translateY(-6px);opacity:1}
 }
+/* people who ask for less motion get none */
+@media (prefers-reduced-motion:reduce) {
+  .s-load, .s-load *, .s-load *::before, .s-load *::after { animation: none !important; transition: none !important; }
+}
 `;
 
 // The script of the pattern, the same as on its page. Here, "document" is only this copy.

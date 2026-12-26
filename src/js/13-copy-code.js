@@ -153,6 +153,8 @@ function codeFor(st, states) {
   const tokenLine = used.length ? ':root { ' + used.map(k => '--' + k + ': ' + TOKENS[k] + ';').join(' ') + ' }\n' : '';
   const fonts = FONTS.filter(f => (tokenLine + out).includes(f));   /* includes the fonts that arrive through tokens such as --display */
   out = tokenLine + (fonts.length ? '/* fonts used (all on Google Fonts): ' + fonts.join(', ') + ' */\n' : '') + base + out;
+  /* this site stops all motion for people who ask for less. A demo with motion and no rule of its own takes that rule along */
+  if (S && /(?:transition|animation)(?:-[a-z]+)*:\s*(?!none)/.test(out) && !/prefers-reduced-motion/.test(out)) out += `\n/* people who ask for less motion get none */\n@media (prefers-reduced-motion:reduce) {\n  .${S}, .${S} *, .${S} *::before, .${S} *::after { animation: none !important; transition: none !important; }\n}`;
   const note = codeNote(st.closest('article').id);
   return '<!-- HTML -->\n' + (note ? '<!-- ' + note + ' -->\n' : '') + html + '\n\n/* CSS */\n' + out + (js ? '\n\n/* JS */\n' + js : '');
 }

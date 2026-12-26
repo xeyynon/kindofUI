@@ -101,6 +101,7 @@ body{margin:0;background:var(--k-bg);color:var(--k-fg);font:400 16px/1.6 Figtree
 .s-deco, .s-deco *, .s-deco *::before, .s-deco *::after { box-sizing: border-box; }
 .s-deco { position: relative; height: 290px; border-bottom: 1px solid transparent; overflow: hidden auto; overflow-wrap: break-word; font: 15px/1.55 system-ui, sans-serif; color: #1f2430; color-scheme: light; }
 .s-deco button { font: inherit; cursor: pointer; }
+[hidden] { display: none !important; }
 .stage.s-dark,.stage.s-aur,.stage.s-neon,.stage.s-pix,.stage.s-deco,.stage.s-scrolly,.stage.s-ff { --ring: #8aa2ff; }
 .s-aur,.s-deco,.s-neon,.s-vap,.s-kin { overflow: hidden; }
 .s-deco { background: #0f1b2d; color: #d4af37; display: grid; place-items: center; text-align: center; }
@@ -109,6 +110,12 @@ body{margin:0;background:var(--k-bg);color:var(--k-fg);font:400 16px/1.6 Figtree
 .s-deco h4 { margin: 0; font: 400 32px/1 "Poiret One",Georgia,serif; letter-spacing: min(.22em,.44rem); }
 .s-deco .box small,.s-deco .box span { font: 500 10px var(--body); letter-spacing: .3em; }
 .s-deco button { margin-top: 6px; background: #d4af37; color: #0f1b2d; border: 0; padding: 7px 14px; font: 700 10px var(--body); letter-spacing: .2em; }
+.s-deco .tm { display: flex; flex-wrap: wrap; gap: 8px; justify-content: center; margin-top: 6px; }
+.s-deco .box { grid-template-columns: minmax(0,1fr); }
+.s-deco .box button { min-height: 26px; }
+.s-deco .tm button { margin: 0; background: #0f1b2d; color: #d4af37; border: 1px solid #d4af37; letter-spacing: .1em; }
+.s-deco :focus-visible { outline: 2px solid #f0d98a; outline-offset: 3px; }
+
 </style>
 <style>
 /* ---------- Break it: the bar under the open demo, in the look of the State menu (src/js/30-break-it.js) ---------- */
@@ -144,7 +151,7 @@ body{margin:0;background:var(--k-bg);color:var(--k-fg);font:400 16px/1.6 Figtree
 <h1>Art Deco</h1>
 <p class="k-lead">Gold on deep navy or black, fan and sunburst patterns, double borders, symmetry and tall, elegant capitals.</p>
 <div class="k-demo" role="group" aria-label="Live demo: Art Deco">
-<div class="stage s-deco"><span class="fan"></span><div class="box"><small>EST. 1928</small><h4 role="none">THE GRAND</h4><span>BALLROOM · BAR · SUPPER CLUB</span><button>RESERVE A TABLE</button></div></div>
+<div class="stage s-deco"><span class="fan"></span><div class="box"><small>EST. 1928</small><h4 role="none">THE GRAND</h4><span class="say" role="status">BALLROOM · BAR · SUPPER CLUB</span><div class="tm" role="group" aria-label="Time" hidden=""><button type="button">7 PM</button><button type="button">8 PM</button><button type="button">9 PM</button></div><button type="button" class="go">RESERVE A TABLE</button></div></div>
 
 </div>
 <dl class="k-facts">
@@ -186,7 +193,7 @@ Use the kindofui reference code below for the look and behaviour. Adapt it to my
 <h2 class="k-h">Code</h2>
 <fieldset class="k-pick" id="k-pick" hidden><legend>Code for</legend><label><input type="radio" name="k-fw" value="HTML" checked><span>HTML</span></label><label><input type="radio" name="k-fw" value="React"><span>React</span></label><label><input type="radio" name="k-fw" value="Vue"><span>Vue</span></label></fieldset>
 <div data-k-fw="HTML">
-<div class="k-code"><div class="k-ch"><h3>HTML</h3><button type="button" class="k-btn" data-k-copy aria-label="Copy HTML">Copy</button></div><pre tabindex="0" role="region" aria-label="HTML"><code>&lt;div class=&quot;stage s-deco&quot;&gt;&lt;span class=&quot;fan&quot;&gt;&lt;/span&gt;&lt;div class=&quot;box&quot;&gt;&lt;small&gt;EST. 1928&lt;/small&gt;&lt;h4&gt;THE GRAND&lt;/h4&gt;&lt;span&gt;BALLROOM · BAR · SUPPER CLUB&lt;/span&gt;&lt;button&gt;RESERVE A TABLE&lt;/button&gt;&lt;/div&gt;&lt;/div&gt;</code></pre></div>
+<div class="k-code"><div class="k-ch"><h3>HTML</h3><button type="button" class="k-btn" data-k-copy aria-label="Copy HTML">Copy</button></div><pre tabindex="0" role="region" aria-label="HTML"><code>&lt;div class=&quot;stage s-deco&quot;&gt;&lt;span class=&quot;fan&quot;&gt;&lt;/span&gt;&lt;div class=&quot;box&quot;&gt;&lt;small&gt;EST. 1928&lt;/small&gt;&lt;h4&gt;THE GRAND&lt;/h4&gt;&lt;span class=&quot;say&quot; role=&quot;status&quot;&gt;BALLROOM · BAR · SUPPER CLUB&lt;/span&gt;&lt;div class=&quot;tm&quot; role=&quot;group&quot; aria-label=&quot;Time&quot; hidden=&quot;&quot;&gt;&lt;button type=&quot;button&quot;&gt;7 PM&lt;/button&gt;&lt;button type=&quot;button&quot;&gt;8 PM&lt;/button&gt;&lt;button type=&quot;button&quot;&gt;9 PM&lt;/button&gt;&lt;/div&gt;&lt;button type=&quot;button&quot; class=&quot;go&quot;&gt;RESERVE A TABLE&lt;/button&gt;&lt;/div&gt;&lt;/div&gt;</code></pre></div>
 <div class="k-code"><div class="k-ch"><h3>CSS</h3><button type="button" class="k-btn" data-k-copy aria-label="Copy CSS">Copy</button></div><pre tabindex="0" role="region" aria-label="CSS"><code>:root { --body: &quot;Figtree&quot;,system-ui,sans-serif; }
 /* fonts used (all on Google Fonts): Figtree, Poiret One */
 /* the tag styles of your page do not change this demo */
@@ -195,6 +202,7 @@ Use the kindofui reference code below for the look and behaviour. Adapt it to my
 .s-deco, .s-deco *, .s-deco *::before, .s-deco *::after { box-sizing: border-box; }
 .s-deco { position: relative; height: 290px; border-bottom: 1px solid transparent; overflow: hidden auto; overflow-wrap: break-word; font: 15px/1.55 system-ui, sans-serif; color: #1f2430; color-scheme: light; }
 .s-deco button { font: inherit; cursor: pointer; }
+[hidden] { display: none !important; }
 .stage.s-dark,.stage.s-aur,.stage.s-neon,.stage.s-pix,.stage.s-deco,.stage.s-scrolly,.stage.s-ff { --ring: #8aa2ff; }
 .s-aur,.s-deco,.s-neon,.s-vap,.s-kin { overflow: hidden; }
 .s-deco { background: #0f1b2d; color: #d4af37; display: grid; place-items: center; text-align: center; }
@@ -202,7 +210,22 @@ Use the kindofui reference code below for the look and behaviour. Adapt it to my
 .s-deco .box { position: relative; background: #0f1b2d; border: 2px solid #d4af37; outline: 1px solid #d4af37; outline-offset: 5px; padding: 16px 24px; display: grid; gap: 6px; justify-items: center; }
 .s-deco h4 { margin: 0; font: 400 32px/1 &quot;Poiret One&quot;,Georgia,serif; letter-spacing: min(.22em,.44rem); }
 .s-deco .box small,.s-deco .box span { font: 500 10px var(--body); letter-spacing: .3em; }
-.s-deco button { margin-top: 6px; background: #d4af37; color: #0f1b2d; border: 0; padding: 7px 14px; font: 700 10px var(--body); letter-spacing: .2em; }</code></pre></div>
+.s-deco button { margin-top: 6px; background: #d4af37; color: #0f1b2d; border: 0; padding: 7px 14px; font: 700 10px var(--body); letter-spacing: .2em; }
+.s-deco .tm { display: flex; flex-wrap: wrap; gap: 8px; justify-content: center; margin-top: 6px; }
+.s-deco .box { grid-template-columns: minmax(0,1fr); }
+.s-deco .box button { min-height: 26px; }
+.s-deco .tm button { margin: 0; background: #0f1b2d; color: #d4af37; border: 1px solid #d4af37; letter-spacing: .1em; }
+.s-deco :focus-visible { outline: 2px solid #f0d98a; outline-offset: 3px; }</code></pre></div>
+<div class="k-code"><div class="k-ch"><h3>JavaScript</h3><button type="button" class="k-btn" data-k-copy aria-label="Copy JavaScript">Copy</button></div><pre tabindex="0" role="region" aria-label="JavaScript"><code>document.querySelectorAll('.s-deco:not([data-started])').forEach(demo =&gt; {
+  demo.dataset.started = '';
+  const $ = (s, r = demo) =&gt; r.querySelector(s), $$ = (s, r = demo) =&gt; [...r.querySelectorAll(s)];
+
+  // Art Deco: choose a time, and the card keeps it
+  (() =&gt; { const st = demo; const go = $('.go', st), tm = $('.tm', st), say = $('.say', st);
+    go.addEventListener('click', () =&gt; { tm.hidden = false; go.hidden = true; say.textContent = 'CHOOSE A TIME FOR TONIGHT'; $('button', tm).focus({ preventScroll: true }); });
+    $$('button', tm).forEach(b =&gt; b.addEventListener('click', () =&gt; { tm.hidden = true; go.hidden = false; go.textContent = 'CHANGE THE TIME'; say.textContent = 'YOUR TABLE IS AT ' + b.textContent; go.focus({ preventScroll: true }); }));
+  })();
+});</code></pre></div>
 </div>
 <div data-k-fw="React" hidden>
 <div class="k-code"><div class="k-ch"><h3>Install</h3><button type="button" class="k-btn" data-k-copy aria-label="Copy Install">Copy</button></div><pre tabindex="0" role="region" aria-label="Install" class="k-wrap"><code>npx shadcn add https://kindofui.vercel.app/r/react-artdeco.json</code></pre></div>
@@ -245,12 +268,15 @@ export function DecoPanel({ label, title, titleAs: Title = 'h2', className = '',
 /* fonts used (all on Google Fonts): Figtree, Poiret One */
 .kui-artdeco, .kui-artdeco *, .kui-artdeco *::before, .kui-artdeco *::after { box-sizing: border-box; }
 .kui-artdeco button { font: inherit; cursor: pointer; }
+.kui-artdeco [hidden] { display: none !important; }
 .kui-artdeco .fan { position: absolute; left: 50%; bottom: -170px; width: 400px; height: 400px; margin-left: -200px; border-radius: 50%; background: repeating-conic-gradient(rgba(212,175,55,.45) 0 1.5deg,transparent 1.5deg 10deg); -webkit-mask: radial-gradient(circle,transparent 0 30%,#000 30.5% 70%,transparent 70.5%); mask: radial-gradient(circle,transparent 0 30%,#000 30.5% 70%,transparent 70.5%); }
 .kui-artdeco .box { position: relative; background: #0f1b2d; border: 2px solid #d4af37; outline: 1px solid #d4af37; outline-offset: 5px; padding: 16px 24px; display: grid; gap: 6px; justify-items: center; }
 .kui-artdeco .ti { margin: 0; font: 400 32px/1 &quot;Poiret One&quot;,Georgia,serif; letter-spacing: min(.22em,.44rem); }
 .kui-artdeco .box small, .kui-artdeco .box span { font: 500 10px var(--body); letter-spacing: .3em; }
 .kui-artdeco button { margin-top: 6px; background: #d4af37; color: #0f1b2d; border: 0; padding: 7px 14px; font: 700 10px var(--body); letter-spacing: .2em; }
-.kui-artdeco .box button { cursor: pointer; }
+.kui-artdeco .box { grid-template-columns: minmax(0,1fr); }
+.kui-artdeco .box button { min-height: 26px; cursor: pointer; }
+.kui-artdeco :focus-visible { outline: 2px solid #f0d98a; outline-offset: 3px; }
 .kui-artdeco button:focus-visible { outline: 3px solid #8aa2ff; outline-offset: 2px; }</code></pre></div>
 <p>This is a React 19 component with TypeScript types. It uses only React and plain CSS. The files are yours, so you can change them.</p>
 </div>
@@ -270,11 +296,23 @@ export function DecoPanel({ label, title, titleAs: Title = 'h2', className = '',
 <div id="k-say" role="status" style="position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)"></div>
 </div>
 <script>
+document.querySelectorAll('.s-deco:not([data-started])').forEach(demo => {
+  demo.dataset.started = '';
+  const $ = (s, r = demo) => r.querySelector(s), $$ = (s, r = demo) => [...r.querySelectorAll(s)];
+
+  // Art Deco: choose a time, and the card keeps it
+  (() => { const st = demo; const go = $('.go', st), tm = $('.tm', st), say = $('.say', st);
+    go.addEventListener('click', () => { tm.hidden = false; go.hidden = true; say.textContent = 'CHOOSE A TIME FOR TONIGHT'; $('button', tm).focus({ preventScroll: true }); });
+    $$('button', tm).forEach(b => b.addEventListener('click', () => { tm.hidden = true; go.hidden = false; go.textContent = 'CHANGE THE TIME'; say.textContent = 'YOUR TABLE IS AT ' + b.textContent; go.focus({ preventScroll: true }); }));
+  })();
+});
+</script>
+<script>
 (() => {
 /* ---------- Break it, the button: only the open card and the pattern page have it. The first press loads the tool (src/break/break-it.js) ---------- */
 /* stands under the demo, in one bar with the State menu. code() gives the html, css and js that visitors copy. Returns a switch: true puts the bar in, false takes it out */
 function breakBar(stage, id, code) {
-  if (/^(kinetic|genz)$/.test(id)) return () => {};   /* a moving band of words and a collage: nothing to press, and their words run over the edges on purpose */
+  if (/^(kinetic|genz)$/.test(id)) return () => {};   /* a moving band of words, with nothing to press, and a collage with one button. Their words run over the edges on purpose */
   const root = document.createElement('div'); root.className = 'brk'; root.innerHTML = '<div class="brk-bar"><button type="button" class="brk-open" aria-expanded="false">Break it</button></div><p class="brk-say" role="status">Put this demo under stress. The result is measured here, in your browser.</p>';
   const open = root.querySelector('button'), line = root.querySelector('p'); let tool = null, menu = null;
   const load = () => window.kuiBreakIt ? 0 : new Promise((ok, no) => { const s = document.createElement('script'); s.src = '/patterns/break-it.js'; s.onload = ok; s.onerror = () => { s.remove(); no(); }; document.head.append(s); });

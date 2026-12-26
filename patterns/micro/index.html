@@ -116,6 +116,10 @@ body{margin:0;background:var(--k-bg);color:var(--k-fg);font:400 16px/1.6 Figtree
 @keyframes pop {
   40%{transform:scale(1.45)}
 }
+/* people who ask for less motion get none */
+@media (prefers-reduced-motion:reduce) {
+  .s-micro, .s-micro *, .s-micro *::before, .s-micro *::after { animation: none !important; transition: none !important; }
+}
 
 </style>
 <style>
@@ -225,6 +229,10 @@ Use the kindofui reference code below for the look and behaviour. Adapt it to my
 .s-micro .vh { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
 @keyframes pop {
   40%{transform:scale(1.45)}
+}
+/* people who ask for less motion get none */
+@media (prefers-reduced-motion:reduce) {
+  .s-micro, .s-micro *, .s-micro *::before, .s-micro *::after { animation: none !important; transition: none !important; }
 }</code></pre></div>
 <div class="k-code"><div class="k-ch"><h3>JavaScript</h3><button type="button" class="k-btn" data-k-copy aria-label="Copy JavaScript">Copy</button></div><pre tabindex="0" role="region" aria-label="JavaScript"><code>document.querySelectorAll('.s-micro:not([data-started])').forEach(demo =&gt; {
   // An id can be on a page only one time. The second copy gets &quot;-copy2&quot; after each id, the third &quot;-copy3&quot;.
@@ -338,8 +346,12 @@ export function CopyButton({ text, children, done = 'Copied ✓', failed = 'Not 
 .kui-micro .cp { border: 0; background: #111827; color: #fff; border-radius: 8px; padding: 9px 16px; min-width: 110px; transition: background .2s; }
 .kui-micro .cp.ok { background: #15803d; }
 @keyframes kui-micro-pop { 40%{transform:scale(1.45)} }
+@media (prefers-reduced-motion:reduce) {
+  .kui-micro, .kui-micro *, .kui-micro *::before, .kui-micro *::after { animation: none !important; transition: none !important; }
+}
 .kui-micro .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
 @media (prefers-reduced-motion:reduce) {
+  .kui-micro, .kui-micro *, .kui-micro::before, .kui-micro *::before, .kui-micro *::after { transition: none !important; }
   .kui-micro .like.on svg { animation: none; }
 }</code></pre></div>
 <p>This is a React 19 component with TypeScript types. It uses only React and plain CSS. The files are yours, so you can change them.</p>
@@ -393,7 +405,7 @@ document.querySelectorAll('.s-micro:not([data-started])').forEach(demo => {
 /* ---------- Break it, the button: only the open card and the pattern page have it. The first press loads the tool (src/break/break-it.js) ---------- */
 /* stands under the demo, in one bar with the State menu. code() gives the html, css and js that visitors copy. Returns a switch: true puts the bar in, false takes it out */
 function breakBar(stage, id, code) {
-  if (/^(kinetic|genz)$/.test(id)) return () => {};   /* a moving band of words and a collage: nothing to press, and their words run over the edges on purpose */
+  if (/^(kinetic|genz)$/.test(id)) return () => {};   /* a moving band of words, with nothing to press, and a collage with one button. Their words run over the edges on purpose */
   const root = document.createElement('div'); root.className = 'brk'; root.innerHTML = '<div class="brk-bar"><button type="button" class="brk-open" aria-expanded="false">Break it</button></div><p class="brk-say" role="status">Put this demo under stress. The result is measured here, in your browser.</p>';
   const open = root.querySelector('button'), line = root.querySelector('p'); let tool = null, menu = null;
   const load = () => window.kuiBreakIt ? 0 : new Promise((ok, no) => { const s = document.createElement('script'); s.src = '/patterns/break-it.js'; s.onload = ok; s.onerror = () => { s.remove(); no(); }; document.head.append(s); });

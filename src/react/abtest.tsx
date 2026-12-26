@@ -47,12 +47,14 @@ export type ABResultProps = Omit<ComponentProps<'div'>, 'children'> & {
   winnerLabel?: ReactNode;
   visitorsLabel?: string;
   successesLabel?: string;
+  /** Writes the number of visitors and successes. */
+  format?: (n: number) => string;
   /** The line at the bottom. */
   say?: (result: TestResult) => ReactNode;
 };
 
 /** Two versions next to each other. It works out the shares, the lift and the winner from your numbers. */
-export function ABResult({ a, b, limit = .05, winnerLabel = 'Winner', visitorsLabel = 'visitors', successesLabel = 'sign-ups', say = words, className = '', ...rest }: ABResultProps) {
+export function ABResult({ a, b, limit = .05, winnerLabel = 'Winner', visitorsLabel = 'visitors', successesLabel = 'sign-ups', format = n => n.toLocaleString('en'), say = words, className = '', ...rest }: ABResultProps) {
   const result = compareVersions(a, b, limit), best = Math.max(a.successes / a.visitors, b.successes / b.visitors) || 1;
 
   return (
@@ -63,7 +65,7 @@ export function ABResult({ a, b, limit = .05, winnerLabel = 'Winner', visitorsLa
           <div key={key} className={won ? 'vr win' : 'vr'}>
             <div className="hd3"><b>{v.name}</b>{won && <em>{winnerLabel}</em>}</div>
             {v.preview}
-            <div className="mt3"><span>{v.visitors.toLocaleString('en')} {visitorsLabel}</span><span>{v.successes.toLocaleString('en')} {successesLabel}</span></div>
+            <div className="mt3"><span>{format(v.visitors)} {visitorsLabel}</span><span>{format(v.successes)} {successesLabel}</span></div>
             <div className="cr2"><i style={{ width: `${share / best * 52}%` }} /><b>{(share * 100).toFixed(1)}%</b></div>
           </div>
         );

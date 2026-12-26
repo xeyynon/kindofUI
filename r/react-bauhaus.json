@@ -1,0 +1,25 @@
+{
+ "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+ "name": "react-bauhaus",
+ "type": "registry:item",
+ "title": "Bauhaus for React",
+ "description": "Primary colors, pure circles, squares and triangles, bold sans-serif type and strong asymmetric balance.",
+ "categories": [
+  "styles"
+ ],
+ "files": [
+  {
+   "path": "react/bauhaus.tsx",
+   "type": "registry:file",
+   "target": "~/src/kindofui/react/bauhaus.tsx",
+   "content": "// Bauhaus, from kindofui: https://kindofui.vercel.app/patterns/bauhaus\n// SPDX-License-Identifier: MIT-0\n'use client';\nimport type { ComponentProps, ReactNode } from 'react';\nimport './bauhaus.css';\n\nexport type BauhausPosterProps = Omit<ComponentProps<'section'>, 'title' | 'children'> & {\n  /** Short lines work best. Break them with <br />. */\n  title: ReactNode;\n  titleAs?: 'h1' | 'h2' | 'h3';\n  /** The small line under the title. */\n  note?: ReactNode;\n};\n\n/** A red square, a blue circle, a yellow triangle and a black bar, with the words at the bottom right. */\nexport function BauhausPoster({ title, titleAs: Title = 'h2', note, className = '', ...rest }: BauhausPosterProps) {\n  return (\n    <section {...rest} className={`kui-bauhaus ${className}`.trim()}>\n      <span className=\"sq\" aria-hidden=\"true\" /><span className=\"ci\" aria-hidden=\"true\" /><span className=\"tr\" aria-hidden=\"true\" /><span className=\"bk\" aria-hidden=\"true\" />\n      <div className=\"tx\"><Title className=\"ti\">{title}</Title>{note && <small>{note}</small>}</div>\n    </section>\n  );\n}\n"
+  },
+  {
+   "path": "react/bauhaus.css",
+   "type": "registry:file",
+   "target": "~/src/kindofui/react/bauhaus.css",
+   "content": "/* Bauhaus, from kindofui: https://kindofui.vercel.app/patterns/bauhaus\n   SPDX-License-Identifier: MIT-0 */\n.kui-bauhaus, .kui-bauhaus *, .kui-bauhaus *::before, .kui-bauhaus *::after { box-sizing: border-box; }\n.kui-bauhaus { position: relative; overflow-wrap: break-word; font: 15px/1.55 system-ui, sans-serif; color-scheme: light; background: #f2ece0; color: #111; display: grid; grid-template-columns: repeat(4,1fr); grid-template-rows: repeat(4,1fr); font-family: \"Helvetica Neue\",Arial,sans-serif; min-height: 290px; }\n.kui-bauhaus .sq { grid-area: 1/1/3/3; background: #d62828; }\n.kui-bauhaus .ci { grid-area: 1/3/3/5; background: #003f88; border-radius: 50%; width: min(100%,136px); aspect-ratio: 1; max-width: 100%; justify-self: center; align-self: center; }\n.kui-bauhaus .tr { grid-area: 3/1/5/2; background: #fcbf49; clip-path: polygon(0 100%,100% 100%,50% 0); }\n.kui-bauhaus .bk { grid-area: 3/2/5/3; background: #111; width: 30%; justify-self: center; }\n.kui-bauhaus .tx { grid-area: 3/3/5/5; padding: 10px; font: 700 22px/1 \"Helvetica Neue\",Arial,sans-serif; align-self: end; letter-spacing: -.02em; }\n.kui-bauhaus small { display: block; font: 500 10px/1.3 \"Helvetica Neue\",Arial,sans-serif; margin-top: 6px; letter-spacing: .04em; }\n.kui-bauhaus .ti { margin: 0; font: inherit; letter-spacing: inherit; }\n"
+  }
+ ],
+ "docs": "React 19 and TypeScript. Import from ./kindofui/react/bauhaus. Help: https://kindofui.vercel.app/patterns/bauhaus"
+}

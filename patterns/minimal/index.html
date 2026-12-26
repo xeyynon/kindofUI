@@ -96,16 +96,24 @@ body{margin:0;background:var(--k-bg);color:var(--k-fg);font:400 16px/1.6 Figtree
 :root { --body: "Figtree",system-ui,sans-serif; }
 /* fonts used (all on Google Fonts): Figtree */
 /* the tag styles of your page do not change this demo */
-.s-min :where(a, h4, p, small) { all: revert; }
+.s-min :where(a, button, textarea, h4, p, small) { all: revert; }
 /* base styles the site gives every demo (scoped to this demo) */
 .s-min, .s-min *, .s-min *::before, .s-min *::after { box-sizing: border-box; }
 .s-min { position: relative; height: 290px; border-bottom: 1px solid transparent; overflow: hidden auto; overflow-wrap: break-word; font: 15px/1.55 system-ui, sans-serif; color: #1f2430; color-scheme: light; }
 .s-min button { font: inherit; cursor: pointer; }
+[hidden] { display: none !important; }
 .s-min { background: #fff; color: #111; padding: 36px 34px; display: flex; flex-direction: column; justify-content: safe center; gap: 12px; }
 .s-min small { font: 500 11px var(--body); letter-spacing: .14em; text-transform: uppercase; color: #6e6e6e; }
 .s-min h4 { font: 500 30px/1.1 var(--body); margin: 0; letter-spacing: -.02em; }
 .s-min p { margin: 0; color: #6e6e6e; font-size: 13px; max-width: 30ch; }
 .s-min a { color: #111; font-size: 13px; }
+.s-min .ed { flex: 1; display: flex; flex-direction: column; gap: 10px; min-height: 0; }
+.s-min textarea { flex: 1; min-height: 90px; width: 100%; border: 0; padding: 4px; resize: none; background: #fff; color: #111; font: 400 18px/1.5 var(--body); caret-color: #111; }
+.s-min .ed p { display: flex; justify-content: space-between; align-items: center; max-width: none; }
+.s-min .ed button { min-height: 28px; border: 0; background: none; padding: 0 2px; color: #111; font: 13px var(--body); text-decoration: underline; }
+.s-min :focus-visible,.s-min a:focus-visible { outline: 2px solid #111; outline-offset: 2px; }
+.s-min textarea:focus-visible { outline-offset: 0; }
+
 </style>
 <style>
 /* ---------- Break it: the bar under the open demo, in the look of the State menu (src/js/30-break-it.js) ---------- */
@@ -144,8 +152,9 @@ body{margin:0;background:var(--k-bg);color:var(--k-fg);font:400 16px/1.6 Figtree
 <div class="stage s-min">
     <small>Notes</small>
     <h4 role="none">Write less.<br>Mean more.</h4>
-    <p>A blank page, a blinking cursor and nothing else in your way.</p>
+    <p role="status">A blank page, a blinking cursor and nothing else in your way.</p>
     <a href="#minimal">Start writing →</a>
+    <div class="ed" hidden=""><textarea aria-label="Your note"></textarea><p><span class="n">0 words</span><button type="button">Done</button></p></div>
   </div>
 
 </div>
@@ -192,25 +201,92 @@ Use the kindofui reference code below for the look and behaviour. Adapt it to my
 <div class="k-code"><div class="k-ch"><h3>HTML</h3><button type="button" class="k-btn" data-k-copy aria-label="Copy HTML">Copy</button></div><pre tabindex="0" role="region" aria-label="HTML"><code>&lt;div class=&quot;stage s-min&quot;&gt;
     &lt;small&gt;Notes&lt;/small&gt;
     &lt;h4&gt;Write less.&lt;br&gt;Mean more.&lt;/h4&gt;
-    &lt;p&gt;A blank page, a blinking cursor and nothing else in your way.&lt;/p&gt;
+    &lt;p role=&quot;status&quot;&gt;A blank page, a blinking cursor and nothing else in your way.&lt;/p&gt;
     &lt;a href=&quot;#minimal&quot;&gt;Start writing →&lt;/a&gt;
+    &lt;div class=&quot;ed&quot; hidden=&quot;&quot;&gt;&lt;textarea aria-label=&quot;Your note&quot;&gt;&lt;/textarea&gt;&lt;p&gt;&lt;span class=&quot;n&quot;&gt;0 words&lt;/span&gt;&lt;button type=&quot;button&quot;&gt;Done&lt;/button&gt;&lt;/p&gt;&lt;/div&gt;
   &lt;/div&gt;</code></pre></div>
 <div class="k-code"><div class="k-ch"><h3>CSS</h3><button type="button" class="k-btn" data-k-copy aria-label="Copy CSS">Copy</button></div><pre tabindex="0" role="region" aria-label="CSS"><code>:root { --body: &quot;Figtree&quot;,system-ui,sans-serif; }
 /* fonts used (all on Google Fonts): Figtree */
 /* the tag styles of your page do not change this demo */
-.s-min :where(a, h4, p, small) { all: revert; }
+.s-min :where(a, button, textarea, h4, p, small) { all: revert; }
 /* base styles the site gives every demo (scoped to this demo) */
 .s-min, .s-min *, .s-min *::before, .s-min *::after { box-sizing: border-box; }
 .s-min { position: relative; height: 290px; border-bottom: 1px solid transparent; overflow: hidden auto; overflow-wrap: break-word; font: 15px/1.55 system-ui, sans-serif; color: #1f2430; color-scheme: light; }
 .s-min button { font: inherit; cursor: pointer; }
+[hidden] { display: none !important; }
 .s-min { background: #fff; color: #111; padding: 36px 34px; display: flex; flex-direction: column; justify-content: safe center; gap: 12px; }
 .s-min small { font: 500 11px var(--body); letter-spacing: .14em; text-transform: uppercase; color: #6e6e6e; }
 .s-min h4 { font: 500 30px/1.1 var(--body); margin: 0; letter-spacing: -.02em; }
 .s-min p { margin: 0; color: #6e6e6e; font-size: 13px; max-width: 30ch; }
-.s-min a { color: #111; font-size: 13px; }</code></pre></div>
+.s-min a { color: #111; font-size: 13px; }
+.s-min .ed { flex: 1; display: flex; flex-direction: column; gap: 10px; min-height: 0; }
+.s-min textarea { flex: 1; min-height: 90px; width: 100%; border: 0; padding: 4px; resize: none; background: #fff; color: #111; font: 400 18px/1.5 var(--body); caret-color: #111; }
+.s-min .ed p { display: flex; justify-content: space-between; align-items: center; max-width: none; }
+.s-min .ed button { min-height: 28px; border: 0; background: none; padding: 0 2px; color: #111; font: 13px var(--body); text-decoration: underline; }
+.s-min :focus-visible,.s-min a:focus-visible { outline: 2px solid #111; outline-offset: 2px; }
+.s-min textarea:focus-visible { outline-offset: 0; }</code></pre></div>
+<div class="k-code"><div class="k-ch"><h3>JavaScript</h3><button type="button" class="k-btn" data-k-copy aria-label="Copy JavaScript">Copy</button></div><pre tabindex="0" role="region" aria-label="JavaScript"><code>document.querySelectorAll('.s-min:not([data-started])').forEach(demo =&gt; {
+  demo.dataset.started = '';
+  const $ = (s, r = demo) =&gt; r.querySelector(s), $$ = (s, r = demo) =&gt; [...r.querySelectorAll(s)];
+
+  // Minimalism: the link opens an empty page to write on
+  (() =&gt; { const st = demo; const ed = $('.ed', st), area = $('textarea', ed), n = $('.n', ed), link = $('a', st), line = $('p[role=status]', st), rest = [...st.children].filter(e =&gt; e !== ed &amp;&amp; !e.hidden), first = line.textContent;
+    const words = () =&gt; (area.value.match(/\S+/g) || []).length, count = () =&gt; words() + (words() === 1 ? ' word' : ' words'), show = open =&gt; { rest.forEach(e =&gt; { e.hidden = open; }); ed.hidden = !open; };
+    area.addEventListener('input', () =&gt; { n.textContent = count(); });
+    link.addEventListener('click', e =&gt; { e.preventDefault(); show(true); area.focus({ preventScroll: true }); });
+    $('button', ed).addEventListener('click', () =&gt; { show(false); line.textContent = words() ? 'Your note has ' + count() + '.' : first; link.textContent = words() ? 'Keep writing →' : 'Start writing →'; link.focus({ preventScroll: true }); });
+  })();
+});</code></pre></div>
 </div>
 <div data-k-fw="React" hidden>
-<p>An element makes no sense for a visual style. A style is for all of your app, and an element keeps its CSS to itself. Copy the CSS from the HTML choice.</p>
+<div class="k-code"><div class="k-ch"><h3>Install</h3><button type="button" class="k-btn" data-k-copy aria-label="Copy Install">Copy</button></div><pre tabindex="0" role="region" aria-label="Install" class="k-wrap"><code>npx shadcn add https://kindofui.vercel.app/r/react-minimal.json</code></pre></div>
+<p>Run the command in the folder of your project. It adds two files to src/kindofui/react: minimal.tsx and minimal.css.</p>
+<div class="k-code"><div class="k-ch"><h3>Example</h3><button type="button" class="k-btn" data-k-copy aria-label="Copy Example">Copy</button></div><pre tabindex="0" role="region" aria-label="Example"><code>import { MinimalPanel } from './kindofui/react/minimal';
+
+export default function App() {
+  return (
+    &lt;MinimalPanel label=&quot;Notes&quot; title={&lt;&gt;Write less.&lt;br /&gt;Mean more.&lt;/&gt;}&gt;
+      &lt;p&gt;A blank page, a blinking cursor and nothing else in your way.&lt;/p&gt;
+      &lt;a href=&quot;#start&quot;&gt;Start writing →&lt;/a&gt;
+    &lt;/MinimalPanel&gt;
+  );
+}</code></pre></div>
+<div class="k-code"><div class="k-ch"><h3>minimal.tsx</h3><button type="button" class="k-btn" data-k-copy aria-label="Copy minimal.tsx">Copy</button></div><pre tabindex="0" role="region" aria-label="minimal.tsx"><code>// Minimalism, from kindofui: https://kindofui.vercel.app/patterns/minimal
+// SPDX-License-Identifier: MIT-0
+'use client';
+import type { ComponentProps, ReactNode } from 'react';
+import './minimal.css';
+
+export type MinimalPanelProps = Omit&lt;ComponentProps&lt;'section'&gt;, 'title'&gt; &amp; {
+  /** The small line over the title. */
+  label?: ReactNode;
+  title: ReactNode;
+  titleAs?: 'h1' | 'h2' | 'h3';
+};
+
+/** Much white space and one large title. A &lt;p&gt; and an &lt;a&gt; in it get the look too. The font is Figtree: load it on your page, or the font of the system shows. */
+export function MinimalPanel({ label, title, titleAs: Title = 'h2', className = '', children, ...rest }: MinimalPanelProps) {
+  return (
+    &lt;section {...rest} className={`kui-minimal ${className}`.trim()}&gt;
+      {label &amp;&amp; &lt;small&gt;{label}&lt;/small&gt;}
+      &lt;Title className=&quot;ti&quot;&gt;{title}&lt;/Title&gt;
+      {children}
+    &lt;/section&gt;
+  );
+}</code></pre></div>
+<div class="k-code"><div class="k-ch"><h3>minimal.css</h3><button type="button" class="k-btn" data-k-copy aria-label="Copy minimal.css">Copy</button></div><pre tabindex="0" role="region" aria-label="minimal.css"><code>/* Minimalism, from kindofui: https://kindofui.vercel.app/patterns/minimal
+   SPDX-License-Identifier: MIT-0 */
+.kui-minimal { --body: &quot;Figtree&quot;,system-ui,sans-serif; position: relative; overflow-wrap: break-word; font: 15px/1.55 system-ui, sans-serif; color-scheme: light; background: #fff; color: #111; padding: 36px 34px; display: flex; flex-direction: column; justify-content: safe center; gap: 12px; min-height: 290px; }
+/* fonts used (all on Google Fonts): Figtree */
+.kui-minimal, .kui-minimal *, .kui-minimal *::before, .kui-minimal *::after { box-sizing: border-box; }
+.kui-minimal [hidden] { display: none !important; }
+.kui-minimal small { font: 500 11px var(--body); letter-spacing: .14em; text-transform: uppercase; color: #6e6e6e; }
+.kui-minimal .ti { font: 500 30px/1.1 var(--body); margin: 0; letter-spacing: -.02em; }
+.kui-minimal p { margin: 0; color: #6e6e6e; font-size: 13px; max-width: 30ch; }
+.kui-minimal a { color: #111; font-size: 13px; align-self: start; }
+.kui-minimal :focus-visible, .kui-minimal a:focus-visible { outline: 2px solid #111; outline-offset: 2px; }
+.kui-minimal a:focus-visible { outline: 2px solid #111; outline-offset: 3px; }</code></pre></div>
+<p>This is a React 19 component with TypeScript types. It uses only React and plain CSS. The files are yours, so you can change them.</p>
 </div>
 <div data-k-fw="Vue" hidden>
 <p>An element makes no sense for a visual style. A style is for all of your app, and an element keeps its CSS to itself. Copy the CSS from the HTML choice.</p>
@@ -228,11 +304,25 @@ Use the kindofui reference code below for the look and behaviour. Adapt it to my
 <div id="k-say" role="status" style="position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)"></div>
 </div>
 <script>
+document.querySelectorAll('.s-min:not([data-started])').forEach(demo => {
+  demo.dataset.started = '';
+  const $ = (s, r = demo) => r.querySelector(s), $$ = (s, r = demo) => [...r.querySelectorAll(s)];
+
+  // Minimalism: the link opens an empty page to write on
+  (() => { const st = demo; const ed = $('.ed', st), area = $('textarea', ed), n = $('.n', ed), link = $('a', st), line = $('p[role=status]', st), rest = [...st.children].filter(e => e !== ed && !e.hidden), first = line.textContent;
+    const words = () => (area.value.match(/\S+/g) || []).length, count = () => words() + (words() === 1 ? ' word' : ' words'), show = open => { rest.forEach(e => { e.hidden = open; }); ed.hidden = !open; };
+    area.addEventListener('input', () => { n.textContent = count(); });
+    link.addEventListener('click', e => { e.preventDefault(); show(true); area.focus({ preventScroll: true }); });
+    $('button', ed).addEventListener('click', () => { show(false); line.textContent = words() ? 'Your note has ' + count() + '.' : first; link.textContent = words() ? 'Keep writing →' : 'Start writing →'; link.focus({ preventScroll: true }); });
+  })();
+});
+</script>
+<script>
 (() => {
 /* ---------- Break it, the button: only the open card and the pattern page have it. The first press loads the tool (src/break/break-it.js) ---------- */
 /* stands under the demo, in one bar with the State menu. code() gives the html, css and js that visitors copy. Returns a switch: true puts the bar in, false takes it out */
 function breakBar(stage, id, code) {
-  if (/^(kinetic|genz)$/.test(id)) return () => {};   /* a moving band of words and a collage: nothing to press, and their words run over the edges on purpose */
+  if (/^(kinetic|genz)$/.test(id)) return () => {};   /* a moving band of words, with nothing to press, and a collage with one button. Their words run over the edges on purpose */
   const root = document.createElement('div'); root.className = 'brk'; root.innerHTML = '<div class="brk-bar"><button type="button" class="brk-open" aria-expanded="false">Break it</button></div><p class="brk-say" role="status">Put this demo under stress. The result is measured here, in your browser.</p>';
   const open = root.querySelector('button'), line = root.querySelector('p'); let tool = null, menu = null;
   const load = () => window.kuiBreakIt ? 0 : new Promise((ok, no) => { const s = document.createElement('script'); s.src = '/patterns/break-it.js'; s.onload = ok; s.onerror = () => { s.remove(); no(); }; document.head.append(s); });

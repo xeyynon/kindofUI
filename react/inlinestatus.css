@@ -8,4 +8,7 @@
 .kui-inlinestatus .act { border: 1px solid #1f2430; background: #1f2430; color: #fff; border-radius: 6px; padding: 6px 12px; font: 600 12px var(--body); }
 .kui-inlinestatus .im { color: #b3261e; font-size: 11px; font-weight: 600; margin: 8px 0 0; }
 .kui-inlinestatus .im button { border: 0; background: none; padding: 0; color: #3557e0; font: 600 11px var(--body); text-decoration: underline; }
+@media (prefers-reduced-motion:reduce) {
+  .kui-inlinestatus, .kui-inlinestatus *, .kui-inlinestatus *::before, .kui-inlinestatus *::after { animation: none !important; transition: none !important; }
+}
 .kui-inlinestatus .im.ok { color: #1e6b45; }

@@ -36,6 +36,10 @@ const css = `
 @keyframes pop {
   40%{transform:scale(1.45)}
 }
+/* people who ask for less motion get none */
+@media (prefers-reduced-motion:reduce) {
+  .s-micro, .s-micro *, .s-micro *::before, .s-micro *::after { animation: none !important; transition: none !important; }
+}
 `;
 
 // The script of the pattern, the same as on its page. Here, "document" is only this copy.

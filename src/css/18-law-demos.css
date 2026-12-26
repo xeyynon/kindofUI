@@ -185,3 +185,83 @@
 .kx-holds b{color:var(--fg);font-weight:600}
 .kx-holds a{color:inherit;text-decoration:underline;text-underline-offset:3px;overflow-wrap:anywhere}
 @media (pointer:coarse){.kx-holds a{display:inline-block;padding-block:4px}}
+
+/* ---------- chunking, the isolation effect, familiar places, grouping, moved work and two of the ten rules: the visitor does something and sees the own result (added 2026-12-25) ---------- */
+.s-miller{display:grid;grid-template-rows:1fr auto;grid-template-columns:minmax(0,1fr);background:#fff;color:#1f2430}
+.s-miller .vs2{min-height:auto}
+.s-miller .qn,.s-miller .st{margin:0}
+.s-miller .bar{display:flex;flex-wrap:wrap;gap:4px 12px;align-items:center;border-top:1px solid #e5e7eb;padding:6px 12px;background:#fff}
+.s-miller .go{flex:none;min-height:30px;border:0;border-radius:6px;background:#3557e0;color:#fff;padding:0 12px;font:600 12px var(--body);cursor:pointer}
+.s-miller .go:hover{background:#2747c4}
+.s-miller .st{flex:1 1 150px;color:#475063;font:12px/1.35 var(--body)}
+.s-miller .tst{display:grid;gap:10px;align-content:center;justify-items:center;padding:12px;text-align:center}
+.s-miller .qn,.s-miller label{font:600 13px/1.4 var(--body)}
+.s-miller .num{font-size:24px;letter-spacing:.02em;border:0;padding:0}
+.s-miller label{display:grid;gap:6px;width:min(100%,240px)}
+.s-miller input{width:100%;min-width:0;border:1px solid #868e9c;border-radius:6px;background:#fff;color:#1f2430;padding:7px 9px;font:600 18px var(--mono);text-align:center}
+
+.s-jakob{display:grid;grid-template-rows:1fr auto;grid-template-columns:minmax(0,1fr);background:#fff;color:#1f2430}
+.s-jakob .vs2{min-height:auto}
+.s-jakob .st{margin:0}
+.s-jakob .bar{display:flex;flex-wrap:wrap;gap:4px 12px;align-items:center;border-top:1px solid #e5e7eb;padding:6px 12px;background:#fff}
+.s-jakob .go{flex:none;min-height:30px;border:0;border-radius:6px;background:#3557e0;color:#fff;padding:0 12px;font:600 12px var(--body);cursor:pointer}
+.s-jakob .go:hover{background:#2747c4}
+.s-jakob .st{flex:1 1 150px;color:#475063;font:12px/1.35 var(--body)}
+
+.s-vr{display:grid;grid-template-rows:1fr auto;grid-template-columns:minmax(0,1fr);background:#fff;color:#1f2430}
+.s-vr .vs2{min-height:auto}
+.s-vr p{margin:0}
+.s-vr .bar{display:flex;flex-wrap:wrap;gap:4px 12px;align-items:center;border-top:1px solid #e5e7eb;padding:6px 12px;background:#fff}
+.s-vr .go{flex:none;min-height:30px;border:0;border-radius:6px;background:#3557e0;color:#fff;padding:0 12px;font:600 12px var(--body);cursor:pointer}
+.s-vr .go:hover{background:#2747c4}
+.s-vr .st{flex:1 1 150px;color:#475063;font:12px/1.35 var(--body)}
+.s-vr .tst{display:grid;gap:8px;align-content:center;padding:10px 16px;font-size:12px}
+.s-vr .qn{font:600 13px/1.4 var(--body)}
+.s-vr .tst .pl{grid-template-columns:repeat(auto-fit,minmax(max(112px,20%),1fr))}
+.s-vr .tst .pl span{padding:7px 10px}
+.s-vr .tst .pl .hl{transform:none;box-shadow:none}
+.s-vr .ch{display:grid;grid-template-columns:repeat(auto-fit,minmax(max(112px,20%),1fr));gap:6px}
+.s-vr .ch button{min-height:32px;border:1px solid #868e9c;border-radius:6px;background:#fff;color:#1f2430;padding:4px 10px;font:12px/1.3 var(--body);text-align:left;cursor:pointer}
+.s-vr .ch button:hover{background:#f3f5f8}
+
+.s-tesler dl{margin:0;border-top:1px solid #e3e6ec}
+.s-tesler dl div{display:flex;justify-content:space-between;gap:8px;padding:2px 0;border-bottom:1px solid #e3e6ec}
+.s-tesler dt{color:#5b6472}
+.s-tesler dd{margin:0;font-weight:600;text-align:right}
+.s-tesler .ag{justify-self:start;min-height:26px;border:1px solid #868e9c;border-radius:5px;background:#fff;color:#1f2430;padding:2px 9px;font:inherit;cursor:pointer}
+.s-tesler .ag:hover{background:#f1f3f4}
+
+.s-nh .tr{margin-top:6px;border-top:1px solid #e3e6ec;padding-top:4px;display:grid;gap:4px;font:12px/1.35 var(--body)}
+.s-nh .sw{display:flex;flex-wrap:wrap;gap:0 14px;align-items:center}
+.s-nh .sw span{color:#475063}
+.s-nh label{display:flex;gap:5px;align-items:center;min-height:24px;cursor:pointer}
+.s-nh label input{width:14px;height:14px;margin:0;accent-color:#3557e0}
+.s-nh .rw{display:flex;gap:10px;align-items:center;min-height:32px;border:1px solid #d6dae1;border-radius:6px;padding:3px 4px 3px 10px}
+.s-nh .tx{flex:1;min-width:0}
+.s-nh .tr button{min-height:24px;border:1px solid #868e9c;border-radius:5px;background:#fff;color:#1f2430;padding:0 10px;font:600 12px var(--body);cursor:pointer}
+.s-nh .tr button:hover{background:#f1f3f6}
+.s-nh .nt{margin:0;display:flex;flex-wrap:wrap;gap:4px 10px;align-items:center;color:#475063}
+
+.s-gest input[type=range]{width:min(100%,130px);height:24px;margin:-4px 0 0;accent-color:#3557e0}
+.s-gest label{display:flex;gap:5px;align-items:center;min-height:24px;margin-top:-4px;cursor:pointer}
+.s-gest label input{width:14px;height:14px;margin:0;accent-color:#3557e0}
+.s-gest .sim.same i{background:#cbd5e1;border-radius:50%}
+.s-gest .cr.no::before{display:none}
+
+.s-aes p{margin:0}
+.s-aes .vs2 > div{grid-template-columns:minmax(0,1fr)}
+.s-aes .ug .say:not(:empty){color:#000;font:12px "Times New Roman",serif}
+.s-aes .pf .say:not(:empty){color:#1f2430;font:12px/1.35 var(--body)}
+.s-aes .ask{display:grid;gap:5px;font:12px/1.35 var(--body)}
+.s-aes .ask > div{display:flex;flex-wrap:wrap;gap:5px}
+.s-aes .ask button{min-height:26px;border:1px solid #868e9c;border-radius:5px;background:#fff;color:#1f2430;padding:2px 8px;font:inherit;overflow-wrap:anywhere;min-width:0;cursor:pointer}
+.s-aes .ask button[aria-pressed="true"]{background:#1f2430;border-color:#1f2430;color:#fff}
+
+.s-jakob :focus-visible{outline:2px solid #1d4ed8;outline-offset:2px}
+.s-miller :focus-visible{outline:2px solid #1d4ed8;outline-offset:2px}
+.s-gest :focus-visible{outline:2px solid #1d4ed8;outline-offset:2px}
+.s-vr :focus-visible{outline:2px solid #1d4ed8;outline-offset:2px}
+.s-tesler :focus-visible{outline:2px solid #1d4ed8;outline-offset:2px}
+.s-nh :focus-visible{outline:2px solid #1d4ed8;outline-offset:2px}
+.s-aes :focus-visible{outline:2px solid #1d4ed8;outline-offset:2px}
+.s-tesler .sg:focus-visible{outline-offset:-2px}

@@ -43,6 +43,10 @@ const css = `
 .s-tip .pop label { display: flex; gap: 6px; align-items: center; font-size: 11px; }
 .s-tip .cp2 { border: 0; background: #3557e0; color: #fff; border-radius: 6px; padding: 7px; font-weight: 600; }
 .s-tip .hint { position: absolute; left: 16px; bottom: 12px; color: #6e6e6e; font-size: 11px; }
+/* people who ask for less motion get none */
+@media (prefers-reduced-motion:reduce) {
+  .s-tip, .s-tip *, .s-tip *::before, .s-tip *::after { animation: none !important; transition: none !important; }
+}
 `;
 
 // The script of the pattern, the same as on its page. Here, "document" is only this copy.

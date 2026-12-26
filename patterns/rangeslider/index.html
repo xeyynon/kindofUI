@@ -359,6 +359,8 @@ export type RangeSliderProps = Omit&lt;ComponentProps&lt;'div'&gt;, 'defaultValu
   onValueChange?: (range: Range) =&gt; void;
   /** How a number is written, for example &quot;₹2,000&quot;. */
   format?: (value: number) =&gt; string;
+  /** The two numbers above the line. */
+  rangeText?: (low: string, high: string) =&gt; string;
   /** The names of the two handles, for a screen reader. */
   handles?: readonly [low: string, high: string];
   /** How many things there are in each step. Shows as bars above the line. */
@@ -368,7 +370,7 @@ export type RangeSliderProps = Omit&lt;ComponentProps&lt;'div'&gt;, 'defaultValu
 };
 
 /** Two real range inputs on one line. A handle cannot pass the other one. */
-export function RangeSlider({ label, min, max, step = 1, value, defaultValue, onValueChange, format = String, handles = ['Lowest', 'Highest'], counts, note, className = '', ...rest }: RangeSliderProps) {
+export function RangeSlider({ label, min, max, step = 1, value, defaultValue, onValueChange, format = String, rangeText = (from, to) =&gt; `${from} to ${to}`, handles = ['Lowest', 'Highest'], counts, note, className = '', ...rest }: RangeSliderProps) {
   const [own, setOwn] = useState&lt;Range&gt;(defaultValue ?? [min, max]);
   const [low, high] = value ?? own;
   const lowField = useRef&lt;HTMLInputElement&gt;(null);
@@ -400,7 +402,7 @@ export function RangeSlider({ label, min, max, step = 1, value, defaultValue, on
 
   return (
     &lt;div {...rest} role=&quot;group&quot; aria-label={label} className={`kui-rangeslider ${className}`.trim()}&gt;
-      &lt;div className=&quot;hd&quot;&gt;&lt;b&gt;{label}&lt;/b&gt;&lt;output&gt;{format(low)} to {format(high)}&lt;/output&gt;&lt;/div&gt;
+      &lt;div className=&quot;hd&quot;&gt;&lt;b&gt;{label}&lt;/b&gt;&lt;output&gt;{rangeText(format(low), format(high))}&lt;/output&gt;&lt;/div&gt;
       {counts &amp;&amp; (
         &lt;div className=&quot;bars&quot; aria-hidden=&quot;true&quot;&gt;
           {counts.map((n, i) =&gt; { const at = min + i * step; return &lt;i key={i} className={at &gt;= low &amp;&amp; at &lt; high ? 'on' : undefined} style={{ height: `${n / top * 90}%` }} /&gt;; })}
@@ -492,7 +494,7 @@ document.querySelectorAll('.s-rng:not([data-started])').forEach(demo => {
 /* ---------- Break it, the button: only the open card and the pattern page have it. The first press loads the tool (src/break/break-it.js) ---------- */
 /* stands under the demo, in one bar with the State menu. code() gives the html, css and js that visitors copy. Returns a switch: true puts the bar in, false takes it out */
 function breakBar(stage, id, code) {
-  if (/^(kinetic|genz)$/.test(id)) return () => {};   /* a moving band of words and a collage: nothing to press, and their words run over the edges on purpose */
+  if (/^(kinetic|genz)$/.test(id)) return () => {};   /* a moving band of words, with nothing to press, and a collage with one button. Their words run over the edges on purpose */
   const root = document.createElement('div'); root.className = 'brk'; root.innerHTML = '<div class="brk-bar"><button type="button" class="brk-open" aria-expanded="false">Break it</button></div><p class="brk-say" role="status">Put this demo under stress. The result is measured here, in your browser.</p>';
   const open = root.querySelector('button'), line = root.querySelector('p'); let tool = null, menu = null;
   const load = () => window.kuiBreakIt ? 0 : new Promise((ok, no) => { const s = document.createElement('script'); s.src = '/patterns/break-it.js'; s.onload = ok; s.onerror = () => { s.remove(); no(); }; document.head.append(s); });

@@ -31,6 +31,10 @@ const css = `
   .s-dock .mb { background: rgba(255,255,255,.6); }
   .s-dock .dk { background: rgba(255,255,255,.5); }
 }
+/* people who ask for less motion get none */
+@media (prefers-reduced-motion:reduce) {
+  .s-dock, .s-dock *, .s-dock *::before, .s-dock *::after { animation: none !important; transition: none !important; }
+}
 `;
 
 class KuiDock extends (globalThis.HTMLElement || class {}) {

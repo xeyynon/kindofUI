@@ -2,3 +2,6 @@
 .kui-fab { width: drop; height: drop; border: drop; border-radius: drop; background: drop; overflow: drop; }
 .kui-fab .act { visibility: hidden; }
 .kui-fab.open .act { visibility: visible; }
+@media (prefers-reduced-motion:reduce) {
+  .kui-fab, .kui-fab *, .kui-fab *::before, .kui-fab *::after { transition: none !important; animation: none !important; }
+}

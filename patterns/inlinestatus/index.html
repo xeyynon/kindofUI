@@ -116,6 +116,10 @@ body{margin:0;background:var(--k-bg);color:var(--k-fg);font:400 16px/1.6 Figtree
 .s-inl .toast { position: absolute; left: 8px; right: 8px; bottom: 8px; background: #1f2430; color: #fff; border-radius: 7px; padding: 7px 9px; font-size: 11px; transition: opacity .2s; }
 .s-inl .toast[hidden] { display: block; opacity: 0; pointer-events: none; }
 .s-inl .bar { display: flex; justify-content: space-between; align-items: center; gap: 8px; font-size: 11px; color: #5f6672; }
+/* people who ask for less motion get none */
+@media (prefers-reduced-motion:reduce) {
+  .s-inl, .s-inl *, .s-inl *::before, .s-inl *::after { animation: none !important; transition: none !important; }
+}
 
 </style>
 <style>
@@ -233,7 +237,11 @@ Important: This code shows different versions to compare. Build &quot;Inline mes
 .s-inl .im button { border: 0; background: none; padding: 0; color: #3557e0; font: 600 11px var(--body); text-decoration: underline; }
 .s-inl .toast { position: absolute; left: 8px; right: 8px; bottom: 8px; background: #1f2430; color: #fff; border-radius: 7px; padding: 7px 9px; font-size: 11px; transition: opacity .2s; }
 .s-inl .toast[hidden] { display: block; opacity: 0; pointer-events: none; }
-.s-inl .bar { display: flex; justify-content: space-between; align-items: center; gap: 8px; font-size: 11px; color: #5f6672; }</code></pre></div>
+.s-inl .bar { display: flex; justify-content: space-between; align-items: center; gap: 8px; font-size: 11px; color: #5f6672; }
+/* people who ask for less motion get none */
+@media (prefers-reduced-motion:reduce) {
+  .s-inl, .s-inl *, .s-inl *::before, .s-inl *::after { animation: none !important; transition: none !important; }
+}</code></pre></div>
 <div class="k-code"><div class="k-ch"><h3>JavaScript</h3><button type="button" class="k-btn" data-k-copy aria-label="Copy JavaScript">Copy</button></div><pre tabindex="0" role="region" aria-label="JavaScript"><code>document.querySelectorAll('.s-inl:not([data-started])').forEach(demo =&gt; {
   demo.dataset.started = '';
   const $ = (s, r = demo) =&gt; r.querySelector(s), $$ = (s, r = demo) =&gt; [...r.querySelectorAll(s)];
@@ -327,6 +335,9 @@ export function SaveButton({ onSave, saving, failed, again, saved, children, cla
 .kui-inlinestatus .act { border: 1px solid #1f2430; background: #1f2430; color: #fff; border-radius: 6px; padding: 6px 12px; font: 600 12px var(--body); }
 .kui-inlinestatus .im { color: #b3261e; font-size: 11px; font-weight: 600; margin: 8px 0 0; }
 .kui-inlinestatus .im button { border: 0; background: none; padding: 0; color: #3557e0; font: 600 11px var(--body); text-decoration: underline; }
+@media (prefers-reduced-motion:reduce) {
+  .kui-inlinestatus, .kui-inlinestatus *, .kui-inlinestatus *::before, .kui-inlinestatus *::after { animation: none !important; transition: none !important; }
+}
 .kui-inlinestatus .im.ok { color: #1e6b45; }</code></pre></div>
 <p>This is a React 19 component with TypeScript types. It uses only React and plain CSS. The files are yours, so you can change them.</p>
 </div>
@@ -367,7 +378,7 @@ document.querySelectorAll('.s-inl:not([data-started])').forEach(demo => {
 /* ---------- Break it, the button: only the open card and the pattern page have it. The first press loads the tool (src/break/break-it.js) ---------- */
 /* stands under the demo, in one bar with the State menu. code() gives the html, css and js that visitors copy. Returns a switch: true puts the bar in, false takes it out */
 function breakBar(stage, id, code) {
-  if (/^(kinetic|genz)$/.test(id)) return () => {};   /* a moving band of words and a collage: nothing to press, and their words run over the edges on purpose */
+  if (/^(kinetic|genz)$/.test(id)) return () => {};   /* a moving band of words, with nothing to press, and a collage with one button. Their words run over the edges on purpose */
   const root = document.createElement('div'); root.className = 'brk'; root.innerHTML = '<div class="brk-bar"><button type="button" class="brk-open" aria-expanded="false">Break it</button></div><p class="brk-say" role="status">Put this demo under stress. The result is measured here, in your browser.</p>';
   const open = root.querySelector('button'), line = root.querySelector('p'); let tool = null, menu = null;
   const load = () => window.kuiBreakIt ? 0 : new Promise((ok, no) => { const s = document.createElement('script'); s.src = '/patterns/break-it.js'; s.onload = ok; s.onerror = () => { s.remove(); no(); }; document.head.append(s); });

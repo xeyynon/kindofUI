@@ -114,6 +114,10 @@ body{margin:0;background:var(--k-bg);color:var(--k-fg);font:400 16px/1.6 Figtree
 .s-dark .ctl .play { width: 42px; height: 42px; border-radius: 50%; background: #e8eaf0; color: #0c0e12; }
 .s-dark .list { grid-column: 1/-1; display: grid; gap: 6px; font-size: 12px; color: #8b93a5; border-top: 1px solid #20242d; padding-top: 10px; }
 .s-dark .list span { display: flex; justify-content: space-between; }
+.s-dark .ctl button { min-width: 24px; min-height: 24px; }
+.s-dark .vh { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+.s-dark :focus-visible { outline: 2px solid #e8eaf0; outline-offset: 2px; }
+
 </style>
 <style>
 /* ---------- Break it: the bar under the open demo, in the look of the State menu (src/js/30-break-it.js) ---------- */
@@ -152,7 +156,7 @@ body{margin:0;background:var(--k-bg);color:var(--k-fg);font:400 16px/1.6 Figtree
 <div class="stage s-dark">
     <div class="art"></div>
     <div>
-      <div class="t">Midnight Drive</div><div class="a">Lofi Collective</div>
+      <div class="t">Midnight Drive</div><div class="a">Lofi Collective</div><span class="vh" role="status"></span>
       <div class="prog"><i></i></div><div class="time"><span>1:24</span><span>3:18</span></div>
       <div class="ctl"><button aria-label="Previous">⏮</button><button class="play" aria-label="Pause">❚❚</button><button aria-label="Next">⏭</button></div>
     </div>
@@ -203,7 +207,7 @@ Use the kindofui reference code below for the look and behaviour. Adapt it to my
 <div class="k-code"><div class="k-ch"><h3>HTML</h3><button type="button" class="k-btn" data-k-copy aria-label="Copy HTML">Copy</button></div><pre tabindex="0" role="region" aria-label="HTML"><code>&lt;div class=&quot;stage s-dark&quot;&gt;
     &lt;div class=&quot;art&quot;&gt;&lt;/div&gt;
     &lt;div&gt;
-      &lt;div class=&quot;t&quot;&gt;Midnight Drive&lt;/div&gt;&lt;div class=&quot;a&quot;&gt;Lofi Collective&lt;/div&gt;
+      &lt;div class=&quot;t&quot;&gt;Midnight Drive&lt;/div&gt;&lt;div class=&quot;a&quot;&gt;Lofi Collective&lt;/div&gt;&lt;span class=&quot;vh&quot; role=&quot;status&quot;&gt;&lt;/span&gt;
       &lt;div class=&quot;prog&quot;&gt;&lt;i&gt;&lt;/i&gt;&lt;/div&gt;&lt;div class=&quot;time&quot;&gt;&lt;span&gt;1:24&lt;/span&gt;&lt;span&gt;3:18&lt;/span&gt;&lt;/div&gt;
       &lt;div class=&quot;ctl&quot;&gt;&lt;button aria-label=&quot;Previous&quot;&gt;⏮&lt;/button&gt;&lt;button class=&quot;play&quot; aria-label=&quot;Pause&quot;&gt;❚❚&lt;/button&gt;&lt;button aria-label=&quot;Next&quot;&gt;⏭&lt;/button&gt;&lt;/div&gt;
     &lt;/div&gt;
@@ -229,7 +233,24 @@ Use the kindofui reference code below for the look and behaviour. Adapt it to my
 .s-dark .ctl button { background: none; border: 0; color: #e8eaf0; font-size: 16px; }
 .s-dark .ctl .play { width: 42px; height: 42px; border-radius: 50%; background: #e8eaf0; color: #0c0e12; }
 .s-dark .list { grid-column: 1/-1; display: grid; gap: 6px; font-size: 12px; color: #8b93a5; border-top: 1px solid #20242d; padding-top: 10px; }
-.s-dark .list span { display: flex; justify-content: space-between; }</code></pre></div>
+.s-dark .list span { display: flex; justify-content: space-between; }
+.s-dark .ctl button { min-width: 24px; min-height: 24px; }
+.s-dark .vh { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+.s-dark :focus-visible { outline: 2px solid #e8eaf0; outline-offset: 2px; }</code></pre></div>
+<div class="k-code"><div class="k-ch"><h3>JavaScript</h3><button type="button" class="k-btn" data-k-copy aria-label="Copy JavaScript">Copy</button></div><pre tabindex="0" role="region" aria-label="JavaScript"><code>document.querySelectorAll('.s-dark:not([data-started])').forEach(demo =&gt; {
+  demo.dataset.started = '';
+  const $ = (s, r = demo) =&gt; r.querySelector(s), $$ = (s, r = demo) =&gt; [...r.querySelectorAll(s)];
+
+  // Dark UI: the player changes the track, stops and goes on; there is no sound
+  (() =&gt; { const st = demo; const play = $('.play', st), [back, , next] = $$('.ctl button', st), bar = $('.prog i', st), [at, end] = $$('.time span', st), rows = $$('.list span', st), say = $('.vh', st);
+    const LIST = [['Midnight Drive', 198], ['Neon Rain', 176], ['Slow Tide', 242]], clock = s =&gt; Math.floor(s / 60) + ':' + String(s % 60).padStart(2, '0'); let i = 0, s = 84, on = true, timer = 0;
+    const draw = () =&gt; { at.textContent = clock(s); end.textContent = clock(LIST[i][1]); bar.style.width = s / LIST[i][1] * 100 + '%'; };
+    const run = () =&gt; { clearInterval(timer); if (on) timer = setInterval(() =&gt; { if (!st.isConnected) return clearInterval(timer); if (++s &gt; LIST[i][1]) return go(1); draw(); }, 1000); };
+    const go = step =&gt; { i = (i + step + 3) % 3; s = 0; $('.t', st).textContent = LIST[i][0]; rows.forEach((r, k) =&gt; { const [n, l] = LIST[(i + k + 1) % 3], b = document.createElement('b'); b.textContent = clock(l); r.replaceChildren((k ? '' : 'Up next: ') + n + ' ', b); }); say.textContent = LIST[i][0]; draw(); run(); };
+    play.addEventListener('click', () =&gt; { on = !on; play.textContent = on ? '❚❚' : '▶'; play.setAttribute('aria-label', on ? 'Pause' : 'Play'); say.textContent = on ? 'Playing' : 'Paused at ' + clock(s); run(); });
+    next.addEventListener('click', () =&gt; go(1)); back.addEventListener('click', () =&gt; go(s &gt; 3 ? 0 : -1));   // like most players: first to the start of the track, then to the one before
+  })();
+});</code></pre></div>
 </div>
 <div data-k-fw="React" hidden>
 <div class="k-code"><div class="k-ch"><h3>Install</h3><button type="button" class="k-btn" data-k-copy aria-label="Copy Install">Copy</button></div><pre tabindex="0" role="region" aria-label="Install" class="k-wrap"><code>npx shadcn add https://kindofui.vercel.app/r/react-darkui.json</code></pre></div>
@@ -314,6 +335,8 @@ export function DarkPlayer({ track, art, position, playing, onPlayingChange, onP
 .kui-darkui .ctl .play { width: 42px; height: 42px; border-radius: 50%; background: #e8eaf0; color: #0c0e12; }
 .kui-darkui .list { grid-column: 1/-1; display: grid; gap: 6px; font-size: 12px; color: #8b93a5; border-top: 1px solid #20242d; padding-top: 10px; list-style: none; margin: 0; padding: 10px 0 0; }
 .kui-darkui .list span { display: flex; justify-content: space-between; }
+.kui-darkui .ctl button { min-width: 24px; min-height: 24px; }
+.kui-darkui :focus-visible { outline: 2px solid #e8eaf0; outline-offset: 2px; }
 .kui-darkui .art &gt; * { display: block; width: 100%; height: 100%; object-fit: cover; }
 .kui-darkui button:focus-visible { outline: 2px solid #8aa2ff; outline-offset: 2px; }</code></pre></div>
 <p>This is a React 19 component with TypeScript types. It uses only React and plain CSS. The files are yours, so you can change them.</p>
@@ -334,11 +357,27 @@ export function DarkPlayer({ track, art, position, playing, onPlayingChange, onP
 <div id="k-say" role="status" style="position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)"></div>
 </div>
 <script>
+document.querySelectorAll('.s-dark:not([data-started])').forEach(demo => {
+  demo.dataset.started = '';
+  const $ = (s, r = demo) => r.querySelector(s), $$ = (s, r = demo) => [...r.querySelectorAll(s)];
+
+  // Dark UI: the player changes the track, stops and goes on; there is no sound
+  (() => { const st = demo; const play = $('.play', st), [back, , next] = $$('.ctl button', st), bar = $('.prog i', st), [at, end] = $$('.time span', st), rows = $$('.list span', st), say = $('.vh', st);
+    const LIST = [['Midnight Drive', 198], ['Neon Rain', 176], ['Slow Tide', 242]], clock = s => Math.floor(s / 60) + ':' + String(s % 60).padStart(2, '0'); let i = 0, s = 84, on = true, timer = 0;
+    const draw = () => { at.textContent = clock(s); end.textContent = clock(LIST[i][1]); bar.style.width = s / LIST[i][1] * 100 + '%'; };
+    const run = () => { clearInterval(timer); if (on) timer = setInterval(() => { if (!st.isConnected) return clearInterval(timer); if (++s > LIST[i][1]) return go(1); draw(); }, 1000); };
+    const go = step => { i = (i + step + 3) % 3; s = 0; $('.t', st).textContent = LIST[i][0]; rows.forEach((r, k) => { const [n, l] = LIST[(i + k + 1) % 3], b = document.createElement('b'); b.textContent = clock(l); r.replaceChildren((k ? '' : 'Up next: ') + n + ' ', b); }); say.textContent = LIST[i][0]; draw(); run(); };
+    play.addEventListener('click', () => { on = !on; play.textContent = on ? '❚❚' : '▶'; play.setAttribute('aria-label', on ? 'Pause' : 'Play'); say.textContent = on ? 'Playing' : 'Paused at ' + clock(s); run(); });
+    next.addEventListener('click', () => go(1)); back.addEventListener('click', () => go(s > 3 ? 0 : -1));   // like most players: first to the start of the track, then to the one before
+  })();
+});
+</script>
+<script>
 (() => {
 /* ---------- Break it, the button: only the open card and the pattern page have it. The first press loads the tool (src/break/break-it.js) ---------- */
 /* stands under the demo, in one bar with the State menu. code() gives the html, css and js that visitors copy. Returns a switch: true puts the bar in, false takes it out */
 function breakBar(stage, id, code) {
-  if (/^(kinetic|genz)$/.test(id)) return () => {};   /* a moving band of words and a collage: nothing to press, and their words run over the edges on purpose */
+  if (/^(kinetic|genz)$/.test(id)) return () => {};   /* a moving band of words, with nothing to press, and a collage with one button. Their words run over the edges on purpose */
   const root = document.createElement('div'); root.className = 'brk'; root.innerHTML = '<div class="brk-bar"><button type="button" class="brk-open" aria-expanded="false">Break it</button></div><p class="brk-say" role="status">Put this demo under stress. The result is measured here, in your browser.</p>';
   const open = root.querySelector('button'), line = root.querySelector('p'); let tool = null, menu = null;
   const load = () => window.kuiBreakIt ? 0 : new Promise((ok, no) => { const s = document.createElement('script'); s.src = '/patterns/break-it.js'; s.onload = ok; s.onerror = () => { s.remove(); no(); }; document.head.append(s); });

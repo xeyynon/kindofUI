@@ -1,6 +1,6 @@
 'use client';
 import { useState } from 'react';
-import type { ComponentProps } from 'react';
+import type { ComponentProps, ReactNode } from 'react';
 import './avatar.css';
 
 /** "Kavya Rao" gives "KR". */
@@ -18,18 +18,20 @@ export type AvatarProps = Omit<ComponentProps<'span'>, 'children'> & {
   src?: string;
   /** One of three colours. */
   tone?: 0 | 1 | 2;
+  /** What a screen reader says for a guest. */
+  guestLabel?: string;
   /** True when the name stands next to the avatar, so a screen reader does not say it twice. */
   quiet?: boolean;
 };
 
-export function Avatar({ name, src, tone = 0, quiet, className = '', ...rest }: AvatarProps) {
+export function Avatar({ name, src, tone = 0, guestLabel = 'Guest', quiet, className = '', ...rest }: AvatarProps) {
   const [broken, setBroken] = useState<string>();
   const picture = src !== undefined && src !== broken;
   // The picture can fail before React starts, so the ref looks at it once more.
   const look = (img: HTMLImageElement | null) => { if (img?.complete && !img.naturalWidth) setBroken(src); };
 
   return (
-    <span {...rest} role={quiet ? undefined : 'img'} aria-label={quiet ? undefined : name ?? 'Guest'} aria-hidden={quiet || undefined} title={quiet ? undefined : name}
+    <span {...rest} role={quiet ? undefined : 'img'} aria-label={quiet ? undefined : name ?? guestLabel} aria-hidden={quiet || undefined} title={quiet ? undefined : name}
       className={`kui-avatar a ${tones[tone]} ${className}`.trim()}>
       {picture ? <img key={src} ref={look} alt="" src={src} onError={() => setBroken(src)} />
         : name ? initials(name)
@@ -42,10 +44,14 @@ export type AvatarStackProps = Omit<ComponentProps<'div'>, 'children'> & {
   people: readonly { name: string; src?: string }[];
   /** How many show before the button that shows the others. */
   max?: number;
+  /** What a screen reader says for the button "+3". */
+  moreLabel?: (count: number) => string;
+  /** The button that folds the row again. */
+  fewer?: ReactNode;
 };
 
 /** A row of avatars. A long row folds behind a button. */
-export function AvatarStack({ people, max = 4, className = '', ...rest }: AvatarStackProps) {
+export function AvatarStack({ people, max = 4, moreLabel = n => `Show ${n} more people`, fewer = 'Fewer', className = '', ...rest }: AvatarStackProps) {
   const [all, setAll] = useState(false);
   const more = people.length - max;
 
@@ -53,7 +59,7 @@ export function AvatarStack({ people, max = 4, className = '', ...rest }: Avatar
     <div {...rest} className={`kui-avatar ${className}`.trim()}>
       <div className="stk">
         {(all ? people : people.slice(0, max)).map((p, i) => <Avatar key={p.name} {...p} tone={([0, 1, 2] as const)[i % 3]} />)}
-        {more > 0 && <button type="button" aria-expanded={all} aria-label={all ? undefined : `Show ${more} more people`} onClick={() => setAll(!all)}>{all ? 'Fewer' : `+${more}`}</button>}
+        {more > 0 && <button type="button" aria-expanded={all} aria-label={all ? undefined : moreLabel(more)} onClick={() => setAll(!all)}>{all ? fewer : `+${more}`}</button>}
       </div>
     </div>
   );

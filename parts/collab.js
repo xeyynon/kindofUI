@@ -50,6 +50,10 @@ const css = `
 @keyframes mv2 {
   50%{transform:translate(110px,-30px)}
 }
+/* people who ask for less motion get none */
+@media (prefers-reduced-motion:reduce) {
+  .s-collab, .s-collab *, .s-collab *::before, .s-collab *::after { animation: none !important; transition: none !important; }
+}
 `;
 
 class KuiCollab extends (globalThis.HTMLElement || class {}) {

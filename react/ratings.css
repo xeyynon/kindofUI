@@ -17,3 +17,9 @@
 .kui-ratings .stars button { border: 0; background: none; font-size: 28px; line-height: 1; color: #d1d5db; padding: 0 2px; transition: transform .1s; }
 .kui-ratings .stars button.on { color: #f59e0b; }
 .kui-ratings .stars button:hover { transform: scale(1.15); }
+@media (prefers-reduced-motion:reduce) {
+  .kui-ratings, .kui-ratings *, .kui-ratings *::before, .kui-ratings *::after { animation: none !important; transition: none !important; }
+}
+@media (prefers-reduced-motion:reduce) {
+  .kui-ratings, .kui-ratings *, .kui-ratings *::before, .kui-ratings *::after { transition: none !important; animation: none !important; }
+}

@@ -97,6 +97,10 @@ const css = `
   .s-chb .sl input { order: 1; flex: 0 0 100%; }
   .s-chb .sl output { margin-left: auto; }
 }
+/* people who ask for less motion get none */
+@media (prefers-reduced-motion:reduce) {
+  .s-treemap, .s-treemap *, .s-treemap *::before, .s-treemap *::after { animation: none !important; transition: none !important; }
+}
 `;
 
 // The script of the pattern, the same as on its page. Here, "document" is only this copy.

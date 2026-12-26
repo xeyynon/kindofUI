@@ -34,6 +34,10 @@ const css = `
 .s-ios .isw::after { content: ""; position: absolute; top: 2px; left: 2px; width: 24px; height: 24px; border-radius: 50%; background: #fff; box-shadow: 0 2px 4px rgba(0,0,0,.2); transition: left .2s; }
 .s-ios .isw[aria-pressed="true"] { background: #34c759; }
 .s-ios .isw[aria-pressed="true"]::after { left: 20px; }
+/* people who ask for less motion get none */
+@media (prefers-reduced-motion:reduce) {
+  .s-ios, .s-ios *, .s-ios *::before, .s-ios *::after { animation: none !important; transition: none !important; }
+}
 `;
 
 // The script of the pattern, the same as on its page. Here, "document" is only this copy.

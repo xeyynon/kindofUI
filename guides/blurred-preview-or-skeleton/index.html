@@ -212,6 +212,10 @@ const css = `
 .s-lazy:has(.scr:focus-visible)::after { content: ""; position: absolute; inset: 4px; border: 2px solid #1f2430; box-shadow: inset 0 0 0 2px #fff; pointer-events: none; }
 .s-lazy .im span { position: relative; max-width: 100%; overflow-wrap: anywhere; font: 10px var(--mono); color: #fff; background: rgba(0,0,0,.65); padding: 1px 5px; border-radius: 3px; }
 .s-lazy .rp { position: absolute; right: 12px; bottom: 10px; border: 1px solid #d6dae1; background: #fff; border-radius: 6px; padding: 4px 10px; font-size: 11px; color: #1f2430; }
+/* people who ask for less motion get none */
+@media (prefers-reduced-motion:reduce) {
+  .s-lazy, .s-lazy *, .s-lazy *::before, .s-lazy *::after { animation: none !important; transition: none !important; }
+}
 
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}}
 `;

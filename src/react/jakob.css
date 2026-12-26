@@ -1,4 +1,5 @@
 @root { .sh2: same; }
+.kui-jakob { display: drop; grid-template-rows: drop; grid-template-columns: drop; background: drop; }
 .kui-jakob b a { color: inherit; text-decoration: none; }
 .kui-jakob form { flex: 1; min-width: 0; display: flex; }
 .kui-jakob.sh2 .srch { width: 100%; font: inherit; color: #1f2430; background: #fff; }

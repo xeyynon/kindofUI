@@ -49,7 +49,7 @@
 .s-rm.red .tk2{text-align:center;white-space:normal;padding-inline:14px}
 .s-rm .tk2 i{font-style:normal}
 .s-rm.red .tk2 i{display:none}
-@media (prefers-reduced-motion:reduce){.s-rm .tk2{text-align:center;white-space:normal;padding-inline:14px}.s-rm .tk2 i{display:none}}
+@media (prefers-reduced-motion:reduce){.s-rm .bl1,.s-rm .bl2,.s-rm .tk2 span{animation:none}.s-rm .tk2{text-align:center;white-space:normal;padding-inline:14px}.s-rm .tk2 i{display:none}}
 .s-rm .tg4{display:flex;gap:6px;align-items:center;padding:10px 14px 2px;font-weight:600}
 .s-rm .cap{padding:0 14px 12px;color:#666}
 

@@ -356,12 +356,14 @@ export type NumberStepperProps = Omit&lt;ComponentProps&lt;'input'&gt;, 'value' 
   /** Says why the number was changed to the smallest or the largest one. */
   tooLow?: string;
   tooHigh?: string;
+  /** Shows when the text is not a number. */
+  notANumber?: string;
   /** The names of the two buttons. Say what they change, for example &quot;One pack fewer&quot;. */
   lessLabel?: string;
   moreLabel?: string;
 };
 
-export function NumberStepper({ label, min, max, value, defaultValue = min, onValueChange, tooLow = `The smallest number is ${min}.`, tooHigh = `The largest number is ${max}.`, lessLabel, moreLabel, disabled, id, className = '', ...rest }: NumberStepperProps) {
+export function NumberStepper({ label, min, max, value, defaultValue = min, onValueChange, tooLow = `The smallest number is ${min}.`, tooHigh = `The largest number is ${max}.`, notANumber = `Type a number from ${min} to ${max}.`, lessLabel, moreLabel, disabled, id, className = '', ...rest }: NumberStepperProps) {
   const own = useId();
   const field = id ?? own;
   const [kept, setKept] = useState(defaultValue);
@@ -382,7 +384,7 @@ export function NumberStepper({ label, min, max, value, defaultValue = min, onVa
   const check = () =&gt; {
     if (draft === null) return;
     const typed = parseInt(draft, 10);
-    if (Number.isNaN(typed)) { setDraft(null); setWhy(`Type a number from ${min} to ${max}.`); } else set(typed);
+    if (Number.isNaN(typed)) { setDraft(null); setWhy(notANumber); } else set(typed);
   };
 
   const onKeyDown = (e: KeyboardEvent&lt;HTMLInputElement&gt;) =&gt; {
@@ -478,7 +480,7 @@ document.querySelectorAll('.s-num:not([data-started])').forEach(demo => {
 /* ---------- Break it, the button: only the open card and the pattern page have it. The first press loads the tool (src/break/break-it.js) ---------- */
 /* stands under the demo, in one bar with the State menu. code() gives the html, css and js that visitors copy. Returns a switch: true puts the bar in, false takes it out */
 function breakBar(stage, id, code) {
-  if (/^(kinetic|genz)$/.test(id)) return () => {};   /* a moving band of words and a collage: nothing to press, and their words run over the edges on purpose */
+  if (/^(kinetic|genz)$/.test(id)) return () => {};   /* a moving band of words, with nothing to press, and a collage with one button. Their words run over the edges on purpose */
   const root = document.createElement('div'); root.className = 'brk'; root.innerHTML = '<div class="brk-bar"><button type="button" class="brk-open" aria-expanded="false">Break it</button></div><p class="brk-say" role="status">Put this demo under stress. The result is measured here, in your browser.</p>';
   const open = root.querySelector('button'), line = root.querySelector('p'); let tool = null, menu = null;
   const load = () => window.kuiBreakIt ? 0 : new Promise((ok, no) => { const s = document.createElement('script'); s.src = '/patterns/break-it.js'; s.onload = ok; s.onerror = () => { s.remove(); no(); }; document.head.append(s); });

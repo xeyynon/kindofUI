@@ -114,6 +114,7 @@ body{margin:0;background:var(--k-bg);color:var(--k-fg);font:400 16px/1.6 Figtree
 .s-rm .tk2 i { font-style: normal; }
 .s-rm.red .tk2 i { display: none; }
 @media (prefers-reduced-motion:reduce) {
+  .s-rm .bl1,.s-rm .bl2,.s-rm .tk2 span { animation: none; }
   .s-rm .tk2 { text-align: center; white-space: normal; padding-inline: 14px; }
   .s-rm .tk2 i { display: none; }
 }
@@ -231,6 +232,7 @@ The kindofui code below is a small working demo of the practice.</code></pre></d
 .s-rm .tk2 i { font-style: normal; }
 .s-rm.red .tk2 i { display: none; }
 @media (prefers-reduced-motion:reduce) {
+  .s-rm .bl1,.s-rm .bl2,.s-rm .tk2 span { animation: none; }
   .s-rm .tk2 { text-align: center; white-space: normal; padding-inline: 14px; }
   .s-rm .tk2 i { display: none; }
 }
@@ -253,9 +255,9 @@ The kindofui code below is a small working demo of the practice.</code></pre></d
   });
   const $ = (s, r = demo) =&gt; r.querySelector(s.replace(/#[\w-]+/g, own)), $$ = (s, r = demo) =&gt; [...r.querySelectorAll(s.replace(/#[\w-]+/g, own))];
 
-  const on = (sel, ev, fn) =&gt; { const el = $(sel); if (el) el.addEventListener(ev, fn); return el; };
-
-  on('#rm-c', 'change', e =&gt; { demo.classList.toggle('red', e.target.checked); $('#rm-cap').textContent = e.target.checked ? 'Reduced: shapes stay still and the ticker stops.' : 'Full motion: floating shapes and a scrolling ticker.'; });
+  /* the switch starts as the system of the person asks */
+  (() =&gt; { const box = $('#rm-c'); if (!box) return; const show = () =&gt; { box.closest('.s-rm').classList.toggle('red', box.checked); $('#rm-cap').textContent = box.checked ? 'Reduced: shapes stay still and the ticker stops.' : 'Full motion: floating shapes and a scrolling ticker.'; };
+    box.addEventListener('change', show); if (matchMedia('(prefers-reduced-motion:reduce)').matches) { box.checked = true; show(); } })();
 });</code></pre></div>
 </div>
 <div data-k-fw="React" hidden>
@@ -347,6 +349,7 @@ export function FloatingBanner({ still = false, className = '', children, ...res
 .kui-reducedmotion .tk2 i { font-style: normal; }
 .kui-reducedmotion.red .tk2 i { display: none; }
 @media (prefers-reduced-motion:reduce) {
+  .kui-reducedmotion .bl1, .kui-reducedmotion .bl2, .kui-reducedmotion .tk2 span { animation: none; }
   .kui-reducedmotion .tk2 { text-align: center; white-space: normal; padding-inline: 14px; }
   .kui-reducedmotion .tk2 i { display: none; }
 }
@@ -388,9 +391,9 @@ document.querySelectorAll('.s-rm:not([data-started])').forEach(demo => {
   });
   const $ = (s, r = demo) => r.querySelector(s.replace(/#[\w-]+/g, own)), $$ = (s, r = demo) => [...r.querySelectorAll(s.replace(/#[\w-]+/g, own))];
 
-  const on = (sel, ev, fn) => { const el = $(sel); if (el) el.addEventListener(ev, fn); return el; };
-
-  on('#rm-c', 'change', e => { demo.classList.toggle('red', e.target.checked); $('#rm-cap').textContent = e.target.checked ? 'Reduced: shapes stay still and the ticker stops.' : 'Full motion: floating shapes and a scrolling ticker.'; });
+  /* the switch starts as the system of the person asks */
+  (() => { const box = $('#rm-c'); if (!box) return; const show = () => { box.closest('.s-rm').classList.toggle('red', box.checked); $('#rm-cap').textContent = box.checked ? 'Reduced: shapes stay still and the ticker stops.' : 'Full motion: floating shapes and a scrolling ticker.'; };
+    box.addEventListener('change', show); if (matchMedia('(prefers-reduced-motion:reduce)').matches) { box.checked = true; show(); } })();
 });
 </script>
 <script>
@@ -398,7 +401,7 @@ document.querySelectorAll('.s-rm:not([data-started])').forEach(demo => {
 /* ---------- Break it, the button: only the open card and the pattern page have it. The first press loads the tool (src/break/break-it.js) ---------- */
 /* stands under the demo, in one bar with the State menu. code() gives the html, css and js that visitors copy. Returns a switch: true puts the bar in, false takes it out */
 function breakBar(stage, id, code) {
-  if (/^(kinetic|genz)$/.test(id)) return () => {};   /* a moving band of words and a collage: nothing to press, and their words run over the edges on purpose */
+  if (/^(kinetic|genz)$/.test(id)) return () => {};   /* a moving band of words, with nothing to press, and a collage with one button. Their words run over the edges on purpose */
   const root = document.createElement('div'); root.className = 'brk'; root.innerHTML = '<div class="brk-bar"><button type="button" class="brk-open" aria-expanded="false">Break it</button></div><p class="brk-say" role="status">Put this demo under stress. The result is measured here, in your browser.</p>';
   const open = root.querySelector('button'), line = root.querySelector('p'); let tool = null, menu = null;
   const load = () => window.kuiBreakIt ? 0 : new Promise((ok, no) => { const s = document.createElement('script'); s.src = '/patterns/break-it.js'; s.onload = ok; s.onerror = () => { s.remove(); no(); }; document.head.append(s); });

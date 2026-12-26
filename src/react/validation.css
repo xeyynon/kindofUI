@@ -1,2 +1,5 @@
 .kui-validation { background: drop; padding: drop; overflow: drop; }
 .kui-validation .fd { display: grid; gap: 3px; }
+@media (prefers-reduced-motion:reduce) {
+  .kui-validation, .kui-validation *, .kui-validation *::before, .kui-validation *::after { transition: none !important; animation: none !important; }
+}

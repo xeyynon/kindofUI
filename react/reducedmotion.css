@@ -15,6 +15,7 @@
 .kui-reducedmotion .tk2 i { font-style: normal; }
 .kui-reducedmotion.red .tk2 i { display: none; }
 @media (prefers-reduced-motion:reduce) {
+  .kui-reducedmotion .bl1, .kui-reducedmotion .bl2, .kui-reducedmotion .tk2 span { animation: none; }
   .kui-reducedmotion .tk2 { text-align: center; white-space: normal; padding-inline: 14px; }
   .kui-reducedmotion .tk2 i { display: none; }
 }

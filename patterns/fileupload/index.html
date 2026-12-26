@@ -368,7 +368,6 @@ import type { ComponentProps, ReactNode } from 'react';
 import './fileupload.css';
 
 const MB = 1048576;
-const size = (n: number) =&gt; n &gt;= MB ? `${(n / MB).toFixed(1)} MB` : `${Math.max(1, Math.round(n / 1024))} KB`;
 
 const TEXTS = {
   choose: 'Choose files',
@@ -383,6 +382,8 @@ const TEXTS = {
   tooMany: (max: number) =&gt; `You can add ${max} ${max === 1 ? 'file' : 'files'} at most.`,
   wrongType: (name: string, types: string) =&gt; `${name} must be one of these: ${types}.`,
   tooBig: (name: string, max: string) =&gt; `${name} must be ${max} or smaller.`,
+  /** Writes a number of bytes. */
+  size: (n: number) =&gt; n &gt;= MB ? `${(n / MB).toFixed(1)} MB` : `${Math.max(1, Math.round(n / 1024))} KB`,
   emptyFile: (name: string) =&gt; `${name} is empty.`,
   saidDone: (name: string) =&gt; `${name} uploaded.`,
   saidFailed: (name: string) =&gt; `${name} did not upload.`,
@@ -441,7 +442,7 @@ export function FileUpload({ title, rules, upload, onRemove, types = [], maxSize
     for (const file of files) {
       const problem = rows.length + add.length &gt;= maxFiles ? t.tooMany(maxFiles)
         : types.length &amp;&amp; !types.some(x =&gt; file.name.toLowerCase().endsWith(x.toLowerCase())) ? t.wrongType(file.name, types.map(x =&gt; x.replace('.', '').toUpperCase()).join(', '))
-        : file.size &gt; maxSize ? t.tooBig(file.name, size(maxSize))
+        : file.size &gt; maxSize ? t.tooBig(file.name, t.size(maxSize))
         : !file.size ? t.emptyFile(file.name) : '';
       if (problem) wrong = problem;
       else add.push({ id: next.current++, file, sent: 0, state: 'sending', stop: new AbortController() });
@@ -480,11 +481,11 @@ export function FileUpload({ title, rules, upload, onRemove, types = [], maxSize
       &lt;p className=&quot;er&quot; role=&quot;alert&quot;&gt;{error}&lt;/p&gt;
       &lt;ul aria-label={t.list} hidden={!rows.length}&gt;
         {rows.map(r =&gt; {
-          const name = r.file.name, all = size(r.file.size), out = r.state === 'sending' ? t.cancel : t.remove;
+          const name = r.file.name, all = t.size(r.file.size), out = r.state === 'sending' ? t.cancel : t.remove;
           return (
             &lt;li key={r.id} className={r.state === 'failed' ? 'fail' : undefined}&gt;
               &lt;b title={name}&gt;{name}&lt;/b&gt;
-              &lt;small&gt;{r.state === 'done' ? t.uploaded(all) : r.state === 'failed' ? t.stopped : t.progress(size(r.sent), all)}&lt;/small&gt;
+              &lt;small&gt;{r.state === 'done' ? t.uploaded(all) : r.state === 'failed' ? t.stopped : t.progress(t.size(r.sent), all)}&lt;/small&gt;
               &lt;div&gt;
                 {r.state === 'failed' &amp;&amp; &lt;button type=&quot;button&quot; aria-label={`${t.retry} ${name}`} onClick={e =&gt; retry(r, e.currentTarget.parentElement)}&gt;{t.retry}&lt;/button&gt;}
                 &lt;button type=&quot;button&quot; className=&quot;out&quot; aria-label={`${out} ${name}`} onClick={() =&gt; remove(r)}&gt;{out}&lt;/button&gt;
@@ -596,7 +597,7 @@ document.querySelectorAll('.s-file:not([data-started])').forEach(demo => {
 /* ---------- Break it, the button: only the open card and the pattern page have it. The first press loads the tool (src/break/break-it.js) ---------- */
 /* stands under the demo, in one bar with the State menu. code() gives the html, css and js that visitors copy. Returns a switch: true puts the bar in, false takes it out */
 function breakBar(stage, id, code) {
-  if (/^(kinetic|genz)$/.test(id)) return () => {};   /* a moving band of words and a collage: nothing to press, and their words run over the edges on purpose */
+  if (/^(kinetic|genz)$/.test(id)) return () => {};   /* a moving band of words, with nothing to press, and a collage with one button. Their words run over the edges on purpose */
   const root = document.createElement('div'); root.className = 'brk'; root.innerHTML = '<div class="brk-bar"><button type="button" class="brk-open" aria-expanded="false">Break it</button></div><p class="brk-say" role="status">Put this demo under stress. The result is measured here, in your browser.</p>';
   const open = root.querySelector('button'), line = root.querySelector('p'); let tool = null, menu = null;
   const load = () => window.kuiBreakIt ? 0 : new Promise((ok, no) => { const s = document.createElement('script'); s.src = '/patterns/break-it.js'; s.onload = ok; s.onerror = () => { s.remove(); no(); }; document.head.append(s); });

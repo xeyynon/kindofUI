@@ -5,4 +5,4 @@
 .kui-backtotop, .kui-backtotop *, .kui-backtotop *::before, .kui-backtotop *::after { box-sizing: border-box; }
 .kui-backtotop button { font: inherit; cursor: pointer; }
 .kui-backtotop [hidden] { display: none !important; }
-.kui-backtotop.up { position: absolute; right: 14px; bottom: 14px; width: 40px; height: 40px; border-radius: 50%; border: 0; background: #111827; color: #fff; font-size: 16px; box-shadow: 0 4px 10px rgba(0,0,0,.3); cursor: pointer; }
+.kui-backtotop.up { position: absolute; inset-inline-end: 14px; bottom: 14px; width: 40px; height: 40px; border-radius: 50%; border: 0; background: #111827; color: #fff; font-size: 16px; box-shadow: 0 4px 10px rgba(0,0,0,.3); cursor: pointer; }

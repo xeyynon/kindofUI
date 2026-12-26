@@ -77,6 +77,10 @@ const css = `
 @keyframes pulse {
   to{transform:scale(1.4);opacity:0}
 }
+/* people who ask for less motion get none */
+@media (prefers-reduced-motion:reduce) {
+  .s-voice, .s-voice *, .s-voice *::before, .s-voice *::after { animation: none !important; transition: none !important; }
+}
 `;
 
 // The script of the pattern, the same as on its page. Here, "document" is only this copy.

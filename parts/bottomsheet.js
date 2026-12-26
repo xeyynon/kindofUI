@@ -51,6 +51,10 @@ const css = `
 .s-bsh li button:hover { background: #f3f5f8; }
 .s-bsh li button:focus-visible { outline-offset: -2px; }
 .s-bsh li [aria-pressed="true"]::after { content: ""; position: absolute; right: 14px; top: 12px; width: 6px; height: 11px; border: solid #1d4ed8; border-width: 0 2px 2px 0; transform: rotate(45deg); }
+/* people who ask for less motion get none */
+@media (prefers-reduced-motion:reduce) {
+  .s-bsh, .s-bsh *, .s-bsh *::before, .s-bsh *::after { animation: none !important; transition: none !important; }
+}
 `;
 
 // The script of the pattern, the same as on its page. Here, "document" is only this copy.

@@ -1,14 +1,17 @@
 /* Jakob's law, from kindofui: https://kindofui.vercel.app/patterns/jakob
    SPDX-License-Identifier: MIT-0 */
-.kui-jakob { --display: "Bricolage Grotesque",system-ui,sans-serif; --mono: "JetBrains Mono",ui-monospace,monospace; position: relative; overflow-wrap: break-word; font: 15px/1.55 system-ui, sans-serif; color: #1f2430; color-scheme: light; }
-/* fonts used (all on Google Fonts): Bricolage Grotesque, JetBrains Mono */
+.kui-jakob { --display: "Bricolage Grotesque",system-ui,sans-serif; --body: "Figtree",system-ui,sans-serif; --mono: "JetBrains Mono",ui-monospace,monospace; position: relative; overflow-wrap: break-word; font: 15px/1.55 system-ui, sans-serif; color-scheme: light; color: #1f2430; }
+/* fonts used (all on Google Fonts): Bricolage Grotesque, Figtree, JetBrains Mono */
 .kui-jakob, .kui-jakob *, .kui-jakob *::before, .kui-jakob *::after { box-sizing: border-box; }
 .kui-jakob [hidden] { display: none !important; }
 .kui-jakob.sh2 { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; background: #fff; border: 1px solid #e5e7eb; border-radius: 6px; padding: 6px; font-size: 10px; }
 .kui-jakob.sh2 b { font-family: var(--display); font-size: 12px; }
 .kui-jakob.sh2 b, .kui-jakob.sh2 .cart { flex: none; }
-.kui-jakob.sh2 .srch { flex: 1; min-width: 0; border: 1px solid #e3e6ec; border-radius: 4px; padding: 3px 5px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; width: 100%; font: inherit; color: #1f2430; background: #fff; }
-.kui-jakob.sh2 .cart { background: #111827; color: #fff; border-radius: 4px; padding: 3px 5px; white-space: nowrap; text-decoration: none; }
+.kui-jakob.sh2 .srch { flex: 1; min-width: 40px; min-height: 24px; box-sizing: border-box; border: 1px solid #e3e6ec; border-radius: 4px; padding: 3px 5px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; width: 100%; font: inherit; color: #1f2430; background: #fff; }
+.kui-jakob.sh2 input.srch { appearance: none; color: #1f2430; }
+.kui-jakob.sh2 input.srch::placeholder { color: #6e6e6e; opacity: 1; }
+.kui-jakob.sh2 .cart { min-height: 24px; border: 0; font: inherit; background: #111827; color: #fff; border-radius: 4px; padding: 3px 5px; white-space: nowrap; text-decoration: none; }
+.kui-jakob :focus-visible { outline: 2px solid #1d4ed8; outline-offset: 2px; }
 .kui-jakob b a { color: inherit; text-decoration: none; }
 .kui-jakob form { flex: 1; min-width: 0; display: flex; }
 .kui-jakob.sh2 .srch::placeholder { color: #6e6e6e; opacity: 1; }

@@ -20,6 +20,8 @@ export function SwitchList({ title, summary, children, className = '', ...rest }
   );
 }
 
+const TEXTS = { on: 'On', off: 'Off', /** While the switch waits. */ turningOn: 'Turning on…', turningOff: 'Turning off…' };
+
 /** The other attributes of an <input> work here too: name, disabled, ref. */
 export type SwitchProps = Omit<ComponentProps<'input'>, 'type' | 'role' | 'onChange' | 'children'> & {
   label: ReactNode;
@@ -31,9 +33,12 @@ export type SwitchProps = Omit<ComponentProps<'input'>, 'type' | 'role' | 'onCha
   onCheckedChange?: (checked: boolean) => void | Promise<unknown>;
   /** The note after a change that failed. */
   failed?: ReactNode;
+  /** Your own words, for example in another language. */
+  texts?: Partial<typeof TEXTS>;
 };
 
-export function Switch({ label, note, checked, defaultChecked = false, onCheckedChange, failed = 'No answer. Nothing changed.', id, ...rest }: SwitchProps) {
+export function Switch({ label, note, checked, defaultChecked = false, onCheckedChange, failed = 'No answer. Nothing changed.', texts, id, ...rest }: SwitchProps) {
+  const t = { ...TEXTS, ...texts };
   const own = useId();
   const field = id ?? own;
   const [kept, setKept] = useState(defaultChecked);
@@ -62,9 +67,9 @@ export function Switch({ label, note, checked, defaultChecked = false, onChecked
   return (
     <li className={wanted !== null ? 'busy' : error ? 'fail' : undefined}>
       <label htmlFor={field}>{label}</label>
-      <small id={`${field}-n`} role="status">{wanted !== null ? (wanted ? 'Turning on…' : 'Turning off…') : error ? failed : note}</small>
+      <small id={`${field}-n`} role="status">{wanted !== null ? (wanted ? t.turningOn : t.turningOff) : error ? failed : note}</small>
       <span className="k">
-        <b aria-hidden="true">{now ? 'On' : 'Off'}</b>
+        <b aria-hidden="true">{now ? t.on : t.off}</b>
         <input {...rest} type="checkbox" role="switch" id={field} aria-describedby={`${field}-n`} checked={now} onChange={e => { void change(e.target.checked); }} />
         <i />
       </span>

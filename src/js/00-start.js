@@ -20,7 +20,7 @@
     tabs.forEach(b=>b.addEventListener('click',()=>pick(b)));
     if(aria)g.addEventListener('keydown',e=>{
       const i=tabs.indexOf(e.target),n=tabs.length;if(i<0)return;
-      const j={ArrowRight:(i+1)%n,ArrowLeft:(i+n-1)%n,Home:0,End:n-1}[e.key];
+      const d=getComputedStyle(g).direction==='rtl'?n-1:1,j={ArrowRight:(i+d)%n,ArrowLeft:(i+n-d)%n,Home:0,End:n-1}[e.key];
       if(j===undefined)return;e.preventDefault();pick(tabs[j],true);
     });
   });
@@ -41,6 +41,7 @@
     dot.style.background=best.dataset.c;dot.style.width=dot.style.height=best.dataset.s+'px';dot.textContent=best.dataset.l;
   }
   box.addEventListener('scroll',upd,{passive:true});
+  if(getComputedStyle(box).direction==='rtl')$('.s-scrolly .hint').textContent='scroll the left side ←';
 
   // command palette
   const cmds=[['Create issue','C'],['Go to inbox','G I'],['Search projects','/'],['Assign to me','I'],['Change theme','⌘ T'],['Invite teammates',''],['Open settings','⌘ ,'],['Log out','']];

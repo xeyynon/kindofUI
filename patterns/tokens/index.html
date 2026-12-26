@@ -111,6 +111,10 @@ body{margin:0;background:var(--k-bg);color:var(--k-fg);font:400 16px/1.6 Figtree
 .s-tok .cd2 b { font: 700 15px/1.1 var(--t-f); }
 .s-tok .cd2 span { opacity: .75; }
 .s-tok .cd2 button { border: 0; background: var(--t-p); color: #fff; border-radius: var(--t-r); padding: 7px; font-weight: 600; }
+/* people who ask for less motion get none */
+@media (prefers-reduced-motion:reduce) {
+  .s-tok, .s-tok *, .s-tok *::before, .s-tok *::after { animation: none !important; transition: none !important; }
+}
 
 </style>
 <style>
@@ -209,7 +213,11 @@ The kindofui code below is a small working demo of the method.</code></pre></div
 .s-tok .cd2 { background: var(--t-s); color: var(--t-x); border-radius: var(--t-r); padding: 12px; display: grid; gap: 6px; box-shadow: 0 4px 12px rgba(0,0,0,.08); transition: all .3s; }
 .s-tok .cd2 b { font: 700 15px/1.1 var(--t-f); }
 .s-tok .cd2 span { opacity: .75; }
-.s-tok .cd2 button { border: 0; background: var(--t-p); color: #fff; border-radius: var(--t-r); padding: 7px; font-weight: 600; }</code></pre></div>
+.s-tok .cd2 button { border: 0; background: var(--t-p); color: #fff; border-radius: var(--t-r); padding: 7px; font-weight: 600; }
+/* people who ask for less motion get none */
+@media (prefers-reduced-motion:reduce) {
+  .s-tok, .s-tok *, .s-tok *::before, .s-tok *::after { animation: none !important; transition: none !important; }
+}</code></pre></div>
 <div class="k-code"><div class="k-ch"><h3>JavaScript</h3><button type="button" class="k-btn" data-k-copy aria-label="Copy JavaScript">Copy</button></div><pre tabindex="0" role="region" aria-label="JavaScript"><code>document.querySelectorAll('.s-tok:not([data-started])').forEach(demo =&gt; {
   // An id can be on a page only one time. The second copy gets &quot;-copy2&quot; after each id, the third &quot;-copy3&quot;.
   let copy = 1; while (document.querySelector(`.s-tok[data-started=&quot;${copy}&quot;]`)) copy++;
@@ -268,7 +276,7 @@ document.querySelectorAll('.s-tok:not([data-started])').forEach(demo => {
 /* ---------- Break it, the button: only the open card and the pattern page have it. The first press loads the tool (src/break/break-it.js) ---------- */
 /* stands under the demo, in one bar with the State menu. code() gives the html, css and js that visitors copy. Returns a switch: true puts the bar in, false takes it out */
 function breakBar(stage, id, code) {
-  if (/^(kinetic|genz)$/.test(id)) return () => {};   /* a moving band of words and a collage: nothing to press, and their words run over the edges on purpose */
+  if (/^(kinetic|genz)$/.test(id)) return () => {};   /* a moving band of words, with nothing to press, and a collage with one button. Their words run over the edges on purpose */
   const root = document.createElement('div'); root.className = 'brk'; root.innerHTML = '<div class="brk-bar"><button type="button" class="brk-open" aria-expanded="false">Break it</button></div><p class="brk-say" role="status">Put this demo under stress. The result is measured here, in your browser.</p>';
   const open = root.querySelector('button'), line = root.querySelector('p'); let tool = null, menu = null;
   const load = () => window.kuiBreakIt ? 0 : new Promise((ok, no) => { const s = document.createElement('script'); s.src = '/patterns/break-it.js'; s.onload = ok; s.onerror = () => { s.remove(); no(); }; document.head.append(s); });

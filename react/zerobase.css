@@ -5,6 +5,7 @@
 .kui-zerobase, .kui-zerobase *, .kui-zerobase *::before, .kui-zerobase *::after { box-sizing: border-box; }
 .kui-zerobase p { margin: 0; }
 .kui-zerobase .cp { text-align: left; font-weight: 600; font-size: 14px; padding-bottom: 3px; }
+.kui-zerobase :is(caption,tbody th) { overflow-wrap: anywhere; }
 .kui-zerobase .vh { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
 .kui-zerobase:has([value="honest"]:checked) { --a: 0; --b: 600; }
 .kui-zerobase .cp { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 0 10px; }

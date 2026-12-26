@@ -32,13 +32,18 @@ const css = `
 .s-ham .phone.open .hb i:nth-child(1) { transform: translateY(6px) rotate(45deg); }
 .s-ham .phone.open .hb i:nth-child(2) { opacity: 0; }
 .s-ham .phone.open .hb i:nth-child(3) { transform: translateY(-6px) rotate(-45deg); }
-.s-ham .drawer { position: absolute; top: 49px; left: 0; bottom: 0; overflow-y: auto; width: 78%; background: #1b1d22; color: #fff; padding: 14px; display: grid; align-content: start; gap: 12px; font-size: 13px; transform: translateX(-100%); visibility: hidden; transition: transform .3s,visibility .3s; }
+.s-ham .drawer { position: absolute; top: 49px; inset-inline-start: 0; bottom: 0; overflow-y: auto; width: 78%; background: #1b1d22; color: #fff; padding: 14px; display: grid; align-content: start; gap: 12px; font-size: 13px; transform: translateX(-100%); visibility: hidden; transition: transform .3s,visibility .3s; }
+.s-ham .drawer:dir(rtl) { transform: translateX(100%); }
 .s-ham .phone.open .drawer { transform: none; visibility: visible; }
 .s-ham .drawer a { color: inherit; text-decoration: none; }
 .s-ham .drawer { --ring: #fff; }
 .s-ham .drawer a[aria-current] { font-weight: 700; }
 .s-ham .drawer a:hover { text-decoration: underline; }
 .s-ham .cnt { padding: 10px; display: grid; gap: 7px; }
+/* people who ask for less motion get none */
+@media (prefers-reduced-motion:reduce) {
+  .s-ham, .s-ham *, .s-ham *::before, .s-ham *::after { animation: none !important; transition: none !important; }
+}
 `;
 
 // The script of the pattern, the same as on its page. Here, "document" is only this copy.

@@ -436,12 +436,16 @@ export type FacetsProps = Omit&lt;ComponentProps&lt;'div'&gt;, 'defaultValue'&gt
   onValueChange?: (value: string[]) =&gt; void;
   /** For example &lt;&gt;&lt;b&gt;4&lt;/b&gt; results&lt;/&gt;. */
   count: ReactNode;
+  /** The button that takes all filters off. */
+  clearLabel?: ReactNode;
+  /** The name of a chip, for a screen reader. */
+  removeLabel?: (name: string) =&gt; string;
   /** The results. A list gets the look of the pattern. */
   children: ReactNode;
 };
 
 /** Filters on the left, results on the right. Each filter that is on shows as a chip that takes it off. */
-export function Facets({ groups, value, defaultValue = [], onValueChange, count, children, className = '', ...rest }: FacetsProps) {
+export function Facets({ groups, value, defaultValue = [], onValueChange, count, clearLabel = 'Clear all', removeLabel = name =&gt; `Remove ${name}`, children, className = '', ...rest }: FacetsProps) {
   const [own, setOwn] = useState(defaultValue);
   const chips = useRef&lt;HTMLDivElement&gt;(null);
   const clear = useRef&lt;HTMLButtonElement&gt;(null);
@@ -476,9 +480,9 @@ export function Facets({ groups, value, defaultValue = [], onValueChange, count,
         ))}
       &lt;/div&gt;
       &lt;div className=&quot;rs&quot;&gt;
-        &lt;div className=&quot;ct&quot;&gt;&lt;span role=&quot;status&quot;&gt;{count}&lt;/span&gt; &lt;button ref={clear} type=&quot;button&quot; onClick={() =&gt; set([])}&gt;Clear all&lt;/button&gt;&lt;/div&gt;
+        &lt;div className=&quot;ct&quot;&gt;&lt;span role=&quot;status&quot;&gt;{count}&lt;/span&gt; &lt;button ref={clear} type=&quot;button&quot; onClick={() =&gt; set([])}&gt;{clearLabel}&lt;/button&gt;&lt;/div&gt;
         &lt;div ref={chips} className=&quot;chips&quot;&gt;
-          {on.map((o, i) =&gt; &lt;button key={o.value} type=&quot;button&quot; aria-label={`Remove ${o.label}`} onClick={() =&gt; removeChip(o.value, i)}&gt;{o.label} &lt;span aria-hidden=&quot;true&quot;&gt;×&lt;/span&gt;&lt;/button&gt;)}
+          {on.map((o, i) =&gt; &lt;button key={o.value} type=&quot;button&quot; aria-label={removeLabel(o.label)} onClick={() =&gt; removeChip(o.value, i)}&gt;{o.label} &lt;span aria-hidden=&quot;true&quot;&gt;×&lt;/span&gt;&lt;/button&gt;)}
         &lt;/div&gt;
         {children}
       &lt;/div&gt;
@@ -617,7 +621,7 @@ stateMenu(document.querySelector('.s-fac'), states);
 /* ---------- Break it, the button: only the open card and the pattern page have it. The first press loads the tool (src/break/break-it.js) ---------- */
 /* stands under the demo, in one bar with the State menu. code() gives the html, css and js that visitors copy. Returns a switch: true puts the bar in, false takes it out */
 function breakBar(stage, id, code) {
-  if (/^(kinetic|genz)$/.test(id)) return () => {};   /* a moving band of words and a collage: nothing to press, and their words run over the edges on purpose */
+  if (/^(kinetic|genz)$/.test(id)) return () => {};   /* a moving band of words, with nothing to press, and a collage with one button. Their words run over the edges on purpose */
   const root = document.createElement('div'); root.className = 'brk'; root.innerHTML = '<div class="brk-bar"><button type="button" class="brk-open" aria-expanded="false">Break it</button></div><p class="brk-say" role="status">Put this demo under stress. The result is measured here, in your browser.</p>';
   const open = root.querySelector('button'), line = root.querySelector('p'); let tool = null, menu = null;
   const load = () => window.kuiBreakIt ? 0 : new Promise((ok, no) => { const s = document.createElement('script'); s.src = '/patterns/break-it.js'; s.onload = ok; s.onerror = () => { s.remove(); no(); }; document.head.append(s); });

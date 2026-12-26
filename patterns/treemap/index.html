@@ -176,6 +176,10 @@ body{margin:0;background:var(--k-bg);color:var(--k-fg);font:400 16px/1.6 Figtree
   .s-chb .sl input { order: 1; flex: 0 0 100%; }
   .s-chb .sl output { margin-left: auto; }
 }
+/* people who ask for less motion get none */
+@media (prefers-reduced-motion:reduce) {
+  .s-treemap, .s-treemap *, .s-treemap *::before, .s-treemap *::after { animation: none !important; transition: none !important; }
+}
 
 </style>
 <style>
@@ -346,6 +350,10 @@ Use the kindofui reference code below for the look and behaviour. Adapt it to my
   .s-chb .sl { flex-wrap: wrap; }
   .s-chb .sl input { order: 1; flex: 0 0 100%; }
   .s-chb .sl output { margin-left: auto; }
+}
+/* people who ask for less motion get none */
+@media (prefers-reduced-motion:reduce) {
+  .s-treemap, .s-treemap *, .s-treemap *::before, .s-treemap *::after { animation: none !important; transition: none !important; }
 }</code></pre></div>
 <div class="k-code"><div class="k-ch"><h3>JavaScript</h3><button type="button" class="k-btn" data-k-copy aria-label="Copy JavaScript">Copy</button></div><pre tabindex="0" role="region" aria-label="JavaScript"><code>document.querySelectorAll('.s-treemap:not([data-started])').forEach(demo =&gt; {
   demo.dataset.started = '';
@@ -503,6 +511,7 @@ export function Treemap({ title, note, finding, parts, format = n =&gt; n.toLoca
 .kui-treemap svg { display: block; width: 100%; height: auto; overflow: visible; }
 .kui-treemap .cp { font-weight: 600; font-size: 14px; }
 .kui-treemap .sub { font-size: 12px; color: var(--soft); }
+.kui-treemap :is(ul,ol) { margin: 0; padding: 0; list-style: none; }
 .kui-treemap .say { margin-top: auto; font-size: 12.5px; }
 .kui-treemap .key { display: flex; flex-wrap: wrap; gap: 2px 14px; font-size: 12px; }
 .kui-treemap .key li { display: flex; align-items: center; gap: 6px; }
@@ -532,6 +541,9 @@ export function Treemap({ title, note, finding, parts, format = n =&gt; n.toLoca
 .kui-treemap .no&gt;* { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
 .kui-treemap .sm:empty { display: none; }
 .kui-treemap button[aria-pressed=true] { border-color: var(--ink); background: var(--ink); color: #fff; }
+@media (prefers-reduced-motion:reduce) {
+  .kui-treemap, .kui-treemap *, .kui-treemap *::before, .kui-treemap *::after { animation: none !important; transition: none !important; }
+}
 .kui-treemap ul { margin: 0; padding: 0; list-style: none; }
 .kui-treemap button:focus-visible { outline: 2px solid #1d4ed8; outline-offset: 2px; }</code></pre></div>
 <p>This is a React 19 component with TypeScript types. It uses only React and plain CSS. The files are yours, so you can change them.</p>
@@ -587,7 +599,7 @@ document.querySelectorAll('.s-treemap:not([data-started])').forEach(demo => {
 /* ---------- Break it, the button: only the open card and the pattern page have it. The first press loads the tool (src/break/break-it.js) ---------- */
 /* stands under the demo, in one bar with the State menu. code() gives the html, css and js that visitors copy. Returns a switch: true puts the bar in, false takes it out */
 function breakBar(stage, id, code) {
-  if (/^(kinetic|genz)$/.test(id)) return () => {};   /* a moving band of words and a collage: nothing to press, and their words run over the edges on purpose */
+  if (/^(kinetic|genz)$/.test(id)) return () => {};   /* a moving band of words, with nothing to press, and a collage with one button. Their words run over the edges on purpose */
   const root = document.createElement('div'); root.className = 'brk'; root.innerHTML = '<div class="brk-bar"><button type="button" class="brk-open" aria-expanded="false">Break it</button></div><p class="brk-say" role="status">Put this demo under stress. The result is measured here, in your browser.</p>';
   const open = root.querySelector('button'), line = root.querySelector('p'); let tool = null, menu = null;
   const load = () => window.kuiBreakIt ? 0 : new Promise((ok, no) => { const s = document.createElement('script'); s.src = '/patterns/break-it.js'; s.onload = ok; s.onerror = () => { s.remove(); no(); }; document.head.append(s); });

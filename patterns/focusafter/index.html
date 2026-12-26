@@ -103,8 +103,8 @@ body{margin:0;background:var(--k-bg);color:var(--k-fg);font:400 16px/1.6 Figtree
 .s-fcs button { font: inherit; cursor: pointer; }
 .s-dly,.s-rsv,.s-esum,.s-lbl,.s-pwd,.s-dbl,.s-deb,.s-inl,.s-fcs,.s-back { background: #fff; color: #1f2430; font-size: 12px; padding: 12px 14px; }
 .s-esum .seg,.s-lbl .seg,.s-pwd .seg,.s-fcs .seg,.s-back .seg { display: flex; flex-wrap: wrap; border: 1px solid #c9ced8; border-radius: 7px; overflow: clip; margin-bottom: 9px; }
-.s-esum .seg button,.s-lbl .seg button,.s-pwd .seg button,.s-fcs .seg button,.s-back .seg button { flex: 1; border: 0; border-left: 1px solid #c9ced8; background: #fff; color: #4a5160; padding: 5px 6px; font: 600 11px var(--body); }
-.s-esum .seg button:first-child,.s-lbl .seg button:first-child,.s-pwd .seg button:first-child,.s-fcs .seg button:first-child,.s-back .seg button:first-child { border-left: 0; }
+.s-esum .seg button,.s-lbl .seg button,.s-pwd .seg button,.s-fcs .seg button,.s-back .seg button { flex: 1; border: 0; border-inline-start: 1px solid #c9ced8; background: #fff; color: #4a5160; padding: 5px 6px; font: 600 11px var(--body); }
+.s-esum .seg button:first-child,.s-lbl .seg button:first-child,.s-pwd .seg button:first-child,.s-fcs .seg button:first-child,.s-back .seg button:first-child { border-inline-start: 0; }
 .s-esum .seg [aria-pressed="true"],.s-lbl .seg [aria-pressed="true"],.s-pwd .seg [aria-pressed="true"],.s-fcs .seg [aria-pressed="true"],.s-back .seg [aria-pressed="true"] { background: #1f2430; color: #fff; }
 .s-esum .seg button:focus-visible,.s-lbl .seg button:focus-visible,.s-pwd .seg button:focus-visible,.s-fcs .seg button:focus-visible,.s-back .seg button:focus-visible { outline: 2px solid #3557e0; outline-offset: -4px; }
 .s-esum .seg [aria-pressed="true"]:focus-visible,.s-lbl .seg [aria-pressed="true"]:focus-visible,.s-pwd .seg [aria-pressed="true"]:focus-visible,.s-fcs .seg [aria-pressed="true"]:focus-visible,.s-back .seg [aria-pressed="true"]:focus-visible { outline-color: #fff; }
@@ -232,8 +232,8 @@ Important: This code shows different versions to compare. Build &quot;Focus move
 .s-fcs button { font: inherit; cursor: pointer; }
 .s-dly,.s-rsv,.s-esum,.s-lbl,.s-pwd,.s-dbl,.s-deb,.s-inl,.s-fcs,.s-back { background: #fff; color: #1f2430; font-size: 12px; padding: 12px 14px; }
 .s-esum .seg,.s-lbl .seg,.s-pwd .seg,.s-fcs .seg,.s-back .seg { display: flex; flex-wrap: wrap; border: 1px solid #c9ced8; border-radius: 7px; overflow: clip; margin-bottom: 9px; }
-.s-esum .seg button,.s-lbl .seg button,.s-pwd .seg button,.s-fcs .seg button,.s-back .seg button { flex: 1; border: 0; border-left: 1px solid #c9ced8; background: #fff; color: #4a5160; padding: 5px 6px; font: 600 11px var(--body); }
-.s-esum .seg button:first-child,.s-lbl .seg button:first-child,.s-pwd .seg button:first-child,.s-fcs .seg button:first-child,.s-back .seg button:first-child { border-left: 0; }
+.s-esum .seg button,.s-lbl .seg button,.s-pwd .seg button,.s-fcs .seg button,.s-back .seg button { flex: 1; border: 0; border-inline-start: 1px solid #c9ced8; background: #fff; color: #4a5160; padding: 5px 6px; font: 600 11px var(--body); }
+.s-esum .seg button:first-child,.s-lbl .seg button:first-child,.s-pwd .seg button:first-child,.s-fcs .seg button:first-child,.s-back .seg button:first-child { border-inline-start: 0; }
 .s-esum .seg [aria-pressed=&quot;true&quot;],.s-lbl .seg [aria-pressed=&quot;true&quot;],.s-pwd .seg [aria-pressed=&quot;true&quot;],.s-fcs .seg [aria-pressed=&quot;true&quot;],.s-back .seg [aria-pressed=&quot;true&quot;] { background: #1f2430; color: #fff; }
 .s-esum .seg button:focus-visible,.s-lbl .seg button:focus-visible,.s-pwd .seg button:focus-visible,.s-fcs .seg button:focus-visible,.s-back .seg button:focus-visible { outline: 2px solid #3557e0; outline-offset: -4px; }
 .s-esum .seg [aria-pressed=&quot;true&quot;]:focus-visible,.s-lbl .seg [aria-pressed=&quot;true&quot;]:focus-visible,.s-pwd .seg [aria-pressed=&quot;true&quot;]:focus-visible,.s-fcs .seg [aria-pressed=&quot;true&quot;]:focus-visible,.s-back .seg [aria-pressed=&quot;true&quot;]:focus-visible { outline-color: #fff; }
@@ -389,7 +389,7 @@ document.querySelectorAll('.s-fcs:not([data-started])').forEach(demo => {
 /* ---------- Break it, the button: only the open card and the pattern page have it. The first press loads the tool (src/break/break-it.js) ---------- */
 /* stands under the demo, in one bar with the State menu. code() gives the html, css and js that visitors copy. Returns a switch: true puts the bar in, false takes it out */
 function breakBar(stage, id, code) {
-  if (/^(kinetic|genz)$/.test(id)) return () => {};   /* a moving band of words and a collage: nothing to press, and their words run over the edges on purpose */
+  if (/^(kinetic|genz)$/.test(id)) return () => {};   /* a moving band of words, with nothing to press, and a collage with one button. Their words run over the edges on purpose */
   const root = document.createElement('div'); root.className = 'brk'; root.innerHTML = '<div class="brk-bar"><button type="button" class="brk-open" aria-expanded="false">Break it</button></div><p class="brk-say" role="status">Put this demo under stress. The result is measured here, in your browser.</p>';
   const open = root.querySelector('button'), line = root.querySelector('p'); let tool = null, menu = null;
   const load = () => window.kuiBreakIt ? 0 : new Promise((ok, no) => { const s = document.createElement('script'); s.src = '/patterns/break-it.js'; s.onload = ok; s.onerror = () => { s.remove(); no(); }; document.head.append(s); });

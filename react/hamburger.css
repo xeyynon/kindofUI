@@ -9,10 +9,17 @@
 .kui-hamburger.open .hb i:nth-child(1) { transform: translateY(6px) rotate(45deg); }
 .kui-hamburger.open .hb i:nth-child(2) { opacity: 0; }
 .kui-hamburger.open .hb i:nth-child(3) { transform: translateY(-6px) rotate(-45deg); }
-.kui-hamburger .drawer { position: absolute; top: 49px; left: 0; bottom: 0; overflow-y: auto; width: 78%; background: #1b1d22; color: #fff; padding: 14px; display: grid; align-content: start; gap: 12px; font-size: 13px; transform: translateX(-100%); visibility: hidden; transition: transform .3s,visibility .3s; }
+.kui-hamburger .drawer { position: absolute; top: 49px; inset-inline-start: 0; bottom: 0; overflow-y: auto; width: 78%; background: #1b1d22; color: #fff; padding: 14px; display: grid; align-content: start; gap: 12px; font-size: 13px; transform: translateX(-100%); visibility: hidden; transition: transform .3s,visibility .3s; }
+.kui-hamburger .drawer:dir(rtl) { transform: translateX(100%); }
 .kui-hamburger.open .drawer { transform: none; visibility: visible; }
 .kui-hamburger .drawer a { color: inherit; text-decoration: none; }
 .kui-hamburger .drawer { --ring: #fff; }
 .kui-hamburger .drawer a[aria-current] { font-weight: 700; }
 .kui-hamburger .drawer a:hover { text-decoration: underline; }
+@media (prefers-reduced-motion:reduce) {
+  .kui-hamburger, .kui-hamburger *, .kui-hamburger *::before, .kui-hamburger *::after { animation: none !important; transition: none !important; }
+}
 .kui-hamburger .end { width: 28px; }
+@media (prefers-reduced-motion:reduce) {
+  .kui-hamburger, .kui-hamburger *, .kui-hamburger *::before, .kui-hamburger *::after { transition: none !important; animation: none !important; }
+}

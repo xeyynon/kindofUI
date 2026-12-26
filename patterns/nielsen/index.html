@@ -93,14 +93,15 @@ body{margin:0;background:var(--k-bg);color:var(--k-fg);font:400 16px/1.6 Figtree
 @media (prefers-reduced-motion:reduce){.k-demo *,.k-demo *::before,.k-demo *::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}}
 </style>
 <style>
-:root { --mono: "JetBrains Mono",ui-monospace,monospace; }
-/* fonts used (all on Google Fonts): JetBrains Mono */
+:root { --body: "Figtree",system-ui,sans-serif; --mono: "JetBrains Mono",ui-monospace,monospace; }
+/* fonts used (all on Google Fonts): Figtree, JetBrains Mono */
 /* the tag styles of your page do not change this demo */
-.s-nh :where(ol, li, b) { all: revert; }
+.s-nh :where(button, input, label, p, ol, li, b) { all: revert; }
 /* base styles the site gives every demo (scoped to this demo) */
 .s-nh, .s-nh *, .s-nh *::before, .s-nh *::after { box-sizing: border-box; }
 .s-nh { position: relative; height: 290px; border-bottom: 1px solid transparent; overflow: hidden auto; overflow-wrap: break-word; font: 15px/1.55 system-ui, sans-serif; color: #1f2430; color-scheme: light; }
 .s-nh button { font: inherit; cursor: pointer; }
+[hidden] { display: none !important; }
 .s-nh { overflow-wrap: anywhere; background: #fff; color: #1f2430; padding: 9px; font-size: 10px; container-type: inline-size; }
 .s-nh ol { margin: 0; padding: 0; list-style: none; display: grid; grid-template-columns: 1fr 1fr; gap: 4px; counter-reset: h; }
 .s-nh li { counter-increment: h; background: #f7f8fa; border-radius: 6px; padding: 3px 6px 3px 21px; position: relative; display: grid; align-content: center; color: #666; line-height: 1.2; }
@@ -111,6 +112,18 @@ body{margin:0;background:var(--k-bg);color:var(--k-fg);font:400 16px/1.6 Figtree
   .s-nh li b { font-size: 10.5px; line-height: 1.2; }
   .s-nh li::before { top: 4px; }
 }
+.s-nh .tr { margin-top: 6px; border-top: 1px solid #e3e6ec; padding-top: 4px; display: grid; gap: 4px; font: 12px/1.35 var(--body); }
+.s-nh .sw { display: flex; flex-wrap: wrap; gap: 0 14px; align-items: center; }
+.s-nh .sw span { color: #475063; }
+.s-nh label { display: flex; gap: 5px; align-items: center; min-height: 24px; cursor: pointer; }
+.s-nh label input { width: 14px; height: 14px; margin: 0; accent-color: #3557e0; }
+.s-nh .rw { display: flex; gap: 10px; align-items: center; min-height: 32px; border: 1px solid #d6dae1; border-radius: 6px; padding: 3px 4px 3px 10px; }
+.s-nh .tx { flex: 1; min-width: 0; }
+.s-nh .tr button { min-height: 24px; border: 1px solid #868e9c; border-radius: 5px; background: #fff; color: #1f2430; padding: 0 10px; font: 600 12px var(--body); cursor: pointer; }
+.s-nh .tr button:hover { background: #f1f3f6; }
+.s-nh .nt { margin: 0; display: flex; flex-wrap: wrap; gap: 4px 10px; align-items: center; color: #475063; }
+.s-nh :focus-visible { outline: 2px solid #1d4ed8; outline-offset: 2px; }
+
 </style>
 <style>
 /* ---------- Break it: the bar under the open demo, in the look of the State menu (src/js/30-break-it.js) ---------- */
@@ -152,7 +165,10 @@ body{margin:0;background:var(--k-bg);color:var(--k-fg);font:400 16px/1.6 Figtree
     <li><b>Error prevention</b>Stop mistakes early</li><li><b>Recognition over recall</b>Show options, don't make them remember</li>
     <li><b>Flexibility and efficiency</b>Shortcuts for experts</li><li><b>Minimalist design</b>Only what's needed</li>
     <li><b>Help users recover from errors</b>Plain-language fixes</li><li><b>Help and documentation</b>Easy to search</li>
-  </ol></div>
+  </ol>
+  <div class="tr"><div class="sw" role="group" aria-label="Rules to use"><span>Try it with</span><label><input type="checkbox" data-r="1" checked="">1 Status</label><label><input type="checkbox" data-r="3" checked="">3 Undo</label></div>
+  <div class="rw"><span class="tx" role="status">Invoice 1042</span><button type="button" class="del">Delete</button><button type="button" class="un" hidden="">Undo</button></div>
+  <p class="nt"><span role="status"></span><button type="button" class="ag" hidden="">Start again</button></p></div></div>
 
 </div>
 <dl class="k-facts">
@@ -161,8 +177,15 @@ body{margin:0;background:var(--k-bg);color:var(--k-fg);font:400 16px/1.6 Figtree
 <div><dt>Does it hold?</dt><dd>Holds in some cases. Nielsen and Molich (1990) found in four experiments that one reviewer finds only 20 to 51% of the problems. The results of three to five reviewers together “do rather well”. Limit: Reviewers often disagree. In 11 studies of three review methods, two people agreed on only 5 to 65% of the problems on average (Hertzum and Jacobsen, 2001). <a href="https://doi.org/10.1145/97243.97281">doi.org/10.1145/97243.97281</a></dd></div>
 <div><dt>Use something else when</dt><dd><ul><li>You check the page for people with disabilities: <a href="/patterns/pour">WCAG POUR principles</a></li><li>You want to see what real users do: <a href="/patterns/hcd">Human-centered design process</a></li></ul></dd></div>
 <div><dt>Based on</dt><dd>Nielsen and Molich, 1990, Heuristic evaluation of user interfaces; Nielsen, 1994.</dd></div>
-<div><dt>Browser support</dt><dd>Works in all major browsers (Baseline Widely available). Browsers support every web feature that the site found in this code.</dd></div>
+<div><dt>Browser support</dt><dd>accent-color is not in every major browser yet (web-features). Keep a fallback.</dd></div>
 </dl>
+<section class="k-keys" aria-labelledby="k-keys">
+<h2 class="k-h" id="k-keys">Keys, tested</h2>
+<dl>
+<div><dt><kbd>Space</kbd></dt><dd>Ticks the box. The same key clears it.</dd></div>
+</dl>
+<p>Real key presses in Chromium 158 on Windows, 25 December 2026. Not tested: other browsers and screen readers. W3C guide: <a href="https://www.w3.org/WAI/ARIA/apg/patterns/checkbox/">Checkbox</a>.</p>
+</section>
 <h2 class="k-h">Prompt for an AI assistant</h2>
 <div class="k-code"><div class="k-ch"><h3>Prompt</h3><button type="button" class="k-btn" data-k-copy aria-label="Copy Prompt">Copy</button></div><pre tabindex="0" role="region" aria-label="Prompt" class="k-wrap"><code>Review my UI against Nielsen's 10 heuristics.
 
@@ -174,7 +197,7 @@ Use something else when:
 - You check the page for people with disabilities: WCAG POUR principles
 - You want to see what real users do: Human-centered design process
 Based on: Nielsen and Molich, 1990, Heuristic evaluation of user interfaces; Nielsen, 1994
-Browser support: Works in all major browsers (Baseline Widely available). Browsers support every web feature that the site found in this code.
+Browser support: accent-color is not in every major browser yet (web-features). Keep a fallback.
 
 For each screen or component I share:
 1. Point to each exact place where it breaks this law. Say why it matters to the user.
@@ -182,7 +205,11 @@ For each screen or component I share:
 3. When I tell you, apply the fixes in code. Keep my existing styles.
 4. Tell me how to check the result, for example with a quick user test or a measurement.
 
-The kindofui code below is a small working demo of the law.</code></pre></div>
+The kindofui code below is a small working demo of the law.
+
+Must do with the keyboard:
+- Space: Ticks the box. The same key clears it.
+Real key presses in Chromium 158 on Windows, 25 December 2026. Not tested: other browsers and screen readers.</code></pre></div>
 <h2 class="k-h">Code</h2>
 <fieldset class="k-pick" id="k-pick" hidden><legend>Code for</legend><label><input type="radio" name="k-fw" value="HTML" checked><span>HTML</span></label><label><input type="radio" name="k-fw" value="React"><span>React</span></label><label><input type="radio" name="k-fw" value="Vue"><span>Vue</span></label></fieldset>
 <div data-k-fw="HTML">
@@ -192,15 +219,19 @@ The kindofui code below is a small working demo of the law.</code></pre></div>
     &lt;li&gt;&lt;b&gt;Error prevention&lt;/b&gt;Stop mistakes early&lt;/li&gt;&lt;li&gt;&lt;b&gt;Recognition over recall&lt;/b&gt;Show options, don't make them remember&lt;/li&gt;
     &lt;li&gt;&lt;b&gt;Flexibility and efficiency&lt;/b&gt;Shortcuts for experts&lt;/li&gt;&lt;li&gt;&lt;b&gt;Minimalist design&lt;/b&gt;Only what's needed&lt;/li&gt;
     &lt;li&gt;&lt;b&gt;Help users recover from errors&lt;/b&gt;Plain-language fixes&lt;/li&gt;&lt;li&gt;&lt;b&gt;Help and documentation&lt;/b&gt;Easy to search&lt;/li&gt;
-  &lt;/ol&gt;&lt;/div&gt;</code></pre></div>
-<div class="k-code"><div class="k-ch"><h3>CSS</h3><button type="button" class="k-btn" data-k-copy aria-label="Copy CSS">Copy</button></div><pre tabindex="0" role="region" aria-label="CSS"><code>:root { --mono: &quot;JetBrains Mono&quot;,ui-monospace,monospace; }
-/* fonts used (all on Google Fonts): JetBrains Mono */
+  &lt;/ol&gt;
+  &lt;div class=&quot;tr&quot;&gt;&lt;div class=&quot;sw&quot; role=&quot;group&quot; aria-label=&quot;Rules to use&quot;&gt;&lt;span&gt;Try it with&lt;/span&gt;&lt;label&gt;&lt;input type=&quot;checkbox&quot; data-r=&quot;1&quot; checked=&quot;&quot;&gt;1 Status&lt;/label&gt;&lt;label&gt;&lt;input type=&quot;checkbox&quot; data-r=&quot;3&quot; checked=&quot;&quot;&gt;3 Undo&lt;/label&gt;&lt;/div&gt;
+  &lt;div class=&quot;rw&quot;&gt;&lt;span class=&quot;tx&quot; role=&quot;status&quot;&gt;Invoice 1042&lt;/span&gt;&lt;button type=&quot;button&quot; class=&quot;del&quot;&gt;Delete&lt;/button&gt;&lt;button type=&quot;button&quot; class=&quot;un&quot; hidden=&quot;&quot;&gt;Undo&lt;/button&gt;&lt;/div&gt;
+  &lt;p class=&quot;nt&quot;&gt;&lt;span role=&quot;status&quot;&gt;&lt;/span&gt;&lt;button type=&quot;button&quot; class=&quot;ag&quot; hidden=&quot;&quot;&gt;Start again&lt;/button&gt;&lt;/p&gt;&lt;/div&gt;&lt;/div&gt;</code></pre></div>
+<div class="k-code"><div class="k-ch"><h3>CSS</h3><button type="button" class="k-btn" data-k-copy aria-label="Copy CSS">Copy</button></div><pre tabindex="0" role="region" aria-label="CSS"><code>:root { --body: &quot;Figtree&quot;,system-ui,sans-serif; --mono: &quot;JetBrains Mono&quot;,ui-monospace,monospace; }
+/* fonts used (all on Google Fonts): Figtree, JetBrains Mono */
 /* the tag styles of your page do not change this demo */
-.s-nh :where(ol, li, b) { all: revert; }
+.s-nh :where(button, input, label, p, ol, li, b) { all: revert; }
 /* base styles the site gives every demo (scoped to this demo) */
 .s-nh, .s-nh *, .s-nh *::before, .s-nh *::after { box-sizing: border-box; }
 .s-nh { position: relative; height: 290px; border-bottom: 1px solid transparent; overflow: hidden auto; overflow-wrap: break-word; font: 15px/1.55 system-ui, sans-serif; color: #1f2430; color-scheme: light; }
 .s-nh button { font: inherit; cursor: pointer; }
+[hidden] { display: none !important; }
 .s-nh { overflow-wrap: anywhere; background: #fff; color: #1f2430; padding: 9px; font-size: 10px; container-type: inline-size; }
 .s-nh ol { margin: 0; padding: 0; list-style: none; display: grid; grid-template-columns: 1fr 1fr; gap: 4px; counter-reset: h; }
 .s-nh li { counter-increment: h; background: #f7f8fa; border-radius: 6px; padding: 3px 6px 3px 21px; position: relative; display: grid; align-content: center; color: #666; line-height: 1.2; }
@@ -210,7 +241,34 @@ The kindofui code below is a small working demo of the law.</code></pre></div>
   .s-nh li { font-size: 0; line-height: 0; padding-block: 4px; }
   .s-nh li b { font-size: 10.5px; line-height: 1.2; }
   .s-nh li::before { top: 4px; }
-}</code></pre></div>
+}
+.s-nh .tr { margin-top: 6px; border-top: 1px solid #e3e6ec; padding-top: 4px; display: grid; gap: 4px; font: 12px/1.35 var(--body); }
+.s-nh .sw { display: flex; flex-wrap: wrap; gap: 0 14px; align-items: center; }
+.s-nh .sw span { color: #475063; }
+.s-nh label { display: flex; gap: 5px; align-items: center; min-height: 24px; cursor: pointer; }
+.s-nh label input { width: 14px; height: 14px; margin: 0; accent-color: #3557e0; }
+.s-nh .rw { display: flex; gap: 10px; align-items: center; min-height: 32px; border: 1px solid #d6dae1; border-radius: 6px; padding: 3px 4px 3px 10px; }
+.s-nh .tx { flex: 1; min-width: 0; }
+.s-nh .tr button { min-height: 24px; border: 1px solid #868e9c; border-radius: 5px; background: #fff; color: #1f2430; padding: 0 10px; font: 600 12px var(--body); cursor: pointer; }
+.s-nh .tr button:hover { background: #f1f3f6; }
+.s-nh .nt { margin: 0; display: flex; flex-wrap: wrap; gap: 4px 10px; align-items: center; color: #475063; }
+.s-nh :focus-visible { outline: 2px solid #1d4ed8; outline-offset: 2px; }</code></pre></div>
+<div class="k-code"><div class="k-ch"><h3>JavaScript</h3><button type="button" class="k-btn" data-k-copy aria-label="Copy JavaScript">Copy</button></div><pre tabindex="0" role="region" aria-label="JavaScript"><code>document.querySelectorAll('.s-nh:not([data-started])').forEach(demo =&gt; {
+  demo.dataset.started = '';
+  const $ = (s, r = demo) =&gt; r.querySelector(s), $$ = (s, r = demo) =&gt; [...r.querySelectorAll(s)];
+
+  const on = (sel, ev, fn) =&gt; { const el = $(sel); if (el) el.addEventListener(ev, fn); return el; };
+
+  // two of the ten rules: delete a row with and without a message, and with and without a way back
+  (() =&gt; { const s = demo; const tx = $('.tx', s), del = $('.del', s), un = $('.un', s), nt = $('.nt span', s), ag = $('.ag', s), on = n =&gt; $(`[data-r=&quot;${n}&quot;]`, s).checked;
+    const back = text =&gt; { tx.textContent = 'Invoice 1042'; del.hidden = false; un.hidden = ag.hidden = true; nt.textContent = text; };
+    del.addEventListener('click', () =&gt; { const says = on(1), undo = on(3); tx.textContent = says ? 'Invoice 1042 is deleted.' : ''; del.hidden = true; un.hidden = !undo; ag.hidden = undo;
+      nt.textContent = says &amp;&amp; undo ? 'You see what happened, and you can go back.' : says ? 'Without rule 3 there is no way back.' : undo ? 'Without rule 1 nothing says what happened.' : 'Without rules 1 and 3 you get no message and no way back.'; (undo ? un : ag).focus({ preventScroll: true }); s.scrollTop = s.scrollHeight; });
+    un.addEventListener('click', () =&gt; { back('The invoice is back.'); del.focus({ preventScroll: true }); });
+    ag.addEventListener('click', () =&gt; { back(''); del.focus({ preventScroll: true }); });
+    $$('.sw input', s).forEach(c =&gt; c.addEventListener('change', () =&gt; back('Now delete the invoice.')));
+  })();
+});</code></pre></div>
 </div>
 <div data-k-fw="React" hidden>
 <p>An element makes no sense for this card. The demo explains an idea and is not a part for your app. Use the prompt, or read the code in the HTML choice.</p>
@@ -231,11 +289,29 @@ The kindofui code below is a small working demo of the law.</code></pre></div>
 <div id="k-say" role="status" style="position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)"></div>
 </div>
 <script>
+document.querySelectorAll('.s-nh:not([data-started])').forEach(demo => {
+  demo.dataset.started = '';
+  const $ = (s, r = demo) => r.querySelector(s), $$ = (s, r = demo) => [...r.querySelectorAll(s)];
+
+  const on = (sel, ev, fn) => { const el = $(sel); if (el) el.addEventListener(ev, fn); return el; };
+
+  // two of the ten rules: delete a row with and without a message, and with and without a way back
+  (() => { const s = demo; const tx = $('.tx', s), del = $('.del', s), un = $('.un', s), nt = $('.nt span', s), ag = $('.ag', s), on = n => $(`[data-r="${n}"]`, s).checked;
+    const back = text => { tx.textContent = 'Invoice 1042'; del.hidden = false; un.hidden = ag.hidden = true; nt.textContent = text; };
+    del.addEventListener('click', () => { const says = on(1), undo = on(3); tx.textContent = says ? 'Invoice 1042 is deleted.' : ''; del.hidden = true; un.hidden = !undo; ag.hidden = undo;
+      nt.textContent = says && undo ? 'You see what happened, and you can go back.' : says ? 'Without rule 3 there is no way back.' : undo ? 'Without rule 1 nothing says what happened.' : 'Without rules 1 and 3 you get no message and no way back.'; (undo ? un : ag).focus({ preventScroll: true }); s.scrollTop = s.scrollHeight; });
+    un.addEventListener('click', () => { back('The invoice is back.'); del.focus({ preventScroll: true }); });
+    ag.addEventListener('click', () => { back(''); del.focus({ preventScroll: true }); });
+    $$('.sw input', s).forEach(c => c.addEventListener('change', () => back('Now delete the invoice.')));
+  })();
+});
+</script>
+<script>
 (() => {
 /* ---------- Break it, the button: only the open card and the pattern page have it. The first press loads the tool (src/break/break-it.js) ---------- */
 /* stands under the demo, in one bar with the State menu. code() gives the html, css and js that visitors copy. Returns a switch: true puts the bar in, false takes it out */
 function breakBar(stage, id, code) {
-  if (/^(kinetic|genz)$/.test(id)) return () => {};   /* a moving band of words and a collage: nothing to press, and their words run over the edges on purpose */
+  if (/^(kinetic|genz)$/.test(id)) return () => {};   /* a moving band of words, with nothing to press, and a collage with one button. Their words run over the edges on purpose */
   const root = document.createElement('div'); root.className = 'brk'; root.innerHTML = '<div class="brk-bar"><button type="button" class="brk-open" aria-expanded="false">Break it</button></div><p class="brk-say" role="status">Put this demo under stress. The result is measured here, in your browser.</p>';
   const open = root.querySelector('button'), line = root.querySelector('p'); let tool = null, menu = null;
   const load = () => window.kuiBreakIt ? 0 : new Promise((ok, no) => { const s = document.createElement('script'); s.src = '/patterns/break-it.js'; s.onload = ok; s.onerror = () => { s.remove(); no(); }; document.head.append(s); });

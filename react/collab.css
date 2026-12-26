@@ -15,6 +15,9 @@
 .kui-collab.cur em { overflow-wrap: anywhere; font-style: normal; background: var(--c); color: #fff; font: 600 10px var(--body); padding: 1px 6px; border-radius: 0 6px 6px 6px; margin: 10px 0 0 -2px; }
 @keyframes kui-collab-blink { 50%{opacity:.25} }
 @media (prefers-reduced-motion:reduce) {
+  .kui-collab, .kui-collab *, .kui-collab *::before, .kui-collab *::after { animation: none !important; transition: none !important; }
+}
+@media (prefers-reduced-motion:reduce) {
   .kui-collab.cur { transition: none; }
   .kui-collab.caret { animation: none; }
 }

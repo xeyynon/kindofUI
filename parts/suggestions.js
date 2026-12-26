@@ -68,6 +68,10 @@ const css = `
 .s-voice.s-ai { background: #161a22; gap: 10px; --ring: #9db4ff; }
 .s-ai .q,.s-ailm .u { justify-self: end; align-self: end; max-width: 88%; background: #eef0f4; border-radius: 12px; padding: 6px 12px; }
 .s-ai .hd { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
+/* people who ask for less motion get none */
+@media (prefers-reduced-motion:reduce) {
+  .s-sugg, .s-sugg *, .s-sugg *::before, .s-sugg *::after { animation: none !important; transition: none !important; }
+}
 `;
 
 // The script of the pattern, the same as on its page. Here, "document" is only this copy.

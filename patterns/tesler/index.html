@@ -96,11 +96,12 @@ body{margin:0;background:var(--k-bg);color:var(--k-fg);font:400 16px/1.6 Figtree
 :root { --mono: "JetBrains Mono",ui-monospace,monospace; }
 /* fonts used (all on Google Fonts): JetBrains Mono */
 /* the tag styles of your page do not change this demo */
-.s-tesler :where(b, small) { all: revert; }
+.s-tesler :where(button, input, select, dl, b, small) { all: revert; }
 /* base styles the site gives every demo (scoped to this demo) */
 .s-tesler, .s-tesler *, .s-tesler *::before, .s-tesler *::after { box-sizing: border-box; }
 .s-tesler { position: relative; height: 290px; border-bottom: 1px solid transparent; overflow: hidden auto; overflow-wrap: break-word; font: 15px/1.55 system-ui, sans-serif; color: #1f2430; color-scheme: light; }
 .s-tesler button { font: inherit; cursor: pointer; }
+[hidden] { display: none !important; }
 .vs2 { display: grid; grid-template-columns: 1fr 1fr; min-height: 100%; font-size: 11px; color: #1f2430; }
 .vs2 > div { padding: 10px 12px; display: grid; gap: 8px; align-content: start; position: relative; min-width: 0; }
 .vs2 > div:first-child { background: #fff; border-right: 1px solid #e5e7eb; }
@@ -108,15 +109,26 @@ body{margin:0;background:var(--k-bg);color:var(--k-fg);font:400 16px/1.6 Figtree
 .vs2 .lb2 { font: 700 10px var(--mono); letter-spacing: .06em; text-transform: uppercase; }
 .vs2 .lb2.b { color: #b42318; }
 .vs2 .lb2.g { color: #067647; }
-.s-tesler .f { background: #fff; border: 1px solid #e3e6ec; border-radius: 5px; padding: 5px 7px; color: #6e6e6e; }
-.s-tesler .f.on { border-color: #1a73e8; box-shadow: 0 0 0 3px rgba(26,115,232,.15); color: #1f2430; }
+.s-tesler .f { width: 100%; min-width: 0; min-height: 28px; box-sizing: border-box; margin: 0; font: inherit; appearance: none; background: #fff; border: 1px solid #e3e6ec; border-radius: 5px; padding: 5px 7px; color: #6e6e6e; }
+.s-tesler .f::placeholder { color: #6e6e6e; opacity: 1; }
+.s-tesler input.f,.s-tesler select.f:has(option:checked:not([value=""])) { color: #1f2430; }
+.s-tesler .f.on { border-color: #1a73e8; box-shadow: 0 0 0 3px rgba(26,115,232,.15); }
 .s-tesler .sgl { background: #fff; border: 1px solid #dfe1e5; border-radius: 6px; box-shadow: 0 2px 6px rgba(60,64,67,.15); overflow: hidden; }
-.s-tesler .sg { display: flex; gap: 7px; align-items: flex-start; padding: 7px 8px; color: #3c4043; line-height: 1.3; }
+.s-tesler .sg { width: 100%; border: 0; background: #fff; font: inherit; text-align: left; cursor: pointer; display: flex; gap: 7px; align-items: flex-start; padding: 7px 8px; color: #3c4043; line-height: 1.3; }
 .s-tesler .sg + .sg { border-top: 1px solid #edeff2; }
 .s-tesler .sg:hover { background: #f1f3f4; }
 .s-tesler .sg svg { width: 12px; height: 12px; flex: none; margin-top: 1px; color: #80868b; }
 .s-tesler .sg b { color: #1f2430; }
 .s-tesler small { color: #666; }
+.s-tesler dl { margin: 0; border-top: 1px solid #e3e6ec; }
+.s-tesler dl div { display: flex; justify-content: space-between; gap: 8px; padding: 2px 0; border-bottom: 1px solid #e3e6ec; }
+.s-tesler dt { color: #5b6472; }
+.s-tesler dd { margin: 0; font-weight: 600; text-align: right; }
+.s-tesler .ag { justify-self: start; min-height: 26px; border: 1px solid #868e9c; border-radius: 5px; background: #fff; color: #1f2430; padding: 2px 9px; font: inherit; cursor: pointer; }
+.s-tesler .ag:hover { background: #f1f3f4; }
+.s-tesler :focus-visible { outline: 2px solid #1d4ed8; outline-offset: 2px; }
+.s-tesler .sg:focus-visible { outline-offset: -2px; }
+
 </style>
 <style>
 /* ---------- Break it: the bar under the open demo, in the look of the State menu (src/js/30-break-it.js) ---------- */
@@ -154,8 +166,8 @@ body{margin:0;background:var(--k-bg);color:var(--k-fg);font:400 16px/1.6 Figtree
 <div class="k-demo" role="group" aria-label="Live demo: Tesler's law">
 <!-- This code shows different versions to compare. Build "System does the work". "User does the work" shows the mistake: do not copy it. -->
 <div class="stage s-tesler"><div class="vs2">
-    <div><span class="lb2 b">User does the work</span><span class="f">Flat / house no.</span><span class="f">Street</span><span class="f">Area</span><span class="f">City</span><span class="f">State ▾</span><span class="f">PIN code</span></div>
-    <div><span class="lb2 g">System does the work</span><span class="f on">14 MG Road, Pu|</span><div class="sgl"><span class="sg"><svg viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M8 1.5a4.5 4.5 0 0 0-4.5 4.5c0 3.2 4.5 8.5 4.5 8.5s4.5-5.3 4.5-8.5A4.5 4.5 0 0 0 8 1.5Zm0 6.2a1.7 1.7 0 1 1 0-3.4 1.7 1.7 0 0 1 0 3.4Z"></path></svg><span><b>14 MG Road</b>, Camp, Pune 411001</span></span><span class="sg"><svg viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M8 1.5a4.5 4.5 0 0 0-4.5 4.5c0 3.2 4.5 8.5 4.5 8.5s4.5-5.3 4.5-8.5A4.5 4.5 0 0 0 8 1.5Zm0 6.2a1.7 1.7 0 1 1 0-3.4 1.7 1.7 0 0 1 0 3.4Z"></path></svg><span><b>14 MG Road</b>, Bengaluru 560001</span></span></div><small>Pick one and city, state and PIN fill in for you.</small></div>
+    <div class="me"><span class="lb2 b">User does the work</span><input class="f" aria-label="Flat or house number" placeholder="Flat / house no." autocomplete="off"><input class="f" aria-label="Street" placeholder="Street" autocomplete="off"><input class="f" aria-label="Area" placeholder="Area" autocomplete="off"><input class="f" aria-label="City" placeholder="City" autocomplete="off"><select class="f" aria-label="State"><option value="">State ▾</option><option>Karnataka</option><option>Kerala</option><option>Maharashtra</option><option>Tamil Nadu</option><option>West Bengal</option></select><input class="f" aria-label="PIN code" placeholder="PIN code" inputmode="numeric" autocomplete="off"><small role="status">You fill in 6 parts.</small></div>
+    <div class="sys"><span class="lb2 g">System does the work</span><input class="f on" aria-label="Address" value="14 MG Road, Pu" autocomplete="off"><div class="sgl"><button type="button" class="sg"><svg viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M8 1.5a4.5 4.5 0 0 0-4.5 4.5c0 3.2 4.5 8.5 4.5 8.5s4.5-5.3 4.5-8.5A4.5 4.5 0 0 0 8 1.5Zm0 6.2a1.7 1.7 0 1 1 0-3.4 1.7 1.7 0 0 1 0 3.4Z"></path></svg><span><b>14 MG Road</b>, Camp, Pune 411001</span></button><button type="button" class="sg"><svg viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M8 1.5a4.5 4.5 0 0 0-4.5 4.5c0 3.2 4.5 8.5 4.5 8.5s4.5-5.3 4.5-8.5A4.5 4.5 0 0 0 8 1.5Zm0 6.2a1.7 1.7 0 1 1 0-3.4 1.7 1.7 0 0 1 0 3.4Z"></path></svg><span><b>14 MG Road</b>, Bengaluru 560001</span></button></div><dl hidden=""></dl><small role="status">Pick one and city, state and PIN fill in for you.</small><button type="button" class="ag" hidden="">Change the address</button></div>
   </div></div>
 
 </div>
@@ -197,17 +209,18 @@ Important: This code shows different versions to compare. Build &quot;System doe
 <div data-k-fw="HTML">
 <div class="k-code"><div class="k-ch"><h3>HTML</h3><button type="button" class="k-btn" data-k-copy aria-label="Copy HTML">Copy</button></div><pre tabindex="0" role="region" aria-label="HTML"><code>&lt;!-- This code shows different versions to compare. Build &quot;System does the work&quot;. &quot;User does the work&quot; shows the mistake: do not copy it. --&gt;
 &lt;div class=&quot;stage s-tesler&quot;&gt;&lt;div class=&quot;vs2&quot;&gt;
-    &lt;div&gt;&lt;span class=&quot;lb2 b&quot;&gt;User does the work&lt;/span&gt;&lt;span class=&quot;f&quot;&gt;Flat / house no.&lt;/span&gt;&lt;span class=&quot;f&quot;&gt;Street&lt;/span&gt;&lt;span class=&quot;f&quot;&gt;Area&lt;/span&gt;&lt;span class=&quot;f&quot;&gt;City&lt;/span&gt;&lt;span class=&quot;f&quot;&gt;State ▾&lt;/span&gt;&lt;span class=&quot;f&quot;&gt;PIN code&lt;/span&gt;&lt;/div&gt;
-    &lt;div&gt;&lt;span class=&quot;lb2 g&quot;&gt;System does the work&lt;/span&gt;&lt;span class=&quot;f on&quot;&gt;14 MG Road, Pu|&lt;/span&gt;&lt;div class=&quot;sgl&quot;&gt;&lt;span class=&quot;sg&quot;&gt;&lt;svg viewBox=&quot;0 0 16 16&quot; fill=&quot;currentColor&quot; aria-hidden=&quot;true&quot;&gt;&lt;path d=&quot;M8 1.5a4.5 4.5 0 0 0-4.5 4.5c0 3.2 4.5 8.5 4.5 8.5s4.5-5.3 4.5-8.5A4.5 4.5 0 0 0 8 1.5Zm0 6.2a1.7 1.7 0 1 1 0-3.4 1.7 1.7 0 0 1 0 3.4Z&quot;&gt;&lt;/path&gt;&lt;/svg&gt;&lt;span&gt;&lt;b&gt;14 MG Road&lt;/b&gt;, Camp, Pune 411001&lt;/span&gt;&lt;/span&gt;&lt;span class=&quot;sg&quot;&gt;&lt;svg viewBox=&quot;0 0 16 16&quot; fill=&quot;currentColor&quot; aria-hidden=&quot;true&quot;&gt;&lt;path d=&quot;M8 1.5a4.5 4.5 0 0 0-4.5 4.5c0 3.2 4.5 8.5 4.5 8.5s4.5-5.3 4.5-8.5A4.5 4.5 0 0 0 8 1.5Zm0 6.2a1.7 1.7 0 1 1 0-3.4 1.7 1.7 0 0 1 0 3.4Z&quot;&gt;&lt;/path&gt;&lt;/svg&gt;&lt;span&gt;&lt;b&gt;14 MG Road&lt;/b&gt;, Bengaluru 560001&lt;/span&gt;&lt;/span&gt;&lt;/div&gt;&lt;small&gt;Pick one and city, state and PIN fill in for you.&lt;/small&gt;&lt;/div&gt;
+    &lt;div class=&quot;me&quot;&gt;&lt;span class=&quot;lb2 b&quot;&gt;User does the work&lt;/span&gt;&lt;input class=&quot;f&quot; aria-label=&quot;Flat or house number&quot; placeholder=&quot;Flat / house no.&quot; autocomplete=&quot;off&quot;&gt;&lt;input class=&quot;f&quot; aria-label=&quot;Street&quot; placeholder=&quot;Street&quot; autocomplete=&quot;off&quot;&gt;&lt;input class=&quot;f&quot; aria-label=&quot;Area&quot; placeholder=&quot;Area&quot; autocomplete=&quot;off&quot;&gt;&lt;input class=&quot;f&quot; aria-label=&quot;City&quot; placeholder=&quot;City&quot; autocomplete=&quot;off&quot;&gt;&lt;select class=&quot;f&quot; aria-label=&quot;State&quot;&gt;&lt;option value=&quot;&quot;&gt;State ▾&lt;/option&gt;&lt;option&gt;Karnataka&lt;/option&gt;&lt;option&gt;Kerala&lt;/option&gt;&lt;option&gt;Maharashtra&lt;/option&gt;&lt;option&gt;Tamil Nadu&lt;/option&gt;&lt;option&gt;West Bengal&lt;/option&gt;&lt;/select&gt;&lt;input class=&quot;f&quot; aria-label=&quot;PIN code&quot; placeholder=&quot;PIN code&quot; inputmode=&quot;numeric&quot; autocomplete=&quot;off&quot;&gt;&lt;small role=&quot;status&quot;&gt;You fill in 6 parts.&lt;/small&gt;&lt;/div&gt;
+    &lt;div class=&quot;sys&quot;&gt;&lt;span class=&quot;lb2 g&quot;&gt;System does the work&lt;/span&gt;&lt;input class=&quot;f on&quot; aria-label=&quot;Address&quot; value=&quot;14 MG Road, Pu&quot; autocomplete=&quot;off&quot;&gt;&lt;div class=&quot;sgl&quot;&gt;&lt;button type=&quot;button&quot; class=&quot;sg&quot;&gt;&lt;svg viewBox=&quot;0 0 16 16&quot; fill=&quot;currentColor&quot; aria-hidden=&quot;true&quot;&gt;&lt;path d=&quot;M8 1.5a4.5 4.5 0 0 0-4.5 4.5c0 3.2 4.5 8.5 4.5 8.5s4.5-5.3 4.5-8.5A4.5 4.5 0 0 0 8 1.5Zm0 6.2a1.7 1.7 0 1 1 0-3.4 1.7 1.7 0 0 1 0 3.4Z&quot;&gt;&lt;/path&gt;&lt;/svg&gt;&lt;span&gt;&lt;b&gt;14 MG Road&lt;/b&gt;, Camp, Pune 411001&lt;/span&gt;&lt;/button&gt;&lt;button type=&quot;button&quot; class=&quot;sg&quot;&gt;&lt;svg viewBox=&quot;0 0 16 16&quot; fill=&quot;currentColor&quot; aria-hidden=&quot;true&quot;&gt;&lt;path d=&quot;M8 1.5a4.5 4.5 0 0 0-4.5 4.5c0 3.2 4.5 8.5 4.5 8.5s4.5-5.3 4.5-8.5A4.5 4.5 0 0 0 8 1.5Zm0 6.2a1.7 1.7 0 1 1 0-3.4 1.7 1.7 0 0 1 0 3.4Z&quot;&gt;&lt;/path&gt;&lt;/svg&gt;&lt;span&gt;&lt;b&gt;14 MG Road&lt;/b&gt;, Bengaluru 560001&lt;/span&gt;&lt;/button&gt;&lt;/div&gt;&lt;dl hidden=&quot;&quot;&gt;&lt;/dl&gt;&lt;small role=&quot;status&quot;&gt;Pick one and city, state and PIN fill in for you.&lt;/small&gt;&lt;button type=&quot;button&quot; class=&quot;ag&quot; hidden=&quot;&quot;&gt;Change the address&lt;/button&gt;&lt;/div&gt;
   &lt;/div&gt;&lt;/div&gt;</code></pre></div>
 <div class="k-code"><div class="k-ch"><h3>CSS</h3><button type="button" class="k-btn" data-k-copy aria-label="Copy CSS">Copy</button></div><pre tabindex="0" role="region" aria-label="CSS"><code>:root { --mono: &quot;JetBrains Mono&quot;,ui-monospace,monospace; }
 /* fonts used (all on Google Fonts): JetBrains Mono */
 /* the tag styles of your page do not change this demo */
-.s-tesler :where(b, small) { all: revert; }
+.s-tesler :where(button, input, select, dl, b, small) { all: revert; }
 /* base styles the site gives every demo (scoped to this demo) */
 .s-tesler, .s-tesler *, .s-tesler *::before, .s-tesler *::after { box-sizing: border-box; }
 .s-tesler { position: relative; height: 290px; border-bottom: 1px solid transparent; overflow: hidden auto; overflow-wrap: break-word; font: 15px/1.55 system-ui, sans-serif; color: #1f2430; color-scheme: light; }
 .s-tesler button { font: inherit; cursor: pointer; }
+[hidden] { display: none !important; }
 .vs2 { display: grid; grid-template-columns: 1fr 1fr; min-height: 100%; font-size: 11px; color: #1f2430; }
 .vs2 &gt; div { padding: 10px 12px; display: grid; gap: 8px; align-content: start; position: relative; min-width: 0; }
 .vs2 &gt; div:first-child { background: #fff; border-right: 1px solid #e5e7eb; }
@@ -215,15 +228,47 @@ Important: This code shows different versions to compare. Build &quot;System doe
 .vs2 .lb2 { font: 700 10px var(--mono); letter-spacing: .06em; text-transform: uppercase; }
 .vs2 .lb2.b { color: #b42318; }
 .vs2 .lb2.g { color: #067647; }
-.s-tesler .f { background: #fff; border: 1px solid #e3e6ec; border-radius: 5px; padding: 5px 7px; color: #6e6e6e; }
-.s-tesler .f.on { border-color: #1a73e8; box-shadow: 0 0 0 3px rgba(26,115,232,.15); color: #1f2430; }
+.s-tesler .f { width: 100%; min-width: 0; min-height: 28px; box-sizing: border-box; margin: 0; font: inherit; appearance: none; background: #fff; border: 1px solid #e3e6ec; border-radius: 5px; padding: 5px 7px; color: #6e6e6e; }
+.s-tesler .f::placeholder { color: #6e6e6e; opacity: 1; }
+.s-tesler input.f,.s-tesler select.f:has(option:checked:not([value=&quot;&quot;])) { color: #1f2430; }
+.s-tesler .f.on { border-color: #1a73e8; box-shadow: 0 0 0 3px rgba(26,115,232,.15); }
 .s-tesler .sgl { background: #fff; border: 1px solid #dfe1e5; border-radius: 6px; box-shadow: 0 2px 6px rgba(60,64,67,.15); overflow: hidden; }
-.s-tesler .sg { display: flex; gap: 7px; align-items: flex-start; padding: 7px 8px; color: #3c4043; line-height: 1.3; }
+.s-tesler .sg { width: 100%; border: 0; background: #fff; font: inherit; text-align: left; cursor: pointer; display: flex; gap: 7px; align-items: flex-start; padding: 7px 8px; color: #3c4043; line-height: 1.3; }
 .s-tesler .sg + .sg { border-top: 1px solid #edeff2; }
 .s-tesler .sg:hover { background: #f1f3f4; }
 .s-tesler .sg svg { width: 12px; height: 12px; flex: none; margin-top: 1px; color: #80868b; }
 .s-tesler .sg b { color: #1f2430; }
-.s-tesler small { color: #666; }</code></pre></div>
+.s-tesler small { color: #666; }
+.s-tesler dl { margin: 0; border-top: 1px solid #e3e6ec; }
+.s-tesler dl div { display: flex; justify-content: space-between; gap: 8px; padding: 2px 0; border-bottom: 1px solid #e3e6ec; }
+.s-tesler dt { color: #5b6472; }
+.s-tesler dd { margin: 0; font-weight: 600; text-align: right; }
+.s-tesler .ag { justify-self: start; min-height: 26px; border: 1px solid #868e9c; border-radius: 5px; background: #fff; color: #1f2430; padding: 2px 9px; font: inherit; cursor: pointer; }
+.s-tesler .ag:hover { background: #f1f3f4; }
+.s-tesler :focus-visible { outline: 2px solid #1d4ed8; outline-offset: 2px; }
+.s-tesler .sg:focus-visible { outline-offset: -2px; }</code></pre></div>
+<div class="k-code"><div class="k-ch"><h3>JavaScript</h3><button type="button" class="k-btn" data-k-copy aria-label="Copy JavaScript">Copy</button></div><pre tabindex="0" role="region" aria-label="JavaScript"><code>document.querySelectorAll('.s-tesler:not([data-started])').forEach(demo =&gt; {
+  demo.dataset.started = '';
+  const $ = (s, r = demo) =&gt; r.querySelector(s), $$ = (s, r = demo) =&gt; [...r.querySelectorAll(s)];
+
+  // moved work: the same address by hand and with a list; each letter and each choice of the visitor is one step
+  (() =&gt; { const s = demo; const me = $('.me', s), parts = $$('.f', me), mine = $('small', me), sys = $('.sys', s), field = $('.f', sys), list = $('.sgl', sys), dl = $('dl', sys), say = $('small', sys), again = $('.ag', sys), pin = $('svg', list), NAMES = ['House', 'Street', 'Area', 'City', 'State', 'PIN']; let hand = 0, auto = 0, begun = field.value.length, done = {};
+    const KNOWN = [['14', 'MG Road', 'Camp', 'Pune', 'Maharashtra', '411001'], ['14', 'MG Road', '', 'Bengaluru', 'Karnataka', '560001'], ['9', 'Residency Road', '', 'Bengaluru', 'Karnataka', '560025'], ['14', 'Park Street', '', 'Kolkata', 'West Bengal', '700016']];
+    const steps = n =&gt; n + (n === 1 ? ' step' : ' steps'), both = () =&gt; done.hand &amp;&amp; done.auto ? ' By hand ' + done.hand + ', with the list ' + done.auto + '.' : '';
+    parts.forEach(f =&gt; { f.addEventListener('input', () =&gt; { hand++; }); f.addEventListener('change', () =&gt; { const left = parts.filter(x =&gt; !x.value.trim()).length; done.hand = left ? 0 : hand; mine.textContent = left ? left + (left === 1 ? ' part' : ' parts') + ' to go. ' + steps(hand) + ' so far.' : 'All 6 parts are done. You took ' + steps(hand) + '.' + both(); }); });
+    const line = a =&gt; [a[0] + ' ' + a[1], (a[2] ? a[2] + ', ' : '') + a[3] + ' ' + a[5]];
+    const draw = () =&gt; { const q = field.value.toLowerCase().split(/[^a-z0-9]+/).filter(Boolean), last = q.pop() || '', has = (a, w) =&gt; a.join(' ').toLowerCase().split(' ').some(x =&gt; x.startsWith(w));
+      const hit = KNOWN.filter(a =&gt; q.every(w =&gt; has(a, w)) &amp;&amp; (q.length || has(a, last))).sort((a, b) =&gt; has(b, last) - has(a, last)); list.textContent = ''; list.hidden = !last || !hit.length;
+      if (!list.hidden) hit.slice(0, 2).forEach(a =&gt; { const b = document.createElement('button'), t = document.createElement('span'), bold = document.createElement('b'), [x, y] = line(a); b.type = 'button'; b.className = 'sg'; bold.textContent = x; t.append(bold, ', ' + y); b.append(pin.cloneNode(true), t); b.addEventListener('click', () =&gt; take(a)); list.append(b); });
+      say.textContent = !last ? 'Type the start of an address, for example 14.' : hit.length ? 'Pick one and city, state and PIN fill in for you.' : 'No address found. This demo knows four, for example 14 MG Road.'; };
+    const take = a =&gt; { auto++; field.value = line(a).join(', '); list.hidden = true; dl.textContent = ''; const full = NAMES.map((n, i) =&gt; [n, a[i]]).filter(x =&gt; x[1]);
+      full.forEach(([n, v]) =&gt; { const d = document.createElement('div'), t = document.createElement('dt'), b = document.createElement('dd'); t.textContent = n; b.textContent = v; d.append(t, b); dl.append(d); });
+      dl.hidden = again.hidden = false; done.auto = auto; say.textContent = 'You took ' + steps(auto) + '. The system filled in ' + full.length + ' parts.' + (begun ? ' ' + begun + ' letters were there before you.' : '') + both(); again.focus({ preventScroll: true }); s.scrollTop = s.scrollHeight; };
+    field.addEventListener('input', () =&gt; { auto++; dl.hidden = again.hidden = true; draw(); });
+    again.addEventListener('click', () =&gt; { auto = begun = 0; done.auto = 0; field.value = ''; dl.hidden = again.hidden = true; draw(); field.focus({ preventScroll: true }); });
+    $$('.sg', list).forEach((b, i) =&gt; b.addEventListener('click', () =&gt; take(KNOWN[i])));
+  })();
+});</code></pre></div>
 </div>
 <div data-k-fw="React" hidden>
 <p>An element makes no sense for this card. The demo explains an idea and is not a part for your app. Use the prompt, or read the code in the HTML choice.</p>
@@ -244,11 +289,35 @@ Important: This code shows different versions to compare. Build &quot;System doe
 <div id="k-say" role="status" style="position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)"></div>
 </div>
 <script>
+document.querySelectorAll('.s-tesler:not([data-started])').forEach(demo => {
+  demo.dataset.started = '';
+  const $ = (s, r = demo) => r.querySelector(s), $$ = (s, r = demo) => [...r.querySelectorAll(s)];
+
+  // moved work: the same address by hand and with a list; each letter and each choice of the visitor is one step
+  (() => { const s = demo; const me = $('.me', s), parts = $$('.f', me), mine = $('small', me), sys = $('.sys', s), field = $('.f', sys), list = $('.sgl', sys), dl = $('dl', sys), say = $('small', sys), again = $('.ag', sys), pin = $('svg', list), NAMES = ['House', 'Street', 'Area', 'City', 'State', 'PIN']; let hand = 0, auto = 0, begun = field.value.length, done = {};
+    const KNOWN = [['14', 'MG Road', 'Camp', 'Pune', 'Maharashtra', '411001'], ['14', 'MG Road', '', 'Bengaluru', 'Karnataka', '560001'], ['9', 'Residency Road', '', 'Bengaluru', 'Karnataka', '560025'], ['14', 'Park Street', '', 'Kolkata', 'West Bengal', '700016']];
+    const steps = n => n + (n === 1 ? ' step' : ' steps'), both = () => done.hand && done.auto ? ' By hand ' + done.hand + ', with the list ' + done.auto + '.' : '';
+    parts.forEach(f => { f.addEventListener('input', () => { hand++; }); f.addEventListener('change', () => { const left = parts.filter(x => !x.value.trim()).length; done.hand = left ? 0 : hand; mine.textContent = left ? left + (left === 1 ? ' part' : ' parts') + ' to go. ' + steps(hand) + ' so far.' : 'All 6 parts are done. You took ' + steps(hand) + '.' + both(); }); });
+    const line = a => [a[0] + ' ' + a[1], (a[2] ? a[2] + ', ' : '') + a[3] + ' ' + a[5]];
+    const draw = () => { const q = field.value.toLowerCase().split(/[^a-z0-9]+/).filter(Boolean), last = q.pop() || '', has = (a, w) => a.join(' ').toLowerCase().split(' ').some(x => x.startsWith(w));
+      const hit = KNOWN.filter(a => q.every(w => has(a, w)) && (q.length || has(a, last))).sort((a, b) => has(b, last) - has(a, last)); list.textContent = ''; list.hidden = !last || !hit.length;
+      if (!list.hidden) hit.slice(0, 2).forEach(a => { const b = document.createElement('button'), t = document.createElement('span'), bold = document.createElement('b'), [x, y] = line(a); b.type = 'button'; b.className = 'sg'; bold.textContent = x; t.append(bold, ', ' + y); b.append(pin.cloneNode(true), t); b.addEventListener('click', () => take(a)); list.append(b); });
+      say.textContent = !last ? 'Type the start of an address, for example 14.' : hit.length ? 'Pick one and city, state and PIN fill in for you.' : 'No address found. This demo knows four, for example 14 MG Road.'; };
+    const take = a => { auto++; field.value = line(a).join(', '); list.hidden = true; dl.textContent = ''; const full = NAMES.map((n, i) => [n, a[i]]).filter(x => x[1]);
+      full.forEach(([n, v]) => { const d = document.createElement('div'), t = document.createElement('dt'), b = document.createElement('dd'); t.textContent = n; b.textContent = v; d.append(t, b); dl.append(d); });
+      dl.hidden = again.hidden = false; done.auto = auto; say.textContent = 'You took ' + steps(auto) + '. The system filled in ' + full.length + ' parts.' + (begun ? ' ' + begun + ' letters were there before you.' : '') + both(); again.focus({ preventScroll: true }); s.scrollTop = s.scrollHeight; };
+    field.addEventListener('input', () => { auto++; dl.hidden = again.hidden = true; draw(); });
+    again.addEventListener('click', () => { auto = begun = 0; done.auto = 0; field.value = ''; dl.hidden = again.hidden = true; draw(); field.focus({ preventScroll: true }); });
+    $$('.sg', list).forEach((b, i) => b.addEventListener('click', () => take(KNOWN[i])));
+  })();
+});
+</script>
+<script>
 (() => {
 /* ---------- Break it, the button: only the open card and the pattern page have it. The first press loads the tool (src/break/break-it.js) ---------- */
 /* stands under the demo, in one bar with the State menu. code() gives the html, css and js that visitors copy. Returns a switch: true puts the bar in, false takes it out */
 function breakBar(stage, id, code) {
-  if (/^(kinetic|genz)$/.test(id)) return () => {};   /* a moving band of words and a collage: nothing to press, and their words run over the edges on purpose */
+  if (/^(kinetic|genz)$/.test(id)) return () => {};   /* a moving band of words, with nothing to press, and a collage with one button. Their words run over the edges on purpose */
   const root = document.createElement('div'); root.className = 'brk'; root.innerHTML = '<div class="brk-bar"><button type="button" class="brk-open" aria-expanded="false">Break it</button></div><p class="brk-say" role="status">Put this demo under stress. The result is measured here, in your browser.</p>';
   const open = root.querySelector('button'), line = root.querySelector('p'); let tool = null, menu = null;
   const load = () => window.kuiBreakIt ? 0 : new Promise((ok, no) => { const s = document.createElement('script'); s.src = '/patterns/break-it.js'; s.onload = ok; s.onerror = () => { s.remove(); no(); }; document.head.append(s); });

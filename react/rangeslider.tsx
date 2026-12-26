@@ -18,6 +18,8 @@ export type RangeSliderProps = Omit<ComponentProps<'div'>, 'defaultValue' | 'chi
   onValueChange?: (range: Range) => void;
   /** How a number is written, for example "₹2,000". */
   format?: (value: number) => string;
+  /** The two numbers above the line. */
+  rangeText?: (low: string, high: string) => string;
   /** The names of the two handles, for a screen reader. */
   handles?: readonly [low: string, high: string];
   /** How many things there are in each step. Shows as bars above the line. */
@@ -27,7 +29,7 @@ export type RangeSliderProps = Omit<ComponentProps<'div'>, 'defaultValue' | 'chi
 };
 
 /** Two real range inputs on one line. A handle cannot pass the other one. */
-export function RangeSlider({ label, min, max, step = 1, value, defaultValue, onValueChange, format = String, handles = ['Lowest', 'Highest'], counts, note, className = '', ...rest }: RangeSliderProps) {
+export function RangeSlider({ label, min, max, step = 1, value, defaultValue, onValueChange, format = String, rangeText = (from, to) => `${from} to ${to}`, handles = ['Lowest', 'Highest'], counts, note, className = '', ...rest }: RangeSliderProps) {
   const [own, setOwn] = useState<Range>(defaultValue ?? [min, max]);
   const [low, high] = value ?? own;
   const lowField = useRef<HTMLInputElement>(null);
@@ -59,7 +61,7 @@ export function RangeSlider({ label, min, max, step = 1, value, defaultValue, on
 
   return (
     <div {...rest} role="group" aria-label={label} className={`kui-rangeslider ${className}`.trim()}>
-      <div className="hd"><b>{label}</b><output>{format(low)} to {format(high)}</output></div>
+      <div className="hd"><b>{label}</b><output>{rangeText(format(low), format(high))}</output></div>
       {counts && (
         <div className="bars" aria-hidden="true">
           {counts.map((n, i) => { const at = min + i * step; return <i key={i} className={at >= low && at < high ? 'on' : undefined} style={{ height: `${n / top * 90}%` }} />; })}

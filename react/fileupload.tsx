@@ -6,7 +6,6 @@ import type { ComponentProps, ReactNode } from 'react';
 import './fileupload.css';
 
 const MB = 1048576;
-const size = (n: number) => n >= MB ? `${(n / MB).toFixed(1)} MB` : `${Math.max(1, Math.round(n / 1024))} KB`;
 
 const TEXTS = {
   choose: 'Choose files',
@@ -21,6 +20,8 @@ const TEXTS = {
   tooMany: (max: number) => `You can add ${max} ${max === 1 ? 'file' : 'files'} at most.`,
   wrongType: (name: string, types: string) => `${name} must be one of these: ${types}.`,
   tooBig: (name: string, max: string) => `${name} must be ${max} or smaller.`,
+  /** Writes a number of bytes. */
+  size: (n: number) => n >= MB ? `${(n / MB).toFixed(1)} MB` : `${Math.max(1, Math.round(n / 1024))} KB`,
   emptyFile: (name: string) => `${name} is empty.`,
   saidDone: (name: string) => `${name} uploaded.`,
   saidFailed: (name: string) => `${name} did not upload.`,
@@ -79,7 +80,7 @@ export function FileUpload({ title, rules, upload, onRemove, types = [], maxSize
     for (const file of files) {
       const problem = rows.length + add.length >= maxFiles ? t.tooMany(maxFiles)
         : types.length && !types.some(x => file.name.toLowerCase().endsWith(x.toLowerCase())) ? t.wrongType(file.name, types.map(x => x.replace('.', '').toUpperCase()).join(', '))
-        : file.size > maxSize ? t.tooBig(file.name, size(maxSize))
+        : file.size > maxSize ? t.tooBig(file.name, t.size(maxSize))
         : !file.size ? t.emptyFile(file.name) : '';
       if (problem) wrong = problem;
       else add.push({ id: next.current++, file, sent: 0, state: 'sending', stop: new AbortController() });
@@ -118,11 +119,11 @@ export function FileUpload({ title, rules, upload, onRemove, types = [], maxSize
       <p className="er" role="alert">{error}</p>
       <ul aria-label={t.list} hidden={!rows.length}>
         {rows.map(r => {
-          const name = r.file.name, all = size(r.file.size), out = r.state === 'sending' ? t.cancel : t.remove;
+          const name = r.file.name, all = t.size(r.file.size), out = r.state === 'sending' ? t.cancel : t.remove;
           return (
             <li key={r.id} className={r.state === 'failed' ? 'fail' : undefined}>
               <b title={name}>{name}</b>
-              <small>{r.state === 'done' ? t.uploaded(all) : r.state === 'failed' ? t.stopped : t.progress(size(r.sent), all)}</small>
+              <small>{r.state === 'done' ? t.uploaded(all) : r.state === 'failed' ? t.stopped : t.progress(t.size(r.sent), all)}</small>
               <div>
                 {r.state === 'failed' && <button type="button" aria-label={`${t.retry} ${name}`} onClick={e => retry(r, e.currentTarget.parentElement)}>{t.retry}</button>}
                 <button type="button" className="out" aria-label={`${out} ${name}`} onClick={() => remove(r)}>{out}</button>

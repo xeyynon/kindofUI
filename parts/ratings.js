@@ -35,6 +35,10 @@ const css = `
 .s-rate .stars button { border: 0; background: none; font-size: 28px; line-height: 1; color: #d1d5db; padding: 0 2px; transition: transform .1s; }
 .s-rate .stars button.on { color: #f59e0b; }
 .s-rate .stars button:hover { transform: scale(1.15); }
+/* people who ask for less motion get none */
+@media (prefers-reduced-motion:reduce) {
+  .s-rate, .s-rate *, .s-rate *::before, .s-rate *::after { animation: none !important; transition: none !important; }
+}
 `;
 
 // The script of the pattern, the same as on its page. Here, "document" is only this copy.

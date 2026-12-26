@@ -32,7 +32,7 @@ export type MediaPlayerProps = Omit<ComponentProps<'div'>, 'title' | 'children'>
 export function MediaPlayer({ src, title, note, length = 0, parts = [], speeds = [0.75, 1, 1.5], step = 5, texts, className = '', ...rest }: MediaPlayerProps) {
   const t = { ...TEXTS, ...texts }, sound = useRef<HTMLAudioElement>(null);
   const [time, setTime] = useState(0), [read, setRead] = useState(0), [playing, setPlaying] = useState(false), [muted, setMuted] = useState(false), [said, setSaid] = useState('');
-  const all = Math.floor(read || length), now = Math.min(all, Math.floor(time)), part = now > 0 || playing ? parts.findLastIndex(p => p.at <= now) : -1;
+  const all = Math.floor(read || length), now = Math.min(all, Math.floor(time)), part = now > 0 || playing ? parts.map(p => p.at <= now).lastIndexOf(true) : -1;
 
   // The file can be ready before React listens.
   useEffect(() => { const s = sound.current; setRead(s && Number.isFinite(s.duration) ? s.duration : 0); setTime(s?.currentTime ?? 0); }, [src]);

@@ -75,6 +75,10 @@ const css = `
 @keyframes shim {
   from{transform:translateX(-100%)}to{transform:translateX(100%)}
 }
+/* people who ask for less motion get none */
+@media (prefers-reduced-motion:reduce) {
+  .s-aisc, .s-aisc *, .s-aisc *::before, .s-aisc *::after { animation: none !important; transition: none !important; }
+}
 `;
 
 // The script of the pattern, the same as on its page. Here, "document" is only this copy.

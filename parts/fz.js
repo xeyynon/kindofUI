@@ -34,6 +34,7 @@ const css = `
 .s-fz { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; padding: 14px; }
 .s-fz .pg { position: relative; padding: 10px; display: grid; gap: 7px; align-content: start; }
 .s-fz .pg svg { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
+.s-fz svg:dir(rtl) { transform: scaleX(-1); }
 .s-fz .lbl { font: 700 11px var(--mono); margin-bottom: 2px; }
 `;
 

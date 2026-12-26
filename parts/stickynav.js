@@ -41,9 +41,13 @@ const css = `
 .s-sticky .hd span { display: flex; gap: 12px; color: #555; }
 .s-sticky .hd b { font-family: var(--display); font-size: 15px; }
 .s-sticky .body { padding: 14px; display: grid; gap: 9px; }
-.s-sticky .skip { position: absolute; left: 8px; top: 6px; z-index: 2; padding: 6px 10px; border-radius: 6px; background: #1f2430; color: #fff; font-size: 12px; text-decoration: none; transform: translateY(-200%); transition: none; }
+.s-sticky .skip { position: absolute; inset-inline-start: 8px; top: 6px; z-index: 2; padding: 6px 10px; border-radius: 6px; background: #1f2430; color: #fff; font-size: 12px; text-decoration: none; transform: translateY(-200%); transition: none; }
 .s-sticky .skip:focus { transform: none; }
 .s-sticky .body:focus { outline: none; }
+/* people who ask for less motion get none */
+@media (prefers-reduced-motion:reduce) {
+  .s-sticky, .s-sticky *, .s-sticky *::before, .s-sticky *::after { animation: none !important; transition: none !important; }
+}
 `;
 
 // The script of the pattern, the same as on its page. Here, "document" is only this copy.

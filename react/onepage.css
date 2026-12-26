@@ -1,0 +1,21 @@
+/* One-page site, from kindofui: https://kindofui.vercel.app/patterns/onepage
+   SPDX-License-Identifier: MIT-0 */
+.kui-onepage { --body: "Figtree",system-ui,sans-serif; position: relative; font: 15px/1.55 system-ui, sans-serif; color-scheme: light; background: #fff; color: #1f2430; font-size: 13px; overflow-wrap: anywhere; display: grid; height: 290px; grid-template-rows: auto minmax(0, 1fr); }
+/* fonts used (all on Google Fonts): Figtree */
+.kui-onepage, .kui-onepage *, .kui-onepage *::before, .kui-onepage *::after { box-sizing: border-box; }
+.kui-onepage .tp { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0 12px; padding: 4px 14px; border-bottom: 1px solid #ddd5cb; }
+.kui-onepage nav { display: flex; flex-wrap: wrap; gap: 0 12px; }
+.kui-onepage nav a { display: flex; align-items: center; min-height: 36px; border-bottom: 2px solid transparent; color: #4d463d; text-decoration: none; }
+.kui-onepage nav a:hover { text-decoration: underline; }
+.kui-onepage nav [aria-current] { border-color: #9a3d1c; color: #1f2430; font-weight: 600; }
+.kui-onepage .sc { position: relative; overflow: hidden auto; }
+.kui-onepage .sc:focus-visible { outline-offset: -3px; }
+.kui-onepage .in { display: grid; align-content: center; min-height: 170px; padding: 20px; background: #efe5d8; }
+.kui-onepage .in .ti { font: 700 24px/1.15 var(--body); }
+.kui-onepage .sc p { margin: 7px 0 0; }
+.kui-onepage section { min-height: 180px; padding: 20px; border-top: 1px solid #ddd5cb; outline-offset: -3px; }
+.kui-onepage section:last-child { min-height: 100%; }
+.kui-onepage section .ti { font-size: 18px; font-family: inherit; font-weight: 700; line-height: inherit; }
+.kui-onepage .ti { margin: 0; }
+.kui-onepage a:focus-visible, .kui-onepage .sc:focus-visible, .kui-onepage section:focus-visible { outline: 2px solid #1d4ed8; }
+.kui-onepage a:focus-visible { outline-offset: 1px; }

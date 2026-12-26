@@ -43,9 +43,11 @@ export type RatingInputProps = Omit<ComponentProps<'div'>, 'defaultValue' | 'chi
   message?: ReactNode;
   /** The name of the group of stars, for a screen reader. */
   groupLabel?: string;
+  /** The name of each star, for a screen reader. */
+  starLabel?: (stars: number) => string;
 };
 
-export function RatingInput({ label, value, defaultValue = 0, onValueChange, message, groupLabel = 'Your rating', className = '', ...rest }: RatingInputProps) {
+export function RatingInput({ label, value, defaultValue = 0, onValueChange, message, groupLabel = 'Your rating', starLabel = n => n === 1 ? '1 star' : `${n} stars`, className = '', ...rest }: RatingInputProps) {
   const [own, setOwn] = useState(defaultValue);
   const [preview, setPreview] = useState(0);
   const now = value ?? own;
@@ -62,7 +64,7 @@ export function RatingInput({ label, value, defaultValue = 0, onValueChange, mes
         <span>{label}</span>
         <div className="stars" role="group" aria-label={groupLabel} onMouseLeave={() => setPreview(0)} onBlur={() => setPreview(0)}>
           {STARS.map(n => (
-            <button key={n} type="button" aria-label={n === 1 ? '1 star' : `${n} stars`} aria-pressed={n === now} className={n <= (preview || now) ? 'on' : undefined}
+            <button key={n} type="button" aria-label={starLabel(n)} aria-pressed={n === now} className={n <= (preview || now) ? 'on' : undefined}
               onMouseEnter={() => setPreview(n)} onFocus={() => setPreview(n)} onClick={() => pick(n)}>★</button>
           ))}
         </div>

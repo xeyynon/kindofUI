@@ -2,5 +2,6 @@
 .kui-pulltorefresh .ind { transition: transform .25s; }
 .kui-pulltorefresh .lst { transition: transform .25s; }
 @media (prefers-reduced-motion:reduce) {
+  .kui-pulltorefresh, .kui-pulltorefresh *, .kui-pulltorefresh::before, .kui-pulltorefresh *::before, .kui-pulltorefresh *::after { transition: none !important; }
   .kui-pulltorefresh .ind.go .spin { animation: none; }
 }

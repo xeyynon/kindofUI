@@ -94,24 +94,32 @@ body{margin:0;background:var(--k-bg);color:var(--k-fg);font:400 16px/1.6 Figtree
 </style>
 <style>
 /* the tag styles of your page do not change this demo */
-.s-gest :where(b, i, figure, figcaption) { all: revert; }
+.s-gest :where(input, label, b, i, figure, figcaption) { all: revert; }
 /* base styles the site gives every demo (scoped to this demo) */
 .s-gest, .s-gest *, .s-gest *::before, .s-gest *::after { box-sizing: border-box; }
 .s-gest { position: relative; height: 290px; border-bottom: 1px solid transparent; overflow: hidden auto; overflow-wrap: break-word; font: 15px/1.55 system-ui, sans-serif; color: #1f2430; color-scheme: light; }
 .s-gest button { font: inherit; cursor: pointer; }
+.ln { height: 6px; border-radius: 3px; background: #d6dbe4; }
 .s-gest { background: #fff; color: #1f2430; display: grid; grid-template-columns: 1fr 1fr; gap: 10px; padding: 14px; font-size: 10.5px; }
 .s-gest figure { margin: 0; display: grid; justify-items: center; align-content: center; gap: 8px; text-align: center; background: #f7f8fa; border-radius: 8px; padding: 8px; }
 .s-gest figcaption { display: grid; color: #666; }
 .s-gest figcaption b { color: #1f2430; font-size: 11px; }
-.s-gest .px { display: flex; gap: 20px; }
+.s-gest .px { display: flex; gap: var(--gap,20px); }
 .s-gest .px span { display: grid; grid-template-columns: repeat(2,10px); gap: 4px; }
 .s-gest .px i,.s-gest .cr i { width: 10px; height: 10px; border-radius: 50%; background: #3557e0; }
 .s-gest .sim { display: grid; grid-template-columns: repeat(4,10px); gap: 6px; }
 .s-gest .sim i { width: 10px; height: 10px; border-radius: 50%; background: #cbd5e1; }
 .s-gest .sim i:nth-child(2n) { background: #f59e0b; border-radius: 2px; }
-.s-gest .cl { width: 42px; height: 42px; border-radius: 50%; border: 5px dashed #3557e0; }
+.s-gest .cl { width: 42px; height: 42px; border-radius: 50%; background: repeating-conic-gradient(from -11deg,#3557e0 0 var(--ln,21.6deg),transparent 0 36deg); -webkit-mask: radial-gradient(closest-side,transparent 75%,#000 calc(75% + .5px)); mask: radial-gradient(closest-side,transparent 75%,#000 calc(75% + .5px)); }
 .s-gest .cr { display: grid; grid-template-columns: repeat(4,10px); gap: 8px; position: relative; }
 .s-gest .cr::before { content: ""; position: absolute; left: -5px; top: -5px; width: 38px; height: 20px; border: 1.5px solid #3557e0; border-radius: 6px; }
+.s-gest input[type=range] { width: min(100%,130px); height: 24px; margin: -4px 0 0; accent-color: #3557e0; }
+.s-gest label { display: flex; gap: 5px; align-items: center; min-height: 24px; margin-top: -4px; cursor: pointer; }
+.s-gest label input { width: 14px; height: 14px; margin: 0; accent-color: #3557e0; }
+.s-gest .sim.same i { background: #cbd5e1; border-radius: 50%; }
+.s-gest .cr.no::before { display: none; }
+.s-gest :focus-visible { outline: 2px solid #1d4ed8; outline-offset: 2px; }
+
 </style>
 <style>
 /* ---------- Break it: the bar under the open demo, in the look of the State menu (src/js/30-break-it.js) ---------- */
@@ -148,10 +156,10 @@ body{margin:0;background:var(--k-bg);color:var(--k-fg);font:400 16px/1.6 Figtree
 <p class="k-lead">The eye groups things by closeness, by similar looks and by shared containers. It also fills gaps to see whole shapes. Use these principles to group content without extra lines.</p>
 <div class="k-demo" role="group" aria-label="Live demo: Gestalt principles">
 <div class="stage s-gest">
-    <figure><div class="px"><span><i></i><i></i><i></i><i></i></span><span><i></i><i></i><i></i><i></i></span></div><figcaption><b>Proximity</b>Close items read as a group</figcaption></figure>
-    <figure><div class="sim"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div><figcaption><b>Similarity</b>Same look = same kind</figcaption></figure>
-    <figure><div class="cl"></div><figcaption><b>Closure</b>We see a full circle</figcaption></figure>
-    <figure><div class="cr"><i></i><i></i><i></i><i></i></div><figcaption><b>Common region</b>A shared box groups items</figcaption></figure>
+    <figure><div class="px"><span><i></i><i></i><i></i><i></i></span><span><i></i><i></i><i></i><i></i></span></div><figcaption><b>Proximity</b><span role="status">Close items read as a group</span></figcaption><input type="range" class="gap" min="4" max="44" step="4" value="20" aria-label="Space between the groups"></figure>
+    <figure><div class="sim"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div><figcaption><b>Similarity</b><span role="status">Same look = same kind</span></figcaption><label><input type="checkbox" class="one">All alike</label></figure>
+    <figure><div class="cl"></div><figcaption><b>Closure</b><span role="status">We see a full circle</span></figcaption><input type="range" class="ln" min="10" max="100" step="10" value="60" aria-label="Part of the line that is drawn"></figure>
+    <figure><div class="cr"><i></i><i></i><i></i><i></i></div><figcaption><b>Common region</b><span role="status">A shared box groups items</span></figcaption><label><input type="checkbox" class="bx1" checked="">Show the box</label></figure>
   </div>
 
 </div>
@@ -162,8 +170,19 @@ body{margin:0;background:var(--k-bg);color:var(--k-fg);font:400 16px/1.6 Figtree
 <div><dt>Use something else when</dt><dd><ul><li>One item must stand out from its group: <a href="/patterns/vonrestorff">Von Restorff effect</a></li><li>People compare numbers across columns: <a href="/patterns/datatable">Sortable data table</a></li></ul></dd></div>
 <div><dt>Make it work for everyone</dt><dd><ul><li>A group that people see must also be a group in the code: a list, a heading or a fieldset. WCAG 2.2, Info and Relationships (1.3.1). The demo does not do this yet.</li></ul></dd></div>
 <div><dt>Based on</dt><dd>Max Wertheimer, 1923, laws of perceptual grouping; Stephen Palmer, 1992, Common region.</dd></div>
-<div><dt>Browser support</dt><dd>Works in all major browsers (Baseline Widely available). Browsers support every web feature that the site found in this code.</dd></div>
+<div><dt>Browser support</dt><dd>accent-color is not in every major browser yet (web-features). Keep a fallback.</dd></div>
 </dl>
+<section class="k-keys" aria-labelledby="k-keys">
+<h2 class="k-h" id="k-keys">Keys, tested</h2>
+<dl>
+<div><dt><kbd>Right Arrow</kbd> or <kbd>Up Arrow</kbd></dt><dd>Makes the value one step higher.</dd></div>
+<div><dt><kbd>Left Arrow</kbd> or <kbd>Down Arrow</kbd></dt><dd>Makes the value one step lower.</dd></div>
+<div><dt><kbd>Home</kbd></dt><dd>Goes to the smallest allowed value.</dd></div>
+<div><dt><kbd>End</kbd></dt><dd>Goes to the largest allowed value.</dd></div>
+<div><dt><kbd>Space</kbd></dt><dd>Ticks the box. The same key clears it.</dd></div>
+</dl>
+<p>Real key presses in Chromium 158 on Windows, 25 December 2026. Not tested: other browsers and screen readers. W3C guide: <a href="https://www.w3.org/WAI/ARIA/apg/patterns/slider/">Slider</a>, <a href="https://www.w3.org/WAI/ARIA/apg/patterns/checkbox/">Checkbox</a>.</p>
+</section>
 <h2 class="k-h">Prompt for an AI assistant</h2>
 <div class="k-code"><div class="k-ch"><h3>Prompt</h3><button type="button" class="k-btn" data-k-copy aria-label="Copy Prompt">Copy</button></div><pre tabindex="0" role="region" aria-label="Prompt" class="k-wrap"><code>Review my UI against Gestalt principles.
 
@@ -177,7 +196,7 @@ Use something else when:
 Make it work for everyone:
 - A group that people see must also be a group in the code: a list, a heading or a fieldset. WCAG 2.2, Info and Relationships (1.3.1). The demo does not do this yet.
 Based on: Max Wertheimer, 1923, laws of perceptual grouping; Stephen Palmer, 1992, Common region
-Browser support: Works in all major browsers (Baseline Widely available). Browsers support every web feature that the site found in this code.
+Browser support: accent-color is not in every major browser yet (web-features). Keep a fallback.
 
 For each screen or component I share:
 1. Point to each exact place where it breaks this law. Say why it matters to the user.
@@ -185,35 +204,63 @@ For each screen or component I share:
 3. When I tell you, apply the fixes in code. Keep my existing styles.
 4. Tell me how to check the result, for example with a quick user test or a measurement.
 
-The kindofui code below is a small working demo of the law.</code></pre></div>
+The kindofui code below is a small working demo of the law.
+
+Must do with the keyboard:
+- Right Arrow or Up Arrow: Makes the value one step higher.
+- Left Arrow or Down Arrow: Makes the value one step lower.
+- Home: Goes to the smallest allowed value.
+- End: Goes to the largest allowed value.
+- Space: Ticks the box. The same key clears it.
+Real key presses in Chromium 158 on Windows, 25 December 2026. Not tested: other browsers and screen readers.</code></pre></div>
 <h2 class="k-h">Code</h2>
 <fieldset class="k-pick" id="k-pick" hidden><legend>Code for</legend><label><input type="radio" name="k-fw" value="HTML" checked><span>HTML</span></label><label><input type="radio" name="k-fw" value="React"><span>React</span></label><label><input type="radio" name="k-fw" value="Vue"><span>Vue</span></label></fieldset>
 <div data-k-fw="HTML">
 <div class="k-code"><div class="k-ch"><h3>HTML</h3><button type="button" class="k-btn" data-k-copy aria-label="Copy HTML">Copy</button></div><pre tabindex="0" role="region" aria-label="HTML"><code>&lt;div class=&quot;stage s-gest&quot;&gt;
-    &lt;figure&gt;&lt;div class=&quot;px&quot;&gt;&lt;span&gt;&lt;i&gt;&lt;/i&gt;&lt;i&gt;&lt;/i&gt;&lt;i&gt;&lt;/i&gt;&lt;i&gt;&lt;/i&gt;&lt;/span&gt;&lt;span&gt;&lt;i&gt;&lt;/i&gt;&lt;i&gt;&lt;/i&gt;&lt;i&gt;&lt;/i&gt;&lt;i&gt;&lt;/i&gt;&lt;/span&gt;&lt;/div&gt;&lt;figcaption&gt;&lt;b&gt;Proximity&lt;/b&gt;Close items read as a group&lt;/figcaption&gt;&lt;/figure&gt;
-    &lt;figure&gt;&lt;div class=&quot;sim&quot;&gt;&lt;i&gt;&lt;/i&gt;&lt;i&gt;&lt;/i&gt;&lt;i&gt;&lt;/i&gt;&lt;i&gt;&lt;/i&gt;&lt;i&gt;&lt;/i&gt;&lt;i&gt;&lt;/i&gt;&lt;i&gt;&lt;/i&gt;&lt;i&gt;&lt;/i&gt;&lt;/div&gt;&lt;figcaption&gt;&lt;b&gt;Similarity&lt;/b&gt;Same look = same kind&lt;/figcaption&gt;&lt;/figure&gt;
-    &lt;figure&gt;&lt;div class=&quot;cl&quot;&gt;&lt;/div&gt;&lt;figcaption&gt;&lt;b&gt;Closure&lt;/b&gt;We see a full circle&lt;/figcaption&gt;&lt;/figure&gt;
-    &lt;figure&gt;&lt;div class=&quot;cr&quot;&gt;&lt;i&gt;&lt;/i&gt;&lt;i&gt;&lt;/i&gt;&lt;i&gt;&lt;/i&gt;&lt;i&gt;&lt;/i&gt;&lt;/div&gt;&lt;figcaption&gt;&lt;b&gt;Common region&lt;/b&gt;A shared box groups items&lt;/figcaption&gt;&lt;/figure&gt;
+    &lt;figure&gt;&lt;div class=&quot;px&quot;&gt;&lt;span&gt;&lt;i&gt;&lt;/i&gt;&lt;i&gt;&lt;/i&gt;&lt;i&gt;&lt;/i&gt;&lt;i&gt;&lt;/i&gt;&lt;/span&gt;&lt;span&gt;&lt;i&gt;&lt;/i&gt;&lt;i&gt;&lt;/i&gt;&lt;i&gt;&lt;/i&gt;&lt;i&gt;&lt;/i&gt;&lt;/span&gt;&lt;/div&gt;&lt;figcaption&gt;&lt;b&gt;Proximity&lt;/b&gt;&lt;span role=&quot;status&quot;&gt;Close items read as a group&lt;/span&gt;&lt;/figcaption&gt;&lt;input type=&quot;range&quot; class=&quot;gap&quot; min=&quot;4&quot; max=&quot;44&quot; step=&quot;4&quot; value=&quot;20&quot; aria-label=&quot;Space between the groups&quot;&gt;&lt;/figure&gt;
+    &lt;figure&gt;&lt;div class=&quot;sim&quot;&gt;&lt;i&gt;&lt;/i&gt;&lt;i&gt;&lt;/i&gt;&lt;i&gt;&lt;/i&gt;&lt;i&gt;&lt;/i&gt;&lt;i&gt;&lt;/i&gt;&lt;i&gt;&lt;/i&gt;&lt;i&gt;&lt;/i&gt;&lt;i&gt;&lt;/i&gt;&lt;/div&gt;&lt;figcaption&gt;&lt;b&gt;Similarity&lt;/b&gt;&lt;span role=&quot;status&quot;&gt;Same look = same kind&lt;/span&gt;&lt;/figcaption&gt;&lt;label&gt;&lt;input type=&quot;checkbox&quot; class=&quot;one&quot;&gt;All alike&lt;/label&gt;&lt;/figure&gt;
+    &lt;figure&gt;&lt;div class=&quot;cl&quot;&gt;&lt;/div&gt;&lt;figcaption&gt;&lt;b&gt;Closure&lt;/b&gt;&lt;span role=&quot;status&quot;&gt;We see a full circle&lt;/span&gt;&lt;/figcaption&gt;&lt;input type=&quot;range&quot; class=&quot;ln&quot; min=&quot;10&quot; max=&quot;100&quot; step=&quot;10&quot; value=&quot;60&quot; aria-label=&quot;Part of the line that is drawn&quot;&gt;&lt;/figure&gt;
+    &lt;figure&gt;&lt;div class=&quot;cr&quot;&gt;&lt;i&gt;&lt;/i&gt;&lt;i&gt;&lt;/i&gt;&lt;i&gt;&lt;/i&gt;&lt;i&gt;&lt;/i&gt;&lt;/div&gt;&lt;figcaption&gt;&lt;b&gt;Common region&lt;/b&gt;&lt;span role=&quot;status&quot;&gt;A shared box groups items&lt;/span&gt;&lt;/figcaption&gt;&lt;label&gt;&lt;input type=&quot;checkbox&quot; class=&quot;bx1&quot; checked=&quot;&quot;&gt;Show the box&lt;/label&gt;&lt;/figure&gt;
   &lt;/div&gt;</code></pre></div>
 <div class="k-code"><div class="k-ch"><h3>CSS</h3><button type="button" class="k-btn" data-k-copy aria-label="Copy CSS">Copy</button></div><pre tabindex="0" role="region" aria-label="CSS"><code>/* the tag styles of your page do not change this demo */
-.s-gest :where(b, i, figure, figcaption) { all: revert; }
+.s-gest :where(input, label, b, i, figure, figcaption) { all: revert; }
 /* base styles the site gives every demo (scoped to this demo) */
 .s-gest, .s-gest *, .s-gest *::before, .s-gest *::after { box-sizing: border-box; }
 .s-gest { position: relative; height: 290px; border-bottom: 1px solid transparent; overflow: hidden auto; overflow-wrap: break-word; font: 15px/1.55 system-ui, sans-serif; color: #1f2430; color-scheme: light; }
 .s-gest button { font: inherit; cursor: pointer; }
+.ln { height: 6px; border-radius: 3px; background: #d6dbe4; }
 .s-gest { background: #fff; color: #1f2430; display: grid; grid-template-columns: 1fr 1fr; gap: 10px; padding: 14px; font-size: 10.5px; }
 .s-gest figure { margin: 0; display: grid; justify-items: center; align-content: center; gap: 8px; text-align: center; background: #f7f8fa; border-radius: 8px; padding: 8px; }
 .s-gest figcaption { display: grid; color: #666; }
 .s-gest figcaption b { color: #1f2430; font-size: 11px; }
-.s-gest .px { display: flex; gap: 20px; }
+.s-gest .px { display: flex; gap: var(--gap,20px); }
 .s-gest .px span { display: grid; grid-template-columns: repeat(2,10px); gap: 4px; }
 .s-gest .px i,.s-gest .cr i { width: 10px; height: 10px; border-radius: 50%; background: #3557e0; }
 .s-gest .sim { display: grid; grid-template-columns: repeat(4,10px); gap: 6px; }
 .s-gest .sim i { width: 10px; height: 10px; border-radius: 50%; background: #cbd5e1; }
 .s-gest .sim i:nth-child(2n) { background: #f59e0b; border-radius: 2px; }
-.s-gest .cl { width: 42px; height: 42px; border-radius: 50%; border: 5px dashed #3557e0; }
+.s-gest .cl { width: 42px; height: 42px; border-radius: 50%; background: repeating-conic-gradient(from -11deg,#3557e0 0 var(--ln,21.6deg),transparent 0 36deg); -webkit-mask: radial-gradient(closest-side,transparent 75%,#000 calc(75% + .5px)); mask: radial-gradient(closest-side,transparent 75%,#000 calc(75% + .5px)); }
 .s-gest .cr { display: grid; grid-template-columns: repeat(4,10px); gap: 8px; position: relative; }
-.s-gest .cr::before { content: &quot;&quot;; position: absolute; left: -5px; top: -5px; width: 38px; height: 20px; border: 1.5px solid #3557e0; border-radius: 6px; }</code></pre></div>
+.s-gest .cr::before { content: &quot;&quot;; position: absolute; left: -5px; top: -5px; width: 38px; height: 20px; border: 1.5px solid #3557e0; border-radius: 6px; }
+.s-gest input[type=range] { width: min(100%,130px); height: 24px; margin: -4px 0 0; accent-color: #3557e0; }
+.s-gest label { display: flex; gap: 5px; align-items: center; min-height: 24px; margin-top: -4px; cursor: pointer; }
+.s-gest label input { width: 14px; height: 14px; margin: 0; accent-color: #3557e0; }
+.s-gest .sim.same i { background: #cbd5e1; border-radius: 50%; }
+.s-gest .cr.no::before { display: none; }
+.s-gest :focus-visible { outline: 2px solid #1d4ed8; outline-offset: 2px; }</code></pre></div>
+<div class="k-code"><div class="k-ch"><h3>JavaScript</h3><button type="button" class="k-btn" data-k-copy aria-label="Copy JavaScript">Copy</button></div><pre tabindex="0" role="region" aria-label="JavaScript"><code>document.querySelectorAll('.s-gest:not([data-started])').forEach(demo =&gt; {
+  demo.dataset.started = '';
+  const $ = (s, r = demo) =&gt; r.querySelector(s), $$ = (s, r = demo) =&gt; [...r.querySelectorAll(s)];
+
+  // grouping: change the space, the look, the line and the box, and see when the groups go away
+  (() =&gt; { const s = demo; const say = (e, t) =&gt; { $('[role=status]', e.closest('figure')).textContent = t; };
+    const gap = $('.gap', s), ln = $('.ln', s);
+    gap.addEventListener('input', () =&gt; { const v = +gap.value; $('.px', s).style.setProperty('--gap', v + 'px'); gap.setAttribute('aria-valuetext', v + ' pixels'); say(gap, v === 4 ? 'Equal space: one block of 8' : v + ' px between, 4 px inside'); });
+    ln.addEventListener('input', () =&gt; { const v = +ln.value; $('.cl', s).style.setProperty('--ln', (v * .36).toFixed(1) + 'deg'); ln.setAttribute('aria-valuetext', v + '%'); say(ln, v === 100 ? 'The full line' : v + '% drawn. Still a circle?'); });
+    $('.one', s).addEventListener('change', e =&gt; { $('.sim', s).classList.toggle('same', e.target.checked); say(e.target, e.target.checked ? 'One look = one kind' : 'Same look = same kind'); });
+    $('.bx1', s).addEventListener('change', e =&gt; { $('.cr', s).classList.toggle('no', !e.target.checked); say(e.target, e.target.checked ? 'A shared box groups items' : 'No box: four dots in a row'); });
+  })();
+});</code></pre></div>
 </div>
 <div data-k-fw="React" hidden>
 <p>An element makes no sense for this card. The demo explains an idea and is not a part for your app. Use the prompt, or read the code in the HTML choice.</p>
@@ -234,11 +281,26 @@ The kindofui code below is a small working demo of the law.</code></pre></div>
 <div id="k-say" role="status" style="position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)"></div>
 </div>
 <script>
+document.querySelectorAll('.s-gest:not([data-started])').forEach(demo => {
+  demo.dataset.started = '';
+  const $ = (s, r = demo) => r.querySelector(s), $$ = (s, r = demo) => [...r.querySelectorAll(s)];
+
+  // grouping: change the space, the look, the line and the box, and see when the groups go away
+  (() => { const s = demo; const say = (e, t) => { $('[role=status]', e.closest('figure')).textContent = t; };
+    const gap = $('.gap', s), ln = $('.ln', s);
+    gap.addEventListener('input', () => { const v = +gap.value; $('.px', s).style.setProperty('--gap', v + 'px'); gap.setAttribute('aria-valuetext', v + ' pixels'); say(gap, v === 4 ? 'Equal space: one block of 8' : v + ' px between, 4 px inside'); });
+    ln.addEventListener('input', () => { const v = +ln.value; $('.cl', s).style.setProperty('--ln', (v * .36).toFixed(1) + 'deg'); ln.setAttribute('aria-valuetext', v + '%'); say(ln, v === 100 ? 'The full line' : v + '% drawn. Still a circle?'); });
+    $('.one', s).addEventListener('change', e => { $('.sim', s).classList.toggle('same', e.target.checked); say(e.target, e.target.checked ? 'One look = one kind' : 'Same look = same kind'); });
+    $('.bx1', s).addEventListener('change', e => { $('.cr', s).classList.toggle('no', !e.target.checked); say(e.target, e.target.checked ? 'A shared box groups items' : 'No box: four dots in a row'); });
+  })();
+});
+</script>
+<script>
 (() => {
 /* ---------- Break it, the button: only the open card and the pattern page have it. The first press loads the tool (src/break/break-it.js) ---------- */
 /* stands under the demo, in one bar with the State menu. code() gives the html, css and js that visitors copy. Returns a switch: true puts the bar in, false takes it out */
 function breakBar(stage, id, code) {
-  if (/^(kinetic|genz)$/.test(id)) return () => {};   /* a moving band of words and a collage: nothing to press, and their words run over the edges on purpose */
+  if (/^(kinetic|genz)$/.test(id)) return () => {};   /* a moving band of words, with nothing to press, and a collage with one button. Their words run over the edges on purpose */
   const root = document.createElement('div'); root.className = 'brk'; root.innerHTML = '<div class="brk-bar"><button type="button" class="brk-open" aria-expanded="false">Break it</button></div><p class="brk-say" role="status">Put this demo under stress. The result is measured here, in your browser.</p>';
   const open = root.querySelector('button'), line = root.querySelector('p'); let tool = null, menu = null;
   const load = () => window.kuiBreakIt ? 0 : new Promise((ok, no) => { const s = document.createElement('script'); s.src = '/patterns/break-it.js'; s.onload = ok; s.onerror = () => { s.remove(); no(); }; document.head.append(s); });

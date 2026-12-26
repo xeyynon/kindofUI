@@ -421,11 +421,17 @@ export type ChatProps = Omit&lt;ComponentProps&lt;'div'&gt;, 'title' | 'children
   /** Buttons under the last message. A press sends the text of the button. A double click sends it once. */
   quickReplies?: readonly string[];
   placeholder?: string;
+  /** The button that sends the message. */
+  sendLabel?: ReactNode;
+  /** The name of the text field, for a screen reader. */
+  fieldLabel?: string;
+  /** The name of the list of messages, for a screen reader. */
+  logLabel?: string;
   /** Hidden words before each message that say who wrote it. The eye sees the side and the colour. */
   names?: { me: string; other: string };
 };
 
-export function Chat({ title, messages, onSend, quickReplies = [], placeholder = 'Type a message', names = { me: 'You', other: 'Other person' }, className = '', ...rest }: ChatProps) {
+export function Chat({ title, messages, onSend, quickReplies = [], placeholder = 'Type a message', sendLabel = 'Send', fieldLabel = 'Message', logLabel = 'Messages', names = { me: 'You', other: 'Other person' }, className = '', ...rest }: ChatProps) {
   const [text, setText] = useState('');
   const log = useRef&lt;HTMLDivElement&gt;(null);
 
@@ -435,13 +441,13 @@ export function Chat({ title, messages, onSend, quickReplies = [], placeholder =
   return (
     &lt;div {...rest} className={`kui-chat ${className}`.trim()}&gt;
       &lt;div className=&quot;hd&quot;&gt;&lt;i aria-hidden=&quot;true&quot; /&gt;{title}&lt;/div&gt;
-      &lt;div ref={log} className=&quot;log&quot; role=&quot;log&quot; aria-label=&quot;Messages&quot; tabIndex={0}&gt;
+      &lt;div ref={log} className=&quot;log&quot; role=&quot;log&quot; aria-label={logLabel} tabIndex={0}&gt;
         {messages.map(m =&gt; &lt;div key={m.id} className={m.from === 'me' ? 'm u' : 'm b'}&gt;&lt;span className=&quot;vh&quot;&gt;{names[m.from]}: &lt;/span&gt;{m.text}&lt;/div&gt;)}
         {quickReplies.length &gt; 0 &amp;&amp; &lt;div className=&quot;qr&quot;&gt;{quickReplies.map(q =&gt; &lt;button key={q} type=&quot;button&quot; onClick={e =&gt; { if (e.detail &lt; 2) onSend(q); }}&gt;{q}&lt;/button&gt;)}&lt;/div&gt;}
       &lt;/div&gt;
       &lt;form onSubmit={e =&gt; { e.preventDefault(); if (text.trim()) { onSend(text.trim()); setText(''); } }}&gt;
-        &lt;input value={text} onChange={e =&gt; setText(e.target.value)} placeholder={placeholder} aria-label=&quot;Message&quot; autoComplete=&quot;off&quot; /&gt;
-        &lt;button type=&quot;submit&quot;&gt;Send&lt;/button&gt;
+        &lt;input value={text} onChange={e =&gt; setText(e.target.value)} placeholder={placeholder} aria-label={fieldLabel} autoComplete=&quot;off&quot; /&gt;
+        &lt;button type=&quot;submit&quot;&gt;{sendLabel}&lt;/button&gt;
       &lt;/form&gt;
     &lt;/div&gt;
   );
@@ -570,7 +576,7 @@ stateMenu(document.querySelector('.s-chat'), states);
 /* ---------- Break it, the button: only the open card and the pattern page have it. The first press loads the tool (src/break/break-it.js) ---------- */
 /* stands under the demo, in one bar with the State menu. code() gives the html, css and js that visitors copy. Returns a switch: true puts the bar in, false takes it out */
 function breakBar(stage, id, code) {
-  if (/^(kinetic|genz)$/.test(id)) return () => {};   /* a moving band of words and a collage: nothing to press, and their words run over the edges on purpose */
+  if (/^(kinetic|genz)$/.test(id)) return () => {};   /* a moving band of words, with nothing to press, and a collage with one button. Their words run over the edges on purpose */
   const root = document.createElement('div'); root.className = 'brk'; root.innerHTML = '<div class="brk-bar"><button type="button" class="brk-open" aria-expanded="false">Break it</button></div><p class="brk-say" role="status">Put this demo under stress. The result is measured here, in your browser.</p>';
   const open = root.querySelector('button'), line = root.querySelector('p'); let tool = null, menu = null;
   const load = () => window.kuiBreakIt ? 0 : new Promise((ok, no) => { const s = document.createElement('script'); s.src = '/patterns/break-it.js'; s.onload = ok; s.onerror = () => { s.remove(); no(); }; document.head.append(s); });

@@ -110,6 +110,10 @@ body{margin:0;background:var(--k-bg);color:var(--k-fg);font:400 16px/1.6 Figtree
 .s-retro .btns { display: flex; justify-content: flex-end; gap: 8px; }
 .s-retro .btns button { font: inherit; background: #c0c0c0; border: 2px solid; border-color: #fff #404040 #404040 #fff; padding: 0 14px; }
 .s-retro .btns button:active { border-color: #404040 #fff #fff #404040; }
+.s-retro .btns button { min-height: 24px; }
+.s-retro .bd { grid-template-columns: minmax(0,1fr); }
+.s-retro :focus-visible { outline: 2px solid #000; outline-offset: 2px; }
+
 </style>
 <style>
 /* ---------- Break it: the bar under the open demo, in the look of the State menu (src/js/30-break-it.js) ---------- */
@@ -147,12 +151,12 @@ body{margin:0;background:var(--k-bg);color:var(--k-fg);font:400 16px/1.6 Figtree
 <div class="k-demo" role="group" aria-label="Live demo: Retro / Y2K / pixel">
 <div class="stage s-retro">
     <div class="win">
-      <div class="tb"><span>Copying files…</span><span><b>_</b> <b>×</b></span></div>
+      <div class="tb"><span class="ti">Copying files…</span><span><b>_</b> <b>×</b></span></div>
       <div class="bd">
         <span>From 'C:\MUSIC' to 'A:\'</span>
         <div class="pb" role="progressbar" aria-label="Copying files" aria-valuemin="0" aria-valuemax="100" aria-valuenow="45"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
         <span>3 minutes remaining</span>
-        <div class="btns"><button>Cancel</button></div>
+        <div class="btns"><button type="button">Cancel</button></div>
       </div>
     </div>
   </div>
@@ -199,12 +203,12 @@ Use the kindofui reference code below for the look and behaviour. Adapt it to my
 <div data-k-fw="HTML">
 <div class="k-code"><div class="k-ch"><h3>HTML</h3><button type="button" class="k-btn" data-k-copy aria-label="Copy HTML">Copy</button></div><pre tabindex="0" role="region" aria-label="HTML"><code>&lt;div class=&quot;stage s-retro&quot;&gt;
     &lt;div class=&quot;win&quot;&gt;
-      &lt;div class=&quot;tb&quot;&gt;&lt;span&gt;Copying files…&lt;/span&gt;&lt;span&gt;&lt;b&gt;_&lt;/b&gt; &lt;b&gt;×&lt;/b&gt;&lt;/span&gt;&lt;/div&gt;
+      &lt;div class=&quot;tb&quot;&gt;&lt;span class=&quot;ti&quot;&gt;Copying files…&lt;/span&gt;&lt;span&gt;&lt;b&gt;_&lt;/b&gt; &lt;b&gt;×&lt;/b&gt;&lt;/span&gt;&lt;/div&gt;
       &lt;div class=&quot;bd&quot;&gt;
         &lt;span&gt;From 'C:\MUSIC' to 'A:\'&lt;/span&gt;
         &lt;div class=&quot;pb&quot; role=&quot;progressbar&quot; aria-label=&quot;Copying files&quot; aria-valuemin=&quot;0&quot; aria-valuemax=&quot;100&quot; aria-valuenow=&quot;45&quot;&gt;&lt;i&gt;&lt;/i&gt;&lt;i&gt;&lt;/i&gt;&lt;i&gt;&lt;/i&gt;&lt;i&gt;&lt;/i&gt;&lt;i&gt;&lt;/i&gt;&lt;i&gt;&lt;/i&gt;&lt;i&gt;&lt;/i&gt;&lt;i&gt;&lt;/i&gt;&lt;i&gt;&lt;/i&gt;&lt;i&gt;&lt;/i&gt;&lt;/div&gt;
         &lt;span&gt;3 minutes remaining&lt;/span&gt;
-        &lt;div class=&quot;btns&quot;&gt;&lt;button&gt;Cancel&lt;/button&gt;&lt;/div&gt;
+        &lt;div class=&quot;btns&quot;&gt;&lt;button type=&quot;button&quot;&gt;Cancel&lt;/button&gt;&lt;/div&gt;
       &lt;/div&gt;
     &lt;/div&gt;
   &lt;/div&gt;</code></pre></div>
@@ -224,7 +228,22 @@ Use the kindofui reference code below for the look and behaviour. Adapt it to my
 .s-retro .pb i { width: 10px; background: #000080; }
 .s-retro .btns { display: flex; justify-content: flex-end; gap: 8px; }
 .s-retro .btns button { font: inherit; background: #c0c0c0; border: 2px solid; border-color: #fff #404040 #404040 #fff; padding: 0 14px; }
-.s-retro .btns button:active { border-color: #404040 #fff #fff #404040; }</code></pre></div>
+.s-retro .btns button:active { border-color: #404040 #fff #fff #404040; }
+.s-retro .btns button { min-height: 24px; }
+.s-retro .bd { grid-template-columns: minmax(0,1fr); }
+.s-retro :focus-visible { outline: 2px solid #000; outline-offset: 2px; }</code></pre></div>
+<div class="k-code"><div class="k-ch"><h3>JavaScript</h3><button type="button" class="k-btn" data-k-copy aria-label="Copy JavaScript">Copy</button></div><pre tabindex="0" role="region" aria-label="JavaScript"><code>document.querySelectorAll('.s-retro:not([data-started])').forEach(demo =&gt; {
+  demo.dataset.started = '';
+  const $ = (s, r = demo) =&gt; r.querySelector(s), $$ = (s, r = demo) =&gt; [...r.querySelectorAll(s)];
+
+  // Retro: Cancel stops the copy, and the same button starts it again
+  (() =&gt; { const st = demo; const pb = $('.pb', st), b = $('.btns button', st), say = $('.bd &gt; span:last-of-type', st), title = $('.ti', st), FULL = 22; let timer = 0, going = true; say.setAttribute('role', 'status');
+    const fill = n =&gt; { while (pb.children.length &gt; n) pb.lastElementChild.remove(); while (pb.children.length &lt; n) pb.append(document.createElement('i')); if (pb.hasAttribute('aria-valuenow')) pb.setAttribute('aria-valuenow', Math.round(n / FULL * 100)); };
+    const stop = (name, text) =&gt; { clearInterval(timer); going = false; title.textContent = name; say.textContent = text; b.textContent = 'Copy again'; };
+    b.addEventListener('click', () =&gt; { if (going) { fill(0); return stop('Copy stopped', 'You stopped the copy.'); }
+      going = true; fill(0); title.textContent = 'Copying files…'; say.textContent = 'Copying'; b.textContent = 'Cancel'; timer = setInterval(() =&gt; { if (!st.isConnected) return clearInterval(timer); fill(pb.children.length + 1); if (pb.children.length &gt;= FULL) stop('Copy complete', 'All files are on A:\\'); }, 250); });
+  })();
+});</code></pre></div>
 </div>
 <div data-k-fw="React" hidden>
 <div class="k-code"><div class="k-ch"><h3>Install</h3><button type="button" class="k-btn" data-k-copy aria-label="Copy Install">Copy</button></div><pre tabindex="0" role="region" aria-label="Install" class="k-wrap"><code>npx shadcn add https://kindofui.vercel.app/r/react-retro.json</code></pre></div>
@@ -288,6 +307,9 @@ export function RetroProgress({ value, label }: { /** From 0 to 100. */ value: n
 .kui-retro .btns { display: flex; justify-content: flex-end; gap: 8px; }
 .kui-retro .btns button { font: inherit; background: #c0c0c0; border: 2px solid; border-color: #fff #404040 #404040 #fff; padding: 0 14px; }
 .kui-retro .btns button:active { border-color: #404040 #fff #fff #404040; }
+.kui-retro .btns button { min-height: 24px; }
+.kui-retro .bd { grid-template-columns: minmax(0,1fr); }
+.kui-retro :focus-visible { outline: 2px solid #000; outline-offset: 2px; }
 .kui-retro .tb button { display: inline-grid; place-items: center; width: 18px; height: 16px; padding: 0; background: #c0c0c0; color: #000; border: 2px solid; border-color: #fff #404040 #404040 #fff; font-size: 14px; line-height: 1; }
 .kui-retro .tb button:active { border-color: #404040 #fff #fff #404040; }
 .kui-retro .pb div { height: 100%; background: repeating-linear-gradient(90deg,#000080 0 10px,transparent 10px 12px); }</code></pre></div>
@@ -309,11 +331,25 @@ export function RetroProgress({ value, label }: { /** From 0 to 100. */ value: n
 <div id="k-say" role="status" style="position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)"></div>
 </div>
 <script>
+document.querySelectorAll('.s-retro:not([data-started])').forEach(demo => {
+  demo.dataset.started = '';
+  const $ = (s, r = demo) => r.querySelector(s), $$ = (s, r = demo) => [...r.querySelectorAll(s)];
+
+  // Retro: Cancel stops the copy, and the same button starts it again
+  (() => { const st = demo; const pb = $('.pb', st), b = $('.btns button', st), say = $('.bd > span:last-of-type', st), title = $('.ti', st), FULL = 22; let timer = 0, going = true; say.setAttribute('role', 'status');
+    const fill = n => { while (pb.children.length > n) pb.lastElementChild.remove(); while (pb.children.length < n) pb.append(document.createElement('i')); if (pb.hasAttribute('aria-valuenow')) pb.setAttribute('aria-valuenow', Math.round(n / FULL * 100)); };
+    const stop = (name, text) => { clearInterval(timer); going = false; title.textContent = name; say.textContent = text; b.textContent = 'Copy again'; };
+    b.addEventListener('click', () => { if (going) { fill(0); return stop('Copy stopped', 'You stopped the copy.'); }
+      going = true; fill(0); title.textContent = 'Copying files…'; say.textContent = 'Copying'; b.textContent = 'Cancel'; timer = setInterval(() => { if (!st.isConnected) return clearInterval(timer); fill(pb.children.length + 1); if (pb.children.length >= FULL) stop('Copy complete', 'All files are on A:\\'); }, 250); });
+  })();
+});
+</script>
+<script>
 (() => {
 /* ---------- Break it, the button: only the open card and the pattern page have it. The first press loads the tool (src/break/break-it.js) ---------- */
 /* stands under the demo, in one bar with the State menu. code() gives the html, css and js that visitors copy. Returns a switch: true puts the bar in, false takes it out */
 function breakBar(stage, id, code) {
-  if (/^(kinetic|genz)$/.test(id)) return () => {};   /* a moving band of words and a collage: nothing to press, and their words run over the edges on purpose */
+  if (/^(kinetic|genz)$/.test(id)) return () => {};   /* a moving band of words, with nothing to press, and a collage with one button. Their words run over the edges on purpose */
   const root = document.createElement('div'); root.className = 'brk'; root.innerHTML = '<div class="brk-bar"><button type="button" class="brk-open" aria-expanded="false">Break it</button></div><p class="brk-say" role="status">Put this demo under stress. The result is measured here, in your browser.</p>';
   const open = root.querySelector('button'), line = root.querySelector('p'); let tool = null, menu = null;
   const load = () => window.kuiBreakIt ? 0 : new Promise((ok, no) => { const s = document.createElement('script'); s.src = '/patterns/break-it.js'; s.onload = ok; s.onerror = () => { s.remove(); no(); }; document.head.append(s); });

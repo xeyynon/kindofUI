@@ -1,0 +1,25 @@
+{
+ "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+ "name": "react-minimal",
+ "type": "registry:item",
+ "title": "Minimalism for React",
+ "description": "Lots of white space, one or two colors and only the elements the task needs. Hierarchy comes from size and spacing instead of decoration.",
+ "categories": [
+  "styles"
+ ],
+ "files": [
+  {
+   "path": "react/minimal.tsx",
+   "type": "registry:file",
+   "target": "~/src/kindofui/react/minimal.tsx",
+   "content": "// Minimalism, from kindofui: https://kindofui.vercel.app/patterns/minimal\n// SPDX-License-Identifier: MIT-0\n'use client';\nimport type { ComponentProps, ReactNode } from 'react';\nimport './minimal.css';\n\nexport type MinimalPanelProps = Omit<ComponentProps<'section'>, 'title'> & {\n  /** The small line over the title. */\n  label?: ReactNode;\n  title: ReactNode;\n  titleAs?: 'h1' | 'h2' | 'h3';\n};\n\n/** Much white space and one large title. A <p> and an <a> in it get the look too. The font is Figtree: load it on your page, or the font of the system shows. */\nexport function MinimalPanel({ label, title, titleAs: Title = 'h2', className = '', children, ...rest }: MinimalPanelProps) {\n  return (\n    <section {...rest} className={`kui-minimal ${className}`.trim()}>\n      {label && <small>{label}</small>}\n      <Title className=\"ti\">{title}</Title>\n      {children}\n    </section>\n  );\n}\n"
+  },
+  {
+   "path": "react/minimal.css",
+   "type": "registry:file",
+   "target": "~/src/kindofui/react/minimal.css",
+   "content": "/* Minimalism, from kindofui: https://kindofui.vercel.app/patterns/minimal\n   SPDX-License-Identifier: MIT-0 */\n.kui-minimal { --body: \"Figtree\",system-ui,sans-serif; position: relative; overflow-wrap: break-word; font: 15px/1.55 system-ui, sans-serif; color-scheme: light; background: #fff; color: #111; padding: 36px 34px; display: flex; flex-direction: column; justify-content: safe center; gap: 12px; min-height: 290px; }\n/* fonts used (all on Google Fonts): Figtree */\n.kui-minimal, .kui-minimal *, .kui-minimal *::before, .kui-minimal *::after { box-sizing: border-box; }\n.kui-minimal [hidden] { display: none !important; }\n.kui-minimal small { font: 500 11px var(--body); letter-spacing: .14em; text-transform: uppercase; color: #6e6e6e; }\n.kui-minimal .ti { font: 500 30px/1.1 var(--body); margin: 0; letter-spacing: -.02em; }\n.kui-minimal p { margin: 0; color: #6e6e6e; font-size: 13px; max-width: 30ch; }\n.kui-minimal a { color: #111; font-size: 13px; align-self: start; }\n.kui-minimal :focus-visible, .kui-minimal a:focus-visible { outline: 2px solid #111; outline-offset: 2px; }\n.kui-minimal a:focus-visible { outline: 2px solid #111; outline-offset: 3px; }\n"
+  }
+ ],
+ "docs": "React 19 and TypeScript. Import from ./kindofui/react/minimal. Help: https://kindofui.vercel.app/patterns/minimal"
+}

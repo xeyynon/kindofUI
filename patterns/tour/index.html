@@ -366,6 +366,8 @@ import { useEffect, useLayoutEffect, useRef, useState } from 'react';
 import type { ReactNode, RefObject } from 'react';
 import './tour.css';
 
+const TEXTS = { place: (n: number, all: number) =&gt; `${n} of ${all}`, skip: 'Skip', back: 'Back', next: 'Next', done: 'Done' };
+
 export type TourStep = {
   /** The part of the page that this step explains. */
   target: RefObject&lt;HTMLElement | null&gt;;
@@ -379,6 +381,8 @@ export type TourProps = {
   /** Runs on Done, on Skip and on Escape. The focus goes back to the button that started the tour. */
   onClose: () =&gt; void;
   label?: string;
+  /** Your own words, for example in another language. */
+  texts?: Partial&lt;typeof TEXTS&gt;;
 };
 
 const useBrowserLayoutEffect = typeof window === 'undefined' ? useEffect : useLayoutEffect;
@@ -388,7 +392,8 @@ export function Tour({ open, ...rest }: TourProps) {
   return open ? &lt;Running {...rest} /&gt; : null;
 }
 
-function Running({ steps, onClose, label = 'Product tour' }: Omit&lt;TourProps, 'open'&gt;) {
+function Running({ steps, onClose, label = 'Product tour', texts }: Omit&lt;TourProps, 'open'&gt;) {
+  const t = { ...TEXTS, ...texts };
   const [i, setI] = useState(0);
   const hole = useRef&lt;HTMLDivElement&gt;(null);
   const tip = useRef&lt;HTMLDivElement&gt;(null);
@@ -410,10 +415,10 @@ function Running({ steps, onClose, label = 'Product tour' }: Omit&lt;TourProps, 
     part.scrollIntoView({ block: 'nearest' });
     const place = () =&gt; {
       if (!hole.current || !tip.current) return;
-      const r = part.getBoundingClientRect(), t = tip.current, below = r.bottom + 14, above = r.top - 14 - t.offsetHeight;
+      const r = part.getBoundingClientRect(), box = tip.current, below = r.bottom + 14, above = r.top - 14 - box.offsetHeight;
       Object.assign(hole.current.style, { left: `${r.left - 4}px`, top: `${r.top - 4}px`, width: `${r.width + 8}px`, height: `${r.height + 8}px` });
-      t.style.left = `${Math.max(10, Math.min(document.documentElement.clientWidth - t.offsetWidth - 10, r.left))}px`;
-      t.style.top = `${below + t.offsetHeight &gt; innerHeight &amp;&amp; above &gt; 0 ? above : below}px`;
+      box.style.left = `${Math.max(10, Math.min(document.documentElement.clientWidth - box.offsetWidth - 10, r.left))}px`;
+      box.style.top = `${below + box.offsetHeight &gt; innerHeight &amp;&amp; above &gt; 0 ? above : below}px`;
     };
     place();
     const watch = new ResizeObserver(place);
@@ -431,11 +436,11 @@ function Running({ steps, onClose, label = 'Product tour' }: Omit&lt;TourProps, 
     &lt;div className=&quot;kui-tour&quot; onKeyDown={e =&gt; { if (e.key === 'Escape') { e.preventDefault(); e.stopPropagation(); onClose(); } }}&gt;
       &lt;div ref={hole} className=&quot;hole&quot; aria-hidden=&quot;true&quot; /&gt;
       &lt;div ref={tip} className=&quot;tip&quot; role=&quot;group&quot; aria-label={label}&gt;
-        &lt;div aria-live=&quot;polite&quot;&gt;&lt;small&gt;{i + 1} of {steps.length}&lt;/small&gt;&lt;b&gt;{step.title}&lt;/b&gt;&lt;p&gt;{step.text}&lt;/p&gt;&lt;/div&gt;
+        &lt;div aria-live=&quot;polite&quot;&gt;&lt;small&gt;{t.place(i + 1, steps.length)}&lt;/small&gt;&lt;b&gt;{step.title}&lt;/b&gt;&lt;p&gt;{step.text}&lt;/p&gt;&lt;/div&gt;
         &lt;div className=&quot;ft&quot;&gt;
-          &lt;button type=&quot;button&quot; className=&quot;skp&quot; onClick={onClose}&gt;Skip&lt;/button&gt;
-          {i &gt; 0 &amp;&amp; &lt;button type=&quot;button&quot; onClick={back}&gt;Back&lt;/button&gt;}
-          &lt;button ref={next} type=&quot;button&quot; className=&quot;nx&quot; onClick={() =&gt; { if (last) onClose(); else setI(i + 1); }}&gt;{last ? 'Done' : 'Next'}&lt;/button&gt;
+          &lt;button type=&quot;button&quot; className=&quot;skp&quot; onClick={onClose}&gt;{t.skip}&lt;/button&gt;
+          {i &gt; 0 &amp;&amp; &lt;button type=&quot;button&quot; onClick={back}&gt;{t.back}&lt;/button&gt;}
+          &lt;button ref={next} type=&quot;button&quot; className=&quot;nx&quot; onClick={() =&gt; { if (last) onClose(); else setI(i + 1); }}&gt;{last ? t.done : t.next}&lt;/button&gt;
         &lt;/div&gt;
       &lt;/div&gt;
     &lt;/div&gt;
@@ -517,7 +522,7 @@ document.querySelectorAll('.s-tour:not([data-started])').forEach(demo => {
 /* ---------- Break it, the button: only the open card and the pattern page have it. The first press loads the tool (src/break/break-it.js) ---------- */
 /* stands under the demo, in one bar with the State menu. code() gives the html, css and js that visitors copy. Returns a switch: true puts the bar in, false takes it out */
 function breakBar(stage, id, code) {
-  if (/^(kinetic|genz)$/.test(id)) return () => {};   /* a moving band of words and a collage: nothing to press, and their words run over the edges on purpose */
+  if (/^(kinetic|genz)$/.test(id)) return () => {};   /* a moving band of words, with nothing to press, and a collage with one button. Their words run over the edges on purpose */
   const root = document.createElement('div'); root.className = 'brk'; root.innerHTML = '<div class="brk-bar"><button type="button" class="brk-open" aria-expanded="false">Break it</button></div><p class="brk-say" role="status">Put this demo under stress. The result is measured here, in your browser.</p>';
   const open = root.querySelector('button'), line = root.querySelector('p'); let tool = null, menu = null;
   const load = () => window.kuiBreakIt ? 0 : new Promise((ok, no) => { const s = document.createElement('script'); s.src = '/patterns/break-it.js'; s.onload = ok; s.onerror = () => { s.remove(); no(); }; document.head.append(s); });

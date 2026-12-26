@@ -9,6 +9,9 @@
 .kui-holographic .nm { display: flex; flex-wrap: wrap; justify-content: space-between; }
 .kui-holographic em { font-style: normal; white-space: nowrap; }
 @keyframes kui-holographic-holo { 50%{background-position:100% 50%} }
+@media (prefers-reduced-motion:reduce) {
+  .kui-holographic, .kui-holographic *, .kui-holographic *::before, .kui-holographic *::after { animation: none !important; transition: none !important; }
+}
 @media (prefers-reduced-motion: reduce) {
   .kui-holographic.cd { animation: none; }
 }

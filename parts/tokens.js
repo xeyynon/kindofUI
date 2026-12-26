@@ -30,6 +30,10 @@ const css = `
 .s-tok .cd2 b { font: 700 15px/1.1 var(--t-f); }
 .s-tok .cd2 span { opacity: .75; }
 .s-tok .cd2 button { border: 0; background: var(--t-p); color: #fff; border-radius: var(--t-r); padding: 7px; font-weight: 600; }
+/* people who ask for less motion get none */
+@media (prefers-reduced-motion:reduce) {
+  .s-tok, .s-tok *, .s-tok *::before, .s-tok *::after { animation: none !important; transition: none !important; }
+}
 `;
 
 // The script of the pattern, the same as on its page. Here, "document" is only this copy.

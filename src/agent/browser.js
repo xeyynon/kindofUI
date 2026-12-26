@@ -1,6 +1,6 @@
 /* ---------- The browser: start one that is installed, open one page in it, press keys, close it and remove its profile ----------
    It talks to the browser over a pipe (--remote-debugging-pipe), so no port is open while it runs. No package is needed. */
-const TEMP = 'kindofui-check-', KEY_MODES = { Shift: 8 };
+const TEMP = 'kindofui-check-', KEY_MODES = { Shift: [8, 16], Control: [2, 17] };
 const isLocal = host => ['localhost', '127.0.0.1', '[::1]'].includes(host);
 class Stop extends Error { }   /* the check cannot go on; the message is for the reader */
 const nap = ms => new Promise(ok => setTimeout(ok, ms));
@@ -89,10 +89,10 @@ async function openPage(b, { url, root, allowRemote }) {
     catch (e) { if (e instanceof Stop || i > 4 || !/context|navigat|frame/i.test(e.message)) throw e; world = null; await nap(50); } } }
   const ask = (n, ...a) => evaluate(`globalThis.__keys[${JSON.stringify(n)}](...${JSON.stringify(a)})`);
   const stroke = async (k, modifiers = 0) => { const { text, commands, ...key } = keyOf(k); await S('Input.dispatchKeyEvent', { type: text ? 'keyDown' : 'rawKeyDown', modifiers, ...key, ...(text ? { text, unmodifiedText: text } : {}), ...(commands ? { commands } : {}) }); await S('Input.dispatchKeyEvent', { type: 'keyUp', modifiers, ...key }); };
-  const shift = down => S('Input.dispatchKeyEvent', { type: down ? 'rawKeyDown' : 'keyUp', key: 'Shift', code: 'ShiftLeft', location: 1, windowsVirtualKeyCode: 16, modifiers: down ? 8 : 0 });
+  const hold = (key, down) => S('Input.dispatchKeyEvent', { type: down ? 'rawKeyDown' : 'keyUp', key, code: key + 'Left', location: 1, windowsVirtualKeyCode: KEY_MODES[key][1], modifiers: down ? KEY_MODES[key][0] : 0 });
   /* what the page says about itself is only text: keep the few words that the check compares, and remember the rest so that a message can mark it */
   const heard = new Set(), word = v => typeof v === 'string' && !/^[a-z]{1,16}$/i.test(v) ? 'other' : v, hear = s => { if (s && typeof s === 'object') { [s.name, s.value].forEach(x => x && heard.add(x)); if (s.role) s.role = word(s.role); ['expanded', 'selected', 'pressed', 'checked', 'popup', 'sort', 'current'].forEach(n => { if (n in s) s[n] = word(s[n]); }); } return s; };
-  const d = { wait: nap, async press(key) { const k = key === '*' ? 'Shift+*' : key, held = k.startsWith('Shift+'); if (held) await shift(true); await stroke(held ? k.slice(6) : k, held ? KEY_MODES.Shift : 0); if (held) await shift(false); }, async type(text) { for (const c of text) { await stroke(c); await nap(5); } } };
+  const d = { wait: nap, async press(key) { const k = key === '*' ? 'Shift+*' : key, held = Object.keys(KEY_MODES).find(m => k.startsWith(m + '+')); if (held) await hold(held, true); await stroke(held ? k.slice(held.length + 1) : k, held ? KEY_MODES[held][0] : 0); if (held) await hold(held, false); }, async type(text) { for (const c of text) { await stroke(c); await nap(5); } } };
   ['find', 'active', 'state', 'contains', 'focus', 'text', 'url', 'describedBy', 'clicks'].forEach(n => { d[n] = async (...a) => { const r = await ask(n, ...a); return Array.isArray(r) ? r.map(hear) : hear(r); }; });
   return { d, go, evaluate, heard, blocked, errors: () => errors, setRoot: r => { rootNow = r; world = null; } };
 }

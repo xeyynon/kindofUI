@@ -188,7 +188,7 @@ body{margin:0;background:var(--k-bg);color:var(--k-fg);font:400 16px/1.6 Figtree
 const html = `
 <div class="stage s-neon">
     <span class="sun"></span><span class="floor"></span>
-    <div class="in"><h4 role="none">NIGHT CITY</h4><button>ENTER</button></div>
+    <div class="in"><h4 role="none">NIGHT CITY</h4><button type="button">ENTER</button><p class="say" role="status"></p></div>
   </div>
 
 <div class="bar3"><div role="group" aria-label="Glow"><b>Glow</b><button type="button" aria-pressed="true">On</button><button type="button" aria-pressed="false">Off</button></div><p role="status">The letters look like light tubes in the dark.</p></div>
@@ -197,10 +197,10 @@ const html = `
 const css = `
 :host { display: block; }
 :host([hidden]) { display: none; }
-:host { --display: "Bricolage Grotesque",system-ui,sans-serif; --mono: "JetBrains Mono",ui-monospace,monospace; }
-/* fonts used (all on Google Fonts): Bricolage Grotesque, JetBrains Mono */
+:host { --display: "Bricolage Grotesque",system-ui,sans-serif; --body: "Figtree",system-ui,sans-serif; --mono: "JetBrains Mono",ui-monospace,monospace; }
+/* fonts used (all on Google Fonts): Bricolage Grotesque, Figtree, JetBrains Mono */
 /* the tag styles of your page do not change this demo */
-.s-neon :where(button, h4) { all: revert; }
+.s-neon :where(button, h4, p) { all: revert; }
 /* base styles the site gives every demo (scoped to this demo) */
 .s-neon, .s-neon *, .s-neon *::before, .s-neon *::after { box-sizing: border-box; }
 .s-neon { position: relative; height: 290px; border-bottom: 1px solid transparent; overflow: hidden auto; overflow-wrap: break-word; font: 15px/1.55 system-ui, sans-serif; color: #1f2430; color-scheme: light; }
@@ -213,6 +213,20 @@ const css = `
 .s-neon .in { position: relative; display: grid; gap: 10px; justify-items: center; margin-top: -30px; }
 .s-neon h4 { margin: 0; font-size: 34px; font-weight: 800; letter-spacing: .08em; color: #e8fdff; text-shadow: 0 0 6px #00f0ff,0 0 18px #00f0ff,0 0 36px #00a2ff; }
 .s-neon button { background: transparent; color: #ff7ae9; border: 2px solid #ff2bd6; padding: 7px 18px; border-radius: 4px; font: 700 12px var(--mono); letter-spacing: .15em; box-shadow: 0 0 12px #ff2bd6,inset 0 0 10px #ff2bd6; text-shadow: 0 0 6px #ff2bd6; }
+.s-neon .say { margin: 0; }
+.s-neon .say:empty { position: absolute; }
+.s-neon .say:not(:empty) { font: 600 13px/1.4 var(--body); color: #e8fdff; background: #08000f; padding: 4px 10px; }
+.s-neon.in2 button { background: #08000f; }
+.s-neon.in2 .sun { transform: translateY(56px); }
+.s-neon.in2 .floor { animation: neon-road 1.2s linear infinite; }
+@media (prefers-reduced-motion:reduce) {
+  .s-neon.in2 .floor { animation: none; }
+}
+.s-neon :focus-visible { outline: 2px solid #e8fdff; outline-offset: 4px; }
+@keyframes neon-road {
+  to{background-position:0 30px}
+}
+
 .bar3, .bar3 * { box-sizing: border-box; }
 .bar3 { padding: 12px 16px 14px; border-top: 1px solid #dfe3ea; background: #fff; color: #1f2430; font: 13px/1.45 system-ui, sans-serif; display: grid; gap: 8px; }
 .bar3 div { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
@@ -230,6 +244,15 @@ const css = `
 
 // The script of the pattern, the same as on its page. Here, "document" is only this copy.
 function start(document) {
+document.querySelectorAll('.s-neon:not([data-started])').forEach(demo => {
+  demo.dataset.started = '';
+  const $ = (s, r = demo) => r.querySelector(s), $$ = (s, r = demo) => [...r.querySelectorAll(s)];
+
+  // Neon: ENTER starts the road, EXIT stops it
+  (() => { const st = demo; const b = $('button', st), say = $('.say', st);
+    b.addEventListener('click', () => { const on = st.classList.toggle('in2'); b.textContent = on ? 'EXIT' : 'ENTER'; say.textContent = on ? 'The sun is down. The road is open.' : ''; });
+  })();
+});
 
 (() => {
   const all = s => [...document.querySelectorAll(s)], bs = all('.bar3 button'), say = document.querySelector('.bar3 p'), one = b => bs.forEach(x => x.setAttribute('aria-pressed', String(x === b)));

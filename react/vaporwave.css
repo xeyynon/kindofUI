@@ -1,0 +1,11 @@
+/* Vaporwave, from kindofui: https://kindofui.vercel.app/patterns/vaporwave
+   SPDX-License-Identifier: MIT-0 */
+/* fonts used (all on Google Fonts): VT323 */
+.kui-vaporwave, .kui-vaporwave *, .kui-vaporwave *::before, .kui-vaporwave *::after { box-sizing: border-box; }
+.kui-vaporwave { position: relative; overflow-wrap: break-word; font: 15px/1.55 system-ui, sans-serif; color-scheme: light; overflow: hidden; background: #1a0933; color: #fff; display: grid; grid-template-rows: minmax(90px, 136fr) auto minmax(24px, 81fr) auto; justify-items: center; min-height: 290px; padding: 0 12px 16px; }
+.kui-vaporwave .sky { position: absolute; inset: 0 0 40% 0; background: linear-gradient(#2b1055,#7597de 45%,#ff71ce); }
+.kui-vaporwave .sun { position: absolute; left: 50%; top: 12%; width: 120px; height: 120px; margin-left: -60px; border-radius: 50%; background: linear-gradient(#fffb96,#ff71ce 80%); -webkit-mask: linear-gradient(#000 55%,transparent 55% 60%,#000 60% 68%,transparent 68% 72%,#000 72% 80%,transparent 80% 84%,#000 84%); mask: linear-gradient(#000 55%,transparent 55% 60%,#000 60% 68%,transparent 68% 72%,#000 72% 80%,transparent 80% 84%,#000 84%); }
+.kui-vaporwave .fl { position: absolute; left: -40%; right: -40%; top: 60%; bottom: -20%; background: repeating-conic-gradient(#ff71ce 0 25%,#1a0933 0 50%) 0 0/36px 36px; transform: perspective(140px) rotateX(50deg); transform-origin: top; }
+.kui-vaporwave .ti { margin: 0; text-align: center; font: 400 30px/1 "VT323",monospace; letter-spacing: .04em; color: #fff; position: relative; grid-row: 2; text-shadow: 2px 0 #1a0933, -2px 0 #1a0933, 0 2px #1a0933, 0 -2px #1a0933, 1.5px 1.5px #1a0933, -1.5px 1.5px #1a0933, 1.5px -1.5px #1a0933, -1.5px -1.5px #1a0933, 5px 5px 0 #01cdfe, -4px -4px 0 #ff71ce; }
+.kui-vaporwave .sub { text-align: center; font: 400 18px "VT323",monospace; color: #fffb96; position: relative; grid-row: 4; margin: 0; padding: 1px 10px; background: #1a0933; }
+.kui-vaporwave .vh { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }

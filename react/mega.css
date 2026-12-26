@@ -6,11 +6,12 @@
 .kui-mega button { font: inherit; cursor: pointer; }
 .kui-mega [hidden] { display: none !important; }
 .kui-mega .nv { background: #fff; display: flex; flex-wrap: wrap; gap: 0 16px; align-items: center; padding: 10px 14px; border-bottom: 1px solid #e5e7eb; }
-.kui-mega .nv b { font-family: var(--display); margin-right: 6px; }
+.kui-mega .nv b { font-family: var(--display); margin-inline-end: 6px; }
 .kui-mega .nv button { border: 0; background: none; padding: 0; color: #3557e0; font-weight: 600; }
 .kui-mega a { color: inherit; text-decoration: none; }
 .kui-mega a:hover { text-decoration: underline; }
 .kui-mega .promo a { font-size: 11px; }
+.kui-mega .go:dir(rtl) { display: inline-block; transform: scaleX(-1); }
 .kui-mega .panel { margin: 0 10px; background: #fff; border: 1px solid #e5e7eb; border-top: 0; border-radius: 0 0 10px 10px; box-shadow: 0 14px 30px rgba(0,0,0,.08); display: grid; grid-template-columns: repeat(3,1fr); gap: 12px; padding: 14px; position: absolute; z-index: 2; left: 0; right: 0; top: 100%; }
 .kui-mega .panel h5 { margin: 0 0 6px; font: 700 10px var(--body); letter-spacing: .1em; text-transform: uppercase; color: #6e6e6e; }
 .kui-mega .panel ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 5px; }

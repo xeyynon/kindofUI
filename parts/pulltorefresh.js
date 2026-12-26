@@ -40,6 +40,10 @@ const css = `
 @keyframes spin {
   to{transform:rotate(1turn)}
 }
+/* people who ask for less motion get none */
+@media (prefers-reduced-motion:reduce) {
+  .s-ptr, .s-ptr *, .s-ptr *::before, .s-ptr *::after { animation: none !important; transition: none !important; }
+}
 `;
 
 // The script of the pattern, the same as on its page. Here, "document" is only this copy.

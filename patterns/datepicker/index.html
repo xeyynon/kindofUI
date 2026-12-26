@@ -429,7 +429,22 @@ import './datepicker.css';
 
 const MONTHS = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
 const DAYS = ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'];
-const WEEK = ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday', 'Sunday'];
+
+const TEXTS = {
+  /** January first. People can type these names too. */
+  months: MONTHS as readonly string[],
+  /** Sunday first. The calendar still starts on Monday. */
+  days: DAYS as readonly string[],
+  /** The short name of a day of the week. */
+  day: (name: string) =&gt; name.slice(0, 2),
+  /** The line above the days. */
+  title: (month: string, year: number) =&gt; `${month} ${year}`,
+  /** A whole date, for a screen reader. */
+  full: (weekday: string, day: number, month: string, year: number) =&gt; `${weekday} ${day} ${month} ${year}`,
+  choose: 'Choose a date', change: (date: string) =&gt; `Change date, ${date}`, previous: 'Previous month', next: 'Next month', close: 'Close',
+  /** The error for a text that is not a date. */
+  wrong: 'Enter a real date: day, month and year.'
+};
 
 const two = (n: number) =&gt; String(n).padStart(2, '0');
 const plus = (d: Date, days: number) =&gt; new Date(d.getFullYear(), d.getMonth(), d.getDate() + days);
@@ -447,10 +462,10 @@ export const shortDate = (d: Date) =&gt; `${two(d.getDate())}/${two(d.getMonth()
 export const longDate = (d: Date) =&gt; `${DAYS[d.getDay()]} ${d.getDate()} ${MONTHS[d.getMonth()]} ${d.getFullYear()}`;
 
 /** Reads &quot;5/3/2027&quot;, &quot;05-03-2027&quot; and &quot;5 mar 2027&quot;. The day comes first. */
-function readDate(text: string): Date | null {
-  const [, day = '', month = '', year = ''] = /^(\d{1,2})[\s/.-]+(\d{1,2}|[a-z]{3,9})[\s/.-]+(\d{4})$/.exec(text.trim().toLowerCase()) ?? [];
+function readDate(text: string, months: readonly string[]): Date | null {
+  const [, day = '', month = '', year = ''] = /^(\d{1,2})[\s/.-]+(\d{1,2}|[^\s\d/.-]+)[\s/.-]+(\d{4})$/.exec(text.trim().toLowerCase()) ?? [];
   if (!day) return null;
-  const m = /\d/.test(month) ? Number(month) - 1 : MONTHS.findIndex(x =&gt; x.toLowerCase().startsWith(month));
+  const m = /\d/.test(month) ? Number(month) - 1 : months.map(x =&gt; x.toLowerCase()).findIndex(x =&gt; x === month || (month.length &gt; 2 &amp;&amp; x.startsWith(month)));
   const d = new Date(Number(year), m, Number(day));
   return m &gt;= 0 &amp;&amp; d.getMonth() === m &amp;&amp; d.getDate() === Number(day) ? d : null;
 }
@@ -468,9 +483,12 @@ export type DatePickerProps = Omit&lt;ComponentProps&lt;'input'&gt;, 'value' | '
   hint?: ReactNode;
   /** Shows under the field when there is a date. */
   message?: (date: Date) =&gt; ReactNode;
+  /** Your own words, for example in another language. */
+  texts?: Partial&lt;typeof TEXTS&gt;;
 };
 
-export function DatePicker({ label, value, defaultValue = null, onValueChange, refuse, hint, message, id, className = '', ...rest }: DatePickerProps) {
+export function DatePicker({ label, value, defaultValue = null, onValueChange, refuse, hint, message, texts, id, className = '', ...rest }: DatePickerProps) {
+  const t = { ...TEXTS, ...texts }, full = (d: Date) =&gt; t.full(t.days[d.getDay()] ?? '', d.getDate(), t.months[d.getMonth()] ?? '', d.getFullYear());
   const own = useId();
   const field = id ?? own;
   const [kept, setKept] = useState(defaultValue);
@@ -509,8 +527,8 @@ export function DatePicker({ label, value, defaultValue = null, onValueChange, r
   /** Checks the text when the person leaves the field or presses Enter. */
   const check = () =&gt; {
     if (draft === null) return;
-    const date = readDate(draft);
-    const why = !draft.trim() ? '' : date ? refuse?.(date) ?? '' : 'Enter a real date: day, month and year.';
+    const date = readDate(draft, t.months);
+    const why = !draft.trim() ? '' : date ? refuse?.(date) ?? '' : t.wrong;
     setError(why);
     if (!why) setDraft(null);
     set(why ? null : date);
@@ -552,7 +570,7 @@ export function DatePicker({ label, value, defaultValue = null, onValueChange, r
         &lt;input {...rest} id={field} autoComplete=&quot;off&quot; value={draft ?? (now ? shortDate(now) : '')} aria-invalid={error ? true : undefined} aria-describedby={`${field}-m`}
           onChange={e =&gt; setDraft(e.target.value)} onBlur={e =&gt; { check(); rest.onBlur?.(e); }}
           onKeyDown={e =&gt; { if (e.key === 'Enter') check(); rest.onKeyDown?.(e); }} /&gt;
-        &lt;button ref={button} type=&quot;button&quot; className=&quot;op&quot; aria-haspopup=&quot;dialog&quot; aria-expanded={open} aria-label={now ? `Change date, ${longDate(now)}` : 'Choose a date'}
+        &lt;button ref={button} type=&quot;button&quot; className=&quot;op&quot; aria-haspopup=&quot;dialog&quot; aria-expanded={open} aria-label={now ? t.change(full(now)) : t.choose}
           onClick={() =&gt; { if (day) close(); else goTo(now ?? new Date()); }}&gt;
           &lt;svg viewBox=&quot;0 0 20 20&quot; aria-hidden=&quot;true&quot;&gt;&lt;path d=&quot;M3.5 5h13v11.5h-13zM3.5 8.5h13M7 3v3.5M13 3v3.5&quot; fill=&quot;none&quot; stroke=&quot;currentColor&quot; strokeWidth=&quot;1.6&quot; /&gt;&lt;/svg&gt;
         &lt;/button&gt;
@@ -560,24 +578,24 @@ export function DatePicker({ label, value, defaultValue = null, onValueChange, r
       &lt;p className=&quot;m&quot; id={`${field}-m`} role=&quot;status&quot;&gt;{error || (now &amp;&amp; message ? message(now) : hint)}&lt;/p&gt;
 
       {day &amp;&amp; (
-        &lt;div ref={dialog} className=&quot;dlg&quot; role=&quot;dialog&quot; aria-modal=&quot;true&quot; aria-label=&quot;Choose a date&quot; onKeyDown={onDialogKey}&gt;
+        &lt;div ref={dialog} className=&quot;dlg&quot; role=&quot;dialog&quot; aria-modal=&quot;true&quot; aria-label={t.choose} onKeyDown={onDialogKey}&gt;
           &lt;div className=&quot;hd&quot;&gt;
-            &lt;button type=&quot;button&quot; aria-label=&quot;Previous month&quot; onClick={() =&gt; setDay(plusMonths(day, -1))}&gt;
+            &lt;button type=&quot;button&quot; aria-label={t.previous} onClick={() =&gt; setDay(plusMonths(day, -1))}&gt;
               &lt;svg viewBox=&quot;0 0 16 16&quot; aria-hidden=&quot;true&quot;&gt;&lt;path d=&quot;M10 3 5 8l5 5&quot; fill=&quot;none&quot; stroke=&quot;currentColor&quot; strokeWidth=&quot;1.8&quot; /&gt;&lt;/svg&gt;
             &lt;/button&gt;
-            &lt;b id={`${field}-t`} aria-live=&quot;polite&quot;&gt;{MONTHS[day.getMonth()]} {day.getFullYear()}&lt;/b&gt;
-            &lt;button type=&quot;button&quot; aria-label=&quot;Next month&quot; onClick={() =&gt; setDay(plusMonths(day, 1))}&gt;
+            &lt;b id={`${field}-t`} aria-live=&quot;polite&quot;&gt;{t.title(t.months[day.getMonth()] ?? '', day.getFullYear())}&lt;/b&gt;
+            &lt;button type=&quot;button&quot; aria-label={t.next} onClick={() =&gt; setDay(plusMonths(day, 1))}&gt;
               &lt;svg viewBox=&quot;0 0 16 16&quot; aria-hidden=&quot;true&quot;&gt;&lt;path d=&quot;m6 3 5 5-5 5&quot; fill=&quot;none&quot; stroke=&quot;currentColor&quot; strokeWidth=&quot;1.8&quot; /&gt;&lt;/svg&gt;
             &lt;/button&gt;
-            &lt;button type=&quot;button&quot; className=&quot;cl&quot; onClick={close}&gt;Close&lt;/button&gt;
+            &lt;button type=&quot;button&quot; className=&quot;cl&quot; onClick={close}&gt;{t.close}&lt;/button&gt;
           &lt;/div&gt;
           &lt;table role=&quot;grid&quot; aria-labelledby={`${field}-t`}&gt;
-            &lt;thead&gt;&lt;tr&gt;{WEEK.map(d =&gt; &lt;th key={d} abbr={d}&gt;{d.slice(0, 2)}&lt;/th&gt;)}&lt;/tr&gt;&lt;/thead&gt;
+            &lt;thead&gt;&lt;tr&gt;{[...t.days.slice(1), ...t.days.slice(0, 1)].map(d =&gt; &lt;th key={d} abbr={d}&gt;{t.day(d)}&lt;/th&gt;)}&lt;/tr&gt;&lt;/thead&gt;
             &lt;tbody&gt;
               {weeksOf(day).map((week, w) =&gt; (
                 &lt;tr key={w}&gt;
                   {week.map((d, i) =&gt; d
-                    ? &lt;td key={i} tabIndex={same(day, d) ? 0 : -1} aria-selected={same(now, d) || undefined} aria-current={same(new Date(), d) ? 'date' : undefined} aria-label={longDate(d)}
+                    ? &lt;td key={i} tabIndex={same(day, d) ? 0 : -1} aria-selected={same(now, d) || undefined} aria-current={same(new Date(), d) ? 'date' : undefined} aria-label={full(d)}
                         aria-disabled={refuse?.(d) ? true : undefined} onClick={() =&gt; pick(d)}&gt;{d.getDate()}&lt;/td&gt;
                     : &lt;td key={i} /&gt;)}
                 &lt;/tr&gt;
@@ -708,7 +726,7 @@ document.querySelectorAll('.s-date:not([data-started])').forEach(demo => {
 /* ---------- Break it, the button: only the open card and the pattern page have it. The first press loads the tool (src/break/break-it.js) ---------- */
 /* stands under the demo, in one bar with the State menu. code() gives the html, css and js that visitors copy. Returns a switch: true puts the bar in, false takes it out */
 function breakBar(stage, id, code) {
-  if (/^(kinetic|genz)$/.test(id)) return () => {};   /* a moving band of words and a collage: nothing to press, and their words run over the edges on purpose */
+  if (/^(kinetic|genz)$/.test(id)) return () => {};   /* a moving band of words, with nothing to press, and a collage with one button. Their words run over the edges on purpose */
   const root = document.createElement('div'); root.className = 'brk'; root.innerHTML = '<div class="brk-bar"><button type="button" class="brk-open" aria-expanded="false">Break it</button></div><p class="brk-say" role="status">Put this demo under stress. The result is measured here, in your browser.</p>';
   const open = root.querySelector('button'), line = root.querySelector('p'); let tool = null, menu = null;
   const load = () => window.kuiBreakIt ? 0 : new Promise((ok, no) => { const s = document.createElement('script'); s.src = '/patterns/break-it.js'; s.onload = ok; s.onerror = () => { s.remove(); no(); }; document.head.append(s); });

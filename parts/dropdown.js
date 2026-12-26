@@ -29,12 +29,12 @@ const css = `
 .s-dd { background: #f3f4f7; color: #1f2430; font-size: 12px; }
 .s-dd .nv { background: #fff; display: flex; gap: 16px; align-items: center; padding: 10px 14px; border-bottom: 1px solid #e5e7eb; }
 .s-dd .nv b { font-family: var(--display); font-size: 14px; }
-.s-dd .acct { margin-left: auto; min-width: 0; position: relative; }
+.s-dd .acct { margin-inline-start: auto; min-width: 0; position: relative; }
 .s-dd .ab { overflow-wrap: anywhere; border: 1px solid #d6dae1; background: #fff; border-radius: 999px; padding: 5px 12px; font-size: 12px; }
-.s-dd .menu { position: absolute; right: 0; top: calc(100% + 6px); width: max-content; min-width: 190px; max-width: 280px; overflow-wrap: anywhere; background: #fff; border: 1px solid #e5e7eb; border-radius: 10px; box-shadow: 0 14px 30px rgba(0,0,0,.12); padding: 6px; display: grid; z-index: 2; }
+.s-dd .menu { position: absolute; inset-inline-end: 0; top: calc(100% + 6px); width: max-content; min-width: 190px; max-width: 280px; overflow-wrap: anywhere; background: #fff; border: 1px solid #e5e7eb; border-radius: 10px; box-shadow: 0 14px 30px rgba(0,0,0,.12); padding: 6px; display: grid; z-index: 2; }
 .s-dd .who { display: grid; padding: 6px 8px 8px; border-bottom: 1px solid #eee; margin-bottom: 4px; }
 .s-dd .who small { color: #6e6e6e; }
-.s-dd .menu button { border: 0; background: none; text-align: left; padding: 7px 8px; border-radius: 6px; font-size: 12px; color: #1f2430; }
+.s-dd .menu button { border: 0; background: none; text-align: start; padding: 7px 8px; border-radius: 6px; font-size: 12px; color: #1f2430; }
 .s-dd .menu button:hover { background: #f1f3f8; }
 .s-dd hr { border: 0; border-top: 1px solid #eee; margin: 4px 0; width: 100%; }
 .s-dd .menu .out { color: #dc2626; }

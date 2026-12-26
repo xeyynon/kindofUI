@@ -32,6 +32,10 @@ const css = `
 @keyframes morph {
   50%{border-radius:40% 60% 38% 62%/60% 40% 58% 42%}
 }
+/* people who ask for less motion get none */
+@media (prefers-reduced-motion:reduce) {
+  .s-org, .s-org *, .s-org *::before, .s-org *::after { animation: none !important; transition: none !important; }
+}
 `;
 
 class KuiOrganic extends (globalThis.HTMLElement || class {}) {

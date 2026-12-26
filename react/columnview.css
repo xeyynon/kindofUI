@@ -1,0 +1,17 @@
+/* Column view, from kindofui: https://kindofui.vercel.app/patterns/columnview
+   SPDX-License-Identifier: MIT-0 */
+.kui-columnview, .kui-columnview *, .kui-columnview *::before, .kui-columnview *::after { box-sizing: border-box; }
+.kui-columnview { position: relative; font: 15px/1.55 system-ui, sans-serif; color-scheme: light; background: #fff; color: #1f2430; font-size: 13px; overflow-wrap: anywhere; display: grid; height: 290px; grid-template-rows: minmax(0, 1fr) auto; }
+.kui-columnview .cols { display: flex; overflow: auto hidden; }
+.kui-columnview [role=listbox] { flex: 1 0 150px; max-width: 210px; margin: 0; padding: 5px; list-style: none; overflow: hidden auto; border-inline-end: 1px solid #d6dae1; }
+.kui-columnview li { position: relative; padding: 6px 9px; padding-inline-end: 20px; border-radius: 5px; cursor: pointer; }
+.kui-columnview li[aria-selected="true"] { background: #dfe4ec; font-weight: 600; }
+.kui-columnview li[aria-selected="true"]:focus { background: #1d4ed8; color: #fff; }
+.kui-columnview li:focus-visible { outline-offset: 0; box-shadow: 0 0 0 2px #fff; outline: 2px solid #1d4ed8; }
+.kui-columnview .dir::after { content: ""; position: absolute; inset-inline-end: 10px; top: calc(50% - 3px); width: 5px; height: 5px; border: solid currentColor; border-width: 1.6px 1.6px 0 0; transform: rotate(45deg); }
+.kui-columnview .dir:dir(rtl)::after { transform: rotate(-135deg); }
+.kui-columnview .inf { flex: 1 0 150px; padding: 12px; overflow: auto; }
+.kui-columnview .inf svg { width: 44px; height: 54px; }
+.kui-columnview .inf p { margin: 3px 0 0; color: #475063; }
+.kui-columnview .st { margin: 0; padding: 7px 14px; border-top: 1px solid #d6dae1; background: #f6f7f9; color: #475063; }
+.kui-columnview .inf b { display: block; }

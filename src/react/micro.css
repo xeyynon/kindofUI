@@ -2,5 +2,6 @@
 .kui-micro .cp.ok { background: #15803d; }
 .kui-micro .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
 @media (prefers-reduced-motion:reduce) {
+  .kui-micro, .kui-micro *, .kui-micro::before, .kui-micro *::before, .kui-micro *::after { transition: none !important; }
   .kui-micro .like.on svg { animation: none; }
 }

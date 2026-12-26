@@ -93,14 +93,15 @@ body{margin:0;background:var(--k-bg);color:var(--k-fg);font:400 16px/1.6 Figtree
 @media (prefers-reduced-motion:reduce){.k-demo *,.k-demo *::before,.k-demo *::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}}
 </style>
 <style>
-:root { --mono: "JetBrains Mono",ui-monospace,monospace; }
-/* fonts used (all on Google Fonts): JetBrains Mono */
+:root { --body: "Figtree",system-ui,sans-serif; --mono: "JetBrains Mono",ui-monospace,monospace; }
+/* fonts used (all on Google Fonts): Figtree, JetBrains Mono */
 /* the tag styles of your page do not change this demo */
-.s-vr :where(b, em) { all: revert; }
+.s-vr :where(button, p, b, em) { all: revert; }
 /* base styles the site gives every demo (scoped to this demo) */
 .s-vr, .s-vr *, .s-vr *::before, .s-vr *::after { box-sizing: border-box; }
 .s-vr { position: relative; height: 290px; border-bottom: 1px solid transparent; overflow: hidden auto; overflow-wrap: break-word; font: 15px/1.55 system-ui, sans-serif; color: #1f2430; color-scheme: light; }
 .s-vr button { font: inherit; cursor: pointer; }
+[hidden] { display: none !important; }
 .vs2 { display: grid; grid-template-columns: 1fr 1fr; min-height: 100%; font-size: 11px; color: #1f2430; }
 .vs2 > div { padding: 10px 12px; display: grid; gap: 8px; align-content: start; position: relative; min-width: 0; }
 .vs2 > div:first-child { background: #fff; border-right: 1px solid #e5e7eb; }
@@ -113,6 +114,23 @@ body{margin:0;background:var(--k-bg);color:var(--k-fg);font:400 16px/1.6 Figtree
 .s-vr .pl span { background: #fff; border: 1px solid #e3e6ec; border-radius: 6px; padding: 9px 10px; font-weight: 600; display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 4px; }
 .s-vr .pl .hl { background: #3557e0; color: #fff; border-color: #3557e0; transform: scale(1.05); box-shadow: 0 6px 14px rgba(53,87,224,.3); }
 .s-vr .pl em { font-style: normal; font-size: 9px; background: #fff; color: #3557e0; border-radius: 999px; padding: 1px 6px; white-space: nowrap; }
+.s-vr { display: grid; grid-template-rows: 1fr auto; grid-template-columns: minmax(0,1fr); background: #fff; color: #1f2430; }
+.s-vr .vs2 { min-height: auto; }
+.s-vr p { margin: 0; }
+.s-vr .bar { display: flex; flex-wrap: wrap; gap: 4px 12px; align-items: center; border-top: 1px solid #e5e7eb; padding: 6px 12px; background: #fff; }
+.s-vr .go { flex: none; min-height: 30px; border: 0; border-radius: 6px; background: #3557e0; color: #fff; padding: 0 12px; font: 600 12px var(--body); cursor: pointer; }
+.s-vr .go:hover { background: #2747c4; }
+.s-vr .st { flex: 1 1 150px; color: #475063; font: 12px/1.35 var(--body); }
+.s-vr .tst { display: grid; gap: 8px; align-content: center; padding: 10px 16px; font-size: 12px; }
+.s-vr .qn { font: 600 13px/1.4 var(--body); }
+.s-vr .tst .pl { grid-template-columns: repeat(auto-fit,minmax(max(112px,20%),1fr)); }
+.s-vr .tst .pl span { padding: 7px 10px; }
+.s-vr .tst .pl .hl { transform: none; box-shadow: none; }
+.s-vr .ch { display: grid; grid-template-columns: repeat(auto-fit,minmax(max(112px,20%),1fr)); gap: 6px; }
+.s-vr .ch button { min-height: 32px; border: 1px solid #868e9c; border-radius: 6px; background: #fff; color: #1f2430; padding: 4px 10px; font: 12px/1.3 var(--body); text-align: left; cursor: pointer; }
+.s-vr .ch button:hover { background: #f3f5f8; }
+.s-vr :focus-visible { outline: 2px solid #1d4ed8; outline-offset: 2px; }
+
 </style>
 <style>
 /* ---------- Break it: the bar under the open demo, in the look of the State menu (src/js/30-break-it.js) ---------- */
@@ -152,16 +170,19 @@ body{margin:0;background:var(--k-bg);color:var(--k-fg);font:400 16px/1.6 Figtree
 <div class="stage s-vr"><div class="vs2">
     <div><span class="lb2 b">All the same</span><div class="pl"><span>Basic <b>₹199</b></span><span>Plus <b>₹499</b></span><span>Pro <b>₹999</b></span></div></div>
     <div><span class="lb2 g">One stands out</span><div class="pl"><span>Basic <b>₹199</b></span><span class="hl">Plus <em>Best value</em><b>₹499</b></span><span>Pro <b>₹999</b></span></div></div>
-  </div></div>
+  </div>
+  <div class="tst" hidden=""><p class="qn" tabindex="-1"></p><div class="pl"></div><div class="ch"></div></div>
+  <div class="bar"><button type="button" class="go">Test your memory</button><p class="st" role="status">Look at a list, hide it, then name one plan.</p></div></div>
 
 </div>
 <dl class="k-facts">
 <div><dt>Good for</dt><dd>A highlight on the one thing that matters most.</dd></div>
 <div><dt>Watch out</dt><dd>Highlights on everything, so nothing looks different.</dd></div>
-<div><dt>Does it hold?</dt><dd>Holds. Bireta and Mazzei (2016) found in three experiments that people remember a word that looks different, even when they divide their attention. Limit: The tests used lists of words, not price plans or buttons. <a href="https://doi.org/10.3758/s13421-015-0538-y">doi.org/10.3758/s13421-015-0538-y</a></dd></div>
+<div><dt>Does it hold?</dt><dd>Holds. Bireta and Mazzei (2016) found in three experiments that people remember a word that looks different, even when they divide their attention. Limit: The effect is smaller for older adults (Bireta and others, 2008). The 2016 tests used lists of words, not price plans or buttons. <a href="https://doi.org/10.3758/s13421-015-0538-y">doi.org/10.3758/s13421-015-0538-y</a></dd></div>
 <div><dt>Use something else when</dt><dd><ul><li>All the items have the same weight: <a href="/patterns/gestalt">Gestalt principles</a></li><li>People see the button, but it is hard to hit: <a href="/patterns/fitts">Fitts's law</a></li></ul></dd></div>
 <div><dt>Make it work for everyone</dt><dd><ul><li>Add a word to the item that stands out, such as &quot;Best value&quot;. Color alone is not enough. WCAG 2.2, Use of Color (1.4.1). The demo does this.</li></ul></dd></div>
 <div><dt>Based on</dt><dd>Hedwig von Restorff, 1933, the isolation effect on memory.</dd></div>
+<div><dt>Source</dt><dd>Study, <a href="https://doi.org/10.1080/17470210701626608">Bireta, Surprenant and Neath, 2008, Age-Related Differences in the Von Restorff Isolation Effect</a>: “The effect size for older adults was smaller than that obtained for younger adults”. It backs: “The item that looks different from the rest is the one people remember”. This is a limit: the effect was there for both ages, but it was smaller for older adults. Quote found on 25 Dec 2026.</dd></div>
 <div><dt>Browser support</dt><dd>Works in all major browsers (Baseline Widely available). Browsers support every web feature that the site found in this code.</dd></div>
 </dl>
 <h2 class="k-h">Prompt for an AI assistant</h2>
@@ -170,13 +191,14 @@ body{margin:0;background:var(--k-bg);color:var(--k-fg);font:400 16px/1.6 Figtree
 What it is: The item that looks different from the rest is the one people remember and notice first. Highlight only what matters most.
 Good for: A highlight on the one thing that matters most.
 Watch out: Highlights on everything, so nothing looks different.
-Does it hold? Holds. Bireta and Mazzei (2016) found in three experiments that people remember a word that looks different, even when they divide their attention. Limit: The tests used lists of words, not price plans or buttons. Source: https://doi.org/10.3758/s13421-015-0538-y
+Does it hold? Holds. Bireta and Mazzei (2016) found in three experiments that people remember a word that looks different, even when they divide their attention. Limit: The effect is smaller for older adults (Bireta and others, 2008). The 2016 tests used lists of words, not price plans or buttons. Source: https://doi.org/10.3758/s13421-015-0538-y
 Use something else when:
 - All the items have the same weight: Gestalt principles
 - People see the button, but it is hard to hit: Fitts's law
 Make it work for everyone:
 - Add a word to the item that stands out, such as &quot;Best value&quot;. Color alone is not enough. WCAG 2.2, Use of Color (1.4.1). The demo does this.
 Based on: Hedwig von Restorff, 1933, the isolation effect on memory
+Source: Study, Bireta, Surprenant and Neath, 2008, &quot;Age-Related Differences in the Von Restorff Isolation Effect&quot;: &quot;The effect size for older adults was smaller than that obtained for younger adults&quot;. It backs: &quot;The item that looks different from the rest is the one people remember&quot;. This is a limit: the effect was there for both ages, but it was smaller for older adults. https://doi.org/10.1080/17470210701626608 (quote found on 25 Dec 2026)
 Browser support: Works in all major browsers (Baseline Widely available). Browsers support every web feature that the site found in this code.
 
 For each screen or component I share:
@@ -195,15 +217,18 @@ Important: This code shows different versions to compare. Build &quot;One stands
 &lt;div class=&quot;stage s-vr&quot;&gt;&lt;div class=&quot;vs2&quot;&gt;
     &lt;div&gt;&lt;span class=&quot;lb2 b&quot;&gt;All the same&lt;/span&gt;&lt;div class=&quot;pl&quot;&gt;&lt;span&gt;Basic &lt;b&gt;₹199&lt;/b&gt;&lt;/span&gt;&lt;span&gt;Plus &lt;b&gt;₹499&lt;/b&gt;&lt;/span&gt;&lt;span&gt;Pro &lt;b&gt;₹999&lt;/b&gt;&lt;/span&gt;&lt;/div&gt;&lt;/div&gt;
     &lt;div&gt;&lt;span class=&quot;lb2 g&quot;&gt;One stands out&lt;/span&gt;&lt;div class=&quot;pl&quot;&gt;&lt;span&gt;Basic &lt;b&gt;₹199&lt;/b&gt;&lt;/span&gt;&lt;span class=&quot;hl&quot;&gt;Plus &lt;em&gt;Best value&lt;/em&gt;&lt;b&gt;₹499&lt;/b&gt;&lt;/span&gt;&lt;span&gt;Pro &lt;b&gt;₹999&lt;/b&gt;&lt;/span&gt;&lt;/div&gt;&lt;/div&gt;
-  &lt;/div&gt;&lt;/div&gt;</code></pre></div>
-<div class="k-code"><div class="k-ch"><h3>CSS</h3><button type="button" class="k-btn" data-k-copy aria-label="Copy CSS">Copy</button></div><pre tabindex="0" role="region" aria-label="CSS"><code>:root { --mono: &quot;JetBrains Mono&quot;,ui-monospace,monospace; }
-/* fonts used (all on Google Fonts): JetBrains Mono */
+  &lt;/div&gt;
+  &lt;div class=&quot;tst&quot; hidden=&quot;&quot;&gt;&lt;p class=&quot;qn&quot; tabindex=&quot;-1&quot;&gt;&lt;/p&gt;&lt;div class=&quot;pl&quot;&gt;&lt;/div&gt;&lt;div class=&quot;ch&quot;&gt;&lt;/div&gt;&lt;/div&gt;
+  &lt;div class=&quot;bar&quot;&gt;&lt;button type=&quot;button&quot; class=&quot;go&quot;&gt;Test your memory&lt;/button&gt;&lt;p class=&quot;st&quot; role=&quot;status&quot;&gt;Look at a list, hide it, then name one plan.&lt;/p&gt;&lt;/div&gt;&lt;/div&gt;</code></pre></div>
+<div class="k-code"><div class="k-ch"><h3>CSS</h3><button type="button" class="k-btn" data-k-copy aria-label="Copy CSS">Copy</button></div><pre tabindex="0" role="region" aria-label="CSS"><code>:root { --body: &quot;Figtree&quot;,system-ui,sans-serif; --mono: &quot;JetBrains Mono&quot;,ui-monospace,monospace; }
+/* fonts used (all on Google Fonts): Figtree, JetBrains Mono */
 /* the tag styles of your page do not change this demo */
-.s-vr :where(b, em) { all: revert; }
+.s-vr :where(button, p, b, em) { all: revert; }
 /* base styles the site gives every demo (scoped to this demo) */
 .s-vr, .s-vr *, .s-vr *::before, .s-vr *::after { box-sizing: border-box; }
 .s-vr { position: relative; height: 290px; border-bottom: 1px solid transparent; overflow: hidden auto; overflow-wrap: break-word; font: 15px/1.55 system-ui, sans-serif; color: #1f2430; color-scheme: light; }
 .s-vr button { font: inherit; cursor: pointer; }
+[hidden] { display: none !important; }
 .vs2 { display: grid; grid-template-columns: 1fr 1fr; min-height: 100%; font-size: 11px; color: #1f2430; }
 .vs2 &gt; div { padding: 10px 12px; display: grid; gap: 8px; align-content: start; position: relative; min-width: 0; }
 .vs2 &gt; div:first-child { background: #fff; border-right: 1px solid #e5e7eb; }
@@ -215,7 +240,44 @@ Important: This code shows different versions to compare. Build &quot;One stands
 .s-vr .pl { display: grid; gap: 6px; }
 .s-vr .pl span { background: #fff; border: 1px solid #e3e6ec; border-radius: 6px; padding: 9px 10px; font-weight: 600; display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 4px; }
 .s-vr .pl .hl { background: #3557e0; color: #fff; border-color: #3557e0; transform: scale(1.05); box-shadow: 0 6px 14px rgba(53,87,224,.3); }
-.s-vr .pl em { font-style: normal; font-size: 9px; background: #fff; color: #3557e0; border-radius: 999px; padding: 1px 6px; white-space: nowrap; }</code></pre></div>
+.s-vr .pl em { font-style: normal; font-size: 9px; background: #fff; color: #3557e0; border-radius: 999px; padding: 1px 6px; white-space: nowrap; }
+.s-vr { display: grid; grid-template-rows: 1fr auto; grid-template-columns: minmax(0,1fr); background: #fff; color: #1f2430; }
+.s-vr .vs2 { min-height: auto; }
+.s-vr p { margin: 0; }
+.s-vr .bar { display: flex; flex-wrap: wrap; gap: 4px 12px; align-items: center; border-top: 1px solid #e5e7eb; padding: 6px 12px; background: #fff; }
+.s-vr .go { flex: none; min-height: 30px; border: 0; border-radius: 6px; background: #3557e0; color: #fff; padding: 0 12px; font: 600 12px var(--body); cursor: pointer; }
+.s-vr .go:hover { background: #2747c4; }
+.s-vr .st { flex: 1 1 150px; color: #475063; font: 12px/1.35 var(--body); }
+.s-vr .tst { display: grid; gap: 8px; align-content: center; padding: 10px 16px; font-size: 12px; }
+.s-vr .qn { font: 600 13px/1.4 var(--body); }
+.s-vr .tst .pl { grid-template-columns: repeat(auto-fit,minmax(max(112px,20%),1fr)); }
+.s-vr .tst .pl span { padding: 7px 10px; }
+.s-vr .tst .pl .hl { transform: none; box-shadow: none; }
+.s-vr .ch { display: grid; grid-template-columns: repeat(auto-fit,minmax(max(112px,20%),1fr)); gap: 6px; }
+.s-vr .ch button { min-height: 32px; border: 1px solid #868e9c; border-radius: 6px; background: #fff; color: #1f2430; padding: 4px 10px; font: 12px/1.3 var(--body); text-align: left; cursor: pointer; }
+.s-vr .ch button:hover { background: #f3f5f8; }
+.s-vr :focus-visible { outline: 2px solid #1d4ed8; outline-offset: 2px; }</code></pre></div>
+<div class="k-code"><div class="k-ch"><h3>JavaScript</h3><button type="button" class="k-btn" data-k-copy aria-label="Copy JavaScript">Copy</button></div><pre tabindex="0" role="region" aria-label="JavaScript"><code>document.querySelectorAll('.s-vr:not([data-started])').forEach(demo =&gt; {
+  demo.dataset.started = '';
+  const $ = (s, r = demo) =&gt; r.querySelector(s), $$ = (s, r = demo) =&gt; [...r.querySelectorAll(s)];
+
+  // the isolation effect: look at eight plans that are all alike and at eight with one highlight, then name the plan that comes to mind first
+  (() =&gt; { const s = demo; const pair = $('.vs2', s), test = $('.tst', s), qn = $('.qn', s), list = $('.tst .pl', s), ch = $('.ch', s), go = $('.go', s), st = $('.st', s); let step = '', todo = [], names = [], got = {}, now = [], lit = -1;
+    const PLANS = ['Basic', 'Plus', 'Pro', 'Team', 'Studio', 'Family', 'Student', 'Travel', 'Weekend', 'Starter', 'Campus', 'Office', 'Global', 'Home', 'Night', 'Summer'], mix = a =&gt; a.map(x =&gt; [Math.random(), x]).sort((x, y) =&gt; x[0] - y[0]).map(x =&gt; x[1]);
+    const look = () =&gt; { step = 'look'; now = names.splice(0, 8); lit = todo[0] === 'lit' ? 1 + Math.floor(Math.random() * 6) : -1; list.textContent = ''; ch.textContent = ''; list.hidden = false;
+      now.forEach((n, i) =&gt; { const e = document.createElement('span'), b = document.createElement('b'); b.textContent = '₹' + (149 + Math.floor(Math.random() * 17) * 50); e.append(n + ' ', b); if (i === lit) e.className = 'hl'; list.append(e); });
+      qn.textContent = 'List ' + (3 - todo.length) + ' of 2'; go.hidden = false; go.textContent = 'Hide them'; st.textContent = 'Look at all the plans for a few seconds. Then hide them.'; };
+    const pick = n =&gt; { const way = todo.shift(), at = now.indexOf(n); got[way] = !n ? 'no plan' : n + (at === lit ? ', the highlighted one' : ''); ch.textContent = ''; go.hidden = false;
+      if (todo.length) { step = 'next'; qn.textContent = n ? 'You named ' + n + '.' : 'You named no plan.'; go.textContent = 'Next list'; st.textContent = (lit &lt; 0 ? 'No plan in this list was highlighted.' : 'The highlighted plan was ' + now[lit] + '.') + ' One more list.'; }
+      else { step = ''; test.hidden = true; pair.hidden = false; go.textContent = 'Test again'; st.textContent = 'All the same: ' + got.same + '. One stands out: ' + got.lit + '. One try is not a test.'; }
+      go.focus({ preventScroll: true }); };
+    go.addEventListener('click', () =&gt; {
+      if (!step) { names = mix(PLANS); todo = mix(['same', 'lit']); got = {}; pair.hidden = true; test.hidden = false; return look(); }
+      if (step === 'next') return look();
+      step = 'ask'; list.hidden = true; list.textContent = ''; go.hidden = true; qn.textContent = 'Which plan comes to mind first?'; st.textContent = 'Choose one plan.';
+      [...mix(now), ''].forEach(n =&gt; { const b = document.createElement('button'); b.type = 'button'; b.textContent = n || 'None of them'; b.addEventListener('click', () =&gt; pick(n)); ch.append(b); }); qn.focus({ preventScroll: true }); });
+  })();
+});</code></pre></div>
 </div>
 <div data-k-fw="React" hidden>
 <p>An element makes no sense for this card. The demo explains an idea and is not a part for your app. Use the prompt, or read the code in the HTML choice.</p>
@@ -236,11 +298,34 @@ Important: This code shows different versions to compare. Build &quot;One stands
 <div id="k-say" role="status" style="position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)"></div>
 </div>
 <script>
+document.querySelectorAll('.s-vr:not([data-started])').forEach(demo => {
+  demo.dataset.started = '';
+  const $ = (s, r = demo) => r.querySelector(s), $$ = (s, r = demo) => [...r.querySelectorAll(s)];
+
+  // the isolation effect: look at eight plans that are all alike and at eight with one highlight, then name the plan that comes to mind first
+  (() => { const s = demo; const pair = $('.vs2', s), test = $('.tst', s), qn = $('.qn', s), list = $('.tst .pl', s), ch = $('.ch', s), go = $('.go', s), st = $('.st', s); let step = '', todo = [], names = [], got = {}, now = [], lit = -1;
+    const PLANS = ['Basic', 'Plus', 'Pro', 'Team', 'Studio', 'Family', 'Student', 'Travel', 'Weekend', 'Starter', 'Campus', 'Office', 'Global', 'Home', 'Night', 'Summer'], mix = a => a.map(x => [Math.random(), x]).sort((x, y) => x[0] - y[0]).map(x => x[1]);
+    const look = () => { step = 'look'; now = names.splice(0, 8); lit = todo[0] === 'lit' ? 1 + Math.floor(Math.random() * 6) : -1; list.textContent = ''; ch.textContent = ''; list.hidden = false;
+      now.forEach((n, i) => { const e = document.createElement('span'), b = document.createElement('b'); b.textContent = '₹' + (149 + Math.floor(Math.random() * 17) * 50); e.append(n + ' ', b); if (i === lit) e.className = 'hl'; list.append(e); });
+      qn.textContent = 'List ' + (3 - todo.length) + ' of 2'; go.hidden = false; go.textContent = 'Hide them'; st.textContent = 'Look at all the plans for a few seconds. Then hide them.'; };
+    const pick = n => { const way = todo.shift(), at = now.indexOf(n); got[way] = !n ? 'no plan' : n + (at === lit ? ', the highlighted one' : ''); ch.textContent = ''; go.hidden = false;
+      if (todo.length) { step = 'next'; qn.textContent = n ? 'You named ' + n + '.' : 'You named no plan.'; go.textContent = 'Next list'; st.textContent = (lit < 0 ? 'No plan in this list was highlighted.' : 'The highlighted plan was ' + now[lit] + '.') + ' One more list.'; }
+      else { step = ''; test.hidden = true; pair.hidden = false; go.textContent = 'Test again'; st.textContent = 'All the same: ' + got.same + '. One stands out: ' + got.lit + '. One try is not a test.'; }
+      go.focus({ preventScroll: true }); };
+    go.addEventListener('click', () => {
+      if (!step) { names = mix(PLANS); todo = mix(['same', 'lit']); got = {}; pair.hidden = true; test.hidden = false; return look(); }
+      if (step === 'next') return look();
+      step = 'ask'; list.hidden = true; list.textContent = ''; go.hidden = true; qn.textContent = 'Which plan comes to mind first?'; st.textContent = 'Choose one plan.';
+      [...mix(now), ''].forEach(n => { const b = document.createElement('button'); b.type = 'button'; b.textContent = n || 'None of them'; b.addEventListener('click', () => pick(n)); ch.append(b); }); qn.focus({ preventScroll: true }); });
+  })();
+});
+</script>
+<script>
 (() => {
 /* ---------- Break it, the button: only the open card and the pattern page have it. The first press loads the tool (src/break/break-it.js) ---------- */
 /* stands under the demo, in one bar with the State menu. code() gives the html, css and js that visitors copy. Returns a switch: true puts the bar in, false takes it out */
 function breakBar(stage, id, code) {
-  if (/^(kinetic|genz)$/.test(id)) return () => {};   /* a moving band of words and a collage: nothing to press, and their words run over the edges on purpose */
+  if (/^(kinetic|genz)$/.test(id)) return () => {};   /* a moving band of words, with nothing to press, and a collage with one button. Their words run over the edges on purpose */
   const root = document.createElement('div'); root.className = 'brk'; root.innerHTML = '<div class="brk-bar"><button type="button" class="brk-open" aria-expanded="false">Break it</button></div><p class="brk-say" role="status">Put this demo under stress. The result is measured here, in your browser.</p>';
   const open = root.querySelector('button'), line = root.querySelector('p'); let tool = null, menu = null;
   const load = () => window.kuiBreakIt ? 0 : new Promise((ok, no) => { const s = document.createElement('script'); s.src = '/patterns/break-it.js'; s.onload = ok; s.onerror = () => { s.remove(); no(); }; document.head.append(s); });

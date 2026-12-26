@@ -125,6 +125,10 @@ body{margin:0;background:var(--k-bg);color:var(--k-fg);font:400 16px/1.6 Figtree
 @keyframes mv2 {
   50%{transform:translate(110px,-30px)}
 }
+/* people who ask for less motion get none */
+@media (prefers-reduced-motion:reduce) {
+  .s-collab, .s-collab *, .s-collab *::before, .s-collab *::after { animation: none !important; transition: none !important; }
+}
 </style>
 <style>
 /* ---------- State menu (outside the demo, in the colours of the page) and the parts that a state puts in a demo ---------- */
@@ -290,6 +294,10 @@ States to build. In each one, the first part must stay on the screen, and the se
 }
 @keyframes mv2 {
   50%{transform:translate(110px,-30px)}
+}
+/* people who ask for less motion get none */
+@media (prefers-reduced-motion:reduce) {
+  .s-collab, .s-collab *, .s-collab *::before, .s-collab *::after { animation: none !important; transition: none !important; }
 }</code></pre></div>
 <details class="k-more"><summary>Add the states</summary>
 <p>The code above is the normal version. Put this code after it to get the State menu and all its states.</p>
@@ -487,6 +495,9 @@ export function PeerSelection({ peer, style, className = '', ...rest }: Componen
 .kui-collab.cur em { overflow-wrap: anywhere; font-style: normal; background: var(--c); color: #fff; font: 600 10px var(--body); padding: 1px 6px; border-radius: 0 6px 6px 6px; margin: 10px 0 0 -2px; }
 @keyframes kui-collab-blink { 50%{opacity:.25} }
 @media (prefers-reduced-motion:reduce) {
+  .kui-collab, .kui-collab *, .kui-collab *::before, .kui-collab *::after { animation: none !important; transition: none !important; }
+}
+@media (prefers-reduced-motion:reduce) {
   .kui-collab.cur { transition: none; }
   .kui-collab.caret { animation: none; }
 }</code></pre></div>
@@ -576,7 +587,7 @@ stateMenu(document.querySelector('.s-collab'), states);
 /* ---------- Break it, the button: only the open card and the pattern page have it. The first press loads the tool (src/break/break-it.js) ---------- */
 /* stands under the demo, in one bar with the State menu. code() gives the html, css and js that visitors copy. Returns a switch: true puts the bar in, false takes it out */
 function breakBar(stage, id, code) {
-  if (/^(kinetic|genz)$/.test(id)) return () => {};   /* a moving band of words and a collage: nothing to press, and their words run over the edges on purpose */
+  if (/^(kinetic|genz)$/.test(id)) return () => {};   /* a moving band of words, with nothing to press, and a collage with one button. Their words run over the edges on purpose */
   const root = document.createElement('div'); root.className = 'brk'; root.innerHTML = '<div class="brk-bar"><button type="button" class="brk-open" aria-expanded="false">Break it</button></div><p class="brk-say" role="status">Put this demo under stress. The result is measured here, in your browser.</p>';
   const open = root.querySelector('button'), line = root.querySelector('p'); let tool = null, menu = null;
   const load = () => window.kuiBreakIt ? 0 : new Promise((ok, no) => { const s = document.createElement('script'); s.src = '/patterns/break-it.js'; s.onload = ok; s.onerror = () => { s.remove(); no(); }; document.head.append(s); });

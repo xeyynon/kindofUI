@@ -4,3 +4,6 @@
 .kui-tooltip .tt { font: 11px/1.55 system-ui, sans-serif; font-size: drop; }
 .kui-tooltip .pop { font: 12px/1.55 system-ui, sans-serif; color: #1f2430; }
 .kui-tooltip .sh { font: 12px/1.55 system-ui, sans-serif; cursor: pointer; }
+@media (prefers-reduced-motion:reduce) {
+  .kui-tooltip, .kui-tooltip *, .kui-tooltip *::before, .kui-tooltip *::after { transition: none !important; animation: none !important; }
+}

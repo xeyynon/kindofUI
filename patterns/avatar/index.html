@@ -330,7 +330,7 @@ export default function App() {
 // SPDX-License-Identifier: MIT-0
 'use client';
 import { useState } from 'react';
-import type { ComponentProps } from 'react';
+import type { ComponentProps, ReactNode } from 'react';
 import './avatar.css';
 
 /** &quot;Kavya Rao&quot; gives &quot;KR&quot;. */
@@ -348,18 +348,20 @@ export type AvatarProps = Omit&lt;ComponentProps&lt;'span'&gt;, 'children'&gt; &
   src?: string;
   /** One of three colours. */
   tone?: 0 | 1 | 2;
+  /** What a screen reader says for a guest. */
+  guestLabel?: string;
   /** True when the name stands next to the avatar, so a screen reader does not say it twice. */
   quiet?: boolean;
 };
 
-export function Avatar({ name, src, tone = 0, quiet, className = '', ...rest }: AvatarProps) {
+export function Avatar({ name, src, tone = 0, guestLabel = 'Guest', quiet, className = '', ...rest }: AvatarProps) {
   const [broken, setBroken] = useState&lt;string&gt;();
   const picture = src !== undefined &amp;&amp; src !== broken;
   // The picture can fail before React starts, so the ref looks at it once more.
   const look = (img: HTMLImageElement | null) =&gt; { if (img?.complete &amp;&amp; !img.naturalWidth) setBroken(src); };
 
   return (
-    &lt;span {...rest} role={quiet ? undefined : 'img'} aria-label={quiet ? undefined : name ?? 'Guest'} aria-hidden={quiet || undefined} title={quiet ? undefined : name}
+    &lt;span {...rest} role={quiet ? undefined : 'img'} aria-label={quiet ? undefined : name ?? guestLabel} aria-hidden={quiet || undefined} title={quiet ? undefined : name}
       className={`kui-avatar a ${tones[tone]} ${className}`.trim()}&gt;
       {picture ? &lt;img key={src} ref={look} alt=&quot;&quot; src={src} onError={() =&gt; setBroken(src)} /&gt;
         : name ? initials(name)
@@ -372,10 +374,14 @@ export type AvatarStackProps = Omit&lt;ComponentProps&lt;'div'&gt;, 'children'&g
   people: readonly { name: string; src?: string }[];
   /** How many show before the button that shows the others. */
   max?: number;
+  /** What a screen reader says for the button &quot;+3&quot;. */
+  moreLabel?: (count: number) =&gt; string;
+  /** The button that folds the row again. */
+  fewer?: ReactNode;
 };
 
 /** A row of avatars. A long row folds behind a button. */
-export function AvatarStack({ people, max = 4, className = '', ...rest }: AvatarStackProps) {
+export function AvatarStack({ people, max = 4, moreLabel = n =&gt; `Show ${n} more people`, fewer = 'Fewer', className = '', ...rest }: AvatarStackProps) {
   const [all, setAll] = useState(false);
   const more = people.length - max;
 
@@ -383,7 +389,7 @@ export function AvatarStack({ people, max = 4, className = '', ...rest }: Avatar
     &lt;div {...rest} className={`kui-avatar ${className}`.trim()}&gt;
       &lt;div className=&quot;stk&quot;&gt;
         {(all ? people : people.slice(0, max)).map((p, i) =&gt; &lt;Avatar key={p.name} {...p} tone={([0, 1, 2] as const)[i % 3]} /&gt;)}
-        {more &gt; 0 &amp;&amp; &lt;button type=&quot;button&quot; aria-expanded={all} aria-label={all ? undefined : `Show ${more} more people`} onClick={() =&gt; setAll(!all)}&gt;{all ? 'Fewer' : `+${more}`}&lt;/button&gt;}
+        {more &gt; 0 &amp;&amp; &lt;button type=&quot;button&quot; aria-expanded={all} aria-label={all ? undefined : moreLabel(more)} onClick={() =&gt; setAll(!all)}&gt;{all ? fewer : `+${more}`}&lt;/button&gt;}
       &lt;/div&gt;
     &lt;/div&gt;
   );
@@ -452,7 +458,7 @@ document.querySelectorAll('.s-ava:not([data-started])').forEach(demo => {
 /* ---------- Break it, the button: only the open card and the pattern page have it. The first press loads the tool (src/break/break-it.js) ---------- */
 /* stands under the demo, in one bar with the State menu. code() gives the html, css and js that visitors copy. Returns a switch: true puts the bar in, false takes it out */
 function breakBar(stage, id, code) {
-  if (/^(kinetic|genz)$/.test(id)) return () => {};   /* a moving band of words and a collage: nothing to press, and their words run over the edges on purpose */
+  if (/^(kinetic|genz)$/.test(id)) return () => {};   /* a moving band of words, with nothing to press, and a collage with one button. Their words run over the edges on purpose */
   const root = document.createElement('div'); root.className = 'brk'; root.innerHTML = '<div class="brk-bar"><button type="button" class="brk-open" aria-expanded="false">Break it</button></div><p class="brk-say" role="status">Put this demo under stress. The result is measured here, in your browser.</p>';
   const open = root.querySelector('button'), line = root.querySelector('p'); let tool = null, menu = null;
   const load = () => window.kuiBreakIt ? 0 : new Promise((ok, no) => { const s = document.createElement('script'); s.src = '/patterns/break-it.js'; s.onload = ok; s.onerror = () => { s.remove(); no(); }; document.head.append(s); });

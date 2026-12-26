@@ -202,7 +202,53 @@ Use the kindofui reference code below for the look and behaviour. Adapt it to my
 .s-vap .sub { position: absolute; left: 0; right: 0; bottom: 16px; text-align: center; font: 400 18px &quot;VT323&quot;,monospace; color: #fffb96; text-shadow: 0 0 6px #ff71ce; }</code></pre></div>
 </div>
 <div data-k-fw="React" hidden>
-<p>An element makes no sense for a visual style. A style is for all of your app, and an element keeps its CSS to itself. Copy the CSS from the HTML choice.</p>
+<div class="k-code"><div class="k-ch"><h3>Install</h3><button type="button" class="k-btn" data-k-copy aria-label="Copy Install">Copy</button></div><pre tabindex="0" role="region" aria-label="Install" class="k-wrap"><code>npx shadcn add https://kindofui.vercel.app/r/react-vaporwave.json</code></pre></div>
+<p>Run the command in the folder of your project. It adds two files to src/kindofui/react: vaporwave.tsx and vaporwave.css.</p>
+<div class="k-code"><div class="k-ch"><h3>Example</h3><button type="button" class="k-btn" data-k-copy aria-label="Copy Example">Copy</button></div><pre tabindex="0" role="region" aria-label="Example"><code>import { VaporScene } from './kindofui/react/vaporwave';
+
+export default function App() {
+  return &lt;VaporScene title=&quot;VAPORWAVE&quot; note=&quot;mall soft 95&quot; /&gt;;
+}</code></pre></div>
+<div class="k-code"><div class="k-ch"><h3>vaporwave.tsx</h3><button type="button" class="k-btn" data-k-copy aria-label="Copy vaporwave.tsx">Copy</button></div><pre tabindex="0" role="region" aria-label="vaporwave.tsx"><code>// Vaporwave, from kindofui: https://kindofui.vercel.app/patterns/vaporwave
+// SPDX-License-Identifier: MIT-0
+'use client';
+import type { ComponentProps } from 'react';
+import './vaporwave.css';
+
+export type VaporSceneProps = Omit&lt;ComponentProps&lt;'section'&gt;, 'title' | 'children'&gt; &amp; {
+  /** Plain letters. The component makes the wide ones, and a screen reader gets the plain ones. */
+  title: string;
+  titleAs?: 'h1' | 'h2' | 'h3';
+  /** The small line at the bottom, also in plain letters. */
+  note?: string;
+};
+
+/** &quot;MALL 95&quot; becomes &quot;ＭＡＬＬ ９５&quot;. */
+const wide = (text: string) =&gt; text.replace(/[!-~]/g, c =&gt; String.fromCharCode(c.charCodeAt(0) + 0xfee0));
+const Wide = ({ text }: { text: string }) =&gt; &lt;&gt;&lt;span aria-hidden=&quot;true&quot;&gt;{wide(text)}&lt;/span&gt;&lt;span className=&quot;vh&quot;&gt;{text}&lt;/span&gt;&lt;/&gt;;
+
+/** A sunset over a floor of squares. The font is VT323: load it on your page, or the monospace font of the system shows. */
+export function VaporScene({ title, titleAs: Title = 'h2', note, className = '', ...rest }: VaporSceneProps) {
+  return (
+    &lt;section {...rest} className={`kui-vaporwave ${className}`.trim()}&gt;
+      &lt;span className=&quot;sky&quot; aria-hidden=&quot;true&quot; /&gt;&lt;span className=&quot;sun&quot; aria-hidden=&quot;true&quot; /&gt;&lt;span className=&quot;fl&quot; aria-hidden=&quot;true&quot; /&gt;
+      &lt;Title className=&quot;ti&quot;&gt;&lt;Wide text={title} /&gt;&lt;/Title&gt;
+      {note &amp;&amp; &lt;p className=&quot;sub&quot;&gt;&lt;Wide text={note} /&gt;&lt;/p&gt;}
+    &lt;/section&gt;
+  );
+}</code></pre></div>
+<div class="k-code"><div class="k-ch"><h3>vaporwave.css</h3><button type="button" class="k-btn" data-k-copy aria-label="Copy vaporwave.css">Copy</button></div><pre tabindex="0" role="region" aria-label="vaporwave.css"><code>/* Vaporwave, from kindofui: https://kindofui.vercel.app/patterns/vaporwave
+   SPDX-License-Identifier: MIT-0 */
+/* fonts used (all on Google Fonts): VT323 */
+.kui-vaporwave, .kui-vaporwave *, .kui-vaporwave *::before, .kui-vaporwave *::after { box-sizing: border-box; }
+.kui-vaporwave { position: relative; overflow-wrap: break-word; font: 15px/1.55 system-ui, sans-serif; color-scheme: light; overflow: hidden; background: #1a0933; color: #fff; display: grid; grid-template-rows: minmax(90px, 136fr) auto minmax(24px, 81fr) auto; justify-items: center; min-height: 290px; padding: 0 12px 16px; }
+.kui-vaporwave .sky { position: absolute; inset: 0 0 40% 0; background: linear-gradient(#2b1055,#7597de 45%,#ff71ce); }
+.kui-vaporwave .sun { position: absolute; left: 50%; top: 12%; width: 120px; height: 120px; margin-left: -60px; border-radius: 50%; background: linear-gradient(#fffb96,#ff71ce 80%); -webkit-mask: linear-gradient(#000 55%,transparent 55% 60%,#000 60% 68%,transparent 68% 72%,#000 72% 80%,transparent 80% 84%,#000 84%); mask: linear-gradient(#000 55%,transparent 55% 60%,#000 60% 68%,transparent 68% 72%,#000 72% 80%,transparent 80% 84%,#000 84%); }
+.kui-vaporwave .fl { position: absolute; left: -40%; right: -40%; top: 60%; bottom: -20%; background: repeating-conic-gradient(#ff71ce 0 25%,#1a0933 0 50%) 0 0/36px 36px; transform: perspective(140px) rotateX(50deg); transform-origin: top; }
+.kui-vaporwave .ti { margin: 0; text-align: center; font: 400 30px/1 &quot;VT323&quot;,monospace; letter-spacing: .04em; color: #fff; position: relative; grid-row: 2; text-shadow: 2px 0 #1a0933, -2px 0 #1a0933, 0 2px #1a0933, 0 -2px #1a0933, 1.5px 1.5px #1a0933, -1.5px 1.5px #1a0933, 1.5px -1.5px #1a0933, -1.5px -1.5px #1a0933, 5px 5px 0 #01cdfe, -4px -4px 0 #ff71ce; }
+.kui-vaporwave .sub { text-align: center; font: 400 18px &quot;VT323&quot;,monospace; color: #fffb96; position: relative; grid-row: 4; margin: 0; padding: 1px 10px; background: #1a0933; }
+.kui-vaporwave .vh { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }</code></pre></div>
+<p>This is a React 19 component with TypeScript types. It uses only React and plain CSS. The files are yours, so you can change them.</p>
 </div>
 <div data-k-fw="Vue" hidden>
 <p>An element makes no sense for a visual style. A style is for all of your app, and an element keeps its CSS to itself. Copy the CSS from the HTML choice.</p>
@@ -224,7 +270,7 @@ Use the kindofui reference code below for the look and behaviour. Adapt it to my
 /* ---------- Break it, the button: only the open card and the pattern page have it. The first press loads the tool (src/break/break-it.js) ---------- */
 /* stands under the demo, in one bar with the State menu. code() gives the html, css and js that visitors copy. Returns a switch: true puts the bar in, false takes it out */
 function breakBar(stage, id, code) {
-  if (/^(kinetic|genz)$/.test(id)) return () => {};   /* a moving band of words and a collage: nothing to press, and their words run over the edges on purpose */
+  if (/^(kinetic|genz)$/.test(id)) return () => {};   /* a moving band of words, with nothing to press, and a collage with one button. Their words run over the edges on purpose */
   const root = document.createElement('div'); root.className = 'brk'; root.innerHTML = '<div class="brk-bar"><button type="button" class="brk-open" aria-expanded="false">Break it</button></div><p class="brk-say" role="status">Put this demo under stress. The result is measured here, in your browser.</p>';
   const open = root.querySelector('button'), line = root.querySelector('p'); let tool = null, menu = null;
   const load = () => window.kuiBreakIt ? 0 : new Promise((ok, no) => { const s = document.createElement('script'); s.src = '/patterns/break-it.js'; s.onload = ok; s.onerror = () => { s.remove(); no(); }; document.head.append(s); });

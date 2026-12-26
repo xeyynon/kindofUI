@@ -35,6 +35,7 @@ const css = `
 .s-rm .tk2 i { font-style: normal; }
 .s-rm.red .tk2 i { display: none; }
 @media (prefers-reduced-motion:reduce) {
+  .s-rm .bl1,.s-rm .bl2,.s-rm .tk2 span { animation: none; }
   .s-rm .tk2 { text-align: center; white-space: normal; padding-inline: 14px; }
   .s-rm .tk2 i { display: none; }
 }
@@ -61,9 +62,9 @@ document.querySelectorAll('.s-rm:not([data-started])').forEach(demo => {
   });
   const $ = (s, r = demo) => r.querySelector(s.replace(/#[\w-]+/g, own)), $$ = (s, r = demo) => [...r.querySelectorAll(s.replace(/#[\w-]+/g, own))];
 
-  const on = (sel, ev, fn) => { const el = $(sel); if (el) el.addEventListener(ev, fn); return el; };
-
-  on('#rm-c', 'change', e => { demo.classList.toggle('red', e.target.checked); $('#rm-cap').textContent = e.target.checked ? 'Reduced: shapes stay still and the ticker stops.' : 'Full motion: floating shapes and a scrolling ticker.'; });
+  /* the switch starts as the system of the person asks */
+  (() => { const box = $('#rm-c'); if (!box) return; const show = () => { box.closest('.s-rm').classList.toggle('red', box.checked); $('#rm-cap').textContent = box.checked ? 'Reduced: shapes stay still and the ticker stops.' : 'Full motion: floating shapes and a scrolling ticker.'; };
+    box.addEventListener('change', show); if (matchMedia('(prefers-reduced-motion:reduce)').matches) { box.checked = true; show(); } })();
 });
 }
 

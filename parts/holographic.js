@@ -26,6 +26,10 @@ const css = `
 @keyframes holo {
   50%{background-position:100% 50%}
 }
+/* people who ask for less motion get none */
+@media (prefers-reduced-motion:reduce) {
+  .s-holo, .s-holo *, .s-holo *::before, .s-holo *::after { animation: none !important; transition: none !important; }
+}
 `;
 
 class KuiHolographic extends (globalThis.HTMLElement || class {}) {

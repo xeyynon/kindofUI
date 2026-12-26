@@ -34,6 +34,7 @@ module.exports = {
   /* Charts A */
   barchart: [['radio', {}]], stackedbar: [['radio', {}]], piechart: [['radio', { group: { role: 'radiogroup', name: 'Data' } }]], sparkline: [['radio', {}]], smallmultiples: [['radio', {}]],
   linechart: [['checkbox', {}]], scatter: [['radio', {}], ['checkbox', {}]],
+  gestalt: [['slider', {}, FEW], ['checkbox', {}]], nielsen: [['checkbox', {}]],
   histogram: [['slider', {}, FEW]], bulletchart: [['radio', {}], ['slider', {}, FEW]], heatmap: [['slider', {}, FEW], ['checkbox', {}]],
   /* Charts B */
   boxplot: [['radio', {}], ['checkbox', {}, {}, []]], funnel: [['radio', {}]], waterfall: [['checkbox', {}]], slopechart: [['radio', {}]],

@@ -31,3 +31,6 @@
 .kui-aischedule li:last-child { border-bottom: 1px solid #e9ecf1; }
 .kui-aischedule li span:first-child { color: #475063; white-space: nowrap; }
 .kui-aischedule li .err { font-weight: 600; }
+@media (prefers-reduced-motion:reduce) {
+  .kui-aischedule, .kui-aischedule *, .kui-aischedule *::before, .kui-aischedule *::after { animation: none !important; transition: none !important; }
+}

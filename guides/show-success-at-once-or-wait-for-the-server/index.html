@@ -220,6 +220,10 @@ const css = `
 @keyframes fadeIn {
   from{opacity:0;transform:translateY(-4px)}
 }
+/* people who ask for less motion get none */
+@media (prefers-reduced-motion:reduce) {
+  .s-opt, .s-opt *, .s-opt *::before, .s-opt *::after { animation: none !important; transition: none !important; }
+}
 
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}}
 `;

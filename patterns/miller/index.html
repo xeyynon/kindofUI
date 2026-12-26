@@ -93,14 +93,15 @@ body{margin:0;background:var(--k-bg);color:var(--k-fg);font:400 16px/1.6 Figtree
 @media (prefers-reduced-motion:reduce){.k-demo *,.k-demo *::before,.k-demo *::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}}
 </style>
 <style>
-:root { --mono: "JetBrains Mono",ui-monospace,monospace; }
-/* fonts used (all on Google Fonts): JetBrains Mono */
+:root { --body: "Figtree",system-ui,sans-serif; --mono: "JetBrains Mono",ui-monospace,monospace; }
+/* fonts used (all on Google Fonts): Figtree, JetBrains Mono */
 /* the tag styles of your page do not change this demo */
-.s-miller :where(code, small) { all: revert; }
+.s-miller :where(button, input, label, p, code, small) { all: revert; }
 /* base styles the site gives every demo (scoped to this demo) */
 .s-miller, .s-miller *, .s-miller *::before, .s-miller *::after { box-sizing: border-box; }
 .s-miller { position: relative; height: 290px; border-bottom: 1px solid transparent; overflow: hidden auto; overflow-wrap: break-word; font: 15px/1.55 system-ui, sans-serif; color: #1f2430; color-scheme: light; }
 .s-miller button { font: inherit; cursor: pointer; }
+[hidden] { display: none !important; }
 .vs2 { display: grid; grid-template-columns: 1fr 1fr; min-height: 100%; font-size: 11px; color: #1f2430; }
 .vs2 > div { padding: 10px 12px; display: grid; gap: 8px; align-content: start; position: relative; min-width: 0; }
 .vs2 > div:first-child { background: #fff; border-right: 1px solid #e5e7eb; }
@@ -111,6 +112,20 @@ body{margin:0;background:var(--k-bg);color:var(--k-fg);font:400 16px/1.6 Figtree
 .s-miller .vs2 > div { align-content: center; }
 .s-miller code { font: 600 14px var(--mono); background: #fff; border: 1px solid #eee; border-radius: 6px; padding: 8px; overflow-wrap: anywhere; }
 .s-miller small { color: #666; font-size: 10px; }
+.s-miller { display: grid; grid-template-rows: 1fr auto; grid-template-columns: minmax(0,1fr); background: #fff; color: #1f2430; }
+.s-miller .vs2 { min-height: auto; }
+.s-miller .qn,.s-miller .st { margin: 0; }
+.s-miller .bar { display: flex; flex-wrap: wrap; gap: 4px 12px; align-items: center; border-top: 1px solid #e5e7eb; padding: 6px 12px; background: #fff; }
+.s-miller .go { flex: none; min-height: 30px; border: 0; border-radius: 6px; background: #3557e0; color: #fff; padding: 0 12px; font: 600 12px var(--body); cursor: pointer; }
+.s-miller .go:hover { background: #2747c4; }
+.s-miller .st { flex: 1 1 150px; color: #475063; font: 12px/1.35 var(--body); }
+.s-miller .tst { display: grid; gap: 10px; align-content: center; justify-items: center; padding: 12px; text-align: center; }
+.s-miller .qn,.s-miller label { font: 600 13px/1.4 var(--body); }
+.s-miller .num { font-size: 24px; letter-spacing: .02em; border: 0; padding: 0; }
+.s-miller label { display: grid; gap: 6px; width: min(100%,240px); }
+.s-miller input { width: 100%; min-width: 0; border: 1px solid #868e9c; border-radius: 6px; background: #fff; color: #1f2430; padding: 7px 9px; font: 600 18px var(--mono); text-align: center; }
+.s-miller :focus-visible { outline: 2px solid #1d4ed8; outline-offset: 2px; }
+
 </style>
 <style>
 /* ---------- Break it: the bar under the open demo, in the look of the State menu (src/js/30-break-it.js) ---------- */
@@ -150,7 +165,9 @@ body{margin:0;background:var(--k-bg);color:var(--k-fg);font:400 16px/1.6 Figtree
 <div class="stage s-miller"><div class="vs2">
     <div><span class="lb2 b">One long string</span><code>9876543210</code><code>4821000012345678</code><code>ABCD0001234</code><small>Hard to read back or check</small></div>
     <div><span class="lb2 g">Chunked</span><code>98765 43210</code><code>4821 0000 1234 5678</code><code>ABCD 0001 234</code><small>Small groups are easy to hold in memory</small></div>
-  </div></div>
+  </div>
+  <div class="tst" hidden=""><p class="qn"></p><code class="num" aria-live="polite"></code><label hidden="">The number<input inputmode="numeric" autocomplete="off"></label></div>
+  <div class="bar"><button type="button" class="go">Test your memory</button><p class="st" role="status">Read a number, hide it, then type it.</p></div></div>
 
 </div>
 <dl class="k-facts">
@@ -193,15 +210,18 @@ Important: This code shows different versions to compare. Build &quot;Chunked&qu
 &lt;div class=&quot;stage s-miller&quot;&gt;&lt;div class=&quot;vs2&quot;&gt;
     &lt;div&gt;&lt;span class=&quot;lb2 b&quot;&gt;One long string&lt;/span&gt;&lt;code&gt;9876543210&lt;/code&gt;&lt;code&gt;4821000012345678&lt;/code&gt;&lt;code&gt;ABCD0001234&lt;/code&gt;&lt;small&gt;Hard to read back or check&lt;/small&gt;&lt;/div&gt;
     &lt;div&gt;&lt;span class=&quot;lb2 g&quot;&gt;Chunked&lt;/span&gt;&lt;code&gt;98765 43210&lt;/code&gt;&lt;code&gt;4821 0000 1234 5678&lt;/code&gt;&lt;code&gt;ABCD 0001 234&lt;/code&gt;&lt;small&gt;Small groups are easy to hold in memory&lt;/small&gt;&lt;/div&gt;
-  &lt;/div&gt;&lt;/div&gt;</code></pre></div>
-<div class="k-code"><div class="k-ch"><h3>CSS</h3><button type="button" class="k-btn" data-k-copy aria-label="Copy CSS">Copy</button></div><pre tabindex="0" role="region" aria-label="CSS"><code>:root { --mono: &quot;JetBrains Mono&quot;,ui-monospace,monospace; }
-/* fonts used (all on Google Fonts): JetBrains Mono */
+  &lt;/div&gt;
+  &lt;div class=&quot;tst&quot; hidden=&quot;&quot;&gt;&lt;p class=&quot;qn&quot;&gt;&lt;/p&gt;&lt;code class=&quot;num&quot; aria-live=&quot;polite&quot;&gt;&lt;/code&gt;&lt;label hidden=&quot;&quot;&gt;The number&lt;input inputmode=&quot;numeric&quot; autocomplete=&quot;off&quot;&gt;&lt;/label&gt;&lt;/div&gt;
+  &lt;div class=&quot;bar&quot;&gt;&lt;button type=&quot;button&quot; class=&quot;go&quot;&gt;Test your memory&lt;/button&gt;&lt;p class=&quot;st&quot; role=&quot;status&quot;&gt;Read a number, hide it, then type it.&lt;/p&gt;&lt;/div&gt;&lt;/div&gt;</code></pre></div>
+<div class="k-code"><div class="k-ch"><h3>CSS</h3><button type="button" class="k-btn" data-k-copy aria-label="Copy CSS">Copy</button></div><pre tabindex="0" role="region" aria-label="CSS"><code>:root { --body: &quot;Figtree&quot;,system-ui,sans-serif; --mono: &quot;JetBrains Mono&quot;,ui-monospace,monospace; }
+/* fonts used (all on Google Fonts): Figtree, JetBrains Mono */
 /* the tag styles of your page do not change this demo */
-.s-miller :where(code, small) { all: revert; }
+.s-miller :where(button, input, label, p, code, small) { all: revert; }
 /* base styles the site gives every demo (scoped to this demo) */
 .s-miller, .s-miller *, .s-miller *::before, .s-miller *::after { box-sizing: border-box; }
 .s-miller { position: relative; height: 290px; border-bottom: 1px solid transparent; overflow: hidden auto; overflow-wrap: break-word; font: 15px/1.55 system-ui, sans-serif; color: #1f2430; color-scheme: light; }
 .s-miller button { font: inherit; cursor: pointer; }
+[hidden] { display: none !important; }
 .vs2 { display: grid; grid-template-columns: 1fr 1fr; min-height: 100%; font-size: 11px; color: #1f2430; }
 .vs2 &gt; div { padding: 10px 12px; display: grid; gap: 8px; align-content: start; position: relative; min-width: 0; }
 .vs2 &gt; div:first-child { background: #fff; border-right: 1px solid #e5e7eb; }
@@ -211,7 +231,41 @@ Important: This code shows different versions to compare. Build &quot;Chunked&qu
 .vs2 .lb2.g { color: #067647; }
 .s-miller .vs2 &gt; div { align-content: center; }
 .s-miller code { font: 600 14px var(--mono); background: #fff; border: 1px solid #eee; border-radius: 6px; padding: 8px; overflow-wrap: anywhere; }
-.s-miller small { color: #666; font-size: 10px; }</code></pre></div>
+.s-miller small { color: #666; font-size: 10px; }
+.s-miller { display: grid; grid-template-rows: 1fr auto; grid-template-columns: minmax(0,1fr); background: #fff; color: #1f2430; }
+.s-miller .vs2 { min-height: auto; }
+.s-miller .qn,.s-miller .st { margin: 0; }
+.s-miller .bar { display: flex; flex-wrap: wrap; gap: 4px 12px; align-items: center; border-top: 1px solid #e5e7eb; padding: 6px 12px; background: #fff; }
+.s-miller .go { flex: none; min-height: 30px; border: 0; border-radius: 6px; background: #3557e0; color: #fff; padding: 0 12px; font: 600 12px var(--body); cursor: pointer; }
+.s-miller .go:hover { background: #2747c4; }
+.s-miller .st { flex: 1 1 150px; color: #475063; font: 12px/1.35 var(--body); }
+.s-miller .tst { display: grid; gap: 10px; align-content: center; justify-items: center; padding: 12px; text-align: center; }
+.s-miller .qn,.s-miller label { font: 600 13px/1.4 var(--body); }
+.s-miller .num { font-size: 24px; letter-spacing: .02em; border: 0; padding: 0; }
+.s-miller label { display: grid; gap: 6px; width: min(100%,240px); }
+.s-miller input { width: 100%; min-width: 0; border: 1px solid #868e9c; border-radius: 6px; background: #fff; color: #1f2430; padding: 7px 9px; font: 600 18px var(--mono); text-align: center; }
+.s-miller :focus-visible { outline: 2px solid #1d4ed8; outline-offset: 2px; }</code></pre></div>
+<div class="k-code"><div class="k-ch"><h3>JavaScript</h3><button type="button" class="k-btn" data-k-copy aria-label="Copy JavaScript">Copy</button></div><pre tabindex="0" role="region" aria-label="JavaScript"><code>document.querySelectorAll('.s-miller:not([data-started])').forEach(demo =&gt; {
+  demo.dataset.started = '';
+  const $ = (s, r = demo) =&gt; r.querySelector(s), $$ = (s, r = demo) =&gt; [...r.querySelectorAll(s)];
+
+  // chunking: read one number in one piece and one in groups, hide each, type it from memory, then compare; there is no time limit
+  (() =&gt; { const s = demo; const pair = $('.vs2', s), test = $('.tst', s), num = $('.num', s), qn = $('.qn', s), field = $('label', s), inp = $('input', s), go = $('.go', s), st = $('.st', s), WAY = { one: 'in one piece', groups: 'in groups' }; let step = '', todo = [], got = {}, digits = '', t0 = 0;
+    const say = (label, text) =&gt; { go.textContent = label; st.textContent = text; };
+    const read = () =&gt; { step = 'read'; digits = String(1 + Math.floor(Math.random() * 9)); while (digits.length &lt; 10) digits += Math.floor(Math.random() * 10);
+      qn.textContent = 'Number ' + (3 - todo.length) + ' of 2, ' + WAY[todo[0]]; num.textContent = todo[0] === 'one' ? digits : digits.replace(/(...)(...)/, '$1 $2 '); num.hidden = false; field.hidden = true; say('Hide it', 'Read it for as long as you like. Then hide it.'); t0 = performance.now(); };
+    const next = () =&gt; {
+      if (!step) { got = {}; todo = Math.random() &lt; .5 ? ['one', 'groups'] : ['groups', 'one']; pair.hidden = true; test.hidden = false; return read(); }
+      if (step === 'read') { step = 'type'; t0 = (performance.now() - t0) / 1000; num.hidden = true; num.textContent = ''; field.hidden = false; inp.value = ''; say('Check', 'Type the 10 digits. Spaces do not count.'); return inp.focus({ preventScroll: true }); }
+      if (step === 'done') return read();
+      const typed = inp.value.replace(/\D/g, ''); if (!typed) { st.textContent = 'Type the digits that you remember.'; return inp.focus({ preventScroll: true }); }
+      const right = [...digits].filter((d, i) =&gt; d === typed[i]).length, way = todo.shift(); got[way] = right + ' of 10';
+      if (todo.length) { step = 'done'; field.hidden = true; qn.textContent = 'The number was ' + digits; say('Next number', right + ' of 10 digits in the right place. You read it for ' + t0.toFixed(1) + ' s.'); }
+      else { step = ''; test.hidden = true; pair.hidden = false; say('Test again', 'In one piece: ' + got.one + '. In groups: ' + got.groups + '. One try is not a test.'); }
+      go.focus({ preventScroll: true }); };
+    go.addEventListener('click', next); inp.addEventListener('keydown', e =&gt; { if (e.key === 'Enter') { e.preventDefault(); next(); } });
+  })();
+});</code></pre></div>
 </div>
 <div data-k-fw="React" hidden>
 <div class="k-code"><div class="k-ch"><h3>Install</h3><button type="button" class="k-btn" data-k-copy aria-label="Copy Install">Copy</button></div><pre tabindex="0" role="region" aria-label="Install" class="k-wrap"><code>npx shadcn add https://kindofui.vercel.app/r/react-miller.json</code></pre></div>
@@ -256,10 +310,12 @@ export function Chunks({ value, size = 4, className = '', ...rest }: ChunksProps
 }</code></pre></div>
 <div class="k-code"><div class="k-ch"><h3>miller.css</h3><button type="button" class="k-btn" data-k-copy aria-label="Copy miller.css">Copy</button></div><pre tabindex="0" role="region" aria-label="miller.css"><code>/* Miller's law (chunking), from kindofui: https://kindofui.vercel.app/patterns/miller
    SPDX-License-Identifier: MIT-0 */
-.kui-miller { --mono: &quot;JetBrains Mono&quot;,ui-monospace,monospace; position: relative; overflow-wrap: break-word; font: 15px/1.55 system-ui, sans-serif; color: #1f2430; color-scheme: light; }
-/* fonts used (all on Google Fonts): JetBrains Mono */
+.kui-miller { --body: &quot;Figtree&quot;,system-ui,sans-serif; --mono: &quot;JetBrains Mono&quot;,ui-monospace,monospace; position: relative; overflow-wrap: break-word; font: 15px/1.55 system-ui, sans-serif; color-scheme: light; color: #1f2430; }
+/* fonts used (all on Google Fonts): Figtree, JetBrains Mono */
 .kui-miller, .kui-miller *, .kui-miller *::before, .kui-miller *::after { box-sizing: border-box; }
-code.kui-miller { font: 600 14px var(--mono); background: #fff; border: 1px solid #eee; border-radius: 6px; padding: 8px; overflow-wrap: anywhere; display: inline-block; }</code></pre></div>
+.kui-miller [hidden] { display: none !important; }
+code.kui-miller { font: 600 14px var(--mono); background: #fff; border: 1px solid #eee; border-radius: 6px; padding: 8px; overflow-wrap: anywhere; display: inline-block; }
+.kui-miller :focus-visible { outline: 2px solid #1d4ed8; outline-offset: 2px; }</code></pre></div>
 <p>This is a React 19 component with TypeScript types. It uses only React and plain CSS. The files are yours, so you can change them.</p>
 </div>
 <div data-k-fw="Vue" hidden>
@@ -278,11 +334,34 @@ code.kui-miller { font: 600 14px var(--mono); background: #fff; border: 1px soli
 <div id="k-say" role="status" style="position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)"></div>
 </div>
 <script>
+document.querySelectorAll('.s-miller:not([data-started])').forEach(demo => {
+  demo.dataset.started = '';
+  const $ = (s, r = demo) => r.querySelector(s), $$ = (s, r = demo) => [...r.querySelectorAll(s)];
+
+  // chunking: read one number in one piece and one in groups, hide each, type it from memory, then compare; there is no time limit
+  (() => { const s = demo; const pair = $('.vs2', s), test = $('.tst', s), num = $('.num', s), qn = $('.qn', s), field = $('label', s), inp = $('input', s), go = $('.go', s), st = $('.st', s), WAY = { one: 'in one piece', groups: 'in groups' }; let step = '', todo = [], got = {}, digits = '', t0 = 0;
+    const say = (label, text) => { go.textContent = label; st.textContent = text; };
+    const read = () => { step = 'read'; digits = String(1 + Math.floor(Math.random() * 9)); while (digits.length < 10) digits += Math.floor(Math.random() * 10);
+      qn.textContent = 'Number ' + (3 - todo.length) + ' of 2, ' + WAY[todo[0]]; num.textContent = todo[0] === 'one' ? digits : digits.replace(/(...)(...)/, '$1 $2 '); num.hidden = false; field.hidden = true; say('Hide it', 'Read it for as long as you like. Then hide it.'); t0 = performance.now(); };
+    const next = () => {
+      if (!step) { got = {}; todo = Math.random() < .5 ? ['one', 'groups'] : ['groups', 'one']; pair.hidden = true; test.hidden = false; return read(); }
+      if (step === 'read') { step = 'type'; t0 = (performance.now() - t0) / 1000; num.hidden = true; num.textContent = ''; field.hidden = false; inp.value = ''; say('Check', 'Type the 10 digits. Spaces do not count.'); return inp.focus({ preventScroll: true }); }
+      if (step === 'done') return read();
+      const typed = inp.value.replace(/\D/g, ''); if (!typed) { st.textContent = 'Type the digits that you remember.'; return inp.focus({ preventScroll: true }); }
+      const right = [...digits].filter((d, i) => d === typed[i]).length, way = todo.shift(); got[way] = right + ' of 10';
+      if (todo.length) { step = 'done'; field.hidden = true; qn.textContent = 'The number was ' + digits; say('Next number', right + ' of 10 digits in the right place. You read it for ' + t0.toFixed(1) + ' s.'); }
+      else { step = ''; test.hidden = true; pair.hidden = false; say('Test again', 'In one piece: ' + got.one + '. In groups: ' + got.groups + '. One try is not a test.'); }
+      go.focus({ preventScroll: true }); };
+    go.addEventListener('click', next); inp.addEventListener('keydown', e => { if (e.key === 'Enter') { e.preventDefault(); next(); } });
+  })();
+});
+</script>
+<script>
 (() => {
 /* ---------- Break it, the button: only the open card and the pattern page have it. The first press loads the tool (src/break/break-it.js) ---------- */
 /* stands under the demo, in one bar with the State menu. code() gives the html, css and js that visitors copy. Returns a switch: true puts the bar in, false takes it out */
 function breakBar(stage, id, code) {
-  if (/^(kinetic|genz)$/.test(id)) return () => {};   /* a moving band of words and a collage: nothing to press, and their words run over the edges on purpose */
+  if (/^(kinetic|genz)$/.test(id)) return () => {};   /* a moving band of words, with nothing to press, and a collage with one button. Their words run over the edges on purpose */
   const root = document.createElement('div'); root.className = 'brk'; root.innerHTML = '<div class="brk-bar"><button type="button" class="brk-open" aria-expanded="false">Break it</button></div><p class="brk-say" role="status">Put this demo under stress. The result is measured here, in your browser.</p>';
   const open = root.querySelector('button'), line = root.querySelector('p'); let tool = null, menu = null;
   const load = () => window.kuiBreakIt ? 0 : new Promise((ok, no) => { const s = document.createElement('script'); s.src = '/patterns/break-it.js'; s.onload = ok; s.onerror = () => { s.remove(); no(); }; document.head.append(s); });

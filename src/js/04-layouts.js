@@ -24,7 +24,7 @@ on('#g12-btn', 'click', e => { const c = $('#g12-cols'); c.hidden = !c.hidden; e
   dragItems(kb, { item: '.kc', list: '.cards', began: () => pick(null), ended: tell });
   kb.addEventListener('click', e => { const c = e.target.closest('.kc'), col = e.target.closest('.col'); if (!up) { if (c) pick(c); return; } if (!col) return; const m = up; pick(null); if (c === m) return;
     const list = $('.cards', col), L = [...list.children]; put(m, list, !c ? null : L.includes(m) && L.indexOf(m) < L.indexOf(c) ? c.nextElementSibling : c); });
-  kb.addEventListener('keydown', e => { const c = e.target.closest('.kc'); if (!c) return; const list = c.parentNode, i = [...list.children].indexOf(c), k = cols.indexOf(list), side = { ArrowLeft: cols[k - 1], ArrowRight: cols[k + 1] }[e.key];
+  kb.addEventListener('keydown', e => { const c = e.target.closest('.kc'); if (!c) return; const list = c.parentNode, i = [...list.children].indexOf(c), k = cols.indexOf(list), d = getComputedStyle(kb).direction === 'rtl' ? -1 : 1, side = { ArrowLeft: cols[k - d], ArrowRight: cols[k + d] }[e.key];
     if (e.key === 'Escape') { if (!up) return; e.stopPropagation(); pick(null); say.textContent = 'Nothing moved.'; } else if (e.key === 'Enter' || e.key === ' ') { if (!e.repeat) c.click(); } else if (!/^Arrow/.test(e.key)) return;
     else if (side) put(c, side, side.children[i] || null); else if (e.key === 'ArrowUp' && i) put(c, list, list.children[i - 1]); else if (e.key === 'ArrowDown' && c.nextElementSibling) put(c, list, list.children[i + 2] || null);
     e.preventDefault(); });
@@ -33,8 +33,9 @@ on('#g12-btn', 'click', e => { const c = $('#g12-cols'); c.hidden = !c.hidden; e
 // carousel
 (() => { const tr = $('#car-tr'), d = $('#car-d'); if (!tr) return; const n = tr.children.length;
   d.innerHTML = Array.from({ length: n }, (_, i) => `<button aria-label="Slide ${i + 1}"></button>`).join(''); const dots = [...d.children];
-  const cur = () => Math.round(tr.scrollLeft / (tr.clientWidth + 10));
-  const go = i => tr.scrollTo({ left: Math.max(0, Math.min(n - 1, i)) * (tr.clientWidth + 10), behavior: 'smooth' });
+  /* in a right-to-left page scrollLeft counts down from 0 */
+  const cur = () => Math.round(Math.abs(tr.scrollLeft) / (tr.clientWidth + 10)), side = () => getComputedStyle(tr).direction === 'rtl' ? -1 : 1;
+  const go = i => tr.scrollTo({ left: Math.max(0, Math.min(n - 1, i)) * (tr.clientWidth + 10) * side(), behavior: 'smooth' });
   const upd = () => { const i = cur(); dots.forEach((b, j) => { b.classList.toggle('on', i === j); if (i === j) b.setAttribute('aria-current', 'true'); else b.removeAttribute('aria-current'); }); };
   tr.addEventListener('scroll', upd, { passive: true }); dots.forEach((b, i) => b.addEventListener('click', () => go(i)));
   on('#car-p', 'click', () => go(cur() - 1)); on('#car-n', 'click', () => go(cur() + 1)); upd();

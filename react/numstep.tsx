@@ -17,12 +17,14 @@ export type NumberStepperProps = Omit<ComponentProps<'input'>, 'value' | 'defaul
   /** Says why the number was changed to the smallest or the largest one. */
   tooLow?: string;
   tooHigh?: string;
+  /** Shows when the text is not a number. */
+  notANumber?: string;
   /** The names of the two buttons. Say what they change, for example "One pack fewer". */
   lessLabel?: string;
   moreLabel?: string;
 };
 
-export function NumberStepper({ label, min, max, value, defaultValue = min, onValueChange, tooLow = `The smallest number is ${min}.`, tooHigh = `The largest number is ${max}.`, lessLabel, moreLabel, disabled, id, className = '', ...rest }: NumberStepperProps) {
+export function NumberStepper({ label, min, max, value, defaultValue = min, onValueChange, tooLow = `The smallest number is ${min}.`, tooHigh = `The largest number is ${max}.`, notANumber = `Type a number from ${min} to ${max}.`, lessLabel, moreLabel, disabled, id, className = '', ...rest }: NumberStepperProps) {
   const own = useId();
   const field = id ?? own;
   const [kept, setKept] = useState(defaultValue);
@@ -43,7 +45,7 @@ export function NumberStepper({ label, min, max, value, defaultValue = min, onVa
   const check = () => {
     if (draft === null) return;
     const typed = parseInt(draft, 10);
-    if (Number.isNaN(typed)) { setDraft(null); setWhy(`Type a number from ${min} to ${max}.`); } else set(typed);
+    if (Number.isNaN(typed)) { setDraft(null); setWhy(notANumber); } else set(typed);
   };
 
   const onKeyDown = (e: KeyboardEvent<HTMLInputElement>) => {

@@ -199,7 +199,48 @@ Use the kindofui reference code below for the look and behaviour. Adapt it to my
 .s-bau small { display: block; font: 500 10px/1.3 &quot;Helvetica Neue&quot;,Arial,sans-serif; margin-top: 6px; letter-spacing: .04em; }</code></pre></div>
 </div>
 <div data-k-fw="React" hidden>
-<p>An element makes no sense for a visual style. A style is for all of your app, and an element keeps its CSS to itself. Copy the CSS from the HTML choice.</p>
+<div class="k-code"><div class="k-ch"><h3>Install</h3><button type="button" class="k-btn" data-k-copy aria-label="Copy Install">Copy</button></div><pre tabindex="0" role="region" aria-label="Install" class="k-wrap"><code>npx shadcn add https://kindofui.vercel.app/r/react-bauhaus.json</code></pre></div>
+<p>Run the command in the folder of your project. It adds two files to src/kindofui/react: bauhaus.tsx and bauhaus.css.</p>
+<div class="k-code"><div class="k-ch"><h3>Example</h3><button type="button" class="k-btn" data-k-copy aria-label="Copy Example">Copy</button></div><pre tabindex="0" role="region" aria-label="Example"><code>import { BauhausPoster } from './kindofui/react/bauhaus';
+
+export default function App() {
+  return &lt;BauhausPoster lang=&quot;de&quot; title={&lt;&gt;bauhaus&lt;br /&gt;ausstellung&lt;/&gt;} note=&quot;weimar · juli bis sept 1923&quot; /&gt;;
+}</code></pre></div>
+<div class="k-code"><div class="k-ch"><h3>bauhaus.tsx</h3><button type="button" class="k-btn" data-k-copy aria-label="Copy bauhaus.tsx">Copy</button></div><pre tabindex="0" role="region" aria-label="bauhaus.tsx"><code>// Bauhaus, from kindofui: https://kindofui.vercel.app/patterns/bauhaus
+// SPDX-License-Identifier: MIT-0
+'use client';
+import type { ComponentProps, ReactNode } from 'react';
+import './bauhaus.css';
+
+export type BauhausPosterProps = Omit&lt;ComponentProps&lt;'section'&gt;, 'title' | 'children'&gt; &amp; {
+  /** Short lines work best. Break them with &lt;br /&gt;. */
+  title: ReactNode;
+  titleAs?: 'h1' | 'h2' | 'h3';
+  /** The small line under the title. */
+  note?: ReactNode;
+};
+
+/** A red square, a blue circle, a yellow triangle and a black bar, with the words at the bottom right. */
+export function BauhausPoster({ title, titleAs: Title = 'h2', note, className = '', ...rest }: BauhausPosterProps) {
+  return (
+    &lt;section {...rest} className={`kui-bauhaus ${className}`.trim()}&gt;
+      &lt;span className=&quot;sq&quot; aria-hidden=&quot;true&quot; /&gt;&lt;span className=&quot;ci&quot; aria-hidden=&quot;true&quot; /&gt;&lt;span className=&quot;tr&quot; aria-hidden=&quot;true&quot; /&gt;&lt;span className=&quot;bk&quot; aria-hidden=&quot;true&quot; /&gt;
+      &lt;div className=&quot;tx&quot;&gt;&lt;Title className=&quot;ti&quot;&gt;{title}&lt;/Title&gt;{note &amp;&amp; &lt;small&gt;{note}&lt;/small&gt;}&lt;/div&gt;
+    &lt;/section&gt;
+  );
+}</code></pre></div>
+<div class="k-code"><div class="k-ch"><h3>bauhaus.css</h3><button type="button" class="k-btn" data-k-copy aria-label="Copy bauhaus.css">Copy</button></div><pre tabindex="0" role="region" aria-label="bauhaus.css"><code>/* Bauhaus, from kindofui: https://kindofui.vercel.app/patterns/bauhaus
+   SPDX-License-Identifier: MIT-0 */
+.kui-bauhaus, .kui-bauhaus *, .kui-bauhaus *::before, .kui-bauhaus *::after { box-sizing: border-box; }
+.kui-bauhaus { position: relative; overflow-wrap: break-word; font: 15px/1.55 system-ui, sans-serif; color-scheme: light; background: #f2ece0; color: #111; display: grid; grid-template-columns: repeat(4,1fr); grid-template-rows: repeat(4,1fr); font-family: &quot;Helvetica Neue&quot;,Arial,sans-serif; min-height: 290px; }
+.kui-bauhaus .sq { grid-area: 1/1/3/3; background: #d62828; }
+.kui-bauhaus .ci { grid-area: 1/3/3/5; background: #003f88; border-radius: 50%; width: min(100%,136px); aspect-ratio: 1; max-width: 100%; justify-self: center; align-self: center; }
+.kui-bauhaus .tr { grid-area: 3/1/5/2; background: #fcbf49; clip-path: polygon(0 100%,100% 100%,50% 0); }
+.kui-bauhaus .bk { grid-area: 3/2/5/3; background: #111; width: 30%; justify-self: center; }
+.kui-bauhaus .tx { grid-area: 3/3/5/5; padding: 10px; font: 700 22px/1 &quot;Helvetica Neue&quot;,Arial,sans-serif; align-self: end; letter-spacing: -.02em; }
+.kui-bauhaus small { display: block; font: 500 10px/1.3 &quot;Helvetica Neue&quot;,Arial,sans-serif; margin-top: 6px; letter-spacing: .04em; }
+.kui-bauhaus .ti { margin: 0; font: inherit; letter-spacing: inherit; }</code></pre></div>
+<p>This is a React 19 component with TypeScript types. It uses only React and plain CSS. The files are yours, so you can change them.</p>
 </div>
 <div data-k-fw="Vue" hidden>
 <p>An element makes no sense for a visual style. A style is for all of your app, and an element keeps its CSS to itself. Copy the CSS from the HTML choice.</p>
@@ -221,7 +262,7 @@ Use the kindofui reference code below for the look and behaviour. Adapt it to my
 /* ---------- Break it, the button: only the open card and the pattern page have it. The first press loads the tool (src/break/break-it.js) ---------- */
 /* stands under the demo, in one bar with the State menu. code() gives the html, css and js that visitors copy. Returns a switch: true puts the bar in, false takes it out */
 function breakBar(stage, id, code) {
-  if (/^(kinetic|genz)$/.test(id)) return () => {};   /* a moving band of words and a collage: nothing to press, and their words run over the edges on purpose */
+  if (/^(kinetic|genz)$/.test(id)) return () => {};   /* a moving band of words, with nothing to press, and a collage with one button. Their words run over the edges on purpose */
   const root = document.createElement('div'); root.className = 'brk'; root.innerHTML = '<div class="brk-bar"><button type="button" class="brk-open" aria-expanded="false">Break it</button></div><p class="brk-say" role="status">Put this demo under stress. The result is measured here, in your browser.</p>';
   const open = root.querySelector('button'), line = root.querySelector('p'); let tool = null, menu = null;
   const load = () => window.kuiBreakIt ? 0 : new Promise((ok, no) => { const s = document.createElement('script'); s.src = '/patterns/break-it.js'; s.onload = ok; s.onerror = () => { s.remove(); no(); }; document.head.append(s); });

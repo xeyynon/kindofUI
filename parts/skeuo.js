@@ -31,6 +31,10 @@ const css = `
 .s-skeu .sw[aria-pressed="true"] { background: linear-gradient(#2f7d32,#5cbf60); }
 .s-skeu .sw[aria-pressed="true"]::after { left: 40px; }
 .s-skeu label { color: #f3e2c7; font: 600 11px Georgia,serif; display: grid; gap: 6px; justify-items: center; text-shadow: 0 1px 1px #000; }
+/* people who ask for less motion get none */
+@media (prefers-reduced-motion:reduce) {
+  .s-skeu, .s-skeu *, .s-skeu *::before, .s-skeu *::after { animation: none !important; transition: none !important; }
+}
 `;
 
 // The script of the pattern, the same as on its page. Here, "document" is only this copy.

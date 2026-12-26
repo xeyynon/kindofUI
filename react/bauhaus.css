@@ -1,0 +1,11 @@
+/* Bauhaus, from kindofui: https://kindofui.vercel.app/patterns/bauhaus
+   SPDX-License-Identifier: MIT-0 */
+.kui-bauhaus, .kui-bauhaus *, .kui-bauhaus *::before, .kui-bauhaus *::after { box-sizing: border-box; }
+.kui-bauhaus { position: relative; overflow-wrap: break-word; font: 15px/1.55 system-ui, sans-serif; color-scheme: light; background: #f2ece0; color: #111; display: grid; grid-template-columns: repeat(4,1fr); grid-template-rows: repeat(4,1fr); font-family: "Helvetica Neue",Arial,sans-serif; min-height: 290px; }
+.kui-bauhaus .sq { grid-area: 1/1/3/3; background: #d62828; }
+.kui-bauhaus .ci { grid-area: 1/3/3/5; background: #003f88; border-radius: 50%; width: min(100%,136px); aspect-ratio: 1; max-width: 100%; justify-self: center; align-self: center; }
+.kui-bauhaus .tr { grid-area: 3/1/5/2; background: #fcbf49; clip-path: polygon(0 100%,100% 100%,50% 0); }
+.kui-bauhaus .bk { grid-area: 3/2/5/3; background: #111; width: 30%; justify-self: center; }
+.kui-bauhaus .tx { grid-area: 3/3/5/5; padding: 10px; font: 700 22px/1 "Helvetica Neue",Arial,sans-serif; align-self: end; letter-spacing: -.02em; }
+.kui-bauhaus small { display: block; font: 500 10px/1.3 "Helvetica Neue",Arial,sans-serif; margin-top: 6px; letter-spacing: .04em; }
+.kui-bauhaus .ti { margin: 0; font: inherit; letter-spacing: inherit; }

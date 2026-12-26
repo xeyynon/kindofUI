@@ -7,16 +7,18 @@
 .kui-crumbs ol { flex-wrap: wrap; }
 .kui-crumbs li:not(:last-child)::after { content: "/"; content: "/" / ""; }
 .kui-crumbs .chev { display: flex; flex-wrap: wrap; }
-.kui-crumbs .chev span { background: #e8ecf4; padding: 6px 14px 6px 18px; clip-path: polygon(0 0,calc(100% - 10px) 0,100% 50%,calc(100% - 10px) 100%,0 100%,10px 50%); margin-right: -6px; font-size: 12px; }
-.kui-crumbs .chev span:first-child { clip-path: polygon(0 0,calc(100% - 10px) 0,100% 50%,calc(100% - 10px) 100%,0 100%); padding-left: 12px; }
+.kui-crumbs .chev span { background: #e8ecf4; padding: 6px 14px; padding-inline-start: 18px; clip-path: polygon(0 0,calc(100% - 10px) 0,100% 50%,calc(100% - 10px) 100%,0 100%,var(--cut,10px) 50%); margin-inline-end: -6px; font-size: 12px; }
+.kui-crumbs .chev span:first-child { --cut: 0px; padding-inline-start: 12px; }
+.kui-crumbs .chev span:dir(rtl) { clip-path: polygon(10px 0,100% 0,calc(100% - var(--cut,10px)) 50%,100% 100%,10px 100%,0 50%); }
 .kui-crumbs .chev span.on { background: #3557e0; color: #fff; }
 .kui-crumbs li { min-width: 0; overflow-wrap: anywhere; }
 .kui-crumbs a { color: #3557e0; text-decoration: none; }
 .kui-crumbs a:hover { text-decoration: underline; }
 .kui-crumbs.chev { display: block; color: #1f2430; }
 .kui-crumbs.chev ol { gap: 4px 0; }
-.kui-crumbs.chev li { background: #e8ecf4; padding: 6px 14px 6px 18px; clip-path: polygon(0 0,calc(100% - 10px) 0,100% 50%,calc(100% - 10px) 100%,0 100%,10px 50%); margin-right: -6px; font-size: 12px; }
-.kui-crumbs.chev li:first-child { clip-path: polygon(0 0,calc(100% - 10px) 0,100% 50%,calc(100% - 10px) 100%,0 100%); padding-left: 12px; }
+.kui-crumbs.chev li { background: #e8ecf4; padding: 6px 14px; padding-inline-start: 18px; clip-path: polygon(0 0,calc(100% - 10px) 0,100% 50%,calc(100% - 10px) 100%,0 100%,var(--cut,10px) 50%); margin-inline-end: -6px; font-size: 12px; }
+.kui-crumbs.chev li:first-child { --cut: 0px; padding-inline-start: 12px; }
+.kui-crumbs.chev li:dir(rtl) { clip-path: polygon(10px 0,100% 0,calc(100% - var(--cut,10px)) 50%,100% 100%,10px 100%,0 50%); }
 .kui-crumbs.chev li.on { background: #3557e0; color: #fff; }
 .kui-crumbs.chev a { color: inherit; }
 .kui-crumbs.chev a:focus-visible { outline-offset: -1px; }

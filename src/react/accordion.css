@@ -3,3 +3,6 @@
 .kui-accordion .title { margin: 0 0 8px; font: 700 15px var(--display); }
 .kui-accordion .body { margin: 0 0 10px; color: #555; }
 .kui-accordion summary > * { margin: 0; font: inherit; }
+@media (prefers-reduced-motion:reduce) {
+  .kui-accordion, .kui-accordion *, .kui-accordion *::before, .kui-accordion *::after { transition: none !important; animation: none !important; }
+}

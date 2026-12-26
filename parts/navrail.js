@@ -25,7 +25,7 @@ const css = `
 .s-rail button { font: inherit; cursor: pointer; }
 [hidden] { display: none !important; }
 .s-rail { overflow-wrap: anywhere; background: #fef7ff; color: #1d1b20; display: grid; grid-template-columns: 76px 1fr; font: 11px Roboto,system-ui,sans-serif; }
-.s-rail .rl { display: grid; align-content: start; justify-items: center; gap: 6px; padding: 8px 0; border-right: 1px solid #ece6f0; }
+.s-rail .rl { display: grid; align-content: start; justify-items: center; gap: 6px; padding: 8px 0; border-inline-end: 1px solid #ece6f0; }
 .s-rail .fb { width: 44px; height: 44px; border-radius: 14px; border: 0; background: #ffd8e4; font-size: 18px; margin-bottom: 4px; color: #31111d; }
 .s-rail .rl button[data-tab] { border: 0; background: none; display: grid; justify-items: center; gap: 3px; font-size: 11px; color: #49454f; }
 .s-rail .rl button i { font-style: normal; width: 52px; height: 30px; border-radius: 15px; display: grid; place-items: center; font-size: 15px; }
@@ -56,7 +56,7 @@ document.querySelectorAll('.s-rail:not([data-started])').forEach(demo => {
     tabs.forEach(b=>b.addEventListener('click',()=>pick(b)));
     if(aria)g.addEventListener('keydown',e=>{
       const i=tabs.indexOf(e.target),n=tabs.length;if(i<0)return;
-      const j={ArrowRight:(i+1)%n,ArrowLeft:(i+n-1)%n,Home:0,End:n-1}[e.key];
+      const d=getComputedStyle(g).direction==='rtl'?n-1:1,j={ArrowRight:(i+d)%n,ArrowLeft:(i+n-d)%n,Home:0,End:n-1}[e.key];
       if(j===undefined)return;e.preventDefault();pick(tabs[j],true);
     });
   });

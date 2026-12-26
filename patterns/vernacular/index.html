@@ -307,27 +307,29 @@ export type StarPageProps = Omit&lt;ComponentProps&lt;'div'&gt;, 'title'&gt; &am
   sign?: ReactNode;
   /** The number of visitors. It is only a number that you give. */
   visitors?: number;
+  /** The words before the number. */
+  visitorsLabel?: ReactNode;
 };
 
 /** A page on a tiled background of stars. Put the text in &lt;PageTable&gt;, because letters on stars are hard to read. */
-export function StarPage({ title, titleAs: Title = 'h2', sign, visitors, className = '', children, ...rest }: StarPageProps) {
+export function StarPage({ title, titleAs: Title = 'h2', sign, visitors, visitorsLabel = 'You are visitor', className = '', children, ...rest }: StarPageProps) {
   return (
     &lt;div {...rest} className={`kui-vernacular ${className}`.trim()}&gt;
       &lt;Title className=&quot;ti&quot;&gt;{title}&lt;/Title&gt;
       {sign &amp;&amp; &lt;div className=&quot;uc&quot;&gt;&lt;b&gt;{sign}&lt;/b&gt;&lt;/div&gt;}
       {children}
-      {visitors !== undefined &amp;&amp; &lt;p className=&quot;hit&quot;&gt;&lt;span&gt;You are visitor&lt;/span&gt; &lt;span className=&quot;n&quot;&gt;{String(visitors).padStart(7, '0')}&lt;/span&gt;&lt;/p&gt;}
+      {visitors !== undefined &amp;&amp; &lt;p className=&quot;hit&quot;&gt;&lt;span&gt;{visitorsLabel}&lt;/span&gt; &lt;span className=&quot;n&quot;&gt;{String(visitors).padStart(7, '0')}&lt;/span&gt;&lt;/p&gt;}
     &lt;/div&gt;
   );
 }
 
-export type PageTableProps = { menuTitle: ReactNode; links: readonly { label: ReactNode; href: string; isNew?: boolean }[]; children: ReactNode };
+export type PageTableProps = { menuTitle: ReactNode; links: readonly { label: ReactNode; href: string; isNew?: boolean }[]; /** The mark on a link with isNew. */ newLabel?: ReactNode; children: ReactNode };
 
 /** The menu on the left and the text on the right, in a table with a thick border, as in 1996. */
-export function PageTable({ menuTitle, links, children }: PageTableProps) {
+export function PageTable({ menuTitle, links, newLabel = 'NEW!', children }: PageTableProps) {
   return (
     &lt;table role=&quot;none&quot;&gt;&lt;tbody&gt;&lt;tr&gt;
-      &lt;td className=&quot;lk&quot;&gt;&lt;b&gt;{menuTitle}&lt;/b&gt;{links.map(l =&gt; &lt;span key={l.href}&gt;&lt;a href={l.href}&gt;{l.label}&lt;/a&gt;{l.isNew &amp;&amp; &lt;em&gt;NEW!&lt;/em&gt;}&lt;/span&gt;)}&lt;/td&gt;
+      &lt;td className=&quot;lk&quot;&gt;&lt;b&gt;{menuTitle}&lt;/b&gt;{links.map(l =&gt; &lt;span key={l.href}&gt;&lt;a href={l.href}&gt;{l.label}&lt;/a&gt;{l.isNew &amp;&amp; &lt;em&gt;{newLabel}&lt;/em&gt;}&lt;/span&gt;)}&lt;/td&gt;
       &lt;td&gt;{children}&lt;/td&gt;
     &lt;/tr&gt;&lt;/tbody&gt;&lt;/table&gt;
   );
@@ -401,7 +403,7 @@ document.querySelectorAll('.s-vern:not([data-started])').forEach(demo => {
 /* ---------- Break it, the button: only the open card and the pattern page have it. The first press loads the tool (src/break/break-it.js) ---------- */
 /* stands under the demo, in one bar with the State menu. code() gives the html, css and js that visitors copy. Returns a switch: true puts the bar in, false takes it out */
 function breakBar(stage, id, code) {
-  if (/^(kinetic|genz)$/.test(id)) return () => {};   /* a moving band of words and a collage: nothing to press, and their words run over the edges on purpose */
+  if (/^(kinetic|genz)$/.test(id)) return () => {};   /* a moving band of words, with nothing to press, and a collage with one button. Their words run over the edges on purpose */
   const root = document.createElement('div'); root.className = 'brk'; root.innerHTML = '<div class="brk-bar"><button type="button" class="brk-open" aria-expanded="false">Break it</button></div><p class="brk-say" role="status">Put this demo under stress. The result is measured here, in your browser.</p>';
   const open = root.querySelector('button'), line = root.querySelector('p'); let tool = null, menu = null;
   const load = () => window.kuiBreakIt ? 0 : new Promise((ok, no) => { const s = document.createElement('script'); s.src = '/patterns/break-it.js'; s.onload = ok; s.onerror = () => { s.remove(); no(); }; document.head.append(s); });

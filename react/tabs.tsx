@@ -31,8 +31,8 @@ export function Tabs({ label, tabs, value, defaultValue, onValueChange, classNam
   };
 
   const onKeyDown = (e: KeyboardEvent, i: number) => {
-    const n = tabs.length;
-    const steps: Record<string, number> = { ArrowRight: (i + 1) % n, ArrowLeft: (i + n - 1) % n, Home: 0, End: n - 1 };
+    const n = tabs.length, d = getComputedStyle(e.currentTarget).direction === 'rtl' ? n - 1 : 1;   // the arrows follow the direction of the page
+    const steps: Record<string, number> = { ArrowRight: (i + d) % n, ArrowLeft: (i + n - d) % n, Home: 0, End: n - 1 };
     const next = tabs[steps[e.key] ?? -1];
     if (!next) return;
     e.preventDefault();

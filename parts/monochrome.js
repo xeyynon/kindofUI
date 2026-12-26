@@ -5,7 +5,7 @@
 const html = `
 <div class="stage s-mono">
     <div class="l"><svg viewBox="0 0 120 70" aria-hidden="true"><path d="M8 52 C20 50 34 40 44 26 L58 30 C64 40 80 44 104 46 C112 47 114 56 108 60 L14 62 C8 62 6 56 8 52Z" fill="#fff"></path><path d="M14 62 L108 60" stroke="#000" stroke-width="3"></path><path d="M50 34 l6 2 M54 38 l6 2 M58 42 l6 2" stroke="#000" stroke-width="2"></path></svg></div>
-    <div class="r"><small>MODEL 01</small><h4>Everyday Runner</h4><p>One colour. Zero noise.</p><b>₹6,999</b><button>Add to bag</button></div>
+    <div class="r"><small>MODEL 01</small><h4>Everyday Runner</h4><p>One colour. Zero noise.</p><b>₹6,999</b><button type="button">Add to bag</button><p class="say" role="status"></p></div>
   </div>
 `;
 
@@ -33,7 +33,32 @@ const css = `
   .s-mono h4 { font-size: 19px; }
   .s-mono button { padding-inline: 12px; }
 }
+.s-mono .r .say:empty { position: absolute; }
+.s-mono .r .say { color: #000; }
+.s-mono :focus-visible { outline: 2px solid #000; outline-offset: 2px; }
 `;
+
+// The script of the pattern, the same as on its page. Here, "document" is only this copy.
+function start(document) {
+document.querySelectorAll('.s-mono:not([data-started])').forEach(demo => {
+  demo.dataset.started = '';
+  const $ = (s, r = demo) => r.querySelector(s), $$ = (s, r = demo) => [...r.querySelectorAll(s)];
+
+  // Monochrome: the bag
+  (() => { const st = demo; const b = $('button', st), say = $('.say', st);
+    b.addEventListener('click', () => { const on = !say.textContent; say.textContent = on ? 'One pair is in your bag.' : ''; b.textContent = on ? 'Remove' : 'Add to bag'; });
+  })();
+});
+}
+
+// What the script gets. All of it stops when "signal" stops.
+function own(root, signal) {
+  return [
+    {
+      querySelectorAll: s => root.querySelectorAll(s)
+    }
+  ];
+}
 
 class KuiMonochrome extends (globalThis.HTMLElement || class {}) {
   #life = null;
@@ -41,6 +66,7 @@ class KuiMonochrome extends (globalThis.HTMLElement || class {}) {
     if (this.#life) return;   // it was only moved
     const root = this.shadowRoot || this.attachShadow({ mode: 'open' }), { signal } = this.#life = new AbortController();
     root.innerHTML = '<style>' + css + '</style>' + html;
+    start(...own(root, signal));
   }
   disconnectedCallback() {
     queueMicrotask(() => { if (!this.isConnected && this.#life) { this.#life.abort(); this.#life = null; } });

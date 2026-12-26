@@ -18,7 +18,7 @@
    "path": "react/miller.css",
    "type": "registry:file",
    "target": "~/src/kindofui/react/miller.css",
-   "content": "/* Miller's law (chunking), from kindofui: https://kindofui.vercel.app/patterns/miller\n   SPDX-License-Identifier: MIT-0 */\n.kui-miller { --mono: \"JetBrains Mono\",ui-monospace,monospace; position: relative; overflow-wrap: break-word; font: 15px/1.55 system-ui, sans-serif; color: #1f2430; color-scheme: light; }\n/* fonts used (all on Google Fonts): JetBrains Mono */\n.kui-miller, .kui-miller *, .kui-miller *::before, .kui-miller *::after { box-sizing: border-box; }\ncode.kui-miller { font: 600 14px var(--mono); background: #fff; border: 1px solid #eee; border-radius: 6px; padding: 8px; overflow-wrap: anywhere; display: inline-block; }\n"
+   "content": "/* Miller's law (chunking), from kindofui: https://kindofui.vercel.app/patterns/miller\n   SPDX-License-Identifier: MIT-0 */\n.kui-miller { --body: \"Figtree\",system-ui,sans-serif; --mono: \"JetBrains Mono\",ui-monospace,monospace; position: relative; overflow-wrap: break-word; font: 15px/1.55 system-ui, sans-serif; color-scheme: light; color: #1f2430; }\n/* fonts used (all on Google Fonts): Figtree, JetBrains Mono */\n.kui-miller, .kui-miller *, .kui-miller *::before, .kui-miller *::after { box-sizing: border-box; }\n.kui-miller [hidden] { display: none !important; }\ncode.kui-miller { font: 600 14px var(--mono); background: #fff; border: 1px solid #eee; border-radius: 6px; padding: 8px; overflow-wrap: anywhere; display: inline-block; }\n.kui-miller :focus-visible { outline: 2px solid #1d4ed8; outline-offset: 2px; }\n"
   }
  ],
  "docs": "React 19 and TypeScript. Import from ./kindofui/react/miller. Help: https://kindofui.vercel.app/patterns/miller"

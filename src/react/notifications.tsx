@@ -26,12 +26,18 @@ export type NotificationsProps = Omit<ComponentProps<'div'>, 'children'> & {
   align?: 'start' | 'end';
   /** Shows when there are no items. */
   empty?: ReactNode;
+  /** The title of the list. */
+  heading?: ReactNode;
+  /** The button that marks all items. */
+  markAllLabel?: ReactNode;
+  /** The name of the bell, for a screen reader. */
+  bellLabel?: (unread: number) => string;
   /** Hidden text before an unread item. The eye sees the colour. */
   unreadLabel?: string;
 };
 
 /** A bell with the number of unread items, and the list that it shows and hides. */
-export function Notifications({ items, onMarkAllRead, open, defaultOpen = false, onOpenChange, align = 'end', empty = 'Nothing new.', unreadLabel = 'Unread', className = '', ...rest }: NotificationsProps) {
+export function Notifications({ items, onMarkAllRead, open, defaultOpen = false, onOpenChange, align = 'end', empty = 'Nothing new.', heading = 'Notifications', markAllLabel = 'Mark all as read', bellLabel = n => `Notifications, ${n || 'none'} unread`, unreadLabel = 'Unread', className = '', ...rest }: NotificationsProps) {
   const id = useId();
   const [own, setOwn] = useState(defaultOpen);
   const bell = useRef<HTMLButtonElement>(null);
@@ -46,13 +52,13 @@ export function Notifications({ items, onMarkAllRead, open, defaultOpen = false,
   return (
     <div {...rest} className={`kui-notifications ${className}`.trim()}
       onKeyDown={e => { if (e.key === 'Escape' && now) { e.preventDefault(); e.stopPropagation(); set(false); bell.current?.focus(); } }}>
-      <button ref={bell} type="button" className="bell" aria-expanded={now} aria-controls={now ? id : undefined} aria-label={`Notifications, ${unread || 'none'} unread`} onClick={() => set(!now)}>
+      <button ref={bell} type="button" className="bell" aria-expanded={now} aria-controls={now ? id : undefined} aria-label={bellLabel(unread)} onClick={() => set(!now)}>
         <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden="true"><path d="M6 16V11a6 6 0 0 1 12 0v5l2 2H4z" /><path d="M10 20a2 2 0 0 0 4 0" /></svg>
         {unread > 0 && <span className="bdg">{unread > 99 ? '99+' : unread}</span>}
       </button>
       {now && (
         <div className={align === 'start' ? 'pnl start' : 'pnl'} id={id}>
-          <div className="ph"><b>Notifications</b>{unread > 0 && <button type="button" onClick={() => { onMarkAllRead(); bell.current?.focus(); }}>Mark all as read</button>}</div>
+          <div className="ph"><b>{heading}</b>{unread > 0 && <button type="button" onClick={() => { onMarkAllRead(); bell.current?.focus(); }}>{markAllLabel}</button>}</div>
           {items.map(i => (
             <div key={i.id} className={i.unread ? 'nt un' : 'nt'}>
               <i aria-hidden="true" style={{ background: i.color ?? '#475569' }}>{i.sign}</i>

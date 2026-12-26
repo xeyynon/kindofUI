@@ -107,11 +107,15 @@ body{margin:0;background:var(--k-bg);color:var(--k-fg);font:400 16px/1.6 Figtree
 .s-car .sl { flex: 0 0 100%; scroll-snap-align: center; border-radius: 12px; padding: 18px; display: flex; flex-direction: column; justify-content: flex-end; color: #fff; text-shadow: 0 1px 4px rgba(0,0,0,.25); }
 .s-car .sl b { font: 800 22px var(--display); }
 .s-car .ar { position: absolute; top: calc(50% - 28px); width: 32px; height: 32px; border-radius: 50%; border: 0; background: rgba(255,255,255,.92); box-shadow: 0 2px 6px rgba(0,0,0,.2); font-size: 18px; line-height: 1; color: #1f2430; }
-.s-car .ar.l { left: 22px; }
-.s-car .ar.r { right: 22px; }
+.s-car .ar.l { inset-inline-start: 22px; }
+.s-car .ar.r { inset-inline-end: 22px; }
 .s-car .dots { display: flex; gap: 16px; justify-content: center; }
 .s-car .dots button { width: 8px; height: 8px; border-radius: 4px; border: 0; background: #d1d5db; padding: 0; transition: width .2s; }
 .s-car .dots button.on { width: 22px; background: #3557e0; }
+/* people who ask for less motion get none */
+@media (prefers-reduced-motion:reduce) {
+  .s-car, .s-car *, .s-car *::before, .s-car *::after { animation: none !important; transition: none !important; }
+}
 
 </style>
 <style>
@@ -177,6 +181,22 @@ body{margin:0;background:var(--k-bg);color:var(--k-fg);font:400 16px/1.6 Figtree
 [data-roll]:focus-visible{outline:2px solid var(--ring,#3557e0);outline-offset:2px}
 .stage[data-roll]:focus-visible{outline-offset:-3px}
 </style>
+<style>
+.k-wd[hidden],.k-wd [hidden]{display:none}
+.k-wd p{margin:0 0 16px;color:var(--k-muted)}
+.k-wd .k-pick{margin-bottom:12px}
+.k-wd figure{margin:0 0 24px}
+.k-wd figcaption{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:4px 12px;min-height:36px;margin-bottom:8px;font-size:14px;color:var(--k-muted)}
+.k-wd b{font-weight:600;color:var(--k-fg)}
+.k-wd .k-btn[aria-pressed="true"]{background:var(--k-fg);border-color:var(--k-fg);color:var(--k-bg)}
+.k-box{box-sizing:border-box;width:fit-content;max-width:100%;overflow:hidden;border:1px solid var(--k-line);border-radius:10px;background:var(--k-surface)}
+.k-box[tabindex="0"]{overflow-x:auto}
+.k-box:focus-visible{outline:2px solid var(--k-accent);outline-offset:2px}
+.k-box div{overflow:hidden}
+.k-box iframe{display:block;border:0;background:#fff;color-scheme:light;transform-origin:0 0}
+@media (min-width:800px){.k-wd figure:nth-of-type(2){margin-inline:-5px}.k-wd figure:nth-of-type(2) figcaption{margin-inline:5px}}
+@media (max-width:360px){.k-wd figure{margin-inline:-16px}.k-wd figcaption{margin-inline:16px}.k-box{border-inline:0;border-radius:0}}
+</style>
 </head>
 <body>
 <div class="k-page">
@@ -193,6 +213,12 @@ body{margin:0;background:var(--k-bg);color:var(--k-fg);font:400 16px/1.6 Figtree
   </div>
 
 </div>
+<section class="k-wd" id="k-wd" aria-labelledby="k-wd-h" hidden>
+<h2 class="k-h" id="k-wd-h">At three widths</h2>
+<p>The working demo in three frames. Each frame is a real window, so the width rules of the code act as on a phone, a tablet and a computer.</p>
+<fieldset class="k-pick"><legend>Direction</legend><label><input type="radio" name="k-dir" value="ltr" autocomplete="off" checked><span>Left to right</span></label><label><input type="radio" name="k-dir" value="rtl" autocomplete="off"><span>Right to left</span></label></fieldset>
+<p class="k-turn" role="status" hidden>The words stay English. Only the direction changes. Each English line keeps its reading order here. On your own page, put English lines in a bdi element for that.</p>
+</section>
 <section class="kp" data-pair aria-labelledby="k-try">
 <h2 class="k-h" id="k-try">Try both versions</h2>
 <p class="kp-task">Press Open the menu. Find the dish with no milk and press Add this dish.</p>
@@ -271,11 +297,15 @@ Real key presses in Chromium 158 on Windows, 25 December 2026. Not tested: other
 .s-car .sl { flex: 0 0 100%; scroll-snap-align: center; border-radius: 12px; padding: 18px; display: flex; flex-direction: column; justify-content: flex-end; color: #fff; text-shadow: 0 1px 4px rgba(0,0,0,.25); }
 .s-car .sl b { font: 800 22px var(--display); }
 .s-car .ar { position: absolute; top: calc(50% - 28px); width: 32px; height: 32px; border-radius: 50%; border: 0; background: rgba(255,255,255,.92); box-shadow: 0 2px 6px rgba(0,0,0,.2); font-size: 18px; line-height: 1; color: #1f2430; }
-.s-car .ar.l { left: 22px; }
-.s-car .ar.r { right: 22px; }
+.s-car .ar.l { inset-inline-start: 22px; }
+.s-car .ar.r { inset-inline-end: 22px; }
 .s-car .dots { display: flex; gap: 16px; justify-content: center; }
 .s-car .dots button { width: 8px; height: 8px; border-radius: 4px; border: 0; background: #d1d5db; padding: 0; transition: width .2s; }
-.s-car .dots button.on { width: 22px; background: #3557e0; }</code></pre></div>
+.s-car .dots button.on { width: 22px; background: #3557e0; }
+/* people who ask for less motion get none */
+@media (prefers-reduced-motion:reduce) {
+  .s-car, .s-car *, .s-car *::before, .s-car *::after { animation: none !important; transition: none !important; }
+}</code></pre></div>
 <div class="k-code"><div class="k-ch"><h3>JavaScript</h3><button type="button" class="k-btn" data-k-copy aria-label="Copy JavaScript">Copy</button></div><pre tabindex="0" role="region" aria-label="JavaScript"><code>document.querySelectorAll('.s-car:not([data-started])').forEach(demo =&gt; {
   // An id can be on a page only one time. The second copy gets &quot;-copy2&quot; after each id, the third &quot;-copy3&quot;.
   let copy = 1; while (document.querySelector(`.s-car[data-started=&quot;${copy}&quot;]`)) copy++;
@@ -290,8 +320,9 @@ Real key presses in Chromium 158 on Windows, 25 December 2026. Not tested: other
   // carousel
   (() =&gt; { const tr = $('#car-tr'), d = $('#car-d'); if (!tr) return; const n = tr.children.length;
     d.innerHTML = Array.from({ length: n }, (_, i) =&gt; `&lt;button aria-label=&quot;Slide ${i + 1}&quot;&gt;&lt;/button&gt;`).join(''); const dots = [...d.children];
-    const cur = () =&gt; Math.round(tr.scrollLeft / (tr.clientWidth + 10));
-    const go = i =&gt; tr.scrollTo({ left: Math.max(0, Math.min(n - 1, i)) * (tr.clientWidth + 10), behavior: 'smooth' });
+    /* in a right-to-left page scrollLeft counts down from 0 */
+    const cur = () =&gt; Math.round(Math.abs(tr.scrollLeft) / (tr.clientWidth + 10)), side = () =&gt; getComputedStyle(tr).direction === 'rtl' ? -1 : 1;
+    const go = i =&gt; tr.scrollTo({ left: Math.max(0, Math.min(n - 1, i)) * (tr.clientWidth + 10) * side(), behavior: 'smooth' });
     const upd = () =&gt; { const i = cur(); dots.forEach((b, j) =&gt; { b.classList.toggle('on', i === j); if (i === j) b.setAttribute('aria-current', 'true'); else b.removeAttribute('aria-current'); }); };
     tr.addEventListener('scroll', upd, { passive: true }); dots.forEach((b, i) =&gt; b.addEventListener('click', () =&gt; go(i)));
     on('#car-p', 'click', () =&gt; go(cur() - 1)); on('#car-n', 'click', () =&gt; go(cur() + 1)); upd();
@@ -322,15 +353,27 @@ import './carousel.css';
 
 const GAP = 10; // the space between two slides in the CSS
 
+const TEXTS = {
+  /** What a screen reader calls the whole part and each slide. */
+  carousel: 'carousel', slide: 'slide',
+  slides: 'Slides', previous: 'Previous slide', next: 'Next slide',
+  place: (n: number, all: number) =&gt; `${n} of ${all}`,
+  /** The name of each dot. */
+  go: (n: number) =&gt; `Slide ${n}`
+};
+
 export type CarouselProps = Omit&lt;ComponentProps&lt;'section'&gt;, 'children'&gt; &amp; {
   label: string;
   slides: readonly { id: string | number; content: ReactNode; style?: CSSProperties }[];
   /** Runs when another slide is in view. The first slide is 0. */
   onSlideChange?: (index: number) =&gt; void;
+  /** Your own words, for example in another language. */
+  texts?: Partial&lt;typeof TEXTS&gt;;
 };
 
 /** Scroll snap does the moving, so a finger, a wheel and the arrow keys work too. It never moves by itself. */
-export function Carousel({ label, slides, onSlideChange, className = '', ...rest }: CarouselProps) {
+export function Carousel({ label, slides, onSlideChange, texts, className = '', ...rest }: CarouselProps) {
+  const t = { ...TEXTS, ...texts };
   const row = useRef&lt;HTMLDivElement&gt;(null);
   const [now, setNow] = useState(0);
 
@@ -338,24 +381,25 @@ export function Carousel({ label, slides, onSlideChange, className = '', ...rest
     const el = row.current;
     if (!el) return;
     const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
-    el.scrollTo({ left: Math.max(0, Math.min(slides.length - 1, i)) * (el.clientWidth + GAP), behavior: calm ? 'auto' : 'smooth' });
+    const side = getComputedStyle(el).direction === 'rtl' ? -1 : 1;   // in a right-to-left page scrollLeft counts down from 0
+    el.scrollTo({ left: Math.max(0, Math.min(slides.length - 1, i)) * (el.clientWidth + GAP) * side, behavior: calm ? 'auto' : 'smooth' });
   };
   const onScroll = () =&gt; {
     const el = row.current;
     if (!el) return;
-    const i = Math.round(el.scrollLeft / (el.clientWidth + GAP));
+    const i = Math.round(Math.abs(el.scrollLeft) / (el.clientWidth + GAP));
     if (i !== now) { setNow(i); onSlideChange?.(i); }
   };
 
   return (
-    &lt;section {...rest} aria-roledescription=&quot;carousel&quot; aria-label={label} className={`kui-carousel ${className}`.trim()}&gt;
-      &lt;div ref={row} className=&quot;tr&quot; tabIndex={0} role=&quot;group&quot; aria-label=&quot;Slides&quot; onScroll={onScroll}&gt;
-        {slides.map((s, i) =&gt; &lt;div key={s.id} className=&quot;sl&quot; role=&quot;group&quot; aria-roledescription=&quot;slide&quot; aria-label={`${i + 1} of ${slides.length}`} style={s.style}&gt;{s.content}&lt;/div&gt;)}
+    &lt;section {...rest} aria-roledescription={t.carousel} aria-label={label} className={`kui-carousel ${className}`.trim()}&gt;
+      &lt;div ref={row} className=&quot;tr&quot; tabIndex={0} role=&quot;group&quot; aria-label={t.slides} onScroll={onScroll}&gt;
+        {slides.map((s, i) =&gt; &lt;div key={s.id} className=&quot;sl&quot; role=&quot;group&quot; aria-roledescription={t.slide} aria-label={t.place(i + 1, slides.length)} style={s.style}&gt;{s.content}&lt;/div&gt;)}
       &lt;/div&gt;
-      &lt;button type=&quot;button&quot; className=&quot;ar l&quot; aria-label=&quot;Previous slide&quot; onClick={() =&gt; go(now - 1)}&gt;‹&lt;/button&gt;
-      &lt;button type=&quot;button&quot; className=&quot;ar r&quot; aria-label=&quot;Next slide&quot; onClick={() =&gt; go(now + 1)}&gt;›&lt;/button&gt;
+      &lt;button type=&quot;button&quot; className=&quot;ar l&quot; aria-label={t.previous} onClick={() =&gt; go(now - 1)}&gt;‹&lt;/button&gt;
+      &lt;button type=&quot;button&quot; className=&quot;ar r&quot; aria-label={t.next} onClick={() =&gt; go(now + 1)}&gt;›&lt;/button&gt;
       &lt;div className=&quot;dots&quot;&gt;
-        {slides.map((s, i) =&gt; &lt;button key={s.id} type=&quot;button&quot; className={i === now ? 'on' : undefined} aria-label={`Slide ${i + 1}`} aria-current={i === now ? true : undefined} onClick={() =&gt; go(i)} /&gt;)}
+        {slides.map((s, i) =&gt; &lt;button key={s.id} type=&quot;button&quot; className={i === now ? 'on' : undefined} aria-label={t.go(i + 1)} aria-current={i === now ? true : undefined} onClick={() =&gt; go(i)} /&gt;)}
       &lt;/div&gt;
     &lt;/section&gt;
   );
@@ -371,11 +415,17 @@ export function Carousel({ label, slides, onSlideChange, className = '', ...rest
 .kui-carousel .sl { flex: 0 0 100%; scroll-snap-align: center; border-radius: 12px; padding: 18px; display: flex; flex-direction: column; justify-content: flex-end; color: #fff; text-shadow: 0 1px 4px rgba(0,0,0,.25); }
 .kui-carousel .sl b { font: 800 22px var(--display); }
 .kui-carousel .ar { position: absolute; top: calc(50% - 28px); width: 32px; height: 32px; border-radius: 50%; border: 0; background: rgba(255,255,255,.92); box-shadow: 0 2px 6px rgba(0,0,0,.2); font-size: 18px; line-height: 1; color: #1f2430; }
-.kui-carousel .ar.l { left: 8px; }
-.kui-carousel .ar.r { right: 8px; }
+.kui-carousel .ar.l { inset-inline-start: 8px; }
+.kui-carousel .ar.r { inset-inline-end: 8px; }
 .kui-carousel .dots { display: flex; gap: 16px; justify-content: center; }
 .kui-carousel .dots button { width: 8px; height: 8px; border-radius: 4px; border: 0; background: #d1d5db; padding: 0; transition: width .2s; }
-.kui-carousel .dots button.on { width: 22px; background: #3557e0; }</code></pre></div>
+.kui-carousel .dots button.on { width: 22px; background: #3557e0; }
+@media (prefers-reduced-motion:reduce) {
+  .kui-carousel, .kui-carousel *, .kui-carousel *::before, .kui-carousel *::after { animation: none !important; transition: none !important; }
+}
+@media (prefers-reduced-motion:reduce) {
+  .kui-carousel, .kui-carousel *, .kui-carousel *::before, .kui-carousel *::after { transition: none !important; animation: none !important; }
+}</code></pre></div>
 <p>This is a React 19 component with TypeScript types. It uses only React and plain CSS. The files are yours, so you can change them.</p>
 </div>
 <div data-k-fw="Vue" hidden>
@@ -417,8 +467,9 @@ document.querySelectorAll('.s-car:not([data-started])').forEach(demo => {
   // carousel
   (() => { const tr = $('#car-tr'), d = $('#car-d'); if (!tr) return; const n = tr.children.length;
     d.innerHTML = Array.from({ length: n }, (_, i) => `<button aria-label="Slide ${i + 1}"></button>`).join(''); const dots = [...d.children];
-    const cur = () => Math.round(tr.scrollLeft / (tr.clientWidth + 10));
-    const go = i => tr.scrollTo({ left: Math.max(0, Math.min(n - 1, i)) * (tr.clientWidth + 10), behavior: 'smooth' });
+    /* in a right-to-left page scrollLeft counts down from 0 */
+    const cur = () => Math.round(Math.abs(tr.scrollLeft) / (tr.clientWidth + 10)), side = () => getComputedStyle(tr).direction === 'rtl' ? -1 : 1;
+    const go = i => tr.scrollTo({ left: Math.max(0, Math.min(n - 1, i)) * (tr.clientWidth + 10) * side(), behavior: 'smooth' });
     const upd = () => { const i = cur(); dots.forEach((b, j) => { b.classList.toggle('on', i === j); if (i === j) b.setAttribute('aria-current', 'true'); else b.removeAttribute('aria-current'); }); };
     tr.addEventListener('scroll', upd, { passive: true }); dots.forEach((b, i) => b.addEventListener('click', () => go(i)));
     on('#car-p', 'click', () => go(cur() - 1)); on('#car-n', 'click', () => go(cur() + 1)); upd();
@@ -430,7 +481,7 @@ document.querySelectorAll('.s-car:not([data-started])').forEach(demo => {
 /* ---------- Break it, the button: only the open card and the pattern page have it. The first press loads the tool (src/break/break-it.js) ---------- */
 /* stands under the demo, in one bar with the State menu. code() gives the html, css and js that visitors copy. Returns a switch: true puts the bar in, false takes it out */
 function breakBar(stage, id, code) {
-  if (/^(kinetic|genz)$/.test(id)) return () => {};   /* a moving band of words and a collage: nothing to press, and their words run over the edges on purpose */
+  if (/^(kinetic|genz)$/.test(id)) return () => {};   /* a moving band of words, with nothing to press, and a collage with one button. Their words run over the edges on purpose */
   const root = document.createElement('div'); root.className = 'brk'; root.innerHTML = '<div class="brk-bar"><button type="button" class="brk-open" aria-expanded="false">Break it</button></div><p class="brk-say" role="status">Put this demo under stress. The result is measured here, in your browser.</p>';
   const open = root.querySelector('button'), line = root.querySelector('p'); let tool = null, menu = null;
   const load = () => window.kuiBreakIt ? 0 : new Promise((ok, no) => { const s = document.createElement('script'); s.src = '/patterns/break-it.js'; s.onload = ok; s.onerror = () => { s.remove(); no(); }; document.head.append(s); });
@@ -467,6 +518,39 @@ function rollKeys(stages) {
   return check;
 }
 window.kuiRolls = rollKeys([st]);
+})();
+</script>
+<script>
+(()=>{
+const get=(s, e=document)=>e.querySelector(s), make=t=>document.createElement(t), root=get('#k-wd'), pick=get('.k-pick', root), note=get('.k-turn', root);
+const code=n=>get(`[data-k-fw="HTML"] pre[aria-label="${n}"]`)?.textContent||'';
+const fonts=[...document.querySelectorAll('link[rel=stylesheet][href*="fonts.g"]')].map(l=>l.outerHTML).join('');
+const rtl=()=>get('input:checked', pick).value==='rtl';
+const lines=S=>{for (const e of S.querySelectorAll('*')) {if (e.closest('bdi,svg,script,style')||get(':scope>bdi', e)) continue;
+const row=/flex|grid/.test(getComputedStyle(e).display), L=[[]];for (const n of e.childNodes) if (n.tagName==='BR'||(row&&n.nodeType!==3)) L.push([]);else L.at(-1).push(n);
+for (const r of L) {while (r.length&&/^[\s←↑→↓▲▾★]*$/.test(r.at(-1).textContent)) r.pop();if (!r.some(n=>n.nodeType===3&&n.data.trim())) continue;
+const a=r[0], z=r.at(-1), at=a.nodeType===3?/^[\s▲★]*/.exec(a.data)[0].length:0;if (z.nodeType===3) z.splitText(z.data.replace(/[\s→↓▾]+$/, '').length);
+if (at) r[0]=a.splitText(at);const b=make('bdi');b.dir='ltr';r[0].before(b);b.append(...r);}}};
+const frames=[320, 768, 1280].map(w=>{
+const fig=make('figure');fig.innerHTML=`<figcaption><span><b>${w} px</b> <span></span></span><button type="button" class="k-btn" aria-pressed="false" aria-label="Full size, ${w} px" hidden>Full size</button></figcaption><div class="k-box" role="group" aria-label="Frame of ${w} px"><div></div></div>`;root.append(fig);
+const box=get('.k-box', fig), fit=box.firstChild, say=get('b+span', fig), full=get('button', fig);let f=null, high=291;
+const size=()=>{const s=Math.min(1, (fig.clientWidth-2)/w), one=s===1||full.ariaPressed==='true', now=one?1:s;
+full.hidden=s===1;say.textContent=one?'at full size':`wide, shown at ${Math.round(s*100)}%`;fit.style.cssText=`width:${w*now}px;height:${Math.ceil(high*now)}px`;
+box.tabIndex=s<1&&one?0:-1;
+if (f) f.style.cssText=`width:${w}px;height:${high}px;transform:scale(${now})`;if (rtl()&&one) box.scrollLeft=w;};
+const load=()=>{const g=f=make('iframe'), turned=rtl();high=291;g.title=`Demo at ${w} px, ${turned?'right to left':'left to right'}`;
+g.srcdoc=`<!doctype html><html lang="en" dir="${turned?'rtl':'ltr'}"><title>Demo</title>${fonts}<style>[data-roll]:focus-visible{outline:2px solid #3557e0;outline-offset:-3px}[dir=rtl] q{direction:ltr;unicode-bidi:isolate;text-align:end}body{margin:0;font:400 16px/1.6 Figtree,system-ui,sans-serif}\n${code('CSS')}</style><body>${code('HTML')}<script>${code('JavaScript')}<\/script></html>`;
+g.onload=()=>{const d=g.contentDocument, S=get('.stage', d);
+d.onclick=e=>{if (e.target.closest('a[href]')) e.preventDefault();};d.onsubmit=()=>false;
+const see=()=>{if (turned) lines(S);if (S.scrollHeight>S.clientHeight+1) S.style.height=S.scrollHeight+S.offsetHeight-S.clientHeight+'px';if (g===f&&S.offsetHeight!==high) {high=S.offsetHeight;size();}};
+if (turned) d.querySelectorAll('[placeholder]').forEach(i=>{i.placeholder+='\u200e';});new g.contentWindow.MutationObserver(see).observe(S, {childList:1, subtree:1, characterData:1, attributes:1});new g.contentWindow.ResizeObserver(see).observe(S);see();d.fonts.ready.then(see);window.kuiRolls?.(S);g.dataset.ready='';};
+fit.replaceChildren(g);size();};
+full.onclick=()=>{full.ariaPressed=full.ariaPressed!=='true';size();};new ResizeObserver(size).observe(fig);size();
+new IntersectionObserver((es, o)=>{if (es.some(x=>x.isIntersecting)) {o.disconnect();load();}}, {rootMargin:'300px 0px'}).observe(fig);
+return ()=>f&&load();
+});
+pick.onchange=()=>{note.hidden=!rtl();frames.forEach(again=>again());};
+root.hidden=false;
 })();
 </script>
 <script>

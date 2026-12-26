@@ -123,6 +123,10 @@ body{margin:0;background:var(--k-bg);color:var(--k-fg);font:400 16px/1.6 Figtree
 .s-val .mt { height: 5px; background: #eceef2; border-radius: 3px; overflow: hidden; }
 .s-val .mt i { display: block; height: 100%; width: 0; transition: width .2s,background .2s; }
 .s-val button { margin-top: 4px; border: 0; background: #3557e0; color: #fff; border-radius: 7px; padding: 8px; font-weight: 600; }
+/* people who ask for less motion get none */
+@media (prefers-reduced-motion:reduce) {
+  .s-val, .s-val *, .s-val *::before, .s-val *::after { animation: none !important; transition: none !important; }
+}
 
 </style>
 <style>
@@ -302,7 +306,11 @@ Real key presses in Chromium 158 on Windows, 25 December 2026. Not tested: other
 .s-val .sum a { color: #b3261e; font-size: 12px; }
 .s-val .mt { height: 5px; background: #eceef2; border-radius: 3px; overflow: hidden; }
 .s-val .mt i { display: block; height: 100%; width: 0; transition: width .2s,background .2s; }
-.s-val button { margin-top: 4px; border: 0; background: #3557e0; color: #fff; border-radius: 7px; padding: 8px; font-weight: 600; }</code></pre></div>
+.s-val button { margin-top: 4px; border: 0; background: #3557e0; color: #fff; border-radius: 7px; padding: 8px; font-weight: 600; }
+/* people who ask for less motion get none */
+@media (prefers-reduced-motion:reduce) {
+  .s-val, .s-val *, .s-val *::before, .s-val *::after { animation: none !important; transition: none !important; }
+}</code></pre></div>
 <div class="k-code"><div class="k-ch"><h3>JavaScript</h3><button type="button" class="k-btn" data-k-copy aria-label="Copy JavaScript">Copy</button></div><pre tabindex="0" role="region" aria-label="JavaScript"><code>document.querySelectorAll('.s-val:not([data-started])').forEach(demo =&gt; {
   // An id can be on a page only one time. The second copy gets &quot;-copy2&quot; after each id, the third &quot;-copy3&quot;.
   let copy = 1; while (document.querySelector(`.s-val[data-started=&quot;${copy}&quot;]`)) copy++;
@@ -378,6 +386,8 @@ import { useEffect, useId, useRef, useState } from 'react';
 import type { FormEvent, ReactNode } from 'react';
 import './validation.css';
 
+const TEXTS = { /** Above the list of mistakes. */ problem: 'There is a problem:', /** Hidden word before each mistake. */ error: 'Error:' };
+
 export type FormField = {
   name: string;
   label: string;
@@ -399,6 +409,8 @@ export type ValidatedFormProps = {
   onSubmit: (values: Record&lt;string, string&gt;) =&gt; void;
   /** Shows under the button, for example &quot;Account created.&quot; */
   message?: ReactNode;
+  /** Your own words, for example in another language. */
+  texts?: Partial&lt;typeof TEXTS&gt;;
   className?: string;
 };
 
@@ -408,7 +420,8 @@ const colors = ['#dc2626', '#f97316', '#eab308', '#22c55e', '#16a34a'];
  * No errors at the start. A field is checked when it loses the focus, and again while somebody types once it shows an error.
  * The button always works: it checks all fields and moves the focus to a list of the mistakes.
  */
-export function ValidatedForm({ fields, submitLabel, onSubmit, message, className = '' }: ValidatedFormProps) {
+export function ValidatedForm({ fields, submitLabel, onSubmit, message, texts, className = '' }: ValidatedFormProps) {
+  const t = { ...TEXTS, ...texts };
   const id = useId();
   const [values, setValues] = useState&lt;Record&lt;string, string&gt;&gt;(() =&gt; Object.fromEntries(fields.map(f =&gt; [f.name, f.defaultValue ?? ''])));
   // A field that is not here yet was not checked. An empty text means that it is fine.
@@ -436,7 +449,7 @@ export function ValidatedForm({ fields, submitLabel, onSubmit, message, classNam
       &lt;form ref={form} noValidate onSubmit={submit}&gt;
         {mistakes.length &gt; 0 &amp;&amp; (
           &lt;div ref={list} className=&quot;sum&quot; role=&quot;alert&quot; tabIndex={-1}&gt;
-            &lt;b&gt;There is a problem:&lt;/b&gt;
+            &lt;b&gt;{t.problem}&lt;/b&gt;
             &lt;ul&gt;
               {mistakes.map(f =&gt; &lt;li key={f.name}&gt;&lt;a href={`#${id}-${f.name}`} onClick={e =&gt; { e.preventDefault(); form.current?.querySelector&lt;HTMLElement&gt;(`[name=&quot;${CSS.escape(f.name)}&quot;]`)?.focus(); }}&gt;{f.label}&lt;/a&gt;&lt;/li&gt;)}
             &lt;/ul&gt;
@@ -451,7 +464,7 @@ export function ValidatedForm({ fields, submitLabel, onSubmit, message, classNam
               &lt;input id={field} name={f.name} type={f.type ?? 'text'} autoComplete={f.autoComplete} value={text} className={look || undefined} aria-invalid={error ? true : undefined} aria-describedby={`${field}-m`}
                 onChange={e =&gt; { setValues({ ...values, [f.name]: e.target.value }); if (error) check(f, e.target.value); }} onBlur={() =&gt; check(f, text)} /&gt;
               {f.strength &amp;&amp; &lt;div className=&quot;mt&quot; aria-hidden=&quot;true&quot;&gt;&lt;i style={{ width: `${strong * 25 || 6}%`, background: colors[strong] }} /&gt;&lt;/div&gt;}
-              &lt;span className={`msg ${look}`.trim()} id={`${field}-m`}&gt;{error ? &lt;&gt;&lt;span className=&quot;vh&quot;&gt;Error: &lt;/span&gt;{error}&lt;/&gt; : look &amp;&amp; f.good?.(text)}&lt;/span&gt;
+              &lt;span className={`msg ${look}`.trim()} id={`${field}-m`}&gt;{error ? &lt;&gt;&lt;span className=&quot;vh&quot;&gt;{t.error} &lt;/span&gt;{error}&lt;/&gt; : look &amp;&amp; f.good?.(text)}&lt;/span&gt;
             &lt;/div&gt;
           );
         })}
@@ -488,7 +501,13 @@ export function ValidatedForm({ fields, submitLabel, onSubmit, message, classNam
 .kui-validation .mt { height: 5px; background: #eceef2; border-radius: 3px; overflow: hidden; }
 .kui-validation .mt i { display: block; height: 100%; width: 0; transition: width .2s,background .2s; }
 .kui-validation button { margin-top: 4px; border: 0; background: #3557e0; color: #fff; border-radius: 7px; padding: 8px; font-weight: 600; }
-.kui-validation .fd { display: grid; gap: 3px; }</code></pre></div>
+@media (prefers-reduced-motion:reduce) {
+  .kui-validation, .kui-validation *, .kui-validation *::before, .kui-validation *::after { animation: none !important; transition: none !important; }
+}
+.kui-validation .fd { display: grid; gap: 3px; }
+@media (prefers-reduced-motion:reduce) {
+  .kui-validation, .kui-validation *, .kui-validation *::before, .kui-validation *::after { transition: none !important; animation: none !important; }
+}</code></pre></div>
 <p>This is a React 19 component with TypeScript types. It uses only React and plain CSS. The files are yours, so you can change them.</p>
 </div>
 <div data-k-fw="Vue" hidden>
@@ -563,7 +582,7 @@ document.querySelectorAll('.s-val:not([data-started])').forEach(demo => {
 /* ---------- Break it, the button: only the open card and the pattern page have it. The first press loads the tool (src/break/break-it.js) ---------- */
 /* stands under the demo, in one bar with the State menu. code() gives the html, css and js that visitors copy. Returns a switch: true puts the bar in, false takes it out */
 function breakBar(stage, id, code) {
-  if (/^(kinetic|genz)$/.test(id)) return () => {};   /* a moving band of words and a collage: nothing to press, and their words run over the edges on purpose */
+  if (/^(kinetic|genz)$/.test(id)) return () => {};   /* a moving band of words, with nothing to press, and a collage with one button. Their words run over the edges on purpose */
   const root = document.createElement('div'); root.className = 'brk'; root.innerHTML = '<div class="brk-bar"><button type="button" class="brk-open" aria-expanded="false">Break it</button></div><p class="brk-say" role="status">Put this demo under stress. The result is measured here, in your browser.</p>';
   const open = root.querySelector('button'), line = root.querySelector('p'); let tool = null, menu = null;
   const load = () => window.kuiBreakIt ? 0 : new Promise((ok, no) => { const s = document.createElement('script'); s.src = '/patterns/break-it.js'; s.onload = ok; s.onerror = () => { s.remove(); no(); }; document.head.append(s); });

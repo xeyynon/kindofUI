@@ -1,4 +1,7 @@
 .kui-carousel { background: drop; padding: drop; }
 .kui-carousel .tr { height: 224px; }
-.kui-carousel .ar.l { left: 8px; }
-.kui-carousel .ar.r { right: 8px; }
+.kui-carousel .ar.l { inset-inline-start: 8px; }
+.kui-carousel .ar.r { inset-inline-end: 8px; }
+@media (prefers-reduced-motion:reduce) {
+  .kui-carousel, .kui-carousel *, .kui-carousel *::before, .kui-carousel *::after { transition: none !important; animation: none !important; }
+}

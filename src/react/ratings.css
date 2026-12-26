@@ -1,2 +1,5 @@
 .kui-ratings { background: drop; padding: drop; }
 .kui-ratings .you { border-top: drop; padding-top: drop; }
+@media (prefers-reduced-motion:reduce) {
+  .kui-ratings, .kui-ratings *, .kui-ratings *::before, .kui-ratings *::after { transition: none !important; animation: none !important; }
+}

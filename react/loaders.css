@@ -20,7 +20,11 @@
 .kui-loaders .lb.busy::before { content: ""; width: 12px; height: 12px; border-radius: 50%; border: 2px solid rgba(255,255,255,.5); border-top-color: #fff; animation: kui-loaders-spin .7s linear infinite; }
 @keyframes kui-loaders-spin { to{transform:rotate(1turn)} }
 @keyframes kui-loaders-bnc { 0%,60%,100%{transform:none;opacity:.4}30%{transform:translateY(-6px);opacity:1} }
+@media (prefers-reduced-motion:reduce) {
+  .kui-loaders, .kui-loaders *, .kui-loaders *::before, .kui-loaders *::after { animation: none !important; transition: none !important; }
+}
 .kui-loaders .txt { display: block; }
 @media (prefers-reduced-motion:reduce) {
+  .kui-loaders, .kui-loaders *, .kui-loaders::before, .kui-loaders *::before, .kui-loaders *::after { transition: none !important; }
   .kui-loaders .sp1, .kui-loaders .dts i, .kui-loaders .lb.busy::before { animation-duration: 3s; }
 }

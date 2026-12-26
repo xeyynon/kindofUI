@@ -13,6 +13,9 @@
 .kui-skeuo .sw[aria-pressed="true"] { background: linear-gradient(#2f7d32,#5cbf60); }
 .kui-skeuo .sw[aria-pressed="true"]::after { left: 40px; }
 label.kui-skeuo { color: #f3e2c7; font: 600 11px Georgia,serif; display: grid; gap: 6px; justify-items: center; text-shadow: 0 1px 1px #000; }
+@media (prefers-reduced-motion:reduce) {
+  .kui-skeuo, .kui-skeuo *, .kui-skeuo *::before, .kui-skeuo *::after { animation: none !important; transition: none !important; }
+}
 .kui-skeuo .sw:focus-visible { outline: 3px solid #fff; outline-offset: 2px; }
 @media (prefers-reduced-motion: reduce) {
   .kui-skeuo .sw::after { transition: none; }

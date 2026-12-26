@@ -114,6 +114,10 @@ body{margin:0;background:var(--k-bg);color:var(--k-fg);font:400 16px/1.6 Figtree
   .s-mono h4 { font-size: 19px; }
   .s-mono button { padding-inline: 12px; }
 }
+.s-mono .r .say:empty { position: absolute; }
+.s-mono .r .say { color: #000; }
+.s-mono :focus-visible { outline: 2px solid #000; outline-offset: 2px; }
+
 </style>
 <style>
 /* ---------- Break it: the bar under the open demo, in the look of the State menu (src/js/30-break-it.js) ---------- */
@@ -151,7 +155,7 @@ body{margin:0;background:var(--k-bg);color:var(--k-fg);font:400 16px/1.6 Figtree
 <div class="k-demo" role="group" aria-label="Live demo: Monochrome">
 <div class="stage s-mono">
     <div class="l"><svg viewBox="0 0 120 70" aria-hidden="true"><path d="M8 52 C20 50 34 40 44 26 L58 30 C64 40 80 44 104 46 C112 47 114 56 108 60 L14 62 C8 62 6 56 8 52Z" fill="#fff"></path><path d="M14 62 L108 60" stroke="#000" stroke-width="3"></path><path d="M50 34 l6 2 M54 38 l6 2 M58 42 l6 2" stroke="#000" stroke-width="2"></path></svg></div>
-    <div class="r"><small>MODEL 01</small><h4 role="none">Everyday Runner</h4><p>One colour. Zero noise.</p><b>₹6,999</b><button>Add to bag</button></div>
+    <div class="r"><small>MODEL 01</small><h4 role="none">Everyday Runner</h4><p>One colour. Zero noise.</p><b>₹6,999</b><button type="button">Add to bag</button><p class="say" role="status"></p></div>
   </div>
 
 </div>
@@ -196,7 +200,7 @@ Use the kindofui reference code below for the look and behaviour. Adapt it to my
 <div data-k-fw="HTML">
 <div class="k-code"><div class="k-ch"><h3>HTML</h3><button type="button" class="k-btn" data-k-copy aria-label="Copy HTML">Copy</button></div><pre tabindex="0" role="region" aria-label="HTML"><code>&lt;div class=&quot;stage s-mono&quot;&gt;
     &lt;div class=&quot;l&quot;&gt;&lt;svg viewBox=&quot;0 0 120 70&quot; aria-hidden=&quot;true&quot;&gt;&lt;path d=&quot;M8 52 C20 50 34 40 44 26 L58 30 C64 40 80 44 104 46 C112 47 114 56 108 60 L14 62 C8 62 6 56 8 52Z&quot; fill=&quot;#fff&quot;&gt;&lt;/path&gt;&lt;path d=&quot;M14 62 L108 60&quot; stroke=&quot;#000&quot; stroke-width=&quot;3&quot;&gt;&lt;/path&gt;&lt;path d=&quot;M50 34 l6 2 M54 38 l6 2 M58 42 l6 2&quot; stroke=&quot;#000&quot; stroke-width=&quot;2&quot;&gt;&lt;/path&gt;&lt;/svg&gt;&lt;/div&gt;
-    &lt;div class=&quot;r&quot;&gt;&lt;small&gt;MODEL 01&lt;/small&gt;&lt;h4&gt;Everyday Runner&lt;/h4&gt;&lt;p&gt;One colour. Zero noise.&lt;/p&gt;&lt;b&gt;₹6,999&lt;/b&gt;&lt;button&gt;Add to bag&lt;/button&gt;&lt;/div&gt;
+    &lt;div class=&quot;r&quot;&gt;&lt;small&gt;MODEL 01&lt;/small&gt;&lt;h4&gt;Everyday Runner&lt;/h4&gt;&lt;p&gt;One colour. Zero noise.&lt;/p&gt;&lt;b&gt;₹6,999&lt;/b&gt;&lt;button type=&quot;button&quot;&gt;Add to bag&lt;/button&gt;&lt;p class=&quot;say&quot; role=&quot;status&quot;&gt;&lt;/p&gt;&lt;/div&gt;
   &lt;/div&gt;</code></pre></div>
 <div class="k-code"><div class="k-ch"><h3>CSS</h3><button type="button" class="k-btn" data-k-copy aria-label="Copy CSS">Copy</button></div><pre tabindex="0" role="region" aria-label="CSS"><code>:root { --display: &quot;Bricolage Grotesque&quot;,system-ui,sans-serif; --mono: &quot;JetBrains Mono&quot;,ui-monospace,monospace; }
 /* fonts used (all on Google Fonts): Bricolage Grotesque, JetBrains Mono */
@@ -218,10 +222,89 @@ Use the kindofui reference code below for the look and behaviour. Adapt it to my
   .s-mono .r { padding: 18px 10px; }
   .s-mono h4 { font-size: 19px; }
   .s-mono button { padding-inline: 12px; }
-}</code></pre></div>
+}
+.s-mono .r .say:empty { position: absolute; }
+.s-mono .r .say { color: #000; }
+.s-mono :focus-visible { outline: 2px solid #000; outline-offset: 2px; }</code></pre></div>
+<div class="k-code"><div class="k-ch"><h3>JavaScript</h3><button type="button" class="k-btn" data-k-copy aria-label="Copy JavaScript">Copy</button></div><pre tabindex="0" role="region" aria-label="JavaScript"><code>document.querySelectorAll('.s-mono:not([data-started])').forEach(demo =&gt; {
+  demo.dataset.started = '';
+  const $ = (s, r = demo) =&gt; r.querySelector(s), $$ = (s, r = demo) =&gt; [...r.querySelectorAll(s)];
+
+  // Monochrome: the bag
+  (() =&gt; { const st = demo; const b = $('button', st), say = $('.say', st);
+    b.addEventListener('click', () =&gt; { const on = !say.textContent; say.textContent = on ? 'One pair is in your bag.' : ''; b.textContent = on ? 'Remove' : 'Add to bag'; });
+  })();
+});</code></pre></div>
 </div>
 <div data-k-fw="React" hidden>
-<p>An element makes no sense for a visual style. A style is for all of your app, and an element keeps its CSS to itself. Copy the CSS from the HTML choice.</p>
+<div class="k-code"><div class="k-ch"><h3>Install</h3><button type="button" class="k-btn" data-k-copy aria-label="Copy Install">Copy</button></div><pre tabindex="0" role="region" aria-label="Install" class="k-wrap"><code>npx shadcn add https://kindofui.vercel.app/r/react-monochrome.json</code></pre></div>
+<p>Run the command in the folder of your project. It adds two files to src/kindofui/react: monochrome.tsx and monochrome.css.</p>
+<div class="k-code"><div class="k-ch"><h3>Example</h3><button type="button" class="k-btn" data-k-copy aria-label="Copy Example">Copy</button></div><pre tabindex="0" role="region" aria-label="Example"><code>import { useState } from 'react';
+import { MonoProduct } from './kindofui/react/monochrome';
+
+const shoe = (
+  &lt;svg viewBox=&quot;0 0 120 70&quot; role=&quot;img&quot; aria-label=&quot;A white running shoe&quot;&gt;
+    &lt;path d=&quot;M8 52 C20 50 34 40 44 26 L58 30 C64 40 80 44 104 46 C112 47 114 56 108 60 L14 62 C8 62 6 56 8 52Z&quot; fill=&quot;#fff&quot; /&gt;
+    &lt;path d=&quot;M14 62 L108 60&quot; stroke=&quot;#000&quot; strokeWidth=&quot;3&quot; /&gt;&lt;path d=&quot;M50 34 l6 2 M54 38 l6 2 M58 42 l6 2&quot; stroke=&quot;#000&quot; strokeWidth=&quot;2&quot; /&gt;
+  &lt;/svg&gt;
+);
+
+export default function App() {
+  const [added, setAdded] = useState(false);
+  return (
+    &lt;MonoProduct picture={shoe} label=&quot;MODEL 01&quot; title=&quot;Everyday Runner&quot;&gt;
+      &lt;p&gt;One colour. Zero noise.&lt;/p&gt;
+      &lt;b&gt;₹6,999&lt;/b&gt;
+      &lt;button type=&quot;button&quot; onClick={() =&gt; setAdded(!added)}&gt;{added ? 'In the bag' : 'Add to bag'}&lt;/button&gt;
+    &lt;/MonoProduct&gt;
+  );
+}</code></pre></div>
+<div class="k-code"><div class="k-ch"><h3>monochrome.tsx</h3><button type="button" class="k-btn" data-k-copy aria-label="Copy monochrome.tsx">Copy</button></div><pre tabindex="0" role="region" aria-label="monochrome.tsx"><code>// Monochrome, from kindofui: https://kindofui.vercel.app/patterns/monochrome
+// SPDX-License-Identifier: MIT-0
+'use client';
+import type { ComponentProps, ReactNode } from 'react';
+import './monochrome.css';
+
+export type MonoProductProps = Omit&lt;ComponentProps&lt;'section'&gt;, 'title'&gt; &amp; {
+  /** Stands on the black half. Use a white drawing, or a photo without colors. */
+  picture: ReactNode;
+  /** The small line over the title. */
+  label?: ReactNode;
+  title: ReactNode;
+  titleAs?: 'h1' | 'h2' | 'h3';
+};
+
+/** A product in black, white and grey. A &lt;p&gt;, a &lt;b&gt; for the price and a &lt;button&gt; in it get the look. The fonts are Bricolage Grotesque and JetBrains Mono: load them on your page, or the fonts of the system show. */
+export function MonoProduct({ picture, label, title, titleAs: Title = 'h2', className = '', children, ...rest }: MonoProductProps) {
+  return (
+    &lt;section {...rest} className={`kui-monochrome ${className}`.trim()}&gt;
+      &lt;div className=&quot;l&quot;&gt;{picture}&lt;/div&gt;
+      &lt;div className=&quot;r&quot;&gt;{label &amp;&amp; &lt;small&gt;{label}&lt;/small&gt;}&lt;Title className=&quot;ti&quot;&gt;{title}&lt;/Title&gt;{children}&lt;/div&gt;
+    &lt;/section&gt;
+  );
+}</code></pre></div>
+<div class="k-code"><div class="k-ch"><h3>monochrome.css</h3><button type="button" class="k-btn" data-k-copy aria-label="Copy monochrome.css">Copy</button></div><pre tabindex="0" role="region" aria-label="monochrome.css"><code>/* Monochrome, from kindofui: https://kindofui.vercel.app/patterns/monochrome
+   SPDX-License-Identifier: MIT-0 */
+.kui-monochrome { --display: &quot;Bricolage Grotesque&quot;,system-ui,sans-serif; --mono: &quot;JetBrains Mono&quot;,ui-monospace,monospace; position: relative; font: 15px/1.55 system-ui, sans-serif; color-scheme: light; background: #fff; color: #000; display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); overflow-wrap: anywhere; container-type: inline-size; min-height: 290px; }
+/* fonts used (all on Google Fonts): Bricolage Grotesque, JetBrains Mono */
+.kui-monochrome, .kui-monochrome *, .kui-monochrome *::before, .kui-monochrome *::after { box-sizing: border-box; }
+.kui-monochrome button { font: inherit; cursor: pointer; }
+.kui-monochrome .l { background: #000; display: grid; place-items: center; padding: 16px; }
+.kui-monochrome .l svg { width: 100%; max-width: 150px; }
+.kui-monochrome .r { padding: 18px; display: grid; gap: 6px; align-content: center; }
+.kui-monochrome small { font: 600 10px var(--mono); letter-spacing: .2em; }
+.kui-monochrome .ti { margin: 0; font: 800 24px/1 var(--display); }
+.kui-monochrome p { margin: 0; font-size: 12px; color: #555; }
+.kui-monochrome button { justify-self: start; background: #000; color: #fff; border: 0; padding: 8px 16px; font-weight: 600; }
+@container (max-width:270px) {
+  .kui-monochrome .r { padding: 18px 10px; }
+  .kui-monochrome .ti { font-size: 19px; }
+  .kui-monochrome button { padding-inline: 12px; }
+}
+.kui-monochrome :focus-visible { outline: 2px solid #000; outline-offset: 2px; }
+.kui-monochrome .l img { width: 100%; height: 100%; object-fit: cover; }
+.kui-monochrome button:focus-visible { outline: 2px solid #000; outline-offset: 2px; }</code></pre></div>
+<p>This is a React 19 component with TypeScript types. It uses only React and plain CSS. The files are yours, so you can change them.</p>
 </div>
 <div data-k-fw="Vue" hidden>
 <p>An element makes no sense for a visual style. A style is for all of your app, and an element keeps its CSS to itself. Copy the CSS from the HTML choice.</p>
@@ -239,11 +322,22 @@ Use the kindofui reference code below for the look and behaviour. Adapt it to my
 <div id="k-say" role="status" style="position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)"></div>
 </div>
 <script>
+document.querySelectorAll('.s-mono:not([data-started])').forEach(demo => {
+  demo.dataset.started = '';
+  const $ = (s, r = demo) => r.querySelector(s), $$ = (s, r = demo) => [...r.querySelectorAll(s)];
+
+  // Monochrome: the bag
+  (() => { const st = demo; const b = $('button', st), say = $('.say', st);
+    b.addEventListener('click', () => { const on = !say.textContent; say.textContent = on ? 'One pair is in your bag.' : ''; b.textContent = on ? 'Remove' : 'Add to bag'; });
+  })();
+});
+</script>
+<script>
 (() => {
 /* ---------- Break it, the button: only the open card and the pattern page have it. The first press loads the tool (src/break/break-it.js) ---------- */
 /* stands under the demo, in one bar with the State menu. code() gives the html, css and js that visitors copy. Returns a switch: true puts the bar in, false takes it out */
 function breakBar(stage, id, code) {
-  if (/^(kinetic|genz)$/.test(id)) return () => {};   /* a moving band of words and a collage: nothing to press, and their words run over the edges on purpose */
+  if (/^(kinetic|genz)$/.test(id)) return () => {};   /* a moving band of words, with nothing to press, and a collage with one button. Their words run over the edges on purpose */
   const root = document.createElement('div'); root.className = 'brk'; root.innerHTML = '<div class="brk-bar"><button type="button" class="brk-open" aria-expanded="false">Break it</button></div><p class="brk-say" role="status">Put this demo under stress. The result is measured here, in your browser.</p>';
   const open = root.querySelector('button'), line = root.querySelector('p'); let tool = null, menu = null;
   const load = () => window.kuiBreakIt ? 0 : new Promise((ok, no) => { const s = document.createElement('script'); s.src = '/patterns/break-it.js'; s.onload = ok; s.onerror = () => { s.remove(); no(); }; document.head.append(s); });

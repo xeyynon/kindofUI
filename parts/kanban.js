@@ -97,7 +97,7 @@ document.querySelectorAll('.s-kb:not([data-started])').forEach(demo => {
     dragItems(kb, { item: '.kc', list: '.cards', began: () => pick(null), ended: tell });
     kb.addEventListener('click', e => { const c = e.target.closest('.kc'), col = e.target.closest('.col'); if (!up) { if (c) pick(c); return; } if (!col) return; const m = up; pick(null); if (c === m) return;
       const list = $('.cards', col), L = [...list.children]; put(m, list, !c ? null : L.includes(m) && L.indexOf(m) < L.indexOf(c) ? c.nextElementSibling : c); });
-    kb.addEventListener('keydown', e => { const c = e.target.closest('.kc'); if (!c) return; const list = c.parentNode, i = [...list.children].indexOf(c), k = cols.indexOf(list), side = { ArrowLeft: cols[k - 1], ArrowRight: cols[k + 1] }[e.key];
+    kb.addEventListener('keydown', e => { const c = e.target.closest('.kc'); if (!c) return; const list = c.parentNode, i = [...list.children].indexOf(c), k = cols.indexOf(list), d = getComputedStyle(kb).direction === 'rtl' ? -1 : 1, side = { ArrowLeft: cols[k - d], ArrowRight: cols[k + d] }[e.key];
       if (e.key === 'Escape') { if (!up) return; e.stopPropagation(); pick(null); say.textContent = 'Nothing moved.'; } else if (e.key === 'Enter' || e.key === ' ') { if (!e.repeat) c.click(); } else if (!/^Arrow/.test(e.key)) return;
       else if (side) put(c, side, side.children[i] || null); else if (e.key === 'ArrowUp' && i) put(c, list, list.children[i - 1]); else if (e.key === 'ArrowDown' && c.nextElementSibling) put(c, list, list.children[i + 2] || null);
       e.preventDefault(); });

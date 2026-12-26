@@ -102,12 +102,13 @@ body{margin:0;background:var(--k-bg);color:var(--k-fg);font:400 16px/1.6 Figtree
 .s-lbd,.s-bsh,.s-ash,.s-ban,.s-pq,.s-spl,.s-spsh,.s-anc,.s-cvw,.s-onep { height: auto; min-height: 290px; background: #fff; color: #1f2430; font-size: 13px; overflow-wrap: anywhere; }
 .s-cvw { display: grid; grid-template-rows: 1fr auto; }
 .s-cvw .cols { display: flex; height: 258px; overflow: auto hidden; }
-.s-cvw [role=listbox] { flex: 1 0 150px; max-width: 210px; margin: 0; padding: 5px; list-style: none; overflow: hidden auto; border-right: 1px solid #d6dae1; }
-.s-cvw li { position: relative; padding: 6px 20px 6px 9px; border-radius: 5px; cursor: pointer; }
+.s-cvw [role=listbox] { flex: 1 0 150px; max-width: 210px; margin: 0; padding: 5px; list-style: none; overflow: hidden auto; border-inline-end: 1px solid #d6dae1; }
+.s-cvw li { position: relative; padding: 6px 9px; padding-inline-end: 20px; border-radius: 5px; cursor: pointer; }
 .s-cvw li[aria-selected="true"] { background: #dfe4ec; font-weight: 600; }
 .s-cvw li[aria-selected="true"]:focus { background: #1d4ed8; color: #fff; }
 .s-cvw li:focus-visible { outline-offset: 0; box-shadow: 0 0 0 2px #fff; }
-.s-cvw .dir::after { content: ""; position: absolute; right: 10px; top: calc(50% - 3px); width: 5px; height: 5px; border: solid currentColor; border-width: 1.6px 1.6px 0 0; transform: rotate(45deg); }
+.s-cvw .dir::after { content: ""; position: absolute; inset-inline-end: 10px; top: calc(50% - 3px); width: 5px; height: 5px; border: solid currentColor; border-width: 1.6px 1.6px 0 0; transform: rotate(45deg); }
+.s-cvw .dir:dir(rtl)::after { transform: rotate(-135deg); }
 .s-cvw .inf { flex: 1 0 150px; padding: 12px; overflow: auto; }
 .s-cvw .inf svg { width: 44px; height: 54px; }
 .s-cvw .inf p { margin: 3px 0 0; color: #475063; }
@@ -139,6 +140,22 @@ body{margin:0;background:var(--k-bg);color:var(--k-fg);font:400 16px/1.6 Figtree
 [data-roll]:focus-visible{outline:2px solid var(--ring,#3557e0);outline-offset:2px}
 .stage[data-roll]:focus-visible{outline-offset:-3px}
 </style>
+<style>
+.k-wd[hidden],.k-wd [hidden]{display:none}
+.k-wd p{margin:0 0 16px;color:var(--k-muted)}
+.k-wd .k-pick{margin-bottom:12px}
+.k-wd figure{margin:0 0 24px}
+.k-wd figcaption{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:4px 12px;min-height:36px;margin-bottom:8px;font-size:14px;color:var(--k-muted)}
+.k-wd b{font-weight:600;color:var(--k-fg)}
+.k-wd .k-btn[aria-pressed="true"]{background:var(--k-fg);border-color:var(--k-fg);color:var(--k-bg)}
+.k-box{box-sizing:border-box;width:fit-content;max-width:100%;overflow:hidden;border:1px solid var(--k-line);border-radius:10px;background:var(--k-surface)}
+.k-box[tabindex="0"]{overflow-x:auto}
+.k-box:focus-visible{outline:2px solid var(--k-accent);outline-offset:2px}
+.k-box div{overflow:hidden}
+.k-box iframe{display:block;border:0;background:#fff;color-scheme:light;transform-origin:0 0}
+@media (min-width:800px){.k-wd figure:nth-of-type(2){margin-inline:-5px}.k-wd figure:nth-of-type(2) figcaption{margin-inline:5px}}
+@media (max-width:360px){.k-wd figure{margin-inline:-16px}.k-wd figcaption{margin-inline:16px}.k-box{border-inline:0;border-radius:0}}
+</style>
 </head>
 <body>
 <div class="k-page">
@@ -154,6 +171,12 @@ body{margin:0;background:var(--k-bg);color:var(--k-fg);font:400 16px/1.6 Figtree
   </div>
 
 </div>
+<section class="k-wd" id="k-wd" aria-labelledby="k-wd-h" hidden>
+<h2 class="k-h" id="k-wd-h">At three widths</h2>
+<p>The working demo in three frames. Each frame is a real window, so the width rules of the code act as on a phone, a tablet and a computer.</p>
+<fieldset class="k-pick"><legend>Direction</legend><label><input type="radio" name="k-dir" value="ltr" autocomplete="off" checked><span>Left to right</span></label><label><input type="radio" name="k-dir" value="rtl" autocomplete="off"><span>Right to left</span></label></fieldset>
+<p class="k-turn" role="status" hidden>The words stay English. Only the direction changes. Each English line keeps its reading order here. On your own page, put English lines in a bdi element for that.</p>
+</section>
 <dl class="k-facts">
 <div><dt>Also called</dt><dd>miller columns.</dd></div>
 <div><dt>Good for</dt><dd>Deep folders in which people go back and forth between levels.</dd></div>
@@ -229,12 +252,13 @@ Real key presses in Chromium 158 on Windows, 25 December 2026. Not tested: other
 .s-lbd,.s-bsh,.s-ash,.s-ban,.s-pq,.s-spl,.s-spsh,.s-anc,.s-cvw,.s-onep { height: auto; min-height: 290px; background: #fff; color: #1f2430; font-size: 13px; overflow-wrap: anywhere; }
 .s-cvw { display: grid; grid-template-rows: 1fr auto; }
 .s-cvw .cols { display: flex; height: 258px; overflow: auto hidden; }
-.s-cvw [role=listbox] { flex: 1 0 150px; max-width: 210px; margin: 0; padding: 5px; list-style: none; overflow: hidden auto; border-right: 1px solid #d6dae1; }
-.s-cvw li { position: relative; padding: 6px 20px 6px 9px; border-radius: 5px; cursor: pointer; }
+.s-cvw [role=listbox] { flex: 1 0 150px; max-width: 210px; margin: 0; padding: 5px; list-style: none; overflow: hidden auto; border-inline-end: 1px solid #d6dae1; }
+.s-cvw li { position: relative; padding: 6px 9px; padding-inline-end: 20px; border-radius: 5px; cursor: pointer; }
 .s-cvw li[aria-selected=&quot;true&quot;] { background: #dfe4ec; font-weight: 600; }
 .s-cvw li[aria-selected=&quot;true&quot;]:focus { background: #1d4ed8; color: #fff; }
 .s-cvw li:focus-visible { outline-offset: 0; box-shadow: 0 0 0 2px #fff; }
-.s-cvw .dir::after { content: &quot;&quot;; position: absolute; right: 10px; top: calc(50% - 3px); width: 5px; height: 5px; border: solid currentColor; border-width: 1.6px 1.6px 0 0; transform: rotate(45deg); }
+.s-cvw .dir::after { content: &quot;&quot;; position: absolute; inset-inline-end: 10px; top: calc(50% - 3px); width: 5px; height: 5px; border: solid currentColor; border-width: 1.6px 1.6px 0 0; transform: rotate(45deg); }
+.s-cvw .dir:dir(rtl)::after { transform: rotate(-135deg); }
 .s-cvw .inf { flex: 1 0 150px; padding: 12px; overflow: auto; }
 .s-cvw .inf svg { width: 44px; height: 54px; }
 .s-cvw .inf p { margin: 3px 0 0; color: #475063; }
@@ -250,25 +274,174 @@ Real key presses in Chromium 158 on Windows, 25 December 2026. Not tested: other
     const add = (dir, name) =&gt; { const u = el('ul'); u.setAttribute('role', 'listbox'); u.setAttribute('aria-label', name); Object.keys(dir).forEach((k, i) =&gt; { const li = el('li', typeof dir[k] === 'string' ? '' : 'dir', k); li.setAttribute('role', 'option'); li.setAttribute('aria-selected', 'false'); if (li.className) li.setAttribute('aria-description', 'folder'); li.tabIndex = i ? -1 : 0; li._v = dir[k]; u.append(li); }); box.append(u); return u; };
     const pick = (li, focus) =&gt; { const u = li.parentNode; while (u.nextSibling) u.nextSibling.remove(); $$('li', u).forEach(x =&gt; { x.setAttribute('aria-selected', x === li); x.tabIndex = x === li ? 0 : -1; });
       if (li.className) add(li._v, li.textContent); else { const d = el('div', 'inf'); d.innerHTML = '&lt;svg viewBox=&quot;0 0 44 54&quot; aria-hidden=&quot;true&quot;&gt;&lt;path d=&quot;M3 2h26l12 12v38H3z&quot; fill=&quot;#fff&quot; stroke=&quot;#868e9c&quot; stroke-width=&quot;2&quot;/&gt;&lt;path d=&quot;M29 2v12h12&quot; fill=&quot;none&quot; stroke=&quot;#868e9c&quot; stroke-width=&quot;2&quot;/&gt;&lt;/svg&gt;'; d.append(el('b', '', li.textContent), el('p', '', li._v)); box.append(d); }
-      st.textContent = $$('ul', box).map(picked).filter(Boolean).map(x =&gt; x.textContent).join(' / '); if (focus) li.focus({ preventScroll: true }); box.scrollLeft = box.scrollWidth; };
+      st.textContent = $$('ul', box).map(picked).filter(Boolean).map(x =&gt; x.textContent).join(' / '); if (focus) li.focus({ preventScroll: true }); box.scrollLeft = box.scrollWidth * (getComputedStyle(box).direction === 'rtl' ? -1 : 1); };
     box.addEventListener('click', e =&gt; { const li = e.target.closest('li'); if (li) pick(li, true); });
     box.addEventListener('keydown', e =&gt; { const li = e.target.closest('li'); if (!li || e.ctrlKey || e.metaKey || e.altKey) return; const u = li.parentNode, all = $$('li', u), i = all.indexOf(li), at = $$('ul', box).indexOf(u), next = col(at + 1);
-      let to = { ArrowDown: all[i + 1] || li, ArrowUp: all[i - 1] || li, Home: all[0], End: all[all.length - 1], ArrowRight: li.ariaSelected !== 'true' ? li : next ? picked(next) || $('li', next) : li, ArrowLeft: at ? picked(col(at - 1)) : li, Enter: li, ' ': li }[e.key];
+      const key = getComputedStyle(box).direction === 'rtl' &amp;&amp; { ArrowLeft: 'ArrowRight', ArrowRight: 'ArrowLeft' }[e.key] || e.key;
+        let to = { ArrowDown: all[i + 1] || li, ArrowUp: all[i - 1] || li, Home: all[0], End: all[all.length - 1], ArrowRight: li.ariaSelected !== 'true' ? li : next ? picked(next) || $('li', next) : li, ArrowLeft: at ? picked(col(at - 1)) : li, Enter: li, ' ': li }[key];
       if (!to &amp;&amp; /^\S$/.test(e.key)) to = [...all.slice(i + 1), ...all.slice(0, i)].find(x =&gt; x.textContent.toLowerCase().startsWith(e.key.toLowerCase())); if (!to) return; e.preventDefault(); if (to !== li || li.ariaSelected !== 'true') pick(to, true); });
     add(tree, 'Studio'); pick($$('li', box)[2]); pick($$('li', col(1))[0]); box.scrollLeft = 0;
   })();
 });</code></pre></div>
 </div>
 <div data-k-fw="React" hidden>
-<p>This card has no React component yet. The file below is a custom element, and you can use it in a React app.</p>
-<div class="k-code"><div class="k-ch"><h3>Install</h3><button type="button" class="k-btn" data-k-copy aria-label="Copy Install">Copy</button></div><pre tabindex="0" role="region" aria-label="Install" class="k-wrap"><code>npx shadcn add https://kindofui.vercel.app/r/columnview.json</code></pre></div>
-<p>Run the command in the folder of your project. It adds one file: <code>src/kindofui/columnview.js</code>. <a href="/parts/columnview.js" download>Or download the file.</a></p>
-<div class="k-code"><div class="k-ch"><h3>Use in React</h3><button type="button" class="k-btn" data-k-copy aria-label="Copy Use in React">Copy</button></div><pre tabindex="0" role="region" aria-label="Use in React" class="k-wrap"><code>import './kindofui/columnview.js';
+<div class="k-code"><div class="k-ch"><h3>Install</h3><button type="button" class="k-btn" data-k-copy aria-label="Copy Install">Copy</button></div><pre tabindex="0" role="region" aria-label="Install" class="k-wrap"><code>npx shadcn add https://kindofui.vercel.app/r/react-columnview.json</code></pre></div>
+<p>Run the command in the folder of your project. It adds two files to src/kindofui/react: columnview.tsx and columnview.css.</p>
+<div class="k-code"><div class="k-ch"><h3>Example</h3><button type="button" class="k-btn" data-k-copy aria-label="Copy Example">Copy</button></div><pre tabindex="0" role="region" aria-label="Example"><code>import { ColumnView } from './kindofui/react/columnview';
+import type { ColumnItem } from './kindofui/react/columnview';
+
+const folder = (label: string, children: ColumnItem[]): ColumnItem =&gt; ({ id: label, label, children });
+const file = (label: string, info: string): ColumnItem =&gt; ({ id: label, label, info });
+
+const files = [
+  folder('Portraits', [file('Farida, passport photo.jpg', '1.1 MB, 3 November'), file('Tariq and the twins.jpg', '4.8 MB, 9 November')]),
+  folder('Products', [
+    folder('Brass lamps', [file('Lamp, front.jpg', '2.9 MB, 12 October'), file('Lamp, switched on.jpg', '3.1 MB, 12 October')]),
+    folder('Tea tins', [file('Six tins in a row.jpg', '3.6 MB, 20 October')])
+  ]),
+  folder('Weddings', [
+    folder('Meera and Arjun', [file('Ceremony.jpg', '5.2 MB, 28 November'), file('Guests at the gate.jpg', '4.4 MB, 28 November'), file('Lunch.jpg', '3.9 MB, 28 November')]),
+    folder('Zoya and Imran', [file('Evening lights.jpg', '4.1 MB, 6 December')])
+  ]),
+  file('Price list.pdf', '180 KB, 1 September')
+];
 
 export default function App() {
-  return &lt;kui-columnview /&gt;;
+  return &lt;ColumnView label=&quot;Files of the studio&quot; rootLabel=&quot;Studio&quot; items={files} defaultValue={['Weddings', 'Meera and Arjun']} /&gt;;
 }</code></pre></div>
-<p>This is a custom element: one file that makes a new HTML tag. The text and data are fixed until you edit the file. The CSS of your page does not style the parts inside it. A value that a person enters does not go out with your form.</p>
+<div class="k-code"><div class="k-ch"><h3>columnview.tsx</h3><button type="button" class="k-btn" data-k-copy aria-label="Copy columnview.tsx">Copy</button></div><pre tabindex="0" role="region" aria-label="columnview.tsx"><code>// Column view, from kindofui: https://kindofui.vercel.app/patterns/columnview
+// SPDX-License-Identifier: MIT-0
+'use client';
+import { useEffect, useRef, useState } from 'react';
+import type { ComponentProps, KeyboardEvent, ReactNode } from 'react';
+import './columnview.css';
+
+export type ColumnItem = {
+  /** Different from the other ids in the same folder. */
+  id: string;
+  label: string;
+  /** A folder has this list. It can be empty. */
+  children?: readonly ColumnItem[];
+  /** The line under the name of an open file, for example &quot;1.1 MB, 3 November&quot;. */
+  info?: ReactNode;
+  /** Shows in place of the sheet of paper when the file is open. */
+  preview?: ReactNode;
+};
+
+export type ColumnViewProps = Omit&lt;ComponentProps&lt;'div'&gt;, 'children' | 'defaultValue'&gt; &amp; {
+  /** The name of the whole part, for a screen reader. */
+  label: string;
+  /** The name of the first column, for a screen reader. The other columns have the name of their folder. */
+  rootLabel: string;
+  items: readonly ColumnItem[];
+  /** The ids on the way to the open item, from left to right. Leave it out, and the component keeps it itself. */
+  value?: readonly string[];
+  defaultValue?: readonly string[];
+  onValueChange?: (path: string[]) =&gt; void;
+  /** Writes the line at the bottom from the names on the way. */
+  pathText?: (names: string[]) =&gt; ReactNode;
+  /** What a screen reader says after the name of a folder. */
+  folderLabel?: string;
+  /** Shows in place of a column when a folder has no items. */
+  empty?: ReactNode;
+};
+
+/** Each folder opens in a new column on the right. One Tab stop for each column. The up and down arrow keys move in a column, left and right between columns. */
+export function ColumnView({ label, rootLabel, items, value, defaultValue = [], onValueChange, pathText = names =&gt; names.join(' / '), folderLabel = 'folder', empty = 'This folder is empty', className = '', ...rest }: ColumnViewProps) {
+  const [own, setOwn] = useState(defaultValue);
+  const box = useRef&lt;HTMLDivElement&gt;(null);
+  const moved = useRef(false);
+  const now = value ?? own, place = now.join('\n');
+
+  // The open items from left to right, and a column for the first level and for each open folder.
+  const chosen: ColumnItem[] = [], columns = [{ name: rootLabel, list: items }];
+  for (const id of now) {
+    const item = columns.at(-1)?.list.find(x =&gt; x.id === id);
+    if (!item) break;
+    chosen.push(item);
+    if (!item.children) break;
+    columns.push({ name: item.label, list: item.children });
+  }
+  const last = chosen.at(-1), file = last?.children ? undefined : last;
+
+  // The newest column comes into view after a choice, but not when the page opens.
+  useEffect(() =&gt; { if (moved.current &amp;&amp; box.current) box.current.scrollLeft = box.current.scrollWidth; }, [place]);
+
+  const pick = (column: number, item: ColumnItem, row: Element | null | undefined) =&gt; {
+    const next = [...chosen.slice(0, column).map(x =&gt; x.id), item.id];
+    moved.current = true;
+    if (row instanceof HTMLElement) {
+      row.focus({ preventScroll: true });
+      // Keep the item in view in its column, and do not scroll the page.
+      const list = row.parentElement;
+      if (list) list.scrollTop = Math.min(row.offsetTop - 5, Math.max(list.scrollTop, row.offsetTop + row.offsetHeight + 5 - list.clientHeight));
+    }
+    if (next.join('\n') === place) return;
+    if (value === undefined) setOwn(next);
+    onValueChange?.(next);
+  };
+
+  const onKeyDown = (e: KeyboardEvent, column: number, i: number) =&gt; {
+    const list = columns[column]?.list ?? [], item = list[i];
+    if (!item || e.ctrlKey || e.metaKey || e.altKey) return;
+    const right = columns[column + 1]?.list ?? [], isOpen = chosen[column] === item;
+    let to = column, at = i;
+    if (e.key === 'ArrowDown') at = Math.min(i + 1, list.length - 1);
+    else if (e.key === 'ArrowUp') at = Math.max(i - 1, 0);
+    else if (e.key === 'Home') at = 0;
+    else if (e.key === 'End') at = list.length - 1;
+    else if (e.key === 'ArrowRight') { if (isOpen &amp;&amp; right.length) { to = column + 1; at = Math.max(0, right.findIndex(x =&gt; x === chosen[to])); } }
+    else if (e.key === 'ArrowLeft') { if (column) { to = column - 1; at = columns[to]?.list.findIndex(x =&gt; x === chosen[to]) ?? 0; } }
+    else if (/^\S$/.test(e.key)) {
+      const fits = [...list.keys()].map(k =&gt; (i + 1 + k) % list.length).find(k =&gt; list[k]?.label.toLowerCase().startsWith(e.key.toLowerCase()));
+      if (fits === undefined) return;
+      at = fits;
+    } else if (e.key !== 'Enter' &amp;&amp; e.key !== ' ') return;
+    e.preventDefault();
+    const next = columns[to]?.list[at];
+    if (next &amp;&amp; (next !== item || !isOpen)) pick(to, next, box.current?.children[to]?.children[at]);
+  };
+
+  return (
+    &lt;div {...rest} className={`kui-columnview ${className}`.trim()}&gt;
+      &lt;div ref={box} className=&quot;cols&quot; role=&quot;group&quot; aria-label={label}&gt;
+        {columns.map((c, n) =&gt; c.list.length ? (
+          &lt;ul key={n} role=&quot;listbox&quot; aria-label={c.name}&gt;
+            {c.list.map((x, i) =&gt; (
+              &lt;li key={x.id} role=&quot;option&quot; aria-selected={x === chosen[n]} aria-description={x.children &amp;&amp; folderLabel} className={x.children &amp;&amp; 'dir'} tabIndex={(chosen[n] ? x === chosen[n] : i === 0) ? 0 : -1}
+                onClick={e =&gt; pick(n, x, e.currentTarget)} onKeyDown={e =&gt; onKeyDown(e, n, i)}&gt;{x.label}&lt;/li&gt;
+            ))}
+          &lt;/ul&gt;
+        ) : &lt;div key={n} className=&quot;inf&quot;&gt;&lt;p&gt;{empty}&lt;/p&gt;&lt;/div&gt;)}
+        {file &amp;&amp; (
+          &lt;div className=&quot;inf&quot;&gt;
+            {file.preview ?? &lt;svg viewBox=&quot;0 0 44 54&quot; aria-hidden=&quot;true&quot;&gt;&lt;path d=&quot;M3 2h26l12 12v38H3z&quot; fill=&quot;#fff&quot; stroke=&quot;#868e9c&quot; strokeWidth=&quot;2&quot; /&gt;&lt;path d=&quot;M29 2v12h12&quot; fill=&quot;none&quot; stroke=&quot;#868e9c&quot; strokeWidth=&quot;2&quot; /&gt;&lt;/svg&gt;}
+            &lt;b&gt;{file.label}&lt;/b&gt;{file.info &amp;&amp; &lt;p&gt;{file.info}&lt;/p&gt;}
+          &lt;/div&gt;
+        )}
+      &lt;/div&gt;
+      &lt;p className=&quot;st&quot; role=&quot;status&quot;&gt;{pathText(chosen.map(x =&gt; x.label))}&lt;/p&gt;
+    &lt;/div&gt;
+  );
+}</code></pre></div>
+<div class="k-code"><div class="k-ch"><h3>columnview.css</h3><button type="button" class="k-btn" data-k-copy aria-label="Copy columnview.css">Copy</button></div><pre tabindex="0" role="region" aria-label="columnview.css"><code>/* Column view, from kindofui: https://kindofui.vercel.app/patterns/columnview
+   SPDX-License-Identifier: MIT-0 */
+.kui-columnview, .kui-columnview *, .kui-columnview *::before, .kui-columnview *::after { box-sizing: border-box; }
+.kui-columnview { position: relative; font: 15px/1.55 system-ui, sans-serif; color-scheme: light; background: #fff; color: #1f2430; font-size: 13px; overflow-wrap: anywhere; display: grid; height: 290px; grid-template-rows: minmax(0, 1fr) auto; }
+.kui-columnview .cols { display: flex; overflow: auto hidden; }
+.kui-columnview [role=listbox] { flex: 1 0 150px; max-width: 210px; margin: 0; padding: 5px; list-style: none; overflow: hidden auto; border-inline-end: 1px solid #d6dae1; }
+.kui-columnview li { position: relative; padding: 6px 9px; padding-inline-end: 20px; border-radius: 5px; cursor: pointer; }
+.kui-columnview li[aria-selected=&quot;true&quot;] { background: #dfe4ec; font-weight: 600; }
+.kui-columnview li[aria-selected=&quot;true&quot;]:focus { background: #1d4ed8; color: #fff; }
+.kui-columnview li:focus-visible { outline-offset: 0; box-shadow: 0 0 0 2px #fff; outline: 2px solid #1d4ed8; }
+.kui-columnview .dir::after { content: &quot;&quot;; position: absolute; inset-inline-end: 10px; top: calc(50% - 3px); width: 5px; height: 5px; border: solid currentColor; border-width: 1.6px 1.6px 0 0; transform: rotate(45deg); }
+.kui-columnview .dir:dir(rtl)::after { transform: rotate(-135deg); }
+.kui-columnview .inf { flex: 1 0 150px; padding: 12px; overflow: auto; }
+.kui-columnview .inf svg { width: 44px; height: 54px; }
+.kui-columnview .inf p { margin: 3px 0 0; color: #475063; }
+.kui-columnview .st { margin: 0; padding: 7px 14px; border-top: 1px solid #d6dae1; background: #f6f7f9; color: #475063; }
+.kui-columnview .inf b { display: block; }</code></pre></div>
+<p>This is a React 19 component with TypeScript types. It uses only React and plain CSS. The files are yours, so you can change them.</p>
 </div>
 <div data-k-fw="Vue" hidden>
 <div class="k-code"><div class="k-ch"><h3>Install</h3><button type="button" class="k-btn" data-k-copy aria-label="Copy Install">Copy</button></div><pre tabindex="0" role="region" aria-label="Install" class="k-wrap"><code>npx shadcn add https://kindofui.vercel.app/r/columnview.json</code></pre></div>
@@ -306,10 +479,11 @@ document.querySelectorAll('.s-cvw:not([data-started])').forEach(demo => {
     const add = (dir, name) => { const u = el('ul'); u.setAttribute('role', 'listbox'); u.setAttribute('aria-label', name); Object.keys(dir).forEach((k, i) => { const li = el('li', typeof dir[k] === 'string' ? '' : 'dir', k); li.setAttribute('role', 'option'); li.setAttribute('aria-selected', 'false'); if (li.className) li.setAttribute('aria-description', 'folder'); li.tabIndex = i ? -1 : 0; li._v = dir[k]; u.append(li); }); box.append(u); return u; };
     const pick = (li, focus) => { const u = li.parentNode; while (u.nextSibling) u.nextSibling.remove(); $$('li', u).forEach(x => { x.setAttribute('aria-selected', x === li); x.tabIndex = x === li ? 0 : -1; });
       if (li.className) add(li._v, li.textContent); else { const d = el('div', 'inf'); d.innerHTML = '<svg viewBox="0 0 44 54" aria-hidden="true"><path d="M3 2h26l12 12v38H3z" fill="#fff" stroke="#868e9c" stroke-width="2"/><path d="M29 2v12h12" fill="none" stroke="#868e9c" stroke-width="2"/></svg>'; d.append(el('b', '', li.textContent), el('p', '', li._v)); box.append(d); }
-      st.textContent = $$('ul', box).map(picked).filter(Boolean).map(x => x.textContent).join(' / '); if (focus) li.focus({ preventScroll: true }); box.scrollLeft = box.scrollWidth; };
+      st.textContent = $$('ul', box).map(picked).filter(Boolean).map(x => x.textContent).join(' / '); if (focus) li.focus({ preventScroll: true }); box.scrollLeft = box.scrollWidth * (getComputedStyle(box).direction === 'rtl' ? -1 : 1); };
     box.addEventListener('click', e => { const li = e.target.closest('li'); if (li) pick(li, true); });
     box.addEventListener('keydown', e => { const li = e.target.closest('li'); if (!li || e.ctrlKey || e.metaKey || e.altKey) return; const u = li.parentNode, all = $$('li', u), i = all.indexOf(li), at = $$('ul', box).indexOf(u), next = col(at + 1);
-      let to = { ArrowDown: all[i + 1] || li, ArrowUp: all[i - 1] || li, Home: all[0], End: all[all.length - 1], ArrowRight: li.ariaSelected !== 'true' ? li : next ? picked(next) || $('li', next) : li, ArrowLeft: at ? picked(col(at - 1)) : li, Enter: li, ' ': li }[e.key];
+      const key = getComputedStyle(box).direction === 'rtl' && { ArrowLeft: 'ArrowRight', ArrowRight: 'ArrowLeft' }[e.key] || e.key;
+        let to = { ArrowDown: all[i + 1] || li, ArrowUp: all[i - 1] || li, Home: all[0], End: all[all.length - 1], ArrowRight: li.ariaSelected !== 'true' ? li : next ? picked(next) || $('li', next) : li, ArrowLeft: at ? picked(col(at - 1)) : li, Enter: li, ' ': li }[key];
       if (!to && /^\S$/.test(e.key)) to = [...all.slice(i + 1), ...all.slice(0, i)].find(x => x.textContent.toLowerCase().startsWith(e.key.toLowerCase())); if (!to) return; e.preventDefault(); if (to !== li || li.ariaSelected !== 'true') pick(to, true); });
     add(tree, 'Studio'); pick($$('li', box)[2]); pick($$('li', col(1))[0]); box.scrollLeft = 0;
   })();
@@ -320,7 +494,7 @@ document.querySelectorAll('.s-cvw:not([data-started])').forEach(demo => {
 /* ---------- Break it, the button: only the open card and the pattern page have it. The first press loads the tool (src/break/break-it.js) ---------- */
 /* stands under the demo, in one bar with the State menu. code() gives the html, css and js that visitors copy. Returns a switch: true puts the bar in, false takes it out */
 function breakBar(stage, id, code) {
-  if (/^(kinetic|genz)$/.test(id)) return () => {};   /* a moving band of words and a collage: nothing to press, and their words run over the edges on purpose */
+  if (/^(kinetic|genz)$/.test(id)) return () => {};   /* a moving band of words, with nothing to press, and a collage with one button. Their words run over the edges on purpose */
   const root = document.createElement('div'); root.className = 'brk'; root.innerHTML = '<div class="brk-bar"><button type="button" class="brk-open" aria-expanded="false">Break it</button></div><p class="brk-say" role="status">Put this demo under stress. The result is measured here, in your browser.</p>';
   const open = root.querySelector('button'), line = root.querySelector('p'); let tool = null, menu = null;
   const load = () => window.kuiBreakIt ? 0 : new Promise((ok, no) => { const s = document.createElement('script'); s.src = '/patterns/break-it.js'; s.onload = ok; s.onerror = () => { s.remove(); no(); }; document.head.append(s); });
@@ -357,6 +531,39 @@ function rollKeys(stages) {
   return check;
 }
 window.kuiRolls = rollKeys([st]);
+})();
+</script>
+<script>
+(()=>{
+const get=(s, e=document)=>e.querySelector(s), make=t=>document.createElement(t), root=get('#k-wd'), pick=get('.k-pick', root), note=get('.k-turn', root);
+const code=n=>get(`[data-k-fw="HTML"] pre[aria-label="${n}"]`)?.textContent||'';
+const fonts=[...document.querySelectorAll('link[rel=stylesheet][href*="fonts.g"]')].map(l=>l.outerHTML).join('');
+const rtl=()=>get('input:checked', pick).value==='rtl';
+const lines=S=>{for (const e of S.querySelectorAll('*')) {if (e.closest('bdi,svg,script,style')||get(':scope>bdi', e)) continue;
+const row=/flex|grid/.test(getComputedStyle(e).display), L=[[]];for (const n of e.childNodes) if (n.tagName==='BR'||(row&&n.nodeType!==3)) L.push([]);else L.at(-1).push(n);
+for (const r of L) {while (r.length&&/^[\s←↑→↓▲▾★]*$/.test(r.at(-1).textContent)) r.pop();if (!r.some(n=>n.nodeType===3&&n.data.trim())) continue;
+const a=r[0], z=r.at(-1), at=a.nodeType===3?/^[\s▲★]*/.exec(a.data)[0].length:0;if (z.nodeType===3) z.splitText(z.data.replace(/[\s→↓▾]+$/, '').length);
+if (at) r[0]=a.splitText(at);const b=make('bdi');b.dir='ltr';r[0].before(b);b.append(...r);}}};
+const frames=[320, 768, 1280].map(w=>{
+const fig=make('figure');fig.innerHTML=`<figcaption><span><b>${w} px</b> <span></span></span><button type="button" class="k-btn" aria-pressed="false" aria-label="Full size, ${w} px" hidden>Full size</button></figcaption><div class="k-box" role="group" aria-label="Frame of ${w} px"><div></div></div>`;root.append(fig);
+const box=get('.k-box', fig), fit=box.firstChild, say=get('b+span', fig), full=get('button', fig);let f=null, high=291;
+const size=()=>{const s=Math.min(1, (fig.clientWidth-2)/w), one=s===1||full.ariaPressed==='true', now=one?1:s;
+full.hidden=s===1;say.textContent=one?'at full size':`wide, shown at ${Math.round(s*100)}%`;fit.style.cssText=`width:${w*now}px;height:${Math.ceil(high*now)}px`;
+box.tabIndex=s<1&&one?0:-1;
+if (f) f.style.cssText=`width:${w}px;height:${high}px;transform:scale(${now})`;if (rtl()&&one) box.scrollLeft=w;};
+const load=()=>{const g=f=make('iframe'), turned=rtl();high=291;g.title=`Demo at ${w} px, ${turned?'right to left':'left to right'}`;
+g.srcdoc=`<!doctype html><html lang="en" dir="${turned?'rtl':'ltr'}"><title>Demo</title>${fonts}<style>[data-roll]:focus-visible{outline:2px solid #3557e0;outline-offset:-3px}[dir=rtl] q{direction:ltr;unicode-bidi:isolate;text-align:end}body{margin:0;font:400 16px/1.6 Figtree,system-ui,sans-serif}\n${code('CSS')}</style><body>${code('HTML')}<script>${code('JavaScript')}<\/script></html>`;
+g.onload=()=>{const d=g.contentDocument, S=get('.stage', d);
+d.onclick=e=>{if (e.target.closest('a[href]')) e.preventDefault();};d.onsubmit=()=>false;
+const see=()=>{if (turned) lines(S);if (S.scrollHeight>S.clientHeight+1) S.style.height=S.scrollHeight+S.offsetHeight-S.clientHeight+'px';if (g===f&&S.offsetHeight!==high) {high=S.offsetHeight;size();}};
+if (turned) d.querySelectorAll('[placeholder]').forEach(i=>{i.placeholder+='\u200e';});new g.contentWindow.MutationObserver(see).observe(S, {childList:1, subtree:1, characterData:1, attributes:1});new g.contentWindow.ResizeObserver(see).observe(S);see();d.fonts.ready.then(see);window.kuiRolls?.(S);g.dataset.ready='';};
+fit.replaceChildren(g);size();};
+full.onclick=()=>{full.ariaPressed=full.ariaPressed!=='true';size();};new ResizeObserver(size).observe(fig);size();
+new IntersectionObserver((es, o)=>{if (es.some(x=>x.isIntersecting)) {o.disconnect();load();}}, {rootMargin:'300px 0px'}).observe(fig);
+return ()=>f&&load();
+});
+pick.onchange=()=>{note.hidden=!rtl();frames.forEach(again=>again());};
+root.hidden=false;
 })();
 </script>
 <script>

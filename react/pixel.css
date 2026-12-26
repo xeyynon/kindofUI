@@ -4,10 +4,12 @@
 .kui-pixel, .kui-pixel *, .kui-pixel *::before, .kui-pixel *::after { box-sizing: border-box; }
 .kui-pixel { position: relative; overflow-wrap: break-word; color-scheme: light; color: #f4f4f4; font: 9px/1.6 "Press Start 2P",monospace; grid-template-rows: auto 1fr auto; justify-items: center; gap: 10px; }
 .kui-pixel button { font: inherit; cursor: pointer; }
+.kui-pixel [hidden] { display: none !important; }
 .kui-pixel .ht { display: inline-block; width: 21px; height: 18px; position: relative; margin-right: 4px; color: #e43b44; }
 .kui-pixel .ht.e { color: #3b3f5c; }
 .kui-pixel .ht::before { content: ""; position: absolute; left: 0; top: 0; width: 3px; height: 3px; box-shadow: 3px 0,6px 0,12px 0,15px 0,0 3px,3px 3px,6px 3px,9px 3px,12px 3px,15px 3px,18px 3px,0 6px,3px 6px,6px 6px,9px 6px,12px 6px,15px 6px,18px 6px,3px 9px,6px 9px,9px 9px,12px 9px,15px 9px,6px 12px,9px 12px,12px 12px,9px 15px; }
 .kui-pixel.pb { color: #f4f4f4; background: #3b5dc9; border: 0; padding: 8px 12px; min-width: 150px; box-shadow: 0 3px #000,0 -3px #000,3px 0 #000,-3px 0 #000,inset -3px -3px 0 #29366f; font: 9px/1.6 "Press Start 2P",monospace; cursor: pointer; margin: 3px; }
 .kui-pixel.pb.on { background: #38b764; color: #1a1c2c; box-shadow: 0 3px #000,0 -3px #000,3px 0 #000,-3px 0 #000,inset -3px -3px 0 #257179; }
 .kui-pixel.pb:hover { background: #41a6f6; color: #1a1c2c; }
+.kui-pixel :focus-visible { outline: 2px solid #73eff7; outline-offset: 5px; }
 .kui-pixel.pb:focus-visible { outline: 3px solid #ffcd75; outline-offset: 5px; }

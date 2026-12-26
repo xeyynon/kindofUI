@@ -29,7 +29,7 @@ const css = `
 .s-g12 .cols { position: absolute; inset: 14px; pointer-events: none; z-index: 1; }
 .s-g12 .cols i { background: rgba(229,72,77,.13); }
 .s-g12 .g .bx { padding: 6px; font: 9px/1.2 var(--mono); min-height: 30px; min-width: 0; overflow-wrap: anywhere; }
-.s-g12 .tgl { position: absolute; right: 12px; bottom: 10px; z-index: 2; border: 1px solid #d6dae1; background: #fff; border-radius: 6px; padding: 4px 10px; font-size: 11px; }
+.s-g12 .tgl { position: absolute; inset-inline-end: 12px; bottom: 10px; z-index: 2; border: 1px solid #d6dae1; background: #fff; border-radius: 6px; padding: 4px 10px; font-size: 11px; }
 `;
 
 // The script of the pattern, the same as on its page. Here, "document" is only this copy.

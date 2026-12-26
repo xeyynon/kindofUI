@@ -113,6 +113,10 @@ body{margin:0;background:var(--k-bg);color:var(--k-fg);font:400 16px/1.6 Figtree
 @keyframes morph {
   50%{border-radius:40% 60% 38% 62%/60% 40% 58% 42%}
 }
+/* people who ask for less motion get none */
+@media (prefers-reduced-motion:reduce) {
+  .s-org, .s-org *, .s-org *::before, .s-org *::after { animation: none !important; transition: none !important; }
+}
 </style>
 <style>
 /* ---------- Break it: the bar under the open demo, in the look of the State menu (src/js/30-break-it.js) ---------- */
@@ -216,6 +220,10 @@ Use the kindofui reference code below for the look and behaviour. Adapt it to my
 .s-org button { border: 0; background: #b55f2d; color: #fff; border-radius: 999px; padding: 8px 14px; font-weight: 600; }
 @keyframes morph {
   50%{border-radius:40% 60% 38% 62%/60% 40% 58% 42%}
+}
+/* people who ask for less motion get none */
+@media (prefers-reduced-motion:reduce) {
+  .s-org, .s-org *, .s-org *::before, .s-org *::after { animation: none !important; transition: none !important; }
 }</code></pre></div>
 </div>
 <div data-k-fw="React" hidden>
@@ -279,6 +287,9 @@ export function OrganicCard({ art, label, title, titleAs: Title = 'h2', classNam
 .kui-organic .row { display: flex; gap: 10px; align-items: center; flex-wrap: wrap; }
 .kui-organic button { border: 0; background: #b55f2d; color: #fff; border-radius: 999px; padding: 8px 14px; font-weight: 600; }
 @keyframes kui-organic-morph { 50%{border-radius:40% 60% 38% 62%/60% 40% 58% 42%} }
+@media (prefers-reduced-motion:reduce) {
+  .kui-organic, .kui-organic *, .kui-organic *::before, .kui-organic *::after { animation: none !important; transition: none !important; }
+}
 .kui-organic .blob img { width: 100%; height: 100%; object-fit: cover; }
 .kui-organic button:focus-visible { outline: 3px solid #2f5d3a; outline-offset: 2px; }
 @media (prefers-reduced-motion: reduce) {
@@ -306,7 +317,7 @@ export function OrganicCard({ art, label, title, titleAs: Title = 'h2', classNam
 /* ---------- Break it, the button: only the open card and the pattern page have it. The first press loads the tool (src/break/break-it.js) ---------- */
 /* stands under the demo, in one bar with the State menu. code() gives the html, css and js that visitors copy. Returns a switch: true puts the bar in, false takes it out */
 function breakBar(stage, id, code) {
-  if (/^(kinetic|genz)$/.test(id)) return () => {};   /* a moving band of words and a collage: nothing to press, and their words run over the edges on purpose */
+  if (/^(kinetic|genz)$/.test(id)) return () => {};   /* a moving band of words, with nothing to press, and a collage with one button. Their words run over the edges on purpose */
   const root = document.createElement('div'); root.className = 'brk'; root.innerHTML = '<div class="brk-bar"><button type="button" class="brk-open" aria-expanded="false">Break it</button></div><p class="brk-say" role="status">Put this demo under stress. The result is measured here, in your browser.</p>';
   const open = root.querySelector('button'), line = root.querySelector('p'); let tool = null, menu = null;
   const load = () => window.kuiBreakIt ? 0 : new Promise((ok, no) => { const s = document.createElement('script'); s.src = '/patterns/break-it.js'; s.onload = ok; s.onerror = () => { s.remove(); no(); }; document.head.append(s); });

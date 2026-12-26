@@ -428,11 +428,13 @@ export type AutocompleteProps = Omit&lt;ComponentProps&lt;'input'&gt;, 'value' |
   empty?: string;
   /** The text for the status line that the eye does not see: how many options are in the list. */
   countText?: (count: number) =&gt; string;
+  /** The name of the list, for a screen reader. */
+  listLabel?: string;
   hint?: ReactNode;
 };
 
 /** The focus stays in the field. aria-activedescendant tells a screen reader which option is marked. */
-export function Autocomplete({ label, options, value, defaultValue = '', onValueChange, onPick, empty = 'Nothing found. Check the spelling.', countText = n =&gt; n === 1 ? '1 suggestion' : `${n} suggestions`, hint, id, className = '', ...rest }: AutocompleteProps) {
+export function Autocomplete({ label, options, value, defaultValue = '', onValueChange, onPick, empty = 'Nothing found. Check the spelling.', countText = n =&gt; n === 1 ? '1 suggestion' : `${n} suggestions`, listLabel = 'Suggestions', hint, id, className = '', ...rest }: AutocompleteProps) {
   const own = useId();
   const field = id ?? own;
   const [text, setText] = useState(defaultValue);
@@ -475,7 +477,7 @@ export function Autocomplete({ label, options, value, defaultValue = '', onValue
           aria-activedescendant={marked ? `${field}-${mark}` : undefined} onKeyDown={onKeyDown}
           onChange={e =&gt; { write(e.target.value); setMark(0); setOpen(true); }} onBlur={e =&gt; { setOpen(false); rest.onBlur?.(e); }} /&gt;
         {/* A press on the list must not take the focus out of the field. */}
-        &lt;ul ref={list} id={`${field}-list`} role=&quot;listbox&quot; aria-label=&quot;Suggestions&quot; hidden={!shown} onMouseDown={e =&gt; e.preventDefault()}&gt;
+        &lt;ul ref={list} id={`${field}-list`} role=&quot;listbox&quot; aria-label={listLabel} hidden={!shown} onMouseDown={e =&gt; e.preventDefault()}&gt;
           {found.map((o, i) =&gt; {
             const s = at(o);
             return (
@@ -631,7 +633,7 @@ stateMenu(document.querySelector('.s-ac'), states);
 /* ---------- Break it, the button: only the open card and the pattern page have it. The first press loads the tool (src/break/break-it.js) ---------- */
 /* stands under the demo, in one bar with the State menu. code() gives the html, css and js that visitors copy. Returns a switch: true puts the bar in, false takes it out */
 function breakBar(stage, id, code) {
-  if (/^(kinetic|genz)$/.test(id)) return () => {};   /* a moving band of words and a collage: nothing to press, and their words run over the edges on purpose */
+  if (/^(kinetic|genz)$/.test(id)) return () => {};   /* a moving band of words, with nothing to press, and a collage with one button. Their words run over the edges on purpose */
   const root = document.createElement('div'); root.className = 'brk'; root.innerHTML = '<div class="brk-bar"><button type="button" class="brk-open" aria-expanded="false">Break it</button></div><p class="brk-say" role="status">Put this demo under stress. The result is measured here, in your browser.</p>';
   const open = root.querySelector('button'), line = root.querySelector('p'); let tool = null, menu = null;
   const load = () => window.kuiBreakIt ? 0 : new Promise((ok, no) => { const s = document.createElement('script'); s.src = '/patterns/break-it.js'; s.onload = ok; s.onerror = () => { s.remove(); no(); }; document.head.append(s); });

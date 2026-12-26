@@ -5,12 +5,12 @@
 const html = `
 <div class="stage s-retro">
     <div class="win">
-      <div class="tb"><span>Copying files…</span><span><b>_</b> <b>×</b></span></div>
+      <div class="tb"><span class="ti">Copying files…</span><span><b>_</b> <b>×</b></span></div>
       <div class="bd">
         <span>From 'C:\\MUSIC' to 'A:\\'</span>
         <div class="pb" role="progressbar" aria-label="Copying files" aria-valuemin="0" aria-valuemax="100" aria-valuenow="45"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
         <span>3 minutes remaining</span>
-        <div class="btns"><button>Cancel</button></div>
+        <div class="btns"><button type="button">Cancel</button></div>
       </div>
     </div>
   </div>
@@ -36,7 +36,38 @@ const css = `
 .s-retro .btns { display: flex; justify-content: flex-end; gap: 8px; }
 .s-retro .btns button { font: inherit; background: #c0c0c0; border: 2px solid; border-color: #fff #404040 #404040 #fff; padding: 0 14px; }
 .s-retro .btns button:active { border-color: #404040 #fff #fff #404040; }
+.s-retro .btns button { min-height: 24px; }
+.s-retro .bd { grid-template-columns: minmax(0,1fr); }
+.s-retro :focus-visible { outline: 2px solid #000; outline-offset: 2px; }
 `;
+
+// The script of the pattern, the same as on its page. Here, "document" is only this copy.
+function start(document, setInterval) {
+document.querySelectorAll('.s-retro:not([data-started])').forEach(demo => {
+  demo.dataset.started = '';
+  const $ = (s, r = demo) => r.querySelector(s), $$ = (s, r = demo) => [...r.querySelectorAll(s)];
+
+  // Retro: Cancel stops the copy, and the same button starts it again
+  (() => { const st = demo; const pb = $('.pb', st), b = $('.btns button', st), say = $('.bd > span:last-of-type', st), title = $('.ti', st), FULL = 22; let timer = 0, going = true; say.setAttribute('role', 'status');
+    const fill = n => { while (pb.children.length > n) pb.lastElementChild.remove(); while (pb.children.length < n) pb.append(document.createElement('i')); if (pb.hasAttribute('aria-valuenow')) pb.setAttribute('aria-valuenow', Math.round(n / FULL * 100)); };
+    const stop = (name, text) => { clearInterval(timer); going = false; title.textContent = name; say.textContent = text; b.textContent = 'Copy again'; };
+    b.addEventListener('click', () => { if (going) { fill(0); return stop('Copy stopped', 'You stopped the copy.'); }
+      going = true; fill(0); title.textContent = 'Copying files…'; say.textContent = 'Copying'; b.textContent = 'Cancel'; timer = setInterval(() => { if (!st.isConnected) return clearInterval(timer); fill(pb.children.length + 1); if (pb.children.length >= FULL) stop('Copy complete', 'All files are on A:\\'); }, 250); });
+  })();
+});
+}
+
+// What the script gets. All of it stops when "signal" stops.
+function own(root, signal) {
+  const intervals = new Set(); signal.addEventListener('abort', () => intervals.forEach(clearInterval));
+  return [
+    {
+      querySelectorAll: s => root.querySelectorAll(s),
+      createElement: tag => document.createElement(tag)
+    },
+    (...a) => { const id = signal.aborted ? 0 : setInterval(...a); intervals.add(id); return id; }
+  ];
+}
 
 class KuiRetro extends (globalThis.HTMLElement || class {}) {
   #life = null;
@@ -44,6 +75,7 @@ class KuiRetro extends (globalThis.HTMLElement || class {}) {
     if (this.#life) return;   // it was only moved
     const root = this.shadowRoot || this.attachShadow({ mode: 'open' }), { signal } = this.#life = new AbortController();
     root.innerHTML = '<style>' + css + '</style>' + html;
+    start(...own(root, signal));
   }
   disconnectedCallback() {
     queueMicrotask(() => { if (!this.isConnected && this.#life) { this.#life.abort(); this.#life = null; } });

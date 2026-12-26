@@ -9,6 +9,7 @@
 .kui-treemap svg { display: block; width: 100%; height: auto; overflow: visible; }
 .kui-treemap .cp { font-weight: 600; font-size: 14px; }
 .kui-treemap .sub { font-size: 12px; color: var(--soft); }
+.kui-treemap :is(ul,ol) { margin: 0; padding: 0; list-style: none; }
 .kui-treemap .say { margin-top: auto; font-size: 12.5px; }
 .kui-treemap .key { display: flex; flex-wrap: wrap; gap: 2px 14px; font-size: 12px; }
 .kui-treemap .key li { display: flex; align-items: center; gap: 6px; }
@@ -38,5 +39,8 @@
 .kui-treemap .no>* { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
 .kui-treemap .sm:empty { display: none; }
 .kui-treemap button[aria-pressed=true] { border-color: var(--ink); background: var(--ink); color: #fff; }
+@media (prefers-reduced-motion:reduce) {
+  .kui-treemap, .kui-treemap *, .kui-treemap *::before, .kui-treemap *::after { animation: none !important; transition: none !important; }
+}
 .kui-treemap ul { margin: 0; padding: 0; list-style: none; }
 .kui-treemap button:focus-visible { outline: 2px solid #1d4ed8; outline-offset: 2px; }

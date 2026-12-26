@@ -9,6 +9,7 @@
 .kui-charttable svg { display: block; width: 100%; height: auto; overflow: visible; }
 .kui-charttable .cp { font-weight: 600; font-size: 14px; }
 .kui-charttable .sub { font-size: 12px; color: var(--soft); }
+.kui-charttable :is(ul,ol) { margin: 0; padding: 0; list-style: none; }
 .kui-charttable i { font-style: normal; }
 .kui-charttable .key { display: flex; flex-wrap: wrap; gap: 2px 14px; font-size: 12px; }
 .kui-charttable .key li { display: flex; align-items: center; gap: 6px; }

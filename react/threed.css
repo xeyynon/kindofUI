@@ -9,6 +9,9 @@
 .kui-threed .num { transform: translateZ(24px); font-size: 13px; letter-spacing: .06em; }
 .kui-threed .nm { display: flex; flex-wrap: wrap; justify-content: space-between; transform: translateZ(18px); font-size: 10px; }
 .kui-threed em { font-style: normal; white-space: nowrap; }
+@media (prefers-reduced-motion:reduce) {
+  .kui-threed, .kui-threed *, .kui-threed *::before, .kui-threed *::after { animation: none !important; transition: none !important; }
+}
 @media (prefers-reduced-motion: reduce) {
   .kui-threed .cd { transform: rotateX(14deg) rotateY(-20deg); transition: none; }
   .kui-threed .cd::after { background-position: 40% 0; }

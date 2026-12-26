@@ -254,7 +254,7 @@ document.querySelectorAll('.s-tabs:not([data-started])').forEach(demo => {
     tabs.forEach(b=>b.addEventListener('click',()=>pick(b)));
     if(aria)g.addEventListener('keydown',e=>{
       const i=tabs.indexOf(e.target),n=tabs.length;if(i<0)return;
-      const j={ArrowRight:(i+1)%n,ArrowLeft:(i+n-1)%n,Home:0,End:n-1}[e.key];
+      const d=getComputedStyle(g).direction==='rtl'?n-1:1,j={ArrowRight:(i+d)%n,ArrowLeft:(i+n-d)%n,Home:0,End:n-1}[e.key];
       if(j===undefined)return;e.preventDefault();pick(tabs[j],true);
     });
   });

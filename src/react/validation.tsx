@@ -3,6 +3,8 @@ import { useEffect, useId, useRef, useState } from 'react';
 import type { FormEvent, ReactNode } from 'react';
 import './validation.css';
 
+const TEXTS = { /** Above the list of mistakes. */ problem: 'There is a problem:', /** Hidden word before each mistake. */ error: 'Error:' };
+
 export type FormField = {
   name: string;
   label: string;
@@ -24,6 +26,8 @@ export type ValidatedFormProps = {
   onSubmit: (values: Record<string, string>) => void;
   /** Shows under the button, for example "Account created." */
   message?: ReactNode;
+  /** Your own words, for example in another language. */
+  texts?: Partial<typeof TEXTS>;
   className?: string;
 };
 
@@ -33,7 +37,8 @@ const colors = ['#dc2626', '#f97316', '#eab308', '#22c55e', '#16a34a'];
  * No errors at the start. A field is checked when it loses the focus, and again while somebody types once it shows an error.
  * The button always works: it checks all fields and moves the focus to a list of the mistakes.
  */
-export function ValidatedForm({ fields, submitLabel, onSubmit, message, className = '' }: ValidatedFormProps) {
+export function ValidatedForm({ fields, submitLabel, onSubmit, message, texts, className = '' }: ValidatedFormProps) {
+  const t = { ...TEXTS, ...texts };
   const id = useId();
   const [values, setValues] = useState<Record<string, string>>(() => Object.fromEntries(fields.map(f => [f.name, f.defaultValue ?? ''])));
   // A field that is not here yet was not checked. An empty text means that it is fine.
@@ -61,7 +66,7 @@ export function ValidatedForm({ fields, submitLabel, onSubmit, message, classNam
       <form ref={form} noValidate onSubmit={submit}>
         {mistakes.length > 0 && (
           <div ref={list} className="sum" role="alert" tabIndex={-1}>
-            <b>There is a problem:</b>
+            <b>{t.problem}</b>
             <ul>
               {mistakes.map(f => <li key={f.name}><a href={`#${id}-${f.name}`} onClick={e => { e.preventDefault(); form.current?.querySelector<HTMLElement>(`[name="${CSS.escape(f.name)}"]`)?.focus(); }}>{f.label}</a></li>)}
             </ul>
@@ -76,7 +81,7 @@ export function ValidatedForm({ fields, submitLabel, onSubmit, message, classNam
               <input id={field} name={f.name} type={f.type ?? 'text'} autoComplete={f.autoComplete} value={text} className={look || undefined} aria-invalid={error ? true : undefined} aria-describedby={`${field}-m`}
                 onChange={e => { setValues({ ...values, [f.name]: e.target.value }); if (error) check(f, e.target.value); }} onBlur={() => check(f, text)} />
               {f.strength && <div className="mt" aria-hidden="true"><i style={{ width: `${strong * 25 || 6}%`, background: colors[strong] }} /></div>}
-              <span className={`msg ${look}`.trim()} id={`${field}-m`}>{error ? <><span className="vh">Error: </span>{error}</> : look && f.good?.(text)}</span>
+              <span className={`msg ${look}`.trim()} id={`${field}-m`}>{error ? <><span className="vh">{t.error} </span>{error}</> : look && f.good?.(text)}</span>
             </div>
           );
         })}

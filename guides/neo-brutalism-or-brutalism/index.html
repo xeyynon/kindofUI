@@ -190,8 +190,10 @@ const html = `
     <div class="card">
       <h4 role="none">Sell your stuff online.</h4>
       <div class="row"><span class="tag">No code</span><span class="tag" style="background:#7cf5c8">0% setup fee</span></div>
+      <form hidden=""><label>Shop name<input autocomplete="off"></label><button>Open shop</button></form>
+      <p class="say" role="status"></p>
     </div>
-    <div class="row"><button>Start selling</button><button class="alt">See pricing</button></div>
+    <div class="row"><button type="button" class="sell" aria-expanded="false">Start selling</button><button type="button" class="alt">See pricing</button></div>
   </div>
 
 <form class="lk" novalidate>
@@ -208,11 +210,12 @@ const css = `
 :host { --display: "Bricolage Grotesque",system-ui,sans-serif; --body: "Figtree",system-ui,sans-serif; }
 /* fonts used (all on Google Fonts): Bricolage Grotesque, Figtree */
 /* the tag styles of your page do not change this demo */
-.s-nb :where(button, h4) { all: revert; }
+.s-nb :where(button, input, label, form, h4, p) { all: revert; }
 /* base styles the site gives every demo (scoped to this demo) */
 .s-nb, .s-nb *, .s-nb *::before, .s-nb *::after { box-sizing: border-box; }
 .s-nb { position: relative; height: 290px; border-bottom: 1px solid transparent; overflow: hidden auto; overflow-wrap: break-word; font: 15px/1.55 system-ui, sans-serif; color: #1f2430; color-scheme: light; }
 .s-nb button { font: inherit; cursor: pointer; }
+[hidden] { display: none !important; }
 .s-nb { background: #ffe066; color: #000; padding: 22px; display: flex; flex-direction: column; justify-content: safe center; gap: 14px; font-family: var(--body); }
 .s-nb .card { background: #fff; border: 3px solid #000; box-shadow: 7px 7px 0 #000; border-radius: 10px; padding: 14px 16px; }
 .s-nb h4 { font: 800 24px/1.05 var(--display); margin: 0 0 6px; }
@@ -221,6 +224,17 @@ const css = `
 .s-nb button:active { transform: translate(4px,4px); box-shadow: 0 0 0 #000; }
 .s-nb button.alt { background: #7cf5c8; }
 .s-nb .tag { border: 2px solid #000; padding: 2px 8px; border-radius: 999px; font: 700 11px var(--body); background: #c3b5ff; }
+.s-nb form { display: flex; flex-wrap: wrap; gap: 8px; align-items: end; margin-top: 10px; }
+.s-nb label { flex: 1 1 130px; display: grid; gap: 4px; font: 700 12px var(--body); }
+.s-nb input { width: 100%; min-width: 0; border: 3px solid #000; border-radius: 8px; background: #fff; color: #000; padding: 7px 9px; font: 600 14px var(--body); }
+.s-nb .say { margin: 0; }
+.s-nb .say:not(:empty) { margin-top: 8px; font: 600 13px/1.35 var(--body); }
+.s-nb :focus-visible { outline: 2px solid #000; outline-offset: 4px; }
+/* people who ask for less motion get none */
+@media (prefers-reduced-motion:reduce) {
+  .s-nb, .s-nb *, .s-nb *::before, .s-nb *::after { animation: none !important; transition: none !important; }
+}
+
 .lk, .lk * { box-sizing: border-box; }
 .lk { --bg: #fff; --ink: #1f2430; --line: #767d8a; --fill: #1f2430; --on: #fff; --r: 6px; --ring: #3557e0; margin: 0; padding: 16px; display: flex; flex-wrap: wrap; align-items: end; gap: 12px; background: var(--bg); color: var(--ink); font: 14px/1.4 system-ui, sans-serif; }
 .lk .f { flex: 1 1 150px; min-width: 0; display: grid; gap: 4px; }
@@ -247,6 +261,18 @@ const css = `
 
 // The script of the pattern, the same as on its page. Here, "document" is only this copy.
 function start(document) {
+document.querySelectorAll('.s-nb:not([data-started])').forEach(demo => {
+  demo.dataset.started = '';
+  const $ = (s, r = demo) => r.querySelector(s), $$ = (s, r = demo) => [...r.querySelectorAll(s)];
+
+  // Neo-brutalism: one button names a shop, the other shows the price
+  (() => { const st = demo; const form = $('form', st), name = $('input', form), say = $('.say', st), sell = $('.sell', st), price = $('.alt', st);
+    const open = on => { form.hidden = !on; sell.setAttribute('aria-expanded', on); };
+    sell.addEventListener('click', () => { say.textContent = ''; price.textContent = 'See pricing'; open(form.hidden); if (!form.hidden) name.focus({ preventScroll: true }); });
+    price.addEventListener('click', () => { const on = price.textContent === 'See pricing'; open(false); say.textContent = on ? 'Free to open. We keep 5% of each sale.' : ''; price.textContent = on ? 'Hide pricing' : 'See pricing'; });
+    form.addEventListener('submit', e => { e.preventDefault(); const n = name.value.trim(); if (!n) { say.textContent = 'Give your shop a name.'; return name.focus({ preventScroll: true }); } open(false); say.textContent = n + ' is open. It has nothing to sell yet.'; form.reset(); sell.focus({ preventScroll: true }); });
+  })();
+});
 
 (() => {
   const form = document.querySelector('.lk'), field = document.querySelector('#lk-n'), say = document.querySelector('#lk-s'), sw = document.querySelector('.lk .sw'), stage = document.querySelector('.stage');
@@ -264,7 +290,8 @@ function start(document) {
 function own(root, signal) {
   return [
     {
-      querySelector: s => root.querySelector(s)
+      querySelector: s => root.querySelector(s),
+      querySelectorAll: s => root.querySelectorAll(s)
     }
   ];
 }
@@ -292,9 +319,9 @@ if (globalThis.customElements && !customElements.get('kui-neobrutal')) customEle
 const html = `
 <div class="stage s-bru">
     <h4 role="none">RAW DATA ARCHIVE</h4>
-    <a href="#brutal">index</a> | <a href="#brutal">about</a> | <a href="#brutal">contact</a>
+    <a href="#brutal" data-page="index" aria-current="page">index</a> | <a href="#brutal" data-page="about">about</a> | <a href="#brutal" data-page="contact">contact</a>
     <hr>
-    <table><tbody><tr><th>file</th><th>size</th><th>date</th></tr><tr><td><a href="#brutal">report_q3.txt</a></td><td>12 KB</td><td>2026-10-02</td></tr><tr><td><a href="#brutal">notes.txt</a></td><td>3 KB</td><td>2026-09-14</td></tr><tr><td><a href="#brutal">photos/</a></td><td>-</td><td>2026-08-30</td></tr></tbody></table>
+    <div class="pg" tabindex="-1"><table><tbody><tr><th>file</th><th>size</th><th>date</th></tr><tr><td><a href="#brutal" data-page="report">report_q3.txt</a></td><td>12 KB</td><td>2026-10-02</td></tr><tr><td><a href="#brutal" data-page="notes">notes.txt</a></td><td>3 KB</td><td>2026-09-14</td></tr><tr><td><a href="#brutal" data-page="photos">photos/</a></td><td>-</td><td>2026-08-30</td></tr></tbody></table></div>
     <hr>
     <code>last updated 2026-11-07</code>
   </div>
@@ -323,6 +350,12 @@ const css = `
 .s-bru table { border-collapse: collapse; font-size: 12px; width: 100%; }
 .s-bru td,.s-bru th { border: 1px solid #000; padding: 2px 5px; text-align: left; }
 .s-bru code { font-family: "Courier New",monospace; }
+.s-bru a { padding-block: 5px; }
+.s-bru td { padding-block: 2.5px; }
+.s-bru .pg p { margin: 0 0 8px; }
+.s-bru :focus-visible,.s-bru a:focus-visible { outline: 2px solid #000; outline-offset: 1px; }
+.s-bru .pg:focus-visible { outline-offset: 3px; }
+
 .lk, .lk * { box-sizing: border-box; }
 .lk { --bg: #fff; --ink: #1f2430; --line: #767d8a; --fill: #1f2430; --on: #fff; --r: 6px; --ring: #3557e0; margin: 0; padding: 16px; display: flex; flex-wrap: wrap; align-items: end; gap: 12px; background: var(--bg); color: var(--ink); font: 14px/1.4 system-ui, sans-serif; }
 .lk .f { flex: 1 1 150px; min-width: 0; display: grid; gap: 4px; }
@@ -348,6 +381,18 @@ const css = `
 
 // The script of the pattern, the same as on its page. Here, "document" is only this copy.
 function start(document) {
+document.querySelectorAll('.s-bru:not([data-started])').forEach(demo => {
+  demo.dataset.started = '';
+  const $ = (s, r = demo) => r.querySelector(s), $$ = (s, r = demo) => [...r.querySelectorAll(s)];
+
+  // Brutalism: every link opens a page in the same place
+  (() => { const st = demo; const pg = $('.pg', st), index = [...pg.childNodes], tabs = $$('a', st).filter(a => !pg.contains(a));
+    const TEXT = { about: ['Files of a small office, 2026.', 'No cookies. No scripts to load. No design.'], contact: ['Write to archive@example.com.', 'We read mail on Fridays.'], report: ['report_q3.txt, first lines:', 'Q3 REPORT. Visitors: 1204. Files added: 17. Files lost: 0.'], notes: ['notes.txt, first lines:', '1. Buy paper. 2. Scan the old maps. 3. Fix the clock.'], photos: ['photos/ holds 3 files:', 'roof.jpg, stairs.jpg, cat.jpg'] };
+    st.addEventListener('click', e => { const a = e.target.closest('a[data-page]'); if (!a) return; e.preventDefault(); const p = a.dataset.page;
+      pg.replaceChildren(...(p === 'index' ? index : TEXT[p].map(t => { const x = document.createElement('p'); x.textContent = t; return x; })));
+      tabs.forEach(t => { if (t.dataset.page === p) t.setAttribute('aria-current', 'page'); else t.removeAttribute('aria-current'); }); pg.setAttribute('role', 'region'); pg.setAttribute('aria-label', a.textContent); pg.focus({ preventScroll: true }); });
+  })();
+});
 
 (() => {
   const form = document.querySelector('.lk'), field = document.querySelector('#lk-n'), say = document.querySelector('#lk-s'), sw = document.querySelector('.lk .sw'), stage = document.querySelector('.stage');
@@ -365,7 +410,9 @@ function start(document) {
 function own(root, signal) {
   return [
     {
-      querySelector: s => root.querySelector(s)
+      querySelector: s => root.querySelector(s),
+      querySelectorAll: s => root.querySelectorAll(s),
+      createElement: tag => document.createElement(tag)
     }
   ];
 }

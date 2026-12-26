@@ -1,6 +1,8 @@
 /* ---------- Accessibility & motion ---------- */
 on('#cb-b', 'click', e => { const b = e.currentTarget, st = b.closest('.stage'), v = st.classList.toggle('cbs'); b.setAttribute('aria-pressed', v); b.textContent = v ? 'Show normal vision' : 'Simulate deuteranopia'; });
-on('#rm-c', 'change', e => { $('#rm').classList.toggle('red', e.target.checked); $('#rm-cap').textContent = e.target.checked ? 'Reduced: shapes stay still and the ticker stops.' : 'Full motion: floating shapes and a scrolling ticker.'; });
+/* the switch starts as the system of the person asks */
+(() => { const box = $('#rm-c'); if (!box) return; const show = () => { box.closest('.s-rm').classList.toggle('red', box.checked); $('#rm-cap').textContent = box.checked ? 'Reduced: shapes stay still and the ticker stops.' : 'Full motion: floating shapes and a scrolling ticker.'; };
+  box.addEventListener('change', show); if (matchMedia('(prefers-reduced-motion:reduce)').matches) { box.checked = true; show(); } })();
 on('#ease-b', 'click', () => { const s = $('#ease'); s.classList.remove('go'); void s.offsetWidth; s.classList.add('go'); });
 (() => { let mode = 'slide', at; const L = $('#pt-list'), D = $('#pt-det'); if (!L) return; const T = ['Goa', 'Munnar', 'Jaipur'], G = ['#f6d365,#fda085', '#84fab0,#8fd3f4', '#a18cd1,#fbc2eb'];
   const mb = $$('.s-pt .mode button'); mb.forEach(b => b.addEventListener('click', () => { mode = b.dataset.m; mb.forEach(x => { x.classList.toggle('on', x === b); x.setAttribute('aria-pressed', x === b); }); }));

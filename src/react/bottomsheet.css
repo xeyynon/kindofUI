@@ -4,3 +4,6 @@
 .kui-bottomsheet .sh { max-width: 480px; margin: 0 auto; }
 .kui-bottomsheet .in { flex: 1; min-height: 0; overflow: auto; }
 .kui-bottomsheet .hd { user-select: none; -webkit-user-select: none; }
+@media (prefers-reduced-motion:reduce) {
+  .kui-bottomsheet, .kui-bottomsheet *, .kui-bottomsheet *::before, .kui-bottomsheet *::after { transition: none !important; animation: none !important; }
+}

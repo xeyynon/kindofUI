@@ -82,6 +82,10 @@ const css = `
 @keyframes spin {
   to{transform:rotate(1turn)}
 }
+/* people who ask for less motion get none */
+@media (prefers-reduced-motion:reduce) {
+  .s-hci, .s-hci *, .s-hci *::before, .s-hci *::after { animation: none !important; transition: none !important; }
+}
 `;
 
 // The script of the pattern, the same as on its page. Here, "document" is only this copy.
@@ -109,7 +113,7 @@ document.querySelectorAll('.s-hci:not([data-started])').forEach(demo => {
     tabs.forEach(b=>b.addEventListener('click',()=>pick(b)));
     if(aria)g.addEventListener('keydown',e=>{
       const i=tabs.indexOf(e.target),n=tabs.length;if(i<0)return;
-      const j={ArrowRight:(i+1)%n,ArrowLeft:(i+n-1)%n,Home:0,End:n-1}[e.key];
+      const d=getComputedStyle(g).direction==='rtl'?n-1:1,j={ArrowRight:(i+d)%n,ArrowLeft:(i+n-d)%n,Home:0,End:n-1}[e.key];
       if(j===undefined)return;e.preventDefault();pick(tabs[j],true);
     });
   });

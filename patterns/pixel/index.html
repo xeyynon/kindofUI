@@ -100,6 +100,7 @@ body{margin:0;background:var(--k-bg);color:var(--k-fg);font:400 16px/1.6 Figtree
 .s-pix, .s-pix *, .s-pix *::before, .s-pix *::after { box-sizing: border-box; }
 .s-pix { position: relative; height: 290px; border-bottom: 1px solid transparent; overflow: hidden auto; overflow-wrap: break-word; font: 15px/1.55 system-ui, sans-serif; color: #1f2430; color-scheme: light; }
 .s-pix button { font: inherit; cursor: pointer; }
+[hidden] { display: none !important; }
 .stage.s-dark,.stage.s-aur,.stage.s-neon,.stage.s-pix,.stage.s-deco,.stage.s-scrolly,.stage.s-ff { --ring: #8aa2ff; }
 .s-pix { background: #1a1c2c; color: #f4f4f4; font: 9px/1.6 "Press Start 2P",monospace; padding: 16px; display: grid; grid-template-rows: auto 1fr auto; justify-items: center; gap: 10px; }
 .s-pix .hud { display: flex; justify-content: space-between; align-items: center; width: 100%; color: #ffcd75; }
@@ -111,6 +112,9 @@ body{margin:0;background:var(--k-bg);color:var(--k-fg);font:400 16px/1.6 Figtree
 .s-pix .pb { font: inherit; color: #f4f4f4; background: #3b5dc9; border: 0; padding: 8px 12px; min-width: 150px; box-shadow: 0 3px #000,0 -3px #000,3px 0 #000,-3px 0 #000,inset -3px -3px 0 #29366f; }
 .s-pix .pb.on { background: #38b764; color: #1a1c2c; box-shadow: 0 3px #000,0 -3px #000,3px 0 #000,-3px 0 #000,inset -3px -3px 0 #257179; }
 .s-pix .pb:hover { background: #41a6f6; color: #1a1c2c; }
+.s-pix .vh { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+.s-pix :focus-visible { outline: 2px solid #73eff7; outline-offset: 5px; }
+
 </style>
 <style>
 /* ---------- Break it: the bar under the open demo, in the look of the State menu (src/js/30-break-it.js) ---------- */
@@ -149,7 +153,7 @@ body{margin:0;background:var(--k-bg);color:var(--k-fg);font:400 16px/1.6 Figtree
 <div class="stage s-pix">
     <div class="hud"><span role="img" aria-label="2 of 3 lives"><i class="ht"></i><i class="ht"></i><i class="ht e"></i></span><span>◉ ×042</span></div>
     <b class="ttl">WORLD 1-2</b>
-    <div class="menu"><button class="pb on">▶ CONTINUE</button><button class="pb">NEW GAME</button><button class="pb">OPTIONS</button></div>
+    <div class="menu"><button class="pb on">▶ CONTINUE</button><button class="pb">NEW GAME</button><button class="pb">OPTIONS</button></div><span class="vh" role="status"></span>
   </div>
 
 </div>
@@ -195,7 +199,7 @@ Use the kindofui reference code below for the look and behaviour. Adapt it to my
 <div class="k-code"><div class="k-ch"><h3>HTML</h3><button type="button" class="k-btn" data-k-copy aria-label="Copy HTML">Copy</button></div><pre tabindex="0" role="region" aria-label="HTML"><code>&lt;div class=&quot;stage s-pix&quot;&gt;
     &lt;div class=&quot;hud&quot;&gt;&lt;span role=&quot;img&quot; aria-label=&quot;2 of 3 lives&quot;&gt;&lt;i class=&quot;ht&quot;&gt;&lt;/i&gt;&lt;i class=&quot;ht&quot;&gt;&lt;/i&gt;&lt;i class=&quot;ht e&quot;&gt;&lt;/i&gt;&lt;/span&gt;&lt;span&gt;◉ ×042&lt;/span&gt;&lt;/div&gt;
     &lt;b class=&quot;ttl&quot;&gt;WORLD 1-2&lt;/b&gt;
-    &lt;div class=&quot;menu&quot;&gt;&lt;button class=&quot;pb on&quot;&gt;▶ CONTINUE&lt;/button&gt;&lt;button class=&quot;pb&quot;&gt;NEW GAME&lt;/button&gt;&lt;button class=&quot;pb&quot;&gt;OPTIONS&lt;/button&gt;&lt;/div&gt;
+    &lt;div class=&quot;menu&quot;&gt;&lt;button class=&quot;pb on&quot;&gt;▶ CONTINUE&lt;/button&gt;&lt;button class=&quot;pb&quot;&gt;NEW GAME&lt;/button&gt;&lt;button class=&quot;pb&quot;&gt;OPTIONS&lt;/button&gt;&lt;/div&gt;&lt;span class=&quot;vh&quot; role=&quot;status&quot;&gt;&lt;/span&gt;
   &lt;/div&gt;</code></pre></div>
 <div class="k-code"><div class="k-ch"><h3>CSS</h3><button type="button" class="k-btn" data-k-copy aria-label="Copy CSS">Copy</button></div><pre tabindex="0" role="region" aria-label="CSS"><code>/* fonts used (all on Google Fonts): Press Start 2P */
 /* the tag styles of your page do not change this demo */
@@ -204,6 +208,7 @@ Use the kindofui reference code below for the look and behaviour. Adapt it to my
 .s-pix, .s-pix *, .s-pix *::before, .s-pix *::after { box-sizing: border-box; }
 .s-pix { position: relative; height: 290px; border-bottom: 1px solid transparent; overflow: hidden auto; overflow-wrap: break-word; font: 15px/1.55 system-ui, sans-serif; color: #1f2430; color-scheme: light; }
 .s-pix button { font: inherit; cursor: pointer; }
+[hidden] { display: none !important; }
 .stage.s-dark,.stage.s-aur,.stage.s-neon,.stage.s-pix,.stage.s-deco,.stage.s-scrolly,.stage.s-ff { --ring: #8aa2ff; }
 .s-pix { background: #1a1c2c; color: #f4f4f4; font: 9px/1.6 &quot;Press Start 2P&quot;,monospace; padding: 16px; display: grid; grid-template-rows: auto 1fr auto; justify-items: center; gap: 10px; }
 .s-pix .hud { display: flex; justify-content: space-between; align-items: center; width: 100%; color: #ffcd75; }
@@ -214,7 +219,22 @@ Use the kindofui reference code below for the look and behaviour. Adapt it to my
 .s-pix .menu { display: grid; gap: 12px; justify-items: center; }
 .s-pix .pb { font: inherit; color: #f4f4f4; background: #3b5dc9; border: 0; padding: 8px 12px; min-width: 150px; box-shadow: 0 3px #000,0 -3px #000,3px 0 #000,-3px 0 #000,inset -3px -3px 0 #29366f; }
 .s-pix .pb.on { background: #38b764; color: #1a1c2c; box-shadow: 0 3px #000,0 -3px #000,3px 0 #000,-3px 0 #000,inset -3px -3px 0 #257179; }
-.s-pix .pb:hover { background: #41a6f6; color: #1a1c2c; }</code></pre></div>
+.s-pix .pb:hover { background: #41a6f6; color: #1a1c2c; }
+.s-pix .vh { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+.s-pix :focus-visible { outline: 2px solid #73eff7; outline-offset: 5px; }</code></pre></div>
+<div class="k-code"><div class="k-ch"><h3>JavaScript</h3><button type="button" class="k-btn" data-k-copy aria-label="Copy JavaScript">Copy</button></div><pre tabindex="0" role="region" aria-label="JavaScript"><code>document.querySelectorAll('.s-pix:not([data-started])').forEach(demo =&gt; {
+  demo.dataset.started = '';
+  const $ = (s, r = demo) =&gt; r.querySelector(s), $$ = (s, r = demo) =&gt; [...r.querySelectorAll(s)];
+
+  // Pixel art: the menu loads the saved game, starts a new one, or hides the coins
+  (() =&gt; { const st = demo; const menu = $('.menu', st), [a, b, c] = $$('.pb', menu), hearts = $$('.ht', st), row = hearts[0].parentElement, coins = row.nextElementSibling, title = $('.ttl', st), say = $('.vh', st); let options = false, last = a;
+    const names = () =&gt; { const L = options ? [coins.style.visibility ? 'SHOW COINS' : 'HIDE COINS', 'BACK'] : ['CONTINUE', 'NEW GAME', 'OPTIONS'], on = options ? a : last; [a, b, c].forEach((x, i) =&gt; { x.hidden = !L[i]; x.classList.toggle('on', x === on); x.textContent = (x === on ? '▶ ' : '') + (L[i] || ''); }); };
+    const load = (world, lives, n) =&gt; { title.textContent = 'WORLD ' + world; hearts.forEach((h, i) =&gt; h.classList.toggle('e', i &gt;= lives)); if (row.hasAttribute('aria-label')) row.setAttribute('aria-label', lives + ' of 3 lives'); coins.textContent = '◉ ×' + n; say.textContent = 'World ' + world + ', ' + lives + ' lives, ' + +n + ' coins'; };
+    a.addEventListener('click', () =&gt; { if (options) { coins.style.visibility = coins.style.visibility ? '' : 'hidden'; say.textContent = coins.style.visibility ? 'Coins hidden' : 'Coins shown'; } else { last = a; load('1-2', 2, '042'); } names(); });
+    b.addEventListener('click', () =&gt; { if (options) options = false; else { last = b; load('1-1', 3, '000'); } names(); });
+    c.addEventListener('click', () =&gt; { options = true; names(); a.focus({ preventScroll: true }); });
+  })();
+});</code></pre></div>
 </div>
 <div data-k-fw="React" hidden>
 <div class="k-code"><div class="k-ch"><h3>Install</h3><button type="button" class="k-btn" data-k-copy aria-label="Copy Install">Copy</button></div><pre tabindex="0" role="region" aria-label="Install" class="k-wrap"><code>npx shadcn add https://kindofui.vercel.app/r/react-pixel.json</code></pre></div>
@@ -269,12 +289,14 @@ export function PixelHearts({ value, max = 3, label = `${value} of ${max} lives`
 .kui-pixel, .kui-pixel *, .kui-pixel *::before, .kui-pixel *::after { box-sizing: border-box; }
 .kui-pixel { position: relative; overflow-wrap: break-word; color-scheme: light; color: #f4f4f4; font: 9px/1.6 &quot;Press Start 2P&quot;,monospace; grid-template-rows: auto 1fr auto; justify-items: center; gap: 10px; }
 .kui-pixel button { font: inherit; cursor: pointer; }
+.kui-pixel [hidden] { display: none !important; }
 .kui-pixel .ht { display: inline-block; width: 21px; height: 18px; position: relative; margin-right: 4px; color: #e43b44; }
 .kui-pixel .ht.e { color: #3b3f5c; }
 .kui-pixel .ht::before { content: &quot;&quot;; position: absolute; left: 0; top: 0; width: 3px; height: 3px; box-shadow: 3px 0,6px 0,12px 0,15px 0,0 3px,3px 3px,6px 3px,9px 3px,12px 3px,15px 3px,18px 3px,0 6px,3px 6px,6px 6px,9px 6px,12px 6px,15px 6px,18px 6px,3px 9px,6px 9px,9px 9px,12px 9px,15px 9px,6px 12px,9px 12px,12px 12px,9px 15px; }
 .kui-pixel.pb { color: #f4f4f4; background: #3b5dc9; border: 0; padding: 8px 12px; min-width: 150px; box-shadow: 0 3px #000,0 -3px #000,3px 0 #000,-3px 0 #000,inset -3px -3px 0 #29366f; font: 9px/1.6 &quot;Press Start 2P&quot;,monospace; cursor: pointer; margin: 3px; }
 .kui-pixel.pb.on { background: #38b764; color: #1a1c2c; box-shadow: 0 3px #000,0 -3px #000,3px 0 #000,-3px 0 #000,inset -3px -3px 0 #257179; }
 .kui-pixel.pb:hover { background: #41a6f6; color: #1a1c2c; }
+.kui-pixel :focus-visible { outline: 2px solid #73eff7; outline-offset: 5px; }
 .kui-pixel.pb:focus-visible { outline: 3px solid #ffcd75; outline-offset: 5px; }</code></pre></div>
 <p>This is a React 19 component with TypeScript types. It uses only React and plain CSS. The files are yours, so you can change them.</p>
 </div>
@@ -294,11 +316,26 @@ export function PixelHearts({ value, max = 3, label = `${value} of ${max} lives`
 <div id="k-say" role="status" style="position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)"></div>
 </div>
 <script>
+document.querySelectorAll('.s-pix:not([data-started])').forEach(demo => {
+  demo.dataset.started = '';
+  const $ = (s, r = demo) => r.querySelector(s), $$ = (s, r = demo) => [...r.querySelectorAll(s)];
+
+  // Pixel art: the menu loads the saved game, starts a new one, or hides the coins
+  (() => { const st = demo; const menu = $('.menu', st), [a, b, c] = $$('.pb', menu), hearts = $$('.ht', st), row = hearts[0].parentElement, coins = row.nextElementSibling, title = $('.ttl', st), say = $('.vh', st); let options = false, last = a;
+    const names = () => { const L = options ? [coins.style.visibility ? 'SHOW COINS' : 'HIDE COINS', 'BACK'] : ['CONTINUE', 'NEW GAME', 'OPTIONS'], on = options ? a : last; [a, b, c].forEach((x, i) => { x.hidden = !L[i]; x.classList.toggle('on', x === on); x.textContent = (x === on ? '▶ ' : '') + (L[i] || ''); }); };
+    const load = (world, lives, n) => { title.textContent = 'WORLD ' + world; hearts.forEach((h, i) => h.classList.toggle('e', i >= lives)); if (row.hasAttribute('aria-label')) row.setAttribute('aria-label', lives + ' of 3 lives'); coins.textContent = '◉ ×' + n; say.textContent = 'World ' + world + ', ' + lives + ' lives, ' + +n + ' coins'; };
+    a.addEventListener('click', () => { if (options) { coins.style.visibility = coins.style.visibility ? '' : 'hidden'; say.textContent = coins.style.visibility ? 'Coins hidden' : 'Coins shown'; } else { last = a; load('1-2', 2, '042'); } names(); });
+    b.addEventListener('click', () => { if (options) options = false; else { last = b; load('1-1', 3, '000'); } names(); });
+    c.addEventListener('click', () => { options = true; names(); a.focus({ preventScroll: true }); });
+  })();
+});
+</script>
+<script>
 (() => {
 /* ---------- Break it, the button: only the open card and the pattern page have it. The first press loads the tool (src/break/break-it.js) ---------- */
 /* stands under the demo, in one bar with the State menu. code() gives the html, css and js that visitors copy. Returns a switch: true puts the bar in, false takes it out */
 function breakBar(stage, id, code) {
-  if (/^(kinetic|genz)$/.test(id)) return () => {};   /* a moving band of words and a collage: nothing to press, and their words run over the edges on purpose */
+  if (/^(kinetic|genz)$/.test(id)) return () => {};   /* a moving band of words, with nothing to press, and a collage with one button. Their words run over the edges on purpose */
   const root = document.createElement('div'); root.className = 'brk'; root.innerHTML = '<div class="brk-bar"><button type="button" class="brk-open" aria-expanded="false">Break it</button></div><p class="brk-say" role="status">Put this demo under stress. The result is measured here, in your browser.</p>';
   const open = root.querySelector('button'), line = root.querySelector('p'); let tool = null, menu = null;
   const load = () => window.kuiBreakIt ? 0 : new Promise((ok, no) => { const s = document.createElement('script'); s.src = '/patterns/break-it.js'; s.onload = ok; s.onerror = () => { s.remove(); no(); }; document.head.append(s); });

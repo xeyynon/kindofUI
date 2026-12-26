@@ -1,0 +1,12 @@
+/* Minimalism, from kindofui: https://kindofui.vercel.app/patterns/minimal
+   SPDX-License-Identifier: MIT-0 */
+.kui-minimal { --body: "Figtree",system-ui,sans-serif; position: relative; overflow-wrap: break-word; font: 15px/1.55 system-ui, sans-serif; color-scheme: light; background: #fff; color: #111; padding: 36px 34px; display: flex; flex-direction: column; justify-content: safe center; gap: 12px; min-height: 290px; }
+/* fonts used (all on Google Fonts): Figtree */
+.kui-minimal, .kui-minimal *, .kui-minimal *::before, .kui-minimal *::after { box-sizing: border-box; }
+.kui-minimal [hidden] { display: none !important; }
+.kui-minimal small { font: 500 11px var(--body); letter-spacing: .14em; text-transform: uppercase; color: #6e6e6e; }
+.kui-minimal .ti { font: 500 30px/1.1 var(--body); margin: 0; letter-spacing: -.02em; }
+.kui-minimal p { margin: 0; color: #6e6e6e; font-size: 13px; max-width: 30ch; }
+.kui-minimal a { color: #111; font-size: 13px; align-self: start; }
+.kui-minimal :focus-visible, .kui-minimal a:focus-visible { outline: 2px solid #111; outline-offset: 2px; }
+.kui-minimal a:focus-visible { outline: 2px solid #111; outline-offset: 3px; }

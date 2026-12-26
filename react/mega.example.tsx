@@ -9,6 +9,6 @@ export default function App() {
         { title: 'Create', links: [link('Photo editor'), link('Video editor'), link('Illustration'), link('3D')] },
         { title: 'Share', links: [link('Portfolio'), link('Stock'), link('Fonts'), link('Libraries')] }
       ]}
-      promo={{ title: 'New: AI fill', link: { label: 'Remove objects in one click →', href: '#ai-fill' } }} />
+      promo={{ title: 'New: AI fill', link: { label: <>Remove objects in one click <span className="go">→</span></>, href: '#ai-fill' } }} />
   );
 }

@@ -13,12 +13,16 @@ export type FacetsProps = Omit<ComponentProps<'div'>, 'defaultValue'> & {
   onValueChange?: (value: string[]) => void;
   /** For example <><b>4</b> results</>. */
   count: ReactNode;
+  /** The button that takes all filters off. */
+  clearLabel?: ReactNode;
+  /** The name of a chip, for a screen reader. */
+  removeLabel?: (name: string) => string;
   /** The results. A list gets the look of the pattern. */
   children: ReactNode;
 };
 
 /** Filters on the left, results on the right. Each filter that is on shows as a chip that takes it off. */
-export function Facets({ groups, value, defaultValue = [], onValueChange, count, children, className = '', ...rest }: FacetsProps) {
+export function Facets({ groups, value, defaultValue = [], onValueChange, count, clearLabel = 'Clear all', removeLabel = name => `Remove ${name}`, children, className = '', ...rest }: FacetsProps) {
   const [own, setOwn] = useState(defaultValue);
   const chips = useRef<HTMLDivElement>(null);
   const clear = useRef<HTMLButtonElement>(null);
@@ -53,9 +57,9 @@ export function Facets({ groups, value, defaultValue = [], onValueChange, count,
         ))}
       </div>
       <div className="rs">
-        <div className="ct"><span role="status">{count}</span> <button ref={clear} type="button" onClick={() => set([])}>Clear all</button></div>
+        <div className="ct"><span role="status">{count}</span> <button ref={clear} type="button" onClick={() => set([])}>{clearLabel}</button></div>
         <div ref={chips} className="chips">
-          {on.map((o, i) => <button key={o.value} type="button" aria-label={`Remove ${o.label}`} onClick={() => removeChip(o.value, i)}>{o.label} <span aria-hidden="true">×</span></button>)}
+          {on.map((o, i) => <button key={o.value} type="button" aria-label={removeLabel(o.label)} onClick={() => removeChip(o.value, i)}>{o.label} <span aria-hidden="true">×</span></button>)}
         </div>
         {children}
       </div>

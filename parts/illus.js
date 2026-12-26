@@ -4,7 +4,7 @@
 {
 const html = `
 <div class="stage s-illus">
-    <div><h4>Send emails people actually open</h4><p>Templates, scheduling and reports in one place.</p><button>Try it free</button></div>
+    <div><h4>Send emails people actually open</h4><p role="status">Templates, scheduling and reports in one place.</p><button type="button">Try it free</button></div>
     <svg viewBox="0 0 200 160" aria-hidden="true">
       <circle cx="160" cy="34" r="18" fill="#ffc94d"></circle>
       <path d="M0 130 Q50 95 100 120 T200 110 V160 H0Z" fill="#8fd3a8"></path>
@@ -18,8 +18,8 @@ const html = `
       <rect x="40" y="114" width="10" height="20" rx="5" fill="#2c2340"></rect>
       <rect x="74" y="114" width="10" height="20" rx="5" fill="#2c2340"></rect>
       <rect x="76" y="84" width="34" height="6" rx="3" fill="#5b7cfa" transform="rotate(-20 76 84)"></rect>
-      <rect x="96" y="58" width="22" height="15" rx="2" fill="#fff" stroke="#16324f" stroke-width="1.5" transform="rotate(-12 107 65)"></rect>
-      <path d="M96 58 L107 67 L118 58" fill="none" stroke="#16324f" stroke-width="1.5" transform="rotate(-12 107 65)"></path>
+      <g class="mail"><rect x="96" y="58" width="22" height="15" rx="2" fill="#fff" stroke="#16324f" stroke-width="1.5" transform="rotate(-12 107 65)"></rect>
+      <path d="M96 58 L107 67 L118 58" fill="none" stroke="#16324f" stroke-width="1.5" transform="rotate(-12 107 65)"></path></g>
     </svg>
   </div>
 `;
@@ -40,7 +40,35 @@ const css = `
 .s-illus p { margin: 0 0 12px; font-size: 12px; color: #3d5a7a; }
 .s-illus button { border: 0; background: #ff7a45; color: #16324f; font-weight: 700; padding: 8px 14px; border-radius: 8px; }
 .s-illus svg { width: 100%; height: auto; }
+.s-illus .mail { transition: transform .45s ease-in,opacity .15s .4s; }
+.s-illus .sent .mail { transform: translate(9px,14px) scale(.98); opacity: 0; }
+@media (prefers-reduced-motion:reduce) {
+  .s-illus .mail { transition: none; }
+}
+.s-illus :focus-visible { outline: 2px solid #16324f; outline-offset: 2px; }
 `;
+
+// The script of the pattern, the same as on its page. Here, "document" is only this copy.
+function start(document) {
+document.querySelectorAll('.s-illus:not([data-started])').forEach(demo => {
+  demo.dataset.started = '';
+  const $ = (s, r = demo) => r.querySelector(s), $$ = (s, r = demo) => [...r.querySelectorAll(s)];
+
+  // Illustration: the person in the drawing posts the letter
+  (() => { const st = demo; const b = $('button', st), line = $('p', st), pic = $('svg', st), first = line.textContent;
+    b.addEventListener('click', () => { const sent = pic.classList.toggle('sent'); line.textContent = sent ? 'Your first letter is in the box.' : first; b.textContent = sent ? 'Take it back' : 'Try it free'; });
+  })();
+});
+}
+
+// What the script gets. All of it stops when "signal" stops.
+function own(root, signal) {
+  return [
+    {
+      querySelectorAll: s => root.querySelectorAll(s)
+    }
+  ];
+}
 
 class KuiIllus extends (globalThis.HTMLElement || class {}) {
   #life = null;
@@ -48,6 +76,7 @@ class KuiIllus extends (globalThis.HTMLElement || class {}) {
     if (this.#life) return;   // it was only moved
     const root = this.shadowRoot || this.attachShadow({ mode: 'open' }), { signal } = this.#life = new AbortController();
     root.innerHTML = '<style>' + css + '</style>' + html;
+    start(...own(root, signal));
   }
   disconnectedCallback() {
     queueMicrotask(() => { if (!this.isConnected && this.#life) { this.#life.abort(); this.#life = null; } });

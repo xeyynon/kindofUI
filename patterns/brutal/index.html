@@ -106,6 +106,12 @@ body{margin:0;background:var(--k-bg);color:var(--k-fg);font:400 16px/1.6 Figtree
 .s-bru table { border-collapse: collapse; font-size: 12px; width: 100%; }
 .s-bru td,.s-bru th { border: 1px solid #000; padding: 2px 5px; text-align: left; }
 .s-bru code { font-family: "Courier New",monospace; }
+.s-bru a { padding-block: 5px; }
+.s-bru td { padding-block: 2.5px; }
+.s-bru .pg p { margin: 0 0 8px; }
+.s-bru :focus-visible,.s-bru a:focus-visible { outline: 2px solid #000; outline-offset: 1px; }
+.s-bru .pg:focus-visible { outline-offset: 3px; }
+
 </style>
 <style>
 /* ---------- Break it: the bar under the open demo, in the look of the State menu (src/js/30-break-it.js) ---------- */
@@ -143,9 +149,9 @@ body{margin:0;background:var(--k-bg);color:var(--k-fg);font:400 16px/1.6 Figtree
 <div class="k-demo" role="group" aria-label="Live demo: Brutalism">
 <div class="stage s-bru">
     <h4 role="none">RAW DATA ARCHIVE</h4>
-    <a href="#brutal">index</a> | <a href="#brutal">about</a> | <a href="#brutal">contact</a>
+    <a href="#brutal" data-page="index" aria-current="page">index</a> | <a href="#brutal" data-page="about">about</a> | <a href="#brutal" data-page="contact">contact</a>
     <hr>
-    <table><tbody><tr><th>file</th><th>size</th><th>date</th></tr><tr><td><a href="#brutal">report_q3.txt</a></td><td>12 KB</td><td>2026-10-02</td></tr><tr><td><a href="#brutal">notes.txt</a></td><td>3 KB</td><td>2026-09-14</td></tr><tr><td><a href="#brutal">photos/</a></td><td>-</td><td>2026-08-30</td></tr></tbody></table>
+    <div class="pg" tabindex="-1"><table><tbody><tr><th>file</th><th>size</th><th>date</th></tr><tr><td><a href="#brutal" data-page="report">report_q3.txt</a></td><td>12 KB</td><td>2026-10-02</td></tr><tr><td><a href="#brutal" data-page="notes">notes.txt</a></td><td>3 KB</td><td>2026-09-14</td></tr><tr><td><a href="#brutal" data-page="photos">photos/</a></td><td>-</td><td>2026-08-30</td></tr></tbody></table></div>
     <hr>
     <code>last updated 2026-11-07</code>
   </div>
@@ -193,9 +199,9 @@ Use the kindofui reference code below for the look and behaviour. Adapt it to my
 <div data-k-fw="HTML">
 <div class="k-code"><div class="k-ch"><h3>HTML</h3><button type="button" class="k-btn" data-k-copy aria-label="Copy HTML">Copy</button></div><pre tabindex="0" role="region" aria-label="HTML"><code>&lt;div class=&quot;stage s-bru&quot;&gt;
     &lt;h4&gt;RAW DATA ARCHIVE&lt;/h4&gt;
-    &lt;a href=&quot;#brutal&quot;&gt;index&lt;/a&gt; | &lt;a href=&quot;#brutal&quot;&gt;about&lt;/a&gt; | &lt;a href=&quot;#brutal&quot;&gt;contact&lt;/a&gt;
+    &lt;a href=&quot;#brutal&quot; data-page=&quot;index&quot; aria-current=&quot;page&quot;&gt;index&lt;/a&gt; | &lt;a href=&quot;#brutal&quot; data-page=&quot;about&quot;&gt;about&lt;/a&gt; | &lt;a href=&quot;#brutal&quot; data-page=&quot;contact&quot;&gt;contact&lt;/a&gt;
     &lt;hr&gt;
-    &lt;table&gt;&lt;tbody&gt;&lt;tr&gt;&lt;th&gt;file&lt;/th&gt;&lt;th&gt;size&lt;/th&gt;&lt;th&gt;date&lt;/th&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td&gt;&lt;a href=&quot;#brutal&quot;&gt;report_q3.txt&lt;/a&gt;&lt;/td&gt;&lt;td&gt;12 KB&lt;/td&gt;&lt;td&gt;2026-10-02&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td&gt;&lt;a href=&quot;#brutal&quot;&gt;notes.txt&lt;/a&gt;&lt;/td&gt;&lt;td&gt;3 KB&lt;/td&gt;&lt;td&gt;2026-09-14&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td&gt;&lt;a href=&quot;#brutal&quot;&gt;photos/&lt;/a&gt;&lt;/td&gt;&lt;td&gt;-&lt;/td&gt;&lt;td&gt;2026-08-30&lt;/td&gt;&lt;/tr&gt;&lt;/tbody&gt;&lt;/table&gt;
+    &lt;div class=&quot;pg&quot; tabindex=&quot;-1&quot;&gt;&lt;table&gt;&lt;tbody&gt;&lt;tr&gt;&lt;th&gt;file&lt;/th&gt;&lt;th&gt;size&lt;/th&gt;&lt;th&gt;date&lt;/th&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td&gt;&lt;a href=&quot;#brutal&quot; data-page=&quot;report&quot;&gt;report_q3.txt&lt;/a&gt;&lt;/td&gt;&lt;td&gt;12 KB&lt;/td&gt;&lt;td&gt;2026-10-02&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td&gt;&lt;a href=&quot;#brutal&quot; data-page=&quot;notes&quot;&gt;notes.txt&lt;/a&gt;&lt;/td&gt;&lt;td&gt;3 KB&lt;/td&gt;&lt;td&gt;2026-09-14&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td&gt;&lt;a href=&quot;#brutal&quot; data-page=&quot;photos&quot;&gt;photos/&lt;/a&gt;&lt;/td&gt;&lt;td&gt;-&lt;/td&gt;&lt;td&gt;2026-08-30&lt;/td&gt;&lt;/tr&gt;&lt;/tbody&gt;&lt;/table&gt;&lt;/div&gt;
     &lt;hr&gt;
     &lt;code&gt;last updated 2026-11-07&lt;/code&gt;
   &lt;/div&gt;</code></pre></div>
@@ -211,10 +217,88 @@ Use the kindofui reference code below for the look and behaviour. Adapt it to my
 .s-bru hr { border: 0; border-top: 1px solid #000; margin: 8px 0; }
 .s-bru table { border-collapse: collapse; font-size: 12px; width: 100%; }
 .s-bru td,.s-bru th { border: 1px solid #000; padding: 2px 5px; text-align: left; }
-.s-bru code { font-family: &quot;Courier New&quot;,monospace; }</code></pre></div>
+.s-bru code { font-family: &quot;Courier New&quot;,monospace; }
+.s-bru a { padding-block: 5px; }
+.s-bru td { padding-block: 2.5px; }
+.s-bru .pg p { margin: 0 0 8px; }
+.s-bru :focus-visible,.s-bru a:focus-visible { outline: 2px solid #000; outline-offset: 1px; }
+.s-bru .pg:focus-visible { outline-offset: 3px; }</code></pre></div>
+<div class="k-code"><div class="k-ch"><h3>JavaScript</h3><button type="button" class="k-btn" data-k-copy aria-label="Copy JavaScript">Copy</button></div><pre tabindex="0" role="region" aria-label="JavaScript"><code>document.querySelectorAll('.s-bru:not([data-started])').forEach(demo =&gt; {
+  demo.dataset.started = '';
+  const $ = (s, r = demo) =&gt; r.querySelector(s), $$ = (s, r = demo) =&gt; [...r.querySelectorAll(s)];
+
+  // Brutalism: every link opens a page in the same place
+  (() =&gt; { const st = demo; const pg = $('.pg', st), index = [...pg.childNodes], tabs = $$('a', st).filter(a =&gt; !pg.contains(a));
+    const TEXT = { about: ['Files of a small office, 2026.', 'No cookies. No scripts to load. No design.'], contact: ['Write to archive@example.com.', 'We read mail on Fridays.'], report: ['report_q3.txt, first lines:', 'Q3 REPORT. Visitors: 1204. Files added: 17. Files lost: 0.'], notes: ['notes.txt, first lines:', '1. Buy paper. 2. Scan the old maps. 3. Fix the clock.'], photos: ['photos/ holds 3 files:', 'roof.jpg, stairs.jpg, cat.jpg'] };
+    st.addEventListener('click', e =&gt; { const a = e.target.closest('a[data-page]'); if (!a) return; e.preventDefault(); const p = a.dataset.page;
+      pg.replaceChildren(...(p === 'index' ? index : TEXT[p].map(t =&gt; { const x = document.createElement('p'); x.textContent = t; return x; })));
+      tabs.forEach(t =&gt; { if (t.dataset.page === p) t.setAttribute('aria-current', 'page'); else t.removeAttribute('aria-current'); }); pg.setAttribute('role', 'region'); pg.setAttribute('aria-label', a.textContent); pg.focus({ preventScroll: true }); });
+  })();
+});</code></pre></div>
 </div>
 <div data-k-fw="React" hidden>
-<p>An element makes no sense for a visual style. A style is for all of your app, and an element keeps its CSS to itself. Copy the CSS from the HTML choice.</p>
+<div class="k-code"><div class="k-ch"><h3>Install</h3><button type="button" class="k-btn" data-k-copy aria-label="Copy Install">Copy</button></div><pre tabindex="0" role="region" aria-label="Install" class="k-wrap"><code>npx shadcn add https://kindofui.vercel.app/r/react-brutal.json</code></pre></div>
+<p>Run the command in the folder of your project. It adds two files to src/kindofui/react: brutal.tsx and brutal.css.</p>
+<div class="k-code"><div class="k-ch"><h3>Example</h3><button type="button" class="k-btn" data-k-copy aria-label="Copy Example">Copy</button></div><pre tabindex="0" role="region" aria-label="Example"><code>import { RawPage } from './kindofui/react/brutal';
+
+const files = [['report_q3.txt', '12 KB', '2026-10-02'], ['notes.txt', '3 KB', '2026-09-14'], ['photos/', '-', '2026-08-30']] as const;
+
+export default function App() {
+  return (
+    &lt;RawPage title=&quot;RAW DATA ARCHIVE&quot; links={[{ label: 'index', href: '#index' }, { label: 'about', href: '#about' }, { label: 'contact', href: '#contact' }]} note=&quot;last updated 2026-11-07&quot;&gt;
+      &lt;table&gt;
+        &lt;thead&gt;&lt;tr&gt;&lt;th scope=&quot;col&quot;&gt;file&lt;/th&gt;&lt;th scope=&quot;col&quot;&gt;size&lt;/th&gt;&lt;th scope=&quot;col&quot;&gt;date&lt;/th&gt;&lt;/tr&gt;&lt;/thead&gt;
+        &lt;tbody&gt;{files.map(([name, size, date]) =&gt; &lt;tr key={name}&gt;&lt;td&gt;&lt;a href={`#${name}`}&gt;{name}&lt;/a&gt;&lt;/td&gt;&lt;td&gt;{size}&lt;/td&gt;&lt;td&gt;{date}&lt;/td&gt;&lt;/tr&gt;)}&lt;/tbody&gt;
+      &lt;/table&gt;
+    &lt;/RawPage&gt;
+  );
+}</code></pre></div>
+<div class="k-code"><div class="k-ch"><h3>brutal.tsx</h3><button type="button" class="k-btn" data-k-copy aria-label="Copy brutal.tsx">Copy</button></div><pre tabindex="0" role="region" aria-label="brutal.tsx"><code>// Brutalism, from kindofui: https://kindofui.vercel.app/patterns/brutal
+// SPDX-License-Identifier: MIT-0
+'use client';
+import { Fragment } from 'react';
+import type { ComponentProps, ReactNode } from 'react';
+import './brutal.css';
+
+export type RawPageProps = Omit&lt;ComponentProps&lt;'section'&gt;, 'title'&gt; &amp; {
+  title: ReactNode;
+  titleAs?: 'h1' | 'h2' | 'h3';
+  /** The line of links under the title. */
+  links?: readonly { label: ReactNode; href: string }[];
+  /** The name of the line of links, for a screen reader. */
+  linksLabel?: string;
+  /** The last line of the page. */
+  note?: ReactNode;
+};
+
+/** A page that looks as if it has no design: a serif font, blue links and plain lines. A &lt;table&gt; and an &lt;a&gt; in it get the look too. */
+export function RawPage({ title, titleAs: Title = 'h2', links = [], linksLabel = 'Pages', note, className = '', children, ...rest }: RawPageProps) {
+  return (
+    &lt;section {...rest} className={`kui-brutal ${className}`.trim()}&gt;
+      &lt;Title className=&quot;ti&quot;&gt;{title}&lt;/Title&gt;
+      {links.length &gt; 0 &amp;&amp; &lt;nav aria-label={linksLabel}&gt;{links.map((l, i) =&gt; &lt;Fragment key={l.href}&gt;{i &gt; 0 &amp;&amp; &lt;span aria-hidden=&quot;true&quot;&gt; | &lt;/span&gt;}&lt;a href={l.href}&gt;{l.label}&lt;/a&gt;&lt;/Fragment&gt;)}&lt;/nav&gt;}
+      &lt;hr /&gt;
+      {children}
+      {note &amp;&amp; &lt;&gt;&lt;hr /&gt;&lt;code&gt;{note}&lt;/code&gt;&lt;/&gt;}
+    &lt;/section&gt;
+  );
+}</code></pre></div>
+<div class="k-code"><div class="k-ch"><h3>brutal.css</h3><button type="button" class="k-btn" data-k-copy aria-label="Copy brutal.css">Copy</button></div><pre tabindex="0" role="region" aria-label="brutal.css"><code>/* Brutalism, from kindofui: https://kindofui.vercel.app/patterns/brutal
+   SPDX-License-Identifier: MIT-0 */
+.kui-brutal, .kui-brutal *, .kui-brutal *::before, .kui-brutal *::after { box-sizing: border-box; }
+.kui-brutal { position: relative; overflow-wrap: break-word; font: 15px/1.55 system-ui, sans-serif; color-scheme: light; background: #fff; color: #000; font-family: &quot;Times New Roman&quot;,Times,serif; padding: 14px 16px; font-size: 14px; overflow: auto; min-height: 290px; }
+.kui-brutal .ti { font-size: 26px; margin: 0 0 4px; font-weight: 700; font-family: inherit; line-height: inherit; }
+.kui-brutal a { color: #00e; }
+.kui-brutal hr { border: 0; border-top: 1px solid #000; margin: 8px 0; }
+.kui-brutal table { border-collapse: collapse; font-size: 12px; width: 100%; }
+.kui-brutal td, .kui-brutal th { border: 1px solid #000; padding: 2px 5px; text-align: left; }
+.kui-brutal code { font-family: &quot;Courier New&quot;,monospace; }
+.kui-brutal a { padding-block: 5px; }
+.kui-brutal td { padding-block: 2.5px; padding: 0 5px; }
+.kui-brutal :focus-visible, .kui-brutal a:focus-visible { outline: 2px solid #000; outline-offset: 1px; }
+.kui-brutal td a { display: inline-block; min-width: 24px; line-height: 24px; }
+.kui-brutal a:focus-visible { outline: 2px solid #000; outline-offset: 1px; }</code></pre></div>
+<p>This is a React 19 component with TypeScript types. It uses only React and plain CSS. The files are yours, so you can change them.</p>
 </div>
 <div data-k-fw="Vue" hidden>
 <p>An element makes no sense for a visual style. A style is for all of your app, and an element keeps its CSS to itself. Copy the CSS from the HTML choice.</p>
@@ -232,11 +316,25 @@ Use the kindofui reference code below for the look and behaviour. Adapt it to my
 <div id="k-say" role="status" style="position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)"></div>
 </div>
 <script>
+document.querySelectorAll('.s-bru:not([data-started])').forEach(demo => {
+  demo.dataset.started = '';
+  const $ = (s, r = demo) => r.querySelector(s), $$ = (s, r = demo) => [...r.querySelectorAll(s)];
+
+  // Brutalism: every link opens a page in the same place
+  (() => { const st = demo; const pg = $('.pg', st), index = [...pg.childNodes], tabs = $$('a', st).filter(a => !pg.contains(a));
+    const TEXT = { about: ['Files of a small office, 2026.', 'No cookies. No scripts to load. No design.'], contact: ['Write to archive@example.com.', 'We read mail on Fridays.'], report: ['report_q3.txt, first lines:', 'Q3 REPORT. Visitors: 1204. Files added: 17. Files lost: 0.'], notes: ['notes.txt, first lines:', '1. Buy paper. 2. Scan the old maps. 3. Fix the clock.'], photos: ['photos/ holds 3 files:', 'roof.jpg, stairs.jpg, cat.jpg'] };
+    st.addEventListener('click', e => { const a = e.target.closest('a[data-page]'); if (!a) return; e.preventDefault(); const p = a.dataset.page;
+      pg.replaceChildren(...(p === 'index' ? index : TEXT[p].map(t => { const x = document.createElement('p'); x.textContent = t; return x; })));
+      tabs.forEach(t => { if (t.dataset.page === p) t.setAttribute('aria-current', 'page'); else t.removeAttribute('aria-current'); }); pg.setAttribute('role', 'region'); pg.setAttribute('aria-label', a.textContent); pg.focus({ preventScroll: true }); });
+  })();
+});
+</script>
+<script>
 (() => {
 /* ---------- Break it, the button: only the open card and the pattern page have it. The first press loads the tool (src/break/break-it.js) ---------- */
 /* stands under the demo, in one bar with the State menu. code() gives the html, css and js that visitors copy. Returns a switch: true puts the bar in, false takes it out */
 function breakBar(stage, id, code) {
-  if (/^(kinetic|genz)$/.test(id)) return () => {};   /* a moving band of words and a collage: nothing to press, and their words run over the edges on purpose */
+  if (/^(kinetic|genz)$/.test(id)) return () => {};   /* a moving band of words, with nothing to press, and a collage with one button. Their words run over the edges on purpose */
   const root = document.createElement('div'); root.className = 'brk'; root.innerHTML = '<div class="brk-bar"><button type="button" class="brk-open" aria-expanded="false">Break it</button></div><p class="brk-say" role="status">Put this demo under stress. The result is measured here, in your browser.</p>';
   const open = root.querySelector('button'), line = root.querySelector('p'); let tool = null, menu = null;
   const load = () => window.kuiBreakIt ? 0 : new Promise((ok, no) => { const s = document.createElement('script'); s.src = '/patterns/break-it.js'; s.onload = ok; s.onerror = () => { s.remove(); no(); }; document.head.append(s); });

@@ -482,7 +482,7 @@ An agent doesn't need to scrape the page. The site publishes plain files made fo
 | [`/p/decisions.md`](https://kindofui.vercel.app/p/decisions.md) | The 12 "Which should I use?" guides as question trees |
 | [`/p/ux-audit.md`](https://kindofui.vercel.app/p/ux-audit.md) | The 33 audit checks as a checklist, most linked to a pattern |
 | [`/skills/kindofui/SKILL.md`](https://kindofui.vercel.app/skills/kindofui/SKILL.md) | An Agent Skill that tells an agent when and how to use these files ([zip for claude.ai](https://kindofui.vercel.app/kindofui-skill.zip)) |
-| [`/skills/kindofui/scripts/kindofui.cjs`](https://kindofui.vercel.app/skills/kindofui/scripts/kindofui.cjs) | One file for the terminal: find a pattern, get its code, check the keys of your own page |
+| [`/skills/kindofui/scripts/kindofui.cjs`](https://kindofui.vercel.app/skills/kindofui/scripts/kindofui.cjs) | One file for the terminal: find a pattern, get its code, read the key rules of a control, check the keys of your own page |
 
 Paste something like this into Claude Code or any agent that can read the web:
 
@@ -492,7 +492,7 @@ Read https://kindofui.vercel.app/llms.txt and build my checkout using the error 
 
 ### Connect an agent with one address
 
-The site has an MCP server. You download nothing and you do not sign in. Its seven tools only read: find, list, get, component code, compare two patterns, decision guides and the review checklist. We do not store the words that your agent sends.
+The site has an MCP server. You download nothing and you do not sign in. Its eight tools only read: find, list, get, component code, key rules, compare two patterns, decision guides and the review checklist. The key rules are for your own code: the agent names a control, such as tabs, and gets each key and what it must do. We do not store the words that your agent sends.
 
 ```text
 https://kindofui.vercel.app/mcp
@@ -512,6 +512,12 @@ The online server cannot press the keys of your page. For that, use the file bel
 
 ```text
 node skills/kindofui/scripts/kindofui.cjs check page.html
+```
+
+To read the rules before you build, name the control:
+
+```text
+node skills/kindofui/scripts/kindofui.cjs keys "date picker"
 ```
 
 The same file is a local MCP server, for agents that use one. Give the agent this command, with the full path of the file:

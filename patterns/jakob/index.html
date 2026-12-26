@@ -93,10 +93,10 @@ body{margin:0;background:var(--k-bg);color:var(--k-fg);font:400 16px/1.6 Figtree
 @media (prefers-reduced-motion:reduce){.k-demo *,.k-demo *::before,.k-demo *::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}}
 </style>
 <style>
-:root { --display: "Bricolage Grotesque",system-ui,sans-serif; --mono: "JetBrains Mono",ui-monospace,monospace; }
-/* fonts used (all on Google Fonts): Bricolage Grotesque, JetBrains Mono */
+:root { --display: "Bricolage Grotesque",system-ui,sans-serif; --body: "Figtree",system-ui,sans-serif; --mono: "JetBrains Mono",ui-monospace,monospace; }
+/* fonts used (all on Google Fonts): Bricolage Grotesque, Figtree, JetBrains Mono */
 /* the tag styles of your page do not change this demo */
-.s-jakob :where(b, i, small) { all: revert; }
+.s-jakob :where(button, input, p, b, i, small) { all: revert; }
 /* base styles the site gives every demo (scoped to this demo) */
 .s-jakob, .s-jakob *, .s-jakob *::before, .s-jakob *::after { box-sizing: border-box; }
 .s-jakob { position: relative; height: 290px; border-bottom: 1px solid transparent; overflow: hidden auto; overflow-wrap: break-word; font: 15px/1.55 system-ui, sans-serif; color: #1f2430; color-scheme: light; }
@@ -113,13 +113,24 @@ body{margin:0;background:var(--k-bg);color:var(--k-fg);font:400 16px/1.6 Figtree
 .s-jakob .sh2 b { font-family: var(--display); font-size: 12px; }
 .s-jakob .vs2>div { min-width: 0; grid-template-columns: minmax(0,1fr); }
 .s-jakob .sh2 b,.s-jakob .sh2 .cart { flex: none; }
-.s-jakob .sh2 .srch { flex: 1; min-width: 0; border: 1px solid #e3e6ec; border-radius: 4px; padding: 3px 5px; color: #6e6e6e; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-.s-jakob .sh2.w .srch { flex: none; }
+.s-jakob .sh2 .srch { flex: 1; min-width: 40px; min-height: 24px; box-sizing: border-box; font: inherit; background: #fff; border: 1px solid #e3e6ec; border-radius: 4px; padding: 3px 5px; color: #6e6e6e; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.s-jakob .sh2.w button.srch { flex: none; min-width: 24px; }
+.s-jakob .sh2 input.srch { appearance: none; color: #1f2430; }
+.s-jakob .sh2 input.srch::placeholder { color: #6e6e6e; opacity: 1; }
 .s-jakob .sh2.w b { margin-left: auto; }
-.s-jakob .sh2 .cart { background: #111827; color: #fff; border-radius: 4px; padding: 3px 5px; white-space: nowrap; }
+.s-jakob .sh2 .cart { min-height: 24px; border: 0; font: inherit; background: #111827; color: #fff; border-radius: 4px; padding: 3px 5px; white-space: nowrap; }
 .s-jakob .pg3 { display: grid; grid-template-columns: 1fr 1fr; gap: 4px; }
-.s-jakob .pg3 i { width: 100%; aspect-ratio: 8/5; max-height: 64px; background: #e5e7eb; border-radius: 4px; max-width: 100%; }
+.s-jakob .pg3 i { width: 100%; aspect-ratio: 8/5; max-height: 58px; background: #e5e7eb; border-radius: 4px; max-width: 100%; }
 .s-jakob small { color: #666; font-size: 10.5px; line-height: 1.4; }
+.s-jakob { display: grid; grid-template-rows: 1fr auto; grid-template-columns: minmax(0,1fr); background: #fff; color: #1f2430; }
+.s-jakob .vs2 { min-height: auto; }
+.s-jakob .st { margin: 0; }
+.s-jakob .bar { display: flex; flex-wrap: wrap; gap: 4px 12px; align-items: center; border-top: 1px solid #e5e7eb; padding: 6px 12px; background: #fff; }
+.s-jakob .go { flex: none; min-height: 30px; border: 0; border-radius: 6px; background: #3557e0; color: #fff; padding: 0 12px; font: 600 12px var(--body); cursor: pointer; }
+.s-jakob .go:hover { background: #2747c4; }
+.s-jakob .st { flex: 1 1 150px; color: #475063; font: 12px/1.35 var(--body); }
+.s-jakob :focus-visible { outline: 2px solid #1d4ed8; outline-offset: 2px; }
+
 </style>
 <style>
 /* ---------- Break it: the bar under the open demo, in the look of the State menu (src/js/30-break-it.js) ---------- */
@@ -157,9 +168,10 @@ body{margin:0;background:var(--k-bg);color:var(--k-fg);font:400 16px/1.6 Figtree
 <div class="k-demo" role="group" aria-label="Live demo: Jakob's law">
 <!-- This code shows different versions to compare. Build "Familiar". "Reinvented" shows the mistake: do not copy it. -->
 <div class="stage s-jakob"><div class="vs2">
-    <div><span class="lb2 b">Reinvented</span><div class="sh2 w"><span class="cart">Bag (2)</span><span class="srch">?</span><b>Shopr</b></div><div class="pg3"><i></i><i></i><i></i><i></i></div><small>Logo on the right, cart on the left, search hidden behind "?"</small></div>
-    <div><span class="lb2 g">Familiar</span><div class="sh2"><b>Shopr</b><span class="srch" title="Search products">⌕ Search products</span><span class="cart">Cart (2)</span></div><div class="pg3"><i></i><i></i><i></i><i></i></div><small>Logo left, search in the middle, cart top right, like the stores people already use</small></div>
-  </div></div>
+    <div><span class="lb2 b">Reinvented</span><div class="sh2 w" role="group" aria-label="Unusual header" tabindex="-1"><button type="button" class="cart">Bag (2)</button><button type="button" class="srch" aria-label="Help or search">?</button><b>Shopr</b></div><div class="pg3"><i></i><i></i><i></i><i></i></div><small>Logo on the right, cart on the left, search hidden behind "?"</small></div>
+    <div><span class="lb2 g">Familiar</span><div class="sh2" role="group" aria-label="Usual header" tabindex="-1"><b>Shopr</b><input class="srch" type="search" aria-label="Search products" placeholder="⌕ Search products" autocomplete="off"><button type="button" class="cart">Cart (2)</button></div><div class="pg3"><i></i><i></i><i></i><i></i></div><small>Logo left, search in the middle, cart top right, like the stores people already use</small></div>
+  </div>
+  <div class="bar"><button type="button" class="go">Find the search</button><p class="st" role="status">Open it on each side and compare your times.</p></div></div>
 
 </div>
 <dl class="k-facts">
@@ -202,13 +214,14 @@ Important: This code shows different versions to compare. Build &quot;Familiar&q
 <div data-k-fw="HTML">
 <div class="k-code"><div class="k-ch"><h3>HTML</h3><button type="button" class="k-btn" data-k-copy aria-label="Copy HTML">Copy</button></div><pre tabindex="0" role="region" aria-label="HTML"><code>&lt;!-- This code shows different versions to compare. Build &quot;Familiar&quot;. &quot;Reinvented&quot; shows the mistake: do not copy it. --&gt;
 &lt;div class=&quot;stage s-jakob&quot;&gt;&lt;div class=&quot;vs2&quot;&gt;
-    &lt;div&gt;&lt;span class=&quot;lb2 b&quot;&gt;Reinvented&lt;/span&gt;&lt;div class=&quot;sh2 w&quot;&gt;&lt;span class=&quot;cart&quot;&gt;Bag (2)&lt;/span&gt;&lt;span class=&quot;srch&quot;&gt;?&lt;/span&gt;&lt;b&gt;Shopr&lt;/b&gt;&lt;/div&gt;&lt;div class=&quot;pg3&quot;&gt;&lt;i&gt;&lt;/i&gt;&lt;i&gt;&lt;/i&gt;&lt;i&gt;&lt;/i&gt;&lt;i&gt;&lt;/i&gt;&lt;/div&gt;&lt;small&gt;Logo on the right, cart on the left, search hidden behind &quot;?&quot;&lt;/small&gt;&lt;/div&gt;
-    &lt;div&gt;&lt;span class=&quot;lb2 g&quot;&gt;Familiar&lt;/span&gt;&lt;div class=&quot;sh2&quot;&gt;&lt;b&gt;Shopr&lt;/b&gt;&lt;span class=&quot;srch&quot; title=&quot;Search products&quot;&gt;⌕ Search products&lt;/span&gt;&lt;span class=&quot;cart&quot;&gt;Cart (2)&lt;/span&gt;&lt;/div&gt;&lt;div class=&quot;pg3&quot;&gt;&lt;i&gt;&lt;/i&gt;&lt;i&gt;&lt;/i&gt;&lt;i&gt;&lt;/i&gt;&lt;i&gt;&lt;/i&gt;&lt;/div&gt;&lt;small&gt;Logo left, search in the middle, cart top right, like the stores people already use&lt;/small&gt;&lt;/div&gt;
-  &lt;/div&gt;&lt;/div&gt;</code></pre></div>
-<div class="k-code"><div class="k-ch"><h3>CSS</h3><button type="button" class="k-btn" data-k-copy aria-label="Copy CSS">Copy</button></div><pre tabindex="0" role="region" aria-label="CSS"><code>:root { --display: &quot;Bricolage Grotesque&quot;,system-ui,sans-serif; --mono: &quot;JetBrains Mono&quot;,ui-monospace,monospace; }
-/* fonts used (all on Google Fonts): Bricolage Grotesque, JetBrains Mono */
+    &lt;div&gt;&lt;span class=&quot;lb2 b&quot;&gt;Reinvented&lt;/span&gt;&lt;div class=&quot;sh2 w&quot; role=&quot;group&quot; aria-label=&quot;Unusual header&quot; tabindex=&quot;-1&quot;&gt;&lt;button type=&quot;button&quot; class=&quot;cart&quot;&gt;Bag (2)&lt;/button&gt;&lt;button type=&quot;button&quot; class=&quot;srch&quot; aria-label=&quot;Help or search&quot;&gt;?&lt;/button&gt;&lt;b&gt;Shopr&lt;/b&gt;&lt;/div&gt;&lt;div class=&quot;pg3&quot;&gt;&lt;i&gt;&lt;/i&gt;&lt;i&gt;&lt;/i&gt;&lt;i&gt;&lt;/i&gt;&lt;i&gt;&lt;/i&gt;&lt;/div&gt;&lt;small&gt;Logo on the right, cart on the left, search hidden behind &quot;?&quot;&lt;/small&gt;&lt;/div&gt;
+    &lt;div&gt;&lt;span class=&quot;lb2 g&quot;&gt;Familiar&lt;/span&gt;&lt;div class=&quot;sh2&quot; role=&quot;group&quot; aria-label=&quot;Usual header&quot; tabindex=&quot;-1&quot;&gt;&lt;b&gt;Shopr&lt;/b&gt;&lt;input class=&quot;srch&quot; type=&quot;search&quot; aria-label=&quot;Search products&quot; placeholder=&quot;⌕ Search products&quot; autocomplete=&quot;off&quot;&gt;&lt;button type=&quot;button&quot; class=&quot;cart&quot;&gt;Cart (2)&lt;/button&gt;&lt;/div&gt;&lt;div class=&quot;pg3&quot;&gt;&lt;i&gt;&lt;/i&gt;&lt;i&gt;&lt;/i&gt;&lt;i&gt;&lt;/i&gt;&lt;i&gt;&lt;/i&gt;&lt;/div&gt;&lt;small&gt;Logo left, search in the middle, cart top right, like the stores people already use&lt;/small&gt;&lt;/div&gt;
+  &lt;/div&gt;
+  &lt;div class=&quot;bar&quot;&gt;&lt;button type=&quot;button&quot; class=&quot;go&quot;&gt;Find the search&lt;/button&gt;&lt;p class=&quot;st&quot; role=&quot;status&quot;&gt;Open it on each side and compare your times.&lt;/p&gt;&lt;/div&gt;&lt;/div&gt;</code></pre></div>
+<div class="k-code"><div class="k-ch"><h3>CSS</h3><button type="button" class="k-btn" data-k-copy aria-label="Copy CSS">Copy</button></div><pre tabindex="0" role="region" aria-label="CSS"><code>:root { --display: &quot;Bricolage Grotesque&quot;,system-ui,sans-serif; --body: &quot;Figtree&quot;,system-ui,sans-serif; --mono: &quot;JetBrains Mono&quot;,ui-monospace,monospace; }
+/* fonts used (all on Google Fonts): Bricolage Grotesque, Figtree, JetBrains Mono */
 /* the tag styles of your page do not change this demo */
-.s-jakob :where(b, i, small) { all: revert; }
+.s-jakob :where(button, input, p, b, i, small) { all: revert; }
 /* base styles the site gives every demo (scoped to this demo) */
 .s-jakob, .s-jakob *, .s-jakob *::before, .s-jakob *::after { box-sizing: border-box; }
 .s-jakob { position: relative; height: 290px; border-bottom: 1px solid transparent; overflow: hidden auto; overflow-wrap: break-word; font: 15px/1.55 system-ui, sans-serif; color: #1f2430; color-scheme: light; }
@@ -225,13 +238,43 @@ Important: This code shows different versions to compare. Build &quot;Familiar&q
 .s-jakob .sh2 b { font-family: var(--display); font-size: 12px; }
 .s-jakob .vs2&gt;div { min-width: 0; grid-template-columns: minmax(0,1fr); }
 .s-jakob .sh2 b,.s-jakob .sh2 .cart { flex: none; }
-.s-jakob .sh2 .srch { flex: 1; min-width: 0; border: 1px solid #e3e6ec; border-radius: 4px; padding: 3px 5px; color: #6e6e6e; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-.s-jakob .sh2.w .srch { flex: none; }
+.s-jakob .sh2 .srch { flex: 1; min-width: 40px; min-height: 24px; box-sizing: border-box; font: inherit; background: #fff; border: 1px solid #e3e6ec; border-radius: 4px; padding: 3px 5px; color: #6e6e6e; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.s-jakob .sh2.w button.srch { flex: none; min-width: 24px; }
+.s-jakob .sh2 input.srch { appearance: none; color: #1f2430; }
+.s-jakob .sh2 input.srch::placeholder { color: #6e6e6e; opacity: 1; }
 .s-jakob .sh2.w b { margin-left: auto; }
-.s-jakob .sh2 .cart { background: #111827; color: #fff; border-radius: 4px; padding: 3px 5px; white-space: nowrap; }
+.s-jakob .sh2 .cart { min-height: 24px; border: 0; font: inherit; background: #111827; color: #fff; border-radius: 4px; padding: 3px 5px; white-space: nowrap; }
 .s-jakob .pg3 { display: grid; grid-template-columns: 1fr 1fr; gap: 4px; }
-.s-jakob .pg3 i { width: 100%; aspect-ratio: 8/5; max-height: 64px; background: #e5e7eb; border-radius: 4px; max-width: 100%; }
-.s-jakob small { color: #666; font-size: 10.5px; line-height: 1.4; }</code></pre></div>
+.s-jakob .pg3 i { width: 100%; aspect-ratio: 8/5; max-height: 58px; background: #e5e7eb; border-radius: 4px; max-width: 100%; }
+.s-jakob small { color: #666; font-size: 10.5px; line-height: 1.4; }
+.s-jakob { display: grid; grid-template-rows: 1fr auto; grid-template-columns: minmax(0,1fr); background: #fff; color: #1f2430; }
+.s-jakob .vs2 { min-height: auto; }
+.s-jakob .st { margin: 0; }
+.s-jakob .bar { display: flex; flex-wrap: wrap; gap: 4px 12px; align-items: center; border-top: 1px solid #e5e7eb; padding: 6px 12px; background: #fff; }
+.s-jakob .go { flex: none; min-height: 30px; border: 0; border-radius: 6px; background: #3557e0; color: #fff; padding: 0 12px; font: 600 12px var(--body); cursor: pointer; }
+.s-jakob .go:hover { background: #2747c4; }
+.s-jakob .st { flex: 1 1 150px; color: #475063; font: 12px/1.35 var(--body); }
+.s-jakob :focus-visible { outline: 2px solid #1d4ed8; outline-offset: 2px; }</code></pre></div>
+<div class="k-code"><div class="k-ch"><h3>JavaScript</h3><button type="button" class="k-btn" data-k-copy aria-label="Copy JavaScript">Copy</button></div><pre tabindex="0" role="region" aria-label="JavaScript"><code>document.querySelectorAll('.s-jakob:not([data-started])').forEach(demo =&gt; {
+  demo.dataset.started = '';
+  const $ = (s, r = demo) =&gt; r.querySelector(s), $$ = (s, r = demo) =&gt; [...r.querySelectorAll(s)];
+
+  // familiar places: find the search in a header where the parts move at each start, and in the usual header; the time ends when the search field has the focus
+  (() =&gt; { const s = demo; const [odd, usual] = $$('.sh2', s), notes = $$('small', s), field = $('input', s), icon = $('button.srch', s), go = $('.go', s), st = $('.st', s); let todo = [], took = {}, t0 = 0;
+    const other = field.cloneNode(); other.hidden = true; icon.after(other);
+    const found = side =&gt; { if (!t0 || todo[0] !== side) return; took[side] = (performance.now() - t0) / 1000; t0 = 0; todo.shift(); const gap = took.left - took.right;
+      if (todo.length) { st.textContent = 'Found in ' + took[side].toFixed(1) + ' s. Now the side on the ' + todo[0] + '.'; go.textContent = 'Next side'; }
+      else { st.textContent = 'Left ' + took.left.toFixed(1) + ' s, right ' + took.right.toFixed(1) + ' s. ' + (Math.abs(gap) &lt; .3 ? 'About the same.' : gap &gt; 0 ? 'The usual place was faster.' : 'The unusual place was faster.') + ' One try is not a test.'; go.textContent = 'Try again'; } };
+    go.addEventListener('click', () =&gt; { if (!todo.length) { todo = Math.random() &lt; .5 ? ['left', 'right'] : ['right', 'left']; took = {}; }
+      const side = todo[0], box = side === 'left' ? odd : usual; field.value = other.value = '';
+      if (side === 'left') { other.hidden = true; icon.hidden = false; const was = odd.textContent; do [...odd.children].map(e =&gt; [Math.random(), e]).sort((a, b) =&gt; a[0] - b[0]).forEach(x =&gt; odd.append(x[1])); while (odd.textContent === was); notes[0].textContent = 'The parts move at each start, so no habit helps you'; }
+      st.textContent = 'Open the search on the ' + side + '.'; go.textContent = 'Start again'; box.focus({ preventScroll: true }); t0 = performance.now(); });
+    icon.addEventListener('click', () =&gt; { icon.hidden = true; other.hidden = false; other.focus({ preventScroll: true }); });
+    other.addEventListener('focus', () =&gt; found('left')); field.addEventListener('focus', () =&gt; found('right'));
+    [field, other].forEach(f =&gt; f.addEventListener('keydown', e =&gt; { if (e.key === 'Enter' &amp;&amp; f.value.trim()) st.textContent = 'You searched for “' + f.value.trim() + '”.'; }));
+    $$('.cart', s).forEach(b =&gt; b.addEventListener('click', () =&gt; { const n = b.textContent.split(' ')[0].toLowerCase(); st.textContent = t0 ? 'That is the ' + n + '. Look for the search on the ' + todo[0] + '.' : 'The ' + n + ' holds 2 items.'; }));
+  })();
+});</code></pre></div>
 </div>
 <div data-k-fw="React" hidden>
 <div class="k-code"><div class="k-ch"><h3>Install</h3><button type="button" class="k-btn" data-k-copy aria-label="Copy Install">Copy</button></div><pre tabindex="0" role="region" aria-label="Install" class="k-wrap"><code>npx shadcn add https://kindofui.vercel.app/r/react-jakob.json</code></pre></div>
@@ -282,15 +325,18 @@ export function StoreHeader({ brand, homeHref = '/', onSearch, searchLabel = 'Se
 }</code></pre></div>
 <div class="k-code"><div class="k-ch"><h3>jakob.css</h3><button type="button" class="k-btn" data-k-copy aria-label="Copy jakob.css">Copy</button></div><pre tabindex="0" role="region" aria-label="jakob.css"><code>/* Jakob's law, from kindofui: https://kindofui.vercel.app/patterns/jakob
    SPDX-License-Identifier: MIT-0 */
-.kui-jakob { --display: &quot;Bricolage Grotesque&quot;,system-ui,sans-serif; --mono: &quot;JetBrains Mono&quot;,ui-monospace,monospace; position: relative; overflow-wrap: break-word; font: 15px/1.55 system-ui, sans-serif; color: #1f2430; color-scheme: light; }
-/* fonts used (all on Google Fonts): Bricolage Grotesque, JetBrains Mono */
+.kui-jakob { --display: &quot;Bricolage Grotesque&quot;,system-ui,sans-serif; --body: &quot;Figtree&quot;,system-ui,sans-serif; --mono: &quot;JetBrains Mono&quot;,ui-monospace,monospace; position: relative; overflow-wrap: break-word; font: 15px/1.55 system-ui, sans-serif; color-scheme: light; color: #1f2430; }
+/* fonts used (all on Google Fonts): Bricolage Grotesque, Figtree, JetBrains Mono */
 .kui-jakob, .kui-jakob *, .kui-jakob *::before, .kui-jakob *::after { box-sizing: border-box; }
 .kui-jakob [hidden] { display: none !important; }
 .kui-jakob.sh2 { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; background: #fff; border: 1px solid #e5e7eb; border-radius: 6px; padding: 6px; font-size: 10px; }
 .kui-jakob.sh2 b { font-family: var(--display); font-size: 12px; }
 .kui-jakob.sh2 b, .kui-jakob.sh2 .cart { flex: none; }
-.kui-jakob.sh2 .srch { flex: 1; min-width: 0; border: 1px solid #e3e6ec; border-radius: 4px; padding: 3px 5px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; width: 100%; font: inherit; color: #1f2430; background: #fff; }
-.kui-jakob.sh2 .cart { background: #111827; color: #fff; border-radius: 4px; padding: 3px 5px; white-space: nowrap; text-decoration: none; }
+.kui-jakob.sh2 .srch { flex: 1; min-width: 40px; min-height: 24px; box-sizing: border-box; border: 1px solid #e3e6ec; border-radius: 4px; padding: 3px 5px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; width: 100%; font: inherit; color: #1f2430; background: #fff; }
+.kui-jakob.sh2 input.srch { appearance: none; color: #1f2430; }
+.kui-jakob.sh2 input.srch::placeholder { color: #6e6e6e; opacity: 1; }
+.kui-jakob.sh2 .cart { min-height: 24px; border: 0; font: inherit; background: #111827; color: #fff; border-radius: 4px; padding: 3px 5px; white-space: nowrap; text-decoration: none; }
+.kui-jakob :focus-visible { outline: 2px solid #1d4ed8; outline-offset: 2px; }
 .kui-jakob b a { color: inherit; text-decoration: none; }
 .kui-jakob form { flex: 1; min-width: 0; display: flex; }
 .kui-jakob.sh2 .srch::placeholder { color: #6e6e6e; opacity: 1; }</code></pre></div>
@@ -312,11 +358,33 @@ export function StoreHeader({ brand, homeHref = '/', onSearch, searchLabel = 'Se
 <div id="k-say" role="status" style="position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)"></div>
 </div>
 <script>
+document.querySelectorAll('.s-jakob:not([data-started])').forEach(demo => {
+  demo.dataset.started = '';
+  const $ = (s, r = demo) => r.querySelector(s), $$ = (s, r = demo) => [...r.querySelectorAll(s)];
+
+  // familiar places: find the search in a header where the parts move at each start, and in the usual header; the time ends when the search field has the focus
+  (() => { const s = demo; const [odd, usual] = $$('.sh2', s), notes = $$('small', s), field = $('input', s), icon = $('button.srch', s), go = $('.go', s), st = $('.st', s); let todo = [], took = {}, t0 = 0;
+    const other = field.cloneNode(); other.hidden = true; icon.after(other);
+    const found = side => { if (!t0 || todo[0] !== side) return; took[side] = (performance.now() - t0) / 1000; t0 = 0; todo.shift(); const gap = took.left - took.right;
+      if (todo.length) { st.textContent = 'Found in ' + took[side].toFixed(1) + ' s. Now the side on the ' + todo[0] + '.'; go.textContent = 'Next side'; }
+      else { st.textContent = 'Left ' + took.left.toFixed(1) + ' s, right ' + took.right.toFixed(1) + ' s. ' + (Math.abs(gap) < .3 ? 'About the same.' : gap > 0 ? 'The usual place was faster.' : 'The unusual place was faster.') + ' One try is not a test.'; go.textContent = 'Try again'; } };
+    go.addEventListener('click', () => { if (!todo.length) { todo = Math.random() < .5 ? ['left', 'right'] : ['right', 'left']; took = {}; }
+      const side = todo[0], box = side === 'left' ? odd : usual; field.value = other.value = '';
+      if (side === 'left') { other.hidden = true; icon.hidden = false; const was = odd.textContent; do [...odd.children].map(e => [Math.random(), e]).sort((a, b) => a[0] - b[0]).forEach(x => odd.append(x[1])); while (odd.textContent === was); notes[0].textContent = 'The parts move at each start, so no habit helps you'; }
+      st.textContent = 'Open the search on the ' + side + '.'; go.textContent = 'Start again'; box.focus({ preventScroll: true }); t0 = performance.now(); });
+    icon.addEventListener('click', () => { icon.hidden = true; other.hidden = false; other.focus({ preventScroll: true }); });
+    other.addEventListener('focus', () => found('left')); field.addEventListener('focus', () => found('right'));
+    [field, other].forEach(f => f.addEventListener('keydown', e => { if (e.key === 'Enter' && f.value.trim()) st.textContent = 'You searched for “' + f.value.trim() + '”.'; }));
+    $$('.cart', s).forEach(b => b.addEventListener('click', () => { const n = b.textContent.split(' ')[0].toLowerCase(); st.textContent = t0 ? 'That is the ' + n + '. Look for the search on the ' + todo[0] + '.' : 'The ' + n + ' holds 2 items.'; }));
+  })();
+});
+</script>
+<script>
 (() => {
 /* ---------- Break it, the button: only the open card and the pattern page have it. The first press loads the tool (src/break/break-it.js) ---------- */
 /* stands under the demo, in one bar with the State menu. code() gives the html, css and js that visitors copy. Returns a switch: true puts the bar in, false takes it out */
 function breakBar(stage, id, code) {
-  if (/^(kinetic|genz)$/.test(id)) return () => {};   /* a moving band of words and a collage: nothing to press, and their words run over the edges on purpose */
+  if (/^(kinetic|genz)$/.test(id)) return () => {};   /* a moving band of words, with nothing to press, and a collage with one button. Their words run over the edges on purpose */
   const root = document.createElement('div'); root.className = 'brk'; root.innerHTML = '<div class="brk-bar"><button type="button" class="brk-open" aria-expanded="false">Break it</button></div><p class="brk-say" role="status">Put this demo under stress. The result is measured here, in your browser.</p>';
   const open = root.querySelector('button'), line = root.querySelector('p'); let tool = null, menu = null;
   const load = () => window.kuiBreakIt ? 0 : new Promise((ok, no) => { const s = document.createElement('script'); s.src = '/patterns/break-it.js'; s.onload = ok; s.onerror = () => { s.remove(); no(); }; document.head.append(s); });

@@ -34,6 +34,10 @@ const css = `
 .s-flu .fsw::after { content: ""; position: absolute; top: 3px; left: 3px; width: 12px; height: 12px; border-radius: 50%; background: #5d5d5d; transition: left .15s; }
 .s-flu .fsw[aria-pressed="true"] { background: #0067c0; border-color: #0067c0; }
 .s-flu .fsw[aria-pressed="true"]::after { left: 23px; background: #fff; }
+/* people who ask for less motion get none */
+@media (prefers-reduced-motion:reduce) {
+  .s-flu, .s-flu *, .s-flu *::before, .s-flu *::after { animation: none !important; transition: none !important; }
+}
 `;
 
 // The script of the pattern, the same as on its page. Here, "document" is only this copy.

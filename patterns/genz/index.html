@@ -120,12 +120,15 @@ body{margin:0;background:var(--k-bg);color:var(--k-fg);font:400 16px/1.6 Figtree
 @media (prefers-reduced-motion:reduce) {
   .s-genz .strip span,.s-genz .burst { animation: none; }
 }
+.s-genz .got:not(:empty) { position: absolute; left: 22px; top: 144px; padding: 4px 10px; background: #fff; border: 2px solid #111; color: #111; font: 800 15px/1.2 var(--display); transform: rotate(-5deg); }
+.s-genz :focus-visible { outline: 2px solid #111; outline-offset: 6px; }
 @keyframes spin {
   to{transform:rotate(1turn)}
 }
 @keyframes mq {
   to{transform:translateX(-50%)}
 }
+
 </style>
 <style>
 /* ---------- Break it: the bar under the open demo, in the look of the State menu (src/js/30-break-it.js) ---------- */
@@ -163,7 +166,7 @@ body{margin:0;background:var(--k-bg);color:var(--k-fg);font:400 16px/1.6 Figtree
 <div class="k-demo" role="group" aria-label="Live demo: Gen Z maximalism / anti-design">
 <div class="stage s-genz">
     <div class="strip"><span>✦ FREE SHIPPING ✦ NO CAP ✦ FREE SHIPPING ✦ NO CAP ✦ FREE SHIPPING ✦ NO CAP ✦ FREE SHIPPING ✦ NO CAP ✦</span></div>
-    <b class="t1">no thoughts,</b><i class="t2">just fits</i><span class="burst">NEW<br>DROP</span><span class="stk s1">★ 4.9 from 2k+</span><span class="stk s2">limited!!</span><span class="note">trust me lol</span><button class="cta">SHOP THE DROP</button>
+    <b class="t1">no thoughts,</b><i class="t2">just fits</i><span class="burst">NEW<br>DROP</span><span class="stk s1">★ 4.9 from 2k+</span><span class="stk s2">limited!!</span><span class="note">trust me lol</span><span class="got" role="status"></span><button class="cta">SHOP THE DROP</button>
   </div>
 
 </div>
@@ -209,7 +212,7 @@ Use the kindofui reference code below for the look and behaviour. Adapt it to my
 <div data-k-fw="HTML">
 <div class="k-code"><div class="k-ch"><h3>HTML</h3><button type="button" class="k-btn" data-k-copy aria-label="Copy HTML">Copy</button></div><pre tabindex="0" role="region" aria-label="HTML"><code>&lt;div class=&quot;stage s-genz&quot;&gt;
     &lt;div class=&quot;strip&quot;&gt;&lt;span&gt;✦ FREE SHIPPING ✦ NO CAP ✦ FREE SHIPPING ✦ NO CAP ✦ FREE SHIPPING ✦ NO CAP ✦ FREE SHIPPING ✦ NO CAP ✦&lt;/span&gt;&lt;/div&gt;
-    &lt;b class=&quot;t1&quot;&gt;no thoughts,&lt;/b&gt;&lt;i class=&quot;t2&quot;&gt;just fits&lt;/i&gt;&lt;span class=&quot;burst&quot;&gt;NEW&lt;br&gt;DROP&lt;/span&gt;&lt;span class=&quot;stk s1&quot;&gt;★ 4.9 from 2k+&lt;/span&gt;&lt;span class=&quot;stk s2&quot;&gt;limited!!&lt;/span&gt;&lt;span class=&quot;note&quot;&gt;trust me lol&lt;/span&gt;&lt;button class=&quot;cta&quot;&gt;SHOP THE DROP&lt;/button&gt;
+    &lt;b class=&quot;t1&quot;&gt;no thoughts,&lt;/b&gt;&lt;i class=&quot;t2&quot;&gt;just fits&lt;/i&gt;&lt;span class=&quot;burst&quot;&gt;NEW&lt;br&gt;DROP&lt;/span&gt;&lt;span class=&quot;stk s1&quot;&gt;★ 4.9 from 2k+&lt;/span&gt;&lt;span class=&quot;stk s2&quot;&gt;limited!!&lt;/span&gt;&lt;span class=&quot;note&quot;&gt;trust me lol&lt;/span&gt;&lt;span class=&quot;got&quot; role=&quot;status&quot;&gt;&lt;/span&gt;&lt;button class=&quot;cta&quot;&gt;SHOP THE DROP&lt;/button&gt;
   &lt;/div&gt;</code></pre></div>
 <div class="k-code"><div class="k-ch"><h3>CSS</h3><button type="button" class="k-btn" data-k-copy aria-label="Copy CSS">Copy</button></div><pre tabindex="0" role="region" aria-label="CSS"><code>:root { --display: &quot;Bricolage Grotesque&quot;,system-ui,sans-serif; --body: &quot;Figtree&quot;,system-ui,sans-serif; --mono: &quot;JetBrains Mono&quot;,ui-monospace,monospace; }
 /* fonts used (all on Google Fonts): Bricolage Grotesque, Figtree, JetBrains Mono, VT323, DM Serif Display, Caveat */
@@ -238,12 +241,23 @@ Use the kindofui reference code below for the look and behaviour. Adapt it to my
 @media (prefers-reduced-motion:reduce) {
   .s-genz .strip span,.s-genz .burst { animation: none; }
 }
+.s-genz .got:not(:empty) { position: absolute; left: 22px; top: 144px; padding: 4px 10px; background: #fff; border: 2px solid #111; color: #111; font: 800 15px/1.2 var(--display); transform: rotate(-5deg); }
+.s-genz :focus-visible { outline: 2px solid #111; outline-offset: 6px; }
 @keyframes spin {
   to{transform:rotate(1turn)}
 }
 @keyframes mq {
   to{transform:translateX(-50%)}
 }</code></pre></div>
+<div class="k-code"><div class="k-ch"><h3>JavaScript</h3><button type="button" class="k-btn" data-k-copy aria-label="Copy JavaScript">Copy</button></div><pre tabindex="0" role="region" aria-label="JavaScript"><code>document.querySelectorAll('.s-genz:not([data-started])').forEach(demo =&gt; {
+  demo.dataset.started = '';
+  const $ = (s, r = demo) =&gt; r.querySelector(s), $$ = (s, r = demo) =&gt; [...r.querySelectorAll(s)];
+
+  // Gen Z: the button slaps one more sticker on the page, and takes it off again
+  (() =&gt; { const st = demo; const b = $('.cta', st), got = $('.got', st);
+    b.addEventListener('click', () =&gt; { const on = !got.textContent; got.textContent = on ? 'it’s in the bag!!' : ''; b.textContent = on ? 'PUT IT BACK' : 'SHOP THE DROP'; });
+  })();
+});</code></pre></div>
 </div>
 <div data-k-fw="React" hidden>
 <p>An element makes no sense for a visual style. A style is for all of your app, and an element keeps its CSS to itself. Copy the CSS from the HTML choice.</p>
@@ -264,11 +278,22 @@ Use the kindofui reference code below for the look and behaviour. Adapt it to my
 <div id="k-say" role="status" style="position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)"></div>
 </div>
 <script>
+document.querySelectorAll('.s-genz:not([data-started])').forEach(demo => {
+  demo.dataset.started = '';
+  const $ = (s, r = demo) => r.querySelector(s), $$ = (s, r = demo) => [...r.querySelectorAll(s)];
+
+  // Gen Z: the button slaps one more sticker on the page, and takes it off again
+  (() => { const st = demo; const b = $('.cta', st), got = $('.got', st);
+    b.addEventListener('click', () => { const on = !got.textContent; got.textContent = on ? 'it’s in the bag!!' : ''; b.textContent = on ? 'PUT IT BACK' : 'SHOP THE DROP'; });
+  })();
+});
+</script>
+<script>
 (() => {
 /* ---------- Break it, the button: only the open card and the pattern page have it. The first press loads the tool (src/break/break-it.js) ---------- */
 /* stands under the demo, in one bar with the State menu. code() gives the html, css and js that visitors copy. Returns a switch: true puts the bar in, false takes it out */
 function breakBar(stage, id, code) {
-  if (/^(kinetic|genz)$/.test(id)) return () => {};   /* a moving band of words and a collage: nothing to press, and their words run over the edges on purpose */
+  if (/^(kinetic|genz)$/.test(id)) return () => {};   /* a moving band of words, with nothing to press, and a collage with one button. Their words run over the edges on purpose */
   const root = document.createElement('div'); root.className = 'brk'; root.innerHTML = '<div class="brk-bar"><button type="button" class="brk-open" aria-expanded="false">Break it</button></div><p class="brk-say" role="status">Put this demo under stress. The result is measured here, in your browser.</p>';
   const open = root.querySelector('button'), line = root.querySelector('p'); let tool = null, menu = null;
   const load = () => window.kuiBreakIt ? 0 : new Promise((ok, no) => { const s = document.createElement('script'); s.src = '/patterns/break-it.js'; s.onload = ok; s.onerror = () => { s.remove(); no(); }; document.head.append(s); });

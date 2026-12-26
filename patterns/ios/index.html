@@ -114,6 +114,10 @@ body{margin:0;background:var(--k-bg);color:var(--k-fg);font:400 16px/1.6 Figtree
 .s-ios .isw::after { content: ""; position: absolute; top: 2px; left: 2px; width: 24px; height: 24px; border-radius: 50%; background: #fff; box-shadow: 0 2px 4px rgba(0,0,0,.2); transition: left .2s; }
 .s-ios .isw[aria-pressed="true"] { background: #34c759; }
 .s-ios .isw[aria-pressed="true"]::after { left: 20px; }
+/* people who ask for less motion get none */
+@media (prefers-reduced-motion:reduce) {
+  .s-ios, .s-ios *, .s-ios *::before, .s-ios *::after { animation: none !important; transition: none !important; }
+}
 
 </style>
 <style>
@@ -226,7 +230,11 @@ Use the kindofui reference code below for the look and behaviour. Adapt it to my
 .s-ios .isw { width: 46px; height: 28px; border-radius: 14px; border: 0; background: #e9e9ea; position: relative; padding: 0; transition: background .2s; flex: none; }
 .s-ios .isw::after { content: &quot;&quot;; position: absolute; top: 2px; left: 2px; width: 24px; height: 24px; border-radius: 50%; background: #fff; box-shadow: 0 2px 4px rgba(0,0,0,.2); transition: left .2s; }
 .s-ios .isw[aria-pressed=&quot;true&quot;] { background: #34c759; }
-.s-ios .isw[aria-pressed=&quot;true&quot;]::after { left: 20px; }</code></pre></div>
+.s-ios .isw[aria-pressed=&quot;true&quot;]::after { left: 20px; }
+/* people who ask for less motion get none */
+@media (prefers-reduced-motion:reduce) {
+  .s-ios, .s-ios *, .s-ios *::before, .s-ios *::after { animation: none !important; transition: none !important; }
+}</code></pre></div>
 <div class="k-code"><div class="k-ch"><h3>JavaScript</h3><button type="button" class="k-btn" data-k-copy aria-label="Copy JavaScript">Copy</button></div><pre tabindex="0" role="region" aria-label="JavaScript"><code>document.querySelectorAll('.s-ios:not([data-started])').forEach(demo =&gt; {
   demo.dataset.started = '';
   const $ = (s, r = demo) =&gt; r.querySelector(s), $$ = (s, r = demo) =&gt; [...r.querySelectorAll(s)];
@@ -316,6 +324,9 @@ export function SwitchRow({ on, defaultOn = false, onChangeOn, ...row }: SwitchR
 .kui-ios .isw::after { content: &quot;&quot;; position: absolute; top: 2px; left: 2px; width: 24px; height: 24px; border-radius: 50%; background: #fff; box-shadow: 0 2px 4px rgba(0,0,0,.2); transition: left .2s; }
 .kui-ios .isw[aria-pressed=&quot;true&quot;] { background: #34c759; }
 .kui-ios .isw[aria-pressed=&quot;true&quot;]::after { left: 20px; }
+@media (prefers-reduced-motion:reduce) {
+  .kui-ios, .kui-ios *, .kui-ios *::before, .kui-ios *::after { animation: none !important; transition: none !important; }
+}
 .kui-ios a.row { color: inherit; text-decoration: none; }
 .kui-ios a.row:focus-visible, .kui-ios .isw:focus-visible { outline: 2px solid #007aff; outline-offset: -2px; }
 .kui-ios .isw:focus-visible { outline-offset: 2px; }
@@ -353,7 +364,7 @@ document.querySelectorAll('.s-ios:not([data-started])').forEach(demo => {
 /* ---------- Break it, the button: only the open card and the pattern page have it. The first press loads the tool (src/break/break-it.js) ---------- */
 /* stands under the demo, in one bar with the State menu. code() gives the html, css and js that visitors copy. Returns a switch: true puts the bar in, false takes it out */
 function breakBar(stage, id, code) {
-  if (/^(kinetic|genz)$/.test(id)) return () => {};   /* a moving band of words and a collage: nothing to press, and their words run over the edges on purpose */
+  if (/^(kinetic|genz)$/.test(id)) return () => {};   /* a moving band of words, with nothing to press, and a collage with one button. Their words run over the edges on purpose */
   const root = document.createElement('div'); root.className = 'brk'; root.innerHTML = '<div class="brk-bar"><button type="button" class="brk-open" aria-expanded="false">Break it</button></div><p class="brk-say" role="status">Put this demo under stress. The result is measured here, in your browser.</p>';
   const open = root.querySelector('button'), line = root.querySelector('p'); let tool = null, menu = null;
   const load = () => window.kuiBreakIt ? 0 : new Promise((ok, no) => { const s = document.createElement('script'); s.src = '/patterns/break-it.js'; s.onload = ok; s.onerror = () => { s.remove(); no(); }; document.head.append(s); });

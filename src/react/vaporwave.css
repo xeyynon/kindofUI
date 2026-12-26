@@ -1,0 +1,6 @@
+@root { h4: as .ti; }
+.kui-vaporwave { display: grid; grid-template-rows: minmax(90px, 136fr) auto minmax(24px, 81fr) auto; justify-items: center; min-height: 290px; padding: 0 12px 16px; }
+/* The letters have a dark edge, and the note stands on a dark strip. Without them, white and yellow on pink are too weak to read. */
+.kui-vaporwave .ti { position: relative; left: drop; right: drop; top: drop; grid-row: 2; text-shadow: 2px 0 #1a0933, -2px 0 #1a0933, 0 2px #1a0933, 0 -2px #1a0933, 1.5px 1.5px #1a0933, -1.5px 1.5px #1a0933, 1.5px -1.5px #1a0933, -1.5px -1.5px #1a0933, 5px 5px 0 #01cdfe, -4px -4px 0 #ff71ce; }
+.kui-vaporwave .sub { position: relative; left: drop; right: drop; bottom: drop; grid-row: 4; margin: 0; padding: 1px 10px; background: #1a0933; text-shadow: drop; }
+.kui-vaporwave .vh { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }

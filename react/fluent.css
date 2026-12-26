@@ -18,6 +18,9 @@
 .kui-fluent .fsw::after { content: ""; position: absolute; top: 3px; left: 3px; width: 12px; height: 12px; border-radius: 50%; background: #5d5d5d; transition: left .15s; }
 .kui-fluent .fsw[aria-pressed="true"] { background: #0067c0; border-color: #0067c0; }
 .kui-fluent .fsw[aria-pressed="true"]::after { left: 23px; background: #fff; }
+@media (prefers-reduced-motion:reduce) {
+  .kui-fluent, .kui-fluent *, .kui-fluent *::before, .kui-fluent *::after { animation: none !important; transition: none !important; }
+}
 .kui-fluent .nv a:hover { background: rgba(0,0,0,.04); }
 .kui-fluent a:focus-visible, .kui-fluent .fsw:focus-visible { outline: 2px solid #1b1b1b; outline-offset: 1px; }
 @media (prefers-reduced-motion: reduce) {

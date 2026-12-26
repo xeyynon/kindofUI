@@ -14,6 +14,10 @@ export type Command = {
 
 export type CommandPaletteProps = Omit<ComponentProps<'div'>, 'children'> & {
   commands: readonly Command[];
+  /** The name of the field, for a screen reader. */
+  label?: string;
+  /** The name of the list, for a screen reader. */
+  listLabel?: string;
   placeholder?: string;
   /** Shows when nothing fits. */
   empty?: ReactNode;
@@ -24,7 +28,7 @@ export type CommandPaletteProps = Omit<ComponentProps<'div'>, 'children'> & {
 };
 
 /** The focus stays in the field. aria-activedescendant tells a screen reader which command is marked. */
-export function CommandPalette({ commands, placeholder = 'Type a command or search…', empty = 'No commands match', countText = n => n === 1 ? '1 command' : `${n} commands`, note, className = '', ...rest }: CommandPaletteProps) {
+export function CommandPalette({ commands, label = 'Command search', listLabel = 'Commands', placeholder = 'Type a command or search…', empty = 'No commands match', countText = n => n === 1 ? '1 command' : `${n} commands`, note, className = '', ...rest }: CommandPaletteProps) {
   const id = useId();
   const [text, setText] = useState('');
   const [open, setOpen] = useState(true);
@@ -51,9 +55,9 @@ export function CommandPalette({ commands, placeholder = 'Type a command or sear
 
   return (
     <div {...rest} className={`kui-cmdk ${className}`.trim()}>
-      <input value={text} placeholder={placeholder} aria-label="Command search" autoComplete="off" role="combobox" aria-autocomplete="list" aria-expanded={open} aria-controls={`${id}-list`}
+      <input value={text} placeholder={placeholder} aria-label={label} autoComplete="off" role="combobox" aria-autocomplete="list" aria-expanded={open} aria-controls={`${id}-list`}
         aria-activedescendant={marked ? `${id}-${mark}` : undefined} onChange={e => { setText(e.target.value); show(); }} onClick={() => { if (!open) show(); }} onKeyDown={onKeyDown} />
-      <ul ref={list} id={`${id}-list`} role="listbox" aria-label="Commands" hidden={!open} onMouseDown={e => e.preventDefault()}>
+      <ul ref={list} id={`${id}-list`} role="listbox" aria-label={listLabel} hidden={!open} onMouseDown={e => e.preventDefault()}>
         {found.map((c, i) => (
           <li key={c.label} role="option" id={`${id}-${i}`} aria-selected={i === mark} className={i === mark ? 'on' : undefined} onClick={() => { setMark(i); c.onRun(); }}>
             <span>{c.label}</span>{c.shortcut && <kbd>{c.shortcut}</kbd>}

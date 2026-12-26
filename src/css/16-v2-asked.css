@@ -128,12 +128,13 @@
 
 .s-cvw{display:grid;grid-template-rows:1fr auto}
 .s-cvw .cols{display:flex;height:258px;overflow:auto hidden}
-.s-cvw [role=listbox]{flex:1 0 150px;max-width:210px;margin:0;padding:5px;list-style:none;overflow:hidden auto;border-right:1px solid #d6dae1}
-.s-cvw li{position:relative;padding:6px 20px 6px 9px;border-radius:5px;cursor:pointer}
+.s-cvw [role=listbox]{flex:1 0 150px;max-width:210px;margin:0;padding:5px;list-style:none;overflow:hidden auto;border-inline-end:1px solid #d6dae1}
+.s-cvw li{position:relative;padding:6px 9px;padding-inline-end:20px;border-radius:5px;cursor:pointer}
 .s-cvw li[aria-selected="true"]{background:#dfe4ec;font-weight:600}
 .s-cvw li[aria-selected="true"]:focus{background:#1d4ed8;color:#fff}
 .s-cvw li:focus-visible{outline-offset:0;box-shadow:0 0 0 2px #fff}
-.s-cvw .dir::after{content:"";position:absolute;right:10px;top:calc(50% - 3px);width:5px;height:5px;border:solid currentColor;border-width:1.6px 1.6px 0 0;transform:rotate(45deg)}
+.s-cvw .dir::after{content:"";position:absolute;inset-inline-end:10px;top:calc(50% - 3px);width:5px;height:5px;border:solid currentColor;border-width:1.6px 1.6px 0 0;transform:rotate(45deg)}
+.s-cvw .dir:dir(rtl)::after{transform:rotate(-135deg)}
 .s-cvw .inf{flex:1 0 150px;padding:12px;overflow:auto}
 .s-cvw .inf svg{width:44px;height:54px}
 .s-cvw .inf p{margin:3px 0 0;color:#475063}

@@ -25,6 +25,10 @@ const css = `
 .s-3d .nm { display: flex; flex-wrap: wrap; justify-content: space-between; transform: translateZ(18px); font-size: 10px; }
 .s-3d em { font-style: normal; white-space: nowrap; }
 .s-3d .hint3 { margin-top: 2em; text-align: center; font: 10px var(--mono); color: #8b93a5; }
+/* people who ask for less motion get none */
+@media (prefers-reduced-motion:reduce) {
+  .s-3d, .s-3d *, .s-3d *::before, .s-3d *::after { animation: none !important; transition: none !important; }
+}
 `;
 
 // The script of the pattern, the same as on its page. Here, "document" is only this copy.

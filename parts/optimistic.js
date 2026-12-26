@@ -39,6 +39,10 @@ const css = `
 @keyframes fadeIn {
   from{opacity:0;transform:translateY(-4px)}
 }
+/* people who ask for less motion get none */
+@media (prefers-reduced-motion:reduce) {
+  .s-opt, .s-opt *, .s-opt *::before, .s-opt *::after { animation: none !important; transition: none !important; }
+}
 `;
 
 // The script of the pattern, the same as on its page. Here, "document" is only this copy.

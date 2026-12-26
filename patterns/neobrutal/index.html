@@ -96,11 +96,12 @@ body{margin:0;background:var(--k-bg);color:var(--k-fg);font:400 16px/1.6 Figtree
 :root { --display: "Bricolage Grotesque",system-ui,sans-serif; --body: "Figtree",system-ui,sans-serif; }
 /* fonts used (all on Google Fonts): Bricolage Grotesque, Figtree */
 /* the tag styles of your page do not change this demo */
-.s-nb :where(button, h4) { all: revert; }
+.s-nb :where(button, input, label, form, h4, p) { all: revert; }
 /* base styles the site gives every demo (scoped to this demo) */
 .s-nb, .s-nb *, .s-nb *::before, .s-nb *::after { box-sizing: border-box; }
 .s-nb { position: relative; height: 290px; border-bottom: 1px solid transparent; overflow: hidden auto; overflow-wrap: break-word; font: 15px/1.55 system-ui, sans-serif; color: #1f2430; color-scheme: light; }
 .s-nb button { font: inherit; cursor: pointer; }
+[hidden] { display: none !important; }
 .s-nb { background: #ffe066; color: #000; padding: 22px; display: flex; flex-direction: column; justify-content: safe center; gap: 14px; font-family: var(--body); }
 .s-nb .card { background: #fff; border: 3px solid #000; box-shadow: 7px 7px 0 #000; border-radius: 10px; padding: 14px 16px; }
 .s-nb h4 { font: 800 24px/1.05 var(--display); margin: 0 0 6px; }
@@ -109,6 +110,17 @@ body{margin:0;background:var(--k-bg);color:var(--k-fg);font:400 16px/1.6 Figtree
 .s-nb button:active { transform: translate(4px,4px); box-shadow: 0 0 0 #000; }
 .s-nb button.alt { background: #7cf5c8; }
 .s-nb .tag { border: 2px solid #000; padding: 2px 8px; border-radius: 999px; font: 700 11px var(--body); background: #c3b5ff; }
+.s-nb form { display: flex; flex-wrap: wrap; gap: 8px; align-items: end; margin-top: 10px; }
+.s-nb label { flex: 1 1 130px; display: grid; gap: 4px; font: 700 12px var(--body); }
+.s-nb input { width: 100%; min-width: 0; border: 3px solid #000; border-radius: 8px; background: #fff; color: #000; padding: 7px 9px; font: 600 14px var(--body); }
+.s-nb .say { margin: 0; }
+.s-nb .say:not(:empty) { margin-top: 8px; font: 600 13px/1.35 var(--body); }
+.s-nb :focus-visible { outline: 2px solid #000; outline-offset: 4px; }
+/* people who ask for less motion get none */
+@media (prefers-reduced-motion:reduce) {
+  .s-nb, .s-nb *, .s-nb *::before, .s-nb *::after { animation: none !important; transition: none !important; }
+}
+
 </style>
 <style>
 /* ---------- Break it: the bar under the open demo, in the look of the State menu (src/js/30-break-it.js) ---------- */
@@ -148,8 +160,10 @@ body{margin:0;background:var(--k-bg);color:var(--k-fg);font:400 16px/1.6 Figtree
     <div class="card">
       <h4 role="none">Sell your stuff online.</h4>
       <div class="row"><span class="tag">No code</span><span class="tag" style="background:#7cf5c8">0% setup fee</span></div>
+      <form hidden=""><label>Shop name<input autocomplete="off"></label><button>Open shop</button></form>
+      <p class="say" role="status"></p>
     </div>
-    <div class="row"><button>Start selling</button><button class="alt">See pricing</button></div>
+    <div class="row"><button type="button" class="sell" aria-expanded="false">Start selling</button><button type="button" class="alt">See pricing</button></div>
   </div>
 
 </div>
@@ -197,17 +211,20 @@ Use the kindofui reference code below for the look and behaviour. Adapt it to my
     &lt;div class=&quot;card&quot;&gt;
       &lt;h4&gt;Sell your stuff online.&lt;/h4&gt;
       &lt;div class=&quot;row&quot;&gt;&lt;span class=&quot;tag&quot;&gt;No code&lt;/span&gt;&lt;span class=&quot;tag&quot; style=&quot;background:#7cf5c8&quot;&gt;0% setup fee&lt;/span&gt;&lt;/div&gt;
+      &lt;form hidden=&quot;&quot;&gt;&lt;label&gt;Shop name&lt;input autocomplete=&quot;off&quot;&gt;&lt;/label&gt;&lt;button&gt;Open shop&lt;/button&gt;&lt;/form&gt;
+      &lt;p class=&quot;say&quot; role=&quot;status&quot;&gt;&lt;/p&gt;
     &lt;/div&gt;
-    &lt;div class=&quot;row&quot;&gt;&lt;button&gt;Start selling&lt;/button&gt;&lt;button class=&quot;alt&quot;&gt;See pricing&lt;/button&gt;&lt;/div&gt;
+    &lt;div class=&quot;row&quot;&gt;&lt;button type=&quot;button&quot; class=&quot;sell&quot; aria-expanded=&quot;false&quot;&gt;Start selling&lt;/button&gt;&lt;button type=&quot;button&quot; class=&quot;alt&quot;&gt;See pricing&lt;/button&gt;&lt;/div&gt;
   &lt;/div&gt;</code></pre></div>
 <div class="k-code"><div class="k-ch"><h3>CSS</h3><button type="button" class="k-btn" data-k-copy aria-label="Copy CSS">Copy</button></div><pre tabindex="0" role="region" aria-label="CSS"><code>:root { --display: &quot;Bricolage Grotesque&quot;,system-ui,sans-serif; --body: &quot;Figtree&quot;,system-ui,sans-serif; }
 /* fonts used (all on Google Fonts): Bricolage Grotesque, Figtree */
 /* the tag styles of your page do not change this demo */
-.s-nb :where(button, h4) { all: revert; }
+.s-nb :where(button, input, label, form, h4, p) { all: revert; }
 /* base styles the site gives every demo (scoped to this demo) */
 .s-nb, .s-nb *, .s-nb *::before, .s-nb *::after { box-sizing: border-box; }
 .s-nb { position: relative; height: 290px; border-bottom: 1px solid transparent; overflow: hidden auto; overflow-wrap: break-word; font: 15px/1.55 system-ui, sans-serif; color: #1f2430; color-scheme: light; }
 .s-nb button { font: inherit; cursor: pointer; }
+[hidden] { display: none !important; }
 .s-nb { background: #ffe066; color: #000; padding: 22px; display: flex; flex-direction: column; justify-content: safe center; gap: 14px; font-family: var(--body); }
 .s-nb .card { background: #fff; border: 3px solid #000; box-shadow: 7px 7px 0 #000; border-radius: 10px; padding: 14px 16px; }
 .s-nb h4 { font: 800 24px/1.05 var(--display); margin: 0 0 6px; }
@@ -215,7 +232,29 @@ Use the kindofui reference code below for the look and behaviour. Adapt it to my
 .s-nb button { border: 3px solid #000; background: #ff6b9d; font-weight: 800; padding: 8px 16px; border-radius: 8px; box-shadow: 4px 4px 0 #000; transition: transform .1s,box-shadow .1s; }
 .s-nb button:active { transform: translate(4px,4px); box-shadow: 0 0 0 #000; }
 .s-nb button.alt { background: #7cf5c8; }
-.s-nb .tag { border: 2px solid #000; padding: 2px 8px; border-radius: 999px; font: 700 11px var(--body); background: #c3b5ff; }</code></pre></div>
+.s-nb .tag { border: 2px solid #000; padding: 2px 8px; border-radius: 999px; font: 700 11px var(--body); background: #c3b5ff; }
+.s-nb form { display: flex; flex-wrap: wrap; gap: 8px; align-items: end; margin-top: 10px; }
+.s-nb label { flex: 1 1 130px; display: grid; gap: 4px; font: 700 12px var(--body); }
+.s-nb input { width: 100%; min-width: 0; border: 3px solid #000; border-radius: 8px; background: #fff; color: #000; padding: 7px 9px; font: 600 14px var(--body); }
+.s-nb .say { margin: 0; }
+.s-nb .say:not(:empty) { margin-top: 8px; font: 600 13px/1.35 var(--body); }
+.s-nb :focus-visible { outline: 2px solid #000; outline-offset: 4px; }
+/* people who ask for less motion get none */
+@media (prefers-reduced-motion:reduce) {
+  .s-nb, .s-nb *, .s-nb *::before, .s-nb *::after { animation: none !important; transition: none !important; }
+}</code></pre></div>
+<div class="k-code"><div class="k-ch"><h3>JavaScript</h3><button type="button" class="k-btn" data-k-copy aria-label="Copy JavaScript">Copy</button></div><pre tabindex="0" role="region" aria-label="JavaScript"><code>document.querySelectorAll('.s-nb:not([data-started])').forEach(demo =&gt; {
+  demo.dataset.started = '';
+  const $ = (s, r = demo) =&gt; r.querySelector(s), $$ = (s, r = demo) =&gt; [...r.querySelectorAll(s)];
+
+  // Neo-brutalism: one button names a shop, the other shows the price
+  (() =&gt; { const st = demo; const form = $('form', st), name = $('input', form), say = $('.say', st), sell = $('.sell', st), price = $('.alt', st);
+    const open = on =&gt; { form.hidden = !on; sell.setAttribute('aria-expanded', on); };
+    sell.addEventListener('click', () =&gt; { say.textContent = ''; price.textContent = 'See pricing'; open(form.hidden); if (!form.hidden) name.focus({ preventScroll: true }); });
+    price.addEventListener('click', () =&gt; { const on = price.textContent === 'See pricing'; open(false); say.textContent = on ? 'Free to open. We keep 5% of each sale.' : ''; price.textContent = on ? 'Hide pricing' : 'See pricing'; });
+    form.addEventListener('submit', e =&gt; { e.preventDefault(); const n = name.value.trim(); if (!n) { say.textContent = 'Give your shop a name.'; return name.focus({ preventScroll: true }); } open(false); say.textContent = n + ' is open. It has nothing to sell yet.'; form.reset(); sell.focus({ preventScroll: true }); });
+  })();
+});</code></pre></div>
 </div>
 <div data-k-fw="React" hidden>
 <div class="k-code"><div class="k-ch"><h3>Install</h3><button type="button" class="k-btn" data-k-copy aria-label="Copy Install">Copy</button></div><pre tabindex="0" role="region" aria-label="Install" class="k-wrap"><code>npx shadcn add https://kindofui.vercel.app/r/react-neobrutal.json</code></pre></div>
@@ -269,6 +308,7 @@ export function NeoTag({ color, className = '', style, ...rest }: NeoTagProps) {
 /* fonts used (all on Google Fonts): Bricolage Grotesque, Figtree */
 .kui-neobrutal, .kui-neobrutal *, .kui-neobrutal *::before, .kui-neobrutal *::after { box-sizing: border-box; }
 button.kui-neobrutal { cursor: pointer; font: 800 15px/1.55 var(--body); }
+.kui-neobrutal [hidden] { display: none !important; }
 .kui-neobrutal.card { background: #fff; border: 3px solid #000; box-shadow: 7px 7px 0 #000; border-radius: 10px; padding: 14px 16px; }
 .kui-neobrutal .ti { font: 800 24px/1.05 var(--display); margin: 0 0 6px; }
 .kui-neobrutal .row { display: flex; gap: 10px; flex-wrap: wrap; }
@@ -276,6 +316,10 @@ button.kui-neobrutal { border: 3px solid #000; background: #ff6b9d; font-weight:
 button.kui-neobrutal:active { transform: translate(4px,4px); box-shadow: 0 0 0 #000; }
 button.kui-neobrutal.alt { background: #7cf5c8; }
 .kui-neobrutal.tag { border: 2px solid #000; padding: 2px 8px; border-radius: 999px; font: 700 11px var(--body); background: #c3b5ff; }
+.kui-neobrutal :focus-visible { outline: 2px solid #000; outline-offset: 4px; }
+@media (prefers-reduced-motion:reduce) {
+  .kui-neobrutal, .kui-neobrutal *, .kui-neobrutal *::before, .kui-neobrutal *::after { animation: none !important; transition: none !important; }
+}
 button.kui-neobrutal:focus-visible { outline: 3px solid #1d4ed8; outline-offset: 3px; }
 @media (prefers-reduced-motion: reduce) {
   button.kui-neobrutal { transition: none; }
@@ -298,11 +342,25 @@ button.kui-neobrutal:focus-visible { outline: 3px solid #1d4ed8; outline-offset:
 <div id="k-say" role="status" style="position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)"></div>
 </div>
 <script>
+document.querySelectorAll('.s-nb:not([data-started])').forEach(demo => {
+  demo.dataset.started = '';
+  const $ = (s, r = demo) => r.querySelector(s), $$ = (s, r = demo) => [...r.querySelectorAll(s)];
+
+  // Neo-brutalism: one button names a shop, the other shows the price
+  (() => { const st = demo; const form = $('form', st), name = $('input', form), say = $('.say', st), sell = $('.sell', st), price = $('.alt', st);
+    const open = on => { form.hidden = !on; sell.setAttribute('aria-expanded', on); };
+    sell.addEventListener('click', () => { say.textContent = ''; price.textContent = 'See pricing'; open(form.hidden); if (!form.hidden) name.focus({ preventScroll: true }); });
+    price.addEventListener('click', () => { const on = price.textContent === 'See pricing'; open(false); say.textContent = on ? 'Free to open. We keep 5% of each sale.' : ''; price.textContent = on ? 'Hide pricing' : 'See pricing'; });
+    form.addEventListener('submit', e => { e.preventDefault(); const n = name.value.trim(); if (!n) { say.textContent = 'Give your shop a name.'; return name.focus({ preventScroll: true }); } open(false); say.textContent = n + ' is open. It has nothing to sell yet.'; form.reset(); sell.focus({ preventScroll: true }); });
+  })();
+});
+</script>
+<script>
 (() => {
 /* ---------- Break it, the button: only the open card and the pattern page have it. The first press loads the tool (src/break/break-it.js) ---------- */
 /* stands under the demo, in one bar with the State menu. code() gives the html, css and js that visitors copy. Returns a switch: true puts the bar in, false takes it out */
 function breakBar(stage, id, code) {
-  if (/^(kinetic|genz)$/.test(id)) return () => {};   /* a moving band of words and a collage: nothing to press, and their words run over the edges on purpose */
+  if (/^(kinetic|genz)$/.test(id)) return () => {};   /* a moving band of words, with nothing to press, and a collage with one button. Their words run over the edges on purpose */
   const root = document.createElement('div'); root.className = 'brk'; root.innerHTML = '<div class="brk-bar"><button type="button" class="brk-open" aria-expanded="false">Break it</button></div><p class="brk-say" role="status">Put this demo under stress. The result is measured here, in your browser.</p>';
   const open = root.querySelector('button'), line = root.querySelector('p'); let tool = null, menu = null;
   const load = () => window.kuiBreakIt ? 0 : new Promise((ok, no) => { const s = document.createElement('script'); s.src = '/patterns/break-it.js'; s.onload = ok; s.onerror = () => { s.remove(); no(); }; document.head.append(s); });

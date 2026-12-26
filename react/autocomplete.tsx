@@ -21,11 +21,13 @@ export type AutocompleteProps = Omit<ComponentProps<'input'>, 'value' | 'default
   empty?: string;
   /** The text for the status line that the eye does not see: how many options are in the list. */
   countText?: (count: number) => string;
+  /** The name of the list, for a screen reader. */
+  listLabel?: string;
   hint?: ReactNode;
 };
 
 /** The focus stays in the field. aria-activedescendant tells a screen reader which option is marked. */
-export function Autocomplete({ label, options, value, defaultValue = '', onValueChange, onPick, empty = 'Nothing found. Check the spelling.', countText = n => n === 1 ? '1 suggestion' : `${n} suggestions`, hint, id, className = '', ...rest }: AutocompleteProps) {
+export function Autocomplete({ label, options, value, defaultValue = '', onValueChange, onPick, empty = 'Nothing found. Check the spelling.', countText = n => n === 1 ? '1 suggestion' : `${n} suggestions`, listLabel = 'Suggestions', hint, id, className = '', ...rest }: AutocompleteProps) {
   const own = useId();
   const field = id ?? own;
   const [text, setText] = useState(defaultValue);
@@ -68,7 +70,7 @@ export function Autocomplete({ label, options, value, defaultValue = '', onValue
           aria-activedescendant={marked ? `${field}-${mark}` : undefined} onKeyDown={onKeyDown}
           onChange={e => { write(e.target.value); setMark(0); setOpen(true); }} onBlur={e => { setOpen(false); rest.onBlur?.(e); }} />
         {/* A press on the list must not take the focus out of the field. */}
-        <ul ref={list} id={`${field}-list`} role="listbox" aria-label="Suggestions" hidden={!shown} onMouseDown={e => e.preventDefault()}>
+        <ul ref={list} id={`${field}-list`} role="listbox" aria-label={listLabel} hidden={!shown} onMouseDown={e => e.preventDefault()}>
           {found.map((o, i) => {
             const s = at(o);
             return (

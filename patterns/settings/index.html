@@ -117,6 +117,10 @@ body{margin:0;background:var(--k-bg);color:var(--k-fg);font:400 16px/1.6 Figtree
 .s-set .sw3[aria-pressed="true"]::after { left: 18px; }
 .s-set .del { border: 1px solid #dc2626; background: #fff; color: #dc2626; border-radius: 6px; padding: 5px 10px; font-weight: 600; font-size: 11px; }
 .s-set .vh { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+/* people who ask for less motion get none */
+@media (prefers-reduced-motion:reduce) {
+  .s-set, .s-set *, .s-set *::before, .s-set *::after { animation: none !important; transition: none !important; }
+}
 
 </style>
 <style>
@@ -333,7 +337,11 @@ States to build. In each one, the first part must stay on the screen, and the se
 .s-set .sw3[aria-pressed=&quot;true&quot;] { background: #3557e0; }
 .s-set .sw3[aria-pressed=&quot;true&quot;]::after { left: 18px; }
 .s-set .del { border: 1px solid #dc2626; background: #fff; color: #dc2626; border-radius: 6px; padding: 5px 10px; font-weight: 600; font-size: 11px; }
-.s-set .vh { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }</code></pre></div>
+.s-set .vh { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+/* people who ask for less motion get none */
+@media (prefers-reduced-motion:reduce) {
+  .s-set, .s-set *, .s-set *::before, .s-set *::after { animation: none !important; transition: none !important; }
+}</code></pre></div>
 <div class="k-code"><div class="k-ch"><h3>JavaScript</h3><button type="button" class="k-btn" data-k-copy aria-label="Copy JavaScript">Copy</button></div><pre tabindex="0" role="region" aria-label="JavaScript"><code>document.querySelectorAll('.s-set:not([data-started])').forEach(demo =&gt; {
   // An id can be on a page only one time. The second copy gets &quot;-copy2&quot; after each id, the third &quot;-copy3&quot;.
   let copy = 1; while (document.querySelector(`.s-set[data-started=&quot;${copy}&quot;]`)) copy++;
@@ -528,8 +536,14 @@ export function Toggle({ label, pressed, defaultPressed = false, onPressedChange
 .kui-settings .sw3[aria-pressed=&quot;true&quot;] { background: #3557e0; }
 .kui-settings .sw3[aria-pressed=&quot;true&quot;]::after { left: 18px; }
 .kui-settings .del { border: 1px solid #dc2626; background: #fff; color: #dc2626; border-radius: 6px; padding: 5px 10px; font-weight: 600; font-size: 11px; }
+@media (prefers-reduced-motion:reduce) {
+  .kui-settings, .kui-settings *, .kui-settings *::before, .kui-settings *::after { animation: none !important; transition: none !important; }
+}
 .kui-settings h3 { margin: 4px 0 0; font: 700 11px var(--body); text-transform: uppercase; letter-spacing: .08em; color: #666; }
-.kui-settings h3.dz { color: #dc2626; }</code></pre></div>
+.kui-settings h3.dz { color: #dc2626; }
+@media (prefers-reduced-motion:reduce) {
+  .kui-settings, .kui-settings *, .kui-settings *::before, .kui-settings *::after { transition: none !important; animation: none !important; }
+}</code></pre></div>
 <p>This is a React 19 component with TypeScript types. It uses only React and plain CSS. The files are yours, so you can change them.</p>
 </div>
 <div data-k-fw="Vue" hidden>
@@ -630,7 +644,7 @@ stateMenu(document.querySelector('.s-set'), states);
 /* ---------- Break it, the button: only the open card and the pattern page have it. The first press loads the tool (src/break/break-it.js) ---------- */
 /* stands under the demo, in one bar with the State menu. code() gives the html, css and js that visitors copy. Returns a switch: true puts the bar in, false takes it out */
 function breakBar(stage, id, code) {
-  if (/^(kinetic|genz)$/.test(id)) return () => {};   /* a moving band of words and a collage: nothing to press, and their words run over the edges on purpose */
+  if (/^(kinetic|genz)$/.test(id)) return () => {};   /* a moving band of words, with nothing to press, and a collage with one button. Their words run over the edges on purpose */
   const root = document.createElement('div'); root.className = 'brk'; root.innerHTML = '<div class="brk-bar"><button type="button" class="brk-open" aria-expanded="false">Break it</button></div><p class="brk-say" role="status">Put this demo under stress. The result is measured here, in your browser.</p>';
   const open = root.querySelector('button'), line = root.querySelector('p'); let tool = null, menu = null;
   const load = () => window.kuiBreakIt ? 0 : new Promise((ok, no) => { const s = document.createElement('script'); s.src = '/patterns/break-it.js'; s.onload = ok; s.onerror = () => { s.remove(); no(); }; document.head.append(s); });

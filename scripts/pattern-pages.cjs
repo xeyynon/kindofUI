@@ -223,6 +223,19 @@ ${cut('js/31-scroll-keys.js').split('\n/* the "Break it" frame')[0]}
 window.kuiRolls = rollKeys([st]);
 })();`;
 
+/* "At three widths": the demo in frames of 320, 768 and 1280 px, on the pages of the layouts and the navigation patterns. The section stays hidden without JavaScript */
+const NARROW = t => t.replace(/\/\*[\s\S]*?\*\/\n?/g, '').replace(/^ +/gm, ''), WD_CSS = NARROW(cut('widths/three-widths.css')), /* the script of the three widths also loses the spaces around its signs; its texts have none there */ WD_JS = NARROW(cut('widths/three-widths.js')).replace(/ ([=&|?:+*<>!\/-]+) /g, '$1').replace(/([{;:]) /g, '$1').replace(/ }/g, '}');
+/* what keeps its direction in a right-to-left page, and why */
+const STAYS = JSON.parse(cut('widths/stays.json')), wide = p => /^(layouts|navigation)$/.test(p.section);
+Object.keys(STAYS).forEach(id => { if (!P.some(p => p.id === id && wide(p))) throw new Error('src/widths/stays.json: no layout or navigation pattern ' + id); });
+const widthsHtml = p => `<section class="k-wd" id="k-wd" aria-labelledby="k-wd-h" hidden>
+<h2 class="k-h" id="k-wd-h">At three widths</h2>
+<p>The working demo in three frames. Each frame is a real window, so the width rules of the code act as on a phone, a tablet and a computer.</p>
+<fieldset class="k-pick"><legend>Direction</legend><label><input type="radio" name="k-dir" value="ltr" autocomplete="off" checked><span>Left to right</span></label><label><input type="radio" name="k-dir" value="rtl" autocomplete="off"><span>Right to left</span></label></fieldset>
+<p class="k-turn" role="status" hidden>The words stay English. Only the direction changes.${STAYS[p.id] ? ' ' + esc(STAYS[p.id]) : ''} Each English line keeps its reading order here. On your own page, put English lines in a bdi element for that.</p>
+</section>
+`;
+
 /* the comparison pages, and the links to them from the page of each pattern */
 const { files: GUIDES, guides } = require('./guide-pages.cjs').pages(data, { head, top, esc, sourceHtml });
 
@@ -232,7 +245,7 @@ function page(p) {
   const near = Array.from({ length: Math.min(5, sec.items.length - 1) }, (_, k) => sec.items[(i + 1 + k) % sec.items.length]);
   const facts = [['Also called', p.alsoCalled], ['Good for', p.goodFor], ['Watch out', p.watchOut], ['Limits and misuse', p.limits], ['Does it hold?', p.holds && `${p.holds.verdict}. ${p.holds.study}${p.limits ? '' : ' Limit: ' + p.holds.limit}`, p.holds && p.holds.doi], ['Use something else when', listHtml(p.useInstead.map(x => `${esc(x.when)}: <a href="/patterns/${x.pattern}">${esc(x.title)}</a>`))], ['Compared side by side', guides.of(p.id).length && { html: guides.of(p.id).map(x => `<a href="/guides/${x.id}">${esc(x.t)}</a>`).join(', ') }], ['Make it work for everyone', listHtml(p.forEveryone.map(esc))], ['Lowest text contrast in this demo', p.textContrast && p.textContrast.text], ['Seen in', p.seenIn], ['Based on', p.basedOn], ['Use it in a real product', p.realProduct], ['A picture from a real product', shotHtml(SHOTS.pictures[p.id])], ['Source', sourceHtml(p)], ['Browser support', p.browserSupport]].filter(f => f[1]);
   return head(`${p.title}: live demo, when to use it and code | kindofui`, summary(p.description), url, p.code.css) +
-    `<style>\n${require('./parts.cjs').onSite(p.code.css)}\n</style>\n${pair ? `<style>\n${src('runner.css')}\n${pair.css}\n</style>\n` : ''}${states ? `<style>\n${states.css}\n</style>\n` : ''}<style>\n${BRK_CSS}\n</style>\n</head>\n<body>\n` + top() +
+    `<style>\n${require('./parts.cjs').onSite(p.code.css)}\n</style>\n${pair ? `<style>\n${src('runner.css')}\n${pair.css}\n</style>\n` : ''}${states ? `<style>\n${states.css}\n</style>\n` : ''}<style>\n${BRK_CSS}\n</style>\n${wide(p) ? `<style>\n${WD_CSS}\n</style>\n` : ''}</head>\n<body>\n` + top() +
     `<main>
 <p class="k-sec">${esc(p.sectionName)}</p>
 <h1>${esc(p.title)}</h1>
@@ -240,7 +253,7 @@ function page(p) {
 <div class="k-demo" role="group" aria-label="Live demo: ${esc(p.title)}">
 ${require('./parts.cjs').noHeads(p.code.html)}
 </div>
-${pair ? pairHtml(pair) : ''}<dl class="k-facts">
+${wide(p) ? widthsHtml(p) : ''}${pair ? pairHtml(pair) : ''}<dl class="k-facts">
 ${facts.map(([k, v, link]) => `<div><dt>${k}</dt><dd>${v.html || (v.url ? realLink(v) : esc(stop(v)))}${link ? ` <a href="${esc(link)}">${esc(link.replace('https://', ''))}</a>` : ''}</dd></div>`).join('\n')}
 </dl>
 ${keysHtml(p.keys)}<h2 class="k-h">Prompt for an AI assistant</h2>
@@ -255,7 +268,7 @@ ${near.map(n => `<li><a href="/patterns/${n.id}">${esc(n.title)}</a><span>${esc(
 <footer class="k-foot"><a href="/#${p.id}">See this pattern in the full library</a></footer>
 <div id="k-say" role="status" style="position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)"></div>
 </div>
-${p.code.js ? `<script>\n${require('./parts.cjs').noHeads(p.code.js)}\n</script>\n` : ''}${states ? `<script>\n${states.js}\n</script>\n` : ''}<script>\n${BRK_JS.replace('@id', p.id)}\n</script>\n${pair ? `<script>\n(() => {\n${pair.js}\n${src('runner.js')}\n})();\n</script>\n` : ''}<script>
+${p.code.js ? `<script>\n${require('./parts.cjs').noHeads(p.code.js)}\n</script>\n` : ''}${states ? `<script>\n${states.js}\n</script>\n` : ''}<script>\n${BRK_JS.replace('@id', p.id)}\n</script>\n${wide(p) ? `<script>\n${WD_JS}\n</script>\n` : ''}${pair ? `<script>\n(() => {\n${pair.js}\n${src('runner.js')}\n})();\n</script>\n` : ''}<script>
 ${COPY}
 ${PICK}${SHOTS.pictures[p.id] ? '\n' + LOST : ''}
 </script>

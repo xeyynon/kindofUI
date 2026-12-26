@@ -93,14 +93,15 @@ body{margin:0;background:var(--k-bg);color:var(--k-fg);font:400 16px/1.6 Figtree
 @media (prefers-reduced-motion:reduce){.k-demo *,.k-demo *::before,.k-demo *::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}}
 </style>
 <style>
-:root { --display: "Bricolage Grotesque",system-ui,sans-serif; }
-/* fonts used (all on Google Fonts): Bricolage Grotesque */
+:root { --display: "Bricolage Grotesque",system-ui,sans-serif; --mono: "JetBrains Mono",ui-monospace,monospace; }
+/* fonts used (all on Google Fonts): Bricolage Grotesque, JetBrains Mono */
 /* the tag styles of your page do not change this demo */
-.s-aur :where(button, h4, p) { all: revert; }
+.s-aur :where(button, input, label, form, h4, p) { all: revert; }
 /* base styles the site gives every demo (scoped to this demo) */
 .s-aur, .s-aur *, .s-aur *::before, .s-aur *::after { box-sizing: border-box; }
 .s-aur { position: relative; height: 290px; border-bottom: 1px solid transparent; overflow: hidden auto; overflow-wrap: break-word; font: 15px/1.55 system-ui, sans-serif; color: #1f2430; color-scheme: light; }
 .s-aur button { font: inherit; cursor: pointer; }
+[hidden] { display: none !important; }
 .stage.s-dark,.stage.s-aur,.stage.s-neon,.stage.s-pix,.stage.s-deco,.stage.s-scrolly,.stage.s-ff { --ring: #8aa2ff; }
 .s-aur,.s-deco,.s-neon,.s-vap,.s-kin { overflow: hidden; }
 .s-aur { background: #070b1a; color: #fff; display: grid; place-items: center; text-align: center; }
@@ -115,9 +116,15 @@ body{margin:0;background:var(--k-bg);color:var(--k-fg);font:400 16px/1.6 Figtree
 @media (prefers-reduced-motion:reduce) {
   .s-aur .blob { animation: none; }
 }
+.s-aur form { display: flex; flex-wrap: wrap; gap: 8px; align-items: end; justify-content: center; }
+.s-aur label { display: grid; gap: 4px; text-align: left; font-size: 12px; }
+.s-aur input { width: 180px; max-width: 100%; border: 1px solid #fff; border-radius: 8px; background: #070b1a; color: #fff; padding: 8px 10px; font: 14px var(--mono); }
+.s-aur input::placeholder { color: #b8bfd6; opacity: 1; }
+.s-aur :focus-visible { outline: 2px solid #fff; outline-offset: 3px; }
 @keyframes drift {
   to{transform:translate(40px,30px) scale(1.15)}
 }
+
 </style>
 <style>
 /* ---------- Break it: the bar under the open demo, in the look of the State menu (src/js/30-break-it.js) ---------- */
@@ -155,7 +162,7 @@ body{margin:0;background:var(--k-bg);color:var(--k-fg);font:400 16px/1.6 Figtree
 <div class="k-demo" role="group" aria-label="Live demo: Aurora / mesh gradient">
 <div class="stage s-aur">
     <span class="blob b1"></span><span class="blob b2"></span><span class="blob b3"></span>
-    <div class="in"><h4 role="none">Ship faster.</h4><p>Deploy from git in seconds, on every push.</p><button>Get started</button></div>
+    <div class="in"><h4 role="none">Ship faster.</h4><p role="status">Deploy from git in seconds, on every push.</p><form hidden="" novalidate=""><label>Your repository<input placeholder="owner/name" autocomplete="off" spellcheck="false"></label><button>Connect</button></form><button type="button" class="go">Get started</button></div>
   </div>
 
 </div>
@@ -201,16 +208,17 @@ Use the kindofui reference code below for the look and behaviour. Adapt it to my
 <div data-k-fw="HTML">
 <div class="k-code"><div class="k-ch"><h3>HTML</h3><button type="button" class="k-btn" data-k-copy aria-label="Copy HTML">Copy</button></div><pre tabindex="0" role="region" aria-label="HTML"><code>&lt;div class=&quot;stage s-aur&quot;&gt;
     &lt;span class=&quot;blob b1&quot;&gt;&lt;/span&gt;&lt;span class=&quot;blob b2&quot;&gt;&lt;/span&gt;&lt;span class=&quot;blob b3&quot;&gt;&lt;/span&gt;
-    &lt;div class=&quot;in&quot;&gt;&lt;h4&gt;Ship faster.&lt;/h4&gt;&lt;p&gt;Deploy from git in seconds, on every push.&lt;/p&gt;&lt;button&gt;Get started&lt;/button&gt;&lt;/div&gt;
+    &lt;div class=&quot;in&quot;&gt;&lt;h4&gt;Ship faster.&lt;/h4&gt;&lt;p role=&quot;status&quot;&gt;Deploy from git in seconds, on every push.&lt;/p&gt;&lt;form hidden=&quot;&quot; novalidate=&quot;&quot;&gt;&lt;label&gt;Your repository&lt;input placeholder=&quot;owner/name&quot; autocomplete=&quot;off&quot; spellcheck=&quot;false&quot;&gt;&lt;/label&gt;&lt;button&gt;Connect&lt;/button&gt;&lt;/form&gt;&lt;button type=&quot;button&quot; class=&quot;go&quot;&gt;Get started&lt;/button&gt;&lt;/div&gt;
   &lt;/div&gt;</code></pre></div>
-<div class="k-code"><div class="k-ch"><h3>CSS</h3><button type="button" class="k-btn" data-k-copy aria-label="Copy CSS">Copy</button></div><pre tabindex="0" role="region" aria-label="CSS"><code>:root { --display: &quot;Bricolage Grotesque&quot;,system-ui,sans-serif; }
-/* fonts used (all on Google Fonts): Bricolage Grotesque */
+<div class="k-code"><div class="k-ch"><h3>CSS</h3><button type="button" class="k-btn" data-k-copy aria-label="Copy CSS">Copy</button></div><pre tabindex="0" role="region" aria-label="CSS"><code>:root { --display: &quot;Bricolage Grotesque&quot;,system-ui,sans-serif; --mono: &quot;JetBrains Mono&quot;,ui-monospace,monospace; }
+/* fonts used (all on Google Fonts): Bricolage Grotesque, JetBrains Mono */
 /* the tag styles of your page do not change this demo */
-.s-aur :where(button, h4, p) { all: revert; }
+.s-aur :where(button, input, label, form, h4, p) { all: revert; }
 /* base styles the site gives every demo (scoped to this demo) */
 .s-aur, .s-aur *, .s-aur *::before, .s-aur *::after { box-sizing: border-box; }
 .s-aur { position: relative; height: 290px; border-bottom: 1px solid transparent; overflow: hidden auto; overflow-wrap: break-word; font: 15px/1.55 system-ui, sans-serif; color: #1f2430; color-scheme: light; }
 .s-aur button { font: inherit; cursor: pointer; }
+[hidden] { display: none !important; }
 .stage.s-dark,.stage.s-aur,.stage.s-neon,.stage.s-pix,.stage.s-deco,.stage.s-scrolly,.stage.s-ff { --ring: #8aa2ff; }
 .s-aur,.s-deco,.s-neon,.s-vap,.s-kin { overflow: hidden; }
 .s-aur { background: #070b1a; color: #fff; display: grid; place-items: center; text-align: center; }
@@ -225,9 +233,24 @@ Use the kindofui reference code below for the look and behaviour. Adapt it to my
 @media (prefers-reduced-motion:reduce) {
   .s-aur .blob { animation: none; }
 }
+.s-aur form { display: flex; flex-wrap: wrap; gap: 8px; align-items: end; justify-content: center; }
+.s-aur label { display: grid; gap: 4px; text-align: left; font-size: 12px; }
+.s-aur input { width: 180px; max-width: 100%; border: 1px solid #fff; border-radius: 8px; background: #070b1a; color: #fff; padding: 8px 10px; font: 14px var(--mono); }
+.s-aur input::placeholder { color: #b8bfd6; opacity: 1; }
+.s-aur :focus-visible { outline: 2px solid #fff; outline-offset: 3px; }
 @keyframes drift {
   to{transform:translate(40px,30px) scale(1.15)}
 }</code></pre></div>
+<div class="k-code"><div class="k-ch"><h3>JavaScript</h3><button type="button" class="k-btn" data-k-copy aria-label="Copy JavaScript">Copy</button></div><pre tabindex="0" role="region" aria-label="JavaScript"><code>document.querySelectorAll('.s-aur:not([data-started])').forEach(demo =&gt; {
+  demo.dataset.started = '';
+  const $ = (s, r = demo) =&gt; r.querySelector(s), $$ = (s, r = demo) =&gt; [...r.querySelectorAll(s)];
+
+  // Aurora: the button asks for the repository, and the line says what comes next
+  (() =&gt; { const st = demo; const go = $('.go', st), form = $('form', st), repo = $('input', form), line = $('p', st), first = line.textContent;
+    go.addEventListener('click', () =&gt; { form.reset(); form.hidden = false; go.hidden = true; line.textContent = first; repo.focus({ preventScroll: true }); });
+    form.addEventListener('submit', e =&gt; { e.preventDefault(); const r = repo.value.trim(); if (!/^[\w.-]+\/[\w.-]+$/.test(r)) { line.textContent = 'Write it as owner/name, for example acme/shop.'; return repo.focus({ preventScroll: true }); } form.hidden = true; go.hidden = false; go.textContent = 'Use another one'; line.textContent = r + ' is connected. Push to deploy it.'; go.focus({ preventScroll: true }); });
+  })();
+});</code></pre></div>
 </div>
 <div data-k-fw="React" hidden>
 <div class="k-code"><div class="k-ch"><h3>Install</h3><button type="button" class="k-btn" data-k-copy aria-label="Copy Install">Copy</button></div><pre tabindex="0" role="region" aria-label="Install" class="k-wrap"><code>npx shadcn add https://kindofui.vercel.app/r/react-aurora.json</code></pre></div>
@@ -264,10 +287,11 @@ export function AuroraPanel({ title, titleAs: Title = 'h2', className = '', chil
 }</code></pre></div>
 <div class="k-code"><div class="k-ch"><h3>aurora.css</h3><button type="button" class="k-btn" data-k-copy aria-label="Copy aurora.css">Copy</button></div><pre tabindex="0" role="region" aria-label="aurora.css"><code>/* Aurora / mesh gradient, from kindofui: https://kindofui.vercel.app/patterns/aurora
    SPDX-License-Identifier: MIT-0 */
-.kui-aurora { --display: &quot;Bricolage Grotesque&quot;,system-ui,sans-serif; position: relative; overflow-wrap: break-word; font: 15px/1.55 system-ui, sans-serif; color-scheme: light; overflow: hidden; background: #070b1a; color: #fff; display: grid; place-items: center; text-align: center; min-height: 290px; }
-/* fonts used (all on Google Fonts): Bricolage Grotesque */
+.kui-aurora { --display: &quot;Bricolage Grotesque&quot;,system-ui,sans-serif; --mono: &quot;JetBrains Mono&quot;,ui-monospace,monospace; position: relative; overflow-wrap: break-word; font: 15px/1.55 system-ui, sans-serif; color-scheme: light; overflow: hidden; background: #070b1a; color: #fff; display: grid; place-items: center; text-align: center; min-height: 290px; }
+/* fonts used (all on Google Fonts): Bricolage Grotesque, JetBrains Mono */
 .kui-aurora, .kui-aurora *, .kui-aurora *::before, .kui-aurora *::after { box-sizing: border-box; }
 .kui-aurora button { font: inherit; cursor: pointer; }
+.kui-aurora [hidden] { display: none !important; }
 .kui-aurora .blob { position: absolute; width: 220px; height: 220px; border-radius: 50%; filter: blur(50px); opacity: .75; animation: kui-aurora-drift 12s ease-in-out infinite alternate; }
 .kui-aurora .b1 { background: #00d4ff; left: -40px; top: -60px; }
 .kui-aurora .b2 { background: #a855f7; right: -40px; top: 20px; animation-delay: -4s; }
@@ -279,6 +303,7 @@ export function AuroraPanel({ title, titleAs: Title = 'h2', className = '', chil
 @media (prefers-reduced-motion:reduce) {
   .kui-aurora .blob { animation: none; }
 }
+.kui-aurora :focus-visible { outline: 2px solid #fff; outline-offset: 3px; }
 @keyframes kui-aurora-drift { to{transform:translate(40px,30px) scale(1.15)} }
 .kui-aurora button:focus-visible { outline: 3px solid #8aa2ff; outline-offset: 2px; }</code></pre></div>
 <p>This is a React 19 component with TypeScript types. It uses only React and plain CSS. The files are yours, so you can change them.</p>
@@ -299,11 +324,23 @@ export function AuroraPanel({ title, titleAs: Title = 'h2', className = '', chil
 <div id="k-say" role="status" style="position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)"></div>
 </div>
 <script>
+document.querySelectorAll('.s-aur:not([data-started])').forEach(demo => {
+  demo.dataset.started = '';
+  const $ = (s, r = demo) => r.querySelector(s), $$ = (s, r = demo) => [...r.querySelectorAll(s)];
+
+  // Aurora: the button asks for the repository, and the line says what comes next
+  (() => { const st = demo; const go = $('.go', st), form = $('form', st), repo = $('input', form), line = $('p', st), first = line.textContent;
+    go.addEventListener('click', () => { form.reset(); form.hidden = false; go.hidden = true; line.textContent = first; repo.focus({ preventScroll: true }); });
+    form.addEventListener('submit', e => { e.preventDefault(); const r = repo.value.trim(); if (!/^[\w.-]+\/[\w.-]+$/.test(r)) { line.textContent = 'Write it as owner/name, for example acme/shop.'; return repo.focus({ preventScroll: true }); } form.hidden = true; go.hidden = false; go.textContent = 'Use another one'; line.textContent = r + ' is connected. Push to deploy it.'; go.focus({ preventScroll: true }); });
+  })();
+});
+</script>
+<script>
 (() => {
 /* ---------- Break it, the button: only the open card and the pattern page have it. The first press loads the tool (src/break/break-it.js) ---------- */
 /* stands under the demo, in one bar with the State menu. code() gives the html, css and js that visitors copy. Returns a switch: true puts the bar in, false takes it out */
 function breakBar(stage, id, code) {
-  if (/^(kinetic|genz)$/.test(id)) return () => {};   /* a moving band of words and a collage: nothing to press, and their words run over the edges on purpose */
+  if (/^(kinetic|genz)$/.test(id)) return () => {};   /* a moving band of words, with nothing to press, and a collage with one button. Their words run over the edges on purpose */
   const root = document.createElement('div'); root.className = 'brk'; root.innerHTML = '<div class="brk-bar"><button type="button" class="brk-open" aria-expanded="false">Break it</button></div><p class="brk-say" role="status">Put this demo under stress. The result is measured here, in your browser.</p>';
   const open = root.querySelector('button'), line = root.querySelector('p'); let tool = null, menu = null;
   const load = () => window.kuiBreakIt ? 0 : new Promise((ok, no) => { const s = document.createElement('script'); s.src = '/patterns/break-it.js'; s.onload = ok; s.onerror = () => { s.remove(); no(); }; document.head.append(s); });

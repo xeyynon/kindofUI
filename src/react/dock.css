@@ -4,5 +4,6 @@
 .kui-dock button:focus-visible { outline: 2px solid var(--ring); outline-offset: 2px; }
 .kui-dock.dk button::after { font-size: 9px; }
 @media (prefers-reduced-motion:reduce) {
+  .kui-dock, .kui-dock *, .kui-dock::before, .kui-dock *::before, .kui-dock *::after { transition: none !important; }
   .kui-dock.dk button { transition: none; }
 }
