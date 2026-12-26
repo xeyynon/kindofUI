@@ -182,8 +182,8 @@
   });
   /* for the demo of a guide (25-guide-demos.js): the open guide with its replies, the answer that they lead to, and a way to give all the replies at once */
   root._which = { at: () => [TOPICS[topic][0], path], node: () => walk().node, go: p => { const w = walk(); if (!w.node.q) past = { pick: w.node.pick, trail: w.trail }; path = p; drawWhich(); },
-    /* for a link to a guide: opens it, and the focus stays where it is */
-    open: id => { const i = TOPICS.findIndex(t => t[0] === id); if (i >= 0) open(i); } };
+    /* for a link to a guide: opens it, and the focus stays where it is. False: there is no guide with this name */
+    open: id => { const i = TOPICS.findIndex(t => t[0] === id.toLowerCase()); if (i >= 0) open(i); return i >= 0; } };
   drawWhich();
 
   /* ===== 3. Brief builder: Saved cards become one brief for Claude ===== */

@@ -92,6 +92,7 @@
 .tl-guides .tl-topic[aria-pressed="true"]{background:var(--fg);color:var(--bg)}
 .tl-answer .tl-btn{height:auto;max-width:100%;padding-block:6px;white-space:normal;text-align:left}
 .tl-rule{margin:18px 0 0}
+.tl-none{margin:0 0 16px;padding-bottom:16px;border-bottom:1px solid var(--line)}
 .tl-pick,.tl-flow [data-ans]{scroll-margin-block:130px 24px}
 .tl-answer .tl-diff{margin:0 0 10px}
 .tl-answer .tl-loss{margin-top:12px}
