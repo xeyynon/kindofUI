@@ -150,7 +150,7 @@ onepage|section p`;
   /* first: what brings the words, or the action, on the screen. wait: ms until the action is done. count: what one action adds */
   const FIRST = { modal: "$('#mo-open').click()", fileupload: "const t=new DataTransfer();['receipt.pdf','taxi.pdf'].forEach(n=>t.items.add(new File(['x'],n,{type:'application/pdf'})));$('#fu-i').files=t.files;$('#fu-i').dispatchEvent(new Event('change',{bubbles:true}))" };
   const READY = { cutlist: "$('.stage [value=honest]').click()" };
-  const WAIT = { doublesubmit: 2500, optimistic: 2500, reserve: 3000, zeigarnik: 300, parkinson: 300, handover: 2600, agentplan: 2600, chat: 1600, lastknown: 2200, delayspin: 1200, skeleton: 1900, streaming: 3500, regenerate: 2500, toolcall: 3000, aisteps: 3000, approve: 1500, aibackground: 700, aischedule: 1400 };
+  const WAIT = { inlinestatus: 1400, darkpat: 1600, pulltorefresh: 1600, textinput: 1300, textarea: 1600, checkbox: 1700, select: 1400, formlayout: 1500, taginput: 1500, image: 1500, treeview: 1500, darkui: 1600, hci: 1200, doublesubmit: 2500, optimistic: 2500, reserve: 3000, zeigarnik: 300, parkinson: 300, handover: 2600, agentplan: 2600, chat: 1600, lastknown: 2200, delayspin: 1200, skeleton: 1900, streaming: 3500, regenerate: 2500, toolcall: 3000, aisteps: 3000, approve: 1500, aibackground: 1050, aischedule: 1400 };
   const COUNT = { chat: ['.m.u', 'message sent', 'messages sent'], doublesubmit: ['[data-k=yes]+ol li', 'order sent', 'orders sent'], promptbox: ['.fchip', 'file added', 'files added'], optimistic: ['#opt-l li', 'task added', 'tasks added'] };
   /* the same demo with one usual fault: [the stress that shows it, extra CSS, [a piece of the code, what stands there instead], the fault, the fix] */
   const WEAK = {

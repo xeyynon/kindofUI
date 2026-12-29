@@ -66,8 +66,8 @@ export function SwipeDeck({ cards, onSwipe, left, right, empty, className = '', 
       </div>
       <span className="sr" role="status">{top?.name}</span>
       <div className="acts">
-        <button type="button" aria-label={left.label} aria-disabled={!top || undefined} onClick={() => swipe('left')}>{left.icon}</button>
-        <button type="button" aria-label={right.label} aria-disabled={!top || undefined} onClick={() => swipe('right')}>{right.icon}</button>
+        <button type="button" aria-label={left.label} aria-disabled={!top || undefined} onClick={e => { if (e.detail < 2) swipe('left'); }}>{left.icon}</button>
+        <button type="button" aria-label={right.label} aria-disabled={!top || undefined} onClick={e => { if (e.detail < 2) swipe('right'); }}>{right.icon}</button>
       </div>
     </div>
   );

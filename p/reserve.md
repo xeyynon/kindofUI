@@ -112,9 +112,9 @@ document.querySelectorAll('.s-rsv:not([data-started])').forEach(demo => {
     go.addEventListener('click', () => {
       if (go.hasAttribute('aria-disabled')) return; go.setAttribute('aria-disabled', 'true'); phones.forEach(reset);
       phones.forEach(ph => { const y0 = target(ph).offsetTop, tap = $('.tap', ph); tap.style.top = (y0 + 17) + 'px';
-        setTimeout(() => { const sl = $('.slot', ph); sl.innerHTML = '<div class="ban">Free delivery this week</div>'; if (!sl.classList.contains('keep')) sl.style.height = '34px'; }, 900);
+        setTimeout(() => { const sl = $('.slot', ph); sl.innerHTML = '<div class="ban">Free delivery this week</div>'; if (!sl.classList.contains('keep')) sl.style.height = '34px';
         setTimeout(() => { tap.hidden = false; const r = tap.getBoundingClientRect(), hit = document.elementFromPoint(r.left + r.width / 2, r.top + r.height / 2), b = hit && hit.closest('.opt'), moved = target(ph).offsetTop - y0;
-          ph.nextElementSibling.innerHTML = `Aimed at Cancel order, tapped: <b>${b ? b.textContent : 'the banner'}</b>. Page moved ${moved} px.`; go.removeAttribute('aria-disabled'); }, 980); });
+          ph.nextElementSibling.innerHTML = `Aimed at Cancel order, tapped: <b>${b ? b.textContent : 'the banner'}</b>. Page moved ${moved} px.`; go.removeAttribute('aria-disabled'); }, 80); }, 900); });
     });
   })();
 });

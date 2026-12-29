@@ -29,8 +29,8 @@ const css = `
 .s-esum .seg button:focus-visible,.s-lbl .seg button:focus-visible,.s-pwd .seg button:focus-visible,.s-fcs .seg button:focus-visible,.s-back .seg button:focus-visible { outline: 2px solid #3557e0; outline-offset: -4px; }
 .s-esum .seg [aria-pressed="true"]:focus-visible,.s-lbl .seg [aria-pressed="true"]:focus-visible,.s-pwd .seg [aria-pressed="true"]:focus-visible,.s-fcs .seg [aria-pressed="true"]:focus-visible,.s-back .seg [aria-pressed="true"]:focus-visible { outline-color: #fff; }
 .s-dly .act,.s-rsv .act,.s-esum .act,.s-lbl .act,.s-pwd .act,.s-dbl .act,.s-inl .act,.s-fcs .act,.s-back .act { border: 1px solid #1f2430; background: #1f2430; color: #fff; border-radius: 6px; padding: 6px 12px; font: 600 12px var(--body); }
-.s-pwd { display: grid; grid-template-rows: auto 1fr; gap: 0; }
-.s-pwd .frm { display: grid; gap: 7px; align-content: start; }
+.s-pwd { display: grid; grid-template: auto 1fr/minmax(0,1fr); gap: 0; }
+.s-pwd .frm { display: grid; grid-template-columns: minmax(0,1fr); gap: 7px; align-content: start; }
 .s-pwd .row { display: flex; gap: 6px; }
 .s-pwd input { flex: 1; min-width: 0; border: 1px solid #8a919e; border-radius: 6px; padding: 7px 9px; font: 13px var(--body); }
 .s-pwd .eye { border: 1px solid #c9ced8; background: #fff; border-radius: 6px; width: 34px; display: grid; place-items: center; color: #1f2430; padding: 0; }

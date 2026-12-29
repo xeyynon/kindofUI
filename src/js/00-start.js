@@ -127,8 +127,8 @@
     const range = $('input', st), out = $('output', st), go = $('.act', st), boxes = $$('.box', st), cnt = $$('.cnt b', st), says = $$('[role=status]', st), flashes = [0, 0];
     const spin = (i, on) => { $('.ov', boxes[i]).hidden = !on; says[i].textContent = on ? 'Loading' : ''; };
     range.addEventListener('input', () => { out.textContent = range.value + ' ms'; });
-    go.addEventListener('click', () => {
-      if (go.hasAttribute('aria-disabled')) return; const d = +range.value; go.setAttribute('aria-disabled', 'true');
+    go.addEventListener('click', e => {
+      if (e.detail > 1 || go.hasAttribute('aria-disabled')) return; const d = +range.value; go.setAttribute('aria-disabled', 'true');
       boxes.forEach((box, i) => { const t0 = performance.now();
         if (i === 0) { spin(i, true); setTimeout(() => { spin(i, false); if (performance.now() - t0 < 300) cnt[0].textContent = ++flashes[0]; }, d); }
         else if (d > 300) { setTimeout(() => { spin(i, true); const shownAt = performance.now(); setTimeout(() => { spin(i, false); if (performance.now() - shownAt < 300) cnt[1].textContent = ++flashes[1]; }, Math.max(d - 300, 500)); }, 300); } });
@@ -146,9 +146,9 @@
     go.addEventListener('click', () => {
       if (go.hasAttribute('aria-disabled')) return; go.setAttribute('aria-disabled', 'true'); phones.forEach(reset);
       phones.forEach(ph => { const y0 = target(ph).offsetTop, tap = $('.tap', ph); tap.style.top = (y0 + 17) + 'px';
-        setTimeout(() => { const sl = $('.slot', ph); sl.innerHTML = '<div class="ban">Free delivery this week</div>'; if (!sl.classList.contains('keep')) sl.style.height = '34px'; }, 900);
+        setTimeout(() => { const sl = $('.slot', ph); sl.innerHTML = '<div class="ban">Free delivery this week</div>'; if (!sl.classList.contains('keep')) sl.style.height = '34px';
         setTimeout(() => { tap.hidden = false; const r = tap.getBoundingClientRect(), hit = document.elementFromPoint(r.left + r.width / 2, r.top + r.height / 2), b = hit && hit.closest('.opt'), moved = target(ph).offsetTop - y0;
-          ph.nextElementSibling.innerHTML = `Aimed at Cancel order, tapped: <b>${b ? b.textContent : 'the banner'}</b>. Page moved ${moved} px.`; go.removeAttribute('aria-disabled'); }, 980); });
+          ph.nextElementSibling.innerHTML = `Aimed at Cancel order, tapped: <b>${b ? b.textContent : 'the banner'}</b>. Page moved ${moved} px.`; go.removeAttribute('aria-disabled'); }, 80); }, 900); });
     });
   })();
 
@@ -299,7 +299,7 @@
     c.addEventListener('pointermove',e=>{if(x0===null)return;dx=e.clientX-x0;c.style.transform=`translateX(${dx}px) rotate(${dx/12}deg)`});
     const end=()=>{if(x0===null)return;c.classList.remove('drag');x0=null;if(Math.abs(dx)>70)fly(c,Math.sign(dx));else c.style.transform='';dx=0};
     c.addEventListener('pointerup',end);c.addEventListener('pointercancel',end)}
-  $('#sw-no').addEventListener('click',()=>top()&&fly(top(),-1));$('#sw-yes').addEventListener('click',()=>top()&&fly(top(),1));fill();
+  /* the second click of a double click must not choose for the next card */ $('#sw-no').addEventListener('click',e=>{if(e.detail<2&&top())fly(top(),-1)});$('#sw-yes').addEventListener('click',e=>{if(e.detail<2&&top())fly(top(),1)});fill();
 
   // chat
   const log=$('#chat-log'),cf=$('#chat-form'),cin=$('#chat-in');

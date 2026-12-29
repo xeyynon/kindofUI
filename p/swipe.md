@@ -115,6 +115,7 @@ document.querySelectorAll('.s-swipe:not([data-started])').forEach(demo => {
     c.addEventListener('pointermove',e=>{if(x0===null)return;dx=e.clientX-x0;c.style.transform=`translateX(${dx}px) rotate(${dx/12}deg)`});
     const end=()=>{if(x0===null)return;c.classList.remove('drag');x0=null;if(Math.abs(dx)>70)fly(c,Math.sign(dx));else c.style.transform='';dx=0};
     c.addEventListener('pointerup',end);c.addEventListener('pointercancel',end)}
-  $('#sw-no').addEventListener('click',()=>top()&&fly(top(),-1));$('#sw-yes').addEventListener('click',()=>top()&&fly(top(),1));fill();
+
+  /* the second click of a double click must not choose for the next card */ $('#sw-no').addEventListener('click',e=>{if(e.detail<2&&top())fly(top(),-1)});$('#sw-yes').addEventListener('click',e=>{if(e.detail<2&&top())fly(top(),1)});fill();
 });
 ```

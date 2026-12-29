@@ -310,7 +310,8 @@ Use the kindofui reference code below for the look and behaviour. Adapt it to my
     c.addEventListener('pointermove',e=&gt;{if(x0===null)return;dx=e.clientX-x0;c.style.transform=`translateX(${dx}px) rotate(${dx/12}deg)`});
     const end=()=&gt;{if(x0===null)return;c.classList.remove('drag');x0=null;if(Math.abs(dx)&gt;70)fly(c,Math.sign(dx));else c.style.transform='';dx=0};
     c.addEventListener('pointerup',end);c.addEventListener('pointercancel',end)}
-  $('#sw-no').addEventListener('click',()=&gt;top()&amp;&amp;fly(top(),-1));$('#sw-yes').addEventListener('click',()=&gt;top()&amp;&amp;fly(top(),1));fill();
+
+  /* the second click of a double click must not choose for the next card */ $('#sw-no').addEventListener('click',e=&gt;{if(e.detail&lt;2&amp;&amp;top())fly(top(),-1)});$('#sw-yes').addEventListener('click',e=&gt;{if(e.detail&lt;2&amp;&amp;top())fly(top(),1)});fill();
 });</code></pre></div>
 <details class="k-more" id="k-wd-css"><summary>Add the layout for each screen size</summary>
 <p>The code above shows the demo in a small box. Put this after the CSS, and the demo fills a phone, a tablet or a computer, as in the three frames.</p>
@@ -432,8 +433,8 @@ export function SwipeDeck({ cards, onSwipe, left, right, empty, className = '', 
       &lt;/div&gt;
       &lt;span className=&quot;sr&quot; role=&quot;status&quot;&gt;{top?.name}&lt;/span&gt;
       &lt;div className=&quot;acts&quot;&gt;
-        &lt;button type=&quot;button&quot; aria-label={left.label} aria-disabled={!top || undefined} onClick={() =&gt; swipe('left')}&gt;{left.icon}&lt;/button&gt;
-        &lt;button type=&quot;button&quot; aria-label={right.label} aria-disabled={!top || undefined} onClick={() =&gt; swipe('right')}&gt;{right.icon}&lt;/button&gt;
+        &lt;button type=&quot;button&quot; aria-label={left.label} aria-disabled={!top || undefined} onClick={e =&gt; { if (e.detail &lt; 2) swipe('left'); }}&gt;{left.icon}&lt;/button&gt;
+        &lt;button type=&quot;button&quot; aria-label={right.label} aria-disabled={!top || undefined} onClick={e =&gt; { if (e.detail &lt; 2) swipe('right'); }}&gt;{right.icon}&lt;/button&gt;
       &lt;/div&gt;
     &lt;/div&gt;
   );
@@ -506,7 +507,8 @@ document.querySelectorAll('.s-swipe:not([data-started])').forEach(demo => {
     c.addEventListener('pointermove',e=>{if(x0===null)return;dx=e.clientX-x0;c.style.transform=`translateX(${dx}px) rotate(${dx/12}deg)`});
     const end=()=>{if(x0===null)return;c.classList.remove('drag');x0=null;if(Math.abs(dx)>70)fly(c,Math.sign(dx));else c.style.transform='';dx=0};
     c.addEventListener('pointerup',end);c.addEventListener('pointercancel',end)}
-  $('#sw-no').addEventListener('click',()=>top()&&fly(top(),-1));$('#sw-yes').addEventListener('click',()=>top()&&fly(top(),1));fill();
+
+  /* the second click of a double click must not choose for the next card */ $('#sw-no').addEventListener('click',e=>{if(e.detail<2&&top())fly(top(),-1)});$('#sw-yes').addEventListener('click',e=>{if(e.detail<2&&top())fly(top(),1)});fill();
 });
 </script>
 <script>
