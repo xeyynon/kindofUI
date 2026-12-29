@@ -13,7 +13,7 @@ A strict grid, sans-serif type, flush-left text, and bold geometric shapes in re
   - The page must be wild and loud: [Memphis](memphis.md)
 - **Make it work for everyone:**
   - Mark words in another language in the code. German text needs lang="de". WCAG 2.2, Language of Parts (3.1.2). The demo does this.
-- **Lowest text contrast in this demo:** 21 to 1 (rule: 4.5). Measured with nothing pressed, at 1280 and 390 px, in Chromium 158 on Windows, 29 December 2026.
+- **Lowest text contrast in this demo:** 21 to 1 (rule: 4.5). Measured with nothing pressed, at 1280 and 390 px, in Chromium 158 on Windows, 30 December 2026.
 - **Seen in:** museum posters, Swiss railway signage, many design agency sites
 - **Source (origin):** [BCcampus, 1.6 International Typographic Style](https://opentextbc.ca/graphicdesign/chapter/1-6-its/#:~:text=through%20the%20use%20of%20compositional%20grids%20and%20sans%20serif%20typography): "through the use of compositional grids and sans serif typography". It backs: "A strict grid, sans-serif type, flush-left text". Quote found on 2026-12-24.
 - **About the source:** The source tells where this comes from. The advice is our opinion.
@@ -31,7 +31,7 @@ Use something else when:
 - The page must be wild and loud: Memphis
 Make it work for everyone:
 - Mark words in another language in the code. German text needs lang="de". WCAG 2.2, Language of Parts (3.1.2). The demo does this.
-Lowest text contrast in this demo: 21 to 1 (rule: 4.5). Measured with nothing pressed, at 1280 and 390 px, in Chromium 158 on Windows, 29 December 2026.
+Lowest text contrast in this demo: 21 to 1 (rule: 4.5). Measured with nothing pressed, at 1280 and 390 px, in Chromium 158 on Windows, 30 December 2026.
 Seen in: museum posters, Swiss railway signage, many design agency sites
 Source: Origin, BCcampus, "1.6 International Typographic Style": "through the use of compositional grids and sans serif typography". It backs: "A strict grid, sans-serif type, flush-left text". https://opentextbc.ca/graphicdesign/chapter/1-6-its/ (quote found on 24 Dec 2026) The source tells where this comes from. The advice is our opinion.
 Browser support: Works in all major browsers (Baseline Widely available). Browsers support every web feature that the site found in this code.
@@ -59,7 +59,7 @@ Copy and adapt the code. The CSS applies only to this demo. It does not change t
     <div class="red"></div>
     <h4 lang="de">Form<br>folgt<br>Funktion.</h4>
     <span class="circ"></span>
-    <div class="small" lang="de">Kunstgewerbe­museum. Ausstellung vom 4. bis 28. November. Täglich geöffnet 10 to 18 Uhr. Eintritt frei.</div>
+    <div class="small" lang="de">Kunstgewerbe­museum. Ausstellung vom 4. bis 28. November. Täglich geöffnet 10 bis 18 Uhr. Eintritt frei.</div>
   </div>
 ```
 

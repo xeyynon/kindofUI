@@ -13,7 +13,7 @@ The future as people imagined it in the 1950s and 60s: atoms, starbursts, boomer
   - You want gold and luxury: [Art Deco](artdeco.md)
 - **Make it work for everyone:**
   - Stop the atom that turns when people ask for less motion. WCAG 2.2, Pause, Stop, Hide (2.2.2). The demo does this.
-- **Lowest text contrast in this demo:** 4.5 to 1 (rule: 4.5). Measured with nothing pressed, at 1280 and 390 px, in Chromium 158 on Windows, 29 December 2026.
+- **Lowest text contrast in this demo:** 4.5 to 1 (rule: 4.5). Measured with nothing pressed, at 1280 and 390 px, in Chromium 158 on Windows, 30 December 2026.
 - **Seen in:** NASA JPL Visions of the Future posters, Fallout, Disneyland Tomorrowland
 - **Source (origin):** [Smithsonian Magazine, Googie: Architecture of the Space Age](https://www.smithsonianmag.com/history/googie-architecture-of-the-space-age-122837470/#:~:text=the%20super%2Daesthetic%20of%201950s%20and): "the super-aesthetic of 1950s and ’60s American retro-futurism". It backs: "The future as people imagined it in the 1950s and 60s". The article is about Googie, a style of buildings. Quote found on 2026-12-24.
 - **About the source:** The source tells where this comes from. The advice is our opinion.
@@ -31,7 +31,7 @@ Use something else when:
 - You want gold and luxury: Art Deco
 Make it work for everyone:
 - Stop the atom that turns when people ask for less motion. WCAG 2.2, Pause, Stop, Hide (2.2.2). The demo does this.
-Lowest text contrast in this demo: 4.5 to 1 (rule: 4.5). Measured with nothing pressed, at 1280 and 390 px, in Chromium 158 on Windows, 29 December 2026.
+Lowest text contrast in this demo: 4.5 to 1 (rule: 4.5). Measured with nothing pressed, at 1280 and 390 px, in Chromium 158 on Windows, 30 December 2026.
 Seen in: NASA JPL Visions of the Future posters, Fallout, Disneyland Tomorrowland
 Source: Origin, Smithsonian Magazine, "Googie: Architecture of the Space Age": "the super-aesthetic of 1950s and ’60s American retro-futurism". It backs: "The future as people imagined it in the 1950s and 60s". The article is about Googie, a style of buildings. https://www.smithsonianmag.com/history/googie-architecture-of-the-space-age-122837470/ (quote found on 24 Dec 2026) The source tells where this comes from. The advice is our opinion.
 Browser support: Works in all major browsers (Baseline Widely available). Browsers support every web feature that the site found in this code.

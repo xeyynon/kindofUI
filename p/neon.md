@@ -13,7 +13,7 @@ Glowing cyan and magenta text on black, neon outlines and a retro perspective gr
   - You want soft pink nostalgia: [Vaporwave](vaporwave.md)
 - **Make it work for everyone:**
   - Measure the color of the letters, not the glow around them. WCAG 2.2, Contrast (Minimum) (1.4.3).
-- **Lowest text contrast in this demo:** 1.6 to 1 (rule: 4.5). These texts are under the rule: "ENTER" (1.6 to 1) and "NIGHT CITY" (1.8 to 1, rule for large text: 3). Measured with nothing pressed, at 1280 and 390 px, in Chromium 158 on Windows, 29 December 2026.
+- **Lowest text contrast in this demo:** 1.6 to 1 (rule: 4.5). These texts are under the rule: "ENTER" (1.6 to 1) and "NIGHT CITY" (1.8 to 1, rule for large text: 3). Measured with nothing pressed, at 1280 and 390 px, in Chromium 158 on Windows, 30 December 2026.
 - **Seen in:** game launchers, crypto and Web3 sites, music visualizers
 - **Source (origin):** [Aesthetics of Design, Aesthetics Exploration: Synthwave](https://www.aesdes.org/2024/01/24/aesthetics-exploration-synthwave/#:~:text=prominently%20features%20shades%20of%20neon%20pink%20and%20cyan%2C%20retro%2Dstyle%20computer%20generated%20graphics%2C%20grid%20lines): "prominently features shades of neon pink and cyan, retro-style computer generated graphics, grid lines". It backs: "Glowing cyan and magenta text on black, neon outlines and a retro perspective grid". The page is work by a student. Quote found on 2026-12-24.
 - **About the source:** The source tells where this comes from. The advice is our opinion.
@@ -31,7 +31,7 @@ Use something else when:
 - You want soft pink nostalgia: Vaporwave
 Make it work for everyone:
 - Measure the color of the letters, not the glow around them. WCAG 2.2, Contrast (Minimum) (1.4.3).
-Lowest text contrast in this demo: 1.6 to 1 (rule: 4.5). These texts are under the rule: "ENTER" (1.6 to 1) and "NIGHT CITY" (1.8 to 1, rule for large text: 3). Measured with nothing pressed, at 1280 and 390 px, in Chromium 158 on Windows, 29 December 2026.
+Lowest text contrast in this demo: 1.6 to 1 (rule: 4.5). These texts are under the rule: "ENTER" (1.6 to 1) and "NIGHT CITY" (1.8 to 1, rule for large text: 3). Measured with nothing pressed, at 1280 and 390 px, in Chromium 158 on Windows, 30 December 2026.
 Seen in: game launchers, crypto and Web3 sites, music visualizers
 Source: Origin, Aesthetics of Design, "Aesthetics Exploration: Synthwave": "prominently features shades of neon pink and cyan, retro-style computer generated graphics, grid lines". It backs: "Glowing cyan and magenta text on black, neon outlines and a retro perspective grid". The page is work by a student. https://www.aesdes.org/2024/01/24/aesthetics-exploration-synthwave/ (quote found on 24 Dec 2026) The source tells where this comes from. The advice is our opinion.
 Browser support: Works in all major browsers (Baseline Widely available). Browsers support every web feature that the site found in this code.

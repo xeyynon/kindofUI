@@ -14,7 +14,7 @@ Thin glowing lines, corner brackets, radar sweeps and monospaced readouts, like 
 - **Make it work for everyone:**
   - Write a warning as a word with an icon, not only in orange. WCAG 2.2, Use of Color (1.4.1). The demo does this.
   - Stop the radar sweep when people ask for less motion. WCAG 2.2, Pause, Stop, Hide (2.2.2). The demo does this.
-- **Lowest text contrast in this demo:** 1.6 to 1 (rule: 4.5). This text is under the rule: "⚠︎ FUEL 28%" (1.6 to 1). It is under the rule only at some moments of the movement. Measured with nothing pressed, at 1280 and 390 px, in Chromium 158 on Windows, 29 December 2026.
+- **Lowest text contrast in this demo:** 1.6 to 1 (rule: 4.5). This text is under the rule: "⚠︎ FUEL 28%" (1.6 to 1). It is under the rule only at some moments of the movement. Measured with nothing pressed, at 1280 and 390 px, in Chromium 158 on Windows, 30 December 2026.
 - **Seen in:** Oblivion, the Iron Man films, Avengers: Age of Ultron
 - **Source (origin):** [befores & afters, Heads up: the oral history of 'Iron Man's' original HUD](https://beforesandafters.com/2019/03/18/heads-up-the-oral-history-of-iron-mans-original-hud#:~:text=the%20original%20designs%20from%20the%202008%20Jon%20Favreau%20film%20influenced%20many%20HUDs): "the original designs from the 2008 Jon Favreau film influenced many HUDs".  The film is Iron Man. The writer says that some people see it this way. Quote found on 2026-12-24.
 - **About the source:** The source tells where this comes from. The advice is our opinion.
@@ -33,7 +33,7 @@ Use something else when:
 Make it work for everyone:
 - Write a warning as a word with an icon, not only in orange. WCAG 2.2, Use of Color (1.4.1). The demo does this.
 - Stop the radar sweep when people ask for less motion. WCAG 2.2, Pause, Stop, Hide (2.2.2). The demo does this.
-Lowest text contrast in this demo: 1.6 to 1 (rule: 4.5). This text is under the rule: "⚠︎ FUEL 28%" (1.6 to 1). It is under the rule only at some moments of the movement. Measured with nothing pressed, at 1280 and 390 px, in Chromium 158 on Windows, 29 December 2026.
+Lowest text contrast in this demo: 1.6 to 1 (rule: 4.5). This text is under the rule: "⚠︎ FUEL 28%" (1.6 to 1). It is under the rule only at some moments of the movement. Measured with nothing pressed, at 1280 and 390 px, in Chromium 158 on Windows, 30 December 2026.
 Seen in: Oblivion, the Iron Man films, Avengers: Age of Ultron
 Source: Origin, befores & afters, "Heads up: the oral history of 'Iron Man's' original HUD": "the original designs from the 2008 Jon Favreau film influenced many HUDs". The film is Iron Man. The writer says that some people see it this way. https://beforesandafters.com/2019/03/18/heads-up-the-oral-history-of-iron-mans-original-hud (quote found on 24 Dec 2026) The source tells where this comes from. The advice is our opinion.
 Browser support: Works in all major browsers (Baseline Widely available). Browsers support every web feature that the site found in this code.

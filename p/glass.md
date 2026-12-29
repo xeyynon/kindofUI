@@ -14,7 +14,7 @@ Frosted, semi-transparent panels that blur what sits behind them, with a thin li
 - **Make it work for everyone:**
   - Check the text at the lightest and at the darkest part of the picture behind it. WCAG 2.2, Contrast (Minimum) (1.4.3).
   - Offer a solid panel to people who ask for less transparency. The copied code does this. The demo on this site does not.
-- **Lowest text contrast in this demo:** 1.8 to 1 (rule: 4.5). These texts are under the rule: "Mumbai" (1.8 to 1), "29°" (2 to 1, rule for large text: 3), "28°" (2 to 1) and 4 more. Measured with nothing pressed, at 1280 and 390 px, in Chromium 158 on Windows, 29 December 2026.
+- **Lowest text contrast in this demo:** 1.8 to 1 (rule: 4.5). These texts are under the rule: "Mumbai" (1.8 to 1), "29°" (2 to 1, rule for large text: 3), "28°" (2 to 1) and 4 more. Measured with nothing pressed, at 1280 and 390 px, in Chromium 158 on Windows, 30 December 2026.
 - **Seen in:** visionOS, iOS Control Center, Windows 11 Acrylic
 - **Source (expert advice):** [Nielsen Norman Group, Glassmorphism: Definition and Best Practices](https://www.nngroup.com/articles/glassmorphism/#:~:text=text%20readability%20problems%2C%20with%20text%20either%20being%20too%20light%20or%20too%20dark%20or%20backgrounds%20being%20too%20busy): "text readability problems, with text either being too light or too dark or backgrounds being too busy". It backs this warning: "text with too little contrast". Quote found on 2026-12-24.
 - **Browser support:** backdrop-filter (since Sep 2024) is fine in current major browsers but not older ones (Baseline Newly available).
@@ -32,7 +32,7 @@ Use something else when:
 Make it work for everyone:
 - Check the text at the lightest and at the darkest part of the picture behind it. WCAG 2.2, Contrast (Minimum) (1.4.3).
 - Offer a solid panel to people who ask for less transparency. The copied code does this. The demo on this site does not.
-Lowest text contrast in this demo: 1.8 to 1 (rule: 4.5). These texts are under the rule: "Mumbai" (1.8 to 1), "29°" (2 to 1, rule for large text: 3), "28°" (2 to 1) and 4 more. Measured with nothing pressed, at 1280 and 390 px, in Chromium 158 on Windows, 29 December 2026.
+Lowest text contrast in this demo: 1.8 to 1 (rule: 4.5). These texts are under the rule: "Mumbai" (1.8 to 1), "29°" (2 to 1, rule for large text: 3), "28°" (2 to 1) and 4 more. Measured with nothing pressed, at 1280 and 390 px, in Chromium 158 on Windows, 30 December 2026.
 Seen in: visionOS, iOS Control Center, Windows 11 Acrylic
 Source: Expert advice, Nielsen Norman Group, "Glassmorphism: Definition and Best Practices": "text readability problems, with text either being too light or too dark or backgrounds being too busy". It backs this warning: "text with too little contrast". https://www.nngroup.com/articles/glassmorphism/ (quote found on 24 Dec 2026)
 Browser support: backdrop-filter (since Sep 2024) is fine in current major browsers but not older ones (Baseline Newly available).

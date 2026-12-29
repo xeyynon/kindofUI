@@ -15,7 +15,7 @@ The look of the first Mac OS X: buttons like drops of blue gel, fine stripes in 
 - **Make it work for everyone:**
   - Say in words when a job starts, stops and ends. A bar that fills is silent. WCAG 2.2, Status Messages (4.1.3). The demo does this.
   - Stop the pulse of the main button for people who ask for less motion. The demo does this.
-- **Lowest text contrast in this demo:** 6.6 to 1 (rule: 4.5). Measured with nothing pressed, at 1280 and 390 px, in Chromium 158 on Windows, 29 December 2026.
+- **Lowest text contrast in this demo:** 6.6 to 1 (rule: 4.5). Measured with nothing pressed, at 1280 and 390 px, in Chromium 158 on Windows, 30 December 2026.
 - **Seen in:** Mac OS X from 2001 on, iTunes and iPhoto of those years
 - **Source (origin):** [Apple, Apple Unveils Mac OS X](https://www.apple.com/newsroom/2000/01/05Apple-Unveils-Mac-OS-X/#:~:text=luminous%20and%20semi%2Dtransparent%20elements%20such%20as%20buttons%2C%20scroll%20bars%20and%20windows): "luminous and semi-transparent elements such as buttons, scroll bars and windows". It backs: "buttons like drops of blue gel". Quote found on 2026-12-25.
 - **Source (origin):** [Wikipedia, Aqua (user interface)](https://en.wikipedia.org/wiki/Aqua_%28user_interface%29#:~:text=window%20backgrounds%20were%20originally%20pinstriped): "window backgrounds were originally pinstriped". It backs: "fine stripes in the windows". Quote found on 2026-12-25.
@@ -42,7 +42,7 @@ Use something else when:
 Make it work for everyone:
 - Say in words when a job starts, stops and ends. A bar that fills is silent. WCAG 2.2, Status Messages (4.1.3). The demo does this.
 - Stop the pulse of the main button for people who ask for less motion. The demo does this.
-Lowest text contrast in this demo: 6.6 to 1 (rule: 4.5). Measured with nothing pressed, at 1280 and 390 px, in Chromium 158 on Windows, 29 December 2026.
+Lowest text contrast in this demo: 6.6 to 1 (rule: 4.5). Measured with nothing pressed, at 1280 and 390 px, in Chromium 158 on Windows, 30 December 2026.
 Seen in: Mac OS X from 2001 on, iTunes and iPhoto of those years
 Source: Origin, Apple, "Apple Unveils Mac OS X": "luminous and semi-transparent elements such as buttons, scroll bars and windows". It backs: "buttons like drops of blue gel". https://www.apple.com/newsroom/2000/01/05Apple-Unveils-Mac-OS-X/ (quote found on 25 Dec 2026) Origin, Wikipedia, "Aqua (user interface)": "window backgrounds were originally pinstriped". It backs: "fine stripes in the windows". https://en.wikipedia.org/wiki/Aqua_(user_interface) (quote found on 25 Dec 2026) The source tells where this comes from. The advice is our opinion.
 Browser support: accent-color is not in every major browser yet (web-features). Keep a fallback.

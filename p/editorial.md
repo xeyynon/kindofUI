@@ -14,7 +14,7 @@ Big expressive type carries the design. The page looks like a magazine, with kic
 - **Make it work for everyone:**
   - Make a drop cap with CSS. A letter in its own element can break the first word for screen readers. The demo does this.
   - Let two columns become one when the text grows. WCAG 2.2, Resize Text (1.4.4) and Reflow (1.4.10). The demo does this.
-- **Lowest text contrast in this demo:** 5.5 to 1 (rule: 4.5). Measured with nothing pressed, at 1280 and 390 px, in Chromium 158 on Windows, 29 December 2026.
+- **Lowest text contrast in this demo:** 5.5 to 1 (rule: 4.5). Measured with nothing pressed, at 1280 and 390 px, in Chromium 158 on Windows, 30 December 2026.
 - **Seen in:** The New York Times features, Medium, The Verge, Awwwards portfolios
 - **Source (origin):** [Journalism.co.uk, New York Times brings magazine experience to the web, 2013](https://www.journalism.co.uk/new-york-times-brings-magazine-experience-to-the-web/#:~:text=typography%2C%20photography%2C%20the%20sort%20of%20nice%20magazine%20lay%20out%20%E2%80%93%20to%20the%20digital%20side): "typography, photography, the sort of nice magazine lay out – to the digital side".  One example of a magazine that took its print look to the web. Quote found on 2026-12-24.
 - **About the source:** The source tells where this comes from. The advice is our opinion.
@@ -33,7 +33,7 @@ Use something else when:
 Make it work for everyone:
 - Make a drop cap with CSS. A letter in its own element can break the first word for screen readers. The demo does this.
 - Let two columns become one when the text grows. WCAG 2.2, Resize Text (1.4.4) and Reflow (1.4.10). The demo does this.
-Lowest text contrast in this demo: 5.5 to 1 (rule: 4.5). Measured with nothing pressed, at 1280 and 390 px, in Chromium 158 on Windows, 29 December 2026.
+Lowest text contrast in this demo: 5.5 to 1 (rule: 4.5). Measured with nothing pressed, at 1280 and 390 px, in Chromium 158 on Windows, 30 December 2026.
 Seen in: The New York Times features, Medium, The Verge, Awwwards portfolios
 Source: Origin, Journalism.co.uk, "New York Times brings magazine experience to the web, 2013": "typography, photography, the sort of nice magazine lay out – to the digital side". One example of a magazine that took its print look to the web. https://www.journalism.co.uk/new-york-times-brings-magazine-experience-to-the-web/ (quote found on 24 Dec 2026) The source tells where this comes from. The advice is our opinion.
 Browser support: Works in all major browsers (Baseline Widely available). Browsers support every web feature that the site found in this code.

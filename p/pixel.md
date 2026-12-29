@@ -13,7 +13,7 @@ Chunky square pixels, limited palettes, pixel fonts and stepped button edges, li
   - You want old computer windows: [Retro / Y2K / pixel](retro.md)
 - **Make it work for everyone:**
   - Say the number of lives in text too. Small hearts alone say nothing to screen readers. WCAG 2.2, Non-text Content (1.1.1). The demo does this.
-- **Lowest text contrast in this demo:** 5.3 to 1 (rule: 4.5). Measured with nothing pressed, at 1280 and 390 px, in Chromium 158 on Windows, 29 December 2026.
+- **Lowest text contrast in this demo:** 5.3 to 1 (rule: 4.5). Measured with nothing pressed, at 1280 and 390 px, in Chromium 158 on Windows, 30 December 2026.
 - **Seen in:** Stardew Valley, Undertale, Shovel Knight, Dead Cells
 - **Source (origin):** [The History of the Web, Pixel Art Finds Its Home on the Web](https://thehistoryoftheweb.com/pixel-art-sites/#:~:text=they%20coined%20the%20phrase): "they coined the phrase “Pixel Art” to describe it".  "They" are Adele Goldberg and Robert Flegal, in 1982. Quote found on 2026-12-24.
 - **About the source:** The source tells where this comes from. The advice is our opinion.
@@ -31,7 +31,7 @@ Use something else when:
 - You want old computer windows: Retro / Y2K / pixel
 Make it work for everyone:
 - Say the number of lives in text too. Small hearts alone say nothing to screen readers. WCAG 2.2, Non-text Content (1.1.1). The demo does this.
-Lowest text contrast in this demo: 5.3 to 1 (rule: 4.5). Measured with nothing pressed, at 1280 and 390 px, in Chromium 158 on Windows, 29 December 2026.
+Lowest text contrast in this demo: 5.3 to 1 (rule: 4.5). Measured with nothing pressed, at 1280 and 390 px, in Chromium 158 on Windows, 30 December 2026.
 Seen in: Stardew Valley, Undertale, Shovel Knight, Dead Cells
 Source: Origin, The History of the Web, "Pixel Art Finds Its Home on the Web": "they coined the phrase “Pixel Art” to describe it". "They" are Adele Goldberg and Robert Flegal, in 1982. https://thehistoryoftheweb.com/pixel-art-sites/ (quote found on 24 Dec 2026) The source tells where this comes from. The advice is our opinion.
 Browser support: Works in all major browsers (Baseline Widely available). Browsers support every web feature that the site found in this code.

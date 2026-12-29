@@ -13,7 +13,7 @@ Microsoft's design system: soft tinted backgrounds, light cards, a blue accent b
   - The app runs on Android: [Material Design](material.md)
 - **Make it work for everyone:**
   - The accent bar shows the selected item only to people who see it. Add aria-current. WCAG 2.2, Name, Role, Value (4.1.2). The demo does this.
-- **Lowest text contrast in this demo:** 5.5 to 1 (rule: 4.5). Measured with nothing pressed, at 1280 and 390 px, in Chromium 158 on Windows, 29 December 2026.
+- **Lowest text contrast in this demo:** 5.5 to 1 (rule: 4.5). Measured with nothing pressed, at 1280 and 390 px, in Chromium 158 on Windows, 30 December 2026.
 - **Seen in:** Windows 11 Settings, Microsoft 365, Teams
 - **Source (platform guide):** [Microsoft, Materials used in Windows apps](https://learn.microsoft.com/en-us/windows/apps/design/signature-experiences/materials#:~:text=Mica%20surfaces%20are%20subtly%20tinted%20with%20the): "Mica surfaces are subtly tinted with the user's desktop background color". It backs: "soft tinted backgrounds". Quote found on 2026-12-24.
 - **Browser support:** accent-color is not in every major browser yet (web-features). Keep a fallback.
@@ -30,7 +30,7 @@ Use something else when:
 - The app runs on Android: Material Design
 Make it work for everyone:
 - The accent bar shows the selected item only to people who see it. Add aria-current. WCAG 2.2, Name, Role, Value (4.1.2). The demo does this.
-Lowest text contrast in this demo: 5.5 to 1 (rule: 4.5). Measured with nothing pressed, at 1280 and 390 px, in Chromium 158 on Windows, 29 December 2026.
+Lowest text contrast in this demo: 5.5 to 1 (rule: 4.5). Measured with nothing pressed, at 1280 and 390 px, in Chromium 158 on Windows, 30 December 2026.
 Seen in: Windows 11 Settings, Microsoft 365, Teams
 Source: Platform guide, Microsoft, "Materials used in Windows apps": "Mica surfaces are subtly tinted with the user's desktop background color". It backs: "soft tinted backgrounds". https://learn.microsoft.com/en-us/windows/apps/design/signature-experiences/materials (quote found on 24 Dec 2026)
 Browser support: accent-color is not in every major browser yet (web-features). Keep a fallback.

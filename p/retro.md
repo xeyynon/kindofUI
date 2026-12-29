@@ -13,7 +13,7 @@ Nostalgic computer looks: beveled grey windows, pixel fonts, blue title bars, ch
   - You want pink sunsets and mall music: [Vaporwave](vaporwave.md)
 - **Make it work for everyone:**
   - The blocks of the progress bar say nothing to screen readers. Add role="progressbar" and a value. WCAG 2.2, Name, Role, Value (4.1.2). The demo does this.
-- **Lowest text contrast in this demo:** 11.5 to 1 (rule: 4.5). Measured with nothing pressed, at 1280 and 390 px, in Chromium 158 on Windows, 29 December 2026.
+- **Lowest text contrast in this demo:** 11.5 to 1 (rule: 4.5). Measured with nothing pressed, at 1280 and 390 px, in Chromium 158 on Windows, 30 December 2026.
 - **Seen in:** Poolsuite FM, retro game sites, Gen Z fashion brands
 - **Source (origin):** [Microsoft, The Old New Thing, The evolution of mascara in Windows UI](https://devblogs.microsoft.com/oldnewthing/20040728-00/?p=38313#:~:text=Come%20Windows%2095%2C%20even%20more%20of%20the%20system%20had%20a%203D%20look): "Come Windows 95, even more of the system had a 3D look." It backs: "beveled grey windows". Quote found on 2026-12-24.
 - **About the source:** The source tells where this comes from. The advice is our opinion.
@@ -31,7 +31,7 @@ Use something else when:
 - You want pink sunsets and mall music: Vaporwave
 Make it work for everyone:
 - The blocks of the progress bar say nothing to screen readers. Add role="progressbar" and a value. WCAG 2.2, Name, Role, Value (4.1.2). The demo does this.
-Lowest text contrast in this demo: 11.5 to 1 (rule: 4.5). Measured with nothing pressed, at 1280 and 390 px, in Chromium 158 on Windows, 29 December 2026.
+Lowest text contrast in this demo: 11.5 to 1 (rule: 4.5). Measured with nothing pressed, at 1280 and 390 px, in Chromium 158 on Windows, 30 December 2026.
 Seen in: Poolsuite FM, retro game sites, Gen Z fashion brands
 Source: Origin, Microsoft, The Old New Thing, "The evolution of mascara in Windows UI": "Come Windows 95, even more of the system had a 3D look." It backs: "beveled grey windows". https://devblogs.microsoft.com/oldnewthing/20040728-00/?p=38313 (quote found on 24 Dec 2026) The source tells where this comes from. The advice is our opinion.
 Browser support: Works in all major browsers (Baseline Widely available). Browsers support every web feature that the site found in this code.

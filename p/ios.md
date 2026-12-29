@@ -14,7 +14,7 @@ Apple's Human Interface Guidelines: large titles, grouped rounded lists, colored
 - **Make it work for everyone:**
   - Give each green switch the name of its row, such as "Airplane Mode". WCAG 2.2, Name, Role, Value (4.1.2). The demo does this.
   - Follow the text size that people choose on their phone.
-- **Lowest text contrast in this demo:** 4.5 to 1 (rule: 4.5). Measured with nothing pressed, at 1280 and 390 px, in Chromium 158 on Windows, 29 December 2026.
+- **Lowest text contrast in this demo:** 4.5 to 1 (rule: 4.5). Measured with nothing pressed, at 1280 and 390 px, in Chromium 158 on Windows, 30 December 2026.
 - **Seen in:** iPhone Settings, Apple's own apps, most native iOS apps
 - **Use it in a real product:** [Voyager](https://vger.app/settings/appearance). On an iPhone or a computer, press a switch. Checked on 2026-12-24.
 - **Source (platform guide):** [Apple, Lists and tables](https://developer.apple.com/design/human-interface-guidelines/lists-and-tables): "the grouped style uses headers, footers, and additional space to separate groups of data". It backs: "grouped rounded lists". Quote found on 2026-12-24.
@@ -33,7 +33,7 @@ Use something else when:
 Make it work for everyone:
 - Give each green switch the name of its row, such as "Airplane Mode". WCAG 2.2, Name, Role, Value (4.1.2). The demo does this.
 - Follow the text size that people choose on their phone.
-Lowest text contrast in this demo: 4.5 to 1 (rule: 4.5). Measured with nothing pressed, at 1280 and 390 px, in Chromium 158 on Windows, 29 December 2026.
+Lowest text contrast in this demo: 4.5 to 1 (rule: 4.5). Measured with nothing pressed, at 1280 and 390 px, in Chromium 158 on Windows, 30 December 2026.
 Seen in: iPhone Settings, Apple's own apps, most native iOS apps
 Source: Platform guide, Apple, "Lists and tables": "the grouped style uses headers, footers, and additional space to separate groups of data". It backs: "grouped rounded lists". https://developer.apple.com/design/human-interface-guidelines/lists-and-tables (quote found on 24 Dec 2026)
 Browser support: Works in all major browsers (Baseline Widely available). Browsers support every web feature that the site found in this code.

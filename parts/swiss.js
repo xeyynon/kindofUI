@@ -8,7 +8,7 @@ const html = `
     <div class="red"></div>
     <h4 lang="de">Form<br>folgt<br>Funktion.</h4>
     <span class="circ"></span>
-    <div class="small" lang="de">Kunstgewerbe­museum. Ausstellung vom 4. bis 28. November. Täglich geöffnet 10 to 18 Uhr. Eintritt frei.</div>
+    <div class="small" lang="de">Kunstgewerbe­museum. Ausstellung vom 4. bis 28. November. Täglich geöffnet 10 bis 18 Uhr. Eintritt frei.</div>
   </div>
 `;
 
