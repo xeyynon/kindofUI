@@ -97,7 +97,7 @@
 @supports not ((backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px))){
   .s-glass .card{background:rgba(255,255,255,.3)}
   .s-lg .gl{background:rgba(255,255,255,.28)}
-  .s-sp .win,.s-sp .orn{background:rgba(235,235,245,.72);color:#1d1b20;text-shadow:none}
+  .s-sp .win,.s-sp .orn{background:rgba(235,235,245,.72)}
   .s-dock .mb{background:rgba(255,255,255,.6)}
   .s-dock .dk{background:rgba(255,255,255,.5)}
 }

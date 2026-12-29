@@ -101,9 +101,9 @@ body{margin:0;background:var(--k-bg);color:var(--k-fg);font:400 16px/1.6 Figtree
 .s-sp, .s-sp *, .s-sp *::before, .s-sp *::after { box-sizing: border-box; }
 .s-sp { position: relative; height: 290px; border-bottom: 1px solid transparent; overflow: hidden auto; overflow-wrap: break-word; font: 15px/1.55 system-ui, sans-serif; color: #1f2430; color-scheme: light; }
 .s-sp button { font: inherit; cursor: pointer; }
-.s-sp { background: linear-gradient(#cfd9df 0,#b4c2cc 58%,#8d7b6a 58%,#6f604f); display: grid; place-items: center; color: #fff; }
+.s-sp { background: linear-gradient(#cfd9df 0,#b4c2cc 58%,#8d7b6a 58%,#6f604f); display: grid; place-items: center; color: #1d1b20; }
 .s-sp::before { content: ""; position: absolute; left: 8%; top: 12%; width: 70px; height: 90px; background: #e9eef2; border: 6px solid #a0aeb8; opacity: .7; filter: blur(1.5px); }
-.s-sp .win { width: min(60%,220px); margin-left: 40px; padding: 14px; border-radius: 24px; background: rgba(235,235,245,.3); backdrop-filter: blur(20px) saturate(160%); -webkit-backdrop-filter: blur(20px) saturate(160%); border: 1px solid rgba(255,255,255,.5); box-shadow: 0 30px 50px rgba(0,0,0,.25); display: grid; gap: 10px; position: relative; font-size: 13px; text-shadow: 0 1px 2px rgba(0,0,0,.2); }
+.s-sp .win { width: min(60%,220px); margin-left: 40px; padding: 14px; border-radius: 24px; background: rgba(235,235,245,.3); backdrop-filter: blur(20px) saturate(160%); -webkit-backdrop-filter: blur(20px) saturate(160%); border: 1px solid rgba(255,255,255,.5); box-shadow: 0 30px 50px rgba(0,0,0,.25); display: grid; gap: 10px; position: relative; font-size: 13px; }
 .s-sp .orn { position: absolute; left: -46px; top: 50%; transform: translateY(-50%); display: grid; gap: 6px; padding: 6px; border-radius: 22px; background: rgba(235,235,245,.3); backdrop-filter: blur(20px); -webkit-backdrop-filter: blur(20px); border: 1px solid rgba(255,255,255,.5); }
 .s-sp .orn i { font-style: normal; width: 28px; height: 28px; display: grid; place-items: center; border-radius: 50%; font-size: 13px; }
 .s-sp .orn i.on { background: rgba(255,255,255,.4); }
@@ -111,7 +111,7 @@ body{margin:0;background:var(--k-bg);color:var(--k-fg);font:400 16px/1.6 Figtree
 .s-sp .ph3 i { aspect-ratio: 4/3; border-radius: 10px; max-width: 100%; }
 .s-sp .grab { position: absolute; bottom: -14px; left: 50%; width: 56px; height: 5px; margin-left: -28px; border-radius: 3px; background: rgba(255,255,255,.8); }
 @supports not ((backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px))) {
-  .s-sp .win,.s-sp .orn { background: rgba(235,235,245,.72); color: #1d1b20; text-shadow: none; }
+  .s-sp .win,.s-sp .orn { background: rgba(235,235,245,.72); }
 }
 </style>
 <style>
@@ -156,7 +156,7 @@ body{margin:0;background:var(--k-bg);color:var(--k-fg);font:400 16px/1.6 Figtree
 <div><dt>Watch out</dt><dd>Flat screens, where depth effects only add blur.</dd></div>
 <div><dt>Use something else when</dt><dd><ul><li>The app runs on a flat screen, over photos: <a href="/patterns/glass">Glassmorphism</a></li><li>People write and fill in forms on a computer: <a href="/patterns/fluent">Fluent (Windows style)</a></li></ul></dd></div>
 <div><dt>Make it work for everyone</dt><dd><ul><li>Let people do each task without a large move of the head or the arms.</li></ul></dd></div>
-<div><dt>Lowest text contrast in this demo</dt><dd>1.4 to 1 (rule: 4.5). This text is under the rule: &quot;Photos&quot; (1.4 to 1).</dd></div>
+<div><dt>Lowest text contrast in this demo</dt><dd>11.6 to 1 (rule: 4.5).</dd></div>
 <div><dt>Seen in</dt><dd>Apple visionOS, Meta Quest apps.</dd></div>
 <div><dt>Source</dt><dd>Platform guide, <a href="https://developer.apple.com/design/human-interface-guidelines/ornaments">Apple, Ornaments</a>: “An ornament floats in a plane that’s parallel to its associated window and slightly in front of it”. It backs: “side &quot;ornaments&quot; for tabs”. Quote found on 24 Dec 2026.</dd></div>
 <div><dt>Browser support</dt><dd>backdrop-filter (since Sep 2024) is fine in current major browsers but not older ones (Baseline Newly available).</dd></div>
@@ -172,7 +172,7 @@ Use something else when:
 - People write and fill in forms on a computer: Fluent (Windows style)
 Make it work for everyone:
 - Let people do each task without a large move of the head or the arms.
-Lowest text contrast in this demo: 1.4 to 1 (rule: 4.5). This text is under the rule: &quot;Photos&quot; (1.4 to 1). Measured with nothing pressed, at 1280 and 390 px, in Chromium 158 on Windows, 30 December 2026.
+Lowest text contrast in this demo: 11.6 to 1 (rule: 4.5). Measured with nothing pressed, at 1280 and 390 px, in Chromium 158 on Windows, 30 December 2026.
 Seen in: Apple visionOS, Meta Quest apps
 Source: Platform guide, Apple, &quot;Ornaments&quot;: &quot;An ornament floats in a plane that’s parallel to its associated window and slightly in front of it&quot;. It backs: &quot;side &quot;ornaments&quot; for tabs&quot;. https://developer.apple.com/design/human-interface-guidelines/ornaments (quote found on 24 Dec 2026)
 Browser support: backdrop-filter (since Sep 2024) is fine in current major browsers but not older ones (Baseline Newly available).
@@ -197,9 +197,9 @@ Use the kindofui reference code below for the look and behaviour. Adapt it to my
 .s-sp, .s-sp *, .s-sp *::before, .s-sp *::after { box-sizing: border-box; }
 .s-sp { position: relative; height: 290px; border-bottom: 1px solid transparent; overflow: hidden auto; overflow-wrap: break-word; font: 15px/1.55 system-ui, sans-serif; color: #1f2430; color-scheme: light; }
 .s-sp button { font: inherit; cursor: pointer; }
-.s-sp { background: linear-gradient(#cfd9df 0,#b4c2cc 58%,#8d7b6a 58%,#6f604f); display: grid; place-items: center; color: #fff; }
+.s-sp { background: linear-gradient(#cfd9df 0,#b4c2cc 58%,#8d7b6a 58%,#6f604f); display: grid; place-items: center; color: #1d1b20; }
 .s-sp::before { content: &quot;&quot;; position: absolute; left: 8%; top: 12%; width: 70px; height: 90px; background: #e9eef2; border: 6px solid #a0aeb8; opacity: .7; filter: blur(1.5px); }
-.s-sp .win { width: min(60%,220px); margin-left: 40px; padding: 14px; border-radius: 24px; background: rgba(235,235,245,.3); backdrop-filter: blur(20px) saturate(160%); -webkit-backdrop-filter: blur(20px) saturate(160%); border: 1px solid rgba(255,255,255,.5); box-shadow: 0 30px 50px rgba(0,0,0,.25); display: grid; gap: 10px; position: relative; font-size: 13px; text-shadow: 0 1px 2px rgba(0,0,0,.2); }
+.s-sp .win { width: min(60%,220px); margin-left: 40px; padding: 14px; border-radius: 24px; background: rgba(235,235,245,.3); backdrop-filter: blur(20px) saturate(160%); -webkit-backdrop-filter: blur(20px) saturate(160%); border: 1px solid rgba(255,255,255,.5); box-shadow: 0 30px 50px rgba(0,0,0,.25); display: grid; gap: 10px; position: relative; font-size: 13px; }
 .s-sp .orn { position: absolute; left: -46px; top: 50%; transform: translateY(-50%); display: grid; gap: 6px; padding: 6px; border-radius: 22px; background: rgba(235,235,245,.3); backdrop-filter: blur(20px); -webkit-backdrop-filter: blur(20px); border: 1px solid rgba(255,255,255,.5); }
 .s-sp .orn i { font-style: normal; width: 28px; height: 28px; display: grid; place-items: center; border-radius: 50%; font-size: 13px; }
 .s-sp .orn i.on { background: rgba(255,255,255,.4); }
@@ -207,7 +207,7 @@ Use the kindofui reference code below for the look and behaviour. Adapt it to my
 .s-sp .ph3 i { aspect-ratio: 4/3; border-radius: 10px; max-width: 100%; }
 .s-sp .grab { position: absolute; bottom: -14px; left: 50%; width: 56px; height: 5px; margin-left: -28px; border-radius: 3px; background: rgba(255,255,255,.8); }
 @supports not ((backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px))) {
-  .s-sp .win,.s-sp .orn { background: rgba(235,235,245,.72); color: #1d1b20; text-shadow: none; }
+  .s-sp .win,.s-sp .orn { background: rgba(235,235,245,.72); }
 }</code></pre></div>
 </div>
 <div data-k-fw="React" hidden>
@@ -266,10 +266,10 @@ export function SpatialWindow({ title, tools = [], tool, onToolChange, toolsLabe
 <div class="k-code"><div class="k-ch"><h3>spatial.css</h3><button type="button" class="k-btn" data-k-copy aria-label="Copy spatial.css">Copy</button></div><pre tabindex="0" role="region" aria-label="spatial.css"><code>/* Spatial UI, from kindofui: https://kindofui.suryapratik.dev/patterns/spatial
    SPDX-License-Identifier: MIT-0 */
 .kui-spatial, .kui-spatial *, .kui-spatial *::before, .kui-spatial *::after { box-sizing: border-box; }
-.kui-spatial { position: relative; overflow-wrap: break-word; font: 15px/1.55 system-ui, sans-serif; color-scheme: light; display: grid; color: #fff; }
+.kui-spatial { position: relative; overflow-wrap: break-word; font: 15px/1.55 system-ui, sans-serif; color-scheme: light; display: grid; color: #1d1b20; }
 .kui-spatial button { font: inherit; cursor: pointer; }
 .kui-spatial::before { position: absolute; left: 8%; top: 12%; width: 70px; height: 90px; background: #e9eef2; border: 6px solid #a0aeb8; opacity: .7; filter: blur(1.5px); content: none; }
-.kui-spatial.win { padding: 14px; border-radius: 24px; background: rgba(235,235,245,.3); backdrop-filter: blur(20px) saturate(160%); -webkit-backdrop-filter: blur(20px) saturate(160%); border: 1px solid rgba(255,255,255,.5); box-shadow: 0 30px 50px rgba(0,0,0,.25); display: grid; gap: 10px; position: relative; font-size: 13px; text-shadow: 0 1px 2px rgba(0,0,0,.2); margin-left: 0; }
+.kui-spatial.win { padding: 14px; border-radius: 24px; background: rgba(235,235,245,.3); backdrop-filter: blur(20px) saturate(160%); -webkit-backdrop-filter: blur(20px) saturate(160%); border: 1px solid rgba(255,255,255,.5); box-shadow: 0 30px 50px rgba(0,0,0,.25); display: grid; gap: 10px; position: relative; font-size: 13px; margin-left: 0; }
 .kui-spatial .orn { position: absolute; left: -46px; top: 50%; transform: translateY(-50%); display: grid; gap: 6px; padding: 6px; border-radius: 22px; background: rgba(235,235,245,.3); backdrop-filter: blur(20px); -webkit-backdrop-filter: blur(20px); border: 1px solid rgba(255,255,255,.5); }
 .kui-spatial .orn i { font-style: normal; width: 28px; height: 28px; display: grid; place-items: center; border-radius: 50%; font-size: 13px; }
 .kui-spatial .orn i.on { background: rgba(255,255,255,.4); }
@@ -277,7 +277,7 @@ export function SpatialWindow({ title, tools = [], tool, onToolChange, toolsLabe
 .kui-spatial .ph3 i { aspect-ratio: 4/3; border-radius: 10px; max-width: 100%; }
 .kui-spatial .grab { position: absolute; bottom: -14px; left: 50%; width: 56px; height: 5px; margin-left: -28px; border-radius: 3px; background: rgba(255,255,255,.8); }
 @supports not ((backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px))) {
-  .kui-spatial.win, .kui-spatial .orn { background: rgba(235,235,245,.72); color: #1d1b20; text-shadow: none; }
+  .kui-spatial.win, .kui-spatial .orn { background: rgba(235,235,245,.72); }
 }
 .kui-spatial.win.tools { margin-left: 46px; }
 .kui-spatial .orn button { padding: 0; border: 0; border-radius: 50%; background: none; color: inherit; }

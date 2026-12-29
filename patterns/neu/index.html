@@ -108,7 +108,7 @@ body{margin:0;background:var(--k-bg);color:var(--k-fg);font:400 16px/1.6 Figtree
 .s-neu .knob div { width: 76px; height: 76px; border-radius: 50%; box-shadow: inset 6px 6px 12px #c3c9d3,inset -6px -6px 12px #fff; display: grid; place-items: center; font: 700 18px var(--body); }
 .s-neu .col { display: grid; gap: 14px; }
 .s-neu .nb { border: 0; background: #e2e7ee; color: #5e6878; min-width: 110px; min-height: 40px; border-radius: 12px; box-shadow: 6px 6px 12px #c3c9d3,-6px -6px 12px #fff; font-weight: 600; }
-.s-neu .nb[aria-pressed="true"] { box-shadow: inset 5px 5px 10px #c3c9d3,inset -5px -5px 10px #fff; color: #1a62d3; }
+.s-neu .nb[aria-pressed="true"] { box-shadow: inset 5px 5px 10px #c3c9d3,inset -5px -5px 10px #fff; color: #1557bd; }
 
 </style>
 <style>
@@ -161,7 +161,7 @@ body{margin:0;background:var(--k-bg);color:var(--k-fg);font:400 16px/1.6 Figtree
 <div><dt>Use something else when</dt><dd><ul><li>It is a real product with many controls: <a href="/patterns/flat">Flat design</a></li><li>You want soft, friendly shapes for children: <a href="/patterns/clay">Claymorphism</a></li></ul></dd></div>
 <div><dt>Compared side by side</dt><dd><a href="/guides/neumorphism-or-claymorphism">Neumorphism or claymorphism?</a>, <a href="/guides/glassmorphism-or-neumorphism">Glassmorphism or neumorphism?</a></dd></div>
 <div><dt>Make it work for everyone</dt><dd><ul><li>Give each control an edge with a contrast of at least 3:1. The soft shadows here are too pale. WCAG 2.2, Non-text Contrast (1.4.11). The demo does not do this yet.</li><li>Show a pressed button with a color or an icon too, because the shadow is hard to see. The demo does this.</li></ul></dd></div>
-<div><dt>Lowest text contrast in this demo</dt><dd>4.4 to 1 (rule: 4.5). This text is under the rule: &quot;Bass boost&quot; (4.4 to 1).</dd></div>
+<div><dt>Lowest text contrast in this demo</dt><dd>4.5 to 1 (rule: 4.5).</dd></div>
 <div><dt>Seen in</dt><dd>Dribbble concepts, smart-home and calculator apps.</dd></div>
 <div><dt>Source</dt><dd>Standard, <a href="https://www.w3.org/WAI/WCAG22/Understanding/non-text-contrast.html#:~:text=have%20a%20contrast%20ratio%20of%20at%20least%203%3A1%20against%20adjacent%20color(s)">W3C, Understanding WCAG 2.2: Non-text Contrast</a>: “have a contrast ratio of at least 3:1 against adjacent color(s)”. It backs this warning: “Real products, where low contrast fails accessibility”. The rule is about controls in general. It does not name this style. Quote found on 24 Dec 2026.</dd></div>
 <div><dt>Browser support</dt><dd>Works in all major browsers (Baseline Widely available). Browsers support every web feature that the site found in this code.</dd></div>
@@ -178,7 +178,7 @@ Use something else when:
 Make it work for everyone:
 - Give each control an edge with a contrast of at least 3:1. The soft shadows here are too pale. WCAG 2.2, Non-text Contrast (1.4.11). The demo does not do this yet.
 - Show a pressed button with a color or an icon too, because the shadow is hard to see. The demo does this.
-Lowest text contrast in this demo: 4.4 to 1 (rule: 4.5). This text is under the rule: &quot;Bass boost&quot; (4.4 to 1). Measured with nothing pressed, at 1280 and 390 px, in Chromium 158 on Windows, 30 December 2026.
+Lowest text contrast in this demo: 4.5 to 1 (rule: 4.5). Measured with nothing pressed, at 1280 and 390 px, in Chromium 158 on Windows, 30 December 2026.
 Seen in: Dribbble concepts, smart-home and calculator apps
 Source: Standard, W3C, &quot;Understanding WCAG 2.2: Non-text Contrast&quot;: &quot;have a contrast ratio of at least 3:1 against adjacent color(s)&quot;. It backs this warning: &quot;Real products, where low contrast fails accessibility&quot;. The rule is about controls in general. It does not name this style. https://www.w3.org/WAI/WCAG22/Understanding/non-text-contrast.html (quote found on 24 Dec 2026)
 Browser support: Works in all major browsers (Baseline Widely available). Browsers support every web feature that the site found in this code.
@@ -217,7 +217,7 @@ Use the kindofui reference code below for the look and behaviour. Adapt it to my
 .s-neu .knob div { width: 76px; height: 76px; border-radius: 50%; box-shadow: inset 6px 6px 12px #c3c9d3,inset -6px -6px 12px #fff; display: grid; place-items: center; font: 700 18px var(--body); }
 .s-neu .col { display: grid; gap: 14px; }
 .s-neu .nb { border: 0; background: #e2e7ee; color: #5e6878; min-width: 110px; min-height: 40px; border-radius: 12px; box-shadow: 6px 6px 12px #c3c9d3,-6px -6px 12px #fff; font-weight: 600; }
-.s-neu .nb[aria-pressed=&quot;true&quot;] { box-shadow: inset 5px 5px 10px #c3c9d3,inset -5px -5px 10px #fff; color: #1a62d3; }</code></pre></div>
+.s-neu .nb[aria-pressed=&quot;true&quot;] { box-shadow: inset 5px 5px 10px #c3c9d3,inset -5px -5px 10px #fff; color: #1557bd; }</code></pre></div>
 <div class="k-code"><div class="k-ch"><h3>JavaScript</h3><button type="button" class="k-btn" data-k-copy aria-label="Copy JavaScript">Copy</button></div><pre tabindex="0" role="region" aria-label="JavaScript"><code>document.querySelectorAll('.s-neu:not([data-started])').forEach(demo =&gt; {
   demo.dataset.started = '';
   const $ = (s, r = demo) =&gt; r.querySelector(s), $$ = (s, r = demo) =&gt; [...r.querySelectorAll(s)];
@@ -287,7 +287,7 @@ export function SoftDial({ value, label }: { value: number; label: string }) {
 .kui-neu .knob div { width: 76px; height: 76px; border-radius: 50%; box-shadow: inset 6px 6px 12px #c3c9d3,inset -6px -6px 12px #fff; display: grid; place-items: center; font: 700 18px var(--body); }
 .kui-neu .col { display: grid; gap: 14px; }
 .kui-neu .nb { border: 0; background: #e2e7ee; color: #5e6878; min-width: 110px; min-height: 40px; border-radius: 12px; box-shadow: 6px 6px 12px #c3c9d3,-6px -6px 12px #fff; font-weight: 600; }
-.kui-neu .nb[aria-pressed=&quot;true&quot;] { box-shadow: inset 5px 5px 10px #c3c9d3,inset -5px -5px 10px #fff; color: #1a62d3; }
+.kui-neu .nb[aria-pressed=&quot;true&quot;] { box-shadow: inset 5px 5px 10px #c3c9d3,inset -5px -5px 10px #fff; color: #1557bd; }
 .kui-neu .nb:focus-visible { outline: 2px solid #1a62d3; outline-offset: 3px; }</code></pre></div>
 <p>This is a React 19 component with TypeScript types. It uses only React and plain CSS. The files are yours, so you can change them.</p>
 </div>

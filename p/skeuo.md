@@ -13,7 +13,7 @@ Digital objects copy real materials: leather, wood, paper, brushed metal. The sw
   - You want soft shapes, with no leather or wood: [Claymorphism](clay.md)
 - **Make it work for everyone:**
   - Build a drawn switch as a real button with a name and a state. WCAG 2.2, Name, Role, Value (4.1.2). The demo does this.
-- **Lowest text contrast in this demo:** 4 to 1 (rule: 4.5). This text is under the rule: "Wi‑Fi" (4 to 1). Measured with nothing pressed, at 1280 and 390 px, in Chromium 158 on Windows, 30 December 2026.
+- **Lowest text contrast in this demo:** 4.7 to 1 (rule: 4.5). Measured with nothing pressed, at 1280 and 390 px, in Chromium 158 on Windows, 30 December 2026.
 - **Seen in:** iOS 1 to 6, old Notes and Calendar apps, audio plugins
 - **Use it in a real product:** [Webamp](https://webamp.org/). Press Play, then drag the volume bar. Checked on 2026-12-24.
 - **Source (expert advice):** [Nielsen Norman Group, Skeuomorphism](https://www.nngroup.com/articles/skeuomorphism/#:~:text=these%20detailed%20skeuomorphic%20designs%20began%20to%20feel%20outdated%20and%20cumbersome): "these detailed skeuomorphic designs began to feel outdated and cumbersome". It backs this warning: "it dates quickly and adds noise". Quote found on 2026-12-24.
@@ -31,7 +31,7 @@ Use something else when:
 - You want soft shapes, with no leather or wood: Claymorphism
 Make it work for everyone:
 - Build a drawn switch as a real button with a name and a state. WCAG 2.2, Name, Role, Value (4.1.2). The demo does this.
-Lowest text contrast in this demo: 4 to 1 (rule: 4.5). This text is under the rule: "Wi‑Fi" (4 to 1). Measured with nothing pressed, at 1280 and 390 px, in Chromium 158 on Windows, 30 December 2026.
+Lowest text contrast in this demo: 4.7 to 1 (rule: 4.5). Measured with nothing pressed, at 1280 and 390 px, in Chromium 158 on Windows, 30 December 2026.
 Seen in: iOS 1 to 6, old Notes and Calendar apps, audio plugins
 Source: Expert advice, Nielsen Norman Group, "Skeuomorphism": "these detailed skeuomorphic designs began to feel outdated and cumbersome". It backs this warning: "it dates quickly and adds noise". https://www.nngroup.com/articles/skeuomorphism/ (quote found on 24 Dec 2026)
 Browser support: Works in all major browsers (Baseline Widely available). Browsers support every web feature that the site found in this code.
@@ -81,7 +81,7 @@ Copy and adapt the code. Most of the CSS applies only to this demo. Your page sh
 .s-skeu .sw::after { content: ""; position: absolute; top: 2px; left: 2px; width: 30px; height: 30px; border-radius: 50%; background: radial-gradient(circle at 35% 30%,#fff,#c9ccd1 55%,#8e939b); box-shadow: 0 2px 4px rgba(0,0,0,.5); transition: left .2s; }
 .s-skeu .sw[aria-pressed="true"] { background: linear-gradient(#2f7d32,#5cbf60); }
 .s-skeu .sw[aria-pressed="true"]::after { left: 40px; }
-.s-skeu label { color: #f3e2c7; font: 600 11px Georgia,serif; display: grid; gap: 6px; justify-items: center; text-shadow: 0 1px 1px #000; }
+.s-skeu label { color: #fff6e6; font: 600 11px Georgia,serif; display: grid; gap: 6px; justify-items: center; text-shadow: 0 1px 1px #000; }
 /* people who ask for less motion get none */
 @media (prefers-reduced-motion:reduce) {
   .s-skeu, .s-skeu *, .s-skeu *::before, .s-skeu *::after { animation: none !important; transition: none !important; }

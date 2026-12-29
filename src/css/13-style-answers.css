@@ -44,7 +44,6 @@
 .s-neon .say{margin:0}
 .s-neon .say:empty{position:absolute}
 .s-neon .say:not(:empty){font:600 13px/1.4 var(--body);color:#e8fdff;background:#08000f;padding:4px 10px}
-.s-neon.in2 button{background:#08000f}
 .s-neon.in2 .sun{transform:translateY(56px)}
 .s-neon.in2 .floor{animation:neon-road 1.2s linear infinite}
 @keyframes neon-road{to{background-position:0 30px}}

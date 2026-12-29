@@ -30,7 +30,7 @@ const css = `
 .s-skeu .sw::after { content: ""; position: absolute; top: 2px; left: 2px; width: 30px; height: 30px; border-radius: 50%; background: radial-gradient(circle at 35% 30%,#fff,#c9ccd1 55%,#8e939b); box-shadow: 0 2px 4px rgba(0,0,0,.5); transition: left .2s; }
 .s-skeu .sw[aria-pressed="true"] { background: linear-gradient(#2f7d32,#5cbf60); }
 .s-skeu .sw[aria-pressed="true"]::after { left: 40px; }
-.s-skeu label { color: #f3e2c7; font: 600 11px Georgia,serif; display: grid; gap: 6px; justify-items: center; text-shadow: 0 1px 1px #000; }
+.s-skeu label { color: #fff6e6; font: 600 11px Georgia,serif; display: grid; gap: 6px; justify-items: center; text-shadow: 0 1px 1px #000; }
 /* people who ask for less motion get none */
 @media (prefers-reduced-motion:reduce) {
   .s-skeu, .s-skeu *, .s-skeu *::before, .s-skeu *::after { animation: none !important; transition: none !important; }

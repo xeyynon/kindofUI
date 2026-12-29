@@ -11,12 +11,12 @@
 .kui-hud.pan > span { display: flex; justify-content: space-between; gap: 6px; }
 .kui-hud .mt { height: 6px; border: 1px solid rgba(95,245,255,.5); }
 .kui-hud .mt i { display: block; height: 100%; width: 72%; background: #5ff5ff; }
-.kui-hud .warn { color: #ffb547; animation: kui-hud-blink 1s steps(2) infinite; }
+.kui-hud .warn { color: #ffb547; animation: kui-hud-hud-warn 1s steps(1) infinite; }
 @media (prefers-reduced-motion:reduce) {
   .kui-hud.rad::before, .kui-hud .warn { animation: none; }
 }
 @keyframes kui-hud-spin { to{transform:rotate(1turn)} }
-@keyframes kui-hud-blink { 50%{opacity:.25} }
+@keyframes kui-hud-hud-warn { 50%{opacity:.75} }
 @media (prefers-reduced-motion: reduce) {
   .kui-hud.rad::before, .kui-hud .warn { animation: none; }
 }

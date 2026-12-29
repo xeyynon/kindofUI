@@ -13,7 +13,7 @@ Floating glass windows placed in a real room, with side "ornaments" for tabs and
   - People write and fill in forms on a computer: [Fluent (Windows style)](fluent.md)
 - **Make it work for everyone:**
   - Let people do each task without a large move of the head or the arms.
-- **Lowest text contrast in this demo:** 1.4 to 1 (rule: 4.5). This text is under the rule: "Photos" (1.4 to 1). Measured with nothing pressed, at 1280 and 390 px, in Chromium 158 on Windows, 30 December 2026.
+- **Lowest text contrast in this demo:** 11.6 to 1 (rule: 4.5). Measured with nothing pressed, at 1280 and 390 px, in Chromium 158 on Windows, 30 December 2026.
 - **Seen in:** Apple visionOS, Meta Quest apps
 - **Source (platform guide):** [Apple, Ornaments](https://developer.apple.com/design/human-interface-guidelines/ornaments): "An ornament floats in a plane that’s parallel to its associated window and slightly in front of it". It backs: "side "ornaments" for tabs". Quote found on 2026-12-24.
 - **Browser support:** backdrop-filter (since Sep 2024) is fine in current major browsers but not older ones (Baseline Newly available).
@@ -30,7 +30,7 @@ Use something else when:
 - People write and fill in forms on a computer: Fluent (Windows style)
 Make it work for everyone:
 - Let people do each task without a large move of the head or the arms.
-Lowest text contrast in this demo: 1.4 to 1 (rule: 4.5). This text is under the rule: "Photos" (1.4 to 1). Measured with nothing pressed, at 1280 and 390 px, in Chromium 158 on Windows, 30 December 2026.
+Lowest text contrast in this demo: 11.6 to 1 (rule: 4.5). Measured with nothing pressed, at 1280 and 390 px, in Chromium 158 on Windows, 30 December 2026.
 Seen in: Apple visionOS, Meta Quest apps
 Source: Platform guide, Apple, "Ornaments": "An ornament floats in a plane that’s parallel to its associated window and slightly in front of it". It backs: "side "ornaments" for tabs". https://developer.apple.com/design/human-interface-guidelines/ornaments (quote found on 24 Dec 2026)
 Browser support: backdrop-filter (since Sep 2024) is fine in current major browsers but not older ones (Baseline Newly available).
@@ -65,9 +65,9 @@ Copy and adapt the code. The CSS applies only to this demo. It does not change t
 .s-sp, .s-sp *, .s-sp *::before, .s-sp *::after { box-sizing: border-box; }
 .s-sp { position: relative; height: 290px; border-bottom: 1px solid transparent; overflow: hidden auto; overflow-wrap: break-word; font: 15px/1.55 system-ui, sans-serif; color: #1f2430; color-scheme: light; }
 .s-sp button { font: inherit; cursor: pointer; }
-.s-sp { background: linear-gradient(#cfd9df 0,#b4c2cc 58%,#8d7b6a 58%,#6f604f); display: grid; place-items: center; color: #fff; }
+.s-sp { background: linear-gradient(#cfd9df 0,#b4c2cc 58%,#8d7b6a 58%,#6f604f); display: grid; place-items: center; color: #1d1b20; }
 .s-sp::before { content: ""; position: absolute; left: 8%; top: 12%; width: 70px; height: 90px; background: #e9eef2; border: 6px solid #a0aeb8; opacity: .7; filter: blur(1.5px); }
-.s-sp .win { width: min(60%,220px); margin-left: 40px; padding: 14px; border-radius: 24px; background: rgba(235,235,245,.3); backdrop-filter: blur(20px) saturate(160%); -webkit-backdrop-filter: blur(20px) saturate(160%); border: 1px solid rgba(255,255,255,.5); box-shadow: 0 30px 50px rgba(0,0,0,.25); display: grid; gap: 10px; position: relative; font-size: 13px; text-shadow: 0 1px 2px rgba(0,0,0,.2); }
+.s-sp .win { width: min(60%,220px); margin-left: 40px; padding: 14px; border-radius: 24px; background: rgba(235,235,245,.3); backdrop-filter: blur(20px) saturate(160%); -webkit-backdrop-filter: blur(20px) saturate(160%); border: 1px solid rgba(255,255,255,.5); box-shadow: 0 30px 50px rgba(0,0,0,.25); display: grid; gap: 10px; position: relative; font-size: 13px; }
 .s-sp .orn { position: absolute; left: -46px; top: 50%; transform: translateY(-50%); display: grid; gap: 6px; padding: 6px; border-radius: 22px; background: rgba(235,235,245,.3); backdrop-filter: blur(20px); -webkit-backdrop-filter: blur(20px); border: 1px solid rgba(255,255,255,.5); }
 .s-sp .orn i { font-style: normal; width: 28px; height: 28px; display: grid; place-items: center; border-radius: 50%; font-size: 13px; }
 .s-sp .orn i.on { background: rgba(255,255,255,.4); }
@@ -75,7 +75,7 @@ Copy and adapt the code. The CSS applies only to this demo. It does not change t
 .s-sp .ph3 i { aspect-ratio: 4/3; border-radius: 10px; max-width: 100%; }
 .s-sp .grab { position: absolute; bottom: -14px; left: 50%; width: 56px; height: 5px; margin-left: -28px; border-radius: 3px; background: rgba(255,255,255,.8); }
 @supports not ((backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px))) {
-  .s-sp .win,.s-sp .orn { background: rgba(235,235,245,.72); color: #1d1b20; text-shadow: none; }
+  .s-sp .win,.s-sp .orn { background: rgba(235,235,245,.72); }
 }
 ```
 

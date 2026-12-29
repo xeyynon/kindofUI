@@ -13,7 +13,7 @@ Objects with real depth, lighting and reflections that tilt as you move.
   - The page has many small elements: [Flat design](flat.md)
 - **Make it work for everyone:**
   - Turn off the tilt for people who ask for less motion. The demo does this.
-- **Lowest text contrast in this demo:** 2.9 to 1 (rule: 4.5). This text is under the rule: "09/29" (2.9 to 1). Measured with nothing pressed, at 1280 and 390 px, in Chromium 158 on Windows, 30 December 2026.
+- **Lowest text contrast in this demo:** 4.6 to 1 (rule: 4.5). Measured with nothing pressed, at 1280 and 390 px, in Chromium 158 on Windows, 30 December 2026.
 - **Seen in:** credit card sites, Apple product pages, Spline scenes
 - **Source:** Our opinion. We found no study.
 - **Browser support:** Works in all major browsers (Baseline Widely available). Browsers support every web feature that the site found in this code.
@@ -30,7 +30,7 @@ Use something else when:
 - The page has many small elements: Flat design
 Make it work for everyone:
 - Turn off the tilt for people who ask for less motion. The demo does this.
-Lowest text contrast in this demo: 2.9 to 1 (rule: 4.5). This text is under the rule: "09/29" (2.9 to 1). Measured with nothing pressed, at 1280 and 390 px, in Chromium 158 on Windows, 30 December 2026.
+Lowest text contrast in this demo: 4.6 to 1 (rule: 4.5). Measured with nothing pressed, at 1280 and 390 px, in Chromium 158 on Windows, 30 December 2026.
 Seen in: credit card sites, Apple product pages, Spline scenes
 Source: Our opinion. We found no study.
 Browser support: Works in all major browsers (Baseline Widely available). Browsers support every web feature that the site found in this code.
@@ -68,7 +68,7 @@ Copy and adapt the code. Most of the CSS applies only to this demo. Your page sh
 .s-3d { position: relative; height: 290px; border-bottom: 1px solid transparent; overflow: hidden auto; overflow-wrap: break-word; font: 15px/1.55 system-ui, sans-serif; color: #1f2430; color-scheme: light; }
 .s-3d button { font: inherit; cursor: pointer; }
 .s-3d { background: radial-gradient(circle at 50% 30%,#2b2f45,#0d0f18); display: grid; grid-template-rows: 1fr max-content; place-items: safe center; padding: 45px 0 12px; perspective: 700px; color: #fff; }
-.s-3d .cd { gap: 8px; overflow-wrap: anywhere; width: 220px; min-height: 138px; border-radius: 16px; padding: 16px; display: flex; flex-direction: column; justify-content: space-between; background: linear-gradient(135deg,#ffd194,#d1913c 55%,#8a5a19); color: #3b2508; font: 600 12px var(--mono); transform: rotateX(14deg) rotateY(-20deg); transform-style: preserve-3d; transition: transform .15s; box-shadow: 0 30px 40px rgba(0,0,0,.5); position: relative; }
+.s-3d .cd { gap: 8px; overflow-wrap: anywhere; width: 220px; min-height: 138px; border-radius: 16px; padding: 16px; display: flex; flex-direction: column; justify-content: space-between; background: linear-gradient(135deg,#ffd194,#d1913c 55%,#a87124); color: #241503; font: 600 12px var(--mono); transform: rotateX(14deg) rotateY(-20deg); transform-style: preserve-3d; transition: transform .15s; box-shadow: 0 30px 40px rgba(0,0,0,.5); position: relative; }
 .s-3d .cd::after { content: ""; position: absolute; inset: 0; border-radius: 16px; background: linear-gradient(115deg,transparent 35%,rgba(255,255,255,.5) 48%,transparent 62%); background-size: 250% 100%; background-position: var(--gx,40%) 0; pointer-events: none; }
 .s-3d .chip { width: 36px; height: 27px; border-radius: 5px; background: linear-gradient(135deg,#fef3c7,#b8860b); transform: translateZ(30px); }
 .s-3d .num { transform: translateZ(24px); font-size: 13px; letter-spacing: .06em; }
