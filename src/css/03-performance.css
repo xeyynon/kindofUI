@@ -1,6 +1,9 @@
 /* Cards far from the screen are skipped (no layout, paint or animation) until they are about to scroll into view.
    The second size line uses "auto" so the browser remembers each card's real height; older browsers ignore it and use the first. */
 .demo{content-visibility:auto;contain-intrinsic-size:560px;contain-intrinsic-size:auto 560px}
+/* WebKit sometimes still treats a card on the screen as skipped, and a press on it is lost. Only WebKit knows hanging-punctuation:
+   there 24-catalogue.js marks the cards near the screen. They are always drawn, with the same limits (nothing in a demo leaves its card). */
+@supports (hanging-punctuation:first){.grid>.demo.kx-near{content-visibility:visible;contain:layout style paint}}
 .demo{background:var(--surface);border:1px solid var(--line);border-radius:14px;overflow:hidden;display:flex;flex-direction:column;scroll-margin-top:70px;min-width:0}
 /* A stage scrolls down when its content grows (larger text, longer names), so nothing is cut and the card keeps its height */
 .stage{height:290px;position:relative;overflow:hidden auto;scrollbar-width:thin;overflow-wrap:break-word;font-family:system-ui,sans-serif;border-bottom:1px solid var(--line)}

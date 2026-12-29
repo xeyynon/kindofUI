@@ -24,6 +24,8 @@ function closeCard() { if (detail.open) detail.close(); }
 if (CAT) {
   document.body.appendChild(detail);
   $$('article.demo').forEach(a => { const b = document.createElement('button'); b.type = 'button'; b.className = 'kx-hit'; b.setAttribute('aria-label', 'Open ' + cardName(a)); $('.meta', a).append(b); });
+  /* WebKit loses presses on skipped cards: draw the ones near the screen (see 03-performance.css) */
+  if (CSS.supports('hanging-punctuation', 'first')) { const near = new IntersectionObserver(l => l.forEach(x => x.target.classList.toggle('kx-near', x.isIntersecting)), { rootMargin: '700px 0px' }); $$('article.demo').forEach(a => near.observe(a)); }
   /* Code and prompt needs room: from the grid it opens the full card with the code panel open */
   $('#main').addEventListener('click', e => { const c = e.target.closest('.codebtn'); if (!c) return; e.stopPropagation(); openCard(c.closest('article.demo'), 'push'); if (c.getAttribute('aria-expanded') !== 'true') c.click(); c.focus(); }, true);
   $('#main').addEventListener('click', e => { const b = e.target.closest('.kx-hit'); if (b) openCard(b.closest('article.demo'), 'push'); });
