@@ -114,6 +114,7 @@ Copy and adapt the code. Most of the CSS applies only to this demo. Your page sh
 .s-aic .sm { font-size: 12px; color: #5b6475; }
 .s-aic ul { list-style: none; margin: 0; padding: 0; }
 .s-aic input:not([type="checkbox"]),.s-aic textarea { width: 100%; height: 32px; min-width: 0; border: 1px solid #868e9c; border-radius: 7px; padding: 0 10px; font: 13px var(--body); color: #1f2430; background: #fff; }
+.s-aic input[readonly]:focus-visible { outline: 2px solid #3557e0; outline-offset: 1px; }
 .s-aise .tx { font-size: 14px; line-height: 1.75; }
 .s-aise del { color: #5b6475; }
 .s-aise ins { text-underline-offset: 3px; font-weight: 600; }

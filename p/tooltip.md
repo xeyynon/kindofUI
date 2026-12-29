@@ -29,7 +29,7 @@ A tooltip is a short label that appears on hover or focus. A popover is a small 
 - **Popover, Tab:** Goes to each link or control in the open part. (W3C: optional)
 - **Popover, Escape:** Hides the open part. The focus goes back to the button. (W3C: optional)
 
-Real key presses in Chromium 158 on Windows, 26 December 2026. Not tested: other browsers and screen readers. W3C guide: [Tooltip](https://www.w3.org/WAI/ARIA/apg/patterns/tooltip/), [Disclosure](https://www.w3.org/WAI/ARIA/apg/patterns/disclosure/).
+Real key presses in Chromium 158 on Windows, 29 December 2026. Not tested: other browsers and screen readers. W3C guide: [Tooltip](https://www.w3.org/WAI/ARIA/apg/patterns/tooltip/), [Disclosure](https://www.w3.org/WAI/ARIA/apg/patterns/disclosure/).
 
 ## Prompt for an AI assistant
 
@@ -65,7 +65,7 @@ Must do with the keyboard:
 - Popover, Enter or Space on the button: Shows the content. The same key hides it again.
 - Popover, Tab: Goes to each link or control in the open part. (W3C: optional)
 - Popover, Escape: Hides the open part. The focus goes back to the button. (W3C: optional)
-Real key presses in Chromium 158 on Windows, 26 December 2026. Not tested: other browsers and screen readers.
+Real key presses in Chromium 158 on Windows, 29 December 2026. Not tested: other browsers and screen readers.
 
 ## Code
 
@@ -79,9 +79,9 @@ Copy and adapt the code. Most of the CSS applies only to this demo. Your page sh
       <span class="pw"><button class="sh" id="pop-b" aria-expanded="true">Share ▾</button><div class="pop" id="pop"><b>Share "Q4 plan"</b><input id="pop-l" value="docs.example.com/q4" readonly="" aria-label="Share link"><label for="pop-c"><input type="checkbox" checked="" id="pop-c"> Anyone with the link can view</label><button class="cp2">Copy link</button></div></span>
       <span class="tw"><button class="ib" aria-label="Bold" aria-describedby="tt1">B</button><span role="tooltip" id="tt1" class="tt">Bold <kbd>Ctrl B</kbd></span></span>
       <span class="tw"><button class="ib" aria-label="Italic" aria-describedby="tt2"><i>I</i></button><span role="tooltip" id="tt2" class="tt">Italic <kbd>Ctrl I</kbd></span></span>
-      <span class="tw"><button class="ib" aria-label="Insert link" aria-describedby="tt3">⛓</button><span role="tooltip" id="tt3" class="tt">Insert link <kbd>Ctrl K</kbd></span></span>
+      <span class="tw"><button class="ib" aria-label="Insert link" aria-describedby="tt3">⛓︎</button><span role="tooltip" id="tt3" class="tt">Insert link <kbd>Ctrl K</kbd></span></span>
     </div>
-    <small class="hint">Hover or Tab to B, I and ⛓ for tooltips</small>
+    <small class="hint">Hover or Tab to B, I and ⛓︎ for tooltips</small>
   </div>
 ```
 
@@ -111,6 +111,7 @@ Copy and adapt the code. Most of the CSS applies only to this demo. Your page sh
 .s-tip .sh { border: 1px solid #d6dae1; background: #fff; border-radius: 6px; padding: 6px 10px; margin-right: 4px; color: #1f2430; }
 .s-tip .pop { position: absolute; left: 0; top: calc(100% + 10px); width: 220px; background: #fff; border: 1px solid #e3e6ec; border-radius: 10px; box-shadow: 0 14px 30px rgba(0,0,0,.12); padding: 12px; display: grid; gap: 8px; z-index: 2; overflow-wrap: anywhere; }
 .s-tip .pop input[readonly] { border: 1px solid #e3e6ec; border-radius: 6px; padding: 6px; font: 11px var(--mono); background: #f7f8fa; color: #1f2430; min-width: 0; }
+.s-tip .pop input[readonly]:focus-visible { outline: 2px solid #3557e0; outline-offset: 1px; }
 .s-tip .pop label { display: flex; gap: 6px; align-items: center; font-size: 11px; }
 .s-tip .cp2 { border: 0; background: #3557e0; color: #fff; border-radius: 6px; padding: 7px; font-weight: 600; }
 .s-tip .hint { position: absolute; left: 16px; bottom: 12px; color: #6e6e6e; font-size: 11px; }

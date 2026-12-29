@@ -32,7 +32,7 @@ const css = `
 .s-dly .cap small,.s-rsv .cap small,.s-dbl .cap small,.s-deb .cap small,.s-inl .cap small { display: block; font-weight: 400; color: #5f6672; }
 .s-dly .act,.s-rsv .act,.s-esum .act,.s-lbl .act,.s-pwd .act,.s-dbl .act,.s-inl .act,.s-fcs .act,.s-back .act { border: 1px solid #1f2430; background: #1f2430; color: #fff; border-radius: 6px; padding: 6px 12px; font: 600 12px var(--body); }
 .s-dly .ghost,.s-rsv .ghost,.s-fcs .ghost,.s-back .ghost { border: 1px solid #c9ced8; background: #fff; color: #1f2430; border-radius: 6px; padding: 5px 10px; font: 600 11px var(--body); }
-.s-dly { display: grid; grid-template-rows: auto 1fr auto; gap: 8px; }
+.s-dly { display: grid; grid-template: auto 1fr auto/minmax(0,1fr); gap: 8px; }
 .s-dly .ctl { display: flex; align-items: center; gap: 8px; font-size: 11.5px; }
 .s-dly .ctl input { flex: 1; min-width: 0; accent-color: #3557e0; }
 .s-dly .ctl output { font: 600 11.5px var(--mono); min-width: 52px; text-align: right; }

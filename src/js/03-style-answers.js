@@ -38,7 +38,7 @@
   const draw = () => { at.textContent = clock(s); end.textContent = clock(LIST[i][1]); bar.style.width = s / LIST[i][1] * 100 + '%'; };
   const run = () => { clearInterval(timer); if (on) timer = setInterval(() => { if (!st.isConnected) return clearInterval(timer); if (++s > LIST[i][1]) return go(1); draw(); }, 1000); };
   const go = step => { i = (i + step + 3) % 3; s = 0; $('.t', st).textContent = LIST[i][0]; rows.forEach((r, k) => { const [n, l] = LIST[(i + k + 1) % 3], b = document.createElement('b'); b.textContent = clock(l); r.replaceChildren((k ? '' : 'Up next: ') + n + ' ', b); }); say.textContent = LIST[i][0]; draw(); run(); };
-  play.addEventListener('click', () => { on = !on; play.textContent = on ? '❚❚' : '▶'; play.setAttribute('aria-label', on ? 'Pause' : 'Play'); say.textContent = on ? 'Playing' : 'Paused at ' + clock(s); run(); });
+  play.addEventListener('click', () => { on = !on; play.textContent = on ? '❚❚' : '▶︎'; play.setAttribute('aria-label', on ? 'Pause' : 'Play'); say.textContent = on ? 'Playing' : 'Paused at ' + clock(s); run(); });
   next.addEventListener('click', () => go(1)); back.addEventListener('click', () => go(s > 3 ? 0 : -1));   // like most players: first to the start of the track, then to the one before
 })();
 // Aurora: the button asks for the repository, and the line says what comes next
@@ -63,7 +63,7 @@
 })();
 // Pixel art: the menu loads the saved game, starts a new one, or hides the coins
 (() => { const st = $('.s-pix'); if (!st) return; const menu = $('.menu', st), [a, b, c] = $$('.pb', menu), hearts = $$('.ht', st), row = hearts[0].parentElement, coins = row.nextElementSibling, title = $('.ttl', st), say = $('.vh', st); let options = false, last = a;
-  const names = () => { const L = options ? [coins.style.visibility ? 'SHOW COINS' : 'HIDE COINS', 'BACK'] : ['CONTINUE', 'NEW GAME', 'OPTIONS'], on = options ? a : last; [a, b, c].forEach((x, i) => { x.hidden = !L[i]; x.classList.toggle('on', x === on); x.textContent = (x === on ? '▶ ' : '') + (L[i] || ''); }); };
+  const names = () => { const L = options ? [coins.style.visibility ? 'SHOW COINS' : 'HIDE COINS', 'BACK'] : ['CONTINUE', 'NEW GAME', 'OPTIONS'], on = options ? a : last; [a, b, c].forEach((x, i) => { x.hidden = !L[i]; x.classList.toggle('on', x === on); x.textContent = (x === on ? '▶︎ ' : '') + (L[i] || ''); }); };
   const load = (world, lives, n) => { title.textContent = 'WORLD ' + world; hearts.forEach((h, i) => h.classList.toggle('e', i >= lives)); if (row.hasAttribute('aria-label')) row.setAttribute('aria-label', lives + ' of 3 lives'); coins.textContent = '◉ ×' + n; say.textContent = 'World ' + world + ', ' + lives + ' lives, ' + +n + ' coins'; };
   a.addEventListener('click', () => { if (options) { coins.style.visibility = coins.style.visibility ? '' : 'hidden'; say.textContent = coins.style.visibility ? 'Coins hidden' : 'Coins shown'; } else { last = a; load('1-2', 2, '042'); } names(); });
   b.addEventListener('click', () => { if (options) options = false; else { last = b; load('1-1', 3, '000'); } names(); });

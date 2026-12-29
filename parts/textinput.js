@@ -28,6 +28,7 @@ const css = `
 .s-txt .w span { flex: none; padding: 0 0 0 10px; line-height: 2.42858em; font-size: 14px; color: #5d5465; }
 .s-txt .w input { flex: 1; height: 34px; border: 0; border-radius: 0 3px 3px 0; margin-left: 8px; outline-offset: 0; }
 .s-txt input[readonly] { background: #f1eef3; border-color: #cfc8d4; }
+.s-txt input[readonly]:focus-visible { outline: 2px solid #1f4fbf; outline-offset: 1px; }
 .s-txt .m { margin: 3px 0 0; min-height: 18px; font-size: 12px; line-height: 1.5em; color: #5d5465; }
 .s-txt .m:empty { display: none; }
 .s-txt .bad>input,.s-txt .bad .w { border-color: #b3261e; box-shadow: inset 0 0 0 1px #b3261e; }

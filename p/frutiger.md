@@ -16,7 +16,7 @@ Glossy buttons and clear glass in front of a blue sky, green grass and water. Te
 - **Make it work for everyone:**
   - Write the name under each glossy icon. The shine makes small icons hard to tell apart. WCAG 2.2, Non-text Content (1.1.1). The demo does this.
   - Show the chosen button with a darker edge too, because all of them already shine. WCAG 2.2, Non-text Contrast (1.4.11). The demo does this.
-- **Lowest text contrast in this demo:** 7.3 to 1 (rule for large text: 3). Measured with nothing pressed, at 1280 and 390 px, in Chromium 158 on Windows, 25 December 2026.
+- **Lowest text contrast in this demo:** 7.3 to 1 (rule for large text: 3). Measured with nothing pressed, at 1280 and 390 px, in Chromium 158 on Windows, 29 December 2026.
 - **Seen in:** Windows Vista wallpapers, KDE Plasma 4, Nintendo Wii menus
 - **Source (origin):** [Wikipedia, Frutiger Aero](https://en.wikipedia.org/wiki/Frutiger_Aero#:~:text=generally%20optimistic%20themes%20of%20technology%20in%20harmony%20with%20nature): "generally optimistic themes of technology in harmony with nature". It backs: "Technology looks clean, friendly and close to nature". Quote found on 2026-12-25.
 - **Source (origin):** [Consumer Aesthetics Research Institute, Frutiger Aero](https://cari.institute/aesthetics/frutiger-aero#:~:text=the%20corporate%20tech%20aesthetic%20popular%20from%20approximately%202005%20through%202013): "the corporate tech aesthetic popular from approximately 2005 through 2013". It backs this use: "apps that look back to 2005 to 2013". Quote found on 2026-12-25.
@@ -38,7 +38,7 @@ Use something else when:
 Make it work for everyone:
 - Write the name under each glossy icon. The shine makes small icons hard to tell apart. WCAG 2.2, Non-text Content (1.1.1). The demo does this.
 - Show the chosen button with a darker edge too, because all of them already shine. WCAG 2.2, Non-text Contrast (1.4.11). The demo does this.
-Lowest text contrast in this demo: 7.3 to 1 (rule for large text: 3). Measured with nothing pressed, at 1280 and 390 px, in Chromium 158 on Windows, 25 December 2026.
+Lowest text contrast in this demo: 7.3 to 1 (rule for large text: 3). Measured with nothing pressed, at 1280 and 390 px, in Chromium 158 on Windows, 29 December 2026.
 Seen in: Windows Vista wallpapers, KDE Plasma 4, Nintendo Wii menus
 Source: Origin, Wikipedia, "Frutiger Aero": "generally optimistic themes of technology in harmony with nature". It backs: "Technology looks clean, friendly and close to nature". https://en.wikipedia.org/wiki/Frutiger_Aero (quote found on 25 Dec 2026) Origin, Consumer Aesthetics Research Institute, "Frutiger Aero": "the corporate tech aesthetic popular from approximately 2005 through 2013". It backs this use: "apps that look back to 2005 to 2013". https://cari.institute/aesthetics/frutiger-aero (quote found on 25 Dec 2026) The source tells where this comes from. The advice is our opinion.
 Browser support: Works in all major browsers (Baseline Widely available). Browsers support every web feature that the site found in this code.

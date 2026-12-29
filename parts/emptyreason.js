@@ -41,6 +41,9 @@ const css = `
 .s-hon .sw span { min-height: 30px; display: flex; align-items: center; padding: 0 12px; font-weight: 500; }
 .s-hon .sw :checked+span { background: #1f2430; color: #fff; forced-color-adjust: none; }
 .s-hon .sw :focus-visible+span { outline: 2px solid #1d4ed8; outline-offset: -4px; box-shadow: inset 0 0 0 2px #fff; }
+@supports (hanging-punctuation:first) {
+  .s-hon .sw :focus+span { outline: 2px solid #1d4ed8; outline-offset: -4px; box-shadow: inset 0 0 0 2px #fff; }
+}
 .s-hon p { margin: 0; }
 .s-hon table { width: 100%; border-collapse: collapse; font-size: 13px; }
 .s-hon caption,.s-hon .cp { text-align: left; font-weight: 600; font-size: 14px; padding-bottom: 3px; }

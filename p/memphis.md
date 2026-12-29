@@ -13,7 +13,7 @@ Visual styles · kindofui build 1021 · Live demo: https://kindofui.suryapratik.
   - You want basic shapes, but in good order: [Bauhaus](bauhaus.md)
 - **Make it work for everyone:**
   - Put the text on a plain box, not on the pattern. WCAG 2.2, Contrast (Minimum) (1.4.3). The demo does this.
-- **Lowest text contrast in this demo:** 18.8 to 1 (rule for large text: 3). Measured with nothing pressed, at 1280 and 390 px, in Chromium 158 on Windows, 25 December 2026.
+- **Lowest text contrast in this demo:** 18.8 to 1 (rule for large text: 3). Measured with nothing pressed, at 1280 and 390 px, in Chromium 158 on Windows, 29 December 2026.
 - **Based on:** Memphis Group, Milan 1981: Ettore Sottsass, Carlton bookcase and Casablanca sideboard
 - **Source (origin):** [National Gallery of Victoria, The rise and fall of Milan Memphis](https://www.ngv.vic.gov.au/essay/the-rise-and-fall-of-milan-memphis/#:~:text=the%20Memphis%20palette%20of%20harsh%20geometry%2C%20vivid%20color%20and%20riotous%20pattern): "the Memphis palette of harsh geometry, vivid color and riotous pattern". It backs: "squiggles, triangles, dot patterns and clashing bright colors". Quote found on 2026-12-24.
 - **About the source:** The source tells where this comes from. The advice is our opinion.
@@ -31,7 +31,7 @@ Use something else when:
 - You want basic shapes, but in good order: Bauhaus
 Make it work for everyone:
 - Put the text on a plain box, not on the pattern. WCAG 2.2, Contrast (Minimum) (1.4.3). The demo does this.
-Lowest text contrast in this demo: 18.8 to 1 (rule for large text: 3). Measured with nothing pressed, at 1280 and 390 px, in Chromium 158 on Windows, 25 December 2026.
+Lowest text contrast in this demo: 18.8 to 1 (rule for large text: 3). Measured with nothing pressed, at 1280 and 390 px, in Chromium 158 on Windows, 29 December 2026.
 Based on: Memphis Group, Milan 1981: Ettore Sottsass, Carlton bookcase and Casablanca sideboard
 Source: Origin, National Gallery of Victoria, "The rise and fall of Milan Memphis": "the Memphis palette of harsh geometry, vivid color and riotous pattern". It backs: "squiggles, triangles, dot patterns and clashing bright colors". https://www.ngv.vic.gov.au/essay/the-rise-and-fall-of-milan-memphis/ (quote found on 24 Dec 2026) The source tells where this comes from. The advice is our opinion.
 Browser support: Works in all major browsers (Baseline Widely available). Browsers support every web feature that the site found in this code.

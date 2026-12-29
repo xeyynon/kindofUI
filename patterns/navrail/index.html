@@ -66,6 +66,7 @@ body{margin:0;background:var(--k-bg);color:var(--k-fg);font:400 16px/1.6 Figtree
 .k-pick span{display:inline-flex;align-items:center;min-height:36px;padding:0 14px;border:1px solid var(--k-line);border-radius:10px;background:var(--k-surface);font:500 14px/1.2 Figtree,system-ui,sans-serif;cursor:pointer}
 .k-pick input:checked+span{background:var(--k-fg);border-color:var(--k-fg);color:var(--k-bg)}
 .k-pick input:focus-visible+span{outline:2px solid var(--k-accent);outline-offset:2px}
+@supports (hanging-punctuation:first){.k-pick input:focus+span{outline:2px solid var(--k-accent);outline-offset:2px}}
 [data-k-fw]>p{margin:0 0 20px}
 [data-k-fw]>p code{font:14px/1.5 "JetBrains Mono",ui-monospace,monospace;overflow-wrap:anywhere}
 .k-shot{margin:6px 0 4px}
@@ -171,6 +172,7 @@ body{margin:0;background:var(--k-bg);color:var(--k-fg);font:400 16px/1.6 Figtree
 .kw-st :focus-visible,.kw-st:focus-visible{outline:2px solid var(--k-accent);outline-offset:2px}
 .kw-box{height:270px;margin:-16px;padding:16px;border-radius:13px;overflow:auto}
 .kw-box:focus-visible{outline-offset:-3px!important}
+@supports (hanging-punctuation:first){}
 .kw-st summary{min-height:44px;padding:10px 0;font-weight:500;cursor:pointer}
 .kw-st details{border-bottom:1px solid var(--k-line)}
 .kw-st details p{padding-bottom:10px}
@@ -195,7 +197,7 @@ body{margin:0;background:var(--k-bg);color:var(--k-fg);font:400 16px/1.6 Figtree
 <p class="k-lead">A slim vertical bar of icons with labels. It suits tablets and desktop. The selected item gets a pill.</p>
 <div class="k-demo" role="group" aria-label="Live demo: Navigation rail">
 <div class="stage s-rail" data-tabs="">
-    <div class="rl"><button class="fb" aria-label="Compose">✎</button><button class="on" data-tab="m" aria-current="true"><i>✉</i>Mail</button><button data-tab="c" aria-current="false"><i>☷</i>Chat</button><button data-tab="s" aria-current="false"><i>◫</i>Spaces</button><button data-tab="v" aria-current="false"><i>◉</i>Meet</button></div>
+    <div class="rl"><button class="fb" aria-label="Compose">✎</button><button class="on" data-tab="m" aria-current="true"><i>✉︎</i>Mail</button><button data-tab="c" aria-current="false"><i>☷</i>Chat</button><button data-tab="s" aria-current="false"><i>◫</i>Spaces</button><button data-tab="v" aria-current="false"><i>◉</i>Meet</button></div>
     <div class="pn">
       <div data-panel="m"><h5 role="none">Inbox</h5><div class="it3"><b>Ravi Menon</b><span>Invoice for October</span></div><div class="it3"><b>Design team</b><span>Crit notes from Thursday</span></div><div class="it3"><b>Neha</b><span>Coffee on Friday?</span></div></div>
       <div data-panel="c" hidden=""><h5 role="none">Chat</h5><div class="it3"><b>Arjun</b><span>Pushed the fix 👍</span></div><div class="it3"><b>Zoya</b><span>Can you review my PR?</span></div></div>
@@ -260,7 +262,7 @@ Use the kindofui reference code below for the look and behaviour. Adapt it to my
 <fieldset class="k-pick" id="k-pick" hidden><legend>Code for</legend><label><input type="radio" name="k-fw" value="HTML" checked><span>HTML</span></label><label><input type="radio" name="k-fw" value="React"><span>React</span></label><label><input type="radio" name="k-fw" value="Vue"><span>Vue</span></label></fieldset>
 <div data-k-fw="HTML">
 <div class="k-code"><div class="k-ch"><h3>HTML</h3><button type="button" class="k-btn" data-k-copy aria-label="Copy HTML">Copy</button></div><pre tabindex="0" role="region" aria-label="HTML"><code>&lt;div class=&quot;stage s-rail&quot; data-tabs=&quot;&quot;&gt;
-    &lt;div class=&quot;rl&quot;&gt;&lt;button class=&quot;fb&quot; aria-label=&quot;Compose&quot;&gt;✎&lt;/button&gt;&lt;button class=&quot;on&quot; data-tab=&quot;m&quot; aria-current=&quot;true&quot;&gt;&lt;i&gt;✉&lt;/i&gt;Mail&lt;/button&gt;&lt;button data-tab=&quot;c&quot; aria-current=&quot;false&quot;&gt;&lt;i&gt;☷&lt;/i&gt;Chat&lt;/button&gt;&lt;button data-tab=&quot;s&quot; aria-current=&quot;false&quot;&gt;&lt;i&gt;◫&lt;/i&gt;Spaces&lt;/button&gt;&lt;button data-tab=&quot;v&quot; aria-current=&quot;false&quot;&gt;&lt;i&gt;◉&lt;/i&gt;Meet&lt;/button&gt;&lt;/div&gt;
+    &lt;div class=&quot;rl&quot;&gt;&lt;button class=&quot;fb&quot; aria-label=&quot;Compose&quot;&gt;✎&lt;/button&gt;&lt;button class=&quot;on&quot; data-tab=&quot;m&quot; aria-current=&quot;true&quot;&gt;&lt;i&gt;✉︎&lt;/i&gt;Mail&lt;/button&gt;&lt;button data-tab=&quot;c&quot; aria-current=&quot;false&quot;&gt;&lt;i&gt;☷&lt;/i&gt;Chat&lt;/button&gt;&lt;button data-tab=&quot;s&quot; aria-current=&quot;false&quot;&gt;&lt;i&gt;◫&lt;/i&gt;Spaces&lt;/button&gt;&lt;button data-tab=&quot;v&quot; aria-current=&quot;false&quot;&gt;&lt;i&gt;◉&lt;/i&gt;Meet&lt;/button&gt;&lt;/div&gt;
     &lt;div class=&quot;pn&quot;&gt;
       &lt;div data-panel=&quot;m&quot;&gt;&lt;h5&gt;Inbox&lt;/h5&gt;&lt;div class=&quot;it3&quot;&gt;&lt;b&gt;Ravi Menon&lt;/b&gt;&lt;span&gt;Invoice for October&lt;/span&gt;&lt;/div&gt;&lt;div class=&quot;it3&quot;&gt;&lt;b&gt;Design team&lt;/b&gt;&lt;span&gt;Crit notes from Thursday&lt;/span&gt;&lt;/div&gt;&lt;div class=&quot;it3&quot;&gt;&lt;b&gt;Neha&lt;/b&gt;&lt;span&gt;Coffee on Friday?&lt;/span&gt;&lt;/div&gt;&lt;/div&gt;
       &lt;div data-panel=&quot;c&quot; hidden=&quot;&quot;&gt;&lt;h5&gt;Chat&lt;/h5&gt;&lt;div class=&quot;it3&quot;&gt;&lt;b&gt;Arjun&lt;/b&gt;&lt;span&gt;Pushed the fix 👍&lt;/span&gt;&lt;/div&gt;&lt;div class=&quot;it3&quot;&gt;&lt;b&gt;Zoya&lt;/b&gt;&lt;span&gt;Can you review my PR?&lt;/span&gt;&lt;/div&gt;&lt;/div&gt;
@@ -343,7 +345,7 @@ Use the kindofui reference code below for the look and behaviour. Adapt it to my
 <div class="k-code"><div class="k-ch"><h3>Example</h3><button type="button" class="k-btn" data-k-copy aria-label="Copy Example">Copy</button></div><pre tabindex="0" role="region" aria-label="Example"><code>import { useState } from 'react';
 import { NavRail } from './kindofui/react/navrail';
 
-const items = [{ value: 'mail', label: 'Mail', icon: '✉' }, { value: 'chat', label: 'Chat', icon: '☷' }, { value: 'spaces', label: 'Spaces', icon: '◫' }, { value: 'meet', label: 'Meet', icon: '◉' }] as const;
+const items = [{ value: 'mail', label: 'Mail', icon: '✉︎' }, { value: 'chat', label: 'Chat', icon: '☷' }, { value: 'spaces', label: 'Spaces', icon: '◫' }, { value: 'meet', label: 'Meet', icon: '◉' }] as const;
 const pages = { mail: 'Inbox: 3 new messages', chat: 'Arjun: Pushed the fix', spaces: '# launch: 12 new messages', meet: 'Start a meeting', write: 'New message' };
 
 export default function App() {

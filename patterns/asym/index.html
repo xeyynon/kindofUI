@@ -66,6 +66,7 @@ body{margin:0;background:var(--k-bg);color:var(--k-fg);font:400 16px/1.6 Figtree
 .k-pick span{display:inline-flex;align-items:center;min-height:36px;padding:0 14px;border:1px solid var(--k-line);border-radius:10px;background:var(--k-surface);font:500 14px/1.2 Figtree,system-ui,sans-serif;cursor:pointer}
 .k-pick input:checked+span{background:var(--k-fg);border-color:var(--k-fg);color:var(--k-bg)}
 .k-pick input:focus-visible+span{outline:2px solid var(--k-accent);outline-offset:2px}
+@supports (hanging-punctuation:first){.k-pick input:focus+span{outline:2px solid var(--k-accent);outline-offset:2px}}
 [data-k-fw]>p{margin:0 0 20px}
 [data-k-fw]>p code{font:14px/1.5 "JetBrains Mono",ui-monospace,monospace;overflow-wrap:anywhere}
 .k-shot{margin:6px 0 4px}
@@ -169,6 +170,7 @@ body{margin:0;background:var(--k-bg);color:var(--k-fg);font:400 16px/1.6 Figtree
 .kw-st button,.kw-st input{font:inherit;color:inherit}
 .kw-l input{display:block;width:100%;min-height:44px;margin-top:4px;padding:9px 12px;border:1px solid var(--k-field);border-radius:8px;background:var(--k-surface);font-weight:400;font-size:16px}
 .kw-st :focus-visible,.kw-st:focus-visible{outline:2px solid var(--k-accent);outline-offset:2px}
+@supports (hanging-punctuation:first){}
 @media (pointer:coarse){.kw-bar .k-btn{min-height:44px}}
 @media (forced-colors:active){.kw-bar [aria-pressed="true"]{forced-color-adjust:none;background:Highlight;color:HighlightText}}
 </style>

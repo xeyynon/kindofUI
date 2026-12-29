@@ -24,9 +24,9 @@
         d.onclick = e => { if (e.target.closest('a[href]')) e.preventDefault(); }; d.onsubmit = () => false;
         /* the frame grows until the whole demo shows */
         const see = () => { if (turned) lines(S); if (S.scrollHeight > S.clientHeight + 1) S.style.height = S.scrollHeight + S.offsetHeight - S.clientHeight + 'px'; if (g === f && S.offsetHeight !== high) { high = S.offsetHeight; size(); } };
-        if (turned) d.querySelectorAll('[placeholder]').forEach(i => { i.placeholder += '\u200e'; }); new g.contentWindow.MutationObserver(see).observe(S, { childList: 1, subtree: 1, characterData: 1, attributes: 1 }); new g.contentWindow.ResizeObserver(see).observe(S); see(); d.fonts.ready.then(see); window.kuiRolls?.(S); g.dataset.ready = ''; };
+        if (turned) d.querySelectorAll('[placeholder]').forEach(i => { i.placeholder += '\u200e'; }); new g.contentWindow.MutationObserver(see).observe(S, { childList: 1, subtree: 1, characterData: 1, attributes: 1 }); new g.contentWindow.ResizeObserver(() => requestAnimationFrame(see)).observe(S); see(); d.fonts.ready.then(see); window.kuiRolls?.(S); g.dataset.ready = ''; };
       fit.replaceChildren(g); size(); };
-    full.onclick = () => { full.ariaPressed = full.ariaPressed !== 'true'; size(); }; new ResizeObserver(size).observe(fig); size();
+    full.onclick = () => { full.ariaPressed = full.ariaPressed !== 'true'; size(); }; new ResizeObserver(() => requestAnimationFrame(size)).observe(fig); size();
     new IntersectionObserver((es, o) => { if (es.some(x => x.isIntersecting)) { o.disconnect(); load(); } }, { rootMargin: '300px 0px' }).observe(fig);
     return () => f && load();
   });

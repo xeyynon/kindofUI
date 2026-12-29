@@ -66,6 +66,7 @@ body{margin:0;background:var(--k-bg);color:var(--k-fg);font:400 16px/1.6 Figtree
 .k-pick span{display:inline-flex;align-items:center;min-height:36px;padding:0 14px;border:1px solid var(--k-line);border-radius:10px;background:var(--k-surface);font:500 14px/1.2 Figtree,system-ui,sans-serif;cursor:pointer}
 .k-pick input:checked+span{background:var(--k-fg);border-color:var(--k-fg);color:var(--k-bg)}
 .k-pick input:focus-visible+span{outline:2px solid var(--k-accent);outline-offset:2px}
+@supports (hanging-punctuation:first){.k-pick input:focus+span{outline:2px solid var(--k-accent);outline-offset:2px}}
 [data-k-fw]>p{margin:0 0 20px}
 [data-k-fw]>p code{font:14px/1.5 "JetBrains Mono",ui-monospace,monospace;overflow-wrap:anywhere}
 .k-shot{margin:6px 0 4px}
@@ -158,7 +159,7 @@ body{margin:0;background:var(--k-bg);color:var(--k-fg);font:400 16px/1.6 Figtree
 <div class="k-demo" role="group" aria-label="Live demo: HUD / sci-fi interface">
 <div class="stage s-hud">
     <div class="rad"><i class="bl" style="left:30%;top:28%"></i><i class="bl" style="left:68%;top:60%"></i></div>
-    <div class="pan"><span class="t">TARGET LOCK · SECTOR 7G</span><span>ALT <b>12,400 m</b></span><span>SPD <b>842 km/h</b></span><span>HDG <b>274°</b></span><span class="mt"><i></i></span><span class="warn">⚠ FUEL 28%</span></div>
+    <div class="pan"><span class="t">TARGET LOCK · SECTOR 7G</span><span>ALT <b>12,400 m</b></span><span>SPD <b>842 km/h</b></span><span>HDG <b>274°</b></span><span class="mt"><i></i></span><span class="warn">⚠︎ FUEL 28%</span></div>
   </div>
 
 </div>
@@ -167,7 +168,7 @@ body{margin:0;background:var(--k-bg);color:var(--k-fg);font:400 16px/1.6 Figtree
 <div><dt>Watch out</dt><dd>Everyday apps, because thin glowing text strains the eyes.</dd></div>
 <div><dt>Use something else when</dt><dd><ul><li>People work with the screen each day: <a href="/patterns/darkui">Dark UI</a></li><li>You want glow for a party or a launch: <a href="/patterns/neon">Cyberpunk / synthwave neon</a></li></ul></dd></div>
 <div><dt>Make it work for everyone</dt><dd><ul><li>Write a warning as a word with an icon, not only in orange. WCAG 2.2, Use of Color (1.4.1). The demo does this.</li><li>Stop the radar sweep when people ask for less motion. WCAG 2.2, Pause, Stop, Hide (2.2.2). The demo does this.</li></ul></dd></div>
-<div><dt>Lowest text contrast in this demo</dt><dd>1.6 to 1 (rule: 4.5). This text is under the rule: &quot;⚠ FUEL 28%&quot; (1.6 to 1). It is under the rule only at some moments of the movement.</dd></div>
+<div><dt>Lowest text contrast in this demo</dt><dd>1.6 to 1 (rule: 4.5). This text is under the rule: &quot;⚠︎ FUEL 28%&quot; (1.6 to 1). It is under the rule only at some moments of the movement.</dd></div>
 <div><dt>Seen in</dt><dd>Oblivion, the Iron Man films, Avengers: Age of Ultron.</dd></div>
 <div><dt>Source</dt><dd>Origin, <a href="https://beforesandafters.com/2019/03/18/heads-up-the-oral-history-of-iron-mans-original-hud#:~:text=the%20original%20designs%20from%20the%202008%20Jon%20Favreau%20film%20influenced%20many%20HUDs">befores &amp; afters, Heads up: the oral history of 'Iron Man's' original HUD</a>: “the original designs from the 2008 Jon Favreau film influenced many HUDs”.  The film is Iron Man. The writer says that some people see it this way. Quote found on 24 Dec 2026.<br>The source tells where this comes from. The advice is our opinion.</dd></div>
 <div><dt>Browser support</dt><dd>Works in all major browsers (Baseline Widely available). Browsers support every web feature that the site found in this code.</dd></div>
@@ -184,7 +185,7 @@ Use something else when:
 Make it work for everyone:
 - Write a warning as a word with an icon, not only in orange. WCAG 2.2, Use of Color (1.4.1). The demo does this.
 - Stop the radar sweep when people ask for less motion. WCAG 2.2, Pause, Stop, Hide (2.2.2). The demo does this.
-Lowest text contrast in this demo: 1.6 to 1 (rule: 4.5). This text is under the rule: &quot;⚠ FUEL 28%&quot; (1.6 to 1). It is under the rule only at some moments of the movement. Measured with nothing pressed, at 1280 and 390 px, in Chromium 158 on Windows, 25 December 2026.
+Lowest text contrast in this demo: 1.6 to 1 (rule: 4.5). This text is under the rule: &quot;⚠︎ FUEL 28%&quot; (1.6 to 1). It is under the rule only at some moments of the movement. Measured with nothing pressed, at 1280 and 390 px, in Chromium 158 on Windows, 29 December 2026.
 Seen in: Oblivion, the Iron Man films, Avengers: Age of Ultron
 Source: Origin, befores &amp; afters, &quot;Heads up: the oral history of 'Iron Man's' original HUD&quot;: &quot;the original designs from the 2008 Jon Favreau film influenced many HUDs&quot;. The film is Iron Man. The writer says that some people see it this way. https://beforesandafters.com/2019/03/18/heads-up-the-oral-history-of-iron-mans-original-hud (quote found on 24 Dec 2026) The source tells where this comes from. The advice is our opinion.
 Browser support: Works in all major browsers (Baseline Widely available). Browsers support every web feature that the site found in this code.
@@ -204,7 +205,7 @@ Use the kindofui reference code below for the look and behaviour. Adapt it to my
 <div data-k-fw="HTML">
 <div class="k-code"><div class="k-ch"><h3>HTML</h3><button type="button" class="k-btn" data-k-copy aria-label="Copy HTML">Copy</button></div><pre tabindex="0" role="region" aria-label="HTML"><code>&lt;div class=&quot;stage s-hud&quot;&gt;
     &lt;div class=&quot;rad&quot;&gt;&lt;i class=&quot;bl&quot; style=&quot;left:30%;top:28%&quot;&gt;&lt;/i&gt;&lt;i class=&quot;bl&quot; style=&quot;left:68%;top:60%&quot;&gt;&lt;/i&gt;&lt;/div&gt;
-    &lt;div class=&quot;pan&quot;&gt;&lt;span class=&quot;t&quot;&gt;TARGET LOCK · SECTOR 7G&lt;/span&gt;&lt;span&gt;ALT &lt;b&gt;12,400 m&lt;/b&gt;&lt;/span&gt;&lt;span&gt;SPD &lt;b&gt;842 km/h&lt;/b&gt;&lt;/span&gt;&lt;span&gt;HDG &lt;b&gt;274°&lt;/b&gt;&lt;/span&gt;&lt;span class=&quot;mt&quot;&gt;&lt;i&gt;&lt;/i&gt;&lt;/span&gt;&lt;span class=&quot;warn&quot;&gt;⚠ FUEL 28%&lt;/span&gt;&lt;/div&gt;
+    &lt;div class=&quot;pan&quot;&gt;&lt;span class=&quot;t&quot;&gt;TARGET LOCK · SECTOR 7G&lt;/span&gt;&lt;span&gt;ALT &lt;b&gt;12,400 m&lt;/b&gt;&lt;/span&gt;&lt;span&gt;SPD &lt;b&gt;842 km/h&lt;/b&gt;&lt;/span&gt;&lt;span&gt;HDG &lt;b&gt;274°&lt;/b&gt;&lt;/span&gt;&lt;span class=&quot;mt&quot;&gt;&lt;i&gt;&lt;/i&gt;&lt;/span&gt;&lt;span class=&quot;warn&quot;&gt;⚠︎ FUEL 28%&lt;/span&gt;&lt;/div&gt;
   &lt;/div&gt;</code></pre></div>
 <div class="k-code"><div class="k-ch"><h3>CSS</h3><button type="button" class="k-btn" data-k-copy aria-label="Copy CSS">Copy</button></div><pre tabindex="0" role="region" aria-label="CSS"><code>:root { --mono: &quot;JetBrains Mono&quot;,ui-monospace,monospace; }
 /* fonts used (all on Google Fonts): JetBrains Mono */
@@ -277,7 +278,7 @@ export function HudMeter({ label, value }: { label: string; value: number }) {
 
 /** An orange line that blinks once a second. It stands still with reduced motion. */
 export function HudWarning({ children }: { children: ReactNode }) {
-  return &lt;span className=&quot;warn&quot; role=&quot;status&quot;&gt;&lt;span&gt;&lt;span aria-hidden=&quot;true&quot;&gt;⚠ &lt;/span&gt;{children}&lt;/span&gt;&lt;/span&gt;;
+  return &lt;span className=&quot;warn&quot; role=&quot;status&quot;&gt;&lt;span&gt;&lt;span aria-hidden=&quot;true&quot;&gt;⚠︎ &lt;/span&gt;{children}&lt;/span&gt;&lt;/span&gt;;
 }
 
 export type HudRadarProps = Omit&lt;ComponentProps&lt;'div'&gt;, 'children'&gt; &amp; {

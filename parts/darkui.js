@@ -8,7 +8,7 @@ const html = `
     <div>
       <div class="t">Midnight Drive</div><div class="a">Lofi Collective</div><span class="vh" role="status"></span>
       <div class="prog"><i></i></div><div class="time"><span>1:24</span><span>3:18</span></div>
-      <div class="ctl"><button aria-label="Previous">⏮</button><button class="play" aria-label="Pause">❚❚</button><button aria-label="Next">⏭</button></div>
+      <div class="ctl"><button aria-label="Previous">⏮︎</button><button class="play" aria-label="Pause">❚❚</button><button aria-label="Next">⏭︎</button></div>
     </div>
     <div class="list"><span>Up next: Neon Rain <b>2:56</b></span><span>Slow Tide <b>4:02</b></span></div>
   </div>
@@ -55,7 +55,7 @@ document.querySelectorAll('.s-dark:not([data-started])').forEach(demo => {
     const draw = () => { at.textContent = clock(s); end.textContent = clock(LIST[i][1]); bar.style.width = s / LIST[i][1] * 100 + '%'; };
     const run = () => { clearInterval(timer); if (on) timer = setInterval(() => { if (!st.isConnected) return clearInterval(timer); if (++s > LIST[i][1]) return go(1); draw(); }, 1000); };
     const go = step => { i = (i + step + 3) % 3; s = 0; $('.t', st).textContent = LIST[i][0]; rows.forEach((r, k) => { const [n, l] = LIST[(i + k + 1) % 3], b = document.createElement('b'); b.textContent = clock(l); r.replaceChildren((k ? '' : 'Up next: ') + n + ' ', b); }); say.textContent = LIST[i][0]; draw(); run(); };
-    play.addEventListener('click', () => { on = !on; play.textContent = on ? '❚❚' : '▶'; play.setAttribute('aria-label', on ? 'Pause' : 'Play'); say.textContent = on ? 'Playing' : 'Paused at ' + clock(s); run(); });
+    play.addEventListener('click', () => { on = !on; play.textContent = on ? '❚❚' : '▶︎'; play.setAttribute('aria-label', on ? 'Pause' : 'Play'); say.textContent = on ? 'Playing' : 'Paused at ' + clock(s); run(); });
     next.addEventListener('click', () => go(1)); back.addEventListener('click', () => go(s > 3 ? 0 : -1));   // like most players: first to the start of the track, then to the one before
   })();
 });

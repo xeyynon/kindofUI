@@ -16,7 +16,7 @@ The home page that people made by themselves in the 1990s: a tiled star backgrou
 - **Make it work for everyone:**
   - Use a table only for its look with role="none", so that screen readers do not count rows and columns. WCAG 2.2, Info and Relationships (1.3.1). The demo does this.
   - Do not let words blink. Some people cannot read them, and the blinking draws the eye all the time. WCAG 2.2, Pause, Stop, Hide (2.2.2). The demo does this.
-- **Lowest text contrast in this demo:** 5.8 to 1 (rule: 4.5). Measured with nothing pressed, at 1280 and 390 px, in Chromium 158 on Windows, 25 December 2026.
+- **Lowest text contrast in this demo:** 5.8 to 1 (rule: 4.5). Measured with nothing pressed, at 1280 and 390 px, in Chromium 158 on Windows, 29 December 2026.
 - **Seen in:** GeoCities, Angelfire and Tripod home pages, the Space Jam site of 1996
 - **Source (origin):** [Olia Lialina, A Vernacular Web](https://art.teleportacia.org/observation/vernacular/#:~:text=it%20was%20a%20web%20of%20amateurs): "it was a web of amateurs". It backs: "The home page that people made by themselves in the 1990s". Quote found on 2026-12-25.
 - **Source (expert advice):** [Olia Lialina, A Vernacular Web: The Starry Night Background](https://art.teleportacia.org/observation/vernacular/stars/#:~:text=an%20outer%20space%20background%20only%20looks%20good%20if%20nothing%20else%20is%20placed%20on%20it): "an outer space background only looks good if nothing else is placed on it". It backs this warning: "Text directly on the stars". Quote found on 2026-12-25.
@@ -37,7 +37,7 @@ Use something else when:
 Make it work for everyone:
 - Use a table only for its look with role="none", so that screen readers do not count rows and columns. WCAG 2.2, Info and Relationships (1.3.1). The demo does this.
 - Do not let words blink. Some people cannot read them, and the blinking draws the eye all the time. WCAG 2.2, Pause, Stop, Hide (2.2.2). The demo does this.
-Lowest text contrast in this demo: 5.8 to 1 (rule: 4.5). Measured with nothing pressed, at 1280 and 390 px, in Chromium 158 on Windows, 25 December 2026.
+Lowest text contrast in this demo: 5.8 to 1 (rule: 4.5). Measured with nothing pressed, at 1280 and 390 px, in Chromium 158 on Windows, 29 December 2026.
 Seen in: GeoCities, Angelfire and Tripod home pages, the Space Jam site of 1996
 Source: Origin, Olia Lialina, "A Vernacular Web": "it was a web of amateurs". It backs: "The home page that people made by themselves in the 1990s". https://art.teleportacia.org/observation/vernacular/ (quote found on 25 Dec 2026) Expert advice, Olia Lialina, "A Vernacular Web: The Starry Night Background": "an outer space background only looks good if nothing else is placed on it". It backs this warning: "Text directly on the stars". https://art.teleportacia.org/observation/vernacular/stars/ (quote found on 25 Dec 2026)
 Browser support: Works in all major browsers (Baseline Widely available). Browsers support every web feature that the site found in this code.

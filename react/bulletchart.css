@@ -15,6 +15,9 @@
 .kui-bulletchart .sw span { min-height: 30px; display: flex; align-items: center; padding: 0 8px; font-size: 12.5px; font-weight: 500; }
 .kui-bulletchart .sw :checked+span { background: #1f2430; color: #fff; forced-color-adjust: none; }
 .kui-bulletchart .sw :focus-visible+span { outline: 2px solid #1d4ed8; outline-offset: -4px; box-shadow: inset 0 0 0 2px #fff; }
+@supports (hanging-punctuation:first) {
+  .kui-bulletchart .sw :focus+span { outline: 2px solid #1d4ed8; outline-offset: -4px; box-shadow: inset 0 0 0 2px #fff; }
+}
 .kui-bulletchart .rg { display: flex; flex-wrap: wrap; align-items: center; gap: 2px 10px; flex: 1 1 180px; }
 .kui-bulletchart .rg span, .kui-bulletchart .rg output { white-space: nowrap; }
 .kui-bulletchart .rg input { flex: 1 1 80px; min-width: 0; height: 28px; margin: 0; accent-color: #1f2430; }

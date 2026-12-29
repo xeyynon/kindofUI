@@ -13,7 +13,7 @@ Google's system: layered surfaces with elevation shadows, a top app bar, chips, 
   - The app is a tool for Windows: [Fluent (Windows style)](fluent.md)
 - **Make it work for everyone:**
   - Give the round "+" button a name, such as "Compose". WCAG 2.2, Name, Role, Value (4.1.2). The demo does this.
-- **Lowest text contrast in this demo:** 5.7 to 1 (rule: 4.5). Measured with nothing pressed, at 1280 and 390 px, in Chromium 158 on Windows, 25 December 2026.
+- **Lowest text contrast in this demo:** 5.7 to 1 (rule: 4.5). Measured with nothing pressed, at 1280 and 390 px, in Chromium 158 on Windows, 29 December 2026.
 - **Seen in:** Android, Gmail, Google Drive, Google Calendar
 - **Source (origin):** [Google Design, When Material Made Its Global Debut](https://design.google/library/material-design-launch-2014#:~:text=been%20familiar%20with%20for%20thousands%20of%20years%3A%20paper): "focused on a material we’ve been familiar with for thousands of years: paper".  Quote found on 2026-12-24.
 - **About the source:** The source tells where this comes from. The advice is our opinion.
@@ -31,7 +31,7 @@ Use something else when:
 - The app is a tool for Windows: Fluent (Windows style)
 Make it work for everyone:
 - Give the round "+" button a name, such as "Compose". WCAG 2.2, Name, Role, Value (4.1.2). The demo does this.
-Lowest text contrast in this demo: 5.7 to 1 (rule: 4.5). Measured with nothing pressed, at 1280 and 390 px, in Chromium 158 on Windows, 25 December 2026.
+Lowest text contrast in this demo: 5.7 to 1 (rule: 4.5). Measured with nothing pressed, at 1280 and 390 px, in Chromium 158 on Windows, 29 December 2026.
 Seen in: Android, Gmail, Google Drive, Google Calendar
 Source: Origin, Google Design, "When Material Made Its Global Debut": "focused on a material we’ve been familiar with for thousands of years: paper". https://design.google/library/material-design-launch-2014 (quote found on 24 Dec 2026) The source tells where this comes from. The advice is our opinion.
 Browser support: Works in all major browsers (Baseline Widely available). Browsers support every web feature that the site found in this code.
@@ -81,7 +81,7 @@ Copy and adapt the code. Most of the CSS applies only to this demo. Your page sh
 .s-mat .chips span { border: 1px solid #79747e; border-radius: 8px; padding: 4px 10px; font-size: 11px; }
 .s-mat .chips span.on { background: #e8def8; border-color: #e8def8; }
 .s-mat .item { margin: 8px 14px; background: #fff; border-radius: 12px; padding: 10px 12px; display: flex; gap: 10px; align-items: center; box-shadow: 0 1px 3px rgba(0,0,0,.18),0 1px 2px rgba(0,0,0,.1); font-size: 12px; }
-.s-mat .av { width: 32px; height: 32px; border-radius: 50%; background: #7d5260; color: #fff; display: grid; place-items: center; font-weight: 600; flex: none; }
+.s-mat .av { white-space: nowrap; width: 32px; height: 32px; border-radius: 50%; background: #7d5260; color: #fff; display: grid; place-items: center; font-weight: 600; flex: none; }
 .s-mat .fab { position: absolute; right: 16px; bottom: 16px; width: 54px; height: 54px; border-radius: 16px; background: #eaddff; color: #21005d; border: 0; font-size: 26px; line-height: 1; box-shadow: 0 3px 6px rgba(0,0,0,.25); }
 .s-mat .cmp { margin: 14px; display: grid; gap: 10px; font-size: 12px; }
 .s-mat .cmp label { display: grid; gap: 3px; color: #49454f; }

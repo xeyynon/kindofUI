@@ -30,7 +30,7 @@ const css = `
 .s-mat .chips span { border: 1px solid #79747e; border-radius: 8px; padding: 4px 10px; font-size: 11px; }
 .s-mat .chips span.on { background: #e8def8; border-color: #e8def8; }
 .s-mat .item { margin: 8px 14px; background: #fff; border-radius: 12px; padding: 10px 12px; display: flex; gap: 10px; align-items: center; box-shadow: 0 1px 3px rgba(0,0,0,.18),0 1px 2px rgba(0,0,0,.1); font-size: 12px; }
-.s-mat .av { width: 32px; height: 32px; border-radius: 50%; background: #7d5260; color: #fff; display: grid; place-items: center; font-weight: 600; flex: none; }
+.s-mat .av { white-space: nowrap; width: 32px; height: 32px; border-radius: 50%; background: #7d5260; color: #fff; display: grid; place-items: center; font-weight: 600; flex: none; }
 .s-mat .fab { position: absolute; right: 16px; bottom: 16px; width: 54px; height: 54px; border-radius: 16px; background: #eaddff; color: #21005d; border: 0; font-size: 26px; line-height: 1; box-shadow: 0 3px 6px rgba(0,0,0,.25); }
 .s-mat .cmp { margin: 14px; display: grid; gap: 10px; font-size: 12px; }
 .s-mat .cmp label { display: grid; gap: 3px; color: #49454f; }

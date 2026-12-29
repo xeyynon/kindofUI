@@ -66,6 +66,7 @@ body{margin:0;background:var(--k-bg);color:var(--k-fg);font:400 16px/1.6 Figtree
 .k-pick span{display:inline-flex;align-items:center;min-height:36px;padding:0 14px;border:1px solid var(--k-line);border-radius:10px;background:var(--k-surface);font:500 14px/1.2 Figtree,system-ui,sans-serif;cursor:pointer}
 .k-pick input:checked+span{background:var(--k-fg);border-color:var(--k-fg);color:var(--k-bg)}
 .k-pick input:focus-visible+span{outline:2px solid var(--k-accent);outline-offset:2px}
+@supports (hanging-punctuation:first){.k-pick input:focus+span{outline:2px solid var(--k-accent);outline-offset:2px}}
 [data-k-fw]>p{margin:0 0 20px}
 [data-k-fw]>p code{font:14px/1.5 "JetBrains Mono",ui-monospace,monospace;overflow-wrap:anywhere}
 .k-shot{margin:6px 0 4px}
@@ -296,8 +297,8 @@ if (globalThis.customElements && !customElements.get('kui-skeuo')) customElement
 {
 const html = `
 <div class="stage s-flat">
-    <div class="w2 h2" style="background:#1976d2"><i>✉</i><span>Mail · 3 new</span></div>
-    <div style="background:#fb8c00;color:#151821"><i>☀</i><span>31°</span></div>
+    <div class="w2 h2" style="background:#1976d2"><i>✉︎</i><span>Mail · 3 new</span></div>
+    <div style="background:#fb8c00;color:#151821"><i>☀︎</i><span>31°</span></div>
     <div style="background:#2e7d32"><i>♫</i><span>Music</span></div>
     <div class="w2" style="background:#8e24aa"><i>◷</i><span>Meeting at 10:30</span></div>
     <div style="background:#d32f2f"><i>⌂</i><span>Home</span></div>

@@ -1,7 +1,7 @@
 import { useState } from 'react';
 import { NavRail } from './kindofui/react/navrail';
 
-const items = [{ value: 'mail', label: 'Mail', icon: '✉' }, { value: 'chat', label: 'Chat', icon: '☷' }, { value: 'spaces', label: 'Spaces', icon: '◫' }, { value: 'meet', label: 'Meet', icon: '◉' }] as const;
+const items = [{ value: 'mail', label: 'Mail', icon: '✉︎' }, { value: 'chat', label: 'Chat', icon: '☷' }, { value: 'spaces', label: 'Spaces', icon: '◫' }, { value: 'meet', label: 'Meet', icon: '◉' }] as const;
 const pages = { mail: 'Inbox: 3 new messages', chat: 'Arjun: Pushed the fix', spaces: '# launch: 12 new messages', meet: 'Start a meeting', write: 'New message' };
 
 export default function App() {

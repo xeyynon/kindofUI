@@ -5,7 +5,7 @@
 const html = `
 <div class="stage s-hud">
     <div class="rad"><i class="bl" style="left:30%;top:28%"></i><i class="bl" style="left:68%;top:60%"></i></div>
-    <div class="pan"><span class="t">TARGET LOCK · SECTOR 7G</span><span>ALT <b>12,400 m</b></span><span>SPD <b>842 km/h</b></span><span>HDG <b>274°</b></span><span class="mt"><i></i></span><span class="warn">⚠ FUEL 28%</span></div>
+    <div class="pan"><span class="t">TARGET LOCK · SECTOR 7G</span><span>ALT <b>12,400 m</b></span><span>SPD <b>842 km/h</b></span><span>HDG <b>274°</b></span><span class="mt"><i></i></span><span class="warn">⚠︎ FUEL 28%</span></div>
   </div>
 `;
 

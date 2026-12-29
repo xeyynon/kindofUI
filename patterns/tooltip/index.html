@@ -66,6 +66,7 @@ body{margin:0;background:var(--k-bg);color:var(--k-fg);font:400 16px/1.6 Figtree
 .k-pick span{display:inline-flex;align-items:center;min-height:36px;padding:0 14px;border:1px solid var(--k-line);border-radius:10px;background:var(--k-surface);font:500 14px/1.2 Figtree,system-ui,sans-serif;cursor:pointer}
 .k-pick input:checked+span{background:var(--k-fg);border-color:var(--k-fg);color:var(--k-bg)}
 .k-pick input:focus-visible+span{outline:2px solid var(--k-accent);outline-offset:2px}
+@supports (hanging-punctuation:first){.k-pick input:focus+span{outline:2px solid var(--k-accent);outline-offset:2px}}
 [data-k-fw]>p{margin:0 0 20px}
 [data-k-fw]>p code{font:14px/1.5 "JetBrains Mono",ui-monospace,monospace;overflow-wrap:anywhere}
 .k-shot{margin:6px 0 4px}
@@ -117,6 +118,7 @@ body{margin:0;background:var(--k-bg);color:var(--k-fg);font:400 16px/1.6 Figtree
 .s-tip .sh { border: 1px solid #d6dae1; background: #fff; border-radius: 6px; padding: 6px 10px; margin-right: 4px; color: #1f2430; }
 .s-tip .pop { position: absolute; left: 0; top: calc(100% + 10px); width: 220px; background: #fff; border: 1px solid #e3e6ec; border-radius: 10px; box-shadow: 0 14px 30px rgba(0,0,0,.12); padding: 12px; display: grid; gap: 8px; z-index: 2; overflow-wrap: anywhere; }
 .s-tip .pop input[readonly] { border: 1px solid #e3e6ec; border-radius: 6px; padding: 6px; font: 11px var(--mono); background: #f7f8fa; color: #1f2430; min-width: 0; }
+.s-tip .pop input[readonly]:focus-visible { outline: 2px solid #3557e0; outline-offset: 1px; }
 .s-tip .pop label { display: flex; gap: 6px; align-items: center; font-size: 11px; }
 .s-tip .cp2 { border: 0; background: #3557e0; color: #fff; border-radius: 6px; padding: 7px; font-weight: 600; }
 .s-tip .hint { position: absolute; left: 16px; bottom: 12px; color: #6e6e6e; font-size: 11px; }
@@ -207,6 +209,7 @@ body{margin:0;background:var(--k-bg);color:var(--k-fg);font:400 16px/1.6 Figtree
 .kw-st :focus-visible,.kw-st:focus-visible{outline:2px solid var(--k-accent);outline-offset:2px}
 .kw-pick{display:flex;align-items:center;gap:10px;min-height:44px}
 .kw-pick input{flex:none;width:20px;height:20px;margin:0;accent-color:var(--k-fg)}
+@supports (hanging-punctuation:first){}
 .kw-line li{padding:9px 0;border-bottom:1px solid var(--k-line)}
 .kw-line:empty{display:none}
 .kw-pop{position:relative}
@@ -235,9 +238,9 @@ body{margin:0;background:var(--k-bg);color:var(--k-fg);font:400 16px/1.6 Figtree
       <span class="pw"><button class="sh" id="pop-b" aria-expanded="true">Share ▾</button><div class="pop" id="pop"><b>Share "Q4 plan"</b><input id="pop-l" value="docs.example.com/q4" readonly="" aria-label="Share link"><label for="pop-c"><input type="checkbox" checked="" id="pop-c"> Anyone with the link can view</label><button class="cp2">Copy link</button></div></span>
       <span class="tw"><button class="ib" aria-label="Bold" aria-describedby="tt1">B</button><span role="tooltip" id="tt1" class="tt">Bold <kbd>Ctrl B</kbd></span></span>
       <span class="tw"><button class="ib" aria-label="Italic" aria-describedby="tt2"><i>I</i></button><span role="tooltip" id="tt2" class="tt">Italic <kbd>Ctrl I</kbd></span></span>
-      <span class="tw"><button class="ib" aria-label="Insert link" aria-describedby="tt3">⛓</button><span role="tooltip" id="tt3" class="tt">Insert link <kbd>Ctrl K</kbd></span></span>
+      <span class="tw"><button class="ib" aria-label="Insert link" aria-describedby="tt3">⛓︎</button><span role="tooltip" id="tt3" class="tt">Insert link <kbd>Ctrl K</kbd></span></span>
     </div>
-    <small class="hint">Hover or Tab to B, I and ⛓ for tooltips</small>
+    <small class="hint">Hover or Tab to B, I and ⛓︎ for tooltips</small>
   </div>
 
 </div>
@@ -278,7 +281,7 @@ body{margin:0;background:var(--k-bg);color:var(--k-fg);font:400 16px/1.6 Figtree
 <div><dt><kbd>Tab</kbd></dt><dd>Goes to each link or control in the open part. (W3C: optional)</dd></div>
 <div><dt><kbd>Escape</kbd></dt><dd>Hides the open part. The focus goes back to the button. (W3C: optional)</dd></div>
 </dl>
-<p>Real key presses in Chromium 158 on Windows, 26 December 2026. Not tested: other browsers and screen readers. W3C guide: <a href="https://www.w3.org/WAI/ARIA/apg/patterns/tooltip/">Tooltip</a>, <a href="https://www.w3.org/WAI/ARIA/apg/patterns/disclosure/">Disclosure</a>.</p>
+<p>Real key presses in Chromium 158 on Windows, 29 December 2026. Not tested: other browsers and screen readers. W3C guide: <a href="https://www.w3.org/WAI/ARIA/apg/patterns/tooltip/">Tooltip</a>, <a href="https://www.w3.org/WAI/ARIA/apg/patterns/disclosure/">Disclosure</a>.</p>
 </section>
 <h2 class="k-h">Prompt for an AI assistant</h2>
 <div class="k-code"><div class="k-ch"><h3>Prompt</h3><button type="button" class="k-btn" data-k-copy aria-label="Copy Prompt">Copy</button></div><pre tabindex="0" role="region" aria-label="Prompt" class="k-wrap"><code>Build this UI pattern for my app: Tooltips &amp; popovers.
@@ -313,7 +316,7 @@ Must do with the keyboard:
 - Popover, Enter or Space on the button: Shows the content. The same key hides it again.
 - Popover, Tab: Goes to each link or control in the open part. (W3C: optional)
 - Popover, Escape: Hides the open part. The focus goes back to the button. (W3C: optional)
-Real key presses in Chromium 158 on Windows, 26 December 2026. Not tested: other browsers and screen readers.</code></pre></div>
+Real key presses in Chromium 158 on Windows, 29 December 2026. Not tested: other browsers and screen readers.</code></pre></div>
 <h2 class="k-h">Code</h2>
 <fieldset class="k-pick" id="k-pick" hidden><legend>Code for</legend><label><input type="radio" name="k-fw" value="HTML" checked><span>HTML</span></label><label><input type="radio" name="k-fw" value="React"><span>React</span></label><label><input type="radio" name="k-fw" value="Vue"><span>Vue</span></label></fieldset>
 <div data-k-fw="HTML">
@@ -322,9 +325,9 @@ Real key presses in Chromium 158 on Windows, 26 December 2026. Not tested: other
       &lt;span class=&quot;pw&quot;&gt;&lt;button class=&quot;sh&quot; id=&quot;pop-b&quot; aria-expanded=&quot;true&quot;&gt;Share ▾&lt;/button&gt;&lt;div class=&quot;pop&quot; id=&quot;pop&quot;&gt;&lt;b&gt;Share &quot;Q4 plan&quot;&lt;/b&gt;&lt;input id=&quot;pop-l&quot; value=&quot;docs.example.com/q4&quot; readonly=&quot;&quot; aria-label=&quot;Share link&quot;&gt;&lt;label for=&quot;pop-c&quot;&gt;&lt;input type=&quot;checkbox&quot; checked=&quot;&quot; id=&quot;pop-c&quot;&gt; Anyone with the link can view&lt;/label&gt;&lt;button class=&quot;cp2&quot;&gt;Copy link&lt;/button&gt;&lt;/div&gt;&lt;/span&gt;
       &lt;span class=&quot;tw&quot;&gt;&lt;button class=&quot;ib&quot; aria-label=&quot;Bold&quot; aria-describedby=&quot;tt1&quot;&gt;B&lt;/button&gt;&lt;span role=&quot;tooltip&quot; id=&quot;tt1&quot; class=&quot;tt&quot;&gt;Bold &lt;kbd&gt;Ctrl B&lt;/kbd&gt;&lt;/span&gt;&lt;/span&gt;
       &lt;span class=&quot;tw&quot;&gt;&lt;button class=&quot;ib&quot; aria-label=&quot;Italic&quot; aria-describedby=&quot;tt2&quot;&gt;&lt;i&gt;I&lt;/i&gt;&lt;/button&gt;&lt;span role=&quot;tooltip&quot; id=&quot;tt2&quot; class=&quot;tt&quot;&gt;Italic &lt;kbd&gt;Ctrl I&lt;/kbd&gt;&lt;/span&gt;&lt;/span&gt;
-      &lt;span class=&quot;tw&quot;&gt;&lt;button class=&quot;ib&quot; aria-label=&quot;Insert link&quot; aria-describedby=&quot;tt3&quot;&gt;⛓&lt;/button&gt;&lt;span role=&quot;tooltip&quot; id=&quot;tt3&quot; class=&quot;tt&quot;&gt;Insert link &lt;kbd&gt;Ctrl K&lt;/kbd&gt;&lt;/span&gt;&lt;/span&gt;
+      &lt;span class=&quot;tw&quot;&gt;&lt;button class=&quot;ib&quot; aria-label=&quot;Insert link&quot; aria-describedby=&quot;tt3&quot;&gt;⛓︎&lt;/button&gt;&lt;span role=&quot;tooltip&quot; id=&quot;tt3&quot; class=&quot;tt&quot;&gt;Insert link &lt;kbd&gt;Ctrl K&lt;/kbd&gt;&lt;/span&gt;&lt;/span&gt;
     &lt;/div&gt;
-    &lt;small class=&quot;hint&quot;&gt;Hover or Tab to B, I and ⛓ for tooltips&lt;/small&gt;
+    &lt;small class=&quot;hint&quot;&gt;Hover or Tab to B, I and ⛓︎ for tooltips&lt;/small&gt;
   &lt;/div&gt;</code></pre></div>
 <div class="k-code"><div class="k-ch"><h3>CSS</h3><button type="button" class="k-btn" data-k-copy aria-label="Copy CSS">Copy</button></div><pre tabindex="0" role="region" aria-label="CSS"><code>:root { --mono: &quot;JetBrains Mono&quot;,ui-monospace,monospace; }
 /* fonts used (all on Google Fonts): JetBrains Mono */
@@ -349,6 +352,7 @@ Real key presses in Chromium 158 on Windows, 26 December 2026. Not tested: other
 .s-tip .sh { border: 1px solid #d6dae1; background: #fff; border-radius: 6px; padding: 6px 10px; margin-right: 4px; color: #1f2430; }
 .s-tip .pop { position: absolute; left: 0; top: calc(100% + 10px); width: 220px; background: #fff; border: 1px solid #e3e6ec; border-radius: 10px; box-shadow: 0 14px 30px rgba(0,0,0,.12); padding: 12px; display: grid; gap: 8px; z-index: 2; overflow-wrap: anywhere; }
 .s-tip .pop input[readonly] { border: 1px solid #e3e6ec; border-radius: 6px; padding: 6px; font: 11px var(--mono); background: #f7f8fa; color: #1f2430; min-width: 0; }
+.s-tip .pop input[readonly]:focus-visible { outline: 2px solid #3557e0; outline-offset: 1px; }
 .s-tip .pop label { display: flex; gap: 6px; align-items: center; font-size: 11px; }
 .s-tip .cp2 { border: 0; background: #3557e0; color: #fff; border-radius: 6px; padding: 7px; font-weight: 600; }
 .s-tip .hint { position: absolute; left: 16px; bottom: 12px; color: #6e6e6e; font-size: 11px; }
@@ -503,6 +507,7 @@ export function Popover({ label, children, open, defaultOpen = false, onOpenChan
 .kui-tooltip .sh { border: 1px solid #d6dae1; background: #fff; border-radius: 6px; padding: 6px 10px; margin-right: 4px; color: #1f2430; font: 12px/1.55 system-ui, sans-serif; cursor: pointer; }
 .kui-tooltip .pop { position: absolute; left: 0; top: calc(100% + 10px); width: 220px; background: #fff; border: 1px solid #e3e6ec; border-radius: 10px; box-shadow: 0 14px 30px rgba(0,0,0,.12); padding: 12px; display: grid; gap: 8px; z-index: 2; overflow-wrap: anywhere; font: 12px/1.55 system-ui, sans-serif; color: #1f2430; }
 .kui-tooltip .pop input[readonly] { border: 1px solid #e3e6ec; border-radius: 6px; padding: 6px; font: 11px var(--mono); background: #f7f8fa; color: #1f2430; min-width: 0; }
+.kui-tooltip .pop input[readonly]:focus-visible { outline: 2px solid #3557e0; outline-offset: 1px; }
 .kui-tooltip .pop label { display: flex; gap: 6px; align-items: center; font-size: 11px; }
 @media (prefers-reduced-motion:reduce) {
   .kui-tooltip, .kui-tooltip *, .kui-tooltip *::before, .kui-tooltip *::after { animation: none !important; transition: none !important; }

@@ -114,6 +114,7 @@ nav.index button{border-radius:0}
 /* ---------- build 1015: accessibility fixes from the 2026-12-14 audit ---------- */
 .tl-form input::placeholder,.tl-form textarea::placeholder{color:var(--muted);opacity:1}
 .tl-seg input:focus-visible+span{outline-offset:-3px}
+@supports (hanging-punctuation:first){.tl-seg input:focus+span{outline-offset:-3px}}
 .cmpside button:focus-visible{outline-offset:-3px}
 .cmpgroups button[aria-pressed="true"]:focus-visible{outline-color:var(--bg)}
 @media (pointer:coarse){.codebtn,.actbtn,nav.index button,.tl-opts span,.pr-bar button,.code-bar button{min-height:44px}.kh-clear{width:44px;height:44px}}

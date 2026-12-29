@@ -25,7 +25,7 @@ When the AI uses a tool, one line in the chat names the tool and its state. The 
 
 - **Enter or Space on the button:** Shows the content. The same key hides it again.
 
-Real key presses in Chromium 158 on Windows, 26 December 2026. Not tested: other browsers and screen readers. W3C guide: [Disclosure](https://www.w3.org/WAI/ARIA/apg/patterns/disclosure/).
+Real key presses in Chromium 158 on Windows, 29 December 2026. Not tested: other browsers and screen readers. W3C guide: [Disclosure](https://www.w3.org/WAI/ARIA/apg/patterns/disclosure/).
 
 ## Prompt for an AI assistant
 
@@ -59,7 +59,7 @@ Use the kindofui reference code below for the look and behaviour. Adapt it to my
 
 Must do with the keyboard:
 - Enter or Space on the button: Shows the content. The same key hides it again.
-Real key presses in Chromium 158 on Windows, 26 December 2026. Not tested: other browsers and screen readers.
+Real key presses in Chromium 158 on Windows, 29 December 2026. Not tested: other browsers and screen readers.
 
 Important: The line with "Make it fail" and "Scripted demo" is only for this demo. Leave it out of the product, and keep the way back that it shows.
 
@@ -126,6 +126,7 @@ Copy and adapt the code. Most of the CSS applies only to this demo. Your page sh
 .s-aic .sm { font-size: 12px; color: #5b6475; }
 .s-aic ul { list-style: none; margin: 0; padding: 0; }
 .s-aic input:not([type="checkbox"]),.s-aic textarea { width: 100%; height: 32px; min-width: 0; border: 1px solid #868e9c; border-radius: 7px; padding: 0 10px; font: 13px var(--body); color: #1f2430; background: #fff; }
+.s-aic input[readonly]:focus-visible { outline: 2px solid #3557e0; outline-offset: 1px; }
 .s-aitc .tg { align-self: start; display: flex; align-items: center; gap: 6px; min-height: 28px; padding: 0; border: 0; background: none; color: #475063; font: 500 13px var(--body); text-align: left; }
 .s-aitc .tg[aria-expanded="true"] svg { transform: rotate(180deg); }
 .s-aitc .tg.err { color: #b42318; }

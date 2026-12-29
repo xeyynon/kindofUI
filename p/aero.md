@@ -16,7 +16,7 @@ The look of Windows Vista and Windows 7: the frame of each window is tinted glas
 - **Make it work for everyone:**
   - Put a light glow or a plain strip behind a title on glass. WCAG 2.2, Contrast (Minimum) (1.4.3). The demo does this.
   - Let people turn the see-through effect off. The demo does this.
-- **Lowest text contrast in this demo:** 10.8 to 1 (rule: 4.5). Measured with nothing pressed, at 1280 and 390 px, in Chromium 158 on Windows, 25 December 2026.
+- **Lowest text contrast in this demo:** 10.8 to 1 (rule: 4.5). Measured with nothing pressed, at 1280 and 390 px, in Chromium 158 on Windows, 29 December 2026.
 - **Seen in:** Windows Vista, Windows 7, Office 2010
 - **Source (platform guide):** [Microsoft, Window Frames](https://learn.microsoft.com/en-us/windows/win32/uxguide/win-window-frames#:~:text=These%20translucent%20frames%20give%20windows%20an%20open%2C%20less%20intrusive%20appearance): "These translucent frames give windows an open, less intrusive appearance". It backs: "the frame of each window is tinted glass, and the picture behind it shows through". Quote found on 2026-12-25.
 - **Source (platform guide):** [Microsoft, Window Frames](https://learn.microsoft.com/en-us/windows/win32/uxguide/win-window-frames#:~:text=Consider%20using%20glass%20strategically%20in%20small%20regions%20touching%20the%20window%20frame%20without%20text): "Consider using glass strategically in small regions touching the window frame without text." It backs this warning: "Text directly on the glass". Microsoft wrote this guide for Windows 7. The reason that we give is our own. Quote found on 2026-12-25.
@@ -35,7 +35,7 @@ The look of Windows Vista and Windows 7: the frame of each window is tinted glas
 - **Page Up or Page Down:** Changes the value by a larger step. (W3C: optional)
 - **Space:** Ticks the box. The same key clears it.
 
-Real key presses in Chromium 158 on Windows, 26 December 2026. Not tested: other browsers and screen readers. W3C guide: [Radio group](https://www.w3.org/WAI/ARIA/apg/patterns/radio/), [Slider](https://www.w3.org/WAI/ARIA/apg/patterns/slider/), [Checkbox](https://www.w3.org/WAI/ARIA/apg/patterns/checkbox/).
+Real key presses in Chromium 158 on Windows, 29 December 2026. Not tested: other browsers and screen readers. W3C guide: [Radio group](https://www.w3.org/WAI/ARIA/apg/patterns/radio/), [Slider](https://www.w3.org/WAI/ARIA/apg/patterns/slider/), [Checkbox](https://www.w3.org/WAI/ARIA/apg/patterns/checkbox/).
 
 ## Prompt for an AI assistant
 
@@ -52,7 +52,7 @@ Use something else when:
 Make it work for everyone:
 - Put a light glow or a plain strip behind a title on glass. WCAG 2.2, Contrast (Minimum) (1.4.3). The demo does this.
 - Let people turn the see-through effect off. The demo does this.
-Lowest text contrast in this demo: 10.8 to 1 (rule: 4.5). Measured with nothing pressed, at 1280 and 390 px, in Chromium 158 on Windows, 25 December 2026.
+Lowest text contrast in this demo: 10.8 to 1 (rule: 4.5). Measured with nothing pressed, at 1280 and 390 px, in Chromium 158 on Windows, 29 December 2026.
 Seen in: Windows Vista, Windows 7, Office 2010
 Source: Platform guide, Microsoft, "Window Frames": "These translucent frames give windows an open, less intrusive appearance". It backs: "the frame of each window is tinted glass, and the picture behind it shows through". https://learn.microsoft.com/en-us/windows/win32/uxguide/win-window-frames (quote found on 25 Dec 2026) Platform guide, Microsoft, "Window Frames": "Consider using glass strategically in small regions touching the window frame without text." It backs this warning: "Text directly on the glass". Microsoft wrote this guide for Windows 7. The reason that we give is our own. https://learn.microsoft.com/en-us/windows/win32/uxguide/win-window-frames (quote found on 25 Dec 2026)
 Browser support: backdrop-filter (since Sep 2024) is fine in current major browsers but not older ones (Baseline Newly available). accent-color is not in every major browser yet (web-features). Keep a fallback.
@@ -79,7 +79,7 @@ Must do with the keyboard:
 - End: Goes to the largest allowed value.
 - Page Up or Page Down: Changes the value by a larger step. (W3C: optional)
 - Space: Ticks the box. The same key clears it.
-Real key presses in Chromium 158 on Windows, 26 December 2026. Not tested: other browsers and screen readers.
+Real key presses in Chromium 158 on Windows, 29 December 2026. Not tested: other browsers and screen readers.
 
 ## Code
 

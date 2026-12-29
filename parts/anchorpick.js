@@ -33,6 +33,9 @@ const css = `
 .s-anc .g label:hover { background: #eef1f6; }
 .s-anc .g :checked+i { width: 22px; height: 22px; border-radius: 4px; background: #1d4ed8; forced-color-adjust: none; }
 .s-anc .g :focus-visible+i { outline: 2px solid #1f2430; outline-offset: 3px; }
+@supports (hanging-punctuation:first) {
+  .s-anc .g :focus+i { outline: 2px solid #1f2430; outline-offset: 3px; }
+}
 `;
 
 // The script of the pattern, the same as on its page. Here, "document" is only this copy.

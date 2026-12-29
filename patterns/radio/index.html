@@ -66,6 +66,7 @@ body{margin:0;background:var(--k-bg);color:var(--k-fg);font:400 16px/1.6 Figtree
 .k-pick span{display:inline-flex;align-items:center;min-height:36px;padding:0 14px;border:1px solid var(--k-line);border-radius:10px;background:var(--k-surface);font:500 14px/1.2 Figtree,system-ui,sans-serif;cursor:pointer}
 .k-pick input:checked+span{background:var(--k-fg);border-color:var(--k-fg);color:var(--k-bg)}
 .k-pick input:focus-visible+span{outline:2px solid var(--k-accent);outline-offset:2px}
+@supports (hanging-punctuation:first){.k-pick input:focus+span{outline:2px solid var(--k-accent);outline-offset:2px}}
 [data-k-fw]>p{margin:0 0 20px}
 [data-k-fw]>p code{font:14px/1.5 "JetBrains Mono",ui-monospace,monospace;overflow-wrap:anywhere}
 .k-shot{margin:6px 0 4px}
@@ -115,6 +116,9 @@ body{margin:0;background:var(--k-bg);color:var(--k-fg);font:400 16px/1.6 Figtree
 .s-rad em { font-style: normal; font-variant-numeric: tabular-nums; }
 .s-rad input { -webkit-appearance: none; appearance: none; flex: none; width: 18px; height: 18px; margin: 0; border: 2px solid #766c68; border-radius: 50%; background: #fff; cursor: inherit; }
 .s-rad input:checked { border: 6px solid #8a3b12; }
+@supports (hanging-punctuation:first) {
+  .s-rad input:focus { outline: 2px solid #1f4fbf; outline-offset: 2px; }
+}
 .s-rad label:has(:checked) { background: #faf0e9; }
 .s-rad label:has(:disabled) { color: #645b58; cursor: default; }
 .s-rad input:disabled { border-color: #c4bdba; background: #efecea; }
@@ -168,6 +172,7 @@ body{margin:0;background:var(--k-bg);color:var(--k-fg);font:400 16px/1.6 Figtree
 .kw-st :focus-visible,.kw-st:focus-visible{outline:2px solid var(--k-accent);outline-offset:2px}
 .kw-pick{display:flex;align-items:center;gap:10px;min-height:44px}
 .kw-pick input{flex:none;width:20px;height:20px;margin:0;accent-color:var(--k-fg)}
+@supports (hanging-punctuation:first){.kw-pick input[type=radio]:focus{outline:2px solid var(--k-accent);outline-offset:2px}}
 .kw-st fieldset{margin-bottom:12px}
 @media (pointer:coarse){.kw-bar .k-btn{min-height:44px}}
 @media (forced-colors:active){.kw-bar [aria-pressed="true"]{forced-color-adjust:none;background:Highlight;color:HighlightText}}
@@ -226,7 +231,7 @@ body{margin:0;background:var(--k-bg);color:var(--k-fg);font:400 16px/1.6 Figtree
 <div><dt><kbd>Up Arrow</kbd> or <kbd>Left Arrow</kbd></dt><dd>Goes to the choice before it and chooses it. Before the first one comes the last.</dd></div>
 <div><dt><kbd>Tab</kbd></dt><dd>Goes to the chosen radio button. The next Tab leaves the group.</dd></div>
 </dl>
-<p>Real key presses in Chromium 158 on Windows, 26 December 2026. Not tested: other browsers and screen readers. W3C guide: <a href="https://www.w3.org/WAI/ARIA/apg/patterns/radio/">Radio group</a>.</p>
+<p>Real key presses in Chromium 158 on Windows, 29 December 2026. Not tested: other browsers and screen readers. W3C guide: <a href="https://www.w3.org/WAI/ARIA/apg/patterns/radio/">Radio group</a>.</p>
 </section>
 <h2 class="k-h">Prompt for an AI assistant</h2>
 <div class="k-code"><div class="k-ch"><h3>Prompt</h3><button type="button" class="k-btn" data-k-copy aria-label="Copy Prompt">Copy</button></div><pre tabindex="0" role="region" aria-label="Prompt" class="k-wrap"><code>Build this UI pattern for my app: Radio buttons.
@@ -262,7 +267,7 @@ Must do with the keyboard:
 - Down Arrow or Right Arrow: Goes to the next choice and chooses it. After the last one comes the first.
 - Up Arrow or Left Arrow: Goes to the choice before it and chooses it. Before the first one comes the last.
 - Tab: Goes to the chosen radio button. The next Tab leaves the group.
-Real key presses in Chromium 158 on Windows, 26 December 2026. Not tested: other browsers and screen readers.</code></pre></div>
+Real key presses in Chromium 158 on Windows, 29 December 2026. Not tested: other browsers and screen readers.</code></pre></div>
 <h2 class="k-h">Code</h2>
 <fieldset class="k-pick" id="k-pick" hidden><legend>Code for</legend><label><input type="radio" name="k-fw" value="HTML" checked><span>HTML</span></label><label><input type="radio" name="k-fw" value="React"><span>React</span></label><label><input type="radio" name="k-fw" value="Vue"><span>Vue</span></label></fieldset>
 <div data-k-fw="HTML">
@@ -301,6 +306,9 @@ Real key presses in Chromium 158 on Windows, 26 December 2026. Not tested: other
 .s-rad em { font-style: normal; font-variant-numeric: tabular-nums; }
 .s-rad input { -webkit-appearance: none; appearance: none; flex: none; width: 18px; height: 18px; margin: 0; border: 2px solid #766c68; border-radius: 50%; background: #fff; cursor: inherit; }
 .s-rad input:checked { border: 6px solid #8a3b12; }
+@supports (hanging-punctuation:first) {
+  .s-rad input:focus { outline: 2px solid #1f4fbf; outline-offset: 2px; }
+}
 .s-rad label:has(:checked) { background: #faf0e9; }
 .s-rad label:has(:disabled) { color: #645b58; cursor: default; }
 .s-rad input:disabled { border-color: #c4bdba; background: #efecea; }
@@ -428,6 +436,9 @@ export function RadioGroup&lt;V extends string&gt;({ legend, options, error, nam
 .kui-radio em { font-style: normal; font-variant-numeric: tabular-nums; }
 .kui-radio input { -webkit-appearance: none; appearance: none; flex: none; width: 18px; height: 18px; margin: 0; border: 2px solid #766c68; border-radius: 50%; background: #fff; cursor: inherit; }
 .kui-radio input:checked { border: 6px solid #8a3b12; }
+@supports (hanging-punctuation:first) {
+  .kui-radio input:focus { outline: 2px solid #1f4fbf; outline-offset: 2px; }
+}
 .kui-radio label:has(:checked) { background: #faf0e9; }
 .kui-radio label:has(:disabled) { color: #645b58; cursor: default; }
 .kui-radio input:disabled { border-color: #c4bdba; background: #efecea; }

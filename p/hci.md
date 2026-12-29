@@ -27,7 +27,7 @@ HCI studies how people perceive, think and act when they use computers. It turns
 - **Right Arrow or Left Arrow:** Shows the panel of the tab at once. (W3C: optional)
 - **Tab:** Leaves the tab list. It does not stop on each tab.
 
-Real key presses in Chromium 158 on Windows, 26 December 2026. Not tested: other browsers and screen readers. W3C guide: [Tabs](https://www.w3.org/WAI/ARIA/apg/patterns/tabs/).
+Real key presses in Chromium 158 on Windows, 29 December 2026. Not tested: other browsers and screen readers. W3C guide: [Tabs](https://www.w3.org/WAI/ARIA/apg/patterns/tabs/).
 
 ## Prompt for an AI assistant
 
@@ -60,7 +60,7 @@ Must do with the keyboard:
 - End: Goes to the last tab. (W3C: optional)
 - Right Arrow or Left Arrow: Shows the panel of the tab at once. (W3C: optional)
 - Tab: Leaves the tab list. It does not stop on each tab.
-Real key presses in Chromium 158 on Windows, 26 December 2026. Not tested: other browsers and screen readers.
+Real key presses in Chromium 158 on Windows, 29 December 2026. Not tested: other browsers and screen readers.
 
 Important: This code shows different versions to compare. Build "After". "Before" shows the mistake: do not copy it.
 
@@ -85,7 +85,7 @@ Copy and adapt the code. Most of the CSS applies only to this demo. Your page sh
     </div></div>
     <div class="pn" data-panel="sg" role="tabpanel" id="hci-p-sg" aria-labelledby="hci-t-sg" tabindex="0" hidden=""><div class="vs2">
       <div><span class="lb2 b">Before</span><span class="flat">Download report</span><small>Plain text. Is it a label or a link? Nothing says "tap me".</small></div>
-      <div><span class="lb2 g">After</span><button type="button" class="dl" data-hci="dl">⬇ Download report</button><small>Shape, colour, icon and a pointer cursor signal that it is clickable.</small></div>
+      <div><span class="lb2 g">After</span><button type="button" class="dl" data-hci="dl">⬇︎ Download report</button><small>Shape, colour, icon and a pointer cursor signal that it is clickable.</small></div>
     </div></div>
     <div class="pn" data-panel="cn" role="tabpanel" id="hci-p-cn" aria-labelledby="hci-t-cn" tabindex="0" hidden=""><div class="vs2">
       <div><span class="lb2 b">Before</span><input class="in" value="31/02/2025" aria-label="Appointment date"><button type="button" class="pay" data-hci="book">Book</button><small class="err" hidden="">Invalid date. Start again.</small><small>Free typing lets people make mistakes, then scolds them afterwards.</small></div>

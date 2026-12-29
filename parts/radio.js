@@ -43,6 +43,9 @@ const css = `
 .s-rad em { font-style: normal; font-variant-numeric: tabular-nums; }
 .s-rad input { -webkit-appearance: none; appearance: none; flex: none; width: 18px; height: 18px; margin: 0; border: 2px solid #766c68; border-radius: 50%; background: #fff; cursor: inherit; }
 .s-rad input:checked { border: 6px solid #8a3b12; }
+@supports (hanging-punctuation:first) {
+  .s-rad input:focus { outline: 2px solid #1f4fbf; outline-offset: 2px; }
+}
 .s-rad label:has(:checked) { background: #faf0e9; }
 .s-rad label:has(:disabled) { color: #645b58; cursor: default; }
 .s-rad input:disabled { border-color: #c4bdba; background: #efecea; }

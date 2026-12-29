@@ -246,7 +246,7 @@ onepage|section p`;
     new f.contentWindow.ResizeObserver(() => { f.style.height = S.offsetHeight + 'px'; }).observe(S); await wait(180); await Promise.race([d.fonts.ready, wait(1500)]); return { f, d, S }; }
   const run = (c, js) => js && c.f.contentWindow.Function('$', js)(s => c.d.querySelector(s));
   async function stress(c) { const { S, d, f } = c, base = new Map(); if (!on.has('weak')) for (const x of scan(d).F) base.set(x.node, (base.get(x.node) || '') + x.k); if (on.has('narrow')) f.style.width = '320px'; if (on.has('long')) { run(c, FIRST[id]); lengthen(S); }
-    const grow = on.has('text') && big(S); if (grow) grow(); const again = m => { if (on.has('long')) lengthen(S, true); if (grow && m.some(x => [...x.addedNodes].some(n => n.nodeType === 1))) grow(); };
+    const grow = on.has('text') && big(S); if (grow) { grow(); const v = S.style.display; S.style.display = 'none'; void S.offsetHeight; S.style.display = v; /* Firefox checks the @container rules in em again only in a new layout */ } const again = m => { if (on.has('long')) lengthen(S, true); if (grow && m.some(x => [...x.addedNodes].some(n => n.nodeType === 1))) grow(); };
     if (grow || on.has('long')) new f.contentWindow.MutationObserver(again).observe(S, { childList: true, subtree: true });
     await wait(160); const r = scan(d); r.F = r.F.filter(x => { const b = base.get(x.node) || ''; return !(b.includes(x.k) || (x.k === 'spill' && b.includes('cut'))); }); return r; }
 

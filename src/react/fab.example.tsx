@@ -9,7 +9,7 @@ export default function App() {
       <p>New note: {note}</p>
       <SpeedDial label="Create" actions={[
         { label: 'Photo', icon: '◉', onClick: () => setNote('Photo') },
-        { label: 'Checklist', icon: '☑', onClick: () => setNote('Checklist') },
+        { label: 'Checklist', icon: '☑︎', onClick: () => setNote('Checklist') },
         { label: 'Voice note', icon: '♪', onClick: () => setNote('Voice note') }
       ]} />
     </div>

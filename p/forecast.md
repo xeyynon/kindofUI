@@ -28,7 +28,7 @@ Shows what happened, and then a range of what can happen. The range gets wider w
 - **Home:** Goes to the smallest allowed value.
 - **End:** Goes to the largest allowed value.
 
-Real key presses in Chromium 158 on Windows, 26 December 2026. Not tested: other browsers and screen readers. W3C guide: [Radio group](https://www.w3.org/WAI/ARIA/apg/patterns/radio/), [Slider](https://www.w3.org/WAI/ARIA/apg/patterns/slider/).
+Real key presses in Chromium 158 on Windows, 29 December 2026. Not tested: other browsers and screen readers. W3C guide: [Radio group](https://www.w3.org/WAI/ARIA/apg/patterns/radio/), [Slider](https://www.w3.org/WAI/ARIA/apg/patterns/slider/).
 
 ## Prompt for an AI assistant
 
@@ -66,7 +66,7 @@ Must do with the keyboard:
 - Left Arrow or Down Arrow: Makes the value one step lower.
 - Home: Goes to the smallest allowed value.
 - End: Goes to the largest allowed value.
-Real key presses in Chromium 158 on Windows, 26 December 2026. Not tested: other browsers and screen readers.
+Real key presses in Chromium 158 on Windows, 29 December 2026. Not tested: other browsers and screen readers.
 
 ## Code
 
@@ -108,6 +108,9 @@ Copy and adapt the code. Most of the CSS applies only to this demo. Your page sh
 .s-chb .sw span { min-height: 30px; display: flex; align-items: center; padding: 0 12px; font-weight: 500; }
 .s-chb .sw :checked+span { background: var(--ink); color: #fff; forced-color-adjust: none; }
 .s-chb .sw :focus-visible+span { outline: 2px solid #1d4ed8; outline-offset: -4px; box-shadow: inset 0 0 0 2px #fff; }
+@supports (hanging-punctuation:first) {
+  .s-chb .sw :focus+span { outline: 2px solid #1d4ed8; outline-offset: -4px; box-shadow: inset 0 0 0 2px #fff; }
+}
 .s-chb :is(ul,ol) { margin: 0; padding: 0; list-style: none; }
 .s-chb i { font-style: normal; }
 .s-chb .lb { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 10px; }

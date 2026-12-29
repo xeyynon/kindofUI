@@ -31,7 +31,7 @@ A short list where people choose exactly one item, and a new choice clears the o
 - **Up Arrow or Left Arrow:** Goes to the choice before it and chooses it. Before the first one comes the last.
 - **Tab:** Goes to the chosen radio button. The next Tab leaves the group.
 
-Real key presses in Chromium 158 on Windows, 26 December 2026. Not tested: other browsers and screen readers. W3C guide: [Radio group](https://www.w3.org/WAI/ARIA/apg/patterns/radio/).
+Real key presses in Chromium 158 on Windows, 29 December 2026. Not tested: other browsers and screen readers. W3C guide: [Radio group](https://www.w3.org/WAI/ARIA/apg/patterns/radio/).
 
 ## Prompt for an AI assistant
 
@@ -68,7 +68,7 @@ Must do with the keyboard:
 - Down Arrow or Right Arrow: Goes to the next choice and chooses it. After the last one comes the first.
 - Up Arrow or Left Arrow: Goes to the choice before it and chooses it. Before the first one comes the last.
 - Tab: Goes to the chosen radio button. The next Tab leaves the group.
-Real key presses in Chromium 158 on Windows, 26 December 2026. Not tested: other browsers and screen readers.
+Real key presses in Chromium 158 on Windows, 29 December 2026. Not tested: other browsers and screen readers.
 
 ## Code
 
@@ -117,6 +117,9 @@ Copy and adapt the code. Most of the CSS applies only to this demo. Your page sh
 .s-rad em { font-style: normal; font-variant-numeric: tabular-nums; }
 .s-rad input { -webkit-appearance: none; appearance: none; flex: none; width: 18px; height: 18px; margin: 0; border: 2px solid #766c68; border-radius: 50%; background: #fff; cursor: inherit; }
 .s-rad input:checked { border: 6px solid #8a3b12; }
+@supports (hanging-punctuation:first) {
+  .s-rad input:focus { outline: 2px solid #1f4fbf; outline-offset: 2px; }
+}
 .s-rad label:has(:checked) { background: #faf0e9; }
 .s-rad label:has(:disabled) { color: #645b58; cursor: default; }
 .s-rad input:disabled { border-color: #c4bdba; background: #efecea; }

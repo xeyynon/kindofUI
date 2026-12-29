@@ -20,6 +20,7 @@
 .kui-aiimage .st { min-height: 20px; color: #3c4454; }
 .kui-aiimage .st.err { color: #b42318; }
 .kui-aiimage input:not([type="checkbox"]) { width: 100%; height: 32px; min-width: 0; border: 1px solid #868e9c; border-radius: 7px; padding: 0 10px; font: 13px var(--body); color: #1f2430; background: #fff; }
+.kui-aiimage input[readonly]:focus-visible { outline: 2px solid #3557e0; outline-offset: 1px; }
 .kui-aiimage .im { display: grid; grid-template-columns: minmax(88px,190px) minmax(148px,1fr); gap: 14px; align-items: start; }
 .kui-aiimage .ps { display: block; width: 100%; height: auto; border-radius: 4px; }
 .kui-aiimage .ps text { font-family: var(--body); }

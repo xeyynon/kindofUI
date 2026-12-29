@@ -11,3 +11,6 @@
 .kui-anchorpick .g label:hover { background: #eef1f6; }
 .kui-anchorpick .g :checked+i { width: 22px; height: 22px; border-radius: 4px; background: #1d4ed8; forced-color-adjust: none; }
 .kui-anchorpick .g :focus-visible+i { outline: 2px solid #1f2430; outline-offset: 3px; }
+@supports (hanging-punctuation:first) {
+  .kui-anchorpick .g :focus+i { outline: 2px solid #1f2430; outline-offset: 3px; }
+}

@@ -7,7 +7,7 @@ const html = `
     <div class="phone open" id="fabph">
       <div class="hd2">Notes</div><div class="lst"><div></div><div></div><div></div><div></div></div>
       <span class="scrim"></span>
-      <div class="sd"><div class="act"><span>Photo</span><button aria-label="Photo">◉</button></div><div class="act"><span>Checklist</span><button aria-label="Checklist">☑</button></div><div class="act"><span>Voice note</span><button aria-label="Voice note">♪</button></div><button class="main" aria-expanded="true" aria-label="Create">+</button></div>
+      <div class="sd"><div class="act"><span>Photo</span><button aria-label="Photo">◉</button></div><div class="act"><span>Checklist</span><button aria-label="Checklist">☑︎</button></div><div class="act"><span>Voice note</span><button aria-label="Voice note">♪</button></div><button class="main" aria-expanded="true" aria-label="Create">+</button></div>
     </div>
   </div>
 `;

@@ -62,6 +62,7 @@ const css = `
 .s-aic .sm { font-size: 12px; color: #5b6475; }
 .s-aic ul { list-style: none; margin: 0; padding: 0; }
 .s-aic input:not([type="checkbox"]),.s-aic textarea { width: 100%; height: 32px; min-width: 0; border: 1px solid #868e9c; border-radius: 7px; padding: 0 10px; font: 13px var(--body); color: #1f2430; background: #fff; }
+.s-aic input[readonly]:focus-visible { outline: 2px solid #3557e0; outline-offset: 1px; }
 .s-aisu form { display: grid; grid-template-columns: 40px minmax(0,1fr) auto; gap: 7px 9px; align-items: center; }
 .s-aisu form span { font-size: 12px; color: #23663b; }
 .s-aisu form span.ck { color: #8a4b00; font-weight: 600; }

@@ -14,7 +14,7 @@ Deliberate chaos: clashing fonts, rotated stickers, starbursts, scrolling strips
 - **Make it work for everyone:**
   - Stop the strip of words when people ask for less motion. WCAG 2.2, Pause, Stop, Hide (2.2.2). The demo does this.
   - Keep stickers off the main button and its focus ring. WCAG 2.2, Focus Not Obscured (Minimum) (2.4.11). The demo does this.
-- **Lowest text contrast in this demo:** 3 to 1 (rule for large text: 3). Measured with nothing pressed, at 1280 and 390 px, in Chromium 158 on Windows, 25 December 2026.
+- **Lowest text contrast in this demo:** 3 to 1 (rule for large text: 3). Measured with nothing pressed, at 1280 and 390 px, in Chromium 158 on Windows, 29 December 2026.
 - **Seen in:** Charli XCX's Brat, Youthforia, Adidas Yung-1 site
 - **Source (expert advice):** [Nielsen Norman Group, Brutalism and Antidesign](https://www.nngroup.com/articles/brutalism-antidesign/#:~:text=antidesign%20should%20be%20avoided%20for%20most%20products): "antidesign should be avoided for most products". It backs this warning: "Checkout, forms and accessibility-critical flows". The page allows it for entertainment, and for an audience of designers. Quote found on 2026-12-24.
 - **Browser support:** Works in all major browsers (Baseline Widely available). Browsers support every web feature that the site found in this code.
@@ -32,7 +32,7 @@ Use something else when:
 Make it work for everyone:
 - Stop the strip of words when people ask for less motion. WCAG 2.2, Pause, Stop, Hide (2.2.2). The demo does this.
 - Keep stickers off the main button and its focus ring. WCAG 2.2, Focus Not Obscured (Minimum) (2.4.11). The demo does this.
-Lowest text contrast in this demo: 3 to 1 (rule for large text: 3). Measured with nothing pressed, at 1280 and 390 px, in Chromium 158 on Windows, 25 December 2026.
+Lowest text contrast in this demo: 3 to 1 (rule for large text: 3). Measured with nothing pressed, at 1280 and 390 px, in Chromium 158 on Windows, 29 December 2026.
 Seen in: Charli XCX's Brat, Youthforia, Adidas Yung-1 site
 Source: Expert advice, Nielsen Norman Group, "Brutalism and Antidesign": "antidesign should be avoided for most products". It backs this warning: "Checkout, forms and accessibility-critical flows". The page allows it for entertainment, and for an audience of designers. https://www.nngroup.com/articles/brutalism-antidesign/ (quote found on 24 Dec 2026)
 Browser support: Works in all major browsers (Baseline Widely available). Browsers support every web feature that the site found in this code.

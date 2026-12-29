@@ -14,7 +14,7 @@ export default function App() {
   return (
     <>
       <SwipeDeck cards={left.map(p => ({ ...p, content: <>{p.name}<small>{p.about}</small></> }))}
-        left={{ label: 'Skip', icon: '✕' }} right={{ label: 'Like', icon: <span style={{ color: '#e11d48' }}>♥</span> }}
+        left={{ label: 'Skip', icon: '✕' }} right={{ label: 'Like', icon: <span style={{ color: '#e11d48' }}>♥︎</span> }}
         onSwipe={(id, way) => {
           const person = left.find(p => p.id === id);
           if (person && way === 'right') setLiked(all => [...all, person.name]);

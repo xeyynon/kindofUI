@@ -14,6 +14,7 @@
 .kui-tooltip .sh { border: 1px solid #d6dae1; background: #fff; border-radius: 6px; padding: 6px 10px; margin-right: 4px; color: #1f2430; font: 12px/1.55 system-ui, sans-serif; cursor: pointer; }
 .kui-tooltip .pop { position: absolute; left: 0; top: calc(100% + 10px); width: 220px; background: #fff; border: 1px solid #e3e6ec; border-radius: 10px; box-shadow: 0 14px 30px rgba(0,0,0,.12); padding: 12px; display: grid; gap: 8px; z-index: 2; overflow-wrap: anywhere; font: 12px/1.55 system-ui, sans-serif; color: #1f2430; }
 .kui-tooltip .pop input[readonly] { border: 1px solid #e3e6ec; border-radius: 6px; padding: 6px; font: 11px var(--mono); background: #f7f8fa; color: #1f2430; min-width: 0; }
+.kui-tooltip .pop input[readonly]:focus-visible { outline: 2px solid #3557e0; outline-offset: 1px; }
 .kui-tooltip .pop label { display: flex; gap: 6px; align-items: center; font-size: 11px; }
 @media (prefers-reduced-motion:reduce) {
   .kui-tooltip, .kui-tooltip *, .kui-tooltip *::before, .kui-tooltip *::after { animation: none !important; transition: none !important; }

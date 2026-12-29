@@ -66,6 +66,7 @@ body{margin:0;background:var(--k-bg);color:var(--k-fg);font:400 16px/1.6 Figtree
 .k-pick span{display:inline-flex;align-items:center;min-height:36px;padding:0 14px;border:1px solid var(--k-line);border-radius:10px;background:var(--k-surface);font:500 14px/1.2 Figtree,system-ui,sans-serif;cursor:pointer}
 .k-pick input:checked+span{background:var(--k-fg);border-color:var(--k-fg);color:var(--k-bg)}
 .k-pick input:focus-visible+span{outline:2px solid var(--k-accent);outline-offset:2px}
+@supports (hanging-punctuation:first){.k-pick input:focus+span{outline:2px solid var(--k-accent);outline-offset:2px}}
 [data-k-fw]>p{margin:0 0 20px}
 [data-k-fw]>p code{font:14px/1.5 "JetBrains Mono",ui-monospace,monospace;overflow-wrap:anywhere}
 .k-shot{margin:6px 0 4px}
@@ -154,7 +155,7 @@ body{margin:0;background:var(--k-bg);color:var(--k-fg);font:400 16px/1.6 Figtree
 <div class="stage s-pix">
     <div class="hud"><span role="img" aria-label="2 of 3 lives"><i class="ht"></i><i class="ht"></i><i class="ht e"></i></span><span>◉ ×042</span></div>
     <b class="ttl">WORLD 1-2</b>
-    <div class="menu"><button class="pb on">▶ CONTINUE</button><button class="pb">NEW GAME</button><button class="pb">OPTIONS</button></div><span class="vh" role="status"></span>
+    <div class="menu"><button class="pb on">▶︎ CONTINUE</button><button class="pb">NEW GAME</button><button class="pb">OPTIONS</button></div><span class="vh" role="status"></span>
   </div>
 
 </div>
@@ -179,7 +180,7 @@ Use something else when:
 - You want old computer windows: Retro / Y2K / pixel
 Make it work for everyone:
 - Say the number of lives in text too. Small hearts alone say nothing to screen readers. WCAG 2.2, Non-text Content (1.1.1). The demo does this.
-Lowest text contrast in this demo: 5.3 to 1 (rule: 4.5). Measured with nothing pressed, at 1280 and 390 px, in Chromium 158 on Windows, 25 December 2026.
+Lowest text contrast in this demo: 5.3 to 1 (rule: 4.5). Measured with nothing pressed, at 1280 and 390 px, in Chromium 158 on Windows, 29 December 2026.
 Seen in: Stardew Valley, Undertale, Shovel Knight, Dead Cells
 Source: Origin, The History of the Web, &quot;Pixel Art Finds Its Home on the Web&quot;: &quot;they coined the phrase “Pixel Art” to describe it&quot;. &quot;They&quot; are Adele Goldberg and Robert Flegal, in 1982. https://thehistoryoftheweb.com/pixel-art-sites/ (quote found on 24 Dec 2026) The source tells where this comes from. The advice is our opinion.
 Browser support: Works in all major browsers (Baseline Widely available). Browsers support every web feature that the site found in this code.
@@ -200,7 +201,7 @@ Use the kindofui reference code below for the look and behaviour. Adapt it to my
 <div class="k-code"><div class="k-ch"><h3>HTML</h3><button type="button" class="k-btn" data-k-copy aria-label="Copy HTML">Copy</button></div><pre tabindex="0" role="region" aria-label="HTML"><code>&lt;div class=&quot;stage s-pix&quot;&gt;
     &lt;div class=&quot;hud&quot;&gt;&lt;span role=&quot;img&quot; aria-label=&quot;2 of 3 lives&quot;&gt;&lt;i class=&quot;ht&quot;&gt;&lt;/i&gt;&lt;i class=&quot;ht&quot;&gt;&lt;/i&gt;&lt;i class=&quot;ht e&quot;&gt;&lt;/i&gt;&lt;/span&gt;&lt;span&gt;◉ ×042&lt;/span&gt;&lt;/div&gt;
     &lt;b class=&quot;ttl&quot;&gt;WORLD 1-2&lt;/b&gt;
-    &lt;div class=&quot;menu&quot;&gt;&lt;button class=&quot;pb on&quot;&gt;▶ CONTINUE&lt;/button&gt;&lt;button class=&quot;pb&quot;&gt;NEW GAME&lt;/button&gt;&lt;button class=&quot;pb&quot;&gt;OPTIONS&lt;/button&gt;&lt;/div&gt;&lt;span class=&quot;vh&quot; role=&quot;status&quot;&gt;&lt;/span&gt;
+    &lt;div class=&quot;menu&quot;&gt;&lt;button class=&quot;pb on&quot;&gt;▶︎ CONTINUE&lt;/button&gt;&lt;button class=&quot;pb&quot;&gt;NEW GAME&lt;/button&gt;&lt;button class=&quot;pb&quot;&gt;OPTIONS&lt;/button&gt;&lt;/div&gt;&lt;span class=&quot;vh&quot; role=&quot;status&quot;&gt;&lt;/span&gt;
   &lt;/div&gt;</code></pre></div>
 <div class="k-code"><div class="k-ch"><h3>CSS</h3><button type="button" class="k-btn" data-k-copy aria-label="Copy CSS">Copy</button></div><pre tabindex="0" role="region" aria-label="CSS"><code>/* fonts used (all on Google Fonts): Press Start 2P */
 /* the tag styles of your page do not change this demo */
@@ -229,7 +230,7 @@ Use the kindofui reference code below for the look and behaviour. Adapt it to my
 
   // Pixel art: the menu loads the saved game, starts a new one, or hides the coins
   (() =&gt; { const st = demo; const menu = $('.menu', st), [a, b, c] = $$('.pb', menu), hearts = $$('.ht', st), row = hearts[0].parentElement, coins = row.nextElementSibling, title = $('.ttl', st), say = $('.vh', st); let options = false, last = a;
-    const names = () =&gt; { const L = options ? [coins.style.visibility ? 'SHOW COINS' : 'HIDE COINS', 'BACK'] : ['CONTINUE', 'NEW GAME', 'OPTIONS'], on = options ? a : last; [a, b, c].forEach((x, i) =&gt; { x.hidden = !L[i]; x.classList.toggle('on', x === on); x.textContent = (x === on ? '▶ ' : '') + (L[i] || ''); }); };
+    const names = () =&gt; { const L = options ? [coins.style.visibility ? 'SHOW COINS' : 'HIDE COINS', 'BACK'] : ['CONTINUE', 'NEW GAME', 'OPTIONS'], on = options ? a : last; [a, b, c].forEach((x, i) =&gt; { x.hidden = !L[i]; x.classList.toggle('on', x === on); x.textContent = (x === on ? '▶︎ ' : '') + (L[i] || ''); }); };
     const load = (world, lives, n) =&gt; { title.textContent = 'WORLD ' + world; hearts.forEach((h, i) =&gt; h.classList.toggle('e', i &gt;= lives)); if (row.hasAttribute('aria-label')) row.setAttribute('aria-label', lives + ' of 3 lives'); coins.textContent = '◉ ×' + n; say.textContent = 'World ' + world + ', ' + lives + ' lives, ' + +n + ' coins'; };
     a.addEventListener('click', () =&gt; { if (options) { coins.style.visibility = coins.style.visibility ? '' : 'hidden'; say.textContent = coins.style.visibility ? 'Coins hidden' : 'Coins shown'; } else { last = a; load('1-2', 2, '042'); } names(); });
     b.addEventListener('click', () =&gt; { if (options) options = false; else { last = b; load('1-1', 3, '000'); } names(); });
@@ -250,7 +251,7 @@ export default function App() {
     &lt;div style={{ display: 'grid', justifyItems: 'center', alignContent: 'space-between', gap: 10, minHeight: 290, boxSizing: 'border-box', padding: 16, background: '#1a1c2c' }}&gt;
       &lt;PixelHearts value={lives} /&gt;
       &lt;div style={{ display: 'grid', gap: 6 }}&gt;
-        &lt;PixelButton main onClick={() =&gt; setLives(Math.max(0, lives - 1))}&gt;▶ CONTINUE&lt;/PixelButton&gt;
+        &lt;PixelButton main onClick={() =&gt; setLives(Math.max(0, lives - 1))}&gt;▶︎ CONTINUE&lt;/PixelButton&gt;
         &lt;PixelButton onClick={() =&gt; setLives(3)}&gt;NEW GAME&lt;/PixelButton&gt;
         &lt;PixelButton&gt;OPTIONS&lt;/PixelButton&gt;
       &lt;/div&gt;
@@ -323,7 +324,7 @@ document.querySelectorAll('.s-pix:not([data-started])').forEach(demo => {
 
   // Pixel art: the menu loads the saved game, starts a new one, or hides the coins
   (() => { const st = demo; const menu = $('.menu', st), [a, b, c] = $$('.pb', menu), hearts = $$('.ht', st), row = hearts[0].parentElement, coins = row.nextElementSibling, title = $('.ttl', st), say = $('.vh', st); let options = false, last = a;
-    const names = () => { const L = options ? [coins.style.visibility ? 'SHOW COINS' : 'HIDE COINS', 'BACK'] : ['CONTINUE', 'NEW GAME', 'OPTIONS'], on = options ? a : last; [a, b, c].forEach((x, i) => { x.hidden = !L[i]; x.classList.toggle('on', x === on); x.textContent = (x === on ? '▶ ' : '') + (L[i] || ''); }); };
+    const names = () => { const L = options ? [coins.style.visibility ? 'SHOW COINS' : 'HIDE COINS', 'BACK'] : ['CONTINUE', 'NEW GAME', 'OPTIONS'], on = options ? a : last; [a, b, c].forEach((x, i) => { x.hidden = !L[i]; x.classList.toggle('on', x === on); x.textContent = (x === on ? '▶︎ ' : '') + (L[i] || ''); }); };
     const load = (world, lives, n) => { title.textContent = 'WORLD ' + world; hearts.forEach((h, i) => h.classList.toggle('e', i >= lives)); if (row.hasAttribute('aria-label')) row.setAttribute('aria-label', lives + ' of 3 lives'); coins.textContent = '◉ ×' + n; say.textContent = 'World ' + world + ', ' + lives + ' lives, ' + +n + ' coins'; };
     a.addEventListener('click', () => { if (options) { coins.style.visibility = coins.style.visibility ? '' : 'hidden'; say.textContent = coins.style.visibility ? 'Coins hidden' : 'Coins shown'; } else { last = a; load('1-2', 2, '042'); } names(); });
     b.addEventListener('click', () => { if (options) options = false; else { last = b; load('1-1', 3, '000'); } names(); });

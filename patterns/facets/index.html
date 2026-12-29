@@ -66,6 +66,7 @@ body{margin:0;background:var(--k-bg);color:var(--k-fg);font:400 16px/1.6 Figtree
 .k-pick span{display:inline-flex;align-items:center;min-height:36px;padding:0 14px;border:1px solid var(--k-line);border-radius:10px;background:var(--k-surface);font:500 14px/1.2 Figtree,system-ui,sans-serif;cursor:pointer}
 .k-pick input:checked+span{background:var(--k-fg);border-color:var(--k-fg);color:var(--k-bg)}
 .k-pick input:focus-visible+span{outline:2px solid var(--k-accent);outline-offset:2px}
+@supports (hanging-punctuation:first){.k-pick input:focus+span{outline:2px solid var(--k-accent);outline-offset:2px}}
 [data-k-fw]>p{margin:0 0 20px}
 [data-k-fw]>p code{font:14px/1.5 "JetBrains Mono",ui-monospace,monospace;overflow-wrap:anywhere}
 .k-shot{margin:6px 0 4px}
@@ -209,6 +210,7 @@ div.state-bones i:first-child{width:52%}div.state-bones i{width:18%}
 .kw-box:focus-visible{outline-offset:-3px!important}
 .kw-pick{display:flex;align-items:center;gap:10px;min-height:44px}
 .kw-pick input{flex:none;width:20px;height:20px;margin:0;accent-color:var(--k-fg)}
+@supports (hanging-punctuation:first){}
 .kw-line li{padding:9px 0;border-bottom:1px solid var(--k-line)}
 .kw-line:empty{display:none}
 .kw-chips{display:flex;flex-wrap:wrap;gap:6px}
@@ -263,7 +265,7 @@ div.state-bones i:first-child{width:52%}div.state-bones i{width:18%}
 <dl>
 <div><dt><kbd>Space</kbd></dt><dd>Ticks the box. The same key clears it.</dd></div>
 </dl>
-<p>Real key presses in Chromium 158 on Windows, 26 December 2026. Not tested: other browsers and screen readers. W3C guide: <a href="https://www.w3.org/WAI/ARIA/apg/patterns/checkbox/">Checkbox</a>.</p>
+<p>Real key presses in Chromium 158 on Windows, 29 December 2026. Not tested: other browsers and screen readers. W3C guide: <a href="https://www.w3.org/WAI/ARIA/apg/patterns/checkbox/">Checkbox</a>.</p>
 </section>
 <h2 class="k-h">Prompt for an AI assistant</h2>
 <div class="k-code"><div class="k-ch"><h3>Prompt</h3><button type="button" class="k-btn" data-k-copy aria-label="Copy Prompt">Copy</button></div><pre tabindex="0" role="region" aria-label="Prompt" class="k-wrap"><code>Build this UI pattern for my app: Faceted search &amp; filters.
@@ -294,7 +296,7 @@ Use the kindofui reference code below for the look and behaviour. Adapt it to my
 
 Must do with the keyboard:
 - Space: Ticks the box. The same key clears it.
-Real key presses in Chromium 158 on Windows, 26 December 2026. Not tested: other browsers and screen readers.
+Real key presses in Chromium 158 on Windows, 29 December 2026. Not tested: other browsers and screen readers.
 
 States to build. In each one, the first part must stay on the screen, and the second part is what the person can do next:
 - Empty: the filters that are on, so the person sees why. Next: clear them, or take one away. Example text: &quot;No shoe matches these three filters.&quot; Button: &quot;Clear all filters&quot;.

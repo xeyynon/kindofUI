@@ -13,7 +13,7 @@ Gold on deep navy or black, fan and sunburst patterns, double borders, symmetry 
   - You want the space age, not the 1920s: [Retro-futurism](retrofuture.md)
 - **Make it work for everyone:**
   - Check thin gold letters on the dark background. Thin lines look paler than their color. WCAG 2.2, Contrast (Minimum) (1.4.3). The demo does this.
-- **Lowest text contrast in this demo:** 8.2 to 1 (rule: 4.5). Measured with nothing pressed, at 1280 and 390 px, in Chromium 158 on Windows, 25 December 2026.
+- **Lowest text contrast in this demo:** 8.2 to 1 (rule: 4.5). Measured with nothing pressed, at 1280 and 390 px, in Chromium 158 on Windows, 29 December 2026.
 - **Seen in:** Chrysler Building, The Great Gatsby (2013), BioShock
 - **Source (origin):** [Victoria and Albert Museum, An introduction to Art Deco](https://www.vam.ac.uk/articles/an-introduction-to-art-deco#:~:text=one%20style%2C%20but%20a%20pastiche%20of%20different%20styles%2C%20sources%20and%20influences): "isn't one style, but a pastiche of different styles, sources and influences".  The museum dates the term to the 1960s. Quote found on 2026-12-24.
 - **About the source:** The source tells where this comes from. The advice is our opinion.
@@ -31,7 +31,7 @@ Use something else when:
 - You want the space age, not the 1920s: Retro-futurism
 Make it work for everyone:
 - Check thin gold letters on the dark background. Thin lines look paler than their color. WCAG 2.2, Contrast (Minimum) (1.4.3). The demo does this.
-Lowest text contrast in this demo: 8.2 to 1 (rule: 4.5). Measured with nothing pressed, at 1280 and 390 px, in Chromium 158 on Windows, 25 December 2026.
+Lowest text contrast in this demo: 8.2 to 1 (rule: 4.5). Measured with nothing pressed, at 1280 and 390 px, in Chromium 158 on Windows, 29 December 2026.
 Seen in: Chrysler Building, The Great Gatsby (2013), BioShock
 Source: Origin, Victoria and Albert Museum, "An introduction to Art Deco": "isn't one style, but a pastiche of different styles, sources and influences". The museum dates the term to the 1960s. https://www.vam.ac.uk/articles/an-introduction-to-art-deco (quote found on 24 Dec 2026) The source tells where this comes from. The advice is our opinion.
 Browser support: Works in all major browsers (Baseline Widely available). Browsers support every web feature that the site found in this code.

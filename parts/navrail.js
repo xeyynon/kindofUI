@@ -4,7 +4,7 @@
 {
 const html = `
 <div class="stage s-rail" data-tabs="">
-    <div class="rl"><button class="fb" aria-label="Compose">✎</button><button class="on" data-tab="m" aria-current="true"><i>✉</i>Mail</button><button data-tab="c" aria-current="false"><i>☷</i>Chat</button><button data-tab="s" aria-current="false"><i>◫</i>Spaces</button><button data-tab="v" aria-current="false"><i>◉</i>Meet</button></div>
+    <div class="rl"><button class="fb" aria-label="Compose">✎</button><button class="on" data-tab="m" aria-current="true"><i>✉︎</i>Mail</button><button data-tab="c" aria-current="false"><i>☷</i>Chat</button><button data-tab="s" aria-current="false"><i>◫</i>Spaces</button><button data-tab="v" aria-current="false"><i>◉</i>Meet</button></div>
     <div class="pn">
       <div data-panel="m"><h5>Inbox</h5><div class="it3"><b>Ravi Menon</b><span>Invoice for October</span></div><div class="it3"><b>Design team</b><span>Crit notes from Thursday</span></div><div class="it3"><b>Neha</b><span>Coffee on Friday?</span></div></div>
       <div data-panel="c" hidden=""><h5>Chat</h5><div class="it3"><b>Arjun</b><span>Pushed the fix 👍</span></div><div class="it3"><b>Zoya</b><span>Can you review my PR?</span></div></div>

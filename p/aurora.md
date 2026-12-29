@@ -14,7 +14,7 @@ Large, heavily blurred color blobs that slowly drift behind the content, like no
 - **Make it work for everyone:**
   - Stop the drift for people who ask for less motion. WCAG 2.2, Pause, Stop, Hide (2.2.2). The demo does this.
   - Check the headline while the colors move, because the contrast changes with them. WCAG 2.2, Contrast (Minimum) (1.4.3).
-- **Lowest text contrast in this demo:** 3.2 to 1 (rule: 4.5). This text is under the rule: "Deploy from git in seconds, on every push." (3.2 to 1). It is under the rule only at some moments of the movement. Measured with nothing pressed, at 1280 and 390 px, in Chromium 158 on Windows, 25 December 2026.
+- **Lowest text contrast in this demo:** 3.2 to 1 (rule: 4.5). This text is under the rule: "Deploy from git in seconds, on every push." (3.2 to 1). It is under the rule only at some moments of the movement. Measured with nothing pressed, at 1280 and 390 px, in Chromium 158 on Windows, 29 December 2026.
 - **Seen in:** Stripe, Vercel, Linear, Arc browser
 - **Source (origin):** [Albert Walicki, 2021, Aurora UI: how to create with CSS](https://dev.to/albertwalicki/aurora-ui-how-to-create-with-css-4b6g#:~:text=another%20trend%20named%20by%20my%20friend%20Michal%20Malewicz): "another trend named by my friend Michal Malewicz".  Quote found on 2026-12-24.
 - **About the source:** The source tells where this comes from. The advice is our opinion.
@@ -33,7 +33,7 @@ Use something else when:
 Make it work for everyone:
 - Stop the drift for people who ask for less motion. WCAG 2.2, Pause, Stop, Hide (2.2.2). The demo does this.
 - Check the headline while the colors move, because the contrast changes with them. WCAG 2.2, Contrast (Minimum) (1.4.3).
-Lowest text contrast in this demo: 3.2 to 1 (rule: 4.5). This text is under the rule: "Deploy from git in seconds, on every push." (3.2 to 1). It is under the rule only at some moments of the movement. Measured with nothing pressed, at 1280 and 390 px, in Chromium 158 on Windows, 25 December 2026.
+Lowest text contrast in this demo: 3.2 to 1 (rule: 4.5). This text is under the rule: "Deploy from git in seconds, on every push." (3.2 to 1). It is under the rule only at some moments of the movement. Measured with nothing pressed, at 1280 and 390 px, in Chromium 158 on Windows, 29 December 2026.
 Seen in: Stripe, Vercel, Linear, Arc browser
 Source: Origin, Albert Walicki, 2021, "Aurora UI: how to create with CSS": "another trend named by my friend Michal Malewicz". https://dev.to/albertwalicki/aurora-ui-how-to-create-with-css-4b6g (quote found on 24 Dec 2026) The source tells where this comes from. The advice is our opinion.
 Browser support: Works in all major browsers (Baseline Widely available). Browsers support every web feature that the site found in this code.

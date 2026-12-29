@@ -66,6 +66,7 @@ body{margin:0;background:var(--k-bg);color:var(--k-fg);font:400 16px/1.6 Figtree
 .k-pick span{display:inline-flex;align-items:center;min-height:36px;padding:0 14px;border:1px solid var(--k-line);border-radius:10px;background:var(--k-surface);font:500 14px/1.2 Figtree,system-ui,sans-serif;cursor:pointer}
 .k-pick input:checked+span{background:var(--k-fg);border-color:var(--k-fg);color:var(--k-bg)}
 .k-pick input:focus-visible+span{outline:2px solid var(--k-accent);outline-offset:2px}
+@supports (hanging-punctuation:first){.k-pick input:focus+span{outline:2px solid var(--k-accent);outline-offset:2px}}
 [data-k-fw]>p{margin:0 0 20px}
 [data-k-fw]>p code{font:14px/1.5 "JetBrains Mono",ui-monospace,monospace;overflow-wrap:anywhere}
 .k-shot{margin:6px 0 4px}
@@ -115,6 +116,9 @@ body{margin:0;background:var(--k-bg);color:var(--k-fg);font:400 16px/1.6 Figtree
 .s-chb .sw span { min-height: 30px; display: flex; align-items: center; padding: 0 12px; font-weight: 500; }
 .s-chb .sw :checked+span { background: var(--ink); color: #fff; forced-color-adjust: none; }
 .s-chb .sw :focus-visible+span { outline: 2px solid #1d4ed8; outline-offset: -4px; box-shadow: inset 0 0 0 2px #fff; }
+@supports (hanging-punctuation:first) {
+  .s-chb .sw :focus+span { outline: 2px solid #1d4ed8; outline-offset: -4px; box-shadow: inset 0 0 0 2px #fff; }
+}
 .s-chb :is(ul,ol) { margin: 0; padding: 0; list-style: none; }
 .s-chb i { font-style: normal; }
 .s-chb .lb { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 10px; }
@@ -238,7 +242,7 @@ body{margin:0;background:var(--k-bg);color:var(--k-fg);font:400 16px/1.6 Figtree
 <div><dt><kbd>Home</kbd></dt><dd>Goes to the smallest allowed value.</dd></div>
 <div><dt><kbd>End</kbd></dt><dd>Goes to the largest allowed value.</dd></div>
 </dl>
-<p>Real key presses in Chromium 158 on Windows, 26 December 2026. Not tested: other browsers and screen readers. W3C guide: <a href="https://www.w3.org/WAI/ARIA/apg/patterns/radio/">Radio group</a>, <a href="https://www.w3.org/WAI/ARIA/apg/patterns/slider/">Slider</a>.</p>
+<p>Real key presses in Chromium 158 on Windows, 29 December 2026. Not tested: other browsers and screen readers. W3C guide: <a href="https://www.w3.org/WAI/ARIA/apg/patterns/radio/">Radio group</a>, <a href="https://www.w3.org/WAI/ARIA/apg/patterns/slider/">Slider</a>.</p>
 </section>
 <h2 class="k-h">Prompt for an AI assistant</h2>
 <div class="k-code"><div class="k-ch"><h3>Prompt</h3><button type="button" class="k-btn" data-k-copy aria-label="Copy Prompt">Copy</button></div><pre tabindex="0" role="region" aria-label="Prompt" class="k-wrap"><code>Build this chart for my app: Forecast with a range.
@@ -275,7 +279,7 @@ Must do with the keyboard:
 - Left Arrow or Down Arrow: Makes the value one step lower.
 - Home: Goes to the smallest allowed value.
 - End: Goes to the largest allowed value.
-Real key presses in Chromium 158 on Windows, 26 December 2026. Not tested: other browsers and screen readers.</code></pre></div>
+Real key presses in Chromium 158 on Windows, 29 December 2026. Not tested: other browsers and screen readers.</code></pre></div>
 <h2 class="k-h">Code</h2>
 <fieldset class="k-pick" id="k-pick" hidden><legend>Code for</legend><label><input type="radio" name="k-fw" value="HTML" checked><span>HTML</span></label><label><input type="radio" name="k-fw" value="React"><span>React</span></label><label><input type="radio" name="k-fw" value="Vue"><span>Vue</span></label></fieldset>
 <div data-k-fw="HTML">
@@ -307,6 +311,9 @@ Real key presses in Chromium 158 on Windows, 26 December 2026. Not tested: other
 .s-chb .sw span { min-height: 30px; display: flex; align-items: center; padding: 0 12px; font-weight: 500; }
 .s-chb .sw :checked+span { background: var(--ink); color: #fff; forced-color-adjust: none; }
 .s-chb .sw :focus-visible+span { outline: 2px solid #1d4ed8; outline-offset: -4px; box-shadow: inset 0 0 0 2px #fff; }
+@supports (hanging-punctuation:first) {
+  .s-chb .sw :focus+span { outline: 2px solid #1d4ed8; outline-offset: -4px; box-shadow: inset 0 0 0 2px #fff; }
+}
 .s-chb :is(ul,ol) { margin: 0; padding: 0; list-style: none; }
 .s-chb i { font-style: normal; }
 .s-chb .lb { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 10px; }
@@ -537,6 +544,9 @@ export function ForecastChart({ title, note, finding, controls, known, next, uni
 .kui-forecast .sw span { min-height: 30px; display: flex; align-items: center; padding: 0 12px; font-weight: 500; }
 .kui-forecast .sw :checked+span { background: var(--ink); color: #fff; forced-color-adjust: none; }
 .kui-forecast .sw :focus-visible+span { outline: 2px solid #1d4ed8; outline-offset: -4px; box-shadow: inset 0 0 0 2px #fff; }
+@supports (hanging-punctuation:first) {
+  .kui-forecast .sw :focus+span { outline: 2px solid #1d4ed8; outline-offset: -4px; box-shadow: inset 0 0 0 2px #fff; }
+}
 .kui-forecast :is(ul,ol) { margin: 0; padding: 0; list-style: none; }
 .kui-forecast i { font-style: normal; }
 .kui-forecast .lb { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 10px; }

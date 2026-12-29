@@ -59,7 +59,7 @@ Copy and adapt the code. Most of the CSS applies only to this demo. Your page sh
 <div class="stage s-swipe">
     <span class="hint">drag a card left or right</span>
     <div class="deck" id="deck"></div>
-    <div class="acts"><button id="sw-no" aria-label="Skip">✕</button><button id="sw-yes" aria-label="Like" style="color:#e11d48">♥</button></div>
+    <div class="acts"><button id="sw-no" aria-label="Skip">✕</button><button id="sw-yes" aria-label="Like" style="color:#e11d48">♥︎</button></div>
     <span class="vh" role="status"></span>
   </div>
 ```

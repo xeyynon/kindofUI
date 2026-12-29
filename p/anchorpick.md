@@ -28,7 +28,7 @@ A small grid of nine points: the corners, the sides and the center. People click
 - **Down Arrow:** Goes one row down and chooses the point. (our rule)
 - **Up Arrow:** Goes one row up and chooses the point. (our rule)
 
-Real key presses in Chromium 158 on Windows, 26 December 2026. Not tested: other browsers and screen readers.
+Real key presses in Chromium 158 on Windows, 29 December 2026. Not tested: other browsers and screen readers.
 
 ## Prompt for an AI assistant
 
@@ -64,7 +64,7 @@ Must do with the keyboard:
 - Left Arrow: Goes one point to the left and chooses it. (our rule)
 - Down Arrow: Goes one row down and chooses the point. (our rule)
 - Up Arrow: Goes one row up and chooses the point. (our rule)
-Real key presses in Chromium 158 on Windows, 26 December 2026. Not tested: other browsers and screen readers.
+Real key presses in Chromium 158 on Windows, 29 December 2026. Not tested: other browsers and screen readers.
 
 ## Code
 
@@ -103,6 +103,9 @@ Copy and adapt the code. The CSS applies only to this demo. It does not change t
 .s-anc .g label:hover { background: #eef1f6; }
 .s-anc .g :checked+i { width: 22px; height: 22px; border-radius: 4px; background: #1d4ed8; forced-color-adjust: none; }
 .s-anc .g :focus-visible+i { outline: 2px solid #1f2430; outline-offset: 3px; }
+@supports (hanging-punctuation:first) {
+  .s-anc .g :focus+i { outline: 2px solid #1f2430; outline-offset: 3px; }
+}
 ```
 
 ### JavaScript

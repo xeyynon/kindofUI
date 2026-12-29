@@ -42,6 +42,9 @@ const css = `
 }
 .s-bento .b3 { background: #d9f99d; }
 .s-bento .b4 { grid-column: span 2; }
+@container (max-width:15em) {
+  .s-bento .b2,.s-bento .b4 { min-height: 5.7em; }
+}
 .s-bento .b6 { grid-column: span 2; background: #dbe7ff; }
 .s-bento .bars { display: flex; gap: 3px; align-items: end; height: 22px; }
 .s-bento .bars i { flex: 1; background: #111; border-radius: 2px; }

@@ -66,6 +66,7 @@ body{margin:0;background:var(--k-bg);color:var(--k-fg);font:400 16px/1.6 Figtree
 .k-pick span{display:inline-flex;align-items:center;min-height:36px;padding:0 14px;border:1px solid var(--k-line);border-radius:10px;background:var(--k-surface);font:500 14px/1.2 Figtree,system-ui,sans-serif;cursor:pointer}
 .k-pick input:checked+span{background:var(--k-fg);border-color:var(--k-fg);color:var(--k-bg)}
 .k-pick input:focus-visible+span{outline:2px solid var(--k-accent);outline-offset:2px}
+@supports (hanging-punctuation:first){.k-pick input:focus+span{outline:2px solid var(--k-accent);outline-offset:2px}}
 [data-k-fw]>p{margin:0 0 20px}
 [data-k-fw]>p code{font:14px/1.5 "JetBrains Mono",ui-monospace,monospace;overflow-wrap:anywhere}
 .k-shot{margin:6px 0 4px}
@@ -196,6 +197,7 @@ div.state-bones i:first-child{width:52%}div.state-bones i{width:18%}
 .kw-st :focus-visible,.kw-st:focus-visible{outline:2px solid var(--k-accent);outline-offset:2px}
 .kw-pick{display:flex;align-items:center;gap:10px;min-height:44px}
 .kw-pick input{flex:none;width:20px;height:20px;margin:0;accent-color:var(--k-fg)}
+@supports (hanging-punctuation:first){}
 .kw-chips+form{margin-top:12px}
 .kw-chips{display:flex;flex-wrap:wrap;gap:6px}
 .kw-chips button{min-height:36px;padding:0 11px;border:1px solid var(--k-field);border-radius:8px;background:var(--k-surface);font-size:14px;cursor:pointer}
@@ -250,7 +252,7 @@ div.state-bones i:first-child{width:52%}div.state-bones i{width:18%}
 <div><dt><kbd>Backspace</kbd> in the empty field</dt><dd>Removes the last tag. (our rule)</dd></div>
 <div><dt><kbd>Enter</kbd> or <kbd>Space</kbd> on the cross of a tag</dt><dd>Removes the tag. The focus goes to the field. (our rule)</dd></div>
 </dl>
-<p>Real key presses in Chromium 158 on Windows, 26 December 2026. Not tested: other browsers and screen readers.</p>
+<p>Real key presses in Chromium 158 on Windows, 29 December 2026. Not tested: other browsers and screen readers.</p>
 </section>
 <h2 class="k-h">Prompt for an AI assistant</h2>
 <div class="k-code"><div class="k-ch"><h3>Prompt</h3><button type="button" class="k-btn" data-k-copy aria-label="Copy Prompt">Copy</button></div><pre tabindex="0" role="region" aria-label="Prompt" class="k-wrap"><code>Build this UI pattern for my app: Tag input.
@@ -284,7 +286,7 @@ Must do with the keyboard:
 - Enter or Comma: Adds the text in the field as a tag. (our rule)
 - Backspace in the empty field: Removes the last tag. (our rule)
 - Enter or Space on the cross of a tag: Removes the tag. The focus goes to the field. (our rule)
-Real key presses in Chromium 158 on Windows, 26 December 2026. Not tested: other browsers and screen readers.
+Real key presses in Chromium 158 on Windows, 29 December 2026. Not tested: other browsers and screen readers.
 
 States to build. In each one, the first part must stay on the screen, and the second part is what the person can do next:
 - Empty: the field and its label. Next: type the first skill. Example text: &quot;No skills yet. Type one, then press Enter.&quot;

@@ -20,7 +20,7 @@ export function HudMeter({ label, value }: { label: string; value: number }) {
 
 /** An orange line that blinks once a second. It stands still with reduced motion. */
 export function HudWarning({ children }: { children: ReactNode }) {
-  return <span className="warn" role="status"><span><span aria-hidden="true">⚠ </span>{children}</span></span>;
+  return <span className="warn" role="status"><span><span aria-hidden="true">⚠︎ </span>{children}</span></span>;
 }
 
 export type HudRadarProps = Omit<ComponentProps<'div'>, 'children'> & {

@@ -29,7 +29,7 @@ A stacked bar shows what is in a total. The length of the whole bar is the total
 - **Up Arrow or Left Arrow:** Goes to the choice before it and chooses it. Before the first one comes the last.
 - **Tab:** Goes to the chosen radio button. The next Tab leaves the group.
 
-Real key presses in Chromium 158 on Windows, 26 December 2026. Not tested: other browsers and screen readers. W3C guide: [Radio group](https://www.w3.org/WAI/ARIA/apg/patterns/radio/).
+Real key presses in Chromium 158 on Windows, 29 December 2026. Not tested: other browsers and screen readers. W3C guide: [Radio group](https://www.w3.org/WAI/ARIA/apg/patterns/radio/).
 
 ## Prompt for an AI assistant
 
@@ -66,7 +66,7 @@ Must do with the keyboard:
 - Down Arrow or Right Arrow: Goes to the next choice and chooses it. After the last one comes the first.
 - Up Arrow or Left Arrow: Goes to the choice before it and chooses it. Before the first one comes the last.
 - Tab: Goes to the chosen radio button. The next Tab leaves the group.
-Real key presses in Chromium 158 on Windows, 26 December 2026. Not tested: other browsers and screen readers.
+Real key presses in Chromium 158 on Windows, 29 December 2026. Not tested: other browsers and screen readers.
 
 ## Code
 
@@ -109,6 +109,9 @@ Copy and adapt the code. Most of the CSS applies only to this demo. Your page sh
 .s-cha .sw span { min-height: 30px; display: flex; align-items: center; padding: 0 8px; font-size: 12.5px; font-weight: 500; }
 .s-cha .sw :checked+span { background: #1f2430; color: #fff; forced-color-adjust: none; }
 .s-cha .sw :focus-visible+span { outline: 2px solid #1d4ed8; outline-offset: -4px; box-shadow: inset 0 0 0 2px #fff; }
+@supports (hanging-punctuation:first) {
+  .s-cha .sw :focus+span { outline: 2px solid #1d4ed8; outline-offset: -4px; box-shadow: inset 0 0 0 2px #fff; }
+}
 .s-cha .ck { display: flex; align-items: center; gap: 6px; min-height: 28px; }
 .s-cha .ck input { width: 16px; height: 16px; margin: 0; accent-color: #1f2430; }
 .s-cha .rg { display: flex; flex-wrap: wrap; align-items: center; gap: 2px 10px; flex: 1 1 180px; }

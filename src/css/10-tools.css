@@ -10,6 +10,8 @@
 .tl-opts span{display:inline-flex;align-items:center;min-height:38px;padding:6px 12px;border:1px solid var(--line);border-radius:8px;background:var(--bg);cursor:pointer;font-size:14px}
 .tl-opts input:checked+span{background:var(--fg);color:var(--bg);border-color:var(--fg);font-weight:600}
 .tl-opts input:focus-visible+span,.tl-seg input:focus-visible+span{outline:2px solid var(--accent);outline-offset:2px}
+/* WebKit drops :focus-visible when an arrow key moves to the next radio button. Only WebKit knows hanging-punctuation */
+@supports (hanging-punctuation:first){.tl-opts input:focus+span,.tl-seg input:focus+span{outline:2px solid var(--accent);outline-offset:2px}}
 .tl-actions{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-top:14px}
 .tl-btn{display:inline-flex;align-items:center;min-height:38px;padding:6px 14px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--fg);font:600 14px var(--body);text-decoration:none;cursor:pointer}
 .tl-btn:hover{border-color:var(--muted)}

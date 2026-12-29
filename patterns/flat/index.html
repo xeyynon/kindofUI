@@ -66,6 +66,7 @@ body{margin:0;background:var(--k-bg);color:var(--k-fg);font:400 16px/1.6 Figtree
 .k-pick span{display:inline-flex;align-items:center;min-height:36px;padding:0 14px;border:1px solid var(--k-line);border-radius:10px;background:var(--k-surface);font:500 14px/1.2 Figtree,system-ui,sans-serif;cursor:pointer}
 .k-pick input:checked+span{background:var(--k-fg);border-color:var(--k-fg);color:var(--k-bg)}
 .k-pick input:focus-visible+span{outline:2px solid var(--k-accent);outline-offset:2px}
+@supports (hanging-punctuation:first){.k-pick input:focus+span{outline:2px solid var(--k-accent);outline-offset:2px}}
 [data-k-fw]>p{margin:0 0 20px}
 [data-k-fw]>p code{font:14px/1.5 "JetBrains Mono",ui-monospace,monospace;overflow-wrap:anywhere}
 .k-shot{margin:6px 0 4px}
@@ -141,8 +142,8 @@ body{margin:0;background:var(--k-bg);color:var(--k-fg);font:400 16px/1.6 Figtree
 <p class="k-lead">Solid colors, no shadows, no gradients, no textures. Simple icons and crisp shapes.</p>
 <div class="k-demo" role="group" aria-label="Live demo: Flat design">
 <div class="stage s-flat">
-    <div class="w2 h2" style="background:#1976d2"><i>✉</i><span>Mail · 3 new</span></div>
-    <div style="background:#fb8c00;color:#151821"><i>☀</i><span>31°</span></div>
+    <div class="w2 h2" style="background:#1976d2"><i>✉︎</i><span>Mail · 3 new</span></div>
+    <div style="background:#fb8c00;color:#151821"><i>☀︎</i><span>31°</span></div>
     <div style="background:#2e7d32"><i>♫</i><span>Music</span></div>
     <div class="w2" style="background:#8e24aa"><i>◷</i><span>Meeting at 10:30</span></div>
     <div style="background:#d32f2f"><i>⌂</i><span>Home</span></div>
@@ -173,7 +174,7 @@ Use something else when:
 - The brand must feel soft and playful: Claymorphism
 Make it work for everyone:
 - Mark what people can press with a border, an underline or a word. There is no shadow to show it. The demo does not do this yet.
-Lowest text contrast in this demo: 4.6 to 1 (rule: 4.5). Measured with nothing pressed, at 1280 and 390 px, in Chromium 158 on Windows, 25 December 2026.
+Lowest text contrast in this demo: 4.6 to 1 (rule: 4.5). Measured with nothing pressed, at 1280 and 390 px, in Chromium 158 on Windows, 29 December 2026.
 Seen in: Windows 8 Metro, early iOS 7, Microsoft Office icons
 Source: Study, Nielsen Norman Group, &quot;Flat UI Elements Attract Less Attention and Cause Uncertainty&quot;: &quot;UIs with weak signifiers required more user effort than strong ones&quot;. It backs this warning: &quot;Controls that do not look clickable&quot;. https://www.nngroup.com/articles/flat-ui-less-attention-cause-uncertainty/ (quote found on 24 Dec 2026)
 Browser support: Works in all major browsers (Baseline Widely available). Browsers support every web feature that the site found in this code.
@@ -192,8 +193,8 @@ Use the kindofui reference code below for the look and behaviour. Adapt it to my
 <fieldset class="k-pick" id="k-pick" hidden><legend>Code for</legend><label><input type="radio" name="k-fw" value="HTML" checked><span>HTML</span></label><label><input type="radio" name="k-fw" value="React"><span>React</span></label><label><input type="radio" name="k-fw" value="Vue"><span>Vue</span></label></fieldset>
 <div data-k-fw="HTML">
 <div class="k-code"><div class="k-ch"><h3>HTML</h3><button type="button" class="k-btn" data-k-copy aria-label="Copy HTML">Copy</button></div><pre tabindex="0" role="region" aria-label="HTML"><code>&lt;div class=&quot;stage s-flat&quot;&gt;
-    &lt;div class=&quot;w2 h2&quot; style=&quot;background:#1976d2&quot;&gt;&lt;i&gt;✉&lt;/i&gt;&lt;span&gt;Mail · 3 new&lt;/span&gt;&lt;/div&gt;
-    &lt;div style=&quot;background:#fb8c00;color:#151821&quot;&gt;&lt;i&gt;☀&lt;/i&gt;&lt;span&gt;31°&lt;/span&gt;&lt;/div&gt;
+    &lt;div class=&quot;w2 h2&quot; style=&quot;background:#1976d2&quot;&gt;&lt;i&gt;✉︎&lt;/i&gt;&lt;span&gt;Mail · 3 new&lt;/span&gt;&lt;/div&gt;
+    &lt;div style=&quot;background:#fb8c00;color:#151821&quot;&gt;&lt;i&gt;☀︎&lt;/i&gt;&lt;span&gt;31°&lt;/span&gt;&lt;/div&gt;
     &lt;div style=&quot;background:#2e7d32&quot;&gt;&lt;i&gt;♫&lt;/i&gt;&lt;span&gt;Music&lt;/span&gt;&lt;/div&gt;
     &lt;div class=&quot;w2&quot; style=&quot;background:#8e24aa&quot;&gt;&lt;i&gt;◷&lt;/i&gt;&lt;span&gt;Meeting at 10:30&lt;/span&gt;&lt;/div&gt;
     &lt;div style=&quot;background:#d32f2f&quot;&gt;&lt;i&gt;⌂&lt;/i&gt;&lt;span&gt;Home&lt;/span&gt;&lt;/div&gt;
@@ -220,8 +221,8 @@ Use the kindofui reference code below for the look and behaviour. Adapt it to my
 export default function App() {
   return (
     &lt;FlatTiles&gt;
-      &lt;FlatTile wide tall color=&quot;#1976d2&quot; icon=&quot;✉&quot; label=&quot;Mail · 3 new&quot; href=&quot;#mail&quot; /&gt;
-      &lt;FlatTile darkText color=&quot;#fb8c00&quot; icon=&quot;☀&quot; label=&quot;31°&quot; href=&quot;#weather&quot; /&gt;
+      &lt;FlatTile wide tall color=&quot;#1976d2&quot; icon=&quot;✉︎&quot; label=&quot;Mail · 3 new&quot; href=&quot;#mail&quot; /&gt;
+      &lt;FlatTile darkText color=&quot;#fb8c00&quot; icon=&quot;☀︎&quot; label=&quot;31°&quot; href=&quot;#weather&quot; /&gt;
       &lt;FlatTile color=&quot;#2e7d32&quot; icon=&quot;♫&quot; label=&quot;Music&quot; href=&quot;#music&quot; /&gt;
       &lt;FlatTile wide color=&quot;#8e24aa&quot; icon=&quot;◷&quot; label=&quot;Meeting at 10:30&quot; href=&quot;#meeting&quot; /&gt;
       &lt;FlatTile color=&quot;#d32f2f&quot; icon=&quot;⌂&quot; label=&quot;Home&quot; href=&quot;#home&quot; /&gt;

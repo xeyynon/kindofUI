@@ -66,6 +66,7 @@ body{margin:0;background:var(--k-bg);color:var(--k-fg);font:400 16px/1.6 Figtree
 .k-pick span{display:inline-flex;align-items:center;min-height:36px;padding:0 14px;border:1px solid var(--k-line);border-radius:10px;background:var(--k-surface);font:500 14px/1.2 Figtree,system-ui,sans-serif;cursor:pointer}
 .k-pick input:checked+span{background:var(--k-fg);border-color:var(--k-fg);color:var(--k-bg)}
 .k-pick input:focus-visible+span{outline:2px solid var(--k-accent);outline-offset:2px}
+@supports (hanging-punctuation:first){.k-pick input:focus+span{outline:2px solid var(--k-accent);outline-offset:2px}}
 [data-k-fw]>p{margin:0 0 20px}
 [data-k-fw]>p code{font:14px/1.5 "JetBrains Mono",ui-monospace,monospace;overflow-wrap:anywhere}
 .k-shot{margin:6px 0 4px}
@@ -109,7 +110,7 @@ body{margin:0;background:var(--k-bg);color:var(--k-fg);font:400 16px/1.6 Figtree
 .s-dly .cap small,.s-rsv .cap small,.s-dbl .cap small,.s-deb .cap small,.s-inl .cap small { display: block; font-weight: 400; color: #5f6672; }
 .s-dly .act,.s-rsv .act,.s-esum .act,.s-lbl .act,.s-pwd .act,.s-dbl .act,.s-inl .act,.s-fcs .act,.s-back .act { border: 1px solid #1f2430; background: #1f2430; color: #fff; border-radius: 6px; padding: 6px 12px; font: 600 12px var(--body); }
 .s-dly .ghost,.s-rsv .ghost,.s-fcs .ghost,.s-back .ghost { border: 1px solid #c9ced8; background: #fff; color: #1f2430; border-radius: 6px; padding: 5px 10px; font: 600 11px var(--body); }
-.s-dly { display: grid; grid-template-rows: auto 1fr auto; gap: 8px; }
+.s-dly { display: grid; grid-template: auto 1fr auto/minmax(0,1fr); gap: 8px; }
 .s-dly .ctl { display: flex; align-items: center; gap: 8px; font-size: 11.5px; }
 .s-dly .ctl input { flex: 1; min-width: 0; accent-color: #3557e0; }
 .s-dly .ctl output { font: 600 11.5px var(--mono); min-width: 52px; text-align: right; }
@@ -159,6 +160,7 @@ body{margin:0;background:var(--k-bg);color:var(--k-fg);font:400 16px/1.6 Figtree
 <style>
 .k-demo,.kp{scroll-margin-top:12px}
 .k-page .kw-seen{min-height:48px;margin:12px 0 0;font-weight:500}
+@supports (hanging-punctuation:first){}
 </style>
 </head>
 <body>
@@ -244,7 +246,7 @@ Important: This code shows different versions to compare. Build &quot;Delayed sp
 .s-dly .cap small,.s-rsv .cap small,.s-dbl .cap small,.s-deb .cap small,.s-inl .cap small { display: block; font-weight: 400; color: #5f6672; }
 .s-dly .act,.s-rsv .act,.s-esum .act,.s-lbl .act,.s-pwd .act,.s-dbl .act,.s-inl .act,.s-fcs .act,.s-back .act { border: 1px solid #1f2430; background: #1f2430; color: #fff; border-radius: 6px; padding: 6px 12px; font: 600 12px var(--body); }
 .s-dly .ghost,.s-rsv .ghost,.s-fcs .ghost,.s-back .ghost { border: 1px solid #c9ced8; background: #fff; color: #1f2430; border-radius: 6px; padding: 5px 10px; font: 600 11px var(--body); }
-.s-dly { display: grid; grid-template-rows: auto 1fr auto; gap: 8px; }
+.s-dly { display: grid; grid-template: auto 1fr auto/minmax(0,1fr); gap: 8px; }
 .s-dly .ctl { display: flex; align-items: center; gap: 8px; font-size: 11.5px; }
 .s-dly .ctl input { flex: 1; min-width: 0; accent-color: #3557e0; }
 .s-dly .ctl output { font: 600 11.5px var(--mono); min-width: 52px; text-align: right; }
@@ -355,7 +357,7 @@ export function DelayedSpinner({ loading, delay, minTime, label = 'Loading', chi
 }</code></pre></div>
 <div class="k-code"><div class="k-ch"><h3>delayspin.css</h3><button type="button" class="k-btn" data-k-copy aria-label="Copy delayspin.css">Copy</button></div><pre tabindex="0" role="region" aria-label="delayspin.css"><code>/* Delayed spinner (no flash of loading), from kindofui: https://kindofui.suryapratik.dev/patterns/delayspin
    SPDX-License-Identifier: MIT-0 */
-.kui-delayspin { --display: &quot;Bricolage Grotesque&quot;,system-ui,sans-serif; --body: &quot;Figtree&quot;,system-ui,sans-serif; --mono: &quot;JetBrains Mono&quot;,ui-monospace,monospace; position: relative; overflow-wrap: break-word; font: 15px/1.55 system-ui, sans-serif; color-scheme: light; color: #1f2430; font-size: 12px; }
+.kui-delayspin { --display: &quot;Bricolage Grotesque&quot;,system-ui,sans-serif; --body: &quot;Figtree&quot;,system-ui,sans-serif; --mono: &quot;JetBrains Mono&quot;,ui-monospace,monospace; position: relative; overflow-wrap: break-word; font: 15px/1.55 system-ui, sans-serif; color-scheme: light; color: #1f2430; font-size: 12px; grid-template: auto 1fr auto/minmax(0,1fr); }
 /* fonts used (all on Google Fonts): Bricolage Grotesque, Figtree, JetBrains Mono */
 .kui-delayspin, .kui-delayspin *, .kui-delayspin *::before, .kui-delayspin *::after { box-sizing: border-box; }
 .kui-delayspin button { font: inherit; cursor: pointer; }

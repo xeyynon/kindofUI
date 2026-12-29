@@ -13,7 +13,7 @@ Chunky square pixels, limited palettes, pixel fonts and stepped button edges, li
   - You want old computer windows: [Retro / Y2K / pixel](retro.md)
 - **Make it work for everyone:**
   - Say the number of lives in text too. Small hearts alone say nothing to screen readers. WCAG 2.2, Non-text Content (1.1.1). The demo does this.
-- **Lowest text contrast in this demo:** 5.3 to 1 (rule: 4.5). Measured with nothing pressed, at 1280 and 390 px, in Chromium 158 on Windows, 25 December 2026.
+- **Lowest text contrast in this demo:** 5.3 to 1 (rule: 4.5). Measured with nothing pressed, at 1280 and 390 px, in Chromium 158 on Windows, 29 December 2026.
 - **Seen in:** Stardew Valley, Undertale, Shovel Knight, Dead Cells
 - **Source (origin):** [The History of the Web, Pixel Art Finds Its Home on the Web](https://thehistoryoftheweb.com/pixel-art-sites/#:~:text=they%20coined%20the%20phrase): "they coined the phrase “Pixel Art” to describe it".  "They" are Adele Goldberg and Robert Flegal, in 1982. Quote found on 2026-12-24.
 - **About the source:** The source tells where this comes from. The advice is our opinion.
@@ -31,7 +31,7 @@ Use something else when:
 - You want old computer windows: Retro / Y2K / pixel
 Make it work for everyone:
 - Say the number of lives in text too. Small hearts alone say nothing to screen readers. WCAG 2.2, Non-text Content (1.1.1). The demo does this.
-Lowest text contrast in this demo: 5.3 to 1 (rule: 4.5). Measured with nothing pressed, at 1280 and 390 px, in Chromium 158 on Windows, 25 December 2026.
+Lowest text contrast in this demo: 5.3 to 1 (rule: 4.5). Measured with nothing pressed, at 1280 and 390 px, in Chromium 158 on Windows, 29 December 2026.
 Seen in: Stardew Valley, Undertale, Shovel Knight, Dead Cells
 Source: Origin, The History of the Web, "Pixel Art Finds Its Home on the Web": "they coined the phrase “Pixel Art” to describe it". "They" are Adele Goldberg and Robert Flegal, in 1982. https://thehistoryoftheweb.com/pixel-art-sites/ (quote found on 24 Dec 2026) The source tells where this comes from. The advice is our opinion.
 Browser support: Works in all major browsers (Baseline Widely available). Browsers support every web feature that the site found in this code.
@@ -57,7 +57,7 @@ Copy and adapt the code. Most of the CSS applies only to this demo. Your page sh
 <div class="stage s-pix">
     <div class="hud"><span role="img" aria-label="2 of 3 lives"><i class="ht"></i><i class="ht"></i><i class="ht e"></i></span><span>◉ ×042</span></div>
     <b class="ttl">WORLD 1-2</b>
-    <div class="menu"><button class="pb on">▶ CONTINUE</button><button class="pb">NEW GAME</button><button class="pb">OPTIONS</button></div><span class="vh" role="status"></span>
+    <div class="menu"><button class="pb on">▶︎ CONTINUE</button><button class="pb">NEW GAME</button><button class="pb">OPTIONS</button></div><span class="vh" role="status"></span>
   </div>
 ```
 
@@ -96,7 +96,7 @@ document.querySelectorAll('.s-pix:not([data-started])').forEach(demo => {
 
   // Pixel art: the menu loads the saved game, starts a new one, or hides the coins
   (() => { const st = demo; const menu = $('.menu', st), [a, b, c] = $$('.pb', menu), hearts = $$('.ht', st), row = hearts[0].parentElement, coins = row.nextElementSibling, title = $('.ttl', st), say = $('.vh', st); let options = false, last = a;
-    const names = () => { const L = options ? [coins.style.visibility ? 'SHOW COINS' : 'HIDE COINS', 'BACK'] : ['CONTINUE', 'NEW GAME', 'OPTIONS'], on = options ? a : last; [a, b, c].forEach((x, i) => { x.hidden = !L[i]; x.classList.toggle('on', x === on); x.textContent = (x === on ? '▶ ' : '') + (L[i] || ''); }); };
+    const names = () => { const L = options ? [coins.style.visibility ? 'SHOW COINS' : 'HIDE COINS', 'BACK'] : ['CONTINUE', 'NEW GAME', 'OPTIONS'], on = options ? a : last; [a, b, c].forEach((x, i) => { x.hidden = !L[i]; x.classList.toggle('on', x === on); x.textContent = (x === on ? '▶︎ ' : '') + (L[i] || ''); }); };
     const load = (world, lives, n) => { title.textContent = 'WORLD ' + world; hearts.forEach((h, i) => h.classList.toggle('e', i >= lives)); if (row.hasAttribute('aria-label')) row.setAttribute('aria-label', lives + ' of 3 lives'); coins.textContent = '◉ ×' + n; say.textContent = 'World ' + world + ', ' + lives + ' lives, ' + +n + ' coins'; };
     a.addEventListener('click', () => { if (options) { coins.style.visibility = coins.style.visibility ? '' : 'hidden'; say.textContent = coins.style.visibility ? 'Coins hidden' : 'Coins shown'; } else { last = a; load('1-2', 2, '042'); } names(); });
     b.addEventListener('click', () => { if (options) options = false; else { last = b; load('1-1', 3, '000'); } names(); });

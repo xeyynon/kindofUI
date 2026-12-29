@@ -39,7 +39,7 @@ A date field with a calendar next to it. The calendar helps people who need the 
 - **Shift+Tab:** Goes back one control. Before the first one comes the last.
 - **Escape:** Closes the dialog. The focus goes back to the button that opened it.
 
-Real key presses in Chromium 158 on Windows, 26 December 2026. Not tested: other browsers and screen readers. W3C guide: [Date picker dialog](https://www.w3.org/WAI/ARIA/apg/patterns/dialog-modal/examples/datepicker-dialog/).
+Real key presses in Chromium 158 on Windows, 29 December 2026. Not tested: other browsers and screen readers. W3C guide: [Date picker dialog](https://www.w3.org/WAI/ARIA/apg/patterns/dialog-modal/examples/datepicker-dialog/).
 
 ## Prompt for an AI assistant
 
@@ -86,7 +86,7 @@ Must do with the keyboard:
 - Tab: Goes to the next control in the dialog. After the last one comes the first.
 - Shift+Tab: Goes back one control. Before the first one comes the last.
 - Escape: Closes the dialog. The focus goes back to the button that opened it.
-Real key presses in Chromium 158 on Windows, 26 December 2026. Not tested: other browsers and screen readers.
+Real key presses in Chromium 158 on Windows, 29 December 2026. Not tested: other browsers and screen readers.
 
 ## Code
 

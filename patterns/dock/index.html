@@ -66,6 +66,7 @@ body{margin:0;background:var(--k-bg);color:var(--k-fg);font:400 16px/1.6 Figtree
 .k-pick span{display:inline-flex;align-items:center;min-height:36px;padding:0 14px;border:1px solid var(--k-line);border-radius:10px;background:var(--k-surface);font:500 14px/1.2 Figtree,system-ui,sans-serif;cursor:pointer}
 .k-pick input:checked+span{background:var(--k-fg);border-color:var(--k-fg);color:var(--k-bg)}
 .k-pick input:focus-visible+span{outline:2px solid var(--k-accent);outline-offset:2px}
+@supports (hanging-punctuation:first){.k-pick input:focus+span{outline:2px solid var(--k-accent);outline-offset:2px}}
 [data-k-fw]>p{margin:0 0 20px}
 [data-k-fw]>p code{font:14px/1.5 "JetBrains Mono",ui-monospace,monospace;overflow-wrap:anywhere}
 .k-shot{margin:6px 0 4px}
@@ -173,6 +174,7 @@ body{margin:0;background:var(--k-bg);color:var(--k-fg);font:400 16px/1.6 Figtree
 .kw-st p{margin:0 0 10px}
 .kw-st button{font:inherit;color:inherit}
 .kw-st :focus-visible,.kw-st:focus-visible{outline:2px solid var(--k-accent);outline-offset:2px}
+@supports (hanging-punctuation:first){}
 .kw-st nav a{text-decoration:none}
 .kw-st nav a:hover{text-decoration:underline}
 .kw-st svg[role=img]{display:block;border-radius:6px}
@@ -193,7 +195,7 @@ body{margin:0;background:var(--k-bg);color:var(--k-fg);font:400 16px/1.6 Figtree
 <div class="k-demo" role="group" aria-label="Live demo: Dock">
 <div class="stage s-dock">
     <div class="mb"><b>Files</b><span>File</span><span>Edit</span><span>View</span></div>
-    <div class="dk"><button type="button" class="run" data-n="Home" aria-label="Home, running" style="background:linear-gradient(#5ac8fa,#007aff)">⌂</button><button type="button" class="run" data-n="Mail" aria-label="Mail, running" style="background:linear-gradient(#64d2ff,#0a84ff)">✉</button><button type="button" data-n="Music" aria-label="Music" style="background:linear-gradient(#ff6b8b,#ff2d55)">♫</button><button type="button" class="run" data-n="Photos" aria-label="Photos, running" style="background:linear-gradient(#ffd60a,#ff9f0a)">✿</button><button type="button" data-n="Notes" aria-label="Notes" style="background:linear-gradient(#ffe082,#ffc107)">✎</button><button type="button" data-n="Settings" aria-label="Settings" style="background:linear-gradient(#a1a1aa,#52525b)">⚙</button></div>
+    <div class="dk"><button type="button" class="run" data-n="Home" aria-label="Home, running" style="background:linear-gradient(#5ac8fa,#007aff)">⌂</button><button type="button" class="run" data-n="Mail" aria-label="Mail, running" style="background:linear-gradient(#64d2ff,#0a84ff)">✉︎</button><button type="button" data-n="Music" aria-label="Music" style="background:linear-gradient(#ff6b8b,#ff2d55)">♫</button><button type="button" class="run" data-n="Photos" aria-label="Photos, running" style="background:linear-gradient(#ffd60a,#ff9f0a)">✿</button><button type="button" data-n="Notes" aria-label="Notes" style="background:linear-gradient(#ffe082,#ffc107)">✎</button><button type="button" data-n="Settings" aria-label="Settings" style="background:linear-gradient(#a1a1aa,#52525b)">⚙︎</button></div>
   </div>
 
 </div>
@@ -251,7 +253,7 @@ Use the kindofui reference code below for the look and behaviour. Adapt it to my
 <div data-k-fw="HTML">
 <div class="k-code"><div class="k-ch"><h3>HTML</h3><button type="button" class="k-btn" data-k-copy aria-label="Copy HTML">Copy</button></div><pre tabindex="0" role="region" aria-label="HTML"><code>&lt;div class=&quot;stage s-dock&quot;&gt;
     &lt;div class=&quot;mb&quot;&gt;&lt;b&gt;Files&lt;/b&gt;&lt;span&gt;File&lt;/span&gt;&lt;span&gt;Edit&lt;/span&gt;&lt;span&gt;View&lt;/span&gt;&lt;/div&gt;
-    &lt;div class=&quot;dk&quot;&gt;&lt;button type=&quot;button&quot; class=&quot;run&quot; data-n=&quot;Home&quot; aria-label=&quot;Home, running&quot; style=&quot;background:linear-gradient(#5ac8fa,#007aff)&quot;&gt;⌂&lt;/button&gt;&lt;button type=&quot;button&quot; class=&quot;run&quot; data-n=&quot;Mail&quot; aria-label=&quot;Mail, running&quot; style=&quot;background:linear-gradient(#64d2ff,#0a84ff)&quot;&gt;✉&lt;/button&gt;&lt;button type=&quot;button&quot; data-n=&quot;Music&quot; aria-label=&quot;Music&quot; style=&quot;background:linear-gradient(#ff6b8b,#ff2d55)&quot;&gt;♫&lt;/button&gt;&lt;button type=&quot;button&quot; class=&quot;run&quot; data-n=&quot;Photos&quot; aria-label=&quot;Photos, running&quot; style=&quot;background:linear-gradient(#ffd60a,#ff9f0a)&quot;&gt;✿&lt;/button&gt;&lt;button type=&quot;button&quot; data-n=&quot;Notes&quot; aria-label=&quot;Notes&quot; style=&quot;background:linear-gradient(#ffe082,#ffc107)&quot;&gt;✎&lt;/button&gt;&lt;button type=&quot;button&quot; data-n=&quot;Settings&quot; aria-label=&quot;Settings&quot; style=&quot;background:linear-gradient(#a1a1aa,#52525b)&quot;&gt;⚙&lt;/button&gt;&lt;/div&gt;
+    &lt;div class=&quot;dk&quot;&gt;&lt;button type=&quot;button&quot; class=&quot;run&quot; data-n=&quot;Home&quot; aria-label=&quot;Home, running&quot; style=&quot;background:linear-gradient(#5ac8fa,#007aff)&quot;&gt;⌂&lt;/button&gt;&lt;button type=&quot;button&quot; class=&quot;run&quot; data-n=&quot;Mail&quot; aria-label=&quot;Mail, running&quot; style=&quot;background:linear-gradient(#64d2ff,#0a84ff)&quot;&gt;✉︎&lt;/button&gt;&lt;button type=&quot;button&quot; data-n=&quot;Music&quot; aria-label=&quot;Music&quot; style=&quot;background:linear-gradient(#ff6b8b,#ff2d55)&quot;&gt;♫&lt;/button&gt;&lt;button type=&quot;button&quot; class=&quot;run&quot; data-n=&quot;Photos&quot; aria-label=&quot;Photos, running&quot; style=&quot;background:linear-gradient(#ffd60a,#ff9f0a)&quot;&gt;✿&lt;/button&gt;&lt;button type=&quot;button&quot; data-n=&quot;Notes&quot; aria-label=&quot;Notes&quot; style=&quot;background:linear-gradient(#ffe082,#ffc107)&quot;&gt;✎&lt;/button&gt;&lt;button type=&quot;button&quot; data-n=&quot;Settings&quot; aria-label=&quot;Settings&quot; style=&quot;background:linear-gradient(#a1a1aa,#52525b)&quot;&gt;⚙︎&lt;/button&gt;&lt;/div&gt;
   &lt;/div&gt;</code></pre></div>
 <div class="k-code"><div class="k-ch"><h3>CSS</h3><button type="button" class="k-btn" data-k-copy aria-label="Copy CSS">Copy</button></div><pre tabindex="0" role="region" aria-label="CSS"><code>/* the tag styles of your page do not change this demo */
 .s-dock :where(button, b) { all: revert; }
@@ -303,7 +305,7 @@ import { Dock } from './kindofui/react/dock';
 
 const apps = [
   { id: 'home', label: 'Home', icon: '⌂', background: 'linear-gradient(#5ac8fa, #007aff)' },
-  { id: 'mail', label: 'Mail', icon: '✉', background: 'linear-gradient(#64d2ff, #0a84ff)' },
+  { id: 'mail', label: 'Mail', icon: '✉︎', background: 'linear-gradient(#64d2ff, #0a84ff)' },
   { id: 'music', label: 'Music', icon: '♫', background: 'linear-gradient(#ff6b8b, #ff2d55)' },
   { id: 'photos', label: 'Photos', icon: '✿', background: 'linear-gradient(#ffd60a, #ff9f0a)' },
   { id: 'notes', label: 'Notes', icon: '✎', background: 'linear-gradient(#ffe082, #ffc107)' }

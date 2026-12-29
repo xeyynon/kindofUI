@@ -66,6 +66,7 @@ body{margin:0;background:var(--k-bg);color:var(--k-fg);font:400 16px/1.6 Figtree
 .k-pick span{display:inline-flex;align-items:center;min-height:36px;padding:0 14px;border:1px solid var(--k-line);border-radius:10px;background:var(--k-surface);font:500 14px/1.2 Figtree,system-ui,sans-serif;cursor:pointer}
 .k-pick input:checked+span{background:var(--k-fg);border-color:var(--k-fg);color:var(--k-bg)}
 .k-pick input:focus-visible+span{outline:2px solid var(--k-accent);outline-offset:2px}
+@supports (hanging-punctuation:first){.k-pick input:focus+span{outline:2px solid var(--k-accent);outline-offset:2px}}
 [data-k-fw]>p{margin:0 0 20px}
 [data-k-fw]>p code{font:14px/1.5 "JetBrains Mono",ui-monospace,monospace;overflow-wrap:anywhere}
 .k-shot{margin:6px 0 4px}
@@ -183,7 +184,7 @@ Use something else when:
 - The app runs on Android: Material Design
 Make it work for everyone:
 - The accent bar shows the selected item only to people who see it. Add aria-current. WCAG 2.2, Name, Role, Value (4.1.2). The demo does this.
-Lowest text contrast in this demo: 5.5 to 1 (rule: 4.5). Measured with nothing pressed, at 1280 and 390 px, in Chromium 158 on Windows, 25 December 2026.
+Lowest text contrast in this demo: 5.5 to 1 (rule: 4.5). Measured with nothing pressed, at 1280 and 390 px, in Chromium 158 on Windows, 29 December 2026.
 Seen in: Windows 11 Settings, Microsoft 365, Teams
 Source: Platform guide, Microsoft, &quot;Materials used in Windows apps&quot;: &quot;Mica surfaces are subtly tinted with the user's desktop background color&quot;. It backs: &quot;soft tinted backgrounds&quot;. https://learn.microsoft.com/en-us/windows/apps/design/signature-experiences/materials (quote found on 24 Dec 2026)
 Browser support: accent-color is not in every major browser yet (web-features). Keep a fallback.

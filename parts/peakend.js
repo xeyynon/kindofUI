@@ -48,6 +48,9 @@ const css = `
 .s-pke label span { display: grid; place-items: center; border: 1px solid #868e9c; border-radius: 6px; font-size: 12px; }
 .s-pke input:checked + span { background: #1f2430; border-color: #1f2430; color: #fff; }
 .s-pke input:focus-visible + span { outline: 2px solid #1d4ed8; outline-offset: 1px; }
+@supports (hanging-punctuation:first) {
+  .s-pke input:focus + span { outline: 2px solid #1d4ed8; outline-offset: 1px; }
+}
 .s-pke dl { display: flex; flex-wrap: wrap; border: 0; gap: 0 8px; }
 .s-pke dl div { display: block; border: 0; padding: 0; flex: 1 1 auto; }
 .s-pke dt { font-size: 11px; }

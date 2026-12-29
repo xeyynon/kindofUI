@@ -3,7 +3,7 @@ import { Dock } from './kindofui/react/dock';
 
 const apps = [
   { id: 'home', label: 'Home', icon: '⌂', background: 'linear-gradient(#5ac8fa, #007aff)' },
-  { id: 'mail', label: 'Mail', icon: '✉', background: 'linear-gradient(#64d2ff, #0a84ff)' },
+  { id: 'mail', label: 'Mail', icon: '✉︎', background: 'linear-gradient(#64d2ff, #0a84ff)' },
   { id: 'music', label: 'Music', icon: '♫', background: 'linear-gradient(#ff6b8b, #ff2d55)' },
   { id: 'photos', label: 'Photos', icon: '✿', background: 'linear-gradient(#ffd60a, #ff9f0a)' },
   { id: 'notes', label: 'Notes', icon: '✎', background: 'linear-gradient(#ffe082, #ffc107)' }

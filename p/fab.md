@@ -26,7 +26,7 @@ One round button floats above the content for the main action. It can open a sho
 
 - **Enter or Space on the button:** Shows the content. The same key hides it again.
 
-Real key presses in Chromium 158 on Windows, 26 December 2026. Not tested: other browsers and screen readers. W3C guide: [Disclosure](https://www.w3.org/WAI/ARIA/apg/patterns/disclosure/).
+Real key presses in Chromium 158 on Windows, 29 December 2026. Not tested: other browsers and screen readers. W3C guide: [Disclosure](https://www.w3.org/WAI/ARIA/apg/patterns/disclosure/).
 
 ## Prompt for an AI assistant
 
@@ -59,7 +59,7 @@ Use the kindofui reference code below for the look and behaviour. Adapt it to my
 
 Must do with the keyboard:
 - Enter or Space on the button: Shows the content. The same key hides it again.
-Real key presses in Chromium 158 on Windows, 26 December 2026. Not tested: other browsers and screen readers.
+Real key presses in Chromium 158 on Windows, 29 December 2026. Not tested: other browsers and screen readers.
 
 ## Code
 
@@ -72,7 +72,7 @@ Copy and adapt the code. Most of the CSS applies only to this demo. Your page sh
     <div class="phone open" id="fabph">
       <div class="hd2">Notes</div><div class="lst"><div></div><div></div><div></div><div></div></div>
       <span class="scrim"></span>
-      <div class="sd"><div class="act"><span>Photo</span><button aria-label="Photo">◉</button></div><div class="act"><span>Checklist</span><button aria-label="Checklist">☑</button></div><div class="act"><span>Voice note</span><button aria-label="Voice note">♪</button></div><button class="main" aria-expanded="true" aria-label="Create">+</button></div>
+      <div class="sd"><div class="act"><span>Photo</span><button aria-label="Photo">◉</button></div><div class="act"><span>Checklist</span><button aria-label="Checklist">☑︎</button></div><div class="act"><span>Voice note</span><button aria-label="Voice note">♪</button></div><button class="main" aria-expanded="true" aria-label="Create">+</button></div>
     </div>
   </div>
 ```

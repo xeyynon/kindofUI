@@ -33,9 +33,9 @@ export function DarkPlayer({ track, art, position, playing, onPlayingChange, onP
         <div className="prog" role="progressbar" aria-label={labels.position} aria-valuenow={Math.floor(position)} aria-valuemin={0} aria-valuemax={track.length} aria-valuetext={`${clock(position)} / ${clock(track.length)}`}><i style={{ width: `${Math.min(100, position / track.length * 100)}%` }} /></div>
         <div className="time"><span>{clock(position)}</span><span>{clock(track.length)}</span></div>
         <div className="ctl">
-          <button type="button" aria-label={labels.previous} onClick={onPrevious}>⏮</button>
-          <button type="button" className="play" aria-label={playing ? labels.pause : labels.play} onClick={() => onPlayingChange(!playing)}>{playing ? '❚❚' : '▶'}</button>
-          <button type="button" aria-label={labels.next} onClick={onNext}>⏭</button>
+          <button type="button" aria-label={labels.previous} onClick={onPrevious}>⏮︎</button>
+          <button type="button" className="play" aria-label={playing ? labels.pause : labels.play} onClick={() => onPlayingChange(!playing)}>{playing ? '❚❚' : '▶︎'}</button>
+          <button type="button" aria-label={labels.next} onClick={onNext}>⏭︎</button>
         </div>
       </div>
       {queue.length > 0 && <ul className="list" role="list" aria-label={labels.upNext}>{queue.map((q, i) => <li key={q.title}><span>{i === 0 && `${labels.upNext}: `}{q.title} <b>{clock(q.length)}</b></span></li>)}</ul>}

@@ -66,6 +66,7 @@ body{margin:0;background:var(--k-bg);color:var(--k-fg);font:400 16px/1.6 Figtree
 .k-pick span{display:inline-flex;align-items:center;min-height:36px;padding:0 14px;border:1px solid var(--k-line);border-radius:10px;background:var(--k-surface);font:500 14px/1.2 Figtree,system-ui,sans-serif;cursor:pointer}
 .k-pick input:checked+span{background:var(--k-fg);border-color:var(--k-fg);color:var(--k-bg)}
 .k-pick input:focus-visible+span{outline:2px solid var(--k-accent);outline-offset:2px}
+@supports (hanging-punctuation:first){.k-pick input:focus+span{outline:2px solid var(--k-accent);outline-offset:2px}}
 [data-k-fw]>p{margin:0 0 20px}
 [data-k-fw]>p code{font:14px/1.5 "JetBrains Mono",ui-monospace,monospace;overflow-wrap:anywhere}
 .k-shot{margin:6px 0 4px}
@@ -188,7 +189,7 @@ const html = `
     <div class="phone open" id="fabph">
       <div class="hd2">Notes</div><div class="lst"><div></div><div></div><div></div><div></div></div>
       <span class="scrim"></span>
-      <div class="sd"><div class="act"><span>Photo</span><button aria-label="Photo">◉</button></div><div class="act"><span>Checklist</span><button aria-label="Checklist">☑</button></div><div class="act"><span>Voice note</span><button aria-label="Voice note">♪</button></div><button class="main" aria-expanded="true" aria-label="Create">+</button></div>
+      <div class="sd"><div class="act"><span>Photo</span><button aria-label="Photo">◉</button></div><div class="act"><span>Checklist</span><button aria-label="Checklist">☑︎</button></div><div class="act"><span>Voice note</span><button aria-label="Voice note">♪</button></div><button class="main" aria-expanded="true" aria-label="Create">+</button></div>
     </div>
   </div>
 `;

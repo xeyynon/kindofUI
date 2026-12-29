@@ -14,7 +14,7 @@ Type that moves: letters stretch, squash and scroll so the words themselves beco
 - **Make it work for everyone:**
   - Add a Pause button. These words move for more than five seconds. WCAG 2.2, Pause, Stop, Hide (2.2.2). The demo does not do this yet.
   - Hide the copies of the line from screen readers, so people hear it once. The demo does this.
-- **Lowest text contrast in this demo:** 6.6 to 1 (rule for large text: 3). Measured with nothing pressed, at 1280 and 390 px, in Chromium 158 on Windows, 25 December 2026.
+- **Lowest text contrast in this demo:** 6.6 to 1 (rule for large text: 3). Measured with nothing pressed, at 1280 and 390 px, in Chromium 158 on Windows, 29 December 2026.
 - **Seen in:** Saul Bass titles for Psycho and North by Northwest, the Se7en titles
 - **Source (origin):** [Art of the Title, North by Northwest](https://www.artofthetitle.com/title/north-by-northwest/#:~:text=is%20often%20credited%20as%20being%20the%20first%20sequence%20to%20use%20kinetic%20type): "is often credited as being the first sequence to use kinetic type".  The film is from 1959. Saul Bass designed the titles. Quote found on 2026-12-24.
 - **About the source:** The source tells where this comes from. The advice is our opinion.
@@ -33,7 +33,7 @@ Use something else when:
 Make it work for everyone:
 - Add a Pause button. These words move for more than five seconds. WCAG 2.2, Pause, Stop, Hide (2.2.2). The demo does not do this yet.
 - Hide the copies of the line from screen readers, so people hear it once. The demo does this.
-Lowest text contrast in this demo: 6.6 to 1 (rule for large text: 3). Measured with nothing pressed, at 1280 and 390 px, in Chromium 158 on Windows, 25 December 2026.
+Lowest text contrast in this demo: 6.6 to 1 (rule for large text: 3). Measured with nothing pressed, at 1280 and 390 px, in Chromium 158 on Windows, 29 December 2026.
 Seen in: Saul Bass titles for Psycho and North by Northwest, the Se7en titles
 Source: Origin, Art of the Title, "North by Northwest": "is often credited as being the first sequence to use kinetic type". The film is from 1959. Saul Bass designed the titles. https://www.artofthetitle.com/title/north-by-northwest/ (quote found on 24 Dec 2026) The source tells where this comes from. The advice is our opinion.
 Browser support: Works in all major browsers (Baseline Widely available). Browsers support every web feature that the site found in this code.

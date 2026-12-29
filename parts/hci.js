@@ -17,7 +17,7 @@ const html = `
     </div></div>
     <div class="pn" data-panel="sg" role="tabpanel" id="hci-p-sg" aria-labelledby="hci-t-sg" tabindex="0" hidden=""><div class="vs2">
       <div><span class="lb2 b">Before</span><span class="flat">Download report</span><small>Plain text. Is it a label or a link? Nothing says "tap me".</small></div>
-      <div><span class="lb2 g">After</span><button type="button" class="dl" data-hci="dl">⬇ Download report</button><small>Shape, colour, icon and a pointer cursor signal that it is clickable.</small></div>
+      <div><span class="lb2 g">After</span><button type="button" class="dl" data-hci="dl">⬇︎ Download report</button><small>Shape, colour, icon and a pointer cursor signal that it is clickable.</small></div>
     </div></div>
     <div class="pn" data-panel="cn" role="tabpanel" id="hci-p-cn" aria-labelledby="hci-t-cn" tabindex="0" hidden=""><div class="vs2">
       <div><span class="lb2 b">Before</span><input class="in" value="31/02/2025" aria-label="Appointment date"><button type="button" class="pay" data-hci="book">Book</button><small class="err" hidden="">Invalid date. Start again.</small><small>Free typing lets people make mistakes, then scolds them afterwards.</small></div>

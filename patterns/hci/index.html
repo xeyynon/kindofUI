@@ -66,6 +66,7 @@ body{margin:0;background:var(--k-bg);color:var(--k-fg);font:400 16px/1.6 Figtree
 .k-pick span{display:inline-flex;align-items:center;min-height:36px;padding:0 14px;border:1px solid var(--k-line);border-radius:10px;background:var(--k-surface);font:500 14px/1.2 Figtree,system-ui,sans-serif;cursor:pointer}
 .k-pick input:checked+span{background:var(--k-fg);border-color:var(--k-fg);color:var(--k-bg)}
 .k-pick input:focus-visible+span{outline:2px solid var(--k-accent);outline-offset:2px}
+@supports (hanging-punctuation:first){.k-pick input:focus+span{outline:2px solid var(--k-accent);outline-offset:2px}}
 [data-k-fw]>p{margin:0 0 20px}
 [data-k-fw]>p code{font:14px/1.5 "JetBrains Mono",ui-monospace,monospace;overflow-wrap:anywhere}
 .k-shot{margin:6px 0 4px}
@@ -197,7 +198,7 @@ body{margin:0;background:var(--k-bg);color:var(--k-fg);font:400 16px/1.6 Figtree
     </div></div>
     <div class="pn" data-panel="sg" role="tabpanel" id="hci-p-sg" aria-labelledby="hci-t-sg" tabindex="0" hidden=""><div class="vs2">
       <div><span class="lb2 b">Before</span><span class="flat">Download report</span><small>Plain text. Is it a label or a link? Nothing says "tap me".</small></div>
-      <div><span class="lb2 g">After</span><button type="button" class="dl" data-hci="dl">⬇ Download report</button><small>Shape, colour, icon and a pointer cursor signal that it is clickable.</small></div>
+      <div><span class="lb2 g">After</span><button type="button" class="dl" data-hci="dl">⬇︎ Download report</button><small>Shape, colour, icon and a pointer cursor signal that it is clickable.</small></div>
     </div></div>
     <div class="pn" data-panel="cn" role="tabpanel" id="hci-p-cn" aria-labelledby="hci-t-cn" tabindex="0" hidden=""><div class="vs2">
       <div><span class="lb2 b">Before</span><input class="in" value="31/02/2025" aria-label="Appointment date"><button type="button" class="pay" data-hci="book">Book</button><small class="err" hidden="">Invalid date. Start again.</small><small>Free typing lets people make mistakes, then scolds them afterwards.</small></div>
@@ -229,7 +230,7 @@ body{margin:0;background:var(--k-bg);color:var(--k-fg);font:400 16px/1.6 Figtree
 <div><dt><kbd>Right Arrow</kbd> or <kbd>Left Arrow</kbd></dt><dd>Shows the panel of the tab at once. (W3C: optional)</dd></div>
 <div><dt><kbd>Tab</kbd></dt><dd>Leaves the tab list. It does not stop on each tab.</dd></div>
 </dl>
-<p>Real key presses in Chromium 158 on Windows, 26 December 2026. Not tested: other browsers and screen readers. W3C guide: <a href="https://www.w3.org/WAI/ARIA/apg/patterns/tabs/">Tabs</a>.</p>
+<p>Real key presses in Chromium 158 on Windows, 29 December 2026. Not tested: other browsers and screen readers. W3C guide: <a href="https://www.w3.org/WAI/ARIA/apg/patterns/tabs/">Tabs</a>.</p>
 </section>
 <h2 class="k-h">Prompt for an AI assistant</h2>
 <div class="k-code"><div class="k-ch"><h3>Prompt</h3><button type="button" class="k-btn" data-k-copy aria-label="Copy Prompt">Copy</button></div><pre tabindex="0" role="region" aria-label="Prompt" class="k-wrap"><code>Help me use HCI: Human-Computer Interaction on my project.
@@ -261,7 +262,7 @@ Must do with the keyboard:
 - End: Goes to the last tab. (W3C: optional)
 - Right Arrow or Left Arrow: Shows the panel of the tab at once. (W3C: optional)
 - Tab: Leaves the tab list. It does not stop on each tab.
-Real key presses in Chromium 158 on Windows, 26 December 2026. Not tested: other browsers and screen readers.
+Real key presses in Chromium 158 on Windows, 29 December 2026. Not tested: other browsers and screen readers.
 
 Important: This code shows different versions to compare. Build &quot;After&quot;. &quot;Before&quot; shows the mistake: do not copy it.</code></pre></div>
 <h2 class="k-h">Code</h2>
@@ -281,7 +282,7 @@ Important: This code shows different versions to compare. Build &quot;After&quot
     &lt;/div&gt;&lt;/div&gt;
     &lt;div class=&quot;pn&quot; data-panel=&quot;sg&quot; role=&quot;tabpanel&quot; id=&quot;hci-p-sg&quot; aria-labelledby=&quot;hci-t-sg&quot; tabindex=&quot;0&quot; hidden=&quot;&quot;&gt;&lt;div class=&quot;vs2&quot;&gt;
       &lt;div&gt;&lt;span class=&quot;lb2 b&quot;&gt;Before&lt;/span&gt;&lt;span class=&quot;flat&quot;&gt;Download report&lt;/span&gt;&lt;small&gt;Plain text. Is it a label or a link? Nothing says &quot;tap me&quot;.&lt;/small&gt;&lt;/div&gt;
-      &lt;div&gt;&lt;span class=&quot;lb2 g&quot;&gt;After&lt;/span&gt;&lt;button type=&quot;button&quot; class=&quot;dl&quot; data-hci=&quot;dl&quot;&gt;⬇ Download report&lt;/button&gt;&lt;small&gt;Shape, colour, icon and a pointer cursor signal that it is clickable.&lt;/small&gt;&lt;/div&gt;
+      &lt;div&gt;&lt;span class=&quot;lb2 g&quot;&gt;After&lt;/span&gt;&lt;button type=&quot;button&quot; class=&quot;dl&quot; data-hci=&quot;dl&quot;&gt;⬇︎ Download report&lt;/button&gt;&lt;small&gt;Shape, colour, icon and a pointer cursor signal that it is clickable.&lt;/small&gt;&lt;/div&gt;
     &lt;/div&gt;&lt;/div&gt;
     &lt;div class=&quot;pn&quot; data-panel=&quot;cn&quot; role=&quot;tabpanel&quot; id=&quot;hci-p-cn&quot; aria-labelledby=&quot;hci-t-cn&quot; tabindex=&quot;0&quot; hidden=&quot;&quot;&gt;&lt;div class=&quot;vs2&quot;&gt;
       &lt;div&gt;&lt;span class=&quot;lb2 b&quot;&gt;Before&lt;/span&gt;&lt;input class=&quot;in&quot; value=&quot;31/02/2025&quot; aria-label=&quot;Appointment date&quot;&gt;&lt;button type=&quot;button&quot; class=&quot;pay&quot; data-hci=&quot;book&quot;&gt;Book&lt;/button&gt;&lt;small class=&quot;err&quot; hidden=&quot;&quot;&gt;Invalid date. Start again.&lt;/small&gt;&lt;small&gt;Free typing lets people make mistakes, then scolds them afterwards.&lt;/small&gt;&lt;/div&gt;

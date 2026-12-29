@@ -66,6 +66,7 @@ body{margin:0;background:var(--k-bg);color:var(--k-fg);font:400 16px/1.6 Figtree
 .k-pick span{display:inline-flex;align-items:center;min-height:36px;padding:0 14px;border:1px solid var(--k-line);border-radius:10px;background:var(--k-surface);font:500 14px/1.2 Figtree,system-ui,sans-serif;cursor:pointer}
 .k-pick input:checked+span{background:var(--k-fg);border-color:var(--k-fg);color:var(--k-bg)}
 .k-pick input:focus-visible+span{outline:2px solid var(--k-accent);outline-offset:2px}
+@supports (hanging-punctuation:first){.k-pick input:focus+span{outline:2px solid var(--k-accent);outline-offset:2px}}
 [data-k-fw]>p{margin:0 0 20px}
 [data-k-fw]>p code{font:14px/1.5 "JetBrains Mono",ui-monospace,monospace;overflow-wrap:anywhere}
 .k-shot{margin:6px 0 4px}
@@ -168,7 +169,7 @@ Use something else when:
 Make it work for everyone:
 - Keep the text almost black. Grey text on grey paper gets too pale quickly. WCAG 2.2, Contrast (Minimum) (1.4.3). The demo does this.
 - Let readers make the text larger, and let the page count change with it. WCAG 2.2, Resize Text (1.4.4). The demo does not do this yet.
-Lowest text contrast in this demo: 5.9 to 1 (rule: 4.5). Measured with nothing pressed, at 1280 and 390 px, in Chromium 158 on Windows, 25 December 2026.
+Lowest text contrast in this demo: 5.9 to 1 (rule: 4.5). Measured with nothing pressed, at 1280 and 390 px, in Chromium 158 on Windows, 29 December 2026.
 Seen in: Kindle, Kobo, reading and focus modes
 Source: Study, Benedetto and others, 2013, &quot;E-Readers and Visual Fatigue&quot;: &quot;reading on the LCD (Kindle Fire HD) triggers higher visual fatigue&quot;. It backs: &quot;Real e-ink screens tire the eyes less than an ordinary screen&quot;. The study compared e-ink readers with a tablet. It did not test the e-ink look on an ordinary screen. https://doi.org/10.1371/journal.pone.0083676 (quote found on 24 Dec 2026)
 Browser support: Works in all major browsers (Baseline Widely available). Browsers support every web feature that the site found in this code.

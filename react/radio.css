@@ -16,6 +16,9 @@
 .kui-radio em { font-style: normal; font-variant-numeric: tabular-nums; }
 .kui-radio input { -webkit-appearance: none; appearance: none; flex: none; width: 18px; height: 18px; margin: 0; border: 2px solid #766c68; border-radius: 50%; background: #fff; cursor: inherit; }
 .kui-radio input:checked { border: 6px solid #8a3b12; }
+@supports (hanging-punctuation:first) {
+  .kui-radio input:focus { outline: 2px solid #1f4fbf; outline-offset: 2px; }
+}
 .kui-radio label:has(:checked) { background: #faf0e9; }
 .kui-radio label:has(:disabled) { color: #645b58; cursor: default; }
 .kui-radio input:disabled { border-color: #c4bdba; background: #efecea; }
