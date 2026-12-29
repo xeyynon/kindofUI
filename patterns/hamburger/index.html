@@ -9,13 +9,13 @@
 <script>addEventListener("load",function(){try{navigator.serviceWorker.register("/sw.js").catch(function(){})}catch(e){}})</script>
 <title>Hamburger menu: live demo, when to use it and code | kindofui</title>
 <meta name="description" content="Three lines that open a hidden menu. This saves space on small screens. The demo hides all its links to show the menu.">
-<link rel="canonical" href="https://kindofui.vercel.app/patterns/hamburger">
+<link rel="canonical" href="https://kindofui.suryapratik.dev/patterns/hamburger">
 <meta property="og:type" content="article">
 <meta property="og:site_name" content="kindofui">
 <meta property="og:title" content="Hamburger menu: live demo, when to use it and code | kindofui">
 <meta property="og:description" content="Three lines that open a hidden menu. This saves space on small screens. The demo hides all its links to show the menu.">
-<meta property="og:url" content="https://kindofui.vercel.app/patterns/hamburger">
-<meta property="og:image" content="https://kindofui.vercel.app/docs/og.png">
+<meta property="og:url" content="https://kindofui.suryapratik.dev/patterns/hamburger">
+<meta property="og:image" content="https://kindofui.suryapratik.dev/docs/og.png">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" type="image/png" href="/patterns/icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -379,7 +379,7 @@ Real key presses in Chromium 158 on Windows, 26 December 2026. Not tested: other
 </details>
 </div>
 <div data-k-fw="React" hidden>
-<div class="k-code"><div class="k-ch"><h3>Install</h3><button type="button" class="k-btn" data-k-copy aria-label="Copy Install">Copy</button></div><pre tabindex="0" role="region" aria-label="Install" class="k-wrap"><code>npx shadcn add https://kindofui.vercel.app/r/react-hamburger.json</code></pre></div>
+<div class="k-code"><div class="k-ch"><h3>Install</h3><button type="button" class="k-btn" data-k-copy aria-label="Copy Install">Copy</button></div><pre tabindex="0" role="region" aria-label="Install" class="k-wrap"><code>npx shadcn add https://kindofui.suryapratik.dev/r/react-hamburger.json</code></pre></div>
 <p>Run the command in the folder of your project. It adds two files to src/kindofui/react: hamburger.tsx and hamburger.css.</p>
 <div class="k-code"><div class="k-ch"><h3>Example</h3><button type="button" class="k-btn" data-k-copy aria-label="Copy Example">Copy</button></div><pre tabindex="0" role="region" aria-label="Example"><code>import { useState } from 'react';
 import { HamburgerMenu } from './kindofui/react/hamburger';
@@ -395,7 +395,7 @@ export default function App() {
     &lt;/HamburgerMenu&gt;
   );
 }</code></pre></div>
-<div class="k-code"><div class="k-ch"><h3>hamburger.tsx</h3><button type="button" class="k-btn" data-k-copy aria-label="Copy hamburger.tsx">Copy</button></div><pre tabindex="0" role="region" aria-label="hamburger.tsx"><code>// Hamburger menu, from kindofui: https://kindofui.vercel.app/patterns/hamburger
+<div class="k-code"><div class="k-ch"><h3>hamburger.tsx</h3><button type="button" class="k-btn" data-k-copy aria-label="Copy hamburger.tsx">Copy</button></div><pre tabindex="0" role="region" aria-label="hamburger.tsx"><code>// Hamburger menu, from kindofui: https://kindofui.suryapratik.dev/patterns/hamburger
 // SPDX-License-Identifier: MIT-0
 'use client';
 import { useId, useRef, useState } from 'react';
@@ -437,7 +437,7 @@ export function HamburgerMenu({ brand, links, menuLabel = 'Menu', navLabel = 'Si
     &lt;/div&gt;
   );
 }</code></pre></div>
-<div class="k-code"><div class="k-ch"><h3>hamburger.css</h3><button type="button" class="k-btn" data-k-copy aria-label="Copy hamburger.css">Copy</button></div><pre tabindex="0" role="region" aria-label="hamburger.css"><code>/* Hamburger menu, from kindofui: https://kindofui.vercel.app/patterns/hamburger
+<div class="k-code"><div class="k-ch"><h3>hamburger.css</h3><button type="button" class="k-btn" data-k-copy aria-label="Copy hamburger.css">Copy</button></div><pre tabindex="0" role="region" aria-label="hamburger.css"><code>/* Hamburger menu, from kindofui: https://kindofui.suryapratik.dev/patterns/hamburger
    SPDX-License-Identifier: MIT-0 */
 .kui-hamburger, .kui-hamburger *, .kui-hamburger *::before, .kui-hamburger *::after { box-sizing: border-box; }
 .kui-hamburger { overflow-wrap: break-word; font: 15px/1.55 system-ui, sans-serif; color-scheme: light; position: relative; overflow: hidden; color: #1b1d22; min-height: 230px; border: 1px solid #e5e7eb; background: #fff; font-size: 14px; }
@@ -465,7 +465,7 @@ export function HamburgerMenu({ brand, links, menuLabel = 'Menu', navLabel = 'Si
 <p>This is a React 19 component with TypeScript types. It uses only React and plain CSS. The files are yours, so you can change them.</p>
 </div>
 <div data-k-fw="Vue" hidden>
-<div class="k-code"><div class="k-ch"><h3>Install</h3><button type="button" class="k-btn" data-k-copy aria-label="Copy Install">Copy</button></div><pre tabindex="0" role="region" aria-label="Install" class="k-wrap"><code>npx shadcn add https://kindofui.vercel.app/r/hamburger.json</code></pre></div>
+<div class="k-code"><div class="k-ch"><h3>Install</h3><button type="button" class="k-btn" data-k-copy aria-label="Copy Install">Copy</button></div><pre tabindex="0" role="region" aria-label="Install" class="k-wrap"><code>npx shadcn add https://kindofui.suryapratik.dev/r/hamburger.json</code></pre></div>
 <p>Run the command in the folder of your project. It adds one file: <code>src/kindofui/hamburger.js</code>. <a href="/parts/hamburger.js" download>Or download the file.</a></p>
 <div class="k-code"><div class="k-ch"><h3>Use in Vue</h3><button type="button" class="k-btn" data-k-copy aria-label="Copy Use in Vue">Copy</button></div><pre tabindex="0" role="region" aria-label="Use in Vue" class="k-wrap"><code>&lt;script setup&gt;
 import './kindofui/hamburger.js';

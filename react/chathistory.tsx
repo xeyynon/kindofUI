@@ -1,4 +1,4 @@
-// Chat history and search, from kindofui: https://kindofui.vercel.app/patterns/chathistory
+// Chat history and search, from kindofui: https://kindofui.suryapratik.dev/patterns/chathistory
 // SPDX-License-Identifier: MIT-0
 'use client';
 import { useEffect, useState } from 'react';

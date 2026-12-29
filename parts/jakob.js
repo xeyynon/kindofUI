@@ -1,4 +1,4 @@
-// Jakob's law, from kindofui: https://kindofui.vercel.app/patterns/jakob
+// Jakob's law, from kindofui: https://kindofui.suryapratik.dev/patterns/jakob
 // SPDX-License-Identifier: MIT-0
 // Use it as <kui-jakob></kui-jakob>. To change the text or the look, edit "html" and "css" below, then reload the page.
 {

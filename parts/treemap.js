@@ -1,4 +1,4 @@
-// Treemap, from kindofui: https://kindofui.vercel.app/patterns/treemap
+// Treemap, from kindofui: https://kindofui.suryapratik.dev/patterns/treemap
 // SPDX-License-Identifier: MIT-0
 // Use it as <kui-treemap></kui-treemap>. To change the text or the look, edit "html" and "css" below, then reload the page.
 {

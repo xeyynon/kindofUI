@@ -1,4 +1,4 @@
-// Number stepper, from kindofui: https://kindofui.vercel.app/patterns/numstep
+// Number stepper, from kindofui: https://kindofui.suryapratik.dev/patterns/numstep
 // SPDX-License-Identifier: MIT-0
 'use client';
 import { useId, useState } from 'react';

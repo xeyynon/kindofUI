@@ -1,4 +1,4 @@
-// Custom instructions, from kindofui: https://kindofui.vercel.app/patterns/airules
+// Custom instructions, from kindofui: https://kindofui.suryapratik.dev/patterns/airules
 // SPDX-License-Identifier: MIT-0
 // Use it as <kui-airules></kui-airules>. To change the text or the look, edit "html" and "css" below, then reload the page.
 {

@@ -1,4 +1,4 @@
-// Range slider, from kindofui: https://kindofui.vercel.app/patterns/rangeslider
+// Range slider, from kindofui: https://kindofui.suryapratik.dev/patterns/rangeslider
 // SPDX-License-Identifier: MIT-0
 'use client';
 import { useRef, useState } from 'react';

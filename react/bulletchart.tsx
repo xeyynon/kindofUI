@@ -1,4 +1,4 @@
-// Bullet chart, from kindofui: https://kindofui.vercel.app/patterns/bulletchart
+// Bullet chart, from kindofui: https://kindofui.suryapratik.dev/patterns/bulletchart
 // SPDX-License-Identifier: MIT-0
 import { useId } from 'react';
 import type { ComponentProps, ReactNode } from 'react';

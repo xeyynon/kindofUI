@@ -1,4 +1,4 @@
-// Image gallery, from kindofui: https://kindofui.vercel.app/patterns/gallery
+// Image gallery, from kindofui: https://kindofui.suryapratik.dev/patterns/gallery
 // SPDX-License-Identifier: MIT-0
 'use client';
 import { useEffect, useId, useRef, useState } from 'react';

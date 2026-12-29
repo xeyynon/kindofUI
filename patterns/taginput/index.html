@@ -9,13 +9,13 @@
 <script>addEventListener("load",function(){try{navigator.serviceWorker.register("/sw.js").catch(function(){})}catch(e){}})</script>
 <title>Tag input: live demo, when to use it and code | kindofui</title>
 <meta name="description" content="A text field that turns each entry into a small tag. People can see, check and remove each entry.">
-<link rel="canonical" href="https://kindofui.vercel.app/patterns/taginput">
+<link rel="canonical" href="https://kindofui.suryapratik.dev/patterns/taginput">
 <meta property="og:type" content="article">
 <meta property="og:site_name" content="kindofui">
 <meta property="og:title" content="Tag input: live demo, when to use it and code | kindofui">
 <meta property="og:description" content="A text field that turns each entry into a small tag. People can see, check and remove each entry.">
-<meta property="og:url" content="https://kindofui.vercel.app/patterns/taginput">
-<meta property="og:image" content="https://kindofui.vercel.app/docs/og.png">
+<meta property="og:url" content="https://kindofui.suryapratik.dev/patterns/taginput">
+<meta property="og:image" content="https://kindofui.suryapratik.dev/docs/og.png">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" type="image/png" href="/patterns/icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -440,7 +440,7 @@ stateMenu(document.querySelector('.s-tagin'), states);
 </details>
 </div>
 <div data-k-fw="React" hidden>
-<div class="k-code"><div class="k-ch"><h3>Install</h3><button type="button" class="k-btn" data-k-copy aria-label="Copy Install">Copy</button></div><pre tabindex="0" role="region" aria-label="Install" class="k-wrap"><code>npx shadcn add https://kindofui.vercel.app/r/react-taginput.json</code></pre></div>
+<div class="k-code"><div class="k-ch"><h3>Install</h3><button type="button" class="k-btn" data-k-copy aria-label="Copy Install">Copy</button></div><pre tabindex="0" role="region" aria-label="Install" class="k-wrap"><code>npx shadcn add https://kindofui.suryapratik.dev/r/react-taginput.json</code></pre></div>
 <p>Run the command in the folder of your project. It adds two files to src/kindofui/react: taginput.tsx and taginput.css.</p>
 <div class="k-code"><div class="k-ch"><h3>Example</h3><button type="button" class="k-btn" data-k-copy aria-label="Copy Example">Copy</button></div><pre tabindex="0" role="region" aria-label="Example"><code>import { useState } from 'react';
 import { TagInput } from './kindofui/react/taginput';
@@ -453,7 +453,7 @@ export default function App() {
       hint=&quot;Press Enter or comma to add. Press Backspace to remove the last one.&quot; /&gt;
   );
 }</code></pre></div>
-<div class="k-code"><div class="k-ch"><h3>taginput.tsx</h3><button type="button" class="k-btn" data-k-copy aria-label="Copy taginput.tsx">Copy</button></div><pre tabindex="0" role="region" aria-label="taginput.tsx"><code>// Tag input, from kindofui: https://kindofui.vercel.app/patterns/taginput
+<div class="k-code"><div class="k-ch"><h3>taginput.tsx</h3><button type="button" class="k-btn" data-k-copy aria-label="Copy taginput.tsx">Copy</button></div><pre tabindex="0" role="region" aria-label="taginput.tsx"><code>// Tag input, from kindofui: https://kindofui.suryapratik.dev/patterns/taginput
 // SPDX-License-Identifier: MIT-0
 'use client';
 import { useEffect, useId, useRef, useState } from 'react';
@@ -542,7 +542,7 @@ export function TagInput({ label, value, defaultValue = [], onValueChange, hint,
     &lt;/div&gt;
   );
 }</code></pre></div>
-<div class="k-code"><div class="k-ch"><h3>taginput.css</h3><button type="button" class="k-btn" data-k-copy aria-label="Copy taginput.css">Copy</button></div><pre tabindex="0" role="region" aria-label="taginput.css"><code>/* Tag input, from kindofui: https://kindofui.vercel.app/patterns/taginput
+<div class="k-code"><div class="k-ch"><h3>taginput.css</h3><button type="button" class="k-btn" data-k-copy aria-label="Copy taginput.css">Copy</button></div><pre tabindex="0" role="region" aria-label="taginput.css"><code>/* Tag input, from kindofui: https://kindofui.suryapratik.dev/patterns/taginput
    SPDX-License-Identifier: MIT-0 */
 .kui-taginput { --body: &quot;Figtree&quot;,system-ui,sans-serif; position: relative; overflow-wrap: break-word; font: 15px/1.55 system-ui, sans-serif; color-scheme: light; color: #1f2430; display: grid; gap: 7px; align-content: start; font-size: 13px; }
 /* fonts used (all on Google Fonts): Figtree */
@@ -564,7 +564,7 @@ export function TagInput({ label, value, defaultValue = [], onValueChange, hint,
 <p>This is a React 19 component with TypeScript types. It uses only React and plain CSS. The files are yours, so you can change them.</p>
 </div>
 <div data-k-fw="Vue" hidden>
-<div class="k-code"><div class="k-ch"><h3>Install</h3><button type="button" class="k-btn" data-k-copy aria-label="Copy Install">Copy</button></div><pre tabindex="0" role="region" aria-label="Install" class="k-wrap"><code>npx shadcn add https://kindofui.vercel.app/r/taginput.json</code></pre></div>
+<div class="k-code"><div class="k-ch"><h3>Install</h3><button type="button" class="k-btn" data-k-copy aria-label="Copy Install">Copy</button></div><pre tabindex="0" role="region" aria-label="Install" class="k-wrap"><code>npx shadcn add https://kindofui.suryapratik.dev/r/taginput.json</code></pre></div>
 <p>Run the command in the folder of your project. It adds one file: <code>src/kindofui/taginput.js</code>. <a href="/parts/taginput.js" download>Or download the file.</a></p>
 <div class="k-code"><div class="k-ch"><h3>Use in Vue</h3><button type="button" class="k-btn" data-k-copy aria-label="Copy Use in Vue">Copy</button></div><pre tabindex="0" role="region" aria-label="Use in Vue" class="k-wrap"><code>&lt;script setup&gt;
 import './kindofui/taginput.js';

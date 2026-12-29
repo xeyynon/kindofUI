@@ -1,4 +1,4 @@
-// Atomic design, from kindofui: https://kindofui.vercel.app/patterns/atomic
+// Atomic design, from kindofui: https://kindofui.suryapratik.dev/patterns/atomic
 // SPDX-License-Identifier: MIT-0
 // Use it as <kui-atomic></kui-atomic>. To change the text or the look, edit "html" and "css" below, then reload the page.
 {

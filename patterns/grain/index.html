@@ -9,13 +9,13 @@
 <script>addEventListener("load",function(){try{navigator.serviceWorker.register("/sw.js").catch(function(){})}catch(e){}})</script>
 <title>Grain / noise texture: live demo, when to use it and code | kindofui</title>
 <meta name="description" content="A fine film-like noise over gradients and flat colors. It removes the &quot;too digital&quot; look and hides color banding.">
-<link rel="canonical" href="https://kindofui.vercel.app/patterns/grain">
+<link rel="canonical" href="https://kindofui.suryapratik.dev/patterns/grain">
 <meta property="og:type" content="article">
 <meta property="og:site_name" content="kindofui">
 <meta property="og:title" content="Grain / noise texture: live demo, when to use it and code | kindofui">
 <meta property="og:description" content="A fine film-like noise over gradients and flat colors. It removes the &quot;too digital&quot; look and hides color banding.">
-<meta property="og:url" content="https://kindofui.vercel.app/patterns/grain">
-<meta property="og:image" content="https://kindofui.vercel.app/docs/og.png">
+<meta property="og:url" content="https://kindofui.suryapratik.dev/patterns/grain">
+<meta property="og:image" content="https://kindofui.suryapratik.dev/docs/og.png">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" type="image/png" href="/patterns/icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -208,7 +208,7 @@ Use the kindofui reference code below for the look and behaviour. Adapt it to my
 .s-grain .b { right: 12px; }</code></pre></div>
 </div>
 <div data-k-fw="React" hidden>
-<div class="k-code"><div class="k-ch"><h3>Install</h3><button type="button" class="k-btn" data-k-copy aria-label="Copy Install">Copy</button></div><pre tabindex="0" role="region" aria-label="Install" class="k-wrap"><code>npx shadcn add https://kindofui.vercel.app/r/react-grain.json</code></pre></div>
+<div class="k-code"><div class="k-ch"><h3>Install</h3><button type="button" class="k-btn" data-k-copy aria-label="Copy Install">Copy</button></div><pre tabindex="0" role="region" aria-label="Install" class="k-wrap"><code>npx shadcn add https://kindofui.suryapratik.dev/r/react-grain.json</code></pre></div>
 <p>Run the command in the folder of your project. It adds two files to src/kindofui/react: grain.tsx and grain.css.</p>
 <div class="k-code"><div class="k-ch"><h3>Example</h3><button type="button" class="k-btn" data-k-copy aria-label="Copy Example">Copy</button></div><pre tabindex="0" role="region" aria-label="Example"><code>import { Grain } from './kindofui/react/grain';
 
@@ -220,7 +220,7 @@ export default function App() {
     &lt;/Grain&gt;
   );
 }</code></pre></div>
-<div class="k-code"><div class="k-ch"><h3>grain.tsx</h3><button type="button" class="k-btn" data-k-copy aria-label="Copy grain.tsx">Copy</button></div><pre tabindex="0" role="region" aria-label="grain.tsx"><code>// Grain / noise texture, from kindofui: https://kindofui.vercel.app/patterns/grain
+<div class="k-code"><div class="k-ch"><h3>grain.tsx</h3><button type="button" class="k-btn" data-k-copy aria-label="Copy grain.tsx">Copy</button></div><pre tabindex="0" role="region" aria-label="grain.tsx"><code>// Grain / noise texture, from kindofui: https://kindofui.suryapratik.dev/patterns/grain
 // SPDX-License-Identifier: MIT-0
 'use client';
 import type { ComponentProps, CSSProperties } from 'react';
@@ -239,7 +239,7 @@ export function Grain({ amount = .9, className = '', style, children, ...rest }:
     &lt;/div&gt;
   );
 }</code></pre></div>
-<div class="k-code"><div class="k-ch"><h3>grain.css</h3><button type="button" class="k-btn" data-k-copy aria-label="Copy grain.css">Copy</button></div><pre tabindex="0" role="region" aria-label="grain.css"><code>/* Grain / noise texture, from kindofui: https://kindofui.vercel.app/patterns/grain
+<div class="k-code"><div class="k-ch"><h3>grain.css</h3><button type="button" class="k-btn" data-k-copy aria-label="Copy grain.css">Copy</button></div><pre tabindex="0" role="region" aria-label="grain.css"><code>/* Grain / noise texture, from kindofui: https://kindofui.suryapratik.dev/patterns/grain
    SPDX-License-Identifier: MIT-0 */
 .kui-grain { --mono: &quot;JetBrains Mono&quot;,ui-monospace,monospace; position: relative; overflow-wrap: break-word; font: 15px/1.55 system-ui, sans-serif; color-scheme: light; place-items: safe center; display: block; }
 /* fonts used (all on Google Fonts): JetBrains Mono, DM Serif Display */

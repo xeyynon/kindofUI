@@ -1,4 +1,4 @@
-// Accessibility-first (WCAG), from kindofui: https://kindofui.vercel.app/patterns/a11y
+// Accessibility-first (WCAG), from kindofui: https://kindofui.suryapratik.dev/patterns/a11y
 // SPDX-License-Identifier: MIT-0
 // Use it as <kui-a11y></kui-a11y>. To change the text or the look, edit "html" and "css" below, then reload the page.
 {

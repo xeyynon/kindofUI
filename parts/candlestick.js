@@ -1,4 +1,4 @@
-// Candlestick chart, from kindofui: https://kindofui.vercel.app/patterns/candlestick
+// Candlestick chart, from kindofui: https://kindofui.suryapratik.dev/patterns/candlestick
 // SPDX-License-Identifier: MIT-0
 // Use it as <kui-candlestick></kui-candlestick>. To change the text or the look, edit "html" and "css" below, then reload the page.
 {

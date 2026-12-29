@@ -1,4 +1,4 @@
-// Notification center, from kindofui: https://kindofui.vercel.app/patterns/notifications
+// Notification center, from kindofui: https://kindofui.suryapratik.dev/patterns/notifications
 // SPDX-License-Identifier: MIT-0
 'use client';
 import { useId, useRef, useState } from 'react';

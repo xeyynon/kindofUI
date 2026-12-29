@@ -1,4 +1,4 @@
-// Customer journey map, from kindofui: https://kindofui.vercel.app/patterns/journey
+// Customer journey map, from kindofui: https://kindofui.suryapratik.dev/patterns/journey
 // SPDX-License-Identifier: MIT-0
 // Use it as <kui-journey></kui-journey>. To change the text or the look, edit "html" and "css" below, then reload the page.
 {

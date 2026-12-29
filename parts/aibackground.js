@@ -1,4 +1,4 @@
-// Background task that reports back, from kindofui: https://kindofui.vercel.app/patterns/aibackground
+// Background task that reports back, from kindofui: https://kindofui.suryapratik.dev/patterns/aibackground
 // SPDX-License-Identifier: MIT-0
 // Use it as <kui-aibackground></kui-aibackground>. To change the text or the look, edit "html" and "css" below, then reload the page.
 {

@@ -1,4 +1,4 @@
-// Activity log with undo, from kindofui: https://kindofui.vercel.app/patterns/agentundo
+// Activity log with undo, from kindofui: https://kindofui.suryapratik.dev/patterns/agentundo
 // SPDX-License-Identifier: MIT-0
 // Use it as <kui-agentundo></kui-agentundo>. To change the text or the look, edit "html" and "css" below, then reload the page.
 {

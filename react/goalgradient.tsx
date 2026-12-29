@@ -1,4 +1,4 @@
-// Goal-gradient effect, from kindofui: https://kindofui.vercel.app/patterns/goalgradient
+// Goal-gradient effect, from kindofui: https://kindofui.suryapratik.dev/patterns/goalgradient
 // SPDX-License-Identifier: MIT-0
 'use client';
 import type { ComponentProps, ReactNode } from 'react';

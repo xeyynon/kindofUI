@@ -1,4 +1,4 @@
-/* Scatter plot, from kindofui: https://kindofui.vercel.app/patterns/scatter
+/* Scatter plot, from kindofui: https://kindofui.suryapratik.dev/patterns/scatter
    SPDX-License-Identifier: MIT-0 */
 .kui-scatter { --body: "Figtree",system-ui,sans-serif; position: relative; overflow-wrap: break-word; color-scheme: light; --c1: #3b62cc; --c2: #d1621f; --c3: #0c8f79; --rest: #a3abb8; --ink: #1f2430; --soft: #5b6475; --grid: #e3e6ec; height: auto; background: #fff; color: var(--ink); font: 13px/1.4 var(--body); display: flex; flex-direction: column; gap: 8px; }
 /* fonts used (all on Google Fonts): Figtree */

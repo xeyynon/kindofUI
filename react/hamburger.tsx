@@ -1,4 +1,4 @@
-// Hamburger menu, from kindofui: https://kindofui.vercel.app/patterns/hamburger
+// Hamburger menu, from kindofui: https://kindofui.suryapratik.dev/patterns/hamburger
 // SPDX-License-Identifier: MIT-0
 'use client';
 import { useId, useRef, useState } from 'react';

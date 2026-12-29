@@ -9,7 +9,7 @@
 //   node scripts/pattern-pages.cjs          write the files
 //   node scripts/pattern-pages.cjs --check  exit 1 if any file differs from what patterns.json would produce
 const fs = require('fs'), path = require('path');
-const ROOT = path.join(__dirname, '..'), SITE = 'https://kindofui.vercel.app', REPO = 'https://github.com/xeyynon/kindofUI';
+const ROOT = path.join(__dirname, '..'), SITE = 'https://kindofui.suryapratik.dev', REPO = 'https://github.com/xeyynon/kindofUI';
 const data = JSON.parse(fs.readFileSync(path.join(ROOT, 'patterns.json'), 'utf8')), P = data.patterns;
 const esc = s => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
 const stop = s => /[.!?]$/.test(s) ? s : s + '.';

@@ -1,4 +1,4 @@
-// Text input, from kindofui: https://kindofui.vercel.app/patterns/textinput
+// Text input, from kindofui: https://kindofui.suryapratik.dev/patterns/textinput
 // SPDX-License-Identifier: MIT-0
 'use client';
 import { useEffect, useId, useRef, useState } from 'react';

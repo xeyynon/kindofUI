@@ -1,4 +1,4 @@
-// Forecast with a range, from kindofui: https://kindofui.vercel.app/patterns/forecast
+// Forecast with a range, from kindofui: https://kindofui.suryapratik.dev/patterns/forecast
 // SPDX-License-Identifier: MIT-0
 'use client';
 import { useId, useState } from 'react';

@@ -1,6 +1,6 @@
 /* ---------- For AI agents: a short explanation for people, with the files agents read ---------- */
 (() => {
-  const SITE = 'https://kindofui.vercel.app';
+  const SITE = 'https://kindofui.suryapratik.dev';
   let n = 0; try { n = JSON.parse($('#kui-builds').textContent) && $$('article.demo').length; } catch (_) { n = $$('article.demo').length; }
   const EX = `Read ${SITE}/llms.txt. Then build my checkout page with the error summary and double-submit protection patterns from kindofui.`;
   const FILES = [['/llms.txt', `Start here: an index of all ${n} patterns with links`], ['/patterns.json', 'The whole library as data: facts, prompts and code for every pattern, plus the decision guides and the UX audit'], ['/p/delayspin.md', 'One Markdown page per pattern (any card id works), with its prompt and code'], ['/p/decisions.md', 'Every "Which should I use?" guide as questions and answers'], ['/p/ux-audit.md', 'The UX audit checklist, each check linked to its pattern'], ['/p/names.md', 'Names of interface parts, also those that have no demo here. Use it when you do not know the name of a part']];

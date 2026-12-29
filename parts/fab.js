@@ -1,4 +1,4 @@
-// Floating action button (speed dial), from kindofui: https://kindofui.vercel.app/patterns/fab
+// Floating action button (speed dial), from kindofui: https://kindofui.suryapratik.dev/patterns/fab
 // SPDX-License-Identifier: MIT-0
 // Use it as <kui-fab></kui-fab>. To change the text or the look, edit "html" and "css" below, then reload the page.
 {

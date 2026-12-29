@@ -1,4 +1,4 @@
-// Percentage with its base, from kindofui: https://kindofui.vercel.app/patterns/smallbase
+// Percentage with its base, from kindofui: https://kindofui.suryapratik.dev/patterns/smallbase
 // SPDX-License-Identifier: MIT-0
 // Use it as <kui-smallbase></kui-smallbase>. To change the text or the look, edit "html" and "css" below, then reload the page.
 {

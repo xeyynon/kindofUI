@@ -1,4 +1,4 @@
-// Tabs & segmented control, from kindofui: https://kindofui.vercel.app/patterns/tabs
+// Tabs & segmented control, from kindofui: https://kindofui.suryapratik.dev/patterns/tabs
 // SPDX-License-Identifier: MIT-0
 'use client';
 import { useId, useRef, useState } from 'react';

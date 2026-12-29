@@ -1,4 +1,4 @@
-// Tool call with input and result, from kindofui: https://kindofui.vercel.app/patterns/toolcall
+// Tool call with input and result, from kindofui: https://kindofui.suryapratik.dev/patterns/toolcall
 // SPDX-License-Identifier: MIT-0
 'use client';
 import { useId, useState } from 'react';

@@ -1,4 +1,4 @@
-// Attachments and context, from kindofui: https://kindofui.vercel.app/patterns/aicontext
+// Attachments and context, from kindofui: https://kindofui.suryapratik.dev/patterns/aicontext
 // SPDX-License-Identifier: MIT-0
 // Use it as <kui-aicontext></kui-aicontext>. To change the text or the look, edit "html" and "css" below, then reload the page.
 {

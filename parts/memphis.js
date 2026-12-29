@@ -1,4 +1,4 @@
-// Memphis, from kindofui: https://kindofui.vercel.app/patterns/memphis
+// Memphis, from kindofui: https://kindofui.suryapratik.dev/patterns/memphis
 // SPDX-License-Identifier: MIT-0
 // Use it as <kui-memphis></kui-memphis>. To change the text or the look, edit "html" and "css" below, then reload the page.
 {

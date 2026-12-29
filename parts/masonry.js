@@ -1,4 +1,4 @@
-// Masonry grid, from kindofui: https://kindofui.vercel.app/patterns/masonry
+// Masonry grid, from kindofui: https://kindofui.suryapratik.dev/patterns/masonry
 // SPDX-License-Identifier: MIT-0
 // Use it as <kui-masonry></kui-masonry>. To change the text or the look, edit "html" and "css" below, then reload the page.
 {

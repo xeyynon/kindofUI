@@ -9,13 +9,13 @@
 <script>addEventListener("load",function(){try{navigator.serviceWorker.register("/sw.js").catch(function(){})}catch(e){}})</script>
 <title>Monochrome: live demo, when to use it and code | kindofui</title>
 <meta name="description" content="Only black, white and greys. Contrast, size and space do all the work, which makes the product the hero.">
-<link rel="canonical" href="https://kindofui.vercel.app/patterns/monochrome">
+<link rel="canonical" href="https://kindofui.suryapratik.dev/patterns/monochrome">
 <meta property="og:type" content="article">
 <meta property="og:site_name" content="kindofui">
 <meta property="og:title" content="Monochrome: live demo, when to use it and code | kindofui">
 <meta property="og:description" content="Only black, white and greys. Contrast, size and space do all the work, which makes the product the hero.">
-<meta property="og:url" content="https://kindofui.vercel.app/patterns/monochrome">
-<meta property="og:image" content="https://kindofui.vercel.app/docs/og.png">
+<meta property="og:url" content="https://kindofui.suryapratik.dev/patterns/monochrome">
+<meta property="og:image" content="https://kindofui.suryapratik.dev/docs/og.png">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" type="image/png" href="/patterns/icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -265,7 +265,7 @@ Use the kindofui reference code below for the look and behaviour. Adapt it to my
 });</code></pre></div>
 </div>
 <div data-k-fw="React" hidden>
-<div class="k-code"><div class="k-ch"><h3>Install</h3><button type="button" class="k-btn" data-k-copy aria-label="Copy Install">Copy</button></div><pre tabindex="0" role="region" aria-label="Install" class="k-wrap"><code>npx shadcn add https://kindofui.vercel.app/r/react-monochrome.json</code></pre></div>
+<div class="k-code"><div class="k-ch"><h3>Install</h3><button type="button" class="k-btn" data-k-copy aria-label="Copy Install">Copy</button></div><pre tabindex="0" role="region" aria-label="Install" class="k-wrap"><code>npx shadcn add https://kindofui.suryapratik.dev/r/react-monochrome.json</code></pre></div>
 <p>Run the command in the folder of your project. It adds two files to src/kindofui/react: monochrome.tsx and monochrome.css.</p>
 <div class="k-code"><div class="k-ch"><h3>Example</h3><button type="button" class="k-btn" data-k-copy aria-label="Copy Example">Copy</button></div><pre tabindex="0" role="region" aria-label="Example"><code>import { useState } from 'react';
 import { MonoProduct } from './kindofui/react/monochrome';
@@ -287,7 +287,7 @@ export default function App() {
     &lt;/MonoProduct&gt;
   );
 }</code></pre></div>
-<div class="k-code"><div class="k-ch"><h3>monochrome.tsx</h3><button type="button" class="k-btn" data-k-copy aria-label="Copy monochrome.tsx">Copy</button></div><pre tabindex="0" role="region" aria-label="monochrome.tsx"><code>// Monochrome, from kindofui: https://kindofui.vercel.app/patterns/monochrome
+<div class="k-code"><div class="k-ch"><h3>monochrome.tsx</h3><button type="button" class="k-btn" data-k-copy aria-label="Copy monochrome.tsx">Copy</button></div><pre tabindex="0" role="region" aria-label="monochrome.tsx"><code>// Monochrome, from kindofui: https://kindofui.suryapratik.dev/patterns/monochrome
 // SPDX-License-Identifier: MIT-0
 'use client';
 import type { ComponentProps, ReactNode } from 'react';
@@ -311,7 +311,7 @@ export function MonoProduct({ picture, label, title, titleAs: Title = 'h2', clas
     &lt;/section&gt;
   );
 }</code></pre></div>
-<div class="k-code"><div class="k-ch"><h3>monochrome.css</h3><button type="button" class="k-btn" data-k-copy aria-label="Copy monochrome.css">Copy</button></div><pre tabindex="0" role="region" aria-label="monochrome.css"><code>/* Monochrome, from kindofui: https://kindofui.vercel.app/patterns/monochrome
+<div class="k-code"><div class="k-ch"><h3>monochrome.css</h3><button type="button" class="k-btn" data-k-copy aria-label="Copy monochrome.css">Copy</button></div><pre tabindex="0" role="region" aria-label="monochrome.css"><code>/* Monochrome, from kindofui: https://kindofui.suryapratik.dev/patterns/monochrome
    SPDX-License-Identifier: MIT-0 */
 .kui-monochrome { --display: &quot;Bricolage Grotesque&quot;,system-ui,sans-serif; --mono: &quot;JetBrains Mono&quot;,ui-monospace,monospace; position: relative; font: 15px/1.55 system-ui, sans-serif; color-scheme: light; background: #fff; color: #000; display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); overflow-wrap: anywhere; container-type: inline-size; min-height: 290px; }
 /* fonts used (all on Google Fonts): Bricolage Grotesque, JetBrains Mono */

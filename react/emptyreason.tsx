@@ -1,4 +1,4 @@
-// None, unknown or not applicable, from kindofui: https://kindofui.vercel.app/patterns/emptyreason
+// None, unknown or not applicable, from kindofui: https://kindofui.suryapratik.dev/patterns/emptyreason
 // SPDX-License-Identifier: MIT-0
 import type { ComponentProps, ReactNode } from 'react';
 import './emptyreason.css';

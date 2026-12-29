@@ -1,4 +1,4 @@
-// Link, from kindofui: https://kindofui.vercel.app/patterns/link
+// Link, from kindofui: https://kindofui.suryapratik.dev/patterns/link
 // SPDX-License-Identifier: MIT-0
 'use client';
 import type { ComponentProps, MouseEvent } from 'react';

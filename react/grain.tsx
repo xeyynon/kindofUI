@@ -1,4 +1,4 @@
-// Grain / noise texture, from kindofui: https://kindofui.vercel.app/patterns/grain
+// Grain / noise texture, from kindofui: https://kindofui.suryapratik.dev/patterns/grain
 // SPDX-License-Identifier: MIT-0
 'use client';
 import type { ComponentProps, CSSProperties } from 'react';

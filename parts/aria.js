@@ -1,4 +1,4 @@
-// Semantic HTML & ARIA, from kindofui: https://kindofui.vercel.app/patterns/aria
+// Semantic HTML & ARIA, from kindofui: https://kindofui.suryapratik.dev/patterns/aria
 // SPDX-License-Identifier: MIT-0
 // Use it as <kui-aria></kui-aria>. To change the text or the look, edit "html" and "css" below, then reload the page.
 {

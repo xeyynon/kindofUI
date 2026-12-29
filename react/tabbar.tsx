@@ -1,4 +1,4 @@
-// Bottom tab bar, from kindofui: https://kindofui.vercel.app/patterns/tabbar
+// Bottom tab bar, from kindofui: https://kindofui.suryapratik.dev/patterns/tabbar
 // SPDX-License-Identifier: MIT-0
 'use client';
 import { useState } from 'react';

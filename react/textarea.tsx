@@ -1,4 +1,4 @@
-// Textarea, from kindofui: https://kindofui.vercel.app/patterns/textarea
+// Textarea, from kindofui: https://kindofui.suryapratik.dev/patterns/textarea
 // SPDX-License-Identifier: MIT-0
 'use client';
 import { useEffect, useId, useLayoutEffect, useRef, useState } from 'react';

@@ -1,4 +1,4 @@
-// Back-to-top button, from kindofui: https://kindofui.vercel.app/patterns/backtotop
+// Back-to-top button, from kindofui: https://kindofui.suryapratik.dev/patterns/backtotop
 // SPDX-License-Identifier: MIT-0
 'use client';
 import { useEffect, useState } from 'react';

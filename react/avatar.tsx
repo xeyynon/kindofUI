@@ -1,4 +1,4 @@
-// Avatar, from kindofui: https://kindofui.vercel.app/patterns/avatar
+// Avatar, from kindofui: https://kindofui.suryapratik.dev/patterns/avatar
 // SPDX-License-Identifier: MIT-0
 'use client';
 import { useState } from 'react';

@@ -1,4 +1,4 @@
-// Art Deco, from kindofui: https://kindofui.vercel.app/patterns/artdeco
+// Art Deco, from kindofui: https://kindofui.suryapratik.dev/patterns/artdeco
 // SPDX-License-Identifier: MIT-0
 // Use it as <kui-artdeco></kui-artdeco>. To change the text or the look, edit "html" and "css" below, then reload the page.
 {

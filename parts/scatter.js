@@ -1,4 +1,4 @@
-// Scatter plot, from kindofui: https://kindofui.vercel.app/patterns/scatter
+// Scatter plot, from kindofui: https://kindofui.suryapratik.dev/patterns/scatter
 // SPDX-License-Identifier: MIT-0
 // Use it as <kui-scatter></kui-scatter>. To change the text or the look, edit "html" and "css" below, then reload the page.
 {

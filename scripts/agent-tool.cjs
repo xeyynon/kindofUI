@@ -48,7 +48,7 @@ return answer;
 function make(data) {
   const { rows, part, search } = core(data), own = f => `(() => { const module = { exports: {} };\n${read(f)}\nreturn module.exports; })()`;
   return `#!/usr/bin/env node
-/* kindofui, build ${data.build}. One file, Node 20 or newer, no packages. https://kindofui.vercel.app
+/* kindofui, build ${data.build}. One file, Node 20 or newer, no packages. https://kindofui.suryapratik.dev
 
    What it does
      find    finds a UI pattern from plain words, with the same ranking as the search on the site
@@ -57,7 +57,7 @@ function make(data) {
      check   opens your page in the Chrome, Edge or Chromium of this computer, presses the keys of its controls, and walks the page with Tab
      mcp     gives find, get and check to an AI agent as an MCP server on stdin and stdout
    What it does not do
-     It sends nothing about you or your page. Its only request goes to kindofui.vercel.app/p/<id>.md, and only for "get".
+     It sends nothing about you or your page. Its only request goes to kindofui.suryapratik.dev/p/<id>.md, and only for "get".
      Microsoft Edge connects to Microsoft by itself when it starts, and this tool cannot turn that off. It uses Edge only when it finds no Chrome or Chromium.
      It does not use your browser profile. It makes an empty one in the temp folder and removes it at the end.
      It opens only files and addresses on this computer, unless you type --allow-remote.

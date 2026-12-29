@@ -9,13 +9,13 @@
 <script>addEventListener("load",function(){try{navigator.serviceWorker.register("/sw.js").catch(function(){})}catch(e){}})</script>
 <title>Kinetic typography: live demo, when to use it and code | kindofui</title>
 <meta name="description" content="Type that moves: letters stretch, squash and scroll so the words themselves become the animation.">
-<link rel="canonical" href="https://kindofui.vercel.app/patterns/kinetic">
+<link rel="canonical" href="https://kindofui.suryapratik.dev/patterns/kinetic">
 <meta property="og:type" content="article">
 <meta property="og:site_name" content="kindofui">
 <meta property="og:title" content="Kinetic typography: live demo, when to use it and code | kindofui">
 <meta property="og:description" content="Type that moves: letters stretch, squash and scroll so the words themselves become the animation.">
-<meta property="og:url" content="https://kindofui.vercel.app/patterns/kinetic">
-<meta property="og:image" content="https://kindofui.vercel.app/docs/og.png">
+<meta property="og:url" content="https://kindofui.suryapratik.dev/patterns/kinetic">
+<meta property="og:image" content="https://kindofui.suryapratik.dev/docs/og.png">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" type="image/png" href="/patterns/icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -225,7 +225,7 @@ Use the kindofui reference code below for the look and behaviour. Adapt it to my
 }</code></pre></div>
 </div>
 <div data-k-fw="React" hidden>
-<div class="k-code"><div class="k-ch"><h3>Install</h3><button type="button" class="k-btn" data-k-copy aria-label="Copy Install">Copy</button></div><pre tabindex="0" role="region" aria-label="Install" class="k-wrap"><code>npx shadcn add https://kindofui.vercel.app/r/react-kinetic.json</code></pre></div>
+<div class="k-code"><div class="k-ch"><h3>Install</h3><button type="button" class="k-btn" data-k-copy aria-label="Copy Install">Copy</button></div><pre tabindex="0" role="region" aria-label="Install" class="k-wrap"><code>npx shadcn add https://kindofui.suryapratik.dev/r/react-kinetic.json</code></pre></div>
 <p>Run the command in the folder of your project. It adds two files to src/kindofui/react: kinetic.tsx and kinetic.css.</p>
 <div class="k-code"><div class="k-ch"><h3>Example</h3><button type="button" class="k-btn" data-k-copy aria-label="Copy Example">Copy</button></div><pre tabindex="0" role="region" aria-label="Example"><code>import { JumpingWord, Marquee } from './kindofui/react/kinetic';
 
@@ -238,7 +238,7 @@ export default function App() {
     &lt;/div&gt;
   );
 }</code></pre></div>
-<div class="k-code"><div class="k-ch"><h3>kinetic.tsx</h3><button type="button" class="k-btn" data-k-copy aria-label="Copy kinetic.tsx">Copy</button></div><pre tabindex="0" role="region" aria-label="kinetic.tsx"><code>// Kinetic typography, from kindofui: https://kindofui.vercel.app/patterns/kinetic
+<div class="k-code"><div class="k-ch"><h3>kinetic.tsx</h3><button type="button" class="k-btn" data-k-copy aria-label="Copy kinetic.tsx">Copy</button></div><pre tabindex="0" role="region" aria-label="kinetic.tsx"><code>// Kinetic typography, from kindofui: https://kindofui.suryapratik.dev/patterns/kinetic
 // SPDX-License-Identifier: MIT-0
 'use client';
 import type { ComponentProps, CSSProperties } from 'react';
@@ -273,7 +273,7 @@ export function JumpingWord({ children, className = '', ...rest }: JumpingWordPr
     &lt;/div&gt;
   );
 }</code></pre></div>
-<div class="k-code"><div class="k-ch"><h3>kinetic.css</h3><button type="button" class="k-btn" data-k-copy aria-label="Copy kinetic.css">Copy</button></div><pre tabindex="0" role="region" aria-label="kinetic.css"><code>/* Kinetic typography, from kindofui: https://kindofui.vercel.app/patterns/kinetic
+<div class="k-code"><div class="k-ch"><h3>kinetic.css</h3><button type="button" class="k-btn" data-k-copy aria-label="Copy kinetic.css">Copy</button></div><pre tabindex="0" role="region" aria-label="kinetic.css"><code>/* Kinetic typography, from kindofui: https://kindofui.suryapratik.dev/patterns/kinetic
    SPDX-License-Identifier: MIT-0 */
 .kui-kinetic { --display: &quot;Bricolage Grotesque&quot;,system-ui,sans-serif; --mono: &quot;JetBrains Mono&quot;,ui-monospace,monospace; position: relative; overflow-wrap: break-word; font: 15px/1.55 system-ui, sans-serif; color-scheme: light; overflow: hidden; background: #111; color: #f5f5f0; display: grid; align-content: center; gap: 8px; grid-template-columns: minmax(0,1fr); }
 /* fonts used (all on Google Fonts): Bricolage Grotesque, JetBrains Mono */

@@ -1,4 +1,4 @@
-// Search-first navigation, from kindofui: https://kindofui.vercel.app/patterns/searchfirst
+// Search-first navigation, from kindofui: https://kindofui.suryapratik.dev/patterns/searchfirst
 // SPDX-License-Identifier: MIT-0
 'use client';
 import { useId, useRef, useState } from 'react';

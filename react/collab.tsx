@@ -1,4 +1,4 @@
-// Live collaboration, from kindofui: https://kindofui.vercel.app/patterns/collab
+// Live collaboration, from kindofui: https://kindofui.suryapratik.dev/patterns/collab
 // SPDX-License-Identifier: MIT-0
 import type { ComponentProps, CSSProperties, ReactNode } from 'react';
 import './collab.css';

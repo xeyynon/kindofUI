@@ -1,4 +1,4 @@
-// Suggested prompts, from kindofui: https://kindofui.vercel.app/patterns/suggestions
+// Suggested prompts, from kindofui: https://kindofui.suryapratik.dev/patterns/suggestions
 // SPDX-License-Identifier: MIT-0
 'use client';
 import { useRef, useState } from 'react';

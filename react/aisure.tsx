@@ -1,4 +1,4 @@
-// How sure the AI is, from kindofui: https://kindofui.vercel.app/patterns/aisure
+// How sure the AI is, from kindofui: https://kindofui.suryapratik.dev/patterns/aisure
 // SPDX-License-Identifier: MIT-0
 'use client';
 import { Fragment, useEffect, useId, useRef, useState } from 'react';

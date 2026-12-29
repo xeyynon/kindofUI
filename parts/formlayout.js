@@ -1,4 +1,4 @@
-// Form layout, from kindofui: https://kindofui.vercel.app/patterns/formlayout
+// Form layout, from kindofui: https://kindofui.suryapratik.dev/patterns/formlayout
 // SPDX-License-Identifier: MIT-0
 // Use it as <kui-formlayout></kui-formlayout>. To change the text or the look, edit "html" and "css" below, then reload the page.
 {

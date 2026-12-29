@@ -1,4 +1,4 @@
-// Pull quote, from kindofui: https://kindofui.vercel.app/patterns/pullquote
+// Pull quote, from kindofui: https://kindofui.suryapratik.dev/patterns/pullquote
 // SPDX-License-Identifier: MIT-0
 import type { ComponentProps } from 'react';
 import './pullquote.css';

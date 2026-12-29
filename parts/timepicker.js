@@ -1,4 +1,4 @@
-// Time picker, from kindofui: https://kindofui.vercel.app/patterns/timepicker
+// Time picker, from kindofui: https://kindofui.suryapratik.dev/patterns/timepicker
 // SPDX-License-Identifier: MIT-0
 // Use it as <kui-timepicker></kui-timepicker>. To change the text or the look, edit "html" and "css" below, then reload the page.
 {

@@ -1,4 +1,4 @@
-// Hand over to a person, from kindofui: https://kindofui.vercel.app/patterns/handover
+// Hand over to a person, from kindofui: https://kindofui.suryapratik.dev/patterns/handover
 // SPDX-License-Identifier: MIT-0
 'use client';
 import { useEffect, useRef } from 'react';

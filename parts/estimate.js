@@ -1,4 +1,4 @@
-// Estimated value, from kindofui: https://kindofui.vercel.app/patterns/estimate
+// Estimated value, from kindofui: https://kindofui.suryapratik.dev/patterns/estimate
 // SPDX-License-Identifier: MIT-0
 // Use it as <kui-estimate></kui-estimate>. To change the text or the look, edit "html" and "css" below, then reload the page.
 {

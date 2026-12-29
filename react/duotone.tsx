@@ -1,4 +1,4 @@
-// Duotone, from kindofui: https://kindofui.vercel.app/patterns/duotone
+// Duotone, from kindofui: https://kindofui.suryapratik.dev/patterns/duotone
 // SPDX-License-Identifier: MIT-0
 'use client';
 import type { ComponentProps, ReactNode } from 'react';

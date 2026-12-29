@@ -9,13 +9,13 @@
 <script>addEventListener("load",function(){try{navigator.serviceWorker.register("/sw.js").catch(function(){})}catch(e){}})</script>
 <title>Results count for a cut list: live demo, when to use it and code | kindofui</title>
 <meta name="description" content="A screen often loads only the first part of a list. Say how much is on the screen and how much there is, such as &quot;Showing 50 of 331&quot;.">
-<link rel="canonical" href="https://kindofui.vercel.app/patterns/cutlist">
+<link rel="canonical" href="https://kindofui.suryapratik.dev/patterns/cutlist">
 <meta property="og:type" content="article">
 <meta property="og:site_name" content="kindofui">
 <meta property="og:title" content="Results count for a cut list: live demo, when to use it and code | kindofui">
 <meta property="og:description" content="A screen often loads only the first part of a list. Say how much is on the screen and how much there is, such as &quot;Showing 50 of 331&quot;.">
-<meta property="og:url" content="https://kindofui.vercel.app/patterns/cutlist">
-<meta property="og:image" content="https://kindofui.vercel.app/docs/og.png">
+<meta property="og:url" content="https://kindofui.suryapratik.dev/patterns/cutlist">
+<meta property="og:image" content="https://kindofui.suryapratik.dev/docs/og.png">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" type="image/png" href="/patterns/icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -312,7 +312,7 @@ Important: The demo shows one screen in two versions. Build only &quot;Honest&qu
 });</code></pre></div>
 </div>
 <div data-k-fw="React" hidden>
-<div class="k-code"><div class="k-ch"><h3>Install</h3><button type="button" class="k-btn" data-k-copy aria-label="Copy Install">Copy</button></div><pre tabindex="0" role="region" aria-label="Install" class="k-wrap"><code>npx shadcn add https://kindofui.vercel.app/r/react-cutlist.json</code></pre></div>
+<div class="k-code"><div class="k-ch"><h3>Install</h3><button type="button" class="k-btn" data-k-copy aria-label="Copy Install">Copy</button></div><pre tabindex="0" role="region" aria-label="Install" class="k-wrap"><code>npx shadcn add https://kindofui.suryapratik.dev/r/react-cutlist.json</code></pre></div>
 <p>Run the command in the folder of your project. It adds two files to src/kindofui/react: cutlist.tsx and cutlist.css.</p>
 <div class="k-code"><div class="k-ch"><h3>Example</h3><button type="button" class="k-btn" data-k-copy aria-label="Copy Example">Copy</button></div><pre tabindex="0" role="region" aria-label="Example"><code>import { CutTable } from './kindofui/react/cutlist';
 
@@ -324,7 +324,7 @@ export default function App() {
       texts={{ count: (n, all) =&gt; `Showing ${n} of ${all} orders` }} /&gt;
   );
 }</code></pre></div>
-<div class="k-code"><div class="k-ch"><h3>cutlist.tsx</h3><button type="button" class="k-btn" data-k-copy aria-label="Copy cutlist.tsx">Copy</button></div><pre tabindex="0" role="region" aria-label="cutlist.tsx"><code>// Results count for a cut list, from kindofui: https://kindofui.vercel.app/patterns/cutlist
+<div class="k-code"><div class="k-ch"><h3>cutlist.tsx</h3><button type="button" class="k-btn" data-k-copy aria-label="Copy cutlist.tsx">Copy</button></div><pre tabindex="0" role="region" aria-label="cutlist.tsx"><code>// Results count for a cut list, from kindofui: https://kindofui.suryapratik.dev/patterns/cutlist
 // SPDX-License-Identifier: MIT-0
 'use client';
 import { useState } from 'react';
@@ -369,7 +369,7 @@ export function CutTable({ caption, columns, rows, total = rows.length, first = 
     &lt;/div&gt;
   );
 }</code></pre></div>
-<div class="k-code"><div class="k-ch"><h3>cutlist.css</h3><button type="button" class="k-btn" data-k-copy aria-label="Copy cutlist.css">Copy</button></div><pre tabindex="0" role="region" aria-label="cutlist.css"><code>/* Results count for a cut list, from kindofui: https://kindofui.vercel.app/patterns/cutlist
+<div class="k-code"><div class="k-ch"><h3>cutlist.css</h3><button type="button" class="k-btn" data-k-copy aria-label="Copy cutlist.css">Copy</button></div><pre tabindex="0" role="region" aria-label="cutlist.css"><code>/* Results count for a cut list, from kindofui: https://kindofui.suryapratik.dev/patterns/cutlist
    SPDX-License-Identifier: MIT-0 */
 .kui-cutlist { --body: &quot;Figtree&quot;,system-ui,sans-serif; position: relative; overflow-wrap: break-word; color-scheme: light; height: auto; color: #1f2430; font: 13px/1.4 var(--body); display: flex; flex-direction: column; gap: 7px; }
 /* fonts used (all on Google Fonts): Figtree */

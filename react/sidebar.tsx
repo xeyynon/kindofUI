@@ -1,4 +1,4 @@
-// Sidebar / drawer, from kindofui: https://kindofui.vercel.app/patterns/sidebar
+// Sidebar / drawer, from kindofui: https://kindofui.suryapratik.dev/patterns/sidebar
 // SPDX-License-Identifier: MIT-0
 import type { ComponentProps, MouseEvent, ReactNode } from 'react';
 import './sidebar.css';

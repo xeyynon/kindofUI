@@ -1,4 +1,4 @@
-// Time limit warning, from kindofui: https://kindofui.vercel.app/patterns/timelimit
+// Time limit warning, from kindofui: https://kindofui.suryapratik.dev/patterns/timelimit
 // SPDX-License-Identifier: MIT-0
 // Use it as <kui-timelimit></kui-timelimit>. To change the text or the look, edit "html" and "css" below, then reload the page.
 {

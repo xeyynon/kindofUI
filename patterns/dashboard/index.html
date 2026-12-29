@@ -9,13 +9,13 @@
 <script>addEventListener("load",function(){try{navigator.serviceWorker.register("/sw.js").catch(function(){})}catch(e){}})</script>
 <title>Dashboard: live demo, when to use it and code | kindofui</title>
 <meta name="description" content="Sidebar navigation, a top bar with filters, summary numbers first and charts below them.">
-<link rel="canonical" href="https://kindofui.vercel.app/patterns/dashboard">
+<link rel="canonical" href="https://kindofui.suryapratik.dev/patterns/dashboard">
 <meta property="og:type" content="article">
 <meta property="og:site_name" content="kindofui">
 <meta property="og:title" content="Dashboard: live demo, when to use it and code | kindofui">
 <meta property="og:description" content="Sidebar navigation, a top bar with filters, summary numbers first and charts below them.">
-<meta property="og:url" content="https://kindofui.vercel.app/patterns/dashboard">
-<meta property="og:image" content="https://kindofui.vercel.app/docs/og.png">
+<meta property="og:url" content="https://kindofui.suryapratik.dev/patterns/dashboard">
+<meta property="og:image" content="https://kindofui.suryapratik.dev/docs/og.png">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" type="image/png" href="/patterns/icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -463,7 +463,7 @@ stateMenu(document.querySelector('.s-dash'), states);
 </details>
 </div>
 <div data-k-fw="React" hidden>
-<div class="k-code"><div class="k-ch"><h3>Install</h3><button type="button" class="k-btn" data-k-copy aria-label="Copy Install">Copy</button></div><pre tabindex="0" role="region" aria-label="Install" class="k-wrap"><code>npx shadcn add https://kindofui.vercel.app/r/react-dashboard.json</code></pre></div>
+<div class="k-code"><div class="k-ch"><h3>Install</h3><button type="button" class="k-btn" data-k-copy aria-label="Copy Install">Copy</button></div><pre tabindex="0" role="region" aria-label="Install" class="k-wrap"><code>npx shadcn add https://kindofui.suryapratik.dev/r/react-dashboard.json</code></pre></div>
 <p>Run the command in the folder of your project. It adds two files to src/kindofui/react: dashboard.tsx and dashboard.css.</p>
 <div class="k-code"><div class="k-ch"><h3>Example</h3><button type="button" class="k-btn" data-k-copy aria-label="Copy Example">Copy</button></div><pre tabindex="0" role="region" aria-label="Example"><code>import { BarChart, Dashboard, Kpi, Kpis } from './kindofui/react/dashboard';
 
@@ -482,7 +482,7 @@ export default function App() {
     &lt;/Dashboard&gt;
   );
 }</code></pre></div>
-<div class="k-code"><div class="k-ch"><h3>dashboard.tsx</h3><button type="button" class="k-btn" data-k-copy aria-label="Copy dashboard.tsx">Copy</button></div><pre tabindex="0" role="region" aria-label="dashboard.tsx"><code>// Dashboard, from kindofui: https://kindofui.vercel.app/patterns/dashboard
+<div class="k-code"><div class="k-ch"><h3>dashboard.tsx</h3><button type="button" class="k-btn" data-k-copy aria-label="Copy dashboard.tsx">Copy</button></div><pre tabindex="0" role="region" aria-label="dashboard.tsx"><code>// Dashboard, from kindofui: https://kindofui.suryapratik.dev/patterns/dashboard
 // SPDX-License-Identifier: MIT-0
 'use client';
 import type { ComponentProps, ReactNode } from 'react';
@@ -568,7 +568,7 @@ export function BarChart({ label, data, max = Math.max(1, ...data.map(d =&gt; d.
     &lt;/div&gt;
   );
 }</code></pre></div>
-<div class="k-code"><div class="k-ch"><h3>dashboard.css</h3><button type="button" class="k-btn" data-k-copy aria-label="Copy dashboard.css">Copy</button></div><pre tabindex="0" role="region" aria-label="dashboard.css"><code>/* Dashboard, from kindofui: https://kindofui.vercel.app/patterns/dashboard
+<div class="k-code"><div class="k-ch"><h3>dashboard.css</h3><button type="button" class="k-btn" data-k-copy aria-label="Copy dashboard.css">Copy</button></div><pre tabindex="0" role="region" aria-label="dashboard.css"><code>/* Dashboard, from kindofui: https://kindofui.suryapratik.dev/patterns/dashboard
    SPDX-License-Identifier: MIT-0 */
 .kui-dashboard { --body: &quot;Figtree&quot;,system-ui,sans-serif; position: relative; overflow-wrap: break-word; font: 15px/1.55 system-ui, sans-serif; color-scheme: light; display: grid; grid-template-columns: 46px 1fr; font-size: 11px; min-height: 290px; background: #f3f4f7; color: #2b3040; }
 /* fonts used (all on Google Fonts): Figtree */

@@ -1,4 +1,4 @@
-/* Document beside the chat, from kindofui: https://kindofui.vercel.app/patterns/sidedoc
+/* Document beside the chat, from kindofui: https://kindofui.suryapratik.dev/patterns/sidedoc
    SPDX-License-Identifier: MIT-0 */
 .kui-sidedoc { --body: "Figtree",system-ui,sans-serif; position: relative; overflow-wrap: break-word; color-scheme: light; flex-direction: column; padding-bottom: 0; color: #1f2430; font: 13px/1.5 var(--body); display: grid; gap: 8px 12px; grid-template: auto auto/minmax(0,2fr) minmax(0,3fr); }
 /* fonts used (all on Google Fonts): Figtree */

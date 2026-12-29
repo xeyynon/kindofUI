@@ -1,4 +1,4 @@
-// Badge, from kindofui: https://kindofui.vercel.app/patterns/badge
+// Badge, from kindofui: https://kindofui.suryapratik.dev/patterns/badge
 // SPDX-License-Identifier: MIT-0
 // Use it as <kui-badge></kui-badge>. To change the text or the look, edit "html" and "css" below, then reload the page.
 {

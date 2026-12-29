@@ -1,4 +1,4 @@
-// Dashboard, from kindofui: https://kindofui.vercel.app/patterns/dashboard
+// Dashboard, from kindofui: https://kindofui.suryapratik.dev/patterns/dashboard
 // SPDX-License-Identifier: MIT-0
 'use client';
 import type { ComponentProps, ReactNode } from 'react';

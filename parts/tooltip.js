@@ -1,4 +1,4 @@
-// Tooltips & popovers, from kindofui: https://kindofui.vercel.app/patterns/tooltip
+// Tooltips & popovers, from kindofui: https://kindofui.suryapratik.dev/patterns/tooltip
 // SPDX-License-Identifier: MIT-0
 // Use it as <kui-tooltip></kui-tooltip>. To change the text or the look, edit "html" and "css" below, then reload the page.
 {

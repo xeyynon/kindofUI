@@ -1,4 +1,4 @@
-// Line chart, from kindofui: https://kindofui.vercel.app/patterns/linechart
+// Line chart, from kindofui: https://kindofui.suryapratik.dev/patterns/linechart
 // SPDX-License-Identifier: MIT-0
 // Use it as <kui-linechart></kui-linechart>. To change the text or the look, edit "html" and "css" below, then reload the page.
 {

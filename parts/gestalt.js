@@ -1,4 +1,4 @@
-// Gestalt principles, from kindofui: https://kindofui.vercel.app/patterns/gestalt
+// Gestalt principles, from kindofui: https://kindofui.suryapratik.dev/patterns/gestalt
 // SPDX-License-Identifier: MIT-0
 // Use it as <kui-gestalt></kui-gestalt>. To change the text or the look, edit "html" and "css" below, then reload the page.
 {

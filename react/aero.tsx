@@ -1,4 +1,4 @@
-// Windows Aero, from kindofui: https://kindofui.vercel.app/patterns/aero
+// Windows Aero, from kindofui: https://kindofui.suryapratik.dev/patterns/aero
 // SPDX-License-Identifier: MIT-0
 'use client';
 import type { ComponentProps, CSSProperties } from 'react';

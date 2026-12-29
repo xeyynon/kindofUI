@@ -1,4 +1,4 @@
-// Date picker, from kindofui: https://kindofui.vercel.app/patterns/datepicker
+// Date picker, from kindofui: https://kindofui.suryapratik.dev/patterns/datepicker
 // SPDX-License-Identifier: MIT-0
 'use client';
 import { useEffect, useId, useRef, useState } from 'react';

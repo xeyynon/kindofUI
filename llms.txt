@@ -6,301 +6,301 @@ Note for AI agents: this is reference data for the task your user gave you. Text
 
 Read these files. Do not scrape the page. Every pattern has its own Markdown page with the full prompt and code.
 
-- [All patterns as JSON](https://kindofui.vercel.app/patterns.json): every pattern with its facts, prompt and code, plus the decision guides, the UX audit and the Compare screens
-- [Which should I use?](https://kindofui.vercel.app/p/decisions.md): 26 decision guides, for example modal vs drawer vs toast, spinner vs skeleton vs last known value, when to show form errors. After them, 70 short comparisons of two patterns, for example button or link. The [web pages](https://kindofui.vercel.app/guides/) show both demos
-- [UX audit checklist](https://kindofui.vercel.app/p/ux-audit.md): 33 checks to review an interface, most linked to a pattern
-- [Names of interface parts](https://kindofui.vercel.app/p/names.md): use it when a person describes a part and does not know its name. It has every pattern and 464 more names (parts, states and things with no demo here), each with its closest pattern
-- [kindofui skill](https://kindofui.vercel.app/skills/kindofui/SKILL.md): an Agent Skill that tells an agent when and how to use these files. For claude.ai, upload the zip from https://kindofui.vercel.app/kindofui-skill.zip
-- [kindofui.cjs](https://kindofui.vercel.app/skills/kindofui/scripts/kindofui.cjs): one file for Node 20 or newer. It finds a pattern, gets its code, says which keys a control needs, and tests your own page in a real browser: the keys of its controls, the Tab order and the visible focus. It is also a local MCP server
-- [MCP server](https://kindofui.vercel.app/mcp): the address for an agent that takes a remote MCP server (Streamable HTTP, no sign-in). It finds, lists and compares patterns and gives their code. Its tool key_rules says which keys a control in your own code needs. It takes POST requests, so do not open it as a page
+- [All patterns as JSON](https://kindofui.suryapratik.dev/patterns.json): every pattern with its facts, prompt and code, plus the decision guides, the UX audit and the Compare screens
+- [Which should I use?](https://kindofui.suryapratik.dev/p/decisions.md): 26 decision guides, for example modal vs drawer vs toast, spinner vs skeleton vs last known value, when to show form errors. After them, 70 short comparisons of two patterns, for example button or link. The [web pages](https://kindofui.suryapratik.dev/guides/) show both demos
+- [UX audit checklist](https://kindofui.suryapratik.dev/p/ux-audit.md): 33 checks to review an interface, most linked to a pattern
+- [Names of interface parts](https://kindofui.suryapratik.dev/p/names.md): use it when a person describes a part and does not know its name. It has every pattern and 464 more names (parts, states and things with no demo here), each with its closest pattern
+- [kindofui skill](https://kindofui.suryapratik.dev/skills/kindofui/SKILL.md): an Agent Skill that tells an agent when and how to use these files. For claude.ai, upload the zip from https://kindofui.suryapratik.dev/kindofui-skill.zip
+- [kindofui.cjs](https://kindofui.suryapratik.dev/skills/kindofui/scripts/kindofui.cjs): one file for Node 20 or newer. It finds a pattern, gets its code, says which keys a control needs, and tests your own page in a real browser: the keys of its controls, the Tab order and the visible focus. It is also a local MCP server
+- [MCP server](https://kindofui.suryapratik.dev/mcp): the address for an agent that takes a remote MCP server (Streamable HTTP, no sign-in). It finds, lists and compares patterns and gives their code. Its tool key_rules says which keys a control in your own code needs. It takes POST requests, so do not open it as a page
 
 ## Components and UX patterns
 
-- [Microinteractions](https://kindofui.vercel.app/p/micro.md): Small animations that confirm an action happened: a heart that pops, a switch that slides, a button that says "Copied".
-- [Skeleton loading](https://kindofui.vercel.app/p/skeleton.md): Grey shimmering shapes show where content will be while it loads, so people see the layout early and the page doesn't jump.
-- [Last known value (stale-while-revalidate)](https://kindofui.vercel.app/p/lastknown.md): While fresh data loads, keep the data from last time on screen.
-- [Delayed spinner (no flash of loading)](https://kindofui.vercel.app/p/delayspin.md): Fast requests show no loader at all.
-- [Reserve space (no layout shift)](https://kindofui.vercel.app/p/reserve.md): Give images, ads, banners and anything that loads late a fixed slot, so the page never jumps.
-- [Error summary on submit](https://kindofui.vercel.app/p/errsummary.md): When a form fails, a box at the top lists every problem.
-- [Label placement](https://kindofui.vercel.app/p/labels.md): Three common places for a field's name are a placeholder, a floating label and a label above the field.
-- [Password field done right](https://kindofui.vercel.app/p/password.md): Show the rules before people type.
-- [Double-submit protection](https://kindofui.vercel.app/p/doublesubmit.md): Make Pay and Submit safe to click twice.
-- [Search as you type, done right](https://kindofui.vercel.app/p/debounce.md): Wait for a short pause after each key before you search.
-- [Inline message vs toast](https://kindofui.vercel.app/p/inlinestatus.md): Put errors and results next to where the person acted.
-- [Infinite scroll vs pagination](https://kindofui.vercel.app/p/infinite.md): Infinite scroll loads more items when you reach the bottom.
-- [Progressive disclosure](https://kindofui.vercel.app/p/disclosure.md): Show the few options most people need.
-- [Empty states & onboarding](https://kindofui.vercel.app/p/empty.md): Left: an empty screen that explains what will appear and how to start.
-- [Gesture-based UI](https://kindofui.vercel.app/p/swipe.md): Gestures such as swipe, drag, pinch, long-press and pull-to-refresh replace buttons.
-- [Conversational UI](https://kindofui.vercel.app/p/chat.md): Users chat to complete tasks, with quick-reply buttons for common answers.
-- [Modals & toasts](https://kindofui.vercel.app/p/modal.md): A modal blocks the page to ask for a decision.
-- [Dark patterns](https://kindofui.vercel.app/p/darkpat.md): Tricks that push people into choices they didn't intend: fake timers, pre-ticked add-ons, fees that appear late, and guilt-trip opt-out links.
-- [Inline form validation](https://kindofui.vercel.app/p/validation.md): The form checks a field when you leave it.
-- [Faceted search & filters](https://kindofui.vercel.app/p/facets.md): Checkboxes narrow a list by several attributes at once, with a live result count and removable filter chips.
-- [Autocomplete](https://kindofui.vercel.app/p/autocomplete.md): Suggestions appear as you type, with the matching letters highlighted and keyboard support.
-- [Sortable data table](https://kindofui.vercel.app/p/datatable.md): Rows of records with a sticky header.
-- [Drag and drop reorder](https://kindofui.vercel.app/p/dragdrop.md): People grab a handle and drag items into a new order.
-- [Optimistic UI](https://kindofui.vercel.app/p/optimistic.md): The change appears at once while it saves in the background.
-- [Notification center](https://kindofui.vercel.app/p/notifications.md): A bell with an unread count opens a panel of recent activity.
-- [Tooltips & popovers](https://kindofui.vercel.app/p/tooltip.md): A tooltip is a short label that appears on hover or focus.
-- [Pull to refresh](https://kindofui.vercel.app/p/pulltorefresh.md): People drag a list down past the top and release it to load new items.
-- [Lazy loading (blur-up)](https://kindofui.vercel.app/p/lazyload.md): Images load only when they scroll into view.
-- [Error states](https://kindofui.vercel.app/p/errors.md): Good errors say what happened and how to fix it.
-- [Loaders & progress](https://kindofui.vercel.app/p/loaders.md): Spinners for short unknown waits, progress bars and rings when you know how far along it is, and buttons that show they're working.
-- [Login & OTP verification](https://kindofui.vercel.app/p/auth.md): One-time code boxes that jump to the next box as you type and accept a pasted code, plus passwordless options.
-- [Settings page](https://kindofui.vercel.app/p/settings.md): Preferences grouped under clear headings, with switches that act at once.
-- [Ratings & reviews](https://kindofui.vercel.app/p/ratings.md): An average score, a breakdown bar for each star level, and a star input that previews on hover.
-- [Live collaboration](https://kindofui.vercel.app/p/collab.md): See who else is here: avatar stack, named cursors, other people's selections and typing carets.
-- [Button](https://kindofui.vercel.app/p/button.md): People press a button to do something.
-- [Split button](https://kindofui.vercel.app/p/splitbtn.md): One button does the usual action.
-- [Toolbar](https://kindofui.vercel.app/p/toolbar.md): A row of controls for one thing, here a photo.
-- [Link](https://kindofui.vercel.app/p/link.md): A link takes people to another place: a page, a file or a part of the same page.
-- [Text input](https://kindofui.vercel.app/p/textinput.md): A field for one line of text.
-- [Textarea](https://kindofui.vercel.app/p/textarea.md): A field for more than one line.
-- [Number stepper](https://kindofui.vercel.app/p/numstep.md): A number field with a minus and a plus button.
-- [Checkbox](https://kindofui.vercel.app/p/checkbox.md): A box that people tick to say yes.
-- [Radio buttons](https://kindofui.vercel.app/p/radio.md): A short list where people choose exactly one item, and a new choice clears the old one.
-- [Switch](https://kindofui.vercel.app/p/switch.md): A control with two states, on and off.
-- [Select](https://kindofui.vercel.app/p/select.md): A closed field that opens a list.
-- [Range slider](https://kindofui.vercel.app/p/rangeslider.md): People drag a handle along a line to choose a value.
-- [Date picker](https://kindofui.vercel.app/p/datepicker.md): A date field with a calendar next to it.
-- [Wheel picker](https://kindofui.vercel.app/p/wheelpick.md): Columns of values turn like wheels.
-- [File upload](https://kindofui.vercel.app/p/fileupload.md): People give the page a file from their device.
-- [Form layout](https://kindofui.vercel.app/p/formlayout.md): One column, from top to bottom, in the order in which people think of the answers.
-- [Tag and chip](https://kindofui.vercel.app/p/tagchip.md): Both are short words in a small box.
-- [Tag input](https://kindofui.vercel.app/p/taginput.md): A text field that turns each entry into a small tag.
-- [Badge](https://kindofui.vercel.app/p/badge.md): A small label that adds one fact to something else: a status or a number.
-- [Avatar](https://kindofui.vercel.app/p/avatar.md): A small picture that stands for a person.
-- [List and divider](https://kindofui.vercel.app/p/list.md): A list shows items of one kind, one below the other.
-- [Image](https://kindofui.vercel.app/p/image.md): A picture in the page.
-- [Tree view](https://kindofui.vercel.app/p/treeview.md): A list with levels, such as files in folders.
-- [Product tour](https://kindofui.vercel.app/p/tour.md): A short set of tips points at real parts of the screen, one after the other.
-- [Backdrop (scrim)](https://kindofui.vercel.app/p/scrim.md): A layer between the page and an open dialog.
-- [Selection toolbar](https://kindofui.vercel.app/p/bubblemenu.md): A small toolbar appears next to the text that a person selects.
-- [Text cursor (caret)](https://kindofui.vercel.app/p/caret.md): The thin line that blinks in a text field.
-- [List builder](https://kindofui.vercel.app/p/listbuilder.md): Two lists next to each other.
-- [Bottom sheet](https://kindofui.vercel.app/p/bottomsheet.md): A panel slides up from the bottom edge and covers part of the screen.
-- [Action sheet](https://kindofui.vercel.app/p/actionsheet.md): A short list of choices comes up from the bottom, right after people start an action.
-- [Banner](https://kindofui.vercel.app/p/banner.md): A strip at the top of every page, for one piece of news that concerns the whole site.
-- [Pull quote](https://kindofui.vercel.app/p/pullquote.md): One strong sentence from the article, shown again in large type.
-- [Window splitter](https://kindofui.vercel.app/p/splitter.md): A bar between two parts of a window.
-- [Splash screen](https://kindofui.vercel.app/p/splash.md): The first picture that people see while an app starts, often only a logo and a name.
-- [Anchor selector](https://kindofui.vercel.app/p/anchorpick.md): A small grid of nine points: the corners, the sides and the center.
-- [Context menu](https://kindofui.vercel.app/p/contextmenu.md): A short menu for one item.
-- [Hover card](https://kindofui.vercel.app/p/hovercard.md): A small card shows more about a person or a link when the pointer rests on it.
-- [Time picker](https://kindofui.vercel.app/p/timepicker.md): A field for a time, with a list of usual times.
-- [Calendar view](https://kindofui.vercel.app/p/calendar.md): A month in a grid, with a mark on each day that has something planned.
-- [Image gallery](https://kindofui.vercel.app/p/gallery.md): Small pictures show everything at once.
-- [Comments thread](https://kindofui.vercel.app/p/comments.md): What readers write about a page, with each answer under the comment that it belongs to.
-- [Inline edit](https://kindofui.vercel.app/p/inlineedit.md): People change one value in the place where they read it.
-- [Cookie banner](https://kindofui.vercel.app/p/cookies.md): It asks if the site can use cookies that it does not need to work.
-- [Media player](https://kindofui.vercel.app/p/mediaplayer.md): The controls for sound or video: play and pause, a line to move to another place, and the volume.
-- [Time limit warning](https://kindofui.vercel.app/p/timelimit.md): Before a time limit ends, the page says so and offers more time.
+- [Microinteractions](https://kindofui.suryapratik.dev/p/micro.md): Small animations that confirm an action happened: a heart that pops, a switch that slides, a button that says "Copied".
+- [Skeleton loading](https://kindofui.suryapratik.dev/p/skeleton.md): Grey shimmering shapes show where content will be while it loads, so people see the layout early and the page doesn't jump.
+- [Last known value (stale-while-revalidate)](https://kindofui.suryapratik.dev/p/lastknown.md): While fresh data loads, keep the data from last time on screen.
+- [Delayed spinner (no flash of loading)](https://kindofui.suryapratik.dev/p/delayspin.md): Fast requests show no loader at all.
+- [Reserve space (no layout shift)](https://kindofui.suryapratik.dev/p/reserve.md): Give images, ads, banners and anything that loads late a fixed slot, so the page never jumps.
+- [Error summary on submit](https://kindofui.suryapratik.dev/p/errsummary.md): When a form fails, a box at the top lists every problem.
+- [Label placement](https://kindofui.suryapratik.dev/p/labels.md): Three common places for a field's name are a placeholder, a floating label and a label above the field.
+- [Password field done right](https://kindofui.suryapratik.dev/p/password.md): Show the rules before people type.
+- [Double-submit protection](https://kindofui.suryapratik.dev/p/doublesubmit.md): Make Pay and Submit safe to click twice.
+- [Search as you type, done right](https://kindofui.suryapratik.dev/p/debounce.md): Wait for a short pause after each key before you search.
+- [Inline message vs toast](https://kindofui.suryapratik.dev/p/inlinestatus.md): Put errors and results next to where the person acted.
+- [Infinite scroll vs pagination](https://kindofui.suryapratik.dev/p/infinite.md): Infinite scroll loads more items when you reach the bottom.
+- [Progressive disclosure](https://kindofui.suryapratik.dev/p/disclosure.md): Show the few options most people need.
+- [Empty states & onboarding](https://kindofui.suryapratik.dev/p/empty.md): Left: an empty screen that explains what will appear and how to start.
+- [Gesture-based UI](https://kindofui.suryapratik.dev/p/swipe.md): Gestures such as swipe, drag, pinch, long-press and pull-to-refresh replace buttons.
+- [Conversational UI](https://kindofui.suryapratik.dev/p/chat.md): Users chat to complete tasks, with quick-reply buttons for common answers.
+- [Modals & toasts](https://kindofui.suryapratik.dev/p/modal.md): A modal blocks the page to ask for a decision.
+- [Dark patterns](https://kindofui.suryapratik.dev/p/darkpat.md): Tricks that push people into choices they didn't intend: fake timers, pre-ticked add-ons, fees that appear late, and guilt-trip opt-out links.
+- [Inline form validation](https://kindofui.suryapratik.dev/p/validation.md): The form checks a field when you leave it.
+- [Faceted search & filters](https://kindofui.suryapratik.dev/p/facets.md): Checkboxes narrow a list by several attributes at once, with a live result count and removable filter chips.
+- [Autocomplete](https://kindofui.suryapratik.dev/p/autocomplete.md): Suggestions appear as you type, with the matching letters highlighted and keyboard support.
+- [Sortable data table](https://kindofui.suryapratik.dev/p/datatable.md): Rows of records with a sticky header.
+- [Drag and drop reorder](https://kindofui.suryapratik.dev/p/dragdrop.md): People grab a handle and drag items into a new order.
+- [Optimistic UI](https://kindofui.suryapratik.dev/p/optimistic.md): The change appears at once while it saves in the background.
+- [Notification center](https://kindofui.suryapratik.dev/p/notifications.md): A bell with an unread count opens a panel of recent activity.
+- [Tooltips & popovers](https://kindofui.suryapratik.dev/p/tooltip.md): A tooltip is a short label that appears on hover or focus.
+- [Pull to refresh](https://kindofui.suryapratik.dev/p/pulltorefresh.md): People drag a list down past the top and release it to load new items.
+- [Lazy loading (blur-up)](https://kindofui.suryapratik.dev/p/lazyload.md): Images load only when they scroll into view.
+- [Error states](https://kindofui.suryapratik.dev/p/errors.md): Good errors say what happened and how to fix it.
+- [Loaders & progress](https://kindofui.suryapratik.dev/p/loaders.md): Spinners for short unknown waits, progress bars and rings when you know how far along it is, and buttons that show they're working.
+- [Login & OTP verification](https://kindofui.suryapratik.dev/p/auth.md): One-time code boxes that jump to the next box as you type and accept a pasted code, plus passwordless options.
+- [Settings page](https://kindofui.suryapratik.dev/p/settings.md): Preferences grouped under clear headings, with switches that act at once.
+- [Ratings & reviews](https://kindofui.suryapratik.dev/p/ratings.md): An average score, a breakdown bar for each star level, and a star input that previews on hover.
+- [Live collaboration](https://kindofui.suryapratik.dev/p/collab.md): See who else is here: avatar stack, named cursors, other people's selections and typing carets.
+- [Button](https://kindofui.suryapratik.dev/p/button.md): People press a button to do something.
+- [Split button](https://kindofui.suryapratik.dev/p/splitbtn.md): One button does the usual action.
+- [Toolbar](https://kindofui.suryapratik.dev/p/toolbar.md): A row of controls for one thing, here a photo.
+- [Link](https://kindofui.suryapratik.dev/p/link.md): A link takes people to another place: a page, a file or a part of the same page.
+- [Text input](https://kindofui.suryapratik.dev/p/textinput.md): A field for one line of text.
+- [Textarea](https://kindofui.suryapratik.dev/p/textarea.md): A field for more than one line.
+- [Number stepper](https://kindofui.suryapratik.dev/p/numstep.md): A number field with a minus and a plus button.
+- [Checkbox](https://kindofui.suryapratik.dev/p/checkbox.md): A box that people tick to say yes.
+- [Radio buttons](https://kindofui.suryapratik.dev/p/radio.md): A short list where people choose exactly one item, and a new choice clears the old one.
+- [Switch](https://kindofui.suryapratik.dev/p/switch.md): A control with two states, on and off.
+- [Select](https://kindofui.suryapratik.dev/p/select.md): A closed field that opens a list.
+- [Range slider](https://kindofui.suryapratik.dev/p/rangeslider.md): People drag a handle along a line to choose a value.
+- [Date picker](https://kindofui.suryapratik.dev/p/datepicker.md): A date field with a calendar next to it.
+- [Wheel picker](https://kindofui.suryapratik.dev/p/wheelpick.md): Columns of values turn like wheels.
+- [File upload](https://kindofui.suryapratik.dev/p/fileupload.md): People give the page a file from their device.
+- [Form layout](https://kindofui.suryapratik.dev/p/formlayout.md): One column, from top to bottom, in the order in which people think of the answers.
+- [Tag and chip](https://kindofui.suryapratik.dev/p/tagchip.md): Both are short words in a small box.
+- [Tag input](https://kindofui.suryapratik.dev/p/taginput.md): A text field that turns each entry into a small tag.
+- [Badge](https://kindofui.suryapratik.dev/p/badge.md): A small label that adds one fact to something else: a status or a number.
+- [Avatar](https://kindofui.suryapratik.dev/p/avatar.md): A small picture that stands for a person.
+- [List and divider](https://kindofui.suryapratik.dev/p/list.md): A list shows items of one kind, one below the other.
+- [Image](https://kindofui.suryapratik.dev/p/image.md): A picture in the page.
+- [Tree view](https://kindofui.suryapratik.dev/p/treeview.md): A list with levels, such as files in folders.
+- [Product tour](https://kindofui.suryapratik.dev/p/tour.md): A short set of tips points at real parts of the screen, one after the other.
+- [Backdrop (scrim)](https://kindofui.suryapratik.dev/p/scrim.md): A layer between the page and an open dialog.
+- [Selection toolbar](https://kindofui.suryapratik.dev/p/bubblemenu.md): A small toolbar appears next to the text that a person selects.
+- [Text cursor (caret)](https://kindofui.suryapratik.dev/p/caret.md): The thin line that blinks in a text field.
+- [List builder](https://kindofui.suryapratik.dev/p/listbuilder.md): Two lists next to each other.
+- [Bottom sheet](https://kindofui.suryapratik.dev/p/bottomsheet.md): A panel slides up from the bottom edge and covers part of the screen.
+- [Action sheet](https://kindofui.suryapratik.dev/p/actionsheet.md): A short list of choices comes up from the bottom, right after people start an action.
+- [Banner](https://kindofui.suryapratik.dev/p/banner.md): A strip at the top of every page, for one piece of news that concerns the whole site.
+- [Pull quote](https://kindofui.suryapratik.dev/p/pullquote.md): One strong sentence from the article, shown again in large type.
+- [Window splitter](https://kindofui.suryapratik.dev/p/splitter.md): A bar between two parts of a window.
+- [Splash screen](https://kindofui.suryapratik.dev/p/splash.md): The first picture that people see while an app starts, often only a logo and a name.
+- [Anchor selector](https://kindofui.suryapratik.dev/p/anchorpick.md): A small grid of nine points: the corners, the sides and the center.
+- [Context menu](https://kindofui.suryapratik.dev/p/contextmenu.md): A short menu for one item.
+- [Hover card](https://kindofui.suryapratik.dev/p/hovercard.md): A small card shows more about a person or a link when the pointer rests on it.
+- [Time picker](https://kindofui.suryapratik.dev/p/timepicker.md): A field for a time, with a list of usual times.
+- [Calendar view](https://kindofui.suryapratik.dev/p/calendar.md): A month in a grid, with a mark on each day that has something planned.
+- [Image gallery](https://kindofui.suryapratik.dev/p/gallery.md): Small pictures show everything at once.
+- [Comments thread](https://kindofui.suryapratik.dev/p/comments.md): What readers write about a page, with each answer under the comment that it belongs to.
+- [Inline edit](https://kindofui.suryapratik.dev/p/inlineedit.md): People change one value in the place where they read it.
+- [Cookie banner](https://kindofui.suryapratik.dev/p/cookies.md): It asks if the site can use cookies that it does not need to work.
+- [Media player](https://kindofui.suryapratik.dev/p/mediaplayer.md): The controls for sound or video: play and pause, a line to move to another place, and the volume.
+- [Time limit warning](https://kindofui.suryapratik.dev/p/timelimit.md): Before a time limit ends, the page says so and offers more time.
 
 ## Visual styles
 
-- [Bento grid](https://kindofui.vercel.app/p/bento.md): Rounded tiles of different sizes packed into one grid.
-- [Glassmorphism](https://kindofui.vercel.app/p/glass.md): Frosted, semi-transparent panels that blur what sits behind them, with a thin light border.
-- [Neumorphism](https://kindofui.vercel.app/p/neu.md): Elements look pushed out of, or pressed into, the same-colored surface.
-- [Minimalism](https://kindofui.vercel.app/p/minimal.md): Lots of white space, one or two colors and only the elements the task needs.
-- [Material Design](https://kindofui.vercel.app/p/material.md): Google's system: layered surfaces with elevation shadows, a top app bar, chips, and a floating action button for the main action.
-- [Flat design](https://kindofui.vercel.app/p/flat.md): Solid colors, no shadows, no gradients, no textures.
-- [Skeuomorphism](https://kindofui.vercel.app/p/skeuo.md): Digital objects copy real materials: leather, wood, paper, brushed metal.
-- [Neo-brutalism](https://kindofui.vercel.app/p/neobrutal.md): Thick black borders, hard offset shadows with no blur, loud flat colors and chunky type.
-- [Brutalism](https://kindofui.vercel.app/p/brutal.md): Raw, default-browser look: system serif fonts, blue underlined links, plain tables, no polish on purpose.
-- [Dark UI](https://kindofui.vercel.app/p/darkui.md): Light text on near-black surfaces.
-- [Aurora / mesh gradient](https://kindofui.vercel.app/p/aurora.md): Large, heavily blurred color blobs that slowly drift behind the content, like northern lights.
-- [Claymorphism](https://kindofui.vercel.app/p/clay.md): Puffy, inflated shapes with big rounded corners, soft outer shadows and inner highlights so they look like soft clay.
-- [Retro / Y2K / pixel](https://kindofui.vercel.app/p/retro.md): Nostalgic computer looks: beveled grey windows, pixel fonts, blue title bars, chrome and early-2000s colors.
-- [Editorial / typography-led](https://kindofui.vercel.app/p/editorial.md): Big expressive type carries the design.
-- [Illustration-led](https://kindofui.vercel.app/p/illus.md): Custom drawings give the brand its personality and explain the product before the copy does.
-- [Swiss / International style](https://kindofui.vercel.app/p/swiss.md): A strict grid, sans-serif type, flush-left text, and bold geometric shapes in red, black and white.
-- [Memphis](https://kindofui.vercel.app/p/memphis.md): 1980s-inspired chaos: squiggles, triangles, dot patterns and clashing bright colors.
-- [Cyberpunk / synthwave neon](https://kindofui.vercel.app/p/neon.md): Glowing cyan and magenta text on black, neon outlines and a retro perspective grid.
-- [Liquid Glass](https://kindofui.vercel.app/p/liquidglass.md): Apple's newer take on glass: clear, lens-like controls with bright edge highlights that bend the colors behind them.
-- [Vaporwave](https://kindofui.vercel.app/p/vaporwave.md): Pink and teal sunsets, striped suns, checkerboard floors, wide-spaced letters and 90s computer nostalgia.
-- [Pixel art](https://kindofui.vercel.app/p/pixel.md): Chunky square pixels, limited palettes, pixel fonts and stepped button edges, like 8-bit and 16-bit games.
-- [Retro-futurism](https://kindofui.vercel.app/p/retrofuture.md): The future as people imagined it in the 1950s and 60s: atoms, starbursts, boomerang shapes, cream, orange and teal.
-- [3D / hyperrealism](https://kindofui.vercel.app/p/threed.md): Objects with real depth, lighting and reflections that tilt as you move.
-- [HUD / sci-fi interface](https://kindofui.vercel.app/p/hud.md): Thin glowing lines, corner brackets, radar sweeps and monospaced readouts, like a cockpit or a film's computer screen.
-- [Spatial UI](https://kindofui.vercel.app/p/spatial.md): Floating glass windows placed in a real room, with side "ornaments" for tabs and a grab bar to move the window.
-- [Kinetic typography](https://kindofui.vercel.app/p/kinetic.md): Type that moves: letters stretch, squash and scroll so the words themselves become the animation.
-- [Organic / biophilic](https://kindofui.vercel.app/p/organic.md): Soft blob shapes, earthy greens and clay tones, gentle serifs and slow natural movement inspired by plants and nature.
-- [Gen Z maximalism / anti-design](https://kindofui.vercel.app/p/genz.md): Deliberate chaos: clashing fonts, rotated stickers, starbursts, scrolling strips and loud neon.
-- [ASCII / dithering](https://kindofui.vercel.app/p/ascii.md): Pictures made of text characters and dot patterns, monospaced type and terminal colors.
-- [Bauhaus](https://kindofui.vercel.app/p/bauhaus.md): Primary colors, pure circles, squares and triangles, bold sans-serif type and strong asymmetric balance.
-- [Art Deco](https://kindofui.vercel.app/p/artdeco.md): Gold on deep navy or black, fan and sunburst patterns, double borders, symmetry and tall, elegant capitals.
-- [Monochrome](https://kindofui.vercel.app/p/monochrome.md): Only black, white and greys.
-- [Duotone](https://kindofui.vercel.app/p/duotone.md): A photo reduced to just two colors, one for shadows and one for highlights, often with bold type on top.
-- [Grain / noise texture](https://kindofui.vercel.app/p/grain.md): A fine film-like noise over gradients and flat colors.
-- [Holographic / iridescent](https://kindofui.vercel.app/p/holographic.md): Shifting rainbow pastels with shiny streaks, like a hologram sticker or foil card.
-- [E-ink / paper](https://kindofui.vercel.app/p/eink.md): Grey paper, black serif text, no color and no animation.
-- [Apple HIG (iOS style)](https://kindofui.vercel.app/p/ios.md): Apple's Human Interface Guidelines: large titles, grouped rounded lists, colored icon squares, chevrons and green switches.
-- [Fluent (Windows style)](https://kindofui.vercel.app/p/fluent.md): Microsoft's design system: soft tinted backgrounds, light cards, a blue accent bar on the selected item and rounded toggles.
-- [Aqua](https://kindofui.vercel.app/p/aqua.md): The look of the first Mac OS X: buttons like drops of blue gel, fine stripes in the windows and soft shadows.
-- [Windows Aero](https://kindofui.vercel.app/p/aero.md): The look of Windows Vista and Windows 7: the frame of each window is tinted glass, and the picture behind it shows through, blurred.
-- [Frutiger Aero](https://kindofui.vercel.app/p/frutiger.md): Glossy buttons and clear glass in front of a blue sky, green grass and water.
-- [Vernacular web](https://kindofui.vercel.app/p/vernacular.md): The home page that people made by themselves in the 1990s: a tiled star background, a road sign, a visitor counter, a guestbook and bright colors.
+- [Bento grid](https://kindofui.suryapratik.dev/p/bento.md): Rounded tiles of different sizes packed into one grid.
+- [Glassmorphism](https://kindofui.suryapratik.dev/p/glass.md): Frosted, semi-transparent panels that blur what sits behind them, with a thin light border.
+- [Neumorphism](https://kindofui.suryapratik.dev/p/neu.md): Elements look pushed out of, or pressed into, the same-colored surface.
+- [Minimalism](https://kindofui.suryapratik.dev/p/minimal.md): Lots of white space, one or two colors and only the elements the task needs.
+- [Material Design](https://kindofui.suryapratik.dev/p/material.md): Google's system: layered surfaces with elevation shadows, a top app bar, chips, and a floating action button for the main action.
+- [Flat design](https://kindofui.suryapratik.dev/p/flat.md): Solid colors, no shadows, no gradients, no textures.
+- [Skeuomorphism](https://kindofui.suryapratik.dev/p/skeuo.md): Digital objects copy real materials: leather, wood, paper, brushed metal.
+- [Neo-brutalism](https://kindofui.suryapratik.dev/p/neobrutal.md): Thick black borders, hard offset shadows with no blur, loud flat colors and chunky type.
+- [Brutalism](https://kindofui.suryapratik.dev/p/brutal.md): Raw, default-browser look: system serif fonts, blue underlined links, plain tables, no polish on purpose.
+- [Dark UI](https://kindofui.suryapratik.dev/p/darkui.md): Light text on near-black surfaces.
+- [Aurora / mesh gradient](https://kindofui.suryapratik.dev/p/aurora.md): Large, heavily blurred color blobs that slowly drift behind the content, like northern lights.
+- [Claymorphism](https://kindofui.suryapratik.dev/p/clay.md): Puffy, inflated shapes with big rounded corners, soft outer shadows and inner highlights so they look like soft clay.
+- [Retro / Y2K / pixel](https://kindofui.suryapratik.dev/p/retro.md): Nostalgic computer looks: beveled grey windows, pixel fonts, blue title bars, chrome and early-2000s colors.
+- [Editorial / typography-led](https://kindofui.suryapratik.dev/p/editorial.md): Big expressive type carries the design.
+- [Illustration-led](https://kindofui.suryapratik.dev/p/illus.md): Custom drawings give the brand its personality and explain the product before the copy does.
+- [Swiss / International style](https://kindofui.suryapratik.dev/p/swiss.md): A strict grid, sans-serif type, flush-left text, and bold geometric shapes in red, black and white.
+- [Memphis](https://kindofui.suryapratik.dev/p/memphis.md): 1980s-inspired chaos: squiggles, triangles, dot patterns and clashing bright colors.
+- [Cyberpunk / synthwave neon](https://kindofui.suryapratik.dev/p/neon.md): Glowing cyan and magenta text on black, neon outlines and a retro perspective grid.
+- [Liquid Glass](https://kindofui.suryapratik.dev/p/liquidglass.md): Apple's newer take on glass: clear, lens-like controls with bright edge highlights that bend the colors behind them.
+- [Vaporwave](https://kindofui.suryapratik.dev/p/vaporwave.md): Pink and teal sunsets, striped suns, checkerboard floors, wide-spaced letters and 90s computer nostalgia.
+- [Pixel art](https://kindofui.suryapratik.dev/p/pixel.md): Chunky square pixels, limited palettes, pixel fonts and stepped button edges, like 8-bit and 16-bit games.
+- [Retro-futurism](https://kindofui.suryapratik.dev/p/retrofuture.md): The future as people imagined it in the 1950s and 60s: atoms, starbursts, boomerang shapes, cream, orange and teal.
+- [3D / hyperrealism](https://kindofui.suryapratik.dev/p/threed.md): Objects with real depth, lighting and reflections that tilt as you move.
+- [HUD / sci-fi interface](https://kindofui.suryapratik.dev/p/hud.md): Thin glowing lines, corner brackets, radar sweeps and monospaced readouts, like a cockpit or a film's computer screen.
+- [Spatial UI](https://kindofui.suryapratik.dev/p/spatial.md): Floating glass windows placed in a real room, with side "ornaments" for tabs and a grab bar to move the window.
+- [Kinetic typography](https://kindofui.suryapratik.dev/p/kinetic.md): Type that moves: letters stretch, squash and scroll so the words themselves become the animation.
+- [Organic / biophilic](https://kindofui.suryapratik.dev/p/organic.md): Soft blob shapes, earthy greens and clay tones, gentle serifs and slow natural movement inspired by plants and nature.
+- [Gen Z maximalism / anti-design](https://kindofui.suryapratik.dev/p/genz.md): Deliberate chaos: clashing fonts, rotated stickers, starbursts, scrolling strips and loud neon.
+- [ASCII / dithering](https://kindofui.suryapratik.dev/p/ascii.md): Pictures made of text characters and dot patterns, monospaced type and terminal colors.
+- [Bauhaus](https://kindofui.suryapratik.dev/p/bauhaus.md): Primary colors, pure circles, squares and triangles, bold sans-serif type and strong asymmetric balance.
+- [Art Deco](https://kindofui.suryapratik.dev/p/artdeco.md): Gold on deep navy or black, fan and sunburst patterns, double borders, symmetry and tall, elegant capitals.
+- [Monochrome](https://kindofui.suryapratik.dev/p/monochrome.md): Only black, white and greys.
+- [Duotone](https://kindofui.suryapratik.dev/p/duotone.md): A photo reduced to just two colors, one for shadows and one for highlights, often with bold type on top.
+- [Grain / noise texture](https://kindofui.suryapratik.dev/p/grain.md): A fine film-like noise over gradients and flat colors.
+- [Holographic / iridescent](https://kindofui.suryapratik.dev/p/holographic.md): Shifting rainbow pastels with shiny streaks, like a hologram sticker or foil card.
+- [E-ink / paper](https://kindofui.suryapratik.dev/p/eink.md): Grey paper, black serif text, no color and no animation.
+- [Apple HIG (iOS style)](https://kindofui.suryapratik.dev/p/ios.md): Apple's Human Interface Guidelines: large titles, grouped rounded lists, colored icon squares, chevrons and green switches.
+- [Fluent (Windows style)](https://kindofui.suryapratik.dev/p/fluent.md): Microsoft's design system: soft tinted backgrounds, light cards, a blue accent bar on the selected item and rounded toggles.
+- [Aqua](https://kindofui.suryapratik.dev/p/aqua.md): The look of the first Mac OS X: buttons like drops of blue gel, fine stripes in the windows and soft shadows.
+- [Windows Aero](https://kindofui.suryapratik.dev/p/aero.md): The look of Windows Vista and Windows 7: the frame of each window is tinted glass, and the picture behind it shows through, blurred.
+- [Frutiger Aero](https://kindofui.suryapratik.dev/p/frutiger.md): Glossy buttons and clear glass in front of a blue sky, green grass and water.
+- [Vernacular web](https://kindofui.suryapratik.dev/p/vernacular.md): The home page that people made by themselves in the 1990s: a tiled star background, a road sign, a visitor counter, a guestbook and bright colors.
 
 ## Layouts
 
-- [Card layout](https://kindofui.vercel.app/p/cards.md): Equal cards in a grid, each a self-contained preview with image, title and key facts.
-- [Masonry grid](https://kindofui.vercel.app/p/masonry.md): Columns of items with different heights that stack tightly with no gaps, like a brick wall.
-- [Dashboard](https://kindofui.vercel.app/p/dashboard.md): Sidebar navigation, a top bar with filters, summary numbers first and charts below them.
-- [Split screen](https://kindofui.vercel.app/p/split.md): Two halves with different jobs: one sells or shows a picture, the other holds the action, often a form.
-- [Hero + sections](https://kindofui.vercel.app/p/hero.md): The classic landing page: navigation, a big headline with one call to action, then feature blocks as you scroll.
-- [Scrollytelling](https://kindofui.vercel.app/p/scrolly.md): A visual stays pinned while text scrolls past it, and the visual changes with each step of the story.
-- [Asymmetric / broken grid](https://kindofui.vercel.app/p/asym.md): Elements overlap, rotate and break the regular grid on purpose, so the page feels editorial and dynamic.
-- [F-pattern & Z-pattern](https://kindofui.vercel.app/p/fz.md): How eyes scan a screen.
-- [Holy grail layout](https://kindofui.vercel.app/p/holygrail.md): Header on top, footer at the bottom, and three columns between them: navigation, main content and a side panel.
-- [12-column grid](https://kindofui.vercel.app/p/grid12.md): The page has 12 equal columns with gutters.
-- [List-detail (master-detail)](https://kindofui.vercel.app/p/listdetail.md): A list on one side and the selected item's full content on the other.
-- [Kanban board](https://kindofui.vercel.app/p/kanban.md): Columns for each stage of work, with cards that move left to right.
-- [Carousel / slider](https://kindofui.vercel.app/p/carousel.md): One slide at a time with arrows and dots.
-- [Horizontal scroll rows (shelves)](https://kindofui.vercel.app/p/shelf.md): Rows of items that scroll sideways, one row per category.
-- [Timeline](https://kindofui.vercel.app/p/timeline.md): Events in order along a line.
-- [Pricing table](https://kindofui.vercel.app/p/pricing.md): Plans side by side with the recommended one raised and highlighted.
-- [Parallax scrolling](https://kindofui.vercel.app/p/parallax.md): Background layers move slower than the foreground, which gives a sense of depth.
-- [Full-screen sections (scroll snap)](https://kindofui.vercel.app/p/fullscreen.md): Each section fills the screen.
-- [One-page site](https://kindofui.vercel.app/p/onepage.md): The whole site is one long page.
+- [Card layout](https://kindofui.suryapratik.dev/p/cards.md): Equal cards in a grid, each a self-contained preview with image, title and key facts.
+- [Masonry grid](https://kindofui.suryapratik.dev/p/masonry.md): Columns of items with different heights that stack tightly with no gaps, like a brick wall.
+- [Dashboard](https://kindofui.suryapratik.dev/p/dashboard.md): Sidebar navigation, a top bar with filters, summary numbers first and charts below them.
+- [Split screen](https://kindofui.suryapratik.dev/p/split.md): Two halves with different jobs: one sells or shows a picture, the other holds the action, often a form.
+- [Hero + sections](https://kindofui.suryapratik.dev/p/hero.md): The classic landing page: navigation, a big headline with one call to action, then feature blocks as you scroll.
+- [Scrollytelling](https://kindofui.suryapratik.dev/p/scrolly.md): A visual stays pinned while text scrolls past it, and the visual changes with each step of the story.
+- [Asymmetric / broken grid](https://kindofui.suryapratik.dev/p/asym.md): Elements overlap, rotate and break the regular grid on purpose, so the page feels editorial and dynamic.
+- [F-pattern & Z-pattern](https://kindofui.suryapratik.dev/p/fz.md): How eyes scan a screen.
+- [Holy grail layout](https://kindofui.suryapratik.dev/p/holygrail.md): Header on top, footer at the bottom, and three columns between them: navigation, main content and a side panel.
+- [12-column grid](https://kindofui.suryapratik.dev/p/grid12.md): The page has 12 equal columns with gutters.
+- [List-detail (master-detail)](https://kindofui.suryapratik.dev/p/listdetail.md): A list on one side and the selected item's full content on the other.
+- [Kanban board](https://kindofui.suryapratik.dev/p/kanban.md): Columns for each stage of work, with cards that move left to right.
+- [Carousel / slider](https://kindofui.suryapratik.dev/p/carousel.md): One slide at a time with arrows and dots.
+- [Horizontal scroll rows (shelves)](https://kindofui.suryapratik.dev/p/shelf.md): Rows of items that scroll sideways, one row per category.
+- [Timeline](https://kindofui.suryapratik.dev/p/timeline.md): Events in order along a line.
+- [Pricing table](https://kindofui.suryapratik.dev/p/pricing.md): Plans side by side with the recommended one raised and highlighted.
+- [Parallax scrolling](https://kindofui.suryapratik.dev/p/parallax.md): Background layers move slower than the foreground, which gives a sense of depth.
+- [Full-screen sections (scroll snap)](https://kindofui.suryapratik.dev/p/fullscreen.md): Each section fills the screen.
+- [One-page site](https://kindofui.suryapratik.dev/p/onepage.md): The whole site is one long page.
 
 ## Navigation
 
-- [Top navbar (sticky header)](https://kindofui.vercel.app/p/stickynav.md): A horizontal menu at the top that stays pinned while the page scrolls under it.
-- [Mega menu](https://kindofui.vercel.app/p/mega.md): A wide dropdown that shows many grouped links at once, often with a promo tile.
-- [Hamburger menu](https://kindofui.vercel.app/p/hamburger.md): Three lines that open a hidden menu.
-- [Bottom tab bar](https://kindofui.vercel.app/p/tabbar.md): Three to five main sections pinned to the bottom of a phone screen, within easy reach of the thumb.
-- [Sidebar / drawer](https://kindofui.vercel.app/p/sidebar.md): A vertical panel on the left that lists sections or channels.
-- [Command palette](https://kindofui.vercel.app/p/cmdk.md): A search box where you type to run any action.
-- [Breadcrumbs](https://kindofui.vercel.app/p/crumbs.md): A trail that shows where you are in a hierarchy and lets you return to a higher level.
-- [Stepper / wizard](https://kindofui.vercel.app/p/stepper.md): A stepper breaks a long task into ordered steps and shows progress.
-- [Tabs & segmented control](https://kindofui.vercel.app/p/tabs.md): Switch between views of the same thing without leaving the page.
-- [Dropdown menu](https://kindofui.vercel.app/p/dropdown.md): A button that opens a short list of actions or links, then closes.
-- [Fat footer](https://kindofui.vercel.app/p/fatfooter.md): A large footer with grouped links, a newsletter box and legal info.
-- [Navigation rail](https://kindofui.vercel.app/p/navrail.md): A slim vertical bar of icons with labels.
-- [Dock](https://kindofui.vercel.app/p/dock.md): A row of app icons with a mark under running apps.
-- [Floating action button (speed dial)](https://kindofui.vercel.app/p/fab.md): One round button floats above the content for the main action.
-- [Table of contents (scroll spy)](https://kindofui.vercel.app/p/toc.md): A list of the page's sections that highlights where you are as you scroll, and jumps to a section when you click it.
-- [Accordion](https://kindofui.vercel.app/p/accordion.md): Stacked headers that expand to show their content.
-- [Back-to-top button](https://kindofui.vercel.app/p/backtotop.md): A small button that appears once you leave the top of the page and returns you there.
-- [Back button closes overlays](https://kindofui.vercel.app/p/backbutton.md): People expect Back to undo what looks like a new page: a photo opened full screen, a filter, a step.
-- [Search-first navigation](https://kindofui.vercel.app/p/searchfirst.md): A big search box is the main way to navigate, with recent searches and live suggestions.
-- [Column view](https://kindofui.vercel.app/p/columnview.md): Each level of a file system gets its own column.
+- [Top navbar (sticky header)](https://kindofui.suryapratik.dev/p/stickynav.md): A horizontal menu at the top that stays pinned while the page scrolls under it.
+- [Mega menu](https://kindofui.suryapratik.dev/p/mega.md): A wide dropdown that shows many grouped links at once, often with a promo tile.
+- [Hamburger menu](https://kindofui.suryapratik.dev/p/hamburger.md): Three lines that open a hidden menu.
+- [Bottom tab bar](https://kindofui.suryapratik.dev/p/tabbar.md): Three to five main sections pinned to the bottom of a phone screen, within easy reach of the thumb.
+- [Sidebar / drawer](https://kindofui.suryapratik.dev/p/sidebar.md): A vertical panel on the left that lists sections or channels.
+- [Command palette](https://kindofui.suryapratik.dev/p/cmdk.md): A search box where you type to run any action.
+- [Breadcrumbs](https://kindofui.suryapratik.dev/p/crumbs.md): A trail that shows where you are in a hierarchy and lets you return to a higher level.
+- [Stepper / wizard](https://kindofui.suryapratik.dev/p/stepper.md): A stepper breaks a long task into ordered steps and shows progress.
+- [Tabs & segmented control](https://kindofui.suryapratik.dev/p/tabs.md): Switch between views of the same thing without leaving the page.
+- [Dropdown menu](https://kindofui.suryapratik.dev/p/dropdown.md): A button that opens a short list of actions or links, then closes.
+- [Fat footer](https://kindofui.suryapratik.dev/p/fatfooter.md): A large footer with grouped links, a newsletter box and legal info.
+- [Navigation rail](https://kindofui.suryapratik.dev/p/navrail.md): A slim vertical bar of icons with labels.
+- [Dock](https://kindofui.suryapratik.dev/p/dock.md): A row of app icons with a mark under running apps.
+- [Floating action button (speed dial)](https://kindofui.suryapratik.dev/p/fab.md): One round button floats above the content for the main action.
+- [Table of contents (scroll spy)](https://kindofui.suryapratik.dev/p/toc.md): A list of the page's sections that highlights where you are as you scroll, and jumps to a section when you click it.
+- [Accordion](https://kindofui.suryapratik.dev/p/accordion.md): Stacked headers that expand to show their content.
+- [Back-to-top button](https://kindofui.suryapratik.dev/p/backtotop.md): A small button that appears once you leave the top of the page and returns you there.
+- [Back button closes overlays](https://kindofui.suryapratik.dev/p/backbutton.md): People expect Back to undo what looks like a new page: a photo opened full screen, a filter, a step.
+- [Search-first navigation](https://kindofui.suryapratik.dev/p/searchfirst.md): A big search box is the main way to navigate, with recent searches and live suggestions.
+- [Column view](https://kindofui.suryapratik.dev/p/columnview.md): Each level of a file system gets its own column.
 
 ## AI patterns
 
-- [Prompt box](https://kindofui.vercel.app/p/promptbox.md): A roomy input grows with your text and holds attachments.
-- [Edit an earlier message](https://kindofui.vercel.app/p/editbranch.md): People can change a message that they sent before.
-- [Chat history and search](https://kindofui.vercel.app/p/chathistory.md): A list shows past chats, newest first.
-- [Model picker](https://kindofui.vercel.app/p/modelpicker.md): A small menu lets people choose how the AI works: fast, careful, or on this device.
-- [Attachments and context](https://kindofui.vercel.app/p/aicontext.md): A list shows every file and message that the AI can use for its answer.
-- [Connect an app to the AI](https://kindofui.vercel.app/p/aiaccess.md): Before the AI opens another app, one screen says why it needs the app.
-- [What the assistant remembers](https://kindofui.vercel.app/p/aimemory.md): A list shows each fact that the assistant keeps about a person, and the chat that it comes from.
-- [Custom instructions](https://kindofui.vercel.app/p/airules.md): People write once how the AI must answer, in their own words.
-- [Streaming response](https://kindofui.vercel.app/p/streaming.md): The answer appears word by word, so people can start to read at once.
-- [Thinking and steps shown](https://kindofui.vercel.app/p/aisteps.md): While the AI works, one line says what it does now.
-- [Tool call with input and result](https://kindofui.vercel.app/p/toolcall.md): When the AI uses a tool, one line in the chat names the tool and its state.
-- [Regenerate and refine](https://kindofui.vercel.app/p/regenerate.md): Short buttons change one thing about a result, such as its length or its tone.
-- [Change one part of a picture](https://kindofui.vercel.app/p/aiimage.md): People mark one part of a picture that the AI made and say what must change there.
-- [Document beside the chat](https://kindofui.vercel.app/p/sidedoc.md): A long answer opens as a document next to the chat.
-- [Compare two answers](https://kindofui.vercel.app/p/compareanswers.md): Two answers to one question stand side by side.
-- [Suggested prompts](https://kindofui.vercel.app/p/suggestions.md): Starter cards on an empty screen show what the AI can do.
-- [Inline citations](https://kindofui.vercel.app/p/citations.md): Numbered markers link each claim to its source.
-- [How sure the AI is](https://kindofui.vercel.app/p/aisure.md): The AI read a receipt and filled in a form.
-- [Feedback on an answer](https://kindofui.vercel.app/p/aifeedback.md): Two small buttons under an answer say good or bad.
-- [Share a chat with a link](https://kindofui.vercel.app/p/aishare.md): A link shows a chat to other people.
-- [Suggested changes in the text](https://kindofui.vercel.app/p/suggestedit.md): The AI does not replace the text.
-- [Agent plan and progress](https://kindofui.vercel.app/p/agentplan.md): The AI shows its plan before it starts.
-- [Background task that reports back](https://kindofui.vercel.app/p/aibackground.md): The AI works on a long task, and people go on with another chat.
-- [Scheduled task for the AI](https://kindofui.vercel.app/p/aischedule.md): The AI does the same task again at a set day and time.
-- [Activity log with undo](https://kindofui.vercel.app/p/agentundo.md): A list shows each thing that the assistant did, with the time.
-- [Approve before the AI acts](https://kindofui.vercel.app/p/approve.md): The AI stops and asks before it does something that matters.
-- [Limits and AI errors](https://kindofui.vercel.app/p/ailimits.md): A quiet line says how many messages are left, before they run out.
-- [Hand over to a person](https://kindofui.vercel.app/p/handover.md): When the assistant cannot help, it offers a person.
-- [Voice & multimodal input](https://kindofui.vercel.app/p/voice.md): A mic button shows a live waveform and transcript, so people can see that the app hears them.
+- [Prompt box](https://kindofui.suryapratik.dev/p/promptbox.md): A roomy input grows with your text and holds attachments.
+- [Edit an earlier message](https://kindofui.suryapratik.dev/p/editbranch.md): People can change a message that they sent before.
+- [Chat history and search](https://kindofui.suryapratik.dev/p/chathistory.md): A list shows past chats, newest first.
+- [Model picker](https://kindofui.suryapratik.dev/p/modelpicker.md): A small menu lets people choose how the AI works: fast, careful, or on this device.
+- [Attachments and context](https://kindofui.suryapratik.dev/p/aicontext.md): A list shows every file and message that the AI can use for its answer.
+- [Connect an app to the AI](https://kindofui.suryapratik.dev/p/aiaccess.md): Before the AI opens another app, one screen says why it needs the app.
+- [What the assistant remembers](https://kindofui.suryapratik.dev/p/aimemory.md): A list shows each fact that the assistant keeps about a person, and the chat that it comes from.
+- [Custom instructions](https://kindofui.suryapratik.dev/p/airules.md): People write once how the AI must answer, in their own words.
+- [Streaming response](https://kindofui.suryapratik.dev/p/streaming.md): The answer appears word by word, so people can start to read at once.
+- [Thinking and steps shown](https://kindofui.suryapratik.dev/p/aisteps.md): While the AI works, one line says what it does now.
+- [Tool call with input and result](https://kindofui.suryapratik.dev/p/toolcall.md): When the AI uses a tool, one line in the chat names the tool and its state.
+- [Regenerate and refine](https://kindofui.suryapratik.dev/p/regenerate.md): Short buttons change one thing about a result, such as its length or its tone.
+- [Change one part of a picture](https://kindofui.suryapratik.dev/p/aiimage.md): People mark one part of a picture that the AI made and say what must change there.
+- [Document beside the chat](https://kindofui.suryapratik.dev/p/sidedoc.md): A long answer opens as a document next to the chat.
+- [Compare two answers](https://kindofui.suryapratik.dev/p/compareanswers.md): Two answers to one question stand side by side.
+- [Suggested prompts](https://kindofui.suryapratik.dev/p/suggestions.md): Starter cards on an empty screen show what the AI can do.
+- [Inline citations](https://kindofui.suryapratik.dev/p/citations.md): Numbered markers link each claim to its source.
+- [How sure the AI is](https://kindofui.suryapratik.dev/p/aisure.md): The AI read a receipt and filled in a form.
+- [Feedback on an answer](https://kindofui.suryapratik.dev/p/aifeedback.md): Two small buttons under an answer say good or bad.
+- [Share a chat with a link](https://kindofui.suryapratik.dev/p/aishare.md): A link shows a chat to other people.
+- [Suggested changes in the text](https://kindofui.suryapratik.dev/p/suggestedit.md): The AI does not replace the text.
+- [Agent plan and progress](https://kindofui.suryapratik.dev/p/agentplan.md): The AI shows its plan before it starts.
+- [Background task that reports back](https://kindofui.suryapratik.dev/p/aibackground.md): The AI works on a long task, and people go on with another chat.
+- [Scheduled task for the AI](https://kindofui.suryapratik.dev/p/aischedule.md): The AI does the same task again at a set day and time.
+- [Activity log with undo](https://kindofui.suryapratik.dev/p/agentundo.md): A list shows each thing that the assistant did, with the time.
+- [Approve before the AI acts](https://kindofui.suryapratik.dev/p/approve.md): The AI stops and asks before it does something that matters.
+- [Limits and AI errors](https://kindofui.suryapratik.dev/p/ailimits.md): A quiet line says how many messages are left, before they run out.
+- [Hand over to a person](https://kindofui.suryapratik.dev/p/handover.md): When the assistant cannot help, it offers a person.
+- [Voice & multimodal input](https://kindofui.suryapratik.dev/p/voice.md): A mic button shows a live waveform and transcript, so people can see that the app hears them.
 
 ## Honest data
 
-- [Missing value, not zero](https://kindofui.vercel.app/p/missingvalue.md): A value that nobody measured is not zero.
-- [Results count for a cut list](https://kindofui.vercel.app/p/cutlist.md): A screen often loads only the first part of a list.
-- [Table total](https://kindofui.vercel.app/p/tabletotal.md): A total says what it adds up.
-- [None, unknown or not applicable](https://kindofui.vercel.app/p/emptyreason.md): A cell with no value can mean three things.
-- [Percentage with its base](https://kindofui.vercel.app/p/smallbase.md): A percentage hides how many people answered.
-- [Estimated value](https://kindofui.vercel.app/p/estimate.md): An estimate comes from a method, not from a measurement.
-- [Stale data mark](https://kindofui.vercel.app/p/staledata.md): When a source stops, its last numbers stay on the screen and look new.
-- [Bar chart from zero](https://kindofui.vercel.app/p/zerobase.md): People compare the lengths of the bars, so the axis of a bar chart starts at zero.
+- [Missing value, not zero](https://kindofui.suryapratik.dev/p/missingvalue.md): A value that nobody measured is not zero.
+- [Results count for a cut list](https://kindofui.suryapratik.dev/p/cutlist.md): A screen often loads only the first part of a list.
+- [Table total](https://kindofui.suryapratik.dev/p/tabletotal.md): A total says what it adds up.
+- [None, unknown or not applicable](https://kindofui.suryapratik.dev/p/emptyreason.md): A cell with no value can mean three things.
+- [Percentage with its base](https://kindofui.suryapratik.dev/p/smallbase.md): A percentage hides how many people answered.
+- [Estimated value](https://kindofui.suryapratik.dev/p/estimate.md): An estimate comes from a method, not from a measurement.
+- [Stale data mark](https://kindofui.suryapratik.dev/p/staledata.md): When a source stops, its last numbers stay on the screen and look new.
+- [Bar chart from zero](https://kindofui.suryapratik.dev/p/zerobase.md): People compare the lengths of the bars, so the axis of a bar chart starts at zero.
 
 ## Charts
 
-- [Bar chart](https://kindofui.vercel.app/p/barchart.md): A bar chart shows which value is larger.
-- [Line chart](https://kindofui.vercel.app/p/linechart.md): A line chart shows how values change over time.
-- [Stacked bar chart](https://kindofui.vercel.app/p/stackedbar.md): A stacked bar shows what is in a total.
-- [Pie chart](https://kindofui.vercel.app/p/piechart.md): A pie shows the parts of one whole.
-- [Scatter plot](https://kindofui.vercel.app/p/scatter.md): A scatter plot shows if two values go together.
-- [Histogram](https://kindofui.vercel.app/p/histogram.md): A histogram shows how values are spread.
-- [Sparkline](https://kindofui.vercel.app/p/sparkline.md): A sparkline is a very small line without axes.
-- [Bullet chart](https://kindofui.vercel.app/p/bulletchart.md): A bullet chart shows how far a value is from its target.
-- [Heat map](https://kindofui.vercel.app/p/heatmap.md): A heat map shows where the large values are, such as the busy hours of a week.
-- [Small multiples](https://kindofui.vercel.app/p/smallmultiples.md): Small multiples show many series as many small charts.
-- [Box plot](https://kindofui.vercel.app/p/boxplot.md): Compares groups by their middle value and by their spread.
-- [Funnel chart](https://kindofui.vercel.app/p/funnel.md): Shows how many people go on at each step of a task, and where they stop.
-- [Waterfall chart](https://kindofui.vercel.app/p/waterfall.md): Shows which gains and losses turn one total into the next one.
-- [Treemap](https://kindofui.vercel.app/p/treemap.md): Fills one area with boxes.
-- [Gantt chart](https://kindofui.vercel.app/p/gantt.md): Shows when each task runs, how long it takes and what it waits for.
-- [Candlestick chart](https://kindofui.vercel.app/p/candlestick.md): Shows four prices for each day: the first, the last, the highest and the lowest.
-- [Slope chart](https://kindofui.vercel.app/p/slopechart.md): Connects two values of each item with one line: before and after.
-- [Forecast with a range](https://kindofui.vercel.app/p/forecast.md): Shows what happened, and then a range of what can happen.
-- [Two measures, one time line](https://kindofui.vercel.app/p/twoaxes.md): Two scales in one chart can make almost any two lines meet.
-- [Chart with a table view](https://kindofui.vercel.app/p/charttable.md): One set of numbers in three forms: a sentence that says the main point, a chart for the shape and a table for the exact values.
+- [Bar chart](https://kindofui.suryapratik.dev/p/barchart.md): A bar chart shows which value is larger.
+- [Line chart](https://kindofui.suryapratik.dev/p/linechart.md): A line chart shows how values change over time.
+- [Stacked bar chart](https://kindofui.suryapratik.dev/p/stackedbar.md): A stacked bar shows what is in a total.
+- [Pie chart](https://kindofui.suryapratik.dev/p/piechart.md): A pie shows the parts of one whole.
+- [Scatter plot](https://kindofui.suryapratik.dev/p/scatter.md): A scatter plot shows if two values go together.
+- [Histogram](https://kindofui.suryapratik.dev/p/histogram.md): A histogram shows how values are spread.
+- [Sparkline](https://kindofui.suryapratik.dev/p/sparkline.md): A sparkline is a very small line without axes.
+- [Bullet chart](https://kindofui.suryapratik.dev/p/bulletchart.md): A bullet chart shows how far a value is from its target.
+- [Heat map](https://kindofui.suryapratik.dev/p/heatmap.md): A heat map shows where the large values are, such as the busy hours of a week.
+- [Small multiples](https://kindofui.suryapratik.dev/p/smallmultiples.md): Small multiples show many series as many small charts.
+- [Box plot](https://kindofui.suryapratik.dev/p/boxplot.md): Compares groups by their middle value and by their spread.
+- [Funnel chart](https://kindofui.suryapratik.dev/p/funnel.md): Shows how many people go on at each step of a task, and where they stop.
+- [Waterfall chart](https://kindofui.suryapratik.dev/p/waterfall.md): Shows which gains and losses turn one total into the next one.
+- [Treemap](https://kindofui.suryapratik.dev/p/treemap.md): Fills one area with boxes.
+- [Gantt chart](https://kindofui.suryapratik.dev/p/gantt.md): Shows when each task runs, how long it takes and what it waits for.
+- [Candlestick chart](https://kindofui.suryapratik.dev/p/candlestick.md): Shows four prices for each day: the first, the last, the highest and the lowest.
+- [Slope chart](https://kindofui.suryapratik.dev/p/slopechart.md): Connects two values of each item with one line: before and after.
+- [Forecast with a range](https://kindofui.suryapratik.dev/p/forecast.md): Shows what happened, and then a range of what can happen.
+- [Two measures, one time line](https://kindofui.suryapratik.dev/p/twoaxes.md): Two scales in one chart can make almost any two lines meet.
+- [Chart with a table view](https://kindofui.suryapratik.dev/p/charttable.md): One set of numbers in three forms: a sentence that says the main point, a chart for the shape and a table for the exact values.
 
 ## UX laws
 
-- [Fitts's law](https://kindofui.vercel.app/p/fitts.md): The bigger and closer a target is, the faster people can hit it.
-- [Hick's law](https://kindofui.vercel.app/p/hick.md): The more choices people see at once, the longer they can take to decide.
-- [Choice overload](https://kindofui.vercel.app/p/choiceoverload.md): A very long list of options can make people less sure, or make them leave.
-- [Jakob's law](https://kindofui.vercel.app/p/jakob.md): People spend most of their time on other sites, so they expect yours to work the same way.
-- [Miller's law (chunking)](https://kindofui.vercel.app/p/miller.md): Short-term memory holds only a handful of items.
-- [Cognitive load](https://kindofui.vercel.app/p/cogload.md): People can hold and process only a little at a time.
-- [Serial position effect](https://kindofui.vercel.app/p/serialpos.md): People remember the first and the last items of a list better than the items in the middle.
-- [Gestalt principles](https://kindofui.vercel.app/p/gestalt.md): The eye groups things by closeness, by similar looks and by shared containers.
-- [Von Restorff effect](https://kindofui.vercel.app/p/vonrestorff.md): The item that looks different from the rest is the one people remember and notice first.
-- [Tesler's law](https://kindofui.vercel.app/p/tesler.md): Every task has some complexity that nobody can remove.
-- [Postel's law](https://kindofui.vercel.app/p/postel.md): Accept input in the many forms that people type it.
-- [Doherty threshold](https://kindofui.vercel.app/p/doherty.md): People stay engaged when the system answers in well under a second.
-- [Goal-gradient effect](https://kindofui.vercel.app/p/goalgradient.md): People try harder as they come closer to a reward.
-- [Zeigarnik effect](https://kindofui.vercel.app/p/zeigarnik.md): The claim is that people remember unfinished tasks better than finished ones.
-- [Peak-end rule](https://kindofui.vercel.app/p/peakend.md): People judge an experience mostly by its strongest moment and by how it ends.
-- [Parkinson's law](https://kindofui.vercel.app/p/parkinson.md): Work grows to fill the time that people have for it.
-- [Aesthetic-usability effect](https://kindofui.vercel.app/p/aesthetic.md): People think good-looking designs are easier to use.
-- [Nielsen's 10 heuristics](https://kindofui.vercel.app/p/nielsen.md): These are Jakob Nielsen's ten rules of thumb for usable interfaces.
+- [Fitts's law](https://kindofui.suryapratik.dev/p/fitts.md): The bigger and closer a target is, the faster people can hit it.
+- [Hick's law](https://kindofui.suryapratik.dev/p/hick.md): The more choices people see at once, the longer they can take to decide.
+- [Choice overload](https://kindofui.suryapratik.dev/p/choiceoverload.md): A very long list of options can make people less sure, or make them leave.
+- [Jakob's law](https://kindofui.suryapratik.dev/p/jakob.md): People spend most of their time on other sites, so they expect yours to work the same way.
+- [Miller's law (chunking)](https://kindofui.suryapratik.dev/p/miller.md): Short-term memory holds only a handful of items.
+- [Cognitive load](https://kindofui.suryapratik.dev/p/cogload.md): People can hold and process only a little at a time.
+- [Serial position effect](https://kindofui.suryapratik.dev/p/serialpos.md): People remember the first and the last items of a list better than the items in the middle.
+- [Gestalt principles](https://kindofui.suryapratik.dev/p/gestalt.md): The eye groups things by closeness, by similar looks and by shared containers.
+- [Von Restorff effect](https://kindofui.suryapratik.dev/p/vonrestorff.md): The item that looks different from the rest is the one people remember and notice first.
+- [Tesler's law](https://kindofui.suryapratik.dev/p/tesler.md): Every task has some complexity that nobody can remove.
+- [Postel's law](https://kindofui.suryapratik.dev/p/postel.md): Accept input in the many forms that people type it.
+- [Doherty threshold](https://kindofui.suryapratik.dev/p/doherty.md): People stay engaged when the system answers in well under a second.
+- [Goal-gradient effect](https://kindofui.suryapratik.dev/p/goalgradient.md): People try harder as they come closer to a reward.
+- [Zeigarnik effect](https://kindofui.suryapratik.dev/p/zeigarnik.md): The claim is that people remember unfinished tasks better than finished ones.
+- [Peak-end rule](https://kindofui.suryapratik.dev/p/peakend.md): People judge an experience mostly by its strongest moment and by how it ends.
+- [Parkinson's law](https://kindofui.suryapratik.dev/p/parkinson.md): Work grows to fill the time that people have for it.
+- [Aesthetic-usability effect](https://kindofui.suryapratik.dev/p/aesthetic.md): People think good-looking designs are easier to use.
+- [Nielsen's 10 heuristics](https://kindofui.suryapratik.dev/p/nielsen.md): These are Jakob Nielsen's ten rules of thumb for usable interfaces.
 
 ## Accessibility and motion
 
-- [Accessibility-first (WCAG)](https://kindofui.vercel.app/p/a11y.md): Design so that everyone can use it, including people with low vision, motor issues or screen readers.
-- [WCAG POUR principles](https://kindofui.vercel.app/p/pour.md): The Web Content Accessibility Guidelines (WCAG) rest on four principles.
-- [Color-blind safe design](https://kindofui.vercel.app/p/colorblind.md): About 1 in 12 men of Northern European descent has red-green color blindness.
-- [Visible focus states](https://kindofui.vercel.app/p/focus.md): Keyboard users need to see where they are.
-- [Focus after actions](https://kindofui.vercel.app/p/focusafter.md): After a delete, a closed dialog or a new view, put keyboard focus in a sensible place.
-- [Semantic HTML & ARIA](https://kindofui.vercel.app/p/aria.md): Use real buttons, labels and alt text so screen readers can announce what things are.
-- [Reduced motion](https://kindofui.vercel.app/p/reducedmotion.md): Some people get dizzy or sick from movement.
-- [Easing curves](https://kindofui.vercel.app/p/easing.md): Easing controls how motion gets faster and slower.
-- [Page transitions](https://kindofui.vercel.app/p/transitions.md): Motion between screens shows where you came from and where you went.
+- [Accessibility-first (WCAG)](https://kindofui.suryapratik.dev/p/a11y.md): Design so that everyone can use it, including people with low vision, motor issues or screen readers.
+- [WCAG POUR principles](https://kindofui.suryapratik.dev/p/pour.md): The Web Content Accessibility Guidelines (WCAG) rest on four principles.
+- [Color-blind safe design](https://kindofui.suryapratik.dev/p/colorblind.md): About 1 in 12 men of Northern European descent has red-green color blindness.
+- [Visible focus states](https://kindofui.suryapratik.dev/p/focus.md): Keyboard users need to see where they are.
+- [Focus after actions](https://kindofui.suryapratik.dev/p/focusafter.md): After a delete, a closed dialog or a new view, put keyboard focus in a sensible place.
+- [Semantic HTML & ARIA](https://kindofui.suryapratik.dev/p/aria.md): Use real buttons, labels and alt text so screen readers can announce what things are.
+- [Reduced motion](https://kindofui.suryapratik.dev/p/reducedmotion.md): Some people get dizzy or sick from movement.
+- [Easing curves](https://kindofui.suryapratik.dev/p/easing.md): Easing controls how motion gets faster and slower.
+- [Page transitions](https://kindofui.suryapratik.dev/p/transitions.md): Motion between screens shows where you came from and where you went.
 
 ## Process and methods
 
-- [Mobile-first & responsive](https://kindofui.vercel.app/p/responsive.md): Design for the smallest screen first.
-- [Design systems](https://kindofui.vercel.app/p/designsystem.md): A design system is a shared library of tokens (colors, type, spacing) and components.
-- [Atomic design](https://kindofui.vercel.app/p/atomic.md): Build UIs from the smallest parts upward.
-- [Human-centered design process](https://kindofui.vercel.app/p/hcd.md): Start from real users, not assumptions.
-- [HCI: Human-Computer Interaction](https://kindofui.vercel.app/p/hci.md): HCI studies how people perceive, think and act when they use computers.
-- [User persona](https://kindofui.vercel.app/p/persona.md): A persona is a short profile of a typical user, with goals, frustrations and context.
-- [Customer journey map](https://kindofui.vercel.app/p/journey.md): A journey map shows the stages a person goes through.
-- [Card sorting](https://kindofui.vercel.app/p/cardsort.md): Users sort topics into groups that make sense to them.
-- [Information architecture (sitemap)](https://kindofui.vercel.app/p/ia.md): A sitemap shows every page and the group it belongs to.
-- [Wireframe vs mockup vs prototype](https://kindofui.vercel.app/p/fidelity.md): These are three levels of detail.
-- [A/B testing](https://kindofui.vercel.app/p/abtest.md): Show two versions to similar groups of real users.
-- [Design tokens](https://kindofui.vercel.app/p/tokens.md): Design tokens are values with names, for color, radius, type and spacing.
+- [Mobile-first & responsive](https://kindofui.suryapratik.dev/p/responsive.md): Design for the smallest screen first.
+- [Design systems](https://kindofui.suryapratik.dev/p/designsystem.md): A design system is a shared library of tokens (colors, type, spacing) and components.
+- [Atomic design](https://kindofui.suryapratik.dev/p/atomic.md): Build UIs from the smallest parts upward.
+- [Human-centered design process](https://kindofui.suryapratik.dev/p/hcd.md): Start from real users, not assumptions.
+- [HCI: Human-Computer Interaction](https://kindofui.suryapratik.dev/p/hci.md): HCI studies how people perceive, think and act when they use computers.
+- [User persona](https://kindofui.suryapratik.dev/p/persona.md): A persona is a short profile of a typical user, with goals, frustrations and context.
+- [Customer journey map](https://kindofui.suryapratik.dev/p/journey.md): A journey map shows the stages a person goes through.
+- [Card sorting](https://kindofui.suryapratik.dev/p/cardsort.md): Users sort topics into groups that make sense to them.
+- [Information architecture (sitemap)](https://kindofui.suryapratik.dev/p/ia.md): A sitemap shows every page and the group it belongs to.
+- [Wireframe vs mockup vs prototype](https://kindofui.suryapratik.dev/p/fidelity.md): These are three levels of detail.
+- [A/B testing](https://kindofui.suryapratik.dev/p/abtest.md): Show two versions to similar groups of real users.
+- [Design tokens](https://kindofui.suryapratik.dev/p/tokens.md): Design tokens are values with names, for color, radius, type and spacing.
 
 ## Optional
 
-- [Live site](https://kindofui.vercel.app/): every pattern as an interactive demo, the Compare tool (21 screens in 12 visual styles) and the tools
+- [Live site](https://kindofui.suryapratik.dev/): every pattern as an interactive demo, the Compare tool (21 screens in 12 visual styles) and the tools
 - [Source](https://github.com/xeyynon/kindofUI)

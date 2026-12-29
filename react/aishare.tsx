@@ -1,4 +1,4 @@
-// Share a chat with a link, from kindofui: https://kindofui.vercel.app/patterns/aishare
+// Share a chat with a link, from kindofui: https://kindofui.suryapratik.dev/patterns/aishare
 // SPDX-License-Identifier: MIT-0
 'use client';
 import { useRef, useState } from 'react';

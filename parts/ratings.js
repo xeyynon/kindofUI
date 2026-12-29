@@ -1,4 +1,4 @@
-// Ratings & reviews, from kindofui: https://kindofui.vercel.app/patterns/ratings
+// Ratings & reviews, from kindofui: https://kindofui.suryapratik.dev/patterns/ratings
 // SPDX-License-Identifier: MIT-0
 // Use it as <kui-ratings></kui-ratings>. To change the text or the look, edit "html" and "css" below, then reload the page.
 {

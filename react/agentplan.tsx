@@ -1,4 +1,4 @@
-// Agent plan and progress, from kindofui: https://kindofui.vercel.app/patterns/agentplan
+// Agent plan and progress, from kindofui: https://kindofui.suryapratik.dev/patterns/agentplan
 // SPDX-License-Identifier: MIT-0
 'use client';
 import { useEffect, useRef } from 'react';

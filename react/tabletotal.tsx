@@ -1,4 +1,4 @@
-// Table total, from kindofui: https://kindofui.vercel.app/patterns/tabletotal
+// Table total, from kindofui: https://kindofui.suryapratik.dev/patterns/tabletotal
 // SPDX-License-Identifier: MIT-0
 import type { ComponentProps, ReactNode } from 'react';
 import './tabletotal.css';

@@ -1,4 +1,4 @@
-// Results count for a cut list, from kindofui: https://kindofui.vercel.app/patterns/cutlist
+// Results count for a cut list, from kindofui: https://kindofui.suryapratik.dev/patterns/cutlist
 // SPDX-License-Identifier: MIT-0
 'use client';
 import { useState } from 'react';

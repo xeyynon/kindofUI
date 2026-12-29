@@ -1,4 +1,4 @@
-/* Floating action button (speed dial), from kindofui: https://kindofui.vercel.app/patterns/fab
+/* Floating action button (speed dial), from kindofui: https://kindofui.suryapratik.dev/patterns/fab
    SPDX-License-Identifier: MIT-0 */
 .kui-fab { --display: "Bricolage Grotesque",system-ui,sans-serif; overflow-wrap: break-word; font: 15px/1.55 system-ui, sans-serif; color-scheme: light; color: #1b1d22; font-size: 11px; position: absolute; inset-inline-end: 12px; bottom: 12px; display: grid; justify-items: end; gap: 10px; z-index: 2; }
 /* fonts used (all on Google Fonts): Bricolage Grotesque */

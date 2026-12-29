@@ -1,4 +1,4 @@
-// Comments thread, from kindofui: https://kindofui.vercel.app/patterns/comments
+// Comments thread, from kindofui: https://kindofui.suryapratik.dev/patterns/comments
 // SPDX-License-Identifier: MIT-0
 'use client';
 import { useId, useRef, useState } from 'react';

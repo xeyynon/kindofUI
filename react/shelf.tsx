@@ -1,4 +1,4 @@
-// Horizontal scroll rows (shelves), from kindofui: https://kindofui.vercel.app/patterns/shelf
+// Horizontal scroll rows (shelves), from kindofui: https://kindofui.suryapratik.dev/patterns/shelf
 // SPDX-License-Identifier: MIT-0
 'use client';
 import { useId } from 'react';

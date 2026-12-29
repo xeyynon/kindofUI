@@ -1,4 +1,4 @@
-// Progressive disclosure, from kindofui: https://kindofui.vercel.app/patterns/disclosure
+// Progressive disclosure, from kindofui: https://kindofui.suryapratik.dev/patterns/disclosure
 // SPDX-License-Identifier: MIT-0
 'use client';
 import { useState } from 'react';

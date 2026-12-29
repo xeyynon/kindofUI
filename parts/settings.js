@@ -1,4 +1,4 @@
-// Settings page, from kindofui: https://kindofui.vercel.app/patterns/settings
+// Settings page, from kindofui: https://kindofui.suryapratik.dev/patterns/settings
 // SPDX-License-Identifier: MIT-0
 // Use it as <kui-settings></kui-settings>. To change the text or the look, edit "html" and "css" below, then reload the page.
 {

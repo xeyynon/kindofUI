@@ -8,7 +8,7 @@
 // Needs Playwright with Chromium. Set PLAYWRIGHT_DIR to a folder containing playwright if it is not installed in this repo,
 // and CHROMIUM_PATH to a Chromium binary if Playwright's own download is not used.
 const fs = require('fs'), path = require('path');
-const ROOT = path.join(__dirname, '..'), SITE = 'https://kindofui.vercel.app';
+const ROOT = path.join(__dirname, '..'), SITE = 'https://kindofui.suryapratik.dev';
 const pw = (() => { try { return require('playwright'); } catch (_) { return require(path.join(process.env.PLAYWRIGHT_DIR || path.join(process.env.APPDATA || '', 'npm/node_modules/@playwright/mcp/node_modules'), 'playwright')); } })();
 
 const nameList = require('./names.cjs'), agentTool = require('./agent-tool.cjs'), guidePages = require('./guide-pages.cjs');

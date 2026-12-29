@@ -1,4 +1,4 @@
-// Empty states & onboarding, from kindofui: https://kindofui.vercel.app/patterns/empty
+// Empty states & onboarding, from kindofui: https://kindofui.suryapratik.dev/patterns/empty
 // SPDX-License-Identifier: MIT-0
 import type { ComponentProps, ReactNode } from 'react';
 import './empty.css';

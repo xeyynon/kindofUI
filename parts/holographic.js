@@ -1,4 +1,4 @@
-// Holographic / iridescent, from kindofui: https://kindofui.vercel.app/patterns/holographic
+// Holographic / iridescent, from kindofui: https://kindofui.suryapratik.dev/patterns/holographic
 // SPDX-License-Identifier: MIT-0
 // Use it as <kui-holographic></kui-holographic>. To change the text or the look, edit "html" and "css" below, then reload the page.
 {

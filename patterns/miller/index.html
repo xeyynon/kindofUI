@@ -9,13 +9,13 @@
 <script>addEventListener("load",function(){try{navigator.serviceWorker.register("/sw.js").catch(function(){})}catch(e){}})</script>
 <title>Miller's law (chunking): live demo, when to use it and code | kindofui</title>
 <meta name="description" content="Short-term memory holds only a handful of items. Miller said about 7, and later work says about 4. Break long numbers and lists into small groups.">
-<link rel="canonical" href="https://kindofui.vercel.app/patterns/miller">
+<link rel="canonical" href="https://kindofui.suryapratik.dev/patterns/miller">
 <meta property="og:type" content="article">
 <meta property="og:site_name" content="kindofui">
 <meta property="og:title" content="Miller's law (chunking): live demo, when to use it and code | kindofui">
 <meta property="og:description" content="Short-term memory holds only a handful of items. Miller said about 7, and later work says about 4. Break long numbers and lists into small groups.">
-<meta property="og:url" content="https://kindofui.vercel.app/patterns/miller">
-<meta property="og:image" content="https://kindofui.vercel.app/docs/og.png">
+<meta property="og:url" content="https://kindofui.suryapratik.dev/patterns/miller">
+<meta property="og:image" content="https://kindofui.suryapratik.dev/docs/og.png">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" type="image/png" href="/patterns/icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -269,7 +269,7 @@ Important: This code shows different versions to compare. Build &quot;Chunked&qu
 });</code></pre></div>
 </div>
 <div data-k-fw="React" hidden>
-<div class="k-code"><div class="k-ch"><h3>Install</h3><button type="button" class="k-btn" data-k-copy aria-label="Copy Install">Copy</button></div><pre tabindex="0" role="region" aria-label="Install" class="k-wrap"><code>npx shadcn add https://kindofui.vercel.app/r/react-miller.json</code></pre></div>
+<div class="k-code"><div class="k-ch"><h3>Install</h3><button type="button" class="k-btn" data-k-copy aria-label="Copy Install">Copy</button></div><pre tabindex="0" role="region" aria-label="Install" class="k-wrap"><code>npx shadcn add https://kindofui.suryapratik.dev/r/react-miller.json</code></pre></div>
 <p>Run the command in the folder of your project. It adds two files to src/kindofui/react: miller.tsx and miller.css.</p>
 <div class="k-code"><div class="k-ch"><h3>Example</h3><button type="button" class="k-btn" data-k-copy aria-label="Copy Example">Copy</button></div><pre tabindex="0" role="region" aria-label="Example"><code>import { Chunks } from './kindofui/react/miller';
 
@@ -282,7 +282,7 @@ export default function App() {
     &lt;/&gt;
   );
 }</code></pre></div>
-<div class="k-code"><div class="k-ch"><h3>miller.tsx</h3><button type="button" class="k-btn" data-k-copy aria-label="Copy miller.tsx">Copy</button></div><pre tabindex="0" role="region" aria-label="miller.tsx"><code>// Miller's law (chunking), from kindofui: https://kindofui.vercel.app/patterns/miller
+<div class="k-code"><div class="k-ch"><h3>miller.tsx</h3><button type="button" class="k-btn" data-k-copy aria-label="Copy miller.tsx">Copy</button></div><pre tabindex="0" role="region" aria-label="miller.tsx"><code>// Miller's law (chunking), from kindofui: https://kindofui.suryapratik.dev/patterns/miller
 // SPDX-License-Identifier: MIT-0
 'use client';
 import type { ComponentProps } from 'react';
@@ -309,7 +309,7 @@ function groups(value: string, size: number | readonly number[]) {
 export function Chunks({ value, size = 4, className = '', ...rest }: ChunksProps) {
   return &lt;code {...rest} className={`kui-miller ${className}`.trim()}&gt;{groups(value, size).join(' ')}&lt;/code&gt;;
 }</code></pre></div>
-<div class="k-code"><div class="k-ch"><h3>miller.css</h3><button type="button" class="k-btn" data-k-copy aria-label="Copy miller.css">Copy</button></div><pre tabindex="0" role="region" aria-label="miller.css"><code>/* Miller's law (chunking), from kindofui: https://kindofui.vercel.app/patterns/miller
+<div class="k-code"><div class="k-ch"><h3>miller.css</h3><button type="button" class="k-btn" data-k-copy aria-label="Copy miller.css">Copy</button></div><pre tabindex="0" role="region" aria-label="miller.css"><code>/* Miller's law (chunking), from kindofui: https://kindofui.suryapratik.dev/patterns/miller
    SPDX-License-Identifier: MIT-0 */
 .kui-miller { --body: &quot;Figtree&quot;,system-ui,sans-serif; --mono: &quot;JetBrains Mono&quot;,ui-monospace,monospace; position: relative; overflow-wrap: break-word; font: 15px/1.55 system-ui, sans-serif; color-scheme: light; color: #1f2430; }
 /* fonts used (all on Google Fonts): Figtree, JetBrains Mono */

@@ -1,4 +1,4 @@
-// Edit an earlier message, from kindofui: https://kindofui.vercel.app/patterns/editbranch
+// Edit an earlier message, from kindofui: https://kindofui.suryapratik.dev/patterns/editbranch
 // SPDX-License-Identifier: MIT-0
 // Use it as <kui-editbranch></kui-editbranch>. To change the text or the look, edit "html" and "css" below, then reload the page.
 {

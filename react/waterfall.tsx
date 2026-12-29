@@ -1,4 +1,4 @@
-// Waterfall chart, from kindofui: https://kindofui.vercel.app/patterns/waterfall
+// Waterfall chart, from kindofui: https://kindofui.suryapratik.dev/patterns/waterfall
 // SPDX-License-Identifier: MIT-0
 import { useId } from 'react';
 import type { ComponentProps, ReactNode } from 'react';

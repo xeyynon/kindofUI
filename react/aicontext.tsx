@@ -1,4 +1,4 @@
-// Attachments and context, from kindofui: https://kindofui.vercel.app/patterns/aicontext
+// Attachments and context, from kindofui: https://kindofui.suryapratik.dev/patterns/aicontext
 // SPDX-License-Identifier: MIT-0
 'use client';
 import { useRef, useState } from 'react';

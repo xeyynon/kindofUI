@@ -1,4 +1,4 @@
-// Login & OTP verification, from kindofui: https://kindofui.vercel.app/patterns/auth
+// Login & OTP verification, from kindofui: https://kindofui.suryapratik.dev/patterns/auth
 // SPDX-License-Identifier: MIT-0
 'use client';
 import { useRef, useState } from 'react';

@@ -1,4 +1,4 @@
-// Search as you type, done right, from kindofui: https://kindofui.vercel.app/patterns/debounce
+// Search as you type, done right, from kindofui: https://kindofui.suryapratik.dev/patterns/debounce
 // SPDX-License-Identifier: MIT-0
 // Use it as <kui-debounce></kui-debounce>. To change the text or the look, edit "html" and "css" below, then reload the page.
 {

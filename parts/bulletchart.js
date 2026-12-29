@@ -1,4 +1,4 @@
-// Bullet chart, from kindofui: https://kindofui.vercel.app/patterns/bulletchart
+// Bullet chart, from kindofui: https://kindofui.suryapratik.dev/patterns/bulletchart
 // SPDX-License-Identifier: MIT-0
 // Use it as <kui-bulletchart></kui-bulletchart>. To change the text or the look, edit "html" and "css" below, then reload the page.
 {

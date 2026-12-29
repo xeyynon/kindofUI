@@ -1,4 +1,4 @@
-// WCAG POUR principles, from kindofui: https://kindofui.vercel.app/patterns/pour
+// WCAG POUR principles, from kindofui: https://kindofui.suryapratik.dev/patterns/pour
 // SPDX-License-Identifier: MIT-0
 // Use it as <kui-pour></kui-pour>. To change the text or the look, edit "html" and "css" below, then reload the page.
 {

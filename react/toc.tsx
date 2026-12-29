@@ -1,4 +1,4 @@
-// Table of contents (scroll spy), from kindofui: https://kindofui.vercel.app/patterns/toc
+// Table of contents (scroll spy), from kindofui: https://kindofui.suryapratik.dev/patterns/toc
 // SPDX-License-Identifier: MIT-0
 'use client';
 import { useEffect, useId, useState } from 'react';

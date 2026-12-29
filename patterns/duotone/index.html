@@ -9,13 +9,13 @@
 <script>addEventListener("load",function(){try{navigator.serviceWorker.register("/sw.js").catch(function(){})}catch(e){}})</script>
 <title>Duotone: live demo, when to use it and code | kindofui</title>
 <meta name="description" content="A photo reduced to just two colors, one for shadows and one for highlights, often with bold type on top.">
-<link rel="canonical" href="https://kindofui.vercel.app/patterns/duotone">
+<link rel="canonical" href="https://kindofui.suryapratik.dev/patterns/duotone">
 <meta property="og:type" content="article">
 <meta property="og:site_name" content="kindofui">
 <meta property="og:title" content="Duotone: live demo, when to use it and code | kindofui">
 <meta property="og:description" content="A photo reduced to just two colors, one for shadows and one for highlights, often with bold type on top.">
-<meta property="og:url" content="https://kindofui.vercel.app/patterns/duotone">
-<meta property="og:image" content="https://kindofui.vercel.app/docs/og.png">
+<meta property="og:url" content="https://kindofui.suryapratik.dev/patterns/duotone">
+<meta property="og:image" content="https://kindofui.suryapratik.dev/docs/og.png">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" type="image/png" href="/patterns/icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -234,7 +234,7 @@ Use the kindofui reference code below for the look and behaviour. Adapt it to my
 .s-duo h4 { margin: 4px 0 0; font: 800 30px/1 var(--display); }</code></pre></div>
 </div>
 <div data-k-fw="React" hidden>
-<div class="k-code"><div class="k-ch"><h3>Install</h3><button type="button" class="k-btn" data-k-copy aria-label="Copy Install">Copy</button></div><pre tabindex="0" role="region" aria-label="Install" class="k-wrap"><code>npx shadcn add https://kindofui.vercel.app/r/react-duotone.json</code></pre></div>
+<div class="k-code"><div class="k-ch"><h3>Install</h3><button type="button" class="k-btn" data-k-copy aria-label="Copy Install">Copy</button></div><pre tabindex="0" role="region" aria-label="Install" class="k-wrap"><code>npx shadcn add https://kindofui.suryapratik.dev/r/react-duotone.json</code></pre></div>
 <p>Run the command in the folder of your project. It adds two files to src/kindofui/react: duotone.tsx and duotone.css.</p>
 <div class="k-code"><div class="k-ch"><h3>Example</h3><button type="button" class="k-btn" data-k-copy aria-label="Copy Example">Copy</button></div><pre tabindex="0" role="region" aria-label="Example"><code>import { Duotone } from './kindofui/react/duotone';
 
@@ -249,7 +249,7 @@ export default function App() {
     &lt;/Duotone&gt;
   );
 }</code></pre></div>
-<div class="k-code"><div class="k-ch"><h3>duotone.tsx</h3><button type="button" class="k-btn" data-k-copy aria-label="Copy duotone.tsx">Copy</button></div><pre tabindex="0" role="region" aria-label="duotone.tsx"><code>// Duotone, from kindofui: https://kindofui.vercel.app/patterns/duotone
+<div class="k-code"><div class="k-ch"><h3>duotone.tsx</h3><button type="button" class="k-btn" data-k-copy aria-label="Copy duotone.tsx">Copy</button></div><pre tabindex="0" role="region" aria-label="duotone.tsx"><code>// Duotone, from kindofui: https://kindofui.suryapratik.dev/patterns/duotone
 // SPDX-License-Identifier: MIT-0
 'use client';
 import type { ComponentProps, ReactNode } from 'react';
@@ -274,7 +274,7 @@ export function Duotone({ media, dark = '#2b0a6b', light = '#ff4f8b', className 
     &lt;/div&gt;
   );
 }</code></pre></div>
-<div class="k-code"><div class="k-ch"><h3>duotone.css</h3><button type="button" class="k-btn" data-k-copy aria-label="Copy duotone.css">Copy</button></div><pre tabindex="0" role="region" aria-label="duotone.css"><code>/* Duotone, from kindofui: https://kindofui.vercel.app/patterns/duotone
+<div class="k-code"><div class="k-ch"><h3>duotone.css</h3><button type="button" class="k-btn" data-k-copy aria-label="Copy duotone.css">Copy</button></div><pre tabindex="0" role="region" aria-label="duotone.css"><code>/* Duotone, from kindofui: https://kindofui.suryapratik.dev/patterns/duotone
    SPDX-License-Identifier: MIT-0 */
 .kui-duotone { --display: &quot;Bricolage Grotesque&quot;,system-ui,sans-serif; --mono: &quot;JetBrains Mono&quot;,ui-monospace,monospace; position: relative; overflow-wrap: break-word; font: 15px/1.55 system-ui, sans-serif; color-scheme: light; isolation: isolate; color: #fff; display: grid; align-content: end; padding: 18px; min-height: 290px; overflow: hidden; }
 /* fonts used (all on Google Fonts): Bricolage Grotesque, JetBrains Mono */

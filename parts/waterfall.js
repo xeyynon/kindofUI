@@ -1,4 +1,4 @@
-// Waterfall chart, from kindofui: https://kindofui.vercel.app/patterns/waterfall
+// Waterfall chart, from kindofui: https://kindofui.suryapratik.dev/patterns/waterfall
 // SPDX-License-Identifier: MIT-0
 // Use it as <kui-waterfall></kui-waterfall>. To change the text or the look, edit "html" and "css" below, then reload the page.
 {

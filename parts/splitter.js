@@ -1,4 +1,4 @@
-// Window splitter, from kindofui: https://kindofui.vercel.app/patterns/splitter
+// Window splitter, from kindofui: https://kindofui.suryapratik.dev/patterns/splitter
 // SPDX-License-Identifier: MIT-0
 // Use it as <kui-splitter></kui-splitter>. To change the text or the look, edit "html" and "css" below, then reload the page.
 {

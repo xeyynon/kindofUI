@@ -1,4 +1,4 @@
-// Dock, from kindofui: https://kindofui.vercel.app/patterns/dock
+// Dock, from kindofui: https://kindofui.suryapratik.dev/patterns/dock
 // SPDX-License-Identifier: MIT-0
 import type { ComponentProps, ReactNode } from 'react';
 import './dock.css';

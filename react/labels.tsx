@@ -1,4 +1,4 @@
-// Label placement, from kindofui: https://kindofui.vercel.app/patterns/labels
+// Label placement, from kindofui: https://kindofui.suryapratik.dev/patterns/labels
 // SPDX-License-Identifier: MIT-0
 'use client';
 import { useId } from 'react';

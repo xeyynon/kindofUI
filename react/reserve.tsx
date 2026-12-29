@@ -1,4 +1,4 @@
-// Reserve space (no layout shift), from kindofui: https://kindofui.vercel.app/patterns/reserve
+// Reserve space (no layout shift), from kindofui: https://kindofui.suryapratik.dev/patterns/reserve
 // SPDX-License-Identifier: MIT-0
 import type { ComponentProps, CSSProperties } from 'react';
 import './reserve.css';

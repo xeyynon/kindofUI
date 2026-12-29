@@ -1,4 +1,4 @@
-// Scheduled task for the AI, from kindofui: https://kindofui.vercel.app/patterns/aischedule
+// Scheduled task for the AI, from kindofui: https://kindofui.suryapratik.dev/patterns/aischedule
 // SPDX-License-Identifier: MIT-0
 'use client';
 import { useRef } from 'react';

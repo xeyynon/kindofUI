@@ -1,4 +1,4 @@
-// Loaders & progress, from kindofui: https://kindofui.vercel.app/patterns/loaders
+// Loaders & progress, from kindofui: https://kindofui.suryapratik.dev/patterns/loaders
 // SPDX-License-Identifier: MIT-0
 import type { ComponentProps, CSSProperties, ReactNode } from 'react';
 import './loaders.css';

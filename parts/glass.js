@@ -1,4 +1,4 @@
-// Glassmorphism, from kindofui: https://kindofui.vercel.app/patterns/glass
+// Glassmorphism, from kindofui: https://kindofui.suryapratik.dev/patterns/glass
 // SPDX-License-Identifier: MIT-0
 // Use it as <kui-glass></kui-glass>. To change the text or the look, edit "html" and "css" below, then reload the page.
 {

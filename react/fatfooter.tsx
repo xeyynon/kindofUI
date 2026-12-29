@@ -1,4 +1,4 @@
-// Fat footer, from kindofui: https://kindofui.vercel.app/patterns/fatfooter
+// Fat footer, from kindofui: https://kindofui.suryapratik.dev/patterns/fatfooter
 // SPDX-License-Identifier: MIT-0
 'use client';
 import { useId, useState } from 'react';

@@ -1,4 +1,4 @@
-// Fat footer, from kindofui: https://kindofui.vercel.app/patterns/fatfooter
+// Fat footer, from kindofui: https://kindofui.suryapratik.dev/patterns/fatfooter
 // SPDX-License-Identifier: MIT-0
 // Use it as <kui-fatfooter></kui-fatfooter>. To change the text or the look, edit "html" and "css" below, then reload the page.
 {

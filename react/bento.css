@@ -1,4 +1,4 @@
-/* Bento grid, from kindofui: https://kindofui.vercel.app/patterns/bento
+/* Bento grid, from kindofui: https://kindofui.suryapratik.dev/patterns/bento
    SPDX-License-Identifier: MIT-0 */
 .kui-bento { --display: "Bricolage Grotesque",system-ui,sans-serif; position: relative; overflow-wrap: break-word; font: 15px/1.55 system-ui, sans-serif; color: #1f2430; color-scheme: light; background: #ebebee; padding: 10px; display: grid; grid-template-columns: repeat(4,minmax(0,1fr)); gap: 8px; container-type: inline-size; grid-auto-rows: minmax(84px,auto); }
 /* fonts used (all on Google Fonts): Bricolage Grotesque */

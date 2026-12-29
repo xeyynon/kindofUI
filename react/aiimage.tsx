@@ -1,4 +1,4 @@
-// Change one part of a picture, from kindofui: https://kindofui.vercel.app/patterns/aiimage
+// Change one part of a picture, from kindofui: https://kindofui.suryapratik.dev/patterns/aiimage
 // SPDX-License-Identifier: MIT-0
 'use client';
 import { useId, useRef } from 'react';

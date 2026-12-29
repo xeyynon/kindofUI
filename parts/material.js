@@ -1,4 +1,4 @@
-// Material Design, from kindofui: https://kindofui.vercel.app/patterns/material
+// Material Design, from kindofui: https://kindofui.suryapratik.dev/patterns/material
 // SPDX-License-Identifier: MIT-0
 // Use it as <kui-material></kui-material>. To change the text or the look, edit "html" and "css" below, then reload the page.
 {

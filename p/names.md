@@ -8,762 +8,762 @@ Each name was found in the source at the end of its line. For some states and pa
 
 ## Patterns with a demo
 
-- [Microinteractions](https://kindofui.vercel.app/patterns/micro): Small animations that confirm an action happened: a heart that pops, a switch that slides, a button that says "Copied".
-- [Skeleton loading](https://kindofui.vercel.app/patterns/skeleton): Grey shimmering shapes show where content will be while it loads, so people see the layout early and the page doesn't jump.
-- [Last known value (stale-while-revalidate)](https://kindofui.vercel.app/patterns/lastknown): While fresh data loads, keep the data from last time on screen.
-- [Delayed spinner (no flash of loading)](https://kindofui.vercel.app/patterns/delayspin): Fast requests show no loader at all.
-- [Reserve space (no layout shift)](https://kindofui.vercel.app/patterns/reserve): Give images, ads, banners and anything that loads late a fixed slot, so the page never jumps.
-- [Error summary on submit](https://kindofui.vercel.app/patterns/errsummary): When a form fails, a box at the top lists every problem.
-- [Label placement](https://kindofui.vercel.app/patterns/labels): Three common places for a field's name are a placeholder, a floating label and a label above the field.
-- [Password field done right](https://kindofui.vercel.app/patterns/password): Show the rules before people type.
-- [Double-submit protection](https://kindofui.vercel.app/patterns/doublesubmit): Make Pay and Submit safe to click twice.
-- [Search as you type, done right](https://kindofui.vercel.app/patterns/debounce): Wait for a short pause after each key before you search.
-- [Inline message vs toast](https://kindofui.vercel.app/patterns/inlinestatus): Put errors and results next to where the person acted.
-- [Infinite scroll vs pagination](https://kindofui.vercel.app/patterns/infinite) (also called endless scroll): Infinite scroll loads more items when you reach the bottom.
-- [Progressive disclosure](https://kindofui.vercel.app/patterns/disclosure): Show the few options most people need.
-- [Empty states & onboarding](https://kindofui.vercel.app/patterns/empty): Left: an empty screen that explains what will appear and how to start.
-- [Gesture-based UI](https://kindofui.vercel.app/patterns/swipe): Gestures such as swipe, drag, pinch, long-press and pull-to-refresh replace buttons.
-- [Conversational UI](https://kindofui.vercel.app/patterns/chat): Users chat to complete tasks, with quick-reply buttons for common answers.
-- [Modals & toasts](https://kindofui.vercel.app/patterns/modal) (also called dialog, pop-up, lightbox (modal); snackbar (toast)): A modal blocks the page to ask for a decision.
-- [Dark patterns](https://kindofui.vercel.app/patterns/darkpat): Tricks that push people into choices they didn't intend: fake timers, pre-ticked add-ons, fees that appear late, and guilt-trip opt-out links.
-- [Inline form validation](https://kindofui.vercel.app/patterns/validation): The form checks a field when you leave it.
-- [Faceted search & filters](https://kindofui.vercel.app/patterns/facets): Checkboxes narrow a list by several attributes at once, with a live result count and removable filter chips.
-- [Autocomplete](https://kindofui.vercel.app/patterns/autocomplete) (also called typeahead, combobox): Suggestions appear as you type, with the matching letters highlighted and keyboard support.
-- [Sortable data table](https://kindofui.vercel.app/patterns/datatable) (also called data grid): Rows of records with a sticky header.
-- [Drag and drop reorder](https://kindofui.vercel.app/patterns/dragdrop): People grab a handle and drag items into a new order.
-- [Optimistic UI](https://kindofui.vercel.app/patterns/optimistic): The change appears at once while it saves in the background.
-- [Notification center](https://kindofui.vercel.app/patterns/notifications): A bell with an unread count opens a panel of recent activity.
-- [Tooltips & popovers](https://kindofui.vercel.app/patterns/tooltip): A tooltip is a short label that appears on hover or focus.
-- [Pull to refresh](https://kindofui.vercel.app/patterns/pulltorefresh) (also called swipe to refresh): People drag a list down past the top and release it to load new items.
-- [Lazy loading (blur-up)](https://kindofui.vercel.app/patterns/lazyload): Images load only when they scroll into view.
-- [Error states](https://kindofui.vercel.app/patterns/errors): Good errors say what happened and how to fix it.
-- [Loaders & progress](https://kindofui.vercel.app/patterns/loaders): Spinners for short unknown waits, progress bars and rings when you know how far along it is, and buttons that show they're working.
-- [Login & OTP verification](https://kindofui.vercel.app/patterns/auth): One-time code boxes that jump to the next box as you type and accept a pasted code, plus passwordless options.
-- [Settings page](https://kindofui.vercel.app/patterns/settings): Preferences grouped under clear headings, with switches that act at once.
-- [Ratings & reviews](https://kindofui.vercel.app/patterns/ratings): An average score, a breakdown bar for each star level, and a star input that previews on hover.
-- [Live collaboration](https://kindofui.vercel.app/patterns/collab): See who else is here: avatar stack, named cursors, other people's selections and typing carets.
-- [Button](https://kindofui.vercel.app/patterns/button) (also called push button, call to action): People press a button to do something.
-- [Split button](https://kindofui.vercel.app/patterns/splitbtn) (also called combo button): One button does the usual action.
-- [Toolbar](https://kindofui.vercel.app/patterns/toolbar) (also called action bar, tool strip): A row of controls for one thing, here a photo.
-- [Link](https://kindofui.vercel.app/patterns/link) (also called hyperlink, anchor): A link takes people to another place: a page, a file or a part of the same page.
-- [Text input](https://kindofui.vercel.app/patterns/textinput) (also called text field, text box): A field for one line of text.
-- [Textarea](https://kindofui.vercel.app/patterns/textarea) (also called multi-line text field, comment box): A field for more than one line.
-- [Number stepper](https://kindofui.vercel.app/patterns/numstep) (also called number input, spinbutton, quantity selector): A number field with a minus and a plus button.
-- [Checkbox](https://kindofui.vercel.app/patterns/checkbox) (also called tick box): A box that people tick to say yes.
-- [Radio buttons](https://kindofui.vercel.app/patterns/radio) (also called option buttons, radio group): A short list where people choose exactly one item, and a new choice clears the old one.
-- [Switch](https://kindofui.vercel.app/patterns/switch) (also called toggle switch): A control with two states, on and off.
-- [Select](https://kindofui.vercel.app/patterns/select) (also called drop-down list, picklist): A closed field that opens a list.
-- [Range slider](https://kindofui.vercel.app/patterns/rangeslider): People drag a handle along a line to choose a value.
-- [Date picker](https://kindofui.vercel.app/patterns/datepicker) (also called calendar picker, date field): A date field with a calendar next to it.
-- [Wheel picker](https://kindofui.vercel.app/patterns/wheelpick): Columns of values turn like wheels.
-- [File upload](https://kindofui.vercel.app/patterns/fileupload) (also called file picker, drop zone): People give the page a file from their device.
-- [Form layout](https://kindofui.vercel.app/patterns/formlayout) (also called form design, field group): One column, from top to bottom, in the order in which people think of the answers.
-- [Tag and chip](https://kindofui.vercel.app/patterns/tagchip) (also called keyword label (tag); filter chip, pill (chip)): Both are short words in a small box.
-- [Tag input](https://kindofui.vercel.app/patterns/taginput) (also called token field, chips input): A text field that turns each entry into a small tag.
-- [Badge](https://kindofui.vercel.app/patterns/badge) (also called status label, notification count, lozenge): A small label that adds one fact to something else: a status or a number.
-- [Avatar](https://kindofui.vercel.app/patterns/avatar) (also called profile picture, user icon): A small picture that stands for a person.
-- [List and divider](https://kindofui.vercel.app/patterns/list) (also called list group (list); separator, horizontal rule (divider)): A list shows items of one kind, one below the other.
-- [Image](https://kindofui.vercel.app/patterns/image) (also called picture): A picture in the page.
-- [Tree view](https://kindofui.vercel.app/patterns/treeview) (also called file tree, folder tree): A list with levels, such as files in folders.
-- [Product tour](https://kindofui.vercel.app/patterns/tour) (also called walkthrough, guided tour): A short set of tips points at real parts of the screen, one after the other.
-- [Backdrop (scrim)](https://kindofui.vercel.app/patterns/scrim) (also called overlay): A layer between the page and an open dialog.
-- [Selection toolbar](https://kindofui.vercel.app/patterns/bubblemenu) (also called bubble menu, floating toolbar, mini toolbar): A small toolbar appears next to the text that a person selects.
-- [Text cursor (caret)](https://kindofui.vercel.app/patterns/caret) (also called insertion point): The thin line that blinks in a text field.
-- [List builder](https://kindofui.vercel.app/patterns/listbuilder) (also called dual list, dual listbox, transfer list, shuttle): Two lists next to each other.
-- [Bottom sheet](https://kindofui.vercel.app/patterns/bottomsheet) (also called modal bottom sheet, partial bottom sheet): A panel slides up from the bottom edge and covers part of the screen.
-- [Action sheet](https://kindofui.vercel.app/patterns/actionsheet): A short list of choices comes up from the bottom, right after people start an action.
-- [Banner](https://kindofui.vercel.app/patterns/banner) (also called site alert, global alert, announcement banner): A strip at the top of every page, for one piece of news that concerns the whole site.
-- [Pull quote](https://kindofui.vercel.app/patterns/pullquote) (also called lift-out pull quote): One strong sentence from the article, shown again in large type.
-- [Window splitter](https://kindofui.vercel.app/patterns/splitter) (also called paned window, resize handle): A bar between two parts of a window.
-- [Splash screen](https://kindofui.vercel.app/patterns/splash): The first picture that people see while an app starts, often only a logo and a name.
-- [Anchor selector](https://kindofui.vercel.app/patterns/anchorpick) (also called position picker, reference point locator): A small grid of nine points: the corners, the sides and the center.
-- [Context menu](https://kindofui.vercel.app/patterns/contextmenu): A short menu for one item.
-- [Hover card](https://kindofui.vercel.app/patterns/hovercard) (also called hoverbox, preview card): A small card shows more about a person or a link when the pointer rests on it.
-- [Time picker](https://kindofui.vercel.app/patterns/timepicker) (also called time field): A field for a time, with a list of usual times.
-- [Calendar view](https://kindofui.vercel.app/patterns/calendar) (also called month view, event calendar): A month in a grid, with a mark on each day that has something planned.
-- [Image gallery](https://kindofui.vercel.app/patterns/gallery) (also called gallery, photo gallery): Small pictures show everything at once.
-- [Comments thread](https://kindofui.vercel.app/patterns/comments) (also called comments section, conversation threading, threaded comments): What readers write about a page, with each answer under the comment that it belongs to.
-- [Inline edit](https://kindofui.vercel.app/patterns/inlineedit) (also called edit in place, click to edit): People change one value in the place where they read it.
-- [Cookie banner](https://kindofui.vercel.app/patterns/cookies) (also called cookie consent, cookie notice): It asks if the site can use cookies that it does not need to work.
-- [Media player](https://kindofui.vercel.app/patterns/mediaplayer) (also called audio player, video player): The controls for sound or video: play and pause, a line to move to another place, and the volume.
-- [Time limit warning](https://kindofui.vercel.app/patterns/timelimit) (also called timeout warning, timeout modal, session timeout): Before a time limit ends, the page says so and offers more time.
-- [Bento grid](https://kindofui.vercel.app/patterns/bento): Rounded tiles of different sizes packed into one grid.
-- [Glassmorphism](https://kindofui.vercel.app/patterns/glass): Frosted, semi-transparent panels that blur what sits behind them, with a thin light border.
-- [Neumorphism](https://kindofui.vercel.app/patterns/neu): Elements look pushed out of, or pressed into, the same-colored surface.
-- [Minimalism](https://kindofui.vercel.app/patterns/minimal): Lots of white space, one or two colors and only the elements the task needs.
-- [Material Design](https://kindofui.vercel.app/patterns/material): Google's system: layered surfaces with elevation shadows, a top app bar, chips, and a floating action button for the main action.
-- [Flat design](https://kindofui.vercel.app/patterns/flat): Solid colors, no shadows, no gradients, no textures.
-- [Skeuomorphism](https://kindofui.vercel.app/patterns/skeuo): Digital objects copy real materials: leather, wood, paper, brushed metal.
-- [Neo-brutalism](https://kindofui.vercel.app/patterns/neobrutal): Thick black borders, hard offset shadows with no blur, loud flat colors and chunky type.
-- [Brutalism](https://kindofui.vercel.app/patterns/brutal): Raw, default-browser look: system serif fonts, blue underlined links, plain tables, no polish on purpose.
-- [Dark UI](https://kindofui.vercel.app/patterns/darkui): Light text on near-black surfaces.
-- [Aurora / mesh gradient](https://kindofui.vercel.app/patterns/aurora): Large, heavily blurred color blobs that slowly drift behind the content, like northern lights.
-- [Claymorphism](https://kindofui.vercel.app/patterns/clay): Puffy, inflated shapes with big rounded corners, soft outer shadows and inner highlights so they look like soft clay.
-- [Retro / Y2K / pixel](https://kindofui.vercel.app/patterns/retro): Nostalgic computer looks: beveled grey windows, pixel fonts, blue title bars, chrome and early-2000s colors.
-- [Editorial / typography-led](https://kindofui.vercel.app/patterns/editorial): Big expressive type carries the design.
-- [Illustration-led](https://kindofui.vercel.app/patterns/illus): Custom drawings give the brand its personality and explain the product before the copy does.
-- [Swiss / International style](https://kindofui.vercel.app/patterns/swiss): A strict grid, sans-serif type, flush-left text, and bold geometric shapes in red, black and white.
-- [Memphis](https://kindofui.vercel.app/patterns/memphis): 1980s-inspired chaos: squiggles, triangles, dot patterns and clashing bright colors.
-- [Cyberpunk / synthwave neon](https://kindofui.vercel.app/patterns/neon): Glowing cyan and magenta text on black, neon outlines and a retro perspective grid.
-- [Liquid Glass](https://kindofui.vercel.app/patterns/liquidglass): Apple's newer take on glass: clear, lens-like controls with bright edge highlights that bend the colors behind them.
-- [Vaporwave](https://kindofui.vercel.app/patterns/vaporwave): Pink and teal sunsets, striped suns, checkerboard floors, wide-spaced letters and 90s computer nostalgia.
-- [Pixel art](https://kindofui.vercel.app/patterns/pixel): Chunky square pixels, limited palettes, pixel fonts and stepped button edges, like 8-bit and 16-bit games.
-- [Retro-futurism](https://kindofui.vercel.app/patterns/retrofuture): The future as people imagined it in the 1950s and 60s: atoms, starbursts, boomerang shapes, cream, orange and teal.
-- [3D / hyperrealism](https://kindofui.vercel.app/patterns/threed): Objects with real depth, lighting and reflections that tilt as you move.
-- [HUD / sci-fi interface](https://kindofui.vercel.app/patterns/hud): Thin glowing lines, corner brackets, radar sweeps and monospaced readouts, like a cockpit or a film's computer screen.
-- [Spatial UI](https://kindofui.vercel.app/patterns/spatial): Floating glass windows placed in a real room, with side "ornaments" for tabs and a grab bar to move the window.
-- [Kinetic typography](https://kindofui.vercel.app/patterns/kinetic): Type that moves: letters stretch, squash and scroll so the words themselves become the animation.
-- [Organic / biophilic](https://kindofui.vercel.app/patterns/organic): Soft blob shapes, earthy greens and clay tones, gentle serifs and slow natural movement inspired by plants and nature.
-- [Gen Z maximalism / anti-design](https://kindofui.vercel.app/patterns/genz): Deliberate chaos: clashing fonts, rotated stickers, starbursts, scrolling strips and loud neon.
-- [ASCII / dithering](https://kindofui.vercel.app/patterns/ascii): Pictures made of text characters and dot patterns, monospaced type and terminal colors.
-- [Bauhaus](https://kindofui.vercel.app/patterns/bauhaus): Primary colors, pure circles, squares and triangles, bold sans-serif type and strong asymmetric balance.
-- [Art Deco](https://kindofui.vercel.app/patterns/artdeco): Gold on deep navy or black, fan and sunburst patterns, double borders, symmetry and tall, elegant capitals.
-- [Monochrome](https://kindofui.vercel.app/patterns/monochrome): Only black, white and greys.
-- [Duotone](https://kindofui.vercel.app/patterns/duotone): A photo reduced to just two colors, one for shadows and one for highlights, often with bold type on top.
-- [Grain / noise texture](https://kindofui.vercel.app/patterns/grain): A fine film-like noise over gradients and flat colors.
-- [Holographic / iridescent](https://kindofui.vercel.app/patterns/holographic): Shifting rainbow pastels with shiny streaks, like a hologram sticker or foil card.
-- [E-ink / paper](https://kindofui.vercel.app/patterns/eink): Grey paper, black serif text, no color and no animation.
-- [Apple HIG (iOS style)](https://kindofui.vercel.app/patterns/ios): Apple's Human Interface Guidelines: large titles, grouped rounded lists, colored icon squares, chevrons and green switches.
-- [Fluent (Windows style)](https://kindofui.vercel.app/patterns/fluent): Microsoft's design system: soft tinted backgrounds, light cards, a blue accent bar on the selected item and rounded toggles.
-- [Aqua](https://kindofui.vercel.app/patterns/aqua): The look of the first Mac OS X: buttons like drops of blue gel, fine stripes in the windows and soft shadows.
-- [Windows Aero](https://kindofui.vercel.app/patterns/aero) (also called aero glass): The look of Windows Vista and Windows 7: the frame of each window is tinted glass, and the picture behind it shows through, blurred.
-- [Frutiger Aero](https://kindofui.vercel.app/patterns/frutiger) (also called web 2.0 gloss): Glossy buttons and clear glass in front of a blue sky, green grass and water.
-- [Vernacular web](https://kindofui.vercel.app/patterns/vernacular) (also called amateur web): The home page that people made by themselves in the 1990s: a tiled star background, a road sign, a visitor counter, a guestbook and bright colors.
-- [Card layout](https://kindofui.vercel.app/patterns/cards): Equal cards in a grid, each a self-contained preview with image, title and key facts.
-- [Masonry grid](https://kindofui.vercel.app/patterns/masonry): Columns of items with different heights that stack tightly with no gaps, like a brick wall.
-- [Dashboard](https://kindofui.vercel.app/patterns/dashboard): Sidebar navigation, a top bar with filters, summary numbers first and charts below them.
-- [Split screen](https://kindofui.vercel.app/patterns/split): Two halves with different jobs: one sells or shows a picture, the other holds the action, often a form.
-- [Hero + sections](https://kindofui.vercel.app/patterns/hero): The classic landing page: navigation, a big headline with one call to action, then feature blocks as you scroll.
-- [Scrollytelling](https://kindofui.vercel.app/patterns/scrolly): A visual stays pinned while text scrolls past it, and the visual changes with each step of the story.
-- [Asymmetric / broken grid](https://kindofui.vercel.app/patterns/asym): Elements overlap, rotate and break the regular grid on purpose, so the page feels editorial and dynamic.
-- [F-pattern & Z-pattern](https://kindofui.vercel.app/patterns/fz): How eyes scan a screen.
-- [Holy grail layout](https://kindofui.vercel.app/patterns/holygrail): Header on top, footer at the bottom, and three columns between them: navigation, main content and a side panel.
-- [12-column grid](https://kindofui.vercel.app/patterns/grid12): The page has 12 equal columns with gutters.
-- [List-detail (master-detail)](https://kindofui.vercel.app/patterns/listdetail): A list on one side and the selected item's full content on the other.
-- [Kanban board](https://kindofui.vercel.app/patterns/kanban): Columns for each stage of work, with cards that move left to right.
-- [Carousel / slider](https://kindofui.vercel.app/patterns/carousel): One slide at a time with arrows and dots.
-- [Horizontal scroll rows (shelves)](https://kindofui.vercel.app/patterns/shelf): Rows of items that scroll sideways, one row per category.
-- [Timeline](https://kindofui.vercel.app/patterns/timeline): Events in order along a line.
-- [Pricing table](https://kindofui.vercel.app/patterns/pricing): Plans side by side with the recommended one raised and highlighted.
-- [Parallax scrolling](https://kindofui.vercel.app/patterns/parallax): Background layers move slower than the foreground, which gives a sense of depth.
-- [Full-screen sections (scroll snap)](https://kindofui.vercel.app/patterns/fullscreen): Each section fills the screen.
-- [One-page site](https://kindofui.vercel.app/patterns/onepage) (also called one-page website, single-page website): The whole site is one long page.
-- [Top navbar (sticky header)](https://kindofui.vercel.app/patterns/stickynav): A horizontal menu at the top that stays pinned while the page scrolls under it.
-- [Mega menu](https://kindofui.vercel.app/patterns/mega): A wide dropdown that shows many grouped links at once, often with a promo tile.
-- [Hamburger menu](https://kindofui.vercel.app/patterns/hamburger) (also called burger menu): Three lines that open a hidden menu.
-- [Bottom tab bar](https://kindofui.vercel.app/patterns/tabbar) (also called bottom navigation): Three to five main sections pinned to the bottom of a phone screen, within easy reach of the thumb.
-- [Sidebar / drawer](https://kindofui.vercel.app/patterns/sidebar) (also called side navigation, navigation drawer): A vertical panel on the left that lists sections or channels.
-- [Command palette](https://kindofui.vercel.app/patterns/cmdk): A search box where you type to run any action.
-- [Breadcrumbs](https://kindofui.vercel.app/patterns/crumbs): A trail that shows where you are in a hierarchy and lets you return to a higher level.
-- [Stepper / wizard](https://kindofui.vercel.app/patterns/stepper): A stepper breaks a long task into ordered steps and shows progress.
-- [Tabs & segmented control](https://kindofui.vercel.app/patterns/tabs): Switch between views of the same thing without leaving the page.
-- [Dropdown menu](https://kindofui.vercel.app/patterns/dropdown): A button that opens a short list of actions or links, then closes.
-- [Fat footer](https://kindofui.vercel.app/patterns/fatfooter): A large footer with grouped links, a newsletter box and legal info.
-- [Navigation rail](https://kindofui.vercel.app/patterns/navrail): A slim vertical bar of icons with labels.
-- [Dock](https://kindofui.vercel.app/patterns/dock): A row of app icons with a mark under running apps.
-- [Floating action button (speed dial)](https://kindofui.vercel.app/patterns/fab): One round button floats above the content for the main action.
-- [Table of contents (scroll spy)](https://kindofui.vercel.app/patterns/toc): A list of the page's sections that highlights where you are as you scroll, and jumps to a section when you click it.
-- [Accordion](https://kindofui.vercel.app/patterns/accordion): Stacked headers that expand to show their content.
-- [Back-to-top button](https://kindofui.vercel.app/patterns/backtotop): A small button that appears once you leave the top of the page and returns you there.
-- [Back button closes overlays](https://kindofui.vercel.app/patterns/backbutton): People expect Back to undo what looks like a new page: a photo opened full screen, a filter, a step.
-- [Search-first navigation](https://kindofui.vercel.app/patterns/searchfirst): A big search box is the main way to navigate, with recent searches and live suggestions.
-- [Column view](https://kindofui.vercel.app/patterns/columnview) (also called miller columns): Each level of a file system gets its own column.
-- [Prompt box](https://kindofui.vercel.app/patterns/promptbox): A roomy input grows with your text and holds attachments.
-- [Edit an earlier message](https://kindofui.vercel.app/patterns/editbranch) (also called conversation branching, fork a chat, edit and resend): People can change a message that they sent before.
-- [Chat history and search](https://kindofui.vercel.app/patterns/chathistory) (also called past conversations, conversation list, thread list): A list shows past chats, newest first.
-- [Model picker](https://kindofui.vercel.app/patterns/modelpicker) (also called model selector, model switcher): A small menu lets people choose how the AI works: fast, careful, or on this device.
-- [Attachments and context](https://kindofui.vercel.app/patterns/aicontext) (also called context window): A list shows every file and message that the AI can use for its answer.
-- [Connect an app to the AI](https://kindofui.vercel.app/patterns/aiaccess) (also called connector, app integration, account linking, app permissions): Before the AI opens another app, one screen says why it needs the app.
-- [What the assistant remembers](https://kindofui.vercel.app/patterns/aimemory) (also called ai memory, saved memories, personalization): A list shows each fact that the assistant keeps about a person, and the chat that it comes from.
-- [Custom instructions](https://kindofui.vercel.app/patterns/airules) (also called personal instructions, system prompt, response preferences): People write once how the AI must answer, in their own words.
-- [Streaming response](https://kindofui.vercel.app/patterns/streaming): The answer appears word by word, so people can start to read at once.
-- [Thinking and steps shown](https://kindofui.vercel.app/patterns/aisteps) (also called chain of thought, reasoning trace): While the AI works, one line says what it does now.
-- [Tool call with input and result](https://kindofui.vercel.app/patterns/toolcall) (also called function call, tool use, API call in chat): When the AI uses a tool, one line in the chat names the tool and its state.
-- [Regenerate and refine](https://kindofui.vercel.app/patterns/regenerate) (also called retry with variations, response versions): Short buttons change one thing about a result, such as its length or its tone.
-- [Change one part of a picture](https://kindofui.vercel.app/patterns/aiimage) (also called inpainting, region edit, generative fill): People mark one part of a picture that the AI made and say what must change there.
-- [Document beside the chat](https://kindofui.vercel.app/patterns/sidedoc) (also called chat canvas, artifact panel): A long answer opens as a document next to the chat.
-- [Compare two answers](https://kindofui.vercel.app/patterns/compareanswers) (also called side-by-side answers, a or b answer, response comparison): Two answers to one question stand side by side.
-- [Suggested prompts](https://kindofui.vercel.app/patterns/suggestions): Starter cards on an empty screen show what the AI can do.
-- [Inline citations](https://kindofui.vercel.app/patterns/citations): Numbered markers link each claim to its source.
-- [How sure the AI is](https://kindofui.vercel.app/patterns/aisure) (also called confidence indicator, confidence score, uncertainty): The AI read a receipt and filled in a form.
-- [Feedback on an answer](https://kindofui.vercel.app/patterns/aifeedback) (also called response rating, thumbs up and thumbs down): Two small buttons under an answer say good or bad.
-- [Share a chat with a link](https://kindofui.vercel.app/patterns/aishare) (also called shared link, public link, chat snapshot): A link shows a chat to other people.
-- [Suggested changes in the text](https://kindofui.vercel.app/patterns/suggestedit) (also called tracked changes, suggestion mode, redline): The AI does not replace the text.
-- [Agent plan and progress](https://kindofui.vercel.app/patterns/agentplan) (also called agent to-do list, task list): The AI shows its plan before it starts.
-- [Background task that reports back](https://kindofui.vercel.app/patterns/aibackground) (also called asynchronous agent, long-running task, background agent): The AI works on a long task, and people go on with another chat.
-- [Scheduled task for the AI](https://kindofui.vercel.app/patterns/aischedule) (also called recurring task, scheduled prompt, automation): The AI does the same task again at a set day and time.
-- [Activity log with undo](https://kindofui.vercel.app/patterns/agentundo) (also called action history, audit log, audit trail): A list shows each thing that the assistant did, with the time.
-- [Approve before the AI acts](https://kindofui.vercel.app/patterns/approve) (also called human in the loop, permission prompt): The AI stops and asks before it does something that matters.
-- [Limits and AI errors](https://kindofui.vercel.app/patterns/ailimits) (also called rate limit, usage limit, quota): A quiet line says how many messages are left, before they run out.
-- [Hand over to a person](https://kindofui.vercel.app/patterns/handover) (also called human handoff, live agent transfer, escalation): When the assistant cannot help, it offers a person.
-- [Voice & multimodal input](https://kindofui.vercel.app/patterns/voice): A mic button shows a live waveform and transcript, so people can see that the app hears them.
-- [Missing value, not zero](https://kindofui.vercel.app/patterns/missingvalue) (also called missing data, null value, data gap): A value that nobody measured is not zero.
-- [Results count for a cut list](https://kindofui.vercel.app/patterns/cutlist) (also called record count, showing x of y, truncated list): A screen often loads only the first part of a list.
-- [Table total](https://kindofui.vercel.app/patterns/tabletotal) (also called total row, summary row, grand total, subtotal): A total says what it adds up.
-- [None, unknown or not applicable](https://kindofui.vercel.app/patterns/emptyreason) (also called N/A, empty cell, missing data code): A cell with no value can mean three things.
-- [Percentage with its base](https://kindofui.vercel.app/patterns/smallbase) (also called base size, sample size, small sample): A percentage hides how many people answered.
-- [Estimated value](https://kindofui.vercel.app/patterns/estimate) (also called approximate value, estimated reading): An estimate comes from a method, not from a measurement.
-- [Stale data mark](https://kindofui.vercel.app/patterns/staledata) (also called out-of-date data, data freshness, last updated time): When a source stops, its last numbers stay on the screen and look new.
-- [Bar chart from zero](https://kindofui.vercel.app/patterns/zerobase) (also called zero baseline, truncated axis, broken axis): People compare the lengths of the bars, so the axis of a bar chart starts at zero.
-- [Bar chart](https://kindofui.vercel.app/patterns/barchart) (also called bar graph, column chart, clustered bar chart, grouped bar chart): A bar chart shows which value is larger.
-- [Line chart](https://kindofui.vercel.app/patterns/linechart) (also called line graph): A line chart shows how values change over time.
-- [Stacked bar chart](https://kindofui.vercel.app/patterns/stackedbar) (also called stacked column chart): A stacked bar shows what is in a total.
-- [Pie chart](https://kindofui.vercel.app/patterns/piechart): A pie shows the parts of one whole.
-- [Scatter plot](https://kindofui.vercel.app/patterns/scatter) (also called scatter chart, bubble chart): A scatter plot shows if two values go together.
-- [Histogram](https://kindofui.vercel.app/patterns/histogram) (also called histogram chart): A histogram shows how values are spread.
-- [Sparkline](https://kindofui.vercel.app/patterns/sparkline): A sparkline is a very small line without axes.
-- [Bullet chart](https://kindofui.vercel.app/patterns/bulletchart) (also called bullet graph): A bullet chart shows how far a value is from its target.
-- [Heat map](https://kindofui.vercel.app/patterns/heatmap) (also called heatmap): A heat map shows where the large values are, such as the busy hours of a week.
-- [Small multiples](https://kindofui.vercel.app/patterns/smallmultiples) (also called trellis chart, panel chart): Small multiples show many series as many small charts.
-- [Box plot](https://kindofui.vercel.app/patterns/boxplot) (also called box and whisker chart): Compares groups by their middle value and by their spread.
-- [Funnel chart](https://kindofui.vercel.app/patterns/funnel) (also called conversion funnel): Shows how many people go on at each step of a task, and where they stop.
-- [Waterfall chart](https://kindofui.vercel.app/patterns/waterfall) (also called bridge chart): Shows which gains and losses turn one total into the next one.
-- [Treemap](https://kindofui.vercel.app/patterns/treemap) (also called treemap chart): Fills one area with boxes.
-- [Gantt chart](https://kindofui.vercel.app/patterns/gantt): Shows when each task runs, how long it takes and what it waits for.
-- [Candlestick chart](https://kindofui.vercel.app/patterns/candlestick) (also called stock chart, OHLC chart): Shows four prices for each day: the first, the last, the highest and the lowest.
-- [Slope chart](https://kindofui.vercel.app/patterns/slopechart) (also called slope graph): Connects two values of each item with one line: before and after.
-- [Forecast with a range](https://kindofui.vercel.app/patterns/forecast) (also called fan chart, prediction interval): Shows what happened, and then a range of what can happen.
-- [Two measures, one time line](https://kindofui.vercel.app/patterns/twoaxes) (also called dual-axis chart, secondary axis, indexed chart): Two scales in one chart can make almost any two lines meet.
-- [Chart with a table view](https://kindofui.vercel.app/patterns/charttable) (also called accessible chart): One set of numbers in three forms: a sentence that says the main point, a chart for the shape and a table for the exact values.
-- [Fitts's law](https://kindofui.vercel.app/patterns/fitts): The bigger and closer a target is, the faster people can hit it.
-- [Hick's law](https://kindofui.vercel.app/patterns/hick): The more choices people see at once, the longer they can take to decide.
-- [Choice overload](https://kindofui.vercel.app/patterns/choiceoverload) (also called overchoice): A very long list of options can make people less sure, or make them leave.
-- [Jakob's law](https://kindofui.vercel.app/patterns/jakob): People spend most of their time on other sites, so they expect yours to work the same way.
-- [Miller's law (chunking)](https://kindofui.vercel.app/patterns/miller): Short-term memory holds only a handful of items.
-- [Cognitive load](https://kindofui.vercel.app/patterns/cogload) (also called cognitive load theory): People can hold and process only a little at a time.
-- [Serial position effect](https://kindofui.vercel.app/patterns/serialpos) (also called primacy and recency effects): People remember the first and the last items of a list better than the items in the middle.
-- [Gestalt principles](https://kindofui.vercel.app/patterns/gestalt): The eye groups things by closeness, by similar looks and by shared containers.
-- [Von Restorff effect](https://kindofui.vercel.app/patterns/vonrestorff): The item that looks different from the rest is the one people remember and notice first.
-- [Tesler's law](https://kindofui.vercel.app/patterns/tesler): Every task has some complexity that nobody can remove.
-- [Postel's law](https://kindofui.vercel.app/patterns/postel) (also called robustness principle): Accept input in the many forms that people type it.
-- [Doherty threshold](https://kindofui.vercel.app/patterns/doherty): People stay engaged when the system answers in well under a second.
-- [Goal-gradient effect](https://kindofui.vercel.app/patterns/goalgradient) (also called goal-gradient hypothesis): People try harder as they come closer to a reward.
-- [Zeigarnik effect](https://kindofui.vercel.app/patterns/zeigarnik): The claim is that people remember unfinished tasks better than finished ones.
-- [Peak-end rule](https://kindofui.vercel.app/patterns/peakend) (also called peak-end effect): People judge an experience mostly by its strongest moment and by how it ends.
-- [Parkinson's law](https://kindofui.vercel.app/patterns/parkinson) (also called Parkinson's first law): Work grows to fill the time that people have for it.
-- [Aesthetic-usability effect](https://kindofui.vercel.app/patterns/aesthetic): People think good-looking designs are easier to use.
-- [Nielsen's 10 heuristics](https://kindofui.vercel.app/patterns/nielsen): These are Jakob Nielsen's ten rules of thumb for usable interfaces.
-- [Accessibility-first (WCAG)](https://kindofui.vercel.app/patterns/a11y): Design so that everyone can use it, including people with low vision, motor issues or screen readers.
-- [WCAG POUR principles](https://kindofui.vercel.app/patterns/pour): The Web Content Accessibility Guidelines (WCAG) rest on four principles.
-- [Color-blind safe design](https://kindofui.vercel.app/patterns/colorblind): About 1 in 12 men of Northern European descent has red-green color blindness.
-- [Visible focus states](https://kindofui.vercel.app/patterns/focus): Keyboard users need to see where they are.
-- [Focus after actions](https://kindofui.vercel.app/patterns/focusafter): After a delete, a closed dialog or a new view, put keyboard focus in a sensible place.
-- [Semantic HTML & ARIA](https://kindofui.vercel.app/patterns/aria): Use real buttons, labels and alt text so screen readers can announce what things are.
-- [Reduced motion](https://kindofui.vercel.app/patterns/reducedmotion): Some people get dizzy or sick from movement.
-- [Easing curves](https://kindofui.vercel.app/patterns/easing): Easing controls how motion gets faster and slower.
-- [Page transitions](https://kindofui.vercel.app/patterns/transitions): Motion between screens shows where you came from and where you went.
-- [Mobile-first & responsive](https://kindofui.vercel.app/patterns/responsive): Design for the smallest screen first.
-- [Design systems](https://kindofui.vercel.app/patterns/designsystem): A design system is a shared library of tokens (colors, type, spacing) and components.
-- [Atomic design](https://kindofui.vercel.app/patterns/atomic): Build UIs from the smallest parts upward.
-- [Human-centered design process](https://kindofui.vercel.app/patterns/hcd): Start from real users, not assumptions.
-- [HCI: Human-Computer Interaction](https://kindofui.vercel.app/patterns/hci): HCI studies how people perceive, think and act when they use computers.
-- [User persona](https://kindofui.vercel.app/patterns/persona): A persona is a short profile of a typical user, with goals, frustrations and context.
-- [Customer journey map](https://kindofui.vercel.app/patterns/journey): A journey map shows the stages a person goes through.
-- [Card sorting](https://kindofui.vercel.app/patterns/cardsort): Users sort topics into groups that make sense to them.
-- [Information architecture (sitemap)](https://kindofui.vercel.app/patterns/ia): A sitemap shows every page and the group it belongs to.
-- [Wireframe vs mockup vs prototype](https://kindofui.vercel.app/patterns/fidelity): These are three levels of detail.
-- [A/B testing](https://kindofui.vercel.app/patterns/abtest) (also called split testing): Show two versions to similar groups of real users.
-- [Design tokens](https://kindofui.vercel.app/patterns/tokens): Design tokens are values with names, for color, radius, type and spacing.
+- [Microinteractions](https://kindofui.suryapratik.dev/patterns/micro): Small animations that confirm an action happened: a heart that pops, a switch that slides, a button that says "Copied".
+- [Skeleton loading](https://kindofui.suryapratik.dev/patterns/skeleton): Grey shimmering shapes show where content will be while it loads, so people see the layout early and the page doesn't jump.
+- [Last known value (stale-while-revalidate)](https://kindofui.suryapratik.dev/patterns/lastknown): While fresh data loads, keep the data from last time on screen.
+- [Delayed spinner (no flash of loading)](https://kindofui.suryapratik.dev/patterns/delayspin): Fast requests show no loader at all.
+- [Reserve space (no layout shift)](https://kindofui.suryapratik.dev/patterns/reserve): Give images, ads, banners and anything that loads late a fixed slot, so the page never jumps.
+- [Error summary on submit](https://kindofui.suryapratik.dev/patterns/errsummary): When a form fails, a box at the top lists every problem.
+- [Label placement](https://kindofui.suryapratik.dev/patterns/labels): Three common places for a field's name are a placeholder, a floating label and a label above the field.
+- [Password field done right](https://kindofui.suryapratik.dev/patterns/password): Show the rules before people type.
+- [Double-submit protection](https://kindofui.suryapratik.dev/patterns/doublesubmit): Make Pay and Submit safe to click twice.
+- [Search as you type, done right](https://kindofui.suryapratik.dev/patterns/debounce): Wait for a short pause after each key before you search.
+- [Inline message vs toast](https://kindofui.suryapratik.dev/patterns/inlinestatus): Put errors and results next to where the person acted.
+- [Infinite scroll vs pagination](https://kindofui.suryapratik.dev/patterns/infinite) (also called endless scroll): Infinite scroll loads more items when you reach the bottom.
+- [Progressive disclosure](https://kindofui.suryapratik.dev/patterns/disclosure): Show the few options most people need.
+- [Empty states & onboarding](https://kindofui.suryapratik.dev/patterns/empty): Left: an empty screen that explains what will appear and how to start.
+- [Gesture-based UI](https://kindofui.suryapratik.dev/patterns/swipe): Gestures such as swipe, drag, pinch, long-press and pull-to-refresh replace buttons.
+- [Conversational UI](https://kindofui.suryapratik.dev/patterns/chat): Users chat to complete tasks, with quick-reply buttons for common answers.
+- [Modals & toasts](https://kindofui.suryapratik.dev/patterns/modal) (also called dialog, pop-up, lightbox (modal); snackbar (toast)): A modal blocks the page to ask for a decision.
+- [Dark patterns](https://kindofui.suryapratik.dev/patterns/darkpat): Tricks that push people into choices they didn't intend: fake timers, pre-ticked add-ons, fees that appear late, and guilt-trip opt-out links.
+- [Inline form validation](https://kindofui.suryapratik.dev/patterns/validation): The form checks a field when you leave it.
+- [Faceted search & filters](https://kindofui.suryapratik.dev/patterns/facets): Checkboxes narrow a list by several attributes at once, with a live result count and removable filter chips.
+- [Autocomplete](https://kindofui.suryapratik.dev/patterns/autocomplete) (also called typeahead, combobox): Suggestions appear as you type, with the matching letters highlighted and keyboard support.
+- [Sortable data table](https://kindofui.suryapratik.dev/patterns/datatable) (also called data grid): Rows of records with a sticky header.
+- [Drag and drop reorder](https://kindofui.suryapratik.dev/patterns/dragdrop): People grab a handle and drag items into a new order.
+- [Optimistic UI](https://kindofui.suryapratik.dev/patterns/optimistic): The change appears at once while it saves in the background.
+- [Notification center](https://kindofui.suryapratik.dev/patterns/notifications): A bell with an unread count opens a panel of recent activity.
+- [Tooltips & popovers](https://kindofui.suryapratik.dev/patterns/tooltip): A tooltip is a short label that appears on hover or focus.
+- [Pull to refresh](https://kindofui.suryapratik.dev/patterns/pulltorefresh) (also called swipe to refresh): People drag a list down past the top and release it to load new items.
+- [Lazy loading (blur-up)](https://kindofui.suryapratik.dev/patterns/lazyload): Images load only when they scroll into view.
+- [Error states](https://kindofui.suryapratik.dev/patterns/errors): Good errors say what happened and how to fix it.
+- [Loaders & progress](https://kindofui.suryapratik.dev/patterns/loaders): Spinners for short unknown waits, progress bars and rings when you know how far along it is, and buttons that show they're working.
+- [Login & OTP verification](https://kindofui.suryapratik.dev/patterns/auth): One-time code boxes that jump to the next box as you type and accept a pasted code, plus passwordless options.
+- [Settings page](https://kindofui.suryapratik.dev/patterns/settings): Preferences grouped under clear headings, with switches that act at once.
+- [Ratings & reviews](https://kindofui.suryapratik.dev/patterns/ratings): An average score, a breakdown bar for each star level, and a star input that previews on hover.
+- [Live collaboration](https://kindofui.suryapratik.dev/patterns/collab): See who else is here: avatar stack, named cursors, other people's selections and typing carets.
+- [Button](https://kindofui.suryapratik.dev/patterns/button) (also called push button, call to action): People press a button to do something.
+- [Split button](https://kindofui.suryapratik.dev/patterns/splitbtn) (also called combo button): One button does the usual action.
+- [Toolbar](https://kindofui.suryapratik.dev/patterns/toolbar) (also called action bar, tool strip): A row of controls for one thing, here a photo.
+- [Link](https://kindofui.suryapratik.dev/patterns/link) (also called hyperlink, anchor): A link takes people to another place: a page, a file or a part of the same page.
+- [Text input](https://kindofui.suryapratik.dev/patterns/textinput) (also called text field, text box): A field for one line of text.
+- [Textarea](https://kindofui.suryapratik.dev/patterns/textarea) (also called multi-line text field, comment box): A field for more than one line.
+- [Number stepper](https://kindofui.suryapratik.dev/patterns/numstep) (also called number input, spinbutton, quantity selector): A number field with a minus and a plus button.
+- [Checkbox](https://kindofui.suryapratik.dev/patterns/checkbox) (also called tick box): A box that people tick to say yes.
+- [Radio buttons](https://kindofui.suryapratik.dev/patterns/radio) (also called option buttons, radio group): A short list where people choose exactly one item, and a new choice clears the old one.
+- [Switch](https://kindofui.suryapratik.dev/patterns/switch) (also called toggle switch): A control with two states, on and off.
+- [Select](https://kindofui.suryapratik.dev/patterns/select) (also called drop-down list, picklist): A closed field that opens a list.
+- [Range slider](https://kindofui.suryapratik.dev/patterns/rangeslider): People drag a handle along a line to choose a value.
+- [Date picker](https://kindofui.suryapratik.dev/patterns/datepicker) (also called calendar picker, date field): A date field with a calendar next to it.
+- [Wheel picker](https://kindofui.suryapratik.dev/patterns/wheelpick): Columns of values turn like wheels.
+- [File upload](https://kindofui.suryapratik.dev/patterns/fileupload) (also called file picker, drop zone): People give the page a file from their device.
+- [Form layout](https://kindofui.suryapratik.dev/patterns/formlayout) (also called form design, field group): One column, from top to bottom, in the order in which people think of the answers.
+- [Tag and chip](https://kindofui.suryapratik.dev/patterns/tagchip) (also called keyword label (tag); filter chip, pill (chip)): Both are short words in a small box.
+- [Tag input](https://kindofui.suryapratik.dev/patterns/taginput) (also called token field, chips input): A text field that turns each entry into a small tag.
+- [Badge](https://kindofui.suryapratik.dev/patterns/badge) (also called status label, notification count, lozenge): A small label that adds one fact to something else: a status or a number.
+- [Avatar](https://kindofui.suryapratik.dev/patterns/avatar) (also called profile picture, user icon): A small picture that stands for a person.
+- [List and divider](https://kindofui.suryapratik.dev/patterns/list) (also called list group (list); separator, horizontal rule (divider)): A list shows items of one kind, one below the other.
+- [Image](https://kindofui.suryapratik.dev/patterns/image) (also called picture): A picture in the page.
+- [Tree view](https://kindofui.suryapratik.dev/patterns/treeview) (also called file tree, folder tree): A list with levels, such as files in folders.
+- [Product tour](https://kindofui.suryapratik.dev/patterns/tour) (also called walkthrough, guided tour): A short set of tips points at real parts of the screen, one after the other.
+- [Backdrop (scrim)](https://kindofui.suryapratik.dev/patterns/scrim) (also called overlay): A layer between the page and an open dialog.
+- [Selection toolbar](https://kindofui.suryapratik.dev/patterns/bubblemenu) (also called bubble menu, floating toolbar, mini toolbar): A small toolbar appears next to the text that a person selects.
+- [Text cursor (caret)](https://kindofui.suryapratik.dev/patterns/caret) (also called insertion point): The thin line that blinks in a text field.
+- [List builder](https://kindofui.suryapratik.dev/patterns/listbuilder) (also called dual list, dual listbox, transfer list, shuttle): Two lists next to each other.
+- [Bottom sheet](https://kindofui.suryapratik.dev/patterns/bottomsheet) (also called modal bottom sheet, partial bottom sheet): A panel slides up from the bottom edge and covers part of the screen.
+- [Action sheet](https://kindofui.suryapratik.dev/patterns/actionsheet): A short list of choices comes up from the bottom, right after people start an action.
+- [Banner](https://kindofui.suryapratik.dev/patterns/banner) (also called site alert, global alert, announcement banner): A strip at the top of every page, for one piece of news that concerns the whole site.
+- [Pull quote](https://kindofui.suryapratik.dev/patterns/pullquote) (also called lift-out pull quote): One strong sentence from the article, shown again in large type.
+- [Window splitter](https://kindofui.suryapratik.dev/patterns/splitter) (also called paned window, resize handle): A bar between two parts of a window.
+- [Splash screen](https://kindofui.suryapratik.dev/patterns/splash): The first picture that people see while an app starts, often only a logo and a name.
+- [Anchor selector](https://kindofui.suryapratik.dev/patterns/anchorpick) (also called position picker, reference point locator): A small grid of nine points: the corners, the sides and the center.
+- [Context menu](https://kindofui.suryapratik.dev/patterns/contextmenu): A short menu for one item.
+- [Hover card](https://kindofui.suryapratik.dev/patterns/hovercard) (also called hoverbox, preview card): A small card shows more about a person or a link when the pointer rests on it.
+- [Time picker](https://kindofui.suryapratik.dev/patterns/timepicker) (also called time field): A field for a time, with a list of usual times.
+- [Calendar view](https://kindofui.suryapratik.dev/patterns/calendar) (also called month view, event calendar): A month in a grid, with a mark on each day that has something planned.
+- [Image gallery](https://kindofui.suryapratik.dev/patterns/gallery) (also called gallery, photo gallery): Small pictures show everything at once.
+- [Comments thread](https://kindofui.suryapratik.dev/patterns/comments) (also called comments section, conversation threading, threaded comments): What readers write about a page, with each answer under the comment that it belongs to.
+- [Inline edit](https://kindofui.suryapratik.dev/patterns/inlineedit) (also called edit in place, click to edit): People change one value in the place where they read it.
+- [Cookie banner](https://kindofui.suryapratik.dev/patterns/cookies) (also called cookie consent, cookie notice): It asks if the site can use cookies that it does not need to work.
+- [Media player](https://kindofui.suryapratik.dev/patterns/mediaplayer) (also called audio player, video player): The controls for sound or video: play and pause, a line to move to another place, and the volume.
+- [Time limit warning](https://kindofui.suryapratik.dev/patterns/timelimit) (also called timeout warning, timeout modal, session timeout): Before a time limit ends, the page says so and offers more time.
+- [Bento grid](https://kindofui.suryapratik.dev/patterns/bento): Rounded tiles of different sizes packed into one grid.
+- [Glassmorphism](https://kindofui.suryapratik.dev/patterns/glass): Frosted, semi-transparent panels that blur what sits behind them, with a thin light border.
+- [Neumorphism](https://kindofui.suryapratik.dev/patterns/neu): Elements look pushed out of, or pressed into, the same-colored surface.
+- [Minimalism](https://kindofui.suryapratik.dev/patterns/minimal): Lots of white space, one or two colors and only the elements the task needs.
+- [Material Design](https://kindofui.suryapratik.dev/patterns/material): Google's system: layered surfaces with elevation shadows, a top app bar, chips, and a floating action button for the main action.
+- [Flat design](https://kindofui.suryapratik.dev/patterns/flat): Solid colors, no shadows, no gradients, no textures.
+- [Skeuomorphism](https://kindofui.suryapratik.dev/patterns/skeuo): Digital objects copy real materials: leather, wood, paper, brushed metal.
+- [Neo-brutalism](https://kindofui.suryapratik.dev/patterns/neobrutal): Thick black borders, hard offset shadows with no blur, loud flat colors and chunky type.
+- [Brutalism](https://kindofui.suryapratik.dev/patterns/brutal): Raw, default-browser look: system serif fonts, blue underlined links, plain tables, no polish on purpose.
+- [Dark UI](https://kindofui.suryapratik.dev/patterns/darkui): Light text on near-black surfaces.
+- [Aurora / mesh gradient](https://kindofui.suryapratik.dev/patterns/aurora): Large, heavily blurred color blobs that slowly drift behind the content, like northern lights.
+- [Claymorphism](https://kindofui.suryapratik.dev/patterns/clay): Puffy, inflated shapes with big rounded corners, soft outer shadows and inner highlights so they look like soft clay.
+- [Retro / Y2K / pixel](https://kindofui.suryapratik.dev/patterns/retro): Nostalgic computer looks: beveled grey windows, pixel fonts, blue title bars, chrome and early-2000s colors.
+- [Editorial / typography-led](https://kindofui.suryapratik.dev/patterns/editorial): Big expressive type carries the design.
+- [Illustration-led](https://kindofui.suryapratik.dev/patterns/illus): Custom drawings give the brand its personality and explain the product before the copy does.
+- [Swiss / International style](https://kindofui.suryapratik.dev/patterns/swiss): A strict grid, sans-serif type, flush-left text, and bold geometric shapes in red, black and white.
+- [Memphis](https://kindofui.suryapratik.dev/patterns/memphis): 1980s-inspired chaos: squiggles, triangles, dot patterns and clashing bright colors.
+- [Cyberpunk / synthwave neon](https://kindofui.suryapratik.dev/patterns/neon): Glowing cyan and magenta text on black, neon outlines and a retro perspective grid.
+- [Liquid Glass](https://kindofui.suryapratik.dev/patterns/liquidglass): Apple's newer take on glass: clear, lens-like controls with bright edge highlights that bend the colors behind them.
+- [Vaporwave](https://kindofui.suryapratik.dev/patterns/vaporwave): Pink and teal sunsets, striped suns, checkerboard floors, wide-spaced letters and 90s computer nostalgia.
+- [Pixel art](https://kindofui.suryapratik.dev/patterns/pixel): Chunky square pixels, limited palettes, pixel fonts and stepped button edges, like 8-bit and 16-bit games.
+- [Retro-futurism](https://kindofui.suryapratik.dev/patterns/retrofuture): The future as people imagined it in the 1950s and 60s: atoms, starbursts, boomerang shapes, cream, orange and teal.
+- [3D / hyperrealism](https://kindofui.suryapratik.dev/patterns/threed): Objects with real depth, lighting and reflections that tilt as you move.
+- [HUD / sci-fi interface](https://kindofui.suryapratik.dev/patterns/hud): Thin glowing lines, corner brackets, radar sweeps and monospaced readouts, like a cockpit or a film's computer screen.
+- [Spatial UI](https://kindofui.suryapratik.dev/patterns/spatial): Floating glass windows placed in a real room, with side "ornaments" for tabs and a grab bar to move the window.
+- [Kinetic typography](https://kindofui.suryapratik.dev/patterns/kinetic): Type that moves: letters stretch, squash and scroll so the words themselves become the animation.
+- [Organic / biophilic](https://kindofui.suryapratik.dev/patterns/organic): Soft blob shapes, earthy greens and clay tones, gentle serifs and slow natural movement inspired by plants and nature.
+- [Gen Z maximalism / anti-design](https://kindofui.suryapratik.dev/patterns/genz): Deliberate chaos: clashing fonts, rotated stickers, starbursts, scrolling strips and loud neon.
+- [ASCII / dithering](https://kindofui.suryapratik.dev/patterns/ascii): Pictures made of text characters and dot patterns, monospaced type and terminal colors.
+- [Bauhaus](https://kindofui.suryapratik.dev/patterns/bauhaus): Primary colors, pure circles, squares and triangles, bold sans-serif type and strong asymmetric balance.
+- [Art Deco](https://kindofui.suryapratik.dev/patterns/artdeco): Gold on deep navy or black, fan and sunburst patterns, double borders, symmetry and tall, elegant capitals.
+- [Monochrome](https://kindofui.suryapratik.dev/patterns/monochrome): Only black, white and greys.
+- [Duotone](https://kindofui.suryapratik.dev/patterns/duotone): A photo reduced to just two colors, one for shadows and one for highlights, often with bold type on top.
+- [Grain / noise texture](https://kindofui.suryapratik.dev/patterns/grain): A fine film-like noise over gradients and flat colors.
+- [Holographic / iridescent](https://kindofui.suryapratik.dev/patterns/holographic): Shifting rainbow pastels with shiny streaks, like a hologram sticker or foil card.
+- [E-ink / paper](https://kindofui.suryapratik.dev/patterns/eink): Grey paper, black serif text, no color and no animation.
+- [Apple HIG (iOS style)](https://kindofui.suryapratik.dev/patterns/ios): Apple's Human Interface Guidelines: large titles, grouped rounded lists, colored icon squares, chevrons and green switches.
+- [Fluent (Windows style)](https://kindofui.suryapratik.dev/patterns/fluent): Microsoft's design system: soft tinted backgrounds, light cards, a blue accent bar on the selected item and rounded toggles.
+- [Aqua](https://kindofui.suryapratik.dev/patterns/aqua): The look of the first Mac OS X: buttons like drops of blue gel, fine stripes in the windows and soft shadows.
+- [Windows Aero](https://kindofui.suryapratik.dev/patterns/aero) (also called aero glass): The look of Windows Vista and Windows 7: the frame of each window is tinted glass, and the picture behind it shows through, blurred.
+- [Frutiger Aero](https://kindofui.suryapratik.dev/patterns/frutiger) (also called web 2.0 gloss): Glossy buttons and clear glass in front of a blue sky, green grass and water.
+- [Vernacular web](https://kindofui.suryapratik.dev/patterns/vernacular) (also called amateur web): The home page that people made by themselves in the 1990s: a tiled star background, a road sign, a visitor counter, a guestbook and bright colors.
+- [Card layout](https://kindofui.suryapratik.dev/patterns/cards): Equal cards in a grid, each a self-contained preview with image, title and key facts.
+- [Masonry grid](https://kindofui.suryapratik.dev/patterns/masonry): Columns of items with different heights that stack tightly with no gaps, like a brick wall.
+- [Dashboard](https://kindofui.suryapratik.dev/patterns/dashboard): Sidebar navigation, a top bar with filters, summary numbers first and charts below them.
+- [Split screen](https://kindofui.suryapratik.dev/patterns/split): Two halves with different jobs: one sells or shows a picture, the other holds the action, often a form.
+- [Hero + sections](https://kindofui.suryapratik.dev/patterns/hero): The classic landing page: navigation, a big headline with one call to action, then feature blocks as you scroll.
+- [Scrollytelling](https://kindofui.suryapratik.dev/patterns/scrolly): A visual stays pinned while text scrolls past it, and the visual changes with each step of the story.
+- [Asymmetric / broken grid](https://kindofui.suryapratik.dev/patterns/asym): Elements overlap, rotate and break the regular grid on purpose, so the page feels editorial and dynamic.
+- [F-pattern & Z-pattern](https://kindofui.suryapratik.dev/patterns/fz): How eyes scan a screen.
+- [Holy grail layout](https://kindofui.suryapratik.dev/patterns/holygrail): Header on top, footer at the bottom, and three columns between them: navigation, main content and a side panel.
+- [12-column grid](https://kindofui.suryapratik.dev/patterns/grid12): The page has 12 equal columns with gutters.
+- [List-detail (master-detail)](https://kindofui.suryapratik.dev/patterns/listdetail): A list on one side and the selected item's full content on the other.
+- [Kanban board](https://kindofui.suryapratik.dev/patterns/kanban): Columns for each stage of work, with cards that move left to right.
+- [Carousel / slider](https://kindofui.suryapratik.dev/patterns/carousel): One slide at a time with arrows and dots.
+- [Horizontal scroll rows (shelves)](https://kindofui.suryapratik.dev/patterns/shelf): Rows of items that scroll sideways, one row per category.
+- [Timeline](https://kindofui.suryapratik.dev/patterns/timeline): Events in order along a line.
+- [Pricing table](https://kindofui.suryapratik.dev/patterns/pricing): Plans side by side with the recommended one raised and highlighted.
+- [Parallax scrolling](https://kindofui.suryapratik.dev/patterns/parallax): Background layers move slower than the foreground, which gives a sense of depth.
+- [Full-screen sections (scroll snap)](https://kindofui.suryapratik.dev/patterns/fullscreen): Each section fills the screen.
+- [One-page site](https://kindofui.suryapratik.dev/patterns/onepage) (also called one-page website, single-page website): The whole site is one long page.
+- [Top navbar (sticky header)](https://kindofui.suryapratik.dev/patterns/stickynav): A horizontal menu at the top that stays pinned while the page scrolls under it.
+- [Mega menu](https://kindofui.suryapratik.dev/patterns/mega): A wide dropdown that shows many grouped links at once, often with a promo tile.
+- [Hamburger menu](https://kindofui.suryapratik.dev/patterns/hamburger) (also called burger menu): Three lines that open a hidden menu.
+- [Bottom tab bar](https://kindofui.suryapratik.dev/patterns/tabbar) (also called bottom navigation): Three to five main sections pinned to the bottom of a phone screen, within easy reach of the thumb.
+- [Sidebar / drawer](https://kindofui.suryapratik.dev/patterns/sidebar) (also called side navigation, navigation drawer): A vertical panel on the left that lists sections or channels.
+- [Command palette](https://kindofui.suryapratik.dev/patterns/cmdk): A search box where you type to run any action.
+- [Breadcrumbs](https://kindofui.suryapratik.dev/patterns/crumbs): A trail that shows where you are in a hierarchy and lets you return to a higher level.
+- [Stepper / wizard](https://kindofui.suryapratik.dev/patterns/stepper): A stepper breaks a long task into ordered steps and shows progress.
+- [Tabs & segmented control](https://kindofui.suryapratik.dev/patterns/tabs): Switch between views of the same thing without leaving the page.
+- [Dropdown menu](https://kindofui.suryapratik.dev/patterns/dropdown): A button that opens a short list of actions or links, then closes.
+- [Fat footer](https://kindofui.suryapratik.dev/patterns/fatfooter): A large footer with grouped links, a newsletter box and legal info.
+- [Navigation rail](https://kindofui.suryapratik.dev/patterns/navrail): A slim vertical bar of icons with labels.
+- [Dock](https://kindofui.suryapratik.dev/patterns/dock): A row of app icons with a mark under running apps.
+- [Floating action button (speed dial)](https://kindofui.suryapratik.dev/patterns/fab): One round button floats above the content for the main action.
+- [Table of contents (scroll spy)](https://kindofui.suryapratik.dev/patterns/toc): A list of the page's sections that highlights where you are as you scroll, and jumps to a section when you click it.
+- [Accordion](https://kindofui.suryapratik.dev/patterns/accordion): Stacked headers that expand to show their content.
+- [Back-to-top button](https://kindofui.suryapratik.dev/patterns/backtotop): A small button that appears once you leave the top of the page and returns you there.
+- [Back button closes overlays](https://kindofui.suryapratik.dev/patterns/backbutton): People expect Back to undo what looks like a new page: a photo opened full screen, a filter, a step.
+- [Search-first navigation](https://kindofui.suryapratik.dev/patterns/searchfirst): A big search box is the main way to navigate, with recent searches and live suggestions.
+- [Column view](https://kindofui.suryapratik.dev/patterns/columnview) (also called miller columns): Each level of a file system gets its own column.
+- [Prompt box](https://kindofui.suryapratik.dev/patterns/promptbox): A roomy input grows with your text and holds attachments.
+- [Edit an earlier message](https://kindofui.suryapratik.dev/patterns/editbranch) (also called conversation branching, fork a chat, edit and resend): People can change a message that they sent before.
+- [Chat history and search](https://kindofui.suryapratik.dev/patterns/chathistory) (also called past conversations, conversation list, thread list): A list shows past chats, newest first.
+- [Model picker](https://kindofui.suryapratik.dev/patterns/modelpicker) (also called model selector, model switcher): A small menu lets people choose how the AI works: fast, careful, or on this device.
+- [Attachments and context](https://kindofui.suryapratik.dev/patterns/aicontext) (also called context window): A list shows every file and message that the AI can use for its answer.
+- [Connect an app to the AI](https://kindofui.suryapratik.dev/patterns/aiaccess) (also called connector, app integration, account linking, app permissions): Before the AI opens another app, one screen says why it needs the app.
+- [What the assistant remembers](https://kindofui.suryapratik.dev/patterns/aimemory) (also called ai memory, saved memories, personalization): A list shows each fact that the assistant keeps about a person, and the chat that it comes from.
+- [Custom instructions](https://kindofui.suryapratik.dev/patterns/airules) (also called personal instructions, system prompt, response preferences): People write once how the AI must answer, in their own words.
+- [Streaming response](https://kindofui.suryapratik.dev/patterns/streaming): The answer appears word by word, so people can start to read at once.
+- [Thinking and steps shown](https://kindofui.suryapratik.dev/patterns/aisteps) (also called chain of thought, reasoning trace): While the AI works, one line says what it does now.
+- [Tool call with input and result](https://kindofui.suryapratik.dev/patterns/toolcall) (also called function call, tool use, API call in chat): When the AI uses a tool, one line in the chat names the tool and its state.
+- [Regenerate and refine](https://kindofui.suryapratik.dev/patterns/regenerate) (also called retry with variations, response versions): Short buttons change one thing about a result, such as its length or its tone.
+- [Change one part of a picture](https://kindofui.suryapratik.dev/patterns/aiimage) (also called inpainting, region edit, generative fill): People mark one part of a picture that the AI made and say what must change there.
+- [Document beside the chat](https://kindofui.suryapratik.dev/patterns/sidedoc) (also called chat canvas, artifact panel): A long answer opens as a document next to the chat.
+- [Compare two answers](https://kindofui.suryapratik.dev/patterns/compareanswers) (also called side-by-side answers, a or b answer, response comparison): Two answers to one question stand side by side.
+- [Suggested prompts](https://kindofui.suryapratik.dev/patterns/suggestions): Starter cards on an empty screen show what the AI can do.
+- [Inline citations](https://kindofui.suryapratik.dev/patterns/citations): Numbered markers link each claim to its source.
+- [How sure the AI is](https://kindofui.suryapratik.dev/patterns/aisure) (also called confidence indicator, confidence score, uncertainty): The AI read a receipt and filled in a form.
+- [Feedback on an answer](https://kindofui.suryapratik.dev/patterns/aifeedback) (also called response rating, thumbs up and thumbs down): Two small buttons under an answer say good or bad.
+- [Share a chat with a link](https://kindofui.suryapratik.dev/patterns/aishare) (also called shared link, public link, chat snapshot): A link shows a chat to other people.
+- [Suggested changes in the text](https://kindofui.suryapratik.dev/patterns/suggestedit) (also called tracked changes, suggestion mode, redline): The AI does not replace the text.
+- [Agent plan and progress](https://kindofui.suryapratik.dev/patterns/agentplan) (also called agent to-do list, task list): The AI shows its plan before it starts.
+- [Background task that reports back](https://kindofui.suryapratik.dev/patterns/aibackground) (also called asynchronous agent, long-running task, background agent): The AI works on a long task, and people go on with another chat.
+- [Scheduled task for the AI](https://kindofui.suryapratik.dev/patterns/aischedule) (also called recurring task, scheduled prompt, automation): The AI does the same task again at a set day and time.
+- [Activity log with undo](https://kindofui.suryapratik.dev/patterns/agentundo) (also called action history, audit log, audit trail): A list shows each thing that the assistant did, with the time.
+- [Approve before the AI acts](https://kindofui.suryapratik.dev/patterns/approve) (also called human in the loop, permission prompt): The AI stops and asks before it does something that matters.
+- [Limits and AI errors](https://kindofui.suryapratik.dev/patterns/ailimits) (also called rate limit, usage limit, quota): A quiet line says how many messages are left, before they run out.
+- [Hand over to a person](https://kindofui.suryapratik.dev/patterns/handover) (also called human handoff, live agent transfer, escalation): When the assistant cannot help, it offers a person.
+- [Voice & multimodal input](https://kindofui.suryapratik.dev/patterns/voice): A mic button shows a live waveform and transcript, so people can see that the app hears them.
+- [Missing value, not zero](https://kindofui.suryapratik.dev/patterns/missingvalue) (also called missing data, null value, data gap): A value that nobody measured is not zero.
+- [Results count for a cut list](https://kindofui.suryapratik.dev/patterns/cutlist) (also called record count, showing x of y, truncated list): A screen often loads only the first part of a list.
+- [Table total](https://kindofui.suryapratik.dev/patterns/tabletotal) (also called total row, summary row, grand total, subtotal): A total says what it adds up.
+- [None, unknown or not applicable](https://kindofui.suryapratik.dev/patterns/emptyreason) (also called N/A, empty cell, missing data code): A cell with no value can mean three things.
+- [Percentage with its base](https://kindofui.suryapratik.dev/patterns/smallbase) (also called base size, sample size, small sample): A percentage hides how many people answered.
+- [Estimated value](https://kindofui.suryapratik.dev/patterns/estimate) (also called approximate value, estimated reading): An estimate comes from a method, not from a measurement.
+- [Stale data mark](https://kindofui.suryapratik.dev/patterns/staledata) (also called out-of-date data, data freshness, last updated time): When a source stops, its last numbers stay on the screen and look new.
+- [Bar chart from zero](https://kindofui.suryapratik.dev/patterns/zerobase) (also called zero baseline, truncated axis, broken axis): People compare the lengths of the bars, so the axis of a bar chart starts at zero.
+- [Bar chart](https://kindofui.suryapratik.dev/patterns/barchart) (also called bar graph, column chart, clustered bar chart, grouped bar chart): A bar chart shows which value is larger.
+- [Line chart](https://kindofui.suryapratik.dev/patterns/linechart) (also called line graph): A line chart shows how values change over time.
+- [Stacked bar chart](https://kindofui.suryapratik.dev/patterns/stackedbar) (also called stacked column chart): A stacked bar shows what is in a total.
+- [Pie chart](https://kindofui.suryapratik.dev/patterns/piechart): A pie shows the parts of one whole.
+- [Scatter plot](https://kindofui.suryapratik.dev/patterns/scatter) (also called scatter chart, bubble chart): A scatter plot shows if two values go together.
+- [Histogram](https://kindofui.suryapratik.dev/patterns/histogram) (also called histogram chart): A histogram shows how values are spread.
+- [Sparkline](https://kindofui.suryapratik.dev/patterns/sparkline): A sparkline is a very small line without axes.
+- [Bullet chart](https://kindofui.suryapratik.dev/patterns/bulletchart) (also called bullet graph): A bullet chart shows how far a value is from its target.
+- [Heat map](https://kindofui.suryapratik.dev/patterns/heatmap) (also called heatmap): A heat map shows where the large values are, such as the busy hours of a week.
+- [Small multiples](https://kindofui.suryapratik.dev/patterns/smallmultiples) (also called trellis chart, panel chart): Small multiples show many series as many small charts.
+- [Box plot](https://kindofui.suryapratik.dev/patterns/boxplot) (also called box and whisker chart): Compares groups by their middle value and by their spread.
+- [Funnel chart](https://kindofui.suryapratik.dev/patterns/funnel) (also called conversion funnel): Shows how many people go on at each step of a task, and where they stop.
+- [Waterfall chart](https://kindofui.suryapratik.dev/patterns/waterfall) (also called bridge chart): Shows which gains and losses turn one total into the next one.
+- [Treemap](https://kindofui.suryapratik.dev/patterns/treemap) (also called treemap chart): Fills one area with boxes.
+- [Gantt chart](https://kindofui.suryapratik.dev/patterns/gantt): Shows when each task runs, how long it takes and what it waits for.
+- [Candlestick chart](https://kindofui.suryapratik.dev/patterns/candlestick) (also called stock chart, OHLC chart): Shows four prices for each day: the first, the last, the highest and the lowest.
+- [Slope chart](https://kindofui.suryapratik.dev/patterns/slopechart) (also called slope graph): Connects two values of each item with one line: before and after.
+- [Forecast with a range](https://kindofui.suryapratik.dev/patterns/forecast) (also called fan chart, prediction interval): Shows what happened, and then a range of what can happen.
+- [Two measures, one time line](https://kindofui.suryapratik.dev/patterns/twoaxes) (also called dual-axis chart, secondary axis, indexed chart): Two scales in one chart can make almost any two lines meet.
+- [Chart with a table view](https://kindofui.suryapratik.dev/patterns/charttable) (also called accessible chart): One set of numbers in three forms: a sentence that says the main point, a chart for the shape and a table for the exact values.
+- [Fitts's law](https://kindofui.suryapratik.dev/patterns/fitts): The bigger and closer a target is, the faster people can hit it.
+- [Hick's law](https://kindofui.suryapratik.dev/patterns/hick): The more choices people see at once, the longer they can take to decide.
+- [Choice overload](https://kindofui.suryapratik.dev/patterns/choiceoverload) (also called overchoice): A very long list of options can make people less sure, or make them leave.
+- [Jakob's law](https://kindofui.suryapratik.dev/patterns/jakob): People spend most of their time on other sites, so they expect yours to work the same way.
+- [Miller's law (chunking)](https://kindofui.suryapratik.dev/patterns/miller): Short-term memory holds only a handful of items.
+- [Cognitive load](https://kindofui.suryapratik.dev/patterns/cogload) (also called cognitive load theory): People can hold and process only a little at a time.
+- [Serial position effect](https://kindofui.suryapratik.dev/patterns/serialpos) (also called primacy and recency effects): People remember the first and the last items of a list better than the items in the middle.
+- [Gestalt principles](https://kindofui.suryapratik.dev/patterns/gestalt): The eye groups things by closeness, by similar looks and by shared containers.
+- [Von Restorff effect](https://kindofui.suryapratik.dev/patterns/vonrestorff): The item that looks different from the rest is the one people remember and notice first.
+- [Tesler's law](https://kindofui.suryapratik.dev/patterns/tesler): Every task has some complexity that nobody can remove.
+- [Postel's law](https://kindofui.suryapratik.dev/patterns/postel) (also called robustness principle): Accept input in the many forms that people type it.
+- [Doherty threshold](https://kindofui.suryapratik.dev/patterns/doherty): People stay engaged when the system answers in well under a second.
+- [Goal-gradient effect](https://kindofui.suryapratik.dev/patterns/goalgradient) (also called goal-gradient hypothesis): People try harder as they come closer to a reward.
+- [Zeigarnik effect](https://kindofui.suryapratik.dev/patterns/zeigarnik): The claim is that people remember unfinished tasks better than finished ones.
+- [Peak-end rule](https://kindofui.suryapratik.dev/patterns/peakend) (also called peak-end effect): People judge an experience mostly by its strongest moment and by how it ends.
+- [Parkinson's law](https://kindofui.suryapratik.dev/patterns/parkinson) (also called Parkinson's first law): Work grows to fill the time that people have for it.
+- [Aesthetic-usability effect](https://kindofui.suryapratik.dev/patterns/aesthetic): People think good-looking designs are easier to use.
+- [Nielsen's 10 heuristics](https://kindofui.suryapratik.dev/patterns/nielsen): These are Jakob Nielsen's ten rules of thumb for usable interfaces.
+- [Accessibility-first (WCAG)](https://kindofui.suryapratik.dev/patterns/a11y): Design so that everyone can use it, including people with low vision, motor issues or screen readers.
+- [WCAG POUR principles](https://kindofui.suryapratik.dev/patterns/pour): The Web Content Accessibility Guidelines (WCAG) rest on four principles.
+- [Color-blind safe design](https://kindofui.suryapratik.dev/patterns/colorblind): About 1 in 12 men of Northern European descent has red-green color blindness.
+- [Visible focus states](https://kindofui.suryapratik.dev/patterns/focus): Keyboard users need to see where they are.
+- [Focus after actions](https://kindofui.suryapratik.dev/patterns/focusafter): After a delete, a closed dialog or a new view, put keyboard focus in a sensible place.
+- [Semantic HTML & ARIA](https://kindofui.suryapratik.dev/patterns/aria): Use real buttons, labels and alt text so screen readers can announce what things are.
+- [Reduced motion](https://kindofui.suryapratik.dev/patterns/reducedmotion): Some people get dizzy or sick from movement.
+- [Easing curves](https://kindofui.suryapratik.dev/patterns/easing): Easing controls how motion gets faster and slower.
+- [Page transitions](https://kindofui.suryapratik.dev/patterns/transitions): Motion between screens shows where you came from and where you went.
+- [Mobile-first & responsive](https://kindofui.suryapratik.dev/patterns/responsive): Design for the smallest screen first.
+- [Design systems](https://kindofui.suryapratik.dev/patterns/designsystem): A design system is a shared library of tokens (colors, type, spacing) and components.
+- [Atomic design](https://kindofui.suryapratik.dev/patterns/atomic): Build UIs from the smallest parts upward.
+- [Human-centered design process](https://kindofui.suryapratik.dev/patterns/hcd): Start from real users, not assumptions.
+- [HCI: Human-Computer Interaction](https://kindofui.suryapratik.dev/patterns/hci): HCI studies how people perceive, think and act when they use computers.
+- [User persona](https://kindofui.suryapratik.dev/patterns/persona): A persona is a short profile of a typical user, with goals, frustrations and context.
+- [Customer journey map](https://kindofui.suryapratik.dev/patterns/journey): A journey map shows the stages a person goes through.
+- [Card sorting](https://kindofui.suryapratik.dev/patterns/cardsort): Users sort topics into groups that make sense to them.
+- [Information architecture (sitemap)](https://kindofui.suryapratik.dev/patterns/ia): A sitemap shows every page and the group it belongs to.
+- [Wireframe vs mockup vs prototype](https://kindofui.suryapratik.dev/patterns/fidelity): These are three levels of detail.
+- [A/B testing](https://kindofui.suryapratik.dev/patterns/abtest) (also called split testing): Show two versions to similar groups of real users.
+- [Design tokens](https://kindofui.suryapratik.dev/patterns/tokens): Design tokens are values with names, for color, radius, type and spacing.
 
 ## Buttons and actions, no demo
 
-- **Icon button** (also called icon-only button): A button that shows only an icon, such as a heart or a bin. Closest demo: [Button](https://kindofui.vercel.app/patterns/button). Source: Material and Android, Carbon.
-- **Toggle button**: A button that stays on after one press and goes off after the next press. Closest demo: [Button](https://kindofui.vercel.app/patterns/button). Source: W3C, MDN, Microsoft, Wikipedia.
-- **Button group**: A row of related buttons that people see as one set. Closest demo: [Split button](https://kindofui.vercel.app/patterns/splitbtn). Source: Material and Android, US government.
-- **Cycle button**: A button that moves to the next value in a short list each time people press it. Closest demo: [Button](https://kindofui.vercel.app/patterns/button). Source: Wikipedia.
-- **Submit button**: The button that sends a form. Closest demo: [Button](https://kindofui.vercel.app/patterns/button). Source: MDN.
-- **Copy button**: A button that puts a text or a code on the clipboard. Closest demo: [Button](https://kindofui.vercel.app/patterns/button). Source: UK government.
-- **Close button**: A button that closes a window, a panel or a message. Closest demo: [Backdrop (scrim)](https://kindofui.vercel.app/patterns/scrim). Source: Australian state governments.
-- **Share icon**: A button that sends the page or the item to another person or app. Closest demo: [Dropdown menu](https://kindofui.vercel.app/patterns/dropdown). Source: Wikipedia.
-- **Like button**: A button that shows that people like a post, often with a count. Closest demo: [Button](https://kindofui.vercel.app/patterns/button). Source: Wikipedia.
-- **Command link** (also called compound button): A large button with a main label and a line that explains it. Closest demo: [Button](https://kindofui.vercel.app/patterns/button). Source: Microsoft.
-- **Action link**: A link that stands out because it starts the main task of the page. Closest demo: [Link](https://kindofui.vercel.app/patterns/link). Source: UK government.
-- **Undo** (also called undo and redo): A command that takes back the last change. Closest demo: [Modals & toasts](https://kindofui.vercel.app/patterns/modal). Source: Apple, Wikipedia.
-- **Exit this page** (also called quick exit, hide this page): A button that leaves a sensitive page fast and opens a harmless one. Closest demo: [Microinteractions](https://kindofui.vercel.app/patterns/micro). Source: UK government, Australian state governments.
-- **Add another**: A button that adds one more copy of the same fields to a form. Closest demo: [Button](https://kindofui.vercel.app/patterns/button). Source: UK government.
-- **Sort**: A control that changes the order of a list, such as newest first or lowest price. Closest demo: [Sortable data table](https://kindofui.vercel.app/patterns/datatable). Source: US government.
-- **Destructive button** (also called danger button): A button for an action that removes something or cannot be undone, often in red. Closest demo: [Approve before the AI acts](https://kindofui.vercel.app/patterns/approve). Source: Apple, Carbon.
+- **Icon button** (also called icon-only button): A button that shows only an icon, such as a heart or a bin. Closest demo: [Button](https://kindofui.suryapratik.dev/patterns/button). Source: Material and Android, Carbon.
+- **Toggle button**: A button that stays on after one press and goes off after the next press. Closest demo: [Button](https://kindofui.suryapratik.dev/patterns/button). Source: W3C, MDN, Microsoft, Wikipedia.
+- **Button group**: A row of related buttons that people see as one set. Closest demo: [Split button](https://kindofui.suryapratik.dev/patterns/splitbtn). Source: Material and Android, US government.
+- **Cycle button**: A button that moves to the next value in a short list each time people press it. Closest demo: [Button](https://kindofui.suryapratik.dev/patterns/button). Source: Wikipedia.
+- **Submit button**: The button that sends a form. Closest demo: [Button](https://kindofui.suryapratik.dev/patterns/button). Source: MDN.
+- **Copy button**: A button that puts a text or a code on the clipboard. Closest demo: [Button](https://kindofui.suryapratik.dev/patterns/button). Source: UK government.
+- **Close button**: A button that closes a window, a panel or a message. Closest demo: [Backdrop (scrim)](https://kindofui.suryapratik.dev/patterns/scrim). Source: Australian state governments.
+- **Share icon**: A button that sends the page or the item to another person or app. Closest demo: [Dropdown menu](https://kindofui.suryapratik.dev/patterns/dropdown). Source: Wikipedia.
+- **Like button**: A button that shows that people like a post, often with a count. Closest demo: [Button](https://kindofui.suryapratik.dev/patterns/button). Source: Wikipedia.
+- **Command link** (also called compound button): A large button with a main label and a line that explains it. Closest demo: [Button](https://kindofui.suryapratik.dev/patterns/button). Source: Microsoft.
+- **Action link**: A link that stands out because it starts the main task of the page. Closest demo: [Link](https://kindofui.suryapratik.dev/patterns/link). Source: UK government.
+- **Undo** (also called undo and redo): A command that takes back the last change. Closest demo: [Modals & toasts](https://kindofui.suryapratik.dev/patterns/modal). Source: Apple, Wikipedia.
+- **Exit this page** (also called quick exit, hide this page): A button that leaves a sensitive page fast and opens a harmless one. Closest demo: [Microinteractions](https://kindofui.suryapratik.dev/patterns/micro). Source: UK government, Australian state governments.
+- **Add another**: A button that adds one more copy of the same fields to a form. Closest demo: [Button](https://kindofui.suryapratik.dev/patterns/button). Source: UK government.
+- **Sort**: A control that changes the order of a list, such as newest first or lowest price. Closest demo: [Sortable data table](https://kindofui.suryapratik.dev/patterns/datatable). Source: US government.
+- **Destructive button** (also called danger button): A button for an action that removes something or cannot be undone, often in red. Closest demo: [Approve before the AI acts](https://kindofui.suryapratik.dev/patterns/approve). Source: Apple, Carbon.
 
 ## Forms and input, no demo
 
-- **Multi-select** (also called multiselect dropdown): A field that lets people choose more than one value from a list. Closest demo: [Checkbox](https://kindofui.vercel.app/patterns/checkbox). Source: UK government, Carbon.
-- **Listbox**: A list of options that stays open, from which people choose one or more. Closest demo: [Select](https://kindofui.vercel.app/patterns/select). Source: W3C, Microsoft, Wikipedia.
-- **Rich text editor** (also called WYSIWYG, rich edit box): A text box with controls for bold text, lists, links and other formatting. Closest demo: [Selection toolbar](https://kindofui.vercel.app/patterns/bubblemenu). Source: Wikipedia, Microsoft.
-- **Search field** (also called search box, search bar, search input, search): A text box in which people type words to find something. Closest demo: [Text input](https://kindofui.vercel.app/patterns/textinput). Source: Apple, W3C, Microsoft, Wikipedia, Material and Android, Carbon.
-- **Voice search**: A search that people start with spoken words. Closest demo: [Voice & multimodal input](https://kindofui.vercel.app/patterns/voice). Source: Wikipedia.
-- **Reverse image search**: A search that starts from a picture instead of words. Closest demo: [Search-first navigation](https://kindofui.vercel.app/patterns/searchfirst). Source: Wikipedia.
-- **Date range picker**: A control in which people choose a start date and an end date. Closest demo: [Date picker](https://kindofui.vercel.app/patterns/datepicker). Source: US government.
-- **Date input** (also called memorable date): Separate boxes for the day, the month and the year of a date that people know. Closest demo: [Date picker](https://kindofui.vercel.app/patterns/datepicker). Source: MDN, UK government, Australian state governments, Canadian government, US government.
-- **Color picker** (also called color input): A control in which people choose a color from a field, a slider or a code. Closest demo: [Range slider](https://kindofui.vercel.app/patterns/rangeslider). Source: Microsoft, Wikipedia, MDN.
-- **Color well**: A small box that shows the current color and opens a color picker. Closest demo: [Range slider](https://kindofui.vercel.app/patterns/rangeslider). Source: Apple.
-- **Image well**: A box that shows an image and lets people replace it. Closest demo: [File upload](https://kindofui.vercel.app/patterns/fileupload). Source: Apple.
-- **Input mask**: A field that adds spaces, dashes or slashes while people type a number in a fixed format. Closest demo: [Text input](https://kindofui.vercel.app/patterns/textinput). Source: US government, Wikipedia.
-- **Input prefix and suffix** (also called input group): A fixed sign before or after the text in a field, such as a currency or a unit. Closest demo: [Text input](https://kindofui.vercel.app/patterns/textinput). Source: US government, a component library.
-- **Hint text** (also called helper text, supporting text): A short text near a field that helps people give the right answer. Closest demo: [Text input](https://kindofui.vercel.app/patterns/textinput). Source: UK government, Carbon, Material and Android.
-- **Placeholder text**: Light text in an empty field that goes away when people type. Closest demo: [Text input](https://kindofui.vercel.app/patterns/textinput). Source: MDN, W3C.
-- **Character count**: A text that shows how many characters people can still type. Closest demo: [Textarea](https://kindofui.vercel.app/patterns/textarea). Source: UK government, US government.
-- **Fieldset**: A group of related fields in a form, with one title for the group. Closest demo: [Form layout](https://kindofui.vercel.app/patterns/formlayout). Source: MDN, UK government, Canadian government.
-- **Label**: The text that names a field or a control. Closest demo: [Label placement](https://kindofui.vercel.app/patterns/labels). Source: MDN, W3C, Apple, Microsoft, UK government.
-- **Required field** (also called required, required state): A field that people must fill in before they can send the form. Closest demo: [Form layout](https://kindofui.vercel.app/patterns/formlayout). Source: W3C, MDN, Carbon, Material and Android.
-- **Form**: A group of fields that people fill in and send. Closest demo: [Form layout](https://kindofui.vercel.app/patterns/formlayout). Source: MDN, W3C, Microsoft, US government, Australian state governments.
-- **Error message** (also called error text): A text that says what went wrong and how to correct it. Closest demo: [Inline form validation](https://kindofui.vercel.app/patterns/validation). Source: UK government, Canadian government, Wikipedia, Carbon.
-- **Digit entry view** (also called digit entry): A full screen that asks for a short code, such as a PIN. Closest demo: [Text input](https://kindofui.vercel.app/patterns/textinput). Source: Apple.
-- **Virtual keyboard** (also called on-screen keyboard): A keyboard that shows on the screen of a phone or a tablet. Closest demo: [Prompt box](https://kindofui.vercel.app/patterns/promptbox). Source: Apple, Wikipedia.
-- **CAPTCHA**: A test that checks that the visitor is a person and not a program. Closest demo: [Login & OTP verification](https://kindofui.vercel.app/patterns/auth). Source: W3C.
-- **Signature**: A field in which people sign with a finger, a pen or a mouse. Closest demo: [Prompt box](https://kindofui.vercel.app/patterns/promptbox). Source: Canadian government, MDN, Wikipedia.
-- **Inking control**: An area in which people write or draw with a pen or a finger. Closest demo: [Prompt box](https://kindofui.vercel.app/patterns/promptbox). Source: Microsoft.
-- **Autofill**: A browser function that fills a form with saved details, such as a name and an address. Closest demo: [Autocomplete](https://kindofui.vercel.app/patterns/autocomplete). Source: Wikipedia.
-- **Autosave**: A function that saves the work of people while they do it. Closest demo: [Inline message vs toast](https://kindofui.vercel.app/patterns/inlinestatus). Source: US government, Wikipedia.
-- **Likert scale**: A row of answers from strongly disagree to strongly agree. Closest demo: [Radio buttons](https://kindofui.vercel.app/patterns/radio). Source: Wikipedia.
-- **Quiz**: A set of questions with answers that the page checks. Closest demo: [Suggested prompts](https://kindofui.vercel.app/patterns/suggestions). Source: European Commission.
-- **Mutually exclusive option**: An option, such as None of these, that clears all the other options. Closest demo: [Radio buttons](https://kindofui.vercel.app/patterns/radio). Source: UK government.
-- **Address input**: A field that finds a full address from a few words or a postcode. Closest demo: [Form layout](https://kindofui.vercel.app/patterns/formlayout). Source: UK government.
-- **Form field** (also called field, input field): A label, a control and its help text that belong together. Closest demo: [Form layout](https://kindofui.vercel.app/patterns/formlayout). Source: Microsoft, Material and Android, Carbon, Apple.
-- **Swatch picker** (also called color swatch): A small set of color squares from which people choose one. Closest demo: [Radio buttons](https://kindofui.vercel.app/patterns/radio). Source: Microsoft.
-- **Email field** (also called email input): A text field for an email address, for which phones show a keyboard with the @ sign. Closest demo: [Text input](https://kindofui.vercel.app/patterns/textinput). Source: MDN.
-- **Phone number field** (also called tel): A text field for a phone number, for which phones show large number keys. Closest demo: [Text input](https://kindofui.vercel.app/patterns/textinput). Source: MDN.
-- **Web address field** (also called URL input): A text field for the address of a web page. Closest demo: [Text input](https://kindofui.vercel.app/patterns/textinput). Source: MDN.
-- **Date and time field** (also called datetime-local): One field for a day and a time on that day. Closest demo: [Date picker](https://kindofui.vercel.app/patterns/datepicker). Source: MDN.
-- **Month field** (also called month input): A field for a month and a year, without a day. Closest demo: [Date picker](https://kindofui.vercel.app/patterns/datepicker). Source: MDN.
-- **Week field** (also called week input): A field for one week of a year. Closest demo: [Date picker](https://kindofui.vercel.app/patterns/datepicker). Source: MDN.
-- **Reset button**: A button that sets all the fields of a form back to their first values. Closest demo: [Button](https://kindofui.vercel.app/patterns/button). Source: MDN.
-- **Image button**: A picture that sends a form when people press it. Closest demo: [Button](https://kindofui.vercel.app/patterns/button). Source: MDN.
-- **Output**: The place where a page shows the result of a calculation or an action. Closest demo: [Number stepper](https://kindofui.vercel.app/patterns/numstep). Source: MDN.
-- **Location button** (also called geolocation): A button with which people share where they are with the page. Closest demo: [Button](https://kindofui.vercel.app/patterns/button). Source: MDN.
-- **Toggle group** (also called toggle button group): A set of buttons that stay pressed, of which people turn on one or more. Closest demo: [Tabs & segmented control](https://kindofui.vercel.app/patterns/tabs). Source: Material and Android, a component library.
-- **Questionnaire**: Several questions that people answer one after the other. Closest demo: [Stepper / wizard](https://kindofui.vercel.app/patterns/stepper). Source: a component library.
+- **Multi-select** (also called multiselect dropdown): A field that lets people choose more than one value from a list. Closest demo: [Checkbox](https://kindofui.suryapratik.dev/patterns/checkbox). Source: UK government, Carbon.
+- **Listbox**: A list of options that stays open, from which people choose one or more. Closest demo: [Select](https://kindofui.suryapratik.dev/patterns/select). Source: W3C, Microsoft, Wikipedia.
+- **Rich text editor** (also called WYSIWYG, rich edit box): A text box with controls for bold text, lists, links and other formatting. Closest demo: [Selection toolbar](https://kindofui.suryapratik.dev/patterns/bubblemenu). Source: Wikipedia, Microsoft.
+- **Search field** (also called search box, search bar, search input, search): A text box in which people type words to find something. Closest demo: [Text input](https://kindofui.suryapratik.dev/patterns/textinput). Source: Apple, W3C, Microsoft, Wikipedia, Material and Android, Carbon.
+- **Voice search**: A search that people start with spoken words. Closest demo: [Voice & multimodal input](https://kindofui.suryapratik.dev/patterns/voice). Source: Wikipedia.
+- **Reverse image search**: A search that starts from a picture instead of words. Closest demo: [Search-first navigation](https://kindofui.suryapratik.dev/patterns/searchfirst). Source: Wikipedia.
+- **Date range picker**: A control in which people choose a start date and an end date. Closest demo: [Date picker](https://kindofui.suryapratik.dev/patterns/datepicker). Source: US government.
+- **Date input** (also called memorable date): Separate boxes for the day, the month and the year of a date that people know. Closest demo: [Date picker](https://kindofui.suryapratik.dev/patterns/datepicker). Source: MDN, UK government, Australian state governments, Canadian government, US government.
+- **Color picker** (also called color input): A control in which people choose a color from a field, a slider or a code. Closest demo: [Range slider](https://kindofui.suryapratik.dev/patterns/rangeslider). Source: Microsoft, Wikipedia, MDN.
+- **Color well**: A small box that shows the current color and opens a color picker. Closest demo: [Range slider](https://kindofui.suryapratik.dev/patterns/rangeslider). Source: Apple.
+- **Image well**: A box that shows an image and lets people replace it. Closest demo: [File upload](https://kindofui.suryapratik.dev/patterns/fileupload). Source: Apple.
+- **Input mask**: A field that adds spaces, dashes or slashes while people type a number in a fixed format. Closest demo: [Text input](https://kindofui.suryapratik.dev/patterns/textinput). Source: US government, Wikipedia.
+- **Input prefix and suffix** (also called input group): A fixed sign before or after the text in a field, such as a currency or a unit. Closest demo: [Text input](https://kindofui.suryapratik.dev/patterns/textinput). Source: US government, a component library.
+- **Hint text** (also called helper text, supporting text): A short text near a field that helps people give the right answer. Closest demo: [Text input](https://kindofui.suryapratik.dev/patterns/textinput). Source: UK government, Carbon, Material and Android.
+- **Placeholder text**: Light text in an empty field that goes away when people type. Closest demo: [Text input](https://kindofui.suryapratik.dev/patterns/textinput). Source: MDN, W3C.
+- **Character count**: A text that shows how many characters people can still type. Closest demo: [Textarea](https://kindofui.suryapratik.dev/patterns/textarea). Source: UK government, US government.
+- **Fieldset**: A group of related fields in a form, with one title for the group. Closest demo: [Form layout](https://kindofui.suryapratik.dev/patterns/formlayout). Source: MDN, UK government, Canadian government.
+- **Label**: The text that names a field or a control. Closest demo: [Label placement](https://kindofui.suryapratik.dev/patterns/labels). Source: MDN, W3C, Apple, Microsoft, UK government.
+- **Required field** (also called required, required state): A field that people must fill in before they can send the form. Closest demo: [Form layout](https://kindofui.suryapratik.dev/patterns/formlayout). Source: W3C, MDN, Carbon, Material and Android.
+- **Form**: A group of fields that people fill in and send. Closest demo: [Form layout](https://kindofui.suryapratik.dev/patterns/formlayout). Source: MDN, W3C, Microsoft, US government, Australian state governments.
+- **Error message** (also called error text): A text that says what went wrong and how to correct it. Closest demo: [Inline form validation](https://kindofui.suryapratik.dev/patterns/validation). Source: UK government, Canadian government, Wikipedia, Carbon.
+- **Digit entry view** (also called digit entry): A full screen that asks for a short code, such as a PIN. Closest demo: [Text input](https://kindofui.suryapratik.dev/patterns/textinput). Source: Apple.
+- **Virtual keyboard** (also called on-screen keyboard): A keyboard that shows on the screen of a phone or a tablet. Closest demo: [Prompt box](https://kindofui.suryapratik.dev/patterns/promptbox). Source: Apple, Wikipedia.
+- **CAPTCHA**: A test that checks that the visitor is a person and not a program. Closest demo: [Login & OTP verification](https://kindofui.suryapratik.dev/patterns/auth). Source: W3C.
+- **Signature**: A field in which people sign with a finger, a pen or a mouse. Closest demo: [Prompt box](https://kindofui.suryapratik.dev/patterns/promptbox). Source: Canadian government, MDN, Wikipedia.
+- **Inking control**: An area in which people write or draw with a pen or a finger. Closest demo: [Prompt box](https://kindofui.suryapratik.dev/patterns/promptbox). Source: Microsoft.
+- **Autofill**: A browser function that fills a form with saved details, such as a name and an address. Closest demo: [Autocomplete](https://kindofui.suryapratik.dev/patterns/autocomplete). Source: Wikipedia.
+- **Autosave**: A function that saves the work of people while they do it. Closest demo: [Inline message vs toast](https://kindofui.suryapratik.dev/patterns/inlinestatus). Source: US government, Wikipedia.
+- **Likert scale**: A row of answers from strongly disagree to strongly agree. Closest demo: [Radio buttons](https://kindofui.suryapratik.dev/patterns/radio). Source: Wikipedia.
+- **Quiz**: A set of questions with answers that the page checks. Closest demo: [Suggested prompts](https://kindofui.suryapratik.dev/patterns/suggestions). Source: European Commission.
+- **Mutually exclusive option**: An option, such as None of these, that clears all the other options. Closest demo: [Radio buttons](https://kindofui.suryapratik.dev/patterns/radio). Source: UK government.
+- **Address input**: A field that finds a full address from a few words or a postcode. Closest demo: [Form layout](https://kindofui.suryapratik.dev/patterns/formlayout). Source: UK government.
+- **Form field** (also called field, input field): A label, a control and its help text that belong together. Closest demo: [Form layout](https://kindofui.suryapratik.dev/patterns/formlayout). Source: Microsoft, Material and Android, Carbon, Apple.
+- **Swatch picker** (also called color swatch): A small set of color squares from which people choose one. Closest demo: [Radio buttons](https://kindofui.suryapratik.dev/patterns/radio). Source: Microsoft.
+- **Email field** (also called email input): A text field for an email address, for which phones show a keyboard with the @ sign. Closest demo: [Text input](https://kindofui.suryapratik.dev/patterns/textinput). Source: MDN.
+- **Phone number field** (also called tel): A text field for a phone number, for which phones show large number keys. Closest demo: [Text input](https://kindofui.suryapratik.dev/patterns/textinput). Source: MDN.
+- **Web address field** (also called URL input): A text field for the address of a web page. Closest demo: [Text input](https://kindofui.suryapratik.dev/patterns/textinput). Source: MDN.
+- **Date and time field** (also called datetime-local): One field for a day and a time on that day. Closest demo: [Date picker](https://kindofui.suryapratik.dev/patterns/datepicker). Source: MDN.
+- **Month field** (also called month input): A field for a month and a year, without a day. Closest demo: [Date picker](https://kindofui.suryapratik.dev/patterns/datepicker). Source: MDN.
+- **Week field** (also called week input): A field for one week of a year. Closest demo: [Date picker](https://kindofui.suryapratik.dev/patterns/datepicker). Source: MDN.
+- **Reset button**: A button that sets all the fields of a form back to their first values. Closest demo: [Button](https://kindofui.suryapratik.dev/patterns/button). Source: MDN.
+- **Image button**: A picture that sends a form when people press it. Closest demo: [Button](https://kindofui.suryapratik.dev/patterns/button). Source: MDN.
+- **Output**: The place where a page shows the result of a calculation or an action. Closest demo: [Number stepper](https://kindofui.suryapratik.dev/patterns/numstep). Source: MDN.
+- **Location button** (also called geolocation): A button with which people share where they are with the page. Closest demo: [Button](https://kindofui.suryapratik.dev/patterns/button). Source: MDN.
+- **Toggle group** (also called toggle button group): A set of buttons that stay pressed, of which people turn on one or more. Closest demo: [Tabs & segmented control](https://kindofui.suryapratik.dev/patterns/tabs). Source: Material and Android, a component library.
+- **Questionnaire**: Several questions that people answer one after the other. Closest demo: [Stepper / wizard](https://kindofui.suryapratik.dev/patterns/stepper). Source: a component library.
 
 ## Menus and commands, no demo
 
-- **Menu bar**: A row of menus at the top of an app or a screen, such as File, Edit and View. Closest demo: [Dropdown menu](https://kindofui.vercel.app/patterns/dropdown). Source: W3C, Apple, Microsoft, Wikipedia.
-- **Kebab menu** (also called kebab button, overflow menu): A button with three dots, one above the other, that opens a menu with more commands. Closest demo: [Dropdown menu](https://kindofui.vercel.app/patterns/dropdown). Source: Wikipedia, Carbon.
-- **Edit menu**: A menu with commands for selected text, such as Cut, Copy and Paste. Closest demo: [Selection toolbar](https://kindofui.vercel.app/patterns/bubblemenu). Source: Apple, Wikipedia.
-- **Submenu**: A menu that opens from an item in another menu. Closest demo: [Mega menu](https://kindofui.vercel.app/patterns/mega). Source: W3C.
-- **Pie menu** (also called radial menu): A round menu with the options around the pointer. Closest demo: [Floating action button (speed dial)](https://kindofui.vercel.app/patterns/fab). Source: Wikipedia.
-- **Command bar**: A bar with the main commands of a page and a button for more commands. Closest demo: [Toolbar](https://kindofui.vercel.app/patterns/toolbar). Source: Microsoft.
-- **Bottom app bar** (also called docked toolbar): A bar at the bottom of a phone screen with the actions for this screen. Closest demo: [Toolbar](https://kindofui.vercel.app/patterns/toolbar). Source: Material and Android.
-- **Ribbon**: A wide toolbar with tabs. Each tab holds groups of commands. Closest demo: [Toolbar](https://kindofui.vercel.app/patterns/toolbar). Source: Wikipedia.
-- **Palette window** (also called utility window): A small window with tools that stays on top of the main window. Closest demo: [Toolbar](https://kindofui.vercel.app/patterns/toolbar). Source: Wikipedia.
-- **Inspector window**: A panel that shows the properties of the selected item, and lets people change them. Closest demo: [Settings page](https://kindofui.vercel.app/patterns/settings). Source: Wikipedia.
-- **Home Screen quick actions**: A short menu that opens when people hold an app icon. Closest demo: [Context menu](https://kindofui.vercel.app/patterns/contextmenu). Source: Apple.
-- **App Shortcut**: A key function of an app that people can start from search, by voice or from a button. Closest demo: [Command palette](https://kindofui.vercel.app/patterns/cmdk). Source: Apple.
-- **Dock menu**: A menu that opens from an app icon in the dock. Closest demo: [Dock](https://kindofui.vercel.app/patterns/dock). Source: Apple.
-- **Share sheet** (also called activity view): A panel with the apps and the actions to which people can send an item. Closest demo: [Bottom sheet](https://kindofui.vercel.app/patterns/bottomsheet). Source: Apple.
-- **Keyboard shortcut**: A set of keys that starts a command without the mouse. Closest demo: [Command palette](https://kindofui.vercel.app/patterns/cmdk). Source: W3C, Wikipedia.
-- **Keyboard mnemonic** (also called access key): A letter in a label that people press on the keyboard to use that control. Closest demo: [Command palette](https://kindofui.vercel.app/patterns/cmdk). Source: Wikipedia.
+- **Menu bar**: A row of menus at the top of an app or a screen, such as File, Edit and View. Closest demo: [Dropdown menu](https://kindofui.suryapratik.dev/patterns/dropdown). Source: W3C, Apple, Microsoft, Wikipedia.
+- **Kebab menu** (also called kebab button, overflow menu): A button with three dots, one above the other, that opens a menu with more commands. Closest demo: [Dropdown menu](https://kindofui.suryapratik.dev/patterns/dropdown). Source: Wikipedia, Carbon.
+- **Edit menu**: A menu with commands for selected text, such as Cut, Copy and Paste. Closest demo: [Selection toolbar](https://kindofui.suryapratik.dev/patterns/bubblemenu). Source: Apple, Wikipedia.
+- **Submenu**: A menu that opens from an item in another menu. Closest demo: [Mega menu](https://kindofui.suryapratik.dev/patterns/mega). Source: W3C.
+- **Pie menu** (also called radial menu): A round menu with the options around the pointer. Closest demo: [Floating action button (speed dial)](https://kindofui.suryapratik.dev/patterns/fab). Source: Wikipedia.
+- **Command bar**: A bar with the main commands of a page and a button for more commands. Closest demo: [Toolbar](https://kindofui.suryapratik.dev/patterns/toolbar). Source: Microsoft.
+- **Bottom app bar** (also called docked toolbar): A bar at the bottom of a phone screen with the actions for this screen. Closest demo: [Toolbar](https://kindofui.suryapratik.dev/patterns/toolbar). Source: Material and Android.
+- **Ribbon**: A wide toolbar with tabs. Each tab holds groups of commands. Closest demo: [Toolbar](https://kindofui.suryapratik.dev/patterns/toolbar). Source: Wikipedia.
+- **Palette window** (also called utility window): A small window with tools that stays on top of the main window. Closest demo: [Toolbar](https://kindofui.suryapratik.dev/patterns/toolbar). Source: Wikipedia.
+- **Inspector window**: A panel that shows the properties of the selected item, and lets people change them. Closest demo: [Settings page](https://kindofui.suryapratik.dev/patterns/settings). Source: Wikipedia.
+- **Home Screen quick actions**: A short menu that opens when people hold an app icon. Closest demo: [Context menu](https://kindofui.suryapratik.dev/patterns/contextmenu). Source: Apple.
+- **App Shortcut**: A key function of an app that people can start from search, by voice or from a button. Closest demo: [Command palette](https://kindofui.suryapratik.dev/patterns/cmdk). Source: Apple.
+- **Dock menu**: A menu that opens from an app icon in the dock. Closest demo: [Dock](https://kindofui.suryapratik.dev/patterns/dock). Source: Apple.
+- **Share sheet** (also called activity view): A panel with the apps and the actions to which people can send an item. Closest demo: [Bottom sheet](https://kindofui.suryapratik.dev/patterns/bottomsheet). Source: Apple.
+- **Keyboard shortcut**: A set of keys that starts a command without the mouse. Closest demo: [Command palette](https://kindofui.suryapratik.dev/patterns/cmdk). Source: W3C, Wikipedia.
+- **Keyboard mnemonic** (also called access key): A letter in a label that people press on the keyboard to use that control. Closest demo: [Command palette](https://kindofui.suryapratik.dev/patterns/cmdk). Source: Wikipedia.
 
 ## Messages and windows, no demo
 
-- **Alert** (also called in-page alert, inline notification): A short, important message that shows on the page and does not stop the work. Closest demo: [Inline message vs toast](https://kindofui.vercel.app/patterns/inlinestatus). Source: W3C, Apple, US government, UK government, Canadian government, Carbon.
-- **Alert dialog** (also called alert dialog box, message dialog): A window that stops the work and asks for an answer to an important message. Closest demo: [Modals & toasts](https://kindofui.vercel.app/patterns/modal). Source: W3C, Wikipedia.
-- **Confirmation dialog**: A window that asks people to confirm an action before it happens. Closest demo: [Modals & toasts](https://kindofui.vercel.app/patterns/modal). Source: Wikipedia.
-- **File dialog** (also called open and save dialog): A window in which people choose a file to open, or a place to save one. Closest demo: [Modals & toasts](https://kindofui.vercel.app/patterns/modal). Source: Wikipedia.
-- **Speech bubble** (also called speech balloon, message bubble, chat bubble, bubble): A rounded shape with a tail that shows what a person says. Closest demo: [Conversational UI](https://kindofui.vercel.app/patterns/chat). Source: W3C, Wikipedia, a component library.
-- **Side sheet** (also called standard side sheet, modal side sheet): A panel at the side edge that holds extra content or controls. Closest demo: [Sidebar / drawer](https://kindofui.vercel.app/patterns/sidebar). Source: Material and Android.
-- **Sheet**: A panel over the page for one short task. Closest demo: [Bottom sheet](https://kindofui.vercel.app/patterns/bottomsheet). Source: Apple.
-- **Panel**: A box that holds one group of content or controls, in a page or above a window. Closest demo: [Modals & toasts](https://kindofui.vercel.app/patterns/modal). Source: Apple, UK government, Wikipedia.
-- **Interstitial page** (also called interstitial, interstitial webpage): A page that shows before the page that people want. Closest demo: [Full-screen sections (scroll snap)](https://kindofui.vercel.app/patterns/fullscreen). Source: Wikipedia.
-- **Interruption page** (also called interruption card): A page that stops people in a task to show important information. Closest demo: [Modals & toasts](https://kindofui.vercel.app/patterns/modal). Source: UK government.
-- **Pop-up ad**: An advertisement that opens in its own window or over the page. Closest demo: [Dark patterns](https://kindofui.vercel.app/patterns/darkpat). Source: Wikipedia.
-- **Paywall**: A block that asks for money before people can read or see the rest. Closest demo: [Pricing table](https://kindofui.vercel.app/patterns/pricing). Source: Wikipedia.
-- **Notification banner** (also called notification message): A box at the top of a page that tells people about something outside their task. Closest demo: [Banner](https://kindofui.vercel.app/patterns/banner). Source: UK government.
-- **Phase banner**: A strip that says that a service is new and still in test. Closest demo: [Banner](https://kindofui.vercel.app/patterns/banner). Source: UK government.
-- **Outage banner** (also called maintenance banner): A strip that says that a service is down, or when it will be down. Closest demo: [Banner](https://kindofui.vercel.app/patterns/banner). Source: UK government.
-- **Info bar** (also called message bar): A bar inside a window with a message and sometimes a button. It does not stop the work. Closest demo: [Inline message vs toast](https://kindofui.vercel.app/patterns/inlinestatus). Source: Microsoft, Wikipedia.
-- **Callout** (also called summary box, highlight box): A box in the text that makes an important point easy to see. Closest demo: [Inline message vs toast](https://kindofui.vercel.app/patterns/inlinestatus). Source: Australian state governments, Wikipedia, US government, European Commission.
-- **Inset text**: Text that is set apart from the other text by a line or an indent. Closest demo: [Editorial / typography-led](https://kindofui.vercel.app/patterns/editorial). Source: UK government.
-- **Warning text** (also called warning callout): A short text with a warning sign about something that can have serious results. Closest demo: [Inline message vs toast](https://kindofui.vercel.app/patterns/inlinestatus). Source: UK government.
-- **Teaching tip** (also called teaching popover): A small box that points at a control and explains it. Closest demo: [Product tour](https://kindofui.vercel.app/patterns/tour). Source: Microsoft.
-- **Balloon**: A small speech bubble that points at an item and shows a message. Closest demo: [Tooltips & popovers](https://kindofui.vercel.app/patterns/tooltip). Source: Microsoft.
-- **Infotip** (also called info label): A tooltip that describes an item in more detail than its name. Closest demo: [Tooltips & popovers](https://kindofui.vercel.app/patterns/tooltip). Source: Microsoft.
-- **Live region**: A part of the page that a screen reader announces when it changes. Closest demo: [Inline message vs toast](https://kindofui.vercel.app/patterns/inlinestatus). Source: W3C.
-- **Status message** (also called status): A message about a result or progress that people get without a move of focus. Closest demo: [Inline message vs toast](https://kindofui.vercel.app/patterns/inlinestatus). Source: W3C.
-- **Loading screen**: A full screen that shows while content loads. Closest demo: [Splash screen](https://kindofui.vercel.app/patterns/splash). Source: Wikipedia.
-- **Lock screen**: The screen that a device shows before people unlock it. Closest demo: [Full-screen sections (scroll snap)](https://kindofui.vercel.app/patterns/fullscreen). Source: Wikipedia.
-- **Snippet**: A small view with the result of a voice request or a shortcut. Closest demo: [Card layout](https://kindofui.vercel.app/patterns/cards). Source: Apple, Wikipedia.
+- **Alert** (also called in-page alert, inline notification): A short, important message that shows on the page and does not stop the work. Closest demo: [Inline message vs toast](https://kindofui.suryapratik.dev/patterns/inlinestatus). Source: W3C, Apple, US government, UK government, Canadian government, Carbon.
+- **Alert dialog** (also called alert dialog box, message dialog): A window that stops the work and asks for an answer to an important message. Closest demo: [Modals & toasts](https://kindofui.suryapratik.dev/patterns/modal). Source: W3C, Wikipedia.
+- **Confirmation dialog**: A window that asks people to confirm an action before it happens. Closest demo: [Modals & toasts](https://kindofui.suryapratik.dev/patterns/modal). Source: Wikipedia.
+- **File dialog** (also called open and save dialog): A window in which people choose a file to open, or a place to save one. Closest demo: [Modals & toasts](https://kindofui.suryapratik.dev/patterns/modal). Source: Wikipedia.
+- **Speech bubble** (also called speech balloon, message bubble, chat bubble, bubble): A rounded shape with a tail that shows what a person says. Closest demo: [Conversational UI](https://kindofui.suryapratik.dev/patterns/chat). Source: W3C, Wikipedia, a component library.
+- **Side sheet** (also called standard side sheet, modal side sheet): A panel at the side edge that holds extra content or controls. Closest demo: [Sidebar / drawer](https://kindofui.suryapratik.dev/patterns/sidebar). Source: Material and Android.
+- **Sheet**: A panel over the page for one short task. Closest demo: [Bottom sheet](https://kindofui.suryapratik.dev/patterns/bottomsheet). Source: Apple.
+- **Panel**: A box that holds one group of content or controls, in a page or above a window. Closest demo: [Modals & toasts](https://kindofui.suryapratik.dev/patterns/modal). Source: Apple, UK government, Wikipedia.
+- **Interstitial page** (also called interstitial, interstitial webpage): A page that shows before the page that people want. Closest demo: [Full-screen sections (scroll snap)](https://kindofui.suryapratik.dev/patterns/fullscreen). Source: Wikipedia.
+- **Interruption page** (also called interruption card): A page that stops people in a task to show important information. Closest demo: [Modals & toasts](https://kindofui.suryapratik.dev/patterns/modal). Source: UK government.
+- **Pop-up ad**: An advertisement that opens in its own window or over the page. Closest demo: [Dark patterns](https://kindofui.suryapratik.dev/patterns/darkpat). Source: Wikipedia.
+- **Paywall**: A block that asks for money before people can read or see the rest. Closest demo: [Pricing table](https://kindofui.suryapratik.dev/patterns/pricing). Source: Wikipedia.
+- **Notification banner** (also called notification message): A box at the top of a page that tells people about something outside their task. Closest demo: [Banner](https://kindofui.suryapratik.dev/patterns/banner). Source: UK government.
+- **Phase banner**: A strip that says that a service is new and still in test. Closest demo: [Banner](https://kindofui.suryapratik.dev/patterns/banner). Source: UK government.
+- **Outage banner** (also called maintenance banner): A strip that says that a service is down, or when it will be down. Closest demo: [Banner](https://kindofui.suryapratik.dev/patterns/banner). Source: UK government.
+- **Info bar** (also called message bar): A bar inside a window with a message and sometimes a button. It does not stop the work. Closest demo: [Inline message vs toast](https://kindofui.suryapratik.dev/patterns/inlinestatus). Source: Microsoft, Wikipedia.
+- **Callout** (also called summary box, highlight box): A box in the text that makes an important point easy to see. Closest demo: [Inline message vs toast](https://kindofui.suryapratik.dev/patterns/inlinestatus). Source: Australian state governments, Wikipedia, US government, European Commission.
+- **Inset text**: Text that is set apart from the other text by a line or an indent. Closest demo: [Editorial / typography-led](https://kindofui.suryapratik.dev/patterns/editorial). Source: UK government.
+- **Warning text** (also called warning callout): A short text with a warning sign about something that can have serious results. Closest demo: [Inline message vs toast](https://kindofui.suryapratik.dev/patterns/inlinestatus). Source: UK government.
+- **Teaching tip** (also called teaching popover): A small box that points at a control and explains it. Closest demo: [Product tour](https://kindofui.suryapratik.dev/patterns/tour). Source: Microsoft.
+- **Balloon**: A small speech bubble that points at an item and shows a message. Closest demo: [Tooltips & popovers](https://kindofui.suryapratik.dev/patterns/tooltip). Source: Microsoft.
+- **Infotip** (also called info label): A tooltip that describes an item in more detail than its name. Closest demo: [Tooltips & popovers](https://kindofui.suryapratik.dev/patterns/tooltip). Source: Microsoft.
+- **Live region**: A part of the page that a screen reader announces when it changes. Closest demo: [Inline message vs toast](https://kindofui.suryapratik.dev/patterns/inlinestatus). Source: W3C.
+- **Status message** (also called status): A message about a result or progress that people get without a move of focus. Closest demo: [Inline message vs toast](https://kindofui.suryapratik.dev/patterns/inlinestatus). Source: W3C.
+- **Loading screen**: A full screen that shows while content loads. Closest demo: [Splash screen](https://kindofui.suryapratik.dev/patterns/splash). Source: Wikipedia.
+- **Lock screen**: The screen that a device shows before people unlock it. Closest demo: [Full-screen sections (scroll snap)](https://kindofui.suryapratik.dev/patterns/fullscreen). Source: Wikipedia.
+- **Snippet**: A small view with the result of a voice request or a shortcut. Closest demo: [Card layout](https://kindofui.suryapratik.dev/patterns/cards). Source: Apple, Wikipedia.
 
 ## Navigation, no demo
 
-- **Top app bar** (also called app bar): A bar at the top of an app screen with its title and the main actions. Closest demo: [Top navbar (sticky header)](https://kindofui.vercel.app/patterns/stickynav). Source: Material and Android.
-- **Section navigation** (also called sub navigation): Links to the pages in one part of a site. Closest demo: [Sidebar / drawer](https://kindofui.vercel.app/patterns/sidebar). Source: UK government.
-- **Skip link** (also called skip to content): A hidden link that shows on the first press of Tab and jumps to the main content. Closest demo: [Link](https://kindofui.vercel.app/patterns/link). Source: UK government, Australian state governments.
-- **Back link**: A link at the top of a page that goes to the page before. Closest demo: [Link](https://kindofui.vercel.app/patterns/link). Source: UK government.
-- **Sequential navigation**: Links to the previous page and the next page of a series. Closest demo: [Infinite scroll vs pagination](https://kindofui.vercel.app/patterns/infinite). Source: UK government.
-- **Load more**: A button that adds more items to the end of a list. Closest demo: [Infinite scroll vs pagination](https://kindofui.vercel.app/patterns/infinite). Source: Wikipedia.
-- **Language selector** (also called language toggle, language navigation): A control that changes the language of the page. Closest demo: [Dropdown menu](https://kindofui.vercel.app/patterns/dropdown). Source: US government, Canadian government, UK government.
-- **Organisation switcher**: A control that changes the organisation or the account that people work in. Closest demo: [Dropdown menu](https://kindofui.vercel.app/patterns/dropdown). Source: UK government.
-- **Path control**: A line that shows the folders in which a file is. Closest demo: [Breadcrumbs](https://kindofui.vercel.app/patterns/crumbs). Source: Apple.
-- **Address bar** (also called location bar, URL bar): The field in a browser that shows the address of the page. Closest demo: [Command palette](https://kindofui.vercel.app/patterns/cmdk). Source: Wikipedia.
-- **A to Z page**: A page that lists its links in the order of the alphabet. Closest demo: [Table of contents (scroll spy)](https://kindofui.vercel.app/patterns/toc). Source: UK government.
-- **Site map**: A page that lists all the pages of a site. Closest demo: [Tree view](https://kindofui.vercel.app/patterns/treeview). Source: MDN, Wikipedia.
-- **Tag cloud** (also called word cloud): A group of words in which the more common words are larger. Closest demo: [Tag and chip](https://kindofui.vercel.app/patterns/tagchip). Source: Wikipedia.
-- **Start page**: The first page of an online service. It says what people can do and what they need. Closest demo: [Hero + sections](https://kindofui.vercel.app/patterns/hero). Source: UK government.
-- **Hub page**: A page that sends people to the pages about one subject. Closest demo: [Card layout](https://kindofui.vercel.app/patterns/cards). Source: UK government.
-- **Home page**: The main page of a site, where most visits start. Closest demo: [Hero + sections](https://kindofui.vercel.app/patterns/hero). Source: Wikipedia.
-- **Virtual desktop**: One of some screens of open windows between which people can switch. Closest demo: [Tabs & segmented control](https://kindofui.vercel.app/patterns/tabs). Source: Wikipedia.
-- **Taskbar**: A bar at the edge of the screen that shows open programs and starts new ones. Closest demo: [Dock](https://kindofui.vercel.app/patterns/dock). Source: Wikipedia.
-- **Mini-map**: A small map in a corner that shows where people are in a large area. Closest demo: [Table of contents (scroll spy)](https://kindofui.vercel.app/patterns/toc). Source: Wikipedia.
-- **Landmarks** (also called landmark regions, HTML landmarks): Named parts of a page, such as header, main and footer, to which a screen reader can jump. Closest demo: [Semantic HTML & ARIA](https://kindofui.vercel.app/patterns/aria). Source: W3C, Wikipedia.
-- **Aside** (also called complementary): A part next to the main content with related information. Closest demo: [Holy grail layout](https://kindofui.vercel.app/patterns/holygrail). Source: W3C, MDN.
+- **Top app bar** (also called app bar): A bar at the top of an app screen with its title and the main actions. Closest demo: [Top navbar (sticky header)](https://kindofui.suryapratik.dev/patterns/stickynav). Source: Material and Android.
+- **Section navigation** (also called sub navigation): Links to the pages in one part of a site. Closest demo: [Sidebar / drawer](https://kindofui.suryapratik.dev/patterns/sidebar). Source: UK government.
+- **Skip link** (also called skip to content): A hidden link that shows on the first press of Tab and jumps to the main content. Closest demo: [Link](https://kindofui.suryapratik.dev/patterns/link). Source: UK government, Australian state governments.
+- **Back link**: A link at the top of a page that goes to the page before. Closest demo: [Link](https://kindofui.suryapratik.dev/patterns/link). Source: UK government.
+- **Sequential navigation**: Links to the previous page and the next page of a series. Closest demo: [Infinite scroll vs pagination](https://kindofui.suryapratik.dev/patterns/infinite). Source: UK government.
+- **Load more**: A button that adds more items to the end of a list. Closest demo: [Infinite scroll vs pagination](https://kindofui.suryapratik.dev/patterns/infinite). Source: Wikipedia.
+- **Language selector** (also called language toggle, language navigation): A control that changes the language of the page. Closest demo: [Dropdown menu](https://kindofui.suryapratik.dev/patterns/dropdown). Source: US government, Canadian government, UK government.
+- **Organisation switcher**: A control that changes the organisation or the account that people work in. Closest demo: [Dropdown menu](https://kindofui.suryapratik.dev/patterns/dropdown). Source: UK government.
+- **Path control**: A line that shows the folders in which a file is. Closest demo: [Breadcrumbs](https://kindofui.suryapratik.dev/patterns/crumbs). Source: Apple.
+- **Address bar** (also called location bar, URL bar): The field in a browser that shows the address of the page. Closest demo: [Command palette](https://kindofui.suryapratik.dev/patterns/cmdk). Source: Wikipedia.
+- **A to Z page**: A page that lists its links in the order of the alphabet. Closest demo: [Table of contents (scroll spy)](https://kindofui.suryapratik.dev/patterns/toc). Source: UK government.
+- **Site map**: A page that lists all the pages of a site. Closest demo: [Tree view](https://kindofui.suryapratik.dev/patterns/treeview). Source: MDN, Wikipedia.
+- **Tag cloud** (also called word cloud): A group of words in which the more common words are larger. Closest demo: [Tag and chip](https://kindofui.suryapratik.dev/patterns/tagchip). Source: Wikipedia.
+- **Start page**: The first page of an online service. It says what people can do and what they need. Closest demo: [Hero + sections](https://kindofui.suryapratik.dev/patterns/hero). Source: UK government.
+- **Hub page**: A page that sends people to the pages about one subject. Closest demo: [Card layout](https://kindofui.suryapratik.dev/patterns/cards). Source: UK government.
+- **Home page**: The main page of a site, where most visits start. Closest demo: [Hero + sections](https://kindofui.suryapratik.dev/patterns/hero). Source: Wikipedia.
+- **Virtual desktop**: One of some screens of open windows between which people can switch. Closest demo: [Tabs & segmented control](https://kindofui.suryapratik.dev/patterns/tabs). Source: Wikipedia.
+- **Taskbar**: A bar at the edge of the screen that shows open programs and starts new ones. Closest demo: [Dock](https://kindofui.suryapratik.dev/patterns/dock). Source: Wikipedia.
+- **Mini-map**: A small map in a corner that shows where people are in a large area. Closest demo: [Table of contents (scroll spy)](https://kindofui.suryapratik.dev/patterns/toc). Source: Wikipedia.
+- **Landmarks** (also called landmark regions, HTML landmarks): Named parts of a page, such as header, main and footer, to which a screen reader can jump. Closest demo: [Semantic HTML & ARIA](https://kindofui.suryapratik.dev/patterns/aria). Source: W3C, Wikipedia.
+- **Aside** (also called complementary): A part next to the main content with related information. Closest demo: [Holy grail layout](https://kindofui.suryapratik.dev/patterns/holygrail). Source: W3C, MDN.
 
 ## Content and lists, no demo
 
-- **List view** (also called grid view, items view, items repeater): A set of items that people scroll and select, as rows or as tiles. Closest demo: [List and divider](https://kindofui.vercel.app/patterns/list). Source: Microsoft, Wikipedia.
-- **List item** (also called li): One row in a list, often with a title, a second line and an icon. Closest demo: [List and divider](https://kindofui.vercel.app/patterns/list). Source: W3C, Australian state governments.
-- **Description list** (also called summary list, dl): Pairs of a name and its value, one below the other. Closest demo: [List and divider](https://kindofui.vercel.app/patterns/list). Source: UK government, MDN.
-- **Check answers**: A page that shows all answers before people send them, with a link to change each one. Closest demo: [Error summary on submit](https://kindofui.vercel.app/patterns/errsummary). Source: UK government.
-- **Task list**: A list of the tasks that make up a long job, each with its status. Closest demo: [Stepper / wizard](https://kindofui.vercel.app/patterns/stepper). Source: UK government.
-- **Process list**: A numbered list that explains the steps of a process in order. Closest demo: [Timeline](https://kindofui.vercel.app/patterns/timeline). Source: US government.
-- **Table** (also called table view): Information in rows and columns. Closest demo: [Sortable data table](https://kindofui.vercel.app/patterns/datatable). Source: W3C, MDN, Apple, UK government, US government.
-- **Grid**: A table or a set of cells in which people move with the arrow keys. Closest demo: [Sortable data table](https://kindofui.vercel.app/patterns/datatable). Source: W3C, Australian state governments, Canadian government, MDN, Wikipedia.
-- **Treegrid** (also called outline view): A table in which some rows open to show the rows below them. Closest demo: [Tree view](https://kindofui.vercel.app/patterns/treeview). Source: W3C, Apple.
-- **Pivot table**: A table that groups and adds up the values of a larger table. Closest demo: [Sortable data table](https://kindofui.vercel.app/patterns/datatable). Source: Wikipedia.
-- **Collection**: A group of related items, such as photos or articles, in a list or a grid. Closest demo: [Card layout](https://kindofui.vercel.app/patterns/cards). Source: Apple, US government.
-- **Feed**: A list of new items, such as posts, that grows as people scroll. Closest demo: [Infinite scroll vs pagination](https://kindofui.vercel.app/patterns/infinite). Source: W3C.
-- **Activity stream**: A list of what a person or a team did, with the newest first. Closest demo: [Timeline](https://kindofui.vercel.app/patterns/timeline). Source: Wikipedia.
-- **Story**: Short photos or videos that go away after a set time. Closest demo: [Carousel / slider](https://kindofui.vercel.app/patterns/carousel). Source: Wikipedia.
-- **Avatar group**: A few small photos in a row that overlap, often with a number for the rest. Closest demo: [Avatar](https://kindofui.vercel.app/patterns/avatar). Source: Microsoft.
-- **Presence badge**: A small mark on a photo that says if a person is there, busy or away. Closest demo: [Avatar](https://kindofui.vercel.app/patterns/avatar). Source: Microsoft.
-- **AI label** (also called AI indicator): A small mark that says that AI made this content. It can open an explanation. Closest demo: [How sure the AI is](https://kindofui.vercel.app/patterns/aisure). Source: Carbon.
-- **Typography**: The letters, sizes and spaces that a text uses. Closest demo: [Editorial / typography-led](https://kindofui.vercel.app/patterns/editorial). Source: Material and Android, Carbon, Apple, MDN.
-- **Heading**: A title for a part of a page. Closest demo: [Semantic HTML & ARIA](https://kindofui.vercel.app/patterns/aria). Source: W3C, Canadian government.
-- **Block quote** (also called block quotation, quotation): A long quote that is set apart from the other text. Closest demo: [Pull quote](https://kindofui.vercel.app/patterns/pullquote). Source: MDN, W3C, Australian state governments, European Commission, Wikipedia.
-- **Inserted and deleted text** (also called insertion, deletion, inserted text, ins, del): Text with a mark that shows what was added and what was removed. Closest demo: [Suggested changes in the text](https://kindofui.vercel.app/patterns/suggestedit). Source: W3C, MDN.
-- **Initial** (also called drop cap): A large first letter at the start of a text. Closest demo: [Editorial / typography-led](https://kindofui.vercel.app/patterns/editorial). Source: Wikipedia.
-- **Byline**: A line that gives the name of the writer of an article. Closest demo: [Editorial / typography-led](https://kindofui.vercel.app/patterns/editorial). Source: Wikipedia.
-- **Caption** (also called figure caption, figcaption): A short text that explains a picture, a table or a video. Closest demo: [Image](https://kindofui.vercel.app/patterns/image). Source: MDN, W3C, Wikipedia.
-- **Footnote**: A short text at the end that gives a source or a detail for a point in the main text. Closest demo: [Inline citations](https://kindofui.vercel.app/patterns/citations). Source: Wikipedia.
-- **Code** (also called code snippet, code block): Text that shows computer code in a fixed-width font. Closest demo: [Streaming response](https://kindofui.vercel.app/patterns/streaming). Source: MDN, W3C, Carbon, a component library.
-- **Syntax highlighting**: Different colors for the different parts of computer code. Closest demo: [Streaming response](https://kindofui.vercel.app/patterns/streaming). Source: Wikipedia.
-- **Keyboard input** (also called kbd): A small box with the name of a key on the keyboard. Closest demo: [Command palette](https://kindofui.vercel.app/patterns/cmdk). Source: W3C, Material and Android, MDN.
-- **Text highlight** (also called mark): Text with a color behind it to show that it matters now. Closest demo: [Inline citations](https://kindofui.vercel.app/patterns/citations). Source: UK government, MDN.
-- **Page number** (also called page numbering): A number that shows the place of a page in a document. Closest demo: [Infinite scroll vs pagination](https://kindofui.vercel.app/patterns/infinite). Source: Microsoft, Wikipedia.
-- **Related content**: Links to other pages about the same subject. Closest demo: [Horizontal scroll rows (shelves)](https://kindofui.vercel.app/patterns/shelf). Source: UK government.
-- **FAQ** (also called frequently asked questions): A list of common questions with their answers. Closest demo: [Accordion](https://kindofui.vercel.app/patterns/accordion). Source: Wikipedia.
-- **Contact details** (also called contact page, address): The ways in which people can reach an organization. Closest demo: [Form layout](https://kindofui.vercel.app/patterns/formlayout). Source: UK government, Wikipedia, MDN.
-- **Feedback** (also called feedback banner): A short question that asks if the page was useful. Closest demo: [Ratings & reviews](https://kindofui.vercel.app/patterns/ratings). Source: UK government, Apple.
-- **Wish list**: A list of products that a person wants to keep for later. Closest demo: [Card layout](https://kindofui.vercel.app/patterns/cards). Source: Wikipedia.
-- **Icon**: A small picture that stands for an action or a thing. Closest demo: [Microinteractions](https://kindofui.vercel.app/patterns/micro). Source: Microsoft, US government, Canadian government, European Commission, Apple.
-- **Animated icon**: An icon that moves when people use it or when its state changes. Closest demo: [Microinteractions](https://kindofui.vercel.app/patterns/micro). Source: Microsoft.
-- **App icon**: The picture that stands for an app on a home screen. Closest demo: [Dock](https://kindofui.vercel.app/patterns/dock). Source: Apple.
-- **Favicon**: The small icon of a site in a browser tab. Closest demo: [Tabs & segmented control](https://kindofui.vercel.app/patterns/tabs). Source: MDN, Wikipedia.
-- **Lockup**: A set of a picture, a title and other views that works as one item. Closest demo: [Card layout](https://kindofui.vercel.app/patterns/cards). Source: Apple.
-- **Text block** (also called rich text block, text view): An area that shows text that people read. Closest demo: [Editorial / typography-led](https://kindofui.vercel.app/patterns/editorial). Source: Microsoft, Apple.
-- **Logo**: The mark or the name of an organization on a page. Closest demo: [Top navbar (sticky header)](https://kindofui.vercel.app/patterns/stickynav). Source: Australian state governments.
-- **QR code**: A square code that a phone camera reads to open a link. Closest demo: [Login & OTP verification](https://kindofui.vercel.app/patterns/auth). Source: Wikipedia.
-- **Facts and figures**: Large numbers with a short label that show key facts. Closest demo: [Dashboard](https://kindofui.vercel.app/patterns/dashboard). Source: European Commission.
-- **News ticker** (also called marquee, ticker): Text that moves across the screen in one line. Closest demo: [Kinetic typography](https://kindofui.vercel.app/patterns/kinetic). Source: European Commission, Wikipedia, MDN, W3C.
-- **Animated number**: A number that counts up to its value when it shows on the screen. Closest demo: [Kinetic typography](https://kindofui.vercel.app/patterns/kinetic). Source: European Commission.
-- **Add to calendar**: A control that saves an event in the calendar of a person. Closest demo: [Dropdown menu](https://kindofui.vercel.app/patterns/dropdown). Source: European Commission.
-- **Social media follow**: A row of icons that lead to the social media pages of an organization. Closest demo: [Fat footer](https://kindofui.vercel.app/patterns/fatfooter). Source: European Commission.
-- **Printer-friendly page**: A version of a page that is good for paper. Closest demo: [E-ink / paper](https://kindofui.vercel.app/patterns/eink). Source: Wikipedia.
-- **Icon list**: A list in which an icon stands in front of each item. Closest demo: [List and divider](https://kindofui.vercel.app/patterns/list). Source: US government.
-- **Link list**: A set of links one below the other. Closest demo: [Link](https://kindofui.vercel.app/patterns/link). Source: Australian state governments.
-- **File download**: A link to a file, often with its type and its size. Closest demo: [Link](https://kindofui.vercel.app/patterns/link). Source: UK government.
-- **Identifier**: The part at the end of a government page that says who owns the site. Closest demo: [Fat footer](https://kindofui.vercel.app/patterns/fatfooter). Source: US government, MDN.
-- **Question page**: A page in a form that asks for one thing. Closest demo: [Form layout](https://kindofui.vercel.app/patterns/formlayout). Source: UK government.
-- **Step by step navigation**: Links to all the pages that people need for a long process, in order. Closest demo: [Stepper / wizard](https://kindofui.vercel.app/patterns/stepper). Source: UK government.
-- **Cover Flow**: A row of covers in 3D that people move through to choose one. Closest demo: [Carousel / slider](https://kindofui.vercel.app/patterns/carousel). Source: Wikipedia.
-- **Paragraph**: A block of sentences about one thought. Closest demo: [Editorial / typography-led](https://kindofui.vercel.app/patterns/editorial). Source: W3C, MDN.
-- **Preformatted text** (also called pre): Text that keeps its spaces and line breaks as the writer typed them. Closest demo: [Streaming response](https://kindofui.vercel.app/patterns/streaming). Source: MDN.
-- **Abbreviation** (also called abbr, acronym): A short form of a longer term, such as WCAG. Closest demo: [Tooltips & popovers](https://kindofui.vercel.app/patterns/tooltip). Source: MDN.
-- **Defined term** (also called dfn, definition term): A word at the place where the page explains it. Closest demo: [List and divider](https://kindofui.vercel.app/patterns/list). Source: MDN.
-- **Definition** (also called dd): The text that explains a term. Closest demo: [List and divider](https://kindofui.vercel.app/patterns/list). Source: W3C, MDN.
-- **Description term** (also called term, dt): The name in a pair of a name and its value. Closest demo: [List and divider](https://kindofui.vercel.app/patterns/list). Source: W3C, MDN.
-- **Emphasis** (also called em): A word that people must stress when they read, often in italic letters. Closest demo: [Editorial / typography-led](https://kindofui.vercel.app/patterns/editorial). Source: W3C, MDN.
-- **Strong text** (also called strong, bold text): Important or urgent words, often in bold letters. Closest demo: [Editorial / typography-led](https://kindofui.vercel.app/patterns/editorial). Source: W3C, MDN.
-- **Small print** (also called small text, small): Side notes in small letters, such as copyright and legal text. Closest demo: [Editorial / typography-led](https://kindofui.vercel.app/patterns/editorial). Source: MDN.
-- **Strikethrough** (also called strike): Text with a line through it, because it is not right or not needed any more. Closest demo: [Suggested changes in the text](https://kindofui.vercel.app/patterns/suggestedit). Source: MDN.
-- **Subscript** (also called sub): Small characters below the line, as the 2 in H2O. Closest demo: [Editorial / typography-led](https://kindofui.vercel.app/patterns/editorial). Source: W3C, MDN.
-- **Superscript** (also called sup): Small characters above the line, as in a power or a footnote mark. Closest demo: [Editorial / typography-led](https://kindofui.vercel.app/patterns/editorial). Source: W3C, MDN.
-- **Inline quote** (also called inline quotation, q): A short quote inside a sentence. Closest demo: [Pull quote](https://kindofui.vercel.app/patterns/pullquote). Source: MDN.
-- **Title of a work** (also called cite): The name of a book, a film or another work inside a text. Closest demo: [Inline citations](https://kindofui.vercel.app/patterns/citations). Source: MDN.
-- **Ruby text** (also called ruby, ruby annotation, rt): Small characters next to a text in an East Asian language that show how to say it. Closest demo: [Editorial / typography-led](https://kindofui.vercel.app/patterns/editorial). Source: MDN.
-- **Sample output** (also called samp): Text that shows what a computer program printed. Closest demo: [Streaming response](https://kindofui.vercel.app/patterns/streaming). Source: MDN.
-- **Date or time in a text** (also called time): A day or an hour in a text, also written in a form that a computer can read. Closest demo: [Editorial / typography-led](https://kindofui.vercel.app/patterns/editorial). Source: W3C, MDN.
-- **Variable** (also called var): The name of a value in a formula or in code, often in italic letters. Closest demo: [Editorial / typography-led](https://kindofui.vercel.app/patterns/editorial). Source: MDN.
-- **Line break** (also called br): A new line inside the same paragraph, as in a poem or an address. Closest demo: [Editorial / typography-led](https://kindofui.vercel.app/patterns/editorial). Source: MDN.
-- **Formula** (also called math, mathematical expression): A mathematical expression with its signs in the right places. Closest demo: [Editorial / typography-led](https://kindofui.vercel.app/patterns/editorial). Source: W3C, MDN.
-- **Heading group** (also called hgroup): A heading together with its second line. Closest demo: [Editorial / typography-led](https://kindofui.vercel.app/patterns/editorial). Source: MDN.
-- **Note**: Text that adds something to the main content but is not a part of it. Closest demo: [Inline message vs toast](https://kindofui.vercel.app/patterns/inlinestatus). Source: W3C.
-- **Structured list**: A simple list in rows and columns, for terms and their explanations. Closest demo: [List and divider](https://kindofui.vercel.app/patterns/list). Source: Carbon.
-- **Person details** (also called persona): A photo or initials with the name of a person, and often the role or state. Closest demo: [Avatar](https://kindofui.vercel.app/patterns/avatar). Source: Microsoft.
-- **Chat message** (also called message): One text in a conversation, with the name or picture of its writer. Closest demo: [Conversational UI](https://kindofui.vercel.app/patterns/chat). Source: a component library.
-- **Message log** (also called log, message scroller): A list in which new messages come at the end and old ones go away. Closest demo: [Conversational UI](https://kindofui.vercel.app/patterns/chat). Source: W3C, a component library.
+- **List view** (also called grid view, items view, items repeater): A set of items that people scroll and select, as rows or as tiles. Closest demo: [List and divider](https://kindofui.suryapratik.dev/patterns/list). Source: Microsoft, Wikipedia.
+- **List item** (also called li): One row in a list, often with a title, a second line and an icon. Closest demo: [List and divider](https://kindofui.suryapratik.dev/patterns/list). Source: W3C, Australian state governments.
+- **Description list** (also called summary list, dl): Pairs of a name and its value, one below the other. Closest demo: [List and divider](https://kindofui.suryapratik.dev/patterns/list). Source: UK government, MDN.
+- **Check answers**: A page that shows all answers before people send them, with a link to change each one. Closest demo: [Error summary on submit](https://kindofui.suryapratik.dev/patterns/errsummary). Source: UK government.
+- **Task list**: A list of the tasks that make up a long job, each with its status. Closest demo: [Stepper / wizard](https://kindofui.suryapratik.dev/patterns/stepper). Source: UK government.
+- **Process list**: A numbered list that explains the steps of a process in order. Closest demo: [Timeline](https://kindofui.suryapratik.dev/patterns/timeline). Source: US government.
+- **Table** (also called table view): Information in rows and columns. Closest demo: [Sortable data table](https://kindofui.suryapratik.dev/patterns/datatable). Source: W3C, MDN, Apple, UK government, US government.
+- **Grid**: A table or a set of cells in which people move with the arrow keys. Closest demo: [Sortable data table](https://kindofui.suryapratik.dev/patterns/datatable). Source: W3C, Australian state governments, Canadian government, MDN, Wikipedia.
+- **Treegrid** (also called outline view): A table in which some rows open to show the rows below them. Closest demo: [Tree view](https://kindofui.suryapratik.dev/patterns/treeview). Source: W3C, Apple.
+- **Pivot table**: A table that groups and adds up the values of a larger table. Closest demo: [Sortable data table](https://kindofui.suryapratik.dev/patterns/datatable). Source: Wikipedia.
+- **Collection**: A group of related items, such as photos or articles, in a list or a grid. Closest demo: [Card layout](https://kindofui.suryapratik.dev/patterns/cards). Source: Apple, US government.
+- **Feed**: A list of new items, such as posts, that grows as people scroll. Closest demo: [Infinite scroll vs pagination](https://kindofui.suryapratik.dev/patterns/infinite). Source: W3C.
+- **Activity stream**: A list of what a person or a team did, with the newest first. Closest demo: [Timeline](https://kindofui.suryapratik.dev/patterns/timeline). Source: Wikipedia.
+- **Story**: Short photos or videos that go away after a set time. Closest demo: [Carousel / slider](https://kindofui.suryapratik.dev/patterns/carousel). Source: Wikipedia.
+- **Avatar group**: A few small photos in a row that overlap, often with a number for the rest. Closest demo: [Avatar](https://kindofui.suryapratik.dev/patterns/avatar). Source: Microsoft.
+- **Presence badge**: A small mark on a photo that says if a person is there, busy or away. Closest demo: [Avatar](https://kindofui.suryapratik.dev/patterns/avatar). Source: Microsoft.
+- **AI label** (also called AI indicator): A small mark that says that AI made this content. It can open an explanation. Closest demo: [How sure the AI is](https://kindofui.suryapratik.dev/patterns/aisure). Source: Carbon.
+- **Typography**: The letters, sizes and spaces that a text uses. Closest demo: [Editorial / typography-led](https://kindofui.suryapratik.dev/patterns/editorial). Source: Material and Android, Carbon, Apple, MDN.
+- **Heading**: A title for a part of a page. Closest demo: [Semantic HTML & ARIA](https://kindofui.suryapratik.dev/patterns/aria). Source: W3C, Canadian government.
+- **Block quote** (also called block quotation, quotation): A long quote that is set apart from the other text. Closest demo: [Pull quote](https://kindofui.suryapratik.dev/patterns/pullquote). Source: MDN, W3C, Australian state governments, European Commission, Wikipedia.
+- **Inserted and deleted text** (also called insertion, deletion, inserted text, ins, del): Text with a mark that shows what was added and what was removed. Closest demo: [Suggested changes in the text](https://kindofui.suryapratik.dev/patterns/suggestedit). Source: W3C, MDN.
+- **Initial** (also called drop cap): A large first letter at the start of a text. Closest demo: [Editorial / typography-led](https://kindofui.suryapratik.dev/patterns/editorial). Source: Wikipedia.
+- **Byline**: A line that gives the name of the writer of an article. Closest demo: [Editorial / typography-led](https://kindofui.suryapratik.dev/patterns/editorial). Source: Wikipedia.
+- **Caption** (also called figure caption, figcaption): A short text that explains a picture, a table or a video. Closest demo: [Image](https://kindofui.suryapratik.dev/patterns/image). Source: MDN, W3C, Wikipedia.
+- **Footnote**: A short text at the end that gives a source or a detail for a point in the main text. Closest demo: [Inline citations](https://kindofui.suryapratik.dev/patterns/citations). Source: Wikipedia.
+- **Code** (also called code snippet, code block): Text that shows computer code in a fixed-width font. Closest demo: [Streaming response](https://kindofui.suryapratik.dev/patterns/streaming). Source: MDN, W3C, Carbon, a component library.
+- **Syntax highlighting**: Different colors for the different parts of computer code. Closest demo: [Streaming response](https://kindofui.suryapratik.dev/patterns/streaming). Source: Wikipedia.
+- **Keyboard input** (also called kbd): A small box with the name of a key on the keyboard. Closest demo: [Command palette](https://kindofui.suryapratik.dev/patterns/cmdk). Source: W3C, Material and Android, MDN.
+- **Text highlight** (also called mark): Text with a color behind it to show that it matters now. Closest demo: [Inline citations](https://kindofui.suryapratik.dev/patterns/citations). Source: UK government, MDN.
+- **Page number** (also called page numbering): A number that shows the place of a page in a document. Closest demo: [Infinite scroll vs pagination](https://kindofui.suryapratik.dev/patterns/infinite). Source: Microsoft, Wikipedia.
+- **Related content**: Links to other pages about the same subject. Closest demo: [Horizontal scroll rows (shelves)](https://kindofui.suryapratik.dev/patterns/shelf). Source: UK government.
+- **FAQ** (also called frequently asked questions): A list of common questions with their answers. Closest demo: [Accordion](https://kindofui.suryapratik.dev/patterns/accordion). Source: Wikipedia.
+- **Contact details** (also called contact page, address): The ways in which people can reach an organization. Closest demo: [Form layout](https://kindofui.suryapratik.dev/patterns/formlayout). Source: UK government, Wikipedia, MDN.
+- **Feedback** (also called feedback banner): A short question that asks if the page was useful. Closest demo: [Ratings & reviews](https://kindofui.suryapratik.dev/patterns/ratings). Source: UK government, Apple.
+- **Wish list**: A list of products that a person wants to keep for later. Closest demo: [Card layout](https://kindofui.suryapratik.dev/patterns/cards). Source: Wikipedia.
+- **Icon**: A small picture that stands for an action or a thing. Closest demo: [Microinteractions](https://kindofui.suryapratik.dev/patterns/micro). Source: Microsoft, US government, Canadian government, European Commission, Apple.
+- **Animated icon**: An icon that moves when people use it or when its state changes. Closest demo: [Microinteractions](https://kindofui.suryapratik.dev/patterns/micro). Source: Microsoft.
+- **App icon**: The picture that stands for an app on a home screen. Closest demo: [Dock](https://kindofui.suryapratik.dev/patterns/dock). Source: Apple.
+- **Favicon**: The small icon of a site in a browser tab. Closest demo: [Tabs & segmented control](https://kindofui.suryapratik.dev/patterns/tabs). Source: MDN, Wikipedia.
+- **Lockup**: A set of a picture, a title and other views that works as one item. Closest demo: [Card layout](https://kindofui.suryapratik.dev/patterns/cards). Source: Apple.
+- **Text block** (also called rich text block, text view): An area that shows text that people read. Closest demo: [Editorial / typography-led](https://kindofui.suryapratik.dev/patterns/editorial). Source: Microsoft, Apple.
+- **Logo**: The mark or the name of an organization on a page. Closest demo: [Top navbar (sticky header)](https://kindofui.suryapratik.dev/patterns/stickynav). Source: Australian state governments.
+- **QR code**: A square code that a phone camera reads to open a link. Closest demo: [Login & OTP verification](https://kindofui.suryapratik.dev/patterns/auth). Source: Wikipedia.
+- **Facts and figures**: Large numbers with a short label that show key facts. Closest demo: [Dashboard](https://kindofui.suryapratik.dev/patterns/dashboard). Source: European Commission.
+- **News ticker** (also called marquee, ticker): Text that moves across the screen in one line. Closest demo: [Kinetic typography](https://kindofui.suryapratik.dev/patterns/kinetic). Source: European Commission, Wikipedia, MDN, W3C.
+- **Animated number**: A number that counts up to its value when it shows on the screen. Closest demo: [Kinetic typography](https://kindofui.suryapratik.dev/patterns/kinetic). Source: European Commission.
+- **Add to calendar**: A control that saves an event in the calendar of a person. Closest demo: [Dropdown menu](https://kindofui.suryapratik.dev/patterns/dropdown). Source: European Commission.
+- **Social media follow**: A row of icons that lead to the social media pages of an organization. Closest demo: [Fat footer](https://kindofui.suryapratik.dev/patterns/fatfooter). Source: European Commission.
+- **Printer-friendly page**: A version of a page that is good for paper. Closest demo: [E-ink / paper](https://kindofui.suryapratik.dev/patterns/eink). Source: Wikipedia.
+- **Icon list**: A list in which an icon stands in front of each item. Closest demo: [List and divider](https://kindofui.suryapratik.dev/patterns/list). Source: US government.
+- **Link list**: A set of links one below the other. Closest demo: [Link](https://kindofui.suryapratik.dev/patterns/link). Source: Australian state governments.
+- **File download**: A link to a file, often with its type and its size. Closest demo: [Link](https://kindofui.suryapratik.dev/patterns/link). Source: UK government.
+- **Identifier**: The part at the end of a government page that says who owns the site. Closest demo: [Fat footer](https://kindofui.suryapratik.dev/patterns/fatfooter). Source: US government, MDN.
+- **Question page**: A page in a form that asks for one thing. Closest demo: [Form layout](https://kindofui.suryapratik.dev/patterns/formlayout). Source: UK government.
+- **Step by step navigation**: Links to all the pages that people need for a long process, in order. Closest demo: [Stepper / wizard](https://kindofui.suryapratik.dev/patterns/stepper). Source: UK government.
+- **Cover Flow**: A row of covers in 3D that people move through to choose one. Closest demo: [Carousel / slider](https://kindofui.suryapratik.dev/patterns/carousel). Source: Wikipedia.
+- **Paragraph**: A block of sentences about one thought. Closest demo: [Editorial / typography-led](https://kindofui.suryapratik.dev/patterns/editorial). Source: W3C, MDN.
+- **Preformatted text** (also called pre): Text that keeps its spaces and line breaks as the writer typed them. Closest demo: [Streaming response](https://kindofui.suryapratik.dev/patterns/streaming). Source: MDN.
+- **Abbreviation** (also called abbr, acronym): A short form of a longer term, such as WCAG. Closest demo: [Tooltips & popovers](https://kindofui.suryapratik.dev/patterns/tooltip). Source: MDN.
+- **Defined term** (also called dfn, definition term): A word at the place where the page explains it. Closest demo: [List and divider](https://kindofui.suryapratik.dev/patterns/list). Source: MDN.
+- **Definition** (also called dd): The text that explains a term. Closest demo: [List and divider](https://kindofui.suryapratik.dev/patterns/list). Source: W3C, MDN.
+- **Description term** (also called term, dt): The name in a pair of a name and its value. Closest demo: [List and divider](https://kindofui.suryapratik.dev/patterns/list). Source: W3C, MDN.
+- **Emphasis** (also called em): A word that people must stress when they read, often in italic letters. Closest demo: [Editorial / typography-led](https://kindofui.suryapratik.dev/patterns/editorial). Source: W3C, MDN.
+- **Strong text** (also called strong, bold text): Important or urgent words, often in bold letters. Closest demo: [Editorial / typography-led](https://kindofui.suryapratik.dev/patterns/editorial). Source: W3C, MDN.
+- **Small print** (also called small text, small): Side notes in small letters, such as copyright and legal text. Closest demo: [Editorial / typography-led](https://kindofui.suryapratik.dev/patterns/editorial). Source: MDN.
+- **Strikethrough** (also called strike): Text with a line through it, because it is not right or not needed any more. Closest demo: [Suggested changes in the text](https://kindofui.suryapratik.dev/patterns/suggestedit). Source: MDN.
+- **Subscript** (also called sub): Small characters below the line, as the 2 in H2O. Closest demo: [Editorial / typography-led](https://kindofui.suryapratik.dev/patterns/editorial). Source: W3C, MDN.
+- **Superscript** (also called sup): Small characters above the line, as in a power or a footnote mark. Closest demo: [Editorial / typography-led](https://kindofui.suryapratik.dev/patterns/editorial). Source: W3C, MDN.
+- **Inline quote** (also called inline quotation, q): A short quote inside a sentence. Closest demo: [Pull quote](https://kindofui.suryapratik.dev/patterns/pullquote). Source: MDN.
+- **Title of a work** (also called cite): The name of a book, a film or another work inside a text. Closest demo: [Inline citations](https://kindofui.suryapratik.dev/patterns/citations). Source: MDN.
+- **Ruby text** (also called ruby, ruby annotation, rt): Small characters next to a text in an East Asian language that show how to say it. Closest demo: [Editorial / typography-led](https://kindofui.suryapratik.dev/patterns/editorial). Source: MDN.
+- **Sample output** (also called samp): Text that shows what a computer program printed. Closest demo: [Streaming response](https://kindofui.suryapratik.dev/patterns/streaming). Source: MDN.
+- **Date or time in a text** (also called time): A day or an hour in a text, also written in a form that a computer can read. Closest demo: [Editorial / typography-led](https://kindofui.suryapratik.dev/patterns/editorial). Source: W3C, MDN.
+- **Variable** (also called var): The name of a value in a formula or in code, often in italic letters. Closest demo: [Editorial / typography-led](https://kindofui.suryapratik.dev/patterns/editorial). Source: MDN.
+- **Line break** (also called br): A new line inside the same paragraph, as in a poem or an address. Closest demo: [Editorial / typography-led](https://kindofui.suryapratik.dev/patterns/editorial). Source: MDN.
+- **Formula** (also called math, mathematical expression): A mathematical expression with its signs in the right places. Closest demo: [Editorial / typography-led](https://kindofui.suryapratik.dev/patterns/editorial). Source: W3C, MDN.
+- **Heading group** (also called hgroup): A heading together with its second line. Closest demo: [Editorial / typography-led](https://kindofui.suryapratik.dev/patterns/editorial). Source: MDN.
+- **Note**: Text that adds something to the main content but is not a part of it. Closest demo: [Inline message vs toast](https://kindofui.suryapratik.dev/patterns/inlinestatus). Source: W3C.
+- **Structured list**: A simple list in rows and columns, for terms and their explanations. Closest demo: [List and divider](https://kindofui.suryapratik.dev/patterns/list). Source: Carbon.
+- **Person details** (also called persona): A photo or initials with the name of a person, and often the role or state. Closest demo: [Avatar](https://kindofui.suryapratik.dev/patterns/avatar). Source: Microsoft.
+- **Chat message** (also called message): One text in a conversation, with the name or picture of its writer. Closest demo: [Conversational UI](https://kindofui.suryapratik.dev/patterns/chat). Source: a component library.
+- **Message log** (also called log, message scroller): A list in which new messages come at the end and old ones go away. Closest demo: [Conversational UI](https://kindofui.suryapratik.dev/patterns/chat). Source: W3C, a component library.
 
 ## Layout and structure, no demo
 
-- **Header** (also called page header, site header, masthead, generic header, UI shell header): The top part of a page, with the logo, the name and the main links. Closest demo: [Top navbar (sticky header)](https://kindofui.vercel.app/patterns/stickynav). Source: MDN, UK government, US government, Australian state governments, Canadian government, Carbon.
-- **Section**: A part of a page about one subject, often with its own heading. Closest demo: [Hero + sections](https://kindofui.vercel.app/patterns/hero). Source: MDN, W3C, Australian state governments.
-- **Container**: A box that holds content and limits its width. Closest demo: [12-column grid](https://kindofui.vercel.app/patterns/grid12). Source: Canadian government.
-- **Group box** (also called box, group): A border around controls that belong together. Closest demo: [Card layout](https://kindofui.vercel.app/patterns/cards). Source: Microsoft, Apple, W3C.
-- **Aspect box** (also called aspect ratio): A box that keeps the same relation between its width and its height. Closest demo: [Reserve space (no layout shift)](https://kindofui.vercel.app/patterns/reserve). Source: UK government, Material and Android, MDN.
-- **Disclosure widget** (also called disclosure, expander, details, collapsible panel, collapsible, disclosure control): A control that shows or hides one block of content. Closest demo: [Accordion](https://kindofui.vercel.app/patterns/accordion). Source: Wikipedia, W3C, Microsoft, UK government, MDN.
-- **Split view** (also called two-pane view): A window with two or more panes side by side. Closest demo: [List-detail (master-detail)](https://kindofui.vercel.app/patterns/listdetail). Source: Apple, Microsoft.
-- **Scroll view** (also called scrollable pane, scroll area): An area that moves its content because the content is larger than the area. Closest demo: [Horizontal scroll rows (shelves)](https://kindofui.vercel.app/patterns/shelf). Source: Apple, UK government, a component library.
-- **Scrollbar**: A bar at the edge that shows the place in the content and moves it. Closest demo: [Table of contents (scroll spy)](https://kindofui.vercel.app/patterns/toc). Source: W3C, Wikipedia.
-- **Annotated scrollbar**: A scrollbar with labels, such as dates, that help people jump to a place. Closest demo: [Table of contents (scroll spy)](https://kindofui.vercel.app/patterns/toc). Source: Microsoft.
-- **Semantic zoom**: A view that changes from single items to groups when people zoom out. Closest demo: [Information architecture (sitemap)](https://kindofui.vercel.app/patterns/ia). Source: Microsoft.
-- **Window**: An area with a border that shows one app or one document. Closest demo: [Modals & toasts](https://kindofui.vercel.app/patterns/modal). Source: W3C, Apple, Wikipedia.
-- **Title bar**: The strip at the top of a window with its name and the close button. Closest demo: [Retro / Y2K / pixel](https://kindofui.vercel.app/patterns/retro). Source: Microsoft, Wikipedia.
-- **Status bar**: A thin strip with small facts, such as the time, or the number of words in a document. Closest demo: [Inline message vs toast](https://kindofui.vercel.app/patterns/inlinestatus). Source: Apple, Microsoft, Wikipedia.
-- **Web view** (also called iframe): An area in an app or a page that shows another web page. Closest demo: [Card layout](https://kindofui.vercel.app/patterns/cards). Source: Apple, MDN.
-- **Canvas**: An area on which a script draws pictures, such as a graph or a game. Closest demo: [3D / hyperrealism](https://kindofui.vercel.app/patterns/threed). Source: MDN, Wikipedia.
-- **Notification area** (also called system tray): The part of the taskbar that shows small status icons and the clock. Closest demo: [Notification center](https://kindofui.vercel.app/patterns/notifications). Source: Wikipedia.
-- **Adjustment handle**: A small box on the edge of a selected item that people drag to change its size. Closest demo: [Window splitter](https://kindofui.vercel.app/patterns/splitter). Source: Wikipedia.
-- **Marching ants**: A moving dashed line around a selected area. Closest demo: [Drag and drop reorder](https://kindofui.vercel.app/patterns/dragdrop). Source: Wikipedia.
-- **Drop shadow**: A dark, soft shape below an item that makes it look raised. Closest demo: [Neumorphism](https://kindofui.vercel.app/patterns/neu). Source: Wikipedia.
-- **Elevation**: How far a surface seems to stand above the one below it. Closest demo: [Material Design](https://kindofui.vercel.app/patterns/material). Source: Material and Android, Apple.
-- **Ripple**: A circle that spreads from the point that people press. Closest demo: [Material Design](https://kindofui.vercel.app/patterns/material). Source: Material and Android.
-- **White space**: The empty area around and between items. Closest demo: [Minimalism](https://kindofui.vercel.app/patterns/minimal). Source: MDN.
-- **Column**: A vertical block of content next to other blocks. Closest demo: [12-column grid](https://kindofui.vercel.app/patterns/grid12). Source: Wikipedia.
-- **Gutter**: The space between columns. Closest demo: [12-column grid](https://kindofui.vercel.app/patterns/grid12). Source: MDN, Wikipedia.
-- **Margin**: The empty space at the edge of a page or around an item. Closest demo: [12-column grid](https://kindofui.vercel.app/patterns/grid12). Source: Wikipedia.
-- **Breakpoint**: A screen width at which the layout of a page changes. Closest demo: [Mobile-first & responsive](https://kindofui.vercel.app/patterns/responsive). Source: US government.
-- **Flexbox**: A CSS layout that puts items in a row or a column and shares the space. Closest demo: [12-column grid](https://kindofui.vercel.app/patterns/grid12). Source: MDN, Wikipedia.
-- **CSS grid** (also called CSS grid layout, layout grid): A CSS layout that puts items in rows and columns. Closest demo: [12-column grid](https://kindofui.vercel.app/patterns/grid12). Source: MDN, Wikipedia.
-- **Above the fold**: The part of a page that people see before they scroll. Closest demo: [Hero + sections](https://kindofui.vercel.app/patterns/hero). Source: Wikipedia.
-- **Visual hierarchy**: The order in which the eye sees the parts of a page, from size, color and place. Closest demo: [Gestalt principles](https://kindofui.vercel.app/patterns/gestalt). Source: Wikipedia.
-- **Z-index**: A CSS value that sets which item is in front when items overlap. Closest demo: [Backdrop (scrim)](https://kindofui.vercel.app/patterns/scrim). Source: Australian state governments.
-- **Main content** (also called main): The part of a page that holds what the page is about. Closest demo: [Holy grail layout](https://kindofui.vercel.app/patterns/holygrail). Source: W3C, MDN.
-- **Article** (also called post): A piece of content that makes sense alone, such as a news story or a comment. Closest demo: [Editorial / typography-led](https://kindofui.vercel.app/patterns/editorial). Source: W3C, MDN.
-- **Region**: A part of a page with its own name, so that people can jump to it with a screen reader. Closest demo: [Semantic HTML & ARIA](https://kindofui.vercel.app/patterns/aria). Source: W3C.
-- **Search region**: The part of a page that holds everything people need for a search. Closest demo: [Semantic HTML & ARIA](https://kindofui.vercel.app/patterns/aria). Source: W3C, MDN.
-- **Application region** (also called application): A part of a page that works as a program and handles the keys itself. Closest demo: [Semantic HTML & ARIA](https://kindofui.vercel.app/patterns/aria). Source: W3C.
-- **Document region** (also called document): A part of an application that people read as a page. Closest demo: [Semantic HTML & ARIA](https://kindofui.vercel.app/patterns/aria). Source: W3C.
-- **Scaffold**: The basic frame of a screen, with places for the bars, the content and the main button. Closest demo: [Holy grail layout](https://kindofui.vercel.app/patterns/holygrail). Source: Material and Android.
-- **Header panel** (also called UI shell right panel): A panel that opens at the right from an icon in the header. Closest demo: [Sidebar / drawer](https://kindofui.vercel.app/patterns/sidebar). Source: Carbon.
+- **Header** (also called page header, site header, masthead, generic header, UI shell header): The top part of a page, with the logo, the name and the main links. Closest demo: [Top navbar (sticky header)](https://kindofui.suryapratik.dev/patterns/stickynav). Source: MDN, UK government, US government, Australian state governments, Canadian government, Carbon.
+- **Section**: A part of a page about one subject, often with its own heading. Closest demo: [Hero + sections](https://kindofui.suryapratik.dev/patterns/hero). Source: MDN, W3C, Australian state governments.
+- **Container**: A box that holds content and limits its width. Closest demo: [12-column grid](https://kindofui.suryapratik.dev/patterns/grid12). Source: Canadian government.
+- **Group box** (also called box, group): A border around controls that belong together. Closest demo: [Card layout](https://kindofui.suryapratik.dev/patterns/cards). Source: Microsoft, Apple, W3C.
+- **Aspect box** (also called aspect ratio): A box that keeps the same relation between its width and its height. Closest demo: [Reserve space (no layout shift)](https://kindofui.suryapratik.dev/patterns/reserve). Source: UK government, Material and Android, MDN.
+- **Disclosure widget** (also called disclosure, expander, details, collapsible panel, collapsible, disclosure control): A control that shows or hides one block of content. Closest demo: [Accordion](https://kindofui.suryapratik.dev/patterns/accordion). Source: Wikipedia, W3C, Microsoft, UK government, MDN.
+- **Split view** (also called two-pane view): A window with two or more panes side by side. Closest demo: [List-detail (master-detail)](https://kindofui.suryapratik.dev/patterns/listdetail). Source: Apple, Microsoft.
+- **Scroll view** (also called scrollable pane, scroll area): An area that moves its content because the content is larger than the area. Closest demo: [Horizontal scroll rows (shelves)](https://kindofui.suryapratik.dev/patterns/shelf). Source: Apple, UK government, a component library.
+- **Scrollbar**: A bar at the edge that shows the place in the content and moves it. Closest demo: [Table of contents (scroll spy)](https://kindofui.suryapratik.dev/patterns/toc). Source: W3C, Wikipedia.
+- **Annotated scrollbar**: A scrollbar with labels, such as dates, that help people jump to a place. Closest demo: [Table of contents (scroll spy)](https://kindofui.suryapratik.dev/patterns/toc). Source: Microsoft.
+- **Semantic zoom**: A view that changes from single items to groups when people zoom out. Closest demo: [Information architecture (sitemap)](https://kindofui.suryapratik.dev/patterns/ia). Source: Microsoft.
+- **Window**: An area with a border that shows one app or one document. Closest demo: [Modals & toasts](https://kindofui.suryapratik.dev/patterns/modal). Source: W3C, Apple, Wikipedia.
+- **Title bar**: The strip at the top of a window with its name and the close button. Closest demo: [Retro / Y2K / pixel](https://kindofui.suryapratik.dev/patterns/retro). Source: Microsoft, Wikipedia.
+- **Status bar**: A thin strip with small facts, such as the time, or the number of words in a document. Closest demo: [Inline message vs toast](https://kindofui.suryapratik.dev/patterns/inlinestatus). Source: Apple, Microsoft, Wikipedia.
+- **Web view** (also called iframe): An area in an app or a page that shows another web page. Closest demo: [Card layout](https://kindofui.suryapratik.dev/patterns/cards). Source: Apple, MDN.
+- **Canvas**: An area on which a script draws pictures, such as a graph or a game. Closest demo: [3D / hyperrealism](https://kindofui.suryapratik.dev/patterns/threed). Source: MDN, Wikipedia.
+- **Notification area** (also called system tray): The part of the taskbar that shows small status icons and the clock. Closest demo: [Notification center](https://kindofui.suryapratik.dev/patterns/notifications). Source: Wikipedia.
+- **Adjustment handle**: A small box on the edge of a selected item that people drag to change its size. Closest demo: [Window splitter](https://kindofui.suryapratik.dev/patterns/splitter). Source: Wikipedia.
+- **Marching ants**: A moving dashed line around a selected area. Closest demo: [Drag and drop reorder](https://kindofui.suryapratik.dev/patterns/dragdrop). Source: Wikipedia.
+- **Drop shadow**: A dark, soft shape below an item that makes it look raised. Closest demo: [Neumorphism](https://kindofui.suryapratik.dev/patterns/neu). Source: Wikipedia.
+- **Elevation**: How far a surface seems to stand above the one below it. Closest demo: [Material Design](https://kindofui.suryapratik.dev/patterns/material). Source: Material and Android, Apple.
+- **Ripple**: A circle that spreads from the point that people press. Closest demo: [Material Design](https://kindofui.suryapratik.dev/patterns/material). Source: Material and Android.
+- **White space**: The empty area around and between items. Closest demo: [Minimalism](https://kindofui.suryapratik.dev/patterns/minimal). Source: MDN.
+- **Column**: A vertical block of content next to other blocks. Closest demo: [12-column grid](https://kindofui.suryapratik.dev/patterns/grid12). Source: Wikipedia.
+- **Gutter**: The space between columns. Closest demo: [12-column grid](https://kindofui.suryapratik.dev/patterns/grid12). Source: MDN, Wikipedia.
+- **Margin**: The empty space at the edge of a page or around an item. Closest demo: [12-column grid](https://kindofui.suryapratik.dev/patterns/grid12). Source: Wikipedia.
+- **Breakpoint**: A screen width at which the layout of a page changes. Closest demo: [Mobile-first & responsive](https://kindofui.suryapratik.dev/patterns/responsive). Source: US government.
+- **Flexbox**: A CSS layout that puts items in a row or a column and shares the space. Closest demo: [12-column grid](https://kindofui.suryapratik.dev/patterns/grid12). Source: MDN, Wikipedia.
+- **CSS grid** (also called CSS grid layout, layout grid): A CSS layout that puts items in rows and columns. Closest demo: [12-column grid](https://kindofui.suryapratik.dev/patterns/grid12). Source: MDN, Wikipedia.
+- **Above the fold**: The part of a page that people see before they scroll. Closest demo: [Hero + sections](https://kindofui.suryapratik.dev/patterns/hero). Source: Wikipedia.
+- **Visual hierarchy**: The order in which the eye sees the parts of a page, from size, color and place. Closest demo: [Gestalt principles](https://kindofui.suryapratik.dev/patterns/gestalt). Source: Wikipedia.
+- **Z-index**: A CSS value that sets which item is in front when items overlap. Closest demo: [Backdrop (scrim)](https://kindofui.suryapratik.dev/patterns/scrim). Source: Australian state governments.
+- **Main content** (also called main): The part of a page that holds what the page is about. Closest demo: [Holy grail layout](https://kindofui.suryapratik.dev/patterns/holygrail). Source: W3C, MDN.
+- **Article** (also called post): A piece of content that makes sense alone, such as a news story or a comment. Closest demo: [Editorial / typography-led](https://kindofui.suryapratik.dev/patterns/editorial). Source: W3C, MDN.
+- **Region**: A part of a page with its own name, so that people can jump to it with a screen reader. Closest demo: [Semantic HTML & ARIA](https://kindofui.suryapratik.dev/patterns/aria). Source: W3C.
+- **Search region**: The part of a page that holds everything people need for a search. Closest demo: [Semantic HTML & ARIA](https://kindofui.suryapratik.dev/patterns/aria). Source: W3C, MDN.
+- **Application region** (also called application): A part of a page that works as a program and handles the keys itself. Closest demo: [Semantic HTML & ARIA](https://kindofui.suryapratik.dev/patterns/aria). Source: W3C.
+- **Document region** (also called document): A part of an application that people read as a page. Closest demo: [Semantic HTML & ARIA](https://kindofui.suryapratik.dev/patterns/aria). Source: W3C.
+- **Scaffold**: The basic frame of a screen, with places for the bars, the content and the main button. Closest demo: [Holy grail layout](https://kindofui.suryapratik.dev/patterns/holygrail). Source: Material and Android.
+- **Header panel** (also called UI shell right panel): A panel that opens at the right from an icon in the header. Closest demo: [Sidebar / drawer](https://kindofui.suryapratik.dev/patterns/sidebar). Source: Carbon.
 
 ## Media, no demo
 
-- **Figure**: A picture, a chart or a code sample together with its caption. Closest demo: [Image](https://kindofui.vercel.app/patterns/image). Source: MDN, W3C, UK government, European Commission.
-- **Picture-in-picture** (also called PiP): A small video window that stays on top while people do other things. Closest demo: [Floating action button (speed dial)](https://kindofui.vercel.app/patterns/fab). Source: Wikipedia.
-- **Autoplay**: Video or sound that starts without a press on play. Closest demo: [Accessibility-first (WCAG)](https://kindofui.vercel.app/patterns/a11y). Source: Wikipedia.
-- **Closed captions** (also called captions, subtitles): Text on a video that shows the speech and the important sounds. Closest demo: [Accessibility-first (WCAG)](https://kindofui.vercel.app/patterns/a11y). Source: W3C, Wikipedia, MDN.
-- **Transcript**: The full text of a video or a sound recording. Closest demo: [Media player](https://kindofui.vercel.app/patterns/mediaplayer). Source: W3C.
-- **Audio description**: A voice that tells what happens in the picture of a video. Closest demo: [Accessibility-first (WCAG)](https://kindofui.vercel.app/patterns/a11y). Source: W3C.
-- **Text alternative** (also called alternative text, alt text): A text that says what a picture shows, for people who cannot see it. Closest demo: [Image](https://kindofui.vercel.app/patterns/image). Source: W3C.
-- **Thumbnail**: A small version of a picture or a video. Closest demo: [Image](https://kindofui.vercel.app/patterns/image). Source: Wikipedia.
-- **Progress countdown**: A display that shows how much time or work is left. Closest demo: [Loaders & progress](https://kindofui.vercel.app/patterns/loaders). Source: UK government.
-- **Timer**: A clock that shows how much time is left or has gone. Closest demo: [Time limit warning](https://kindofui.vercel.app/patterns/timelimit). Source: W3C, Apple.
-- **Gauge** (also called meter): A bar or a dial that shows a value in a known range, such as the space on a disk. Closest demo: [Loaders & progress](https://kindofui.vercel.app/patterns/loaders). Source: Apple, W3C, MDN.
-- **Activity rings**: Rings that show how close people are to their daily goals for movement. Closest demo: [Loaders & progress](https://kindofui.vercel.app/patterns/loaders). Source: Apple.
-- **Mouse pointer** (also called pointer, cursor): The small arrow on the screen that moves with the mouse. Closest demo: [Text cursor (caret)](https://kindofui.vercel.app/patterns/caret). Source: W3C, MDN, Wikipedia.
-- **Shape**: A circle, a rectangle or another simple outline that a page or an app draws. Closest demo: [Organic / biophilic](https://kindofui.vercel.app/patterns/organic). Source: Microsoft.
-- **Image map** (also called map): A picture with areas that people can press, each with its own link. Closest demo: [Image](https://kindofui.vercel.app/patterns/image). Source: MDN.
-- **Embedded content** (also called embed): Content from another source inside a page, such as a file or a player. Closest demo: [Card layout](https://kindofui.vercel.app/patterns/cards). Source: MDN.
-- **Vector graphic** (also called svg): A drawing made of lines and shapes that stays sharp at each size. Closest demo: [Image](https://kindofui.vercel.app/patterns/image). Source: MDN.
-- **Text track** (also called timed text track): Words that a player shows at the right moment, such as subtitles. Closest demo: [Media player](https://kindofui.vercel.app/patterns/mediaplayer). Source: MDN.
+- **Figure**: A picture, a chart or a code sample together with its caption. Closest demo: [Image](https://kindofui.suryapratik.dev/patterns/image). Source: MDN, W3C, UK government, European Commission.
+- **Picture-in-picture** (also called PiP): A small video window that stays on top while people do other things. Closest demo: [Floating action button (speed dial)](https://kindofui.suryapratik.dev/patterns/fab). Source: Wikipedia.
+- **Autoplay**: Video or sound that starts without a press on play. Closest demo: [Accessibility-first (WCAG)](https://kindofui.suryapratik.dev/patterns/a11y). Source: Wikipedia.
+- **Closed captions** (also called captions, subtitles): Text on a video that shows the speech and the important sounds. Closest demo: [Accessibility-first (WCAG)](https://kindofui.suryapratik.dev/patterns/a11y). Source: W3C, Wikipedia, MDN.
+- **Transcript**: The full text of a video or a sound recording. Closest demo: [Media player](https://kindofui.suryapratik.dev/patterns/mediaplayer). Source: W3C.
+- **Audio description**: A voice that tells what happens in the picture of a video. Closest demo: [Accessibility-first (WCAG)](https://kindofui.suryapratik.dev/patterns/a11y). Source: W3C.
+- **Text alternative** (also called alternative text, alt text): A text that says what a picture shows, for people who cannot see it. Closest demo: [Image](https://kindofui.suryapratik.dev/patterns/image). Source: W3C.
+- **Thumbnail**: A small version of a picture or a video. Closest demo: [Image](https://kindofui.suryapratik.dev/patterns/image). Source: Wikipedia.
+- **Progress countdown**: A display that shows how much time or work is left. Closest demo: [Loaders & progress](https://kindofui.suryapratik.dev/patterns/loaders). Source: UK government.
+- **Timer**: A clock that shows how much time is left or has gone. Closest demo: [Time limit warning](https://kindofui.suryapratik.dev/patterns/timelimit). Source: W3C, Apple.
+- **Gauge** (also called meter): A bar or a dial that shows a value in a known range, such as the space on a disk. Closest demo: [Loaders & progress](https://kindofui.suryapratik.dev/patterns/loaders). Source: Apple, W3C, MDN.
+- **Activity rings**: Rings that show how close people are to their daily goals for movement. Closest demo: [Loaders & progress](https://kindofui.suryapratik.dev/patterns/loaders). Source: Apple.
+- **Mouse pointer** (also called pointer, cursor): The small arrow on the screen that moves with the mouse. Closest demo: [Text cursor (caret)](https://kindofui.suryapratik.dev/patterns/caret). Source: W3C, MDN, Wikipedia.
+- **Shape**: A circle, a rectangle or another simple outline that a page or an app draws. Closest demo: [Organic / biophilic](https://kindofui.suryapratik.dev/patterns/organic). Source: Microsoft.
+- **Image map** (also called map): A picture with areas that people can press, each with its own link. Closest demo: [Image](https://kindofui.suryapratik.dev/patterns/image). Source: MDN.
+- **Embedded content** (also called embed): Content from another source inside a page, such as a file or a player. Closest demo: [Card layout](https://kindofui.suryapratik.dev/patterns/cards). Source: MDN.
+- **Vector graphic** (also called svg): A drawing made of lines and shapes that stays sharp at each size. Closest demo: [Image](https://kindofui.suryapratik.dev/patterns/image). Source: MDN.
+- **Text track** (also called timed text track): Words that a player shows at the right moment, such as subtitles. Closest demo: [Media player](https://kindofui.suryapratik.dev/patterns/mediaplayer). Source: MDN.
 
 ## Charts and diagrams, no demo
 
-- **Chart** (also called data visualization): A picture of data, such as bars, lines or parts of a circle. Closest demo: [Bar chart](https://kindofui.vercel.app/patterns/barchart). Source: Apple, Microsoft, US government, Wikipedia.
-- **Area chart** (also called area graph): A line chart with color below the line. Closest demo: [Line chart](https://kindofui.vercel.app/patterns/linechart). Source: UK government, Microsoft, Wikipedia.
-- **Doughnut chart**: A pie chart with a hole in the middle. Closest demo: [Pie chart](https://kindofui.vercel.app/patterns/piechart). Source: UK government, Microsoft.
-- **Sunburst chart**: Rings around a center that show levels of a total. Closest demo: [Pie chart](https://kindofui.vercel.app/patterns/piechart). Source: Microsoft.
-- **Radar chart** (also called spider chart): A chart with one axis for each value, all from the same center. Closest demo: [Dashboard](https://kindofui.vercel.app/patterns/dashboard). Source: Microsoft, Wikipedia.
-- **Combo chart**: Two chart types in one chart, such as columns and a line. Closest demo: [Dashboard](https://kindofui.vercel.app/patterns/dashboard). Source: Microsoft.
-- **Pareto chart**: Bars from largest to smallest, with a line that shows the running total. Closest demo: [Bar chart](https://kindofui.vercel.app/patterns/barchart). Source: Microsoft, Wikipedia.
-- **Population pyramid**: Two sets of bars, back to back, that show the ages of men and women. Closest demo: [Dashboard](https://kindofui.vercel.app/patterns/dashboard). Source: UK government, Wikipedia.
-- **Dot plot**: Dots on one axis that show and compare values. Closest demo: [Bar chart](https://kindofui.vercel.app/patterns/barchart). Source: Wikipedia.
-- **Violin plot**: A shape that shows where most values of a set are. Closest demo: [Histogram](https://kindofui.vercel.app/patterns/histogram). Source: Wikipedia.
-- **Streamgraph**: Colored bands around a center line that show how parts change over time. Closest demo: [Stacked bar chart](https://kindofui.vercel.app/patterns/stackedbar). Source: Wikipedia.
-- **Choropleth map** (also called filled map): A map in which the color of each area shows its value. Closest demo: [Dashboard](https://kindofui.vercel.app/patterns/dashboard). Source: UK government, Wikipedia.
-- **Cartogram**: A map in which the size of each area shows its value and not its land. Closest demo: [Dashboard](https://kindofui.vercel.app/patterns/dashboard). Source: Wikipedia.
-- **Sankey diagram**: Bands that show how an amount moves from one stage to the next. Closest demo: [Customer journey map](https://kindofui.vercel.app/patterns/journey). Source: Wikipedia.
-- **Chord diagram**: A circle with bands inside it that show the links between groups. Closest demo: [Dashboard](https://kindofui.vercel.app/patterns/dashboard). Source: Wikipedia.
-- **Venn diagram**: Circles that overlap to show what groups have in common. Closest demo: [Dashboard](https://kindofui.vercel.app/patterns/dashboard). Source: Wikipedia.
-- **Flowchart**: Boxes and arrows that show the steps and the decisions of a process. Closest demo: [Customer journey map](https://kindofui.vercel.app/patterns/journey). Source: Wikipedia.
-- **Swimlane** (also called swimlane diagram): A flowchart with one lane for each person or team. Closest demo: [Kanban board](https://kindofui.vercel.app/patterns/kanban). Source: Wikipedia.
-- **Decision tree**: A drawing that splits at each question until it gets to a result. Closest demo: [Customer journey map](https://kindofui.vercel.app/patterns/journey). Source: Wikipedia.
-- **Mind map**: Ideas around one subject, with lines from the center. Closest demo: [Information architecture (sitemap)](https://kindofui.vercel.app/patterns/ia). Source: Wikipedia.
-- **Organizational chart**: Boxes that show who is in a group and who reports to whom. Closest demo: [Information architecture (sitemap)](https://kindofui.vercel.app/patterns/ia). Source: Wikipedia.
-- **Network diagram**: Points with lines between them that show how things are connected. Closest demo: [Information architecture (sitemap)](https://kindofui.vercel.app/patterns/ia). Source: Wikipedia.
-- **Seating plan** (also called seating chart, seat map): A map of the seats in a room, a plane or a theatre. Closest demo: [12-column grid](https://kindofui.vercel.app/patterns/grid12). Source: Wikipedia.
+- **Chart** (also called data visualization): A picture of data, such as bars, lines or parts of a circle. Closest demo: [Bar chart](https://kindofui.suryapratik.dev/patterns/barchart). Source: Apple, Microsoft, US government, Wikipedia.
+- **Area chart** (also called area graph): A line chart with color below the line. Closest demo: [Line chart](https://kindofui.suryapratik.dev/patterns/linechart). Source: UK government, Microsoft, Wikipedia.
+- **Doughnut chart**: A pie chart with a hole in the middle. Closest demo: [Pie chart](https://kindofui.suryapratik.dev/patterns/piechart). Source: UK government, Microsoft.
+- **Sunburst chart**: Rings around a center that show levels of a total. Closest demo: [Pie chart](https://kindofui.suryapratik.dev/patterns/piechart). Source: Microsoft.
+- **Radar chart** (also called spider chart): A chart with one axis for each value, all from the same center. Closest demo: [Dashboard](https://kindofui.suryapratik.dev/patterns/dashboard). Source: Microsoft, Wikipedia.
+- **Combo chart**: Two chart types in one chart, such as columns and a line. Closest demo: [Dashboard](https://kindofui.suryapratik.dev/patterns/dashboard). Source: Microsoft.
+- **Pareto chart**: Bars from largest to smallest, with a line that shows the running total. Closest demo: [Bar chart](https://kindofui.suryapratik.dev/patterns/barchart). Source: Microsoft, Wikipedia.
+- **Population pyramid**: Two sets of bars, back to back, that show the ages of men and women. Closest demo: [Dashboard](https://kindofui.suryapratik.dev/patterns/dashboard). Source: UK government, Wikipedia.
+- **Dot plot**: Dots on one axis that show and compare values. Closest demo: [Bar chart](https://kindofui.suryapratik.dev/patterns/barchart). Source: Wikipedia.
+- **Violin plot**: A shape that shows where most values of a set are. Closest demo: [Histogram](https://kindofui.suryapratik.dev/patterns/histogram). Source: Wikipedia.
+- **Streamgraph**: Colored bands around a center line that show how parts change over time. Closest demo: [Stacked bar chart](https://kindofui.suryapratik.dev/patterns/stackedbar). Source: Wikipedia.
+- **Choropleth map** (also called filled map): A map in which the color of each area shows its value. Closest demo: [Dashboard](https://kindofui.suryapratik.dev/patterns/dashboard). Source: UK government, Wikipedia.
+- **Cartogram**: A map in which the size of each area shows its value and not its land. Closest demo: [Dashboard](https://kindofui.suryapratik.dev/patterns/dashboard). Source: Wikipedia.
+- **Sankey diagram**: Bands that show how an amount moves from one stage to the next. Closest demo: [Customer journey map](https://kindofui.suryapratik.dev/patterns/journey). Source: Wikipedia.
+- **Chord diagram**: A circle with bands inside it that show the links between groups. Closest demo: [Dashboard](https://kindofui.suryapratik.dev/patterns/dashboard). Source: Wikipedia.
+- **Venn diagram**: Circles that overlap to show what groups have in common. Closest demo: [Dashboard](https://kindofui.suryapratik.dev/patterns/dashboard). Source: Wikipedia.
+- **Flowchart**: Boxes and arrows that show the steps and the decisions of a process. Closest demo: [Customer journey map](https://kindofui.suryapratik.dev/patterns/journey). Source: Wikipedia.
+- **Swimlane** (also called swimlane diagram): A flowchart with one lane for each person or team. Closest demo: [Kanban board](https://kindofui.suryapratik.dev/patterns/kanban). Source: Wikipedia.
+- **Decision tree**: A drawing that splits at each question until it gets to a result. Closest demo: [Customer journey map](https://kindofui.suryapratik.dev/patterns/journey). Source: Wikipedia.
+- **Mind map**: Ideas around one subject, with lines from the center. Closest demo: [Information architecture (sitemap)](https://kindofui.suryapratik.dev/patterns/ia). Source: Wikipedia.
+- **Organizational chart**: Boxes that show who is in a group and who reports to whom. Closest demo: [Information architecture (sitemap)](https://kindofui.suryapratik.dev/patterns/ia). Source: Wikipedia.
+- **Network diagram**: Points with lines between them that show how things are connected. Closest demo: [Information architecture (sitemap)](https://kindofui.suryapratik.dev/patterns/ia). Source: Wikipedia.
+- **Seating plan** (also called seating chart, seat map): A map of the seats in a room, a plane or a theatre. Closest demo: [12-column grid](https://kindofui.suryapratik.dev/patterns/grid12). Source: Wikipedia.
 
 ## Watch, phone and TV, no demo
 
-- **Widget**: A small view on the home screen with facts or controls from an app. Closest demo: [Bento grid](https://kindofui.vercel.app/patterns/bento). Source: W3C, Apple.
-- **Live Activity**: A small view on the lock screen that follows something as it happens. Closest demo: [Notification center](https://kindofui.vercel.app/patterns/notifications). Source: Apple.
-- **Complication**: A small piece of information on a watch face. Closest demo: [Dashboard](https://kindofui.vercel.app/patterns/dashboard). Source: Apple.
-- **Watch face**: The main screen of a smart watch, with the time. Closest demo: [Dashboard](https://kindofui.vercel.app/patterns/dashboard). Source: Apple.
-- **Control**: A button or a switch that people can use from the quick settings or the lock screen. Closest demo: [Settings page](https://kindofui.vercel.app/patterns/settings). Source: Apple.
-- **Top Shelf**: The large area at the top of a TV home screen that shows content from an app. Closest demo: [Horizontal scroll rows (shelves)](https://kindofui.vercel.app/patterns/shelf). Source: Apple.
-- **Ornament**: A set of controls that floats next to a window in a headset. Closest demo: [Spatial UI](https://kindofui.vercel.app/patterns/spatial). Source: Apple.
-- **Haptics** (also called playing haptics): Small movements of the device that people feel as a response. Closest demo: [Microinteractions](https://kindofui.vercel.app/patterns/micro). Source: Apple.
+- **Widget**: A small view on the home screen with facts or controls from an app. Closest demo: [Bento grid](https://kindofui.suryapratik.dev/patterns/bento). Source: W3C, Apple.
+- **Live Activity**: A small view on the lock screen that follows something as it happens. Closest demo: [Notification center](https://kindofui.suryapratik.dev/patterns/notifications). Source: Apple.
+- **Complication**: A small piece of information on a watch face. Closest demo: [Dashboard](https://kindofui.suryapratik.dev/patterns/dashboard). Source: Apple.
+- **Watch face**: The main screen of a smart watch, with the time. Closest demo: [Dashboard](https://kindofui.suryapratik.dev/patterns/dashboard). Source: Apple.
+- **Control**: A button or a switch that people can use from the quick settings or the lock screen. Closest demo: [Settings page](https://kindofui.suryapratik.dev/patterns/settings). Source: Apple.
+- **Top Shelf**: The large area at the top of a TV home screen that shows content from an app. Closest demo: [Horizontal scroll rows (shelves)](https://kindofui.suryapratik.dev/patterns/shelf). Source: Apple.
+- **Ornament**: A set of controls that floats next to a window in a headset. Closest demo: [Spatial UI](https://kindofui.suryapratik.dev/patterns/spatial). Source: Apple.
+- **Haptics** (also called playing haptics): Small movements of the device that people feel as a response. Closest demo: [Microinteractions](https://kindofui.suryapratik.dev/patterns/micro). Source: Apple.
 
 ## States, input and access, no demo
 
-- **Focus indicator** (also called focus ring): The outline that shows which control the keyboard is on. Closest demo: [Visible focus states](https://kindofui.vercel.app/patterns/focus). Source: W3C, Apple, MDN.
-- **Focus order** (also called tab order): The order in which the Tab key moves through the controls. Closest demo: [Visible focus states](https://kindofui.vercel.app/patterns/focus). Source: W3C.
-- **Roving tabindex**: A method that makes Tab reach a group once and lets the arrow keys move inside it. Closest demo: [Tabs & segmented control](https://kindofui.vercel.app/patterns/tabs). Source: W3C.
-- **Keyboard trap**: A fault that keeps the keyboard focus in one part of a page. Closest demo: [Visible focus states](https://kindofui.vercel.app/patterns/focus). Source: W3C.
-- **Screenreader only** (also called visually hidden): Text that people cannot see but that a screen reader reads. Closest demo: [Semantic HTML & ARIA](https://kindofui.vercel.app/patterns/aria). Source: Canadian government.
-- **Target size** (also called touch target): The size of the area that people can press. Closest demo: [Fitts's law](https://kindofui.vercel.app/patterns/fitts). Source: W3C.
-- **Contrast ratio** (also called color contrast): A number that shows how different the text color is from the color behind it. Closest demo: [Accessibility-first (WCAG)](https://kindofui.vercel.app/patterns/a11y). Source: W3C.
-- **Touch and hold** (also called long press): A press that people keep for a moment to see more options. Closest demo: [Gesture-based UI](https://kindofui.vercel.app/patterns/swipe). Source: Apple.
-- **Double tap**: Two fast presses with a finger, often to zoom or to like. Closest demo: [Gesture-based UI](https://kindofui.vercel.app/patterns/swipe). Source: Apple.
-- **Pinch** (also called pinch to zoom): Two fingers that move together or apart to change the size. Closest demo: [Gesture-based UI](https://kindofui.vercel.app/patterns/swipe). Source: Apple.
-- **Page zooming**: A function that makes the whole page larger or smaller. Closest demo: [Mobile-first & responsive](https://kindofui.vercel.app/patterns/responsive). Source: Wikipedia.
-- **Selection**: The items or the text that people chose for the next action. Closest demo: [Drag and drop reorder](https://kindofui.vercel.app/patterns/dragdrop). Source: Apple, Wikipedia.
-- **Copy and paste**: Commands that put content on the clipboard and place it in another position. Closest demo: [Selection toolbar](https://kindofui.vercel.app/patterns/bubblemenu). Source: Material and Android.
-- **Trash** (also called recycle bin): A place that keeps deleted items until people remove them for good. Closest demo: [Modals & toasts](https://kindofui.vercel.app/patterns/modal). Source: Wikipedia.
-- **Command-line interface** (also called command line, CLI): A screen in which people type commands and read the results as text. Closest demo: [ASCII / dithering](https://kindofui.vercel.app/patterns/ascii). Source: Wikipedia.
-- **Voice user interface** (also called VUI): An interface that people use with speech. Closest demo: [Voice & multimodal input](https://kindofui.vercel.app/patterns/voice). Source: Wikipedia.
-- **Zooming user interface** (also called zoomable user interface, ZUI): A large area that people move and zoom to find content. Closest demo: [Spatial UI](https://kindofui.vercel.app/patterns/spatial). Source: Wikipedia.
-- **Zebra striping**: A light color on every second row of a table. Closest demo: [Sortable data table](https://kindofui.vercel.app/patterns/datatable). Source: Wikipedia.
-- **Page not found page** (also called 404 page, page not found): The page that people see when an address does not exist. Closest demo: [Error states](https://kindofui.vercel.app/patterns/errors). Source: UK government.
-- **Service unavailable page** (also called problem with the service pages): The page that people see when a service does not work. Closest demo: [Error states](https://kindofui.vercel.app/patterns/errors). Source: UK government.
-- **Confirmation page**: The page after a finished task. It says that all went well and what happens next. Closest demo: [Stepper / wizard](https://kindofui.vercel.app/patterns/stepper). Source: UK government.
-- **Landing page** (also called squeeze page): A page that visitors reach from an advert or a link, made for one goal. Closest demo: [Hero + sections](https://kindofui.vercel.app/patterns/hero). Source: Wikipedia.
-- **User profile**: A page or a set of data about one person. Closest demo: [Settings page](https://kindofui.vercel.app/patterns/settings). Source: Wikipedia.
-- **Changelog** (also called release notes): A list of the changes in each version of a product. Closest demo: [Timeline](https://kindofui.vercel.app/patterns/timeline). Source: Wikipedia, Australian state governments.
+- **Focus indicator** (also called focus ring): The outline that shows which control the keyboard is on. Closest demo: [Visible focus states](https://kindofui.suryapratik.dev/patterns/focus). Source: W3C, Apple, MDN.
+- **Focus order** (also called tab order): The order in which the Tab key moves through the controls. Closest demo: [Visible focus states](https://kindofui.suryapratik.dev/patterns/focus). Source: W3C.
+- **Roving tabindex**: A method that makes Tab reach a group once and lets the arrow keys move inside it. Closest demo: [Tabs & segmented control](https://kindofui.suryapratik.dev/patterns/tabs). Source: W3C.
+- **Keyboard trap**: A fault that keeps the keyboard focus in one part of a page. Closest demo: [Visible focus states](https://kindofui.suryapratik.dev/patterns/focus). Source: W3C.
+- **Screenreader only** (also called visually hidden): Text that people cannot see but that a screen reader reads. Closest demo: [Semantic HTML & ARIA](https://kindofui.suryapratik.dev/patterns/aria). Source: Canadian government.
+- **Target size** (also called touch target): The size of the area that people can press. Closest demo: [Fitts's law](https://kindofui.suryapratik.dev/patterns/fitts). Source: W3C.
+- **Contrast ratio** (also called color contrast): A number that shows how different the text color is from the color behind it. Closest demo: [Accessibility-first (WCAG)](https://kindofui.suryapratik.dev/patterns/a11y). Source: W3C.
+- **Touch and hold** (also called long press): A press that people keep for a moment to see more options. Closest demo: [Gesture-based UI](https://kindofui.suryapratik.dev/patterns/swipe). Source: Apple.
+- **Double tap**: Two fast presses with a finger, often to zoom or to like. Closest demo: [Gesture-based UI](https://kindofui.suryapratik.dev/patterns/swipe). Source: Apple.
+- **Pinch** (also called pinch to zoom): Two fingers that move together or apart to change the size. Closest demo: [Gesture-based UI](https://kindofui.suryapratik.dev/patterns/swipe). Source: Apple.
+- **Page zooming**: A function that makes the whole page larger or smaller. Closest demo: [Mobile-first & responsive](https://kindofui.suryapratik.dev/patterns/responsive). Source: Wikipedia.
+- **Selection**: The items or the text that people chose for the next action. Closest demo: [Drag and drop reorder](https://kindofui.suryapratik.dev/patterns/dragdrop). Source: Apple, Wikipedia.
+- **Copy and paste**: Commands that put content on the clipboard and place it in another position. Closest demo: [Selection toolbar](https://kindofui.suryapratik.dev/patterns/bubblemenu). Source: Material and Android.
+- **Trash** (also called recycle bin): A place that keeps deleted items until people remove them for good. Closest demo: [Modals & toasts](https://kindofui.suryapratik.dev/patterns/modal). Source: Wikipedia.
+- **Command-line interface** (also called command line, CLI): A screen in which people type commands and read the results as text. Closest demo: [ASCII / dithering](https://kindofui.suryapratik.dev/patterns/ascii). Source: Wikipedia.
+- **Voice user interface** (also called VUI): An interface that people use with speech. Closest demo: [Voice & multimodal input](https://kindofui.suryapratik.dev/patterns/voice). Source: Wikipedia.
+- **Zooming user interface** (also called zoomable user interface, ZUI): A large area that people move and zoom to find content. Closest demo: [Spatial UI](https://kindofui.suryapratik.dev/patterns/spatial). Source: Wikipedia.
+- **Zebra striping**: A light color on every second row of a table. Closest demo: [Sortable data table](https://kindofui.suryapratik.dev/patterns/datatable). Source: Wikipedia.
+- **Page not found page** (also called 404 page, page not found): The page that people see when an address does not exist. Closest demo: [Error states](https://kindofui.suryapratik.dev/patterns/errors). Source: UK government.
+- **Service unavailable page** (also called problem with the service pages): The page that people see when a service does not work. Closest demo: [Error states](https://kindofui.suryapratik.dev/patterns/errors). Source: UK government.
+- **Confirmation page**: The page after a finished task. It says that all went well and what happens next. Closest demo: [Stepper / wizard](https://kindofui.suryapratik.dev/patterns/stepper). Source: UK government.
+- **Landing page** (also called squeeze page): A page that visitors reach from an advert or a link, made for one goal. Closest demo: [Hero + sections](https://kindofui.suryapratik.dev/patterns/hero). Source: Wikipedia.
+- **User profile**: A page or a set of data about one person. Closest demo: [Settings page](https://kindofui.suryapratik.dev/patterns/settings). Source: Wikipedia.
+- **Changelog** (also called release notes): A list of the changes in each version of a product. Closest demo: [Timeline](https://kindofui.suryapratik.dev/patterns/timeline). Source: Wikipedia, Australian state governments.
 
 ## States
 
-- **Mouseover** (also called hover state, hover, hovered, hover effect, rollover): The change in an item when the pointer is over it. The demo that shows it: [Button](https://kindofui.vercel.app/patterns/button). Source: Wikipedia, Carbon, Material and Android.
-- **Pressed state** (also called pressed, active state): The change in a button while people press it. The demo that shows it: [Button](https://kindofui.vercel.app/patterns/button). Source: W3C, Material and Android, Carbon.
-- **Disabled state** (also called disabled, unavailable): A control that people can see but cannot use now. The demo that shows it: [Button](https://kindofui.vercel.app/patterns/button). Source: W3C, MDN, Carbon, Apple.
-- **Enabled state** (also called enabled, default state): A control that is ready for use, with nothing on or near it. Closest demo: [Button](https://kindofui.vercel.app/patterns/button). Source: MDN, Carbon, Material and Android.
-- **Read-only state** (also called read only, read-only field): A field that people can read and copy but not change. The demo that shows it: [Text input](https://kindofui.vercel.app/patterns/textinput). Source: W3C, MDN, Carbon.
-- **Invalid state** (also called invalid, invalid field): A field with an answer that is not right yet. The demo that shows it: [Inline form validation](https://kindofui.vercel.app/patterns/validation). Source: W3C, MDN, Carbon.
-- **Valid state** (also called valid, success state): A field with an answer that passed the check. Closest demo: [Text input](https://kindofui.vercel.app/patterns/textinput). Source: W3C, MDN, Carbon.
-- **Warning state**: A field whose answer can stay but may cause a problem. Closest demo: [Inline form validation](https://kindofui.vercel.app/patterns/validation). Source: Carbon.
-- **Optional field** (also called optional): A field that people can leave empty. The demo that shows it: [Form layout](https://kindofui.vercel.app/patterns/formlayout). Source: MDN, Carbon, Material and Android.
-- **Out of range**: A number that is lower or higher than the field accepts. Closest demo: [Number stepper](https://kindofui.vercel.app/patterns/numstep). Source: W3C, MDN.
-- **Autofilled state** (also called autofilled): A field that the browser filled in for the person. Closest demo: [Autocomplete](https://kindofui.vercel.app/patterns/autocomplete). Source: MDN.
-- **Visited link** (also called visited): A link to a page that the person opened before. The demo that shows it: [Link](https://kindofui.vercel.app/patterns/link). Source: MDN, Carbon.
-- **Tri-state checkbox** (also called indeterminate state, indeterminate checkbox, indeterminate, mixed state): A checkbox with a third state for a group in which only some options are ticked. The demo that shows it: [Checkbox](https://kindofui.vercel.app/patterns/checkbox). Source: W3C, MDN, Carbon, Apple.
-- **Checked state** (also called checked, on state): A checkbox, radio button or switch that is on. The demo that shows it: [Checkbox](https://kindofui.vercel.app/patterns/checkbox). Source: W3C, MDN, Material and Android, Carbon.
-- **Unchecked state** (also called unchecked, off state): A checkbox, radio button or switch that is off. The demo that shows it: [Checkbox](https://kindofui.vercel.app/patterns/checkbox). Source: W3C, Material and Android, Carbon.
-- **Selected state** (also called selected): The item that people picked, in a list, a set of tabs or a table. The demo that shows it: [Tree view](https://kindofui.vercel.app/patterns/treeview). Source: W3C, Material and Android, Carbon, Apple.
-- **Current item** (also called current, current page, current step): The one item in a set that shows where people are now. The demo that shows it: [Bottom tab bar](https://kindofui.vercel.app/patterns/tabbar). Source: W3C, MDN, Carbon, Apple.
-- **Expanded state** (also called expanded, open state): A part that is open and shows its content. The demo that shows it: [Accordion](https://kindofui.vercel.app/patterns/accordion). Source: W3C, MDN, Material and Android, Carbon, Apple.
-- **Collapsed state** (also called collapsed, closed state): A part that is closed and hides its content. The demo that shows it: [Accordion](https://kindofui.vercel.app/patterns/accordion). Source: W3C, Material and Android, Carbon, Apple.
-- **Busy state** (also called busy, loading state): A part that is still at work, so people must wait for it. The demo that shows it: [Button](https://kindofui.vercel.app/patterns/button). Source: W3C, Carbon, Apple.
-- **Offline state** (also called offline): What people see and can still do when there is no connection. The demo that shows it: [Optimistic UI](https://kindofui.vercel.app/patterns/optimistic). Source: Apple.
-- **Dragged state** (also called dragged, grabbed): An item that people hold and move. The demo that shows it: [Drag and drop reorder](https://kindofui.vercel.app/patterns/dragdrop). Source: W3C, Material and Android, Apple, Carbon.
-- **Sorted column** (also called sorted, ascending, descending): A column whose order the table follows, from low to high or from high to low. The demo that shows it: [Sortable data table](https://kindofui.vercel.app/patterns/datatable). Source: W3C, Carbon.
-- **Full-screen mode** (also called full screen, fullscreen): One part of the page fills the whole screen. Closest demo: [Image gallery](https://kindofui.vercel.app/patterns/gallery). Source: MDN, Material and Android, Apple.
-- **Muted state** (also called muted): A video or a sound that plays with no sound. The demo that shows it: [Media player](https://kindofui.vercel.app/patterns/mediaplayer). Source: MDN.
-- **Paused state** (also called paused): A video, a sound or a movement that stopped and can go on. The demo that shows it: [Media player](https://kindofui.vercel.app/patterns/mediaplayer). Source: MDN.
-- **Buffering** (also called stalled): A video that waits for more data before it can go on. Closest demo: [Loaders & progress](https://kindofui.vercel.app/patterns/loaders). Source: MDN.
-- **Unread state** (also called unread): A message that the person did not open yet. The demo that shows it: [Notification center](https://kindofui.vercel.app/patterns/notifications). Source: Apple, Carbon.
+- **Mouseover** (also called hover state, hover, hovered, hover effect, rollover): The change in an item when the pointer is over it. The demo that shows it: [Button](https://kindofui.suryapratik.dev/patterns/button). Source: Wikipedia, Carbon, Material and Android.
+- **Pressed state** (also called pressed, active state): The change in a button while people press it. The demo that shows it: [Button](https://kindofui.suryapratik.dev/patterns/button). Source: W3C, Material and Android, Carbon.
+- **Disabled state** (also called disabled, unavailable): A control that people can see but cannot use now. The demo that shows it: [Button](https://kindofui.suryapratik.dev/patterns/button). Source: W3C, MDN, Carbon, Apple.
+- **Enabled state** (also called enabled, default state): A control that is ready for use, with nothing on or near it. Closest demo: [Button](https://kindofui.suryapratik.dev/patterns/button). Source: MDN, Carbon, Material and Android.
+- **Read-only state** (also called read only, read-only field): A field that people can read and copy but not change. The demo that shows it: [Text input](https://kindofui.suryapratik.dev/patterns/textinput). Source: W3C, MDN, Carbon.
+- **Invalid state** (also called invalid, invalid field): A field with an answer that is not right yet. The demo that shows it: [Inline form validation](https://kindofui.suryapratik.dev/patterns/validation). Source: W3C, MDN, Carbon.
+- **Valid state** (also called valid, success state): A field with an answer that passed the check. Closest demo: [Text input](https://kindofui.suryapratik.dev/patterns/textinput). Source: W3C, MDN, Carbon.
+- **Warning state**: A field whose answer can stay but may cause a problem. Closest demo: [Inline form validation](https://kindofui.suryapratik.dev/patterns/validation). Source: Carbon.
+- **Optional field** (also called optional): A field that people can leave empty. The demo that shows it: [Form layout](https://kindofui.suryapratik.dev/patterns/formlayout). Source: MDN, Carbon, Material and Android.
+- **Out of range**: A number that is lower or higher than the field accepts. Closest demo: [Number stepper](https://kindofui.suryapratik.dev/patterns/numstep). Source: W3C, MDN.
+- **Autofilled state** (also called autofilled): A field that the browser filled in for the person. Closest demo: [Autocomplete](https://kindofui.suryapratik.dev/patterns/autocomplete). Source: MDN.
+- **Visited link** (also called visited): A link to a page that the person opened before. The demo that shows it: [Link](https://kindofui.suryapratik.dev/patterns/link). Source: MDN, Carbon.
+- **Tri-state checkbox** (also called indeterminate state, indeterminate checkbox, indeterminate, mixed state): A checkbox with a third state for a group in which only some options are ticked. The demo that shows it: [Checkbox](https://kindofui.suryapratik.dev/patterns/checkbox). Source: W3C, MDN, Carbon, Apple.
+- **Checked state** (also called checked, on state): A checkbox, radio button or switch that is on. The demo that shows it: [Checkbox](https://kindofui.suryapratik.dev/patterns/checkbox). Source: W3C, MDN, Material and Android, Carbon.
+- **Unchecked state** (also called unchecked, off state): A checkbox, radio button or switch that is off. The demo that shows it: [Checkbox](https://kindofui.suryapratik.dev/patterns/checkbox). Source: W3C, Material and Android, Carbon.
+- **Selected state** (also called selected): The item that people picked, in a list, a set of tabs or a table. The demo that shows it: [Tree view](https://kindofui.suryapratik.dev/patterns/treeview). Source: W3C, Material and Android, Carbon, Apple.
+- **Current item** (also called current, current page, current step): The one item in a set that shows where people are now. The demo that shows it: [Bottom tab bar](https://kindofui.suryapratik.dev/patterns/tabbar). Source: W3C, MDN, Carbon, Apple.
+- **Expanded state** (also called expanded, open state): A part that is open and shows its content. The demo that shows it: [Accordion](https://kindofui.suryapratik.dev/patterns/accordion). Source: W3C, MDN, Material and Android, Carbon, Apple.
+- **Collapsed state** (also called collapsed, closed state): A part that is closed and hides its content. The demo that shows it: [Accordion](https://kindofui.suryapratik.dev/patterns/accordion). Source: W3C, Material and Android, Carbon, Apple.
+- **Busy state** (also called busy, loading state): A part that is still at work, so people must wait for it. The demo that shows it: [Button](https://kindofui.suryapratik.dev/patterns/button). Source: W3C, Carbon, Apple.
+- **Offline state** (also called offline): What people see and can still do when there is no connection. The demo that shows it: [Optimistic UI](https://kindofui.suryapratik.dev/patterns/optimistic). Source: Apple.
+- **Dragged state** (also called dragged, grabbed): An item that people hold and move. The demo that shows it: [Drag and drop reorder](https://kindofui.suryapratik.dev/patterns/dragdrop). Source: W3C, Material and Android, Apple, Carbon.
+- **Sorted column** (also called sorted, ascending, descending): A column whose order the table follows, from low to high or from high to low. The demo that shows it: [Sortable data table](https://kindofui.suryapratik.dev/patterns/datatable). Source: W3C, Carbon.
+- **Full-screen mode** (also called full screen, fullscreen): One part of the page fills the whole screen. Closest demo: [Image gallery](https://kindofui.suryapratik.dev/patterns/gallery). Source: MDN, Material and Android, Apple.
+- **Muted state** (also called muted): A video or a sound that plays with no sound. The demo that shows it: [Media player](https://kindofui.suryapratik.dev/patterns/mediaplayer). Source: MDN.
+- **Paused state** (also called paused): A video, a sound or a movement that stopped and can go on. The demo that shows it: [Media player](https://kindofui.suryapratik.dev/patterns/mediaplayer). Source: MDN.
+- **Buffering** (also called stalled): A video that waits for more data before it can go on. Closest demo: [Loaders & progress](https://kindofui.suryapratik.dev/patterns/loaders). Source: MDN.
+- **Unread state** (also called unread): A message that the person did not open yet. The demo that shows it: [Notification center](https://kindofui.suryapratik.dev/patterns/notifications). Source: Apple, Carbon.
 
 ## Parts of a component
 
-- **Slider handle** (also called slider thumb): The piece that people drag along the line. Part of: [Range slider](https://kindofui.vercel.app/patterns/rangeslider). Source: Material and Android, Carbon, MDN.
-- **Slider track**: The line on which the handle moves. Part of: [Range slider](https://kindofui.vercel.app/patterns/rangeslider). Source: Apple, Carbon.
-- **Value indicator**: A small label that shows the value while people drag. Part of: [Range slider](https://kindofui.vercel.app/patterns/rangeslider). Source: Material and Android.
-- **Tick marks** (also called stop indicators): Small marks at the values where the handle can stop. Part of: [Range slider](https://kindofui.vercel.app/patterns/rangeslider). Source: Apple, Material and Android.
-- **Switch handle** (also called switch thumb): The round piece that moves from one side of a switch to the other. Part of: [Switch](https://kindofui.vercel.app/patterns/switch). Source: Material and Android.
-- **Switch track**: The long rounded shape in which the handle of a switch moves. Part of: [Switch](https://kindofui.vercel.app/patterns/switch). Source: Material and Android.
-- **Tooltip arrow** (also called caret tip, popover arrow, popover tip): The small point of a tooltip or popover that shows what it belongs to. Part of: [Tooltips & popovers](https://kindofui.vercel.app/patterns/tooltip). Source: Apple, Carbon.
-- **Tooltip trigger** (also called UI trigger, popover trigger): The item that opens a tooltip or a popover. Part of: [Tooltips & popovers](https://kindofui.vercel.app/patterns/tooltip). Source: Carbon, a component library.
-- **Tab list** (also called tablist): The row that holds all the tabs. Part of: [Tabs & segmented control](https://kindofui.vercel.app/patterns/tabs). Source: W3C, Carbon.
-- **Tab panel** (also called tabpanel): The content that belongs to one tab. Part of: [Tabs & segmented control](https://kindofui.vercel.app/patterns/tabs). Source: W3C, Carbon.
-- **Selected tab** (also called active tab): The tab whose content shows now. Part of: [Tabs & segmented control](https://kindofui.vercel.app/patterns/tabs). Source: W3C, Material and Android, Carbon.
-- **Active indicator** (also called tab indicator): The line or shape that marks the selected tab or menu item. Part of: [Tabs & segmented control](https://kindofui.vercel.app/patterns/tabs). Source: Material and Android.
-- **Dialog title** (also called modal title, dialog header): The words at the top of a dialog that say what it is about. Part of: [Modals & toasts](https://kindofui.vercel.app/patterns/modal). Source: Material and Android, Carbon.
-- **Dialog body** (also called modal body, dialog content): The part of a dialog between its title and its buttons. Part of: [Modals & toasts](https://kindofui.vercel.app/patterns/modal). Source: Carbon.
-- **Dialog footer** (also called modal footer): The row at the bottom of a dialog with its buttons. Part of: [Modals & toasts](https://kindofui.vercel.app/patterns/modal). Source: Carbon.
-- **Sheet handle** (also called grabber, sheet drag handle): The short line at the top of a sheet. People drag it to make the sheet larger or smaller. Part of: [Bottom sheet](https://kindofui.vercel.app/patterns/bottomsheet). Source: Apple, Material and Android.
-- **Sheet detent** (also called detent): A height at which a sheet stops, such as half of the screen. Part of: [Bottom sheet](https://kindofui.vercel.app/patterns/bottomsheet). Source: Apple.
-- **Menu item** (also called menuitem): One command in a menu. Part of: [Dropdown menu](https://kindofui.vercel.app/patterns/dropdown). Source: W3C, Material and Android, Carbon, Apple.
-- **Checkable menu item** (also called menuitemcheckbox, menuitemradio, menu item checkbox, menu item radio): A line in a menu that turns something on or off. Part of: [Dropdown menu](https://kindofui.vercel.app/patterns/dropdown). Source: W3C.
-- **Menu divider** (also called menu separator): A thin line between two groups of commands in a menu. Part of: [Dropdown menu](https://kindofui.vercel.app/patterns/dropdown). Source: Carbon.
-- **Submenu indicator**: The small arrow on a menu item that opens one more menu. Part of: [Dropdown menu](https://kindofui.vercel.app/patterns/dropdown). Source: Carbon.
-- **Option** (also called select option, listbox option): One choice in a list. Part of: [Select](https://kindofui.vercel.app/patterns/select). Source: W3C, MDN, Carbon.
-- **Option group** (also called optgroup): A set of choices with a title inside a longer list. Part of: [Select](https://kindofui.vercel.app/patterns/select). Source: MDN.
-- **Picker icon**: The small arrow on a closed field that opens a list. Part of: [Select](https://kindofui.vercel.app/patterns/select). Source: MDN.
-- **Check mark** (also called checkmark): The tick in a checkbox, or next to a chosen line in a list. Part of: [Checkbox](https://kindofui.vercel.app/patterns/checkbox). Source: MDN, Apple.
-- **Column header** (also called columnheader, table header, column heading, th): The cell at the top of a column that names it. Part of: [Sortable data table](https://kindofui.vercel.app/patterns/datatable). Source: W3C, Carbon, MDN.
-- **Row header** (also called rowheader): The cell at the start of a row that names it. Part of: [Sortable data table](https://kindofui.vercel.app/patterns/datatable). Source: W3C, Carbon.
-- **Table row** (also called row, tr): One line of a table. Part of: [Sortable data table](https://kindofui.vercel.app/patterns/datatable). Source: W3C, MDN, Carbon.
-- **Table cell** (also called cell, gridcell, grid cell, td): One box of a table, where a row meets a column. Part of: [Sortable data table](https://kindofui.vercel.app/patterns/datatable). Source: W3C, MDN, Carbon.
-- **Table toolbar**: The bar above a table with its search, filters and actions. Part of: [Sortable data table](https://kindofui.vercel.app/patterns/datatable). Source: Carbon.
-- **Sort icon** (also called sort button): The arrow in a column title that shows or changes the order. Part of: [Sortable data table](https://kindofui.vercel.app/patterns/datatable). Source: Carbon.
-- **Tree item** (also called treeitem, tree node): One line in a tree. Part of: [Tree view](https://kindofui.vercel.app/patterns/treeview). Source: W3C.
-- **Branch node** (also called parent node): A line in a tree that holds other lines. Part of: [Tree view](https://kindofui.vercel.app/patterns/treeview). Source: Carbon.
-- **Leaf node**: A line in a tree that holds no other lines. Part of: [Tree view](https://kindofui.vercel.app/patterns/treeview). Source: Carbon, W3C.
-- **Disclosure triangle** (also called disclosure indicator): The small arrow that opens or closes a line or a part. Part of: [Tree view](https://kindofui.vercel.app/patterns/treeview). Source: Apple.
-- **Accordion header** (also called accordion trigger): The line that people press to open one part of an accordion. Part of: [Accordion](https://kindofui.vercel.app/patterns/accordion). Source: Carbon.
-- **Accordion panel** (also called accordion content): The content that an accordion shows below its header. Part of: [Accordion](https://kindofui.vercel.app/patterns/accordion). Source: Carbon.
-- **Leading icon**: A small picture at the start of a field, a button or a line. Part of: [Text input](https://kindofui.vercel.app/patterns/textinput). Source: Material and Android.
-- **Trailing icon**: A small picture or button at the end of a field, a button or a line. Part of: [Text input](https://kindofui.vercel.app/patterns/textinput). Source: Material and Android.
-- **Clear button** (also called search cancel button): The small x that empties a field. Part of: [Search as you type, done right](https://kindofui.vercel.app/patterns/debounce). Source: Apple, MDN.
-- **Search icon** (also called magnifying glass): The small picture of a lens that marks a search field. Part of: [Search as you type, done right](https://kindofui.vercel.app/patterns/debounce). Source: Carbon, Apple, Material and Android.
-- **Scope bar**: A row of buttons that limits a search to one kind of result. Part of: [Faceted search & filters](https://kindofui.vercel.app/patterns/facets). Source: Apple.
-- **Fieldset legend** (also called group label): The question or title above a set of checkboxes or radio buttons. Part of: [Radio buttons](https://kindofui.vercel.app/patterns/radio). Source: Carbon.
-- **Progress track**: The empty line that a progress bar fills. Part of: [Loaders & progress](https://kindofui.vercel.app/patterns/loaders). Source: Apple, Material and Android.
-- **Bar indicator**: The filled part of a progress bar. Part of: [Loaders & progress](https://kindofui.vercel.app/patterns/loaders). Source: Carbon.
-- **Card header** (also called card title): The top of a card with its title. Part of: [Card layout](https://kindofui.vercel.app/patterns/cards). Source: Microsoft.
-- **Card footer**: The bottom of a card with its buttons or links. Part of: [Card layout](https://kindofui.vercel.app/patterns/cards). Source: Microsoft.
-- **Month and year controls** (also called month selection, year selection): The buttons that move a calendar to another month or year. Part of: [Date picker](https://kindofui.vercel.app/patterns/datepicker). Source: Carbon, Material and Android.
-- **Weekday labels** (also called weekdays, week day): The row with the short names of the days above a calendar. Part of: [Date picker](https://kindofui.vercel.app/patterns/datepicker). Source: Material and Android, Carbon.
-- **Today's date** (also called today): The mark on the present day in a calendar. Part of: [Date picker](https://kindofui.vercel.app/patterns/datepicker). Source: Material and Android.
-- **Clock dial**: The round clock on which people pick an hour or a minute. Part of: [Time picker](https://kindofui.vercel.app/patterns/timepicker). Source: Material and Android.
-- **Period selector**: The two buttons for morning and afternoon in a 12-hour clock. Part of: [Time picker](https://kindofui.vercel.app/patterns/timepicker). Source: Material and Android.
-- **Page link** (also called breadcrumb item, breadcrumb link): One step in a breadcrumb trail. Part of: [Breadcrumbs](https://kindofui.vercel.app/patterns/crumbs). Source: Carbon.
-- **Breadcrumb separator**: The small sign between two steps of a breadcrumb trail. Part of: [Breadcrumbs](https://kindofui.vercel.app/patterns/crumbs). Source: Carbon.
-- **Items per page** (also called page size): The control that sets how many rows one page shows. Part of: [Infinite scroll vs pagination](https://kindofui.vercel.app/patterns/infinite). Source: Carbon.
-- **Previous and next buttons** (also called next button, previous button): The two buttons that go one page back or forward. Part of: [Infinite scroll vs pagination](https://kindofui.vercel.app/patterns/infinite). Source: Carbon.
-- **Slide** (also called carousel item): One picture or card in a carousel. Part of: [Carousel / slider](https://kindofui.vercel.app/patterns/carousel). Source: W3C, Material and Android.
-- **Page control** (also called page indicator, pips pager): The row of dots that shows how many slides there are and which one is in view. Part of: [Carousel / slider](https://kindofui.vercel.app/patterns/carousel). Source: Apple, Microsoft.
-- **Avatar initials** (also called avatar fallback): The letters or icon that stand in for a photo that is missing. Part of: [Avatar](https://kindofui.vercel.app/patterns/avatar). Source: Microsoft, Apple, a component library.
-- **Button label**: The words on a button. Part of: [Button](https://kindofui.vercel.app/patterns/button). Source: Carbon, MDN, Apple.
-- **Leading button**: The main half of a split button. It does the usual action. Part of: [Split button](https://kindofui.vercel.app/patterns/splitbtn). Source: Material and Android.
-- **Trailing button**: The half of a split button with the arrow. It opens the other actions. Part of: [Split button](https://kindofui.vercel.app/patterns/splitbtn). Source: Material and Android.
-- **Snackbar action**: The one button in a short message, such as Undo. Part of: [Modals & toasts](https://kindofui.vercel.app/patterns/modal). Source: Material and Android.
-- **Step line** (also called active step line, inactive step line): The line that joins two steps of a stepper. Part of: [Stepper / wizard](https://kindofui.vercel.app/patterns/stepper). Source: Carbon.
-- **Add icon**: The plus button that makes a number one higher. Part of: [Number stepper](https://kindofui.vercel.app/patterns/numstep). Source: Carbon.
-- **Subtract icon**: The minus button that makes a number one lower. Part of: [Number stepper](https://kindofui.vercel.app/patterns/numstep). Source: Carbon.
-- **Chart legend** (also called legend): The key that says which color belongs to which group in a chart. Part of: [Stacked bar chart](https://kindofui.vercel.app/patterns/stackedbar). Source: Apple.
-- **Axis** (also called x-axis, y-axis): The line with the scale along the edge of a chart. Part of: [Line chart](https://kindofui.vercel.app/patterns/linechart). Source: Apple, MDN.
-- **Grid lines**: Thin lines behind a chart that make its values easier to read. Part of: [Line chart](https://kindofui.vercel.app/patterns/linechart). Source: Apple.
-- **Data point** (also called chart mark): One dot, bar or part of a line that stands for one value. Part of: [Scatter plot](https://kindofui.vercel.app/patterns/scatter). Source: Apple.
-- **Plot area**: The part of a chart where the data is drawn. Part of: [Line chart](https://kindofui.vercel.app/patterns/linechart). Source: Apple.
-- **File selector button**: The button that opens the files of the device. Part of: [File upload](https://kindofui.vercel.app/patterns/fileupload). Source: MDN.
-- **Uploaded file**: The line that shows a file that people added, with its state. Part of: [File upload](https://kindofui.vercel.app/patterns/fileupload). Source: Carbon.
-- **Scroll indicator**: The bar that shows which part of a long area is in view. Part of: [Table of contents (scroll spy)](https://kindofui.vercel.app/patterns/toc). Source: Apple.
-- **Playback controls** (also called play button, transport controls): The buttons that play, pause and move a video or a sound. Part of: [Media player](https://kindofui.vercel.app/patterns/mediaplayer). Source: Apple.
-- **Scrubber**: The line of a player that people drag to go to another moment. Part of: [Media player](https://kindofui.vercel.app/patterns/mediaplayer). Source: Apple.
-- **Badge label**: The number or word inside a badge. Part of: [Badge](https://kindofui.vercel.app/patterns/badge). Source: Material and Android.
-- **Small badge**: A badge with no text: only a dot that says that something is new. Part of: [Badge](https://kindofui.vercel.app/patterns/badge). Source: Material and Android.
-- **Switch icon**: A small sign on the handle of a switch, such as a tick when it is on. Part of: [Switch](https://kindofui.vercel.app/patterns/switch). Source: Material and Android.
-- **Tooltip content** (also called popover content): The words or controls inside a tooltip or a popover. Part of: [Tooltips & popovers](https://kindofui.vercel.app/patterns/tooltip). Source: Carbon.
-- **Checkbox label**: The words next to a checkbox. A press on them also ticks the box. Part of: [Checkbox](https://kindofui.vercel.app/patterns/checkbox). Source: Carbon.
-- **Checkbox group**: A set of checkboxes under one question. Part of: [Checkbox](https://kindofui.vercel.app/patterns/checkbox). Source: Carbon.
-- **Radio button input**: The circle that shows if a choice is picked. Part of: [Radio buttons](https://kindofui.vercel.app/patterns/radio). Source: Carbon.
-- **Radio button label**: The words next to a radio button. Part of: [Radio buttons](https://kindofui.vercel.app/patterns/radio). Source: Carbon.
-- **Accordion icon**: The small arrow or plus on the header of an accordion. Part of: [Accordion](https://kindofui.vercel.app/patterns/accordion). Source: Carbon.
-- **Progress stop indicator**: The small dot at the end of a progress bar that marks the goal. Part of: [Loaders & progress](https://kindofui.vercel.app/patterns/loaders). Source: Material and Android.
-- **Card image** (also called card preview): The picture on a card, often at its top. Part of: [Card layout](https://kindofui.vercel.app/patterns/cards). Source: Microsoft, Carbon.
-- **Time selector**: The boxes that show the hour and the minute. People press one to change it. Part of: [Time picker](https://kindofui.vercel.app/patterns/timepicker). Source: Material and Android.
-- **Range of items**: The text that says which rows are in view and how many there are. Part of: [Infinite scroll vs pagination](https://kindofui.vercel.app/patterns/infinite). Source: Carbon.
-- **Carousel previous and next** (also called carousel previous, carousel next): The two buttons that go to the slide before or after. Part of: [Carousel / slider](https://kindofui.vercel.app/patterns/carousel). Source: a component library.
-- **Avatar image**: The photo inside an avatar. Part of: [Avatar](https://kindofui.vercel.app/patterns/avatar). Source: a component library.
-- **Avatar badge**: A small sign on the edge of an avatar. Part of: [Avatar](https://kindofui.vercel.app/patterns/avatar). Source: a component library, Microsoft.
-- **Button icon**: The small picture before or after the words on a button. Part of: [Button](https://kindofui.vercel.app/patterns/button). Source: Material and Android.
-- **Button container**: The filled or outlined shape behind the words of a button. Part of: [Button](https://kindofui.vercel.app/patterns/button). Source: Carbon.
-- **Step label**: The name of one step of a stepper. Part of: [Stepper / wizard](https://kindofui.vercel.app/patterns/stepper). Source: Carbon.
-- **Step status** (also called status indicator): The circle that says if a step is done, active or still to come. Part of: [Stepper / wizard](https://kindofui.vercel.app/patterns/stepper). Source: Carbon.
-- **Numeric value**: The number between the plus and minus buttons. Part of: [Number stepper](https://kindofui.vercel.app/patterns/numstep). Source: Carbon.
-- **Badge container** (also called large badge container): The colored shape behind the number of a badge. Part of: [Badge](https://kindofui.vercel.app/patterns/badge). Source: Material and Android.
-- **Sidebar trigger**: The button that opens and closes a sidebar. Part of: [Sidebar / drawer](https://kindofui.vercel.app/patterns/sidebar). Source: a component library.
-- **Sidebar group**: A set of links in a sidebar under one title. Part of: [Sidebar / drawer](https://kindofui.vercel.app/patterns/sidebar). Source: a component library.
-- **Sidebar header**: The top of a sidebar, often with a name or a logo. Part of: [Sidebar / drawer](https://kindofui.vercel.app/patterns/sidebar). Source: a component library.
-- **List title** (also called list header): The words above a list that say what it holds. Part of: [List and divider](https://kindofui.vercel.app/patterns/list). Source: Carbon.
-- **List supporting text**: The second, smaller line of a list item. Part of: [List and divider](https://kindofui.vercel.app/patterns/list). Source: Material and Android.
-- **Navigation icon**: The icon at the start of a top bar. It opens the menu or goes back. Part of: [Top navbar (sticky header)](https://kindofui.vercel.app/patterns/stickynav). Source: Material and Android.
-- **Header name**: The name of the product or site in the header. Part of: [Top navbar (sticky header)](https://kindofui.vercel.app/patterns/stickynav). Source: Carbon.
-- **Header utilities**: The icons at the end of a header, such as search and account. Part of: [Top navbar (sticky header)](https://kindofui.vercel.app/patterns/stickynav). Source: Carbon.
-- **Command input**: The field at the top of a command palette. Part of: [Command palette](https://kindofui.vercel.app/patterns/cmdk). Source: a component library.
-- **Command list**: The commands that fit what people typed. Part of: [Command palette](https://kindofui.vercel.app/patterns/cmdk). Source: a component library.
-- **Command group**: A set of commands under one title. Part of: [Command palette](https://kindofui.vercel.app/patterns/cmdk). Source: a component library.
-- **Table head** (also called thead): The rows at the top of a table that hold the column headers. Part of: [Sortable data table](https://kindofui.vercel.app/patterns/datatable). Source: MDN.
-- **Table body** (also called tbody, row group): The rows of a table that hold the data. Part of: [Sortable data table](https://kindofui.vercel.app/patterns/datatable). Source: W3C, MDN.
-- **Table foot** (also called tfoot): The rows at the end of a table, often with totals. Part of: [Table total](https://kindofui.vercel.app/patterns/tabletotal). Source: MDN.
-- **Column group** (also called colgroup): Two or more columns that belong together. Part of: [Sortable data table](https://kindofui.vercel.app/patterns/datatable). Source: MDN.
-- **Disclosure summary** (also called summary): The line that stays in view and opens the rest. Part of: [Accordion](https://kindofui.vercel.app/patterns/accordion). Source: MDN.
-- **Drag handle**: The mark that people hold to move an item. Part of: [Drag and drop reorder](https://kindofui.vercel.app/patterns/dragdrop). Source: Material and Android.
+- **Slider handle** (also called slider thumb): The piece that people drag along the line. Part of: [Range slider](https://kindofui.suryapratik.dev/patterns/rangeslider). Source: Material and Android, Carbon, MDN.
+- **Slider track**: The line on which the handle moves. Part of: [Range slider](https://kindofui.suryapratik.dev/patterns/rangeslider). Source: Apple, Carbon.
+- **Value indicator**: A small label that shows the value while people drag. Part of: [Range slider](https://kindofui.suryapratik.dev/patterns/rangeslider). Source: Material and Android.
+- **Tick marks** (also called stop indicators): Small marks at the values where the handle can stop. Part of: [Range slider](https://kindofui.suryapratik.dev/patterns/rangeslider). Source: Apple, Material and Android.
+- **Switch handle** (also called switch thumb): The round piece that moves from one side of a switch to the other. Part of: [Switch](https://kindofui.suryapratik.dev/patterns/switch). Source: Material and Android.
+- **Switch track**: The long rounded shape in which the handle of a switch moves. Part of: [Switch](https://kindofui.suryapratik.dev/patterns/switch). Source: Material and Android.
+- **Tooltip arrow** (also called caret tip, popover arrow, popover tip): The small point of a tooltip or popover that shows what it belongs to. Part of: [Tooltips & popovers](https://kindofui.suryapratik.dev/patterns/tooltip). Source: Apple, Carbon.
+- **Tooltip trigger** (also called UI trigger, popover trigger): The item that opens a tooltip or a popover. Part of: [Tooltips & popovers](https://kindofui.suryapratik.dev/patterns/tooltip). Source: Carbon, a component library.
+- **Tab list** (also called tablist): The row that holds all the tabs. Part of: [Tabs & segmented control](https://kindofui.suryapratik.dev/patterns/tabs). Source: W3C, Carbon.
+- **Tab panel** (also called tabpanel): The content that belongs to one tab. Part of: [Tabs & segmented control](https://kindofui.suryapratik.dev/patterns/tabs). Source: W3C, Carbon.
+- **Selected tab** (also called active tab): The tab whose content shows now. Part of: [Tabs & segmented control](https://kindofui.suryapratik.dev/patterns/tabs). Source: W3C, Material and Android, Carbon.
+- **Active indicator** (also called tab indicator): The line or shape that marks the selected tab or menu item. Part of: [Tabs & segmented control](https://kindofui.suryapratik.dev/patterns/tabs). Source: Material and Android.
+- **Dialog title** (also called modal title, dialog header): The words at the top of a dialog that say what it is about. Part of: [Modals & toasts](https://kindofui.suryapratik.dev/patterns/modal). Source: Material and Android, Carbon.
+- **Dialog body** (also called modal body, dialog content): The part of a dialog between its title and its buttons. Part of: [Modals & toasts](https://kindofui.suryapratik.dev/patterns/modal). Source: Carbon.
+- **Dialog footer** (also called modal footer): The row at the bottom of a dialog with its buttons. Part of: [Modals & toasts](https://kindofui.suryapratik.dev/patterns/modal). Source: Carbon.
+- **Sheet handle** (also called grabber, sheet drag handle): The short line at the top of a sheet. People drag it to make the sheet larger or smaller. Part of: [Bottom sheet](https://kindofui.suryapratik.dev/patterns/bottomsheet). Source: Apple, Material and Android.
+- **Sheet detent** (also called detent): A height at which a sheet stops, such as half of the screen. Part of: [Bottom sheet](https://kindofui.suryapratik.dev/patterns/bottomsheet). Source: Apple.
+- **Menu item** (also called menuitem): One command in a menu. Part of: [Dropdown menu](https://kindofui.suryapratik.dev/patterns/dropdown). Source: W3C, Material and Android, Carbon, Apple.
+- **Checkable menu item** (also called menuitemcheckbox, menuitemradio, menu item checkbox, menu item radio): A line in a menu that turns something on or off. Part of: [Dropdown menu](https://kindofui.suryapratik.dev/patterns/dropdown). Source: W3C.
+- **Menu divider** (also called menu separator): A thin line between two groups of commands in a menu. Part of: [Dropdown menu](https://kindofui.suryapratik.dev/patterns/dropdown). Source: Carbon.
+- **Submenu indicator**: The small arrow on a menu item that opens one more menu. Part of: [Dropdown menu](https://kindofui.suryapratik.dev/patterns/dropdown). Source: Carbon.
+- **Option** (also called select option, listbox option): One choice in a list. Part of: [Select](https://kindofui.suryapratik.dev/patterns/select). Source: W3C, MDN, Carbon.
+- **Option group** (also called optgroup): A set of choices with a title inside a longer list. Part of: [Select](https://kindofui.suryapratik.dev/patterns/select). Source: MDN.
+- **Picker icon**: The small arrow on a closed field that opens a list. Part of: [Select](https://kindofui.suryapratik.dev/patterns/select). Source: MDN.
+- **Check mark** (also called checkmark): The tick in a checkbox, or next to a chosen line in a list. Part of: [Checkbox](https://kindofui.suryapratik.dev/patterns/checkbox). Source: MDN, Apple.
+- **Column header** (also called columnheader, table header, column heading, th): The cell at the top of a column that names it. Part of: [Sortable data table](https://kindofui.suryapratik.dev/patterns/datatable). Source: W3C, Carbon, MDN.
+- **Row header** (also called rowheader): The cell at the start of a row that names it. Part of: [Sortable data table](https://kindofui.suryapratik.dev/patterns/datatable). Source: W3C, Carbon.
+- **Table row** (also called row, tr): One line of a table. Part of: [Sortable data table](https://kindofui.suryapratik.dev/patterns/datatable). Source: W3C, MDN, Carbon.
+- **Table cell** (also called cell, gridcell, grid cell, td): One box of a table, where a row meets a column. Part of: [Sortable data table](https://kindofui.suryapratik.dev/patterns/datatable). Source: W3C, MDN, Carbon.
+- **Table toolbar**: The bar above a table with its search, filters and actions. Part of: [Sortable data table](https://kindofui.suryapratik.dev/patterns/datatable). Source: Carbon.
+- **Sort icon** (also called sort button): The arrow in a column title that shows or changes the order. Part of: [Sortable data table](https://kindofui.suryapratik.dev/patterns/datatable). Source: Carbon.
+- **Tree item** (also called treeitem, tree node): One line in a tree. Part of: [Tree view](https://kindofui.suryapratik.dev/patterns/treeview). Source: W3C.
+- **Branch node** (also called parent node): A line in a tree that holds other lines. Part of: [Tree view](https://kindofui.suryapratik.dev/patterns/treeview). Source: Carbon.
+- **Leaf node**: A line in a tree that holds no other lines. Part of: [Tree view](https://kindofui.suryapratik.dev/patterns/treeview). Source: Carbon, W3C.
+- **Disclosure triangle** (also called disclosure indicator): The small arrow that opens or closes a line or a part. Part of: [Tree view](https://kindofui.suryapratik.dev/patterns/treeview). Source: Apple.
+- **Accordion header** (also called accordion trigger): The line that people press to open one part of an accordion. Part of: [Accordion](https://kindofui.suryapratik.dev/patterns/accordion). Source: Carbon.
+- **Accordion panel** (also called accordion content): The content that an accordion shows below its header. Part of: [Accordion](https://kindofui.suryapratik.dev/patterns/accordion). Source: Carbon.
+- **Leading icon**: A small picture at the start of a field, a button or a line. Part of: [Text input](https://kindofui.suryapratik.dev/patterns/textinput). Source: Material and Android.
+- **Trailing icon**: A small picture or button at the end of a field, a button or a line. Part of: [Text input](https://kindofui.suryapratik.dev/patterns/textinput). Source: Material and Android.
+- **Clear button** (also called search cancel button): The small x that empties a field. Part of: [Search as you type, done right](https://kindofui.suryapratik.dev/patterns/debounce). Source: Apple, MDN.
+- **Search icon** (also called magnifying glass): The small picture of a lens that marks a search field. Part of: [Search as you type, done right](https://kindofui.suryapratik.dev/patterns/debounce). Source: Carbon, Apple, Material and Android.
+- **Scope bar**: A row of buttons that limits a search to one kind of result. Part of: [Faceted search & filters](https://kindofui.suryapratik.dev/patterns/facets). Source: Apple.
+- **Fieldset legend** (also called group label): The question or title above a set of checkboxes or radio buttons. Part of: [Radio buttons](https://kindofui.suryapratik.dev/patterns/radio). Source: Carbon.
+- **Progress track**: The empty line that a progress bar fills. Part of: [Loaders & progress](https://kindofui.suryapratik.dev/patterns/loaders). Source: Apple, Material and Android.
+- **Bar indicator**: The filled part of a progress bar. Part of: [Loaders & progress](https://kindofui.suryapratik.dev/patterns/loaders). Source: Carbon.
+- **Card header** (also called card title): The top of a card with its title. Part of: [Card layout](https://kindofui.suryapratik.dev/patterns/cards). Source: Microsoft.
+- **Card footer**: The bottom of a card with its buttons or links. Part of: [Card layout](https://kindofui.suryapratik.dev/patterns/cards). Source: Microsoft.
+- **Month and year controls** (also called month selection, year selection): The buttons that move a calendar to another month or year. Part of: [Date picker](https://kindofui.suryapratik.dev/patterns/datepicker). Source: Carbon, Material and Android.
+- **Weekday labels** (also called weekdays, week day): The row with the short names of the days above a calendar. Part of: [Date picker](https://kindofui.suryapratik.dev/patterns/datepicker). Source: Material and Android, Carbon.
+- **Today's date** (also called today): The mark on the present day in a calendar. Part of: [Date picker](https://kindofui.suryapratik.dev/patterns/datepicker). Source: Material and Android.
+- **Clock dial**: The round clock on which people pick an hour or a minute. Part of: [Time picker](https://kindofui.suryapratik.dev/patterns/timepicker). Source: Material and Android.
+- **Period selector**: The two buttons for morning and afternoon in a 12-hour clock. Part of: [Time picker](https://kindofui.suryapratik.dev/patterns/timepicker). Source: Material and Android.
+- **Page link** (also called breadcrumb item, breadcrumb link): One step in a breadcrumb trail. Part of: [Breadcrumbs](https://kindofui.suryapratik.dev/patterns/crumbs). Source: Carbon.
+- **Breadcrumb separator**: The small sign between two steps of a breadcrumb trail. Part of: [Breadcrumbs](https://kindofui.suryapratik.dev/patterns/crumbs). Source: Carbon.
+- **Items per page** (also called page size): The control that sets how many rows one page shows. Part of: [Infinite scroll vs pagination](https://kindofui.suryapratik.dev/patterns/infinite). Source: Carbon.
+- **Previous and next buttons** (also called next button, previous button): The two buttons that go one page back or forward. Part of: [Infinite scroll vs pagination](https://kindofui.suryapratik.dev/patterns/infinite). Source: Carbon.
+- **Slide** (also called carousel item): One picture or card in a carousel. Part of: [Carousel / slider](https://kindofui.suryapratik.dev/patterns/carousel). Source: W3C, Material and Android.
+- **Page control** (also called page indicator, pips pager): The row of dots that shows how many slides there are and which one is in view. Part of: [Carousel / slider](https://kindofui.suryapratik.dev/patterns/carousel). Source: Apple, Microsoft.
+- **Avatar initials** (also called avatar fallback): The letters or icon that stand in for a photo that is missing. Part of: [Avatar](https://kindofui.suryapratik.dev/patterns/avatar). Source: Microsoft, Apple, a component library.
+- **Button label**: The words on a button. Part of: [Button](https://kindofui.suryapratik.dev/patterns/button). Source: Carbon, MDN, Apple.
+- **Leading button**: The main half of a split button. It does the usual action. Part of: [Split button](https://kindofui.suryapratik.dev/patterns/splitbtn). Source: Material and Android.
+- **Trailing button**: The half of a split button with the arrow. It opens the other actions. Part of: [Split button](https://kindofui.suryapratik.dev/patterns/splitbtn). Source: Material and Android.
+- **Snackbar action**: The one button in a short message, such as Undo. Part of: [Modals & toasts](https://kindofui.suryapratik.dev/patterns/modal). Source: Material and Android.
+- **Step line** (also called active step line, inactive step line): The line that joins two steps of a stepper. Part of: [Stepper / wizard](https://kindofui.suryapratik.dev/patterns/stepper). Source: Carbon.
+- **Add icon**: The plus button that makes a number one higher. Part of: [Number stepper](https://kindofui.suryapratik.dev/patterns/numstep). Source: Carbon.
+- **Subtract icon**: The minus button that makes a number one lower. Part of: [Number stepper](https://kindofui.suryapratik.dev/patterns/numstep). Source: Carbon.
+- **Chart legend** (also called legend): The key that says which color belongs to which group in a chart. Part of: [Stacked bar chart](https://kindofui.suryapratik.dev/patterns/stackedbar). Source: Apple.
+- **Axis** (also called x-axis, y-axis): The line with the scale along the edge of a chart. Part of: [Line chart](https://kindofui.suryapratik.dev/patterns/linechart). Source: Apple, MDN.
+- **Grid lines**: Thin lines behind a chart that make its values easier to read. Part of: [Line chart](https://kindofui.suryapratik.dev/patterns/linechart). Source: Apple.
+- **Data point** (also called chart mark): One dot, bar or part of a line that stands for one value. Part of: [Scatter plot](https://kindofui.suryapratik.dev/patterns/scatter). Source: Apple.
+- **Plot area**: The part of a chart where the data is drawn. Part of: [Line chart](https://kindofui.suryapratik.dev/patterns/linechart). Source: Apple.
+- **File selector button**: The button that opens the files of the device. Part of: [File upload](https://kindofui.suryapratik.dev/patterns/fileupload). Source: MDN.
+- **Uploaded file**: The line that shows a file that people added, with its state. Part of: [File upload](https://kindofui.suryapratik.dev/patterns/fileupload). Source: Carbon.
+- **Scroll indicator**: The bar that shows which part of a long area is in view. Part of: [Table of contents (scroll spy)](https://kindofui.suryapratik.dev/patterns/toc). Source: Apple.
+- **Playback controls** (also called play button, transport controls): The buttons that play, pause and move a video or a sound. Part of: [Media player](https://kindofui.suryapratik.dev/patterns/mediaplayer). Source: Apple.
+- **Scrubber**: The line of a player that people drag to go to another moment. Part of: [Media player](https://kindofui.suryapratik.dev/patterns/mediaplayer). Source: Apple.
+- **Badge label**: The number or word inside a badge. Part of: [Badge](https://kindofui.suryapratik.dev/patterns/badge). Source: Material and Android.
+- **Small badge**: A badge with no text: only a dot that says that something is new. Part of: [Badge](https://kindofui.suryapratik.dev/patterns/badge). Source: Material and Android.
+- **Switch icon**: A small sign on the handle of a switch, such as a tick when it is on. Part of: [Switch](https://kindofui.suryapratik.dev/patterns/switch). Source: Material and Android.
+- **Tooltip content** (also called popover content): The words or controls inside a tooltip or a popover. Part of: [Tooltips & popovers](https://kindofui.suryapratik.dev/patterns/tooltip). Source: Carbon.
+- **Checkbox label**: The words next to a checkbox. A press on them also ticks the box. Part of: [Checkbox](https://kindofui.suryapratik.dev/patterns/checkbox). Source: Carbon.
+- **Checkbox group**: A set of checkboxes under one question. Part of: [Checkbox](https://kindofui.suryapratik.dev/patterns/checkbox). Source: Carbon.
+- **Radio button input**: The circle that shows if a choice is picked. Part of: [Radio buttons](https://kindofui.suryapratik.dev/patterns/radio). Source: Carbon.
+- **Radio button label**: The words next to a radio button. Part of: [Radio buttons](https://kindofui.suryapratik.dev/patterns/radio). Source: Carbon.
+- **Accordion icon**: The small arrow or plus on the header of an accordion. Part of: [Accordion](https://kindofui.suryapratik.dev/patterns/accordion). Source: Carbon.
+- **Progress stop indicator**: The small dot at the end of a progress bar that marks the goal. Part of: [Loaders & progress](https://kindofui.suryapratik.dev/patterns/loaders). Source: Material and Android.
+- **Card image** (also called card preview): The picture on a card, often at its top. Part of: [Card layout](https://kindofui.suryapratik.dev/patterns/cards). Source: Microsoft, Carbon.
+- **Time selector**: The boxes that show the hour and the minute. People press one to change it. Part of: [Time picker](https://kindofui.suryapratik.dev/patterns/timepicker). Source: Material and Android.
+- **Range of items**: The text that says which rows are in view and how many there are. Part of: [Infinite scroll vs pagination](https://kindofui.suryapratik.dev/patterns/infinite). Source: Carbon.
+- **Carousel previous and next** (also called carousel previous, carousel next): The two buttons that go to the slide before or after. Part of: [Carousel / slider](https://kindofui.suryapratik.dev/patterns/carousel). Source: a component library.
+- **Avatar image**: The photo inside an avatar. Part of: [Avatar](https://kindofui.suryapratik.dev/patterns/avatar). Source: a component library.
+- **Avatar badge**: A small sign on the edge of an avatar. Part of: [Avatar](https://kindofui.suryapratik.dev/patterns/avatar). Source: a component library, Microsoft.
+- **Button icon**: The small picture before or after the words on a button. Part of: [Button](https://kindofui.suryapratik.dev/patterns/button). Source: Material and Android.
+- **Button container**: The filled or outlined shape behind the words of a button. Part of: [Button](https://kindofui.suryapratik.dev/patterns/button). Source: Carbon.
+- **Step label**: The name of one step of a stepper. Part of: [Stepper / wizard](https://kindofui.suryapratik.dev/patterns/stepper). Source: Carbon.
+- **Step status** (also called status indicator): The circle that says if a step is done, active or still to come. Part of: [Stepper / wizard](https://kindofui.suryapratik.dev/patterns/stepper). Source: Carbon.
+- **Numeric value**: The number between the plus and minus buttons. Part of: [Number stepper](https://kindofui.suryapratik.dev/patterns/numstep). Source: Carbon.
+- **Badge container** (also called large badge container): The colored shape behind the number of a badge. Part of: [Badge](https://kindofui.suryapratik.dev/patterns/badge). Source: Material and Android.
+- **Sidebar trigger**: The button that opens and closes a sidebar. Part of: [Sidebar / drawer](https://kindofui.suryapratik.dev/patterns/sidebar). Source: a component library.
+- **Sidebar group**: A set of links in a sidebar under one title. Part of: [Sidebar / drawer](https://kindofui.suryapratik.dev/patterns/sidebar). Source: a component library.
+- **Sidebar header**: The top of a sidebar, often with a name or a logo. Part of: [Sidebar / drawer](https://kindofui.suryapratik.dev/patterns/sidebar). Source: a component library.
+- **List title** (also called list header): The words above a list that say what it holds. Part of: [List and divider](https://kindofui.suryapratik.dev/patterns/list). Source: Carbon.
+- **List supporting text**: The second, smaller line of a list item. Part of: [List and divider](https://kindofui.suryapratik.dev/patterns/list). Source: Material and Android.
+- **Navigation icon**: The icon at the start of a top bar. It opens the menu or goes back. Part of: [Top navbar (sticky header)](https://kindofui.suryapratik.dev/patterns/stickynav). Source: Material and Android.
+- **Header name**: The name of the product or site in the header. Part of: [Top navbar (sticky header)](https://kindofui.suryapratik.dev/patterns/stickynav). Source: Carbon.
+- **Header utilities**: The icons at the end of a header, such as search and account. Part of: [Top navbar (sticky header)](https://kindofui.suryapratik.dev/patterns/stickynav). Source: Carbon.
+- **Command input**: The field at the top of a command palette. Part of: [Command palette](https://kindofui.suryapratik.dev/patterns/cmdk). Source: a component library.
+- **Command list**: The commands that fit what people typed. Part of: [Command palette](https://kindofui.suryapratik.dev/patterns/cmdk). Source: a component library.
+- **Command group**: A set of commands under one title. Part of: [Command palette](https://kindofui.suryapratik.dev/patterns/cmdk). Source: a component library.
+- **Table head** (also called thead): The rows at the top of a table that hold the column headers. Part of: [Sortable data table](https://kindofui.suryapratik.dev/patterns/datatable). Source: MDN.
+- **Table body** (also called tbody, row group): The rows of a table that hold the data. Part of: [Sortable data table](https://kindofui.suryapratik.dev/patterns/datatable). Source: W3C, MDN.
+- **Table foot** (also called tfoot): The rows at the end of a table, often with totals. Part of: [Table total](https://kindofui.suryapratik.dev/patterns/tabletotal). Source: MDN.
+- **Column group** (also called colgroup): Two or more columns that belong together. Part of: [Sortable data table](https://kindofui.suryapratik.dev/patterns/datatable). Source: MDN.
+- **Disclosure summary** (also called summary): The line that stays in view and opens the rest. Part of: [Accordion](https://kindofui.suryapratik.dev/patterns/accordion). Source: MDN.
+- **Drag handle**: The mark that people hold to move an item. Part of: [Drag and drop reorder](https://kindofui.suryapratik.dev/patterns/dragdrop). Source: Material and Android.

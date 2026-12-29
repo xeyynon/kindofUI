@@ -1,4 +1,4 @@
-// Suggested prompts, from kindofui: https://kindofui.vercel.app/patterns/suggestions
+// Suggested prompts, from kindofui: https://kindofui.suryapratik.dev/patterns/suggestions
 // SPDX-License-Identifier: MIT-0
 // Use it as <kui-suggestions></kui-suggestions>. To change the text or the look, edit "html" and "css" below, then reload the page.
 {

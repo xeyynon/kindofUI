@@ -1,4 +1,4 @@
-/* Apple HIG (iOS style), from kindofui: https://kindofui.vercel.app/patterns/ios
+/* Apple HIG (iOS style), from kindofui: https://kindofui.suryapratik.dev/patterns/ios
    SPDX-License-Identifier: MIT-0 */
 .kui-ios, .kui-ios *, .kui-ios *::before, .kui-ios *::after { box-sizing: border-box; }
 .kui-ios { position: relative; color-scheme: light; overflow-wrap: anywhere; background: #f2f2f7; color: #000; font: 13px -apple-system,"SF Pro Text",system-ui,sans-serif; padding: 14px 16px; display: grid; grid-auto-rows: max-content; gap: 8px; align-content: start; }

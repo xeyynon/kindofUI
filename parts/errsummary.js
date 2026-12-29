@@ -1,4 +1,4 @@
-// Error summary on submit, from kindofui: https://kindofui.vercel.app/patterns/errsummary
+// Error summary on submit, from kindofui: https://kindofui.suryapratik.dev/patterns/errsummary
 // SPDX-License-Identifier: MIT-0
 // Use it as <kui-errsummary></kui-errsummary>. To change the text or the look, edit "html" and "css" below, then reload the page.
 {

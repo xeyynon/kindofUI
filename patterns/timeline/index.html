@@ -9,13 +9,13 @@
 <script>addEventListener("load",function(){try{navigator.serviceWorker.register("/sw.js").catch(function(){})}catch(e){}})</script>
 <title>Timeline: live demo, when to use it and code | kindofui</title>
 <meta name="description" content="Events in order along a line. Here it is the history of one parcel. The filled dots are events that happened, and the last event is still to come.">
-<link rel="canonical" href="https://kindofui.vercel.app/patterns/timeline">
+<link rel="canonical" href="https://kindofui.suryapratik.dev/patterns/timeline">
 <meta property="og:type" content="article">
 <meta property="og:site_name" content="kindofui">
 <meta property="og:title" content="Timeline: live demo, when to use it and code | kindofui">
 <meta property="og:description" content="Events in order along a line. Here it is the history of one parcel. The filled dots are events that happened, and the last event is still to come.">
-<meta property="og:url" content="https://kindofui.vercel.app/patterns/timeline">
-<meta property="og:image" content="https://kindofui.vercel.app/docs/og.png">
+<meta property="og:url" content="https://kindofui.suryapratik.dev/patterns/timeline">
+<meta property="og:image" content="https://kindofui.suryapratik.dev/docs/og.png">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" type="image/png" href="/patterns/icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -420,7 +420,7 @@ stateMenu(document.querySelector('.s-tl'), states);
 </details>
 </div>
 <div data-k-fw="React" hidden>
-<div class="k-code"><div class="k-ch"><h3>Install</h3><button type="button" class="k-btn" data-k-copy aria-label="Copy Install">Copy</button></div><pre tabindex="0" role="region" aria-label="Install" class="k-wrap"><code>npx shadcn add https://kindofui.vercel.app/r/react-timeline.json</code></pre></div>
+<div class="k-code"><div class="k-ch"><h3>Install</h3><button type="button" class="k-btn" data-k-copy aria-label="Copy Install">Copy</button></div><pre tabindex="0" role="region" aria-label="Install" class="k-wrap"><code>npx shadcn add https://kindofui.suryapratik.dev/r/react-timeline.json</code></pre></div>
 <p>Run the command in the folder of your project. It adds two files to src/kindofui/react: timeline.tsx and timeline.css.</p>
 <div class="k-code"><div class="k-ch"><h3>Example</h3><button type="button" class="k-btn" data-k-copy aria-label="Copy Example">Copy</button></div><pre tabindex="0" role="region" aria-label="Example"><code>import { Timeline } from './kindofui/react/timeline';
 
@@ -435,7 +435,7 @@ export default function App() {
     ]} /&gt;
   );
 }</code></pre></div>
-<div class="k-code"><div class="k-ch"><h3>timeline.tsx</h3><button type="button" class="k-btn" data-k-copy aria-label="Copy timeline.tsx">Copy</button></div><pre tabindex="0" role="region" aria-label="timeline.tsx"><code>// Timeline, from kindofui: https://kindofui.vercel.app/patterns/timeline
+<div class="k-code"><div class="k-ch"><h3>timeline.tsx</h3><button type="button" class="k-btn" data-k-copy aria-label="Copy timeline.tsx">Copy</button></div><pre tabindex="0" role="region" aria-label="timeline.tsx"><code>// Timeline, from kindofui: https://kindofui.suryapratik.dev/patterns/timeline
 // SPDX-License-Identifier: MIT-0
 'use client';
 import type { ComponentProps, ReactNode } from 'react';
@@ -468,7 +468,7 @@ export function Timeline({ steps, current, doneLabel = 'Done', nowLabel = 'Now',
     &lt;/div&gt;
   );
 }</code></pre></div>
-<div class="k-code"><div class="k-ch"><h3>timeline.css</h3><button type="button" class="k-btn" data-k-copy aria-label="Copy timeline.css">Copy</button></div><pre tabindex="0" role="region" aria-label="timeline.css"><code>/* Timeline, from kindofui: https://kindofui.vercel.app/patterns/timeline
+<div class="k-code"><div class="k-ch"><h3>timeline.css</h3><button type="button" class="k-btn" data-k-copy aria-label="Copy timeline.css">Copy</button></div><pre tabindex="0" role="region" aria-label="timeline.css"><code>/* Timeline, from kindofui: https://kindofui.suryapratik.dev/patterns/timeline
    SPDX-License-Identifier: MIT-0 */
 .kui-timeline, .kui-timeline *, .kui-timeline *::before, .kui-timeline *::after { box-sizing: border-box; }
 .kui-timeline { position: relative; font: 15px/1.55 system-ui, sans-serif; color-scheme: light; overflow-wrap: anywhere; color: #1f2430; font-size: 12px; }
@@ -484,7 +484,7 @@ export function Timeline({ steps, current, doneLabel = 'Done', nowLabel = 'Now',
 <p>This is a React 19 component with TypeScript types. It uses only React and plain CSS. The files are yours, so you can change them.</p>
 </div>
 <div data-k-fw="Vue" hidden>
-<div class="k-code"><div class="k-ch"><h3>Install</h3><button type="button" class="k-btn" data-k-copy aria-label="Copy Install">Copy</button></div><pre tabindex="0" role="region" aria-label="Install" class="k-wrap"><code>npx shadcn add https://kindofui.vercel.app/r/timeline.json</code></pre></div>
+<div class="k-code"><div class="k-ch"><h3>Install</h3><button type="button" class="k-btn" data-k-copy aria-label="Copy Install">Copy</button></div><pre tabindex="0" role="region" aria-label="Install" class="k-wrap"><code>npx shadcn add https://kindofui.suryapratik.dev/r/timeline.json</code></pre></div>
 <p>Run the command in the folder of your project. It adds one file: <code>src/kindofui/timeline.js</code>. <a href="/parts/timeline.js" download>Or download the file.</a></p>
 <div class="k-code"><div class="k-ch"><h3>Use in Vue</h3><button type="button" class="k-btn" data-k-copy aria-label="Copy Use in Vue">Copy</button></div><pre tabindex="0" role="region" aria-label="Use in Vue" class="k-wrap"><code>&lt;script setup&gt;
 import './kindofui/timeline.js';

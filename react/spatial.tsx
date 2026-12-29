@@ -1,4 +1,4 @@
-// Spatial UI, from kindofui: https://kindofui.vercel.app/patterns/spatial
+// Spatial UI, from kindofui: https://kindofui.suryapratik.dev/patterns/spatial
 // SPDX-License-Identifier: MIT-0
 'use client';
 import type { ComponentProps, ReactNode } from 'react';

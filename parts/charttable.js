@@ -1,4 +1,4 @@
-// Chart with a table view, from kindofui: https://kindofui.vercel.app/patterns/charttable
+// Chart with a table view, from kindofui: https://kindofui.suryapratik.dev/patterns/charttable
 // SPDX-License-Identifier: MIT-0
 // Use it as <kui-charttable></kui-charttable>. To change the text or the look, edit "html" and "css" below, then reload the page.
 {

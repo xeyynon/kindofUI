@@ -1,4 +1,4 @@
-// Loaders & progress, from kindofui: https://kindofui.vercel.app/patterns/loaders
+// Loaders & progress, from kindofui: https://kindofui.suryapratik.dev/patterns/loaders
 // SPDX-License-Identifier: MIT-0
 // Use it as <kui-loaders></kui-loaders>. To change the text or the look, edit "html" and "css" below, then reload the page.
 {

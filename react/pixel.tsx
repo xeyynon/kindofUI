@@ -1,4 +1,4 @@
-// Pixel art, from kindofui: https://kindofui.vercel.app/patterns/pixel
+// Pixel art, from kindofui: https://kindofui.suryapratik.dev/patterns/pixel
 // SPDX-License-Identifier: MIT-0
 'use client';
 import type { ComponentProps } from 'react';

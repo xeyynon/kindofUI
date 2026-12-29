@@ -1,4 +1,4 @@
-// Apple HIG (iOS style), from kindofui: https://kindofui.vercel.app/patterns/ios
+// Apple HIG (iOS style), from kindofui: https://kindofui.suryapratik.dev/patterns/ios
 // SPDX-License-Identifier: MIT-0
 // Use it as <kui-ios></kui-ios>. To change the text or the look, edit "html" and "css" below, then reload the page.
 {

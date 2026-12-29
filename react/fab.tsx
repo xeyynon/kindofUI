@@ -1,4 +1,4 @@
-// Floating action button (speed dial), from kindofui: https://kindofui.vercel.app/patterns/fab
+// Floating action button (speed dial), from kindofui: https://kindofui.suryapratik.dev/patterns/fab
 // SPDX-License-Identifier: MIT-0
 'use client';
 import { useRef, useState } from 'react';

@@ -1,4 +1,4 @@
-// Compare two answers, from kindofui: https://kindofui.vercel.app/patterns/compareanswers
+// Compare two answers, from kindofui: https://kindofui.suryapratik.dev/patterns/compareanswers
 // SPDX-License-Identifier: MIT-0
 'use client';
 import { useEffect, useId, useRef, useState } from 'react';

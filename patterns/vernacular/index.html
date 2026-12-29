@@ -9,13 +9,13 @@
 <script>addEventListener("load",function(){try{navigator.serviceWorker.register("/sw.js").catch(function(){})}catch(e){}})</script>
 <title>Vernacular web: live demo, when to use it and code | kindofui</title>
 <meta name="description" content="The home page that people made by themselves in the 1990s: a tiled star background, a road sign, a visitor counter, a guestbook and bright colors.">
-<link rel="canonical" href="https://kindofui.vercel.app/patterns/vernacular">
+<link rel="canonical" href="https://kindofui.suryapratik.dev/patterns/vernacular">
 <meta property="og:type" content="article">
 <meta property="og:site_name" content="kindofui">
 <meta property="og:title" content="Vernacular web: live demo, when to use it and code | kindofui">
 <meta property="og:description" content="The home page that people made by themselves in the 1990s: a tiled star background, a road sign, a visitor counter, a guestbook and bright colors.">
-<meta property="og:url" content="https://kindofui.vercel.app/patterns/vernacular">
-<meta property="og:image" content="https://kindofui.vercel.app/docs/og.png">
+<meta property="og:url" content="https://kindofui.suryapratik.dev/patterns/vernacular">
+<meta property="og:image" content="https://kindofui.suryapratik.dev/docs/og.png">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" type="image/png" href="/patterns/icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -273,7 +273,7 @@ Use the kindofui reference code below for the look and behaviour. Adapt it to my
 });</code></pre></div>
 </div>
 <div data-k-fw="React" hidden>
-<div class="k-code"><div class="k-ch"><h3>Install</h3><button type="button" class="k-btn" data-k-copy aria-label="Copy Install">Copy</button></div><pre tabindex="0" role="region" aria-label="Install" class="k-wrap"><code>npx shadcn add https://kindofui.vercel.app/r/react-vernacular.json</code></pre></div>
+<div class="k-code"><div class="k-ch"><h3>Install</h3><button type="button" class="k-btn" data-k-copy aria-label="Copy Install">Copy</button></div><pre tabindex="0" role="region" aria-label="Install" class="k-wrap"><code>npx shadcn add https://kindofui.suryapratik.dev/r/react-vernacular.json</code></pre></div>
 <p>Run the command in the folder of your project. It adds two files to src/kindofui/react: vernacular.tsx and vernacular.css.</p>
 <div class="k-code"><div class="k-ch"><h3>Example</h3><button type="button" class="k-btn" data-k-copy aria-label="Copy Example">Copy</button></div><pre tabindex="0" role="region" aria-label="Example"><code>import { useId, useState } from 'react';
 import type { FormEvent } from 'react';
@@ -295,7 +295,7 @@ export default function App() {
     &lt;/StarPage&gt;
   );
 }</code></pre></div>
-<div class="k-code"><div class="k-ch"><h3>vernacular.tsx</h3><button type="button" class="k-btn" data-k-copy aria-label="Copy vernacular.tsx">Copy</button></div><pre tabindex="0" role="region" aria-label="vernacular.tsx"><code>// Vernacular web, from kindofui: https://kindofui.vercel.app/patterns/vernacular
+<div class="k-code"><div class="k-ch"><h3>vernacular.tsx</h3><button type="button" class="k-btn" data-k-copy aria-label="Copy vernacular.tsx">Copy</button></div><pre tabindex="0" role="region" aria-label="vernacular.tsx"><code>// Vernacular web, from kindofui: https://kindofui.suryapratik.dev/patterns/vernacular
 // SPDX-License-Identifier: MIT-0
 'use client';
 import type { ComponentProps, ReactNode } from 'react';
@@ -335,7 +335,7 @@ export function PageTable({ menuTitle, links, newLabel = 'NEW!', children }: Pag
     &lt;/tr&gt;&lt;/tbody&gt;&lt;/table&gt;
   );
 }</code></pre></div>
-<div class="k-code"><div class="k-ch"><h3>vernacular.css</h3><button type="button" class="k-btn" data-k-copy aria-label="Copy vernacular.css">Copy</button></div><pre tabindex="0" role="region" aria-label="vernacular.css"><code>/* Vernacular web, from kindofui: https://kindofui.vercel.app/patterns/vernacular
+<div class="k-code"><div class="k-ch"><h3>vernacular.css</h3><button type="button" class="k-btn" data-k-copy aria-label="Copy vernacular.css">Copy</button></div><pre tabindex="0" role="region" aria-label="vernacular.css"><code>/* Vernacular web, from kindofui: https://kindofui.suryapratik.dev/patterns/vernacular
    SPDX-License-Identifier: MIT-0 */
 .kui-vernacular, .kui-vernacular *, .kui-vernacular *::before, .kui-vernacular *::after { box-sizing: border-box; }
 .kui-vernacular { position: relative; overflow-wrap: break-word; color-scheme: light; background: #000033 radial-gradient(circle at 12px 18px,#fff 1px,transparent 1.6px) 0 0/70px 64px; background-image: radial-gradient(circle at 12px 18px,#fff 1px,transparent 1.6px),radial-gradient(circle at 50px 9px,#9fb6ff 1px,transparent 1.6px),radial-gradient(circle at 35px 50px,#ffe9a0 .8px,transparent 1.4px); background-size: 70px 64px,96px 82px,58px 90px; color: #fff; font: 14px/1.35 &quot;Times New Roman&quot;,Times,serif; padding: 10px 10px 8px; text-align: center; min-height: 290px; }

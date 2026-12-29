@@ -1,4 +1,4 @@
-// Stale data mark, from kindofui: https://kindofui.vercel.app/patterns/staledata
+// Stale data mark, from kindofui: https://kindofui.suryapratik.dev/patterns/staledata
 // SPDX-License-Identifier: MIT-0
 import type { ComponentProps, ReactNode } from 'react';
 import './staledata.css';

@@ -1,4 +1,4 @@
-// Splash screen, from kindofui: https://kindofui.vercel.app/patterns/splash
+// Splash screen, from kindofui: https://kindofui.suryapratik.dev/patterns/splash
 // SPDX-License-Identifier: MIT-0
 import type { ComponentProps, ReactNode } from 'react';
 import './splash.css';

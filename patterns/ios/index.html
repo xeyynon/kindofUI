@@ -9,13 +9,13 @@
 <script>addEventListener("load",function(){try{navigator.serviceWorker.register("/sw.js").catch(function(){})}catch(e){}})</script>
 <title>Apple HIG (iOS style): live demo, when to use it and code | kindofui</title>
 <meta name="description" content="Apple's Human Interface Guidelines: large titles, grouped rounded lists, colored icon squares, chevrons and green switches.">
-<link rel="canonical" href="https://kindofui.vercel.app/patterns/ios">
+<link rel="canonical" href="https://kindofui.suryapratik.dev/patterns/ios">
 <meta property="og:type" content="article">
 <meta property="og:site_name" content="kindofui">
 <meta property="og:title" content="Apple HIG (iOS style): live demo, when to use it and code | kindofui">
 <meta property="og:description" content="Apple's Human Interface Guidelines: large titles, grouped rounded lists, colored icon squares, chevrons and green switches.">
-<meta property="og:url" content="https://kindofui.vercel.app/patterns/ios">
-<meta property="og:image" content="https://kindofui.vercel.app/docs/og.png">
+<meta property="og:url" content="https://kindofui.suryapratik.dev/patterns/ios">
+<meta property="og:image" content="https://kindofui.suryapratik.dev/docs/og.png">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" type="image/png" href="/patterns/icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -245,7 +245,7 @@ Use the kindofui reference code below for the look and behaviour. Adapt it to my
 });</code></pre></div>
 </div>
 <div data-k-fw="React" hidden>
-<div class="k-code"><div class="k-ch"><h3>Install</h3><button type="button" class="k-btn" data-k-copy aria-label="Copy Install">Copy</button></div><pre tabindex="0" role="region" aria-label="Install" class="k-wrap"><code>npx shadcn add https://kindofui.vercel.app/r/react-ios.json</code></pre></div>
+<div class="k-code"><div class="k-ch"><h3>Install</h3><button type="button" class="k-btn" data-k-copy aria-label="Copy Install">Copy</button></div><pre tabindex="0" role="region" aria-label="Install" class="k-wrap"><code>npx shadcn add https://kindofui.suryapratik.dev/r/react-ios.json</code></pre></div>
 <p>Run the command in the folder of your project. It adds two files to src/kindofui/react: ios.tsx and ios.css.</p>
 <div class="k-code"><div class="k-ch"><h3>Example</h3><button type="button" class="k-btn" data-k-copy aria-label="Copy Example">Copy</button></div><pre tabindex="0" role="region" aria-label="Example"><code>import { LinkRow, SettingsGroup, SettingsScreen, SwitchRow } from './kindofui/react/ios';
 
@@ -261,7 +261,7 @@ export default function App() {
     &lt;/SettingsScreen&gt;
   );
 }</code></pre></div>
-<div class="k-code"><div class="k-ch"><h3>ios.tsx</h3><button type="button" class="k-btn" data-k-copy aria-label="Copy ios.tsx">Copy</button></div><pre tabindex="0" role="region" aria-label="ios.tsx"><code>// Apple HIG (iOS style), from kindofui: https://kindofui.vercel.app/patterns/ios
+<div class="k-code"><div class="k-ch"><h3>ios.tsx</h3><button type="button" class="k-btn" data-k-copy aria-label="Copy ios.tsx">Copy</button></div><pre tabindex="0" role="region" aria-label="ios.tsx"><code>// Apple HIG (iOS style), from kindofui: https://kindofui.suryapratik.dev/patterns/ios
 // SPDX-License-Identifier: MIT-0
 'use client';
 import { useState } from 'react';
@@ -307,7 +307,7 @@ export function SwitchRow({ on, defaultOn = false, onChangeOn, ...row }: SwitchR
 
   return &lt;div className=&quot;row&quot;&gt;&lt;Start {...row} /&gt;&lt;button type=&quot;button&quot; className=&quot;isw&quot; aria-label={row.title} aria-pressed={now} onClick={() =&gt; { if (on === undefined) setOwn(!now); onChangeOn?.(!now); }} /&gt;&lt;/div&gt;;
 }</code></pre></div>
-<div class="k-code"><div class="k-ch"><h3>ios.css</h3><button type="button" class="k-btn" data-k-copy aria-label="Copy ios.css">Copy</button></div><pre tabindex="0" role="region" aria-label="ios.css"><code>/* Apple HIG (iOS style), from kindofui: https://kindofui.vercel.app/patterns/ios
+<div class="k-code"><div class="k-ch"><h3>ios.css</h3><button type="button" class="k-btn" data-k-copy aria-label="Copy ios.css">Copy</button></div><pre tabindex="0" role="region" aria-label="ios.css"><code>/* Apple HIG (iOS style), from kindofui: https://kindofui.suryapratik.dev/patterns/ios
    SPDX-License-Identifier: MIT-0 */
 .kui-ios, .kui-ios *, .kui-ios *::before, .kui-ios *::after { box-sizing: border-box; }
 .kui-ios { position: relative; color-scheme: light; overflow-wrap: anywhere; background: #f2f2f7; color: #000; font: 13px -apple-system,&quot;SF Pro Text&quot;,system-ui,sans-serif; padding: 14px 16px; display: grid; grid-auto-rows: max-content; gap: 8px; align-content: start; }

@@ -1,4 +1,4 @@
-// Anchor selector, from kindofui: https://kindofui.vercel.app/patterns/anchorpick
+// Anchor selector, from kindofui: https://kindofui.suryapratik.dev/patterns/anchorpick
 // SPDX-License-Identifier: MIT-0
 'use client';
 import { useId, useState } from 'react';

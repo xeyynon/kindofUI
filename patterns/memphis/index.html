@@ -9,13 +9,13 @@
 <script>addEventListener("load",function(){try{navigator.serviceWorker.register("/sw.js").catch(function(){})}catch(e){}})</script>
 <title>Memphis: live demo, when to use it and code | kindofui</title>
 <meta name="description" content="1980s-inspired chaos: squiggles, triangles, dot patterns and clashing bright colors. Fun and attention-grabbing.">
-<link rel="canonical" href="https://kindofui.vercel.app/patterns/memphis">
+<link rel="canonical" href="https://kindofui.suryapratik.dev/patterns/memphis">
 <meta property="og:type" content="article">
 <meta property="og:site_name" content="kindofui">
 <meta property="og:title" content="Memphis: live demo, when to use it and code | kindofui">
 <meta property="og:description" content="1980s-inspired chaos: squiggles, triangles, dot patterns and clashing bright colors. Fun and attention-grabbing.">
-<meta property="og:url" content="https://kindofui.vercel.app/patterns/memphis">
-<meta property="og:image" content="https://kindofui.vercel.app/docs/og.png">
+<meta property="og:url" content="https://kindofui.suryapratik.dev/patterns/memphis">
+<meta property="og:image" content="https://kindofui.suryapratik.dev/docs/og.png">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" type="image/png" href="/patterns/icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -220,14 +220,14 @@ Use the kindofui reference code below for the look and behaviour. Adapt it to my
 .s-memphis p { margin: 4px 0 0; font: 600 12px var(--body); }</code></pre></div>
 </div>
 <div data-k-fw="React" hidden>
-<div class="k-code"><div class="k-ch"><h3>Install</h3><button type="button" class="k-btn" data-k-copy aria-label="Copy Install">Copy</button></div><pre tabindex="0" role="region" aria-label="Install" class="k-wrap"><code>npx shadcn add https://kindofui.vercel.app/r/react-memphis.json</code></pre></div>
+<div class="k-code"><div class="k-ch"><h3>Install</h3><button type="button" class="k-btn" data-k-copy aria-label="Copy Install">Copy</button></div><pre tabindex="0" role="region" aria-label="Install" class="k-wrap"><code>npx shadcn add https://kindofui.suryapratik.dev/r/react-memphis.json</code></pre></div>
 <p>Run the command in the folder of your project. It adds two files to src/kindofui/react: memphis.tsx and memphis.css.</p>
 <div class="k-code"><div class="k-ch"><h3>Example</h3><button type="button" class="k-btn" data-k-copy aria-label="Copy Example">Copy</button></div><pre tabindex="0" role="region" aria-label="Example"><code>import { MemphisPanel } from './kindofui/react/memphis';
 
 export default function App() {
   return &lt;MemphisPanel title=&quot;Party Mode&quot;&gt;&lt;p&gt;Fri 14 Nov · Doors 8 PM&lt;/p&gt;&lt;/MemphisPanel&gt;;
 }</code></pre></div>
-<div class="k-code"><div class="k-ch"><h3>memphis.tsx</h3><button type="button" class="k-btn" data-k-copy aria-label="Copy memphis.tsx">Copy</button></div><pre tabindex="0" role="region" aria-label="memphis.tsx"><code>// Memphis, from kindofui: https://kindofui.vercel.app/patterns/memphis
+<div class="k-code"><div class="k-ch"><h3>memphis.tsx</h3><button type="button" class="k-btn" data-k-copy aria-label="Copy memphis.tsx">Copy</button></div><pre tabindex="0" role="region" aria-label="memphis.tsx"><code>// Memphis, from kindofui: https://kindofui.suryapratik.dev/patterns/memphis
 // SPDX-License-Identifier: MIT-0
 'use client';
 import type { ComponentProps, ReactNode } from 'react';
@@ -254,7 +254,7 @@ export function MemphisPanel({ title, titleAs: Title = 'h2', className = '', chi
     &lt;/section&gt;
   );
 }</code></pre></div>
-<div class="k-code"><div class="k-ch"><h3>memphis.css</h3><button type="button" class="k-btn" data-k-copy aria-label="Copy memphis.css">Copy</button></div><pre tabindex="0" role="region" aria-label="memphis.css"><code>/* Memphis, from kindofui: https://kindofui.vercel.app/patterns/memphis
+<div class="k-code"><div class="k-ch"><h3>memphis.css</h3><button type="button" class="k-btn" data-k-copy aria-label="Copy memphis.css">Copy</button></div><pre tabindex="0" role="region" aria-label="memphis.css"><code>/* Memphis, from kindofui: https://kindofui.suryapratik.dev/patterns/memphis
    SPDX-License-Identifier: MIT-0 */
 .kui-memphis { --display: &quot;Bricolage Grotesque&quot;,system-ui,sans-serif; --body: &quot;Figtree&quot;,system-ui,sans-serif; position: relative; overflow-wrap: break-word; font: 15px/1.55 system-ui, sans-serif; color-scheme: light; background: #fff4e6; display: grid; place-items: center; color: #111; background-image: radial-gradient(#111 1.2px,transparent 1.4px); background-size: 16px 16px; min-height: 290px; padding: 24px 16px; overflow: hidden; }
 /* fonts used (all on Google Fonts): Bricolage Grotesque, Figtree */

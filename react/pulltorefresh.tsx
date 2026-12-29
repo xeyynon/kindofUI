@@ -1,4 +1,4 @@
-// Pull to refresh, from kindofui: https://kindofui.vercel.app/patterns/pulltorefresh
+// Pull to refresh, from kindofui: https://kindofui.suryapratik.dev/patterns/pulltorefresh
 // SPDX-License-Identifier: MIT-0
 'use client';
 import { useEffect, useRef, useState } from 'react';

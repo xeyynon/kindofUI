@@ -1,4 +1,4 @@
-/* Holy grail layout, from kindofui: https://kindofui.vercel.app/patterns/holygrail
+/* Holy grail layout, from kindofui: https://kindofui.suryapratik.dev/patterns/holygrail
    SPDX-License-Identifier: MIT-0 */
 .kui-holygrail { --mono: "JetBrains Mono",ui-monospace,monospace; overflow-wrap: break-word; color-scheme: light; display: grid; gap: 6px; min-height: 290px; grid-template: "h h h" auto "n m a" 1fr "f f f" auto/var(--nav) minmax(0,1fr) var(--aside); position: relative; }
 /* fonts used (all on Google Fonts): JetBrains Mono */

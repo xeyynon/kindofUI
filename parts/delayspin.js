@@ -1,4 +1,4 @@
-// Delayed spinner (no flash of loading), from kindofui: https://kindofui.vercel.app/patterns/delayspin
+// Delayed spinner (no flash of loading), from kindofui: https://kindofui.suryapratik.dev/patterns/delayspin
 // SPDX-License-Identifier: MIT-0
 // Use it as <kui-delayspin></kui-delayspin>. To change the text or the look, edit "html" and "css" below, then reload the page.
 {

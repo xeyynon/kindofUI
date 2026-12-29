@@ -1,4 +1,4 @@
-// F-pattern & Z-pattern, from kindofui: https://kindofui.vercel.app/patterns/fz
+// F-pattern & Z-pattern, from kindofui: https://kindofui.suryapratik.dev/patterns/fz
 // SPDX-License-Identifier: MIT-0
 // Use it as <kui-fz></kui-fz>. To change the text or the look, edit "html" and "css" below, then reload the page.
 {

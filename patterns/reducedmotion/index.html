@@ -9,13 +9,13 @@
 <script>addEventListener("load",function(){try{navigator.serviceWorker.register("/sw.js").catch(function(){})}catch(e){}})</script>
 <title>Reduced motion: live demo, when to use it and code | kindofui</title>
 <meta name="description" content="Some people get dizzy or sick from movement. Respect the system &quot;reduce motion&quot; setting (the prefers-reduced-motion media query).">
-<link rel="canonical" href="https://kindofui.vercel.app/patterns/reducedmotion">
+<link rel="canonical" href="https://kindofui.suryapratik.dev/patterns/reducedmotion">
 <meta property="og:type" content="article">
 <meta property="og:site_name" content="kindofui">
 <meta property="og:title" content="Reduced motion: live demo, when to use it and code | kindofui">
 <meta property="og:description" content="Some people get dizzy or sick from movement. Respect the system &quot;reduce motion&quot; setting (the prefers-reduced-motion media query).">
-<meta property="og:url" content="https://kindofui.vercel.app/patterns/reducedmotion">
-<meta property="og:image" content="https://kindofui.vercel.app/docs/og.png">
+<meta property="og:url" content="https://kindofui.suryapratik.dev/patterns/reducedmotion">
+<meta property="og:image" content="https://kindofui.suryapratik.dev/docs/og.png">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" type="image/png" href="/patterns/icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -262,7 +262,7 @@ The kindofui code below is a small working demo of the practice.</code></pre></d
 });</code></pre></div>
 </div>
 <div data-k-fw="React" hidden>
-<div class="k-code"><div class="k-ch"><h3>Install</h3><button type="button" class="k-btn" data-k-copy aria-label="Copy Install">Copy</button></div><pre tabindex="0" role="region" aria-label="Install" class="k-wrap"><code>npx shadcn add https://kindofui.vercel.app/r/react-reducedmotion.json</code></pre></div>
+<div class="k-code"><div class="k-ch"><h3>Install</h3><button type="button" class="k-btn" data-k-copy aria-label="Copy Install">Copy</button></div><pre tabindex="0" role="region" aria-label="Install" class="k-wrap"><code>npx shadcn add https://kindofui.suryapratik.dev/r/react-reducedmotion.json</code></pre></div>
 <p>Run the command in the folder of your project. It adds two files to src/kindofui/react: reducedmotion.tsx and reducedmotion.css.</p>
 <div class="k-code"><div class="k-ch"><h3>Example</h3><button type="button" class="k-btn" data-k-copy aria-label="Copy Example">Copy</button></div><pre tabindex="0" role="region" aria-label="Example"><code>import { useState } from 'react';
 import { FloatingBanner, Ticker, useReducedMotion } from './kindofui/react/reducedmotion';
@@ -279,7 +279,7 @@ export default function App() {
     &lt;/&gt;
   );
 }</code></pre></div>
-<div class="k-code"><div class="k-ch"><h3>reducedmotion.tsx</h3><button type="button" class="k-btn" data-k-copy aria-label="Copy reducedmotion.tsx">Copy</button></div><pre tabindex="0" role="region" aria-label="reducedmotion.tsx"><code>// Reduced motion, from kindofui: https://kindofui.vercel.app/patterns/reducedmotion
+<div class="k-code"><div class="k-ch"><h3>reducedmotion.tsx</h3><button type="button" class="k-btn" data-k-copy aria-label="Copy reducedmotion.tsx">Copy</button></div><pre tabindex="0" role="region" aria-label="reducedmotion.tsx"><code>// Reduced motion, from kindofui: https://kindofui.suryapratik.dev/patterns/reducedmotion
 // SPDX-License-Identifier: MIT-0
 'use client';
 import { Fragment, useSyncExternalStore } from 'react';
@@ -333,7 +333,7 @@ export function FloatingBanner({ still = false, className = '', children, ...res
     &lt;/div&gt;
   );
 }</code></pre></div>
-<div class="k-code"><div class="k-ch"><h3>reducedmotion.css</h3><button type="button" class="k-btn" data-k-copy aria-label="Copy reducedmotion.css">Copy</button></div><pre tabindex="0" role="region" aria-label="reducedmotion.css"><code>/* Reduced motion, from kindofui: https://kindofui.vercel.app/patterns/reducedmotion
+<div class="k-code"><div class="k-ch"><h3>reducedmotion.css</h3><button type="button" class="k-btn" data-k-copy aria-label="Copy reducedmotion.css">Copy</button></div><pre tabindex="0" role="region" aria-label="reducedmotion.css"><code>/* Reduced motion, from kindofui: https://kindofui.suryapratik.dev/patterns/reducedmotion
    SPDX-License-Identifier: MIT-0 */
 .kui-reducedmotion { --display: &quot;Bricolage Grotesque&quot;,system-ui,sans-serif; --mono: &quot;JetBrains Mono&quot;,ui-monospace,monospace; position: relative; overflow-wrap: break-word; font: 15px/1.55 system-ui, sans-serif; color-scheme: light; color: #1f2430; grid-template-rows: 1fr auto auto auto; font-size: 12px; display: block; }
 /* fonts used (all on Google Fonts): Bricolage Grotesque, JetBrains Mono */

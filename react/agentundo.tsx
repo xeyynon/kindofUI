@@ -1,4 +1,4 @@
-// Activity log with undo, from kindofui: https://kindofui.vercel.app/patterns/agentundo
+// Activity log with undo, from kindofui: https://kindofui.suryapratik.dev/patterns/agentundo
 // SPDX-License-Identifier: MIT-0
 'use client';
 import { useEffect, useId, useRef, useState } from 'react';

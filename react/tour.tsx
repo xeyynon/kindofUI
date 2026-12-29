@@ -1,4 +1,4 @@
-// Product tour, from kindofui: https://kindofui.vercel.app/patterns/tour
+// Product tour, from kindofui: https://kindofui.suryapratik.dev/patterns/tour
 // SPDX-License-Identifier: MIT-0
 'use client';
 import { useEffect, useLayoutEffect, useRef, useState } from 'react';

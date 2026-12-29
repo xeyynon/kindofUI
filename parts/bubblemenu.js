@@ -1,4 +1,4 @@
-// Selection toolbar, from kindofui: https://kindofui.vercel.app/patterns/bubblemenu
+// Selection toolbar, from kindofui: https://kindofui.suryapratik.dev/patterns/bubblemenu
 // SPDX-License-Identifier: MIT-0
 // Use it as <kui-bubblemenu></kui-bubblemenu>. To change the text or the look, edit "html" and "css" below, then reload the page.
 {

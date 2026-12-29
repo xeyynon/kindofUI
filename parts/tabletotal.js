@@ -1,4 +1,4 @@
-// Table total, from kindofui: https://kindofui.vercel.app/patterns/tabletotal
+// Table total, from kindofui: https://kindofui.suryapratik.dev/patterns/tabletotal
 // SPDX-License-Identifier: MIT-0
 // Use it as <kui-tabletotal></kui-tabletotal>. To change the text or the look, edit "html" and "css" below, then reload the page.
 {

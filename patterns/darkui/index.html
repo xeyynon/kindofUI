@@ -9,13 +9,13 @@
 <script>addEventListener("load",function(){try{navigator.serviceWorker.register("/sw.js").catch(function(){})}catch(e){}})</script>
 <title>Dark UI: live demo, when to use it and code | kindofui</title>
 <meta name="description" content="Light text on near-black surfaces. Depth comes from slightly lighter layers instead of shadows. The design uses color only for accents and artwork.">
-<link rel="canonical" href="https://kindofui.vercel.app/patterns/darkui">
+<link rel="canonical" href="https://kindofui.suryapratik.dev/patterns/darkui">
 <meta property="og:type" content="article">
 <meta property="og:site_name" content="kindofui">
 <meta property="og:title" content="Dark UI: live demo, when to use it and code | kindofui">
 <meta property="og:description" content="Light text on near-black surfaces. Depth comes from slightly lighter layers instead of shadows. The design uses color only for accents and artwork.">
-<meta property="og:url" content="https://kindofui.vercel.app/patterns/darkui">
-<meta property="og:image" content="https://kindofui.vercel.app/docs/og.png">
+<meta property="og:url" content="https://kindofui.suryapratik.dev/patterns/darkui">
+<meta property="og:image" content="https://kindofui.suryapratik.dev/docs/og.png">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" type="image/png" href="/patterns/icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -254,7 +254,7 @@ Use the kindofui reference code below for the look and behaviour. Adapt it to my
 });</code></pre></div>
 </div>
 <div data-k-fw="React" hidden>
-<div class="k-code"><div class="k-ch"><h3>Install</h3><button type="button" class="k-btn" data-k-copy aria-label="Copy Install">Copy</button></div><pre tabindex="0" role="region" aria-label="Install" class="k-wrap"><code>npx shadcn add https://kindofui.vercel.app/r/react-darkui.json</code></pre></div>
+<div class="k-code"><div class="k-ch"><h3>Install</h3><button type="button" class="k-btn" data-k-copy aria-label="Copy Install">Copy</button></div><pre tabindex="0" role="region" aria-label="Install" class="k-wrap"><code>npx shadcn add https://kindofui.suryapratik.dev/r/react-darkui.json</code></pre></div>
 <p>Run the command in the folder of your project. It adds two files to src/kindofui/react: darkui.tsx and darkui.css.</p>
 <div class="k-code"><div class="k-ch"><h3>Example</h3><button type="button" class="k-btn" data-k-copy aria-label="Copy Example">Copy</button></div><pre tabindex="0" role="region" aria-label="Example"><code>import { useState } from 'react';
 import { DarkPlayer } from './kindofui/react/darkui';
@@ -275,7 +275,7 @@ export default function App() {
       art={&lt;div style={{ background: 'conic-gradient(from 210deg,#ff5f6d,#ffc371,#47cacc,#7f5af0,#ff5f6d)' }} /&gt;} /&gt;
   );
 }</code></pre></div>
-<div class="k-code"><div class="k-ch"><h3>darkui.tsx</h3><button type="button" class="k-btn" data-k-copy aria-label="Copy darkui.tsx">Copy</button></div><pre tabindex="0" role="region" aria-label="darkui.tsx"><code>// Dark UI, from kindofui: https://kindofui.vercel.app/patterns/darkui
+<div class="k-code"><div class="k-ch"><h3>darkui.tsx</h3><button type="button" class="k-btn" data-k-copy aria-label="Copy darkui.tsx">Copy</button></div><pre tabindex="0" role="region" aria-label="darkui.tsx"><code>// Dark UI, from kindofui: https://kindofui.suryapratik.dev/patterns/darkui
 // SPDX-License-Identifier: MIT-0
 'use client';
 import type { ComponentProps, ReactNode } from 'react';
@@ -319,7 +319,7 @@ export function DarkPlayer({ track, art, position, playing, onPlayingChange, onP
     &lt;/section&gt;
   );
 }</code></pre></div>
-<div class="k-code"><div class="k-ch"><h3>darkui.css</h3><button type="button" class="k-btn" data-k-copy aria-label="Copy darkui.css">Copy</button></div><pre tabindex="0" role="region" aria-label="darkui.css"><code>/* Dark UI, from kindofui: https://kindofui.vercel.app/patterns/darkui
+<div class="k-code"><div class="k-ch"><h3>darkui.css</h3><button type="button" class="k-btn" data-k-copy aria-label="Copy darkui.css">Copy</button></div><pre tabindex="0" role="region" aria-label="darkui.css"><code>/* Dark UI, from kindofui: https://kindofui.suryapratik.dev/patterns/darkui
    SPDX-License-Identifier: MIT-0 */
 .kui-darkui { --body: &quot;Figtree&quot;,system-ui,sans-serif; --mono: &quot;JetBrains Mono&quot;,ui-monospace,monospace; position: relative; font: 15px/1.55 system-ui, sans-serif; color-scheme: light; overflow-wrap: anywhere; background: #0c0e12; color: #e8eaf0; padding: 18px; display: grid; grid-template-columns: 110px minmax(0,1fr); gap: 16px; align-items: center; }
 /* fonts used (all on Google Fonts): Figtree, JetBrains Mono */

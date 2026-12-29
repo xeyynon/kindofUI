@@ -1,4 +1,4 @@
-// Aesthetic-usability effect, from kindofui: https://kindofui.vercel.app/patterns/aesthetic
+// Aesthetic-usability effect, from kindofui: https://kindofui.suryapratik.dev/patterns/aesthetic
 // SPDX-License-Identifier: MIT-0
 // Use it as <kui-aesthetic></kui-aesthetic>. To change the text or the look, edit "html" and "css" below, then reload the page.
 {

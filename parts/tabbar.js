@@ -1,4 +1,4 @@
-// Bottom tab bar, from kindofui: https://kindofui.vercel.app/patterns/tabbar
+// Bottom tab bar, from kindofui: https://kindofui.suryapratik.dev/patterns/tabbar
 // SPDX-License-Identifier: MIT-0
 // Use it as <kui-tabbar></kui-tabbar>. To change the text or the look, edit "html" and "css" below, then reload the page.
 {

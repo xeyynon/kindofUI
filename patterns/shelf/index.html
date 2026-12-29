@@ -9,13 +9,13 @@
 <script>addEventListener("load",function(){try{navigator.serviceWorker.register("/sw.js").catch(function(){})}catch(e){}})</script>
 <title>Horizontal scroll rows (shelves): live demo, when to use it and code | kindofui</title>
 <meta name="description" content="Rows of items that scroll sideways, one row per category. They let people browse many items without long pages.">
-<link rel="canonical" href="https://kindofui.vercel.app/patterns/shelf">
+<link rel="canonical" href="https://kindofui.suryapratik.dev/patterns/shelf">
 <meta property="og:type" content="article">
 <meta property="og:site_name" content="kindofui">
 <meta property="og:title" content="Horizontal scroll rows (shelves): live demo, when to use it and code | kindofui">
 <meta property="og:description" content="Rows of items that scroll sideways, one row per category. They let people browse many items without long pages.">
-<meta property="og:url" content="https://kindofui.vercel.app/patterns/shelf">
-<meta property="og:image" content="https://kindofui.vercel.app/docs/og.png">
+<meta property="og:url" content="https://kindofui.suryapratik.dev/patterns/shelf">
+<meta property="og:image" content="https://kindofui.suryapratik.dev/docs/og.png">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" type="image/png" href="/patterns/icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -349,7 +349,7 @@ Use the kindofui reference code below for the look and behaviour. Adapt it to my
 </details>
 </div>
 <div data-k-fw="React" hidden>
-<div class="k-code"><div class="k-ch"><h3>Install</h3><button type="button" class="k-btn" data-k-copy aria-label="Copy Install">Copy</button></div><pre tabindex="0" role="region" aria-label="Install" class="k-wrap"><code>npx shadcn add https://kindofui.vercel.app/r/react-shelf.json</code></pre></div>
+<div class="k-code"><div class="k-ch"><h3>Install</h3><button type="button" class="k-btn" data-k-copy aria-label="Copy Install">Copy</button></div><pre tabindex="0" role="region" aria-label="Install" class="k-wrap"><code>npx shadcn add https://kindofui.suryapratik.dev/r/react-shelf.json</code></pre></div>
 <p>Run the command in the folder of your project. It adds two files to src/kindofui/react: shelf.tsx and shelf.css.</p>
 <div class="k-code"><div class="k-ch"><h3>Example</h3><button type="button" class="k-btn" data-k-copy aria-label="Copy Example">Copy</button></div><pre tabindex="0" role="region" aria-label="Example"><code>import { Shelf, ShelfItem } from './kindofui/react/shelf';
 
@@ -368,7 +368,7 @@ export default function App() {
     &lt;/&gt;
   );
 }</code></pre></div>
-<div class="k-code"><div class="k-ch"><h3>shelf.tsx</h3><button type="button" class="k-btn" data-k-copy aria-label="Copy shelf.tsx">Copy</button></div><pre tabindex="0" role="region" aria-label="shelf.tsx"><code>// Horizontal scroll rows (shelves), from kindofui: https://kindofui.vercel.app/patterns/shelf
+<div class="k-code"><div class="k-ch"><h3>shelf.tsx</h3><button type="button" class="k-btn" data-k-copy aria-label="Copy shelf.tsx">Copy</button></div><pre tabindex="0" role="region" aria-label="shelf.tsx"><code>// Horizontal scroll rows (shelves), from kindofui: https://kindofui.suryapratik.dev/patterns/shelf
 // SPDX-License-Identifier: MIT-0
 'use client';
 import { useId } from 'react';
@@ -412,7 +412,7 @@ export function ShelfItem({ title, href, background, progress, progressLabel = '
 
   return href === undefined ? &lt;div className=&quot;t&quot; style={{ background }}&gt;{inside}&lt;/div&gt; : &lt;a className=&quot;t&quot; href={href} style={{ background }}&gt;{inside}&lt;/a&gt;;
 }</code></pre></div>
-<div class="k-code"><div class="k-ch"><h3>shelf.css</h3><button type="button" class="k-btn" data-k-copy aria-label="Copy shelf.css">Copy</button></div><pre tabindex="0" role="region" aria-label="shelf.css"><code>/* Horizontal scroll rows (shelves), from kindofui: https://kindofui.vercel.app/patterns/shelf
+<div class="k-code"><div class="k-ch"><h3>shelf.css</h3><button type="button" class="k-btn" data-k-copy aria-label="Copy shelf.css">Copy</button></div><pre tabindex="0" role="region" aria-label="shelf.css"><code>/* Horizontal scroll rows (shelves), from kindofui: https://kindofui.suryapratik.dev/patterns/shelf
    SPDX-License-Identifier: MIT-0 */
 .kui-shelf, .kui-shelf *, .kui-shelf *::before, .kui-shelf *::after { box-sizing: border-box; }
 .kui-shelf { position: relative; overflow-wrap: break-word; font: 15px/1.55 system-ui, sans-serif; color-scheme: light; background: #141414; color: #fff; padding: 12px 0 4px; padding-inline-start: 14px; display: grid; grid-template-columns: minmax(0,1fr); align-content: start; font-size: 12px; gap: 0; }
@@ -431,7 +431,7 @@ export function ShelfItem({ title, href, background, progress, progressLabel = '
 <p>This is a React 19 component with TypeScript types. It uses only React and plain CSS. The files are yours, so you can change them.</p>
 </div>
 <div data-k-fw="Vue" hidden>
-<div class="k-code"><div class="k-ch"><h3>Install</h3><button type="button" class="k-btn" data-k-copy aria-label="Copy Install">Copy</button></div><pre tabindex="0" role="region" aria-label="Install" class="k-wrap"><code>npx shadcn add https://kindofui.vercel.app/r/shelf.json</code></pre></div>
+<div class="k-code"><div class="k-ch"><h3>Install</h3><button type="button" class="k-btn" data-k-copy aria-label="Copy Install">Copy</button></div><pre tabindex="0" role="region" aria-label="Install" class="k-wrap"><code>npx shadcn add https://kindofui.suryapratik.dev/r/shelf.json</code></pre></div>
 <p>Run the command in the folder of your project. It adds one file: <code>src/kindofui/shelf.js</code>. <a href="/parts/shelf.js" download>Or download the file.</a></p>
 <div class="k-code"><div class="k-ch"><h3>Use in Vue</h3><button type="button" class="k-btn" data-k-copy aria-label="Copy Use in Vue">Copy</button></div><pre tabindex="0" role="region" aria-label="Use in Vue" class="k-wrap"><code>&lt;script setup&gt;
 import './kindofui/shelf.js';

@@ -1,4 +1,4 @@
-// Image gallery, from kindofui: https://kindofui.vercel.app/patterns/gallery
+// Image gallery, from kindofui: https://kindofui.suryapratik.dev/patterns/gallery
 // SPDX-License-Identifier: MIT-0
 // Use it as <kui-gallery></kui-gallery>. To change the text or the look, edit "html" and "css" below, then reload the page.
 {

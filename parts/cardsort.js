@@ -1,4 +1,4 @@
-// Card sorting, from kindofui: https://kindofui.vercel.app/patterns/cardsort
+// Card sorting, from kindofui: https://kindofui.suryapratik.dev/patterns/cardsort
 // SPDX-License-Identifier: MIT-0
 // Use it as <kui-cardsort></kui-cardsort>. To change the text or the look, edit "html" and "css" below, then reload the page.
 {

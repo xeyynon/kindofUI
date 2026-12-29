@@ -9,13 +9,13 @@
 <script>addEventListener("load",function(){try{navigator.serviceWorker.register("/sw.js").catch(function(){})}catch(e){}})</script>
 <title>Tool call with input and result: live demo, when to use it and code | kindofui</title>
 <meta name="description" content="When the AI uses a tool, one line in the chat names the tool and its state. The line opens to show what the AI sent and what came back.">
-<link rel="canonical" href="https://kindofui.vercel.app/patterns/toolcall">
+<link rel="canonical" href="https://kindofui.suryapratik.dev/patterns/toolcall">
 <meta property="og:type" content="article">
 <meta property="og:site_name" content="kindofui">
 <meta property="og:title" content="Tool call with input and result: live demo, when to use it and code | kindofui">
 <meta property="og:description" content="When the AI uses a tool, one line in the chat names the tool and its state. The line opens to show what the AI sent and what came back.">
-<meta property="og:url" content="https://kindofui.vercel.app/patterns/toolcall">
-<meta property="og:image" content="https://kindofui.vercel.app/docs/og.png">
+<meta property="og:url" content="https://kindofui.suryapratik.dev/patterns/toolcall">
+<meta property="og:image" content="https://kindofui.suryapratik.dev/docs/og.png">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" type="image/png" href="/patterns/icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -329,7 +329,7 @@ Important: The line with &quot;Make it fail&quot; and &quot;Scripted demo&quot; 
 });</code></pre></div>
 </div>
 <div data-k-fw="React" hidden>
-<div class="k-code"><div class="k-ch"><h3>Install</h3><button type="button" class="k-btn" data-k-copy aria-label="Copy Install">Copy</button></div><pre tabindex="0" role="region" aria-label="Install" class="k-wrap"><code>npx shadcn add https://kindofui.vercel.app/r/react-toolcall.json</code></pre></div>
+<div class="k-code"><div class="k-ch"><h3>Install</h3><button type="button" class="k-btn" data-k-copy aria-label="Copy Install">Copy</button></div><pre tabindex="0" role="region" aria-label="Install" class="k-wrap"><code>npx shadcn add https://kindofui.suryapratik.dev/r/react-toolcall.json</code></pre></div>
 <p>Run the command in the folder of your project. It adds two files to src/kindofui/react: toolcall.tsx and toolcall.css.</p>
 <div class="k-code"><div class="k-ch"><h3>Example</h3><button type="button" class="k-btn" data-k-copy aria-label="Copy Example">Copy</button></div><pre tabindex="0" role="region" aria-label="Example"><code>import { useEffect, useState } from 'react';
 import { ToolCall } from './kindofui/react/toolcall';
@@ -360,7 +360,7 @@ export default function App() {
     &lt;/&gt;
   );
 }</code></pre></div>
-<div class="k-code"><div class="k-ch"><h3>toolcall.tsx</h3><button type="button" class="k-btn" data-k-copy aria-label="Copy toolcall.tsx">Copy</button></div><pre tabindex="0" role="region" aria-label="toolcall.tsx"><code>// Tool call with input and result, from kindofui: https://kindofui.vercel.app/patterns/toolcall
+<div class="k-code"><div class="k-ch"><h3>toolcall.tsx</h3><button type="button" class="k-btn" data-k-copy aria-label="Copy toolcall.tsx">Copy</button></div><pre tabindex="0" role="region" aria-label="toolcall.tsx"><code>// Tool call with input and result, from kindofui: https://kindofui.suryapratik.dev/patterns/toolcall
 // SPDX-License-Identifier: MIT-0
 'use client';
 import { useId, useState } from 'react';
@@ -402,7 +402,7 @@ export function ToolCall({ line, details, failed = false, open, defaultOpen = fa
     &lt;/div&gt;
   );
 }</code></pre></div>
-<div class="k-code"><div class="k-ch"><h3>toolcall.css</h3><button type="button" class="k-btn" data-k-copy aria-label="Copy toolcall.css">Copy</button></div><pre tabindex="0" role="region" aria-label="toolcall.css"><code>/* Tool call with input and result, from kindofui: https://kindofui.vercel.app/patterns/toolcall
+<div class="k-code"><div class="k-ch"><h3>toolcall.css</h3><button type="button" class="k-btn" data-k-copy aria-label="Copy toolcall.css">Copy</button></div><pre tabindex="0" role="region" aria-label="toolcall.css"><code>/* Tool call with input and result, from kindofui: https://kindofui.suryapratik.dev/patterns/toolcall
    SPDX-License-Identifier: MIT-0 */
 .kui-toolcall { --body: &quot;Figtree&quot;,system-ui,sans-serif; --mono: &quot;JetBrains Mono&quot;,ui-monospace,monospace; position: relative; overflow-wrap: break-word; color-scheme: light; display: flex; flex-direction: column; padding-bottom: 0; color: #1f2430; font: 13px/1.5 var(--body); gap: 8px; }
 /* fonts used (all on Google Fonts): Figtree, JetBrains Mono */
@@ -425,7 +425,7 @@ export function ToolCall({ line, details, failed = false, open, defaultOpen = fa
 <p>This is a React 19 component with TypeScript types. It uses only React and plain CSS. The files are yours, so you can change them.</p>
 </div>
 <div data-k-fw="Vue" hidden>
-<div class="k-code"><div class="k-ch"><h3>Install</h3><button type="button" class="k-btn" data-k-copy aria-label="Copy Install">Copy</button></div><pre tabindex="0" role="region" aria-label="Install" class="k-wrap"><code>npx shadcn add https://kindofui.vercel.app/r/toolcall.json</code></pre></div>
+<div class="k-code"><div class="k-ch"><h3>Install</h3><button type="button" class="k-btn" data-k-copy aria-label="Copy Install">Copy</button></div><pre tabindex="0" role="region" aria-label="Install" class="k-wrap"><code>npx shadcn add https://kindofui.suryapratik.dev/r/toolcall.json</code></pre></div>
 <p>Run the command in the folder of your project. It adds one file: <code>src/kindofui/toolcall.js</code>. <a href="/parts/toolcall.js" download>Or download the file.</a></p>
 <div class="k-code"><div class="k-ch"><h3>Use in Vue</h3><button type="button" class="k-btn" data-k-copy aria-label="Copy Use in Vue">Copy</button></div><pre tabindex="0" role="region" aria-label="Use in Vue" class="k-wrap"><code>&lt;script setup&gt;
 import './kindofui/toolcall.js';

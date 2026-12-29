@@ -1,4 +1,4 @@
-/* Fluent (Windows style), from kindofui: https://kindofui.vercel.app/patterns/fluent
+/* Fluent (Windows style), from kindofui: https://kindofui.suryapratik.dev/patterns/fluent
    SPDX-License-Identifier: MIT-0 */
 .kui-fluent, .kui-fluent *, .kui-fluent *::before, .kui-fluent *::after { box-sizing: border-box; }
 .kui-fluent { position: relative; overflow-wrap: break-word; color-scheme: light; background: #f2f3f7 linear-gradient(135deg,#eef2f7,#f5eff3); color: #1b1b1b; font: 12px "Segoe UI Variable","Segoe UI",system-ui,sans-serif; display: grid; grid-template-columns: 118px minmax(0,1fr); min-height: 290px; }

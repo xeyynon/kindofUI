@@ -1,4 +1,4 @@
-// Delayed spinner (no flash of loading), from kindofui: https://kindofui.vercel.app/patterns/delayspin
+// Delayed spinner (no flash of loading), from kindofui: https://kindofui.suryapratik.dev/patterns/delayspin
 // SPDX-License-Identifier: MIT-0
 'use client';
 import { useEffect, useRef, useState } from 'react';

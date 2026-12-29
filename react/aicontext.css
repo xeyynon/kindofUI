@@ -1,4 +1,4 @@
-/* Attachments and context, from kindofui: https://kindofui.vercel.app/patterns/aicontext
+/* Attachments and context, from kindofui: https://kindofui.suryapratik.dev/patterns/aicontext
    SPDX-License-Identifier: MIT-0 */
 .kui-aicontext { --body: "Figtree",system-ui,sans-serif; position: relative; overflow-wrap: break-word; color-scheme: light; display: flex; flex-direction: column; padding-bottom: 0; gap: 8px; color: #1f2430; font: 13px/1.5 var(--body); }
 /* fonts used (all on Google Fonts): Figtree */

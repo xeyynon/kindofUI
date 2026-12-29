@@ -1,4 +1,4 @@
-// Estimated value, from kindofui: https://kindofui.vercel.app/patterns/estimate
+// Estimated value, from kindofui: https://kindofui.suryapratik.dev/patterns/estimate
 // SPDX-License-Identifier: MIT-0
 import type { ComponentProps, ReactNode } from 'react';
 import './estimate.css';

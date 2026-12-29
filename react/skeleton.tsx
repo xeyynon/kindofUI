@@ -1,4 +1,4 @@
-// Skeleton loading, from kindofui: https://kindofui.vercel.app/patterns/skeleton
+// Skeleton loading, from kindofui: https://kindofui.suryapratik.dev/patterns/skeleton
 // SPDX-License-Identifier: MIT-0
 import type { ComponentProps, ReactNode } from 'react';
 import './skeleton.css';

@@ -1,4 +1,4 @@
-// Range slider, from kindofui: https://kindofui.vercel.app/patterns/rangeslider
+// Range slider, from kindofui: https://kindofui.suryapratik.dev/patterns/rangeslider
 // SPDX-License-Identifier: MIT-0
 // Use it as <kui-rangeslider></kui-rangeslider>. To change the text or the look, edit "html" and "css" below, then reload the page.
 {

@@ -1,4 +1,4 @@
-// Skeleton loading, from kindofui: https://kindofui.vercel.app/patterns/skeleton
+// Skeleton loading, from kindofui: https://kindofui.suryapratik.dev/patterns/skeleton
 // SPDX-License-Identifier: MIT-0
 // Use it as <kui-skeleton></kui-skeleton>. To change the text or the look, edit "html" and "css" below, then reload the page.
 {

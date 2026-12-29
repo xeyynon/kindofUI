@@ -1,4 +1,4 @@
-/* Frutiger Aero, from kindofui: https://kindofui.vercel.app/patterns/frutiger
+/* Frutiger Aero, from kindofui: https://kindofui.suryapratik.dev/patterns/frutiger
    SPDX-License-Identifier: MIT-0 */
 .kui-frutiger, .kui-frutiger *, .kui-frutiger *::before, .kui-frutiger *::after { box-sizing: border-box; }
 .kui-frutiger { overflow-wrap: break-word; color-scheme: light; background: #d5f3ff radial-gradient(120% 90% at 50% 0,#0f7fd0,#54b9f0 45%,#d5f3ff 85%); color: #0b3a55; font: 13px/1.4 "Segoe UI",Frutiger,"Myriad Pro",system-ui,sans-serif; display: grid; place-items: center; padding: 14px; position: relative; min-height: 290px; overflow: hidden; }

@@ -1,4 +1,4 @@
-// HCI: Human-Computer Interaction, from kindofui: https://kindofui.vercel.app/patterns/hci
+// HCI: Human-Computer Interaction, from kindofui: https://kindofui.suryapratik.dev/patterns/hci
 // SPDX-License-Identifier: MIT-0
 // Use it as <kui-hci></kui-hci>. To change the text or the look, edit "html" and "css" below, then reload the page.
 {

@@ -1,4 +1,4 @@
-/* Monochrome, from kindofui: https://kindofui.vercel.app/patterns/monochrome
+/* Monochrome, from kindofui: https://kindofui.suryapratik.dev/patterns/monochrome
    SPDX-License-Identifier: MIT-0 */
 .kui-monochrome { --display: "Bricolage Grotesque",system-ui,sans-serif; --mono: "JetBrains Mono",ui-monospace,monospace; position: relative; font: 15px/1.55 system-ui, sans-serif; color-scheme: light; background: #fff; color: #000; display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); overflow-wrap: anywhere; container-type: inline-size; min-height: 290px; }
 /* fonts used (all on Google Fonts): Bricolage Grotesque, JetBrains Mono */

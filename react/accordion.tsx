@@ -1,4 +1,4 @@
-// Accordion, from kindofui: https://kindofui.vercel.app/patterns/accordion
+// Accordion, from kindofui: https://kindofui.suryapratik.dev/patterns/accordion
 // SPDX-License-Identifier: MIT-0
 'use client';
 import { useId, useState } from 'react';

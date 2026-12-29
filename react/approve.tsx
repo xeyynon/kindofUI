@@ -1,4 +1,4 @@
-// Approve before the AI acts, from kindofui: https://kindofui.vercel.app/patterns/approve
+// Approve before the AI acts, from kindofui: https://kindofui.suryapratik.dev/patterns/approve
 // SPDX-License-Identifier: MIT-0
 'use client';
 import { useEffect, useId, useRef, useState } from 'react';

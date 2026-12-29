@@ -1,4 +1,4 @@
-// Search-first navigation, from kindofui: https://kindofui.vercel.app/patterns/searchfirst
+// Search-first navigation, from kindofui: https://kindofui.suryapratik.dev/patterns/searchfirst
 // SPDX-License-Identifier: MIT-0
 // Use it as <kui-searchfirst></kui-searchfirst>. To change the text or the look, edit "html" and "css" below, then reload the page.
 {

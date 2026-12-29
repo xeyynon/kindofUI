@@ -1,4 +1,4 @@
-// Comments thread, from kindofui: https://kindofui.vercel.app/patterns/comments
+// Comments thread, from kindofui: https://kindofui.suryapratik.dev/patterns/comments
 // SPDX-License-Identifier: MIT-0
 // Use it as <kui-comments></kui-comments>. To change the text or the look, edit "html" and "css" below, then reload the page.
 {

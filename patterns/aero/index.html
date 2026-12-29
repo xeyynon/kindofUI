@@ -9,13 +9,13 @@
 <script>addEventListener("load",function(){try{navigator.serviceWorker.register("/sw.js").catch(function(){})}catch(e){}})</script>
 <title>Windows Aero: live demo, when to use it and code | kindofui</title>
 <meta name="description" content="The look of Windows Vista and Windows 7: the frame of each window is tinted glass, and the picture behind it shows through, blurred.">
-<link rel="canonical" href="https://kindofui.vercel.app/patterns/aero">
+<link rel="canonical" href="https://kindofui.suryapratik.dev/patterns/aero">
 <meta property="og:type" content="article">
 <meta property="og:site_name" content="kindofui">
 <meta property="og:title" content="Windows Aero: live demo, when to use it and code | kindofui">
 <meta property="og:description" content="The look of Windows Vista and Windows 7: the frame of each window is tinted glass, and the picture behind it shows through, blurred.">
-<meta property="og:url" content="https://kindofui.vercel.app/patterns/aero">
-<meta property="og:image" content="https://kindofui.vercel.app/docs/og.png">
+<meta property="og:url" content="https://kindofui.suryapratik.dev/patterns/aero">
+<meta property="og:image" content="https://kindofui.suryapratik.dev/docs/og.png">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" type="image/png" href="/patterns/icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -313,7 +313,7 @@ Real key presses in Chromium 158 on Windows, 26 December 2026. Not tested: other
 });</code></pre></div>
 </div>
 <div data-k-fw="React" hidden>
-<div class="k-code"><div class="k-ch"><h3>Install</h3><button type="button" class="k-btn" data-k-copy aria-label="Copy Install">Copy</button></div><pre tabindex="0" role="region" aria-label="Install" class="k-wrap"><code>npx shadcn add https://kindofui.vercel.app/r/react-aero.json</code></pre></div>
+<div class="k-code"><div class="k-ch"><h3>Install</h3><button type="button" class="k-btn" data-k-copy aria-label="Copy Install">Copy</button></div><pre tabindex="0" role="region" aria-label="Install" class="k-wrap"><code>npx shadcn add https://kindofui.suryapratik.dev/r/react-aero.json</code></pre></div>
 <p>Run the command in the folder of your project. It adds two files to src/kindofui/react: aero.tsx and aero.css.</p>
 <div class="k-code"><div class="k-ch"><h3>Example</h3><button type="button" class="k-btn" data-k-copy aria-label="Copy Example">Copy</button></div><pre tabindex="0" role="region" aria-label="Example"><code>import { useState } from 'react';
 import { AeroWindow } from './kindofui/react/aero';
@@ -336,7 +336,7 @@ export default function App() {
     &lt;/div&gt;
   );
 }</code></pre></div>
-<div class="k-code"><div class="k-ch"><h3>aero.tsx</h3><button type="button" class="k-btn" data-k-copy aria-label="Copy aero.tsx">Copy</button></div><pre tabindex="0" role="region" aria-label="aero.tsx"><code>// Windows Aero, from kindofui: https://kindofui.vercel.app/patterns/aero
+<div class="k-code"><div class="k-ch"><h3>aero.tsx</h3><button type="button" class="k-btn" data-k-copy aria-label="Copy aero.tsx">Copy</button></div><pre tabindex="0" role="region" aria-label="aero.tsx"><code>// Windows Aero, from kindofui: https://kindofui.suryapratik.dev/patterns/aero
 // SPDX-License-Identifier: MIT-0
 'use client';
 import type { ComponentProps, CSSProperties } from 'react';
@@ -366,7 +366,7 @@ export function AeroWindow({ title, hue = 205, saturation = 75, strength = 40, s
     &lt;/section&gt;
   );
 }</code></pre></div>
-<div class="k-code"><div class="k-ch"><h3>aero.css</h3><button type="button" class="k-btn" data-k-copy aria-label="Copy aero.css">Copy</button></div><pre tabindex="0" role="region" aria-label="aero.css"><code>/* Windows Aero, from kindofui: https://kindofui.vercel.app/patterns/aero
+<div class="k-code"><div class="k-ch"><h3>aero.css</h3><button type="button" class="k-btn" data-k-copy aria-label="Copy aero.css">Copy</button></div><pre tabindex="0" role="region" aria-label="aero.css"><code>/* Windows Aero, from kindofui: https://kindofui.suryapratik.dev/patterns/aero
    SPDX-License-Identifier: MIT-0 */
 .kui-aero, .kui-aero *, .kui-aero *::before, .kui-aero *::after { box-sizing: border-box; }
 .kui-aero { position: relative; overflow-wrap: break-word; color-scheme: light; background: #0a3f6b; color: #1a1a1a; font: 13px/1.4 &quot;Segoe UI&quot;,system-ui,sans-serif; padding: 14px; }

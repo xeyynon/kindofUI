@@ -23,12 +23,12 @@ function make(data, contracts = require('./keys/contracts.js')) {
   const choices = data.decisions.map(d => { const s = md.filter(x => x.startsWith(d.title + '\n')); if (s.length !== 1) throw new Error('p/decisions.md needs one part with the title: ' + d.title); return { id: d.id, title: d.title, text: '# ' + s[0].trim() }; });
   const cell = s => s.replace(/\|/g, '\\|'), pairs = guides.load(data.patterns).all.map(x => ({ a: x.a, b: x.b, title: x.t, text: `# ${x.t}\n\n${x.say}\n\n| | ${x.names.map(cell).join(' | ')} |\n|---|---|---|\n${x.rows.map(r => `| ${r.map(cell).join(' | ')} |`).join('\n')}\n\n`
     + [x.A, x.B].map((l, k) => `${x.heads[k]}:\n${l.map(s => '- ' + s).join('\n')}`).join('\n\n') + (x.cost ? `\n\n${x.cost.map((c, k) => `The cost of ${x.u[1 - k]} here: ${c}`).join('\n')}` : '')
-    + `\n\nWhen neither fits:\n${x.or.map(([w, id]) => `- ${w}: [${title(id)}](${id}.md)`).join('\n')}\n\nBoth demos: https://kindofui.vercel.app/guides/${x.id}` + (x.sources.length ? `\n\nSources:\n${x.sources.map(s => `- ${s.publisher}, ${s.title}: "${s.quote}" ${s.link || s.url}`).join('\n')}` : '') }));
+    + `\n\nWhen neither fits:\n${x.or.map(([w, id]) => `- ${w}: [${title(id)}](${id}.md)`).join('\n')}\n\nBoth demos: https://kindofui.suryapratik.dev/guides/${x.id}` + (x.sources.length ? `\n\nSources:\n${x.sources.map(s => `- ${s.publisher}, ${s.title}: "${s.quote}" ${s.link || s.url}`).join('\n')}` : '') }));
   return `/* kindofui, build ${data.build}. The online MCP server. Made by scripts/online-mcp.cjs. Do not edit this copy.
 
 ${read('LICENSE').split('\n').map(l => l ? '   ' + l : '').join('\n')} */
 import { readFile } from 'node:fs/promises';
-const BUILD = ${JSON.stringify(data.build)}, SITE = 'https://kindofui.vercel.app', sentence = s => /[.!?]$/.test(s) ? s : s + '.';
+const BUILD = ${JSON.stringify(data.build)}, SITE = 'https://kindofui.suryapratik.dev', sentence = s => /[.!?]$/.test(s) ? s : s + '.';
 const DATA = [
 ${all.map(r => JSON.stringify(r)).join(',\n')}
 ];

@@ -9,13 +9,13 @@
 <script>addEventListener("load",function(){try{navigator.serviceWorker.register("/sw.js").catch(function(){})}catch(e){}})</script>
 <title>What the assistant remembers: live demo, when to use it and code | kindofui</title>
 <meta name="description" content="A list shows each fact that the assistant keeps about a person, and the chat that it comes from. People can edit or delete each fact.">
-<link rel="canonical" href="https://kindofui.vercel.app/patterns/aimemory">
+<link rel="canonical" href="https://kindofui.suryapratik.dev/patterns/aimemory">
 <meta property="og:type" content="article">
 <meta property="og:site_name" content="kindofui">
 <meta property="og:title" content="What the assistant remembers: live demo, when to use it and code | kindofui">
 <meta property="og:description" content="A list shows each fact that the assistant keeps about a person, and the chat that it comes from. People can edit or delete each fact.">
-<meta property="og:url" content="https://kindofui.vercel.app/patterns/aimemory">
-<meta property="og:image" content="https://kindofui.vercel.app/docs/og.png">
+<meta property="og:url" content="https://kindofui.suryapratik.dev/patterns/aimemory">
+<meta property="og:image" content="https://kindofui.suryapratik.dev/docs/og.png">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" type="image/png" href="/patterns/icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -346,7 +346,7 @@ Important: The line with &quot;Make it fail&quot; and &quot;Scripted demo&quot; 
 });</code></pre></div>
 </div>
 <div data-k-fw="React" hidden>
-<div class="k-code"><div class="k-ch"><h3>Install</h3><button type="button" class="k-btn" data-k-copy aria-label="Copy Install">Copy</button></div><pre tabindex="0" role="region" aria-label="Install" class="k-wrap"><code>npx shadcn add https://kindofui.vercel.app/r/react-aimemory.json</code></pre></div>
+<div class="k-code"><div class="k-ch"><h3>Install</h3><button type="button" class="k-btn" data-k-copy aria-label="Copy Install">Copy</button></div><pre tabindex="0" role="region" aria-label="Install" class="k-wrap"><code>npx shadcn add https://kindofui.suryapratik.dev/r/react-aimemory.json</code></pre></div>
 <p>Run the command in the folder of your project. It adds two files to src/kindofui/react: aimemory.tsx and aimemory.css.</p>
 <div class="k-code"><div class="k-ch"><h3>Example</h3><button type="button" class="k-btn" data-k-copy aria-label="Copy Example">Copy</button></div><pre tabindex="0" role="region" aria-label="Example"><code>import { useState } from 'react';
 import { MemoryList } from './kindofui/react/aimemory';
@@ -367,7 +367,7 @@ export default function App() {
       onRestore={(fact, index) =&gt; setFacts(all =&gt; [...all.slice(0, index), fact, ...all.slice(index)])} /&gt;
   );
 }</code></pre></div>
-<div class="k-code"><div class="k-ch"><h3>aimemory.tsx</h3><button type="button" class="k-btn" data-k-copy aria-label="Copy aimemory.tsx">Copy</button></div><pre tabindex="0" role="region" aria-label="aimemory.tsx"><code>// What the assistant remembers, from kindofui: https://kindofui.vercel.app/patterns/aimemory
+<div class="k-code"><div class="k-ch"><h3>aimemory.tsx</h3><button type="button" class="k-btn" data-k-copy aria-label="Copy aimemory.tsx">Copy</button></div><pre tabindex="0" role="region" aria-label="aimemory.tsx"><code>// What the assistant remembers, from kindofui: https://kindofui.suryapratik.dev/patterns/aimemory
 // SPDX-License-Identifier: MIT-0
 'use client';
 import { useEffect, useRef, useState } from 'react';
@@ -447,7 +447,7 @@ export function MemoryList({ title, facts, onEdit, onDelete, onRestore, used, on
     &lt;/div&gt;
   );
 }</code></pre></div>
-<div class="k-code"><div class="k-ch"><h3>aimemory.css</h3><button type="button" class="k-btn" data-k-copy aria-label="Copy aimemory.css">Copy</button></div><pre tabindex="0" role="region" aria-label="aimemory.css"><code>/* What the assistant remembers, from kindofui: https://kindofui.vercel.app/patterns/aimemory
+<div class="k-code"><div class="k-ch"><h3>aimemory.css</h3><button type="button" class="k-btn" data-k-copy aria-label="Copy aimemory.css">Copy</button></div><pre tabindex="0" role="region" aria-label="aimemory.css"><code>/* What the assistant remembers, from kindofui: https://kindofui.suryapratik.dev/patterns/aimemory
    SPDX-License-Identifier: MIT-0 */
 .kui-aimemory { --body: &quot;Figtree&quot;,system-ui,sans-serif; position: relative; overflow-wrap: break-word; color-scheme: light; display: flex; flex-direction: column; padding-bottom: 0; color: #1f2430; font: 13px/1.5 var(--body); gap: 8px; }
 /* fonts used (all on Google Fonts): Figtree */
@@ -480,7 +480,7 @@ export function MemoryList({ title, facts, onEdit, onDelete, onRestore, used, on
 <p>This is a React 19 component with TypeScript types. It uses only React and plain CSS. The files are yours, so you can change them.</p>
 </div>
 <div data-k-fw="Vue" hidden>
-<div class="k-code"><div class="k-ch"><h3>Install</h3><button type="button" class="k-btn" data-k-copy aria-label="Copy Install">Copy</button></div><pre tabindex="0" role="region" aria-label="Install" class="k-wrap"><code>npx shadcn add https://kindofui.vercel.app/r/aimemory.json</code></pre></div>
+<div class="k-code"><div class="k-ch"><h3>Install</h3><button type="button" class="k-btn" data-k-copy aria-label="Copy Install">Copy</button></div><pre tabindex="0" role="region" aria-label="Install" class="k-wrap"><code>npx shadcn add https://kindofui.suryapratik.dev/r/aimemory.json</code></pre></div>
 <p>Run the command in the folder of your project. It adds one file: <code>src/kindofui/aimemory.js</code>. <a href="/parts/aimemory.js" download>Or download the file.</a></p>
 <div class="k-code"><div class="k-ch"><h3>Use in Vue</h3><button type="button" class="k-btn" data-k-copy aria-label="Copy Use in Vue">Copy</button></div><pre tabindex="0" role="region" aria-label="Use in Vue" class="k-wrap"><code>&lt;script setup&gt;
 import './kindofui/aimemory.js';

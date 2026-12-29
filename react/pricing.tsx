@@ -1,4 +1,4 @@
-// Pricing table, from kindofui: https://kindofui.vercel.app/patterns/pricing
+// Pricing table, from kindofui: https://kindofui.suryapratik.dev/patterns/pricing
 // SPDX-License-Identifier: MIT-0
 'use client';
 import { useId, useState } from 'react';

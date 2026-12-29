@@ -1,4 +1,4 @@
-// Kanban board, from kindofui: https://kindofui.vercel.app/patterns/kanban
+// Kanban board, from kindofui: https://kindofui.suryapratik.dev/patterns/kanban
 // SPDX-License-Identifier: MIT-0
 // Use it as <kui-kanban></kui-kanban>. To change the text or the look, edit "html" and "css" below, then reload the page.
 {

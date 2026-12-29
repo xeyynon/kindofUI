@@ -1,4 +1,4 @@
-// Context menu, from kindofui: https://kindofui.vercel.app/patterns/contextmenu
+// Context menu, from kindofui: https://kindofui.suryapratik.dev/patterns/contextmenu
 // SPDX-License-Identifier: MIT-0
 'use client';
 import { useEffect, useRef, useState } from 'react';

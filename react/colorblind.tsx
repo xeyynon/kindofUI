@@ -1,4 +1,4 @@
-// Color-blind safe design, from kindofui: https://kindofui.vercel.app/patterns/colorblind
+// Color-blind safe design, from kindofui: https://kindofui.suryapratik.dev/patterns/colorblind
 // SPDX-License-Identifier: MIT-0
 'use client';
 import type { ComponentProps } from 'react';

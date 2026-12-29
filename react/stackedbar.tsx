@@ -1,4 +1,4 @@
-// Stacked bar chart, from kindofui: https://kindofui.vercel.app/patterns/stackedbar
+// Stacked bar chart, from kindofui: https://kindofui.suryapratik.dev/patterns/stackedbar
 // SPDX-License-Identifier: MIT-0
 'use client';
 import { useEffect, useId, useRef, useState } from 'react';

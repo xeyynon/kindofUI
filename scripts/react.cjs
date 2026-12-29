@@ -11,7 +11,7 @@
 // src/react/checked.json holds a hash of the card's HTML and JavaScript for each component. When a card changes, the build stops
 // until the component was compared with the card and its keys were pressed again:  node scripts/react.cjs --checked <id>
 const fs = require('fs'), path = require('path'), crypto = require('crypto');
-const ROOT = path.join(__dirname, '..'), DIR = path.join(ROOT, 'src/react'), SITE = 'https://kindofui.vercel.app', LIST = path.join(DIR, 'checked.json');
+const ROOT = path.join(__dirname, '..'), DIR = path.join(ROOT, 'src/react'), SITE = 'https://kindofui.suryapratik.dev', LIST = path.join(DIR, 'checked.json');
 const read = f => fs.readFileSync(path.join(DIR, f), 'utf8').replace(/\r\n/g, '\n').trimEnd() + '\n';
 const ids = () => fs.readdirSync(DIR).filter(f => /^[a-z0-9]+\.tsx$/.test(f)).map(f => f.slice(0, -4)).sort();
 /* the lines that start each copy are the same for every card, so only the card's own part of the script counts */

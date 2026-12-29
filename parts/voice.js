@@ -1,4 +1,4 @@
-// Voice & multimodal input, from kindofui: https://kindofui.vercel.app/patterns/voice
+// Voice & multimodal input, from kindofui: https://kindofui.suryapratik.dev/patterns/voice
 // SPDX-License-Identifier: MIT-0
 // Use it as <kui-voice></kui-voice>. To change the text or the look, edit "html" and "css" below, then reload the page.
 {

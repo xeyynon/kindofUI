@@ -4,7 +4,7 @@
 // src/guides/act/ adds something to do to a demo that stands still on its card, and src/guides/own/ adds it for one guide only. It is only on these pages, and the page says so.
 // Both demos run as the elements that scripts/parts.cjs makes, so each one has its own styles, ids and script and cannot reach the other one.
 const fs = require('fs'), path = require('path');
-const ROOT = path.join(__dirname, '..'), DIR = path.join(ROOT, 'src', 'guides'), SITE = 'https://kindofui.vercel.app';
+const ROOT = path.join(__dirname, '..'), DIR = path.join(ROOT, 'src', 'guides'), SITE = 'https://kindofui.suryapratik.dev';
 const cap = s => s[0].toUpperCase() + s.slice(1), slug = t => t.toLowerCase().replace(/'/g, '').replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
 
 /* what people can do in a demo that is a still picture on its card: src/guides/act/ */

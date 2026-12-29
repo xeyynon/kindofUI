@@ -1,4 +1,4 @@
-// Fluent (Windows style), from kindofui: https://kindofui.vercel.app/patterns/fluent
+// Fluent (Windows style), from kindofui: https://kindofui.suryapratik.dev/patterns/fluent
 // SPDX-License-Identifier: MIT-0
 // Use it as <kui-fluent></kui-fluent>. To change the text or the look, edit "html" and "css" below, then reload the page.
 {

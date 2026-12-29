@@ -1,4 +1,4 @@
-// Gen Z maximalism / anti-design, from kindofui: https://kindofui.vercel.app/patterns/genz
+// Gen Z maximalism / anti-design, from kindofui: https://kindofui.suryapratik.dev/patterns/genz
 // SPDX-License-Identifier: MIT-0
 // Use it as <kui-genz></kui-genz>. To change the text or the look, edit "html" and "css" below, then reload the page.
 {

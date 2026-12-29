@@ -1,4 +1,4 @@
-// Last known value (stale-while-revalidate), from kindofui: https://kindofui.vercel.app/patterns/lastknown
+// Last known value (stale-while-revalidate), from kindofui: https://kindofui.suryapratik.dev/patterns/lastknown
 // SPDX-License-Identifier: MIT-0
 // Use it as <kui-lastknown></kui-lastknown>. To change the text or the look, edit "html" and "css" below, then reload the page.
 {

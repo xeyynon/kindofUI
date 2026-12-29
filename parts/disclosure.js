@@ -1,4 +1,4 @@
-// Progressive disclosure, from kindofui: https://kindofui.vercel.app/patterns/disclosure
+// Progressive disclosure, from kindofui: https://kindofui.suryapratik.dev/patterns/disclosure
 // SPDX-License-Identifier: MIT-0
 // Use it as <kui-disclosure></kui-disclosure>. To change the text or the look, edit "html" and "css" below, then reload the page.
 {

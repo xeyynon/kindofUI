@@ -1,4 +1,4 @@
-// Wheel picker, from kindofui: https://kindofui.vercel.app/patterns/wheelpick
+// Wheel picker, from kindofui: https://kindofui.suryapratik.dev/patterns/wheelpick
 // SPDX-License-Identifier: MIT-0
 // Use it as <kui-wheelpick></kui-wheelpick>. To change the text or the look, edit "html" and "css" below, then reload the page.
 {

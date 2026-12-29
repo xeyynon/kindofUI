@@ -1,4 +1,4 @@
-// Dark patterns, from kindofui: https://kindofui.vercel.app/patterns/darkpat
+// Dark patterns, from kindofui: https://kindofui.suryapratik.dev/patterns/darkpat
 // SPDX-License-Identifier: MIT-0
 // Use it as <kui-darkpat></kui-darkpat>. To change the text or the look, edit "html" and "css" below, then reload the page.
 {

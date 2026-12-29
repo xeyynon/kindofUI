@@ -1,4 +1,4 @@
-// Full-screen sections (scroll snap), from kindofui: https://kindofui.vercel.app/patterns/fullscreen
+// Full-screen sections (scroll snap), from kindofui: https://kindofui.suryapratik.dev/patterns/fullscreen
 // SPDX-License-Identifier: MIT-0
 // Use it as <kui-fullscreen></kui-fullscreen>. To change the text or the look, edit "html" and "css" below, then reload the page.
 {

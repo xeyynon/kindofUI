@@ -1,4 +1,4 @@
-// Card layout, from kindofui: https://kindofui.vercel.app/patterns/cards
+// Card layout, from kindofui: https://kindofui.suryapratik.dev/patterns/cards
 // SPDX-License-Identifier: MIT-0
 // Use it as <kui-cards></kui-cards>. To change the text or the look, edit "html" and "css" below, then reload the page.
 {

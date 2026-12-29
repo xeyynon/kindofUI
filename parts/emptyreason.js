@@ -1,4 +1,4 @@
-// None, unknown or not applicable, from kindofui: https://kindofui.vercel.app/patterns/emptyreason
+// None, unknown or not applicable, from kindofui: https://kindofui.suryapratik.dev/patterns/emptyreason
 // SPDX-License-Identifier: MIT-0
 // Use it as <kui-emptyreason></kui-emptyreason>. To change the text or the look, edit "html" and "css" below, then reload the page.
 {

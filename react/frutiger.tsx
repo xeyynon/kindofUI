@@ -1,4 +1,4 @@
-// Frutiger Aero, from kindofui: https://kindofui.vercel.app/patterns/frutiger
+// Frutiger Aero, from kindofui: https://kindofui.suryapratik.dev/patterns/frutiger
 // SPDX-License-Identifier: MIT-0
 'use client';
 import { useState } from 'react';

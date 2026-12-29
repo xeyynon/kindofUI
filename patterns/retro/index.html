@@ -9,13 +9,13 @@
 <script>addEventListener("load",function(){try{navigator.serviceWorker.register("/sw.js").catch(function(){})}catch(e){}})</script>
 <title>Retro / Y2K / pixel: live demo, when to use it and code | kindofui</title>
 <meta name="description" content="Nostalgic computer looks: beveled grey windows, pixel fonts, blue title bars, chrome and early-2000s colors.">
-<link rel="canonical" href="https://kindofui.vercel.app/patterns/retro">
+<link rel="canonical" href="https://kindofui.suryapratik.dev/patterns/retro">
 <meta property="og:type" content="article">
 <meta property="og:site_name" content="kindofui">
 <meta property="og:title" content="Retro / Y2K / pixel: live demo, when to use it and code | kindofui">
 <meta property="og:description" content="Nostalgic computer looks: beveled grey windows, pixel fonts, blue title bars, chrome and early-2000s colors.">
-<meta property="og:url" content="https://kindofui.vercel.app/patterns/retro">
-<meta property="og:image" content="https://kindofui.vercel.app/docs/og.png">
+<meta property="og:url" content="https://kindofui.suryapratik.dev/patterns/retro">
+<meta property="og:image" content="https://kindofui.suryapratik.dev/docs/og.png">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" type="image/png" href="/patterns/icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -247,7 +247,7 @@ Use the kindofui reference code below for the look and behaviour. Adapt it to my
 });</code></pre></div>
 </div>
 <div data-k-fw="React" hidden>
-<div class="k-code"><div class="k-ch"><h3>Install</h3><button type="button" class="k-btn" data-k-copy aria-label="Copy Install">Copy</button></div><pre tabindex="0" role="region" aria-label="Install" class="k-wrap"><code>npx shadcn add https://kindofui.vercel.app/r/react-retro.json</code></pre></div>
+<div class="k-code"><div class="k-ch"><h3>Install</h3><button type="button" class="k-btn" data-k-copy aria-label="Copy Install">Copy</button></div><pre tabindex="0" role="region" aria-label="Install" class="k-wrap"><code>npx shadcn add https://kindofui.suryapratik.dev/r/react-retro.json</code></pre></div>
 <p>Run the command in the folder of your project. It adds two files to src/kindofui/react: retro.tsx and retro.css.</p>
 <div class="k-code"><div class="k-ch"><h3>Example</h3><button type="button" class="k-btn" data-k-copy aria-label="Copy Example">Copy</button></div><pre tabindex="0" role="region" aria-label="Example"><code>import { useState } from 'react';
 import { RetroProgress, RetroWindow } from './kindofui/react/retro';
@@ -268,7 +268,7 @@ export default function App() {
     &lt;/div&gt;
   );
 }</code></pre></div>
-<div class="k-code"><div class="k-ch"><h3>retro.tsx</h3><button type="button" class="k-btn" data-k-copy aria-label="Copy retro.tsx">Copy</button></div><pre tabindex="0" role="region" aria-label="retro.tsx"><code>// Retro / Y2K / pixel, from kindofui: https://kindofui.vercel.app/patterns/retro
+<div class="k-code"><div class="k-ch"><h3>retro.tsx</h3><button type="button" class="k-btn" data-k-copy aria-label="Copy retro.tsx">Copy</button></div><pre tabindex="0" role="region" aria-label="retro.tsx"><code>// Retro / Y2K / pixel, from kindofui: https://kindofui.suryapratik.dev/patterns/retro
 // SPDX-License-Identifier: MIT-0
 'use client';
 import type { ComponentProps } from 'react';
@@ -295,7 +295,7 @@ export function RetroWindow({ title, onClose, closeLabel = 'Close', className = 
 export function RetroProgress({ value, label }: { /** From 0 to 100. */ value: number; label: string }) {
   return &lt;div className=&quot;pb&quot; role=&quot;progressbar&quot; aria-label={label} aria-valuenow={value} aria-valuemin={0} aria-valuemax={100}&gt;&lt;div style={{ width: `${value}%` }} /&gt;&lt;/div&gt;;
 }</code></pre></div>
-<div class="k-code"><div class="k-ch"><h3>retro.css</h3><button type="button" class="k-btn" data-k-copy aria-label="Copy retro.css">Copy</button></div><pre tabindex="0" role="region" aria-label="retro.css"><code>/* Retro / Y2K / pixel, from kindofui: https://kindofui.vercel.app/patterns/retro
+<div class="k-code"><div class="k-ch"><h3>retro.css</h3><button type="button" class="k-btn" data-k-copy aria-label="Copy retro.css">Copy</button></div><pre tabindex="0" role="region" aria-label="retro.css"><code>/* Retro / Y2K / pixel, from kindofui: https://kindofui.suryapratik.dev/patterns/retro
    SPDX-License-Identifier: MIT-0 */
 /* fonts used (all on Google Fonts): VT323 */
 .kui-retro, .kui-retro *, .kui-retro *::before, .kui-retro *::after { box-sizing: border-box; }

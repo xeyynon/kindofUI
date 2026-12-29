@@ -1,4 +1,4 @@
-// Bar chart, from kindofui: https://kindofui.vercel.app/patterns/barchart
+// Bar chart, from kindofui: https://kindofui.suryapratik.dev/patterns/barchart
 // SPDX-License-Identifier: MIT-0
 'use client';
 import { useEffect, useId, useRef, useState } from 'react';

@@ -1,4 +1,4 @@
-/* Vernacular web, from kindofui: https://kindofui.vercel.app/patterns/vernacular
+/* Vernacular web, from kindofui: https://kindofui.suryapratik.dev/patterns/vernacular
    SPDX-License-Identifier: MIT-0 */
 .kui-vernacular, .kui-vernacular *, .kui-vernacular *::before, .kui-vernacular *::after { box-sizing: border-box; }
 .kui-vernacular { position: relative; overflow-wrap: break-word; color-scheme: light; background: #000033 radial-gradient(circle at 12px 18px,#fff 1px,transparent 1.6px) 0 0/70px 64px; background-image: radial-gradient(circle at 12px 18px,#fff 1px,transparent 1.6px),radial-gradient(circle at 50px 9px,#9fb6ff 1px,transparent 1.6px),radial-gradient(circle at 35px 50px,#ffe9a0 .8px,transparent 1.4px); background-size: 70px 64px,96px 82px,58px 90px; color: #fff; font: 14px/1.35 "Times New Roman",Times,serif; padding: 10px 10px 8px; text-align: center; min-height: 290px; }

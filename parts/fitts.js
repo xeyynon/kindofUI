@@ -1,4 +1,4 @@
-// Fitts's law, from kindofui: https://kindofui.vercel.app/patterns/fitts
+// Fitts's law, from kindofui: https://kindofui.suryapratik.dev/patterns/fitts
 // SPDX-License-Identifier: MIT-0
 // Use it as <kui-fitts></kui-fitts>. To change the text or the look, edit "html" and "css" below, then reload the page.
 {

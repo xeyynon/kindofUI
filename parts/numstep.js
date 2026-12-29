@@ -1,4 +1,4 @@
-// Number stepper, from kindofui: https://kindofui.vercel.app/patterns/numstep
+// Number stepper, from kindofui: https://kindofui.suryapratik.dev/patterns/numstep
 // SPDX-License-Identifier: MIT-0
 // Use it as <kui-numstep></kui-numstep>. To change the text or the look, edit "html" and "css" below, then reload the page.
 {

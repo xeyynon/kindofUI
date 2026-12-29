@@ -1,4 +1,4 @@
-// Suggested changes in the text, from kindofui: https://kindofui.vercel.app/patterns/suggestedit
+// Suggested changes in the text, from kindofui: https://kindofui.suryapratik.dev/patterns/suggestedit
 // SPDX-License-Identifier: MIT-0
 'use client';
 import { Fragment, useEffect, useRef, useState } from 'react';

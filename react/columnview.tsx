@@ -1,4 +1,4 @@
-// Column view, from kindofui: https://kindofui.vercel.app/patterns/columnview
+// Column view, from kindofui: https://kindofui.suryapratik.dev/patterns/columnview
 // SPDX-License-Identifier: MIT-0
 'use client';
 import { useEffect, useRef, useState } from 'react';

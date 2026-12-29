@@ -1,4 +1,4 @@
-// Split button, from kindofui: https://kindofui.vercel.app/patterns/splitbtn
+// Split button, from kindofui: https://kindofui.suryapratik.dev/patterns/splitbtn
 // SPDX-License-Identifier: MIT-0
 'use client';
 import { useEffect, useRef, useState } from 'react';

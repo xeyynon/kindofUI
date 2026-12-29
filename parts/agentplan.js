@@ -1,4 +1,4 @@
-// Agent plan and progress, from kindofui: https://kindofui.vercel.app/patterns/agentplan
+// Agent plan and progress, from kindofui: https://kindofui.suryapratik.dev/patterns/agentplan
 // SPDX-License-Identifier: MIT-0
 // Use it as <kui-agentplan></kui-agentplan>. To change the text or the look, edit "html" and "css" below, then reload the page.
 {

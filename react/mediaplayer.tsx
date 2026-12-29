@@ -1,4 +1,4 @@
-// Media player, from kindofui: https://kindofui.vercel.app/patterns/mediaplayer
+// Media player, from kindofui: https://kindofui.suryapratik.dev/patterns/mediaplayer
 // SPDX-License-Identifier: MIT-0
 'use client';
 import { useEffect, useRef, useState } from 'react';

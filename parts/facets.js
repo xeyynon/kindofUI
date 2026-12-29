@@ -1,4 +1,4 @@
-// Faceted search & filters, from kindofui: https://kindofui.vercel.app/patterns/facets
+// Faceted search & filters, from kindofui: https://kindofui.suryapratik.dev/patterns/facets
 // SPDX-License-Identifier: MIT-0
 // Use it as <kui-facets></kui-facets>. To change the text or the look, edit "html" and "css" below, then reload the page.
 {

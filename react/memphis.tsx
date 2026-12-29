@@ -1,4 +1,4 @@
-// Memphis, from kindofui: https://kindofui.vercel.app/patterns/memphis
+// Memphis, from kindofui: https://kindofui.suryapratik.dev/patterns/memphis
 // SPDX-License-Identifier: MIT-0
 'use client';
 import type { ComponentProps, ReactNode } from 'react';

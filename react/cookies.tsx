@@ -1,4 +1,4 @@
-// Cookie banner, from kindofui: https://kindofui.vercel.app/patterns/cookies
+// Cookie banner, from kindofui: https://kindofui.suryapratik.dev/patterns/cookies
 // SPDX-License-Identifier: MIT-0
 'use client';
 import { useEffect, useRef, useState } from 'react';

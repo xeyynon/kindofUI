@@ -1,4 +1,4 @@
-// Brutalism, from kindofui: https://kindofui.vercel.app/patterns/brutal
+// Brutalism, from kindofui: https://kindofui.suryapratik.dev/patterns/brutal
 // SPDX-License-Identifier: MIT-0
 'use client';
 import { Fragment } from 'react';

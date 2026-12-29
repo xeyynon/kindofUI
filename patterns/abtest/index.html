@@ -9,13 +9,13 @@
 <script>addEventListener("load",function(){try{navigator.serviceWorker.register("/sw.js").catch(function(){})}catch(e){}})</script>
 <title>A/B testing: live demo, when to use it and code | kindofui</title>
 <meta name="description" content="Show two versions to similar groups of real users. Keep the version that performs better, but only once the result is statistically reliable.">
-<link rel="canonical" href="https://kindofui.vercel.app/patterns/abtest">
+<link rel="canonical" href="https://kindofui.suryapratik.dev/patterns/abtest">
 <meta property="og:type" content="article">
 <meta property="og:site_name" content="kindofui">
 <meta property="og:title" content="A/B testing: live demo, when to use it and code | kindofui">
 <meta property="og:description" content="Show two versions to similar groups of real users. Keep the version that performs better, but only once the result is statistically reliable.">
-<meta property="og:url" content="https://kindofui.vercel.app/patterns/abtest">
-<meta property="og:image" content="https://kindofui.vercel.app/docs/og.png">
+<meta property="og:url" content="https://kindofui.suryapratik.dev/patterns/abtest">
+<meta property="og:image" content="https://kindofui.suryapratik.dev/docs/og.png">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" type="image/png" href="/patterns/icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -225,7 +225,7 @@ The kindofui code below is a small working demo of the method.</code></pre></div
 .s-ab .res { grid-column: 1/-1; background: #f0fdf4; color: #166534; border-radius: 8px; padding: 8px 10px; text-align: center; }</code></pre></div>
 </div>
 <div data-k-fw="React" hidden>
-<div class="k-code"><div class="k-ch"><h3>Install</h3><button type="button" class="k-btn" data-k-copy aria-label="Copy Install">Copy</button></div><pre tabindex="0" role="region" aria-label="Install" class="k-wrap"><code>npx shadcn add https://kindofui.vercel.app/r/react-abtest.json</code></pre></div>
+<div class="k-code"><div class="k-ch"><h3>Install</h3><button type="button" class="k-btn" data-k-copy aria-label="Copy Install">Copy</button></div><pre tabindex="0" role="region" aria-label="Install" class="k-wrap"><code>npx shadcn add https://kindofui.suryapratik.dev/r/react-abtest.json</code></pre></div>
 <p>Run the command in the folder of your project. It adds two files to src/kindofui/react: abtest.tsx and abtest.css.</p>
 <div class="k-code"><div class="k-ch"><h3>Example</h3><button type="button" class="k-btn" data-k-copy aria-label="Copy Example">Copy</button></div><pre tabindex="0" role="region" aria-label="Example"><code>import { ABResult } from './kindofui/react/abtest';
 
@@ -236,7 +236,7 @@ export default function App() {
       b={{ name: 'B · Variant', preview: &lt;button type=&quot;button&quot; className=&quot;bb&quot;&gt;Start free, no card needed&lt;/button&gt;, visitors: 5000, successes: 260 }} /&gt;
   );
 }</code></pre></div>
-<div class="k-code"><div class="k-ch"><h3>abtest.tsx</h3><button type="button" class="k-btn" data-k-copy aria-label="Copy abtest.tsx">Copy</button></div><pre tabindex="0" role="region" aria-label="abtest.tsx"><code>// A/B testing, from kindofui: https://kindofui.vercel.app/patterns/abtest
+<div class="k-code"><div class="k-ch"><h3>abtest.tsx</h3><button type="button" class="k-btn" data-k-copy aria-label="Copy abtest.tsx">Copy</button></div><pre tabindex="0" role="region" aria-label="abtest.tsx"><code>// A/B testing, from kindofui: https://kindofui.suryapratik.dev/patterns/abtest
 // SPDX-License-Identifier: MIT-0
 'use client';
 import type { ComponentProps, ReactNode } from 'react';
@@ -314,7 +314,7 @@ export function ABResult({ a, b, limit = .05, winnerLabel = 'Winner', visitorsLa
     &lt;/div&gt;
   );
 }</code></pre></div>
-<div class="k-code"><div class="k-ch"><h3>abtest.css</h3><button type="button" class="k-btn" data-k-copy aria-label="Copy abtest.css">Copy</button></div><pre tabindex="0" role="region" aria-label="abtest.css"><code>/* A/B testing, from kindofui: https://kindofui.vercel.app/patterns/abtest
+<div class="k-code"><div class="k-ch"><h3>abtest.css</h3><button type="button" class="k-btn" data-k-copy aria-label="Copy abtest.css">Copy</button></div><pre tabindex="0" role="region" aria-label="abtest.css"><code>/* A/B testing, from kindofui: https://kindofui.suryapratik.dev/patterns/abtest
    SPDX-License-Identifier: MIT-0 */
 .kui-abtest { --mono: &quot;JetBrains Mono&quot;,ui-monospace,monospace; position: relative; font: 15px/1.55 system-ui, sans-serif; color-scheme: light; overflow-wrap: anywhere; color: #1f2430; display: grid; grid-template-columns: 1fr 1fr; grid-template-rows: 1fr auto; gap: 10px; font-size: 11px; }
 /* fonts used (all on Google Fonts): JetBrains Mono */

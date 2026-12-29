@@ -1,4 +1,4 @@
-// Line chart, from kindofui: https://kindofui.vercel.app/patterns/linechart
+// Line chart, from kindofui: https://kindofui.suryapratik.dev/patterns/linechart
 // SPDX-License-Identifier: MIT-0
 'use client';
 import { useEffect, useId, useRef, useState } from 'react';

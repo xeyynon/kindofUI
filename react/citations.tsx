@@ -1,4 +1,4 @@
-// Inline citations, from kindofui: https://kindofui.vercel.app/patterns/citations
+// Inline citations, from kindofui: https://kindofui.suryapratik.dev/patterns/citations
 // SPDX-License-Identifier: MIT-0
 'use client';
 import { createContext, useContext, useState } from 'react';

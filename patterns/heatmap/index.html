@@ -9,13 +9,13 @@
 <script>addEventListener("load",function(){try{navigator.serviceWorker.register("/sw.js").catch(function(){})}catch(e){}})</script>
 <title>Heat map: live demo, when to use it and code | kindofui</title>
 <meta name="description" content="A heat map shows where the large values are, such as the busy hours of a week. Each square is one hour of one day, and a darker color is a larger value.">
-<link rel="canonical" href="https://kindofui.vercel.app/patterns/heatmap">
+<link rel="canonical" href="https://kindofui.suryapratik.dev/patterns/heatmap">
 <meta property="og:type" content="article">
 <meta property="og:site_name" content="kindofui">
 <meta property="og:title" content="Heat map: live demo, when to use it and code | kindofui">
 <meta property="og:description" content="A heat map shows where the large values are, such as the busy hours of a week. Each square is one hour of one day, and a darker color is a larger value.">
-<meta property="og:url" content="https://kindofui.vercel.app/patterns/heatmap">
-<meta property="og:image" content="https://kindofui.vercel.app/docs/og.png">
+<meta property="og:url" content="https://kindofui.suryapratik.dev/patterns/heatmap">
+<meta property="og:image" content="https://kindofui.suryapratik.dev/docs/og.png">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" type="image/png" href="/patterns/icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -384,7 +384,7 @@ Real key presses in Chromium 158 on Windows, 26 December 2026. Not tested: other
 });</code></pre></div>
 </div>
 <div data-k-fw="React" hidden>
-<div class="k-code"><div class="k-ch"><h3>Install</h3><button type="button" class="k-btn" data-k-copy aria-label="Copy Install">Copy</button></div><pre tabindex="0" role="region" aria-label="Install" class="k-wrap"><code>npx shadcn add https://kindofui.vercel.app/r/react-heatmap.json</code></pre></div>
+<div class="k-code"><div class="k-ch"><h3>Install</h3><button type="button" class="k-btn" data-k-copy aria-label="Copy Install">Copy</button></div><pre tabindex="0" role="region" aria-label="Install" class="k-wrap"><code>npx shadcn add https://kindofui.suryapratik.dev/r/react-heatmap.json</code></pre></div>
 <p>Run the command in the folder of your project. It adds two files to src/kindofui/react: heatmap.tsx and heatmap.css.</p>
 <div class="k-code"><div class="k-ch"><h3>Example</h3><button type="button" class="k-btn" data-k-copy aria-label="Copy Example">Copy</button></div><pre tabindex="0" role="region" aria-label="Example"><code>import { useState } from 'react';
 import { HeatMap } from './kindofui/react/heatmap';
@@ -413,7 +413,7 @@ export default function App() {
       &lt;/&gt;} /&gt;
   );
 }</code></pre></div>
-<div class="k-code"><div class="k-ch"><h3>heatmap.tsx</h3><button type="button" class="k-btn" data-k-copy aria-label="Copy heatmap.tsx">Copy</button></div><pre tabindex="0" role="region" aria-label="heatmap.tsx"><code>// Heat map, from kindofui: https://kindofui.vercel.app/patterns/heatmap
+<div class="k-code"><div class="k-ch"><h3>heatmap.tsx</h3><button type="button" class="k-btn" data-k-copy aria-label="Copy heatmap.tsx">Copy</button></div><pre tabindex="0" role="region" aria-label="heatmap.tsx"><code>// Heat map, from kindofui: https://kindofui.suryapratik.dev/patterns/heatmap
 // SPDX-License-Identifier: MIT-0
 'use client';
 import { useId, useState } from 'react';
@@ -503,7 +503,7 @@ export function HeatMap({ title, note, finding, controls, columns, rows, steps, 
     &lt;/div&gt;
   );
 }</code></pre></div>
-<div class="k-code"><div class="k-ch"><h3>heatmap.css</h3><button type="button" class="k-btn" data-k-copy aria-label="Copy heatmap.css">Copy</button></div><pre tabindex="0" role="region" aria-label="heatmap.css"><code>/* Heat map, from kindofui: https://kindofui.vercel.app/patterns/heatmap
+<div class="k-code"><div class="k-ch"><h3>heatmap.css</h3><button type="button" class="k-btn" data-k-copy aria-label="Copy heatmap.css">Copy</button></div><pre tabindex="0" role="region" aria-label="heatmap.css"><code>/* Heat map, from kindofui: https://kindofui.suryapratik.dev/patterns/heatmap
    SPDX-License-Identifier: MIT-0 */
 .kui-heatmap { --body: &quot;Figtree&quot;,system-ui,sans-serif; position: relative; overflow-wrap: break-word; color-scheme: light; --c1: #3b62cc; --c2: #d1621f; --c3: #0c8f79; --rest: #a3abb8; --ink: #1f2430; --soft: #5b6475; --grid: #e3e6ec; height: auto; background: #fff; color: var(--ink); font: 13px/1.4 var(--body); display: flex; flex-direction: column; gap: 8px; }
 /* fonts used (all on Google Fonts): Figtree */
@@ -549,7 +549,7 @@ export function HeatMap({ title, note, finding, controls, columns, rows, steps, 
 <p>This is a React 19 component with TypeScript types. It uses only React and plain CSS. The files are yours, so you can change them.</p>
 </div>
 <div data-k-fw="Vue" hidden>
-<div class="k-code"><div class="k-ch"><h3>Install</h3><button type="button" class="k-btn" data-k-copy aria-label="Copy Install">Copy</button></div><pre tabindex="0" role="region" aria-label="Install" class="k-wrap"><code>npx shadcn add https://kindofui.vercel.app/r/heatmap.json</code></pre></div>
+<div class="k-code"><div class="k-ch"><h3>Install</h3><button type="button" class="k-btn" data-k-copy aria-label="Copy Install">Copy</button></div><pre tabindex="0" role="region" aria-label="Install" class="k-wrap"><code>npx shadcn add https://kindofui.suryapratik.dev/r/heatmap.json</code></pre></div>
 <p>Run the command in the folder of your project. It adds one file: <code>src/kindofui/heatmap.js</code>. <a href="/parts/heatmap.js" download>Or download the file.</a></p>
 <div class="k-code"><div class="k-ch"><h3>Use in Vue</h3><button type="button" class="k-btn" data-k-copy aria-label="Copy Use in Vue">Copy</button></div><pre tabindex="0" role="region" aria-label="Use in Vue" class="k-wrap"><code>&lt;script setup&gt;
 import './kindofui/heatmap.js';

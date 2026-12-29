@@ -1,4 +1,4 @@
-// List and divider, from kindofui: https://kindofui.vercel.app/patterns/list
+// List and divider, from kindofui: https://kindofui.suryapratik.dev/patterns/list
 // SPDX-License-Identifier: MIT-0
 // Use it as <kui-list></kui-list>. To change the text or the look, edit "html" and "css" below, then reload the page.
 {

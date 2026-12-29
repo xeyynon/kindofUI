@@ -9,7 +9,7 @@
 //   node scripts/parts.cjs --check  exit 1 if any file differs from what patterns.json would produce
 // Plain Node, no packages.
 const fs = require('fs'), path = require('path');
-const ROOT = path.join(__dirname, '..'), SITE = 'https://kindofui.vercel.app', FORMAT = 'https://ui.shadcn.com/schema/';
+const ROOT = path.join(__dirname, '..'), SITE = 'https://kindofui.suryapratik.dev', FORMAT = 'https://ui.shadcn.com/schema/';
 const TEXT = require('./framework-text.cjs'), react = require('./react.cjs');
 
 /* The copied script stays as it is. It gets its own "document" and its own timers as parameters, so it sees only its copy and stops with it.

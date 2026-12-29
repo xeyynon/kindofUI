@@ -9,13 +9,13 @@
 <script>addEventListener("load",function(){try{navigator.serviceWorker.register("/sw.js").catch(function(){})}catch(e){}})</script>
 <title>Search as you type, done right: live demo, when to use it and code | kindofui</title>
 <meta name="description" content="Wait for a short pause after each key before you search. Cancel or ignore older requests.">
-<link rel="canonical" href="https://kindofui.vercel.app/patterns/debounce">
+<link rel="canonical" href="https://kindofui.suryapratik.dev/patterns/debounce">
 <meta property="og:type" content="article">
 <meta property="og:site_name" content="kindofui">
 <meta property="og:title" content="Search as you type, done right: live demo, when to use it and code | kindofui">
 <meta property="og:description" content="Wait for a short pause after each key before you search. Cancel or ignore older requests.">
-<meta property="og:url" content="https://kindofui.vercel.app/patterns/debounce">
-<meta property="og:image" content="https://kindofui.vercel.app/docs/og.png">
+<meta property="og:url" content="https://kindofui.suryapratik.dev/patterns/debounce">
+<meta property="og:image" content="https://kindofui.suryapratik.dev/docs/og.png">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" type="image/png" href="/patterns/icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -383,7 +383,7 @@ stateMenu(document.querySelector('.s-deb'), states);
 </details>
 </div>
 <div data-k-fw="React" hidden>
-<div class="k-code"><div class="k-ch"><h3>Install</h3><button type="button" class="k-btn" data-k-copy aria-label="Copy Install">Copy</button></div><pre tabindex="0" role="region" aria-label="Install" class="k-wrap"><code>npx shadcn add https://kindofui.vercel.app/r/react-debounce.json</code></pre></div>
+<div class="k-code"><div class="k-ch"><h3>Install</h3><button type="button" class="k-btn" data-k-copy aria-label="Copy Install">Copy</button></div><pre tabindex="0" role="region" aria-label="Install" class="k-wrap"><code>npx shadcn add https://kindofui.suryapratik.dev/r/react-debounce.json</code></pre></div>
 <p>Run the command in the folder of your project. It adds two files to src/kindofui/react: debounce.tsx and debounce.css.</p>
 <div class="k-code"><div class="k-ch"><h3>Example</h3><button type="button" class="k-btn" data-k-copy aria-label="Copy Example">Copy</button></div><pre tabindex="0" role="region" aria-label="Example"><code>import { SearchAsYouType } from './kindofui/react/debounce';
 
@@ -398,7 +398,7 @@ const search = async (text: string) =&gt; {
 export default function App() {
   return &lt;SearchAsYouType label=&quot;Search products&quot; placeholder=&quot;Type lamp quickly&quot; search={search} itemKey={p =&gt; p}&gt;{p =&gt; p}&lt;/SearchAsYouType&gt;;
 }</code></pre></div>
-<div class="k-code"><div class="k-ch"><h3>debounce.tsx</h3><button type="button" class="k-btn" data-k-copy aria-label="Copy debounce.tsx">Copy</button></div><pre tabindex="0" role="region" aria-label="debounce.tsx"><code>// Search as you type, done right, from kindofui: https://kindofui.vercel.app/patterns/debounce
+<div class="k-code"><div class="k-ch"><h3>debounce.tsx</h3><button type="button" class="k-btn" data-k-copy aria-label="Copy debounce.tsx">Copy</button></div><pre tabindex="0" role="region" aria-label="debounce.tsx"><code>// Search as you type, done right, from kindofui: https://kindofui.suryapratik.dev/patterns/debounce
 // SPDX-License-Identifier: MIT-0
 'use client';
 import { useEffect, useId, useRef, useState } from 'react';
@@ -462,7 +462,7 @@ export function SearchAsYouType&lt;T&gt;({ label, placeholder, search, wait = 30
     &lt;/div&gt;
   );
 }</code></pre></div>
-<div class="k-code"><div class="k-ch"><h3>debounce.css</h3><button type="button" class="k-btn" data-k-copy aria-label="Copy debounce.css">Copy</button></div><pre tabindex="0" role="region" aria-label="debounce.css"><code>/* Search as you type, done right, from kindofui: https://kindofui.vercel.app/patterns/debounce
+<div class="k-code"><div class="k-ch"><h3>debounce.css</h3><button type="button" class="k-btn" data-k-copy aria-label="Copy debounce.css">Copy</button></div><pre tabindex="0" role="region" aria-label="debounce.css"><code>/* Search as you type, done right, from kindofui: https://kindofui.suryapratik.dev/patterns/debounce
    SPDX-License-Identifier: MIT-0 */
 .kui-debounce { --body: &quot;Figtree&quot;,system-ui,sans-serif; --mono: &quot;JetBrains Mono&quot;,ui-monospace,monospace; position: relative; font: 15px/1.55 system-ui, sans-serif; color-scheme: light; color: #1f2430; font-size: 12px; overflow-wrap: anywhere; display: grid; gap: 8px; }
 /* fonts used (all on Google Fonts): Figtree, JetBrains Mono */

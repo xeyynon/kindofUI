@@ -1,4 +1,4 @@
-/* Dark UI, from kindofui: https://kindofui.vercel.app/patterns/darkui
+/* Dark UI, from kindofui: https://kindofui.suryapratik.dev/patterns/darkui
    SPDX-License-Identifier: MIT-0 */
 .kui-darkui { --body: "Figtree",system-ui,sans-serif; --mono: "JetBrains Mono",ui-monospace,monospace; position: relative; font: 15px/1.55 system-ui, sans-serif; color-scheme: light; overflow-wrap: anywhere; background: #0c0e12; color: #e8eaf0; padding: 18px; display: grid; grid-template-columns: 110px minmax(0,1fr); gap: 16px; align-items: center; }
 /* fonts used (all on Google Fonts): Figtree, JetBrains Mono */

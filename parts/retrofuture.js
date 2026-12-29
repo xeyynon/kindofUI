@@ -1,4 +1,4 @@
-// Retro-futurism, from kindofui: https://kindofui.vercel.app/patterns/retrofuture
+// Retro-futurism, from kindofui: https://kindofui.suryapratik.dev/patterns/retrofuture
 // SPDX-License-Identifier: MIT-0
 // Use it as <kui-retrofuture></kui-retrofuture>. To change the text or the look, edit "html" and "css" below, then reload the page.
 {

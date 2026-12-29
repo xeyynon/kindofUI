@@ -1,4 +1,4 @@
-// Art Deco, from kindofui: https://kindofui.vercel.app/patterns/artdeco
+// Art Deco, from kindofui: https://kindofui.suryapratik.dev/patterns/artdeco
 // SPDX-License-Identifier: MIT-0
 'use client';
 import type { ComponentProps, ReactNode } from 'react';

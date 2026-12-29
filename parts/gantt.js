@@ -1,4 +1,4 @@
-// Gantt chart, from kindofui: https://kindofui.vercel.app/patterns/gantt
+// Gantt chart, from kindofui: https://kindofui.suryapratik.dev/patterns/gantt
 // SPDX-License-Identifier: MIT-0
 // Use it as <kui-gantt></kui-gantt>. To change the text or the look, edit "html" and "css" below, then reload the page.
 {

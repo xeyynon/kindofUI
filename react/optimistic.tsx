@@ -1,4 +1,4 @@
-// Optimistic UI, from kindofui: https://kindofui.vercel.app/patterns/optimistic
+// Optimistic UI, from kindofui: https://kindofui.suryapratik.dev/patterns/optimistic
 // SPDX-License-Identifier: MIT-0
 'use client';
 import { useState } from 'react';

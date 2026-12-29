@@ -1,4 +1,4 @@
-// Feedback on an answer, from kindofui: https://kindofui.vercel.app/patterns/aifeedback
+// Feedback on an answer, from kindofui: https://kindofui.suryapratik.dev/patterns/aifeedback
 // SPDX-License-Identifier: MIT-0
 // Use it as <kui-aifeedback></kui-aifeedback>. To change the text or the look, edit "html" and "css" below, then reload the page.
 {

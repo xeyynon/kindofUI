@@ -1,4 +1,4 @@
-// Error states, from kindofui: https://kindofui.vercel.app/patterns/errors
+// Error states, from kindofui: https://kindofui.suryapratik.dev/patterns/errors
 // SPDX-License-Identifier: MIT-0
 'use client';
 import { useSyncExternalStore } from 'react';

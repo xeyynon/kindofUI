@@ -1,4 +1,4 @@
-// Holy grail layout, from kindofui: https://kindofui.vercel.app/patterns/holygrail
+// Holy grail layout, from kindofui: https://kindofui.suryapratik.dev/patterns/holygrail
 // SPDX-License-Identifier: MIT-0
 'use client';
 import { useRef } from 'react';

@@ -1,4 +1,4 @@
-// Backdrop (scrim), from kindofui: https://kindofui.vercel.app/patterns/scrim
+// Backdrop (scrim), from kindofui: https://kindofui.suryapratik.dev/patterns/scrim
 // SPDX-License-Identifier: MIT-0
 'use client';
 import { useEffect, useId, useRef } from 'react';

@@ -1,4 +1,4 @@
-// Hover card, from kindofui: https://kindofui.vercel.app/patterns/hovercard
+// Hover card, from kindofui: https://kindofui.suryapratik.dev/patterns/hovercard
 // SPDX-License-Identifier: MIT-0
 'use client';
 import { cloneElement, useEffect, useId, useRef, useState } from 'react';

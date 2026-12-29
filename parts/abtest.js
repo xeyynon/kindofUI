@@ -1,4 +1,4 @@
-// A/B testing, from kindofui: https://kindofui.vercel.app/patterns/abtest
+// A/B testing, from kindofui: https://kindofui.suryapratik.dev/patterns/abtest
 // SPDX-License-Identifier: MIT-0
 // Use it as <kui-abtest></kui-abtest>. To change the text or the look, edit "html" and "css" below, then reload the page.
 {

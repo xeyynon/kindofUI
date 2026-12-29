@@ -1,4 +1,4 @@
-// Image, from kindofui: https://kindofui.vercel.app/patterns/image
+// Image, from kindofui: https://kindofui.suryapratik.dev/patterns/image
 // SPDX-License-Identifier: MIT-0
 // Use it as <kui-image></kui-image>. To change the text or the look, edit "html" and "css" below, then reload the page.
 {

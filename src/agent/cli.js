@@ -1,5 +1,5 @@
 /* ---------- the commands ---------- */
-const SITE = 'https://kindofui.vercel.app', ME = (() => { const a = process.argv[1] || 'kindofui.cjs', r = path.relative(process.cwd(), a), f = (r && !r.startsWith('..') ? r : a).replace(/\\/g, '/'); return 'node ' + (/\s/.test(f) ? `"${f}"` : f); })(), byId = new Map(DATA.map(p => [p.id, p]));
+const SITE = 'https://kindofui.suryapratik.dev', ME = (() => { const a = process.argv[1] || 'kindofui.cjs', r = path.relative(process.cwd(), a), f = (r && !r.startsWith('..') ? r : a).replace(/\\/g, '/'); return 'node ' + (/\s/.test(f) ? `"${f}"` : f); })(), byId = new Map(DATA.map(p => [p.id, p]));
 const HELP = `kindofui, build ${BUILD}: find a UI pattern, get its facts and code, and get and check the keys of your own controls.
 
   find "<words>"            the pattern that fits the words, and up to four more

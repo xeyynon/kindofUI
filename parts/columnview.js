@@ -1,4 +1,4 @@
-// Column view, from kindofui: https://kindofui.vercel.app/patterns/columnview
+// Column view, from kindofui: https://kindofui.suryapratik.dev/patterns/columnview
 // SPDX-License-Identifier: MIT-0
 // Use it as <kui-columnview></kui-columnview>. To change the text or the look, edit "html" and "css" below, then reload the page.
 {

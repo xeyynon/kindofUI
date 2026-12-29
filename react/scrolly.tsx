@@ -1,4 +1,4 @@
-// Scrollytelling, from kindofui: https://kindofui.vercel.app/patterns/scrolly
+// Scrollytelling, from kindofui: https://kindofui.suryapratik.dev/patterns/scrolly
 // SPDX-License-Identifier: MIT-0
 'use client';
 import { useEffect, useRef, useState } from 'react';

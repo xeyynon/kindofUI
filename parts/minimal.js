@@ -1,4 +1,4 @@
-// Minimalism, from kindofui: https://kindofui.vercel.app/patterns/minimal
+// Minimalism, from kindofui: https://kindofui.suryapratik.dev/patterns/minimal
 // SPDX-License-Identifier: MIT-0
 // Use it as <kui-minimal></kui-minimal>. To change the text or the look, edit "html" and "css" below, then reload the page.
 {

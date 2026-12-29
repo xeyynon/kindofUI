@@ -9,13 +9,13 @@
 <script>addEventListener("load",function(){try{navigator.serviceWorker.register("/sw.js").catch(function(){})}catch(e){}})</script>
 <title>Stale data mark: live demo, when to use it and code | kindofui</title>
 <meta name="description" content="When a source stops, its last numbers stay on the screen and look new. Write the time of the last update and how often a new one should come.">
-<link rel="canonical" href="https://kindofui.vercel.app/patterns/staledata">
+<link rel="canonical" href="https://kindofui.suryapratik.dev/patterns/staledata">
 <meta property="og:type" content="article">
 <meta property="og:site_name" content="kindofui">
 <meta property="og:title" content="Stale data mark: live demo, when to use it and code | kindofui">
 <meta property="og:description" content="When a source stops, its last numbers stay on the screen and look new. Write the time of the last update and how often a new one should come.">
-<meta property="og:url" content="https://kindofui.vercel.app/patterns/staledata">
-<meta property="og:image" content="https://kindofui.vercel.app/docs/og.png">
+<meta property="og:url" content="https://kindofui.suryapratik.dev/patterns/staledata">
+<meta property="og:image" content="https://kindofui.suryapratik.dev/docs/og.png">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" type="image/png" href="/patterns/icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -281,7 +281,7 @@ Important: The demo shows one screen in two versions. Build only &quot;Honest&qu
 .s-hdold .nt b { color: #b42318; }</code></pre></div>
 </div>
 <div data-k-fw="React" hidden>
-<div class="k-code"><div class="k-ch"><h3>Install</h3><button type="button" class="k-btn" data-k-copy aria-label="Copy Install">Copy</button></div><pre tabindex="0" role="region" aria-label="Install" class="k-wrap"><code>npx shadcn add https://kindofui.vercel.app/r/react-staledata.json</code></pre></div>
+<div class="k-code"><div class="k-ch"><h3>Install</h3><button type="button" class="k-btn" data-k-copy aria-label="Copy Install">Copy</button></div><pre tabindex="0" role="region" aria-label="Install" class="k-wrap"><code>npx shadcn add https://kindofui.suryapratik.dev/r/react-staledata.json</code></pre></div>
 <p>Run the command in the folder of your project. It adds two files to src/kindofui/react: staledata.tsx and staledata.css.</p>
 <div class="k-code"><div class="k-ch"><h3>Example</h3><button type="button" class="k-btn" data-k-copy aria-label="Copy Example">Copy</button></div><pre tabindex="0" role="region" aria-label="Example"><code>import { useState } from 'react';
 import { AgedTable } from './kindofui/react/staledata';
@@ -299,7 +299,7 @@ export default function App() {
     &lt;/&gt;
   );
 }</code></pre></div>
-<div class="k-code"><div class="k-ch"><h3>staledata.tsx</h3><button type="button" class="k-btn" data-k-copy aria-label="Copy staledata.tsx">Copy</button></div><pre tabindex="0" role="region" aria-label="staledata.tsx"><code>// Stale data mark, from kindofui: https://kindofui.vercel.app/patterns/staledata
+<div class="k-code"><div class="k-ch"><h3>staledata.tsx</h3><button type="button" class="k-btn" data-k-copy aria-label="Copy staledata.tsx">Copy</button></div><pre tabindex="0" role="region" aria-label="staledata.tsx"><code>// Stale data mark, from kindofui: https://kindofui.suryapratik.dev/patterns/staledata
 // SPDX-License-Identifier: MIT-0
 import type { ComponentProps, ReactNode } from 'react';
 import './staledata.css';
@@ -348,7 +348,7 @@ export function AgedTable({ caption, column, rows, updated, now, every, oldAfter
     &lt;/div&gt;
   );
 }</code></pre></div>
-<div class="k-code"><div class="k-ch"><h3>staledata.css</h3><button type="button" class="k-btn" data-k-copy aria-label="Copy staledata.css">Copy</button></div><pre tabindex="0" role="region" aria-label="staledata.css"><code>/* Stale data mark, from kindofui: https://kindofui.vercel.app/patterns/staledata
+<div class="k-code"><div class="k-ch"><h3>staledata.css</h3><button type="button" class="k-btn" data-k-copy aria-label="Copy staledata.css">Copy</button></div><pre tabindex="0" role="region" aria-label="staledata.css"><code>/* Stale data mark, from kindofui: https://kindofui.suryapratik.dev/patterns/staledata
    SPDX-License-Identifier: MIT-0 */
 .kui-staledata { --body: &quot;Figtree&quot;,system-ui,sans-serif; position: relative; overflow-wrap: break-word; color-scheme: light; height: auto; color: #1f2430; font: 13px/1.4 var(--body); display: flex; flex-direction: column; gap: 7px; }
 /* fonts used (all on Google Fonts): Figtree */

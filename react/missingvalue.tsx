@@ -1,4 +1,4 @@
-// Missing value, not zero, from kindofui: https://kindofui.vercel.app/patterns/missingvalue
+// Missing value, not zero, from kindofui: https://kindofui.suryapratik.dev/patterns/missingvalue
 // SPDX-License-Identifier: MIT-0
 import type { ComponentProps, ReactNode } from 'react';
 import './missingvalue.css';

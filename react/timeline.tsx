@@ -1,4 +1,4 @@
-// Timeline, from kindofui: https://kindofui.vercel.app/patterns/timeline
+// Timeline, from kindofui: https://kindofui.suryapratik.dev/patterns/timeline
 // SPDX-License-Identifier: MIT-0
 'use client';
 import type { ComponentProps, ReactNode } from 'react';

@@ -1,4 +1,4 @@
-// Swiss / International style, from kindofui: https://kindofui.vercel.app/patterns/swiss
+// Swiss / International style, from kindofui: https://kindofui.suryapratik.dev/patterns/swiss
 // SPDX-License-Identifier: MIT-0
 // Use it as <kui-swiss></kui-swiss>. To change the text or the look, edit "html" and "css" below, then reload the page.
 {

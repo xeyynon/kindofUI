@@ -1,4 +1,4 @@
-// Duotone, from kindofui: https://kindofui.vercel.app/patterns/duotone
+// Duotone, from kindofui: https://kindofui.suryapratik.dev/patterns/duotone
 // SPDX-License-Identifier: MIT-0
 // Use it as <kui-duotone></kui-duotone>. To change the text or the look, edit "html" and "css" below, then reload the page.
 {

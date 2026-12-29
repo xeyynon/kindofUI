@@ -1,4 +1,4 @@
-// Retro / Y2K / pixel, from kindofui: https://kindofui.vercel.app/patterns/retro
+// Retro / Y2K / pixel, from kindofui: https://kindofui.suryapratik.dev/patterns/retro
 // SPDX-License-Identifier: MIT-0
 'use client';
 import type { ComponentProps } from 'react';

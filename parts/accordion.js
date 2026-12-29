@@ -1,4 +1,4 @@
-// Accordion, from kindofui: https://kindofui.vercel.app/patterns/accordion
+// Accordion, from kindofui: https://kindofui.suryapratik.dev/patterns/accordion
 // SPDX-License-Identifier: MIT-0
 // Use it as <kui-accordion></kui-accordion>. To change the text or the look, edit "html" and "css" below, then reload the page.
 {

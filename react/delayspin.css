@@ -1,4 +1,4 @@
-/* Delayed spinner (no flash of loading), from kindofui: https://kindofui.vercel.app/patterns/delayspin
+/* Delayed spinner (no flash of loading), from kindofui: https://kindofui.suryapratik.dev/patterns/delayspin
    SPDX-License-Identifier: MIT-0 */
 .kui-delayspin { --display: "Bricolage Grotesque",system-ui,sans-serif; --body: "Figtree",system-ui,sans-serif; --mono: "JetBrains Mono",ui-monospace,monospace; position: relative; overflow-wrap: break-word; font: 15px/1.55 system-ui, sans-serif; color-scheme: light; color: #1f2430; font-size: 12px; }
 /* fonts used (all on Google Fonts): Bricolage Grotesque, Figtree, JetBrains Mono */

@@ -1,4 +1,4 @@
-// Neumorphism, from kindofui: https://kindofui.vercel.app/patterns/neu
+// Neumorphism, from kindofui: https://kindofui.suryapratik.dev/patterns/neu
 // SPDX-License-Identifier: MIT-0
 // Use it as <kui-neu></kui-neu>. To change the text or the look, edit "html" and "css" below, then reload the page.
 {

@@ -1,4 +1,4 @@
-// Compare two answers, from kindofui: https://kindofui.vercel.app/patterns/compareanswers
+// Compare two answers, from kindofui: https://kindofui.suryapratik.dev/patterns/compareanswers
 // SPDX-License-Identifier: MIT-0
 // Use it as <kui-compareanswers></kui-compareanswers>. To change the text or the look, edit "html" and "css" below, then reload the page.
 {

@@ -1,4 +1,4 @@
-// Top navbar (sticky header), from kindofui: https://kindofui.vercel.app/patterns/stickynav
+// Top navbar (sticky header), from kindofui: https://kindofui.suryapratik.dev/patterns/stickynav
 // SPDX-License-Identifier: MIT-0
 import type { ComponentProps, MouseEvent, ReactNode } from 'react';
 import './stickynav.css';

@@ -1,4 +1,4 @@
-// Reduced motion, from kindofui: https://kindofui.vercel.app/patterns/reducedmotion
+// Reduced motion, from kindofui: https://kindofui.suryapratik.dev/patterns/reducedmotion
 // SPDX-License-Identifier: MIT-0
 'use client';
 import { Fragment, useSyncExternalStore } from 'react';

@@ -1,4 +1,4 @@
-/* Tool call with input and result, from kindofui: https://kindofui.vercel.app/patterns/toolcall
+/* Tool call with input and result, from kindofui: https://kindofui.suryapratik.dev/patterns/toolcall
    SPDX-License-Identifier: MIT-0 */
 .kui-toolcall { --body: "Figtree",system-ui,sans-serif; --mono: "JetBrains Mono",ui-monospace,monospace; position: relative; overflow-wrap: break-word; color-scheme: light; display: flex; flex-direction: column; padding-bottom: 0; color: #1f2430; font: 13px/1.5 var(--body); gap: 8px; }
 /* fonts used (all on Google Fonts): Figtree, JetBrains Mono */

@@ -1,4 +1,4 @@
-// 12-column grid, from kindofui: https://kindofui.vercel.app/patterns/grid12
+// 12-column grid, from kindofui: https://kindofui.suryapratik.dev/patterns/grid12
 // SPDX-License-Identifier: MIT-0
 'use client';
 import type { ComponentProps } from 'react';

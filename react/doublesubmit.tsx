@@ -1,4 +1,4 @@
-// Double-submit protection, from kindofui: https://kindofui.vercel.app/patterns/doublesubmit
+// Double-submit protection, from kindofui: https://kindofui.suryapratik.dev/patterns/doublesubmit
 // SPDX-License-Identifier: MIT-0
 'use client';
 import { useRef, useState } from 'react';

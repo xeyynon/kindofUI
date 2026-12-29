@@ -1,4 +1,4 @@
-// Reserve space (no layout shift), from kindofui: https://kindofui.vercel.app/patterns/reserve
+// Reserve space (no layout shift), from kindofui: https://kindofui.suryapratik.dev/patterns/reserve
 // SPDX-License-Identifier: MIT-0
 // Use it as <kui-reserve></kui-reserve>. To change the text or the look, edit "html" and "css" below, then reload the page.
 {

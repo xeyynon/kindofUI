@@ -1,4 +1,4 @@
-// HUD / sci-fi interface, from kindofui: https://kindofui.vercel.app/patterns/hud
+// HUD / sci-fi interface, from kindofui: https://kindofui.suryapratik.dev/patterns/hud
 // SPDX-License-Identifier: MIT-0
 // Use it as <kui-hud></kui-hud>. To change the text or the look, edit "html" and "css" below, then reload the page.
 {

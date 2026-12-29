@@ -9,13 +9,13 @@
 <script>addEventListener("load",function(){try{navigator.serviceWorker.register("/sw.js").catch(function(){})}catch(e){}})</script>
 <title>Full-screen sections (scroll snap): live demo, when to use it and code | kindofui</title>
 <meta name="description" content="Each section fills the screen. When you scroll, the view snaps from one section to the next, like slides.">
-<link rel="canonical" href="https://kindofui.vercel.app/patterns/fullscreen">
+<link rel="canonical" href="https://kindofui.suryapratik.dev/patterns/fullscreen">
 <meta property="og:type" content="article">
 <meta property="og:site_name" content="kindofui">
 <meta property="og:title" content="Full-screen sections (scroll snap): live demo, when to use it and code | kindofui">
 <meta property="og:description" content="Each section fills the screen. When you scroll, the view snaps from one section to the next, like slides.">
-<meta property="og:url" content="https://kindofui.vercel.app/patterns/fullscreen">
-<meta property="og:image" content="https://kindofui.vercel.app/docs/og.png">
+<meta property="og:url" content="https://kindofui.suryapratik.dev/patterns/fullscreen">
+<meta property="og:image" content="https://kindofui.suryapratik.dev/docs/og.png">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" type="image/png" href="/patterns/icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -316,7 +316,7 @@ Use the kindofui reference code below for the look and behaviour. Adapt it to my
 </details>
 </div>
 <div data-k-fw="React" hidden>
-<div class="k-code"><div class="k-ch"><h3>Install</h3><button type="button" class="k-btn" data-k-copy aria-label="Copy Install">Copy</button></div><pre tabindex="0" role="region" aria-label="Install" class="k-wrap"><code>npx shadcn add https://kindofui.vercel.app/r/react-fullscreen.json</code></pre></div>
+<div class="k-code"><div class="k-ch"><h3>Install</h3><button type="button" class="k-btn" data-k-copy aria-label="Copy Install">Copy</button></div><pre tabindex="0" role="region" aria-label="Install" class="k-wrap"><code>npx shadcn add https://kindofui.suryapratik.dev/r/react-fullscreen.json</code></pre></div>
 <p>Run the command in the folder of your project. It adds two files to src/kindofui/react: fullscreen.tsx and fullscreen.css.</p>
 <div class="k-code"><div class="k-ch"><h3>Example</h3><button type="button" class="k-btn" data-k-copy aria-label="Copy Example">Copy</button></div><pre tabindex="0" role="region" aria-label="Example"><code>import { SnapSection, SnapSections } from './kindofui/react/fullscreen';
 
@@ -332,7 +332,7 @@ export default function App() {
     &lt;/SnapSections&gt;
   );
 }</code></pre></div>
-<div class="k-code"><div class="k-ch"><h3>fullscreen.tsx</h3><button type="button" class="k-btn" data-k-copy aria-label="Copy fullscreen.tsx">Copy</button></div><pre tabindex="0" role="region" aria-label="fullscreen.tsx"><code>// Full-screen sections (scroll snap), from kindofui: https://kindofui.vercel.app/patterns/fullscreen
+<div class="k-code"><div class="k-ch"><h3>fullscreen.tsx</h3><button type="button" class="k-btn" data-k-copy aria-label="Copy fullscreen.tsx">Copy</button></div><pre tabindex="0" role="region" aria-label="fullscreen.tsx"><code>// Full-screen sections (scroll snap), from kindofui: https://kindofui.suryapratik.dev/patterns/fullscreen
 // SPDX-License-Identifier: MIT-0
 'use client';
 import { Children, useEffect, useRef, useState } from 'react';
@@ -373,7 +373,7 @@ export type SnapSectionProps = ComponentProps&lt;'div'&gt; &amp; { background?: 
 export function SnapSection({ background, style, ...rest }: SnapSectionProps) {
   return &lt;div {...rest} style={{ background, ...style }} /&gt;;
 }</code></pre></div>
-<div class="k-code"><div class="k-ch"><h3>fullscreen.css</h3><button type="button" class="k-btn" data-k-copy aria-label="Copy fullscreen.css">Copy</button></div><pre tabindex="0" role="region" aria-label="fullscreen.css"><code>/* Full-screen sections (scroll snap), from kindofui: https://kindofui.vercel.app/patterns/fullscreen
+<div class="k-code"><div class="k-ch"><h3>fullscreen.css</h3><button type="button" class="k-btn" data-k-copy aria-label="Copy fullscreen.css">Copy</button></div><pre tabindex="0" role="region" aria-label="fullscreen.css"><code>/* Full-screen sections (scroll snap), from kindofui: https://kindofui.suryapratik.dev/patterns/fullscreen
    SPDX-License-Identifier: MIT-0 */
 .kui-fullscreen { --display: &quot;Bricolage Grotesque&quot;,system-ui,sans-serif; --accent: #3557e0; position: relative; overflow-wrap: break-word; font: 15px/1.55 system-ui, sans-serif; color-scheme: light; color: #fff; height: 290px; overflow: hidden; }
 /* fonts used (all on Google Fonts): Bricolage Grotesque */

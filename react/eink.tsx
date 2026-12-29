@@ -1,4 +1,4 @@
-// E-ink / paper, from kindofui: https://kindofui.vercel.app/patterns/eink
+// E-ink / paper, from kindofui: https://kindofui.suryapratik.dev/patterns/eink
 // SPDX-License-Identifier: MIT-0
 'use client';
 import type { ComponentProps, ReactNode } from 'react';

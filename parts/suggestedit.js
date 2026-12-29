@@ -1,4 +1,4 @@
-// Suggested changes in the text, from kindofui: https://kindofui.vercel.app/patterns/suggestedit
+// Suggested changes in the text, from kindofui: https://kindofui.suryapratik.dev/patterns/suggestedit
 // SPDX-License-Identifier: MIT-0
 // Use it as <kui-suggestedit></kui-suggestedit>. To change the text or the look, edit "html" and "css" below, then reload the page.
 {

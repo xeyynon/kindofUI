@@ -2,7 +2,7 @@
    ranks cards and names together by their words (BM25 and the best single phrase), puts that order on the page, and says honestly how good the answer is:
    "This is it" only for an exact name or other name, "Closest matches" for all else, "We may not have this" when little or nothing fits. ---------- */
 (() => {
-  const SITE = 'https://kindofui.vercel.app', el = (t, c, x) => { const n = document.createElement(t); if (c) n.className = c; if (x) n.textContent = x; return n; };
+  const SITE = 'https://kindofui.suryapratik.dev', el = (t, c, x) => { const n = document.createElement(t); if (c) n.className = c; if (x) n.textContent = x; return n; };
   /* ranking: start (see 14-search-filter.js) */
   /* kind: "part" of the card "to", "state", or nothing. seen: the demo of that card shows the state */
   let kind = ''; const every = NAME_LIST.trim().split(/\r?\n/).flatMap(l => { if (!l) return []; if (l[0] === '#') { kind = /^# Parts/.test(l) ? 'part' : /^# States$/.test(l) ? 'state' : ''; return []; }

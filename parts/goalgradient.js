@@ -1,4 +1,4 @@
-// Goal-gradient effect, from kindofui: https://kindofui.vercel.app/patterns/goalgradient
+// Goal-gradient effect, from kindofui: https://kindofui.suryapratik.dev/patterns/goalgradient
 // SPDX-License-Identifier: MIT-0
 // Use it as <kui-goalgradient></kui-goalgradient>. To change the text or the look, edit "html" and "css" below, then reload the page.
 {

@@ -1,4 +1,4 @@
-/* Postel's law, from kindofui: https://kindofui.vercel.app/patterns/postel
+/* Postel's law, from kindofui: https://kindofui.suryapratik.dev/patterns/postel
    SPDX-License-Identifier: MIT-0 */
 .kui-postel { --body: "Figtree",system-ui,sans-serif; position: relative; overflow-wrap: break-word; color-scheme: light; color: #1f2430; font: 13px/1.4 var(--body); display: grid; grid-template-columns: minmax(0,1fr); gap: 5px; align-content: start; }
 /* fonts used (all on Google Fonts): Figtree */

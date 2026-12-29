@@ -1,4 +1,4 @@
-/* Faceted search & filters, from kindofui: https://kindofui.vercel.app/patterns/facets
+/* Faceted search & filters, from kindofui: https://kindofui.suryapratik.dev/patterns/facets
    SPDX-License-Identifier: MIT-0 */
 .kui-facets, .kui-facets *, .kui-facets *::before, .kui-facets *::after { box-sizing: border-box; }
 .kui-facets { position: relative; font: 15px/1.55 system-ui, sans-serif; color-scheme: light; overflow-wrap: anywhere; color: #1f2430; display: grid; grid-template-columns: minmax(120px,min-content) minmax(0,1fr); font-size: 12px; }

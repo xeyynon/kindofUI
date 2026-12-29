@@ -1,4 +1,4 @@
-// Candlestick chart, from kindofui: https://kindofui.vercel.app/patterns/candlestick
+// Candlestick chart, from kindofui: https://kindofui.suryapratik.dev/patterns/candlestick
 // SPDX-License-Identifier: MIT-0
 'use client';
 import { useId, useState } from 'react';

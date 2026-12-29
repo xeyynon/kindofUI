@@ -1,4 +1,4 @@
-// Prompt box, from kindofui: https://kindofui.vercel.app/patterns/promptbox
+// Prompt box, from kindofui: https://kindofui.suryapratik.dev/patterns/promptbox
 // SPDX-License-Identifier: MIT-0
 'use client';
 import { useLayoutEffect, useRef, useState } from 'react';

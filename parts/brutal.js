@@ -1,4 +1,4 @@
-// Brutalism, from kindofui: https://kindofui.vercel.app/patterns/brutal
+// Brutalism, from kindofui: https://kindofui.suryapratik.dev/patterns/brutal
 // SPDX-License-Identifier: MIT-0
 // Use it as <kui-brutal></kui-brutal>. To change the text or the look, edit "html" and "css" below, then reload the page.
 {

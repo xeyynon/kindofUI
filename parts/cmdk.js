@@ -1,4 +1,4 @@
-// Command palette, from kindofui: https://kindofui.vercel.app/patterns/cmdk
+// Command palette, from kindofui: https://kindofui.suryapratik.dev/patterns/cmdk
 // SPDX-License-Identifier: MIT-0
 // Use it as <kui-cmdk></kui-cmdk>. To change the text or the look, edit "html" and "css" below, then reload the page.
 {

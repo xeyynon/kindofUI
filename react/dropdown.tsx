@@ -1,4 +1,4 @@
-// Dropdown menu, from kindofui: https://kindofui.vercel.app/patterns/dropdown
+// Dropdown menu, from kindofui: https://kindofui.suryapratik.dev/patterns/dropdown
 // SPDX-License-Identifier: MIT-0
 'use client';
 import { useEffect, useId, useRef, useState } from 'react';

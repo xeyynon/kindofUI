@@ -1,4 +1,4 @@
-// Split screen, from kindofui: https://kindofui.vercel.app/patterns/split
+// Split screen, from kindofui: https://kindofui.suryapratik.dev/patterns/split
 // SPDX-License-Identifier: MIT-0
 // Use it as <kui-split></kui-split>. To change the text or the look, edit "html" and "css" below, then reload the page.
 {

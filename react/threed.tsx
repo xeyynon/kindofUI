@@ -1,4 +1,4 @@
-// 3D / hyperrealism, from kindofui: https://kindofui.vercel.app/patterns/threed
+// 3D / hyperrealism, from kindofui: https://kindofui.suryapratik.dev/patterns/threed
 // SPDX-License-Identifier: MIT-0
 'use client';
 import type { ComponentProps, PointerEvent } from 'react';

@@ -1,4 +1,4 @@
-// Thinking and steps shown, from kindofui: https://kindofui.vercel.app/patterns/aisteps
+// Thinking and steps shown, from kindofui: https://kindofui.suryapratik.dev/patterns/aisteps
 // SPDX-License-Identifier: MIT-0
 // Use it as <kui-aisteps></kui-aisteps>. To change the text or the look, edit "html" and "css" below, then reload the page.
 {

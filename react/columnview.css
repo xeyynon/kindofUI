@@ -1,4 +1,4 @@
-/* Column view, from kindofui: https://kindofui.vercel.app/patterns/columnview
+/* Column view, from kindofui: https://kindofui.suryapratik.dev/patterns/columnview
    SPDX-License-Identifier: MIT-0 */
 .kui-columnview, .kui-columnview *, .kui-columnview *::before, .kui-columnview *::after { box-sizing: border-box; }
 .kui-columnview { position: relative; font: 15px/1.55 system-ui, sans-serif; color-scheme: light; background: #fff; color: #1f2430; font-size: 13px; overflow-wrap: anywhere; display: grid; height: 290px; grid-template-rows: minmax(0, 1fr) auto; }

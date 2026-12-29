@@ -1,4 +1,4 @@
-// Organic / biophilic, from kindofui: https://kindofui.vercel.app/patterns/organic
+// Organic / biophilic, from kindofui: https://kindofui.suryapratik.dev/patterns/organic
 // SPDX-License-Identifier: MIT-0
 // Use it as <kui-organic></kui-organic>. To change the text or the look, edit "html" and "css" below, then reload the page.
 {

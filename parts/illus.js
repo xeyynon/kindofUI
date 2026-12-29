@@ -1,4 +1,4 @@
-// Illustration-led, from kindofui: https://kindofui.vercel.app/patterns/illus
+// Illustration-led, from kindofui: https://kindofui.suryapratik.dev/patterns/illus
 // SPDX-License-Identifier: MIT-0
 // Use it as <kui-illus></kui-illus>. To change the text or the look, edit "html" and "css" below, then reload the page.
 {

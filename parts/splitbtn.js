@@ -1,4 +1,4 @@
-// Split button, from kindofui: https://kindofui.vercel.app/patterns/splitbtn
+// Split button, from kindofui: https://kindofui.suryapratik.dev/patterns/splitbtn
 // SPDX-License-Identifier: MIT-0
 // Use it as <kui-splitbtn></kui-splitbtn>. To change the text or the look, edit "html" and "css" below, then reload the page.
 {

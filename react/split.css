@@ -1,4 +1,4 @@
-/* Split screen, from kindofui: https://kindofui.vercel.app/patterns/split
+/* Split screen, from kindofui: https://kindofui.suryapratik.dev/patterns/split
    SPDX-License-Identifier: MIT-0 */
 .kui-split { --display: "Bricolage Grotesque",system-ui,sans-serif; position: relative; overflow-wrap: break-word; font: 15px/1.55 system-ui, sans-serif; color: #1f2430; color-scheme: light; display: grid; min-height: 290px; grid-template-columns: var(--aside) minmax(0, 1fr); }
 /* fonts used (all on Google Fonts): Bricolage Grotesque */

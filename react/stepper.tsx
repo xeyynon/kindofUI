@@ -1,4 +1,4 @@
-// Stepper / wizard, from kindofui: https://kindofui.vercel.app/patterns/stepper
+// Stepper / wizard, from kindofui: https://kindofui.suryapratik.dev/patterns/stepper
 // SPDX-License-Identifier: MIT-0
 'use client';
 import { useEffect, useRef, useState } from 'react';

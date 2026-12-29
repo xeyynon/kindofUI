@@ -1,4 +1,4 @@
-// Information architecture (sitemap), from kindofui: https://kindofui.vercel.app/patterns/ia
+// Information architecture (sitemap), from kindofui: https://kindofui.suryapratik.dev/patterns/ia
 // SPDX-License-Identifier: MIT-0
 // Use it as <kui-ia></kui-ia>. To change the text or the look, edit "html" and "css" below, then reload the page.
 {

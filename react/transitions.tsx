@@ -1,4 +1,4 @@
-// Page transitions, from kindofui: https://kindofui.vercel.app/patterns/transitions
+// Page transitions, from kindofui: https://kindofui.suryapratik.dev/patterns/transitions
 // SPDX-License-Identifier: MIT-0
 'use client';
 import { useState } from 'react';

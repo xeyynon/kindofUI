@@ -9,13 +9,13 @@
 <script>addEventListener("load",function(){try{navigator.serviceWorker.register("/sw.js").catch(function(){})}catch(e){}})</script>
 <title>E-ink / paper: live demo, when to use it and code | kindofui</title>
 <meta name="description" content="Grey paper, black serif text, no color and no animation. It looks calm. Real e-ink screens tire the eyes less than an ordinary screen.">
-<link rel="canonical" href="https://kindofui.vercel.app/patterns/eink">
+<link rel="canonical" href="https://kindofui.suryapratik.dev/patterns/eink">
 <meta property="og:type" content="article">
 <meta property="og:site_name" content="kindofui">
 <meta property="og:title" content="E-ink / paper: live demo, when to use it and code | kindofui">
 <meta property="og:description" content="Grey paper, black serif text, no color and no animation. It looks calm. Real e-ink screens tire the eyes less than an ordinary screen.">
-<meta property="og:url" content="https://kindofui.vercel.app/patterns/eink">
-<meta property="og:image" content="https://kindofui.vercel.app/docs/og.png">
+<meta property="og:url" content="https://kindofui.suryapratik.dev/patterns/eink">
+<meta property="og:image" content="https://kindofui.suryapratik.dev/docs/og.png">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" type="image/png" href="/patterns/icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -203,7 +203,7 @@ Use the kindofui reference code below for the look and behaviour. Adapt it to my
 .s-eink .bat { width: 22px; height: 10px; border: 1.5px solid #333; border-radius: 2px; background: linear-gradient(90deg,#333 60%,transparent 60%) 1px 1px/calc(100% - 2px) calc(100% - 2px) no-repeat; }</code></pre></div>
 </div>
 <div data-k-fw="React" hidden>
-<div class="k-code"><div class="k-ch"><h3>Install</h3><button type="button" class="k-btn" data-k-copy aria-label="Copy Install">Copy</button></div><pre tabindex="0" role="region" aria-label="Install" class="k-wrap"><code>npx shadcn add https://kindofui.vercel.app/r/react-eink.json</code></pre></div>
+<div class="k-code"><div class="k-ch"><h3>Install</h3><button type="button" class="k-btn" data-k-copy aria-label="Copy Install">Copy</button></div><pre tabindex="0" role="region" aria-label="Install" class="k-wrap"><code>npx shadcn add https://kindofui.suryapratik.dev/r/react-eink.json</code></pre></div>
 <p>Run the command in the folder of your project. It adds two files to src/kindofui/react: eink.tsx and eink.css.</p>
 <div class="k-code"><div class="k-ch"><h3>Example</h3><button type="button" class="k-btn" data-k-copy aria-label="Copy Example">Copy</button></div><pre tabindex="0" role="region" aria-label="Example"><code>import { ReadingPage } from './kindofui/react/eink';
 
@@ -214,7 +214,7 @@ export default function App() {
     &lt;/ReadingPage&gt;
   );
 }</code></pre></div>
-<div class="k-code"><div class="k-ch"><h3>eink.tsx</h3><button type="button" class="k-btn" data-k-copy aria-label="Copy eink.tsx">Copy</button></div><pre tabindex="0" role="region" aria-label="eink.tsx"><code>// E-ink / paper, from kindofui: https://kindofui.vercel.app/patterns/eink
+<div class="k-code"><div class="k-ch"><h3>eink.tsx</h3><button type="button" class="k-btn" data-k-copy aria-label="Copy eink.tsx">Copy</button></div><pre tabindex="0" role="region" aria-label="eink.tsx"><code>// E-ink / paper, from kindofui: https://kindofui.suryapratik.dev/patterns/eink
 // SPDX-License-Identifier: MIT-0
 'use client';
 import type { ComponentProps, ReactNode } from 'react';
@@ -243,7 +243,7 @@ export function ReadingPage({ title, battery, batteryLabel = 'Battery', page, le
     &lt;/article&gt;
   );
 }</code></pre></div>
-<div class="k-code"><div class="k-ch"><h3>eink.css</h3><button type="button" class="k-btn" data-k-copy aria-label="Copy eink.css">Copy</button></div><pre tabindex="0" role="region" aria-label="eink.css"><code>/* E-ink / paper, from kindofui: https://kindofui.vercel.app/patterns/eink
+<div class="k-code"><div class="k-ch"><h3>eink.css</h3><button type="button" class="k-btn" data-k-copy aria-label="Copy eink.css">Copy</button></div><pre tabindex="0" role="region" aria-label="eink.css"><code>/* E-ink / paper, from kindofui: https://kindofui.suryapratik.dev/patterns/eink
    SPDX-License-Identifier: MIT-0 */
 .kui-eink, .kui-eink *, .kui-eink *::before, .kui-eink *::after { box-sizing: border-box; }
 .kui-eink { position: relative; overflow-wrap: break-word; font: 15px/1.55 system-ui, sans-serif; color-scheme: light; background: #e8e6df; color: #1a1a1a; font-family: Georgia,&quot;Times New Roman&quot;,serif; padding: 16px 22px; display: grid; grid-template-rows: auto 1fr auto; gap: 10px; }

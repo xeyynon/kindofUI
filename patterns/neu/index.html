@@ -9,13 +9,13 @@
 <script>addEventListener("load",function(){try{navigator.serviceWorker.register("/sw.js").catch(function(){})}catch(e){}})</script>
 <title>Neumorphism: live demo, when to use it and code | kindofui</title>
 <meta name="description" content="Elements look pushed out of, or pressed into, the same-colored surface. One light and one dark shadow make the effect.">
-<link rel="canonical" href="https://kindofui.vercel.app/patterns/neu">
+<link rel="canonical" href="https://kindofui.suryapratik.dev/patterns/neu">
 <meta property="og:type" content="article">
 <meta property="og:site_name" content="kindofui">
 <meta property="og:title" content="Neumorphism: live demo, when to use it and code | kindofui">
 <meta property="og:description" content="Elements look pushed out of, or pressed into, the same-colored surface. One light and one dark shadow make the effect.">
-<meta property="og:url" content="https://kindofui.vercel.app/patterns/neu">
-<meta property="og:image" content="https://kindofui.vercel.app/docs/og.png">
+<meta property="og:url" content="https://kindofui.suryapratik.dev/patterns/neu">
+<meta property="og:image" content="https://kindofui.suryapratik.dev/docs/og.png">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" type="image/png" href="/patterns/icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -226,7 +226,7 @@ Use the kindofui reference code below for the look and behaviour. Adapt it to my
 });</code></pre></div>
 </div>
 <div data-k-fw="React" hidden>
-<div class="k-code"><div class="k-ch"><h3>Install</h3><button type="button" class="k-btn" data-k-copy aria-label="Copy Install">Copy</button></div><pre tabindex="0" role="region" aria-label="Install" class="k-wrap"><code>npx shadcn add https://kindofui.vercel.app/r/react-neu.json</code></pre></div>
+<div class="k-code"><div class="k-ch"><h3>Install</h3><button type="button" class="k-btn" data-k-copy aria-label="Copy Install">Copy</button></div><pre tabindex="0" role="region" aria-label="Install" class="k-wrap"><code>npx shadcn add https://kindofui.suryapratik.dev/r/react-neu.json</code></pre></div>
 <p>Run the command in the folder of your project. It adds two files to src/kindofui/react: neu.tsx and neu.css.</p>
 <div class="k-code"><div class="k-ch"><h3>Example</h3><button type="button" class="k-btn" data-k-copy aria-label="Copy Example">Copy</button></div><pre tabindex="0" role="region" aria-label="Example"><code>import { SoftDial, SoftPanel, SoftToggle } from './kindofui/react/neu';
 
@@ -242,7 +242,7 @@ export default function App() {
     &lt;/SoftPanel&gt;
   );
 }</code></pre></div>
-<div class="k-code"><div class="k-ch"><h3>neu.tsx</h3><button type="button" class="k-btn" data-k-copy aria-label="Copy neu.tsx">Copy</button></div><pre tabindex="0" role="region" aria-label="neu.tsx"><code>// Neumorphism, from kindofui: https://kindofui.vercel.app/patterns/neu
+<div class="k-code"><div class="k-ch"><h3>neu.tsx</h3><button type="button" class="k-btn" data-k-copy aria-label="Copy neu.tsx">Copy</button></div><pre tabindex="0" role="region" aria-label="neu.tsx"><code>// Neumorphism, from kindofui: https://kindofui.suryapratik.dev/patterns/neu
 // SPDX-License-Identifier: MIT-0
 'use client';
 import { useState } from 'react';
@@ -276,7 +276,7 @@ export function SoftToggle({ pressed, defaultPressed = false, onPressedChange, o
 export function SoftDial({ value, label }: { value: number; label: string }) {
   return &lt;div className=&quot;knob&quot; role=&quot;meter&quot; aria-label={label} aria-valuenow={value} aria-valuemin={0} aria-valuemax={100}&gt;&lt;div&gt;{value}%&lt;/div&gt;&lt;/div&gt;;
 }</code></pre></div>
-<div class="k-code"><div class="k-ch"><h3>neu.css</h3><button type="button" class="k-btn" data-k-copy aria-label="Copy neu.css">Copy</button></div><pre tabindex="0" role="region" aria-label="neu.css"><code>/* Neumorphism, from kindofui: https://kindofui.vercel.app/patterns/neu
+<div class="k-code"><div class="k-ch"><h3>neu.css</h3><button type="button" class="k-btn" data-k-copy aria-label="Copy neu.css">Copy</button></div><pre tabindex="0" role="region" aria-label="neu.css"><code>/* Neumorphism, from kindofui: https://kindofui.suryapratik.dev/patterns/neu
    SPDX-License-Identifier: MIT-0 */
 .kui-neu { --body: &quot;Figtree&quot;,system-ui,sans-serif; position: relative; overflow-wrap: break-word; font: 15px/1.55 system-ui, sans-serif; color-scheme: light; background: #e2e7ee; display: flex; align-items: center; justify-content: center; gap: 28px; flex-wrap: wrap; color: #5e6878; padding: 24px; }
 /* fonts used (all on Google Fonts): Figtree */

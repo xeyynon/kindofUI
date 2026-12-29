@@ -1,4 +1,4 @@
-// List and divider, from kindofui: https://kindofui.vercel.app/patterns/list
+// List and divider, from kindofui: https://kindofui.suryapratik.dev/patterns/list
 // SPDX-License-Identifier: MIT-0
 import { useId } from 'react';
 import type { ComponentProps, ReactNode } from 'react';

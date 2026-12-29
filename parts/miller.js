@@ -1,4 +1,4 @@
-// Miller's law (chunking), from kindofui: https://kindofui.vercel.app/patterns/miller
+// Miller's law (chunking), from kindofui: https://kindofui.suryapratik.dev/patterns/miller
 // SPDX-License-Identifier: MIT-0
 // Use it as <kui-miller></kui-miller>. To change the text or the look, edit "html" and "css" below, then reload the page.
 {

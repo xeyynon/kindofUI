@@ -1,4 +1,4 @@
-// Connect an app to the AI, from kindofui: https://kindofui.vercel.app/patterns/aiaccess
+// Connect an app to the AI, from kindofui: https://kindofui.suryapratik.dev/patterns/aiaccess
 // SPDX-License-Identifier: MIT-0
 'use client';
 import { useRef } from 'react';

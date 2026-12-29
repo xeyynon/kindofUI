@@ -1,4 +1,4 @@
-// Funnel chart, from kindofui: https://kindofui.vercel.app/patterns/funnel
+// Funnel chart, from kindofui: https://kindofui.suryapratik.dev/patterns/funnel
 // SPDX-License-Identifier: MIT-0
 // Use it as <kui-funnel></kui-funnel>. To change the text or the look, edit "html" and "css" below, then reload the page.
 {

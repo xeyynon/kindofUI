@@ -1,4 +1,4 @@
-// Zeigarnik effect, from kindofui: https://kindofui.vercel.app/patterns/zeigarnik
+// Zeigarnik effect, from kindofui: https://kindofui.suryapratik.dev/patterns/zeigarnik
 // SPDX-License-Identifier: MIT-0
 // Use it as <kui-zeigarnik></kui-zeigarnik>. To change the text or the look, edit "html" and "css" below, then reload the page.
 {

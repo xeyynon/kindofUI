@@ -1,4 +1,4 @@
-// Checkbox, from kindofui: https://kindofui.vercel.app/patterns/checkbox
+// Checkbox, from kindofui: https://kindofui.suryapratik.dev/patterns/checkbox
 // SPDX-License-Identifier: MIT-0
 // Use it as <kui-checkbox></kui-checkbox>. To change the text or the look, edit "html" and "css" below, then reload the page.
 {

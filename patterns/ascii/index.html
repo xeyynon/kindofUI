@@ -9,13 +9,13 @@
 <script>addEventListener("load",function(){try{navigator.serviceWorker.register("/sw.js").catch(function(){})}catch(e){}})</script>
 <title>ASCII / dithering: live demo, when to use it and code | kindofui</title>
 <meta name="description" content="Pictures made of text characters and dot patterns, monospaced type and terminal colors. Dithering fakes shades with patterns of dots.">
-<link rel="canonical" href="https://kindofui.vercel.app/patterns/ascii">
+<link rel="canonical" href="https://kindofui.suryapratik.dev/patterns/ascii">
 <meta property="og:type" content="article">
 <meta property="og:site_name" content="kindofui">
 <meta property="og:title" content="ASCII / dithering: live demo, when to use it and code | kindofui">
 <meta property="og:description" content="Pictures made of text characters and dot patterns, monospaced type and terminal colors. Dithering fakes shades with patterns of dots.">
-<meta property="og:url" content="https://kindofui.vercel.app/patterns/ascii">
-<meta property="og:image" content="https://kindofui.vercel.app/docs/og.png">
+<meta property="og:url" content="https://kindofui.suryapratik.dev/patterns/ascii">
+<meta property="og:image" content="https://kindofui.suryapratik.dev/docs/og.png">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" type="image/png" href="/patterns/icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -237,7 +237,7 @@ Use the kindofui reference code below for the look and behaviour. Adapt it to my
 .s-asc .bar3 { grid-column: 1/-1; color: #9cff8f; }</code></pre></div>
 </div>
 <div data-k-fw="React" hidden>
-<div class="k-code"><div class="k-ch"><h3>Install</h3><button type="button" class="k-btn" data-k-copy aria-label="Copy Install">Copy</button></div><pre tabindex="0" role="region" aria-label="Install" class="k-wrap"><code>npx shadcn add https://kindofui.vercel.app/r/react-ascii.json</code></pre></div>
+<div class="k-code"><div class="k-ch"><h3>Install</h3><button type="button" class="k-btn" data-k-copy aria-label="Copy Install">Copy</button></div><pre tabindex="0" role="region" aria-label="Install" class="k-wrap"><code>npx shadcn add https://kindofui.suryapratik.dev/r/react-ascii.json</code></pre></div>
 <p>Run the command in the folder of your project. It adds two files to src/kindofui/react: ascii.tsx and ascii.css.</p>
 <div class="k-code"><div class="k-ch"><h3>Example</h3><button type="button" class="k-btn" data-k-copy aria-label="Copy Example">Copy</button></div><pre tabindex="0" role="region" aria-label="Example"><code>import { AsciiArt, AsciiProgress } from './kindofui/react/ascii';
 
@@ -259,7 +259,7 @@ export default function App() {
     &lt;/&gt;
   );
 }</code></pre></div>
-<div class="k-code"><div class="k-ch"><h3>ascii.tsx</h3><button type="button" class="k-btn" data-k-copy aria-label="Copy ascii.tsx">Copy</button></div><pre tabindex="0" role="region" aria-label="ascii.tsx"><code>// ASCII / dithering, from kindofui: https://kindofui.vercel.app/patterns/ascii
+<div class="k-code"><div class="k-ch"><h3>ascii.tsx</h3><button type="button" class="k-btn" data-k-copy aria-label="Copy ascii.tsx">Copy</button></div><pre tabindex="0" role="region" aria-label="ascii.tsx"><code>// ASCII / dithering, from kindofui: https://kindofui.suryapratik.dev/patterns/ascii
 // SPDX-License-Identifier: MIT-0
 'use client';
 import type { ComponentProps } from 'react';
@@ -293,7 +293,7 @@ export type AsciiArtProps = Omit&lt;ComponentProps&lt;'pre'&gt;, 'children'&gt; 
 export function AsciiArt({ label, children, className = '', ...rest }: AsciiArtProps) {
   return &lt;pre {...rest} role=&quot;img&quot; aria-label={label} className={`kui-ascii ${className}`.trim()}&gt;{children}&lt;/pre&gt;;
 }</code></pre></div>
-<div class="k-code"><div class="k-ch"><h3>ascii.css</h3><button type="button" class="k-btn" data-k-copy aria-label="Copy ascii.css">Copy</button></div><pre tabindex="0" role="region" aria-label="ascii.css"><code>/* ASCII / dithering, from kindofui: https://kindofui.vercel.app/patterns/ascii
+<div class="k-code"><div class="k-ch"><h3>ascii.css</h3><button type="button" class="k-btn" data-k-copy aria-label="Copy ascii.css">Copy</button></div><pre tabindex="0" role="region" aria-label="ascii.css"><code>/* ASCII / dithering, from kindofui: https://kindofui.suryapratik.dev/patterns/ascii
    SPDX-License-Identifier: MIT-0 */
 .kui-ascii { --mono: &quot;JetBrains Mono&quot;,ui-monospace,monospace; position: relative; overflow-wrap: break-word; color-scheme: light; background: #0b0b0b; color: #d4d4d4; font: 11px/1.15 var(--mono); padding: 16px; display: block; }
 /* fonts used (all on Google Fonts): JetBrains Mono */

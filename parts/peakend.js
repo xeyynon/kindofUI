@@ -1,4 +1,4 @@
-// Peak-end rule, from kindofui: https://kindofui.vercel.app/patterns/peakend
+// Peak-end rule, from kindofui: https://kindofui.suryapratik.dev/patterns/peakend
 // SPDX-License-Identifier: MIT-0
 // Use it as <kui-peakend></kui-peakend>. To change the text or the look, edit "html" and "css" below, then reload the page.
 {

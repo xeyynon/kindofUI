@@ -1,4 +1,4 @@
-// Checkbox, from kindofui: https://kindofui.vercel.app/patterns/checkbox
+// Checkbox, from kindofui: https://kindofui.suryapratik.dev/patterns/checkbox
 // SPDX-License-Identifier: MIT-0
 'use client';
 import { useEffect, useId, useRef, useState } from 'react';

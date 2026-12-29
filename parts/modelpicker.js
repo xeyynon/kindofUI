@@ -1,4 +1,4 @@
-// Model picker, from kindofui: https://kindofui.vercel.app/patterns/modelpicker
+// Model picker, from kindofui: https://kindofui.suryapratik.dev/patterns/modelpicker
 // SPDX-License-Identifier: MIT-0
 // Use it as <kui-modelpicker></kui-modelpicker>. To change the text or the look, edit "html" and "css" below, then reload the page.
 {

@@ -1,4 +1,4 @@
-// Windows Aero, from kindofui: https://kindofui.vercel.app/patterns/aero
+// Windows Aero, from kindofui: https://kindofui.suryapratik.dev/patterns/aero
 // SPDX-License-Identifier: MIT-0
 // Use it as <kui-aero></kui-aero>. To change the text or the look, edit "html" and "css" below, then reload the page.
 {

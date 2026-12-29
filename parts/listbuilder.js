@@ -1,4 +1,4 @@
-// List builder, from kindofui: https://kindofui.vercel.app/patterns/listbuilder
+// List builder, from kindofui: https://kindofui.suryapratik.dev/patterns/listbuilder
 // SPDX-License-Identifier: MIT-0
 // Use it as <kui-listbuilder></kui-listbuilder>. To change the text or the look, edit "html" and "css" below, then reload the page.
 {

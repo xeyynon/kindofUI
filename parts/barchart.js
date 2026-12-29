@@ -1,4 +1,4 @@
-// Bar chart, from kindofui: https://kindofui.vercel.app/patterns/barchart
+// Bar chart, from kindofui: https://kindofui.suryapratik.dev/patterns/barchart
 // SPDX-License-Identifier: MIT-0
 // Use it as <kui-barchart></kui-barchart>. To change the text or the look, edit "html" and "css" below, then reload the page.
 {

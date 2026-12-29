@@ -1,4 +1,4 @@
-// Hand over to a person, from kindofui: https://kindofui.vercel.app/patterns/handover
+// Hand over to a person, from kindofui: https://kindofui.suryapratik.dev/patterns/handover
 // SPDX-License-Identifier: MIT-0
 // Use it as <kui-handover></kui-handover>. To change the text or the look, edit "html" and "css" below, then reload the page.
 {

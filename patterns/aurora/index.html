@@ -9,13 +9,13 @@
 <script>addEventListener("load",function(){try{navigator.serviceWorker.register("/sw.js").catch(function(){})}catch(e){}})</script>
 <title>Aurora / mesh gradient: live demo, when to use it and code | kindofui</title>
 <meta name="description" content="Large, heavily blurred color blobs that slowly drift behind the content, like northern lights.">
-<link rel="canonical" href="https://kindofui.vercel.app/patterns/aurora">
+<link rel="canonical" href="https://kindofui.suryapratik.dev/patterns/aurora">
 <meta property="og:type" content="article">
 <meta property="og:site_name" content="kindofui">
 <meta property="og:title" content="Aurora / mesh gradient: live demo, when to use it and code | kindofui">
 <meta property="og:description" content="Large, heavily blurred color blobs that slowly drift behind the content, like northern lights.">
-<meta property="og:url" content="https://kindofui.vercel.app/patterns/aurora">
-<meta property="og:image" content="https://kindofui.vercel.app/docs/og.png">
+<meta property="og:url" content="https://kindofui.suryapratik.dev/patterns/aurora">
+<meta property="og:image" content="https://kindofui.suryapratik.dev/docs/og.png">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" type="image/png" href="/patterns/icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -254,7 +254,7 @@ Use the kindofui reference code below for the look and behaviour. Adapt it to my
 });</code></pre></div>
 </div>
 <div data-k-fw="React" hidden>
-<div class="k-code"><div class="k-ch"><h3>Install</h3><button type="button" class="k-btn" data-k-copy aria-label="Copy Install">Copy</button></div><pre tabindex="0" role="region" aria-label="Install" class="k-wrap"><code>npx shadcn add https://kindofui.vercel.app/r/react-aurora.json</code></pre></div>
+<div class="k-code"><div class="k-ch"><h3>Install</h3><button type="button" class="k-btn" data-k-copy aria-label="Copy Install">Copy</button></div><pre tabindex="0" role="region" aria-label="Install" class="k-wrap"><code>npx shadcn add https://kindofui.suryapratik.dev/r/react-aurora.json</code></pre></div>
 <p>Run the command in the folder of your project. It adds two files to src/kindofui/react: aurora.tsx and aurora.css.</p>
 <div class="k-code"><div class="k-ch"><h3>Example</h3><button type="button" class="k-btn" data-k-copy aria-label="Copy Example">Copy</button></div><pre tabindex="0" role="region" aria-label="Example"><code>import { AuroraPanel } from './kindofui/react/aurora';
 
@@ -266,7 +266,7 @@ export default function App() {
     &lt;/AuroraPanel&gt;
   );
 }</code></pre></div>
-<div class="k-code"><div class="k-ch"><h3>aurora.tsx</h3><button type="button" class="k-btn" data-k-copy aria-label="Copy aurora.tsx">Copy</button></div><pre tabindex="0" role="region" aria-label="aurora.tsx"><code>// Aurora / mesh gradient, from kindofui: https://kindofui.vercel.app/patterns/aurora
+<div class="k-code"><div class="k-ch"><h3>aurora.tsx</h3><button type="button" class="k-btn" data-k-copy aria-label="Copy aurora.tsx">Copy</button></div><pre tabindex="0" role="region" aria-label="aurora.tsx"><code>// Aurora / mesh gradient, from kindofui: https://kindofui.suryapratik.dev/patterns/aurora
 // SPDX-License-Identifier: MIT-0
 'use client';
 import type { ComponentProps, ReactNode } from 'react';
@@ -286,7 +286,7 @@ export function AuroraPanel({ title, titleAs: Title = 'h2', className = '', chil
     &lt;/section&gt;
   );
 }</code></pre></div>
-<div class="k-code"><div class="k-ch"><h3>aurora.css</h3><button type="button" class="k-btn" data-k-copy aria-label="Copy aurora.css">Copy</button></div><pre tabindex="0" role="region" aria-label="aurora.css"><code>/* Aurora / mesh gradient, from kindofui: https://kindofui.vercel.app/patterns/aurora
+<div class="k-code"><div class="k-ch"><h3>aurora.css</h3><button type="button" class="k-btn" data-k-copy aria-label="Copy aurora.css">Copy</button></div><pre tabindex="0" role="region" aria-label="aurora.css"><code>/* Aurora / mesh gradient, from kindofui: https://kindofui.suryapratik.dev/patterns/aurora
    SPDX-License-Identifier: MIT-0 */
 .kui-aurora { --display: &quot;Bricolage Grotesque&quot;,system-ui,sans-serif; --mono: &quot;JetBrains Mono&quot;,ui-monospace,monospace; position: relative; overflow-wrap: break-word; font: 15px/1.55 system-ui, sans-serif; color-scheme: light; overflow: hidden; background: #070b1a; color: #fff; display: grid; place-items: center; text-align: center; min-height: 290px; }
 /* fonts used (all on Google Fonts): Bricolage Grotesque, JetBrains Mono */

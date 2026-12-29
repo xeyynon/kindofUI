@@ -1,4 +1,4 @@
-// Material Design, from kindofui: https://kindofui.vercel.app/patterns/material
+// Material Design, from kindofui: https://kindofui.suryapratik.dev/patterns/material
 // SPDX-License-Identifier: MIT-0
 'use client';
 import type { ComponentProps, ReactNode } from 'react';

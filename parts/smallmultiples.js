@@ -1,4 +1,4 @@
-// Small multiples, from kindofui: https://kindofui.vercel.app/patterns/smallmultiples
+// Small multiples, from kindofui: https://kindofui.suryapratik.dev/patterns/smallmultiples
 // SPDX-License-Identifier: MIT-0
 // Use it as <kui-smallmultiples></kui-smallmultiples>. To change the text or the look, edit "html" and "css" below, then reload the page.
 {

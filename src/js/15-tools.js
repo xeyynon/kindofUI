@@ -391,7 +391,7 @@
     let no = 0;
     const css = [...document.styleSheets].map(sh => { try { return [...sh.cssRules].map(r => r.cssText).join('\n'); } catch (e) { if (!/font/i.test(sh.href)) no++; return ''; } }).filter(Boolean).join('\n');
     const t = '<!-- copied from ' + location.hostname + ' for the kindofui page check' + (no ? ', ' + no + ' style sheets not readable' : '') + ' -->\n' + document.documentElement.outerHTML + '\n<style>\n' + css + '\n</style>';
-    const done = () => { alert('Page copied (' + Math.round(t.length / 1000) + 'k characters). Paste it into Check my page, which opens now.'); window.open('https://kindofui.vercel.app/?tool=look', '_blank'); };
+    const done = () => { alert('Page copied (' + Math.round(t.length / 1000) + 'k characters). Paste it into Check my page, which opens now.'); window.open('https://kindofui.suryapratik.dev/?tool=look', '_blank'); };
     const fallback = () => { const a = document.createElement('textarea'); a.value = t; document.body.appendChild(a); a.select(); document.execCommand('copy'); a.remove(); done(); };
     if (navigator.clipboard && window.isSecureContext) navigator.clipboard.writeText(t).then(done, fallback); else fallback();
   }

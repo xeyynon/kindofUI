@@ -1,4 +1,4 @@
-// Bento grid, from kindofui: https://kindofui.vercel.app/patterns/bento
+// Bento grid, from kindofui: https://kindofui.suryapratik.dev/patterns/bento
 // SPDX-License-Identifier: MIT-0
 // Use it as <kui-bento></kui-bento>. To change the text or the look, edit "html" and "css" below, then reload the page.
 {

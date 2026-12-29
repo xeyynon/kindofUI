@@ -1,4 +1,4 @@
-/* Calendar view, from kindofui: https://kindofui.vercel.app/patterns/calendar
+/* Calendar view, from kindofui: https://kindofui.suryapratik.dev/patterns/calendar
    SPDX-License-Identifier: MIT-0 */
 .kui-calendar, .kui-calendar *, .kui-calendar *::before, .kui-calendar *::after { box-sizing: border-box; }
 .kui-calendar { position: relative; font: 15px/1.55 system-ui, sans-serif; color-scheme: light; height: auto; background: #fff; color: #1f2430; font-size: 13px; overflow-wrap: anywhere; display: flex; flex-wrap: wrap; align-content: flex-start; gap: 8px 20px; }

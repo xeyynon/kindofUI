@@ -1,4 +1,4 @@
-// Edit an earlier message, from kindofui: https://kindofui.vercel.app/patterns/editbranch
+// Edit an earlier message, from kindofui: https://kindofui.suryapratik.dev/patterns/editbranch
 // SPDX-License-Identifier: MIT-0
 'use client';
 import { useEffect, useRef, useState } from 'react';

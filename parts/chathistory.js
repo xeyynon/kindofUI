@@ -1,4 +1,4 @@
-// Chat history and search, from kindofui: https://kindofui.vercel.app/patterns/chathistory
+// Chat history and search, from kindofui: https://kindofui.suryapratik.dev/patterns/chathistory
 // SPDX-License-Identifier: MIT-0
 // Use it as <kui-chathistory></kui-chathistory>. To change the text or the look, edit "html" and "css" below, then reload the page.
 {

@@ -1,4 +1,4 @@
-// Dark UI, from kindofui: https://kindofui.vercel.app/patterns/darkui
+// Dark UI, from kindofui: https://kindofui.suryapratik.dev/patterns/darkui
 // SPDX-License-Identifier: MIT-0
 'use client';
 import type { ComponentProps, ReactNode } from 'react';

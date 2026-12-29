@@ -1,4 +1,4 @@
-// Tooltips & popovers, from kindofui: https://kindofui.vercel.app/patterns/tooltip
+// Tooltips & popovers, from kindofui: https://kindofui.suryapratik.dev/patterns/tooltip
 // SPDX-License-Identifier: MIT-0
 'use client';
 import { cloneElement, useEffect, useId, useRef, useState } from 'react';

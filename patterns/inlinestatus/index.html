@@ -9,13 +9,13 @@
 <script>addEventListener("load",function(){try{navigator.serviceWorker.register("/sw.js").catch(function(){})}catch(e){}})</script>
 <title>Inline message vs toast: live demo, when to use it and code | kindofui</title>
 <meta name="description" content="Put errors and results next to where the person acted. Keep them on screen until the person fixes the problem.">
-<link rel="canonical" href="https://kindofui.vercel.app/patterns/inlinestatus">
+<link rel="canonical" href="https://kindofui.suryapratik.dev/patterns/inlinestatus">
 <meta property="og:type" content="article">
 <meta property="og:site_name" content="kindofui">
 <meta property="og:title" content="Inline message vs toast: live demo, when to use it and code | kindofui">
 <meta property="og:description" content="Put errors and results next to where the person acted. Keep them on screen until the person fixes the problem.">
-<meta property="og:url" content="https://kindofui.vercel.app/patterns/inlinestatus">
-<meta property="og:image" content="https://kindofui.vercel.app/docs/og.png">
+<meta property="og:url" content="https://kindofui.suryapratik.dev/patterns/inlinestatus">
+<meta property="og:image" content="https://kindofui.suryapratik.dev/docs/og.png">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" type="image/png" href="/patterns/icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -297,7 +297,7 @@ Important: This code shows different versions to compare. Build &quot;Inline mes
 });</code></pre></div>
 </div>
 <div data-k-fw="React" hidden>
-<div class="k-code"><div class="k-ch"><h3>Install</h3><button type="button" class="k-btn" data-k-copy aria-label="Copy Install">Copy</button></div><pre tabindex="0" role="region" aria-label="Install" class="k-wrap"><code>npx shadcn add https://kindofui.vercel.app/r/react-inlinestatus.json</code></pre></div>
+<div class="k-code"><div class="k-ch"><h3>Install</h3><button type="button" class="k-btn" data-k-copy aria-label="Copy Install">Copy</button></div><pre tabindex="0" role="region" aria-label="Install" class="k-wrap"><code>npx shadcn add https://kindofui.suryapratik.dev/r/react-inlinestatus.json</code></pre></div>
 <p>Run the command in the folder of your project. It adds two files to src/kindofui/react: inlinestatus.tsx and inlinestatus.css.</p>
 <div class="k-code"><div class="k-ch"><h3>Example</h3><button type="button" class="k-btn" data-k-copy aria-label="Copy Example">Copy</button></div><pre tabindex="0" role="region" aria-label="Example"><code>import { useRef } from 'react';
 import { SaveButton } from './kindofui/react/inlinestatus';
@@ -318,7 +318,7 @@ export default function App() {
     &lt;/&gt;
   );
 }</code></pre></div>
-<div class="k-code"><div class="k-ch"><h3>inlinestatus.tsx</h3><button type="button" class="k-btn" data-k-copy aria-label="Copy inlinestatus.tsx">Copy</button></div><pre tabindex="0" role="region" aria-label="inlinestatus.tsx"><code>// Inline message vs toast, from kindofui: https://kindofui.vercel.app/patterns/inlinestatus
+<div class="k-code"><div class="k-ch"><h3>inlinestatus.tsx</h3><button type="button" class="k-btn" data-k-copy aria-label="Copy inlinestatus.tsx">Copy</button></div><pre tabindex="0" role="region" aria-label="inlinestatus.tsx"><code>// Inline message vs toast, from kindofui: https://kindofui.suryapratik.dev/patterns/inlinestatus
 // SPDX-License-Identifier: MIT-0
 'use client';
 import { useEffect, useRef, useState } from 'react';
@@ -363,7 +363,7 @@ export function SaveButton({ onSave, saving, failed, again, saved, children, cla
     &lt;/div&gt;
   );
 }</code></pre></div>
-<div class="k-code"><div class="k-ch"><h3>inlinestatus.css</h3><button type="button" class="k-btn" data-k-copy aria-label="Copy inlinestatus.css">Copy</button></div><pre tabindex="0" role="region" aria-label="inlinestatus.css"><code>/* Inline message vs toast, from kindofui: https://kindofui.vercel.app/patterns/inlinestatus
+<div class="k-code"><div class="k-ch"><h3>inlinestatus.css</h3><button type="button" class="k-btn" data-k-copy aria-label="Copy inlinestatus.css">Copy</button></div><pre tabindex="0" role="region" aria-label="inlinestatus.css"><code>/* Inline message vs toast, from kindofui: https://kindofui.suryapratik.dev/patterns/inlinestatus
    SPDX-License-Identifier: MIT-0 */
 .kui-inlinestatus { --body: &quot;Figtree&quot;,system-ui,sans-serif; position: relative; overflow-wrap: break-word; font: 15px/1.55 system-ui, sans-serif; color-scheme: light; color: #1f2430; font-size: 12px; display: block; }
 /* fonts used (all on Google Fonts): Figtree */

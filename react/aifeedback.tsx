@@ -1,4 +1,4 @@
-// Feedback on an answer, from kindofui: https://kindofui.vercel.app/patterns/aifeedback
+// Feedback on an answer, from kindofui: https://kindofui.suryapratik.dev/patterns/aifeedback
 // SPDX-License-Identifier: MIT-0
 'use client';
 import { useRef, useState } from 'react';

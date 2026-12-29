@@ -1,4 +1,4 @@
-// Wireframe vs mockup vs prototype, from kindofui: https://kindofui.vercel.app/patterns/fidelity
+// Wireframe vs mockup vs prototype, from kindofui: https://kindofui.suryapratik.dev/patterns/fidelity
 // SPDX-License-Identifier: MIT-0
 // Use it as <kui-fidelity></kui-fidelity>. To change the text or the look, edit "html" and "css" below, then reload the page.
 {

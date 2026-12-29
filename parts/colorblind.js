@@ -1,4 +1,4 @@
-// Color-blind safe design, from kindofui: https://kindofui.vercel.app/patterns/colorblind
+// Color-blind safe design, from kindofui: https://kindofui.suryapratik.dev/patterns/colorblind
 // SPDX-License-Identifier: MIT-0
 // Use it as <kui-colorblind></kui-colorblind>. To change the text or the look, edit "html" and "css" below, then reload the page.
 {

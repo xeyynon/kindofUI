@@ -1,4 +1,4 @@
-// Notification center, from kindofui: https://kindofui.vercel.app/patterns/notifications
+// Notification center, from kindofui: https://kindofui.suryapratik.dev/patterns/notifications
 // SPDX-License-Identifier: MIT-0
 // Use it as <kui-notifications></kui-notifications>. To change the text or the look, edit "html" and "css" below, then reload the page.
 {

@@ -1,4 +1,4 @@
-// Tag and chip, from kindofui: https://kindofui.vercel.app/patterns/tagchip
+// Tag and chip, from kindofui: https://kindofui.suryapratik.dev/patterns/tagchip
 // SPDX-License-Identifier: MIT-0
 // Use it as <kui-tagchip></kui-tagchip>. To change the text or the look, edit "html" and "css" below, then reload the page.
 {

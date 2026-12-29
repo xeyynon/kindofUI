@@ -1,4 +1,4 @@
-// Glassmorphism, from kindofui: https://kindofui.vercel.app/patterns/glass
+// Glassmorphism, from kindofui: https://kindofui.suryapratik.dev/patterns/glass
 // SPDX-License-Identifier: MIT-0
 'use client';
 import type { ComponentProps } from 'react';

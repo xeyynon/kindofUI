@@ -1,4 +1,4 @@
-// Lazy loading (blur-up), from kindofui: https://kindofui.vercel.app/patterns/lazyload
+// Lazy loading (blur-up), from kindofui: https://kindofui.suryapratik.dev/patterns/lazyload
 // SPDX-License-Identifier: MIT-0
 // Use it as <kui-lazyload></kui-lazyload>. To change the text or the look, edit "html" and "css" below, then reload the page.
 {

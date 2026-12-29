@@ -9,7 +9,7 @@
 
 256 live, clickable, copyable examples of how interfaces are designed, on one page, each with a ready prompt for your AI assistant.
 
-[**Open the live site**](https://kindofui.vercel.app) &nbsp;·&nbsp; [All 256 patterns](#all-256-patterns) &nbsp;·&nbsp; [Why it exists](#why-this-exists) &nbsp;·&nbsp; [What is inside](#what-is-inside) &nbsp;·&nbsp; [Use it from an AI agent](#use-it-from-an-ai-agent) &nbsp;·&nbsp; [Run it](#run-it) &nbsp;·&nbsp; [Add an entry](#add-an-entry)
+[**Open the live site**](https://kindofui.suryapratik.dev) &nbsp;·&nbsp; [All 256 patterns](#all-256-patterns) &nbsp;·&nbsp; [Why it exists](#why-this-exists) &nbsp;·&nbsp; [What is inside](#what-is-inside) &nbsp;·&nbsp; [Use it from an AI agent](#use-it-from-an-ai-agent) &nbsp;·&nbsp; [Run it](#run-it) &nbsp;·&nbsp; [Add an entry](#add-an-entry)
 
 </div>
 
@@ -32,85 +32,85 @@ Each link opens one page: the live demo, when to use it, when it hurts, the sour
 
 | Pattern | Good for |
 |---|---|
-| [Microinteractions](https://kindofui.vercel.app/patterns/micro) | Confirmation of actions, and a little delight |
-| [Skeleton loading](https://kindofui.vercel.app/patterns/skeleton) | Content that loads within a few seconds |
-| [Last known value (stale-while-revalidate)](https://kindofui.vercel.app/patterns/lastknown) | Dashboards, inboxes and lists that refresh data people already see |
-| [Delayed spinner (no flash of loading)](https://kindofui.vercel.app/patterns/delayspin) | Buttons, refreshes and requests that are usually fast |
-| [Reserve space (no layout shift)](https://kindofui.vercel.app/patterns/reserve) | Feeds, product pages, anything with images, ads or banners |
-| [Error summary on submit](https://kindofui.vercel.app/patterns/errsummary) | Long forms, checkout, government and business forms |
-| [Label placement](https://kindofui.vercel.app/patterns/labels) | Every form, and labels above fields on phones, where they work best |
-| [Password field done right](https://kindofui.vercel.app/patterns/password) | Sign up, password change, any new credential |
-| [Double-submit protection](https://kindofui.vercel.app/patterns/doublesubmit) | Payments, orders, messages that people send, new records |
-| [Search as you type, done right](https://kindofui.vercel.app/patterns/debounce) | Search boxes, autocomplete and live filters |
-| [Inline message vs toast](https://kindofui.vercel.app/patterns/inlinestatus) | Save results, form errors, anything people must act on |
-| [Infinite scroll vs pagination](https://kindofui.vercel.app/patterns/infinite) | Casual feeds that people browse |
-| [Progressive disclosure](https://kindofui.vercel.app/patterns/disclosure) | Advanced settings and long forms |
-| [Empty states & onboarding](https://kindofui.vercel.app/patterns/empty) | First-time screens and zero-results states |
-| [Gesture-based UI](https://kindofui.vercel.app/patterns/swipe) | Fast yes/no choices and list actions on touch |
-| [Conversational UI](https://kindofui.vercel.app/patterns/chat) | Support, open questions, AI assistants |
-| [Modals & toasts](https://kindofui.vercel.app/patterns/modal) | Confirmation of destructive actions |
-| [Dark patterns](https://kindofui.vercel.app/patterns/darkpat) | Design reviews, where the team finds and removes them |
-| [Inline form validation](https://kindofui.vercel.app/patterns/validation) | Sign-up, checkout, any important form |
-| [Faceted search & filters](https://kindofui.vercel.app/patterns/facets) | Large catalogs and search results |
-| [Autocomplete](https://kindofui.vercel.app/patterns/autocomplete) | Cities, addresses, products, people |
-| [Sortable data table](https://kindofui.vercel.app/patterns/datatable) | Many records to compare across columns |
-| [Drag and drop reorder](https://kindofui.vercel.app/patterns/dragdrop) | Lists to reorder, kanban, file upload |
-| [Optimistic UI](https://kindofui.vercel.app/patterns/optimistic) | Likes, messages, small edits that rarely fail |
-| [Notification center](https://kindofui.vercel.app/patterns/notifications) | Updates people need to act on |
-| [Tooltips & popovers](https://kindofui.vercel.app/patterns/tooltip) | Labels for icon buttons and short hints |
-| [Pull to refresh](https://kindofui.vercel.app/patterns/pulltorefresh) | Feeds and inboxes on mobile |
-| [Lazy loading (blur-up)](https://kindofui.vercel.app/patterns/lazyload) | Long image galleries and feeds |
-| [Error states](https://kindofui.vercel.app/patterns/errors) | Messages that say what went wrong and how to fix it |
-| [Loaders & progress](https://kindofui.vercel.app/patterns/loaders) | A sign that work is in progress |
-| [Login & OTP verification](https://kindofui.vercel.app/patterns/auth) | Sign-in and two-step verification |
-| [Settings page](https://kindofui.vercel.app/patterns/settings) | Preferences people change rarely |
-| [Ratings & reviews](https://kindofui.vercel.app/patterns/ratings) | Product reviews and quick feedback |
-| [Live collaboration](https://kindofui.vercel.app/patterns/collab) | Docs, design tools, whiteboards |
-| [Button](https://kindofui.vercel.app/patterns/button) | One clear action: save, send, pay, delete |
-| [Split button](https://kindofui.vercel.app/patterns/splitbtn) | One main action with a few less common versions of it |
-| [Toolbar](https://kindofui.vercel.app/patterns/toolbar) | Three or more controls that change the same thing |
-| [Link](https://kindofui.vercel.app/patterns/link) | Any move to another page, a file or a part of the page |
-| [Text input](https://kindofui.vercel.app/patterns/textinput) | One short answer: a name, an address, a code |
-| [Textarea](https://kindofui.vercel.app/patterns/textarea) | Messages, reasons and notes of a few sentences |
-| [Number stepper](https://kindofui.vercel.app/patterns/numstep) | Small amounts, such as cart items, guests or copies |
-| [Checkbox](https://kindofui.vercel.app/patterns/checkbox) | Lists where people can choose none, one or many items, and one yes or no in a form |
-| [Radio buttons](https://kindofui.vercel.app/patterns/radio) | One choice from a short list, with all the choices in view |
-| [Switch](https://kindofui.vercel.app/patterns/switch) | Settings that act at once: light, sound, alerts |
-| [Select](https://kindofui.vercel.app/patterns/select) | Settings with a list of medium length and little space |
-| [Range slider](https://kindofui.vercel.app/patterns/rangeslider) | Rough choices with instant results: price, volume, brightness |
-| [Date picker](https://kindofui.vercel.app/patterns/datepicker) | Appointments, bookings and other days close to today |
-| [Wheel picker](https://kindofui.vercel.app/patterns/wheelpick) | Lists in a known order, by touch: hours, minutes, dates |
-| [File upload](https://kindofui.vercel.app/patterns/fileupload) | Documents and photos that the task cannot do without |
-| [Form layout](https://kindofui.vercel.app/patterns/formlayout) | Any form with more than two or three questions |
-| [Tag and chip](https://kindofui.vercel.app/patterns/tagchip) | Short filters, topics and labels |
-| [Tag input](https://kindofui.vercel.app/patterns/taginput) | Many short values: skills, recipients, labels |
-| [Badge](https://kindofui.vercel.app/patterns/badge) | A status or a count next to the thing that it is about |
-| [Avatar](https://kindofui.vercel.app/patterns/avatar) | Comments, teams and shared documents, where people look for a person |
-| [List and divider](https://kindofui.vercel.app/patterns/list) | Items of one kind that people scan from top to bottom |
-| [Image](https://kindofui.vercel.app/patterns/image) | Pictures that show something that words cannot |
-| [Tree view](https://kindofui.vercel.app/patterns/treeview) | Files, folders and other levels inside levels, for people who use them often |
-| [Product tour](https://kindofui.vercel.app/patterns/tour) | One or two new things that the screen cannot explain by itself |
-| [Backdrop (scrim)](https://kindofui.vercel.app/patterns/scrim) | Dialogs and sheets that need an answer first |
-| [Selection toolbar](https://kindofui.vercel.app/patterns/bubblemenu) | Editors where people format or comment on short parts of text |
-| [Text cursor (caret)](https://kindofui.vercel.app/patterns/caret) | Text fields, code editors, a clear sign of where people type |
-| [List builder](https://kindofui.vercel.app/patterns/listbuilder) | Columns of a report, members of a team, and other choices whose order matters |
-| [Bottom sheet](https://kindofui.vercel.app/patterns/bottomsheet) | Extra details or a short choice on a phone, while people still see the page |
-| [Action sheet](https://kindofui.vercel.app/patterns/actionsheet) | Two or three choices about the thing that people just started on a phone |
-| [Banner](https://kindofui.vercel.app/patterns/banner) | One urgent message for the whole site, such as a closed day or a delay |
-| [Pull quote](https://kindofui.vercel.app/patterns/pullquote) | Long articles, interviews and reports with few pictures |
-| [Window splitter](https://kindofui.vercel.app/patterns/splitter) | Mail, code and file programs that people use for hours on a large screen |
-| [Splash screen](https://kindofui.vercel.app/patterns/splash) | Apps that need a second or two before they can show anything |
-| [Anchor selector](https://kindofui.vercel.app/patterns/anchorpick) | Logos, watermarks, images and labels that stick to one side |
-| [Context menu](https://kindofui.vercel.app/patterns/contextmenu) | File lists, tables and drawings that people work in for hours |
-| [Hover card](https://kindofui.vercel.app/patterns/hovercard) | Names, places and links that people see many times in a text |
-| [Time picker](https://kindofui.vercel.app/patterns/timepicker) | Appointments and meetings that start each half hour |
-| [Calendar view](https://kindofui.vercel.app/patterns/calendar) | Bookings, classes, shifts and other plans that people look at by day |
-| [Image gallery](https://kindofui.vercel.app/patterns/gallery) | Products, places and works that people want to see in detail |
-| [Comments thread](https://kindofui.vercel.app/patterns/comments) | Articles, documents and pages where readers ask and others answer |
-| [Inline edit](https://kindofui.vercel.app/patterns/inlineedit) | Names, notes and single values that people change now and then |
-| [Cookie banner](https://kindofui.vercel.app/patterns/cookies) | Sites that count visits or show ads with cookies |
-| [Media player](https://kindofui.vercel.app/patterns/mediaplayer) | Interviews, lessons and music that people start themselves |
-| [Time limit warning](https://kindofui.vercel.app/patterns/timelimit) | Reserved seats, bank sessions and other limits that must exist |
+| [Microinteractions](https://kindofui.suryapratik.dev/patterns/micro) | Confirmation of actions, and a little delight |
+| [Skeleton loading](https://kindofui.suryapratik.dev/patterns/skeleton) | Content that loads within a few seconds |
+| [Last known value (stale-while-revalidate)](https://kindofui.suryapratik.dev/patterns/lastknown) | Dashboards, inboxes and lists that refresh data people already see |
+| [Delayed spinner (no flash of loading)](https://kindofui.suryapratik.dev/patterns/delayspin) | Buttons, refreshes and requests that are usually fast |
+| [Reserve space (no layout shift)](https://kindofui.suryapratik.dev/patterns/reserve) | Feeds, product pages, anything with images, ads or banners |
+| [Error summary on submit](https://kindofui.suryapratik.dev/patterns/errsummary) | Long forms, checkout, government and business forms |
+| [Label placement](https://kindofui.suryapratik.dev/patterns/labels) | Every form, and labels above fields on phones, where they work best |
+| [Password field done right](https://kindofui.suryapratik.dev/patterns/password) | Sign up, password change, any new credential |
+| [Double-submit protection](https://kindofui.suryapratik.dev/patterns/doublesubmit) | Payments, orders, messages that people send, new records |
+| [Search as you type, done right](https://kindofui.suryapratik.dev/patterns/debounce) | Search boxes, autocomplete and live filters |
+| [Inline message vs toast](https://kindofui.suryapratik.dev/patterns/inlinestatus) | Save results, form errors, anything people must act on |
+| [Infinite scroll vs pagination](https://kindofui.suryapratik.dev/patterns/infinite) | Casual feeds that people browse |
+| [Progressive disclosure](https://kindofui.suryapratik.dev/patterns/disclosure) | Advanced settings and long forms |
+| [Empty states & onboarding](https://kindofui.suryapratik.dev/patterns/empty) | First-time screens and zero-results states |
+| [Gesture-based UI](https://kindofui.suryapratik.dev/patterns/swipe) | Fast yes/no choices and list actions on touch |
+| [Conversational UI](https://kindofui.suryapratik.dev/patterns/chat) | Support, open questions, AI assistants |
+| [Modals & toasts](https://kindofui.suryapratik.dev/patterns/modal) | Confirmation of destructive actions |
+| [Dark patterns](https://kindofui.suryapratik.dev/patterns/darkpat) | Design reviews, where the team finds and removes them |
+| [Inline form validation](https://kindofui.suryapratik.dev/patterns/validation) | Sign-up, checkout, any important form |
+| [Faceted search & filters](https://kindofui.suryapratik.dev/patterns/facets) | Large catalogs and search results |
+| [Autocomplete](https://kindofui.suryapratik.dev/patterns/autocomplete) | Cities, addresses, products, people |
+| [Sortable data table](https://kindofui.suryapratik.dev/patterns/datatable) | Many records to compare across columns |
+| [Drag and drop reorder](https://kindofui.suryapratik.dev/patterns/dragdrop) | Lists to reorder, kanban, file upload |
+| [Optimistic UI](https://kindofui.suryapratik.dev/patterns/optimistic) | Likes, messages, small edits that rarely fail |
+| [Notification center](https://kindofui.suryapratik.dev/patterns/notifications) | Updates people need to act on |
+| [Tooltips & popovers](https://kindofui.suryapratik.dev/patterns/tooltip) | Labels for icon buttons and short hints |
+| [Pull to refresh](https://kindofui.suryapratik.dev/patterns/pulltorefresh) | Feeds and inboxes on mobile |
+| [Lazy loading (blur-up)](https://kindofui.suryapratik.dev/patterns/lazyload) | Long image galleries and feeds |
+| [Error states](https://kindofui.suryapratik.dev/patterns/errors) | Messages that say what went wrong and how to fix it |
+| [Loaders & progress](https://kindofui.suryapratik.dev/patterns/loaders) | A sign that work is in progress |
+| [Login & OTP verification](https://kindofui.suryapratik.dev/patterns/auth) | Sign-in and two-step verification |
+| [Settings page](https://kindofui.suryapratik.dev/patterns/settings) | Preferences people change rarely |
+| [Ratings & reviews](https://kindofui.suryapratik.dev/patterns/ratings) | Product reviews and quick feedback |
+| [Live collaboration](https://kindofui.suryapratik.dev/patterns/collab) | Docs, design tools, whiteboards |
+| [Button](https://kindofui.suryapratik.dev/patterns/button) | One clear action: save, send, pay, delete |
+| [Split button](https://kindofui.suryapratik.dev/patterns/splitbtn) | One main action with a few less common versions of it |
+| [Toolbar](https://kindofui.suryapratik.dev/patterns/toolbar) | Three or more controls that change the same thing |
+| [Link](https://kindofui.suryapratik.dev/patterns/link) | Any move to another page, a file or a part of the page |
+| [Text input](https://kindofui.suryapratik.dev/patterns/textinput) | One short answer: a name, an address, a code |
+| [Textarea](https://kindofui.suryapratik.dev/patterns/textarea) | Messages, reasons and notes of a few sentences |
+| [Number stepper](https://kindofui.suryapratik.dev/patterns/numstep) | Small amounts, such as cart items, guests or copies |
+| [Checkbox](https://kindofui.suryapratik.dev/patterns/checkbox) | Lists where people can choose none, one or many items, and one yes or no in a form |
+| [Radio buttons](https://kindofui.suryapratik.dev/patterns/radio) | One choice from a short list, with all the choices in view |
+| [Switch](https://kindofui.suryapratik.dev/patterns/switch) | Settings that act at once: light, sound, alerts |
+| [Select](https://kindofui.suryapratik.dev/patterns/select) | Settings with a list of medium length and little space |
+| [Range slider](https://kindofui.suryapratik.dev/patterns/rangeslider) | Rough choices with instant results: price, volume, brightness |
+| [Date picker](https://kindofui.suryapratik.dev/patterns/datepicker) | Appointments, bookings and other days close to today |
+| [Wheel picker](https://kindofui.suryapratik.dev/patterns/wheelpick) | Lists in a known order, by touch: hours, minutes, dates |
+| [File upload](https://kindofui.suryapratik.dev/patterns/fileupload) | Documents and photos that the task cannot do without |
+| [Form layout](https://kindofui.suryapratik.dev/patterns/formlayout) | Any form with more than two or three questions |
+| [Tag and chip](https://kindofui.suryapratik.dev/patterns/tagchip) | Short filters, topics and labels |
+| [Tag input](https://kindofui.suryapratik.dev/patterns/taginput) | Many short values: skills, recipients, labels |
+| [Badge](https://kindofui.suryapratik.dev/patterns/badge) | A status or a count next to the thing that it is about |
+| [Avatar](https://kindofui.suryapratik.dev/patterns/avatar) | Comments, teams and shared documents, where people look for a person |
+| [List and divider](https://kindofui.suryapratik.dev/patterns/list) | Items of one kind that people scan from top to bottom |
+| [Image](https://kindofui.suryapratik.dev/patterns/image) | Pictures that show something that words cannot |
+| [Tree view](https://kindofui.suryapratik.dev/patterns/treeview) | Files, folders and other levels inside levels, for people who use them often |
+| [Product tour](https://kindofui.suryapratik.dev/patterns/tour) | One or two new things that the screen cannot explain by itself |
+| [Backdrop (scrim)](https://kindofui.suryapratik.dev/patterns/scrim) | Dialogs and sheets that need an answer first |
+| [Selection toolbar](https://kindofui.suryapratik.dev/patterns/bubblemenu) | Editors where people format or comment on short parts of text |
+| [Text cursor (caret)](https://kindofui.suryapratik.dev/patterns/caret) | Text fields, code editors, a clear sign of where people type |
+| [List builder](https://kindofui.suryapratik.dev/patterns/listbuilder) | Columns of a report, members of a team, and other choices whose order matters |
+| [Bottom sheet](https://kindofui.suryapratik.dev/patterns/bottomsheet) | Extra details or a short choice on a phone, while people still see the page |
+| [Action sheet](https://kindofui.suryapratik.dev/patterns/actionsheet) | Two or three choices about the thing that people just started on a phone |
+| [Banner](https://kindofui.suryapratik.dev/patterns/banner) | One urgent message for the whole site, such as a closed day or a delay |
+| [Pull quote](https://kindofui.suryapratik.dev/patterns/pullquote) | Long articles, interviews and reports with few pictures |
+| [Window splitter](https://kindofui.suryapratik.dev/patterns/splitter) | Mail, code and file programs that people use for hours on a large screen |
+| [Splash screen](https://kindofui.suryapratik.dev/patterns/splash) | Apps that need a second or two before they can show anything |
+| [Anchor selector](https://kindofui.suryapratik.dev/patterns/anchorpick) | Logos, watermarks, images and labels that stick to one side |
+| [Context menu](https://kindofui.suryapratik.dev/patterns/contextmenu) | File lists, tables and drawings that people work in for hours |
+| [Hover card](https://kindofui.suryapratik.dev/patterns/hovercard) | Names, places and links that people see many times in a text |
+| [Time picker](https://kindofui.suryapratik.dev/patterns/timepicker) | Appointments and meetings that start each half hour |
+| [Calendar view](https://kindofui.suryapratik.dev/patterns/calendar) | Bookings, classes, shifts and other plans that people look at by day |
+| [Image gallery](https://kindofui.suryapratik.dev/patterns/gallery) | Products, places and works that people want to see in detail |
+| [Comments thread](https://kindofui.suryapratik.dev/patterns/comments) | Articles, documents and pages where readers ask and others answer |
+| [Inline edit](https://kindofui.suryapratik.dev/patterns/inlineedit) | Names, notes and single values that people change now and then |
+| [Cookie banner](https://kindofui.suryapratik.dev/patterns/cookies) | Sites that count visits or show ads with cookies |
+| [Media player](https://kindofui.suryapratik.dev/patterns/mediaplayer) | Interviews, lessons and music that people start themselves |
+| [Time limit warning](https://kindofui.suryapratik.dev/patterns/timelimit) | Reserved seats, bank sessions and other limits that must exist |
 
 </details>
 
@@ -119,48 +119,48 @@ Each link opens one page: the live demo, when to use it, when it hurts, the sour
 
 | Pattern | Good for |
 |---|---|
-| [Bento grid](https://kindofui.vercel.app/patterns/bento) | Feature overviews, portfolios, product pages |
-| [Glassmorphism](https://kindofui.vercel.app/patterns/glass) | Overlays and controls over rich photos or gradients |
-| [Neumorphism](https://kindofui.vercel.app/patterns/neu) | Concepts, small widgets, a few toggles |
-| [Minimalism](https://kindofui.vercel.app/patterns/minimal) | Content-first products, tools to write and read |
-| [Material Design](https://kindofui.vercel.app/patterns/material) | Android apps, admin tools, teams that want a ready system |
-| [Flat design](https://kindofui.vercel.app/patterns/flat) | Icons, dashboards, simple informative UIs |
-| [Skeuomorphism](https://kindofui.vercel.app/patterns/skeuo) | Music tools, games, kids apps, familiar metaphors |
-| [Neo-brutalism](https://kindofui.vercel.app/patterns/neobrutal) | Indie SaaS, creator tools, playful brands |
-| [Brutalism](https://kindofui.vercel.app/patterns/brutal) | Art, portfolios, statements, raw data sites |
-| [Dark UI](https://kindofui.vercel.app/patterns/darkui) | Media, coding tools, and people who prefer a dark screen |
-| [Aurora / mesh gradient](https://kindofui.vercel.app/patterns/aurora) | Landing page heroes and launch moments |
-| [Claymorphism](https://kindofui.vercel.app/patterns/clay) | Kids, education, onboarding, friendly consumer apps |
-| [Retro / Y2K / pixel](https://kindofui.vercel.app/patterns/retro) | Games, music, nostalgia campaigns |
-| [Editorial / typography-led](https://kindofui.vercel.app/patterns/editorial) | Blogs, magazines, case studies, brand stories |
-| [Illustration-led](https://kindofui.vercel.app/patterns/illus) | Onboarding, empty states, explanations of abstract products |
-| [Swiss / International style](https://kindofui.vercel.app/patterns/swiss) | Posters, museums, agencies, information-heavy sites |
-| [Memphis](https://kindofui.vercel.app/patterns/memphis) | Events, festivals, youth campaigns |
-| [Cyberpunk / synthwave neon](https://kindofui.vercel.app/patterns/neon) | Games, music, night-life, launches |
-| [Liquid Glass](https://kindofui.vercel.app/patterns/liquidglass) | Floating toolbars and controls over rich content |
-| [Vaporwave](https://kindofui.vercel.app/patterns/vaporwave) | Music, art projects, nostalgia campaigns |
-| [Pixel art](https://kindofui.vercel.app/patterns/pixel) | Games, gamified apps, playful landing pages |
-| [Retro-futurism](https://kindofui.vercel.app/patterns/retrofuture) | Travel, events, brand campaigns with a story |
-| [3D / hyperrealism](https://kindofui.vercel.app/patterns/threed) | Product showcases, cards, hero moments |
-| [HUD / sci-fi interface](https://kindofui.vercel.app/patterns/hud) | Games, monitoring, sci-fi themed dashboards |
-| [Spatial UI](https://kindofui.vercel.app/patterns/spatial) | AR/VR apps and immersive experiences |
-| [Kinetic typography](https://kindofui.vercel.app/patterns/kinetic) | Hero headlines, intros, music and event sites |
-| [Organic / biophilic](https://kindofui.vercel.app/patterns/organic) | Wellness, food, plants, sustainability brands |
-| [Gen Z maximalism / anti-design](https://kindofui.vercel.app/patterns/genz) | Fashion drops, youth brands, social campaigns |
-| [ASCII / dithering](https://kindofui.vercel.app/patterns/ascii) | Developer tools, terminals, retro tech brands |
-| [Bauhaus](https://kindofui.vercel.app/patterns/bauhaus) | Posters, art and design brands, education |
-| [Art Deco](https://kindofui.vercel.app/patterns/artdeco) | Hotels, restaurants, luxury, events, invitations |
-| [Monochrome](https://kindofui.vercel.app/patterns/monochrome) | Fashion, photography, premium minimal products |
-| [Duotone](https://kindofui.vercel.app/patterns/duotone) | Hero images, campaigns, year-in-review stories |
-| [Grain / noise texture](https://kindofui.vercel.app/patterns/grain) | Warmth on gradients and flat colors |
-| [Holographic / iridescent](https://kindofui.vercel.app/patterns/holographic) | Membership cards, rewards, premium highlights |
-| [E-ink / paper](https://kindofui.vercel.app/patterns/eink) | Reading apps, focus modes, low-power devices |
-| [Apple HIG (iOS style)](https://kindofui.vercel.app/patterns/ios) | Native iPhone and iPad apps |
-| [Fluent (Windows style)](https://kindofui.vercel.app/patterns/fluent) | Windows apps and Microsoft-ecosystem tools |
-| [Aqua](https://kindofui.vercel.app/patterns/aqua) | Pages about old computers, games and music apps that look back to 2001 |
-| [Windows Aero](https://kindofui.vercel.app/patterns/aero) | Retro desktops and campaigns that look back to 2007 |
-| [Frutiger Aero](https://kindofui.vercel.app/patterns/frutiger) | Campaigns, music and apps that look back to 2005 to 2013, and friendly themes about nature |
-| [Vernacular web](https://kindofui.vercel.app/patterns/vernacular) | Personal pages, art, zines and jokes about the early web |
+| [Bento grid](https://kindofui.suryapratik.dev/patterns/bento) | Feature overviews, portfolios, product pages |
+| [Glassmorphism](https://kindofui.suryapratik.dev/patterns/glass) | Overlays and controls over rich photos or gradients |
+| [Neumorphism](https://kindofui.suryapratik.dev/patterns/neu) | Concepts, small widgets, a few toggles |
+| [Minimalism](https://kindofui.suryapratik.dev/patterns/minimal) | Content-first products, tools to write and read |
+| [Material Design](https://kindofui.suryapratik.dev/patterns/material) | Android apps, admin tools, teams that want a ready system |
+| [Flat design](https://kindofui.suryapratik.dev/patterns/flat) | Icons, dashboards, simple informative UIs |
+| [Skeuomorphism](https://kindofui.suryapratik.dev/patterns/skeuo) | Music tools, games, kids apps, familiar metaphors |
+| [Neo-brutalism](https://kindofui.suryapratik.dev/patterns/neobrutal) | Indie SaaS, creator tools, playful brands |
+| [Brutalism](https://kindofui.suryapratik.dev/patterns/brutal) | Art, portfolios, statements, raw data sites |
+| [Dark UI](https://kindofui.suryapratik.dev/patterns/darkui) | Media, coding tools, and people who prefer a dark screen |
+| [Aurora / mesh gradient](https://kindofui.suryapratik.dev/patterns/aurora) | Landing page heroes and launch moments |
+| [Claymorphism](https://kindofui.suryapratik.dev/patterns/clay) | Kids, education, onboarding, friendly consumer apps |
+| [Retro / Y2K / pixel](https://kindofui.suryapratik.dev/patterns/retro) | Games, music, nostalgia campaigns |
+| [Editorial / typography-led](https://kindofui.suryapratik.dev/patterns/editorial) | Blogs, magazines, case studies, brand stories |
+| [Illustration-led](https://kindofui.suryapratik.dev/patterns/illus) | Onboarding, empty states, explanations of abstract products |
+| [Swiss / International style](https://kindofui.suryapratik.dev/patterns/swiss) | Posters, museums, agencies, information-heavy sites |
+| [Memphis](https://kindofui.suryapratik.dev/patterns/memphis) | Events, festivals, youth campaigns |
+| [Cyberpunk / synthwave neon](https://kindofui.suryapratik.dev/patterns/neon) | Games, music, night-life, launches |
+| [Liquid Glass](https://kindofui.suryapratik.dev/patterns/liquidglass) | Floating toolbars and controls over rich content |
+| [Vaporwave](https://kindofui.suryapratik.dev/patterns/vaporwave) | Music, art projects, nostalgia campaigns |
+| [Pixel art](https://kindofui.suryapratik.dev/patterns/pixel) | Games, gamified apps, playful landing pages |
+| [Retro-futurism](https://kindofui.suryapratik.dev/patterns/retrofuture) | Travel, events, brand campaigns with a story |
+| [3D / hyperrealism](https://kindofui.suryapratik.dev/patterns/threed) | Product showcases, cards, hero moments |
+| [HUD / sci-fi interface](https://kindofui.suryapratik.dev/patterns/hud) | Games, monitoring, sci-fi themed dashboards |
+| [Spatial UI](https://kindofui.suryapratik.dev/patterns/spatial) | AR/VR apps and immersive experiences |
+| [Kinetic typography](https://kindofui.suryapratik.dev/patterns/kinetic) | Hero headlines, intros, music and event sites |
+| [Organic / biophilic](https://kindofui.suryapratik.dev/patterns/organic) | Wellness, food, plants, sustainability brands |
+| [Gen Z maximalism / anti-design](https://kindofui.suryapratik.dev/patterns/genz) | Fashion drops, youth brands, social campaigns |
+| [ASCII / dithering](https://kindofui.suryapratik.dev/patterns/ascii) | Developer tools, terminals, retro tech brands |
+| [Bauhaus](https://kindofui.suryapratik.dev/patterns/bauhaus) | Posters, art and design brands, education |
+| [Art Deco](https://kindofui.suryapratik.dev/patterns/artdeco) | Hotels, restaurants, luxury, events, invitations |
+| [Monochrome](https://kindofui.suryapratik.dev/patterns/monochrome) | Fashion, photography, premium minimal products |
+| [Duotone](https://kindofui.suryapratik.dev/patterns/duotone) | Hero images, campaigns, year-in-review stories |
+| [Grain / noise texture](https://kindofui.suryapratik.dev/patterns/grain) | Warmth on gradients and flat colors |
+| [Holographic / iridescent](https://kindofui.suryapratik.dev/patterns/holographic) | Membership cards, rewards, premium highlights |
+| [E-ink / paper](https://kindofui.suryapratik.dev/patterns/eink) | Reading apps, focus modes, low-power devices |
+| [Apple HIG (iOS style)](https://kindofui.suryapratik.dev/patterns/ios) | Native iPhone and iPad apps |
+| [Fluent (Windows style)](https://kindofui.suryapratik.dev/patterns/fluent) | Windows apps and Microsoft-ecosystem tools |
+| [Aqua](https://kindofui.suryapratik.dev/patterns/aqua) | Pages about old computers, games and music apps that look back to 2001 |
+| [Windows Aero](https://kindofui.suryapratik.dev/patterns/aero) | Retro desktops and campaigns that look back to 2007 |
+| [Frutiger Aero](https://kindofui.suryapratik.dev/patterns/frutiger) | Campaigns, music and apps that look back to 2005 to 2013, and friendly themes about nature |
+| [Vernacular web](https://kindofui.suryapratik.dev/patterns/vernacular) | Personal pages, art, zines and jokes about the early web |
 
 </details>
 
@@ -169,25 +169,25 @@ Each link opens one page: the live demo, when to use it, when it hurts, the sour
 
 | Pattern | Good for |
 |---|---|
-| [Card layout](https://kindofui.vercel.app/patterns/cards) | Items that people browse, each with a picture and a few facts |
-| [Masonry grid](https://kindofui.vercel.app/patterns/masonry) | Image-led pages to browse: photos, recipes, inspiration |
-| [Dashboard](https://kindofui.vercel.app/patterns/dashboard) | Numbers that people monitor and act on |
-| [Split screen](https://kindofui.vercel.app/patterns/split) | Login, sign-up, before/after, two-option choices |
-| [Hero + sections](https://kindofui.vercel.app/patterns/hero) | Marketing and landing pages |
-| [Scrollytelling](https://kindofui.vercel.app/patterns/scrolly) | Data stories, product launches, explainers |
-| [Asymmetric / broken grid](https://kindofui.vercel.app/patterns/asym) | Fashion, agencies, portfolios, editorial |
-| [F-pattern & Z-pattern](https://kindofui.vercel.app/patterns/fz) | Placement of headlines, key info and calls to action |
-| [Holy grail layout](https://kindofui.vercel.app/patterns/holygrail) | Docs, news, admin panels, wikis |
-| [12-column grid](https://kindofui.vercel.app/patterns/grid12) | Almost any responsive page layout |
-| [List-detail (master-detail)](https://kindofui.vercel.app/patterns/listdetail) | Email, chat, files, settings on wide screens |
-| [Kanban board](https://kindofui.vercel.app/patterns/kanban) | Tasks that move through stages |
-| [Carousel / slider](https://kindofui.vercel.app/patterns/carousel) | A few equally important visual items |
-| [Horizontal scroll rows (shelves)](https://kindofui.vercel.app/patterns/shelf) | Many items to browse by category: media, shops |
-| [Timeline](https://kindofui.vercel.app/patterns/timeline) | The history of an order or a case, changelogs, events in date order |
-| [Pricing table](https://kindofui.vercel.app/patterns/pricing) | A quick comparison of 2 to 5 plans |
-| [Parallax scrolling](https://kindofui.vercel.app/patterns/parallax) | Stories and brand moments |
-| [Full-screen sections (scroll snap)](https://kindofui.vercel.app/patterns/fullscreen) | Short product pages, presentations, app intros |
-| [One-page site](https://kindofui.vercel.app/patterns/onepage) | Events, small shops, portfolios and one product |
+| [Card layout](https://kindofui.suryapratik.dev/patterns/cards) | Items that people browse, each with a picture and a few facts |
+| [Masonry grid](https://kindofui.suryapratik.dev/patterns/masonry) | Image-led pages to browse: photos, recipes, inspiration |
+| [Dashboard](https://kindofui.suryapratik.dev/patterns/dashboard) | Numbers that people monitor and act on |
+| [Split screen](https://kindofui.suryapratik.dev/patterns/split) | Login, sign-up, before/after, two-option choices |
+| [Hero + sections](https://kindofui.suryapratik.dev/patterns/hero) | Marketing and landing pages |
+| [Scrollytelling](https://kindofui.suryapratik.dev/patterns/scrolly) | Data stories, product launches, explainers |
+| [Asymmetric / broken grid](https://kindofui.suryapratik.dev/patterns/asym) | Fashion, agencies, portfolios, editorial |
+| [F-pattern & Z-pattern](https://kindofui.suryapratik.dev/patterns/fz) | Placement of headlines, key info and calls to action |
+| [Holy grail layout](https://kindofui.suryapratik.dev/patterns/holygrail) | Docs, news, admin panels, wikis |
+| [12-column grid](https://kindofui.suryapratik.dev/patterns/grid12) | Almost any responsive page layout |
+| [List-detail (master-detail)](https://kindofui.suryapratik.dev/patterns/listdetail) | Email, chat, files, settings on wide screens |
+| [Kanban board](https://kindofui.suryapratik.dev/patterns/kanban) | Tasks that move through stages |
+| [Carousel / slider](https://kindofui.suryapratik.dev/patterns/carousel) | A few equally important visual items |
+| [Horizontal scroll rows (shelves)](https://kindofui.suryapratik.dev/patterns/shelf) | Many items to browse by category: media, shops |
+| [Timeline](https://kindofui.suryapratik.dev/patterns/timeline) | The history of an order or a case, changelogs, events in date order |
+| [Pricing table](https://kindofui.suryapratik.dev/patterns/pricing) | A quick comparison of 2 to 5 plans |
+| [Parallax scrolling](https://kindofui.suryapratik.dev/patterns/parallax) | Stories and brand moments |
+| [Full-screen sections (scroll snap)](https://kindofui.suryapratik.dev/patterns/fullscreen) | Short product pages, presentations, app intros |
+| [One-page site](https://kindofui.suryapratik.dev/patterns/onepage) | Events, small shops, portfolios and one product |
 
 </details>
 
@@ -196,26 +196,26 @@ Each link opens one page: the live demo, when to use it, when it hurts, the sour
 
 | Pattern | Good for |
 |---|---|
-| [Top navbar (sticky header)](https://kindofui.vercel.app/patterns/stickynav) | Most websites and long pages |
-| [Mega menu](https://kindofui.vercel.app/patterns/mega) | Large sites with many categories |
-| [Hamburger menu](https://kindofui.vercel.app/patterns/hamburger) | Secondary links on small screens |
-| [Bottom tab bar](https://kindofui.vercel.app/patterns/tabbar) | 3 to 5 top-level sections on mobile |
-| [Sidebar / drawer](https://kindofui.vercel.app/patterns/sidebar) | Apps with many sections or channels |
-| [Command palette](https://kindofui.vercel.app/patterns/cmdk) | Power users and apps with many actions |
-| [Breadcrumbs](https://kindofui.vercel.app/patterns/crumbs) | Deep hierarchies: shops, docs, file systems |
-| [Stepper / wizard](https://kindofui.vercel.app/patterns/stepper) | Long tasks split into steps: checkout, sign-up |
-| [Tabs & segmented control](https://kindofui.vercel.app/patterns/tabs) | Different views of the same item |
-| [Dropdown menu](https://kindofui.vercel.app/patterns/dropdown) | Account menus and short action lists |
-| [Fat footer](https://kindofui.vercel.app/patterns/fatfooter) | Large sites: sitemap, help, legal, newsletter |
-| [Navigation rail](https://kindofui.vercel.app/patterns/navrail) | Tablets and desktop apps with 3 to 7 destinations |
-| [Dock](https://kindofui.vercel.app/patterns/dock) | Quick launch of favorite apps or tools |
-| [Floating action button (speed dial)](https://kindofui.vercel.app/patterns/fab) | One primary action on a mobile screen |
-| [Table of contents (scroll spy)](https://kindofui.vercel.app/patterns/toc) | Long docs and articles |
-| [Accordion](https://kindofui.vercel.app/patterns/accordion) | FAQs and optional details |
-| [Back-to-top button](https://kindofui.vercel.app/patterns/backtotop) | Very long pages and feeds |
-| [Back button closes overlays](https://kindofui.vercel.app/patterns/backbutton) | Photo viewers, filters, multi-step flows, single-page apps |
-| [Search-first navigation](https://kindofui.vercel.app/patterns/searchfirst) | Large catalogs: recipes, products, help centers |
-| [Column view](https://kindofui.vercel.app/patterns/columnview) | Deep folders in which people go back and forth between levels |
+| [Top navbar (sticky header)](https://kindofui.suryapratik.dev/patterns/stickynav) | Most websites and long pages |
+| [Mega menu](https://kindofui.suryapratik.dev/patterns/mega) | Large sites with many categories |
+| [Hamburger menu](https://kindofui.suryapratik.dev/patterns/hamburger) | Secondary links on small screens |
+| [Bottom tab bar](https://kindofui.suryapratik.dev/patterns/tabbar) | 3 to 5 top-level sections on mobile |
+| [Sidebar / drawer](https://kindofui.suryapratik.dev/patterns/sidebar) | Apps with many sections or channels |
+| [Command palette](https://kindofui.suryapratik.dev/patterns/cmdk) | Power users and apps with many actions |
+| [Breadcrumbs](https://kindofui.suryapratik.dev/patterns/crumbs) | Deep hierarchies: shops, docs, file systems |
+| [Stepper / wizard](https://kindofui.suryapratik.dev/patterns/stepper) | Long tasks split into steps: checkout, sign-up |
+| [Tabs & segmented control](https://kindofui.suryapratik.dev/patterns/tabs) | Different views of the same item |
+| [Dropdown menu](https://kindofui.suryapratik.dev/patterns/dropdown) | Account menus and short action lists |
+| [Fat footer](https://kindofui.suryapratik.dev/patterns/fatfooter) | Large sites: sitemap, help, legal, newsletter |
+| [Navigation rail](https://kindofui.suryapratik.dev/patterns/navrail) | Tablets and desktop apps with 3 to 7 destinations |
+| [Dock](https://kindofui.suryapratik.dev/patterns/dock) | Quick launch of favorite apps or tools |
+| [Floating action button (speed dial)](https://kindofui.suryapratik.dev/patterns/fab) | One primary action on a mobile screen |
+| [Table of contents (scroll spy)](https://kindofui.suryapratik.dev/patterns/toc) | Long docs and articles |
+| [Accordion](https://kindofui.suryapratik.dev/patterns/accordion) | FAQs and optional details |
+| [Back-to-top button](https://kindofui.suryapratik.dev/patterns/backtotop) | Very long pages and feeds |
+| [Back button closes overlays](https://kindofui.suryapratik.dev/patterns/backbutton) | Photo viewers, filters, multi-step flows, single-page apps |
+| [Search-first navigation](https://kindofui.suryapratik.dev/patterns/searchfirst) | Large catalogs: recipes, products, help centers |
+| [Column view](https://kindofui.suryapratik.dev/patterns/columnview) | Deep folders in which people go back and forth between levels |
 
 </details>
 
@@ -224,35 +224,35 @@ Each link opens one page: the live demo, when to use it, when it hurts, the sour
 
 | Pattern | Good for |
 |---|---|
-| [Prompt box](https://kindofui.vercel.app/patterns/promptbox) | Any AI chat or generation feature |
-| [Edit an earlier message](https://kindofui.vercel.app/patterns/editbranch) | Long chats, when a small change to an early question helps more than a new message |
-| [Chat history and search](https://kindofui.vercel.app/patterns/chathistory) | Assistants that people use every week for different tasks |
-| [Model picker](https://kindofui.vercel.app/patterns/modelpicker) | Tools where speed, detail or privacy change the best choice |
-| [Attachments and context](https://kindofui.vercel.app/patterns/aicontext) | Answers that depend on files, notes or a long chat |
-| [Connect an app to the AI](https://kindofui.vercel.app/patterns/aiaccess) | Assistants that read or change things in a calendar, a mailbox or a file store |
-| [What the assistant remembers](https://kindofui.vercel.app/patterns/aimemory) | Assistants that help one person for weeks, so that people do not repeat the same facts |
-| [Custom instructions](https://kindofui.vercel.app/patterns/airules) | People who use one assistant often and always want the same tone, length or units |
-| [Streaming response](https://kindofui.vercel.app/patterns/streaming) | Long AI answers, so people can start to read at once |
-| [Thinking and steps shown](https://kindofui.vercel.app/patterns/aisteps) | Answers that take more than a few seconds, or that people must check |
-| [Tool call with input and result](https://kindofui.vercel.app/patterns/toolcall) | Assistants that look things up in other systems, when people must be able to check the facts |
-| [Regenerate and refine](https://kindofui.vercel.app/patterns/regenerate) | Drafts, titles, pictures and other results that have more than one good version |
-| [Change one part of a picture](https://kindofui.vercel.app/patterns/aiimage) | Posters, product pictures and other pictures that are almost right |
-| [Document beside the chat](https://kindofui.vercel.app/patterns/sidedoc) | Letters, reports, code and other results that people change several times |
-| [Compare two answers](https://kindofui.vercel.app/patterns/compareanswers) | Texts and pictures with no single right answer, where taste decides |
-| [Suggested prompts](https://kindofui.vercel.app/patterns/suggestions) | Empty AI screens and first-time users |
-| [Inline citations](https://kindofui.vercel.app/patterns/citations) | AI answers, research, fact-based content |
-| [How sure the AI is](https://kindofui.vercel.app/patterns/aisure) | Values that the AI reads or guesses, such as receipts, forms, names and dates |
-| [Feedback on an answer](https://kindofui.vercel.app/patterns/aifeedback) | Answers that a team reads and improves later |
-| [Share a chat with a link](https://kindofui.vercel.app/patterns/aishare) | Chats that help a coworker, a friend or a class |
-| [Suggested changes in the text](https://kindofui.vercel.app/patterns/suggestedit) | Texts that a person signs, such as letters, contracts and articles |
-| [Agent plan and progress](https://kindofui.vercel.app/patterns/agentplan) | Work with several steps in other apps, such as calendars and orders |
-| [Background task that reports back](https://kindofui.vercel.app/patterns/aibackground) | Research and other work that takes minutes, when people have more to do |
-| [Scheduled task for the AI](https://kindofui.vercel.app/patterns/aischedule) | Reports and checks that repeat, such as a list for each Monday |
-| [Activity log with undo](https://kindofui.vercel.app/patterns/agentundo) | Assistants that work alone, when people check the work later |
-| [Approve before the AI acts](https://kindofui.vercel.app/patterns/approve) | Emails, payments, deletions and anything that other people see |
-| [Limits and AI errors](https://kindofui.vercel.app/patterns/ailimits) | Tools with a message limit, and AI services that can fail |
-| [Hand over to a person](https://kindofui.vercel.app/patterns/handover) | Support chats about money, health or complaints, and questions that the assistant fails to answer twice |
-| [Voice & multimodal input](https://kindofui.vercel.app/patterns/voice) | Accessibility, and moments when hands are busy, such as when people drive or cook |
+| [Prompt box](https://kindofui.suryapratik.dev/patterns/promptbox) | Any AI chat or generation feature |
+| [Edit an earlier message](https://kindofui.suryapratik.dev/patterns/editbranch) | Long chats, when a small change to an early question helps more than a new message |
+| [Chat history and search](https://kindofui.suryapratik.dev/patterns/chathistory) | Assistants that people use every week for different tasks |
+| [Model picker](https://kindofui.suryapratik.dev/patterns/modelpicker) | Tools where speed, detail or privacy change the best choice |
+| [Attachments and context](https://kindofui.suryapratik.dev/patterns/aicontext) | Answers that depend on files, notes or a long chat |
+| [Connect an app to the AI](https://kindofui.suryapratik.dev/patterns/aiaccess) | Assistants that read or change things in a calendar, a mailbox or a file store |
+| [What the assistant remembers](https://kindofui.suryapratik.dev/patterns/aimemory) | Assistants that help one person for weeks, so that people do not repeat the same facts |
+| [Custom instructions](https://kindofui.suryapratik.dev/patterns/airules) | People who use one assistant often and always want the same tone, length or units |
+| [Streaming response](https://kindofui.suryapratik.dev/patterns/streaming) | Long AI answers, so people can start to read at once |
+| [Thinking and steps shown](https://kindofui.suryapratik.dev/patterns/aisteps) | Answers that take more than a few seconds, or that people must check |
+| [Tool call with input and result](https://kindofui.suryapratik.dev/patterns/toolcall) | Assistants that look things up in other systems, when people must be able to check the facts |
+| [Regenerate and refine](https://kindofui.suryapratik.dev/patterns/regenerate) | Drafts, titles, pictures and other results that have more than one good version |
+| [Change one part of a picture](https://kindofui.suryapratik.dev/patterns/aiimage) | Posters, product pictures and other pictures that are almost right |
+| [Document beside the chat](https://kindofui.suryapratik.dev/patterns/sidedoc) | Letters, reports, code and other results that people change several times |
+| [Compare two answers](https://kindofui.suryapratik.dev/patterns/compareanswers) | Texts and pictures with no single right answer, where taste decides |
+| [Suggested prompts](https://kindofui.suryapratik.dev/patterns/suggestions) | Empty AI screens and first-time users |
+| [Inline citations](https://kindofui.suryapratik.dev/patterns/citations) | AI answers, research, fact-based content |
+| [How sure the AI is](https://kindofui.suryapratik.dev/patterns/aisure) | Values that the AI reads or guesses, such as receipts, forms, names and dates |
+| [Feedback on an answer](https://kindofui.suryapratik.dev/patterns/aifeedback) | Answers that a team reads and improves later |
+| [Share a chat with a link](https://kindofui.suryapratik.dev/patterns/aishare) | Chats that help a coworker, a friend or a class |
+| [Suggested changes in the text](https://kindofui.suryapratik.dev/patterns/suggestedit) | Texts that a person signs, such as letters, contracts and articles |
+| [Agent plan and progress](https://kindofui.suryapratik.dev/patterns/agentplan) | Work with several steps in other apps, such as calendars and orders |
+| [Background task that reports back](https://kindofui.suryapratik.dev/patterns/aibackground) | Research and other work that takes minutes, when people have more to do |
+| [Scheduled task for the AI](https://kindofui.suryapratik.dev/patterns/aischedule) | Reports and checks that repeat, such as a list for each Monday |
+| [Activity log with undo](https://kindofui.suryapratik.dev/patterns/agentundo) | Assistants that work alone, when people check the work later |
+| [Approve before the AI acts](https://kindofui.suryapratik.dev/patterns/approve) | Emails, payments, deletions and anything that other people see |
+| [Limits and AI errors](https://kindofui.suryapratik.dev/patterns/ailimits) | Tools with a message limit, and AI services that can fail |
+| [Hand over to a person](https://kindofui.suryapratik.dev/patterns/handover) | Support chats about money, health or complaints, and questions that the assistant fails to answer twice |
+| [Voice & multimodal input](https://kindofui.suryapratik.dev/patterns/voice) | Accessibility, and moments when hands are busy, such as when people drive or cook |
 
 </details>
 
@@ -261,14 +261,14 @@ Each link opens one page: the live demo, when to use it, when it hurts, the sour
 
 | Pattern | Good for |
 |---|---|
-| [Missing value, not zero](https://kindofui.vercel.app/patterns/missingvalue) | Sensor lists, health records and reports with gaps |
-| [Results count for a cut list](https://kindofui.vercel.app/patterns/cutlist) | Order lists, search results and reports that load only a part |
-| [Table total](https://kindofui.vercel.app/patterns/tabletotal) | Sales reports, invoices and lists with a filter |
-| [None, unknown or not applicable](https://kindofui.vercel.app/patterns/emptyreason) | Health records, guest lists and tables that people fill in over time |
-| [Percentage with its base](https://kindofui.vercel.app/patterns/smallbase) | Survey results, reviews and tests with few people |
-| [Estimated value](https://kindofui.vercel.app/patterns/estimate) | Meter readings, forecasts and arrival times |
-| [Stale data mark](https://kindofui.vercel.app/patterns/staledata) | Stock levels, sensor lists and prices that come from another system |
-| [Bar chart from zero](https://kindofui.vercel.app/patterns/zerobase) | Bar and column charts that compare amounts |
+| [Missing value, not zero](https://kindofui.suryapratik.dev/patterns/missingvalue) | Sensor lists, health records and reports with gaps |
+| [Results count for a cut list](https://kindofui.suryapratik.dev/patterns/cutlist) | Order lists, search results and reports that load only a part |
+| [Table total](https://kindofui.suryapratik.dev/patterns/tabletotal) | Sales reports, invoices and lists with a filter |
+| [None, unknown or not applicable](https://kindofui.suryapratik.dev/patterns/emptyreason) | Health records, guest lists and tables that people fill in over time |
+| [Percentage with its base](https://kindofui.suryapratik.dev/patterns/smallbase) | Survey results, reviews and tests with few people |
+| [Estimated value](https://kindofui.suryapratik.dev/patterns/estimate) | Meter readings, forecasts and arrival times |
+| [Stale data mark](https://kindofui.suryapratik.dev/patterns/staledata) | Stock levels, sensor lists and prices that come from another system |
+| [Bar chart from zero](https://kindofui.suryapratik.dev/patterns/zerobase) | Bar and column charts that compare amounts |
 
 </details>
 
@@ -277,26 +277,26 @@ Each link opens one page: the live demo, when to use it, when it hurts, the sour
 
 | Pattern | Good for |
 |---|---|
-| [Bar chart](https://kindofui.vercel.app/patterns/barchart) | Amounts of a few things, such as products, teams or months |
-| [Line chart](https://kindofui.vercel.app/patterns/linechart) | Values that change over time, for one to four things |
-| [Stacked bar chart](https://kindofui.vercel.app/patterns/stackedbar) | Totals and their parts, for two or more groups |
-| [Pie chart](https://kindofui.vercel.app/patterns/piechart) | The parts of one whole, when one part is clearly the largest |
-| [Scatter plot](https://kindofui.vercel.app/patterns/scatter) | Two values of many things, such as size and price |
-| [Histogram](https://kindofui.vercel.app/patterns/histogram) | Times, ages, prices and other values with a wide range |
-| [Sparkline](https://kindofui.vercel.app/patterns/sparkline) | Many numbers in one view, when the direction matters more than each value |
-| [Bullet chart](https://kindofui.vercel.app/patterns/bulletchart) | Sales, budgets and other values with a target, many in one view |
-| [Heat map](https://kindofui.vercel.app/patterns/heatmap) | Busy hours, load of machines and other values with two sides, such as day and hour |
-| [Small multiples](https://kindofui.vercel.app/patterns/smallmultiples) | Five to twelve series that share one time and one unit |
-| [Box plot](https://kindofui.vercel.app/patterns/boxplot) | Waiting times, test scores and prices in several groups |
-| [Funnel chart](https://kindofui.vercel.app/patterns/funnel) | Sign-ups, checkouts and forms with fixed steps |
-| [Waterfall chart](https://kindofui.vercel.app/patterns/waterfall) | Budgets, profit and changes in stock or staff |
-| [Treemap](https://kindofui.vercel.app/patterns/treemap) | Storage, budgets and other totals with parts inside parts |
-| [Gantt chart](https://kindofui.vercel.app/patterns/gantt) | Projects with a fixed end date and tasks that wait for each other |
-| [Candlestick chart](https://kindofui.vercel.app/patterns/candlestick) | Prices of shares and currencies, for people who know this chart |
-| [Slope chart](https://kindofui.vercel.app/patterns/slopechart) | Before and after for up to about ten items |
-| [Forecast with a range](https://kindofui.vercel.app/patterns/forecast) | Sales plans, budgets and stock orders |
-| [Two measures, one time line](https://kindofui.vercel.app/patterns/twoaxes) | Reports that put two different measures next to each other |
-| [Chart with a table view](https://kindofui.vercel.app/patterns/charttable) | Public reports and dashboards with a mixed group of readers |
+| [Bar chart](https://kindofui.suryapratik.dev/patterns/barchart) | Amounts of a few things, such as products, teams or months |
+| [Line chart](https://kindofui.suryapratik.dev/patterns/linechart) | Values that change over time, for one to four things |
+| [Stacked bar chart](https://kindofui.suryapratik.dev/patterns/stackedbar) | Totals and their parts, for two or more groups |
+| [Pie chart](https://kindofui.suryapratik.dev/patterns/piechart) | The parts of one whole, when one part is clearly the largest |
+| [Scatter plot](https://kindofui.suryapratik.dev/patterns/scatter) | Two values of many things, such as size and price |
+| [Histogram](https://kindofui.suryapratik.dev/patterns/histogram) | Times, ages, prices and other values with a wide range |
+| [Sparkline](https://kindofui.suryapratik.dev/patterns/sparkline) | Many numbers in one view, when the direction matters more than each value |
+| [Bullet chart](https://kindofui.suryapratik.dev/patterns/bulletchart) | Sales, budgets and other values with a target, many in one view |
+| [Heat map](https://kindofui.suryapratik.dev/patterns/heatmap) | Busy hours, load of machines and other values with two sides, such as day and hour |
+| [Small multiples](https://kindofui.suryapratik.dev/patterns/smallmultiples) | Five to twelve series that share one time and one unit |
+| [Box plot](https://kindofui.suryapratik.dev/patterns/boxplot) | Waiting times, test scores and prices in several groups |
+| [Funnel chart](https://kindofui.suryapratik.dev/patterns/funnel) | Sign-ups, checkouts and forms with fixed steps |
+| [Waterfall chart](https://kindofui.suryapratik.dev/patterns/waterfall) | Budgets, profit and changes in stock or staff |
+| [Treemap](https://kindofui.suryapratik.dev/patterns/treemap) | Storage, budgets and other totals with parts inside parts |
+| [Gantt chart](https://kindofui.suryapratik.dev/patterns/gantt) | Projects with a fixed end date and tasks that wait for each other |
+| [Candlestick chart](https://kindofui.suryapratik.dev/patterns/candlestick) | Prices of shares and currencies, for people who know this chart |
+| [Slope chart](https://kindofui.suryapratik.dev/patterns/slopechart) | Before and after for up to about ten items |
+| [Forecast with a range](https://kindofui.suryapratik.dev/patterns/forecast) | Sales plans, budgets and stock orders |
+| [Two measures, one time line](https://kindofui.suryapratik.dev/patterns/twoaxes) | Reports that put two different measures next to each other |
+| [Chart with a table view](https://kindofui.suryapratik.dev/patterns/charttable) | Public reports and dashboards with a mixed group of readers |
 
 </details>
 
@@ -305,24 +305,24 @@ Each link opens one page: the live demo, when to use it, when it hurts, the sour
 
 | Pattern | Good for |
 |---|---|
-| [Fitts's law](https://kindofui.vercel.app/patterns/fitts) | Size and position of primary buttons and touch targets |
-| [Hick's law](https://kindofui.vercel.app/patterns/hick) | Menus, settings, choice-heavy screens |
-| [Choice overload](https://kindofui.vercel.app/patterns/choiceoverload) | Large catalogs with filters, defaults and short lists |
-| [Jakob's law](https://kindofui.vercel.app/patterns/jakob) | Navigation, carts, search, forms |
-| [Miller's law (chunking)](https://kindofui.vercel.app/patterns/miller) | Phone and card numbers, codes, long lists |
-| [Cognitive load](https://kindofui.vercel.app/patterns/cogload) | Checkout, forms and any screen with one clear task |
-| [Serial position effect](https://kindofui.vercel.app/patterns/serialpos) | Order of menu items, lists and steps |
-| [Gestalt principles](https://kindofui.vercel.app/patterns/gestalt) | Groups made with space, color and shared boxes |
-| [Von Restorff effect](https://kindofui.vercel.app/patterns/vonrestorff) | A highlight on the one thing that matters most |
-| [Tesler's law](https://kindofui.vercel.app/patterns/tesler) | Complexity moved into defaults and automation |
-| [Postel's law](https://kindofui.vercel.app/patterns/postel) | Phone, date, card and code fields |
-| [Doherty threshold](https://kindofui.vercel.app/patterns/doherty) | Responses in under 400 ms, or feedback at once |
-| [Goal-gradient effect](https://kindofui.vercel.app/patterns/goalgradient) | Reward cards, profile setup, multi-step tasks with a real reward |
-| [Zeigarnik effect](https://kindofui.vercel.app/patterns/zeigarnik) | Drafts, saved carts and clear ways back to an open task |
-| [Peak-end rule](https://kindofui.vercel.app/patterns/peakend) | The last screen of a task, and the worst step on the way to it |
-| [Parkinson's law](https://kindofui.vercel.app/patterns/parkinson) | Short, clear limits on small tasks, with an easy way to get more time |
-| [Aesthetic-usability effect](https://kindofui.vercel.app/patterns/aesthetic) | More trust and patience through polish |
-| [Nielsen's 10 heuristics](https://kindofui.vercel.app/patterns/nielsen) | Quick heuristic reviews of any interface |
+| [Fitts's law](https://kindofui.suryapratik.dev/patterns/fitts) | Size and position of primary buttons and touch targets |
+| [Hick's law](https://kindofui.suryapratik.dev/patterns/hick) | Menus, settings, choice-heavy screens |
+| [Choice overload](https://kindofui.suryapratik.dev/patterns/choiceoverload) | Large catalogs with filters, defaults and short lists |
+| [Jakob's law](https://kindofui.suryapratik.dev/patterns/jakob) | Navigation, carts, search, forms |
+| [Miller's law (chunking)](https://kindofui.suryapratik.dev/patterns/miller) | Phone and card numbers, codes, long lists |
+| [Cognitive load](https://kindofui.suryapratik.dev/patterns/cogload) | Checkout, forms and any screen with one clear task |
+| [Serial position effect](https://kindofui.suryapratik.dev/patterns/serialpos) | Order of menu items, lists and steps |
+| [Gestalt principles](https://kindofui.suryapratik.dev/patterns/gestalt) | Groups made with space, color and shared boxes |
+| [Von Restorff effect](https://kindofui.suryapratik.dev/patterns/vonrestorff) | A highlight on the one thing that matters most |
+| [Tesler's law](https://kindofui.suryapratik.dev/patterns/tesler) | Complexity moved into defaults and automation |
+| [Postel's law](https://kindofui.suryapratik.dev/patterns/postel) | Phone, date, card and code fields |
+| [Doherty threshold](https://kindofui.suryapratik.dev/patterns/doherty) | Responses in under 400 ms, or feedback at once |
+| [Goal-gradient effect](https://kindofui.suryapratik.dev/patterns/goalgradient) | Reward cards, profile setup, multi-step tasks with a real reward |
+| [Zeigarnik effect](https://kindofui.suryapratik.dev/patterns/zeigarnik) | Drafts, saved carts and clear ways back to an open task |
+| [Peak-end rule](https://kindofui.suryapratik.dev/patterns/peakend) | The last screen of a task, and the worst step on the way to it |
+| [Parkinson's law](https://kindofui.suryapratik.dev/patterns/parkinson) | Short, clear limits on small tasks, with an easy way to get more time |
+| [Aesthetic-usability effect](https://kindofui.suryapratik.dev/patterns/aesthetic) | More trust and patience through polish |
+| [Nielsen's 10 heuristics](https://kindofui.suryapratik.dev/patterns/nielsen) | Quick heuristic reviews of any interface |
 
 </details>
 
@@ -331,15 +331,15 @@ Each link opens one page: the live demo, when to use it, when it hurts, the sour
 
 | Pattern | Good for |
 |---|---|
-| [Accessibility-first (WCAG)](https://kindofui.vercel.app/patterns/a11y) | Every product, from the first sketch |
-| [WCAG POUR principles](https://kindofui.vercel.app/patterns/pour) | Structure for accessibility reviews |
-| [Color-blind safe design](https://kindofui.vercel.app/patterns/colorblind) | Charts, status colors, maps |
-| [Visible focus states](https://kindofui.vercel.app/patterns/focus) | Every interactive element |
-| [Focus after actions](https://kindofui.vercel.app/patterns/focusafter) | Deletes, dialogs, inline edits and single-page apps |
-| [Semantic HTML & ARIA](https://kindofui.vercel.app/patterns/aria) | Custom controls and icon-only buttons |
-| [Reduced motion](https://kindofui.vercel.app/patterns/reducedmotion) | Respect for the system reduce-motion setting |
-| [Easing curves](https://kindofui.vercel.app/patterns/easing) | Natural motion: ease-out to enter, ease-in to leave |
-| [Page transitions](https://kindofui.vercel.app/patterns/transitions) | Motion that shows where content came from and went |
+| [Accessibility-first (WCAG)](https://kindofui.suryapratik.dev/patterns/a11y) | Every product, from the first sketch |
+| [WCAG POUR principles](https://kindofui.suryapratik.dev/patterns/pour) | Structure for accessibility reviews |
+| [Color-blind safe design](https://kindofui.suryapratik.dev/patterns/colorblind) | Charts, status colors, maps |
+| [Visible focus states](https://kindofui.suryapratik.dev/patterns/focus) | Every interactive element |
+| [Focus after actions](https://kindofui.suryapratik.dev/patterns/focusafter) | Deletes, dialogs, inline edits and single-page apps |
+| [Semantic HTML & ARIA](https://kindofui.suryapratik.dev/patterns/aria) | Custom controls and icon-only buttons |
+| [Reduced motion](https://kindofui.suryapratik.dev/patterns/reducedmotion) | Respect for the system reduce-motion setting |
+| [Easing curves](https://kindofui.suryapratik.dev/patterns/easing) | Natural motion: ease-out to enter, ease-in to leave |
+| [Page transitions](https://kindofui.suryapratik.dev/patterns/transitions) | Motion that shows where content came from and went |
 
 </details>
 
@@ -348,18 +348,18 @@ Each link opens one page: the live demo, when to use it, when it hurts, the sour
 
 | Pattern | Good for |
 |---|---|
-| [Mobile-first & responsive](https://kindofui.vercel.app/patterns/responsive) | Every website and web app |
-| [Design systems](https://kindofui.vercel.app/patterns/designsystem) | Teams and products with many screens |
-| [Atomic design](https://kindofui.vercel.app/patterns/atomic) | How to build and name component libraries |
-| [Human-centered design process](https://kindofui.vercel.app/patterns/hcd) | New products and big redesigns |
-| [HCI: Human-Computer Interaction](https://kindofui.vercel.app/patterns/hci) | Reasons why users get stuck, and fixes based on evidence |
-| [User persona](https://kindofui.vercel.app/patterns/persona) | A team that stays focused on real needs |
-| [Customer journey map](https://kindofui.vercel.app/patterns/journey) | Pain points across the whole experience |
-| [Card sorting](https://kindofui.vercel.app/patterns/cardsort) | Menus and categories planned with users |
-| [Information architecture (sitemap)](https://kindofui.vercel.app/patterns/ia) | Site structure planned before visual design |
-| [Wireframe vs mockup vs prototype](https://kindofui.vercel.app/patterns/fidelity) | The right detail for each stage |
-| [A/B testing](https://kindofui.vercel.app/patterns/abtest) | A choice between two options, with real data |
-| [Design tokens](https://kindofui.vercel.app/patterns/tokens) | Themes, dark mode and multi-brand systems |
+| [Mobile-first & responsive](https://kindofui.suryapratik.dev/patterns/responsive) | Every website and web app |
+| [Design systems](https://kindofui.suryapratik.dev/patterns/designsystem) | Teams and products with many screens |
+| [Atomic design](https://kindofui.suryapratik.dev/patterns/atomic) | How to build and name component libraries |
+| [Human-centered design process](https://kindofui.suryapratik.dev/patterns/hcd) | New products and big redesigns |
+| [HCI: Human-Computer Interaction](https://kindofui.suryapratik.dev/patterns/hci) | Reasons why users get stuck, and fixes based on evidence |
+| [User persona](https://kindofui.suryapratik.dev/patterns/persona) | A team that stays focused on real needs |
+| [Customer journey map](https://kindofui.suryapratik.dev/patterns/journey) | Pain points across the whole experience |
+| [Card sorting](https://kindofui.suryapratik.dev/patterns/cardsort) | Menus and categories planned with users |
+| [Information architecture (sitemap)](https://kindofui.suryapratik.dev/patterns/ia) | Site structure planned before visual design |
+| [Wireframe vs mockup vs prototype](https://kindofui.suryapratik.dev/patterns/fidelity) | The right detail for each stage |
+| [A/B testing](https://kindofui.suryapratik.dev/patterns/abtest) | A choice between two options, with real data |
+| [Design tokens](https://kindofui.suryapratik.dev/patterns/tokens) | Themes, dark mode and multi-brand systems |
 
 </details>
 <!-- pattern-list:end -->
@@ -476,18 +476,18 @@ An agent doesn't need to scrape the page. The site publishes plain files made fo
 
 | File | What is in it |
 |---|---|
-| [`/llms.txt`](https://kindofui.vercel.app/llms.txt) | The index: every pattern with a one-line summary and a link to its page |
-| [`/patterns.json`](https://kindofui.vercel.app/patterns.json) | The whole library as data: every pattern with its facts, prompt and code, plus the decision guides, the UX audit and the Compare screens |
-| `/p/<id>.md` | One Markdown page per pattern, for example [`/p/delayspin.md`](https://kindofui.vercel.app/p/delayspin.md): description, Good for, Watch out, Seen in or Based on, the prompt, and the HTML, CSS and JavaScript |
-| [`/p/decisions.md`](https://kindofui.vercel.app/p/decisions.md) | The 26 "Which should I use?" guides as question trees, with the pages behind the answers |
-| [`/p/ux-audit.md`](https://kindofui.vercel.app/p/ux-audit.md) | The 33 audit checks as a checklist, most linked to a pattern |
-| [`/skills/kindofui/SKILL.md`](https://kindofui.vercel.app/skills/kindofui/SKILL.md) | An Agent Skill that tells an agent when and how to use these files ([zip for claude.ai](https://kindofui.vercel.app/kindofui-skill.zip)) |
-| [`/skills/kindofui/scripts/kindofui.cjs`](https://kindofui.vercel.app/skills/kindofui/scripts/kindofui.cjs) | One file for the terminal: find a pattern, get its code, read the key rules of a control, check the keys and the Tab order of your own page |
+| [`/llms.txt`](https://kindofui.suryapratik.dev/llms.txt) | The index: every pattern with a one-line summary and a link to its page |
+| [`/patterns.json`](https://kindofui.suryapratik.dev/patterns.json) | The whole library as data: every pattern with its facts, prompt and code, plus the decision guides, the UX audit and the Compare screens |
+| `/p/<id>.md` | One Markdown page per pattern, for example [`/p/delayspin.md`](https://kindofui.suryapratik.dev/p/delayspin.md): description, Good for, Watch out, Seen in or Based on, the prompt, and the HTML, CSS and JavaScript |
+| [`/p/decisions.md`](https://kindofui.suryapratik.dev/p/decisions.md) | The 26 "Which should I use?" guides as question trees, with the pages behind the answers |
+| [`/p/ux-audit.md`](https://kindofui.suryapratik.dev/p/ux-audit.md) | The 33 audit checks as a checklist, most linked to a pattern |
+| [`/skills/kindofui/SKILL.md`](https://kindofui.suryapratik.dev/skills/kindofui/SKILL.md) | An Agent Skill that tells an agent when and how to use these files ([zip for claude.ai](https://kindofui.suryapratik.dev/kindofui-skill.zip)) |
+| [`/skills/kindofui/scripts/kindofui.cjs`](https://kindofui.suryapratik.dev/skills/kindofui/scripts/kindofui.cjs) | One file for the terminal: find a pattern, get its code, read the key rules of a control, check the keys and the Tab order of your own page |
 
 Paste something like this into Claude Code or any agent that can read the web:
 
 ```text
-Read https://kindofui.vercel.app/llms.txt and build my checkout using the error summary and double-submit patterns.
+Read https://kindofui.suryapratik.dev/llms.txt and build my checkout using the error summary and double-submit patterns.
 ```
 
 ### Connect an agent with one address
@@ -495,13 +495,13 @@ Read https://kindofui.vercel.app/llms.txt and build my checkout using the error 
 The site has an MCP server. You download nothing and you do not sign in. Its eight tools only read: find, list, get, component code, key rules, compare two patterns, decision guides and the review checklist. The key rules are for your own code: the agent names a control, such as tabs, and gets each key and what it must do. We do not store the words that your agent sends.
 
 ```text
-https://kindofui.vercel.app/mcp
+https://kindofui.suryapratik.dev/mcp
 ```
 
 For Claude Code:
 
 ```text
-claude mcp add --transport http kindofui https://kindofui.vercel.app/mcp
+claude mcp add --transport http kindofui https://kindofui.suryapratik.dev/mcp
 ```
 
 The online server cannot press the keys of your page. For that, use the file below.

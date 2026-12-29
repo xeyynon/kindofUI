@@ -1,4 +1,4 @@
-// User persona, from kindofui: https://kindofui.vercel.app/patterns/persona
+// User persona, from kindofui: https://kindofui.suryapratik.dev/patterns/persona
 // SPDX-License-Identifier: MIT-0
 'use client';
 import type { ComponentProps, ReactNode } from 'react';

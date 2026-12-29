@@ -1,4 +1,4 @@
-// Banner, from kindofui: https://kindofui.vercel.app/patterns/banner
+// Banner, from kindofui: https://kindofui.suryapratik.dev/patterns/banner
 // SPDX-License-Identifier: MIT-0
 // Use it as <kui-banner></kui-banner>. To change the text or the look, edit "html" and "css" below, then reload the page.
 {

@@ -1,4 +1,4 @@
-// Asymmetric / broken grid, from kindofui: https://kindofui.vercel.app/patterns/asym
+// Asymmetric / broken grid, from kindofui: https://kindofui.suryapratik.dev/patterns/asym
 // SPDX-License-Identifier: MIT-0
 // Use it as <kui-asym></kui-asym>. To change the text or the look, edit "html" and "css" below, then reload the page.
 {

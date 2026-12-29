@@ -1,4 +1,4 @@
-// Context menu, from kindofui: https://kindofui.vercel.app/patterns/contextmenu
+// Context menu, from kindofui: https://kindofui.suryapratik.dev/patterns/contextmenu
 // SPDX-License-Identifier: MIT-0
 // Use it as <kui-contextmenu></kui-contextmenu>. To change the text or the look, edit "html" and "css" below, then reload the page.
 {

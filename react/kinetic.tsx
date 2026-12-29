@@ -1,4 +1,4 @@
-// Kinetic typography, from kindofui: https://kindofui.vercel.app/patterns/kinetic
+// Kinetic typography, from kindofui: https://kindofui.suryapratik.dev/patterns/kinetic
 // SPDX-License-Identifier: MIT-0
 'use client';
 import type { ComponentProps, CSSProperties } from 'react';

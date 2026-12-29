@@ -1,4 +1,4 @@
-// Wheel picker, from kindofui: https://kindofui.vercel.app/patterns/wheelpick
+// Wheel picker, from kindofui: https://kindofui.suryapratik.dev/patterns/wheelpick
 // SPDX-License-Identifier: MIT-0
 'use client';
 import { useEffect, useRef, useState } from 'react';

@@ -1,4 +1,4 @@
-// Link, from kindofui: https://kindofui.vercel.app/patterns/link
+// Link, from kindofui: https://kindofui.suryapratik.dev/patterns/link
 // SPDX-License-Identifier: MIT-0
 // Use it as <kui-link></kui-link>. To change the text or the look, edit "html" and "css" below, then reload the page.
 {

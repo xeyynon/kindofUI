@@ -9,13 +9,13 @@
 <script>addEventListener("load",function(){try{navigator.serviceWorker.register("/sw.js").catch(function(){})}catch(e){}})</script>
 <title>Table total: live demo, when to use it and code | kindofui</title>
 <meta name="description" content="A total says what it adds up. When a filter hides rows, the total of the rows on the screen is not the total of everything. Name both totals.">
-<link rel="canonical" href="https://kindofui.vercel.app/patterns/tabletotal">
+<link rel="canonical" href="https://kindofui.suryapratik.dev/patterns/tabletotal">
 <meta property="og:type" content="article">
 <meta property="og:site_name" content="kindofui">
 <meta property="og:title" content="Table total: live demo, when to use it and code | kindofui">
 <meta property="og:description" content="A total says what it adds up. When a filter hides rows, the total of the rows on the screen is not the total of everything. Name both totals.">
-<meta property="og:url" content="https://kindofui.vercel.app/patterns/tabletotal">
-<meta property="og:image" content="https://kindofui.vercel.app/docs/og.png">
+<meta property="og:url" content="https://kindofui.suryapratik.dev/patterns/tabletotal">
+<meta property="og:image" content="https://kindofui.suryapratik.dev/docs/og.png">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" type="image/png" href="/patterns/icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -285,7 +285,7 @@ Important: The demo shows one screen in two versions. Build only &quot;Honest&qu
 .s-hdsum tfoot tr:first-child&gt;* { border-color: #868e9c; }</code></pre></div>
 </div>
 <div data-k-fw="React" hidden>
-<div class="k-code"><div class="k-ch"><h3>Install</h3><button type="button" class="k-btn" data-k-copy aria-label="Copy Install">Copy</button></div><pre tabindex="0" role="region" aria-label="Install" class="k-wrap"><code>npx shadcn add https://kindofui.vercel.app/r/react-tabletotal.json</code></pre></div>
+<div class="k-code"><div class="k-ch"><h3>Install</h3><button type="button" class="k-btn" data-k-copy aria-label="Copy Install">Copy</button></div><pre tabindex="0" role="region" aria-label="Install" class="k-wrap"><code>npx shadcn add https://kindofui.suryapratik.dev/r/react-tabletotal.json</code></pre></div>
 <p>Run the command in the folder of your project. It adds two files to src/kindofui/react: tabletotal.tsx and tabletotal.css.</p>
 <div class="k-code"><div class="k-ch"><h3>Example</h3><button type="button" class="k-btn" data-k-copy aria-label="Copy Example">Copy</button></div><pre tabindex="0" role="region" aria-label="Example"><code>import { TotalsTable } from './kindofui/react/tabletotal';
 
@@ -297,7 +297,7 @@ export default function App() {
       shown={`These ${rows.length} stores`} all={{ name: 'All 8 stores, all areas', value: 261000 }} /&gt;
   );
 }</code></pre></div>
-<div class="k-code"><div class="k-ch"><h3>tabletotal.tsx</h3><button type="button" class="k-btn" data-k-copy aria-label="Copy tabletotal.tsx">Copy</button></div><pre tabindex="0" role="region" aria-label="tabletotal.tsx"><code>// Table total, from kindofui: https://kindofui.vercel.app/patterns/tabletotal
+<div class="k-code"><div class="k-ch"><h3>tabletotal.tsx</h3><button type="button" class="k-btn" data-k-copy aria-label="Copy tabletotal.tsx">Copy</button></div><pre tabindex="0" role="region" aria-label="tabletotal.tsx"><code>// Table total, from kindofui: https://kindofui.suryapratik.dev/patterns/tabletotal
 // SPDX-License-Identifier: MIT-0
 import type { ComponentProps, ReactNode } from 'react';
 import './tabletotal.css';
@@ -332,7 +332,7 @@ export function TotalsTable({ caption, columns, rows, shown, all, format = Strin
     &lt;/div&gt;
   );
 }</code></pre></div>
-<div class="k-code"><div class="k-ch"><h3>tabletotal.css</h3><button type="button" class="k-btn" data-k-copy aria-label="Copy tabletotal.css">Copy</button></div><pre tabindex="0" role="region" aria-label="tabletotal.css"><code>/* Table total, from kindofui: https://kindofui.vercel.app/patterns/tabletotal
+<div class="k-code"><div class="k-ch"><h3>tabletotal.css</h3><button type="button" class="k-btn" data-k-copy aria-label="Copy tabletotal.css">Copy</button></div><pre tabindex="0" role="region" aria-label="tabletotal.css"><code>/* Table total, from kindofui: https://kindofui.suryapratik.dev/patterns/tabletotal
    SPDX-License-Identifier: MIT-0 */
 .kui-tabletotal { --body: &quot;Figtree&quot;,system-ui,sans-serif; position: relative; overflow-wrap: break-word; color-scheme: light; height: auto; color: #1f2430; font: 13px/1.4 var(--body); display: flex; flex-direction: column; gap: 7px; }
 /* fonts used (all on Google Fonts): Figtree */

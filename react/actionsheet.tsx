@@ -1,4 +1,4 @@
-// Action sheet, from kindofui: https://kindofui.vercel.app/patterns/actionsheet
+// Action sheet, from kindofui: https://kindofui.suryapratik.dev/patterns/actionsheet
 // SPDX-License-Identifier: MIT-0
 'use client';
 import { useEffect, useId, useRef } from 'react';

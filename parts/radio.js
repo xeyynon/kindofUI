@@ -1,4 +1,4 @@
-// Radio buttons, from kindofui: https://kindofui.vercel.app/patterns/radio
+// Radio buttons, from kindofui: https://kindofui.suryapratik.dev/patterns/radio
 // SPDX-License-Identifier: MIT-0
 // Use it as <kui-radio></kui-radio>. To change the text or the look, edit "html" and "css" below, then reload the page.
 {

@@ -1,4 +1,4 @@
-// Two measures, one time line, from kindofui: https://kindofui.vercel.app/patterns/twoaxes
+// Two measures, one time line, from kindofui: https://kindofui.suryapratik.dev/patterns/twoaxes
 // SPDX-License-Identifier: MIT-0
 'use client';
 import { useId, useState } from 'react';

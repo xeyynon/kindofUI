@@ -1,4 +1,4 @@
-// Anchor selector, from kindofui: https://kindofui.vercel.app/patterns/anchorpick
+// Anchor selector, from kindofui: https://kindofui.suryapratik.dev/patterns/anchorpick
 // SPDX-License-Identifier: MIT-0
 // Use it as <kui-anchorpick></kui-anchorpick>. To change the text or the look, edit "html" and "css" below, then reload the page.
 {

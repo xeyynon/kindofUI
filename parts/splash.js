@@ -1,4 +1,4 @@
-// Splash screen, from kindofui: https://kindofui.vercel.app/patterns/splash
+// Splash screen, from kindofui: https://kindofui.suryapratik.dev/patterns/splash
 // SPDX-License-Identifier: MIT-0
 // Use it as <kui-splash></kui-splash>. To change the text or the look, edit "html" and "css" below, then reload the page.
 {

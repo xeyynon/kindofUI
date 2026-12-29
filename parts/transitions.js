@@ -1,4 +1,4 @@
-// Page transitions, from kindofui: https://kindofui.vercel.app/patterns/transitions
+// Page transitions, from kindofui: https://kindofui.suryapratik.dev/patterns/transitions
 // SPDX-License-Identifier: MIT-0
 // Use it as <kui-transitions></kui-transitions>. To change the text or the look, edit "html" and "css" below, then reload the page.
 {

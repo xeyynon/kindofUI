@@ -1,4 +1,4 @@
-// Serial position effect, from kindofui: https://kindofui.vercel.app/patterns/serialpos
+// Serial position effect, from kindofui: https://kindofui.suryapratik.dev/patterns/serialpos
 // SPDX-License-Identifier: MIT-0
 // Use it as <kui-serialpos></kui-serialpos>. To change the text or the look, edit "html" and "css" below, then reload the page.
 {

@@ -1,4 +1,4 @@
-// Breadcrumbs, from kindofui: https://kindofui.vercel.app/patterns/crumbs
+// Breadcrumbs, from kindofui: https://kindofui.suryapratik.dev/patterns/crumbs
 // SPDX-License-Identifier: MIT-0
 import type { ComponentProps, MouseEvent, ReactNode } from 'react';
 import './crumbs.css';

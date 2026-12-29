@@ -1,4 +1,4 @@
-// Backdrop (scrim), from kindofui: https://kindofui.vercel.app/patterns/scrim
+// Backdrop (scrim), from kindofui: https://kindofui.suryapratik.dev/patterns/scrim
 // SPDX-License-Identifier: MIT-0
 // Use it as <kui-scrim></kui-scrim>. To change the text or the look, edit "html" and "css" below, then reload the page.
 {

@@ -1,4 +1,4 @@
-// Two measures, one time line, from kindofui: https://kindofui.vercel.app/patterns/twoaxes
+// Two measures, one time line, from kindofui: https://kindofui.suryapratik.dev/patterns/twoaxes
 // SPDX-License-Identifier: MIT-0
 // Use it as <kui-twoaxes></kui-twoaxes>. To change the text or the look, edit "html" and "css" below, then reload the page.
 {

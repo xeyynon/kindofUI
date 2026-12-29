@@ -1,4 +1,4 @@
-// Vaporwave, from kindofui: https://kindofui.vercel.app/patterns/vaporwave
+// Vaporwave, from kindofui: https://kindofui.suryapratik.dev/patterns/vaporwave
 // SPDX-License-Identifier: MIT-0
 'use client';
 import type { ComponentProps } from 'react';

@@ -1,4 +1,4 @@
-// Vaporwave, from kindofui: https://kindofui.vercel.app/patterns/vaporwave
+// Vaporwave, from kindofui: https://kindofui.suryapratik.dev/patterns/vaporwave
 // SPDX-License-Identifier: MIT-0
 // Use it as <kui-vaporwave></kui-vaporwave>. To change the text or the look, edit "html" and "css" below, then reload the page.
 {

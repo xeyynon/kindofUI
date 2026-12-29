@@ -9,13 +9,13 @@
 <script>addEventListener("load",function(){try{navigator.serviceWorker.register("/sw.js").catch(function(){})}catch(e){}})</script>
 <title>Fluent (Windows style): live demo, when to use it and code | kindofui</title>
 <meta name="description" content="Microsoft's design system: soft tinted backgrounds, light cards, a blue accent bar on the selected item and rounded toggles.">
-<link rel="canonical" href="https://kindofui.vercel.app/patterns/fluent">
+<link rel="canonical" href="https://kindofui.suryapratik.dev/patterns/fluent">
 <meta property="og:type" content="article">
 <meta property="og:site_name" content="kindofui">
 <meta property="og:title" content="Fluent (Windows style): live demo, when to use it and code | kindofui">
 <meta property="og:description" content="Microsoft's design system: soft tinted backgrounds, light cards, a blue accent bar on the selected item and rounded toggles.">
-<meta property="og:url" content="https://kindofui.vercel.app/patterns/fluent">
-<meta property="og:image" content="https://kindofui.vercel.app/docs/og.png">
+<meta property="og:url" content="https://kindofui.suryapratik.dev/patterns/fluent">
+<meta property="og:image" content="https://kindofui.suryapratik.dev/docs/og.png">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" type="image/png" href="/patterns/icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -245,7 +245,7 @@ Use the kindofui reference code below for the look and behaviour. Adapt it to my
 });</code></pre></div>
 </div>
 <div data-k-fw="React" hidden>
-<div class="k-code"><div class="k-ch"><h3>Install</h3><button type="button" class="k-btn" data-k-copy aria-label="Copy Install">Copy</button></div><pre tabindex="0" role="region" aria-label="Install" class="k-wrap"><code>npx shadcn add https://kindofui.vercel.app/r/react-fluent.json</code></pre></div>
+<div class="k-code"><div class="k-ch"><h3>Install</h3><button type="button" class="k-btn" data-k-copy aria-label="Copy Install">Copy</button></div><pre tabindex="0" role="region" aria-label="Install" class="k-wrap"><code>npx shadcn add https://kindofui.suryapratik.dev/r/react-fluent.json</code></pre></div>
 <p>Run the command in the folder of your project. It adds two files to src/kindofui/react: fluent.tsx and fluent.css.</p>
 <div class="k-code"><div class="k-ch"><h3>Example</h3><button type="button" class="k-btn" data-k-copy aria-label="Copy Example">Copy</button></div><pre tabindex="0" role="region" aria-label="Example"><code>import { FluentCard, FluentPage, FluentSwitch } from './kindofui/react/fluent';
 
@@ -260,7 +260,7 @@ export default function App() {
     &lt;/FluentPage&gt;
   );
 }</code></pre></div>
-<div class="k-code"><div class="k-ch"><h3>fluent.tsx</h3><button type="button" class="k-btn" data-k-copy aria-label="Copy fluent.tsx">Copy</button></div><pre tabindex="0" role="region" aria-label="fluent.tsx"><code>// Fluent (Windows style), from kindofui: https://kindofui.vercel.app/patterns/fluent
+<div class="k-code"><div class="k-ch"><h3>fluent.tsx</h3><button type="button" class="k-btn" data-k-copy aria-label="Copy fluent.tsx">Copy</button></div><pre tabindex="0" role="region" aria-label="fluent.tsx"><code>// Fluent (Windows style), from kindofui: https://kindofui.suryapratik.dev/patterns/fluent
 // SPDX-License-Identifier: MIT-0
 'use client';
 import { useState } from 'react';
@@ -310,7 +310,7 @@ export function FluentSwitch({ label, on, defaultOn = false, onChangeOn, onClick
       onClick={e =&gt; { onClick?.(e); if (e.defaultPrevented) return; if (on === undefined) setOwn(!now); onChangeOn?.(!now); }} /&gt;
   );
 }</code></pre></div>
-<div class="k-code"><div class="k-ch"><h3>fluent.css</h3><button type="button" class="k-btn" data-k-copy aria-label="Copy fluent.css">Copy</button></div><pre tabindex="0" role="region" aria-label="fluent.css"><code>/* Fluent (Windows style), from kindofui: https://kindofui.vercel.app/patterns/fluent
+<div class="k-code"><div class="k-ch"><h3>fluent.css</h3><button type="button" class="k-btn" data-k-copy aria-label="Copy fluent.css">Copy</button></div><pre tabindex="0" role="region" aria-label="fluent.css"><code>/* Fluent (Windows style), from kindofui: https://kindofui.suryapratik.dev/patterns/fluent
    SPDX-License-Identifier: MIT-0 */
 .kui-fluent, .kui-fluent *, .kui-fluent *::before, .kui-fluent *::after { box-sizing: border-box; }
 .kui-fluent { position: relative; overflow-wrap: break-word; color-scheme: light; background: #f2f3f7 linear-gradient(135deg,#eef2f7,#f5eff3); color: #1b1b1b; font: 12px &quot;Segoe UI Variable&quot;,&quot;Segoe UI&quot;,system-ui,sans-serif; display: grid; grid-template-columns: 118px minmax(0,1fr); min-height: 290px; }

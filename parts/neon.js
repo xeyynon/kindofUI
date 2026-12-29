@@ -1,4 +1,4 @@
-// Cyberpunk / synthwave neon, from kindofui: https://kindofui.vercel.app/patterns/neon
+// Cyberpunk / synthwave neon, from kindofui: https://kindofui.suryapratik.dev/patterns/neon
 // SPDX-License-Identifier: MIT-0
 // Use it as <kui-neon></kui-neon>. To change the text or the look, edit "html" and "css" below, then reload the page.
 {

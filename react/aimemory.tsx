@@ -1,4 +1,4 @@
-// What the assistant remembers, from kindofui: https://kindofui.vercel.app/patterns/aimemory
+// What the assistant remembers, from kindofui: https://kindofui.suryapratik.dev/patterns/aimemory
 // SPDX-License-Identifier: MIT-0
 'use client';
 import { useEffect, useRef, useState } from 'react';

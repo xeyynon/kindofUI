@@ -1,4 +1,4 @@
-// Split screen, from kindofui: https://kindofui.vercel.app/patterns/split
+// Split screen, from kindofui: https://kindofui.suryapratik.dev/patterns/split
 // SPDX-License-Identifier: MIT-0
 'use client';
 import type { ComponentProps, CSSProperties, ReactNode } from 'react';

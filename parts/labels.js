@@ -1,4 +1,4 @@
-// Label placement, from kindofui: https://kindofui.vercel.app/patterns/labels
+// Label placement, from kindofui: https://kindofui.suryapratik.dev/patterns/labels
 // SPDX-License-Identifier: MIT-0
 // Use it as <kui-labels></kui-labels>. To change the text or the look, edit "html" and "css" below, then reload the page.
 {

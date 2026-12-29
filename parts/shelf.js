@@ -1,4 +1,4 @@
-// Horizontal scroll rows (shelves), from kindofui: https://kindofui.vercel.app/patterns/shelf
+// Horizontal scroll rows (shelves), from kindofui: https://kindofui.suryapratik.dev/patterns/shelf
 // SPDX-License-Identifier: MIT-0
 // Use it as <kui-shelf></kui-shelf>. To change the text or the look, edit "html" and "css" below, then reload the page.
 {

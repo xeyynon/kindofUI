@@ -1,4 +1,4 @@
-// Easing curves, from kindofui: https://kindofui.vercel.app/patterns/easing
+// Easing curves, from kindofui: https://kindofui.suryapratik.dev/patterns/easing
 // SPDX-License-Identifier: MIT-0
 // Use it as <kui-easing></kui-easing>. To change the text or the look, edit "html" and "css" below, then reload the page.
 {

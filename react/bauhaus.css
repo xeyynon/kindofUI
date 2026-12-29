@@ -1,4 +1,4 @@
-/* Bauhaus, from kindofui: https://kindofui.vercel.app/patterns/bauhaus
+/* Bauhaus, from kindofui: https://kindofui.suryapratik.dev/patterns/bauhaus
    SPDX-License-Identifier: MIT-0 */
 .kui-bauhaus, .kui-bauhaus *, .kui-bauhaus *::before, .kui-bauhaus *::after { box-sizing: border-box; }
 .kui-bauhaus { position: relative; overflow-wrap: break-word; font: 15px/1.55 system-ui, sans-serif; color-scheme: light; background: #f2ece0; color: #111; display: grid; grid-template-columns: repeat(4,1fr); grid-template-rows: repeat(4,1fr); font-family: "Helvetica Neue",Arial,sans-serif; min-height: 290px; }

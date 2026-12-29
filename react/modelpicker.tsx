@@ -1,4 +1,4 @@
-// Model picker, from kindofui: https://kindofui.vercel.app/patterns/modelpicker
+// Model picker, from kindofui: https://kindofui.suryapratik.dev/patterns/modelpicker
 // SPDX-License-Identifier: MIT-0
 'use client';
 import { useEffect, useId, useRef, useState } from 'react';

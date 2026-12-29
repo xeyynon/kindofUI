@@ -1,4 +1,4 @@
-// Von Restorff effect, from kindofui: https://kindofui.vercel.app/patterns/vonrestorff
+// Von Restorff effect, from kindofui: https://kindofui.suryapratik.dev/patterns/vonrestorff
 // SPDX-License-Identifier: MIT-0
 // Use it as <kui-vonrestorff></kui-vonrestorff>. To change the text or the look, edit "html" and "css" below, then reload the page.
 {

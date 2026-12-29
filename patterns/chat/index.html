@@ -9,13 +9,13 @@
 <script>addEventListener("load",function(){try{navigator.serviceWorker.register("/sw.js").catch(function(){})}catch(e){}})</script>
 <title>Conversational UI: live demo, when to use it and code | kindofui</title>
 <meta name="description" content="Users chat to complete tasks, with quick-reply buttons for common answers.">
-<link rel="canonical" href="https://kindofui.vercel.app/patterns/chat">
+<link rel="canonical" href="https://kindofui.suryapratik.dev/patterns/chat">
 <meta property="og:type" content="article">
 <meta property="og:site_name" content="kindofui">
 <meta property="og:title" content="Conversational UI: live demo, when to use it and code | kindofui">
 <meta property="og:description" content="Users chat to complete tasks, with quick-reply buttons for common answers.">
-<meta property="og:url" content="https://kindofui.vercel.app/patterns/chat">
-<meta property="og:image" content="https://kindofui.vercel.app/docs/og.png">
+<meta property="og:url" content="https://kindofui.suryapratik.dev/patterns/chat">
+<meta property="og:image" content="https://kindofui.suryapratik.dev/docs/og.png">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" type="image/png" href="/patterns/icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -417,7 +417,7 @@ stateMenu(document.querySelector('.s-chat'), states);
 </details>
 </div>
 <div data-k-fw="React" hidden>
-<div class="k-code"><div class="k-ch"><h3>Install</h3><button type="button" class="k-btn" data-k-copy aria-label="Copy Install">Copy</button></div><pre tabindex="0" role="region" aria-label="Install" class="k-wrap"><code>npx shadcn add https://kindofui.vercel.app/r/react-chat.json</code></pre></div>
+<div class="k-code"><div class="k-ch"><h3>Install</h3><button type="button" class="k-btn" data-k-copy aria-label="Copy Install">Copy</button></div><pre tabindex="0" role="region" aria-label="Install" class="k-wrap"><code>npx shadcn add https://kindofui.suryapratik.dev/r/react-chat.json</code></pre></div>
 <p>Run the command in the folder of your project. It adds two files to src/kindofui/react: chat.tsx and chat.css.</p>
 <div class="k-code"><div class="k-ch"><h3>Example</h3><button type="button" class="k-btn" data-k-copy aria-label="Copy Example">Copy</button></div><pre tabindex="0" role="region" aria-label="Example"><code>import { useState } from 'react';
 import { Chat } from './kindofui/react/chat';
@@ -440,7 +440,7 @@ export default function App() {
 
   return &lt;Chat title=&quot;Support assistant&quot; names={{ me: 'You', other: 'Assistant' }} messages={messages} onSend={send} quickReplies={messages.length === start.length ? ['Track package', 'Change address'] : []} /&gt;;
 }</code></pre></div>
-<div class="k-code"><div class="k-ch"><h3>chat.tsx</h3><button type="button" class="k-btn" data-k-copy aria-label="Copy chat.tsx">Copy</button></div><pre tabindex="0" role="region" aria-label="chat.tsx"><code>// Conversational UI, from kindofui: https://kindofui.vercel.app/patterns/chat
+<div class="k-code"><div class="k-ch"><h3>chat.tsx</h3><button type="button" class="k-btn" data-k-copy aria-label="Copy chat.tsx">Copy</button></div><pre tabindex="0" role="region" aria-label="chat.tsx"><code>// Conversational UI, from kindofui: https://kindofui.suryapratik.dev/patterns/chat
 // SPDX-License-Identifier: MIT-0
 'use client';
 import { useEffect, useRef, useState } from 'react';
@@ -487,7 +487,7 @@ export function Chat({ title, messages, onSend, quickReplies = [], placeholder =
     &lt;/div&gt;
   );
 }</code></pre></div>
-<div class="k-code"><div class="k-ch"><h3>chat.css</h3><button type="button" class="k-btn" data-k-copy aria-label="Copy chat.css">Copy</button></div><pre tabindex="0" role="region" aria-label="chat.css"><code>/* Conversational UI, from kindofui: https://kindofui.vercel.app/patterns/chat
+<div class="k-code"><div class="k-ch"><h3>chat.css</h3><button type="button" class="k-btn" data-k-copy aria-label="Copy chat.css">Copy</button></div><pre tabindex="0" role="region" aria-label="chat.css"><code>/* Conversational UI, from kindofui: https://kindofui.suryapratik.dev/patterns/chat
    SPDX-License-Identifier: MIT-0 */
 .kui-chat, .kui-chat *, .kui-chat *::before, .kui-chat *::after { box-sizing: border-box; }
 .kui-chat { position: relative; overflow-wrap: break-word; font: 15px/1.55 system-ui, sans-serif; color-scheme: light; background: #fff; display: grid; grid-template-rows: auto 1fr auto; grid-template-columns: minmax(0,1fr); font-size: 12px; color: #1f2430; height: 290px; border: 1px solid #e3e6ec; border-radius: 10px; overflow: hidden; }
@@ -508,7 +508,7 @@ export function Chat({ title, messages, onSend, quickReplies = [], placeholder =
 <p>This is a React 19 component with TypeScript types. It uses only React and plain CSS. The files are yours, so you can change them.</p>
 </div>
 <div data-k-fw="Vue" hidden>
-<div class="k-code"><div class="k-ch"><h3>Install</h3><button type="button" class="k-btn" data-k-copy aria-label="Copy Install">Copy</button></div><pre tabindex="0" role="region" aria-label="Install" class="k-wrap"><code>npx shadcn add https://kindofui.vercel.app/r/chat.json</code></pre></div>
+<div class="k-code"><div class="k-ch"><h3>Install</h3><button type="button" class="k-btn" data-k-copy aria-label="Copy Install">Copy</button></div><pre tabindex="0" role="region" aria-label="Install" class="k-wrap"><code>npx shadcn add https://kindofui.suryapratik.dev/r/chat.json</code></pre></div>
 <p>Run the command in the folder of your project. It adds one file: <code>src/kindofui/chat.js</code>. <a href="/parts/chat.js" download>Or download the file.</a></p>
 <div class="k-code"><div class="k-ch"><h3>Use in Vue</h3><button type="button" class="k-btn" data-k-copy aria-label="Copy Use in Vue">Copy</button></div><pre tabindex="0" role="region" aria-label="Use in Vue" class="k-wrap"><code>&lt;script setup&gt;
 import './kindofui/chat.js';

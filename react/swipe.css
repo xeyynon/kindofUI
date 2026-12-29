@@ -1,4 +1,4 @@
-/* Gesture-based UI, from kindofui: https://kindofui.vercel.app/patterns/swipe
+/* Gesture-based UI, from kindofui: https://kindofui.suryapratik.dev/patterns/swipe
    SPDX-License-Identifier: MIT-0 */
 .kui-swipe { --body: "Figtree",system-ui,sans-serif; --mono: "JetBrains Mono",ui-monospace,monospace; --accent: #3557e0; position: relative; font: 15px/1.55 system-ui, sans-serif; color: #1f2430; color-scheme: light; overflow-wrap: anywhere; display: grid; place-items: center; gap: 12px; }
 /* fonts used (all on Google Fonts): Figtree, JetBrains Mono */

@@ -1,4 +1,4 @@
-// Limits and AI errors, from kindofui: https://kindofui.vercel.app/patterns/ailimits
+// Limits and AI errors, from kindofui: https://kindofui.suryapratik.dev/patterns/ailimits
 // SPDX-License-Identifier: MIT-0
 // Use it as <kui-ailimits></kui-ailimits>. To change the text or the look, edit "html" and "css" below, then reload the page.
 {

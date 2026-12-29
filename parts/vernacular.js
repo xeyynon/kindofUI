@@ -1,4 +1,4 @@
-// Vernacular web, from kindofui: https://kindofui.vercel.app/patterns/vernacular
+// Vernacular web, from kindofui: https://kindofui.suryapratik.dev/patterns/vernacular
 // SPDX-License-Identifier: MIT-0
 // Use it as <kui-vernacular></kui-vernacular>. To change the text or the look, edit "html" and "css" below, then reload the page.
 {

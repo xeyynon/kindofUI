@@ -1,4 +1,4 @@
-// Prompt box, from kindofui: https://kindofui.vercel.app/patterns/promptbox
+// Prompt box, from kindofui: https://kindofui.suryapratik.dev/patterns/promptbox
 // SPDX-License-Identifier: MIT-0
 // Use it as <kui-promptbox></kui-promptbox>. To change the text or the look, edit "html" and "css" below, then reload the page.
 {

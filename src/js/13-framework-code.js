@@ -6,7 +6,7 @@ const FW = {
   native: 'abtest accordion actionsheet aero agentplan agentundo aiaccess aibackground aicontext aifeedback aiimage ailimits aimemory airules aischedule aishare aisteps aisure anchorpick approve aqua artdeco ascii asym aurora auth autocomplete avatar backbutton backtotop badge banner barchart bauhaus bento bottomsheet boxplot brutal bulletchart button calendar candlestick cards carousel charttable chat chathistory checkbox citations clay cmdk collab colorblind columnview comments compareanswers contextmenu cookies crumbs cutlist darkui dashboard datatable datepicker debounce delayspin disclosure dock doublesubmit dropdown duotone editbranch editorial eink empty emptyreason errors errsummary estimate fab facets fatfooter fileupload flat fluent focusafter forecast formlayout frutiger fullscreen funnel gallery gantt glass goalgradient grain grid12 hamburger handover heatmap hero histogram holographic holygrail hovercard hud ia image infinite inlineedit inlinestatus ios jakob journey kinetic labels lastknown lazyload linechart link liquidglass list listbuilder listdetail loaders masonry material mediaplayer mega memphis micro miller minimal missingvalue modal modelpicker monochrome navrail neobrutal neon neu notifications numstep onepage optimistic organic parallax password persona piechart pixel postel pricing promptbox pullquote pulltorefresh radio rangeslider ratings reducedmotion regenerate reserve retro scatter scrim scrolly searchfirst select settings shelf sidebar sidedoc skeleton skeuo slopechart smallbase smallmultiples sparkline spatial splash split splitbtn splitter stackedbar staledata stepper stickynav streaming suggestedit suggestions swipe swiss switch tabbar tabletotal tabs tagchip taginput textarea textinput threed timelimit timeline timepicker toc toolbar toolcall tooltip tour transitions treemap treeview twoaxes validation vaporwave vernacular voice waterfall wheelpick zerobase'.split(' '),
   tag: id => 'kui-' + id,
   target: id => 'src/kindofui/' + id + '.js',
-  command: id => 'npx shadcn add https://kindofui.vercel.app/r/' + id + '.json',
+  command: id => 'npx shadcn add https://kindofui.suryapratik.dev/r/' + id + '.json',
   use: {
     React: id => `import './kindofui/${id}.js';\n\nexport default function App() {\n  return <kui-${id} />;\n}`,
     Vue: id => `<script setup>\nimport './kindofui/${id}.js';\n<\/script>\n\n<template>\n  <component is="kui-${id}" />\n</template>`
@@ -21,7 +21,7 @@ const FW = {
     where: id => `Run the command in the folder of your project. It adds two files to src/kindofui/react: ${id}.tsx and ${id}.css.`,
     note: 'This is a React 19 component with TypeScript types. It uses only React and plain CSS. The files are yours, so you can change them.',
     wait: 'The code loads…',
-    fail: id => 'The code did not load. Try again, or read it on https://kindofui.vercel.app/patterns/' + id,
+    fail: id => 'The code did not load. Try again, or read it on https://kindofui.suryapratik.dev/patterns/' + id,
     /* a card without one says so, and what it offers in its place */
     none(id) {
       const why = { kanban: 'The demo drags with a library, and our React components use only React.', dragdrop: 'The demo drags with a library, and our React components use only React.', bubblemenu: 'The demo changes text on the page by itself. In a React app, a text editor package does that.' }[id];

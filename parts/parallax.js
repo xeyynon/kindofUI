@@ -1,4 +1,4 @@
-// Parallax scrolling, from kindofui: https://kindofui.vercel.app/patterns/parallax
+// Parallax scrolling, from kindofui: https://kindofui.suryapratik.dev/patterns/parallax
 // SPDX-License-Identifier: MIT-0
 // Use it as <kui-parallax></kui-parallax>. To change the text or the look, edit "html" and "css" below, then reload the page.
 {

@@ -9,13 +9,13 @@
 <script>addEventListener("load",function(){try{navigator.serviceWorker.register("/sw.js").catch(function(){})}catch(e){}})</script>
 <title>Brutalism: live demo, when to use it and code | kindofui</title>
 <meta name="description" content="Raw, default-browser look: system serif fonts, blue underlined links, plain tables, no polish on purpose.">
-<link rel="canonical" href="https://kindofui.vercel.app/patterns/brutal">
+<link rel="canonical" href="https://kindofui.suryapratik.dev/patterns/brutal">
 <meta property="og:type" content="article">
 <meta property="og:site_name" content="kindofui">
 <meta property="og:title" content="Brutalism: live demo, when to use it and code | kindofui">
 <meta property="og:description" content="Raw, default-browser look: system serif fonts, blue underlined links, plain tables, no polish on purpose.">
-<meta property="og:url" content="https://kindofui.vercel.app/patterns/brutal">
-<meta property="og:image" content="https://kindofui.vercel.app/docs/og.png">
+<meta property="og:url" content="https://kindofui.suryapratik.dev/patterns/brutal">
+<meta property="og:image" content="https://kindofui.suryapratik.dev/docs/og.png">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" type="image/png" href="/patterns/icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -238,7 +238,7 @@ Use the kindofui reference code below for the look and behaviour. Adapt it to my
 });</code></pre></div>
 </div>
 <div data-k-fw="React" hidden>
-<div class="k-code"><div class="k-ch"><h3>Install</h3><button type="button" class="k-btn" data-k-copy aria-label="Copy Install">Copy</button></div><pre tabindex="0" role="region" aria-label="Install" class="k-wrap"><code>npx shadcn add https://kindofui.vercel.app/r/react-brutal.json</code></pre></div>
+<div class="k-code"><div class="k-ch"><h3>Install</h3><button type="button" class="k-btn" data-k-copy aria-label="Copy Install">Copy</button></div><pre tabindex="0" role="region" aria-label="Install" class="k-wrap"><code>npx shadcn add https://kindofui.suryapratik.dev/r/react-brutal.json</code></pre></div>
 <p>Run the command in the folder of your project. It adds two files to src/kindofui/react: brutal.tsx and brutal.css.</p>
 <div class="k-code"><div class="k-ch"><h3>Example</h3><button type="button" class="k-btn" data-k-copy aria-label="Copy Example">Copy</button></div><pre tabindex="0" role="region" aria-label="Example"><code>import { RawPage } from './kindofui/react/brutal';
 
@@ -254,7 +254,7 @@ export default function App() {
     &lt;/RawPage&gt;
   );
 }</code></pre></div>
-<div class="k-code"><div class="k-ch"><h3>brutal.tsx</h3><button type="button" class="k-btn" data-k-copy aria-label="Copy brutal.tsx">Copy</button></div><pre tabindex="0" role="region" aria-label="brutal.tsx"><code>// Brutalism, from kindofui: https://kindofui.vercel.app/patterns/brutal
+<div class="k-code"><div class="k-ch"><h3>brutal.tsx</h3><button type="button" class="k-btn" data-k-copy aria-label="Copy brutal.tsx">Copy</button></div><pre tabindex="0" role="region" aria-label="brutal.tsx"><code>// Brutalism, from kindofui: https://kindofui.suryapratik.dev/patterns/brutal
 // SPDX-License-Identifier: MIT-0
 'use client';
 import { Fragment } from 'react';
@@ -284,7 +284,7 @@ export function RawPage({ title, titleAs: Title = 'h2', links = [], linksLabel =
     &lt;/section&gt;
   );
 }</code></pre></div>
-<div class="k-code"><div class="k-ch"><h3>brutal.css</h3><button type="button" class="k-btn" data-k-copy aria-label="Copy brutal.css">Copy</button></div><pre tabindex="0" role="region" aria-label="brutal.css"><code>/* Brutalism, from kindofui: https://kindofui.vercel.app/patterns/brutal
+<div class="k-code"><div class="k-ch"><h3>brutal.css</h3><button type="button" class="k-btn" data-k-copy aria-label="Copy brutal.css">Copy</button></div><pre tabindex="0" role="region" aria-label="brutal.css"><code>/* Brutalism, from kindofui: https://kindofui.suryapratik.dev/patterns/brutal
    SPDX-License-Identifier: MIT-0 */
 .kui-brutal, .kui-brutal *, .kui-brutal *::before, .kui-brutal *::after { box-sizing: border-box; }
 .kui-brutal { position: relative; overflow-wrap: break-word; font: 15px/1.55 system-ui, sans-serif; color-scheme: light; background: #fff; color: #000; font-family: &quot;Times New Roman&quot;,Times,serif; padding: 14px 16px; font-size: 14px; overflow: auto; min-height: 290px; }

@@ -1,4 +1,4 @@
-// Frutiger Aero, from kindofui: https://kindofui.vercel.app/patterns/frutiger
+// Frutiger Aero, from kindofui: https://kindofui.suryapratik.dev/patterns/frutiger
 // SPDX-License-Identifier: MIT-0
 // Use it as <kui-frutiger></kui-frutiger>. To change the text or the look, edit "html" and "css" below, then reload the page.
 {

@@ -1,4 +1,4 @@
-// Fluent (Windows style), from kindofui: https://kindofui.vercel.app/patterns/fluent
+// Fluent (Windows style), from kindofui: https://kindofui.suryapratik.dev/patterns/fluent
 // SPDX-License-Identifier: MIT-0
 'use client';
 import { useState } from 'react';
