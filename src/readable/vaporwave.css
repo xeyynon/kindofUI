@@ -1,0 +1,3 @@
+/* The two shadows get darker and close around the letters. The small line stands on a dark strip. */
+.s-vap h4 { text-shadow: 3px 3px 0 #0b6f9c, -2px -2px 0 #b3208a, 2px -2px 0 #b3208a, -2px 2px 0 #0b6f9c; }
+.s-vap .sub { bottom: -1px; padding: 8px 0; background: #1a0933; text-shadow: none; }

@@ -1,0 +1,235 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script>try{var kt=localStorage.getItem("kui-theme");if(kt==="light"||kt==="dark")document.documentElement.setAttribute("data-theme",kt)}catch(e){}</script>
+<script>window.va=window.va||function(){(window.vaq=window.vaq||[]).push(arguments)};</script>
+<script defer src="/_vercel/insights/script.js"></script>
+<script>addEventListener("load",function(){try{navigator.serviceWorker.register("/sw.js").catch(function(){})}catch(e){}})</script>
+<title>What is the row of icons at the bottom of an app called? | kindofui</title>
+<meta name="description" content="It is called a tab bar. People also say bottom navigation. See a live demo, and how to tell it from things that look alike.">
+<link rel="canonical" href="https://kindofui.suryapratik.dev/called/icons-at-the-bottom-of-an-app">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="kindofui">
+<meta property="og:title" content="What is the row of icons at the bottom of an app called? | kindofui">
+<meta property="og:description" content="It is called a tab bar. People also say bottom navigation. See a live demo, and how to tell it from things that look alike.">
+<meta property="og:url" content="https://kindofui.suryapratik.dev/called/icons-at-the-bottom-of-an-app">
+<meta property="og:image" content="https://kindofui.suryapratik.dev/share/tabbar.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="The Bottom tab bar demo on kindofui">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" type="image/png" href="/patterns/icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&amp;family=Figtree:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@400;600&amp;display=swap">
+<style>
+:root{--k-bg:#eceff3;--k-surface:#fff;--k-fg:#151821;--k-muted:#596273;--k-line:#d5dae2;--k-field:#6f7888;--k-accent:#3557e0}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--k-bg:#0e1015;--k-surface:#171a21;--k-fg:#e7e9ee;--k-muted:#9aa3b2;--k-line:#2a2f3a;--k-field:#68717f;--k-accent:#8aa2ff;color-scheme:dark}}
+:root[data-theme="dark"]{--k-bg:#0e1015;--k-surface:#171a21;--k-fg:#e7e9ee;--k-muted:#9aa3b2;--k-line:#2a2f3a;--k-field:#68717f;--k-accent:#8aa2ff;color-scheme:dark}
+body{margin:0;background:var(--k-bg);color:var(--k-fg);font:400 16px/1.6 Figtree,system-ui,sans-serif}
+.k-page{max-width:760px;margin:0 auto;padding:0 max(16px,env(safe-area-inset-right,0px)) 64px max(16px,env(safe-area-inset-left,0px))}
+.k-page.k-wide{max-width:1240px}
+.k-top{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:4px 20px;min-height:68px;border-bottom:1px solid var(--k-line);margin-bottom:32px}
+.k-brand{font:700 25px/1.2 "Bricolage Grotesque",system-ui,sans-serif;color:var(--k-fg);text-decoration:none}
+.k-top nav{display:flex;gap:20px}
+.k-top a,.k-links a{display:inline-flex;align-items:center;min-height:44px}
+.k-page a{color:var(--k-fg);text-underline-offset:3px}
+.k-top nav a{font-size:14px;font-weight:500;text-decoration:none}
+.k-page a:hover{text-decoration:underline}
+.k-page a:focus-visible,.k-btn:focus-visible,.k-code pre:focus-visible,.k-add pre:focus-visible{outline:2px solid var(--k-accent);outline-offset:2px}
+.k-sec{margin:0 0 4px;font-size:14px;color:var(--k-muted)}
+.k-page h1{margin:0 0 12px;font:700 39px/1.12 "Bricolage Grotesque",system-ui,sans-serif;letter-spacing:-.02em;overflow-wrap:anywhere}
+.k-page h2.k-h{margin:40px 0 12px;font:700 25px/1.15 "Bricolage Grotesque",system-ui,sans-serif;letter-spacing:-.01em}
+.k-lead{margin:0 0 24px;font-size:20px;line-height:1.5}
+.k-demo{border:1px solid var(--k-line);border-radius:14px;overflow:hidden;background:var(--k-surface)}
+.k-facts{margin:24px 0 0}
+.k-facts div{padding:12px 0;border-bottom:1px solid var(--k-line)}
+.k-facts dt{font-weight:600}
+.k-facts dd{margin:0;color:var(--k-muted);overflow-wrap:anywhere}
+.k-facts ul{margin:0;padding:0 0 0 20px}
+.k-facts li{margin:2px 0}
+.k-facts .k-not{margin:0 0 6px}
+.k-sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.k-code,.k-add{margin:0 0 20px}
+.k-ch{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:8px}
+.k-ch h3{margin:0;font:600 16px/1.4 Figtree,system-ui,sans-serif}
+.k-code pre,.k-add pre{margin:0;max-height:360px;overflow:auto;padding:14px;border:1px solid var(--k-line);border-radius:10px;background:var(--k-surface);color:var(--k-fg);font:13px/1.55 "JetBrains Mono",ui-monospace,monospace;tab-size:2}
+.k-code pre.k-wrap{white-space:pre-wrap;overflow-wrap:anywhere}
+.k-more summary{display:list-item;padding:10px 0;font-weight:600;cursor:pointer}
+.k-more p{margin:0 0 12px;color:var(--k-muted)}
+.k-btn{min-height:36px;padding:0 12px;border:1px solid var(--k-line);border-radius:10px;background:var(--k-surface);color:var(--k-fg);font:500 14px/1.2 Figtree,system-ui,sans-serif;cursor:pointer}
+.k-btn:hover{border-color:var(--k-field)}
+.k-pick{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin:0 0 20px;padding:0;border:0;min-width:0}
+.k-pick[hidden],[data-k-fw][hidden]{display:none}
+.k-pick legend{float:left;margin-right:4px;padding:0;color:var(--k-muted)}
+.k-pick label{position:relative}
+.k-pick input{position:absolute;opacity:0;width:1px;height:1px}
+.k-pick span{display:inline-flex;align-items:center;min-height:36px;padding:0 14px;border:1px solid var(--k-line);border-radius:10px;background:var(--k-surface);font:500 14px/1.2 Figtree,system-ui,sans-serif;cursor:pointer}
+.k-pick input:checked+span{background:var(--k-fg);border-color:var(--k-fg);color:var(--k-bg)}
+.k-pick input:focus-visible+span{outline:2px solid var(--k-accent);outline-offset:2px}
+@supports (hanging-punctuation:first){.k-pick input:focus+span{outline:2px solid var(--k-accent);outline-offset:2px}}
+[data-k-fw]>p{margin:0 0 20px}
+[data-k-fw]>p code{font:14px/1.5 "JetBrains Mono",ui-monospace,monospace;overflow-wrap:anywhere}
+.k-shot{margin:6px 0 4px}
+.k-shot>a{display:block;width:fit-content;max-width:100%}
+.k-shot>a[hidden]{display:none}
+.k-shot img{display:block;max-width:100%;height:auto;border:1px solid var(--k-line);border-radius:8px;box-sizing:border-box}
+.k-shot figcaption{margin-top:10px}
+.k-shot figcaption p{margin:0 0 4px}
+.k-shot .k-small{font-size:14px}
+.k-shot b{font-weight:600;color:var(--k-fg)}
+.k-links{list-style:none;margin:0;padding:0}
+.k-links li{border-bottom:1px solid var(--k-line);padding:4px 0 10px}
+.k-links span{display:block;font-size:14px;color:var(--k-muted)}
+.k-wide .k-links{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,340px),1fr));gap:0 32px}
+.k-keys dl{margin:0}
+.k-keys dl>div{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2fr);gap:0 20px;padding:8px 0;border-bottom:1px solid var(--k-line)}
+.k-keys dd{margin:0;color:var(--k-muted)}
+.k-keys h3{margin:20px 0 4px;font:600 16px/1.4 Figtree,system-ui,sans-serif}
+.k-keys kbd{display:inline-block;padding:0 7px;border:1px solid var(--k-line);border-radius:6px;background:var(--k-surface);font:500 14px/1.6 Figtree,system-ui,sans-serif;white-space:nowrap}
+.k-keys p{margin:12px 0 0;font-size:14px;color:var(--k-muted)}
+.k-foot{margin-top:48px;font-size:14px;color:var(--k-muted)}
+@media (max-width:640px){.k-page h1{font-size:31px}.k-lead{font-size:16px}}
+@media (max-width:430px){.k-keys dl>div{grid-template-columns:minmax(0,1fr)}}
+@media (pointer:coarse){.k-btn,.k-pick span{min-height:44px}}
+@media (forced-colors:active){.k-pick input:checked+span{forced-color-adjust:none;background:Highlight;color:HighlightText}}
+@media (prefers-reduced-motion:reduce){.k-demo *,.k-demo *::before,.k-demo *::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}}
+</style>
+</head>
+<body>
+<div class="k-page">
+<header class="k-top"><a class="k-brand" href="/">kindofui</a><nav aria-label="Site"><a href="/patterns/">All patterns</a><a href="/guides/">Guides</a><a href="https://github.com/xeyynon/kindofUI">GitHub</a></nav></header>
+<main>
+<p class="k-sec"><a href="/called/">What is this called?</a></p>
+<h1>What is the row of icons at the bottom of an app called?</h1>
+<p class="k-lead">It is called <b>a tab bar</b>. People also say bottom navigation.</p>
+<div class="k-demo" role="group" aria-label="Live demo: Bottom tab bar"><kui-tabbar></kui-tabbar></div>
+<noscript><p>The demo needs JavaScript.</p></noscript>
+<p><a href="/patterns/tabbar">Code and full advice: Bottom tab bar</a></p>
+<h2 class="k-h">How to recognise it</h2>
+<ul>
+<li>It has three to five icons, most often with a word below each one.</li>
+<li>It stays in place when the page scrolls.</li>
+<li>One icon looks different, because it shows where people are.</li>
+</ul>
+<h2 class="k-h">Looks alike, but is something else</h2>
+<ul>
+<li><a href="/patterns/dock">Dock</a>: a row of icons that start apps, on a computer.</li>
+<li><a href="/patterns/navrail">Navigation rail</a>: the same idea at the side of a wide screen.</li>
+</ul>
+<h2 class="k-h">Which one should I use?</h2>
+<ul class="k-links">
+<li><a href="/guides/tabs-or-bottom-tab-bar">Tabs or bottom tab bar?</a><span>Use tabs to change the view inside one page, and a bottom tab bar to move between the main sections of a phone app.</span></li>
+</ul>
+<p class="k-sec">Where this question comes up: <a href="https://stackoverflow.com/questions/74681374">Stack Overflow</a>.</p>
+<h2 class="k-h">More questions</h2>
+<ul class="k-links">
+<li><a href="/called/strip-with-a-message-at-the-top">What is the strip with a message at the top of a page called?</a><span>Banner</span></li>
+<li><a href="/called/button-that-shows-more-fields">What is the small arrow that opens more fields called?</a><span>Disclosure</span></li>
+<li><a href="/called/grey-boxes-while-a-page-loads">What are the grey boxes called that show while a page loads?</a><span>Skeleton</span></li>
+<li><a href="/called/three-lines-that-open-a-menu">What are the three lines that open a menu called?</a><span>Hamburger menu</span></li>
+</ul>
+</main>
+<footer class="k-foot"><a href="/called/">All questions</a></footer>
+</div>
+<script>
+// Bottom tab bar, from kindofui: https://kindofui.suryapratik.dev/patterns/tabbar
+// SPDX-License-Identifier: MIT-0
+// Use it as <kui-tabbar></kui-tabbar>. To change the text or the look, edit "html" and "css" below, then reload the page.
+{
+const html = `
+<div class="stage s-tabbar center">
+    <div class="phone" data-tabs="">
+      <div class="scr" data-panel="home"><h5 role="none">Home</h5><div style="height:90px;border-radius:8px;background:linear-gradient(135deg,#f58529,#dd2a7b,#8134af)"></div><div class="ln" style="width:70%"></div></div>
+      <div class="scr" data-panel="search" hidden=""><h5 role="none">Search</h5><div style="border:1px solid #ddd;border-radius:8px;padding:6px;color:#999">Search</div><div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:3px"><div style="aspect-ratio:1;background:#fbcfe8"></div><div style="aspect-ratio:1;background:#bfdbfe"></div><div style="aspect-ratio:1;background:#bbf7d0"></div><div style="aspect-ratio:1;background:#fde68a"></div><div style="aspect-ratio:1;background:#ddd6fe"></div><div style="aspect-ratio:1;background:#fecaca"></div></div></div>
+      <div class="scr" data-panel="add" hidden=""><h5 role="none">New post</h5><div style="height:110px;border:2px dashed #ccc;border-radius:8px;display:grid;place-items:center;color:#999">Add photo</div></div>
+      <div class="scr" data-panel="likes" hidden=""><h5 role="none">Activity</h5><span>Priya liked your photo</span><span>Arjun followed you</span></div>
+      <div class="scr" data-panel="me" hidden=""><h5 role="none">Profile</h5><div style="width:50px;height:50px;border-radius:50%;background:#ddd"></div><span>128 posts · 2.4k followers</span></div>
+      <div class="tb">
+        <button class="on" data-tab="home" aria-current="true"><span>⌂</span>Home</button><button data-tab="search" aria-current="false"><span>⌕</span>Search</button><button data-tab="add" aria-current="false"><span>＋</span>Post</button><button data-tab="likes" aria-current="false"><span>♡</span>Activity</button><button data-tab="me" aria-current="false"><span>◯</span>Profile</button>
+      </div>
+    </div>
+  </div>
+`;
+
+const css = `
+:host { display: block; }
+:host([hidden]) { display: none; }
+:host { --display: "Bricolage Grotesque",system-ui,sans-serif; }
+/* fonts used (all on Google Fonts): Bricolage Grotesque */
+/* the tag styles of your page do not change this demo */
+.s-tabbar :where(button, h5) { all: revert; }
+/* base styles the site gives every demo (scoped to this demo) */
+.s-tabbar, .s-tabbar *, .s-tabbar *::before, .s-tabbar *::after { box-sizing: border-box; }
+.s-tabbar { position: relative; height: 290px; border-bottom: 1px solid transparent; overflow: hidden auto; overflow-wrap: break-word; font: 15px/1.55 system-ui, sans-serif; color: #1f2430; color-scheme: light; }
+.s-tabbar button { font: inherit; cursor: pointer; }
+[hidden] { display: none !important; }
+.center { display: grid; place-items: center; }
+.phone { width: 172px; height: 262px; border-radius: 26px; border: 6px solid #1b1d22; background: #fff; position: relative; overflow: hidden; color: #1b1d22; font-size: 11px; }
+.ln { height: 6px; border-radius: 3px; background: #d6dbe4; }
+.s-tabbar { background: #e9ecf1; }
+.s-tabbar .scr { padding: 10px; display: grid; gap: 8px; }
+.s-tabbar .scr h5 { margin: 0; font: 700 15px var(--display); }
+.s-tabbar .tb { position: absolute; bottom: 0; left: 0; right: 0; display: flex; flex-wrap: wrap; border-top: 1px solid #e5e7eb; background: #fff; padding: 5px 0 7px; }
+.s-tabbar .tb button { flex: 1; min-width: min-content; padding: 0 1px; border: 0; background: none; display: grid; justify-items: center; gap: 1px; font-size: 9px; color: #6b7280; }
+.s-tabbar .tb button span { font-size: 16px; line-height: 1; }
+.s-tabbar .tb button.on { color: #dd2c69; }
+.s-tabbar .tb button:focus-visible { outline: 2px solid #3557e0; outline-offset: -2px; }
+
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}}
+`;
+
+// The script of the pattern, the same as on its page. Here, "document" is only this copy.
+function start(document) {
+document.querySelectorAll('.s-tabbar:not([data-started])').forEach(demo => {
+  demo.dataset.started = '';
+  const $ = (s, r = demo) => r.querySelector(s), $$ = (s, r = demo) => [...r.querySelectorAll(s)];
+
+  /* generic tabs: a click shows the panel. A group whose markup has role="tablist" also gets the W3C APG keyboard:
+     one Tab stop on the selected tab, Left and Right Arrow wrap, Home and End, and a tab opens its panel as soon as it gets focus */
+  $$('[data-tabs]').forEach(g=>{
+    const tabs=$$('[data-tab]',g),aria=!!$('[role=tablist]',g);
+    const pick=(b,focus)=>{
+      tabs.forEach(x=>{const on=x===b;x.classList.toggle('on',on);if(aria){x.setAttribute('aria-selected',on);x.tabIndex=on?0:-1}else for(const a of['aria-pressed','aria-current'])if(x.hasAttribute(a))x.setAttribute(a,on)});
+      $$('[data-panel]',g).forEach(p=>p.hidden=p.dataset.panel!==b.dataset.tab);
+      if(focus)b.focus();
+    };
+    tabs.forEach(b=>b.addEventListener('click',()=>pick(b)));
+    if(aria)g.addEventListener('keydown',e=>{
+      const i=tabs.indexOf(e.target),n=tabs.length;if(i<0)return;
+      const d=getComputedStyle(g).direction==='rtl'?n-1:1,j={ArrowRight:(i+d)%n,ArrowLeft:(i+n-d)%n,Home:0,End:n-1}[e.key];
+      if(j===undefined)return;e.preventDefault();pick(tabs[j],true);
+    });
+  });
+});
+}
+
+// What the script gets. All of it stops when "signal" stops.
+function own(root, signal) {
+  return [
+    {
+      querySelectorAll: s => root.querySelectorAll(s)
+    }
+  ];
+}
+
+class KuiTabbar extends (globalThis.HTMLElement || class {}) {
+  #life = null;
+  connectedCallback() {
+    if (this.#life) return;   // it was only moved
+    const root = this.shadowRoot || this.attachShadow({ mode: 'open' }), { signal } = this.#life = new AbortController();
+    root.innerHTML = '<style>' + css + '</style>' + html;
+    start(...own(root, signal));
+  }
+  disconnectedCallback() {
+    queueMicrotask(() => { if (!this.isConnected && this.#life) { this.#life.abort(); this.#life = null; } });
+  }
+}
+if (globalThis.customElements && !customElements.get('kui-tabbar')) customElements.define('kui-tabbar', KuiTabbar);
+}
+
+</script>
+</body>
+</html>

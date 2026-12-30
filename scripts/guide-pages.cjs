@@ -119,6 +119,7 @@ ${G.groups.map((g, i) => `<h2 class="k-h" id="group-${i + 1}">${esc(g.name)}</h2
 <ul class="k-links">
 ${data.decisions.map(d => `<li><a href="/?tool=which&amp;guide=${d.id}">${esc(d.title)}</a><span>First question: ${esc(d.start.question)}</span></li>`).join('\n')}
 </ul>
+<p>Do you see something and not know its name? Look in <a href="/called/">What is this called?</a></p>
 </main>
 </div>
 </body>
@@ -131,4 +132,4 @@ ${data.decisions.map(d => `<li><a href="/?tool=which&amp;guide=${d.id}">${esc(d.
 const markdown = P => { const G = load(P), title = id => P.find(p => p.id === id).title;
   return `\n# Two patterns compared\n\n` + G.all.map(x => `## ${x.t}\n\n${x.say}\n\n${[x.A, x.B].map((a, k) => `- **${x.heads[k]}:** ${a.map(s => s.replace(/\.$/, '')).join('; ')}. See [${title([x.a, x.b][k])}](${[x.a, x.b][k]}.md).${x.cost ? ` The cost of ${x.u[1 - k]} here: ${x.cost[k]}` : ''}`).join('\n')}\n- **When neither fits:** ${x.or.map(([w, id]) => `${w}: [${title(id)}](${id}.md)`).join('; ')}.\n- **Both demos:** ${SITE}/guides/${x.id}\n`).join('\n'); };
 
-module.exports = { load, pages, markdown };
+module.exports = { CALM, load, pages, markdown };

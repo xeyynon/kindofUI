@@ -3,6 +3,7 @@
 //   node scripts/style-contrast.cjs                  measure all styles and write the data file
 //   node scripts/style-contrast.cjs --check          measure again and compare; exit 1 if the data file is out of date
 //   node scripts/style-contrast.cjs --only glass,neu only these styles; prints every text, writes nothing
+//   A style with a file in src/readable/ is measured a second time with the switch "More readable" on, also at 320 px. Then no text may be under its rule.
 //   node scripts/style-contrast.cjs --proof          plain colors, a gradient, a blur and a see-through text with a known answer; exit 1 if one is wrong
 // Run it after scripts/pattern-pages.cjs, because it opens those pages. If the data file changed, build again.
 // Needs Playwright with Chromium, as scripts/agent-files.cjs does: PLAYWRIGHT_DIR and CHROMIUM_PATH. The picture files are read by the browser itself.
@@ -31,6 +32,10 @@ const { serve, launch } = require('./keys/run.cjs');
 const ROOT = path.join(__dirname, '..'), DATA = path.join(ROOT, 'src/data/kui-contrast.html'), RE = /id="kui-contrast">([\s\S]*?)<\/script>/;
 const WIDTHS = [1280, 390], SCHEMES = ['light', 'dark'], SCALE = 4, EDGE = 1.5, SHARE = .1;
 const codeHash = p => crypto.createHash('sha256').update(p.code.html + '\n' + p.code.css + '\n' + p.code.js).digest('hex').slice(0, 10);
+
+/* the extra CSS of the switch "More readable", for each style that has it, and the mark of the code that was measured with it */
+const RD = path.join(ROOT, 'src/readable'), READABLE = Object.fromEntries(fs.readdirSync(RD).filter(f => f.endsWith('.css') && f !== 'switch.css').map(f => [f.slice(0, -4), fs.readFileSync(path.join(RD, f), 'utf8').replace(/\r\n/g, '\n').trimEnd()]));
+const readHash = p => crypto.createHash('sha256').update(codeHash(p) + READABLE[p.id]).digest('hex').slice(0, 10);
 
 /* in the page: one box for each letter that people can see, with its word group and its rule */
 function letters(root) {
@@ -113,16 +118,21 @@ async function main() {
   const arg = n => { const i = process.argv.indexOf(n); return i < 0 ? null : process.argv[i + 1]; }, only = arg('--only'), check = process.argv.includes('--check');
   const b = await launch(), lab = await (await b.newContext()).newPage();
   if (process.argv.includes('--proof')) { const n = await proof(b, lab); await b.close(); return n ? 1 : 0; }
-  const P = JSON.parse(fs.readFileSync(path.join(ROOT, 'patterns.json'), 'utf8')).patterns.filter(p => p.section === 'styles'), mine = only ? P.filter(p => only.split(',').includes(p.id)) : P, srv = await serve(ROOT), origin = 'http://127.0.0.1:' + srv.address().port, got = {}, font = [];
-  for (const w of WIDTHS) for (const s of SCHEMES) { const c = await newPage(b, w, s);
-    for (const p of mine) { const page = await c.newPage(); await page.clock.install(); await page.goto(`${origin}/patterns/${p.id}/`); await page.clock.runFor(1500); await page.evaluate(() => document.fonts.ready); if (!await page.evaluate(() => [...document.fonts].some(f => f.status === 'loaded')) && !font.includes(p.id)) font.push(p.id);
-      const r = await measure(page, lab, '.k-demo .stage'); (got[p.id] = got[p.id] || []).push(...r); if (only) sum(r).forEach(x => console.log(`${p.id} ${w} ${s} ${x.v.toFixed(2)} (${x.rule})${x.ok ? '' : ' UNDER'} "${x.text}" at "${x.ch}"`)); await page.close(); }
+  const P = JSON.parse(fs.readFileSync(path.join(ROOT, 'patterns.json'), 'utf8')).patterns.filter(p => p.section === 'styles'), mine = only ? P.filter(p => only.split(',').includes(p.id)) : P, srv = await serve(ROOT), origin = 'http://127.0.0.1:' + srv.address().port, got = {}, on = {}, font = [];
+  for (const w of [...WIDTHS, 320]) for (const s of SCHEMES) { const c = await newPage(b, w, s);
+    for (const p of mine) { if (!WIDTHS.includes(w) && !READABLE[p.id]) continue; const page = await c.newPage(); await page.clock.install(); await page.goto(`${origin}/patterns/${p.id}/`); await page.clock.runFor(1500); await page.evaluate(() => document.fonts.ready); if (!await page.evaluate(() => [...document.fonts].some(f => f.status === 'loaded')) && !font.includes(p.id)) font.push(p.id);
+      const say = (r, t = '') => { if (only) sum(r).forEach(x => console.log(`${p.id}${t} ${w} ${s} ${x.v.toFixed(2)} (${x.rule})${x.ok ? '' : ' UNDER'} "${x.text}" at "${x.ch}"`)); };
+      if (WIDTHS.includes(w)) { const r = await measure(page, lab, '.k-demo .stage'); (got[p.id] = got[p.id] || []).push(...r); say(r); }
+      if (READABLE[p.id]) { await page.getByRole('switch', { name: 'More readable' }).check(); await page.mouse.move(0, 0); const r = await measure(page, lab, '.k-demo .stage'); (on[p.id] = on[p.id] || []).push(...r); say(r, ' more readable'); }
+      await page.close(); }
     await c.close(); }
   const browser = `Chromium ${b.version().split('.')[0]} on ${{ win32: 'Windows', darwin: 'macOS', linux: 'Linux' }[process.platform] || process.platform}`; await b.close(); srv.close();
   if (font.length) console.log('No web font came for: ' + font.join(', ') + '. The numbers can differ a little.');
   const cards = {}, none = [];
   for (const p of mine) { const all = sum(got[p.id]); if (!all.length) { none.push(p.id); continue; } const low = all[0]; cards[p.id] = { code: codeHash(p), low: low.ratio, rule: low.rule, text: low.text, under: all.filter(x => !x.ok).map(x => ({ text: x.text, ratio: x.ratio, rule: x.rule, ...(x.best >= x.rule ? { moves: true } : {}) })) };
     console.log(`${p.id}: ${low.ratio} (rule ${low.rule})${cards[p.id].under.length ? ' UNDER: ' + cards[p.id].under.map(x => `"${x.text}" ${x.ratio}/${x.rule}${x.moves ? ' moves' : ''}`).join(', ') : ''}`); }
+  const weak = mine.filter(p => { if (!READABLE[p.id]) return false; const all = sum(on[p.id] || []), r = all[0]; if (!r) return true; if (cards[p.id]) cards[p.id].readable = { code: readHash(p), low: r.ratio, rule: r.rule }; console.log(`${p.id}, more readable: ${r.ratio} (rule ${r.rule})`); return all.some(x => !x.ok); }).map(p => p.id);
+  if (weak.length) { console.error('With "More readable" on, a text is under its rule in: ' + weak.join(', ')); return 1; }
   if (none.length) { console.error('No text was measured in: ' + none.join(', ')); return 1; }
   console.log(`${mine.length} styles, ${mine.filter(p => !cards[p.id].under.length).length} at or over the rule. ${browser}.`); if (only) return 0;
   const old = fs.existsSync(DATA) ? JSON.parse(RE.exec(fs.readFileSync(DATA, 'utf8'))[1]) : {};
@@ -131,5 +141,5 @@ async function main() {
   const d = new Date(), date = `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
   fs.writeFileSync(DATA, `<script type="application/json" id="kui-contrast">${JSON.stringify({ browser, date, widths: WIDTHS, cards }).replace(/</g, '\\u003c')}</script>\r\n`); console.log('Wrote src/data/kui-contrast.html. Build again.'); return 0;
 }
-module.exports = { codeHash, RE };
+module.exports = { codeHash, RE, READABLE, readHash, measure, sum, newPage };
 if (require.main === module) main().then(c => process.exit(c), e => { console.error(e); process.exit(1); });

@@ -2,6 +2,7 @@
 // Writes one HTML page per pattern, so each pattern has its own address, title and description:
 //   patterns/<id>/index.html, patterns/index.html (the list), patterns/icon.png, patterns/break-it.js, patterns/widths.js, patterns/guide-demos.js, patterns/offline.json, sitemap.xml, robots.txt,
 //   names/index.html (names without a demo, from src/js/25-names-list.js),
+//   called/ (the pages "What is this called?", made by scripts/called-pages.cjs from src/called/),
 //   guides/ (the comparison pages, made by scripts/guide-pages.cjs from src/guides/),
 //   and the pattern list in README.md between the two pattern-list comments.
 // Everything comes from patterns.json (made by scripts/agent-files.cjs), and each page runs the same code that visitors copy.
@@ -110,8 +111,11 @@ body{margin:0;background:var(--k-bg);color:var(--k-fg);font:400 16px/1.6 Figtree
 @media (forced-colors:active){.k-pick input:checked+span{forced-color-adjust:none;background:Highlight;color:HighlightText}}
 @media (prefers-reduced-motion:reduce){.k-demo *,.k-demo *::before,.k-demo *::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}}`;
 
-/* the picture that an app shows for a link: the demo of the pattern (scripts/share-pictures.cjs), or the logo */
-const picture = url => { const id = (url.match(/\/patterns\/([a-z0-9]+)$/) || [])[1], p = id && P.find(p => p.id === id); return p && fs.existsSync(path.join(__dirname, '..', 'share', id + '.jpg')) ? [`share/${id}.jpg`, `The ${p.title} demo on kindofui`] : ['docs/og.png', 'kindofui, the interactive UI/UX reference library']; };
+const CALLED_LIST = require('../src/called/questions.js');
+/* the picture that an app shows for a link: the demo of the pattern, both demos of a guide (scripts/share-pictures.cjs), or the logo */
+const picture = (url, title) => { const [, dir, name] = url.match(/\/(patterns|guides|called)\/([a-z0-9-]+)$/) || [], c = dir === 'called' && CALLED_LIST.find(x => x.s === name), file = dir === 'guides' ? 'guide-' + name : c ? c.id : name, p = dir !== 'guides' && P.find(p => p.id === file);
+  if (!name || !fs.existsSync(path.join(__dirname, '..', 'share', file + '.jpg'))) return ['docs/og.png', 'kindofui, the interactive UI/UX reference library'];
+  return [`share/${file}.jpg`, p ? `The ${p.title} demo on kindofui` : `${title.split('?')[0]}? Both demos side by side on kindofui`]; };
 const head = (title, desc, url, css) => `<!doctype html>
 <html lang="en">
 <head>
@@ -129,10 +133,10 @@ const head = (title, desc, url, css) => `<!doctype html>
 <meta property="og:title" content="${esc(title)}">
 <meta property="og:description" content="${esc(desc)}">
 <meta property="og:url" content="${url}">
-<meta property="og:image" content="${SITE}/${picture(url)[0]}">
+<meta property="og:image" content="${SITE}/${picture(url, title)[0]}">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="${esc(picture(url)[1])}">
+<meta property="og:image:alt" content="${esc(picture(url, title)[1])}">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" type="image/png" href="/patterns/icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -230,6 +234,15 @@ ${cut('js/31-scroll-keys.js').split('\n/* the "Break it" frame')[0]}
 window.kuiRolls = rollKeys([st]);
 })();`;
 
+/* "More readable": src/readable/<id>.css holds a few lines for a style with text under the contrast rule. They are not in the normal code: the switch under the demo turns them on, and the page shows them
+   in a code box of their own. The number comes from the measured data. Without a measurement of the present code, the line has no number */
+const CON = require('./style-contrast.cjs'), CARDS = JSON.parse(CON.RE.exec(cut('data/kui-contrast.html'))[1]).cards, READABLE = CON.READABLE;
+Object.keys(READABLE).forEach(id => { if (!P.some(p => p.id === id)) throw new Error('src/readable: no pattern with the name ' + id); });
+if ((/READ_IDS = '([^']*)'/.exec(cut('js/25-pair-links.js')) || ['', ''])[1].split(' ').sort().join() !== Object.keys(READABLE).sort().join()) throw new Error('READ_IDS in src/js/25-pair-links.js does not match the files in src/readable/');
+const readMeasured = p => { const r = (CARDS[p.id] || {}).readable; return r && r.code === CON.readHash(p) ? r : null; };
+const readCss = p => `<style>\n${SCSS.filter(l => /^\.state-menu[ {[](?!select|b\{)/.test(l)).join('\n')}\n${cut('readable/switch.css')}\n</style>\n<style id="k-rd-css" media="not all">\n${READABLE[p.id]}\n</style>\n`;
+const readJs = p => { const r = readMeasured(p); return `<script>\n(() => {\nconst ON = ${JSON.stringify(`All text in this demo now passes the contrast rule.${r ? ` The lowest is ${r.low} to 1.` : ''} To copy it, open “Add the readable text” under Code, HTML.`)};\n${cut('readable/switch.js')}\n})();\n</script>\n`; };
+
 /* "At three widths": the demo in frames of 320, 768 and 1280 px, on the pages of the layouts, the navigation patterns and the patterns of src/widths/more.json, which gives a reason for each.
    src/widths/<id>.css has the layouts for each screen size. The frames use it, and the page shows it as a code box. The section stays hidden without JavaScript, and its script is a file of its own (patterns/widths.js) */
 const NARROW = t => t.replace(/\/\*[\s\S]*?\*\/\n?/g, '').replace(/^ +/gm, ''), WD_CSS = NARROW(cut('widths/three-widths.css'));
@@ -273,14 +286,15 @@ const wrongFact = p => p.wrongUse && { html: p.wrongUse.map(x => `<p class="k-no
 
 /* the comparison pages, and the links to them from the page of each pattern */
 const { files: GUIDES, guides } = require('./guide-pages.cjs').pages(data, { head, top, esc, sourceHtml });
+const { files: CALLED, all: called, of: calledOf } = require('./called-pages.cjs').pages(data, { head, top, esc, SITE, guides, CALM: require('./guide-pages.cjs').CALM });
 
 function page(p) {
   const pair = PAIRS[p.id], states = statesOf(p);
   const url = `${SITE}/patterns/${p.id}`, sec = secs.find(s => s.id === p.section), i = sec.items.indexOf(p);
   const near = Array.from({ length: Math.min(5, sec.items.length - 1) }, (_, k) => sec.items[(i + 1 + k) % sec.items.length]);
-  const facts = [['Also called', p.alsoCalled], ['Good for', p.goodFor], ['Watch out', p.watchOut], ['When not to use it', wrongFact(p)], ['Limits and misuse', p.limits], ['Does it hold?', p.holds && `${p.holds.verdict}. ${p.holds.study}${p.limits ? '' : ' Limit: ' + p.holds.limit}`, p.holds && p.holds.doi], ['Use something else when', listHtml(p.useInstead.map(x => `${esc(x.when)}: <a href="/patterns/${x.pattern}">${esc(x.title)}</a>`))], ['Compared side by side', guides.of(p.id).length && { html: guides.of(p.id).map(x => `<a href="/guides/${x.id}">${esc(x.t)}</a>`).join(', ') }], ['Make it work for everyone', listHtml(p.forEveryone.map(esc))], ['Lowest text contrast in this demo', p.textContrast && p.textContrast.text], ['Seen in', p.seenIn], ['Based on', p.basedOn], ['Use it in a real product', p.realProduct], ['A picture from a real product', shotHtml(SHOTS.pictures[p.id])], ['Source', sourceHtml(p)], ['Browser support', p.browserSupport]].filter(f => f[1]);
+  const facts = [['Also called', p.alsoCalled], ['In other words', calledOf(p.id).length && { html: calledOf(p.id).map(x => `<a href="/called/${x.s}">${esc(x.q)}</a>`).join('<br>') }], ['Good for', p.goodFor], ['Watch out', p.watchOut], ['When not to use it', wrongFact(p)], ['Limits and misuse', p.limits], ['Does it hold?', p.holds && `${p.holds.verdict}. ${p.holds.study}${p.limits ? '' : ' Limit: ' + p.holds.limit}`, p.holds && p.holds.doi], ['Use something else when', listHtml(p.useInstead.map(x => `${esc(x.when)}: <a href="/patterns/${x.pattern}">${esc(x.title)}</a>`))], ['Compared side by side', guides.of(p.id).length && { html: guides.of(p.id).map(x => `<a href="/guides/${x.id}">${esc(x.t)}</a>`).join(', ') }], ['Make it work for everyone', listHtml(p.forEveryone.map(esc))], ['Lowest text contrast in this demo', p.textContrast && p.textContrast.text], ['Seen in', p.seenIn], ['Based on', p.basedOn], ['Use it in a real product', p.realProduct], ['A picture from a real product', shotHtml(SHOTS.pictures[p.id])], ['Source', sourceHtml(p)], ['Browser support', p.browserSupport]].filter(f => f[1]);
   return head(`${p.title}: live demo, when to use it and code | kindofui`, summary(p.description), url, p.code.css) +
-    `<style>\n${require('./parts.cjs').onSite(p.code.css)}\n</style>\n${pair ? `<style>\n${src('runner.css')}\n${pair.css}\n</style>\n` : ''}${states ? `<style>\n${states.css}\n</style>\n` : ''}<style>\n${BRK_CSS}\n</style>\n${wide(p) ? `<style>\n${WD_CSS}\n</style>\n` : ''}${wrongJs(p) ? `<style>\n${wrongCss(p)}\n</style>\n` : ''}</head>\n<body>\n` + top() +
+    `<style>\n${require('./parts.cjs').onSite(p.code.css)}\n</style>\n${pair ? `<style>\n${src('runner.css')}\n${pair.css}\n</style>\n` : ''}${states ? `<style>\n${states.css}\n</style>\n` : ''}${READABLE[p.id] ? readCss(p) : ''}<style>\n${BRK_CSS}\n</style>\n${wide(p) ? `<style>\n${WD_CSS}\n</style>\n` : ''}${wrongJs(p) ? `<style>\n${wrongCss(p)}\n</style>\n` : ''}</head>\n<body>\n` + top() +
     `<main>
 <p class="k-sec">${esc(p.sectionName)}</p>
 <h1>${esc(p.title)}</h1>
@@ -294,7 +308,7 @@ ${facts.map(([k, v, link]) => `<div><dt>${k}</dt><dd>${v.html || (v.url ? realLi
 ${keysHtml(p.keys)}<h2 class="k-h">Prompt for an AI assistant</h2>
 ${codeBox('Prompt', p.prompt, true)}<h2 class="k-h">Code</h2>
 ${fwPick}<div data-k-fw="HTML">
-${codeBox('HTML', p.code.html)}${codeBox('CSS', p.code.css)}${p.code.js ? codeBox('JavaScript', p.code.js) : ''}${states ? `<details class="k-more"><summary>Add the states</summary>\n<p>The code above is the normal version. Put this code after it to get the State menu and all its states.</p>\n${codeBox('CSS for the states', states.css, false, 'k-add')}${codeBox('JavaScript for the states', states.js, false, 'k-add')}</details>\n` : ''}${WIDE_CSS[p.id] ? `<details class="k-more" id="k-wd-css"><summary>Add the layout for each screen size</summary>\n<p>The code above shows the demo in a small box. Put this after the CSS, and the demo fills a phone, a tablet or a computer, as in the three frames.</p>\n${codeBox('CSS for each screen size', WIDE_CSS[p.id], false, 'k-add')}</details>\n` : ''}</div>
+${codeBox('HTML', p.code.html)}${codeBox('CSS', p.code.css)}${p.code.js ? codeBox('JavaScript', p.code.js) : ''}${states ? `<details class="k-more"><summary>Add the states</summary>\n<p>The code above is the normal version. Put this code after it to get the State menu and all its states.</p>\n${codeBox('CSS for the states', states.css, false, 'k-add')}${codeBox('JavaScript for the states', states.js, false, 'k-add')}</details>\n` : ''}${READABLE[p.id] ? `<details class="k-more"><summary>Add the readable text</summary>\n<p>The code above is the normal version. Put this after the CSS to get the version that “More readable” shows.</p>\n${codeBox('CSS for readable text', READABLE[p.id], false, 'k-add')}</details>\n` : ''}${WIDE_CSS[p.id] ? `<details class="k-more" id="k-wd-css"><summary>Add the layout for each screen size</summary>\n<p>The code above shows the demo in a small box. Put this after the CSS, and the demo fills a phone, a tablet or a computer, as in the three frames.</p>\n${codeBox('CSS for each screen size', WIDE_CSS[p.id], false, 'k-add')}</details>\n` : ''}</div>
 ${frameworks(p)}<h2 class="k-h">More in ${esc(p.sectionName)}</h2>
 <ul class="k-links">
 ${near.map(n => `<li><a href="/patterns/${n.id}">${esc(n.title)}</a><span>${esc(summary(n.description))}</span></li>`).join('\n')}
@@ -303,7 +317,7 @@ ${near.map(n => `<li><a href="/patterns/${n.id}">${esc(n.title)}</a><span>${esc(
 <footer class="k-foot"><a href="/#${p.id}">See this pattern in the full library</a></footer>
 <div id="k-say" role="status" style="position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)"></div>
 </div>
-${p.code.js ? `<script>\n${require('./parts.cjs').noHeads(p.code.js)}\n</script>\n` : ''}${states ? `<script>\n${states.js}\n</script>\n` : ''}<script>\n${BRK_JS.replace('@id', p.id)}\n</script>\n${wide(p) ? '<script src="/patterns/widths.js" defer></script>\n' : ''}${pair ? `<script>\n(() => {\n${pair.js}\n${src('runner.js')}\n})();\n</script>\n` : ''}${wrongJs(p) ? `<script>\n${wrongJs(p)}\n</script>\n` : ''}<script>
+${p.code.js ? `<script>\n${require('./parts.cjs').noHeads(p.code.js)}\n</script>\n` : ''}${states ? `<script>\n${states.js}\n</script>\n` : ''}${READABLE[p.id] ? readJs(p) : ''}<script>\n${READABLE[p.id] ? BRK_JS.replace("css: c('CSS')", "css: c('CSS') + (document.getElementById('k-rd-css').media === 'all' ? '\\n' + c('CSS for readable text') : '')").replace('@id', p.id) : BRK_JS.replace('@id', p.id)}\n</script>\n${wide(p) ? '<script src="/patterns/widths.js" defer></script>\n' : ''}${pair ? `<script>\n(() => {\n${pair.js}\n${src('runner.js')}\n})();\n</script>\n` : ''}${wrongJs(p) ? `<script>\n${wrongJs(p)}\n</script>\n` : ''}<script>
 ${COPY}
 ${PICK}${SHOTS.pictures[p.id] ? '\n' + LOST : ''}
 </script>
@@ -346,8 +360,8 @@ ${N.groups.map((g, i) => `<h2 class="k-h" id="group-${i + 1}">${esc(g.name)}</h2
 const md = s => String(s).replace(/([|<>*_[\]])/g, '\\$1');
 const readmeList = () => secs.map(s => `<details>\n<summary><b>${esc(s.name)}</b> (${s.items.length})</summary>\n\n| Pattern | Good for |\n|---|---|\n${s.items.map(p => `| [${md(p.title)}](${SITE}/patterns/${p.id}) | ${md(p.goodFor || summary(p.description))} |`).join('\n')}\n\n</details>`).join('\n\n');
 
-const files = { 'patterns/index.html': indexPage(), 'names/index.html': namesPage(), ...GUIDES, 'robots.txt': `User-agent: *\nAllow: /\n\nSitemap: ${SITE}/sitemap.xml\n`,
-  'sitemap.xml': `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${[`${SITE}/`, `${SITE}/patterns/`, `${SITE}/names/`, `${SITE}/guides/`, ...guides.all.map(x => `${SITE}/guides/${x.id}`), ...P.map(p => `${SITE}/patterns/${p.id}`)].map(u => `  <url><loc>${u}</loc></url>`).join('\n')}\n</urlset>\n` };
+const files = { 'patterns/index.html': indexPage(), 'names/index.html': namesPage(), ...GUIDES, ...CALLED, 'robots.txt': `User-agent: *\nAllow: /\n\nSitemap: ${SITE}/sitemap.xml\n`,
+  'sitemap.xml': `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${[`${SITE}/`, `${SITE}/patterns/`, `${SITE}/names/`, `${SITE}/guides/`, ...guides.all.map(x => `${SITE}/guides/${x.id}`), `${SITE}/called/`, ...called.map(x => `${SITE}/called/${x.s}`), ...P.map(p => `${SITE}/patterns/${p.id}`)].map(u => `  <url><loc>${u}</loc></url>`).join('\n')}\n</urlset>\n` };
 P.forEach(p => { if (!/^[\w-]+$/.test(p.id)) throw new Error('Unsafe id: ' + p.id); files[`patterns/${p.id}/index.html`] = page(p); });
 const icon = /rel="icon"[^>]*href="data:image\/png;base64,([^"]+)"/.exec(fs.readFileSync(path.join(ROOT, 'src', 'head.html'), 'utf8'));
 if (!icon) throw new Error('No icon found in src/head.html');
@@ -357,7 +371,7 @@ files['patterns/widths.js'] = cut('widths/three-widths.js') + '\n';
 files['patterns/guide-demos.js'] = require('./guide-demos.cjs')(data.decisions, { cut, NARROW });
 /* what "Keep offline" saves (src/js/28-offline.js): the pages, and their size in MB */
 const zlib = require('zlib'), saved = { '': fs.readFileSync(path.join(ROOT, 'ui-style-atlas.html'), 'utf8').replace(/\r\n/g, '\n'), 'patterns/': files['patterns/index.html'], 'names/': files['names/index.html'] }, mb = n => +(n / 1e6).toFixed(1);
-Object.keys(GUIDES).forEach(f => { saved[f.replace('index.html', '')] = GUIDES[f]; });
+Object.entries({ ...GUIDES, ...CALLED }).forEach(([f, t]) => { saved[f.replace('index.html', '')] = t; });
 P.forEach(p => { saved[`patterns/${p.id}/`] = files[`patterns/${p.id}/index.html`]; });
 files['patterns/offline.json'] = JSON.stringify({ version: require('crypto').createHash('sha256').update(JSON.stringify(saved)).digest('hex').slice(0, 12), download: mb(Object.values(saved).reduce((n, t) => n + zlib.gzipSync(t).length, 0)), disk: mb(Object.values(saved).reduce((n, t) => n + Buffer.byteLength(t), 0)), pages: Object.keys(saved) });
 const RM = path.join(ROOT, 'README.md'), rm = fs.readFileSync(RM, 'utf8').replace(/\r\n/g, '\n'), RE = /(<!-- pattern-list:start[^>]*-->\n)[\s\S]*?(\n<!-- pattern-list:end -->)/;
@@ -368,21 +382,24 @@ const same = (f, t) => { const fp = path.join(ROOT, f); return fs.existsSync(fp)
 const stale = Object.keys(files).filter(f => !same(f, files[f]));
 const dir = path.join(ROOT, 'patterns'), extra = fs.existsSync(dir) ? fs.readdirSync(dir).filter(d => !['index.html', 'icon.png', 'offline.json', 'break-it.js', 'widths.js', 'guide-demos.js'].includes(d) && !P.some(p => p.id === d)) : [];
 const gdir = path.join(ROOT, 'guides'), goneGuides = fs.existsSync(gdir) ? fs.readdirSync(gdir).filter(d => d !== 'index.html' && !guides.all.some(x => x.id === d)) : [];
+const cdir = path.join(ROOT, 'called'), goneCalled = fs.existsSync(cdir) ? fs.readdirSync(cdir).filter(d => d !== 'index.html' && !called.some(x => x.s === d)) : [];
 /* The tested lines belong to one version of the code. When a demo changes, press its keys again. */
 const KD = JSON.parse(/id="kui-keys">([\s\S]*?)<\/script>/.exec(fs.readFileSync(path.join(ROOT, 'src/data/kui-keys.html'), 'utf8'))[1]), hash = p => require('crypto').createHash('sha256').update(p.code.html + '\n' + p.code.css + '\n' + p.code.js).digest('hex').slice(0, 10);
 const untested = Object.keys(KD.patterns).filter(id => { const p = P.find(x => x.id === id); return !p || hash(p) !== KD.patterns[id].code; });
 if (untested.length) { console.error('The code changed after the key test: ' + untested.join(', ') + '. Run node scripts/keys/run.cjs, then build again.'); if (process.argv.includes('--check')) process.exitCode = 1; }
 /* The measured contrast belongs to one version of the code too, and every visual style needs one. */
-const con = require('./style-contrast.cjs'), CD = JSON.parse(con.RE.exec(fs.readFileSync(path.join(ROOT, 'src/data/kui-contrast.html'), 'utf8'))[1]).cards, unmeasured = P.filter(p => p.section === 'styles' && (!CD[p.id] || CD[p.id].code !== con.codeHash(p))).map(p => p.id).concat(Object.keys(CD).filter(id => !P.some(p => p.id === id && p.section === 'styles')));
+const CD = CARDS, unmeasured = P.filter(p => p.section === 'styles' && (!CD[p.id] || CD[p.id].code !== CON.codeHash(p) || READABLE[p.id] && !readMeasured(p))).map(p => p.id).concat(Object.keys(CD).filter(id => !P.some(p => p.id === id && p.section === 'styles')));
 if (unmeasured.length) { console.error('The code changed after the contrast was measured: ' + unmeasured.join(', ') + '. Run node scripts/style-contrast.cjs, then build again.'); if (process.argv.includes('--check')) process.exitCode = 1; }
 if (process.argv.includes('--check')) {
   if (goneGuides.length) { console.error('No longer in src/guides: guides/' + goneGuides.join(', guides/')); process.exitCode = 1; }
+  if (goneCalled.length) { console.error('No longer in src/called: called/' + goneCalled.join(', called/')); process.exitCode = 1; }
   if (stale.length || extra.length) { console.error(`Pattern pages are out of date: ${stale.length} differ, ${extra.length} no longer in patterns.json.\n` + [...stale, ...extra.map(e => 'patterns/' + e)].slice(0, 20).join('\n')); process.exit(1); }
   console.log(`Pattern pages match patterns.json: ${P.length} pages and ${guides.all.length} comparisons.`);
 } else {
   for (const f of stale) { fs.mkdirSync(path.dirname(path.join(ROOT, f)), { recursive: true }); fs.writeFileSync(path.join(ROOT, f), f === 'README.md' && /\r\n/.test(fs.readFileSync(RM, 'utf8')) ? files[f].replace(/\n/g, '\r\n') : files[f]); }
   extra.forEach(e => console.log('No longer in patterns.json (left in place, review and remove by hand): patterns/' + e));
   goneGuides.forEach(d => console.log('No longer in src/guides (left in place, review and remove by hand): guides/' + d));
-  console.log(`${N.count} names in names/index.html. ${guides.all.length} comparisons in guides/.`);
+  goneCalled.forEach(d => console.log('No longer in src/called (left in place, review and remove by hand): called/' + d));
+  console.log(`${called.length} questions in called/. ${N.count} names in names/index.html. ${guides.all.length} comparisons in guides/.`);
   console.log(`${P.length} pattern pages: wrote ${stale.length} changed files.`);
 }

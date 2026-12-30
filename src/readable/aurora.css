@@ -1,0 +1,4 @@
+/* Weaker lights, and a soft dark edge around the words, so they are readable also where the lights meet. */
+.s-aur .blob { opacity: .6; }
+.s-aur p { opacity: 1; }
+.s-aur h4, .s-aur p, .s-aur label { text-shadow: 0 0 3px #070b1a, 0 0 5px #070b1a, 0 0 8px #070b1a; }

@@ -123,6 +123,23 @@ body{margin:0;background:var(--k-bg);color:var(--k-fg);font:400 16px/1.6 Figtree
 }
 </style>
 <style>
+.state-menu{display:flex;flex-wrap:wrap;gap:6px 16px;align-items:center;padding:10px 20px;border-bottom:1px solid var(--k-line,var(--line,#d5dae2));background:var(--k-surface,var(--surface,#fff));color:var(--k-muted,var(--muted,#596273));font:400 14px/1.5 system-ui,sans-serif;font-family:var(--body,Figtree,system-ui,sans-serif)}
+.state-menu[hidden]{display:none}
+.state-menu label{display:flex;gap:8px;align-items:center;font-weight:500;color:var(--k-fg,var(--fg,#151821))}
+.state-menu p{flex:1 1 300px;min-width:0;min-height:42px;margin:0;font:inherit}
+.k-rd label{min-height:36px;cursor:pointer}
+.k-rd input{width:20px;height:20px;margin:0;accent-color:var(--k-accent);cursor:pointer}
+.k-rd input:focus-visible{outline:2px solid var(--k-accent);outline-offset:2px}
+@media (pointer:coarse){.k-rd label{min-height:44px}}
+</style>
+<style id="k-rd-css" media="not all">
+/* A dark tint in the glass, and dark words on the light part of the picture. */
+.s-lg .gl { background-image: linear-gradient(rgba(40,8,56,.5), rgba(40,8,56,.5)); }
+.s-lg .bar2 span.on { background: rgba(255,255,255,.14); }
+.s-lg .hd { color: #1f0a2e; text-shadow: none; }
+.s-lg small { opacity: 1; }
+</style>
+<style>
 /* ---------- Break it: the bar under the open demo, in the look of the State menu (src/js/30-break-it.js) ---------- */
 .brk{display:flex;flex-wrap:wrap;gap:6px 16px;align-items:center;padding:10px 20px;border-bottom:1px solid var(--k-line,var(--line,#d5dae2));background:var(--k-surface,var(--surface,#fff));color:var(--k-muted,var(--muted,#596273));font:400 14px/1.5 system-ui,sans-serif;font-family:var(--body,Figtree,system-ui,sans-serif)}
 .brk .state-menu{flex:1 1 420px;padding:0;border:0;background:none}
@@ -234,6 +251,14 @@ Use the kindofui reference code below for the look and behaviour. Adapt it to my
 @supports not ((backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px))) {
   .s-lg .gl { background: rgba(255,255,255,.28); }
 }</code></pre></div>
+<details class="k-more"><summary>Add the readable text</summary>
+<p>The code above is the normal version. Put this after the CSS to get the version that “More readable” shows.</p>
+<div class="k-add"><div class="k-ch"><h3>CSS for readable text</h3><button type="button" class="k-btn" data-k-copy aria-label="Copy CSS for readable text">Copy</button></div><pre tabindex="0" role="region" aria-label="CSS for readable text"><code>/* A dark tint in the glass, and dark words on the light part of the picture. */
+.s-lg .gl { background-image: linear-gradient(rgba(40,8,56,.5), rgba(40,8,56,.5)); }
+.s-lg .bar2 span.on { background: rgba(255,255,255,.14); }
+.s-lg .hd { color: #1f0a2e; text-shadow: none; }
+.s-lg small { opacity: 1; }</code></pre></div>
+</details>
 </div>
 <div data-k-fw="React" hidden>
 <div class="k-code"><div class="k-ch"><h3>Install</h3><button type="button" class="k-btn" data-k-copy aria-label="Copy Install">Copy</button></div><pre tabindex="0" role="region" aria-label="Install" class="k-wrap"><code>npx shadcn add https://kindofui.suryapratik.dev/r/react-liquidglass.json</code></pre></div>
@@ -317,6 +342,17 @@ export function GlassTabs({ tabs, current, label = 'Main', className = '', ...re
 </div>
 <script>
 (() => {
+const ON = "All text in this demo now passes the contrast rule. The lowest is 5.1 to 1. To copy it, open “Add the readable text” under Code, HTML.";
+/* "More readable", the switch under the demo. It turns on the same CSS that the page shows under the code */
+const st = document.querySelector('.k-demo .stage'), css = document.getElementById('k-rd-css'), bar = document.createElement('div');
+bar.className = 'state-menu k-rd'; bar.innerHTML = '<label><input type="checkbox" role="switch" autocomplete="off">More readable</label><p role="status"></p>';
+const box = bar.querySelector('input'), line = bar.querySelector('p');
+const show = () => { css.media = box.checked ? 'all' : 'not all'; line.textContent = box.checked ? ON : 'This style makes some text hard to read. Turn this on to see the same style with enough contrast.'; };
+box.addEventListener('change', show); st.after(bar); show();
+})();
+</script>
+<script>
+(() => {
 /* ---------- Break it, the button: only the open card and the pattern page have it. The first press loads the tool (src/break/break-it.js) ---------- */
 /* stands under the demo, in one bar with the State menu. code() gives the html, css and js that visitors copy. Returns a switch: true puts the bar in, false takes it out */
 function breakBar(stage, id, code) {
@@ -331,7 +367,7 @@ function breakBar(stage, id, code) {
     const o = [...menu.querySelectorAll('option')].find(x => x.textContent === 'Long text'); if (o) o.remove(); };
 }
 const st = document.querySelector('.k-demo .stage'), c = n => { const p = document.querySelector('[data-k-fw="HTML"] pre[aria-label="' + n + '"]'); return p ? p.textContent : ''; };
-breakBar(st, 'liquidglass', () => ({ html: c('HTML'), css: c('CSS'), js: c('JavaScript') }))(true);
+breakBar(st, 'liquidglass', () => ({ html: c('HTML'), css: c('CSS') + (document.getElementById('k-rd-css').media === 'all' ? '\n' + c('CSS for readable text') : ''), js: c('JavaScript') }))(true);
 /* ---------- A demo that scrolls and holds nothing to focus: its frame takes the focus, so the arrow keys scroll it in every browser ---------- */
 /* Also on the pattern pages. Only while it scrolls. Copied code does not have it. A card is measured when it comes near the screen, not when the page loads */
 function rollKeys(stages) {

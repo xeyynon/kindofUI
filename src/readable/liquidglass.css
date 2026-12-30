@@ -1,0 +1,5 @@
+/* A dark tint in the glass, and dark words on the light part of the picture. */
+.s-lg .gl { background-image: linear-gradient(rgba(40,8,56,.5), rgba(40,8,56,.5)); }
+.s-lg .bar2 span.on { background: rgba(255,255,255,.14); }
+.s-lg .hd { color: #1f0a2e; text-shadow: none; }
+.s-lg small { opacity: 1; }
