@@ -110,6 +110,8 @@ body{margin:0;background:var(--k-bg);color:var(--k-fg);font:400 16px/1.6 Figtree
 @media (forced-colors:active){.k-pick input:checked+span{forced-color-adjust:none;background:Highlight;color:HighlightText}}
 @media (prefers-reduced-motion:reduce){.k-demo *,.k-demo *::before,.k-demo *::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}}`;
 
+/* the picture that an app shows for a link: the demo of the pattern (scripts/share-pictures.cjs), or the logo */
+const picture = url => { const id = (url.match(/\/patterns\/([a-z0-9]+)$/) || [])[1], p = id && P.find(p => p.id === id); return p && fs.existsSync(path.join(__dirname, '..', 'share', id + '.jpg')) ? [`share/${id}.jpg`, `The ${p.title} demo on kindofui`] : ['docs/og.png', 'kindofui, the interactive UI/UX reference library']; };
 const head = (title, desc, url, css) => `<!doctype html>
 <html lang="en">
 <head>
@@ -127,7 +129,10 @@ const head = (title, desc, url, css) => `<!doctype html>
 <meta property="og:title" content="${esc(title)}">
 <meta property="og:description" content="${esc(desc)}">
 <meta property="og:url" content="${url}">
-<meta property="og:image" content="${SITE}/docs/og.png">
+<meta property="og:image" content="${SITE}/${picture(url)[0]}">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="${esc(picture(url)[1])}">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" type="image/png" href="/patterns/icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
